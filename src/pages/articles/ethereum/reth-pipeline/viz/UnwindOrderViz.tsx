@@ -3,7 +3,7 @@ import PipelineSceneShell from "./PipelineSceneShell";
 /**
  * 본문 대응: #unwind — 공통 조상 140까지 stage 목록을 역순으로 되감습니다.
  * 막대 = 각 stage checkpoint까지 저장된 output (축 100..250). 점선 = 이번 unwind로 지워진 141..250.
- * 순서는 본문 카드(Merkle → Execution → Senders → Bodies → Headers)를,
+ * 순서는 본문 카드(Merkle → Execution → Senders → Bodies → Headers)를 따르며, 조회·보존 stage는 생략했습니다(실제로는 Finish부터 역순).
  * prune 대조가 먼저라는 점과 stage마다 "checkpoint > 140인 동안 unwind·저장·commit 반복"은 pipeline/mod.rs 설명을 따릅니다.
  */
 
@@ -22,7 +22,7 @@ const SCENES = [
   {
     label: "Merkle부터 되감기",
     summary: "Merkle 250 → 140",
-    note: "실행 순서의 반대로 순회하므로 다섯 stage 중 가장 뒤에서 앞 stage의 자료를 소비하는 Merkle이 첫 번째입니다. 이 시점에 다른 stage는 아직 250이지만, 어느 뒤 stage도 바로 앞 stage보다 멀리 가 있지 않습니다.",
+    note: "실행 순서의 반대로 순회하므로 그림의 다섯 stage 중에서는 가장 뒤에서 앞 stage의 자료를 소비하는 Merkle이 첫 번째입니다. 이 시점에 다른 stage는 아직 250이지만, 어느 뒤 stage도 바로 앞 stage보다 멀리 가 있지 않습니다.",
     doneCount: 1,
     current: 0,
   },
@@ -63,7 +63,7 @@ export default function UnwindOrderViz() {
     <PipelineSceneShell
       eyebrow="역순 unwind · 공통 조상 140"
       title="뒤 stage부터 하나씩 140까지 내리고, 그 전에 prune 경계를 봅니다"
-      description="막대 하나가 stage 하나가 checkpoint까지 저장한 output입니다. 위에서 아래로 되감는 순서이며, 점선 칸은 이번 unwind로 지운 141..250입니다. 250에서 시작한다는 출발점은 설명용 가정입니다."
+      description="막대 하나가 stage 하나가 checkpoint까지 저장한 output입니다. 위에서 아래로 되감는 순서이며, 점선 칸은 이번 unwind로 지운 141..250입니다. 조회·보존 stage는 생략하고 다섯 stage만 보입니다(실제로는 Finish부터 역순). 250에서 시작한다는 출발점은 설명용 가정입니다."
       note="Prune은 설정에 따라 오래된 자료를 지우는 단계이고, prune checkpoint는 어디까지 지웠는지 기록한 지점입니다. 실제 경계 위치는 설정마다 달라서 그림에 숫자로 두지 않았습니다."
       ariaLabel="Merkle, Execution, Senders, Bodies, Headers 순서로 checkpoint 250에서 140까지 되감는 과정"
       scenes={SCENES}

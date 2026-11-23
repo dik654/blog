@@ -2,7 +2,7 @@ import CliSceneShell from "./CliSceneShell";
 
 /**
  * 본문 대응: #rendering 의 결정적 reducer 식.
- * seq(e) ≤ seq(S) 이면 duplicate로 무시, seq(e) > seq(S)+1 이면 gap을 복구한 뒤 적용한다.
+ * seq(e) ≤ seq(S) 이면 duplicate로 무시, seq(e) > seq(S)+1 이면 그 event를 보류하고, 빠진 번호를 replay로 받아 적용한 뒤 이어서 적용한다.
  * 도착 순서(가정): #1 → #2 → #2 재전송 → #4 → replay로 받은 #3.
  * seq(S): 1 → 2 → 2 → 2 → 4. 적용 순서는 #1, #2, #3, #4.
  */

@@ -36,7 +36,7 @@ const SCENES = [
   {
     label: "학습한 field",
     summary: `끝값 ${f3(LEARNED_END)} · field 오차 ${f3(FIELD_GAP)}`,
-    note: "Network가 방향을 조금 틀리게 배운 field(가정)를 연속 시간으로 정확히 적분해도 정답과 0.067만큼 어긋납니다. Solver를 아무리 정밀하게 써도 이 몫은 남습니다.",
+    note: "Network가 속도를 조금 틀리게 배운 field(가정)를 연속 시간으로 정확히 적분해도 정답과 0.067만큼 어긋납니다. Solver를 아무리 정밀하게 써도 이 몫은 남습니다.",
   },
   {
     label: "Euler 4 step",
@@ -117,7 +117,7 @@ export default function SolverErrorViz() {
   return (
     <SceneShell
       eyebrow="Field 오차와 solver 오차"
-      title="Step을 늘리면 solver 몫만 줄고, 잘못 배운 방향의 몫은 남습니다"
+      title="Step을 늘리면 solver 몫만 줄고, 잘못 배운 field(속도장) 오차는 남습니다"
       description="가로는 시간 t=0→1, 세로는 상태 x입니다. 정답 dx/dt=−x와 학습한 dx/dt=−1.2x는 설명용 가정입니다."
       ariaLabel="field 오차와 이산화 오차를 Euler 4 step, 20 step으로 비교"
       scenes={SCENES}

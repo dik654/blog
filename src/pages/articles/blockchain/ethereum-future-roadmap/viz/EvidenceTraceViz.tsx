@@ -6,8 +6,8 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   { label: "행을 나눕니다", summary: "Sepolia 일정 있음 · 메인넷 날짜 없음", note: "운영자는 먼저 EIP-7773에서 Sepolia와 메인넷 행을 나눕니다. 같은 문서의 일정이라도 두 행은 서로 다른 판단 대상입니다." },
-  { label: "시험 조건을 고정합니다", summary: "클라이언트 릴리스 + fork 설정", note: "시험에 사용할 실행·합의 클라이언트 릴리스와 fork 설정을 고정합니다. fork 설정은 새 규칙이 언제부터 적용되는지 정한 값입니다." },
-  { label: "경계 앞뒤를 기록합니다", summary: "직전·직후 거래·블록", note: "Sepolia에서 활성화 경계 직전과 직후의 거래·블록을 기록하고 두 클라이언트가 같은 상태와 블록을 받아들이는지 확인합니다." },
+  { label: "시험 조건을 고정합니다", summary: "실행·합의 쌍 두 벌 + fork 설정", note: "시험에 사용할 실행·합의 클라이언트 쌍 두 벌의 릴리스와 fork 설정을 고정합니다. 두 벌은 서로 다른 실행 클라이언트 구현을 씁니다. fork 설정은 새 규칙이 언제부터 적용되는지 정한 값입니다." },
+  { label: "경계 앞뒤를 기록합니다", summary: "직전·직후 거래·블록", note: "Sepolia에서 활성화 경계 직전과 직후의 거래·블록을 기록하고 서로 다른 두 실행 클라이언트 구현이 같은 상태와 블록을 받아들이는지 확인합니다." },
   { label: "날짜가 아니라 관측으로 판정합니다", summary: "10월 6일이 지남 ≠ 성공", note: "날짜가 지났다는 이유만으로 성공 판정을 내리지 않습니다. 네 가지를 실제로 확인해야 합니다. 재조직은 이어져 있던 블록 순서가 바뀌는 일입니다." },
   { label: "메인넷은 처음부터 따로 합니다", summary: "10월 4일: 메인넷 증거 없음", note: "메인넷 판단은 이후 메인넷 일정·릴리스·관측을 별도로 가져와 같은 순서로 수행합니다. 10월 4일에는 이 마지막 증거가 아직 없습니다." },
 ] as const;
@@ -85,10 +85,10 @@ export default function EvidenceTraceViz() {
               <text x={4} y={178} fontSize={12} fontWeight={700} fill={RED}>Hoodi·Mainnet: 활성화 칸 비어 있음</text>
             </>
           )}
-          {active === 1 && <Chips items={["실행 클라이언트", "합의 클라이언트", "fork 설정"]} y={134} />}
+          {active === 1 && <Chips items={["실행·합의 쌍 A", "실행·합의 쌍 B", "fork 설정"]} y={134} />}
           {active === 2 && (
             <>
-              {["클라이언트 1", "클라이언트 2"].map((name, row) => (
+              {["실행 구현 A", "실행 구현 B"].map((name, row) => (
                 <g key={name}>
                   <text x={78} y={140 + row * 28} textAnchor="end" fontSize={11} fill={TEXT}>{name}</text>
                   {[0, 1, 2, 3].map((b) => (

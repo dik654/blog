@@ -18,11 +18,11 @@ interface Item {
 }
 
 const ITEMS: readonly Item[] = [
-  { name: "현금(한국은행권)", issuer: "중앙은행", holder: "가계", liquidity: "즉시" },
-  { name: "바로 꺼내 쓰는 예금", issuer: "은행", holder: "가계·기업", liquidity: "즉시" },
-  { name: "2년 미만 정기예적금", issuer: "은행", holder: "가계·기업", liquidity: "2년 미만" },
-  { name: "은행 A가 B에 맡긴 예금", issuer: "은행 B", holder: "은행 A", liquidity: "즉시" },
-  { name: "교통카드 잔액", issuer: "교통카드사", holder: "가계", liquidity: "즉시" },
+  { name: "현금(한국은행권)", issuer: "중앙은행", holder: "가계", liquidity: "현금화 즉시" },
+  { name: "바로 꺼내 쓰는 예금", issuer: "은행", holder: "가계·기업", liquidity: "현금화 즉시" },
+  { name: "2년 미만 정기예적금", issuer: "은행", holder: "가계·기업", liquidity: "만기 2년 미만" },
+  { name: "은행 A가 B에 맡긴 예금", issuer: "은행 B", holder: "은행 A", liquidity: "현금화 즉시" },
+  { name: "교통카드 잔액", issuer: "교통카드사", holder: "가계", liquidity: "현금화 즉시" },
 ];
 
 interface Scene {
@@ -98,13 +98,13 @@ function Rows({ scene }: { scene: Scene }) {
       {ITEMS.map((item, i) => {
         const fate = scene.fates[i];
         return (
-          <div key={item.name} className={`grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 rounded-lg border px-3 py-1.5 md:py-1 md:grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_7rem] ${FATE_STYLE[fate]}`}>
+          <div key={item.name} className={`grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 rounded-lg border px-3 py-1.5 md:py-1 md:grid-cols-[minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_6rem] ${FATE_STYLE[fate]}`}>
             <div className="min-w-0 md:contents">
               <p className={`text-sm font-semibold leading-6 ${fate === "out" ? "line-through decoration-1" : ""}`}>{item.name}</p>
               <p className="flex flex-wrap gap-x-3 text-xs leading-5 md:contents">
                 <span className={cell("issuer")}>발행 {item.issuer}</span>
                 <span className={cell("holder")}>보유 {item.holder}</span>
-                <span className={cell("liquidity")}>현금화 {item.liquidity}</span>
+                <span className={cell("liquidity")}>{item.liquidity}</span>
               </p>
             </div>
             <span className={`text-right text-xs leading-5 ${REASON_COLOR[fate]}`}>{scene.reasons[i] || "·"}</span>

@@ -27,7 +27,7 @@ export const b300BlueprintDepth = {
       question: "BOM 한 행이 ‘왜 필요한가’와 ‘어떻게 합격시킬 것인가’를 설명할 수 있습니까?",
       columns: ["요구 ID", "입력·가정", "설계 결정", "BOM 영향", "검수 증거"],
       rows: [
-        ["REQ-TRN-01", "(가정) 16노드 한 작업, 완료 시간 24시간", "non-blocking dual-plane 후보", "NIC·leaf·spine·optic·cable", "16-node all-reduce와 실제 training step time"],
+        ["REQ-TRN-01", "(가정) 16노드 한 작업, 완료 시간 24시간", "non-blocking dual-plane 후보", "NIC·leaf(서버가 직접 붙는 스위치)·spine(leaf끼리 잇는 상위 스위치)·optic·cable", "16-node all-reduce와 실제 training step time"],
         ["REQ-STO-02", "(가정) 8TB checkpoint를 120초 안에 저장", "sustained 66.7GB/s 이상과 여유", "storage node·client NIC·mount", "IOR/fio 뒤 application checkpoint"],
         ["REQ-EXP-03", "32노드까지 증설", "첫 단계에서 uplink·rack·배관 경로 확보", "빈 port·optic 보류·cable tray", "32노드 증설 BOM에서 교체 항목 0개인지 검토"],
         ["REQ-OPS-04", "노드 한 대 격리 후 나머지 운영", "scheduler drain과 spare 절차", "spare·support entitlement", "node drain→job 재실행→repair→return 절차"],
@@ -136,7 +136,7 @@ export const b300BlueprintDepth = {
           "plane B uplink 공간 없음",
           "rack 간 cable reach 초과",
         ].join("\n"),
-        reading: "초기 CAPEX가 싸더라도 확장 때 운영 중단과 전량 교체가 필요하면 별도 대안으로 표시해야 합니다.",
+        reading: "plane B는 이중 compute 망의 두 번째 면입니다. 초기 CAPEX가 싸더라도 확장 때 운영 중단과 전량 교체가 필요하면 별도 대안으로 표시해야 합니다.",
       },
       source: {
         label: "NVIDIA HGX AI Factory Logical Architecture",
@@ -1199,7 +1199,7 @@ export const commissioningAcceptanceDepth = {
       rows: [
         ["FAT", "serial·GPU/NIC/drive·firmware inventory", "BOM과 16/16 node 일치", "signed inventory·사진·firmware dump", "현장 전원·cable·cooling은 미검증"],
         ["SAT", "rack·A/B feed·port map·BMC·sensor", "도면과 실제 연결 일치", "rack elevation·cable ledger·Redfish snapshot", "cluster performance는 미검증"],
-        ["node validation", "NVSM health·20분 stress·DCGM", "필수 test Pass, error 0", "JSON/log·exit code·manifest", "internode fabric은 미검증"],
+        ["node validation", "NVSM health·20분 stress·DCGM", "필수 test Pass, error 0", "JSON/log·exit code·manifest", "internode fabric(노드 사이를 잇는 스위치·케이블 망)은 미검증"],
         ["cluster validation", "RDMA pair·2→4→16 node NCCL", "transport·validation·baseline threshold 통과", "host/rank log·counter snapshot", "application SLA는 미검증"],
         ["workload validation", "training·inference·checkpoint", "SLA·RTO·오류 기준 통과", "config·dataset fingerprint·metrics", "운영팀 복구 능력은 미검증"],
         ["operational acceptance", "drain·replace·restore·escalation", "운영팀이 runbook 재현", "ticket·timeline·서명·예외", "장기 soak와 patch regression은 계속 관리"],
@@ -1280,12 +1280,12 @@ export const commissioningAcceptanceDepth = {
       normal: {
         label: "정상 evidence",
         output: "(예시 출력 — 실측 아님)\n2/4/16 node: validation errors 0\ntransport: NET/IB\nbusbw: 각 규모 baseline 허용범위 안",
-        reading: "algbw·busbw·wire counter의 뜻을 구분하고, 동일 message size와 topology의 baseline으로 판정합니다.",
+        reading: "transport의 NET/IB는 NCCL이 노드 사이를 InfiniBand로 건넌다는 뜻입니다. algbw·busbw·wire counter의 뜻을 구분하고, 동일 message size와 topology의 baseline으로 판정합니다.",
       },
       failure: {
         label: "격리 evidence",
         output: "(예시 출력 — 실측 아님)\n2 node pass\n4 node group containing dgx-07 fail\nrank 29 NET/IB timeout\nport counter increment on one link",
-        reading: "실패 group을 반으로 줄이거나 node를 교차 대체해 endpoint와 fabric 경계를 좁힙니다. 재부팅 전에 log와 counter를 먼저 보존합니다.",
+        reading: "실패 group을 반으로 줄이거나 node를 교차 대체해 endpoint(노드·NIC) 쪽인지 fabric(스위치·케이블) 쪽인지 경계를 좁힙니다. 재부팅 전에 log와 counter를 먼저 보존합니다.",
       },
       source: {
         label: "NVIDIA B300 Deployment Guide",

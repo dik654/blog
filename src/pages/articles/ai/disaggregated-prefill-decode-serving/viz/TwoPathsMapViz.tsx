@@ -2,10 +2,11 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #black-box — 출력의 길과 기록의 길이 다르다.
- * 사용자 → 입구 → 앞 장치, 앞 → 뒤(기록), 뒤 → 입구 → 사용자(출력).
+ * 사용자 → 입구 → 앞 장치, 입구 → 뒤(같은 입력의 요청 + 기록 위치), 앞 → 뒤(기록), 뒤 → 입구 → 사용자(출력).
  */
 const SCENES = [
   { label: "요청이 들어갑니다", summary: "입구 → 앞 장치", on: ["user-in", "in-front"], note: "입구는 같은 모델을 실행할 수 있는 장치 가운데 요청을 받을 곳을 고릅니다. 앞 장치는 입력을 읽고 이후 계산에 필요한 기록을 만듭니다." },
+  { label: "뒤 장치에도 요청", summary: "입구 → 뒤 장치", on: ["in-back-req"], note: "입구는 기록 위치 정보와 함께 같은 입력의 요청을 뒤 장치에도 보냅니다. 기록 자체는 이 길이 아니라 다음 장면의 길로 옮겨집니다." },
   { label: "기록의 길", summary: "앞 장치 → 뒤 장치", on: ["record"], note: "연결 담당이 그 기록을 다음 장치로 옮기고 읽어도 되는 상태인지 알립니다. 사용자는 이 길을 보지 못합니다." },
   { label: "출력의 길", summary: "뒤 장치 → 입구 → 사용자", on: ["back-in", "in-user"], note: "뒤 장치가 기록을 이어 만든 답은 기록과 다른 길로 사용자에게 갑니다. 다음 절의 사례는 뒤 장치의 출력만 보냅니다." },
   { label: "앞 장치의 첫 답", summary: "계산했어도 전달은 별개", on: ["front-in"], note: "앞 장치가 첫 답을 이미 계산했어도 입구의 프로그램이 그 답을 보내지 않으면 사용자는 아직 아무것도 받지 못합니다." },
@@ -21,6 +22,7 @@ const EDGES: readonly Edge[] = [
   { id: "back-in", d: "M224 154 H128 V122", color: "#16a34a" },
   { id: "in-user", d: "M94 106 H68", color: "#16a34a" },
   { id: "front-in", d: "M224 34 H128 V70", color: "#dc2626", dashed: true },
+  { id: "in-back-req", d: "M160 96 L224 130", color: "#0891b2" },
   { id: "in-back", d: "M160 106 L224 140", color: "#7c3aed", dashed: true },
 ];
 
@@ -85,7 +87,7 @@ export default function TwoPathsMapViz() {
             <Node x={6} y={72} w={60} h={50} name="사용자" />
             <Node x={96} y={72} w={64} h={50} name="입구" />
             <Node x={226} y={16} w={124} h={54} name="앞 장치" sub="입력을 읽고 기록 만듦" />
-            <Node x={226} y={126} w={124} h={54} name="뒤 장치" sub={active === 4 ? "중간 결과 없음" : "기록에서 답을 이어 씀"} />
+            <Node x={226} y={126} w={124} h={54} name="뒤 장치" sub={on.includes("in-back") ? "중간 결과 없음" : "기록에서 답을 이어 씀"} />
             {on.includes("record") && <text x={282} y={102} textAnchor="end" fontSize={12} fontWeight={700} fill="#d97706">기록 · 연결 담당</text>}
             {on.includes("back-in") && <text x={176} y={170} textAnchor="middle" fontSize={12} fontWeight={700} fill="#16a34a">출력</text>}
             {on.includes("front-in") && (
@@ -93,6 +95,12 @@ export default function TwoPathsMapViz() {
                 <text x={176} y={27} textAnchor="middle" fontSize={12} fontWeight={700} fill="#dc2626">앞 장치의 첫 답</text>
                 <text x={80} y={100} textAnchor="middle" fontSize={15} fontWeight={700} fill="#dc2626">×</text>
               </>
+            )}
+            {on.includes("in-back-req") && (
+              <text x={136} y={134} fontSize={11} fontWeight={700} fill="#0891b2">
+                <tspan x={136}>같은 입력</tspan>
+                <tspan x={136} dy={13}>+ 기록 위치</tspan>
+              </text>
             )}
             {on.includes("in-back") && <text x={196} y={108} fontSize={12} fontWeight={700} fill="#7c3aed">입력 번호만</text>}
           </svg>

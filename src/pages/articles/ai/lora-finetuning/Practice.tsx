@@ -122,7 +122,7 @@ checkpoint digest: match`}</code></pre>
             <p className="text-xs font-bold uppercase tracking-wide">실패 판독 · 예시 출력</p>
             <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-background p-3 text-xs leading-5"><code>{`step 1800 → 1
 lr 1.200e-05 → 2.000e-04
-sampler cursor 57,600 → 0
+sampler cursor 57,600 → 32
 optimizer state: missing`}</code></pre>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">Weight는 읽었지만 새 optimizer run을 시작했습니다. 이전 실행과 같은 run으로 덮지 말고 새 attempt로 기록합니다.</p>
           </div>

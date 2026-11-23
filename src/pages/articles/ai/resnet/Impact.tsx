@@ -48,7 +48,7 @@ export default function Impact() {
         <h3>“얕은 network의 ensemble”은 유용한 후속 관점이지 정의가 아니다</h3>
         <p className="leading-8">
           Shortcut을 선택하는 여러 computational path로 network를 전개하면 짧은 path가 gradient에 기여한다는 분석이 나옵니다. Residual 구조의
-          직관을 넓히는 결과입니다.
+          직관을 넓히는 결과입니다. 이 전개는 shortcut이 identity일 때 성립하는 관점입니다.
         </p>
         <p className="leading-8">
           Loss landscape가 더 부드럽다는 시각화도 optimization 차이를 설명하는 증거입니다. 다만 어느 하나를 ResNet의 유일한 작동

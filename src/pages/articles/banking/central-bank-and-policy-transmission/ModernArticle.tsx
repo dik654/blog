@@ -127,7 +127,7 @@ export default function ModernArticle(){return <div className="space-y-16">
 </div><CitationBlock source="Federal Reserve FEDS Notes (2025-03-28) · Monitoring Reserve Scarcity Through Nonbank Cash Lenders" citeKey={4} href={FED}>비은행 자금 제공자와 은행의 거래 동기·비용을 확인하며 본문의 비용 숫자는 가정으로 구분합니다.</CitationBlock></section>
 <section id="operation-procedure" data-teach-level="6" className="scroll-mt-20"><h2 className="mb-6 text-2xl font-bold">11. 부족분을 메울 때와 넉넉한 상태를 유지할 때의 수단</h2><div className="prose prose-neutral max-w-none dark:prose-invert">
 <ReserveDemandViz/>
-<p className="leading-8">준비금이 빠듯한 운영에서는 수요의 작은 변화도 단기금리를 크게 움직일 수 있습니다. 중앙은행은 세금 납부, 정부 지출, 현금 인출, 만기 도래 거래 등이 준비금에 미치는 영향을 살펴 공급·흡수를 조절합니다. 목표보다 금리가 높아지는 이유가 부족분이라면 공급으로 압력을 줄일 수 있습니다.</p>
+<p className="leading-8">준비금이 빠듯한 운영에서는 준비금 잔액의 작은 변화도 단기금리를 크게 움직일 수 있습니다. 중앙은행은 세금 납부, 정부 지출, 현금 인출, 만기 도래 거래 등이 준비금에 미치는 영향을 살펴 공급·흡수를 조절합니다. 목표보다 금리가 높아지는 이유가 부족분이라면 공급으로 압력을 줄일 수 있습니다.</p>
 <p className="leading-8">준비금이 충분한 운영에서는 은행이 조금 더 받거나 내놓아도 시장금리가 크게 변하지 않는 구간을 이용합니다. 부리 금리 등 관리금리가 중요한 기준이 됩니다. 이때 “준비금이 남으니 목표를 지키려면 반드시 모두 흡수해야 한다”는 결론은 성립하지 않습니다. 충분함도 무한함과 다르며 분포·규제·결제 수요에 따라 경계가 변합니다.</p>
 <RepoPathViz/>
 <p className="leading-8">

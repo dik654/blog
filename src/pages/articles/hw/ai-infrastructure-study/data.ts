@@ -27,7 +27,7 @@ export const b300BlueprintData: AiInfrastructureArticleData = {
         name: "동서 compute fabric",
         link: "노드당 ConnectX-8 8개 · 전체 128개",
         destination: "16노드 collective·분산 학습",
-        boundary: "800Gb/s는 adapter 상한입니다. Plane·switch·optic·blocking ratio가 실제 경로를 정합니다.",
+        boundary: "800Gb/s는 adapter 상한입니다. Plane(서로 독립으로 도는 compute 망 한 벌)·switch·optic·blocking ratio가 실제 경로를 정합니다.",
       },
       {
         name: "북남 storage·service",
@@ -215,7 +215,7 @@ export const softwareCompatibilityData: AiInfrastructureArticleData = {
   sections: [
     { id: "overview", level: "S", title: "1. 열다섯 대는 통과했는데 마지막 한 대에서 작업이 멈췄습니다", bridge: "같은 컨테이너를 썼는데도 한 노드가 전체 작업을 막았습니다. 컨테이너 바깥의 두 실행 경로를 엽니다.", paragraphs: [
       "(가정) B300 16노드에 같은 컨테이너 이미지를 배포했습니다. 한 노드 시험은 모두 성공했지만 16노드 작업은 rank 하나가 통신을 시작하지 못해 멈췄습니다. 확인해 보니 그 노드만 커널과 NIC 펌웨어 조합이 달랐고, 컨테이너 안 통신 라이브러리는 조용히 다른 경로로 물러났습니다.",
-      "여기서 질문은 ‘어느 패키지가 최신인가’가 아닙니다. 한 작업이 계산 장치를 열고 다른 노드의 메모리와 통신할 때 실제로 어떤 층을 지나며, 열여섯 대가 같은 조합임을 어떤 출력과 시험으로 증명할 것인지가 핵심입니다.",
+      "여기서 질문은 ‘어느 패키지가 최신인가’가 아닙니다. 한 작업이 계산 장치를 열고 다른 노드의 메모리와 RDMA(원격 노드 메모리에 CPU 개입 없이 직접 읽고 쓰는 방식)로 통신할 때 실제로 어떤 층을 지나며, 열여섯 대가 같은 조합임을 어떤 출력과 시험으로 증명할 것인지가 핵심입니다.",
     ] },
     { id: "black-box", level: "B", title: "2. 계산 경로와 통신 경로를 나눠 봅니다", bridge: "호환성이 한 줄 버전이 아님을 확인했습니다. 어떤 층이 계산과 통신을 각각 떠받치는지 봅니다.", paragraphs: [
       "계산 경로는 프로그램이 사용자 라이브러리를 거쳐 호스트의 장치 드라이버와 가속기를 사용합니다. 통신 경로는 여러 프로세스의 집단 연산이 네트워크 라이브러리, RDMA 사용자 공간, 커널 모듈, NIC 펌웨어를 지나 다른 노드에 닿습니다.",
@@ -674,7 +674,7 @@ export const commissioningAcceptanceData: AiInfrastructureArticleData = {
   ],
   sections: [
     { id: "overview", level: "S", title: "1. 서버 16대에 초록불이 켜졌지만 고객은 인수를 거절했습니다", bridge: "전원과 수량은 맞았지만 완료를 증명할 자료가 없습니다. 계약의 한 문장이 어떤 시험과 파일로 바뀌어야 하는지 추적합니다.", paragraphs: [
-      "(가정) 서버 16대가 모두 켜졌고 GPU도 128개로 보였습니다. 그러나 고객 workload는 목표 시간 안에 끝나지 않았고, cable 하나를 뽑자 여러 rank가 멈췄습니다. 어떤 firmware 조합으로 시험했는지와 직전 정상 결과도 남아 있지 않아 납품 완료에 서명할 수 없었습니다.",
+      "(가정) 서버 16대가 모두 켜졌고 GPU도 128개로 보였습니다. 그러나 고객 workload는 목표 시간 안에 끝나지 않았고, cable 하나를 뽑자 여러 rank(분산 작업에서 GPU마다 하나씩 뜨는 프로세스의 번호)가 멈췄습니다. 어떤 firmware 조합으로 시험했는지와 직전 정상 결과도 남아 있지 않아 납품 완료에 서명할 수 없었습니다.",
       "이 글의 질문은 ‘장비가 동작하는가’보다 좁고 엄격합니다. 계약 전에 정한 기능·성능·장애·운영 조건을 누가 어떤 명령으로 시험하고, 어느 수치를 넘으면 합격이며, 예외와 복구 절차를 어떤 원문 파일로 넘길 것인가를 정합니다.",
     ] },
     { id: "black-box", level: "B", title: "2. 설계 기준이 시험과 인수 증거로 이어집니다", bridge: "완료의 뜻을 증거로 바꿨습니다. 한 요구가 납품까지 어떻게 추적되는지 봅니다.", paragraphs: [

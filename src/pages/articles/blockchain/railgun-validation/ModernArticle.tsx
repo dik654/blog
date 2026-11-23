@@ -67,7 +67,7 @@ export default function ModernArticle() {
       <section id="baseline" className="space-y-5 scroll-mt-20">
         <h2 className="break-keep text-2xl font-bold">가장 작은 기준선</h2>
         <RailgunNoteStateViz />
-        <p>Tree 0의 leaf 23에 값 10인 note를 만들고 root R100을 고정합니다. Private transfer로 값 6인 수신 note와 값 4인 거스름 note를 만든 뒤 아래 세 receipt를 같은 run ID로 남깁니다.</p>
+        <p>Tree 0의 leaf 23에 값 10인 note를 만들고 root R100을 고정합니다. 격리한 test chain에서 보낸 쪽 지갑은 이 C₁₀ 하나만 가진 상태로 시작하므로 시작 잔액은 10입니다. Private transfer로 값 6인 수신 note와 값 4인 거스름 note를 만든 뒤 아래 세 receipt를 같은 run ID로 남깁니다.</p>
         <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-3">
           {[
             ["Proof receipt", "R100 · H(boundParams) · N₂₃ · C₆ · C₄ · verify PASS"],

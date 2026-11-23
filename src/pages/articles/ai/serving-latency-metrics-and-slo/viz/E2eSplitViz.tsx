@@ -23,7 +23,7 @@ export default function E2eSplitViz() {
   return (
     <VizFrame
       eyebrow="E2E 나누기"
-      title="응답이 길어지면 전체 시간의 대부분은 간격의 합입니다"
+      title="이 가정에서는 응답이 길어지면 전체 시간의 대부분이 간격의 합입니다"
       description={`막대 하나가 요청 하나의 E2E(마지막 토큰까지의 시간)입니다. 회색은 첫 토큰까지의 TTFT, 파랑은 그 뒤 간격 n−1개의 합(간격 수 × 평균 간격 TPOT)입니다. 가로축은 0–${AXIS}초입니다.`}
       note="네 경우 모두 본문 7절의 설명용 가정 숫자이며 장비 실측이 아닙니다."
     >

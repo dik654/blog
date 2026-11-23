@@ -17,7 +17,7 @@ const SCENES = [
   {
     label: "계수마다 thread 하나라면",
     summary: "h₀ thread에는 h₁이 아직 없음",
-    note: "계수 a₂·a₁·a₀에 thread를 하나씩 주어 동시에 시작해도 h₀ thread는 h₁이, h₁ thread는 h₂가 필요합니다. 원래 계수만으로는 h₀를 h₁과 동시에 계산할 수 없으므로, “계수마다 thread 하나”로 단순 분할하면 recurrence가 깨집니다.",
+    note: "계수 a₂·a₁·a₀에 thread를 하나씩 주어 동시에 시작해도 h₀ thread는 h₁이, h₁ thread는 h₂가 필요합니다. Horner 점화식 안에서는 원래 계수만으로 h₀를 h₁과 동시에 계산할 수 없으므로, “계수마다 thread 하나”로 단순 분할하면 recurrence가 깨집니다.",
   },
   {
     label: "같은 사슬이 몫도 만듭니다",

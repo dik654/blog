@@ -15,7 +15,7 @@ export const codeRefs: Record<string, CodeRef> = {
     path: "PQClean/crypto_sign/ml-dsa-44/clean/sign.c", code: sign, lang: "c", highlight: [133, 194],
     desc: "같은 고정본의 ML-DSA-44. y 샘플링→Ay→challenge→z→거절→hint 순서입니다. 작은 행렬 예제의 q17과 실제 표준의 q8380417을 구분합니다.",
     annotations: [
-      { lines: [135, 151], color: "sky", note: "매 시도 새 y로 Ay를 만들고 그 높은 부분과 메시지 요약을 해시해 challenge를 만듭니다." },
+      { lines: [135, 155], color: "sky", note: "매 시도 새 y로 Ay를 만들고 그 높은 부분과 메시지 요약을 해시해 challenge를 만듭니다." },
       { lines: [158, 175], color: "amber", note: "z=y+c·s1의 크기와 남은 낮은 부분의 크기를 검사하여 허용 범위를 벗어나면 다시 시작합니다." },
       { lines: [177, 194], color: "emerald", note: "공개 키의 반올림 차이를 복원할 힌트를 만들고 힌트 수까지 제한한 뒤 서명을 포장합니다." },
     ],

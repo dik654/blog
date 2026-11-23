@@ -1,7 +1,8 @@
 import VizFrame from "@/components/viz/VizFrame";
 
 /**
- * 본문 대응: #names — 일곱 장부가 각각 적는 것, 그리고 모든 장부에 공통으로 있는 세 칸.
+ * 본문 대응: #names — 일곱 장부가 각각 적는 것, 모든 장부에 공통으로 있는 세 칸,
+ * 그리고 전기요금 예에서 장부끼리 이어지는 길(정치·법 → 예산 → 생산 → 가계).
  * 공식 통계 분류가 아니라 이 글의 분석 틀입니다.
  */
 const LEDGERS = [
@@ -15,13 +16,19 @@ const LEDGERS = [
 ] as const;
 const BLANKS = ["결정권자", "돈을 내는 사람", "손실을 받는 사람"] as const;
 const GRID = "sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]";
+const POWER_CHAIN = [
+  { ledger: "정치·법", item: "요금 결정" },
+  { ledger: "예산", item: "보조금" },
+  { ledger: "생산", item: "발전 비용" },
+  { ledger: "가계", item: "요금" },
+] as const;
 
 export default function SevenLedgersViz() {
   return (
     <VizFrame
       eyebrow="국가의 일곱 장부"
-      title="일곱 장부는 적는 내용이 달라도 빈칸 세 개는 같습니다"
-      description="공식 통계 분류가 아니라 이 글의 분석 틀입니다. 점선 칸은 실제 나라를 읽을 때 채울 자리입니다."
+      title="일곱 장부는 따로 적고, 한 결정이 장부를 건너 이어집니다"
+      description="공식 통계 분류가 아니라 이 글의 분석 틀입니다. 점선 칸은 실제 나라를 읽을 때 채울 자리이고, 아래 줄은 전기요금 예에서 장부가 이어지는 길입니다."
     >
       <div className="min-w-0">
         <div className={`grid gap-x-4 ${GRID}`}>
@@ -43,6 +50,25 @@ export default function SevenLedgersViz() {
             </li>
           ))}
         </ul>
+        <div className="mt-4 rounded-md border border-border/70 p-3">
+          <p className="text-[11px] font-bold leading-4 text-primary">전기요금 예: 장부를 건너가는 화살표</p>
+          <ol className="mt-2 flex flex-col items-stretch gap-1 sm:flex-row sm:items-center sm:gap-0">
+            {POWER_CHAIN.map((step, i) => (
+              <li key={step.ledger} className="flex min-w-0 flex-col items-center sm:flex-1 sm:flex-row">
+                <div className="w-full min-w-0 rounded border border-border px-2 py-1.5 text-center">
+                  <p className="text-xs font-bold leading-5">{step.ledger}</p>
+                  <p className="text-[11px] leading-4 text-muted-foreground">{step.item}</p>
+                </div>
+                {i < POWER_CHAIN.length - 1 && (
+                  <span aria-hidden="true" className="px-1 text-sm leading-5 text-primary">
+                    <span className="sm:hidden">↓</span>
+                    <span className="hidden sm:inline">→</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </VizFrame>
   );

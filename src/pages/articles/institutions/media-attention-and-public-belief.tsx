@@ -114,7 +114,7 @@ export default function MediaAttentionAndPublicBeliefArticle() {
         <h2 className="mb-6 text-2xl font-bold">7 · 같은 관심을 가진 비교 대상이 없으면 원인을 확정하기 어렵습니다</h2>
         <CompareArmsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다.</p>
+          <p className="leading-8">광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다.</p>
         </div>
         <CausalForksViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">

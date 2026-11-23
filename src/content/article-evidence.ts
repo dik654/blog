@@ -18122,13 +18122,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "EIP-7773 · Glamsterdam",
       href: "https://eips.ethereum.org/EIPS/eip-7773",
-      note: "7732·7928의 예정 목록과 활성화 상태. 2026-10-09 기준 EIP-7773은 Review이고 메인넷 활성화 칸은 비어 있습니다. 메인넷 적용 여부는 별도로 확인합니다. 확인일 2026-10-09.",
+      note: "7732·7928의 예정 목록과 활성화 상태. 2026-11-21 기준 EIP-7773은 여전히 Review이고 메인넷 활성화 칸은 비어 있습니다. 메인넷 적용 여부는 별도로 확인합니다. 확인일 2026-11-21.",
     },
     {
       kind: "공식 문서",
       label: "EIP-7732 · ePBS",
       href: "https://eips.ethereum.org/EIPS/eip-7732",
-      note: "제안·제작 분리와 자료 도착 확인, 실행 검증의 시간 분리를 설명합니다. 2026-10-06에 Review에서 Last Call(마감 2026-11-01)로 바뀐 제안입니다. 확인일 2026-10-09.",
+      note: "제안·제작 분리와 자료 도착 확인, 실행 검증의 시간 분리를 설명합니다. 2026-10-06에 Review에서 Last Call(마감 2026-11-01)로 바뀐 제안입니다. 2026-11-21 기준 마감이 지났지만 여전히 Last Call이고 마감일 표기도 그대로입니다. 확인일 2026-11-21.",
     },
     {
       kind: "공식 문서",
@@ -18146,7 +18146,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "EIP-7928 · Block-Level Access Lists",
       href: "https://eips.ethereum.org/EIPS/eip-7928",
-      note: "실제 접근·변화의 기록, 인덱스와 검증 조건을 설명합니다. 제안의 성능 가능성과 실측은 구분합니다. 2026-10-06부터 Last Call(마감 2026-11-01). 확인일 2026-10-09.",
+      note: "실제 접근·변화의 기록, 인덱스와 검증 조건을 설명합니다. 제안의 성능 가능성과 실측은 구분합니다. 2026-10-06부터 Last Call(마감 2026-11-01). 2026-11-21 기준 마감이 지났지만 여전히 Last Call이고 마감일 표기도 그대로입니다. 확인일 2026-11-21.",
     },
   ],
   "ai/world-model-latent-planning": [

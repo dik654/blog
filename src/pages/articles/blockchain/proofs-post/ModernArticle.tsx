@@ -350,8 +350,8 @@ export default function ModernPoSt() {
               reserve의 critical path를 뺍니다.
             </>
           }
-          formula={String.raw`S=t_{close}-t_{now}-(T_q+T_{gen}+T_{submit}+T_{conf}+R)`}
-          annotatedFormula={String.raw`\underbrace{S}_{\text{deadline slack}}=\underbrace{t_{close}-t_{now}}_{\text{남은 시간}}-(\underbrace{T_q+T_{gen}}_{\text{대기·proof 생성}}+\underbrace{T_{submit}+T_{conf}}_{\text{제출·confidence}}+\underbrace{R}_{\text{retry reserve}})`}
+          formula={String.raw`S_{slack}=t_{close}-t_{now}-(T_q+T_{gen}+T_{submit}+T_{conf}+R)`}
+          annotatedFormula={String.raw`\underbrace{S_{slack}}_{\text{deadline slack}}=\underbrace{t_{close}-t_{now}}_{\text{남은 시간}}-(\underbrace{T_q+T_{gen}}_{\text{대기·proof 생성}}+\underbrace{T_{submit}+T_{conf}}_{\text{제출·confidence}}+\underbrace{R}_{\text{retry reserve}})`}
           operations={[
             {
               expression: String.raw`t_{close}-t_{now}`,
@@ -365,13 +365,13 @@ export default function ModernPoSt() {
               annotation: [
                 "queue·생성·제출·confidence·retry 합",
                 "겹치는 단계는 critical path로 보정",
-                "S≤0이면 proof가 valid해도 release 불가",
+                "S_slack≤0이면 proof가 valid해도 release 불가",
               ],
             },
           ]}
           terms={[
             {
-              symbol: "S",
+              symbol: "S_{slack}",
               name: "Deadline slack",
               description: "양수여야 하는 남은 완료 여유입니다.",
             },
@@ -418,7 +418,7 @@ export default function ModernPoSt() {
             "Epoch-to-time과 deadline close는 pinned network-version actor state에서 읽습니다.",
             "겹치는 단계는 단순 합이 아니라 실제 critical-path wall time으로 보정합니다.",
           ]}
-          interpretation="S가 0 이하라면 cryptographic proof가 valid해도 deadline job은 release할 수 없습니다. 고정 생성 시간 대신 동일 profile의 실측 분포를 사용합니다."
+          interpretation="S_slack이 0 이하라면 cryptographic proof가 valid해도 deadline job은 release할 수 없습니다. 고정 생성 시간 대신 동일 profile의 실측 분포를 사용합니다."
         />
         <div id="paper-lotus-windowpost">
           <CitationBlock

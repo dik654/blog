@@ -82,7 +82,7 @@ export default function ChainOrderCostViz() {
   return (
     <SceneShell
       eyebrow="곱하는 묶음의 순서"
-      title="같은 결과라도 중간 표가 크면 곱셈이 10배로 늘어납니다"
+      title="이 예에서는 중간 표가 크면 곱셈이 10배로 늘어납니다"
       description="a×b 표와 b×c 표의 일반적인 밀집 곱은 결과 a×c의 각 칸마다 가운데 b개를 곱하므로 곱셈 a×b×c번이 듭니다. 아래 막대는 지금까지 쓴 곱셈 수의 누적입니다."
       ariaLabel="(PQ)R과 P(QR)의 중간 표 크기와 곱셈 수 비교"
       scenes={SCENES}

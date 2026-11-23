@@ -398,6 +398,13 @@ export default function ModernCircomArticle() {
             key hash를 함께 기록합니다. Private witness 값 자체를 manifest에 넣는다는
             뜻은 아닙니다.
           </p>
+
+          <p>
+            Public schema도 source에서 따로 떨어진 파일이 아닙니다. Public signal의
+            이름과 순서는 source가 정하므로, source를 고치면서 public signal 이름·순서를
+            바꿨다면 key뿐 아니라 schema도 stale입니다. Schema를 다시 만들지 않으면
+            verifier API가 같은 숫자를 다른 필드로 읽습니다.
+          </p>
         </section>
 
         <section id="proof-flow" className="space-y-6 scroll-mt-20">

@@ -216,7 +216,7 @@ export const collateralOptimizationData: DerivativeDeepArticleData = {
 export const ccpDefaultManagementData: DerivativeDeepArticleData = {
   sections: [
     { id: "overview", level: "S", title: "1. 회원이 부도나면 청산소는 +80의 민감도를 먼저 줄입니다", bridge: "손실 분담표를 쓰기 전에 포지션을 통제하는 장면에서 시작합니다.", paragraphs: [
-      "부도 회원의 포트폴리오가 금리 1bp 움직임에 +80의 손익 민감도를 가진다고 하겠습니다. 청산소가 −60만큼 임시 헤지하면 남은 민감도는 +20입니다.",
+      "부도 회원의 포트폴리오가 금리 1bp(베이시스 포인트, 0.01%p) 움직임에 +80의 손익 민감도를 가진다고 하겠습니다. 청산소가 −60만큼 임시 헤지하면 남은 민감도는 +20입니다.",
       "그다음 포트폴리오를 나눠 다른 회원에게 경매할 수 있습니다. 헤지·분할·경매·고객 포지션 이전과 손실 재원 사용을 정해진 규칙과 시간 안에 연결하는 일이 CCP 부도관리입니다.",
     ] },
     { id: "black-box", level: "B", title: "2. 고객계정·부도 포트폴리오·시장·손실재원을 따로 엽니다", bridge: "한 회원의 부도가 여러 이해관계로 번지는 경로를 봅니다.", paragraphs: [

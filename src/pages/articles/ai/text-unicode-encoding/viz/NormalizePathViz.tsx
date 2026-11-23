@@ -4,7 +4,7 @@ import { Cell, type Tone } from "./TextCells";
 
 /**
  * 본문 대응: #source-normalize — utf8proc_map의 분해·순서 정리·합성·부호화.
- * STABLE·COMPOSE는 10 byte, DECOMPOSE는 14 byte. 가는 고정 원문의 분해 함수에서
+ * STABLE·COMPOSE는 10 byte, DECOMPOSE는 14 byte. 가는 고정 C 원문의 분해 함수에서
  * U+1100, U+1161로 풀린 뒤 합성에서 U+AC00으로 돌아옵니다(codebase/utf8proc.c).
  * 순서 정리 사례 q + U+0307(230) + U+0323(220) → U+0323, U+0307.
  */

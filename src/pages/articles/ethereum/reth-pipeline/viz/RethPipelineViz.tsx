@@ -9,7 +9,7 @@ const NOTES = [
   "Checkpoint 99, target 250, threshold 64라면 다음 범위는 100..163입니다. 이어서 164..227, 마지막으로 228..250을 처리합니다.",
   "Stage는 범위의 output을 쓴 뒤 같은 read-write provider transaction에 checkpoint 163을 저장하고 commit합니다. 시도한 범위나 메모리 진행률은 checkpoint가 아닙니다.",
   "현재 stage가 완료되면 다음 stage의 target은 바로 앞 stage의 checkpoint가 됩니다. 그래서 각 stage의 frontier는 서로 다를 수 있지만 의존 순서를 거슬러 앞서가지는 않습니다.",
-  "Reorg나 잘못된 suffix로 140까지 돌아가야 하면 실행 순서의 반대로 stage를 unwind합니다. 각 stage는 140 이후 output과 checkpoint를 함께 되돌린 뒤 새 branch를 다시 실행합니다.",
+  "Reorg로 140까지 돌아가면 실행 순서의 반대로 stage를 unwind합니다(그림은 조회·보존 stage 생략, 실제로는 Finish부터). 각 stage는 140 이후 output과 checkpoint를 되돌리고 새 branch를 다시 실행합니다.",
 ] as const;
 
 function Cell({ title, body, active = false, warn = false }: { title: string; body: string; active?: boolean; warn?: boolean }) {

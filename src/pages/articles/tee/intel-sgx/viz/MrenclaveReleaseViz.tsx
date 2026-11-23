@@ -43,7 +43,7 @@ const SCENES: readonly Scene[] = [
     label: "예전에 유효했던 quote를 다시 보냄",
     summary: "nonce 불일치 → 지급 0회",
     mode: "replay",
-    note: "서명이 맞는 옛 quote라도 report data의 nonce가 이번 요청과 다르면 freshness에서 떨어지고, 지급은 0회입니다.",
+    note: "서명이 맞는 옛 quote라도 report data의 nonce가 이번 요청과 다르면 freshness에서 떨어지고, 지급은 0회입니다. (가정) collateral과 TCB가 아직 유효한 옛 quote라고 둡니다.",
   },
 ];
 

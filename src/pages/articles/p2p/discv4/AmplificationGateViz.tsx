@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #handshake 둘째 문단 — 공격자가 피해자 주소를 source로 꾸민 작은 FINDNODE를 보내면
  * 큰 NEIGHBORS 응답이 피해자에게 간다. Bob이 그 상대의 최근 12시간 PONG 기록을 요구하면
- * 이 amplification이 줄어든다. 응답 크기는 본문에 수치가 없어 선 굵기로 비례 표시하지 않는다.
+ * 이 amplification이 줄어든다(피해자가 최근 Bob과 PONG을 주고받았다면 막지 못한다). 응답 크기는 본문에 수치가 없어 선 굵기로 비례 표시하지 않는다.
  */
 const SCENES = [
   {
@@ -22,7 +22,7 @@ const SCENES = [
     label: "recent-PONG gate",
     summary: "기록 없음 → NEIGHBORS 안 보냄",
     mode: "gated",
-    note: "Bob은 상대가 자기 PING에 PONG을 돌려준 기록이 최근 12시간 안에 있을 때만 NEIGHBORS를 보냅니다. 이 요청에는 그 기록이 없으므로 답하지 않습니다. 이 gate는 amplification을 줄입니다.",
+    note: "Bob은 상대가 자기 PING에 PONG을 돌려준 기록이 최근 12시간 안에 있을 때만 NEIGHBORS를 보냅니다. 이 요청에는 그 기록이 없으므로 답하지 않습니다. 이 gate는 amplification을 줄입니다. 다만 피해자가 최근 Bob과 PONG을 주고받았다면 이 gate는 막지 못합니다.",
   },
   {
     label: "proof를 마친 Alice",

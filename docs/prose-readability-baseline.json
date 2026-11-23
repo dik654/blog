@@ -98,7 +98,7 @@
       "score": 31
     },
     "ai/lstm-timeseries": {
-      "fingerprint": "8a5eab7d1d815b16",
+      "fingerprint": "aae42e993ee3579d",
       "score": 30
     },
     "ai/multi-agent-implementation": {
@@ -374,7 +374,7 @@
       "score": 19
     },
     "ai/claw-cli": {
-      "fingerprint": "f44f4e4575f5d323",
+      "fingerprint": "2dc8cd144a3258ca",
       "score": 18
     },
     "ai/claw-telemetry": {
@@ -694,8 +694,8 @@
       "score": 10
     },
     "p2p/discv4": {
-      "fingerprint": "a0ad3d341de6166c",
-      "score": 10
+      "fingerprint": "303921772f72c1b6",
+      "score": 6
     },
     "p2p/gossip-fundamentals": {
       "fingerprint": "04c815d48ee0e8ab",
@@ -938,7 +938,7 @@
       "score": 6
     },
     "isms-aml/isms-backup-recovery": {
-      "fingerprint": "52400ad1e92ea50b",
+      "fingerprint": "b900be2583c0043e",
       "score": 6
     },
     "ai/llm-as-a-judge": {

@@ -39,7 +39,7 @@ return <div className="space-y-16">
 <section id="why" data-teach-level="2" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">5. 시간만 더하면 두 가열 상태의 차이를 놓칩니다</h2>
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">같은 시간이라도 원자가 움직이기 쉬운 조건에서는 더 많이 퍼집니다. 따라서 첫 3600초와 다음 1800초를 단순히 합친 5400초만으로는 결과를 구할 수 없습니다. 각 상태에서 퍼지기 쉬운 정도를 시간에 곱해야 합니다.</p></div><BudgetSquaresViz /><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">
-            이 곱의 단위는 길이의 제곱입니다. 그래서 두 단계의 곱끼리는 더할 수 있지만 각각 계산한 길이 120 nm와 다른 길이를 그대로 더하지는 않습니다. 합을 구한 다음 제곱근을
+            이 곱의 단위는 길이의 제곱입니다. 그래서 두 단계의 곱끼리는 더할 수 있지만 각각 계산한 길이 120 nm와 다른 길이를 그대로 더하지는 않습니다. 두 번째 단계만 따로 계산한 길이 약 170 nm를 120 nm에 더하면 약 290 nm가 되어, 곱을 더해 얻는 약 208 nm와 다릅니다. 합을 구한 다음 제곱근을
             취하는 순서가 필요합니다.
           </p></div>
 </section>

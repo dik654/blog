@@ -25,7 +25,7 @@ const SCENES = [
   {
     label: "원하는 상태 저장",
     summary: "쓰기: replicas 3",
-    note: "사용자는 replicas: 3이라는 원하는 상태를 API에 저장할 뿐입니다. 이 시점에는 세 번째 Pod 객체도, 실행할 Node도, 요청 주소도 아직 기록되어 있지 않습니다.",
+    note: "Pod 2개가 돌던 Deployment에 대해 사용자는 replicas: 3이라는 원하는 상태를 API에 저장할 뿐입니다. 이 시점에는 세 번째 Pod 객체도, 실행할 Node도, 요청 주소도 아직 기록되어 있지 않습니다.",
   },
   {
     label: "controller가 Pod 객체를 기록",

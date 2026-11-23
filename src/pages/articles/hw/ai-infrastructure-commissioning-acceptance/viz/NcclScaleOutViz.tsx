@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #source — node 상태 → … → multi-node NCCL test로 범위를 넓힌다.
  * depthData 실물 2: pair(-N2) → 4-node group(-N4) → 마지막에 -N16. 격리 예시 출력: 2 node pass, dgx-07이 든 4-node group fail,
- * rank 29 NET/IB timeout, 한 link의 port counter 증가. 재부팅 전에 log·counter 보존, group을 반으로 줄이거나 node를 교차 대체해 endpoint·fabric 경계를 좁힌다.
+ * rank 21 NET/IB timeout(노드당 GPU 8개로 순서대로 번호를 매긴 가정에서 21//8=2 → 묶음의 세 번째 노드 dgx-07), 한 link의 port counter 증가. 재부팅 전에 log·counter 보존, group을 반으로 줄이거나 node를 교차 대체해 endpoint·fabric 경계를 좁힌다.
  * 노드 이름 dgx-01~16과 묶음 순서는 그림을 위한 가정.
  */
 const NODE_IDS = Array.from({ length: 16 }, (_, index) => String(index + 1).padStart(2, "0"));
@@ -26,7 +26,7 @@ const SCENES = [
   {
     label: "4노드 묶음",
     summary: "dgx-07이 든 묶음만 실패",
-    note: "같은 command shape를 -N4로 넓히자 dgx-07이 든 묶음에서 rank 29가 NET/IB timeout을 냈고 한 link의 port counter가 올랐습니다(예시 출력). rank는 GPU 프로세스 번호, NET/IB는 InfiniBand를 거치는 NCCL 경로입니다. 아직 어느 노드 탓인지는 모릅니다.",
+    note: "같은 command shape를 -N4로 넓히자 dgx-07이 든 묶음에서 rank 21이 NET/IB timeout을 냈고 한 link의 port counter가 올랐습니다(예시 출력). 아직 어느 노드 탓인지는 모릅니다.",
   },
   {
     label: "재부팅 전에 보존",
@@ -36,7 +36,7 @@ const SCENES = [
   {
     label: "범위 좁히기",
     summary: "A 반으로 줄이기 또는 B 교차 대체",
-    note: "실패한 묶음을 반으로 줄여 다시 돌리거나(A), 노드를 정상 묶음의 노드와 바꿔 넣어(B) endpoint(노드·NIC) 쪽인지 fabric(스위치·케이블) 쪽인지 좁힙니다. 바꿀 노드는 그림을 위한 가정입니다.",
+    note: "실패한 묶음을 반으로 줄여 다시 돌리거나(A), 노드를 정상 묶음의 노드와 바꿔 넣어(B) endpoint 쪽인지 fabric 쪽인지 좁힙니다. 바꿀 노드는 그림을 위한 가정입니다.",
   },
   {
     label: "16노드 collective",
@@ -48,7 +48,7 @@ const SCENES = [
 const LOGS: readonly (readonly string[])[] = [
   ["nvsm show health", "nvsm stress-test --force", "→ 16/16 node 통과 (가정)"],
   ["srun -N2 … all_reduce_perf_mpi", "2 node pass", "(예시 출력 — 실측 아님)"],
-  ["srun -N4 … all_reduce_perf_mpi", "4 node group containing dgx-07 fail", "rank 29 NET/IB timeout", "port counter increment on one link"],
+  ["srun -N4 … all_reduce_perf_mpi", "4 node group containing dgx-07 fail", "rank 21 NET/IB timeout", "port counter increment on one link"],
   ["보존: host/rank log", "보존: counter snapshot", "그다음에 재부팅·교체"],
   ["A · 반으로: dgx-05·06 / dgx-07·08 다시 실행", "B · 교차 대체: dgx-07 ↔ dgx-03 (가정)", "→ endpoint와 fabric 경계를 좁힘"],
   ["srun -N16 … all_reduce_perf_mpi", "validation errors 0 · transport: NET/IB", "busbw: 규모별 baseline 허용범위 안"],

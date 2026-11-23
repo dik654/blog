@@ -3,11 +3,13 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #audit-remediation "결함이 나오면 증상만 수정하지 않습니다" 두 문단.
  * 퇴직자 한 명의 활성 계정 → HR event 누락 원인 → 전체 퇴직자 모집단·API key·VPN certificate 재대조
- * → 원래 표본과 확장 표본 재검증 → 종결 기록. 퇴직자 수·표본 수는 칸을 그리기 위한 가정.
+ * → 원래 표본과 확장 표본(퇴직자 6명 중 추가 3명, 가정) 재검증 → 종결 기록.
+ * 퇴직자 수·표본 수는 칸을 그리기 위한 가정이며, 확장 표본은 전수 대조와 달리 일부 칸만 칠한다.
  */
 const PEOPLE = ["퇴직자 1", "퇴직자 2", "퇴직자 3", "퇴직자 4", "퇴직자 5", "퇴직자 6"] as const;
 const CREDS = ["계정", "API key", "VPN cert"] as const;
 const SAMPLE = [0, 2, 4] as const;
+const EXTENDED = [1, 3, 5] as const;
 const FOUND = 2;
 
 const SCENES = [
@@ -28,8 +30,8 @@ const SCENES = [
   },
   {
     label: "재검증과 종결",
-    summary: "원래 표본 + 확장 표본",
-    note: "수정, 보상통제, 재발방지를 정한 뒤 원래 표본과 확장 표본으로 다시 검증합니다. 종결 기록에는 owner, 완료일, 검증자, 잔여위험을 남깁니다.",
+    summary: "원래 표본 + 추가 3명",
+    note: "수정, 보상통제, 재발방지를 정한 뒤 원래 표본과 확장 표본(퇴직자 6명 중 추가 3명, 가정)으로 다시 검증합니다. 확장 표본은 전수 대조가 아니어서 표본 밖 칸이 남습니다. 종결 기록에는 owner, 완료일, 검증자, 잔여위험을 남깁니다.",
   },
 ] as const;
 
@@ -39,7 +41,8 @@ function cellState(active: number, person: number, cred: number) {
   if (active === 0) return isFound ? "found" : inSample ? "checked" : "idle";
   if (active === 1) return isFound ? "fixed" : inSample ? "checked" : "idle";
   if (active === 2) return isFound ? "fixed" : "probe";
-  return isFound || inSample ? "recheck" : "recheck-ext";
+  if (isFound || inSample) return "recheck";
+  return (EXTENDED as readonly number[]).includes(person) ? "recheck-ext" : "outside";
 }
 
 const CELL = {
@@ -50,6 +53,7 @@ const CELL = {
   probe: { cls: "border border-dashed border-primary text-primary", text: "조사 대상" },
   recheck: { cls: "border-2 border-primary bg-primary/[0.08] font-semibold", text: "원래 표본" },
   "recheck-ext": { cls: "border border-primary/70 bg-primary/[0.04]", text: "확장 표본" },
+  outside: { cls: "border border-border/60 text-muted-foreground/60", text: "표본 밖" },
 } as const;
 
 export default function RemediationReachViz() {
@@ -57,7 +61,7 @@ export default function RemediationReachViz() {
     <SceneShell
       eyebrow="결함 보완"
       title="결함 하나를 고치는 데서 멈추지 않고 같은 원인이 닿은 범위를 다시 대조합니다"
-      description="행은 퇴직자, 열은 그 사람에게 발급됐던 접근 수단입니다. 퇴직자 6명과 표본 3명은 칸을 그리기 위한 가정입니다."
+      description="행은 퇴직자, 열은 그 사람에게 발급됐던 접근 수단입니다. 퇴직자 6명, 표본 3명, 확장 표본 추가 3명은 칸을 그리기 위한 가정입니다."
       ariaLabel="퇴직자 계정 결함을 표본에서 찾고 영향 범위로 넓혀 재검증하는 네 장면"
       scenes={SCENES}
       render={(active) => (

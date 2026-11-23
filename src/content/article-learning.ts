@@ -30923,7 +30923,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "Teacher가 쓴 완성 문장을 student의 사전으로 다시 띄어 써서 다음 조각 예측 문제로 학습합니다.",
         workedExample:
-          "Teacher response string을 student tokenizer가 u1…uL로 나누고 prompt mask 0·assistant response mask 1로 sequence NLL을 계산합니다.",
+          "Prompt와 teacher response string을 student template로 직렬화한 한 줄을 student tokenizer가 u1…uL로 나누고 prompt mask 0·assistant response mask 1로 sequence NLL을 계산합니다.",
         boundary:
           "Teacher의 token별 전체 distribution은 전달되지 않고 선택한 decoding output·system prompt·filter policy가 supervision이 됩니다.",
       },
@@ -51697,7 +51697,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "도착한 event를 화면에 즉시 덧칠하기보다 이전 state와 다음 event에서 다음 state를 계산하는 규칙입니다.",
         workedExample:
-          "Sequence 7을 적용한 뒤 duplicate 7은 무시하고 9가 오면 8의 gap을 복구한 후 text와 tool 상태를 갱신합니다.",
+          "Sequence 7을 적용한 뒤 duplicate 7은 무시하고, 9가 오면 9는 보류한 채 빠진 8을 replay로 받아 적용한 뒤 9를 이어서 적용해 text와 tool 상태를 갱신합니다.",
         boundary:
           "화면 reducer의 determinism은 network exactly-once, tool rollback이나 모든 Unicode terminal 폭을 보장하지 않습니다.",
       },
@@ -171384,8 +171384,8 @@ export const ARTICLE_LEARNING: Readonly<
         level: "advanced",
         question: "테스트넷 활성화 전후에 필요한 운영 검증 자료를 설계하세요.",
         answerChecklist: [
-          "네트워크·실행 및 합의 클라이언트 릴리스·fork 설정을 고정합니다.",
-          "활성화 직전·직후 블록과 거래, 클라이언트 결과 일치, 동기화·재조직·장애 로그를 보존합니다.",
+          "네트워크와 실행·합의 클라이언트 쌍 두 벌(서로 다른 실행 클라이언트 구현)의 릴리스·fork 설정을 고정합니다.",
+          "활성화 직전·직후 블록과 거래, 서로 다른 두 실행 클라이언트 구현의 결과 일치, 동기화·재조직·장애 로그를 보존합니다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: [
@@ -233431,7 +233431,7 @@ export const ARTICLE_LEARNING: Readonly<
         "sectionId": "mechanism",
         "intuition": "광고 1천 회 노출 뒤 20번 클릭과 2건 구매가 기록됐다고 놓습니다(가정). 노출 기준 클릭 비율은 20÷1,000=2%, 클릭 기준 구매 비율은 2÷20=10%입니다. 플랫폼은 약정대로 노출을 제공해 1만 원을 받고 광고주는 상품 판매의 결과를 봅니다.",
         "workedExample": "광고 1천 회 노출 뒤 20번 클릭과 2건 구매가 기록됐다고 놓습니다(가정). 노출 기준 클릭 비율은 20÷1,000=2%, 클릭 기준 구매 비율은 2÷20=10%입니다. 플랫폼은 약정대로 노출을 제공해 1만 원을 받고 광고주는 상품 판매의 결과를 봅니다.",
-        "boundary": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다."
+        "boundary": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다."
       },
       {
         "id": "media-revenue-incentive",
@@ -233443,7 +233443,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         "id": "belief-causality-boundary",
         "sectionId": "limits",
-        "intuition": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다.",
+        "intuition": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다.",
         "workedExample": "시장 이야기 역시 같은 순서로 읽습니다. 게시물 증가, 노출, 믿음의 변화, 실제 주문과 자금 유입을 각각 관측해야 합니다. 주가가 오른 뒤 사람들이 글을 더 찾는 반대 방향도 가능합니다.",
         "boundary": "실제 검증에서는 원문과 발표일, 반대 자료, 주문과 자금의 변화를 나눠 기록합니다. 1천 회의 노출과 2건 구매를 전체 여론이나 지속적인 믿음의 변화로 확대하지 않습니다."
       }
@@ -243238,7 +243238,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "자연 원인 단계에서 열·가연성·산소를 가까운 설명에 넣습니다.",
         workedExample:
-          "불과 솜의 접촉과 함께 신이 연소 사건을 창조한다는 모형을 검토합니다.",
+          "신이 불과 솜의 접촉과 연소 두 사건을 함께 창조한다는 모형을 검토합니다.",
         boundary:
           "아슈아리·무타질라를 비롯한 여러 칼람 입장을 하나의 우인론으로 묶을 수 없습니다.",
       },

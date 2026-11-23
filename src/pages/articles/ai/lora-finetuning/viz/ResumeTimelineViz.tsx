@@ -3,7 +3,8 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #checkpoint-resume — (가정) 2,000번째 갱신 목표, 1,800번째 갱신 직후 worker 종료.
  * 예시 출력: 정상 step 1800→1801, lr 1.200e-05→1.199e-05, cursor 57,600→57,632.
- * 실패 step 1800→1, lr 2.000e-04, cursor 0, optimizer state missing.
+ * 실패 step 1800→1, lr 2.000e-04, cursor 57,600→32, optimizer state missing.
+ * 두 예시 모두 첫 갱신 한 번 뒤의 값이라, 실패 쪽 cursor도 0에서 32만큼 나아간 자리다.
  * cursor는 갱신 한 번에 57,632−57,600 = 32씩 늘고 57,600 = 1,800×32와도 맞는다.
  * cursor 축 끝 64,000 = 2,000×32는 같은 속도가 이어진다는 가정.
  */
@@ -36,11 +37,11 @@ const SCENES = [
   },
   {
     label: "weight만 읽고 재개",
-    summary: "step 1 · cursor 0 · lr 2.000e-04",
-    note: "Weight는 1,800번째 갱신까지 배운 값에서 한 번 더 갱신됐는데 step은 1로, data 위치는 0으로 돌아갔습니다. learning rate는 처음 값으로 돌아갔고, 이미 본 57,600개 위치(빨간 구간)를 다시 읽습니다. 파일은 복구됐지만 진행 상태는 복구되지 않았습니다.",
+    summary: "step 1 · cursor 32 · lr 2.000e-04",
+    note: "Weight는 1,800번째 갱신까지 배운 값에서 한 번 더 갱신됐는데 step은 1로 돌아갔고, data 위치도 0부터 다시 읽기 시작해 첫 갱신 뒤 32에 있습니다. learning rate는 처음 값으로 돌아갔고, 이미 본 57,600개 위치(빨간 구간)를 다시 읽습니다. 파일은 복구됐지만 진행 상태는 복구되지 않았습니다.",
     weight: 1801,
     step: 1,
-    cursor: 0,
+    cursor: 32,
     lr: "2.000e-04",
     lrNote: "처음 값으로 돌아감",
     reread: true,

@@ -46,31 +46,32 @@ export default function SequenceDistillationArticle() {
           question="Teacher response를 student가 실제로 학습하는 loss는 무엇인가?"
           idea={
             <>
-              Teacher text를 student token으로 다시 나누고, prompt는 context로만
-              사용하며 response token의 conditional likelihood만 높입니다.
+              Prompt와 teacher text를 student template로 한 줄에 이어 붙여
+              student token으로 다시 나누고, prompt는 앞 문맥으로만 쓰며 응답
+              위치의 conditional likelihood만 높입니다.
             </>
           }
-          formula={String.raw`c=\operatorname{Tok}_s(x),\qquad L_{\rm seq}=-\sum_{t=1}^{L_s}m_t\log p_s(u_t\mid u_{<t},c)`}
-          annotatedFormula={String.raw`\begin{aligned}c&=\underbrace{\operatorname{Tok}_s(x)}_{\text{prompt를 student token으로 encode}}\\[4pt]u_{1:L_s}&=\underbrace{\operatorname{Tok}_s(y_t)}_{\text{teacher text를 student target으로 분할}}\\[4pt]\ell_t&=\underbrace{-m_t\log p_s(u_t\mid u_{<t},c)}_{\text{response 위치만 likelihood 학습}}\\[4pt]L_{\rm seq}&=\underbrace{\sum_t\ell_t}_{\text{유효 target token loss 합}}\end{aligned}`}
+          formula={String.raw`u_{1:L}=\operatorname{Tok}_s(\operatorname{serialize}(x,y_t)),\qquad L_{\rm seq}=-\sum_{t=1}^{L}m_t\log p_s(u_t\mid u_{<t})`}
+          annotatedFormula={String.raw`\begin{aligned}u_{1:L}&=\underbrace{\operatorname{Tok}_s(\operatorname{serialize}(x,y_t))}_{\text{prompt·teacher 응답을 template로 이은 한 줄을 student token으로 분할}}\\[4pt]m_t&=\underbrace{\mathbb 1[\,u_t\text{가 응답 위치}\,]}_{\text{응답만 1, template 표지·prompt·padding은 0}}\\[4pt]\ell_t&=\underbrace{-m_t\log p_s(u_t\mid u_{<t})}_{\text{prompt는 }u_{<t}\text{ 안의 문맥으로만 쓰임}}\\[4pt]L_{\rm seq}&=\underbrace{\sum_{t=1}^{L}\ell_t}_{\text{mask 1 위치의 loss 합}}\end{aligned}`}
           operations={[
             {
-              expression: String.raw`\operatorname{Tok}_s(y_t)`,
+              expression: String.raw`\operatorname{Tok}_s(\operatorname{serialize}(x,y_t))`,
               annotation: [
-                "teacher 문자열을 student vocabulary로 다시 나눠",
-                "호환 가능한 target ids 생성",
+                "prompt와 teacher 문자열을 student template로 이어 붙인 뒤",
+                "student vocabulary로 다시 나눈 한 줄의 ids 생성",
               ],
             },
             {
-              expression: String.raw`m_t\log p_s(u_t\mid u_{<t},c)`,
+              expression: String.raw`m_t\log p_s(u_t\mid u_{<t})`,
               annotation: [
-                "student가 실제 target token에 준 log probability를 읽고",
-                "mask로 prompt·padding 위치를 제거",
+                "student가 각 위치의 실제 token에 준 log probability를 읽고",
+                "mask로 template 표지·prompt·padding 위치를 제거",
               ],
             },
             {
-              expression: String.raw`\sum_t\ell_t`,
+              expression: String.raw`\sum_{t=1}^{L}\ell_t`,
               annotation: [
-                "유효 response token의 loss를 모아",
+                "mask 1인 응답 위치의 loss만 모아",
                 "한 sequence training objective 생성",
               ],
             },
@@ -87,20 +88,26 @@ export default function SequenceDistillationArticle() {
               description: "Teacher가 생성한 response 문자열입니다.",
             },
             {
-              symbol: "u_t",
-              name: "student target token",
+              symbol: "serialize",
+              name: "student chat template",
               description:
-                "Teacher text를 student tokenizer로 나눈 token입니다.",
+                "역할 표지와 순서를 정해 prompt와 teacher 응답을 한 줄로 이어 붙입니다.",
+            },
+            {
+              symbol: "u_t",
+              name: "student token",
+              description:
+                "직렬화한 줄을 student tokenizer로 나눈 t번째 token입니다. Template 표지·prompt·응답·padding을 모두 포함합니다.",
             },
             {
               symbol: "m_t",
               name: "loss mask",
-              description: "학습 위치는 1, context·padding은 0입니다.",
+              description: "응답(학습) 위치는 1, template 표지·prompt·padding은 0입니다.",
             },
             {
-              symbol: "L_s",
-              name: "student target length",
-              description: "Retokenize·truncate 뒤 token 수입니다.",
+              symbol: "L",
+              name: "serialized length",
+              description: "직렬화·truncate·padding 뒤 전체 줄의 token 수입니다.",
             },
           ]}
           assumptions={[

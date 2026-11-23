@@ -7,7 +7,7 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   { label: "자연 인과 모형", summary: "만들어진 사물에도 실제 인과 능력", note: "가까운 원인은 결과를 바로 일으키는 원인, 궁극 원인은 그 질서 전체가 기대는 원인입니다. 이 모형에서 신은 궁극 원인이 될 수 있습니다." },
-  { label: "우인론적 모형", summary: "신이 접촉과 함께 연소를 창조", note: "우인론은 사물의 접촉을 계기로 삼아 신이 결과를 만든다고 보는 설명입니다. 불과 솜의 접촉은 연소를 스스로 필연적으로 만들지 않습니다." },
+  { label: "우인론적 모형", summary: "신이 접촉과 연소 두 사건을 함께 창조", note: "우인론은 함께 일어나는 두 사건을 모두 신이 창조한다고 보는 설명입니다. 불과 솜의 접촉도 신이 창조하며, 그 접촉이 연소를 스스로 필연적으로 만들지는 않습니다." },
   { label: "젖은 솜 앞에서", summary: "조사는 같이, 형이상학은 따로", note: "두 모형 모두 젖은 솜이 왜 안 타는지 조건을 조사할 수 있습니다. 다른 것은 자연의 힘과 기적 가능성을 설명하는 형이상학입니다." },
 ] as const;
 
@@ -32,7 +32,7 @@ export default function TwoModelsViz() {
     <SceneShell
       eyebrow="인과의 힘을 두는 자리"
       title="같은 연소를 두고 화살표를 다른 곳에 긋습니다"
-      description="첫 두 장면에서 실선 화살표는 그 모형에서 결과를 일으키는 쪽입니다."
+      description="첫 두 장면에서 실선 화살표는 그 모형에서 사건을 일으키는 쪽입니다."
       ariaLabel="자연 인과 모형과 우인론적 모형의 화살표 비교, 젖은 솜 조건 조사"
       scenes={SCENES}
       render={(active) => (
@@ -60,9 +60,10 @@ export default function TwoModelsViz() {
               <Box x={120} y={4} w={120} h={34} lines={["신"]} color={ACCENT} bold />
               <Box x={14} y={136} w={124} h={36} lines={["불과 솜의 접촉"]} />
               <Box x={258} y={136} w={86} h={36} lines={["연소"]} color={ACCENT} bold />
+              <Arrow x1={150} y1={38} x2={76} y2={136} color={ACCENT} />
               <Arrow x1={210} y1={38} x2={290} y2={136} color={ACCENT} />
-              <text x={268} y={76} fontSize={11} fontWeight={700} fill={ACCENT}>접촉과 함께</text>
-              <text x={268} y={92} fontSize={11} fontWeight={700} fill={ACCENT}>창조</text>
+              <text x={180} y={76} textAnchor="middle" fontSize={11} fontWeight={700} fill={ACCENT}>두 사건을</text>
+              <text x={180} y={92} textAnchor="middle" fontSize={11} fontWeight={700} fill={ACCENT}>함께 창조</text>
               <line x1={138} x2={258} y1={154} y2={154} stroke={LINE} strokeWidth={1} strokeDasharray="4 3" />
               <path d="M191 147L205 161M205 147L191 161" fill="none" stroke={RED} strokeWidth={1.25} />
               <text x={198} y={186} textAnchor="middle" fontSize={11} fontWeight={700} fill={RED}>스스로 필연적으로</text>

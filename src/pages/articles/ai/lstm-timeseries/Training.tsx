@@ -44,10 +44,10 @@ export default function Training() {
         annotatedFormula={String.raw`\begin{aligned}\mathcal L_\tau&=\frac1H\sum_{h=1}^{H}\underbrace{w_h}_{\text{horizon 중요도}}\rho_\tau(\underbrace{y_{t+h}-\hat q_{\tau,t+h}}_{\text{실제−quantile 예측}})\\\rho_\tau(u)&=\underbrace{u\bigl(\tau-\mathbb 1[u<0]\bigr)}_{\text{과소·과대에 다른 기울기}}\end{aligned}`}
         operations={[
           { expression: String.raw`\frac1H\sum_{h=1}^{H}w_h\rho_\tau(y_{t+h}-\hat q_{\tau,t+h})`, annotation: ["horizon h마다 실제값과 τ-quantile 예측의 차이에","pinball loss를 매기고 업무 중요도 w_h로 가중해","H개 horizon 평균을 냅니다."] },
-          { expression: String.raw`u\bigl(\tau-\mathbb 1[u<0]\bigr)`, annotation: ["실제가 예측보다 크면(u>0) 기울기 τ, 작으면","기울기 1−τ로 비용을 줍니다. τ=0.9면 과소 예측을","9배 비싸게 쳐 상위 90% quantile로 끌어올립니다"] },
+          { expression: String.raw`u\bigl(\tau-\mathbb 1[u<0]\bigr)`, annotation: ["실제가 예측보다 크면(u>0) 기울기 τ, 작으면","기울기 1−τ로 비용을 줍니다. τ=0.9면 과소 예측을","9배 비싸게 쳐 0.9 quantile(90번째 백분위수)로 끌어올립니다"] },
         ]}
         terms={[
-          { symbol: "\\tau", name: "quantile level", description: "0.5는 조건부 median, 0.9는 상위 90% quantile을 겨냥합니다." },
+          { symbol: "\\tau", name: "quantile level", description: "0.5는 조건부 median, 0.9는 0.9 quantile(90번째 백분위수)를 겨냥합니다." },
           { symbol: "w_h", name: "horizon weight", description: "가까운 시점 또는 특정 운영 구간의 중요도를 반영합니다." },
           { symbol: "\\rho_\\tau", name: "pinball loss", description: "과소·과대 예측에 서로 다른 선형 비용을 줍니다." },
         ]}

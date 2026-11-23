@@ -145,6 +145,7 @@ export default function DomainAdaptationDecisionArticle() {
             update만 학습하는 방법은 “무엇을 학습할지”가 아니라 “어느 parameter를
             바꿀지”를 정합니다. 그래서 SFT objective를 LoRA update로 학습할 수도
             있으며, SFT와 PEFT를 경쟁 방법처럼 한 줄에 놓으면 판단이 흐려집니다.
+            반대편인 전체 weight 갱신은 이 글에서 평가하지 않습니다.
           </p>
         </div>
       </section>

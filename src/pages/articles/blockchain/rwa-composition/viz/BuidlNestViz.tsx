@@ -38,7 +38,7 @@ export default function BuidlNestViz() {
               <p className="text-xs font-bold">펀드</p>
               <div className={`mt-2 rounded-xl border p-2.5 ${active === 0 ? "border-primary bg-primary/5" : "border-border"}`}>
                 <p className="text-xs font-bold">펀드가 보유한 자산</p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">현금 · 미국 국채 · 환매조건부채권(되사기로 약속하고 파는 채권)</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">현금 · 미국 국채 · 환매조건부채권(나중에 되사고 되파는 조건을 붙여 거래하는 채권)</p>
               </div>
             </div>
           </div>

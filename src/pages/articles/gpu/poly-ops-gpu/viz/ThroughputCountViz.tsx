@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #release-gate — R_elem = B·N_valid / t_kernel, S = T_ref^e2e / T_cand^e2e.
+ * 본문 대응: #release-gate — R_elem = B·N_valid / t_kernel. S(전체 경로 비율)는 본문 수식에서만 다룬다.
  * 본문 예: B=4, N=1024, kernel 2ms → 4×1024/0.002 = 2,048,000 element/s.
  * 세 번째 장면의 "한 job 거부, 시간 2ms 그대로"는 분자에서 빠지는 모습을 보이려는 가정이다 → 3×1024/0.002 = 1,536,000.
  */
@@ -93,7 +93,7 @@ export default function ThroughputCountViz() {
     <SceneShell
       eyebrow="무엇을 세고 어디까지 재나"
       title="검증된 element를 kernel 시간으로 나누고, 전체 경로는 따로 잽니다"
-      description="본문 예시 B = 4, job당 N = 1,024, kernel chain 2ms를 씁니다. R_elem은 초당 검증된 element 수, S는 reference 대비 전체 경로 속도 비율입니다."
+      description="본문 예시 B = 4, job당 N = 1,024, kernel chain 2ms를 씁니다. R_elem은 초당 검증된 element 수입니다."
       ariaLabel="kernel 구간과 전체 경로, 검증된 element 수로 계산한 처리율"
       scenes={SCENES}
       render={(active) => <div className="min-w-0">{active === 0 ? <Stages /> : <Jobs rejected={active === 2} />}</div>}

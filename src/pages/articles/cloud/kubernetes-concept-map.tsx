@@ -77,6 +77,11 @@ export default function KubernetesConceptMapArticle() {
             </div>
           ))}
         </div>
+        <div className={prose}>
+          <p>
+            이 글의 예제는 이미 Pod 2개가 돌고 있는 Deployment를 replicas: 3으로 늘리는 경우입니다. 아래 그림은 그 세 번째 Pod가 생겨 요청을 받기까지 어떤 기록이 차례로 쌓이는지 보여 줍니다.
+          </p>
+        </div>
         <SharedRecordViz />
         <div className={prose}>
           <p>

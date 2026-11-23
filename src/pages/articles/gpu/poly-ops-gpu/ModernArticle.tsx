@@ -93,7 +93,7 @@ export default function ModernPolyOpsGpuArticle() {
         {symbol:"h_i",name:"Horner accumulator",description:"Higher-degree suffix를 z에서 접어 온 중간값입니다."},
         {symbol:"i",name:"Descending index",description:"d−1에서 0까지 순서대로 처리합니다."},
         {symbol:"f(z)",name:"Evaluation",description:"마지막 accumulator h₀입니다."},
-      ]} assumptions={["Coefficient는 같은 field·canonical degree order에 있고 overflow가 없는 field operations를 사용합니다.","한 recurrence의 h_i는 h_{i+1} 완료 뒤에만 계산하며 batch 간 독립성과 혼동하지 않습니다."]} interpretation="f=1+2X+3X²,z=2이면 h2=3,h1=8,h0=17입니다. h0를 h1과 동시에 원래 a만으로 계산할 수 없습니다." />
+      ]} assumptions={["Coefficient는 같은 field·canonical degree order에 있고 overflow가 없는 field operations를 사용합니다.","한 recurrence의 h_i는 h_{i+1} 완료 뒤에만 계산하며 batch 간 독립성과 혼동하지 않습니다."]} interpretation="f=1+2X+3X²,z=2이면 h2=3,h1=8,h0=17입니다. Horner 점화식 안에서는 h0를 h1과 동시에 원래 a만으로 계산할 수 없습니다." />
       <ExplainedFormula question="Synthetic division 결과와 remainder를 어떻게 동시에 검사할까?" idea={<>Horner와 같은 descending recurrence가 quotient coefficients를 만들고 마지막 값은 factor theorem의 remainder f(z)가 됩니다.</>} formula={String.raw`q_{d-1}=a_d,\quad q_{i-1}=a_i+zq_i,\quad r=a_0+zq_0,\quad f(X)=(X-z)q(X)+r`}
       annotatedFormula={String.raw`\underbrace{q_{d-1}=a_d,\quad q_{i-1}=a_i+zq_i}_{\text{Horner식 quotient 생성}},\quad \underbrace{r=a_0+zq_0}_{\text{remainder = f(z)}},\quad \underbrace{f(X)=(X-z)q(X)+r}_{\text{검산 identity}}`}
       operations={[

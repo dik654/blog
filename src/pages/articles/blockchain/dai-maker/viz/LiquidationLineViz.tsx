@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #liquidation-peg-tools — "위험 조정 담보 가치가 빚보다 작아지면 unsafe",
  * 그리고 unsafe 판정·경매 시작·담보 낙찰·bad debt 해소가 서로 다른 단계라는 점.
- * 위험 조정 가치 = oracle 가치 ÷ 청산 비율. 청산 비율 130%와 oracle 가치 120달러는 가정.
+ * 위험 조정 가치 = 담보 수량 × spot(oracle 가격 ÷ 청산 비율) = oracle 가치 ÷ 청산 비율. 청산 비율 130%와 oracle 가치 120달러는 가정.
  * 150 ÷ 1.3 ≈ 115.38, 120 ÷ 1.3 ≈ 92.31. 빚 100 → 105는 본문의 rate 1 → 1.05 예시.
  */
 const RATIO = 1.3;
@@ -25,7 +25,7 @@ const SCENES = [
   {
     label: "rate 1 · 가치 150",
     summary: "115.38 ≥ 100 → 안전",
-    note: "위험 조정 가치는 oracle 가치를 담보 종류의 청산 비율로 나눈 값입니다. 청산 비율을 130%로 가정하면 150 ÷ 1.3 ≈ 115.38이 빚 100보다 커서 unsafe가 아닙니다.",
+    note: "위험 조정 가치는 담보 수량 × spot(oracle 가격 ÷ 청산 비율), 곧 oracle 가치를 청산 비율로 나눈 값입니다. 청산 비율을 130%로 가정하면 150 ÷ 1.3 ≈ 115.38이 빚 100보다 커서 unsafe가 아닙니다.",
   },
   {
     label: "rate 1.05",

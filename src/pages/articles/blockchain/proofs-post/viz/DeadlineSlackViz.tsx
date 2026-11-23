@@ -1,10 +1,10 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #submission-state — S = t_close − t_now − (T_q + T_gen + T_submit + T_conf + R).
+ * 본문 대응: #submission-state — S_slack = t_close − t_now − (T_q + T_gen + T_submit + T_conf + R).
  * 칸 수는 모두 설명용 가정이다. 남은 시간 12칸.
- * 장면 2: 1 + 4 + 1 + 2 + 2 = 10 → S = 12 − 10 = +2.
- * 장면 3: 생성만 7칸 → 1 + 7 + 1 + 2 + 2 = 13 → S = 12 − 13 = −1 → release 불가.
+ * 장면 2: 1 + 4 + 1 + 2 + 2 = 10 → S_slack = 12 − 10 = +2.
+ * 장면 3: 생성만 7칸 → 1 + 7 + 1 + 2 + 2 = 13 → S_slack = 12 − 13 = −1 → release 불가.
  * 구간은 겹치지 않는다고 두고 이었다(가정). 겹치는 단계는 critical path로 보정해야 한다.
  */
 const WINDOW = 12;
@@ -29,19 +29,19 @@ const SCENES = [
     label: "남은 시간",
     summary: "t_close − t_now = 12칸(가정)",
     sizes: null,
-    note: "Deadline slack S는 마감까지 남은 시간에서 끝내는 데 드는 시간을 뺀 여유입니다. 먼저 admission 시점(t_now)부터 deadline close(t_close)까지를 12칸으로 둡니다(가정).",
+    note: "Deadline slack S_slack은 마감까지 남은 시간에서 끝내는 데 드는 시간을 뺀 여유입니다. 먼저 admission 시점(t_now)부터 deadline close(t_close)까지를 12칸으로 둡니다(가정).",
   },
   {
     label: "다섯 구간 빼기",
     summary: "12 − (1+4+1+2+2) = +2",
     sizes: [1, 4, 1, 2, 2],
-    note: "대기, proof 생성, message 제출, confidence 확인, retry·reorg 예비(R)를 이어 붙이면 10칸이고 close 앞에 2칸이 남습니다. S > 0이라 시간 조건은 통과하지만 verifier 성공과 inclusion은 따로 확인합니다.",
+    note: "대기, proof 생성, message 제출, confidence 확인, retry·reorg 예비(R)를 이어 붙이면 10칸이고 close 앞에 2칸이 남습니다. S_slack > 0이라 시간 조건은 통과하지만 verifier 성공과 inclusion은 따로 확인합니다.",
   },
   {
     label: "생성이 길어지면",
     summary: "12 − (1+7+1+2+2) = −1",
     sizes: [1, 7, 1, 2, 2],
-    note: "생성만 7칸으로 늘면(가정) 합이 13칸이 되어 close를 1칸 넘습니다. S ≤ 0이면 proof가 valid해도 이 deadline job은 release할 수 없습니다.",
+    note: "생성만 7칸으로 늘면(가정) 합이 13칸이 되어 close를 1칸 넘습니다. S_slack ≤ 0이면 proof가 valid해도 이 deadline job은 release할 수 없습니다.",
   },
 ] as const;
 
@@ -84,13 +84,13 @@ export default function DeadlineSlackViz() {
               {shown && slack > 0 && (
                 <g>
                   <rect x={x(total) + 1} y={BAR_Y + 3} width={slack * UNIT - 2} height={BAR_H - 6} rx={3} fill="none" stroke="#16a34a" strokeWidth={1.25} strokeDasharray="4 3" />
-                  <text x={x(total + slack / 2)} y={BAR_Y + BAR_H + 30} textAnchor="middle" fontSize={13} fontWeight={700} fill="#16a34a">S = +{slack}</text>
+                  <text x={x(total + slack / 2)} y={BAR_Y + BAR_H + 30} textAnchor="middle" fontSize={13} fontWeight={700} fill="#16a34a">S_slack = +{slack}</text>
                 </g>
               )}
               {shown && slack <= 0 && (
                 <g>
                   <rect x={x(WINDOW) + 1} y={BAR_Y + 1} width={-slack * UNIT - 2} height={BAR_H - 2} rx={3} fill="none" stroke="#dc2626" strokeWidth={1.25} strokeDasharray="4 3" />
-                  <text x={W - 4} y={BAR_Y + BAR_H + 30} textAnchor="end" fontSize={13} fontWeight={700} fill="#dc2626">S = {slack} · release 불가</text>
+                  <text x={W - 4} y={BAR_Y + BAR_H + 30} textAnchor="end" fontSize={13} fontWeight={700} fill="#dc2626">S_slack = {slack} · release 불가</text>
                 </g>
               )}
               {!shown && (

@@ -38,7 +38,7 @@ export default function StackedSpanViz() {
   return (
     <SceneShell
       eyebrow="층마다 누적"
-      title="위 unit 하나에서 원본 칸까지 연결선을 거꾸로 따라갑니다"
+      title="층 하나를 쌓을 때마다 양 끝에 한 칸씩, (k−1)×j = 2칸이 늘어납니다"
       description="칸 하나가 한 축의 좌표 하나이고, 모든 층은 k=3·stride 1·dilation 1입니다. 좌표 0~8의 아홉 칸은 그림 폭을 위한 선택입니다(가정)."
       ariaLabel="3×3 layer를 한 개, 두 개, 세 개 쌓았을 때 한 축의 연결 범위가 3, 5, 7칸으로 넓어지는 과정"
       scenes={SCENES}

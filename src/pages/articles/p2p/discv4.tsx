@@ -261,7 +261,8 @@ export default function Discv4Article() {
             PONG을 돌려줘야 Bob 쪽 recent-PONG 기록이 생깁니다. Spec의 window는
             최근 12시간입니다. 이 gate는 공격자가 피해자 주소를 source로 꾸며
             작은 FINDNODE를 보내고 큰 응답을 피해자에게 몰아주는 amplification을
-            줄입니다.
+            줄입니다. 다만 피해자가 최근 Bob과 PONG을 주고받았다면 이 gate는
+            막지 못합니다.
           </p>
           <p>
             이 왕복은 TLS 같은 handshake가 아닙니다. Shared secret도,

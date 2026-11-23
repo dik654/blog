@@ -4,6 +4,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #baseline — Tree 0 leaf 23의 값 10 note(C₁₀, root R100)를 6(수신)+4(거스름)으로 나누는 기준선 송금.
  * 같은 장면에서 #experiment의 Replay(N₂₃ 재제출)와 Sync restart(Nullified·Transact 사이 종료)를 이어서 본다.
+ * fixture 조건: 보낸 쪽 wallet은 C₁₀ 하나만 가진 상태로 시작(본문 #baseline).
  * 산술: 10 = 6 + 4, 잘못된 witness 6 + 5 = 11 ≠ 10, 보낸 쪽 wallet 잔액 10 → 4(거스름).
  * 새 leaf의 위치와 새 root 값은 글이 정하지 않아 이름만 쓴다.
  */
@@ -77,7 +78,7 @@ export default function RailgunNoteStateViz() {
       eyebrow="기준선 fixture"
       title="값 10 note 하나가 6과 4로 나뉠 때 세 곳의 상태가 바뀌는 순서"
       description="세 칸은 계약 state, proof, wallet view입니다. 같은 송금을 정상 실행한 뒤 replay와 sync 중단을 같은 그림에서 이어 봅니다. 6은 받는 사람, 4는 보낸 사람의 거스름입니다."
-      note="격리한 test chain 기준 계획입니다. 새 leaf 위치와 새 root 값은 글이 정하지 않아 이름만 적었습니다."
+      note="격리한 test chain 기준 계획이며, 보낸 쪽 지갑은 C₁₀ 하나만 가진 상태(잔액 10)로 시작합니다. 새 leaf 위치와 새 root 값은 글이 정하지 않아 이름만 적었습니다."
       ariaLabel="RAILGUN 기준선 송금에서 계약, proof, wallet 상태가 바뀌는 일곱 장면"
       scenes={SCENES}
       render={(active) => {

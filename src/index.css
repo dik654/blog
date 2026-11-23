@@ -245,6 +245,44 @@ figure[data-viz="modern"]:not([data-viz-document-flow]):has([data-viz-controls])
   background: var(--background);
 }
 
+/* 긴 장면은 노트가 조작부 뒤로 들어가 canvas 안을 스크롤해야 보인다. 조작부 바로
+   위에 옅은 그라데이션을 깔아 '아래에 더 있다'는 신호를 준다. 스크롤 연동 애니메이션을
+   지원하는 브라우저에서는 넘칠 때만 보이고 끝까지 내리면 사라진다. 넘치지 않으면
+   timeline이 비활성이라 애니메이션이 걸리지 않고 기본값(투명)으로 남는다. */
+figure[data-viz="modern"]:not([data-viz-document-flow]):has([data-viz-controls]) > [data-viz-canvas] [data-viz-controls]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 2.5rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--background));
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  figure[data-viz="modern"]:not([data-viz-document-flow]):has([data-viz-controls]) > [data-viz-canvas] [data-viz-controls]::before {
+    animation: viz-more-below-hint linear both;
+    animation-timeline: scroll(nearest block);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  figure[data-viz="modern"]:not([data-viz-document-flow]):has([data-viz-controls]) > [data-viz-canvas] [data-viz-controls]::before {
+    opacity: 0.85;
+  }
+}
+
+@keyframes viz-more-below-hint {
+  0%,
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* sticky의 bottom: 0은 scrollport의 padding 안쪽 기준이라, canvas에 아래 padding이
    있으면 조작부 아래로 그만큼 틈이 생기고 스크롤된 본문 한 줄이 그 틈에 비친다.
    아래 여백은 조작부의 padding이 대신 맡는다. 조작부를 숨기는 정적 본문은 제외한다. */
@@ -362,6 +400,17 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
   figure[data-viz="modern"].mobile-viz-stable-height:has([data-viz-controls]) {
     height: 42rem !important;
     max-height: 42rem !important;
+  }
+
+  /*
+   * 조작부 위 그라데이션(위쪽 ::before)은 끝까지 내리면 사라지지만, 마지막 줄
+   * (칩, 마지막 task 같은 행)이 조작부 경계선에 바로 붙으면 여전히 잘려 보인다.
+   * 조작부 바로 앞 장면에 아래 여백을 두어 끝까지 내렸을 때 마지막 줄이 조작부와
+   * 떨어져 온전히 보이게 한다. 조작부의 mt-auto는 남는 높이만 가져가므로 이
+   * 여백과 겹치지 않는다.
+   */
+  figure[data-viz="modern"]:not([data-viz-document-flow]):has([data-viz-controls]) > [data-viz-canvas] :has(+ [data-viz-controls]) {
+    margin-bottom: 1.25rem;
   }
 
   /*
@@ -509,7 +558,10 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
   overflow: visible !important;
 }
 
-@custom-variant dark (&:is(.dark *));
+/* 다크 모드에서도 Viz canvas는 밝은 카드로 고정하므로(아래 `.dark [data-viz-canvas]`),
+   canvas 안에서는 dark: 유틸리티가 걸리지 않게 한다. 그러지 않으면 dark:text-amber-300
+   같은 밝은 글자색이 밝은 바탕 위에 올라가 오히려 읽기 어려워진다. */
+@custom-variant dark (&:is(.dark *):not(:is([data-viz-canvas], [data-viz-canvas] *)));
 
 :root {
   --background: oklch(1 0 0);
@@ -578,6 +630,40 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ * 많은 Viz가 SVG 글자색(#334155)과 칸 배경(#ffffff)을 hex로 직접 박아 두어 어두운
+ * 바탕에서는 읽기 어렵다. 고정 색을 토큰으로 바꾸는 일괄 작업은 따로 진행하기로 하고,
+ * 그때까지는 다크 모드에서도 Viz canvas만 밝은 카드로 고정한다. canvas 안에서는
+ * 밝은 테마 토큰을 다시 선언하므로 조작부·노트처럼 토큰을 쓰는 요소도 함께 밝아진다.
+ * 겹친 canvas는 바깥 canvas 하나만 배경을 칠한다.
+ */
+.dark [data-viz-canvas] {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+.dark [data-viz-canvas]:not(:is([data-viz-canvas] *)) {
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {

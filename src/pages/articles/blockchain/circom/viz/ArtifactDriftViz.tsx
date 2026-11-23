@@ -32,6 +32,10 @@ const EDGES: readonly (readonly [NodeId, NodeId])[] = [
   ["r1cs", "vkey"],
 ];
 
+/** source → schema: public signal 이름·순서가 source에서 정해진다는 점선. 다른 열을 가로지르지 않도록 위로 돌아갑니다. */
+const SCHEMA_LINK_X = 242;
+const SCHEMA_LINK_PATH = `M ${NODES.source.x + NW / 2} ${NODES.source.y} V 5 H ${SCHEMA_LINK_X} V ${NODES.schema.y + NH / 2} H ${NODES.schema.x}`;
+
 type Scene = {
   label: string;
   summary: string;
@@ -59,7 +63,7 @@ const SCENES: readonly Scene[] = [
     fresh: [],
     stale: [],
     manifest: false,
-    note: "proving key(zkey)와 verifying key(vkey)는 특정 R1CS와 proof backend를 위해 만들어집니다. public schema는 out이라는 이름·순서·encoding을 API에 결속합니다.",
+    note: "proving key(zkey)와 verifying key(vkey)는 특정 R1CS와 proof backend를 위해 만들어집니다. public schema는 out이라는 이름·순서·encoding을 API에 결속합니다. 점선은 그 이름·순서가 source에서 정해진다는 뜻입니다.",
   },
   {
     label: "source만 바뀌면",
@@ -68,7 +72,7 @@ const SCENES: readonly Scene[] = [
     fresh: ["source", "r1cs", "wasm", "sym"],
     stale: ["zkey", "vkey"],
     manifest: false,
-    note: "source를 고쳐 다시 compile하면 r1cs·wasm·sym은 새것이 되지만, key를 다시 만들지 않으면 옛 R1CS 기준으로 남습니다. 이 조합은 다른 R1CS의 proof·verify를 섞는 것이므로 fail closed(맞지 않으면 통과시키지 않고 거절)해야 합니다.",
+    note: "source를 고쳐 다시 compile하면 r1cs·wasm·sym은 새것이 되지만, key를 다시 만들지 않으면 옛 R1CS 기준으로 남습니다. 이 조합은 다른 R1CS의 proof·verify를 섞는 것이므로 fail closed(맞지 않으면 통과시키지 않고 거절)해야 합니다. source가 public signal 이름·순서까지 바꿨다면 점선을 따라 schema도 stale입니다.",
   },
   {
     label: "manifest로 한 묶음",
@@ -86,7 +90,7 @@ export default function ArtifactDriftViz() {
     <SceneShell
       eyebrow="artifact 결속 · 3×4=12 회로"
       title="source 하나에서 나온 결과물이 서로 같은 회로를 가리켜야 합니다"
-      description="상자 하나가 출시 파일 하나이고 화살표는 '이것으로 만들어짐'입니다. 파란 상자는 고쳤거나 다시 만든 것, 빨간 상자는 옛 R1CS 기준으로 남은 것입니다."
+      description="상자 하나가 출시 파일 하나이고 화살표는 '이것으로 만들어짐', 점선은 'public signal 이름·순서를 source가 정함'입니다. 파란 상자는 고쳤거나 다시 만든 것, 빨간 상자는 옛 R1CS 기준으로 남은 것입니다."
       ariaLabel="Circom source와 profile에서 R1CS, witness generator, sym, key가 만들어지는 관계와 drift"
       scenes={SCENES}
       render={(active) => {
@@ -107,6 +111,15 @@ export default function ArtifactDriftViz() {
             {scene.manifest && (
               <text x={354} y={8} textAnchor="end" fontSize={10} fontWeight={700} fill="#7c3aed">manifest</text>
             )}
+            <path
+              d={SCHEMA_LINK_PATH}
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth={1}
+              strokeDasharray="3 3"
+              markerEnd="url(#artifact-arrow)"
+              opacity={has("source") && has("schema") ? 1 : 0}
+            />
             {EDGES.map(([from, to]) => {
               const a = NODES[from];
               const b = NODES[to];

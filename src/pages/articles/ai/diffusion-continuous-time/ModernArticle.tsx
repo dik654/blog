@@ -261,7 +261,7 @@ u_t&=\underbrace{\frac{d x_t}{dt}=x_1-x_0}_{\text{일정한 endpoint displacemen
           idea="더 작은 step은 numerical approximation을 개선하지만 잘못 학습한 velocity를 고치지 않습니다. 반대로 정확한 field도 너무 거친 solver에서는 trajectory를 놓칩니다."
           formula={String.raw`E_{\rm sample}\ \lesssim\ E_{\rm field}+E_{\rm discretization}(h,p),\qquad C_{\rm model}=\mathrm{NFE}\times C_{\rm call}`}
           annotatedFormula={String.raw`\begin{aligned}
-e_f&=\underbrace{E_{\rm field}}_{\text{learned direction error}}\\
+e_f&=\underbrace{E_{\rm field}}_{\text{learned field error}}\\
 e_h&=\underbrace{E_{\rm discretization}(h,p)}_{\text{finite solver error}}\\
 E_{\rm sample}&\lesssim\underbrace{e_f+e_h}_{\text{두 error source를 분리 합산}}\\
 C_{\rm model}&=\underbrace{\mathrm{NFE}\times C_{\rm call}}_{\text{호출 수와 호출당 비용을 곱함}}

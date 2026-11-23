@@ -76,6 +76,7 @@ export default function ParamCellCountViz() {
       eyebrow="Parameter를 칸으로 세기"
       title="같은 D=3, H=2에서 GRU는 36칸, LSTM은 48칸입니다"
       description="작은 사각형 하나가 학습 parameter 하나입니다. 행은 block이 만드는 출력 H개, 열은 그 출력 하나가 보는 input D개·이전 hidden H개·bias 1개입니다. 아래 줄은 timestep마다 넘기는 recurrent state의 원소 수입니다."
+      note="이 그림은 bias를 출력마다 1개로 셉니다. PyTorch GRUCell은 bias가 두 벌(b_ih, b_hh)이라 3H(D+H+2)입니다."
       ariaLabel="D가 3이고 H가 2일 때 affine block 하나, GRU 세 block, LSTM 네 block의 parameter 칸 수와 state 칸 수"
       scenes={SCENES}
       render={(active) => {

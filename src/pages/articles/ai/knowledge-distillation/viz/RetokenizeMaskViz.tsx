@@ -42,7 +42,7 @@ const SCENES = [
   {
     label: "Student template로 이어 붙이기",
     summary: "prompt + 응답 → 한 줄",
-    note: "Chat template은 역할 표지와 순서를 정한 student 쪽 입력 형식입니다. Prompt와 teacher 응답을 이 형식으로 이어 붙여(serialize) 한 줄의 student token으로 만들고, 길이를 맞추는 padding이 뒤에 붙을 수 있습니다.",
+    note: "Chat template은 역할 표지와 순서를 정한 student 쪽 입력 형식입니다. Prompt와 teacher 응답을 이 형식으로 이어 붙여(serialize) 한 줄의 student token으로 만들고, 길이를 맞추는 padding이 뒤에 붙을 수 있습니다. 식의 t는 template 표지·prompt·응답·padding을 모두 포함한 이 줄의 칸 번호이고, 이 예에서 전체 길이 L은 11입니다.",
   },
   {
     label: "학습할 위치만 mask 1",
@@ -52,7 +52,7 @@ const SCENES = [
   {
     label: "Loss는 mask 1 칸만 더합니다",
     summary: "L_seq = ℓ₆ + ℓ₇ + ℓ₈ + ℓ₉",
-    note: "각 칸에서 student가 target token에 준 log probability에 −m_t를 곱해 ℓ_t를 만듭니다. Mask 0 칸은 0이 되어 빠지고, prompt 칸은 앞 문맥(u_<t, c)으로만 쓰입니다. 남은 응답 4칸의 ℓ_t를 더한 값이 L_seq입니다.",
+    note: "각 칸에서 student가 target token에 준 log probability에 −m_t를 곱해 ℓ_t를 만듭니다. Mask 0 칸은 0이 되어 빠지고, prompt 칸은 뒤 칸의 앞 문맥(u_<t)으로만 쓰입니다. 남은 응답 4칸의 ℓ_t를 더한 값이 L_seq입니다.",
   },
 ] as const;
 

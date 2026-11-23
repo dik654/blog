@@ -5,7 +5,7 @@ import SceneShell from "./SceneShell";
 /** 본문 대응: #limits — 구매 2건만으로는 추가 효과를 모른다. 비슷한 사람의 비교 쪽 숫자는 글에 없어 '?'로 둔다. */
 const SCENES = [
   { label: "본 사람만 있으면", summary: "구매 2건, 비교 대상 없음", note: "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 이 한 줄만으로는 광고가 더한 구매를 가려낼 수 없습니다." },
-  { label: "비슷한 사람과 나란히", summary: "2건 vs ?건", note: "노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 비교하면 추가 효과를 좁혀 볼 수 있습니다. 안 본 쪽의 수는 사례에 없어 비워 둡니다." },
+  { label: "비슷한 사람과 나란히", summary: "2건 vs ?건", note: "노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교하면 추가 효과를 좁혀 볼 수 있습니다. 안 본 쪽의 수는 사례에 없어 비워 둡니다." },
   { label: "무작위 배정을 해도", summary: "확인 두 가지가 남음", note: "무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다. 비교 조건이 갖춰져도 숫자를 그대로 믿기 전에 이 둘을 봅니다." },
 ] as const;
 
@@ -38,7 +38,7 @@ export default function CompareArmsViz() {
               </div>
             </div>,
             <div key="two" className="space-y-2">
-              <FlowNode title="노출 전 관심·조건이 비슷한 사람들" tone="accent" />
+              <FlowNode title="노출 전 관심·조건이 비슷한 사람들" sub="같은 수의 사람으로, 또는 비율로 비교" tone="accent" />
               <div className="flex gap-2">
                 <Arm title="광고 봄 → 구매" count="2건" />
                 <Arm title="광고 안 봄 → 구매" count="?건" dashed />

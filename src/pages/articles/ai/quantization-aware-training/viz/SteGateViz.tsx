@@ -25,7 +25,7 @@ const SCENES = [
   {
     label: "4. Upstream gradient에 곱하기",
     summary: "x=0.8: 0.5×1 = 0.5 · x=2.4: 0.5×0 = 0",
-    note: "뒤에서 돌아온 ∂L/∂x̂를 0.5로 두면(가정) R 안의 x=0.8에는 0.5가, R 밖의 x=2.4에는 0이 float master 쪽으로 갑니다. 이 근사는 round의 참 derivative가 아니고, STE variant마다 range 밖과 scale gradient 정의가 다릅니다.",
+    note: "뒤에서 돌아온 ∂L/∂x̂를 0.5로 두면(가정) R 안의 x=0.8에는 0.5가, R 밖의 x=2.4에는 0이 float master 쪽으로 갑니다. 이 근사는 round의 참 derivative가 아니고, STE variant마다 range 밖과 scale gradient 정의가 다릅니다. Gate 구간도 구현에 따라 반 칸씩 넓은 [−2.25, 1.75)일 수 있습니다.",
   },
 ] as const;
 

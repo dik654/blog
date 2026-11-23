@@ -341,8 +341,8 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
           <BudgetLedgerViz />
           <div className={prose}>
             <p>
-              3절의 서비스에 적용해 봅니다. 월초에 budget 259만 개가 있습니다. 10분짜리 장애가 3.47%를 쓴 데다 배포 중 rollout이 잘못되어 또 5%를 썼다면 남은 budget은 91.5%입니다. 아직 배포할 수 있습니다. 그런데 셋째 주에
-              큰 장애로 80%를 더 썼다면 남은 11.5%로 월말까지 버텨야 하므로 새 기능 배포는 멈춥니다. 그 달 남은 변경은 복원력을 높이는 것(PDB 추가, probe 수정, limit 조정)으로 제한합니다.
+              3절의 서비스에 적용해 봅니다. 월초에 budget 259만 개가 있습니다. (가정) 이 팀은 남은 budget이 20% 아래로 내려가면 새 기능 배포를 멈추기로 미리 정해 두었습니다. 10분짜리 장애가 3.47%를 쓴 데다 배포 중 rollout이 잘못되어 또 5%를 썼다면 남은 budget은 91.5%입니다. 문턱 20%보다 한참 위라 아직 배포할 수 있습니다. 그런데 셋째 주에
+              큰 장애로 80%를 더 썼다면 남은 budget은 11.5%로 문턱 20% 아래입니다. 이것으로 월말까지 버텨야 하므로 새 기능 배포는 멈춥니다. 그 달 남은 변경은 복원력을 높이는 것(PDB 추가, probe 수정, limit 조정)으로 제한합니다.
             </p>
             <p>
               이 규칙이 작동하려면 budget을 세는 monitoring이 cluster 밖에 있어야 합니다. Zalando의 보고서가 적은 기여 요인이 정확히 이것입니다. cluster 안의 monitoring이 cluster DNS에 의존해 함께 멈춘 탓에 사람이 알아채기까지 시간이 걸렸습니다. 후속 조치도 cluster 밖에서의 경보와 호출 실패 시 직접 escalation이었습니다. SLI를 재는 지점을 사용자 가까이 두라는 5절의 규칙과 같은 이유입니다.
@@ -513,7 +513,7 @@ export default function KubernetesSreSloBurnRateUpgradesArticle() {
               경보부터 정리합니다. Page는 Service·Ingress 앞에서 잰 오류율·지연 SLI의 burn rate에 겁니다. 30일 99.9%라면 1시간/5분 창에 14.4배, 6시간/30분 창에 6배를 Page로, 3일/6시간 창에 1배를 Ticket으로 둡니다. Pod 재시작 수, 노드 CPU throttling, CoreDNS 메모리 같은 원인 지표는 대시보드와 Ticket에 두되 Page에서는 뺍니다.
             </p>
             <p>
-              그리고 그 monitoring은 cluster 밖에서 돕니다. 변경은 budget으로 허가합니다. 남은 budget이 적으면 기능 배포를 멈춘 채 복원력 변경만 합니다. 업그레이드는 API server → controller-manager·scheduler → (drain 뒤) kubelet → kube-proxy 순으로 minor 한 단계씩, kubelet 3단계·apiserver 1단계·kubectl ±1단계 규칙 안에서 합니다.
+              그리고 그 monitoring은 cluster 밖에서 돕니다. 변경은 budget으로 허가합니다. 남은 budget이 미리 정한 문턱 아래로 내려가면 기능 배포를 멈춘 채 복원력 변경만 합니다. 업그레이드는 API server → controller-manager·scheduler → (drain 뒤) kubelet → kube-proxy 순으로 minor 한 단계씩, kubelet 3단계·apiserver 1단계·kubectl ±1단계 규칙 안에서 합니다.
             </p>
             <p>
               올리기 전에 릴리스 노트의 label·API 제거를 selector와 webhook 설정에 대조합니다. production과 같은 구성의 cluster에서 먼저 올린 뒤 되돌리는 절차를 연습해 둡니다.

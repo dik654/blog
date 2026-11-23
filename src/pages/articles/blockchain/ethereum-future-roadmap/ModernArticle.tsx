@@ -37,8 +37,8 @@ export default function ModernEthereumFutureRoadmapArticle() { return <article c
 <section id="mechanism" data-teach-level="4" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">7. 제안에서 활성화 후 관측까지 한 줄로 추적한다</h2>
 <EvidenceTraceViz />
 <p>
-            운영자는 먼저 EIP-7773에서 Sepolia와 메인넷 행을 나눕니다. 다음으로 시험에 사용할 실행·합의 클라이언트 릴리스와 fork 설정을 고정합니다. Sepolia에서
-            활성화 경계 직전과 직후의 거래·블록을 기록하고 두 클라이언트가 같은 상태와 블록을 받아들이는지 확인합니다.
+            운영자는 먼저 EIP-7773에서 Sepolia와 메인넷 행을 나눕니다. 다음으로 시험에 사용할 실행·합의 클라이언트 쌍 두 벌의 릴리스와 fork 설정을 고정합니다. 두 벌은 서로 다른 실행 클라이언트 구현을 씁니다. Sepolia에서
+            활성화 경계 직전과 직후의 거래·블록을 기록하고 서로 다른 두 실행 클라이언트 구현이 같은 상태와 블록을 받아들이는지 확인합니다.
           </p><p>10월 6일이라는 날짜가 지났다는 이유만으로 성공 판정을 내리지 않습니다. 실제 블록 시각과 fork 적용, 서비스 로그, 재조직·동기화·장애 여부를 확인해야 합니다. 메인넷 판단은 이후 메인넷 일정·릴리스·관측을 별도로 가져와 같은 순서로 수행합니다. 10월 4일에는 이 마지막 증거가 아직 없습니다.</p><p>Glamsterdam의 ePBS와 BAL은 각각 블록 제작·검증 시점과 실행 자료를 바꾸는 기능입니다. 두 거래의 실제 구조와 코드는 <Link className="underline" to="/cs/blockchain/glamsterdam-block-execution">Glamsterdam 블록 실행</Link>에서 이어집니다. 이 글의 판단 대상은 기능의 원리보다 적용 상태입니다.</p>
 <p data-stage-bridge="mechanism" className="text-sm text-muted-foreground">계획과 실행을 연결할 증거가 정해졌습니다. 이제 원문 한 단어를 사례의 판단으로 바꿉니다.</p>
 </section>

@@ -48,7 +48,7 @@ export default function TradeCreditAndLongDistanceNetworksArticle() {
       <LessonSection id="picture" level="1" title="4. 실물 이동과 장부의 약속이 다른 속도로 움직입니다" bridge="물건이 이미 소비된 뒤에도 청구권이 남는 구조를 확인했습니다. 거리와 시간이 만드는 필요를 봅니다.">
         <ClaimVsGoodsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">직물은 이미 팔리고 주석은 다른 물건으로 가공될 수 있습니다. 그래도 점토판에는 은 6미나의 의무가 남습니다. 실물의 위치와 소유가 바뀌어도 장부의 청구권은 상환일까지 이어집니다.</p>
+          <p className="leading-8">구매자는 직물을 이미 다시 팔았고 주석은 가공했을 수 있습니다. 그래도 점토판에는 은 6미나의 의무가 남습니다. 실물의 위치와 소유가 바뀌어도 장부의 청구권은 상환일까지 이어집니다.</p>
           <p className="leading-8">이 분리는 거래를 늘리지만 분쟁도 만듭니다. 빚진 사람이 죽거나 수확이 실패하거나 점토판 봉인이 깨졌을 때 누가 손실을 지는지 정해야 합니다. 기록, 증인, 법정, 평판은 물건을 직접 보고 있지 않아도 약속을 집행하는 장치입니다.</p>
         </div>
       </LessonSection>

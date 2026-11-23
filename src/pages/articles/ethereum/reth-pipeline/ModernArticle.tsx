@@ -80,6 +80,7 @@ range = 100..=163`}</code></pre>
 
       <section id="unwind" className="space-y-5 scroll-mt-20">
         <h2 className="break-keep text-2xl font-bold">되돌릴 때는 실행 순서의 반대로 140 이후를 지웁니다</h2>
+        <p className="text-sm text-muted-foreground">조회·보존 stage는 생략하고 다섯 stage만 보입니다(실제로는 Finish부터 역순).</p>
         <div className="not-prose grid gap-px bg-border p-px sm:grid-cols-5">{["Merkle", "Execution", "Senders", "Bodies", "Headers"].map((stage, index) => <div key={stage} className="bg-background p-3"><span className="text-[9px] font-bold text-primary">{String(index + 1).padStart(2, "0")}</span><strong className="mt-2 block text-xs">{stage}</strong><p className="mt-2 text-[10px] leading-4 text-muted-foreground">checkpoint → 140</p></div>)}</div>
         <UnwindOrderViz />
         <p>예를 들어 공통 조상이 140이면 먼저 derived state와 index를 소비하는 뒤 stage를 되돌립니다. Pipeline은 stage 목록을 역순으로 순회하고 각 stage의 <code>unwind</code> 결과를 저장한 뒤 provider transaction을 commit합니다. 한 번에 target까지 못 가는 stage는 같은 과정을 반복합니다.</p>

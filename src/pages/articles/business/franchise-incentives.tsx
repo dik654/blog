@@ -3,11 +3,12 @@ import FlowRail from "../world-systems/FlowRail";
 import ReviewPrompts from "../world-systems/ReviewPrompts";
 import SourceApplication from "../world-systems/SourceApplication";
 import ContractTimelineViz from "./franchise-incentives/viz/ContractTimelineViz";
+import EscrowViz from "./franchise-incentives/viz/EscrowViz";
 import LossThresholdViz from "./franchise-incentives/viz/LossThresholdViz";
 import MonthlySplitViz from "./franchise-incentives/viz/MonthlySplitViz";
 import TerritoryMapViz from "./franchise-incentives/viz/TerritoryMapViz";
 import UnpaidLaborViz from "./franchise-incentives/viz/UnpaidLaborViz";
-import WaitAndEscrowViz from "./franchise-incentives/viz/WaitAndEscrowViz";
+import WaitPeriodViz from "./franchise-incentives/viz/WaitPeriodViz";
 
 /** 공식 자료 확인: 2026-10-04. 금액 사례는 본문에 표시한 가정입니다. */
 export default function FranchiseIncentivesArticle() {
@@ -117,10 +118,13 @@ export default function FranchiseIncentivesArticle() {
           <p className="leading-7">미국 FTC의 Franchise Rule이 적용되는 가맹 판매에서는 23개 항목의 Franchise Disclosure Document, 줄여서 FDD를 확인합니다. 면제 대상이 아닌 미국·미국령 점포 거래는 구속력 있는 계약에 서명하거나 본부·관계회사에 돈을 내기 최소 14일 전에 문서를 제공받아야 합니다. 16 CFR 436.2(a)의 14일은 달력일 기준입니다.</p>
           <p className="leading-7">한국에도 같은 구조의 숙려기간이 있습니다. 가맹사업법 제7조 제3항은 등록된 정보공개서와 인근 가맹점 현황 문서를 제공한 날부터 14일이 지나기 전에 본부가 가맹금을 받거나 가맹계약을 체결하는 것을 금지하고, 가맹희망자가 변호사나 가맹거래사(같은 법 제27조의 자격을 갖춘 가맹사업 자문인)의 자문을 받았다면 이 기간을 7일로 줄입니다.</p>
         </div>
-        <WaitAndEscrowViz />
+        <WaitPeriodViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">제11조 제1항은 가맹계약서 내용을 담은 문서에도 같은 14일(자문 시 7일)을 적용합니다. 11월 2일(가정)에 정보공개서를 받은 사람에게 본부가 바로 다음 날 계약금을 받으면 이 금지에 걸립니다. 계약을 서두르자는 말보다 이 기간이 먼저입니다.</p>
           <p className="leading-7">돈을 낸 뒤의 보호 장치도 있습니다. 제6조의5 제1항에 따라 본부는 점주가 내는 가맹금을 대통령령으로 정한 기관에 예치하게 해야 합니다. 가맹비 3천만 원(가정)을 냈다면 그 돈은 원칙적으로 본부 계좌가 아니라 예치기관으로 가며, 본부가 제15조의2의 가맹점사업자피해보상보험계약 등을 맺은 경우에만 예외가 됩니다(가맹사업법 2026-10-02 시행본, 2026-10-09 확인).</p>
+        </div>
+        <EscrowViz />
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">한국 공정거래위원회의 비교 화면에는 연간 평균 매출과 산정기준, 면적 3.3㎡당 매출, 계약종료·계약해지·명의변경이 구분되어 있습니다. 연매출을 12로 나누면 월평균으로 단위는 바꿀 수 있지만 성수기와 비수기는 사라집니다. 본문의 월 3천만 원과 비교하려면 조사 연도·면적·포함 점포·세금 포함 여부를 먼저 맞춰야 합니다. 명의변경만으로 가게가 폐점했다고 세어서도 안 됩니다.</p>
           <p className="leading-7">유럽연합의 2022년 수직적 제한 가이드라인 165~168항은 상표·운영 방법 제공과 계약 제한을 경쟁법으로 살핍니다. 이는 미국의 FDD와 같은 공시 서식을 EU 전체에 요구한다는 설명이 아닙니다. 품질을 통일한다는 이유만으로 모든 가격·판매지역 제한이 허용되는 것도 아닙니다. 계약 구조와 해당 제한의 적용 요건을 따로 확인합니다.</p>
         </div>
