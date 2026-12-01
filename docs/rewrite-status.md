@@ -12,6 +12,8 @@
 - 검수: 전체 lint, learning(1,012편), graph, formula, calculations, pseudocode, articles, topology, reading, order, prose, Korean, terms, term-pairs, architecture-flow, teach-coverage, runtime 검사 통과. 변경 Viz strict 검사와 SVG 수동 검토도 마쳤다.
 - 배포 파일 검증: `GITHUB_PAGES=true NODE_OPTIONS=--max-old-space-size=8192 npm run build` 통과. 이어서 실제 dist로 7개 경로 × 1440px·390px 검사를 진행했고 실패 0이다. 증거는 `/tmp/career-final-browser/2026-12-01T13-58-53/summary.json`에 보관했다. 빌드의 기존 Recharts SSR 크기 경고는 남으며, 해당 7개 경로의 브라우저 콘솔·넘침 오류는 없다.
 - 수동 검토: eager 초기화가 모든 지연을 균일하게 만든다는 기존 그림 문구를 바로잡았다. 모바일 기동 도식의 최소 글자 크기를 13.5px로 확보하고, Qdrant 코드 예제의 명암을 확인했다. 새 본문 3개는 한국어 린트 오류·경고 0이다.
+- 공개 확인 후 추가 수정: `769b88511`의 배포는 성공했지만 cold hash 진입에서 같은 ID의 정적 본문을 먼저 찾아 이동하는 기존 문제를 발견했다. `ArticleHashAnchor`를 Suspense 본문 안에 두어 실제 본문과 글꼴이 준비된 뒤 이동하게 했다. hash 변경·unmount 때 예약 작업을 취소하고 정적 fallback의 ID는 선택하지 않는다.
+- 링크 회귀 검사: `scripts/check-article-hash-navigation.mjs`를 CI에 추가했다. 실제 정적 HTML에서 390px·1440px 각각 직접 진입 4종, hash 변경과 잘못된 fragment 입력을 확인했다. 10개 검사와 후속 build·scoped ESLint가 통과했으며 취소·SSR 동작은 별도 검토자가 확인했다. scroll-margin이 없는 제목도 고정 헤더 아래에 오도록 최소 여백을 적용했다.
 
 ### 글만으로 그려지지 않는 자리에 Viz 추가: 전체 진행 (2026-11-07~)
 

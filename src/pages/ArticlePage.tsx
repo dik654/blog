@@ -28,6 +28,46 @@ const articleComponents = new Map(
   ),
 );
 
+function ArticleHashAnchor({ hash }: { hash: string }) {
+  useEffect(() => {
+    if (!hash) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    if (!id) return;
+
+    let cancelled = false;
+    let frame = 0;
+    // Suspense 본문이 commit된 뒤 글꼴 배치까지 기다린다. 정적 fallback의
+    // 같은 ID를 잡지 않도록 React가 렌더한 #root 안에서만 찾는다.
+    void document.fonts.ready.then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        if (cancelled) return;
+        const root = document.getElementById("root");
+        const target = root
+          ?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+        if (!target) return;
+        const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const headerHeight = root?.querySelector("header")?.getBoundingClientRect().height || 0;
+        window.scrollTo({
+          top: window.scrollY + target.getBoundingClientRect().top - Math.max(margin, headerHeight + 16),
+          behavior: "instant",
+        });
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [hash]);
+
+  return null;
+}
+
 export default function ArticlePage({ domain }: { domain: string }) {
   const { category, article: articleSlug } = useParams<{
     category: string;
@@ -42,23 +82,6 @@ export default function ArticlePage({ domain }: { domain: string }) {
   const { hash } = useLocation();
   const articleBodyRef = useRef<HTMLDivElement>(null);
   useDenseTermFlow(articleBodyRef, `${category ?? ""}/${articleSlug ?? ""}`);
-
-  useEffect(() => {
-    if (!hash) return;
-    const id = hash.slice(1);
-    const tryScroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-        return true;
-      }
-      return false;
-    };
-    if (tryScroll()) return;
-    // lazy 로드 후 재시도
-    const timer = setTimeout(tryScroll, 500);
-    return () => clearTimeout(timer);
-  }, [hash, result]);
 
   const ArticleComponent = articleComponents.get(
     `${category ?? ""}/${articleSlug ?? ""}`,
@@ -98,6 +121,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
             }
           >
             <div data-article-content>{createElement(ArticleComponent)}</div>
+            <ArticleHashAnchor hash={hash} />
           </Suspense>
         </ArticleLoadBoundary>
       </div>

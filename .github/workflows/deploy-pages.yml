@@ -89,6 +89,8 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:4173/blog/ >/dev/null
 
+          node scripts/check-article-hash-navigation.mjs --base http://127.0.0.1:4173/blog
+
           pids=()
           for shard in 0 1 2 3; do
             node scripts/sweep-routes.mjs \
