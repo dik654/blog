@@ -118,7 +118,7 @@ L_i&=\underbrace{-\log p(d_i\mid q_i)}_{\text{정답 확률이 낮을수록 커�
             { code: "// 질문과 문서를 각 역할의 입력 규칙으로 인코딩합니다.\nQ = normalize(query_encoder(queries))\nD = normalize(document_encoder(documents))", note: "한 encoder를 공유하더라도 query·document 접두어나 prompt는 다를 수 있습니다." },
             { code: "// 모든 질문과 모든 문서를 교차 비교해 B×B logit 행렬을 만듭니다.\nS = (Q @ D.T) / τ", note: "행 i와 열 j의 값이 s_ij이며 대각선 s_ii가 정답입니다." },
             { code: "// 각 행에서 대각선 열을 정답으로 삼아 loss를 계산합니다.\nloss = cross_entropy(S, labels=range(B))", note: "Pairs-only 배치에서는 다른 열이 in-batch negative가 됩니다." },
-            { code: "// loss의 기울기로 encoder 가중치를 한 번 갱신합니다.\nloss.backward()\noptimizer.step()", note: "점수 행렬 자체를 저장하는 것이 아니라 점수를 만든 encoder의 파라미터가 바뀝니다." },
+            { code: "// 앞 배치의 기울기를 비운 뒤 현재 loss로 한 번 갱신합니다.\noptimizer.zero_grad()\nloss.backward()\noptimizer.step()", note: "각 배치에서 한 번 갱신하는 예시입니다. 의도적인 gradient accumulation은 여러 배치의 기울기를 모은 뒤 갱신하고 비우도록 주기를 따로 정합니다." },
           ]}
           repeatUntil="고정한 validation 검색 지표가 더 나아지지 않거나 미리 정한 중단 조건에 도달할 때까지 다음 배치로 반복합니다."
           output="새 encoder 가중치. 실제 검색에 쓰려면 같은 입력 규칙으로 corpus embedding과 ANN index를 다시 만듭니다."
@@ -287,20 +287,76 @@ L_{\mathrm{MRL}}&=\underbrace{\sum_{m\in\mathcal M}c_mL_m}_{\text{여러 길이�
             모델은 관련 해설까지 밀어내도록 학습할 수 있습니다. In-batch negative의
             false negative 문제와 도메인 label의 범위가 여기서 만납니다.
           </p>
+          <h3 id="negative-mining" className="scroll-mt-20">
+            헷갈리는 문서를 고르기 전에 정말 오답인지 확인합니다
+          </h3>
+          <p>
+            “충전이 안 돼요”라는 첫 사례에서 배송지 문서는 쉽게 구별됩니다. 반면 같은 제품의
+            구형 충전기 안내는 단어가 비슷하면서도 현재 제품에 적용되지 않아 유용한 오답 후보가 됩니다.
+            여기서 가장 비슷한 문서만 자동으로 고르면, 실제로 문제를 해결하는 다른 충전 안내까지
+            오답으로 넣을 수 있습니다. 모델은 그 문서를 멀리 밀도록 배우므로 어려운 후보가 늘어도
+            검색 품질이 떨어질 수 있습니다.
+          </p>
+          <p>
+            NV-Retriever는 정답 문서의 점수를 기준으로 너무 가까운 후보를 걸러 이런 위험을 줄였습니다.
+            Sentence Transformers의 <code>relative_margin</code>은 이 발상을 구현합니다.
+            정답 점수가 0.80이고 여유 비율을 0.05로 정하면, 정답 점수에서 0.04를 뺀 0.76 이하의
+            후보가 남습니다. 점수 0.79인 후보는 제외되고 0.74는 남는 셈입니다. (가정)
+          </p>
+          <p>
+            이 필터는 점수로 거르는 규칙이므로 남은 문서의 오답 여부를 보증하지 않습니다.
+            제품 버전과 적용 조건을 확인하고, 같은 질문에 답하는 문서는 정답 묶음에 포함해야 합니다.
+            채굴에 쓴 모델과 후보 범위, 여유 비율을 기록하면 이후 품질 저하가 학습량 때문인지
+            오답 선정 때문인지 다시 비교할 수 있습니다.{" "}
+            <a href="https://arxiv.org/abs/2407.15831">NV-Retriever 논문</a>{" · "}
+            <a href="https://www.sbert.net/docs/package_reference/util/hard_negatives.html">Sentence Transformers 공식 문서</a>
+          </p>
+          <h3 id="evaluation-split" className="scroll-mt-20">
+            학습 전에 같은 원문과 표현을 묶어 평가 자료를 나눕니다
+          </h3>
+          <p>
+            충전 안내 원문을 열 조각으로 나눠 아홉 조각을 학습하고 나머지 하나를 평가하면,
+            처음 보는 제품 설명에 대한 성능을 확인하기 어렵습니다. 질문의 표현을 조금 바꾸거나
+            문서 개정본을 바꿔도 같은 문제가 남습니다. 먼저 원문 문서와 제품 계열, 중복 질문을
+            묶고 묶음 단위로 분할해야 합니다. 정답 문서뿐 아니라 학습용 오답에도 평가 원문이
+            들어왔는지 검사합니다.
+          </p>
+          <p>
+            이후 입력 길이와 학습률, 오답 선정 방식을 고를 개발 자료를 두고, 최종 점수에 쓸
+            평가 자료를 따로 둡니다. 미래에 들어올 문의를 처리하려는 목적이면 과거 자료로 학습하고
+            그 이후 시점의 자료로 평가하는 방법도 필요합니다. 정규화한 문자열의 일치 검사에 더해,
+            표현이 달라도 내용이 같은 문서를 찾아야 분할의 의미가 유지됩니다.{" "}
+            <a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn의 묶음별·시간별 교차 검증</a>{" · "}
+            <a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">평가 정보 누출 방지</a>
+          </p>
           <h3 id="over-specialization" className="scroll-mt-20">
             도메인 이득과 일반 검색 하락은 서로 다른 평가 묶음으로 확인합니다
           </h3>
           <p>
             한 도메인의 pair만 반복해서 학습하면 그 관계에는 더 민감해지는 대신 다른
             관계를 구분하던 공간이 바뀔 수 있습니다. 이를 over-specialization이라고
-            부를 수 있지만, 하락 폭은 보편값이 아닙니다. 기존 글의 “도메인 +8점,
-            일반 −3점” 같은 숫자는 특정 측정 근거가 없어 본문 판단에서 제외했습니다.
+            부릅니다. 기존 제품 문의와 새 제품 문의를 따로 평가하면 새 어휘를 배운 이득과
+            원래 처리하던 문의의 성능 변화를 함께 확인할 수 있습니다.
           </p>
           <p>
             개념적으로 확인할 것은 두 묶음입니다. 도메인 validation에서는 새로 배우려던
             검색 관계를 재고, 일반 validation에서는 유지해야 할 기존 관계가 무너지지
             않았는지 봅니다. 어느 하락을 허용할지는 운영 환경의 결정이므로 별도 실무
             글과 ADR에서 다뤄야 합니다.
+          </p>
+          <p>
+            학습 1천 건과 1만 건을 비교할 때는 서로 다른 질문을 몇 개 봤는지와 가중치를 몇 번
+            갱신했는지도 적습니다. 같은 학습의 중간 저장점을 비교하면 데이터와 갱신 횟수가 함께
+            늘어납니다. 데이터 양의 효과를 따로 보려면 갱신 예산을 맞춘 비교가 필요합니다.
+            어려운 오답과 무작위 오답의 효과를 보려면 질문과 정답, 갱신 횟수를 맞추고 오답 선정만
+            바꿉니다. 이때 문서 길이와 배치 안의 다른 오답도 계산량과 학습 신호에 영향을 줍니다.
+          </p>
+          <p>
+            마지막에는 모델만 바꾼 검색과 후보 개수까지 바꾼 검색을 따로 읽어야 합니다.
+            같은 질문도 100개 문서에서 정답을 고르는 일과 10만 개에서 고르는 일의 어려움이 다릅니다.
+            질의와 정답 라벨, 검색 대상 문서 집합을 고정한 뒤 검색 품질과 조회 시간을 함께 비교합니다.
+            정답이 후보 안에 들어왔는지와 위쪽에 배치됐는지를 나눠 읽는 방법은{" "}
+            <Link to="/cs/ai/retrieval-ranking-funnel#ranking-evaluation">검색 순위 평가</Link>에서 이어집니다.
           </p>
         </div>
       </section>

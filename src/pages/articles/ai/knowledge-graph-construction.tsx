@@ -36,7 +36,7 @@ export default function KnowledgeGraphConstructionArticle() {
           </p>
           <p>
             이 글이 답할 질문은 하나입니다. <strong>문서에 흩어진 표현을 어떻게
-            검증 가능한 node와 edge로 바꿀까요?</strong> 세 문서를 추출하고,
+            검증 가능한 node와 edge로 바꾸는가?</strong> 세 문서를 추출하고,
             관계 이름을 맞추고, 같은 대상을 식별하고, 검증을 통과한 결과만 새
             그래프 버전으로 기록하는 한 경로를 따라갑니다.
           </p>
@@ -223,16 +223,30 @@ SET r.source_id = "d-22",
             <h3>RDF는 같은 사실을 triple의 집합으로 표현합니다</h3>
             <p>
               RDF의 기본 문장은 subject, predicate, object로 이뤄진 triple입니다.
-              RDF 1.2는 triple term과 reifier를 도입해 문장 자체를 가리키고 그 문장에
-              관한 정보를 표현할 수 있습니다. 따라서 “관계 메타데이터에는 언제나
-              고전적인 네 reification triple이 필요하다”고 단정하면 현재 표준을
-              제대로 설명하지 못합니다.
+              관계에 원문과 시점을 붙이려면 그 주장 자체를 가리킬 대상이 필요합니다.
+              RDF 1.2 초안은 다른 triple의 object 자리에 triple term을 넣고,
+              reifier로 그 주장을 가리키는 표현을 제공합니다. 저장소를 고를 때는
+              사용할 RDF 버전과 이 표현의 지원 여부를 함께 확인합니다.
             </p>
             <p>
-              이 글은 property graph와 RDF 중 하나를 선택하지 않습니다. 그래프 구축의
-              공통 핵심은 표현 모델보다 먼저 <strong>같은 대상 판정, 제약 검증,
-              provenance 보존</strong>입니다. RDF 1.2 문서는 2026년 4월 Candidate
-              Recommendation Snapshot이므로 구현 지원 범위도 따로 확인해야 합니다.
+              두 표현 모델 모두 같은 대상인지 판정하고, 관계의 출처를 남기는 일이
+              필요합니다. 아래 검증 단계는 저장 형식과 함께 애플리케이션의 규칙도
+              검사합니다. RDF 1.2 근거는 2026년 11월 16일 Candidate Recommendation
+              Draft이며, 여기서는 그 초안의 표현 범위를 설명합니다.
+            </p>
+            <p>
+              같은 예에서 reported 관계의 출발점은 Person, 도착점은 Error라는
+              의미를 선언할 수 있습니다. RDFS·OWL의 domain과 range 선언을 적용하면
+              유형이 빠진 U-42와 E401에 해당 유형을 추론합니다. 온톨로지는 이렇게
+              클래스와 관계의 의미, 추론 조건을 표현합니다. 다른 공리와 충돌하면
+              논리적 불일치가 생길 수도 있습니다.
+            </p>
+            <p>
+              원문 ID가 비어 있는 기록을 반려하려면 입력 데이터의 필수값 규칙이
+              필요합니다. RDF 그래프에서는 SHACL의 minCount 같은 조건으로 이를
+              검사합니다. 예를 들어 reported 주장의 source_id가 0개라면 최소 1개를
+              요구하는 검사에서 실패합니다. 사실을 추가로 추론하는 일과 입력값의
+              누락을 찾는 일은 이처럼 각각의 판정 기준을 갖습니다.
             </p>
           </div>
         </div>
@@ -399,13 +413,20 @@ SET r.source_id = "d-22",
         </div>
         <div id="source-rdf-12" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
-            source="W3C · RDF 1.2 Concepts and Abstract Syntax (Candidate Recommendation Snapshot, 2026-04-07)"
+            source="W3C · RDF 1.2 Concepts and Abstract Data Model (Candidate Recommendation Draft, 2026-11-16)"
             citeKey={5}
-            href="https://www.w3.org/TR/rdf12-concepts/"
+            href="https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/"
           >
             RDF triple과 RDF 1.2의 triple term·reifier 개념을 확인합니다. Candidate
             Recommendation 단계이므로 실제 저장소의 지원 여부와 문법은 별도 검증이
             필요합니다.
+          </CitationBlock>
+        </div>
+        <div id="source-ontology-validation" className="not-prose my-8 scroll-mt-24">
+          <CitationBlock source="W3C · OWL 2 Primer와 SHACL" citeKey={6} href="https://www.w3.org/TR/owl2-primer/#Domain_and_Range_Restrictions">
+            OWL Primer의 domain·range 예제는 관계로부터 유형을 추론하는 의미를 설명합니다.
+            필수값 누락 검사는 <a href="https://www.w3.org/TR/shacl/#MinCountConstraintComponent">SHACL의 최소 개수 조건</a>에서
+            확인할 수 있습니다. 검증 결과와 논리적 추론 결과를 각각 보관해야 입력 오류를 되짚기 쉽습니다.
           </CitationBlock>
         </div>
       </section>

@@ -33,9 +33,10 @@ export default function InferenceRuntimeAnatomyArticle() {
         <InferenceRuntimeAnatomyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            70B FP16 checkpoint 140 GB를 TP 8로 나누면 worker 한 개가 weight
+            계산 예시로 70B FP16 checkpoint 140 GB를 균등하게 TP 8로 나눈다고 가정합니다. worker 한 개가 weight
             17.5 GB를 맡습니다. 80 GB GPU에 utilization .9를 적용한 예산은 72 GB입니다.
             Profile peak 4.5 GB와 CUDA graph 1 GB까지 빼면 KV pool은 49 GB입니다.
+            모두 십진 GB를 쓰며, 복제 가중치와 별도 통신 버퍼는 생략한 고정 pool의 예산입니다.
           </p>
           <p className="font-semibold">그림의 준비 순서를 기준으로 세 가지를 확인해 보세요.</p>
           <ol>
@@ -44,8 +45,9 @@ export default function InferenceRuntimeAnatomyArticle() {
             <li>vLLM V1의 API server와 EngineCore는 같은 process일까요?</li>
           </ol>
           <p>
-            답은 <strong>아니요, 예, 아니요</strong>입니다. Worker는 자기 shard
-            17.5 GB만 올립니다. API server는 tokenization과 streaming을 맡고,
+            첫 답은 checkpoint 배치와 loader에 따라 달라집니다. GPU에 올리는
+            17.5 GB와 disk에서 읽는 양은 다를 수 있습니다. 나머지 답은
+            <strong> 예, 아니요</strong>입니다. API server는 tokenization과 streaming을 맡고,
             별도 EngineCore process가 scheduler와 KV state를 소유합니다.
           </p>
         </div>
@@ -53,7 +55,7 @@ export default function InferenceRuntimeAnatomyArticle() {
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
           <p>
             Inference runtime은 첫 요청 전에 process를 나누고 weight·activation
-            peak·KV pool·CUDA graph의 주소를 확정합니다. 현재 vLLM V1에서 API
+            peak·KV pool·CUDA graph의 실행 공간을 준비합니다. vLLM V1의 기본 분리 구성에서 API
             server와 EngineCore는 ZMQ로 연결되고 GPU마다 worker process 하나가 붙습니다.
           </p>
           <p>
@@ -71,7 +73,7 @@ export default function InferenceRuntimeAnatomyArticle() {
           >
             vLLM 공식 설계 문서는 API server, engine core, GPU worker, DP coordinator 의 process
             종류와 ZMQ 연결, worker 하나가 accelerator 하나를 맡고 그 안에 model runner 가 하나
-            있다는 구조를 적습니다. 2026년 10월 6일 현재 문서를 다시 확인했습니다. 이 글의
+            있다는 구조를 적습니다. 이 글의
             driver·worker·executor·model runner 명칭은 그 문서와
             <code>vllm/v1</code> 코드의 class 이름을 따랐으며, 다른 engine 의 내부 이름까지
             같다는 뜻은 아닙니다.
@@ -86,25 +88,31 @@ export default function InferenceRuntimeAnatomyArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             Model loading 은 checkpoint file 을 열어 각 tensor 를 GPU 로 옮기고 module 의 parameter 자리에 끼우는 절차입니다. 그중
-            byte 를 실제로 옮기는 weight loading 이 시간의 대부분을 차지합니다. 어느 GPU 가 어느 조각을 받을지 정하는 일은 weight sharding 이라고
+            byte를 옮기는 시간과 tensor 변환 시간을 각각 측정해야 병목을 알 수 있습니다. 어느 GPU 가 어느 조각을 받을지 정하는 일은 weight sharding 이라고
             부릅니다.
           </p>
           <p>
             70B parameter model 을 FP16 으로 저장하면 parameter 하나가 2 byte 이므로 140 GB
             입니다. 80 GB GPU 한 장에는 들어가지 않으니 tensor parallel 8 로 나누면 GPU 당 17.5 GB
-            가 됩니다. 각 worker 는 자기 rank 에 해당하는 행 또는 열 조각만 읽고, 나머지 byte 는
-            disk 에서 아예 읽지 않습니다.
+            가 됩니다. 이것은 균등 분할한 가중치의 GPU 점유량입니다.
+          </p>
+          <p>
+            각 worker가
+            disk에서도 자기 조각만 읽으려면 rank별 checkpoint와 맞는 loader가 필요합니다.
+            vLLM의 sharded_state가 이런 적재 경로를 제공합니다.
           </p>
           <p>
             시간은 대역폭이 정합니다. 140 GB 를 2 GB/s 로 읽으면 70 초이고, worker 8 개가 각자
-            local NVMe 에서 17.5 GB 씩 병렬로 읽으면 9 초 남짓입니다. 반대로 8 개가 1 GB/s 짜리
+            local NVMe에 미리 배치한 rank별 17.5 GB를 병렬로 읽으면 9 초 남짓입니다. 반대로 8 개가 1 GB/s 짜리
             network file system 하나를 나눠 쓰면 140 초로 늘어납니다. 어느 link 가 공유되는지가
             hardware 사양표보다 중요합니다.
           </p>
           <p>
-            safetensors 형식은 header 에 tensor 별 offset 이 있어 mmap 으로 필요한 조각만 읽을 수
-            있고, vLLM 과 SGLang 의 <code>load-format</code> 기본값 auto 는 이 형식을 먼저
-            찾습니다. pickle 기반 .pt 는 전체를 CPU 에 풀어야 해서 sharded load 에 불리합니다.
+            safetensors의 tensor offset은 부분 접근에 쓰입니다. 실제 읽기량은
+            loader가 어느 범위를 접근하는지와 page cache 상태에도 달려 있습니다.
+            PyTorch의 ZIP 기반 checkpoint도 <code>torch.load(mmap=True)</code>로
+            storage를 필요할 때 읽을 수 있습니다. 파일 확장자만으로 모든 worker의
+            읽기량을 결정할 수는 없습니다.
           </p>
         </div>
         <ShardLoadPathViz />
@@ -128,13 +136,18 @@ export default function InferenceRuntimeAnatomyArticle() {
           ]}
           terms={[
             { symbol: String.raw`B_{\text{total}}`, name: "Checkpoint 전체 byte", description: "parameter 수 × dtype byte 폭입니다. 70B FP16 이면 140 GB 입니다." },
-            { symbol: String.raw`B_{\text{shard}}`, name: "GPU 당 shard byte", description: "tensor parallel 로 나눈 뒤 한 worker 가 실제로 읽는 byte 입니다. TP 8 이면 17.5 GB 입니다." },
+            { symbol: String.raw`B_{\text{shard}}`, name: "Worker별 읽기 byte", description: "이 예제에서는 미리 분할한 rank별 파일의 크기입니다. 균등 TP 8의 가정에서 17.5 GB이며, 다른 loader의 실제 읽기량은 별도로 잽니다." },
             { symbol: String.raw`\beta_{\text{shared}}`, name: "공유 대역폭", description: "모든 worker 가 함께 쓰는 storage 나 network 의 초당 byte 입니다." },
             { symbol: String.raw`\beta_{\text{local}}`, name: "Worker 별 대역폭", description: "worker 하나가 독점하는 link 의 초당 byte 입니다." },
           ]}
-          assumptions={["file 을 읽으면서 동시에 GPU 로 복사한다고 가정하며, CPU 에 전체를 먼저 풀어야 하는 형식은 추가 시간이 붙습니다.", "dtype 변환·quantization 해제 같은 CPU 계산은 포함하지 않습니다."]}
-          interpretation="140 GB 를 2 GB/s 공유 link 로 읽으면 70 초가 하한이고, 8 개 worker 가 각자 2 GB/s local NVMe 를 쓰면 9 초 남짓입니다. 이 값보다 훨씬 오래 걸린다면 병목은 대역폭이 아니라 CPU 쪽 변환입니다."
+          assumptions={["각 byte를 한 번만 읽는 이상적인 적재 경로이며 rank별 조각은 미리 준비했다고 가정합니다. 공유 경로와 개별 경로가 모두 있는 경우의 하한입니다.", "파일 열기, 중복 읽기, dtype 변환, GPU 복사와 초기화 비용은 별도로 측정합니다. 실제 제품의 복제 가중치와 tensor dtype은 checkpoint에서 확인합니다."]}
+          interpretation="공유 경로 2 GB/s로 140 GB를 옮기면 70초, 독립 경로 2 GB/s로 17.5 GB를 옮기면 8.75초가 하한입니다. 실측이 더 느리면 실제 읽은 byte와 처리량부터 확인합니다. I/O 경합, 중복 읽기, CPU 변환, GPU 복사와 동기화 시간을 나눠야 원인을 좁힐 수 있습니다."
         />
+        <CitationBlock source="vLLM Sharded State와 PyTorch torch.load" citeKey={4} href="https://docs.vllm.ai/en/latest/examples/features/sharded_state/">
+          vLLM은 미리 rank별로 저장한 checkpoint를 읽는 sharded_state 예제를 제공합니다.
+          PyTorch의 <a href="https://docs.pytorch.org/docs/stable/generated/torch.load.html">mmap 옵션</a>은
+          tensor storage의 지연 적재를 지원합니다. GPU에 남는 조각 크기와 파일 읽기량을 각각 측정하는 근거입니다.
+        </CitationBlock>
       </section>
 
       <section id="memory-plan" className="scroll-mt-20">
@@ -153,6 +166,13 @@ export default function InferenceRuntimeAnatomyArticle() {
             실제 쓰는 byte, memory_reserved 는 allocator 가 쥐고 있는 byte 로 두 값이 다릅니다.
           </p>
           <p>
+            예를 들어 살아 있는 tensor가 4 GiB이고 allocator가 6 GiB를 확보했다면
+            allocated는 4 GiB, reserved는 6 GiB입니다(가정). nvidia-smi는 CUDA context와
+            allocator 밖의 할당까지 관측하므로 6 GiB보다 클 수 있습니다.
+            <code>empty_cache()</code>는 사용하지 않는 allocator 캐시를 돌려주며,
+            살아 있는 tensor의 4 GiB는 해당 tensor의 참조를 해제해야 줄어듭니다.
+          </p>
+          <p>
             Dynamic memory allocation 만으로 serving 하면 두 가지 문제가 생깁니다. 첫째, 크기가
             제각각인 요청이 오가며 pool 이 조각나 큰 block 을 못 찾는 fragmentation 이 생깁니다.
             둘째, 요청이 몰릴 때 KV cache 가 얼마나 더 들어갈지 미리 알 수 없어 admission 을
@@ -161,14 +181,19 @@ export default function InferenceRuntimeAnatomyArticle() {
           <p>
             그래서 serving runtime 은 static memory planning 을 씁니다. weight 처럼 기동 뒤
             변하지 않는 것, activation 처럼 step 마다 잠깐 커졌다 사라지는 것, KV cache 처럼
-            요청 수에 비례해 자라는 것을 구분하고, 마지막 것에 줄 크기를 기동 시점에 한 번
-            정합니다. vLLM 의 <code>gpu_memory_utilization</code> 과 SGLang 의 mem-fraction-static
-            이 그 예산의 상한입니다.
+            요청의 토큰 수에 따라 자라는 것을 구분하고, KV에 줄 예산을 계획합니다.
+          </p>
+          <p>
+            vLLM의 <code>gpu_memory_utilization</code>은 instance의 메모리
+            사용 비율에 관여합니다. SGLang의 <code>mem-fraction-static</code>은
+            가중치와 KV pool의 정적 할당 비율입니다. 같은 0.9를 입력해도 포함하는
+            항목이 달라 두 engine의 실행 공간이 같아지지는 않습니다.
           </p>
           <p>
             Workspace memory 는 kernel 이 계산 도중 잠깐 쓰는 scratch 영역입니다. attention 의 partial softmax buffer, GEMM 의
-            split-K 누적 buffer, sampling 의 logits 정렬 buffer 가 여기에 들어갑니다. 크기가 batch 와 sequence 길이의 최대값에서 정해지므로
-            runtime 은 최대 shape 로 한 번 돌려 본 peak 를 workspace 예약분으로 잡습니다.
+            split-K 누적 buffer, sampling 의 logits 정렬 buffer 가 여기에 들어갑니다.
+            필요한 크기는 kernel과 실행 shape에 달려 있습니다. Runtime은 설정에 맞는
+            profile 입력을 실행해 activation과 workspace의 peak를 추정합니다.
           </p>
         </div>
         <MemoryReuseViz />
@@ -181,7 +206,7 @@ export default function InferenceRuntimeAnatomyArticle() {
         </div>
         <ExplainedFormula
           question="KV pool 에 줄 수 있는 byte 는 어떻게 정해지나요?"
-          idea="GPU capacity 에 utilization 비율을 곱한 예산에서, 기동 뒤 변하지 않는 weight, profile run 에서 잰 non-KV peak, CUDA graph 가 쥐는 byte 를 빼면 남는 것이 KV pool 입니다. vLLM Worker 의 determine_available_memory 가 이 뺄셈을 그대로 수행합니다."
+          idea="고정 pool을 계획하는 단순화 예산입니다. GPU capacity에 사용 비율을 곱하고, 서로 겹치지 않게 센 weight·activation peak·graph 예약분을 뺍니다. 실제 engine은 통신 버퍼와 실행 방식에 따라 추가 항목을 계산합니다."
           formula={String.raw`M_{\text{KV}} = u\,C - \left(W + A_{\text{peak}} + G\right)`}
           annotatedFormula={String.raw`\underbrace{M_{\text{KV}}}_{\text{KV pool byte}} = \underbrace{u\,C}_{\text{utilization 예산}} - \Big(\underbrace{W}_{\text{weight}} + \underbrace{A_{\text{peak}}}_{\text{activation + workspace peak}} + \underbrace{G}_{\text{CUDA graph}}\Big)`}
           operations={[
@@ -191,24 +216,32 @@ export default function InferenceRuntimeAnatomyArticle() {
           ]}
           terms={[
             { symbol: "C", name: "GPU capacity", description: "한 GPU 의 전체 memory byte 입니다. H100 80 GB 급이면 80 GB 입니다." },
-            { symbol: "u", name: "Utilization 비율", description: "vLLM gpu_memory_utilization, SGLang mem-fraction-static 에 해당하는 0 과 1 사이의 값입니다." },
+            { symbol: "u", name: "사용 예산 비율", description: "이 계산 예시에서 전체 GPU 용량 중 허용한 비율입니다. 제품별 설정이 포함하는 항목은 따로 확인합니다." },
             { symbol: "W", name: "Weight byte", description: "이 GPU 에 올라간 shard 의 byte 입니다. 70B FP16 을 TP 8 로 나누면 17.5 GB 입니다." },
-            { symbol: String.raw`A_{\text{peak}}`, name: "Non-KV peak", description: "최대 shape dummy batch 를 돌릴 때 activation 과 kernel workspace 가 함께 도달한 최고 byte 입니다." },
+            { symbol: String.raw`A_{\text{peak}}`, name: "Non-KV peak", description: "선택한 profile 입력에서 측정한 activation과 kernel workspace의 최고 byte입니다. 실제 허용 입력 전체의 최댓값을 보장하지는 않습니다." },
             { symbol: "G", name: "Graph byte", description: "CUDA graph capture 가 shape 마다 쥐는 static buffer 의 합입니다." },
           ]}
-          assumptions={["같은 GPU 를 다른 process 가 쓰지 않는다고 가정합니다. 다른 process 가 있으면 C 가 아니라 free memory 에서 시작해야 합니다.", "NCCL buffer 처럼 torch allocator 밖에서 잡히는 byte 는 vLLM 이 non-torch allocation 으로 따로 셉니다."]}
+          assumptions={["GPU를 단독으로 사용하고 non-torch 별도 할당을 생략한 설명용 예산입니다. 동거 process가 있으면 총용량 C와 현재 여유 메모리를 각각 확인합니다.", "A_peak와 G에 같은 buffer를 두 번 포함하지 않습니다. NCCL처럼 allocator 밖에서 잡히는 메모리는 실제 운영 예산에 추가합니다."]}
           interpretation="u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB 이면 KV pool 은 49 GB 입니다. 70B GQA model 의 token 당 KV 가 GPU 당 40 KB 라면 약 120 만 token 이 들어가며, 이 수가 scheduler 가 받는 하드 예산입니다. u 를 올리면 KV 가 늘지만 A_peak 가 잘못 재였을 때의 여유도 같이 사라집니다."
         />
         <TermBreakdown
           title="GPU memory 지도의 네 구역"
-          description="기동이 끝난 뒤 한 GPU 의 memory 는 이렇게 나뉘고, 요청이 오가도 경계는 움직이지 않습니다."
+          description="고정 pool의 계산 예시에서는 네 항목으로 예산을 나눕니다. 실제 실행 중 점유량과 확장 가능한 pool의 크기는 달라질 수 있습니다."
           items={[
             { term: "Weight", description: "checkpoint shard 가 그대로 올라간 구역입니다.", example: "70B FP16, TP 8 이면 17.5 GB", boundary: "weight update 나 model swap 이 없으면 기동 뒤 변하지 않습니다." },
-            { term: "Workspace · activation", description: "kernel scratch 와 layer 사이 activation 이 step 마다 쓰고 비우는 구역입니다.", example: "profile run peak 4.5 GB 를 예약", boundary: "max_num_seqs 나 max_model_len 을 키우면 같이 커집니다." },
+            { term: "Workspace · activation", description: "kernel scratch 와 layer 사이 activation 이 step 마다 쓰고 비우는 구역입니다.", example: "profile run peak 4.5 GB 를 가정", boundary: "동시 sequence·한 step의 token 수·kernel 경로가 바뀌면 다시 측정합니다." },
             { term: "KV pool", description: "static planning 이 확정한 나머지로, KV block allocator 가 요청마다 잘라 줍니다.", example: "49 GB ≈ 120 만 token", boundary: "block 단위 할당·해제 규칙은 PagedAttention 글이 소유합니다." },
-            { term: "Headroom", description: "utilization 밖의 미사용 구역으로 driver context 와 잘못 잰 peak 의 완충입니다.", example: "u=0.9 이면 8 GB", boundary: "0 으로 줄이면 첫 긴 요청에서 OOM 이 납니다." },
+            { term: "Headroom", description: "허용 예산 밖에 남긴 여유로 실행 중 추가 할당을 흡수합니다.", example: "계산 예시에서 u=0.9이면 8 GB", boundary: "예상하지 못한 추가 할당이 여유를 넘으면 OOM이 발생합니다." },
           ]}
         />
+        <div id="paper-vllm-memory-sizing" className="not-prose my-8 scroll-mt-24">
+          <CitationBlock source="vLLM · Optimization and Tuning: GPU Memory Utilization" citeKey={5} href="https://docs.vllm.ai/en/stable/configuration/optimization/#gpu-memory-utilization">
+            2026년 12월 1일 확인한 공식 문서는 CUDA·ROCm의 extensible KV 모드가
+            graph capture와 warmup 후의 여유 메모리를 측정해 cache를 정한다고 설명합니다.
+            앞의 49 GB는 고정 pool을 이해하기 위한 계산 예시입니다. 실제 서버에서는
+            설치 버전, cache 모드, 시작 로그의 예약량을 함께 기록해야 합니다.
+          </CitationBlock>
+        </div>
         <div id="paper-pytorch-allocator" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
             source="PyTorch · CUDA semantics: Memory management"
@@ -227,47 +260,48 @@ export default function InferenceRuntimeAnatomyArticle() {
 
       <section id="startup-procedure" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          기동은 config 에서 ready 까지 한 방향으로만 진행되고 되돌아가지 않습니다
+          가중치를 올린 뒤 실행 공간을 확인하고 요청을 받습니다
         </h2>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            기동 순서가 고정된 이유는 각 단계가 앞 단계의 측정값을 입력으로 쓰기 때문입니다. KV
-            pool 크기는 weight 를 실제로 올리고 profile run 을 돌려 봐야 알 수 있고, CUDA graph
-            는 KV pool 주소가 확정된 뒤에야 capture 할 수 있습니다. 순서를 바꾸면 주소가 바뀌어
-            graph 가 무효가 됩니다.
+            가중치 적재량과 실행 peak를 알아야 KV에 남길 공간을 정할 수 있습니다.
+            CUDA graph를 replay할 때는 capture에서 사용한 주소를 유지해야 합니다.
+            이런 의존 관계를 만족하면서도 pool을 확정하는 시점은 runtime의 메모리
+            관리 방식에 따라 달라집니다.
           </p>
           <p>
-            아래 절차는 vLLM V1 의 <code>EngineCore</code> 와 <code>Worker</code> 가 실제로
-            부르는 method 이름을 따랐습니다. SGLang 의 ModelRunner 는 load_model,
-            alloc_memory_pool, init_cuda_graphs 순서로 같은 일을 하며 단계 이름만 다릅니다.
+            아래는 고정 pool의 준비 흐름을 설명하는 의사코드입니다. 특정 버전의
+            method 호출을 그대로 옮긴 코드는 아닙니다. Extensible KV 모드는 warmup
+            이후 측정을 cache 크기에 반영하므로 이 순서를 그대로 대입하지 않습니다.
           </p>
         </div>
         <AlgorithmBlock
-          title="Inference runtime 기동 절차 (vLLM V1 method 이름 기준)"
-          input={["model path 와 dtype", "tensor_parallel_size, distributed_executor_backend (mp 또는 ray)", "gpu_memory_utilization u, max_num_seqs, max_model_len", "enforce_eager 와 cudagraph capture sizes"]}
+          title="고정 KV pool의 준비 흐름 — 설명용 의사코드"
+          input={["model path 와 dtype", "parallel layout과 executor 방식", "메모리 예산, 동시 sequence·step token 상한", "graph capture 범위와 초기화 방식"]}
           steps={[
-            { code: "driver: executor ← executor_class(config); executor 가 GPU 마다 worker process spawn", note: "CUDA 가 이미 초기화된 process 에서는 fork 가 깨지므로 spawn 을 강제합니다." },
-            { code: "worker[i]: init_device()  — device 선택, NCCL group 초기화, model runner 생성", note: "여기서 rank 와 물리 GPU 의 대응이 고정됩니다." },
-            { code: "worker[i]: load_model()  — 자기 shard 만 읽어 GPU 에 배치, W 기록", note: "weight 구역이 확정되고 이후 변하지 않습니다." },
-            { code: "worker[i]: A_peak ← determine_available_memory()  — profile_run() 뒤 peak 측정", note: "max_num_seqs × max_model_len 의 dummy batch 로 non-KV peak 를 잽니다." },
-            { code: "driver: M_KV ← min_i(u·C − W_i − A_peak,i − G_i); kv_cache_config ← block 수", note: "worker 마다 값이 다르면 가장 작은 값을 모두에 적용해 TP rank 간 block 수를 맞춥니다." },
-            { code: "worker[i]: initialize_from_config(kv_cache_config)  — KV pool tensor 할당", note: "이 시점부터 KV block 의 주소가 고정되어 graph capture 의 static address 조건을 만족합니다." },
-            { code: "worker[i]: compile_or_warm_up_model()  — capture size 마다 _dummy_run, capture_model, sampler warmup", note: "enforce_eager 이면 capture 를 건너뛰고 dummy run 만 합니다." },
-            { code: "driver: scheduler ← Scheduler(block 수); ZMQ input socket 열고 busy loop 시작", note: "frontend 는 이때부터 요청을 넘길 수 있습니다." },
+            { code: "driver: config 확인 → executor·worker 구성", note: "process 수와 시작 방식은 executor 및 parallel 설정에 맞춥니다." },
+            { code: "worker[i]: device 선택 → 통신 group과 model runner 초기화", note: "rank와 물리 GPU의 대응, 초기 여유 메모리를 기록합니다." },
+            { code: "worker[i]: weight 적재 → GPU 점유량 W와 실제 읽기 byte 기록", note: "GPU에 남는 shard 크기와 storage에서 읽은 양을 구분합니다." },
+            { code: "worker[i]: profile 실행 → activation·workspace peak 측정", note: "profile 입력은 step token 상한과 구현에 따라 정해지며 동시 요청 수 × 최대 문맥의 단순 곱이 아닙니다." },
+            { code: "driver: rank별 예산 확인 → 공통 KV block 수 결정", note: "weight·실행 peak·graph·별도 통신 할당을 중복 없이 반영합니다." },
+            { code: "worker[i]: KV pool 할당 → block 주소 준비", note: "고정 pool 예제에서 graph가 참조할 주소를 준비합니다." },
+            { code: "worker[i]: compile·warmup·graph capture → 실제 peak 확인", note: "선택한 실행 모드에서 필요한 준비를 마치고 예약량을 다시 확인합니다." },
+            { code: "driver: 대표 입력 시험 → ready 이후 요청 처리", note: "서비스 점검에서는 짧은 요청뿐 아니라 지원할 긴 입력과 sampling 경로도 확인합니다." },
           ]}
           output="weight·workspace·KV pool·graph 구역이 확정된 GPU memory 지도와 요청을 받을 준비가 된 driver busy loop"
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Profile run 이 재는 것은 이 config 에서 가능한 최대 batch 를 한 번 돌렸을 때의 non-KV
-            peak 입니다. max_num_seqs 와 max_model_len 을 키우면 peak 가 커져 KV pool 이
-            줄어듭니다. 그 trade-off 를 token 수와 동시 요청 수로 환산하는 일은{" "}
+            Profile run은 선택한 입력 경로의 peak를 잽니다. 모든 문맥 길이와 kernel의
+            최악값을 증명하는 절차는 아닙니다. <code>max_num_batched_tokens</code>처럼
+            한 step의 입력을 제한하는 설정도 기록해야 합니다. 이 예산을 token 수와
+            동시 요청 수로 환산하는 일은{" "}
             <Link to="/cs/ai/llm-serving-capacity#capacity">serving capacity</Link> 글이 맡습니다.
           </p>
           <p>
-            vLLM 은 이 절차가 끝나면 profile, KV cache 생성, warmup 에 걸린 시간을 한 줄로
-            log 에 남깁니다. 기동이 느릴 때 어느 단계가 지배했는지는 그 log 의 항목별 시간에서
-            바로 읽을 수 있습니다.
+            기동이 느리면 weight 적재, profile, compile·capture의 시간을 따로 확인합니다.
+            로그가 여러 단계를 합친 총시간만 제공한다면 구간별 timestamp나 profiler를
+            추가해야 합니다. 총시간 하나로 CPU 변환과 I/O 경합을 구분할 수는 없습니다.
           </p>
         </div>
       </section>
@@ -288,10 +322,9 @@ export default function InferenceRuntimeAnatomyArticle() {
             요청에서 처음 마주칠 일을 미리 겪어 둡니다.
           </p>
           <p>
-            vLLM 의 <code>compile_or_warm_up_model</code> 은 capture size 목록을 큰 것부터 돌며
-            dummy run 을 하고, enforce_eager 가 아니면 capture_model 로 graph 를 기록합니다.
-            capture 는 batch shape 하나마다 forward 한 번이므로 size 목록의 길이가 곧 warmup
-            시간입니다. graph 의 동작 원리는{" "}
+            Runtime은 선택한 shape를 dummy input으로 실행하고 graph를 기록합니다.
+            Shape마다 compile 비용과 warmup 반복 횟수가 다를 수 있어 capture size
+            목록의 길이만으로 시간을 계산할 수는 없습니다. graph 의 동작 원리는{" "}
             <Link to="/cs/ai/cuda-graph-capture#mechanics">CUDA graph</Link> 글이 소유합니다.
           </p>
         </div>
@@ -299,33 +332,35 @@ export default function InferenceRuntimeAnatomyArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             Eager initialization 은 이 모든 준비를 ready 신호 전에 끝냅니다. lazy initialization 은 실제로 그 shape 나 kernel 이
-            필요해질 때 준비합니다. eager 는 cold start 가 길지만 첫 요청부터 latency 가 균일하고 lazy 는 ready 가 빠르지만 초기 요청 몇 개가
-            compile 시간을 떠안습니다.
+            필요해질 때 준비합니다. eager는 첫 요청의 준비 비용을 줄이고 lazy는
+            초기 요청에 compile 비용이 섞일 수 있습니다. 어느 쪽도 입력 길이와 대기열에 따른 latency 차이까지 없애지는 않습니다.
           </p>
           <p>
-            선택 기준은 누가 그 비용을 내느냐입니다. 항상 켜 두는 production replica 는 eager 가
-            맞습니다. replica 를 자주 띄우는 autoscaling 환경에서는 capture size 를 줄이거나 일부를
-            lazy 로 두어 ready 를 앞당기며, SGLang 의 <code>skip-server-warmup</code> 은 그
-            극단입니다.
+            오래 켜 두는 replica에서는 자주 쓰는 shape를 미리 준비할 이점이 큽니다.
+            Autoscaling에서는 준비 시간이 복제본의 가용 시점에 영향을 주므로 capture
+            범위와 초기 요청 지연을 함께 비교합니다. SGLang의
+            <code>skip-server-warmup</code>은 서버 warmup을 건너뛰는 설정이며,
+            모든 kernel을 lazy initialization으로 바꾼다는 뜻은 아닙니다.
           </p>
           <p>
             Cold start 를 줄이는 방법도 지배 항에 따라 다릅니다. 전송이 지배하면 local NVMe cache 나 GPU 간 P2P 복사로 대역폭을 늘리고 capture 가
-            지배하면 size 목록을 실제 batch 분포에 맞게 줄입니다. 둘 다 아닌데 느리다면 대개 CPU 쪽 checkpoint 변환이나 tokenizer 초기화가 숨어 있습니다.
+            지배하면 size 목록을 실제 batch 분포에 맞게 줄입니다. 나머지 시간은 CPU 변환,
+            tokenizer 준비, 통신 초기화 등을 구간별로 측정해 원인을 찾습니다.
           </p>
         </div>
         <ProgressiveDetail
           title="gpu_memory_utilization 을 0.98 로 올렸는데 왜 첫 긴 요청에서 OOM 이 나나요?"
-          preview="Profile run 은 torch allocator 안의 peak 만 재고, NCCL buffer 와 graph 의 일부는 그 뒤에 잡히므로 headroom 이 사라지면 실제 peak 가 예산을 넘습니다."
+          preview="준비 단계가 측정한 입력과 실제 요청의 kernel 경로가 다르거나, 뒤늦게 별도 process가 메모리를 할당하면 남겨 둔 여유를 넘을 수 있습니다."
         >
           <p>
             A_peak 는 dummy batch 한 번의 측정값입니다. 실제 요청은 prefix 길이·sampling 옵션· multimodal 입력에 따라 다른 kernel 경로를
             탑니다. 그 경로의 workspace 가 dummy 보다 크면 headroom 이 그 차이를 흡수해야 합니다.
           </p>
           <p>
-            vLLM 은 non-torch allocation 과 graph 추정치를 따로 빼지만 추정은 추정입니다. 같은
-            GPU 에 다른 process 가 있으면 C 자체가 줄어듭니다. 0.9 안팎을 기본으로 두고,
-            KV 가 부족하면 max_model_len 이나 capture size 를 줄이는 쪽이 u 를 올리는 것보다
-            안전합니다.
+            같은 GPU에 다른 process가 들어와도 물리 용량 C는 그대로이고 현재 여유
+            메모리가 줄어듭니다. 먼저 설치 버전의 cache 모드와 실제 부족한 할당을
+            확인합니다. 실행 peak가 원인이라면 step token 수나 capture 범위를 줄여
+            다시 측정하고, KV가 부족하다면 지원할 문맥 길이와 동시 요청 수를 함께 조정합니다.
           </p>
         </ProgressiveDetail>
         <div id="paper-sglang-args" className="not-prose my-8 scroll-mt-24">
@@ -365,8 +400,9 @@ export default function InferenceRuntimeAnatomyArticle() {
             backend 이름을 확인하는 것이 운영의 첫 점검입니다.
           </p>
           <p>
-            Memory planning 도 backend 마다 다릅니다. ROCm 에서는 profile 중 free memory 가 늘어나는 경우가 있어 vLLM 이 별도 fallback
-            을 둡니다. CPU backend 는 KV pool 을 host memory 에 잡습니다. 한 backend 에서 잰 KV pool 크기와 warmup 시간을 다른
+            Memory planning도 backend와 버전마다 다릅니다. CPU backend는 KV pool을
+            host memory에 잡고, GPU backend도 지원하는 cache 모드가 다를 수 있습니다.
+            한 backend 에서 잰 KV pool 크기와 warmup 시간을 다른
             backend 로 옮겨 적으면 안 됩니다.
           </p>
           <p>

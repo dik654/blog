@@ -3,6 +3,7 @@ import Architecture from "./multi-agent-implementation/Architecture";
 import LangGraph from "./multi-agent-implementation/LangGraph";
 import CrewAI from "./multi-agent-implementation/CrewAI";
 import Manufacturing from "./multi-agent-implementation/Manufacturing";
+import FilmInspection from "./multi-agent-implementation/FilmInspection";
 import {
   AgentDelegationImplementationLocator,
   AgentDelegationImplementationReturn,
@@ -17,6 +18,7 @@ export default function MultiAgentImplementationArticle() {
       <LangGraph />
       <CrewAI />
       <Manufacturing />
+      <FilmInspection />
       <AgentDelegationImplementationReturn />
     </div>
   );

@@ -3,6 +3,16 @@
 이 문서는 대화가 압축되거나 작업자가 바뀌어도 현재 범위와 완료 근거를 잃지 않기 위한 ledger다.
 완료 표시는 `blog-rewrite-contract.md`의 Definition of Done을 모두 확인한 뒤에만 바꾼다.
 
+### 경력 사례와 연결하는 AI·인프라 학습 경로 (2026-12-01)
+
+- 범위: 판단 모델, 임베딩 파인튜닝, 검색 서빙, 그래프 구축, 런타임 기동, 제조 사례, 전력·냉각의 기존 글 7편. 이번 검토는 공개 글 전체 재검토가 아니다.
+- 상태: 본문·근거·목차·복습 문제 반영과 로컬 검수 완료. 공개 반영 여부는 이 변경 커밋의 `Deploy to GitHub Pages` 실행 결과를 확인한다.
+- 읽는 순서: 현장 문제 → 평가의 분모 → 선택지 점수 → 검색·학습 → 관계 검증 → 요청 부하와 메모리 → 전력·시설 → 면접에서 판단 설명하기.
+- 수정 이유와 출처: `docs/career-learning-research-2026-12-01.md`. 개인 실측 보고서와 경력 문장은 비공개 지원 자료에서 연결했다.
+- 검수: 전체 lint, learning(1,012편), graph, formula, calculations, pseudocode, articles, topology, reading, order, prose, Korean, terms, term-pairs, architecture-flow, teach-coverage, runtime 검사 통과. 변경 Viz strict 검사와 SVG 수동 검토도 마쳤다.
+- 배포 파일 검증: `GITHUB_PAGES=true NODE_OPTIONS=--max-old-space-size=8192 npm run build` 통과. 이어서 실제 dist로 7개 경로 × 1440px·390px 검사를 진행했고 실패 0이다. 증거는 `/tmp/career-final-browser/2026-12-01T13-58-53/summary.json`에 보관했다. 빌드의 기존 Recharts SSR 크기 경고는 남으며, 해당 7개 경로의 브라우저 콘솔·넘침 오류는 없다.
+- 수동 검토: eager 초기화가 모든 지연을 균일하게 만든다는 기존 그림 문구를 바로잡았다. 모바일 기동 도식의 최소 글자 크기를 13.5px로 확보하고, Qdrant 코드 예제의 명암을 확인했다. 새 본문 3개는 한국어 린트 오류·경고 0이다.
+
 ### 글만으로 그려지지 않는 자리에 Viz 추가: 전체 진행 (2026-11-07~)
 
 - 공개 글 전체를 라운드로 나눠 진행한다. 글별 상태와 라운드, 본문 의심 사항은 `docs/viz-reader-gap-ledger.json`이 소유한다. 이 문서에는 라운드 요약만 남긴다.

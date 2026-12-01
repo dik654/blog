@@ -805,6 +805,9 @@ export const embeddingArticles: Article[] = [
       { id: "serialization", title: "Query·passage 직렬화" },
       { id: "truncation", title: "Content token 보존" },
       { id: "index-artifact", title: "Index generation receipt" },
+      { id: "qdrant-search-quality", title: "Qdrant 검색 품질 확인" },
+      { id: "search-latency", title: "요청 대기와 처리 시간" },
+      { id: "index-rollout", title: "색인 교체와 복구" },
     ],
     component: () => import("@/pages/articles/ai/embedding-serving-contract"),
   },
@@ -1196,7 +1199,9 @@ const llmAppArticles: Article[] = [
       { id: "architecture", title: "분해 패턴과 join contract" },
       { id: "langgraph", title: "LangGraph 공유 state와 병렬 branch" },
       { id: "crewai", title: "CrewAI Crews와 Flows" },
-      { id: "manufacturing", title: "제조 사례: 판단과 제어 분리" },
+      { id: "manufacturing", title: "제조 사례: 판단과 제어 분리", subsections: [
+        { id: "film-inspection", title: "편광필름 검사와 작업자 판단 수집" },
+      ] },
     ],
     component: () => import("@/pages/articles/ai/multi-agent-implementation"),
   },
@@ -2443,7 +2448,11 @@ export const practicalArticles: Article[] = [
       {
         id: "domain-adaptation",
         title: "Pair 정의와 도메인 경계",
-        subsections: [{ id: "over-specialization", title: "도메인 이득과 일반 검색 하락" }],
+        subsections: [
+          { id: "negative-mining", title: "오답 후보와 정답 누락" },
+          { id: "evaluation-split", title: "원본과 시점으로 나누는 평가" },
+          { id: "over-specialization", title: "도메인 이득과 일반 검색 하락" },
+        ],
       },
       {
         id: "evidence",

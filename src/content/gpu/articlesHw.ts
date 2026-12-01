@@ -118,7 +118,9 @@ export const hwArticles: Article[] = [
       { id: "power-heat", title: "Input power·heat balance" },
       { id: "rack-power", title: "A/B feed·N−1 headroom" },
       { id: "cooling-path", title: "Air·liquid cooling path" },
-      { id: "release-gate", title: "Power·cooling release gate" },
+      { id: "release-gate", title: "Power·cooling release gate", subsections: [
+        { id: "power-limit-experiment", title: "전력 제한의 성능·에너지 비교" },
+      ] },
     ],
     component: () => import("@/pages/articles/hw/power-cooling"),
   },

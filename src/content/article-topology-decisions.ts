@@ -203,10 +203,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/inference-runtime-anatomy": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Inference runtime 은 첫 요청 전에 process 를 나누고 GPU memory 지도를 확정합니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "프로세스 생성, weight 적재, profile 측정, 메모리 예산, 첫 요청 준비는 runtime 기동 하나의 경로입니다. 디스크 읽기와 상주량, allocator와 driver 측정의 차이를 이 경로에서 설명해야 같은 숫자를 잘못 합치지 않습니다.",
+    "sharedGate": "고정 pool 예산 72−17.5−4.5−1=49 GB와 rank별 읽기 가정을 본문·그림에서 맞춥니다. 최신 확장 pool과 profile의 입력 범위를 구분하고 eager가 요청 지연 전체를 균일하게 만든다고 설명하지 않습니다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-01"
   },
   "gpu/warp-specialization-and-async-pipelines": {
     "action": "keep",
@@ -498,11 +498,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/embedding-model-fine-tuning": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-26",
+    reviewedAt: "2026-12-01",
     rationale:
       "같은 세 개의 query·document 쌍을 점수 행렬, 정답 확률, InfoNCE gradient, 다음 검색 순위까지 이어서 추적하는 단일 학습 경로입니다. 역할 접두어, Matryoshka 차원 축소, int8 양자화는 이 경로의 학습·서빙 계약이 어디에서 달라지는지 보여 주는 경계이므로 별도 글로 떼면 같은 embedding과 평가 기준을 반복해야 합니다.",
     sharedGate:
-      "Q1 행의 logit [2, 1, 0]에서 정답 확률 0.6652·loss 0.4076·gradient [-0.3348, 0.2447, 0.0900]을 검산하고, 예시 다음 상태 [2.6, 0.7, -0.2]가 정답 확률 0.8262·loss 0.1909로 바뀌는지 같은 쌍으로 확인합니다.",
+      "Q1 행의 logit [2, 1, 0]에서 정답 확률 0.6652·loss 0.4076·gradient [-0.3348, 0.2447, 0.0900]을 검산하고, 예시 다음 상태 [2.6, 0.7, -0.2]가 정답 확률 0.8262·loss 0.1909로 바뀌는지 같은 쌍으로 확인합니다. 오답 추출 전 원본 계열을 나누고, 정답 0.80의 relative margin 5%가 0.76임을 확인합니다.",
   },
   "ai/transfer-learning-practice": {
     action: "keep" as const,
@@ -571,11 +571,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/multi-agent-implementation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-26",
+    reviewedAt: "2026-12-01",
     rationale:
       "배포 후보 하나의 단일-agent 기준선에서 작업 분리, worker receipt, join, reducer와 재실행 안전성, framework 매핑, 설비 제어 경계까지 같은 완료 계약을 따라갑니다. 실제 최상위 절은 다섯 개이며 시각화 내부 장면을 section으로 센 휴리스틱 때문에 분리 후보가 되었지만, 글을 나누면 receipt와 join·side effect 검증의 연결이 끊깁니다.",
     sharedGate:
-      "동일한 input snapshot·tool·model·quality gate에서 single/multi time·cost·quality를 비교하고, 필수 receipt coverage·artifact checksum 충돌·전역 validator·retry idempotency를 모두 통과해야 완료로 판정합니다.",
+      "동일한 input snapshot·tool·model·quality gate에서 single/multi time·cost·quality를 비교하고, 필수 receipt coverage·artifact checksum 충돌·전역 validator·retry idempotency를 모두 통과해야 완료로 판정합니다. 편광필름 사례는 판단 수집과 최종 판정 권한의 경계를 보여 주는 설계 예로 유지합니다.",
   },
   "ai/prediction-time-feature-availability": {
     action: "keep",
@@ -1303,9 +1303,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/hw-power-cooling": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-08",
+    reviewedAt: "2026-12-01",
     rationale: "Wall power가 열로 바뀌고 A/B feed와 air/liquid path로 빠져나가는 과정은 rack 한 개의 N−1 운영 한계를 구하는 단일 energy-flow 질문입니다. 전기와 냉각을 떼면 같은 부하의 보존 관계가 사라집니다.",
-    sharedGate: "고정 workload에서 wall·PDU power, inlet·component temperature, clock·throttle과 유효 작업량을 동기화하고 feed·fan·pump 하나를 잃은 뒤 남은 전력·열 제거 경계와 복구를 확인합니다.",
+    sharedGate: "고정 workload에서 wall·PDU power, inlet·component temperature, clock·throttle과 유효 작업량을 동기화하고 feed·fan·pump 하나를 잃은 뒤 남은 전력·열 제거 경계와 복구를 확인합니다. 전력 제한 예제의 50J/건과 44.4J/건은 같은 구간의 서버 입력과 정상 완료율로 계산합니다.",
   },
   "gpu/cuda-persistent-kernels": KEEP("Persistent thread 정의→work queue 계약→static/dynamic 배분→release gate가 하나의 device-side scheduling 학습 단위입니다. CUTLASS tile scheduler는 이 정의의 구체 사례로만 링크하며 별도 prerequisite로 만들지 않아 순환을 피합니다."),
   "gpu/cuda-register-pressure": {
@@ -4118,11 +4118,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/laya-system1-decision-model": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-25",
+    reviewedAt: "2026-12-01",
     rationale:
       "청구 문의 하나가 시퀀스 구성 → 점수 head → 학습 보상 → 보정 → checkpoint 선택을 차례로 지나는 단일 사례 글이다. 보정 절이 학습 절의 한계에서 나오고 benchmark 절이 token 예산 절의 숫자를 되쓰므로 나누면 같은 사례를 다시 세워야 한다.",
     sharedGate:
-      "내부 구현은 GitHub 432312b·Hugging Face 7b928d8에 고정하고 현재 사용 경계는 v0.4.15로 확인한다. 제작사 수치와 2026-10-01 외부 paired evaluation은 데이터·과제가 다르므로 한 순위표로 합치지 않는다.",
+      "내부 구현은 GitHub 432312b·Hugging Face 7b928d8에 고정하고 현재 사용 경계는 v0.4.15로 확인한다. 후보 정규화와 토큰 top-k를 구별한다. 제작사·외부 paired evaluation·10~11월 재순위 연구는 학습과 평가 조건이 달라 한 순위표로 합치지 않는다.",
   },
   "cloud/linux-server-interview-incident-map": {
     action: "keep" as const,
@@ -4316,11 +4316,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/knowledge-graph-construction": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-26",
+    reviewedAt: "2026-12-01",
     rationale:
       "d-17·d-22·d-31이 mention·relation 후보에서 U-42와 검증된 kg-v43으로 바뀌는 한 경로입니다. 추출, 정규화, 식별, 검증을 분리해 보여 주되 같은 사례를 유지해야 최초 오류 위치를 찾을 수 있습니다.",
     sharedGate:
-      "mention 7개와 raw relation 4개를 세고, 21쌍을 Person 후보 3쌍으로 줄인 뒤 node 5개·edge 4개가 source_id와 멱등 키를 보존하는지 검산합니다.",
+      "mention 7개와 raw relation 4개를 세고, 21쌍을 Person 후보 3쌍으로 줄인 뒤 node 5개·edge 4개가 source_id와 멱등 키를 보존하는지 검산합니다. OWL의 타입 추론과 SHACL의 필수 입력 검증을 같은 동작으로 설명하지 않습니다.",
   },
   "ai/graphrag-community-and-multihop-search": {
     action: "keep",
@@ -4535,7 +4535,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "markets/bond-pricing-and-yield-curve": "e526c263f0405b10",
   "blockchain/cometbft-types": "165c90c7858627e2",
   "ai/serving-benchmark-methodology": "897d757a3f9a5963",
-  "ai/inference-runtime-anatomy": "29eb3ff2d0bb67a9",
+  "ai/inference-runtime-anatomy": "1273b144bfb47bbb",
   "gpu/warp-specialization-and-async-pipelines": "dfd03ebb48bc4166",
   "ai/vla-embodiment-gap": "2172f3cd679a7236",
   "ai/in-context-lora": "bddb30699b3f8224",
@@ -4559,7 +4559,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/lexical-retrieval-bm25-inverted-index": "31baaed3b72db969",
   "ai/image-training-stages": "40c348d4922deb00",
   "ai/domain-finetuning": "6456046e30433b6c",
-  "ai/embedding-model-fine-tuning": "a9181340467d466a",
+  "ai/embedding-model-fine-tuning": "1a468472ff198eb3",
   "ai/regularization-practice": "18db9bf01e0d31a6",
   "ai/dropout-regularization": "b3d4242cb6d24bd4",
   "ai/weight-decay": "861e3eb1afdb2a4f",
@@ -4585,7 +4585,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "cloud/linux-sre-metrics-slo-safe-change": "078c61bbb44eb25d",
   "cloud/linux-vfs-mount-page-cache-fsync": "93a3beddc99a8b5d",
   "cloud/linux-server-interview-incident-map": "d7b4c2aa4d100ac0",
-  "ai/laya-system1-decision-model": "c4b6c60341af7d0f",
+  "ai/laya-system1-decision-model": "80947f9379cb0dca",
   "ai/neural-network": "9d48dbc6967198b1",
   "ai/perceptron": "8b99644a7c9b0478",
   "ai/spiking-neural-networks": "1b926250b364a442",
@@ -4866,7 +4866,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/hw-memory": "2191b5e1326ccfc8",
   "gpu/hw-network": "80bf0ef5ce4be20c",
   "gpu/hw-nvme-storage": "4b57dad70ede9d2e",
-  "gpu/hw-power-cooling": "41e63bb67c9c54d5",
+  "gpu/hw-power-cooling": "17d851a68b9806c7",
   "gpu/hw-server-vs-desktop": "e052cf7b17232558",
   "gpu/hw-storage-comparison": "c2ea8b1a98ec5302",
   "gpu/rdma-roce": "c88ece8476e16e15",
@@ -4894,7 +4894,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/retrieval-ranking-funnel": "702f784542ed7b00",
   "ai/query-transformation-and-adaptive-retrieval": "6c02f504f04be1fb",
   "ai/rag-context-assembly-and-evaluation": "dbb1bf89ee135c4c",
-  "ai/knowledge-graph-construction": "352cd39f5a5032a0",
+  "ai/knowledge-graph-construction": "92c2992c73b26a01",
   "ai/graphrag-community-and-multihop-search": "265d2598bb60f90d",
   "ai/model-vram-budgeting": "a37231f651446809",
   "ai/xml-prompting": "aedcf6fb50f09674",
@@ -4977,7 +4977,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "isms-aml/isms-security-infra": "d551fbdec8983e70",
   "ai/lora-finetuning": "13d78c92561da3fc",
   "ai/lora-training-and-release": "41cace6d8e0cad79",
-  "ai/multi-agent-implementation": "f481afb228912999",
+  "ai/multi-agent-implementation": "c6f7bac17e43d4cc",
   "ai/prediction-time-feature-availability": "4bd1e30ea86d0a59",
   "ai/regression-metrics": "0308db9bf503e917",
   "ai/ranking-metrics": "4c601a18c72d83f2",

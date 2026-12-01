@@ -22,7 +22,7 @@ interface Scene {
   label: string;
   link: string;
   segments?: Segment[];
-  bytes?: { safetensors: number; pt: number };
+  bytes?: { sharded: number; full: number };
   total: string;
   note: string;
 }
@@ -32,9 +32,9 @@ const par = (gbps: number): Segment[] => Array.from({ length: RANKS }, () => ({ 
 
 const SCENES: readonly Scene[] = [
   { label: "한 줄 2 GB/s", link: "link 1개 · 2 GB/s", segments: seq(2), total: "140 / 2 = 70초", note: "140 GB를 2 GB/s 한 줄로 읽으면 조각 8개가 차례로 지나 70초가 걸립니다." },
-  { label: "TP 8 · local NVMe", link: "worker마다 local 2 GB/s", segments: par(2), total: "17.5 / 2 = 8.75초", note: "worker 8개가 각자 자기 조각 17.5 GB만 local NVMe에서 동시에 읽습니다. 막대가 나란히 서서 9초 남짓에 끝납니다." },
+  { label: "TP 8 · local NVMe", link: "worker마다 local 2 GB/s", segments: par(2), total: "17.5 / 2 = 8.75초", note: "rank별 파일이 각 local NVMe에 미리 배치됐다고 가정합니다. worker 8개가 17.5 GB씩 동시에 읽으면 하한은 8.75초입니다." },
   { label: "TP 8 · 공유 NFS", link: "공유 link 1개 · 1 GB/s", segments: seq(1), total: "140 / 1 = 140초", note: "8개가 1 GB/s network file system 하나를 나눠 쓰면 조각이 다시 줄을 섭니다. 나눠 읽어도 공유 link 하나가 140초를 정합니다." },
-  { label: "safetensors vs .pt", link: "worker 하나가 읽는 byte", bytes: { safetensors: SHARD_GB, pt: TOTAL_GB }, total: "17.5 GB vs 140 GB", note: "safetensors는 header의 offset으로 자기 조각만 mmap합니다. pickle 기반 .pt는 전체를 CPU에 풀어야 해서 worker마다 140 GB를 다루게 됩니다." },
+  { label: "분할 읽기 vs 전체 읽기", link: "worker 하나가 읽는 byte · 가정 비교", bytes: { sharded: SHARD_GB, full: TOTAL_GB }, total: "17.5 GB vs 140 GB", note: "rank별 파일만 읽는 경로와 매번 전체를 읽는 경로를 비교합니다. 파일 확장자가 이 차이를 정하지는 않습니다. safetensors 부분 접근과 PyTorch mmap 모두 loader의 접근 범위를 확인해야 합니다." },
 ];
 
 const SHARD_COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#16a34a", "#ca8a04", "#ea580c", "#db2777", "#475569"];
@@ -50,8 +50,8 @@ export default function ShardLoadPathViz() {
     <VizFrame
       eyebrow="Weight loading"
       title="조각을 나눠도 공유 link 하나를 지나면 다시 줄을 섭니다"
-      description="행 하나가 rank 하나와 그 rank가 받을 17.5 GB 조각입니다. 막대는 그 조각을 읽는 시간이고 가로축은 모든 장면에서 같은 0~140초입니다."
-      note="70B FP16 = 140 GB, TP 8, 2 GB/s·1 GB/s는 본문의 가정입니다. 실제 시간은 이 하한에 파일 열기·GPU 복사·초기화가 더해집니다."
+      description="행 하나가 rank 하나입니다. 앞 세 장면은 읽기 시간(0~140초), 마지막 장면은 읽기량(0~140 GB)을 비교합니다."
+      note="70B FP16 = 140 GB와 대역폭은 가정입니다. 공유 link는 직렬 전송으로 단순화했으며, 동시에 대역폭을 나눠 써도 전체 byte의 하한은 같습니다."
     >
       <div
         id={scenes.playbackId}
@@ -89,14 +89,14 @@ export default function ShardLoadPathViz() {
                       <div className="absolute inset-0 flex flex-col justify-center gap-[2px]">
                         <motion.span
                           className="block h-[7px] origin-left rounded-[1px]"
-                          style={{ width: `${(gb.safetensors / TOTAL_GB) * 100}%`, backgroundColor: SHARD_COLORS[r] }}
+                          style={{ width: `${(gb.sharded / TOTAL_GB) * 100}%`, backgroundColor: SHARD_COLORS[r] }}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: reduced ? 0 : 0.4 }}
                         />
                         <motion.span
                           className="flex h-[7px] origin-left overflow-hidden rounded-[1px]"
-                          style={{ width: "100%" }}
+                          style={{ width: `${(gb.full / TOTAL_GB) * 100}%` }}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ delay: reduced ? 0 : 0.4, duration: reduced ? 0 : 0.8 }}
@@ -117,7 +117,7 @@ export default function ShardLoadPathViz() {
                 {scene.bytes ? (
                   <>
                     <span>0 GB</span>
-                    <span>위: safetensors · 아래: .pt</span>
+                    <span>위: 분할 · 아래: 전체</span>
                     <span>140 GB</span>
                   </>
                 ) : (

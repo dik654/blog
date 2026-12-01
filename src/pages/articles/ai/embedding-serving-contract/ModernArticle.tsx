@@ -6,6 +6,7 @@ import EmbeddingPathLocator, { EmbeddingMapReturn } from "../sentence-embeddings
 import { EmbeddingArtifactViz } from "../sentence-embeddings/viz/ModernSentenceEmbeddingViz";
 import TokenBudgetViz from "./viz/TokenBudgetViz";
 import IndexSizeViz from "./viz/IndexSizeViz";
+import QdrantOperations from "./QdrantOperations";
 
 export default function EmbeddingServingContractArticle() {
   return <div className="space-y-16">
@@ -79,6 +80,7 @@ export default function EmbeddingServingContractArticle() {
             것보다 불일치를 바로 드러내는 편이 안전합니다.
           </p></div>
     </section>
+    <QdrantOperations />
     <EmbeddingMapReturn current="serving-contract" />
   </div>;
 }

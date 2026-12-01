@@ -11,7 +11,7 @@ const SCENES = [
   {
     label: "Eager",
     summary: "준비를 ready 앞에 모두",
-    note: "Eager initialization 은 weight 전송, profile run, graph capture 를 모두 ready 신호 전에 끝냅니다. cold start 는 길지만 첫 요청부터 latency 가 균일합니다.",
+    note: "이 eager 예제는 weight 전송, profile run, 지정한 shape의 graph capture를 ready 전에 마칩니다. 기동 시간은 늘지만 초기 요청의 준비 비용은 줄어듭니다. 입력 길이와 대기열에 따른 지연 차이는 남습니다.",
   },
   {
     label: "Lazy",
@@ -21,7 +21,7 @@ const SCENES = [
   {
     label: "누가 비용을 내나",
     summary: "ready 앞 vs 초기 요청",
-    note: "선택 기준은 누가 그 비용을 내느냐입니다. 항상 켜 두는 production replica 는 eager 가 맞습니다. replica 를 자주 띄우는 autoscaling 환경에서는 capture size 를 줄이거나 일부를 lazy 로 두어 ready 를 앞당깁니다.",
+    note: "준비 비용을 어느 시점에 낼지 replica 수명과 실제 shape 분포로 판단합니다. 오래 쓰는 replica는 반복되는 shape를 미리 준비할 수 있습니다. 자주 늘리는 replica는 준비 범위를 줄여 기동을 앞당기되 초기 요청 지연도 비교합니다.",
   },
 ] as const;
 
@@ -127,7 +127,7 @@ function Lane({
 function Picture({ index }: { index: number }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[index].label}: ${SCENES[index].summary}`}>
-      <Lane y={36} name="Eager" prep={EAGER_PREP} lazy={false} on={index !== 1} caption="cold start 가 길고, 요청 시간은 처음부터 같음" />
+      <Lane y={36} name="Eager" prep={EAGER_PREP} lazy={false} on={index !== 1} caption="기동은 길고, 초기 요청의 준비 비용은 줄어듦" />
       <Lane y={118} name="Lazy" prep={LAZY_PREP} lazy on={index !== 0} caption="ready 가 빠르고, 초기 요청이 compile 을 떠안음" />
       <line x1={X0} x2={W - 8} y1={184} y2={184} stroke={LINE} strokeWidth={1} />
       <text x={W - 8} y={180} textAnchor="end" fontSize={11} fill="#64748b">

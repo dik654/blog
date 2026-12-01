@@ -22500,7 +22500,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Model weight loading · sharding",
     aliases: ["Model Loading", "Weight Loading", "Weight Sharding"],
     definition:
-      "checkpoint 의 tensor 를 parallel layout 규칙대로 잘라 각 worker 가 자기 rank 의 조각만 읽어 GPU parameter 자리에 놓는 절차이며, 시간의 하한은 shard byte 를 가장 느린 공유·개별 대역폭으로 나눈 값입니다.",
+      "checkpoint tensor를 parallel layout에 맞춰 GPU에 배치하는 절차입니다. GPU에 남는 shard 크기와 storage에서 읽는 byte는 다르며, 실제 읽기 경로의 공유·개별 대역폭으로 전송 하한을 계산합니다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#loading",
   },
   "runtime-memory-pool-arena": {
@@ -22525,7 +22525,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Static memory planning",
     definition:
-      "GPU memory 를 변하지 않는 weight, step 마다 커졌다 사라지는 activation·workspace, 요청 수에 비례해 자라는 KV cache 로 구분하고 utilization 예산에서 앞 둘을 뺀 나머지를 KV pool 로 기동 시점에 한 번 확정하는 계획입니다.",
+      "가중치·activation·workspace·graph·통신 공간을 중복 없이 계산하고 KV pool에 남길 예산을 정하는 계획입니다. 고정 pool과 warmup 이후 여유를 반영하는 extensible pool은 측정·확정 시점을 구분합니다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#memory-plan",
   },
   "workspace-memory": {
@@ -22534,7 +22534,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Workspace memory",
     definition:
-      "attention 의 partial softmax buffer, GEMM 의 split-K 누적 buffer 처럼 kernel 이 계산 도중 잠깐 쓰는 scratch 영역으로, 최대 shape 의 profile run 에서 잰 peak 만큼 기동 때 예약합니다.",
+      "attention의 partial softmax buffer, GEMM의 split-K 누적 buffer처럼 kernel이 계산 중 잠깐 쓰는 scratch 영역입니다. 실제 kernel·입력 shape를 기록하고 profile에서 관측한 peak를 실행 예산에 반영합니다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#memory-plan",
   },
   "runtime-warmup-cold-start": {
@@ -22554,7 +22554,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Lazy · eager initialization",
     aliases: ["Lazy Initialization", "Eager Initialization"],
     definition:
-      "kernel·graph·buffer 준비를 ready 신호 전에 모두 끝내 첫 요청부터 latency 를 균일하게 하는 eager 와, 실제로 그 shape 가 필요해질 때 준비해 ready 를 앞당기는 대신 초기 요청이 compile 비용을 떠안는 lazy 의 선택입니다.",
+      "kernel·graph·buffer를 ready 전에 준비해 첫 요청의 준비 비용을 줄이는 eager와, 필요한 시점에 준비해 초기 요청에 compile 비용이 섞일 수 있는 lazy의 선택입니다. 입력 길이·대기열의 지연 차이까지 없애지는 않습니다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#warmup",
   },
   "runtime-backend-compat-layer": {
@@ -26222,7 +26222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "OWL",
     ],
     definition:
-      "사실을 (subject, predicate, object) triple로 표현하는 RDF와 그 위에 class·relation 제약을 선언하는 ontology를 함께 가리킵니다. RDF 1.2는 triple term과 reifier를 제공하므로 관계 메타데이터를 고전적인 네 reification triple로만 표현한다고 설명하지 않습니다.",
+      "RDF는 사실을 (subject, predicate, object) triple로 표현하고 ontology는 class·relation의 의미와 추론 규칙을 선언합니다. Domain·range의 타입 추론은 SHACL의 필수 값 검증과 다릅니다. RDF 1.2 Draft의 triple term·reifier로 관계 메타데이터도 표현할 수 있습니다.",
     canonicalHref: "/cs/ai/knowledge-graph-construction#rdf-ontology",
   },
   "graph-deduplication-and-entity-resolution": {

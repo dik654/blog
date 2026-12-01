@@ -27772,7 +27772,17 @@ export const ARTICLE_LEARNING: Readonly<
         concepts: ["embedding-index-storage-budget"],
       },
       {
-        label: "04 Release",
+        label: "04 Search quality",
+        relation: "전수 이웃과의 일치율을 관련 문서의 검색 품질과 구분합니다.",
+        concepts: ["exact-vs-approximate-nn", "multipositive-retrieval-metrics"],
+      },
+      {
+        label: "05 Request latency",
+        relation: "전체 요청의 시간과 단계별 분포를 같은 부하 조건에서 비교합니다.",
+        concepts: ["latency-percentile-distribution"],
+      },
+      {
+        label: "06 Release",
         relation: "Query와 index generation 호환성을 gate합니다.",
         concepts: ["embedding-index-generation-receipt"],
       },
@@ -27792,15 +27802,16 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Prefix를 생략하면 안 되는 이유를 설명하세요.",
+        question: "전수 검색이 A·B·C·D·E를, 근사 검색이 A·B·C·D·F를 찾았다고 가정합니다. ANN recall을 계산하고 관련 문서 검색 품질과의 차이를 설명하세요.",
         answerChecklist: [
-          "training serialization",
-          "role",
-          "distribution shift",
-          "model card",
+          "교집합 4개를 전수 검색의 5개로 나눠 80%",
+          "같은 질의 벡터·필터·거리 함수·반환 개수",
+          "전수 이웃 자체가 업무의 정답이라는 보장은 없음",
+          "관련도 라벨로 Recall@k와 nDCG@k를 별도 평가",
+          "색인이 없어 전수 검색한 결과인지도 확인",
         ],
-        requiredConcepts: ["embedding-role-instruction-contract"],
-        sectionId: "serialization",
+        requiredConcepts: ["exact-vs-approximate-nn", "multipositive-retrieval-metrics"],
+        sectionId: "qdrant-search-quality",
       },
       {
         level: "basic",
@@ -27865,31 +27876,30 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "FP16과 int8 index를 비교하세요.",
+        question: "인코더와 DB의 p95를 더한 값이 전체 검색 API의 p95와 다를 수 있는 이유를 설명하세요. 동시 사용자 수를 고정한 시험과 도착률을 고정한 시험의 차이도 설명하세요.",
         answerChecklist: [
-          "raw bytes",
-          "ANN overhead",
-          "same queries",
-          "recall",
-          "p95",
-          "actual RSS",
+          "서로 다른 요청이 각 단계의 꼬리를 만들 수 있음",
+          "같은 요청 ID의 시작과 종료로 전체 지연 계산",
+          "닫힌 부하는 서버가 느려지면 다음 유입도 늦어짐",
+          "열린 부하는 응답과 별개로 정한 도착률을 시도",
+          "실제 시작·완료·오류·시간 초과와 dropped_iterations도 기록",
         ],
-        requiredConcepts: ["embedding-index-storage-budget"],
-        sectionId: "index-artifact",
+        requiredConcepts: ["latency-percentile-distribution"],
+        sectionId: "search-latency",
       },
       {
         level: "advanced",
-        question: "Old index와 new query encoder mismatch gate를 설계하세요.",
+        question: "새 인코더와 policy_v2를 배포한 뒤 품질이 떨어졌습니다. collection 별칭만 policy_v1으로 되돌리는 방법의 문제와 올바른 전환·복구 절차를 설명하세요.",
         answerChecklist: [
-          "generation ID",
-          "startup check",
-          "reject traffic",
-          "dual build",
-          "canary",
-          "rollback",
+          "질의 인코더와 문서 벡터의 좌표계 불일치",
+          "배포 세대별 인코더·collection 쌍 선택",
+          "실행 중인 요청도 처음 선택한 쌍 유지",
+          "추가·수정·삭제를 양쪽에 반영하고 원본 버전 확인",
+          "이전 인코더와 이전 collection을 함께 복구",
+          "관찰 기간의 색인 두 벌과 인코더 메모리 포함",
         ],
         requiredConcepts: ["embedding-index-generation-receipt"],
-        sectionId: "index-artifact",
+        sectionId: "index-rollout",
       },
       {
         level: "advanced",
@@ -34089,21 +34099,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LLM 정지 권고=1, sensor validity=1, approved rule=1, operator approval=0, PLC interlock=1일 때 execute를 계산하고, LLM 권고만으로 실행하면 안 되는 이유를 설명하라.",
+          "같은 편광필름 사진을 두 작업자가 이물과 반사로 다르게 분류했습니다. 무엇을 보존하고 어떤 재검토를 요청하며, 모델·검색·일반 서비스 코드가 맡을 일을 어떻게 나눌지 설명하세요.",
         answerChecklist: [
-          "1 times 1 times 0 times 1",
-          "execute 0",
-          "LLM indicator is not a gate",
-          "authorized human missing",
-          "no PLC write authority",
-          "interlock independent",
+          "원본·좌표·로트·촬영 조건과 작업자·기준 판본·판정 시각",
+          "각자의 최초 판단과 재검토 결과를 따로 보존",
+          "촬영 조건과 판정 기준의 불일치 확인",
+          "검출은 의심 영역, 검색은 유사 사례·기준, 에이전트는 근거 연결",
+          "저장·중복 방지·권한 확인은 일반 서비스 코드",
+          "최종 판정과 설비 제어는 합의한 업무 권한·승인 절차",
         ],
         requiredConcepts: [
           "manufacturing-advisory-control-boundary",
           "multiagent-worker-receipt",
           "rag-stage-success-trace",
         ],
-        sectionId: "manufacturing",
+        sectionId: "film-inspection",
       },
     ],
     papers: [
@@ -153803,17 +153813,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wall power·temperature·clock·throughput telemetry를 상관 분석하세요.",
+          "전력 한도 조정 뒤 서버 입력이 500W·10요청/s에서 400W·9요청/s로 바뀌었다고 가정합니다. 건당 에너지를 계산하고, 새 설정을 채택하려면 어떤 기록이 더 필요한지 설명하세요.",
         answerChecklist: [
-          "same timestamp",
-          "warm-up",
-          "sustained/burst",
-          "throttle",
-          "valid work per second",
-          "p95",
+          "500÷10=50J, 400÷9≈44.4J",
+          "같은 구간의 서버 입력 전력과 정상 완료 처리량 사용",
+          "p95 응답 시간과 오류가 업무 허용 범위인지 확인",
+          "요청한 한도와 적용된 한도, GPU UUID와 드라이버 기록",
+          "온도·클록 제한 이유·PCIe·GPU 오류·전원 경보를 같은 시간축으로 확인",
+          "같은 모델·요청 길이·동시 요청 수로 예열·반복 후 이전 설정 복구",
         ],
-        requiredConcepts: ["power-cooling-release-gate"],
-        sectionId: "release-gate",
+        requiredConcepts: ["server-input-power-heat-balance", "power-cooling-release-gate"],
+        sectionId: "power-limit-experiment",
       },
       {
         level: "advanced",
@@ -176418,7 +176428,7 @@ export const ARTICLE_LEARNING: Readonly<
     entryNote:
       "vLLM 입문에서 frontend·engine core·worker 의 책임 경계와 continuous batching 을 봤다고 가정합니다. 이 글은 그 engine 이 첫 요청을 받기 전에 무엇을 준비하는지로 돌아갑니다.",
     coreIdea:
-      "Inference runtime 은 frontend·driver·worker process 를 먼저 나누고, weight shard 적재 → profile run → KV pool 확정 → graph capture 순서로 GPU memory 지도를 한 방향으로 채우며, cold start 는 weight 전송과 capture 가 지배하고 backend 층이 hardware 차이를 model 코드 밖에 둡니다.",
+      "Inference runtime은 process를 나누고 가중치·실행 공간·KV cache를 준비합니다. 고정 pool의 계산 예제로 예산을 익힌 뒤, 버전별 cache 모드와 실제 읽기량·peak·준비 시간을 확인합니다.",
     assumedKnowledge: [
       {
         id: "vllm-engine-responsibility-boundary",
@@ -176452,7 +176462,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "model-weight-loading-sharding",
-        role: "checkpoint shard 를 rank 별로 읽는 절차와 대역폭 하한을 계산합니다.",
+        role: "GPU에 남는 shard와 실제 파일 읽기량을 구분하고, rank별 적재 경로의 대역폭 하한을 계산합니다.",
       },
       {
         id: "runtime-memory-pool-arena",
@@ -176496,9 +176506,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "책 한 권을 8 명이 나눠 읽을 때 각자 자기 장만 복사하면 복사 시간이 8 분의 1 이 되지만 복사기가 하나면 줄을 서야 합니다.",
         workedExample:
-          "70B FP16 140 GB 를 TP 8 로 나누면 GPU 당 17.5 GB 이고, local NVMe 2 GB/s 면 9 초, 공유 1 GB/s NFS 면 140 초가 하한입니다.",
+          "균등 분할한 70B FP16에서 GPU당 17.5 GB를 가정합니다. rank별 파일을 미리 둔 local NVMe 2 GB/s의 하한은 8.75초, 전체 140 GB가 공유 1 GB/s를 지나는 하한은 140초입니다.",
         boundary:
-          "pickle 기반 .pt 처럼 전체를 CPU 에 먼저 풀어야 하는 형식에서는 대역폭 식이 하한을 크게 밑돕니다.",
+          "파일 확장자만으로 읽기량을 정할 수 없습니다. PyTorch mmap도 지연 적재를 지원하므로 loader의 접근 범위, 중복 읽기와 CPU 변환을 따로 측정합니다.",
       },
       {
         id: "runtime-memory-pool-arena",
@@ -176516,9 +176526,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "이사할 집의 방 배치를 가구를 들이기 전에 정해 두어 나중에 가구를 옮기지 않는 것과 같습니다.",
         workedExample:
-          "u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB 이면 KV pool 은 49 GB 로 확정되고 scheduler 는 그 block 수만 받습니다.",
+          "고정 pool의 단순화 예산에서 u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB이면 KV는 49 GB입니다. 별도 통신 할당은 생략한 가정입니다.",
         boundary:
-          "profile run 이 밟지 않은 kernel 경로의 workspace 가 더 크면 headroom 이 흡수해야 하며 u 를 1 에 붙이면 그 완충이 사라집니다.",
+          "실제 요청의 추가 workspace와 나중에 들어온 process의 할당을 고려합니다. Extensible KV의 측정·안전 여유는 설치 버전의 설정과 로그로 확인합니다.",
       },
       {
         id: "workspace-memory",
@@ -176526,9 +176536,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "요리 중 잠깐 쓰는 도마와 볼처럼 결과물은 아니지만 없으면 계산이 진행되지 않는 공간입니다.",
         workedExample:
-          "max_num_seqs 256, max_model_len 8192 의 dummy batch 가 attention softmax buffer 와 GEMM 누적 buffer 로 4.5 GB peak 를 찍으면 그만큼을 KV 에서 뺍니다.",
+          "설정에 맞는 profile 입력에서 activation·workspace peak가 4.5 GB라고 가정하면 그 실행 공간을 남깁니다. 입력 token 수와 kernel 경로도 함께 기록합니다.",
         boundary:
-          "peak 는 batch 와 sequence 최대값의 함수이므로 config 를 바꾸면 다시 재야 하고 다른 backend 의 측정값을 옮겨 쓰면 안 됩니다.",
+          "peak는 실행 shape와 kernel에 따라 달라집니다. 동시 요청 수와 최대 문맥의 단순 곱으로 profile 크기를 추정하지 않고 설정을 바꾸면 다시 잽니다.",
       },
       {
         id: "runtime-warmup-cold-start",
@@ -176536,7 +176546,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "가게 문을 열기 전에 오븐을 예열하고 첫 손님이 오기 전에 모든 메뉴를 한 번씩 만들어 보는 것과 같습니다.",
         workedExample:
-          "weight 전송 9 초, profile run 3 초, capture size 20 개 × forward 1 회의 graph capture 30 초면 initialization latency 는 약 42 초입니다.",
+          "weight 전송 9초, profile 3초, compile·capture 30초로 가정하면 합계는 42초입니다. Shape별 반복 횟수와 compile 비용은 별도로 확인합니다.",
         boundary:
           "hardware 마다 지배 항이 달라 NFS 환경에서는 전송이, local NVMe 환경에서는 capture 가 지배하므로 한 환경의 수치를 일반화하지 않습니다.",
       },
@@ -176546,9 +176556,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "모든 메뉴를 미리 준비해 두고 문을 늦게 열지, 문을 먼저 열고 주문이 들어올 때 준비할지의 선택입니다.",
         workedExample:
-          "capture size 20 개를 모두 eager 로 밟으면 ready 가 30 초 늦지만, lazy 로 두면 ready 는 즉시이되 처음 만나는 shape 마다 첫 요청이 1 초 남짓의 capture 를 떠안습니다.",
+          "준비에 30초가 드는 상황을 가정하면 eager는 그 비용을 ready 전에 냅니다. Lazy는 필요한 shape를 처음 만난 요청에 준비 비용이 섞일 수 있습니다.",
         boundary:
-          "요청 분포가 좁고 replica 가 오래 사는 production 에서는 lazy 의 이득이 거의 없고 초기 latency 편차만 남습니다.",
+          "replica 수명과 실제 shape 분포에 따라 비교합니다. 미리 준비해도 대기열·입력 길이에 따른 latency 차이까지 없어지지는 않습니다.",
       },
       {
         id: "runtime-backend-compat-layer",
@@ -176556,7 +176566,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "같은 악보를 피아노와 기타로 연주할 때 편곡 층이 악기 차이를 흡수해 작곡가가 악기별로 다시 쓰지 않게 하는 것과 같습니다.",
         workedExample:
-          "head size 128, bf16, sliding window 없음인 model 은 기동 때 FlashAttention 이 선택되고, 지원하지 않는 head size 면 Triton 구현으로 fallback 하며 log 에 backend 이름이 남습니다.",
+          "같은 BF16 모델도 GPU 세대, head size와 기능 지원에 따라 attention backend가 달라집니다. 기동 로그의 선택 결과와 지원표를 대조합니다.",
         boundary:
           "fallback 이 조용히 느린 kernel 로 떨어질 수 있으므로 compat layer 가 있다는 사실이 성능 동등을 뜻하지 않습니다.",
       },
@@ -176573,7 +176583,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Load",
-        relation: "각 worker 가 자기 shard 를 읽어 weight 구역을 확정합니다.",
+        relation: "각 worker의 가중치 배치와 실제 파일 읽기량을 확인합니다.",
         concepts: [
           "model-parallel-replica-layout",
           "model-weight-payload-ledger",
@@ -176618,7 +176628,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "70B FP16 model 을 TP 8 로 올릴 때 GPU 당 weight byte 와 2 GB/s local 읽기 시간을 계산하세요.",
+          "균등 분할한 70B FP16의 rank별 파일을 local NVMe에 미리 뒀을 때, GPU당 weight와 2 GB/s 읽기 하한을 계산하세요.",
         answerChecklist: ["140 GB", "17.5 GB", "약 9 초", "공유 link 면 더 김"],
         requiredConcepts: ["model-weight-loading-sharding"],
         sectionId: "loading",
@@ -176631,7 +176641,7 @@ export const ARTICLE_LEARNING: Readonly<
           "free block 보관",
           "synchronization 회피",
           "재사용",
-          "nvidia-smi 에는 reserved",
+          "nvidia-smi에는 context·통신 등 allocator 밖의 할당도 포함",
         ],
         requiredConcepts: ["runtime-memory-pool-arena"],
         sectionId: "memory-plan",
@@ -176652,12 +176662,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "기동 절차에서 profile run 이 KV pool 할당보다 앞에, graph capture 가 뒤에 와야 하는 이유를 설명하세요.",
+          "고정 pool 예제의 profile·할당·capture 의존 관계와 extensible KV 모드에서 달라지는 점을 설명하세요.",
         answerChecklist: [
           "peak 측정이 입력",
           "주소 확정 뒤 capture",
           "static address",
-          "되돌아가지 않음",
+          "extensible 모드는 warmup 이후 여유를 반영",
         ],
         requiredConcepts: [
           "static-memory-planning",
@@ -176671,7 +176681,7 @@ export const ARTICLE_LEARNING: Readonly<
           "Eager 와 lazy initialization 이 각각 cold start 와 초기 요청 latency 에 미치는 영향을 비교하세요.",
         answerChecklist: [
           "eager 는 ready 늦음",
-          "latency 균일",
+          "첫 요청 준비 비용 감소",
           "lazy 는 ready 빠름",
           "초기 요청이 compile 부담",
         ],
@@ -176687,7 +176697,7 @@ export const ARTICLE_LEARNING: Readonly<
           "profile 시간",
           "capture 시간",
           "대역폭 vs size 목록",
-          "CPU 변환 의심",
+          "I/O·CPU 변환·통신 시간을 구분",
         ],
         requiredConcepts: [
           "runtime-warmup-cold-start",
@@ -176700,11 +176710,11 @@ export const ARTICLE_LEARNING: Readonly<
         question:
           "gpu_memory_utilization 을 올렸을 때 첫 긴 요청에서 OOM 이 나는 경로를 memory 지도의 구역별로 설명하세요.",
         answerChecklist: [
-          "headroom 소멸",
+          "관측한 여유와 이후 추가 할당",
           "dummy 와 다른 kernel 경로",
           "non-torch allocation",
           "다른 process",
-          "max_model_len 축소가 안전",
+          "실행 peak와 KV 부족을 구분해 상한 조정",
         ],
         requiredConcepts: ["static-memory-planning", "workspace-memory"],
         sectionId: "memory-plan",
@@ -176754,7 +176764,7 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "vLLM V1 의 기본 multiprocessing 배치이며 executor backend 와 parallel 설정에 따라 process 수가 달라집니다.",
         evidenceScope:
-          "vLLM 공식 문서와 vllm/v1 코드의 class·method 이름으로 2026-08 기준입니다.",
+          "vLLM V1 공식 구조 문서의 기본 process 구성 범위입니다. 본문 의사코드는 특정 버전의 method 호출표가 아닙니다.",
         notClaim:
           "다른 engine 의 내부 이름이 같다거나 이 구조가 모든 hardware 에서 최적이라는 뜻은 아닙니다.",
         sectionId: "paper-vllm-arch",
@@ -176784,10 +176794,20 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "SGLang 의 인자 이름과 기본값은 version 마다 바뀌며 이 글은 개념 대응만 인용합니다.",
         evidenceScope:
-          "SGLang 공식 문서 2026-08 기준이며 성능 수치는 인용하지 않습니다.",
+          "SGLang 공식 문서의 설정 의미를 인용하며 성능 수치는 인용하지 않습니다.",
         notClaim:
           "vLLM 과 SGLang 의 성능 우열이나 인자 의미의 완전한 일치를 주장하지 않습니다.",
         sectionId: "paper-sglang-args",
+      },
+      {
+        title: "vLLM Optimization and Tuning — GPU Memory Utilization",
+        href: "https://docs.vllm.ai/en/stable/configuration/optimization/#gpu-memory-utilization",
+        problem: "고정 pool 예산을 현재 모든 cache 모드의 구현으로 오해하기 쉽습니다.",
+        contribution: "CUDA·ROCm의 extensible KV는 graph capture·warmup 후 여유 메모리를 바탕으로 cache를 정합니다.",
+        assumptions: "2026-12-01 확인한 공식 문서이며 설치 버전과 cache 모드를 확인해야 합니다.",
+        evidenceScope: "메모리 측정 시점과 설정 의미의 범위입니다.",
+        notClaim: "설명용 49 GB가 특정 모델의 실측 KV 용량이라는 뜻은 아닙니다.",
+        sectionId: "paper-vllm-memory-sizing",
       },
     ],
   },
@@ -188261,11 +188281,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rdf-and-ontology",
         sectionId: "rdf-ontology",
         intuition:
-          "RDF는 사실을 triple 집합으로 표현하고 ontology는 그 위에 class와 relation 제약을 선언합니다.",
+          "RDF는 사실을 triple로 표현하고 ontology는 class와 relation의 의미·추론 규칙을 선언합니다. 필수 값의 누락 검사는 SHACL 같은 검증 규칙으로 구분합니다.",
         workedExample:
-          "RDF 1.2의 triple term과 reifier를 사용하면 statement 자체를 가리켜 provenance를 연결할 수 있습니다.",
+          "reported의 domain=Person이면 U-42 reported E401에서 U-42의 Person 타입을 추론합니다. source_id가 0개라면 SHACL minCount 1은 실패합니다.",
         boundary:
-          "RDF 1.2는 Candidate Recommendation이므로 저장소별 지원 범위를 확인해야 합니다.",
+          "OWL의 domain·range는 누락 필드 검사와 다릅니다. RDF 1.2의 triple term·reifier는 Candidate Recommendation Draft이므로 저장소 지원도 확인합니다.",
       },
       {
         id: "graph-deduplication-and-entity-resolution",
@@ -188394,18 +188414,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question:
-          "U-42, A-17, E401, 모바일 앱, tenant-a가 property graph에서 어떻게 연결되는지 설명하세요.",
-        answerChecklist: [
-          "node 5개",
-          "edge 4개",
-          "usesAccount",
-          "reported",
-          "occursIn",
-          "memberOf",
-        ],
-        requiredConcepts: ["property-graph-model"],
-        sectionId: "property-graph",
+        question: "reported의 domain=Person 선언과 source_id minCount 1 검사는 각각 무엇을 판정하나요?",
+        answerChecklist: ["U-42의 Person 타입 추론", "domain은 누락 검사 아님", "source_id 0개면 검증 실패", "OWL 의미·SHACL 검증 구분"],
+        requiredConcepts: ["rdf-and-ontology"],
+        sectionId: "rdf-ontology",
       },
       {
         level: "advanced",
@@ -188529,18 +188541,28 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "source-kg-construction-survey",
       },
       {
-        title: "W3C — RDF 1.2 Concepts and Abstract Syntax",
-        href: "https://www.w3.org/TR/rdf12-concepts/",
+        title: "W3C — RDF 1.2 Concepts and Abstract Data Model",
+        href: "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/",
         problem:
           "RDF 1.2에서 statement 자체를 가리키고 그에 관한 정보를 표현하는 현재 표준 개념을 확인해야 합니다.",
         contribution:
           "RDF triple, triple term과 reifier의 추상 문법을 정의합니다.",
         assumptions:
-          "2026-04-07 Candidate Recommendation Snapshot을 기준으로 하며 구현체 지원은 별도입니다.",
+          "2026-11-16 Candidate Recommendation Draft를 기준으로 하며 구현체 지원은 별도입니다.",
         evidenceScope: "W3C 표준 문서의 개념 정의 범위입니다.",
         notClaim:
           "모든 RDF 저장소가 RDF 1.2 기능을 이미 지원한다는 뜻은 아닙니다.",
         sectionId: "source-rdf-12",
+      },
+      {
+        title: "W3C — OWL 2 Primer and SHACL",
+        href: "https://www.w3.org/TR/owl2-primer/#Domain_and_Range_Restrictions",
+        problem: "Ontology의 의미 선언을 필수 값 검증과 혼동하기 쉽습니다.",
+        contribution: "OWL domain·range의 타입 추론과 SHACL minCount의 최소 값 개수 검사를 구분합니다.",
+        assumptions: "본문의 U-42 관계와 source_id 예제에 적용한 표준 개념입니다.",
+        evidenceScope: "의미·검증 방식의 차이이며 특정 엔진의 성능 비교가 아닙니다.",
+        notClaim: "Ontology를 선언하면 잘못 추출한 모든 사실이 자동으로 거부된다는 뜻은 아닙니다.",
+        sectionId: "source-ontology-validation",
       },
     ],
   },
@@ -188732,10 +188754,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 학습 경계",
         relation:
-          "False negative와 도메인 pair 편향이 만드는 한계를 확인합니다.",
+          "False negative와 도메인 편향을 확인하고 원본 묶음을 나눠 학습 효과를 평가합니다.",
         concepts: [
           "domain-specific-embedding-adaptation",
           "embedding-over-specialization-and-domain-shift",
+          "hard-negative-mining-snapshot",
+          "train-validation-test",
         ],
       },
     ],
@@ -188802,17 +188826,19 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "도메인 특화 fine-tuning 뒤 도메인 벤치마크는 오르고 general 벤치마크는 떨어지는 현상의 이름과 원인을 쓰세요.",
+          "정답 점수 0.80에 relative_margin 0.05를 적용할 때 0.79와 0.74인 오답 후보 중 무엇이 남는지 계산하세요. 남은 문서도 검수해야 하는 이유를 설명하세요.",
         answerChecklist: [
-          "over-specialization",
-          "domain 쌍에만 맞춰진 공간 재배치",
-          "general 분포와의 괴리",
+          "0.80×0.05=0.04를 빼 cutoff 0.76",
+          "0.79는 제외, 0.74는 남음",
+          "점수 필터만으로 실제 오답임을 보증하지 못함",
+          "다른 유효 답은 positive로 보존하고 제품 버전·적용 조건 검수",
+          "채굴 모델·후보 범위·여유 비율 기록",
         ],
         requiredConcepts: [
-          "embedding-over-specialization-and-domain-shift",
-          "domain-specific-embedding-adaptation",
+          "contrastive-pair-semantics",
+          "hard-negative-mining-snapshot",
         ],
-        sectionId: "over-specialization",
+        sectionId: "negative-mining",
       },
       {
         level: "advanced",
@@ -188863,17 +188889,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "도메인 fine-tuning이 만드는 embedding over-specialization을 완화하면서도 도메인 이득을 지키는 절충안을 continued-pretraining의 gain–forgetting frontier 개념과 연결해 제안하세요.",
+          "문서 조각과 개정본, 표현을 바꾼 질문이 섞인 자료로 도메인 임베딩을 학습하려 합니다. 처음 보는 문의의 성능을 평가할 분할 단위와 개발·최종 평가의 역할을 정하세요.",
         answerChecklist: [
-          "general pair 일부 섞기",
-          "frontier에서 threshold 이하만 채택",
-          "gain–forgetting과 동일한 구조",
+          "원문·제품 계열·중복 질문을 묶은 뒤 묶음 단위 분할",
+          "학습용 오답에도 평가 원문이 섞였는지 확인",
+          "문자열 일치뿐 아니라 의미가 같은 중복도 검사",
+          "개발 자료로 설정 선택, 별도 최종 자료로 보고",
+          "미래 문의가 목적이면 시간 분할도 검토",
+          "도메인 이득과 기존 문의의 성능 하락을 각각 확인",
         ],
         requiredConcepts: [
           "embedding-over-specialization-and-domain-shift",
           "domain-specific-embedding-adaptation",
+          "train-validation-test",
         ],
-        sectionId: "over-specialization",
+        sectionId: "evaluation-split",
       },
     ],
     papers: [
@@ -271410,15 +271440,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "English 기본 head_max_len 192에서 선택지 77개를 넣으면 선택지 하나에 몇 token이 주어지고 이름에는 몇 token이 남나요?",
+          "청구·기술·기타의 확률이 0.6·0.3·0.1이라고 가정합니다. 상위 두 업무 후보를 표시하는 일과 생성 설정 top_k의 차이를 설명하고, 두 후보만 재정규화한 청구 확률도 구하세요.",
         answerChecklist: [
-          "max(4, 176 ÷ 77) = 4",
-          "[MASK] 1개 포함",
-          "이름 3 token",
-          "Banking77 0.425의 원인으로 제작사 문서가 듦",
+          "업무 선택지와 다음 토큰 후보는 다른 대상",
+          "점수를 쓰라는 프롬프트만으로 내부 토큰 확률이 공개되지 않음",
+          "그대로 표시하면 0.6과 0.3",
+          "재정규화하면 0.6÷0.9≈0.667이며 분모가 달라짐",
+          "후보를 바꿔 재실행하면 원래 점수 자체도 달라질 수 있음",
         ],
-        sectionId: "sequence",
-        requiredConcepts: ["option-marker-decision-head"],
+        sectionId: "candidate-probability",
+        requiredConcepts: ["option-marker-decision-head", "typed-decision-question"],
       },
       {
         level: "basic",
@@ -271490,15 +271521,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "선택지 15개 choice 질문의 확률이 0.9로 나왔습니다. 출시 설정 그대로 이 값을 자동 처리 문턱으로 써도 되는지 temperature 칸 관점에서 판단하세요.",
+          "같은 기반 모델의 판단용·재순위화 학습 비교와, 완성된 검색 에이전트·상용 API 비교의 결론이 달라질 수 있는 이유를 설명하세요. 실제 선택에 쓸 비교 조건도 정하세요.",
         answerChecklist: [
-          "15개는 choice:11+ 칸",
-          "출시값 0.1006이 logit을 10배로 키움",
-          "0.5로 묶여도 여전히 날카롭게 함",
-          "자기 데이터로 다시 맞추고 ECE 확인",
+          "학습 목적의 효과와 검색 시스템·서비스의 효과는 비교 대상이 다름",
+          "질의와 검색 후보를 고정",
+          "문서별 질문과 후보 전체 질문을 나눠 시험",
+          "후보 순서와 질문 문구를 바꿔 민감도 확인",
+          "순위 품질·지연·비용·응답 거절률을 함께 기록",
+          "보정된 분류 확률만으로 재순위화 품질을 보장하지 못함",
         ],
-        sectionId: "calibration",
-        requiredConcepts: ["bucketed-temperature-calibration"],
+        sectionId: "reranking-evidence",
+        requiredConcepts: ["typed-decision-question", "bucketed-temperature-calibration"],
       },
       {
         level: "advanced",
