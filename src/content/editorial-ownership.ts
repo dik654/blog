@@ -30495,6 +30495,25 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "project-claim", rule: "명령 5개와 숨은 전송은 설명을 위해 정한 가정이며, 피해 건수는 이 다섯 명령 안에서 센 값이다." },
     ],
   },
+  "dc-power-intake-path": {
+    title: "데이터센터 전기 인입 경로 글이 소유하는 범위",
+    owns: [
+      "수전 회선부터 서버 전원까지 칸마다 함께 죽는 원인을 찾는 운영 관점",
+      "절체 공백과 서버 정전 견딤 시간, 발전기 기동 실패에 맞춘 UPS 배터리 시간 계산",
+      "이중 급전 피드당 40% 운용 한도와 50% 경보선의 관계",
+      "비상 발전기 실부하 시험, 계획 정전 점검표, 전원 차단 범위 지도",
+    ],
+    reuses: [
+      { label: "명판 전력과 회로 사이징", href: "/cs/gpu/datacenter-site-readiness#power-sizing" },
+      { label: "급전 이중화의 용량 규칙", href: "/cs/gpu/datacenter-site-readiness#redundancy" },
+      { label: "랙 A/B 상실 여유 계산", href: "/cs/gpu/hw-power-cooling#rack-power" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "공급 전압·회선·비상전원·법정 점검 주기는 한전 약관·세칙과 국가법령정보센터 원문의 조항 번호로만 씁니다." },
+      { kind: "secondary-source", rule: "NEC 125%처럼 원문이 유료·로그인 열람인 규정은 공개 인용 출처를 밝히고 국내 대응 조항을 단정하지 않습니다." },
+      { kind: "project-claim", rule: "운영자 경험담의 시험 일정과 전환 시간은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않습니다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

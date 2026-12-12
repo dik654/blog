@@ -1,0 +1,303 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "transfer-gap-ride-through": {
+    id: "transfer-gap-ride-through",
+    kind: "concept",
+    domain: "computer-science",
+    label: "절체 공백과 서버 정전 견딤 시간",
+    aliases: ["Transfer gap versus server ride-through"],
+    definition:
+      "전원을 다른 회선이나 발전기로 넘기는 동안 생기는 공백이 서버 전원이 정전을 견디는 시간보다 길면, 회선을 둘 받아도 그 순간은 서버에게 정전이라는 구분입니다. 그래서 배터리 장치가 공백을 메웁니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
+  },
+  "dual-feed-continuous-forty-percent": {
+    id: "dual-feed-continuous-forty-percent",
+    kind: "method",
+    domain: "computer-science",
+    label: "이중 급전 피드당 40% 운용 한도",
+    aliases: ["Dual-feed 40 percent loading limit"],
+    definition:
+      "한쪽 피드를 잃으면 두 피드의 합이 남은 피드로 오므로, 그 합이 연속 허용 전류(정격의 80%) 안에 들도록 평소 한 피드를 정격의 40% 이하로 두는 운용 규칙입니다. 경보선은 50%에 겁니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
+  },
+  "power-path-shared-cause": {
+    id: "power-path-shared-cause",
+    kind: "concept",
+    domain: "computer-science",
+    label: "전원 경로의 공통 원인 고장",
+    aliases: ["같이 죽는 이중화"],
+    definition:
+      "두 전원 경로가 같은 변전소, 같은 방, 같은 콘센트 줄처럼 한 원인을 나눠 가지면 그 원인 하나에 함께 꺼진다는 관점입니다. 이중화는 장비 개수가 아니라 함께 죽지 않는 경로 수로 셉니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
+  },
+  "utility-intake-circuit-diversity": {
+    id: "utility-intake-circuit-diversity",
+    kind: "concept",
+    domain: "computer-science",
+    label: "수전 회선의 변전소 분리",
+    aliases: ["Utility feed substation diversity"],
+    definition:
+      "전력회사에서 두 회선을 받을 때 두 회선이 서로 다른 변전소에서 나와야 변전소 고장에 함께 끊기지 않는다는 요건입니다. 국내 약관의 기본 원칙은 같은 변전소의 다른 주변압기라 협의로 얻어야 합니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
+  },
+  "ups-runtime-generator-retry-budget": {
+    id: "ups-runtime-generator-retry-budget",
+    kind: "method",
+    domain: "computer-science",
+    label: "발전기 기동 실패에 맞춘 UPS 배터리 시간",
+    aliases: ["UPS runtime sized for generator start failure"],
+    definition:
+      "UPS 배터리 시간을 발전기 첫 기동이 성공하는 몇 초가 아니라, 첫 기동이 실패했을 때 재시도와 사람의 수동 기동까지 걸리는 시간으로 정하는 방법입니다. 발전 설비 전체 상실은 대상이 아닙니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#trace",
+  },
+  "standby-generator-loaded-testing": {
+    id: "standby-generator-loaded-testing",
+    kind: "method",
+    domain: "computer-science",
+    label: "실부하 비상 발전기 시험",
+    aliases: ["Loaded standby generator testing"],
+    definition:
+      "비상 발전기를 무부하가 아니라 실제 건물 부하나 로드뱅크로, 실제 정전 때와 같은 전환 경로를 거쳐 시험하는 운영 방법입니다. 가벼운 운전은 카본 퇴적을 만들고 실패 경로를 건드리지 못합니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#operations",
+  },
+  "de-energization-scope-map": {
+    id: "de-energization-scope-map",
+    kind: "method",
+    domain: "computer-science",
+    label: "전원 차단 범위 지도",
+    aliases: ["De-energization scope map"],
+    definition:
+      "구역마다 어느 차단기를 내리면 어디까지 꺼지고 그 뒤에도 배터리나 반대편 회선처럼 에너지가 남는 곳이 어디인지를 최신 계통도와 함께 둔 운영 자료입니다. 선별 차단과 랙 단위 잠금의 근거가 됩니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#limits",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  {
+    from: "feed-redundancy-capacity-rule",
+    to: "dual-feed-continuous-forty-percent",
+    relation: "extends",
+    reason: "각 경로가 전체 부하를 혼자 들어야 한다는 설치 전 요건에 연속 부하 80%를 곱해 운영 중 피드당 한도로 바꿉니다.",
+  },
+  {
+    from: "nameplate-versus-sustained-power",
+    to: "dual-feed-continuous-forty-percent",
+    relation: "prerequisite",
+    reason: "피드 한도를 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값의 구분이 먼저 필요합니다.",
+  },
+  {
+    from: "rack-electrical-redundancy-envelope",
+    to: "power-path-shared-cause",
+    relation: "extends",
+    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀 두 경로가 한 원인을 나눠 갖는 자리를 찾습니다.",
+  },
+  {
+    from: "power-path-shared-cause",
+    to: "utility-intake-circuit-diversity",
+    relation: "constrains",
+    reason: "공통 원인 관점이 두 수전 회선의 출발 변전소를 따로 두라는 요건을 만듭니다.",
+  },
+  {
+    from: "utility-intake-circuit-diversity",
+    to: "transfer-gap-ride-through",
+    relation: "contrasts",
+    reason: "다른 변전소 두 회선도 전환하는 동안의 공백은 없애지 못하므로 회선 분리와 절체 공백은 따로 따져야 합니다.",
+  },
+  {
+    from: "transfer-gap-ride-through",
+    to: "ups-runtime-generator-retry-budget",
+    relation: "prerequisite",
+    reason: "배터리가 메울 공백의 종류를 먼저 구분해야 몇 초짜리와 몇 분짜리 공백에 맞춘 배터리 시간을 정할 수 있습니다.",
+  },
+  {
+    from: "standby-generator-loaded-testing",
+    to: "ups-runtime-generator-retry-budget",
+    relation: "evaluates",
+    reason: "배터리 시간 계산은 발전기가 켜진다는 전제에 기대므로, 실부하 시험이 그 전제를 실제 전환 경로에서 확인합니다.",
+  },
+  {
+    from: "power-path-shared-cause",
+    to: "de-energization-scope-map",
+    relation: "extends",
+    reason: "함께 꺼지는 범위를 켜 두는 쪽뿐 아니라 끄는 쪽에도 적용해 차단 범위와 남는 에너지를 미리 적어 둡니다.",
+  },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "gpu/dc-power-intake-path": {
+    entryNote:
+      "정격 30A 콘센트 줄 두 개에 실은 랙 하나와 정전 한 건을 따라가며, 수전 회선에서 서버 전원까지 칸마다 무엇이 함께 죽는지 셉니다.",
+    coreIdea:
+      "이중화는 장비 개수가 아니라 한 원인에 함께 죽지 않는 경로 수로 셉니다. 한쪽을 잃은 뒤의 전류와 공백 시간은 평소 화면에 보이지 않으므로 계산과 실부하 시험으로 확인하고, 끄는 범위까지 미리 설계합니다.",
+    assumedKnowledge: [
+      { id: "feed-redundancy-capacity-rule", role: "각 경로가 전체 부하를 혼자 들어야 한다는 설치 전 요건을 출발점으로 씁니다." },
+      { id: "nameplate-versus-sustained-power", role: "피드 전류를 명판이 아닌 지속값으로 읽는 구분을 재사용합니다." },
+      { id: "rack-electrical-redundancy-envelope", role: "랙 단의 A/B 상실 계산을 건물 전원 경로 전체로 넓힙니다." },
+    ],
+    introducedHere: [
+      { id: "transfer-gap-ride-through", role: "0.167초 전환 공백이 서버에게는 정전이라는 구분을 세웁니다." },
+      { id: "dual-feed-continuous-forty-percent", role: "60%+60%가 120%가 되는 사례로 피드당 40% 한도를 계산합니다." },
+      { id: "power-path-shared-cause", role: "같은 변전소, 같은 방, 같은 줄처럼 함께 죽는 자리를 찾는 관점을 정의합니다." },
+      { id: "utility-intake-circuit-diversity", role: "두 수전 회선의 변전소 분리와 국내 약관의 기본 원칙을 구분합니다." },
+      { id: "ups-runtime-generator-retry-budget", role: "배터리 시간을 발전기 첫 기동 실패에 맞춰 정하는 계산을 보입니다." },
+      { id: "standby-generator-loaded-testing", role: "무부하 시험의 함정과 실패 경로를 건드리는 시험을 정의합니다." },
+      { id: "de-energization-scope-map", role: "끄는 범위와 남는 에너지를 미리 적어 두는 운영 자료를 정의합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "transfer-gap-ride-through",
+        sectionId: "small-case",
+        intuition: "회선을 바꿔 끼우는 순간은 짧아도, 서버가 숨을 참을 수 있는 시간보다 길면 그 순간이 곧 정전입니다.",
+        workedExample: "국내 논문 사례에서 2회선 자동 전환은 0.167초 이하가 걸리고 서버는 0.004~0.0167초만 끊겨도 정전으로 봅니다. 그래서 2회선 센터도 UPS를 둡니다.",
+        boundary: "공백을 거의 없애는 STS는 저압에서만 쓰이고, CTTS는 동기 조건이 맞을 때만 겹쳐 붙입니다. 공백 시간은 장비와 설정마다 다릅니다.",
+      },
+      {
+        id: "dual-feed-continuous-forty-percent",
+        sectionId: "small-case",
+        intuition: "둘이 나눠 들던 짐을 하나가 혼자 들 수 있을 만큼만 평소에 나눠 싣습니다.",
+        workedExample: "정격 30A 줄 두 개에 18A씩(60%) 실으면 B를 내릴 때 A가 36A(120%)를 받아 차단됩니다. 12A씩(40%)이면 A가 24A(80%)로 버팁니다.",
+        boundary: "서버 전원이 반씩 나눠 드는 균등 분담 모드와 단상 랙 합계가 전제입니다. 3상이나 5kVA를 넘는 랙은 분기마다 다시 계산합니다.",
+      },
+      {
+        id: "power-path-shared-cause",
+        sectionId: "why-two",
+        intuition: "둘을 두었는지가 아니라 한 원인에 둘이 함께 쓰러지는지를 셉니다.",
+        workedExample: "판교 화재에서는 같은 공간의 배터리 장치 두 대가 함께 멈춰 서버가 꺼졌고, 같은 콘센트 줄에 꽂은 두 코드는 줄 하나에 함께 꺼집니다.",
+        boundary: "회로도만 보면 보이지 않으므로 변전소, 방화 구획, 콘센트 줄까지 물리 위치로 확인해야 합니다.",
+      },
+      {
+        id: "utility-intake-circuit-diversity",
+        sectionId: "why-two",
+        intuition: "물줄기를 둘 받아도 같은 저수지에서 오면 저수지가 마를 때 둘 다 끊깁니다.",
+        workedExample: "국내 논문의 평가에서 다른 두 변전소 2회선 센터는 1등급, 같은 변전소 2회선 센터는 4등급이었습니다.",
+        boundary: "한전 시행세칙의 기본은 같은 변전소의 다른 주변압기라 다른 변전소는 협의로 얻어야 하고, 두 전원을 함께 붙이지 않도록 인터록을 겁니다.",
+      },
+      {
+        id: "ups-runtime-generator-retry-budget",
+        sectionId: "trace",
+        intuition: "배터리는 발전기가 잘 켜질 때가 아니라 한 번 안 켜졌을 때 사람이 달려갈 시간을 사 줍니다.",
+        workedExample: "첫 기동이 성공하면 8초면 되지만, 기동 배터리 문제를 고치는 10~15분에는 5분(300초) 배터리가 모자라고 15분(900초)은 12분째 기동까지 180초를 남깁니다.",
+        boundary: "분 숫자는 새 배터리와 정해진 부하율 기준이며, 연료 오염처럼 발전 설비 전체가 빠지는 경우는 배터리가 아니라 발전기 이중화로 풉니다.",
+      },
+      {
+        id: "standby-generator-loaded-testing",
+        sectionId: "operations",
+        intuition: "실제 정전 때와 같은 짐과 같은 길로 돌려 봐야 실제 정전 때 무엇이 고장 날지 알 수 있습니다.",
+        workedExample: "국내 고시는 분기마다 무부하 또는 부하시험을 요구하지만, 정격 30% 미만 운전은 wet stacking을 만들고 서버실 차단기만 내린 시험은 제어 PC 정전을 재현하지 못했습니다.",
+        boundary: "로드뱅크는 역률 1.0의 저항 부하라 진상 쪽 서버 부하와 거동이 다르고, 잦은 전부하 전환은 스위치 수명을 깎는 대가가 있습니다.",
+      },
+      {
+        id: "de-energization-scope-map",
+        sectionId: "limits",
+        intuition: "불이 났을 때 어디까지 끌지 그 자리에서 찾으면 늦으므로 지도를 미리 그려 둡니다.",
+        workedExample: "판교는 선별 차단을 못 해 피해가 커졌고, 국정자원 작업에서는 UPS 주전원과 1번 랙만 끄고 다른 랙의 배터리 제어함이 살아 있었습니다.",
+        boundary: "상위 차단 하나로 꺼지지 않는 UPS 배터리, 원격 기동 발전기, 반대편 회선이 있으므로 랙 단위 잠금과 차단 확인 시험까지 포함해야 합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 평소 숫자와 잃은 뒤 숫자", relation: "전환 공백과 피드 전류를 한쪽을 잃은 순간 기준으로 다시 셉니다.", concepts: ["transfer-gap-ride-through", "dual-feed-continuous-forty-percent"] },
+      { label: "02 함께 죽는 자리", relation: "변전소, 방, 콘센트 줄에서 두 경로가 나눠 가진 원인을 찾습니다.", concepts: ["power-path-shared-cause", "utility-intake-circuit-diversity"] },
+      { label: "03 버티는 시간", relation: "정전 한 건을 따라가며 배터리 시간을 기동 실패에 맞춥니다.", concepts: ["ups-runtime-generator-retry-budget"] },
+      { label: "04 시험과 끄는 범위", relation: "계산의 전제를 시험으로 확인하고 끄는 쪽까지 설계합니다.", concepts: ["standby-generator-loaded-testing", "de-energization-scope-map"] },
+    ],
+    exercises: [
+      { level: "basic", question: "정격 30A 랙 PDU 두 개에 평소 18A씩 실었을 때 B를 내리면 A가 받는 전류와 비율은 얼마인가요?", answerChecklist: ["A가 36A를 받음", "정격의 120%", "A쪽 차단기도 떨어짐"], sectionId: "small-case", requiredConcepts: ["dual-feed-continuous-forty-percent"] },
+      { level: "basic", question: "같은 랙에서 평소 한 줄 한도가 12A, 곧 40%가 되는 계산 과정을 쓰세요.", answerChecklist: ["30A에 0.8을 곱해 24A", "24A를 두 줄로 나눠 12A", "12A는 30A의 40%"], sectionId: "small-case", requiredConcepts: ["dual-feed-continuous-forty-percent"] },
+      { level: "basic", question: "회선을 둘 받는 센터에도 UPS가 필요한 이유를 숫자로 설명하세요.", answerChecklist: ["자동 전환 0.167초 이하", "서버는 0.004~0.0167초 끊김도 정전으로 봄", "전환 순간을 배터리가 메움"], sectionId: "small-case", requiredConcepts: ["transfer-gap-ride-through"] },
+      { level: "basic", question: "같은 변전소에서 받은 2회선과 다른 변전소에서 받은 2회선은 무엇이 다른가요?", answerChecklist: ["같은 변전소는 변전소 고장에 함께 끊김", "국내 논문 평가 1등급과 4등급", "한전 기본 원칙은 같은 변전소의 다른 주변압기"], sectionId: "why-two", requiredConcepts: ["utility-intake-circuit-diversity", "power-path-shared-cause"] },
+      { level: "basic", question: "판교 화재에서 전원이 둘로 나뉘어 있었는데도 서버가 꺼진 이유는 무엇인가요?", answerChecklist: ["같은 공간의 배터리 장치 두 대가 함께 멈춤", "이중화를 방화 구획 위에서 세지 않음", "정부가 물리적 공간 분리를 요구"], sectionId: "why-two", requiredConcepts: ["power-path-shared-cause"] },
+      { level: "basic", question: "국내 법정 점검만 지키는 발전기 시험이 위험할 수 있는 이유는 무엇인가요?", answerChecklist: ["분기마다 무부하 또는 부하시험", "무부하로도 합격", "정격 30% 미만 운전은 wet stacking"], sectionId: "operations", requiredConcepts: ["standby-generator-loaded-testing"] },
+      { level: "advanced", question: "B쪽 정비 중 두 회선이 함께 끊긴 정전에서 0초부터 복전 뒤까지 랙 부하를 누가 드는지 순서대로 쓰세요.", answerChecklist: ["0초부터 A쪽 UPS 배터리", "3초 판정과 8초 전환 뒤 발전기", "walk-in으로 천천히 넘김", "복전 뒤 10분 확인하고 되돌림"], sectionId: "trace", requiredConcepts: ["transfer-gap-ride-through", "ups-runtime-generator-retry-budget"] },
+      { level: "advanced", question: "UPS 배터리를 5분으로 둘지 15분으로 둘지 정하는 계산을 첫 기동 실패 경우로 보이세요.", answerChecklist: ["첫 기동 성공은 8초", "수리 10~15분은 600~900초", "5분은 수리 전에 바닥", "15분은 12분째 기동까지 180초 남김"], sectionId: "trace", requiredConcepts: ["ups-runtime-generator-retry-budget"] },
+      { level: "advanced", question: "Vertiv의 50% 경보선과 Raritan의 피드당 40%가 같은 규칙인 이유와 40%가 통하지 않는 랙을 설명하세요.", answerChecklist: ["50%는 남은 쪽 100%까지만 본 값", "40%는 연속 허용 80%를 한 번 더 곱한 값", "단상 5kVA를 넘거나 3상이면 분기별 계산", "고효율 모드면 합계로 판단"], sectionId: "source", requiredConcepts: ["dual-feed-continuous-forty-percent"] },
+      { level: "advanced", question: "화재 때 소방이 전원 차단을 요구하는 상황에 대비해 운영자가 미리 준비할 것을 판교, OVH, 국정자원 사례로 설명하세요.", answerChecklist: ["구역별 차단 범위와 원격 차단", "끊지 못하면 소방 진입이 늦어짐", "상위 차단 뒤에도 남는 배터리 에너지", "랙 단위 잠금과 차단 확인 시험"], sectionId: "limits", requiredConcepts: ["de-energization-scope-map", "power-path-shared-cause"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "gpu/dc-power-intake-path": [
+    { kind: "공식 약관", label: "한국전력공사 · 기본공급약관 (2026.12.1 시행)", href: "https://www.kepco.co.kr/home/disclosure/regulations/internalrule/boardList.do", note: "제23조 공급전압 구간과 40,000kW 이하 22.9kV 예외 조건, 제47~49조 공급 중지 통지·감액·면책의 근거" },
+    { kind: "공식 약관", label: "한국전력공사 · 기본공급약관 시행세칙 (2026.12.1 시행)", href: "https://www.kepco.co.kr/home/disclosure/regulations/internalrule/boardList.do", note: "제14조의2 22.9kV 2회선의 같은 변전소 다른 주변압기 원칙, 회선당 20,000kW, 인터록 요건의 근거" },
+    { kind: "공식 법령", label: "옥내소화전설비의 화재안전기술기준(NFTC 102) (2026.7.1 시행)", href: "https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000281772", note: "비상전원 자동 전환·20분·방화구획과 두 변전소 상용전원 면제(2.5.2·2.5.3), 초 단위 기동 시간이 없다는 근거" },
+    { kind: "공식 법령", label: "전기안전관리자의 직무에 관한 고시 (2025.10.1 시행)", href: "https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000267862", note: "예비발전설비 무부하 또는 부하시험 분기, 축전지 반기, 열화상 분기, 차단기 동작시험 연차와 무정전 점검 대체의 근거" },
+    { kind: "공식 법령", label: "전기안전관리법 시행규칙 [별표 8] 전기안전관리자의 선임기준", href: "https://www.law.go.kr/LSW/flDownload.do?flSeq=168747409", note: "1만kW 이상 안전관리보조원 2명 등 선임 기준의 근거" },
+    { kind: "핵심 연구", label: "최진성·이상중 · 상용2회선 수전방식을 적용한 무정전 수변전설비 구축방안 (조명·전기설비학회논문지, 2010)", href: "https://koreascience.kr/article/JAKO201007049674009.pdf", note: "ALTS 절체 167ms, 서버 정전 인식 4~16.67ms, 다른 변전소 1등급·같은 변전소 4등급 사례, CTTS 4ms 미만의 근거" },
+    { kind: "공식 문서", label: "Vertiv · Considerations for a Highly Available Intelligent Rack PDU (백서)", href: "https://www.vertiv.com/globalassets/products/critical-power/power-distribution/considerations-for-a-highly-available-intelligent-rack-power-distribution-unit-.pdf", note: "2N 랙 PDU 분기 경보 임계값을 정격의 50% 미만으로 두는 원문" },
+    { kind: "현장 자료", label: "Raritan(Legrand) · Avoiding unscheduled downtime by removing the guesswork from rack loading (2014)", href: "https://www.raritan.com/blog/avoiding-unscheduled-downtime-by-removing-the-guesswork-from-rack-loading", note: "80% kVA를 두 PDU에 반씩 나누는 피드당 40% 관행과 단상 5kVA 초과 시 연쇄 장애 경고" },
+    { kind: "현장 자료", label: "IAEI Magazine · 100% vs 80%: Choosing the right OCPD solution (2016)", href: "https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/", note: "NEC 210.20 연속 부하 125%와 80%의 관계, 외함 온도 이유. NFPA 원문 대신 인용으로 확인" },
+    { kind: "현장 자료", label: "Jason Agee · Right-Sizing UPS Runtime for the Modern Data Center (백서, 2026)", href: "https://jasonagee.substack.com/api/v1/file/3c5e71b7-04a2-4bed-9030-863a0c395b23.pdf", note: "배터리 시간을 발전기 첫 기동 실패에 맞추는 논리, 기동 문제 80% 이상이 기동 배터리 계통, 업종별 배터리 시간 표" },
+    { kind: "제조사 부품 자료", label: "Cummins PowerHour · Common failure modes of Data Center back up power systems (2017)", href: "https://www.cummins.com/sites/default/files/2018-08/201802_PowerHour_Common%20failure%20modes%20of%20Data%20Center%20back%20up%20power%20systems.pdf", note: "엔진 제어기 직류 소형 차단기 트립으로 발전기가 안 켜진 사례, 바이패스 시 발전기의 용량성 부하 노출" },
+    { kind: "제조사 부품 자료", label: "Cummins PowerHour · Data Center Design Challenges: Specifying Standby Generator Set Requirements (2020)", href: "https://www.cummins.com/sites/default/files/2020-08/Data%20Center%20Design%20Challenges%202020-07-29%20(External).pdf", note: "정전력 부하와 walk-in, 로드뱅크(역률 1.0)와 IT 부하의 차이, 진상 kVAR 한계" },
+    { kind: "현장 자료", label: "Kansas State Fire Marshal · Generator Testing & Maintenance (NFPA 110 요약)", href: "https://www.firemarshal.ks.gov/DocumentCenter/View/350/Fire-Fact-082---Generator-Testing-PDF", note: "10초 이내 공급, 월 30분·정격 30% 이상, 연간 로드뱅크 단계의 요약(단계는 출처마다 다름)" },
+    { kind: "현장 자료", label: "Facilities Dive · Your standby generator may be too big for its own good", href: "https://www.facilitiesdive.com/news/your-standby-generator-may-be-too-big-for-its-own-good/875461/", note: "정격 약 30% 미만 wet stacking, 무부하 운전의 한계" },
+    { kind: "현장 자료", label: "전자신문 · 판교 데이터센터 화재 정부 조사 결과 (2022.12.6)", href: "https://www.etnews.com/20221206000169?m=1", note: "같은 공간 UPS 두 대 동시 장애, 선별 차단 실패, 최대 127시간 33분, 공간 분리·원격 차단 개선 요구" },
+    { kind: "현장 자료", label: "다음뉴스 · 국정자원 화재 경찰 발표 (2025.11.25)", href: "https://v.daum.net/v/20251125114114968", note: "UPS 주전원과 1번 랙만 차단, BPU 전원 미차단, 충전량 80%, 브리핑 누락" },
+    { kind: "현장 자료", label: "The Register · OVHcloud SBG2 화재 소방 보고서 보도 (2022.3.22)", href: "https://www.theregister.com/2022/03/22/ovhcloud_fire_datacenter_report/", note: "발화 후 약 2시간 43분 뒤 전력 차단, 1m 넘는 아크. 원인은 BEA-RI 보고서가 확정하지 않음" },
+    { kind: "보충 읽기", label: "Reddit r/datacenter · How often do data centers switch over to backup power? (경험담)", href: "https://www.reddit.com/r/datacenter/comments/15ydaci/how_often_do_data_centers_switch_over_from_grid/", note: "한 운영자의 3초 판정·8초 전환·10분 확인 기준과 시험 일정. 한 사람의 진술이라 사례로만 씀" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "dc-power-intake-path": {
+    title: "데이터센터 전기 인입 경로 글이 소유하는 범위",
+    owns: [
+      "수전 회선부터 서버 전원까지 칸마다 함께 죽는 원인을 찾는 운영 관점",
+      "절체 공백과 서버 정전 견딤 시간, 발전기 기동 실패에 맞춘 UPS 배터리 시간 계산",
+      "이중 급전 피드당 40% 운용 한도와 50% 경보선의 관계",
+      "비상 발전기 실부하 시험, 계획 정전 점검표, 전원 차단 범위 지도",
+    ],
+    reuses: [
+      { label: "명판 전력과 회로 사이징", href: "/cs/gpu/datacenter-site-readiness#power-sizing" },
+      { label: "급전 이중화의 용량 규칙", href: "/cs/gpu/datacenter-site-readiness#redundancy" },
+      { label: "랙 A/B 상실 여유 계산", href: "/cs/gpu/hw-power-cooling#rack-power" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "공급 전압·회선·비상전원·법정 점검 주기는 한전 약관·세칙과 국가법령정보센터 원문의 조항 번호로만 씁니다." },
+      { kind: "secondary-source", rule: "NEC 125%처럼 원문이 유료·로그인 열람인 규정은 공개 인용 출처를 밝히고 국내 대응 조항을 단정하지 않습니다." },
+      { kind: "project-claim", rule: "운영자 경험담의 시험 일정과 전환 시간은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않습니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "gpu/dc-power-intake-path": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "이 장비 하나가 죽으면 무엇까지 같이 죽는가라는 질문 하나를 전기가 흐르는 순서로 따라가는 글이다. 사례, 함께 죽는 자리, 이름, 정전 추적, 원문, 시험이 같은 랙과 같은 정전을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 정격 30A 랙 PDU, 18A+18A→36A(120%), 12A+12A→24A(80%), 0.167초, 3초·8초, 300초·900초를 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/gpu/articlesHw.ts",
+  after: "nvidia-nca-aiio-study-guide",
+  entry: {
+    slug: "dc-power-intake-path",
+    title: "데이터센터 전기 인입 경로: 무엇이 함께 죽는가",
+    subcategory: "hw-dc-ops",
+    sections: [
+      { id: "overview", title: "1. 전원을 둘로 나눴는데 서버가 함께 꺼졌습니다" },
+      { id: "black-box", title: "2. 전기는 바깥 변전소에서 서버까지 여섯 칸을 지납니다" },
+      { id: "small-case", title: "3. 60%씩 쓰던 두 줄은 한쪽이 끊기면 120%가 됩니다" },
+      { id: "why-two", title: "4. 칸마다 둘을 두는 이유와 함께 죽는 자리" },
+      { id: "names", title: "5. 여섯 칸과 전환 장치에 표준 이름을 붙입니다" },
+      { id: "trace", title: "6. B쪽 정비 중 정전이 나면 누가 몇 초씩 버티나" },
+      { id: "source", title: "7. 약관과 기준이 실제로 요구하는 것" },
+      { id: "operations", title: "8. 시험과 점검은 실제 실패 경로를 건드려야 합니다" },
+      { id: "limits", title: "9. 끄는 범위도 설계하고 숫자의 경계를 기억합니다" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/hw/dc-power-intake-path"),
+  } satisfies Article,
+};

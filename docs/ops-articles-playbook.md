@@ -1,0 +1,531 @@
+# 운영 글 12편 작업 플레이북 (임시 문서, 작업 후 삭제 가능)
+
+작성일 2026-12-12. 대상: 데이터센터 운영 5편과 DevOps 7편. 근거 리서치는
+`docs/datacenter-operations-research-2026-12-11/`, `docs/devops-operations-research-2026-12-11/`.
+글의 문체·설명 순서의 정본은 `docs/blog-rewrite-contract.md`(특히 1.1, 1.3, 2.1, 3, 7, 7.2)와
+`docs/viz-design-standard.md`이며 이 문서와 충돌하면 그쪽이 우선한다. 이 문서는 "배포 파이프라인
+(`.github/workflows/deploy-pages.yml`)을 통과시키려면 무엇을 어떤 형식으로 만들고, 무엇을 어떤 순서로
+갱신하는가"만 다룬다.
+
+기존 작업자 안내 `docs/coverage-batch-playbook.md`(개념 공백 배치용)와 등록 병합 방식은 같다. 다만 그 문서의
+scaffold 뼈대와 "section 4~7개" 권장은 현재 teach-system 순서(S→B→0…7→review, 보통 10절 이상)와 맞지 않으므로
+이 문서의 1.2·2.5를 따른다.
+
+참고 예시:
+- `git show a99f06155` — `ai/agent-approval-and-sandbox` 한 편 추가(18파일). 공유 정본 파일을 직접 편집한 방식.
+- `git show 99442f8c6` — `cloud-linux` 시리즈 6편 추가. 새 subcategory·읽기 경로·커리큘럼·시작 글 지정까지 포함.
+- `git show 3ea73b7c2` — 4편 동시 추가. 등록·topology·fingerprint·teach-coverage 장부를 한 커밋에.
+
+---
+
+## 1. 새 글 1편에 필요한 파일과 형식
+
+### 1.1 파일 목록 한눈에
+
+| 구분 | 경로 | 누가 만드나 | 비고 |
+|---|---|---|---|
+| 본문 조립 파일 | `src/pages/articles/<dir>/<slug>.tsx` | 글 작성자 | `<dir>`은 카테고리 gpu → **`hw`**, cloud → `cloud`. gpu 글의 소스는 `hw/` 아래에 있다 |
+| 절 파일(선택) | `src/pages/articles/<dir>/<slug>/Opening.tsx` 등 | 글 작성자 | 본문이 길면 절 묶음별 분리(예: `hw/pcie-blackwell-moe-node-build/`) |
+| Viz | `src/pages/articles/<dir>/<slug>/viz/<Name>Viz.tsx` | 글 작성자 | 최소 1개, 실제로는 그림이 안 그려지는 자리마다 |
+| 등록 모듈 | `src/content/registrations/<slug>.ts` | 글 작성자 | **gitignore 대상**(`src/content/registrations/`). 병합 후 커밋하지 않는다 |
+| 지식 그래프 | `src/content/knowledge-graph.ts` | 병합 스크립트 | `CONCEPTS`·`EDGES` |
+| 학습 계약 | `src/content/article-learning.ts` | 병합 스크립트 | `LEARNING` |
+| 근거 레일 | `src/content/article-evidence.ts` | 병합 스크립트 | `EVIDENCE` |
+| 범위(ContentBoundary) | `src/content/editorial-ownership.ts` | 병합 스크립트 | `OWNERSHIP` — **key는 route가 아니라 slug** |
+| 카탈로그 | `src/content/gpu/articlesHw.ts` 또는 `src/content/cloud/articles.ts` | 병합 스크립트 | `CATALOG` |
+| topology 판정 | `src/content/article-topology-decisions.ts` | 오케스트레이터 | 판정은 `TOPOLOGY` export로 병합 가능, **fingerprint는 수동** |
+| 하위분류·읽기 경로 | `src/content/{gpu,cloud}/index.ts`, `category-reading-paths.ts`, `article-reading-curricula.ts`, `article-guidance.ts` | 오케스트레이터 | 3절 참고 |
+| teach 장부 | `docs/teach-system-audit/post-checkpoint-routes.json` | 오케스트레이터 | 수동 추가 |
+| 생성물 | `docs/teach-system-audit/current-coverage.json`, `architecture-flow-current.json` | 오케스트레이터 | `--write`로 재생성 |
+| baseline(필요할 때만) | `docs/prose-readability-baseline.json`, `docs/calculation-explanation-baseline.json` | 오케스트레이터 | 새 글은 baseline에 들어가지 않게 쓰는 것이 원칙 |
+| 작업 기록(관례) | `docs/rewrite-status.md` 끝에 절 추가 | 오케스트레이터 | 감사 대상은 아니지만 예시 커밋들이 모두 남겼다. `post-checkpoint-routes.json`의 `evidence`가 이 절 anchor를 가리킨다 |
+
+`node scripts/scaffold-article.mjs`도 있지만 **그대로 쓰지 말 것**: (1) Viz 뼈대가
+`h-[min(32rem,calc(100dvh-15rem))]`를 써서 `audit:reading`의 `stableMobileViewportUnits`(src 전체에서
+`100vh`·`100dvh`·`100lvh`·`h-screen` 금지)에 걸린다, (2) 본문 뼈대가 `data-teach-level`·S→B→0…7 순서가 없는
+5절 구조다, (3) 링크가 대분류 없는 `/<category>/...` 형식이다. 등록 모듈 뼈대(`registrations/<slug>.ts`)를
+얻는 용도로만 쓰고 본문·Viz는 아래 예시를 따른다.
+
+### 1.2 본문 조립 파일 형식 (`a99f06155`의 실제 형식)
+
+```tsx
+import { Link } from "react-router-dom";
+import ContentBoundary from "@/components/articles/content-boundary";
+import ProgressiveDetail from "@/components/articles/progressive-detail";
+import TermBreakdown from "@/components/articles/term-breakdown";
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ExplainedFormula from "@/components/ui/explained-formula";
+import { CitationBlock } from "@/components/ui/citation";
+import PowerPathViz from "./dc-power-intake-path/viz/PowerPathViz";
+
+/**
+ * <글 제목>
+ *
+ * 근거: docs/datacenter-operations-research-2026-12-11/01-power-intake.md (각 수치의 원문 위치는 그 노트의 출처 목록)
+ * 공유 숫자: <층위 0 사례의 숫자 묶음 — 본문·Viz·연습문제·topology sharedGate가 같은 값을 쓴다>
+ */
+export default function DcPowerIntakePathArticle() {
+  return (
+    <div className="space-y-16">
+      <section id="overview" data-teach-level="S" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">1. <실제 사건 장면을 질문으로></h2>
+        <div className="prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert">
+          <p className="text-lg leading-8">…사건 장면…</p>
+          <p className="leading-7">…이 층위에서 멈춰도 되는지 알려 주는 한 문장(고정 문구 금지)…</p>
+        </div>
+        <ContentBoundary article="dc-power-intake-path" />
+      </section>
+
+      <section id="black-box" data-teach-level="B" className="scroll-mt-20">…</section>
+      <section id="small-case" data-teach-level="0" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">3. …</h2>
+        <div className="prose …"><p className="text-lg leading-8">질문 한 문장</p></div>
+        <PowerPathViz />
+        <div className="prose …">…그림 아래에서 숫자의 출처와 곱하는 이유…</div>
+      </section>
+      {/* why-two(2) → names(3, TermBreakdown) → trace(4, 층위 0의 같은 숫자) → source(5, CitationBlock) →
+          comparison(6) → limits(7, ProgressiveDetail) → prediction-questions(review) */}
+    </div>
+  );
+}
+```
+
+필수 규약:
+- 첫 절 `id="overview"` (없으면 `audit:articles`가 score +2로 실패). 모든 절은 `<section id=… className="scroll-mt-20">`.
+- `data-teach-level`은 `S, B, 0, 1~7, review` 순서로 올라가기만 한다(계약 1.3). S·B 필수. 글의 앞 1/5에는 부품 이름(표준 용어)을 쓰지 않는다. 한 절의 새 용어는 3개 이하.
+- 층위 0의 사례 숫자를 층위 4에서 그대로 다시 쓴다. 지어낸 값에는 `(가정)`을 붙인다.
+- 각 층위 끝에 "여기서 멈춰도 되는가" 문장을 두되 첫머리를 매번 다르게 쓴다(`여기까지 읽으면` 반복 금지).
+- 마지막 절은 예측 질문 2~3개, 각 질문 뒤 `(답: N절)`.
+- HW·Cloud 실무 글(계약 7.2)은 여섯 증거를 갖춘다: 설계 원장, 실제 명령·설정·API, 정상/고장 출력 예시(`(예시 출력)` 표시), 계산 과정, 실패 추적(증상→원인→격리→복구→재발 방지), 현장 산출물. 1차 자료 5개 이상.
+- 첫 화면을 `한 문장 답은`, 제품 정의, 스펙 비교로 열지 않는다. 실제 실패 장면 → 이름 없는 경로와 작은 숫자 → 표준 이름 순서.
+- 내부 링크는 `<Link to="/cs/<category>/<slug>#<anchor>">`. gpu·cloud 모두 대분류는 `cs`. 일반 `<a href="/…">` 금지.
+- `ContentBoundary article="<slug>"`의 값은 `OWNERSHIP`의 key(slug)와 같아야 한다(타입 오류로 build 실패).
+- 사실 검사 뒤 `humanize-korean → ko-natural → 화면 검사` 순서로 마무리한다(계약 1.3). 숫자·고유명사·`(가정)`·`(답: N절)`은 보존한다. 윤문으로 본문이 바뀌면 fingerprint·생성물을 다시 만든다(2.6).
+- 공개 글에 회사·제품·프로젝트·서버 이름과 사내 실측을 넣지 않는다(일반 원리만). 국내 공개 사고(판교 2022, 국정자원 2025 등)는 공개 보고서 근거로만.
+
+### 1.3 Viz 형식 (`GateMatrixViz.tsx` 축약)
+
+```tsx
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import VizFrame from "@/components/viz/VizFrame";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+
+/** 본문 대응: small-case 절. 숫자는 본문·연습문제와 같다: … */
+const SCENES = [/* 장면 데이터 */] as const;
+const NOTES = ["장면 1에서 읽을 한 문장", "…"] as const;
+
+export default function PowerPathViz() {
+  const scene = useAnimatedScenes(SCENES.length, 4200);
+  const labels = SCENES.map((s) => s.label);
+  return (
+    <VizFrame eyebrow="…" title="그림의 결론 한 문장" description="…(가정) 표시…" note="단순화한 것">
+      <div
+        id={scene.playbackId}            // 필수: audit:runtime이 useAnimatedScenes 파일에 playbackId가 없으면 실패
+        role="group" tabIndex={0} onKeyDown={scene.onKeyDown}
+        aria-label="…"
+        className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+      >
+        <StableSceneStack active={scene.active} scenes={SCENES.map((s, i) => (<div key={i}>…</div>))} />
+        <AnimatedSceneControls {...scene} labels={labels} />
+        <StaticSceneList labels={labels} notes={NOTES} />   {/* reduced-motion용 정적 목록 */}
+      </div>
+    </VizFrame>
+  );
+}
+```
+
+금지(정적 검사 `audit:viz`·`audit:reading`, 브라우저 sweep):
+- gradient, `shadow-lg/xl/2xl`, `rounded-3xl`, SVG `strokeWidth` > 1.25, SVG `<text>`에 긴 문장, `hsl()` 색(hex만).
+- `100vh`·`100dvh`·`100lvh`·`h-screen`(src 어디에도). 높이 상한이 필요하면 `svh`.
+- `/viz/` 아래 `<table>`에 `min-w-[3xrem 이상]`이나 `min-w-[400px 이상]`을 주려면 `ResponsiveVizTable`을 써야 한다.
+- 장면 전환 시 frame·버튼 bounding box 변화 2px 초과, 390px에서 frame이 viewport보다 큼, canvas 가로 넘침(브라우저 sweep이 잡음). `StableSceneStack`이 모든 장면을 겹쳐 가장 큰 높이로 고정해 준다.
+- motion SVG는 `initial={{}}` + `animate={{}}` 분리, 배열 keyframe 금지. SVG 글자 7px 이상.
+
+### 1.4 등록 모듈 형식 (`src/content/registrations/<slug>.ts`)
+
+병합 스크립트(`scripts/merge-registrations.mjs`)는 모듈의 export를 TypeScript AST로 읽어 정본 파일에
+upsert한다. 값은 **순수 literal**이어야 한다(함수 호출·변수 참조 불가, `CATALOG.entry.component`만 예외).
+
+```ts
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions"; // TOPOLOGY를 쓸 때만
+import type { Article } from "../types";
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "dual-feed-shared-cause": {
+    id: "dual-feed-shared-cause",              // key와 id 일치
+    kind: "concept",                           // concept | method | metric | theorem (theorem이면 proofIdea·counterexample 필수)
+    domain: "computer-science",                // 전력·냉각도 기존 글처럼 computer-science. physics·chemistry·biology·earth-science로
+                                               // 두면 conceptExplanations에 scientificGrounding(관측량·단위·전제·측정 예·불성립 조건, physics는 기준계까지)이 필수가 된다
+                                               // DevOps 쪽은 computer-science 또는 distributed-systems(기존 SLO concept가 이것)
+    label: "Dual feed shared cause",           // 전역 유일(대소문자 무시) — 기존 label·alias와 겹치면 audit:graph 실패
+    aliases: ["같이 죽는 이중 급전"],           // 이것도 전역 유일
+    definition: "20자 이상 정의 …",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",   // 공개 href, 이 글의 실제 section id
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  // 새 concept마다 1개 이상, reason 20자 이상, (from,to,relation) 중복 금지, self edge 금지
+  // relation: prerequisite | produces | optimizes | contrasts | constrains | evaluates | extends | enables
+  // 같은 목록(subcategory) 안에서 A의 concept가 B의 assumedKnowledge면 audit:order는 A를 B보다 앞에 요구한다
+  { from: "feed-redundancy-capacity-rule", to: "dual-feed-shared-cause", relation: "extends", reason: "…20자 이상…" },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "gpu/dc-power-intake-path": {               // route key(대분류 없음)
+    entryNote: "…",
+    coreIdea: "…",                             // 비면 실패
+    assumedKnowledge: [{ id: "feed-redundancy-capacity-rule", role: "…" }],   // entryLevel이 아니면 1개 이상
+    introducedHere: [{ id: "dual-feed-shared-cause", role: "…" }],           // 1개 이상, topology 안전 범위 4~8
+    conceptExplanations: [
+      { id: "dual-feed-shared-cause", sectionId: "why-two",                   // introducedHere마다 정확히 1개
+        intuition: "20자 이상", workedExample: "20자 이상", boundary: "20자 이상" },
+    ],
+    conceptStages: [ { label: "01 …", relation: "…", concepts: ["dual-feed-shared-cause"] } ],  // introducedHere 전부 포함
+    exercises: [ /* basic 정확히 6 + advanced 정확히 4. 질문 20자 이상, answerChecklist 2개 이상,
+                    requiredConcepts ⊂ (assumed ∪ introduced ∪ stage), sectionId는 본문에 실제 존재 */ ],
+    papers: [ /* 선택. 쓰면 problem·contribution·assumptions·evidenceScope·notClaim 각 20자 이상,
+                 sectionId(본문의 id="paper-…" anchor) 또는 internalHref 필수 */ ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "gpu/dc-power-intake-path": [
+    { kind: "공식 약관", label: "한전 · 기본공급약관 (2026-12-01 시행)", href: "https://…", note: "무엇의 근거인지" },
+    // kind는 ArticleEvidenceKind 유니온 값만(타입 오류로 build 실패): 공식 문서, 공식 약관, 공식 법령, 공식 규격,
+    // 공식 표준 안내, 공식 보안 권고, 공식 공시, 현장 자료, 핵심 연구, 보충 읽기 …  (src/content/article-evidence.ts 맨 위)
+    // ARTICLE_EVIDENCE 자체는 감사 필수는 아니지만 근거 레일에 뜨고, 계약 7.2가 1차 자료 5개 이상을 요구한다
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "dc-power-intake-path": {                   // slug key — 다른 카테고리 글과도 겹치면 안 된다
+    title: "<제목> 글이 소유하는 범위",
+    owns: ["…"],
+    reuses: [{ label: "명판 전력과 이중 급전", href: "/cs/gpu/datacenter-site-readiness#power-sizing" }],
+    evidence: [{ kind: "primary-source", rule: "…" }],   // standard|primary-source|secondary-source|project-measurement|project-claim|model-boundary|selection-boundary
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/gpu/articlesHw.ts",
+  after: "nvidia-nca-aiio-study-guide",   // 삽입 위치(선택). hw-ai-cluster 마지막 글 뒤. 2번 글부터는 앞 글 slug
+  entry: {
+    slug: "dc-power-intake-path",
+    title: "…",                                 // 58자 미만 권장
+    subcategory: "hw-dc-ops",
+    sections: [ { id: "overview", title: "1. …" }, /* 본문 section id와 같은 순서·같은 id */ ],
+    component: () => import("@/pages/articles/hw/dc-power-intake-path"),
+  } satisfies Article,
+};
+```
+
+`LEDGER` export는 개념 공백 배치용이므로 이번 작업에서는 쓰지 않는다(쓰면 `docs/concept-coverage-ledger.json`이 바뀐다).
+
+학습 계약의 함정:
+- 선수 concept(`assumedKnowledge`)의 정본 글에 learning contract가 있어야 하고, 그 글이 그 concept를 `introducedHere`로 선언해야 하며, `canonicalHref`의 anchor가 그 글 소스에 실제로 있어야 한다. 이 검사는 선수의 선수로 재귀한다(entryLevel 글에서 멈춤).
+- `recursiveTeaching: true`는 켜지 않는다. 켜면 선수 사슬의 모든 비입문 글에도 같은 표식이 있어야 해서 남의 글 때문에 실패한다.
+- 기존 concept를 다시 정의하지 않는다. `grep -n '"<id 후보>"\|label: "<영문 일부>' src/content/knowledge-graph.ts`로 먼저 찾고, 있으면 `assumedKnowledge`로 재사용한다. 재사용 후보는 4절 표에 있다.
+- `introducedHere ≥ 9`, `conceptStages ≥ 7`, section ≥ 8, (closure 1200줄 이상 & concept ≥ 6) 중 하나라도 걸리면 topology가 `split-review`를 내므로 판정(2.5)이 필요하다.
+
+---
+
+## 2. 감사별 요구사항, 로컬 명령, 생성물 갱신
+
+CI(`deploy-pages.yml`)는 아래를 순서대로 돌린다. 모두 **전역 감사**라 다른 글의 회귀도 같이 잡는다.
+
+| # | 명령 | 새 글에 요구하는 것 | 실패 시 대처 |
+|---|---|---|---|
+| 1 | `npm run lint` | ESLint 통과 | |
+| 2 | `npm run audit:learning -- --strict --require-registration --all-articles` | 모든 공개 글에 learning contract. 1.4의 학습 계약 규칙 전부, 전역 그래프 불변식(owner 정확히 1개, href 해석, 고립 node 없음) | 단일 글: `node scripts/audit-learning-contract.mjs --strict --require-registration gpu/<slug>` |
+| 3 | `npm run audit:graph -- --strict` | concept key=id, 정의 20자 이상, owner 정확히 1개, href route에 contract 존재, edge 이유 20자 이상, **label·alias 전역 유일**, stage 누락 경고도 strict 실패 | |
+| 4 | `npm run audit:formula -- --strict --require-explicit` | `ExplainedFormula`마다 `annotatedFormula`와 `operations` 둘 다. `$$`·`<Math display>`·`<BlockMath>` 금지. `symbol: "\\frac"`처럼 String.raw 없는 홀수 백슬래시 금지 → `String.raw\`…\`` | |
+| 5 | `npm run audit:calculations -- --strict` | `<p>` 안에 `숫자×숫자×숫자`, `GB … ÷ 숫자` 같은 고위험 계산이 있으면 **같은 `<section>`** 안에 `CalculationWalkthrough`/`ExplainedFormula`/`NumericPath`(또는 `data-calculation-explained`) **와** `<…Viz`/`<svg`/차트가 둘 다 있어야 한다. baseline에 없는 새 route는 하나라도 걸리면 실패 | `--route=gpu/<slug>`로 위치 확인. baseline 갱신(`--refresh-baseline`)은 전체 파일을 다시 쓰므로 쓰지 말고 본문을 고친다 |
+| 6 | `npm run audit:pseudocode -- --strict` | 의사코드는 `AlgorithmBlock`으로. `<pre>`·`CodePanel`에 "의사코드/pseudocode" 금지 | |
+| 7 | `npm run audit:articles -- --strict --all-articles` | `id="overview"` 필수, display 수식 금지, gradient·굵은 stroke 금지, "시킨 말/검사를 닫/결과를 버렸" 금지 | |
+| 8 | `npm run audit:topology -- --strict` | 2.5 참고 | |
+| 9 | `npm run audit:reading -- --strict` | 공통 컴포넌트 계약 + src 전체 viewport 단위 금지 + `/viz/` 넓은 표는 `ResponsiveVizTable` | |
+| 10 | `npm run audit:order -- --strict` | 커리큘럼이 있는 subcategory는 모든 글이 정확히 한 번 있어야 함, 같은 목록 안 선수 글이 먼저, 선언한 시작 글이 첫 번째, featured 역순 금지. `cloud-kubernetes*` subcategory는 `kubernetes-learning-tree.ts` 노드도 필요(이번 글은 넣지 않는다) | |
+| 11 | `npm run audit:prose -- --strict` | 글 점수 5 미만이어야 baseline 없이 통과. 점수 = 2×(58자 이상이거나 `·/+→` 3개 이상인 h2/h3) + 2×(260자 이상 `<p>`) + 2×(`·` 5개 이상 `<p>`) + 2×(산문 1000자 이상인데 전환어 0개) + max(0, 운영어 수−8). 운영어: artifact, receipt, fixture, fingerprint, snapshot, canonical, release gate | `--route=gpu/<slug>`로 신호 문장 확인 |
+| 12 | `npm run audit:korean -- --strict` | 오류 규칙 0건: `~하는 데 있어`, 이중피동(`나뉘어지`·`바뀌어지` 등), `것이 가능`, `의미를 가지`, `배포/검토/테스트…를 진행·수행·실시하`, `을 필요로 하`, `중요한 역할을 하`, `수반`, `기재`, `소요되/소요시간`, `숙지`, `취합`, `송부`, `필히/유관 부서/제반` | `--route=` |
+| 13 | `npm run audit:terms -- --strict` | 런타임 포매터가 있어 현재는 사실상 통과(밀집 문단도 자동 줄바꿈). 그래도 220자+`·` 6개 문단은 피한다 | |
+| 14 | `npm run audit:term-pairs -- --strict` | `<p>`에서 `A를 X, B를 Y라고 합니다` 같은 쉼표식 복수 대응 금지 | |
+| 15 | `npm run audit:architecture-flow -- --strict` | `docs/teach-system-audit/architecture-flow-current.json`이 현재 카탈로그와 바이트 단위로 같아야 함 | `node scripts/audit-architecture-learning-flow.mjs --write` |
+| 16 | `npm run audit:teach-coverage -- --strict` | 모든 공개 글이 어떤 장부에 있어야 하고(`post-checkpoint-routes.json`에 추가), `current-coverage.json`이 재생성 결과와 같아야 함 | 장부 추가 후 `node scripts/audit-teach-system-coverage.mjs --write` |
+| 17 | `npm run audit:runtime` | `useAnimatedScenes(`를 쓰는 파일에 `playbackId` | |
+| 18 | `GITHUB_PAGES=true NODE_OPTIONS=--max-old-space-size=8192 npm run build` | `tsc -b`(타입: `ContentBoundary`의 key, `satisfies` 타입 등) + vite build + 정적 route 생성 | |
+| 19 | 브라우저 | `check-article-hash-navigation.mjs`(고정 4개 route라 새 글과 무관) → `sweep-routes.mjs --catalog --entry-only`(공개 글 전부, 1440·390: HTTP, 문서 가로 넘침, KaTeX 오류, viewport 밖 요소, scope map, 본문→복습 DOM 순서, 용어 카드 ≥1개·폭 ≥250px, 입구 흐름, console 오류) → 이전 push 대비 바뀐 글은 `changed-viz-routes.mjs` + 전체 sweep(Viz 장면 넘김 흔들림 ≤2px, frame이 viewport 안, 내부 스크롤 끝 도달, 끝에서 조작부 보임) | |
+
+로컬에서 글 한 편만 빠르게: `scripts/check-article.sh gpu/<slug>` (등록 모듈이 있으면 먼저 병합하고 learning·graph·viz·prose·korean·terms·term-pairs·order를 돌린다), 끝에 `--full`로 formula·topology·`tsc -b --noEmit`까지.
+
+### 2.5 topology 판정과 fingerprint (수동 단계)
+
+- 휴리스틱이 `keep`이 아니면(section ≥ 8 등) `ARTICLE_TOPOLOGY_DECISIONS[route]`가 필요하다. S→B→0…7→review 구조는 보통 10~12절이므로 **12편 모두 판정이 필요하다고 보고 준비**한다.
+- 판정 형식:
+  ```ts
+  "gpu/dc-power-intake-path": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale: "이 글이 묻는 순차적 학습 질문 하나 …",
+    sharedGate: "본문·Viz·연습문제가 <층위 0 숫자 묶음>을 같은 값으로 쓰는지로 판정한다.",  // keep이면 필수
+  },
+  ```
+- 판정이 있으면 `ARTICLE_TOPOLOGY_FINGERPRINTS[route]`도 있어야 하고 현재 값과 같아야 한다. fingerprint는 제목·introducedHere id·conceptStages·**import closure의 줄 수·section 수·formula 수·Viz 수**의 해시라서 본문을 한 줄만 고쳐도 바뀐다. 갱신 명령이 없으므로 값을 읽어 직접 넣는다:
+  ```bash
+  node scripts/audit-article-topology.mjs --json \
+    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s).rows;for(const x of r)if(x.route.startsWith("gpu/dc-")||x.route.startsWith("cloud/devops-"))console.log(`  "${x.route}": "${x.fingerprint}",`)})'
+  ```
+  출력 줄을 `ARTICLE_TOPOLOGY_FINGERPRINTS` 객체 맨 위에 붙인다(예시 커밋들도 맨 위에 추가).
+- **기존 글을 고치면**(예: `datacenter-site-readiness`·`linux-sre-metrics-slo-safe-change`에 새 글 링크 한 줄) 그 글의 topology fingerprint와(목록에 있으면) prose baseline fingerprint도 바뀌어 실패한다. `a99f06155`는 `claw-bash`·`claw-permissions`의 두 값을 함께 갱신했다. prose baseline은 해당 route의 `fingerprint`만 `node scripts/audit-prose-readability.mjs`의 출력/재계산 값으로 손으로 고친다(점수가 오르면 안 된다).
+
+### 2.6 생성물 갱신 순서 (모든 본문·등록이 끝난 뒤, 마지막에 한 번)
+
+1. 등록 병합: `node scripts/merge-registrations.mjs src/content/registrations/*.ts` (또는 `--all`). 멱등.
+2. 공유 정의 수동 편집(3.2의 목록): subcategory, 읽기 경로 stage, 커리큘럼, 시작 글, topology 판정.
+3. `post-checkpoint-routes.json`에 12개 route 추가.
+4. 본문 최종 수정 완료(humanize 포함) — 이후 본문을 고치면 5~7을 다시 한다.
+5. topology fingerprint 수동 기입(2.5).
+6. `node scripts/audit-architecture-learning-flow.mjs --write`
+7. `node scripts/audit-teach-system-coverage.mjs --write`
+8. 전체 감사 → build → 브라우저(5절).
+
+prose·calculation baseline은 새 글이 걸리면 본문을 고치는 것이 원칙이다. 꼭 baseline에 넣어야 하면
+해당 route 항목만 손으로 추가한다(`--refresh-baseline`은 파일 전체를 현재 상태로 덮어써 다른 글의 회귀를 숨기고,
+calculation 쪽은 `generatedAt`까지 바뀐다).
+
+---
+
+## 3. 병렬 작업: 충돌 파일과 "따로 쓰고 한 번에 합치기"
+
+### 3.1 각 작업자가 단독 소유하는 파일 (충돌 없음)
+
+- `src/pages/articles/<dir>/<slug>.tsx`, `src/pages/articles/<dir>/<slug>/**`
+- `src/content/registrations/<slug>.ts`
+- (선택) 글별 근거 메모 `docs/<묶음>/…`
+
+### 3.2 공유 파일 — 작업자는 직접 편집 금지, 오케스트레이터가 마지막에 한 번
+
+| 파일 | 내용 | 방법 |
+|---|---|---|
+| `src/content/knowledge-graph.ts` (~88k줄) | concept·edge | merge 스크립트 |
+| `src/content/article-learning.ts` (~274k줄) | 학습 계약 | merge 스크립트 |
+| `src/content/article-evidence.ts` | 근거 레일 | merge 스크립트 |
+| `src/content/editorial-ownership.ts` | ContentBoundary | merge 스크립트 |
+| `src/content/gpu/articlesHw.ts`, `src/content/cloud/articles.ts` | 카탈로그 | merge 스크립트(`CATALOG.after`로 순서) |
+| `src/content/article-topology-decisions.ts` | 판정 + fingerprint | 판정은 `TOPOLOGY` export로 병합 가능, fingerprint는 수동 |
+| `src/content/gpu/index.ts`, `src/content/cloud/index.ts` | 새 subcategory 정의 | 수동 |
+| `src/content/category-reading-paths.ts` | stage·featured | 수동 |
+| `src/content/article-reading-curricula.ts` | 목록 순서 | 수동 (만들면 그 subcategory의 모든 글이 정확히 한 번 있어야 함) |
+| `src/content/article-guidance.ts` | `SUBCATEGORY_STARTS`(선택) | 수동 |
+| `docs/teach-system-audit/post-checkpoint-routes.json` | teach 장부 | 수동 |
+| `docs/teach-system-audit/current-coverage.json`, `architecture-flow-current.json` | 생성물 | `--write` |
+| `docs/prose-readability-baseline.json`, `docs/calculation-explanation-baseline.json` | baseline | 필요할 때만 수동 |
+| `docs/rewrite-status.md` | 작업 기록 | 수동 |
+| 기존 글(back-link를 넣는 경우) | 링크 한 줄 | 수동 + 2.5의 fingerprint 갱신 |
+
+### 3.3 절차
+
+1. **오케스트레이터 선행 작업(작업자 시작 전, 1커밋)**: 3.2 중 "구조"만 먼저 넣는다 — 새 subcategory 두 개(`hw-dc-ops`, `cloud-devops`), 읽기 경로 stage. 글이 0편인 subcategory는 감사에 걸리지 않는다. 커리큘럼은 **넣지 않는다**(글이 아직 없으면 stale로 실패). 이렇게 해 두면 작업자는 자기 글만 병합해 `check-article.sh`를 돌릴 수 있다.
+2. **concept id·label 예약**: 작업자마다 `introducedHere` 후보 id·label·alias 목록을 먼저 제출받아 서로 겹치지 않는지, 기존 그래프와 겹치지 않는지 확인한다(`audit:graph`의 label·alias 전역 유일 규칙이 병렬 작업에서 가장 흔한 충돌이다). 같은 개념을 두 글이 원하면 한 글이 소유하고 다른 글은 `assumedKnowledge`로 쓴다 — 이 경우 읽기 순서상 소유 글이 먼저 와야 한다.
+3. **작업자 단계(worktree 분리 권장)**: 자기 파일만 만들고, 자기 worktree에서 `node scripts/merge-registrations.mjs src/content/registrations/<slug>.ts` → `scripts/check-article.sh <route> --full`로 검증한다. 병합으로 바뀐 공유 파일은 **커밋하지 않고 되돌린다**(`git checkout -- src/content/…` 대상 파일만). 제출물은 글 파일 + 등록 모듈(gitignore라 파일 자체를 넘기거나 별도 경로에 복사).
+   - 같은 worktree를 공유한다면 merge 스크립트의 잠금(`.merge-registrations.lock`)이 동시 쓰기는 막아 주지만, 다른 작업자의 반쯤 쓴 등록이 섞여 검사가 오염되므로 worktree 분리가 낫다.
+   - 서로의 concept를 선수로 쓰는 글(예: DevOps 2가 1의 concept를 `assumedKnowledge`로 참조)은 선행 글의 등록 모듈도 같이 병합해야 검사가 통과한다.
+4. **통합 단계(오케스트레이터, 한 worktree)**: 글 파일 전부 복사 → `merge-registrations.mjs` 12개 → 커리큘럼·시작 글 추가 → topology 판정 → `post-checkpoint-routes.json` → 2.6의 4~8.
+5. 본문을 다시 고치면 fingerprint·생성물(2.6의 5~7)을 반드시 다시 만든다. 이것이 마지막 단계여야 하는 이유다.
+
+---
+
+## 4. 12편 배치안
+
+### 4.1 위치 판단
+
+- **데이터센터 운영 5편 → `gpu` 카테고리, `hw-basics` 아래 새 하위분류 `hw-dc-ops`("데이터센터 운영")를 `hw-ai-cluster` 다음에 둔다.**
+  - 기존 `hw-infra`(8편)는 서버 전력·냉각 원리, 반입 전 현장 준비(`datacenter-site-readiness`), 네트워크·interconnect를 다룬다. 리서치 인덱스가 밝히듯 새 글은 "장비가 들어온 뒤의 운영"이라 질문이 다르고, 8편 목록 뒤에 5편을 섞으면 반입 전/후가 한 목록에서 엇갈린다.
+  - `hw-ai-cluster`(설계→호환성→스케줄러→스토리지→랙 전력·냉각→구축·검수)의 마지막 단계가 인수인계라서, 그 다음 단계인 운영을 바로 뒤에 두는 순서가 자연스럽다.
+  - 읽기 경로: `category-reading-paths.ts`의 gpu stage `02 · AI 클러스터 구축`의 `subcategories`에 `"hw-dc-ops"`를 추가하고 설명에 "인수 뒤 운영"을 덧붙이거나, 새 stage(`03 · 데이터센터 운영`)를 넣고 뒤 stage eyebrow 번호를 하나씩 민다(`99442f8c6`이 cloud에 Linux를 끼울 때 한 방식). child subcategory는 상위 정렬 검사 대상이 아니라 둘 다 감사는 통과한다.
+  - 대안: `hw-infra`에 그대로 넣기(구조 변경 최소). 이 경우 목록이 13편이 되므로 `article-reading-curricula.ts`에 `hw-infra` 커리큘럼을 만들어 기존 8편 뒤에 5편을 고정하는 편이 낫다.
+- **DevOps 7편 → `cloud` 카테고리, 새 최상위 하위분류 `cloud-devops`("DevOps 운영")**, 읽기 경로에 `Kubernetes` 다음 stage(`05 · DevOps 운영`)로 넣고 AWS·Azure eyebrow를 06·07로 민다. 새 최상위 subcategory를 stage에 넣지 않으면 정렬상 맨 뒤로 밀린다(`sortSubcategoriesForReading`).
+  - `cloud-linux`의 SRE 글(SLO·소진율·canary·drift·toil)과 `cloud-kubernetes-operations`(rollout·PDB·SRE)가 메커니즘·정의를 소유하므로, 새 글은 리서치 인덱스대로 "운영할 때의 판단·비용·사고"를 맡고 정의는 `assumedKnowledge`·링크로 재사용한다.
+  - `cloud-kubernetes*`에는 넣지 않는다(`kubernetes-learning-tree.ts` 노드·`reviewStatus`·개념 anchor까지 요구됨).
+  - AIOps·AI 보안 운영 2편은 `ai` 카테고리(`ai-agents` 등)에 두는 대안이 있지만, 독자 질문이 "운영 팀이 장애·보안 대응에 AI를 들일 때"라서 DevOps 목록 끝에 두는 편이 읽기 흐름이 이어진다. AI 쪽 정본(`ai/sandbox-deployment-controls#egress`, `ai/agent-control-boundaries#blast-radius`, `ai/agent-approval-and-sandbox`, 프롬프트 인젝션 concept)은 링크·선수로 쓴다.
+- 두 묶음 모두 `article-reading-curricula.ts`에 명시 커리큘럼을 둔다(아래 순서). 시작 글을 `article-guidance.ts`의 `SUBCATEGORY_STARTS`에 지정하면 그 글이 목록 첫 번째여야 한다.
+
+### 4.2 데이터센터 운영 (`gpu`, `hw-dc-ops`) — 전기가 흐르는 방향 순서
+
+| 순서 | 제안 slug | 근거 노트 | 다루는 질문 | 재사용할 기존 concept(예) |
+|---|---|---|---|---|
+| 1 | `dc-power-intake-path` | 01-power-intake | 변전소→수변전→UPS→PDU, 장비마다 왜 있는가, 같이 죽지 않는 이중화, 끄는 것도 설계 | `feed-redundancy-capacity-rule`, `nameplate-versus-sustained-power`(`gpu/datacenter-site-readiness`), `rack-electrical-redundancy-envelope`(`gpu/hw-power-cooling`) |
+| 2 | `dc-power-usage-billing` | 02-power-usage-billing | 어디서 재고 얼마를 내는가, 15분 최대수요와 기본요금, PUE, GPU 부하 출렁임 | `server-input-power-heat-balance`, `nameplate-versus-sustained-power` + 1의 concept |
+| 3 | `dc-cooling-operations` | 04-cooling-environment-ops | 칠러→냉수→CRAH, 기류, 정전 시 분당 온도 상승, DLC 운영 | `cooling-thermal-resistance-airflow-path`, `card-cooling-type-boundary` + 1·2 |
+| 4 | `dc-rack-floor-practice` | 05-rack-floor-practice | 입주·실장·A/B 전원·광 케이블·BMC·번인 | 1의 이중화 concept, `ai-infrastructure-commissioning-acceptance`의 검수 concept |
+| 5 | `dc-incident-response` | 03-incident-response-ops | 교대·절차서·장애 통계·시나리오 대응·사례 타임라인(판교·국정자원의 사건 경과는 이 글이 소유하고 1은 링크) | `incident-state-severity-owner`, `incident-recovery-acceptance`(`isms-aml/isms-incident-response`) |
+
+### 4.3 DevOps 운영 (`cloud`, `cloud-devops`) — 코드가 사용자에게 가는 길 순서
+
+| 순서 | 제안 slug | 근거 노트 | 다루는 질문 | 재사용할 기존 concept(예) |
+|---|---|---|---|---|
+| 1 | `devops-cicd-pipeline-operations` | 01-cicd-pipeline-ops | 러너·캐시·flaky 곱셈·공급망·CI 시크릿 기본값 | `secure-sdlc-release-evidence`(`isms-aml`), `performance-regression-gate` |
+| 2 | `devops-deploy-change-management` | 02-deploy-change-management | 변경이 장애 원인, 카나리·플래그·설정 변경·스키마·롤백·승인 | `staged-rollout-canary-gate`, `configuration-drift-detection`(`cloud/linux-sre-metrics-slo-safe-change`), `correlated-change-blast-radius` |
+| 3 | `devops-iac-cloud-cost` | 03-iac-cloud-cost | state 락·계정 구조·NAT 곱셈·쿼터·청구서 지연 | `cloud-observability-iac-loop`(`cloud/cloud-reliability-observability-iac`), `blast-radius-least-privilege-boundary` |
+| 4 | `devops-observability-oncall` | 04-observability-oncall | 알림 피로·관측 비용·온콜·장애 중 역할·감시 시스템 자체 장애 | `slo-sli-error-budget`, `burn-rate-multiwindow-alert`, `golden-signals-symptom-cause`, `blameless-postmortem`(`cloud/kubernetes-sre-slo-burn-rate-upgrades`) |
+| 5 | `devops-expiry-certs-secrets-backup` | 05-time-bombs-certs-secrets-backup | 날짜가 되면 터지는 것: 인증서·시크릿·DNS·시간·백업 복구·EOL | `tls13-secure-channel`(`p2p/tls-fundamentals`), `backup-copy-failure-domain`, `restore-dependency-consistency-point`(`isms-aml/isms-backup-recovery`), `rpo-rto-recovery-loop` |
+| 6 | `devops-aiops-incident-automation` | 06-aiops-incident-automation | 알림 소유자 매핑→LLM 원인 분석·평가→운영 권한 안전장치→LLM 서빙 운영 | 4의 concept, `blast-radius-least-privilege-boundary`, `agent-approval-sandbox-separation` |
+| 7 | `devops-ai-security-operations` | 07-ai-security-ops | 알림 트리아지·0건과 모름·artifact 방화벽·사내 AI·MCP 권한·프롬프트 인젝션 | `egress-allowlist-enforcement`(`ai/sandbox-deployment-controls`), `direct-vs-indirect-prompt-injection`·`secret-leakage-and-credential-isolation`(`ai/prompt-injection-poisoning-and-data-protection`), 1의 공급망 concept |
+
+slug 12개는 현재 `src/content` 어디에도 없음을 확인했다(2026-12-12). `OWNERSHIP` key가 slug라서 카테고리가 달라도 slug가 겹치면 안 된다.
+
+### 4.4 주제별 주의 (감사·계약과 직접 부딪히는 것)
+
+- 전력·요금·냉각 글은 `kW × 시간 × 원/kWh`, `분당 °C` 같은 3항 곱이 많다. 이런 `<p>`가 있는 `<section>`에는 `CalculationWalkthrough`와 Viz를 **둘 다** 같은 section에 둔다(2절 #5). 계약 3.1도 같은 것을 요구한다(단위가 붙은 한 줄 계산, 가정은 그 계산 줄에).
+- DevOps 글은 `artifact`·`snapshot`·`fingerprint`가 주제어라 prose 운영어 점수(8개 초과분)가 쌓이기 쉽다. h2/h3/`<p>`에서 합계 8회 이하로 두거나 "빌드 산출물", "스냅샷 사본"처럼 풀어 쓴다(`TermBreakdown` 등 props 문자열은 세지 않는다).
+- `배포를 진행합니다`·`점검을 수행합니다`·`소요 시간`·`기재`는 `audit:korean` 오류다. `배포합니다`, `걸리는 시간`, `적습니다`로 쓴다.
+- 법·요금·약관 수치는 관할권(한국)과 확인일을 붙이고(계약 2.6), 원문 문구는 짧게 인용(계약 1.3.1). 국내 소방 기준·KEC·한전 약관 등은 리서치 노트의 "확인 결과" 절이 바로잡은 값을 쓴다.
+- 장애 통계(Uptime 등)는 `조사 응답` 성격과 연도를 밝히고 보편 법칙으로 쓰지 않는다(계약 2.2.1).
+- 가격·단가는 기준일과 함께 입력값으로 두고, 결론은 임계값 역산으로 낸다(계약 2.8 마지막 항).
+
+---
+
+## 5. 로컬 전체 파이프라인 명령과 소요 시간
+
+```bash
+cd /Users/dylan/code/projects/blog-ops-articles
+npm ci                                   # node_modules가 이미 있으면 생략
+
+# 정적 감사 (CI와 같은 순서)
+npm run lint
+npm run audit:learning -- --strict --require-registration --all-articles
+npm run audit:graph -- --strict
+npm run audit:formula -- --strict --require-explicit
+npm run audit:calculations -- --strict
+npm run audit:pseudocode -- --strict
+npm run audit:articles -- --strict --all-articles
+npm run audit:topology -- --strict
+npm run audit:reading -- --strict
+npm run audit:order -- --strict
+npm run audit:prose -- --strict
+npm run audit:korean -- --strict
+npm run audit:terms -- --strict
+npm run audit:term-pairs -- --strict
+npm run audit:architecture-flow -- --strict
+npm run audit:teach-coverage -- --strict
+npm run audit:runtime
+
+# 빌드 (tsc -b 가 큰 content 모듈 때문에 8GB heap 필요)
+GITHUB_PAGES=true NODE_OPTIONS=--max-old-space-size=8192 npm run build
+
+# 브라우저 (CI와 같은 /blog 하위 경로 배포 흉내)
+npx playwright install chromium          # 처음 한 번
+pages_root="$(mktemp -d)"; ln -s "$PWD/dist" "$pages_root/blog"
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$pages_root" >/tmp/blog-pages.log 2>&1 &
+node scripts/check-article-hash-navigation.mjs --base http://127.0.0.1:4173/blog
+for s in 0 1 2 3; do
+  node scripts/sweep-routes.mjs --catalog --shard "$s/4" --entry-only --no-screenshot \
+    --base http://127.0.0.1:4173/blog --out "output/playwright/local-catalog/shard-$s" &
+done; wait
+# 새 글의 Viz 흔들림 검사 (CI는 이전 push와의 diff로 고른다)
+node scripts/sweep-routes.mjs gpu/dc-power-intake-path … cloud/devops-ai-security-operations \
+  --no-screenshot --base http://127.0.0.1:4173/blog --out output/playwright/local-new
+# 또는: node scripts/changed-viz-routes.mjs origin/main HEAD > /tmp/routes.txt
+```
+
+### 5.1 측정한 소요 시간 (2026-12-12, 이 worktree의 HEAD `137937d41`, 이 Mac 로컬)
+
+| 단계 | 실측 | 비고 |
+|---|---|---|
+| `npm run lint` | 119초 | 정적 단계에서 가장 김 |
+| `audit:learning --all-articles` | 23초 | |
+| 나머지 감사 15개 | 각 0~6초, 합계 약 55초 | 대부분 Vite SSR로 카탈로그를 읽는 시간 |
+| 정적 감사 전체 | 약 3분 20초 | HEAD에서 17개 모두 통과(rc=0) |
+| `build` (8GB heap) | 193초 | `tsc -b` 대부분. 정적 route 2,130개 생성 |
+| sweep `--entry-only` 표본(21 route × 2 viewport) | 39초 | route당 약 1.6초 → 공개 1,012(+12)편을 4조각 병렬로 돌리면 조각당 약 256편 ≈ 7~10분 |
+| sweep 전체 검사(장면 넘김 포함) 4 route × 2 viewport | 45초 | route당 약 10초 → 새 글 12편 ≈ 2분 |
+| `check-article-hash-navigation.mjs` | 측정 안 함 | 고정 4개 route, 1분 이내로 추정 |
+
+합계: 정적 감사 약 3.5분 + build 약 3.5분 + 브라우저 약 10~12분 = **약 17~20분**(CI 러너는 코어가 적어 더 걸릴 수 있다).
+작업 중 반복 확인은 `scripts/check-article.sh <route>`(수십 초)와 새 글만 지정한 sweep으로 충분하고, 전체는 통합 단계에서 한 번 돌린다.
+sweep은 `--base`의 서버가 `/blog` 아래에서 `dist`를 내야 하므로 `GITHUB_PAGES=true`로 빌드한 결과를 쓴다(빌드 없이 보려면 `npx vite --port 5199` 후 기본 `--base`).
+
+---
+
+## 6. 시범에서 배운 것 (2026-12-12, `gpu/dc-power-intake-path`)
+
+시범 1편과 사전 단계를 이 worktree에서 실제로 돌린 기록이다. 커밋: 사전 단계 `542f5fe6e`(하위분류·읽기 경로),
+시범 글 커밋(이 절과 같은 커밋).
+
+### 6.1 실제로 걸린 것과 해결법
+
+| 어디서 | 무엇이 걸렸나 | 해결 |
+|---|---|---|
+| 사전 단계 | 걸린 감사 없음. 글 0편인 `cloud-devops`를 subcategory·stage에 넣어도 `audit:order`·`reading`·`architecture-flow`·`teach-coverage`·`topology` 모두 통과 | 커리큘럼(`article-reading-curricula.ts`)과 `SUBCATEGORY_STARTS`는 넣지 않았다. 글이 모이는 통합 단계에서 넣는다 |
+| 정적 감사 | 처음부터 끝까지 정적 감사 17개는 한 번도 실패하지 않았다. 대신 **처음부터 규칙에 맞춰 쓴 덕**이므로 아래 6.3의 작성 규칙을 그대로 지킬 것 | — |
+| Viz 조작부 | 장면 라벨에 `1. …`처럼 번호를 붙이면 `AnimatedSceneControls`가 `01 ·`을 또 붙여 `01 · 1. 평소`가 된다(감사는 못 잡음, 스크린샷으로 발견) | `labels = SCENES.map((s) => s.label)`로 번호 없이 넘긴다 |
+| 로컬 dev 서버 | `npx vite --port 5199`가 이미 다른 체크아웃에서 쓰는 중이었다. 띄운 뒤 sweep은 `console: 403` 으로 실패 — worktree의 `node_modules`가 원본 체크아웃으로 가는 심볼릭 링크라 Pretendard 글꼴이 Vite `fs.allow` 밖으로 잡힌다 | 다른 포트(`--port 5299 --strictPort`)를 쓰고, 403 글꼴 외 항목(Viz 흔들림·넘침)만 dev 서버로 본다. 최종 확인은 `GITHUB_PAGES=true` 빌드 결과물을 `/blog` 아래에서 띄워 sweep한다(5절 명령). 빌드 결과물에는 글꼴이 복사되므로 403이 없다 |
+| `check-article.sh` | `gpu/<slug>`의 소스 폴더가 `hw/`라 `src/pages/articles/gpu/<slug>`를 못 찾지만, 스크립트가 `find`로 되찾아 import closure 전체를 viz 감사에 넘긴다 | 조치 불필요 |
+| topology | section 10개 → `split-review`. 등록 모듈의 `TOPOLOGY` export로 판정을 병합하고, fingerprint는 2.5의 명령 출력 한 줄을 `ARTICLE_TOPOLOGY_FINGERPRINTS` 맨 위에 붙였다 | 본문을 한 줄이라도 고치면 fingerprint를 다시 뽑는다. 이번에는 Viz 라벨 수정이 줄 수를 바꾸지 않아 값이 그대로였다 |
+| 윤문 | `humanize-korean` 스킬은 TSX를 직접 다루지 않아 문단을 뽑아 돌리고 다시 넣는 비용이 크다. 시범에서는 돌리지 않고 문단 단위로 직접 다시 읽었다 | 11편은 글마다 `humanize-monolith`(5,000자 이하)로 절 하나씩 돌리거나, 통합 단계에서 한꺼번에 light 1콜로 돌리고 fingerprint·생성물을 다시 만든다 |
+
+### 6.2 시간 (이 Mac, 2026-12-12 실측)
+
+| 단계 | 걸린 시간 |
+|---|---|
+| 플레이북·계약·리서치 노트 읽기 | 약 5분 |
+| 사전 단계(하위분류 2개·stage 2개, 감사 5개 확인, 커밋) | 약 3분 |
+| 본문 4파일 + Viz 3개 작성 | 약 8분 |
+| 등록 모듈 작성 + 병합 + `check-article.sh` | 약 3분 (스크립트 자체 약 40초) |
+| 브라우저 확인(sweep 1 route 14초 + Viz 스크린샷 6장)과 라벨 수정 | 약 5분 |
+| fingerprint·장부·생성물 | 약 2분 |
+| 정적 감사 17개 전체 | 약 3.5분 (lint 127초, learning 20초, 나머지 각 1~5초) |
+| build + 빌드 결과물 sweep | 아래 6.5 참고 |
+
+에이전트 한 명이 글 1편을 쓰는 데 걸린 순수 작성 시간은 30분 안팎이고, 대부분은 리서치 노트를 읽고 숫자 사례를 고르는 데 들었다.
+
+### 6.3 나머지 11편 작업자에게 주는 지시
+
+**템플릿 경로**
+- 본문 조립: `src/pages/articles/hw/dc-power-intake-path.tsx` (절 파일 4개를 fragment로 조립, 머리 주석에 공유 숫자)
+- 절 파일: `src/pages/articles/hw/dc-power-intake-path/{Opening,Mechanism,Field,Limits}.tsx` — 절 묶음마다 파일 하나, 각 파일이 `<>…</>`로 `<section>` 여러 개를 반환
+- Viz: `src/pages/articles/hw/dc-power-intake-path/viz/{FeedSplitViz,SharedCauseViz,OutageTimelineViz}.tsx` — div 막대·격자만으로 그린 장면형(SVG 없음), 1.3의 뼈대 그대로
+- 등록 모듈: `docs/ops-articles-templates/dc-power-intake-path.registration.ts.txt` — `src/content/registrations/<slug>.ts`로 복사해 고친다(등록 폴더는 gitignore라 커밋되지 않으므로 이 사본이 정본 예시). `TOPOLOGY`까지 들어 있다
+- cloud 글은 `<dir>`이 `cloud`, `CATALOG.file`이 `src/content/cloud/articles.ts`, `subcategory: "cloud-devops"`, href는 `/cs/cloud/<slug>#…`
+
+**쓰기 전에 정할 것 (30분 중 가장 중요한 10분)**
+1. 공유 숫자 묶음 하나: 층위 0에서 세우고 층위 4에서 같은 숫자로 끝까지 따라갈 사례. 시범은 "정격 30A 랙 PDU 두 개, 18A+18A → 36A(120%)"와 "같은 랙의 B쪽 정비 중 정전 한 건"을 한 사례로 묶었다. 지어낸 값은 모두 `(가정)`.
+2. 절 구성: `overview(S) → black-box(B) → small-case(0) → why-two(2) → names(3) → trace(4) → source(5) → operations(6) → limits(7) → prediction-questions(review)` 10절. 실무 글의 여섯 증거(7.2)는 operations 절에 몰았다: 감시 설정과 `(예시 출력)` `<pre>` 2개(정상·고장), 실패 추적 `<ol>`(증상→원인→격리→복구→재발 방지), 현장 점검표 `<ol>`.
+3. 계산 배치: `숫자 × 숫자` 계산이 나오는 절은 그 `<section>` 안에 `CalculationWalkthrough`와 Viz를 **같이** 둔다(시범은 small-case와 trace). 다른 절의 `<p>`에는 `×`를 쓰지 않는다. `ExplainedFormula`의 `interpretation` 같은 props 안 계산은 감사 대상이 아니었다.
+4. 리서치 노트의 "확인 결과" 절부터 읽고, 정정된 값만 쓴다. 노트의 `[경험담]`·`(해석)`·`[벤더]`·`[대체 지표]` 표시는 본문에 `(경험담)`·`(해석)`으로 남긴다. 원문 미확인 주장은 쓰지 않는다(예: 판교 BMS 미감지, 몰드 변압기 단점).
+
+**문장 규칙 (감사를 처음부터 통과하는 법)**
+- `<p>` 하나를 **250자 안**으로. 260자 이상 `<p>`가 3개면 `audit:prose` 점수 6으로 실패한다(baseline 없는 새 글은 5 미만이어야 함). 한 문단 = 한 생각으로 쓰면 자연히 지켜진다.
+- `<p>` 하나에 `·` 4개까지. h2/h3는 57자 이하, `·/+→` 2개까지.
+- 전환어(`하지만`, `따라서`, `즉`, `예를 들어`, `반대로`, `그러면`, `여기서`)가 글 전체에 1개 이상.
+- `진행/수행/실시하`, `소요`, `기재`, `수반`, `필요로 하`, `중요한 역할`은 쓰지 않는다. `시험을 돌린다`, `걸리는 시간`, `적는다`.
+- 층위 끝 "멈춰도 되는가" 문장의 첫머리를 절마다 다르게(시범: `지금은…`, `큰 흐름은…`, `이제 숫자 두 개가…`, `구조는 여기까지로…`, `켜고 버티는 쪽의…`).
+- 앞 1/5(overview·black-box)에는 UPS·ATS·PDU 같은 장비 이름을 쓰지 않고 "배터리를 품은 장치", "콘센트 줄"처럼 하는 일로 부른다. 이름은 names 절의 `TermBreakdown`에서 한꺼번에 붙인다(대응표는 3개 제한 예외).
+
+**등록 모듈 규칙**
+- concept id·label·alias는 한국어 label + 영어 alias처럼 짝으로 두면 전역 유일 충돌이 적다. 제출 전 `grep -n 'label: "<후보>"' src/content/knowledge-graph.ts`.
+- `introducedHere` 7개, `conceptStages` 4개(≥7이면 split-review 사유가 하나 더 생긴다), 연습문제 basic 6 + advanced 4, `sectionId`는 본문에 실제 있는 id만.
+- 선수 concept은 hw 쪽이면 `feed-redundancy-capacity-rule`·`nameplate-versus-sustained-power`(`datacenter-site-readiness`)와 `rack-electrical-redundancy-envelope`(`hw-power-cooling`)가 재귀 검사까지 통과함을 확인했다. **이번 글이 새로 소유한 concept**(아래)은 데이터센터 2~5편이 `assumedKnowledge`로 재사용할 수 있다 — 단 같은 subcategory 안 선수 관계이므로 통합 단계의 커리큘럼에서 이 글이 앞에 와야 한다(`audit:order`).
+  - `power-path-shared-cause`(전원 경로의 공통 원인 고장), `dual-feed-continuous-forty-percent`(이중 급전 피드당 40% 운용 한도), `transfer-gap-ride-through`, `utility-intake-circuit-diversity`, `ups-runtime-generator-retry-budget`, `standby-generator-loaded-testing`, `de-energization-scope-map`
+  - 4번 글(`dc-rack-floor-practice`)의 A/B 전원은 새 concept을 만들지 말고 `dual-feed-continuous-forty-percent`·`power-path-shared-cause`를 쓴다. 5번 글(`dc-incident-response`)은 `de-energization-scope-map`을 재사용하고 판교·국정자원 경과를 소유한다(이 글은 결론 한두 문장만 썼다).
+- 작업자 worktree에서 병합으로 바뀐 공유 파일(`knowledge-graph.ts` 등 6개)은 제출 전에 되돌린다. 제출물은 글 파일 + 등록 모듈 사본.
+
+### 6.4 11편 병렬화 권고
+
+- **데이터센터 2~5편**은 이 글의 concept을 선수로 쓰므로, 작업자 worktree에 이 커밋이 들어 있어야 `check-article.sh`가 통과한다(이 브랜치에서 분기). 2~5편끼리는 서로의 concept을 선수로 쓰지 않도록 배정 단계에서 막으면 네 편을 동시에 돌릴 수 있다. 서로 필요하면 "앞 번호가 소유, 뒤 번호는 링크만"으로 정한다.
+- **DevOps 7편**은 데이터센터 글과 concept이 겹치지 않으므로 완전히 병렬. 단 6·7편(AIOps·AI 보안)이 4편(관측·온콜)의 concept을 쓰려면 4편을 먼저 끝내거나, 6·7편은 기존 `cloud-linux`·`ai` concept만 선수로 쓴다.
+- 동시 작업자 수: 정적 감사의 대부분이 Vite SSR로 카탈로그 전체를 읽고, lint가 2분이라 한 Mac에서 4~6 worktree가 현실적 상한이다. 작업자에게는 `check-article.sh <route> --full`(약 1~2분)만 돌리게 하고 lint·전체 감사·build·sweep은 통합 단계 한 번으로 미룬다.
+- 통합 단계에서 할 일: 등록 모듈 12개 병합 → `article-reading-curricula.ts`에 `hw-dc-ops`(5편)·`cloud-devops`(7편) 순서 → `SUBCATEGORY_STARTS`(선택) → fingerprint 12줄 → `post-checkpoint-routes.json` 12줄 → `--write` 2개 → 전체 감사·build·sweep. 시범 기준으로 통합 단계는 1~1.5시간(대부분 build·sweep 대기).
+
+### 6.5 build와 빌드 결과물 sweep (실측)
+
+- `GITHUB_PAGES=true NODE_OPTIONS=--max-old-space-size=8192 npm run build`: 200초, rc=0, 정적 route 2,132개(시범 글 1편만큼 늘어남).
+- 빌드 결과물을 `/blog` 아래에서 띄운 sweep: 새 글 전체 검사(장면 넘김 포함) 1 route × 2 viewport 실패 0, `--entry-only` 4 route(새 글·`datacenter-site-readiness`·`nvidia-nca-aiio-study-guide`·`kubernetes-concept-map`) 실패 0. Viz 3개 모두 장면 넘김 frame·버튼 변화 0px, 390px에서 viewport 안.
+- 전체 카탈로그 `--entry-only` sweep(약 10분)은 시범에서 돌리지 않았다. 통합 단계에서 한 번 돌린다.
+- 시범 전체 걸린 시간: 11:23 시작 → 11:50경 커밋, 약 30분(build·감사 대기 약 9분 포함).

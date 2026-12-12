@@ -42911,6 +42911,76 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "에이전트 구현이 처음 실행될 때 벽이 켜져 있는지, 벽 안의 네트워크와 읽기 범위가 어떤지, 무엇을 묻는지를 묶은 기본값입니다. 벽을 먼저 세우는 구현과 심사로 시작하는 구현은 남는 위험이 다르며 값은 버전에 따라 바뀌므로 기준일과 함께 읽습니다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#comparison",
   },
+  "transfer-gap-ride-through": {
+    id: "transfer-gap-ride-through",
+    kind: "concept",
+    domain: "computer-science",
+    label: "절체 공백과 서버 정전 견딤 시간",
+    aliases: ["Transfer gap versus server ride-through"],
+    definition:
+      "전원을 다른 회선이나 발전기로 넘기는 동안 생기는 공백이 서버 전원이 정전을 견디는 시간보다 길면, 회선을 둘 받아도 그 순간은 서버에게 정전이라는 구분입니다. 그래서 배터리 장치가 공백을 메웁니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
+  },
+  "dual-feed-continuous-forty-percent": {
+    id: "dual-feed-continuous-forty-percent",
+    kind: "method",
+    domain: "computer-science",
+    label: "이중 급전 피드당 40% 운용 한도",
+    aliases: ["Dual-feed 40 percent loading limit"],
+    definition:
+      "한쪽 피드를 잃으면 두 피드의 합이 남은 피드로 오므로, 그 합이 연속 허용 전류(정격의 80%) 안에 들도록 평소 한 피드를 정격의 40% 이하로 두는 운용 규칙입니다. 경보선은 50%에 겁니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
+  },
+  "power-path-shared-cause": {
+    id: "power-path-shared-cause",
+    kind: "concept",
+    domain: "computer-science",
+    label: "전원 경로의 공통 원인 고장",
+    aliases: ["같이 죽는 이중화"],
+    definition:
+      "두 전원 경로가 같은 변전소, 같은 방, 같은 콘센트 줄처럼 한 원인을 나눠 가지면 그 원인 하나에 함께 꺼진다는 관점입니다. 이중화는 장비 개수가 아니라 함께 죽지 않는 경로 수로 셉니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
+  },
+  "utility-intake-circuit-diversity": {
+    id: "utility-intake-circuit-diversity",
+    kind: "concept",
+    domain: "computer-science",
+    label: "수전 회선의 변전소 분리",
+    aliases: ["Utility feed substation diversity"],
+    definition:
+      "전력회사에서 두 회선을 받을 때 두 회선이 서로 다른 변전소에서 나와야 변전소 고장에 함께 끊기지 않는다는 요건입니다. 국내 약관의 기본 원칙은 같은 변전소의 다른 주변압기라 협의로 얻어야 합니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
+  },
+  "ups-runtime-generator-retry-budget": {
+    id: "ups-runtime-generator-retry-budget",
+    kind: "method",
+    domain: "computer-science",
+    label: "발전기 기동 실패에 맞춘 UPS 배터리 시간",
+    aliases: ["UPS runtime sized for generator start failure"],
+    definition:
+      "UPS 배터리 시간을 발전기 첫 기동이 성공하는 몇 초가 아니라, 첫 기동이 실패했을 때 재시도와 사람의 수동 기동까지 걸리는 시간으로 정하는 방법입니다. 발전 설비 전체 상실은 대상이 아닙니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#trace",
+  },
+  "standby-generator-loaded-testing": {
+    id: "standby-generator-loaded-testing",
+    kind: "method",
+    domain: "computer-science",
+    label: "실부하 비상 발전기 시험",
+    aliases: ["Loaded standby generator testing"],
+    definition:
+      "비상 발전기를 무부하가 아니라 실제 건물 부하나 로드뱅크로, 실제 정전 때와 같은 전환 경로를 거쳐 시험하는 운영 방법입니다. 가벼운 운전은 카본 퇴적을 만들고 실패 경로를 건드리지 못합니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#operations",
+  },
+  "de-energization-scope-map": {
+    id: "de-energization-scope-map",
+    kind: "method",
+    domain: "computer-science",
+    label: "전원 차단 범위 지도",
+    aliases: ["De-energization scope map"],
+    definition:
+      "구역마다 어느 차단기를 내리면 어디까지 꺼지고 그 뒤에도 배터리나 반대편 회선처럼 에너지가 남는 곳이 어디인지를 최신 계통도와 함께 둔 운영 자료입니다. 선별 차단과 랙 단위 잠금의 근거가 됩니다.",
+    canonicalHref: "/cs/gpu/dc-power-intake-path#limits",
+  },
 };
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -88076,6 +88146,54 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "agent-approval-sandbox-separation", to: "classifier-approval-review", relation: "extends", reason: "분류기는 심사 자리를 자동화한 것이므로 벽과의 구분을 그대로 물려받습니다." },
   { from: "agent-approval-sandbox-separation", to: "agent-sandbox-default-posture", relation: "evaluates", reason: "구현의 기본값을 두 관문 중 무엇을 먼저 켰는지로 비교합니다." },
   { from: "egress-allowlist-enforcement", to: "agent-sandbox-default-posture", relation: "constrains", reason: "벽 안의 네트워크 기본값은 목적지 통제 방식의 한 설정입니다." },
+  {
+    from: "feed-redundancy-capacity-rule",
+    to: "dual-feed-continuous-forty-percent",
+    relation: "extends",
+    reason: "각 경로가 전체 부하를 혼자 들어야 한다는 설치 전 요건에 연속 부하 80%를 곱해 운영 중 피드당 한도로 바꿉니다.",
+  },
+  {
+    from: "nameplate-versus-sustained-power",
+    to: "dual-feed-continuous-forty-percent",
+    relation: "prerequisite",
+    reason: "피드 한도를 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값의 구분이 먼저 필요합니다.",
+  },
+  {
+    from: "rack-electrical-redundancy-envelope",
+    to: "power-path-shared-cause",
+    relation: "extends",
+    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀 두 경로가 한 원인을 나눠 갖는 자리를 찾습니다.",
+  },
+  {
+    from: "power-path-shared-cause",
+    to: "utility-intake-circuit-diversity",
+    relation: "constrains",
+    reason: "공통 원인 관점이 두 수전 회선의 출발 변전소를 따로 두라는 요건을 만듭니다.",
+  },
+  {
+    from: "utility-intake-circuit-diversity",
+    to: "transfer-gap-ride-through",
+    relation: "contrasts",
+    reason: "다른 변전소 두 회선도 전환하는 동안의 공백은 없애지 못하므로 회선 분리와 절체 공백은 따로 따져야 합니다.",
+  },
+  {
+    from: "transfer-gap-ride-through",
+    to: "ups-runtime-generator-retry-budget",
+    relation: "prerequisite",
+    reason: "배터리가 메울 공백의 종류를 먼저 구분해야 몇 초짜리와 몇 분짜리 공백에 맞춘 배터리 시간을 정할 수 있습니다.",
+  },
+  {
+    from: "standby-generator-loaded-testing",
+    to: "ups-runtime-generator-retry-budget",
+    relation: "evaluates",
+    reason: "배터리 시간 계산은 발전기가 켜진다는 전제에 기대므로, 실부하 시험이 그 전제를 실제 전환 경로에서 확인합니다.",
+  },
+  {
+    from: "power-path-shared-cause",
+    to: "de-energization-scope-map",
+    relation: "extends",
+    reason: "함께 꺼지는 범위를 켜 두는 쪽뿐 아니라 끄는 쪽에도 적용해 차단 범위와 남는 에너지를 미리 적어 둡니다.",
+  },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

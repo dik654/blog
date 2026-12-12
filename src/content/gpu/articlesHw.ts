@@ -378,4 +378,22 @@ export const hwArticles: Article[] = [
     ],
     component: () => import("@/pages/articles/hw/nvidia-nca-aiio-study-guide"),
   },
+  {
+    slug: "dc-power-intake-path",
+    title: "데이터센터 전기 인입 경로: 무엇이 함께 죽는가",
+    subcategory: "hw-dc-ops",
+    sections: [
+      { id: "overview", title: "1. 전원을 둘로 나눴는데 서버가 함께 꺼졌습니다" },
+      { id: "black-box", title: "2. 전기는 바깥 변전소에서 서버까지 여섯 칸을 지납니다" },
+      { id: "small-case", title: "3. 60%씩 쓰던 두 줄은 한쪽이 끊기면 120%가 됩니다" },
+      { id: "why-two", title: "4. 칸마다 둘을 두는 이유와 함께 죽는 자리" },
+      { id: "names", title: "5. 여섯 칸과 전환 장치에 표준 이름을 붙입니다" },
+      { id: "trace", title: "6. B쪽 정비 중 정전이 나면 누가 몇 초씩 버티나" },
+      { id: "source", title: "7. 약관과 기준이 실제로 요구하는 것" },
+      { id: "operations", title: "8. 시험과 점검은 실제 실패 경로를 건드려야 합니다" },
+      { id: "limits", title: "9. 끄는 범위도 설계하고 숫자의 경계를 기억합니다" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/hw/dc-power-intake-path"),
+  },
 ];

@@ -4504,6 +4504,15 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·Viz·연습문제가 명령 5개, 피해 3→1→1→0건, 물음 0→2→0→1번을 같은 값으로 쓰는지로 판정한다.",
   },
+  "gpu/dc-power-intake-path": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "이 장비 하나가 죽으면 무엇까지 같이 죽는가라는 질문 하나를 전기가 흐르는 순서로 따라가는 글이다. 사례, 함께 죽는 자리, 이름, 정전 추적, 원문, 시험이 같은 랙과 같은 정전을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 정격 30A 랙 PDU, 18A+18A→36A(120%), 12A+12A→24A(80%), 0.167초, 3초·8초, 300초·900초를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4511,6 +4520,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
  * 개념 소유권이 바뀌면 topology audit가 stale decision으로 되돌립니다.
  */
 export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
+  "gpu/dc-power-intake-path": "fd74252856d97e48",
   "blockchain/reth-trie": "e3918377a7678a7f",
   "blockchain/reth-cli": "cf98bdce6fe8a0c9",
   "blockchain/prysm-validator-client": "d507e887d0d8c96d",

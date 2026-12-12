@@ -340,6 +340,11 @@
       "route": "ai/agent-approval-and-sandbox",
       "status": "reviewed-production",
       "evidence": "docs/rewrite-status.md#에이전트-글-주제-중심-재편-시범-승인과-샌드박스-2026-11-06"
+    },
+    {
+      "route": "gpu/dc-power-intake-path",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영-시범-전기-인입-경로-2026-12-12"
     }
   ]
 }
