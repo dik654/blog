@@ -30514,6 +30514,231 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "project-claim", rule: "운영자 경험담의 시험 일정과 전환 시간은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않습니다." },
     ],
   },
+  "dc-power-usage-billing": {
+    title: "데이터센터 전기요금 글이 소유하는 범위",
+    owns: [
+      "산업용(을) 고압 요금의 두 갈래(전력량요금·기본요금)와 기후환경·연료비조정·기금을 포함한 실효 단가 계산",
+      "요금적용전력 래칫 창, 계약전력 초과사용부가금, 역률 요금의 운영 판단",
+      "PUE 측정 레벨과 계측 층위별로 무엇을 빼고 보는지",
+      "GPU 동기 전력 출렁임이 발전기·계통에 닿는 방식, 평활 대책, 전력 상한의 손익분기와 일괄 하향",
+    ],
+    reuses: [
+      { label: "명판 전력과 회로 사이징", href: "/cs/gpu/datacenter-site-readiness#power-sizing" },
+      { label: "서버 입력 전력과 열", href: "/cs/gpu/hw-power-cooling#power-heat" },
+      { label: "피드당 40% 운용 한도", href: "/cs/gpu/dc-power-intake-path#small-case" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "래칫, 초과사용부가금, 역률, 단가는 기본공급약관 조항 번호와 한전ON 요금표(확인일 2026-12-11)로만 씁니다." },
+      { kind: "secondary-source", rule: "기후환경요금처럼 공고 원문을 열지 못한 값은 보도 기준임을 밝히고, 원자료를 열지 못한 평균 판매단가는 쓰지 않습니다." },
+      { kind: "project-claim", rule: "발전기 응답 수치는 부하 뱅크로 재현한 벤더 시험으로, 공장 시험 전력은 한 사람의 경험담으로 표시합니다." },
+      { kind: "model-boundary", rule: "서버 10대 방의 평균 전력, PUE, 15분 최대, 계약전력, 상한값은 계산용 가정이며 GPU 가격은 정하지 않고 손익분기로만 답합니다." },
+    ],
+  },
+  "dc-cooling-operations": {
+    title: "데이터센터 냉각 운영 글이 소유하는 범위",
+    owns: [
+      "칠러 재기동 공백과 축열조 부피 계산, 펌프와 팬의 UPS 연결",
+      "냉각 정지 시 실온 상승 속도와 수랭 펌프 정지 라이드스루(실측과 벤더 주장 대비)",
+      "한국 도시별 냉수 온도별 외기냉방 가능 시간",
+      "부식 쿠폰 조건부 습도 상한과 2차 냉각수 수질·유량 관리",
+    ],
+    reuses: [
+      { label: "칩에서 시설까지 냉각 경로", href: "/cs/gpu/hw-power-cooling#cooling-path" },
+      { label: "냉각 방식 선택", href: "/cs/gpu/datacenter-site-readiness#cooling-type" },
+      { label: "발전기 전환과 UPS 배터리 시간", href: "/cs/gpu/dc-power-intake-path#trace" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "온습도 범위와 습도 상한은 ASHRAE 2021 레퍼런스 카드의 표와 각주 원문 값으로만 씁니다." },
+      { kind: "primary-source", rule: "펌프 정지 시간은 대학 실험 논문의 공개본 수치로 쓰고, CPU 랙 결과임을 함께 밝힙니다." },
+      { kind: "model-boundary", rule: "공급사 백서의 41°C와 17분은 예시 방 열 모델의 결과로, 공기만 데워지는 계산은 단순화로 표시합니다." },
+      { kind: "project-measurement", rule: "외기냉방 시간은 공개 기상 자료로 직접 센 값이며 접근 온도 가정과 재분석 자료의 한계를 함께 적습니다." },
+      { kind: "project-claim", rule: "벤더의 1초·30초 주장과 운영자 경험담은 측정 근거가 없음을 밝히고 실측과 나란히만 씁니다." },
+    ],
+  },
+  "dc-rack-floor-practice": {
+    title: "랙 앞 현장 실무 글이 소유하는 범위",
+    owns: [
+      "돌입전류와 순차 전원 투입, C13/C19 커넥터 정격과 잠금 코드",
+      "광 커넥터 검사·청소 절차와 링크 고장 때 하나씩 바꾸는 조치 순서, 링크 개수가 만드는 고장 기대치",
+      "번인과 인수 검증의 공개 결함 비율(대체 지표)과 그 한계",
+      "리모트 핸즈 과금 단위, 랙 앞 2인 작업과 표식 대조, 고장 디스크 반출 정책",
+    ],
+    reuses: [
+      { label: "이중 급전 피드당 40% 한도", href: "/cs/gpu/dc-power-intake-path#small-case" },
+      { label: "전원 경로의 공통 원인 고장", href: "/cs/gpu/dc-power-intake-path#why-two" },
+      { label: "인수 원장과 FAT·SAT 경계", href: "/cs/gpu/ai-infrastructure-commissioning-acceptance#names" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "불량률과 고장률은 운영 회사 논문 원문의 값과 분모로만 쓰고, 링크·노드 단위 값을 부품 단독 값으로 바꾸지 않습니다." },
+      { kind: "secondary-source", rule: "해외 리모트 핸즈 요금은 2차 정리 출처임을 밝히고, 결론 숫자 대신 단가와 과금 단위로 다시 계산하며 국내로 환산하지 않습니다." },
+      { kind: "project-claim", rule: "Imbue 회고, 커뮤니티 글, 엔지니어 영상은 경험담으로 표시하고 일반 기준처럼 쓰지 않습니다." },
+    ],
+  },
+  "dc-incident-response": {
+    title: "데이터센터 장애 대응 글이 소유하는 범위",
+    owns: [
+      "판교 2022, 국정자원 2025, OVH 2021 화재의 경과와 사람·절차 쪽 교훈",
+      "작업 절차서(MOP)의 단계별 확인 지점과 비상 운영 절차서(EOP)의 갈림길",
+      "확인과 신고의 역할 분리, 복구 도구의 장애 영역 분리, 갖춘 재해복구와 써 본 재해복구의 구분",
+      "리튬 배터리실 격실·이격·차단 규정, 교대·자격자·인수인계·분기 훈련 체계, 사람 요인 장애 통계",
+    ],
+    reuses: [
+      { label: "전원 차단 범위 지도", href: "/cs/gpu/dc-power-intake-path#limits" },
+      { label: "전원 경로의 공통 원인", href: "/cs/gpu/dc-power-intake-path#why-two" },
+      { label: "사고 등급과 책임자", href: "/cs/isms-aml/isms-incident-response#triage-containment" },
+      { label: "백업 사본의 장애 영역", href: "/cs/isms-aml/isms-backup-recovery#bia-rpo-rto" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "배터리실·훈련·인력 기준은 국가법령정보센터의 고시 본문·별표와 전기설비규정 조항 번호로만 쓰고, 보도 수치와 다르면 원문을 따릅니다." },
+      { kind: "secondary-source", rule: "감사원·경찰 수치는 서로 일치하는 보도만 쓰고, 분모와 집계 시점(647개 대 709개)을 함께 적습니다." },
+      { kind: "project-claim", rule: "교대 형태·도급 구조·출입 단계·분기 드릴은 경험담과 영상으로 표시하고 업계 일반으로 넓히지 않습니다." },
+    ],
+  },
+  "devops-cicd-pipeline-operations": {
+    title: "CI/CD 파이프라인 운영 글이 소유하는 범위",
+    owns: [
+      "흔들리는 테스트 실패의 곱셈과 재시도·격리의 대가",
+      "CI 캐시 불변성, lock 파일 해시 키, 캐시 복원 손익 실측",
+      "실행 시간 기반 테스트 샤딩과 대체 규칙",
+      "CI 액션 커밋 고정·lockfile, CI 비밀값 노출 경로, OIDC 단기 자격 증명",
+    ],
+    reuses: [
+      { label: "단계적 롤아웃과 카나리 비교", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" },
+      { label: "보안 수정과 릴리스 증거", href: "/cs/isms-aml/isms-practical-guide#webapp-security" },
+      { label: "비밀 유출과 자격 증명 격리", href: "/cs/ai/prompt-injection-poisoning-and-data-protection#secret-leakage" },
+      { label: "피해 반경과 최소 권한", href: "/cs/ai/agent-control-boundaries#blast-radius" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "캐시·마스킹·OIDC·lockfile 동작은 GitHub 공식 문서와 보안 권고 원문으로만 쓰고 열람 시점을 밝힙니다." },
+      { kind: "secondary-source", rule: "Pinterest 36%처럼 2차 정리가 비교 기준을 바꾼 수치는 원문의 비교 대상으로 고쳐 씁니다." },
+      { kind: "project-claim", rule: "이슈 댓글과 HN의 복원 시간·경험은 한 사람의 진술로 표시하고, 발표 영상 자막의 숫자는 발표로 표시합니다." },
+    ],
+  },
+  "deploy-change-management": {
+    title: "배포와 변경 관리 글이 소유하는 범위",
+    owns: [
+      "설정·콘텐츠·정책 데이터·운영 명령이 일부에게 먼저 보내는 단계를 건너뛰는 빠른 경로와 그 사고 비교",
+      "카나리 지표 희석 계산, 새 버전 몫 분리, 최소 요청 수와 0건 처리, 웜업 기준선",
+      "사용자 해시 고정 버전 라우팅과 비율 0% 자동 되돌리기",
+      "롤백도 변경이라는 원칙, 확장·이전·축소 스키마 변경과 PostgreSQL 락 대기열",
+      "외부 승인 대신 동료 리뷰와 조건 확인 중심의 변경 승인 체계, 동결 해제일, 변경 대비 장애율 KPI",
+    ],
+    reuses: [
+      { label: "단계적 롤아웃과 대조 비교의 문", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" },
+      { label: "구성 drift 감지", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
+      { label: "컨테이너 롤아웃과 종료 순서", href: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#rollout-progress" },
+      { label: "상관 변경의 파급 범위", href: "/cs/saas/anycast-delivery-continuity#correlated-change" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "사고 경과와 숫자는 회사의 공식 사후 분석, SEC 명령, 정부 조사 보도의 원문으로만 쓰고 흔히 도는 Gartner 80%는 쓰지 않습니다." },
+      { kind: "secondary-source", rule: "Google 70%는 내부 경험치, Uptime·DORA는 설문으로 성격을 밝히고 보편 법칙으로 쓰지 않습니다." },
+      { kind: "project-claim", rule: "발표 영상 자막과 커뮤니티 댓글에서 옮긴 내용은 발표·경험담으로 표시하고 단계별 대기 시간처럼 원문에 없는 값을 채우지 않습니다." },
+    ],
+  },
+  "iac-cloud-cost": {
+    title: "IaC state와 클라우드 비용 운영 글이 소유하는 범위",
+    owns: [
+      "IaC 도구가 state 장부로 판단해 생기는 없음·낡음·손수정 어긋남과 그 결과",
+      "state 잠금 기본값과 state·plan 파일의 평문 비밀값",
+      "NAT 게이트웨이 처리 요금 구조와 게이트웨이 엔드포인트, 리전·고객군별 단가 비교",
+      "예산 알림 지연과 그 앞에 두는 탐지, 공공 클라우드 보안 검증 일원화 시점",
+    ],
+    reuses: [
+      { label: "관측과 IaC 순환", href: "/cs/cloud/cloud-reliability-observability-iac#names" },
+      { label: "구성 drift 감지", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
+      { label: "피해 반경과 최소 권한", href: "/cs/ai/agent-control-boundaries#blast-radius" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "도구 기본값과 알림 지연은 HashiCorp·OpenTofu·AWS 공식 문서 원문으로만 쓰고, 단가는 공개 가격표·요금표의 열람일과 리전을 함께 적습니다." },
+      { kind: "primary-source", rule: "N2SF·CSAP 시점은 국정원 지침 부칙과 과기정통부 보도자료 원문 기준으로 쓰고, 기사 해석의 월 단위 시점은 해석으로 표시합니다." },
+      { kind: "project-claim", rule: "개인 블로그의 장부 사고와 커뮤니티 비용 언급은 경험담으로 표시하고 일반 기준처럼 쓰지 않습니다." },
+      { kind: "model-boundary", rule: "10TB·NAT 세 개·환율 1,400원은 계산용 가정이며, 공공 리전 단가를 민간 견적으로 옮기지 않습니다." },
+    ],
+  },
+  "observability-oncall": {
+    title: "관측과 온콜 운영 글이 소유하는 범위",
+    owns: [
+      "알림 피로와 밤에 깨우는 알림의 조치 가능성 기준, 동원 규모 스위치로서의 장애 등급",
+      "라벨 카디널리티가 감시 저장소 메모리와 관측 청구서를 곱으로 키우는 비용 구조",
+      "알림 파이프라인 데드맨 스위치와 감시자·상태 페이지·접속 경로를 감시 대상 밖에 두는 원칙",
+      "장애 중 지휘·복구·전파 역할 분리, ETA 대신 다음 소식 시각, 경보 지속 시간 기반 탐지·완화 지표",
+      "온콜 대기시간의 국내 근로시간 판단 요소와 밤에 깬 다음 날 규칙",
+    ],
+    reuses: [
+      { label: "SLI·SLO·error budget", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#small-case" },
+      { label: "다중 창 소진율 경보", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#multiwindow" },
+      { label: "증상 경보와 원인 지표", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#symptom-cause" },
+      { label: "비난 없는 회고 기준", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "라벨·Watchdog·온콜 상한은 Prometheus·Google SRE·PagerDuty 원문으로, 법 조문과 판결은 조문 번호·사건번호와 확인 경로(판례리뷰·보도)로만 씁니다." },
+      { kind: "secondary-source", rule: "IT 대기시간 하급심 두 건은 판결문이 아니라 보도와 평석으로 확인했으므로 1심 판단임을 함께 적고 일반 기준처럼 쓰지 않습니다." },
+      { kind: "project-claim", rule: "벤더 보고서 수치, 커뮤니티 경험담, 발표 자막은 출처 성격을 본문에 표시하고 보편 법칙으로 쓰지 않습니다." },
+      { kind: "model-boundary", rule: "파드 수·사용자 수·메모리 한도·그날 밤 시각은 계산용 가정으로 표시합니다." },
+    ],
+  },
+  "expiry-certs-secrets-backup": {
+    title: "날짜가 되면 터지는 것 글이 소유하는 범위",
+    owns: [
+      "공개 인증서 수명 단축 일정과 수명 비율 기준 갱신·경고선 계산",
+      "디스크 파일이 아닌 서빙 중인 인증서를 바깥에서 재는 감시",
+      "도메인 자동 갱신의 실패 경로와 만료 뒤 DNS 캐시 오염 잔존",
+      "백업 복원 시험과 계정 권한으로 떼어 둔 백업 격리",
+      "정수 키 고갈 감시와 2027년 윤초 종료 뒤 남는 시계 위험",
+    ],
+    reuses: [
+      { label: "TLS 보안 채널과 인증서", href: "/cs/p2p/tls-fundamentals#overview" },
+      { label: "백업 사본의 장애 영역과 복원 일관성 지점", href: "/cs/isms-aml/isms-backup-recovery#backup-restore" },
+      { label: "RPO·RTO 복구 고리", href: "/cs/cloud/cloud-reliability-observability-iac#names" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "인증서 수명·검증 재사용 기간과 연속 UTC 시행일은 CA/B Forum 투표 결과와 BIPM 결의 원문의 날짜로만 씁니다." },
+      { kind: "primary-source", rule: "장애 경과와 수치는 회사 사후 분석과 측정 업체 원문 기준이며, 발생 시각과 인지 시각을 구분해 적습니다." },
+      { kind: "project-claim", rule: "커뮤니티 운영자의 경험담은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않습니다." },
+    ],
+  },
+  "aiops-incident-automation": {
+    title: "AI 장애 대응 자동화 글이 소유하는 범위",
+    owns: [
+      "AI 분석보다 먼저 두는 알림 소유자 매핑과 세 단계 종료 상태",
+      "조사·평가·검증을 나눈 장애 분석 에이전트와 도구 호출 예산, 신뢰도 미달 추천 억제",
+      "장애 백테스트의 미래 정보 누설과 노이즈, 평가 기준을 미리 정하는 이유",
+      "닫힌 조치 집합·정책 계층·사람 확인, 긴 세션의 규칙 재주입, 분석 뒤 LLM 서버의 운영 신호",
+    ],
+    reuses: [
+      { label: "증상 경보와 원인 지표", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#symptom-cause" },
+      { label: "LLM 서빙 지연 분해", href: "/cs/ai/vllm-serving#latency-accounting" },
+      { label: "에이전트 승인과 샌드박스", href: "/cs/ai/agent-approval-and-sandbox#why-two" },
+      { label: "에이전트 권한의 폭발 반경", href: "/cs/ai/agent-control-boundaries#blast-radius" },
+      { label: "LLM 서빙 운영과 AIOps 폐루프", href: "/cs/ai/llm-serving-ops#observability-aiops" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "회사별 구조·숫자는 각 회사 기술 블로그와 공식 문서 원문에서만 옮기고, 벤더 글의 효과 수치는 측정 조건이 없으면 쓰지 않습니다." },
+      { kind: "secondary-source", rule: "발표 영상 숫자는 자동 자막에서 옮겼으므로 [발표]로 표시하고 오인식 가능성을 밝힙니다." },
+      { kind: "project-claim", rule: "한 사람의 운영 기록은 경험담으로 표시하고 일반 기준처럼 쓰지 않습니다." },
+      { kind: "model-boundary", rule: "하루 20건 외의 적중률·발언 건수·가설 수는 계산을 위한 가정으로 표시합니다." },
+    ],
+  },
+  "ai-security-operations": {
+    title: "AI 보안 운영 글이 소유하는 범위",
+    owns: [
+      "AI 알림 판정의 세 갈래와 보류, 조회 0건·수집 끊김·조회 실패·권한 오류의 구분",
+      "같은 맥락의 자기 검토 대신 별도 반박과 코드 근거 대조, 수집 공백 진단",
+      "자동 종결의 단계적 활성화와 자동 종결분 표본 재검",
+      "신규 패키지 버전 쿨다운과 예외 목록, MCP 등록·사용 승인과 호출별 인가 분리",
+    ],
+    reuses: [
+      { label: "에이전트 승인과 샌드박스의 분리", href: "/cs/ai/agent-approval-and-sandbox#why-two" },
+      { label: "바깥 통신 허용 목록", href: "/cs/ai/sandbox-deployment-controls#egress" },
+      { label: "직접·간접 프롬프트 인젝션", href: "/cs/ai/prompt-injection-poisoning-and-data-protection#injection-vectors" },
+      { label: "MCP 인가와 신뢰 경계", href: "/cs/ai/mcp-server-operations#authorization" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "실험 수치는 arXiv 원문과 공식 문서, 국내 규제는 금융위원회·금융보안원 보도자료 원문의 날짜와 숫자로만 씁니다." },
+      { kind: "project-claim", rule: "발표 영상의 숫자와 사례는 (발표)로 표시하고 측정 방법이 공개되지 않았음을 밝히며, 원문 미확인 통계는 발표자가 말했다로만 씁니다." },
+      { kind: "model-boundary", rule: "프리프린트 단일 시나리오와 피싱 판정 실험의 비율은 방향을 보이는 숫자로만 쓰고 다른 관제 환경의 미탐률로 옮기지 않습니다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

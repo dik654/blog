@@ -34,6 +34,22 @@ export const SUBCATEGORY_ARTICLE_CURRICULA: Readonly<
     "ai-infrastructure-commissioning-acceptance",
     "nvidia-nca-aiio-study-guide",
   ],
+  "hw-dc-ops": [
+    "dc-power-intake-path",
+    "dc-power-usage-billing",
+    "dc-cooling-operations",
+    "dc-rack-floor-practice",
+    "dc-incident-response",
+  ],
+  "cloud-devops": [
+    "devops-cicd-pipeline-operations",
+    "deploy-change-management",
+    "iac-cloud-cost",
+    "observability-oncall",
+    "expiry-certs-secrets-backup",
+    "aiops-incident-automation",
+    "ai-security-operations",
+  ],
   "ai-nlp": [
     "tokenizer",
     "distributional-semantics",

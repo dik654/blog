@@ -4513,6 +4513,105 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·Viz·연습문제가 정격 30A 랙 PDU, 18A+18A→36A(120%), 12A+12A→24A(80%), 0.167초, 3초·8초, 300초·900초를 같은 값으로 쓰는지로 판정한다.",
   },
+  "gpu/dc-power-usage-billing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "데이터센터가 전기를 어디서 재고 무엇에 돈을 내는가라는 질문 하나를 서버 10대 방 하나로 따라가는 글이다. 한 달 청구서, 번인 래칫, 원문, 출렁임과 상한이 같은 방의 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 IT 80kW·PUE 1.4·81,760kWh, 153.2원·9,810원·1.127·약 190원, 130kW→160kW·계약 150kW·약 398만 원, GPU-시간당 약 30원·600원을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-cooling-operations": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "냉각이 멈추면 몇 분과 몇 초가 남고 평소에는 몇 도로 돌리는가라는 질문 하나를 같은 400kW 방과 그 방의 수랭 랙으로 따라가는 글이다. 상승 속도, 재기동, 펌프 정지, 외기냉방, 습도, 수질이 같은 사례의 여유를 나눠 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 400kW 방의 분당 6°C·2분, 칠러 12분·축열조 8.3m³(4분이면 2.8m³), 115kW 랙 130L/분·13K·분당 34°C, 23초와 1,872초, 서울 2,348·4,877·8,683시간을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-rack-floor-practice": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "랙 앞의 작은 손동작이 왜 그렇게 정해졌는가라는 질문 하나를 들여오기, 꽂기, 잇기, 태워 보기, 지키기 순서로 따라가는 글이다. 같은 32대 클러스터가 사례, 장애 추적, 원문, 절차, 연습문제를 관통하므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 서버 32대(랙 8개), 전원 코드 192가닥, 링크 256개, 광 포트 512개, 10.36%→약 3대, 월 0.057%→0.146개·1년 약 1.75개, 야간 20분 $187.50·$250을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-incident-response": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "시설에 이상이 생기면 사람은 어떤 순서로 움직이고 그 순서가 실제로 지켜지는지 어떻게 확인하는가라는 질문 하나를 대전 배터리 이전 작업 한 건으로 따라가는 글이다. 작업 칸, 두 역할, 이름, 불 뒤의 복구, 원문, 교대와 훈련이 같은 사고를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 18칸 중 2칸, 살아 있던 랙 7개, SOC 약 80%, 5번 랙, 20:16→23:13, 709·54·7, 1등급 10.8일 대 목표 3시간, 95일, 판교 14분을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/devops-cicd-pipeline-operations": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "커밋이 꾸러미가 되는 길에서 내가 바꾸지 않은 것이 어디서 결과를 바꾸는가라는 질문 하나를 칸 순서로 따라가는 글이다. 흔들림 곱셈, 캐시, 샤딩, 고정, 비밀값, 열쇠가 같은 PR 하나를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 테스트 1,000개·0.1%→63.2%·40.0%·0.1%, 8·3·3·2·2·2분→14·13·10분, 863→392초, 90초·28초·253초→47.6초·−132.4초를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/deploy-change-management": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "이 변경이 잘못됐다면 몇 명이 몇 분 동안 맞고 되돌릴 수 있는가라는 질문 하나를 변경이 사용자에게 닿는 네 걸음 순서로 따라가는 글이다. 희석 계산, 빠른 길, 이름, 릴리스 추적, 원문, 운영 규칙이 같은 서비스와 같은 결함을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 분당 10,000건, 5%·500건·100건, 전체 1%·경보선 3%, 새벽 분당 2건·50분, 10% 단계 1,000건·200건·전체 2%, 40초 조회 약 6,667건, lock_timeout 2초 약 333건을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/iac-cloud-cost": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "클라우드를 코드로 굴릴 때 도구의 장부와 청구 장부가 실제와 어디서 어긋나는가라는 질문 하나를 코드에서 청구서까지 순서대로 따라가는 글이다. 사례, 보호 장치, 이름, 리전별 재계산, 원문, 운영 점검이 같은 NAT 세 개와 같은 10TB, 같은 장부 사고를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 NAT 세 개·10,240GB, 서울 $604.16+$129.21=$733.37, 버지니아 $559.35, 인터넷 송신 서울 $2,011.01·버지니아 $1,471.95·공공 리전 1,607,440원, 8~12시간, 5분·9분을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/observability-oncall": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "감시와 호출이 무엇에 기대고 언제 함께 꺼지는가라는 질문 하나를 신호가 사람에게 닿는 순서로 따라가는 글이다. 라벨 계산, 깨우는 기준과 바깥 감시자, 그날 밤의 지휘, 원문, 설정, 대기시간 판단이 같은 저장소와 같은 밤을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 9,000줄, 180만 줄(200배), 100만 줄당 4.5 GiB와 8.1 GiB·한도 8 GiB, 23:10·23:15·23:20·23:22·23:35·23:50, 탐지 5분·590분, 경보 35분, 공백 40분을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/expiry-certs-secrets-backup": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "날짜에 묶인 부품마다 바꾸는 장치와 그것이 일했는지 바깥에서 재는 장치가 따로 있어야 한다는 질문 하나를 인증서에서 도메인·백업·시계로 넓혀 가는 글이다. 사례와 추적이 같은 47일 인증서를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 47일 인증서, 60일 고정 주기의 13일 공백, 2/3 지점 31일째와 16일 여유, 30일 경고의 17일째, 경고 14일의 33일째, 파일 45일 대 서빙 14일을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/aiops-incident-automation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "알림이 울려 닫힐 때까지 어느 칸을 AI에 맡기고 어느 칸을 코드와 사람에 남기는가라는 질문 하나를 칸 순서로 따라가는 글이다. 사례, 구조, 이름, 알림 추적, 원문, 운영이 같은 하루 20건과 같은 알림 한 건을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 하루 20건, 16건·4건(80%), 12건 발언·11건 적중(약 92%)·사람 몫 8건, 가설 3개·10회·20회·50회, 비교 6번 중 0번, 4분 29초·4분 15초·140분→11분을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/ai-security-operations": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "AI가 보안 운영에 들어올 때 확인하지 못한 것을 확인한 것처럼 넘기는 자리를 어디서 막는가라는 질문 하나를 하루치 알림과 공격 알림 한 건으로 따라가는 글이다. 보류, 조회 상태, 반박과 대조, 자동 종결 순서가 같은 1,000건과 같은 알림을 쓰고 패키지·MCP는 같은 원리의 적용이라 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 하루 1,000건, 두 갈래 10/990, 세 갈래 10/40/950, 보류 40건 × 5분 = 200분, 950건 × 30일 = 28,500건과 약 28건, 10% 표본 약 2.85건과 46%·17%를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4520,6 +4619,17 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
  * 개념 소유권이 바뀌면 topology audit가 stale decision으로 되돌립니다.
  */
 export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
+  "cloud/ai-security-operations": "058128dd6eb5be34",
+  "cloud/aiops-incident-automation": "de258c1ffe560f41",
+  "cloud/deploy-change-management": "934f5a997fcf8646",
+  "cloud/devops-cicd-pipeline-operations": "7bade14761530958",
+  "cloud/expiry-certs-secrets-backup": "ec0505856ed035b2",
+  "cloud/iac-cloud-cost": "371381048342765c",
+  "cloud/observability-oncall": "435337a954630ea7",
+  "gpu/dc-cooling-operations": "a42b5f110415d76d",
+  "gpu/dc-incident-response": "4e7c705ffc0296fb",
+  "gpu/dc-power-usage-billing": "904e2dfa8370e741",
+  "gpu/dc-rack-floor-practice": "bee0962e778fd6ba",
   "gpu/dc-power-intake-path": "fd74252856d97e48",
   "blockchain/reth-trie": "e3918377a7678a7f",
   "blockchain/reth-cli": "cf98bdce6fe8a0c9",

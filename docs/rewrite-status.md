@@ -5010,3 +5010,10 @@
 - 기존 글과의 경계: `datacenter-site-readiness`(설치 전 회로 사이징·각 경로 전체 부하 요건)와 `hw-power-cooling#rack-power`는 선수 개념과 링크로만 쓰고 기존 글은 고치지 않았다.
 - 윤문: humanize-korean 스킬은 돌리지 않고 작성자가 직접 문단 단위로 다시 읽어 고쳤다. `audit:korean` 오류 0건.
 - 남은 항목: 브라우저 sweep은 로컬 dev 서버에서 글꼴 403(심볼릭 링크된 node_modules가 Vite 허용 목록 밖)을 빼면 통과했고, 빌드 결과물 기준 sweep으로 다시 확인했다.
+
+# 데이터센터 운영과 DevOps 운영 11편 (2026-12-12)
+
+- 범위: 시범 `gpu/dc-power-intake-path`에 이은 11편. 데이터센터(`hw-dc-ops`) 전력 사용·요금, 냉각, 랙 현장, 장애 대응 4편과 DevOps(`cloud-devops`) CI/CD, 배포·변경 관리, IaC·클라우드 비용, 관측·온콜, 날짜가 되면 터지는 것, AIOps, AI 보안 7편.
+- 근거: `docs/datacenter-operations-research-2026-12-11/02~05`와 `docs/devops-operations-research-2026-12-11/01~07`. 노트의 확인 결과 절이 정정한 값만 썼고, 원문 미확인 주장은 뺐다. 발표 자막·경험담·해석은 본문에 그 성격을 밝혔다.
+- 구성: 모두 S→B→0→2→3→4→5→6→7→review 10절, Viz 3개, 연습문제 기초 6개·심화 4개. 글마다 공유 숫자 사례 하나를 끝까지 따라간다.
+- 기존 글과의 경계: 기존 글은 고치지 않고 선수 개념과 링크로만 썼다.

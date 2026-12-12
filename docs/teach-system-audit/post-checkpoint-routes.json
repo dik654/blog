@@ -345,6 +345,61 @@
       "route": "gpu/dc-power-intake-path",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#데이터센터-운영-시범-전기-인입-경로-2026-12-12"
+    },
+    {
+      "route": "gpu/dc-power-usage-billing",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "gpu/dc-cooling-operations",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "gpu/dc-rack-floor-practice",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "gpu/dc-incident-response",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/devops-cicd-pipeline-operations",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/deploy-change-management",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/iac-cloud-cost",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/observability-oncall",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/expiry-certs-secrets-backup",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/aiops-incident-automation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "cloud/ai-security-operations",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
     }
   ]
 }
