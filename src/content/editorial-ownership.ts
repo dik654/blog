@@ -30757,6 +30757,162 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "model-boundary", rule: "주식 수, 회사 가치, 잔액, 매출, 기술기여도는 계산을 위한 가정입니다." },
     ],
   },
+  "equity-round-dilution": {
+    title: "투자 라운드 희석 계산 글이 소유하는 범위",
+    owns: [
+      "프리머니와 포스트머니로 한 주 값, 발행 주식 수, 투자자 지분을 구하는 라운드별 희석 계산과 누적",
+      "직원 몫 풀을 투자 전 주식 수에 넣는 옵션 풀 셔플과 실질 프리머니",
+      "보통주, 상환전환우선주, 전환사채, 신주인수권부사채, 조건부지분인수계약, 조건부지분전환계약의 비교와 전환 계산",
+      "신주와 구주의 대금이 가는 곳, 1배 비참가 우선청산의 매각 대금 분배 순서",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+      { label: "잔여청구권", href: "/finance/markets/equity-claims-and-valuation#residual-claim" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "신주 배정 근거, 종류주식과 사채, 조건부지분 계약의 요건은 상법과 벤처투자 법령의 조항 번호와 시행일로 씁니다." },
+      { kind: "project-claim", rule: "요건이나 조건의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "주식 수, 회사 가치, 상한과 할인율, 매각 대금, 다음 라운드 비율, 1배 비참가 조건은 계산을 위한 가정이거나 시장 관행입니다." },
+      { kind: "selection-boundary", rule: "투자 계약 조항, 스톡옵션, 정부 연계 투자, 결의와 등기는 같은 묶음의 다른 글이 다루므로 이 글은 이름만 짚습니다." },
+    ],
+  },
+  "investment-terms-stock-options": {
+    title: "투자계약 조항·스톡옵션 글이 소유하는 범위",
+    owns: [
+      "투자계약·주주간계약의 동의권, 처분 제한, 동반매도청구, 리픽싱, 상환·되사기 청구, 위약벌, 경업금지의 존재 이유와 회사가 치르는 값",
+      "벤처투자법의 제3자 연대책임 금지와 제52조의2 불공정 계약조건 부분 무효",
+      "스톡옵션의 부여 한도와 행사가, 2년 대기, 행사, 비과세·분할납부·과세이연, 처분",
+      "창업자 베스팅을 주주간 되사기 약정으로 구현하는 계산",
+    ],
+    reuses: [
+      { label: "창업팀 지분 하한과 투자사 지분 상한", href: "/economics/business/tips-program-flow#why-two" },
+      { label: "미선정과 투자 취소 때 남는 것", href: "/economics/business/tips-program-flow#limits" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "법정 한도, 비율, 시행일은 law.go.kr 조문 원문 기준으로만 쓰고 조항 번호와 시행일을 함께 적습니다." },
+      { kind: "project-claim", rule: "조항의 이유 가운데 원문에 없는 것은 (해석)으로, 2차 해설에 기댄 것은 해설 기준으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "주식 수, 주당 값, 이율, 위약벌 비율, 시가, 베스팅 기간과 되사는 값은 계산을 위한 가정입니다." },
+    ],
+  },
+  "government-rnd-consortium-vouchers": {
+    title: "국책과제 돈을 돌려주는 시점 글이 소유하는 범위",
+    owns: [
+      "주관·공동·위탁연구개발기관의 역할 분담과 기관별 협약·계좌·정산 책임",
+      "기업 규모별 기관부담 비율과 현금·현물, 비목별 집행과 증빙, 간접비 규칙",
+      "연구자 동시 수행 과제 한도(3책5공)와 연구노트 의무, 제재 사유와 2027년 상한 상향",
+      "AI·클라우드·데이터 바우처의 수요기업·공급기업 구조와 공급기업의 대금 시점",
+    ],
+    reuses: [
+      { label: "정부 몫 75%와 회사 몫 25%의 연구비 계산", href: "/economics/business/tips-program-flow#trace" },
+      { label: "국가연구개발비 정산과 회수 대상", href: "/economics/business/tips-program-flow#trace" },
+      { label: "정부납부기술료와 상한", href: "/economics/business/tips-program-flow#trace" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "회수 대상, 기술료, 과제 한도, 연구노트, 제재는 국가연구개발혁신법과 시행령의 조항 번호와 시행일로 씁니다." },
+      { kind: "primary-source", rule: "바우처 금액과 비율은 2026년 공고 원문 기준으로만 쓰고 해마다 바뀐다는 점을 밝힙니다." },
+      { kind: "secondary-source", rule: "시행령 별표 1의 기업 규모별 부담 비율은 2차 요약이라 본문과 계산 장부에서 그렇게 밝힙니다." },
+      { kind: "project-claim", rule: "규칙의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "기관 규모, 금액, 정산 잔액, 매출, 기술기여도, 바우처 금액은 계산을 위한 가정입니다." },
+    ],
+  },
+  "policy-finance-runway": {
+    title: "펀드와 정책자금, 런웨이 글이 소유하는 범위",
+    owns: [
+      "확정 현금과 순유출로 세는 런웨이와 다음 투자 시작 시점",
+      "모태펀드 출자 매칭, GP 의무출자, 관리보수·기준수익률·성과보수, 펀드 만기가 투자사 행동을 정하는 이유",
+      "보증 대출, 중진공 정책자금(청년전용·성장공유형), 연대보증 폐지, 벤처기업 확인 효과",
+      "다운라운드에서 리픽싱이 겹친 이중 희석의 결정, 매각·특례 상장·세컨더리 출구 개요",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+      { label: "지분을 내주지 않는 정부 출연금", href: "/economics/business/tips-program-flow#small-case" },
+      { label: "민간 선투자 뒤 정부 연구비 매칭", href: "/economics/business/tips-program-flow#why-two" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "펀드 보수와 정책자금 조건은 2026년 한국벤처투자 출자사업 공고와 중기부 융자계획 변경공고 원문 기준으로만 쓰고 해마다 바뀐다는 점을 밝힙니다." },
+      { kind: "secondary-source", rule: "기보 보증 한도·보증료, 상장 의무보유 기간, 창업기획자 이행 기간 변경은 2차 자료에 기댔다고 표시합니다." },
+      { kind: "project-claim", rule: "제도의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "현금, 지출, 펀드 규모, 회수액, 기준선 계산, 금리, 주식 수, 매각가는 계산을 위한 가정입니다." },
+    ],
+  },
+  "b2b-contract-to-cash": {
+    title: "B2B 계약에서 현금까지 글이 소유하는 범위",
+    owns: [
+      "작업 완료, 검수, 세금계산서, 고객사 지급일로 이어지는 날짜 연쇄와 현금 지연",
+      "MSA·SOW, 검수 기준, 책임 한도, 지식재산, SLA, 하자보수 조항이 위험을 나누는 방식",
+      "하도급대금 60일 지급기한·지연이자·검사 10일, 세금계산서 기한과 가산세, 전자어음 만기",
+      "SaaS 선수금과 기간 매출 인식, MRR·ARR·NRR, 리셀러·총판·MSP 채널의 돈의 길",
+      "해외 매출의 영세율, 원천징수, 외국납부세액공제, 외화 환산",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+      { label: "총액과 순액 매출", href: "/economics/business/business-model-cashflow#mechanism" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "기한, 이율, 가산세, 영세율 요건은 법령 조항 번호와 시행일로 씁니다." },
+      { kind: "project-claim", rule: "책임 한도, SLA 크레딧, 채널 마진은 업계 관행으로 표시하고 기준값으로 제시하지 않습니다." },
+      { kind: "project-claim", rule: "K-IFRS 제1115호, SaaS 지표 정의, 조약 제한세율은 원문 미대조라 일반 원칙이나 2차 자료로 밝힙니다." },
+      { kind: "model-boundary", rule: "회사 규모, 금액, 날짜, 지급 규정, 해지 조항, 할인율, 환율은 계산을 위한 가정입니다." },
+    ],
+  },
+  "public-procurement-flow": {
+    title: "공공조달 흐름 글이 소유하는 범위",
+    owns: [
+      "공공 판매 길 선택: 경쟁 입찰, 금액 구간과 회사 자격의 수의계약, 인증·지정과 디지털서비스 카탈로그",
+      "협상계약 기술점수 85% 문턱과 정량 평가 상한",
+      "입찰·계약·하자 보증금의 세 단계 담보와 보증 한도",
+      "공공계약 지체상금 계산, 계약보증금 상당 해지 판단과 30% 상한",
+      "검사 14일·지급 5일 기한과 과업심의위원회를 통한 과업 변경",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "금액 구간, 담보 비율, 지체상금률, 기한은 국가계약법 시행령·시행규칙과 소프트웨어 진흥법의 조항 번호와 시행일로 씁니다." },
+      { kind: "secondary-source", rule: "협상계약 별표 배점과 혁신제품 고시 세부는 2차 자료로만 확인했으므로 원문 미대조로 밝히고 계산에는 가정으로만 씁니다." },
+      { kind: "project-claim", rule: "규칙의 이유 가운데 원문에 없는 것은 (해석)으로, 보증 한도 같은 실무 경험은 (경험담)으로 표시합니다." },
+      { kind: "model-boundary", rule: "사업 금액, 회사 규모, 배점, 하자 비율, 지연 일수, 서버 구매액, 보증 한도는 계산을 위한 가정입니다." },
+    ],
+  },
+  "corporate-governance-filings": {
+    title: "거버넌스와 신고 서류 글이 소유하는 범위",
+    owns: [
+      "주주총회 보통결의와 특별결의의 의결 요건, 자본금 10억 원 미만 회사의 특례",
+      "정관 근거, 결의, 대표이사 서명과 법인 인감, 변경등기 2주와 과태료로 이어지는 서류 사슬",
+      "월 마감에서 결산, 정기주주총회 승인, 법인세 신고까지의 연간 결산 순서와 감가상각, 개발비 자산화 판단",
+      "외부감사 대상 기준과 투자 유치로 기준에 닿는 경로",
+    ],
+    reuses: [
+      { label: "지분을 내주지 않는 정부 출연금", href: "/economics/business/tips-program-flow#small-case" },
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "결의 요건, 등기 기한, 과태료, 외부감사 기준은 상법과 외부감사법 시행령 본문의 조항 번호와 시행일로 씁니다." },
+      { kind: "primary-source", rule: "법인세 신고 기한은 법인세법 제60조로만 쓰고 세율과 나머지 세금 날짜는 세금 달력 글로 넘깁니다." },
+      { kind: "project-claim", rule: "공증 요건, 사용인감계, 개발비 자산화 요건, 감가상각 세무 처리는 2차 해설이나 관행으로 표시하고 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "주식 수, 액면가, 투자 금액, 서버 가격, 손익, 다음 해 자산과 직원 수는 계산을 위한 가정입니다." },
+    ],
+  },
+  "corporate-tax-calendar-credits": {
+    title: "법인 세금 달력과 연구소 연쇄 글이 소유하는 범위",
+    owns: [
+      "12월 결산 법인의 원천세, 부가가치세, 법인세, 법인지방소득세, 중간예납, 연말정산 날짜와 그 날짜의 이유",
+      "2026년 이후 법인세율 구간으로 계산한 산출세액",
+      "기업부설연구소 인정에서 연구·인력개발비 세액공제, 벤처 확인, 전문연구요원으로 이어지는 연쇄",
+      "창업중소기업 세액감면의 2026년 이후 지역 구분과 창업벤처 감면",
+      "인사·인증·비용 통제의 회의 확인 항목과 점검표(압축)",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+      { label: "정부 몫과 회사 몫의 연구비 계산", href: "/economics/business/tips-program-flow#trace" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "날짜, 세율, 공제율, 감면율, 인원 기준은 2026년 12월 12일 기준 국가법령정보센터 본문의 조항 번호와 시행일로 씁니다." },
+      { kind: "secondary-source", rule: "통합고용세액공제 1인당 금액, 접대비 한도 금액, 4대보험 기한, 포괄임금 동향은 2차 해설로만 확인했다고 표시합니다." },
+      { kind: "project-claim", rule: "날짜와 기준의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "원천세, 부가세, 과세표준, 연구 인건비, 매출, 본점 위치, 대표 나이는 계산을 위한 가정입니다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

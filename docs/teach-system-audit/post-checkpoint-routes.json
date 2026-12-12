@@ -405,6 +405,46 @@
       "route": "business/tips-program-flow",
       "status": "pending-full-review",
       "evidence": "docs/rewrite-status.md#회사-운영-흐름-시범-tips-흐름-2026-12-12"
+    },
+    {
+      "route": "business/equity-round-dilution",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/investment-terms-stock-options",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/government-rnd-consortium-vouchers",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/policy-finance-runway",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/b2b-contract-to-cash",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/public-procurement-flow",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/corporate-governance-filings",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "business/corporate-tax-calendar-credits",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
     }
   ]
 }

@@ -42,7 +42,15 @@ export const SUBCATEGORY_ARTICLE_CURRICULA: Readonly<
     "dc-incident-response",
   ],
   "business-company": [
+    "equity-round-dilution",
     "tips-program-flow",
+    "investment-terms-stock-options",
+    "government-rnd-consortium-vouchers",
+    "policy-finance-runway",
+    "b2b-contract-to-cash",
+    "public-procurement-flow",
+    "corporate-governance-filings",
+    "corporate-tax-calendar-credits",
   ],
   "cloud-devops": [
     "devops-cicd-pipeline-operations",
