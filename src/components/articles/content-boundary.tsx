@@ -1,5 +1,6 @@
 import {
   EDITORIAL_BOUNDARIES,
+  type EditorialBoundary,
   type EditorialBoundaryKey,
 } from "@/content/editorial-ownership";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -20,7 +21,8 @@ export default function ContentBoundary({
 }: {
   article: EditorialBoundaryKey;
 }) {
-  const boundary = EDITORIAL_BOUNDARIES[article];
+  // 1천 편이 넘는 리터럴 유니언을 그대로 두면 map 호출에서 TS2590이 난다. 공통 interface로 넓혀 읽는다.
+  const boundary: EditorialBoundary = EDITORIAL_BOUNDARIES[article];
   const displayTitle = boundary.title.replace(
     /\s*글이 소유하는 범위$/u,
     "에서 다루는 범위",
