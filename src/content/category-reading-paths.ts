@@ -52,13 +52,19 @@ export const CATEGORY_READING_PATHS: Readonly<
         subcategories: ["cloud-kubernetes"],
       },
       {
-        eyebrow: "05 · AWS",
+        eyebrow: "05 · DevOps 운영",
+        title: "코드가 사용자에게 가는 길을 운영하기",
+        description: "파이프라인·배포 변경·IaC와 비용·관측과 온콜·날짜가 되면 터지는 것·AI 운영 자동화와 보안을 실제 사고와 비용 계산으로 봅니다.",
+        subcategories: ["cloud-devops"],
+      },
+      {
+        eyebrow: "06 · AWS",
         title: "기초에서 설계·개발·CloudOps로",
         description: "CLF-C02 뒤 SAA-C03 또는 DVA-C02·SOA-C03을 목표 직무에 맞춰 고릅니다.",
         subcategories: ["cloud-aws"],
       },
       {
-        eyebrow: "06 · Azure",
+        eyebrow: "07 · Azure",
         title: "기초에서 관리·AI 개발·설계·DevOps로",
         description: "AZ-900 뒤 AZ-104를 실습하고 AI-200, AZ-305 또는 AZ-400을 목표 직무에 맞춰 고릅니다.",
         subcategories: ["cloud-azure"],
@@ -568,7 +574,15 @@ export const CATEGORY_READING_PATHS: Readonly<
       ]
     },
     {
-      "eyebrow": "03 · 실행 모델",
+      "eyebrow": "03 · 데이터센터 운영",
+      "title": "인수 뒤 전기·열·랙·장애를 운영하기",
+      "description": "전기가 들어오는 경로에서 요금·냉각·랙 앞 작업·장애 대응까지, 장비가 들어온 뒤 운영자가 매일 판단하는 것을 전기가 흐르는 방향으로 따라갑니다.",
+      "subcategories": [
+        "hw-dc-ops"
+      ]
+    },
+    {
+      "eyebrow": "04 · 실행 모델",
       "title": "CUDA·HIP 실행과 메모리 요청",
       "description": "같은 원소의 번호와 주소를 thread·warp 또는 wave에서 추적하고, register·shared memory·LDS·HBM의 역할을 구분합니다.",
       "subcategories": [
@@ -576,7 +590,7 @@ export const CATEGORY_READING_PATHS: Readonly<
       ]
     },
     {
-      "eyebrow": "04 · 특화 가속",
+      "eyebrow": "05 · 특화 가속",
       "title": "MSM·NTT·증명 파이프라인",
       "description": "수학 연산의 병렬성을 kernel에 배치하고 CPU·GPU 경계 비용까지 포함해 성능을 측정합니다.",
       "subcategories": [
@@ -584,7 +598,7 @@ export const CATEGORY_READING_PATHS: Readonly<
       ]
     },
     {
-      "eyebrow": "05 · 가속기 설계",
+      "eyebrow": "06 · 가속기 설계",
       "title": "PE 한 칸에서 시스톨릭 배열까지",
       "description": "GPU가 소프트웨어로 만드는 재사용을 이번에는 RTL 배선 자체로 만듭니다. 실제 오픈소스 NPU 저장소를 코드 단위로 추적합니다.",
       "subcategories": [

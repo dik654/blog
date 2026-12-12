@@ -38,6 +38,12 @@ const cloud: Category = {
       })),
     },
     {
+      slug: "cloud-devops",
+      name: "DevOps 운영",
+      description: "CI/CD·배포 변경·IaC 비용·관측과 온콜·만료되는 것들·AI 운영 자동화와 보안을 운영 판단과 실제 사고로 봅니다.",
+      icon: "🔁",
+    },
+    {
       slug: "cloud-aws",
       name: "AWS Certification",
       description: "CLF-C02·SAA-C03·DVA-C02·SOA-C03의 공식 범위와 선택 기준입니다.",

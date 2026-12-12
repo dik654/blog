@@ -42,6 +42,12 @@ const gpu: Category = {
           description: "B300 128 GPU 설계·호환성·스케줄러·스토리지·전력·검수, NCA-AIIO",
           icon: "🧱",
         },
+        {
+          slug: "hw-dc-ops",
+          name: "Data Center Operations",
+          description: "인수 뒤 운영: 수전·전력 요금·냉각·랙 앞 작업·장애 대응",
+          icon: "🔌",
+        },
       ],
     },
     {
