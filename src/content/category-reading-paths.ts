@@ -212,7 +212,7 @@ export const CATEGORY_READING_PATHS: Readonly<
       { eyebrow: "02 · 관계", title: "브랜드와 공급망", description: "가맹본부·점주·제조업체 사이의 수입과 통제권을 나눕니다.", subcategories: ["business-network"] },
       { eyebrow: "03 · 회사", title: "회사 운영 흐름", description: "투자·정부 사업·계약·세금이 회사 안에서 지분·현금·의무로 바뀌는 순서를 따라갑니다.", subcategories: ["business-company"] },
     ],
-    featuredArticles: ["business-model-cashflow", "shop-unit-economics", "shop-site-selection", "shop-fitout-and-opening", "shop-daily-operations", "franchise-incentives", "supply-chain-bargaining"],
+    featuredArticles: ["business-model-cashflow", "shop-unit-economics", "shop-site-selection", "shop-fitout-and-opening", "shop-daily-operations", "franchise-incentives", "supply-chain-bargaining", "tips-program-flow"],
   },
   property: {
     title: "공간을 쓰고, 넘기고, 돌려주는 순서",

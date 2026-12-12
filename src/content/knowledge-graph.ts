@@ -43771,6 +43771,76 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "사내 AI가 부르는 MCP 도구를 등록 승인과 사용 승인으로 나눠 따로 검토하고, Gateway는 호출자를 인증하고 실제 일을 하는 서비스가 호출마다 그 사용자의 권한을 다시 인가하게 하는 권한 통제입니다. 쓰기 권한이 있는 도구는 등록을 제한합니다.",
     canonicalHref: "/cs/cloud/ai-security-operations#operations",
   },
+  "biz-tips-grant-without-dilution": {
+    id: "biz-tips-grant-without-dilution",
+    kind: "concept",
+    domain: "economics",
+    label: "지분을 내주지 않는 정부 출연금",
+    aliases: ["Government grant versus equity dilution"],
+    definition:
+      "지분 투자는 새 주식을 발행해 기존 주주 몫을 줄이는 대가로 돈을 받고, 정부 출연금은 주식을 발행하지 않는 대신 계획대로 쓰고 정산한다는 규칙을 받는다는 구분입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#small-case",
+  },
+  "biz-tips-private-first-screening": {
+    id: "biz-tips-private-first-screening",
+    kind: "method",
+    domain: "economics",
+    label: "민간 선투자 뒤 정부 연구비 매칭",
+    aliases: ["Private-first screening for government R&D"],
+    definition:
+      "정부가 지정한 민간 투자사가 먼저 자기 돈을 투자하고 추천한 회사만 정부 평가에 올리는 구조입니다. 정부는 잃을 돈이 있는 쪽의 판단을 첫 거름망으로 빌리고, 그 투자가 취소되면 지원 근거도 사라집니다.",
+    canonicalHref: "/economics/business/tips-program-flow#why-two",
+  },
+  "biz-tips-ownership-floor-ceiling": {
+    id: "biz-tips-ownership-floor-ceiling",
+    kind: "concept",
+    domain: "economics",
+    label: "창업팀 지분 하한과 투자사 지분 상한",
+    aliases: ["Founder ownership floor and operator ownership cap"],
+    definition:
+      "창업팀 구성원이 60% 이상을 갖고 추천 투자사 합계가 30% 이하여야 한다는 지분 조건을 추천 마감일부터 협약일까지 유지하게 하는 규칙입니다. 투자사의 사실상 지배를 막고 창업팀의 동기를 지킵니다.",
+    canonicalHref: "/economics/business/tips-program-flow#why-two",
+  },
+  "biz-tips-matching-share-budget": {
+    id: "biz-tips-matching-share-budget",
+    kind: "method",
+    domain: "economics",
+    label: "정부 몫 75%와 회사 몫 25%의 연구비 계산",
+    aliases: ["Government and company R&D cost share"],
+    definition:
+      "정부 몫이 총 연구개발비의 75% 이내라는 조건에서 받고 싶은 정부 금액을 0.75로 나눠 총액을 정하고, 그 차이를 회사가 현금과 현물로 채우는 계산입니다. 현물 인건비도 회사 통장에서 나갑니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-rnd-settlement-recovery": {
+    id: "biz-tips-rnd-settlement-recovery",
+    kind: "concept",
+    domain: "economics",
+    label: "국가연구개발비 정산과 회수 대상",
+    aliases: ["National R&D settlement and recovery"],
+    definition:
+      "과제 단계가 끝나면 쓴 돈을 계획과 증빙에 맞춰 확인하고 직접비 잔액, 기준 밖 사용액, 영리기관의 간접비 잔액, 내지 않은 회사 몫 상당액을 돌려받는 국가연구개발혁신법 시행령의 절차입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-government-royalty-cap": {
+    id: "biz-tips-government-royalty-cap",
+    kind: "metric",
+    domain: "economics",
+    label: "정부납부기술료와 상한",
+    aliases: ["Government technology fee cap"],
+    definition:
+      "정부 연구비로 만든 성과가 수익을 내면 실시 수익에 기술기여도를 곱한 값의 일정 비율(중소기업 2.5%)을 내되, 정부 몫의 일정 비율(중소기업 10%)을 상한으로 두고 정해진 기간에만 내는 금액입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-rejection-cancellation-outcome": {
+    id: "biz-tips-rejection-cancellation-outcome",
+    kind: "concept",
+    domain: "economics",
+    label: "미선정과 투자 취소 때 남는 것",
+    aliases: ["Outcome after rejection versus investment cancellation"],
+    definition:
+      "정부 평가에서 떨어지면 이미 맺은 투자 계약의 돈과 지분이 남고, 선정 뒤 투자 계약이 취소되면 정부 연구비 지급이 멈추고 선정이 취소된다는 구분입니다. 계약서의 별도 조항이 남는 것을 바꿉니다.",
+    canonicalHref: "/economics/business/tips-program-flow#limits",
+  },
 };
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -89595,6 +89665,48 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aisec-mcp-permission-control",
     relation: "extends",
     reason: "에이전트의 승인과 격리를 나누는 원리를 MCP 도구의 등록과 사용 승인, 인증과 인가의 분리로 넓힙니다.",
+  },
+  {
+    from: "working-capital-gap",
+    to: "biz-tips-grant-without-dilution",
+    relation: "constrains",
+    reason: "출연금은 지분을 가져가지 않지만 일상 지출에 쓸 수 없어 운전자금 간격을 메우는 돈으로 세지 않습니다.",
+  },
+  {
+    from: "biz-tips-grant-without-dilution",
+    to: "biz-tips-private-first-screening",
+    relation: "prerequisite",
+    reason: "투자사가 지분을 받고 먼저 돈을 넣는 이유를 보려면 지분 투자와 출연금이 서로 다른 대가를 치른다는 구분이 먼저 필요합니다.",
+  },
+  {
+    from: "biz-tips-private-first-screening",
+    to: "biz-tips-ownership-floor-ceiling",
+    relation: "constrains",
+    reason: "민간 투자사가 먼저 지분을 받는 구조라서 그 지분이 회사를 지배하지 못하도록 상한과 창업팀 하한이 붙습니다.",
+  },
+  {
+    from: "biz-tips-grant-without-dilution",
+    to: "biz-tips-matching-share-budget",
+    relation: "extends",
+    reason: "지분을 내주지 않는 대가 가운데 하나가 회사도 총액의 25% 이상을 함께 걸어야 한다는 매칭 조건입니다.",
+  },
+  {
+    from: "biz-tips-matching-share-budget",
+    to: "biz-tips-rnd-settlement-recovery",
+    relation: "prerequisite",
+    reason: "정산은 계획서의 총액과 회사 몫을 기준으로 남은 돈과 내지 않은 몫을 찾으므로 매칭 계산이 먼저 서야 합니다.",
+  },
+  {
+    from: "biz-tips-rnd-settlement-recovery",
+    to: "biz-tips-government-royalty-cap",
+    relation: "contrasts",
+    reason: "정산은 과제 기간의 지출을 되돌리는 절차이고 기술료는 과제 뒤 성과의 수익 일부를 내는 의무라 시점과 기준이 다릅니다.",
+  },
+  {
+    from: "biz-tips-private-first-screening",
+    to: "biz-tips-rejection-cancellation-outcome",
+    relation: "produces",
+    reason: "투자 계약이 정부 평가보다 먼저 맺어지므로 미선정이면 투자가 남고, 선정 뒤 투자가 취소되면 정부 지원의 전제가 사라집니다.",
   },
 ];
 

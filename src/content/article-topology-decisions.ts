@@ -4612,6 +4612,15 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·Viz·연습문제가 하루 1,000건, 두 갈래 10/990, 세 갈래 10/40/950, 보류 40건 × 5분 = 200분, 950건 × 30일 = 28,500건과 약 28건, 10% 표본 약 2.85건과 46%·17%를 같은 값으로 쓰는지로 판정한다.",
   },
+  "business/tips-program-flow": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "정부 연구비 8억 원을 받으면 회사에 무엇이 생기는가라는 질문 하나를 투자, 추천, 평가, 협약, 정산, 기술료 순서로 따라가는 글이다. 지분표, 다섯 개의 문, 2년 장부, 원문, 점검표가 같은 회사와 같은 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 900,000주, 18억 원·2억 원 → 2,000원·100,000주·10%/90%, 8억 원 → 0%와 28.6%/64.3%, 10.67억·2.67억·0.27억 원, 30.8%, 2,300만 원, 1,500만·8,000만 원을 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4619,6 +4628,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
  * 개념 소유권이 바뀌면 topology audit가 stale decision으로 되돌립니다.
  */
 export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
+  "business/tips-program-flow": "43528e8a7dd9d175",
   "cloud/ai-security-operations": "058128dd6eb5be34",
   "cloud/aiops-incident-automation": "de258c1ffe560f41",
   "cloud/deploy-change-management": "934f5a997fcf8646",

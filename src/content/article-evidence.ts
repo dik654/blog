@@ -23341,4 +23341,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "현장 자료", label: "토스 GUARDIANS 26 · \"이거 AI로 해도 돼요?\"에 답하는 보안 (발표 영상)", href: "https://www.youtube.com/watch?v=Wof9PM46RRs", note: "MCP 인증과 인가 분리, 등록·사용 승인 분리와 CUD 등록 제한, 도구 설명 불일치, 가드레일 74% 통과. 발표 내용" },
     { kind: "보충 읽기", label: "Hacker News · We should all be using dependency cooldowns 토론", href: "https://news.ycombinator.com/item?id=46005111", note: "쿨다운이 급한 패치마다 예외 요청을 만든다는 반대 의견과 반론(경험담)" },
   ],
+  "business/tips-program-flow": [
+    { kind: "공식 문서", label: "중소벤처기업부 공고 제2026-40호 · 2026년 팁스(TIPS) 창업기업 지원계획 공고 (2026.1.26.)", href: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310", note: "일반 트랙 2년 8억 원, 정부 75%·기관 25%, 운영사 2억 원(비수도권 1억 원)·30% 이하, 창업팀 60%, 퇴직연금, 제외 기준, 투자 취소 시 지급 중단의 근거" },
+    { kind: "공식 법령", label: "국가연구개발혁신법 (시행 2026.10.2., 제32조 개정분 2027.3.16.)", href: "https://www.law.go.kr/법령/국가연구개발혁신법", note: "제13조 통합정보시스템·정산 3개월, 제16조 성과 소유, 제32조 참여 제한·제재부가금(10년·5배 → 20년·30배)의 근거" },
+    { kind: "공식 법령", label: "국가연구개발혁신법 시행령 (시행 2026.7.28.)", href: "https://www.law.go.kr/법령/국가연구개발혁신법시행령", note: "제19조 기관부담, 제26조 회수 대상, 제38조·제39조 기술료 2.5/5/10%와 상한 10/20/40%, 5년 또는 7년의 근거" },
+    { kind: "공식 법령", label: "벤처투자 촉진에 관한 법률 제52조의2 (2026.9.29. 신설, 시행 2027.3.30.)", href: "https://www.law.go.kr/법령/벤처투자촉진에관한법률", note: "불공정 계약조건과 부분 무효. 미선정 시 상환 조항의 효력을 단정하지 않는 근거" },
+    { kind: "공식 법령", label: "근로자퇴직급여 보장법 제5조 (시행 2026.9.18.)", href: "https://www.law.go.kr/법령/근로자퇴직급여보장법", note: "신설 사업장의 1년 안 퇴직연금 설정 의무. 공고의 퇴직연금 조건과 같은 방향이라는 해석의 근거" },
+    { kind: "공식 법령", label: "상법 제418조 제2항 (시행 2026.9.10.)", href: "https://www.law.go.kr/법령/상법", note: "주주 아닌 투자사에 신주를 배정할 때 정관 근거와 경영상 목적이 필요하다는 근거" },
+    { kind: "공식 법령", label: "조세특례제한법 제10조 (시행 2026.9.18.)", href: "https://www.law.go.kr/법령/조세특례제한법", note: "중소기업 일반 연구·인력개발비 세액공제 25%. 정부 연구비와의 중복 처리는 확인하지 않음" },
+  ],
 };

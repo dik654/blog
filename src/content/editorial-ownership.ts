@@ -30739,6 +30739,24 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "model-boundary", rule: "프리프린트 단일 시나리오와 피싱 판정 실험의 비율은 방향을 보이는 숫자로만 쓰고 다른 관제 환경의 미탐률로 옮기지 않습니다." },
     ],
   },
+  "tips-program-flow": {
+    title: "TIPS 흐름 글이 소유하는 범위",
+    owns: [
+      "민간 투자사 선투자와 추천, 사전 검토, 평가, 협약으로 이어지는 정부 연구비 매칭 순서",
+      "지분 투자와 정부 출연금의 대가 비교, 창업팀 60%와 운영사 30% 지분 선",
+      "정부 75%와 회사 25% 매칭 계산, 국가연구개발비 정산·회수 대상, 정부납부기술료와 상한",
+      "미선정과 선정 뒤 투자 취소에서 회사에 남는 것",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "금액, 비율, 자격은 2026년 중소벤처기업부 공고 원문 기준으로만 쓰고 해마다 바뀐다는 점을 밝힙니다." },
+      { kind: "primary-source", rule: "정산·회수·기술료·제재는 국가연구개발혁신법과 시행령의 조항 번호와 시행일로 씁니다." },
+      { kind: "project-claim", rule: "제도의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "주식 수, 회사 가치, 잔액, 매출, 기술기여도는 계산을 위한 가정입니다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

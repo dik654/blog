@@ -529,3 +529,80 @@ sweep은 `--base`의 서버가 `/blog` 아래에서 `dist`를 내야 하므로 `
 - 빌드 결과물을 `/blog` 아래에서 띄운 sweep: 새 글 전체 검사(장면 넘김 포함) 1 route × 2 viewport 실패 0, `--entry-only` 4 route(새 글·`datacenter-site-readiness`·`nvidia-nca-aiio-study-guide`·`kubernetes-concept-map`) 실패 0. Viz 3개 모두 장면 넘김 frame·버튼 변화 0px, 390px에서 viewport 안.
 - 전체 카탈로그 `--entry-only` sweep(약 10분)은 시범에서 돌리지 않았다. 통합 단계에서 한 번 돌린다.
 - 시범 전체 걸린 시간: 11:23 시작 → 11:50경 커밋, 약 30분(build·감사 대기 약 9분 포함).
+
+---
+
+## 7. 회사 흐름 묶음(business-company) 시범에서 배운 것 (2026-12-12, `business/tips-program-flow`)
+
+커밋: 사전 단계 `6e281cfa9`(하위분류·읽기 경로 stage), 시범 글 커밋(이 절과 같은 커밋). 근거 노트는
+`docs/company-operations-research-2026-12-12/01~03`(각 노트 끝 "확인 결과" 절 우선).
+
+### 7.1 hw/cloud와 다른 점
+
+| 항목 | hw/cloud(6절) | business-company |
+|---|---|---|
+| 대분류 | `cs` | **`economics`** |
+| 소스 폴더 | `src/pages/articles/hw/`, `cloud/` | `src/pages/articles/business/<slug>.tsx` + `business/<slug>/{Opening,Mechanism,Field,Limits}.tsx`, `viz/` |
+| 카탈로그 | `src/content/gpu/articlesHw.ts`, `cloud/articles.ts` | `src/content/business/articles.ts`, `subcategory: "business-company"`, `CATALOG.after`는 앞 글 slug(첫 글은 `supply-chain-bargaining`) |
+| route key(LEARNING·EVIDENCE·TOPOLOGY·fingerprint·장부) | `gpu/<slug>`, `cloud/<slug>` | `business/<slug>` (대분류 없음) |
+| 공개 href(`canonicalHref`, `<Link to>`, `reuses.href`) | `/cs/gpu/...` | **`/economics/business/<slug>#<id>`** |
+| concept `domain` | `computer-science` | **`economics`**(기존 business concept와 같음). physics 등과 달리 `scientificGrounding` 불필요 |
+| concept id | 자유 | 묶음 공통 접두사 `biz-`, 글마다 `biz-<짧은 이름>-` (이 글은 `biz-tips-`) |
+| 검사 명령 | `scripts/check-article.sh gpu/<slug>` | `scripts/check-article.sh business/<slug> --full` (소스 폴더와 route 앞부분이 같아 find 우회도 필요 없음) |
+| 근거 레일 `kind` | 공식 약관·공식 규격 등 | 공고는 `공식 문서`, 법령은 `공식 법령`(유니온에 `공식 공고`는 없다) |
+| 근거 링크 | 원문 PDF | 법령은 `https://www.law.go.kr/법령/<법령명>`(띄어쓰기 없이) 형식이 안정적. 공고는 부처 공고 게시판 |
+| 기존 business 글 형식 | — | 기존 7편은 `FlowRail`·`ReviewPrompts`·`SourceApplication`(world-systems) 공용 컴포넌트와 `data-stage-bridge` 문단을 쓰지만, 새 묶음은 **6절 시범 형식(절 파일 4개, PROSE 상수, CalculationWalkthrough, TermBreakdown, CitationBlock)** 을 그대로 써도 감사가 모두 통과한다 |
+
+### 7.2 걸린 감사와 해결
+
+- 사전 단계: 글 0편인 `business-company`를 subcategory·stage에 넣어도 order·reading·architecture-flow·teach-coverage·topology 모두 통과. `featuredArticles`와 커리큘럼은 글과 같은 커밋에 넣었다(없는 slug를 featured에 넣지 않으려고).
+- 본문·등록: `check-article.sh --full`과 정적 감사 17개가 **첫 실행에 모두 통과**했다. 6.3 문장 규칙(문단 250자 안, `·` 4개 이하, 계산은 CW+Viz가 있는 절에만)을 처음부터 지킨 덕이다.
+- 자기 실수 하나: zsh에서 `npm run -s $c`처럼 변수로 명령을 넘기면 단어로 나뉘지 않아 감사가 0초에 rc=1로 끝난다. 감사 반복문은 `bash -c '…'` 안에서 돌린다(감사 실패가 아니다).
+- CitationBlock: 공고·법령 원문 문구를 노트에 그대로 옮겨 두지 않았으므로 `<q>` 인용 대신 "조항 위치 + 무엇의 근거인지"만 적었다. 원문 문구를 지어내지 않는다. 문구를 인용하려면 작업자가 원문을 직접 열어 확인한 뒤 짧게 넣는다.
+- 장부 상태: 브라우저 sweep을 돌리지 않았으므로 `post-checkpoint-routes.json`에 `pending-full-review`로 넣었다. 통합 단계에서 build·sweep 뒤 `reviewed-local`로 올린다.
+
+### 7.3 이 글이 소유한 concept (나머지 8편이 `assumedKnowledge`로 재사용 가능)
+
+| id | label | 재사용할 글 |
+|---|---|---|
+| `biz-tips-grant-without-dilution` | 지분을 내주지 않는 정부 출연금 | 투자 라운드·정책금융(지분/부채/출연 비교) |
+| `biz-tips-private-first-screening` | 민간 선투자 뒤 정부 연구비 매칭 | 모태펀드·액셀러레이터 |
+| `biz-tips-ownership-floor-ceiling` | 창업팀 지분 하한과 투자사 지분 상한 | 투자 계약·캡테이블 |
+| `biz-tips-matching-share-budget` | 정부 몫 75%와 회사 몫 25%의 연구비 계산 | 정부 R&D·바우처 |
+| `biz-tips-rnd-settlement-recovery` | 국가연구개발비 정산과 회수 대상 | 정부 R&D(주관·참여기관, 비목) |
+| `biz-tips-government-royalty-cap` | 정부납부기술료와 상한 | 정부 R&D 성과·사업화 |
+| `biz-tips-rejection-cancellation-outcome` | 미선정과 투자 취소 때 남는 것 | 투자 계약 조항 |
+
+선수로 쓴 기존 concept: `working-capital-gap`(`business/business-model-cashflow#need`). 같은 subcategory 안에서 위 concept를
+선수로 쓰는 글은 커리큘럼에서 이 글 뒤에 와야 한다(`audit:order`). 이 글은 **일반 희석 계산(프리/포스트머니, 옵션 풀)을 concept로
+소유하지 않았다** — 투자 라운드 글이 소유하면 된다. 그 글을 이 글보다 앞에 두려면 이 글이 그 concept를 선수로 쓰지 않으므로 순서 충돌이 없다.
+
+### 7.4 나머지 8편 작업자 지시
+
+**파일**: `src/pages/articles/business/<slug>.tsx`(머리 주석에 근거 노트 절과 공유 숫자) + `business/<slug>/{Opening,Mechanism,Field,Limits}.tsx` + `business/<slug>/viz/*Viz.tsx` 3개 + `src/content/registrations/<slug>.ts`. 템플릿은 `src/pages/articles/business/tips-program-flow*`와 `docs/ops-articles-templates/tips-program-flow.registration.ts.txt`.
+
+**등록 형식**: 7.1 표의 business 열. `CATALOG.file: "src/content/business/articles.ts"`, `subcategory: "business-company"`, `CATALOG.after`는 커리큘럼상 앞 글 slug. concept id는 `biz-<글 약칭>-…`, label은 한국어 + alias는 영어로 짝지어 전역 유일 충돌을 피한다. `TOPOLOGY` 판정 포함(10절이면 split-review).
+
+**배치안(제안, 노트 절 기준)** — 오케스트레이터가 slug·순서를 확정한다.
+
+| 제안 slug | 근거 | 다루는 질문 | 선수 concept 후보 |
+|---|---|---|---|
+| `equity-round-dilution` | 01 §1·2 | 프리/포스트머니, 옵션 풀, 보통주·RCPS·CB·조건부지분인수계약 | `biz-tips-grant-without-dilution` |
+| `investment-terms-stock-options` | 01 §3·4 | 투자계약·주주간계약 조항, 52조의2, 스톡옵션·베스팅·세금 | `biz-tips-ownership-floor-ceiling`, 위 글의 희석 concept |
+| `policy-finance-runway` | 01 §6·7·9 | 모태펀드 GP/LP, 보증·정책자금, 런웨이·다운라운드 | `biz-tips-private-first-screening`, `working-capital-gap` |
+| `b2b-contract-to-cash` | 02 §1·2·3 | 리드→계약→검수→세금계산서→회수, MSA/SLA, SaaS 매출 인식 | `working-capital-gap`, `gross-net-revenue` |
+| `public-procurement-flow` | 02 §4 | 나라장터, 보증금, 지체상금, 과업 변경 | 위 글의 계약 concept |
+| `government-rnd-consortium-vouchers` | 02 §5·6 | 주관·공동·위탁기관, 비목, 3책5공, 바우처 | `biz-tips-matching-share-budget`, `biz-tips-rnd-settlement-recovery`, `biz-tips-government-royalty-cap` |
+| `corporate-governance-filings` | 03 §1·2 | 정관·이사회·주총·등기 2주·외부감사 기준 | (투자 라운드 글의 신주 발행 concept) |
+| `corporate-tax-calendar-credits` | 03 §3·4·5 | 세금 달력, 연구개발 세액공제·연구소, 퇴직급여·4대보험 | `biz-tips-matching-share-budget`(정부 연구비와 세액공제 구분) |
+
+해외 매출(02 §7)과 엑시트(01 §8)는 위 8편에 넣지 못했다. 필요하면 `b2b-contract-to-cash`의 limits·ProgressiveDetail이나 `policy-finance-runway`에 붙인다.
+
+**쓰기 규칙 추가분**
+- 항목마다 "왜 그렇게 하나"를 본문에 둔다. 노트에 이유가 없으면 (해석)으로 표시하고 단정하지 않는다(이 글은 3년 인정 기간·간접비 회수·퇴직연금 조건의 이유를 해석으로 표시했다).
+- 확인 못 한 값(노트의 "확인 못 한 값" 목록)은 본문 limits 절에 "이번에 원문으로 대조하지 못했다"로 밝힌다.
+- 첫 절 둘째 문단에 "법률·세무 자문이 아니라 공고·법령 기준 일반 흐름"이라는 문장을 둔다. 기준일(2026-12-12)과 관할(한국)은 source 절 첫 문단에.
+- 회사·개인 실명, 특정 회사 내부 정보는 쓰지 않는다. 사례 회사는 주식 수·금액 모두 (가정).
+- 운영 절(6)은 hw/cloud의 여섯 증거를 비즈니스 판으로 바꿔 쓴다: "이 말이 나오면 먼저 확인할 것" `<ol>`, `(예시 출력)` `<pre>` 정상·고장 2개(지분표·장부·달력 등), 실패 추적 `<ol>`(증상→원인→격리→복구→재발 방지), 기간별 점검표 `<ol>`.
+
+**병렬화**: 8편은 서로 다른 노트 절을 쓰므로 concept id 예약(3.3의 2)만 끝내면 4~6 worktree로 동시에 돌릴 수 있다. 이 글의 concept를 선수로 쓰는 `government-rnd-consortium-vouchers`·`corporate-tax-calendar-credits`·`investment-terms-stock-options`는 이 커밋에서 분기한다. `investment-terms-stock-options`가 `equity-round-dilution`의 concept를 쓰면 둘을 같은 작업자에게 주거나 앞 글을 먼저 끝낸다. 통합 단계는 6.4와 같다(커리큘럼 `business-company` 9편, fingerprint 9줄, 장부 9줄, `--write` 2개, 전체 감사·build·sweep).

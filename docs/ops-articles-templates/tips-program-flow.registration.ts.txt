@@ -1,0 +1,282 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "biz-tips-grant-without-dilution": {
+    id: "biz-tips-grant-without-dilution",
+    kind: "concept",
+    domain: "economics",
+    label: "지분을 내주지 않는 정부 출연금",
+    aliases: ["Government grant versus equity dilution"],
+    definition:
+      "지분 투자는 새 주식을 발행해 기존 주주 몫을 줄이는 대가로 돈을 받고, 정부 출연금은 주식을 발행하지 않는 대신 계획대로 쓰고 정산한다는 규칙을 받는다는 구분입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#small-case",
+  },
+  "biz-tips-private-first-screening": {
+    id: "biz-tips-private-first-screening",
+    kind: "method",
+    domain: "economics",
+    label: "민간 선투자 뒤 정부 연구비 매칭",
+    aliases: ["Private-first screening for government R&D"],
+    definition:
+      "정부가 지정한 민간 투자사가 먼저 자기 돈을 투자하고 추천한 회사만 정부 평가에 올리는 구조입니다. 정부는 잃을 돈이 있는 쪽의 판단을 첫 거름망으로 빌리고, 그 투자가 취소되면 지원 근거도 사라집니다.",
+    canonicalHref: "/economics/business/tips-program-flow#why-two",
+  },
+  "biz-tips-ownership-floor-ceiling": {
+    id: "biz-tips-ownership-floor-ceiling",
+    kind: "concept",
+    domain: "economics",
+    label: "창업팀 지분 하한과 투자사 지분 상한",
+    aliases: ["Founder ownership floor and operator ownership cap"],
+    definition:
+      "창업팀 구성원이 60% 이상을 갖고 추천 투자사 합계가 30% 이하여야 한다는 지분 조건을 추천 마감일부터 협약일까지 유지하게 하는 규칙입니다. 투자사의 사실상 지배를 막고 창업팀의 동기를 지킵니다.",
+    canonicalHref: "/economics/business/tips-program-flow#why-two",
+  },
+  "biz-tips-matching-share-budget": {
+    id: "biz-tips-matching-share-budget",
+    kind: "method",
+    domain: "economics",
+    label: "정부 몫 75%와 회사 몫 25%의 연구비 계산",
+    aliases: ["Government and company R&D cost share"],
+    definition:
+      "정부 몫이 총 연구개발비의 75% 이내라는 조건에서 받고 싶은 정부 금액을 0.75로 나눠 총액을 정하고, 그 차이를 회사가 현금과 현물로 채우는 계산입니다. 현물 인건비도 회사 통장에서 나갑니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-rnd-settlement-recovery": {
+    id: "biz-tips-rnd-settlement-recovery",
+    kind: "concept",
+    domain: "economics",
+    label: "국가연구개발비 정산과 회수 대상",
+    aliases: ["National R&D settlement and recovery"],
+    definition:
+      "과제 단계가 끝나면 쓴 돈을 계획과 증빙에 맞춰 확인하고 직접비 잔액, 기준 밖 사용액, 영리기관의 간접비 잔액, 내지 않은 회사 몫 상당액을 돌려받는 국가연구개발혁신법 시행령의 절차입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-government-royalty-cap": {
+    id: "biz-tips-government-royalty-cap",
+    kind: "metric",
+    domain: "economics",
+    label: "정부납부기술료와 상한",
+    aliases: ["Government technology fee cap"],
+    definition:
+      "정부 연구비로 만든 성과가 수익을 내면 실시 수익에 기술기여도를 곱한 값의 일정 비율(중소기업 2.5%)을 내되, 정부 몫의 일정 비율(중소기업 10%)을 상한으로 두고 정해진 기간에만 내는 금액입니다.",
+    canonicalHref: "/economics/business/tips-program-flow#trace",
+  },
+  "biz-tips-rejection-cancellation-outcome": {
+    id: "biz-tips-rejection-cancellation-outcome",
+    kind: "concept",
+    domain: "economics",
+    label: "미선정과 투자 취소 때 남는 것",
+    aliases: ["Outcome after rejection versus investment cancellation"],
+    definition:
+      "정부 평가에서 떨어지면 이미 맺은 투자 계약의 돈과 지분이 남고, 선정 뒤 투자 계약이 취소되면 정부 연구비 지급이 멈추고 선정이 취소된다는 구분입니다. 계약서의 별도 조항이 남는 것을 바꿉니다.",
+    canonicalHref: "/economics/business/tips-program-flow#limits",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  {
+    from: "working-capital-gap",
+    to: "biz-tips-grant-without-dilution",
+    relation: "constrains",
+    reason: "출연금은 지분을 가져가지 않지만 일상 지출에 쓸 수 없어 운전자금 간격을 메우는 돈으로 세지 않습니다.",
+  },
+  {
+    from: "biz-tips-grant-without-dilution",
+    to: "biz-tips-private-first-screening",
+    relation: "prerequisite",
+    reason: "투자사가 지분을 받고 먼저 돈을 넣는 이유를 보려면 지분 투자와 출연금이 서로 다른 대가를 치른다는 구분이 먼저 필요합니다.",
+  },
+  {
+    from: "biz-tips-private-first-screening",
+    to: "biz-tips-ownership-floor-ceiling",
+    relation: "constrains",
+    reason: "민간 투자사가 먼저 지분을 받는 구조라서 그 지분이 회사를 지배하지 못하도록 상한과 창업팀 하한이 붙습니다.",
+  },
+  {
+    from: "biz-tips-grant-without-dilution",
+    to: "biz-tips-matching-share-budget",
+    relation: "extends",
+    reason: "지분을 내주지 않는 대가 가운데 하나가 회사도 총액의 25% 이상을 함께 걸어야 한다는 매칭 조건입니다.",
+  },
+  {
+    from: "biz-tips-matching-share-budget",
+    to: "biz-tips-rnd-settlement-recovery",
+    relation: "prerequisite",
+    reason: "정산은 계획서의 총액과 회사 몫을 기준으로 남은 돈과 내지 않은 몫을 찾으므로 매칭 계산이 먼저 서야 합니다.",
+  },
+  {
+    from: "biz-tips-rnd-settlement-recovery",
+    to: "biz-tips-government-royalty-cap",
+    relation: "contrasts",
+    reason: "정산은 과제 기간의 지출을 되돌리는 절차이고 기술료는 과제 뒤 성과의 수익 일부를 내는 의무라 시점과 기준이 다릅니다.",
+  },
+  {
+    from: "biz-tips-private-first-screening",
+    to: "biz-tips-rejection-cancellation-outcome",
+    relation: "produces",
+    reason: "투자 계약이 정부 평가보다 먼저 맺어지므로 미선정이면 투자가 남고, 선정 뒤 투자가 취소되면 정부 지원의 전제가 사라집니다.",
+  },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "business/tips-program-flow": {
+    entryNote:
+      "창업자 두 사람이 900,000주를 가진 회사가 투자사 2억 원과 정부 연구비 8억 원을 받는 사례로, 지분표와 연구비 계좌가 2년 동안 어떻게 바뀌는지 셉니다.",
+    coreIdea:
+      "투자사의 돈은 지분과 바꾸고 정부 연구비는 쓰는 규칙과 바꿉니다. 민간이 먼저 돈을 걸어야 정부 문이 열리고, 지분 선과 회사 몫, 정산과 기술료가 그 규칙을 이룹니다. 떨어지면 계약서대로 투자가 남습니다.",
+    assumedKnowledge: [
+      { id: "working-capital-gap", role: "정부 몫을 회사의 자유로운 현금으로 세지 않는 이유를 운전자금 간격으로 설명합니다." },
+    ],
+    introducedHere: [
+      { id: "biz-tips-grant-without-dilution", role: "2억 원은 지분 10%, 8억 원은 지분 0%라는 비교로 두 돈의 대가를 나눕니다." },
+      { id: "biz-tips-private-first-screening", role: "투자사가 먼저 돈을 넣고 추천해야 정부 평가가 열리는 순서를 설명합니다." },
+      { id: "biz-tips-ownership-floor-ceiling", role: "창업팀 60% 이상과 투자사 30% 이하를 협약일까지 유지하는 규칙을 계산합니다." },
+      { id: "biz-tips-matching-share-budget", role: "정부 8억 원에서 총액 약 10.67억 원과 회사 몫 약 2.67억 원을 거꾸로 셉니다." },
+      { id: "biz-tips-rnd-settlement-recovery", role: "2년 끝에 남은 돈과 잘못 쓴 돈이 회수되는 대상을 정리합니다." },
+      { id: "biz-tips-government-royalty-cap", role: "매출이 난 뒤 내는 기술료와 상한, 납부 기간을 계산합니다." },
+      { id: "biz-tips-rejection-cancellation-outcome", role: "떨어졌을 때와 선정 뒤 투자가 취소됐을 때 남는 것을 구분합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "biz-tips-grant-without-dilution",
+        sectionId: "small-case",
+        intuition: "투자는 회사의 한 조각을 팔아 받은 돈이고, 정부 출연금은 조각을 팔지 않는 대신 쓰는 법을 약속하고 받은 돈입니다.",
+        workedExample: "900,000주 회사가 프리머니 18억 원에 2억 원을 받으면 100,000주를 새로 내줘 10%가 나갑니다. 정부 8억 원은 새 주식이 없어 0%이고, 같은 돈을 프리 20억 원 투자로 받으면 28.6%가 나갑니다.",
+        boundary: "출연금도 회사 몫 25%와 정산, 기술료라는 대가가 있어 공짜가 아니고, 정부 몫은 일상 운영비로 쓸 수 없습니다.",
+      },
+      {
+        id: "biz-tips-private-first-screening",
+        sectionId: "why-two",
+        intuition: "정부가 모든 초기 회사를 직접 가려내기 어려우니, 자기 돈을 잃을 수 있는 투자사가 먼저 고른 회사를 받습니다.",
+        workedExample: "투자사가 2억 원 이상(비수도권 1억 원 이상)을 넣고 1년 추천 수 안에서 추천해야 서류 검토와 발표 평가가 열립니다. 추천 마감일 기준 3년 안의 투자만 인정됩니다.",
+        boundary: "선정 뒤 투자 계약이 취소되면 지급이 멈추고 선정도 취소됩니다. 금액과 인정 기간은 2026년 공고 기준이라 해마다 확인합니다.",
+      },
+      {
+        id: "biz-tips-ownership-floor-ceiling",
+        sectionId: "why-two",
+        intuition: "투자사가 회사를 사실상 가져가지 않고 창업팀이 주인으로 남아 일할 이유가 있는지를 숫자 두 개로 봅니다.",
+        workedExample: "창업팀 90%와 투자사 10%는 두 선을 지킵니다. 협약 전에 투자사가 같은 한 주 값으로 6억 원을 더 넣으면 투자사가 30.8%가 되어 평가와 상관없이 요건을 어깁니다.",
+        boundary: "선은 추천 마감일부터 협약일까지 유지되어야 하며, 창업팀 구성원의 범위와 계산 기준일은 그해 공고와 운영지침으로 확인합니다.",
+      },
+      {
+        id: "biz-tips-matching-share-budget",
+        sectionId: "trace",
+        intuition: "정부가 4분의 3까지만 대므로, 받고 싶은 정부 금액에서 거꾸로 총액과 회사가 얹을 몫을 셉니다.",
+        workedExample: "정부 8억 원을 0.75로 나누면 총액 약 10.67억 원이고 회사 몫은 약 2.67억 원입니다. 그중 현금은 약 0.27억 원 이상, 나머지 약 2.4억 원은 기존 인력 인건비 같은 현물입니다.",
+        boundary: "현금 비율의 분모와 시행령 별표의 비율 원문은 이 글에서 대조하지 못했고, 현물 인력은 참여율과 근무 기록이 맞아야 인정됩니다.",
+      },
+      {
+        id: "biz-tips-rnd-settlement-recovery",
+        sectionId: "trace",
+        intuition: "과제가 끝나면 남은 돈과 잘못 쓴 돈을 돌려주는 것까지가 정부 연구비를 받는 일입니다.",
+        workedExample: "직접비 잔액 2,000만 원과 과제와 무관하게 쓴 300만 원을 합친 2,300만 원이 회수되고, 기업은 간접비를 남겨도 회수 대상입니다(금액은 가정).",
+        boundary: "부정 사용은 회수 외에 참여 제한이나 제재부가금으로 이어질 수 있고, 그 상한은 2027년 3월 16일부터 20년과 30배로 오릅니다.",
+      },
+      {
+        id: "biz-tips-government-royalty-cap",
+        sectionId: "trace",
+        intuition: "정부 돈으로 만든 성과가 돈을 벌면 일부를 돌려주되, 기업이 질 부담의 끝을 미리 정해 둡니다.",
+        workedExample: "매출 20억 원, 기술기여도 30%면 한 해 1,500만 원입니다. 중소기업 상한은 정부 몫 8억 원의 10%인 8,000만 원이라 5년 같은 매출이면 7,500만 원으로 상한에 닿지 않습니다.",
+        boundary: "납부 기간은 첫 수익 다음 해부터 5년과 과제 종료 뒤 7년 중 먼저 끝나는 날까지이고, 상한액을 한 번에 내면 매출 자료 제출을 생략할 수 있습니다.",
+      },
+      {
+        id: "biz-tips-rejection-cancellation-outcome",
+        sectionId: "limits",
+        intuition: "정부 평가와 투자 계약은 따로 맺은 약속이라, 어느 쪽이 깨졌는지에 따라 회사에 남는 것이 다릅니다.",
+        workedExample: "평가에서 떨어지면 3절의 회사에는 2억 원과 투자사 지분 10%가 남습니다. 반대로 선정 뒤 투자 계약이 취소되면 정부 8억 원 지급이 멈춥니다.",
+        boundary: "투자 계약서에 미선정 시 상환이나 지분 조정 조항이 있으면 떨어진 날 새 의무가 생기며, 이런 조항의 효력은 시행일과 재원에 따라 단정할 수 없습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 두 돈의 대가", relation: "지분을 내주는 돈과 규칙을 받는 돈을 한 회사의 지분표로 나눕니다.", concepts: ["biz-tips-grant-without-dilution"] },
+      { label: "02 문과 선", relation: "민간이 먼저 걸어야 열리는 문과 지분의 두 선을 왜 두는지 봅니다.", concepts: ["biz-tips-private-first-screening", "biz-tips-ownership-floor-ceiling"] },
+      { label: "03 2년의 장부", relation: "회사 몫을 계산하고 끝에 돌려줄 돈과 성공 뒤 낼 돈을 셉니다.", concepts: ["biz-tips-matching-share-budget", "biz-tips-rnd-settlement-recovery", "biz-tips-government-royalty-cap"] },
+      { label: "04 떨어지거나 깨질 때", relation: "평가 탈락과 투자 취소에서 남는 것을 계약서와 함께 구분합니다.", concepts: ["biz-tips-rejection-cancellation-outcome"] },
+    ],
+    exercises: [
+      { level: "basic", question: "900,000주 회사가 프리머니 18억 원에 2억 원을 투자받으면 한 주 값, 새 주식 수, 투자사 지분은 얼마인가요?", answerChecklist: ["한 주 값 2,000원", "새 주식 100,000주", "투자사 10%, 창업팀 90%"], sectionId: "small-case", requiredConcepts: ["biz-tips-grant-without-dilution"] },
+      { level: "basic", question: "정부 연구비 8억 원과 같은 금액을 프리머니 20억 원 투자로 받는 경우의 지분 변화를 비교하세요.", answerChecklist: ["정부 연구비는 새 주식 0주라 지분 그대로", "투자로 받으면 새 투자자 28.6%", "창업팀 90%에서 64.3%로 내려감"], sectionId: "small-case", requiredConcepts: ["biz-tips-grant-without-dilution"] },
+      { level: "basic", question: "정부 연구비를 받으려는 회사가 정부 기관보다 투자사를 먼저 만나야 하는 이유는 무엇인가요?", answerChecklist: ["투자사가 2억 원 이상을 먼저 투자해야 추천 가능", "정부가 자기 돈을 건 민간의 판단을 첫 거름망으로 씀", "투자사마다 1년 추천 수가 정해져 있음"], sectionId: "why-two", requiredConcepts: ["biz-tips-private-first-screening"] },
+      { level: "basic", question: "창업팀 60% 이상과 투자사 30% 이하라는 두 선은 무엇을 막으려는 것이고 언제까지 지켜야 하나요?", answerChecklist: ["투자사의 사실상 지배를 막음", "창업팀의 동기를 지킴", "추천 마감일부터 협약일까지 유지"], sectionId: "why-two", requiredConcepts: ["biz-tips-ownership-floor-ceiling"] },
+      { level: "basic", question: "정부 몫 8억 원을 모두 받으려면 계획서 총액과 회사 몫, 그중 현금 하한은 얼마인가요?", answerChecklist: ["8억 원을 0.75로 나눠 약 10.67억 원", "회사 몫 약 2.67억 원", "현금 약 0.27억 원, 나머지는 현물"], sectionId: "trace", requiredConcepts: ["biz-tips-matching-share-budget"] },
+      { level: "basic", question: "정부 평가에서 떨어진 회사에는 무엇이 남고, 그 답을 최종적으로 확인할 문서는 무엇인가요?", answerChecklist: ["투자금 2억 원과 투자사 지분 10%가 남음", "투자 계약은 평가와 별개", "미선정 시 상환·지분 조정 조항이 있는지 계약서로 확인"], sectionId: "limits", requiredConcepts: ["biz-tips-rejection-cancellation-outcome"] },
+      { level: "advanced", question: "추천 마감 뒤 협약 전에 투자사가 같은 한 주 값으로 6억 원을 더 투자했습니다. 지분표와 요건 판정을 계산하세요.", answerChecklist: ["새 주식 300,000주로 전체 1,300,000주", "투자사 400,000주로 30.8%", "창업팀 69.2%로 하한은 지키지만 투자사 상한 위반", "후속 투자는 협약 뒤나 다른 투자자로 나눔"], sectionId: "operations", requiredConcepts: ["biz-tips-ownership-floor-ceiling"] },
+      { level: "advanced", question: "2년 뒤 직접비 2,000만 원이 남고 과제와 무관한 300만 원 지출이 있었습니다. 정산에서 돌려줄 돈과 추가로 위험한 것을 쓰세요.", answerChecklist: ["직접비 잔액과 기준 밖 사용액 2,300만 원 회수", "기업의 간접비 잔액도 회수 대상", "내지 않은 회사 몫 상당액도 회수", "부정 사용이면 참여 제한·제재부가금 가능"], sectionId: "source", requiredConcepts: ["biz-tips-rnd-settlement-recovery", "biz-tips-matching-share-budget"] },
+      { level: "advanced", question: "개발 제품이 매년 매출 20억 원, 기술기여도 30%를 낸다면 기술료는 얼마이고 상한과 납부 기간은 어떻게 작동하나요?", answerChecklist: ["한 해 1,500만 원(2.5%)", "상한은 정부 몫의 10%인 8,000만 원", "5년이면 7,500만 원으로 상한 미만", "첫 수익 다음 해부터 5년과 종료 뒤 7년 중 먼저 끝나는 날까지"], sectionId: "trace", requiredConcepts: ["biz-tips-government-royalty-cap"] },
+      { level: "advanced", question: "평가에서 떨어진 경우와 선정된 뒤 투자 계약이 취소된 경우를 회사에 남는 돈과 의무로 비교하세요.", answerChecklist: ["미선정은 투자금과 지분이 남음", "선정 뒤 투자 취소는 정부 연구비 지급 중단과 선정 취소", "민간 선투자가 정부 지원의 전제", "계약서의 별도 조항이 결과를 바꿈"], sectionId: "limits", requiredConcepts: ["biz-tips-rejection-cancellation-outcome", "biz-tips-private-first-screening"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "business/tips-program-flow": [
+    { kind: "공식 문서", label: "중소벤처기업부 공고 제2026-40호 · 2026년 팁스(TIPS) 창업기업 지원계획 공고 (2026.1.26.)", href: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310", note: "일반 트랙 2년 8억 원, 정부 75%·기관 25%, 운영사 2억 원(비수도권 1억 원)·30% 이하, 창업팀 60%, 퇴직연금, 제외 기준, 투자 취소 시 지급 중단의 근거" },
+    { kind: "공식 법령", label: "국가연구개발혁신법 (시행 2026.10.2., 제32조 개정분 2027.3.16.)", href: "https://www.law.go.kr/법령/국가연구개발혁신법", note: "제13조 통합정보시스템·정산 3개월, 제16조 성과 소유, 제32조 참여 제한·제재부가금(10년·5배 → 20년·30배)의 근거" },
+    { kind: "공식 법령", label: "국가연구개발혁신법 시행령 (시행 2026.7.28.)", href: "https://www.law.go.kr/법령/국가연구개발혁신법시행령", note: "제19조 기관부담, 제26조 회수 대상, 제38조·제39조 기술료 2.5/5/10%와 상한 10/20/40%, 5년 또는 7년의 근거" },
+    { kind: "공식 법령", label: "벤처투자 촉진에 관한 법률 제52조의2 (2026.9.29. 신설, 시행 2027.3.30.)", href: "https://www.law.go.kr/법령/벤처투자촉진에관한법률", note: "불공정 계약조건과 부분 무효. 미선정 시 상환 조항의 효력을 단정하지 않는 근거" },
+    { kind: "공식 법령", label: "근로자퇴직급여 보장법 제5조 (시행 2026.9.18.)", href: "https://www.law.go.kr/법령/근로자퇴직급여보장법", note: "신설 사업장의 1년 안 퇴직연금 설정 의무. 공고의 퇴직연금 조건과 같은 방향이라는 해석의 근거" },
+    { kind: "공식 법령", label: "상법 제418조 제2항 (시행 2026.9.10.)", href: "https://www.law.go.kr/법령/상법", note: "주주 아닌 투자사에 신주를 배정할 때 정관 근거와 경영상 목적이 필요하다는 근거" },
+    { kind: "공식 법령", label: "조세특례제한법 제10조 (시행 2026.9.18.)", href: "https://www.law.go.kr/법령/조세특례제한법", note: "중소기업 일반 연구·인력개발비 세액공제 25%. 정부 연구비와의 중복 처리는 확인하지 않음" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "tips-program-flow": {
+    title: "TIPS 흐름 글이 소유하는 범위",
+    owns: [
+      "민간 투자사 선투자와 추천, 사전 검토, 평가, 협약으로 이어지는 정부 연구비 매칭 순서",
+      "지분 투자와 정부 출연금의 대가 비교, 창업팀 60%와 운영사 30% 지분 선",
+      "정부 75%와 회사 25% 매칭 계산, 국가연구개발비 정산·회수 대상, 정부납부기술료와 상한",
+      "미선정과 선정 뒤 투자 취소에서 회사에 남는 것",
+    ],
+    reuses: [
+      { label: "운전자금 간격", href: "/economics/business/business-model-cashflow#need" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "금액, 비율, 자격은 2026년 중소벤처기업부 공고 원문 기준으로만 쓰고 해마다 바뀐다는 점을 밝힙니다." },
+      { kind: "primary-source", rule: "정산·회수·기술료·제재는 국가연구개발혁신법과 시행령의 조항 번호와 시행일로 씁니다." },
+      { kind: "project-claim", rule: "제도의 이유 가운데 원문에 없는 것은 (해석)으로 표시하고 법률·세무 판단처럼 단정하지 않습니다." },
+      { kind: "model-boundary", rule: "주식 수, 회사 가치, 잔액, 매출, 기술기여도는 계산을 위한 가정입니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "business/tips-program-flow": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-12",
+    rationale:
+      "정부 연구비 8억 원을 받으면 회사에 무엇이 생기는가라는 질문 하나를 투자, 추천, 평가, 협약, 정산, 기술료 순서로 따라가는 글이다. 지분표, 다섯 개의 문, 2년 장부, 원문, 점검표가 같은 회사와 같은 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·Viz·연습문제가 900,000주, 18억 원·2억 원 → 2,000원·100,000주·10%/90%, 8억 원 → 0%와 28.6%/64.3%, 10.67억·2.67억·0.27억 원, 30.8%, 2,300만 원, 1,500만·8,000만 원을 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/business/articles.ts",
+  after: "supply-chain-bargaining",
+  entry: {
+    slug: "tips-program-flow",
+    title: "TIPS 8억을 받으면 회사에 실제로 생기는 일",
+    subcategory: "business-company",
+    sections: [
+      { id: "overview", title: "1. 정부 연구비를 받으려는데 투자사부터 만나라고 합니다" },
+      { id: "black-box", title: "2. 네 당사자 사이로 지분, 현금, 연구비, 서류가 오갑니다" },
+      { id: "small-case", title: "3. 2억 원은 지분 10%를 가져가고 8억 원은 0%를 가져갑니다" },
+      { id: "why-two", title: "4. 문마다 규칙이 하나씩 있고, 규칙마다 이유가 있습니다" },
+      { id: "names", title: "5. 당사자와 돈에 공고와 법령의 이름을 붙입니다" },
+      { id: "trace", title: "6. 선정된 회사의 2년을 연구비 계좌로 따라갑니다" },
+      { id: "source", title: "7. 공고와 법령이 각각 정하는 것" },
+      { id: "operations", title: "8. 회의에서 먼저 확인할 것과 실제로 걸리는 자리" },
+      { id: "limits", title: "9. 떨어졌을 때 남는 것과 이 흐름이 답하지 못하는 것" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/business/tips-program-flow"),
+  } satisfies Article,
+};

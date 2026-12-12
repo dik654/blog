@@ -337,4 +337,22 @@ export const businessArticles: Article[] = [
   ],
     component: () => import("@/pages/articles/business/supply-chain-bargaining"),
   },
+  {
+    slug: "tips-program-flow",
+    title: "TIPS 8억을 받으면 회사에 실제로 생기는 일",
+    subcategory: "business-company",
+    sections: [
+      { id: "overview", title: "1. 정부 연구비를 받으려는데 투자사부터 만나라고 합니다" },
+      { id: "black-box", title: "2. 네 당사자 사이로 지분, 현금, 연구비, 서류가 오갑니다" },
+      { id: "small-case", title: "3. 2억 원은 지분 10%를 가져가고 8억 원은 0%를 가져갑니다" },
+      { id: "why-two", title: "4. 문마다 규칙이 하나씩 있고, 규칙마다 이유가 있습니다" },
+      { id: "names", title: "5. 당사자와 돈에 공고와 법령의 이름을 붙입니다" },
+      { id: "trace", title: "6. 선정된 회사의 2년을 연구비 계좌로 따라갑니다" },
+      { id: "source", title: "7. 공고와 법령이 각각 정하는 것" },
+      { id: "operations", title: "8. 회의에서 먼저 확인할 것과 실제로 걸리는 자리" },
+      { id: "limits", title: "9. 떨어졌을 때 남는 것과 이 흐름이 답하지 못하는 것" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/business/tips-program-flow"),
+  },
 ];

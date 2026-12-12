@@ -400,6 +400,11 @@
       "route": "cloud/ai-security-operations",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#데이터센터-운영과-devops-운영-11편-2026-12-12"
+    },
+    {
+      "route": "business/tips-program-flow",
+      "status": "pending-full-review",
+      "evidence": "docs/rewrite-status.md#회사-운영-흐름-시범-tips-흐름-2026-12-12"
     }
   ]
 }

@@ -41,6 +41,9 @@ export const SUBCATEGORY_ARTICLE_CURRICULA: Readonly<
     "dc-rack-floor-practice",
     "dc-incident-response",
   ],
+  "business-company": [
+    "tips-program-flow",
+  ],
   "cloud-devops": [
     "devops-cicd-pipeline-operations",
     "deploy-change-management",
