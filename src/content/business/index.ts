@@ -8,6 +8,7 @@ const business: Category = {
   subcategories: [
     { slug: "business-cash", name: "사업 장부", description: "돈을 먼저 내고 나중에 받는 구조", icon: "🧾" },
     { slug: "business-network", name: "사업 관계", description: "브랜드·가맹점·공급망의 협상력", icon: "🔗" },
+    { slug: "business-company", name: "회사 운영 흐름", description: "지분·계약·세금·정부사업이 오가는 길", icon: "🏢" },
   ],
   articles: businessArticles,
 };
