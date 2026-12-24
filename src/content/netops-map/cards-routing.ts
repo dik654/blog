@@ -105,11 +105,14 @@ export const ROUTING_CARDS: readonly MapCard[] = [
     question: "비용이 같은 경로가 두 개면 라우터는 어떻게 나눠 쓸까?",
     aliases: ["ECMP는 무엇이야?", "같은 비용 경로는 반씩 나눠?", "ECMP 해시는 무엇을 봐?"],
     prereq: ["ad-metric", "lacp-single-flow"],
-    deeper: [{ label: "주소·ARP·라우팅 기초: 비용이 같은 길은 흐름 단위로 나눠 씁니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#ecmp" }, { label: "서버 네트워크 기초: leaf-spine과 ECMP", href: "/cs/gpu/hw-network#fabric-oversubscription" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: 비용이 같은 길은 흐름 단위로 나눠 씁니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#ecmp" }, { label: "서버 네트워크 기초: leaf-spine과 ECMP", href: "/cs/gpu/hw-network#fabric-oversubscription" }, { label: "AI 망의 ECMP 쏠림: 흐름이 적고 크면 해시가 한쪽으로 쏠립니다", href: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#few-big-flows" }],
     tiers: {
       basic: {
         text: "ECMP는 비용이 같은 다음 장비 여러 개를 모두 경로표에 올리고, 흐름마다 주소·포트 해시로 하나를 고릅니다. 링크 묶음과 같은 이유로 한 흐름은 한 길만 타서 순서가 지켜지고, 흐름이 많을수록 고르게 퍼집니다. 길 하나가 죽으면 남은 길로 해시가 다시 나뉩니다.",
         source: { label: "RFC 2992: ECMP 알고리즘 분석", href: "https://www.rfc-editor.org/rfc/rfc2992" },
+      },
+      deep: {
+        text: "고르게 퍼진다는 말은 흐름이 아주 많을 때의 이야기입니다. 흐름이 적고 하나하나가 크면 고르게 퍼지지 않고, AI 학습 망이 그 경우입니다. 링크 총량이 남아도 한 링크가 넘칠 수 있어 올라가는 링크별 송신 바이트의 최대÷평균을 잽니다.",
       },
     },
   },

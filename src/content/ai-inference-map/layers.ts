@@ -48,6 +48,7 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "GPU 간 통신",
     summary: "모델을 여러 GPU에 나누면 층이나 전문가마다 GPU 사이 이동이 생깁니다.",
     scene: "한 장에 안 들어가는 모델을 나누거나, GPU 쌍 하나만 느릴 때",
+    alsoSee: ["inference-needs-rdma"],
   },
   {
     id: "network",
@@ -55,7 +56,14 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "서버 간 통신",
     summary: "서버 밖으로 나가는 데이터는 NIC와 스위치를 지나고, 혼잡 제어가 속도를 맞춥니다.",
     scene: "포트는 켜졌는데 노드 사이 전송이 안 되거나 느릴 때",
-    alsoSee: ["expert-parallel", "spine-leaf"],
+    parts: [
+      { id: "basics", title: "NIC·RDMA 기초와 점검", note: "서버 밖으로 나가는 전송이 실제로 되는지 어떻게 아나" },
+      { id: "congestion", title: "혼잡 제어", note: "스위치가 멈추게 할까, 서버가 덜 보낼까" },
+      { id: "path", title: "경로·배치·운영", note: "링크는 남는데 한 줄만 넘치거나 학습이 서면 무엇부터 보나" },
+      { id: "fabric", title: "이더넷 패브릭 고르기", note: "패킷을 뿌리고 허락을 받는 설계는 누가 무엇을 맡나" },
+      { id: "inference", title: "추론에서의 필요", note: "추론은 언제부터 RDMA 망이 필요해지나" },
+    ],
+    alsoSee: ["expert-parallel", "spine-leaf", "pd-disagg", "tensor-parallel", "gpu-net-planes"],
   },
   {
     id: "cluster",
@@ -63,7 +71,7 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "클러스터 배치",
     summary: "어느 노드에 서버를 띄우고, 요청을 어느 복제본으로 보낼지 정합니다.",
     scene: "서버를 어느 노드에 띄울지, 요청을 어느 복제본으로 보낼지 정할 때",
-    alsoSee: ["k8s-net-objects", "lb-health-check"],
+    alsoSee: ["k8s-net-objects", "lb-health-check", "inference-needs-rdma"],
     parts: [
       { id: "routing", title: "라우팅·게이트웨이", note: "요청을 어느 복제본으로 보내고, 설정이 정말 반영됐는지 어떻게 아나" },
       { id: "scale", title: "오토스케일·용량", note: "언제 늘리고, 몇 대가 있어야 약속을 지키나" },

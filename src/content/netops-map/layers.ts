@@ -136,7 +136,7 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     summary: "랙이 많아지면 망 구조와 트래픽 방향이 바뀌고, 가상 머신·GPU 서버·컨테이너 플랫폼은 그 위에 따로 망을 둡니다.",
     scene: "랙과 서버가 늘어 스위치 구성을 다시 짜거나, 가상화·GPU·컨테이너 서버를 기존 망에 붙일 때",
     side: true,
-    alsoSee: ["rdma", "rdma-check", "pfc-dcqcn", "k8s-vs-slurm"],
+    alsoSee: ["rdma", "rdma-check", "pfc-dcqcn", "k8s-vs-slurm", "rail-optimized-wiring"],
     parts: [
       { id: "fabric", title: "패브릭 구조", note: "랙이 늘어나면 스위치를 어떻게 잇고, 트래픽은 어느 방향으로 흐르나" },
       { id: "overlay", title: "패브릭 위의 경로", note: "L3로 짠 패브릭 위에서 경로를 알리고 L2 망을 얹으려면" },

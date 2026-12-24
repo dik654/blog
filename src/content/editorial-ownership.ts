@@ -31027,6 +31027,97 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "primary-source", rule: "다중 에이전트 성능 수치는 제공사 내부 평가임을 밝히고 일반 성능으로 넓히지 않으며, 지연 개선과 OpenAI 쓰기 배수는 확인하지 못했다고 적는다." },
     ],
   },
+  "roce-congestion-host-vs-switch": {
+    title: "RoCE 혼잡 제어 글이 소유하는 범위",
+    owns: [
+      "다대일 쏠림에서 큐가 차는 시간과 멈춤선·표시선·여유 버퍼의 같은 숫자 계산",
+      "PFC의 홉별 정지와 포트 단위 한계, ECN 표시와 DCQCN의 세 역할과 임계값 순서",
+      "PFC 사고(PAUSE 폭주, deadlock)와 watchdog·경로 제한 예방의 구분",
+      "혼잡 조치의 위치(스위치 쪽·서버 쪽·InfiniBand 크레딧)와 공급자·사업자 두 사례를 누가 주장하는지로 읽는 법",
+      "추론에서 서버 사이 RDMA가 필요한 지점과 공급자 벤치마크 수치를 지점·조건으로 읽는 법",
+    ],
+    reuses: [
+      { label: "RDMA · RoCE: 메모리 등록에서 GPUDirect까지", href: "/cs/gpu/rdma-roce" },
+      { label: "서버 네트워크: InfiniBand와 이더넷의 운영", href: "/cs/gpu/hw-network" },
+      { label: "GPU 집합 통신 측정", href: "/cs/gpu/gpu-collective-network" },
+      { label: "혼잡 신호는 무엇인가(짝글: 신호별 비교와 손실을 견디는 전송)", href: "/cs/gpu/rdma-congestion-signals" },
+      { label: "분리 서빙(prefill·decode) 글", href: "/cs/ai/disaggregated-prefill-decode-serving" },
+      { label: "전문가 병렬 MoE 글", href: "/cs/ai/expert-parallelism-moe-systems" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "공급자·사업자의 수치는 누가 주장하는지를 붙이고, 평가는 그들이 공개한 표에서 계산되는 값(27.5%, 20.4%, 첫 토큰 시간의 방향)으로만 쓰며 의도는 추측하지 않는다." },
+      { kind: "model-boundary", rule: "큐 3MB, 멈춤선 2MB, 표시선 500KB, 반응 시간 10µs·50µs, 여유 반응 2µs는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "논문이 보고한 값(IRN 6~83%, KV 1.13GB·약 90Gbps, watchdog 기본 100ms·200ms)은 저자 평가로 표시하고 사전 조사에서 본문을 확인했으며 이번에 다시 열지 않은 것은 EVIDENCE에 그렇게 적는다." },
+    ],
+  },
+  "rdma-congestion-signals": {
+    title: "혼잡 신호 글이 소유하는 범위",
+    owns: [
+      "혼잡 신호를 표시·지연·측정값·손실로 나누는 틀과 신호별 조절 대상·장비 요구·깨지는 조건의 비교",
+      "ECN 한 비트 신호의 정보 한계(표시 확률 계산, 쪽지 압축, 임계값의 시간 의미)",
+      "속도 조절과 창 조절의 피드백 지연 차이",
+      "TIMELY(왕복 시간 변화율)와 HPCC(스위치 측정값과 창) 방법의 핵심 아이디어와 한계",
+      "IRN의 선택 재전송·BDP 상한과 UET의 SACK·트리밍으로 손실을 싸게 만드는 전송",
+      "패킷 살포와 순서 무관 메모리 기록, NSCC·RCCC로 신호를 섞어 쓰는 구성",
+    ],
+    reuses: [
+      { label: "RDMA 연산, 메모리 등록, RoCE v2 경로", href: "/cs/gpu/rdma-roce" },
+      { label: "PFC 멈춤·incast·ECN/DCQCN 기본·사업자별 접근 비교(1번 글)", href: "/cs/gpu/roce-congestion-host-vs-switch#ecn-dcqcn" },
+      { label: "스파인-리프와 InfiniBand 운영", href: "/cs/gpu/hw-network" },
+      { label: "NCCL 측정과 fabric 선택", href: "/cs/gpu/gpu-collective-network" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "ECN 코드포인트와 NSCC·살포·SACK·트리밍 서술은 RFC 3168과 UEC 설계 개요 본문을 열어 확인한 범위(앞 10만 자)만 쓰고 증감 식은 쓰지 않는다." },
+      { kind: "secondary-source", rule: "DCQCN·TIMELY·HPCC·IRN의 평가 수치(6~83%, 9배, 95%, 3~10% 등)는 해당 저자의 시험망·시뮬레이션 조건의 값으로 표시하고 일반화하지 않는다." },
+      { kind: "model-boundary", rule: "링크 100Gbps, 기본 왕복 8µs, BDP 100KB, 임계값, 흐름 수, 창 100개는 설명용 가정이고 어떤 장비의 설정이나 측정이 아니다." },
+      { kind: "project-claim", rule: "기존 RoCE v2 NIC에 스위치 살포만 켜면 문제가 된다는 문장은 전제에서 이어지는 해석으로 표시한다." },
+    ],
+  },
+  "ai-fabric-ecmp-skew-and-placement": {
+    title: "AI 망의 ECMP 쏠림과 배선·배치 글이 소유하는 범위",
+    owns: [
+      "흐름이 적고 큰 학습 트래픽에서 해시가 쏠리는 이유, 8개 흐름 계산과 최대-평균 비",
+      "레일 최적화 배선과 작업을 한 리프 아래에 모으는 배치, 올라가는 링크 여유의 비용",
+      "연결 수 늘리기와 해시 입력, 출발 포트 선택과 호스트가 겹치지 않는 경로를 까는 방법의 신호·조절 대상·한계",
+      "서버 안 PCIe에서 시작되는 PFC의 사례와 진단 순서",
+      "링크 깜빡임, NIC 두 포트 이중화, 재전송 타임아웃의 방향, 설정·판 어긋남과 수십~수백 GPU의 점검 순서",
+    ],
+    reuses: [
+      { label: "ECMP: 비용이 같은 길은 흐름 단위로 나눠 씁니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#ecmp" },
+      { label: "서버 네트워크 기초: 가입비와 고장 상태의 용량", href: "/cs/gpu/hw-network#fabric-oversubscription" },
+      { label: "RoCE 혼잡 제어: PFC와 PFC 사고", href: "/cs/gpu/roce-congestion-host-vs-switch#pfc-pause" },
+      { label: "혼잡 신호와 패킷 살포", href: "/cs/gpu/rdma-congestion-signals#spray-and-reorder" },
+      { label: "이더넷 AI 망 사례: 순서 복원, 스케줄드 패브릭, 어느 층이 열려 있나", href: "/cs/gpu/ethernet-ai-fabric-cases#overview" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "사례의 문장과 수치는 2026-12-24에 원문을 직접 열어 확인한 것만 쓰고, 요약본으로만 본 수치는 쓰지 않는다. 읽은 절의 범위를 글 끝에 적는다." },
+      { kind: "project-claim", rule: "사업자의 효과 수치(40%, 34.7%, 6%·14%, 19~37%, 30% 넘는 하락 등)는 모두 당사자 자체 측정으로 표시하고 제3자 재현은 없다고 적으며 조건이 다른 수치를 서로 견주지 않는다." },
+      { kind: "model-boundary", rule: "흐름 8개·링크 4개·400G·800G와 쏠림 확률은 설명용 가정과 직접 계산이다. 해시 독립 가정이 실제 칩에서 성립하지 않을 수 있음과 3.1:1은 한 쌍 한 링크로 읽은 계산 연습임을 밝힌다." },
+      { kind: "primary-source", rule: "Alibaba의 학습 망·가상화 NIC 논문은 PFC를 켰는지 적지 않으므로 PFC 없는 RDMA의 사례로 쓰지 않는다. 사례는 모두 학습 망이고 추론을 직접 측정한 자료는 이 글이 읽은 범위에 없다." },
+    ],
+  },
+  "ethernet-ai-fabric-cases": {
+    title: "이더넷 AI 망 사례 글이 소유하는 범위",
+    owns: [
+      "살포 뒤 순서 복원을 위층 라이브러리, 수신 NIC, 스위치, 또는 순서 없는 설계로 나누는 사례 비교",
+      "스케줄드 패브릭의 입구 대기줄·크레딧·셀 살포·출구 재조립, 입력 균형 장애 처리와 빈 망 지연의 대가",
+      "같은 진단에서 혼잡 제어를 끈 쪽과 맞춘 쪽이 갈리는 세 질문",
+      "이더넷 기반이라는 말이 가리키는 층의 세 갈래와 섞었을 때 남는 기능을 묻는 법",
+      "추론을 직접 다룬 사례가 둘뿐이라는 범위 구분과 공급자 수치를 읽는 한계",
+    ],
+    reuses: [
+      { label: "혼잡을 스위치가 막을지 서버가 줄일지", href: "/cs/gpu/roce-congestion-host-vs-switch" },
+      { label: "혼잡 신호와 패킷 살포·순서 무관 메모리 기록", href: "/cs/gpu/rdma-congestion-signals#spray-and-reorder" },
+      { label: "AI 망의 ECMP 쏠림과 배선·배치", href: "/cs/gpu/ai-fabric-ecmp-skew-and-placement" },
+      { label: "RDMA 연산과 RoCE v2 경로", href: "/cs/gpu/rdma-roce" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "수치는 논문·문서·엔지니어링 글을 2026-12-24에 직접 열어 확인한 범위만 쓰고 모두 당사자의 자체 측정으로 표시한다. 열리지 않은 Broadcom·Arista 페이지의 성능 수치는 싣지 않는다." },
+      { kind: "selection-boundary", rule: "요약 도구로만 읽은 사례(xAI 보도자료, 사쿠라인터넷, PFN)와 PFC 사용 여부가 원문에 없는 Alibaba HPN·Stellar는 'PFC 없는 RDMA' 등의 근거로 쓰지 않는다." },
+      { kind: "model-boundary", rule: "서버 16대, NIC 400Gbps, 왕복 50µs, 이상 완료 시간 100ms는 설명용 가정이고 어느 사업자의 설정이나 실측이 아니다." },
+      { kind: "project-claim", rule: "Meta의 선택이 전용 망·단일 라이브러리 조건에서 성립했다는 문장과 세 갈래 분류는 이 글의 해석으로 표시하고 논문 문장이라 쓰지 않는다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

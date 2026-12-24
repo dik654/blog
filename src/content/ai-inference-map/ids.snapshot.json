@@ -83,6 +83,18 @@
     "reranker-ceiling",
     "embedding-choice",
     "vector-quant",
-    "voice-latency"
+    "voice-latency",
+    "pfc-storm-watchdog",
+    "roce-without-pfc",
+    "congestion-host-vs-switch",
+    "inference-needs-rdma",
+    "slow-receiver-inside-host",
+    "rail-optimized-wiring",
+    "placement-before-transport",
+    "ecmp-few-big-flows",
+    "link-flap-kills-training",
+    "ethernet-which-layer-open",
+    "spray-who-reorders",
+    "scheduled-fabric-credit"
   ]
 }

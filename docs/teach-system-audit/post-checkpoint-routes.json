@@ -495,6 +495,26 @@
       "route": "ai/agent-prompt-cache-and-cost",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#에이전트-16장-다시-쓰기-2026-12-24"
+    },
+    {
+      "route": "gpu/roce-congestion-host-vs-switch",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#혼잡-제어-원리편-두-글-2026-12-24"
+    },
+    {
+      "route": "gpu/rdma-congestion-signals",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#혼잡-제어-원리편-두-글-2026-12-24"
+    },
+    {
+      "route": "gpu/ai-fabric-ecmp-skew-and-placement",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#ai-망-사례편-두-글-2026-12-24"
+    },
+    {
+      "route": "gpu/ethernet-ai-fabric-cases",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#ai-망-사례편-두-글-2026-12-24"
     }
   ]
 }

@@ -637,9 +637,16 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "host가 준비하고 NIC가 직접 옮기는 분업입니다.",
           ),
           backbone(
+            "roce-congestion-host-vs-switch",
+            "넘칠 때 스위치가 멈추게 할지 서버가 덜 보낼지를 가릅니다.",
+          ),
+          backbone(
             "gpu-collective-network",
             "느릴 때 재는 도구: rank·fabric과 NCCL 측정값 읽기입니다.",
           ),
+          reference("rdma-congestion-signals"),
+          reference("ai-fabric-ecmp-skew-and-placement"),
+          reference("ethernet-ai-fabric-cases"),
           reference("b300-switchless-network"),
         ],
       },

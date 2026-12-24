@@ -4807,6 +4807,42 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 앞부분 954와 9,954, 정의 몫 398,160 대 61,710, 캐시 환산 51,263.1 대 7,958.1, 직접 호출 231,000 대 프로그램 400(재시도 750)을 같은 값으로 쓰는지로 판정한다.",
   },
+  "gpu/roce-congestion-host-vs-switch": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "혼잡 제어를 축으로 하는 새 글이라 한 번의 RDMA 연산을 따라가는 rdma-roce 글과 축이 다르다. 신호별 비교와 손실을 견디는 전송은 짝글 rdma-congestion-signals가 소유해 이 글에서는 위치(누가 움직이나)만 가른다.",
+    sharedGate:
+      "본문·장면·연습문제가 4 × 100G − 100G = 300Gbps = 37.5KB/µs, 큐 80µs·멈춤선 53.3µs·표시선 13.3µs, 반응 10µs의 875KB 대 50µs의 2,375KB, 여유 버퍼 100KB를 같은 값으로 쓰는지와 공급자 표의 1.275·20.4%·첫 토큰 시간의 방향을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/rdma-congestion-signals": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "큐가 쌓였다는 사실이 어떤 신호로 전해지고 무엇을 조절하며 어디서 깨지는지를 한 질문으로 묶은 글이라, 표시·지연·측정값·손실·살포를 같은 링크 숫자(100Gbps, BDP 100KB)로 비교한다. PFC와 사업자 비교는 1번 글이 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 표시 확률 5%와 625개 중 31개, 신호 지연 400KB 대 100KB, TIMELY ×0.6, HPCC 63.3KB, 손실 61개 대 1개, 겹침 확률 25%와 80·100·160ms를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/ai-fabric-ecmp-skew-and-placement": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "한 번의 8흐름 계산에서 출발해 쏠림, 배선·배치, 해시 입력, 서버 안 멈춤, 깜빡임과 점검 순서까지 같은 숫자와 같은 사례로 이어지는 글이라 나누면 계산 사례를 다시 세워야 한다. 패킷 살포와 스케줄드 패브릭은 다음 글(ethernet-ai-fabric-cases), PFC·ECN 동작은 RoCE 혼잡 제어 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 흐름 8개·링크 4개·400G·800G, 정확히 2개씩 3.85%, 3·2·1·2일 때 267G와 1.5배, 최대-평균 1.77·1.37·1.19·1.06, 용량 두 배일 때 89.1%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/ethernet-ai-fabric-cases": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "원리편 둘(혼잡 제어의 위치, 혼잡 신호)과 쏠림·배선 글이 문제의 이유를 소유하고, 이 글은 같은 문제를 푼 회사들이 순서 복원·허락·혼잡 제어·층을 어떻게 골랐는지만 비교하는 사례편이라 원리를 되풀이하지 않고 나누지 않는다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 200Gbps·50µs의 1.2MB와 400Gbps의 2.5MB 계산, 입력 4·출력 2의 50%, 빈 망 왕복 22µs에서 1.1MB, 128경로의 1%→약 0.0078%, Stellar의 0.72%·6%·14%를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -5186,7 +5222,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/consumer-gpu-moe-communication-gap": "ee3fe0d161b8b0ed",
   "gpu/hw-gpu-comparison": "252ef741e4d68006",
   "gpu/b300-switchless-network": "392ce28b1cc6b90c",
-  "gpu/gpu-collective-network": "77775bdb8e4bae48",
+  "gpu/gpu-collective-network": "d8da1279a0f18ea2",
   "gpu/gpu-interconnects": "bf15ed6728b97a4d",
   "gpu/hw-memory": "2191b5e1326ccfc8",
   "gpu/hw-network": "80bf0ef5ce4be20c",
@@ -5517,4 +5553,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/agent-prompt-cache-and-cost": "226ef8ef75f04d2a",
   "ai/context-engineering": "a3719d115c0aaee0",
   "ai/agent-code-mode": "254287fbe47a183e",
+  "gpu/ai-fabric-ecmp-skew-and-placement": "d19b99d25ee4e853",
+  "gpu/ethernet-ai-fabric-cases": "e6243e35fe45290d",
+  "gpu/rdma-congestion-signals": "987bd760264dadc0",
+  "gpu/roce-congestion-host-vs-switch": "9f20bbdc4318e2d9",
 };

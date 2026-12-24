@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import CollectiveFabricViz from "./viz/CollectiveFabricViz";
@@ -295,6 +296,9 @@ asm volatile("multimem.ld_reduce.relaxed.sys.global.add" PtxAcc_for_##ptx_ty "."
         </p>
         <p className="leading-7">
           그래서 선택 기준은 이렇다. 같은 rank placement에서 message size를 훑으며 <code>NCCL_ALGO=Ring</code>과 <code>NCCL_ALGO=NVLS</code>의 operation time을 비교하고 더 짧은 쪽을 고른다. busbw를 link 사용률로 나누지 않는다. NVLS 측정에서 busbw가 NVLink 속도를 넘으면 offload가 일한 흔적으로 읽고, 실제 link 부하는 switch와 NIC counter로 따로 확인한다.
+        </p>
+        <p className="leading-7">
+          이더넷 다단 망이면 연결 수도 다시 잡는다. QP를 늘려도 스위치가 보는 헤더 칸이 같으면 한 흐름으로 보인다. Meta는 해시 입력에 QP 번호를 더하고 작업별로 QP 수를 달리 잡았다(<Link to="/cs/gpu/ai-fabric-ecmp-skew-and-placement#hash-tricks">해시 입력과 연결 수</Link>).
         </p>
 
         <div
