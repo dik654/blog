@@ -57,61 +57,72 @@ export default function ArticleCard({
     >
       <Link
         to={articleHref(categorySlug, article.slug)}
+        data-article-card
         data-article-depth={depth}
-        className="group flex items-center gap-4 rounded-lg border px-4 py-3 transition-all hover:border-foreground/20 hover:bg-accent/30"
+        className="group flex min-h-11 items-center gap-3 rounded-lg border px-3 py-3 transition-all hover:border-foreground/20 hover:bg-accent/30 sm:gap-4 sm:px-4"
       >
         {Thumb && (
-          <div className="shrink-0 w-14 h-14 rounded-lg bg-muted/30 border border-border/50 flex items-center justify-center overflow-hidden p-1.5">
+          <div className="hidden h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/50 bg-muted/30 p-1.5 sm:flex">
             <div className="max-h-10 max-w-10">
               <Thumb />
             </div>
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <div className="mb-1 flex flex-wrap items-center gap-2">
+          {/* 좁은 화면: 보조 글자는 14px, 제목 16px. 글 성격 설명과 절 미리보기는 sm 이상에서만 보입니다. */}
+          <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:mb-1">
             {depth && (
               <span
                 className={cn(
-                  "rounded border px-1.5 py-0.5 text-xs font-bold",
+                  "rounded border px-1.5 py-0.5 text-sm font-bold sm:text-xs",
                   DEPTH_BADGE_CLASS[depth],
                 )}
               >
                 {ARTICLE_DEPTH_LABELS[depth]}
               </span>
             )}
-            <span className="font-mono text-xs font-black text-foreground/55">
+            <span className="font-mono text-sm font-black text-foreground/55 sm:text-xs">
               읽기 {String((order ?? index) + 1).padStart(2, "0")}
             </span>
-            <span className="rounded border border-border px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
+            <span className="rounded border border-border px-1.5 py-0.5 text-sm font-semibold text-muted-foreground sm:text-xs">
               {/* 단계가 있는 서랍은 단계 제목이 자리를 말해 주므로 선수 깊이만 남깁니다. */}
               {depth ? `선수 ${placement.depth}단계` : placement.label}
             </span>
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary sm:text-xs">
               {intent}
             </span>
-            <span className="text-xs text-muted-foreground">
+            <span className="hidden text-xs text-muted-foreground sm:inline">
               {ARTICLE_INTENT_DESCRIPTIONS[intent]}
             </span>
             {paperCount > 0 && (
-              <span className="rounded bg-violet-500/10 px-1.5 py-0.5 text-xs font-bold text-violet-700 dark:text-violet-300">
+              <span className="rounded bg-violet-500/10 px-1.5 py-0.5 text-sm font-bold text-violet-700 sm:text-xs dark:text-violet-300">
                 원 논문 {paperCount}
               </span>
             )}
             {evidence.length > 0 && (
-              <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
+              <span className="rounded bg-muted px-1.5 py-0.5 text-sm font-semibold text-muted-foreground sm:text-xs">
                 근거 {evidence.length}
               </span>
             )}
           </div>
-          <h3 className="mb-1 text-sm font-semibold transition-colors group-hover:text-foreground">
+          <h3
+            data-card-title
+            className="mb-1 text-base font-semibold leading-6 transition-colors group-hover:text-foreground sm:text-sm sm:leading-5"
+          >
             {article.title}
           </h3>
           {depthNote && (
-            <p className="mb-1.5 text-xs leading-5 text-foreground/65">
+            <p
+              data-card-body
+              className="mb-1.5 text-[0.9375rem] leading-6 text-foreground/70 sm:text-xs sm:leading-5"
+            >
               {depthNote}
             </p>
           )}
-          <div className="flex flex-wrap gap-1">
+          <p className="text-sm text-muted-foreground sm:hidden">
+            절 {article.sections.length}개
+          </p>
+          <div className="hidden flex-wrap gap-1 sm:flex">
             {article.sections.slice(0, 4).map((sec) => (
               <span
                 key={sec.id}

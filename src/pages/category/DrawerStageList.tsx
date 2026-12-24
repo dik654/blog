@@ -86,7 +86,7 @@ export default function DrawerStageList({
             aria-checked={backboneOnly}
             onClick={toggle}
             data-backbone-toggle
-            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-border px-3 text-xs font-bold text-foreground transition-colors hover:bg-accent/50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm font-bold text-foreground transition-colors hover:bg-accent/50 sm:text-xs"
           >
             <span
               aria-hidden
@@ -104,30 +104,36 @@ export default function DrawerStageList({
             </span>
             뼈대만 보기
           </button>
-          <p className="min-w-0 text-xs leading-5 text-muted-foreground">
+          <p className="min-w-0 text-sm leading-5 text-muted-foreground sm:text-xs">
             {DEPTH_ORDER.filter((depth) => counts[depth] > 0)
               .map((depth) => `${ARTICLE_DEPTH_LABELS[depth]} ${counts[depth]}편`)
               .join(" · ")}
           </p>
         </div>
-        <p className="mt-2 text-xs leading-5 text-foreground/65">
+        <p
+          data-drawer-note
+          className="mt-2 text-[0.9375rem] leading-6 text-foreground/70 sm:text-xs sm:leading-5"
+        >
           뼈대는 이 서랍을 이해하려면 꼭 읽을 글, 가지는 뼈대 뒤에 골라 읽는 글,
           사례·참조는 특정 제품·모델을 다루는 글입니다.
         </p>
         <div className="mt-3 border-t border-border/60 pt-3">
-          <p className="text-xs leading-5 text-foreground/75">
-            <span className="mr-2 inline-block rounded border border-border px-1.5 py-0.5 text-xs font-bold text-foreground/70">
+          <p
+            data-drawer-note
+            className="text-[0.9375rem] leading-6 text-foreground/75 sm:text-xs sm:leading-5"
+          >
+            <span className="mr-2 inline-block rounded border border-border px-1.5 py-0.5 text-sm font-bold text-foreground/70 sm:text-xs">
               {ENTRY_STATUS_LABELS[entry.status]}
             </span>
             {entry.note}
           </p>
           {entry.links && entry.links.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-0 sm:gap-x-3">
               {entry.links.map((link) => (
                 <li key={`${link.category}/${link.slug}`} className="min-w-0">
                   <Link
                     to={articleHref(link.category, link.slug)}
-                    className="inline-flex min-h-8 items-center text-xs font-semibold text-primary underline-offset-2 hover:underline"
+                    className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-primary underline-offset-2 hover:underline sm:min-h-8 sm:text-xs"
                   >
                     {link.label} →
                   </Link>
@@ -148,7 +154,7 @@ export default function DrawerStageList({
           return (
             <li key={stage.id} data-drawer-stage={stage.id} className="min-w-0">
               <div className="mb-3 border-l-2 border-primary/50 pl-3">
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-muted-foreground">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-muted-foreground sm:text-xs">
                   <span className="font-mono text-foreground/60">
                     {String(stageIndex + 1).padStart(2, "0")}
                   </span>
@@ -163,10 +169,16 @@ export default function DrawerStageList({
                     {DRAWER_STAGE_KIND_LABELS[stage.kind]}
                   </span>
                 </p>
-                <h2 className="mt-1 text-base font-bold leading-6 text-foreground">
+                <h2
+                  data-stage-title
+                  className="mt-1 text-lg font-bold leading-7 text-foreground sm:text-base sm:leading-6"
+                >
                   {stage.title}
                 </h2>
-                <p className="mt-0.5 text-sm leading-6 text-foreground/70">
+                <p
+                  data-stage-question
+                  className="mt-0.5 text-base leading-7 text-foreground/75 sm:text-sm sm:leading-6"
+                >
                   {stage.question}
                 </p>
               </div>
@@ -194,7 +206,7 @@ export default function DrawerStageList({
                 </div>
               )}
               {backboneOnly && hidden > 0 && (
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-xs sm:leading-5">
                   {visible.length === 0
                     ? `이 단계에는 뼈대 글이 없습니다. 골라 읽을 글 ${hidden}편이 접혀 있습니다.`
                     : `골라 읽을 글 ${hidden}편이 접혀 있습니다.`}

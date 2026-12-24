@@ -87,30 +87,30 @@ export default function CategoryPage({ domain }: { domain: string }) {
       >
         <Link
           to={categoryHref(cat.slug)}
-          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground sm:min-h-0 sm:text-xs"
         >
           ← {cat.name}
         </Link>
         <h1 className="text-2xl font-bold tracking-tight mt-2 mb-1">
           {activeSub.name}
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-[0.9375rem] leading-6 text-muted-foreground sm:text-sm sm:leading-5">
           {activeSub.description ?? `${allArticles.length}개의 글`}
         </p>
         {!activeSub.children && allArticles.length > 1 && !hierarchy && (
-          <p className="mt-3 max-w-2xl text-xs leading-5 text-foreground/65">
+          <p className="mt-3 max-w-2xl text-[0.9375rem] leading-6 text-foreground/70 sm:text-xs sm:leading-5">
             아래 글은 게시 시각이 아니라 선수 개념에서 구현·평가로 이어지는
             실제 읽기 순서입니다. 이미 아는 단계는 건너뛰어도 됩니다.
           </p>
         )}
         {hierarchy && (
-          <p className="mt-3 max-w-2xl text-xs leading-5 text-foreground/65">
+          <p className="mt-3 max-w-2xl text-[0.9375rem] leading-6 text-foreground/70 sm:text-xs sm:leading-5">
             실제로 하는 일을 먼저 두고, 왜 그렇게 되는지는 그 뒤 단계에
             두었습니다. 단계마다 답하는 질문을 보고 필요한 곳부터 읽어도 됩니다.
           </p>
         )}
         {activeSub.children && (
-          <p className="mt-3 max-w-2xl text-xs leading-5 text-foreground/65">
+          <p className="mt-3 max-w-2xl text-[0.9375rem] leading-6 text-foreground/70 sm:text-xs sm:leading-5">
             이 페이지는 여러 세부 주제를 묶는 입구입니다. 아래에서 먼저 읽을
             소주제를 고르세요. 각 소주제의 글을 이 페이지에 다시 나열하지 않아
             같은 글이 여러 경로에 중복되어 보이지 않습니다.
