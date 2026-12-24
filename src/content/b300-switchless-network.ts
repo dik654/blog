@@ -33,12 +33,12 @@ export const B300_SWITCHLESS_PIPELINE = [
   {
     id: "gid",
     label: "remote peer와 같은 /30 GID 선택",
-    artifact: "patched NCCL build",
+    artifact: "peer별 GID 선택 설계",
   },
   {
     id: "verify",
     label: "링크→RDMA→collective 단계별 검증",
-    artifact: "재현 가능한 test ledger",
+    artifact: "재현 가능한 test 기록",
   },
 ] as const;
 
@@ -50,15 +50,12 @@ export const B300_SWITCHLESS_MEASUREMENT = {
   lineRateGbpsPerLink: 400,
   aggregateLineRateGbps: 6400,
   aggregateLineRateGbPerSec: 800,
-  ncclAllReduceBusBandwidthGbPerSec: 787.211,
-  ratioOfNominalLineRate: 787.211 / 800,
   warning:
-    "2노드 max-width fixture의 nccl-tests busbw이며 wire payload goodput·8노드 full-mesh throughput과 동일하지 않습니다.",
+    "busbw는 nccl-tests가 정의한 보정 지표이며 wire payload goodput이나 다른 노드 수의 throughput과 같지 않습니다.",
 } as const;
 
 export const SWITCHLESS_REQUIRED_ENV = [
-  ["NCCL_IB_SWITCHLESS", "1", "peer-aware GID path 활성화"],
-  ["NCCL_IB_SWITCHLESS_PREFIX", "30", "link별 /30을 정확히 매칭"],
+  ["NCCL_IB_HCA", "=mlx5_x,=mlx5_y", "exact match로 의도한 adapter만 허용"],
   ["NCCL_IB_ROCE_VERSION_NUM", "2", "IPv4-mapped RoCE v2 GID로 제한"],
   ["NCCL_CROSS_NIC", "0", "동일 rail의 NIC를 유지"],
 ] as const;
@@ -80,12 +77,8 @@ export const B300_SWITCHLESS_SOURCE_LINKS = {
     label: "NVIDIA NCCL network environment variables",
     href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html",
   },
-  project: {
-    label: "Sionic B300 ConnectX-8 netplan repository",
-    href: "https://github.com/sionic-ai/b300-ConnectX-8-netplan",
-  },
-  patch: {
-    label: "Sionic NCCL switchless patch",
-    href: "https://github.com/sionic-ai/b300-ConnectX-8-netplan/blob/main/nccl-switchless-patch/nccl-switchless.patch",
+  ncclTests: {
+    label: "NVIDIA nccl-tests performance semantics",
+    href: "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md",
   },
 } as const;

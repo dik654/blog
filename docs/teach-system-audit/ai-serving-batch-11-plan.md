@@ -6,7 +6,7 @@
 
 ## 글과 역할
 
-- `ai/sionic-glm-b300` · reference · 특정 TP8 실험의 수치와 병목을 근거 범위 안에서 읽기
+- `ai/moe-decode-kernel-roofline` · reference · 특정 TP8 실험의 수치와 병목을 근거 범위 안에서 읽기
 - `ai/qwen36-long-context-deployment` · practice · 긴 입력의 위치·메모리·회수 품질을 릴리스 단위로 승인하기
 - `ai/region-agnostic-inference-routing` · concept · 모델·리전·클러스터·복제본 선택의 책임과 실패 경계
 - `ai/inference-stack-standard-levels` · concept · 표준 API·요청 경로 구현·운영 선언의 이식성 구분

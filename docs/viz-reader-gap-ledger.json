@@ -2308,8 +2308,8 @@
 ]
 },
 {
-"route": "ai/sionic-eureka",
-"publicPath": "cs/ai/sionic-eureka",
+"route": "ai/retrieval-embedding-distillation-pipeline",
+"publicPath": "cs/ai/retrieval-embedding-distillation-pipeline",
 "status": "done",
 "round": 6,
 "vizAdded": 3
@@ -3963,8 +3963,8 @@
 ]
 },
 {
-"route": "ai/sionic-glm-b300",
-"publicPath": "cs/ai/sionic-glm-b300",
+"route": "ai/moe-decode-kernel-roofline",
+"publicPath": "cs/ai/moe-decode-kernel-roofline",
 "status": "done",
 "round": 11,
 "vizAdded": 5,
@@ -9535,7 +9535,7 @@
 "Checked and correct, no change needed. PricingInViz quantities are made(0)=4, made(2)=3 and made(4)=2, as the article states, and the third unit's 8 = 6+2 is break-even. MarginFilterViz boundaries are 0.81, 0.83 and 0.74, and each accept or exclude result checks out. TemperatureViz: softmax at τ=1 gives the positive 7.8% against a uniform 6.25%. At τ=0.05 the positive gets 66.8%. Student n1 gets 36.6% against p at 20.1%, and KL≈0.52. The score spread 0.86−0.48=0.38 matches the note's \"0.4 안팎\". All shared values match PipelineViz and the article's [A] and τ ablation labels.",
 "Not fixed (polish). In MarginFilterViz the shaded \"제외 →\" zone covers the positive point p as well as the candidates. p is clearly labelled, so I left it.",
 "Not fixed. In the 390px screenshots, the long scene notes run under the control row inside the shared SceneShell. This comes from SceneShell, which is shared with the other Viz in the article. The scene-shot check reported overflow 0 and stable controls and frame (2px or less), and console errors 0.",
-"Checks run: audit:viz --strict printed no ERROR lines on the three changed files (REVIEW notes only). Scene shots for both routes, at 390 and 1440 wide, are in /tmp/viz-rounds/r6/rv11/{externalities-and-social-cost,sionic-eureka}.",
+"Checks run: audit:viz --strict printed no ERROR lines on the three changed files (REVIEW notes only). Scene shots for both routes, at 390 and 1440 wide, are in /tmp/viz-rounds/r6/rv11/{externalities-and-social-cost,retrieval-embedding-distillation-pipeline}.",
 "MarginalDeterrenceViz.tsx: no problems found. It uses 'same / difference' placeholders and no magnitudes, matching the article ('재산 침해와 경비원에게 위해를 가하는 행위의 제재가 똑같다면 …').",
 "LatentGridViz numbers recomputed and correct: 1024²·3 = 3,145,728; 128²·16 = 262,144 (ratio ≈ 12); positions 1,048,576 → 16,384 = 1/64; values per block 64·3 = 192.",
 "SeverityLedgerViz geometry checked: on the linear axes, scene 1 is 240×18 = 4320 px² and scene 3 is 40×120 = 4800 px², a ratio of 10/9, so the drawn areas match the article's 9 and 10. U values (−1, +6.5, −2) are correct.",
@@ -11767,7 +11767,7 @@
 "verdict": "fixed"
 }
 ],
-"ai/sionic-glm-b300": [
+"ai/moe-decode-kernel-roofline": [
 {
 "id": 519,
 "verdict": "fixed"
@@ -14617,7 +14617,7 @@
 "reason": ""
 }
 ],
-"ai/sionic-glm-b300": [
+"ai/moe-decode-kernel-roofline": [
 {
 "id": 521,
 "verdict": "fixed",
@@ -18303,7 +18303,7 @@
 },
 {
 "n": 83,
-"route": "cs/ai/sionic-glm-b300",
+"route": "cs/ai/moe-decode-kernel-roofline",
 "verdict": "fixed",
 "evidence": "Leviathan et al. 2023, arXiv:2211.17192 (https://arxiv.org/pdf/2211.17192), Algorithm 1 SpeculativeDecodingStep. Quoted text: \"p'(x) ← p_{n+1}(x); if n < γ then p'(x) ← norm(max(0, p_{n+1}(x) − q_{n+1}(x))) ... ▷ Return one token from Mp, and n tokens from Mq. t ∼ p'(x); return prefix + [x1, …, xn, t]\". Section 2.3 adds \"Algorithm 1 generalizes this idea to sample between 1 and γ + 1 tokens at once.\" With γ=4 and n=3, the cycle commits 3 draft tokens plus one token from Mp, so 4 tokens. When all candidates match (n=γ), t is drawn from p_{γ+1}, which is the extra token. I settled this from the "
 },

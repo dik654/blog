@@ -1,4 +1,4 @@
-import { EUREKA_SOURCE_LINKS } from "@/content/sionic-eureka";
+import { RETRIEVAL_SOURCE_LINKS } from "@/content/retrieval-embedding-distillation-pipeline";
 import { CitationBlock } from "@/components/ui/citation";
 
 const mappingRows = [
@@ -29,19 +29,22 @@ export default function QueryGeneration() {
         <p id="paper-synthetic-query-recipes" className="scroll-mt-24 leading-7">
           E5-Mistral은 task taxonomy를 먼저 만든 뒤 query-document 예시를 합성합니다. Gecko는 LLM이 만든 query로 candidate passage를
           검색한 뒤 같은 LLM으로 positive와 hard negative를 다시 표시합니다. Qwen3 Embedding도 다국어·다도메인 합성 데이터를 multi-stage
-          training에 사용합니다 <strong>[O]</strong>. EUREKA 설계는 이 세 방식을 참고하되 subset마다 단일 prompt를 고정하지 않습니다 <strong>[A]</strong>.
+          training에 사용합니다.
+        </p>
+        <p className="leading-7">
+          이 방식들을 참고하면 subset마다 단일 prompt를 고정하지 않고 task와 query 형태에 맞춰 합성 recipe를 바꾸게 됩니다.
         </p>
 
         <div className="not-prose my-6 grid gap-3">
           {(["e5", "gecko", "qwen"] as const).map((key, index) => (
             <CitationBlock
               key={key}
-              source={EUREKA_SOURCE_LINKS[key].label}
+              source={RETRIEVAL_SOURCE_LINKS[key].label}
               citeKey={index + 1}
               type="paper"
-              href={EUREKA_SOURCE_LINKS[key].href}
+              href={RETRIEVAL_SOURCE_LINKS[key].href}
             >
-              합성 query와 retrieval embedding 학습의 공개 근거입니다. 각 논문이 보고한 점수를 EUREKA 내부 결과로 옮겨 쓰지 않습니다.
+              합성 query와 retrieval embedding 학습의 공개 근거입니다. 논문마다 모델·데이터·평가가 달라 보고한 점수를 서로 옮겨 쓰지 않습니다.
             </CitationBlock>
           ))}
         </div>
@@ -70,10 +73,10 @@ export default function QueryGeneration() {
           시 분포를 제어합니다. 최근 통제 연구는 balanced position으로 학습하면
           dense retriever의 positional sensitivity가 크게 줄 수 있음을 보였지만,
           architecture와 pretraining에서 생긴 경향까지 사라진다고 말하지는
-          않습니다. 따라서 EUREKA는 위치 분포를{" "}
-          <strong>주요하고 조절 가능한 데이터 변수</strong>로 다룹니다 <strong>[A]</strong>.
+          않습니다. 따라서 위치 분포를{" "}
+          <strong>주요하고 조절 가능한 데이터 변수</strong>로 다루는 편이 안전합니다.
         </p>
-        <CitationBlock source={EUREKA_SOURCE_LINKS.positionBias.label} citeKey={4} type="paper" href={EUREKA_SOURCE_LINKS.positionBias.href}>
+        <CitationBlock source={RETRIEVAL_SOURCE_LINKS.positionBias.label} citeKey={4} type="paper" href={RETRIEVAL_SOURCE_LINKS.positionBias.href}>
           근거 위치를 앞·중간·뒤로 통제한 2026년 실험입니다. 균형 학습의 감소율은 논문의 여덟 모델과 position-aware benchmark 범위에 한정합니다.
         </CitationBlock>
 
@@ -81,7 +84,7 @@ export default function QueryGeneration() {
           1:N·N:1을 라벨 그래프로 보존
         </h3>
         <div
-          data-viz="eureka-relevance-mapping-ledger"
+          data-viz="retrieval-relevance-mapping-ledger"
           className="not-prose my-6 overflow-hidden rounded-lg border border-border/70"
         >
           <div className="hidden grid-cols-[5rem_1fr_1.6fr] gap-4 border-b bg-muted/25 px-4 py-3 text-xs font-semibold text-muted-foreground md:grid">
@@ -115,9 +118,9 @@ export default function QueryGeneration() {
           Multi-positive 라벨은 관련 문서를 negative로 잘못 쓰는 문제를
           줄이지만, positive를 loss에서 어떻게 합칠지는 별도 선택입니다. 최신 비교
           연구도 objective에 따라 민감도가 다름을 보고하므로 “positive가
-          많을수록 항상 좋다”로 일반화하지 않습니다 <strong>[O]</strong>.{" "}
+          많을수록 항상 좋다”로 일반화하지 않습니다.{" "}
           <a
-            href={EUREKA_SOURCE_LINKS.multiPositive.href}
+            href={RETRIEVAL_SOURCE_LINKS.multiPositive.href}
             target="_blank"
             rel="noreferrer"
           >

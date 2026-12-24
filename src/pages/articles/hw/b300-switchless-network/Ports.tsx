@@ -58,7 +58,7 @@ export default function Ports() {
           </div>
         </div>
         <p className="leading-7">
-          위 표의 BDF와 mlx5 번호는 project 장비에서 관측한 inventory입니다.
+          위 표의 BDF와 mlx5 번호는 설명용 예시 inventory이며 자기 장비에서 직접 확인해야 합니다.
           Netdev 이름과 device 번호는 udev·firmware·PCI enumeration에 따라
           달라질 수 있으므로 <code>eno6np0</code> 같은 이름을 다른 host에 그대로
           복사하면 안 됩니다.
@@ -106,7 +106,7 @@ mlxconfig -d <device> set NUM_OF_PF=2
           >
             여덟 ConnectX-8 OSFP와 두 BlueField-3 DPU의 제품 경계를 확인하는
             정본이다. 본문의 BDF·mlx5 번호는 이 문서의 고정 보장이 아니라
-            프로젝트 inventory에 귀속한다.
+            장비별 inventory에서 확인할 값이다.
           </CitationBlock>
         </div>
       </div>

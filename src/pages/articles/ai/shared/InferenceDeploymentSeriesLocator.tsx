@@ -6,7 +6,7 @@ const STEPS = [
     label: "측정 사례",
     track: "참고",
     detail: "특정 모델과 장비의 수치를 병목·구현·측정 조건으로 나누어 읽습니다.",
-    href: "/cs/ai/sionic-glm-b300",
+    href: "/cs/ai/moe-decode-kernel-roofline",
   },
   {
     id: "long-context",

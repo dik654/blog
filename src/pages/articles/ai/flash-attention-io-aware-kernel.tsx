@@ -150,7 +150,7 @@ export default function Article(){
         <p className="leading-8">고정 원문의 SoftmaxSm100.update_row_max_from_local은 실제 조건을 보여 줍니다. 점수를 이미 조정한 이 사례에서는 (3−5)log₂e≈−2.885390을 계산합니다. 임계값을 가정상 3으로 두면 −2.885390≥−3이므로 기준 3과 배율 1을 유지합니다. 임계값 2에서는 조건이 거짓이어서 기준 5와 배율 e⁻²를 반환합니다.</p>
         <p className="leading-8">이 임계값은 2의 지수 단위입니다. 자연지수 점수의 차이 2와 곧바로 비교하지 않습니다. 기본값 0에서는 양의 임계값 검사 자체를 끕니다. 양의 임계값과 차이가 정확히 같으면 코드의 ≥ 때문에 유지 분기로 갑니다. 논문의 식 (6)만 볼 때 빠지기 쉬운 단위와 경계입니다.</p>
         <p className="leading-8">이 분기는 원문 함수 몸체를 그대로 추출해 타입 표기와 컴파일 장식만 제거하고 실행했습니다. 컴파일 시 조건은 보통의 참·거짓 값으로, 지수 함수는 Python의 2의 거듭제곱으로 대신했습니다. 기준 3·5의 분기는 확인했지만 GPU의 근사 지수, 병렬 실행이나 전체 커널 속도를 재현한 검사는 아닙니다.</p>
-        <p className="leading-8">FA4는 이런 조건부 기준 갱신과 지수 계산, 행렬곱, 가까운 저장 공간의 이동을 함께 설계합니다. 각 역할의 이름은 아래에서 따로 연결합니다. <Link to="/cs/ai/sionic-glm-b300#tmem-official-source">tcgen05·TMEM 실제 명령</Link>과 <Link to="/cs/gpu/warp-specialization-and-async-pipelines">Hopper의 TMA·WGMMA</Link>는 각 정본에서 이어집니다.</p>
+        <p className="leading-8">FA4는 이런 조건부 기준 갱신과 지수 계산, 행렬곱, 가까운 저장 공간의 이동을 함께 설계합니다. 각 역할의 이름은 아래에서 따로 연결합니다. <Link to="/cs/ai/moe-decode-kernel-roofline#tmem-official-source">tcgen05·TMEM 실제 명령</Link>과 <Link to="/cs/gpu/warp-specialization-and-async-pipelines">Hopper의 TMA·WGMMA</Link>는 각 정본에서 이어집니다.</p>
         <p className="leading-8">행렬 연산 장치만 빨라졌다고 전체 attention이 같은 배율로 빨라지지 않습니다. 가정상 10시간 중 행렬곱 5시간을 절반으로 줄여도 총 7.5시간, 약 1.33배입니다. FA4의 질문은 나머지 지수·이동·동기화가 실행 경로에서 얼마나 남는가입니다.</p>
       </div>
 <CodeViewButton label="기준 3을 유지할지 고르는 실제 분기" onClick={() => sidebar.open("conditional",codeRefs.conditional)}/>

@@ -107,7 +107,7 @@ export const SUBCATEGORY_ARTICLE_CURRICULA: Readonly<
     "embedding-evaluation",
     "image-embedding-pipeline",
     "image-text-contrastive-pretraining",
-    "sionic-eureka",
+    "retrieval-embedding-distillation-pipeline",
   ],
   "ai-practical-strategy": [
     "experiment-tracking",

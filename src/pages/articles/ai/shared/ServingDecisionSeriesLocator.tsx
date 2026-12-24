@@ -112,7 +112,7 @@ export function ServingDecisionMapReturn({ current }: { current: ServingDecision
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 서빙 판단 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{FINDINGS[current]}</p>
-      <Link to={next?.href ?? "/cs/ai/sionic-glm-b300"} className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
+      <Link to={next?.href ?? "/cs/ai/moe-decode-kernel-roofline"} className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
         {next ? `다음 확대 · ${next.label} →` : "다음 주제 · 측정값을 실제 장비 구성에 적용하기 →"}
       </Link>
     </aside>

@@ -13366,9 +13366,9 @@
       ]
     },
     {
-      "route": "ai/sionic-glm-b300",
-      "source": "/Users/dylan/code/projects/blog/src/pages/articles/ai/sionic-glm-b300.tsx",
-      "publicPath": "cs/ai/sionic-glm-b300",
+      "route": "ai/moe-decode-kernel-roofline",
+      "source": "/Users/dylan/code/projects/blog/src/pages/articles/ai/moe-decode-kernel-roofline.tsx",
+      "publicPath": "cs/ai/moe-decode-kernel-roofline",
       "status": "rewritten-local-verified",
       "screeningSignals": {
         "explicitAssumption": false,
@@ -13383,7 +13383,7 @@
       ],
       "fixture": {
         "assumed": false,
-        "environment": "SionicAI B300 TP8 · batch 1",
+        "environment": "설명용 가정 · batch 1",
         "reportedTarget": "약 600 tok/s",
         "boundary": "kernel µs·bandwidth·acceptance length·tok/s는 해당 환경과 커밋에 귀속하며 공식 GLM 또는 B300 보장값이 아닙니다."
       },
@@ -13400,7 +13400,7 @@
       "sourceEvidence": [
         "GLM-5.2 공식 모델 구성과 NVIDIA B300 공식 사양을 프로젝트 실측값과 구분한 기존 근거를 유지했습니다.",
         "Roofline 논문과 MTP 논문은 각각 병목 해석과 일반 원리의 근거로만 사용했습니다.",
-        "PTX ISA 9.0·CUDA 13.0.2의 tcgen05 명령 근거와 SionicAI TP8 측정값의 귀속 범위를 분리했습니다."
+        "PTX ISA 9.0·CUDA 13.0.2의 tcgen05 명령 근거와 측정값의 귀속 범위를 분리했습니다."
       ],
       "validation": {
         "semanticReview": "처리 속도를 활성 가중치 전송·커널·런타임 겹침·MTP acceptance로 나누고 각 수치의 장비·정밀도·배치·커밋 경계를 유지했습니다.",

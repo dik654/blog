@@ -6042,12 +6042,12 @@ export const EDITORIAL_BOUNDARIES = {
       },
     ],
   },
-  "sionic-eureka": {
-    title: "EUREKA가 소유하는 범위",
+  "retrieval-embedding-distillation-pipeline": {
+    title: "검색 임베딩 증류 파이프라인 글이 소유하는 범위",
     owns: [
-      "SionicAI의 코퍼스·합성 쿼리·multi-positive 학습 데이터 구성",
+      "코퍼스·합성 쿼리·multi-positive 학습 데이터 구성",
       "positive-aware hard negative와 scalar teacher score 파이프라인",
-      "동일 조건 loss ablation과 프로젝트 평가 결과",
+      "동일 조건 loss 비교와 slice 평가 읽는 법",
     ],
     reuses: [
       { label: "문장 임베딩의 기본 구조", href: "/cs/ai/sentence-embeddings" },
@@ -6064,16 +6064,12 @@ export const EDITORIAL_BOUNDARIES = {
         kind: "primary-source",
         rule: "외부 방법론은 논문·공식 저장소의 용어와 조건을 따른다.",
       },
-      {
-        kind: "project-measurement",
-        rule: "데이터 수, hyperparameter와 점수는 Sionic 내부 실험으로 표시한다.",
-      },
     ],
   },
-  "sionic-glm-b300": {
-    title: "GLM-5.2/B300 최적화 글이 소유하는 범위",
+  "moe-decode-kernel-roofline": {
+    title: "MoE decode kernel·roofline 글이 소유하는 범위",
     owns: [
-      "Sionic이 관찰한 kernel·runtime 병목과 측정 조건",
+      "batch-1 decode의 kernel·runtime 병목과 측정 조건 표기",
       "Split-K·PQ-GEMM·TMEM·runtime patch의 조합 순서",
       "MTP acceptance length와 end-to-end throughput의 연결",
     ],
@@ -6087,14 +6083,6 @@ export const EDITORIAL_BOUNDARIES = {
       {
         kind: "primary-source",
         rule: "GPU 명령·제품 사양은 NVIDIA와 모델 공식 문서를 기준으로 한다.",
-      },
-      {
-        kind: "project-measurement",
-        rule: "µs, TB/s, tok/s와 acceptance length는 장비·batch·software 조건을 함께 표시한다.",
-      },
-      {
-        kind: "project-claim",
-        rule: "재현 자료가 없는 구현 효과는 Sionic의 해석·주장으로 분리한다.",
       },
     ],
   },
@@ -6316,8 +6304,6 @@ export const EDITORIAL_BOUNDARIES = {
     reuses: [{ label: "Ethernet·RDMA·RoCE 기본기", href: "/cs/gpu/rdma-roce" }, { label: "NCCL algbw·busbw", href: "/cs/gpu/gpu-collective-network#nccl-bandwidth-boundary" }],
     evidence: [
       { kind: "primary-source", rule: "Port split과 NCCL 변수·공식 production architecture는 NVIDIA 공식 문서에 귀속합니다." },
-      { kind: "project-claim", rule: "주소 convention과 peer-aware GID patch는 Sionic project의 특정 구현이며 upstream NCCL 지원으로 표현하지 않습니다." },
-      { kind: "project-measurement", rule: "787.211GB/s는 2노드·8 physical cable/pair fixture에만 귀속하고 8노드 full mesh로 외삽하지 않습니다." },
     ],
   },
   "agent-sandbox-security": {
@@ -7296,8 +7282,8 @@ export const EDITORIAL_BOUNDARIES = {
         href: "/cs/ai/llm-serving-capacity#capacity",
       },
       {
-        label: "GLM-5.2·B300의 MTP 적용과 프로젝트 실측",
-        href: "/cs/ai/sionic-glm-b300#mtp",
+        label: "MTP가 weight 읽기를 나누는 방식",
+        href: "/cs/ai/moe-decode-kernel-roofline#mtp",
       },
     ],
     evidence: [
@@ -19000,7 +18986,7 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "Hopper TMA pipeline 과 cluster·DSM 의 hardware 정의", href: "/cs/gpu/gpu-arch-hopper#cluster" },
       { label: "Persistent kernel 의 queue·residency·shutdown 계약", href: "/cs/gpu/cuda-persistent-kernels#overview" },
       { label: "Latency hiding 과 occupancy", href: "/cs/gpu/gpu-architecture#gpu-latency-hiding-occupancy" },
-      { label: "Split-K shape parallelism", href: "/cs/ai/sionic-glm-b300#kernel" },
+      { label: "Split-K shape parallelism", href: "/cs/ai/moe-decode-kernel-roofline#kernel" },
       { label: "Triton autotune 의 runtime 탐색", href: "/cs/gpu/triton-kernel-programming-and-compiler#launch-and-autotune" },
     ],
     evidence: [

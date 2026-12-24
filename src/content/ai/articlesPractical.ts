@@ -872,8 +872,8 @@ export const embeddingArticles: Article[] = [
     component: () => import("@/pages/articles/ai/embedding-evaluation"),
   },
   {
-    slug: "sionic-eureka",
-    title: "EUREKA: 견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
+    slug: "retrieval-embedding-distillation-pipeline",
+    title: "견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
     subcategory: "ai-practical-embedding",
     sections: [
       { id: "overview", title: "보편성보다 먼저 정의할 robustness" },
@@ -881,10 +881,10 @@ export const embeddingArticles: Article[] = [
       { id: "query-generation", title: "쿼리·정답 위치·multi-positive" },
       { id: "hard-negatives", title: "Positive-aware hard negative" },
       { id: "distillation", title: "Scalar teacher score와 KL distillation" },
-      { id: "ablation", title: "Loss ablation: 결과와 해석의 경계" },
+      { id: "ablation", title: "손실 비교 실험을 읽는 법" },
       { id: "evaluation", title: "전체 점수에서 slice 진단으로" },
     ],
-    component: () => import("@/pages/articles/ai/sionic-eureka"),
+    component: () => import("@/pages/articles/ai/retrieval-embedding-distillation-pipeline"),
   },
 ];
 

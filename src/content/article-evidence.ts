@@ -1,6 +1,6 @@
 import { AGENT_SECURITY_SOURCES } from "./agent-sandbox-security";
-import { EUREKA_SOURCE_LINKS } from "./sionic-eureka";
-import { GLM_B300_SOURCE_LINKS } from "./sionic-glm-b300";
+import { RETRIEVAL_SOURCE_LINKS } from "./retrieval-embedding-distillation-pipeline";
+import { GLM_B300_SOURCE_LINKS } from "./moe-decode-kernel-roofline";
 import { KIMI_K3_SOURCE } from "./kimi-k3";
 import { OFFICIAL_SOURCES } from "./official-sources";
 
@@ -5751,49 +5751,44 @@ export const ARTICLE_EVIDENCE: Readonly<
       "readOnlyRootFilesystem과 컨테이너 securityContext 경계",
     ),
   ],
-  "ai/sionic-eureka": [
+  "ai/retrieval-embedding-distillation-pipeline": [
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.e5,
+      RETRIEVAL_SOURCE_LINKS.e5,
       "task taxonomy에서 query-document pair를 합성하는 baseline",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.gecko,
+      RETRIEVAL_SOURCE_LINKS.gecko,
       "LLM-generated passage와 retrieval relabeling 기반 distillation",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.qwen,
+      RETRIEVAL_SOURCE_LINKS.qwen,
       "다국어·다도메인 synthetic data와 multi-stage embedding training",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.positionBias,
+      RETRIEVAL_SOURCE_LINKS.positionBias,
       "정답 위치 편향의 근거",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.nvRetriever,
+      RETRIEVAL_SOURCE_LINKS.nvRetriever,
       "positive-aware hard-negative mining",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.multiPositive,
+      RETRIEVAL_SOURCE_LINKS.multiPositive,
       "query와 positive의 다대다 라벨",
     ),
     source(
       "핵심 논문",
-      EUREKA_SOURCE_LINKS.distillation,
+      RETRIEVAL_SOURCE_LINKS.distillation,
       "temperature와 KL 기반 soft-target distillation의 일반 원리",
     ),
-    {
-      kind: "프로젝트 실측",
-      label: "SionicAI EUREKA 내부 ablation",
-      note: "공개되지 않은 사내 retrieval 종합 점수와 실험 조건",
-    },
   ],
-  "ai/sionic-glm-b300": [
+  "ai/moe-decode-kernel-roofline": [
     source(
       "핵심 논문",
       GLM_B300_SOURCE_LINKS.roofline,
@@ -5811,11 +5806,6 @@ export const ARTICLE_EVIDENCE: Readonly<
       "Blackwell tensor-core programming model",
     ),
     source("공식 문서", GLM_B300_SOURCE_LINKS.sglang, "runtime 통합 기준"),
-    {
-      kind: "프로젝트 실측",
-      label: "SionicAI B300 TP8 · batch 1 측정",
-      note: "kernel µs·bandwidth·acceptance length·tok/s는 이 환경에 귀속",
-    },
     {
       kind: "공식 문서",
       label: "PTX ISA 9.0·CUDA 13.0.2·tcgen05.mma Examples와 Target ISA Notes",
@@ -7837,8 +7827,6 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "NVIDIA DGX OS 7 · ConnectX-8 port splitting", href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/system_configurations.html", note: "800G port를 두 400GbE PF로 나누는 설정·power-cycle 경계" },
     { kind: "공식 문서", label: "NVIDIA HGX AI Factory · Logical architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", note: "B300 공식 production 참조망이 switched Spectrum-X dual-plane인 경계" },
     { kind: "공식 문서", label: "NVIDIA NCCL environment variables", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html", note: "NCCL_IB_HCA exact match와 NCCL_CROSS_NIC rail 의미" },
-    { kind: "공식 코드", label: "Sionic B300 ConnectX-8 netplan", href: "https://github.com/sionic-ai/b300-ConnectX-8-netplan", note: "Project cable manifest·/30 generator·2-node measurement" },
-    { kind: "공식 코드", label: "Sionic NCCL switchless patch", href: "https://github.com/sionic-ai/b300-ConnectX-8-netplan/blob/main/nccl-switchless-patch/nccl-switchless.patch", note: "Remote subnet 기반 local GID 재선택과 /16 default·/8–/30 범위" },
     { kind: "공식 코드", label: "NVIDIA nccl-tests performance semantics", href: "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md", note: "Algbw·collective별 busbw 보정식과 wire-traffic 해석 경계" },
   ],
   "blockchain/distributed-systems": [

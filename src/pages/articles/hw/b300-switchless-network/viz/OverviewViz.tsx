@@ -57,7 +57,7 @@ function DesktopScene({ step }: { step: number }) {
   return <svg className="!hidden sm:!block" viewBox="0 0 700 280" role="img" aria-label="2노드에서 8노드까지 acceptance 확대">
     {[{x:44,w:168,n:"2 nodes",d:"pair·GID·HCA"},{x:266,w:168,n:"4 nodes",d:"여러 pair·rail"},{x:488,w:168,n:"8 nodes",d:"28 edge·56 path"}].map((s,i)=><g key={s.n}><rect x={s.x} y="72" width={s.w} height="90" rx="12" fill={i===2?`${C.teal}12`:"#f8fafc"} stroke={i===2?C.teal:C.line}/><text x={s.x+s.w/2} y="105" textAnchor="middle" fontSize="12" fontWeight="700" fill={i===2?C.teal:C.ink}>{s.n}</text><text x={s.x+s.w/2} y="132" textAnchor="middle" fontSize="9" fill={C.muted}>{s.d}</text>{i<2&&<><line x1={s.x+s.w+8} y1="117" x2={s.x+s.w+36} y2="117" stroke={C.blue}/><circle cx={s.x+s.w+36} cy="117" r="2.5" fill={C.blue}/></>}</g>)}
     <text x="350" y="210" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.red}>오류 1개면 확대 중단 · 고친 뒤 2노드부터 재검증</text>
-    <text x="350" y="235" textAnchor="middle" fontSize="8.8" fill={C.muted}>공식 production 참조망은 switched Spectrum-X · 이 경로는 project acceptance</text>
+    <text x="350" y="235" textAnchor="middle" fontSize="8.8" fill={C.muted}>공식 production 참조망은 switched Spectrum-X · 이 경로는 소규모 실험망 검증</text>
   </svg>;
 }
 

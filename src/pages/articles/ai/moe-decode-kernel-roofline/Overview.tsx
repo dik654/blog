@@ -2,7 +2,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import {
   B300_OFFICIAL_CONFIG,
   GLM52_OFFICIAL_CONFIG,
-} from "@/content/sionic-glm-b300";
+} from "@/content/moe-decode-kernel-roofline";
 import OverviewViz from "./viz/OverviewViz";
 import StackViz from "./viz/StackViz";
 
@@ -10,7 +10,7 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        600 tok/s의 질문을 FLOPS가 아니라 두 개의 분모로 바꾸기
+        batch-1 decode의 질문을 FLOPS가 아니라 두 개의 분모로 바꾸기
       </h2>
       <div className="not-prose mb-8">
         <OverviewViz />
@@ -22,7 +22,7 @@ export default function Overview() {
           가져오는지, 그리고 main model을 한 번 실행해 몇 token을 확정하는지가
           함께 throughput을 결정한다.
         </p>
-        <ContentBoundary article="sionic-glm-b300" />
+        <ContentBoundary article="moe-decode-kernel-roofline" />
 
         <div className="not-prose my-6 grid gap-4 lg:grid-cols-2">
           <section className="rounded-xl border bg-card p-4">
@@ -50,9 +50,9 @@ export default function Overview() {
         </div>
         <p className="leading-7">
           위 구성은 official model card·config와 NVIDIA 사양에서 가져온다.
-          아래의 6.65GB/rank, kernel µs, bandwidth, tok/s는{" "}
-          <strong>Sionic의 특정 TP8 실험값</strong>이며 공식 모델 성능이나 모든
-          B300의 보장값이 아니다.
+          다음 절의 6.65GB/rank는{" "}
+          <strong>계산 방식을 보이려는 설명용 가정</strong>이며 공식 모델
+          성능이나 어떤 B300 장비의 측정값이 아니다.
         </p>
 
         <div className="not-prose my-6">

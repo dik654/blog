@@ -24,12 +24,12 @@ export const b300SwitchlessTeachCase: HardwareTeachCase = {
   ],
   whyParts: [
     "중앙 스위치가 경로를 학습하거나 우회하지 않으므로 케이블 하나의 오배선이 곧 topology 변경입니다. 표시등과 ping만 통과해도 다른 peer의 subnet이나 다른 HCA를 고르면 collective는 실패할 수 있습니다.",
-    "두 노드 사이에 물리 케이블 여덟 개를 몰아 넣은 처리량 실험과 여덟 노드 완전연결망은 다른 fixture입니다. 앞의 787.211GB/s를 뒤 구성의 pair bandwidth나 전체 collective 성능으로 옮겨 적을 수 없습니다.",
+    "두 노드 사이에 물리 케이블 여덟 개를 몰아 넣은 처리량 실험과 여덟 노드 완전연결망은 다른 fixture입니다. 앞 구성에서 잰 busbw를 뒤 구성의 pair bandwidth나 전체 collective 성능으로 옮겨 적을 수 없습니다.",
   ],
   terms: [
-    { role: "스위치 없이 노드 쌍을 직접 잇는 구조", name: "Direct attach·switchless full mesh", boundary: "공식 NVIDIA의 일반 생산 아키텍처인 switched Spectrum-X와 구분하는 소규모 project 구성입니다." },
+    { role: "스위치 없이 노드 쌍을 직접 잇는 구조", name: "Direct attach·switchless full mesh", boundary: "공식 NVIDIA의 일반 생산 아키텍처인 switched Spectrum-X와 구분하는 소규모 실험망 구성입니다." },
     { role: "한 물리 800G 포트를 두 경로로 나누는 설정", name: "2×400GbE port split", boundary: "물리 케이블 하나와 논리 링크 두 개는 같은 수량이 아닙니다." },
-    { role: "상대 peer와 같은 subnet의 RDMA 주소를 고르는 절차", name: "Peer-aware GID selection", boundary: "공개 project patch의 동작이며 upstream NCCL의 일반 보장이 아닙니다." },
+    { role: "상대 peer와 같은 subnet의 RDMA 주소를 고르는 절차", name: "Peer-aware GID selection", boundary: "표준 NCCL에는 없는 방식이라 이런 설계를 따로 구현·검증해야 하며 일반 보장이 아닙니다." },
   ],
   next: "채택 조건은 링크가 켜지는 것이 아니라 28개 물리 edge와 56개 논리 path가 원장대로 이어지고, 2→4→8노드 collective와 링크 손실 드릴이 같은 revision에서 통과하는 것입니다.",
 };
@@ -46,7 +46,7 @@ export const b300SwitchlessFieldLab: EngineeringDepthData = {
       ["physical", "OSFP·양쪽 node·cable serial", "28-edge manifest", "중복·누락·오배선 0"],
       ["logical", "PF·netdev·RDMA device·두 /30", "56-path manifest", "peer와 prefix 대칭"],
       ["transport", "GID·exact HCA·NCCL rail", "NCCL INFO log", "의도한 peer path만 선택"],
-      ["collective", "2→4→8 node correctness·p95", "raw nccl-tests ledger", "error 0·승인 baseline"],
+      ["collective", "2→4→8 node correctness·p95", "raw nccl-tests 출력", "error 0·승인 baseline"],
       ["failure", "한 link 제거와 복구", "drill timeline", "영향 pair 식별·자동 우회 오인 0"],
     ],
     conclusion: "Switchless의 합격 단위는 포트 하나가 아니라 물리 edge→논리 path→GID/HCA→collective가 같은 peer ID로 닫히는 전체 사슬입니다.",
@@ -58,7 +58,7 @@ export const b300SwitchlessFieldLab: EngineeringDepthData = {
     question: "케이블이 다른 peer에 꽂혀도 단순 link-up 검사가 합격시키는 문제를 잡습니까?",
     body: "아래 명령의 interface와 RDMA device는 예시 자리가 아니라 현재 inventory에서 resolve해야 합니다. 2노드 pair test가 통과한 뒤 4노드, 마지막에 8노드 collective와 link-loss drill을 실행합니다.",
     language: "shell",
-    command: "ip -br link\nip -br address\nrdma link show\nibdev2netdev\n# node3↔node7 logical path 1·2\nping -I <n3-link1> 10.137.1.2\nping -I <n3-link2> 10.137.2.2\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=NET,GRAPH\nexport NCCL_IB_HCA='=mlx5_x,=mlx5_y'\nexport NCCL_IB_SWITCHLESS=1 NCCL_IB_SWITCHLESS_PREFIX=30\n<launcher> all_reduce_perf -b 8M -e 16G -f 2 -g 8",
+    command: "ip -br link\nip -br address\nrdma link show\nibdev2netdev\n# node3↔node7 logical path 1·2\nping -I <n3-link1> 10.137.1.2\nping -I <n3-link2> 10.137.2.2\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=NET,GRAPH\nexport NCCL_IB_HCA='=mlx5_x,=mlx5_y'\n<launcher> all_reduce_perf -b 8M -e 16G -f 2 -g 8",
     normal: {
       label: "정상 판독 · 예시 출력",
       output: "(예시 출력 — 실측 아님)\nphysical_edges=28 logical_paths=56\nnode3↔node7: 10.137.1.0/30, 10.137.2.0/30\nNET/IB: matched intended GID and exact HCA\n8-node validation errors=0",
@@ -75,6 +75,5 @@ export const b300SwitchlessFieldLab: EngineeringDepthData = {
     { label: "NVIDIA HGX AI Factory · Logical architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", claim: "공식 B300 생산 참조망이 switched Spectrum-X dual-plane임을 확인했습니다.", checkedAt },
     { label: "NVIDIA NCCL environment variables", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html", claim: "NCCL_IB_HCA exact match와 NCCL_CROSS_NIC의 rail 의미를 확인했습니다.", checkedAt },
     { label: "NVIDIA nccl-tests performance semantics", href: "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md", claim: "algbw와 collective별 busbw 계산·해석 경계를 확인했습니다.", checkedAt },
-    { label: "Sionic B300 ConnectX-8 netplan", href: "https://github.com/sionic-ai/b300-ConnectX-8-netplan", claim: "Cable manifest·/30 생성기·project measurement의 구현 범위를 확인했습니다.", checkedAt },
   ],
 };

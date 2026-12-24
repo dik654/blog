@@ -4371,7 +4371,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
   "b300-port-split-identity": { id: "b300-port-split-identity", kind: "concept", domain: "computer-science", label: "B300 물리 포트와 논리 endpoint identity", definition: "800G 물리 OSFP 하나를 split한 두 400GbE PF·netdev·RDMA endpoint와 현재 host의 PCI identity를 같은 라벨 아래 추적하는 계약입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#ports" },
   "switchless-fullmesh-port-budget": { id: "switchless-fullmesh-port-budget", kind: "concept", domain: "distributed-systems", label: "Switchless full-mesh port budget", definition: "N개 노드의 모든 pair를 c개 물리 케이블로 직접 이을 때 전체 케이블 cN(N−1)/2와 노드당 포트 c(N−1)를 계산해 8-port B300의 최대 규모와 pair별 물리 대역폭을 고정하는 예산입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#topology" },
   "point-to-point-subnet-manifest": { id: "point-to-point-subnet-manifest", kind: "method", domain: "distributed-systems", label: "물리 edge·논리 subnet manifest", definition: "물리 케이블의 양끝과 split된 두 논리 링크의 PF·netdev·RDMA device·고유 /30을 하나의 topology revision에서 생성하고 검증하는 방법입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#addressing" },
-  "peer-aware-gid-selection": { id: "peer-aware-gid-selection", kind: "method", domain: "distributed-systems", label: "Peer-aware RoCE GID selection", definition: "Remote IPv4-mapped GID와 같은 /30에 있고 설정한 RoCE v2인 local GID entry를 골라 direct logical link에 맞는 source GID index를 정하는 project 방법입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#peer-aware-gid-selection" },
+  "peer-aware-gid-selection": { id: "peer-aware-gid-selection", kind: "method", domain: "distributed-systems", label: "Peer-aware RoCE GID selection", definition: "Remote IPv4-mapped GID와 같은 /30에 있고 설정한 RoCE v2인 local GID entry를 골라 direct logical link에 맞는 source GID index를 정하는 방법입니다(표준 NCCL에 없는 설계 가정).", canonicalHref: "/cs/gpu/b300-switchless-network#peer-aware-gid-selection" },
   "nccl-direct-rail-selection": { id: "nccl-direct-rail-selection", kind: "method", domain: "distributed-systems", label: "NCCL direct-rail selection", definition: "실제로 연결된 HCA를 exact allowlist로 제한하고 ring/tree가 같은 rail을 유지하게 하되, 이 adapter 선택을 peer-aware GID 선택과 별도 단계로 검증하는 계약입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#nccl-rail-contract" },
   "switchless-collective-measurement-boundary": { id: "switchless-collective-measurement-boundary", kind: "metric", domain: "distributed-systems", label: "Switchless collective 측정 경계", definition: "2노드 max-width fixture의 nominal line-rate 합·nccl-tests busbw·wire counter를 구분하고 그 결과를 8노드 full mesh나 다른 collective로 외삽하지 않는 측정 규율입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#measurement" },
   "switchless-failure-domain": { id: "switchless-failure-domain", kind: "concept", domain: "distributed-systems", label: "Switchless physical-edge failure domain", definition: "물리 케이블 하나의 장애가 그 안의 두 논리 링크와 특정 node pair를 함께 제거하며, 별도 wiring·route·communicator 재구성 없이는 자동 우회하지 않는 운영 경계입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#operations" },
@@ -5768,7 +5768,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Retrieval robustness axis",
     definition:
       "언어·도메인·query style·document length·answer position·positive multiplicity처럼 배포에서 바뀔 조건을 학습 데이터와 평가 slice의 명시적 변수로 고정한 축입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#overview",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#overview",
   },
   "corpus-lineage-leakage-boundary": {
     id: "corpus-lineage-leakage-boundary",
@@ -5777,7 +5777,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Corpus lineage · leakage boundary",
     definition:
       "문서 출처·license·원문 계보와 exact/near duplicate identity를 기록해 benchmark의 원문·번역·재배포본이 training pool에 들어오는 것을 수집 단계에서 차단하는 경계입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#data",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#data",
   },
   "synthetic-query-task-coverage": {
     id: "synthetic-query-task-coverage",
@@ -5786,7 +5786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Synthetic-query task coverage",
     definition:
       "Subset마다 사실형·분석형·리뷰형·code retrieval 등 여러 intent와 표현 recipe를 배정하고 생성·filter 결과가 target task mixture를 덮는지 관리하는 합성 계약입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#paper-synthetic-query-recipes",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#paper-synthetic-query-recipes",
   },
   "answer-position-balanced-sampling": {
     id: "answer-position-balanced-sampling",
@@ -5795,7 +5795,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Answer-position balanced sampling",
     definition:
       "장문 document에서 query 근거의 상대 위치를 앞·중간·뒤 등의 bucket으로 기록하고 학습 합성·선별에서 위치 분포를 조절하는 data intervention입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#paper-position-bias",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#paper-position-bias",
   },
   "query-document-relevance-graph": {
     id: "query-document-relevance-graph",
@@ -5804,7 +5804,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Query–document relevance graph",
     definition:
       "Query와 document를 서로 다른 node 집합으로 두고 relevance edge를 1:1뿐 아니라 1:N·N:1로 보존해 관련 문서를 negative로 오인하지 않게 하는 label graph입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#paper-multi-positive",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#paper-multi-positive",
   },
   "positive-aware-margin-mining": {
     id: "positive-aware-margin-mining",
@@ -5813,7 +5813,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Positive-aware margin mining",
     definition:
       "Query별 known-positive similarity에서 margin을 뺀 상대 경계보다 낮은 top-K 후보만 hard negative로 채택해 difficulty와 false-negative 위험을 함께 조절하는 방법입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#paper-nv-retriever",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#paper-nv-retriever",
   },
   "query-local-scalar-teacher-cache": {
     id: "query-local-scalar-teacher-cache",
@@ -5822,7 +5822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Query-local scalar teacher cache",
     definition:
       "Teacher embedding 전체 대신 고정된 query-candidate pair의 scalar relevance score와 candidate identity를 미리 계산해 student 학습 artifact로 저장하는 방식입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#distillation",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#distillation",
   },
   "listwise-candidate-distillation": {
     id: "listwise-candidate-distillation",
@@ -5831,7 +5831,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Query-local listwise distillation",
     definition:
       "같은 query의 positive·negative 후보 support에서 teacher와 student score를 temperature-softmax 분포로 바꾸고 forward KL로 상대 ranking distribution을 맞추는 retrieval objective입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#distillation",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#distillation",
   },
   "ablation-claim-boundary": {
     id: "ablation-claim-boundary",
@@ -5840,7 +5840,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Ablation observation · mechanism boundary",
     definition:
       "고정한 조건에서 metric 순위가 관측됐다는 사실과 그 차이를 만든 mechanism 설명·다른 model로의 일반화를 분리해 evidence scope를 기록하는 실험 해석 규칙입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#ablation",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#ablation",
   },
   "retrieval-robustness-slice-evaluation": {
     id: "retrieval-robustness-slice-evaluation",
@@ -5849,7 +5849,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Retrieval robustness slice evaluation",
     definition:
       "전체 NDCG 평균과 함께 언어·도메인·query style·length·answer position·positive multiplicity별 query metric과 표본 수를 저장해 개선의 편중을 진단하는 평가입니다.",
-    canonicalHref: "/cs/ai/sionic-eureka#evaluation",
+    canonicalHref: "/cs/ai/retrieval-embedding-distillation-pipeline#evaluation",
   },
   "roofline-arithmetic-intensity": {
     id: "roofline-arithmetic-intensity",
@@ -5858,7 +5858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Roofline · arithmetic intensity",
     definition:
       "같은 관측 경계의 연산량을 memory traffic으로 나눈 FLOP/byte와 compute·bandwidth 상한을 비교해 kernel이 어느 자원에 먼저 제한되는지 판단하는 성능 model입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#paper-roofline",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#paper-roofline",
   },
   "conditional-hbm-streaming-floor": {
     id: "conditional-hbm-streaming-floor",
@@ -5867,7 +5867,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Conditional HBM streaming floor",
     definition:
       "Rank가 읽어야 할 byte를 그 접근 pattern의 실효 bandwidth로 나누어 구한 memory-traffic 시간 하한으로, collective·attention·launch가 포함된 전체 forward 하한과는 다릅니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#roofline",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#roofline",
   },
   "split-k-shape-parallelism": {
     id: "split-k-shape-parallelism",
@@ -5876,7 +5876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Split-K shape parallelism",
     definition:
       "Output tile 수가 적어 CTA가 부족한 GEMM에서 reduction 축 K를 여러 CTA에 나누어 SM 점유와 memory-level parallelism을 늘리고 부분합 reduction 비용과 맞바꾸는 방법입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#kernel",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#kernel",
   },
   "tmem-accumulator-pipeline": {
     id: "tmem-accumulator-pipeline",
@@ -5885,7 +5885,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "tcgen05 · TMEM accumulator pipeline",
     definition:
       "Blackwell tcgen05가 accumulator를 register가 아닌 전용 on-chip TMEM에 두는 실행 model을 이용해 register pressure를 줄이고 load·MMA·epilogue overlap 여지를 만드는 kernel pipeline입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#kernel",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#kernel",
   },
   "fusion-intermediate-traffic": {
     id: "fusion-intermediate-traffic",
@@ -5894,7 +5894,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Fusion and intermediate-memory traffic",
     definition:
       "연속 연산을 한 pipeline에 배치해 중간 activation의 HBM write/read와 kernel launch를 줄이되 병렬성·register·수치 경로 변화까지 함께 측정하는 최적화입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#kernel",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#kernel",
   },
   "end-to-end-speedup-fraction": {
     id: "end-to-end-speedup-fraction",
@@ -5903,7 +5903,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "End-to-end speedup fraction",
     definition:
       "전체 시간에서 개선 대상이 차지하던 비율과 그 구간의 local speedup으로 전체 speedup 상한을 계산하고 다음 병목이 어디로 이동했는지 확인하는 지표입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#runtime",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#runtime",
   },
   "mtp-weight-traffic-amortization": {
     id: "mtp-weight-traffic-amortization",
@@ -5912,7 +5912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MTP weight-traffic amortization",
     definition:
       "Verification cycle의 main-model weight traffic을 평균 committed token 수로 나누어, 한 번 읽은 weight를 여러 확정 token에 배분하는 효과만 따로 보는 근사입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#mtp",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#mtp",
   },
   "numerical-acceptance-regression": {
     id: "numerical-acceptance-regression",
@@ -5921,7 +5921,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Numerical acceptance regression",
     definition:
       "양자화·kernel 변경이 logits agreement와 speculative acceptance 분포를 낮춰 local latency 개선보다 큰 end-to-end throughput 손실을 만드는지 검사하는 회귀 지표입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#mtp",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#mtp",
   },
   "optimization-measurement-ledger": {
     id: "optimization-measurement-ledger",
@@ -5929,8 +5929,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Optimization measurement ledger",
     definition:
-      "Kernel µs·memory bandwidth·cycle acceptance·end-to-end tok/s를 서로 다른 측정 경계로 보존하고 hardware·software·workload·quality 조건을 함께 기록하는 증거 장부입니다.",
-    canonicalHref: "/cs/ai/sionic-glm-b300#measurement",
+      "Kernel 지연·memory bandwidth·cycle acceptance·end-to-end 처리량을 서로 다른 측정 경계로 보존하고 hardware·software·workload·quality 조건과 값의 출처(직접 재현·공식 문서 계산·남의 보고)를 함께 기록하는 증거 장부입니다.",
+    canonicalHref: "/cs/ai/moe-decode-kernel-roofline#measurement",
   },
   "language-model-policy": {
     id: "language-model-policy",

@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #distillation — 16개 후보 점수를 같은 τ의 softmax로 바꾸고 KL로 student를 teacher 쪽으로 당긴다.
- * 점수 16개는 모두 설명용 가정. τ = 1.0과 0.05는 Loss ablation 절의 두 설정.
+ * 점수 16개는 모두 설명용 가정. τ = 1.0과 0.05는 손실 비교 절의 두 설정.
  */
 const TEACHER: readonly number[] = [0.86, 0.78, 0.75, 0.72, 0.7, 0.68, 0.66, 0.64, 0.62, 0.6, 0.58, 0.56, 0.54, 0.52, 0.5, 0.48];
 const STUDENT: readonly number[] = [0.74, 0.77, 0.72, 0.7, 0.69, 0.66, 0.65, 0.62, 0.61, 0.58, 0.57, 0.55, 0.53, 0.51, 0.49, 0.47];
@@ -66,7 +66,7 @@ export default function TemperatureViz() {
       eyebrow="Temperature"
       title="같은 점수라도 τ가 작으면 상위 후보에 확률이 몰립니다"
       description="막대 하나가 후보 하나입니다. 첫 장면은 점수 자체(0~1), 이후 장면은 16개 후보 안의 확률입니다."
-      note="16개 점수는 모두 설명용 가정이며 내부 teacher의 실제 값이 아닙니다. τ = 1.0과 0.05는 Loss ablation 절의 두 설정입니다."
+      note="16개 점수는 모두 설명용 가정이며 실제 teacher의 값이 아닙니다. τ = 1.0과 0.05는 평탄한 target과 날카로운 target을 대비하려고 고른 두 설정입니다."
       ariaLabel="temperature에 따라 teacher 후보 분포가 평탄해지거나 상위에 몰리는 모습과 student 분포 비교"
       scenes={SCENES}
       render={(active) => {

@@ -9674,19 +9674,19 @@
       ]
     },
     {
-      "route": "ai/sionic-eureka",
-      "title": "EUREKA: 견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
+      "route": "ai/retrieval-embedding-distillation-pipeline",
+      "title": "견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
       "subcategory": "ai-practical-embedding",
       "publicFiles": [
-        "src/pages/articles/ai/sionic-eureka.tsx",
-        "src/pages/articles/ai/sionic-eureka/Ablation.tsx",
-        "src/pages/articles/ai/sionic-eureka/DataBoundary.tsx",
-        "src/pages/articles/ai/sionic-eureka/Distillation.tsx",
-        "src/pages/articles/ai/sionic-eureka/Evaluation.tsx",
-        "src/pages/articles/ai/sionic-eureka/HardNegatives.tsx",
-        "src/pages/articles/ai/sionic-eureka/Overview.tsx",
-        "src/pages/articles/ai/sionic-eureka/QueryGeneration.tsx",
-        "src/pages/articles/ai/sionic-eureka/viz/PipelineViz.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Ablation.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/DataBoundary.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Distillation.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Evaluation.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/HardNegatives.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Overview.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/QueryGeneration.tsx",
+        "src/pages/articles/ai/retrieval-embedding-distillation-pipeline/viz/PipelineViz.tsx",
         "src/pages/articles/ai/sentence-embeddings/EmbeddingPathLocator.tsx",
         "src/content/embedding-learning-tree.ts",
         "src/components/viz/AnimatedSceneControls.tsx"
@@ -9701,7 +9701,7 @@
       },
       "originalProblems": [
         "기존 글은 데이터 생성·hard negative·증류·평가를 각각 설명했지만, 한 query가 어떤 artifact로 바뀌며 다음 단계에 전달되는지 전체 경로가 먼저 보이지 않았습니다.",
-        "SionicAI 내부 실험과 외부 논문의 사실이 같은 문장 안에서 이어져 공개된 근거와 설계 가정의 경계가 흐렸습니다.",
+        "자체 실험과 외부 논문의 사실이 같은 문장 안에서 이어져 공개된 근거와 설계 가정의 경계가 흐렸습니다.",
         "임베딩 개념 글과 실제 파이프라인 사례의 관계가 표시되지 않아, 독자가 이 글을 개념 정본으로 읽어야 하는지 운영 사례로 읽어야 하는지 알기 어려웠습니다."
       ],
       "fixture": "query q-ko-017과 positive 문서 doc-104·doc-219를 따라 corpus manifest→relevance graph→positive-aware mining snapshot→teacher scalar score→student run→robustness slice report의 여섯 artifact를 추적합니다. 0.86·0.05·0.82·0.76은 mining 경계를 설명하기 위한 값 [A]이고, 내부 teacher와 최종 benchmark 수치는 [?]로 남겼습니다.",
@@ -9717,7 +9717,7 @@
         "return": "return-map"
       },
       "primarySourceApplication": [
-        "E5-Mistral·Gecko·Qwen3 Embedding은 합성 query와 multi-stage 데이터 구성의 공개 기준점으로만 사용하고 EUREKA 내부 구현과 동일하다고 쓰지 않았습니다.",
+        "E5-Mistral·Gecko·Qwen3 Embedding은 합성 query와 multi-stage 데이터 구성의 공개 기준점으로만 사용하고 특정 내부 구현과 동일하다고 쓰지 않았습니다.",
         "NV-Retriever는 positive score에 상대적인 hard-negative 경계를 설명하는 근거로 사용했으며, 그림의 score와 margin은 프로젝트 측정값이 아니라 설명용 [A]로 표시했습니다.",
         "position-bias·multi-positive 연구는 각각 answer position 분포와 다중 정답 관계를 평가 축으로 보존해야 하는 근거로만 사용했습니다.",
         "Hinton의 distillation은 softened target의 일반 원리를 설명하는 근거이며, 미공개 teacher 정체와 결합식은 추론하지 않았습니다."

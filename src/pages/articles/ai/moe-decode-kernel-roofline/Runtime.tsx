@@ -70,10 +70,10 @@ export default function Runtime() {
           ))}
         </div>
         <p className="leading-7">
-          Sionic은 SGLang 기반에 20개 이상의 patch를 적용했다고 보고한다. 다만
+          위 항목들은 SGLang 같은 serving runtime에서 흔히 손보는 지점이다.
           patch 수는 성능 지표가 아니므로 upstream commit, feature flag, 개별
-          on/off ablation을 측정 ledger에 남겨야 한다. SGLang release가 바뀌면
-          이미 upstream된 patch와 아직 필요한 patch를 다시 분리한다.
+          on/off ablation을 기록해 두어야 한다. runtime release가 바뀌면 이미
+          upstream에 들어간 변경과 아직 필요한 변경을 다시 분리한다.
         </p>
       </div>
     </section>

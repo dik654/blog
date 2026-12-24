@@ -375,8 +375,8 @@
 | ai/serving-latency-metrics-and-slo | 3 | retain canonical ownership |
 | ai/serving-memory-admission-and-preemption | 2 | retain canonical ownership |
 | ai/simclr-infonce | 3 | retain canonical ownership |
-| ai/sionic-eureka | 12 | retain canonical ownership |
-| ai/sionic-glm-b300 | 13 | retain canonical ownership |
+| ai/retrieval-embedding-distillation-pipeline | 12 | retain canonical ownership |
+| ai/moe-decode-kernel-roofline | 13 | retain canonical ownership |
 | ai/skills-anatomy | 11 | retain canonical ownership |
 | ai/smoothie-qwen-weight-editing | 3 | retain canonical ownership |
 | ai/softmax | 5 | retain canonical ownership |

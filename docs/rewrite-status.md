@@ -1898,7 +1898,7 @@
 - [x] 모바일 가로 표를 flat measurement ledger로 교체하고 공용 단계형 Viz의 그라데이션·shadow·과한 radius·잘린 탭 문구를 flat wrapping primitive로 수정
 - [x] desktop 1440px / mobile 390px에서 수식 5개·Viz 4개(전역 흐름 포함)·page/Viz/formula overflow 없음과 console warning/error 0을 확인
 
-### AI / EUREKA retrieval embedding data · mining · distillation
+### AI / retrieval embedding data · mining · distillation
 
 - [x] 평균 benchmark 점수부터 시작하지 않고 배포 robustness axis → corpus lineage·누출 경계 → synthetic-query task/answer-position coverage → 다대다 relevance graph → positive-aware mining → query-local teacher cache·listwise KL → slice 평가의 top-down 흐름으로 재작성
 - [x] Positive-relative hard-negative 경계·query-local listwise distillation·NDCG@k 수식 3개를 질문·아이디어·기호·전제·해석 순서로 이관하고 390px에서 display formula overflow를 제거
@@ -1920,7 +1920,7 @@
 
 - [x] 장비·비용 소개 대신 채택 경계 → physical/logical port identity → full-mesh port budget → /30 manifest → peer-aware GID·NCCL rail → collective measurement·failure domain의 top-down 흐름으로 재작성
 - [x] Full-mesh cable/port 예산·deterministic /30 주소·peer-aware GID candidate·line-rate/busbw sanity ratio 수식 4개를 질문·아이디어·기호·전제·해석 순서로 작성
-- [x] DGX B300 port guide·DGX OS split 절차·NCCL env·nccl-tests 의미와 Sionic topology generator·patch를 본문 reading anchor로 연결하고 공식 보장·project convention·project measurement를 분리
+- [x] DGX B300 port guide·DGX OS split 절차·NCCL env·nccl-tests 의미와 topology generator·patch를 본문 reading anchor로 연결하고 공식 보장·project convention·project measurement를 분리
 - [x] 기초/심화 문제 10개와 canonical concept 7개를 등록하고 Ethernet·RoCE·GPUDirect·collective·algbw/busbw 네트워크 정본을 선수 경로로 재사용
 - [x] 가로 고정 port/topology/env 표를 flat responsive ledger로 교체하고 project BDF·mlx5 mapping을 장비별 inventory 결과로 제한
 - [x] desktop 1440px / mobile 390px에서 수식 4개·Viz 7개·page/Viz/formula overflow 없음·gradient/shadow 0·console warning/error 0을 확인하고 production build를 통과
@@ -4154,7 +4154,7 @@
 
 ### AI 배포·이식 경계 묶음 로컬 완료 (2026-10-25)
 
-- `sionic-glm-b300`은 reference, `qwen36-long-context-deployment`는 practice,
+- `moe-decode-kernel-roofline`은 reference, `qwen36-long-context-deployment`는 practice,
   `region-agnostic-inference-routing`과 `inference-stack-standard-levels`는 concept로 분류했습니다.
   네 글은 `측정 사례 → 배포 범위 → 요청 경로 → 이식 경계`라는 직속 부모 지도를 공유합니다.
 - 특정 TP8 측정값을 모든 배포 환경의 결론으로 확대하지 않고, 장비·정밀도·배치·소스 버전과 함께
@@ -4382,9 +4382,9 @@
   지도를 반영하지 않은 상태라 멈췄습니다. 공개 991편 기준 장부를 다시 생성해 네 route의 제목,
   전용 시각화, 움직이는 메커니즘, 재귀 위치 지도를 현재 소스와 맞췄습니다.
 
-### AI 임베딩 실무 사례 · Sionic EUREKA 로컬 검증 (2026-10-26)
+### AI 임베딩 실무 사례 · 증류 파이프라인 로컬 검증 (2026-10-26)
 
-- `ai/sionic-eureka`를 임베딩 개념 정본이 아니라 `practice` 트랙으로 분류했습니다. 직속 부모는
+- `ai/retrieval-embedding-distillation-pipeline`를 임베딩 개념 정본이 아니라 `practice` 트랙으로 분류했습니다. 직속 부모는
   `embedding-evaluation#release`이며, 앞선 여섯 개념 글에서 정리한 정답 집합·검색·서빙·평가
   경계를 실제 데이터·증류 파이프라인에서 어떤 artifact로 이어야 하는지 답합니다.
 - query `q-ko-017`과 positive 문서 `doc-104`·`doc-219`를 corpus manifest → relevance graph →

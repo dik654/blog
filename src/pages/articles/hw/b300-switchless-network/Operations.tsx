@@ -21,7 +21,7 @@ export default function Operations() {
           Sample DAC가 link-up되고 FEC가 협상됐다는 사실은 그 firmware에서
           동작했다는 evidence이지 NVIDIA가 해당 part number를 지원한다는 보장은
           아닙니다. 공식 user guide도 firmware별 validated cable 목록을 확인하도록
-          요구합니다. 비검증 cable과 custom NCCL patch는 vendor support 범위를
+          요구합니다. 비검증 cable과 수정한 NCCL build는 vendor support 범위를
           바꿀 수 있습니다.
         </p>
         <div className="not-prose my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

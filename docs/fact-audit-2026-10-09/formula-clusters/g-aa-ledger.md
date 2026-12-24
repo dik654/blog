@@ -1,7 +1,7 @@
 # g-aa 수식 주석 재작성 원장 (2차: 범용 템플릿 문구, 2026-10-09)
 
 대상 27개 파일, 31개 식의 `annotatedFormula`와 `operations`를 다시 썼다. `formula`·`terms`·`question`·`idea`·`interpretation`·`assumptions`·본문은 바꾸지 않았다.
-범용 라벨(`기준량당 비율`, `허용 경계 판정`, `경계 후보 선택`)과 범용 annotation(`분자에 둔 관심량…`, `계산한 양을 허용 경계와…`, `허용 후보 중 목적에 맞는…`)을 지우고, 식의 각 구간(분자·분모·항·연산)에 그 글에서의 뜻을 붙였다. 같은 식 블록에 함께 있던 다른 범용 라벨(`선택 비율 정규화`, `확률 가중 평균`)도 함께 바꿨다. 수치 사례는 글의 interpretation·idea·content 상수(sionic-glm-b300의 6.65GB, 8TB/s, 효율 0.6)에서 가져왔고 새 사실은 넣지 않았다.
+범용 라벨(`기준량당 비율`, `허용 경계 판정`, `경계 후보 선택`)과 범용 annotation(`분자에 둔 관심량…`, `계산한 양을 허용 경계와…`, `허용 후보 중 목적에 맞는…`)을 지우고, 식의 각 구간(분자·분모·항·연산)에 그 글에서의 뜻을 붙였다. 같은 식 블록에 함께 있던 다른 범용 라벨(`선택 비율 정규화`, `확률 가중 평균`)도 함께 바꿨다. 수치 사례는 글의 interpretation·idea·content 상수(moe-decode-kernel-roofline의 6.65GB, 8TB/s, 효율 0.6)에서 가져왔고 새 사실은 넣지 않았다.
 
 ## 파일별 재작성 수
 
@@ -27,16 +27,16 @@
 | perceptron/Limitation.tsx | 1 |
 | rag-pipeline/Chunking.tsx | 1 |
 | rag-pipeline/Eval.tsx | 2 |
-| sionic-eureka/Evaluation.tsx | 1 |
-| sionic-glm-b300/Mtp.tsx | 2 |
-| sionic-glm-b300/Roofline.tsx | 2 |
-| sionic-glm-b300/Runtime.tsx | 1 |
+| retrieval-embedding-distillation-pipeline/Evaluation.tsx | 1 |
+| moe-decode-kernel-roofline/Mtp.tsx | 2 |
+| moe-decode-kernel-roofline/Roofline.tsx | 2 |
+| moe-decode-kernel-roofline/Runtime.tsx | 1 |
 | skills-anatomy/Execution.tsx | 1 |
 | tabular-deep-learning/Overview.tsx | 1 |
 | time-features/Cyclic.tsx | 2 |
 | **합계** | **31** |
 
-## 대표 before/after (sionic-glm-b300/Runtime.tsx, Amdahl)
+## 대표 before/after (moe-decode-kernel-roofline/Runtime.tsx, Amdahl)
 
 Before: 식 전체에 `\underbrace{…}_{\text{기준량당 비율}}` 하나, annotation `"분자에 둔 관심량을 분모의 기준량으로 정규화합니다."`
 

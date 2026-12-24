@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #hard-negatives — s(q,d) < s(q,p) − m 일 때만 negative로 받는다.
- * 0.86 · 0.05 · 0.82 · 0.76은 글 첫 그림의 설명용 값 [A]. margin 0.03·0.12는 경계를 보이려는 가정.
+ * 0.86 · 0.05 · 0.82 · 0.76은 글 첫 그림의 설명용 값. margin 0.03·0.12는 경계를 보이려는 가정.
  */
 const POSITIVE = 0.86;
 const CANDIDATES = [0.82, 0.76] as const;
@@ -65,7 +65,7 @@ export default function MarginFilterViz() {
       eyebrow="positive-aware mining"
       title="경계는 positive 점수에서 margin만큼 아래에 그어집니다"
       description="가로축은 같은 mining encoder로 잰 query-문서 유사도입니다. 초록 점 p는 query와 관련 있다고 라벨된 positive 문서이고, 나머지 두 점은 negative 후보입니다."
-      note="0.86·0.05·0.82·0.76은 글 첫 그림과 같은 설명용 값 [A]입니다. 실제 margin은 공개되지 않았고, 0.03·0.12는 경계의 움직임을 보이려는 가정입니다."
+      note="0.86·0.05·0.82·0.76은 글 첫 그림과 같은 설명용 값입니다. 0.03·0.12는 경계의 움직임을 보이려는 가정입니다."
       ariaLabel="positive 점수에서 margin을 뺀 경계로 negative 후보를 거르는 과정"
       scenes={SCENES}
       render={(active) => {

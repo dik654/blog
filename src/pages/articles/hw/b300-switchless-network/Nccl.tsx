@@ -39,10 +39,10 @@ export default function Nccl() {
           <GidPrefixViz />
         </div>
         <p className="leading-7">
-          공개 Sionic patch는 `NCCL_IB_SWITCHLESS=1`일 때 이 peer-aware 재선택을
-          추가합니다. 다만 patch의 기본 prefix는 /16입니다. 같은 node pair의 두
-          /30 logical link는 둘째 octet이 같으므로 /16만으로 구분되지 않습니다.
-          이 글의 주소 계약에서는 반드시 /30을 명시합니다.
+          표준 NCCL에는 상대 주소에 맞춰 local GID를 다시 고르는 옵션이 없으므로
+          이런 망에는 peer-aware 선택이 따로 필요합니다. 비교 prefix가 /16이면
+          같은 node pair의 두 /30 logical link가 둘째 octet이 같아 구분되지
+          않으므로, 이 글의 주소 계약에서는 비교 단위를 /30으로 고정합니다.
         </p>
         <ExplainedFormula
           question="Remote peer에 닿는 local RoCE v2 GID를 어떤 조건으로 고르는가?"
@@ -50,7 +50,7 @@ export default function Nccl() {
             <p>
               Remote GID에서 IPv4를 복원하고 local GID table에서 IPv4 family,
               설정한 RoCE v2와 /30 network가 모두 맞는 entry만 후보로 남깁니다.
-              공개 patch는 table을 순회해 첫 후보의 index를 사용합니다.
+              구현이 table을 순회해 첫 후보의 index를 쓰는 설계를 가정합니다.
             </p>
           }
           formula={String.raw`\begin{aligned}
@@ -69,7 +69,7 @@ export default function Nccl() {
   { expression: String.raw`\mathrm{net}_{30}(ip(x))`, annotation: ["GID에서 IPv4를 복원해 /30 network로","cable 하나가 network 하나가 되도록"] },
   { expression: String.raw`f(g)=f(r)=\mathrm{IPv4},\ v(g)=2`, annotation: ["IPv4-mapped remote와 local entry를 비교하고","local GID는 설정한 RoCE v2여야 후보입니다"] },
   { expression: String.raw`\mathcal N_{30}(g)=\mathcal N_{30}(r)`, annotation: ["remote와 같은 /30의 local GID만 남김","기본 /16이면 두 logical link가 한 후보 집합에"] },
-  { expression: String.raw`\operatorname{first}(\mathcal C(r))`, annotation: ["patch는 GID table 순회 중 첫 후보를 씀","/30이면 후보가 정확히 cable 하나"] },
+  { expression: String.raw`\operatorname{first}(\mathcal C(r))`, annotation: ["구현이 GID table 순회 중 첫 후보를 쓴다고 가정","/30이면 후보가 정확히 cable 하나"] },
 ]}
           terms={[
             { symbol: "r", name: "remote GID", description: "QP를 연결하려는 peer가 교환한 remote RoCE GID입니다." },
@@ -82,7 +82,7 @@ export default function Nccl() {
           assumptions={[
             "Netdev IP가 GID table에 반영됐고 local·remote IPv4 byte order를 동일하게 해석합니다.",
             "각 logical 400G link에 고유한 /30을 배정해 matching candidate를 해당 path로 좁힙니다.",
-            "Prefix 환경 변수와 topology manifest가 같은 revision을 사용합니다.",
+            "비교 prefix 설정과 topology manifest가 같은 revision을 사용합니다.",
           ]}
           interpretation="노드 3↔7의 10.137.1.0/30과 10.137.2.0/30은 /16에서는 같은 후보 집합입니다. /30은 후보를 logical link 하나로 좁혀 first-match 구현이 의도한 path를 고르게 합니다."
         />
@@ -114,18 +114,18 @@ export default function Nccl() {
           ring/tree에서 rail을 유지하는 topology 선택이다.
         </p>
         <div id="paper-switchless-patch" className="scroll-mt-24">
-          <CitationBlock source={B300_SWITCHLESS_SOURCE_LINKS.patch.label} citeKey={4} type="code" href={B300_SWITCHLESS_SOURCE_LINKS.patch.href}>
-            Patch는 remote IPv4 subnet과 같은 local GID를 sender·receiver 양쪽에서
-            다시 찾는다. 기본 prefix가 /16이고 허용 범위는 /8–/30이므로 이 글의
-            /30 manifest와 함께 사용해야 합니다. 이 코드는 특정 NCCL revision에
-            대한 project patch이며 upstream NCCL의 일반 보장이 아닙니다.
-          </CitationBlock>
+          <p className="rounded-lg border p-4 text-sm leading-6">
+            remote IPv4 subnet과 같은 local GID를 sender·receiver 양쪽에서 다시
+            찾는 방식은 이 글이 설명을 위해 세운 설계 가정입니다. 표준 NCCL의
+            보장이 아니므로 적용하려면 사용하는 NCCL revision에서 직접 구현하고
+            검증해야 합니다.
+          </p>
         </div>
         <div id="paper-nccl-env" className="scroll-mt-24">
           <CitationBlock source={B300_SWITCHLESS_SOURCE_LINKS.nccl.label} citeKey={5} href={B300_SWITCHLESS_SOURCE_LINKS.nccl.href}>
             NCCL_IB_HCA는 prefix match를 사용하므로 `=` exact-match 형식을 쓸 수
             있고, NCCL_CROSS_NIC=0은 ring/tree에서 같은 NIC rail을 유지하려는
-            정책이다. 둘은 peer-aware GID patch를 대신하지 않는다.
+            정책이다. 둘은 peer-aware GID 선택을 대신하지 않는다.
           </CitationBlock>
         </div>
       </div>

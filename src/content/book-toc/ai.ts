@@ -1046,7 +1046,7 @@ export const AI_BOOK: CategoryBook = {
                   "vector-search-and-ann-indexes",
                   "embedding-evaluation",
                 ],
-                { cases: ["sionic-eureka"] },
+                { cases: ["retrieval-embedding-distillation-pipeline"] },
               ),
             },
           ],

@@ -1,7 +1,7 @@
 import {
-  EUREKA_NEGATIVE_COUNT,
-  EUREKA_SOURCE_LINKS,
-} from "@/content/sionic-eureka";
+  RETRIEVAL_NEGATIVE_COUNT,
+  RETRIEVAL_SOURCE_LINKS,
+} from "@/content/retrieval-embedding-distillation-pipeline";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import { CitationBlock } from "@/components/ui/citation";
 import TemperatureViz from "./viz/TemperatureViz";
@@ -14,12 +14,14 @@ export default function Distillation() {
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          각 query에 positive와 negative {EUREKA_NEGATIVE_COUNT}개가 준비되면 두
-          teacher로 후보별 relevance score를 미리 계산합니다. 학습 파일에는
+          각 query에 positive와 negative {RETRIEVAL_NEGATIVE_COUNT}개가 준비되면 teacher로 후보별 relevance score를 미리 계산합니다.
+        </p>
+        <p className="leading-7">
+          학습 파일에는
           teacher embedding 전체가 아니라{" "}
-          <strong>query당 {EUREKA_NEGATIVE_COUNT + 1}개 scalar</strong>를
+          <strong>query당 {RETRIEVAL_NEGATIVE_COUNT + 1}개 scalar</strong>를
           저장합니다. Student 학습 중 teacher forward와 teacher VRAM이 사라지고,
-          동일 후보의 label을 재현합니다 <strong>[A]</strong>.
+          동일 후보의 label을 재현합니다.
         </p>
         <ExplainedFormula
           question="Teacher가 후보들 사이에 매긴 상대적 relevance를 student에게 어떻게 전달하는가?"
@@ -64,19 +66,18 @@ P_i^S=\underbrace{\frac{e^{s_i/\tau}}{\sum_j e^{s_j/\tau}}}_{\text{student 후�
           <TemperatureViz />
         </div>
         <p className="leading-7">
-          Student score는 cosine similarity이고 loss는 query별 후보군 안에서 teacher와 student의 분포를 맞춥니다. 이 실험에서는 in-batch
-          negative를 loss에 더하지 않아 저장한 teacher 후보와 student 후보의 support를 일치시켰습니다 <strong>[M]</strong>. Temperature가 작을수록 상위 후보의 차이가 더
+          Student score는 cosine similarity이고 loss는 query별 후보군 안에서 teacher와 student의 분포를 맞춥니다. 여기서는 in-batch
+          negative를 loss에 더하지 않아 저장한 teacher 후보와 student 후보의 support를 일치시킵니다. Temperature가 작을수록 상위 후보의 차이가 더
           강조됩니다.
         </p>
         <p className="rounded-xl border-l-4 border-amber-400 bg-amber-500/5 p-4 text-sm leading-6">
-          <strong>[?] 미공개 구현:</strong> “두 teacher 결합”은 프로젝트 설계지만,
-          현재 초안에는 teacher별 calibration과 결합식이 없습니다.
-          평균·max·mixture를 임의로 가정하지 않으며, 공개할 때 score schema와 함께
-          명시해야 합니다.
+          <strong>teacher를 둘 이상 쓸 때:</strong> teacher마다 score scale이 달라
+          calibration과 결합식을 먼저 정해야 합니다. 평균·max·mixture 중 무엇을
+          쓰는지 score schema와 함께 기록합니다.
         </p>
         <div id="distillation-source" className="scroll-mt-24">
-          <CitationBlock source={EUREKA_SOURCE_LINKS.distillation.label} citeKey={6} type="paper" href={EUREKA_SOURCE_LINKS.distillation.href}>
-            큰 모델의 softened output을 작은 모델에 전달하는 지식 증류의 기준 논문입니다. 현재 후보 목록에 적용한 scalar cache와 KL 구성은 EUREKA 설계 [A]입니다.
+          <CitationBlock source={RETRIEVAL_SOURCE_LINKS.distillation.label} citeKey={6} type="paper" href={RETRIEVAL_SOURCE_LINKS.distillation.href}>
+            큰 모델의 softened output을 작은 모델에 전달하는 지식 증류의 기준 논문입니다. 후보 목록 단위의 scalar cache와 KL 구성은 이 글이 제안하는 설계입니다.
           </CitationBlock>
         </div>
       </div>

@@ -1,6 +1,4 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
-import { CitationBlock } from "@/components/ui/citation";
-import { B300_SWITCHLESS_SOURCE_LINKS } from "@/content/b300-switchless-network";
 
 export default function Addressing() {
   return (
@@ -94,17 +92,11 @@ ping -I <netdev> 10.137.1.2`}</code>
           있는 상태에서만 적용한다.
         </p>
         <div id="paper-switchless-project" className="scroll-mt-24">
-          <CitationBlock
-            source={B300_SWITCHLESS_SOURCE_LINKS.project.label}
-            citeKey={3}
-            type="code"
-            href={B300_SWITCHLESS_SOURCE_LINKS.project.href}
-          >
-            공개 저장소는 cable manifest에서 node별 설정을 생성하는 구현과
-            프로젝트 topology를 제공한다. 주소 규칙은 이 배포를 재현하는
-            convention이며 일반 RoCE 표준이나 모든 조직에 필요한 고정 schema는
-            아니다.
-          </CitationBlock>
+          <p className="rounded-lg border p-4 text-sm leading-6">
+            이 주소 규칙은 설명을 위해 세운 convention이며 일반 RoCE 표준이나
+            모든 조직에 필요한 고정 schema가 아닙니다. 실제 배포에서는 cable
+            manifest에서 node별 설정을 생성하도록 자기 규칙을 정해 쓰면 됩니다.
+          </p>
         </div>
       </div>
     </section>

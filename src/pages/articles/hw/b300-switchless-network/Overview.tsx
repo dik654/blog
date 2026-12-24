@@ -27,8 +27,8 @@ export default function Overview() {
         </p>
         <p className="leading-7">
           NVIDIA의 일반 B300 생산 참조 아키텍처는 Spectrum-X를 사용한
-          switched fabric입니다. 여기서 다루는 switchless는 공개 project를 바탕으로
-          검토하는 소규모·정적 실험망이며 공식 대체 구성으로 일반화하지 않습니다.
+          switched fabric입니다. 여기서 다루는 switchless는
+          소규모·정적 실험망으로 검토하는 구성이며 공식 대체 구성으로 일반화하지 않습니다.
         </p>
         <h3
           id="decision-boundary"

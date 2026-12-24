@@ -28,8 +28,8 @@
 | sequence-modeling-tabular/Encoding.tsx | 1 |
 | sequence-modeling-tabular/Overview.tsx | 1 |
 | sequence-modeling-tabular/Transformer.tsx | 3 |
-| sionic-eureka/Distillation.tsx | 1 |
-| sionic-eureka/HardNegatives.tsx | 1 |
+| retrieval-embedding-distillation-pipeline/Distillation.tsx | 1 |
+| retrieval-embedding-distillation-pipeline/HardNegatives.tsx | 1 |
 | smoothie-qwen-weight-editing/SmoothieQwen.tsx | 2 |
 | sparse-autoencoder/FeatureSteering.tsx | 1 |
 | sparse-autoencoder/Polysemanticity.tsx | 1 |

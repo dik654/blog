@@ -290,7 +290,7 @@ S &= \Bigl\lfloor \frac{\underbrace{C_{smem} - C_{carve}}_{\text{epilogue 등을
           </p>
           <p>
             Split-K 와의 차이는 나누는 단위입니다.{" "}
-            <Link to="/cs/ai/sionic-glm-b300#kernel">Split-K</Link> 는 모든 tile 의 K 를 같은 수로 잘라
+            <Link to="/cs/ai/moe-decode-kernel-roofline#kernel">Split-K</Link> 는 모든 tile 의 K 를 같은 수로 잘라
             threadblock 수를 늘리므로 tile 수가 적을 때의 처방이고, 잘린 조각 수만큼 reduction 이
             늘어납니다. Stream-K 는 threadblock 수를 worker grid로 고정하고 경계에 걸친 tile 만 자르므로
             reduction 이 잘린 tile 수에 비례합니다.

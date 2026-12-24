@@ -14,47 +14,22 @@ export const B300_OFFICIAL_CONFIG = [
   ["B300 / HGX node", "8 GPUs"],
 ] as const;
 
-export const GLM_B300_PROJECT_MEASUREMENTS = {
-  environment: {
-    model: "GLM-5.2",
-    hardware: "NVIDIA B300 × 8",
-    parallelism: "TP8, batch 1 decode",
-    note: "precision·commit·clock·power limit·prompt/output shape는 원 측정 로그 공개 시 함께 고정해야 한다.",
-  },
+// 설명용 가정: 공개 config와 사양으로 계산 방식을 보이려는 값이며 어떤 실행 환경의 측정값이 아니다.
+export const GLM_B300_EXPLAINER_ASSUMPTIONS = {
   trafficAssumptionGbPerRank: 6.65,
   peakBandwidthTbPerSec: 8,
   assumedEfficiency: 0.6,
-  observedForwardMs: 9,
-  gemmEffectiveBandwidthTbPerSec: 2.1,
-  liveQuantKernel: {
-    unfusedUs: 53,
-    naiveFusedUs: 127,
-    splitKFusedUs: 37,
-  },
-  pipelineBandwidth: {
-    beforeTbPerSec: 0.49,
-    afterTbPerSec: 1.53,
-  },
-  throughput: {
-    greedyTokensPerSec: 108,
-    mtpTokensPerSec: 600,
-    reportedRange: "600–1,000 tok/s",
-  },
-  acceptanceRegression: {
-    before: 7.13,
-    after: 4.47,
-  },
 } as const;
 
 export const GLM_B300_DERIVED = {
   peakFloorMs:
-    (GLM_B300_PROJECT_MEASUREMENTS.trafficAssumptionGbPerRank /
-      (GLM_B300_PROJECT_MEASUREMENTS.peakBandwidthTbPerSec * 1000)) *
+    (GLM_B300_EXPLAINER_ASSUMPTIONS.trafficAssumptionGbPerRank /
+      (GLM_B300_EXPLAINER_ASSUMPTIONS.peakBandwidthTbPerSec * 1000)) *
     1000,
   practicalFloorMs:
-    (GLM_B300_PROJECT_MEASUREMENTS.trafficAssumptionGbPerRank /
-      (GLM_B300_PROJECT_MEASUREMENTS.peakBandwidthTbPerSec *
-        GLM_B300_PROJECT_MEASUREMENTS.assumedEfficiency *
+    (GLM_B300_EXPLAINER_ASSUMPTIONS.trafficAssumptionGbPerRank /
+      (GLM_B300_EXPLAINER_ASSUMPTIONS.peakBandwidthTbPerSec *
+        GLM_B300_EXPLAINER_ASSUMPTIONS.assumedEfficiency *
         1000)) *
     1000,
 } as const;
@@ -77,7 +52,7 @@ export const GLM_B300_OPTIMIZATION_LAYERS = [
   },
   {
     id: "runtime",
-    label: "SGLang runtime",
+    label: "serving runtime",
     goal: "CUDA Graph·sampling·collective·CPU sync에서 새로 드러난 병목을 없앤다",
   },
   {

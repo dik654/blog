@@ -21,14 +21,14 @@ src/pages/articles/ai/lstm-timeseries/Overview.tsx
 src/pages/articles/ai/lstm-timeseries/Training.tsx
 src/pages/articles/ai/transfer-learning-practice/Overview.tsx
 src/pages/articles/ai/lstm-timeseries/CellArchitecture.tsx
-src/pages/articles/ai/sionic-eureka/HardNegatives.tsx
+src/pages/articles/ai/retrieval-embedding-distillation-pipeline/HardNegatives.tsx
 src/pages/articles/ai/claw-file-ops/ReadWrite.tsx
 src/pages/articles/ai/claw-telemetry/Usage.tsx
 src/pages/articles/ai/attention-theory/Additive.tsx
 src/pages/articles/ai/attention-theory/Overview.tsx
 src/pages/articles/ai/attention-theory/SelfAttention.tsx
 src/pages/articles/ai/attention-theory/Multiplicative.tsx
-src/pages/articles/ai/sionic-eureka/Distillation.tsx
+src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Distillation.tsx
 src/pages/articles/ai/transformer-architecture/ScalingLaws.tsx
 src/pages/articles/ai/transformer-architecture/FeedForward.tsx
 src/pages/articles/ai/transformer-architecture/LinearSoftmax.tsx

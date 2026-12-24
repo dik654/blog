@@ -2719,7 +2719,7 @@
       "status": "unreviewed"
     },
     {
-      "route": "ai/sionic-glm-b300",
+      "route": "ai/moe-decode-kernel-roofline",
       "chars": 14971,
       "levels": [],
       "headingCount": 13,
@@ -2727,7 +2727,7 @@
       "status": "unreviewed"
     },
     {
-      "route": "ai/sionic-eureka",
+      "route": "ai/retrieval-embedding-distillation-pipeline",
       "chars": 11075,
       "levels": [],
       "headingCount": 13,

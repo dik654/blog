@@ -228,7 +228,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           reference("qwen36-hybrid-runtime"),
           reference("qwen38-flash-next-architecture"),
           reference("qwen36-long-context-deployment"),
-          reference("sionic-glm-b300"),
+          reference("moe-decode-kernel-roofline"),
         ],
       },
     ],
@@ -460,7 +460,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
         },
         {
           category: "ai",
-          slug: "sionic-glm-b300",
+          slug: "moe-decode-kernel-roofline",
           label: "decode 최적화 사례",
         },
       ],

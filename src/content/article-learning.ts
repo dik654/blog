@@ -61381,7 +61381,7 @@ export const ARTICLE_LEARNING: Readonly<
     ],
   },
   "gpu/b300-switchless-network": {
-    coreIdea: "8노드 B300 switchless full mesh는 28개 물리 케이블과 56개 논리 400G path를 한 topology revision으로 추적하는 구성입니다. 물리 edge→PF/netdev/RDMA→두 /30→peer-matched GID→exact HCA→2·4·8노드 collective를 차례로 통과시키며, 2노드 787.211GB/s fixture를 8노드 결과로 외삽하지 않습니다.",
+    coreIdea: "8노드 B300 switchless full mesh는 28개 물리 케이블과 56개 논리 400G path를 한 topology revision으로 추적하는 구성입니다. 물리 edge→PF/netdev/RDMA→두 /30→peer-matched GID→exact HCA→2·4·8노드 collective를 차례로 통과시키며, 2노드 fixture의 측정값을 8노드 결과로 외삽하지 않습니다.",
     assumedKnowledge: [
       { id: "ethernet-link-compatibility-chain", role: "물리 module·split lane·FEC·media 경계를 재사용합니다." },
       { id: "roce-v2-gid-routing", role: "Netdev IP·GID table·QP path의 기본 원리를 재사용합니다." },
@@ -61399,12 +61399,12 @@ export const ARTICLE_LEARNING: Readonly<
       { id: "switchless-failure-domain", role: "물리 cable loss의 두 logical-path 영향을 정의합니다." },
     ],
     conceptExplanations: [
-      { id: "b300-port-split-identity", sectionId: "ports", intuition: "문 하나를 두 통로로 나눠도 건물 문패와 두 통로 이름을 함께 기록해야 합니다.", workedExample: "OSFP 1을 PCI ed:00.0/.1과 mlx5_22/23에 연결하되 현재 host inventory로 다시 확인합니다.", boundary: "표의 BDF·mlx5 번호는 project inventory이며 다른 host의 고정 mapping이 아닙니다." },
+      { id: "b300-port-split-identity", sectionId: "ports", intuition: "문 하나를 두 통로로 나눠도 건물 문패와 두 통로 이름을 함께 기록해야 합니다.", workedExample: "OSFP 1을 PCI ed:00.0/.1과 mlx5_22/23에 연결하되 현재 host inventory로 다시 확인합니다.", boundary: "표의 BDF·mlx5 번호는 설명용 예시 inventory이며 다른 host의 고정 mapping이 아닙니다." },
       { id: "switchless-fullmesh-port-budget", sectionId: "topology", intuition: "모든 사람끼리 전용선을 놓으면 사람 수보다 전체 선 수가 훨씬 빨리 늘어납니다.", workedExample: "N=8,c=1이면 28 cables, 7 ports/node이며 남는 한 포트는 자동 우회로가 아닙니다.", boundary: "이 계산은 물리 예산이며 application throughput을 예측하지 않습니다." },
       { id: "point-to-point-subnet-manifest", sectionId: "addressing", intuition: "케이블 장부 한 줄에서 양끝과 두 차선을 모두 생성하면 수기 표가 어긋나지 않습니다.", workedExample: "Node 3↔7의 물리 cable 하나에서 10.137.1.0/30과 10.137.2.0/30을 생성합니다.", boundary: "Link index는 logical 400G path 1·2이며 물리 cable index가 아닙니다." },
-      { id: "peer-aware-gid-selection", sectionId: "peer-aware-gid-selection", intuition: "상대와 같은 골목에 난 내 문을 골라야 직접 길이 이어집니다.", workedExample: "Remote 10.137.1.2를 받으면 local 10.137.1.1의 RoCE v2 GID entry를 선택합니다.", boundary: "공개 patch는 첫 match를 사용하고 기본 /16이므로 /30 설정이 필요하며 upstream 보장이 아닙니다." },
+      { id: "peer-aware-gid-selection", sectionId: "peer-aware-gid-selection", intuition: "상대와 같은 골목에 난 내 문을 골라야 직접 길이 이어집니다.", workedExample: "Remote 10.137.1.2를 받으면 local 10.137.1.1의 RoCE v2 GID entry를 선택합니다.", boundary: "표준 NCCL에는 상대 주소에 맞춰 local GID를 다시 고르는 옵션이 없어 first-match 구현을 가정한 이 글의 설계 가정이며, 비교 prefix가 /16이면 두 /30이 구분되지 않아 /30으로 고정해야 합니다. 적용하려면 사용하는 NCCL revision에서 직접 구현·검증해야 합니다." },
       { id: "nccl-direct-rail-selection", sectionId: "nccl-rail-contract", intuition: "맞는 출발문을 찾은 뒤에도 실제 연결된 선로만 열어야 합니다.", workedExample: "NCCL_IB_HCA에 = exact device를 넣고 log와 counter로 사용 경로를 확인합니다.", boundary: "CROSS_NIC=0이 peer GID를 고르거나 오배선을 고치지는 않습니다." },
-      { id: "switchless-collective-measurement-boundary", sectionId: "measurement", intuition: "도로 폭과 배달 완료율과 차량 계기판은 다른 숫자입니다.", workedExample: "16×400Gb/s÷8=800GB/s와 busbw 787.211GB/s의 98.4%를 sanity ratio로만 읽습니다.", boundary: "2노드 8-cable fixture는 8노드 1-cable/pair full mesh의 측정값이 아닙니다." },
+      { id: "switchless-collective-measurement-boundary", sectionId: "measurement", intuition: "도로 폭과 배달 완료율과 차량 계기판은 다른 숫자입니다.", workedExample: "16×400Gb/s÷8=800GB/s이고, 직접 잰 busbw를 이 값으로 나눈 비율(설명용 가정 700÷800=0.875)은 sanity ratio로만 읽습니다.", boundary: "2노드 8-cable fixture는 8노드 1-cable/pair full mesh의 측정값이 아닙니다." },
       { id: "switchless-failure-domain", sectionId: "operations", intuition: "교차로 없는 전용 다리가 끊기면 우회로를 새로 구성하기 전까지 그 집 쌍의 길이 사라집니다.", workedExample: "N3↔N7 cable 장애는 두 logical /30을 함께 제거하므로 job을 drain하고 2노드부터 재검증합니다.", boundary: "남은 OSFP 한 개가 자동 우회하거나 진행 중 communicator가 안전 복구된다는 보장은 없습니다." },
     ],
     conceptStages: [
@@ -61418,11 +61418,11 @@ export const ARTICLE_LEARNING: Readonly<
       { level: "basic", question: "한 800G 물리 cable과 split 뒤 두 400G logical link의 수량·장애 단위를 구분하세요.", answerChecklist: ["physical cable 1", "logical links 2", "two PF/netdev/RDMA", "cable failure affects both"], requiredConcepts: ["b300-port-split-identity", "switchless-failure-domain"], sectionId: "ports" },
       { level: "basic", question: "Node 3↔7 두 logical link의 /30 network와 endpoint를 계산하세요.", answerChecklist: ["100+30+7=137", "10.137.1.0/30", "10.137.2.0/30", "node3 .1", "node7 .2"], requiredConcepts: ["point-to-point-subnet-manifest"], sectionId: "addressing" },
       { level: "basic", question: "Peer-aware GID 선택과 NCCL_IB_HCA exact allowlist의 역할 차이를 설명하세요.", answerChecklist: ["same /30", "RoCE v2 local entry", "GID index", "adapter candidate", "= exact match"], requiredConcepts: ["peer-aware-gid-selection", "nccl-direct-rail-selection"], sectionId: "nccl" },
-      { level: "basic", question: "16×400Gb/s가 800GB/s가 되는 단위 변환과 787.211/800의 의미를 설명하세요.", answerChecklist: ["6400Gb/s", "divide by 8", "800GB/s", "98.4%", "busbw", "not wire payload"], requiredConcepts: ["switchless-collective-measurement-boundary"], sectionId: "measurement" },
+      { level: "basic", question: "16×400Gb/s가 800GB/s가 되는 단위 변환과 직접 잰 busbw를 이 값으로 나눈 비율의 의미를 설명하세요.", answerChecklist: ["6400Gb/s", "divide by 8", "800GB/s", "ratio", "busbw", "not wire payload"], requiredConcepts: ["switchless-collective-measurement-boundary"], sectionId: "measurement" },
       { level: "basic", question: "2노드 measurement와 8노드 full mesh의 fixture 차이를 쓰세요.", answerChecklist: ["8 physical cables/pair", "16 logical links", "1 physical cable/pair", "2 logical links/pair", "no extrapolation"], requiredConcepts: ["switchless-collective-measurement-boundary"], sectionId: "measurement" },
       { level: "advanced", question: "Port split rollout·rollback 원장을 설계하세요.", answerChecklist: ["target device", "before dump", "LINK_TYPE", "plane", "module split", "PF count", "cold cycle", "after inventory", "console", "reset scope"], requiredConcepts: ["b300-port-split-identity"], sectionId: "ports" },
       { level: "advanced", question: "오배선·중복 port·중복 /30·관리망 flush를 막는 manifest validator를 설계하세요.", answerChecklist: ["28 unique edges", "unique OSFP endpoints", "56 unique logical paths", "unique /30", "inventory match", "management exclusion", "dry run", "rollback"], requiredConcepts: ["point-to-point-subnet-manifest"], sectionId: "addressing" },
-      { level: "advanced", question: "N3↔N7 remote GID에 대한 patch 후보 선택과 /16 실패를 추적하세요.", answerChecklist: ["IPv4-mapped", "local RoCE v2", "same /30", "first match", "two /30 share /16", "prefix=30", "fallback risk"], requiredConcepts: ["peer-aware-gid-selection"], sectionId: "peer-aware-gid-selection" },
+      { level: "advanced", question: "N3↔N7 remote GID에 대한 peer-aware 후보 선택과 /16 실패를 추적하세요.", answerChecklist: ["IPv4-mapped", "local RoCE v2", "same /30", "first match", "two /30 share /16", "prefix=30", "fallback risk"], requiredConcepts: ["peer-aware-gid-selection"], sectionId: "peer-aware-gid-selection" },
       { level: "advanced", question: "2→4→8노드 acceptance와 물리 cable loss drill을 설계하세요.", answerChecklist: ["pair test", "correctness 0 error", "NCCL raw log", "p95", "NIC counters", "drain", "both logical paths", "rebuild communicator", "repeat from 2 nodes"], requiredConcepts: ["switchless-collective-measurement-boundary", "switchless-failure-domain"], sectionId: "operations" },
     ],
   },
@@ -62894,7 +62894,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
     ],
   },
-  "ai/sionic-eureka": {
+  "ai/retrieval-embedding-distillation-pipeline": {
     coreIdea:
       "견고한 retrieval embedding은 모델 architecture 하나로 만들기보다, 배포에서 달라질 언어·도메인·query style·문서 길이·answer position·positive multiplicity를 데이터와 평가의 같은 축으로 고정하고, false negative를 줄인 candidate set에 teacher의 상대 ranking을 전달해 만드는 파이프라인입니다.",
     assumedKnowledge: [
@@ -63026,7 +63026,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "어려운 오답을 고르되 정답과 거의 같은 후보는 미라벨 정답일 가능성이 있어, query별 정답 점수보다 충분히 낮은 후보만 받습니다.",
         workedExample:
-          "Positive score가 .82이고 margin .05라면 .77 이상 후보는 제외하고 남은 top candidate에서 15개를 고릅니다. Positive score .55인 query에는 경계 .50이 적용됩니다.",
+          "설명용 가정으로 positive score가 .86이고 margin이 .05라면 경계는 .81이므로 .82 후보는 제외하고 .76 후보는 negative로 받으며, 남은 top candidate에서 15개를 고릅니다. Positive score가 .55인 query에는 경계 .50이 적용됩니다.",
         boundary:
           "Margin 값은 similarity scale·miner·positive set에 종속되고 여러 positive 중 어떤 score를 기준으로 삼는지 없으면 같은 이름의 mining도 재현되지 않습니다.",
       },
@@ -63038,7 +63038,7 @@ export const ARTICLE_LEARNING: Readonly<
         workedExample:
           "Query ID와 candidate 16개 identity, teacher별 raw score·calibration version·combined score를 한 row에 저장하면 student-only forward로 같은 target을 재현할 수 있습니다.",
         boundary:
-          "Scalar cache는 candidate 밖의 문서에 대한 teacher 판단을 보존하지 않으며 corpus·miner가 바뀌면 score만 재사용하지 말고 candidate set부터 다시 생성해야 합니다.",
+          "Scalar cache는 candidate 밖의 문서에 대한 teacher 판단을 보존하지 않으며 corpus·miner가 바뀌면 score만 재사용하지 말고 candidate set부터 다시 생성해야 합니다. 지식 증류 원리는 공개 논문이 뒷받침하지만 후보 목록 단위의 scalar cache는 이 글이 이어 붙인 설계입니다.",
       },
       {
         id: "listwise-candidate-distillation",
@@ -63056,7 +63056,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "경주 결과표에서 누가 이겼는지와 왜 이겼는지, 다른 경기에서도 이길지를 서로 다른 주장으로 기록합니다.",
         workedExample:
-          "네 데이터에서 KL τ=.05가 가장 높았다는 관측은 말할 수 있지만 cosine은 한 번만 실험했으므로 embedding drift 때문에 항상 열세라는 결론은 별도 측정 없이 말하지 않습니다.",
+          "한 데이터에서 KL이 앞섰다는 관측은 말할 수 있지만 다른 데이터에서는 순위가 뒤집힐 수 있고, cosine을 한 번만 실험했다면 embedding drift 때문에 항상 열세라는 결론은 drift를 측정하기 전까지 가설로 남깁니다.",
         boundary:
           "Student·teacher·candidate·seed·learning rate가 완전히 통제되지 않으면 loss 효과로 귀속할 수 없고 내부 metric 순위가 외부 benchmark의 보편 순위는 아닙니다.",
       },
@@ -63202,11 +63202,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Positive score .82와 margin .05일 때 후보 .80·.78·.76·.70의 채택 여부를 계산하고 margin tradeoff를 설명하라.",
+          "설명용 가정으로 positive score .86과 margin .05일 때 후보 .82·.78·.76·.70의 채택 여부를 계산하고 margin tradeoff를 설명하라.",
         answerChecklist: [
-          "threshold .77",
-          ".76/.70 accepted",
-          ".80/.78 excluded",
+          "threshold .81",
+          ".78/.76/.70 accepted",
+          ".82 excluded",
           "false-negative risk",
           "hardness",
           "strict inequality",
@@ -63217,14 +63217,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 teacher의 scalar score를 사전 계산하는 row schema와 teacher 결합식이 미공개일 때 허용할 수 없는 추론을 작성하라.",
+          "두 teacher의 scalar score를 사전 계산하는 row schema를 작성하고, calibration과 결합식이 기록되지 않았을 때 허용할 수 없는 추론을 적어라.",
         answerChecklist: [
           "query/candidate IDs",
           "raw scores",
           "teacher version",
           "calibration",
           "combination version",
-          "cannot assume mean/max",
+          "cannot assume mean/max/mixture",
           "miner snapshot",
         ],
         requiredConcepts: ["query-local-scalar-teacher-cache"],
@@ -63252,10 +63252,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EUREKA loss ablation 표에서 직접 관측한 결론과 아직 가설인 mechanism을 나누고 다음 실험을 설계하라.",
+          "손실 비교 실험에서 한 데이터에서 직접 관측한 순위와 아직 가설인 mechanism(예: representation drift)을 나누고 다음 실험을 설계하라.",
         answerChecklist: [
-          "KL .05 wins four sets",
-          "cosine one set",
+          "fixed student·teacher·data",
+          "per-dataset variation",
           "no universal ranking",
           "representation drift measurement",
           "multiple seeds",
@@ -63298,7 +63298,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "저자 synthetic-only 및 synthetic+labeled training recipe와 해당 model·benchmark의 embedding 성능",
         notClaim:
-          "모든 LLM 합성 query가 정확하거나 EUREKA의 corpus·position·multi-positive 설계와 내부 점수를 이 논문이 검증한다는 뜻은 아님",
+          "모든 LLM 합성 query가 정확하거나 특정 corpus·position·multi-positive 설계의 점수를 이 논문이 검증한다는 뜻은 아님",
         sectionId: "paper-synthetic-query-recipes",
       },
       {
@@ -63314,7 +63314,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Gecko의 synthetic generation·candidate relabeling pipeline과 저자 model의 compact embedding 성능",
         notClaim:
-          "EUREKA의 두 scalar teacher 결합이나 positive-aware margin 식이 Gecko와 같고 모든 domain에서 동일한 성능을 낸다는 뜻은 아님",
+          "두 scalar teacher 결합이나 positive-aware margin 식이 Gecko와 같고 모든 domain에서 동일한 성능을 낸다는 뜻은 아님",
         sectionId: "paper-synthetic-query-recipes",
       },
       {
@@ -63330,7 +63330,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Qwen3 Embedding series의 training pipeline과 논문에 보고한 multilingual·retrieval benchmark 결과",
         notClaim:
-          "Qwen recipe의 모든 단계를 EUREKA가 그대로 사용하거나 Qwen benchmark 수치가 EUREKA 성능이라는 뜻은 아님",
+          "Qwen recipe의 모든 단계를 다른 파이프라인이 그대로 사용하거나 Qwen benchmark 수치가 그 성능이라는 뜻은 아님",
         sectionId: "paper-synthetic-query-recipes",
       },
       {
@@ -63346,7 +63346,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "통제 실험 범위에서 answer-position data intervention과 positional retrieval 성능의 관계",
         notClaim:
-          "Balanced position sampling이 모든 architecture·real document의 위치 편향을 완전히 없애거나 EUREKA의 최종 점수를 보장한다는 뜻은 아님",
+          "Balanced position sampling이 모든 architecture·real document의 위치 편향을 완전히 없애거나 최종 점수를 보장한다는 뜻은 아님",
         sectionId: "paper-position-bias",
       },
       {
@@ -63361,7 +63361,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Multiple-positive dense retrieval objective들의 실험 비교와 label multiplicity의 영향",
         notClaim:
-          "Positive 수를 늘릴수록 항상 성능이 오르거나 EUREKA가 사용한 정확한 aggregation loss가 공개됐다는 뜻은 아님",
+          "Positive 수를 늘릴수록 항상 성능이 오르거나 정확한 aggregation loss가 공개됐다는 뜻은 아님",
         sectionId: "paper-multi-positive",
       },
       {
@@ -63377,7 +63377,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "NV-Retriever가 비교한 mining strategies와 embedding benchmark에서의 효과",
         notClaim:
-          "특정 margin과 negative 15개가 모든 query·model에 최적이거나 EUREKA의 미공개 margin을 논문에서 알 수 있다는 뜻은 아님",
+          "특정 margin과 negative 15개가 모든 query·model에 최적이거나 논문에서 margin 값을 알 수 있다는 뜻은 아님",
         sectionId: "paper-nv-retriever",
       },
       {
@@ -63392,15 +63392,15 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Classification output distribution의 soft-target distillation 원리와 저자 실험",
         notClaim:
-          "Retrieval candidate-local KL·두 teacher scalar 결합·EUREKA 내부 ablation의 구체적 결과를 원 논문이 직접 검증한다는 뜻은 아님",
+          "Retrieval candidate-local KL·두 teacher scalar 결합·특정 loss 비교의 구체적 결과를 원 논문이 직접 검증한다는 뜻은 아님",
         internalHref: "/cs/ai/knowledge-distillation#paper-hinton-kd",
       },
     ],
   },
-  "ai/sionic-glm-b300": {
+  "ai/moe-decode-kernel-roofline": {
     recursiveTeaching: true,
     coreIdea:
-      "B300에서 GLM-5.2 batch-1 decode를 빠르게 만든 과정은 FLOPS 하나의 경쟁이 아닙니다. Rank별 weight traffic과 실효 bandwidth로 HBM 항을 먼저 검산하고, 작은 GEMM의 병렬성·TMEM pipeline·quantization fusion을 고친 뒤, runtime의 launch·동기화 병목과 MTP cycle당 committed token을 함께 최적화해야 end-to-end tok/s가 증가합니다.",
+      "B300 8장 TP8에서 GLM-5.2 batch-1 decode를 빠르게 만드는 일은 FLOPS 하나의 경쟁이 아닙니다. 설명용 가정(rank당 6.65GB)과 실효 bandwidth로 HBM 항을 먼저 검산하고, 작은 GEMM의 병렬성·TMEM pipeline·quantization fusion을 고친 뒤, runtime의 launch·동기화 병목과 MTP cycle당 committed token을 함께 줄여야 end-to-end 처리량이 늘어납니다. 어떤 숫자든 측정 조건과 출처를 붙여 읽어야 합니다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
@@ -63458,7 +63458,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "optimization-measurement-ledger",
-        role: "Kernel µs·TB/s·acceptance·tok/s의 측정 경계와 재현 조건을 분리해 기록합니다.",
+        role: "Kernel 지연·memory path 대역폭·acceptance·serving 처리량의 측정 경계와 재현 조건, 출처(직접 재현·공식 문서 계산·남의 보고)를 분리해 기록합니다.",
       },
     ],
     conceptExplanations: [
@@ -63493,9 +63493,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "옮길 짐의 양을 초당 운반량으로 나누면 운반에만 필요한 최소 시간을 얻습니다. 이후 검수·대기·조립 시간은 별도로 더해야 합니다.",
         workedExample:
-          "Rank당 6.65GB를 읽고 8TB/s를 지속한다고 가정하면 0.831ms, 4.8TB/s라면 1.385ms입니다. 관측된 9ms forward와의 차이는 다른 traffic·kernel·collective·launch를 포함합니다.",
+          "Rank당 6.65GB를 읽고 8TB/s를 지속한다고 가정하면 0.831ms, 4.8TB/s라면 1.385ms입니다. 실제로 잰 forward 전체 시간과의 차이는 다른 traffic·kernel·collective·launch를 포함합니다.",
         boundary:
-          "6.65GB는 TP8·active expert·precision·cache behavior에 따른 프로젝트 추정이며, 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 9ms를 물리 하한이라고 부르면 안 됩니다.",
+          "6.65GB는 계산 방식을 보이려는 설명용 가정이며 TP8·active expert·precision·cache behavior에 따라 달라집니다. 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 측정한 forward 시간을 물리 하한이라고 부르면 안 됩니다.",
 
         causalTrace: {
           answer:
@@ -63503,13 +63503,13 @@ export const ARTICLE_LEARNING: Readonly<
           followUpQuestion:
             "Conditional HBM streaming floor이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 6.65GB는 TP8·active expert·precision·cache behavior에 따른 프로젝트 추정이며, 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 9ms를 물리 하한이라고 부르면 안 됩니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 6.65GB는 계산 방식을 보이려는 설명용 가정이며 TP8·active expert·precision·cache behavior에 따라 달라집니다. 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 측정한 forward 시간을 물리 하한이라고 부르면 안 됩니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Rank당 6.65GB를 읽고 8TB/s를 지속한다고 가정하면 0.831ms, 4.8TB/s라면 1.385ms입니다. 관측된 9ms forward와의 차이는 다른 traffic·kernel·collective·launch를 포함합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Rank당 6.65GB를 읽고 8TB/s를 지속한다고 가정하면 0.831ms, 4.8TB/s라면 1.385ms입니다. 실제로 잰 forward 전체 시간과의 차이는 다른 traffic·kernel·collective·launch를 포함합니다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 6.65GB는 TP8·active expert·precision·cache behavior에 따른 프로젝트 추정이며, 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 9ms를 물리 하한이라고 부르면 안 됩니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 6.65GB는 계산 방식을 보이려는 설명용 가정이며 TP8·active expert·precision·cache behavior에 따라 달라집니다. 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 측정한 forward 시간을 물리 하한이라고 부르면 안 됩니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 6.65GB는 TP8·active expert·precision·cache behavior에 따른 프로젝트 추정이며, 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 9ms를 물리 하한이라고 부르면 안 됩니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 6.65GB는 계산 방식을 보이려는 설명용 가정이며 TP8·active expert·precision·cache behavior에 따라 달라집니다. 8TB/s 사양을 모든 shape에서 지속한다고 가정하거나 측정한 forward 시간을 물리 하한이라고 부르면 안 됩니다.",
         },
       },
       {
@@ -63518,7 +63518,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "큰 일을 적은 작업반이 길게 맡는 대신 reduction 방향을 여러 작업반에 나누어 더 많은 SM을 동시에 움직이고, 마지막에 부분 결과를 합칩니다.",
         workedExample:
-          "Output tile 때문에 CTA가 4개뿐인 gate/up GEMM에서 K를 16개 조각으로 나누면 더 많은 CTA가 weight를 읽을 수 있지만 16개 부분합을 모으는 reduction이 추가됩니다.",
+          "그림의 가정처럼 output tile이 4개라 CTA가 4개뿐인 gate/up GEMM에서 K를 4조각으로 나누면 CTA가 4×4=16개가 되어 SM 16개 모두가 weight를 읽을 수 있지만, tile마다 4개 부분합을 더하는 reduction이 추가됩니다.",
         boundary:
           "이미 CTA가 충분한 큰 batch·shape에서는 split overhead와 atomic/reduction traffic이 이득을 없앨 수 있으므로 split 수는 shape별 profile로 정합니다.",
 
@@ -63530,7 +63530,7 @@ export const ARTICLE_LEARNING: Readonly<
           bottleneck:
             "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 이미 CTA가 충분한 큰 batch·shape에서는 split overhead와 atomic/reduction traffic이 이득을 없앨 수 있으므로 split 수는 shape별 profile로 정합니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Output tile 때문에 CTA가 4개뿐인 gate/up GEMM에서 K를 16개 조각으로 나누면 더 많은 CTA가 weight를 읽을 수 있지만 16개 부분합을 모으는 reduction이 추가됩니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 그림의 가정처럼 output tile이 4개라 CTA가 4개뿐인 gate/up GEMM에서 K를 4조각으로 나누면 CTA가 4×4=16개가 되어 SM 16개 모두가 weight를 읽을 수 있지만, tile마다 4개 부분합을 더하는 reduction이 추가됩니다.",
           remainingCost:
             "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 이미 CTA가 충분한 큰 batch·shape에서는 split overhead와 atomic/reduction traffic이 이득을 없앨 수 있으므로 split 수는 shape별 profile로 정합니다.",
           decisionRule:
@@ -63568,7 +63568,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "첫 공정의 결과를 창고에 내려놓았다가 다음 공정이 다시 가져오지 않고 같은 생산선에서 바로 넘겨 HBM 왕복과 새 kernel 시작을 줄입니다.",
         workedExample:
-          "Live activation quantization을 단순히 GEMM 앞에 붙였을 때 53µs가 127µs로 느려졌지만, Split-K를 포함해 pipeline을 다시 설계한 프로젝트 경로는 37µs를 기록했습니다.",
+          "Live activation quantization을 weight load와 직렬로 GEMM 앞에 붙이면 HBM 왕복은 줄어도 오히려 느려질 수 있습니다. Split-K처럼 shape에 맞춘 병렬화를 함께 설계하고 같은 shape에서 융합 전후를 직접 재야 이득 여부를 판단할 수 있습니다.",
         boundary:
           "Fusion은 항상 빠르지 않으며 register pressure·직렬화·병렬성 감소·rounding order 변화가 생깁니다. 반드시 unfused와 같은 shape·출력 오차 조건에서 비교합니다.",
 
@@ -63580,7 +63580,7 @@ export const ARTICLE_LEARNING: Readonly<
           bottleneck:
             "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Fusion은 항상 빠르지 않으며 register pressure·직렬화·병렬성 감소·rounding order 변화가 생깁니다. 반드시 unfused와 같은 shape·출력 오차 조건에서 비교합니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Live activation quantization을 단순히 GEMM 앞에 붙였을 때 53µs가 127µs로 느려졌지만, Split-K를 포함해 pipeline을 다시 설계한 프로젝트 경로는 37µs를 기록했습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Live activation quantization을 weight load와 직렬로 GEMM 앞에 붙이면 HBM 왕복은 줄어도 오히려 느려질 수 있습니다. Split-K처럼 shape에 맞춘 병렬화를 함께 설계하고 같은 shape에서 융합 전후를 직접 재야 이득 여부를 판단할 수 있습니다.",
           remainingCost:
             "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Fusion은 항상 빠르지 않으며 register pressure·직렬화·병렬성 감소·rounding order 변화가 생깁니다. 반드시 unfused와 같은 shape·출력 오차 조건에서 비교합니다.",
           decisionRule:
@@ -63618,7 +63618,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "큰 model weight를 한 번 읽은 뒤 token 하나가 아니라 여러 미래 위치를 함께 검증하면, 같은 main weight read를 확정 token들이 나누어 부담합니다.",
         workedExample:
-          "Main traffic을 6.65GB/cycle로 단순화하고 평균 3.5 token을 commit하면 main weight 항은 약 1.9GB/token입니다. Cycle 전체 시간이 6ms라면 throughput 근사는 3.5/0.006≈583 tok/s입니다.",
+          "Main traffic을 6.65GB/cycle로 단순화하고 평균 3.5 token을 commit하면 main weight 항은 약 1.9GB/token입니다. 처리량은 확정 token 수를 draft·verify·sampling을 합친 cycle 전체 시간으로 나눈 값이므로, cycle 시간이 늘어나는 만큼 이 이득은 줄어듭니다.",
         boundary:
           "Draft·KV·attention·sampling traffic과 cycle time 증가를 제외한 근사입니다. 진짜 batch와 scheduling shape도 다르므로 acceptance length만으로 speedup을 확정할 수 없습니다.",
 
@@ -63630,7 +63630,7 @@ export const ARTICLE_LEARNING: Readonly<
           bottleneck:
             "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Draft·KV·attention·sampling traffic과 cycle time 증가를 제외한 근사입니다. 진짜 batch와 scheduling shape도 다르므로 acceptance length만으로 speedup을 확정할 수 없습니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Main traffic을 6.65GB/cycle로 단순화하고 평균 3.5 token을 commit하면 main weight 항은 약 1.9GB/token입니다. Cycle 전체 시간이 6ms라면 throughput 근사는 3.5/0.006≈583 tok/s입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Main traffic을 6.65GB/cycle로 단순화하고 평균 3.5 token을 commit하면 main weight 항은 약 1.9GB/token입니다. 처리량은 확정 token 수를 draft·verify·sampling을 합친 cycle 전체 시간으로 나눈 값이므로, cycle 시간이 늘어나는 만큼 이 이득은 줄어듭니다.",
           remainingCost:
             "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Draft·KV·attention·sampling traffic과 cycle time 증가를 제외한 근사입니다. 진짜 batch와 scheduling shape도 다르므로 acceptance length만으로 speedup을 확정할 수 없습니다.",
           decisionRule:
@@ -63643,7 +63643,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "개별 계산 오차가 작아 보여도 미래 token 후보와 target의 일치가 줄면 한 cycle에서 건지는 token 수가 급격히 낮아질 수 있습니다.",
         workedExample:
-          "프로젝트에서는 activation quantization 경로 변경 뒤 acceptance length가 7.13에서 4.47로 낮아진 사례가 있었습니다. Kernel µs가 줄어도 cycle당 token이 약 37% 줄면 전체 tok/s가 오히려 악화될 수 있습니다.",
+          "Activation quantization 경로를 바꾸면 수치 오차가 달라져 acceptance length가 줄 수 있습니다. Kernel 지연이 줄어도 cycle당 확정 token이 더 크게 줄면 전체 tok/s는 오히려 낮아집니다. acceptance가 절반이 되면 cycle 시간이 절반 아래로 줄어야 손해를 면합니다.",
         boundary:
           "Acceptance 하나는 model quality를 대신하지 않습니다. 같은 prompt·temperature·seed 정책에서 logits drift·task score·output distribution과 함께 봐야 합니다.",
 
@@ -63655,7 +63655,7 @@ export const ARTICLE_LEARNING: Readonly<
           bottleneck:
             "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Acceptance 하나는 model quality를 대신하지 않습니다. 같은 prompt·temperature·seed 정책에서 logits drift·task score·output distribution과 함께 봐야 합니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 프로젝트에서는 activation quantization 경로 변경 뒤 acceptance length가 7.13에서 4.47로 낮아진 사례가 있었습니다. Kernel µs가 줄어도 cycle당 token이 약 37% 줄면 전체 tok/s가 오히려 악화될 수 있습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Activation quantization 경로를 바꾸면 수치 오차가 달라져 acceptance length가 줄 수 있습니다. Kernel 지연이 줄어도 cycle당 확정 token이 더 크게 줄면 전체 tok/s는 오히려 낮아집니다. acceptance가 절반이 되면 cycle 시간이 절반 아래로 줄어야 손해를 면합니다.",
           remainingCost:
             "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Acceptance 하나는 model quality를 대신하지 않습니다. 같은 prompt·temperature·seed 정책에서 logits drift·task score·output distribution과 함께 봐야 합니다.",
           decisionRule:
@@ -63668,9 +63668,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "부품 시험, 도로 구간 속도, 여행 전체 시간을 같은 숫자로 비교하지 않고 각각의 측정 경계와 조건을 표에 함께 남기는 방식입니다.",
         workedExample:
-          "37µs는 특정 fused kernel, 1.53TB/s는 pipeline memory path, 600 tok/s는 TP8 batch-1 serving loop입니다. Hardware·commit·precision·prompt/output·quality를 붙여야 관계를 재현할 수 있습니다.",
+          "kernel 지연은 특정 kernel 하나, 대역폭은 한 memory path, tok/s는 TP8 batch-1 serving loop 전체의 값입니다. Hardware·commit·precision·prompt/output·quality를 붙여야 관계를 재현할 수 있고, 이 글의 6.65GB/rank 같은 설명용 가정은 측정값 칸에 넣지 않습니다.",
         boundary:
-          "서로 다른 workload·warm-up·clock·concurrency에서 얻은 최고값을 한 speedup 서사로 이어 붙이면 안 되며, 공개되지 않은 600–1,000 tok/s 범위는 보장값이 아닙니다.",
+          "서로 다른 workload·warm-up·clock·concurrency에서 얻은 값을 한 speedup 서사로 이어 붙이면 안 되며, 직접 재현한 값·공식 문서에서 계산한 값·남이 보고한 값을 한 표에 섞으면 근거의 강도가 사라집니다. 조건이 하나라도 빠진 숫자는 비교 대상이 아니라 참고 일화입니다.",
 
         causalTrace: {
           answer:
@@ -63678,13 +63678,13 @@ export const ARTICLE_LEARNING: Readonly<
           followUpQuestion:
             "Optimization measurement ledger이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 서로 다른 workload·warm-up·clock·concurrency에서 얻은 최고값을 한 speedup 서사로 이어 붙이면 안 되며, 공개되지 않은 600–1,000 tok/s 범위는 보장값이 아닙니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 서로 다른 workload·warm-up·clock·concurrency에서 얻은 값을 한 speedup 서사로 이어 붙이면 안 되며, 직접 재현한 값·공식 문서에서 계산한 값·남이 보고한 값을 한 표에 섞으면 근거의 강도가 사라집니다. 조건이 하나라도 빠진 숫자는 비교 대상이 아니라 참고 일화입니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 37µs는 특정 fused kernel, 1.53TB/s는 pipeline memory path, 600 tok/s는 TP8 batch-1 serving loop입니다. Hardware·commit·precision·prompt/output·quality를 붙여야 관계를 재현할 수 있습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. kernel 지연은 특정 kernel 하나, 대역폭은 한 memory path, tok/s는 TP8 batch-1 serving loop 전체의 값입니다. Hardware·commit·precision·prompt/output·quality를 붙여야 관계를 재현할 수 있고, 이 글의 6.65GB/rank 같은 설명용 가정은 측정값 칸에 넣지 않습니다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 서로 다른 workload·warm-up·clock·concurrency에서 얻은 최고값을 한 speedup 서사로 이어 붙이면 안 되며, 공개되지 않은 600–1,000 tok/s 범위는 보장값이 아닙니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 서로 다른 workload·warm-up·clock·concurrency에서 얻은 값을 한 speedup 서사로 이어 붙이면 안 되며, 직접 재현한 값·공식 문서에서 계산한 값·남이 보고한 값을 한 표에 섞으면 근거의 강도가 사라집니다. 조건이 하나라도 빠진 숫자는 비교 대상이 아니라 참고 일화입니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 서로 다른 workload·warm-up·clock·concurrency에서 얻은 최고값을 한 speedup 서사로 이어 붙이면 안 되며, 공개되지 않은 600–1,000 tok/s 범위는 보장값이 아닙니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 서로 다른 workload·warm-up·clock·concurrency에서 얻은 값을 한 speedup 서사로 이어 붙이면 안 되며, 직접 재현한 값·공식 문서에서 계산한 값·남이 보고한 값을 한 표에 섞으면 근거의 강도가 사라집니다. 조건이 하나라도 빠진 숫자는 비교 대상이 아니라 참고 일화입니다.",
         },
       },
     ],
@@ -63753,7 +63753,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Rank당 6.65GB와 8TB/s·4.8TB/s에서 HBM streaming 시간 하한을 각각 계산하고 9ms와 다른 이유를 설명하라.",
+          "설명용 가정인 rank당 6.65GB와 8TB/s·4.8TB/s에서 HBM streaming 시간 하한을 각각 계산하고, 실제로 잰 forward 전체 시간과 다른 이유를 설명하라.",
         answerChecklist: [
           "0.831ms",
           "1.385ms",
@@ -63768,11 +63768,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Output CTA가 4개인 batch-1 GEMM의 K축을 16개로 나누면 partial CTA가 몇 개 생기는지 계산하고, B300의 148 SM을 모두 채우지 못하는 이유를 설명하라.",
+          "출력 tile이 4개라 CTA가 4개인 batch-1 GEMM의 K축을 4조각으로 나누면 CTA가 몇 개가 되는지, SM 16개(그림의 가정) 중 일하는 SM이 몇 개에서 몇 개로 늘어나는지 계산하고 늘어나는 비용을 설명하라.",
         answerChecklist: [
-          "4×16=64 partial CTAs",
+          "4×4=16 CTAs",
           "more than 4 CTAs",
-          "64 below 148 SMs",
+          "4 of 16 SMs busy before",
+          "16 of 16 SMs after",
           "higher SM utilization",
           "partial sums",
           "reduction or atomic",
@@ -63799,7 +63800,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Live quantization fusion이 53µs에서 127µs로 느려진 뒤 37µs가 된 사례로 fusion의 성공 조건을 설명하라.",
+          "Live quantization을 GEMM 앞에 단순히 붙이면 오히려 느려질 수 있는 이유와, fusion이 이득이 되려면 함께 갖춰야 할 조건을 설명하라.",
         answerChecklist: [
           "unfused baseline",
           "naive serialization",
@@ -63850,9 +63851,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Acceptance length가 7.13에서 4.47로 하락했을 때 kernel latency만 좋아졌다는 이유로 배포하면 안 되는 이유와 검증 지표를 설계하라.",
+          "Activation quantization 경로를 바꿔 kernel 지연은 줄었지만 acceptance length가 떨어졌을 때, kernel 지연만 보고 채택하면 안 되는 이유와 검증 지표를 설계하라.",
         answerChecklist: [
-          "about 37% fewer accepted",
+          "kernel speedup vs fewer tokens per cycle",
           "committed tokens per cycle",
           "cycle latency",
           "logits agreement",
@@ -63869,7 +63870,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "37µs kernel·1.53TB/s pipeline·600 tok/s service 결과를 같은 speedup으로 묶지 않는 재현 ledger를 설계하라.",
+          "kernel 지연·memory path 대역폭·serving 처리량 세 종류의 수치를 같은 speedup으로 묶지 않고 출처까지 구분해 적는 재현 ledger를 설계하라.",
         answerChecklist: [
           "metric boundary",
           "hardware/TP",
@@ -63878,6 +63879,7 @@ export const ARTICLE_LEARNING: Readonly<
           "shape/workload",
           "warm-up/clock",
           "quality",
+          "provenance: reproduced/official-derived/reported",
           "raw trace",
         ],
         requiredConcepts: ["optimization-measurement-ledger"],
@@ -63886,23 +63888,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 노드의 600 tok/s 결과를 multi-session production으로 옮길 때 필요한 승인 기준과 rollback 조건을 작성하라.",
+          "SGLang 같은 serving runtime의 CUDA Graph·sync 제거·fusion patch 목록을 성능 근거로 삼으려 할 때, 개별 patch의 기여를 귀속하고 runtime release 변경에 대응하는 기록 방식을 작성하라.",
         answerChecklist: [
-          "TTFT/ITL tails",
-          "concurrency buckets",
-          "KV/prefix hit",
-          "acceptance distribution",
-          "quality guardrail",
-          "memory",
-          "fallback kernel",
-          "SLO goodput",
+          "patch count is not a metric",
+          "upstream commit",
+          "feature flag",
+          "individual on/off ablation",
+          "re-trace full forward",
+          "acceptance and quality guardrail",
+          "re-split after runtime release",
         ],
         requiredConcepts: [
           "optimization-measurement-ledger",
           "numerical-acceptance-regression",
           "end-to-end-speedup-fraction",
         ],
-        sectionId: "production",
+        sectionId: "runtime",
       },
     ],
     papers: [
@@ -63935,7 +63936,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "최대 13B 실험에서 code·generative task의 학습 효과와 저자 구현의 self-speculative inference speedup",
         notClaim:
-          "GLM-5.2의 구체적 MTP architecture·B300에서 600 tok/s·모든 natural-language benchmark 향상을 이 논문이 증명한다는 뜻은 아님",
+          "GLM-5.2의 구체적 MTP architecture·B300에서의 특정 tok/s·모든 natural-language benchmark 향상을 이 논문이 증명한다는 뜻은 아님",
         internalHref: "/cs/ai/vllm-spec-decode#paper-mtp",
       },
       {

@@ -18,10 +18,10 @@ src/pages/articles/ai/math-vectors-inner-products/Projection.tsx
 src/pages/articles/ai/perceptron/Limitation.tsx
 src/pages/articles/ai/rag-pipeline/Chunking.tsx
 src/pages/articles/ai/rag-pipeline/Eval.tsx
-src/pages/articles/ai/sionic-eureka/Evaluation.tsx
-src/pages/articles/ai/sionic-glm-b300/Mtp.tsx
-src/pages/articles/ai/sionic-glm-b300/Roofline.tsx
-src/pages/articles/ai/sionic-glm-b300/Runtime.tsx
+src/pages/articles/ai/retrieval-embedding-distillation-pipeline/Evaluation.tsx
+src/pages/articles/ai/moe-decode-kernel-roofline/Mtp.tsx
+src/pages/articles/ai/moe-decode-kernel-roofline/Roofline.tsx
+src/pages/articles/ai/moe-decode-kernel-roofline/Runtime.tsx
 src/pages/articles/ai/skills-anatomy/Execution.tsx
 src/pages/articles/ai/tabular-deep-learning/Overview.tsx
 src/pages/articles/ai/time-features/Cyclic.tsx

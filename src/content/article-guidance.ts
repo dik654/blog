@@ -55,9 +55,9 @@ const ARTICLE_INTENT_OVERRIDES: Partial<Record<string, ArticleIntent>> = {
   "qwen-korean-consistency": "비교·선택",
   "smoothie-qwen-weight-editing": "논문·프로젝트 해설",
   "qwen-korean-reasoning-posttraining": "논문·프로젝트 해설",
-  "sionic-eureka": "사례·실측",
-  "sionic-glm-b300": "사례·실측",
-  "b300-switchless-network": "사례·실측",
+  "retrieval-embedding-distillation-pipeline": "논문·프로젝트 해설",
+  "moe-decode-kernel-roofline": "구현 추적",
+  "b300-switchless-network": "운영 가이드",
   "reth-cli": "운영 가이드",
   "reth-chainspec": "개념 지도",
   vdf: "개념 지도",
@@ -640,12 +640,12 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
         "teacher signal과 temperature의 원리는 distillation 글에서 봅니다.",
     },
   ],
-  "ai/sionic-eureka": [
+  "ai/retrieval-embedding-distillation-pipeline": [
     {
       label: "문장 임베딩과 retrieval 평가",
       href: "/cs/ai/sentence-embeddings",
       reason:
-        "EUREKA 글은 임베딩 기초를 반복하지 않고 데이터 구성·hard negative·distillation 실험에 집중합니다.",
+        "이 글은 임베딩 기초를 반복하지 않고 데이터 구성·hard negative·distillation 실험에 집중합니다.",
     },
   ],
   "ai/lstm-timeseries": [

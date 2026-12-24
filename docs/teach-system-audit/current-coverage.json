@@ -949,9 +949,9 @@
       "evidence": "docs/teach-system-audit/ai-systems.json"
     },
     {
-      "route": "ai/sionic-glm-b300",
-      "publicPath": "cs/ai/sionic-glm-b300",
-      "title": "GLM-5.2를 B300에서 600 tok/s로: kernel·runtime·MTP 최적화",
+      "route": "ai/moe-decode-kernel-roofline",
+      "publicPath": "cs/ai/moe-decode-kernel-roofline",
+      "title": "대형 MoE의 batch-1 decode 병목: roofline·kernel·runtime·MTP",
       "catalogIndex": 92,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -3349,9 +3349,9 @@
       "evidence": "docs/teach-system-audit/ai-theory.json"
     },
     {
-      "route": "ai/sionic-eureka",
-      "publicPath": "cs/ai/sionic-eureka",
-      "title": "EUREKA: 견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
+      "route": "ai/retrieval-embedding-distillation-pipeline",
+      "publicPath": "cs/ai/retrieval-embedding-distillation-pipeline",
+      "title": "견고한 검색 임베딩을 만드는 데이터·증류 파이프라인",
       "catalogIndex": 332,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",

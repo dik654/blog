@@ -23,7 +23,6 @@ const NOTES = [
 const ARTIFACTS = [
   {
     name: "corpus-manifest.jsonl",
-    mark: "[A]",
     rows: [
       ["document", "doc-104"],
       ["source lineage", "policy.example/v3"],
@@ -33,7 +32,6 @@ const ARTIFACTS = [
   },
   {
     name: "relevance-graph.parquet",
-    mark: "[A]",
     rows: [
       ["query", "q-ko-017"],
       ["positive edges", "doc-104 · doc-219"],
@@ -43,27 +41,24 @@ const ARTIFACTS = [
   },
   {
     name: "mining-snapshot.json",
-    mark: "[O]",
     rows: [
-      ["known positive", "score 0.86"],
-      ["margin", "m = 0.05 (설명용)"],
+      ["known positive", "score 0.86 (설명용 가정)"],
+      ["margin", "m = 0.05 (설명용 가정)"],
       ["0.82 candidate", "제외 · 너무 가까움"],
       ["0.76 candidate", "negative 후보"],
     ],
   },
   {
     name: "teacher-scores.parquet",
-    mark: "[?]",
     rows: [
       ["candidate support", "positive 1 + negative 15"],
       ["saved value", "후보별 scalar logit"],
-      ["teacher identity", "미공개"],
-      ["combination rule", "미공개"],
+      ["teacher 선택", "task마다 고정"],
+      ["결합 규칙", "score schema에 명시"],
     ],
   },
   {
     name: "student-run.yaml",
-    mark: "[M]",
     rows: [
       ["target", "teacher candidate 분포"],
       ["loss", "KL, τ = 0.05"],
@@ -73,12 +68,11 @@ const ARTIFACTS = [
   },
   {
     name: "robustness-report.json",
-    mark: "[A]",
     rows: [
       ["overall", "NDCG@10"],
       ["slices", "언어 · 도메인 · 길이"],
       ["position", "앞 · 중간 · 뒤"],
-      ["final benchmark", "미공개 [?]"],
+      ["benchmark", "공개 평가와 분리"],
     ],
   },
 ] as const;
@@ -99,10 +93,10 @@ export default function PipelineViz() {
     >
       <div
         id={scenes.playbackId}
-        data-viz-id="eureka-artifact-pipeline"
+        data-viz-id="retrieval-artifact-pipeline"
         tabIndex={0}
         role="group"
-        aria-label="EUREKA 데이터와 증류 artifact 흐름"
+        aria-label="데이터와 증류 artifact 흐름"
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary [&_[data-viz-desktop-controls]>button]:!min-w-0 [&_[data-viz-desktop-controls]>button]:!w-auto [&_[data-viz-desktop-controls]>button]:flex-1"
       >
@@ -158,7 +152,7 @@ export default function PipelineViz() {
           </ol>
 
           <section className="border-y border-border py-4 lg:border-y-0 lg:border-l lg:py-0 lg:pl-6" aria-label={`${SCENES[active]}에서 저장하는 artifact`}>
-            <p className="text-[10px] font-black text-primary">SCENE {String(active + 1).padStart(2, "0")} · {artifact.mark}</p>
+            <p className="text-[10px] font-black text-primary">SCENE {String(active + 1).padStart(2, "0")}</p>
             <h4 className="mt-2 break-all font-mono text-sm font-bold">{artifact.name}</h4>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">{NOTES[active]}</p>
             <dl className="mt-4 divide-y divide-border border-y border-border">

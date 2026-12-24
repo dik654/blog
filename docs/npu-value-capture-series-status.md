@@ -44,7 +44,7 @@ serving 지표)은 이 블로그의 `ai` 카테고리에 이미 압도적으로 
 | B4 | Agentic AI workload의 KV cache 경제학: session/request/step 통계, human-idle 92%, KV eviction 예측 | Copilot 2026-06 trace 논문, TraceLab | 착수 전 — 논문 원문 재확인 필요 |
 
 시리즈 B는 시리즈 A와 달리 오픈소스 코드 추적이 아니라 `b300-switchless-network`·
-`sionic-glm-b300`처럼 1차 소스(공식 발표·논문·공식 문서) 인용형 아티클이다. **팟캐스트 발언 자체를
+`moe-decode-kernel-roofline`처럼 1차 소스(공식 발표·논문·공식 문서) 인용형 아티클이다. **팟캐스트 발언 자체를
 근거로 쓰지 않는다** — `docs/coverage-batch-playbook.md`의 "미공개 model 이름·체감 수치는 사실로
 승격하지 않는다" 원칙에 따라, 각 편을 쓰기 전에 발언이 가리키는 1차 소스(Hot Chips 발표 영상/슬라이드,
 회사 공식 자료, 논문)를 먼저 찾아 확인해야 한다. 확인 안 되는 수치(예: Bertha의 정확한 bandwidth

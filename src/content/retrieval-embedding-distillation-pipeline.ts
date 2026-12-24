@@ -1,4 +1,4 @@
-export const EUREKA_SOURCE_LINKS = {
+export const RETRIEVAL_SOURCE_LINKS = {
   e5: {
     label: "E5-Mistral: Improving Text Embeddings with Large Language Models",
     href: "https://arxiv.org/abs/2401.00368",
@@ -31,7 +31,7 @@ export const EUREKA_SOURCE_LINKS = {
   },
 } as const;
 
-export const EUREKA_PIPELINE = [
+export const RETRIEVAL_PIPELINE = [
   {
     id: "corpus",
     label: "코퍼스 수집·누출 제거",
@@ -64,42 +64,4 @@ export const EUREKA_PIPELINE = [
   },
 ] as const;
 
-export const EUREKA_NEGATIVE_COUNT = 15;
-
-export const EUREKA_ABLATIONS = [
-  {
-    dataset: "데이터 A",
-    kl005: 0.6216,
-    kl10: 0.5912,
-    marginMse: 0.6035,
-    cosine: 0.5732,
-  },
-  {
-    dataset: "데이터 B",
-    kl005: 0.6244,
-    kl10: 0.605,
-    marginMse: 0.6053,
-    cosine: null,
-  },
-  {
-    dataset: "데이터 C",
-    kl005: 0.6232,
-    kl10: 0.5935,
-    marginMse: 0.6017,
-    cosine: null,
-  },
-  {
-    dataset: "데이터 D",
-    kl005: 0.6281,
-    kl10: 0.6148,
-    marginMse: 0.6034,
-    cosine: null,
-  },
-] as const;
-
-export const EUREKA_EVIDENCE = {
-  internalExperiment:
-    "[M] Sionic 내부 retrieval 종합 점수입니다. student·teacher·learning rate를 고정한 프로젝트 기록이며 외부 benchmark의 보편적 우열을 뜻하지 않습니다.",
-  unreleasedDetails:
-    "[?] 두 teacher의 정체·결합식, corpus 규모, margin 값과 최종 benchmark 수치는 아직 공개하지 않았습니다.",
-} as const;
+export const RETRIEVAL_NEGATIVE_COUNT = 15;

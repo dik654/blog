@@ -288,8 +288,8 @@ export const llmBaseArticles: Article[] = [
 
   // ── LLM Serving: 추론 최적화, 서빙 인프라 ──
   {
-    slug: "sionic-glm-b300",
-    title: "GLM-5.2를 B300에서 600 tok/s로: kernel·runtime·MTP 최적화",
+    slug: "moe-decode-kernel-roofline",
+    title: "대형 MoE의 batch-1 decode 병목: roofline·kernel·runtime·MTP",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "overview", title: "FLOPS보다 bytes와 forward 횟수" },
@@ -297,10 +297,9 @@ export const llmBaseArticles: Article[] = [
       { id: "kernel", title: "Split-K·TMEM·PQ-GEMM" },
       { id: "runtime", title: "작은 kernel과 CPU 동기화 제거" },
       { id: "mtp", title: "MTP: 한 forward에서 여러 token 확정" },
-      { id: "measurement", title: "실측 ledger와 수치 정확도" },
-      { id: "production", title: "benchmark를 production으로 옮길 때" },
+      { id: "measurement", title: "측정 수치를 읽는 법" },
     ],
-    component: () => import("@/pages/articles/ai/sionic-glm-b300"),
+    component: () => import("@/pages/articles/ai/moe-decode-kernel-roofline"),
   },
   {
     slug: "llm-serving-ops",

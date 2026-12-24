@@ -1,9 +1,7 @@
-import { GLM_B300_PROJECT_MEASUREMENTS as M } from "@/content/sionic-glm-b300";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import MtpCycleViz from "./viz/MtpCycleViz";
 
 export default function Mtp() {
-  const a = M.acceptanceRegression;
   return (
     <section id="mtp" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
@@ -105,12 +103,11 @@ export default function Mtp() {
           수치 오차가 throughput을 뒤집는다
         </h3>
         <p className="leading-7">
-          프로젝트에서는 activation quantization 경로 변경 뒤 acceptance
-          length가 {a.before}에서 {a.after}로 떨어진 사례를 관측했다. kernel은
-          빨라져도
-          accepted token/iteration이 더 크게 줄면 end-to-end tok/s는 낮아진다.
-          그래서 quantization 오차는 perplexity만이 아니라 logits agreement와
-          acceptance distribution으로도 검증한다.
+          activation quantization 경로를 바꾸면 수치 오차가 달라져 acceptance
+          length가 줄 수 있다. kernel은 빨라져도 iteration당 확정 token이 더 크게
+          줄면 end-to-end tok/s는 낮아진다. 그래서 quantization 오차는
+          perplexity만이 아니라 logits agreement와 acceptance distribution으로도
+          검증한다.
         </p>
         <div className="not-prose my-5 rounded-xl border-l-4 border-amber-400 bg-amber-500/5 p-4 text-sm">
           bytes/token을 줄이는 양자화 × weight stream당 token 수를 늘리는 MTP.

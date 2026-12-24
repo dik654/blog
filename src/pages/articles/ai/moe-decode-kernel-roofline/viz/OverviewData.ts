@@ -23,7 +23,7 @@ export const STEPS = defineArticleFlow([
     id: "measure-stack",
     stage: "implementation",
     label:
-      "roofline → kernel → runtime → acceptance를 같은 ledger에서 측정한다",
-    body: "µs와 tok/s를 섞지 않고 각 수치의 hardware·batch·precision·commit 조건을 남깁니다.",
+      "roofline → kernel → runtime → acceptance를 같은 조건에서 측정한다",
+    body: "µs와 tok/s를 섞지 않고 각 수치의 hardware·batch·precision·software 버전 조건을 남깁니다.",
   },
 ]);

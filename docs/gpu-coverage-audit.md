@@ -11,7 +11,7 @@
 | AMD 실행 구조와 CUDA 이식의 정본이 없음 | `amd-gpu-execution-and-hip` 신설. Wave·CU·VGPR·SGPR·LDS·MFMA·WMMA와 HIP 이식의 경계를 설명 |
 | HBM 적층과 실제 메모리 접근을 잇는 정본이 없음 | `hbm-stack-and-memory-requests` 신설. TSV·interface 폭·channel·bank·행·열·refresh와 코드 요청을 연결 |
 | 기존 네 정본과 신규 설명의 연결이 약함 | `hw-memory`, `cuda-thread-hierarchy`, `sm-warp-scheduling-and-issue`, `ai-accelerator-vendor-comparison`의 해당 설명·링크 보강 |
-| Blackwell TMEM 정본에 실물 명령 발췌가 부족함 | 기존 `ai/sionic-glm-b300`에 PTX 9.0 MMA와 commit/parity wait 원문, target 지원 경계 추가 |
+| Blackwell TMEM 정본에 실물 명령 발췌가 부족함 | 기존 `ai/moe-decode-kernel-roofline`에 PTX 9.0 MMA와 commit/parity wait 원문, target 지원 경계 추가 |
 | 390px 코드 패널의 고정 파일 목록이 코드 영역을 좁힘 | CodeSidebar의 모바일 파일 목록을 접을 수 있게 바꾸고 설명 영역의 가독성을 조정 |
 
 기존 두 글을 심화하고 새 글 두 편을 추가했습니다. 학습 문제는 각 글의 기초 6개·심화 4개로 총 40개입니다. 새 graph 개념은 7개이고 관계는 9개이며 기존 개념과 정본을 재사용했습니다.

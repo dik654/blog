@@ -1,7 +1,7 @@
 import {
-  EUREKA_NEGATIVE_COUNT,
-  EUREKA_SOURCE_LINKS,
-} from "@/content/sionic-eureka";
+  RETRIEVAL_NEGATIVE_COUNT,
+  RETRIEVAL_SOURCE_LINKS,
+} from "@/content/retrieval-embedding-distillation-pipeline";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import { CitationBlock } from "@/components/ui/citation";
 import MarginFilterViz from "./viz/MarginFilterViz";
@@ -14,8 +14,7 @@ export default function HardNegatives() {
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          무관한 문서는 이미 쉽게 밀어낼 수 있어 gradient가 작습니다. 지나치게 가까운 후보는 실제 relevant 문서일 수 있습니다. EUREKA 설계는 NV-Retriever의 TopK-
-          MarginPos 계열처럼 각 query의 positive score를 기준으로 false negative 후보를 거릅니다 <strong>[O][A]</strong>.
+          무관한 문서는 이미 쉽게 밀어낼 수 있어 gradient가 작습니다. 지나치게 가까운 후보는 실제 relevant 문서일 수 있습니다. NV-Retriever의 TopK-MarginPos 계열은 각 query의 positive score를 기준으로 false negative 후보를 거릅니다.
         </p>
         <div id="paper-nv-retriever" className="scroll-mt-24">
           <p className="border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground">
@@ -30,7 +29,7 @@ export default function HardNegatives() {
             ["2. filter", "positive score−margin보다 가까운 후보를 제외한다"],
             [
               "3. select",
-              `남은 상위 후보에서 query당 ${EUREKA_NEGATIVE_COUNT}개를 저장한다`,
+              `남은 상위 후보에서 query당 ${RETRIEVAL_NEGATIVE_COUNT}개를 저장한다`,
             ],
           ].map(([title, body]) => (
             <div key={title} className="rounded-xl border bg-card p-4">
@@ -82,8 +81,8 @@ export default function HardNegatives() {
           난이도에 적응하지만 margin과 mining encoder가 바뀌면 후보 분포도 바뀝니다. Model version, corpus snapshot, K, margin,
           positive set을 mining artifact와 함께 버전 관리합니다.
         </p>
-        <CitationBlock source={EUREKA_SOURCE_LINKS.nvRetriever.label} citeKey={5} type="paper" href={EUREKA_SOURCE_LINKS.nvRetriever.href}>
-          Positive relevance score를 기준으로 false negative를 거르는 mining 계열의 공개 근거입니다. 그림의 점수와 margin은 논문 결과가 아니라 설명용 값 [A]입니다.
+        <CitationBlock source={RETRIEVAL_SOURCE_LINKS.nvRetriever.label} citeKey={5} type="paper" href={RETRIEVAL_SOURCE_LINKS.nvRetriever.href}>
+          Positive relevance score를 기준으로 false negative를 거르는 mining 계열의 공개 근거입니다. 그림의 점수와 margin은 논문 결과가 아니라 설명용 값입니다.
         </CitationBlock>
       </div>
     </section>

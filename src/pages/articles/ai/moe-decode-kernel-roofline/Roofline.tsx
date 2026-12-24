@@ -1,9 +1,9 @@
 import { BandwidthLaneViz } from "@/components/articles/calculation-structure-gallery";
 import {
   GLM_B300_DERIVED,
-  GLM_B300_PROJECT_MEASUREMENTS as M,
+  GLM_B300_EXPLAINER_ASSUMPTIONS as M,
   GLM_B300_SOURCE_LINKS,
-} from "@/content/sionic-glm-b300";
+} from "@/content/moe-decode-kernel-roofline";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import RooflineShapeViz from "./viz/RooflineShapeViz";
 
@@ -64,9 +64,10 @@ P_{\mathrm{attainable}}&\le\min\!\left(\underbrace{P_{\mathrm{peak}}}_{\text{연
           />
         </div>
         <p className="leading-7">
-          TP8·batch 1·프로젝트 serving precision에서 rank당 token step의 weight
-          traffic을 {M.trafficAssumptionGbPerRank}GB로 추정했다. 이 가정이
-          맞다면 HBM streaming만 놓고 본 하한은 다음과 같다.
+          GPU 8장에 tensor parallel(TP8)로 나눠 batch 1을 돌린다고 하고, rank당
+          token step의 weight traffic을 {M.trafficAssumptionGbPerRank}GB로
+          가정한다. 설명용 값이며 정밀도와 활성 expert 구성에 따라 달라진다.
+          이 가정이 맞다면 HBM streaming만 놓고 본 하한은 다음과 같다.
         </p>
         <ExplainedFormula
           question="rank당 weight traffic과 실효 HBM bandwidth로 한 token step의 최소 시간을 어떻게 검산하는가?"
@@ -93,7 +94,7 @@ P_{\mathrm{attainable}}&\le\min\!\left(\underbrace{P_{\mathrm{peak}}}_{\text{연
             "GB와 TB는 여기서 decimal 단위로 맞춰 계산합니다.",
             "Weight가 cache에 남는 정도와 다른 traffic의 간섭은 별도로 측정합니다.",
           ]}
-          interpretation={`이 글의 가정에서는 6.65GB ÷ 8TB/s = ${ms(GLM_B300_DERIVED.peakFloorMs)}ms이고, 실효 4.8TB/s를 쓰면 ${ms(GLM_B300_DERIVED.practicalFloorMs)}ms입니다. 관측한 ${M.observedForwardMs}ms 전체 forward와 같은 값이 아닙니다.`}
+          interpretation={`이 글의 가정에서는 6.65GB ÷ 8TB/s = ${ms(GLM_B300_DERIVED.peakFloorMs)}ms이고, 실효 4.8TB/s를 쓰면 ${ms(GLM_B300_DERIVED.practicalFloorMs)}ms입니다. 실제 forward 전체 시간과 같은 값이 아닙니다.`}
         />
         <div className="not-prose my-6 grid gap-3 md:grid-cols-2">
           <div className="rounded-xl border bg-card p-5">
@@ -115,14 +116,14 @@ P_{\mathrm{attainable}}&\le\min\!\left(\underbrace{P_{\mathrm{peak}}}_{\text{연
           이는 전체 forward latency의 물리 법칙이 아니라{" "}
           <strong>traffic 추정과 달성 bandwidth에 조건부인 HBM 항</strong>이다.
           collective, attention, routing, launch, sampling, synchronization은
-          별도로 더해진다. 프로젝트에서 관측한 {M.observedForwardMs}ms forward를
-          “9ms 물리 한계”라고 부르면 안 된다. 비교 대상은 약{" "}
-          {ms(GLM_B300_DERIVED.peakFloorMs)}ms의 이상적 HBM 항과 약
-          {ms(GLM_B300_DERIVED.practicalFloorMs)}ms의 60% 가정이다.
+          별도로 더해진다. 그래서 측정한 forward 시간을 물리 한계라고 부르면 안
+          된다. 비교 대상은 약 {ms(GLM_B300_DERIVED.peakFloorMs)}ms의 이상적
+          HBM 항과 약 {ms(GLM_B300_DERIVED.practicalFloorMs)}ms의 60% 가정이다.
         </p>
         <p className="rounded-xl border-l-4 border-sky-400 bg-sky-500/5 p-4 text-sm leading-6">
-          <strong>측정 전제:</strong> {M.environment.hardware},{" "}
-          {M.environment.parallelism}. {M.environment.note}
+          <strong>계산 전제:</strong> B300 8장, TP8, batch 1 decode를 가정한
+          설명용 계산이다. 실제 측정에는 precision·clock·power limit·prompt와
+          output 길이를 함께 적어야 한다.
         </p>
         <p className="text-sm leading-6 text-muted-foreground">
           원 논문은 이 관계를 architecture별 성능 한계를 빠르게 찾는 visual
