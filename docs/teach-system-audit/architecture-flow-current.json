@@ -5,13 +5,13 @@
     "publicArticles": 1042,
     "architectureCandidates": 179,
     "dedicatedVisuals": 1042,
-    "inlineVisuals": 875,
+    "inlineVisuals": 873,
     "customVisuals": 1042,
-    "animatedMechanisms": 1033,
-    "architectureWithoutAnimation": 3,
+    "animatedMechanisms": 1031,
+    "architectureWithoutAnimation": 4,
     "recursiveLocators": 385,
     "codeEvidenceLinked": 257,
-    "sourceCitationLinked": 1033,
+    "sourceCitationLinked": 1032,
     "architectureWithoutCustomVisual": 0
   },
   "articles": [
@@ -226,18 +226,18 @@
     {
       "route": "ai/agent-loop-foundations",
       "publicPath": "cs/ai/agent-loop-foundations",
-      "title": "Agent Loop 기초: State · Action · Observation · Exit",
+      "title": "에이전트 루프: 도구 하나를 쥔 모델을 돌려 본다",
       "sourcePath": "src/pages/articles/ai/agent-loop-foundations.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": false,
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/agent-memory-lifecycle",
@@ -5698,18 +5698,18 @@
     {
       "route": "ai/tool-calling-lifecycle-and-costs",
       "publicPath": "cs/ai/tool-calling-lifecycle-and-costs",
-      "title": "Tool calling 수명주기: 선택·인자 생성·호출 오류와 context 비용",
+      "title": "도구 정의와 호출의 계약: 스키마·병렬 호출·오류 결과·입력 비용",
       "sourcePath": "src/pages/articles/ai/tool-calling-lifecycle-and-costs.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": false,
       "hasCodeEvidence": true,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/train-validation-test",

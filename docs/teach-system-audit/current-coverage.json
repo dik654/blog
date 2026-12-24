@@ -2101,7 +2101,7 @@
     {
       "route": "ai/agent-loop-foundations",
       "publicPath": "cs/ai/agent-loop-foundations",
-      "title": "Agent Loop 기초: State · Action · Observation · Exit",
+      "title": "에이전트 루프: 도구 하나를 쥔 모델을 돌려 본다",
       "catalogIndex": 207,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -2111,7 +2111,7 @@
     {
       "route": "ai/tool-calling-lifecycle-and-costs",
       "publicPath": "cs/ai/tool-calling-lifecycle-and-costs",
-      "title": "Tool calling 수명주기: 선택·인자 생성·호출 오류와 context 비용",
+      "title": "도구 정의와 호출의 계약: 스키마·병렬 호출·오류 결과·입력 비용",
       "catalogIndex": 208,
       "status": "reviewed",
       "provenance": "checkpoint",

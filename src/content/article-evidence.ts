@@ -4051,18 +4051,12 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/agent-loop-foundations": [
-    {
-      kind: "핵심 논문",
-      label: "ReAct: Synergizing Reasoning and Acting in Language Models",
-      href: "https://arxiv.org/abs/2210.03629",
-      note: "판단·행동·관찰을 번갈아 수행하는 에이전트 패턴",
-    },
-    {
-      kind: "보충 읽기",
-      label: "§2 context equation",
-      href: "https://arxiv.org/html/2210.03629v3#S2",
-      note: "2026-10-04 원문 확인. 390→430→390과 read/patch/measure history",
-    },
+    { kind: "공식 문서", label: "Anthropic · Tool use with Claude (개요)", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview", note: "2026-12-24 확인. 클라이언트 도구는 내 앱이, 서버 도구는 제공사가 실행하고 모델은 구조화된 호출만 낸다" },
+    { kind: "공식 문서", label: "Anthropic · Handle tool calls", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "2026-12-24 확인. tool_use 블록, tool_result와 tool_use_id 짝, is_error, 다섯 걸음 반복, 결과 메시지 형식 규칙" },
+    { kind: "공식 문서", label: "Anthropic · Handling stop reasons", href: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons", note: "2026-12-24 확인(앞부분의 표와 pause_turn 절만 읽음). stop_reason 값과 권장 처리" },
+    { kind: "보충 읽기", label: "Anthropic · Building effective agents", href: "https://www.anthropic.com/engineering/building-effective-agents", note: "2026-12-24 확인. 워크플로와 에이전트의 정의, 가장 단순한 해법 권고, 종료 조건과 비용·오류 누적" },
+    { kind: "공식 문서", label: "OpenAI Agents SDK · Running agents", href: "https://openai.github.io/openai-agents-python/running_agents/", note: "2026-12-24 확인. 실행기의 루프 순서와 max_turns·MaxTurnsExceeded" },
+    { kind: "핵심 논문", label: "ReAct: Synergizing Reasoning and Acting in Language Models", href: "https://arxiv.org/abs/2210.03629", note: "2026-12-24 초록 확인. 추론 흔적과 행동을 번갈아 생성, 평가 과제 4종" },
   ],
   "ai/agent-plan-replanning": [
     {
@@ -14247,48 +14241,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/tool-calling-lifecycle-and-costs": [
-    {
-      kind: "핵심 논문",
-      label: "OpenAI · Function calling (API 공식 문서)",
-      href: "https://developers.openai.com/api/docs/guides/function-calling",
-      note: "Tool 정의 schema·5단계 왕복 루프·parallel_tool_calls의 근거",
-    },
-    {
-      kind: "핵심 논문",
-      label: "Anthropic · Tool use overview (API 공식 문서)",
-      href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-      note: "tool_use·tool_result 왕복과 model별 고정 token 가격표의 근거",
-    },
-    {
-      kind: "핵심 논문",
-      label: "Anthropic · Parallel tool use (API 공식 문서)",
-      href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
-      note: "병렬 tool 호출의 실행 순서·결과 매칭 계약의 근거",
-    },
-    {
-      kind: "핵심 논문",
-      label: "Yao et al. · ReAct (2022)",
-      href: "https://arxiv.org/abs/2210.03629",
-      note: "Tool-use loop이 되먹임 구조여야 하는 이유의 근거",
-    },
-    {
-      kind: "핵심 논문",
-      label: "OpenAI · Introducing Structured Outputs (2024)",
-      href: "https://openai.com/index/introducing-structured-outputs-in-the-api/",
-      note: "JSON schema 준수 실패율(40% 미만 vs 100%) 수치의 근거",
-    },
-    {
-      kind: "보충 읽기",
-      label: "How tool use works + Pricing",
-      href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-      note: "2026-10-04 원문 확인. 원호출ID c1·c2·c3과2,654입력부분합",
-    },
-    {
-      kind: "보충 읽기",
-      label: "Function calling flow",
-      href: "https://developers.openai.com/api/docs/guides/function-calling",
-      note: "2026-10-04 원문 확인. 모델제안·외부실행·결과재입력분리",
-    },
+    { kind: "공식 문서", label: "Claude Platform Docs · Tool use with Claude", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview", note: "2026-12-24 확인. 클라이언트·서버 도구의 실행 자리와 도구 사용 토큰 표" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Define tools", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools", note: "2026-12-24 확인. 정의 세 칸, 설명 작성 지침, tool_choice" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Handle tool calls", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "2026-12-24 확인. 결과 블록 규칙과 is_error" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Parallel tool use", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use", note: "2026-12-24 확인. 실행 순서 비규정과 결과 묶기 규칙" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Strict tool use", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use", note: "2026-12-24 확인. strict의 보장 범위와 불일치 처리" },
+    { kind: "공식 문서", label: "Anthropic Engineering · Writing tools for agents", href: "https://www.anthropic.com/engineering/writing-tools-for-agents", note: "2026-12-24 확인. 작업 단위 묶기, 응답 길이, 오류 메시지" },
+    { kind: "공식 문서", label: "OpenAI · Function calling", href: "https://developers.openai.com/api/docs/guides/function-calling", note: "2026-12-24 확인(요약 도구로 열람). call_id, strict 조건, parallel_tool_calls, 토큰 과금" },
   ],
   "ai/multimodal-retrieval-and-visual-grounding": [
     {

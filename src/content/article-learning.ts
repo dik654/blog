@@ -44655,266 +44655,201 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/agent-loop-foundations": {
     entryLevel: true,
     entryNote:
-      "작은 사례에서 역할을 파악한 뒤 같은 입력을 끝까지 추적하고 원문과 한계를 확인합니다.",
+      "실패한 테스트 하나를 고쳐 달라는 요청에 도구 run_tests 하나를 쥐여 주고, 모델 호출 네 번으로 끝나는 루프를 같은 숫자로 끝까지 따라갑니다.",
     coreIdea:
-      "Agent loop는 model이 현재 state에서 action을 제안하고 runtime이 authorization·execution으로 만든 typed observation을 다음 state에 반영하는 반복입니다.",
+      "모델은 도구를 실행하지 않고 구조화된 호출 요청만 내며, 요청이 오는 동안 내 코드가 실행하고 결과를 붙여 기록을 통째로 다시 보내는 반복이 에이전트 루프입니다. 멈춤 이유(stop_reason)마다 할 일이 다르고, 턴 상한과 예산이 없으면 루프는 스스로 멈추지 않습니다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "agent-observation-action-loop",
-        role: "State→proposal→runtime→observation→next state의 최소 실행 단위를 정의합니다.",
+        role: "호출 → 요청 → 실행 → 결과 붙이기 → 기록 전체 재전송의 최소 실행 단위를 네 번의 응답으로 보입니다.",
       },
       {
         id: "typed-tool-observation-contract",
-        role: "Empty·denied·timeout·partial effect를 구분하는 결과 schema를 만듭니다.",
+        role: "tool_result의 is_error와 빈 결과, 시간 초과를 구분해 다음 행동이 갈리게 하는 결과 계약을 세웁니다.",
       },
       {
         id: "agent-exit-state-machine",
-        role: "Completed·exhausted·stalled·failed·approval·escalation을 분리합니다.",
+        role: "end_turn·턴 상한·예산·거절·일시 정지를 서로 다른 종료 상태로 두고 end_turn을 완료와 구분합니다.",
       },
       {
         id: "ai-agent-definition-taxonomy",
-        role: "AI agent·autonomous agent와 agentic workflow를 가르는 정의 축을 고정합니다.",
+        role: "다음 행동을 모델이 정하면 에이전트, 미리 정한 코드 경로면 워크플로라는 정의 축을 고정합니다.",
       },
       {
         id: "agent-step-and-horizon",
-        role: "한 반복을 agent step으로, 그 반복이 감당할 범위를 agent horizon·long-horizon agent로 이름 붙입니다.",
+        role: "호출 한 번과 도구 실행 한 번의 한 바퀴를 스텝으로 세고, 상한 6 대 사용 4의 범위를 호흡으로 이름 붙입니다.",
       },
       {
         id: "agent-policy",
-        role: "State를 action 확률 분포로 바꾸는 π_θ 함수에 agent policy라는 역할을 붙입니다.",
+        role: "현재 기록을 보고 다음 행동의 후보를 내는 모델의 역할에 정책이라는 이름을 붙입니다.",
       },
       {
         id: "react-and-tool-augmented-llm",
-        role: "Tool 호출 능력(tool-augmented LLM)과 reasoning-action 교대 pattern(ReAct)을 소개합니다.",
+        role: "도구를 부르는 모델과, 추론과 행동을 번갈아 만드는 ReAct 패턴의 관계를 소개합니다.",
       },
     ],
     conceptExplanations: [
       {
         id: "agent-observation-action-loop",
-        sectionId: "agent-definition",
-        intuition:
-          "현재 작업판을 보고 행동을 제안하고 실제 결과로 작업판을 갱신합니다.",
+        sectionId: "request-trace",
+        intuition: "모델은 호출 사이에 기억이 없어서, 내 코드가 결과를 붙인 기록을 매번 통째로 다시 보내며 다음 판단을 이어 갑니다.",
         workedExample:
-          "390px 화면에서 문서 폭 430px를 관측하고 파일 읽기·수정·재측정 결과로 상태를 바꿉니다. 재측정 값이 390px여야 해당 넘침 조건이 해결됩니다.",
-        boundary: "Model proposal은 외부 effect 권한이 아닙니다.",
+          "호출 4번에서 messages는 1, 3, 5, 7개로 늘고 입력은 500, 760, 1,230, 1,440토큰(가정)입니다. 도구 실행은 3번이고 4번째 응답은 도구 호출 없는 글입니다.",
+        boundary: "모델의 호출 요청은 실행 권한이 아니며, 실행할지는 내 코드가 인자 검사와 승인을 거쳐 정합니다.",
       },
       {
         id: "typed-tool-observation-contract",
-        sectionId: "observation-contract",
-        intuition: "빈 결과와 실행하지 못한 결과에 서로 다른 표찰을 붙입니다.",
+        sectionId: "transition",
+        intuition: "빈 결과와 실행하지 못한 결과에 서로 다른 표시를 붙여야 모델이 다음에 무엇을 고칠지 압니다.",
         workedExample:
-          "폭 측정이 timeout이면 width=0이라고 쓰지 않고 status=timeout과 호출 식별자를 남깁니다. 재측정에 성공한 뒤에만 새 폭을 다음 판단에 사용합니다.",
-        boundary:
-          "Schema가 payload의 사실성이나 freshness를 자동 보장하지 않습니다.",
+          "run_tests가 시간 초과면 0건 실행이라 적지 않고 is_error: true와 시간 초과, 결과를 모른다고 적습니다. 필터와 맞는 테스트가 없으면 오류가 아닌 빈 결과로 적습니다.",
+        boundary: "형식이 맞아도 값이 사실이라는 보장은 없고, 결과 안의 외부 문장은 지시로 믿으면 안 됩니다.",
       },
       {
         id: "agent-exit-state-machine",
         sectionId: "exit-states",
-        intuition: "끝났다는 말 대신 여러 종착역을 둡니다.",
+        intuition: "end_turn은 모델이 말을 마쳤다는 뜻이라, 일이 끝났다는 판정과 상한에 닿아 끊긴 경우를 따로 둡니다.",
         workedExample:
-          "폭 390px와 나머지 검사를 통과하면 completed, 6회 행동 예산이 끝났으면 budget_exhausted입니다. 폭을 확인하지 못한 상태를 완료로 표시하지 않습니다.",
-        boundary: "Model final text만으로 completed가 되지 않습니다.",
+          "사례의 4번째 응답은 end_turn이지만 파일을 고치지도 테스트를 다시 돌리지도 않아 확인됨이 아닙니다. 상한 6에서 2턴이 남아 있었고 입력 합 3,930은 예산 20,000(가정) 안입니다.",
+        boundary: "상한에 닿았다는 사실을 완료로 알리면 안 되고, 마지막 결과와 남은 문제를 증거로 남겨야 합니다.",
       },
       {
         id: "ai-agent-definition-taxonomy",
         sectionId: "agent-definition",
-        intuition:
-          "다음 action을 model이 매 반복 스스로 정하는지, 코드가 미리 정한 순서를 따르는지로 agent와 workflow를 가릅니다.",
+        intuition: "순서를 코드가 정하면 워크플로, 매번 결과를 보고 모델이 다음 행동을 고르면 에이전트입니다.",
         workedExample:
-          "읽기→수정→측정 순서를 코드가 고정하면 workflow입니다. 430px라는 관측을 보고 모델이 다음 읽기 대상이나 수정을 고르면 agent 방식입니다.",
-        boundary:
-          "각 단계에서 LLM을 쓴다는 사실만으로 그 pipeline 전체가 agent가 되지는 않습니다.",
+          "전체 실행, 실패 하나만 자세히, 비슷한 이름 테스트의 순서를 모델이 결과를 보고 골랐으므로 에이전트 방식입니다. 이 순서를 코드에 고정하면 같은 일이 워크플로가 됩니다.",
+        boundary: "단계마다 모델을 부른다는 사실만으로 에이전트가 되지 않고, 다음 행동을 누가 정하느냐가 기준입니다.",
       },
       {
         id: "agent-step-and-horizon",
         sectionId: "agent-step-and-horizon",
-        intuition:
-          "한 바퀴 반복을 step으로 세고, 그 작업이 버텨야 하는 step·시간·budget 범위를 horizon으로 봅니다.",
+        intuition: "호출 한 번과 도구 실행 한 번을 한 바퀴로 세고, 한 작업이 감당할 바퀴 수와 예산이 호흡입니다.",
         workedExample:
-          "행동 예산을 6회로 정하고 읽기·수정·측정에 각각 1회를 쓰면 3회가 남습니다. 실제 시스템에서 무엇을 한 step으로 세는지도 정해야 합니다.",
-        boundary:
-          "Step 상한을 크게 잡는 것만으로는 long-horizon agent가 되지 않고 checkpoint·재검증이 함께 필요합니다.",
+          "사례는 도구 실행 스텝 3개를 돌고 4번째 호출에서 끝납니다. 턴 상한 6이면 모델 호출 4번을 쓰고 2번이 남으며, OpenAI Agents SDK는 모델 호출 하나를 턴으로 셉니다.",
+        boundary: "상한을 키우는 것만으로는 긴 작업이 믿을 만해지지 않고, 중간 저장과 재검증이 함께 필요합니다.",
       },
       {
         id: "agent-policy",
         sectionId: "transition",
-        intuition:
-          "State 하나를 넣으면 다음 action의 확률 분포를 내놓는 함수가 policy입니다.",
+        intuition: "같은 기록이면 비슷한 요청이 나오고 기록이 달라지면 요청이 달라지는, 모델의 다음 행동 선택 역할입니다.",
         workedExample:
-          "430px라는 현재 상태에서 다음 행동 후보인 파일 읽기·수정·종료에 대한 제안이 달라집니다. 제안 뒤에는 실제 실행 권한을 따로 검사합니다.",
-        boundary:
-          "Policy가 제안한 action이 실행 권한을 갖는 것은 아니며, 그다음 authorization gate가 별도로 판정합니다.",
+          "첫 결과가 1 failed면 실패 테스트를 자세히 보려는 요청이 오고, 0 tests ran이면 테스트가 실행되지 않은 이유를 찾는 요청이 올 것입니다.",
+        boundary: "정책이 낸 요청이 실행 권한을 갖는 것은 아니며, 정책을 어떻게 학습하는지는 이 글의 범위 밖입니다.",
       },
       {
         id: "react-and-tool-augmented-llm",
         sectionId: "react-and-tool-augmented-llm",
-        intuition:
-          "Tool을 부를 수 있는 LLM 위에서, ReAct는 이유를 적은 reasoning과 실제 action을 번갈아 만듭니다.",
+        intuition: "도구를 부르는 모델 위에서 이유를 적는 추론과 실제 행동을 번갈아 만들고, 돌아온 결과로 다음 추론을 갱신합니다.",
         workedExample:
-          "430px라는 관측을 다음 판단에 포함하고 파일 확인 행동을 제안합니다. 읽은 내용과 수정 뒤 측정 결과가 이후 행동 선택의 근거가 됩니다.",
-        boundary:
-          "논문의 task 결과를 production authorization이나 exactly-once effect 보장으로 확대하지 않습니다.",
+          "초록은 HotpotQA·Fever·ALFWorld·WebShop에서 평가했다고 적습니다. 이 글의 루프는 그 상호작용 구조만 쓰고 성능 수치를 근거로 삼지 않습니다.",
+        boundary: "논문의 과제 성능을 운영 환경의 권한 검사나 중복 실행 방지 보장으로 넓혀 읽지 않습니다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 define",
-        relation: "무엇이 agent이고 무엇이 workflow인지 정의합니다.",
-        concepts: ["ai-agent-definition-taxonomy"],
+        label: "01 한 번 호출과 루프",
+        relation: "모델 호출 4번과 도구 실행 3번으로 이어지는 기록 통째 재전송 반복을 따라갑니다.",
+        concepts: ["agent-observation-action-loop"],
       },
       {
-        label: "01 state-proposal",
-        relation:
-          "다음 decision에 허용된 observable state를 고정하고, model proposal과 runtime effect를 분리하며 policy의 역할을 붙입니다.",
-        concepts: ["agent-observation-action-loop", "agent-policy"],
+        label: "02 정의와 한 바퀴",
+        relation: "에이전트와 워크플로를 가르고 한 바퀴를 스텝으로 세어 상한과 맞춥니다.",
+        concepts: ["ai-agent-definition-taxonomy", "agent-step-and-horizon"],
       },
       {
-        label: "02 horizon",
-        relation: "반복을 step으로 세고 감당할 범위를 horizon으로 봅니다.",
-        concepts: ["agent-step-and-horizon"],
+        label: "03 결과와 판단",
+        relation: "결과를 실패와 빈 결과로 가려 적고, 모델의 다음 행동 선택과 ReAct의 관계를 봅니다.",
+        concepts: ["typed-tool-observation-contract", "agent-policy", "react-and-tool-augmented-llm"],
       },
       {
-        label: "03 observation",
-        relation: "실행 결과를 typed state input으로 만듭니다.",
-        concepts: ["typed-tool-observation-contract"],
-      },
-      {
-        label: "04 pattern",
-        relation:
-          "Tool 호출 능력 위에서 reasoning과 action을 번갈아 만드는 pattern을 봅니다.",
-        concepts: ["react-and-tool-augmented-llm"],
-      },
-      {
-        label: "05 exit",
-        relation:
-          "Verifier·budget·failure·approval에서 terminal state를 판정합니다.",
+        label: "04 멈춤",
+        relation: "stop_reason별 처리와 턴 상한·예산이 만드는 종료 상태를 가립니다.",
         concepts: ["agent-exit-state-machine"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "430px 문서를 390px 화면에 표시하면 넘침은 얼마인가요?",
-        answerChecklist: ["40px", "문서 폭−화면 폭", "측정 뒤 완료 판정"],
+        question: "같은 요청을 도구 없이 한 번 호출할 때와 이 글의 루프로 돌릴 때, 모델 호출 횟수와 입력 토큰 합을 비교하세요.",
+        answerChecklist: ["호출 1번 대 4번", "도구 실행 0번 대 3번", "입력 500 대 합 3,930(가정)"],
+        sectionId: "black-box",
+        requiredConcepts: ["agent-observation-action-loop"],
+      },
+      {
+        level: "basic",
+        question: "3번째 호출의 입력 1,230토큰이 어떻게 나오는지 앞 호출의 값으로 계산하세요.",
+        answerChecklist: ["첫 입력 500에 응답 60과 결과 200을 더해 760", "760에 응답 70과 결과 400을 더해 1,230", "기록을 매번 통째로 보내기 때문"],
         sectionId: "small-case",
         requiredConcepts: ["agent-observation-action-loop"],
       },
       {
         level: "basic",
-        question:
-          "다음 행동의 제안과 실제 파일 변경을 구분하는 이유를 설명하세요.",
-        answerChecklist: ["제안은 요청", "권한 검사", "실제 저장 결과"],
+        question: "모델이 run_tests를 불러 달라고 한 응답에서, 실제로 테스트를 실행하는 것은 누구이고 모델이 낸 것은 무엇인가요?",
+        answerChecklist: ["실행은 내 코드", "모델은 이름·인자·식별자가 든 구조화된 요청", "stop_reason은 tool_use"],
         sectionId: "why-runtime",
         requiredConcepts: ["agent-observation-action-loop", "agent-policy"],
       },
       {
         level: "basic",
-        question:
-          "거부와 빈 검색 결과를 다른 observation으로 기록하는 이유는 무엇인가요?",
-        answerChecklist: [
-          "실행 여부 다름",
-          "다음 행동 달라짐",
-          "빈 성공으로 합치지 않음",
-        ],
-        sectionId: "transition",
-        requiredConcepts: ["typed-tool-observation-contract"],
-      },
-      {
-        level: "basic",
-        question:
-          "처음 6회 예산에서 읽기·수정·측정 3회를 마치면 몇 회가 남나요?",
-        answerChecklist: ["3회", "각 실행 반영", "검사 통과와 예산 구분"],
-        sectionId: "request-trace",
-        requiredConcepts: ["agent-step-and-horizon"],
-      },
-      {
-        level: "basic",
-        question: "Agent와 workflow를 다음 경로를 고르는 주체로 비교하세요.",
-        answerChecklist: [
-          "모델이 관측으로 선택",
-          "코드가 경로 결정",
-          "한 작업에서 조합",
-        ],
+        question: "이 사례에서 순서를 모델이 정했다는 점이 왜 에이전트의 기준인지 워크플로와 비교해 설명하세요.",
+        answerChecklist: ["모델이 결과를 보고 다음 행동을 고름", "워크플로는 코드가 미리 경로를 정함", "단계마다 모델을 부르는 것만으로는 에이전트가 아님"],
         sectionId: "agent-definition",
         requiredConcepts: ["ai-agent-definition-taxonomy"],
       },
       {
         level: "basic",
-        question: "Tool-augmented LLM과 ReAct의 관계를 설명하세요.",
-        answerChecklist: [
-          "도구 사용 능력",
-          "추론·행동·관측 교대",
-          "권한 검사 별도",
-        ],
-        sectionId: "agent-definition",
-        requiredConcepts: ["react-and-tool-augmented-llm"],
+        question: "턴 상한이 6일 때 사례는 몇 번을 쓰고 몇 번이 남나요? messages는 호출마다 몇 개인가요?",
+        answerChecklist: ["모델 호출 4번 사용, 2번 남음", "messages 1, 3, 5, 7개", "마지막 응답이 붙어 8개"],
+        sectionId: "request-trace",
+        requiredConcepts: ["agent-step-and-horizon", "agent-observation-action-loop"],
+      },
+      {
+        level: "basic",
+        question: "stop_reason이 tool_use, end_turn, max_tokens일 때 내 루프가 각각 할 일을 쓰세요.",
+        answerChecklist: ["tool_use는 실행하고 결과를 붙여 다시 호출", "end_turn은 답을 쓰고 반복 종료", "max_tokens는 한도를 올리거나 이어서 받음"],
+        sectionId: "stop-reasons",
+        requiredConcepts: ["agent-exit-state-machine"],
       },
       {
         level: "advanced",
-        question:
-          "파일 저장 뒤 시간 초과가 났습니다. 안전한 다음 행동을 설명하세요.",
-        answerChecklist: [
-          "변경 여부 미확정",
-          "실제 파일 조회",
-          "실행 기록 확인",
-          "맹목 재실행 금지",
-        ],
-        sectionId: "why-runtime",
+        question: "run_tests가 시간 초과로 끝났을 때 0 tests ran이라고만 돌려주면 안 되는 이유와 올바른 결과 표기를 설명하세요.",
+        answerChecklist: ["실행하지 못한 것과 비어 있는 것은 다음 행동이 반대", "is_error: true와 시간 초과, 결과를 모름", "재시도 횟수는 내 루프가 제한"],
+        sectionId: "transition",
         requiredConcepts: ["typed-tool-observation-contract"],
       },
       {
         level: "advanced",
-        question: "ReAct의 c_t에 390px 사례의 세 행동과 관측을 대응하세요.",
-        answerChecklist: [
-          "430px 관측",
-          "읽기와 width 결과",
-          "수정",
-          "390px 재측정",
-        ],
-        sectionId: "transition",
-        requiredConcepts: ["react-and-tool-augmented-llm", "agent-policy"],
-      },
-      {
-        level: "advanced",
-        question:
-          "6회 예산을 썼는데 430px가 남았습니다. 종료 상태와 남길 증거를 설명하세요.",
-        answerChecklist: [
-          "exhausted",
-          "미완료",
-          "현재 폭",
-          "변경 파일",
-          "남은 문제",
-        ],
+        question: "4번째 응답이 end_turn이었는데도 이 사례를 완료라고 부르면 안 되는 이유와, 확인됨으로 올리는 조건을 쓰세요.",
+        answerChecklist: ["end_turn은 모델이 말을 마쳤다는 뜻", "파일을 고치지도 테스트를 다시 돌리지도 않음", "내 검증(테스트 재실행)이 통과해야 확인됨"],
         sectionId: "exit-states",
         requiredConcepts: ["agent-exit-state-machine"],
       },
       {
         level: "advanced",
-        question:
-          "반복 상한만 키워도 long-horizon 작업이 신뢰할 만해지지 않는 이유는 무엇인가요?",
-        answerChecklist: [
-          "잘못된 관측 누적",
-          "기록 유지",
-          "재검증",
-          "명확한 종료",
-        ],
+        question: "4번째 응답도 run_tests 요청이었다면(결과 150토큰) 5번째와 6번째 입력, 6번째까지의 합은 얼마이고 상한이 없으면 어떻게 되나요?",
+        answerChecklist: ["1,440 + 60 + 150 = 1,650", "1,650 + 60 + 150 = 1,860", "합 7,440", "상한이 없으면 호출마다 기록이 길어져 계속 비싸짐"],
         sectionId: "exit-states",
-        requiredConcepts: ["agent-step-and-horizon"],
+        requiredConcepts: ["agent-exit-state-machine", "agent-step-and-horizon"],
+      },
+      {
+        level: "advanced",
+        question: "이 사례를 테스트 실행, 오류 읽기, 고치기, 재실행으로 고정하면 왜 워크플로가 낫고, 에이전트가 값을 하는 경우는 언제인가요?",
+        answerChecklist: ["순서를 모델이 고를 이유가 없음", "호출 횟수가 정해져 상한과 비용 관리가 쉬움", "다음에 읽을 것을 결과를 보기 전에 알 수 없을 때 에이전트"],
+        sectionId: "workflow-next",
+        requiredConcepts: ["ai-agent-definition-taxonomy"],
       },
     ],
     papers: [
       {
         title: "ReAct: Synergizing Reasoning and Acting in Language Models",
         href: "https://arxiv.org/abs/2210.03629",
-        problem:
-          "Reasoning과 외부 interaction을 한 trajectory에서 결합하는 문제",
-        contribution:
-          "Reasoning trace와 task-specific action을 번갈아 생성하는 ReAct pattern",
-        assumptions: "논문의 QA·interactive task·model·environment 조건",
-        evidenceScope: "논문이 보고한 task 성능과 trajectory 사례",
-        notClaim:
-          "Production authorization·exactly-once effect·private reasoning 공개의 보장",
+        problem: "추론과 외부 환경과의 상호작용을 한 흐름에서 결합하는 문제",
+        contribution: "추론 흔적과 과제별 행동을 번갈아 생성하는 ReAct 패턴",
+        assumptions: "초록이 밝히는 HotpotQA·Fever·ALFWorld·WebShop 과제와 논문의 모델·환경 조건",
+        evidenceScope: "논문이 보고한 과제 성능과 사례, 이 글은 초록만 열어 확인함",
+        notClaim: "운영 환경의 권한 검사·중복 실행 방지·추론 과정 공개의 보장",
         sectionId: "paper-react",
       },
     ],
@@ -190935,348 +190870,94 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/tool-calling-lifecycle-and-costs": {
     entryNote:
-      "세 도시의 날씨 조회를 따라 도구 선택·실행·결과 연결·시간과 비용을 계산합니다.",
+      "실패한 테스트 하나를 고치는 사례에서 도구를 넷으로 늘리면 생기는 틀린 호출 세 가지를 따라, 정의에는 무엇을 쓰고 호출이 틀리면 어디서 잡는지 장면 묶음으로 봅니다.",
     coreIdea:
-      "도구 호출은 제안·검사·실행·원호출에 연결한 결과의 반복입니다. 독립 실행의 시간과 입력 부분합을 계산하되 전체 지연과 최종 요금은 별도로 봅니다.",
+      "도구 정의는 이름·설명·스키마 세 칸이고, 모양은 strict가 맞추고 값은 내 앱이 검사하며 도구 선택은 설명이 좌우합니다. 병렬 호출의 결과는 한 메시지에 호출 ID로 묶고, 실패는 다음 행동이 적힌 오류 결과로 돌려주며, 정의는 요청마다 입력 token을 차지합니다.",
     assumedKnowledge: [
-      {
-        id: "agent-observation-action-loop",
-        role: "State→proposal→runtime→observation의 최소 실행 단위 위에서, tool calling은 그 proposal을 구체적인 tool·인자로 채우는 lifecycle이라는 전제로 재사용합니다.",
-      },
-      {
-        id: "typed-tool-observation-contract",
-        role: "Empty·denied·timeout·partial 결과 구분을 tool-use loop의 되먹임과 error handling·retry 판단에 재사용합니다.",
-      },
-      {
-        id: "tool-discovery-schema-loading",
-        role: "Code Mode의 선택적 schema loading을 dynamic tool loading의 구체적 확장 사례로 링크합니다.",
-      },
-      {
-        id: "context-token-budget-allocation",
-        role: "Source별 token 장부 계산을 재사용하며, 이 글은 tool이 그 장부에서 차지하는 몫만 다룹니다.",
-      },
-      {
-        id: "claw-permission-policy-evaluation-snapshot",
-        role: "Tool permission model의 실제 정책 평가 순서를 재사용하며, 이 글은 invocation이 그 policy에 걸릴 수 있다는 경계만 다룹니다.",
-      },
+      { id: "agent-observation-action-loop", role: "State→proposal→runtime→observation의 최소 실행 단위 위에서 tool calling은 그 proposal을 구체적인 도구와 인자로 채우는 규칙이라는 전제로 재사용합니다." },
+      { id: "typed-tool-observation-contract", role: "Empty·denied·timeout·partial 결과 구분을 오류 결과와 재시도 판단에 재사용합니다." },
+      { id: "tool-discovery-schema-loading", role: "Code Mode의 선택적 schema loading을 정의 비용을 줄이는 뒤 장의 방법으로 링크합니다." },
+      { id: "context-token-budget-allocation", role: "Source별 token 장부를 재사용하며 이 글은 도구 정의가 그 장부에서 차지하는 몫만 다룹니다." },
+      { id: "claw-permission-policy-evaluation-snapshot", role: "실행 직전 권한 평가 순서를 재사용하며 이 글은 호출이 그 정책에 걸릴 수 있다는 경계만 다룹니다." },
     ],
     introducedHere: [
-      {
-        id: "tool-calling-lifecycle",
-        role: "Tool calling 전체를 select→generate→invoke→validate 순환으로 정의하고 OpenAI·Anthropic의 이름 차이를 정리합니다.",
-      },
-      {
-        id: "tool-selection-and-routing",
-        role: "Tool 후보를 고르는 selection, 실제 handler로 잇는 routing, tool이 많을 때의 dynamic loading을 정의합니다.",
-      },
-      {
-        id: "tool-argument-generation-and-invocation",
-        role: "JSON schema에 맞춰 인자를 채우는 단계와 그 실행을 정의하고 schema 준수 실패율 수치를 둡니다.",
-      },
-      {
-        id: "tool-use-loop",
-        role: "결과를 다음 선택에 되먹이는 loop, multi-step tool use, parallel tool calling의 latency 예시를 정의합니다.",
-      },
-      {
-        id: "tool-context-cost",
-        role: "Tool schema·result가 매 요청마다 만드는 token 비용을 수식과 수치 예로 정의합니다.",
-      },
-      {
-        id: "tool-error-handling-and-retry",
-        role: "실패 유형 구분과 exponential backoff·최대 횟수를 가진 retry policy를 수식으로 정의합니다.",
-      },
+      { id: "tool-calling-lifecycle", role: "도구 정의 세 칸에서 제안·검사·실행·결과 연결까지의 순환을 도구 넷 사례로 세웁니다." },
+      { id: "tool-selection-and-routing", role: "도구 선택, 이름에서 핸들러로의 연결, 실행 자리 세 곳(내 앱·제공사 스키마·서버)을 구분합니다." },
+      { id: "tool-argument-generation-and-invocation", role: "strict가 보장하는 모양과 보장하지 않는 값을 path cart.py 사례로 가릅니다." },
+      { id: "tool-use-loop", role: "읽기 둘의 병렬 호출과 결과 묶기, 순차 160ms 대 병렬 80ms를 정의합니다." },
+      { id: "tool-error-handling-and-retry", role: "오류 결과에 다음 행동을 적는 법과 0.5·1·2·2초 재시도 상한을 정의합니다." },
+      { id: "tool-description-as-prompt", role: "작업 단위 묶기, 짧은 응답, 오류의 다음 행동이라는 설명 설계 기준을 세웁니다." },
+      { id: "tool-context-cost", role: "정의 600에 안내 354를 더한 954 token을 요청 6번에 곱해 5,724 token을 셉니다." },
     ],
     conceptExplanations: [
       {
         id: "tool-calling-lifecycle",
-        sectionId: "selection-and-routing",
-        intuition:
-          "모델의 행동 제안이 실제 실행과 연결되고 그 결과가 다음 판단으로 돌아옵니다.",
-        workedExample:
-          "서울·부산·제주 조회 요청 c1·c2·c3을 검사해 실행한 뒤 결과를 원호출 ID에 연결합니다.",
-        boundary:
-          "사용자 애플리케이션에서 실행하는 client tool과 제공자 환경에서 실행하는 server tool을 구분합니다.",
+        sectionId: "black-box",
+        intuition: "모델은 내 코드를 보지 못하고 요청에 실린 정의만 읽고 호출을 제안하며, 실행과 결과 반환은 내 쪽에서 합니다.",
+        workedExample: "edit_file 정의의 이름·설명·스키마를 읽은 모델이 경로와 새 글을 담은 호출을 내고, 내 앱이 실행한 결과가 호출 ID와 함께 돌아갑니다.",
+        boundary: "서버 도구는 제공자가 실행하고 결과가 같은 응답에 실려 오므로 같은 순환이 내 앱을 거치지 않습니다.",
       },
       {
         id: "tool-selection-and-routing",
         sectionId: "selection-and-routing",
-        intuition:
-          "필요한 기능을 고르는 결정과 그 이름을 실제 구현에 연결하는 결정은 다릅니다.",
-        workedExample:
-          "모델이 get_weather와 서울을 고르면 실행 환경은 등록된 날씨 구현으로 연결하고 허용된 조회인지 확인합니다.",
-        boundary:
-          "기능 설명과 연결된 구현이 어긋나면 형식이 맞아도 다른 일을 할 수 있습니다.",
+        intuition: "무엇을 부를지는 모델이 설명을 읽고 고르고, 그 이름을 실제 함수로 잇고 실행하는 일은 도구가 속한 자리가 정합니다.",
+        workedExample: "read_file·edit_file·run_tests·search_code는 내 앱이 실행하고, 웹 검색은 제공사 서버가 실행하며 bash는 스키마만 제공사가 정하고 실행은 내 앱이 합니다.",
+        boundary: "한 응답에 내 도구 호출과 결과 없는 서버 도구 호출이 섞이면 내 도구 결과만 담아 답하고 서버 쪽은 다음 응답에서 이어집니다.",
       },
       {
         id: "tool-argument-generation-and-invocation",
         sectionId: "argument-generation-and-invocation",
-        intuition:
-          "입력 칸을 채우는 일과 허용된 입력으로 실제 함수를 실행하는 일을 구분합니다.",
-        workedExample:
-          "도시 문자열의 형식이 맞아도 사용자가 서울을 요청했는데 부산을 넣으면 잘못된 조회입니다. 결과의 tool_use_id는 해당 원호출을 가리킵니다.",
-        boundary:
-          "Schema 준수율은 값의 사실성·사용자 의도·권한을 보장하는 지표가 아닙니다.",
+        intuition: "strict는 칸의 형식과 필수 여부를 서버가 맞추지만 그 칸에 들어간 값이 옳은지는 알지 못합니다.",
+        workedExample: "new_text가 빠진 호출은 strict와 필수 지정으로 사라지지만 path가 cart.py인 호출은 문자열이라 통과하고 실행 중에 파일 없음으로 실패합니다.",
+        boundary: "맞지 않는 호출은 응답에서 줄거나 schema_enforcement_failed로 끝날 수 있어 그런 응답은 버리고 실행하지 않습니다.",
       },
       {
         id: "tool-use-loop",
         sectionId: "tool-use-loop",
-        intuition:
-          "각 실행 결과를 다음 판단에 반영하되 서로 독립된 조회는 함께 실행할 수 있습니다.",
-        workedExample:
-          "세 도시의 조회가 각각 400ms이고 독립적이면 조회 구간은 순차 1,200ms에서 동시 400ms로 줄어듭니다. 결과는 c1·c2·c3으로 연결합니다.",
-        boundary:
-          "모델 처리·전송 시간은 제외한 가정이며 다른 호출의 결과에 의존하면 동시에 실행할 수 없습니다.",
-      },
-      {
-        id: "tool-context-cost",
-        sectionId: "context-cost",
-        intuition:
-          "이번 입력에 넣은 도구 설명과 이전 결과도 모델이 읽는 양에 포함됩니다.",
-        workedExample:
-          "가정한 도구 정의 10×(40+160)=2,000 token, 이전 결과 2×150=300 token, 해당 모델·설정의 추가 입력 354 token을 합하면 부분합은 2,654 token입니다.",
-        boundary:
-          "다른 입력·출력 token·캐시 단가·서버 도구 요금을 제외한 부분합이며 354는 모든 모델의 상수가 아닙니다.",
+        intuition: "서로 기다릴 필요가 없는 호출은 한 응답에 함께 오고, 결과는 호출 하나당 하나씩 한 메시지에 담아 되돌립니다.",
+        workedExample: "읽기 80ms 둘은 순차 160ms, 함께 80ms이며 두 결과는 호출 ID로 짝지은 한 메시지에 결과 블록이 맨 앞에 오도록 담습니다.",
+        boundary: "모델 처리·전송 시간은 뺀 가정이고, 같은 파일을 고치는 edit_file 둘처럼 순서 의존이 있으면 병렬로 돌리지 않습니다.",
       },
       {
         id: "tool-error-handling-and-retry",
         sectionId: "error-handling-and-retry",
-        intuition:
-          "다시 실행해도 되는 실패인지 먼저 판정하고 대기와 횟수 상한을 적용합니다.",
-        workedExample:
-          "안전한 일시적 조회 실패의 재시도 4회에서 0.5초부터 두 배씩 늘리되 2초로 제한하면 0.5·1·2·2초로 합계 5.5초입니다.",
-        boundary:
-          "권한 거부는 기다림으로 풀리지 않으며 외부 변경 후 응답이 끊기면 실행 여부부터 확인해야 합니다.",
+        intuition: "실패를 예외로 끝내지 않고 무엇이 틀렸고 무엇을 하면 되는지 적은 결과로 돌려야 모델이 스스로 고칩니다.",
+        workedExample: "edit_file이 cart.py를 못 찾으면 파일 없음과 가까운 경로 src/cart.py를 담은 오류 결과를 돌려 한 번의 왕복으로 복구합니다.",
+        boundary: "권한 거부는 기다려도 풀리지 않고, 상태를 바꾸는 도구는 응답이 끊겼을 때 먼저 반영 여부를 확인한 뒤에야 다시 부릅니다.",
+      },
+      {
+        id: "tool-description-as-prompt",
+        sectionId: "description-prompt",
+        intuition: "도구 선택의 근거가 설명 글이므로 설명은 사용 설명서이고 응답과 오류도 모델이 읽는 프롬프트입니다.",
+        workedExample: "search_code가 일치한 줄과 앞뒤 몇 줄을 함께 돌려주면 읽기 왕복이 한 번 줄고, 응답 형식 선택으로 상세 206 token 대 간결 72 token을 고를 수 있다고 제공사가 제시합니다.",
+        boundary: "설명을 늘리면 정의 입력이 커지므로 비용과 맞바꿔야 하고, 효과 크기는 모델과 도구 구성마다 다르며 이 글의 사례는 측정값이 아닙니다.",
+      },
+      {
+        id: "tool-context-cost",
+        sectionId: "context-cost",
+        intuition: "정의는 한 번 등록하면 끝이 아니라 요청마다 다시 실리므로 요청 수만큼 입력 token을 차지합니다.",
+        workedExample: "정의 150 token 넷 600에 안내 354를 더한 954 token을 요청 6번에 실으면 5,724 token이고, 설명을 40씩 늘리면 6,684 token으로 960이 늘어납니다.",
+        boundary: "354는 문서 표의 한 모델 값으로 모델마다 다르고, 질문·이력·결과·출력 token과 서버 도구 사용료를 뺀 부분합입니다.",
       },
     ],
     conceptStages: [
-      {
-        label: "00 lifecycle",
-        relation:
-          "Tool calling 전체를 select→generate→invoke→validate 순환으로 정의합니다.",
-        concepts: ["tool-calling-lifecycle"],
-      },
-      {
-        label: "01 selection·routing",
-        relation: "Tool 후보를 고르고 실제 handler로 잇습니다.",
-        concepts: ["tool-selection-and-routing"],
-      },
-      {
-        label: "02 argument·invocation",
-        relation: "Schema에 맞춰 인자를 채우고 실행합니다.",
-        concepts: ["tool-argument-generation-and-invocation"],
-      },
-      {
-        label: "03 tool-use loop",
-        relation: "결과를 다음 선택에 되먹이고 병렬로 확장합니다.",
-        concepts: ["tool-use-loop"],
-      },
-      {
-        label: "04 context cost",
-        relation: "Schema·result가 만드는 token 비용을 계산합니다.",
-        concepts: ["tool-context-cost"],
-      },
-      {
-        label: "05 error·retry",
-        relation: "실패를 유형별로 나누고 backoff·최대 횟수로 재시도합니다.",
-        concepts: ["tool-error-handling-and-retry"],
-      },
+      { label: "01 정의와 선택", relation: "정의 세 칸과 실행 자리 세 곳을 구분합니다.", concepts: ["tool-calling-lifecycle", "tool-selection-and-routing"] },
+      { label: "02 호출의 검사", relation: "strict가 맞추는 모양과 남는 값 검증을 가릅니다.", concepts: ["tool-argument-generation-and-invocation"] },
+      { label: "03 병렬과 결과 묶기", relation: "읽기 둘의 병렬 호출과 결과 묶음을 셉니다.", concepts: ["tool-use-loop"] },
+      { label: "04 실패와 복구", relation: "오류 결과와 재시도 상한을 정합니다.", concepts: ["tool-error-handling-and-retry"] },
+      { label: "05 설명 설계와 비용", relation: "설명을 프롬프트로 설계하고 정의 입력을 셉니다.", concepts: ["tool-description-as-prompt", "tool-context-cost"] },
     ],
     exercises: [
-      {
-        level: "basic",
-        question:
-          "세 도시를 각각 400ms에 조회하면 순차·동시 실행의 조회 구간은 각각 얼마인가요?",
-        answerChecklist: [
-          "1,200ms",
-          "400ms",
-          "독립 실행 가정",
-          "모델 처리 시간 제외",
-        ],
-        sectionId: "tool-use-loop",
-        requiredConcepts: ["tool-use-loop"],
-      },
-      {
-        level: "basic",
-        question:
-          "Tool selection과 routing은 누가 어떤 결정을 하는지 비교하세요.",
-        answerChecklist: [
-          "모델이 기능 선택",
-          "실행 환경이 구현 연결",
-          "동일한 이름의 기능 구분",
-        ],
-        sectionId: "selection-and-routing",
-        requiredConcepts: ["tool-selection-and-routing"],
-      },
-      {
-        level: "basic",
-        question:
-          "Schema를 지킨 도시 값도 잘못된 조회가 될 수 있는 이유는 무엇인가요?",
-        answerChecklist: [
-          "문자열 형식",
-          "사용자가 요청한 도시와 불일치",
-          "별도 의미 검증",
-        ],
-        sectionId: "why-tool-call",
-        requiredConcepts: ["tool-argument-generation-and-invocation"],
-      },
-      {
-        level: "basic",
-        question:
-          "Client tool과 server tool은 실제 코드를 어디에서 실행하나요?",
-        answerChecklist: [
-          "사용자 애플리케이션",
-          "제공자 환경",
-          "모델의 제안과 실행 구분",
-        ],
-        sectionId: "selection-and-routing",
-        requiredConcepts: [
-          "tool-calling-lifecycle",
-          "tool-argument-generation-and-invocation",
-        ],
-      },
-      {
-        level: "basic",
-        question:
-          "공식 반환 코드에서 서울 결과를 c1에 연결하는 필드는 무엇인가요?",
-        answerChecklist: ["tool_use_id", "원호출 ID", "결과 순서와 별개"],
-        sectionId: "argument-generation-and-invocation",
-        requiredConcepts: ["tool-calling-lifecycle", "tool-use-loop"],
-      },
-      {
-        level: "basic",
-        question: "354+10×(40+160)+2×150의 입력 부분합을 계산하세요.",
-        answerChecklist: [
-          "2,654 token",
-          "도구 정의 2,000",
-          "이전 결과 300",
-          "추가 입력 354",
-        ],
-        sectionId: "context-cost",
-        requiredConcepts: ["tool-context-cost"],
-      },
-      {
-        level: "advanced",
-        question:
-          "2,654 token만으로 최종 비용을 계산할 수 없는 이유를 설명하세요.",
-        answerChecklist: [
-          "출력 token",
-          "호출 이력",
-          "다른 입력",
-          "서버 도구 요금",
-          "캐시 단가",
-        ],
-        sectionId: "context-cost",
-        requiredConcepts: ["tool-context-cost"],
-      },
-      {
-        level: "advanced",
-        question:
-          "0.5초부터 2초 상한의 재시도 4회에서 대기 시간과 합을 계산하세요.",
-        answerChecklist: ["0.5·1·2·2초", "합 5.5초", "실제 실행 시간 제외"],
-        sectionId: "error-handling-and-retry",
-        requiredConcepts: ["tool-error-handling-and-retry"],
-      },
-      {
-        level: "advanced",
-        question:
-          "권한 거부와 외부 변경 후 시간 초과에 같은 재시도 정책을 쓰면 안 되는 이유는 무엇인가요?",
-        answerChecklist: [
-          "권한 우회 금지",
-          "결과 미확인",
-          "중복 효과",
-          "안전한 반복 조건",
-        ],
-        sectionId: "error-handling-and-retry",
-        requiredConcepts: ["tool-error-handling-and-retry"],
-      },
-      {
-        level: "advanced",
-        question:
-          "한 응답에 여러 호출이 있어도 항상 동시에 실행할 수 없는 이유를 설명하세요.",
-        answerChecklist: [
-          "입력 의존성",
-          "상태 변경 순서",
-          "호출 ID 보존",
-          "실행 환경의 판단",
-        ],
-        sectionId: "why-tool-call",
-        requiredConcepts: ["tool-use-loop"],
-      },
-    ],
-    papers: [
-      {
-        title: "OpenAI · Function calling (API 공식 문서)",
-        href: "https://developers.openai.com/api/docs/guides/function-calling",
-        problem:
-          "모델이 자유 텍스트 대신 등록된 함수를 구조화된 호출로 요청하게 만드는 문제",
-        contribution:
-          "name·description·parameters(JSON Schema)·strict로 구성된 tool 정의와, 요청→모델의 tool call→애플리케이션 실행→tool 결과 재입력→최종 응답이라는 5단계 왕복 루프, parallel_tool_calls로 한 턴에 여러 함수를 호출하는 방식을 정의합니다.",
-        assumptions:
-          "문서가 설명하는 API 계약과 GPT 계열 모델의 동작 범위라는 전제입니다.",
-        evidenceScope: "OpenAI 공식 API 문서, 2026-08 시점 재확인 기준입니다.",
-        notClaim:
-          "모든 model·모든 schema 복잡도에서 이 계약이 동일한 성공률을 보장한다는 뜻은 아닙니다.",
-        sectionId: "paper-openai-function-calling",
-      },
-      {
-        title: "Anthropic · Tool use overview (API 공식 문서)",
-        href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-        problem:
-          "모델이 tool을 언제·어떻게 호출하고 그 결과를 다시 대화에 넣어 최종 응답을 만들지 정의하는 문제",
-        contribution:
-          "input_schema로 정의한 tool, tool_use·tool_result 블록으로 이어지는 왕복, strict tool use로 schema 준수를 보장하는 방법을 정의하고 model별 고정 system-prompt token 비용을 포함한 tool 사용 가격표를 제공합니다.",
-        assumptions:
-          "Anthropic Messages API의 tool_choice·모델별 tokenizer 조건이라는 전제입니다.",
-        evidenceScope:
-          "Anthropic 공식 API 문서, 2026-08 시점 재확인 기준입니다.",
-        notClaim:
-          "문서가 제시한 고정 token 수치가 tools 파라미터 자체의 schema 크기까지 포함한다는 뜻은 아니며, 그 부분은 이 글이 별도로 추정합니다.",
-        sectionId: "paper-anthropic-tool-use",
-      },
-      {
-        title: "Anthropic · Parallel tool use (API 공식 문서)",
-        href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
-        problem:
-          "한 턴에서 여러 tool을 호출했을 때 실행 순서·결과 매칭·부분 실패를 어떻게 처리할지의 문제",
-        contribution:
-          "한 assistant 턴에 여러 tool_use 블록이 담길 수 있고 실행 순서(동시·순차)는 호출자가 정하며, 각 결과를 tool_use_id로 맞춰 한 user 메시지에 모두 돌려주고 실행하지 않은 호출도 is_error tool_result로 채워야 한다는 계약을 정의합니다.",
-        assumptions:
-          "기본값으로 병렬 호출이 켜져 있고 disable_parallel_tool_use로 끌 수 있다는 이 문서 시점의 API 동작이라는 전제입니다.",
-        evidenceScope:
-          "Anthropic 공식 API 문서, 2026-08 시점 재확인 기준입니다.",
-        notClaim:
-          "병렬 요청이 항상 실제 동시 실행이나 지연시간 감소로 이어진다는 보장은 아니며 실행 전략은 호출자 구현에 달려 있습니다.",
-        sectionId: "paper-anthropic-parallel-tool-use",
-      },
-      {
-        title:
-          "Yao et al. · ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
-        href: "https://arxiv.org/abs/2210.03629",
-        problem:
-          "Reasoning과 외부 action(tool 호출)을 분리된 능력으로 다뤄 최신 정보 없이 추론만 하거나 근거 없는 action만 반복하는 문제",
-        contribution:
-          "Reasoning trace와 tool action을 번갈아 생성하는 ReAct 패턴을 제시하고, HotpotQA·Fever에서 hallucination·오류 전파를 줄이며 ALFWorld·WebShop에서 각각 34%p·10%p의 절대 성공률 개선을 소량의 in-context 예시만으로 보고합니다.",
-        assumptions: "논문이 실험한 model·task·환경 조건이라는 전제입니다.",
-        evidenceScope: "저자 자기보고 실험, 2022년 발표 기준입니다.",
-        notClaim:
-          "모든 tool·모든 model에서 같은 폭의 개선이 재현된다는 뜻은 아니며, 이 글은 tool-use loop이 반복·되먹임되어야 하는 이유의 근거로만 인용합니다.",
-        sectionId: "paper-react",
-      },
-      {
-        title: "OpenAI · Introducing Structured Outputs in the API (2024)",
-        href: "https://openai.com/index/introducing-structured-outputs-in-the-api/",
-        problem:
-          "Model이 생성한 tool 인자가 JSON schema를 못 맞춰 실행 전에 실패하는 문제",
-        contribution:
-          "복잡한 JSON schema를 따르는 평가에서 기존 function calling(gpt-4-0613)은 40% 미만의 정확도를 보인 반면, strict schema를 강제하는 Structured Outputs(gpt-4o-2024-08-06)는 100%를 기록했다고 보고합니다.",
-        assumptions:
-          "OpenAI가 설계한 복잡 schema 평가셋과 해당 모델 버전이라는 전제입니다.",
-        evidenceScope:
-          "OpenAI 자기보고 평가, 2024-08 발표, 2026-08 시점 재확인 기준입니다.",
-        notClaim:
-          "40%라는 수치가 모든 schema 복잡도·모든 model 세대에 동일하게 적용된다는 뜻은 아니며, strict 옵션이 없는 일반 function calling의 하한 사례로만 인용합니다.",
-        sectionId: "paper-openai-structured-outputs",
-      },
+      { level: "basic", question: "도구 정의의 세 칸은 무엇이고 모델이 도구를 고를 때 가장 크게 의존하는 칸은 어느 것인가요?", answerChecklist: ["이름·설명·스키마", "설명이 선택의 근거", "이름은 실행 함수를 찾는 열쇠"], sectionId: "black-box", requiredConcepts: ["tool-calling-lifecycle"] },
+      { level: "basic", question: "내 앱이 실행하는 도구, 스키마만 제공사가 정한 도구, 서버 도구는 각각 어디서 누가 실행하나요?", answerChecklist: ["정의한 도구는 내 앱", "bash·편집기는 스키마만 제공사이고 실행은 내 앱", "서버 도구는 제공사 서버"], sectionId: "selection-and-routing", requiredConcepts: ["tool-selection-and-routing"] },
+      { level: "basic", question: "strict를 켜면 막히는 틀린 호출과 막히지 않는 틀린 호출을 사례로 하나씩 드세요.", answerChecklist: ["new_text 누락은 막힘", "path cart.py는 문자열이라 통과", "값 검증은 내 앱 몫"], sectionId: "argument-generation-and-invocation", requiredConcepts: ["tool-argument-generation-and-invocation"] },
+      { level: "basic", question: "읽기 80ms 호출 둘을 순차로 돌릴 때와 함께 돌릴 때의 시간과, 결과를 돌려주는 규칙을 쓰세요.", answerChecklist: ["순차 160ms, 병렬 80ms", "호출마다 결과 하나, 한 메시지", "호출 ID로 짝, 결과 블록이 앞"], sectionId: "tool-use-loop", requiredConcepts: ["tool-use-loop"] },
+      { level: "basic", question: "edit_file이 없는 경로로 실패했을 때 돌려줄 오류 결과에 무엇을 적어야 하나요?", answerChecklist: ["무엇이 틀렸는지", "가까운 경로 같은 다음 행동", "is_error 표시"], sectionId: "error-handling-and-retry", requiredConcepts: ["tool-error-handling-and-retry"] },
+      { level: "basic", question: "정의 150 token 넷과 안내 354 token일 때 요청 6번의 정의 입력을 계산하세요.", answerChecklist: ["600에 354는 954", "954를 여섯 번", "5,724 token", "부분합이며 최종 요금이 아님"], sectionId: "context-cost", requiredConcepts: ["tool-context-cost"] },
+      { level: "advanced", question: "도구 설명을 도구마다 40 token 늘리는 비용과 틀린 호출 한 번의 비용을 비교해 늘리는 쪽이 이득인지 판단하세요.", answerChecklist: ["요청당 160, 6번 960 token 증가", "틀린 호출 한 번은 요청 한 번 더로 1,114 token", "가정 사례의 산수임", "모델·도구마다 달라짐"], sectionId: "context-cost", requiredConcepts: ["tool-context-cost", "tool-description-as-prompt"] },
+      { level: "advanced", question: "같은 파일을 고치는 edit_file 호출 둘이 한 응답에 왔을 때 병렬로 돌리면 안 되는 이유와 대안을 쓰세요.", answerChecklist: ["순서가 결과를 바꿈", "부수효과·공유 상태는 순차", "disable_parallel_tool_use 같은 병렬 끄기"], sectionId: "tool-use-loop", requiredConcepts: ["tool-use-loop"] },
+      { level: "advanced", question: "상태를 바꾸는 도구의 응답이 끊긴 뒤 다시 부르기 전에 무엇을 확인해야 하고 왜 그런가요?", answerChecklist: ["이미 반영됐는지 현재 상태를 읽음", "중복 적용 위험", "재시도 횟수 상한", "0.5·1·2·2초 대기와 합 5.5초"], sectionId: "error-handling-and-retry", requiredConcepts: ["tool-error-handling-and-retry"] },
+      { level: "advanced", question: "strict 도구 입력과 구조화 출력의 쓰임을 나누고, search_code 응답 설계가 입력 token에 주는 영향을 설명하세요.", answerChecklist: ["도구 입력의 모양은 strict", "최종 답의 JSON 모양은 구조화 출력", "응답은 다음 요청의 입력이 됨", "상세 206 대 간결 72 token은 제공사가 제시한 값"], sectionId: "description-prompt", requiredConcepts: ["tool-argument-generation-and-invocation", "tool-description-as-prompt"] },
     ],
   },
   "ai/multimodal-retrieval-and-visual-grounding": {

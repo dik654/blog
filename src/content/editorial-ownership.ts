@@ -358,32 +358,25 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "agent-loop-foundations": {
-    title: "Agent loop 기초 글이 소유하는 범위",
+    title: "에이전트 루프 글이 소유하는 범위",
     owns: [
-      "Model proposal·runtime authorization·tool execution·observation·exit로 이어지는 agent run state",
-      "ReAct observation loop와 typed tool result·terminal state의 control-flow 경계",
-      "AI agent·autonomous agent·agentic workflow를 가르는 정의 축",
-      "Agent step·agent horizon·long-horizon agent라는 반복 범위 이름",
-      "Agent policy π_θ가 loop 안에서 차지하는 역할",
-      "ReAct의 reasoning-action 교대 pattern과 tool-augmented LLM이라는 전제",
+      "요청 하나가 모델 호출 4번과 도구 실행 3번으로 끝나는 루프와, 호출마다 기록이 통째로 다시 가는 구조",
+      "모델은 구조화된 요청만 내고 실행은 내 코드가 하는 분리, 루프의 주인",
+      "tool_result의 실패·빈 결과·시간 초과를 가려 적는 결과 계약",
+      "stop_reason별 처리와 턴 상한·예산이 만드는 종료 상태, end_turn과 완료의 구분",
+      "AI agent·autonomous agent·agentic workflow를 가르는 정의 축과 스텝·호흡 이름",
+      "모델의 다음 행동 선택(정책)과 ReAct·tool-augmented LLM의 관계",
     ],
     reuses: [
+      { label: "토큰 하나가 나오기까지", href: "/cs/ai/llm-token-big-picture" },
+      { label: "도구 호출 수명주기와 비용", href: "/cs/ai/tool-calling-lifecycle-and-costs" },
+      { label: "워크플로·루프·체크포인트 경계", href: "/cs/ai/agent-control-boundaries" },
       { label: "하네스 실행 계약과 개선 loop", href: "/cs/ai/llm-harness" },
-      { label: "Agent sandbox 보안", href: "/cs/ai/agent-sandbox-security" },
     ],
     evidence: [
-      {
-        kind: "primary-source",
-        rule: "ReAct·Reflexion claim은 각 논문의 task·feedback·evaluation 조건으로 제한한다.",
-      },
-      {
-        kind: "standard",
-        rule: "Tool schema·permission·state transition·artifact·exit condition은 runtime에서 검증 가능한 계약으로 표현한다.",
-      },
-      {
-        kind: "primary-source",
-        rule: "ReAct claim은 논문이 보고한 task·model·environment 조건 범위로만 주장한다.",
-      },
+      { kind: "primary-source", rule: "제품 동작(stop_reason 값, 상한 기본값)은 제공사 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고, 열지 못한 값은 확인하지 못했다고 밝힌다." },
+      { kind: "model-boundary", rule: "토큰 수, 턴 상한 6, 예산 20,000은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "ReAct claim은 논문 초록이 밝힌 과제 범위로만 쓰고 운영 보장으로 넓히지 않는다." },
     ],
   },
   "agent-plan-replanning": {
@@ -20624,50 +20617,25 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "tool-calling-lifecycle-and-costs": {
-    title: "Tool calling 수명주기 글이 소유하는 범위",
+    title: "도구 정의와 호출의 계약 글이 소유하는 범위",
     owns: [
-      "Tool calling lifecycle 전체(select→generate→invoke→validate)와 OpenAI·Anthropic 이름 차이",
-      "Tool selection·routing·dynamic tool loading의 역할 구분",
-      "Tool argument generation·invocation 단계와 JSON schema 준수 실패율",
-      "Tool-use loop, multi-step tool use, parallel tool calling의 latency 예시",
-      "Tool schema·result가 만드는 context token 비용 수식과 수치 예",
-      "Tool error handling의 실패 유형 구분과 exponential backoff retry policy",
+      "도구 정의(이름·설명·스키마)와 틀린 호출 세 종류가 잡히는 자리",
+      "도구가 실행되는 세 자리와 도구 선택·연결",
+      "strict가 보장하는 모양과 남는 값 검증",
+      "병렬 호출의 결과 묶기와 오류 결과, 재시도 상한",
+      "도구 설명 설계 기준과 도구 정의가 입력 token에서 차지하는 몫",
     ],
     reuses: [
-      {
-        label: "Agent loop의 observation-action 최소 단위",
-        href: "/cs/ai/agent-loop-foundations#overview",
-      },
-      {
-        label: "Typed tool observation contract",
-        href: "/cs/ai/agent-loop-foundations#observation-contract",
-      },
-      {
-        label: "Code Mode의 tool-call round trip·selective schema loading",
-        href: "/cs/ai/agent-code-mode#overview",
-      },
-      {
-        label: "Context token budget 전체 장부 계산",
-        href: "/cs/ai/context-window-optimization#budget",
-      },
-      {
-        label: "Tool permission model의 policy 평가 순서",
-        href: "/cs/ai/claw-permissions#policy",
-      },
+      { label: "에이전트 루프의 관찰·행동 최소 단위", href: "/cs/ai/agent-loop-foundations#overview" },
+      { label: "구조화 출력", href: "/cs/ai/prompt-structured-output#overview" },
+      { label: "Code Mode의 선택적 schema loading", href: "/cs/ai/agent-code-mode#overview" },
+      { label: "컨텍스트 token 예산 전체 장부", href: "/cs/ai/context-window-optimization#budget" },
+      { label: "승인과 샌드박스", href: "/cs/ai/agent-approval-and-sandbox#overview" },
+      { label: "도구 권한 정책 평가 순서", href: "/cs/ai/claw-permissions#policy" },
     ],
     evidence: [
-      {
-        kind: "primary-source",
-        rule: "Tool 정의·왕복 루프·가격표는 OpenAI·Anthropic 공식 API 문서를, JSON schema 준수 실패율(40% 미만 vs 100%)은 OpenAI 자기보고 평가를 근거로 삼는다.",
-      },
-      {
-        kind: "primary-source",
-        rule: "ReAct의 벤치마크 수치는 저자 자기보고이며 이 글이 새로 측정한 값이 아니다.",
-      },
-      {
-        kind: "project-claim",
-        rule: "Tool 10개의 schema token(200 token/tool), 순차·병렬 호출 latency(400ms·1,200ms), retry backoff 예시(500ms·8000ms·4회) 수치는 mechanism을 보여 주는 계산된 가정이며 특정 provider·시스템의 실측값이 아니다.",
-      },
+      { kind: "primary-source", rule: "제품 동작은 Claude Platform Docs와 OpenAI 공식 가이드를 2026-12-24에 열어 확인한 문장만 쓰고, 열지 못한 문서는 본문 10절에 밝힌다." },
+      { kind: "model-boundary", rule: "여섯 번의 요청, 틀린 호출 세 종류, 읽기 80ms, 정의 150 token, 재시도 0.5·1·2·2초는 설명용 가정이며 실측처럼 쓰지 않는다. 206 대 72 token은 제공사가 제시한 값으로 표시한다." },
     ],
   },
   "multimodal-retrieval-and-visual-grounding": {

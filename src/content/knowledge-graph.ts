@@ -26866,8 +26866,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool calling lifecycle",
     aliases: ["Tool Calling", "Function Calling"],
     definition:
-      "모델이 도구와 인자를 제안하고 실행 환경이 형식·권한을 확인한 뒤 기능을 실행해, 원 호출 식별자에 연결한 결과를 다음 판단으로 돌려주는 과정입니다. 사용자 애플리케이션에서 실행하는 client tool과 제공자 환경에서 실행하는 server tool을 구분합니다.",
-    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#problem",
+      "도구 정의(이름·설명·스키마)를 모델에 보내면 모델이 도구와 인자를 제안하고, 실행 환경이 형식·권한을 확인한 뒤 실행해 원 호출 식별자에 연결한 결과를 다음 판단으로 돌려주는 과정입니다. 내 앱이 실행하는 도구와 제공자 서버가 실행하는 도구를 구분합니다.",
+    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#black-box",
   },
   "tool-selection-and-routing": {
     id: "tool-selection-and-routing",
@@ -26876,9 +26876,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool selection · routing · dynamic loading",
     aliases: ["Tool Selection", "Tool Routing", "Dynamic Tool Loading"],
     definition:
-      "여러 후보 tool 중 현재 요청에 맞는 tool을 이름·설명으로 고르는 selection과, 그 선택 결과를 실제 handler·server instance로 연결하는 routing, tool 수가 많을 때 전체 schema 대신 이름·설명 index로 후보를 좁혀 선택된 tool의 schema만 그때그때 불러오는 dynamic loading을 함께 묶은 방법입니다.",
-    canonicalHref:
-      "/cs/ai/tool-calling-lifecycle-and-costs#selection-and-routing",
+      "여러 후보 도구 중 현재 요청에 맞는 것을 이름·설명으로 고르는 selection, 그 이름을 실제 핸들러에 잇는 routing, 도구가 많을 때 정의 전체 대신 필요한 것만 불러오는 dynamic loading을 묶은 방법입니다. 실행은 내 앱·제공사 스키마를 쓰는 내 앱·제공사 서버 세 자리 중 한 곳에서 일어납니다.",
+    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#selection-and-routing",
   },
   "tool-argument-generation-and-invocation": {
     id: "tool-argument-generation-and-invocation",
@@ -26887,9 +26886,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool argument generation · invocation",
     aliases: ["Tool Argument Generation", "Tool Invocation"],
     definition:
-      "모델이 도구의 입력 형식에 맞춰 인자를 제안하는 단계와, 허용된 요청을 실제 함수·서비스에 적용하는 단계를 구분합니다. 형식 준수는 입력 값의 사실성·사용자 의도·권한을 보장하지 않으며, 실제 실행 위치는 client tool과 server tool에 따라 다릅니다.",
-    canonicalHref:
-      "/cs/ai/tool-calling-lifecycle-and-costs#argument-generation-and-invocation",
+      "모델이 스키마에 맞춰 인자를 제안하는 단계와 허용된 요청을 실제 함수에 적용하는 단계를 구분합니다. strict를 켜면 입력의 모양과 도구 이름은 보장되지만 값의 사실성·사용자 의도·권한은 보장되지 않으므로 값 검증은 실행하는 쪽의 몫입니다.",
+    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#argument-generation-and-invocation",
   },
   "tool-use-loop": {
     id: "tool-use-loop",
@@ -26898,7 +26896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool-use loop · multi-step · parallel calling",
     aliases: ["Tool-Use Loop", "Multi-Step Tool Use", "Parallel Tool Calling"],
     definition:
-      "한 번의 tool 호출 결과를 다음 tool 선택의 입력으로 되먹이는 반복(tool-use loop)이며, 여러 단계를 거쳐야 답이 나오는 경우를 multi-step tool use, 서로 의존하지 않는 tool 여러 개를 한 model 턴에서 함께 요청하는 경우를 parallel tool calling이라 부릅니다.",
+      "한 번의 도구 결과를 다음 선택의 입력으로 되먹이는 반복이며, 서로 의존하지 않는 호출 여럿을 한 응답에 함께 받는 것을 parallel tool calling이라 부릅니다. 병렬 호출의 결과는 호출마다 하나씩 한 메시지에 담아 호출 ID로 짝을 짓고, 결과 블록이 어떤 글보다 앞에 옵니다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#tool-use-loop",
   },
   "tool-context-cost": {
@@ -26906,13 +26904,9 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "metric",
     domain: "computer-science",
     label: "Tool schema · result context cost",
-    aliases: [
-      "Tool Schema Context Cost",
-      "Tool Result Context Cost",
-      "Tool Description",
-    ],
+    aliases: ["Tool Schema Context Cost", "Tool Result Context Cost", "Tool Description"],
     definition:
-      "이번 모델 입력에 실제 포함한 도구 정의·설명·이전 호출과 결과가 차지하는 token 양입니다. 제공자의 별도 안내 입력이 더해질 수 있으며, 입력 부분합과 출력 token·캐시 단가·서버 도구 사용료를 포함한 최종 비용은 구분합니다.",
+      "이번 모델 입력에 실제 포함한 도구 정의·설명·이전 호출과 결과가 차지하는 token 양이며, 도구를 쓰면 제공자가 붙이는 안내 입력이 모델마다 다른 크기로 더해집니다. 정의는 요청마다 다시 실리므로 요청 수에 비례하고, 출력 token·캐시 단가·서버 도구 사용료를 포함한 최종 비용과는 구분합니다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#context-cost",
   },
   "tool-error-handling-and-retry": {
@@ -26922,9 +26916,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool error handling · retry policy",
     aliases: ["Tool Error Handling", "Tool Retry Policy"],
     definition:
-      "Tool 실행이 인자 오류·실행 실패·timeout으로 실패했을 때 그 실패 원인을 다음 model 턴이 판단할 수 있는 typed 결과로 돌려주는 error handling과, 재시도 여부·backoff 간격·최대 횟수를 정하는 retry policy를 함께 묶은 방법입니다.",
-    canonicalHref:
-      "/cs/ai/tool-calling-lifecycle-and-costs#error-handling-and-retry",
+      "도구 실행이 인자 오류·실행 실패·권한·시간 제한으로 실패했을 때 예외로 끝내지 않고 원인과 다음 행동을 적은 오류 결과로 돌려 모델이 고쳐 다시 부르게 하는 error handling과, 재시도 여부·대기 간격·횟수 상한을 정하는 retry policy를 묶은 방법입니다.",
+    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#error-handling-and-retry",
   },
   "finite-state-machine-dfa-nfa-lexer-foundation": {
     id: "finite-state-machine-dfa-nfa-lexer-foundation",
@@ -45160,6 +45153,16 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     definition:
       "TTL을 하나씩 늘려 시간 초과 ICMP의 보낸 주소로 경로를 그리고, 줄별 손실은 마지막 줄부터 읽어 끝까지 이어지는 손실만 실제 손실로 보는 판독 규칙입니다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#traceroute",
+  },
+  "tool-description-as-prompt": {
+    id: "tool-description-as-prompt",
+    kind: "method",
+    domain: "computer-science",
+    label: "도구 설명은 프롬프트",
+    aliases: ["Tool description as prompt", "Tool design for agents"],
+    definition:
+      "모델이 도구를 고르고 호출하는 근거가 정의의 설명이므로 설명을 프롬프트로 설계한다는 관점입니다. 도구를 작업 단위로 묶고, 응답을 짧고 의미 있게 돌려주고, 오류에 다음 행동을 적는 세 가지를 기준으로 삼습니다.",
+    canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#description-prompt",
   },
 };
 
@@ -91526,6 +91529,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있습니다." },
   { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬습니다." },
   { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚습니다." },
+  { from: "tool-calling-lifecycle", to: "tool-description-as-prompt", relation: "extends", reason: "정의의 설명이 모델이 도구를 고르는 근거라는 점에서 설명 쓰기를 프롬프트 설계로 이어서 다룹니다." },
+  { from: "tool-description-as-prompt", to: "tool-context-cost", relation: "constrains", reason: "설명과 응답이 길어질수록 요청마다 입력 token이 늘어 설계가 비용 한도 안에서 이뤄져야 합니다." },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

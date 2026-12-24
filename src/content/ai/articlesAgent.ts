@@ -293,106 +293,41 @@ export const agentArticles: Article[] = [
   /* ── 3. 에이전트 패턴 & 하네스 ── */
   {
     slug: "agent-loop-foundations",
-    title: "Agent Loop 기초: State · Action · Observation · Exit",
+    title: "에이전트 루프: 도구 하나를 쥔 모델을 돌려 본다",
     subcategory: "ai-agents",
     sections: [
-  {
-    "id": "overview",
-    "title": "1. 답을 쓰기 전에 실제로 고쳐졌는지 알아야 합니다"
-  },
-  {
-    "id": "black-box",
-    "title": "2. 보고 고르고 실행하고 다시 봅니다"
-  },
-  {
-    "id": "small-case",
-    "title": "3. 폭 390에서 430이 되는 페이지를 고칩니다"
-  },
-  {
-    "id": "inside-loop",
-    "title": "4. 다음 판단에 무엇을 남겨야 할까요"
-  },
-  {
-    "id": "why-runtime",
-    "title": "5. 말로 고쳤다고 해도 파일은 그대로일 수 있습니다"
-  },
-  {
-    "id": "agent-definition",
-    "title": "6. 같은 순환의 역할에 이름을 붙입니다"
-  },
-  {
-    "id": "request-trace",
-    "title": "7. 읽기·수정·측정 세 번을 같은 기록으로 잇습니다"
-  },
-  {
-    "id": "transition",
-    "title": "8. 관측을 다음 선택의 입력에 넣습니다"
-  },
-  {
-    "id": "exit-states",
-    "title": "9. 끝냈다·지쳤다·기다린다는 다른 결과입니다"
-  },
-  {
-    "id": "prediction-questions",
-    "title": "10. 다음 결과를 먼저 예상해 보세요"
-  }
-],
+      { id: "overview", title: "1. 테스트 하나를 고쳐 달라는 요청이 네 번의 모델 호출이 됩니다" },
+      { id: "black-box", title: "2. 모델 호출 한 번과 에이전트는 호출 횟수와 주인이 다릅니다" },
+      { id: "small-case", title: "3. 네 번의 응답을 하나씩 봅니다" },
+      { id: "inside-loop", title: "4. 매번 가는 요청에는 도구 설명과 지금까지의 기록이 전부 들어 있습니다" },
+      { id: "why-runtime", title: "5. 모델은 실행하지 않고 요청만 내므로 루프의 주인은 내 코드입니다" },
+      { id: "agent-definition", title: "6. 다음 행동을 모델이 정하면 에이전트이고, 한 바퀴가 한 스텝입니다" },
+      { id: "request-trace", title: "7. 루프는 stop_reason을 보며 도는 반복문 하나입니다" },
+      { id: "transition", title: "8. 결과가 다음 판단의 입력이므로 실패와 빈 결과를 다르게 적어야 합니다" },
+      { id: "stop-reasons", title: "9. 응답이 멈춘 이유마다 내 코드가 할 일이 다릅니다" },
+      { id: "exit-states", title: "10. 루프는 스스로 멈추지 않으므로 상한과 예산을 내 코드가 정합니다" },
+      { id: "workflow-next", title: "11. 경로가 정해진 일이면 루프 대신 워크플로가 낫습니다" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
     component: () => import("@/pages/articles/ai/agent-loop-foundations"),
   },
   {
     slug: "tool-calling-lifecycle-and-costs",
-    title: "Tool calling 수명주기: 선택·인자 생성·호출 오류와 context 비용",
+    title: "도구 정의와 호출의 계약: 스키마·병렬 호출·오류 결과·입력 비용",
     subcategory: "ai-agents",
     sections: [
-  {
-    "id": "overview",
-    "title": "1. 답을 만들기 위해 외부에서 실제 값을 가져옵니다"
-  },
-  {
-    "id": "black-box",
-    "title": "2. 필요한 조회를 골라 실행하고 결과를 다시 읽습니다"
-  },
-  {
-    "id": "small-case",
-    "title": "3. 세 도시를 각각 400ms 동안 조회합니다"
-  },
-  {
-    "id": "inside-tool-call",
-    "title": "4. 선택된 이름과 실행 결과를 식별자로 연결합니다"
-  },
-  {
-    "id": "why-tool-call",
-    "title": "5. 맞는 모양과 맞는 대상은 다릅니다"
-  },
-  {
-    "id": "selection-and-routing",
-    "title": "6. 선택·인자·실행·반환의 이름을 붙입니다"
-  },
-  {
-    "id": "tool-use-loop",
-    "title": "7. 세 호출의 결과가 다른 순서로 돌아와도 맞게 붙입니다"
-  },
-  {
-    "id": "argument-generation-and-invocation",
-    "title": "8. 공식 반환 코드에서 호출 ID의 자리를 확인합니다"
-  },
-  {
-    "id": "context-cost",
-    "title": "9. 2,654는 입력의 부분합이며 최종 요금이 아닙니다"
-  },
-  {
-    "id": "error-handling-and-retry",
-    "title": "10. 대기 간격을 늘리기 전에 반복해도 안전한지 봅니다"
-  },
-  {
-    "id": "sources",
-    "title": "11. 형식 보장과 작업 성공은 다릅니다"
-  },
-  {
-    "id": "prediction-questions",
-    "title": "12. 부분합과 전체 결과를 구분해 보세요"
-  }
-  ],
+      { id: "overview", title: "1. 도구를 넷으로 늘렸더니 인자를 빠뜨리고 엉뚱한 도구를 골랐습니다" },
+      { id: "black-box", title: "2. 도구 정의는 이름·설명·스키마 세 칸입니다" },
+      { id: "small-case", title: "3. 틀린 호출 세 가지는 서로 다른 자리에서 잡힙니다" },
+      { id: "selection-and-routing", title: "4. 도구는 세 자리 중 한 곳에서 실행됩니다" },
+      { id: "argument-generation-and-invocation", title: "5. strict는 입력의 모양을 고정하지만 값이 옳다는 뜻은 아닙니다" },
+      { id: "tool-use-loop", title: "6. 읽기 둘이 한 응답에 오면 결과도 한 메시지로 돌려줍니다" },
+      { id: "error-handling-and-retry", title: "7. 실패는 예외가 아니라 다음 행동이 적힌 결과입니다" },
+      { id: "description-prompt", title: "8. 도구 설명은 프롬프트라서 묶는 단위와 응답 길이가 성능을 정합니다" },
+      { id: "context-cost", title: "9. 도구 정의는 요청마다 입력 토큰을 차지합니다" },
+      { id: "sources", title: "10. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
     component: () => import("@/pages/articles/ai/tool-calling-lifecycle-and-costs"),
   },
   {

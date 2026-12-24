@@ -2283,11 +2283,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "같은 logits (ln 2,0)에서 확률 (2/3,1/3), max shift와 T=2·1/2 결과가 본문·수식·실제 Viz 계산에서 일치해야 합니다."
   },
   "ai/agent-loop-foundations": {
-    "action": "keep",
-    "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "화면 폭을 고치는 한 요청의 관측·선택·실행·종료가 연결된 하나의 반복입니다. 용어 절과 원문 절을 갈라 별도 글로 만들면 같은 상태의 변화가 끊깁니다.",
-    "sharedGate": "390 px 화면에서 430 px 본문을 390 px로 고치는 세 행동과 다음 선택의 관측 이력을 대조합니다."
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "요청 한 건이 모델 호출 네 번으로 끝나는 과정을 같은 숫자로 따라가는 글이라, 호출·결과·멈춤 이유를 나누면 같은 사례를 다시 세워야 한다. 도구 정의, 워크플로 구분, 긴 작업은 뒤 장이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 호출 4번·도구 실행 3번, 입력 500·760·1,230·1,440(합 3,930), 출력 60·70·60·250, messages 1·3·5·7, 턴 상한 6, 6번째까지 입력 합 7,440을 같은 값으로 쓰는지로 판정한다.",
   },
   "ai/agent-control-boundaries": {
     "action": "keep",
@@ -2360,11 +2362,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "order42·10,000원·pay-42에서 응답없음과 미실행을 구분하고 서버의 키 보존 조건을 지켜 중복20,000원 효과를 방지합니다."
   },
   "ai/tool-calling-lifecycle-and-costs": {
-    "action": "keep",
-    "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "세 도시 조회의 제안·권한 확인·실행·결과 반환을 같은 요청으로 추적하며 시간과 토큰 비용을 각 경계에서 셉니다.",
-    "sharedGate": "도시3개·조회각400 ms에서 순차1200/병렬실행400 ms와 입력 부분합2654토큰을 검산하고 전체 지연·최종 요금과 구분합니다."
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "도구를 넷으로 늘린 한 사례의 틀린 호출 세 가지를 정의·검사·병렬·오류·설명·비용 순서로 따라가는 글이다. 세 실패가 서로 다른 자리에서 잡힌다는 한 구도를 절마다 이어 쓰므로 나누면 같은 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 도구 4개, 요청 6번, 읽기 80ms 둘의 160 대 80ms, 정의 600+354=954와 5,724 token, 설명 40씩 늘린 6,684 token, 0.5·1·2·2초와 5.5초를 같은 값으로 쓰는지로 판정한다.",
   },
   "ai/llm-harness": {
     "action": "keep",
@@ -5044,13 +5048,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/agent-failure-modes-and-recovery": "d222d343c332cdae",
   "ai/context-instruction-boundaries": "745d7a65149b54c5",
   "ai/llm-harness": "0ee81691d252cc76",
-  "ai/tool-calling-lifecycle-and-costs": "a6876b25476540fb",
+  "ai/tool-calling-lifecycle-and-costs": "7447d1a9ceb9a83b",
   "blockchain/bft-theory": "d1852fd36088cafb",
   "blockchain/consensus-mechanisms": "29c853703bee3109",
   "blockchain/node-architecture": "5aa3110ba0a711cb",
   "ai/agent-control-boundaries": "108c7f45713eb760",
   "ai/agent-delegation-contracts": "837e98368ab5ff32",
-  "ai/agent-loop-foundations": "29188333c2f0a2ca",
+  "ai/agent-loop-foundations": "0e5a561a20356bce",
   "ai/agent-plan-replanning": "7f05a96414b31daf",
   "ai/agent-run-contract": "e8696f6d561289de",
   "ai/agent-verification": "42d2b5a4f59999eb",
