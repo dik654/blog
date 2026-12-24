@@ -1,15 +1,15 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
-import { checkShortExplainer } from "./short-explainer-check.ts";
+import { checkShortExplainer, shortSceneRef } from "./short-explainer-check.ts";
+import { SHORT_ARROW, layoutShortDiagram, type LaidText } from "./short-explainer-layout.ts";
 import {
   SHORT_VIEW_HEIGHT,
   SHORT_VIEW_WIDTH,
   type ShortDiagram,
   type ShortExplainerSpec,
-  type ShortNode,
   type ShortPulseKind,
   type ShortScene,
   type ShortTone,
@@ -64,37 +64,6 @@ function sceneDurationMs(scene: ShortScene) {
   return Math.min(15000, Math.max(4200, chars * 150 + 1400));
 }
 
-function size(node: ShortNode) {
-  return { w: node.w ?? 92, h: node.h ?? (node.role ? 40 : 26) };
-}
-
-function center(node: ShortNode) {
-  const { w, h } = size(node);
-  return { x: node.x + w / 2, y: node.y + h / 2 };
-}
-
-/** 두 상자 중심을 잇는 선을 각 상자 테두리에서 자릅니다. */
-function clipSegment(a: ShortNode, b: ShortNode) {
-  const ca = center(a);
-  const cb = center(b);
-  const dx = cb.x - ca.x;
-  const dy = cb.y - ca.y;
-  const cut = (node: ShortNode) => {
-    const { w, h } = size(node);
-    const tx = dx === 0 ? Infinity : (w / 2 + 2) / Math.abs(dx);
-    const ty = dy === 0 ? Infinity : (h / 2 + 2) / Math.abs(dy);
-    return Math.min(tx, ty, 0.5);
-  };
-  const ta = cut(a);
-  const tb = cut(b);
-  return {
-    x1: ca.x + dx * ta,
-    y1: ca.y + dy * ta,
-    x2: cb.x - dx * tb,
-    y2: cb.y - dy * tb,
-  };
-}
-
 function Emphasis({ text, color }: { text: string; color: string }) {
   const parts = text.split("**");
   return (
@@ -118,6 +87,8 @@ function Pulse({
   y1,
   x2,
   y2,
+  sx,
+  sy,
   delay,
   animate,
 }: {
@@ -126,6 +97,9 @@ function Pulse({
   y1: number;
   x2: number;
   y2: number;
+  /** 움직이지 않을 때의 자리 */
+  sx: number;
+  sy: number;
   delay: number;
   animate: boolean;
 }) {
@@ -133,7 +107,7 @@ function Pulse({
   if (kind === "payload") {
     const s = 7;
     if (!animate) {
-      return <rect x={(x1 + x2) / 2 - s / 2} y={(y1 + y2) / 2 - s / 2} width={s} height={s} rx={1.5} fill={COLOR.payload} />;
+      return <rect data-se="dot" x={sx - s / 2} y={sy - s / 2} width={s} height={s} rx={1.5} fill={COLOR.payload} />;
     }
     return (
       <motion.rect
@@ -148,7 +122,7 @@ function Pulse({
     );
   }
   if (!animate) {
-    return <circle cx={(x1 + x2) / 2} cy={(y1 + y2) / 2} r={3.4} fill={COLOR.card} stroke={COLOR.request} strokeWidth={1.25} />;
+    return <circle data-se="dot" cx={sx} cy={sy} r={3.4} fill={COLOR.card} stroke={COLOR.request} strokeWidth={1.25} />;
   }
   return (
     <motion.circle
@@ -161,6 +135,17 @@ function Pulse({
       transition={transition}
     />
   );
+}
+
+function textColor(text: LaidText) {
+  if (text.kind === "label") return TONE_TEXT[(text.tone as ShortTone) ?? "base"];
+  if (text.kind === "pulse") return text.tone === "payload" ? COLOR.payload : COLOR.request;
+  if (text.kind === "mark") {
+    if (text.tone === "accent") return COLOR.accent;
+    if (text.tone === "store") return COLOR.store;
+    if (text.tone === "warn") return COLOR.warn;
+  }
+  return COLOR.muted;
 }
 
 function Diagram({
@@ -177,130 +162,92 @@ function Diagram({
   zoomEnter: boolean;
   title: string;
 }) {
-  const byId = new Map(diagram.nodes.map((node) => [node.id, node]));
-  const highlighted = new Set(diagram.highlight ?? []);
+  const markerId = useId().replace(/:/g, "");
+  const layout = layoutShortDiagram(diagram);
+  const { view } = layout;
   const zoom = diagram.zoom;
-  const originX = zoom?.origin?.x ?? SHORT_VIEW_WIDTH / 2;
-  const originY = zoom?.origin?.y ?? SHORT_VIEW_HEIGHT / 2;
+  const originX = zoom?.origin?.x ?? view.x + view.w / 2;
+  const originY = zoom?.origin?.y ?? view.y + view.h / 2;
 
   const body: ReactNode = (
     <>
-      {(diagram.edges ?? []).map((edge, index) => {
-        const a = byId.get(edge.from);
-        const b = byId.get(edge.to);
-        if (!a || !b) return null;
-        const seg = clipSegment(a, b);
-        const mx = (seg.x1 + seg.x2) / 2;
-        const my = (seg.y1 + seg.y2) / 2;
-        const vertical = Math.abs(seg.x2 - seg.x1) < Math.abs(seg.y2 - seg.y1);
+      {layout.lines.map((line, index) => (
+        <line
+          key={`e${index}`}
+          data-se="edge"
+          data-from={line.from}
+          data-to={line.to}
+          x1={line.x1}
+          y1={line.y1}
+          x2={line.x2}
+          y2={line.y2}
+          stroke={COLOR.line}
+          strokeWidth={1.25}
+          strokeDasharray={line.dashed ? "4 3" : undefined}
+          markerEnd={line.arrowEnd ? `url(#${markerId})` : undefined}
+          markerStart={line.arrowStart ? `url(#${markerId}-s)` : undefined}
+        />
+      ))}
+      {layout.nodes.map((node) => {
+        const stroke = node.highlighted ? COLOR.accent : TONE_STROKE[node.tone];
         return (
-          <g key={`e${index}`}>
-            <line
-              x1={seg.x1}
-              y1={seg.y1}
-              x2={seg.x2}
-              y2={seg.y2}
-              stroke={COLOR.line}
-              strokeWidth={1}
-              strokeDasharray={edge.dashed ? "3 3" : undefined}
-            />
-            {edge.label && (
-              <text
-                x={vertical ? mx + 5 : mx}
-                y={vertical ? my + 3 : my - 5}
-                textAnchor={vertical ? "start" : "middle"}
-                fontSize={8.5}
-                fill={COLOR.muted}
-              >
-                {edge.label}
-              </text>
-            )}
-          </g>
+          <rect
+            key={node.id}
+            data-se="node"
+            data-id={node.id}
+            x={node.x}
+            y={node.y}
+            width={node.w}
+            height={node.h}
+            rx={7}
+            fill={node.tone === "muted" ? "#0d1626" : COLOR.node}
+            stroke={stroke}
+            strokeWidth={node.highlighted ? 1.5 : 1}
+          />
         );
       })}
-      {diagram.nodes.map((node) => {
-        const { w, h } = size(node);
-        const tone = node.tone ?? "base";
-        const isNew = highlighted.has(node.id);
-        const stroke = isNew ? COLOR.accent : TONE_STROKE[tone];
-        return (
-          <g key={node.id}>
-            <rect
-              x={node.x}
-              y={node.y}
-              width={w}
-              height={h}
-              rx={7}
-              fill={tone === "muted" ? "#0d1626" : COLOR.node}
-              stroke={stroke}
-              strokeWidth={isNew ? 1.25 : 1}
-            />
-            <text
-              x={node.x + w / 2}
-              y={node.role ? node.y + h / 2 - 3 : node.y + h / 2 + 3.5}
-              textAnchor="middle"
-              fontSize={node.role ? 10.5 : 10}
-              fontWeight={700}
-              fill={TONE_TEXT[tone]}
-            >
-              {node.label}
-            </text>
-            {node.role && (
-              <text x={node.x + w / 2} y={node.y + h / 2 + 11} textAnchor="middle" fontSize={8.5} fill={COLOR.muted}>
-                {node.role}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      {(diagram.marks ?? []).map((mark, index) => (
+      {layout.texts.map((text, index) => (
         <text
-          key={`m${index}`}
-          x={mark.x}
-          y={mark.y}
-          textAnchor={mark.anchor ?? "middle"}
-          fontSize={8.5}
-          fontWeight={mark.tone === "accent" ? 700 : 400}
-          fill={mark.tone === "accent" ? COLOR.accent : mark.tone === "store" ? COLOR.store : mark.tone === "warn" ? COLOR.warn : COLOR.muted}
+          key={`t${index}`}
+          data-se={text.kind}
+          data-owner={text.owner}
+          x={text.x}
+          y={text.y}
+          textAnchor={text.anchor}
+          dominantBaseline="central"
+          fontSize={text.size}
+          fontWeight={text.bold ? 700 : 400}
+          fill={textColor(text)}
         >
-          {mark.text}
+          {text.text}
         </text>
       ))}
-      {(diagram.pulses ?? []).map((pulse, index) => {
-        const a = byId.get(pulse.from);
-        const b = byId.get(pulse.to);
-        if (!a || !b) return null;
-        const seg = clipSegment(a, b);
-        return (
-          <g key={`p${index}`}>
-            <Pulse kind={pulse.kind} {...seg} delay={pulse.delay ?? 0} animate={animate} />
-            {pulse.label && (
-              <text
-                x={(seg.x1 + seg.x2) / 2}
-                y={(seg.y1 + seg.y2) / 2 + 13}
-                textAnchor="middle"
-                fontSize={8}
-                fill={pulse.kind === "payload" ? COLOR.payload : COLOR.request}
-              >
-                {pulse.label}
-              </text>
-            )}
-          </g>
-        );
-      })}
+      {layout.pulses.map((pulse, index) => (
+        <Pulse key={`p${index}`} {...pulse} animate={animate} />
+      ))}
     </>
   );
 
   return (
     <svg
-      viewBox={`0 0 ${SHORT_VIEW_WIDTH} ${SHORT_VIEW_HEIGHT}`}
+      viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
       role="img"
       aria-label={title}
-      className="mx-auto block h-auto w-full max-w-[30rem]"
+      data-fit={layout.fit.toFixed(3)}
+      className="mx-auto block h-auto w-full max-w-[400px]"
+      style={{ aspectRatio: `${SHORT_VIEW_WIDTH} / ${SHORT_VIEW_HEIGHT}` }}
     >
+      <defs>
+        <marker id={markerId} viewBox="0 0 10 10" refX={10} refY={5} markerWidth={SHORT_ARROW} markerHeight={SHORT_ARROW} markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill={COLOR.line} />
+        </marker>
+        <marker id={`${markerId}-s`} viewBox="0 0 10 10" refX={0} refY={5} markerWidth={SHORT_ARROW} markerHeight={SHORT_ARROW} markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M10,0 L0,5 L10,10 z" fill={COLOR.line} />
+        </marker>
+      </defs>
       {zoom && zoomEnter && animate && active ? (
         <motion.g
-          initial={{ scale: 0.35, opacity: 0, x: originX - SHORT_VIEW_WIDTH / 2, y: originY - SHORT_VIEW_HEIGHT / 2 }}
+          initial={{ scale: 0.35, opacity: 0, x: originX - (view.x + view.w / 2), y: originY - (view.y + view.h / 2) }}
           animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
@@ -315,7 +262,7 @@ function Diagram({
 
 function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
   return (
-    <div className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]" style={{ color: COLOR.muted }}>
+    <div className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]" style={{ color: COLOR.muted }}>
       {kinds.has("request") && (
         <span className="inline-flex items-center gap-1.5">
           <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
@@ -367,7 +314,7 @@ function SceneCard({
         </p>
       </div>
       {hasZoom && (
-        <p className="flex min-h-5 flex-wrap items-center gap-1 text-[11px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
+        <p className="flex min-h-5 flex-wrap items-center gap-1 text-[12px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
           {zoom ? (
             <>
               <span style={{ color: COLOR.accent }}>확대</span>
@@ -392,11 +339,74 @@ function SceneCard({
         <Emphasis text={scene.takeaway} color={COLOR.accent} />
       </p>
       {scene.footnote && (
-        <p className="text-[11px] leading-4" style={{ color: COLOR.faint }}>
+        <p className="text-[12px] leading-4" style={{ color: COLOR.faint }}>
           {scene.footnote}
         </p>
       )}
     </div>
+  );
+}
+
+/** 클립보드 복사. 권한이 없거나 오래된 브라우저면 숨긴 textarea로 한 번 더 시도합니다. */
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/**
+ * 장면 참조 코드(S-<spec id>-<장면 번호>). 탭하면 "[쇼츠 코드] 장면 제목" 한 줄을 복사해
+ * 대화에서 "이 장면을 더 쉽게 그려줘"처럼 장면을 바로 지목할 수 있게 합니다.
+ * "복사됨"은 칩 아래에 겹쳐 띄우므로 칩 폭과 카드 높이가 변하지 않습니다.
+ */
+function SceneRefChip({ refCode, copyLine }: { refCode: string; copyLine: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <span className="relative inline-flex">
+      <button
+        type="button"
+        data-scene-ref={refCode}
+        title={`이 장면 참조 복사: ${copyLine}`}
+        aria-label={`장면 참조 코드 ${refCode} 복사`}
+        onClick={async (event) => {
+          event.stopPropagation();
+          const ok = await copyText(copyLine);
+          setState(ok ? "copied" : "failed");
+          window.clearTimeout(timer.current);
+          timer.current = window.setTimeout(() => setState("idle"), 1600);
+        }}
+        className="h-7 rounded-md border px-1.5 font-mono text-[12px] leading-none"
+        style={{ borderColor: "#1e293b", color: COLOR.muted }}
+      >
+        {refCode}
+      </button>
+      <span
+        role="status"
+        aria-live="polite"
+        className={`pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap rounded-md px-2 py-1 text-[12px] font-bold transition-opacity ${state === "idle" ? "opacity-0" : "opacity-100"}`}
+        style={{ backgroundColor: "#1e293b", color: state === "failed" ? COLOR.warn : COLOR.store }}
+      >
+        {state === "failed" ? "복사 실패" : state === "copied" ? "복사됨" : ""}
+      </span>
+    </span>
   );
 }
 
@@ -473,6 +483,7 @@ export default function ShortExplainer({
   useSpeech(speak && speechSupported, spec.scenes[active].narration);
 
   const animate = inView && !reducedMotion && !prefersReduced;
+  const refCode = shortSceneRef(spec.id, active);
   const labels = spec.scenes.map((s) => s.label);
   const legendKinds = new Set<ShortPulseKind>(spec.scenes.flatMap((s) => (s.diagram.pulses ?? []).map((p) => p.kind)));
   const hasZoom = spec.scenes.some((s) => s.diagram.zoom);
@@ -481,8 +492,8 @@ export default function ShortExplainer({
   );
 
   return (
-    <figure data-viz="short-explainer" data-viz-name={spec.question} className="not-prose my-10 min-w-0">
-      <div data-viz-canvas className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-2 sm:p-5">
+    <figure data-viz="short-explainer" data-short-id={spec.id} data-viz-name={spec.question} className="not-prose my-10 min-w-0">
+      <div data-viz-canvas className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:p-5">
         <div
           ref={rootRef}
           id={scene.playbackId}
@@ -494,36 +505,39 @@ export default function ShortExplainer({
         >
           <div
             data-viz-live-only
-            className="flex min-w-0 flex-col gap-3 rounded-xl border p-3 sm:p-5"
+            className="flex min-w-0 flex-col gap-3 rounded-xl border p-2.5 sm:p-5"
             style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
           >
             <div className="flex min-w-0 items-center justify-between gap-2">
               <span
-                className="min-w-0 truncate rounded-full border px-2.5 py-0.5 text-[11px] font-bold"
+                className="min-w-0 truncate rounded-full border px-2.5 py-0.5 text-[12px] font-bold"
                 style={{ borderColor: "#334155", color: COLOR.accent }}
               >
                 {spec.tag}
               </span>
-              <div className="flex shrink-0 items-center gap-2">
-                <span className="text-[11px] tabular-nums" style={{ color: COLOR.faint }}>
-                  {active + 1} / {spec.scenes.length}
+              <div className="flex shrink-0 items-center gap-1.5">
+                <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
+                <span className="text-[12px] tabular-nums" style={{ color: COLOR.faint }}>
+                  {active + 1}/{spec.scenes.length}
                 </span>
-                <button
-                  type="button"
-                  disabled={!speechSupported}
-                  aria-pressed={speak}
-                  data-speech-toggle
-                  onClick={() => setSpeak((value) => !value)}
-                  className="h-7 rounded-full border px-2.5 text-[11px] font-bold disabled:opacity-40"
-                  style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
-                >
-                  {speak ? "읽기 끄기" : "읽어 주기"}
-                </button>
               </div>
             </div>
-            <p className="text-[12px] leading-5" style={{ color: COLOR.muted }}>
-              Q. {spec.question}
-            </p>
+            <div className="flex min-w-0 items-start justify-between gap-2">
+              <p className="min-w-0 text-[12px] leading-5" style={{ color: COLOR.muted }}>
+                Q. {spec.question}
+              </p>
+              <button
+                type="button"
+                disabled={!speechSupported}
+                aria-pressed={speak}
+                data-speech-toggle
+                onClick={() => setSpeak((value) => !value)}
+                className="h-7 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[12px] font-bold disabled:opacity-40"
+                style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
+              >
+                {speak ? "읽기 끄기" : "읽어 주기"}
+              </button>
+            </div>
             <div className="flex gap-1" aria-hidden="true">
               {spec.scenes.map((_, i) => (
                 <div key={i} className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: "#1e293b" }}>

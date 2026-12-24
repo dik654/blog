@@ -1,4 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-explainer-types";
+// 격자 상수는 값이라 node 감사 스크립트도 읽을 수 있게 상대 경로(.ts)로 가져온다.
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
  * 본문 대응: layers(d, 32층과 한 층 확대) → inside-layer(e, Q·K·V 숫자 예) → previous-tokens(f, 이전 토큰 표).
@@ -7,31 +9,34 @@ import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-expla
  */
 
 // ── d. 층 구조와 한 층 확대 ──────────────────────────────────────
-const VEC: ShortNode = { id: "vec", label: "토큰 벡터", role: "숫자 4,096개", x: 4, y: 20, w: 84 };
-const L1: ShortNode = { id: "l1", label: "1층", x: 102, y: 27, w: 60 };
-const L2: ShortNode = { id: "l2", label: "2층", x: 176, y: 27, w: 60 };
-const L32: ShortNode = { id: "l32", label: "32층", x: 276, y: 27, w: 80 };
-const HEAD: ShortNode = { id: "head", label: "LM head", role: "128,256개 점수", x: 276, y: 118, w: 80 };
-const NEXT: ShortNode = { id: "next", label: "다음 토큰", role: "점수에서 하나", x: 150, y: 118, w: 90, tone: "accent" };
+// 위 줄을 오른쪽으로, 오른쪽 칸을 아래로 내려간다: 토큰 벡터 → 1층 → 2층 → (…) 32층 → LM head → 다음 토큰.
+const VEC: ShortNode = { id: "vec", label: "토큰 벡터", role: "숫자 4,096개", x: C[0], y: R[0] };
+const L1: ShortNode = { id: "l1", label: "1층", x: C[1], y: R[0], h: 42 };
+const L2: ShortNode = { id: "l2", label: "2층", x: C[2], y: R[0], h: 42 };
+const L32: ShortNode = { id: "l32", label: "32층", x: C[2], y: R[1], h: 42 };
+const HEAD: ShortNode = { id: "head", label: "LM head", role: "어휘별 점수", x: C[2], y: R[2] };
+const NEXT: ShortNode = { id: "next", label: "다음 토큰", role: "하나 고름", x: C[1], y: R[2], tone: "accent" };
 const CHAIN = [
   { from: "vec", to: "l1" },
   { from: "l1", to: "l2" },
-  { from: "l2", to: "l32" },
+  { from: "l2", to: "l32", label: "… ×32", labelSide: "flip" },
 ] as const;
 
-const Z_IN: ShortNode = { id: "zin", label: "들어온 벡터", role: "1층이 넘긴 것", x: 4, y: 84, w: 86 };
-const Z_ATT: ShortNode = { id: "zatt", label: "어텐션", role: "다른 토큰을 봄", x: 132, y: 22, w: 96 };
-const Z_FFN: ShortNode = { id: "zffn", label: "FFN", role: "토큰 혼자 가공", x: 132, y: 146, w: 96 };
-const Z_OUT: ShortNode = { id: "zout", label: "나가는 벡터", role: "갱신된 벡터", x: 270, y: 84, w: 86 };
+// 2층 안: 왼쪽 들어온 벡터 → 위 어텐션 → 아래 FFN → 오른쪽 나가는 벡터
+const Z_IN: ShortNode = { id: "zin", label: "들어온 벡터", role: "1층이 넘김", x: C[0], y: R[1] };
+const Z_ATT: ShortNode = { id: "zatt", label: "어텐션", role: "다른 토큰 봄", x: C[1], y: R[0] };
+const Z_FFN: ShortNode = { id: "zffn", label: "FFN", role: "토큰 혼자", x: C[1], y: R[2] };
+const Z_OUT: ShortNode = { id: "zout", label: "나가는 벡터", role: "갱신된 벡터", x: C[2], y: R[1] };
 const ZOOM_EDGES = [
   { from: "zin", to: "zatt" },
-  { from: "zatt", to: "zffn", label: "+ 원래 값 더함" },
+  { from: "zatt", to: "zffn", label: "+ 원래 값" },
   { from: "zffn", to: "zout" },
 ] as const;
-const L2_CENTER = { x: 206, y: 40 };
+const L2_CENTER = { x: 246, y: 23 };
+const MODEL_MARK = { x: 42, y: 58, text: "Llama 3.1 8B" } as const;
 
 export const LAYERS_SHORT: ShortExplainerSpec = {
-  id: "llm-token-layers",
+  id: "layers",
   tag: "d · 층 구조",
   question: "토큰 벡터는 32개 층을 지나며 무엇이 될까?",
   scenes: [
@@ -43,6 +48,7 @@ export const LAYERS_SHORT: ShortExplainerSpec = {
         nodes: [VEC, L1],
         edges: [CHAIN[0]],
         pulses: [{ from: "vec", to: "l1", kind: "payload" }],
+        marks: [MODEL_MARK],
         highlight: ["l1"],
       },
       takeaway: "토큰 벡터가 **1층**으로 들어갑니다",
@@ -57,7 +63,7 @@ export const LAYERS_SHORT: ShortExplainerSpec = {
         nodes: [VEC, L1, L2, L32],
         edges: [...CHAIN],
         pulses: [{ from: "l1", to: "l2", kind: "payload" }, { from: "l2", to: "l32", kind: "payload", delay: 0.8 }],
-        marks: [{ x: 256, y: 22, text: "… ×32" }],
+        marks: [MODEL_MARK],
         highlight: ["l2", "l32"],
       },
       takeaway: "같은 벡터가 **1층 → 32층**을 차례로 지납니다",
@@ -87,8 +93,8 @@ export const LAYERS_SHORT: ShortExplainerSpec = {
         nodes: [Z_IN, Z_ATT, Z_FFN, Z_OUT],
         edges: [...ZOOM_EDGES],
         pulses: [{ from: "zffn", to: "zout", kind: "payload" }],
-        marks: [{ x: 313, y: 146, text: "토큰 ID 아님", tone: "warn" }, { x: 313, y: 160, text: "숫자 4,096개" }],
-        zoom: { path: ["모델", "2층", "출력"], origin: { x: 313, y: 104 } },
+        marks: [{ x: 246, y: 56, text: "토큰 ID 아님", tone: "warn" }, { x: 246, y: 72, text: "숫자 4,096개" }],
+        zoom: { path: ["모델", "2층", "출력"], origin: { x: 246, y: 108 } },
         highlight: ["zout"],
       },
       takeaway: "층의 출력은 같은 토큰의 **갱신된 벡터**입니다",
@@ -101,9 +107,9 @@ export const LAYERS_SHORT: ShortExplainerSpec = {
       subtitle: "마지막 벡터 → 어휘 수만큼 점수 → 하나",
       diagram: {
         nodes: [VEC, L1, L2, L32, HEAD, NEXT],
-        edges: [...CHAIN, { from: "l32", to: "head" }, { from: "head", to: "next" }],
+        edges: [...CHAIN, { from: "l32", to: "head", label: "128,256개", labelSide: "flip" }, { from: "head", to: "next" }],
         pulses: [{ from: "l32", to: "head", kind: "payload" }, { from: "head", to: "next", kind: "payload", delay: 0.9 }],
-        marks: [{ x: 256, y: 22, text: "… ×32" }],
+        marks: [MODEL_MARK],
         highlight: ["head", "next"],
       },
       takeaway: "32층 뒤 **LM head**가 점수를 매겨 하나를 고릅니다",
@@ -114,19 +120,23 @@ export const LAYERS_SHORT: ShortExplainerSpec = {
 };
 
 // ── e. 한 층 안: Q·K·V와 어텐션 비중 ─────────────────────────────
-const ATT_ZOOM = { path: ["모델", "2층", "어텐션"], origin: { x: 180, y: 42 } } as const;
-const Q: ShortNode = { id: "q", label: "Q = [1, 0]", role: "지금 찾는 것", x: 4, y: 8, w: 98 };
-const KA: ShortNode = { id: "ka", label: "K_A = [2, 0]", role: "A의 검색용 설명", x: 4, y: 82, w: 98 };
-const KB: ShortNode = { id: "kb", label: "K_B = [0, 2]", role: "B의 검색용 설명", x: 4, y: 150, w: 98 };
-const VA: ShortNode = { id: "va", label: "V_A", role: "A의 내용", x: 276, y: 82, w: 80 };
-const VB: ShortNode = { id: "vb", label: "V_B", role: "B의 내용", x: 276, y: 150, w: 80 };
-const score = (id: "sa" | "sb", label: string): ShortNode => ({
+// 토큰 A 줄(위)과 토큰 B 줄(아래)이 K → 점수 → V로 흐르고, 가운데 줄 오른쪽 출력으로 V가 모인다.
+const ATT_ZOOM = { path: ["모델", "2층", "어텐션"], origin: { x: 144, y: 108 } } as const;
+const KX = 2;
+const SX = 108;
+const VX = 216;
+const KA: ShortNode = { id: "ka", label: "K_A = [2, 0]", role: "토큰 A", x: KX, y: R[0], w: 88 };
+const Q: ShortNode = { id: "q", label: "Q = [1, 0]", role: "지금 찾는 것", x: KX, y: R[1], w: 88 };
+const KB: ShortNode = { id: "kb", label: "K_B = [0, 2]", role: "토큰 B", x: KX, y: R[2], w: 88 };
+const VA: ShortNode = { id: "va", label: "V_A", role: "A의 내용", x: VX, y: R[0], w: 70 };
+const VB: ShortNode = { id: "vb", label: "V_B", role: "B의 내용", x: VX, y: R[2], w: 70 };
+const score = (id: "sa" | "sb", label: string, role: string): ShortNode => ({
   id,
   label,
-  x: 120,
-  y: id === "sa" ? 88 : 156,
-  w: 124,
-  h: 28,
+  role,
+  x: SX,
+  y: id === "sa" ? R[0] : R[2],
+  w: 90,
   tone: "accent",
 });
 const SCORE_EDGES = [
@@ -135,10 +145,16 @@ const SCORE_EDGES = [
   { from: "kb", to: "sb" },
   { from: "sb", to: "vb" },
 ] as const;
-const ATT_OUT: ShortNode = { id: "out", label: "출력", role: "0.80·V_A + 0.20·V_B", x: 132, y: 8, w: 112, tone: "store" };
+const PAIR_A = { from: "ka", to: "va", label: "토큰 A의 한 쌍", dashed: true, dir: "none" } as const;
+const PAIR_B = { from: "kb", to: "vb", label: "토큰 B의 한 쌍", dashed: true, dir: "none" } as const;
+const ROLE_MARKS = [
+  { x: 2, y: 62, text: "K = 검색용 설명", anchor: "start" },
+  { x: 286, y: 62, text: "V = 가져올 내용", tone: "accent", anchor: "end" },
+] as const;
+const ATT_OUT: ShortNode = { id: "out", label: "출력", role: "V 섞은 값", x: VX, y: R[1], w: 70, tone: "store" };
 
 export const ATTENTION_SHORT: ShortExplainerSpec = {
-  id: "llm-token-attention",
+  id: "attention",
   tag: "e · 한 층 안의 어텐션",
   question: "어텐션은 숫자로 무엇을 계산할까?",
   scenes: [
@@ -148,8 +164,8 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       subtitle: "학습된 가중치 W를 곱해서",
       diagram: {
         nodes: [Q, KA, VA],
-        edges: [{ from: "ka", to: "va", label: "토큰 A의 한 쌍", dashed: true }],
-        marks: [{ x: 180, y: 204, text: "Q = x·W_Q   K = x·W_K   V = x·W_V" }, { x: 316, y: 138, text: "V = 가져올 내용", tone: "accent" }],
+        edges: [PAIR_A],
+        marks: [...ROLE_MARKS],
         zoom: ATT_ZOOM,
         highlight: ["q", "ka", "va"],
       },
@@ -163,11 +179,8 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       subtitle: "앞 토큰 A, B가 있다고 둡니다",
       diagram: {
         nodes: [Q, KA, VA, KB, VB],
-        edges: [
-          { from: "ka", to: "va", label: "토큰 A의 한 쌍", dashed: true },
-          { from: "kb", to: "vb", label: "토큰 B의 한 쌍", dashed: true },
-        ],
-        marks: [{ x: 180, y: 204, text: "Q = x·W_Q   K = x·W_K   V = x·W_V" }],
+        edges: [PAIR_A, PAIR_B],
+        marks: [...ROLE_MARKS],
         zoom: ATT_ZOOM,
         highlight: ["kb", "vb"],
       },
@@ -180,7 +193,7 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       title: "Q와 K를 자리끼리 곱해 더합니다",
       subtitle: "점수가 클수록 그 토큰이 찾는 것과 가깝습니다",
       diagram: {
-        nodes: [Q, KA, VA, KB, VB, score("sa", "Q·K_A = 2"), score("sb", "Q·K_B = 0")],
+        nodes: [Q, KA, VA, KB, VB, score("sa", "점수 2", "Q·K_A"), score("sb", "점수 0", "Q·K_B")],
         edges: [...SCORE_EDGES],
         zoom: ATT_ZOOM,
         highlight: ["sa", "sb"],
@@ -194,9 +207,9 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       title: "차원 수의 제곱근으로 나눕니다",
       subtitle: "차원이 크면 점수가 크게 벌어지기 때문",
       diagram: {
-        nodes: [Q, KA, VA, KB, VB, score("sa", "2 ÷ √2 = 1.41"), score("sb", "0 ÷ √2 = 0")],
+        nodes: [Q, KA, VA, KB, VB, score("sa", "1.41", "2 ÷ √2"), score("sb", "0", "0 ÷ √2")],
         edges: [...SCORE_EDGES],
-        marks: [{ x: 182, y: 204, text: "d_k = 2 (설명용 K 차원)" }],
+        marks: [{ x: 153, y: 108, text: "d_k = 2 (설명용)" }],
         zoom: ATT_ZOOM,
         highlight: ["sa", "sb"],
       },
@@ -209,9 +222,9 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       title: "e^를 씌우고 합으로 나눕니다",
       subtitle: "모두 양수, 합은 1",
       diagram: {
-        nodes: [Q, KA, VA, KB, VB, score("sa", "4.11 → 비중 0.80"), score("sb", "1 → 비중 0.20")],
+        nodes: [Q, KA, VA, KB, VB, score("sa", "비중 0.80", "4.11 ÷ 5.11"), score("sb", "비중 0.20", "1 ÷ 5.11")],
         edges: [...SCORE_EDGES],
-        marks: [{ x: 182, y: 204, text: "e^1.41 = 4.11, e^0 = 1 → 합 5.11로 나눔" }],
+        marks: [{ x: 153, y: 108, text: "e^1.41 = 4.11" }],
         zoom: ATT_ZOOM,
         highlight: ["sa", "sb"],
       },
@@ -225,7 +238,7 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
       title: "비중대로 V를 섞습니다",
       subtitle: "이것이 어텐션의 출력",
       diagram: {
-        nodes: [Q, KA, VA, KB, VB, score("sa", "비중 0.80"), score("sb", "비중 0.20"), ATT_OUT],
+        nodes: [Q, KA, VA, KB, VB, score("sa", "비중 0.80", "V_A에 곱함"), score("sb", "비중 0.20", "V_B에 곱함"), ATT_OUT],
         edges: [...SCORE_EDGES, { from: "va", to: "out" }, { from: "vb", to: "out" }],
         pulses: [{ from: "va", to: "out", kind: "payload" }, { from: "vb", to: "out", kind: "payload", delay: 0.7 }],
         zoom: ATT_ZOOM,
@@ -239,14 +252,16 @@ export const ATTENTION_SHORT: ShortExplainerSpec = {
 };
 
 // ── f. "이전 토큰들"의 표 ──────────────────────────────────────
-const RA: ShortNode = { id: "ra", label: "A 행", role: "K_A로 채점 · V_A", x: 128, y: 10, w: 112 };
-const RB: ShortNode = { id: "rb", label: "B 행", role: "K_B로 채점 · V_B", x: 128, y: 82, w: 112 };
-const RC: ShortNode = { id: "rc", label: "C 행", role: "K_C로 채점 · V_C", x: 128, y: 154, w: 112 };
-const QC = (label: string, role: string): ShortNode => ({ id: "qc", label, role, x: 4, y: 82, w: 96, tone: "accent" });
-const POUT = (label: string): ShortNode => ({ id: "pout", label, role: "비중대로 섞은 V", x: 266, y: 82, w: 90, tone: "store" });
+const RX = 98;
+const RA: ShortNode = { id: "ra", label: "A 행", role: "K_A로 채점 · V_A", x: RX, y: R[0], w: 104 };
+const RB: ShortNode = { id: "rb", label: "B 행", role: "K_B로 채점 · V_B", x: RX, y: R[1], w: 104 };
+const RC: ShortNode = { id: "rc", label: "C 행", role: "K_C로 채점 · V_C", x: RX, y: R[2], w: 104 };
+const QC = (label: string, role: string): ShortNode => ({ id: "qc", label, role, x: 2, y: R[1], w: 76, tone: "accent" });
+const POUT = (label: string): ShortNode => ({ id: "pout", label, role: "섞은 V", x: 222, y: R[1], w: 64, tone: "store" });
+const WEIGHT_MARK = { x: 40, y: 146, text: "비중(가정)" } as const;
 
 export const PREVIOUS_SHORT: ShortExplainerSpec = {
-  id: "llm-token-previous",
+  id: "prev-tokens",
   tag: "f · 이전 토큰들",
   question: "'이전 토큰을 본다'는 말은 그림으로 무엇일까?",
   scenes: [
@@ -273,7 +288,7 @@ export const PREVIOUS_SHORT: ShortExplainerSpec = {
           { from: "qc", to: "rb", label: "0.5" },
           { from: "qc", to: "rc", label: "0.3" },
         ],
-        marks: [{ x: 52, y: 146, text: "비중(가정)" }],
+        marks: [WEIGHT_MARK],
         highlight: ["qc"],
       },
       takeaway: "C의 Q가 **A·B·C 자신**의 K와 각각 비교됩니다",
@@ -299,7 +314,7 @@ export const PREVIOUS_SHORT: ShortExplainerSpec = {
           { from: "rb", to: "pout", kind: "payload", delay: 0.4 },
           { from: "rc", to: "pout", kind: "payload", delay: 0.8 },
         ],
-        marks: [{ x: 52, y: 146, text: "비중(가정)" }],
+        marks: [WEIGHT_MARK],
         highlight: ["pout"],
       },
       takeaway: "K로 채점하고 **V로 섞어** C의 출력을 만듭니다",
@@ -311,7 +326,7 @@ export const PREVIOUS_SHORT: ShortExplainerSpec = {
       title: "묻는 Q가 바뀌면 비중이 바뀝니다",
       subtitle: "표의 K·V는 그대로",
       diagram: {
-        nodes: [RA, RB, RC, QC("새 Q", "다른 것을 찾음"), POUT("새 출력")],
+        nodes: [RA, RB, RC, QC("새 Q", "다른 질문"), POUT("새 출력")],
         edges: [
           { from: "qc", to: "ra", label: "0.6" },
           { from: "qc", to: "rb", label: "0.1" },
@@ -321,7 +336,7 @@ export const PREVIOUS_SHORT: ShortExplainerSpec = {
           { from: "rc", to: "pout" },
         ],
         pulses: [{ from: "ra", to: "pout", kind: "payload" }],
-        marks: [{ x: 52, y: 146, text: "비중(가정)" }],
+        marks: [WEIGHT_MARK],
         highlight: ["qc", "pout"],
       },
       takeaway: "같은 K·V라도 **Q가 바뀌면** 비중이 바뀝니다",

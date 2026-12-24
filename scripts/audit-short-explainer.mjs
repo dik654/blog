@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { checkShortExplainer } from "../src/components/viz/short-explainer-check.ts";
+import { checkShortExplainer, shortSceneRef } from "../src/components/viz/short-explainer-check.ts";
 
 const strict = process.argv.includes("--strict");
 const root = path.resolve("src");
@@ -40,6 +40,7 @@ let errors = 0;
 let warnings = 0;
 let specs = 0;
 const seenIds = new Map();
+const seenRefs = new Map();
 
 for (const file of specFiles) {
   const module = await import(pathToFileURL(file).href);
@@ -52,6 +53,22 @@ for (const file of specFiles) {
       errors += 1;
     }
     seenIds.set(value.id, where);
+    // 장면 참조 코드(S-<id>-<n>)도 사이트 전체에서 유일해야 대화에서 한 장면을 정확히 가리킨다.
+    value.scenes.forEach((_, index) => {
+      const ref = shortSceneRef(value.id, index);
+      if (seenRefs.has(ref)) {
+        console.error(`ERROR  ${where}: 장면 참조 ${ref}가 ${seenRefs.get(ref)}와 겹칩니다`);
+        errors += 1;
+      }
+      seenRefs.set(ref, where);
+    });
+    // 참조 찾기 도구가 소스에서 id를 찾을 수 있게 spec 객체의 id는 문자열 리터럴이어야 한다.
+    const source = fs.readFileSync(file, "utf8");
+    const literal = new RegExp(`export const ${exportName}\\b[^=]*=\\s*\\{\\s*id:\\s*"${value.id}"`);
+    if (!literal.test(source)) {
+      console.error(`ERROR  ${where}: id가 spec 객체 첫 줄의 문자열 리터럴(id: "${value.id}")이 아닙니다`);
+      errors += 1;
+    }
     for (const issue of checkShortExplainer(value)) {
       const line = `${issue.level.toUpperCase()}  ${where} 장면 ${issue.scene}: ${issue.message}`;
       if (issue.level === "error") {
@@ -77,5 +94,5 @@ for (const file of usageFiles) {
   }
 }
 
-console.log(`short-explainer: spec ${specs}개(파일 ${specFiles.length}개), 사용 파일 ${usageFiles.length}개, 오류 ${errors}, 경고 ${warnings}`);
+console.log(`short-explainer: spec ${specs}개, 장면 참조 ${seenRefs.size}개(파일 ${specFiles.length}개), 사용 파일 ${usageFiles.length}개, 오류 ${errors}, 경고 ${warnings}`);
 if (errors > 0 || (strict && warnings > 0)) process.exit(1);

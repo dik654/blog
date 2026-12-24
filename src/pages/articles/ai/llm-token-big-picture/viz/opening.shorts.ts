@@ -1,4 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-explainer-types";
+// 격자 상수는 값이라 node 감사 스크립트도 읽을 수 있게 상대 경로(.ts)로 가져온다.
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
  * 본문 대응: overview(1분 요약) → stopwatch(TTFT·TPOT) → token-ids(토큰화·임베딩 조회).
@@ -7,17 +9,22 @@ import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-expla
  */
 
 // ── 1분 요약: 상자 자리 ──────────────────────────────────────────
-const USER: ShortNode = { id: "user", label: "사용자", role: "질문을 보냄", x: 4, y: 14, w: 78 };
-const QUEUE: ShortNode = { id: "queue", label: "대기줄", role: "차례 기다림", x: 94, y: 14, w: 78 };
-const TOKENIZE: ShortNode = { id: "tok", label: "토큰화", role: "글자 → 정수 ID", x: 184, y: 14, w: 78 };
-const EMBED: ShortNode = { id: "emb", label: "임베딩 표", role: "ID = 행 번호", x: 274, y: 14, w: 82 };
-const LAYERS: ShortNode = { id: "layers", label: "층 ×32", role: "어텐션+FFN", x: 274, y: 92, w: 82 };
-const HEAD: ShortNode = { id: "head", label: "LM head", role: "어휘 수만큼 점수", x: 184, y: 92, w: 78 };
-const FIRST: ShortNode = { id: "first", label: "첫 토큰", role: "점수에서 하나", x: 94, y: 92, w: 78 };
-const CACHE: ShortNode = { id: "cache", label: "KV 캐시", role: "토큰별 K·V", x: 274, y: 164, w: 82, tone: "store" };
+// 3×3 격자 둘레를 시계 방향으로 돈다: 사용자 → 대기줄 → 토큰화 → 임베딩 표 → 층 → LM head → 첫 토큰 → (위로) 사용자.
+// 왼쪽 가운데 칸을 비워 두어 첫 토큰이 사용자에게 돌아가는 화살표가 다른 상자를 지나지 않는다.
+const USER: ShortNode = { id: "user", label: "사용자", role: "질문을 보냄", x: C[0], y: R[0] };
+const QUEUE: ShortNode = { id: "queue", label: "대기줄", role: "차례 기다림", x: C[1], y: R[0] };
+const TOKENIZE: ShortNode = { id: "tok", label: "토큰화", role: "→ 정수 ID", x: C[2], y: R[0] };
+const EMBED: ShortNode = { id: "emb", label: "임베딩 표", role: "ID = 행 번호", x: C[2], y: R[1] };
+const LAYERS: ShortNode = { id: "layers", label: "층 ×32", role: "어텐션+FFN", x: C[1], y: R[1] };
+const HEAD: ShortNode = { id: "head", label: "LM head", role: "토큰별 점수", x: C[1], y: R[2] };
+const FIRST: ShortNode = { id: "first", label: "첫 토큰", role: "하나 고름", x: C[0], y: R[2] };
+const CACHE: ShortNode = { id: "cache", label: "KV 캐시", role: "토큰별 K·V", x: C[2], y: R[2], tone: "store" };
+const TTFT_START = { x: 42, y: 58, text: "TTFT 시작", tone: "accent" } as const;
+const IDS_MARK = { x: 238, y: 62, text: "[42, 17]", anchor: "end" } as const;
+const SCORE_EDGE = { from: "layers", to: "head", label: "128,256개 점수", labelSide: "flip" } as const;
 
 export const SUMMARY_SHORT: ShortExplainerSpec = {
-  id: "llm-token-summary",
+  id: "llm-summary",
   tag: "LLM 추론 · 1분 요약",
   question: "질문 하나를 보내면 첫 글자가 나오기까지 무슨 일이 일어날까?",
   scenes: [
@@ -28,8 +35,8 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [USER, QUEUE],
         edges: [{ from: "user", to: "queue" }],
-        pulses: [{ from: "user", to: "queue", kind: "request", label: "질문" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }],
+        pulses: [{ from: "user", to: "queue", kind: "request" }],
+        marks: [TTFT_START],
         highlight: ["queue"],
       },
       takeaway: "첫 글자까지의 시간 **TTFT**는 보내는 순간부터 잽니다",
@@ -44,8 +51,8 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [USER, QUEUE, TOKENIZE],
         edges: [{ from: "user", to: "queue" }, { from: "queue", to: "tok" }],
-        pulses: [{ from: "queue", to: "tok", kind: "payload", label: "[42, 17]" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }],
+        pulses: [{ from: "queue", to: "tok", kind: "payload" }],
+        marks: [TTFT_START, IDS_MARK],
         highlight: ["tok"],
       },
       takeaway: "토큰화가 글자를 **[42, 17]** 같은 정수 ID로 바꿉니다",
@@ -60,7 +67,7 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
         nodes: [USER, QUEUE, TOKENIZE, EMBED],
         edges: [{ from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" }],
         pulses: [{ from: "tok", to: "emb", kind: "payload" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }],
+        marks: [TTFT_START, IDS_MARK],
         highlight: ["emb"],
       },
       takeaway: "ID는 임베딩 표의 **행 번호**입니다",
@@ -73,9 +80,9 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
       subtitle: "층마다 같은 토큰의 벡터를 조금씩 고쳐 씁니다",
       diagram: {
         nodes: [USER, QUEUE, TOKENIZE, EMBED, LAYERS],
-        edges: [{ from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" }, { from: "emb", to: "layers", label: "벡터" }],
+        edges: [{ from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" }, { from: "emb", to: "layers" }],
         pulses: [{ from: "emb", to: "layers", kind: "payload" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }],
+        marks: [TTFT_START, IDS_MARK],
         highlight: ["layers"],
       },
       takeaway: "벡터가 **층 ×32**를 하나씩 지나며 고쳐집니다",
@@ -90,10 +97,10 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
         nodes: [USER, QUEUE, TOKENIZE, EMBED, LAYERS, CACHE],
         edges: [
           { from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" },
-          { from: "emb", to: "layers", label: "벡터" }, { from: "layers", to: "cache" },
+          { from: "emb", to: "layers" }, { from: "layers", to: "cache" },
         ],
-        pulses: [{ from: "layers", to: "cache", kind: "payload", label: "K·V 쓰기" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }],
+        pulses: [{ from: "layers", to: "cache", kind: "payload" }],
+        marks: [TTFT_START, IDS_MARK],
         highlight: ["cache"],
       },
       takeaway: "층마다 토큰의 **K·V**를 KV 캐시에 적어 둡니다",
@@ -108,15 +115,15 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
         nodes: [USER, QUEUE, TOKENIZE, EMBED, LAYERS, CACHE, HEAD],
         edges: [
           { from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" },
-          { from: "emb", to: "layers", label: "벡터" }, { from: "layers", to: "cache" }, { from: "layers", to: "head" },
+          { from: "emb", to: "layers" }, { from: "layers", to: "cache" }, SCORE_EDGE,
         ],
         pulses: [{ from: "layers", to: "head", kind: "payload" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }, { x: 223, y: 150, text: "128,256개 점수" }],
+        marks: [TTFT_START, IDS_MARK],
         highlight: ["head"],
       },
-      takeaway: "LM head가 **어휘 수만큼 점수**를 냅니다",
+      takeaway: "LM head가 어휘 수만큼 **128,256개 점수**를 냅니다",
       narration: "32층을 나온 마지막 벡터를 LM head가 받아, 어휘에 있는 128,256개 토큰마다 점수를 매깁니다.",
-      mentions: ["LM head", "어휘 수만큼 점수", "128,256개"],
+      mentions: ["LM head", "128,256개 점수"],
     },
     {
       label: "첫 토큰",
@@ -126,11 +133,11 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
         nodes: [USER, QUEUE, TOKENIZE, EMBED, LAYERS, CACHE, HEAD, FIRST],
         edges: [
           { from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" },
-          { from: "emb", to: "layers", label: "벡터" }, { from: "layers", to: "cache" }, { from: "layers", to: "head" },
-          { from: "head", to: "first" }, { from: "first", to: "user" },
+          { from: "emb", to: "layers" }, { from: "layers", to: "cache" }, SCORE_EDGE,
+          { from: "head", to: "first" }, { from: "first", to: "user", label: "TTFT 끝" },
         ],
         pulses: [{ from: "first", to: "user", kind: "payload" }],
-        marks: [{ x: 43, y: 74, text: "TTFT 시작", tone: "accent" }, { x: 133, y: 150, text: "TTFT 끝", tone: "accent" }],
+        marks: [IDS_MARK],
         highlight: ["first"],
       },
       takeaway: "**첫 토큰**이 사용자에게 닿으면 TTFT가 끝납니다",
@@ -145,14 +152,14 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
         nodes: [USER, QUEUE, TOKENIZE, EMBED, LAYERS, CACHE, HEAD, FIRST],
         edges: [
           { from: "user", to: "queue" }, { from: "queue", to: "tok" }, { from: "tok", to: "emb" },
-          { from: "emb", to: "layers", label: "벡터" }, { from: "layers", to: "cache" }, { from: "layers", to: "head" },
-          { from: "head", to: "first" }, { from: "first", to: "user" },
+          { from: "emb", to: "layers" }, { from: "layers", to: "cache", dir: "both" }, SCORE_EDGE,
+          { from: "head", to: "first" }, { from: "first", to: "user", label: "TPOT" },
         ],
         pulses: [
           { from: "layers", to: "cache", kind: "request" },
           { from: "cache", to: "layers", kind: "payload", delay: 0.9 },
         ],
-        marks: [{ x: 133, y: 150, text: "다시 입력 → TPOT", tone: "accent" }, { x: 262, y: 194, text: "읽기", anchor: "end" }],
+        marks: [IDS_MARK, { x: 268, y: 150, text: "읽기", tone: "store" }],
         highlight: ["cache"],
       },
       takeaway: "다음부터는 **KV 캐시를 읽고** 한 토큰만 새로 계산합니다",
@@ -164,13 +171,15 @@ export const SUMMARY_SHORT: ShortExplainerSpec = {
 };
 
 // ── a. TTFT는 클라이언트 스톱워치 ─────────────────────────────────
-const CLIENT: ShortNode = { id: "client", label: "클라이언트", role: "스톱워치를 든 쪽", x: 4, y: 12, w: 96 };
-const SERVER: ShortNode = { id: "server", label: "서버", role: "추론 엔진", x: 260, y: 12, w: 96 };
-const S_QUEUE: ShortNode = { id: "q", label: "대기 큐", role: "차례 대기", x: 4, y: 96, w: 82 };
-const S_TOKEN: ShortNode = { id: "t", label: "토큰화", role: "글자→ID", x: 94, y: 96, w: 82 };
-const S_PREFILL: ShortNode = { id: "p", label: "prefill", role: "질문 전체 계산", x: 184, y: 96, w: 82 };
-const S_SEND: ShortNode = { id: "s", label: "첫 토큰 전송", role: "네트워크", x: 274, y: 96, w: 82 };
-const S_NEXT: ShortNode = { id: "n", label: "다음 토큰", role: "한 토큰씩", x: 274, y: 164, w: 82 };
+// 둘레를 돈다: 클라이언트 → 서버 → 대기 큐 → 토큰화 → prefill → 첫 토큰 전송 → (대각선으로) 클라이언트.
+const CLIENT: ShortNode = { id: "client", label: "클라이언트", role: "스톱워치", x: C[0], y: R[0] };
+const SERVER: ShortNode = { id: "server", label: "서버", role: "추론 엔진", x: C[1], y: R[0] };
+const S_QUEUE: ShortNode = { id: "q", label: "대기 큐", role: "차례 대기", x: C[2], y: R[0] };
+const S_TOKEN: ShortNode = { id: "t", label: "토큰화", role: "글자→ID", x: C[2], y: R[1] };
+const S_PREFILL: ShortNode = { id: "p", label: "prefill", role: "질문 전체", x: C[2], y: R[2] };
+const S_SEND: ShortNode = { id: "s", label: "첫 토큰 전송", role: "네트워크", x: C[1] - 4, y: R[2], w: 88 };
+const S_NEXT: ShortNode = { id: "n", label: "다음 토큰", role: "한 토큰씩", x: C[0], y: R[2] };
+const WAIT = { x: 238, y: 65, text: "+200ms 대기", tone: "warn", anchor: "end" } as const;
 
 const PIPE = [
   { from: "q", to: "t" },
@@ -179,7 +188,7 @@ const PIPE = [
 ] as const;
 
 export const STOPWATCH_SHORT: ShortExplainerSpec = {
-  id: "llm-token-stopwatch",
+  id: "ttft",
   tag: "a · TTFT와 TPOT",
   question: "첫 토큰까지의 시간에는 무엇이 들어갈까?",
   scenes: [
@@ -190,8 +199,8 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [CLIENT, SERVER],
         edges: [{ from: "client", to: "server" }],
-        pulses: [{ from: "client", to: "server", kind: "request", label: "요청" }],
-        marks: [{ x: 180, y: 76, text: "TTFT = 보낸 시각 → 첫 토큰 받은 시각", tone: "accent" }],
+        pulses: [{ from: "client", to: "server", kind: "request" }],
+        marks: [{ x: 94, y: 62, text: "TTFT = 보낸 시각 → 첫 토큰 받은 시각", tone: "accent" }],
         highlight: ["client"],
       },
       takeaway: "**TTFT**는 클라이언트 쪽 스톱워치입니다",
@@ -205,7 +214,7 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [CLIENT, SERVER, S_QUEUE],
         edges: [{ from: "client", to: "server" }, { from: "server", to: "q" }],
-        marks: [{ x: 45, y: 152, text: "+200ms 대기", tone: "warn" }],
+        marks: [WAIT],
         highlight: ["q"],
       },
       takeaway: "대기 큐에서 **200ms** 더 기다리면 TTFT도 **200ms** 늘어납니다",
@@ -220,7 +229,7 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
         nodes: [CLIENT, SERVER, S_QUEUE, S_TOKEN, S_PREFILL],
         edges: [{ from: "client", to: "server" }, { from: "server", to: "q" }, PIPE[0], PIPE[1]],
         pulses: [{ from: "t", to: "p", kind: "payload" }],
-        marks: [{ x: 45, y: 152, text: "+200ms 대기", tone: "warn" }],
+        marks: [WAIT],
         highlight: ["t", "p"],
       },
       takeaway: "토큰화와 **prefill**도 모두 TTFT 안에 있습니다",
@@ -235,7 +244,7 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
         nodes: [CLIENT, SERVER, S_QUEUE, S_TOKEN, S_PREFILL, S_SEND],
         edges: [{ from: "client", to: "server" }, { from: "server", to: "q" }, ...PIPE, { from: "s", to: "client" }],
         pulses: [{ from: "s", to: "client", kind: "payload", label: "첫 토큰" }],
-        marks: [{ x: 45, y: 152, text: "+200ms 대기", tone: "warn" }],
+        marks: [WAIT],
         highlight: ["s"],
       },
       takeaway: "TTFT = **대기 + 토큰화 + prefill + 전송**",
@@ -250,7 +259,7 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
         nodes: [CLIENT, SERVER, S_QUEUE, S_TOKEN, S_PREFILL, S_SEND, S_NEXT],
         edges: [{ from: "client", to: "server" }, { from: "server", to: "q" }, ...PIPE, { from: "s", to: "client" }, { from: "s", to: "n" }],
         pulses: [{ from: "s", to: "n", kind: "payload" }],
-        marks: [{ x: 45, y: 152, text: "+200ms 대기", tone: "warn" }, { x: 268, y: 190, text: "TPOT = 토큰당", tone: "accent", anchor: "end" }],
+        marks: [WAIT, { x: 2, y: 150, text: "TPOT = 토큰당", tone: "accent", anchor: "start" }],
         highlight: ["n"],
       },
       takeaway: "TPOT는 첫 토큰 뒤 **토큰 하나당** 걸린 시간입니다",
@@ -261,15 +270,20 @@ export const STOPWATCH_SHORT: ShortExplainerSpec = {
 };
 
 // ── b·c. 토큰화와 임베딩 조회 ─────────────────────────────────────
-const TEXT: ShortNode = { id: "text", label: "입력 문장", role: "글자 그대로", x: 4, y: 14, w: 90 };
-const TOKENIZER: ShortNode = { id: "tokenizer", label: "토크나이저", role: "조각 → 번호", x: 132, y: 14, w: 90 };
-const IDS: ShortNode = { id: "ids", label: "[42, 17]", role: "정수 ID 두 개", x: 262, y: 14, w: 94 };
-const ROW17: ShortNode = { id: "r17", label: "행 17 │ 0.2 −0.1 0.7 0.0", x: 4, y: 124, w: 150, h: 22 };
-const ROW42: ShortNode = { id: "r42", label: "행 42 │ 0.5 0.3 −0.4 0.1", x: 4, y: 152, w: 150, h: 22 };
-const OUT: ShortNode = { id: "out", label: "2행 × 4열", role: "[42, 17]의 벡터", x: 236, y: 122, w: 120, h: 44, tone: "accent" };
+const TEXT: ShortNode = { id: "text", label: "입력 문장", role: "글자 그대로", x: C[0], y: R[0] };
+const TOKENIZER: ShortNode = { id: "tokenizer", label: "토크나이저", role: "조각 → 번호", x: C[1], y: R[0] };
+const IDS: ShortNode = { id: "ids", label: "[42, 17]", role: "정수 ID 2개", x: C[2], y: R[0] };
+const ROW17: ShortNode = { id: "r17", label: "행 17 │ 0.2 −0.1 0.7 0.0", x: C[0], y: 96, w: 180 };
+const ROW42: ShortNode = { id: "r42", label: "행 42 │ 0.5 0.3 −0.4 0.1", x: C[0], y: 132, w: 180 };
+const OUT: ShortNode = { id: "out", label: "2행 × 4열", role: "두 토큰 벡터", x: C[2], y: 111, tone: "accent" };
+const TABLE = { x: 2, y: 80, text: "임베딩 표 (설명용 4열)", tone: "accent", anchor: "start" } as const;
+// 예시 문장과 조각(설명용). 조각 수가 ID 수와 같다는 것을 그림으로 보인다.
+const SENTENCE = { x: 42, y: 60, text: "\"오늘 날씨\"" } as const;
+const PIECES = { x: 144, y: 60, text: "오늘 | 날씨" } as const;
+const PER_PIECE = { x: 286, y: 78, text: "조각마다 번호 하나", anchor: "end" } as const;
 
 export const TOKEN_SHORT: ShortExplainerSpec = {
-  id: "llm-token-embedding",
+  id: "tokens",
   tag: "b·c · 토큰화와 임베딩",
   question: "글자는 어떻게 모델이 계산할 수 있는 숫자가 될까?",
   scenes: [
@@ -281,10 +295,11 @@ export const TOKEN_SHORT: ShortExplainerSpec = {
         nodes: [TEXT, TOKENIZER],
         edges: [{ from: "text", to: "tokenizer" }],
         pulses: [{ from: "text", to: "tokenizer", kind: "payload" }],
+        marks: [SENTENCE],
         highlight: ["tokenizer"],
       },
       takeaway: "입력 문장은 **토크나이저**가 먼저 받습니다",
-      narration: "입력 문장은 토크나이저로 갑니다. 토크나이저는 미리 정한 조각 목록에 맞춰 문장을 자릅니다.",
+      narration: "\"오늘 날씨\" 같은 입력 문장은 토크나이저로 갑니다. 토크나이저는 미리 정한 조각 목록에 맞춰 문장을 자릅니다.",
       mentions: ["입력 문장", "토크나이저"],
     },
     {
@@ -295,11 +310,12 @@ export const TOKEN_SHORT: ShortExplainerSpec = {
         nodes: [TEXT, TOKENIZER, IDS],
         edges: [{ from: "text", to: "tokenizer" }, { from: "tokenizer", to: "ids" }],
         pulses: [{ from: "tokenizer", to: "ids", kind: "payload" }],
+        marks: [SENTENCE, PIECES, PER_PIECE],
         highlight: ["ids"],
       },
       takeaway: "문장이 **[42, 17]**, 정수 ID 두 개가 됩니다",
       footnote: "42와 17은 설명용 번호입니다(가정). 실제 번호는 토크나이저마다 다릅니다.",
-      narration: "토크나이저는 조각마다 어휘 목록의 번호를 붙입니다. 이 예에서는 정수 ID 42와 17, 곧 [42, 17]입니다.",
+      narration: "토크나이저는 \"오늘\"과 \"날씨\" 두 조각에 어휘 목록의 번호를 붙입니다. 이 예에서는 정수 ID 42와 17, 곧 [42, 17]입니다.",
       mentions: ["[42, 17]", "정수 ID"],
     },
     {
@@ -309,7 +325,7 @@ export const TOKEN_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [TEXT, TOKENIZER, IDS, ROW17, ROW42],
         edges: [{ from: "text", to: "tokenizer" }, { from: "tokenizer", to: "ids" }],
-        marks: [{ x: 79, y: 96, text: "임베딩 표 (설명용 4열)", tone: "accent" }, { x: 79, y: 114, text: "행 0 … 어휘 수만큼" }],
+        marks: [SENTENCE, PIECES, PER_PIECE, TABLE],
         highlight: ["r17", "r42"],
       },
       takeaway: "ID는 **임베딩 표의 행 번호**입니다",
@@ -329,7 +345,7 @@ export const TOKEN_SHORT: ShortExplainerSpec = {
           { from: "r42", to: "out", kind: "payload", delay: 0.6 },
           { from: "r17", to: "out", kind: "payload", delay: 1.0 },
         ],
-        marks: [{ x: 79, y: 96, text: "임베딩 표 (설명용 4열)", tone: "accent" }, { x: 79, y: 114, text: "행 0 … 어휘 수만큼" }],
+        marks: [SENTENCE, PIECES, TABLE],
         highlight: ["out"],
       },
       takeaway: "[42, 17] → **2행 × 4열** 숫자 묶음",
@@ -344,9 +360,9 @@ export const TOKEN_SHORT: ShortExplainerSpec = {
         nodes: [TEXT, TOKENIZER, IDS, ROW17, ROW42, OUT],
         edges: [{ from: "text", to: "tokenizer" }, { from: "tokenizer", to: "ids" }, { from: "r42", to: "out" }, { from: "r17", to: "out" }],
         marks: [
-          { x: 79, y: 96, text: "임베딩 표 (설명용 4열)", tone: "accent" }, { x: 79, y: 114, text: "행 0 … 어휘 수만큼" },
-          { x: 356, y: 188, text: "Llama 3.1 8B: 128,256행 × 4,096열", anchor: "end" },
-          { x: 356, y: 202, text: "어휘 5만이면 50,000행 × 4,096열", anchor: "end" },
+          SENTENCE, PIECES, TABLE,
+          { x: 286, y: 182, text: "Llama 3.1 8B: 128,256행 × 4,096열", anchor: "end" },
+          { x: 286, y: 200, text: "어휘 5만이면 50,000행 × 4,096열", anchor: "end" },
         ],
         highlight: ["r42"],
       },

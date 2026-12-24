@@ -1,10 +1,5 @@
-import {
-  SHORT_VIEW_HEIGHT,
-  SHORT_VIEW_WIDTH,
-  type ShortDiagram,
-  type ShortExplainerSpec,
-  type ShortScene,
-} from "./short-explainer-types.ts";
+import { layoutProblems, layoutShortDiagram } from "./short-explainer-layout.ts";
+import type { ShortDiagram, ShortExplainerSpec, ShortScene } from "./short-explainer-types.ts";
 
 /**
  * 쇼츠형 설명의 "그림-설명 일치" 검사입니다.
@@ -25,7 +20,16 @@ export const SHORT_SCENE_MAX = 9;
 /** 결론 한 줄의 길이 상한(강조 표시 ** 제외). 모바일 두 줄 안에 들어오는 길이입니다. */
 export const SHORT_TAKEAWAY_MAX = 64;
 
-const DEFAULT_W = 92;
+/**
+ * 장면 참조 코드: S-<spec id>-<장면 번호(1부터)>. 예: S-kv-cache-3.
+ * 대화에서 장면을 지목하는 이름이라 spec id는 바꾸지 않고, 사이트 전체에서 유일해야 합니다.
+ */
+export function shortSceneRef(specId: string, sceneIndex: number) {
+  return `S-${specId}-${sceneIndex + 1}`;
+}
+
+/** spec id 형식: 소문자·숫자·하이픈, 끝이 "-숫자"가 아니어야 장면 번호와 헷갈리지 않습니다. */
+export const SHORT_SPEC_ID = /^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$/;
 
 /** 띄어쓰기·가운뎃점·강조 표시·대소문자를 무시하고 비교합니다. */
 export function normalizeShortText(value: string) {
@@ -58,11 +62,6 @@ function geometryIssues(diagram: ShortDiagram, sceneNo: number): ShortExplainerI
   for (const node of diagram.nodes) {
     if (ids.has(node.id)) issues.push({ level: "error", scene: sceneNo, message: `상자 id "${node.id}"가 두 번 있습니다` });
     ids.add(node.id);
-    const w = node.w ?? DEFAULT_W;
-    const h = node.h ?? (node.role ? 40 : 26);
-    if (node.x < 0 || node.y < 0 || node.x + w > SHORT_VIEW_WIDTH || node.y + h > SHORT_VIEW_HEIGHT) {
-      issues.push({ level: "error", scene: sceneNo, message: `상자 "${node.label}"가 그림 영역(${SHORT_VIEW_WIDTH}×${SHORT_VIEW_HEIGHT}) 밖으로 나갑니다` });
-    }
   }
   const refs = [
     ...(diagram.edges ?? []).flatMap((edge) => [edge.from, edge.to]),
@@ -72,10 +71,9 @@ function geometryIssues(diagram: ShortDiagram, sceneNo: number): ShortExplainerI
   for (const ref of refs) {
     if (!ids.has(ref)) issues.push({ level: "error", scene: sceneNo, message: `없는 상자 "${ref}"를 선·점·강조가 가리킵니다` });
   }
-  for (const mark of diagram.marks ?? []) {
-    if (mark.x < 0 || mark.x > SHORT_VIEW_WIDTH || mark.y < 0 || mark.y > SHORT_VIEW_HEIGHT) {
-      issues.push({ level: "error", scene: sceneNo, message: `글씨 "${mark.text}"가 그림 영역 밖입니다` });
-    }
+  // 겹침·넘침·잘림·작은 글자·빈 공간: 컴포넌트가 그리는 배치와 같은 계산으로 검사합니다.
+  for (const problem of layoutProblems(layoutShortDiagram(diagram))) {
+    issues.push({ level: "error", scene: sceneNo, message: problem });
   }
   return issues;
 }
@@ -85,6 +83,9 @@ export function checkShortExplainer(spec: ShortExplainerSpec): ShortExplainerIss
   const count = spec.scenes.length;
   if (count < SHORT_SCENE_MIN || count > SHORT_SCENE_MAX) {
     issues.push({ level: "error", scene: 0, message: `장면 ${count}개 — ${SHORT_SCENE_MIN}~${SHORT_SCENE_MAX}개여야 합니다` });
+  }
+  if (!SHORT_SPEC_ID.test(spec.id)) {
+    issues.push({ level: "error", scene: 0, message: `id "${spec.id}"는 소문자 단어를 하이픈으로 이은 형식이어야 합니다(각 단어는 글자로 시작)` });
   }
   if (!spec.question.trim()) issues.push({ level: "error", scene: 0, message: "질문이 비었습니다" });
 

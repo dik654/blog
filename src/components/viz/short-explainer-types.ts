@@ -6,9 +6,22 @@
  * (scripts/audit-short-explainer.mjs)가 같은 형식을 읽기 때문입니다.
  */
 
-/** 그림 좌표계. 모든 도형은 이 viewBox 안에 있어야 합니다. */
-export const SHORT_VIEW_WIDTH = 360;
-export const SHORT_VIEW_HEIGHT = 210;
+/**
+ * 그림 좌표계. 모든 도형은 이 viewBox 안에 있어야 합니다.
+ * 폭 288은 360px 휴대폰에서 그림이 그려지는 실제 폭(약 292px)에 맞춘 값입니다. 그래서 좌표 1 ≈ 화면 1px이고,
+ * 글자 크기 12 이상이면 가장 좁은 화면에서도 실제 글자가 12px 이상입니다.
+ */
+export const SHORT_VIEW_WIDTH = 288;
+export const SHORT_VIEW_HEIGHT = 216;
+
+/** 상자 기본 크기. 세 칸(SHORT_COL)에 맞춘 폭이고, 높이는 role이 있으면 42, 없으면 28입니다. */
+export const SHORT_NODE_W = 80;
+export const SHORT_NODE_H = 42;
+export const SHORT_NODE_H_PLAIN = 28;
+/** 세 칸 격자의 왼쪽 x(칸 사이 22). 상자를 이 자리에 두면 화살표와 라벨이 들어갈 틈이 남습니다. */
+export const SHORT_COL = [2, 104, 206] as const;
+/** 세 줄 격자의 위쪽 y(줄 사이 43). 줄 사이 틈에 세로 화살표와 라벨이 들어갑니다. */
+export const SHORT_ROW = [2, 87, 172] as const;
 
 /** 상자 색 역할: base 보통, accent 이번 장면의 주인공, store 저장되는 것, muted 배경 정보, warn 함정. */
 export type ShortTone = "base" | "accent" | "store" | "muted" | "warn";
@@ -20,19 +33,25 @@ export interface ShortNode {
   role?: string;
   x: number;
   y: number;
-  /** 기본 92 */
+  /** 기본 SHORT_NODE_W(80) */
   w?: number;
-  /** role이 있으면 기본 40, 없으면 26 */
+  /** role이 있으면 기본 42, 없으면 28 */
   h?: number;
   tone?: ShortTone;
 }
 
-/** 상자 사이 선. label은 선 옆 작은 글씨입니다. */
+/**
+ * 상자 사이 선. label은 선 옆 작은 글씨입니다(가로선은 위, 세로선은 오른쪽).
+ * dir: forward(기본) from→to 화살표, both 양쪽 화살표, none 화살표 없음(관계만 표시할 때).
+ * labelSide: "flip"이면 라벨을 반대편(가로선 아래, 세로선 왼쪽)에 둡니다.
+ */
 export interface ShortEdge {
   from: string;
   to: string;
   label?: string;
   dashed?: boolean;
+  dir?: "forward" | "both" | "none";
+  labelSide?: "flip";
 }
 
 /**
@@ -46,13 +65,15 @@ export interface ShortPulse {
   from: string;
   to: string;
   kind: ShortPulseKind;
-  /** 점을 따라다니지 않고 선 가운데 아래에 한 번 적는 라벨 */
+  /** 점을 따라다니지 않고 선 가운데 옆(가로선 아래, 세로선 왼쪽)에 한 번 적는 라벨 */
   label?: string;
+  /** "flip"이면 라벨을 반대편(가로선 위, 세로선 오른쪽)에 둡니다. */
+  labelSide?: "flip";
   /** 같은 선에 점을 여러 개 띄울 때의 지연(초) */
   delay?: number;
 }
 
-/** 상자 밖의 자유 글씨(축 이름, ×32 같은 반복 표시 등). */
+/** 상자 밖의 자유 글씨(축 이름, ×32 같은 반복 표시 등). y는 글자 줄의 세로 가운데입니다. */
 export interface ShortMark {
   x: number;
   y: number;
@@ -64,7 +85,7 @@ export interface ShortMark {
 /**
  * 확대 단계. 큰 그림의 상자 하나를 확대한 내부 그림일 때 씁니다.
  * path는 위쪽 경로 표시(예: ["모델", "2층", "어텐션"]),
- * origin은 큰 그림에서 확대한 상자의 중심(viewBox 단위)으로, 그 점에서 그림이 커지며 들어옵니다.
+ * origin은 확대해 들어가는 시작점(viewBox 단위, 생략하면 가운데)으로, 그 점에서 그림이 커지며 들어옵니다.
  */
 export interface ShortZoom {
   path: readonly string[];
