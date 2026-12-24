@@ -176,14 +176,18 @@ try {
         for (const message of await measure(page)) report(width, `카드 ${cardId} 기본`, message);
         checks += 1;
         const tabs = await card.locator("[data-map-tier]").all();
-        const below = card.locator("[data-map-answer] > div").last();
-        const belowStart = tabs.length ? await rectOf(below) : undefined;
+        const tabStart = {};
+        for (const tab of tabs) tabStart[await tab.getAttribute("data-map-tier")] = await rectOf(tab);
         for (const tab of tabs) {
           const tier = await tab.getAttribute("data-map-tier");
           await tab.click();
           await page.waitForTimeout(30);
-          const now = await rectOf(below);
-          if (belowStart && moved(belowStart, now) > 1) report(width, `카드 ${cardId}/${tier}`, `(e) 층을 바꿀 때 아래 링크 영역이 ${moved(belowStart, now).toFixed(1)}px 움직임`);
+          // 층 패널은 내용 길이만큼만 차지합니다. 탭 줄이 제자리인지와, 답과 아래 링크 사이에 빈 공간이 없는지를 봅니다.
+          const tabNow = await rectOf(tab);
+          if (tabStart[tier] && moved(tabStart[tier], tabNow) > 1) report(width, `카드 ${cardId}/${tier}`, `(e) 층을 바꿀 때 탭이 ${moved(tabStart[tier], tabNow).toFixed(1)}px 움직임`);
+          const panel = await rectOf(card.locator(`[data-map-panel="${tier}"]`));
+          const lastChild = await card.locator(`[data-map-panel="${tier}"] > *`).last().evaluate((el) => { const r = el.getBoundingClientRect(); return r.bottom + window.scrollY; });
+          if (panel.top + panel.height - lastChild > 48) report(width, `카드 ${cardId}/${tier}`, `(e) 층 패널 안 빈 공간 ${(panel.top + panel.height - lastChild).toFixed(0)}px`);
           for (const message of await measure(page)) report(width, `카드 ${cardId}/${tier}`, message);
           checks += 1;
         }

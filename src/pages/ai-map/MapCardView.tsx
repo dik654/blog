@@ -127,7 +127,7 @@ export default function MapCardView({
             </div>
           ) : null}
 
-          <div className="mt-3 grid">
+          <div className="mt-3">
             {tiers.map((tier) => {
               const content = card.tiers[tier];
               if (!content) return null;
@@ -140,7 +140,8 @@ export default function MapCardView({
                   aria-labelledby={tiers.length > 1 ? `${baseId}-tab-${tier}` : undefined}
                   aria-hidden={hidden}
                   inert={hidden}
-                  className={`min-w-0 [grid-area:1/1] ${hidden ? "invisible" : ""}`}
+                  hidden={hidden}
+                  className="min-w-0"
                   data-map-panel={tier}
                 >
                   <div className="mb-2 flex justify-end">
