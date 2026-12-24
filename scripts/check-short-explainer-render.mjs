@@ -62,6 +62,7 @@ function inspectScenes({ minSvg, minHtml, minControls, minButton, minFill, maxOf
     return clip(-dx, l.x1 - x0) && clip(dx, x1 - l.x1) && clip(-dy, l.y1 - y0) && clip(dy, y1 - l.y1) && t0 <= t1;
   };
   for (const fig of document.querySelectorAll('figure[data-viz="short-explainer"]')) {
+    if (fig.closest('#noscript-article')) continue; // 화면에 안 보이는 no-script 사본
     const id = fig.dataset.shortId;
     fig.querySelectorAll("svg[role=img]").forEach((svg, sceneIndex) => {
       const where = `${id} 장면 ${sceneIndex + 1}`;
@@ -182,7 +183,8 @@ for (const width of WIDTHS) {
   if (docWidth > width) issues.push(`페이지가 가로로 넘칩니다(scrollWidth ${docWidth} > ${width})`);
 
   // 장면 넘김·참조 코드 복사 때 카드 높이와 조작 버튼 위치가 고정되는지
-  const figs = await page.$$('figure[data-viz="short-explainer"]');
+  // no-script 본문(#noscript-article)에 들어 있는 같은 그림은 화면에 보이지 않으므로 뺍니다.
+  const figs = await page.$$('figure[data-viz="short-explainer"]:not(#noscript-article *)');
   let scenes = 0;
   for (const fig of figs) {
     const id = await fig.getAttribute("data-short-id");

@@ -490,6 +490,11 @@
       "route": "cloud/network-fault-isolation",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "ai/agent-prompt-cache-and-cost",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#에이전트-16장-다시-쓰기-2026-12-24"
     }
   ]
 }

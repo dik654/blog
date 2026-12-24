@@ -659,7 +659,6 @@ export const AI_BOOK: CategoryBook = {
       ],
       // 새 글을 등록하면 아래 주석의 장 id 자리에 한 줄로 넣습니다.
       //  - agent-reasoning-and-tools      → reasoning-with-tools 본문 첫 줄 (지금 본문은 가장 가까운 기존 글)
-      //  - agent-prompt-cache-and-cost    → cache-and-cost 본문 첫 줄
       //  - mcp-authorization, mcp-extensions-tasks-apps → mcp 더 읽기
       //  - a2a-protocol-basics            → delegation 뒤에 새 장(id: a2a, requires: mcp·delegation). 지금은 글이 없어 장을 두지 않았습니다.
       //  - computer-and-browser-use       → prompt-injection 뒤에 새 장(id: computer-use, requires: agent-loop·approval-sandbox·prompt-injection)
@@ -727,7 +726,7 @@ export const AI_BOOK: CategoryBook = {
               title: "창의 예산: 토큰·위치·캐시",
               summary: "같은 앞부분을 다시 내지 않게 배치하고 비용이 어디서 나오는지 보기",
               requires: ["context-window"],
-              source: list(["context-window-optimization"], [], ["claw-api-client"]),
+              source: list(["agent-prompt-cache-and-cost"], ["context-window-optimization"], ["claw-api-client"]),
             },
             {
               id: "many-tools",

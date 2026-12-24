@@ -4813,8 +4813,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LLM inference context state",
     definition:
-      "한 번의 generation에서 model이 실제로 읽는 system instruction·user request·examples·retrieved data·message/tool history의 token 집합이며 model weight나 외부 저장소 자체와 구분됩니다.",
-    canonicalHref: "/cs/ai/context-engineering#overview",
+      "한 번의 generation에서 model이 실제로 읽는 system instruction·tool definition·message/tool result 이력과 그 요청의 출력이 차지하는 token 집합이며, model weight나 외부 저장소 자체와 구분됩니다. 에이전트 루프에서는 매 요청에 이 전부를 다시 보냅니다.",
+    canonicalHref: "/cs/ai/context-engineering#black-box",
   },
   "context-curation-lifecycle": {
     id: "context-curation-lifecycle",
@@ -4822,7 +4822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Context selection · injection · compaction · isolation",
     definition:
-      "가능한 정보 전체에서 현재 run에 필요한 항목을 고르고, source와 우선순위를 보존해 주입하며, 오래된 상태를 압축하고 서로 오염되면 안 되는 범위를 격리하는 lifecycle입니다.",
+      "가능한 정보 전체에서 현재 run에 필요한 항목을 고르고, source와 우선순위를 보존해 주입하며, 오래된 상태를 지우거나 요약하거나 다른 창에 맡겨 덜어 내고, 서로 오염되면 안 되는 범위를 격리하는 lifecycle입니다.",
     canonicalHref: "/cs/ai/context-engineering#curation",
   },
   "instruction-data-enforcement-boundary": {
@@ -45163,6 +45163,86 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     definition:
       "모델이 도구를 고르고 호출하는 근거가 정의의 설명이므로 설명을 프롬프트로 설계한다는 관점입니다. 도구를 작업 단위로 묶고, 응답을 짧고 의미 있게 돌려주고, 오류에 다음 행동을 적는 세 가지를 기준으로 삼습니다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#description-prompt",
+  },
+  "tool-result-clearing": {
+    id: "tool-result-clearing",
+    kind: "method",
+    domain: "computer-science",
+    label: "오래된 도구 결과 지우기",
+    aliases: ["Tool result clearing", "Context editing"],
+    definition:
+      "입력이 발동선을 넘으면 가장 오래된 도구 결과의 내용을 시간 순서로 표시 글로 바꾸고 최근 몇 개와 호출 기록은 남기는 컨텍스트 편집입니다. 요약보다 가볍지만 지운 내용은 모델이 다시 볼 수 없고 캐시된 앞부분을 무효로 만듭니다.",
+    canonicalHref: "/cs/ai/context-engineering#clearing",
+  },
+  "compaction-vs-clean-restart": {
+    id: "compaction-vs-clean-restart",
+    kind: "concept",
+    domain: "computer-science",
+    label: "압축과 깨끗한 재시작",
+    aliases: ["Compaction vs context reset", "Clean restart handoff"],
+    definition:
+      "압축은 같은 에이전트가 요약을 안고 이어 가므로 연속성은 지키지만 깨끗한 시작은 아니고 요약이 빠뜨린 결정은 되돌릴 수 없습니다. 창을 비우고 구조화한 인계 문서로 새 에이전트에 넘기는 재시작은 모델에 따라 필요하거나 불필요해져 다시 재야 합니다.",
+    canonicalHref: "/cs/ai/context-engineering#what-compaction-loses",
+  },
+  "just-in-time-context-loading": {
+    id: "just-in-time-context-loading",
+    kind: "method",
+    domain: "computer-science",
+    label: "식별자만 들고 필요할 때 읽기",
+    aliases: ["Just-in-time context retrieval", "Lightweight identifiers"],
+    definition:
+      "내용 전체를 창에 싣는 대신 파일 경로·저장된 질의·링크 같은 가벼운 식별자만 들고 있다가 필요할 때 도구로 내용을 불러오는 방식입니다. 창에 실리는 양은 줄지만 읽을 때마다 도구 호출이 한 번 더 듭니다.",
+    canonicalHref: "/cs/ai/context-engineering#just-in-time",
+  },
+  "large-window-context-rot": {
+    id: "large-window-context-rot",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "큰 창의 회상 저하와 요청별 비용",
+    aliases: ["Context rot", "Long context degradation"],
+    definition:
+      "창이 넘치지 않아도 토큰이 늘수록 정확도와 회상이 떨어진다는 현상(context rot)과, 매 요청이 창 전체를 다시 내므로 입력 비용이 요청 수에 따라 쌓이는 점을 묶어, 큰 창에서도 덜어 내기가 필요한 이유를 설명합니다. 문서는 저하의 크기를 수치로 주지 않습니다.",
+    canonicalHref: "/cs/ai/context-engineering#big-window",
+  },
+  "agent-prompt-cache-prefix-match": {
+    id: "agent-prompt-cache-prefix-match",
+    kind: "concept",
+    domain: "computer-science",
+    label: "에이전트 루프의 프롬프트 캐시 앞부분 일치",
+    aliases: ["Prompt caching (API)", "Cache breakpoint"],
+    definition:
+      "API 사용자가 요청에 표시해 두면 제공사가 도구 정의, 시스템 지시, 메시지 순서의 앞부분 중 표시한 블록까지가 한 글자도 다르지 않을 때만 재사용해 읽기 값으로 계산하는 방식입니다. 에이전트 루프는 매 턴 기록 전체를 다시 보내므로 앞부분이 안 바뀌는 한 40턴의 입력 값이 크게 줄어듭니다.",
+    canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#black-box",
+  },
+  "agent-prompt-cache-breakeven": {
+    id: "agent-prompt-cache-breakeven",
+    kind: "method",
+    domain: "computer-science",
+    label: "프롬프트 캐시 쓰기·읽기 배수와 손익분기",
+    aliases: ["Cache write/read multiplier break-even", "Cache TTL choice"],
+    definition:
+      "캐시는 쓸 때 기본 입력값의 1.25배(5분 수명) 또는 2배(1시간 수명), 읽을 때 0.1배를 낸다는 값으로 앞부분 P가 r번 재사용될 때 1.25 + 0.1r < 1 + r, 2 + 0.1r < 1 + r을 풀어 5분은 1번, 1시간은 2번 읽혀야 이득이라고 정하는 계산입니다. 수명은 턴 사이 간격이 5분을 넘는지로 고릅니다.",
+    canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#breakeven",
+  },
+  "agent-prompt-cache-invalidation-layout": {
+    id: "agent-prompt-cache-invalidation-layout",
+    kind: "method",
+    domain: "computer-science",
+    label: "프롬프트 캐시 무효화 범위와 고정에서 가변 순서의 창 배치",
+    aliases: ["Cache invalidation order", "Tools-system-messages prefix order"],
+    definition:
+      "도구 정의가 바뀌면 지시와 메시지까지, 지시가 바뀌면 메시지까지, tool_choice·이미지·thinking·effort가 바뀌면 메시지가 무효가 되고 메시지 앞쪽 수정은 그 이후를 잃는 규칙입니다. 그래서 도구와 지시를 고정해 앞에 두고 시각 같은 가변 값은 맨 뒤에 둡니다.",
+    canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#what-breaks",
+  },
+  "agent-cost-levers-tier-effort": {
+    id: "agent-cost-levers-tier-effort",
+    kind: "concept",
+    domain: "computer-science",
+    label: "모델 계층 섞기와 effort 비용 조절",
+    aliases: ["Mixed model tiers", "Effort parameter", "Advisor tool"],
+    definition:
+      "상위 모델이 지휘하고 작은 모델이 하위 작업을 맡거나 실행 모델이 막힐 때 상위 모델에 자문하는 구성, 그리고 모든 출력 토큰의 양을 조절하는 effort 설정으로 캐시와 별개로 비용을 조절하는 손잡이입니다. 대화 중 최상위 effort를 바꾸면 캐시가 깨질 수 있어 처음에 정해 고정하는 것이 권고입니다.",
+    canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#model-tiers",
   },
 };
 
@@ -91531,6 +91611,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚습니다." },
   { from: "tool-calling-lifecycle", to: "tool-description-as-prompt", relation: "extends", reason: "정의의 설명이 모델이 도구를 고르는 근거라는 점에서 설명 쓰기를 프롬프트 설계로 이어서 다룹니다." },
   { from: "tool-description-as-prompt", to: "tool-context-cost", relation: "constrains", reason: "설명과 응답이 길어질수록 요청마다 입력 token이 늘어 설계가 비용 한도 안에서 이뤄져야 합니다." },
+  { from: "context-curation-lifecycle", to: "tool-result-clearing", relation: "extends", reason: "덜어 내기의 가장 가벼운 수단으로 오래된 도구 결과 지우기를 세부로 이어서 다룹니다." },
+  { from: "tool-result-clearing", to: "compaction-vs-clean-restart", relation: "contrasts", reason: "지우기는 결과 내용만 바꾸고 압축은 대화를 요약으로 바꾸며 잃는 것과 되돌릴 수 있는 정도가 다릅니다." },
+  { from: "just-in-time-context-loading", to: "context-curation-lifecycle", relation: "extends", reason: "이미 실린 것을 덜어 내는 수단과 달리 처음부터 덜 싣는 선택이어서 같은 순환의 앞쪽을 넓힙니다." },
+  { from: "large-window-context-rot", to: "context-curation-lifecycle", relation: "prerequisite", reason: "큰 창에서도 회상 저하와 요청별 비용이 남는다는 점이 덜어 내기가 필요한 이유가 됩니다." },
+  { from: "agent-observation-action-loop", to: "agent-prompt-cache-prefix-match", relation: "enables", reason: "루프가 매 턴 기록 전체를 다시 보내기 때문에 같은 앞부분을 재사용하는 캐시가 값을 줄이는 자리가 생깁니다." },
+  { from: "tool-context-cost", to: "agent-prompt-cache-prefix-match", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를 읽기 값으로 낮추는 방법이 앞부분 캐시입니다." },
+  { from: "agent-prompt-cache-prefix-match", to: "agent-prompt-cache-breakeven", relation: "prerequisite", reason: "앞부분 일치 재사용의 쓰기·읽기 구조를 알아야 몇 번 읽혀야 이득인지 계산할 수 있습니다." },
+  { from: "agent-prompt-cache-breakeven", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "읽힘이 수명 안에 이어진다는 가정을 깨는 변경의 범위를 정리해 창 배치 규칙으로 닫습니다." },
+  { from: "agent-prompt-cache-invalidation-layout", to: "agent-cost-levers-tier-effort", relation: "constrains", reason: "모델 변경과 effort 변경도 캐시를 깰 수 있어 비용 손잡이를 고르는 범위를 제한합니다." },
+  { from: "automatic-prefix-cache-scope", to: "agent-prompt-cache-prefix-match", relation: "contrasts", reason: "서버 내부의 KV 재사용과 API 사용자가 표시하고 청구서로 보는 프롬프트 캐시를 구분합니다." },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

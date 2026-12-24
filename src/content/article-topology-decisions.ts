@@ -4778,6 +4778,24 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 10.0.10.25/24·10.0.10.1·203.0.113.10·app.example.com, MTU 1500·1400과 MSS 1460·1360, ping -s 1372 통과·1373과 1472 실패, SYN 재전송 1·2·4·8·16·32초와 127초, mtr 중간 60%·목적지 0%를 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/context-engineering": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "40턴으로 길어진 한 작업의 창을 장부로 세고 지우기·요약·식별자·큰 창으로 이어서 보는 글이다. 같은 60,954토큰 장부를 절마다 다시 쓰므로 나누면 같은 사례를 두 번 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 고정 954, 턴당 1,500(300+1,200), 40턴 뒤 60,954와 도구 결과 48,000, 지운 뒤 17,294, 요약 뒤 3,954(최근 3턴 포함 8,454), 식별자 120·2,520, 1M 창 667번째 턴을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/agent-prompt-cache-and-cost": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "40턴짜리 한 작업의 입력 합계를 캐시 없이와 있을 때로 나란히 계산하고, 같은 숫자로 손익분기·수명·무효화·압축을 이어 가는 글이라 나누면 같은 사례를 다시 세워야 한다. 서버 안의 KV 재사용과 창에 넣을 내용은 각각 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 고정 앞부분 954, 턴마다 1,500, 입력 합 1,268,160, 5분 수명 환산 196,913.1, 1시간 수명 242,628.6, 21번째 요청 40,567.5 대 4,970.4, 압축 6,470.4 대 8,220.4를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -5485,4 +5503,6 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "cloud/network-fault-isolation": "6a6b446ef15a0815",
   "cloud/ops-automation-partial-failure": "0059945389a0ae68",
   "cloud/server-bringup-raid-lvm": "0c28af31313d3dcd",
+  "ai/agent-prompt-cache-and-cost": "226ef8ef75f04d2a",
+  "ai/context-engineering": "c468b4ec3b6940ba",
 };

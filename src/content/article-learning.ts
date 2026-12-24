@@ -53736,242 +53736,84 @@ export const ARTICLE_LEARNING: Readonly<
     ],
   },
   "ai/context-engineering": {
-    entryLevel: true,
     entryNote:
-      "Context window·RAG·memory를 모른다고 가정하고 model weight·외부 store·이번 request token을 구분하는 데서 시작합니다.",
+      "1·2장의 실패한 테스트 고치기가 40턴으로 길어진 장면에서, 다음 요청의 창에 무엇이 얼마나 들어 있고 무엇부터 덜어 내는지를 같은 숫자로 따라갑니다.",
     coreIdea:
-      "Context engineering은 저장된 정보 전체를 prompt에 넣는 일이 아니라, 현재 generation이 읽을 후보를 선택하고 역할과 source를 보존해 token state로 직렬화하며 오래된 state를 compact·isolate하는 lifecycle입니다.",
-    assumedKnowledge: [],
+      "창은 매 턴 통째로 다시 보내는 상태이고 40턴 뒤 60,954토큰의 79%가 도구 결과입니다. 덜어 내는 수단은 오래된 결과 지우기, 요약으로 바꾸기, 다른 창에 맡기기이며 각각 크기와 잃는 것이 다릅니다. 압축은 깨끗한 재시작이 아니고, 식별자만 들고 읽는 방식은 처음부터 덜 싣습니다. 큰 창도 회상과 비용 때문에 관리가 필요합니다.",
+    assumedKnowledge: [
+      { id: "agent-observation-action-loop", role: "호출마다 기록 전체를 다시 보내는 루프 구조를 전제로 창이 매 턴 통째로 실린다고 말합니다." },
+      { id: "tool-context-cost", role: "도구 정의 600에 안내 354를 더한 954토큰을 고정 앞부분으로 재사용합니다." },
+    ],
     introducedHere: [
-      {
-        id: "llm-inference-context-state",
-        role: "Model weight·외부 store·현재 request token state를 구분합니다.",
-      },
-      {
-        id: "context-curation-lifecycle",
-        role: "Select·inject·compact·isolate를 반복 lifecycle로 연결합니다.",
-      },
+      { id: "llm-inference-context-state", role: "창을 시스템 지시·도구 정의·모델 출력·도구 결과 네 덩어리의 40턴 장부 60,954토큰으로 셉니다." },
+      { id: "context-curation-lifecycle", role: "덜어 내는 세 수단을 같은 사례의 크기와 잃는 것으로 비교해 고르는 기준을 세웁니다." },
+      { id: "tool-result-clearing", role: "최근 3개만 남기고 37개를 지워 60,954가 17,294토큰이 되는 계산과 발동선·캐시 대가를 정의합니다." },
+      { id: "compaction-vs-clean-restart", role: "요약 3,954토큰의 연속성과 빠진 결정, 창을 비우는 재시작과의 차이를 가릅니다." },
+      { id: "just-in-time-context-loading", role: "파일 12개를 식별자 120토큰으로 들고 둘만 읽어 2,520토큰이 되는 방식을 정의합니다." },
+      { id: "large-window-context-rot", role: "1M 창에서 667번째 턴에야 넘치는데도 회상과 비용 때문에 덜어 내야 하는 이유를 가릅니다." },
     ],
     conceptExplanations: [
       {
         id: "llm-inference-context-state",
-        sectionId: "overview",
-        intuition:
-          "책장 전체가 외부 store라면 이번 답을 위해 책상 위에 펼친 몇 장만 inference context입니다.",
-        workedExample:
-          "Policy store 100만 token 중 selector가 v7 section 4k와 tool receipt 2k를 골라 직렬화하면 model이 직접 읽는 external evidence는 6k입니다.",
-        boundary:
-          "Store에 존재하거나 embedding된 정보는 context에 serialize되기 전까지 현재 generation이 직접 읽지 않습니다.",
+        sectionId: "black-box",
+        intuition: "모델이 호출 사이에 기억하지 않아 내 코드가 기록 전부를 매번 다시 보내고, 그 요청에 실린 것이 이번 답의 창입니다.",
+        workedExample: "고정 954에 모델 출력 12,000과 도구 결과 48,000을 더한 60,954토큰이 40턴 뒤 다음 요청의 입력이고, 도구 결과의 몫이 78.7%입니다.",
+        boundary: "저장소나 디스크에 있는 정보는 요청에 실리기 전까지 창이 아니고, 숫자는 설명용 가정입니다.",
       },
       {
         id: "context-curation-lifecycle",
         sectionId: "curation",
-        intuition:
-          "자료를 고르고 표지를 붙여 책상에 놓고, 오래된 일지는 핵심 상태만 남기고, 다른 tenant 문서는 별도 방에 두는 과정입니다.",
-        workedExample:
-          "현재 ticket·최신 policy를 선택하고 instruction/data로 구획해 주입하며 tool 원문은 artifact receipt로 줄이고 tenant history를 분리합니다.",
-        boundary:
-          "Token을 줄이는 것 자체가 목표가 아니며 objective·decision·unresolved·artifact·next action을 잃으면 compaction 실패입니다.",
+        intuition: "덜어 내는 세 수단은 지우기, 요약, 다른 창에 맡기기이고 같은 40턴 창에서 남는 크기와 잃는 것이 다릅니다.",
+        workedExample: "40턴 창은 지우면 17,294, 요약하면 3,954(최근 3턴 원문까지 8,454), 탐색을 맡기면 주 창에 요약 1,500만 더해집니다.",
+        boundary: "싣기 전의 권한 경계와 출처 확인은 다른 글의 몫이고, 세 수단의 크기는 가정한 표시 글·요약 크기에 따라 달라집니다.",
+      },
+      {
+        id: "tool-result-clearing",
+        sectionId: "clearing",
+        intuition: "읽고 난 파일 전문 같은 도구 결과는 쓸모가 빨리 줄어서 내용만 표시 글로 바꿔도 모델 출력과 호출 기록으로 흐름이 이어집니다.",
+        workedExample: "최근 3개를 두면 37개가 지워져 60,954에서 44,400을 빼고 740을 더한 17,294토큰이 되고, 기본 발동선 100,000은 68번째 요청에서 처음 넘습니다.",
+        boundary: "지운 내용은 모델이 다시 볼 수 없어 도구를 다시 불러야 하고 캐시된 앞부분이 무효가 되므로 지울 값어치가 있을 때만 적용합니다.",
+      },
+      {
+        id: "compaction-vs-clean-restart",
+        sectionId: "what-compaction-loses",
+        intuition: "압축은 같은 에이전트가 요약을 안고 계속하므로 이어지지만 새로 시작하는 것은 아니어서 요약이 놓친 결정은 뒤에서 어긋납니다.",
+        workedExample: "6턴째의 반올림 유지 결정이 요약 3,000토큰에서 빠지면 3,954토큰 창에서는 보이지 않으므로, 결정을 메모 파일에 적고 필요할 때 읽게 합니다.",
+        boundary: "재시작이 늘 낫다는 뜻이 아니라 한 모델에서 필요했던 재시작이 다음 모델에서 사라졌다는 보고이며, 모델마다 다시 재야 합니다.",
+      },
+      {
+        id: "just-in-time-context-loading",
+        sectionId: "just-in-time",
+        intuition: "내용 전체 대신 파일 경로 같은 가벼운 식별자만 창에 두고 필요한 순간에 도구로 읽으면 처음부터 덜 싣게 됩니다.",
+        workedExample: "파일 12개의 전문은 12×1,200으로 14,400토큰이고 식별자만 들면 12×10으로 120토큰, 둘만 읽으면 2,520토큰입니다.",
+        boundary: "읽을 때마다 도구 호출이 한 번 더 들고 무엇을 읽을지 모델이 골라야 하며, 이 비용의 크기는 이 글이 재지 않았습니다.",
+      },
+      {
+        id: "large-window-context-rot",
+        sectionId: "big-window",
+        intuition: "창이 넘치지 않아도 길수록 회상이 떨어지고 매 요청이 창 전체의 값을 다시 치르므로 큰 창이 관리를 없애지는 않습니다.",
+        workedExample: "60,954토큰은 1M의 6%이고 667번째 턴에야 넘치지만, 마흔 번의 입력 합은 1,208,160토큰입니다.",
+        boundary: "문서는 저하의 크기를 수치로 주지 않아 몇 토큰부터 얼마나 떨어진다고 말할 수 없고 요금은 모델마다 가격표를 봐야 합니다.",
       },
     ],
     conceptStages: [
-      {
-        label: "Distinguish",
-        relation: "Weight·store·candidate·serialized context 구분",
-        concepts: ["llm-inference-context-state"],
-      },
-      {
-        label: "Select",
-        relation: "Task·authorization·freshness로 candidate 선택",
-        concepts: ["llm-inference-context-state", "context-curation-lifecycle"],
-      },
-      {
-        label: "Serialize",
-        relation:
-          "Instruction·user·evidence·history·tool result의 역할과 순서 보존",
-        concepts: ["context-curation-lifecycle"],
-      },
-      {
-        label: "Maintain",
-        relation: "Select·inject·compact·isolate lifecycle 반복",
-        concepts: ["context-curation-lifecycle"],
-      },
+      { label: "01 창의 구성과 장부", relation: "창이 매 턴 통째로 가는 네 덩어리임을 60,954토큰으로 셉니다.", concepts: ["llm-inference-context-state"] },
+      { label: "02 도구 결과 지우기", relation: "가장 가벼운 수단의 계산과 대가를 봅니다.", concepts: ["tool-result-clearing"] },
+      { label: "03 요약과 재시작", relation: "압축이 주는 연속성과 잃는 것, 재시작과의 차이를 가릅니다.", concepts: ["compaction-vs-clean-restart"] },
+      { label: "04 덜 싣기", relation: "식별자만 들고 필요할 때 읽는 방식을 셉니다.", concepts: ["just-in-time-context-loading"] },
+      { label: "05 수단 고르기와 큰 창", relation: "세 수단을 비교하고 큰 창에서도 필요한 이유를 가립니다.", concepts: ["context-curation-lifecycle", "large-window-context-rot"] },
     ],
     exercises: [
-      {
-        level: "basic",
-        question:
-          "Model weight·external store·context candidate·inference context를 구분하라.",
-        answerChecklist: [
-          "weight=trained parameter",
-          "store=external",
-          "candidate not yet read",
-          "serialized tokens",
-          "current generation",
-          "direct access boundary",
-        ],
-        requiredConcepts: ["llm-inference-context-state"],
-        sectionId: "overview",
-      },
-      {
-        level: "basic",
-        question:
-          "Policy store에 문서가 있어도 model이 현재 답에서 모를 수 있는 세 경로를 쓰라.",
-        answerChecklist: [
-          "retrieval miss",
-          "selector exclusion",
-          "ACL rejection",
-          "serialization",
-          "not automatic memory",
-        ],
-        requiredConcepts: ["llm-inference-context-state"],
-        sectionId: "overview",
-      },
-      {
-        level: "basic",
-        question:
-          "Store→select→serialize→generation 흐름에서 각 단계의 input과 output을 쓰라.",
-        answerChecklist: [
-          "candidate store",
-          "task",
-          "authorization",
-          "freshness",
-          "selected fragments",
-          "ordered messages",
-          "tokens",
-        ],
-        requiredConcepts: [
-          "llm-inference-context-state",
-          "context-curation-lifecycle",
-        ],
-        sectionId: "context-state",
-      },
-      {
-        level: "basic",
-        question:
-          "Select·inject·compact·isolate를 고객지원 agent 사례에 적용하라.",
-        answerChecklist: [
-          "current ticket",
-          "latest policy",
-          "labeled injection",
-          "artifact receipt",
-          "state summary",
-          "tenant isolation",
-        ],
-        requiredConcepts: ["context-curation-lifecycle"],
-        sectionId: "curation",
-      },
-      {
-        level: "basic",
-        question:
-          "Context를 짧게 만드는 것과 high-signal context를 만드는 차이를 설명하라.",
-        answerChecklist: [
-          "not length alone",
-          "required evidence",
-          "distractor",
-          "provenance",
-          "task evaluation",
-          "recall",
-        ],
-        requiredConcepts: ["context-curation-lifecycle"],
-        sectionId: "curation",
-      },
-      {
-        level: "basic",
-        question:
-          "Instruction·retrieved data·working state·tool result를 serialization 순서와 label로 배치하라.",
-        answerChecklist: [
-          "instruction role",
-          "user task",
-          "evidence label",
-          "state",
-          "typed tool result",
-          "source identity",
-        ],
-        requiredConcepts: ["llm-inference-context-state"],
-        sectionId: "context-state",
-      },
-      {
-        level: "advanced",
-        question:
-          "같은 store에서 tenant A request context를 만드는 selector contract를 설계하라.",
-        answerChecklist: [
-          "tenant identity",
-          "ACL",
-          "task relevance",
-          "freshness",
-          "reject path",
-          "audit receipt",
-          "no cross-tenant history",
-        ],
-        requiredConcepts: ["context-curation-lifecycle"],
-        sectionId: "curation",
-      },
-      {
-        level: "advanced",
-        question:
-          "Context에 들어온 fragment가 거짓일 수 있는 이유와 이후 검증 owner를 쓰라.",
-        answerChecklist: [
-          "serialization not truth",
-          "source trust",
-          "citation support",
-          "runtime validator",
-          "provenance route",
-          "conflict rule",
-        ],
-        requiredConcepts: ["llm-inference-context-state"],
-        sectionId: "boundary",
-      },
-      {
-        level: "advanced",
-        question:
-          "긴 tool output을 compact할 때 summary와 artifact에 각각 남길 필드를 나누라.",
-        answerChecklist: [
-          "objective",
-          "decision",
-          "unresolved",
-          "next action",
-          "artifact URI",
-          "digest",
-          "source",
-          "resume test",
-        ],
-        requiredConcepts: ["context-curation-lifecycle"],
-        sectionId: "curation",
-      },
-      {
-        level: "advanced",
-        question:
-          "Context failure를 권한·provenance·memory·capacity route로 분류하는 triage를 만들라.",
-        answerChecklist: [
-          "instruction/data/runtime",
-          "source/version",
-          "state lifetime",
-          "compaction",
-          "token budget",
-          "position utilization",
-          "cache boundary",
-        ],
-        requiredConcepts: ["context-curation-lifecycle"],
-        sectionId: "boundary",
-      },
-    ],
-    papers: [
-      {
-        title: "Anthropic — Effective context engineering for AI agents",
-        href: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-        problem:
-          "긴 horizon agent에서 system·tool·retrieved data·history가 쌓일 때 유한 context의 signal을 유지하는 문제",
-        contribution:
-          "Context를 inference token state로 정의하고 just-in-time retrieval·compaction·structured note를 설명",
-        assumptions:
-          "2025년 공개된 Anthropic product·customer experience와 당시 model/tool 조건",
-        evidenceScope:
-          "공식 engineering guide의 설계 rationale와 product pattern",
-        notClaim:
-          "모든 model·task에서 같은 구성·성능이나 정량 attention budget이 보장된다는 뜻은 아님",
-        sectionId: "paper-anthropic-context-engineering",
-      },
+      { level: "basic", question: "고정 앞부분 954토큰에 턴마다 모델 출력 300과 도구 결과 1,200토큰이 쌓일 때 40턴 뒤 다음 요청의 입력과 도구 결과의 몫을 구하세요.", answerChecklist: ["954+40×1,500=60,954", "도구 결과 48,000", "몫 약 79%", "가정 사례"], sectionId: "small-case", requiredConcepts: ["llm-inference-context-state"] },
+      { level: "basic", question: "창에 들어가는 것 네 덩어리를 말하고, 저장소에 있는 정보가 창에 있는 것과 어떻게 다른지 설명하세요.", answerChecklist: ["시스템 지시·도구 정의·모델 출력·도구 결과", "요청에 실려야 창", "매 턴 통째로 다시 보냄"], sectionId: "black-box", requiredConcepts: ["llm-inference-context-state"] },
+      { level: "basic", question: "최근 3개를 남기고 37개의 도구 결과를 20토큰 표시 글로 바꾸면 창이 몇 토큰이 되는지 계산하세요.", answerChecklist: ["60,954−37×1,200+37×20", "17,294토큰", "호출 기록은 남음"], sectionId: "clearing", requiredConcepts: ["tool-result-clearing"] },
+      { level: "basic", question: "요약 3,000토큰으로 대화를 바꾸면 새 창은 몇 토큰이고, 최근 3턴을 원문으로 남기면 얼마인가요?", answerChecklist: ["954+3,000=3,954", "4,500을 더해 8,454", "요약 호출은 60,954를 입력으로 읽음"], sectionId: "compaction", requiredConcepts: ["compaction-vs-clean-restart"] },
+      { level: "basic", question: "파일 12개를 전문으로 읽을 때와 식별자만 들고 둘만 읽을 때의 토큰을 비교하세요.", answerChecklist: ["12×1,200=14,400", "12×10=120", "120+2×1,200=2,520"], sectionId: "just-in-time", requiredConcepts: ["just-in-time-context-loading"] },
+      { level: "basic", question: "덜어 내는 세 수단과 40턴 사례에서 각각 남는 창의 크기를 나열하세요.", answerChecklist: ["지우기 17,294", "요약 3,954(최근 3턴 포함 8,454)", "맡기기 주 창에 1,500", "도구 결과부터"], sectionId: "curation", requiredConcepts: ["context-curation-lifecycle"] },
+      { level: "advanced", question: "문서 기본 발동선 100,000에서 지우기가 처음 걸리는 요청 번호를 이 사례에서 구하고, 40턴째에 줄이려면 무엇을 바꿔야 하는지 설명하세요.", answerChecklist: ["954+(k−1)×1,500>100,000", "68번째 요청, 입력 101,454", "발동선을 작업 길이에 맞춰 낮춤", "지우면 캐시된 앞부분이 무효"], sectionId: "clearing", requiredConcepts: ["tool-result-clearing", "tool-context-cost"] },
+      { level: "advanced", question: "요약이 6턴째 결정을 빠뜨렸을 때 어떤 일이 생기고, 요약 지시문과 메모 파일과 재시작은 각각 이를 어떻게 막는지 비교하세요.", answerChecklist: ["요약은 쓰는 쪽이 고름", "instructions가 기본 지시문을 대체", "결정을 파일에 적음", "재시작은 인계 문서, 모델마다 필요성이 다름", "압축된 메시지는 따로 저장해야 복구"], sectionId: "what-compaction-loses", requiredConcepts: ["compaction-vs-clean-restart"] },
+      { level: "advanced", question: "식별자 방식이 항상 낫지 않은 이유를 대가 두 가지로 설명하고, 파일 12개 중 6개를 읽어야 하면 창이 몇 토큰인지 구하세요.", answerChecklist: ["읽을 때마다 도구 호출 한 번", "무엇을 읽을지 모델이 골라야 함", "120+6×1,200=7,320", "전문 14,400과 비교"], sectionId: "just-in-time", requiredConcepts: ["just-in-time-context-loading", "agent-observation-action-loop"] },
+      { level: "advanced", question: "1M 창에서 이 사례가 몇 번째 턴에 넘치는지 구하고, 그런데도 40턴째에 덜어 내야 하는 이유 세 가지를 문서 근거와 함께 쓰세요.", answerChecklist: ["954+666×1,500=999,954, 667번째 턴", "context rot, 수치는 문서에 없음", "마흔 번 입력 합 1,208,160", "한계 근처 행동이 모델마다 다름"], sectionId: "big-window", requiredConcepts: ["large-window-context-rot", "llm-inference-context-state"] },
     ],
   },
   "ai/context-instruction-boundaries": {
@@ -276581,6 +276423,151 @@ export const ARTICLE_LEARNING: Readonly<
       { level: "advanced", question: "연결은 열리는데 curl -v가 첫 인사 뒤에 멈춥니다. 전날 회선 교체가 있었습니다. 원인 가설과 확인 명령, 내 쪽에서 할 수 있는 조치를 쓰세요.", answerChecklist: ["새 구간 MTU가 작고 '쪼개야 함' ICMP가 막힘", "ping -M do -s 1472 실패, -s 1372 성공으로 상한 확인", "경계 장비에서 SYN의 MSS를 1360으로 고쳐 씀", "ICMP 허용은 남의 방화벽이면 손댈 수 없음"], sectionId: "mtu", requiredConcepts: ["pmtud-black-hole-mss-clamp", "icmp-echo-success-coverage-limit"] },
       { level: "advanced", question: "클라이언트는 SYN을 보냈다고 하고 서버는 받지 못했다고 합니다. 캡처를 어디에 어떤 조건으로 걸고 결과를 어떻게 읽을지 쓰세요.", answerChecklist: ["양 끝에서 동시에, 주소·포트로 좁히고 -n", "서버에 보이면 서버 안(대기열·로컬 필터)", "안 보이면 중간 장비 앞뒤에서 다시", "주소 변환 뒤에서는 목적지 주소·포트로 조건"], sectionId: "capture", requiredConcepts: ["packet-capture-point-bisection", "tcp-refused-versus-syn-timeout", "tcp-listen-backlog-queues"] },
       { level: "advanced", question: "mtr 결과에서 2번째 줄 손실 60%, 목적지 손실 0%입니다. 이것을 어떻게 읽고, 진짜 손실이라면 출력이 어떻게 달라지는지 쓰세요.", answerChecklist: ["마지막 줄부터 읽음", "목적지 0%면 2번째 장비의 응답이 뒷순위일 뿐", "진짜 손실은 그 줄부터 끝까지 이어짐", "서비스와 같은 종류(TCP 443)로도 추적"], sectionId: "traceroute", requiredConcepts: ["traceroute-ttl-hop-loss-reading"] },
+    ],
+  },
+  "ai/agent-prompt-cache-and-cost": {
+    entryLevel: false,
+    entryNote:
+      "실패한 테스트 하나를 고치는 일이 40턴으로 길어진 가정 사례에서, 입력 합계가 1,268,160에서 환산 196,913.1로 줄어드는 계산과 캐시가 깨지는 조건을 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "에이전트 루프는 매 턴 같은 앞부분을 다시 보내므로 앞부분이 한 글자도 안 바뀌는 한 캐시가 입력 값을 크게 줄입니다. 쓰기·읽기 배수와 수명으로 손익분기를 계산하고, 도구 정의·지시·tool_choice·압축 같은 변경이 어디까지 캐시를 깨는지로 창을 고정에서 가변 순서로 배치합니다.",
+    assumedKnowledge: [
+      { id: "agent-observation-action-loop", role: "매 턴 기록 전체가 다시 전송된다는 루프 구조를 캐시가 값을 줄이는 자리로 재사용합니다." },
+      { id: "tool-context-cost", role: "도구 정의가 요청마다 입력 token을 차지한다는 사실을 캐시로 낮추는 대상으로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "agent-prompt-cache-prefix-match", role: "도구·지시·메시지 순서의 앞부분 일치 재사용과 사용량 필드로 적중을 읽는 법을 소개합니다." },
+      { id: "agent-prompt-cache-breakeven", role: "쓰기 1.25·2배와 읽기 0.1배로 손익분기와 수명 선택을 계산합니다." },
+      { id: "agent-prompt-cache-invalidation-layout", role: "무효화 범위 표와 고정에서 가변 순서의 창 배치를 정합니다." },
+      { id: "agent-cost-levers-tier-effort", role: "모델 계층 섞기, advisor, effort가 비용과 캐시에 주는 영향을 구분합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "agent-prompt-cache-prefix-match",
+        sectionId: "black-box",
+        intuition: "앞부분이 어제와 같으면 어제 계산한 것을 읽기 값으로 다시 쓰고, 한 글자라도 다르면 거기서부터 새로 계산합니다.",
+        workedExample:
+          "n번째 요청의 입력을 954 + 1,500n으로 두면 40번 합이 1,268,160이고, 5분 수명 캐시로는 쓰기 60,954와 읽기 1,207,206이 되어 환산 196,913.1입니다.",
+        boundary: "제공사 내부 구현과 지연 시간 개선은 확인하지 못했고, 최소 길이보다 짧은 앞부분은 오류 없이 캐시되지 않습니다.",
+      },
+      {
+        id: "agent-prompt-cache-breakeven",
+        sectionId: "breakeven",
+        intuition: "쓸 때 더 낸 값을 읽을 때마다 아끼는 값으로 갚는 계산이라, 수명이 길수록 갚는 데 더 많은 읽기가 필요합니다.",
+        workedExample:
+          "5분 수명은 0.25 < 0.9r이라 1번, 1시간 수명은 1 < 0.9r이라 2번이 필요합니다. 읽기 1번이면 5분 1.35 대 2로 이득, 1시간 2.1 대 2로 손해입니다.",
+        boundary: "일부 모델의 읽기 0.05배·0.025배와 OpenAI의 쓰기 배수는 계산에 넣지 않았습니다.",
+      },
+      {
+        id: "agent-prompt-cache-invalidation-layout",
+        sectionId: "what-breaks",
+        intuition: "순서가 도구, 지시, 메시지라서 앞쪽을 바꿀수록 잃는 범위가 넓어지고, 그래서 안 바뀌는 것을 앞에 둡니다.",
+        workedExample:
+          "21번째 요청에서 도구 하나를 빼면 32,454 × 1.25 = 40,567.5로 적중 때 4,970.4의 약 8.2배입니다. 시각을 지시에 넣으면 매 턴 깨져 1,585,200이 됩니다.",
+        boundary: "압축 계산의 요약 5,000 token은 가정이고, 컨텍스트 편집·압축 문서의 캐시 조항은 열어 확인하지 못했습니다.",
+      },
+      {
+        id: "agent-cost-levers-tier-effort",
+        sectionId: "model-tiers",
+        intuition: "캐시는 같은 입력을 싸게 읽는 방법이고, 모델 계층과 effort는 입력과 출력의 양 자체를 정하는 별도 손잡이입니다.",
+        workedExample:
+          "리서치 시스템은 에이전트가 채팅의 약 4배, 다중 에이전트가 약 15배 토큰을 쓴다고 밝힙니다. advisor 비용은 usage.iterations의 advisor_message에 따로 나와 최상위 합계에 안 들어갑니다.",
+        boundary: "다중 에이전트의 90.2퍼센트 향상은 제공사 내부 평가이고, effort 기본값과 지원 모델은 문서가 자주 바뀝니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 어디서 비용이 나오나",
+        relation: "40턴 입력 합계를 계산해 캐시가 줄이는 양을 확인합니다.",
+        concepts: ["agent-prompt-cache-prefix-match"],
+      },
+      {
+        label: "02 쓰고 읽는 값과 수명",
+        relation: "손익분기 읽기 횟수와 턴 간격에 맞는 수명을 정합니다.",
+        concepts: ["agent-prompt-cache-breakeven"],
+      },
+      {
+        label: "03 깨짐과 배치",
+        relation: "무효화 범위를 보고 창을 고정에서 가변 순서로 놓습니다.",
+        concepts: ["agent-prompt-cache-invalidation-layout"],
+      },
+      {
+        label: "04 다른 손잡이",
+        relation: "모델 계층과 effort가 캐시와 어떻게 얽히는지 가립니다.",
+        concepts: ["agent-cost-levers-tier-effort"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "40턴 사례에서 캐시 없이 보낸 입력 합계와 출력 합계, 그 비율을 계산하세요.",
+        answerChecklist: ["입력 40 × 954 + 1,500 × 820 = 1,268,160", "출력 40 × 300 = 12,000", "약 106배"],
+        sectionId: "small-case",
+        requiredConcepts: ["agent-prompt-cache-prefix-match"],
+      },
+      {
+        level: "basic",
+        question: "5분 수명 캐시를 켠 40턴의 환산 합계를 쓰기와 읽기로 나눠 구하세요.",
+        answerChecklist: ["첫 요청 2,454 × 1.25 = 3,067.5", "읽기 1,207,206 × 0.1 = 120,720.6", "쓰기 39 × 1,500 × 1.25 = 73,125, 합 196,913.1"],
+        sectionId: "small-case",
+        requiredConcepts: ["agent-prompt-cache-prefix-match", "agent-prompt-cache-breakeven"],
+      },
+      {
+        level: "basic",
+        question: "캐시가 앞부분 전체를 덮는 순서와, 사용량 필드 세 개가 각각 무엇을 세는지 쓰세요.",
+        answerChecklist: ["도구 정의, 시스템 지시, 메시지 순서", "cache_creation_input_tokens는 쓴 양, cache_read_input_tokens는 읽은 양", "input_tokens는 마지막 표시 뒤 남은 양"],
+        sectionId: "black-box",
+        requiredConcepts: ["agent-prompt-cache-prefix-match"],
+      },
+      {
+        level: "basic",
+        question: "5분 수명과 1시간 수명이 각각 몇 번 읽혀야 이득인지 식으로 보이세요.",
+        answerChecklist: ["1.25 + 0.1r < 1 + r에서 r이 1", "2 + 0.1r < 1 + r에서 r이 2", "읽기 1번에서 1시간은 2.1 대 2로 손해"],
+        sectionId: "breakeven",
+        requiredConcepts: ["agent-prompt-cache-breakeven"],
+      },
+      {
+        level: "basic",
+        question: "캐시 수명이 요청 시작과 응답 끝 중 언제부터 재어지는지, 이것이 에이전트에서 왜 중요한지 설명하세요.",
+        answerChecklist: ["요청이 시작된 시각부터 잼", "턴 간격에 모델 생성·도구 실행·사람 승인이 모두 들어감", "6분이 걸리면 5분 수명이 만료"],
+        sectionId: "lifetime",
+        requiredConcepts: ["agent-prompt-cache-breakeven"],
+      },
+      {
+        level: "basic",
+        question: "도구 정의, tool_choice, 시스템 지시를 바꿨을 때 각각 어디까지 캐시를 잃나요?",
+        answerChecklist: ["도구 정의는 도구·지시·메시지 전부", "시스템 지시는 지시·메시지", "tool_choice는 메시지"],
+        sectionId: "what-breaks",
+        requiredConcepts: ["agent-prompt-cache-invalidation-layout"],
+      },
+      {
+        level: "advanced",
+        question: "21번째 요청 직전에 도구를 하나 뺐을 때 그 요청의 환산 값과 40턴 합계를 구하세요.",
+        answerChecklist: ["적중 4,970.4, 변경 40,567.5", "차이 35,597.1", "합계 196,913.1 + 35,597.1 = 232,510.2"],
+        sectionId: "lifetime",
+        requiredConcepts: ["agent-prompt-cache-invalidation-layout", "agent-prompt-cache-breakeven"],
+      },
+      {
+        level: "advanced",
+        question: "31번째 요청에서 45,000 token을 요약 5,000으로 압축하면 몇 번째 요청에서 본전이 되는지 계산하세요.",
+        answerChecklist: ["압축 안 함 6,470.4, 함 8,220.4, 추가 1,750", "이후 요청마다 40,000 × 0.1 = 4,000 절감", "다음 요청에서 본전"],
+        sectionId: "what-breaks",
+        requiredConcepts: ["agent-prompt-cache-invalidation-layout"],
+      },
+      {
+        level: "advanced",
+        question: "모든 턴 간격이 6분인 작업에서 5분 수명을 쓰면 왜 캐시를 끄는 것보다 나쁜지, 어떤 선택이 맞는지 합계로 보이세요.",
+        answerChecklist: ["매 턴 만료라 1.25 × 1,268,160 = 1,585,200", "캐시 없는 값보다 25% 비쌈", "1시간 수명 242,628.6이 약 19.1%"],
+        sectionId: "lifetime",
+        requiredConcepts: ["agent-prompt-cache-breakeven"],
+      },
+      {
+        level: "advanced",
+        question: "31번째 요청에서 45,000 token을 요약 5,000 token으로 압축하면 그 요청은 얼마가 더 들고, 몇 번째 요청에서 본전이 되는지 쓰세요.",
+        answerChecklist: ["압축한 요청은 6,470.4 대 8,220.4로 1,750 추가", "이후 요청마다 4,000 token을 아낌", "한 턴이면 본전"],
+        sectionId: "what-breaks",
+        requiredConcepts: ["agent-prompt-cache-invalidation-layout"],
+      },
     ],
   },
 };

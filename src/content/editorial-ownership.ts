@@ -5916,34 +5916,24 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "context-engineering": {
-    title: "Context state 기초 글이 소유하는 범위",
+    title: "긴 작업에서 창이 차오른다 글이 소유하는 범위",
     owns: [
-      "Model weight·external store·candidate·이번 generation token state의 구분",
-      "Select·inject·compact·isolate curation lifecycle의 공통 흐름",
+      "창의 네 덩어리와 40턴 장부, 매 턴 통째로 다시 보내는 상태",
+      "오래된 도구 결과 지우기와 요약으로 바꾸기, 다른 창에 맡기기의 크기·잃는 것 비교",
+      "압축과 깨끗한 재시작의 차이, 식별자만 들고 읽기, 큰 창에서도 덜어 내야 하는 이유",
     ],
     reuses: [
-      {
-        label: "Instruction·data·runtime 권한 경계",
-        href: "/cs/ai/context-instruction-boundaries",
-      },
-      {
-        label: "Fragment provenance와 freshness",
-        href: "/cs/ai/context-provenance-freshness",
-      },
-      {
-        label: "Memory 수명과 compaction fidelity",
-        href: "/cs/ai/agent-memory-lifecycle",
-      },
-      {
-        label: "Token budget·position·cache",
-        href: "/cs/ai/context-window-optimization",
-      },
+      { label: "에이전트 루프의 기록 재전송", href: "/cs/ai/agent-loop-foundations#request-trace" },
+      { label: "도구 정의가 입력 token에서 차지하는 몫", href: "/cs/ai/tool-calling-lifecycle-and-costs#context-cost" },
+      { label: "Instruction·data·runtime 권한 경계", href: "/cs/ai/context-instruction-boundaries" },
+      { label: "Fragment provenance와 freshness", href: "/cs/ai/context-provenance-freshness" },
+      { label: "Memory 수명과 compaction fidelity", href: "/cs/ai/agent-memory-lifecycle" },
+      { label: "Token budget·position", href: "/cs/ai/context-window-optimization" },
+      { label: "압축 구현 사례", href: "/cs/ai/claw-compaction" },
     ],
     evidence: [
-      {
-        kind: "primary-source",
-        rule: "Anthropic context engineering의 curation pattern은 공개된 제품 경험과 시점 범위로 제한하고 보편 정량 법칙으로 확대하지 않는다.",
-      },
+      { kind: "primary-source", rule: "제품 동작(기본 발동선, 유지 개수, 베타 헤더, 요약 지시문 한도)은 Claude Platform Docs를 2026-12-24에 열어 확인한 문장만 쓰고, 열지 못한 부분은 본문 10절에 밝힌다." },
+      { kind: "model-boundary", rule: "40턴, 턴당 300·1,200토큰, 표시 글 20, 요약 3,000, 식별자 10토큰은 설명용 가정이며 실측처럼 쓰지 않는다. context rot의 크기는 문서가 수치를 주지 않아 수치로 말하지 않는다." },
     ],
   },
   "context-instruction-boundaries": {
@@ -31075,6 +31065,26 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "primary-source", rule: "명령 옵션과 기본값(tcp_syn_retries, tcp_mtu_probing, traceroute 기본 방식)은 Linux 설명서와 커널 문서로 확인한 것만 씁니다." },
       { kind: "model-boundary", rule: "주소 10.0.10.25·203.0.113.10, 구간 MTU 1400, 인원과 시각, 명령 출력은 예시·가정으로 표시합니다." },
       { kind: "selection-boundary", rule: "스위치 명령은 Cisco IOS 계열 형식을 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+    ],
+  },
+  "agent-prompt-cache-and-cost": {
+    title: "프롬프트 캐시와 비용 글이 소유하는 범위",
+    owns: [
+      "에이전트 40턴의 입력 합계와 캐시를 켰을 때의 환산 합계, 앞부분 일치 재사용",
+      "쓰기·읽기 배수와 5분·1시간 수명, 손익분기 읽기 횟수와 수명 선택",
+      "캐시를 깨는 변경(도구·지시·tool_choice·이미지·thinking·effort·메시지 수정·압축)의 범위와 고정에서 가변 순서의 창 배치",
+      "모델 계층 섞기·advisor·effort가 비용과 캐시에 주는 영향",
+    ],
+    reuses: [
+      { label: "에이전트 루프: 호출마다 기록이 통째로 다시 감", href: "/cs/ai/agent-loop-foundations#request-trace" },
+      { label: "도구 정의의 입력 비용", href: "/cs/ai/tool-calling-lifecycle-and-costs#context-cost" },
+      { label: "창에 무엇을 넣을지(컨텍스트 엔지니어링)", href: "/cs/ai/context-engineering" },
+      { label: "서버 안의 프리픽스 캐싱", href: "/cs/ai/prefix-caching-radix-attention" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "배수·수명·무효화 표는 제공사 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고, 모델 이름과 가격 단가는 쓰지 않는다." },
+      { kind: "model-boundary", rule: "954, 1,500, 40턴, 요약 5,000 token, 턴 간격은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "다중 에이전트 성능 수치는 제공사 내부 평가임을 밝히고 일반 성능으로 넓히지 않으며, 지연 개선과 OpenAI 쓰기 배수는 확인하지 못했다고 적는다." },
     ],
   },
 } as const satisfies Record<string, EditorialBoundary>;

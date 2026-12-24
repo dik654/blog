@@ -5044,3 +5044,8 @@
 - 읽는 순서: `l2-switching-vlan-stp-lacp` → `ip-addressing-arp-routing-basics` → `firewall-policy-nat-ha` → `l4-l7-load-balancing` → `server-bringup-raid-lvm` → `ops-automation-partial-failure` → `network-device-monitoring-snmp-syslog` → `network-fault-isolation`. 여덟 편 모두 뼈대다.
 - 그림은 절마다 `ShortExplainer` 장면 묶음이다. 지도 카드의 더 읽기는 새 글의 해당 절로 이었고, 글 머리에는 지도 배너를 달았다.
 - 지도 카드 보정: 글이 원문을 더 정확히 확인한 네 곳(XFS 줄이기, 전통적 RAID 1+0의 최소 디스크 수, Linux SYN 재시도 약 127초와 reject 방화벽, duplex 불일치의 범위)을 카드에 반영했다.
+
+# 에이전트 1~6장 다시 쓰기 (2026-12-24)
+- 범위: AI 3권(에이전트) 1장 `agent-loop-foundations`, 2장 `tool-calling-lifecycle-and-costs`, 5장 `context-engineering`을 같은 주소로 다시 쓰고, 6장 `agent-prompt-cache-and-cost`를 새로 썼다. 공유 사례는 "실패한 테스트 하나를 고쳐 달라"이고 고정 앞부분 954토큰·턴당 1,500토큰 같은 숫자를 장 사이에 맞췄다.
+- 근거: 제공사 공식 문서와 엔지니어링 글을 2026-12-24에 직접 열어 확인했고, 열지 못한 부분은 본문 "확인하지 못한 것"에 적었다. 서버에 API 키가 없어 실제 호출 응답은 확보하지 못했다.
+- 검증: strict 감사, 쇼츠 렌더(360~430px), sweep, 서랍 모바일 검사.

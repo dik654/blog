@@ -3911,12 +3911,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/context-engineering": [
-    {
-      kind: "공식 문서",
-      label: "Anthropic — Effective context engineering for AI agents",
-      href: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-      note: "Selection·just-in-time retrieval·compaction·structured note·sub-agent를 context curation 관점에서 설명",
-    },
+    { kind: "공식 문서", label: "Claude Platform Docs · Context windows", href: "https://platform.claude.com/docs/en/build-with-claude/context-windows", note: "2026-12-24 확인. 창에 들어가는 것, 턴마다 쌓이는 방식, context rot, 1M 창과 요금 안내" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Context editing", href: "https://platform.claude.com/docs/en/build-with-claude/context-editing", note: "2026-12-24 확인(끝부분 일부 미확인). 도구 결과 지우기 기본값·옵션, 캐시 무효화, 베타 헤더" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Compaction", href: "https://platform.claude.com/docs/en/build-with-claude/compaction", note: "2026-12-24 확인(개요와 on demand). 요약으로 바꾸는 두 방식, 요약 지시문 대체, 호출 청구" },
+    { kind: "공식 문서", label: "Anthropic Engineering · Effective context engineering for AI agents", href: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", note: "2026-12-24 확인. 고신호 토큰 최소 집합, 식별자 읽기, 압축·메모·하위 에이전트 선택 기준" },
+    { kind: "공식 문서", label: "Anthropic Engineering · Harness design for long-running application development", href: "https://www.anthropic.com/engineering/harness-design-long-running-apps", note: "2026-12-24 확인. 압축과 깨끗한 재시작의 차이, 재시작을 뺀 경위" },
+    { kind: "공식 문서", label: "Anthropic Engineering · Effective harnesses for long-running agents", href: "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", note: "2026-12-24 확인. 기능 목록·진행 파일·커밋 기록으로 인계" },
+    { kind: "공식 문서", label: "Anthropic Engineering · Scaling Managed Agents", href: "https://www.anthropic.com/engineering/managed-agents", note: "2026-12-24 확인. 되돌릴 수 없는 압축 결정, 창 밖 세션 기록" },
   ],
   "ai/context-instruction-boundaries": [
     {
@@ -23493,5 +23494,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "ss(8) · Linux manual page", href: "https://man7.org/linux/man-pages/man8/ss.8.html", note: "-l·-t·-n·-p와 state syn-sent 필터" },
     { kind: "공식 문서", label: "iptables-extensions(8) · TCPMSS", href: "https://man7.org/linux/man-pages/man8/iptables-extensions.8.html", note: "--clamp-mss-to-pmtu로 SYN의 MSS를 고쳐 쓰는 대상" },
     { kind: "공식 핸드북", label: "Google SRE 책 · Postmortem Culture", href: "https://sre.google/sre-book/postmortem-culture/", note: "영향·조치·근본 원인·후속 조치를 적고 개인을 비난하지 않는 사후 검토" },
+  ],
+  "ai/agent-prompt-cache-and-cost": [
+    { kind: "공식 문서", label: "Anthropic · Prompt caching", href: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", note: "2026-12-24 확인(앞 10만 자와 뒷부분 일부). 쓰기 1.25·2배, 읽기 0.1배와 모델별 예외, 5분·1시간 수명, 표시 4개, 무효화 표, 최소 길이, 20블록 확인 범위, 사용량 필드" },
+    { kind: "공식 문서", label: "OpenAI · Prompt caching", href: "https://developers.openai.com/api/docs/guides/prompt-caching", note: "2026-12-24 확인(요약 도구로 읽음). 기본 켜짐, 세대별 수명과 최소 길이, 일치 조건, 도구 끄기는 tool_choice none, cached_tokens" },
+    { kind: "공식 문서", label: "MCP · 2026-07-28 changelog", href: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", note: "2026-12-24 전문 확인. tools/list 결정적 순서 권고(SHOULD), 목록 결과의 ttlMs·cacheScope" },
+    { kind: "보충 읽기", label: "Anthropic · How we built our multi-agent research system", href: "https://www.anthropic.com/engineering/multi-agent-research-system", note: "2026-12-24 확인. 상위 모델 지휘와 작은 모델 하위 작업, 에이전트 약 4배·다중 에이전트 약 15배 토큰, 90.2퍼센트는 내부 평가" },
+    { kind: "공식 문서", label: "Anthropic · Advisor tool", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool", note: "2026-12-24 확인(끝 약 2만 자 미확인). 베타 헤더, 실행·자문 모델, usage.iterations 분리 표기, 자문 쪽 캐시 옵션" },
+    { kind: "공식 문서", label: "Anthropic · Effort", href: "https://platform.claude.com/docs/en/build-with-claude/effort", note: "2026-12-24 확인. effort 수준, 도구 호출에 미치는 영향, 최상위 effort 변경과 캐시 무효, 메시지별 effort" },
   ],
 };
