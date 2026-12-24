@@ -10,6 +10,8 @@ import {
 } from "@/content/subcategory-navigation";
 import ArticleCard from "./category/ArticleCard";
 import CategoryReadingMap from "./category/CategoryReadingMap";
+import DrawerStageList from "./category/DrawerStageList";
+import { getDrawerHierarchy } from "@/content/article-reading-stages";
 import { articleHref, categoryHref } from "@/lib/routes";
 import { domainOf } from "@/content/domains";
 
@@ -62,6 +64,10 @@ export default function CategoryPage({ domain }: { domain: string }) {
   const allArticles = getArticlesInSubcategory(cat, activeSub);
   const directArticles = getDirectArticlesInSubcategory(cat, activeSub);
   const visibleArticles = activeSub.children ? directArticles : allArticles;
+  // 단계·깊이 원장이 있는 서랍만 단계 묶음으로 보여 줍니다. 없으면 기존 한 줄 목록입니다.
+  const hierarchy = activeSub.children
+    ? undefined
+    : getDrawerHierarchy(activeSub.slug);
 
   if (allArticles.length === 1) {
     return <Navigate to={articleHref(cat.slug, allArticles[0].slug)} replace />;
@@ -86,10 +92,16 @@ export default function CategoryPage({ domain }: { domain: string }) {
         <p className="text-sm text-muted-foreground">
           {activeSub.description ?? `${allArticles.length}개의 글`}
         </p>
-        {!activeSub.children && allArticles.length > 1 && (
+        {!activeSub.children && allArticles.length > 1 && !hierarchy && (
           <p className="mt-3 max-w-2xl text-xs leading-5 text-foreground/65">
             아래 글은 게시 시각이 아니라 선수 개념에서 구현·평가로 이어지는
             실제 읽기 순서입니다. 이미 아는 단계는 건너뛰어도 됩니다.
+          </p>
+        )}
+        {hierarchy && (
+          <p className="mt-3 max-w-2xl text-xs leading-5 text-foreground/65">
+            실제로 하는 일을 먼저 두고, 왜 그렇게 되는지는 그 뒤 단계에
+            두었습니다. 단계마다 답하는 질문을 보고 필요한 곳부터 읽어도 됩니다.
           </p>
         )}
         {activeSub.children && (
@@ -118,6 +130,12 @@ export default function CategoryPage({ domain }: { domain: string }) {
         <p className="text-sm text-muted-foreground/60 py-4">
           아직 작성된 글이 없습니다.
         </p>
+      ) : hierarchy && visibleArticles.length > 0 ? (
+        <DrawerStageList
+          hierarchy={hierarchy}
+          articles={visibleArticles}
+          categorySlug={cat.slug}
+        />
       ) : visibleArticles.length > 0 ? (
         <>
           {activeSub.children && (

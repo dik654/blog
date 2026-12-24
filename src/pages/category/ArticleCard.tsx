@@ -8,15 +8,39 @@ import {
 } from "@/content/article-guidance";
 import { ARTICLE_EVIDENCE } from "@/content/article-evidence";
 import { getArticleReadingPlacement } from "@/content/subcategory-navigation";
+import {
+  ARTICLE_DEPTH_LABELS,
+  type ArticleDepth,
+} from "@/content/article-reading-stages";
+import { cn } from "@/lib/utils";
 import { articleHref } from "@/lib/routes";
 
 interface Props {
   article: Article;
   categorySlug: string;
   index: number;
+  /** 전체 읽기 순서의 번호(0부터). 없으면 index를 씁니다. */
+  order?: number;
+  /** 단계 데이터가 있는 서랍에서만 넘깁니다. */
+  depth?: ArticleDepth;
+  /** 뼈대로 고른 근거 한 줄 */
+  depthNote?: string;
 }
 
-export default function ArticleCard({ article, categorySlug, index }: Props) {
+const DEPTH_BADGE_CLASS: Record<ArticleDepth, string> = {
+  backbone: "border-primary bg-primary text-primary-foreground",
+  branch: "border-foreground/30 text-foreground/70",
+  reference: "border-dashed border-foreground/30 text-muted-foreground",
+};
+
+export default function ArticleCard({
+  article,
+  categorySlug,
+  index,
+  order,
+  depth,
+  depthNote,
+}: Props) {
   const Thumb = thumbnails[article.subcategory];
   const intent = inferArticleIntent(article);
   const evidence = ARTICLE_EVIDENCE[`${categorySlug}/${article.slug}`] ?? [];
@@ -33,6 +57,7 @@ export default function ArticleCard({ article, categorySlug, index }: Props) {
     >
       <Link
         to={articleHref(categorySlug, article.slug)}
+        data-article-depth={depth}
         className="group flex items-center gap-4 rounded-lg border px-4 py-3 transition-all hover:border-foreground/20 hover:bg-accent/30"
       >
         {Thumb && (
@@ -44,11 +69,22 @@ export default function ArticleCard({ article, categorySlug, index }: Props) {
         )}
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-2">
+            {depth && (
+              <span
+                className={cn(
+                  "rounded border px-1.5 py-0.5 text-xs font-bold",
+                  DEPTH_BADGE_CLASS[depth],
+                )}
+              >
+                {ARTICLE_DEPTH_LABELS[depth]}
+              </span>
+            )}
             <span className="font-mono text-xs font-black text-foreground/55">
-              읽기 {String(index + 1).padStart(2, "0")}
+              읽기 {String((order ?? index) + 1).padStart(2, "0")}
             </span>
             <span className="rounded border border-border px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
-              {placement.label}
+              {/* 단계가 있는 서랍은 단계 제목이 자리를 말해 주므로 선수 깊이만 남깁니다. */}
+              {depth ? `선수 ${placement.depth}단계` : placement.label}
             </span>
             <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
               {intent}
@@ -70,6 +106,11 @@ export default function ArticleCard({ article, categorySlug, index }: Props) {
           <h3 className="mb-1 text-sm font-semibold transition-colors group-hover:text-foreground">
             {article.title}
           </h3>
+          {depthNote && (
+            <p className="mb-1.5 text-xs leading-5 text-foreground/65">
+              {depthNote}
+            </p>
+          )}
           <div className="flex flex-wrap gap-1">
             {article.sections.slice(0, 4).map((sec) => (
               <span
