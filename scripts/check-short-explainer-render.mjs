@@ -7,7 +7,9 @@
 // 360·390·430·1440px에서 모든 쇼츠의 모든 장면에 대해 확인한다.
 //   1. 그림 글자끼리, 글자와 남의 상자가 겹치는가 / 상자 이름·역할이 제 상자 밖으로 넘치는가
 //   2. 선이 글자나 잇지 않는 상자를 가로지르는가 / 글자가 viewBox 밖으로 나가 잘리는가
-//   3. 실제 렌더 글자 크기가 12px 미만인가(그림 글자와 카드 안 HTML 글자 모두)
+//   3. 실제 렌더 글자 크기가 기준 미만인가. 그림: 상자 이름 15px, 상자 역할·선·점 라벨·자유 글씨 14px.
+//      카드: 장면 제목 20px, 부제 15px, 결론 17px, 그 밖의 글(태그·질문·범례·각주·참조 코드·n/N·경로) 14px.
+//      버튼은 가로·세로 44px 이상. 카드 높이(조작부 포함)는 viewport 높이 이하.
 //   4. HTML 글자가 말줄임·넘침으로 잘리는가, 페이지가 가로로 넘치는가
 //   5. 내용이 무대에 비해 너무 작거나 한쪽으로 쏠려 빈 공간이 과한가
 //   6. 장면을 넘기거나 참조 코드를 눌러도 카드 높이·조작 버튼 위치가 2px 넘게 움직이는가
@@ -31,13 +33,19 @@ if (!route) {
 }
 
 const WIDTHS = [360, 390, 430, 1440];
-const MIN_PX = 12;
+// 글자 하한(px). 그림 글자는 data-se 종류, 카드 글자는 data-se-text 종류로 고른다.
+const MIN_SVG_PX = { label: 15, role: 14, edge: 14, pulse: 14, mark: 14 };
+const MIN_HTML_PX = { title: 20, subtitle: 15, takeaway: 17, small: 14 };
+const MIN_BUTTON_PX = 44;
+// 카드 밖 공용 장면 조작부(AnimatedSceneControls)는 데스크톱에서 13.5px 목록으로 그린다. 휴대폰 기준(14px)은 그대로 적용하고,
+// 데스크톱(1440)에서만 예전 하한 12px를 쓴다. 이 기준 상향의 대상은 360~430px 휴대폰 화면이다.
+const MIN_DESKTOP_CONTROLS_PX = 12;
 const MIN_FILL = 0.3;
 const MAX_CENTER_OFFSET = 0.08;
 const STABLE_PX = 2;
 
 // 브라우저 안에서 돌리는 장면 검사. 좌표는 모두 SVG 사용자 단위(viewBox 단위)다.
-function inspectScenes({ minPx, minFill, maxOffset }) {
+function inspectScenes({ minSvg, minHtml, minControls, minButton, minFill, maxOffset }) {
   const issues = [];
   const overlap = (a, b, t = 0.5) => a.x + t < b.x + b.w && b.x + t < a.x + a.w && a.y + t < b.y + b.h && b.y + t < a.y + a.h;
   const insideBox = (i, o, p) => i.x >= o.x + p && i.y >= o.y + p - 1 && i.x + i.w <= o.x + o.w - p && i.y + i.h <= o.y + o.h - p + 1;
@@ -75,7 +83,8 @@ function inspectScenes({ minPx, minFill, maxOffset }) {
       const nodeLabel = (nid) => svg.querySelector(`text[data-se="label"][data-owner="${nid}"]`)?.textContent ?? nid;
       for (const t of texts) {
         const px = t.size * scale;
-        if (px < minPx - 0.05) issues.push(`${where}: 그림 글자 "${t.text}" 실제 ${px.toFixed(1)}px (< ${minPx}px)`);
+        const need = minSvg[t.kind] ?? 14;
+        if (px < need - 0.05) issues.push(`${where}: 그림 글자 "${t.text}" 실제 ${px.toFixed(1)}px (< ${need}px)`);
         if (!insideBox(t.box, view, 0)) issues.push(`${where}: 그림 글자 "${t.text}"가 그림 영역 밖으로 잘립니다`);
       }
       for (let i = 0; i < texts.length; i++) {
@@ -125,6 +134,18 @@ function inspectScenes({ minPx, minFill, maxOffset }) {
     // 카드 안 HTML 글자: 크기와 잘림. 화면에서 숨긴 장면도 같은 칸에 겹쳐 있으므로 함께 본다.
     const card = fig.querySelector("[data-viz-canvas]");
     const cardRect = card.getBoundingClientRect();
+    // 카드 + 바로 아래 조작부까지가 한 화면에 들어와야 넘기면서 그림을 볼 수 있다.
+    const controls = [...fig.querySelectorAll("[data-viz-controls]")].find((c) => c.getBoundingClientRect().height > 0);
+    const frameBottom = controls ? Math.max(cardRect.bottom, controls.getBoundingClientRect().bottom) : cardRect.bottom;
+    const frameHeight = frameBottom - cardRect.top;
+    if (frameHeight > window.innerHeight + 0.5) issues.push(`${id}: 카드+조작부 높이 ${frameHeight.toFixed(0)}px가 화면 높이 ${window.innerHeight}px를 넘습니다`);
+    for (const button of card.querySelectorAll("button")) {
+      const r = button.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0 || button.closest(".static-reading-only") || getComputedStyle(button).visibility === "hidden") continue;
+      if (r.width < minButton - 0.5 || r.height < minButton - 0.5) {
+        issues.push(`${id}: 버튼 "${(button.getAttribute("aria-label") ?? button.textContent).trim().slice(0, 20)}" ${r.width.toFixed(0)}×${r.height.toFixed(0)}px (< ${minButton}px)`);
+      }
+    }
     for (const el of card.querySelectorAll("*")) {
       if (el.closest("svg") || el.closest(".static-reading-only") || el.closest(".sr-only") || el.classList.contains("sr-only")) continue;
       const style = getComputedStyle(el);
@@ -135,7 +156,9 @@ function inspectScenes({ minPx, minFill, maxOffset }) {
       if (rect.width === 0 && rect.height === 0) continue;
       const label = el.textContent.trim().slice(0, 24);
       const px = parseFloat(style.fontSize);
-      if (px < minPx - 0.05) issues.push(`${id}: 카드 글자 "${label}" ${px}px (< ${minPx}px)`);
+      const kind = el.closest("[data-se-text]")?.dataset.seText ?? "small";
+      const need = el.closest("[data-viz-controls]") ? minControls : minHtml[kind] ?? minHtml.small;
+      if (px < need - 0.05) issues.push(`${id}: 카드 글자 "${label}" ${px}px (< ${need}px, ${kind})`);
       if (el.scrollWidth > el.clientWidth + 1 && (style.overflow !== "visible" || style.textOverflow === "ellipsis")) {
         issues.push(`${id}: 카드 글자 "${label}"가 잘립니다(scrollWidth ${el.scrollWidth} > ${el.clientWidth})`);
       }
@@ -154,7 +177,7 @@ for (const width of WIDTHS) {
   await page.goto(`${base}/cs/${route}`, { waitUntil: "networkidle", timeout: 120000 });
   await page.waitForSelector('figure[data-viz="short-explainer"] svg[role=img]', { timeout: 120000 });
   await page.waitForTimeout(600);
-  const issues = await page.evaluate(inspectScenes, { minPx: MIN_PX, minFill: MIN_FILL, maxOffset: MAX_CENTER_OFFSET });
+  const issues = await page.evaluate(inspectScenes, { minSvg: MIN_SVG_PX, minHtml: MIN_HTML_PX, minControls: width < 640 ? MIN_HTML_PX.small : MIN_DESKTOP_CONTROLS_PX, minButton: MIN_BUTTON_PX, minFill: MIN_FILL, maxOffset: MAX_CENTER_OFFSET });
   const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   if (docWidth > width) issues.push(`페이지가 가로로 넘칩니다(scrollWidth ${docWidth} > ${width})`);
 

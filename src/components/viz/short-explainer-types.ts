@@ -9,19 +9,23 @@
 /**
  * 그림 좌표계. 모든 도형은 이 viewBox 안에 있어야 합니다.
  * 폭 288은 360px 휴대폰에서 그림이 그려지는 실제 폭(약 292px)에 맞춘 값입니다. 그래서 좌표 1 ≈ 화면 1px이고,
- * 글자 크기 12 이상이면 가장 좁은 화면에서도 실제 글자가 12px 이상입니다.
+ * 상자 이름 15·나머지 글씨 14로 쓰면 가장 좁은 화면에서도 실제 15px·14px 이상입니다.
+ * 세로 272는 두 칸 × 네 줄 격자(상자 8개)가 들어가는 높이입니다. 모든 장면이 같은 비율이라 무대 높이가 바뀌지 않습니다.
  */
 export const SHORT_VIEW_WIDTH = 288;
-export const SHORT_VIEW_HEIGHT = 216;
+export const SHORT_VIEW_HEIGHT = 272;
 
-/** 상자 기본 크기. 세 칸(SHORT_COL)에 맞춘 폭이고, 높이는 role이 있으면 42, 없으면 28입니다. */
-export const SHORT_NODE_W = 80;
-export const SHORT_NODE_H = 42;
-export const SHORT_NODE_H_PLAIN = 28;
-/** 세 칸 격자의 왼쪽 x(칸 사이 22). 상자를 이 자리에 두면 화살표와 라벨이 들어갈 틈이 남습니다. */
-export const SHORT_COL = [2, 104, 206] as const;
-/** 세 줄 격자의 위쪽 y(줄 사이 43). 줄 사이 틈에 세로 화살표와 라벨이 들어갑니다. */
-export const SHORT_ROW = [2, 87, 172] as const;
+/** 상자 기본 크기. 두 칸(SHORT_COL)에 맞춘 폭이고, 높이는 role이 있으면 46, 없으면 34입니다. */
+export const SHORT_NODE_W = 128;
+export const SHORT_NODE_H = 46;
+export const SHORT_NODE_H_PLAIN = 34;
+/** 두 칸 격자의 왼쪽 x(칸 사이 28). 칸 사이에는 짧은 화살표만 들어갑니다. */
+export const SHORT_COL = [2, 158] as const;
+/** 네 줄 격자의 위쪽 y(줄 사이 28). 줄 사이 틈에 세로 화살표와 그 옆 라벨(한 줄)이 들어갑니다. */
+export const SHORT_ROW = [2, 76, 150, 224] as const;
+/** 글이 짧은 상자(토큰 1, A 행 같은)만 세 칸으로 둘 때의 왼쪽 x와 폭 */
+export const SHORT_COL3 = [2, 104, 206] as const;
+export const SHORT_COL3_W = 80;
 
 /** 상자 색 역할: base 보통, accent 이번 장면의 주인공, store 저장되는 것, muted 배경 정보, warn 함정. */
 export type ShortTone = "base" | "accent" | "store" | "muted" | "warn";
@@ -33,9 +37,9 @@ export interface ShortNode {
   role?: string;
   x: number;
   y: number;
-  /** 기본 SHORT_NODE_W(80) */
+  /** 기본 SHORT_NODE_W(128) */
   w?: number;
-  /** role이 있으면 기본 42, 없으면 28 */
+  /** role이 있으면 기본 46, 없으면 34 */
   h?: number;
   tone?: ShortTone;
 }

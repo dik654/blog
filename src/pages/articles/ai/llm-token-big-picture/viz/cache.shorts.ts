@@ -11,17 +11,20 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 
 // ── g. KV 캐시 ────────────────────────────────────────────────
-// 위 줄: 입력 → 층 계산 → 출력. 층 계산 바로 아래에 KV 캐시를 두어, 쓰기·읽기 화살표 양옆에 라벨이 들어가게 한다.
-const IN = (label: string, role: string): ShortNode => ({ id: "in", label, role, x: C[0], y: R[0] });
-const COMPUTE: ShortNode = { id: "gpu", label: "층 계산", role: "Q·K·V 계산", x: C[1], y: R[0] };
-const CACHE = (role: string): ShortNode => ({ id: "cache", label: "KV 캐시", role, x: C[1] - 4, y: R[1], w: 88, tone: "store" });
-const OUT = (label: string, role: string): ShortNode => ({ id: "out", label, role, x: C[2], y: R[0], tone: "accent" });
-const QD: ShortNode = { id: "qd", label: "D의 Q", role: "이번 스텝만", x: C[0], y: R[1], tone: "warn" };
+// 왼쪽 세로줄: 입력 → 층 계산 → 출력. 층 계산 오른쪽에 KV 캐시를 두고, 두 칸 사이를 넓혀(76)
+// 쓰기·읽기 화살표 위아래에 라벨이 들어가게 한다. D의 Q는 캐시 아래 칸이다.
+const LW = 104; // 왼쪽 줄 상자 폭
+const CX = 182; // KV 캐시 칸의 왼쪽 x
+const IN = (label: string, role: string): ShortNode => ({ id: "in", label, role, x: 2, y: R[0], w: LW });
+const COMPUTE: ShortNode = { id: "gpu", label: "층 계산", role: "Q·K·V 계산", x: 2, y: R[1], w: LW };
+const CACHE = (role: string): ShortNode => ({ id: "cache", label: "KV 캐시", role, x: CX, y: R[1], w: LW, tone: "store" });
+const OUT = (label: string, role: string): ShortNode => ({ id: "out", label, role, x: 2, y: R[2], w: LW, tone: "accent" });
+const QD: ShortNode = { id: "qd", label: "D의 Q", role: "이번 스텝만", x: CX, y: R[2], w: LW, tone: "warn" };
 const BASE_EDGES = [
   { from: "in", to: "gpu" },
   { from: "gpu", to: "cache" },
 ] as const;
-const PREFILL = { x: 152, y: 65, text: "prefill", tone: "accent", anchor: "start" } as const;
+const PREFILL = { x: 62, y: 62, text: "prefill", tone: "accent", anchor: "start" } as const;
 
 export const KV_SHORT: ShortExplainerSpec = {
   id: "kv-cache",
@@ -83,7 +86,7 @@ export const KV_SHORT: ShortExplainerSpec = {
         nodes: [IN("입력 D", "방금 고름"), COMPUTE, CACHE("A·B·C·D의 K·V"), OUT("출력 E", "다음 토큰")],
         edges: [...BASE_EDGES, { from: "gpu", to: "out" }],
         pulses: [
-          { from: "gpu", to: "cache", kind: "payload", label: "D 한 줄 추가" },
+          { from: "gpu", to: "cache", kind: "payload", label: "D 추가" },
           { from: "gpu", to: "out", kind: "payload", delay: 0.6 },
         ],
         highlight: ["out", "cache"],
@@ -99,7 +102,7 @@ export const KV_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [IN("입력 D", "방금 고름"), COMPUTE, CACHE("A·B·C·D의 K·V"), OUT("출력 E", "다음 토큰"), QD],
         edges: [...BASE_EDGES, { from: "gpu", to: "out" }, { from: "gpu", to: "qd", dashed: true }],
-        marks: [{ x: 42, y: 146, text: "저장 안 함", tone: "warn" }],
+        marks: [{ x: 234, y: 214, text: "저장 안 함", tone: "warn" }],
         highlight: ["qd"],
       },
       takeaway: "**D의 Q**는 버립니다: 다음 토큰은 새 Q로 묻습니다",
@@ -110,15 +113,16 @@ export const KV_SHORT: ShortExplainerSpec = {
 };
 
 // ── h. 실제 크기 ────────────────────────────────────────────────
+// 위 두 줄: 헤드 하나 → KV 헤드 ×8 → (아래로) 층 ×32. 셋째 줄은 토큰 수, 넷째 줄은 그 숫자가 만드는 두 문제.
 const HEAD1: ShortNode = { id: "h1", label: "헤드 하나", role: "K·V 128개씩", x: C[0], y: R[0] };
 const KVH: ShortNode = { id: "kvh", label: "KV 헤드 ×8", role: "Q 헤드 32개", x: C[1], y: R[0] };
-const LYR: ShortNode = { id: "lyr", label: "층 ×32", role: "층마다 따로", x: C[2], y: R[0] };
-const T8K: ShortNode = { id: "t8k", label: "8,192토큰", role: "1 GiB", x: 2, y: R[1], w: 136, tone: "store" };
-const T128K: ShortNode = { id: "t128k", label: "131,072토큰", role: "16 GiB", x: 150, y: R[1], w: 136, tone: "store" };
-const CAP: ShortNode = { id: "cap", label: "용량", role: "동시 요청 수", x: 2, y: R[2], w: 136 };
-const BW: ShortNode = { id: "bw", label: "대역폭", role: "토큰마다 읽는 양", x: 150, y: R[2], w: 136 };
+const LYR: ShortNode = { id: "lyr", label: "층 ×32", role: "층마다 따로", x: C[1], y: R[1] };
+const T8K: ShortNode = { id: "t8k", label: "8,192토큰", role: "1 GiB", x: C[0], y: R[2], tone: "store" };
+const T128K: ShortNode = { id: "t128k", label: "131,072토큰", role: "16 GiB", x: C[1], y: R[2], tone: "store" };
+const CAP: ShortNode = { id: "cap", label: "용량", role: "동시 요청 수", x: C[0], y: R[3] };
+const BW: ShortNode = { id: "bw", label: "대역폭", role: "토큰마다 읽는 양", x: C[1], y: R[3] };
 const BF16 = { x: 2, y: 62, text: "BF16 = 숫자당 2바이트", tone: "accent", anchor: "start" } as const;
-const PER_TOKEN = { x: 286, y: 62, text: "= 토큰당 128 KiB", tone: "store", anchor: "end" } as const;
+const PER_TOKEN = { x: 66, y: 99, text: "토큰당 128 KiB =", tone: "store" } as const;
 const SIZE_EDGES = [{ from: "h1", to: "kvh" }, { from: "kvh", to: "lyr" }] as const;
 
 export const SIZE_SHORT: ShortExplainerSpec = {
@@ -132,7 +136,7 @@ export const SIZE_SHORT: ShortExplainerSpec = {
       subtitle: "Llama 3.1 8B 공식 설정 기준",
       diagram: {
         nodes: [HEAD1],
-        marks: [BF16, { x: 2, y: 80, text: "K·V 256개 × 2바이트 = 512바이트", anchor: "start" }],
+        marks: [BF16, { x: 2, y: 84, text: "K·V 256개 × 2바이트 = 512바이트", anchor: "start" }],
         highlight: ["h1"],
       },
       takeaway: "헤드 하나의 K와 V는 **128개씩**, 숫자당 2바이트",
@@ -146,7 +150,7 @@ export const SIZE_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [HEAD1, KVH],
         edges: [SIZE_EDGES[0]],
-        marks: [BF16],
+        marks: [BF16, { x: 2, y: 84, text: "Q 헤드 4개가 KV 헤드 1개를 같이 씀", anchor: "start" }],
         highlight: ["kvh"],
       },
       takeaway: "GQA라 KV 헤드는 32개가 아니라 **8개**입니다",
@@ -205,14 +209,15 @@ export const SIZE_SHORT: ShortExplainerSpec = {
 
 // ── i. 배치 ────────────────────────────────────────────────────
 // 왼쪽 세로줄은 짧은 요청 4개, 오른쪽 세로줄은 긴 요청 1개. 같은 높이의 상자끼리 비교한다.
-const REQ_L: ShortNode = { id: "reql", label: "요청 4개", role: "각 8,192토큰", x: 2, y: R[0], w: 136 };
-const STEP_L: ShortNode = { id: "stepl", label: "스텝 20ms", role: "요청마다 1토큰", x: 2, y: R[1], w: 136 };
-const OUT_L: ShortNode = { id: "outl", label: "200 토큰/s", x: 2, y: R[2], w: 136, h: 42, tone: "accent" };
-const BIG: ShortNode = { id: "big", label: "요청 1개", role: "32,768토큰", x: 150, y: R[0], w: 136 };
-const STEP_R: ShortNode = { id: "stepr", label: "스텝 20ms", role: "1토큰", x: 150, y: R[1], w: 136 };
-const OUT_R: ShortNode = { id: "outr", label: "50 토큰/s", x: 150, y: R[2], w: 136, h: 42, tone: "warn" };
+const REQ_L: ShortNode = { id: "reql", label: "요청 4개", role: "각 8,192토큰", x: C[0], y: R[0] };
+const STEP_L: ShortNode = { id: "stepl", label: "스텝 20ms", role: "요청마다 1토큰", x: C[0], y: R[1] };
+const OUT_L: ShortNode = { id: "outl", label: "200 토큰/s", x: C[0], y: R[2], h: 46, tone: "accent" };
+const BIG: ShortNode = { id: "big", label: "요청 1개", role: "32,768토큰", x: C[1], y: R[0] };
+const STEP_R: ShortNode = { id: "stepr", label: "스텝 20ms", role: "1토큰", x: C[1], y: R[1] };
+const OUT_R: ShortNode = { id: "outr", label: "50 토큰/s", x: C[1], y: R[2], h: 46, tone: "warn" };
+// 오른쪽 줄 라벨은 무대 밖으로 나가지 않게 선의 왼쪽(두 칸 사이)에 둔다.
 const LEFT_EDGE = { from: "reql", to: "stepl", label: "KV 4 GiB" } as const;
-const RIGHT_EDGE = { from: "big", to: "stepr", label: "KV 4 GiB" } as const;
+const RIGHT_EDGE = { from: "big", to: "stepr", label: "KV 4 GiB", labelSide: "flip" } as const;
 
 export const BATCH_SHORT: ShortExplainerSpec = {
   id: "kv-batch",

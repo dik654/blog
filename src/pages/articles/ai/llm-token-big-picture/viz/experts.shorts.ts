@@ -10,16 +10,18 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 
 // ── j. Dense와 MoE ───────────────────────────────────────────────
-const ATTN: ShortNode = { id: "attn", label: "어텐션", role: "KV 그대로", x: 2, y: R[0], w: 90 };
-const FFN = (role: string): ShortNode => ({ id: "ffn", label: "FFN", role, x: 126, y: R[0], w: 160, tone: "accent" });
-const FFN_ZOOM = { path: ["모델", "2층", "FFN 자리"], origin: { x: 206, y: 23 } } as const;
-// FFN 자리 안: 왼쪽 라우터가 가운데 세로줄 전문가 넷 가운데 몇을 골라 오른쪽에서 합친다.
-const ROUTER: ShortNode = { id: "router", label: "라우터", role: "전문가 고름", x: C[0], y: 61 };
-const ex = (n: number): ShortNode => ({ id: `e${n}`, label: `전문가 ${n}`, x: C[1], y: 2 + (n - 1) * 44, w: 80, h: 28 });
+// 위: 어텐션 → (아래로) 넓은 FFN 상자. 확대 장면은 위에서 아래로 라우터 → 전문가 넷(한 줄) → 합친 출력.
+// 전문가를 한 줄에 두어야 라우터·합친 출력과 잇는 선이 다른 전문가를 지나지 않는다.
+const ATTN: ShortNode = { id: "attn", label: "어텐션", role: "KV 그대로", x: C[0], y: R[0] };
+const FFN = (role: string): ShortNode => ({ id: "ffn", label: "FFN", role, x: 2, y: R[1], w: 284, tone: "accent" });
+const FFN_ZOOM = { path: ["모델", "2층", "FFN 자리"], origin: { x: 144, y: 99 } } as const;
+const ROUTER: ShortNode = { id: "router", label: "라우터", role: "전문가 고름", x: 80, y: R[0] };
+const ex = (n: number): ShortNode => ({ id: `e${n}`, label: `전문가 ${n}`, x: 2 + (n - 1) * 72, y: R[1], w: 68, h: 34 });
 const EXPERTS = [ex(1), ex(2), ex(3), ex(4)];
-const MIX: ShortNode = { id: "mix", label: "합친 출력", role: "고른 것만", x: C[2], y: 61, tone: "store" };
+const MIX: ShortNode = { id: "mix", label: "합친 출력", role: "고른 것만", x: 80, y: 138, tone: "store" };
 const ROUTER_EDGES = EXPERTS.map((e) => ({ from: "router", to: e.id, dashed: e.id !== "e1" && e.id !== "e3" }));
-const MORE = { x: 144, y: 176, text: "… Qwen3-30B-A3B는 128개" } as const;
+const MORE = (y: number) => ({ x: 144, y, text: "… Qwen3-30B-A3B는 128개" }) as const;
+const FFN_MARK = (y: number, text: string) => ({ x: 144, y, text, tone: "accent" }) as const;
 
 export const MOE_SHORT: ShortExplainerSpec = {
   id: "moe",
@@ -33,7 +35,7 @@ export const MOE_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [ATTN, FFN("4 → 8 → 4")],
         edges: [{ from: "attn", to: "ffn" }],
-        marks: [{ x: 206, y: 62, text: "4×8 + 8×4 = 64번 곱셈", tone: "accent" }],
+        marks: [FFN_MARK(140, "4×8 + 8×4 = 64번 곱셈")],
         highlight: ["ffn"],
       },
       takeaway: "FFN 연산 = **입력×중간 + 중간×출력**",
@@ -47,7 +49,7 @@ export const MOE_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [ATTN, FFN("4,096 → 14,336 → 4,096")],
         edges: [{ from: "attn", to: "ffn" }],
-        marks: [{ x: 286, y: 62, text: "Llama 3.1 8B · 토큰마다 층마다 실행", tone: "accent", anchor: "end" }],
+        marks: [FFN_MARK(140, "Llama 3.1 8B"), { x: 144, y: 160, text: "토큰마다 · 층마다 실행" }],
         highlight: ["ffn"],
       },
       takeaway: "Llama 3.1 8B의 FFN은 **4,096 → 14,336 → 4,096**",
@@ -61,7 +63,7 @@ export const MOE_SHORT: ShortExplainerSpec = {
       diagram: {
         nodes: [ROUTER, ...EXPERTS],
         edges: ROUTER_EDGES.map((e) => ({ ...e, dashed: false })),
-        marks: [MORE, { x: 286, y: 200, text: "어텐션·KV는 그대로", tone: "store", anchor: "end" }],
+        marks: [MORE(138), { x: 144, y: 160, text: "어텐션·KV는 그대로", tone: "store" }],
         zoom: FFN_ZOOM,
         highlight: ["router"],
       },
@@ -77,7 +79,7 @@ export const MOE_SHORT: ShortExplainerSpec = {
         nodes: [ROUTER, ...EXPERTS, MIX],
         edges: [...ROUTER_EDGES, { from: "e1", to: "mix" }, { from: "e3", to: "mix" }],
         pulses: [{ from: "router", to: "e1", kind: "payload" }, { from: "router", to: "e3", kind: "payload", delay: 0.3 }],
-        marks: [MORE],
+        marks: [MORE(206)],
         zoom: FFN_ZOOM,
         highlight: ["e1", "e3", "mix"],
       },
@@ -93,8 +95,9 @@ export const MOE_SHORT: ShortExplainerSpec = {
         nodes: [ROUTER, ...EXPERTS, MIX],
         edges: [...ROUTER_EDGES, { from: "e1", to: "mix" }, { from: "e3", to: "mix" }],
         marks: [
-          { x: 2, y: 180, text: "Qwen3-32B: 32.8B 전부 계산 · 약 66GB", anchor: "start" },
-          { x: 2, y: 198, text: "Qwen3-30B-A3B: 30.5B 중 3.3B · 약 61GB", anchor: "start", tone: "accent" },
+          { x: 144, y: 208, text: "Qwen3-32B: 32.8B 전부 계산" },
+          { x: 144, y: 230, text: "Qwen3-30B-A3B: 3.3B만 계산", tone: "accent" },
+          { x: 144, y: 252, text: "가중치는 약 66GB 대 61GB" },
         ],
         zoom: FFN_ZOOM,
         highlight: ["mix"],
@@ -108,11 +111,13 @@ export const MOE_SHORT: ShortExplainerSpec = {
 
 // ── k. 배치 안 전문가 선택 ─────────────────────────────────────────
 // 왼쪽 토큰 넷 → 가운데 전문가 → 오른쪽 가중치 메모리에서 전문가마다 가중치 한 세트를 읽어 온다.
-const TY = [2, 48, 94, 140] as const;
-const tok = (n: number): ShortNode => ({ id: `t${n}`, label: `토큰 ${n}`, x: 2, y: TY[n - 1], w: 70, h: 28 });
+// 글이 짧은 상자라 세 줄로 둔다(토큰 64, 전문가 76, 메모리 104).
+const TY = [2, 50, 98, 146] as const;
+const tok = (n: number): ShortNode => ({ id: `t${n}`, label: `토큰 ${n}`, x: 2, y: TY[n - 1], w: 64, h: 34 });
 const TOKENS = [tok(1), tok(2), tok(3), tok(4)];
-const MEM: ShortNode = { id: "mem", label: "가중치 메모리", role: "전문가별 1세트", x: 190, y: 81, w: 96, tone: "store" };
-const pe = (n: number, y: number): ShortNode => ({ id: `pe${n}`, label: `전문가 ${n}`, x: 100, y, w: 72, h: 28 });
+const MEM: ShortNode = { id: "mem", label: "가중치 메모리", role: "전문가별 1세트", x: 182, y: 74, w: 104, tone: "store" };
+const pe = (n: number, y: number): ShortNode => ({ id: `pe${n}`, label: `전문가 ${n}`, x: 88, y, w: 76, h: 34 });
+const SETS = (text: string, tone: "accent" | "warn") => ({ x: 286, y: 214, text, tone, anchor: "end" }) as const;
 
 export const MOE_BATCH_SHORT: ShortExplainerSpec = {
   id: "moe-batch",
@@ -136,13 +141,13 @@ export const MOE_BATCH_SHORT: ShortExplainerSpec = {
       title: "두 토큰씩 같은 전문가를 고르면",
       subtitle: "전문가는 2개만 깨어납니다",
       diagram: {
-        nodes: [...TOKENS, MEM, pe(2, 25), pe(5, 117)],
+        nodes: [...TOKENS, MEM, pe(2, 26), pe(5, 122)],
         edges: [
           { from: "t1", to: "pe2" }, { from: "t2", to: "pe2" }, { from: "t3", to: "pe5" }, { from: "t4", to: "pe5" },
           { from: "mem", to: "pe2" }, { from: "mem", to: "pe5" },
         ],
         pulses: [{ from: "mem", to: "pe2", kind: "payload" }, { from: "mem", to: "pe5", kind: "payload", delay: 0.4 }],
-        marks: [{ x: 286, y: 140, text: "가중치 2세트 읽기", tone: "accent", anchor: "end" }],
+        marks: [SETS("가중치 2세트 읽기", "accent")],
         highlight: ["pe2", "pe5"],
       },
       takeaway: "전문가 2개면 가중치 **2세트**를 읽어 두 번씩 씁니다",
@@ -165,7 +170,7 @@ export const MOE_BATCH_SHORT: ShortExplainerSpec = {
           { from: "mem", to: "pe5", kind: "payload", delay: 0.6 },
           { from: "mem", to: "pe7", kind: "payload", delay: 0.9 },
         ],
-        marks: [{ x: 286, y: 140, text: "가중치 4세트 읽기", tone: "warn", anchor: "end" }],
+        marks: [SETS("가중치 4세트 읽기", "warn")],
         highlight: ["pe1", "pe7"],
       },
       takeaway: "다른 전문가 4개면 가중치 **4세트**를 읽습니다",
@@ -177,7 +182,7 @@ export const MOE_BATCH_SHORT: ShortExplainerSpec = {
       title: "연산 4번은 같아도 속도는 다릅니다",
       subtitle: "다른 GPU에 있는 전문가라면 토큰을 보내야 합니다",
       diagram: {
-        nodes: [...TOKENS, MEM, pe(1, TY[0]), pe(2, TY[1]), pe(5, TY[2]), { ...pe(7, 150), x: 190, w: 96, role: "다른 GPU", h: 42, tone: "warn" }],
+        nodes: [...TOKENS, MEM, pe(1, TY[0]), pe(2, TY[1]), pe(5, TY[2]), { ...pe(7, 150), x: 182, w: 104, role: "다른 GPU", h: 46, tone: "warn" }],
         edges: [
           { from: "t1", to: "pe1" }, { from: "t2", to: "pe2" }, { from: "t3", to: "pe5" }, { from: "t4", to: "pe7", label: "GPU 사이 통신", dir: "both" },
           { from: "mem", to: "pe1" }, { from: "mem", to: "pe2" }, { from: "mem", to: "pe5" },
@@ -186,7 +191,7 @@ export const MOE_BATCH_SHORT: ShortExplainerSpec = {
           { from: "t4", to: "pe7", kind: "request" },
           { from: "pe7", to: "t4", kind: "payload", delay: 1.0 },
         ],
-        marks: [{ x: 144, y: 205, text: "연산 4번은 같음", tone: "accent" }],
+        marks: [{ x: 144, y: 230, text: "연산 4번은 같음", tone: "accent" }],
         highlight: ["pe7"],
       },
       takeaway: "연산 수가 같아도 **가중치 재사용과 통신**이 속도를 가릅니다",

@@ -20,8 +20,13 @@ import {
  * scripts/check-short-explainer-render.mjs가 실제 렌더 결과로 한 번 더 확인합니다.
  */
 
-/** 글자 크기(viewBox 단위). 좌표 1 ≈ 360px 화면의 1px이므로 12 이상이면 실제 12px 이상입니다. */
-export const SHORT_FONT = { label: 13, role: 12, note: 12 } as const;
+/**
+ * 글자 크기(viewBox 단위). 좌표 1 ≈ 360px 화면의 1px이므로 그대로 실제 px 하한이 됩니다.
+ * 휴대폰 기준: 상자 이름 15px, 상자 역할·선 라벨·자유 글씨 14px 이상.
+ */
+export const SHORT_FONT = { label: 15, role: 14, note: 14 } as const;
+/** 글자 종류별 휴대폰 최소 크기(px). 상자 이름 15, 그 밖(역할·선·점 라벨·자유 글씨) 14. 렌더 검사와 같은 값이다. */
+export const SHORT_MIN_TEXT: Record<string, number> = { label: 15, role: 14, edge: 14, pulse: 14, mark: 14 };
 /** 상자가 적은 초반 장면을 키워 그릴 때의 최대 배율. 이보다 크게 키우면 장면마다 크기가 너무 출렁입니다. */
 export const SHORT_MAX_FIT = 1.45;
 /** 내용 둘레 여백(viewBox 단위). */
@@ -97,7 +102,7 @@ export interface ShortLayout {
   content: Box;
   /** 실제로 쓰는 viewBox. 내용을 가운데 두고, 작은 장면은 SHORT_MAX_FIT까지 키웁니다. */
   view: Box;
-  /** 기본 좌표계 대비 배율(1 이상이어야 360px 화면에서 글자가 12px 이상) */
+  /** 기본 좌표계 대비 배율(1 이상이어야 360px 화면에서 글자가 기준 크기 이상) */
   fit: number;
 }
 
@@ -210,7 +215,7 @@ export function layoutShortDiagram(diagram: ShortDiagram): ShortLayout {
 
   for (const node of nodes) {
     const cx = node.x + node.w / 2;
-    const labelY = node.role ? node.y + node.h / 2 - 7.5 : node.y + node.h / 2;
+    const labelY = node.role ? node.y + node.h / 2 - 8.5 : node.y + node.h / 2;
     texts.push({
       kind: "label",
       owner: node.id,
@@ -224,7 +229,7 @@ export function layoutShortDiagram(diagram: ShortDiagram): ShortLayout {
       box: textBox(node.label, cx, labelY, "middle", SHORT_FONT.label, true),
     });
     if (node.role) {
-      const roleY = node.y + node.h / 2 + 8.5;
+      const roleY = node.y + node.h / 2 + 9.5;
       texts.push({
         kind: "role",
         owner: node.id,
@@ -387,12 +392,17 @@ export const SHORT_MIN_FILL = 0.3;
  * - 상자 이름·역할이 제 상자 안에 들어가는가
  * - 선이 글자나, 잇지 않는 상자를 가로지르는가
  * - 상자끼리 겹치는가
- * - 360px 화면에서 글자가 12px 아래로 줄어드는가(fit < 1)
+ * - 360px 화면에서 글자가 기준(15·14px) 아래로 줄어드는가(fit < 1)
  * - 내용이 무대에 비해 너무 작아 빈 공간이 많은가
  */
 export function layoutProblems(layout: ShortLayout): string[] {
   const problems: string[] = [];
   const { nodes, texts, lines } = layout;
+  for (const text of texts) {
+    // 좌표 1 ≈ 360px 화면 1px이고 fit ≥ 1이므로, 좌표 단위 글자 크기가 곧 휴대폰 실제 크기의 하한이다.
+    const need = SHORT_MIN_TEXT[text.kind] ?? SHORT_MIN_TEXT.edge;
+    if (text.size * Math.min(layout.fit, 1) < need) problems.push(`글자 "${text.text}"가 ${text.size}px로 기준 ${need}px보다 작습니다`);
+  }
   for (let i = 0; i < texts.length; i++) {
     for (let j = i + 1; j < texts.length; j++) {
       const a = texts[i];
@@ -428,7 +438,7 @@ export function layoutProblems(layout: ShortLayout): string[] {
   }
   if (layout.fit < 0.999) {
     problems.push(
-      `내용(${layout.content.w.toFixed(0)}×${layout.content.h.toFixed(0)})이 기본 무대 ${SHORT_VIEW_WIDTH}×${SHORT_VIEW_HEIGHT}보다 커서 360px 화면 글자가 12px 아래로 줄어듭니다`,
+      `내용(${layout.content.w.toFixed(0)}×${layout.content.h.toFixed(0)})이 기본 무대 ${SHORT_VIEW_WIDTH}×${SHORT_VIEW_HEIGHT}보다 커서 360px 화면 글자가 기준(15·14px) 아래로 줄어듭니다`,
     );
   }
   const fill = ((layout.content.w * layout.fit) / SHORT_VIEW_WIDTH) * ((layout.content.h * layout.fit) / SHORT_VIEW_HEIGHT);

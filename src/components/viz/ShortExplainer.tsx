@@ -234,7 +234,7 @@ function Diagram({
       role="img"
       aria-label={title}
       data-fit={layout.fit.toFixed(3)}
-      className="mx-auto block h-auto w-full max-w-[400px]"
+      className="mx-auto block h-auto w-full max-w-[360px]"
       style={{ aspectRatio: `${SHORT_VIEW_WIDTH} / ${SHORT_VIEW_HEIGHT}` }}
     >
       <defs>
@@ -262,13 +262,13 @@ function Diagram({
 
 function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
   return (
-    <div className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]" style={{ color: COLOR.muted }}>
+    <div data-se-text="small" className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14px]" style={{ color: COLOR.muted }}>
       {kinds.has("request") && (
         <span className="inline-flex items-center gap-1.5">
           <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
             <circle cx={5} cy={5} r={3.6} fill="none" stroke={COLOR.request} strokeWidth={1.25} />
           </svg>
-          요청·제어(작은 신호)
+          요청·제어 신호
         </span>
       )}
       {kinds.has("payload") && (
@@ -276,7 +276,7 @@ function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
           <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
             <rect x={1.5} y={1.5} width={7} height={7} rx={1.5} fill={COLOR.payload} />
           </svg>
-          실제로 옮겨지는 값(데이터)
+          옮겨지는 데이터
         </span>
       )}
     </div>
@@ -304,17 +304,17 @@ function SceneCard({
 }) {
   const zoom = scene.diagram.zoom;
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
       <div>
-        <p className="text-[17px] font-black leading-6 sm:text-lg" style={{ color: COLOR.text }}>
+        <p data-se-text="title" className="text-[20px] font-black leading-7" style={{ color: COLOR.text }}>
           {scene.title}
         </p>
-        <p className="mt-1 text-[13px] leading-5" style={{ color: COLOR.muted }}>
+        <p data-se-text="subtitle" className="mt-1 text-[15px] leading-[1.45]" style={{ color: COLOR.muted }}>
           {scene.subtitle}
         </p>
       </div>
       {hasZoom && (
-        <p className="flex min-h-5 flex-wrap items-center gap-1 text-[12px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
+        <p data-se-text="small" className="flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
           {zoom ? (
             <>
               <span style={{ color: COLOR.accent }}>확대</span>
@@ -333,13 +333,14 @@ function SceneCard({
       <Diagram diagram={scene.diagram} animate={animate} active={active} zoomEnter={zoomEnter} title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`} />
       {legendKinds.size > 0 && <Legend kinds={legendKinds} />}
       <p
-        className="rounded-lg border px-3 py-2.5 text-[14px] font-bold leading-6"
+        data-se-text="takeaway"
+        className="rounded-lg border px-3 py-2 text-[17px] font-bold leading-[1.5]"
         style={{ borderColor: "#78350f", backgroundColor: "#1a1408", color: COLOR.text }}
       >
         <Emphasis text={scene.takeaway} color={COLOR.accent} />
       </p>
       {scene.footnote && (
-        <p className="text-[12px] leading-4" style={{ color: COLOR.faint }}>
+        <p data-se-text="small" className="text-[14px] leading-5" style={{ color: COLOR.faint }}>
           {scene.footnote}
         </p>
       )}
@@ -393,7 +394,8 @@ function SceneRefChip({ refCode, copyLine }: { refCode: string; copyLine: string
           window.clearTimeout(timer.current);
           timer.current = window.setTimeout(() => setState("idle"), 1600);
         }}
-        className="h-7 rounded-md border px-1.5 font-mono text-[12px] leading-none"
+        data-se-text="small"
+        className="h-11 min-w-11 rounded-md border px-2 text-[14px] font-semibold leading-none tabular-nums"
         style={{ borderColor: "#1e293b", color: COLOR.muted }}
       >
         {refCode}
@@ -401,7 +403,7 @@ function SceneRefChip({ refCode, copyLine }: { refCode: string; copyLine: string
       <span
         role="status"
         aria-live="polite"
-        className={`pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap rounded-md px-2 py-1 text-[12px] font-bold transition-opacity ${state === "idle" ? "opacity-0" : "opacity-100"}`}
+        className={`pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap rounded-md px-2 py-1 text-[14px] font-bold transition-opacity ${state === "idle" ? "opacity-0" : "opacity-100"}`}
         style={{ backgroundColor: "#1e293b", color: state === "failed" ? COLOR.warn : COLOR.store }}
       >
         {state === "failed" ? "복사 실패" : state === "copied" ? "복사됨" : ""}
@@ -505,25 +507,26 @@ export default function ShortExplainer({
         >
           <div
             data-viz-live-only
-            className="flex min-w-0 flex-col gap-3 rounded-xl border p-2.5 sm:p-5"
+            className="flex min-w-0 flex-col gap-2.5 rounded-xl border p-2.5 sm:gap-3 sm:p-5"
             style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
           >
-            <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <span
-                className="min-w-0 truncate rounded-full border px-2.5 py-0.5 text-[12px] font-bold"
+                data-se-text="small"
+                className="min-w-0 rounded-full border px-2.5 py-0.5 text-[14px] font-bold"
                 style={{ borderColor: "#334155", color: COLOR.accent }}
               >
                 {spec.tag}
               </span>
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
-                <span className="text-[12px] tabular-nums" style={{ color: COLOR.faint }}>
+                <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
                   {active + 1}/{spec.scenes.length}
                 </span>
               </div>
             </div>
             <div className="flex min-w-0 items-start justify-between gap-2">
-              <p className="min-w-0 text-[12px] leading-5" style={{ color: COLOR.muted }}>
+              <p data-se-text="small" className="min-w-0 text-[14px] leading-5" style={{ color: COLOR.muted }}>
                 Q. {spec.question}
               </p>
               <button
@@ -532,7 +535,8 @@ export default function ShortExplainer({
                 aria-pressed={speak}
                 data-speech-toggle
                 onClick={() => setSpeak((value) => !value)}
-                className="h-7 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[12px] font-bold disabled:opacity-40"
+                data-se-text="small"
+                className="h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-[14px] font-bold disabled:opacity-40"
                 style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
               >
                 {speak ? "읽기 끄기" : "읽어 주기"}
