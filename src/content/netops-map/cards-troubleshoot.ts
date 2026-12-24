@@ -19,6 +19,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     aliases: ["네트워크 장애 진단 순서는?", "어디부터 확인해?", "아래층부터 본다는 게 무슨 뜻이야?"],
     prereq: ["wrong-mask-gateway"],
     deeper: [
+      { label: "망 고장 좁히기: 주소 하나로 여섯 칸을 내려가 봅니다", href: "/cs/cloud/network-fault-isolation#small-case" },
       { label: "리눅스 서버 장애: 증상을 자원 하나로 좁히는 순서", href: "/cs/cloud/linux-server-interview-incident-map" },
       { label: "데이터센터 장애 대응", href: "/cs/gpu/dc-incident-response" },
     ],
@@ -53,7 +54,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     question: "게이트웨이까지 ping은 되는데 외부 IP로는 안 된다. 어디가 남았을까?",
     aliases: ["게이트웨이까지만 돼", "외부 IP로 ping이 안 돼", "사내는 되는데 인터넷이 안 돼"],
     prereq: ["no-internet-order", "snat-dnat-pat"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅과 NAT", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#netfilter-hooks" }],
+    deeper: [{ label: "망 고장 좁히기: 어디까지 되는지가 남은 후보를 정합니다", href: "/cs/cloud/network-fault-isolation#reach-split" }, { label: "패킷이 프로세스에 닿기까지: 라우팅과 NAT", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#netfilter-hooks" }],
     tiers: {
       basic: {
         text: "내 서버와 첫 장비 사이는 정상이니, 그 너머의 경로(게이트웨이의 기본 경로·상위 회선), 밖으로 나갈 때의 SNAT, 경계 방화벽 정책이 남았습니다. traceroute로 몇 번째 장비에서 멈추는지 보고, 그 장비의 경로표와 NAT·정책 기록을 봅니다. 외부가 ICMP를 막는 경우도 있어 TCP 연결로도 확인합니다.",
@@ -70,6 +71,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     aliases: ["도메인만 안 돼", "DNS 문제인지 어떻게 알아?", "dig와 nslookup으로 무엇을 봐?"],
     prereq: ["no-internet-order", "dns-resolve"],
     deeper: [
+      { label: "망 고장 좁히기: 어디까지 되는지가 남은 후보를 정합니다", href: "/cs/cloud/network-fault-isolation#reach-split" },
       { label: "패킷이 프로세스에 닿기까지: 이름 해석 추적", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#resolver-trace" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
     ],
@@ -89,6 +91,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     aliases: ["링크는 올라왔는데 안 돼", "포트 Up인데 MAC이 안 보여", "duplex mismatch는 무엇이야?", "CRC 오류가 올라가"],
     prereq: ["no-internet-order", "vlan-config-verify", "stp-root"],
     deeper: [
+      { label: "망 고장 좁히기: 포트는 Up인데 통신이 안 될 때 보는 일곱 가지", href: "/cs/cloud/network-fault-isolation#port-up" },
       { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" },
       { label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" },
     ],
@@ -97,7 +100,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
         text: "포트의 VLAN(맞는 VLAN인가), MAC 테이블(서버 MAC을 배웠나), ARP(게이트웨이 MAC을 아나), STP(포트가 막힘 상태인가), ACL(포트에 걸린 필터), 포트 보안(위반으로 버리는 중인가), 인터페이스 오류(CRC·duplex 불일치) 순으로 봅니다. 링크 불은 전기 신호만 말해 줍니다.",
       },
       deep: {
-        text: "CRC 오류가 오르면 케이블·광 모듈·커넥터 오염을 의심하고 교체로 확인합니다. 한쪽은 자동 협상, 다른 쪽은 고정이면 duplex가 어긋나 통신은 되지만 매우 느리고 충돌 카운터가 오릅니다. 포트 보안이 '버리기' 모드면 포트는 Up인 채 위반 프레임만 사라져 특히 찾기 어려우니 위반 카운터를 봅니다.",
+        text: "CRC 오류가 오르면 케이블·광 모듈·커넥터 오염을 의심하고 교체로 확인합니다. 한쪽은 자동 협상, 다른 쪽은 고정이면 duplex가 어긋나 통신은 되지만 매우 느리고 충돌 카운터가 오릅니다. 이 고장은 주로 10·100Mbps 구리선 이야기이고, 1Gbps 구리선은 표준이 자동 협상을 요구해 드뭅니다. 포트 보안이 '버리기' 모드면 포트는 Up인 채 위반 프레임만 사라져 특히 찾기 어려우니 위반 카운터를 봅니다.",
       },
     },
   },
@@ -110,7 +113,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     question: "모든 서버에 ping이 되니 망은 정상이라고 말해도 될까?",
     aliases: ["ping이 되면 정상이야?", "ping 손실 1%는 괜찮아?", "장비가 ping에 늦게 답해"],
     prereq: ["ping-ok-https-fail"],
-    deeper: [{ label: "관측과 온콜", href: "/cs/cloud/observability-oncall" }],
+    deeper: [{ label: "망 고장 좁히기: ping 성공은 작은 ICMP가 한 번 오갔다만 뜻합니다", href: "/cs/cloud/network-fault-isolation#ping-limits" }, { label: "관측과 온콜", href: "/cs/cloud/observability-oncall" }],
     tiers: {
       basic: {
         text: "안 됩니다. ping은 작은 ICMP가 오갔다는 것만 말하고, 서비스 포트·큰 패킷·짧은 폭주의 손실·특정 흐름만 타는 고장 난 경로(ECMP·묶음의 선 하나)는 놓칩니다. 장비는 ping 응답을 낮은 우선순위로 처리해 늦게 답하기도 합니다. 서비스 포트 연결과 실제 요청으로 확인합니다.",
@@ -129,6 +132,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     aliases: ["tcpdump는 어떻게 써?", "패킷 캡처는 어디서 해?", "캡처 필터는 어떻게 걸어?", "운영 서버에서 캡처해도 돼?"],
     prereq: ["syn-retry-vs-rst"],
     deeper: [
+      { label: "망 고장 좁히기: tcpdump는 어디까지 갔는가를 보려고 겁니다", href: "/cs/cloud/network-fault-isolation#capture" },
       { label: "Kubernetes 패킷 경로: 경계마다 확인", href: "/cs/cloud/kubernetes-network-packet-path#evidence" },
       { label: "TIME_WAIT·출발 포트·listen 대기열: 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#triage" },
     ],
@@ -151,7 +155,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     question: "traceroute와 mtr은 경로의 각 장비를 어떻게 찾고, 중간 한 줄의 손실을 왜 그대로 믿으면 안 될까?",
     aliases: ["traceroute는 어떻게 동작해?", "mtr에서 중간만 손실이 보여", "별표(*)는 무슨 뜻이야?", "TTL은 무엇이야?"],
     prereq: ["lpm-pick"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
+    deeper: [{ label: "망 고장 좁히기: traceroute와 mtr은 마지막 줄부터 읽습니다", href: "/cs/cloud/network-fault-isolation#traceroute" }, { label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
     tiers: {
       basic: {
         text: "TTL을 1, 2, 3…으로 늘려 보내면 TTL이 0이 되는 장비가 '시간 초과' ICMP를 돌려보내므로, 그 응답 주소를 차례로 적어 경로를 그립니다. mtr은 이를 계속 반복해 장비별 손실과 지연을 보여 줍니다. 장비는 ICMP 응답을 낮은 우선순위로 만들어서, 중간 한 줄만 손실이고 그 뒤가 깨끗하면 실제 손실이 아닙니다.",
@@ -174,6 +178,7 @@ export const TROUBLESHOOT_CARDS: readonly MapCard[] = [
     aliases: ["장애 보고서 양식은?", "사후 검토는 어떻게 써?", "타임라인은 왜 남겨?", "비난 없는 사후 검토는 무엇이야?"],
     prereq: ["no-internet-order"],
     deeper: [
+      { label: "망 고장 좁히기: 고친 뒤에는 일곱 칸으로 적습니다", href: "/cs/cloud/network-fault-isolation#incident-record" },
       { label: "Kubernetes SRE: 사후 검토", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem" },
       { label: "데이터센터 장애 대응", href: "/cs/gpu/dc-incident-response" },
     ],

@@ -5,7 +5,9 @@ import type { MapCard } from "./types.ts";
  * leaf-spine·oversubscription·ECMP는 /cs/gpu/hw-network에, Kubernetes 망은 cloud 카테고리의 Kubernetes 글들에 있어
  * 짧게 둡니다. RDMA·RoCE·혼잡 제어·노드 사이 전송 점검은 AI 추론 지도의 '서버 간 통신' 칸이 카드를 갖고 있으므로
  * 여기서는 카드로 다시 쓰지 않고 이 칸의 alsoSee 링크로만 보입니다.
- * 근거: RFC 7938(대규모 데이터센터의 BGP), RFC 7348(VXLAN), RFC 8365(EVPN 기반 overlay), Kubernetes 서비스·네트워킹 문서.
+ * 가상 서버의 망과 자원 과할당은 블로그 글이 없어 층을 채웠고, 컨테이너와 메모리 회수는 cloud의 linux-* 글로 링크합니다.
+ * 근거: RFC 7938(대규모 데이터센터의 BGP), RFC 7348(VXLAN), RFC 8365(EVPN 기반 overlay), Kubernetes 서비스·네트워킹 문서,
+ *       Linux 커널 KVM·TUN/TAP 문서.
  */
 export const DC_PATH_CARDS: readonly MapCard[] = [
   // ── 패브릭 구조 ─────────────────────────────────────────────────
@@ -112,6 +114,78 @@ export const DC_PATH_CARDS: readonly MapCard[] = [
     },
   },
 
+  // ── 가상 서버의 망 ─────────────────────────────────────────────
+  {
+    id: "vm-vlan-trunk",
+    layer: "dc-path",
+    part: "virt",
+    kind: "실무",
+    concept: "가상 머신의 VLAN과 가상 스위치",
+    question: "새로 만든 가상 머신이 같은 호스트의 다른 가상 머신과는 통신되는데 밖으로는 안 나간다. 호스트의 가상 스위치와 물리 스위치 포트에서 무엇을 맞춰야 할까?",
+    aliases: ["가상 스위치는 무엇이야?", "VM이 같은 호스트끼리만 통신돼", "하이퍼바이저 호스트 포트는 trunk여야 해?", "VM을 옮기면 망은 어떻게 돼?"],
+    prereq: ["access-trunk", "linux-bond-bridge"],
+    deeper: [
+      { label: "패킷이 프로세스에 닿기까지: veth와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" },
+    ],
+    tiers: {
+      basic: {
+        text: "가상 머신의 가상 NIC는 호스트 안의 가상 스위치(Linux bridge 같은 소프트웨어 스위치) 포트에 꽂히고, 가상 스위치는 그 포트에 정한 VLAN 태그를 붙여 물리 NIC로 내보냅니다. 같은 호스트 안의 가상 머신끼리는 물리 스위치를 거치지 않아 되니, 밖으로만 안 되면 물리 스위치 포트가 trunk인지, 그 VLAN이 허용 목록에 있는지, 그 VLAN의 게이트웨이가 있는지를 봅니다.",
+        source: { label: "Linux 커널 문서: TUN/TAP(가상 머신의 가상 NIC)", href: "https://docs.kernel.org/networking/tuntap.html" },
+      },
+      deep: {
+        text: "호스트에서 `bridge vlan show`로 가상 스위치 포트마다 VLAN을, `ip -d link`로 bond·VLAN 하위 인터페이스 관계를 봅니다. 가상 머신을 다른 호스트로 옮기면 그 MAC이 다른 스위치 포트에서 나타나므로, 포트당 MAC 수를 묶는 포트 보안이 걸려 있으면 막힙니다. 같은 호스트 안의 가상 머신끼리 오간 트래픽은 물리 스위치 지표나 캡처에 잡히지 않는다는 점도 감시 설계에 넣습니다.",
+      },
+      zoom: {
+        text: "호스트 한 대 안에도 스위치가 하나 있다고 보면, 태그가 어디서 붙고 어디서 허용돼야 하는지 보입니다.",
+        figure: {
+          kind: "nest",
+          caption: "가상 머신 프레임이 물리 망으로 나가는 길",
+          path: ["데이터센터·AI", "가상 서버의 망", "하이퍼바이저 호스트"],
+          title: "호스트 한 대",
+          parts: [
+            { label: "가상 머신의 가상 NIC", note: "태그 없는 프레임", tone: "muted" },
+            { label: "가상 스위치 포트: VLAN 20", note: "여기서 태그 20을 붙임", tone: "accent" },
+            { label: "bond0 (물리 NIC 두 개)", note: "태그 20 그대로 나감", tone: "base" },
+            { label: "물리 스위치 포트: trunk", note: "허용 목록에 20이 없으면 버림", tone: "warn" },
+          ],
+        },
+      },
+    },
+  },
+  {
+    id: "hypervisor-overcommit",
+    layer: "dc-path",
+    part: "virt",
+    kind: "원리",
+    concept: "하이퍼바이저와 자원 과할당",
+    question: "하이퍼바이저는 CPU와 메모리를 가상 머신에 어떻게 나눠 주고, 실제보다 많이 나눠 주면(과할당) 어디서 먼저 느려질까?",
+    aliases: ["하이퍼바이저는 무엇이야?", "1형과 2형 하이퍼바이저 차이는?", "steal 시간은 무엇이야?", "vCPU를 코어보다 많이 줘도 돼?", "VM과 컨테이너 차이는?"],
+    prereq: ["loadavg-vs-cpu", "free-available"],
+    deeper: [
+      { label: "메모리와 OOM: 가상 메모리 과할당", href: "/cs/cloud/linux-memory-page-cache-oom#virtual-overcommit" },
+      { label: "컨테이너: cgroup과 namespace", href: "/cs/cloud/linux-containers-cgroup-namespace" },
+    ],
+    tiers: {
+      basic: {
+        text: "하이퍼바이저는 물리 서버 위에서 가상 머신마다 가상 CPU·메모리·디스크·NIC를 만들어 줍니다. 하드웨어 위에 바로 도는 1형이 서버 가상화의 기본이고, 일반 OS 위 프로그램으로 도는 2형은 주로 개인 PC용입니다. Linux의 KVM은 커널이 하이퍼바이저 역할을 하고, 가상 머신은 호스트에서 프로세스로, 가상 CPU는 그 스레드로 보입니다. 컨테이너는 이와 달리 커널 하나를 나눠 쓰는 격리입니다.",
+        source: { label: "Linux 커널 문서: KVM", href: "https://docs.kernel.org/virt/kvm/index.html" },
+      },
+      deep: {
+        text: "가상 CPU 합이 물리 코어보다 많아도 다들 대부분 쉬고 있으면 괜찮지만, 동시에 바쁘면 차례를 기다리고 그 시간이 가상 머신 안 top의 st(steal)로 보입니다. 메모리 과할당은 더 위험해서, 가상 머신들이 받은 만큼 실제로 쓰면 호스트가 회수·스왑에 들어가 모두 느려지거나 OOM으로 가상 머신 하나가 통째로 죽습니다. 그래서 CPU는 업무에 맞춰 몇 배까지 허용하고 메모리는 과할당하지 않거나 작게 두는 경우가 많습니다.",
+      },
+      zoom: {
+        text: "같은 과할당이라도 CPU는 기다리면 되지만 메모리는 비켜 줄 곳이 없습니다.",
+        figure: {
+          kind: "compare",
+          caption: "과할당이 넘쳤을 때",
+          columns: [
+            { title: "CPU 과할당", tone: "base", items: ["가상 CPU가 차례를 기다림", "가상 머신 안에서 steal(st)로 보임", "느려지지만 죽지는 않음"] },
+            { title: "메모리 과할당", tone: "warn", items: ["호스트가 회수·스왑에 들어감", "모든 가상 머신이 함께 느려짐", "OOM이면 가상 머신 하나가 통째로 죽음"] },
+          ],
+        },
+      },
+    },
+  },
   // ── 망 나누기 ───────────────────────────────────────────────────
   {
     id: "gpu-net-planes",

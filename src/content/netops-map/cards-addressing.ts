@@ -15,7 +15,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "새 서버에 IP는 맞게 넣었는데 마스크나 게이트웨이를 잘못 넣으면 어떤 증상이 나나?",
     aliases: ["게이트웨이를 틀리면 무엇이 안 돼?", "서브넷 마스크를 잘못 넣으면?", "같은 망은 되는데 밖으로 안 나가"],
     prereq: ["arp-resolve"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅 결정", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: 마스크와 게이트웨이를 잘못 넣으면 일부만 안 됩니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#mask-gateway" }, { label: "패킷이 프로세스에 닿기까지: 라우팅 결정", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
     tiers: {
       basic: {
         text: "게이트웨이가 틀리면 같은 망 안은 되고 망 밖은 모두 안 됩니다. 마스크가 실제보다 넓으면 남의 망 주소까지 같은 망으로 여겨 게이트웨이 대신 직접 ARP를 물어 그쪽이 안 되고, 좁으면 같은 망 이웃을 남으로 여겨 게이트웨이로 돌려 보냅니다. 그래서 '일부만 된다'가 대표 증상입니다.",
@@ -34,7 +34,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "IP 주소만 아는 상대에게 프레임을 보내려면 ARP는 어떻게 MAC을 알아낼까? 다른 망의 주소면 누구의 MAC을 물을까?",
     aliases: ["ARP 요청은 브로드캐스트야?", "ARP 응답은 누구에게 가?", "다른 망으로 보낼 때 목적지 MAC은?", "ip neigh는 무엇을 보여 줘?"],
     prereq: ["mac-vs-arp-table"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 인터페이스와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: ARP는 IP 주소의 주인에게 MAC을 묻습니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#arp-resolve" }, { label: "패킷이 프로세스에 닿기까지: 인터페이스와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
     tiers: {
       basic: {
         text: "'이 IP 가진 장비는 MAC을 알려 달라'는 ARP 요청을 브로드캐스트로 망 전체에 묻고, 주인만 유니캐스트로 답합니다. 답은 ARP 테이블에 잠시 저장됩니다. 목적지가 다른 망이면 상대의 MAC이 아니라 게이트웨이의 MAC을 묻고, 프레임 목적지 MAC은 게이트웨이, IP 목적지는 원래 상대로 씁니다.",
@@ -64,7 +64,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "10.0.1.0/24를 /26으로 나누면 망이 몇 개이고 각 망에 서버를 몇 대 둘 수 있나? /27이면?",
     aliases: ["/26은 호스트 몇 개야?", "서브넷 계산은 어떻게 해?", "네트워크 주소와 브로드캐스트 주소는?", "CIDR 표기는 무엇이야?"],
     prereq: ["wrong-mask-gateway"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: 접두 길이가 1 늘면 망이 반으로 쪼개집니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#subnet-calc" }, { label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
     tiers: {
       basic: {
         text: "/26은 앞 26비트가 망, 뒤 6비트가 호스트라 망 하나에 주소 2⁶ = 64개, /24 안에 4개입니다. 첫 주소(망 주소)와 끝 주소(브로드캐스트)는 못 쓰므로 서버는 62대이고, 게이트웨이도 그중 하나를 씁니다. /27은 주소 32개 × 8개 망, 망마다 30대입니다.",
@@ -97,7 +97,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "장비 두 대를 잇는 선 하나에 /30 대신 /31을 쓰면 무엇이 달라질까? /32는 어디에 쓸까?",
     aliases: ["/31은 호스트가 0개 아니야?", "점대점 링크 주소는 몇 비트?", "/32 경로는 무엇이야?"],
     prereq: ["subnet-split"],
-    deeper: [{ label: "B300 switchless: 물리 edge와 논리 서브넷", href: "/cs/gpu/b300-switchless-network#addressing" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: 접두 길이가 1 늘면 망이 반으로 쪼개집니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#subnet-calc" }, { label: "B300 switchless: 물리 edge와 논리 서브넷", href: "/cs/gpu/b300-switchless-network#addressing" }],
     owners: ["point-to-point-subnet-manifest"],
     tiers: {
       basic: {
@@ -114,7 +114,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "누군가 게이트웨이인 척 ARP 응답을 보내면 무슨 일이 생기고, 같은 IP가 두 대에 있으면 어떻게 알아챌까?",
     aliases: ["ARP 스푸핑은 무엇이야?", "gratuitous ARP는 무엇이야?", "IP 충돌은 어떻게 찾아?"],
     prereq: ["arp-resolve"],
-    deeper: [{ label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: ARP는 응답을 의심하지 않습니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#arp-spoofing" }, { label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
     tiers: {
       basic: {
         text: "ARP에는 응답이 진짜인지 확인하는 장치가 없어, 가짜 응답을 받은 호스트는 게이트웨이로 보낼 프레임을 공격자에게 보냅니다. 같은 IP가 두 대에 있으면 ARP 테이블의 MAC이 번갈아 바뀌어 연결이 끊겼다 이어집니다. 스위치의 ARP 검사 기능이나 정적 항목으로 막고, `arping`으로 같은 IP에 답하는 MAC이 둘인지 봅니다.",
@@ -133,7 +133,7 @@ export const ADDRESSING_CARDS: readonly MapCard[] = [
     question: "IPv6에는 ARP가 없다. 대신 무엇이 MAC을 찾고, 인터페이스마다 왜 주소가 여러 개 붙을까?",
     aliases: ["IPv6 NDP는 무엇이야?", "fe80 주소는 무엇이야?", "IPv6 서브넷은 왜 /64야?", "Neighbor Solicitation은 무엇이야?"],
     prereq: ["arp-resolve"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 인터페이스", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
+    deeper: [{ label: "주소·ARP·라우팅 기초: IPv6는 ARP 대신 NDP로 이웃을 찾습니다", href: "/cs/cloud/ip-addressing-arp-routing-basics#ndp" }, { label: "패킷이 프로세스에 닿기까지: 인터페이스", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
     tiers: {
       basic: {
         text: "IPv6는 NDP(이웃 발견)가 ARP 일을 합니다. 묻기(Neighbor Solicitation)를 브로드캐스트 대신 대상 주소로 계산한 멀티캐스트 그룹에 보내, 상관없는 기기는 깨우지 않습니다. 인터페이스에는 그 선 안에서만 쓰는 fe80::/10 링크 로컬 주소가 늘 붙고, 밖으로 가는 전역 주소가 따로 붙습니다.",

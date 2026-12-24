@@ -19,6 +19,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     aliases: ["일괄 작업이 중간에 실패하면?", "재실행해도 안전한 스크립트는?", "어디까지 바뀌었는지 어떻게 알아?", "멱등성은 무엇이야?"],
     prereq: [],
     deeper: [
+      { label: "운영 자동화와 부분 실패: 장비마다 결과를 남기고, 실패를 둘로 나눕니다", href: "/cs/cloud/ops-automation-partial-failure#target-state" },
       { label: "SRE로 서버 보기: 단계적 배포", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" },
       { label: "배포와 변경 관리", href: "/cs/cloud/deploy-change-management" },
     ],
@@ -55,7 +56,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     question: "100대를 한 대씩 하면 느리고 100대를 동시에 하면 위험하다. 동시 실행 수는 무엇을 보고 정할까?",
     aliases: ["병렬로 몇 대씩 돌려?", "동시에 다 돌리면 무엇이 위험해?", "작업자 풀은 무엇이야?"],
     prereq: ["batch-partial-failure"],
-    deeper: [{ label: "SRE로 서버 보기: 단계적 배포", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" }],
+    deeper: [{ label: "운영 자동화와 부분 실패: 동시에 몇 대를 돌릴지는 무엇이 버티는지로 정합니다", href: "/cs/cloud/ops-automation-partial-failure#concurrency" }, { label: "SRE로 서버 보기: 단계적 배포", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" }],
     tiers: {
       basic: {
         text: "한 번에 망가져도 서비스가 버티는 대수(이중화 쌍의 한쪽만, 한 랙씩)와, 작업이 함께 두드리는 공용 장치(인증 서버, 설정 저장소, 관리망 대역)의 여유로 정합니다. 정한 수만큼만 일하는 작업자 풀을 두고, 실패가 쌓이면 새 작업을 멈춥니다. 빨리 끝내는 것보다 반쯤 망가진 채 멈추지 않는 것이 먼저입니다.",
@@ -72,6 +73,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     aliases: ["Ansible은 왜 써?", "check 모드(dry run)는 무엇이야?", "원하는 상태로 적는다는 게 무슨 뜻이야?"],
     prereq: ["batch-partial-failure"],
     deeper: [
+      { label: "운영 자동화와 부분 실패: 구성 관리 도구는 같은 문제를 선언으로 풉니다", href: "/cs/cloud/ops-automation-partial-failure#config-tool" },
       { label: "SRE로 서버 보기: 설정 표류", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
       { label: "CI/CD 파이프라인 운영", href: "/cs/cloud/devops-cicd-pipeline-operations" },
     ],
@@ -97,6 +99,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     aliases: ["비밀번호를 명령 인자로 넘기면 안 돼?", "스크립트에 비밀번호를 적어 두면?", "로그에 토큰이 찍혔어", "환경 변수는 안전해?"],
     prereq: [],
     deeper: [
+      { label: "운영 자동화와 부분 실패: 비밀은 네 갈래로 샙니다", href: "/cs/cloud/ops-automation-partial-failure#secret-leak" },
       { label: "날짜가 되면 터지는 것: 비밀", href: "/cs/cloud/expiry-certs-secrets-backup" },
       { label: "프로세스·신호·PID 1: 프로세스 정보", href: "/cs/cloud/linux-process-signals-pid1-fds" },
     ],
@@ -115,7 +118,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     question: "Python에서 subprocess.run(f\"ping {host}\", shell=True)처럼 장비 이름을 문자열로 붙여 실행하면 무엇이 위험할까?",
     aliases: ["shell=True는 왜 위험해?", "명령 주입은 무엇이야?", "subprocess에 리스트로 넘기는 이유는?"],
     prereq: ["secret-leak"],
-    deeper: [{ label: "프로세스·신호·PID 1: 프로세스가 실행되는 길", href: "/cs/cloud/linux-process-signals-pid1-fds#lifecycle" }],
+    deeper: [{ label: "운영 자동화와 부분 실패: 명령 하나를 실행하는 데도 세 가지를 정해야 합니다", href: "/cs/cloud/ops-automation-partial-failure#run-command" }, { label: "프로세스·신호·PID 1: 프로세스가 실행되는 길", href: "/cs/cloud/linux-process-signals-pid1-fds#lifecycle" }],
     tiers: {
       basic: {
         text: "문자열이 셸에 넘어가 해석되므로, host에 `x; rm -rf ~` 같은 값이 섞이면 뒤 명령까지 실행됩니다(명령 주입). 장비 목록이 외부 파일·사용자 입력에서 오면 실제로 생기는 일입니다. `subprocess.run([\"ping\", \"-c\", \"1\", host])`처럼 인자를 리스트로 넘기면 셸 없이 실행되어 값이 그대로 인자 하나가 됩니다.",
@@ -135,7 +138,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     question: "임시 비밀번호나 토큰을 만들 때 Python의 random 대신 secrets를 써야 하는 이유는?",
     aliases: ["random 모듈로 비밀번호 만들면 안 돼?", "secrets.token_urlsafe는 무엇이야?", "암호학적 난수는 무엇이야?"],
     prereq: ["secret-leak"],
-    deeper: [{ label: "날짜가 되면 터지는 것: 비밀", href: "/cs/cloud/expiry-certs-secrets-backup" }],
+    deeper: [{ label: "운영 자동화와 부분 실패: 비밀을 만들 때는 random이 아니라 secrets입니다", href: "/cs/cloud/ops-automation-partial-failure#secure-random" }, { label: "날짜가 되면 터지는 것: 비밀", href: "/cs/cloud/expiry-certs-secrets-backup" }],
     tiers: {
       basic: {
         text: "random은 시뮬레이션용 의사 난수라, 출력 일부를 보면 다음 값을 계산할 수 있어 보안용으로 쓰면 안 된다고 문서에 적혀 있습니다. secrets는 OS가 제공하는 암호학적으로 안전한 난수를 써서 예측할 수 없는 토큰을 만듭니다. 예: `secrets.token_urlsafe(32)`.",
@@ -155,6 +158,7 @@ export const AUTOMATION_CARDS: readonly MapCard[] = [
     aliases: ["cron과 systemd timer 차이는?", "스크립트가 중복 실행돼", "flock은 무엇이야?", "서버가 꺼져 있던 동안 놓친 작업은?"],
     prereq: ["systemctl-enable"],
     deeper: [
+      { label: "운영 자동화와 부분 실패: 예약 실행은 겹치지 않게 잠급니다", href: "/cs/cloud/ops-automation-partial-failure#schedule-lock" },
       { label: "반복 작업의 중복 실행과 미완료 상태", href: "/cs/ai/claw-task-team#team-cron" },
       { label: "SRE로 서버 보기: 노드 안 자동화", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#change-path" },
     ],

@@ -5,7 +5,7 @@ import type { MapCard } from "./types.ts";
  * 블로그에는 이 칸을 정면으로 다룬 글이 아직 없어 층(쉽게·깊게·그림)을 채웠고, 이더넷 링크와 Linux bridge를
  * 다룬 글로 링크합니다.
  * 근거: IEEE 802.1Q(VLAN 태그·브리지·스패닝 트리), IEEE 802.1AX(LACP), RFC 7042(이더넷 타입 0x8100),
- *       Linux 커널 bridge·bonding 문서, RFC 3580(802.1X와 RADIUS).
+ *       Linux 커널 bridge·bonding 문서, RFC 3580(802.1X와 RADIUS), IEEE 802.11(무선 LAN), RFC 5416(무선 AP 제어 터널의 802.11 바인딩).
  * CLI는 특정 제품이 아니라 "Cisco IOS 계열 예시"처럼 계열로만 적고, 장비마다 명령이 다를 수 있다고 밝힙니다.
  */
 export const SWITCHING_CARDS: readonly MapCard[] = [
@@ -20,6 +20,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     aliases: ["MAC 주소 테이블은 어떻게 봐?", "스위치가 서버 MAC을 배웠는지 어떻게 알아?", "show mac address-table로 무엇을 보나?"],
     prereq: [],
     deeper: [
+      { label: "L2 스위칭 실무: 스위치는 출발지를 배우고 목적지를 찾습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning" },
       { label: "Linux bridge가 MAC을 배우는 자리(bridge fdb)", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" },
       { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" },
     ],
@@ -56,7 +57,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "L2 스위치와 L3 스위치는 각각 무엇을 보고 프레임이나 패킷을 보낼까?",
     aliases: ["L3 스위치는 라우터야?", "L2와 L3 스위치 차이는?", "스위치가 라우팅도 해?"],
     prereq: ["mac-table-check"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
+    deeper: [{ label: "L2 스위칭 실무: VLAN 사이는 L3 스위치의 SVI가 잇습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#svi" }, { label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
     tiers: {
       basic: {
         text: "L2 스위치는 이더넷 프레임의 목적지 MAC 주소만 보고 같은 VLAN 안에서 포트를 고릅니다. L3 스위치는 여기에 더해 IP 목적지를 보고 경로표로 다른 VLAN·다른 망으로 넘기는 라우팅을 하드웨어에서 합니다. 그래서 VLAN 사이 통신은 L3 스위치나 라우터가 있어야 됩니다.",
@@ -75,7 +76,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "MAC 테이블과 ARP 테이블은 각각 누가 갖고 무엇을 무엇과 짝지을까?",
     aliases: ["ARP 테이블과 MAC 테이블 차이는?", "스위치에도 ARP 테이블이 있어?", "ip neigh와 bridge fdb는 무엇이 달라?"],
     prereq: ["mac-table-check"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 인터페이스와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
+    deeper: [{ label: "L2 스위칭 실무: 스위치는 출발지를 배우고 목적지를 찾습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning" }, { label: "패킷이 프로세스에 닿기까지: 인터페이스와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" }],
     tiers: {
       basic: {
         text: "MAC 테이블은 스위치가 갖고 'MAC 주소 → 포트'를 짝지어 어느 포트로 내보낼지 정합니다. ARP 테이블은 IP를 쓰는 호스트·라우터·L3 스위치가 갖고 'IP 주소 → MAC 주소'를 짝지어 프레임 겉에 쓸 목적지 MAC을 정합니다. 하나는 포트를 고르고, 하나는 주소를 바꿉니다.",
@@ -102,7 +103,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "목적지 MAC을 아직 모르는 프레임을 스위치는 어떻게 처리할까?",
     aliases: ["flooding은 무엇이야?", "unknown unicast는 어디로 가?", "브로드캐스트와 flooding은 같아?"],
     prereq: ["mac-table-check"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: 스위치는 출발지를 배우고 목적지를 찾습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning" }, { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "같은 VLAN의 들어온 포트를 뺀 모든 포트로 복사해 내보냅니다(flooding). 목적지가 답하면 그 출발지 MAC을 배우므로 다음부터는 한 포트로만 갑니다. 목적지가 FF:FF:FF:FF:FF:FF인 브로드캐스트는 원래 모두에게 보내는 프레임이라 항상 이렇게 퍼집니다.",
@@ -123,7 +124,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "새 서버 포트를 VLAN 20에 넣었다. 설정한 뒤 무엇을 쳐서 확인하나?",
     aliases: ["포트를 VLAN에 넣는 명령은?", "show vlan brief로 무엇을 봐?", "VLAN 설정이 먹었는지 어떻게 알아?"],
     prereq: ["access-trunk"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: 포트를 VLAN에 넣고, 세 곳을 확인하고, 저장합니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-config" }, { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "포트가 access 모드로 VLAN 20에 들어갔는지, VLAN 20이 위쪽 트렁크에서 허용되는지, 서버 MAC이 VLAN 20으로 배워졌는지를 차례로 봅니다. 확인이 끝나면 설정을 저장해야 재부팅 뒤에도 남습니다.",
@@ -142,10 +143,11 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "access 포트와 trunk 포트는 무엇이 다르고, 802.1Q 태그와 native VLAN은 무엇일까?",
     aliases: ["802.1Q 태그는 무엇이야?", "트렁크 포트는 왜 필요해?", "native VLAN은 무엇이야?", "VLAN은 몇 개까지 만들 수 있어?"],
     prereq: ["unknown-unicast-flood"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: VLAN은 flooding의 경계이고 trunk는 번호표를 붙입니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-tag" }, { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "access 포트는 VLAN 하나에 속하고 서버와 태그 없는 프레임을 주고받습니다. trunk 포트는 스위치 사이에서 여러 VLAN을 한 선으로 나르며, 프레임마다 802.1Q 태그로 VLAN 번호를 붙입니다. native VLAN은 trunk에서 태그 없이 오가는 프레임이 속하는 VLAN입니다.",
+        source: { label: "IEEE 802.1Q-2022: 브리지와 브리지 망(VLAN)", href: "https://standards.ieee.org/ieee/802.1Q/10323/" },
       },
       deep: {
         text: "802.1Q 태그는 출발지 MAC 뒤에 4바이트로 끼워집니다. 앞 2바이트는 '태그가 있다'는 표시 0x8100이고, 뒤 2바이트에 우선순위 3비트, DEI 1비트, VLAN 번호 12비트가 들어갑니다. 12비트라 0~4095인데 0과 4095는 예약돼 실제로 쓰는 번호는 1~4094입니다. 태그 4바이트만큼 프레임이 길어지므로 장비는 이를 감안한 최대 길이를 받습니다.",
@@ -177,7 +179,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "트렁크 양쪽의 허용 VLAN이나 native VLAN이 다르면 어떤 증상이 나나?",
     aliases: ["native VLAN mismatch는 무슨 문제야?", "한 VLAN만 스위치 건너편과 안 통해", "트렁크 양쪽 설정이 다르면?"],
     prereq: ["access-trunk"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: trunk 양쪽이 어긋나면 한 VLAN만 조용히 죽습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#trunk-mismatch" }, { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "허용 VLAN 목록이 다르면 한쪽에만 허용된 VLAN의 프레임이 건너편에서 버려져, 그 VLAN만 스위치를 건너면 안 됩니다. native VLAN이 다르면 태그 없는 프레임이 건너편에서 다른 VLAN으로 들어가 두 VLAN이 섞입니다. 링크와 다른 VLAN은 멀쩡해 보여 늦게 발견됩니다.",
@@ -196,7 +198,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "L3 스위치의 SVI(VLAN 인터페이스)는 무엇이고 서버는 왜 그 주소를 게이트웨이로 쓸까?",
     aliases: ["interface vlan 20은 무엇이야?", "VLAN 사이 라우팅은 어디서 해?", "SVI가 down이면?"],
     prereq: ["l2-vs-l3-switch", "access-trunk"],
-    deeper: [{ label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
+    deeper: [{ label: "L2 스위칭 실무: VLAN 사이는 L3 스위치의 SVI가 잇습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#svi" }, { label: "패킷이 프로세스에 닿기까지: 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" }],
     tiers: {
       basic: {
         text: "SVI는 L3 스위치 안에 VLAN마다 만드는 가상의 라우터 다리입니다. VLAN 20의 SVI에 10.0.20.1을 주면 VLAN 20 서버들은 그 주소를 게이트웨이로 삼아 다른 VLAN·다른 망으로 나갑니다. 보통 그 VLAN에 살아 있는 포트가 하나도 없으면 SVI도 내려갑니다.",
@@ -212,7 +214,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "스위치 설정을 바꿨는데 재부팅하니 사라졌다. 왜일까?",
     aliases: ["running-config와 startup-config 차이는?", "설정 저장은 언제 해?", "write memory는 무엇이야?"],
     prereq: [],
-    deeper: [{ label: "배포와 변경 관리: 되돌리기", href: "/cs/cloud/deploy-change-management" }],
+    deeper: [{ label: "L2 스위칭 실무: 포트를 VLAN에 넣고, 세 곳을 확인하고, 저장합니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-config" }, { label: "배포와 변경 관리: 되돌리기", href: "/cs/cloud/deploy-change-management" }],
     tiers: {
       basic: {
         text: "바꾼 설정은 메모리의 running 설정에만 들어가고, 부팅 때 읽는 startup 설정에 저장하지 않으면 재부팅으로 사라집니다. 반대로 저장하지 않은 상태는 되돌리기 수단이 되기도 해서, 변경을 확인한 뒤에 저장하고 저장 전후 설정을 백업해 둡니다.",
@@ -231,7 +233,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "포트가 err-disabled 상태로 꺼졌다. 무엇을 확인하고 어떻게 살리나?",
     aliases: ["err-disabled는 왜 생겨?", "포트가 스스로 꺼졌어", "포트를 shutdown/no shutdown 하면 돼?"],
     prereq: [],
-    deeper: [{ label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" }],
+    deeper: [{ label: "L2 스위칭 실무: STP는 루트를 뽑고 남는 포트를 막습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#stp" }, { label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" }],
     tiers: {
       basic: {
         text: "스위치가 보호 기능 때문에 스스로 포트를 끈 상태입니다. 로그에서 원인(BPDU 수신, 포트 보안 위반, 링크가 너무 자주 오르내림 등)을 먼저 확인해 없앤 뒤 포트를 껐다 켭니다. 원인을 두고 살리면 곧 다시 꺼지거나, 막아 두었던 루프가 실제로 생깁니다.",
@@ -252,7 +254,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "케이블 하나를 더 꽂았더니 망 전체가 느려지고 스위치 CPU가 치솟는다. 무슨 일일까?",
     aliases: ["L2 루프가 생기면?", "브로드캐스트 스톰은 왜 생겨?", "선을 두 개 연결했더니 망이 멈췄어"],
     prereq: ["unknown-unicast-flood"],
-    deeper: [{ label: "데이터센터 장애 대응", href: "/cs/gpu/dc-incident-response" }],
+    deeper: [{ label: "L2 스위칭 실무: 선 하나가 고리를 만들면 브로드캐스트가 멈추지 않습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#loop-storm" }, { label: "데이터센터 장애 대응", href: "/cs/gpu/dc-incident-response" }],
     tiers: {
       basic: {
         text: "두 스위치 사이에 길이 두 개가 생겨 L2 루프가 됐을 가능성이 큽니다. 이더넷 프레임에는 IP의 TTL 같은 수명이 없어 브로드캐스트가 고리를 끝없이 돌며 불어나고, MAC 주소가 포트 사이를 오가 테이블이 흔들립니다. 방금 꽂은 선을 뽑고 STP가 켜져 있는지 확인합니다.",
@@ -282,7 +284,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "STP는 루프를 어떻게 끊고, 루트 브리지는 어떻게 정해질까? RSTP는 무엇이 빠를까?",
     aliases: ["스패닝 트리는 무엇이야?", "루트 브리지 선출 기준은?", "RSTP와 STP 차이는?", "STP가 막은 포트는 어떻게 보여?"],
     prereq: ["broadcast-storm"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크와 패브릭", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: STP는 루트를 뽑고 남는 포트를 막습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#stp" }, { label: "서버 네트워크 기초: 이더넷 링크와 패브릭", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "스위치들이 BPDU라는 제어 프레임을 주고받아 브리지 ID(우선순위 + MAC 주소)가 가장 작은 스위치를 루트로 뽑고, 루트까지 가장 싼 길만 남겨 나머지 포트를 막습니다. 길이 끊기면 막았던 포트를 엽니다. 루트는 우선순위를 직접 낮춰 원하는 코어 스위치로 정해 둡니다.",
@@ -302,7 +304,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "서버를 꽂는 포트에 PortFast와 BPDU Guard를 함께 켜는 이유는 무엇일까?",
     aliases: ["PortFast는 무엇이야?", "BPDU Guard가 포트를 끄는 이유는?", "edge port는 무엇이야?"],
     prereq: ["stp-root"],
-    deeper: [{ label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" }],
+    deeper: [{ label: "L2 스위칭 실무: STP는 루트를 뽑고 남는 포트를 막습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#stp" }, { label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" }],
     tiers: {
       basic: {
         text: "PortFast(표준 이름은 edge port)는 서버처럼 루프를 만들 수 없는 끝 포트를 STP 대기 없이 바로 열어, 부팅한 서버가 DHCP를 기다리다 실패하지 않게 합니다. BPDU Guard는 그 포트로 스위치의 BPDU가 들어오면 포트를 꺼 버려, 누가 거기에 스위치를 꽂아 루프를 만드는 것을 막습니다.",
@@ -320,7 +322,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "10G 선 두 개를 LACP로 묶었는데 파일 복사 하나는 10G를 넘지 못한다. 왜일까?",
     aliases: ["링크를 묶으면 속도가 두 배야?", "LACP 해시 분산은 어떻게 해?", "본딩했는데 한 연결은 안 빨라"],
     prereq: [],
-    deeper: [{ label: "서버 네트워크 기초: ECMP와 경로 분산", href: "/cs/gpu/hw-network#fabric-oversubscription" }],
+    deeper: [{ label: "L2 스위칭 실무: 묶은 링크는 흐름마다 선 하나를 고릅니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#lacp" }, { label: "서버 네트워크 기초: ECMP와 경로 분산", href: "/cs/gpu/hw-network#fabric-oversubscription" }],
     tiers: {
       basic: {
         text: "묶은 링크는 프레임을 한 줄씩 번갈아 보내지 않고, 주소·포트로 만든 해시값으로 흐름마다 선 하나를 고릅니다. 같은 흐름의 순서가 뒤바뀌지 않게 하려는 것입니다. 그래서 연결 하나는 선 하나의 속도가 상한이고, 흐름이 여러 개여야 전체 대역을 씁니다.",
@@ -354,10 +356,11 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "LACP로 묶는 것과 협상 없이 정적으로 묶는 것은 무엇이 다를까?",
     aliases: ["EtherChannel은 무엇이야?", "LACP active와 passive는?", "802.3ad는 무엇이야?", "Linux bonding mode 4는?"],
     prereq: ["lacp-single-flow"],
-    deeper: [{ label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
+    deeper: [{ label: "L2 스위칭 실무: 묶은 링크는 흐름마다 선 하나를 고릅니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#lacp" }, { label: "서버 네트워크 기초: 이더넷 링크", href: "/cs/gpu/hw-network#ethernet" }],
     tiers: {
       basic: {
         text: "LACP(IEEE 802.1AX, 옛 802.3ad)는 양쪽이 제어 프레임을 주고받아 '같은 상대의 같은 묶음'인지 확인한 선만 묶고, 응답이 끊긴 선은 빼냅니다. 정적 묶음은 확인 없이 묶으므로 한쪽 배선이 잘못돼도 계속 보내 프레임이 사라질 수 있습니다. 양쪽 속도·VLAN 설정이 같아야 하고 최소 한쪽은 active여야 협상이 시작됩니다.",
+        source: { label: "IEEE 802.1AX-2020: 링크 묶음(LACP)", href: "https://standards.ieee.org/ieee/802.1AX/6768/" },
       },
       deep: {
         text: "Linux에서는 bonding의 802.3ad 모드(mode 4)가 LACP이고, `cat /proc/net/bonding/bond0`으로 각 선의 협상 상태와 상대 장비 ID를 봅니다. 상대 ID가 선마다 다르면 다른 스위치에 꽂힌 것입니다. active-backup처럼 스위치 설정이 필요 없는 모드도 있지만 한 번에 선 하나만 씁니다. Cisco 계열에서는 묶음을 EtherChannel이라 부릅니다.",
@@ -394,6 +397,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     aliases: ["bond0과 br0 차이는?", "가상 머신 망은 bridge로 붙여?", "bonding 모드는 무엇을 골라?"],
     prereq: ["lacp-etherchannel", "mac-vs-arp-table"],
     deeper: [
+      { label: "L2 스위칭 실무: 묶은 링크는 흐름마다 선 하나를 고릅니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#lacp" },
       { label: "패킷이 프로세스에 닿기까지: veth와 bridge", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" },
       { label: "Kubernetes 패킷 경로", href: "/cs/cloud/kubernetes-network-packet-path#pod-boundary" },
     ],
@@ -418,7 +422,7 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "회의실 포트에 개인 공유기를 꽂자 그 포트가 막혔다. 포트 보안은 무엇을 세고 어떻게 반응할까?",
     aliases: ["port security는 무엇이야?", "포트당 MAC 수 제한은 왜 해?", "MAC 주소 바꾸면 막혀?"],
     prereq: ["mac-table-check"],
-    deeper: [{ label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
+    deeper: [{ label: "L2 스위칭 실무: 포트 보안은 몇 대인지 세고 802.1X는 누구인지 묻습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#port-access" }, { label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
     tiers: {
       basic: {
         text: "포트 보안은 한 포트에서 배우는 MAC 주소 수나 허용 MAC 목록을 정하고, 넘으면 반응합니다. 반응은 위반 프레임만 버리기, 버리고 기록하기, 포트를 끄기(err-disabled) 중에서 고릅니다. 공유기 뒤 여러 기기가 보이면 MAC 수가 늘어 걸립니다.",
@@ -437,11 +441,32 @@ export const SWITCHING_CARDS: readonly MapCard[] = [
     question: "802.1X는 포트에 꽂은 기기를 어떻게 확인하고, 그동안 포트는 무엇을 통과시킬까?",
     aliases: ["802.1X는 무엇이야?", "RADIUS는 어디에 쓰여?", "인증 안 된 기기는 어느 VLAN으로 가?"],
     prereq: ["port-security", "access-trunk"],
-    deeper: [{ label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
+    deeper: [{ label: "L2 스위칭 실무: 포트 보안은 몇 대인지 세고 802.1X는 누구인지 묻습니다", href: "/cs/cloud/l2-switching-vlan-stp-lacp#port-access" }, { label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
     tiers: {
       basic: {
         text: "기기(신청자)가 스위치(인증자)에게 자격 증명을 보내면 스위치가 그것을 인증 서버(흔히 RADIUS)에 넘겨 묻습니다. 통과하기 전에는 인증 프레임만 지나가고, 통과하면 포트가 열리며 인증 서버가 정해 준 VLAN에 넣을 수도 있습니다. 인증을 못 하는 프린터 같은 기기는 MAC 기반 예외를 따로 둡니다.",
         source: { label: "RFC 3580: IEEE 802.1X와 RADIUS 사용 지침", href: "https://www.rfc-editor.org/rfc/rfc3580" },
+      },
+    },
+  },
+  {
+    id: "wifi-ssid-vlan",
+    layer: "switching",
+    part: "access",
+    kind: "실무",
+    concept: "무선 SSID와 VLAN",
+    question: "사무실 무선에 직원용과 손님용 SSID가 따로 있는데 손님 SSID에서 내부 서버가 보인다. AP는 SSID를 유선 망에 어떻게 이을까?",
+    aliases: ["SSID는 무엇이야?", "손님 와이파이를 내부망과 어떻게 나눠?", "AP 포트는 access야 trunk야?", "2.4GHz 채널은 몇 번을 써?", "무선 로밍은 누가 정해?"],
+    prereq: ["access-trunk", "dot1x"],
+    deeper: [{ label: "보안 인프라: 구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" }],
+    tiers: {
+      basic: {
+        text: "AP는 SSID마다 VLAN 하나를 정해 두고, 그 SSID로 붙은 기기의 프레임에 해당 VLAN 태그를 붙여 유선 스위치로 내보냅니다. 그래서 AP가 꽂힌 스위치 포트는 두 VLAN을 모두 나르는 trunk여야 합니다. 손님 SSID가 직원 VLAN에 잘못 짝지어졌거나 AP 포트가 직원 VLAN의 access 포트로 꽂혀 있으면 손님이 내부 망에 섞입니다. 손님 VLAN은 방화벽에서 인터넷으로만 나가게 막습니다.",
+        source: { label: "IEEE 802 LAN/MAN 표준 위원회: 802.11 무선 LAN 작업반", href: "https://www.ieee802.org/11/" },
+      },
+      deep: {
+        text: "AP가 많으면 AP가 프레임을 컨트롤러까지 터널로 보내고 컨트롤러에서 VLAN으로 푸는 방식도 씁니다. 이때 VLAN을 정하는 곳이 AP 포트가 아니라 컨트롤러이므로 점검 위치가 바뀝니다. 2.4GHz 대역은 20MHz 폭 기준으로 서로 겹치지 않는 채널이 1·6·11 셋뿐이라 이웃 AP끼리 채널을 엇갈려 둡니다(쓸 수 있는 채널 범위는 나라마다 다름). 어느 AP로 옮겨 붙을지(로밍)는 대개 단말이 신호 세기를 보고 정합니다. 직원 SSID의 기업용 인증은 802.1X와 같은 방식으로 인증 서버에 묻습니다.",
+        source: { label: "RFC 5416: 무선 AP 제어 터널(CAPWAP)의 802.11 바인딩", href: "https://www.rfc-editor.org/rfc/rfc5416" },
       },
     },
   },

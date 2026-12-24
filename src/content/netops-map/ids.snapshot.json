@@ -100,6 +100,16 @@
     "vxlan-evpn",
     "dc-bgp",
     "gpu-net-planes",
-    "k8s-net-objects"
+    "k8s-net-objects",
+    "wifi-ssid-vlan",
+    "ipsec-tunnel-down",
+    "vpn-remote-split",
+    "nfs-hang",
+    "iscsi-multipath",
+    "block-vs-file",
+    "pam-lockout",
+    "qos-dscp",
+    "vm-vlan-trunk",
+    "hypervisor-overcommit"
   ]
 }

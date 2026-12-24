@@ -18,6 +18,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["health check는 무엇을 봐?", "서버를 무중단으로 빼려면?", "connection draining은 무엇이야?", "상태 검사가 통과하는데 요청이 실패해"],
     prereq: ["tcp-handshake"],
     deeper: [
+      { label: "L4·L7 부하 분산: 고장은 15초 뒤에 빠지고, 점검은 비우고 뺍니다", href: "/cs/cloud/l4-l7-load-balancing#health-drain" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
       { label: "Kubernetes 운영: Pod 종료와 drain", href: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa" },
       { label: "회로 차단기와 상태 검사", href: "/cs/ai/rate-limiting-and-reliability-patterns#circuit-breaker-health-check" },
@@ -41,6 +42,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["L4와 L7 로드밸런서 차이는?", "경로별로 다른 서버로 보내려면?", "VIP는 무엇이야?", "리버스 프록시는 무엇이야?"],
     prereq: ["lb-health-check", "snat-dnat-pat"],
     deeper: [
+      { label: "L4·L7 부하 분산: L4는 연결을 넘기고 L7은 요청을 읽습니다", href: "/cs/cloud/l4-l7-load-balancing#l4-vs-l7" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
       { label: "Kubernetes 패킷 경로: Service와 Gateway", href: "/cs/cloud/kubernetes-network-packet-path#service-path" },
     ],
@@ -71,6 +73,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["TLS termination은 무엇이야?", "X-Forwarded-For는 무엇이야?", "서버 로그에 프록시 IP만 찍혀", "PROXY protocol은 무엇이야?"],
     prereq: ["l4-vs-l7", "tls-chain"],
     deeper: [
+      { label: "L4·L7 부하 분산: TLS를 앞에서 풀면 서버는 클라이언트 주소를 잃습니다", href: "/cs/cloud/l4-l7-load-balancing#tls-client-address" },
       { label: "TLS 1.3 기초", href: "/cs/p2p/tls-fundamentals#overview" },
       { label: "날짜가 되면 터지는 것: 인증서", href: "/cs/cloud/expiry-certs-secrets-backup" },
     ],
@@ -94,7 +97,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     question: "로그인한 사용자가 매번 다른 서버로 가면 로그인이 풀린다. 연결 유지(sticky)는 무엇으로 같은 서버를 고르고, 무엇을 잃을까?",
     aliases: ["sticky session은 무엇이야?", "세션 고정은 IP로 해?", "서버를 늘렸는데 부하가 안 퍼져"],
     prereq: ["l4-vs-l7"],
-    deeper: [{ label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" }],
+    deeper: [{ label: "L4·L7 부하 분산: 같은 사용자를 같은 서버로: 얻는 것과 잃는 것", href: "/cs/cloud/l4-l7-load-balancing#sticky" }, { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" }],
     tiers: {
       basic: {
         text: "출발지 IP 해시나 쿠키로 같은 사용자를 같은 서버에 보냅니다. 서버 메모리에 세션을 두는 앱은 편하지만, 그 서버가 죽으면 세션이 사라지고, NAT 뒤 많은 사용자가 IP 하나로 오면 한 서버에 몰리며, 서버를 늘려도 기존 사용자는 옮겨 가지 않습니다. 세션을 공용 저장소에 두면 고정이 필요 없습니다.",
@@ -109,7 +112,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     question: "응답이 부하 분산기를 거치지 않고 서버에서 클라이언트로 바로 가는 DSR은 무엇을 아끼고 무엇을 포기할까?",
     aliases: ["Direct Server Return은 무엇이야?", "응답 트래픽이 로드밸런서를 지나지 않게 하려면?", "DSR에서 서버에 VIP를 왜 붙여?"],
     prereq: ["l4-vs-l7", "arp-resolve"],
-    deeper: [{ label: "서버 네트워크 기초: 트래픽 모양", href: "/cs/gpu/hw-network#workload-contract" }],
+    deeper: [{ label: "L4·L7 부하 분산: 응답이 분산기를 건너뛰는 DSR", href: "/cs/cloud/l4-l7-load-balancing#dsr" }, { label: "서버 네트워크 기초: 트래픽 모양", href: "/cs/gpu/hw-network#workload-contract" }],
     tiers: {
       basic: {
         text: "요청은 부하 분산기를 지나고 큰 응답은 서버가 직접 보내므로, 응답이 요청보다 훨씬 큰 서비스에서 부하 분산기의 대역을 크게 아낍니다. 서버는 VIP를 자기 루프백에 붙여 그 주소로 답하되, 같은 망에서 VIP의 ARP에는 답하지 않게 막아야 합니다. 응답을 못 보므로 L7 기능과 응답 기반 판단은 포기합니다.",

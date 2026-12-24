@@ -15,6 +15,7 @@ export const TRANSPORT_CARDS: readonly MapCard[] = [
     aliases: ["ping 되면 네트워크는 정상이야?", "포트 443만 안 열려", "curl은 멈추는데 ping은 돼"],
     prereq: ["tcp-handshake"],
     deeper: [
+      { label: "망 고장 좁히기: ping 성공은 작은 ICMP가 한 번 오갔다만 뜻합니다", href: "/cs/cloud/network-fault-isolation#ping-limits" },
       { label: "TIME_WAIT·출발 포트·listen 대기열: 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#triage" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
     ],
@@ -77,14 +78,14 @@ export const TRANSPORT_CARDS: readonly MapCard[] = [
     question: "클라이언트가 SYN만 계속 다시 보내는 경우와 RST를 바로 받는 경우는 각각 무엇을 뜻할까?",
     aliases: ["connection refused와 timed out 차이는?", "RST가 오면 무엇이 문제야?", "SYN_SENT에서 멈춰 있어"],
     prereq: ["tcp-handshake"],
-    deeper: [{ label: "TIME_WAIT·출발 포트·listen 대기열: 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#triage" }],
+    deeper: [{ label: "망 고장 좁히기: 바로 거절당하는 것과 한참 뒤에 포기하는 것은 다른 고장입니다", href: "/cs/cloud/network-fault-isolation#syn-rst" }, { label: "TIME_WAIT·출발 포트·listen 대기열: 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#triage" }],
     tiers: {
       basic: {
         text: "RST를 바로 받으면 상대 호스트까지는 닿았는데 그 포트를 듣는 프로그램이 없거나 방화벽이 거부(reject) 응답을 보낸 것으로, 화면에는 'connection refused'가 뜹니다. SYN만 반복되면 응답이 아예 없는 것으로, 중간에서 버려졌거나(방화벽 drop, 경로, 돌아오는 길) 서버의 대기열이 찬 것이고 'timed out'이 됩니다.",
       },
       deep: {
-        text: "재전송 간격은 1초, 2초, 4초처럼 늘어나므로 timed out은 오래 걸리고, refused는 즉시 옵니다. 클라이언트에서 `ss -tn state syn-sent`로 멈춘 연결을, 서버에서 `tcpdump -ni any 'tcp port 443'`으로 SYN이 들어오기는 하는지를 봅니다. 들어오는데 답이 없으면 서버 안(대기열·로컬 방화벽), 안 들어오면 서버 바깥의 경로나 방화벽입니다.",
-        source: { label: "ss(8) 설명서", href: "https://man7.org/linux/man-pages/man8/ss.8.html" },
+        text: "재전송 간격은 1초, 2초, 4초처럼 두 배씩 늘어나 Linux 기본값(tcp_syn_retries 6)이면 약 127초 뒤에 포기하므로 timed out은 오래 걸리고, refused는 즉시 옵니다. reject로 설정한 방화벽이 대신 답하면 서버가 살아 있어도 refused처럼 보입니다. 클라이언트에서 `ss -tn state syn-sent`로 멈춘 연결을, 서버에서 `tcpdump -ni any 'tcp port 443'`으로 SYN이 들어오기는 하는지를 봅니다. 들어오는데 답이 없으면 서버 안(대기열·로컬 방화벽), 안 들어오면 서버 바깥의 경로나 방화벽입니다.",
+        source: { label: "tcp(7) 설명서: tcp_syn_retries", href: "https://man7.org/linux/man-pages/man7/tcp.7.html" },
       },
     },
   },
@@ -116,6 +117,7 @@ export const TRANSPORT_CARDS: readonly MapCard[] = [
     aliases: ["MTU는 무엇이야?", "MSS는 어떻게 정해져?", "점보 프레임을 켰더니 일부만 안 돼", "PMTUD 블랙홀은 무엇이야?"],
     prereq: ["ping-ok-https-fail"],
     deeper: [
+      { label: "망 고장 좁히기: 작은 ping은 되고 큰 전송만 멈추면 패킷 크기를 봅니다", href: "/cs/cloud/network-fault-isolation#mtu" },
       { label: "Kubernetes 패킷 경로: MTU와 밖으로 나가는 길", href: "/cs/cloud/kubernetes-network-packet-path#mtu-egress" },
       { label: "서버 네트워크 기초: 선 속도와 실제 데이터", href: "/cs/gpu/hw-network#goodput-boundary" },
     ],
