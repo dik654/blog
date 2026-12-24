@@ -24,7 +24,7 @@ export default function CopyRefButton({ code, line }: { code: string; line: stri
     <button
       type="button"
       onClick={onClick}
-      className="inline-grid min-h-10 shrink-0 items-center rounded-md border border-border px-2.5 font-mono text-xs leading-5 text-muted-foreground hover:border-primary hover:text-primary"
+      className="inline-grid min-h-11 shrink-0 items-center rounded-md border border-border px-2.5 font-mono text-sm sm:text-xs leading-5 text-muted-foreground hover:border-primary hover:text-primary"
       title={`세션에 붙여 넣을 한 줄 복사: ${line}`}
       aria-label={`참조 코드 ${code} 복사`}
       data-map-ref={code}

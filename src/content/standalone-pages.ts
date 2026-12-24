@@ -25,6 +25,13 @@ export const STANDALONE_PAGES: readonly StandalonePage[] = [
     entryArticles: ["ai/llm-token-big-picture"],
     blurb: "띄우고·보내고·재고·고치는 실무 순서와 요청이 지나는 칸을 질문 카드로 먼저 훑습니다.",
   },
+  {
+    path: "/cs/cloud/map",
+    title: "네트워크·서버 운영 큰 그림 지도",
+    category: "cloud",
+    entryArticles: ["cloud/linux-network-interface-route-netfilter-dns", "cloud/linux-server-interview-incident-map", "gpu/hw-network"],
+    blurb: "연결하고 나누고 길을 정하고, 막고 열고, 서버를 올려 지켜보고 고장을 좁히는 순서를 질문 카드로 먼저 훑습니다.",
+  },
 ];
 
 export function standalonePagesForCategory(category: string): readonly StandalonePage[] {

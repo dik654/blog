@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 화면의 참조 코드로 고칠 데이터 위치를 찾습니다.
 //
-//   node scripts/find-ref.mjs M-kv-cache            # 지도 카드
+//   node scripts/find-ref.mjs M-kv-cache            # AI 추론 지도 카드
 //   node scripts/find-ref.mjs M-kv-cache/깊게       # 지도 카드의 층(기본·쉽게·깊게·그림)
+//   node scripts/find-ref.mjs N-subnet-split/그림   # 네트워크·서버 운영 지도 카드(지도마다 앞머리가 다름)
 //   node scripts/find-ref.mjs S-kv-cache-2          # 쇼츠 묶음(spec id)의 2번째 장면
 //   node scripts/find-ref.mjs '[지도 M-kv-cache/깊게] GPU 메모리 › KV 캐시 — "…"'   # 복사한 한 줄 그대로
 //
@@ -10,15 +11,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { CARD_FILES, TIER_LABEL, cardById, layerById, parseRefCode } from "../src/content/ai-inference-map/index.ts";
+import { REF_PREFIXES, TIER_LABEL, cardById, layerOfCard, mapOfCard, parseRefCode } from "../src/content/maps/index.ts";
 
-const MAP_DIR = path.resolve("src/content/ai-inference-map");
 const input = process.argv.slice(2).join(" ").trim();
 if (!input) {
-  console.error("사용법: node scripts/find-ref.mjs <M-카드id[/층] | S-spec id-장면번호 | 복사한 한 줄>");
+  console.error(`사용법: node scripts/find-ref.mjs <${REF_PREFIXES.join("|")}카드id[/층] | S-spec id-장면번호 | 복사한 한 줄>`);
   process.exit(2);
 }
-const code = input.match(/\b([MS]-[a-z0-9-]+(?:\/[가-힣]+)?)/)?.[1];
+const prefixLetters = [...REF_PREFIXES.map((prefix) => prefix[0]), "S"].join("");
+const code = input.match(new RegExp(`\\b([${prefixLetters}]-[a-z0-9-]+(?:\\/[가-힣]+)?)`))?.[1];
 if (!code) {
   console.error(`참조 코드를 찾지 못했습니다: ${input}`);
   process.exit(1);
@@ -118,19 +119,21 @@ async function reportSpec(specId, sceneNumber) {
   return true;
 }
 
-if (code.startsWith("M-")) {
+if (!code.startsWith("S-")) {
   const parsed = parseRefCode(code);
   const card = parsed && cardById(parsed.cardId);
-  if (!card) {
-    console.error(`지도 카드가 없습니다: ${code}`);
+  if (!card || mapOfCard(card).id !== parsed.map.id) {
+    const owner = card ? mapOfCard(card) : undefined;
+    console.error(`지도 카드가 없습니다: ${code}${owner ? ` (이 id는 ${owner.title}의 카드입니다: ${owner.refPrefix}${card.id})` : ""}`);
     process.exit(1);
   }
-  const entry = CARD_FILES.find((candidate) => candidate.cards.some((item) => item.id === card.id));
-  const file = path.join(MAP_DIR, entry.file);
+  const map = mapOfCard(card);
+  const entry = map.cardFiles.find((candidate) => candidate.cards.some((item) => item.id === card.id));
+  const file = path.resolve(map.dir, entry.file);
   const fileLines = lines(file);
   const start = findLine(fileLines, new RegExp(`^\\s{4}id:\\s*"${card.id}",`)) - 1;
   const end = blockEnd(fileLines, start);
-  console.log(`${code}  ${layerById(card.layer).short} › ${card.concept} — "${card.question}"`);
+  console.log(`${code}  ${map.title} › ${layerOfCard(card).short} › ${card.concept} — "${card.question}"`);
   console.log(`  카드       ${rel(file)}:${start}  (카드 한 장이 이 객체 하나에 모여 있습니다: ${start}~${end}줄)`);
   if (parsed.tier) {
     const tierLine = findLine(fileLines, new RegExp(`^\\s{6}${parsed.tier}:\\s*\\{`), start - 1, end);

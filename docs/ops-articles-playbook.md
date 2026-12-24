@@ -686,12 +686,12 @@ sweep은 `--base`의 서버가 `/blog` 아래에서 `dist`를 내야 하므로 `
 
 ## 9. 질문 흡수 절차 (AI 추론 인프라 큰 그림 지도, 2026-12-24)
 
-지도 페이지 `/cs/ai/map`(`src/pages/AiInferenceMapPage.tsx`)은 학습자가 던진 질문을 카드와 층으로 쌓아 가는 곳이다. 질문과 수정은 Claude 세션에서
+지도 페이지 `/cs/ai/map`(`src/pages/AiInferenceMapPage.tsx`, 화면은 `src/pages/ai-map/BigPictureMapPage.tsx`)은 학습자가 던진 질문을 카드와 층으로 쌓아 가는 곳이다. 질문과 수정은 Claude 세션에서
 한다. 이슈 링크나 서버 기능은 쓰지 않는다.
 
 ### 9.1 원장과 참조 코드
 
-- 원장은 `src/content/ai-inference-map/cards-*.ts` 하나뿐이다. 카드 한 장(질문, 별칭, 선수 카드, 더 깊게 링크, 층별 답과 그림)은 한 파일의
+- 원장은 지도마다 자기 폴더의 `cards-*.ts`뿐이다(AI 추론은 `src/content/ai-inference-map/`, 여러 지도는 9.6). 카드 한 장(질문, 별칭, 선수 카드, 더 깊게 링크, 층별 답과 그림)은 한 파일의
   객체 하나에 모여 있다. 카드를 고치면 그 파일 하나만 바뀐다. 칸을 늘리지 않는 한 카드나 층을 더할 때 다른 등록 파일은 건드리지 않는다.
 - 칸 정의와 실무 흐름은 `layers.ts`, 독립 페이지 목록(앱 라우트·정적 route·sweep이 함께 읽음)은 `src/content/standalone-pages.ts`다.
 - 카드가 많은 칸(클러스터, 측정)은 `layers.ts`의 `parts`로 작은 부분(3~6개)을 두고 카드마다 `part`를 적는다. 화면은 부분마다 제목을 두고
@@ -753,8 +753,35 @@ sweep은 `--base`의 서버가 `/blog` 아래에서 `dist`를 내야 하므로 `
 
 `audit:short-explainer`는 `<ShortExplainer spec={X} />`의 `X`를 `*.shorts.ts`에서 이름으로 import한 값으로만 받는다. 카드 데이터에서
 spec을 골라 넣는(`spec={card.spec}`) 방식은 이 규칙에 걸리고, 규칙을 약하게 하지 않는다. 그래서 지도 카드의 그림은 HTML 상자
-(`MapFigureView`, 글씨 12px 이상)로 그리고, 같은 내용의 쇼츠가 있으면 카드에서 그 글 위치로 링크한다(`shorts: { spec, href }`).
+(`MapFigureView`, 모바일 글씨 14px 이상)로 그리고, 같은 내용의 쇼츠가 있으면 카드에서 그 글 위치로 링크한다(`shorts: { spec, href }`).
 쇼츠를 카드 안에 직접 넣으려면 감사가 받을 수 있는 등록 방식(예: spec 이름표)을 먼저 정해야 한다.
+
+### 9.6 지도가 여러 개일 때 (2026-12-24)
+
+지도는 지금 두 장이다. AI 추론 인프라(`/cs/ai/map`, 원장 `src/content/ai-inference-map/`, 참조 코드 `M-`)와
+네트워크·서버 운영(`/cs/cloud/map`, 원장 `src/content/netops-map/`, 참조 코드 `N-`)이다.
+
+- 지도 목록은 `src/content/maps/index.ts`의 `MAPS` 하나다. 지도마다 폴더의 `index.ts`가 `BigPictureMap` 정의(경로, 제목,
+  참조 코드 앞머리, localStorage 키, 원장 폴더, 안내 문단, 칸·카드·실무 흐름)를 하나 내보낸다. 페이지(`BigPictureMapPage`),
+  감사, find-ref, 모바일 점검이 모두 이 목록을 돈다. 데이터 형식은 `src/content/maps/types.ts`를 함께 쓴다.
+- 새 지도를 더할 때: 폴더에 `layers.ts`·`cards-*.ts`·`index.ts`·`ids.snapshot.json`을 만들고, `MAPS`에 한 줄,
+  `standalone-pages.ts`에 경로 한 줄(정적 route·sweep·카테고리 링크·글 상단 배너가 여기서 나온다), `App.tsx`의
+  `STANDALONE_COMPONENTS`에 화면 한 줄을 더한다. 감사는 지도 경로가 `standalone-pages.ts`에 없으면 실패한다.
+- 이미 있는 지도의 경로, 참조 코드 앞머리, localStorage 키, 카드 id는 바꾸지 않는다. 앞머리는 대문자 한 글자 + 하이픈이고
+  쇼츠의 `S-`와 겹치지 않는다. 스냅샷은 지도마다 자기 폴더에 있다.
+- **카드 id와 concept는 모든 지도를 통틀어 유일하다.** 질문·별칭 겹침 검사도 지도끼리 돈다. 같은 개념이 두 지도에 필요하면
+  한 지도만 카드를 갖는다. 주인은 그 개념의 질문이 실제로 생기는 지도다(예: RDMA·RoCE는 AI 추론 지도, spine-leaf·VIP 상태
+  검사는 네트워크·서버 운영 지도). 다른 지도는 그 칸의 `alsoSee`에 id를 적어 "→ 이 카드 참고: <지도> 지도 › 칸 › 개념"
+  링크로만 보인다. `prereq`도 다른 지도의 카드를 가리킬 수 있다.
+- 블로그에 이미 글이 있는 주제는 질문 + 2~3문장 답 + 링크로 가볍게 두고, 없는 주제만 쉽게·깊게·그림 층을 채운다.
+  계산이나 경로가 있는 카드는 요청·데이터의 방향이 보이는 그림 층을 둔다.
+- 범위를 정할 때는 지시 목록만 보지 말고 그 분야에서 실제로 필요한데 빠진 주제를 찾아 범위표(주제 / 목록에 있었나 /
+  블로그에 있나 / 이번에 넣나 / 근거)로 판단한다. 근거는 현업 표준 정도, 인접 칸의 선행 관계, 공식 문서·RFC다.
+  넣지 못한 주제는 저장소 밖 백로그에 근거와 함께 남긴다. 지도 하나의 카드는 80~110장 선이다.
+- 모바일(360~430px) 크기 기준: 칸 이름·카드 질문 제목 17px(`data-map-size="title"`), 답 본문 16px(`data-map-size="body"`),
+  그 밖의 모든 글자(경로, 실무·원리 표시, 진행도, 참조 코드, 소제목, 링크, 그림 안 글자) 14px, 누르는 요소 높이·폭 44px,
+  이웃한 누르는 요소 사이 8px 이상. 그림이 14px로 안 들어가면 글자를 줄이지 않고 세로로 쌓거나 두 장면으로 나눈다.
+  `npm run check:inference-map-mobile`(모든 지도, `--map <id>`로 하나만)이 이 기준으로 잰다.
 
 ---
 

@@ -3,27 +3,32 @@ import { Link } from "react-router-dom";
 import {
   TIER_LABEL,
   cardById,
+  cardHref,
+  cardPathLabel,
   layerById,
   refCode,
   refLine,
   tiersOf,
+  type BigPictureMap,
   type CardTierId,
   type MapCard,
-} from "@/content/ai-inference-map";
+} from "@/content/maps";
 import CopyRefButton from "./CopyRefButton";
 import MapFigureView from "./MapFigureView";
-import { cardHref, type CardMark } from "./map-state";
+import type { CardMark } from "./map-state";
 
 /**
- * 면접 카드 한 장. 질문만 먼저 보이고 "답 보기"를 누르면 층 탭(기본·쉽게·깊게·그림)이 열립니다.
- * 층 패널은 같은 칸에 겹쳐 두어(가장 긴 층 높이로 고정) 탭을 바꿔도 아래 내용이 튀지 않습니다.
+ * 질문 카드 한 장. 질문만 먼저 보이고 "답 보기"를 누르면 층 탭(기본·쉽게·깊게·그림)이 열립니다.
+ * 층 패널은 내용 길이만큼만 차지하고, 탭 줄은 패널 위에 있어 층을 바꿔도 제자리에 있습니다.
  */
 export default function MapCardView({
+  map,
   card,
   mark,
   onMark,
   initiallyOpen = false,
 }: {
+  map: BigPictureMap;
   card: MapCard;
   mark: CardMark | undefined;
   onMark: (mark: CardMark | undefined) => void;
@@ -33,8 +38,7 @@ export default function MapCardView({
   const tiers = tiersOf(card);
   const [active, setActive] = useState<CardTierId>("basic");
   const baseId = useId();
-  const layer = layerById(card.layer);
-
+  const layer = layerById(map, card.layer);
 
   return (
     <article
@@ -44,26 +48,26 @@ export default function MapCardView({
       aria-labelledby={`${baseId}-q`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex min-w-0 flex-wrap items-center gap-x-1 text-xs leading-5 text-muted-foreground">
+        <p className="flex min-w-0 flex-wrap items-center gap-x-1 text-sm sm:text-xs leading-5 text-muted-foreground">
           <span>지도</span>
           <span aria-hidden="true">›</span>
           <span>{layer.short}</span>
           <span aria-hidden="true">›</span>
           <span className="font-semibold text-foreground">{card.concept}</span>
         </p>
-        <CopyRefButton code={refCode(card.id)} line={refLine(card)} />
+        <CopyRefButton code={refCode(card)} line={refLine(card)} />
       </div>
 
       <div className="mt-2 flex items-start gap-2">
         <span
-          className={`mt-0.5 shrink-0 rounded px-1.5 text-xs font-semibold leading-5 ${
+          className={`mt-0.5 shrink-0 rounded px-1.5 text-sm sm:text-xs font-semibold leading-5 ${
             card.kind === "실무" ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"
           }`}
           data-card-kind={card.kind}
         >
           {card.kind}
         </span>
-        <h3 id={`${baseId}-q`} className="min-w-0 break-keep text-base font-bold leading-7 [overflow-wrap:anywhere]">
+        <h3 id={`${baseId}-q`} className="min-w-0 break-keep text-[17px] font-bold leading-7 [overflow-wrap:anywhere] sm:text-base" data-map-size="title">
           {card.question}
         </h3>
       </div>
@@ -74,7 +78,7 @@ export default function MapCardView({
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={`${baseId}-answer`}
-          className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"
           data-map-reveal
         >
           {open ? "답 접기" : "답 보기"}
@@ -84,7 +88,7 @@ export default function MapCardView({
             type="button"
             onClick={() => onMark(mark === "known" ? undefined : "known")}
             aria-pressed={mark === "known"}
-            className={`inline-flex min-h-10 items-center rounded-md border px-3 text-sm ${
+            className={`inline-flex min-h-11 items-center rounded-md border px-3 text-sm ${
               mark === "known" ? "border-emerald-500 bg-emerald-500/15 font-semibold" : "border-border text-muted-foreground"
             }`}
           >
@@ -94,7 +98,7 @@ export default function MapCardView({
             type="button"
             onClick={() => onMark(mark === "confused" ? undefined : "confused")}
             aria-pressed={mark === "confused"}
-            className={`inline-flex min-h-10 items-center rounded-md border px-3 text-sm ${
+            className={`inline-flex min-h-11 items-center rounded-md border px-3 text-sm ${
               mark === "confused" ? "border-amber-500 bg-amber-500/15 font-semibold" : "border-border text-muted-foreground"
             }`}
           >
@@ -106,7 +110,7 @@ export default function MapCardView({
       {open ? (
         <div id={`${baseId}-answer`} className="mt-3 border-t border-border pt-3" data-map-answer>
           {tiers.length > 1 ? (
-            <div role="tablist" aria-label="답의 층" className="flex flex-wrap gap-1.5">
+            <div role="tablist" aria-label="답의 층" className="flex flex-wrap gap-2">
               {tiers.map((tier) => (
                 <button
                   key={tier}
@@ -116,7 +120,7 @@ export default function MapCardView({
                   aria-selected={active === tier}
                   aria-controls={`${baseId}-panel-${tier}`}
                   onClick={() => setActive(tier)}
-                  className={`inline-flex min-h-10 items-center rounded-md border px-3 text-sm ${
+                  className={`inline-flex min-h-11 items-center rounded-md border px-3 text-sm ${
                     active === tier ? "border-primary bg-primary/10 font-semibold text-primary" : "border-border text-muted-foreground"
                   }`}
                   data-map-tier={tier}
@@ -145,18 +149,18 @@ export default function MapCardView({
                   data-map-panel={tier}
                 >
                   <div className="mb-2 flex justify-end">
-                    <CopyRefButton code={refCode(card.id, tier)} line={refLine(card, tier)} />
+                    <CopyRefButton code={refCode(card, tier)} line={refLine(card, tier)} />
                   </div>
-                  <p className="break-keep text-sm leading-7 [overflow-wrap:anywhere]">{content.text}</p>
+                  <p className="break-keep text-base leading-7 [overflow-wrap:anywhere] sm:text-sm" data-map-size="body">{content.text}</p>
                   {content.figure ? <MapFigureView figure={content.figure} /> : null}
                   {content.source ? (
-                    <p className="mt-2 flex flex-wrap items-center gap-x-1 text-xs leading-5 text-muted-foreground">
+                    <p className="mt-2 flex flex-wrap items-center gap-x-1 text-sm sm:text-xs leading-5 text-muted-foreground">
                       <span>출처:</span>
                       <a
                         href={content.source.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-10 items-center break-keep underline underline-offset-2 [overflow-wrap:anywhere] hover:text-primary"
+                        className="inline-flex min-h-11 items-center break-keep underline underline-offset-2 [overflow-wrap:anywhere] hover:text-primary"
                       >
                         {content.source.label}
                       </a>
@@ -169,7 +173,7 @@ export default function MapCardView({
 
           {card.prereq.length > 0 ? (
             <div className="mt-4">
-              <p className="text-xs font-semibold leading-5 text-muted-foreground">이게 막히면 먼저</p>
+              <p className="text-sm sm:text-xs font-semibold leading-5 text-muted-foreground">이게 막히면 먼저</p>
               <ul className="mt-1 flex flex-wrap gap-2">
                 {card.prereq.map((id) => {
                   const target = cardById(id);
@@ -178,10 +182,10 @@ export default function MapCardView({
                     <li key={id}>
                       <Link
                         to={cardHref(target)}
-                        className="inline-flex min-h-10 items-center rounded-md border border-border px-3 text-sm hover:border-primary hover:text-primary"
+                        className="inline-flex min-h-11 items-center break-keep rounded-md border border-border px-3 text-sm [overflow-wrap:anywhere] hover:border-primary hover:text-primary"
                         data-map-prereq={id}
                       >
-                        {layerById(target.layer).short} › {target.concept}
+                        {cardPathLabel(target, map)}
                       </Link>
                     </li>
                   );
@@ -191,18 +195,18 @@ export default function MapCardView({
           ) : null}
 
           <div className="mt-4">
-            <p className="text-xs font-semibold leading-5 text-muted-foreground">더 깊게 (블로그 글)</p>
-            <ul className="mt-1 space-y-1">
+            <p className="text-sm sm:text-xs font-semibold leading-5 text-muted-foreground">더 깊게 (블로그 글)</p>
+            <ul className="mt-1 space-y-2">
               {card.deeper.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="inline-flex min-h-10 items-center break-keep text-sm underline underline-offset-2 hover:text-primary">
+                  <Link to={link.href} className="inline-flex min-h-11 items-center break-keep text-sm underline underline-offset-2 hover:text-primary">
                     {link.label} ↗
                   </Link>
                 </li>
               ))}
               {card.shorts ? (
                 <li>
-                  <Link to={card.shorts.href} className="inline-flex min-h-10 items-center break-keep text-sm underline underline-offset-2 hover:text-primary">
+                  <Link to={card.shorts.href} className="inline-flex min-h-11 items-center break-keep text-sm underline underline-offset-2 hover:text-primary">
                     같은 질문을 짧은 장면으로 보기 ↗
                   </Link>
                 </li>

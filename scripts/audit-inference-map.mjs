@@ -1,37 +1,34 @@
-// AI 추론 인프라 큰 그림 지도(src/content/ai-inference-map/)의 원장 감사.
+// 큰 그림 지도 전체(src/content/maps/index.ts의 MAPS: AI 추론, 네트워크·서버 운영)의 원장 감사.
+// 파일 이름은 첫 지도 때 정한 것을 CI와 package.json이 쓰고 있어 그대로 둡니다.
 //
 //   node scripts/audit-inference-map.mjs                    # 오류만 실패, 경고는 출력
 //   node scripts/audit-inference-map.mjs --strict           # 경고도 실패
-//   node scripts/audit-inference-map.mjs --update-snapshot  # 새 카드 id를 ids.snapshot.json에 더함(지우지 않음)
+//   node scripts/audit-inference-map.mjs --update-snapshot  # 새 카드 id를 지도별 ids.snapshot.json에 더함(지우지 않음)
 //
-// 검사 항목
-//   (a) 카드 id·concept 유일, id 형식
-//   (b) 질문과 aliases를 정규화했을 때 카드끼리 겹치지 않음
-//   (c) prereq가 있는 카드를 가리키고 순환이 없음
+// 검사 항목 (a)~(f)는 모든 지도를 통틀어, (g)~(i)는 지도마다 봅니다.
+//   (a) 카드 id·concept 유일(지도끼리도), id 형식. 지도 정의(경로·참조 코드 앞머리·저장 키·pageKey)도 겹치지 않음
+//   (b) 질문과 aliases를 정규화했을 때 카드끼리 겹치지 않음(지도끼리도). 같은 개념은 한 지도만 카드로 갖고,
+//       다른 지도는 칸의 alsoSee로 그 카드를 가리킵니다
+//   (c) prereq가 있는 카드(다른 지도의 카드여도 됨)를 가리키고 순환이 없음
 //   (d) deeper·shorts 링크가 실제 공개 글이고, #anchor가 그 글 소스에 있음. shorts.spec이 *.shorts.ts에 있음
-//   (e) 카드는 정확히 한 칸에 놓이고, 다른 칸에서는 alsoSee 링크로만 보임
+//   (e) 카드는 정확히 한 칸에 놓이고, 다른 칸·다른 지도에서는 alsoSee 링크로만 보임
 //   (f) 지식 그래프 소유 개념과 겹치는 카드는 그 정본 글로 링크하고 층 글을 짧게 둠(owners 선언 + 자동 탐지)
 //   (g) 칸마다 카드 3~6장(부분으로 나뉜 칸은 부분 3~6개 × 카드 1~6장), 첫 카드는 실무, 실무 카드 0장인 칸은 실패,
 //       실무 흐름이 모든 칸을 엶
 //   (h) 층 글 길이와 그림 형식
-//   (i) ids.snapshot.json의 id가 사라지거나 바뀌지 않음(참조 코드 안정성)
+//   (i) 지도별 ids.snapshot.json의 id가 사라지거나 바뀌지 않음(참조 코드 안정성)
 import fs from "node:fs";
 import path from "node:path";
-import {
-  CARD_FILES,
-  MAP_CARDS,
-  MAP_LAYERS,
-  PRACTICE_FLOW,
-  TIER_ORDER,
-} from "../src/content/ai-inference-map/index.ts";
+import { MAPS, TIER_ORDER, mapCards } from "../src/content/maps/index.ts";
 import { STANDALONE_PAGES } from "../src/content/standalone-pages.ts";
 import { KNOWLEDGE_CONCEPTS } from "../src/content/knowledge-graph.ts";
 import { collectArticleSourceClosure, loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
 
 const strict = process.argv.includes("--strict");
 const updateSnapshot = process.argv.includes("--update-snapshot");
-const MAP_DIR = path.resolve("src/content/ai-inference-map");
-const SNAPSHOT_FILE = path.join(MAP_DIR, "ids.snapshot.json");
+/** 모든 지도의 카드. 카드마다 놓인 지도를 함께 기억합니다. */
+const MAP_CARDS = MAPS.flatMap((map) => mapCards(map));
+const mapOf = new Map(MAPS.flatMap((map) => mapCards(map).map((card) => [card.id, map])));
 
 /** 층 글 길이 상한(글자 수). 카드는 짧은 답과 링크로 닫고, 긴 설명은 글로 보냅니다. */
 const LIMIT = { basic: 260, other: 380, owned: 380 };
@@ -61,16 +58,26 @@ function normalize(text) {
     .replace(/[\s?!.,·:;'"“”‘’`()[\]{}<>~…\-–—_/|×+=]/g, "");
 }
 
-// ── (a) id·concept ────────────────────────────────────────────────
+// ── (a) id·concept, 지도 정의 ──────────────────────────────────────
+for (const key of ["id", "path", "refPrefix", "storageKey", "pageKey", "dir"]) {
+  const seen = new Map();
+  for (const map of MAPS) {
+    if (seen.has(map[key])) error(`지도 ${map.id}: ${key} "${map[key]}"가 지도 ${seen.get(map[key])}와 겹칩니다`);
+    seen.set(map[key], map.id);
+  }
+}
+for (const map of MAPS) {
+  if (!/^[A-Z]-$/.test(map.refPrefix) || map.refPrefix === "S-") error(`지도 ${map.id}: 참조 코드 앞머리 "${map.refPrefix}"는 대문자 한 글자 + 하이픈이고 쇼츠 S-와 달라야 합니다`);
+}
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const byId = new Map();
 const byConcept = new Map();
 for (const card of MAP_CARDS) {
   if (!idPattern.test(card.id)) error(`${card.id}: id는 소문자·숫자·하이픈만 씁니다`);
-  if (byId.has(card.id)) error(`${card.id}: id가 두 번 나옵니다(카드 복제 또는 여러 칸 배치)`);
+  if (byId.has(card.id)) error(`${card.id}: id가 두 번 나옵니다(카드 복제, 여러 칸 배치, 또는 두 지도에 같은 카드). 한 지도만 카드를 갖고 다른 지도는 alsoSee로 가리킵니다`);
   byId.set(card.id, card);
   const concept = normalize(card.concept);
-  if (byConcept.has(concept)) error(`${card.id}: concept "${card.concept}"가 ${byConcept.get(concept)}와 겹칩니다`);
+  if (byConcept.has(concept)) error(`${card.id}(${mapOf.get(card.id).id}): concept "${card.concept}"가 ${byConcept.get(concept)}(${mapOf.get(byConcept.get(concept)).id})와 겹칩니다`);
   byConcept.set(concept, card.id);
 }
 
@@ -88,7 +95,10 @@ for (const card of MAP_CARDS) {
     if (seenInCard.has(key)) warn(`${card.id}: 같은 표현이 카드 안에서 두 번 나옵니다: "${phrase}"`);
     seenInCard.add(key);
     const owner = phraseOwner.get(key);
-    if (owner && owner !== card.id) error(`${card.id}: 질문 "${phrase}"가 ${owner} 카드의 질문·별칭과 같습니다. 기존 카드의 aliases로 합칩니다`);
+    if (owner && owner !== card.id) {
+      const where = mapOf.get(owner).id === mapOf.get(card.id).id ? "" : `(다른 지도 ${mapOf.get(owner).id}. 한 지도만 카드를 갖고 다른 지도는 alsoSee로 가리킵니다)`;
+      error(`${card.id}: 질문 "${phrase}"가 ${owner} 카드의 질문·별칭과 같습니다. 기존 카드의 aliases로 합칩니다${where}`);
+    }
     phraseOwner.set(key, card.id);
   }
 }
@@ -169,16 +179,21 @@ for (const card of MAP_CARDS) {
     if (source && !/^https:\/\//.test(source.href)) error(`${card.id}/${tier}: 출처는 https 주소여야 합니다`);
   }
 }
-if (!STANDALONE_PAGES.some((page) => page.path === "/cs/ai/map")) error("standalone-pages.ts에 /cs/ai/map이 없습니다");
+for (const map of MAPS) {
+  if (!STANDALONE_PAGES.some((page) => page.path === map.path)) error(`standalone-pages.ts에 지도 ${map.id}의 경로 ${map.path}가 없습니다`);
+}
 
 // ── (e) 칸 배치 ──────────────────────────────────────────────────
-const layerIds = new Set(MAP_LAYERS.map((layer) => layer.id));
-for (const card of MAP_CARDS) if (!layerIds.has(card.layer)) error(`${card.id}: 없는 칸 "${card.layer}"`);
-for (const layer of MAP_LAYERS) {
-  for (const id of layer.alsoSee ?? []) {
-    const target = byId.get(id);
-    if (!target) error(`칸 ${layer.id}: alsoSee "${id}" 카드가 없습니다`);
-    else if (target.layer === layer.id) error(`칸 ${layer.id}: alsoSee "${id}"는 이미 이 칸의 카드입니다(중복 배치)`);
+for (const map of MAPS) {
+  const layerIds = new Set(map.layers.map((layer) => layer.id));
+  if (layerIds.size !== map.layers.length) error(`지도 ${map.id}: 칸 id가 겹칩니다`);
+  for (const card of mapCards(map)) if (!layerIds.has(card.layer)) error(`${card.id}: 지도 ${map.id}에 없는 칸 "${card.layer}"`);
+  for (const layer of map.layers) {
+    for (const id of layer.alsoSee ?? []) {
+      const target = byId.get(id);
+      if (!target) error(`${map.id} 칸 ${layer.id}: alsoSee "${id}" 카드가 어느 지도에도 없습니다`);
+      else if (mapOf.get(id).id === map.id && target.layer === layer.id) error(`${map.id} 칸 ${layer.id}: alsoSee "${id}"는 이미 이 칸의 카드입니다(중복 배치)`);
+    }
   }
 }
 
@@ -232,8 +247,8 @@ for (const card of MAP_CARDS) {
 // ── (g) 칸 구성과 실무 카드 ───────────────────────────────────────
 // 부분(parts)이 없는 칸은 카드 3~6장, 첫 카드 실무. 부분이 있는 칸은 부분 3~6개, 부분마다 카드 1~6장,
 // 부분마다 첫 카드 실무, 파일 안 순서가 부분 순서를 따름(화면이 부분별로 묶어 보이므로).
-for (const layer of MAP_LAYERS) {
-  const cards = MAP_CARDS.filter((card) => card.layer === layer.id);
+for (const map of MAPS) for (const layer of map.layers) {
+  const cards = mapCards(map).filter((card) => card.layer === layer.id);
   if (!cards.some((card) => card.kind === "실무")) error(`칸 ${layer.id}: 실무 카드가 0장입니다`);
   if (!layer.scene?.trim()) error(`칸 ${layer.id}: 실무 장면(scene)이 없습니다`);
   if (!layer.parts) {
@@ -259,9 +274,12 @@ for (const layer of MAP_LAYERS) {
     error(`칸 ${layer.id}: 카드 파일 안 순서가 부분 순서(${partIds.join(" → ")})를 따르지 않습니다`);
   }
 }
-const flowLayers = new Set(PRACTICE_FLOW.flatMap((step) => step.layers));
-for (const layer of MAP_LAYERS) if (!flowLayers.has(layer.id)) error(`칸 ${layer.id}: 실무 흐름(PRACTICE_FLOW) 어느 단계에도 없습니다`);
-for (const step of PRACTICE_FLOW) for (const id of step.layers) if (!layerIds.has(id)) error(`실무 흐름 "${step.label}": 없는 칸 ${id}`);
+for (const map of MAPS) {
+  const layerIds = new Set(map.layers.map((layer) => layer.id));
+  const flowLayers = new Set(map.practiceFlow.flatMap((step) => step.layers));
+  for (const layer of map.layers) if (!flowLayers.has(layer.id)) error(`${map.id} 칸 ${layer.id}: 실무 흐름(PRACTICE_FLOW) 어느 단계에도 없습니다`);
+  for (const step of map.practiceFlow) for (const id of step.layers) if (!layerIds.has(id)) error(`${map.id} 실무 흐름 "${step.label}": 없는 칸 ${id}`);
+}
 
 // ── (h) 그림 형식 ─────────────────────────────────────────────────
 for (const card of MAP_CARDS) {
@@ -279,25 +297,34 @@ for (const card of MAP_CARDS) {
   }
 }
 
-// ── (i) id 스냅샷 ────────────────────────────────────────────────
-const snapshot = fs.existsSync(SNAPSHOT_FILE) ? JSON.parse(fs.readFileSync(SNAPSHOT_FILE, "utf8")) : { ids: [] };
-const snapshotIds = new Set(snapshot.ids);
-for (const id of snapshotIds) {
-  if (!byId.has(id)) error(`스냅샷의 카드 id "${id}"가 사라졌습니다. 참조 코드 M-${id}가 깨지므로 id를 되돌리세요(바꾸지 않는 규칙)`);
-}
-const fresh = MAP_CARDS.map((card) => card.id).filter((id) => !snapshotIds.has(id));
-if (updateSnapshot) {
-  if (fresh.length) {
-    const ids = [...snapshot.ids, ...fresh];
-    fs.writeFileSync(SNAPSHOT_FILE, `${JSON.stringify({ note: "지도 카드 id 목록. 감사가 사라진 id를 잡습니다. 새 id는 --update-snapshot으로 더합니다.", ids }, null, 2)}\n`);
-    console.log(`스냅샷에 새 id ${fresh.length}개를 더했습니다: ${fresh.join(", ")}`);
+// ── (i) id 스냅샷(지도마다) ───────────────────────────────────────
+for (const map of MAPS) {
+  const snapshotFile = path.resolve(map.dir, "ids.snapshot.json");
+  const snapshot = fs.existsSync(snapshotFile) ? JSON.parse(fs.readFileSync(snapshotFile, "utf8")) : { ids: [] };
+  const own = new Set(mapCards(map).map((card) => card.id));
+  for (const id of snapshot.ids) {
+    if (!own.has(id)) error(`${map.id} 스냅샷의 카드 id "${id}"가 이 지도에서 사라졌습니다. 참조 코드 ${map.refPrefix}${id}가 깨지므로 id를 되돌리세요(바꾸지 않는 규칙)`);
   }
-} else if (fresh.length) {
-  warn(`스냅샷에 없는 새 카드 id ${fresh.length}개: ${fresh.join(", ")}. node scripts/audit-inference-map.mjs --update-snapshot으로 더합니다`);
+  const snapshotIds = new Set(snapshot.ids);
+  const fresh = mapCards(map).map((card) => card.id).filter((id) => !snapshotIds.has(id));
+  if (updateSnapshot) {
+    if (fresh.length) {
+      const ids = [...snapshot.ids, ...fresh];
+      fs.writeFileSync(snapshotFile, `${JSON.stringify({ note: "지도 카드 id 목록. 감사가 사라진 id를 잡습니다. 새 id는 --update-snapshot으로 더합니다.", ids }, null, 2)}\n`);
+      console.log(`${map.id} 스냅샷에 새 id ${fresh.length}개를 더했습니다: ${fresh.join(", ")}`);
+    }
+  } else if (fresh.length) {
+    warn(`${map.id} 스냅샷에 없는 새 카드 id ${fresh.length}개: ${fresh.join(", ")}. node scripts/audit-inference-map.mjs --update-snapshot으로 더합니다`);
+  }
 }
 
-const tiered = MAP_CARDS.filter((card) => TIER_ORDER.filter((tier) => card.tiers[tier]).length >= 2).length;
-console.log(
-  `inference-map: 칸 ${MAP_LAYERS.length}개, 카드 ${MAP_CARDS.length}장(파일 ${CARD_FILES.length}개, 층 2개 이상 ${tiered}장), 오류 ${errors}, 경고 ${warnings}`,
-);
+for (const map of MAPS) {
+  const cards = mapCards(map);
+  const tiered = cards.filter((card) => TIER_ORDER.filter((tier) => card.tiers[tier]).length >= 2).length;
+  const practice = cards.filter((card) => card.kind === "실무").length;
+  console.log(
+    `${map.id}: 칸 ${map.layers.length}개, 카드 ${cards.length}장(실무 ${practice}, 원리 ${cards.length - practice}, 파일 ${map.cardFiles.length}개, 층 2개 이상 ${tiered}장)`,
+  );
+}
+console.log(`inference-map: 지도 ${MAPS.length}개, 카드 ${MAP_CARDS.length}장, 오류 ${errors}, 경고 ${warnings}`);
 process.exit(errors || (strict && warnings) ? 1 : 0);

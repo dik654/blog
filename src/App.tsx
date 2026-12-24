@@ -17,6 +17,7 @@ import { lazyWithReload } from "@/lib/lazy-with-reload";
  */
 const STANDALONE_COMPONENTS: Record<string, ReturnType<typeof lazyWithReload>> = {
   "/cs/ai/map": lazyWithReload(() => import("@/pages/AiInferenceMapPage"), "standalone:/cs/ai/map"),
+  "/cs/cloud/map": lazyWithReload(() => import("@/pages/NetOpsMapPage"), "standalone:/cs/cloud/map"),
 };
 
 /**

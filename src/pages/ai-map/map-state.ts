@@ -1,21 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import type { MapCard } from "@/content/ai-inference-map";
-
-/** 카드로 가는 지도 안 주소. 칸을 열고 그 카드로 스크롤합니다. */
-export function cardHref(card: Pick<MapCard, "id" | "layer">) {
-  return `?layer=${card.layer}&card=${card.id}`;
-}
 
 /** 카드마다 스스로 남기는 표시. 지도 칸의 진행도와 "헷갈림만 보기" 필터가 이 값을 씁니다. */
 export type CardMark = "known" | "confused";
 export type CardMarks = Readonly<Record<string, CardMark>>;
 
-const STORAGE_KEY = "blog:ai-inference-map:marks:v1";
-
-function readMarks(): CardMarks {
+function readMarks(storageKey: string): CardMarks {
   if (typeof window === "undefined") return {};
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}");
     if (!parsed || typeof parsed !== "object") return {};
     const marks: Record<string, CardMark> = {};
     for (const [id, value] of Object.entries(parsed)) {
@@ -27,17 +19,20 @@ function readMarks(): CardMarks {
   }
 }
 
-/** localStorage에 저장하는 표시. 저장이 막힌 브라우저에서는 이 탭 안에서만 유지합니다. */
-export function useCardMarks() {
-  const [marks, setMarks] = useState<CardMarks>(readMarks);
+/**
+ * localStorage에 저장하는 표시. 지도마다 키가 다릅니다(지도 정의의 storageKey).
+ * 저장이 막힌 브라우저에서는 이 탭 안에서만 유지합니다.
+ */
+export function useCardMarks(storageKey: string) {
+  const [marks, setMarks] = useState<CardMarks>(() => readMarks(storageKey));
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY) setMarks(readMarks());
+      if (event.key === storageKey) setMarks(readMarks(storageKey));
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [storageKey]);
 
   const setMark = useCallback((cardId: string, mark: CardMark | undefined) => {
     setMarks((previous) => {
@@ -45,13 +40,13 @@ export function useCardMarks() {
       if (mark) next[cardId] = mark;
       else delete next[cardId];
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.localStorage.setItem(storageKey, JSON.stringify(next));
       } catch {
         // 저장소가 꺼진 브라우저: 화면 상태만 바꿉니다.
       }
       return next;
     });
-  }, []);
+  }, [storageKey]);
 
   return { marks, setMark };
 }

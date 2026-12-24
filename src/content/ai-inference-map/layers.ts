@@ -55,7 +55,7 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "서버 간 통신",
     summary: "서버 밖으로 나가는 데이터는 NIC와 스위치를 지나고, 혼잡 제어가 속도를 맞춥니다.",
     scene: "포트는 켜졌는데 노드 사이 전송이 안 되거나 느릴 때",
-    alsoSee: ["expert-parallel"],
+    alsoSee: ["expert-parallel", "spine-leaf"],
   },
   {
     id: "cluster",
@@ -63,6 +63,7 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "클러스터 배치",
     summary: "어느 노드에 서버를 띄우고, 요청을 어느 복제본으로 보낼지 정합니다.",
     scene: "서버를 어느 노드에 띄울지, 요청을 어느 복제본으로 보낼지 정할 때",
+    alsoSee: ["k8s-net-objects", "lb-health-check"],
     parts: [
       { id: "routing", title: "라우팅·게이트웨이", note: "요청을 어느 복제본으로 보내고, 설정이 정말 반영됐는지 어떻게 아나" },
       { id: "scale", title: "오토스케일·용량", note: "언제 늘리고, 몇 대가 있어야 약속을 지키나" },
