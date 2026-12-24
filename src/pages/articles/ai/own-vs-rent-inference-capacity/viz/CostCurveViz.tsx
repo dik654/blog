@@ -11,7 +11,7 @@ const SCENES = [
   "손익분기는 탄력 임대와의 사이에만",
 ] as const;
 
-/** HGX H200 8-GPU 노드 한 대의 월 비용 (달러) */
+/** 8-GPU 노드 한 대의 월 비용 (달러, 설명용 가정값) */
 const OWN_MONTHLY = 14650;
 const RESERVED_MONTHLY = 26500;
 /** 탄력 임대의 시간당 단가 */
@@ -67,7 +67,7 @@ export default function CostCurveViz() {
       eyebrow="같은 표를 어떤 자로 읽는가"
       title="임대 두 종류 가운데 하나만 가동률에 나뉩니다"
       description="월 단위로 잡아 둔 임대는 유휴 시간도 청구되므로 소유와 같은 페널티를 받고, 필요할 때만 빌리는 임대는 받지 않습니다."
-      note="H200 8-GPU 노드 한 대의 공개 시세 기준 예시입니다. 금융비용·설치·유지보수·인건비·예비 용량은 넣지 않았습니다."
+      note="8-GPU 노드 한 대의 월 비용을 (가정)한 설명용 값입니다. 금융비용·설치·유지보수·인건비·예비 용량은 넣지 않았습니다."
     >
       <div
         id={scenes.playbackId}

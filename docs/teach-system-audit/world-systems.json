@@ -3998,11 +3998,11 @@
           "mobileControls": "390px에서 별도 이전·재생·다음 버튼은 각각 49.5px이며 outer canvas의 안정된 높이와 세로 scrollport를 유지",
           "screens": "output/playwright/megakernel-design-tradeoffs/{mobile,desktop}.png"
         },
-        "remaining": "다음은 gpu/modded-rtx4090-moe-serving을 검토합니다. 전체 빌드·커밋·배포·운영 확인은 모든 pending 경로를 닫은 뒤 처리합니다."
+        "remaining": "다음은 gpu/consumer-gpu-moe-communication-gap을 검토합니다. 전체 빌드·커밋·배포·운영 확인은 모든 pending 경로를 닫은 뒤 처리합니다."
       }
     },
     {
-      "route": "gpu/modded-rtx4090-moe-serving",
+      "route": "gpu/consumer-gpu-moe-communication-gap",
       "status": "rewritten-local-verified",
       "automatedSignals": {
         "teachLevelAttributes": [],
@@ -4032,7 +4032,7 @@
           "keyboardNavigation": "단계형 Viz에 포커스를 두고 ArrowRight로 1/5→2/5 전환을 확인",
           "reducedMotionRunningAnimations": 0,
           "mobileControls": "390px에서 모든 단계 이전·다음 버튼이 최소 44px이며 본문과 SVG가 viewport 안에 유지됨",
-          "screens": "output/playwright/modded-rtx4090-moe-serving/{route-mobile-after-global-stepviz,nvlink-1024-fixed,release-1440-fixed}.png"
+          "screens": "output/playwright/consumer-gpu-moe-communication-gap/{route-mobile-after-global-stepviz,nvlink-1024-fixed,release-1440-fixed}.png"
         },
         "remaining": "다음은 gpu/msm-gpu-impl을 검토합니다. 전체 빌드·커밋·배포·운영 확인은 모든 pending 경로를 닫은 뒤 처리합니다."
       }

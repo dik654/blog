@@ -44,7 +44,7 @@ const KIND_STYLE: Record<ArticleEvidenceItem["kind"], string> = {
   "원문 논문": "bg-violet-500/10 text-violet-700 dark:text-violet-300",
   "연구 서지": "bg-slate-500/10 text-slate-700 dark:text-slate-300",
   "구현 이슈": "bg-orange-500/10 text-orange-700 dark:text-orange-300",
-  "프로젝트 실측": "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  "직접 계산·예시": "bg-amber-500/10 text-amber-700 dark:text-amber-300",
   "보충 읽기": "bg-slate-500/10 text-slate-700 dark:text-slate-300",
   "후속 분석": "bg-slate-500/10 text-slate-700 dark:text-slate-300",
   "후속 논문": "bg-violet-500/10 text-violet-700 dark:text-violet-300",

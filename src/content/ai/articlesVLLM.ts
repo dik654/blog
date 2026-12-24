@@ -1425,7 +1425,7 @@ export const vllmServingArticles: Article[] = [
         id: "capacity",
         title: "KV byte를 요청 수용량으로 바꾸기",
         subsections: [
-          { id: "capacity-sliding", title: "Sliding-window 실측 해석" },
+          { id: "capacity-sliding", title: "Sliding-window 할당 계산" },
           { id: "capacity-logs", title: "vLLM 로그의 단위 검산" },
           { id: "capacity-admission", title: "요청 분포 기반 수용량" },
         ],

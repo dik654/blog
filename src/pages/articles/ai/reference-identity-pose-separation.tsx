@@ -12,7 +12,9 @@ import {
 /**
  * 정체성과 포즈를 한 장치에 맡기면 둘 다 반만 됩니다
  *
- * 세기·구간의 구체 값은 이 모델 조합의 실측이며 다른 조합으로 일반화하지 않는다.
+ * 쇼츠형 설명(ShortExplainer)을 먼저 보이고 계산은 CalculationWalkthrough로 푼다. 장면 데이터: ./reference-identity-pose-separation/viz/signals.shorts.ts
+ * 근거(2026-12-24 초록 페이지를 열어 확인): arXiv 2308.06721(IP-Adapter), 2302.05543(ControlNet), 2311.17117(Animate Anyone).
+ * 이 글은 실험 보고가 아니라 제거 실험의 설계와 문헌 정리다. 측정값은 싣지 않는다. 계산 숫자(인물 5·시드 20·각도 4)는 설명용 가정.
  */
 export default function ReferenceIdentityPoseSeparationArticle() {
   return (

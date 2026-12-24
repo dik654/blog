@@ -1891,7 +1891,7 @@
     {
       "route": "ai/generative-identity-diversity",
       "publicPath": "cs/ai/generative-identity-diversity",
-      "title": "같은 질문에 세 번 다르게 답했고 세 번 다 틀렸습니다",
+      "title": "서로 다른 인물을 만들 때 무엇을 바꿔야 하는지 가리는 실험 설계",
       "catalogIndex": 186,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -1901,7 +1901,7 @@
     {
       "route": "ai/negative-result-3d-face-control",
       "publicPath": "cs/ai/negative-result-3d-face-control",
-      "title": "세 라운드를 들여 실패했고 그 기록이 남을 가치가 있습니다",
+      "title": "3D 메쉬로 정한 얼굴형이 결과까지 전해졌는지 확인하는 순서",
       "catalogIndex": 187,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -6429,9 +6429,9 @@
       "evidence": "docs/teach-system-audit/world-systems.json"
     },
     {
-      "route": "gpu/modded-rtx4090-moe-serving",
-      "publicPath": "cs/gpu/modded-rtx4090-moe-serving",
-      "title": "개조 RTX 4090 48GB와 MoE Serving: NVLink 공백을 엔지니어링으로 메우기",
+      "route": "gpu/consumer-gpu-moe-communication-gap",
+      "publicPath": "cs/gpu/consumer-gpu-moe-communication-gap",
+      "title": "소비자 GPU로 MoE를 서빙할 때 용량 병목과 통신 병목 가르기",
       "catalogIndex": 640,
       "status": "reviewed",
       "provenance": "assignment:world_systems",

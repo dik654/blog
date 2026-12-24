@@ -47,7 +47,7 @@ const legacyEntries = [
   "gpu-interconnects",
   "rdma-roce",
   "gpu-collective-network",
-  "modded-rtx4090-moe-serving",
+  "consumer-gpu-moe-communication-gap",
   "b300-switchless-network",
 ];
 

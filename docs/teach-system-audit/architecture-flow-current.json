@@ -5,13 +5,13 @@
     "publicArticles": 1043,
     "architectureCandidates": 177,
     "dedicatedVisuals": 1043,
-    "inlineVisuals": 872,
+    "inlineVisuals": 865,
     "customVisuals": 1043,
-    "animatedMechanisms": 1028,
-    "architectureWithoutAnimation": 5,
+    "animatedMechanisms": 1021,
+    "architectureWithoutAnimation": 6,
     "recursiveLocators": 383,
     "codeEvidenceLinked": 257,
-    "sourceCitationLinked": 1030,
+    "sourceCitationLinked": 1023,
     "architectureWithoutCustomVisual": 0
   },
   "articles": [
@@ -2226,18 +2226,18 @@
     {
       "route": "ai/generative-identity-diversity",
       "publicPath": "cs/ai/generative-identity-diversity",
-      "title": "같은 질문에 세 번 다르게 답했고 세 번 다 틀렸습니다",
+      "title": "서로 다른 인물을 만들 때 무엇을 바꿔야 하는지 가리는 실험 설계",
       "sourcePath": "src/pages/articles/ai/generative-identity-diversity.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/generative-measurement-controls",
@@ -2247,13 +2247,13 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/generative-theory",
@@ -3399,13 +3399,13 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/math-complex-numbers-oscillations",
@@ -4066,18 +4066,18 @@
     {
       "route": "ai/negative-result-3d-face-control",
       "publicPath": "cs/ai/negative-result-3d-face-control",
-      "title": "세 라운드를 들여 실패했고 그 기록이 남을 가치가 있습니다",
+      "title": "3D 메쉬로 정한 얼굴형이 결과까지 전해졌는지 확인하는 순서",
       "sourcePath": "src/pages/articles/ai/negative-result-3d-face-control.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/neural-network",
@@ -4791,13 +4791,13 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/region-agnostic-inference-routing",
@@ -4855,13 +4855,13 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/reproducible-ml-execution",
@@ -5047,13 +5047,13 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": true,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/sam3-promptable-concept-segmentation",
@@ -12176,6 +12176,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/consumer-gpu-moe-communication-gap",
+      "publicPath": "cs/gpu/consumer-gpu-moe-communication-gap",
+      "title": "소비자 GPU로 MoE를 서빙할 때 용량 병목과 통신 병목 가르기",
+      "sourcePath": "src/pages/articles/hw/consumer-gpu-moe-communication-gap.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": true,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": true,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": true,
+      "reviewPriority": "verify-motion-semantics"
+    },
+    {
       "route": "gpu/cuda-basics",
       "publicPath": "cs/gpu/cuda-basics",
       "title": "CUDA 실행 기초: Host·Kernel·Memory·Workload Fit",
@@ -12838,22 +12854,6 @@
       "sourcePath": "src/pages/articles/gpu/megakernel-design-tradeoffs.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
-      "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
-      "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
-      "hasRecursiveLocator": false,
-      "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
-    },
-    {
-      "route": "gpu/modded-rtx4090-moe-serving",
-      "publicPath": "cs/gpu/modded-rtx4090-moe-serving",
-      "title": "개조 RTX 4090 48GB와 MoE Serving: NVLink 공백을 엔지니어링으로 메우기",
-      "sourcePath": "src/pages/articles/hw/modded-rtx4090-moe-serving.tsx",
-      "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,

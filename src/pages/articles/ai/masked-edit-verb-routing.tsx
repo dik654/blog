@@ -1,9 +1,5 @@
 import Overview from "./masked-edit-verb-routing/Overview";
-import ModelDisposition from "./masked-edit-verb-routing/ModelDisposition";
-import HandHint from "./masked-edit-verb-routing/HandHint";
-import MaskPolarity from "./masked-edit-verb-routing/MaskPolarity";
-import StyleScale from "./masked-edit-verb-routing/StyleScale";
-import RoutingGate from "./masked-edit-verb-routing/RoutingGate";
+import Sections from "./masked-edit-verb-routing/Sections";
 import {
   GenerativeControlLocator,
   GenerativeControlMapReturn,
@@ -12,18 +8,16 @@ import {
 /**
  * "편집"은 한 동작이 아니라 요구가 서로 다른 여섯 동작입니다
  *
- * 순위는 한 장비·한 회차·한 프롬프트 문체에서 얻은 실측이며 절대 임계값으로 일반화하지 않는다.
+ * 실험 설계와 문헌 글이다. 모든 수는 설명용 가정이며 실험 값이 아니다.
+ * 확인한 출처(초록): InstructPix2Pix 2211.09800, FLUX.1 Kontext 2506.15742, ControlNet 2302.05543, RePaint 2201.09865.
+ * 장면 데이터: ./masked-edit-verb-routing/viz/verb.shorts.ts
  */
 export default function MaskedEditVerbRoutingArticle() {
   return (
     <div className="space-y-16">
       <GenerativeControlLocator current="verbs" />
       <Overview />
-      <ModelDisposition />
-      <HandHint />
-      <MaskPolarity />
-      <StyleScale />
-      <RoutingGate />
+      <Sections />
       <GenerativeControlMapReturn current="verbs" />
     </div>
   );

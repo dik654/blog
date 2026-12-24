@@ -59,7 +59,7 @@
 | `gpu-interconnects` | 장치는 연결됐지만 traffic이 느린 우회 경로를 탐 | topology·P2P·bandwidth evidence | 정적 검사 통과 |
 | `rdma-roce` | ping은 되지만 RDMA queue가 timeout | RDMA device·GID·PFC/ECN·counter | 정적 검사 통과 |
 | `gpu-collective-network` | 한 느린 rank가 collective 전체를 멈춤 | NCCL debug·nccl-tests·fabric counter | 정적 검사 통과 |
-| `modded-rtx4090-moe-serving` | memory 개조 뒤 용량은 늘었지만 MoE tail latency 악화 | power/ECC/topology·실제 serving trace | 정적 검사 통과 |
+| `consumer-gpu-moe-communication-gap` | memory 개조 뒤 용량은 늘었지만 MoE tail latency 악화 | power/ECC/topology·실제 serving trace | 정적 검사 통과 |
 | `b300-switchless-network` | cable은 연결됐지만 주소·rail 불일치로 collective 실패 | port map·addressing·NCCL·operations | 정적 검사 통과 |
 
 ## 판정 경계

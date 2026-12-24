@@ -6,11 +6,11 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * KV pool의 token slot을 칸으로 깔고, 요청 하나가 몇 칸을 예약하는지 덮어 본다.
  * 한 mechanism: 동시에 받을 수 있는 요청 수 = pool token ÷ 요청 하나가 예약하는 token.
- * 1칸 = 4,096 token, 한 줄 16칸 = max_model_len 65,536 요청 하나.
+ * 1칸 = 16,384 token, 요청 하나(65,536 token) = 4칸. 모든 값은 (가정)이다.
  */
-const CELL = 4096;
+const CELL = 16384;
 const PER_ROW = 16;
-const ROWS = 6;
+const ROWS = 7;
 
 interface Scene {
   label: string;
@@ -26,40 +26,58 @@ const SCENES: readonly Scene[] = [
     label: "byte → token slot",
     pool: 40960,
     request: 65536,
-    note: "남은 KV 예산 10 GiB를 token 하나의 KV 256 KiB로 나누면 40,960 token, 곧 10칸입니다. 한 줄(65,536 token)을 다 채우지 못하므로 max-length 요청 하나도 온전히 들어가지 않습니다.",
+    assumed: true,
+    note: "(가정) 남은 KV 예산 10 GiB를 token 하나의 KV 256 KiB로 나누면 40,960 token, 곧 2.5칸입니다. 요청 하나(4칸)도 온전히 들어가지 않습니다.",
   },
   {
-    label: "Gemma · 88,824",
-    pool: 88824,
+    label: "Gemma · full 할당",
+    pool: 95325,
     request: 65536,
-    note: "88,824 token은 21.7칸입니다. 한 줄을 채운 요청 1개 뒤에 5.7칸이 남아 88,824 ÷ 65,536 ≈ 1.36입니다. startup log의 1.36×와 같습니다.",
+    assumed: true,
+    note: "(가정) 80 GiB ÷ 880 KiB = 95,325 token은 5.8칸입니다. 요청 1개(4칸) 뒤에 1.8칸이 남아 95,325 ÷ 65,536 ≈ 1.45입니다.",
   },
   {
-    label: "Muse · 352,736",
-    pool: 352736,
+    label: "Gemma · local block 회수",
+    pool: 906877,
     request: 65536,
-    note: "352,736 token은 86.1칸입니다. 줄 5개를 다 채우고 6.1칸이 남아 5.38입니다. 이것도 log의 5.38×와 맞습니다.",
+    assumed: true,
+    note: "(가정) 요청 하나가 5.78 GiB만 잡으면 80 GiB에 13.84개가 들어갑니다. token-equivalent로 쓰면 906,877 token, 55.4칸입니다. 같은 byte인데 칸이 9.5배입니다.",
   },
   {
-    label: "Qwen · 97,216 vs 5.17×",
-    pool: 97216,
+    label: "Qwen · attention KV만",
+    pool: 1310720,
     request: 65536,
-    claimed: 5.17,
-    note: "97,216 token은 23.7칸이라 직접 나누면 1.48입니다. log의 5.17×를 그리려면 빨간 점선까지 82.7칸이 필요합니다. 차이 3.69×는 cache group이나 표시 단위를 확인하라는 신호입니다.",
+    assumed: true,
+    note: "(가정) 80 GiB ÷ 64 KiB = 1,310,720 token은 80칸, 정확히 20개입니다. 48개 DeltaNet 층의 request당 recurrent state는 이 계산에 넣지 않았습니다.",
+  },
+  {
+    label: "Muse · 52 KiB",
+    pool: 1613193,
+    request: 65536,
+    assumed: true,
+    note: "(가정) 80 GiB ÷ 52 KiB = 1,613,193 token은 98.5칸이고 요청 24개(96칸)를 채우고 2.5칸이 남아 24.61입니다.",
+  },
+  {
+    label: "배수가 어긋나는 로그",
+    pool: 100000,
+    request: 65536,
+    claimed: 5,
+    assumed: true,
+    note: "(가정) 로그가 100,000 token과 5.00×를 찍었다면 직접 나눗셈은 1.53입니다. 5.00×를 그리려면 빨간 점선까지 20칸이 필요합니다. 차이 3.47×는 표시 단위를 확인하라는 신호입니다.",
   },
   {
     label: "Gemma · max_model_len 절반",
-    pool: 88824,
+    pool: 95325,
     request: 32768,
     assumed: true,
-    note: "(가정) 같은 pool에서 요청 하나의 예약을 32,768 token(8칸)으로 줄이면 8칸 묶음 2개와 5.7칸이 남아 2.71입니다. 예산은 그대로인데 받는 수가 두 배 가까이 됩니다.",
+    note: "(가정) 같은 pool에서 요청 하나의 예약을 32,768 token(2칸)으로 줄이면 2개가 들어가고 1.8칸이 남아 2.91입니다. full 할당에서는 예산이 그대로인데 배수가 두 배입니다.",
   },
   {
     label: "Muse · p95 24k 요청",
-    pool: 352736,
+    pool: 1613193,
     request: 24576,
     assumed: true,
-    note: "(가정) 실제 요청이 p95 길이 24k(6칸)라면 같은 86.1칸에 14개가 들어갑니다. 그래서 admission 상한은 max_model_len이 아니라 실제 길이 분포를 재생해 정합니다.",
+    note: "(가정) 실제 요청이 p95 길이 24k(1.5칸)라면 같은 98.5칸에 65개가 들어갑니다. 그래서 admission 상한은 max_model_len이 아니라 실제 길이 분포를 재생해 정합니다.",
   },
 ];
 
@@ -79,8 +97,8 @@ export default function PoolToRequestViz() {
     <VizFrame
       eyebrow="Memory → admission"
       title="pool의 token 칸을 요청 하나가 예약하는 칸으로 나눠 셉니다"
-      description="칸 하나는 4,096 token, 한 줄 16칸은 max_model_len 65,536 요청 하나입니다. 같은 색 묶음이 요청 하나가 예약한 칸이고 회색은 요청 하나를 채우지 못한 나머지입니다."
-      note="10 GiB·256 KiB, 세 runtime의 cache token과 배수는 본문의 startup log 값입니다. 마지막 두 장면은 예약 크기를 바꾼 가정입니다."
+      description="칸 하나는 16,384 token, 4칸이 max_model_len 65,536 요청 하나입니다. 같은 색 묶음이 요청 하나가 예약한 칸이고 회색은 요청 하나를 채우지 못한 나머지입니다."
+      note="모든 장면의 값은 (가정)입니다. 80 GiB 예산과 모델별 token당 byte는 본문 식에서 나옵니다."
     >
       <div
         id={scenes.playbackId}
@@ -139,7 +157,7 @@ export default function PoolToRequestViz() {
               <dd className="font-bold text-[#2563eb]">{(scene.pool / scene.request).toFixed(2)}개</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{scene.claimed ? "log 보고값" : "온전히 들어간 요청"}</dt>
+              <dt className="text-muted-foreground">{scene.claimed ? "로그 보고값" : "온전히 들어간 요청"}</dt>
               <dd className={`font-bold ${scene.claimed ? "text-[#dc2626]" : "text-foreground"}`}>
                 {scene.claimed ? `${scene.claimed}× = ${claimedCells.toFixed(1)}칸` : `${fullRequests}개`}
               </dd>

@@ -33,7 +33,7 @@ export default function KVCapacityViz() {
           아래 곡선은 allocator가 local block을 실제로 회수할 때의 이론값입니다
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Attention topology만 비교하는 layer-token 지표이며 실측 capacity가
+          Attention topology만 비교하는 layer-token 지표이며 실제 capacity가
           아닙니다. 실제 VRAM은 layer별 KV shape와 cache dtype을 곱하고, hybrid
           allocator의 활성 여부까지 확인해야 합니다.
         </p>

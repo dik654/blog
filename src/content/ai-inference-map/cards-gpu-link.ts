@@ -2,7 +2,7 @@ import type { MapCard } from "./types.ts";
 
 /**
  * 칸: GPU 간 통신. 한 서버 안에서 모델을 여러 GPU에 나눌 때 생기는 이동입니다.
- * 근거: /cs/gpu/gpu-interconnects, /cs/gpu/modded-rtx4090-moe-serving, /cs/gpu/gpu-collective-network,
+ * 근거: /cs/gpu/gpu-interconnects, /cs/gpu/consumer-gpu-moe-communication-gap, /cs/gpu/gpu-collective-network,
  *       /cs/ai/tensor-and-pipeline-parallel-inference, /cs/ai/expert-parallelism-moe-systems.
  */
 export const GPU_LINK_CARDS: readonly MapCard[] = [
@@ -77,7 +77,7 @@ export const GPU_LINK_CARDS: readonly MapCard[] = [
     deeper: [
       { label: "GPU Interconnects · PCIe peer 경로", href: "/cs/gpu/gpu-interconnects#pcie-topology-peer-path" },
       { label: "GPU Interconnects · NVLink", href: "/cs/gpu/gpu-interconnects#nvlink-device-fabric-boundary" },
-      { label: "개조 RTX 4090과 MoE Serving", href: "/cs/gpu/modded-rtx4090-moe-serving" },
+      { label: "소비자 GPU 용량·통신 병목 가르기", href: "/cs/gpu/consumer-gpu-moe-communication-gap" },
       { label: "NVLink 없는 Blackwell 8장으로 MoE 노드 짜기", href: "/cs/gpu/pcie-blackwell-moe-node-build" },
     ],
     owners: ["pcie-topology-peer-path", "nvlink-device-fabric-boundary"],
@@ -94,7 +94,7 @@ export const GPU_LINK_CARDS: readonly MapCard[] = [
         },
       },
       deep: {
-        text: "NVLink가 없어도 여러 장을 묶을 수는 있지만 GPU 사이 길이 PCIe뿐이라 좁습니다. RTX 4090 사례의 PCIe Gen4 x16은 편도 31.5GB/s이고, 이 카드는 CUDA P2P도 지원하지 않습니다. 층마다 합치는 병렬 방식처럼 통신이 잦을수록 손해가 커서, 어떻게 나눌지를 통신량부터 다시 계산합니다.",
+        text: "NVLink가 없어도 여러 장을 묶을 수는 있지만 GPU 사이 길이 PCIe뿐이라 좁습니다. PCIe Gen4 x16 슬롯의 한 방향 raw rate는 16×16×128/130÷8, 약 31.5GB/s이고, P2P를 지원하지 않는 카드는 host를 거칠 수 있습니다. 층마다 합치는 병렬 방식처럼 통신이 잦을수록 손해가 커서, 어떻게 나눌지를 통신량부터 다시 계산합니다.",
       },
     },
   },

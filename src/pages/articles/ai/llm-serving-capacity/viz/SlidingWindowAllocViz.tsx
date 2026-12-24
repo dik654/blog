@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #capacity-sliding — Gemma의 local layer 50개가 window 1,024까지만 KV를 보존했다면
- * context 65,536에서 full allocation보다 증가율이 훨씬 작아야 한다. 실측 1.36×는 절감이 보이지 않았다.
+ * context 65,536에서 full allocation보다 byte가 훨씬 작다. 80 GiB(가정)에서 배수는 full 1.45×, 회수 13.84×.
  * local layer 하나: min(context, 1,024). 50 × 1,024 = 51,200, 50 × 65,536 = 3,276,800 (64배).
  */
 const W = 360;
@@ -32,9 +32,9 @@ const SCENES = [
     note: "Sliding window는 최근 1,024 token의 KV만 남깁니다. context 65,536에서 local layer 하나는 1/64만 들고 있고, 50개를 더해도 51,200 token분이라 full allocation의 3,276,800보다 64배 작습니다. 그렇다면 context를 늘려도 local layer 몫은 더 늘지 않습니다.",
   },
   {
-    label: "실측 1.36×로 본 추론",
-    summary: "절감 없음 · 1.36×",
-    note: "실측 concurrency는 1.36×에 머물러 이 절감이 보이지 않았습니다. 본문은 이 build나 model path가 local layer를 full attention처럼 할당했을 가능성이 크다고 추론합니다. vLLM commit, warning log, --disable-hybrid-kv-cache-manager 여부, KV cache group을 남겨야 확정됩니다.",
+    label: "회수하지 않으면 · 65,536",
+    summary: "full 1.45× vs 회수 13.84×",
+    note: "(가정) 80 GiB 예산에서 엔진이 local 층을 full처럼 할당하면 배수는 1.45×, window 밖 block을 회수하면 13.84×입니다. 어느 쪽인지는 config가 아니라 엔진의 cache group이 정하므로 startup log의 hybrid manager 경고와 cache group 수로 확인합니다.",
   },
 ] as const;
 
@@ -42,9 +42,9 @@ export default function SlidingWindowAllocViz() {
   return (
     <SceneShell
       eyebrow="Sliding window와 실제 할당"
-      title="local layer가 window만큼만 남겼다면 context 65,536에서 local layer의 KV가 64배 작았어야 합니다"
+      title="local layer가 window만큼만 남기면 context 65,536에서 local layer의 KV가 64배 작습니다"
       description="가로축은 한 요청의 token 위치 0~65,536입니다. 막대는 layer 하나가 KV를 보존하는 구간이고, 오른쪽 끝이 가장 최근 token입니다."
-      note="Local layer 50개, window 1,024, context 65,536, concurrency 1.36×는 본문의 Gemma 관측입니다. 64배는 local layer 몫만 비교한 값이고 full-attention layer는 어느 경우든 context 전체를 보존합니다. 세 번째 장면은 본문의 추론이며 확정된 원인이 아닙니다."
+      note="Local layer 50개와 window 1,024는 Gemma 4 31B 공개 config 값이고 context 65,536·80 GiB는 (가정)입니다. 64배는 local layer 몫만 비교한 값이고 full-attention layer는 어느 경우든 context 전체를 보존합니다."
       ariaLabel="Sliding window가 작동할 때와 full처럼 할당될 때 local layer의 KV 보존 구간 비교"
       scenes={SCENES}
       render={(active) => {

@@ -1,70 +1,47 @@
 import { Link } from "react-router-dom";
-import { CitationBlock } from "@/components/ui/citation";
-import BackfaceViz from "./viz/BackfaceViz";
-import WindingViz from "./viz/WindingViz";
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+
+const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
 export default function WindingBug() {
   return (
     <section id="winding-bug" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">추측을 멈추고 숫자를 재자 진짜 버그가 나왔습니다</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <h2 className="mb-6 text-2xl font-bold">렌더가 밋밋할 때 진폭을 키우기 전에 감김 순서와 법선을 확인하는 법</h2>
+      <div className={PROSE}>
         <p className="text-lg leading-8">
-          2차 메쉬는 부속물을 전부 없애고 구체 하나의 정점을 밀고 당겨 만들었습니다. 눈은 실제로 파인 홈이고
-          눈썹은 물체가 아닌 융기이며 턱은 같은 두개골의 테이퍼입니다. 그런데 렌더하면 특징 없는 매끈한
-          덩어리만 나왔습니다.
+          눈두덩과 코를 만든 메쉬를 렌더했는데 매끈한 덩어리만 나온다고 해 봅시다. 변형 진폭을 키우는 것이 첫 반응이지만, 같은 조정을 두 번 하고도 그대로면 세 번째로 넘어가지 말고 재는 쪽으로 바꿔야 합니다.
         </p>
-
         <p className="leading-7">
-          변형 진폭이 부족하다고 보고 두 번 키웠습니다. 그대로였습니다. 세 번째로 키우기 전에 멈추고 숫자를
-          재기로 했습니다.
+          잴 것은 두 가지입니다. 형태가 실제로 있는지(예: 중심선의 최대 깊이와 옆면 깊이의 차)와 그 면이 카메라를 향하는지입니다. 앞의 값이 충분한데 뒤의 값이 0이면 모양이 아니라 면의 방향이 문제입니다.
         </p>
-
         <p className="leading-7">
-          두 가지를 쟀습니다. 먼저 코가 실제로 존재하는지 — 중심선의 최대 깊이가 1.181이고 옆면이 0.850이니
-          코는 분명히 있었습니다. 그다음 그 면들이 카메라를 향하는지 — 앞쪽에 있는 면 5,986개 중 법선이
-          카메라를 향한 것이 0개였습니다.
+          래스터라이저는 보통 정점이 화면에서 반시계로 감기는 삼각형을 앞면으로 보고 뒷면은 버립니다(Khronos의 면 컬링 문서에 있는 기본 규칙이지만 이 글에서는 문서를 열지 못해 확인하지 못했습니다). 감김 순서가 뒤집힌 메쉬는 앞면이 사라지고 안쪽 면이 그려집니다.
+        </p>
+        <p className="leading-7">
+          방향은 삼각형 한 개로 계산됩니다. 정점 a, b, c에서 법선은 n = (b − a) × (c − a)이고, 카메라를 향한다는 것은 n과 면에서 카메라로 향하는 벡터 v의 내적이 양수라는 뜻입니다.
         </p>
       </div>
-
-      <BackfaceViz />
-
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <CalculationWalkthrough
+        title="계산 장부 · 삼각형 하나의 법선이 카메라를 향하는가"
+        question="a = (0,0,0), b = (1,0,0), c = (0,1,0)이고 카메라가 +z 쪽에 있을 때, 정점 순서 a-b-c와 a-c-b의 법선은 각각 어디를 향하나요?"
+        scope="설명용 가정입니다. 카메라 방향 v = (0,0,1)(가정), 오른손 좌표계."
+        steps={[
+          { label: "a-b-c의 법선", expression: "(1,0,0) × (0,1,0)", result: "(0,0,1)", reason: "두 변의 외적입니다." },
+          { label: "a-b-c의 내적", expression: "(0,0,1) · (0,0,1)", result: "+1", reason: "양수이므로 카메라를 향한 앞면입니다." },
+          { label: "a-c-b로 뒤집으면", expression: "(0,1,0) × (1,0,0)", result: "(0,0,−1)", reason: "순서를 바꾸면 부호만 반대가 됩니다." },
+          { label: "뒤집힌 순서의 내적", expression: "(0,0,−1) · (0,0,1)", result: "−1", reason: "음수이므로 뒷면이고 컬링되어 사라집니다." },
+        ]}
+        conclusion="앞쪽에 있는 면 수천 개(가정) 가운데 내적이 양수인 면이 0개이면 감김 순서가 뒤집힌 것이고, 정점 순서의 두 인덱스를 맞바꾸면 됩니다."
+        caveats={["좌표계(오른손/왼손)와 카메라 방향 규약에 따라 부호 기준이 반대일 수 있어, 알려진 앞면 하나로 먼저 부호를 확인합니다."]}
+      />
+      <div className={PROSE}>
         <p className="leading-7">
-          면 감김 순서가 뒤집혀 있었습니다. 래스터라이저가 앞면을 버리고 뒤통수 안쪽을 그리고 있었던
-          것입니다. 진폭을 아무리 키워도 보일 리가 없었습니다.
+          이 점검은 한 번 고치고 끝내지 않고 이전 단계의 메쉬에도 돌려야 합니다. 부품을 조립한 메쉬는 뒷면 실루엣이 우연히 얼굴처럼 보여서 같은 버그가 있어도 정상으로 보일 수 있습니다.
+        </p>
+        <p className="leading-7">
+          눈으로 그럴듯하다는 것은 정상이라는 증거가 아닙니다. 답을 아는 입력(알려진 앞면)을 계측에 통과시키는 절차는 <Link to="/cs/ai/generative-measurement-controls#overview">계측기 검증</Link>이 다루고, 여기서는 그 절차가 렌더링에도 적용된다는 점만 가져갑니다.
         </p>
       </div>
-
-      <WindingViz />
-
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
-        <p className="leading-7">
-          더 중요한 것은 1차 메쉬도 같은 버그였다는 점입니다. 조립식이라 각 부품의 뒷면 실루엣이 우연히
-          얼굴처럼 보였을 뿐이었습니다. 1차 결과를 정상으로 여기고 그 위에 해석을 쌓고 있었습니다.
-        </p>
-
-        <p className="leading-7">
-          여기서 배운 것은 두 가지입니다. 하나는 눈으로 봤을 때 "그럴듯한" 것이 정상이라는 증거가 아니라는
-          것이고, 다른 하나는 같은 조정을 두 번 했는데 변화가 없으면 세 번째로 넘어가지 말고 재야 한다는
-          것입니다.
-        </p>
-
-        <p className="leading-7">
-          이 습관이 이 시리즈 전체에서 반복됩니다. 답을 아는 입력을 계측기에 통과시키는 절차는{" "}
-          <Link to="/cs/ai/generative-measurement-controls#overview">계측기 검증</Link>이 소유하고, 여기서는
-          그 절차가 렌더링 파이프라인에도 똑같이 적용된 사례입니다.
-        </p>
-      </div>
-
-      <CitationBlock
-        source="프로젝트 실측 — 메쉬 법선 방향 진단 (2026-09-10, RTX 4090 48GB)"
-        citeKey={1}
-        href="https://github.com/dik654/blog"
-      >
-        중심선 최대 깊이 1.181과 옆면 0.850으로 코 형태가 존재함을 확인했고, 카메라 쪽에 있는 면 5,986개 중
-        법선이 카메라를 향한 것이 0개여서 면 감김 순서가 뒤집혀 있음을 특정했습니다. 1차 조립식 메쉬도 같은
-        버그였으며 부품별 뒷면 실루엣이 우연히 얼굴처럼 보였습니다.
-      </CitationBlock>
     </section>
   );
 }

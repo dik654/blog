@@ -106,7 +106,7 @@
 | gpu/icicle-framework | 3개 파일 | 기존 정본 유지 |
 | gpu/kzg-gpu | 3개 파일 | 기존 정본 유지 |
 | gpu/megakernel-design-tradeoffs | 2개 파일 | 기존 정본 유지 |
-| gpu/modded-rtx4090-moe-serving | 27개 파일 | 기존 정본 유지 |
+| gpu/consumer-gpu-moe-communication-gap | 27개 파일 | 기존 정본 유지 |
 | gpu/msm-gpu-impl | 3개 파일 | 기존 정본 유지 |
 | gpu/msm-ntt | 3개 파일 | 기존 정본 유지 |
 | gpu/ntt-gpu-impl | 3개 파일 | 기존 정본 유지 |

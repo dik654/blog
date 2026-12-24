@@ -619,7 +619,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "gpu-interconnects",
             "PCIe와 NVLink 경로에서 가장 좁고 함께 쓰는 구간을 찾습니다.",
           ),
-          reference("modded-rtx4090-moe-serving"),
+          reference("consumer-gpu-moe-communication-gap"),
         ],
       },
       {
@@ -808,7 +808,7 @@ export const BACKBONE_OPEN_PREREQUISITES: readonly BackboneOpenPrerequisite[] = 
     subcategory: "hw-infra",
     article: "datacenter-site-readiness",
     concept: "consumer-gpu-interconnect-regression",
-    owner: "modded-rtx4090-moe-serving",
+    owner: "consumer-gpu-moe-communication-gap",
     reason:
       "소비자 카드와 서버 카드의 설계 전제 차이를 특정 카드 사례 글이 소유합니다. 사례 글을 실무 단계 앞에 둘 수 없어 관련 글 링크로 남깁니다.",
   },

@@ -13398,7 +13398,7 @@
         "return": "inference-deployment-map-return"
       },
       "sourceEvidence": [
-        "GLM-5.2 공식 모델 구성과 NVIDIA B300 공식 사양을 프로젝트 실측값과 구분한 기존 근거를 유지했습니다.",
+        "GLM-5.2 공식 모델 구성과 NVIDIA B300 공식 사양을 측정값과 구분한 기존 근거를 유지했습니다.",
         "Roofline 논문과 MTP 논문은 각각 병목 해석과 일반 원리의 근거로만 사용했습니다.",
         "PTX ISA 9.0·CUDA 13.0.2의 tcgen05 명령 근거와 측정값의 귀속 범위를 분리했습니다."
       ],

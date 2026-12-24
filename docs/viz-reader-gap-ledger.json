@@ -8405,8 +8405,8 @@
 ]
 },
 {
-"route": "gpu/modded-rtx4090-moe-serving",
-"publicPath": "cs/gpu/modded-rtx4090-moe-serving",
+"route": "gpu/consumer-gpu-moe-communication-gap",
+"publicPath": "cs/gpu/consumer-gpu-moe-communication-gap",
 "status": "done",
 "round": 23,
 "vizAdded": 1,
@@ -15515,7 +15515,7 @@
 "reason": ""
 }
 ],
-"gpu/modded-rtx4090-moe-serving": [
+"gpu/consumer-gpu-moe-communication-gap": [
 {
 "id": 935,
 "verdict": "fixed",

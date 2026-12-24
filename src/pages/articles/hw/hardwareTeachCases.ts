@@ -417,21 +417,21 @@ export const hardwareTeachCases = {
     ],
     next: "1→2→4→전체 node로 확대하며 correctness, 실제 transport, rank별 시간과 wire counter를 함께 승인합니다.",
   },
-  modded4090: {
-    incidentTitle: "96GB에는 모델이 들어갔지만 토큰이 장치 사이에서 기다렸습니다",
+  consumerMoe: {
+    incidentTitle: "가중치는 들어갔지만 토큰이 장치 사이에서 기다렸습니다",
     incident: [
-      "(가정) 48GB로 개조한 카드 두 장에 90GB model을 나눠 올렸습니다. Weight는 들어갔지만 각 MoE layer에서 선택된 expert로 token을 흩었다 모으는 traffic이 좁은 host 통로에 몰려 처리량이 기대보다 낮았습니다.",
-      "Memory 용량을 늘린 변화와 장치 사이 통로·오류 검출·냉각·지원 경계는 별개입니다. 한 번 model을 load한 성공을 장시간 서비스 승인으로 바꾸려면 계산과 이동, 온도와 오류를 함께 봐야 합니다.",
+      "(가정) 32GB 소비자 카드 두 장에 60GB model을 나눠 올렸습니다. Weight는 들어갔지만 각 MoE layer에서 선택된 expert로 token을 흩었다 모으는 traffic이 좁은 host 통로에 몰려 처리량이 기대보다 낮았습니다.",
+      "Memory 용량과 장치 사이 통로·오류 검출·냉각·지원 경계는 별개입니다. 한 번 model을 load한 성공을 장시간 서비스 승인으로 바꾸려면 계산과 이동, 온도와 오류를 함께 봐야 합니다.",
     ],
     pathTitle: "Token은 선택되고, 다른 장치로 흩어지고, 계산 뒤 다시 모입니다",
     path: [
       "각 token은 사용할 일부 계산 조각을 고릅니다. 선택된 조각이 다른 장치에 있으면 token data가 host 통로를 건너고, 결과도 다시 돌아와야 다음 layer로 갑니다.",
-      "용량 개조는 이 이동 경로를 넓히지 않습니다. 장시간 부하에서는 memory 안정성, 전력과 온도 제한, 교체·rollback도 새 비용으로 남습니다.",
+      "용량은 이 이동 경로를 넓히지 않습니다. 장시간 부하에서는 memory 안정성, 전력과 온도 제한, 교체·rollback도 비용으로 남습니다.",
     ],
-    numberTitle: "장치당 48GB 두 장은 96GB지만 한 덩어리 96GB는 아닙니다",
+    numberTitle: "32GB 두 장은 64GB지만 한 덩어리 64GB는 아닙니다",
     numbers: [
-      "(가정) 90GB weight를 45GB씩 나누면 각 장치에 3GB만 남습니다. Runtime state와 통신 buffer가 3GB를 넘으면 총량 96GB가 있어도 실행은 실패합니다.",
-      "다음 본문은 이 사례에 MoE routing, all-to-all, PCIe·NVLink와 장시간 안정성 gate를 붙입니다.",
+      "(가정) 60GB weight를 30GB씩 나누면 각 장치에 32 − 30 = 2GB만 남습니다. Runtime state와 통신 buffer가 2GB를 넘으면 총량 64GB가 있어도 실행은 실패합니다.",
+      "다음 본문은 이 질문에 MoE routing, all-to-all, PCIe·NVLink와 장시간 안정성 gate를 붙입니다.",
     ],
     steps: [
       { role: "Weight와 실행 상태를 두 장치에 나눕니다", result: "각 장치의 실제 여유 안에 allocation이 들어갑니다." },

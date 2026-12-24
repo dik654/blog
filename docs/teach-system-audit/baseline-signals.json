@@ -6979,7 +6979,7 @@
       "status": "unreviewed"
     },
     {
-      "route": "gpu/modded-rtx4090-moe-serving",
+      "route": "gpu/consumer-gpu-moe-communication-gap",
       "chars": 15929,
       "levels": [],
       "headingCount": 23,

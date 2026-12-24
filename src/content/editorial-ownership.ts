@@ -6252,13 +6252,13 @@ export const EDITORIAL_BOUNDARIES = {
       },
     ],
   },
-  "modded-rtx4090-moe-serving": {
-    title: "개조 RTX 4090 MoE serving 글이 소유하는 범위",
+  "consumer-gpu-moe-communication-gap": {
+    title: "소비자 GPU MoE serving 용량·통신 병목 글이 소유하는 범위",
     owns: [
-      "GDDR6X 칩 밀도 교체(24GB→48GB) 개조의 회로 수준 메커니즘과 대역폭 불변성",
-      "RTX 4090·3090·A100·H100의 GPU 간 interconnect bandwidth 정량 대조표",
+      "용량(채널 수 × 채널당 칩 수 × 칩 용량, clamshell 포함)과 대역폭(핀 속도 × 버스 폭 ÷ 8)이 따로 정해진다는 메커니즘",
+      "PCIe Gen4와 A100·H100 NVLink 공식 사양의 GPU 간 interconnect bandwidth 정량 대조표",
       "MoE all-to-all dispatch·combine이 dense tensor-parallel all-reduce보다 통신에 민감한 이유",
-      "NVLink 부재를 expert 배치·quantization·batching·병렬화 선택으로 완화하는 절차와 그 한계",
+      "NVLink 직접 경로가 없을 때 expert 배치·quantization·batching·병렬화 선택으로 완화하는 절차와 그 한계",
     ],
     reuses: [
       { label: "세대별 GPU 스펙 비교", href: "/cs/gpu/hw-gpu-comparison" },
@@ -6290,11 +6290,11 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-claim",
-        rule: "48GB 개조 카드의 실제 안정성·수율·타이밍 마진은 비공식 개조 제품이라 커뮤니티 보고 수준의 근거로만 제한하고 일반화하지 않는다.",
+        rule: "공식 사양 밖 구성의 안정성은 일반화하지 않고, 공식 사양 표 대조와 서버에서의 장시간 검증으로 확인하도록 안내한다. 본문의 버스 폭·핀 속도·칩 수는 (가정) 설명용 값이다.",
       },
       {
         kind: "project-claim",
-        rule: "엔지니어링 완화 기법의 효과 크기는 실측치가 아니라 통신량·연산량 공식에서 유도한 방향성 판단이며, 실제 배포 전 자체 벤치마크로 검증해야 한다.",
+        rule: "엔지니어링 완화 기법의 효과 크기는 측정치가 아니라 통신량·연산량 공식에서 유도한 방향성 판단이며, 실제 배포 전 직접 측정으로 검증해야 한다.",
       },
     ],
   },
@@ -7090,7 +7090,7 @@ export const EDITORIAL_BOUNDARIES = {
     title: "LLM serving capacity 글이 소유하는 범위",
     owns: [
       "Replica memory에서 KV pool과 logical token capacity를 계산하는 예산",
-      "Startup log의 token·concurrency 단위를 직접 나눠 검산하는 절차",
+      "공개 config로 token당 KV byte를 계산해 token 수와 배수를 직접 나눠 검산하는 절차",
       "실제 request 길이·latency·preemption을 사용한 admission 상한",
       "망분리 환경의 artifact·quality·capacity 반입 체크리스트",
     ],
@@ -7109,8 +7109,8 @@ export const EDITORIAL_BOUNDARIES = {
         rule: "모델 shape·context·artifact는 각 공식 model card와 config를 기준으로 한다.",
       },
       {
-        kind: "project-measurement",
-        rule: "97,216·88,824·352,736 token과 5.17×·1.36×·5.38×은 runtime build·TP·cache dtype을 붙인 프로젝트 관측으로만 해석한다.",
+        kind: "project-claim",
+        rule: "80 GiB·max_model_len 65,536 가정에서 Gemma 1.45×(full 할당)·13.84×(local 층 회수), Qwen 20.00×, Muse 24.61×은 공개 config로 계산한 값이며 runtime 관측이 아니다.",
       },
     ],
   },
@@ -21877,7 +21877,7 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "전력과 냉각", href: "/cs/gpu/hw-power-cooling" },
       { label: "가속기 벤더 비교", href: "/cs/gpu/ai-accelerator-vendor-comparison" },
       { label: "서버 CPU 제품군", href: "/cs/gpu/server-cpu-lineup-comparison" },
-      { label: "개조 RTX 4090과 MoE 서빙", href: "/cs/gpu/modded-rtx4090-moe-serving" },
+      { label: "소비자 GPU 용량·통신 병목 가르기", href: "/cs/gpu/consumer-gpu-moe-communication-gap" },
     ],
     evidence: [
       {
@@ -22042,13 +22042,13 @@ export const EDITORIAL_BOUNDARIES = {
   "generative-measurement-controls": {
     title: "생성 결과 계측 검증 글이 소유하는 범위",
     owns: [
-      "답을 아는 입력을 함께 통과시키는 계측기 검증 절차와 세 가지 대조군",
+      "답을 아는 입력을 함께 통과시켜 계측기를 먼저 검증하는 실험 설계",
       "얼굴 유사도가 탐지와 인식 두 단계라는 구분과 각 실패가 결과 표에 나타나는 방식",
       "남남 쌍 분포에서 허용 오탐률을 정해 임계값을 유도하는 절차",
-      "사진으로 학습된 판정 도구의 스타일별 적용 범위와 측정 불가와 낮은 점수의 구분",
-      "잠재 공간 편집에서 오토인코더 왕복이 만드는 마스크 밖 수치의 바닥값",
+      "사진으로 학습된 판정 도구의 스타일별 적용 범위를 재는 방법과 측정 불가와 낮은 점수의 구분",
+      "잠재 공간 편집에서 오토인코더 왕복이 마스크 밖 수치에 바닥값을 만든다는 구조",
       "차분 지표가 공통 오염에 면역이고 절대 지표가 취약하다는 구분",
-      "변화량이 다른 비교를 계측기 차이로 오인하지 않게 교란을 제거하는 설계",
+      "새 계측기를 붙이기 전에 답해야 할 네 가지 점검 항목",
     ],
     reuses: [
       { label: "분포 의미론", href: "/cs/ai/distributional-semantics" },
@@ -22065,16 +22065,12 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 대의 장비에서 특정 모델 조합으로 얻은 실측이며 산출물 경로와 측정일을 함께 밝힌다.",
-      },
-      {
         kind: "primary-source",
-        rule: "외부 임계값과 대규모 비교 수치는 해당 논문에 귀속하고 표본 규모 차이를 명시한다.",
+        rule: "ArcFace와 잠재 확산 논문은 초록으로 확인한 범위만 인용하며 이 글의 임계값이나 바닥값을 보증하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "네 항목 점검 틀은 이 기록이 정리한 절차이며 표준 규격이 아니다.",
+        rule: "점검 순서와 설계는 이 글이 정리한 것이며 표준 규격이 아니다. 수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니다.",
       },
     ],
   },
@@ -22082,10 +22078,10 @@ export const EDITORIAL_BOUNDARIES = {
     title: "편집 동작 라우팅 글이 소유하는 범위",
     owns: [
       "마스크 편집을 요구가 다른 동작들로 나누는 분류와 각 동작의 성공 조건",
-      "같은 조건에서 모델마다 일관되게 나타나는 편집 성향과 그 배치 조건",
+      "같은 요청에 모델마다 일관된 성향이 있는지 표로 가리는 설계",
       "손으로 그린 힌트가 반영되는지를 같은 조건 두 실행의 차이로 재는 방법",
-      "마스크 확장 방향이 교체와 소거에서 반대라는 관계와 각각의 상한",
-      "그림체가 평균 절대 변화의 스케일을 바꾼다는 성질과 절대 임계값 사용 금지",
+      "마스크 확장 방향이 동작마다 반대라는 관계",
+      "그림체마다 수치의 척도가 달라 절대 임계값을 쓰면 안 되는 이유",
       "되돌릴 수 없는 조합을 모델 호출 전에 거절하는 가드",
       "호출하는 쪽이 동작만 말하고 표가 모델과 파라미터를 정하는 배치",
     ],
@@ -22098,28 +22094,24 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·한 회차의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
+        kind: "primary-source",
+        rule: "InstructPix2Pix·FLUX.1 Kontext·ControlNet·RePaint는 초록으로 확인한 범위만 인용하며 모델 순위를 주장하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "동작 분류와 라우팅 배치는 이 기록이 정리한 방식이며 제품 규격이 아니다.",
-      },
-      {
-        kind: "standard",
-        rule: "프롬프트 문체를 통제하지 않았으므로 모델 순위를 실력 평가로 제시하지 않는다.",
+        rule: "점검 순서와 설계는 이 글이 정리한 것이며 표준 규격이 아니다. 수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니다.",
       },
     ],
   },
   "removal-is-not-inpainting": {
     title: "지우기 글이 소유하는 범위",
     owns: [
-      "디노이저가 비우기 요청에 물건을 채우는 이유와 그것이 도구 범주의 문제라는 판정",
+      "디노이저가 비우기 요청에 물건을 채우는 이유와 그것이 도구 범주의 문제인지 가리는 방법",
       "안내 계수 1에서 네거티브 프롬프트가 계산에서 상쇄된다는 성질",
       "조건을 받지 않는 구조 전파 방식의 성질과 잠재 공간을 거치지 않는다는 차이",
       "제거 세기의 경계 버그와 거절 대신 클램프를 택하는 근거",
       "프롬프트 인자를 노출하지 않는 도구 계약과 확장 기본값 0의 근거",
-      "생성 범위를 제한하는 게이트가 결함 지점에 닿았는지 판정하는 방법",
+      "싼 모델로 지우고 다시 그리는 2단계 조합을 세 게이트로 걸러 보는 설계",
       "실행 전에 예측을 적어 두어 지표만 좋아진 결과를 성공으로 쓰지 않는 절차",
     ],
     reuses: [
@@ -22132,29 +22124,25 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·한 회차의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
+        kind: "primary-source",
+        rule: "LaMa·ObjectDrop·SmartEraser·RePaint는 초록으로 확인한 범위만 인용하며 제거 모델의 성능 순위를 주장하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "자동 판정기가 없는 회차이므로 정량 실패율을 주장하지 않고 대조표와 마스크 밖 수치로만 판정한다.",
-      },
-      {
-        kind: "standard",
-        rule: "실패한 모델 목록은 이 장비에 설치된 범위이며 시험하지 않은 모델과 클라우드 전용 제거 모델로 일반화하지 않는다.",
+        rule: "점검 순서와 설계는 이 글이 정리한 것이며 표준 규격이 아니다. 수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니다.",
       },
     ],
   },
   "roi-resolution-identity-budget": {
     title: "해상도 예산 글이 소유하는 범위",
     owns: [
-      "편집 대상이 잠재 공간에서 받는 칸과 토큰이 실제 예산이라는 관점",
+      "편집 대상이 잠재 공간에서 차지하는 칸과 토큰이 실제 예산이라는 관점",
       "프레임 해상도를 올리는 것과 대상 해상도를 올리는 것의 차이",
-      "부분 노이즈가 지시 편집 모델에서 절벽이고 일반 생성 모델에서 좁은 레버라는 구분",
+      "노이즈 비율의 쓸 수 있는 구간은 모델마다 재서 정한다는 점검 방식",
       "모델의 픽셀 예산을 넘긴 크롭이 오히려 대상을 줄인다는 관계",
       "마스크 크기가 부위 편집의 정체성 위험을 지배한다는 관계",
-      "픽셀 오차 지표가 흐린 결과를 선호한다는 성질과 엣지 에너지로 대체하는 방법",
-      "품질이 한 축이 아닐 때 도구가 목적을 받게 하는 인터페이스 설계",
+      "왜곡과 지각 품질을 따로 재서 확대 방법을 고르는 방법",
+      "편집을 걸기 전에 대상이 몇 픽셀인지 먼저 보는 게이트",
     ],
     reuses: [
       { label: "계측기 검증", href: "/cs/ai/generative-measurement-controls" },
@@ -22166,29 +22154,24 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·한 소스의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
+        kind: "primary-source",
+        rule: "Latent Diffusion·DiT·SDEdit·SDXL·Perception-Distortion 논문은 초록으로 확인한 범위만 인용하며 SDXL 입력 크기 처리의 세부는 확인하지 못했다.",
       },
       {
         kind: "project-claim",
-        rule: "토큰 수 계산은 관계를 보여 주는 용도이며 축소 배율·패치 크기가 구현마다 다르다는 점을 명시한다.",
-      },
-      {
-        kind: "standard",
-        rule: "확대 비교는 한 소스에서의 결과이며 그림체와 열화 방식이 다르면 순위가 달라질 수 있음을 밝힌다.",
+        rule: "토큰 수 계산은 관계를 보여 주는 설명용 가정이며 축소 배율·패치 크기가 구현마다 다르다. 점검 순서는 이 글의 정리이며 표준이 아니다.",
       },
     ],
   },
   "reference-identity-pose-separation": {
     title: "정체성과 포즈 분리 글이 소유하는 범위",
     owns: [
-      "참조 잠재 조건이 인물과 자세를 함께 전달한다는 성질과 그 측정",
+      "참조 조건이 인물과 자세를 함께 전달할 수 있다는 구조와 그것을 가르는 방법",
       "다른 층의 조건이 붙잡은 속성은 문구로 바뀌지 않는다는 경계",
-      "정체성을 어텐션 경로로 주입하는 방식의 성질과 정면 편향",
-      "조건을 거는 구간이 방향과 효과 강도에 각각 주는 영향",
-      "관절 좌표가 앞뒤를 표현하지 못한다는 한계와 그 원인 격리",
-      "기하·방향·정체성을 서로 다른 층으로 나누는 구성",
-      "설정을 다듬기 전에 의심되는 신호를 꺼 보는 진단 절차",
+      "정체성을 어텐션 경로로 주입하는 방식의 성질과 직접 재야 하는 세기·적용 구간",
+      "관절 좌표가 앞뒤를 표현하지 못한다는 한계와 원인을 격리하는 순서",
+      "기하·방향·정체성을 서로 다른 신호로 나누는 구성",
+      "한 신호가 두 역할을 겸하는지 먼저 꺼 보는 진단 절차",
     ],
     reuses: [
       { label: "계측기 검증", href: "/cs/ai/generative-measurement-controls" },
@@ -22201,29 +22184,23 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·한 인물·한 의상의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
+        kind: "primary-source",
+        rule: "IP-Adapter·ControlNet·Animate Anyone은 초록으로 확인한 범위만 인용하며 구체 세기와 구간 값은 주장하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "세 신호 구성과 제거 실험 절차는 이 기록이 정리한 방식이며 표준 파이프라인이 아니다.",
-      },
-      {
-        kind: "standard",
-        rule: "세기와 구간의 구체 값은 이 모델 조합에서 얻은 것이며 다른 조합으로 일반화하지 않는다.",
+        rule: "점검 순서와 설계는 이 글이 정리한 것이며 표준 규격이 아니다. 수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니다.",
       },
     ],
   },
   "generative-identity-diversity": {
     title: "정체성 다양성 글이 소유하는 범위",
     owns: [
-      "의도를 고정했을 때 시드와 부위 서술어가 새 인물을 만들지 못한다는 측정",
-      "텍스트 다양성이 인구통계 축에 몰려 있고 너비 축이 약하다는 구분",
-      "정체성 벡터 혼합이 평균 회귀로 용량을 늘리지 못한다는 구조적 근거",
-      "조건 텐서 혼합의 토큰 정렬 파괴와 그 증상이 늦게 드러나는 이유",
-      "증류 가중치가 같은 프롬프트 집합의 정체성 다양성을 크게 줄인다는 대조",
+      "의도를 고정했을 때 시드만 바꾼 묶음이 서로 다른 인물인지 가리는 설계",
+      "두 조건을 섞으면 평균 쪽으로 끌리는 구조적 이유와 확인 방법",
+      "증류 가중치 탓인지 어휘 탓인지 가르는 대조 설계",
       "참조 뱅크가 용량을 정하고 주입 세기가 정체성과 의도의 다이얼이라는 관계",
-      "낮은 충돌률을 관측하는 데 필요한 표본 크기와 성급한 결론의 위험",
+      "낮은 충돌률을 관측하는 데 필요한 표본 크기와 쌍 수 계산",
     ],
     reuses: [
       { label: "계측기 검증", href: "/cs/ai/generative-measurement-controls" },
@@ -22235,29 +22212,24 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·특정 모델 조합의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
-      },
-      {
         kind: "primary-source",
-        rule: "외부 대규모 결과는 해당 논문에 귀속하고 모델과 어휘가 달라 직접 비교가 아님을 밝힌다.",
+        rule: "Classifier-Free Guidance·BigGAN·IP-Adapter·ControlNet·Vendi Score는 초록으로 확인한 범위만 인용하며 정체성 다양성을 직접 측정한 연구가 아니다.",
       },
       {
         kind: "project-claim",
-        rule: "증류 결론은 한 모델 가족에서 한 번 잰 것이며 증류 일반에 대한 주장으로 제시하지 않는다.",
+        rule: "점검 순서와 설계는 이 글이 정리한 것이며 표준 규격이 아니다. 수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니다.",
       },
     ],
   },
   "negative-result-3d-face-control": {
     title: "3차원 얼굴 제어 실패 기록이 소유하는 범위",
     owns: [
-      "같은 조정을 반복하는 대신 가설을 숫자로 검증하는 절차와 그것이 찾아낸 렌더 버그",
-      "면 감김 순서 역전이 형태를 가리면서 조립 메쉬에서는 그럴듯해 보이는 현상",
-      "극단적 형태만 전달되고 다듬어진 차이는 흡수된다는 성질과 그 부작용",
+      "같은 조정을 반복하기 전에 가설을 숫자로 검증하는 절차",
+      "면 감김 순서 역전이 형태를 가리는 현상과 법선 방향 확인",
       "입력과 출력의 상대 편차 비로 형태 전달률을 재는 방법",
       "조작 변수의 효과를 주장하기 전에 난수만 바꾼 대조군을 붙이는 절차",
-      "분리 지표가 가장 좋아 보이는 지점이 이미지 열화 구간일 수 있다는 경계",
-      "실패한 경로를 합격 기준·측정 방법과 함께 남기는 것의 가치",
+      "낮은 유사도가 다른 사람인지 망가진 이미지인지 가르는 법",
+      "실패한 경로를 합격 기준·측정 방법과 함께 남기는 점검표",
     ],
     reuses: [
       { label: "계측기 검증", href: "/cs/ai/generative-measurement-controls" },
@@ -22266,16 +22238,12 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     evidence: [
       {
-        kind: "project-measurement",
-        rule: "수치는 한 장비·특정 모델 조합의 실측이며 측정일과 고정한 조건을 함께 밝힌다.",
+        kind: "primary-source",
+        rule: "ControlNet·SDEdit·Classifier-Free Guidance는 초록으로 확인한 범위만 인용한다.",
       },
       {
         kind: "project-claim",
-        rule: "실패한 것은 이 세 방법이며 3차원 형태 제어 일반이 불가능하다는 주장으로 제시하지 않는다.",
-      },
-      {
-        kind: "standard",
-        rule: "네 얼굴 표본이라 편차 추정이 거칠므로 전달률은 순위가 아니라 자릿수를 읽는 값으로 쓴다.",
+        rule: "3차원 형태 제어 일반이 불가능하다는 주장이 아니라 확인 순서의 제안이다. 수치는 모두 설명용 가정이다.",
       },
     ],
   },
@@ -23187,7 +23155,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "공식 문서에 적힌 정의·지표 목록·기본 순서만 그 문서에 귀속하고, 여섯 단계 구분과 시간 배분은 이 글의 사전 조사 노트에서 온 것으로 표시한다",
+        rule: "공식 문서에 적힌 정의·지표 목록·기본 순서만 그 문서에 귀속하고, 여섯 단계 구분과 시간 배분은 글쓴이의 설명용 구분이며 (가정) 값임을 표시한다",
       },
       {
         kind: "project-claim",
@@ -23201,7 +23169,7 @@ export const EDITORIAL_BOUNDARIES = {
       "계층별 흡수 시간 상수와 어느 장애를 어느 층에 맡길지의 기준",
       "요청 상태라는 둘째 축과 출력 중 요청을 구할 수 없다는 결론",
       "대수가 장애 간격과 안전 가동률에 반대로 작용한다는 유도",
-      "포화를 준비 상태로 표현하면 연쇄가 시작되는 경로와 대안 절차",
+      "포화를 준비 상태로 표현하면 연쇄가 시작될 수 있다는 추론과 대안 절차",
       "상태별 권위 저장소와 단절 시 기울일 방향, 두 사이트 합의의 한계",
     ],
     reuses: [
@@ -23225,7 +23193,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-claim",
-        rule: "조사 노트와 원문이 어긋난 항목은 싣지 않고, 어긋났다는 사실을 evidenceScope에 남긴다",
+        rule: "포화를 요청 단위 거절로 다루는 권고는 문서의 사실이 아니라 거절 장치가 있다는 전제의 설계 추론임을 표시한다",
       },
     ],
   },
@@ -23255,7 +23223,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "project-claim",
-        rule: "시세와 월 비용은 특정 시점의 공개 자료를 쓴 예시임을 본문과 VizFrame note 양쪽에 적고, 가져갈 것은 값이 아니라 자를 맞추는 방법임을 명시한다",
+        rule: "가격·처리량·월 비용은 모두 (가정) 설명용 값임을 본문과 VizFrame note 양쪽에 적고, 가져갈 것은 값이 아니라 자를 맞추는 방법임을 명시한다",
       },
       {
         kind: "primary-source",
@@ -23293,7 +23261,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-claim",
-        rule: "조사 노트와 원문이 어긋난 항목은 원문 쪽을 쓰고 어긋났다는 사실을 evidenceScope에 남긴다",
+        rule: "벤치마크 수치는 원문의 조건(같은 하드웨어, 일반 Service 대 점수 스케줄러)만 귀속하고 캐시 위치만의 효과로 읽지 않는다",
       },
     ],
   },
@@ -23323,11 +23291,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "project-claim",
-        rule: "모델 이름을 적지 않고 모델 비교로 읽히지 않게 쓴다. 역할을 바꾼 대조를 하지 않았고 표본이 하나라는 점을 본문에 명시한다",
+        rule: "글 전체가 설명용 (가정) 값이며 검증자 비교가 아님을 본문에 명시한다",
       },
       {
-        kind: "project-measurement",
-        rule: "라운드별 건수는 기록 파일의 항목을 직접 세어 쓰고, 원 집계와 어긋나면 어긋났다는 사실을 evidenceScope에 남긴다",
+        kind: "project-claim",
+        rule: "라운드별 25·16·8건과 합 49건은 (가정) 설명용 값이며 감쇠비·남은 합은 본문 계산식에서 나온다",
       },
     ],
   },
@@ -30355,7 +30323,7 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "층마다 TP all-reduce", href: "/cs/ai/tensor-and-pipeline-parallel-inference#tensor-parallel" },
       { label: "그룹 단위 복제본", href: "/cs/ai/onprem-k8s-inference-platform#group-replica" },
       { label: "소유와 임대 비교의 자", href: "/cs/ai/own-vs-rent-inference-capacity#unit-mismatch" },
-      { label: "개조 RTX 4090의 링크 한계", href: "/cs/gpu/modded-rtx4090-moe-serving" },
+      { label: "소비자 GPU 용량·통신 병목 가르기", href: "/cs/gpu/consumer-gpu-moe-communication-gap" },
     ],
     evidence: [
       { kind: "primary-source", rule: "카드 사양·NVLink 여부·GPUDirect RDMA 조건·라이선스 조항은 2026-11-03에 연 공식 문서의 짧은 인용과 위치로만 쓴다." },

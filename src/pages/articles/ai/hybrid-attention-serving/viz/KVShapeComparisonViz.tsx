@@ -1,7 +1,7 @@
 const MODELS = [
   {
-    name: "Qwen 27B 배포본",
-    detail: "FP8 양자화본 · runtime 관측값",
+    name: "Qwen3.6-27B",
+    detail: "공식 config · attention KV만",
     layers: 16,
     kvHeads: 4,
     headDim: 256,
@@ -13,7 +13,7 @@ const MODELS = [
   },
   {
     name: "Gemma 4 31B",
-    detail: "실측 allocator를 설명하는 uniform proxy",
+    detail: "local·global을 하나로 뭉친 uniform proxy",
     layers: 60,
     kvHeads: 16,
     headDim: 256,

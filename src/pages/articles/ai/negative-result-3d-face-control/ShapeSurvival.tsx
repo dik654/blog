@@ -1,96 +1,49 @@
 import { Link } from "react-router-dom";
-import { CitationBlock } from "@/components/ui/citation";
-import ExplainedFormula from "@/components/ui/explained-formula";
-import ShapeViz from "./viz/ShapeViz";
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+
+const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
 export default function ShapeSurvival() {
   return (
     <section id="shape-survival" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">더 조잡한 메쉬가 형태를 더 잘 보존했습니다</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <h2 className="mb-6 text-2xl font-bold">입력의 형태 차이가 결과에 얼마나 전달됐는지 전달률로 재는 법</h2>
+      <div className={PROSE}>
         <p className="text-lg leading-8">
-          감김 순서를 고치자 2차 메쉬에서 눈두덩과 코와 입과 눈썹 융기가 보이기 시작했습니다. 네 형태도
-          여전히 뚜렷이 구분됩니다. 그런데 사진으로 바꾸고 나니 결과가 서로 수렴했습니다.
+          메쉬가 맞게 렌더되어도 사진으로 바꾸는 단계에서 차이가 줄어들 수 있습니다. 이 감쇠를 눈대중으로 부분 성공이라 부르지 않으려면 입력과 출력을 같은 지표로 재서 비율로 적어야 합니다.
         </p>
-
         <p className="leading-7">
-          역설적으로 훨씬 조잡했던 1차 조립식 메쉬가 형태를 더 잘 보존했습니다. 실루엣과 비율이 확실히
-          살아남아 하나는 넓고 둥글게, 다른 하나는 길고 좁게 나왔습니다.
+          ControlNet은 깊이·윤곽·분할·포즈 같은 공간 조건을 사전 학습 모델에 붙이는 방법이고, 조건이 모델에 닿는 세기는 설정으로 조절됩니다. 세기를 올리면 조건을 더 따르지만 이미지 품질이 떨어질 수 있어서 한 값이 아니라 여러 세기에서 재야 합니다.
         </p>
-
         <p className="leading-7">
-          대신 다른 대가를 치렀습니다. 턱 타원체가 콧수염처럼, 눈썹 상자가 검은 막대로 그대로 복사됐습니다.
-          모델 탓이 아니라 머리에 부속물이 붙어 있는 메쉬 탓입니다.
+          원본 이미지에 노이즈를 섞어 그 지점에서 되돌리는 방식(SDEdit)도 같은 구조의 교환을 가집니다. 노이즈를 적게 섞으면 입력에 충실하지만 사진 같지 않고, 많이 섞으면 사진에 가깝지만 입력의 형태가 풀립니다. 중간이 균형이라는 보장은 없습니다.
         </p>
-
         <p className="leading-7">
-          설명은 단순합니다. 극단적인 실루엣은 모델에게 선택지를 주지 않습니다. 부드럽게 다듬어진 형태는 모델의 사전이 개입할 여지가 생기고 그 사전이 평균 쪽으로 끌어당깁니다.
+          지표는 변동 계수(표준편차를 평균으로 나눈 값)로 하나를 고릅니다. 예를 들어 얼굴의 가로 대 세로 비를 입력 메쉬들과 결과 이미지들에서 각각 재고 나눕니다.
         </p>
       </div>
-
-      <ShapeViz />
-
-      <ExplainedFormula
-        question="3차원에서 벌려 놓은 차이가 출력에 얼마나 남습니까"
-        idea="입력 형태들 사이의 상대 편차와 출력 형태들 사이의 상대 편차를 같은 지표로 재서 나누면, 그 기하 신호가 파이프라인을 통과하며 얼마나 감쇠했는지가 나옵니다."
-        formula={String.raw`\eta = \frac{\mathrm{CV}_{\text{out}}}{\mathrm{CV}_{\text{in}}}, \quad \mathrm{CV} = \frac{\sigma}{\mu}`}
-        annotatedFormula={String.raw`\eta = \frac{\overbrace{\mathrm{CV}_{\text{out}}}^{\text{출력 형태들의 상대 편차}}}{\underbrace{\mathrm{CV}_{\text{in}}}_{\text{3차원 입력의 상대 편차}}}`}
-        operations={[
-          {
-            expression: String.raw`\mathrm{CV}_{\text{in}} = 64.8\%`,
-            annotation: [
-              "네 3차원 얼굴의 폭 대 높이 비를 일부러 크게 벌려 놓은 값입니다",
-              "눈으로도 명백히 다른 형태들입니다",
-            ],
-          },
-          {
-            expression: String.raw`\mathrm{CV}_{\text{out}} = 1.6\%`,
-            annotation: "사진으로 바뀐 뒤 같은 지표를 다시 재면 이만큼만 남습니다",
-          },
-          {
-            expression: String.raw`\eta \approx 0.025`,
-            annotation: "기하 변화의 약 97퍼센트가 사라졌다는 뜻입니다",
-          },
+      <CalculationWalkthrough
+        title="계산 장부 · 형태 신호 전달률"
+        question="입력 형태 네 개의 변동 계수가 60퍼센트(가정)이고 결과 네 장에서 6퍼센트(가정)이면 전달률은 얼마인가요?"
+        scope="설명용 가정입니다. 지표는 가로 대 세로 비 하나이고 표본 네 개라 편차 추정이 거칠어 자릿수만 읽습니다."
+        steps={[
+          { label: "입력의 변동 계수", expression: "CV_in = σ_in / μ_in", result: "0.60 (가정)", reason: "형태를 일부러 크게 벌려 둔 값입니다." },
+          { label: "출력의 변동 계수", expression: "CV_out = σ_out / μ_out", result: "0.06 (가정)", reason: "같은 지표를 결과 이미지에서 다시 잰 값입니다." },
+          { label: "전달률", expression: "η = CV_out / CV_in", result: "0.10", reason: "입력 차이의 10퍼센트(가정)만 결과에 남았다는 뜻입니다." },
         ]}
-        terms={[
-          { symbol: String.raw`\mathrm{CV}`, name: "변동 계수", description: "표준편차를 평균으로 나눈 상대 편차입니다." },
-          { symbol: String.raw`\eta`, name: "신호 전달률", description: "입력의 형태 차이가 출력에 남은 비율입니다." },
-        ]}
-        assumptions={[
-          "폭 대 높이 비 하나로 형태 차이를 대표할 수 있다고 가정합니다. 다른 지표에서는 전달률이 다를 수 있습니다.",
-          "네 얼굴 표본이라 편차 추정이 거칠습니다. 순위가 아니라 자릿수를 읽는 용도입니다.",
-        ]}
-        interpretation="식이 말하는 것은 이 경로가 형태를 조금 약하게 전달하는 것이 아니라 사실상 전달하지 못한다는 점입니다. 남은 2.5퍼센트는 다음 절에서 보듯 시드 노이즈와 구분되지 않는 크기입니다."
+        conclusion="η가 1에 가까우면 형태가 전달된 것이고 0에 가까우면 모델이 평균으로 되돌린 것입니다. η가 시드 바꾸기만으로 나오는 값과 같다면 제어가 아닙니다(다음 절)."
+        caveats={["이 지표 하나가 형태 전체를 대표하지 못합니다. 지표를 바꾸면 η도 바뀝니다."]}
       />
-
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className={PROSE}>
         <p className="leading-7">
-          얼굴 임베딩으로도 같은 결론이 나옵니다. 네 결과의 여섯 쌍을 재니 최솟값이 0.728이었습니다. 판정 임계값의 두 배 근처라 얼굴 인식 시스템에 넣으면 넷 다 같은 사람으로
-          등록됩니다.
+          얼굴 임베딩으로도 같은 질문을 합니다. 결과들의 쌍 유사도의 최솟값이 판정 임계값보다 높으면 결과 전부가 같은 사람으로 등록됩니다. 합격 기준을 모두 서로 다른 사람으로 정했다면 이는 부분 성공이 아니라 기준 미달입니다.
         </p>
-
         <p className="leading-7">
-          처음에 이걸 "부분 성공"이라고 적었는데 후한 판정이었습니다. 사전에 세운 합격 기준은 넷이 모두
-          구분되는 것이었고, 여섯 쌍 전부가 같은 사람으로 나오는 결과는 그 기준에 명확히 미달합니다.
+          조잡한 메쉬와 다듬은 메쉬를 비교할 때도 같은 η로 재야 합니다. 다듬을수록 모델의 사전이 개입할 여지가 커져서 오히려 평균으로 끌릴 수 있고, 극단적 실루엣이 선택지를 줄여 형태를 더 보존할 수 있다는 가설은 직접 재야 하는 것입니다.
         </p>
-
         <p className="leading-7">
-          다음 지렛대로 원본 픽셀에서 출발시키는 방법을 시도했지만 이 모델에서는 레버가 아니라 절벽이었습니다.
-          중간값에서는 변환 자체가 일어나지 않고 최대값에서만 사진이 되는데, 거기서는 형태가 사라집니다.
-          모델 종류에 따라 이 파라미터의 성질이 다르다는 점은{" "}
-          <Link to="/cs/ai/roi-resolution-identity-budget#denoise-window">해상도 예산</Link>이 소유합니다.
+          원본 픽셀에서 출발시키는 방식의 중간 강도가 균형인지 절벽인지는 모델 종류에 따라 다릅니다. 이 파라미터의 성질은 <Link to="/cs/ai/roi-resolution-identity-budget#denoise-window">해상도 예산</Link>에서 다룹니다.
         </p>
       </div>
-
-      <CitationBlock
-        source="프로젝트 실측 — 형태 신호 전달률과 정체성 (2026-09-10, RTX 4090 48GB)"
-        citeKey={2}
-        href="https://github.com/dik654/blog"
-      >
-        네 3차원 얼굴의 폭 대 높이 비 편차 64.8퍼센트가 출력에서 1.6퍼센트로 줄었습니다. 결과 네 장의 여섯 쌍
-        정체성이 0.728에서 0.910 사이로 전부 같은 사람 범위였습니다. 네 얼굴 표본이라 편차 추정이 거칠고
-        자릿수를 읽는 용도입니다.
-      </CitationBlock>
     </section>
   );
 }

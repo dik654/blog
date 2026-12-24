@@ -81,14 +81,14 @@ export default function SourcesLimits() {
             citeKey={7}
             href="https://www.nvidia.com/en-us/drivers/geforce-license/"
           >
-            2.8조는 GeForce 드라이버가 <q>is not licensed for datacenter deployment</q>라고 적습니다. 2.7조는 이 소프트웨어로 <q>commercial hosting services</q>를 제공하는 것을 금지합니다. 외부 고객에게 유료 LLM을 쿠버네티스로 제공하는 일은 2.7조에 바로 걸립니다. 48GB 개조 카드도 GeForce 드라이버로 돌므로 같은 조항을 피할 근거가 없다고 봅니다(해석). 법무 검토 전에는 상용 서빙에 넣지 않습니다.
+            2.8조는 GeForce 드라이버가 <q>is not licensed for datacenter deployment</q>라고 적습니다. 2.7조는 이 소프트웨어로 <q>commercial hosting services</q>를 제공하는 것을 금지합니다. 외부 고객에게 유료 LLM을 쿠버네티스로 제공하는 일은 2.7조에 바로 걸립니다. 소비자 카드도 GeForce 드라이버로 돌므로 같은 조항을 피할 근거가 없다고 봅니다(해석). 법무 검토 전에는 상용 서빙에 넣지 않습니다.
           </CitationBlock>
         </div>
 
         <div className={prose}>
           <p>
-            라이선스 말고도 RTX 4090을 빼는 이유가 둘 더 있습니다. P2P는 드라이버 525.105.17 이후 막혀 있고 비공식 P2P 패치에는 580 브랜치가 없습니다. GPUDirect RDMA도 앞 문서의 &ldquo;Tesla and Quadro&rdquo; 밖입니다. 48GB 개조판으로도 595GB 가중치만 담는 데 13장 이상이 필요해 한 벌이 노드 두 대에 걸칩니다. 개조 카드의 회로와 링크 차이는{" "}
-            <Link to="/cs/gpu/modded-rtx4090-moe-serving">개조 RTX 4090과 MoE 서빙</Link>이 다룹니다.
+            라이선스 말고도 RTX 4090을 빼는 이유가 둘 더 있습니다. P2P는 드라이버 525.105.17 이후 막혀 있고 비공식 P2P 패치에는 580 브랜치가 없습니다. GPUDirect RDMA도 앞 문서의 &ldquo;Tesla and Quadro&rdquo; 밖입니다. 소비자 카드로 용량을 늘려도 한 벌이 노드 여러 대에 걸칠 수 있습니다. 용량 병목과 통신 병목을 가르는 순서는{" "}
+            <Link to="/cs/gpu/consumer-gpu-moe-communication-gap">소비자 GPU 용량·통신 병목 글</Link>이 다룹니다.
           </p>
         </div>
 

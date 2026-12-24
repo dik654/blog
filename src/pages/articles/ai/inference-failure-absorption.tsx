@@ -261,7 +261,7 @@ export default function InferenceFailureAbsorptionArticle() {
           assumptions={[
             "고장이 서로 독립이라고 둡니다. 실제로는 한 스위치 아래, 한 랙 안, 한 전원 계통에 묶인 대들이 함께 빠지므로 이 식은 낙관 쪽으로 치우칩니다.",
             "빠진 대의 몫이 남은 대들에 고르게 나뉜다고 둡니다. 특정 모델이 특정 노드에만 떠 있으면 그 모델의 부하는 나뉘지 않습니다.",
-            "평균 무고장 시간이 대마다 같다고 둡니다. 실측에서는 일부 노드가 전체 격리의 절반 이상을 차지하는 쏠림이 관찰됩니다.",
+            "평균 무고장 시간이 대마다 같다고 둡니다. 실제 플릿에서는 고장이 일부 노드에 쏠릴 수 있어서, 자기 플릿의 노드별 고장 횟수를 따로 세어 이 가정을 확인해야 합니다.",
           ]}
           interpretation="공개 실측에서 16,384장을 54일 돌려 계획에 없던 중단 419건이 나왔으므로 플릿 장애 간격은 1,296시간을 419로 나눈 3.09시간입니다. 여기서 한 장의 평균 무고장 시간을 역산하면 3.09 곱하기 16,384로 약 50,677시간, 5.8년입니다. 이 값을 고정하고 대수를 줄여 보면 예순네 대는 792시간이라 한 달에 한 번, 여덟 대는 6,335시간이라 아홉 달에 한 번, 두 대는 25,339시간이라 3년에 한 번입니다. 여기서 읽어야 할 것은 두 대짜리가 겪는 장애가 3년에 한 번인데도 위험하다는 점입니다. 안전 가동률이 50퍼센트뿐이라 60퍼센트로 돌리고 있었다면 그 한 번에 남은 한 대가 120퍼센트를 받습니다. 읽으면 안 되는 것은 이 역산값을 다른 하드웨어에 그대로 쓰는 것입니다. 같은 자료에서 다른 세대의 가속기는 대당 무고장 시간이 절반 수준으로 관찰됐고, 독립 가정 자체도 공통 장애점 앞에서는 성립하지 않습니다."
         />
@@ -281,8 +281,7 @@ export default function InferenceFailureAbsorptionArticle() {
           attributed to confirmed hardware issues, such as GPU or host component
           failures&rdquo;라고 적고, CPU 관련 중단은 두 건입니다. 이 글이 쓰는
           것은 기간과 건수, 그리고 거기서 역산한 대당 무고장 시간까지입니다.
-          가속기 종류별 세부 비율은 이 글이 참고한 사전 조사 노트에 적혀 있으나
-          원문 표와 숫자가 맞지 않아 싣지 않았습니다. 학습 클러스터의
+          이 글은 가속기 종류별 세부 비율은 쓰지 않습니다. 학습 클러스터의
           기록이라는 점도 짚어 둡니다. 추론에서는 복제본이 있어 장애가 곧 작업
           손실이 아니라 용량 손실이므로 같은 고장률이 같은 피해를 뜻하지
           않습니다.
@@ -374,38 +373,32 @@ export default function InferenceFailureAbsorptionArticle() {
           output="파드 집합은 유지한 채 거절된 요청 목록과 남은 용량의 배분"
         />
 
-        <ProgressiveDetail
-          title="이 절은 초판 보고서가 반대로 적었던 곳입니다"
-          preview="처음에는 준비 상태에 사용률을 반영해 자연스럽게 흘려보내라고 적혀 있었고, 교차 검증에서 뒤집혔습니다."
+        <CitationBlock
+          source="Kubernetes Docs — Liveness, Readiness, and Startup Probes"
+          citeKey={2}
+          href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
         >
-          <div className="prose prose-neutral max-w-none dark:prose-invert">
-            <p className="leading-7">
-              이 글이 근거로 삼은 조사의 초판에는 &ldquo;준비 상태에 KV 사용률과
-              큐 깊이를 반영해 서비스 레벨에서 자연스럽게 흘려보내라&rdquo;고
-              적혀 있었습니다. 위 본문과 정반대입니다.
-            </p>
+          &ldquo;If the readiness probe returns a failed state, the EndpointSlice
+          controller removes the Pod&apos;s IP address from the EndpointSlices of
+          all Services that match the Pod.&rdquo;라고 적혀 있고, 같은 문서가
+          readiness probe는 &ldquo;recovering from temporary faults or
+          overloads&rdquo;에도 쓸 수 있다고 말합니다. 문서 페이지를 직접 열어
+          확인했습니다. 여기서 확인한 것은 준비 실패가 파드를 서비스 후보에서
+          빼는 동작까지입니다. 그 결과 남은 파드로 부하가 몰려 연쇄가 생긴다는
+          것은 위 부하 식에서 끌어낸 추론이고, 문서가 그렇게 말하는 것은
+          아닙니다. 과부하 때 준비 상태를 쓰는 것이 맞는 경우도 있어서, 이
+          글의 권고는 요청 단위 거절 장치가 있을 때를 전제로 합니다.
+        </CitationBlock>
 
-            <p className="leading-7">
-              교차 검증에서 이 서술이 연쇄 붕괴를 부른다는 지적이 나왔고,
-              고친 노트에서는 &ldquo;수용량을 준비 상태로 표현하지 않는다&rdquo;로
-              바뀌었습니다. 같은 지적에서 상위 등급의 절대 무거절 약속도
-              조건부 목표값으로 내려갔습니다.
-            </p>
-
-            <p className="leading-7">
-              이 글은 정정된 쪽을 따릅니다. 다만 초판이 틀렸다는 것 자체가
-              읽을거리입니다. 이미 있는 장치를 재사용하는 쪽이 늘 그럴듯해
-              보이고, 그 그럴듯함이 어디서 깨지는지는 부하가 실제로 몰려야
-              드러납니다.
-            </p>
-
-            <p className="leading-7">
-              그래서 이 경로는 문서로 정하는 것으로 끝나지 않습니다. 복제본
-              하나를 죽이고, 지연을 주입하고, KV를 일부러 채워 보는 식으로
-              거절과 흘려보내기가 실제로 작동하는지 주기적으로 확인해야 합니다.
-            </p>
-          </div>
-        </ProgressiveDetail>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p className="leading-7">
+            그래서 이 경로는 문서로 정하는 것으로 끝나지 않습니다. 복제본 하나를
+            죽이고, 지연을 주입하고, KV를 일부러 채워 보는 식으로 거절과
+            흘려보내기가 실제로 작동하는지 주기적으로 확인해야 합니다. 이때
+            고정할 것은 요청 믹스와 등급 비율이고, 바꿀 것은 살아 있는 복제본
+            수와 입력 부하이며, 읽을 것은 등급별 거절률과 남은 파드의 큐 깊이입니다.
+          </p>
+        </div>
       </section>
 
       <section id="state-authority" className="scroll-mt-20">
@@ -508,6 +501,19 @@ export default function InferenceFailureAbsorptionArticle() {
 
           <QuorumSiteViz />
 
+          <CitationBlock
+            source="etcd Docs — FAQ (failure tolerance and odd-sized clusters)"
+            citeKey={3}
+            href="https://etcd.io/docs/v3.5/faq/"
+          >
+            &ldquo;An etcd cluster needs a majority of nodes, a quorum, to agree
+            on updates to the cluster state.&rdquo;와 &ldquo;Adding a member to
+            bring the size of cluster up to an even number doesn&apos;t buy
+            additional fault tolerance.&rdquo;를 문서에서 직접 확인했습니다.
+            사이트 두 곳에 나누는 경우의 해석은 이 과반 규칙을 적용해 끌어낸
+            것입니다.
+          </CitationBlock>
+
           <div className="prose prose-neutral max-w-none dark:prose-invert">
             <p className="leading-7">
               홀수로 나누면 과반이 없는 쪽이 사라지는 경우는 견디지만, 과반이 있는 쪽이
@@ -572,6 +578,17 @@ export default function InferenceFailureAbsorptionArticle() {
               온프레미스 추론 인프라
             </Link>
             가 맡습니다.
+          </p>
+        </div>
+      </section>
+      <section id="unverified" className="scroll-mt-20">
+        <div className="rounded-lg border border-dashed p-4 text-sm leading-7">
+          <p className="mb-2 font-semibold">확인하지 못한 것</p>
+          <p>
+            계층별 흡수 시간(밀리초, 초, 분)은 구조에서 끌어낸 크기 순서이고
+            공개 측정값이 아닙니다. 상태별 권위 저장소 구분과 포화 처리 권고도
+            글쓴이의 설계 추론입니다. 직접 재려면 복제본을 하나씩 죽이고
+            요청이 다시 정상 응답을 받기까지의 시간을 계층별로 기록합니다.
           </p>
         </div>
       </section>

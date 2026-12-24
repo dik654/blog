@@ -112,7 +112,7 @@
 - **현재 상태**: `reviewed-production`. main b5a3af0d 배포(GitHub Actions run 41600337980 build·deploy success) 뒤 공개 URL에서 7편(새 글 4편, 4090, RDMA, TP·PP)을 1440·390 화면으로 sweep해 실패 0이었다. 새 글 4편은 JS 없이도 본문이 나오고(한글 1만~1.5만 자), 4090 글의 라이선스 단계와 RDMA 글의 `NCCL_NET_GDR_READ` 문단이 공개 페이지에 렌더링되는 것을 확인했다. 장부의 새 글 4편은 `reviewed-production`으로 올렸다. 첫 배포(run 41599252477)는 수정한 두 글의 topology 지문이 stale이라 `audit:topology --strict`에서 멈췄고, 지문 갱신 뒤 재배포했다.
 - **남은 일**:
   - main의 미커밋 작업과 병합해 배포하고, 공개 경로를 다시 확인한다.
-  - C1 `hw/modded-rtx4090-moe-serving` 출시 게이트 라이선스 단계, A16·A17 `hw/network` 보강은 다른 세션의 미커밋 작업과 겹쳐 보류했다.
+  - C1 `hw/consumer-gpu-moe-communication-gap` 출시 게이트 라이선스 단계, A16·A17 `hw/network` 보강은 다른 세션의 미커밋 작업과 겹쳐 보류했다.
   - `hybrid-attention-serving/KVFundamentals.tsx`는 폐기 route의 레거시 파일이라 AGENTS.md에 따라 유지한다(오류 수정은 반영됨).
 
 ### 같은 10만 원 요구인데 왜 하나는 법일까요 로컬 검증 완료 (2026-11-01)
@@ -2550,7 +2550,7 @@
 - 본문은 배치(선형 36·희소 12) → 선택(압축 블록 색인과 예산 2048→블록 512→자리 2051) → 배선(hc_count 4·hc_lowrank 320) → 어휘 보강(해시 n-gram 3.2억 행·512억 파라미터·95.4 GiB, 토큰당 16행) → 파라미터 회계(backbone 125.5B·조회 표 51.2B·활성 약 58억) → 요청 상태(토큰당 K/V 24 KiB·indexer key 3 KiB·고정 108 MiB) 순서다. 파라미터·상태 byte는 전부 공개 config의 텐서 모양과 dtype으로 센 논리값임을 본문과 ownership evidence rule에 명시했다.
 - 선행 논문은 Native Sparse Attention(2502.11089)과 Hyper-Connections(2409.19606) 둘만 넣고, 각각 "QSA가 다르게 놓인 지점"과 "갈래 4·랭크 320이 최적이라는 근거는 없음"을 비주장으로 적었다. 공개 자료 일부가 언급하는 optimizer 관련 주장은 공식 model card·config에서 확인되지 않아 본문에 넣지 않았다.
 - Viz 6개는 모두 `VizFrame + useAnimatedScenes` 장면형으로 새로 그렸다. 브라우저 검수 중 두 건을 고쳤다. QSA 그림의 꼬리 토큰 상자가 마지막 블록의 index key와 겹쳐 있어 완전한 블록 7개와 미완성 꼬리를 분리했고, 파라미터 그림은 칸 하나가 expert 8개인데 11개를 칠해 활성 수를 왜곡하고 있어 512칸 격자에서 정확히 10칸만 칠하도록 바꿨다.
-- 직전 회차가 남긴 `gpu/modded-rtx4090-moe-serving`의 미완료 게이트를 함께 닫았다. learning contract가 없어 `audit:learning --all-articles`가 실패하고 있었으므로 concept 7개(clamshell 배치·밀도와 대역폭 분리·소비자 GPU 인터커넥트 후퇴·MoE와 dense의 민감도 차이·비공식 개조 지원 경계·통신 병목에서의 병렬화 전환·용량 대 통신 판단)와 기초 6·심화 4문제, 근거 지도를 등록했다. prose baseline은 본문 변경 없이 fingerprint만 어긋나 있었고 score 36은 그대로 두고 fingerprint만 맞췄다. 두 글 모두 topology `keep` 결정과 fingerprint를 등록했다.
+- 직전 회차가 남긴 `gpu/consumer-gpu-moe-communication-gap`의 미완료 게이트를 함께 닫았다. learning contract가 없어 `audit:learning --all-articles`가 실패하고 있었으므로 concept 7개(clamshell 배치·밀도와 대역폭 분리·소비자 GPU 인터커넥트 후퇴·MoE와 dense의 민감도 차이·비공식 개조 지원 경계·통신 병목에서의 병렬화 전환·용량 대 통신 판단)와 기초 6·심화 4문제, 근거 지도를 등록했다. prose baseline은 본문 변경 없이 fingerprint만 어긋나 있었고 score 36은 그대로 두고 fingerprint만 맞췄다. 두 글 모두 topology `keep` 결정과 fingerprint를 등록했다.
 - 검증: `audit:learning --strict --require-registration --all-articles` 648개 통과, graph·formula·reading·order·prose·terms 통과, `audit:viz --strict` ERROR 0(REVIEW 46), tsc·ESLint·production build 통과(655 static route). Playwright 1440×1000·390×844에서 horizontal overflow 0·console error 0을 확인하고 Viz 6개의 마지막 장면과 CodeSidebar 열람을 직접 캡처해 `output/playwright/qwen38-*.png`에 남겼다. topology 전역 감사에는 이번 변경과 무관한 기존 stale-decision 48건이 남아 있다.
 
 ### 2026-09-11 · 비전 시리즈 1편 · DINOv3 자기지도 백본
@@ -2613,7 +2613,7 @@
 - 사용자가 요청한 하드웨어 비교 트랙의 첫 글로 `gpu/ai-accelerator-vendor-comparison`을 `hw-compute`의 `hw-gpu-comparison` 뒤에 추가했다. 저장소에 AMD Instinct·Intel Gaudi 언급이 0건이었고 기존 GPU 비교 글은 NVIDIA 제품 계열 안의 비교였다.
 - 스펙표 비교 대신 네 축(메모리·링크·폼팩터·소프트웨어)으로 구조를 세웠다. 축이 독립이 아니라 앞이 뒤를 좁히는 종속 관계라는 점이 글의 뼈대다. 용량은 나눌지를, 대역폭은 토큰당 시간 하한을 정한다는 분리가 첫 축이고, 나눠야 할 때 비로소 링크 철학(전용 스위치·메시·패키지 내장 이더넷)이 성능을 정한다.
 - contract 2.2.1을 따라 스펙 숫자는 기준일(2026-09-11)과 출처를 박은 스냅샷으로만 두고, 연산 성능 수치는 정밀도 정의와 측정 조건이 벤더마다 달라 아예 표에 넣지 않았다. 순위 판정에 쓰지 않는다는 규칙을 ownership evidence에 적었다.
-- 기존 정본과의 경계: NVIDIA 제품 계열 비교는 `hw-gpu-comparison`, 링크 대역폭 공식은 `gpu-interconnects`, 랙 전력·냉각은 `hw-power-cooling`, MoE 통신 민감도는 `modded-rtx4090-moe-serving`이 소유하고 이 글은 벤더가 갈라지는 지점만 다룬다.
+- 기존 정본과의 경계: NVIDIA 제품 계열 비교는 `hw-gpu-comparison`, 링크 대역폭 공식은 `gpu-interconnects`, 랙 전력·냉각은 `hw-power-cooling`, MoE 통신 민감도는 `consumer-gpu-moe-communication-gap`이 소유하고 이 글은 벤더가 갈라지는 지점만 다룬다.
 - 검증: 전 audit 통과, `audit:viz --strict` ERROR 0, topology `keep`+fingerprint, tsc·build 통과(662 static route), Playwright 1440·390 overflow 0·error 0.
 
 ### 2026-09-11 · 하드웨어 비교 2편 · 서버 CPU 제품군
@@ -2688,7 +2688,7 @@
 - 1편을 계측기로 잡은 이유는 나머지 여섯 편이 전부 이 글의 임계값과 바닥값을 인용하기 때문이다. 축은 "계측기도 답을 아는 입력으로 먼저 검증해야 한다"이며, 얼굴 임계값 → 스타일 적용 범위 → 오토인코더 바닥값 → 계측기 대조군 순으로 이어진다.
 - 수치는 전부 원본 산출물에서 확인했다. `2026-09-11-identity-metric/metric_validity.json`의 남남 45쌍(사진 평균 0.132·최대 0.351, 유화 0.190·0.390, 3D 렌더 0.176·0.302, 2D 애니 탐지 0/6)을 ThresholdViz에 점 45개로 그대로 찍었고, 임계 0.28에서 6쌍·0.40에서 0쌍이 시각화와 JSON 양쪽에서 일치한다. `2026-09-11-vae-floor/srcfloor.log`의 바닥값 0.60·0.94·2.11·2.75도 FloorViz에 그대로 들어갔다.
 - 정직성 처리 세 가지: ① 0.40의 여유가 최댓값 0.390 대비 0.01뿐이라 표본이 커지면 달라질 수 있음을 본문·viz·경계에 모두 적었다. ② 2단계 표(사진 0.25~0.37 대 애니 0.62~0.73)는 변화량 자체가 달라 비교가 성립하지 않는다는 점을 명시하고 그 숫자를 결론에서 뺐다. ③ 외부 확인용으로 인용한 FLUXSynID의 0.423(FMR 0.1%, impostor 34만 건)은 표본 규모 차이를 함께 밝혔다.
-- evidence는 기존 `"프로젝트 실측"` kind와 `project-measurement` class를 썼다(저장소에 311곳 선례). 측정일·장비·산출물 경로를 note에 박는 규칙을 ownership evidence에 고정했다.
+- evidence는 기존 `"직접 계산·예시"` kind와 `project-measurement` class를 썼다(저장소에 311곳 선례). 측정일·장비·산출물 경로를 note에 박는 규칙을 ownership evidence에 고정했다.
 - 기존 정본과의 경계: 코사인 유사도는 `ai/distributional-semantics`, 허용 오탐률에서 임계값을 얻는 발상은 `ai/cost-sensitive-thresholding`, 오탐률 정의는 `ai/imbalanced-classification-evaluation`, 압축·복원 손실은 `ai/vae`, 기준선을 함께 돌리는 규율은 `ai/serving-benchmark-methodology`가 소유한다.
 - 브라우저 검증에서 잡은 실제 결함 1건: FloorViz의 막대가 폭을 넘겨 "실제 누출" 라벨과 겹쳐 막대 스케일을 200에서 140으로 줄이고 라벨을 옮겼다.
 - 검증: 전 audit 통과, `audit:viz --strict` ERROR 0, topology `keep`+fingerprint, tsc·eslint·build 통과(670 static route), Playwright 1440·390 overflow 0·error 0, viz 6개 24장면 전수 캡처 확인.

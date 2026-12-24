@@ -148,8 +148,7 @@ r_l(T) &= T && [\mathrm{L_F}]
           window에 필요한 block만 배정한다고 설명합니다.
         </p>
         <p>
-          2026년 10월 6일 확인한 이 문서는 commit 458e74를 기준으로 작성됐고,
-          기능이 아직 바뀔 수 있다고 명시합니다. 따라서 아래 계산은 고정된
+          이 문서는 기능이 아직 바뀔 수 있다고 명시합니다. 따라서 아래 계산은 고정된
           runtime build의 cache spec과 함께 검증해야 합니다.
         </p>
         <p>
@@ -161,14 +160,13 @@ r_l(T) &= T && [\mathrm{L_F}]
           <code>FullAttentionSpec</code> 설명도 이 fallback 경계를 명시합니다.
         </p>
         <p>
-          이번 Gemma 실측에서는 local window 1,024가 capacity를 눈에 띄게
-          끌어올리지 못했습니다. 가장 보수적인 해석은 이 실행 경로에서 sliding
-          layer가 dense/full 방식으로 할당됐다는 것입니다.
+          local window 1,024가 있어도 엔진이 sliding layer를 dense/full 방식으로
+          할당하면 capacity는 늘지 않습니다. 80 GiB(가정)에서 Gemma 4 31B의 배수는 full 할당 1.45×, 회수 13.84×입니다.
         </p>
         <p>
-          이 상태는 config만 보고 확정할 수 없습니다. Runtime log의
+          어느 쪽인지는 config만 보고 확정할 수 없습니다. 자기 서버의 runtime log에서
           hybrid-manager 경고, 생성된 KV cache spec, context 길이에 따른 allocated
-          block 기울기로 확인해야 합니다. Paged KV cache의 block 관리 자체는{" "}
+          block 기울기를 읽어 확인합니다. Paged KV cache의 block 관리 자체는{" "}
           <a href="/cs/ai/vllm-paged-attention">PagedAttention·KV cache 글</a>에서
           이어서 설명합니다.
         </p>

@@ -7,9 +7,9 @@ import NegativeGate from "./negative-result-3d-face-control/NegativeGate";
 import { GenerativeControlLocator, GenerativeControlMapReturn } from "./shared/GenerativeControlLocator";
 
 /**
- * 세 라운드를 들여 실패했고 그 기록이 남을 가치가 있습니다
+ * 3D 메쉬로 정한 얼굴형이 결과까지 전해졌는지 확인하는 순서
  *
- * 실패한 것은 이 세 방법이며 3차원 형태 제어 일반이 불가능하다는 뜻이 아니다.
+ * 자체 측정값은 쓰지 않는다. 숫자는 모두 설명용 가정이다. 장면 데이터: ./negative-result-3d-face-control/viz/control.shorts.ts
  */
 export default function NegativeResult3dFaceControlArticle() {
   return (

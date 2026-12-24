@@ -1,56 +1,51 @@
 import { Link } from "react-router-dom";
-import GateViz from "./viz/GateViz";
+
+const PROSE =
+  "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
+
+const SOURCES = [
+  { label: "Ye 등, IP-Adapter", href: "https://arxiv.org/abs/2308.06721", note: "초록 확인. 텍스트용과 이미지용 어텐션 층을 분리한 decoupled cross-attention으로 이미지 프롬프트를 넣고 텍스트 프롬프트와 함께 쓴다." },
+  { label: "Zhang 등, ControlNet", href: "https://arxiv.org/abs/2302.05543", note: "초록 확인. 사전학습 확산 모델에 공간 조건을 붙이고 에지·깊이·분할·사람 자세 등으로 시험." },
+  { label: "Hu 등, Animate Anyone", href: "https://arxiv.org/abs/2311.17117", note: "초록 확인. ReferenceNet으로 외형 세부를 합치고 pose guider로 움직임을 이끈다." },
+];
 
 export default function SeparationGate() {
   return (
     <section id="separation-gate" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">한 신호가 두 역할을 겸하고 있는지 먼저 확인합니다</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <div className={PROSE}>
         <p className="text-lg leading-8">
-          이 회차에서 시간을 가장 많이 쓴 두 지점이 모두 같은 모양이었습니다. 결과가 안 나오는 원인을 엉뚱한
-          곳에서 찾은 것입니다. 한 번은 문구를 다듬었고, 한 번은 손잡이를 반대로 돌렸습니다.
+          결과가 안 나올 때 흔한 실수는 원인을 엉뚱한 곳에서 찾는 것입니다. 문구를 다듬고, 손잡이를 반대로 돌리고, 한 방향의 실험이 실패했다고 방법을 접습니다. 세 경우 모두 한 신호가 두 가지 일을 하고 있는지 먼저 묻지 않은 것에서 시작합니다.
         </p>
-
         <p className="leading-7">
-          첫 번째는 참조 조건이 자세까지 붙잡고 있다는 사실을 못 본 것이었습니다. 문구를 바꿔도 회전 각도가
-          소수점 한 자리까지 같다는 측정이 나오고서야 문장의 문제가 아니라는 것이 확정됐습니다.
+          같은 절차가 세 경우에 모두 통합니다. 의심하는 신호를 완전히 꺼 보는 것입니다. 참조 조건을 끄면 자세가 풀리는지, 정체성 주입을 끄면 후면 얼굴이 달라지는지가 한 번의 쌍 비교로 가려집니다.
         </p>
-
         <p className="leading-7">
-          두 번째는 정체성을 거는 구간을 조절하면서 반대쪽을 돌린 것이었습니다. 초반에만 걸어 봐도 방향이
-          안 풀린다는 결과로 "이 방식은 못 쓴다"고 접을 뻔했는데, 구조가 정해지는 것이 바로 그 초반이라
-          질문이 거꾸로였습니다.
+          실험을 설계할 때 지킬 것은 넷입니다. 한 번에 하나만 바꾸고, 시드를 여러 개 돌려 변동의 폭을 먼저 알고, 격리 조건의 결과를 실제 구성의 한계로 읽지 않고, 반대 방향 손잡이도 훑어 본 뒤에 결론을 냅니다.
         </p>
-
         <p className="leading-7">
-          세 번째로 후면 뷰의 원인 진단도 틀렸습니다. 정체성 주입의 편향으로 봤는데 주입을 꺼도 같은 결과가 나왔고 실제 원인은 따로 있었습니다. 방향을 표현할 신호가 그 실행에 하나도
-          없었습니다.
+          이어지는 글은 다양성 쪽입니다. 참조가 정체성을 공급한다면 그 참조를 어디서 얻는지, 모델을 설득해서 다양한 인물을 뽑을 수 있는지를 다룹니다. 해상도와 영역별 처리는{" "}
+          <Link to="/cs/ai/roi-resolution-identity-budget">해상도 예산</Link>이 소유합니다.
         </p>
       </div>
 
-      <GateViz />
-
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <h3 className="mt-10 mb-3 text-xl font-semibold">확인한 것과 확인하지 못한 것</h3>
+      <div className={PROSE}>
         <p className="leading-7">
-          세 번 모두 같은 절차가 답을 줬습니다. 의심하는 신호를 완전히 꺼 보는 것입니다. 참조를 빼자 몸이
-          돌았고, 정체성 주입을 끄자 후면 얼굴이 그대로였습니다. 둘 다 제거 실험 한 번으로 원인이 확정됐습니다.
+          아래 논문은 2026-12-24에 초록 페이지를 직접 열어 확인했습니다. 계산 장부의 인물 5명·시드 20개·각도 4개는 설명용 가정이며 측정한 값이 아닙니다.
         </p>
-
+      </div>
+      <ul className="my-4 space-y-2 pl-5 text-base leading-7">
+        {SOURCES.map((s) => (
+          <li key={s.href} className="list-disc">
+            <a href={s.href} target="_blank" rel="noreferrer" className="underline">{s.label}</a>
+            <span className="text-muted-foreground"> — {s.note}</span>
+          </li>
+        ))}
+      </ul>
+      <div className={PROSE}>
         <p className="leading-7">
-          정리하면 이 글의 결론은 세 신호 구성이 아니라 그 구성을 찾는 방법입니다. 결과가 안 나올 때 설정을
-          미세 조정하기 전에, 어떤 신호가 지금 두 가지 일을 하고 있지 않은지 확인하고 의심되는 것을 하나씩 꺼
-          봅니다.
-        </p>
-
-        <p className="leading-7">
-          이 글이 주장하지 않는 것도 적어 둡니다. 세기와 적용 구간의 구체 값은 이 모델 조합에서 얻은 것이며 다른 조합에서 그대로 쓸 수 없습니다. 그리고 여기서 성립한 네 각도는 한
-          인물·한 의상에서 나온 결과라 다른 소재에서 같은 값이 나온다는 뜻이 아닙니다.
-        </p>
-
-        <p className="leading-7">
-          이어지는 글은 다양성 쪽입니다. 참조가 정체성을 공급한다면 그 참조를 어디서 얻는지, 그리고 모델을
-          설득해서 다양한 인물을 뽑을 수 있는지를 다룹니다. 해상도와 영역별 처리는{" "}
-          <Link to="/cs/ai/roi-resolution-identity-budget">해상도 예산</Link>이 소유합니다.
+          확인하지 못한 것이 있습니다. 논문은 초록만 읽었고 본문 실험은 인용하지 않았습니다. 참조 잠재가 자세를 얼마나 붙잡는지, 어텐션 주입이 정면 쪽으로 편향되는지, 정체성을 늦게 켜면 자세가 풀리는지, 관절 좌표가 앞뒤를 구분하지 못하는지는 공개 자료로 확인하지 못해 가설로 적었고 직접 재는 방법을 설계로 남겼습니다. 세기와 구간의 구체 값은 모델 조합마다 달라서 싣지 않았습니다.
         </p>
       </div>
     </section>

@@ -668,7 +668,7 @@
     "gpu/icicle-framework",
     "gpu/kzg-gpu",
     "gpu/megakernel-design-tradeoffs",
-    "gpu/modded-rtx4090-moe-serving",
+    "gpu/consumer-gpu-moe-communication-gap",
     "gpu/msm-gpu-impl",
     "gpu/msm-ntt",
     "gpu/ntt-gpu-impl",

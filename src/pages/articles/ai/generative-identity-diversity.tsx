@@ -10,9 +10,10 @@ import {
 } from "./shared/GenerativeControlLocator";
 
 /**
- * 같은 질문에 세 번 다르게 답했고 세 번 다 틀렸습니다
+ * 서로 다른 인물을 만들 때 무엇을 바꿔야 하는지 가리는 실험 설계
  *
- * 증류 결론은 한 모델 가족에서 한 번 잰 것이며 증류 일반에 대한 주장으로 읽지 않는다.
+ * 자체 측정값은 쓰지 않는다. 숫자는 모두 설명용 가정이며 계산은 본문 CalculationWalkthrough에 있다.
+ * 장면 데이터: ./generative-identity-diversity/viz/diversity.shorts.ts
  */
 export default function GenerativeIdentityDiversityArticle() {
   return (

@@ -386,8 +386,7 @@ B_{token} &= L_{KV}E_{KV}N_{tensor}b_{dtype}
           Gemma 4는 config와 runtime proxy를 분리해서 읽어야 합니다
         </h3>
         <p>
-          위의 Gemma <code>60×16×256</code>은 이번 allocator 관측을 설명하기
-          위한 uniform proxy입니다. 공식 text config는 더 세밀합니다. 50개
+          위의 Gemma <code>60×16×256</code>은 두 종류의 층을 하나로 뭉친 uniform proxy입니다. 공식 text config는 더 세밀합니다. 50개
           sliding layer는 <code>KV head 16 · head_dim 256</code>을 쓰지만, 10개
           global layer는 <code>KV head 4 · global_head_dim 512</code>를 쓰고{" "}
           <code>attention_k_eq_v=true</code>도 선언합니다.
@@ -399,11 +398,11 @@ B_{token} &= L_{KV}E_{KV}N_{tensor}b_{dtype}
         </p>
         <p>
           이 구분이 중요한 이유는 config의 이론적 절감과 runtime의 실제 할당이
-          다를 수 있기 때문입니다. 이번 실측에서는 Gemma의 local window 1,024가
-          총 capacity에 뚜렷한 이점으로 나타나지 않았습니다.
+          다를 수 있기 때문입니다. allocator가 local window 1,024를 회수하지 않으면 총 capacity에
+          이점으로 나타나지 않습니다.
         </p>
         <p>
-          local KV head 16개와 256차원 head가 넓은 cache shape를 만들었고 그 shape가 먼저 관측됐습니다. Muse는 모든 text layer에서 KV
+          Gemma는 local KV head 16개와 256차원 head 때문에 token당 cache shape가 넓습니다. Muse는 모든 text layer에서 KV
           head 2개와 head_dim 128을 쓰므로 공격적인 GQA가 capacity에 직접 드러났습니다.
         </p>
 

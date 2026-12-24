@@ -43,7 +43,7 @@ export type ArticleEvidenceKind =
   | "원문 논문"
   | "연구 서지"
   | "구현 이슈"
-  | "프로젝트 실측"
+  | "직접 계산·예시"
   | "공개 강의"
   | "보충 읽기"
   | "후속 분석"
@@ -69,7 +69,7 @@ const source = (
 });
 
 const CLAW_CODE_SNAPSHOT: ArticleEvidenceItem = {
-  kind: "프로젝트 실측",
+  kind: "현장 자료",
   label: "Claw Code pinned repository snapshot",
   href: "https://github.com/ultraworkers/claw-code/tree/b71afddae100ced324457337925a694686b8fef2",
   note: "본문의 crate·상태·protocol 주장은 commit b71afdd…의 독립 공개 재구현 artifact에만 귀속하며 affiliation·clean-room 절차·production readiness를 뜻하지 않음",
@@ -4781,7 +4781,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "2026-10-05 원문 확인. Entity·activity·agent와 생성·사용·귀속 관계로 evidence provenance를 표현하는 표준 모델",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "개인 프로젝트 개발 기록",
       note: "Changelog·ADR·Lessons의 질문별 정본과 조건부 승격을 운영한 고정 사례이며 보편 표준이 아님",
     },
@@ -4794,7 +4794,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "사람이 읽는 notable-change 목록, 날짜·version·linkable section·Unreleased convention",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "Empty compaction guard change fixture",
       note: "run·commit·test·ADR link를 분리해 보여 주는 고정 학습 사례이며 보편 release format은 아님",
     },
@@ -4813,7 +4813,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "Significant decision의 title·status·context·decision·consequences와 superseding history",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "Profile storage ADR fixture",
       note: "Single JSON·profile files·database를 같은 driver로 비교하는 학습 사례이며 최적 storage 권고는 아님",
     },
@@ -4832,7 +4832,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "Blameless incident analysis, complete data, measurable preventive action·owner·review",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "Derived empty state guardrail fixture",
       note: "Scope·exception·test·revisit가 있는 provisional lesson 예시이며 모든 AI output에 적용하는 보편 rule은 아님",
     },
@@ -5092,13 +5092,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Meta — Muse Glimmer 30B model card",
       href: "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-      note: "52-layer Local×3+Global 구조, Q 32·KV 2·head_dim 128, 131,072 context",
+      note: "52층 KV2×128 공개 config. token당 52 KiB 계산 근거. 131,072 context",
     },
     {
       kind: "공식 문서",
       label: "Google DeepMind — Gemma 4 31B IT model card",
       href: "https://huggingface.co/google/gemma-4-31B-it",
-      note: "60-layer Local×5+Global 구조, local KV 16·global KV 4와 layer별 head dimension",
+      note: "공개 config: sliding 50층 KV16×256, global 10층 KV4×512, window 1024. token당 880 KiB 계산 근거",
     },
     {
       kind: "핵심 논문",
@@ -5125,9 +5125,33 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "Gemma 4 hybrid attention에서 token count가 실제 capacity를 과소 표시한 사례",
     },
     {
-      kind: "프로젝트 실측",
-      label: "Qwen 27B · Gemma 4 31B · Muse Glimmer 30B KV capacity 관측",
-      note: "동일 max_model_len 65,536에서 KV 97,216·88,824·352,736과 concurrency 5.17×·1.36×·5.38×. Qwen 행은 두 로그의 token 단위가 일치하지 않으므로 별도 해석",
+      kind: "공식 문서",
+      label: "Qwen3.6-27B 공개 config.json (full 16층 KV4×256)",
+      href: "https://huggingface.co/Qwen/Qwen3.6-27B",
+      note: "attention KV 64 KiB/token. recurrent state는 제외한 계산",
+    },
+    {
+      kind: "공식 문서",
+      label: "vLLM kv_cache_utils.py (main)",
+      href: "https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/kv_cache_utils.py",
+      note: "배수는 group별 block 합 기준이고 token 수는 int(배수×max_model_len). 80 GiB·65,536 가정 계산에 사용",
+    },
+    {
+      kind: "공식 문서",
+      label: "vLLM scheduler.py — disable_hybrid_kv_cache_manager",
+      href: "https://github.com/vllm-project/vllm/blob/main/vllm/config/scheduler.py",
+      note: "hybrid KV cache manager를 끄는 설정",
+    },
+    {
+      kind: "공식 문서",
+      label: "vLLM Hybrid KV Cache Manager 설계",
+      href: "https://docs.vllm.ai/en/latest/design/hybrid_kv_cache_manager/",
+      note: "group별 block 할당과 회수 설계",
+    },
+    {
+      kind: "보충 읽기",
+      label: "본문 계산식 (가정 80 GiB·max_model_len 65,536)",
+      note: "Gemma 4 31B 1.45×(full 할당)·13.84×(local 층 회수), Qwen3.6-27B 20.00×, Muse Glimmer 30B 24.61×은 공개 config로 계산한 설명용 값이며 runtime 관측이 아님",
     },
   ],
   "ai/grammar-constrained-generation": [
@@ -5955,7 +5979,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "Base·candidate fixture의 실행 owner와 output 필드를 고정하는 source snapshot",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "대상 환경 paired run",
       note: "Execution parity, crash·reorg·rollback, latency·CPU·memory·DB read 결과는 아직 측정하지 않음",
     },
@@ -6299,7 +6323,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "실험 기준 binary와 dependency version을 함께 고정하는 근거",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "대상 환경 paired run",
       note: "Registry·gas·vector·backend·fault·rollback parity와 성능 결과는 아직 측정하지 않음",
     },
@@ -12134,7 +12158,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "96GB GDDR7, 1,597GB/s, PCIe 5.0. 단일 스트림 decode 상한 계산의 대역폭 값입니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "local-inference-lab/rtx6kpro · benchmarks/results.md (커밋 1b6de11b)",
       href: "https://github.com/local-inference-lab/rtx6kpro/blob/main/benchmarks/results.md",
       note: "8×RTX PRO 6000에서 Kimi K2.5 INT4 단일 batch 65~101 tok/s. 디스코드 기록을 정리한 커뮤니티 위키라 현장 경험 등급으로만 인용합니다.",
@@ -12989,13 +13013,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "Hopper 세대 GPU 당 NVLink 900 GB/s 수치의 근거",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "local-inference-lab/rtx6kpro · benchmarks/results.md (커밋 1b6de11b)",
       href: "https://github.com/local-inference-lab/rtx6kpro/blob/main/benchmarks/results.md",
       note: "2026-11-03 원문 확인. 8×RTX PRO 6000·Kimi K2.5 INT4·vLLM FP8 KV·DCP 8 단일 batch에서 P2P 65, NCCL_P2P_DISABLE=1 44 tok/s, DCP 1은 79, Genoa 약 32. 100요청×40K 약 900 tok/s는 P2P 끈 값. 커뮤니티 위키의 현장 경험이며 Turin·Genoa는 통제 A/B가 아닙니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "ml-explore/mlx Discussion #2990 · Kimi K2 Thinking PP·TP (TB5 RDMA)",
       href: "https://github.com/ml-explore/mlx/discussions/2990",
       note: "M3 Ultra 5대, PP4 14.49·TP4 14.82 TPS. 조건이 batch size 1이라 동시 처리 비교 근거가 아님을 함께 적습니다.",
@@ -13295,7 +13319,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "배치 계산에 쓰는 all-reduce 정의의 근거",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "local-inference-lab/rtx6kpro · benchmarks/results.md, models/kimi-k25.md (커밋 1b6de11b)",
       href: "https://github.com/local-inference-lab/rtx6kpro/blob/main/benchmarks/results.md",
       note: "2026-11-03 원문 확인. 8×RTX PRO 6000 PCIe node에서 Kimi K2.5 INT4를 TP 8·DCP 8로 서빙한 기록, 단일 batch P2P 65·off 44 tok/s. 'NVLink 없는 node면 PP' 권고를 규칙으로 굳히지 않는 근거이며 현장 경험 등급입니다.",
@@ -14804,72 +14828,36 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "다중 residual stream과 학습 가능한 배합의 원문이며 갈래 4개·랭크 320 선택의 최적성 근거는 아님",
     },
   ],
-  "gpu/modded-rtx4090-moe-serving": [
+  "gpu/consumer-gpu-moe-communication-gap": [
     {
       kind: "공식 문서",
-      label: "NVIDIA · License For Customer Use of NVIDIA GeForce Software (v. February 25, 2025)",
-      href: "https://www.nvidia.com/en-us/drivers/geforce-license/",
-      note: "2026-11-03 원문 확인. 2.8조 'is not licensed for datacenter deployment', 2.7조 commercial hosting services 금지. 개조 48GB 카드에도 같은 조항이 적용된다는 것은 이 글의 해석이며 법률 자문이 아닙니다.",
-    },
-    {
-      kind: "공식 문서",
-      label: "NVIDIA · Ada GPU Architecture Whitepaper v2.1",
-      href: "https://images.nvidia.com/aem-dam/Solutions/Data-Center/l4/nvidia-ada-gpu-architecture-whitepaper-v2.1.pdf",
-      note: "RTX 4090의 24GB GDDR6X·384-bit·21Gb/s·1,008GB/s 공식 사양을 확인했으며 개조 제품의 동작을 보증하지 않음",
-    },
-    {
-      kind: "제조사 부품 자료",
-      label: "Micron · MT61K512M32KPA-21:U",
-      href: "https://www.micron.com/products/memory/graphics-memory/gddr6x/part-catalog/part-detail/mt61k512m32kpa-21-u",
-      note: "21Gb/s GDDR6X의 16Gbit ×32 구성을 확인해 칩 하나가 2GB라는 용량 계산에 사용",
-    },
-    {
-      kind: "현장 자료",
-      label: "GamersNexus · Creating a 48GB NVIDIA RTX 4090 GPU",
-      href: "https://www.youtube.com/watch?v=TcRGBeOENLg",
-      note: "커스텀 PCB에 AD102와 부품을 이식하고 앞뒤로 메모리를 채우는 대표 제작 사례이며 모든 판매자의 구현·품질을 일반화하지 않음",
-    },
-    {
-      kind: "공식 엔지니어링 답변",
-      label: "NVIDIA Developer Forums · RTX 4090 P2P support",
-      href: "https://forums.developer.nvidia.com/t/standard-nvidia-cuda-tests-fail-with-dual-rtx-4090-linux-box/233202/16",
-      note: "NVIDIA 엔지니어링 피드백상 RTX 4090의 CUDA P2P가 지원되지 않는다는 근거",
+      label: "NVIDIA A100 제품 페이지",
+      href: "https://www.nvidia.com/en-us/data-center/a100/",
+      note: "80GB HBM2e, PCIe NVLink 브리지 2장 600GB/s, SXM 600GB/s, PCIe Gen4 64GB/s 사양을 직접 열어 확인함. 본문의 600÷64 비율 계산 입력",
     },
     {
       kind: "공식 문서",
-      label: "NVIDIA NCCL 2.32.3 · GPU troubleshooting",
+      label: "NVIDIA H100 제품 페이지",
+      href: "https://www.nvidia.com/en-us/data-center/h100/",
+      note: "SXM NVLink 900GB/s, PCIe Gen5 128GB/s, NVL 600GB/s 사양을 직접 열어 확인함. 본문의 900÷64 비율 계산 입력",
+    },
+    {
+      kind: "공식 문서",
+      label: "NVIDIA NCCL · GPU troubleshooting",
       href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting/gpu_troubleshooting.html",
-      note: "CUDA가 직접 접근을 보고할 때만 NCCL이 P2P를 사용하며 topo -p2p와 nvbandwidth로 실제 경로를 확인하라는 절차",
-    },
-    {
-      kind: "공식 규격",
-      label: "PCI-SIG · PCI Express Base Specification",
-      href: "https://pcisig.com/specifications",
-      note: "Gen4 16GT/s와 128b/130b 인코딩으로 raw bandwidth를 계산하는 근거이며 protocol overhead 이후 실측값과는 다름",
-    },
-    {
-      kind: "공식 문서",
-      label: "NVIDIA · GA102 GPU Architecture Whitepaper",
-      href: "https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.1.pdf",
-      note: "RTX 3090의 2-way NVLink와 112.5GB/s 양방향 사양 확인",
-    },
-    {
-      kind: "공식 문서",
-      label: "NVIDIA · HGX A100 Datasheet",
-      href: "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/HGX/pdf/nvidia-hgx-a100-datasheet.pdf",
-      note: "NVSwitch 구성에서 GPU당 600GB/s GPU-to-GPU 양방향 사양 확인",
-    },
-    {
-      kind: "공식 문서",
-      label: "NVIDIA · DGX H100 User Guide",
-      href: "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
-      note: "DGX H100의 4세대 NVLink/NVSwitch와 GPU당 900GB/s GPU-to-GPU 사양 확인",
+      note: "CUDA가 직접 접근을 보고할 때만 NCCL이 P2P transport를 쓰며 topo -p2p와 nvbandwidth로 실제 경로를 확인하라는 절차",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA Megatron Bridge · MoE Training Optimization",
       href: "https://docs.nvidia.com/nemo/megatron-bridge/nightly/training/moe-optimization.html",
       note: "전체 expert 저장과 EP all-to-all이라는 memory·communication wall, dispatcher·overlap을 workload profile로 선택하는 근거",
+    },
+    {
+      kind: "공식 문서",
+      label: "NVIDIA · License For Customer Use of NVIDIA GeForce Software (v. February 25, 2025)",
+      href: "https://www.nvidia.com/en-us/drivers/geforce-license/",
+      note: "2.8조 데이터센터 배포 비허가, 2.7조 상업 호스팅 서비스 제한 조항을 확인함. 적용 해석은 이 글의 것이며 법률 자문이 아님",
     },
   ],
   "ai/dinov3-self-supervised-backbone": [
@@ -15159,179 +15147,172 @@ export const ARTICLE_EVIDENCE: Readonly<
   ],
   "ai/generative-measurement-controls": [
     {
-      kind: "프로젝트 실측",
-      label:
-        "여섯 인물 × 네 스타일 얼굴 임베딩 검증 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "사진·유화·3D 렌더 각 15쌍에서 0.40 초과 0쌍, 2D 애니 탐지 0/6. 0.28에서는 45쌍 중 6쌍이 초과",
-    },
-    {
-      kind: "프로젝트 실측",
-      label: "오토인코더 왕복 바닥값 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "샘플링·프롬프트·마스크 없는 인코딩·디코딩만으로 0.60~2.75, 소스가 바뀌면 같은 오토인코더가 0.49~2.88",
-    },
-    {
-      kind: "공식 문서",
-      label:
-        "CCIP — 애니 캐릭터 이미지 대조 사전학습 모델 카드 (2026-09-12 확인)",
-      href: "https://huggingface.co/deepghs/ccip",
-      note: "임계값이 F1 점수 최대 지점으로 정해진다는 서술과 최고 성능 모델의 정밀도 0.938·재현율 0.944·F1 0.941의 출처. 반환값이 차이값이라 낮을수록 같은 인물이며, 의상 변화에 대한 민감도는 문서에 기재돼 있지 않아 본문에서 주장하지 않음",
+      kind: "핵심 논문",
+      label: "Deng et al. — ArcFace: Additive Angular Margin Loss for Deep Face Recognition (arXiv:1801.07698)",
+      href: "https://arxiv.org/abs/1801.07698",
+      note: "초록으로 확인한 범위: 각도 마진 손실로 얼굴 인식 임베딩을 학습한다는 설명",
     },
     {
       kind: "핵심 논문",
-      label:
-        "FLUXSynID — 합성 신원 데이터셋 생성 (ICCVW 2025, arXiv:2505.07530)",
-      href: "https://arxiv.org/abs/2505.07530",
-      note: "CFD 데이터셋 기반 impostor 34만 건 비교에서 ArcFace 오탐률 0.1%에 해당하는 임계값 0.423을 보고. 같은 표의 AdaFace 값은 0.253이므로 이 수치는 인식기별 값이며, 본문이 ArcFace를 쓰기 때문에 비교가 성립함",
+      label: "Rombach et al. — High-Resolution Image Synthesis with Latent Diffusion Models (arXiv:2112.10752)",
+      href: "https://arxiv.org/abs/2112.10752",
+      note: "초록으로 확인한 범위: 확산을 사전학습 오토인코더의 잠재 공간에서 돌린다는 설명",
     },
   ],
   "ai/masked-edit-verb-routing": [
     {
-      kind: "프로젝트 실측",
-      label: "편집 동작 6종 × 모델 7종 매트릭스 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: '입력·마스크·프롬프트·시드 고정 49회 실행. 보수형은 여섯 중 넷에서 최저(재질 20.8·더하기 4.5·사실감 6.3·지우기 23.0)이고 색 변경은 0.61 차 2위, 물건 교체만 55.5로 예외. 지우기는 일곱 모델 전부 23~26에서 다른 물건을 생성. 원본 요약의 "다섯에서 최저"를 정정함',
+      kind: "핵심 논문",
+      label: "Brooks et al. — InstructPix2Pix: Learning to Follow Image Editing Instructions (arXiv:2211.09800)",
+      href: "https://arxiv.org/abs/2211.09800",
+      note: "초록으로 확인한 범위: 글 지시로 입력 이미지를 한 번의 순전파로 편집한다는 설명. 마스크는 언급되지 않음",
     },
     {
-      kind: "프로젝트 실측",
-      label: "손 힌트 유무 A/B (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: '차이 +1.87(절제형), +1.05(보수형, 양쪽 값이 무동작 범위), 나머지 다섯은 −0.13~+0.16. 원본 요약의 "나머지 ±0.2"를 정정함',
+      kind: "핵심 논문",
+      label: "Black Forest Labs — FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing (arXiv:2506.15742)",
+      href: "https://arxiv.org/abs/2506.15742",
+      note: "초록으로 확인한 범위: 생성과 편집을 한 모델에서 다루고 KontextBench를 소개한다는 설명",
     },
     {
-      kind: "프로젝트 실측",
-      label: "마스크 확장 스윕과 그림체 일반화 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "교체 73.3→44.8→32.4(확장 96), 160에서 파편. 지우기는 확장 24에서 아래 레이어 소실. 같은 색 변경이 3D 35.0·애니 63.4",
+      kind: "핵심 논문",
+      label: "Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet, arXiv:2302.05543)",
+      href: "https://arxiv.org/abs/2302.05543",
+      note: "초록으로 확인한 범위: 사전학습 확산 모델에 에지·깊이·분할·자세 같은 공간 조건을 더하는 구조",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Lugmayr et al. — RePaint: Inpainting using Denoising Diffusion Probabilistic Models (arXiv:2201.09865)",
+      href: "https://arxiv.org/abs/2201.09865",
+      note: "초록으로 확인한 범위: 학습된 가중치를 바꾸지 않고 역방향 단계만 조정해 채운다는 설명",
     },
   ],
   "ai/removal-is-not-inpainting": [
     {
-      kind: "프로젝트 실측",
-      label: "지우기 요청에 대한 확산 모델 응답 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "배경 프롬프트와 이름 네거티브를 함께 줘도 네 그림체 모두 띠를 재생성. 마스크 안 44.9~93.7. 이 실행의 네거티브는 안내 계수 1.0 탓에 무효였으며 통제 실패로 기록",
+      kind: "핵심 논문",
+      label: "Suvorov et al. — Resolution-robust Large Mask Inpainting with Fourier Convolutions (LaMa, arXiv:2109.07161)",
+      href: "https://arxiv.org/abs/2109.07161",
+      note: "초록으로 확인한 범위: 이미지 전체를 보는 푸리에 합성곱과 큰 마스크 학습 설명",
     },
     {
       kind: "핵심 논문",
-      label:
-        "Suvorov et al. — Resolution-robust Large Mask Inpainting with Fourier Convolutions (WACV 2022, arXiv:2109.07161)",
-      href: "https://arxiv.org/abs/2109.07161",
-      note: "빠른 푸리에 합성곱이 이미지 전체 크기의 수용 영역을 준다는 구조 설명의 출처이며, 텍스트 조건이나 노이즈 입력이 없는 이미지 전용 방식임. 본문의 마스크 밖 변화 측정을 설명하는 근거로 쓰되 논문이 제거 용도를 주장한 것은 아님",
+      label: "Winter et al. — ObjectDrop: Bootstrapping Counterfactuals for Photorealistic Object Removal and Insertion (arXiv:2403.18818)",
+      href: "https://arxiv.org/abs/2403.18818",
+      note: "초록으로 확인한 범위: 그림자·반사 같은 물리적 영향을 반사실 데이터로 다룬다는 문제 설정",
     },
     {
-      kind: "프로젝트 실측",
-      label: "제거 전용 망과 세기·확장 스윕 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "네 그림체에서 마스크 안 34.6~61.8·마스크 밖 0.15~1.03·1~3초. 세기 254에서 0.525, 255에서 115.66. 확장 0에서 0.157, 96에서 4.12",
+      kind: "핵심 논문",
+      label: "Jiang et al. — SmartEraser: Remove Anything from Images using Masked-Region Guidance (arXiv:2501.08279)",
+      href: "https://arxiv.org/abs/2501.08279",
+      note: "초록으로 확인한 범위: 마스크 영역을 입력에 남겨 안내로 쓰는 제거 방법",
     },
     {
-      kind: "프로젝트 실측",
-      label: "2단계 조합의 세 가지 게이트 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "열두 칸 전부 단독보다 나은 칸 없음. 구멍 전체와 경계 띠의 마스크 안 변화가 소수점 첫째 자리까지 동일. 다시 그리기에 증류 모델을 썼으므로 기각 범위도 그 조건까지",
+      kind: "핵심 논문",
+      label: "Lugmayr et al. — RePaint: Inpainting using Denoising Diffusion Probabilistic Models (arXiv:2201.09865)",
+      href: "https://arxiv.org/abs/2201.09865",
+      note: "초록으로 확인한 범위: 학습된 가중치를 바꾸지 않고 역방향 단계만 조정해 채운다는 설명",
     },
   ],
   "ai/roi-resolution-identity-budget": [
     {
-      kind: "프로젝트 실측",
-      label: "대상 해상도와 정체성 보존 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "같은 리파인 설정에서 전신 1MP 0.265, 전신 4MP 0.318, 얼굴 패널 0.531. 마스크를 넓게 잡은 부위 편집 0.142, 좁은 띠 0.943",
+      kind: "핵심 논문",
+      label: "Rombach et al. — High-Resolution Image Synthesis with Latent Diffusion Models (arXiv:2112.10752)",
+      href: "https://arxiv.org/abs/2112.10752",
+      note: "초록으로 확인한 범위: 확산을 사전학습 오토인코더의 잠재 공간에서 돌린다는 설명",
     },
     {
-      kind: "프로젝트 실측",
-      label: "노이즈 비율 스윕 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "지시 편집 모델은 0.55·0.75에서 무변환·1.0에서만 결과. 일반 생성 모델 둘이 0.25에서 0.531/0.683, 0.40에서 0.237/0.490, 0.55에서 0.090/0.253",
+      kind: "핵심 논문",
+      label: "Peebles · Xie — Scalable Diffusion Models with Transformers (arXiv:2212.09748)",
+      href: "https://arxiv.org/abs/2212.09748",
+      note: "초록으로 확인한 범위: 입력 토큰이 늘어 연산량이 커지면 FID가 낮아진다는 설명",
     },
     {
-      kind: "프로젝트 실측",
-      label: "정답을 아는 확대 비교 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "1184×1744 원본을 1/4로 축소 후 복원. 보간 31.2dB·0.55×·0.979·0초, 확대 전용 29.6·0.73×·0.949·2초, 복원 전용 28.5·1.07×·0.949·16초, 타일 27.2·0.63×·0.781·28초",
+      kind: "핵심 논문",
+      label: "Meng et al. — SDEdit (arXiv:2108.01073)",
+      href: "https://arxiv.org/abs/2108.01073",
+      note: "초록으로 확인한 범위: 노이즈를 더한 뒤 되돌려 충실도와 사실감의 균형을 잡는다는 설명",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Podell et al. — SDXL (arXiv:2307.01952)",
+      href: "https://arxiv.org/abs/2307.01952",
+      note: "초록으로 확인한 범위: 여러 종횡비 학습과 refinement 모델. 입력 크기 처리의 세부는 확인하지 못함",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Blau · Michaeli — The Perception-Distortion Tradeoff (arXiv:1711.06077)",
+      href: "https://arxiv.org/abs/1711.06077",
+      note: "초록으로 확인한 범위: 왜곡과 지각 품질이 상충함을 증명했다는 설명",
     },
   ],
   "ai/reference-identity-pose-separation": [
     {
-      kind: "프로젝트 실측",
-      label: "참조 조건의 효과와 자세 결합 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "참조 있음/없음 정체성이 얼굴 정면 0.845/0.284, 얼굴 3/4 0.644/0.327, 전신 3/4 0.731/0.227. 문구를 바꿔도 회전각 59.5→59.9, 28.3→28.0",
+      kind: "핵심 논문",
+      label: "Ye et al. — IP-Adapter (arXiv:2308.06721)",
+      href: "https://arxiv.org/abs/2308.06721",
+      note: "초록으로 확인한 범위: 텍스트용과 이미지용 어텐션을 분리한 decoupled cross-attention",
     },
     {
-      kind: "프로젝트 실측",
-      label: "정체성 주입 세기와 적용 구간 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "측면 뷰에서 세기1.3 전 구간 22.2도/0.399, 0.3부터 62.7도/0.376, 0.5부터 71.9도/0.100, 세기0.7 전 구간 49.4도/0.464",
+      kind: "핵심 논문",
+      label: "Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet, arXiv:2302.05543)",
+      href: "https://arxiv.org/abs/2302.05543",
+      note: "초록으로 확인한 범위: 사전학습 확산 모델에 에지·깊이·분할·자세 같은 공간 조건을 더하는 구조",
     },
     {
-      kind: "프로젝트 실측",
-      label: "세 신호를 합친 네 각도 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "정면 1.2도/0.637, 3/4 −64.6도/0.510, 측면 52.9도/0.438, 후면 얼굴 미검출. 정체성 주입을 꺼도 후면 얼굴이 정면이었고 좌표에서 얼굴 지점 제거 시에도 동일",
+      kind: "핵심 논문",
+      label: "Hu et al. — Animate Anyone (arXiv:2311.17117)",
+      href: "https://arxiv.org/abs/2311.17117",
+      note: "초록으로 확인한 범위: ReferenceNet으로 외형을, pose guider로 움직임을 다룬다는 설명",
     },
   ],
   "ai/generative-identity-diversity": [
     {
-      kind: "프로젝트 실측",
-      label: "시드·묘사 축의 기여도 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "의도 고정 시 서른 번에 한 명(축 샘플링·시드 동일, 세 계열). 인구통계를 흔든 열두 묘사는 66쌍 중 27쌍. 형태 지표 세로/가로 15.6% 대 노이즈 3.7%, 광대/턱 3.8% 대 3.1%",
-    },
-    {
-      kind: "프로젝트 실측",
-      label: "참조 혼합과 증류 대조 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "예순 번 중 단독 2명·혼합 0명. 같은 72묘사·같은 시드에서 증류 18명(215/2211 충돌, Vendi 28.5), 비증류 61명(8/2145, Vendi 51.2). 구간별 충돌 27~38% → 0~7%",
-    },
-    {
-      kind: "프로젝트 실측",
-      label: "주입 세기와 모델 간 다양성 (2026-09-11, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "세기 0.9·1.3·1.8에서 전이 0.376·0.502·0.607, 다양성 0.562·0.457·0.353, 다른 인물 쌍 0·0·5. 사진체 네 모델 간 0.254 대 모델 내 0.686",
-    },
-    {
       kind: "핵심 논문",
-      label:
-        "Ho · Salimans — Classifier-Free Diffusion Guidance (arXiv:2207.12598, 2022)",
+      label: "Ho · Salimans — Classifier-Free Diffusion Guidance (arXiv:2207.12598)",
       href: "https://arxiv.org/abs/2207.12598",
-      note: "안내가 모드 커버리지와 표본 충실도를 맞바꾼다는 본문 서술의 출처. 정체성 다양성을 직접 측정한 연구는 아니며 이 글은 그 맞바꿈이 같은 방향으로 작용한다는 근거로만 인용함",
-    },
-    {
-      kind: "선행·비교 논문",
-      label:
-        "1.x-Distill — 증류에서의 다양성·품질·효율 장벽 (arXiv:2604.04018, 2026)",
-      href: "https://arxiv.org/abs/2604.04018",
-      note: "소수 단계 증류가 모드 붕괴를 일으킨다는 문제 설정의 출처. 분포 정합 증류 계열을 대상으로 하며 본문이 측정한 가중치와 같은 증류 방식이 아님",
+      note: "초록으로 확인한 범위: 가이던스가 모드 범위와 표본 충실도를 교환한다는 설명",
     },
     {
       kind: "핵심 논문",
-      label:
-        "FLUXSynID — 합성 신원 데이터셋 생성 (ICCVW 2025, arXiv:2505.07530)",
-      href: "https://arxiv.org/abs/2505.07530",
-      note: "비증류 FLUX.1-dev로 14,889개 생성 후 ArcFace 오탐률 0.1% 기준에서 6,641명 보존(44.6%). 같은 표의 0.01% 행은 9,358명(62.9%)이므로 본문은 임계값이 가까운 0.1% 행을 비교 기준으로 삼음. 모델과 어휘가 달라 직접 비교가 아님",
+      label: "Brock et al. — Large Scale GAN Training (BigGAN, arXiv:1809.11096)",
+      href: "https://arxiv.org/abs/1809.11096",
+      note: "초록으로 확인한 범위: 절단 기법이 충실도와 다양성을 교환한다는 설명",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Ye et al. — IP-Adapter (arXiv:2308.06721)",
+      href: "https://arxiv.org/abs/2308.06721",
+      note: "초록으로 확인한 범위: 텍스트용과 이미지용 어텐션을 분리한 decoupled cross-attention",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet, arXiv:2302.05543)",
+      href: "https://arxiv.org/abs/2302.05543",
+      note: "초록으로 확인한 범위: 사전학습 확산 모델에 에지·깊이·분할·자세 같은 공간 조건을 더하는 구조",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Friedman · Dieng — The Vendi Score (arXiv:2210.02410)",
+      href: "https://arxiv.org/abs/2210.02410",
+      note: "초록으로 확인한 범위: 유사도 행렬의 고유값으로 표본 집합의 다양성을 재는 지표",
     },
   ],
   "ai/negative-result-3d-face-control": [
     {
-      kind: "프로젝트 실측",
-      label: "메쉬 법선 방향 진단 (2026-09-10, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "중심선 최대 깊이 1.181·옆면 0.850으로 형태 존재 확인, 앞쪽 면 5,986개 중 법선이 카메라를 향한 것 0개로 감김 순서 역전 특정",
+      kind: "핵심 논문",
+      label: "Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet, arXiv:2302.05543)",
+      href: "https://arxiv.org/abs/2302.05543",
+      note: "초록으로 확인한 범위: 사전학습 확산 모델에 에지·깊이·분할·자세 같은 공간 조건을 더하는 구조",
     },
     {
-      kind: "프로젝트 실측",
-      label: "형태 신호 전달률과 정체성 (2026-09-10, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "폭 대 높이 비 편차가 3차원 64.8%에서 출력 1.6%로 감소. 결과 네 장의 여섯 쌍 정체성이 0.728~0.910으로 전부 같은 사람 범위",
+      kind: "핵심 논문",
+      label: "Meng et al. — SDEdit (arXiv:2108.01073)",
+      href: "https://arxiv.org/abs/2108.01073",
+      note: "초록으로 확인한 범위: 노이즈를 더한 뒤 되돌려 충실도와 사실감의 균형을 잡는다는 설명",
     },
     {
-      kind: "프로젝트 실측",
-      label: "제어 강도 스윕과 시드 대조군 (2026-09-10, RTX 4090 48GB)",
-      href: "https://github.com/dik654/blog",
-      note: "강도 0.60·0.85·1.00에서 0.676·0.376·0.229. 강도 0.85에서 얼굴형 변경 0.376 대 시드만 변경 0.346·0.300. 강도 1.00 대조군은 네 장 중 세 장 얼굴 미검출",
+      kind: "핵심 논문",
+      label: "Ho · Salimans — Classifier-Free Diffusion Guidance (arXiv:2207.12598)",
+      href: "https://arxiv.org/abs/2207.12598",
+      note: "초록으로 확인한 범위: 가이던스가 모드 범위와 표본 충실도를 교환한다는 설명",
     },
   ],
   "money/money-as-a-claim": [
@@ -15990,11 +15971,6 @@ export const ARTICLE_EVIDENCE: Readonly<
       href: "https://openrouter.ai/docs/features/provider-routing",
       note: "기본 순서(30초 내 무장애 → 가격 역제곱 가중 → fallback)와 allow_fallbacks 기본값. 문서를 직접 열어 확인함",
     },
-    {
-      kind: "보충 읽기",
-      label: "이 글의 사전 조사 노트와 교차 검증 기록 (2026-09-15)",
-      note: "여섯 단계 구분·시간 배분·장애 흡수 사다리의 출처. 여러 갈래의 자료 조사를 외부 모델과 3라운드 교차 검증해 49건을 반영한 글쓴이의 노트이며, 공개 문서가 아니라 링크를 걸지 않음",
-    },
   ],
   "ai/inference-failure-absorption": [
     {
@@ -16004,10 +15980,16 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "54일 466건·예기치 않은 419건·약 78퍼센트가 하드웨어·CPU 두 건. HTML 본문에서 직접 확인함",
     },
     {
-      kind: "보충 읽기",
-      label:
-        "이 글의 사전 조사 노트와 교차 검증 기록 (2026-09-15)",
-      note: "계층별 시간 상수·상태별 권위 저장소·포화 처리의 출처. 노트 초판은 포화를 준비 상태로 표현하라고 적었고 교차 검증에서 뒤집혀 정오표에 실렸으며, 이 글은 정정된 쪽을 따름. 공개 문서가 아니라 링크를 걸지 않음",
+      kind: "공식 문서",
+      label: "Kubernetes Docs — Liveness, Readiness, and Startup Probes",
+      href: "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      note: "준비 실패 시 EndpointSlice에서 파드 제거. 과부하 회복에도 readiness를 쓸 수 있다고 적힘. 직접 열어 확인함. 포화 연쇄는 이 글의 추론",
+    },
+    {
+      kind: "공식 문서",
+      label: "etcd Docs — FAQ",
+      href: "https://etcd.io/docs/v3.5/faq/",
+      note: "과반 합의와 홀수 구성 설명. 직접 열어 확인함",
     },
   ],
   "ai/own-vs-rent-inference-capacity": [
@@ -16016,19 +15998,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Modal — Beyond GPU utilization: a guide to measuring what matters",
       href: "https://modal.com/blog/gpu-utilization-guide",
-      note: "가동률 세 정의의 구분. 글을 직접 열어 문구를 확인함",
+      note: "가동률 세 정의의 구분. 글을 직접 열어 문구를 확인함. 대다수 조직이 피크에도 GPU 할당 가동률 70퍼센트 미만이라는 업계 보고서 인용(2026-12-24 확인)",
     },
     {
       kind: "후속 분석",
       label: "vLLM Blog · vLLM x AgentX (2026-09-08)",
       href: "https://vllm.ai/blog/2026-09-08-vllm-agentx",
-      note: "2026-12-24 확인. Claude Code 세션 재생 부하의 요청 중앙값 입력 142K·출력 444토큰. 약 320:1은 두 중앙값을 나눈 이 글의 계산",
-    },
-    {
-      kind: "보충 읽기",
-      label:
-        "이 글의 사전 조사 노트와 교차 검증 기록 (2026-09-15)",
-      note: "월 비용·시세·전력 비중 예시 수치를 모은 노트이며 이 글이 모든 산술을 재검산함. 노트 초판은 소유 60퍼센트와 임대 정가를 직접 견주고 보편 임계값을 제시했으나 교차 검증에서 정정됐고, 이 글은 정정된 쪽을 따름. 공개 문서가 아니라 링크를 걸지 않음",
+      note: "2026-12-24 확인. 요청 중앙값 입력 142K·출력 444토큰, 프리픽스 캐시 적중률 96퍼센트 초과(글 본문 확인). 약 320:1은 두 중앙값을 나눈 이 글의 계산. 에이전트 코딩 트레이스 기반이라고만 적혀 있고 특정 제품의 세션 재생이라는 표현은 원문에 없음",
     },
   ],
   "ai/inference-stack-standard-levels": [
@@ -16044,20 +16020,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Red Hat Developer — Intelligent inference scheduling with llm-d (2026-06-11)",
       href: "https://developers.redhat.com/articles/2026/06/11/intelligent-inference-scheduling-llm-d-red-hat-ai",
-      note: "16×H100·복제본 8개·60rps에서 첫 토큰 35초→120밀리초, 처리량 +151%, 요청 지연 −35%. 글을 직접 열어 확인함",
+      note: "16×H100·복제본 8개·60rps에서 첫 토큰 35초→120밀리초, 처리량 +151%, 요청 지연 −35%. 같은 하드웨어에서 일반 Service 라우팅 대 캐시·부하 점수 스케줄러를 비교한 것이며 캐시 위치만의 효과를 분리하지 않음. 글을 직접 열어 확인함",
     },
     {
-      kind: "보충 읽기",
-      label:
-        "이 글의 사전 조사 노트와 교차 검증 기록 (2026-09-15)",
-      note: "세 수준 구분과 버전 조합 규칙의 출처. 노트 초판은 GA 시점과 엔진 종속 여부를 잘못 적었고 교차 검증에서 정정됐으며, 벤치마크 수치는 원문과 맞지 않아 이 글이 원문 쪽을 씀. 공개 문서가 아니라 링크를 걸지 않음",
+      kind: "공식 문서",
+      label: "llm-d (GitHub) — 지원 엔진과 릴리스 안내",
+      href: "https://github.com/llm-d/llm-d",
+      note: "vLLM과 SGLang 두 엔진을 거쳐 여러 가속기에서 검증했다고 밝히고, 구성 요소·Helm 차트 버전은 GitHub Releases에 둔다고 안내. 버전 조합 표는 이 페이지에 없음",
     },
   ],
   "ai/cross-review-error-classes": [
     {
       kind: "보충 읽기",
-      label: "이 글의 사전 조사 노트와 교차 검증 기록 (2026-09-15)",
-      note: "라운드별 지적 수는 기록 파일의 항목 헤딩을 직접 세어 25·17·8이고 그중 철회 2건을 빼면 약 49건으로 노트의 집계와 맞음. 다만 노트가 2라운드 구성을 한 곳에서는 11+5, 다른 곳에서는 6+5로 적어 자체 불일치가 있어 본문에는 반올림한 값만 씀. 공개 문서가 아니라 링크를 걸지 않음",
+      label: "본문 계산식(등비급수)으로 자체 완결",
+      note: "라운드별 25·16·8건, 합 49건, 감쇠비 √(8/25)≈0.57, 남은 합≈10건은 모두 (가정) 설명용 값이며 본문 계산식으로 닫힘. 외부 자료 없음",
     },
   ],
   "prices/surplus-and-efficiency": [
@@ -21818,25 +21794,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "GPU·NIC·NVMe inventory, topology와 host/guest 동일 version·benchmark 대조법을 익히되 NCCL 결과를 storage 성능으로 확대하지 않습니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "NAVER D2 · Alluxio 도입기",
       href: "https://d2.naver.com/helloworld/3863967",
       note: "HDFS 원본과 locality cache 사이 persistence·metadata sync 질문을 가져옵니다. 당시 version의 성능값은 재사용하지 않습니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "Kakao · Apache Iceberg 운영",
       href: "https://tech.kakao.com/posts/694",
       note: "Commit 간격·small file·compaction·snapshot/orphan 정리가 연결되는 운영 trade-off를 확인합니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "우아한형제들 · Aurora storage 비교",
       href: "https://techblog.woowahan.com/2621/",
       note: "Media 이름이 아니라 실제 query·engine·instance 조합을 시험하는 방법을 참고합니다.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "현장 자료",
       label: "당근 · DynamoDB change pipeline",
       href: "https://medium.com/daangn/dynamodb-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B3%80%EA%B2%BD-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95%ED%95%98%EA%B8%B0-feat-kinesis-1733db06066",
       note: "Online source의 부하를 격리하고 access pattern에서 object layout을 정하는 질문을 가져옵니다. 자동 조회는 Cloudflare 403이라 2026-10-09 브라우저로 열어 게시일 Dec 27, 2021과 LivestreamID·시간 단위 S3 partitioning 설명을 확인했습니다.",
@@ -22398,7 +22374,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       note: "zero-overhead batch scheduler 설명과 1.1×·1.3× 자기보고 처리량.",
     },
     {
-      kind: "프로젝트 실측",
+      kind: "직접 계산·예시",
       label: "세 장부 장난감 모형 — verification/admission_sim.py",
       note: "2026-10-14, 로컬 Python. 요청 24개·4,096칸·page 1 가정에서 최대 동시 3·9·20, 재계산 0·402·6,555 token. 성능 측정이 아닌 장부 규칙의 흉내입니다.",
     },
@@ -22896,8 +22872,8 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "보충 읽기", label: "Microsoft Research · Agentic Coding in the Wild (GitHub Copilot)", href: "https://www.microsoft.com/en-us/research/publication/agentic-coding-in-the-wild-characterizing-github-copilot-at-production-scale/", note: "턴 경계 캐시 적중 55퍼센트. 소개 페이지만 확인했고 본문 수치는 미확인" },
     { kind: "보충 읽기", label: "local-inference-lab/rtx6kpro 위키 (8×RTX PRO 6000, Kimi K2.5/K2.6)", href: "https://github.com/local-inference-lab/rtx6kpro", note: "현장 경험. 900 tok/s@100(P2P 끔), 32K·128K 동시성 표, KV 3,621,504토큰. environment fingerprint 일부 누락" },
     { kind: "공식 구현", label: "LMCache", href: "https://github.com/LMCache/LMCache", note: "vLLM KV를 호스트 메모리 등 아래 계층으로 내려 재사용하는 확장. 이 글은 대응 방향으로만 소개하며 효과는 미측정" },
-    { kind: "프로젝트 실측", label: "측정 절차의 가짜 서버 시험 (2026-11-03)", note: "동시 c개일 때 요청마다 80 ÷ (1 + (c − 1) ÷ 6) tok/s로 답하는 가짜 서버에서 20 tok/s 기준 최대 동시 19를 찾음, 측정 버그 두 개 수정. 실서버 성능 측정이 아닌 절차 검증" },
-    { kind: "프로젝트 실측", label: "이 글의 손익분기 역산 계산 (2026-11-03)", note: "X_SLO 250/400/650/900에서 구입비 상한 147k/229k/342k/432k달러(3년, 가동률 50퍼센트, 100:1, 적중 95퍼센트). API 단가는 2026-11-02 조회 매개변수" },
+    { kind: "직접 계산·예시", label: "측정 절차의 가짜 서버 시험 (2026-11-03)", note: "동시 c개일 때 요청마다 80 ÷ (1 + (c − 1) ÷ 6) tok/s로 답하는 가짜 서버에서 20 tok/s 기준 최대 동시 19를 찾음, 측정 버그 두 개 수정. 실서버 성능 측정이 아닌 절차 검증" },
+    { kind: "직접 계산·예시", label: "이 글의 손익분기 역산 계산 (2026-11-03)", note: "X_SLO 250/400/650/900에서 구입비 상한 147k/229k/342k/432k달러(3년, 가동률 50퍼센트, 100:1, 적중 95퍼센트). API 단가는 2026-11-02 조회 매개변수" },
   ],
   "gpu/pcie-blackwell-moe-node-build": [
     { kind: "공식 문서", label: "Lenovo Press LP2263 · RTX PRO 6000 Blackwell Server Edition", href: "https://lenovopress.lenovo.com/lp2263-thinksystem-nvidia-rtx-pro-6000-blackwell-server-edition-pcie-gen5-gpu", note: "2026-11-03 확인. 96GB, 1,597GB/s, 600W·450W 제한, NVLink No, RDMA·P2P 언급 없음." },
@@ -23019,7 +22995,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "현장 자료", label: "Data Center Knowledge · Speeding Up Those Chiller Restarts (RagingWire)", href: "https://datacenterknowledge.com/business/speeding-up-those-chiller-restarts", note: "재기동 13분에서 3분 미만, 냉수 5°F 상향, 연 약 400만kWh 절감" },
     { kind: "핵심 연구", label: "박문기·장현재 · 데이터센터용 멀티 외기이용 냉방시스템의 지역별 에너지 절감효과 (한국태양에너지학회 논문집, 2017)", href: "https://koreascience.kr/article/JAKO201710757618276.pdf", note: "지역 영향 5% 미만, 급기 13°C 21%와 25°C 32%, 직접 외기냉방 가습 연 170일 초과" },
     { kind: "핵심 연구", label: "윤정인 외 · 데이터 센터의 외기냉수냉방 시스템에 대한 에너지 절감효과 분석 (한국동력기계공학회지, 2014)", href: "https://koreascience.kr/article/JAKO201418964310257.pdf", note: "울산 드라이쿨러 외기냉방이 1~4월과 11~12월에 효과적, 월별 집계 검산의 비교 대상" },
-    { kind: "프로젝트 실측", label: "Open-Meteo Historical Weather API (2021~2025 시간별, 일곱 도시) 직접 집계", href: "https://archive-api.open-meteo.com/v1/archive", note: "냉수 7·12·18°C와 W32별 완전·부분 외기냉방 연평균 시간. 습식은 외기 습구 + 6K 가정, 재분석 격자 자료의 한계 있음" },
+    { kind: "직접 계산·예시", label: "Open-Meteo Historical Weather API (2021~2025 시간별, 일곱 도시) 직접 집계", href: "https://archive-api.open-meteo.com/v1/archive", note: "냉수 7·12·18°C와 W32별 완전·부분 외기냉방 연평균 시간. 습식은 외기 습구 + 6K 가정, 재분석 격자 자료의 한계 있음" },
     { kind: "공식 규격", label: "ASHRAE TC 9.9 · Gaseous and Particulate Contamination Guidelines for Data Centers (2009)", href: "https://datacenters.lbl.gov/sites/default/files/ASHRAE_Contamination_Whitepaper_30_July_2009.pdf", note: "구리·은 쿠폰, 가스 상승 작용, 은의 무습 황 부식, 가습기 염분 먼지와 RO 처리수" },
     { kind: "공식 문서", label: "NVIDIA · DGX SuperPOD Data Center Design (H100) · Sound Mitigation", href: "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/sound.html", note: "한 줄 음향 파워 113.75dB, 85dBA·100dBA 15분·106dBA 3분 45초, 귀마개와 귀덮개 병용 효과" },
     { kind: "현장 자료", label: "Upsite · Human Comfort and Safety versus Inlet Temperature", href: "https://www.upsite.com/blog/airflow-management-considerations-for-a-new-data-center-part-7a-human-comfort-and-safety-versus-inlet-temperature/", note: "핫 아일 온도와 NIOSH 작업·휴식 비율" },

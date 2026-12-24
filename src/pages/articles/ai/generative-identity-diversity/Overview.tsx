@@ -1,48 +1,37 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
-import DiversityViz from "./viz/DiversityViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { IDENTITY_DIVERSITY_SHORT } from "./viz/diversity.shorts";
 
+const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
+
+/** 본문 대응: 장면 1~6이 이 글의 절 순서(seed-null → blend-regression → distillation-bottleneck → bank-capacity → diversity-gate)와 같다. */
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">같은 질문에 세 번 다르게 답했고 세 번 다 틀렸습니다</h2>
-      <DiversityViz />
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <h2 className="mb-6 text-2xl font-bold">서로 다른 인물 100명을 만들 때 무엇을 바꿔야 하는지 어떻게 가리나</h2>
+      <div className={PROSE}>
         <p className="text-lg leading-8">
-          서로 다른 인물을 원하는 만큼 만들어 내려면 무엇을 흔들어야 하는가. 이 질문에 회차마다 다른 답을 냈고 매번 다음 측정이 앞의 답을 뒤집었습니다. 결론보다 뒤집힌 과정이 더 쓸모
-          있는 기록이라 그대로 남깁니다.
+          캐릭터 얼굴이 100개 필요하다고 해 봅시다(설명용 가정 사례입니다). 같은 묘사 문장에 시드를 100번 바꿔 뽑으면 되는지, 묘사를 바꿔야 하는지, 모델이나 참조 이미지를 바꿔야 하는지가 첫 질문입니다.
         </p>
-
         <p className="leading-7">
-          첫 답은 "모델당 한 명"이었습니다. 한 모델에서 아무리 뽑아도 새 인물이 나오지 않고 모델을 바꿔야
-          달라진다는 결론이었는데, 그 실험은 프롬프트를 고정한 채 시드만 돌린 것이었습니다.
-        </p>
-
-        <p className="leading-7">
-          둘째 답은 "프롬프트당 한 명"이었습니다. 한 모델에서 여섯 개의 다른 묘사로 만든 여섯 얼굴이 전부 별개 인물로 나왔기 때문입니다. 그런데 여섯 명은 열다섯 쌍이고 열다섯
-          쌍으로는 10퍼센트 수준의 충돌률을 볼 수 없습니다.
-        </p>
-
-        <p className="leading-7">
-          셋째 답은 "묘사 일흔두 개가 실질적으로 여섯 개"였습니다. 규모를 키워 보니 절반 넘게 충돌했고 성별과 나이를 고정하면 셋 중 하나가 같은 사람이었습니다. 이번에는 측정 대상이
-          문제였습니다.
-        </p>
-
-        <ContentBoundary article="generative-identity-diversity" />
-
-        <p className="leading-7">
-          이 글은 그 세 번의 정정을 순서대로 따라가고 마지막에 남은 답을 정리합니다. 영향력은 프롬프트가 가장 크고 그다음이 모델이며 시드는 사실상 0인데, 프롬프트가 닿을 수 있는 범위
-          자체를 가중치가 정한다는 것이 결론입니다.
-        </p>
-
-        <p className="leading-7">
-          정체성 판정 임계값과 계측기의 스타일 적용 범위는{" "}
-          <Link to="/cs/ai/generative-measurement-controls">계측기 검증</Link>이, 참조로 정체성을 주입하는
-          방식은 <Link to="/cs/ai/reference-identity-pose-separation#attention-injection">정체성과 포즈 분리</Link>가
-          소유합니다.
+          이 글은 그 답을 보여 주는 대신 답을 가리는 실험 설계를 다룹니다. 입력을 하나씩만 바꾸고, 같은 사람인지 판정하는 기준을 먼저 세우고, 쌍이 몇 개여야 결론이 흔들리지 않는지를 계산합니다.
         </p>
       </div>
-
+      <ShortExplainer spec={IDENTITY_DIVERSITY_SHORT} />
+      <div className={PROSE}>
+        <p className="leading-7">
+          그림의 흔들 수 있는 입력은 네 가지입니다. 시드, 묘사 문장, 모델 가중치, 참조 뱅크이고 앞의 셋은 모델이 학습한 분포 안에서만 움직이며 마지막 하나만 분포 밖의 인물을 직접 넣습니다.
+        </p>
+        <p className="leading-7">
+          어느 입력이 얼마나 기여하는지는 모델마다 달라서 이 글의 문장을 결론으로 가져가면 안 됩니다. 가져갈 것은 비교 설계입니다. 입력 하나만 바꾼 묶음끼리 쌍 유사도를 비교하고, 같은 설정으로 두 번 뽑은 묶음을 바닥 기준으로 둡니다.
+        </p>
+        <ContentBoundary article="generative-identity-diversity" />
+        <p className="leading-7">
+          정체성 판정 임계값과 계측기의 적용 범위는 <Link to="/cs/ai/generative-measurement-controls">계측기 검증</Link>이, 참조로 정체성을 넣는 방식은{" "}
+          <Link to="/cs/ai/reference-identity-pose-separation#attention-injection">정체성과 포즈 분리</Link>가 다룹니다.
+        </p>
+      </div>
     </section>
   );
 }

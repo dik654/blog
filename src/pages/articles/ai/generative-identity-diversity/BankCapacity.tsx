@@ -1,95 +1,41 @@
-import { Link } from "react-router-dom";
-import TermBreakdown from "@/components/articles/term-breakdown";
-import { CitationBlock } from "@/components/ui/citation";
-import BankViz from "./viz/BankViz";
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+
+const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
 export default function BankCapacity() {
   return (
     <section id="bank-capacity" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">참조 뱅크는 정체성을 공급하고 가중치는 의도와 저울질합니다</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <h2 className="mb-6 text-2xl font-bold">참조 뱅크가 몇 명을 공급하고 의도와 어떻게 저울질하는가</h2>
+      <div className={PROSE}>
         <p className="text-lg leading-8">
-          텍스트가 인구통계 축에서만 듣는다면, 같은 인구통계 안에서 서로 다른 얼굴이 필요할 때는 다른 공급원이
-          있어야 합니다. 참조 얼굴에서 정체성을 주입하는 경로가 그 자리를 맡습니다.
+          문장으로 인물을 늘리기 어려우면 정체성을 이미지로 직접 넣는 길이 남습니다. IP-Adapter는 텍스트용 어텐션과 이미지용 어텐션을 분리한 결합 방식으로 이미지 프롬프트를 받고, 기반 모델은 고정한 채 어댑터만 붙입니다.
         </p>
-
         <p className="leading-7">
-          프롬프트에 생김새를 한 글자도 쓰지 않고 의도만 넣어도 참조의 골격이 따라옵니다. 픽셀이 들어가지
-          않으므로 참조의 인구통계가 그대로 끌려오지는 않습니다.
-        </p>
-
-        <p className="leading-7">
-          주입 세기가 연속 다이얼입니다. 낮으면 프롬프트의 의도가 유지되는 대신 결과들이 서로 비슷하고 높으면 정체성이 확실히 전이되는 대신 참조의 성별 같은 속성까지 따라옵니다. 세
-          지표가 전부 단조로 움직입니다.
+          이때 서로 다른 인물 수의 상한은 뱅크에 든 서로 다른 얼굴 수 K입니다. 100명이 필요한데 K가 50이면 아무리 뽑아도 50을 넘을 수 없고, 뽑는 방식이 무작위이면 상한에도 못 미칩니다.
         </p>
       </div>
-
-      <BankViz />
-
-      <TermBreakdown
-        title="다양성을 만드는 축과 각각의 한계"
-        description="같은 의도를 고정했을 때 각 축이 실제로 만들어 낸 서로 다른 인물 수입니다."
-        items={[
-          {
-            term: "시드",
-            description: "초기 노이즈를 바꿉니다.",
-            example: "의도를 고정하지 않으면 계열에 따라 효과가 보이기도 합니다.",
-            boundary: "의도를 고정하면 서른 번에 한 명입니다. 세 계열 모두에서 같았습니다.",
-          },
-          {
-            term: "묘사 서술어",
-            description: "얼굴 부위를 문장으로 지정합니다.",
-            example: "인구통계 축을 함께 흔들면 잘 듣습니다.",
-            boundary: "같은 인구통계 안에서는 증류 가중치에서 거의 멈춥니다. 너비 축은 비증류에서도 약합니다.",
-          },
-          {
-            term: "모델 교체",
-            description: "같은 문장을 다른 모델에 넣습니다.",
-            example: "모델 간 유사도가 0.254로 모델 내 0.686보다 훨씬 낮습니다.",
-            boundary: "모델 하나가 사실상 정체성 하나입니다. 시드는 곱셈에 들어가지 않습니다.",
-          },
-          {
-            term: "참조 뱅크",
-            description: "실제 얼굴에서 정체성 벡터를 주입합니다.",
-            example: "뱅크가 의도의 인구통계와 맞으면 원하는 만큼 다른 얼굴이 나옵니다.",
-            boundary: "용량이 곧 뱅크 크기이고 혼합으로 늘릴 수 없습니다. 세기를 높이면 의도가 밀립니다.",
-          },
+      <CalculationWalkthrough
+        title="계산 장부 · 뱅크 50명에서 100장을 무작위로 뽑으면 몇 명이 나오나"
+        question="서로 다른 얼굴 50장이 든 뱅크에서 중복을 허용해 100번 뽑으면 서로 다른 인물은 평균 몇 명인가요?"
+        scope="설명용 가정입니다. K = 50, 뽑는 횟수 100, 모든 얼굴이 같은 확률. 실제 뱅크는 선택 규칙이 있을 수 있습니다."
+        steps={[
+          { label: "한 얼굴이 한 번도 안 뽑힐 확률", expression: "(1 − 1/50)^100", result: "0.133", reason: "0.98를 100번 곱한 값입니다." },
+          { label: "한 얼굴이 한 번 이상 뽑힐 확률", expression: "1 − 0.133", result: "0.867", reason: "여집합입니다." },
+          { label: "서로 다른 인물 수의 기댓값", expression: "50 × 0.867", result: "43.4명", reason: "얼굴마다 확률이 같으므로 K에 곱합니다. 상한 50에 못 미칩니다." },
         ]}
+        conclusion="뱅크 50명(가정)에서 100번 무작위로 뽑으면 약 43.4명입니다. 필요한 인물 수보다 뱅크를 크게 잡고 중복 없이 써야 합니다."
       />
-
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className={PROSE}>
         <p className="leading-7">
-          모델 교체가 의외로 강한 축이었습니다. 프롬프트·해상도·의도를 완전히 고정하고 여러 계열을 돌리면
-          세로로는 딴사람이고 가로로는 같은 사람입니다. 모델 내부 유사도가 0.686, 모델 간이 0.254입니다.
+          그래서 뱅크에서는 중복 없이 순서대로 쓰는 방식이 낫고, 100명이 필요하면 뱅크를 100명 이상으로 키워야 합니다. 뱅크가 만든 얼굴을 다시 뱅크에 넣어 키우면 그 얼굴이 서로 달랐는지 먼저 판정해야 합니다.
         </p>
-
         <p className="leading-7">
-          다만 한 가지를 제외했습니다. 일러스트 계열 모델이 모든 모델과 거의 직교하게 나왔는데, 그건 다른
-          사람이라기보다 판정 도구가 그림에서 신뢰할 만한 임베딩을 못 뽑는 쪽에 가깝습니다. 포함하면 수치가
-          훨씬 좋아지지만 부풀려진 값이라 빼고 보고합니다.
+          저울은 이미지 조건의 세기입니다. 세기를 올리면 뱅크 얼굴을 더 닮지만 의도 문장(포즈·표정·장면)을 덜 따르고, 내리면 반대입니다. 세기를 몇 단계로 쓸어 가며 얼굴 유사도와 의도 일치도를 한 표에 놓고 원하는 교점을 고릅니다.
         </p>
-
         <p className="leading-7">
-          뱅크 용량은 임계값을 어디에 두느냐에 따라 달라집니다. 얼굴 인식 임계에서는 열두 명 뱅크가 두 명분이지만 사람 눈으로 다른 캐릭터로 보이는 경계인 0.50 부근에서는 다섯
-          명분입니다. 어느 쪽이든 혼합 기여는 0에 가깝고 용량은 전부 뱅크에서 나옵니다.
-        </p>
-
-        <p className="leading-7">
-          계측기의 스타일 적용 범위는{" "}
-          <Link to="/cs/ai/generative-measurement-controls#style-coverage">계측기 검증</Link>이 소유합니다. 일러스트
-          계열을 제외한 근거가 그 글의 측정입니다.
+          의도 일치도는 사람이 보거나, 이미지-텍스트 유사도처럼 독립된 측정으로 잽니다. 뱅크를 만든 모델과 같은 모델로 재면 같은 편향이 두 번 들어갑니다.
         </p>
       </div>
-
-      <CitationBlock
-        source="프로젝트 실측 — 주입 세기와 모델 간 다양성 (2026-09-11, RTX 4090 48GB)"
-        citeKey={4}
-        href="https://github.com/dik654/blog"
-      >
-        주입 세기 0.9·1.3·1.8에서 정체성 전이가 0.376·0.502·0.607, 출력 다양성 지표가 0.562·0.457·0.353,
-        다른 인물로 판정된 쌍이 15쌍 중 0·0·5였습니다. 사진체 네 모델 간 쌍 평균이 0.254로 모델 내 0.686보다
-        낮았고 54쌍 중 34쌍이 다른 인물이었습니다. 일러스트 계열은 판정 도구의 적용 범위 밖이라 제외했습니다.
-      </CitationBlock>
     </section>
   );
 }

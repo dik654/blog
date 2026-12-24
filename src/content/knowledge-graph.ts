@@ -28987,8 +28987,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Clamshell 메모리 배치",
     aliases: ["clamshell 구성", "양면 메모리 배치"],
     definition:
-      "메모리 채널 하나를 PCB 앞면과 뒷면의 칩 두 개가 나눠 쓰도록 배치하는 방식입니다. 채널 수와 버스 폭을 늘리지 않고 보드에 실리는 칩 수만 두 배로 늘려 용량을 확보합니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#stock-vs-clamshell",
+      "메모리 채널 하나를 PCB 앞면과 뒷면의 칩 두 개가 나눠 쓰도록 배치하는 방식입니다. 채널 수와 버스 폭을 늘리지 않고 칩 수만 두 배로 늘려 용량을 확보하며, 용량은 채널 수 × 채널당 칩 수 × 칩 용량(clamshell 포함)으로 셉니다.",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#stock-vs-clamshell",
   },
   "gddr-density-capacity-bandwidth-split": {
     id: "gddr-density-capacity-bandwidth-split",
@@ -28996,8 +28996,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "메모리 구성과 대역폭의 분리",
     definition:
-      "GDDR 메모리의 총 용량은 칩당 용량과 칩 수가 정하지만, 명목 대역폭은 핀 속도와 버스 폭이 정한다는 구분입니다. 커스텀 PCB가 칩 수를 늘려도 384-bit 버스와 핀 속도가 같으면 명목 대역폭은 늘지 않습니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#bandwidth-unchanged",
+      "GDDR 메모리의 총 용량은 칩당 용량과 칩 수가 정하지만, 명목 대역폭은 핀 속도와 버스 폭이 정한다는 구분입니다. 대역폭 = 핀 속도 × 버스 폭 ÷ 8이므로 칩 수와 무관하게 버스 폭과 핀 속도가 같으면 명목 대역폭은 늘지 않습니다.",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#bandwidth-unchanged",
   },
   "consumer-gpu-interconnect-regression": {
     id: "consumer-gpu-interconnect-regression",
@@ -29005,8 +29005,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "소비자 GPU의 인터커넥트 후퇴",
     definition:
-      "세대가 올라가면서 연산 성능은 높아졌지만 GPU 사이를 직결하는 전용 링크가 제품 라인에서 제거돼 카드 간 통신 상한이 오히려 낮아진 상황입니다. 커넥터가 물리적으로 없으므로 드라이버나 개조로 되돌릴 수 없습니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#4090-has-no-pins",
+      "세대가 올라가면서 연산 성능은 높아졌지만 GPU 사이를 직결하는 전용 링크가 제품 라인에서 제거돼 카드 간 통신 상한이 PCIe로 낮아진 상황입니다. P2P·NVLink 직접 경로가 있는지는 제품 사양과 nvidia-smi topo -p2p로 확인합니다.",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#no-nvlink-pins",
   },
   "moe-vs-dense-interconnect-sensitivity": {
     id: "moe-vs-dense-interconnect-sensitivity",
@@ -29015,16 +29015,16 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MoE와 dense의 인터커넥트 민감도 차이",
     definition:
       "Dense TP의 collective와 달리 MoE EP의 dispatch·combine은 라우팅된 토큰 수와 expert 배치, load balance에 따라 rank별 payload와 완료 시점이 달라진다는 구조 차이입니다. 어느 쪽이 항상 더 많은 바이트를 보내는지는 실제 병렬화와 알고리즘을 측정해야 합니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#why-interconnect-matters-more",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#why-interconnect-matters-more",
   },
   "unofficial-gpu-mod-support-boundary": {
     id: "unofficial-gpu-mod-support-boundary",
     kind: "concept",
     domain: "computer-science",
-    label: "비공식 하드웨어 개조의 지원 경계",
+    label: "비공식 하드웨어 구성의 지원 경계",
     definition:
-      "벤더가 검증하지 않은 커스텀 PCB·부품 이식·펌웨어에서 용량 인식과 장기 호환성을 카드별로 검증해야 하는 범위입니다. 성능 수치가 같더라도 워런티와 지원 채널이 공식 제품과 다릅니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#mod-risk",
+      "벤더가 검증하지 않은 구성에서 용량 인식과 장기 호환성을 공식 사양 표 대조와 서버에서의 장시간 검증으로 확인해야 하는 범위입니다. 성능 수치가 같더라도 워런티와 지원 채널이 공식 제품과 다릅니다.",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#mod-risk",
   },
   "interconnect-bound-parallelism-switch": {
     id: "interconnect-bound-parallelism-switch",
@@ -29033,7 +29033,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통신 병목에서의 병렬화 전략 전환",
     definition:
       "GPU 간 대역폭이 병목일 때 TP·PP·EP 조합을 바꿔 collective와 stage 전달의 위치를 조정하는 판단입니다. PP가 통신 빈도를 줄일 수 있지만 pipeline bubble과 첫 토큰 지연을 만들고 EP를 자동 제거하지는 않습니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#tp-vs-ep-choice",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#tp-vs-ep-choice",
   },
   "capacity-versus-communication-gate": {
     id: "capacity-versus-communication-gate",
@@ -29042,7 +29042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "용량 병목과 통신 병목의 구분 순서",
     definition:
       "하드웨어 선택을 정하기 전에 지금 겪는 문제가 모델이 올라가지 않는 용량 문제인지 처리량이 나오지 않는 통신 문제인지 먼저 가르는 판단 순서입니다. 두 병목은 해법이 서로 겹치지 않아 순서를 바꾸면 잘못된 장비를 삽니다.",
-    canonicalHref: "/cs/gpu/modded-rtx4090-moe-serving#release-gate",
+    canonicalHref: "/cs/gpu/consumer-gpu-moe-communication-gap#release-gate",
   },
   "ema-teacher-view-distillation": {
     id: "ema-teacher-view-distillation",
@@ -29875,7 +29875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "답을 아는 입력으로 계측기 검증",
     definition:
-      "새 계측기를 붙일 때 결과를 미리 아는 입력(원본 자신·무동작·자기 자신 대 자기 자신)을 함께 통과시켜 계측기 자체의 고장을 드러내는 절차입니다. 비용은 실행 한 번이고, 없으면 계측기가 다른 것을 재는 상태로 여러 회차가 지나갑니다.",
+      "새 계측기를 붙일 때 같은 사진 두 장, 남남 쌍 다수, 편집 없는 왕복처럼 답을 아는 입력을 본 실험 값과 함께 통과시켜 계측기의 흔들림과 바닥을 드러내는 점검 절차입니다. 대조군이 없으면 두 방법의 점수 차이가 방법의 효과인지 계측기의 성질인지 가릴 수 없습니다.",
     canonicalHref: "/cs/ai/generative-measurement-controls#overview",
   },
   "detection-recognition-separation": {
@@ -29902,7 +29902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "계측기의 스타일 적용 범위",
     definition:
-      "사진으로 학습된 판정 도구를 렌더·회화·일러스트에 쓸 때 어디까지 유효한지를 직접 측정해 정하는 경계입니다. 적용 범위 밖에서는 값이 압축되는 것이 아니라 아예 산출되지 않을 수 있어, 낮은 점수와 측정 불가를 구분해야 합니다.",
+      "사진으로 학습된 판정 도구를 다른 그림체에 쓰기 전에 스타일마다 동일인 쌍과 남남 쌍의 점수 분포를 만들어 AUC로 분리도를 확인하는 점검 순서입니다. AUC가 0.5에 가까우면 그 스타일은 범위 밖으로 표시하며, 낮은 점수와 측정 실패를 구분해 기록해야 합니다.",
     canonicalHref: "/cs/ai/generative-measurement-controls#style-coverage",
   },
   "autoencoder-roundtrip-floor": {
@@ -29911,7 +29911,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "오토인코더 왕복 바닥값",
     definition:
-      "잠재 공간 편집에서 샘플링·프롬프트·마스크 없이 인코딩과 디코딩만 수행해 얻는 픽셀 변화량이며, 모든 마스크 밖 수치의 바닥입니다. 이 값 이하는 무동작과 구별되지 않고, 값이 입력 이미지에 크게 의존하므로 같은 입력에서 잰 것만 차감할 수 있습니다.",
+      "잠재 공간 편집에서 같은 입력을 편집 없이 인코딩과 디코딩만 해서 같은 마스크 밖에서 재는 픽셀 변화량 D₀이며, 편집의 순수 효과를 D − D₀로 읽기 위한 바닥입니다. 바닥은 오토인코더·해상도·내용마다 다르다고 보고 모델마다 같은 입력과 같은 마스크로 직접 재서 차감합니다.",
     canonicalHref: "/cs/ai/generative-measurement-controls#roundtrip-floor",
   },
   "differential-versus-absolute-metric": {
@@ -29929,7 +29929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "교란을 제거한 비교 설계",
     definition:
-      "두 조건의 차이를 계측기 탓으로 돌리기 전에 비교 대상의 변화량 자체가 같은지 확인하고, 다르면 변화량을 통제한 설계로 다시 재는 절차입니다. 교란된 표는 그럴듯한 중간 결론을 만들어 검증을 멈추게 만듭니다.",
+      "두 조건의 점수 차이를 방법의 효과로 쓰기 전에 대조군의 흔들림 폭과 비교하고, 입력·전처리·변화량 같은 조건을 맞춘 설계로 다시 재는 절차입니다. 차이가 흔들림 안에 있으면 우열 대신 구분되지 않음이라고 적습니다.",
     canonicalHref: "/cs/ai/generative-measurement-controls#style-coverage",
   },
   "edit-verb-taxonomy": {
@@ -29947,7 +29947,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "모델의 편집 성향",
     definition:
-      "같은 입력과 프롬프트에서 모델마다 변화의 크기와 요청 반영 방식이 일관되게 나타나는 성질입니다. 보수적인 모델은 기존 그림을 지키는 대신 없던 것을 만들지 못하고, 과잉 반응하는 모델은 강한 단어에 영역을 덮어 씁니다. 성향은 대체로 일관되지만 동작에 따라 예외가 나타나므로 줄 전체를 보고 판단해야 합니다.",
+      "같은 입력·마스크·문구·시드에서 모델마다 변화의 크기와 요청 반영 방식이 일관되게 나타나는지를 모델×동작 표로 가려내는 개념입니다. 입력을 거의 복사해 돌려주는 보수형인지, 요청보다 많이 바꾸는 과잉형인지는 표의 행 전체를 읽어 판단하며, 문구 문체와 마스크 밖 바닥값을 먼저 고정해야 순위를 믿을 수 있습니다.",
     canonicalHref: "/cs/ai/masked-edit-verb-routing#model-disposition",
   },
   "hand-hint-survival": {
@@ -29965,7 +29965,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "마스크 확장의 동작별 극성",
     definition:
-      "마스크를 넓히는 것이 실체 교체에서는 필수이고 소거에서는 금지라는 반대 관계입니다. 교체는 새 물건이 끝날 자리를 보여 줘야 성립하고, 소거는 준 범위를 그대로 지우므로 넓힌 만큼 아래 레이어까지 사라집니다.",
+      "마스크를 넓히는 방향이 동작마다 반대라는 관계입니다. 교체는 새 물건의 경계가 주변과 이어질 여유가 필요해 넓히는 쪽이 기본이고, 소거는 준 범위를 그대로 비우므로 넓힌 만큼 이웃까지 지워질 수 있어 0에 가깝게 둡니다. 적정값은 확장을 훑어 마스크 안 품질과 이웃 훼손을 함께 적어 직접 찾습니다.",
     canonicalHref: "/cs/ai/masked-edit-verb-routing#mask-polarity",
   },
   "style-dependent-metric-scale": {
@@ -29974,7 +29974,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "그림체에 의존하는 지표 스케일",
     definition:
-      "평면 색으로 칠해진 그림은 넓은 면적이 한꺼번에 바뀌어 평균 절대 변화가 구조적으로 커진다는 성질이며, 같은 동작의 수치가 그림체에 따라 두 배까지 벌어집니다. 절대 임계값으로 모델을 고르면 안 되고 비교는 같은 그림체 안에서만 성립합니다.",
+      "그림체에 따라 같은 동작의 변화량 척도가 달라질 수 있다는 성질입니다. 평면 색면이 많은 그림은 변화가 넓은 면적에 한꺼번에 나타날 수 있어 절대값을 모델 사이 임계로 쓰기 어렵습니다. 스타일마다 무편집 왕복 바닥 D₀에 대한 비율 D/D₀로 읽고 판정선은 스타일별 대조군으로 따로 정합니다.",
     canonicalHref: "/cs/ai/masked-edit-verb-routing#style-scale",
   },
   "pre-compute-edit-guard": {
@@ -29992,7 +29992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "동작 기반 모델 라우팅 표",
     definition:
-      "호출하는 쪽이 모델 이름이 아니라 동작을 말하고, 측정으로 만든 표가 모델과 마스크 확장값을 정하는 구조입니다. 모델 고정과 언어 모델의 임의 선택 사이의 세 번째 배치이며, 표를 실제로 쓰게 만드는 유일한 자리입니다.",
+      "호출하는 쪽이 모델 이름이 아니라 동작을 말하고, 실험으로 채운 표가 모델과 마스크 확장값, 거절 조건을 정하는 구조입니다. 모델 고정과 언어 모델의 임의 선택 사이의 세 번째 배치이며, 모델이나 설정이 바뀌면 같은 설계로 표를 다시 채워야 유효합니다.",
     canonicalHref: "/cs/ai/masked-edit-verb-routing#routing-gate",
   },
   "absence-is-not-generatable": {
@@ -30001,7 +30001,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "없음은 생성 대상이 아니다",
     definition:
-      "노이즈에서 무언가를 만들어 내도록 학습된 디노이저에게 마스크를 비우라고 요구할 수 없다는 경계입니다. 배경을 설명하는 프롬프트를 줘도 모델은 그 자리에 그럴듯한 물건을 채우며, 같은 실패가 모든 모델에서 나타나면 선택이 아니라 도구 범주의 문제입니다.",
+      "노이즈에서 무언가를 만들어 내도록 학습된 디노이저는 마스크를 채우는 일을 하므로, 비우라는 요청에 그럴듯한 물건을 그리기 쉽다는 경계입니다. 모델·마스크 크기·문구(비우기·배경 지시·부정 문구)를 바꿔도 새 물체가 같은 모양으로 생기는지 가로질러 확인하고, 그렇다면 선택이 아니라 도구 범주의 문제로 읽습니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#absence-not-drawable",
   },
   "guidance-scale-negative-inertness": {
@@ -30010,7 +30010,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "안내 계수 1에서의 네거티브 무효",
     definition:
-      "조건부와 무조건부 예측의 차이를 계수만큼 증폭해 더하는 안내 식에서 계수가 1이면 조건부 예측만 남아 네거티브 프롬프트가 계산에서 상쇄된다는 성질입니다. 증류된 빠른 모델은 대개 계수 1로 돌기 때문에 설정에 적힌 네거티브가 아무 효과 없이 무시됩니다.",
+      "조건부와 무조건부 예측의 차이를 계수만큼 증폭해 더하는 안내 식에서 계수가 1이면 조건부 예측만 남아 네거티브 프롬프트가 계산에서 상쇄된다는 성질입니다. 부정 문구를 시험할 때는 그 모델의 안내 계수가 1을 넘는지 먼저 확인해야 하며, 1이면 네거티브가 꺼진 채 시험하는 셈입니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#absence-not-drawable",
   },
   "unconditional-structure-propagation": {
@@ -30019,7 +30019,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "조건 없는 구조 전파",
     definition:
-      "텍스트도 노이즈도 시드도 받지 않고 구멍 주변의 구조를 안쪽으로 이어 붙이는 마스크 채우기 방식입니다. 무엇을 그릴지 지시할 통로가 없다는 한계가 곧 비우기를 보장하는 능력이며, 잠재 공간을 거치지 않아 마스크 밖 수치에 차감할 바닥값이 없습니다.",
+      "텍스트 조건을 받지 않고 구멍 주변의 구조를 안쪽으로 이어 붙이는 마스크 채우기 방식입니다. LaMa 초록은 이미지 전체를 보는 푸리에 합성곱과 큰 마스크 학습을 설명하며, 무엇을 그릴지 지시할 통로가 없다는 한계가 곧 지우기에 쓸 수 있는 이유입니다. 마스크 밖이 얼마나 움직이는지와 바닥값은 직접 재서 확인해야 합니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#propagation",
   },
   "parameter-cliff-and-clamp": {
@@ -30028,7 +30028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "파라미터 절벽과 상한 클램프",
     definition:
-      "허용 범위 안의 값인데 마지막 한 칸에서 결과가 연속적으로 나빠지는 대신 통째로 무너지는 경계 조건과, 그 직전 값으로 잘라 내는 대응입니다. 거절 대신 클램프를 택하는 근거는 호출하는 쪽의 기대가 '가능한 가장 강한 설정'이라는 데 있습니다.",
+      "허용 범위 안의 값인데 어느 지점에서 결과가 연속적으로 나빠지는 대신 통째로 달라질 수 있는 경계 조건과, 그 직전 값으로 잘라 내는 대응입니다. 세기를 같은 간격의 여러 지점으로 훑어 원래 물체가 남은 구간과 새 물체가 생긴 구간이 겹치지 않는지 확인하며, 거절할지 클램프할지는 호출 규약으로 정합니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#strength-cliff",
   },
   "no-prompt-tool-contract": {
@@ -30037,7 +30037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "프롬프트를 받지 않는 도구 계약",
     definition:
-      "도구가 설명 인자를 아예 노출하지 않음으로써 보장을 지키는 설계입니다. 인자를 받아 두면 조용히 무시되는 값이 되어 호출하는 쪽이 효과 없는 문구를 계속 다듬거나, 실제로 전달하는 순간 그 도구가 해결하려던 문제로 되돌아갑니다.",
+      "도구가 설명 인자를 아예 노출하지 않음으로써 보장을 지키는 설계입니다. 인자를 받아 두면 조용히 무시되는 값이 되어 호출하는 쪽이 효과 없는 문구를 계속 다듬거나, 실제로 전달하는 순간 그 도구가 해결하려던 문제로 되돌아간다는 것이 설계 논리이며 실측으로 검증한 것은 아닙니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#tool-contract",
   },
   "gate-target-mismatch": {
@@ -30046,7 +30046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "게이트와 결함 지점의 불일치",
     definition:
-      "생성 범위를 제한하는 장치가 실제 결함이 있는 자리에 닿지 않으면 지표는 개선되는데 문제는 그대로 남는다는 경계입니다. 좁힌 게이트와 넓은 게이트의 결과가 같다면 그 게이트는 결과에 영향을 주지 않은 것입니다.",
+      "생성 범위를 제한하는 장치가 실제 결함이 있는 자리에 닿지 않으면 지표는 개선되는데 문제는 그대로 남을 수 있다는 점검 관점입니다. 좁힌 게이트와 넓은 게이트의 결과가 같다면 그 게이트는 결과에 영향을 주지 않은 것으로 읽고, 마스크 밖·마스크 안·이음새 세 게이트 중 단독보다 나은 것이 없으면 그 단계를 기각합니다.",
     canonicalHref: "/cs/ai/removal-is-not-inpainting#two-stage-rejected",
   },
   "prewritten-prediction-discipline": {
@@ -30064,7 +30064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "대상의 잠재 토큰 예산",
     definition:
-      "편집 대상이 잠재 공간에서 차지하는 칸과 토큰의 수이며, 화면 픽셀이 아니라 이 값이 실제 정보 예산입니다. 예산이 작으면 노이즈 비율을 낮춰도 남길 원본 자체가 부족해 모델의 사전이 그 자리를 채웁니다.",
+      "편집 대상이 잠재 공간에서 차지하는 칸과 토큰의 수이며, 화면 픽셀이 아니라 이 값을 실제 정보 예산으로 보고 점검합니다. 예산이 작으면 노이즈 비율을 낮춰도 남길 원본이 부족해 모델의 사전이 그 자리를 채울 수 있고, 몇 토큰부터 괜찮은지는 내 모델에서 재어 정합니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#token-budget",
   },
   "denoise-window-by-model-class": {
@@ -30073,7 +30073,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "모델 종류별 노이즈 비율 구간",
     definition:
-      "부분 노이즈가 지시 편집 모델에서는 중간값이 변환 자체를 막는 절벽으로, 일반 생성 모델에서는 폭이 좁은 레버로 동작한다는 구분입니다. 같은 파라미터가 종류에 따라 다른 의미를 가지므로 설정 전에 종류를 확인해야 합니다.",
+      "부분 노이즈 비율이 모델 종류에 따라 연속적인 레버일 수도, 중간값이 변환을 막는 절벽일 수도 있으므로 쓸 수 있는 구간을 모델마다 스윕으로 재서 정한다는 점검 방법입니다. 같은 파라미터가 종류에 따라 다른 의미를 가질 수 있어 설정 전에 정체성 유사도와 의도한 변화를 함께 기록합니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#denoise-window",
   },
   "roi-crop-pixel-budget": {
@@ -30082,7 +30082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "영역 크롭의 픽셀 예산",
     definition:
-      "모델이 정해진 넓이로 다시 샘플링하거나 정해진 해상도 집합으로 스냅하므로, 예산을 넘겨 보낸 크롭은 줄여져서 처리되고 그 안의 대상도 함께 작아진다는 관계입니다. 크게 자를수록 좋다는 직관이 여기서 뒤집힙니다.",
+      "모델이 정해진 넓이로 다시 샘플링하거나 정해진 해상도 집합으로 맞추는 구현이 있으므로, 예산을 넘겨 보낸 크롭은 줄여져 처리되고 그 안의 대상도 함께 작아질 수 있다는 관계입니다. 크게 자를수록 좋다는 직관을 점검하려면 크롭 여유를 바꾸며 예산 안팎의 대상 픽셀을 비교합니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#roi-crop",
   },
   "mask-size-identity-risk": {
@@ -30091,7 +30091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "마스크 크기와 정체성 위험",
     definition:
-      "부위 편집에서 재생성 범위에 들어간 픽셀이 많을수록 인물이 흔들린다는 관계입니다. 모델·프롬프트·시드를 고정한 채 마스크만 좁혀도 정체성이 크게 회복되므로, 부위 편집 실패의 상당수는 모델이 아니라 범위 지정에서 나옵니다.",
+      "부위 편집에서 재생성 범위에 들어간 픽셀이 많을수록 인물이 흔들릴 수 있다는 관계입니다. 모델·프롬프트·시드를 고정하고 마스크 폭만 바꾸는 스윕으로 범위 지정과 모델 한계를 가릅니다. 동작에 따라 좋은 방향이 반대일 수 있어 곡선으로 확인합니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#roi-crop",
   },
   "pixel-error-blur-preference": {
@@ -30100,7 +30100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "픽셀 오차 지표의 흐림 선호",
     definition:
-      "평균 픽셀 오차로 복원 품질을 재면 추측을 거부하는 보간법이 1등이 된다는 성질입니다. 없던 디테일을 지어낸 것과 원래 있던 것을 되살린 것을 구분하지 못하므로 복원 비교의 단독 지표로 쓸 수 없습니다.",
+      "평균 픽셀 오차는 추측을 거부하는 흐린 결과에 유리할 수 있다는 성질이며, Blau와 Michaeli의 초록이 말하는 왜곡·지각 품질의 상충과 같은 방향입니다. 지어낸 디테일과 되살린 디테일을 구분하지 못하므로 복원 비교의 단독 지표로 쓰지 않습니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#upscale-known-answer",
   },
   "edge-energy-restoration-metric": {
@@ -30109,7 +30109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "원본 대비 엣지 에너지",
     definition:
-      "복원 결과의 엣지 에너지를 원본의 그것으로 나눠 1에 가까운지 보는 지표이며, 사람이 보는 선명도와 방향이 맞습니다. 1을 크게 넘으면 없던 디테일을 지어낸 쪽으로 읽어야 하므로 클수록 좋은 값이 아닙니다.",
+      "복원 결과의 엣지 에너지를 원본의 그것으로 나눠 1에 가까운지 보는, 이 글이 정의한 보조 지표입니다. 1보다 많이 낮으면 매끈하게 다시 그린 것으로, 1을 크게 넘으면 없던 디테일을 지어낸 쪽으로 읽어야 하므로 클수록 좋은 값이 아니며 정체성 지표와 함께 봅니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#upscale-known-answer",
   },
   "goal-shaped-tool-api": {
@@ -30118,7 +30118,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "목적을 받는 도구 인터페이스",
     definition:
-      "품질이 하나의 축이 아닐 때 도구가 방법 이름이나 품질 등급 대신 목적을 받아 방법을 고르게 하는 설계입니다. 서로 다른 지표에서 1등이 갈리고 비용 차이가 클 때, 호출하는 쪽이 알아야 할 것은 방법이 아니라 지금 무엇을 원하는지입니다.",
+      "품질이 하나의 축이 아닐 때 도구가 방법 이름이나 품질 등급 대신 목적을 받아 방법을 고르게 하는 설계입니다. 왜곡·지각·연산 시간 축에서 선택이 갈릴 때 호출하는 쪽이 알아야 할 것은 방법이 아니라 지금 무엇을 원하는지라는 검토 방향입니다.",
     canonicalHref: "/cs/ai/roi-resolution-identity-budget#upscale-known-answer",
   },
   "reference-latent-pose-coupling": {
@@ -30127,7 +30127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "참조 잠재의 자세 결합",
     definition:
-      "참조 이미지를 잠재 표현으로 인코딩해 조건에 붙이면 인물뿐 아니라 그 인물의 자세까지 함께 전달된다는 성질입니다. 인물 보존 효과는 크지만 회전을 요구해도 머리만 돌고 몸이 고정되며, 참조 조건을 제거하면 몸이 실제로 회전합니다.",
+      "참조 이미지를 잠재 표현으로 인코딩해 조건에 붙이면 인물뿐 아니라 그 인물이 취한 자세도 함께 전달될 수 있다는 점검 대상입니다. 같은 프롬프트·시드·모델에서 참조 조건을 껐다 켜며 몸과 머리의 회전 각도, 정체성 유사도, 시드 간 변동을 기록하면 그 결합의 크기를 가릴 수 있습니다.",
     canonicalHref:
       "/cs/ai/reference-identity-pose-separation#reference-coupling",
   },
@@ -30137,7 +30137,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "문구가 조건을 이기지 못함",
     definition:
-      "텍스트로 아무리 다르게 표현해도 다른 층의 조건이 붙잡고 있는 속성은 바뀌지 않는다는 경계입니다. 같은 요구를 여러 문장으로 바꿔 측정했을 때 결과가 측정 오차 수준으로 같다면 문장의 문제가 아니라 조건의 문제입니다.",
+      "다른 층의 조건이 붙잡고 있는 속성은 문구를 바꿔도 풀리지 않을 수 있다는 경계입니다. 같은 요구를 여러 문장으로 바꿔 시드를 여러 개 돌렸을 때 각도 변화가 시드 간 변동 안에 머문다면 문장의 문제가 아니라 조건의 문제로 읽습니다.",
     canonicalHref:
       "/cs/ai/reference-identity-pose-separation#reference-coupling",
   },
@@ -30147,7 +30147,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "어텐션 경로 정체성 주입",
     definition:
-      "참조 얼굴에서 정체성 벡터만 뽑아 어텐션 계산에 삽입하고 생성은 빈 잠재에서 시작하는 방식입니다. 참조 픽셀이 들어가지 않아 인구통계를 함께 끌고 오지 않지만, 정면 얼굴로 학습된 편향 때문에 세기를 높이면 얼굴이 정면으로 고정됩니다.",
+      "텍스트용과 이미지용 어텐션 층을 분리한 분리 교차 어텐션으로 참조 특징을 넣는 방식입니다(IP-Adapter 초록). 참조 픽셀을 출발점으로 쓰지 않아 자세가 덜 끌려올 수 있다고 기대하지만, 특징이 정면 얼굴에 치우쳐 있으면 세기를 높일수록 정면으로 끌릴 수 있다는 가설이 있어 세기를 바꿔 가며 각도를 재서 확인합니다.",
     canonicalHref:
       "/cs/ai/reference-identity-pose-separation#attention-injection",
   },
@@ -30157,7 +30157,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "조건 적용 구간",
     definition:
-      "조건을 샘플링의 어느 구간에 거는지가 결과의 어떤 성질에 영향을 주는지 갈리는 관계입니다. 구조와 방향은 초반에 정해지므로 초반에 건 조건이 방향을 지배하고, 늦게 걸면 방향이 풀리는 대신 그 조건의 효과 자체가 약해집니다.",
+      "조건을 샘플링의 어느 구간에 거는지에 따라 효과가 달라질 수 있다는 점검 축입니다. 구조가 초반에 정해진다는 설명은 가설이므로 앞부분에만 켜기와 뒷부분에만 켜기를 모두 훑고, 회전 각도와 정체성 유사도를 한 표에 두어 한쪽을 얻고 다른 쪽을 잃는지 읽습니다.",
     canonicalHref: "/cs/ai/reference-identity-pose-separation#schedule-start",
   },
   "skeleton-front-back-ambiguity": {
@@ -30166,7 +30166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "관절 좌표의 앞뒤 모호성",
     definition:
-      "관절 위치만으로 자세를 표현하면 정면과 후면의 좌표가 사실상 같아 향하는 방향을 담지 못한다는 한계입니다. 사지 배치는 강제되지만 앞뒤는 다른 신호가 정해야 하며, 이를 모르면 원인을 다른 구성 요소에서 찾게 됩니다.",
+      "2차원 관절 좌표는 깊이를 담지 않아 앞에서 본 몸과 뒤에서 본 몸이 비슷한 좌표를 만들 수 있다는 가설입니다. 후면 요청에서 정면 얼굴이 나오면 정체성 주입과 자세 신호를 따로 꺼 보는 네 실행으로 원인을 가리며, 시점 문구를 뺀 격리 조건의 결과를 실제 구성의 한계로 읽지 않습니다.",
     canonicalHref:
       "/cs/ai/reference-identity-pose-separation#skeleton-ambiguity",
   },
@@ -30176,7 +30176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "신호의 역할 분리",
     definition:
-      "기하·방향·정체성처럼 서로 다른 속성을 각각 다른 조건 층으로 넣어 서로를 덮어쓰지 않게 하는 구성입니다. 한 신호가 두 역할을 겸하고 있으면 한쪽을 강하게 걸 때 다른 쪽이 밀리므로, 설정을 조정하기 전에 겸직 여부를 먼저 확인해야 합니다.",
+      "기하·방향·정체성처럼 서로 다른 속성을 각각 다른 조건 층으로 넣어 서로를 덮어쓰지 않게 하려는 구성입니다. 분업이 실제로 성립하는지는 구성마다 다르므로 전체 구성과 신호를 하나씩 뺀 구성을 비교하는 제거 실험으로 확인하며, 설정을 조정하기 전에 한 신호가 두 역할을 겸하는지 먼저 묻습니다.",
     canonicalHref: "/cs/ai/reference-identity-pose-separation#three-signals",
   },
   "ablation-before-tuning": {
@@ -30185,7 +30185,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "미세 조정 전 제거 실험",
     definition:
-      "결과가 나오지 않을 때 설정값을 다듬기 전에 의심되는 신호를 완전히 꺼 보고 증상이 남는지 확인하는 절차입니다. 증상이 그대로면 그 신호는 원인이 아니므로, 한 번의 실행으로 탐색 범위를 크게 줄입니다.",
+      "결과가 나오지 않을 때 설정값을 다듬기 전에 의심되는 신호를 하나만 완전히 꺼 보고 증상이 남는지 확인하는 점검 순서입니다. 증상이 그대로면 그 신호는 원인이 아니라는 데까지만 말할 수 있으며, 시드 변동을 먼저 알고 반대 방향 손잡이도 훑은 뒤 결론을 냅니다.",
     canonicalHref: "/cs/ai/reference-identity-pose-separation#separation-gate",
   },
   "seed-diversity-null-effect": {
@@ -30194,7 +30194,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "시드의 정체성 다양성 무효과",
     definition:
-      "의도를 고정한 상태에서 초기 노이즈만 바꾸면 새로운 인물이 거의 나오지 않는다는 성질입니다. 시드가 결과를 바꾸는 것처럼 보이는 상황은 대개 의도가 고정되지 않은 경우이며, 고정하면 서술어 축 샘플링도 같은 바닥으로 내려갑니다.",
+      "시드와 묘사를 바꿨을 때 새 인물이 나오는지는 시드만 바꾼 묶음의 쌍 유사도를 같은 설정 두 번 뽑은 바닥과 서로 다른 사람 묶음의 천장에 놓고 가리는 비교 설계입니다. 묘사·모델·샘플러·가이던스를 고정하고 시드만 바꾼 묶음이 바닥에 붙어 있으면 시드는 인물을 바꾸지 못한 것으로 읽습니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#seed-null",
   },
   "demographic-axis-dominance": {
@@ -30203,7 +30203,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "인구통계 축의 지배",
     definition:
-      "텍스트가 만들어 내는 정체성 다양성의 대부분이 나이·성별·체형 축에서 나오고, 같은 인구통계 안에서 부위 서술어가 만드는 차이는 훨씬 작다는 관계입니다. 형태 지표로 보면 길이 축은 반응하고 너비 축은 노이즈 수준에 머뭅니다.",
+      "묘사 축(나이·성별·체형, 코·눈 같은 부위)마다 쌍 유사도가 바닥에서 얼마나 떨어지는지 하나씩 바꿔 비교해 어느 축이 인물을 바꾸는지 가리는 방법입니다. 다른 축을 고정해 변동이 줄면 모든 축이 무효과로 보일 수 있어 축 고정 여부를 조건에 적습니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#seed-null",
   },
   "convex-blend-mean-regression": {
@@ -30212,7 +30212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "볼록 결합의 평균 회귀",
     definition:
-      "정체성 벡터를 가중 평균하면 결과가 두 원본을 잇는 선분 위에만 놓여 전체 평균에서 더 멀어질 수 없다는 성질입니다. 혼합으로 참조 뱅크를 늘리려는 시도가 구현 문제가 아니라 구조적으로 막혀 있다는 근거가 됩니다.",
+      "정체성 벡터나 조건을 가중 평균하면 결과가 두 원본 사이에 놓여 분포 중심 쪽으로 끌릴 수 있다는 점검 대상입니다. 코사인 0을 가정한 반반 혼합의 길이가 0.707배가 되는 계산에서 단서를 얻고, 섞은 묶음 안의 쌍이 끝점 묶음보다 서로 더 닮는지로 확인합니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#blend-regression",
   },
   "conditioning-blend-token-misalignment": {
@@ -30221,7 +30221,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "조건 혼합의 토큰 정렬 파괴",
     definition:
-      "두 프롬프트의 조건 텐서를 가중 평균할 때 구현이 한쪽을 다른 쪽의 토큰 길이에 맞춰 잘라 내면 위치가 어긋나 결과가 무너진다는 함정입니다. 단독 실행과 자기 자신과의 혼합은 정상이라 원인을 찾기 어렵고, 깨진 결과에서 그럴듯한 지표가 나오기도 합니다.",
+      "두 프롬프트의 조건 텐서를 가중 평균할 때 구현이 한쪽을 다른 쪽의 토큰 길이에 맞춰 자르거나 채워 위치가 어긋날 수 있다는 점검 항목입니다. 단독 실행과 자기 자신과의 혼합은 정상일 수 있으므로 길이가 다른 문장 혼합을 따로 돌려 확인합니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#blend-regression",
   },
   "distillation-diversity-collapse": {
@@ -30230,7 +30230,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "증류 가중치의 다양성 붕괴",
     definition:
-      "소수 단계로 증류된 가중치가 같은 프롬프트 집합에서 만들어 내는 서로 다른 정체성의 수를 크게 줄인다는 관찰입니다. 어휘가 천장처럼 보이던 진단이 실은 가중치의 제약이었을 수 있으므로, 다양성을 어휘 문제로 결론짓기 전에 비증류 대조를 돌려야 합니다.",
+      "묘사를 바꿔도 얼굴이 안 달라질 때 어휘의 천장인지 가중치의 한계인지 가르는 실험 설계입니다. 문장을 고정하고 가중치를 바꾸는 쪽과 가중치를 고정하고 문장을 바꾸는 쪽을 둘 다 돌리며, 증류가 다양성을 줄인다는 일반 규칙은 쓰려는 모델 쌍에서 직접 재야 합니다.",
     canonicalHref:
       "/cs/ai/generative-identity-diversity#distillation-bottleneck",
   },
@@ -30240,7 +30240,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "참조 뱅크가 곧 용량",
     definition:
-      "같은 인구통계 안에서의 정체성 다양성이 모델을 설득해 얻어지는 것이 아니라 확보한 참조의 수에서 온다는 관점입니다. 주입 세기가 정체성 전이와 의도 유지 사이의 연속 다이얼이며, 혼합으로는 용량이 늘지 않습니다.",
+      "서로 다른 인물 수의 상한이 참조 뱅크의 서로 다른 얼굴 수 K라는 계산 관점입니다. 뱅크 50명에서 100번 무작위로 뽑으면 기대 인원이 약 43.4명(가정)이라 필요 인원보다 뱅크를 크게 잡고 중복 없이 쓰며, 이미지 조건의 세기는 얼굴 유사도와 의도 일치도를 맞바꾸는 저울로 쓸어 가며 고릅니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#bank-capacity",
   },
   "collision-rate-sample-size": {
@@ -30249,7 +30249,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "충돌률 관측에 필요한 표본",
     definition:
-      "낮은 충돌률을 확인하려면 그에 걸맞은 쌍의 수가 필요하며, 작은 표본에서 충돌이 0이라는 것은 충돌률이 0이라는 뜻이 아니라 그 표본으로는 볼 수 없다는 뜻이라는 경계입니다. 규모를 키우기 전에 내린 결론은 다음 측정에서 뒤집히기 쉽습니다.",
+      "충돌률 비교가 뒤집히는 이유를 쌍 수로 계산해 두는 점검입니다. n명에서 쌍은 n(n−1)/2개이고 충돌률 0.10(가정)의 95퍼센트 오차 폭이 15쌍에서 ±0.152, 4,950쌍에서 ±0.008이므로, 필요한 인원·허용 충돌률·쌍 수·구간 폭을 결과를 보기 전에 정합니다.",
     canonicalHref: "/cs/ai/generative-identity-diversity#diversity-gate",
   },
   "measure-instead-of-repeating-a-guess": {
@@ -30276,7 +30276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "극단적 형태만의 생존",
     definition:
-      "형태 조건이 생성 결과에 전달될 때 극단적인 실루엣은 모델에게 선택지를 주지 않아 살아남고 부드럽게 다듬어진 차이는 모델의 사전에 흡수된다는 성질입니다. 더 조잡한 입력이 더 정교한 입력보다 형태를 잘 보존하는 역설이 여기서 나옵니다.",
+      "형태 조건이 생성 결과에 전달될 때 극단적인 실루엣은 모델에게 선택지를 줄여 살아남고 부드럽게 다듬어진 차이는 모델의 사전에 흡수될 수 있다는 가설입니다. 조잡한 입력이 정교한 입력보다 형태를 잘 보존하는지는 근거 자료가 없어 같은 전달률 지표로 직접 재서 가려야 합니다.",
     canonicalHref: "/cs/ai/negative-result-3d-face-control#shape-survival",
   },
   "geometry-signal-attenuation": {
@@ -30285,7 +30285,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "기하 신호 감쇠 측정",
     definition:
-      "입력 형태들 사이의 상대 편차와 출력 형태들 사이의 상대 편차를 같은 지표로 재어 나눈 값으로, 그 경로가 형태 정보를 얼마나 전달했는지를 나타냅니다. 값이 작으면 약하게 전달하는 것이 아니라 사실상 전달하지 못한다고 읽어야 합니다.",
+      "입력 형태들 사이의 상대 편차와 출력 형태들 사이의 상대 편차를 같은 지표로 재어 나눈 값으로, 그 경로가 형태 정보를 얼마나 전달했는지를 나타냅니다. 1에 가까우면 전달, 0에 가까우면 평균으로 되돌린 것으로 읽되 지표 하나와 작은 표본의 자릿수만 믿습니다.",
     canonicalHref: "/cs/ai/negative-result-3d-face-control#shape-survival",
   },
   "seed-control-group-for-effect": {
@@ -30303,7 +30303,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "열화에서 오는 낮은 유사도",
     definition:
-      "결과 이미지가 무너지면 유사도가 함께 떨어지므로, 분리 지표가 가장 좋아 보이는 지점이 실은 사용 불가 구간일 수 있다는 경계입니다. 낮은 값을 성공 신호로 읽는 한 결과가 망가지는 방향이 항상 이깁니다.",
+      "결과 이미지가 무너지면 유사도가 함께 떨어지므로, 분리 지표가 가장 좋아 보이는 지점이 실은 사용 불가 구간일 수 있다는 경계입니다. 유사도 옆에 강도별 검출 성공률을 적고 검출이 무너지는 구간은 최적점 후보에서 빼서 가립니다.",
     canonicalHref:
       "/cs/ai/negative-result-3d-face-control#broken-not-different",
   },
@@ -30313,7 +30313,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "음성 결과의 기록 가치",
     definition:
-      "실패한 경로를 합격 기준·측정 방법·무너진 지점과 함께 남겨 두면 같은 발상이 다시 떠올랐을 때 탐색을 반복하지 않고, 다른 회차의 관찰과 맞물려 더 큰 결론을 만든다는 관점입니다. 기록 없이 지운 실패는 같은 비용으로 다시 치러집니다.",
+      "실패한 경로를 합격 기준·측정 방법·무너진 지점과 함께 남겨 두면 같은 발상이 다시 떠올랐을 때 탐색을 반복하지 않게 된다는 관점입니다. 점검표는 한 경로의 통과 여부만 말하며 3D 형태 제어 일반의 성패를 주장하지 않습니다.",
     canonicalHref: "/cs/ai/negative-result-3d-face-control#negative-gate",
   },
   "medium-of-exchange": {
@@ -32266,7 +32266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계층별 장애 흡수 시간 상수",
     aliases: ["장애 사다리", "흡수 계층", "failure absorption"],
     definition:
-      "장애를 흡수하는 데 걸리는 시간이 계층마다 자릿수로 다릅니다. 클러스터 안의 파드 재선택은 밀리초, 게이트웨이 fallback은 초, 엣지의 리전 우회는 초에서 분, 중앙의 재스케줄과 프로비저닝은 분에서 시간입니다. 어떤 장애를 어느 층에 맡길지는 그 층의 시간 상수가 그 장애가 만드는 손해보다 짧은지로 정합니다.",
+      "장애를 흡수하는 데 걸리는 시간이 계층마다 자릿수로 다르다는 것이 설계상의 크기 순서입니다. 클러스터 안의 파드 재선택은 밀리초, 게이트웨이 fallback은 초, 엣지의 리전 우회는 초에서 분, 중앙의 재스케줄과 프로비저닝은 분에서 시간입니다. 어떤 장애를 어느 층에 맡길지는 그 층의 시간 상수가 그 장애가 만드는 손해보다 짧은지로 정합니다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#time-constants",
   },
   "request-state-failure-axis": {
@@ -32296,7 +32296,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "포화를 장애로 신고하지 않기",
     aliases: ["readiness로 수용량 표현 금지", "연쇄 붕괴", "요청 단위 셰딩"],
     definition:
-      "살아 있는가, 서빙할 준비가 됐는가, 지금 더 받을 수 있는가는 서로 다른 신호이며 셋째를 앞의 둘로 표현하면 안 됩니다. 포화한 파드를 풀에서 빼면 그 몫이 남은 파드로 가서 차례로 같은 임계를 넘기므로, 수용량은 파드를 빼는 대신 요청 단위로 낮은 등급부터 거절해 다룹니다.",
+      "살아 있는가, 서빙할 준비가 됐는가, 지금 더 받을 수 있는가는 서로 다른 신호이며 셋째를 앞의 둘로 표현하면 안 됩니다. 포화한 파드를 풀에서 빼면 그 몫이 남은 파드로 가서 차례로 같은 임계를 넘기므로, 요청 단위 거절 장치가 있다는 전제에서는 수용량을 파드를 빼는 대신 낮은 등급부터 거절해 다루는 편이 낫다는 것이 이 글의 설계 판단입니다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#saturation",
   },
   "state-authority-and-failure-mode": {
@@ -32356,7 +32356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단가를 움직이는 것은 전기요금이 아니라 가동률",
     aliases: ["상각 비중", "유휴는 재고"],
     definition:
-      "토큰당 원가에서 전력은 5~15퍼센트이고 하드웨어 상각이 60~75퍼센트여서, 지역별 전기요금 차이는 한 자릿수 퍼센트로 흡수됩니다. 반면 가동률은 단가 식의 분모에 그대로 들어가 60퍼센트가 40퍼센트로 떨어지면 단가가 1.5배가 되므로, 쉬는 가속기는 지워도 되는 매몰비용이 아니라 팔지 못한 재고로 다뤄야 합니다.",
+      "(가정) 토큰당 원가에서 하드웨어 상각이 전력보다 훨씬 큰 비중이면 지역별 전기요금 차이는 작게 흡수됩니다. 반면 가동률은 단가 식의 분모에 그대로 들어가 60퍼센트가 40퍼센트로 떨어지면 단가가 1.5배가 되므로, 쉬는 가속기는 지워도 되는 매몰비용이 아니라 팔지 못한 재고로 다뤄야 합니다.",
     canonicalHref: "/cs/ai/own-vs-rent-inference-capacity#what-moves-it",
   },
   "standard-claim-three-levels": {
@@ -32406,7 +32406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검증된 단위는 개별 버전이 아니라 조합",
     aliases: ["구성표 핀", "버전 승격 절차"],
     definition:
-      "빠른 릴리스 주기에서 스택은 개별 버전이 아니라 엔진·게이트웨이·메시의 검증된 버전을 함께 적은 구성표를 냅니다. 구성 요소 하나만 최신으로 올리면 각각이 안정 버전이어도 그 조합은 검증된 적이 없으며, 드라이버 하한을 올리는 변경이 섞이면 스택 갱신이 노드 전체를 건드리는 일이 됩니다.",
+      "빠른 릴리스 주기에서 스택은 개별 버전이 아니라 릴리스가 검증한 조합을 냅니다(조합은 릴리스 문서에서 확인한다고 가정). 구성 요소 하나만 최신으로 올리면 각각이 안정 버전이어도 그 조합은 검증된 적이 없으며, 드라이버 하한을 올리는 변경이 섞이면 스택 갱신이 노드 전체를 건드리는 일이 됩니다.",
     canonicalHref: "/cs/ai/inference-stack-standard-levels#version-pinning",
   },
   "comparison-unit-mismatch": {
@@ -55506,7 +55506,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "switchless-collective-measurement-boundary",
     relation: "extends",
     reason:
-      "일반 nccl-tests 지표를 16×400G line-rate 합·NIC counter·프로젝트 실측과 분리한 B300 ledger로 확장합니다.",
+      "일반 nccl-tests 지표를 16×400G line-rate 합·NIC counter·자체 측정값과 분리한 B300 ledger로 확장합니다.",
   },
   {
     from: "nccl-direct-rail-selection",

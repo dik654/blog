@@ -196,7 +196,7 @@ export const agentOpsArticles: Article[] = [
       },
       {
         id: "boundary",
-        title: "이것은 모델 비교가 아니고 표본도 하나입니다",
+        title: "이것은 검증자 비교가 아니고 수치는 설명용입니다",
       },
     ],
     component: () => import("@/pages/articles/ai/cross-review-error-classes"),

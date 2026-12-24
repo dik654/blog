@@ -1343,7 +1343,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "Qwen3.8-Flash-Next 공개 config revision과 transformers qwen4_exp f62dc9bf2c90 스냅샷 하나만 근거로 삼는다. 서빙 런타임 구현과 실측이 필요한 주제는 이 글에 넣지 않고 별도 글로 분리한다.",
   },
-  "gpu/modded-rtx4090-moe-serving": {
+  "gpu/consumer-gpu-moe-communication-gap": {
     action: "keep" as const,
     status: "reviewed" as const,
     reviewedAt: "2026-10-08",
@@ -1483,7 +1483,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 네 가지 검증이 하나의 절차를 이루고 서로를 근거로 삼아 나누면 각 글이 같은 검증 틀을 다시 세워야 한다.",
     sharedGate:
-      "수치는 한 장비의 프로젝트 실측이며 다른 모델 조합으로 일반화하지 않고, 임계값은 표본 규모의 한계를 함께 밝힌다.",
+      "수치는 모두 '가정'이라고 밝힌 설명용 값이며 측정 결과가 아니고, 임계값은 표본 규모의 한계를 함께 밝힌다.",
   },
   "ai/masked-edit-verb-routing": {
     action: "keep" as const,
@@ -1492,7 +1492,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 동작 분류·모델 성향·마스크 극성·지표 스케일이 하나의 라우팅 결정을 함께 떠받치므로 나누면 각 글이 같은 표를 다시 세워야 한다.",
     sharedGate:
-      "수치는 한 장비·한 회차·한 프롬프트 문체의 실측이며 절대 임계값과 모델 실력 평가로 일반화하지 않는다.",
+      "수치는 '가정'이라고 밝힌 설명용 값이며 절대 임계값이나 모델 실력 평가로 일반화하지 않는다.",
   },
   "ai/removal-is-not-inpainting": {
     action: "keep" as const,
@@ -1501,7 +1501,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 범주 판정·대체 도구·도구 계약·조합 기각이 하나의 결론을 함께 떠받치므로 나누면 각 글이 같은 실패 사례를 다시 세워야 한다.",
     sharedGate:
-      "자동 판정기가 없는 회차이므로 정량 실패율을 주장하지 않고, 실패한 모델 목록과 기각 범위를 측정 조건까지로 한정한다.",
+      "정량 실패율을 주장하지 않고, 설계와 문헌 초록으로 확인한 범위까지만 기각 조건을 서술한다.",
   },
   "ai/roi-resolution-identity-budget": {
     action: "keep" as const,
@@ -1510,7 +1510,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 토큰 예산·유효 구간·크롭·마스크·확대 지표가 모두 하나의 해상도 결정을 떠받치므로 나누면 각 글이 같은 예산 논증을 다시 세워야 한다.",
     sharedGate:
-      "수치는 한 장비·한 소스의 실측이며 토큰 계산은 관계만 보이고 확대 순위는 소스 의존임을 밝힌다.",
+      "수치는 설명용 가정이며 토큰 계산은 관계만 보이고 확대 순위는 소스 의존임을 밝힌다.",
   },
   "ai/reference-identity-pose-separation": {
     action: "keep" as const,
@@ -1519,7 +1519,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 결합 발견·대체 경로·자세 신호 한계·역할 분리가 하나의 구성을 함께 만들므로 나누면 각 글이 같은 제거 실험을 다시 세워야 한다.",
     sharedGate:
-      "세기·구간의 구체 값은 이 모델 조합의 실측이며 한 인물·한 의상에서의 결과임을 밝힌다.",
+      "세기·구간의 구체 값은 주장하지 않고 직접 재는 순서만 제시한다.",
   },
   "ai/generative-identity-diversity": {
     action: "keep" as const,
@@ -1528,7 +1528,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 세 번의 정정이 하나의 서사로 이어지고 각 절이 앞 절의 결론을 뒤집는 구조라 나누면 그 연결이 끊긴다.",
     sharedGate:
-      "수치는 한 장비·특정 모델 조합의 실측이며 증류 결론은 한 가족에서 한 번 잰 것임을 밝힌다.",
+      "수치는 설명용 가정이며 증류 원인은 실험 설계로 가르는 순서만 제시한다.",
   },
   "ai/negative-result-3d-face-control": {
     action: "keep" as const,
@@ -1537,7 +1537,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 세 라운드가 하나의 합격 기준을 공유하고 각 절이 앞 절의 결과를 재해석하는 구조라 나누면 그 연결이 끊긴다.",
     sharedGate:
-      "실패한 것은 이 세 방법이며 수치는 한 장비·네 얼굴 표본의 실측임을 밝힌다.",
+      "3차원 형태 제어 일반이 불가능하다는 주장이 아니며 수치는 설명용 가정임을 밝힌다.",
   },
   "firms/why-firms-exist": {
     "action": "keep",
@@ -5149,13 +5149,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "devices/mosfet-regions-and-transfer": "609b17079e16a8b0",
   "devices/mos-capacitor-and-inversion": "7ef8a5265be2d6c4",
   "devices/pn-junction-and-rectification": "1affd113f57d2b57",
-  "ai/negative-result-3d-face-control": "b8762a2f58a95aec",
-  "ai/generative-identity-diversity": "d6ff67b1464adb62",
-  "ai/reference-identity-pose-separation": "07f8a24d75697f8b",
-  "ai/roi-resolution-identity-budget": "c121f6836b95277c",
-  "ai/removal-is-not-inpainting": "99837c730fe54862",
-  "ai/masked-edit-verb-routing": "f3b12fb469f1ba8b",
-  "ai/generative-measurement-controls": "babb5abf660e3fce",
+  "ai/negative-result-3d-face-control": "01f2c3808c6d25f9",
+  "ai/generative-identity-diversity": "3bb05dcf39335ae5",
+  "ai/reference-identity-pose-separation": "b9919f1682f9c5bd",
+  "ai/roi-resolution-identity-budget": "59c2aad83b8a4340",
+  "ai/removal-is-not-inpainting": "759cc54da7b09d60",
+  "ai/masked-edit-verb-routing": "65838a4d6a34a35c",
+  "ai/generative-measurement-controls": "a8d41b649fa44613",
   "ai/claw-bash": "ba81852a572fea03",
   "ai/claw-cli": "d68f47da7f209708",
   "ai/claw-compaction": "659f19f765b54d61",
@@ -5183,7 +5183,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/image-text-contrastive-pretraining": "7aeac99b5367f707",
   "ai/sam3-promptable-concept-segmentation": "6eff9312d7840751",
   "ai/qwen38-flash-next-architecture": "12e65640078f0359",
-  "gpu/modded-rtx4090-moe-serving": "4ed361b600555c7b",
+  "gpu/consumer-gpu-moe-communication-gap": "ee3fe0d161b8b0ed",
   "gpu/hw-gpu-comparison": "252ef741e4d68006",
   "gpu/b300-switchless-network": "392ce28b1cc6b90c",
   "gpu/gpu-collective-network": "77775bdb8e4bae48",

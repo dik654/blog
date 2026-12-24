@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
-import ProgressiveDetail from "@/components/articles/progressive-detail";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import { CitationBlock } from "@/components/ui/citation";
@@ -157,11 +156,9 @@ export default function InferenceStackStandardLevelsArticle() {
           고르는 컴포넌트가 보는 지표로 &ldquo;the KV-cache utilization, queue
           length of pending requests, active LoRA adapters, etc.&rdquo;를
           듭니다. 같은 문서가 이 자원을 &ldquo;GA since v1.0.0&rdquo;으로
-          표시합니다. 2026년 10월 6일 현재 문서를 다시 확인했습니다. v1.5.0부터
+          표시합니다. 문서를 직접 열어 확인했습니다. v1.5.0부터
           <code>endpointPickerRef</code>는 API 수준에서 선택 항목이지만, 공식 문서는
-          아직 대부분의 구현에서 필요하다고 경고합니다. 이 글이 참고한 사전 조사 노트의
-          초판에는 이 자원이 2026년 4월 릴리스에서 GA 선언됐다고 적혀 있었는데
-          문서와 맞지 않아, 교차 검증에서 정정된 쪽을 따랐습니다. 위층의 제어
+          아직 대부분의 구현에서 필요하다고 경고합니다. 위층의 제어
           자원이 공급자마다 다르다는 것은 이 문서가 다루지 않으며 그 판단은 이
           글의 것입니다.
         </CitationBlock>
@@ -184,9 +181,9 @@ export default function InferenceStackStandardLevelsArticle() {
           </p>
 
           <p className="leading-7">
-            그래서 같은 스택이 여러 엔진을 구성표에 올려 둘 수 있습니다. 실제로
-            널리 쓰이는 조합 하나는 릴리스마다 엔진 셋의 검증된 버전을 함께
-            적어 배포합니다.
+            그래서 같은 스택이 여러 엔진 위에 놓일 수 있습니다. 공개된 llm-d
+            저장소는 vLLM과 SGLang 두 엔진을 거쳐 여러 가속기에서 검증했다고
+            밝히고, 구성 요소와 Helm 차트의 버전은 GitHub Releases 페이지에 둡니다.
           </p>
 
           <p className="leading-7">
@@ -234,36 +231,6 @@ export default function InferenceStackStandardLevelsArticle() {
           output="아래 두 층의 표준 선언, 위층 어댑터의 범위, 그리고 핀할 버전 조합"
         />
 
-        <ProgressiveDetail
-          title="이 절도 초판이 반대로 적었던 곳입니다"
-          preview="초판은 이 스택이 특정 엔진에 묶여 있다고 적었고, 구성표를 확인하면서 뒤집혔습니다."
-        >
-          <div className="prose prose-neutral max-w-none dark:prose-invert">
-            <p className="leading-7">
-              이 글이 근거로 삼은 조사의 초판에는 이 스택이 특정 엔진에 묶여
-              있어 다른 엔진은 일급이 아니라고 적혀 있었습니다.
-            </p>
-
-            <p className="leading-7">
-              교차 검증에서 릴리스 구성표를 확인하자 엔진 셋의 검증된 버전이
-              나란히 적혀 있었고, 그 서술이 정정됐습니다. 다만 같은 정정에
-              단서가 붙었습니다. 경로마다 성숙도가 같은지는 확인되지 않았다는
-              것입니다.
-            </p>
-
-            <p className="leading-7">
-              이 글은 정정된 쪽을 따르되 그 단서까지 함께 씁니다. 목록에 있다는
-              사실만으로 그 엔진에서 원하는 기능이 검증됐다고 읽으면, 초판과
-              반대 방향으로 같은 크기의 실수를 하게 됩니다.
-            </p>
-
-            <p className="leading-7">
-              한 번 틀린 자리가 반대로 한 번 더 틀리기 쉬운 자리이기도 합니다.
-              정정은 주장을 뒤집는 것이지 확신의 크기를 그대로 옮기는 것이
-              아닙니다.
-            </p>
-          </div>
-        </ProgressiveDetail>
       </section>
 
       <section id="hit-rate" className="scroll-mt-20">
@@ -367,7 +334,7 @@ export default function InferenceStackStandardLevelsArticle() {
             "돌아가며 보내는 정책에서 요청이 복제본에 고르게 흩어진다고 둡니다. 실제 분포는 도착 패턴에 따라 다르므로 역수는 어림입니다.",
             "일감이 줄면 대기도 같은 비율로 준다고 두지 않습니다. 이 식은 일감까지만 말하고 대기는 별도의 비선형 관계입니다.",
           ]}
-          interpretation="복제본이 여덟이고 같은 앞부분을 쓰는 요청이 다섯 개인 구성을 보겠습니다. 돌아가며 보내면 적중률이 8분의 1인 12.5퍼센트 수준이라 다시 계산할 양이 87.5퍼센트이고, 캐시 위치를 보고 모으면 다섯 중 넷이 적중해 20퍼센트만 남습니다. 일감은 약 4.4분의 1이 됩니다. 그런데 공개된 실험에서 첫 토큰은 35초에서 120밀리초로 약 292배 줄었습니다. 여기서 읽어야 할 것은 292가 4.4의 산술이 아니라는 점입니다. 줄어든 일감이 큐를 포화에서 빼냈고, 포화 근처에서는 대기가 일감에 비선형으로 반응합니다. 읽으면 안 되는 것은 이 배수를 다른 워크로드에 옮기는 것입니다. 공유 앞부분이 긴 합성 워크로드에서 나온 값이고, 공유가 적으면 g가 작아 적중률 자체가 오르지 않습니다. 앞부분만 보고 고르는 정책이 공유가 많은 환경에서도 성공률 55퍼센트에 그쳤다는 보고가 있어, 부하까지 함께 보는 것이 필요합니다."
+          interpretation="복제본이 여덟이고 같은 앞부분을 쓰는 요청이 다섯 개인 구성을 보겠습니다. 돌아가며 보내면 적중률이 8분의 1인 12.5퍼센트 수준이라 다시 계산할 양이 87.5퍼센트이고, 캐시 위치를 보고 모으면 다섯 중 넷이 적중해 20퍼센트만 남습니다. 일감은 약 4.4분의 1이 됩니다. 그런데 공개된 실험에서 첫 토큰은 35초에서 120밀리초로 약 292배 줄었습니다. 여기서 읽어야 할 것은 292가 4.4의 산술이 아니라는 점입니다. 줄어든 일감이 큐를 포화에서 빼냈고, 포화 근처에서는 대기가 일감에 비선형으로 반응합니다. 읽으면 안 되는 것은 이 배수를 다른 워크로드에 옮기는 것입니다. 공유 앞부분이 긴 합성 워크로드에서 나온 값이고, 공유가 적으면 g가 작아 적중률 자체가 오르지 않습니다. 이 실험의 스케줄러는 캐시 위치와 부하를 함께 보는 점수를 쓰므로, 배수를 캐시 위치만의 효과로 읽어서도 안 됩니다."
         />
 
         <HitRateViz />
@@ -383,9 +350,8 @@ export default function InferenceStackStandardLevelsArticle() {
           60 requests per second&rdquo;에서 첫 토큰이 &ldquo;35 seconds to 120
           milliseconds&rdquo;로, 처리량이 &ldquo;More than doubled
           (+151%)&rdquo;, 요청 지연이 &ldquo;Down 35%&rdquo;입니다. 글을 직접
-          열어 확인했습니다. 이 글이 참고한 사전 조사 노트는 같은 실험을 첫 토큰
-          최대 57배 단축과 처리량 2배로 적고 있는데, 위 수치로는 첫 토큰이 약
-          292배이고 처리량이 2.51배라 맞지 않습니다. 확인한 쪽을 썼습니다. 이
+          열어 확인했습니다. 같은 하드웨어에서 일반 Kubernetes Service 라우팅과
+          캐시·부하 점수 스케줄러를 견준 결과이며, 이
           숫자는 공유 앞부분이 긴 합성 워크로드에서 나온 것이며 다른 워크로드로
           옮길 수 없습니다.
         </CitationBlock>
@@ -402,8 +368,9 @@ export default function InferenceStackStandardLevelsArticle() {
           </p>
 
           <p className="leading-7">
-            그래서 스택 릴리스는 개별 버전이 아니라 구성표를 냅니다. 엔진, 게이트
-            웨이, 메시의 검증된 버전이 함께 적힙니다. 검증한 단위가 그 조합입니다.
+            스택이 구성 요소 여럿으로 이뤄져 있다면 릴리스가 어떤 버전 조합을
+            검증했는지를 문서에서 확인해야 합니다. 검증한 단위는 개별 버전이 아니라
+            그 조합이라는 것이 이 절의 가정입니다.
           </p>
 
           <p className="leading-7">
@@ -423,35 +390,6 @@ export default function InferenceStackStandardLevelsArticle() {
           </p>
         </div>
 
-        <ProgressiveDetail
-          title="아래층 안에서도 경계가 한 번 움직였습니다"
-          preview="표준 저장소가 참조 구현을 덜어 내고 스펙과 적합성만 남기는 쪽으로 정리됐습니다."
-        >
-          <div className="prose prose-neutral max-w-none dark:prose-invert">
-            <p className="leading-7">
-              한동안 표준 저장소가 자원의 스펙과 함께 쓸 만한 구현체까지 들고
-              있었습니다. 그러다 실험적 자원 몇 개를 덜어 내고 구현체를 다른
-              조직으로 옮기는 정리가 있었습니다.
-            </p>
-
-            <p className="leading-7">
-              남은 것은 스펙과 적합성 시험, 그리고 검증용 경량 구현입니다. 실제
-              운영은 별도 조직의 구현체나 공급자 구현체를 쓰는 구조로 굳었습니다.
-            </p>
-
-            <p className="leading-7">
-              이 정리가 앞 절의 구분을 오히려 또렷하게 만듭니다. 아래층은 스펙과
-              시험으로 남고, 가운데층은 여러 구현이 경쟁하되 같은 지표를 보며,
-              위층은 처음부터 공급자의 것이었습니다.
-            </p>
-
-            <p className="leading-7">
-              옮길 때 기준으로 삼을 것도 이것입니다. 적합성 시험을 통과하는
-              선언인지가 아래층의 판정이고, 그 시험이 가운데층의 구현 선택까지
-              보장하지는 않습니다.
-            </p>
-          </div>
-        </ProgressiveDetail>
       </section>
 
       <section id="boundary" className="scroll-mt-20">
@@ -483,6 +421,15 @@ export default function InferenceStackStandardLevelsArticle() {
             분리 배치나 전문가 병렬 같은 개별 기능의 설계는 이 글의 범위 밖입니다. 버전과 이름은 몇 달 단위로 바뀌므로 특정 시점의 목록을
             싣지 않았습니다.
           </p>
+
+          <div className="rounded-lg border border-dashed p-4">
+            <p className="font-semibold">확인하지 못한 것</p>
+            <ul className="mt-2 list-disc pl-5">
+              <li>엔진별 기능(분리 배치, 캐시 전송)의 성숙도가 같은지는 열어 본 자료에 없습니다. 쓸 기능마다 해당 릴리스 노트에서 확인해야 합니다.</li>
+              <li>표준 저장소와 구현체 저장소의 역할 분담이 어떻게 바뀌어 왔는지는 확인하지 못해 싣지 않았습니다.</li>
+              <li>공유 앞부분이 짧은 워크로드에서 이득이 얼마나 줄어드는지는 위 글이 방향만 말하고 수치는 주지 않습니다.</li>
+            </ul>
+          </div>
 
           <p className="leading-7">
             이 층이 무엇을 보고 고르는지는{" "}
