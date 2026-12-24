@@ -4615,8 +4615,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent tool-call round trip",
     definition:
-      "Model이 다음 tool과 인자를 생성하고 외부 실행 결과를 다시 context로 받아 다음 판단을 하는 한 번의 inference→execution→observation 순환입니다.",
-    canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
+      "모델이 다음 도구와 인자를 만들고 실행 결과를 다시 창으로 받아 다음 판단을 하는 한 번의 순환입니다. 직접 호출에서는 결과가 요청마다 모델을 지나고 기록에 남아 이후 요청에도 실리므로, 큰 결과 하나가 읽히는 통과와 다음 호출의 인자로 다시 적히는 통과를 합쳐 모델 경계를 여러 번 지납니다.",
+    canonicalHref: "/cs/ai/agent-code-mode#result-passes",
   },
   "code-mode-program-ir": {
     id: "code-mode-program-ir",
@@ -4624,7 +4624,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Code Mode program as intermediate representation",
     definition:
-      "여러 tool call·변수·loop·branch·error handling을 JSON call의 연속 대신 sandbox가 실행할 짧은 program으로 표현하는 agent 중간 실행 형식입니다.",
+      "여러 도구 호출·변수·반복·분기를 JSON 호출의 연속 대신 실행 환경이 돌릴 짧은 프로그램 하나로 표현하는 방식입니다. 프로그램이 도구를 부르는 동안 결과는 모델이 아니라 실행 환경에 있고, 모델은 프로그램의 최종 출력만 받습니다. 제공사마다 언어(Python, JavaScript)와 허용 표시(allowed_callers)가 다릅니다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "tool-discovery-schema-loading": {
@@ -4633,7 +4633,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Tool discovery · selective schema loading",
     definition:
-      "전체 tool schema를 매 prompt에 넣지 않고 이름·설명 index에서 후보를 찾은 뒤 선택된 signature와 policy만 program API로 load하는 방법입니다.",
+      "정의 전부를 창에 올리지 않고 defer_loading으로 표시한 도구를 검색 도구가 찾을 때만 창에 싣는 방법입니다. 요청에는 모든 정의가 실려 가지만 창에는 항상 두는 도구와 검색 도구, 찾은 몇 개만 들어오고, 찾은 정의는 대화 기록에 붙어 앞부분과 캐시를 건드리지 않습니다.",
     canonicalHref: "/cs/ai/agent-code-mode#tool-discovery",
   },
   "sandbox-local-intermediate-data": {
@@ -4642,8 +4642,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Sandbox-local intermediate data",
     definition:
-      "Tool이 반환한 대량 row·file·response를 매번 model context로 보내지 않고 sandbox memory에서 filter·aggregate한 뒤 제한된 final result만 반환하는 data boundary입니다.",
-    canonicalHref: "/cs/ai/agent-code-mode#code-mode-cost",
+      "도구가 돌려준 많은 행·파일·응답을 모델의 창으로 보내지 않고 실행 환경 안에서 걸러 집계한 뒤 요약만 돌려주는 데이터 경계입니다. 1만 행 100,000 token이 환경 안에 남고 모델은 요약 150 token만 읽는 것이 사례의 예입니다.",
+    canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "code-mode-token-cost-boundary": {
     id: "code-mode-token-cost-boundary",
@@ -4651,7 +4651,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Code Mode token-cost boundary",
     definition:
-      "Program 생성·tool discovery·final result token 비용과 제거되는 반복 prompt·schema·중간 result·판단 token을 비교해 Code Mode가 이득인 조건을 판단하는 비용 경계입니다.",
+      "프로그램을 쓰는 token과 재시도, 요약 결과를 더한 값을 직접 호출에서 모델 경계를 지나는 결과·인자 token과 견주어 프로그램이 이득인 조건을 정하는 비용 경계입니다. 결과가 크고 걸러 쓸 때 이득이고, 호출이 한두 번이거나 결과가 작으면 이득이 없습니다. 실행 요금과 지연은 별도입니다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-cost",
   },
   "deterministic-runtime-control-flow": {
@@ -4696,7 +4696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Direct tool loop · Code Mode decision boundary",
     definition:
-      "반복·분기·data volume·parallelism·각 단계의 semantic judgment·external effect 위험을 비교해 direct call·agent loop·sandbox program·deterministic workflow를 고르는 기준입니다.",
+      "도구의 수·정의 크기·결과 크기·매 결과 뒤의 판단 필요·쓰기와 승인 여부를 비교해 전부 싣고 직접 호출, 검색으로 싣기, 도구에 필터 달기, 프로그램 호출, 직접 호출과 승인 중에서 고르는 기준입니다.",
     canonicalHref: "/cs/ai/agent-code-mode#decision",
   },
   "llm-harness-system-boundary": {
@@ -4850,7 +4850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Working state · long-term memory boundary",
     definition:
       "현재 goal·plan·recent evidence처럼 run 종료와 함께 폐기할 상태와 여러 session에서 재사용할 동의된 사실·preference·procedure를 수명·source·삭제 정책으로 분리하는 경계입니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#overview",
+    canonicalHref: "/cs/ai/agent-memory-lifecycle#memo",
   },
   "context-compaction-fidelity": {
     id: "context-compaction-fidelity",
@@ -4859,7 +4859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Context compaction state fidelity",
     definition:
       "긴 history를 줄인 뒤에도 현재 objective·결정 이유·unresolved issue·artifact identity·next action처럼 이후 행동을 바꾸는 상태가 보존되는지 원 trace와 replay로 확인하는 계약입니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#compaction",
+    canonicalHref: "/cs/ai/context-engineering#what-compaction-loses",
   },
   "context-token-budget-allocation": {
     id: "context-token-budget-allocation",
@@ -26816,8 +26816,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Code-as-action paradigm · program synthesis",
     aliases: ["Code-as-Action", "CodeAct", "Program Synthesis"],
     definition:
-      "Model이 다음 tool 하나를 고르는 개별 action 대신, 자연어 작업 명세로부터 여러 tool 호출·변수·제어 흐름을 담은 실행 가능한 program을 통째로 만들어내는 action 표현 방식입니다. 명세로부터 program을 자동 구성하는 program synthesis 문제를 tool 사용 순서에 적용한 것으로, tool 5개를 순차 호출하면 5번의 model round-trip이 필요하지만 code-as-action으로 program 하나를 합성하면 round-trip이 1번으로 줄어듭니다.",
-    canonicalHref: "/cs/ai/agent-code-mode#overview",
+      "모델이 도구 하나를 고르는 대신 여러 도구 호출과 제어 흐름을 담은 실행 가능한 프로그램을 통째로 만드는 action 표현 방식입니다. 이 글에서는 제공사의 programmatic tool calling이 그 구현으로, 프로그램이 틀리면 오류를 읽고 다시 써야 하므로 재시도 비용이 따릅니다.",
+    canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "sandbox-allowlisted-api-surface": {
     id: "sandbox-allowlisted-api-surface",
@@ -27081,60 +27081,25 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "다음 action을 계획하고 실행한 뒤 반드시 verifier로 결과를 확인하고 나서야 다음 plan을 세우는 반복 절차로, verify 단계를 건너뛰면 한 단계의 부분 실패가 다음 plan의 전제로 그대로 이어지는 것을 막는 verifier-guided agent의 최소 실행 단위입니다.",
     canonicalHref: "/cs/ai/agent-verification#plan-execute-verify",
   },
-  "episodic-semantic-procedural-memory-types": {
-    id: "episodic-semantic-procedural-memory-types",
-    kind: "concept",
-    domain: "computer-science",
-    label: "Episodic · semantic · procedural memory content types",
-    aliases: [
-      "Episodic Memory",
-      "Semantic Memory",
-      "Procedural Memory",
-      "Agent Memory Content Type",
-    ],
-    definition:
-      "Working state·long-term memory라는 수명 축과 별개로, 기억에 담긴 내용을 특정 사건의 경험인 episodic memory, 사건에서 걸러낸 일반화된 사실인 semantic memory, 반복 절차 지식인 procedural memory 세 종류로 구분해 저장·검증 방법을 다르게 정하는 분류입니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#memory-types",
-  },
   "agent-memory-write-retrieval-consolidation-lifecycle": {
     id: "agent-memory-write-retrieval-consolidation-lifecycle",
     kind: "method",
     domain: "computer-science",
-    label: "Memory write · retrieval · consolidation lifecycle",
-    aliases: ["Memory Write", "Memory Retrieval", "Memory Consolidation"],
+    label: "메모리 쓰기·읽기와 오프라인 정리",
+    aliases: ["Memory Write", "Memory Retrieval", "Memory Consolidation", "Offline consolidation"],
     definition:
-      "새 사건·사실을 언제 기록할지 정하는 memory write, 지금 context와 관련 있는 기억만 다시 불러오는 memory retrieval, 반복되거나 salience 높은 기억을 장기 저장으로 통합하는 memory consolidation을 이 순서로 고정한 agent memory의 실행 파이프라인입니다.",
+      "세션 중에는 에이전트가 메모를 쓰고 필요할 때 읽으며, 세션 밖의 오프라인 정리가 기록을 읽어 틀린 메모를 고치고 합치고 색인을 줄이는 구조입니다. 정리는 메모를 원문 기록과 맞춰 볼 수 있어 메모만 읽는 세션이 할 수 없는 검증을 합니다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#lifecycle",
-  },
-  "memory-compression-vs-forgetting": {
-    id: "memory-compression-vs-forgetting",
-    kind: "concept",
-    domain: "computer-science",
-    label: "Memory compression vs. memory forgetting",
-    aliases: ["Memory Compression", "Memory Forgetting"],
-    definition:
-      "긴 기억을 요약해 손실된 형태로나마 남기는 memory compression과, 만료·철회된 기억을 복원 대상에서 완전히 제외하는 memory forgetting을 서로 다른 gate로 구분하는 계약으로, compression은 검증 여지를 남기지만 forgetting은 남기지 않습니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#lifecycle",
-  },
-  "memory-salience-scoring": {
-    id: "memory-salience-scoring",
-    kind: "metric",
-    domain: "computer-science",
-    label: "Memory salience scoring",
-    aliases: ["Memory Salience", "Salience Score"],
-    definition:
-      "여러 기억 중 어느 것이 다음 retrieval에 남을지 정하는 점수로, recency(최근성)·importance(중요도)·relevance(현재 query와의 관련성) 세 값을 각각 정규화한 뒤 가중합으로 계산하는 방법입니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#salience-integrity",
   },
   "memory-contamination-and-grounding": {
     id: "memory-contamination-and-grounding",
     kind: "concept",
     domain: "computer-science",
-    label: "Memory contamination vs. memory grounding",
-    aliases: ["Memory Contamination", "Memory Grounding"],
+    label: "틀린 메모의 확산과 한 문서 한 쓰기 주체",
+    aliases: ["Memory Contamination", "Memory Grounding", "Single writer per document"],
     definition:
-      "오염되거나 틀린 정보가 기억에 섞여 이후 판단을 계속 왜곡하는 위험인 memory contamination과, 기억을 실제 source로 되짚어 검증할 수 있는지 요구해 그 위험을 걸러내는 memory grounding을 짝으로 다루는 계약입니다.",
-    canonicalHref: "/cs/ai/agent-memory-lifecycle#salience-integrity",
+      "틀렸거나 낡은 메모가 색인에 있으면 모든 새 세션이 그것을 믿고 시작해 피해가 세션 수만큼 곱해지는 위험입니다. 출처와 확인일을 적고, 오프라인 정리가 원문 기록과 대조하고, 한 문서에는 쓰는 주체를 하나만 두어 서로의 줄을 덮어쓰지 못하게 해 줄입니다.",
+    canonicalHref: "/cs/ai/agent-memory-lifecycle#wrong-note",
   },
   "agent-scaffold-runtime-structure": {
     id: "agent-scaffold-runtime-structure",
@@ -45243,6 +45208,46 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     definition:
       "상위 모델이 지휘하고 작은 모델이 하위 작업을 맡거나 실행 모델이 막힐 때 상위 모델에 자문하는 구성, 그리고 모든 출력 토큰의 양을 조절하는 effort 설정으로 캐시와 별개로 비용을 조절하는 손잡이입니다. 대화 중 최상위 effort를 바꾸면 캐시가 깨질 수 있어 처음에 정해 고정하는 것이 권고입니다.",
     canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#model-tiers",
+  },
+  "programmatic-caller-boundary": {
+    id: "programmatic-caller-boundary",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Programmatic tool call caller boundary",
+    aliases: ["allowed_callers", "Direct vs programmatic call"],
+    definition:
+      "프로그램이 도구를 부르도록 허용하는 표시(allowed_callers)와 응답의 caller 필드로 모델의 직접 호출과 프로그램의 호출을 구분하는 경계입니다. 프로그램은 제공사 환경에서 돌아도 도구는 내 앱이 실행하므로 검증·권한·승인은 내 앱의 몫이고, 표시는 호출을 막지 못해 직접 호출도 받을 준비가 필요하며 쓰기와 승인은 직접 호출로 남깁니다.",
+    canonicalHref: "/cs/ai/agent-code-mode#requirements",
+  },
+  "agent-memory-four-layers": {
+    id: "agent-memory-four-layers",
+    kind: "concept",
+    domain: "computer-science",
+    label: "에이전트 메모리의 네 층: 기록, 메모, 정리된 표현, 주입되는 색인",
+    aliases: ["Transcripts, notes, representations, injected context", "Agent memory layers"],
+    definition:
+      "세션이 끝나도 남는 지식을 읽히는 빈도로 나눈 네 층입니다. 맨 아래 검색 가능한 작업 기록, 에이전트가 적은 메모, 메모를 엮은 위키 같은 정리된 표현, 매 세션 처음부터 실리는 작은 색인이며 아래로 갈수록 많고 드물게 읽힙니다. 창 안의 압축은 이 정의에 들어가지 않습니다.",
+    canonicalHref: "/cs/ai/agent-memory-lifecycle#layers",
+  },
+  "agent-memory-injected-index-budget": {
+    id: "agent-memory-injected-index-budget",
+    kind: "method",
+    domain: "computer-science",
+    label: "주입되는 색인의 크기 예산",
+    aliases: ["Injected memory index budget", "MEMORY.md line limit"],
+    definition:
+      "메모 전체를 매 세션에 싣지 않고 메모 한 줄당 색인 한 줄만 처음부터 싣고 본문은 필요할 때 읽는 구조에서, 색인 줄 수 × 줄당 token과 읽은 메모 수 × 본문 token을 더한 값으로 세션당 주입 비용을 재는 방법입니다. 상한을 넘는 색인의 뒤쪽은 보이지 않으므로 정리로 줄여야 합니다.",
+    canonicalHref: "/cs/ai/agent-memory-lifecycle#injection-budget",
+  },
+  "agent-instruction-file-map": {
+    id: "agent-instruction-file-map",
+    kind: "concept",
+    domain: "computer-science",
+    label: "지시 파일(AGENTS.md)은 사람이 쓰는 짧은 지도",
+    aliases: ["AGENTS.md", "CLAUDE.md", "Instruction file"],
+    definition:
+      "사람이 저장소에 두는 에이전트용 안내서로, 필수 필드가 없는 마크다운이며 하위 폴더에서는 가장 가까운 파일이 우선합니다. 큰 파일은 작업과 코드를 밀어내고 낡은 규칙이 쌓이므로 100줄 안팎의 목차로 두고 상세는 저장소 문서로 가리킵니다. 모델이 쓰는 자동 메모와 쓰는 주체가 다릅니다.",
+    canonicalHref: "/cs/ai/agent-memory-lifecycle#instruction-files",
   },
 };
 
@@ -76792,53 +76797,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "Loop의 verify 단계가 어떤 verifier를 적용할지 external ground truth·semantic verifier 구분이 정합니다.",
   },
   {
-    from: "working-state-long-term-memory-boundary",
-    to: "episodic-semantic-procedural-memory-types",
-    relation: "extends",
-    reason:
-      "저장 기간으로 나눈 기존 경계 위에 기억에 담긴 내용 종류라는 새 축을 추가합니다.",
-  },
-  {
-    from: "episodic-semantic-procedural-memory-types",
-    to: "agent-memory-write-retrieval-consolidation-lifecycle",
-    relation: "prerequisite",
-    reason:
-      "어떤 내용 종류의 기억인지 정해야 write·retrieval이 다룰 대상 스키마를 정할 수 있습니다.",
-  },
-  {
     from: "context-compaction-fidelity",
     to: "agent-memory-write-retrieval-consolidation-lifecycle",
     relation: "contrasts",
     reason:
       "Compaction은 한 run 안의 state 압축이고 consolidation은 여러 session에 걸친 장기 통합이라 대상 범위가 다릅니다.",
-  },
-  {
-    from: "agent-memory-write-retrieval-consolidation-lifecycle",
-    to: "memory-compression-vs-forgetting",
-    relation: "extends",
-    reason:
-      "Consolidation 이후 어떤 기억을 압축하고 어떤 기억을 완전히 지울지 정하는 후속 단계를 추가합니다.",
-  },
-  {
-    from: "working-state-long-term-memory-boundary",
-    to: "memory-compression-vs-forgetting",
-    relation: "constrains",
-    reason:
-      "이미 정의한 expiry·delete 정책이 forgetting이 실제로 지울 수 있는 대상 범위를 제한합니다.",
-  },
-  {
-    from: "agent-memory-write-retrieval-consolidation-lifecycle",
-    to: "memory-salience-scoring",
-    relation: "prerequisite",
-    reason:
-      "Retrieval 단계가 salience 순위를 이용해 어떤 기억을 먼저 불러올지 정합니다.",
-  },
-  {
-    from: "memory-salience-scoring",
-    to: "memory-contamination-and-grounding",
-    relation: "contrasts",
-    reason:
-      "Salience는 어떤 기억이 남는지를 정하고 contamination·grounding은 남은 기억이 맞는지를 검사합니다.",
   },
   {
     from: "context-source-provenance-freshness",
@@ -91621,6 +91584,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "agent-prompt-cache-breakeven", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "읽힘이 수명 안에 이어진다는 가정을 깨는 변경의 범위를 정리해 창 배치 규칙으로 닫습니다." },
   { from: "agent-prompt-cache-invalidation-layout", to: "agent-cost-levers-tier-effort", relation: "constrains", reason: "모델 변경과 effort 변경도 캐시를 깰 수 있어 비용 손잡이를 고르는 범위를 제한합니다." },
   { from: "automatic-prefix-cache-scope", to: "agent-prompt-cache-prefix-match", relation: "contrasts", reason: "서버 내부의 KV 재사용과 API 사용자가 표시하고 청구서로 보는 프롬프트 캐시를 구분합니다." },
+  { from: "tool-context-cost", to: "tool-discovery-schema-loading", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를 찾을 때만 창에 싣는 방법으로 줄입니다." },
+  { from: "tool-discovery-schema-loading", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "찾은 정의를 앞부분이 아니라 대화 기록에 붙여 도구 변경이 캐시를 깨는 규칙을 피합니다." },
+  { from: "tool-call-round-trip", to: "sandbox-local-intermediate-data", relation: "prerequisite", reason: "큰 결과가 모델을 두 번 지나가는 비용을 알아야 결과를 실행 환경에 두는 이유가 보입니다." },
+  { from: "sandbox-local-intermediate-data", to: "programmatic-caller-boundary", relation: "constrains", reason: "결과를 환경 안에서 돌리는 방식은 호출자 구분과 쓰기의 직접 호출 남기기로 제한됩니다." },
+  { from: "agent-observation-action-loop", to: "agent-memory-four-layers", relation: "enables", reason: "모델이 호출 사이에 기억이 없다는 루프 구조가 세션을 넘어 지식을 남기는 층을 필요로 하게 합니다." },
+  { from: "compaction-vs-clean-restart", to: "agent-memory-four-layers", relation: "contrasts", reason: "같은 세션 안의 압축은 다음 세션으로 전해지지 않아 메모리의 네 층에 들어가지 않습니다." },
+  { from: "agent-memory-four-layers", to: "agent-memory-injected-index-budget", relation: "prerequisite", reason: "맨 위 주입 층이 작아야 한다는 판단은 층을 나눈 기준(읽히는 빈도)에서 나옵니다." },
+  { from: "agent-memory-injected-index-budget", to: "agent-memory-write-retrieval-consolidation-lifecycle", relation: "extends", reason: "색인을 작게 유지하는 일을 누가 언제 하는지가 세션 밖의 오프라인 정리입니다." },
+  { from: "agent-memory-write-retrieval-consolidation-lifecycle", to: "memory-contamination-and-grounding", relation: "constrains", reason: "정리가 원문과 대조해 고치는 길이 있어야 틀린 메모의 확산을 줄일 수 있습니다." },
+  { from: "agent-memory-injected-index-budget", to: "agent-instruction-file-map", relation: "contrasts", reason: "같은 주입 층이어도 지시 파일은 사람이 쓰고 자동 메모는 모델이 써서 고치는 주체가 다릅니다." },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

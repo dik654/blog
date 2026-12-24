@@ -53745,6 +53745,7 @@ export const ARTICLE_LEARNING: Readonly<
       { id: "tool-context-cost", role: "도구 정의 600에 안내 354를 더한 954토큰을 고정 앞부분으로 재사용합니다." },
     ],
     introducedHere: [
+      { id: "context-compaction-fidelity", role: "요약이 줄인 뒤에도 이후 행동을 바꾸는 결정과 식별자가 남았는지 원 기록과 견주어 확인하는 기준을 세웁니다." },
       { id: "llm-inference-context-state", role: "창을 시스템 지시·도구 정의·모델 출력·도구 결과 네 덩어리의 40턴 장부 60,954토큰으로 셉니다." },
       { id: "context-curation-lifecycle", role: "덜어 내는 세 수단을 같은 사례의 크기와 잃는 것으로 비교해 고르는 기준을 세웁니다." },
       { id: "tool-result-clearing", role: "최근 3개만 남기고 37개를 지워 60,954가 17,294토큰이 되는 계산과 발동선·캐시 대가를 정의합니다." },
@@ -53753,6 +53754,13 @@ export const ARTICLE_LEARNING: Readonly<
       { id: "large-window-context-rot", role: "1M 창에서 667번째 턴에야 넘치는데도 회상과 비용 때문에 덜어 내야 하는 이유를 가릅니다." },
     ],
     conceptExplanations: [
+      {
+        id: "context-compaction-fidelity",
+        sectionId: "what-compaction-loses",
+        intuition: "요약본만 보고 일을 이어도 원래 기록을 읽은 것처럼 같은 결정을 내리는지 확인하는 기준입니다.",
+        workedExample: "6턴째의 '포트는 5433을 쓴다'는 결정이 3,000토큰 요약에서 빠지면 새 창은 기본 포트로 되돌아가 같은 실패를 되풀이합니다.",
+        boundary: "무엇을 남길지는 요약을 쓰는 쪽이 고르므로 충실도는 원 기록과의 대조로만 확인할 수 있고, 이 글은 대조 방법의 세부는 다루지 않습니다.",
+      },
       {
         id: "llm-inference-context-state",
         sectionId: "black-box",
@@ -53799,7 +53807,7 @@ export const ARTICLE_LEARNING: Readonly<
     conceptStages: [
       { label: "01 창의 구성과 장부", relation: "창이 매 턴 통째로 가는 네 덩어리임을 60,954토큰으로 셉니다.", concepts: ["llm-inference-context-state"] },
       { label: "02 도구 결과 지우기", relation: "가장 가벼운 수단의 계산과 대가를 봅니다.", concepts: ["tool-result-clearing"] },
-      { label: "03 요약과 재시작", relation: "압축이 주는 연속성과 잃는 것, 재시작과의 차이를 가릅니다.", concepts: ["compaction-vs-clean-restart"] },
+      { label: "03 요약과 재시작", relation: "압축이 주는 연속성과 잃는 것, 재시작과의 차이를 가릅니다.", concepts: ["compaction-vs-clean-restart", "context-compaction-fidelity"] },
       { label: "04 덜 싣기", relation: "식별자만 들고 필요할 때 읽는 방식을 셉니다.", concepts: ["just-in-time-context-loading"] },
       { label: "05 수단 고르기와 큰 창", relation: "세 수단을 비교하고 큰 창에서도 필요한 이유를 가립니다.", concepts: ["context-curation-lifecycle", "large-window-context-rot"] },
     ],
@@ -54196,383 +54204,169 @@ export const ARTICLE_LEARNING: Readonly<
     ],
   },
   "ai/agent-memory-lifecycle": {
-    entryLevel: true,
+    entryLevel: false,
     entryNote:
-      "Human memory 비유를 전제로 하지 않고 application이 보존하는 typed state와 수명부터 시작합니다.",
+      "실패한 테스트 하나를 고치다 알아낸 사실이 다음 세션에 전해지지 않는 장면에서 시작해, 메모 300개가 매 세션 120,000 token이 되는 계산과 틀린 메모가 번지는 계산을 같은 숫자로 따라갑니다.",
     coreIdea:
-      "현재 run의 working state, 동의된 long-term memory, 원문 artifact, versioned procedure를 수명·source·owner·expiry·delete path로 분리하고 compaction 뒤에는 resume replay로 행동 결정 state의 fidelity를 확인합니다.",
-    assumedKnowledge: [],
+      "세션이 끝나도 남는 지식은 기록, 메모, 정리된 표현, 주입되는 색인의 네 층으로 나뉘고, 매 세션 처음부터 싣는 층은 작아야 합니다. 층 사이는 세션 밖의 오프라인 정리가 옮기며, 한 문서에는 쓰는 주체를 하나만 두고 틀린 메모를 원문과 대조해 고칩니다. 지시 파일은 사람이 쓰는 짧은 지도이고 압축은 메모리가 아닙니다.",
+    assumedKnowledge: [
+      { id: "agent-observation-action-loop", role: "모델이 호출 사이에 기억이 없고 보낸 기록이 아는 전부라는 구조를 세션 간 지식의 출발점으로 재사용합니다." },
+      { id: "compaction-vs-clean-restart", role: "같은 세션 안의 압축과 새 세션 사이의 메모리를 구분하는 기준으로 재사용합니다." },
+    ],
     introducedHere: [
-      {
-        id: "working-state-long-term-memory-boundary",
-        role: "현재 run state와 session 간 재사용 memory를 수명·동의·삭제로 구분합니다.",
-      },
-      {
-        id: "context-compaction-fidelity",
-        role: "Summary가 다음 행동을 바꾸는 state를 원 trace와 같은 값·source로 복원하는지 측정합니다.",
-      },
-      {
-        id: "episodic-semantic-procedural-memory-types",
-        role: "저장 기간 축과 별개로 기억 내용을 episodic·semantic·procedural 세 종류로 나누는 축을 추가합니다.",
-      },
-      {
-        id: "agent-memory-write-retrieval-consolidation-lifecycle",
-        role: "Write→retrieval→consolidation 순서로 기억이 쌓이는 실행 파이프라인을 고정합니다.",
-      },
-      {
-        id: "memory-compression-vs-forgetting",
-        role: "요약해 남기는 compression과 완전히 지우는 forgetting을 다른 gate로 구분합니다.",
-      },
-      {
-        id: "memory-salience-scoring",
-        role: "Recency·importance·relevance 가중합으로 어떤 기억이 남을지 정하는 salience score를 도입합니다.",
-      },
-      {
-        id: "memory-contamination-and-grounding",
-        role: "오염된 기억이 판단을 왜곡하는 위험과 source로 되짚어 검증하는 grounding을 짝으로 고정합니다.",
-      },
+      { id: "working-state-long-term-memory-boundary", role: "세션이 끝나면 사라지는 작업 상태와 다음 세션에 남길 메모를 수명으로 가르는 경계를 어제 8턴 사례로 소개합니다." },
+      { id: "agent-memory-four-layers", role: "기록, 메모, 정리된 표현, 주입되는 색인의 네 층과 층을 나누는 기준을 소개합니다." },
+      { id: "agent-memory-injected-index-budget", role: "색인 줄 수와 읽은 메모 수로 세션당 주입 token을 계산하고 줄 수 상한을 다룹니다." },
+      { id: "agent-memory-write-retrieval-consolidation-lifecycle", role: "세션 안의 쓰기·읽기와 세션 밖 오프라인 정리의 분담을 소개합니다." },
+      { id: "memory-contamination-and-grounding", role: "틀린 메모가 세션 수만큼 번지는 계산과 한 문서 한 쓰기 주체, 원문 대조를 소개합니다." },
+      { id: "agent-instruction-file-map", role: "사람이 쓰는 지시 파일을 짧은 지도로 두는 이유와 자동 메모와의 차이를 소개합니다." },
     ],
     conceptExplanations: [
       {
         id: "working-state-long-term-memory-boundary",
-        sectionId: "overview",
-        intuition:
-          "오늘 할 일과 여러 달 재사용할 사용자 선호, 긴 원문 log, 반복 절차를 같은 서랍에 영구 보관하지 않습니다.",
-        workedExample:
-          "현재 migration의 failed test는 working state, 동의된 언어 선호는 long-term memory, stdout은 artifact, build 절차는 versioned procedure입니다.",
-        boundary:
-          "Model 안에 자동으로 생기는 인간식 장기 기억이 아니며 source·동의·expiry·update·delete·tenant isolation이 필요합니다.",
+        sectionId: "memo",
+        intuition: "오늘 작업하며 쓰는 메모지는 버리고, 다음에도 쓸 것만 노트에 옮겨 적는 구분입니다.",
+        workedExample: "어제 8턴(12,000 token)에 걸쳐 알아낸 'DB를 먼저 띄운다'는 사실은 한 줄 60 token 메모로 남기고, 중간 시행착오는 버립니다.",
+        boundary: "무엇이 오래 남길 사실인지는 사람이나 정리 작업이 판단해야 하고, 이 글은 그 기준을 수명과 재사용 여부로만 설명합니다.",
       },
       {
-        id: "context-compaction-fidelity",
-        sectionId: "compaction",
-        intuition:
-          "긴 일지를 줄여도 다음 작업자가 결정을 뒤집지 않게 objective·reason·unresolved·artifact·next action을 보존합니다.",
+        id: "agent-memory-four-layers",
+        sectionId: "layers",
+        intuition: "자주 읽히는 것은 작게 위에 두고 드물게 읽히는 것은 많이 아래에 두는 보관 방식입니다.",
         workedExample:
-          "50개 tool 원문은 URI·digest로 옮기고 6개 필수 state key 중 4개만 정확히 복원되면 fidelity는 4/6입니다.",
-        boundary:
-          "요약 문장이 자연스럽거나 짧다는 것과 state가 충실하다는 것은 다르며 already-executed effect도 별도 보존해야 합니다.",
+          "어제의 8턴 대화는 기록, 한 줄 메모는 메모, 테스트 환경을 모은 문서는 정리된 표현, 메모 한 줄당 25 token 색인은 주입 층에 놓입니다.",
+        boundary: "네 층은 Anthropic Engineering 글의 구분이고 제품마다 층 수와 이름이 다릅니다. 압축과 모델 가중치 변경은 이 정의에 들어가지 않습니다.",
       },
       {
-        id: "episodic-semantic-procedural-memory-types",
-        sectionId: "memory-types",
-        intuition:
-          "오늘 무슨 일이 있었는지, 무엇이 사실인지, 어떻게 하는지를 같은 서랍에 넣지 않고 내용 종류로 나눕니다.",
+        id: "agent-memory-injected-index-budget",
+        sectionId: "injection-budget",
+        intuition: "창에 항상 실리는 곳은 좁으니, 이름만 싣고 본문은 필요할 때 읽습니다.",
         workedExample:
-          "지난주 결제 실패 사건은 episodic, ‘한국어를 선호한다’는 semantic, 배포 5단계 순서는 procedural입니다.",
-        boundary:
-          "이 축은 working state·long-term memory라는 수명 축과 독립적이며, 수명 분류를 대체하지 않습니다.",
+          "메모 300개 × 400 = 120,000, 정리한 색인 90 × 25 = 2,250에 읽은 메모 2 × 400 = 800을 더한 3,050으로 약 39배 차이입니다.",
+        boundary: "메모 개수와 token 크기는 가정이고, 200줄·25KB 상한은 Claude Code 문서의 현재 값이라 제품과 버전에 따라 다릅니다.",
       },
       {
         id: "agent-memory-write-retrieval-consolidation-lifecycle",
         sectionId: "lifecycle",
-        intuition:
-          "언제 적을지, 언제 다시 꺼낼지, 언제 오래 남길지를 한 순서로 고정해 기억이 무작위로 쌓이지 않게 합니다.",
+        intuition: "낮 동안 적어 둔 메모를 밤에 다시 읽어 합치고 고치는 정리입니다.",
         workedExample:
-          "하루 12개 사건을 write하고, 다음 session에서 query와 관련 있는 top-5만 retrieve하며, 그중 반복 언급된 2개만 consolidate합니다.",
-        boundary:
-          "이 파이프라인은 compaction과 다른 층위이며, 한 run 안의 state 압축이 아니라 여러 session에 걸친 장기 통합을 다룹니다.",
-      },
-      {
-        id: "memory-compression-vs-forgetting",
-        sectionId: "lifecycle",
-        intuition:
-          "압축은 줄여서라도 흔적을 남기고, forgetting은 흔적 자체를 없앱니다.",
-        workedExample:
-          "tool log 100개를 20개 요약 문장으로 압축하거나, 만료된 기억 5건을 완전히 삭제합니다.",
-        boundary:
-          "Forgetting 대상은 expiry·동의 철회처럼 되돌릴 필요가 없는 항목으로 좁혀야 하며, 압축된 기억과 달리 재검증할 원문이 남지 않습니다.",
-      },
-      {
-        id: "memory-salience-scoring",
-        sectionId: "salience-integrity",
-        intuition:
-          "최근에 봤는지, 중요한지, 지금 상황과 관련 있는지를 각각 점수로 매겨 더한 값으로 우선순위를 정합니다.",
-        workedExample:
-          "recency=0.9·importance=0.2·relevance=0.1이면 합은 1.2로, 세 값이 모두 높은 다른 기억(2.5)보다 밀립니다.",
-        boundary:
-          "가중치는 구현마다 다르게 둘 수 있으며, Generative Agents 논문 구현은 세 가중치를 모두 1로 둔 조건일 뿐입니다.",
+          "정리 작업이 기록을 읽어 틀린 포트를 고치고, DB 관련 메모 열두 개를 한 문서로 합치고, 300줄 색인을 90줄로 줄입니다.",
+        boundary: "정리의 적절한 주기와 정리 결과의 검증은 제공사 글도 열린 질문으로 적습니다. 여기서는 구조만 다룹니다.",
       },
       {
         id: "memory-contamination-and-grounding",
-        sectionId: "salience-integrity",
-        intuition:
-          "틀린 정보가 한 번 기억에 섞이면 이후 판단마다 계속 잘못 참조되므로, 기억이 어디서 왔는지 되짚을 수 있어야 합니다.",
+        sectionId: "wrong-note",
+        intuition: "틀린 줄 하나가 색인에 있으면 시작하는 세션마다 그 줄을 믿고 같은 실수를 되풀이합니다.",
         workedExample:
-          "잘못 말한 예산 100만원이 semantic memory로 저장되면 이후 세 번의 추천이 모두 그 값을 참조합니다.",
-        boundary:
-          "Grounding은 source·turn id·문서 존재 여부만 확인하며, 그 source 내용 자체가 최신이거나 옳다는 것까지 보장하지는 않습니다.",
+          "세션 40번 중 테스트를 도는 25번이 틀린 포트로 3턴씩 헤매면 25 × 4,500 = 112,500, 두 번 만에 고치면 9,000입니다. 쓰기 주체를 나눈 위키는 57개 중 41개 대신 57개가 살았습니다.",
+        boundary: "세션 횟수와 헤매는 턴 수는 가정이고, 57개 중 41개는 Anthropic 글의 평가 조건에서 나온 값입니다. 악의적 메모 주입은 이 글의 범위 밖입니다.",
+      },
+      {
+        id: "agent-instruction-file-map",
+        sectionId: "instruction-files",
+        intuition: "사람이 새 팀원에게 주는 한 장짜리 안내이고, 상세는 문서가 있는 곳만 알려 줍니다.",
+        workedExample:
+          "DB를 먼저 띄운다는 사실이 팀 규칙이면 지시 파일에 한 줄로 올리고, 에이전트가 우연히 알아낸 사정이면 메모에 둡니다.",
+        boundary: "100줄과 200줄은 각각 OpenAI 글의 실천과 Claude Code 문서의 권고입니다. 규칙의 이행을 보장하는 장치가 아닙니다.",
       },
     ],
     conceptStages: [
       {
-        label: "Classify",
-        relation:
-          "Working state·memory·artifact·procedure를 수명으로, episodic·semantic·procedural을 내용 종류로 분류",
-        concepts: [
-          "working-state-long-term-memory-boundary",
-          "episodic-semantic-procedural-memory-types",
-        ],
+        label: "01 왜 남겨야 하나",
+        relation: "어제 알아낸 것이 새 세션에 없는 장면과 메모 한 줄의 이득을 봅니다.",
+        concepts: ["agent-memory-four-layers", "working-state-long-term-memory-boundary"],
       },
       {
-        label: "Govern",
-        relation: "Owner·source·consent·expiry·delete path 부착",
-        concepts: [
-          "context-source-provenance-freshness",
-          "working-state-long-term-memory-boundary",
-        ],
+        label: "02 무엇을 매번 싣나",
+        relation: "색인 줄 수와 읽은 메모 수로 세션당 token을 계산합니다.",
+        concepts: ["agent-memory-injected-index-budget"],
       },
       {
-        label: "Lifecycle",
-        relation:
-          "Write→retrieval→consolidation 순서로 기억을 쌓고, 낮은 우선순위는 compression·forgetting으로 줄임",
-        concepts: [
-          "agent-memory-write-retrieval-consolidation-lifecycle",
-          "memory-compression-vs-forgetting",
-        ],
+        label: "03 누가 정리하나",
+        relation: "세션 밖의 오프라인 정리가 층 사이를 옮기는 방식입니다.",
+        concepts: ["agent-memory-write-retrieval-consolidation-lifecycle"],
       },
       {
-        label: "Compact",
-        relation: "필수 state schema와 artifact receipt 보존",
-        concepts: [
-          "working-state-long-term-memory-boundary",
-          "context-compaction-fidelity",
-        ],
+        label: "04 틀리면 어떻게 되나",
+        relation: "한 쓰기 주체와 원문 대조로 틀린 메모의 확산을 줄입니다.",
+        concepts: ["memory-contamination-and-grounding"],
       },
       {
-        label: "Integrity",
-        relation:
-          "Salience score로 남을 기억을 정하고 contamination·grounding으로 신뢰성을 검사",
-        concepts: [
-          "memory-salience-scoring",
-          "memory-contamination-and-grounding",
-        ],
-      },
-      {
-        label: "Resume",
-        relation: "새 context에서 원 trace와 next action replay",
-        concepts: ["context-compaction-fidelity"],
+        label: "05 사람이 쓰는 층",
+        relation: "지시 파일을 짧은 지도로 두고 압축과 구분합니다.",
+        concepts: ["agent-instruction-file-map"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question:
-          "Goal·failed test·user preference·stdout·procedure를 네 저장 유형으로 분류하라.",
-        answerChecklist: [
-          "working state",
-          "long-term memory",
-          "artifact",
-          "versioned procedure",
-          "reason",
-        ],
-        requiredConcepts: ["working-state-long-term-memory-boundary"],
-        sectionId: "overview",
+        question: "메모 300개를 매 세션에 전부 실을 때와 정리한 색인 90줄에 메모 2개를 읽을 때의 token을 각각 구하세요.",
+        answerChecklist: ["300 × 400 = 120,000", "90 × 25 + 2 × 400 = 3,050", "약 39배"],
+        sectionId: "injection-budget",
+        requiredConcepts: ["agent-memory-injected-index-budget"],
       },
       {
         level: "basic",
-        question:
-          "Long-term memory record에 source·owner·expiry·delete 필드를 설계하라.",
-        answerChecklist: [
-          "user/tenant",
-          "source",
-          "consent",
-          "createdAt",
-          "expiresAt",
-          "update",
-          "delete path",
-        ],
-        requiredConcepts: ["working-state-long-term-memory-boundary"],
-        sectionId: "lifetimes",
+        question: "메모리의 네 층을 아래부터 쓰고 읽히는 빈도를 층마다 한마디로 쓰세요.",
+        answerChecklist: ["기록, 메모, 정리된 표현, 주입되는 색인", "아래로 갈수록 많고 드물게 읽힘", "주입되는 색인은 모든 세션이 처음부터 읽음"],
+        sectionId: "layers",
+        requiredConcepts: ["agent-memory-four-layers"],
       },
       {
         level: "basic",
-        question:
-          "긴 tool output을 summary에 복사하지 않고 artifact로 보존하는 이유를 쓰라.",
-        answerChecklist: [
-          "context cost",
-          "raw fidelity",
-          "URI",
-          "digest",
-          "producer",
-          "reopen",
-        ],
-        requiredConcepts: ["working-state-long-term-memory-boundary"],
-        sectionId: "overview",
+        question: "어제의 8턴 탐색을 메모 한 줄이 덜어 준다면 한 번만 맞아도 이득인 이유를 숫자로 보이세요.",
+        answerChecklist: ["8 × 1,500 = 12,000 token", "메모 본문 60 token과 색인 25 token", "한 번 맞으면 이득"],
+        sectionId: "memo",
+        requiredConcepts: ["agent-memory-four-layers"],
       },
       {
         level: "basic",
-        question: "Compaction이 보존해야 할 여섯 필수 state key를 쓰라.",
-        answerChecklist: [
-          "goal",
-          "decision",
-          "reason",
-          "unresolved",
-          "artifact",
-          "next action",
-        ],
-        requiredConcepts: ["context-compaction-fidelity"],
+        question: "압축과 메모리가 다른 이유와 둘을 함께 쓰는 분담을 설명하세요.",
+        answerChecklist: ["압축 요약은 그 세션과 함께 사라짐", "메모리는 세션 사이로 전해짐", "압축이 활성 창을 줄이고 메모리가 요약을 거쳐도 남길 정보를 맡음"],
         sectionId: "compaction",
+        requiredConcepts: ["agent-memory-four-layers"],
+      },
+      {
+        level: "advanced",
+        question: "메모가 300개인데 색인이 처음 200줄만 읽힌다면 보이지 않는 메모 수와 색인 token을 구하고 대책을 쓰세요.",
+        answerChecklist: ["100개가 보이지 않음", "200 × 25 = 5,000", "정리로 중복을 합치고 낡은 것을 빼 줄 수를 상한 안으로 줄임"],
+        sectionId: "injection-budget",
+        requiredConcepts: ["agent-memory-injected-index-budget", "agent-memory-write-retrieval-consolidation-lifecycle"],
+      },
+      {
+        level: "advanced",
+        question: "틀린 포트 메모를 세 번 만에 고칠 때의 낭비와 그대로 둘 때의 차이를 구하세요.",
+        answerChecklist: ["세션당 3 × 1,500 = 4,500", "3 × 4,500 = 13,500 대 25 × 4,500 = 112,500", "차이 99,000"],
+        sectionId: "wrong-note",
+        requiredConcepts: ["memory-contamination-and-grounding"],
+      },
+      {
+        level: "advanced",
+        question: "테스트 환경 사실을 지시 파일과 자동 메모 중 어디에 둘지 기준을 쓰세요.",
+        answerChecklist: ["팀 전체의 규칙이면 지시 파일", "에이전트가 우연히 알아낸 사정이면 메모", "여러 번 맞으면 사람이 지시 파일로 올림"],
+        sectionId: "instruction-files",
+        requiredConcepts: ["agent-instruction-file-map"],
+      },
+      {
+        level: "advanced",
+        question: "두 에이전트가 같은 표에 쓸 때의 위험과 쓰는 주체를 나눈 효과를 측정값으로 설명하세요.",
+        answerChecklist: ["저장이 서로의 줄을 지움", "57개 중 41개 대 57개 모두 생존", "측정은 글의 평가 조건에서 나온 값"],
+        sectionId: "single-writer",
+        requiredConcepts: ["memory-contamination-and-grounding"],
       },
       {
         level: "basic",
-        question:
-          "필수 key 6개 중 4개가 정확할 때 fidelity를 계산하고 해석하라.",
-        answerChecklist: [
-          "4/6",
-          "value and source",
-          "not prose quality",
-          "release failure",
-        ],
-        requiredConcepts: ["context-compaction-fidelity"],
-        sectionId: "compaction",
-      },
-      {
-        level: "basic",
-        question:
-          "Working state 종료와 long-term memory 삭제의 서로 다른 trigger를 쓰라.",
-        answerChecklist: [
-          "run completion",
-          "checkpoint",
-          "user request",
-          "expiry",
-          "tenant removal",
-          "index/cache deletion",
-        ],
+        question: "어제 8턴 동안 알아낸 사실을 새 세션이 다시 알아내려면 token이 얼마나 들고, 60 token짜리 메모 한 줄이면 몇 배 줄어드는지 구하세요.",
+        answerChecklist: ["8 × 1,500 = 12,000", "메모 한 줄 60", "12,000 ÷ 60 = 200배"],
+        sectionId: "memo",
         requiredConcepts: ["working-state-long-term-memory-boundary"],
-        sectionId: "lifetimes",
       },
       {
-        level: "advanced",
-        question:
-          "새 context만으로 objective·decision·unresolved·next action을 복원하는 resume test를 설계하라.",
-        answerChecklist: [
-          "fresh session",
-          "compacted input only",
-          "state questions",
-          "trace comparison",
-          "safe next action",
-          "failure threshold",
-        ],
-        requiredConcepts: ["context-compaction-fidelity"],
-        sectionId: "resume",
-      },
-      {
-        level: "advanced",
-        question:
-          "Compaction 뒤 이미 실행한 payment write를 반복하지 않게 state schema를 보강하라.",
-        answerChecklist: [
-          "effect receipt",
-          "operation ID",
-          "status",
-          "destination",
-          "retry policy",
-          "idempotency",
-          "no duplicate",
-        ],
-        requiredConcepts: ["context-compaction-fidelity"],
-        sectionId: "resume",
-      },
-      {
-        level: "advanced",
-        question:
-          "User preference가 stale·conflicting일 때 memory update rule을 설계하라.",
-        answerChecklist: [
-          "source",
-          "timestamp",
-          "explicit correction",
-          "canonical latest",
-          "expiry",
-          "audit history",
-          "delete",
-        ],
-        requiredConcepts: [
-          "working-state-long-term-memory-boundary",
-          "context-source-provenance-freshness",
-        ],
-        sectionId: "lifetimes",
-      },
-      {
-        level: "advanced",
-        question:
-          "Fidelity 1.0이어도 release할 수 없는 privacy·authorization 반례를 두 개 쓰라.",
-        answerChecklist: [
-          "sensitive value retained",
-          "wrong tenant",
-          "expired consent",
-          "unauthorized artifact",
-          "separate gates",
-        ],
-        requiredConcepts: ["context-compaction-fidelity"],
-        sectionId: "resume",
-      },
-    ],
-    papers: [
-      {
-        title: "MemGPT: Towards LLMs as Operating Systems",
-        href: "https://arxiv.org/abs/2310.08560",
-        problem:
-          "고정 context window를 넘는 document와 multi-session state를 필요할 때 사용할 수 있게 관리하는 문제",
-        contribution:
-          "OS memory hierarchy에서 영감을 받은 virtual context management와 tier 이동을 제안",
-        assumptions:
-          "논문의 model·memory implementation·document analysis·chat evaluation",
-        evidenceScope:
-          "MemGPT system과 공개 task의 extended-context management",
-        notClaim:
-          "외부 memory가 무제한·무손실 인간 기억이 되거나 모든 agent에서 같은 성능을 보장한다는 뜻은 아님",
-        sectionId: "paper-memgpt",
-      },
-      {
-        title: "Anthropic — Managing context on the Claude Developer Platform",
-        href: "https://claude.com/blog/context-management",
-        problem:
-          "긴 agent run에서 stale tool result와 durable note가 context를 잠식하는 문제",
-        contribution:
-          "Context editing과 client-side file memory tool의 product boundary와 내부 evaluation을 설명",
-        assumptions: "공개 시점의 Claude product·model·agentic-search 조건",
-        evidenceScope: "Anthropic platform의 context-management 기능과 측정",
-        notClaim:
-          "모든 model·workload에서 같은 compaction 성능이 보장된다는 뜻은 아님",
-        sectionId: "paper-anthropic-context-management",
-      },
-      {
-        title: "Generative Agents: Interactive Simulacra of Human Behavior",
-        href: "https://arxiv.org/abs/2304.03442",
-        problem:
-          "여러 agent가 오래 상호작용할 때 어떤 기억을 저장하고 언제 다시 불러올지 정하는 문제",
-        contribution:
-          "Memory stream과 recency·importance·relevance 가중합 salience scoring, retrieval, reflection을 결합한 architecture를 제시",
-        assumptions: "논문의 sandbox 환경·agent 수·model 조건",
-        evidenceScope:
-          "해당 sandbox 실험에서 관측한 believability·memory retrieval 행동",
-        notClaim:
-          "다른 model·workload·agent 규모에서 같은 가중치·성능이 재현된다는 보장은 아님",
-        sectionId: "paper-generative-agents",
-      },
-      {
-        title: "Cognitive Architectures for Language Agents",
-        href: "https://arxiv.org/abs/2309.02427",
-        problem:
-          "Language agent의 memory·action·decision을 흩어진 구현이 아니라 공통 인지구조로 설명하는 문제",
-        contribution:
-          "Working·episodic·semantic·procedural memory 구분을 language agent에 대응시킨 CoALA framework를 제안",
-        assumptions: "논문이 조사한 공개 agent 구현과 저자들의 framework 정의",
-        evidenceScope:
-          "여러 기존 agent 시스템을 framework로 재해석한 conceptual survey 범위",
-        notClaim: "이 구분을 채택하면 성능이 개선된다는 실험적 주장은 아님",
-        sectionId: "paper-coala",
-      },
-      {
-        title: "MemoryArena · arXiv 2602.16313",
-        href: "https://arxiv.org/abs/2602.16313",
-        problem: "여러 session에서 기억을 후속 행동에 활용하는 능력의 평가",
-        contribution: "상호 의존적인 기억과 행동을 이어서 검증하는 benchmark",
-        assumptions: "같은 memory budget·tool·환경·과제와 session 조건을 유지",
-        evidenceScope:
-          "논문 benchmark의 저자 실험이며 본문의 90/100·8/20은 설명용 가정",
-        notClaim: "높은 사실 회상률이 후속 행동 성공을 보장하지 않습니다.",
-        sectionId: "paper-memoryarena",
+        level: "basic",
+        question: "틀린 포트 메모 때문에 세션 40번 중 25번이 3턴씩 헤맵니다. 낭비된 token을 구하고 두 번 만에 고치면 얼마가 되는지 쓰세요.",
+        answerChecklist: ["3 × 1,500 = 4,500", "25 × 4,500 = 112,500", "두 번 만에 고치면 9,000"],
+        sectionId: "wrong-note",
+        requiredConcepts: ["memory-contamination-and-grounding"],
       },
     ],
   },
@@ -59800,344 +59594,179 @@ export const ARTICLE_LEARNING: Readonly<
     ],
   },
   "ai/agent-code-mode": {
-    entryLevel: true,
+    entryLevel: false,
     entryNote:
-      "Tool call 한 번의 왕복부터 시작해 program IR과 local reduction을 쌓습니다.",
+      "실패한 테스트 하나를 고치는 사례에 도구 서버 다섯 개(60개)를 붙여, 정의 몫이 398,160에서 61,710으로, 모델 경계를 지나는 결과가 231,000에서 400으로 줄어드는 계산을 같은 숫자로 따라갑니다.",
     coreIdea:
-      "Code Mode는 여러 tool call과 loop·branch·data reduction을 반복 model round 대신 sandbox program으로 표현하는 실행 패턴입니다. 이득은 code 길이가 아니라 중간 data와 판단 왕복을 model context 밖으로 옮길 때 생기며, 단순 call·agent loop·승인 workflow와 같은 조건에서 비교해야 합니다.",
-    assumedKnowledge: [],
+      "도구가 많으면 창이 두 군데서 찹니다. 요청마다 따라붙는 정의는 defer_loading과 검색으로 찾을 때만 싣고, 도구가 돌려준 큰 결과는 모델이 프로그램을 써서 실행 환경 안에서 걸러 요약만 받습니다. 프로그램은 샌드박스와 호출자 구분을 요구하고 쓰기·승인은 직접 호출로 남기며, 이득은 작업 모양에 달립니다.",
+    assumedKnowledge: [
+      { id: "tool-context-cost", role: "도구 정의가 요청마다 입력 token을 차지한다는 사실을 줄이는 대상으로 재사용합니다." },
+      { id: "tool-selection-and-routing", role: "도구를 고르고 필요한 것만 불러오는 개념을 검색으로 싣는 방법의 바탕으로 재사용합니다." },
+      { id: "agent-prompt-cache-invalidation-layout", role: "도구 정의가 바뀌면 캐시를 잃는 규칙을 검색이 앞부분을 건드리지 않는 이유로 재사용합니다." },
+    ],
     introducedHere: [
-      {
-        id: "tool-call-round-trip",
-        role: "Inference→execution→observation 왕복 한 번을 정의합니다.",
-      },
-      {
-        id: "code-mode-program-ir",
-        role: "여러 tool workflow를 한 program 중간 표현으로 바꿉니다.",
-      },
-      {
-        id: "tool-discovery-schema-loading",
-        role: "선택한 tool signature만 context와 API에 load합니다.",
-      },
-      {
-        id: "sandbox-local-intermediate-data",
-        role: "대량 중간 결과를 sandbox에서 축소합니다.",
-      },
-      {
-        id: "code-mode-token-cost-boundary",
-        role: "Program overhead와 제거되는 왕복 token을 비교합니다.",
-      },
-      {
-        id: "code-mode-decision-boundary",
-        role: "Task shape에 맞는 실행 방식을 고릅니다.",
-      },
-      {
-        id: "code-as-action-program-synthesis",
-        role: "Tool 개별 호출 대신 하나의 program을 합성해 round-trip을 줄이는 code-as-action 패러다임을 정의합니다.",
-      },
+      { id: "tool-discovery-schema-loading", role: "defer_loading과 검색 도구로 필요한 정의만 창에 싣고 캐시와 함께 쓰는 법을 소개합니다." },
+      { id: "tool-call-round-trip", role: "큰 결과가 읽히고 다시 적히며 기록에 남는 통과를 직접 호출의 비용으로 셉니다." },
+      { id: "code-mode-program-ir", role: "여러 도구 호출을 프로그램 하나로 쓰고 최종 출력만 받는 방식을 소개합니다." },
+      { id: "sandbox-local-intermediate-data", role: "결과를 실행 환경 안에 두고 요약만 모델로 돌려주는 경계를 정합니다." },
+      { id: "code-mode-token-cost-boundary", role: "프로그램의 쓰기·재시도 token과 줄어드는 결과 token을 견줘 이득의 조건을 계산합니다." },
+      { id: "programmatic-caller-boundary", role: "allowed_callers와 caller 필드로 호출자를 가리고 쓰기를 직접 호출로 남기는 규칙을 정합니다." },
+      { id: "code-as-action-program-synthesis", role: "도구 하나씩 고르는 대신 프로그램을 통째로 만드는 방식의 재시도 비용을 함께 봅니다." },
+      { id: "code-mode-decision-boundary", role: "정의의 수·결과 크기·판단 필요·쓰기 여부로 호출 길을 고르는 기준을 정합니다." },
     ],
     conceptExplanations: [
       {
-        id: "tool-call-round-trip",
-        sectionId: "overview",
-        intuition:
-          "한 단계 지시하고 결과를 들은 뒤 다음 지시를 내리는 왕복입니다.",
+        id: "tool-discovery-schema-loading",
+        sectionId: "tool-discovery",
+        intuition: "책을 전부 책상에 쌓지 않고 목록에서 찾아 필요한 몇 권만 꺼내 펼칩니다.",
         workedExample:
-          "Issue 목록을 받은 뒤 다음 getIssue를 고르기 위해 model이 다시 inference합니다.",
-        boundary:
-          "Framework가 여러 call을 묶을 수 있어 tool 하나가 항상 round 하나라는 뜻은 아닙니다.",
+          "도구 64개 중 5개만 처음부터 두면 앞부분이 9,954에서 1,104가 되고 찾은 3개 450을 더해도 40번 정의 몫이 398,160에서 61,710으로 줄어듭니다. 캐시를 켜도 51,263.1 대 7,958.1입니다.",
+        boundary: "검색 도구의 정의 크기와 찾기 비용은 확인하지 못해 150으로 가정했고, 도구 선택 정확도가 오른다는 주장은 이 글이 재현하지 않았습니다.",
+      },
+      {
+        id: "tool-call-round-trip",
+        sectionId: "result-passes",
+        intuition: "큰 상자를 회의실로 들여와 읽고, 그 안의 번호를 다음 지시서에 다시 베껴 쓰는 동안 상자는 계속 회의실에 있습니다.",
+        workedExample:
+          "조회 결과 10,000행 100,000 token이 두 번째 요청에 읽히고, 세 번째 요청에는 로그 30,000과 함께 130,000이 실려 직접 호출의 모델 통과는 231,000입니다.",
+        boundary: "행당 10 token과 호출당 출력 40은 가정이고, 도구에 필터와 상한을 달 수 있으면 이 경로 자체가 줄어듭니다.",
       },
       {
         id: "code-mode-program-ir",
-        sectionId: "overview",
-        intuition:
-          "여러 번 말로 지시할 절차를 loop·if·function 작업지 하나로 적습니다.",
+        sectionId: "code-mode-definition",
+        intuition: "한 걸음마다 지시하는 대신 순서를 적은 작업지 한 장을 건네고 결과 요약만 받습니다.",
         workedExample:
-          "List→filter→groupBy를 TypeScript program으로 만들어 sandbox에 넘깁니다.",
-        boundary:
-          "단일 표준 protocol이 아니며 language·sandbox·binding은 product마다 다릅니다.",
-      },
-      {
-        id: "tool-discovery-schema-loading",
-        sectionId: "tool-discovery",
-        intuition: "모든 책을 들고 다니지 않고 index에서 고른 책만 펼칩니다.",
-        workedExample:
-          "수천 tools 중 listIssues·getIssue signature와 target organization scope만 load합니다.",
-        boundary:
-          "Discovery miss·authorization·semantic correctness는 schema 절감으로 해결되지 않습니다.",
+          "조회, 실패 25개 고르기, 로그 25개 요청, 단언문 뽑기, 묶기, 다섯 줄 출력을 프로그램 하나로 쓰면 호출 26번이 환경 안에서 돕니다.",
+        boundary: "프로그램의 언어와 실행 환경은 제공사마다 다르고 프로그램이 틀리면 다시 써야 합니다.",
       },
       {
         id: "sandbox-local-intermediate-data",
-        sectionId: "data-reduction",
-        intuition:
-          "원본 상자는 작업실에서 분류하고 집계표만 회의실로 보냅니다.",
+        sectionId: "code-mode-definition",
+        intuition: "원본 상자는 작업실에서 분류하고 회의실에는 집계표만 들여보냅니다.",
         workedExample:
-          "100,000 rows를 local filter·groupBy해 count 20개만 model로 반환합니다.",
-        boundary:
-          "Log·exception·trace·final result의 민감정보 노출은 별도로 막아야 합니다.",
+          "원본 1만 행 100,000 token과 로그 25개는 실행 환경 안에 남고 모델은 요약 5줄 150 token만 읽습니다.",
+        boundary: "환경의 로그와 오류 메시지로 민감한 값이 모델에 다시 새지 않게 따로 막아야 합니다.",
       },
       {
         id: "code-mode-token-cost-boundary",
-        sectionId: "data-reduction",
-        intuition:
-          "Program 작업지 비용과 반복 회의·자료 재전달 비용의 손익분기점입니다.",
+        sectionId: "code-mode-cost",
+        intuition: "작업지를 쓰는 비용과 틀렸을 때 다시 쓰는 비용을 중간 자료를 회의실에 들이는 비용과 견줍니다.",
         workedExample:
-          "Loop 2,010 token과 discovery·program·result 400 token을 같은 quality에서 비교합니다.",
-        boundary:
-          "Provider cache·CPU·tool billing·latency·compile failure까지 포함한 invoice 공식은 아닙니다.",
+          "직접 231,000 대 프로그램 400이고 한 번 틀리면 750이라 약 308배입니다. 제공사 평가에서는 순차 호출 벤치마크 비용이 약 8% 늘었습니다.",
+        boundary: "코드 실행 요금과 컨테이너 시작 지연은 이 계산에 없고, 결과가 25행뿐이면 프로그램 250 token이 오히려 더 큽니다.",
+      },
+      {
+        id: "programmatic-caller-boundary",
+        sectionId: "requirements",
+        intuition: "작업지는 외부 작업실에서 돌아도 물건을 내주는 창구는 내 쪽이라 확인과 허락은 내 창구에서 합니다.",
+        workedExample:
+          "allowed_callers로 프로그램 호출을 허용한 도구도 caller 필드로 직접 호출과 구분해 처리하고, edit_file은 직접 호출로 남겨 승인을 거칩니다.",
+        boundary: "표시는 호출을 막는 장치가 아니라 안내이므로 앱이 직접 호출도 받을 준비가 필요하고, 승인과 샌드박스 구성은 13장이 다룹니다.",
+      },
+      {
+        id: "code-as-action-program-synthesis",
+        sectionId: "code-mode-definition",
+        intuition: "도구를 하나 골라 부르는 말 대신 여러 번 부르는 순서를 코드로 적어 한 번에 맡깁니다.",
+        workedExample:
+          "호출 26번이 모델 왕복 26번이 아니라 프로그램 출력 한 번과 요약 읽기 한 번으로 모델 경계를 지납니다.",
+        boundary: "프로그램의 정확성을 보장하지 않아 실행 오류를 읽고 다시 쓰는 비용이 따릅니다.",
       },
       {
         id: "code-mode-decision-boundary",
         sectionId: "decision",
-        intuition:
-          "한 번 조회·의미 판단·대량 계산·고위험 effect를 같은 실행 방식에 넣지 않습니다.",
+        intuition: "도구 수, 결과 크기, 판단 필요, 쓰기 여부를 차례로 물어 길을 고릅니다.",
         workedExample:
-          "날씨는 direct call, 조사는 agent loop, 대량 집계는 Code Mode, 결제는 승인 workflow를 씁니다.",
-        boundary:
-          "Data size·tool latency·model capability가 바뀌면 선택도 바뀝니다.",
-      },
-      {
-        id: "code-as-action-program-synthesis",
-        sectionId: "overview",
-        intuition:
-          "Tool 하나씩 고르는 대신 여러 호출을 담은 program 하나를 model이 통째로 합성해 runtime에 넘깁니다.",
-        workedExample:
-          "Tool 5개를 순차 호출하면 model round-trip이 5번이지만, code-as-action으로 program 하나를 합성하면 1번으로 줄어듭니다.",
-        boundary:
-          "Program synthesis가 program의 정확성을 보장하지 않으므로 실행 전 sandbox·capability 검사가 여전히 필요합니다.",
+          "도구 10개 미만이면 전부 싣고, 정의가 많으면 검색, 남의 도구의 큰 결과는 프로그램, 매 결과를 보고 판단하면 직접 루프, 쓰기는 직접 호출과 승인입니다.",
+        boundary: "모델과 도구가 바뀌면 최적이 바뀌므로 대표 요청에서 청구 입력 token과 지연을 직접 재야 합니다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 round",
-        relation:
-          "Tool 왕복과 program 표현을 비교하고 program synthesis로 왕복을 줄이는 code-as-action을 더합니다.",
-        concepts: [
-          "tool-call-round-trip",
-          "code-mode-program-ir",
-          "code-as-action-program-synthesis",
-        ],
-      },
-      {
-        label: "01 discover",
-        relation: "필요한 tool schema만 펼칩니다.",
+        label: "01 정의가 찬다",
+        relation: "도구가 64개일 때 정의 몫을 계산하고 찾아서 싣는 방법과 캐시와의 관계를 봅니다.",
         concepts: ["tool-discovery-schema-loading"],
       },
       {
-        label: "02 reduce",
-        relation: "중간 data와 token 이동을 줄입니다.",
-        concepts: [
-          "sandbox-local-intermediate-data",
-          "code-mode-token-cost-boundary",
-        ],
+        label: "02 결과가 지나간다",
+        relation: "큰 결과가 모델을 지나는 비용을 세고 프로그램으로 환경 안에서 거릅니다.",
+        concepts: ["tool-call-round-trip", "code-mode-program-ir", "code-as-action-program-synthesis", "sandbox-local-intermediate-data"],
       },
       {
-        label: "03 choose",
-        relation: "작업 모양에 맞는 실행 방식을 고릅니다.",
-        concepts: ["code-mode-decision-boundary"],
+        label: "03 이득과 책임",
+        relation: "줄어드는 token과 재시도를 견주고 호출자 구분과 승인 규칙, 길 고르기를 정합니다.",
+        concepts: ["code-mode-token-cost-boundary", "programmatic-caller-boundary", "code-mode-decision-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question:
-          "일반 tool loop의 inference→execution→observation 순서를 설명하세요.",
-        answerChecklist: [
-          "model chooses tool",
-          "execution",
-          "result",
-          "context",
-          "next inference",
-          "round boundary",
-        ],
+        question: "도구가 64개일 때 요청 하나의 고정 앞부분 token을 구하고, 앞 장의 954와 몇 배 차이인지 쓰세요.",
+        answerChecklist: ["150 × 64 + 354 = 9,954", "954의 약 10.4배", "정의 몫이 9,600"],
+        sectionId: "overview",
+        requiredConcepts: ["tool-discovery-schema-loading"],
+      },
+      {
+        level: "basic",
+        question: "찾아서 싣는 방식으로 바꾸면 40번 요청의 정의 몫이 얼마가 되는지 구성 요소로 나눠 계산하세요.",
+        answerChecklist: ["앞부분 1,104 × 40 = 44,160", "찾은 3개 450 × 39 = 17,550", "합 61,710, 398,160과의 차이 336,450"],
+        sectionId: "tool-discovery",
+        requiredConcepts: ["tool-discovery-schema-loading"],
+      },
+      {
+        level: "basic",
+        question: "defer_loading이 요청에 보내는 정의와 창에 들어가는 정의를 각각 어떻게 바꾸는지, 캐시가 유지되는 이유와 함께 쓰세요.",
+        answerChecklist: ["요청에는 전부 보냄", "창에는 찾은 것만", "찾은 정의는 기록에 tool_reference로 붙어 앞부분 불변", "deferred 도구에는 cache_control 불가"],
+        sectionId: "search-and-cache",
+        requiredConcepts: ["tool-discovery-schema-loading"],
+      },
+      {
+        level: "basic",
+        question: "조회 결과 100,000과 로그 30,000이 직접 호출에서 모델 경계를 얼마나 지나는지 계산하고 두 번 지나가는 의미를 설명하세요.",
+        answerChecklist: ["두 번째 요청 입력 100,000", "세 번째 요청 입력 130,000", "호출 25개를 다시 적는 출력 1,000", "합 231,000"],
+        sectionId: "result-passes",
         requiredConcepts: ["tool-call-round-trip"],
-        sectionId: "overview",
       },
       {
         level: "basic",
-        question:
-          "Tool 5개를 순차 호출하는 model round-trip과, code-as-action으로 program 하나를 합성해 code-mode-program-ir로 표현하는 경로의 round-trip 차이를 설명하세요.",
-        answerChecklist: [
-          "5 round trips",
-          "1 round trip",
-          "program synthesis",
-          "variables/loop/branch",
-          "runtime execution",
-          "program correctness caveat",
-        ],
-        requiredConcepts: [
-          "code-mode-program-ir",
-          "code-as-action-program-synthesis",
-        ],
-        sectionId: "overview",
+        question: "프로그램이 도구를 부르는 동안 결과가 어디에 있고, 모델이 받는 것은 무엇이며, 도구는 누가 실행하는지 쓰세요.",
+        answerChecklist: ["실행 환경 안", "최종 출력만", "도구 실행은 내 앱", "프로그램은 제공사 환경에서 돎"],
+        sectionId: "code-mode-definition",
+        requiredConcepts: ["code-mode-program-ir", "sandbox-local-intermediate-data"],
+      },
+      {
+        level: "advanced",
+        question: "프로그램이 한 번 틀려 다시 쓰는 경우까지 넣어 직접 호출과의 비율을 구하세요.",
+        answerChecklist: ["400 + 250 + 100 = 750", "231,000 ÷ 750 약 308배", "조회 결과가 25행이면 이득이 없음"],
+        sectionId: "code-mode-cost",
+        requiredConcepts: ["code-mode-token-cost-boundary", "code-as-action-program-synthesis"],
+      },
+      {
+        level: "advanced",
+        question: "5분 수명 캐시를 켰을 때 전부 싣는 쪽과 찾아서 싣는 쪽의 정의 몫을 각각 계산하고 비가 캐시 없는 비와 비슷한 이유를 설명하세요.",
+        answerChecklist: ["51,263.1", "7,958.1", "약 6.4배", "읽기·쓰기 배수가 양쪽에 같게 곱해짐"],
+        sectionId: "search-and-cache",
+        requiredConcepts: ["tool-discovery-schema-loading", "agent-prompt-cache-invalidation-layout"],
+      },
+      {
+        level: "advanced",
+        question: "프로그램이 edit_file을 25번 부르게 하면 어떤 확인이 사라지는지 설명하고 allowed_callers와 caller 필드가 맡는 역할을 구분하세요.",
+        answerChecklist: ["호출마다의 사람 승인", "allowed_callers는 안내이고 막는 장치가 아님", "caller로 직접 호출과 프로그램 호출 구분", "쓰기는 직접 호출로 남김"],
+        sectionId: "requirements",
+        requiredConcepts: ["programmatic-caller-boundary", "code-mode-decision-boundary"],
       },
       {
         level: "basic",
-        question:
-          "100개 tool 중 3개만 쓸 때 discovery와 schema loading 흐름을 설명하세요.",
-        answerChecklist: [
-          "index",
-          "candidate search",
-          "three signatures",
-          "scope",
-          "context reduction",
-          "authorization separate",
-        ],
-        requiredConcepts: ["tool-discovery-schema-loading"],
-        sectionId: "tool-discovery",
-      },
-      {
-        level: "basic",
-        question:
-          "100,000 rows를 20개 count로 줄일 때 model 경계를 건너는 data를 비교하세요.",
-        answerChecklist: [
-          "raw rows",
-          "sandbox variable",
-          "filter",
-          "group",
-          "20 counts",
-          "logs caveat",
-        ],
+        question: "CI 기록 10,000행을 직접 호출로 모델에 넘길 때와 프로그램으로 처리할 때 창에 들어오는 token을 비교하세요(프로그램을 한 번 틀려 다시 쓴다고 가정).",
+        answerChecklist: ["직접 호출 100,000 + 1,000 + 130,000 = 231,000", "프로그램은 한 번 틀려 다시 써도 750", "약 308배 차이"],
+        sectionId: "result-passes",
         requiredConcepts: ["sandbox-local-intermediate-data"],
-        sectionId: "data-reduction",
-      },
-      {
-        level: "basic",
-        question:
-          "세 round 2,010 token과 Code Mode 400 token의 차이를 계산하세요.",
-        answerChecklist: [
-          "2010",
-          "400",
-          "subtract",
-          "1610",
-          "same quality",
-          "token-only",
-        ],
-        requiredConcepts: ["code-mode-token-cost-boundary"],
-        sectionId: "data-reduction",
-      },
-      {
-        level: "basic",
-        question: "날씨·조사·대량 집계·결제를 네 실행 방식에 배치하세요.",
-        answerChecklist: [
-          "direct call",
-          "agent loop",
-          "Code Mode",
-          "approved workflow",
-          "data volume",
-          "effect risk",
-        ],
-        requiredConcepts: ["code-mode-decision-boundary"],
-        sectionId: "decision",
       },
       {
         level: "advanced",
-        question:
-          "Selective schema loading이 잘못된 tool 선택과 권한 문제를 해결하지 못하는 이유를 설명하세요.",
-        answerChecklist: [
-          "description index",
-          "discovery miss",
-          "malicious description",
-          "signature only",
-          "authorization separate",
-          "semantic validation",
-        ],
-        requiredConcepts: ["tool-discovery-schema-loading"],
-        sectionId: "tool-discovery",
-      },
-      {
-        level: "advanced",
-        question:
-          "Provider cache가 강한 환경에서 Code Mode 비용 비교 fixture를 설계하세요.",
-        answerChecklist: [
-          "same task",
-          "same final quality",
-          "cached prompt",
-          "tool latency",
-          "sandbox startup",
-          "token and wall time",
-        ],
-        requiredConcepts: ["code-mode-token-cost-boundary"],
-        sectionId: "data-reduction",
-      },
-      {
-        level: "advanced",
-        question:
-          "Local reduction이 privacy를 자동 보장하지 않는 leak paths를 설명하세요.",
-        answerChecklist: [
-          "memory",
-          "debug log",
-          "exception",
-          "tool trace",
-          "final result",
-          "retention",
-        ],
-        requiredConcepts: ["sandbox-local-intermediate-data"],
-        sectionId: "data-reduction",
-      },
-      {
-        level: "advanced",
-        question:
-          "한 task 안에서 agent 판단과 Code Mode 계산을 조합하는 hybrid boundary를 설계하세요.",
-        answerChecklist: [
-          "semantic selection",
-          "tool choice",
-          "program computation",
-          "bounded result",
-          "effect approval",
-          "measurement",
-        ],
-        requiredConcepts: [
-          "code-mode-program-ir",
-          "code-mode-decision-boundary",
-        ],
-        sectionId: "decision",
-      },
-    ],
-    papers: [
-      {
-        title: "Anthropic: Code execution with MCP",
-        href: "https://www.anthropic.com/engineering/code-execution-with-mcp",
-        problem:
-          "많은 MCP schema와 대량 중간 result가 context와 sequential round trip을 늘리는 문제",
-        contribution:
-          "Code environment에서 tools를 조합하고 중간 data를 local 처리하는 pattern",
-        assumptions:
-          "Anthropic이 설명한 architecture·binding·sandbox와 example workload",
-        evidenceScope:
-          "Programmatic orchestration과 context 이동 감소의 설계 rationale",
-        notClaim:
-          "모든 단순 call·provider에서 token·latency가 줄거나 안전성이 자동 보장된다는 뜻은 아님",
-        sectionId: "paper-anthropic-code-execution",
-      },
-      {
-        title: "Cloudflare: Code Mode for MCP",
-        href: "https://blog.cloudflare.com/code-mode-mcp/",
-        problem:
-          "MCP tools를 model round마다 조합할 때 생기는 schema·data overhead",
-        contribution:
-          "MCP server를 typed sandbox binding으로 노출하는 Code Mode 구현",
-        assumptions:
-          "Cloudflare runtime·binding·supported language와 문서 example",
-        evidenceScope: "Cloudflare가 Code Mode라 부르는 execution surface",
-        notClaim:
-          "단일 산업 표준이거나 다른 runtime도 같은 성능·보안을 갖는다는 뜻은 아님",
-        sectionId: "paper-cloudflare-code-mode",
-      },
-      {
-        title: "CodeAct: Executable Code Actions Elicit Better LLM Agents",
-        href: "https://arxiv.org/abs/2402.01030",
-        problem:
-          "고정된 tool call 목록으로 action space를 제한하면 tool 수·중첩 실행이 늘수록 표현력이 부족해지는 문제",
-        contribution:
-          "실행 가능한 code를 통합 action space로 써서 여러 tool을 하나의 program으로 조합하는 CodeAct 제시",
-        assumptions:
-          "논문이 사용한 model·benchmark(API-Bank 등)와 evaluation 조건",
-        evidenceScope:
-          "ICML 2024의 CodeAct 실험 범위(API-Bank·success rate 비교)",
-        notClaim:
-          "모든 provider·sandbox 구현이 같은 실행 안전성이나 성능을 재현한다는 뜻은 아님",
-        sectionId: "paper-codeact",
+        question: "코드 실행으로 도구를 묶어 부를 때 쓰기 도구까지 프로그램 안에서 돌리면 안 되는 이유를 호출자 구분과 승인 관점에서 설명하세요.",
+        answerChecklist: ["프로그램 안의 호출은 사람이 단계마다 보지 못한다", "쓰기는 되돌리기 어려워 승인 단계를 직접 호출로 남긴다", "호출자 구분으로 프로그램이 부를 수 있는 도구를 제한한다"],
+        sectionId: "requirements",
+        requiredConcepts: ["programmatic-caller-boundary"],
       },
     ],
   },
@@ -190718,7 +190347,6 @@ export const ARTICLE_LEARNING: Readonly<
     assumedKnowledge: [
       { id: "agent-observation-action-loop", role: "State→proposal→runtime→observation의 최소 실행 단위 위에서 tool calling은 그 proposal을 구체적인 도구와 인자로 채우는 규칙이라는 전제로 재사용합니다." },
       { id: "typed-tool-observation-contract", role: "Empty·denied·timeout·partial 결과 구분을 오류 결과와 재시도 판단에 재사용합니다." },
-      { id: "tool-discovery-schema-loading", role: "Code Mode의 선택적 schema loading을 정의 비용을 줄이는 뒤 장의 방법으로 링크합니다." },
       { id: "context-token-budget-allocation", role: "Source별 token 장부를 재사용하며 이 글은 도구 정의가 그 장부에서 차지하는 몫만 다룹니다." },
       { id: "claw-permission-policy-evaluation-snapshot", role: "실행 직전 권한 평가 순서를 재사용하며 이 글은 호출이 그 정책에 걸릴 수 있다는 경계만 다룹니다." },
     ],

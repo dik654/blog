@@ -2051,7 +2051,7 @@
     {
       "route": "ai/agent-memory-lifecycle",
       "publicPath": "cs/ai/agent-memory-lifecycle",
-      "title": "Agent memory lifecycle: State · Memory · Artifact",
+      "title": "세션이 끝나도 남는 것: 메모리와 지시 파일",
       "catalogIndex": 202,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -2251,7 +2251,7 @@
     {
       "route": "ai/agent-code-mode",
       "publicPath": "cs/ai/agent-code-mode",
-      "title": "Code Mode: Tool 왕복을 Program으로 접는 실행 패턴",
+      "title": "도구가 백 개가 되면: 찾아서 싣고, 코드로 부른다",
       "catalogIndex": 222,
       "status": "reviewed",
       "provenance": "checkpoint",

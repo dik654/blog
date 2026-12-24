@@ -3,15 +3,15 @@
   "note": "이 파일은 전수 개편의 작업 목록입니다. 실제 import closure 안의 전용 viz 파일과 inline SVG·canvas, 코드 발췌, 외부 근거를 서로 나눠 셉니다. 각 신호는 검토 우선순위를 정할 뿐 설명 품질이나 애니메이션 필요 여부를 자동 판정하지 않습니다.",
   "summary": {
     "publicArticles": 1043,
-    "architectureCandidates": 178,
+    "architectureCandidates": 177,
     "dedicatedVisuals": 1043,
     "inlineVisuals": 872,
     "customVisuals": 1043,
-    "animatedMechanisms": 1030,
-    "architectureWithoutAnimation": 4,
-    "recursiveLocators": 384,
+    "animatedMechanisms": 1028,
+    "architectureWithoutAnimation": 5,
+    "recursiveLocators": 383,
     "codeEvidenceLinked": 257,
-    "sourceCitationLinked": 1032,
+    "sourceCitationLinked": 1030,
     "architectureWithoutCustomVisual": 0
   },
   "articles": [
@@ -114,18 +114,18 @@
     {
       "route": "ai/agent-code-mode",
       "publicPath": "cs/ai/agent-code-mode",
-      "title": "Code Mode: Tool 왕복을 Program으로 접는 실행 패턴",
+      "title": "도구가 백 개가 되면: 찾아서 싣고, 코드로 부른다",
       "sourcePath": "src/pages/articles/ai/agent-code-mode.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
+      "hasAnimatedMechanism": false,
       "hasRecursiveLocator": false,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/agent-control-boundaries",
@@ -242,18 +242,18 @@
     {
       "route": "ai/agent-memory-lifecycle",
       "publicPath": "cs/ai/agent-memory-lifecycle",
-      "title": "Agent memory lifecycle: State · Memory · Artifact",
+      "title": "세션이 끝나도 남는 것: 메모리와 지시 파일",
       "sourcePath": "src/pages/articles/ai/agent-memory-lifecycle.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
-      "hasAnimatedMechanism": true,
-      "hasRecursiveLocator": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
       "hasCodeEvidence": false,
-      "hasSourceCitation": true,
-      "reviewPriority": "verify-motion-semantics"
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/agent-plan-replanning",

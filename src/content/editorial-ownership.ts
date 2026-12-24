@@ -5980,36 +5980,27 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "agent-memory-lifecycle": {
-    title: "Agent memory lifecycle 글이 소유하는 범위",
+    title: "메모리와 지시 파일 글이 소유하는 범위",
     owns: [
-      "Working state·long-term memory·artifact·procedure의 수명·source·delete 경계",
-      "Compaction fidelity schema와 fresh-context resume replay",
-      "Episodic·semantic·procedural memory content type 구분",
-      "Memory write·retrieval·consolidation lifecycle 순서",
-      "Memory compression과 memory forgetting의 구분",
-      "Memory salience scoring(recency·importance·relevance 가중합)",
-      "Memory contamination 위험과 memory grounding의 검증 기준",
+      "세션을 넘어 남는 지식의 네 층(기록, 메모, 정리된 표현, 주입되는 색인)과 층을 나누는 기준",
+      "주입되는 색인의 크기 예산과 세션당 token 계산, 줄 수 상한이 만드는 보이지 않는 메모",
+      "세션 밖의 오프라인 정리가 층 사이를 옮기는 구조",
+      "한 문서에 쓰는 주체를 하나만 두는 원칙과 틀린 메모가 세션 수만큼 번지는 계산",
+      "지시 파일(AGENTS.md 등)을 사람이 쓰는 짧은 지도로 두는 이유와 자동 메모와의 차이",
+      "압축은 메모리가 아니라는 구분과 검색 기반 메모리의 자리",
     ],
     reuses: [
-      {
-        label: "Fragment provenance와 freshness",
-        href: "/cs/ai/context-provenance-freshness",
-      },
-      { label: "Claw compaction 구현", href: "/cs/ai/claw-compaction" },
-      {
-        label: "Context provenance·freshness 계약",
-        href: "/cs/ai/context-provenance-freshness#overview",
-      },
+      { label: "에이전트 루프: 호출마다 기록이 통째로 다시 감", href: "/cs/ai/agent-loop-foundations#request-trace" },
+      { label: "창에 무엇을 넣을지와 압축(컨텍스트 엔지니어링)", href: "/cs/ai/context-engineering" },
+      { label: "프롬프트 캐시와 비용", href: "/cs/ai/agent-prompt-cache-and-cost" },
+      { label: "Claude Code의 지시와 메모리(사례)", href: "/cs/ai/claude-code-instructions-memory" },
+      { label: "에이전트 개발 일지 패턴(사례)", href: "/cs/ai/agent-devlog-patterns" },
+      { label: "교훈 장부(사례)", href: "/cs/ai/engineering-lessons-ledger" },
     ],
     evidence: [
-      {
-        kind: "primary-source",
-        rule: "MemGPT·Anthropic context management 결과는 각 model·task·product 조건 안에서만 해석한다.",
-      },
-      {
-        kind: "primary-source",
-        rule: "Generative Agents의 salience scoring·CoALA의 memory 구분은 각 논문의 sandbox·framework 조건으로 제한하고 모든 agent 구현에 대한 성능 보장으로 옮기지 않는다.",
-      },
+      { kind: "primary-source", rule: "제품 동작(색인 200줄·25KB, 메모리 도구 명령)은 제공사 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고 모델 이름과 가격은 쓰지 않는다." },
+      { kind: "model-boundary", rule: "메모 300개, 본문 400 token, 색인 한 줄 25 token, 정리 뒤 90개, 세션 40번 중 25번은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "57개 중 41개와 61퍼센트 대 53퍼센트는 제공사 글의 평가 조건에서 나온 값임을 밝히고 일반화하지 않으며, OpenAI·Google 관리형 메모리는 확인하지 못했다고 적는다." },
     ],
   },
   "context-window-optimization": {
@@ -6735,30 +6726,25 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "agent-code-mode": {
-    title: "Code Mode 실행 패턴 글이 소유하는 범위",
+    title: "도구가 많을 때의 검색과 코드 모드 글이 소유하는 범위",
     owns: [
-      "tool call 연속과 sandbox program 실행의 차이",
-      "반복·분기·중간 데이터가 context 밖에서 처리될 때의 비용 모델",
-      "tool discovery·local reduction과 direct call·agent loop·program 선택 경계",
-      "Code-as-action 패러다임과 program synthesis의 관계, tool 5개 순차 호출 대 code-as-action 1회 round-trip 수치 비교",
+      "도구 64개에서 요청마다 정의가 차지하는 양과 defer_loading·도구 검색으로 찾아서 싣는 방법, 캐시와의 관계",
+      "큰 도구 결과가 모델을 두 번 지나고 기록에 남는 비용 계산",
+      "모델이 프로그램을 써서 도구를 묶어 부르고 결과를 실행 환경에 두는 방식(programmatic tool calling)과 token 이득·재시도 비용",
+      "프로그램 호출이 요구하는 샌드박스·호출자 구분(allowed_callers, caller)·쓰기는 직접 호출로 남기기, 그리고 호출 길을 고르는 기준",
     ],
     reuses: [
+      { label: "도구 정의의 입력 비용", href: "/cs/ai/tool-calling-lifecycle-and-costs#context-cost" },
+      { label: "프롬프트 캐시와 비용", href: "/cs/ai/agent-prompt-cache-and-cost" },
+      { label: "창에 무엇을 넣을지(컨텍스트 엔지니어링)", href: "/cs/ai/context-engineering" },
+      { label: "승인과 샌드박스", href: "/cs/ai/agent-approval-and-sandbox" },
+      { label: "Code Mode 실행 계약(부분 실패·결과 공개 범위)", href: "/cs/ai/code-mode-runtime-contracts" },
       { label: "MCP의 tool·resource 계약", href: "/cs/ai/mcp-protocol" },
-      { label: "하네스의 검증·권한 계층", href: "/cs/ai/llm-harness" },
-      {
-        label: "Structured output 사용 패턴",
-        href: "/cs/ai/prompt-engineering",
-      },
     ],
     evidence: [
-      {
-        kind: "primary-source",
-        rule: "Code Mode라는 이름을 쓰는 구현의 실제 실행 모델을 공식 문서와 구분해 인용한다.",
-      },
-      {
-        kind: "primary-source",
-        rule: "CodeAct claim은 원 논문 조건(API-Bank 등 benchmark, 논문이 사용한 model)으로 제한한다.",
-      },
+      { kind: "primary-source", rule: "제품 동작은 제공사 문서를 열어 확인한 내용과 확인일(2026-12-24)만 적고, 모델 이름·가격 단가·날짜가 붙은 도구 버전 이름은 쓰지 않는다." },
+      { kind: "model-boundary", rule: "도구 64개, 정의 150 token, 조회 10,000행 100,000 token, 프로그램 250, 요약 150은 설명용 가정으로 표시하고 제공사가 제시한 값과 나눠 쓴다." },
+      { kind: "primary-source", rule: "선택 정확도 향상과 token 절감률은 제공사 내부 평가임을 밝히고 일반 성능으로 넓히지 않으며, 코드 실행 요금과 지연은 확인하지 못했다고 적는다." },
     ],
   },
   "code-mode-runtime-contracts": {

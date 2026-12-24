@@ -2248,11 +2248,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "12→8→6과 패리티 110·출력시연 01·실제키 0비트를 본문·연습문제·근거 해설에서 함께 대조합니다."
   },
   "ai/agent-memory-lifecycle": {
-    "action": "keep",
-    "status": "implemented",
-    "reviewedAt": "2026-10-05",
-    "rationale": "중단된 결제 migration을 새 session이 이어받는 사례에서 저장 종류·write/retrieval/consolidation·압축·망각·resume·행동 평가까지 같은 기록의 수명주기를 따라갑니다. MemoryArena 해설은 회상 점수와 실제 후속 행동 성과를 구분하는 기존 질문의 검증 단계입니다.",
-    "sharedGate": "payment-17·artifact://bk-42 사례에서 필수 state 누락이 다음 행동을 바꾸는지 추적하고, 회상 성공만으로 전체 작업 성공을 주장하지 않습니다."
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "어제 알아낸 사실이 새 세션에 없는 한 장면에서 메모, 색인, 정리, 틀린 메모, 지시 파일까지 같은 숫자로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 압축은 5장, 사례 운영은 각 사례 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 8턴 12,000 token, 메모 300개 120,000, 정리 뒤 색인 2,250과 읽기 800의 합 3,050, 틀린 포트 112,500 대 9,000을 같은 값으로 쓰는지로 판정한다.",
   },
   "ai/deep-learning-overview": {
     "action": "keep",
@@ -4796,6 +4798,15 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 고정 앞부분 954, 턴마다 1,500, 입력 합 1,268,160, 5분 수명 환산 196,913.1, 1시간 수명 242,628.6, 21번째 요청 40,567.5 대 4,970.4, 압축 6,470.4 대 8,220.4를 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/agent-code-mode": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "도구가 많을 때 정의가 창을 채우는 문제와 중간 결과가 창을 채우는 문제를 같은 사례의 같은 숫자로 나란히 풀고, 두 해법이 캐시와 승인에서 만나는 지점을 한 글에서 잇는다. 프로그램 실행의 부분 실패와 결과 공개 계약은 가지 글 code-mode-runtime-contracts가 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 앞부분 954와 9,954, 정의 몫 398,160 대 61,710, 캐시 환산 51,263.1 대 7,958.1, 직접 호출 231,000 대 프로그램 400(재시도 750)을 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -5314,7 +5325,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "inference-from-sources/the-gap-was-made": "819faca5e702c0b3",
   "inference-from-sources/naming-the-past": "1039c32e09d63fd4",
 
-"ai/agent-memory-lifecycle":"8fa80204b07a89a1",
+"ai/agent-memory-lifecycle":"fe3a1b85a5bb8c99",
 "ai/expert-parallelism-moe-systems":"e2442f07b79b0c01",
 "ai/fast-weight-memory-and-chunkwise-recurrence":"436434fc0af6b7d9",
 "ai/flash-attention-io-aware-kernel":"0f407ab180206598",
@@ -5504,5 +5515,6 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "cloud/ops-automation-partial-failure": "0059945389a0ae68",
   "cloud/server-bringup-raid-lvm": "0c28af31313d3dcd",
   "ai/agent-prompt-cache-and-cost": "226ef8ef75f04d2a",
-  "ai/context-engineering": "c468b4ec3b6940ba",
+  "ai/context-engineering": "a3719d115c0aaee0",
+  "ai/agent-code-mode": "254287fbe47a183e",
 };

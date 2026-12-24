@@ -3942,36 +3942,13 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/agent-memory-lifecycle": [
-    {
-      kind: "핵심 논문",
-      label: "MemGPT: Towards LLMs as Operating Systems",
-      href: "https://arxiv.org/abs/2310.08560",
-      note: "2026-10-05 원문 확인. 제한된 context와 외부 storage 사이의 virtual context management",
-    },
-    {
-      kind: "공식 문서",
-      label: "Anthropic — Managing context on the Claude Developer Platform",
-      href: "https://claude.com/blog/context-management",
-      note: "2026-10-05 원문 확인. Context editing과 client-side file memory tool의 제품 경계·내부 평가 조건",
-    },
-    {
-      kind: "핵심 논문",
-      label: "Generative Agents: Interactive Simulacra of Human Behavior",
-      href: "https://arxiv.org/abs/2304.03442",
-      note: "2026-10-05 원문 확인. Memory stream·recency·importance·relevance 가중합 salience scoring과 reflection",
-    },
-    {
-      kind: "핵심 논문",
-      label: "Cognitive Architectures for Language Agents",
-      href: "https://arxiv.org/abs/2309.02427",
-      note: "2026-10-05 원문 확인. Working·episodic·semantic·procedural memory 구분을 language agent에 대응",
-    },
-    {
-      kind: "평가 논문",
-      label: "MemoryArena · arXiv 2602.16313",
-      href: "https://arxiv.org/abs/2602.16313",
-      note: "2026-10-05 원문 확인. memory-action-evaluation 절에서 기억 회상 90/100과 후속 과제 성공 8/20을 구분합니다. 숫자는 가정이며 논문 benchmark 결과가 아닙니다.",
-    },
+    { kind: "보충 읽기", label: "Anthropic Engineering · The components of agent memory", href: "https://www.anthropic.com/engineering/components-of-agent-memory", note: "2026-12-24 확인(요약 도구로 읽음). 2026-11-06 게시. 네 층, 오프라인 정리, 맨 위 층을 작게, 한 문서 한 주체(57개 중 41개 대 57개), 틀린 메모, 파일 기반과 검색 기반, 압축은 범위 밖" },
+    { kind: "공식 문서", label: "Claude Platform Docs · Memory tool", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", note: "2026-12-24 확인. 클라이언트가 저장소를 구현, 여섯 명령, /memories 접두사, 경로 이탈 방지·크기 상한·만료 권고, 압축과 병용" },
+    { kind: "공식 문서", label: "Claude Code Docs · How Claude remembers your project", href: "https://code.claude.com/docs/en/memory", note: "2026-12-24 확인(요약 도구로 읽음). 지시 파일은 사람이, 자동 메모는 모델이 씀. 색인 처음 200줄 또는 25KB를 세션 시작에 읽음, 지시 파일 200줄 안팎 권고" },
+    { kind: "보충 읽기", label: "Anthropic Engineering · Effective context engineering for AI agents", href: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", note: "2026-12-24 확인. 2025-09-29 게시. 구조화된 메모, 식별자만 들고 필요할 때 읽기, 압축 정의" },
+    { kind: "공식 문서", label: "AGENTS.md", href: "https://agents.md/", note: "2026-12-24 확인. 필수 필드 없는 마크다운, 가장 가까운 파일 우선, Agentic AI Foundation 관리" },
+    { kind: "보충 읽기", label: "OpenAI · Harness engineering: leveraging Codex in an agent-first world", href: "https://openai.com/index/harness-engineering/", note: "2026-12-24 확인(요약 도구로 읽음). 2026-02-11 게시. 지시 파일은 목차, 약 100줄, 저장소가 기록의 원천, 낡은 문서를 고치는 정리 에이전트" },
+    { kind: "공식 문서", label: "Agent Development Kit · Memory", href: "https://adk.dev/sessions/memory/", note: "2026-12-24 확인(요약 도구로 읽음). 세션·상태와 MemoryService의 구분, 검색 가능한 지식 저장소" },
   ],
   "ai/context-window-optimization": [
     {
@@ -5682,24 +5659,14 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/agent-code-mode": [
-    {
-      kind: "공식 문서",
-      label: "Anthropic — Code execution with MCP",
-      href: "https://www.anthropic.com/engineering/code-execution-with-mcp",
-      note: "2026-10-05 원문 확인. 선택적 tool loading과 중간 결과의 sandbox-local 처리를 설명하는 패턴",
-    },
-    {
-      kind: "공식 문서",
-      label: "Cloudflare — Code Mode for MCP",
-      href: "https://blog.cloudflare.com/code-mode-mcp/",
-      note: "2026-10-05 원문 확인. MCP binding과 sandbox program 실행",
-    },
-    {
-      kind: "핵심 논문",
-      label: "CodeAct: Executable Code Actions Elicit Better LLM Agents",
-      href: "https://arxiv.org/abs/2402.01030",
-      note: "2026-10-05 원문 확인. 여러 tool 호출을 하나의 실행 가능한 program으로 합성하는 code-as-action 제안",
-    },
+    { kind: "공식 문서", label: "Anthropic · Tool search tool", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool", note: "2026-12-24 전문 확인. defer_loading, regex·bm25 변형, 결과 기본 5개, 모든 정의를 요청에 보내야 함, cache_control 제한, 사용 권장 조건" },
+    { kind: "공식 문서", label: "Anthropic · Programmatic tool calling", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling", note: "2026-12-24 확인(핵심 절 위주). allowed_callers, caller 필드, 결과가 컨텍스트에 안 들어감, 제약과 약 4분 기다림, 맞는 일과 약한 일, 제공사 평가 값" },
+    { kind: "공식 문서", label: "Anthropic · Tool use with prompt caching", href: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching", note: "2026-12-24 전문 확인. deferred 도구가 앞부분 밖이라 캐시가 유지됨, 무효화 표" },
+    { kind: "보충 읽기", label: "Anthropic · Introducing advanced tool use", href: "https://www.anthropic.com/engineering/advanced-tool-use", note: "2026-12-24 확인(요약 도구로 읽음). 서버 다섯 개 58개 도구 약 55K token, 프로그램 호출 평균 43,588에서 27,297 token" },
+    { kind: "보충 읽기", label: "Anthropic · Code execution with MCP", href: "https://www.anthropic.com/engineering/code-execution-with-mcp", note: "2026-12-24 확인(요약 도구로 읽음). 두 문제, 150,000에서 2,000 token 예, 1만 행에서 5행 예, 샌드박스·운영 부담" },
+    { kind: "보충 읽기", label: "Anthropic · Writing tools for agents", href: "https://www.anthropic.com/engineering/writing-tools-for-agents", note: "2026-12-24 확인(요약 도구로 읽음). 필터·쪽 나누기·잘라내기, 25,000 token 상한, 응답 형식 206 대 72 token" },
+    { kind: "공식 문서", label: "OpenAI · Tool search", href: "https://developers.openai.com/api/docs/guides/tools-tool-search", note: "2026-12-24 확인(요약 도구로 읽음). defer_loading, 네임스페이스·MCP 서버 단위, 서버·클라이언트 실행, 캐시 보존" },
+    { kind: "공식 문서", label: "OpenAI · Programmatic Tool Calling", href: "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling", note: "2026-12-24 확인(요약 도구로 읽음). 격리 런타임, allowed_callers, program_output, 쓰기는 직접 호출 권고, 도구 검색은 프로그램 밖" },
   ],
   "ai/code-mode-runtime-contracts": [
     {
