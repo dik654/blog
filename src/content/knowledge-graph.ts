@@ -44431,6 +44431,76 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "투자, 연구개발, 혁신성장 유형 가운데 하나로 받는 벤처기업 확인이 3년간만 유효하다는 규칙입니다. 만료 뒤 재확인을 놓치면 창업벤처 감면 50%와 연구소 2명 인원 기준 같은 연결된 혜택이 함께 끊깁니다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#operations",
   },
+  "first-token-wait-composition": {
+    id: "first-token-wait-composition",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "첫 토큰 대기의 네 구간",
+    aliases: ["First-token wait composition"],
+    definition:
+      "클라이언트가 재는 첫 토큰까지의 시간은 대기 줄, 토큰화, prefill, 첫 토큰 전송을 모두 더한 값이라 서버 계산 시간만으로 설명되지 않는다는 구분입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#stopwatch",
+  },
+  "layer-output-updated-vector": {
+    id: "layer-output-updated-vector",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "층 출력은 갱신된 토큰 벡터",
+    aliases: ["Layer output as updated token vector"],
+    definition:
+      "트랜스포머의 각 층은 토큰을 내보내지 않고 같은 토큰 자리의 벡터를 같은 크기로 고쳐 쓰며, 토큰 선택은 마지막 층 뒤 어휘 점수에서 한 번만 일어난다는 관점입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#layers",
+  },
+  "scaled-softmax-attention-share": {
+    id: "scaled-softmax-attention-share",
+    kind: "method",
+    domain: "machine-learning",
+    label: "제곱근 나눗셈과 e^로 만든 어텐션 비중",
+    aliases: ["Scaled softmax attention share"],
+    definition:
+      "Q와 각 K의 내적 점수를 K 차원의 제곱근으로 나누고 e^를 씌워 합으로 나눠 0과 1 사이, 합 1인 비중을 만드는 계산이며, 학습된 모델 가중치와 구분되는 요청별 값입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#inside-layer",
+  },
+  "query-reweights-fixed-kv-rows": {
+    id: "query-reweights-fixed-kv-rows",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "Q에 따라 다시 매겨지는 고정 K·V 줄",
+    aliases: ["Query-dependent reweighting of fixed KV rows"],
+    definition:
+      "앞 토큰마다 한 줄씩 있는 K와 V는 들어올 때 한 번 정해지고, 새 Q가 올 때마다 같은 줄들이 다시 채점되어 비중만 바뀐다는 성질입니다. 캐시가 성립하는 근거입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#previous-tokens",
+  },
+  "decode-step-cache-append": {
+    id: "decode-step-cache-append",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "디코드 스텝마다 한 줄씩 붙는 KV 캐시",
+    aliases: ["Decode-step KV append without queries"],
+    definition:
+      "디코드 스텝마다 캐시에서 앞 토큰의 K·V를 읽고 새 토큰의 Q·K·V만 계산한 뒤 K·V 한 줄을 덧붙이며, Q는 그 스텝의 채점에만 쓰고 저장하지 않는 흐름입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#kv-cache",
+  },
+  "batch-output-at-equal-kv": {
+    id: "batch-output-at-equal-kv",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "같은 KV 총량에서 배치가 늘리는 서버 출력",
+    aliases: ["Batch output multiplier at equal KV"],
+    definition:
+      "캐시 총량과 비교 횟수가 같아도 한 스텝에 묶인 요청 수만큼 토큰이 나오므로, 짧은 요청 여럿을 묶은 배치가 긴 요청 하나보다 같은 시간에 더 많은 토큰을 낸다는 구분입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#batch",
+  },
+  "moe-batch-expert-overlap": {
+    id: "moe-batch-expert-overlap",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "배치 안 전문가 겹침과 가중치 재사용",
+    aliases: ["MoE batch expert overlap"],
+    definition:
+      "한 스텝의 토큰들이 같은 전문가를 고르면 가중치 한 세트를 여러 토큰이 나눠 쓰고, 서로 다른 전문가를 고르면 읽는 가중치와 GPU 사이 통신이 늘어 연산 수가 같아도 시간이 달라진다는 관점입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#moe-batch",
+  },
 };
 
 export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
@@ -90694,6 +90764,17 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     relation: "contrasts",
     reason: "정부 연구비는 계획대로 쓰고 정산하는 돈이고 세액공제는 회사가 쓴 연구비 일부를 세금으로 돌려받는 일이라 같은 해 현금으로 더하지 않습니다.",
   },
+  { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠 어느 칸이 늘었는지 읽게 합니다." },
+  { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 합니다." },
+  { from: "token-embedding", to: "layer-output-updated-vector", relation: "prerequisite", reason: "임베딩 조회로 얻은 행 벡터가 층을 지나며 고쳐지는 대상이므로 조회가 먼저 필요합니다." },
+  { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있습니다." },
+  { from: "scaled-softmax-attention-share", to: "query-reweights-fixed-kv-rows", relation: "enables", reason: "비중이 Q마다 새로 계산된다는 점이 같은 K·V 줄을 다시 채점해 쓰는 근거가 됩니다." },
+  { from: "query-reweights-fixed-kv-rows", to: "decode-step-cache-append", relation: "enables", reason: "K·V 줄이 바뀌지 않으므로 저장해 두고 새 토큰 한 줄만 덧붙이는 캐시가 가능합니다." },
+  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며 읽기 요청과 값 이동, Q를 버리는 이유를 더합니다." },
+  { from: "per-token-kv-byte", to: "batch-output-at-equal-kv", relation: "prerequisite", reason: "토큰당 128 KiB를 알아야 두 배치의 캐시 총량이 같다는 비교를 세울 수 있습니다." },
+  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치의 크기를 제한합니다." },
+  { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꿉니다." },
+  { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더합니다." },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

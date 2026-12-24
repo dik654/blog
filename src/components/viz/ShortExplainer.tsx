@@ -1,0 +1,570 @@
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
+import { checkShortExplainer } from "./short-explainer-check.ts";
+import {
+  SHORT_VIEW_HEIGHT,
+  SHORT_VIEW_WIDTH,
+  type ShortDiagram,
+  type ShortExplainerSpec,
+  type ShortNode,
+  type ShortPulseKind,
+  type ShortScene,
+  type ShortTone,
+} from "./short-explainer-types.ts";
+
+/**
+ * 쇼츠형 설명: 어두운 카드 하나에 위→아래로 주제 태그, 제목, 부제, 진행 막대,
+ * 상자와 선으로 된 그림, 결론 한 줄, 각주를 두고 장면을 넘깁니다.
+ *
+ * - 장면마다 앞 그림에 요소 하나를 더합니다. 확대 장면(diagram.zoom)은 큰 그림의 상자 하나 안으로 들어가며
+ *   위쪽에 "모델 › 2층 › 어텐션" 같은 경로를 보입니다.
+ * - 움직이는 점은 두 종류입니다. 속이 빈 분홍 원은 요청·제어, 속이 찬 하늘색 네모는 실제로 옮겨지는 값입니다.
+ * - 장면 시간은 narration 길이에 맞춥니다. prefers-reduced-motion이면 자동 재생과 점 이동을 끕니다.
+ * - StableSceneStack이 모든 장면을 겹쳐 가장 큰 장면 높이로 고정하므로 넘겨도 카드·버튼이 움직이지 않습니다.
+ * - 그림-설명 일치 검사(short-explainer-check.ts)를 개발 모드에서 경고로, 감사 스크립트에서 실패로 돌립니다.
+ */
+
+const COLOR = {
+  card: "#0b1220",
+  cardBorder: "#1e293b",
+  text: "#e2e8f0",
+  muted: "#94a3b8",
+  faint: "#64748b",
+  line: "#475569",
+  node: "#111c2e",
+  accent: "#fbbf24",
+  store: "#34d399",
+  warn: "#f87171",
+  request: "#f472b6",
+  payload: "#38bdf8",
+} as const;
+
+const TONE_STROKE: Record<ShortTone, string> = {
+  base: "#334155",
+  accent: COLOR.accent,
+  store: COLOR.store,
+  muted: "#1f2a3c",
+  warn: COLOR.warn,
+};
+
+const TONE_TEXT: Record<ShortTone, string> = {
+  base: COLOR.text,
+  accent: COLOR.text,
+  store: COLOR.text,
+  muted: COLOR.faint,
+  warn: COLOR.text,
+};
+
+/** 한국어 낭독 속도(초당 약 7자)에 쉬는 시간을 더한 장면 시간. */
+function sceneDurationMs(scene: ShortScene) {
+  const chars = (scene.narration + scene.takeaway).replace(/\s/g, "").length;
+  return Math.min(15000, Math.max(4200, chars * 150 + 1400));
+}
+
+function size(node: ShortNode) {
+  return { w: node.w ?? 92, h: node.h ?? (node.role ? 40 : 26) };
+}
+
+function center(node: ShortNode) {
+  const { w, h } = size(node);
+  return { x: node.x + w / 2, y: node.y + h / 2 };
+}
+
+/** 두 상자 중심을 잇는 선을 각 상자 테두리에서 자릅니다. */
+function clipSegment(a: ShortNode, b: ShortNode) {
+  const ca = center(a);
+  const cb = center(b);
+  const dx = cb.x - ca.x;
+  const dy = cb.y - ca.y;
+  const cut = (node: ShortNode) => {
+    const { w, h } = size(node);
+    const tx = dx === 0 ? Infinity : (w / 2 + 2) / Math.abs(dx);
+    const ty = dy === 0 ? Infinity : (h / 2 + 2) / Math.abs(dy);
+    return Math.min(tx, ty, 0.5);
+  };
+  const ta = cut(a);
+  const tb = cut(b);
+  return {
+    x1: ca.x + dx * ta,
+    y1: ca.y + dy * ta,
+    x2: cb.x - dx * tb,
+    y2: cb.y - dy * tb,
+  };
+}
+
+function Emphasis({ text, color }: { text: string; color: string }) {
+  const parts = text.split("**");
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <strong key={index} style={{ color }} className="font-black">
+            {part}
+          </strong>
+        ) : (
+          <Fragment key={index}>{part}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+function Pulse({
+  kind,
+  x1,
+  y1,
+  x2,
+  y2,
+  delay,
+  animate,
+}: {
+  kind: ShortPulseKind;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  delay: number;
+  animate: boolean;
+}) {
+  const transition = { duration: 1.9, ease: "linear" as const, repeat: Infinity, repeatDelay: 0.35, delay };
+  if (kind === "payload") {
+    const s = 7;
+    if (!animate) {
+      return <rect x={(x1 + x2) / 2 - s / 2} y={(y1 + y2) / 2 - s / 2} width={s} height={s} rx={1.5} fill={COLOR.payload} />;
+    }
+    return (
+      <motion.rect
+        width={s}
+        height={s}
+        rx={1.5}
+        fill={COLOR.payload}
+        initial={{ x: x1 - s / 2, y: y1 - s / 2 }}
+        animate={{ x: x2 - s / 2, y: y2 - s / 2 }}
+        transition={transition}
+      />
+    );
+  }
+  if (!animate) {
+    return <circle cx={(x1 + x2) / 2} cy={(y1 + y2) / 2} r={3.4} fill={COLOR.card} stroke={COLOR.request} strokeWidth={1.25} />;
+  }
+  return (
+    <motion.circle
+      r={3.4}
+      fill={COLOR.card}
+      stroke={COLOR.request}
+      strokeWidth={1.25}
+      initial={{ cx: x1, cy: y1 }}
+      animate={{ cx: x2, cy: y2 }}
+      transition={transition}
+    />
+  );
+}
+
+function Diagram({
+  diagram,
+  animate,
+  active,
+  zoomEnter,
+  title,
+}: {
+  diagram: ShortDiagram;
+  animate: boolean;
+  active: boolean;
+  /** 앞 장면과 확대 경로가 달라 이번 장면에서 확대해 들어가는가 */
+  zoomEnter: boolean;
+  title: string;
+}) {
+  const byId = new Map(diagram.nodes.map((node) => [node.id, node]));
+  const highlighted = new Set(diagram.highlight ?? []);
+  const zoom = diagram.zoom;
+  const originX = zoom?.origin?.x ?? SHORT_VIEW_WIDTH / 2;
+  const originY = zoom?.origin?.y ?? SHORT_VIEW_HEIGHT / 2;
+
+  const body: ReactNode = (
+    <>
+      {(diagram.edges ?? []).map((edge, index) => {
+        const a = byId.get(edge.from);
+        const b = byId.get(edge.to);
+        if (!a || !b) return null;
+        const seg = clipSegment(a, b);
+        const mx = (seg.x1 + seg.x2) / 2;
+        const my = (seg.y1 + seg.y2) / 2;
+        const vertical = Math.abs(seg.x2 - seg.x1) < Math.abs(seg.y2 - seg.y1);
+        return (
+          <g key={`e${index}`}>
+            <line
+              x1={seg.x1}
+              y1={seg.y1}
+              x2={seg.x2}
+              y2={seg.y2}
+              stroke={COLOR.line}
+              strokeWidth={1}
+              strokeDasharray={edge.dashed ? "3 3" : undefined}
+            />
+            {edge.label && (
+              <text
+                x={vertical ? mx + 5 : mx}
+                y={vertical ? my + 3 : my - 5}
+                textAnchor={vertical ? "start" : "middle"}
+                fontSize={8.5}
+                fill={COLOR.muted}
+              >
+                {edge.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {diagram.nodes.map((node) => {
+        const { w, h } = size(node);
+        const tone = node.tone ?? "base";
+        const isNew = highlighted.has(node.id);
+        const stroke = isNew ? COLOR.accent : TONE_STROKE[tone];
+        return (
+          <g key={node.id}>
+            <rect
+              x={node.x}
+              y={node.y}
+              width={w}
+              height={h}
+              rx={7}
+              fill={tone === "muted" ? "#0d1626" : COLOR.node}
+              stroke={stroke}
+              strokeWidth={isNew ? 1.25 : 1}
+            />
+            <text
+              x={node.x + w / 2}
+              y={node.role ? node.y + h / 2 - 3 : node.y + h / 2 + 3.5}
+              textAnchor="middle"
+              fontSize={node.role ? 10.5 : 10}
+              fontWeight={700}
+              fill={TONE_TEXT[tone]}
+            >
+              {node.label}
+            </text>
+            {node.role && (
+              <text x={node.x + w / 2} y={node.y + h / 2 + 11} textAnchor="middle" fontSize={8.5} fill={COLOR.muted}>
+                {node.role}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {(diagram.marks ?? []).map((mark, index) => (
+        <text
+          key={`m${index}`}
+          x={mark.x}
+          y={mark.y}
+          textAnchor={mark.anchor ?? "middle"}
+          fontSize={8.5}
+          fontWeight={mark.tone === "accent" ? 700 : 400}
+          fill={mark.tone === "accent" ? COLOR.accent : mark.tone === "store" ? COLOR.store : mark.tone === "warn" ? COLOR.warn : COLOR.muted}
+        >
+          {mark.text}
+        </text>
+      ))}
+      {(diagram.pulses ?? []).map((pulse, index) => {
+        const a = byId.get(pulse.from);
+        const b = byId.get(pulse.to);
+        if (!a || !b) return null;
+        const seg = clipSegment(a, b);
+        return (
+          <g key={`p${index}`}>
+            <Pulse kind={pulse.kind} {...seg} delay={pulse.delay ?? 0} animate={animate} />
+            {pulse.label && (
+              <text
+                x={(seg.x1 + seg.x2) / 2}
+                y={(seg.y1 + seg.y2) / 2 + 13}
+                textAnchor="middle"
+                fontSize={8}
+                fill={pulse.kind === "payload" ? COLOR.payload : COLOR.request}
+              >
+                {pulse.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </>
+  );
+
+  return (
+    <svg
+      viewBox={`0 0 ${SHORT_VIEW_WIDTH} ${SHORT_VIEW_HEIGHT}`}
+      role="img"
+      aria-label={title}
+      className="mx-auto block h-auto w-full max-w-[30rem]"
+    >
+      {zoom && zoomEnter && animate && active ? (
+        <motion.g
+          initial={{ scale: 0.35, opacity: 0, x: originX - SHORT_VIEW_WIDTH / 2, y: originY - SHORT_VIEW_HEIGHT / 2 }}
+          animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+        >
+          {body}
+        </motion.g>
+      ) : (
+        body
+      )}
+    </svg>
+  );
+}
+
+function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
+  return (
+    <div className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]" style={{ color: COLOR.muted }}>
+      {kinds.has("request") && (
+        <span className="inline-flex items-center gap-1.5">
+          <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
+            <circle cx={5} cy={5} r={3.6} fill="none" stroke={COLOR.request} strokeWidth={1.25} />
+          </svg>
+          요청·제어(작은 신호)
+        </span>
+      )}
+      {kinds.has("payload") && (
+        <span className="inline-flex items-center gap-1.5">
+          <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
+            <rect x={1.5} y={1.5} width={7} height={7} rx={1.5} fill={COLOR.payload} />
+          </svg>
+          실제로 옮겨지는 값(데이터)
+        </span>
+      )}
+    </div>
+  );
+}
+
+function SceneCard({
+  spec,
+  scene,
+  index,
+  animate,
+  active,
+  legendKinds,
+  hasZoom,
+  zoomEnter,
+}: {
+  zoomEnter: boolean;
+  spec: ShortExplainerSpec;
+  scene: ShortScene;
+  index: number;
+  animate: boolean;
+  active: boolean;
+  legendKinds: ReadonlySet<ShortPulseKind>;
+  hasZoom: boolean;
+}) {
+  const zoom = scene.diagram.zoom;
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      <div>
+        <p className="text-[17px] font-black leading-6 sm:text-lg" style={{ color: COLOR.text }}>
+          {scene.title}
+        </p>
+        <p className="mt-1 text-[13px] leading-5" style={{ color: COLOR.muted }}>
+          {scene.subtitle}
+        </p>
+      </div>
+      {hasZoom && (
+        <p className="flex min-h-5 flex-wrap items-center gap-1 text-[11px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
+          {zoom ? (
+            <>
+              <span style={{ color: COLOR.accent }}>확대</span>
+              {zoom.path.map((step, i) => (
+                <Fragment key={step}>
+                  <span style={{ color: i === zoom.path.length - 1 ? COLOR.text : COLOR.muted }}>{step}</span>
+                  {i < zoom.path.length - 1 && <span style={{ color: COLOR.faint }}>›</span>}
+                </Fragment>
+              ))}
+            </>
+          ) : (
+            <span style={{ color: COLOR.faint }}>전체 그림</span>
+          )}
+        </p>
+      )}
+      <Diagram diagram={scene.diagram} animate={animate} active={active} zoomEnter={zoomEnter} title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`} />
+      {legendKinds.size > 0 && <Legend kinds={legendKinds} />}
+      <p
+        className="rounded-lg border px-3 py-2.5 text-[14px] font-bold leading-6"
+        style={{ borderColor: "#78350f", backgroundColor: "#1a1408", color: COLOR.text }}
+      >
+        <Emphasis text={scene.takeaway} color={COLOR.accent} />
+      </p>
+      {scene.footnote && (
+        <p className="text-[11px] leading-4" style={{ color: COLOR.faint }}>
+          {scene.footnote}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function zoomKey(scene: ShortScene) {
+  return scene.diagram.zoom?.path.join("/") ?? "";
+}
+
+function useSpeech(enabled: boolean, text: string) {
+  useEffect(() => {
+    if (!enabled) return;
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = 1.05;
+      synth.speak(utterance);
+    } catch {
+      // 음성 합성이 없거나 막힌 브라우저에서는 조용히 넘어갑니다.
+    }
+    return () => {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // 위와 같음
+      }
+    };
+  }, [enabled, text]);
+}
+
+export default function ShortExplainer({
+  spec,
+  autoPlay = true,
+}: {
+  spec: ShortExplainerSpec;
+  /** 처음 화면에 들어올 때 한 번 자동 재생할지 */
+  autoPlay?: boolean;
+}) {
+  const durations = spec.scenes.map(sceneDurationMs);
+  const [interval, setIntervalMs] = useState(durations[0]);
+  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false });
+  const { active, playing, reducedMotion, setPlaying } = scene;
+  const prefersReduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { amount: 0.2 });
+  const startedRef = useRef(false);
+  const [speak, setSpeak] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
+
+  useEffect(() => {
+    setIntervalMs(durations[active]);
+    // durations는 spec에서 매번 같은 값으로 계산됩니다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
+  useEffect(() => {
+    setSpeechSupported(typeof window !== "undefined" && "speechSynthesis" in window);
+  }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    for (const issue of checkShortExplainer(spec)) {
+      console.warn(`[ShortExplainer ${spec.id}] 장면 ${issue.scene}: ${issue.message}`);
+    }
+  }, [spec]);
+
+  // 처음 화면 안으로 들어올 때 한 번만 자동 재생합니다. 사용자가 멈춘 뒤에는 다시 켜지 않습니다.
+  useEffect(() => {
+    if (!autoPlay || startedRef.current || !inView || reducedMotion || prefersReduced) return;
+    startedRef.current = true;
+    setPlaying(true);
+  }, [autoPlay, inView, reducedMotion, prefersReduced, setPlaying]);
+
+  useSpeech(speak && speechSupported, spec.scenes[active].narration);
+
+  const animate = inView && !reducedMotion && !prefersReduced;
+  const labels = spec.scenes.map((s) => s.label);
+  const legendKinds = new Set<ShortPulseKind>(spec.scenes.flatMap((s) => (s.diagram.pulses ?? []).map((p) => p.kind)));
+  const hasZoom = spec.scenes.some((s) => s.diagram.zoom);
+  const notes = spec.scenes.map(
+    (s) => `${s.title} — ${s.narration} 결론: ${s.takeaway.replace(/\*\*/g, "")}`,
+  );
+
+  return (
+    <figure data-viz="short-explainer" data-viz-name={spec.question} className="not-prose my-10 min-w-0">
+      <div data-viz-canvas className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-2 sm:p-5">
+        <div
+          ref={rootRef}
+          id={scene.playbackId}
+          role="group"
+          tabIndex={0}
+          onKeyDown={scene.onKeyDown}
+          aria-label={`쇼츠형 설명: ${spec.question}`}
+          className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        >
+          <div
+            data-viz-live-only
+            className="flex min-w-0 flex-col gap-3 rounded-xl border p-3 sm:p-5"
+            style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
+          >
+            <div className="flex min-w-0 items-center justify-between gap-2">
+              <span
+                className="min-w-0 truncate rounded-full border px-2.5 py-0.5 text-[11px] font-bold"
+                style={{ borderColor: "#334155", color: COLOR.accent }}
+              >
+                {spec.tag}
+              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="text-[11px] tabular-nums" style={{ color: COLOR.faint }}>
+                  {active + 1} / {spec.scenes.length}
+                </span>
+                <button
+                  type="button"
+                  disabled={!speechSupported}
+                  aria-pressed={speak}
+                  data-speech-toggle
+                  onClick={() => setSpeak((value) => !value)}
+                  className="h-7 rounded-full border px-2.5 text-[11px] font-bold disabled:opacity-40"
+                  style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
+                >
+                  {speak ? "읽기 끄기" : "읽어 주기"}
+                </button>
+              </div>
+            </div>
+            <p className="text-[12px] leading-5" style={{ color: COLOR.muted }}>
+              Q. {spec.question}
+            </p>
+            <div className="flex gap-1" aria-hidden="true">
+              {spec.scenes.map((_, i) => (
+                <div key={i} className="h-1 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: "#1e293b" }}>
+                  {i < active && <div className="h-full w-full" style={{ backgroundColor: COLOR.accent }} />}
+                  {i === active &&
+                    (playing && !reducedMotion ? (
+                      <motion.div
+                        key={`run-${active}`}
+                        className="h-full"
+                        style={{ backgroundColor: COLOR.accent }}
+                        initial={{ width: "0%" }}
+                        animate={{ width: "100%" }}
+                        transition={{ duration: interval / 1000, ease: "linear" }}
+                      />
+                    ) : (
+                      <div className="h-full w-full" style={{ backgroundColor: COLOR.accent, opacity: 0.7 }} />
+                    ))}
+                </div>
+              ))}
+            </div>
+            <StableSceneStack
+              active={active}
+              scenes={spec.scenes.map((s, i) => (
+                <SceneCard
+                  key={s.label}
+                  spec={spec}
+                  scene={s}
+                  index={i}
+                  active={i === active}
+                  animate={animate && i === active}
+                  legendKinds={legendKinds}
+                  hasZoom={hasZoom}
+                  zoomEnter={Boolean(s.diagram.zoom) && (i === 0 || zoomKey(spec.scenes[i - 1]) !== zoomKey(s))}
+                />
+              ))}
+            />
+          </div>
+          <AnimatedSceneControls {...scene} labels={labels} />
+          <StaticSceneList labels={labels} notes={notes} />
+        </div>
+      </div>
+    </figure>
+  );
+}

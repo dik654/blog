@@ -22,7 +22,8 @@ function sourceMetrics(sourcePath) {
     lines: source.split("\n").length,
     sections: (source.match(/<section\b/g) ?? []).length,
     formulas: (source.match(/<ExplainedFormula\b/g) ?? []).length,
-    visualizations: (source.match(/<[^>]*(?:Viz|Diagram|Chart)\b/g) ?? []).length,
+    // ShortExplainer(쇼츠형 설명)도 장면형 Viz로 센다.
+    visualizations: (source.match(/<[^>]*(?:Viz|Diagram|Chart|ShortExplainer)\b/g) ?? []).length,
   };
 }
 

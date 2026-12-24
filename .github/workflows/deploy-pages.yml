@@ -61,6 +61,8 @@ jobs:
 
       - run: npm run audit:runtime
 
+      - run: npm run audit:short-explainer -- --strict
+
       - run: npm run build
         env:
           GITHUB_PAGES: "true"

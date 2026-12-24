@@ -1,0 +1,259 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "first-token-wait-composition": {
+    id: "first-token-wait-composition",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "첫 토큰 대기의 네 구간",
+    aliases: ["First-token wait composition"],
+    definition:
+      "클라이언트가 재는 첫 토큰까지의 시간은 대기 줄, 토큰화, prefill, 첫 토큰 전송을 모두 더한 값이라 서버 계산 시간만으로 설명되지 않는다는 구분입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#stopwatch",
+  },
+  "layer-output-updated-vector": {
+    id: "layer-output-updated-vector",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "층 출력은 갱신된 토큰 벡터",
+    aliases: ["Layer output as updated token vector"],
+    definition:
+      "트랜스포머의 각 층은 토큰을 내보내지 않고 같은 토큰 자리의 벡터를 같은 크기로 고쳐 쓰며, 토큰 선택은 마지막 층 뒤 어휘 점수에서 한 번만 일어난다는 관점입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#layers",
+  },
+  "scaled-softmax-attention-share": {
+    id: "scaled-softmax-attention-share",
+    kind: "method",
+    domain: "machine-learning",
+    label: "제곱근 나눗셈과 e^로 만든 어텐션 비중",
+    aliases: ["Scaled softmax attention share"],
+    definition:
+      "Q와 각 K의 내적 점수를 K 차원의 제곱근으로 나누고 e^를 씌워 합으로 나눠 0과 1 사이, 합 1인 비중을 만드는 계산이며, 학습된 모델 가중치와 구분되는 요청별 값입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#inside-layer",
+  },
+  "query-reweights-fixed-kv-rows": {
+    id: "query-reweights-fixed-kv-rows",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "Q에 따라 다시 매겨지는 고정 K·V 줄",
+    aliases: ["Query-dependent reweighting of fixed KV rows"],
+    definition:
+      "앞 토큰마다 한 줄씩 있는 K와 V는 들어올 때 한 번 정해지고, 새 Q가 올 때마다 같은 줄들이 다시 채점되어 비중만 바뀐다는 성질입니다. 캐시가 성립하는 근거입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#previous-tokens",
+  },
+  "decode-step-cache-append": {
+    id: "decode-step-cache-append",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "디코드 스텝마다 한 줄씩 붙는 KV 캐시",
+    aliases: ["Decode-step KV append without queries"],
+    definition:
+      "디코드 스텝마다 캐시에서 앞 토큰의 K·V를 읽고 새 토큰의 Q·K·V만 계산한 뒤 K·V 한 줄을 덧붙이며, Q는 그 스텝의 채점에만 쓰고 저장하지 않는 흐름입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#kv-cache",
+  },
+  "batch-output-at-equal-kv": {
+    id: "batch-output-at-equal-kv",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "같은 KV 총량에서 배치가 늘리는 서버 출력",
+    aliases: ["Batch output multiplier at equal KV"],
+    definition:
+      "캐시 총량과 비교 횟수가 같아도 한 스텝에 묶인 요청 수만큼 토큰이 나오므로, 짧은 요청 여럿을 묶은 배치가 긴 요청 하나보다 같은 시간에 더 많은 토큰을 낸다는 구분입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#batch",
+  },
+  "moe-batch-expert-overlap": {
+    id: "moe-batch-expert-overlap",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "배치 안 전문가 겹침과 가중치 재사용",
+    aliases: ["MoE batch expert overlap"],
+    definition:
+      "한 스텝의 토큰들이 같은 전문가를 고르면 가중치 한 세트를 여러 토큰이 나눠 쓰고, 서로 다른 전문가를 고르면 읽는 가중치와 GPU 사이 통신이 늘어 연산 수가 같아도 시간이 달라진다는 관점입니다.",
+    canonicalHref: "/cs/ai/llm-token-big-picture#moe-batch",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠 어느 칸이 늘었는지 읽게 합니다." },
+  { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 합니다." },
+  { from: "token-embedding", to: "layer-output-updated-vector", relation: "prerequisite", reason: "임베딩 조회로 얻은 행 벡터가 층을 지나며 고쳐지는 대상이므로 조회가 먼저 필요합니다." },
+  { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있습니다." },
+  { from: "scaled-softmax-attention-share", to: "query-reweights-fixed-kv-rows", relation: "enables", reason: "비중이 Q마다 새로 계산된다는 점이 같은 K·V 줄을 다시 채점해 쓰는 근거가 됩니다." },
+  { from: "query-reweights-fixed-kv-rows", to: "decode-step-cache-append", relation: "enables", reason: "K·V 줄이 바뀌지 않으므로 저장해 두고 새 토큰 한 줄만 덧붙이는 캐시가 가능합니다." },
+  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며 읽기 요청과 값 이동, Q를 버리는 이유를 더합니다." },
+  { from: "per-token-kv-byte", to: "batch-output-at-equal-kv", relation: "prerequisite", reason: "토큰당 128 KiB를 알아야 두 배치의 캐시 총량이 같다는 비교를 세울 수 있습니다." },
+  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치의 크기를 제한합니다." },
+  { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꿉니다." },
+  { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더합니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "ai/llm-token-big-picture": {
+    entryNote:
+      "정수 ID [42, 17] 두 개가 표의 행이 되고, 32층을 지나고, 캐시에 쌓이는 과정을 장면 묶음으로 따라가며 기존 추론 글들을 한 장의 지도로 잇습니다.",
+    coreIdea:
+      "첫 토큰까지의 시간은 대기부터 전송까지 모두를 담고, 층은 같은 토큰 벡터를 고쳐 쓰며, 어텐션은 Q로 K를 채점해 V를 섞습니다. K·V만 캐시에 쌓이므로 그 크기가 동시 요청 수와 토큰마다 읽는 양을 정하고, 배치와 MoE의 속도는 연산 수가 아니라 묶인 요청 수와 가중치 재사용이 가릅니다.",
+    assumedKnowledge: [
+      { id: "token-embedding", role: "ID를 표의 행 벡터로 바꾸는 조회를 출발점으로 씁니다." },
+      { id: "transformer-block", role: "어텐션과 FFN 한 블록을 층의 단위로 재사용합니다." },
+      { id: "attention-query-key-value", role: "Q·K·V의 세 역할을 숫자 예의 전제로 씁니다." },
+      { id: "kv-cache-decode-state", role: "디코드에서 남는 K·V 상태를 스텝 순서로 다시 따라갑니다." },
+      { id: "per-token-kv-byte", role: "토큰당 KV 바이트 공식을 Llama 3.1 8B 설정에 넣습니다." },
+      { id: "grouped-query-kv-sharing", role: "KV 헤드 8개가 Q 헤드 32개를 받치는 이유를 재사용합니다." },
+      { id: "conditional-expert-ffn", role: "FFN 자리를 전문가 여럿으로 바꾸는 MoE 구조를 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "first-token-wait-composition", role: "큐 200ms가 TTFT 200ms로 그대로 더해지는 구간 구성을 세웁니다." },
+      { id: "layer-output-updated-vector", role: "층마다 나오는 것이 토큰이 아니라 갱신된 벡터임을 확대 그림으로 보입니다." },
+      { id: "scaled-softmax-attention-share", role: "2, 0 → 1.41, 0 → 4.11, 1 → 0.80, 0.20 계산으로 비중을 만듭니다." },
+      { id: "query-reweights-fixed-kv-rows", role: "같은 A·B·C 줄이 Q에 따라 다른 비중을 받는 장면을 정의합니다." },
+      { id: "decode-step-cache-append", role: "A·B → C → D → E 동안 캐시가 한 줄씩 자라고 Q는 버려지는 흐름을 추적합니다." },
+      { id: "batch-output-at-equal-kv", role: "같은 4 GiB에서 200 대 50 토큰/s가 나오는 이유를 계산합니다." },
+      { id: "moe-batch-expert-overlap", role: "전문가 2세트와 4세트, GPU 사이 통신으로 같은 연산의 속도 차이를 설명합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "first-token-wait-composition",
+        sectionId: "stopwatch",
+        intuition: "사용자는 서버 안을 보지 못하므로 보낸 순간부터 첫 글자가 뜬 순간까지가 전부 기다림입니다.",
+        workedExample: "모델과 질문이 그대로여도 대기 줄에서 200ms를 더 서면 TTFT가 정확히 200ms 늘어납니다.",
+        boundary: "서버 쪽 지표는 접수 시각부터 재서 대기 앞의 네트워크 구간이 빠질 수 있으므로 어느 시계로 쟀는지 확인해야 합니다.",
+      },
+      {
+        id: "layer-output-updated-vector",
+        sectionId: "layers",
+        intuition: "층은 같은 원고를 32번 고쳐 쓰는 편집자이고, 마지막에 한 번 다음 글자를 고릅니다.",
+        workedExample: "2층을 확대하면 들어온 벡터와 나가는 벡터가 모두 숫자 4,096개이고, 토큰 선택은 32층 뒤 LM head의 128,256개 점수에서 일어납니다.",
+        boundary: "중간 층의 벡터를 어휘 점수로 바꿔 보는 분석 기법이 있지만 실제 생성은 마지막 층 출력만 씁니다.",
+      },
+      {
+        id: "scaled-softmax-attention-share",
+        sectionId: "inside-layer",
+        intuition: "점수를 그대로 쓰면 큰 차원에서 한 토큰에 다 몰리므로 줄여서 고르게 만든 뒤 합 1인 비중으로 바꿉니다.",
+        workedExample: "Q=[1,0], K_A=[2,0], K_B=[0,2]면 점수 2와 0을 √2로 나눠 1.41과 0, e^로 4.11과 1, 합 5.11로 나눠 0.80과 0.20입니다.",
+        boundary: "W_Q 같은 모델 가중치는 음수도 되는 학습값이고, 어텐션 비중은 요청마다 새로 계산하는 0~1 값이라 둘을 섞어 부르면 안 됩니다.",
+      },
+      {
+        id: "query-reweights-fixed-kv-rows",
+        sectionId: "previous-tokens",
+        intuition: "표의 줄은 그대로이고, 묻는 사람이 바뀌면 어느 줄을 많이 볼지만 바뀝니다.",
+        workedExample: "C의 Q는 A·B·C 줄에 0.2, 0.5, 0.3을 주고, 새 Q는 같은 줄에 0.6, 0.1, 0.3을 줍니다(가정).",
+        boundary: "생성 모델은 앞만 보기 가림 때문에 자기와 앞 토큰의 줄만 채점하며, 양쪽을 보는 인코더형 모델에는 이 가림이 없습니다.",
+      },
+      {
+        id: "decode-step-cache-append",
+        sectionId: "kv-cache",
+        intuition: "앞 토큰의 K·V는 바뀌지 않으니 적어 두고, 새로 온 토큰 한 줄만 계산해 덧붙입니다.",
+        workedExample: "prefill에서 A·B를 쓰고 C를 고른 뒤, D를 처리할 때 A·B·C의 K·V를 읽고 D의 Q·K·V만 계산해 E를 고르면 캐시는 A·B·C·D가 됩니다.",
+        boundary: "Q는 다음 스텝에 쓸 곳이 없어 저장하지 않으며, 캐시 압축이나 오래된 줄 버리기는 이 기본 흐름 위에 얹는 선택입니다.",
+      },
+      {
+        id: "batch-output-at-equal-kv",
+        sectionId: "batch",
+        intuition: "같은 양을 읽는 스텝 하나가 요청마다 토큰 하나씩을 내므로 묶은 요청 수가 곧 출력 배수입니다.",
+        workedExample: "8,192토큰 요청 네 개와 32,768토큰 요청 하나는 KV가 둘 다 4 GiB지만, 20ms 스텝(가정)에 200 대 50 토큰/s를 냅니다.",
+        boundary: "스텝 시간이 같다는 가정이 깨지면 비율이 달라지고, 배치가 커질수록 요청 하나의 TPOT는 늘어납니다.",
+      },
+      {
+        id: "moe-batch-expert-overlap",
+        sectionId: "moe-batch",
+        intuition: "같은 전문가를 여럿이 고르면 한 번 꺼낸 가중치를 같이 쓰고, 다 다르면 매번 새로 꺼냅니다.",
+        workedExample: "토큰 넷이 전문가 2개를 고르면 가중치 2세트, 4개를 고르면 4세트를 읽습니다. 연산은 둘 다 4번입니다.",
+        boundary: "몰림이 지나치면 한 전문가만 바빠지므로 균형 손실과 전문가 배치가 함께 필요하고, 실제 효과는 하드웨어와 배치 크기마다 측정해야 합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 바깥에서 본 시간", relation: "첫 토큰까지의 시간을 클라이언트 시계로 나눕니다.", concepts: ["first-token-wait-composition"] },
+      { label: "02 층 안의 계산", relation: "층이 내보내는 것과 어텐션 비중을 숫자로 계산합니다.", concepts: ["layer-output-updated-vector", "scaled-softmax-attention-share", "query-reweights-fixed-kv-rows"] },
+      { label: "03 쌓이는 것과 그 크기", relation: "캐시가 자라는 순서와 같은 총량에서 배치가 내는 출력을 셉니다.", concepts: ["decode-step-cache-append", "batch-output-at-equal-kv"] },
+      { label: "04 전문가를 고르는 층", relation: "MoE 배치에서 전문가 선택이 가중치 읽기를 바꾸는 장면을 봅니다.", concepts: ["moe-batch-expert-overlap"] },
+    ],
+    exercises: [
+      { level: "basic", question: "모델과 질문이 그대로인데 대기 줄에서 200ms를 더 기다렸습니다. TTFT와 TPOT는 각각 어떻게 되나요?", answerChecklist: ["TTFT가 200ms 늘어남", "TPOT는 대기와 무관해 그대로", "TTFT는 클라이언트 시계로 잼"], sectionId: "stopwatch", requiredConcepts: ["first-token-wait-composition"] },
+      { level: "basic", question: "정수 ID [42, 17]이 임베딩 표에서 무엇이 되는지, 설명용 4열 표와 Llama 3.1 8B 표로 나눠 쓰세요.", answerChecklist: ["ID는 행 번호", "설명용 표에서는 2행 × 4열", "실제 표는 128,256행 × 4,096열"], sectionId: "token-ids", requiredConcepts: ["token-embedding"] },
+      { level: "basic", question: "2층이 내보내는 것은 토큰인가요, 벡터인가요? 토큰은 어디서 처음 고르나요?", answerChecklist: ["같은 토큰 자리의 갱신된 벡터", "크기는 4,096개로 같음", "32층 뒤 LM head 점수에서 고름"], sectionId: "layers", requiredConcepts: ["layer-output-updated-vector", "transformer-block"] },
+      { level: "basic", question: "Q=[1,0], K_A=[2,0], K_B=[0,2]에서 비중 0.80과 0.20이 나오는 계산을 순서대로 쓰세요.", answerChecklist: ["점수 2와 0", "√2로 나눠 1.41과 0", "e^로 4.11과 1", "합 5.11로 나눠 0.80과 0.20"], sectionId: "inside-layer", requiredConcepts: ["scaled-softmax-attention-share", "attention-query-key-value"] },
+      { level: "basic", question: "A·B를 prefill한 뒤 D를 처리할 때 캐시에서 읽는 것과 새로 계산하는 것을 구분하세요.", answerChecklist: ["A·B·C의 K·V를 읽음", "D의 Q·K·V만 새로 계산", "E를 고른 뒤 캐시는 A·B·C·D"], sectionId: "kv-cache", requiredConcepts: ["decode-step-cache-append", "kv-cache-decode-state"] },
+      { level: "basic", question: "Llama 3.1 8B의 토큰당 KV 크기 128 KiB를 설정값으로 계산하세요.", answerChecklist: ["32층 × KV 헤드 8 × K·V 2 × 128 × 2바이트", "131,072바이트 = 128 KiB", "Q 헤드 32를 넣으면 네 배로 틀림"], sectionId: "kv-size", requiredConcepts: ["per-token-kv-byte", "grouped-query-kv-sharing"] },
+      { level: "advanced", question: "Q는 저장하지 않고 K와 V만 캐시에 두는 이유를 6절의 표 그림으로 설명하세요.", answerChecklist: ["K·V 줄은 들어올 때 한 번 정해짐", "새 Q가 같은 줄을 다시 채점", "D의 Q는 D 스텝의 채점에만 쓰임"], sectionId: "previous-tokens", requiredConcepts: ["query-reweights-fixed-kv-rows", "decode-step-cache-append"] },
+      { level: "advanced", question: "8,192토큰 요청 4개와 32,768토큰 요청 1개가 같은 4 GiB인데 서버 출력이 다른 이유를 20ms 스텝으로 계산하세요.", answerChecklist: ["둘 다 KV 4 GiB와 같은 비교 횟수", "스텝마다 4토큰 대 1토큰", "200 대 50 토큰/s", "20ms는 가정"], sectionId: "batch", requiredConcepts: ["batch-output-at-equal-kv", "per-token-kv-byte"] },
+      { level: "advanced", question: "Qwen3-32B와 Qwen3-30B-A3B의 메모리와 토큰당 연산을 비교하고, 30B급 MoE가 3B급 GPU에 올라가지 않는 이유를 쓰세요.", answerChecklist: ["32.8B 약 66GB 대 30.5B 약 61GB", "활성 3.3B, 128개 중 8개", "저장은 전체 전문가 기준"], sectionId: "moe", requiredConcepts: ["conditional-expert-ffn", "moe-batch-expert-overlap"] },
+      { level: "advanced", question: "토큰 넷이 전문가를 하나씩 쓸 때 연산 수가 같은데 속도가 다를 수 있는 두 원인을 쓰세요.", answerChecklist: ["가중치 2세트 대 4세트 읽기", "다른 GPU의 전문가면 토큰을 보내고 받는 통신", "디코드는 읽기가 병목"], sectionId: "moe-batch", requiredConcepts: ["moe-batch-expert-overlap"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "ai/llm-token-big-picture": [
+    { kind: "공식 문서", label: "Llama 3.1 8B config.json (Hugging Face 공개 사본, unsloth/Llama-3.1-8B)", href: "https://huggingface.co/unsloth/Llama-3.1-8B/blob/main/config.json", note: "hidden 4,096, intermediate 14,336, 32층, Q 헤드 32, KV 헤드 8, head_dim 128, vocab 128,256, bfloat16. 공식 meta-llama 저장소는 로그인·동의가 필요해 열지 못했고 같은 값을 옮긴 사본으로 확인" },
+    { kind: "공식 문서", label: "Qwen/Qwen3-30B-A3B · config.json과 모델 카드", href: "https://huggingface.co/Qwen/Qwen3-30B-A3B", note: "전체 30.5B·활성 3.3B, 48층, Q 헤드 32·KV 헤드 4, 전문가 128개 중 8개 실행" },
+    { kind: "공식 문서", label: "Qwen/Qwen3-32B · config.json과 모델 카드", href: "https://huggingface.co/Qwen/Qwen3-32B", note: "매개변수 32.8B, 64층, Q 헤드 64·KV 헤드 8, dense" },
+    { kind: "핵심 논문", label: "Vaswani et al. · Attention Is All You Need (2017)", href: "https://arxiv.org/abs/1706.03762", note: "Q·K·V 어텐션과 √d_k로 나누는 scaled dot-product의 원 정의" },
+    { kind: "핵심 논문", label: "Ainslie et al. · GQA: Training Generalized Multi-Query Transformer Models (2023)", href: "https://arxiv.org/abs/2305.13245", note: "Q 헤드 여럿이 K·V 헤드 하나를 나눠 쓰는 grouped-query attention" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "llm-token-big-picture": {
+    title: "LLM 추론 큰 그림 글이 소유하는 범위",
+    owns: [
+      "질문에서 첫 토큰까지의 순서를 한 장의 지도로 잇는 장면 묶음",
+      "클라이언트 기준 첫 토큰 대기의 구간 구성과 층 출력이 갱신된 벡터라는 구분",
+      "두 칸짜리 숫자 예로 본 어텐션 비중과 고정 K·V 줄의 재채점",
+      "디코드 스텝의 캐시 덧붙임, 같은 KV 총량의 배치 출력, 배치 안 전문가 겹침",
+    ],
+    reuses: [
+      { label: "트랜스포머 블록", href: "/cs/ai/transformer-architecture#transformer-block" },
+      { label: "KV 캐시 모양과 바이트 공식", href: "/cs/ai/kv-cache-fundamentals#kv-shape" },
+      { label: "TTFT 정의와 분포", href: "/cs/ai/serving-latency-metrics-and-slo#metrics" },
+      { label: "MoE 매개변수 장부", href: "/cs/ai/mixture-of-experts#system-cost" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "모델 크기·층·헤드·어휘 수는 공식 config.json과 모델 카드의 값만 쓰고, 열지 못한 원문은 limits 절에 밝힙니다." },
+      { kind: "model-boundary", rule: "20ms 스텝, [42, 17], 두 칸짜리 Q·K 값은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "ai/llm-token-big-picture": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "질문 하나가 첫 토큰으로 돌아오기까지라는 한 질문을 시간 순서로 따라가는 지도 글이다. 절마다 짧은 장면 묶음이 앞 절의 숫자를 이어 쓰므로 나누면 같은 사례를 다시 세워야 하고, 각 조각의 깊은 설명은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 [42, 17], Q=[1,0]·K_A=[2,0]·K_B=[0,2]→0.80·0.20, 토큰당 128 KiB·1 GiB·16 GiB, 4 GiB·200 대 50 토큰/s, 32.8B·30.5B·3.3B를 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/ai/articlesVLLM.ts",
+  after: "kv-cache-fundamentals",
+  entry: {
+    slug: "llm-token-big-picture",
+    title: "토큰 하나가 나오기까지: LLM 추론 큰 그림",
+    subcategory: "ai-llm-serving",
+    sections: [
+      { id: "overview", title: "1. 질문 하나가 첫 글자로 돌아오기까지" },
+      { id: "stopwatch", title: "2. 첫 글자까지의 시간은 클라이언트 스톱워치로 잽니다" },
+      { id: "token-ids", title: "3. 글자는 정수 ID가 되고, ID는 표의 행 번호입니다" },
+      { id: "layers", title: "4. 벡터는 32개 층을 지나며 갱신될 뿐 토큰이 되지 않습니다" },
+      { id: "inside-layer", title: "5. 한 층 안에서 Q와 K로 채점하고 V를 섞습니다" },
+      { id: "previous-tokens", title: "6. 이전 토큰을 본다는 말은 표의 모든 줄을 다시 채점한다는 뜻입니다" },
+      { id: "kv-cache", title: "7. KV 캐시는 K와 V만 쌓고 Q는 버립니다" },
+      { id: "kv-size", title: "8. 토큰 하나의 K·V는 128 KiB입니다" },
+      { id: "batch", title: "9. KV 총량이 같아도 배치가 서버 출력을 네 배로 만듭니다" },
+      { id: "moe", title: "10. MoE는 FFN 자리만 바꾸고 저장과 연산을 떼어 놓습니다" },
+      { id: "moe-batch", title: "11. 같은 연산 수에서도 전문가 선택이 속도를 바꿉니다" },
+      { id: "limits", title: "12. 이 지도가 일부러 그리지 않은 것" },
+      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/llm-token-big-picture"),
+  } satisfies Article,
+};

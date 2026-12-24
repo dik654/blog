@@ -129,6 +129,7 @@ export const SUBCATEGORY_ARTICLE_CURRICULA: Readonly<
   ],
   "ai-llm-serving": [
     "kv-cache-fundamentals",
+    "llm-token-big-picture",
     "kv-cache-quantization",
     "vllm-serving",
     "serving-latency-metrics-and-slo",

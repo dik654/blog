@@ -30913,6 +30913,25 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "model-boundary", rule: "원천세, 부가세, 과세표준, 연구 인건비, 매출, 본점 위치, 대표 나이는 계산을 위한 가정입니다." },
     ],
   },
+  "llm-token-big-picture": {
+    title: "LLM 추론 큰 그림 글이 소유하는 범위",
+    owns: [
+      "질문에서 첫 토큰까지의 순서를 한 장의 지도로 잇는 장면 묶음",
+      "클라이언트 기준 첫 토큰 대기의 구간 구성과 층 출력이 갱신된 벡터라는 구분",
+      "두 칸짜리 숫자 예로 본 어텐션 비중과 고정 K·V 줄의 재채점",
+      "디코드 스텝의 캐시 덧붙임, 같은 KV 총량의 배치 출력, 배치 안 전문가 겹침",
+    ],
+    reuses: [
+      { label: "트랜스포머 블록", href: "/cs/ai/transformer-architecture#transformer-block" },
+      { label: "KV 캐시 모양과 바이트 공식", href: "/cs/ai/kv-cache-fundamentals#kv-shape" },
+      { label: "TTFT 정의와 분포", href: "/cs/ai/serving-latency-metrics-and-slo#metrics" },
+      { label: "MoE 매개변수 장부", href: "/cs/ai/mixture-of-experts#system-cost" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "모델 크기·층·헤드·어휘 수는 공식 config.json과 모델 카드의 값만 쓰고, 열지 못한 원문은 limits 절에 밝힙니다." },
+      { kind: "model-boundary", rule: "20ms 스텝, [42, 17], 두 칸짜리 Q·K 값은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

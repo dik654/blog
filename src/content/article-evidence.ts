@@ -23421,4 +23421,11 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 법령", label: "근로자퇴직급여 보장법 제4조·제8조·제16조·제20조 (시행 2026.9.18.)", href: "https://www.law.go.kr/법령/근로자퇴직급여보장법", note: "퇴직급여 설정 의무, 퇴직금 30일분, DB 최소적립금, DC 연간 임금 12분의 1 납입의 근거" },
     { kind: "공식 법령", label: "정보통신망법 제47조, 개인정보 보호법 제26조·제28조의8", href: "https://www.law.go.kr/법령/개인정보보호법", note: "ISMS 의무 대상과 3년 유효, 처리 위탁 문서·공개, 국외 이전 예외 요건의 근거" },
   ],
+  "ai/llm-token-big-picture": [
+    { kind: "공식 문서", label: "Llama 3.1 8B config.json (Hugging Face 공개 사본, unsloth/Llama-3.1-8B)", href: "https://huggingface.co/unsloth/Llama-3.1-8B/blob/main/config.json", note: "hidden 4,096, intermediate 14,336, 32층, Q 헤드 32, KV 헤드 8, head_dim 128, vocab 128,256, bfloat16. 공식 meta-llama 저장소는 로그인·동의가 필요해 열지 못했고 같은 값을 옮긴 사본으로 확인" },
+    { kind: "공식 문서", label: "Qwen/Qwen3-30B-A3B · config.json과 모델 카드", href: "https://huggingface.co/Qwen/Qwen3-30B-A3B", note: "전체 30.5B·활성 3.3B, 48층, Q 헤드 32·KV 헤드 4, 전문가 128개 중 8개 실행" },
+    { kind: "공식 문서", label: "Qwen/Qwen3-32B · config.json과 모델 카드", href: "https://huggingface.co/Qwen/Qwen3-32B", note: "매개변수 32.8B, 64층, Q 헤드 64·KV 헤드 8, dense" },
+    { kind: "핵심 논문", label: "Vaswani et al. · Attention Is All You Need (2017)", href: "https://arxiv.org/abs/1706.03762", note: "Q·K·V 어텐션과 √d_k로 나누는 scaled dot-product의 원 정의" },
+    { kind: "핵심 논문", label: "Ainslie et al. · GQA: Training Generalized Multi-Query Transformer Models (2023)", href: "https://arxiv.org/abs/2305.13245", note: "Q 헤드 여럿이 K·V 헤드 하나를 나눠 쓰는 grouped-query attention" },
+  ],
 };

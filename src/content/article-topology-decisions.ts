@@ -4693,6 +4693,15 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·Viz·연습문제가 440만 원·2,640만 원, 과세표준 5억 원 → 8,000만 원·약 800만 원·약 4,000만 원, 3억 원 → 7,500만 원·500만 원, 75% → 6,000만 원, 서울 0%·벤처 50% → 4,000만 원, 7.5%를 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/llm-token-big-picture": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "질문 하나가 첫 토큰으로 돌아오기까지라는 한 질문을 시간 순서로 따라가는 지도 글이다. 절마다 짧은 장면 묶음이 앞 절의 숫자를 이어 쓰므로 나누면 같은 사례를 다시 세워야 하고, 각 조각의 깊은 설명은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 [42, 17], Q=[1,0]·K_A=[2,0]·K_B=[0,2]→0.80·0.20, 토큰당 128 KiB·1 GiB·16 GiB, 4 GiB·200 대 50 토큰/s, 32.8B·30.5B·3.3B를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4700,6 +4709,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
  * 개념 소유권이 바뀌면 topology audit가 stale decision으로 되돌립니다.
  */
 export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
+  "ai/llm-token-big-picture": "1c46c19d2c921877",
   "business/b2b-contract-to-cash": "b90d22229d85f633",
   "business/corporate-governance-filings": "e5b3ba67be253b2c",
   "business/corporate-tax-calendar-credits": "715b7472c9a7eb71",

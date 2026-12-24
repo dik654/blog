@@ -606,3 +606,57 @@ sweep은 `--base`의 서버가 `/blog` 아래에서 `dist`를 내야 하므로 `
 - 운영 절(6)은 hw/cloud의 여섯 증거를 비즈니스 판으로 바꿔 쓴다: "이 말이 나오면 먼저 확인할 것" `<ol>`, `(예시 출력)` `<pre>` 정상·고장 2개(지분표·장부·달력 등), 실패 추적 `<ol>`(증상→원인→격리→복구→재발 방지), 기간별 점검표 `<ol>`.
 
 **병렬화**: 8편은 서로 다른 노트 절을 쓰므로 concept id 예약(3.3의 2)만 끝내면 4~6 worktree로 동시에 돌릴 수 있다. 이 글의 concept를 선수로 쓰는 `government-rnd-consortium-vouchers`·`corporate-tax-calendar-credits`·`investment-terms-stock-options`는 이 커밋에서 분기한다. `investment-terms-stock-options`가 `equity-round-dilution`의 concept를 쓰면 둘을 같은 작업자에게 주거나 앞 글을 먼저 끝낸다. 통합 단계는 6.4와 같다(커리큘럼 `business-company` 9편, fingerprint 9줄, 장부 9줄, `--write` 2개, 전체 감사·build·sweep).
+
+---
+
+## 8. 쇼츠형 설명(ShortExplainer) 규칙 (2026-12-24, `ai/llm-token-big-picture` 시범)
+
+긴 본문의 보조 그림이 아니라 "그림 + 짧은 설명"만으로 한 질문에 답하는 장면 묶음이다. 컴포넌트는
+`src/components/viz/ShortExplainer.tsx`, 데이터 형식은 `short-explainer-types.ts`, 그림-설명 일치 검사는
+`short-explainer-check.ts`(브라우저 개발 모드 경고와 감사 스크립트가 같은 함수를 쓴다).
+
+### 8.1 화면 틀
+
+- 어두운 카드 하나에 위→아래: 주제 태그(`tag`)와 장면 번호·읽어 주기 버튼 / 질문(`question`) / 진행 막대 /
+  제목(`title`) 한 줄 / 부제(`subtitle`) 한 줄 / (확대 장면이면) 경로 표시 / 그림 / 점 범례 / 결론 한 줄(`takeaway`) / 각주(`footnote`).
+- 그림은 viewBox 360×210 안의 둥근 상자(`nodes`: 이름 + 한 줄 역할), 선(`edges`, 선 옆 작은 라벨), 자유 글씨(`marks`)다.
+  상자 역할은 8자 안팎, 글씨는 viewBox 8.5 이상(390px에서 약 7.5px)으로 쓴다.
+- 움직이는 점은 두 종류다. 속이 빈 분홍 원 `request`는 작은 요청·제어("읽어 달라"), 속이 찬 하늘색 네모 `payload`는 실제로 옮겨지는 값(K·V 숫자, 가중치)이다.
+  묶음 안에 점이 있으면 범례가 자동으로 붙는다. 요청과 값이 같은 선을 오가면 반드시 둘을 나눠 그린다.
+- 확대 단계: `diagram.zoom = { path: ["모델", "2층", "어텐션"], origin }`. 큰 그림의 상자 하나를 확대한 내부 그림에 쓰며,
+  위쪽에 경로가 표시되고 확대 경로가 바뀐 장면에서만 그 상자 위치(`origin`)에서 커지며 들어온다. 큰 그림만 있는 묶음보다
+  "전체 → 한 상자 내부"로 한 번은 들어가는 편이 낫다.
+- 동작: 처음 화면에 들어오면 한 번 자동 재생(장면 시간은 narration 길이, 4.2~15초), 이전/다음/일시정지, 진행 막대.
+  `prefers-reduced-motion`이면 자동 재생과 점 이동을 끈다. "읽어 주기"는 기본 꺼짐, ko-KR 음성 합성, 실패하면 조용히 넘어간다.
+  정적 문서와 JS 없는 화면에서는 `StaticSceneList`가 모든 장면의 제목·narration·결론을 글로 보인다.
+- 안정 무대: `StableSceneStack`이 장면을 겹쳐 가장 큰 장면 높이로 고정한다. 장면 버튼 라벨(`label`)에 번호를 붙이지 않는다.
+
+### 8.2 쓰는 규칙
+
+- 질문 하나에 장면 3~9개(맨 위 1분 요약은 6~9개, 절마다 3~6개). 장면마다 앞 그림에 요소 하나만 더한다
+  (확대 장면이 아닌데 상자가 세 개 이상 늘면 감사 경고).
+- `takeaway`는 한 줄 필수, 64자 안. 핵심 숫자·단어만 `**…**`로 강조한다.
+- `mentions`: 결론·narration이 이름으로 부르는 대상을 적는다. 하나하나가 결론·narration에 실제로 있어야 하고,
+  그 장면 그림의 상자 이름·역할, 선·점 라벨, 자유 글씨, 확대 경로 중 하나에 들어 있어야 한다.
+- 자동 검사: 묶음 안 어느 장면에서든 상자 이름으로 그린 말을 다른 장면의 설명이 부르면 그 장면 그림에도 있어야 한다
+  (mentions에 빠뜨린 경우를 잡는다). 일부러 글로만 부르는 말은 `textOnly`에 넣고 주석으로 이유를 남긴다 — 시범 글은 0개로 통과했다.
+- 장면 데이터는 `*.shorts.ts` 파일에 두고 `<ShortExplainer spec={X} />`의 `X`는 그 파일에서 import한다(감사가 그 밖의 spec을 거부한다).
+  React를 import하지 않는 순수 데이터라 node가 바로 읽는다.
+- 본문 문단은 그림을 되풀이하지 않고 "왜"와 함정만 쓴다. 계산이 나오는 절은 기존 규칙대로 같은 `<section>`에 `CalculationWalkthrough`를 둔다.
+
+### 8.3 감사
+
+- `npm run audit:short-explainer -- --strict` (`scripts/audit-short-explainer.mjs`, CI에 추가함): spec id 중복, 장면 수, 결론 길이·한 줄·강조 짝,
+  상자 좌표가 viewBox 안인지, 선·점이 없는 상자를 가리키는지, mentions 일치, 자동 검사, 새 요소 경고.
+- 기존 감사의 인식: `audit:topology`의 Viz 개수와 `audit:calculations`의 "구조 그림" 판정이 `<…Viz>`·`<svg>`만 보던 것을
+  `ShortExplainer`도 세도록 정규식에 한 낱말만 더했다(다른 글의 fingerprint와 결과는 바뀌지 않음). 브라우저 sweep은 `data-viz-canvas`와
+  `data-viz-controls`를 그대로 쓰므로 수정 없이 장면 넘김 흔들림·viewport·넘침을 잰다.
+
+### 8.4 언제 무엇을 쓰나
+
+| 상황 | 쓸 것 |
+|---|---|
+| 구성 요소 사이의 흐름·요청·데이터 이동, "어디서 무엇이 저장·계산되는가", 큰 그림에서 한 상자 안으로 들어가기 | ShortExplainer |
+| 글 맨 위 1분 요약, 절마다 짧은 답 | ShortExplainer |
+| 막대·격자·표처럼 값의 크기를 비교하는 그림, 시간축 타임라인, 상호작용 입력(슬라이더 등) | 기존 StepViz(`VizFrame` + `useAnimatedScenes`) |
+| 장면마다 긴 설명 문단이 꼭 필요한 그림 | 기존 StepViz(쇼츠 틀은 결론 한 줄과 각주만 허용) |

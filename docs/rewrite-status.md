@@ -5030,3 +5030,11 @@
 - 범위: 시범 `business/tips-program-flow`에 이은 8편. 투자 라운드와 지분 희석, 투자계약 조항과 스톡옵션, 정부 R&D 컨소시엄과 바우처, 정책금융과 런웨이, B2B 계약에서 현금까지, 공공조달, 정관·결의·등기, 세금 달력과 세액공제.
 - 근거: `docs/company-operations-research-2026-12-12/01~03`. 노트 확인 결과 절의 값만 썼고, 2차 자료와 원문 미대조 값은 본문과 limits 절에 밝혔다. 법률·세무 자문이 아니라 공고·법령 기준 일반 흐름으로 쓰고 사례 회사는 모두 가정이다.
 - 구성: 모두 10절, Viz 3개, 연습문제 기초 6개·심화 4개. 커리큘럼은 지분 희석 → TIPS → 투자계약 → 정부 R&D → 정책금융 → B2B → 공공조달 → 서류 사슬 → 세금 달력.
+
+# 쇼츠형 설명 시범: LLM 추론 큰 그림 (2026-12-24)
+
+- 범위: 블로그 그림을 "그림 + 짧은 설명"으로 읽히게 하는 공용 컴포넌트 `ShortExplainer`와 그 시범 글 1편. 규칙은 `docs/ops-articles-playbook.md` 8절.
+- 새 컴포넌트: `src/components/viz/ShortExplainer.tsx`(어두운 카드, 진행 막대, 장면당 결론 한 줄, 자동 재생·읽어 주기, 확대 경로, 요청·값 두 종류의 움직이는 점), `short-explainer-types.ts`, `short-explainer-check.ts`(그림-설명 일치 검사). 감사 `scripts/audit-short-explainer.mjs`(`npm run audit:short-explainer`, CI 추가).
+- 기존 감사 수정: `audit:topology`의 Viz 수와 `audit:calculations`의 구조 그림 판정 정규식에 `ShortExplainer`를 더함. 기존 글의 결과·fingerprint는 바뀌지 않음.
+- 새 글 `ai/llm-token-big-picture`(ai-llm-serving, KV 캐시 기초 다음): 1분 요약(8장면)과 절마다 장면 묶음(총 11개, 장면 54개). 정수 ID [42, 17](가정), Q=[1,0]·K_A=[2,0]·K_B=[0,2]→0.80·0.20, 토큰당 128 KiB, 4 GiB 두 배치의 200 대 50 토큰/s, Qwen3-32B 32.8B 대 Qwen3-30B-A3B 30.5B·활성 3.3B를 S→B→0→1→2→3→4→5→6→6→7→7→review로 따라간다. 기존 글은 고치지 않고 링크로만 이었다.
+- 근거: Qwen3 두 모델은 공식 config.json·모델 카드를 열어 확인. Llama 3.1 8B 공식 저장소는 로그인·동의가 필요해 공개 사본(unsloth/Llama-3.1-8B)의 config.json으로 확인했고 본문 limits 절에 밝혔다.

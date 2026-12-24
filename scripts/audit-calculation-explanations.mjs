@@ -21,7 +21,8 @@ const highRiskPatterns = [
 const explanationComponents =
   /<(?:CalculationWalkthrough|ExplainedFormula|NumericPath)\b|<section\b[^>]*\bdata-calculation-explained\b/;
 const structuralVisualization =
-  /<(?:[A-Z][A-Za-z0-9]*Viz|svg|Mafs|LineChart|BarChart|AreaChart|ScatterChart)\b/;
+  // ShortExplainer는 장면마다 SVG 그림을 그리는 공용 Viz다(src/components/viz/ShortExplainer.tsx).
+  /<(?:[A-Z][A-Za-z0-9]*Viz|ShortExplainer|svg|Mafs|LineChart|BarChart|AreaChart|ScatterChart)\b/;
 
 function plainText(value) {
   return value

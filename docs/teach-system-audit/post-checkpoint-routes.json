@@ -445,6 +445,11 @@
       "route": "business/corporate-tax-calendar-credits",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#회사-운영-흐름-8편-2026-12-12"
+    },
+    {
+      "route": "ai/llm-token-big-picture",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#쇼츠형-설명-시범-llm-추론-큰-그림-2026-12-24"
     }
   ]
 }
