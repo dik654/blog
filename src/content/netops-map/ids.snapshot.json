@@ -110,6 +110,7 @@
     "pam-lockout",
     "qos-dscp",
     "vm-vlan-trunk",
-    "hypervisor-overcommit"
+    "hypervisor-overcommit",
+    "consistent-hash-lb"
   ]
 }

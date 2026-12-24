@@ -282,6 +282,58 @@ export const CLUSTER_CARDS: readonly MapCard[] = [
       },
     },
   },
+  {
+    id: "gpu-fragmentation",
+    layer: "cluster",
+    part: "scale",
+    kind: "실무",
+    concept: "GPU 조각남",
+    question: "빈 GPU가 16장인데 왜 8장짜리가 안 들어가나요?",
+    aliases: ["GPU가 남는데 파드가 Pending이야", "8 GPU 파드가 자리가 없다고 하는 이유는?", "GPU 노드를 꽉 채워 배치하려면 스케줄러를 어떻게 바꾸나?", "줄일 때 어느 파드가 먼저 지워지나?"],
+    prereq: ["k8s-vs-slurm"],
+    deeper: [
+      { label: "GPU 조각남: 합계가 아니라 노드마다 들어맞아야 합니다", href: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#why-fragments" },
+      { label: "꽉 채우기 점수 설정", href: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring" },
+      { label: "줄일 때 삭제 순서", href: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#scale-in-order" },
+    ],
+    tiers: {
+      basic: {
+        text: "파드 하나는 노드 하나 안에서만 돌기 때문에 빈 GPU 합계가 아니라 노드마다 따로 들어맞아야 합니다. 스케줄러의 기본 점수(LeastAllocated)는 덜 쓴 노드를 고르므로 작은 파드가 노드마다 퍼져 8장짜리 자리가 사라집니다.",
+      },
+      easy: {
+        text: "노드 4대(노드당 8장)에 2장짜리 파드 8개를 한가한 노드 순으로 올리면 노드마다 4장씩 비어 합계는 16장인데 8장 파드는 Pending입니다. 모아 채우면 노드 두 대가 8장씩 차고 빈 노드 둘이 남지만, 찬 노드 하나가 죽으면 파드 4개를 한꺼번에 잃습니다.",
+      },
+      deep: {
+        text: "NodeResourcesFit 점수를 MostAllocated나 RequestedToCapacityRatio로 바꾸되, resources 목록에 GPU 이름과 가중치를 적어야 합니다. 줄일 때는 ReplicaSet이 가장 꽉 찬 노드의 파드부터 지워 모아 둔 노드를 다시 헐 수 있어, 줄이기 직전에 pod-deletion-cost를 매깁니다. 이 값은 최선 노력이고 이미 흩어진 배치는 고치지 못합니다.",
+      },
+    },
+  },
+  {
+    id: "multi-cluster-dispatch",
+    layer: "cluster",
+    part: "scale",
+    kind: "실무",
+    concept: "클러스터가 둘일 때 Job 보내기",
+    question: "클러스터가 둘이면 Job을 어디에 내나요?",
+    aliases: ["MultiKueue는 Job을 어느 클러스터로 보내나?", "GPU 클러스터가 여러 개일 때 대기열을 하나로 쓸 수 있나?", "먼저 수락한 클러스터가 이긴다는 게 무슨 뜻이야?"],
+    prereq: ["shared-pool", "k8s-vs-slurm"],
+    deeper: [
+      { label: "멀티 클러스터 GPU 대기열: 여섯 걸음 여정", href: "/cs/gpu/multi-cluster-gpu-queues#trace" },
+      { label: "dispatcher 방식과 지연", href: "/cs/gpu/multi-cluster-gpu-queues#modes" },
+      { label: "보내기 전에 데이터 위치", href: "/cs/gpu/multi-cluster-gpu-queues#data" },
+    ],
+    tiers: {
+      basic: {
+        text: "MultiKueue에서는 관리 클러스터에 Job을 한 번 내면, 할당량을 예약한 뒤 여러 작업 클러스터에 Workload 복사본을 보내고 먼저 수락한 곳이 이깁니다. 이긴 곳에서만 Job이 만들어져 GPU는 한 곳에서만 쓰이고 나머지 복사본은 지워집니다.",
+      },
+      easy: {
+        text: "24장짜리 gang Job에 빈 GPU가 A 16장, B 28장, C 8장이라면, A를 골라 낸 사람은 3시간 뒤 8장이 더 빌 때까지 기다리지만 큐는 바로 받는 B에서 시작합니다. 다만 먼저 받은 곳이 가장 잘 맞는 곳은 아닙니다.",
+      },
+      deep: {
+        text: "기본 AllAtOnce는 모든 작업 클러스터에 한꺼번에 복사해 복사본이 클러스터 수만큼 생깁니다. Incremental은 기본 3곳씩 지명하고 5분 안에 수락이 없으면 다음 묶음을 더해, 6곳 중 여섯 번째만 자리가 있으면 묶음 3은 5분, 묶음 1은 25분까지 늦어집니다. 큐는 데이터 위치를 보지 않아 옮기는 시간은 따로 따져야 합니다.",
+      },
+    },
+  },
   // ── 장애 흡수 ──
   {
     id: "timeout-retry",
@@ -363,6 +415,55 @@ export const CLUSTER_CARDS: readonly MapCard[] = [
       },
     },
   },
+  {
+    id: "gpu-failure-triage",
+    layer: "cluster",
+    part: "failure",
+    kind: "실무",
+    concept: "GPU 고장 분류와 빠른 격리",
+    question: "GPU가 죽으면 돌던 일은 어떻게 되나요?",
+    aliases: ["학습 중 GPU 한 장이 사라지면 누가 무엇을 하나?", "Xid 번호는 무엇을 알려 주나?", "의심 노드를 원인 확인 전에 먼저 빼도 되나?"],
+    prereq: ["k8s-vs-slurm"],
+    deeper: [
+      { label: "고장은 얼마나 눈에 띄느냐로 세 부류입니다", href: "/cs/gpu/gpu-node-failure-triage-and-ettr#failure-classes" },
+      { label: "원인을 찾기 전에 먼저 격리합니다", href: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation" },
+    ],
+    tiers: {
+      basic: {
+        text: "고장은 눈에 띄는 정도로 셋입니다. 오류 번호(Xid)를 남기는 명시적 고장, 오류 없이 모두가 기다리는 멈춤, 작업은 도는데 값이 틀리는 조용한 고장입니다. 큰 학습은 정확한 원인보다 의심 노드를 먼저 빼고 예비 노드로 이어 가는 쪽을 앞세웁니다.",
+      },
+      easy: {
+        text: "노드 16대(128장) 중 7번 노드가 Xid 79(GPU가 버스에서 떨어짐)를 남기면 작업이 멈추고 나머지 127장이 놉니다. Xid 79는 조건 없이 노드를 비우는 번호라, 감시기가 이 표를 규칙으로 옮기면 사람 없이 노드를 빼고 다시 시작합니다. 복제본이 독립인 추론은 요청을 다른 복제본으로 돌립니다.",
+      },
+      deep: {
+        text: "격리는 값싼 방법부터 올라가고, ByteDance 보고에서 상시 점검에 걸린 즉시 축출이 고장의 32.52%, 단순 재시도가 22.70%, 코드 되돌리기가 9.20%를 풀었습니다. 멈춤은 호출 스택을 묶어 소수 묶음의 노드를 의심하고, 끝내 모르면 16대를 4×4로 두 번 묶어 8번 시험으로 1대를 찾습니다. 대가는 멀쩡한 노드를 놀리는 과잉 축출이라 예비가 있어야 성립합니다.",
+      },
+    },
+  },
+  {
+    id: "ettr",
+    layer: "cluster",
+    part: "failure",
+    kind: "원리",
+    concept: "ETTR",
+    question: "GPU가 늘면 고장은 얼마나 잦아지고, 그 비용은 무엇이 정하나요?",
+    aliases: ["ETTR은 무엇이야?", "큰 학습 작업은 몇 시간마다 끊기나?", "체크포인트 주기는 고장 비용에 어떻게 들어가나?"],
+    prereq: ["gpu-failure-triage"],
+    deeper: [
+      { label: "ETTR로 읽기: GPU가 늘면 고장 간격이 줄고", href: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history" },
+    ],
+    tiers: {
+      basic: {
+        text: "ETTR은 작업이 쓸 수 있던 시계 시간 가운데 실제로 진도가 나간 비율입니다. 평균 고장 간격(MTTF)은 GPU 수에 반비례하고, 고장 한 번에 마지막 체크포인트 이후와 재시작 시간이 사라지므로 ETTR은 대략 MTTF ÷ (MTTF + 손실)입니다.",
+      },
+      easy: {
+        text: "노드 1,000대에 하루 6.5건 고장(논문의 외삽에 맞춘 값)이면 GPU 16,384장(노드 2,048대)은 약 1.8시간마다 끊깁니다. 손실이 재시작 15분에 체크포인트 주기 60분의 반이면 0.75시간이라 ETTR 약 0.71이고, 재시작 5분에 주기 10분이면 0.167시간이라 약 0.92입니다.",
+      },
+      deep: {
+        text: "같은 빠른 설정도 GPU가 131,072장이면 평균 간격이 0.23시간이라 ETTR이 약 0.58로 떨어져, 복구를 줄이는 것만으로는 한계가 옵니다. 손실은 고장 난 작업만이 아니라 다시 들어오며 밀려난 작업에서도 나와, Meta 분석에서 goodput 손실의 16%가 그쪽이었습니다. 그래서 같은 노드가 반복하는 고장은 이력으로 미리 뺍니다.",
+      },
+    },
+  },
   // ── GPU 나눠 쓰기·격리 ──
   {
     id: "k8s-vs-slurm",
@@ -422,7 +523,10 @@ export const CLUSTER_CARDS: readonly MapCard[] = [
     question: "대화형 서빙과 배치 작업이 같은 GPU 묶음을 나눠 쓰면 누가 양보하나?",
     aliases: ["서비스별 GPU 보장분과 빌려주기·회수는 어떻게 동작하나?", "서빙 복제본을 빌린 할당량 위에 올려도 되나?", "총량이 고정이면 오토스케일은 무엇이 되나?"],
     prereq: ["k8s-vs-slurm", "scale-lag"],
-    deeper: [{ label: "온프레미스 Kubernetes 추론 플랫폼", href: "/cs/ai/onprem-k8s-inference-platform#fixed-pool" }],
+    deeper: [
+      { label: "온프레미스 Kubernetes 추론 플랫폼", href: "/cs/ai/onprem-k8s-inference-platform#fixed-pool" },
+      { label: "배치 차선과 공유 풀: 보장분·빌린 몫·회수", href: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool" },
+    ],
     tiers: {
       basic: {
         text: "GPU 총량이 고정이면 한쪽을 늘리는 일은 다른 쪽에서 뺏는 일입니다. 보통 대화형에 바닥 용량을 보장하고, 남는 자리를 배치 작업이 낮은 우선순위로 쓰다가 대화형이 늘면 물러납니다. 쫓겨난 쪽은 다시 뜰 때 가중치 적재와 예열을 다시 거칩니다.",
@@ -468,6 +572,33 @@ export const CLUSTER_CARDS: readonly MapCard[] = [
     tiers: {
       basic: {
         text: "선택기가 꽉 찼다를 묶음 단위로 판단하면, 한쪽 요청이 몰릴 때 다른 쪽 요청까지 받지 못합니다. 약속이 다른 요청은 묶음을 나누고 묶음마다 포화를 따로 셉니다. 대가는 묶음마다 선택기가 늘고 프리픽스 캐시 재사용이 묶음별로 쪼개진다는 것입니다.",
+      },
+    },
+  },
+  {
+    id: "batch-lane",
+    layer: "cluster",
+    part: "tenancy",
+    kind: "원리",
+    concept: "배치 차선",
+    question: "지금 당장 답이 필요 없는 요청은 왜 더 싼가요?",
+    aliases: ["배치 API는 왜 반값인가?", "마감이 느슨한 일감은 어떻게 처리하나?", "대화형이 쉬는 시간의 GPU는 어떻게 쓰나?", "배치 작업이 선점되면 얼마나 손해인가?"],
+    prereq: ["shared-pool"],
+    deeper: [
+      { label: "배치 API가 약속하는 것", href: "/cs/ai/batch-inference-lane-and-shared-pool#contract" },
+      { label: "빈 GPU-시간 셈", href: "/cs/ai/batch-inference-lane-and-shared-pool#lane-math" },
+      { label: "마감과 시간대", href: "/cs/ai/batch-inference-lane-and-shared-pool#deadline" },
+      { label: "선점 비용은 조각 크기가 정합니다", href: "/cs/ai/batch-inference-lane-and-shared-pool#preempt-cost" },
+    ],
+    tiers: {
+      basic: {
+        text: "응답 대신 파일과 마감 시각을 받기로 하면, 대화형이 첨두에 맞춰 둔 풀에서 비는 시간에 일감을 넣을 수 있습니다. 공개 배치 API 둘은 24시간 안에 끝낸다는 약속으로 표준 가격의 50%를 받습니다.",
+      },
+      easy: {
+        text: "GPU 16장 풀에서 대화형이 낮 10시간은 12장, 나머지 14시간은 4장을 쓰면 하루 384 GPU-시간 중 176만 쓰고 208이 빕니다. 하루 2억 token 일감은 한 장이 초당 1,000 token을 낸다고 가정하면 55.6 GPU-시간이라 빈 시간의 3.7배 안에 들어가고, 전용으로 사면 3장입니다.",
+      },
+      deep: {
+        text: "빈 시간은 밤에 몰려 있어 마감을 시간대로 셉니다. 밤 12장이면 4.6시간, 낮의 빈 4장만 쓰면 13.9시간이 걸립니다. 선점 비용은 조각 크기가 정해서, 배치 8장이 회수될 때 조각이 10분이면 하루 일감의 2.2%, 6시간이면 44%를 잃습니다(가중치 적재 4분 가정).",
       },
     },
   },

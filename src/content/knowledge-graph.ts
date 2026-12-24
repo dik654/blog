@@ -45549,6 +45549,2092 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "스위치가 패킷마다 덜 붐비는 길로 돌릴 여지가 있는 짧은 폭주에는 ECN을 찍지 않고, 돌릴 곳이 다 떨어졌는데도 큐가 자랄 때만 찍는 정책입니다. 그러면 표시는 종단 혼잡만 뜻해 NIC가 과잉 반응하지 않지만, 스위치와 NIC가 서로를 가정하므로 한 공급자 짝에서만 성립합니다(NVIDIA 주장).",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#which-layer-open",
   },
+  "batch-api-async-contract": {
+    id: "batch-api-async-contract",
+    kind: "concept",
+    domain: "computer-science",
+    label: "배치 추론 API의 약속: 파일·24시간 창·반값·건별 만료",
+    aliases: ["Message Batches API", "Batch API completion window", "비동기 배치 추론"],
+    definition:
+      "요청을 한꺼번에 제출하고 나중에 상태를 확인해 결과를 받는 추론 호출 방식으로, 공개된 두 서비스는 표준 호출의 50% 가격과 24시간 완료 창을 내세우고 창을 넘기면 건별로 만료됩니다. 결과 순서는 제출 순서와 다를 수 있어 요청마다 붙인 id로 짝을 맞춥니다. 즉시 응답을 포기하는 대가로 값을 낮춘 계약입니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#contract",
+  },
+  "idle-gpu-hours-batch-fill": {
+    id: "idle-gpu-hours-batch-fill",
+    kind: "method",
+    domain: "computer-science",
+    label: "빈 GPU-시간으로 배치 일감을 채우는 셈",
+    aliases: ["Idle GPU-hours", "Off-peak batch fill"],
+    definition:
+      "풀 크기 × 24시간에서 대화형이 쓴 GPU-시간을 뺀 빈 양과, 배치 일감의 token 수를 GPU 한 장의 시간당 처리량으로 나눈 필요량을 비교해 추가 장비 없이 일감이 들어가는지 판정하는 계산입니다. 빈 시간이 밤에 몰려 있으면 시간대별로 나눠 셉니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#lane-math",
+  },
+  "batch-deadline-admission": {
+    id: "batch-deadline-admission",
+    kind: "method",
+    domain: "computer-science",
+    label: "마감을 받는 배치 접수와 건별 만료",
+    aliases: ["Deadline-based batch admission", "Batch expiry reporting"],
+    definition:
+      "배치 일감을 받을 때 마감까지 남은 시간대의 예상 빈 GPU-시간이 필요량 이상일 때만 받고, 못 끝낸 건은 조용히 버리지 않고 만료 표시로 돌려주는 접수 규칙입니다. 호출한 쪽이 빠진 건을 알고 다시 낼 수 있어야 차선이 쓸모 있습니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#deadline",
+  },
+  "kueue-quota-borrow-lend": {
+    id: "kueue-quota-borrow-lend",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "Kueue의 기본 몫과 빌려 쓰기(nominalQuota·borrowingLimit·cohort)",
+    aliases: ["nominalQuota", "borrowingLimit", "lendingLimit", "Kueue cohort", "ClusterQueue"],
+    definition:
+      "Kueue에서 대기열(ClusterQueue)마다 기본 몫(nominalQuota)을 두고, 같은 cohort 값을 가진 대기열끼리 안 쓰는 몫을 서로 빌려 쓰게 하며, 빌릴 수 있는 최대량은 borrowingLimit, 빌려줄 수 있는 최대량은 lendingLimit로 제한하는 구조입니다. 기본 몫의 합이 풀 총량이 되도록 두면 한쪽이 놀 때 다른 쪽이 쓰되 굶지 않는 바닥이 생깁니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool",
+  },
+  "kueue-reclaim-preemption": {
+    id: "kueue-reclaim-preemption",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "빌려 간 몫의 회수 선점(reclaimWithinCohort)",
+    aliases: ["reclaimWithinCohort", "Kueue preemption", "borrowWithinCohort"],
+    definition:
+      "자기 기본 몫 안에 들어가는 대기 작업이 같은 cohort에서 몫을 넘겨 쓰는 작업을 쫓아내 자리를 되찾는 선점입니다. reclaimWithinCohort가 Any면 우선순위와 무관하게 후보가 되고, 후보는 빌려 쓰는 대기열, 낮은 우선순위, 최근 입장 순으로 고릅니다. 그래서 빌린 몫에는 중단돼도 되는 일만 올립니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool",
+  },
+  "preemption-chunk-size-cost": {
+    id: "preemption-chunk-size-cost",
+    kind: "metric",
+    domain: "distributed-systems",
+    label: "선점 한 번의 낭비와 일감 조각 크기",
+    aliases: ["Preemption waste", "Checkpoint granularity cost"],
+    definition:
+      "쫓겨난 일감이 잃는 양을 (조각 길이 ÷ 2) × 회수된 GPU 수에 모델 재적재 시간 × GPU 수를 더해 GPU-분으로 세고 하루 일감의 비율로 읽는 값입니다. 조각이 짧을수록 평균 손실이 줄어 선점이 싸지고, 길수록 손실이 일감의 절반 가까이까지 커집니다.",
+    canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#preempt-cost",
+  },
+  "multikueue-manager-worker-dispatch": {
+    id: "multikueue-manager-worker-dispatch",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "관리 클러스터가 작업 클러스터에 Job을 보내는 MultiKueue 흐름",
+    aliases: ["MultiKueue", "Manager cluster and worker clusters", "First admission wins"],
+    definition:
+      "사용자는 관리 클러스터에만 Job을 내고, 관리 클러스터가 할당량을 예약한 뒤 Workload를 작업 클러스터들에 복사해 먼저 수락한 한 곳을 이긴 곳으로 기록하고 나머지 복사본을 지우며, 이긴 곳에만 Job을 만들어 상태를 계속 맞추는 구조입니다. 빈 자리를 찾는 일이지 가장 잘 맞는 곳을 고르는 일은 아닙니다.",
+    canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#trace",
+  },
+  "cohort-borrow-vs-cross-cluster-dispatch": {
+    id: "cohort-borrow-vs-cross-cluster-dispatch",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "몫을 빌리는 일과 일을 보내는 일의 구분",
+    aliases: ["Cohort borrowing vs MultiKueue dispatch", "Borrow quota vs dispatch job"],
+    definition:
+      "cohort 빌려 쓰기는 한 Kueue가 보는 같은 풀에서 안 쓰는 몫이라는 숫자를 옮기고, MultiKueue는 클러스터 경계를 넘어 일(Workload와 Job) 자체를 옮깁니다. 작업 클러스터는 각자 독립된 Kueue라 자기 대기열 규칙으로 받고 쫓아냅니다. cohort가 클러스터를 넘는다는 설명은 문서에 없고 이 글의 읽기입니다.",
+    canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#borrow-vs-dispatch",
+  },
+  "multikueue-dispatcher-modes": {
+    id: "multikueue-dispatcher-modes",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "AllAtOnce·Incremental·External dispatcher와 단계 지연 식",
+    aliases: ["MultiKueue dispatcher", "Incremental dispatcher stepSize"],
+    definition:
+      "AllAtOnce는 예약 직후 모든 작업 클러스터에 복사하고, Incremental은 목록 순서대로 기본 3곳씩 지명해 5분 안에 수락이 없으면 다음 묶음을 더하며, External은 외부 컨트롤러가 지명 목록을 적습니다. Incremental의 최대 지연은 (올림(순번 ÷ stepSize) − 1) × 5분으로 세고, 복사본 수와 시작 지연을 맞바꿉니다.",
+    canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#modes",
+  },
+  "data-transfer-vs-wait-saved": {
+    id: "data-transfer-vs-wait-saved",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "데이터 옮기는 시간과 줄어든 기다림의 비교",
+    aliases: ["Data gravity check", "Transfer time vs queue wait"],
+    definition:
+      "큐는 GPU 자리만 보고 일을 보내므로, 데이터가 다른 클러스터에 있으면 데이터 크기 × 8 ÷ 유효 대역으로 옮기는 시간을 세어 줄어든 기다림보다 짧을 때만 보내는 것이 이득이라고 판정합니다. 큰 데이터는 목록을 데이터가 있는 곳으로 제한하거나 미리 복제합니다.",
+    canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#data",
+  },
+  "kv-tier-hierarchy": {
+    id: "kv-tier-hierarchy",
+    kind: "concept",
+    domain: "computer-science",
+    label: "KV 캐시의 계층: GPU, CPU 메모리, 로컬 디스크, 다른 서버",
+    aliases: ["KV cache tiering", "KV memory hierarchy"],
+    definition:
+      "GPU 자리가 차서 밀려난 KV를 버리지 않고 용량이 크고 느린 곳에 내려 두는 구조입니다. GPU 메모리 → CPU 메모리 → 로컬 디스크 → 다른 서버 순으로 용량은 커지고 GPU까지의 실효 대역폭은 낮아지며, 계층마다 1 GiB를 옮기는 시간이 정해집니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#tiers",
+  },
+  "kv-tier-hit-rate-working-set": {
+    id: "kv-tier-hit-rate-working-set",
+    kind: "metric",
+    domain: "computer-science",
+    label: "작업 집합 대비 용량으로 보는 계층의 적중률",
+    aliases: ["Working set hit rate", "Tier capacity vs working set"],
+    definition:
+      "재사용될 서로 다른 앞부분의 총 크기가 작업 집합이고, 요청이 고르게 퍼진다면 적중률은 계층 용량의 합 ÷ 작업 집합으로 어림합니다. 적중률이 오르는 만큼 GPU가 맡던 prefill이 줄지만 올리는 복사가 PCIe 선로를 씁니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#hit-rate",
+  },
+  "kv-transfer-vs-recompute-break-even": {
+    id: "kv-transfer-vs-recompute-break-even",
+    kind: "method",
+    domain: "computer-science",
+    label: "옮길까 다시 계산할까의 손익 분기 대역폭",
+    aliases: ["Transfer vs recompute break-even", "Break-even bandwidth"],
+    definition:
+      "옮기는 시간(KV byte ÷ 대역폭)과 다시 계산하는 시간(token 수 ÷ prefill 속도)이 모두 token 수에 비례하므로, 같다고 놓으면 token당 KV byte × prefill token/s라는 길이와 무관한 대역폭 기준선이 남습니다. 기준선보다 빠른 계층의 사본은 가져오고 느린 곳은 다시 계산합니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#break-even",
+  },
+  "kv-copy-piece-size-penalty": {
+    id: "kv-copy-piece-size-penalty",
+    kind: "concept",
+    domain: "computer-science",
+    label: "복사 조각이 작을 때 실효 대역폭이 떨어지는 효과",
+    aliases: ["Small-copy overhead", "KV transfer batching"],
+    definition:
+      "복사 호출마다 고정 준비 시간이 들면 조각이 작을수록 실효 대역폭이 선로 속도보다 크게 낮아집니다. 32 KiB 조각에 10 µs가 들면 25 GB/s 선로가 약 2.9 GB/s가 되어 기준선 아래로 내려가므로, 조각을 묶어 크게 옮겨야 합니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#piece-size",
+  },
+  "kv-adaptive-chunk-compression": {
+    id: "kv-adaptive-chunk-compression",
+    kind: "method",
+    domain: "computer-science",
+    label: "KV 조각 단위 압축과 텍스트 대체 선택",
+    aliases: ["Adaptive KV streaming", "Chunk-wise KV encoding choice"],
+    definition:
+      "KV를 조각으로 나눠 직전 조각의 수신 속도로 대역폭을 가정하고, 압축 수준마다 걸릴 시간을 어림해 지연 목표 안에서 손실이 가장 적은 수준을 고르며, 모두 늦으면 텍스트로 보내 받는 쪽이 다시 계산하게 하는 방법입니다. 이웃 token 차이값이 작다는 성질로 압축하며 손실이 있습니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#compression",
+  },
+  "kv-connector-scheduler-worker-split": {
+    id: "kv-connector-scheduler-worker-split",
+    kind: "concept",
+    domain: "computer-science",
+    label: "KV 연결부의 스케줄러 쪽과 워커 쪽 분담",
+    aliases: ["Scheduler-side and worker-side connector", "KV cache layer between engine and storage"],
+    definition:
+      "엔진과 저장소 사이에 연결부를 두어 조합마다 코드를 새로 쓰지 않게 하는 구조입니다. 스케줄러 쪽은 어떤 전송을 할지 정하고, 워커 쪽은 attention 모듈과 함께 KV를 층별로 저장하고 불러옵니다. 층별 불러오기는 질문 부분의 계산과 겹칠 수 있습니다.",
+    canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#connector",
+  },
+  "model-load-path-slowest-tier": {
+    id: "model-load-path-slowest-tier",
+    kind: "method",
+    domain: "computer-science",
+    label: "가중치 로딩 경로의 네 구간과 가장 느린 구간",
+    aliases: ["Model loading path", "Checkpoint loading bottleneck tier"],
+    definition:
+      "가중치는 원격 저장소, 로컬 디스크, 호스트 메모리, GPU 메모리의 네 구간을 지나 올라오며, 구간을 겹쳐 돌리면 전체 시간은 모델 크기를 가장 느린 구간의 대역폭으로 나눈 값으로 모입니다. 16 GB는 CPU 메모리에서 0.64초, 디스크에서 2.67초, 원격에서 16초입니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#path",
+  },
+  "loading-optimized-checkpoint-format": {
+    id: "loading-optimized-checkpoint-format",
+    kind: "method",
+    domain: "computer-science",
+    label: "순차로 읽는 체크포인트 형식과 다계층 로더",
+    aliases: ["Loading-optimized checkpoint", "Sequential tensor partition with index"],
+    definition:
+      "GPU마다 쓸 텐서를 한 덩어리로 모은 이진 파일과 텐서 이름에서 GPU·시작 위치·크기로 가는 색인을 따로 두어, 큰 덩어리를 순차로 읽고 주소를 계산하는 형식입니다. 직접 입출력, 고정 메모리, 여러 스레드, 파이프라인을 함께 써 선로 속도에 가깝게 읽습니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#format",
+  },
+  "model-sleep-levels": {
+    id: "model-sleep-levels",
+    kind: "method",
+    domain: "computer-science",
+    label: "모델 재우기의 두 레벨: 가중치를 CPU로 내릴까 버릴까",
+    aliases: ["Sleep mode level 1 and 2", "GPU memory sleep"],
+    definition:
+      "서버 프로세스를 멈추지 않고 GPU 메모리를 푸는 방식입니다. 레벨 1은 가중치를 CPU 메모리에 옮기고 KV 캐시를 버려 빨리 깨우고, 레벨 2는 가중치까지 버려 CPU 메모리를 아끼는 대신 깨울 때 가중치를 다시 올립니다. 깨우는 시간 수치는 문서에 없습니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#sleep",
+  },
+  "wake-time-ttft-tail": {
+    id: "wake-time-ttft-tail",
+    kind: "metric",
+    domain: "computer-science",
+    label: "깨우는 시간이 첫 토큰 지연의 꼬리에 얹히는 계산",
+    aliases: ["Wake latency on TTFT", "Sleeping-model request penalty"],
+    definition:
+      "재운 모델로 가는 요청의 비율 × 깨우는 시간이 평균 증가이고, 그 비율의 요청은 깨우는 시간 전체를 첫 토큰 지연에 더해 받습니다. 평균은 작아 보여도 꼬리는 지연 목표를 넘을 수 있어 재울 모델은 요청 빈도와 지연 목표로 고릅니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#wake-time",
+  },
+  "tokens-only-live-migration": {
+    id: "tokens-only-live-migration",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "KV 대신 토큰만 보내는 실행 중 요청 이전",
+    aliases: ["Token-only request migration", "Live migration by recompute"],
+    definition:
+      "돌던 요청을 다른 서버로 옮길 때 입력과 지금까지 생성한 토큰만 보내고 받는 쪽이 KV를 다시 계산하는 방식입니다. 토큰은 수십 KB이고 KV는 수 GB라 느린 망에서 유리하지만, 망이 옮기기 대 계산의 기준선 3.3 GB/s를 넘으면 KV 전송이 더 빠를 수 있습니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#migrate",
+  },
+  "startup-time-aware-placement": {
+    id: "startup-time-aware-placement",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "시작 시간을 어림해 서버를 고르는 배치",
+    aliases: ["Startup-time-optimized scheduling", "Checkpoint-locality scheduling"],
+    definition:
+      "서버마다 모델이 어느 계층에 있는지와 대기 시간을 알고, 대기 + 모델 크기 ÷ 가장 느린 계층 대역폭으로 시작 시간을 어림해 가장 짧은 곳으로 요청을 보냅니다. 서버가 바쁘면 돌던 요청을 옮기는 비용을 더해 비교합니다.",
+    canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#scheduler",
+  },
+  "gpu-failure-visibility-three-classes": {
+    id: "gpu-failure-visibility-three-classes",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "GPU 고장의 세 부류: 명시적 오류, 멈춤, 조용한 값 오염",
+    aliases: ["GPU failure visibility classes", "Explicit hang and silent GPU failures"],
+    definition:
+      "같은 GPU 고장도 시스템이 알아채는 정도로 나뉩니다. 오류 번호나 종료 코드가 남는 명시적 고장, 오류 없이 모든 프로세스가 서 버리는 멈춤, 작업은 도는데 값만 틀리는 조용한 오염입니다. 뒤로 갈수록 원인 찾기가 어렵고 대응이 비쌉니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#failure-classes",
+  },
+  "xid-triage-action-table": {
+    id: "xid-triage-action-table",
+    kind: "method",
+    domain: "computer-science",
+    label: "Xid 번호별 조치표와 조건부 분기",
+    aliases: ["Xid triage table", "GPU Xid action table"],
+    definition:
+      "NVIDIA 드라이버가 커널 로그에 남기는 Xid 번호마다 할 일을 정한 표입니다. 같은 번호도 뒤따르는 번호나 비트에 따라 조치가 갈리므로(Xid 48 뒤에 63·64가 오는가), 감시기가 번호 하나가 아니라 조합을 읽어야 자동 대응의 규칙이 됩니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#failure-classes",
+  },
+  "over-eviction-fast-isolation": {
+    id: "over-eviction-fast-isolation",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "원인 규명보다 빠른 격리: 과잉 축출",
+    aliases: ["Over-eviction", "Fast isolation over exact localization"],
+    definition:
+      "범인일 수 있는 노드나 병렬 그룹을 정확한 원인을 찾기 전에 넉넉히 빼고 예비 노드로 이어 가는 방식입니다. 멀쩡한 노드를 잠시 놀리는 대가를 치르므로 곧바로 투입할 예비 노드가 있어야 이득이고, 원인 분석은 격리한 노드에서 나중에 합니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
+  },
+  "stack-trace-majority-outlier": {
+    id: "stack-trace-majority-outlier",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "호출 스택 묶기로 멈춤의 소수 노드 찾기",
+    aliases: ["Stack trace aggregation", "Hang diagnosis by stack majority"],
+    definition:
+      "오류 없이 멈춘 작업에서 모든 프로세스의 호출 스택을 모아 같은 것끼리 묶고, 가장 큰 묶음을 정상, 나머지를 의심으로 보는 진단입니다. 건강한 노드 대부분이 같은 자리에서 기다린다는 전제가 있어야 하며 64 대 64처럼 다수가 없으면 통하지 않습니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
+  },
+  "warm-standby-spare-nodes-p99": {
+    id: "warm-standby-spare-nodes-p99",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "예비 노드: 과거 고장 분포의 99번째 백분위로 대수 정하기",
+    aliases: ["Warm standby nodes", "Spare node sizing by P99"],
+    definition:
+      "미리 자가 점검을 마친 노드를 대기시켜 두었다가 고장 난 노드 자리에 바로 투입하는 방식입니다. 대수는 과거 하루 고장 수의 분포에서 99번째 백분위로 정해, 대부분의 날에 부족하지 않으면서 놀리는 노드를 줄입니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
+  },
+  "job-mttf-inverse-gpu-count": {
+    id: "job-mttf-inverse-gpu-count",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "작업의 평균 고장 간격은 GPU 수에 반비례",
+    aliases: ["Job MTTF scaling", "MTTF inversely proportional to GPU count"],
+    definition:
+      "노드가 독립적으로 일정한 비율로 고장 난다고 보면 작업의 고장률은 노드 수에 비례하고 평균 고장 간격(MTTF)은 그 역수입니다. 노드당 고장률을 고정하면 GPU가 16배가 될 때 간격은 16분의 1이 됩니다. 랙·전원 단위의 동시 고장은 이 모형 밖입니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
+  },
+  "ettr-effective-training-time-ratio": {
+    id: "ettr-effective-training-time-ratio",
+    kind: "metric",
+    domain: "distributed-systems",
+    label: "ETTR: 쓸 수 있던 시간 중 진도가 난 비율",
+    aliases: ["ETTR", "Effective Training Time Ratio"],
+    definition:
+      "작업이 쓸 수 있었던 시계 시간 가운데 실제로 진도가 나간 시간의 비율입니다. 진도가 안 나가는 시간은 대기, 고장 뒤 마지막 체크포인트 이후 날린 계산, 재시작 준비이며 사용자 코드 오류는 빼고 클러스터 탓만 셉니다. 이 글의 단순화 식은 MTTF ÷ (MTTF + L)입니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
+  },
+  "lemon-node-history-screening": {
+    id: "lemon-node-history-screening",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "이력으로 문제 노드를 미리 빼기",
+    aliases: ["Lemon node detection", "Problem node screening by history"],
+    definition:
+      "같은 노드가 반복해서 작업을 끊는 것을 며칠에서 몇 주의 이력으로 알아내 스케줄러에서 미리 빼는 방식입니다. 터진 뒤에 복구 시간을 줄이는 방법과 달리 고장이 오는 횟수 자체를 줄여 평균 고장 간격을 늘립니다. 신호와 문턱값은 클러스터마다 손으로 맞춥니다.",
+    canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
+  },
+  "gpu-fragmentation-free-sum-vs-per-node-fit": {
+    id: "gpu-fragmentation-free-sum-vs-per-node-fit",
+    kind: "concept",
+    domain: "computer-science",
+    label: "GPU 조각남: 빈 GPU 합계가 충분해도 노드 하나가 못 채우는 상태",
+    aliases: ["Per-node GPU fit vs cluster free sum"],
+    definition:
+      "파드는 노드 하나 안에서만 돌기 때문에 요청이 들어맞는지는 클러스터의 빈 GPU 합계가 아니라 노드 하나의 빈 GPU로 정해집니다. 노드 4대에 4장씩 비어 있으면 합계 16장이어도 8 GPU 파드는 들어갈 노드가 0대라 Pending에 머뭅니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#why-fragments",
+  },
+  "least-allocated-spreads-gpus": {
+    id: "least-allocated-spreads-gpus",
+    kind: "concept",
+    domain: "computer-science",
+    label: "LeastAllocated 기본 점수가 GPU 조각을 퍼뜨리는 이유",
+    aliases: ["LeastAllocated scoring strategy", "Default spread scoring"],
+    definition:
+      "NodeResourcesFit의 기본 점수 전략은 자원을 덜 쓴 노드에 높은 점수를 줍니다. 새 파드가 늘 가장 한가한 노드로 가므로 부하는 고르게 퍼지지만, 한 번에 여러 장을 붙여 받는 GPU에서는 모든 노드에 작은 빈 조각이 남습니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#why-fragments",
+  },
+  "most-allocated-bin-packing-score": {
+    id: "most-allocated-bin-packing-score",
+    kind: "method",
+    domain: "computer-science",
+    label: "MostAllocated: 많이 찬 노드에 높은 점수를 주는 꽉 채우기",
+    aliases: ["MostAllocated", "Kubernetes bin packing score"],
+    definition:
+      "NodeResourcesFit의 scoringStrategy를 MostAllocated로 두면 resources에 적은 자원의 사용률을 가중 평균해 이미 많이 찬 노드가 높은 점수를 받습니다. 파드가 쓰던 노드를 먼저 채우고 가장 한가한 노드가 비어 줄이기 쉬워집니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
+  },
+  "requested-to-capacity-ratio-shape-weight": {
+    id: "requested-to-capacity-ratio-shape-weight",
+    kind: "method",
+    domain: "computer-science",
+    label: "RequestedToCapacityRatio: 사용률별 점수 곡선과 자원 가중치",
+    aliases: ["RequestedToCapacityRatio", "Scoring shape and resource weight"],
+    definition:
+      "사용률 구간마다 점수를 정하는 shape 곡선을 직접 써서 꽉 채우기(0→0점, 100→10점)나 그 반대를 만듭니다. 점수는 요청에 사용분을 더한 사용률로 계산해 resources의 자원별 점수를 weight로 가중 평균하고, GPU 이름을 목록에 넣고 weight를 키워야 GPU가 선택을 좌우합니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
+  },
+  "bin-packing-blast-radius-tradeoff": {
+    id: "bin-packing-blast-radius-tradeoff",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "꽉 채우기의 대가: 노드 하나가 죽을 때 한꺼번에 잃는 파드",
+    aliases: ["Bin packing blast radius", "Spread vs pack availability tradeoff"],
+    definition:
+      "파드를 모으면 큰 요청이 들어갈 빈 노드가 남지만 찬 노드 하나가 죽을 때 잃는 파드가 늘어납니다. 2 GPU 파드 4개를 한 노드에 모으면 한 노드 고장으로 4개를, 퍼뜨리면 2개를 잃으므로 선택은 요청 크기 분포와 가용성 요구가 정합니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
+  },
+  "replicaset-scale-in-selection-order": {
+    id: "replicaset-scale-in-selection-order",
+    kind: "concept",
+    domain: "computer-science",
+    label: "ReplicaSet 축소 때 지울 파드를 고르는 네 규칙 순서",
+    aliases: ["ReplicaSet scale-down order", "Pod deletion order on scale-in"],
+    definition:
+      "복제본을 줄일 때 컨트롤러는 Pending 파드, 삭제 비용 주석이 낮은 파드, 복제본이 많은 노드의 파드, 더 최근에 만든 파드 순으로 고르고 모두 같으면 무작위입니다. 세 번째 규칙이 가장 찬 노드를 먼저 헐어 꽉 채운 배치를 다시 조각냅니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#scale-in-order",
+  },
+  "pod-deletion-cost-annotation": {
+    id: "pod-deletion-cost-annotation",
+    kind: "method",
+    domain: "computer-science",
+    label: "pod-deletion-cost: 줄이기 직전에 한 번 매기는 삭제 비용",
+    aliases: ["controller.kubernetes.io/pod-deletion-cost", "Pod deletion cost annotation"],
+    definition:
+      "파드에 붙이는 정수 주석으로 값이 낮을수록 같은 ReplicaSet 안에서 먼저 지워집니다. 값을 노드의 복제본 수로 매기면 덜 찬 노드가 먼저 비지만, 문서에 따르면 최선 노력이라 순서를 보장하지 않고 자주 갱신하면 API 서버에 업데이트가 쏟아지므로 줄이기 직전 한 번만 매깁니다.",
+    canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#scale-in-order",
+  },
+  "fixed-speculation-length-mismatch": {
+    id: "fixed-speculation-length-mismatch",
+    kind: "concept",
+    domain: "computer-science",
+    label: "고정 추측 길이가 요청마다 어긋나는 이유",
+    aliases: ["Static speculation length mismatch"],
+    definition:
+      "후보가 맞을 확률 α가 요청마다 다르면 이득이 최대인 길이 K도 다르다는 점입니다. 위치마다 같은 α라는 가정에서 회차 시간 c×K+v, 확정 수 1+α+…+α^K로 재면 α=0.9인 요청은 K가 커질수록 이득이 늘고 α=0.5인 요청은 K가 2~3을 넘으면 이득이 줄어, 한 K는 한쪽을 손해 봅니다.",
+    canonicalHref: "/cs/ai/speculation-length-adaptation#fixed-k-ledger",
+  },
+  "posthoc-kl-variance-signal": {
+    id: "posthoc-kl-variance-signal",
+    kind: "method",
+    domain: "computer-science",
+    label: "검증 뒤 KL 발산의 최근 출렁임(WVIR)",
+    aliases: ["WVIR", "Weighted variance ratio of KL divergence"],
+    definition:
+      "검증이 끝난 뒤 얻는 초안·대상 분포의 KL 발산 기록에서 최근 10회와 30회의 가중 분산(가중치 0.85배씩 감소)의 비를 구한 값입니다. 1보다 크면 최근이 평소보다 불안정합니다. 토큰 하나의 수락을 맞히는 예측기가 아니라 구간의 안정을 알리는 진단이며 한 걸음 늦습니다.",
+    canonicalHref: "/cs/ai/speculation-length-adaptation#signal",
+  },
+  "per-request-speculation-length-update": {
+    id: "per-request-speculation-length-update",
+    kind: "method",
+    domain: "computer-science",
+    label: "요청별 추측 길이 갱신식",
+    aliases: ["Per-request speculation length", "Adaptive speculation length"],
+    definition:
+      "요청의 K를 (1−SF×WVIR)×(K_max−K_min)+K_min으로 정하고 SF×WVIR이 1을 넘으면 K_min으로 내리는 규칙입니다. SF는 직전 KL 발산 평균 μ의 e^(2μ)−1입니다. 안정하면 K_max 가까이 길고 흔들릴수록 줄어듭니다. 정수 처리 방식은 이 글이 확인하지 못했습니다.",
+    canonicalHref: "/cs/ai/speculation-length-adaptation#per-request",
+  },
+  "batch-speculation-length-cap": {
+    id: "batch-speculation-length-cap",
+    kind: "method",
+    domain: "computer-science",
+    label: "배치 추측 길이 상한과 지각생",
+    aliases: ["Batch speculation length cap", "Straggler in speculative batch"],
+    definition:
+      "요청별 길이를 그대로 쓰면 가장 긴 요청에 맞춰 초안 쓰기가 이어져 짧은 요청이 기다리는 지각생 문제가 생기고, 요청별 길이의 산술 평균(제곱 오차 합을 최소로 하는 값)을 공통 상한으로 두어 푸는 방법입니다. 상한은 가장 잘 맞는 요청의 확정 수를 깎는 거래이며 단순 모형에서는 처리량이 거의 그대로입니다.",
+    canonicalHref: "/cs/ai/speculation-length-adaptation#batch-cap",
+  },
+  "speculation-length-signal-families": {
+    id: "speculation-length-signal-families",
+    kind: "concept",
+    domain: "computer-science",
+    label: "추측 길이를 정하는 신호의 세 부류",
+    aliases: ["Speculation length control signals"],
+    definition:
+      "길이를 정하는 신호를 읽는 시점과 대상으로 나눈 분류입니다. 배치 크기를 읽는 조회표, 후보를 쓰기 전 초안 모델의 확신, 검증 뒤 분포 차이의 출렁임이 있고 풀려는 문제가 달라 서로 대신하지 못합니다.",
+    canonicalHref: "/cs/ai/speculation-length-adaptation#other-controls",
+  },
+  "scale-out-l4-balancer-flow-affinity": {
+    id: "scale-out-l4-balancer-flow-affinity",
+    kind: "concept",
+    domain: "computer-science",
+    label: "분산기를 여러 대로 늘릴 때의 연결 일관성 문제",
+    aliases: ["ECMP in front of load balancers", "Scale-out L4 load balancer"],
+    definition:
+      "앞단 라우터가 ECMP로 패킷을 분산기 여러 대에 나누면 분산기 목록이 바뀔 때 같은 연결이 다른 분산기로 갑니다. 라우터가 나머지로 고른다고 가정하면 3대에서 4대가 될 때 해시 12개 중 9개(75퍼센트)가 옮겨 가며, 새 분산기에는 그 연결의 기록이 없어도 같은 서버를 골라야 합니다.",
+    canonicalHref: "/cs/cloud/software-l4-balancer-internals#ecmp-split",
+  },
+  "connection-table-plus-hash-table-two-layers": {
+    id: "connection-table-plus-hash-table-two-layers",
+    kind: "method",
+    domain: "computer-science",
+    label: "연결표와 해시 표의 두 겹",
+    aliases: ["Connection tracking plus consistent hashing"],
+    definition:
+      "분산기가 패킷마다 연결표(5-튜플 해시 → 서버, 고정 크기)를 먼저 보고 없으면 해시 표로 서버를 고른 뒤 연결표에 적는 구조입니다. 연결표는 서버 목록이 바뀔 때 이미 시작한 연결을 지키고, 해시 표는 분산기가 바뀌거나 연결표가 가득 찬 때 상태 공유 없이 같은 서버를 고르는 안전망입니다.",
+    canonicalHref: "/cs/cloud/software-l4-balancer-internals#two-layers",
+  },
+  "maglev-hash-lookup-table": {
+    id: "maglev-hash-lookup-table",
+    kind: "method",
+    domain: "computer-science",
+    label: "Maglev 해시 표(소수 크기 선호 순서 채우기)",
+    aliases: ["Maglev hashing", "Maglev consistent hashing"],
+    definition:
+      "크기가 소수 M인 표를 서버들이 돌아가며 자기 선호 순서((offset + j × skip) mod M)의 첫 빈 칸을 차지해 채우는 방법입니다. 서버별 칸 수가 최대 하나 차이로 고르고, 서버가 빠져도 대부분의 칸이 유지되지만 균형을 위해 한 칸 정도가 더 바뀝니다. 7칸 예에서 서버 B를 빼면 3칸이 바뀝니다.",
+    canonicalHref: "/cs/cloud/software-l4-balancer-internals#maglev-table",
+  },
+  "l4-encapsulation-direct-server-return": {
+    id: "l4-encapsulation-direct-server-return",
+    kind: "method",
+    domain: "computer-science",
+    label: "감싸서 전달하는 DSR(GRE·IPIP)",
+    aliases: ["GRE encapsulation DSR", "IPIP DSR"],
+    definition:
+      "분산기가 고른 서버로 패킷을 바깥 IP 머리로 감싸 보내고 서버가 벗겨 처리한 뒤 출발지를 VIP로 적어 클라이언트에게 직접 응답하는 방식입니다. MAC만 바꾸는 DSR과 달리 서버가 다른 망에 있어도 되지만 바깥 머리만큼 패킷이 커져 MTU 제약이 생깁니다(해석).",
+    canonicalHref: "/cs/cloud/software-l4-balancer-internals#forwarding",
+  },
+  "xdp-kernel-bypass-packet-path": {
+    id: "xdp-kernel-bypass-packet-path",
+    kind: "concept",
+    domain: "computer-science",
+    label: "커널을 거치지 않는 패킷 경로와 XDP",
+    aliases: ["Kernel bypass load balancer", "XDP_TX load balancer"],
+    definition:
+      "작은 패킷을 선로 속도로 처리하려고 일반 커널 네트워크 스택을 건너뛰는 경로입니다. Maglev는 NIC와 사용자 공간이 패킷 풀을 공유하는 방식으로, XDP는 드라이버 수신 경로의 skb 할당 전 지점에서 프로그램이 패킷을 버리거나 올리거나 같은 NIC로 되돌려 보내는 방식으로 이를 구현합니다. 10Gbps에서 100바이트 패킷은 약 9.06Mpps, 패킷당 약 110나노초입니다.",
+    canonicalHref: "/cs/cloud/software-l4-balancer-internals#fast-path",
+  },
+  "bearer-token-possession-equals-authority": {
+    id: "bearer-token-possession-equals-authority",
+    kind: "concept",
+    domain: "computer-science",
+    label: "소지자 토큰은 가진 쪽이 곧 주인",
+    aliases: ["Bearer token", "OAuth bearer token"],
+    definition:
+      "토큰을 가진 쪽 누구나 다른 소지자와 같은 방식으로 쓸 수 있고 쓸 때 키 소유를 증명하지 않는 토큰입니다. 서명은 발급자가 만들었다는 것만 보증해 요청자가 발급받은 쪽인지는 보증하지 않으므로, 로그나 저장소에서 새면 남은 수명 동안 그대로 통합니다. 수명 60분 토큰이 10분에 새면 3,000초입니다.",
+    canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#bearer-weakness",
+  },
+  "dpop-proof-of-possession-per-request": {
+    id: "dpop-proof-of-possession-per-request",
+    kind: "method",
+    domain: "computer-science",
+    label: "DPoP: 토큰을 공개키에 묶고 요청마다 서명한 증명",
+    aliases: ["DPoP", "RFC 9449", "Demonstrating Proof of Possession"],
+    definition:
+      "접근 토큰 안에 클라이언트 공개키의 지문(jkt)을 넣어 발급하고, 요청마다 개인키로 서명한 증명 JWT(jti, htm, htu, iat, ath 포함)를 DPoP 머리에 붙이게 하는 방법입니다. 서버는 서명, 메서드·주소, 시각, 토큰 해시, 공개키 지문과 토큰의 jkt를 대조합니다. 토큰만 훔친 공격은 개인키가 없어 증명을 못 만듭니다.",
+    canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#dpop-proof",
+  },
+  "dpop-proof-replay-defense": {
+    id: "dpop-proof-replay-defense",
+    kind: "method",
+    domain: "computer-science",
+    label: "DPoP 증명 재전송 방어(시간 창·증명 번호·서버 nonce)",
+    aliases: ["DPoP jti tracking", "DPoP-Nonce"],
+    definition:
+      "복사한 증명의 재사용을 허용 시간(iat), 서버가 기억하는 증명 번호(jti)와 서버가 준 예측하기 어려운 nonce로 막는 방법입니다. ath는 증명을 토큰 수명 안으로만 제한할 뿐 재전송 자체를 막지 못합니다. 번호 기억은 초당 200건·허용 60초일 때 12,000개(해시 32바이트면 375KiB)이고 서버 여러 대의 상태 공유가 비용입니다.",
+    canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#dpop-replay",
+  },
+  "certificate-bound-access-token-mtls": {
+    id: "certificate-bound-access-token-mtls",
+    kind: "method",
+    domain: "computer-science",
+    label: "인증서에 묶은 접근 토큰(상호 TLS)",
+    aliases: ["Certificate-bound access token", "RFC 8705", "x5t#S256"],
+    definition:
+      "상호 TLS로 받은 접근 토큰에 클라이언트 인증서의 SHA-256 지문(cnf의 x5t#S256)을 넣고, 자원 서버가 TLS 계층에서 받은 인증서의 지문과 대조해 다르면 401 invalid_token을 돌려주는 방법입니다. 키 소유 증명은 TLS 핸드셰이크가 하므로 요청마다 서명이 없고, TLS를 끝내는 중간 장비가 인증서를 전달하는 방법은 표준 밖입니다.",
+    canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#mtls",
+  },
+  "sender-bound-token-choice-and-limits": {
+    id: "sender-bound-token-choice-and-limits",
+    kind: "concept",
+    domain: "computer-science",
+    label: "보낸 사람에 묶는 토큰의 선택 기준과 한계",
+    aliases: ["Sender-constrained token trade-offs"],
+    definition:
+      "두 방식이 공통으로 개인키 유출과 클라이언트 앱 안의 악성 코드(XSS)를 막지 못하고, DPoP는 요청마다 서명과 번호·nonce 상태, 인증서 묶음은 연결 단위 증명과 인증서 운영·TLS 종료 지점 문제라는 비용 차이가 있어 서비스의 연결 방식과 인증서 체계로 고른다는 판단입니다.",
+    canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#choosing",
+  },
+  "world-model-five-meanings-map": {
+    id: "world-model-five-meanings-map",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "월드 모델이라는 말의 다섯 갈래",
+    aliases: ["Five meanings of world model", "World model taxonomy"],
+    definition:
+      "월드 모델이라는 이름이 붙은 모델을 강화학습의 전이 모델, 표현 예측, 조작할 수 있는 영상 생성, 3D 장면 생성, 언어 모델 속 암묵적 세계 표현의 다섯 갈래로 나눈 지도입니다. 모두 본 것과 행동을 받아 아직 안 본 것을 내지만 그것이 무엇이냐가 갈래를 가릅니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#five-map",
+  },
+  "world-model-output-place": {
+    id: "world-model-output-place",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "월드 모델의 출력 자리",
+    aliases: ["World model output type"],
+    definition:
+      "월드 모델이 내놓는 것이 픽셀, 작은 잠재 벡터와 보상, 표현 벡터, 3D 자료구조, 출력이 아닌 내부 표현 중 어느 것이냐입니다. 출력을 누가 쓰느냐가 이 자리를 정해서, 사람 눈이 보면 화질과 지연이, 계획기나 학습 알고리즘이 쓰면 행동에 따른 차이가 중요해집니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#output-place",
+  },
+  "action-input-world-model-test": {
+    id: "action-input-world-model-test",
+    kind: "method",
+    domain: "machine-learning",
+    label: "행동 입력 시험",
+    aliases: ["Action-conditioning test", "행동을 바꿔 결과가 갈리는지 보는 시험"],
+    definition:
+      "같은 시작 장면에 서로 다른 행동을 넣었을 때 결과가 갈리는지로 그 모델이 행동의 결과를 아는지 가리는 방법입니다. 두 결과가 같은 그림이면 영상이 좋아도 영상 예측기이지 행동 조건 모델이 아닙니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#action-input",
+  },
+  "closed-loop-vs-open-loop-prediction": {
+    id: "closed-loop-vs-open-loop-prediction",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "닫힌 고리와 열린 줄",
+    aliases: ["Closed-loop vs open-loop rollout"],
+    definition:
+      "예측하고 실행한 뒤 다시 관측해 오차를 지우는 고리가 닫힌 구조와, 자기 출력을 다음 입력으로 계속 먹어 오차가 고쳐지지 않는 열린 구조의 차이입니다. 속도 감쇠 비율 0.9 대 0.8 가정에서 3스텝마다 재관측하면 위치 오차 최대는 0.487이고 열린 채 10스텝이면 2.292입니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#who-fixes",
+  },
+  "frame-generated-vs-stored-world": {
+    id: "frame-generated-vs-stored-world",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "프레임으로 만드는 세계와 저장한 세계",
+    aliases: ["Frame-generated world vs stored 3D world"],
+    definition:
+      "조작형 영상 모델은 세계를 따로 저장하지 않고 지난 프레임 캐시에만 두어 행동에 반응하지만 돌아오면 달라질 수 있고, 3D 생성형은 점 구름이나 메시로 한 번 저장해 돌아와도 같지만 물체가 반응하지 않는 차이입니다. 화면이 무너지지 않는 안정과 돌아온 곳이 같은 기억은 다른 성질입니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#frames-vs-3d",
+  },
+  "world-model-three-questions": {
+    id: "world-model-three-questions",
+    kind: "method",
+    domain: "machine-learning",
+    label: "월드 모델 판별 질문 셋",
+    aliases: ["Three questions for a world-model claim"],
+    definition:
+      "월드 모델이 됐다는 말을 들으면 출력을 누가 쓰나, 행동이 입력에 있나, 틀렸을 때 누가 고치나의 세 질문으로 어느 갈래이며 무엇을 주장하는지 가리는 방법입니다. 조건이 공개되지 않은 시연은 판정하지 않고 주장으로 읽습니다.",
+    canonicalHref: "/cs/ai/world-model-five-meanings#three-questions",
+  },
+  "observation-vs-state-transition-model": {
+    id: "observation-vs-state-transition-model",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "관측과 상태, 전이 모델과 보상 모델",
+    aliases: ["Transition model", "Observation vs state"],
+    definition:
+      "관측은 카메라 화면 같은 입력이고 상태는 지난 관측을 요약해 다음에 일어날 일을 정하기에 충분하게 만든 것이며, 전이 모델은 상태와 행동에서 다음 상태를, 보상 모델은 같은 입력에서 보상을 내는 모델입니다. 화면 한 장은 공의 속도가 없어 보통 상태가 아닙니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#not-state",
+  },
+  "imagined-planning-vs-policy-learning": {
+    id: "imagined-planning-vs-policy-learning",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "상상으로 계획하기와 정책 학습하기",
+    aliases: ["Planning vs policy learning in imagination"],
+    definition:
+      "모델 안에서 후보를 굴려 행동할 때마다 고르는 계획과, 상상 궤적을 학습 데이터로 써서 행동을 내는 정책망을 미리 배워 쓸 때 한 번만 부르는 정책 학습의 교환입니다. 행동 4개에 15스텝이면 후보가 4¹⁵ ≈ 10.7억 개라 전부 세는 계획이 막힙니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#explosion",
+  },
+  "short-imagination-terminal-value": {
+    id: "short-imagination-terminal-value",
+    kind: "method",
+    domain: "machine-learning",
+    label: "짧은 상상과 끝 가치",
+    aliases: ["Short rollout with bootstrapped value", "Imagined return"],
+    definition:
+      "상상을 몇 스텝만 굴려 할인된 보상을 더하고 끝 상태의 가치를 가치망의 추정으로 이어 붙여 수익을 얻는 방법입니다. 할인율 0.9에서 보상 −1, −1, +9이면 5.39이고 끝 가치 추정 4를 0.729배로 더하면 약 8.31입니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#short-imagine",
+  },
+  "model-error-compounding-in-imagination": {
+    id: "model-error-compounding-in-imagination",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "상상 속 오차 누적",
+    aliases: ["Model rollout drift", "Exposure bias in world models"],
+    definition:
+      "틀린 예측이 다음 예측의 입력이 되어 오차가 스텝마다 불어나는 현상입니다. 학습 때는 진짜 이전 상태를 받고 쓸 때는 자기가 낸 상태를 받는 입력 차이도 한 원인입니다. 속도 감쇠 0.9 대 0.8에서 위치 오차는 1스텝 0.100, 3스텝 0.487, 10스텝 2.292입니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#compounding",
+  },
+  "latent-imagination-cost": {
+    id: "latent-imagination-cost",
+    kind: "method",
+    domain: "machine-learning",
+    label: "잠재에서 상상하는 비용",
+    aliases: ["Why imagine in latent space"],
+    definition:
+      "화면을 그리는 일은 학습 때만 하고 상상은 작은 잠재 벡터에서만 굴려 스텝마다 만드는 숫자 수를 줄이는 설계입니다. 64×64×3 화면 12,288개 대 잠재 64개이면 후보 1,000개 × 15스텝에서 184,320,000개 대 960,000개로 192배 차이입니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#latent-why",
+  },
+  "recurrent-state-space-prior-posterior": {
+    id: "recurrent-state-space-prior-posterior",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "결정적 기억 줄과 확률 줄의 사전·사후",
+    aliases: ["RSSM", "Recurrent State-Space Model", "Prior and posterior latent"],
+    definition:
+      "끊기지 않는 결정적 기억과 매 스텝 뽑는 확률 변수를 함께 두는 잠재 동역학입니다. 확률 변수의 분포를 화면 없이 짐작한 사전과 화면을 보고 정한 사후로 두고 둘을 가깝게 학습해, 상상할 때는 사전만으로 굴릴 수 있게 합니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#two-paths",
+  },
+  "dream-exploit-model-bias": {
+    id: "dream-exploit-model-bias",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "꿈속 꼼수: 모델이 틀린 곳을 이용하는 정책",
+    aliases: ["Model exploitation", "Optimistic model error exploitation"],
+    definition:
+      "점수가 가장 높은 행동을 고르는 절차가 모델이 낙관적으로 틀린 곳을 일부러 찾아가, 모델 안에서만 통하고 실제에서는 실패하는 행동을 배우는 위험입니다. 격자에서 모델이 모르는 벽이 있으면 +7로 상상한 후보가 실제로는 막힙니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#transition",
+  },
+  "dreamer-actor-critic-in-imagination": {
+    id: "dreamer-actor-critic-in-imagination",
+    kind: "method",
+    domain: "machine-learning",
+    label: "상상 궤적 위의 배우·평가자 학습",
+    aliases: ["Dreamer", "Actor-critic in latent imagination"],
+    definition:
+      "실제 경험의 잠재 상태에서 출발해 사전만으로 짧게 굴린 궤적 위에서 행동을 내는 배우와 가치를 재는 평가자를 배우는 방법입니다. 전이 모델이 미분 가능해 상상 수익의 기울기를 모델을 거슬러 역전파하고, 이후 판은 이산 잠재와 크기를 다스리는 장치, 오프라인 데이터만으로 학습하는 방향으로 이어집니다.",
+    canonicalHref: "/cs/ai/model-based-rl-imagination#actor-critic",
+  },
+  "interactive-video-world-model-contract": {
+    id: "interactive-video-world-model-contract",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "조작형 영상 모델의 세 조건: 차례로, 몇 스텝으로, 행동을 받아",
+    aliases: ["Action-conditioned autoregressive video model", "Interactive video world model"],
+    definition:
+      "방금 누른 키와 지난 프레임을 받아 다음 프레임 한 장만 내는 영상 생성 모델입니다. 보통의 영상 모델이 프레임 전체를 함께 만들고, 잡음 제거를 수십 번 하며, 행동 입력이 없다는 세 점을 고쳐 차례로 내기, 몇 번의 잡음 제거, 행동 조건으로 바꿉니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#next-frame",
+  },
+  "video-latent-token-budget": {
+    id: "video-latent-token-budget",
+    kind: "method",
+    domain: "machine-learning",
+    label: "영상 잠재 토큰 예산: 묶음당 토큰 × 초당 묶음 × 길이",
+    aliases: ["Spatiotemporal latent token budget", "Video token count"],
+    definition:
+      "영상을 공간 격자와 시간 묶음으로 압축한 잠재 토큰의 수를 가로·세로 압축 뒤 격자 칸 수 × 초당 묶음 수 × 초로 세는 계산입니다. 한꺼번에 만들면 어텐션 쌍이 길이의 제곱으로 늘고, 차례로 만들면 새 묶음 × 보는 과거에만 비례합니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#video-latent",
+  },
+  "context-noise-augmentation-drift": {
+    id: "context-noise-augmentation-drift",
+    kind: "method",
+    domain: "machine-learning",
+    label: "지난 프레임에 잡음을 섞고 세기를 알리는 뭉개짐 방지",
+    aliases: ["Context noise augmentation", "Noise-level conditioning against drift"],
+    definition:
+      "학습 때 입력으로 쓰는 지난 프레임에 가우시안 잡음을 섞고 그 세기를 모델에 함께 알려, 쓸 때 자기 출력의 작은 흠이 되먹임으로 커지는 것을 줄이는 방법입니다. 입력의 흠을 고치는 법을 배우게 하는 것이라 낯선 종류의 오류까지 막지는 못합니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#drift",
+  },
+  "latent-action-codebook": {
+    id: "latent-action-codebook",
+    kind: "method",
+    domain: "machine-learning",
+    label: "잠재 행동: 두 프레임의 변화를 작은 코드 하나로 설명하게 하기",
+    aliases: ["Latent action model", "Learned discrete action codebook"],
+    definition:
+      "행동 표지가 없는 영상에서 연속한 두 프레임의 변화를 코드북 크기가 작은(예: 8개, 3비트) 이산 코드 하나로만 복원기에 전하게 학습해, 그 코드가 조작 노릇을 하도록 만드는 방법입니다. 쓸 때는 코드북만 남기고 사용자가 번호를 고릅니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#latent-action",
+  },
+  "history-conditioning-training-regimes": {
+    id: "history-conditioning-training-regimes",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "과거 프레임 조건의 세 학습 방식: 교사 강제, 프레임별 잡음, 자기 강제",
+    aliases: ["Diffusion forcing vs self forcing", "Self-generated history training"],
+    definition:
+      "차례로 내는 영상 확산 모델을 학습할 때 과거 프레임으로 깨끗한 진짜, 프레임마다 다른 잡음이 낀 진짜, 학습 중 자기가 만든 프레임을 주는 세 방식입니다. 마지막 방식은 쓸 때와 같은 입력으로 배우고 손실을 영상 전체에 겁니다. 학습 비용이 늘어납니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#forcing",
+  },
+  "stability-vs-persistence-claims": {
+    id: "stability-vs-persistence-claims",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "화면이 안 무너지는 안정과 돌아온 곳이 같은 기억의 구분",
+    aliases: ["Visual stability vs world persistence", "Appearance vs identity persistence"],
+    definition:
+      "오래 이어도 화질이 유지되는 안정과, 창 밖으로 나갔다 돌아온 곳이 전과 같은 기억은 다른 주장입니다. 한 공개 모델의 논문은 창 밖 영역이 기억되지 않고 다시 만들어진다고 적었습니다. 발표의 지속 시간 숫자는 어느 쪽인지, 어떤 장비·판인지와 함께 읽어야 합니다.",
+    canonicalHref: "/cs/ai/interactive-video-world-models#events",
+  },
+  "frame-deadline-vs-control-latency": {
+    id: "frame-deadline-vs-control-latency",
+    kind: "metric",
+    domain: "distributed-systems",
+    label: "프레임 마감과 조작 반응 지연은 다른 지표",
+    aliases: ["Frame deadline", "Control-to-photon latency in world model serving", "Chunked generation latency"],
+    definition:
+      "실시간 영상 생성은 프레임 간격(초당 24장이면 41.7ms)이 마감이라 늦은 프레임이 곧 끊김이고, 묶음으로 생성하면 프레임률은 같아도 입력이 반영되기까지 묶음 길이만큼 더 기다립니다. 그래서 마감 준수율과 조작 반응 지연을 따로 재야 하며, 묶음 4장·24장/초에서 최악 반응은 약 233ms(가정)로 한 장씩의 약 58ms보다 4배 늦습니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#chunk",
+  },
+  "denoise-passes-per-frame-workload": {
+    id: "denoise-passes-per-frame-workload",
+    kind: "metric",
+    domain: "machine-learning",
+    label: "프레임 하나의 일의 양: 토큰 수 × 잡음 제거 횟수",
+    aliases: ["Per-frame NFE budget", "Denoising steps per frame", "Frame compute budget"],
+    definition:
+      "LLM 디코딩은 토큰 하나에 순전파 한 번이지만 영상 프레임은 프레임당 토큰 수에 잡음 제거 횟수를 곱한 만큼의 순전파가 듭니다(256 × 4 = 1,024번, 20장/초면 초당 20,480번). 1.6B 모델이면 프레임당 약 3.28 TFLOP로 유효 200 TFLOP/s에서 16.4ms(가정)이고, 실시간의 대부분은 스텝 수를 줄이는 증류·큰 걸음 학습·계산 재사용에서 나옵니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#workload",
+  },
+  "finished-frame-kv-rolling-cache": {
+    id: "finished-frame-kv-rolling-cache",
+    kind: "method",
+    domain: "machine-learning",
+    label: "끝난 프레임만 올리고 앞을 버리며 굴러가는 영상 KV 캐시",
+    aliases: ["Rolling KV cache for video diffusion", "Denoised-frame-only KV cache"],
+    definition:
+      "영상에서는 잡음 제거가 끝난 프레임의 K·V만 캐시에 올리고 지금 만드는 프레임은 스텝마다 새로 계산하며 캐시를 읽습니다. 맥락 192프레임 × 256 토큰은 9.6초에 4.5 GiB(가정)이고 한 시간은 TiB 단위라 가장 오래된 프레임을 지우며 굴리며, 그 학습 방식(첫 묶음을 보지 못하게 어텐션 제한)이 따로 필요하고 버린 순간이 곧 기억이 끊기는 순간입니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#cache",
+  },
+  "world-model-memory-outside-cache": {
+    id: "world-model-memory-outside-cache",
+    kind: "method",
+    domain: "machine-learning",
+    label: "기억을 캐시 밖에 두는 두 방식: 긴 맥락과 자세로 찾기",
+    aliases: ["Pose-indexed frame memory", "Context juggling", "Camera-aware memory retrieval"],
+    definition:
+      "긴 맥락은 캐시 크기와 읽기 대역폭이 그대로 비용이 되고, 자세로 찾기는 프레임에 카메라 자세를 붙여 저장소에 두고 지금 자세와 가까운 몇 장만 맥락에 올립니다. 서버는 시간에 비례해 자라는 저장소와 마감 안의 검색을 책임지며, 자세를 모르는 장면과 움직이는 물체에서는 낡은 기억이 올라갑니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#memory",
+  },
+  "session-pinned-gpu-per-stream": {
+    id: "session-pinned-gpu-per-stream",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "세션 고정과 스트림당 GPU 수",
+    aliases: ["Session affinity for stateful streams", "GPUs per stream", "Per-user GPU occupancy"],
+    definition:
+      "영상 스트림의 순전파는 256 토큰을 한 번에 처리해 계산이 지배하고 모든 스트림이 같은 마감을 가져 묶을 여유가 작으며, 캐시가 사용자마다 따로라 세션이 한 GPU에 고정됩니다. 1.6B에서는 GPU 한 장에 2스트림(마감 50ms, 프레임당 16.4ms, 여유 17.2ms), 140억이면 스트림 하나에 3장 이상(가정)이고, 세션 이동은 캐시 4.5 GiB 때문에 약 97ms 멈추는 반면 이어 복제는 초당 480 MiB(가정)입니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#session",
+  },
+  "action-chunk-latency-overlap": {
+    id: "action-chunk-latency-overlap",
+    kind: "metric",
+    domain: "machine-learning",
+    label: "행동 묶음 지연과 실행 겹치기",
+    aliases: ["Action chunk planning latency", "Real-time closed-loop control rate"],
+    definition:
+      "로봇이 쓰는 월드 모델의 마감은 프레임이 아니라 행동 묶음이어서, 다음 묶음의 계산이 이전 묶음의 실행 시간보다 짧으면 팔이 멈추지 않습니다. 한 연구는 순진한 구현 약 5.7초를 병렬화·캐싱·컴파일·양자화·스텝 줄이기로 약 150ms(약 7Hz, 저자 평가)까지 줄였고, 묶음이 1초치(가정)면 5.7초는 4.7초 멈추고 150ms는 0.85초 여유입니다.",
+    canonicalHref: "/cs/ai/realtime-world-model-serving#robot",
+  },
+  "reconstruction-four-moves": {
+    "id": "reconstruction-four-moves",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "3D 복원의 네 일: 카메라 자리·장면 채우기·저장·다시 그리기",
+    "aliases": [
+      "Four moves of 3D reconstruction",
+      "사진에서 3D 장면까지의 흐름"
+    ],
+    "definition": "사진 묶음을 3D 장면으로 만드는 일을 카메라 자리 찾기, 장면 채우기, 저장하기, 다시 그리기의 네 일로 나눈 지도입니다. 앞의 일이 틀리면 뒤의 모든 일이 틀립니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#four-moves"
+  },
+  "train-once-render-per-view": {
+    "id": "train-once-render-per-view",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "학습은 장면마다 한 번, 렌더는 시점마다 한 번",
+    "aliases": [
+      "Train once per scene, render per view"
+    ],
+    "definition": "복원된 장면 표현은 장면마다 한 번 학습하고 이후 새 시점을 요청할 때마다 화면 한 장을 그리는 비용이 듭니다. 뷰어에서 돌려 볼 때 드는 비용이 렌더의 몫이라는 뜻입니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#four-moves"
+  },
+  "scene-six-representations": {
+    "id": "scene-six-representations",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "3D 모델의 여섯 종류의 저장 방식",
+    "aliases": [
+      "Six scene representations",
+      "점 구름·메시·복셀·거리 함수·방사장·가우시안"
+    ],
+    "definition": "3D 모델이라는 말이 가리키는 점 구름, 메시, 복셀, 거리 함수, 방사장, 가우시안 덩어리의 여섯 방식입니다. 각각 적어 두는 것이 달라 잘하는 일과 못하는 일이 갈립니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#six-forms"
+  },
+  "geometry-vs-appearance-storage": {
+    "id": "geometry-vs-appearance-storage",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "기하를 저장하는 표현과 보이는 색을 저장하는 표현",
+    "aliases": [
+      "Geometry-first vs appearance-first scene storage"
+    ],
+    "definition": "점 구름, 메시, 복셀, 거리 함수는 모양을 저장하고 색을 덧붙이며, 방사장과 가우시안은 어느 방향에서 보면 어떤 색이 보이는지를 저장하고 모양은 부산물입니다. 치수 재기에는 앞쪽이 맞습니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#six-forms"
+  },
+  "reconstruction-four-generations": {
+    "id": "reconstruction-four-generations",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "3D 복원의 네 세대",
+    "aliases": [
+      "Four generations of 3D reconstruction"
+    ],
+    "definition": "기하로 풀기, 신경망 함수로 학습하기, 반투명 조각으로 학습하기, 한 번의 순전파로 예측하기의 네 갈래입니다. 서로 바꿔 쓰는 관계가 아니라 앞 세대가 포즈와 기준을 대고 뒤 세대가 속도와 자유를 가져오는 쌓이는 관계입니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#four-generations"
+  },
+  "reconstruction-vs-generation": {
+    "id": "reconstruction-vs-generation",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "복원과 생성의 경계",
+    "aliases": [
+      "Recorded vs invented 3D regions"
+    ],
+    "definition": "찍은 곳까지만 3D로 되살리는 복원과, 찍지 않은 곳을 확산 모델 등으로 지어내는 생성을 구별하는 질문입니다. 뷰어에서는 비슷하게 보이므로 이 칸이 찍힌 것인가 지어진 것인가를 묻습니다.",
+    "canonicalHref": "/cs/ai/scene-3d-big-picture#invent-vs-record"
+  },
+  "pinhole-projection-division": {
+    "id": "pinhole-projection-division",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "핀홀 투영: Z로 나누는 한 줄",
+    "aliases": [
+      "Pinhole projection",
+      "perspective division",
+      "원근 나눗셈"
+    ],
+    "definition": "카메라 좌표계의 점 (X, Y, Z)가 u = f·X/Z + cx, v = f·Y/Z + cy로 픽셀이 되는 식입니다. Z로 나누는 순간 깊이는 결과에 남지 않습니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#pinhole"
+  },
+  "ray-ambiguity-same-pixel": {
+    "id": "ray-ambiguity-same-pixel",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "같은 광선 위의 점은 같은 픽셀",
+    "aliases": [
+      "Depth ambiguity along a ray",
+      "픽셀 하나는 광선 하나"
+    ],
+    "definition": "X/Z와 Y/Z가 같은 점은 카메라 중심에서 뻗는 반직선 위에 놓여 모두 같은 픽셀에 찍힙니다. 한 장의 사진에서 픽셀이 알려 주는 것은 점이 아니라 방향뿐입니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#same-ray"
+  },
+  "camera-intrinsics-extrinsics": {
+    "id": "camera-intrinsics-extrinsics",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "카메라 내부 값 K와 포즈",
+    "aliases": [
+      "Camera intrinsics and extrinsics",
+      "내부 파라미터와 외부 파라미터",
+      "camera pose"
+    ],
+    "definition": "초점 거리와 영상 중심을 묶은 3×3 행렬 K(사진 묶음이 공유)와, 카메라의 위치 3개와 회전 3 자유도로 이루어진 사진마다의 포즈입니다. 세계 좌표 → 카메라 좌표 → 영상 평면 → 픽셀의 좌표계 넷을 잇습니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#intrinsics"
+  },
+  "stereo-disparity-depth": {
+    "id": "stereo-disparity-depth",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "시차와 깊이 Z = f·B/d",
+    "aliases": [
+      "Stereo disparity",
+      "parallax depth",
+      "삼각측량 시차식"
+    ],
+    "definition": "나란한 두 카메라에서 같은 점의 두 픽셀 차이 d가 깊이에 반비례해 Z = f·B/d로 깊이를 되찾는 식입니다. 대응점·포즈·점 가운데 둘을 알면 나머지가 나옵니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#parallax"
+  },
+  "depth-error-baseline": {
+    "id": "depth-error-baseline",
+    "kind": "method",
+    "domain": "computer-science",
+    "label": "깊이 오차와 카메라 간격",
+    "aliases": [
+      "Depth error vs baseline",
+      "δZ ≈ Z²/(f·B)·δd"
+    ],
+    "definition": "1픽셀 매칭 오차가 낳는 깊이 오차가 거리의 제곱에 비례하고 카메라 간격 B에 반비례한다는 근사 δZ ≈ Z²/(f·B)·δd입니다. 제자리 회전은 B = 0이라 깊이를 되찾지 못합니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#error"
+  },
+  "epipolar-constraint": {
+    "id": "epipolar-constraint",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "에피폴라 제약",
+    "aliases": [
+      "Epipolar line",
+      "에피폴라 선",
+      "fundamental matrix constraint"
+    ],
+    "definition": "한 사진의 픽셀에 대응하는 다른 사진의 픽셀이 한 직선 위에만 있다는 제약입니다. 나란한 카메라에서는 같은 높이의 가로줄이어서 탐색이 1,280개로 줄고, 일반적인 경우는 3×3 행렬 하나가 담습니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#epipolar"
+  },
+  "scale-ambiguity": {
+    "id": "scale-ambiguity",
+    "kind": "concept",
+    "domain": "computer-science",
+    "label": "축척 모호성",
+    "aliases": [
+      "Scale ambiguity",
+      "닮음 변환 7 자유도"
+    ],
+    "definition": "장면과 카메라 이동을 함께 키워도 모든 사진이 같아서 사진만으로는 크기를 알 수 없다는 성질입니다. 크기 1, 회전 3, 이동 3의 일곱 자유도가 정해지지 않아 실제 치수는 밖에서 넣어야 합니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#scale"
+  },
+  "rotation-matrix-quaternion": {
+    "id": "rotation-matrix-quaternion",
+    "kind": "concept",
+    "domain": "mathematics",
+    "label": "회전을 적는 두 방식: 행렬 9개와 쿼터니언 4개",
+    "aliases": [
+      "Rotation matrix vs quaternion",
+      "쿼터니언 회전 표기"
+    ],
+    "definition": "회전은 자유도가 셋인데 3×3 행렬은 숫자 아홉 개에 여섯 조건이 걸리고, 쿼터니언은 숫자 네 개에 길이 1이라는 조건 하나만 남습니다. 축 a로 φ만큼 돌리면 (cos φ/2, a·sin φ/2)입니다.",
+    "canonicalHref": "/cs/ai/camera-geometry-triangulation#rotation"
+  },
+  "radiance-field-function": {
+    "id": "radiance-field-function",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "방사장: 위치와 방향에서 밀도와 색을 내는 함수",
+    "aliases": [
+      "Neural radiance field",
+      "NeRF",
+      "방사장 함수"
+    ],
+    "definition": "위치 (x, y, z)와 보는 방향을 넣으면 그 점의 밀도 σ와 색 c를 내는 함수이고 신경망 가중치로 저장합니다. 격자도 삼각형도 없고 장면 한 개가 망 하나입니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#question"
+  },
+  "density-position-color-direction": {
+    "id": "density-position-color-direction",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "밀도는 위치만, 색은 방향까지",
+    "aliases": [
+      "View-dependent color, view-independent density"
+    ],
+    "definition": "망이 밀도를 위치만의 함수로 두고 색에만 보는 방향을 허용하는 설계입니다. 밀도까지 방향을 보면 사진마다 다른 모양을 지어낼 수 있고, 색이 방향을 보는 덕에 광택과 반사를 담습니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#question"
+  },
+  "volume-rendering-alpha-compositing": {
+    "id": "volume-rendering-alpha-compositing",
+    "kind": "method",
+    "domain": "machine-learning",
+    "label": "볼륨 렌더링의 알파 합성식",
+    "aliases": [
+      "Volume rendering quadrature",
+      "alpha compositing along a ray",
+      "C = ΣT·α·c"
+    ],
+    "definition": "광선을 구간으로 나눠 αᵢ = 1 − exp(−σᵢδᵢ), Tᵢ = Π(1−αⱼ), 픽셀 색 C = Σ Tᵢ·αᵢ·cᵢ로 합성하는 식입니다. 이 글이 정본이고 뒤 글의 가우시안 합성이 같은 형태를 씁니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#one-ray"
+  },
+  "transmittance-occlusion-weight": {
+    "id": "transmittance-occlusion-weight",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "도달 비율과 가려짐의 가중치",
+    "aliases": [
+      "Transmittance",
+      "ray weights",
+      "가중치 T·α"
+    ],
+    "definition": "앞 구간이 막은 만큼 뒤 구간의 몫이 줄어드는 도달 비율 T와 그 구간의 가중치 T·α입니다. 표본 4개 예에서 밀도가 가장 높은 넷째 표본의 가중치가 0.168뿐이고 깊이는 가중치 평균 3.24m로 읽습니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#one-ray"
+  },
+  "render-and-compare-training": {
+    "id": "render-and-compare-training",
+    "kind": "method",
+    "domain": "machine-learning",
+    "label": "렌더해서 비교하는 학습",
+    "aliases": [
+      "Analysis-by-synthesis training",
+      "photometric loss training"
+    ],
+    "definition": "한 스텝에 픽셀 4096개를 뽑아 광선 렌더로 색을 그리고 실제 사진 픽셀과의 제곱 오차를 역전파해 가중치를 고치는 학습입니다. 데이터셋이 이 장면의 사진뿐이라 한 장면에 망 하나를 새로 학습합니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#training"
+  },
+  "nerf-positional-encoding": {
+    "id": "nerf-positional-encoding",
+    "kind": "method",
+    "domain": "machine-learning",
+    "label": "NeRF의 사인·코사인 위치 인코딩",
+    "aliases": [
+      "Fourier feature encoding for NeRF",
+      "γ(p) frequency encoding"
+    ],
+    "definition": "좌표 p를 서로 다른 주파수의 사인과 코사인 L쌍으로 펼쳐 망에 넣는 인코딩입니다. 위치 L=10(60차원), 방향 L=4(24차원)이고 제거 실험에서 위치 인코딩을 빼면 PSNR이 31.01에서 28.77로 떨어졌습니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#encoding"
+  },
+  "nerf-hierarchical-sampling": {
+    "id": "nerf-hierarchical-sampling",
+    "kind": "method",
+    "domain": "machine-learning",
+    "label": "계층 표본화: 고르게 64곳, 가중치에 따라 128곳",
+    "aliases": [
+      "Coarse-to-fine sampling",
+      "importance sampling along ray"
+    ],
+    "definition": "먼저 고르게 64곳을 물어 가중치 분포를 얻고 가중치가 높은 곳 근처에서 128곳을 더 뽑는 두 번 묻기입니다. 픽셀 하나에 망 질의가 64 + 192 = 256번입니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#hierarchical"
+  },
+  "nerf-failure-modes": {
+    "id": "nerf-failure-modes",
+    "kind": "concept",
+    "domain": "machine-learning",
+    "label": "NeRF의 한계와 흔한 실패 모습",
+    "aliases": [
+      "NeRF limitations",
+      "floaters"
+    ],
+    "definition": "논문이 적은 한계(느림, 해석 어려움, 장면마다 망 학습)와 흔히 알려진 떠다니는 조각·구워진 조명·포즈 오차의 영향입니다. 뒤의 셋은 이 글이 원문으로 확인하지 못했습니다.",
+    "canonicalHref": "/cs/ai/nerf-volume-rendering#failures"
+  },
+  "gaussian-splat-primitive-59-values": {
+    id: "gaussian-splat-primitive-59-values",
+    kind: "concept",
+    domain: "computer-science",
+    label: "3D Gaussian splat primitive: 59 values per piece",
+    aliases: ["3D Gaussian Splatting", "가우시안 조각"],
+    definition:
+      "장면을 함수가 아니라 반투명한 3차원 가우시안 타원체의 목록으로 저장하는 표현입니다. 조각 하나는 위치 3, 크기 3, 회전 4, 불투명도 1, 구면 조화 색 계수 48의 59개 값이며 32비트로 236바이트이고, 300만 조각이면 약 700MB입니다. 색 계수가 값의 81%를 차지합니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#piece",
+  },
+  "gaussian-covariance-scale-rotation-factorization": {
+    id: "gaussian-covariance-scale-rotation-factorization",
+    kind: "method",
+    domain: "computer-science",
+    label: "Covariance factorization Σ = R·S·Sᵀ·Rᵀ",
+    aliases: ["Anisotropic Gaussian parameterization", "공분산 분해"],
+    definition:
+      "타원체의 모양을 정하는 3×3 공분산 Σ를 직접 학습하면 경사 하강 중 퍼짐이 음수인 행렬이 나올 수 있어, 크기 3개로 만든 대각 행렬 S와 회전 4개(쿼터니언)로 만든 R로 나눠 학습하는 방법입니다. 어떤 값에서도 Σ가 쓸 수 있는 모양을 유지하고, 한 축을 얇게 하면 원반이 되어 면을 적은 조각으로 덮습니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#shape",
+  },
+  "spherical-harmonics-view-dependent-color": {
+    id: "spherical-harmonics-view-dependent-color",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Spherical harmonics view-dependent color",
+    aliases: ["SH coefficients", "구면 조화 색"],
+    definition:
+      "보는 방향에 따라 달라지는 색을 방향의 푸리에 급수처럼 적는 방법입니다. 0차 1개, 1차 3개, 2차 5개, 3차 7개로 16개 계수를 세 색 채널에 두어 48개이며, 차수가 높을수록 방향에 따른 변화가 날카롭고 저장 크기가 늘어납니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#shape",
+  },
+  "gaussian-projection-screen-covariance": {
+    id: "gaussian-projection-screen-covariance",
+    kind: "method",
+    domain: "computer-science",
+    label: "Screen-space covariance Σ′ = J·W·Σ·Wᵀ·Jᵀ",
+    aliases: ["EWA splatting projection", "화면 공분산"],
+    definition:
+      "3D 타원체를 화면에 옮길 때 카메라 변환 W와 투영의 선형 근사인 자코비안 J로 공분산을 변환해 화면 위 타원을 얻는 계산입니다. 카메라를 마주 본 축 위의 조각은 퍼짐이 f·σ/Z 픽셀이 되어 초점 1000px, 깊이 5m, 퍼짐 0.30m와 0.10m면 60px와 20px입니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#project",
+  },
+  "gaussian-splat-front-to-back-compositing": {
+    id: "gaussian-splat-front-to-back-compositing",
+    kind: "method",
+    domain: "computer-science",
+    label: "Splat front-to-back compositing over sorted Gaussians",
+    aliases: ["Gaussian alpha compositing", "스플랫 합성"],
+    definition:
+      "한 픽셀을 덮는 조각을 가까운 순서로 정렬해 색 Σ cᵢ·αᵢ·Tᵢ를 쌓는 방법입니다. αᵢ는 조각 불투명도에 가우시안 거리 감쇠를 곱한 값이고 Tᵢ는 앞 조각을 지나고 남은 빛입니다. NeRF의 합성식과 같은 모양이며 표본을 광선 위 간격이 아니라 픽셀을 실제로 덮는 조각에서만 가져옵니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#composite",
+  },
+  "gaussian-tile-radix-sort-rasterizer": {
+    id: "gaussian-tile-radix-sort-rasterizer",
+    kind: "method",
+    domain: "computer-science",
+    label: "Tile-based single radix sort rasterizer",
+    aliases: ["Tile-based rasterization", "타일 정렬 래스터화"],
+    definition:
+      "화면을 16×16 픽셀 타일로 나누고 조각이 닿는 타일마다 (타일 번호, 깊이) 키를 만들어 전체를 GPU 기수 정렬 한 번으로 정렬한 뒤, 타일마다 스레드 블록이 목록을 앞에서 뒤로 훑어 합성하고 누적 불투명도가 차면 멈추는 구조입니다. 정렬이 조각 단위라 엄밀한 픽셀별 순서와 다를 수 있습니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#tiles",
+  },
+  "gaussian-adaptive-density-control": {
+    id: "gaussian-adaptive-density-control",
+    kind: "method",
+    domain: "computer-science",
+    label: "Adaptive density control: clone, split, prune, opacity reset",
+    aliases: ["Densification", "복제·쪼개기·삭제 규칙"],
+    definition:
+      "학습 중 위치 경사의 평균 크기가 임계(0.0002)를 넘는 조각을 늘릴 후보로 보고, 작으면 복제하고 크면 크기를 1.6으로 나눠 둘로 쪼개며, 불투명도가 거의 0인 조각은 지우고 3000스텝마다 불투명도를 0 근처로 내려 쓸모없는 조각을 치우는 규칙입니다.",
+    canonicalHref: "/cs/ai/gaussian-splatting#density",
+  },
+  "pointmap-per-pixel-3d-regression": {
+    id: "pointmap-per-pixel-3d-regression",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Pointmap: per-pixel 3D coordinates in a shared camera frame",
+    aliases: ["Pointmap regression", "점 지도"],
+    definition:
+      "깊이 지도(픽셀마다 거리 하나) 대신 픽셀마다 3D 좌표 세 개를 한 기준 카메라의 좌표로 적게 하는 출력 형식입니다. 깊이는 셋째 성분이고 초점 거리는 투영식 u − cx = f·X/Z로 역산되며, 다른 사진의 점 지도가 같은 기준으로 적히면 두 카메라의 상대 위치가 그 안에 들어 있어 포즈를 따로 풀지 않습니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#pointmap",
+  },
+  "pairwise-pointmap-global-alignment-cost": {
+    id: "pairwise-pointmap-global-alignment-cost",
+    kind: "method",
+    domain: "computer-science",
+    label: "Pairwise reconstruction and global alignment cost N(N−1)/2",
+    aliases: ["Global alignment of pairwise pointmaps", "쌍별 복원과 전역 정렬"],
+    definition:
+      "두 장짜리 모델을 여러 장에 쓰려면 모든 쌍을 따로 풀고 쌍별 점 지도를 한 좌표계로 맞추는 후처리를 해야 합니다. 쌍의 수가 N(N−1)/2라 10장 45쌍, 100장 4,950쌍으로 제곱으로 늘고 정렬 변수도 늘어, 전부 한 번에 넣는 구조의 동기가 됩니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#pairs",
+  },
+  "frame-global-alternating-attention": {
+    id: "frame-global-alternating-attention",
+    kind: "method",
+    domain: "computer-science",
+    label: "Alternating frame-wise and global attention",
+    aliases: ["VGGT backbone", "프레임 안·전체 번갈아 어텐션"],
+    definition:
+      "사진마다 패치 토큰과 카메라 토큰을 만들고, 한 사진의 토큰끼리만 보는 프레임 안 어텐션과 모든 사진의 토큰이 서로 보는 전체 어텐션을 번갈아 24쌍 쌓아 카메라 헤드와 픽셀 헤드로 포즈·깊이·점 지도를 한 번에 읽어 내는 구조입니다. 3D 지식은 구조가 아니라 정답 3D가 있는 대량의 데이터에서 옵니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#alternating",
+  },
+  "feedforward-init-then-bundle-adjustment": {
+    id: "feedforward-init-then-bundle-adjustment",
+    kind: "method",
+    domain: "computer-science",
+    label: "Feed-forward initialization followed by bundle adjustment",
+    aliases: ["Feed-forward plus BA", "순전파 초깃값 + 조정"],
+    definition:
+      "학습된 모델의 한 번의 순전파 결과를 초깃값으로 고전 번들 조정을 한 번 돌리는 조합입니다. 논문 보고로 카메라 자세 정확도 AUC@30이 RealEstate10K에서 85.3(0.2초)에서 93.5(1.8초)로 오르며, 학습 모델이 고전 최적화를 대체하는 것이 아니라 빠른 초깃값 부품이 된다는 뜻입니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#refine",
+  },
+  "feedforward-geometry-context-cost": {
+    id: "feedforward-geometry-context-cost",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Frame count as context length in feed-forward geometry",
+    aliases: ["VGGT memory scaling", "장수와 문맥 길이"],
+    definition:
+      "전체 어텐션이 모든 사진의 토큰을 서로 보게 해 사진 수가 곧 문맥 길이가 됩니다. 논문 표에서 10장에서 100장으로 가면 토큰 10배, 시간 약 22배, 메모리 약 5.8배이고 메모리는 장당 약 0.195GB로 거의 선형이며 시간이 가파르게 늘어, LLM의 문맥 길이와 같은 모양의 한도가 생깁니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#scaling",
+  },
+  "relative-vs-metric-monocular-depth": {
+    id: "relative-vs-metric-monocular-depth",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Relative depth versus metric depth from one photo",
+    aliases: ["Monocular depth foundation model", "상대 깊이와 미터 깊이"],
+    definition:
+      "사진 한 장의 깊이 추정이 내는 값이 먼 정도의 순서만 맞는 상대 깊이인지 단위가 미터인 깊이인지를 가르는 구분입니다. 상대 깊이는 알 수 없는 배율과 오프셋이 걸려 있어 3D 점으로 못 올리고, 합성 정답으로 교사를 학습시킨 뒤 가짜 정답으로 학생을 학습시키는 방법이 그 정확도를 높이지만 값은 측정이 아닌 추정입니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#mono-depth",
+  },
+  "per-pixel-feedforward-gaussians": {
+    id: "per-pixel-feedforward-gaussians",
+    kind: "method",
+    domain: "computer-science",
+    label: "Per-pixel feed-forward Gaussians trained from novel-view rendering",
+    aliases: ["Feed-forward Gaussian splatting", "픽셀당 가우시안"],
+    definition:
+      "입력 사진의 픽셀마다 광선 위 깊이 분포에서 위치를 뽑고 가우시안 하나를 예측하는 구조입니다. 예측을 다른 시점에서 렌더해 그 시점의 실제 프레임과 비교하므로 정답 3D 없이 학습하며, 사진 8장 512×512면 2,097,152개가 나와 겹쳐 본 곳에 중복이 쌓이고 본 것만 놓는다는 한계가 있습니다.",
+    canonicalHref: "/cs/ai/feedforward-3d-reconstruction#gaussians",
+  },
+  "qubit-state-amplitude-pair": {
+    id: "qubit-state-amplitude-pair",
+    kind: "concept",
+    domain: "computer-science",
+    label: "큐비트 하나의 상태: 진폭 쌍",
+    aliases: ["Single-qubit state as amplitude pair", "Qubit amplitudes (α, β)"],
+    definition:
+      "큐비트 하나의 상태를 0이 나올 진폭 α와 1이 나올 진폭 β의 쌍으로 적고, 두 진폭 크기의 제곱을 더하면 1이라는 조건 하나만 두는 표현입니다. 진폭은 음수나 복소수일 수 있고 측정 확률은 크기의 제곱입니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#case",
+  },
+  "relative-phase-visible-after-gate": {
+    id: "relative-phase-visible-after-gate",
+    kind: "concept",
+    domain: "computer-science",
+    label: "상대 위상은 다음 게이트 뒤에 보인다",
+    aliases: ["Relative phase", "상대 위상"],
+    definition:
+      "두 진폭 사이의 각도 차이이며, 바로 재면 확률에 나타나지 않지만 H 게이트처럼 두 진폭을 더하고 빼는 연산 뒤의 확률을 정합니다. 둘째 진폭의 각도가 φ인 반반 상태는 H 뒤에 0이 나올 확률이 cos²(φ÷2)입니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#phase",
+  },
+  "global-phase-invisible": {
+    id: "global-phase-invisible",
+    kind: "concept",
+    domain: "computer-science",
+    label: "전역 위상은 관측되지 않는다",
+    aliases: ["Global phase"],
+    definition:
+      "두 진폭에 같은 각도를 한꺼번에 곱하는 변화이며, 연산이 선형이어서 어떤 연산과 측정을 이어도 확률을 바꾸지 못해 같은 상태로 취급합니다. 의미가 있는 것은 상대 위상뿐이라 상태의 자유도는 확률 비율과 상대 위상 둘입니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#global",
+  },
+  "bloch-sphere": {
+    id: "bloch-sphere",
+    kind: "concept",
+    domain: "computer-science",
+    label: "블로흐 구",
+    aliases: ["Bloch sphere"],
+    definition:
+      "큐비트 하나의 모든 상태를 구 표면의 점으로 그리는 방법으로 북극이 0, 남극이 1이고 위도가 확률 비율을, 경도가 상대 위상을 나타냅니다. 구 위 각도는 상태 벡터 사이 각도의 두 배이며 게이트는 구의 회전입니다. 큐비트 하나짜리 그림이라 얽힌 큐비트 여럿에는 쓸 수 없습니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#bloch",
+  },
+  "measurement-basis-change": {
+    id: "measurement-basis-change",
+    kind: "method",
+    domain: "computer-science",
+    label: "측정 기저 바꿔 재기",
+    aliases: ["Measurement basis change", "기저를 바꿔 재기"],
+    definition:
+      "측정 장치는 0과 1을 가르는 한 방향만 읽으므로 다른 방향을 읽으려면 먼저 회전 게이트로 상태를 돌린 뒤 재는 방법입니다. 고른 축 위 높이 z에 대해 북극 쪽 결과의 확률은 (1+z)÷2이며, 같은 상태를 N번 재어 비율을 어림합니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#basis",
+  },
+  "measurement-state-update": {
+    id: "measurement-state-update",
+    kind: "concept",
+    domain: "computer-science",
+    label: "측정 뒤에 남는 상태",
+    aliases: ["Measurement collapse", "State update after measurement"],
+    definition:
+      "측정은 진폭 제곱의 확률로 결과를 하나 내고 큐비트를 그 결과에 해당하는 상태로 바꾸는 연산입니다. 고른 축의 정보만 남고 다른 축에 있던 정보는 지워지며, 이는 의식이 아니라 큐비트가 측정 장치나 환경과 얽혀 고전 신호를 내는 물리 과정입니다.",
+    canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#collapse",
+  },
+  "multi-qubit-amplitude-table": {
+    id: "multi-qubit-amplitude-table",
+    kind: "concept",
+    domain: "computer-science",
+    label: "큐비트 여러 개의 진폭 표와 2ⁿ",
+    aliases: ["Multi-qubit amplitude table", "Tensor product amplitudes"],
+    definition:
+      "큐비트 n개의 상태를 가능한 결과 2ⁿ개 결과마다 진폭 하나를 적은 표로 나타내며, 서로 독립인 큐비트면 각 큐비트 진폭의 곱으로 표가 채워집니다. 2ⁿ은 저장 용량이 아니라 고전 컴퓨터가 상태를 적어 두는 크기이고 측정으로 나오는 것은 n비트입니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#table",
+  },
+  "product-vs-entangled-test": {
+    id: "product-vs-entangled-test",
+    kind: "method",
+    domain: "computer-science",
+    label: "곱 상태와 얽힘 판별(ad − bc)",
+    aliases: ["Product state vs entangled state", "Entanglement test by 2x2 determinant"],
+    definition:
+      "두 큐비트의 네 칸 진폭 표 a, b, c, d에서 ad − bc가 0이면 두 큐비트 상태의 곱으로 쪼갤 수 있고 0이 아니면 쪼갤 수 없는 얽힘이라고 가르는 방법입니다. 이 간단한 검사는 순수 상태의 두 큐비트에서만 쓰이며 큐비트가 셋 이상이면 더 일반적인 방법이 필요합니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#product",
+  },
+  "bell-state-construction": {
+    id: "bell-state-construction",
+    kind: "method",
+    domain: "computer-science",
+    label: "벨 상태 만들기",
+    aliases: ["Bell state", "Bell pair preparation"],
+    definition:
+      "둘 다 0인 상태에서 첫 큐비트에 H 게이트를 걸고 CNOT 게이트(첫 큐비트가 1일 때만 둘째를 뒤집음)를 걸어 (00 + 11)÷√2를 만드는 방법입니다. 시작 상태를 네 개로 바꾸면 서로 구별되는 얽힌 상태 네 개가 나오고 이를 벨 상태라 부릅니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#bell",
+  },
+  "entanglement-vs-hidden-value-correlation": {
+    id: "entanglement-vs-hidden-value-correlation",
+    kind: "concept",
+    domain: "computer-science",
+    label: "얽힘의 상관과 값을 적어 둔 봉투 모형",
+    aliases: ["Entanglement correlation", "Hidden value envelope model"],
+    definition:
+      "벨 상태의 한쪽을 재면 다른 쪽이 정해지는 상관은 값을 미리 적어 둔 봉투 한 쌍도 흉내 낼 수 있어 얽힘의 증거가 못 됩니다. 두 큐비트에 H를 걸고 재면 벨 상태는 여전히 항상 같지만 봉투 모형은 50%만 같아 방향을 바꿔 재는 것이 둘을 가릅니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#measure",
+  },
+  "entanglement-no-signaling": {
+    id: "entanglement-no-signaling",
+    kind: "concept",
+    domain: "computer-science",
+    label: "얽힘으로 신호를 보낼 수 없는 이유",
+    aliases: ["No-signaling with entanglement"],
+    definition:
+      "벨 쌍의 한쪽을 가진 사람이 어느 방향으로 재든 재지 않든 다른 쪽을 가진 사람이 자기 큐비트만 보고 얻는 통계는 항상 0과 1 반반입니다. 상관은 두 기록을 고전 통신으로 맞대어 볼 때만 보여, 얽힘을 쓰는 모든 프로토콜에는 고전 채널이 붙습니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#nosignal",
+  },
+  "no-cloning-theorem": {
+    id: "no-cloning-theorem",
+    kind: "theorem",
+    domain: "computer-science",
+    label: "복제 불가 정리",
+    aliases: ["No-cloning theorem"],
+    definition:
+      "모르는 임의의 큐비트 상태를 같은 상태의 독립된 복사본으로 만드는 양자 연산은 없다는 정리입니다. 중첩을 넣으면 선형성 때문에 복사본이 아니라 얽힌 상태가 나오며 그 결과 도청·증폭·다수결·백업 같은 고전의 방법이 모두 막힙니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#clone",
+  },
+  "quantum-teleportation": {
+    id: "quantum-teleportation",
+    kind: "method",
+    domain: "computer-science",
+    label: "양자 텔레포테이션",
+    aliases: ["Quantum teleportation"],
+    definition:
+      "미리 나눠 가진 벨 쌍 하나와 고전 비트 2개로 큐비트 하나의 상태를 다른 곳으로 옮기는 방법입니다. 보내는 쪽이 CNOT과 H 뒤에 두 큐비트를 함께 재어 얻은 2비트를 보내고 받는 쪽이 비트대로 X와 Z를 걸며, 원본은 측정으로 사라지므로 복제가 아니고 비트가 도착해야 완성됩니다.",
+    canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#teleport",
+  },
+  "quantum-gate-length-preserving-matrix": {
+    id: "quantum-gate-length-preserving-matrix",
+    kind: "concept",
+    domain: "computer-science",
+    label: "양자 게이트: 길이를 보존하는 되돌릴 수 있는 행렬",
+    aliases: ["Unitary gate", "유니터리 게이트"],
+    definition:
+      "큐비트 진폭 목록에 곱해 확률의 합(길이)을 1로 지키는 행렬입니다. 이런 행렬에는 반드시 역행렬이 있어 모든 양자 게이트는 되돌릴 수 있고, 한 칸을 지우는 행렬은 길이를 줄이고 입력을 복원할 수 없어 게이트가 될 수 없습니다.",
+    canonicalHref: "/cs/quantum/quantum-gates-and-reversible-circuits#gate-matrix",
+  },
+  "quantum-controlled-gates-connectivity": {
+    id: "quantum-controlled-gates-connectivity",
+    kind: "concept",
+    domain: "computer-science",
+    label: "CNOT·Toffoli와 연결성이 만드는 게이트 수",
+    aliases: ["CNOT", "Toffoli gate", "Qubit connectivity and SWAP cost"],
+    definition:
+      "제어 큐비트가 1일 때만 대상을 뒤집는 CNOT과 제어 둘이 모두 1일 때 뒤집는 Toffoli(고전 AND를 되돌릴 수 있게 만든 것)가 벨 상태와 가역 계산의 재료입니다. 이웃끼리만 게이트를 걸 수 있는 장치에서는 멀리 있는 두 큐비트에 SWAP(CNOT 3개)을 끼워야 해 회로의 게이트 수가 늘어납니다.",
+    canonicalHref: "/cs/quantum/quantum-gates-and-reversible-circuits#cnot-bell",
+  },
+  "reversible-computation-ancilla-uncompute": {
+    id: "reversible-computation-ancilla-uncompute",
+    kind: "method",
+    domain: "computer-science",
+    label: "가역 계산: 보조 큐비트와 역계산",
+    aliases: ["Reversible computing", "Ancilla qubit", "Uncomputation"],
+    definition:
+      "고전 함수를 (x, y)에서 (x, y⊕f(x))로 옮겨 입력을 지우지 않고 결과를 새 줄에 적는 방법입니다. 중간값을 담은 보조 큐비트는 결과를 복사한 뒤 같은 계산을 거꾸로 돌려 0으로 되돌려야 하며, 남기면 입력의 갈래를 기억해 간섭을 깨뜨립니다. 비용은 대략 두 배입니다.",
+    canonicalHref: "/cs/quantum/quantum-gates-and-reversible-circuits#reversible",
+  },
+  "phase-kickback-oracle": {
+    id: "phase-kickback-oracle",
+    kind: "method",
+    domain: "computer-science",
+    label: "위상 되차기와 판정 회로",
+    aliases: ["Phase kickback", "Phase oracle"],
+    definition:
+      "보조 큐비트를 (1/√2, −1/√2) 상태로 두고 'f(x)=1이면 보조를 뒤집는' 회로를 걸면 뒤집힌 보조가 원래의 −1배이므로 f(x)=1인 x의 진폭에만 −1이 곱해지고 보조는 그대로 남는 기법입니다. 답을 적지 않고 입력에 표시만 합니다.",
+    canonicalHref: "/cs/quantum/quantum-gates-and-reversible-circuits#phase-kickback",
+  },
+  "clifford-t-gate-set": {
+    id: "clifford-t-gate-set",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Clifford 게이트와 T 게이트",
+    aliases: ["Clifford circuit", "T gate", "T count"],
+    definition:
+      "H, S, CNOT으로 만든 Clifford 회로는 고전 컴퓨터가 효율적으로 따라 계산할 수 있어 얽힘만으로는 우위를 못 내고, 위상을 45도 돌리는 T를 더하면 임의 연산을 근사할 수 있습니다. 오류 정정된 장치에서는 T와 Toffoli가 비싸 자원 추정이 그 개수를 따로 셉니다.",
+    canonicalHref: "/cs/quantum/quantum-gates-and-reversible-circuits#clifford-t",
+  },
+  "quantum-interference-path-sum": {
+    id: "quantum-interference-path-sum",
+    kind: "concept",
+    domain: "computer-science",
+    label: "간섭: 경로 진폭을 더해 오답을 지우기",
+    aliases: ["Quantum interference", "경로 진폭의 합"],
+    definition:
+      "한 결과에 이르는 길이 여럿이면 길마다의 진폭을 곱해 얻은 값을 모두 더한 것이 그 결과의 진폭이고, 부호가 반대인 길끼리는 서로 지웁니다. H를 두 번 걸면 끝 1로 가는 +0.5와 −0.5가 지워지고 끝 0은 0.5+0.5=1이 됩니다. 중간에 어느 길인지 알려지면 간섭이 사라집니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#overview",
+  },
+  "quantum-parallelism-measurement-limit": {
+    id: "quantum-parallelism-measurement-limit",
+    kind: "concept",
+    domain: "computer-science",
+    label: "모든 답을 동시에 계산한다는 말의 정확한 뜻",
+    aliases: ["Quantum parallelism", "양자 병렬성"],
+    definition:
+      "중첩 입력에 함수를 한 번 걸면 모든 x의 f(x)가 상태 안에 들어가지만 측정은 무작위로 하나만 줍니다. 이득은 주기처럼 전체에 걸친 성질 하나를 간섭으로 끌어낼 수 있는 구조가 있을 때만 생기고, 구조 없는 탐색은 제곱근이 한계입니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#parallel",
+  },
+  "deutsch-jozsa-constant-balanced": {
+    id: "deutsch-jozsa-constant-balanced",
+    kind: "method",
+    domain: "computer-science",
+    label: "상수·균형 판별: 질문 한 번",
+    aliases: ["Deutsch–Jozsa algorithm", "Deutsch-Jozsa"],
+    definition:
+      "함수가 상수인지 균형인지를 위상 되차기와 H 줄로 한 번의 질문에 가리는 회로입니다. 마지막 H 뒤 0 칸의 진폭은 (−1)^f(0)과 (−1)^f(1)의 평균이라 상수면 0, 균형이면 1이 측정됩니다. 오류를 허용하는 고전 무작위 방법은 몇 번이면 되므로 격차는 교육용입니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#deutsch",
+  },
+  "bernstein-vazirani-hidden-string": {
+    id: "bernstein-vazirani-hidden-string",
+    kind: "method",
+    domain: "computer-science",
+    label: "숨은 비트열을 질문 한 번에 읽기",
+    aliases: ["Bernstein–Vazirani algorithm", "Bernstein-Vazirani"],
+    definition:
+      "x와 숨은 비트열 s의 겹침이 홀수면 1을 돌려주는 상자에, H 줄, 상자 한 번, H 줄을 거치면 측정값이 곧 s가 됩니다. s=101이면 여덟 칸의 부호 무늬가 큐비트별 상태의 곱으로 쪼개져 101이 나옵니다. 고전은 n번 물어야 합니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#hidden-string",
+  },
+  "simon-xor-period": {
+    id: "simon-xor-period",
+    kind: "method",
+    domain: "computer-science",
+    label: "Simon 문제: 숨은 XOR 주기",
+    aliases: ["Simon's algorithm", "XOR 주기"],
+    definition:
+      "f(x)=f(x⊕s)를 만족하는 숨은 s를 찾는 문제입니다. 회로를 한 번 돌리면 s와 겹침이 짝수인 y 하나가 나오고, 서로 독립인 y를 n−1개 모아 연립 방정식으로 s를 풉니다. 고전은 충돌을 기다려 대략 2^(n/2)번이라 질문 횟수로 센 지수 격차가 생깁니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#simon",
+  },
+  "oracle-query-model-gain": {
+    id: "oracle-query-model-gain",
+    kind: "concept",
+    domain: "computer-science",
+    label: "질문 횟수 모형의 이득과 한계",
+    aliases: ["Oracle model", "Query complexity separation"],
+    definition:
+      "상자를 몇 번 부르는지만 세는 모형에서 양자 알고리즘이 얻는 이득입니다. 실제로는 상자를 회로로 만드는 비용이 따로 들고 이 글의 세 예는 상자 안에 답이 이미 들어 있어 실용 응용이 없습니다. 이 모형의 격차가 쓸모 있는 문제로 이어지려면 주기 같은 구조와 푸리에 변환이 더 필요합니다.",
+    canonicalHref: "/cs/quantum/interference-and-first-quantum-algorithms#bridge",
+  },
+  "qft-period-to-peaks": {
+    id: "qft-period-to-peaks",
+    kind: "method",
+    domain: "computer-science",
+    label: "양자 푸리에 변환은 반복 간격을 봉우리 자리로 바꿉니다",
+    aliases: ["Quantum Fourier transform", "QFT"],
+    definition:
+      "N칸 진폭에 이산 푸리에 변환을 거는 연산입니다. 입력이 간격 r로 반복되면 출력은 N/r의 배수인 r개 칸에만 진폭이 남고 나머지는 서로 지워지므로, 측정으로 얻은 봉우리 자리에서 반복 간격을 읽을 수 있습니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#eight-cells",
+  },
+  "qft-phase-offset-invariance": {
+    id: "qft-phase-offset-invariance",
+    kind: "theorem",
+    domain: "computer-science",
+    label: "입력을 밀면 봉우리 자리는 같고 부호만 바뀝니다",
+    aliases: ["QFT shift invariance of peak positions"],
+    definition:
+      "반복 입력을 옆으로 밀어도 QFT 출력의 봉우리 자리와 확률은 그대로이고 진폭의 위상만 바뀝니다. 측정은 위상을 보지 못하므로 반복이 어디서 시작하는지의 정보는 사라지고 간격만 남습니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#offset",
+  },
+  "qft-circuit-gate-count": {
+    id: "qft-circuit-gate-count",
+    kind: "metric",
+    domain: "computer-science",
+    label: "QFT 회로의 게이트 수는 n²에 비례합니다",
+    aliases: ["QFT circuit size", "Controlled-rotation ladder"],
+    definition:
+      "n큐비트 QFT는 큐비트마다 H 하나와 낮은 비트가 켜졌을 때 거는 점점 작아지는 조건부 회전(90°, 45°, 22.5°, …) 모두 n(n−1)/2개로 구성됩니다. 출력 큐비트 k의 바늘이 x/2^k바퀴 돈다는 곱 꼴 때문입니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#circuit",
+  },
+  "quantum-phase-estimation": {
+    id: "quantum-phase-estimation",
+    kind: "method",
+    domain: "computer-science",
+    label: "위상 추정은 게이트가 돌린 각도를 이진 소수로 읽습니다",
+    aliases: ["Quantum phase estimation", "QPE", "Phase kickback readout"],
+    definition:
+      "게이트 U가 한 상태에 위상 φ바퀴를 줄 때, 세는 큐비트 j가 U를 2^j번 거는 것을 제어해 φ·2^j바퀴를 세는 큐비트로 되차게 하고 역 QFT로 φ의 이진 전개를 측정하는 방법입니다. Shor는 U를 모듈러 곱셈으로 둔 경우입니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#phase-estimation",
+  },
+  "phase-estimation-precision-extra-qubits": {
+    id: "phase-estimation-precision-extra-qubits",
+    kind: "metric",
+    domain: "computer-science",
+    label: "위상 추정의 정밀도와 세는 큐비트 수",
+    aliases: ["Phase estimation precision", "4/π² bound"],
+    definition:
+      "φ가 t비트 눈금에 딱 떨어지지 않으면 가장 가까운 눈금 하나가 나올 확률이 4/π² 이상이고, 눈금 사이 한가운데이면 이웃한 두 눈금에 각각 약 0.41이 모입니다. 세는 큐비트를 늘리면 눈금이 촘촘해지고 확률이 오르지만 가장 높은 자리가 U를 두 배 더 걸어야 합니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#precision",
+  },
+  "qft-readout-limit": {
+    id: "qft-readout-limit",
+    kind: "concept",
+    domain: "computer-science",
+    label: "QFT는 빠른 FFT가 아니라 봉우리 위치 하나를 뽑는 도구입니다",
+    aliases: ["QFT is not a fast FFT", "Quantum Fourier transform readout limit"],
+    definition:
+      "QFT가 만든 2ⁿ개의 진폭은 하나씩 읽을 수 없고 측정은 봉우리 하나를 표본으로 줄 뿐이므로 신호 처리 가속에는 쓸 수 없습니다. 봉우리가 몇 개뿐이어서 표본 몇 개로 위치가 정해지는 입력에서만 쓸모가 있습니다.",
+    canonicalHref: "/cs/quantum/quantum-fourier-transform-and-phase-estimation#uses",
+  },
+  "continued-fraction-period-recovery": {
+    id: "continued-fraction-period-recovery",
+    kind: "method",
+    domain: "mathematics",
+    label: "연분수로 측정값에서 주기를 복원하는 후처리",
+    aliases: ["Continued fraction expansion in Shor's algorithm", "Order recovery from a measured value"],
+    definition:
+      "레지스터 크기 Q에서 측정값 m을 얻으면 m/Q가 s/r에 가깝다는 사실을 이용해, m/Q를 유클리드 호제법과 같은 나눗셈으로 펼친 근사 분수 가운데 분모가 N 이하인 마지막 것을 주기 후보로 삼고 검산하는 고전 계산입니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#continued-fraction",
+  },
+  "shor-register-size-n-squared": {
+    id: "shor-register-size-n-squared",
+    kind: "theorem",
+    domain: "mathematics",
+    label: "Shor의 레지스터 크기는 N² 이상이어야 분수가 하나로 정해집니다",
+    aliases: ["Register size Q ≥ N²"],
+    definition:
+      "분모가 N 이하인 서로 다른 두 분수의 간격은 1/N² 이상이므로, 측정 오차가 1/(2Q)이고 Q가 N² 이상이면 오차가 그 간격의 절반보다 작아 근처의 분수가 하나뿐입니다. N=21이면 Q=512(오차 1/1024 < 1/882)이고 256이면 이 조건이 깨집니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#continued-fraction",
+  },
+  "shor-retry-and-base-failure": {
+    id: "shor-retry-and-base-failure",
+    kind: "concept",
+    domain: "computer-science",
+    label: "Shor의 약분·홀수 주기·−1 실패와 재시도",
+    aliases: ["Shor failure cases", "Unlucky base choice"],
+    definition:
+      "측정한 분수가 약분되어 분모가 주기의 약수만 줄 때는 후보의 배수를 검산하고, s=0이면 다시 돌립니다. 주기를 얻은 뒤에도 주기가 홀수이거나 a^(r/2)가 −1이면 최대공약수가 1 또는 N이라 밑을 바꿔 다시 합니다. N=21의 서로소 밑 11개 중 6개가 성공합니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#retry",
+  },
+  "shor-modular-exponentiation-cost-nesting": {
+    id: "shor-modular-exponentiation-cost-nesting",
+    kind: "metric",
+    domain: "computer-science",
+    label: "모듈러 거듭제곱 회로의 비용은 지수 비트×덧셈×Toffoli로 쌓입니다",
+    aliases: ["Shor cost 2n³", "Controlled modular multiplication cost"],
+    definition:
+      "지수 2n비트마다 제어 곱셈이 하나이고 곱셈 하나가 n비트 덧셈 n번, 덧셈 하나가 Toffoli 약 n개이므로 교재식 세기는 2n³입니다. n=2,048이면 약 1.7×10¹⁰이며 비트가 두 배가 되면 8배가 됩니다. 모듈러 줄이기와 제어 비용은 세지 않은 아래 한계입니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#cost",
+  },
+  "shor-resource-estimate-toffoli-table": {
+    id: "shor-resource-estimate-toffoli-table",
+    kind: "metric",
+    domain: "computer-science",
+    label: "RSA-2048 추정서의 논리 큐비트와 Toffoli 수를 읽는 법",
+    aliases: ["RSA-2048 Toffoli count", "Logical qubits and Toffoli tradeoff"],
+    definition:
+      "추정서마다 논리 큐비트와 Toffoli 수가 서로 맞바꿔집니다. 2019년 식으로 약 6,189개와 2.6×10⁹, 2025년 추정은 표 5의 1,399개(본문 합계 1,537개)와 6.5×10⁹, 2026-11 제안은 1,450개와 2.99×10⁹ 또는 2,050개와 1.35×10⁹이고 모두 저자의 평가입니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#estimates",
+  },
+  "shor-discrete-log-two-register-relation": {
+    id: "shor-discrete-log-two-register-relation",
+    kind: "method",
+    domain: "mathematics",
+    label: "이산로그판 Shor는 두 레지스터의 관계식 c·x+d≡0으로 풉니다",
+    aliases: ["Shor discrete logarithm", "Two-register period finding"],
+    definition:
+      "f(a, b) = g^a·h^(−b)는 (a+x, b+1)로 옮겨도 값이 같아 (x, 1) 방향으로 주기를 갖고, 두 레지스터의 QFT 측정 쌍 (c, d)는 c·x + d가 군의 크기 r의 배수라는 관계를 만족해 x를 풉니다. 타원곡선에서는 곱셈이 점 덧셈으로 바뀝니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#dlog",
+  },
+  "factoring-demo-size-not-progress": {
+    id: "factoring-demo-size-not-progress",
+    kind: "concept",
+    domain: "computer-science",
+    label: "작은 수 인수분해 시연은 큐비트 진척의 지표가 아닙니다",
+    aliases: ["Reading factoring records", "N=15 demonstration"],
+    definition:
+      "N=15에서 밑 2의 곱셈은 4비트 회전이라 덧셈기와 Toffoli 쇠사슬이 없어 n³ 구조가 나타나지 않습니다. 시연을 읽을 때는 밑, 회로가 일반 N에 쓸 구성인지, 오류 정정 여부, 논리 큐비트 수와 논리 오류율을 봅니다.",
+    canonicalHref: "/cs/quantum/shor-algorithm-circuit-and-cost#records",
+  },
+  "qubit-five-metrics": {
+    id: "qubit-five-metrics",
+    kind: "concept",
+    domain: "physics",
+    label: "큐비트 성능 지표 다섯: 오류율, 결맞음, 연결, 속도, 개수",
+    aliases: ["Qubit performance metrics", "Five qubit metrics"],
+    definition:
+      "양자컴퓨터를 비교할 때 큐비트 개수 하나가 아니라 2큐비트 게이트 오류율, 결맞음 시간(게이트 시간으로 나눈 값), 어느 쌍이 게이트를 걸 수 있는지의 연결, 게이트·읽기·정정 한 주기의 속도, 그리고 앞의 넷이 유지되는 채의 큐비트 수를 함께 읽는 틀입니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#metrics",
+  },
+  "gate-error-threshold-margin": {
+    id: "gate-error-threshold-margin",
+    kind: "metric",
+    domain: "computer-science",
+    label: "2큐비트 게이트 오류와 문턱의 비",
+    aliases: ["Threshold margin", "Gate error vs threshold"],
+    definition:
+      "오류 정정이 이기는 경계(표면 부호에서 약 1%)를 측정한 2큐비트 게이트 오류로 나눈 값입니다. 충실도 99.854%는 오류 0.146%이므로 약 6.8배 아래이고, 이 값이 클수록 같은 목표에 필요한 큐비트가 줄어듭니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#metrics",
+  },
+  "coherence-cycles-budget": {
+    id: "coherence-cycles-budget",
+    kind: "metric",
+    domain: "physics",
+    label: "결맞음 시간 안에 넣을 수 있는 주기 수",
+    aliases: ["Coherence-to-cycle ratio", "T1 over gate time"],
+    definition:
+      "큐비트가 상태를 버티는 시간(T1, T2)을 게이트나 오류 정정 한 주기의 시간으로 나눈 값입니다. 결맞음 시간 숫자 하나가 아니라 그 안에 연산을 몇 번 할 수 있는지로 읽어야 방식 사이를 비교할 수 있고, 측정 종류와 장치가 다르면 직접 줄 세울 수 없습니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#metrics",
+  },
+  "qubit-platform-tradeoffs": {
+    id: "qubit-platform-tradeoffs",
+    kind: "concept",
+    domain: "computer-science",
+    label: "큐비트 구현 방식 여섯과 서로 다른 병목",
+    aliases: ["Superconducting, ion, neutral atom, photonic, spin, topological qubits"],
+    definition:
+      "초전도 회로, 이온, 중성 원자, 광자, 실리콘 스핀, 위상 큐비트(주장 단계)가 각각 무엇을 큐비트로 쓰고 어떻게 게이트를 거는지와 그 방식의 병목(배선·냉각, 속도, 원자 손실, 광자 손실, 균일성, 실증)을 가리는 지도입니다. 오류율은 비슷한 자리에 모이고 방식을 가르는 것은 속도와 연결과 확장 방법입니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#platforms",
+  },
+  "fast-slow-clock-split": {
+    id: "fast-slow-clock-split",
+    kind: "concept",
+    domain: "computer-science",
+    label: "빠른 시계와 느린 시계 구분",
+    aliases: ["Fast-clock vs slow-clock architectures"],
+    definition:
+      "한 주기가 마이크로초인 방식(초전도·광자)과 밀리초인 방식(이온·원자)을 나눠 같은 계산의 소요 시간과 해독 위협의 모양을 따로 보는 구분입니다. 구조가 같으면 주기 1,000배가 시간 1,000배이지만 실제 설계는 연결과 병렬화로 격차를 줄이려 합니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#clock",
+  },
+  "qubit-count-headline-questions": {
+    id: "qubit-count-headline-questions",
+    kind: "method",
+    domain: "computer-science",
+    label: "큐비트 N개 발표를 읽는 질문 순서",
+    aliases: ["Reading qubit count headlines"],
+    definition:
+      "큐비트 개수 발표를 만나면 전체 개수인지 함께 동작시킨 개수인지, 오류가 최고 쌍의 값인지 칩 평균인지, 연결과 한 주기가 어떤지, 누가 어떤 조건에서 쟀고 독립 재현이 있는지를 차례로 되묻는 절차입니다.",
+    canonicalHref: "/cs/quantum/qubit-hardware-metrics-and-platforms#reading",
+  },
+  "qec-repetition-parity-syndrome": {
+    id: "qec-repetition-parity-syndrome",
+    kind: "method",
+    domain: "computer-science",
+    label: "반복 부호와 신드롬: 값이 아니라 이웃이 같은지만 재기",
+    aliases: ["Quantum repetition code", "Syndrome extraction", "Three-qubit bit-flip code"],
+    definition:
+      "α|0⟩+β|1⟩을 α|000⟩+β|111⟩로 얽어 퍼뜨리고, 보조 큐비트에 이웃 둘의 패리티만 모아 측정해 어느 큐비트가 뒤집혔는지 정하는 방법입니다. 두 덩어리에서 답이 같아 α, β가 새지 않고, 연속적인 오류도 측정 순간 뒤집힘 여부로 디지털이 됩니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#syndrome",
+  },
+  "qec-bit-phase-two-error-types": {
+    id: "qec-bit-phase-two-error-types",
+    kind: "concept",
+    domain: "computer-science",
+    label: "비트 뒤집힘과 위상 뒤집힘을 따로 잡아야 하는 이유",
+    aliases: ["X errors and Z errors", "Bit flip and phase flip"],
+    definition:
+      "비트 패리티 검사는 α|000⟩−β|111⟩처럼 부호만 바뀐 위상 뒤집힘을 보지 못하고, 아다마르가 두 오류를 서로 바꾸는 대칭이 있어 위상용 검사를 +와 −의 기저에서 따로 둡니다. 두 종류의 검사를 함께 갖춰야 임의의 단일 오류를 잡습니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#two-errors",
+  },
+  "surface-code-lattice-checks": {
+    id: "surface-code-lattice-checks",
+    kind: "concept",
+    domain: "computer-science",
+    label: "표면 부호의 체스판 격자와 검사 큐비트",
+    aliases: ["Surface code", "Planar surface code layout"],
+    definition:
+      "d×d 데이터 큐비트 사이에 비트 패리티용과 위상 패리티용 검사 큐비트 d²−1개를 체스판으로 두는 부호입니다. 합계 2d²−1개이고 모든 게이트가 이웃 사이에서만 일어나며, 켜진 검사들의 변화(시간 방향 포함)를 디코더가 짝지어 오류 위치를 추정합니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#lattice",
+  },
+  "surface-code-distance-matching": {
+    id: "surface-code-distance-matching",
+    kind: "concept",
+    domain: "computer-science",
+    label: "부호 거리와 오류 줄의 짝짓기",
+    aliases: ["Code distance", "Minimum-weight matching"],
+    definition:
+      "논리 오류는 오류의 줄이 격자 한 변에서 맞은편까지 이어질 때 생기며 그 길이가 부호 거리 d입니다. 디코더가 켜진 검사를 최단으로 짝짓기 때문에 줄의 절반을 넘게 틀려야 반대로 짝지어지고, d가 클수록 더 많은 오류가 겹쳐야 합니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#distance",
+  },
+  "qec-threshold-suppression-lambda": {
+    id: "qec-threshold-suppression-lambda",
+    kind: "theorem",
+    domain: "computer-science",
+    label: "문턱과 억제 계수 Λ",
+    aliases: ["Threshold theorem", "Error suppression factor Lambda"],
+    definition:
+      "물리 오류율이 문턱보다 낮으면 부호를 키워 논리 오류를 원하는 만큼 줄일 수 있고, 거리를 2 늘릴 때 논리 오류가 나뉘는 비율이 Λ(대략 p_th/p)입니다. Λ가 1보다 크면 문턱 아래이고, 1보다 작으면 키울수록 나빠집니다. 오류가 독립·국소적이라는 가정 위에 있습니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#distance",
+  },
+  "logical-qubit-overhead-not-constant": {
+    id: "logical-qubit-overhead-not-constant",
+    kind: "concept",
+    domain: "computer-science",
+    label: "논리 큐비트 하나의 물리 큐비트 수는 상수가 아니다",
+    aliases: ["Logical-to-physical qubit overhead"],
+    definition:
+      "논리 큐비트 하나에 드는 물리 큐비트는 물리 오류율, 목표 오류율, 부호 계열에 따라 24부터 7,937까지 움직이며, 같은 추정서에서도 쉬는 큐비트를 묶어 저장하면 1,352에서 약 430으로 줄어듭니다. 따라서 어떤 조건의 값인지 없이 1,000 같은 상수를 쓰지 않습니다.",
+    canonicalHref: "/cs/quantum/quantum-error-correction-surface-code#overhead",
+  },
+  "ftqc-lattice-surgery-joint-parity": {
+    id: "ftqc-lattice-surgery-joint-parity",
+    kind: "method",
+    domain: "computer-science",
+    label: "격자 수술과 공동 패리티 측정",
+    aliases: ["Lattice surgery", "Joint parity measurement"],
+    definition:
+      "맞닿은 두 표면 부호 패치 사이에 검사를 켜서 잠시 하나로 합쳤다가 가르며 두 논리 큐비트의 Z 값이 같은지(공동 패리티)만 재는 방법입니다. 값 각각은 읽지 않아 얽힘이 생기고, 이 측정 몇 번을 이으면 논리 CNOT이 되며 약 d 주기가 듭니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#surgery",
+  },
+  "ftqc-transversal-gate-limit": {
+    id: "ftqc-transversal-gate-limit",
+    kind: "concept",
+    domain: "computer-science",
+    label: "횡단 게이트와 T를 못 만드는 벽",
+    aliases: ["Transversal gate", "Transversal gate limitation"],
+    definition:
+      "같은 종류의 부호 블록 둘의 같은 자리 물리 큐비트끼리 한꺼번에 게이트를 거는 방법으로, 오류가 쌍 안에만 머물러 안전하고 한 주기에 끝납니다. 그러나 한 부호만으로 범용 집합을 이룰 수 없어 T 계열 연산이 남습니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#wall",
+  },
+  "magic-state-gate-teleportation": {
+    id: "magic-state-gate-teleportation",
+    kind: "method",
+    domain: "computer-science",
+    label: "매직 상태 소비로 T를 거는 방법",
+    aliases: ["Magic state", "T gate by gate teleportation"],
+    definition:
+      "(|0⟩+e^(iπ/4)|1⟩)/√2 상태를 미리 만들어 두고 데이터에 CNOT을 걸어 표적을 재면, 결과 0은 T가 그대로 걸리고 결과 1은 S(Clifford) 하나로 고쳐집니다. 부호 안에는 Clifford와 측정만 걸리고 상태 하나가 소모됩니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#consume",
+  },
+  "magic-state-distillation-cultivation": {
+    id: "magic-state-distillation-cultivation",
+    kind: "method",
+    domain: "computer-science",
+    label: "매직 상태 증류와 재배",
+    aliases: ["Magic state distillation", "Magic state cultivation", "15-to-1 distillation"],
+    definition:
+      "부호 안에 만든 매직 상태의 품질은 물리 오류(10⁻³) 수준이라 높여야 합니다. 증류는 낮은 품질 여럿을 검사해 높은 품질 하나로 줄이고(15대1의 설명용 계수 35p³), 재배는 작은 부호에서 검사를 통과한 상태만 남기며 키워 10⁻³에서 2×10⁻⁹까지 닿았다고 보고했습니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#distill",
+  },
+  "magic-state-factory-throughput": {
+    id: "magic-state-factory-throughput",
+    kind: "concept",
+    domain: "computer-science",
+    label: "매직 상태 공장이 계산 속도를 정한다",
+    aliases: ["Magic state factory", "Factory throughput"],
+    definition:
+      "T나 Toffoli를 만날 때마다 매직 상태가 하나씩 소모되므로 계산의 평균 속도는 공장의 출력이 상한을 정합니다. 필요 공급률은 연산 수를 시간으로 나눠 구하고, 공장을 늘리면 시간이 줄고 큐비트가 늘어 큐비트와 시간의 거래가 됩니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#factory",
+  },
+  "qec-decoder-backlog-reaction-time": {
+    id: "qec-decoder-backlog-reaction-time",
+    kind: "concept",
+    domain: "computer-science",
+    label: "디코더 처리율과 반응 시간",
+    aliases: ["Real-time decoding", "Decoder backlog", "Reaction time"],
+    definition:
+      "신드롬을 해석하는 고전 디코더는 생성 속도 이상으로 처리해야 대기열이 쌓이지 않고, 매직 상태를 소비한 결과로 다음 게이트를 고르는 분기마다 답을 기다리는 왕복이 반응 시간입니다. 추정서는 10 µs를 가정하고 한 실험의 거리 5 디코더 평균 지연은 63 µs였습니다.",
+    canonicalHref: "/cs/quantum/fault-tolerant-gates-magic-states-decoders#decoder",
+  },
+  "resource-estimate-three-layers": {
+    id: "resource-estimate-three-layers",
+    kind: "method",
+    domain: "computer-science",
+    label: "자원 추정서의 세 층 읽기",
+    aliases: ["Resource estimate layers", "Reading a quantum resource estimate"],
+    definition:
+      "추정서의 숫자를 알고리즘 층(논리 큐비트·Toffoli), 오류 정정 층(부호·거리·공장·배치), 하드웨어 가정 층(물리 오류·주기·반응·연결)으로 나눠 어느 층에서 줄었는지, 그 층의 가정이 얼마나 검증됐는지를 되묻는 읽기 순서입니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#layers",
+  },
+  "rsa-2025-estimate-physical-qubit-sum": {
+    id: "rsa-2025-estimate-physical-qubit-sum",
+    kind: "concept",
+    domain: "computer-science",
+    label: "2025년 RSA-2048 추정의 물리 큐비트 합산",
+    aliases: ["897,864 physical qubits"],
+    definition:
+      "쉬는 입력 1,280개×430 = 550,400, 활성 131개×1,352 = 177,112, 계산·공장 7×18패치×1,352 = 170,352를 더한 897,864가 2025년 추정서의 물리 큐비트입니다. 논리 큐비트는 1,537개, 한 번 12.07시간이며 합계의 절반 넘게를 쉬는 입력이 차지합니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#walk",
+  },
+  "resource-estimate-qubit-time-product": {
+    id: "resource-estimate-qubit-time-product",
+    kind: "concept",
+    domain: "computer-science",
+    label: "큐비트와 시간의 곱으로 읽는 추정서의 변천",
+    aliases: ["Qubit-time product", "Spacetime volume of estimates"],
+    definition:
+      "큐비트 수가 20배 줄어도 시간이 15배 늘면 큐비트·시간의 곱은 1.5배만 줄므로 헤드라인의 큐비트 수만 보지 않고 둘의 곱과 가정을 함께 읽는 방법입니다. 2019(1.6×10⁸), 2025(약 1.07×10⁸), 2026-02 상한(7.2×10⁷)이 같은 자릿수입니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#causes",
+  },
+  "resource-estimate-assumption-mismatch": {
+    id: "resource-estimate-assumption-mismatch",
+    kind: "concept",
+    domain: "computer-science",
+    label: "가정이 다른 추정은 같은 열로 비교할 수 없다",
+    aliases: ["Incomparable resource estimates", "Decoder out of scope"],
+    definition:
+      "물리 오류율, 주기, 측정 시간, 연결, 디코더 포함 여부가 다른 추정은 표 한 줄에 합칠 수 없습니다. 특히 실시간 디코더를 범위 밖에 둔 추정의 시간은 디코더가 따라간다는 조건이 붙은 값입니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#mixed",
+  },
+  "resource-requirement-vs-device-gap": {
+    id: "resource-requirement-vs-device-gap",
+    kind: "concept",
+    domain: "computer-science",
+    label: "필요량과 공개된 장치 사이의 간격",
+    aliases: ["Estimate vs device gap"],
+    definition:
+      "필요량(논리 1,537개, 주기당 10⁻¹⁵, Toffoli 65억)과 공개된 보관 실험(거리 7 하나에 0.143%, 이온 5×10⁻⁶), 공급자 목표(2029년 약 200큐비트·1억 게이트)를 자릿수로 견주되, 서로 다른 장치·보관 대 계산·논리 여부의 차이를 밝히는 비교입니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#gap",
+  },
+  "migration-inequality-x-plus-y-over-z": {
+    id: "migration-inequality-x-plus-y-over-z",
+    kind: "method",
+    domain: "computer-science",
+    label: "전환 부등식 X + Y > Z",
+    aliases: ["Migration inequality", "X plus Y greater than Z"],
+    definition:
+      "자료가 비밀이어야 하는 기간 X와 전환에 드는 기간 Y의 합이 해독 가능한 기계가 나올 때까지의 기간 Z보다 크면 이미 늦었다는 규칙입니다. Z를 모르므로 X와 Y가 큰 키 교환을 먼저, 소급 위조가 불가능한 서명은 나중에 옮깁니다.",
+    canonicalHref: "/cs/quantum/reading-quantum-resource-estimates#deadline",
+  },
+  "pqc-standards-status-map": {
+    id: "pqc-standards-status-map",
+    kind: "concept",
+    domain: "computer-science",
+    label: "양자내성 표준 현황 지도: 최종, 개발 중, 후보",
+    aliases: ["PQC standards status map", "NIST PQC status 2026-12"],
+    definition:
+      "2026-12 기준 ML-KEM·ML-DSA·SLH-DSA는 최종 FIPS, HQC와 FN-DSA는 개발 중, 추가 서명 아홉 종은 후보라는 상태 구분이며 이름보다 상태를 먼저 읽는 지도입니다. IR 8547은 양자 취약 공개키를 2030년 이후 사용 자제, 2035년 이후 금지로 둡니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#map",
+  },
+  "pqc-standard-product-validation-timing": {
+    id: "pqc-standard-product-validation-timing",
+    kind: "concept",
+    domain: "computer-science",
+    label: "알고리즘 표준·프로토콜 표준·제품 지원·인증 모듈은 다른 시점",
+    aliases: ["Standard vs deployment vs validation", "FIPS vs RFC timing"],
+    definition:
+      "FIPS는 알고리즘을, RFC는 인증서와 프로토콜에 싣는 방법을 정하며 제품 지원과 FIPS 140 검증 모듈은 그 뒤에 따로 생깁니다. ML-KEM은 FIPS 203(2024-08)이 먼저이고 TLS 하이브리드 그룹 RFC 10024는 2026-08에 나왔으므로 어느 시점까지 왔는지가 일정을 정합니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#states",
+  },
+  "pqc-assumption-families": {
+    id: "pqc-assumption-families",
+    kind: "concept",
+    domain: "computer-science",
+    label: "양자내성암호의 계열과 기대는 어려운 문제",
+    aliases: ["PQC families", "Lattice, hash, code, multivariate, isogeny, MPC-in-the-head"],
+    definition:
+      "격자(오류 섞인 연립방정식), 해시(역상 찾기), 부호(구조 모르는 디코딩), 다변수(이차 연립방정식), 아이소제니(곡선 사이 사상), 대칭 기반·MPC-in-the-head(지식 증명을 서명으로)로 나뉘며, 한 문제가 풀려도 나머지가 살도록 가정을 나눠 걸고 문제의 모양이 키·서명의 크기를 정합니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#families",
+  },
+  "pqc-key-signature-size-tradeoff": {
+    id: "pqc-key-signature-size-tradeoff",
+    kind: "metric",
+    domain: "computer-science",
+    label: "양자내성 공개키·서명 크기 절충",
+    aliases: ["PQC size tradeoff", "Public key plus signature bytes"],
+    definition:
+      "공개키와 서명 또는 공개키와 암호문의 바이트 합으로 알고리즘을 비교하는 방법입니다. 키와 서명을 한 쌍으로 보내면 Ed25519 96바이트 대비 ML-DSA-44 3,732(약 38.9배), SLH-DSA-128s 7,888(약 82.2배)이고, 표준이 된 서명 중 둘 다 작은 것은 없습니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#sizes",
+  },
+  "asymptotic-vs-concrete-security-reading": {
+    id: "asymptotic-vs-concrete-security-reading",
+    kind: "method",
+    domain: "computer-science",
+    label: "점근 결과를 구체 매개변수에 대입해 읽는 법",
+    aliases: ["Asymptotic result vs concrete security", "Plugging parameters into a theorem"],
+    definition:
+      "차수가 충분히 클 때의 시간식을 ML-KEM-768(rank 3, n 256)에 대입해 지수 c × 419,904를 목표 192비트와 비교하고(2,187배), 정리문의 모듈러스 하한 8,448과 예외 비율 약 0.78까지 확인해 정리가 현재 매개변수의 위협이 아님을 가리는 방법입니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#lattice",
+  },
+  "pqc-hedge-hybrid-agility-diverse-assumptions": {
+    id: "pqc-hedge-hybrid-agility-diverse-assumptions",
+    kind: "concept",
+    domain: "computer-science",
+    label: "하이브리드·알고리즘 교체 가능성·가정이 다른 대안이라는 대비 셋",
+    aliases: ["Hedging against lattice weakness", "Hybrid, agility, assumption diversity"],
+    definition:
+      "한 계열의 가정이 약해져도 버티도록 두 알고리즘을 겹쳐 쓰고(하이브리드), 알고리즘을 설정으로 바꿀 수 있게 두고, 가정이 겹치지 않는 대안(HQC, 해시 서명)을 일정에 반영하는 세 가지 대비입니다. 결함이 확인되기 전에도 취하는 보험입니다.",
+    canonicalHref: "/cs/crypto/pqc-standards-map-and-families#lattice",
+  },
+  "hybrid-kex-concatenated-secrets": {
+    id: "hybrid-kex-concatenated-secrets",
+    kind: "method",
+    domain: "computer-science",
+    label: "하이브리드 키 교환: 두 공유 비밀을 이어 붙여 하나의 키 유도에 넣기",
+    aliases: ["Hybrid key exchange", "PQ/T hybrid key agreement", "Concatenated shared secrets"],
+    definition:
+      "양자내성 KEM(ML-KEM)과 기존 키 교환(X25519 등)을 함께 실행해 얻은 두 공유 비밀을 고정 길이로 이어 붙여 프로토콜의 키 유도 입력으로 쓰는 방법입니다. 두 구성 요소 가운데 하나만 안전해도 세션 키를 알 수 없고, 이어 붙이는 순서는 그룹마다 정해져 있습니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#combine",
+  },
+  "hybrid-key-share-byte-budget": {
+    id: "hybrid-key-share-byte-budget",
+    kind: "metric",
+    domain: "computer-science",
+    label: "하이브리드 key_share의 바이트: 클라이언트 1,216과 서버 1,120",
+    aliases: ["X25519MLKEM768 key_share size", "Hybrid share sizes"],
+    definition:
+      "X25519MLKEM768에서 클라이언트 값은 ML-KEM-768 공개키 1,184바이트와 X25519 값 32바이트의 합 1,216바이트, 서버 값은 암호문 1,088바이트와 32바이트의 합 1,120바이트입니다. X25519만 쓸 때의 64바이트와 견주면 공개 값의 합 2,336바이트가 36.5배입니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#wire",
+  },
+  "tls-hybrid-named-groups": {
+    id: "tls-hybrid-named-groups",
+    kind: "concept",
+    domain: "computer-science",
+    label: "TLS 하이브리드 그룹 이름과 번호, 비밀을 잇는 순서",
+    aliases: ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024", "0x11EC"],
+    definition:
+      "RFC 10024가 정의한 세 그룹입니다. X25519MLKEM768(0x11EC, 권장 표시), SecP256r1MLKEM768(0x11EB), SecP384r1MLKEM1024(0x11ED)이고 앞의 둘은 비밀 64바이트, 마지막은 80바이트입니다. X25519MLKEM768은 ML-KEM 비밀이 앞이고 나머지 둘은 타원곡선 비밀이 앞이라 이름의 순서와 잇는 순서가 같지 않습니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#wire",
+  },
+  "clienthello-packet-split": {
+    id: "clienthello-packet-split",
+    kind: "concept",
+    domain: "computer-science",
+    label: "ClientHello가 한 패킷을 넘을 때의 경계와 첫 패킷만 보는 장비",
+    aliases: ["ClientHello fragmentation", "First packet assumption"],
+    definition:
+      "하이브리드 key_share가 첫 메시지를 1,000바이트 넘게 키워 MSS를 넘으면 TCP가 두 패킷으로 나눕니다. 나머지 필드가 250바이트(가정)면 1,466바이트로 MSS 1,460을 6바이트 넘고, 첫 메시지가 한 패킷이라 가정한 중간 장비가 연결을 끊을 수 있어 자기 경로에서 직접 시험해야 합니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#packet",
+  },
+  "ssh-hybrid-kex-default-and-warning": {
+    id: "ssh-hybrid-kex-default-and-warning",
+    kind: "concept",
+    domain: "computer-science",
+    label: "SSH의 하이브리드 키 교환 기본값 변화와 비양자내성 경고",
+    aliases: ["mlkem768x25519-sha256", "sntrup761x25519-sha512", "OpenSSH WarnWeakCrypto"],
+    definition:
+      "OpenSSH는 9.0(2022-04)부터 sntrup761x25519를, 10.0(2025-04)부터 mlkem768x25519-sha256을 기본으로 제안하고 10.1부터 비양자내성 키 교환으로 맺어지면 경고합니다. RFC 10042는 세 방식 이름과 K = HASH(K_PQ || K_CL) 결합을 정하며, 서명은 소급 공격이 없어 아직 기존 알고리즘입니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#ssh",
+  },
+  "hybrid-protects-key-exchange-only": {
+    id: "hybrid-protects-key-exchange-only",
+    kind: "concept",
+    domain: "computer-science",
+    label: "하이브리드가 지키는 것은 키 교환뿐이라는 경계",
+    aliases: ["Hybrid scope boundary"],
+    definition:
+      "하이브리드 키 교환은 녹음된 통신이 나중에 풀리는 것을 막지만 서버 인증서의 서명은 바꾸지 않으므로 서버 사칭과 협상 조작은 서명이 기존 알고리즘인 동안 막지 못합니다. 두 구현이 모두 올바를 때만 보험이 되어 순서와 입력 검사를 틀리면 효과가 없습니다.",
+    canonicalHref: "/cs/crypto/hybrid-key-exchange-tls-ssh#check",
+  },
+  "pq-handshake-signature-count": {
+    id: "pq-handshake-signature-count",
+    kind: "concept",
+    domain: "computer-science",
+    label: "한 번의 TLS 핸드셰이크에 실리는 서명 5개와 공개키 2개",
+    aliases: ["Signatures in a TLS handshake", "Certificate chain signature count"],
+    definition:
+      "서버를 처음 방문할 때 인증서 사슬의 서명 둘(리프, 중간), 투명성 로그 증거의 서명 둘, 핸드셰이크 서명 하나가 실리고 공개키는 리프와 중간 인증서의 둘입니다. 루트는 클라이언트가 이미 갖고 있어 보내지 않으며 이 구성은 흔한 경우를 가정한 것입니다.",
+    canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#count",
+  },
+  "pq-chain-byte-budget": {
+    id: "pq-chain-byte-budget",
+    kind: "metric",
+    domain: "computer-science",
+    label: "서명을 ML-DSA로 바꾼 인증서 사슬의 바이트: 384에서 14,724로",
+    aliases: ["ML-DSA-44 chain size", "Signature bytes in handshake"],
+    definition:
+      "서명 5개와 공개키 2개를 Ed25519 원시 크기로 세면 5 × 64 + 2 × 32 = 384바이트이고 ML-DSA-44(서명 2,420, 공개키 1,312)로 세면 5 × 2,420 + 2 × 1,312 = 14,724바이트로 약 38.3배입니다. ML-DSA-65는 20,449바이트이며 이름·확장은 세지 않은 하한입니다.",
+    canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#count",
+  },
+  "tcp-quic-first-flight-limits": {
+    id: "tcp-quic-first-flight-limits",
+    kind: "concept",
+    domain: "computer-science",
+    label: "TCP 초기 창과 QUIC 3배 한도에 걸리는 인증서 사슬",
+    aliases: ["Initial congestion window", "QUIC anti-amplification limit"],
+    definition:
+      "연결 직후 TCP는 응답을 기다리지 않고 10 × MSS(MSS 1,460이면 14,600바이트)까지, QUIC 서버는 주소 확인 전에 받은 양의 3배(클라이언트 첫 데이터그램 1,200이면 3,600바이트)까지만 보냅니다. 14,724바이트의 사슬은 앞의 한도를 124바이트, 뒤의 한도를 11,124바이트 넘습니다.",
+    canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#bytes",
+  },
+  "signature-no-retroactive-risk-but-deadline": {
+    id: "signature-no-retroactive-risk-but-deadline",
+    kind: "concept",
+    domain: "computer-science",
+    label: "서명은 소급 공격이 없어 덜 급하지만 갱신 못 하는 키에는 기한이 있다는 비대칭",
+    aliases: ["Signatures have no store-now-forge-later risk"],
+    definition:
+      "키 교환은 녹음해 두었다가 나중에 풀 수 있어 오늘 바꿔야 하지만 서명은 위조하려면 실시간으로 개인키를 구해야 하므로 시급성이 낮습니다. 그러나 양자컴퓨터가 생긴 뒤에도 유효한 부트 롬 검증 키와 루트 인증서는 그 전에 교체해야 하고, 바꿀 주체가 많아 일정이 느립니다.",
+    canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#why-slow",
+  },
+  "merkle-tree-certificate-inclusion-proof": {
+    id: "merkle-tree-certificate-inclusion-proof",
+    kind: "method",
+    domain: "computer-science",
+    label: "Merkle Tree Certificates: 서명 대신 포함 증명 20개 해시",
+    aliases: ["MTC", "Landmark-relative certificate", "draft-ietf-plants-merkle-tree-certs"],
+    definition:
+      "인증 기관이 인증서들을 해시 나무에 넣어 공개 기록으로 남기고 인증서가 서명 대신 나무에 포함됐다는 증명(최대 ceil(log2 n)개 해시)을 담는 초안입니다. 잎이 2^20개면 32바이트 해시 20개로 640바이트이고 클라이언트가 나무 일부를 미리 받아 둔 경우 서명이 없어집니다. 2026-12 기준 09판, 작업 그룹 최종 검토 중입니다.",
+    canonicalHref: "/cs/crypto/pq-certificates-and-signature-size#mtc",
+  },
+  "migration-x-plus-y-inequality": {
+    id: "migration-x-plus-y-inequality",
+    kind: "method",
+    domain: "computer-science",
+    label: "전환 부등식 X + Y > Z: 비밀 기간과 전환 기간의 합을 해독 기계 도착과 견주기",
+    aliases: ["Mosca inequality", "X+Y>Z", "Migration time budget"],
+    definition:
+      "비밀로 지킬 기간 X와 전환을 끝내는 데 걸리는 기간 Y의 합이 암호를 푸는 양자컴퓨터가 오기까지의 기간 Z보다 길면 전환이 이미 늦었다고 보는 계산입니다. Z는 알 수 없는 가정값이라 요점은 합을 줄일 수 있는 쪽, 주로 Y를 찾는 것입니다. 소급 해독이 문제인 기밀 데이터에 맞는 모형입니다.",
+    canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#inequality",
+  },
+  "pqc-deadline-years-2030-2031-2035": {
+    id: "pqc-deadline-years-2030-2031-2035",
+    kind: "concept",
+    domain: "computer-science",
+    label: "공개된 전환 기한 세 해: 2030 키 설정, 2031 서명, 2035 전부",
+    aliases: ["M-26-15 phases", "IR 8547 deprecation 2030 disallow 2035", "NCSC 2028 2031 2035"],
+    definition:
+      "미국 OMB 메모 M-26-15(2026-06-24)는 2030-12-31까지 위험 완화, 키 설정 국면(2028~2030), 서명 국면(2031), 2035년 완료를 정하고 TLS 1.3 지원을 2030-01-02로 둡니다. NIST IR 8547(2026-10 최종)은 양자 취약 공개키를 2030년 이후 사용 자제, 2035년 이후 금지로 두고, 영국 NCSC(2025-03)는 2028·2031·2035를 둡니다. 연방 기관에 적용되는 문서입니다.",
+    canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#numbers",
+  },
+  "crypto-inventory-six-layers": {
+    id: "crypto-inventory-six-layers",
+    kind: "method",
+    domain: "computer-science",
+    label: "암호 목록 조사의 여섯 층: 프로토콜, 인증서, 라이브러리, 하드웨어, 저장 데이터, 외부 공급자",
+    aliases: ["Cryptographic inventory", "CBOM", "Cryptographic bill of materials"],
+    definition:
+      "전환에 앞서 어디에 어떤 암호가 있는지를 프로토콜 설정, 인증서와 키, 라이브러리와 런타임, 하드웨어, 저장 데이터의 키 감싸기, 외부 공급자의 여섯 층에서 찾아 한 표(CBOM)에 모으는 일입니다. 층마다 찾는 도구가 달라 하나의 도구로 끝나지 않으며 어려운 층일수록 전환 기간 Y를 늘립니다.",
+    canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#layers",
+  },
+  "crypto-agility-concrete-conditions": {
+    id: "crypto-agility-concrete-conditions",
+    kind: "concept",
+    domain: "computer-science",
+    label: "암호 민첩성의 구체 조건: 설정 선택, 협상, 고정 크기 칸, 갱신 자동화, 하향 방지",
+    aliases: ["Cryptographic agility", "Crypto agility"],
+    definition:
+      "알고리즘 이름을 코드에서 빼는 것만으로는 부족하고 설정으로 고르고 협상에 새 알고리즘을 끼울 수 있으며, 서명·공개키 크기가 고정 칸에 박혀 있지 않고, 인증서 갱신이 자동이며, 허용 알고리즘만 쓰도록 하향을 막을 수 있어야 합니다. 128바이트 서명 칸은 ML-DSA-44 서명 2,420바이트를 약 18.9배 못 담습니다.",
+    canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#agility",
+  },
+  "immutable-keys-first-migration": {
+    id: "immutable-keys-first-migration",
+    kind: "method",
+    domain: "computer-science",
+    label: "갱신할 수 없는 키부터 일정에 올리기",
+    aliases: ["Non-updatable keys first", "Boot ROM verification key"],
+    definition:
+      "목록의 항목마다 바꿔야 하는가와 바꿀 수 있는가를 묻고, 현장에서 갱신할 수 없는 부트 롬과 펌웨어 검증 키, 오래 쓰는 장비를 전환 기간 Y가 가장 긴 것으로 보아 먼저 일정에 올립니다. 기기 수명이 X인 서명 키는 소급 위험이 없어도 X + Y가 Z를 넘어 출하 시점에 이미 양자내성이어야 합니다.",
+    canonicalHref: "/cs/crypto/pqc-migration-timelines-and-inventory#immutable",
+  },
+  "qkd-fiber-loss-repeaterless-rate-bound": {
+    id: "qkd-fiber-loss-repeaterless-rate-bound",
+    kind: "theorem",
+    domain: "physics",
+    label: "광섬유 손실과 중계 없는 키 속도 상한",
+    aliases: ["Repeaterless rate-loss bound", "PLOB bound"],
+    definition:
+      "광섬유가 1 km에 약 0.2 dB를 잃어 통과율이 지수로 줄고, 중계기 없는 직결 링크의 비밀 키는 펄스당 −log₂(1−η), 통과율 η가 작을 때 약 1.44η비트를 넘지 못한다는 한계입니다. 고전 증폭이 불가능한 양자 신호에서 거리와 키 속도가 서로를 깎는 이유입니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#bound",
+  },
+  "qkd-twin-field-reach-vs-usable-rate": {
+    id: "qkd-twin-field-reach-vs-usable-rate",
+    kind: "method",
+    domain: "physics",
+    label: "twin-field의 도달 거리와 쓸 수 있는 키 속도",
+    aliases: ["Twin-field QKD", "TF-QKD record distance"],
+    definition:
+      "양쪽이 가운데 측정소로 약한 빛을 보내 각자 절반 거리만 지나게 하면 키 속도가 η가 아니라 약 √η를 따라 직결 상한을 넘을 수 있지만, 1,002 km 실험의 펄스당 9.53×10⁻¹²는 초당 10억 펄스를 가정해도 256비트 키에 약 7시간이라 기록 거리가 쓸 수 있는 속도를 뜻하지 않는다는 구분입니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#record",
+  },
+  "qkd-trusted-node-key-exposure": {
+    id: "qkd-trusted-node-key-exposure",
+    kind: "concept",
+    domain: "computer-science",
+    label: "신뢰 노드는 종단 키를 평문으로 본다",
+    aliases: ["Trusted node", "Trusted relay key exposure"],
+    definition:
+      "먼 거리를 구간으로 나눠 구간마다 QKD로 만든 키로 종단 키를 풀고 다시 싸서 넘기는 구조이며, 노드가 열린 순간 종단 키를 평문으로 알기 때문에 종단 보안이 모든 노드의 물리적·운영 보안에 달립니다. 키를 알 필요가 없는 MDI 측정소와 다릅니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#trusted",
+  },
+  "qkd-satellite-link-and-quantum-repeater": {
+    id: "qkd-satellite-link-and-quantum-repeater",
+    kind: "concept",
+    domain: "physics",
+    label: "위성 QKD 링크와 양자 중계기",
+    aliases: ["Satellite QKD", "Quantum repeater", "Entanglement swapping repeater"],
+    definition:
+      "위성은 대기 밖에서 손실을 거리의 제곱으로 늘려 1,200 km 구간을 잇지만 두 지상국과 따로 키를 만들면 위성이 신뢰 노드가 되며, 양자 중계기는 구간마다 얽힘을 메모리에 두고 측정으로 이어 노드가 키를 알지 못하게 하지만 실용 키 속도의 장치는 아직 없다는 구분입니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#satellite-repeater",
+  },
+  "qkd-detector-blinding-attack": {
+    id: "qkd-detector-blinding-attack",
+    kind: "method",
+    domain: "physics",
+    label: "검출기 눈멀게 하기 공격",
+    aliases: ["Detector blinding attack", "Faked-state attack"],
+    definition:
+      "밝은 빛으로 단일 광자 검출기를 세기 문턱 모드로 바꾸고, 도청자가 먼저 잰 결과를 문턱을 살짝 넘는 펄스로 재전송해 도청자와 기저가 같은 회차만 클릭하게 만드는 구현 공격입니다. 남는 기록은 오류가 0이라 표본 검사를 통과하지만 도청자가 키를 모두 압니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#blinding",
+  },
+  "qkd-protocol-vs-implementation-security": {
+    id: "qkd-protocol-vs-implementation-security",
+    kind: "concept",
+    domain: "computer-science",
+    label: "프로토콜 보안과 제품 구현 보안의 구분",
+    aliases: ["Protocol security vs implementation security", "Device assumption gap"],
+    definition:
+      "QKD의 보안 증명은 장치가 모형대로 동작한다는 조건에서 성립하는 프로토콜의 성질이고, 제품의 보안은 실제 장치가 그 모형에 얼마나 가까운지를 시험하는 구현 검증의 문제라는 구분입니다. 검증 체계는 일반 암호 모듈보다 덜 성숙했습니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#blinding",
+  },
+  "qkd-agency-positions-vs-pqc": {
+    id: "qkd-agency-positions-vs-pqc",
+    kind: "concept",
+    domain: "political-science",
+    label: "QKD보다 PQC를 먼저 권하는 기관 입장의 이유",
+    aliases: ["Agency positions on QKD", "QKD vs PQC guidance"],
+    definition:
+      "영국 국가사이버보안센터와 미국 국가안보국이 정부·국가안보 용도에 QKD 대신 PQC를 권하는 이유로 든 것을 정리한 것입니다. QKD는 인증을 제공하지 않고, 장치·신뢰 중계·통합 복잡성·비용·서비스 거부가 문제이며, QKD는 수학 가정을 없애는 대신 인증·장치·노드의 가정을 들여옵니다.",
+    canonicalHref: "/cs/crypto/qkd-distance-nodes-and-device-attacks#agencies",
+  },
 };
 
 // TypeScript가 한 배열 리터럴에 담을 수 있는 원소 수에 한계(TS2590)가 있어 앞부분을 BASE로 나눴습니다.
@@ -91930,6 +94016,361 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "scheduled-fabric-voq-credit-cells", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "안쪽이 한 칩 계열의 셀과 크레딧 규약이라는 사실이 바깥 포트만 이더넷인 갈래의 대표 예입니다." },
   { from: "ecn-after-adaptive-routing-exhausted", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "스위치와 NIC가 짝이어야 기능이 서는 사례가 운영체제가 열려도 데이터 평면은 닫혀 있을 수 있다는 구분의 근거입니다." },
   { from: "congestion-control-choice-by-network-owner", to: "ethernet-open-layer-three-readings", relation: "contrasts", reason: "처방이 갈리는 조건(NIC를 만들 수 있나)이 어느 층을 직접 만들었는가라는 세 갈래의 기준과 같은 축에 있습니다." },
+  { from: "capacity-planning-peak-headroom", to: "idle-gpu-hours-batch-fill", relation: "extends", reason: "첨두에 맞춘 용량이 첨두가 아닌 시간에 남기는 빈 GPU-시간을 배치 일감의 재료로 셉니다." },
+  { from: "batch-api-async-contract", to: "batch-deadline-admission", relation: "enables", reason: "공급자 API의 24시간 창과 건별 만료 계약을 내 풀의 접수 규칙에도 같은 모양으로 둡니다." },
+  { from: "idle-gpu-hours-batch-fill", to: "batch-deadline-admission", relation: "prerequisite", reason: "마감 안에 받을 수 있는지는 시간대별 빈 GPU-시간이 필요량 이상인지로 정합니다." },
+  { from: "fixed-pool-reallocation", to: "kueue-quota-borrow-lend", relation: "extends", reason: "고정 총량의 재배분을 기본 몫과 빌리는 한도라는 설정 값으로 적는 구체 사례입니다." },
+  { from: "kueue-quota-borrow-lend", to: "kueue-reclaim-preemption", relation: "prerequisite", reason: "빌려 쓰는 몫이 있어야 그것을 되찾는 선점이 의미를 가집니다." },
+  { from: "kueue-reclaim-preemption", to: "preemption-chunk-size-cost", relation: "constrains", reason: "회수 선점이 일어나는 한 일감 조각 크기가 선점의 낭비를 정합니다." },
+  { from: "kueue-quota-borrow-lend", to: "cohort-borrow-vs-cross-cluster-dispatch", relation: "contrasts", reason: "한 클러스터 안에서 몫을 빌리는 구조를 알아야 클러스터를 넘어 일을 보내는 구조와 무엇이 다른지 비교할 수 있습니다." },
+  { from: "gang-scheduling-resource-ownership", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "24장이 한꺼번에 있어야 시작하는 gang 일이어서 빈 GPU의 합이 아니라 한 클러스터의 동시 여유로 수락이 정해집니다." },
+  { from: "cohort-borrow-vs-cross-cluster-dispatch", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "빌리기와 보내기를 구분한 뒤에야 보내는 쪽의 복사·먼저 수락·삭제 순서를 읽을 수 있습니다." },
+  { from: "multikueue-manager-worker-dispatch", to: "multikueue-dispatcher-modes", relation: "extends", reason: "복사 시점을 한꺼번에 둘지 묶음으로 둘지가 같은 흐름의 첫 걸음을 바꿉니다." },
+  { from: "multikueue-manager-worker-dispatch", to: "data-transfer-vs-wait-saved", relation: "constrains", reason: "자리만 보고 이긴 곳을 정하므로 데이터가 멀면 이긴 곳이 손해일 수 있습니다." },
+  { from: "prefix-cache-matching", to: "kv-tier-hierarchy", relation: "enables", reason: "접두가 같은 사본을 찾는 일이 있어야 밀려난 사본을 다른 계층에 내려 둘 이유가 생깁니다." },
+  { from: "swap-preemption", to: "kv-tier-hierarchy", relation: "extends", reason: "요청 하나를 CPU로 내렸다 올리는 선점의 복사를, 끝난 요청의 접두 사본을 여러 계층에 두는 구조로 넓힙니다." },
+  { from: "kv-tier-hierarchy", to: "kv-tier-hit-rate-working-set", relation: "prerequisite", reason: "계층의 용량을 알아야 작업 집합 대비 적중률을 어림할 수 있습니다." },
+  { from: "kv-tier-hierarchy", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "계층마다 대역폭이 다르다는 사실이 있어야 기준선과 비교할 대상이 생깁니다." },
+  { from: "per-token-kv-byte", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "기준선은 token당 KV byte에 prefill 속도를 곱한 값입니다." },
+  { from: "recompute-preemption", to: "kv-transfer-vs-recompute-break-even", relation: "extends", reason: "한 요청의 재계산 대 교환 비교를 길이와 무관한 대역폭 기준선으로 일반화합니다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "kv-copy-piece-size-penalty", relation: "constrains", reason: "작은 조각은 실효 대역폭을 기준선 아래로 끌어내려 옮기는 쪽의 이득을 지웁니다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "kv-adaptive-chunk-compression", relation: "enables", reason: "기준선보다 느린 망에서 압축과 조각별 재계산이 판단을 뒤집을 수 있습니다." },
+  { from: "kv-copy-piece-size-penalty", to: "kv-connector-scheduler-worker-split", relation: "enables", reason: "복사를 묶고 겹치는 일은 워커 쪽 연결부가 맡습니다." },
+  { from: "runtime-warmup-cold-start", to: "model-load-path-slowest-tier", relation: "extends", reason: "cold start의 가중치 전송 항을 경로의 네 구간으로 나눠 구간별 시간을 계산합니다." },
+  { from: "model-load-path-slowest-tier", to: "loading-optimized-checkpoint-format", relation: "prerequisite", reason: "선로 속도를 못 쓰는 문제가 있어야 읽는 방식을 바꿀 이유가 생깁니다." },
+  { from: "model-load-path-slowest-tier", to: "model-sleep-levels", relation: "enables", reason: "깨우는 곳에 따라 0.64·2.67·16초가 갈리므로 재우기가 가중치를 어디에 두느냐가 중요해집니다." },
+  { from: "model-sleep-levels", to: "wake-time-ttft-tail", relation: "prerequisite", reason: "레벨마다 깨우는 곳이 달라 첫 토큰 지연에 얹히는 시간이 달라집니다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "tokens-only-live-migration", relation: "extends", reason: "KV 대신 토큰을 보내는 선택은 같은 대역폭 기준선을 이전에 적용한 것입니다." },
+  { from: "model-load-path-slowest-tier", to: "startup-time-aware-placement", relation: "prerequisite", reason: "시작 시간 어림은 가장 느린 계층 대역폭으로 나눈 로딩 시간을 씁니다." },
+  { from: "tokens-only-live-migration", to: "startup-time-aware-placement", relation: "extends", reason: "바쁜 서버를 비우는 비용이 재계산 시간이라 배치 비교에 들어갑니다." },
+  { from: "gpu-failure-visibility-three-classes", to: "xid-triage-action-table", relation: "extends", reason: "명시적 고장은 Xid 같은 번호가 남아 표로 조치를 정할 수 있는 부류입니다." },
+  { from: "gpu-failure-visibility-three-classes", to: "stack-trace-majority-outlier", relation: "extends", reason: "오류가 없는 멈춤은 번호가 아니라 스택을 모아 소수를 찾아야 하는 부류입니다." },
+  { from: "xid-triage-action-table", to: "over-eviction-fast-isolation", relation: "enables", reason: "표가 노드를 비우라고 하면 원인을 규명하기 전에 격리부터 하는 규칙으로 옮길 수 있습니다." },
+  { from: "stack-trace-majority-outlier", to: "over-eviction-fast-isolation", relation: "enables", reason: "소수 묶음이 속한 병렬 그룹을 통째로 빼는 것이 과잉 축출의 한 형태입니다." },
+  { from: "over-eviction-fast-isolation", to: "warm-standby-spare-nodes-p99", relation: "prerequisite", reason: "넉넉히 빼는 대가를 치르려면 곧바로 채울 예비 노드가 있어야 합니다." },
+  { from: "job-mttf-inverse-gpu-count", to: "ettr-effective-training-time-ratio", relation: "prerequisite", reason: "ETTR 식의 분모에 들어가는 고장 간격이 GPU 수에 따라 줄어듭니다." },
+  { from: "ettr-effective-training-time-ratio", to: "lemon-node-history-screening", relation: "extends", reason: "ETTR을 올리는 두 길 중 고장 횟수를 줄이는 쪽이 이력으로 문제 노드를 빼는 방식입니다." },
+  { from: "warm-standby-spare-nodes-p99", to: "ettr-effective-training-time-ratio", relation: "extends", reason: "예비 노드는 고장 한 번의 손실(재시작 시간)을 줄여 ETTR을 올리는 장치입니다." },
+  { from: "gpu-fragmentation-free-sum-vs-per-node-fit", to: "least-allocated-spreads-gpus", relation: "extends", reason: "조각이 생기는 구체적 원인이 기본 점수가 파드를 한가한 노드로 보내는 것입니다." },
+  { from: "least-allocated-spreads-gpus", to: "most-allocated-bin-packing-score", relation: "contrasts", reason: "같은 플러그인의 점수 방향을 뒤집어 모으는 쪽으로 바꾼 전략입니다." },
+  { from: "most-allocated-bin-packing-score", to: "requested-to-capacity-ratio-shape-weight", relation: "extends", reason: "단순한 사용률 평균 대신 곡선과 가중치로 선호를 직접 쓰는 일반형입니다." },
+  { from: "most-allocated-bin-packing-score", to: "bin-packing-blast-radius-tradeoff", relation: "enables", reason: "모으면 큰 요청이 들어갈 노드가 남는 대신 노드 하나의 피해가 커집니다." },
+  { from: "most-allocated-bin-packing-score", to: "replicaset-scale-in-selection-order", relation: "prerequisite", reason: "모아 둔 배치를 줄일 때 기본 순서가 다시 헐어 버리는 문제를 이해하려면 먼저 모으는 배치가 있어야 합니다." },
+  { from: "replicaset-scale-in-selection-order", to: "pod-deletion-cost-annotation", relation: "extends", reason: "순서의 두 번째 규칙인 삭제 비용을 직접 매겨 노드별 규칙을 이기게 합니다." },
+  { from: "speculative-serving-break-even", to: "fixed-speculation-length-mismatch", relation: "prerequisite", reason: "회차 시간 장부가 있어야 K에 따른 이득이 요청마다 어긋난다는 계산을 할 수 있습니다." },
+  { from: "fixed-speculation-length-mismatch", to: "posthoc-kl-variance-signal", relation: "prerequisite", reason: "고정 K가 어긋난다는 문제가 있어야 요청별 신호가 필요해집니다." },
+  { from: "posthoc-kl-variance-signal", to: "per-request-speculation-length-update", relation: "produces", reason: "WVIR과 직전 KL 발산 평균이 요청별 길이 갱신식의 입력입니다." },
+  { from: "per-request-speculation-length-update", to: "batch-speculation-length-cap", relation: "prerequisite", reason: "요청별 길이가 서로 다르게 나와야 배치에서 묶는 문제가 생깁니다." },
+  { from: "dynamic-speculation-policy", to: "speculation-length-signal-families", relation: "contrasts", reason: "배치 크기 조회표와 검증 뒤 분포 차이는 읽는 신호와 겨냥하는 문제가 다릅니다." },
+  { from: "modulo-versus-consistent-hash-remap", to: "scale-out-l4-balancer-flow-affinity", relation: "prerequisite", reason: "서버 수가 바뀌면 나머지 해시가 대부분의 키를 옮긴다는 계산이 앞단 라우터와 분산기 수에도 그대로 적용됩니다." },
+  { from: "scale-out-l4-balancer-flow-affinity", to: "connection-table-plus-hash-table-two-layers", relation: "prerequisite", reason: "분산기가 바뀐 연결의 기록이 없다는 문제가 연결표와 해시 표를 겹쳐 쓰는 이유입니다." },
+  { from: "connection-table-plus-hash-table-two-layers", to: "maglev-hash-lookup-table", relation: "prerequisite", reason: "해시 표가 모든 분산기에서 같아야 한다는 요구가 표 만드는 규칙을 정합니다." },
+  { from: "direct-server-return-arp-suppression", to: "l4-encapsulation-direct-server-return", relation: "extends", reason: "같은 2계층 망의 MAC 바꾸기 DSR을 감싸기로 일반화해 망 제약을 없앱니다." },
+  { from: "maglev-hash-lookup-table", to: "xdp-kernel-bypass-packet-path", relation: "prerequisite", reason: "패킷마다 표를 읽는 일을 선로 속도로 하는 방법이 커널 우회 경로입니다." },
+  { from: "authentication-authorization-boundary", to: "bearer-token-possession-equals-authority", relation: "prerequisite", reason: "인증된 주체와 허가된 일을 나누는 구분 위에서 토큰이 무엇을 증명하지 않는지를 묻습니다." },
+  { from: "bearer-token-possession-equals-authority", to: "dpop-proof-of-possession-per-request", relation: "prerequisite", reason: "소지자 토큰의 약점이 있어야 토큰을 키에 묶는 방법이 필요해집니다." },
+  { from: "dpop-proof-of-possession-per-request", to: "dpop-proof-replay-defense", relation: "prerequisite", reason: "증명 한 장의 구성을 알아야 복사한 증명이 어디까지 통하는지 따질 수 있습니다." },
+  { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "같은 약점을 인증서로 푸는 다른 길입니다." },
+  { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다의 증명과 연결 단위의 증명이 비용과 한계에서 갈립니다." },
+  { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 종료 지점과 인증서 운영이 선택을 가릅니다." },
+  { from: "world-model-five-meanings-map", to: "world-model-output-place", relation: "prerequisite", reason: "다섯 갈래가 출력으로 갈린다는 지도를 알아야 출력의 자리를 하나씩 읽을 수 있습니다." },
+  { from: "world-model-output-place", to: "action-input-world-model-test", relation: "extends", reason: "출력이 같아 보여도 행동이 입력에 있는지는 별도 시험으로 가립니다." },
+  { from: "action-input-world-model-test", to: "closed-loop-vs-open-loop-prediction", relation: "extends", reason: "행동을 받는 모델이어도 틀린 예측을 누가 고치는지에 따라 오차가 다르게 쌓입니다." },
+  { from: "closed-loop-vs-open-loop-prediction", to: "frame-generated-vs-stored-world", relation: "contrasts", reason: "프레임 생성은 열린 줄로 기억이 약하고 저장한 3D는 반응이 없어 두 약점이 반대 방향입니다." },
+  { from: "world-model-five-meanings-map", to: "world-model-three-questions", relation: "enables", reason: "지도의 세 축이 곧 발표를 읽을 때의 질문 셋이 됩니다." },
+  { from: "observation-vs-state-transition-model", to: "imagined-planning-vs-policy-learning", relation: "prerequisite", reason: "전이 모델이 무엇인지 알아야 그 안에서 후보를 굴리는 계획과 정책 학습을 가를 수 있습니다." },
+  { from: "imagined-planning-vs-policy-learning", to: "short-imagination-terminal-value", relation: "enables", reason: "후보가 폭발해 정책을 배우기로 하면 짧은 상상과 끝 가치로 수익을 얻는 방법이 필요합니다." },
+  { from: "short-imagination-terminal-value", to: "model-error-compounding-in-imagination", relation: "extends", reason: "상상을 짧게 끊는 이유가 스텝마다 불어나는 오차입니다." },
+  { from: "observation-vs-state-transition-model", to: "dream-exploit-model-bias", relation: "enables", reason: "모델이 틀린 곳을 계획기가 찾아가는 현상은 전이 모델 안에서 후보를 고르는 구조에서 나옵니다." },
+  { from: "model-error-compounding-in-imagination", to: "latent-imagination-cost", relation: "contrasts", reason: "잠재에서 굴리면 싸지만 복원 손실이 작은 정보를 놓치는 약점이 오차 문제와 겹칩니다." },
+  { from: "latent-imagination-cost", to: "recurrent-state-space-prior-posterior", relation: "enables", reason: "잠재에서 상상하려면 화면 없이 굴릴 사전 분포를 배워 두어야 합니다." },
+  { from: "recurrent-state-space-prior-posterior", to: "dreamer-actor-critic-in-imagination", relation: "enables", reason: "사전만으로 굴린 짧은 궤적이 배우와 평가자의 학습 데이터가 됩니다." },
+  { from: "dream-exploit-model-bias", to: "dreamer-actor-critic-in-imagination", relation: "constrains", reason: "정책이 모델의 허점을 이용하는 위험이 상상 속 학습의 한계를 정합니다." },
+  { from: "latent-diffusion-bottleneck", to: "video-latent-token-budget", relation: "extends", reason: "이미지 잠재의 격자 압축에 시간 묶음 압축이 더해져 영상 토큰 수가 정해집니다." },
+  { from: "latent-patch-tokenization", to: "video-latent-token-budget", relation: "prerequisite", reason: "토큰 하나가 격자 한 칸이라는 패치 개념이 영상 토큰 수 계산의 출발입니다." },
+  { from: "video-latent-token-budget", to: "interactive-video-world-model-contract", relation: "constrains", reason: "길이에 제곱으로 느는 비용이 한꺼번에 만들기를 막아 차례로 내기를 택하게 합니다." },
+  { from: "action-conditioned-latent-dynamics", to: "interactive-video-world-model-contract", relation: "contrasts", reason: "같은 행동 조건 예측이어도 계획기가 소비하는 표현과 사람이 보는 픽셀은 목적이 다릅니다." },
+  { from: "diffusion-training-sampling-contract", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "잡음 제거를 여러 번 부르는 샘플링 구조에서 횟수를 줄이는 것이 실시간의 조건입니다." },
+  { from: "interactive-video-world-model-contract", to: "context-noise-augmentation-drift", relation: "produces", reason: "자기 출력을 입력으로 이어 먹는 구조가 뭉개짐 문제를 만듭니다." },
+  { from: "context-noise-augmentation-drift", to: "history-conditioning-training-regimes", relation: "extends", reason: "잡음 섞기는 입력 분포 차이를 줄이는 한 처방이고 자기 강제는 그 차이를 학습에서 없앱니다." },
+  { from: "interactive-video-world-model-contract", to: "latent-action-codebook", relation: "enables", reason: "키 기록이 없는 영상으로도 행동 조건을 학습하게 해 데이터 제약을 풉니다." },
+  { from: "history-conditioning-training-regimes", to: "stability-vs-persistence-claims", relation: "constrains", reason: "학습 방식은 안정을 높일 수 있어도 창 밖 기억을 만들지는 못하므로 두 주장을 나눠 읽어야 합니다." },
+  { from: "serving-latency-slo", to: "frame-deadline-vs-control-latency", relation: "contrasts", reason: "LLM의 지연 목표는 늦으면 느려지는 속도 지표이고 프레임 마감은 늦으면 끊기는 마감 지표라 같은 SLO 틀을 그대로 쓸 수 없습니다." },
+  { from: "frame-deadline-vs-control-latency", to: "denoise-passes-per-frame-workload", relation: "prerequisite", reason: "마감 시간이 정해져야 그 안에 프레임당 일의 양이 들어가는지 계산할 수 있습니다." },
+  { from: "kv-cache-decode-state", to: "finished-frame-kv-rolling-cache", relation: "extends", reason: "LLM의 확정된 토큰을 붙이는 캐시에서, 확정되는 시점이 잡음 제거가 끝난 프레임으로 바뀝니다." },
+  { from: "cyclic-kv-cache", to: "finished-frame-kv-rolling-cache", relation: "contrasts", reason: "앞을 버리며 굴리는 모양은 같지만 영상에서는 버린 프레임이 곧 기억을 잃는 순간입니다." },
+  { from: "denoise-passes-per-frame-workload", to: "finished-frame-kv-rolling-cache", relation: "prerequisite", reason: "스텝마다 캐시를 읽으므로 프레임당 읽는 양이 스텝 수에 비례합니다." },
+  { from: "finished-frame-kv-rolling-cache", to: "world-model-memory-outside-cache", relation: "enables", reason: "캐시가 앞을 버려야 하므로 버려진 것을 어디에 둘지 묻게 됩니다." },
+  { from: "denoise-passes-per-frame-workload", to: "session-pinned-gpu-per-stream", relation: "prerequisite", reason: "프레임당 계산 시간이 GPU 한 장에 받는 스트림 수를 정합니다." },
+  { from: "finished-frame-kv-rolling-cache", to: "session-pinned-gpu-per-stream", relation: "constrains", reason: "사용자마다 따로 큰 캐시를 쥐므로 세션을 한 GPU에 고정하게 됩니다." },
+  { from: "session-pinned-gpu-per-stream", to: "action-chunk-latency-overlap", relation: "contrasts", reason: "사람용 스트림은 프레임 마감이고 로봇 계획은 실행과 겹치는 행동 묶음 마감이라 필요한 GPU 수가 달라집니다." },
+  { from: "stability-vs-persistence-claims", to: "world-model-memory-outside-cache", relation: "prerequisite", reason: "안정과 기억을 구분해야 캐시 밖 기억이 왜 필요한지 읽힙니다." },
+  {
+    "from": "reconstruction-four-moves",
+    "to": "train-once-render-per-view",
+    "relation": "extends",
+    "reason": "네 일 가운데 장면 채우기와 다시 그리기의 비용 구조가 학습 한 번과 렌더 여러 번입니다."
+  },
+  {
+    "from": "reconstruction-four-moves",
+    "to": "scene-six-representations",
+    "relation": "prerequisite",
+    "reason": "저장하기가 무엇을 적어 두느냐를 알아야 여섯 방식의 차이가 읽힙니다."
+  },
+  {
+    "from": "scene-six-representations",
+    "to": "geometry-vs-appearance-storage",
+    "relation": "extends",
+    "reason": "여섯 방식을 모양을 저장하느냐 보이는 색을 저장하느냐의 두 무리로 묶습니다."
+  },
+  {
+    "from": "geometry-vs-appearance-storage",
+    "to": "reconstruction-four-generations",
+    "relation": "enables",
+    "reason": "세대가 바뀔 때 저장 방식이 기하에서 보이는 색으로 옮겨 간 것을 읽을 수 있습니다."
+  },
+  {
+    "from": "reconstruction-four-generations",
+    "to": "reconstruction-vs-generation",
+    "relation": "contrasts",
+    "reason": "복원 계열 세대와 지어내는 방식은 찍은 곳 밖에서 갈립니다."
+  },
+  {
+    "from": "pinhole-projection-division",
+    "to": "ray-ambiguity-same-pixel",
+    "relation": "extends",
+    "reason": "Z로 나누면 비율이 같은 점들이 같은 픽셀이라는 결론이 바로 나옵니다."
+  },
+  {
+    "from": "pinhole-projection-division",
+    "to": "camera-intrinsics-extrinsics",
+    "relation": "prerequisite",
+    "reason": "투영식의 f와 중심이 내부 값 K로 묶이고 나머지가 포즈입니다."
+  },
+  {
+    "from": "ray-ambiguity-same-pixel",
+    "to": "stereo-disparity-depth",
+    "relation": "enables",
+    "reason": "한 장에서 방향만 알 수 있으므로 광선을 하나 더 얻는 두 번째 카메라가 깊이를 되찾습니다."
+  },
+  {
+    "from": "camera-intrinsics-extrinsics",
+    "to": "stereo-disparity-depth",
+    "relation": "prerequisite",
+    "reason": "두 카메라의 간격 B와 같은 K를 알아야 시차식이 깊이를 줍니다."
+  },
+  {
+    "from": "stereo-disparity-depth",
+    "to": "depth-error-baseline",
+    "relation": "extends",
+    "reason": "시차식을 d로 미분하면 오차가 거리의 제곱에 비례한다는 근사가 나옵니다."
+  },
+  {
+    "from": "stereo-disparity-depth",
+    "to": "epipolar-constraint",
+    "relation": "enables",
+    "reason": "대응점 후보를 한 직선 위로 줄여 시차를 구하는 탐색을 가능하게 합니다."
+  },
+  {
+    "from": "stereo-disparity-depth",
+    "to": "scale-ambiguity",
+    "relation": "contrasts",
+    "reason": "간격과 거리를 함께 키워도 시차가 그대로라 시차식만으로는 크기가 정해지지 않습니다."
+  },
+  {
+    "from": "camera-intrinsics-extrinsics",
+    "to": "rotation-matrix-quaternion",
+    "relation": "extends",
+    "reason": "포즈의 회전 3 자유도를 적는 두 표기입니다."
+  },
+  {
+    "from": "radiance-field-function",
+    "to": "density-position-color-direction",
+    "relation": "extends",
+    "reason": "함수의 입력과 출력이 정해진 뒤 밀도와 색이 무엇을 보느냐의 설계가 따라옵니다."
+  },
+  {
+    "from": "radiance-field-function",
+    "to": "volume-rendering-alpha-compositing",
+    "relation": "enables",
+    "reason": "함수의 출력을 광선 위에서 픽셀 색으로 합치는 식이 있어야 사진과 비교할 수 있습니다."
+  },
+  {
+    "from": "volume-rendering-alpha-compositing",
+    "to": "transmittance-occlusion-weight",
+    "relation": "extends",
+    "reason": "합성식의 T와 α의 곱이 구간의 가중치이고 가려짐이 이 곱으로 처리됩니다."
+  },
+  {
+    "from": "transmittance-occlusion-weight",
+    "to": "render-and-compare-training",
+    "relation": "enables",
+    "reason": "렌더가 미분 가능해야 오차를 가중치까지 되돌릴 수 있습니다."
+  },
+  {
+    "from": "render-and-compare-training",
+    "to": "nerf-positional-encoding",
+    "relation": "constrains",
+    "reason": "좌표를 그대로 넣으면 학습이 뭉개진 그림에 머물러 인코딩이 필요합니다."
+  },
+  {
+    "from": "transmittance-occlusion-weight",
+    "to": "nerf-hierarchical-sampling",
+    "relation": "enables",
+    "reason": "가중치가 높은 곳을 알아야 두 번째 표본을 거기에 몰 수 있습니다."
+  },
+  {
+    "from": "render-and-compare-training",
+    "to": "nerf-failure-modes",
+    "relation": "contrasts",
+    "reason": "사진에 맞는 것과 공간에서 맞는 것의 차이가 실패 모습으로 나타납니다."
+  },
+  { from: "gaussian-splat-primitive-59-values", to: "gaussian-covariance-scale-rotation-factorization", relation: "prerequisite", reason: "조각의 59개 값 가운데 크기와 회전이 왜 따로 학습되는지가 공분산 분해의 이유입니다." },
+  { from: "gaussian-covariance-scale-rotation-factorization", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "분해로 얻은 Σ를 화면 공분산 Σ′로 옮기는 것이 투영 계산입니다." },
+  { from: "jacobian-matrix", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "투영의 선형 근사가 자코비안이라 화면 공분산 계산에 그대로 쓰입니다." },
+  { from: "spherical-harmonics-view-dependent-color", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 값 59개 중 48개가 구면 조화 색 계수라 크기의 대부분을 정합니다." },
+  { from: "gaussian-projection-screen-covariance", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "화면 타원에서 픽셀마다 α가 정해져야 합성을 할 수 있습니다." },
+  { from: "gaussian-splat-front-to-back-compositing", to: "gaussian-tile-radix-sort-rasterizer", relation: "prerequisite", reason: "합성이 순서에 민감해 정렬이 필요하고, 타일 정렬이 그 정렬을 싸게 합니다." },
+  { from: "gaussian-adaptive-density-control", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 수를 학습 중에 바꾸는 규칙이 장면 크기와 저장 크기를 정합니다." },
+  { from: "pointmap-per-pixel-3d-regression", to: "pairwise-pointmap-global-alignment-cost", relation: "prerequisite", reason: "점 지도가 쌍별로 적히기 때문에 여러 장에서 쌍을 한 좌표로 맞추는 비용이 생깁니다." },
+  { from: "pairwise-pointmap-global-alignment-cost", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "쌍을 맞추는 후처리를 없애려는 동기가 사진을 전부 한꺼번에 넣는 번갈아 어텐션입니다." },
+  { from: "vit-patch-sequence-contract", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "사진을 패치 토큰으로 자르는 계약이 번갈아 어텐션의 입력입니다." },
+  { from: "self-attention", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "프레임 안과 전체 어텐션은 토큰 집합을 달리한 셀프 어텐션입니다." },
+  { from: "frame-global-alternating-attention", to: "feedforward-init-then-bundle-adjustment", relation: "prerequisite", reason: "순전파가 낸 카메라와 점이 번들 조정의 초깃값이 됩니다." },
+  { from: "frame-global-alternating-attention", to: "feedforward-geometry-context-cost", relation: "constrains", reason: "전체 어텐션이 사진 수를 문맥 길이로 만들어 시간과 메모리를 제한합니다." },
+  { from: "relative-vs-metric-monocular-depth", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "픽셀당 가우시안의 깊이를 정하려면 상대 깊이를 3D로 올릴 척도 문제를 알아야 합니다." },
+  { from: "gaussian-splat-primitive-59-values", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "예측하는 가우시안 하나의 값과 크기가 가우시안 스플래팅 글의 조각입니다." },
+  { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수일 수 있다는 점과 크기·각도로 읽는 방법이 복소평면의 화살표에서 나옵니다." },
+  { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸의 확률 계산을 큐비트 하나의 복소 진폭 쌍으로 넓힙니다." },
+  { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭이 각도를 가질 수 있다는 정의가 있어야 두 진폭 사이의 각도가 다음 연산 뒤의 확률을 바꾼다는 설명이 성립합니다." },
+  { from: "relative-phase-visible-after-gate", to: "global-phase-invisible", relation: "contrasts", reason: "각도 가운데 두 진폭 사이의 차이는 보이고 둘에 함께 곱한 각도는 보이지 않는다는 대비입니다." },
+  { from: "global-phase-invisible", to: "bloch-sphere", relation: "enables", reason: "전역 위상을 빼야 자유도가 확률 비율과 상대 위상 둘만 남아 구 위의 두 각도로 그릴 수 있습니다." },
+  { from: "euclidean-norm", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭 크기의 제곱을 더해 1이 된다는 조건은 벡터의 길이를 1로 맞추는 것과 같습니다." },
+  { from: "bloch-sphere", to: "measurement-basis-change", relation: "enables", reason: "구 위에서 측정 축을 고르고 높이로 확률을 읽는 그림이 기저를 바꿔 재는 방법의 직관이 됩니다." },
+  { from: "measurement-basis-change", to: "measurement-state-update", relation: "extends", reason: "어느 축으로 재느냐가 꺼내는 정보를 정하고, 재고 나면 그 축 밖의 정보가 지워진다는 결과로 이어집니다." },
+  { from: "qubit-state-amplitude-pair", to: "multi-qubit-amplitude-table", relation: "extends", reason: "진폭 쌍으로 적던 큐비트 하나의 상태를 큐비트가 늘 때마다 칸이 두 배가 되는 표로 넓힙니다." },
+  { from: "multi-qubit-amplitude-table", to: "product-vs-entangled-test", relation: "prerequisite", reason: "표의 칸이 행과 열의 곱으로 채워지는지를 가르려면 네 칸 표의 정의가 먼저 필요합니다." },
+  { from: "product-vs-entangled-test", to: "bell-state-construction", relation: "enables", reason: "ad − bc로 얽힘을 가려낼 수 있어야 H와 CNOT이 만든 상태가 얽혔음을 확인할 수 있습니다." },
+  { from: "bell-state-construction", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 다른 쪽이 정해지는 상관을 따지려면 먼저 벨 상태가 있어야 합니다." },
+  { from: "measurement-state-update", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 표에서 해당 칸만 남는다는 측정 규칙이 벨 상태의 상관을 계산하는 바탕입니다." },
+  { from: "entanglement-vs-hidden-value-correlation", to: "entanglement-no-signaling", relation: "constrains", reason: "상관이 있어도 한쪽의 통계는 늘 반반이라는 사실이 즉시 신호 전달의 가능성을 막습니다." },
+  { from: "bell-state-construction", to: "no-cloning-theorem", relation: "contrasts", reason: "복사기가 중첩을 만나면 복사본 대신 벨 상태를 만들었다는 점에서 얽힘이 복제 실패의 모습으로 나타납니다." },
+  { from: "no-cloning-theorem", to: "quantum-teleportation", relation: "constrains", reason: "복제가 안 되므로 상태는 복사가 아니라 원본을 지우며 옮겨야 하고 그 방법이 텔레포테이션입니다." },
+  { from: "entanglement-no-signaling", to: "quantum-teleportation", relation: "constrains", reason: "보정 전의 받는 쪽 큐비트가 반반이라는 사실이 텔레포테이션이 빛보다 빠르지 않음을 보장합니다." },
+  { from: "linear-map-matrix", to: "quantum-gate-length-preserving-matrix", relation: "enables", reason: "게이트가 진폭 목록에 곱하는 행렬이라는 이해가 길이를 지키는 조건으로 이어집니다." },
+  { from: "quantum-amplitude-measurement", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "확률이 진폭 절댓값의 제곱이라는 모델이 게이트가 확률의 합을 지켜야 하는 이유입니다." },
+  { from: "quantum-gate-length-preserving-matrix", to: "quantum-controlled-gates-connectivity", relation: "extends", reason: "한 큐비트 행렬을 두 큐비트의 네 칸으로 넓힌 것이 CNOT입니다." },
+  { from: "quantum-gate-length-preserving-matrix", to: "reversible-computation-ancilla-uncompute", relation: "constrains", reason: "모든 게이트가 되돌릴 수 있어야 하므로 고전 함수를 입력을 남기는 형태로 다시 설계해야 합니다." },
+  { from: "quantum-controlled-gates-connectivity", to: "reversible-computation-ancilla-uncompute", relation: "enables", reason: "Toffoli가 고전 AND를 되돌릴 수 있게 만든 재료입니다." },
+  { from: "reversible-computation-ancilla-uncompute", to: "phase-kickback-oracle", relation: "prerequisite", reason: "위상 되차기의 판정 회로는 가역 계산으로 만든 f(x) 뒤집기입니다." },
+  { from: "quantum-gate-length-preserving-matrix", to: "clifford-t-gate-set", relation: "extends", reason: "유한한 게이트 집합으로 모든 연산을 근사하는 문제가 Clifford와 T의 구분을 낳습니다." },
+  { from: "quantum-amplitude-measurement", to: "quantum-interference-path-sum", relation: "prerequisite", reason: "진폭의 제곱이 확률이라는 모델 위에서 경로 진폭을 더한 합이 결과를 정합니다." },
+  { from: "quantum-interference-path-sum", to: "quantum-parallelism-measurement-limit", relation: "constrains", reason: "측정이 하나만 주는 한계를 넘는 길이 간섭이라는 점이 병렬성의 정확한 뜻을 정합니다." },
+  { from: "phase-kickback-oracle", to: "deutsch-jozsa-constant-balanced", relation: "enables", reason: "상수·균형 판별의 상자는 위상 되차기로 입력에 부호를 새깁니다." },
+  { from: "quantum-interference-path-sum", to: "deutsch-jozsa-constant-balanced", relation: "enables", reason: "마지막 H 뒤 0 칸의 진폭이 두 부호의 평균이라는 간섭이 판별을 만듭니다." },
+  { from: "deutsch-jozsa-constant-balanced", to: "bernstein-vazirani-hidden-string", relation: "extends", reason: "같은 회로에 약속만 바꿔 숨은 비트열을 읽습니다." },
+  { from: "bernstein-vazirani-hidden-string", to: "simon-xor-period", relation: "extends", reason: "한 칸에 모으던 간섭을 같은 출력을 내는 두 입력의 주기 구조로 넓힙니다." },
+  { from: "reversible-computation-ancilla-uncompute", to: "simon-xor-period", relation: "constrains", reason: "f를 보조 줄에 적고 비우는 가역 계산이 Simon 회로의 상자입니다." },
+  { from: "simon-xor-period", to: "oracle-query-model-gain", relation: "enables", reason: "질문 횟수의 지수 격차가 이 모형의 대표 사례입니다." },
+  { from: "quantum-parallelism-measurement-limit", to: "oracle-query-model-gain", relation: "contrasts", reason: "상태 안에 모든 값이 들어 있다는 것과 꺼낼 수 있다는 것의 간격이 모형 이득의 한계를 뜻합니다." },
+  { from: "discrete-fourier-transform", to: "qft-period-to-peaks", relation: "prerequisite", reason: "QFT는 같은 식의 이산 푸리에 변환을 큐비트 진폭에 거는 것이라 바늘 합의 의미를 먼저 알아야 합니다." },
+  { from: "quantum-amplitude-measurement", to: "qft-period-to-peaks", relation: "prerequisite", reason: "진폭이 더해지고 지워진 뒤 절댓값의 제곱이 확률이라는 규칙이 봉우리와 상쇄를 읽는 바탕입니다." },
+  { from: "qft-period-to-peaks", to: "qft-phase-offset-invariance", relation: "extends", reason: "봉우리 자리를 안 뒤에야 입력을 밀 때 부호만 바뀐다는 성질을 같은 8칸으로 확인할 수 있습니다." },
+  { from: "qft-period-to-peaks", to: "qft-circuit-gate-count", relation: "enables", reason: "출력의 바늘 구조를 알아야 큐비트마다 곱 꼴로 쪼개져 게이트가 n²개로 줄어듦을 설명할 수 있습니다." },
+  { from: "qft-circuit-gate-count", to: "quantum-phase-estimation", relation: "enables", reason: "역 QFT가 되차인 위상 패턴을 비트열로 바꾸므로 회로 구조가 위상 추정이 값을 읽는 쪽입니다." },
+  { from: "quantum-phase-estimation", to: "phase-estimation-precision-extra-qubits", relation: "extends", reason: "읽을 각도가 눈금에 떨어지지 않는 일반 경우의 확률이 정밀도 문제입니다." },
+  { from: "qft-period-to-peaks", to: "qft-readout-limit", relation: "constrains", reason: "봉우리를 만드는 변환이어도 결과 전체를 읽지 못하므로 쓰임이 봉우리가 적은 입력으로 제한됩니다." },
+  { from: "quantum-phase-estimation", to: "shor-order-finding-cryptography", relation: "enables", reason: "Shor의 주기 찾기는 U를 모듈러 곱셈으로 둔 위상 추정이라 이 글이 그 회로에서 값을 읽는 쪽을 설명합니다." },
+  { from: "quantum-phase-estimation", to: "continued-fraction-period-recovery", relation: "produces", reason: "위상 추정이 주는 m/Q가 s/r의 근사치이고 연분수가 그 분수에서 분모 r을 복원합니다." },
+  { from: "continued-fraction-period-recovery", to: "shor-register-size-n-squared", relation: "constrains", reason: "근처의 분수가 하나뿐이어야 복원이 유일하므로 레지스터 크기가 N² 이상이라는 조건이 붙습니다." },
+  { from: "continued-fraction-period-recovery", to: "shor-retry-and-base-failure", relation: "extends", reason: "복원 뒤에도 약분·홀수 주기·−1 때문에 실패할 수 있어 재시도 규칙이 필요합니다." },
+  { from: "shor-order-finding-cryptography", to: "shor-modular-exponentiation-cost-nesting", relation: "prerequisite", reason: "주기 찾기의 구조를 알아야 비용이 거듭제곱 회로에 쏠리는 이유를 읽을 수 있습니다." },
+  { from: "shor-modular-exponentiation-cost-nesting", to: "shor-resource-estimate-toffoli-table", relation: "extends", reason: "교재식 2n³에서 추정서의 수십억 개대로 내려오는 기법과 큐비트 맞바꿈을 읽습니다." },
+  { from: "shor-resource-estimate-toffoli-table", to: "quantum-logical-physical-resource-boundary", relation: "enables", reason: "논리 큐비트·Toffoli를 오류 정정과 장치 가정으로 물리 자원과 시간에 대응시키는 환산의 입력이 이 표입니다." },
+  { from: "shor-order-finding-cryptography", to: "shor-discrete-log-two-register-relation", relation: "extends", reason: "같은 주기 찾기를 인수분해에서 이산로그로 옮기면 레지스터가 둘이 됩니다." },
+  { from: "shor-modular-exponentiation-cost-nesting", to: "factoring-demo-size-not-progress", relation: "constrains", reason: "n³ 비용 구조가 작은 N에서는 나타나지 않으므로 시연의 크기를 진척의 지표로 읽을 수 없습니다." },
+  { from: "quantum-amplitude-measurement", to: "qubit-five-metrics", relation: "prerequisite", reason: "진폭과 측정이 무엇인지 알아야 결맞음이 깨지는 것이 의도하지 않은 측정이라는 설명을 읽을 수 있습니다." },
+  { from: "qubit-five-metrics", to: "gate-error-threshold-margin", relation: "extends", reason: "다섯 지표 중 오류율을 문턱과의 비로 바꾸면 방식 사이를 같은 눈금에 놓을 수 있습니다." },
+  { from: "qubit-five-metrics", to: "coherence-cycles-budget", relation: "extends", reason: "결맞음 시간은 주기로 나눠야 연산 횟수로 읽힙니다." },
+  { from: "qubit-five-metrics", to: "qubit-platform-tradeoffs", relation: "enables", reason: "지표 다섯으로 읽어야 여섯 방식의 강점과 병목이 같은 기준에서 보입니다." },
+  { from: "qubit-platform-tradeoffs", to: "fast-slow-clock-split", relation: "extends", reason: "방식마다 다른 한 주기를 두 부류로 묶으면 계산 시간과 위협의 모양이 갈립니다." },
+  { from: "qubit-five-metrics", to: "qubit-count-headline-questions", relation: "enables", reason: "다섯 지표가 기사에서 되물을 질문의 목록이 됩니다." },
+  { from: "ecc-syndrome-secded", to: "qec-repetition-parity-syndrome", relation: "contrasts", reason: "고전 해밍 신드롬은 비트를 직접 읽어 위치를 찾지만 양자는 값을 읽지 않고 패리티만 재서 위치를 찾습니다." },
+  { from: "quantum-amplitude-measurement", to: "qec-repetition-parity-syndrome", relation: "prerequisite", reason: "측정이 상태를 깨는 규칙을 알아야 값 대신 패리티를 재는 이유를 이해합니다." },
+  { from: "qec-repetition-parity-syndrome", to: "qec-bit-phase-two-error-types", relation: "constrains", reason: "비트 패리티만으로는 위상 뒤집힘을 못 보는 한계가 두 종류의 검사를 요구합니다." },
+  { from: "qec-bit-phase-two-error-types", to: "surface-code-lattice-checks", relation: "enables", reason: "두 종류의 검사를 평면에 깔아 이웃 게이트만으로 구현한 것이 표면 부호입니다." },
+  { from: "surface-code-lattice-checks", to: "surface-code-distance-matching", relation: "extends", reason: "격자 크기 d가 오류 줄의 길이와 고칠 수 있는 오류 수를 정합니다." },
+  { from: "surface-code-distance-matching", to: "qec-threshold-suppression-lambda", relation: "extends", reason: "거리를 키울 때 논리 오류가 얼마씩 나뉘는지가 억제 계수입니다." },
+  { from: "qec-threshold-suppression-lambda", to: "logical-qubit-overhead-not-constant", relation: "produces", reason: "목표 오류율과 Λ가 필요한 거리를 정하고 거리가 논리 큐비트 하나의 물리 큐비트 수를 정합니다." },
+  { from: "logical-qubit-overhead-not-constant", to: "quantum-logical-physical-resource-boundary", relation: "extends", reason: "논리 자원을 물리 큐비트로 옮기는 경계를 구체적인 거리·오류율 계산으로 채웁니다." },
+  { from: "surface-code-lattice-checks", to: "ftqc-lattice-surgery-joint-parity", relation: "enables", reason: "평면 이웃 연결의 표면 부호 패치끼리 검사를 켜서 합치는 방식이라 격자 구조가 있어야 수술이 정의됩니다." },
+  { from: "ftqc-lattice-surgery-joint-parity", to: "ftqc-transversal-gate-limit", relation: "contrasts", reason: "수술은 느리지만 이웃 연결만 쓰고 횡단 게이트는 한 주기에 끝나지만 블록을 겹쳐야 합니다." },
+  { from: "ftqc-transversal-gate-limit", to: "magic-state-gate-teleportation", relation: "constrains", reason: "한 부호의 횡단 게이트가 T를 못 만들므로 T는 매직 상태를 소비하는 방식으로 옮겨 갑니다." },
+  { from: "magic-state-gate-teleportation", to: "magic-state-distillation-cultivation", relation: "enables", reason: "소비할 상태의 품질이 낮으면 계산이 틀리므로 증류나 재배로 올려야 합니다." },
+  { from: "magic-state-distillation-cultivation", to: "magic-state-factory-throughput", relation: "produces", reason: "증류·재배를 돌리는 구역이 공장이고 그 출력이 소비 속도의 상한이 됩니다." },
+  { from: "magic-state-factory-throughput", to: "qec-decoder-backlog-reaction-time", relation: "extends", reason: "공장이 상태를 대도 소비 결과에 따른 분기는 디코더의 답을 기다려야 해 속도의 다른 한계가 생깁니다." },
+  { from: "resource-estimate-three-layers", to: "rsa-2025-estimate-physical-qubit-sum", relation: "enables", reason: "세 층으로 나눠야 897,864가 어느 층의 값에서 어떻게 나오는지 손으로 따라갈 수 있습니다." },
+  { from: "rsa-2025-estimate-physical-qubit-sum", to: "resource-estimate-qubit-time-product", relation: "extends", reason: "한 추정서의 큐비트와 시간을 알아야 추정서들의 변천을 곱으로 견줄 수 있습니다." },
+  { from: "resource-estimate-qubit-time-product", to: "resource-estimate-assumption-mismatch", relation: "constrains", reason: "곱으로 견줄 때도 가정이 같은 줄끼리만 견줄 수 있다는 조건이 붙습니다." },
+  { from: "resource-estimate-assumption-mismatch", to: "resource-requirement-vs-device-gap", relation: "enables", reason: "가정을 밝혀야 필요량과 장치를 자릿수로 견주는 일이 오해를 만들지 않습니다." },
+  { from: "resource-requirement-vs-device-gap", to: "migration-inequality-x-plus-y-over-z", relation: "produces", reason: "만나는 해를 모르는 간격은 연도 예측 대신 X+Y>Z로 전환 순서를 정하는 규칙을 요구합니다." },
+  { from: "pqc-standards-status-map", to: "pqc-standard-product-validation-timing", relation: "extends", reason: "표준의 상태를 안 뒤에는 그 표준이 제품과 인증 모듈까지 와 있는지를 따로 물어야 합니다." },
+  { from: "pqc-assumption-families", to: "pqc-key-signature-size-tradeoff", relation: "produces", reason: "계열이 기대는 문제의 모양이 공개키·서명·암호문의 크기를 정합니다." },
+  { from: "ml-kem-noise-cancellation", to: "pqc-assumption-families", relation: "extends", reason: "격자 한 계열의 동작을 안 뒤에 다섯 계열의 가정을 나란히 놓고 봅니다." },
+  { from: "pqc-assumption-families", to: "asymptotic-vs-concrete-security-reading", relation: "prerequisite", reason: "격자가 어떤 문제에 기대는지 알아야 그 문제를 푸는 새 알고리즘의 의미를 읽을 수 있습니다." },
+  { from: "asymptotic-vs-concrete-security-reading", to: "pqc-hedge-hybrid-agility-diverse-assumptions", relation: "enables", reason: "위협이 아니라고 읽은 뒤에도 가정이 영원하지 않다는 점이 세 가지 대비를 정당화합니다." },
+  { from: "kem-encapsulation-and-rejection", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "ML-KEM이 만드는 32바이트 공유 비밀과 캡슐이 하이브리드의 한쪽 입력이 됩니다." },
+  { from: "diffie-hellman-key-agreement-flow", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "X25519 같은 기존 키 교환의 공유 비밀이 다른 쪽 입력이 됩니다." },
+  { from: "tls13-hkdf-key-schedule", to: "hybrid-kex-concatenated-secrets", relation: "enables", reason: "TLS 1.3 키 유도가 핸드셰이크 기록을 해시에 넣어 쓰므로 비밀을 이어 붙이기만으로 결합할 수 있습니다." },
+  { from: "hybrid-kex-concatenated-secrets", to: "hybrid-key-share-byte-budget", relation: "produces", reason: "두 알고리즘의 값을 모두 실어야 하므로 key_share가 1,216과 1,120바이트로 커집니다." },
+  { from: "hybrid-key-share-byte-budget", to: "tls-hybrid-named-groups", relation: "extends", reason: "바이트 수는 그룹마다 다르고 번호와 비밀 순서와 함께 그룹 정의에 들어 있습니다." },
+  { from: "hybrid-key-share-byte-budget", to: "clienthello-packet-split", relation: "constrains", reason: "클라이언트 값 1,216바이트가 첫 메시지를 MSS 근처까지 키워 분할 여부를 가릅니다." },
+  { from: "hybrid-kex-concatenated-secrets", to: "ssh-hybrid-kex-default-and-warning", relation: "extends", reason: "같은 결합 원리를 SSH가 해시 방식으로 적용해 기본값과 경고까지 갔습니다." },
+  { from: "hybrid-kex-concatenated-secrets", to: "hybrid-protects-key-exchange-only", relation: "constrains", reason: "결합은 키 교환의 기밀성만 보장하므로 인증 쪽 경계가 따로 남습니다." },
+  { from: "post-quantum-signature-deployment", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "서명이 어떤 크기로 나오고 어디에 검증되는지를 알아야 핸드셰이크에서 몇 개가 실리는지 셀 수 있습니다." },
+  { from: "tls13-transcript-authentication", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "TLS 1.3의 핸드셰이크 서명(CertificateVerify)과 인증서 사슬이 서명 개수의 기준입니다." },
+  { from: "pq-handshake-signature-count", to: "pq-chain-byte-budget", relation: "produces", reason: "개수에 알고리즘별 서명·공개키 크기를 곱해 합계를 얻습니다." },
+  { from: "hybrid-key-share-byte-budget", to: "pq-chain-byte-budget", relation: "contrasts", reason: "키 교환 쪽 증가는 1,216바이트대이고 인증 쪽 증가는 그 열 배 넘는 14,724바이트라는 크기 차이가 인증 전환이 느린 한 이유입니다." },
+  { from: "pq-chain-byte-budget", to: "tcp-quic-first-flight-limits", relation: "constrains", reason: "합계가 전송의 시작 규칙(초기 창, QUIC 3배 한도)과 부딪히는 지점을 정합니다." },
+  { from: "hybrid-protects-key-exchange-only", to: "signature-no-retroactive-risk-but-deadline", relation: "extends", reason: "하이브리드가 키 교환만 지킨다는 경계에서 서명 쪽의 시급성과 기한이 다르다는 비대칭이 나옵니다." },
+  { from: "merkle-selective-opening", to: "merkle-tree-certificate-inclusion-proof", relation: "prerequisite", reason: "형제 해시로 루트를 다시 계산해 포함을 확인하는 방법이 인증서 증명의 바탕입니다." },
+  { from: "pq-chain-byte-budget", to: "merkle-tree-certificate-inclusion-proof", relation: "enables", reason: "서명 여럿의 바이트를 해시 경로 하나로 줄여야 한다는 요구에서 이 구조 변경이 나옵니다." },
+  { from: "shor-order-finding-cryptography", to: "migration-x-plus-y-inequality", relation: "prerequisite", reason: "Shor 알고리즘이 있어 해독 기계 도착 Z가 문제가 된다는 위협 배경이 부등식의 전제입니다." },
+  { from: "hybrid-kex-concatenated-secrets", to: "migration-x-plus-y-inequality", relation: "enables", reason: "하이브리드 키 교환은 소급 해독 위험을 지금 줄여 키 교환 쪽 X + Y를 먼저 맞추는 수단입니다." },
+  { from: "signature-no-retroactive-risk-but-deadline", to: "pqc-deadline-years-2030-2031-2035", relation: "extends", reason: "서명이 키 교환보다 한 해 뒤에 놓이는 순서를 소급 위험과 갱신 가능성의 차이와 함께 읽습니다." },
+  { from: "migration-x-plus-y-inequality", to: "pqc-deadline-years-2030-2031-2035", relation: "evaluates", reason: "기관의 해를 외우지 않고 Y를 거꾸로 세어 지금 시작해야 하는 이유로 읽게 해 줍니다." },
+  { from: "pqc-deadline-years-2030-2031-2035", to: "crypto-inventory-six-layers", relation: "prerequisite", reason: "기한에 맞춰 일을 나누려면 먼저 어디에 무엇이 있는지 알아야 하므로 목록 조사가 첫 일입니다." },
+  { from: "pq-chain-byte-budget", to: "crypto-agility-concrete-conditions", relation: "constrains", reason: "서명 2,420바이트와 공개키 1,312바이트가 고정 크기 칸을 넘는 것이 민첩성의 구체 조건 하나를 만듭니다." },
+  { from: "crypto-inventory-six-layers", to: "immutable-keys-first-migration", relation: "produces", reason: "목록의 하드웨어 층에서 갱신 불가능한 키가 나오고 그것이 일정의 맨 앞에 옵니다." },
+  { from: "crypto-agility-concrete-conditions", to: "migration-x-plus-y-inequality", relation: "optimizes", reason: "민첩성이 높을수록 전환 기간 Y가 줄어 같은 Z에서 합이 작아집니다." },
+  { from: "qkd-authenticated-device-boundary", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "extends", reason: "장치와 중계소의 신뢰 조건을 따지기 전에 거리가 키 속도를 얼마나 깎는지의 물리 상한이 먼저 깔립니다." },
+  { from: "qkd-fiber-loss-repeaterless-rate-bound", to: "qkd-twin-field-reach-vs-usable-rate", relation: "contrasts", reason: "직결 상한을 넘는 twin-field도 기록 거리의 키 속도는 낮아 상한과 기록을 함께 읽어야 합니다." },
+  { from: "qkd-fiber-loss-repeaterless-rate-bound", to: "qkd-trusted-node-key-exposure", relation: "enables", reason: "직결로는 먼 거리의 속도가 나오지 않아 구간을 나누는 선택이 생기고 그 이음매에 노드의 신뢰가 들어옵니다." },
+  { from: "qkd-trusted-node-key-exposure", to: "qkd-satellite-link-and-quantum-repeater", relation: "contrasts", reason: "위성은 대개 신뢰 노드이고 양자 중계기만 노드가 키를 알지 못하는 구조를 겨냥합니다." },
+  { from: "qkd-detector-blinding-attack", to: "qkd-protocol-vs-implementation-security", relation: "produces", reason: "장치가 모형 밖에서 동작하는 사례가 프로토콜 증명과 제품 보안을 따로 따져야 하는 근거가 됩니다." },
+  { from: "qkd-protocol-vs-implementation-security", to: "qkd-agency-positions-vs-pqc", relation: "constrains", reason: "구현 검증의 미성숙이 기관 입장의 이유 가운데 하나입니다." },
+  { from: "qubit-state-amplitude-pair", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "Q1의 진폭 쌍 표기가 있어야 게이트를 길이 보존 행렬로 읽습니다." },
+  { from: "multi-qubit-amplitude-table", to: "quantum-controlled-gates-connectivity", relation: "prerequisite", reason: "두 큐비트 진폭 표를 알아야 제어 게이트가 어느 칸을 바꾸는지 읽습니다." },
+  { from: "quantum-gate-length-preserving-matrix", to: "quantum-interference-path-sum", relation: "prerequisite", reason: "게이트 행렬이 진폭을 더하고 빼는 연산임을 알아야 경로 합 간섭을 읽습니다." },
+  { from: "quantum-interference-path-sum", to: "qft-period-to-peaks", relation: "prerequisite", reason: "경로 합 간섭이 QFT가 주기를 측정 봉우리로 모으는 원리입니다." },
+  { from: "qft-period-to-peaks", to: "continued-fraction-period-recovery", relation: "prerequisite", reason: "QFT의 봉우리 위치에서 연분수로 주기를 복원합니다." },
+  { from: "quantum-phase-estimation", to: "shor-modular-exponentiation-cost-nesting", relation: "prerequisite", reason: "위상 추정 틀 위에 모듈러 거듭제곱 회로의 비용 중첩이 놓입니다." },
+  { from: "gate-error-threshold-margin", to: "qec-threshold-suppression-lambda", relation: "prerequisite", reason: "물리 오류율과 문턱의 여유가 논리 오류 억제 계수 Λ를 정합니다." },
+  { from: "logical-qubit-overhead-not-constant", to: "rsa-2025-estimate-physical-qubit-sum", relation: "prerequisite", reason: "논리 큐비트 하나의 물리 비용이 구역마다 다르다는 이해가 합산 계산의 전제입니다." },
+  { from: "qec-decoder-backlog-reaction-time", to: "resource-estimate-assumption-mismatch", relation: "prerequisite", reason: "디코더 반응 시간 가정이 추정서마다 달라 같은 열로 비교하기 어렵습니다." },
+  { from: "no-cloning-theorem", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "prerequisite", reason: "신호를 복제해 증폭할 수 없으므로 광섬유 손실이 키 속도 상한을 만듭니다." },
+  { from: "quantum-teleportation", to: "qkd-satellite-link-and-quantum-repeater", relation: "prerequisite", reason: "텔레포테이션이 양자 중계기가 얽힘을 이어 붙이는 방법입니다." },
+  { from: "pqc-standards-status-map", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "어느 KEM이 최종 표준인지 알아야 결합할 대상을 고릅니다." },
+  { from: "pqc-key-signature-size-tradeoff", to: "pq-chain-byte-budget", relation: "prerequisite", reason: "서명·키 크기의 절충이 인증서 사슬 바이트 합계의 입력입니다." },
+  { from: "pqc-standards-status-map", to: "pqc-deadline-years-2030-2031-2035", relation: "prerequisite", reason: "표준 상태를 알아야 전환 기한의 대상 알고리즘을 정합니다." },
+  { from: "reconstruction-four-moves", to: "pinhole-projection-division", relation: "prerequisite", reason: "큰 그림의 네 일 중 카메라 자리 찾기가 핀홀 투영 계산으로 이어집니다." },
+  { from: "ray-ambiguity-same-pixel", to: "radiance-field-function", relation: "prerequisite", reason: "한 픽셀이 광선 위 어느 깊이인지 모호하다는 사실이 광선을 따라 적분하는 장 함수의 동기입니다." },
+  { from: "volume-rendering-alpha-compositing", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "NeRF의 알파 합성식을 가우시안이 앞에서 뒤로 순서대로 합성하는 방식으로 옮깁니다." },
+  { from: "camera-intrinsics-extrinsics", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "내부·외부 값으로 3D 가우시안을 화면의 타원으로 투영합니다." },
+  { from: "camera-intrinsics-extrinsics", to: "pointmap-per-pixel-3d-regression", relation: "prerequisite", reason: "픽셀별 3D 점은 카메라 좌표계 정의 위에서 읽습니다." },
+  { from: "scale-ambiguity", to: "relative-vs-metric-monocular-depth", relation: "prerequisite", reason: "한 장 사진의 크기 모호성이 상대 깊이와 미터 깊이를 구분하는 이유입니다." },
+  { from: "world-model-five-meanings-map", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "다섯 갈래 지도에서 조작 가능한 영상 생성이 어느 갈래인지 알아야 그 계약을 읽습니다." },
+  { from: "interactive-video-world-model-contract", to: "frame-deadline-vs-control-latency", relation: "prerequisite", reason: "상호작용 영상 계약이 프레임당 마감과 제어 지연 계산의 전제입니다." },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

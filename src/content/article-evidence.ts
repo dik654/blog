@@ -18126,6 +18126,36 @@ export const ARTICLE_EVIDENCE: Readonly<
       href: "https://arxiv.org/abs/2505.15917",
       note: "2025-05-21 v1 초록을 2026-10-09 확인. 잡음 있는 물리 큐비트 100만 개 미만·1주 미만, 최근접 정사각 격자·게이트 오류율 0.1%·표면 부호 주기 1 µs·반응 시간 10 µs 가정의 추정이며 실제 인수분해 실행이 아닙니다.",
     },
+    {
+      kind: "핵심 논문",
+      label: "Pinnacle 구조 · 2026 RSA-2048 qLDPC 추정",
+      href: "https://arxiv.org/abs/2602.11457",
+      note: "2026-12 확인한 초록(2026-02 제출, 2026-05 개정). 물리 큐비트 10만 개 미만은 저자 주장이며 시간과 디코더 범위는 초록에서 확인하지 못했습니다.",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Xue·Covey · 2026 모듈식 원자 추정",
+      href: "https://arxiv.org/abs/2605.03951",
+      note: "2026-12 확인한 초록(개정 2026-12-02). 약 50만 큐비트, 벨 쌍 10^5/s, 측정 1 ms 가정의 추정입니다.",
+    },
+    {
+      kind: "핵심 논문",
+      label: "Sharma·Lau · 조회표 공유 RSA-2048 회로",
+      href: "https://arxiv.org/abs/2611.08907",
+      note: "2026-12 확인한 초록(2026-11 제출, 11-27 개정). 논리 큐비트 1,450개·약 30억 Toffoli·약 2.7일은 표본 평가와 외삽에 기댄 추정입니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "NIST IR 8547 최종본 · 전환 지침",
+      href: "https://csrc.nist.gov/pubs/ir/8547/final",
+      note: "2026-12 확인. 2026-10-27 최종본 PDF 본문에서 2030·2035 문구, 행정명령 기한, ML-KEM-768 기본 권고, HQC FIPS 개발 중을 읽었습니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "격자 문제 양자 알고리즘 · 공개 저장소 설명문",
+      href: "https://github.com/anthropics/formal-math/tree/main/lattices",
+      note: "2026-12 확인. 저장소 설명문과 정리문만 읽었고 논문 본문과 외부 검토는 확인하지 못했습니다. 저자들은 결과가 점근적이며 현 매개변수에는 실용적이지 않다고 적습니다.",
+    },
   ],
   "crypto/ml-kem-and-noisy-equations": [
     {
@@ -18151,6 +18181,24 @@ export const ARTICLE_EVIDENCE: Readonly<
       label: "FIPS 203 최종본·정정 안내",
       href: "https://csrc.nist.gov/pubs/fips/203/final",
       note: "2026-10-04 확인. 정정표 파일은 접근 제한으로 직접 읽지 못했으며 정정 내용을 추측하지 않습니다.",
+    },
+    {
+      kind: "공식 규격",
+      label: "RFC 10024 · TLS 1.3 하이브리드 키 교환 그룹",
+      href: "https://www.rfc-editor.org/rfc/rfc10024.txt",
+      note: "2026-12 확인. 2026-08, Internet Standards Track. X25519MLKEM768의 key_share 1,216·1,120바이트를 본문에서 읽었습니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "NIST IR 8547 최종본",
+      href: "https://csrc.nist.gov/pubs/ir/8547/final",
+      note: "2026-12 확인. 2026-10-27 최종본 PDF에서 ML-KEM-768 기본 권고와 HQC 상태 문장을 읽었습니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "Module-LWE 양자 알고리즘 · 공개 저장소 설명문",
+      href: "https://github.com/anthropics/formal-math/tree/main/lattices",
+      note: "2026-12 확인. 정리문과 설명문만 읽었고 논문 본문·외부 검토·상수 c는 확인하지 못했습니다.",
     },
   ],
   "crypto/post-quantum-signatures": [
@@ -18183,6 +18231,18 @@ export const ARTICLE_EVIDENCE: Readonly<
       label: "FIPS 204 · 최신 정정 안내",
       href: "https://csrc.nist.gov/pubs/fips/204/final",
       note: "2026-07-31 정정 예정 항목 안내가 추가됐습니다. 정정표 파일은 접근 제한으로 직접 열지 못했으며 구체 정정 내용을 추정하지 않습니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "NIST · 추가 서명 공모 3라운드",
+      href: "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures",
+      note: "2026-12 확인. 후보 9종과 계열, HAWK 철회 표기를 읽었습니다. 3라운드 발표 일자는 페이지에 적혀 있지 않았습니다.",
+    },
+    {
+      kind: "공식 문서",
+      label: "NIST · SP 800-230 초안 공지",
+      href: "https://csrc.nist.gov/News/2026/nist-releases-draft-sp-800-230",
+      note: "2026-12 확인. 2026-04-13 초안 공개, 6종 매개변수, 키당 2^24 서명 상한, 범용 승인 아님을 읽었습니다. 최종본이 아닙니다.",
     },
   ],
   "crypto/quantum-key-distribution": [
@@ -18234,6 +18294,12 @@ export const ARTICLE_EVIDENCE: Readonly<
       label: "NSA QKD and Quantum Cryptography",
       href: "https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/",
       note: "NSS 관할 권고·장치·중계·가용성 범위로만 사용했습니다. 페이지의 오래된 NIST 표준화 진행 설명은 현재 상태 근거로 사용하지 않았습니다. 확인일 2026-10-04.",
+    },
+    {
+      kind: "공식 문서",
+      label: "영국 사이버보안센터 · 양자 네트워킹 백서",
+      href: "https://www.ncsc.gov.uk/whitepaper/quantum-networking-technologies",
+      note: "2026-12 확인. 2025-08-05 게시, 정부·군용 QKD 미지원, QKD가 인증을 제공하지 않는다는 문장과 양자 난수 원천 보증 연구 지지를 읽었습니다.",
     },
   ],
   "blockchain/eip4844-blob-fee": [
@@ -23485,5 +23551,258 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "NVIDIA 개발자 블로그 · Oracle의 RoCE 망 공동 글", href: "https://developer.nvidia.com/blog/oci-accelerates-hpc-ai-and-database-using-roce-and-nvidia-connectx/", note: "2026-12-24 확인. 전용 RoCE 망, ECN 기반 맞춤 DCQCN, 서버→ToR 한 방향 PFC, 작업별 세 프로필. 공급자와의 공동 글이며 실제 문턱 값은 비공개" },
     { kind: "공식 문서", label: "Broadcom · Jericho3-AI·Tomahawk 5 부하 분산·Velaga 글 (스케줄드 패브릭과 종단 스케줄 구분)", href: "https://www.broadcom.com/blog/cognitive-routing-in-the-tomahawk-5-data-center-switch", note: "이번 세션에서는 페이지가 열리지 않음(스크립트 렌더링). 앞선 조사 노트가 원문 전문을 읽은 내용을 따랐고 수치는 본문에 싣지 않음. VOQ·크레딧 세부는 BCM88800 설계 문서(2021)" },
     { kind: "공식 문서", label: "Arista · AI Networking 백서와 클러스터 부하 분산 보도자료", href: "https://www.arista.com/assets/data/pdf/Whitepapers/AI-Network-WP.pdf", note: "이번 세션에서는 열리지 않음. 앞선 조사 노트가 원문 전문을 읽은 내용을 따름: 규모별 권고(한 대·섀시 한 대), 하향 방향 한 링크 문제, 호스트 쪽 포트에만 ECN·PFC. 성능 수치는 조건 비공개라 싣지 않음" },
+  ],
+  "ai/batch-inference-lane-and-shared-pool": [
+    { kind: "공식 문서", label: "Claude Platform Docs · Batch processing", href: "https://platform.claude.com/docs/en/build-with-claude/batch-processing", note: "2026-12-24 확인(요약 도구로 읽고 본문을 검색해 대조). 표준 가격의 50%, 한 묶음 100,000건 또는 256MB, 대부분 1시간 안에 끝나지만 24시간이 만료, 결과 29일 보관, 만료 요청은 청구 없음, 수요에 따라 느려질 수 있음" },
+    { kind: "공식 문서", label: "OpenAI API docs · Batch", href: "https://developers.openai.com/api/docs/guides/batch", note: "2026-12-24 확인(요약 도구로 읽음). 50% 저렴, completion_window는 24h만, JSONL 입력, 묶음당 50,000건·200MB, 표준 한도와 별도 풀, 출력 순서가 입력과 다를 수 있음, 만료 때 끝난 응답은 유지되고 청구" },
+    { kind: "공식 문서", label: "Kueue · Cluster Queue", href: "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/", note: "2026-12-24 확인(요약 도구로 읽음). nominalQuota·borrowingLimit·lendingLimit·cohort, reclaimWithinCohort(Never·LowerPriority·Any), borrowWithinCohort, withinClusterQueue, queueingStrategy(StrictFIFO·BestEffortFIFO)" },
+    { kind: "공식 문서", label: "Kueue · Preemption", href: "https://kueue.sigs.k8s.io/docs/concepts/preemption/", note: "2026-12-24 확인(요약 도구로 읽음). 선점 후보 순서(빌려 쓰는 대기열, 낮은 우선순위, 최근 입장), Evicted·Preempted 상태 조건, Fair Sharing 전략. 쫓겨난 작업의 재대기는 이 쪽에 적혀 있지 않음" },
+  ],
+  "gpu/multi-cluster-gpu-queues": [
+    { kind: "공식 문서", label: "Kueue · MultiKueue", href: "https://kueue.sigs.k8s.io/docs/concepts/multikueue/", note: "2026-12-24 확인(요약 도구로 읽음). 관리·작업 클러스터 역할, AdmissionCheck·MultiKueueConfig·MultiKueueCluster, 흐름(할당량 예약 → 지명·복사 → 먼저 수락한 곳이 이김 → 나머지 삭제 → Job 생성 → 상태 동기화 → 완료 시 삭제), AllAtOnce 기본·Incremental 기본 묶음 3·5분·v0.19 순서 존중 기본, External, kubeconfig 출처(ClusterProfile·Secret·Path), 지원 Job 종류, 한계" },
+    { kind: "공식 문서", label: "Kueue · Cluster Queue", href: "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/", note: "2026-12-24 확인(요약 도구로 읽음). nominalQuota·borrowingLimit·lendingLimit, cohort, reclaimWithinCohort" },
+  ],
+  "ai/kv-cache-tiering-offload-vs-recompute": [
+    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24 확인(요약 도구로 읽음). 연결부 구현 목록, 스케줄러 쪽·워커 쪽 연결부, 오프로딩 연결부의 CPU 블록 크기·CPU 메모리 설정, 다중 연결부" },
+    { kind: "핵심 논문", label: "CacheGen · arXiv 2310.07240", href: "https://arxiv.org/abs/2310.07240", note: "2026-12-24 확인(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 이웃 token 차이값 분산 2.4~2.9배 감소, 층별 양자화, 조각 단위 선택과 텍스트 대체, 20 Gbps 이상 이득 감소. 크기 3.5~4.3배·지연 3.2~3.7배는 초록(저자 평가)" },
+    { kind: "핵심 논문", label: "LMCache · arXiv 2510.09665", href: "https://arxiv.org/abs/2510.09665", note: "2026-12-24 확인(초록만). 묶음 이동·겹침, 모듈형 연결부, 제어 API, 처리량 최대 15배(저자 평가), 문맥 자르기가 접두 적중률을 절반 안팎으로. 본문은 열지 않음" },
+    { kind: "핵심 논문", label: "Mooncake · arXiv 2407.00079", href: "https://arxiv.org/abs/2407.00079", note: "이번에 열지 않음. 저장소 계층 라우팅은 기존 분리 서빙 글이 소유하고 이 글은 링크만 함" },
+  ],
+  "ai/model-sleep-wake-and-load-time": [
+    { kind: "공식 문서", label: "vLLM Docs · Sleep Mode", href: "https://docs.vllm.ai/en/latest/features/sleep_mode/", note: "2026-12-24 확인(요약 도구로 읽음). 레벨 1(가중치를 CPU로, KV 버림)·레벨 2(가중치 버림), 태그별 깨우기, 90% 넘게 해제 가능, 제어 경로는 개발용 모드, 실험적 실행기 제약. 깨우는 시간 수치는 없음" },
+    { kind: "핵심 논문", label: "ServerlessLLM · arXiv 2401.14351", href: "https://arxiv.org/abs/2401.14351", note: "2026-12-24 확인(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 로딩 전용 형식, 다계층 로딩과 기법별 배율, 토큰만 옮기는 이전, 시작 시간 어림과 오차. 끝 3,000자는 못 읽음" },
+    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24 확인. KV 사본을 다시 쓰는 길의 근거(짝글과 공유)" },
+  ],
+  "gpu/gpu-node-failure-triage-and-ettr": [
+    { kind: "핵심 논문", label: "Meta · Revisiting Reliability in Large-Scale Machine Learning Research Clusters (arXiv 2410.21680 HTML 판)", href: "https://arxiv.org/html/2410.21680", note: "2026-12-24 본문 앞 10만 자까지 확인. ETTR 정의(생산 시간 ÷ 사용 가능 시계 시간), MTTF 반비례, 1,024 GPU 7.9시간·16,384 GPU 1.8시간·131,072 GPU 0.23시간, 문제 노드 40대(24+16)와 정확도 85% 이상, 512+ GPU 실패율 14%→4%, 하드웨어 고장 goodput 손실의 16%가 다른 작업 선점. ETTR 식 전체, 문제 노드 신호·문턱, 고장률 변동폭은 확인하지 못함(마지막 약 1.4만 자 미확인)" },
+    { kind: "핵심 논문", label: "ByteDance · ByteRobust: Robust LLM Training Infrastructure (arXiv 2509.16293 HTML 판)", href: "https://arxiv.org/html/2509.16293", note: "2026-12-24 본문 앞 10만 자까지 확인. 빠른 격리 우선·과잉 축출, 스택 묶기(다수 정상·소수 의심), 듀얼 페이즈 재현(TP·PP 고정, DP만 변경), 해결 비율 32.52·22.70·9.20·1.23%, 명시적 38,236건·암묵적 5,948건·작업 778,135건, 예비 노드 P99, 10.87배·11.04배, 매 스텝 체크포인트 0.9% 미만. 초록 기준 9,600 GPU 석 달 ETTR 97%. 마지막 약 2.3만 자와 해결 비율의 분모 범위는 확인하지 못함" },
+    { kind: "공식 문서", label: "NVIDIA · GPU Debug Guidelines: GPU Node Triage (r620)", href: "https://docs.nvidia.com/deploy/gpu-debug-guidelines/620/gpu-node-triage.html", note: "2026-12-24 확인. Xid 표(13·31·45·48·61·62·63·64·74·79·92·94·95·123)와 조건부 조치, 리셋 조건. 흐름도 그림 셋은 이미지라 읽지 못함. 문서는 사람이 읽는 절차서이며 자동 격리 규칙의 해석은 이 글의 것" },
+  ],
+  "gpu/gpu-fragmentation-bin-packing-and-scale-in": [
+    { kind: "공식 문서", label: "Kubernetes · Resource Bin Packing", href: "https://kubernetes.io/docs/concepts/scheduling-eviction/resource-bin-packing/", note: "2026-12-24 확인(앞 10만 자와 뒤쪽 읽기). MostAllocated·RequestedToCapacityRatio 설정 필드(scoringStrategy, resources의 name·weight, shape의 utilization·score), 기본 resources가 cpu·memory, 같은 shape가 모든 자원에 적용, 점수 예시와 식(100 − ((available−(requested+used))×100/available), 가중 평균). 예시는 intel.com/foo 등 가상의 확장 자원이고 GPU 예시는 없음, 반올림 규칙은 명시 없음" },
+    { kind: "공식 문서", label: "Kubernetes · ReplicaSet (축소와 Pod deletion cost)", href: "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/", note: "2026-12-24 확인(뒤쪽 6만 자 이후 읽기). 축소 순서 네 규칙(Pending·삭제 비용 낮은 것·복제본 많은 노드·더 최근, 같으면 무작위), controller.kubernetes.io/pod-deletion-cost 값 범위, 미설정 0, 베타(1.22부터), best-effort와 자주 갱신 금지 경고, 응용이 축소를 직접 제어하는 예" },
+    { kind: "공식 문서", label: "Kubernetes · Scheduler Configuration", href: "https://kubernetes.io/docs/reference/scheduling/config/", note: "2026-12-24 앞 10만 자 확인. NodeResourcesFit 점수 전략의 기본이 LeastAllocated라는 문장. 기본 점수 플러그인 가중치와 뒤쪽 약 1.4만 자는 확인하지 못함" },
+  ],
+  "ai/speculation-length-adaptation": [
+    { kind: "원 논문", label: "DSDE · arXiv 2509.01083", href: "https://arxiv.org/html/2509.01083", note: "2026-12-24 확인(HTML 판을 요약 도구로 읽음). 문제(고정 길이, 지각생), 신호(KL 발산 분산비 WVIR, 창 10·30, 가중치 0.85), 갱신식과 K_min=2, 배치 상한=평균, 평가(8×A100 80GB, 모델 쌍 둘, 데이터셋 8종, 128 프롬프트), 대표 수치와 상관, 한계. 표와 본문의 한 수치 불일치는 인용하지 않음" },
+    { kind: "공식 문서", label: "이 블로그 · vllm-spec-decode 동적 깊이 절", href: "/cs/ai/vllm-spec-decode#dynamic-policy", note: "vLLM의 동적 깊이가 배치 크기 조회표임을 고정한 소스에서 확인한 절" },
+  ],
+  "cloud/software-l4-balancer-internals": [
+    { kind: "원 논문", label: "Maglev: A Fast and Reliable Software Network Load Balancer (Google, NSDI)", href: "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf", note: "2026-12-24 확인(PDF 본문을 직접 풀어 읽음). 구조(ECMP, GRE, DSR), 연결표와 해시 표를 둘 다 두는 이유, 표 채우기 의사 코드와 7칸 예, 표 크기별 불균형(29.7·49.5, 10.3·12.3퍼센트), 커널 우회(커널 스택은 30퍼센트 미만), 패킷 스레드 배정, 100바이트 9.06Mpps와 1,500바이트 813Kpps. 수치는 저자 평가" },
+    { kind: "공식 문서", label: "Katran README", href: "https://raw.githubusercontent.com/facebookincubator/katran/main/README.md", note: "2026-12-24 확인(요약 도구로 읽음). XDP, IPIP와 DSR, 수정한 Maglev 해시, LRU 연결표, 요구 조건. 성능 수치와 기본 표 크기는 없음. 설계 문서 링크는 404" },
+    { kind: "공식 문서", label: "Cilium 문서 · BPF program types (XDP)", href: "https://docs.cilium.io/en/stable/reference-guides/bpf/progtypes/", note: "2026-12-24 확인(요약 도구로 읽음). XDP는 드라이버의 가장 이른 지점(skb 할당 전), 다섯 판정, XDP_TX로 분산기 구성" },
+    { kind: "공식 문서", label: "Linux kernel docs · AF_XDP", href: "https://docs.kernel.org/networking/af_xdp.html", note: "2026-12-24 확인(요약 도구로 읽음). XDP_REDIRECT로 사용자 공간 메모리에 보내는 길과 복사·제로 카피. 이 문서는 우회라는 표현을 쓰지 않음" },
+  ],
+  "isms-aml/sender-bound-tokens-dpop-mtls": [
+    { kind: "공식 명세", label: "RFC 9449 · OAuth 2.0 Demonstrating Proof of Possession (DPoP)", href: "https://www.rfc-editor.org/rfc/rfc9449", note: "2026-12-24 확인(요약 도구로 읽음, 전체 약 11만 자 중 앞 10만 자). 증명 JWT 머리·본문 값, 서버 검사(4.3), jkt 묶음(6.1), 소지자로 쓴 DPoP 토큰 거부(7.2), 재전송(11.1), 미리 만든 증명과 ath(11.2), 목적과 범위(2절)" },
+    { kind: "공식 명세", label: "RFC 8705 · OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens", href: "https://www.rfc-editor.org/rfc/rfc8705", note: "2026-12-24 확인(요약 도구로 읽음). cnf x5t#S256(3.1), 자원 서버의 대조와 401 invalid_token(3절), 핸드셰이크의 키 소유 증명, TLS 종료 지점 범위 밖(6.5), 인증서 교체와 토큰(6.3)" },
+    { kind: "공식 명세", label: "RFC 6750 · The OAuth 2.0 Authorization Framework: Bearer Token Usage", href: "https://www.rfc-editor.org/rfc/rfc6750", note: "2026-12-24 확인(요약 도구로 읽음). 소지자 토큰 정의(1.2), TLS 사용, 한 시간 이하 수명, 대상 한정(5절)" },
+  ],
+  "ai/world-model-five-meanings": [
+    { kind: "보충 읽기", label: "OpenAI · Video generation models as world simulators", href: "https://openai.com/index/video-generation-models-as-world-simulators/", note: "2024-02-15 기술 글. 영상 생성 모델을 키우는 것이 물리 세계의 범용 시뮬레이터로 가는 유망한 길이라는 문장. 조사 노트가 본문을 열어 확인, 이 글 작성 중에는 다시 열지 않음" },
+    { kind: "보충 읽기", label: "World Labs · Marble", href: "https://www.worldlabs.ai/blog/marble-world-model", note: "2025-11-12 발표 글. 가우시안 점 구름과 충돌용 메시를 내보내고 상호작용은 앞으로의 기회라고 적음. 발표 주장. 조사 노트가 열어 확인" },
+    { kind: "보충 읽기", label: "World Labs · RTFM", href: "https://www.worldlabs.ai/blog/rtfm", note: "2025-10-16 발표 글. 프레임마다 카메라 자세를 붙이고 세계가 움직이지 않는다는 제한을 스스로 밝힘. 발표 주장. 조사 노트가 열어 확인" },
+  ],
+  "ai/model-based-rl-imagination": [
+    { kind: "핵심 논문", label: "World Models (arXiv 1803.10122)", href: "https://arxiv.org/abs/1803.10122", note: "2026-12-24 초록 확인. 압축된 시공간 표현을 배우는 생성 모델과 작은 정책, 모델이 만든 꿈 안에서만 정책을 훈련해 실제 환경에 옮김. 조종기 크기와 탐색 방식은 열지 못함" },
+    { kind: "핵심 논문", label: "PlaNet (arXiv 1811.04551)", href: "https://arxiv.org/abs/1811.04551", note: "조사 노트가 초록 확인. 결정적·확률적 전이 성분과 여러 스텝 목표. 식과 손실 구성은 본문 미열람" },
+    { kind: "핵심 논문", label: "Dreamer (arXiv 1912.01603)", href: "https://arxiv.org/abs/1912.01603", note: "2026-12-24 초록 확인. 잠재 상상으로 행동을 배우고 학습된 가치의 해석적 기울기를 상상 궤적을 따라 역전파, 화면 입력 제어 과제 20개" },
+    { kind: "핵심 논문", label: "DreamerV2 (arXiv 2010.02193)", href: "https://arxiv.org/abs/2010.02193", note: "조사 노트가 초록 확인. 범주형 잠재, Atari 55개 게임에서 사람 수준 주장. 범주형 개수는 기억이라 쓰지 않음" },
+    { kind: "핵심 논문", label: "DreamerV3 (arXiv 2301.04104)", href: "https://arxiv.org/abs/2301.04104", note: "조사 노트가 본문 일부와 초록 확인. 값 크기 변환, 분포 차이 손실의 하한, 150개 넘는 과제를 설정 하나로" },
+    { kind: "핵심 논문", label: "IRIS (arXiv 2209.00588)", href: "https://arxiv.org/abs/2209.00588", note: "조사 노트가 초록 확인. 이산 토큰 위 트랜스포머 월드 모델, 사람 정규화 평균 1.046은 저자 평가" },
+    { kind: "핵심 논문", label: "DIAMOND (arXiv 2405.12399)", href: "https://arxiv.org/abs/2405.12399", note: "조사 노트가 초록 확인. 픽셀 확산 월드 모델, 같은 벤치마크 평균 1.46은 저자 평가. 조건 동일 여부는 확인하지 않음" },
+    { kind: "핵심 논문", label: "Dreamer 4 (arXiv 2509.24527)", href: "https://arxiv.org/abs/2509.24527", note: "2026-12-24 초록과 본문 일부 확인. 오프라인 데이터만으로 다이아몬드, 한 GPU 실시간, 맥락 192프레임·프레임당 공간 토큰 256, 철 곡괭이 29%·다이아몬드 0.7%. 초당 장면 수와 행동 표지 시간은 본문에서 찾지 못함" },
+  ],
+  "ai/interactive-video-world-models": [
+    { kind: "보충 읽기", label: "Genie 4 발표 글 (2026-10-27)", href: "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/", note: "2026-12-24 확인. 신뢰 시험자 미리보기, 글·키보드 입력, 길잡이 언어 모델 구조, 한계(물체 지속성 등). 해상도·프레임률·지속 숫자 없음" },
+    { kind: "보충 읽기", label: "Genie 모델 소개 페이지", href: "https://deepmind.google/models/genie/", note: "2026-12-24 확인. 구독자·API 조기 접근, 연속 상호작용 약 1분" },
+    { kind: "보충 읽기", label: "Genie 3 발표 글 (2025-08-05)", href: "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/", note: "2026-12-24 확인. 720p·초당 24장·몇 분 일관·시각 기억 약 1분, 글 사건, 한계 다섯 개" },
+    { kind: "원 논문", label: "Diffusion Models Are Real-Time Game Engines (arXiv 2408.14837)", href: "https://arxiv.org/abs/2408.14837", note: "2026-12-24 HTML 본문 확인. 20fps TPU 한 대, PSNR 29.4, 64프레임·64행동, 잡음 섞기 최대 0.7·10구간, 4스텝, 사람 평가 58·60퍼센트와 5~10분 뒤 50퍼센트, 과거 3초 한계" },
+    { kind: "원 논문", label: "Genie: Generative Interactive Environments (arXiv 2402.15391)", href: "https://arxiv.org/abs/2402.15391", note: "2026-12-24 초록 확인(약 110억 매개변수, 행동 표지 없는 학습). 코드북 8개·16프레임·초당 1장은 조사 노트의 본문 열람 기록에 근거" },
+    { kind: "원 논문", label: "Self Forcing (arXiv 2506.08009)", href: "https://arxiv.org/abs/2506.08009", note: "2026-12-24 초록 확인. 자기 출력과 KV 캐시로 학습, 영상 단위 손실, 굴러가는 KV 캐시, 1초 미만 지연 주장" },
+    { kind: "원 논문", label: "Matrix-Game 3.0 (arXiv 2604.08995)", href: "https://arxiv.org/abs/2604.08995", note: "2026-12-24 초록 확인. 720p 최대 40fps(50억 매개변수), 카메라 자세 기반 기억 검색" },
+    { kind: "원 논문", label: "LingBot-World 2.0 (arXiv 2607.07534)", href: "https://arxiv.org/abs/2607.07534", note: "2026-12-24 초록과 HTML 본문 확인. 720p 60fps 구동 주장, 증류판, 창 밖 영역은 다시 만들어진다는 한계 문장" },
+  ],
+  "ai/realtime-world-model-serving": [
+    { kind: "원 논문", label: "Training Agents Inside of Scalable World Models, Dreamer 4 (arXiv 2509.24527)", href: "https://arxiv.org/abs/2509.24527", note: "2026-12-24 HTML 본문 일부 확인. 프레임당 256 토큰(Minecraft), 192프레임 맥락, 동역학 모델 1.6B, 프레임당 순전파 4번, 데이터 20 FPS. 초당 프레임 수와 속도 표는 확인하지 못함" },
+    { kind: "원 논문", label: "Self Forcing (arXiv 2506.08009)", href: "https://arxiv.org/abs/2506.08009", note: "2026-12-24 앞 10만 자 확인. 굴러가는 KV 캐시, 어텐션 제한, 4스텝, H100 한 장 묶음 17.0장/초·0.69초, 한 장씩 8.9장/초·0.45초" },
+    { kind: "원 논문", label: "From Slow Bidirectional to Fast Autoregressive Video Diffusion Models, CausVid (arXiv 2412.07772)", href: "https://arxiv.org/abs/2412.07772", note: "2026-12-24 초록 확인. 50→4스텝 분포 맞추기 증류, 단일 GPU 9.4장/초" },
+    { kind: "원 논문", label: "DreamZero (arXiv 2602.15922)", href: "https://arxiv.org/abs/2602.15922", note: "2026-12-24 HTML 앞 10만 자 확인. 5.7초→150ms, GB200 두 장 7Hz, 표 1 배속, DiT 캐싱 16→4, 스텝 4→1 변형 350→150ms, VLA 20Hz 이상 서술" },
+    { kind: "원 논문", label: "LingBot-World 2.0 (arXiv 2607.07534)", href: "https://arxiv.org/abs/2607.07534", note: "2026-12-24 HTML 확인. 720p 60fps, 비동기 복원, 컨트롤 신호에 따른 캐시 조정, 안정과 기억 구분. GPU 수와 보간 기여 수치는 없음" },
+    { kind: "원 논문", label: "Matrix-Game 3.0 (arXiv 2604.08995)", href: "https://arxiv.org/abs/2604.08995", note: "2026-12-24 초록 확인. 5B 모델 720p 최대 40 FPS, 복원기 경량화와 양자화, 카메라 고려 기억 검색" },
+    { kind: "보충 읽기", label: "World Labs · RTFM (2025-10-16)", href: "https://www.worldlabs.ai/blog/rtfm", note: "2026-12-24 확인. 4K 60장/초는 10만 토큰/초 이상, 한 시간은 1억 토큰 이상(순진한 방식), 맥락 저글링, H100 한 장" },
+  ],
+  "ai/scene-3d-big-picture": [
+    {
+      "kind": "핵심 논문",
+      "label": "NeRF 논문",
+      "href": "https://arxiv.org/abs/2003.08934",
+      "note": "2026-12-24 HTML 판을 열어 학습 1~2일(V100), 렌더 약 30초, 약 5MB를 확인. 저자 평가"
+    },
+    {
+      "kind": "핵심 논문",
+      "label": "3D Gaussian Splatting 논문",
+      "href": "https://arxiv.org/abs/2308.04079",
+      "note": "2026-12-24 HTML 판의 Table 1(Mip-NeRF 360 장면: 48h·0.06 FPS·8.6MB 대 41m33s·134 FPS·734MB, A6000)과 가우시안 100만~500만 개 서술을 확인. 저자 평가"
+    },
+    {
+      "kind": "핵심 논문",
+      "label": "VGGT 논문",
+      "href": "https://arxiv.org/abs/2503.11651",
+      "note": "2026-12-24 초록의 입력(한 장~수백 장), 출력(카메라 값·점 지도·깊이 지도·3D 점 궤적), 1초 미만 주장을 확인. 방법·표는 열지 않음. 저자 주장"
+    },
+    {
+      "kind": "보충 읽기",
+      "label": "World Labs · Marble 발표 글",
+      "href": "https://www.worldlabs.ai/blog/marble-world-model",
+      "note": "2025-11-12 발표. 입력(글·이미지·영상·거친 3D 배치)과 내보내기(가우시안·메시·영상)를 2026-12-24에 확인. 제작사 주장, 이후 변경은 확인하지 못함"
+    }
+  ],
+  "ai/camera-geometry-triangulation": [
+    {
+      "kind": "보충 읽기",
+      "label": "핀홀 투영·평행 스테레오·에피폴라 제약·쿼터니언",
+      "href": "https://colmap.github.io/tutorial.html",
+      "note": "이 글의 식은 표준 컴퓨터 비전 내용을 직접 계산해 확인했다. 특정 논문을 인용하지 않았고 COLMAP 튜토리얼은 포즈를 영상만으로 구하는 파이프라인의 참고용으로만 두며 이 글에서 열어 확인하지 않았다"
+    }
+  ],
+  "ai/nerf-volume-rendering": [
+    {
+      "kind": "핵심 논문",
+      "label": "NeRF 논문",
+      "href": "https://arxiv.org/abs/2003.08934",
+      "note": "2026-12-24 HTML 판을 열어 망 구조, L = 10과 4, 광선 4096개, 표본 64 + 128, 학습 시간, 렌더 시간, 약 5MB, Table 1과 제거 실험, 합성식, 한계 문장을 확인. 저자 평가"
+    },
+    {
+      "kind": "공식 연구",
+      "label": "Google Research · Reconstructing indoor spaces with NeRF",
+      "href": "https://research.google/blog/reconstructing-indoor-spaces-with-nerf/",
+      "note": "2023-06-14. mip-NeRF 360 기반, DSLR 약 한 시간 촬영, SfM으로 카메라 값, 미리 렌더한 360도 영상 서빙을 2026-12-24에 확인. 공급자의 서술이고 2026년에도 같은 구성인지는 확인하지 못함"
+    }
+  ],
+  "ai/gaussian-splatting": [
+    { kind: "보충 읽기", label: "3D Gaussian Splatting 원 논문", href: "https://arxiv.org/abs/2308.04079", note: "2026-12-24 초록과 HTML 본문 확인. 표 1(Mip-NeRF 360), 밀도 조절 설정(0.0002, 100스텝, ÷1.6, 3000스텝, SH 1000스텝마다), 손실 λ=0.2, 한계(20GB, popping), 16×16 타일과 64비트 키, 한 번의 기수 정렬" },
+    { kind: "공식 문서", label: "원 구현 저장소 LICENSE.md", href: "https://github.com/graphdeco-inria/gaussian-splatting/blob/main/LICENSE.md", note: "2026-12-24 확인. 비상업 연구·평가용, 상업 이용은 사전 동의 필요. 코드와 장면 파일을 싣지 않은 근거" },
+    { kind: "공식 문서", label: "gsplat 저장소 LICENSE", href: "https://github.com/nerfstudio-project/gsplat/blob/main/LICENSE", note: "2026-12-24 확인. Apache License 2.0. 허용 라이선스 재구현의 예로 이름만 인용" },
+  ],
+  "ai/feedforward-3d-reconstruction": [
+    { kind: "보충 읽기", label: "VGGT 논문", href: "https://arxiv.org/abs/2503.11651", note: "2026-12-24 HTML 본문 확인(앞 100,000자). 번갈아 어텐션 24층, 카메라 토큰 1·레지스터 4, 약 12억 파라미터, 자세 정확도 표, 시간·메모리 표, 한계, A100 64장 9일, 깊이+카메라 대 점 헤드(ETH3D Chamfer 0.677 대 0.709)" },
+    { kind: "공식 문서", label: "VGGT 저장소 README", href: "https://github.com/facebookresearch/vggt", note: "2026-12-24 확인. 2025-07-29 VGGT-1B-Commercial(상업 가능, 군사 제외), 원래 체크포인트 비상업" },
+    { kind: "보충 읽기", label: "DUSt3R 초록", href: "https://arxiv.org/abs/2312.14132", note: "2026-12-24 초록 확인. 점 지도 회귀, 둘 넘는 사진에 전역 정렬" },
+    { kind: "보충 읽기", label: "π³ 초록", href: "https://arxiv.org/abs/2507.13347", note: "2026-12-24 초록 확인. 고정 기준 사진 없음, 순열 등변" },
+    { kind: "보충 읽기", label: "MapAnything 초록", href: "https://arxiv.org/abs/2509.13414", note: "2026-12-24 초록 확인. 선택 입력, 깊이·광선·포즈·미터 축척 계수" },
+    { kind: "보충 읽기", label: "Depth Anything 3 초록", href: "https://arxiv.org/abs/2511.10647", note: "2026-12-24 초록 확인. 일반 트랜스포머와 깊이·광선 목표, VGGT 대비 자세 44.3%·기하 25.1%(저자 벤치마크, 저자 주장)" },
+    { kind: "보충 읽기", label: "Depth Anything V2 초록", href: "https://arxiv.org/abs/2406.09414", note: "2026-12-24 초록 확인. 합성 이미지, 교사 확대, 가짜 정답 학생, 10배 넘게 빠름(저자 주장)" },
+    { kind: "공식 문서", label: "Depth Anything V2 저장소 README", href: "https://github.com/DepthAnything/Depth-Anything-V2", note: "2026-12-24 확인. 24.8M·97.5M·335.3M·1.3B, 소형만 Apache-2.0, 나머지 CC-BY-NC-4.0, 공개 모델은 상대 깊이" },
+    { kind: "보충 읽기", label: "pixelSplat 초록", href: "https://arxiv.org/abs/2312.12337", note: "2026-12-24 초록 확인. 사진 쌍 입력, 확률 분포에서 평균 뽑기, 렌더 2.5자릿수 빠름" },
+    { kind: "보충 읽기", label: "SHARP 초록", href: "https://arxiv.org/abs/2512.10685", note: "2026-12-24 초록 확인. 한 장, 1초 미만, 미터 축척, LPIPS 25~34%·DISTS 21~43% 감소(저자 보고)" },
+  ],
+  "quantum/qubit-amplitude-phase-measurement": [
+    { kind: "보충 읽기", label: "Wikipedia · Bloch sphere", href: "https://en.wikipedia.org/wiki/Bloch_sphere", note: "2026-12-24 확인(요약 도구로 읽음). 상태를 θ와 φ로 쓰는 식, 전역 위상을 제거하면 상대 위상만 의미가 있다는 서술, 표면은 순수 상태이고 안쪽은 혼합 상태. 1차 자료가 아니라 보충 읽기" },
+  ],
+  "quantum/entanglement-no-cloning-teleportation": [
+    { kind: "공식 문서", label: "IBM Quantum Learning · Quantum teleportation", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation", note: "2026-12-24 확인(요약 도구로 읽음). CNOT 뒤 H, 두 큐비트 측정, 고전 2비트, 반쪽의 결과가 1이면 X와 옮긴 큐비트의 결과가 1이면 Z, 네 결과 각 1/4" },
+    { kind: "보충 읽기", label: "Wikipedia · No-cloning theorem", href: "https://en.wikipedia.org/wiki/No-cloning_theorem", note: "2026-12-24 확인(요약 도구로 읽음). 내적 보존으로 겹침이 0 또는 1이어야 한다는 증명, 1982년 발표, 근사 복제 충실도 5/6. 1차 논문은 열지 못함" },
+  ],
+  "quantum/quantum-gates-and-reversible-circuits": [
+    { kind: "핵심 논문", label: "Ross·Selinger · Optimal ancilla-free Clifford+T approximation of z-rotations", href: "https://arxiv.org/abs/1403.2975", note: "2026-12-24 초록 확인. 보조 큐비트 없는 z회전의 오차 ε 근사에 T 약 3·log₂(1/ε)개. 원문 본문은 열지 않음" },
+    { kind: "핵심 논문", label: "Gottesman · The Heisenberg Representation of Quantum Computers", href: "https://arxiv.org/abs/quant-ph/9807006", note: "2026-12-24 초록만 확인. 안정자 상태 이야기만 있고 고전 효율적 시뮬레이션 정리 문장은 초록에 없어 본문에는 교과서 지식으로 적음" },
+  ],
+  "quantum/interference-and-first-quantum-algorithms": [
+    { kind: "보충 읽기", label: "Wikipedia · Deutsch–Jozsa algorithm", href: "https://en.wikipedia.org/wiki/Deutsch%E2%80%93Jozsa_algorithm", note: "2026-12-24 확인(요약 도구로 읽음). 결정적 고전 최악 2^(n−1)+1번, 오류를 허용하는 무작위 고전은 상수 번이면 오류 확률 1/2^k, 양자는 한 번. 원 논문은 열지 못함" },
+    { kind: "보충 읽기", label: "Wikipedia · Simon's problem", href: "https://en.wikipedia.org/wiki/Simon%27s_problem", note: "2026-12-24 확인(요약 도구로 읽음). 고전 하한 Ω(2^(n/2)), 양자 부분 회로를 약 n번 돌려 서로 독립인 y를 n−1개 모으고 y·s=0(mod 2)로 연립 방정식. 원 논문은 열지 못함" },
+  ],
+  "quantum/quantum-fourier-transform-and-phase-estimation": [
+    { kind: "원 논문", label: "Gidney, Ekerå · How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (arXiv:1905.09749)", href: "https://arxiv.org/abs/1905.09749", note: "2026-12-24 초록 확인. Shor 회로의 논리 큐비트·Toffoli 식과 장치 가정. QFT 게이트 수의 계산은 이 논문이 아니라 일반 구성의 직접 계산" },
+    { kind: "원 논문", label: "Shor · Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms (arXiv:quant-ph/9508027)", href: "https://arxiv.org/abs/quant-ph/9508027", note: "QFT를 주기 찾기에 쓰는 원 논문. 이 글은 원문 본문을 새로 읽지 않았고 8칸·T 게이트 예는 직접 계산함" },
+  ],
+  "quantum/shor-algorithm-circuit-and-cost": [
+    { kind: "원 논문", label: "Gidney · How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv:2505.15917)", href: "https://arxiv.org/abs/2505.15917", note: "2026-12-24 초록과 HTML 본문 앞쪽 약 절반(175,462자 중 100,000자) 확인. 100만 미만·1주 미만, 표 5의 Toffoli 6.5×10⁹·논리 1,399, 3.1절 덧셈 Toffoli n−1, 서론의 2019년 약 30억·2024년 약 2조 인용" },
+    { kind: "원 논문", label: "Gidney, Ekerå · How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (arXiv:1905.09749)", href: "https://arxiv.org/abs/1905.09749", note: "2026-12-24 초록 확인. 논리 큐비트 3n+0.002n·lg n, Toffoli 0.3n³+0.0005n³·lg n, 장치 가정. n=2,048 대입은 직접 계산" },
+    { kind: "원 논문", label: "Sharma, Lau · Shared Lookups and Lazy Residues (arXiv:2611.08907)", href: "https://arxiv.org/abs/2611.08907", note: "2026-12-24 초록만 확인(2026-11-06 제출, 11-27 개정). 1,450/2,050 논리 큐비트에 2.99×10⁹/1.35×10⁹ Toffoli, 샘플 8회 평가·외삽 한계는 저자가 적음. 독립 검토 확인 못함" },
+    { kind: "원 논문", label: "Shor · Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms (arXiv:quant-ph/9508027)", href: "https://arxiv.org/abs/quant-ph/9508027", note: "원 논문. N=21 연분수와 mod 7 이산로그 계산은 표준 구성을 직접 적용한 것이고 원문 본문은 새로 읽지 않음" },
+  ],
+  "quantum/qubit-hardware-metrics-and-platforms": [
+    { kind: "핵심 논문", label: "arXiv 2511.05465 · 98큐비트 이온 장치", href: "https://arxiv.org/abs/2511.05465", note: "2026-12-24 초록 확인. 98큐비트, 1큐비트 2.5×10⁻⁵, 2큐비트 7.9×10⁻⁴, 준비·측정 4.8×10⁻⁴, 바륨 이온 QCCD" },
+    { kind: "핵심 논문", label: "arXiv 2604.25987 · 중성 원자 2큐비트 게이트", href: "https://arxiv.org/abs/2604.25987", note: "2026-12-24 초록 확인. 99.854%, 손실 사후 선택 99.941%, 10시간 안정" },
+    { kind: "핵심 논문", label: "arXiv 2403.12021 · 원자 6,100개 배열", href: "https://arxiv.org/abs/2403.12021", note: "2026-12-24 초록 확인. 약 12,000 자리, 6,100개 넘게, 결맞음 12.6초" },
+    { kind: "핵심 논문", label: "arXiv 2503.14798 · 트랜스몬 수명", href: "https://arxiv.org/abs/2503.14798", note: "2026-12-24 초록 확인. 탄탈과 고저항 실리콘 기판, T1 최대 1.68 ms" },
+    { kind: "핵심 논문", label: "arXiv 2410.15590 · 300 mm 공정 스핀 큐비트", href: "https://arxiv.org/abs/2410.15590", note: "2026-12-24 초록 확인. 2큐비트 소자, 99% 초과, SPAM 99.9% 초과, T1 6.3 s, T2 메아리 803 µs" },
+    { kind: "핵심 논문", label: "arXiv 2404.17570 · 광자 플랫폼", href: "https://arxiv.org/abs/2404.17570", note: "2026-12-24 초록 확인. 99.98%, 99.50%, 99.22%, 99.72%, 손실 제외" },
+    { kind: "핵심 논문", label: "arXiv 2502.12252 · 위상 큐비트 로드맵", href: "https://arxiv.org/abs/2502.12252", note: "2026-12-24 초록 확인. 네 세대 장치 계획, 결과가 아닌 로드맵" },
+    { kind: "선행·비교 논문", label: "arXiv 2603.28846 · 256비트 타원곡선 추정서", href: "https://arxiv.org/abs/2603.28846", note: "2026-12-24 초록 확인. 빠른·느린 시계 구분, 초전도에서 분 단위·50만 미만 큐비트, 느린 시계 시간은 초록에 없음" },
+    { kind: "선행·비교 논문", label: "arXiv 2605.03951 · 원자 모듈형 추정서", href: "https://arxiv.org/abs/2605.03951", note: "2026-12-24 초록 확인. 약 50만 큐비트, 단일 모듈 대비 약 10% 길다는 상대값" },
+    { kind: "핵심 논문", label: "arXiv 2408.13687 · 표면 부호 문턱 아래 실험", href: "https://arxiv.org/abs/2408.13687", note: "2026-12-24 초록 확인. 한 주기 1.1 µs(이 글에서는 주기 값만 사용)" },
+  ],
+  "quantum/quantum-error-correction-surface-code": [
+    { kind: "핵심 논문", label: "arXiv 2408.13687 · 표면 부호 문턱 아래 실험", href: "https://arxiv.org/abs/2408.13687", note: "2026-12-24 초록 확인. Λ=2.14±0.02, 거리 7(101큐비트) 주기당 0.143%, 최고 물리 큐비트의 2.4배, 주기 1.1 µs, 거리 5 디코더 평균 63 µs, 반복 부호 거리 29까지" },
+    { kind: "선행·비교 논문", label: "arXiv 2505.15917 · RSA-2048 추정서", href: "https://arxiv.org/html/2505.15917", note: "2026-12-24 초록과 HTML 본문 앞 10만 자 확인. 0.1%, Toffoli 65억, d=25, 2(25+1)²=1,352, 10⁻¹⁵, 논리 1,537, 물리 897,864, 보관 약 430, 공장 6개" },
+    { kind: "핵심 논문", label: "arXiv 2308.07915 · qLDPC 고문턱 저부담 메모리", href: "https://arxiv.org/abs/2308.07915", note: "2026-12-24 초록 확인. 288개로 논리 12개, 물리 0.1%, 문턱 약 0.8%, 표면 부호는 약 3,000개. 거리는 초록에 없음" },
+    { kind: "핵심 논문", label: "arXiv 2610.24077 · 이온 색 부호 거리 3·5·7", href: "https://arxiv.org/abs/2610.24077", note: "2026-12-24 초록 확인. 5(+4/−2)×10⁻⁶, Λ=12(+3/−2), 논리 2큐비트 Clifford당 7×10⁻⁵, 저자 소속사 장치" },
+  ],
+  "quantum/fault-tolerant-gates-magic-states-decoders": [
+    { kind: "핵심 논문", label: "arXiv 1111.4022 · 격자 수술", href: "https://arxiv.org/abs/1111.4022", note: "2026-12-24 초록 확인. 평면 부호를 나누고 합치며 횡단 연산 없이 이웃 연결을 유지, 매직 상태 주입 포함 범용 계산" },
+    { kind: "핵심 논문", label: "arXiv 2409.17595 · 매직 상태 재배", href: "https://arxiv.org/abs/2409.17595", note: "2026-12-24 초록 확인. 10⁻³에서 2×10⁻⁹, 5×10⁻⁴에서 4×10⁻¹¹, 패치 하나, 격자 수술 CNOT과 비슷한 게이트 수" },
+    { kind: "선행·비교 논문", label: "arXiv 2505.15917 · RSA-2048 추정서", href: "https://arxiv.org/html/2505.15917", note: "2026-12-24 초록과 HTML 본문 앞 10만 자 확인. 6.5×10⁹ Toffoli, 12.07시간, 주기 1 µs, 반응 10 µs. 공장 개수는 읽지 못함" },
+    { kind: "핵심 논문", label: "arXiv 2408.13687 · 표면 부호 문턱 아래 실험", href: "https://arxiv.org/abs/2408.13687", note: "2026-12-24 초록 확인. 거리 5 실시간 디코더 평균 63 µs, 주기 1.1 µs, 100만 주기" },
+  ],
+  "quantum/reading-quantum-resource-estimates": [
+    { kind: "선행·비교 논문", label: "arXiv 2505.15917 · RSA-2048 추정서(2025-05)", href: "https://arxiv.org/html/2505.15917", note: "2026-12-24 초록과 HTML 본문 앞 10만 자 확인. 1,280×430, 131×1,352, 7×18, 897,864, 논리 1,537(본문)·1,399(표), 12.07시간, 9.2회, 4.96일. 뒷부분 75,000자는 읽지 않음" },
+    { kind: "선행·비교 논문", label: "arXiv 1905.09749 · 2019년 추정서", href: "https://arxiv.org/abs/1905.09749", note: "2026-12-24 초록 확인. 약 2,000만, 약 8시간, 0.1%·1 µs·10 µs, 평면 이웃 연결" },
+    { kind: "핵심 논문", label: "arXiv 2602.11457 · qLDPC 설계(2026-02)", href: "https://arxiv.org/html/2602.11457", note: "2026-12-24 초록과 본문 앞 10만 자 확인. 10만 미만, 한 달, 81개 처리 장치·약 100만·세 달(1 ms, 10⁻⁴), 실시간 디코더는 범위 밖(저자 주장)" },
+    { kind: "선행·비교 논문", label: "arXiv 2605.03951 · 원자 모듈식(2026-05)", href: "https://arxiv.org/abs/2605.03951", note: "2026-12-24 초록 확인. 약 50만, 벨 쌍 10⁵/초, 측정 1 ms, 단일 모듈보다 약 10% 더 걸림" },
+    { kind: "선행·비교 논문", label: "arXiv 2611.08907 · 조회표 공유(2026-11)", href: "https://arxiv.org/abs/2611.08907", note: "2026-12-24 초록 확인. 논리 1,450개 Toffoli 약 2.99×10⁹, 100만 미만·약 2.7일" },
+    { kind: "현장 자료", label: "한 공급자의 양자 로드맵 페이지", href: "https://www.ibm.com/roadmaps/quantum/", note: "2026-12-24 확인. 2029년 약 200큐비트·1억 게이트, 2033년 이후 약 2,000큐비트·10억 게이트를 목표로 적고 변경될 수 있다고 명시. 논리 큐비트인지는 미확인" },
+  ],
+  "crypto/pqc-standards-map-and-families": [
+    { kind: "공식 표준 안내", label: "NIST · Post-Quantum Cryptography 사업 페이지", href: "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography", note: "2026-12-24 확인(갱신 2026-12-14 표기). FIPS 203·204·205 2024-08 최종, Falcon 표준화 진행, HQC 선정, 추가 서명 공모" },
+    { kind: "공식 규격", label: "NIST IR 8547 · Transition to Post-Quantum Cryptography Standards", href: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "2026-12-24 PDF 본문 확인(최종 2026-10-27). 2030 사용 자제·2035 금지, ML-KEM-768 기본, HQC 선정·FIPS 개발 중·추가 KEM 계획 없음, Falcon 기반 FIPS 개발 중, 하이브리드와 FIPS 140, 보안 강도 표" },
+    { kind: "공식 표준 안내", label: "NIST · 추가 서명 3라운드", href: "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures", note: "2026-12-24 확인. 9종과 계열, HAWK 철회 표기. 날짜·크기는 페이지에 없음" },
+    { kind: "공식 표준 안내", label: "NIST · SP 800-230 초안 공지", href: "https://csrc.nist.gov/News/2026/nist-releases-draft-sp-800-230", note: "2026-12-24 확인. 2026-04-13 초안, 서명 2²⁴회 한정 6종, 범용 승인 아님, 의견 마감 2026-06-12" },
+    { kind: "공식 표준 안내", label: "NIST · SP 800-227", href: "https://csrc.nist.gov/pubs/sp/800/227/final", note: "2026-12-24 확인. 2025-09-18 최종, KEM 사용 권고" },
+    { kind: "공식 표준 안내", label: "NIST pqc-forum · New plan for FN-DSA(2026-09-28)", href: "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y/m/a11CmUsuBQAJ", note: "2026-12-24 확인. FIPS 206 팀의 고정소수점(키 생성 32.32, 서명 64.64) 단일 서명 절차 제안, 일정 없음" },
+    { kind: "공식 규격", label: "RFC 9881 · X.509 Algorithm Identifiers for ML-DSA", href: "https://www.rfc-editor.org/rfc/rfc9881.txt", note: "2026-12-24 확인(앞 100,000자). 2025-10 Standards Track, ML-DSA-44·65·87 크기 표" },
+    { kind: "공식 규격", label: "RFC 9909 · X.509 Algorithm Identifiers for SLH-DSA", href: "https://www.rfc-editor.org/rfc/rfc9909.txt", note: "2026-12-24 확인. 2025-12 Standards Track, SLH-DSA-SHA2-128s 32/7,856, 128f 서명 17,088, 256s 서명 29,792" },
+    { kind: "공식 규격", label: "RFC 9935 · X.509 Algorithm Identifiers for ML-KEM", href: "https://www.rfc-editor.org/rfc/rfc9935.txt", note: "2026-12-24 확인(앞 100,000자). 2026-03, ML-KEM-768 공개키 1,184·암호문 1,088" },
+    { kind: "공식 규격", label: "RFC 10024 · TLS 1.3 하이브리드 그룹", href: "https://www.rfc-editor.org/rfc/rfc10024.txt", note: "2026-12-24 확인. 2026-08 Standards Track, 세 그룹, X25519MLKEM768의 key_share 1,216·1,120바이트" },
+    { kind: "공식 문서", label: "Falcon · HQC · SQIsign · UOV 공식 사이트", href: "https://falcon-sign.info/", note: "2026-12-24 확인. Falcon-512 897/666, HQC-1·3·5 크기, SQIsign 1등급 83/200과 주기 수, UOV 소개문의 272 KB·43 KB. 사이트 값이며 표준 본문 대조는 하지 않음" },
+    { kind: "공식 코드 문서", label: "Module-LWE 양자 알고리즘 기계 검증 저장소(정리문)", href: "https://github.com/anthropics/formal-math/tree/main/lattices", note: "2026-12-24 확인. 정리문과 점근 결과·ML-KEM·ML-DSA 매개변수에는 실용적이지 않다는 저자 문장. 논문 본문과 독립 검토는 읽지 못함" },
+    { kind: "공식 브리핑", label: "미국 국가사이버국·국가안보국·사이버보안·인프라보안국 공동 성명(2026-12-02)", href: "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf", note: "2026-12-24 PDF 본문 확인. 즉각적이고 광범위한 위협은 아니라는 판단, 행정명령 14412 언급, 전환 가속 요구. 발견의 이름은 적지 않음" },
+    { kind: "직접 계산·예시", label: "키·서명 바이트 합, KEM 합, 정리문 대입 계산", note: "표준·공식 사이트의 값에서 손으로 계산. 보안 수준이 다른 알고리즘의 대략 비교이며 정리문 대입은 의미를 확정하지 않는 식 대입" },
+  ],
+  "crypto/hybrid-key-exchange-tls-ssh": [
+    { kind: "공식 규격", label: "RFC 10024 · PQ/T Hybrid Key Agreement Mechanisms for TLS 1.3", href: "https://www.rfc-editor.org/rfc/rfc10024.txt", note: "2026-12-24 확인. 2026-08, 표준 트랙. 세 그룹 번호와 클라이언트·서버 값 크기, 비밀을 잇는 순서, 권장 표시" },
+    { kind: "공식 규격", label: "RFC 9954 · Hybrid Key Exchange in TLS 1.3", href: "https://www.rfc-editor.org/rfc/rfc9954.txt", note: "2026-12-24 확인. 2026-07, 정보 제공용. 이어 붙이기, 고정 길이 조건, 병행 제안, ClientHello가 한 패킷보다 커질 수 있다는 문장" },
+    { kind: "공식 규격", label: "RFC 10042 · ML-KEM Hybrid Key Exchange for SSH", href: "https://www.rfc-editor.org/rfc/rfc10042.txt", note: "2026-12-24 확인. 2026-08, 정보 제공용. 방식 이름 셋, K = HASH(K_PQ || K_CL), 메시지 구조, 큰 메시지가 최소 패킷 크기를 넘을 수 있다는 언급" },
+    { kind: "공식 문서", label: "OpenSSH · Post-Quantum Cryptography", href: "https://www.openssh.org/pq.html", note: "2026-12-24 확인. 9.0 sntrup761x25519 기본, 9.9 mlkem768x25519 추가, 10.0 기본, 10.1 경고와 WarnWeakCrypto, 서명에는 소급 위험이 없다는 설명" },
+    { kind: "공식 규격", label: "NIST IR 8547 · Transition to Post-Quantum Cryptography Standards", href: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "2026-12-24 PDF 본문 확인. 2026-10 최종. 지금 녹음해 나중에 푸는 위협, 하이브리드의 정의와 허용, ML-KEM-768 기본 권고" },
+    { kind: "공식 규격", label: "RFC 9958 · Post-Quantum Cryptography for Engineers", href: "https://datatracker.ietf.org/doc/rfc9958/", note: "2026-12-24 데이터 트래커에서 번호·상태·날짜(2026-06, 정보 제공용)와 초록만 확인. 본문은 읽지 않음" },
+  ],
+  "crypto/pq-certificates-and-signature-size": [
+    { kind: "공식 규격", label: "RFC 9881 · X.509 Algorithm Identifiers for ML-DSA", href: "https://www.rfc-editor.org/rfc/rfc9881.txt", note: "2026-12-24 확인(앞 10만 자). 2025-10, 표준 트랙. 부록 B 표 2의 ML-DSA-44·65·87 공개키와 서명 크기" },
+    { kind: "공식 규격", label: "draft-ietf-plants-merkle-tree-certs · Merkle Tree Certificates", href: "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/", note: "2026-12-24 확인(앞 10만 자). 09판 2026-12-02, 작업 그룹 최종 검토, 만료 2027-06-05. 독립형·기준점 상대형, 포함 증명 길이 상한, 서론의 7,260·9,927바이트" },
+    { kind: "공식 규격", label: "RFC 10073 · Composite ML-DSA for X.509", href: "https://datatracker.ietf.org/doc/rfc10073/", note: "2026-12-24 번호·상태·초록만 확인. 2026-11, 표준 트랙. ML-DSA와 RSA·ECDSA·Ed25519·Ed448의 합성" },
+    { kind: "공식 규격", label: "RFC 9935 · X.509 Algorithm Identifiers for ML-KEM", href: "https://datatracker.ietf.org/doc/rfc9935/", note: "2026-12-24 번호·상태·초록만 확인. 2026-03, 표준 트랙" },
+    { kind: "공식 규격", label: "draft-ietf-tls-mldsa · Use of ML-DSA in TLS 1.3", href: "https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/", note: "2026-12-24 확인. 06판 2026-09-11, RFC 편집 대기열, 정보 제공용 예정" },
+    { kind: "공식 규격", label: "RFC 9000 · QUIC 8.1절", href: "https://www.rfc-editor.org/rfc/rfc9000.txt", note: "2026-12-24 확인(10만~20만 자 구간). 서버는 받은 양의 3배를 넘겨 보내지 못함, 클라이언트 첫 데이터그램 1,200바이트 이상" },
+    { kind: "공식 규격", label: "RFC 6928 · Increasing TCP's Initial Window", href: "https://www.rfc-editor.org/rfc/rfc6928.txt", note: "2026-12-24 확인. 2013-04, 실험적 문서. 식 min(10*MSS, max(2*MSS, 14600))" },
+    { kind: "공식 문서", label: "OpenSSH · Post-Quantum Cryptography", href: "https://www.openssh.org/pq.html", note: "2026-12-24 확인. 서명에는 지금 녹음해 나중에 푸는 위험이 없다는 설명" },
+    { kind: "공식 규격", label: "NIST IR 8547 · Transition to Post-Quantum Cryptography Standards", href: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "2026-12-24 PDF 본문 확인. 표준 서명 목록(ML-DSA·SLH-DSA·SP 800-208)과 인증서 발급·검증 절차 수정 필요성" },
+  ],
+  "crypto/pqc-migration-timelines-and-inventory": [
+    { kind: "공식 규격", label: "OMB M-26-15 · Execution of the Migration to Post-Quantum Cryptography", href: "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf", note: "2026-12-24 PDF 본문 확인(메모 날짜 2026-06-24, 행정명령 2026-06-22 인용). 2030-12-31 위험 완화, 다섯 국면, TLS 1.3 2030-01-02, 계획 제출 120일, 자동 목록·CBOM, 암호 민첩성, 하이브리드, 국가안보시스템 제외. 노트의 서명 2031-12-31과 CBOM 270일은 본문에서 확인되지 않음" },
+    { kind: "공식 규격", label: "NIST IR 8547 · Transition to Post-Quantum Cryptography Standards", href: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf", note: "2026-12-24 PDF 본문 확인. 2026-10 최종. RSA·ECDSA·EdDSA·ECDH·MQV 2030년 이후 사용 자제와 2035년 이후 금지, 고가치 시스템의 이른 기한 불변, NSM-10의 2035 목표, 승인 서명 목록, 지원 못 하는 시스템 교체 우선" },
+    { kind: "공식 문서", label: "NCSC · Timelines for migration to post-quantum cryptography", href: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines", note: "2026-12-24 확인. 2025-03-20 1.0판(페이지 수정일 2026-08-03). 2028 조사·평가·초기 계획, 2031 가장 우선인 전환, 2035 전부, 조사는 정식 자산 대장이 아니어도 됨" },
+  ],
+  "crypto/qkd-distance-nodes-and-device-attacks": [
+    { kind: "원 논문", label: "Pirandola 외 · Fundamental Limits of Repeaterless Quantum Communications", href: "https://arxiv.org/abs/1510.08863", note: "2026-12-24 확인(초록과 본문 PDF 일부). 손실 채널의 비밀 키 용량 K=−log₂(1−η), 높은 손실에서 약 1.44η, 그림이 0.2 dB/km 가정" },
+    { kind: "원 논문", label: "twin-field QKD 1,002 km 광섬유 실험", href: "https://arxiv.org/abs/2303.15795", note: "2026-12-24 확인(초록만). 점근 키 속도 펄스당 9.53×10⁻¹², 유한 길이 952 km에서 8.75×10⁻¹², 시스템 잡음 약 0.02 Hz" },
+    { kind: "원 논문", label: "위성-지상 QKD 실험(저궤도 위성, 최대 1,200 km)", href: "https://arxiv.org/abs/1707.00542", note: "2026-12-24 확인(초록만). 1 kHz 초과 키 속도, 같은 길이 광섬유보다 최대 20자릿수 효율" },
+    { kind: "원 논문", label: "초소형 위성과 이동식 지상국의 실시간 QKD", href: "https://arxiv.org/abs/2408.10994", note: "2026-12-24 확인(초록만). 탑재체 약 23 kg, 지상국 약 100 kg, 한 번 통과에 최대 59만 비트" },
+    { kind: "원 논문", label: "상용 QKD 장치 검출기를 밝은 빛으로 제어한 실험", href: "https://arxiv.org/abs/1008.4593", note: "2026-12-24 확인(초록만). 상용 두 종에서 흔적 없이 전체 키 획득, 눈사태 광다이오드를 쓰는 대부분의 시스템에 해당할 것이라고 저자가 적음" },
+    { kind: "공식 보안 권고", label: "영국 국가사이버보안센터 · Quantum networking technologies", href: "https://www.ncsc.gov.uk/whitepaper/quantum-networking-technologies", note: "2026-12-24 확인. 2025-08-05 게시, 2026-04-10 수정. 정부·군용 QKD 미지원, QKD 단독 의존 지양, 인증 비제공, 통합 복잡성과 공격 면" },
+    { kind: "공식 보안 권고", label: "독일 연방정보보안청 · QKD 입장문(4개국 기관) 안내 페이지", href: "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html", note: "2026-12-24 확인(소개 페이지만). 2024-01-26 공동 입장문이라는 사실. PDF 본문은 읽지 못함" },
+    { kind: "보충 읽기", label: "중국과학원 보도자료 · 중계기 요소와 장치 독립 QKD 100 km 초과", href: "https://english.cas.cn/newsroom/headlines/202602/t20260212_1150828.shtml", note: "2026-12-24 확인(보도자료만, 2026-02-11자). 키 속도와 오류율 없음. 두 논문 원문은 열지 못함" },
+    { kind: "직접 계산·예시", label: "손실 표, 속도 상한, 7시간, 8비트 노드 예, 8회차 표", note: "설명용 가정(펄스율 10억/초, 0.2 dB/km)에서 손으로 계산한 값이며 장비 측정값이 아님" },
   ],
 };

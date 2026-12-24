@@ -119,4 +119,28 @@ export const BALANCING_CARDS: readonly MapCard[] = [
       },
     },
   },
+  {
+    id: "consistent-hash-lb",
+    layer: "balancing",
+    kind: "원리",
+    concept: "Maglev 해시 표",
+    question: "분산기를 여러 대로 늘려도 서버 하나가 빠질 때 연결이 거의 안 흔들리게 하려면?",
+    aliases: ["Maglev 해시는 어떻게 표를 채워?", "consistent hashing과 Maglev는 무엇이 달라?", "분산기끼리 상태를 나누지 않고 같은 서버를 고르려면?"],
+    prereq: ["l4-vs-l7"],
+    deeper: [
+      { label: "소프트웨어 L4 분산기 내부: 서버마다 선호하는 칸의 순서", href: "/cs/cloud/software-l4-balancer-internals#maglev-table" },
+    ],
+    owners: ["maglev-hash-lookup-table"],
+    tiers: {
+      basic: {
+        text: "서버마다 선호하는 칸의 순서를 만들고, 서버들이 돌아가며 비어 있는 선호 칸 하나씩을 차지해 크기 소수 M짜리 표를 채웁니다. 서버별 칸 수가 최대 하나 차이라 고르고, 같은 서버 목록과 해시만 있으면 어느 분산기가 만들어도 표가 같아 상태를 나눌 필요가 없습니다.",
+      },
+      easy: {
+        text: "M=7에 서버 A·B·C이면 표는 B, A, B, A, C, C, A(A 3칸, B 2칸, C 2칸)입니다. B를 빼면 A, A, A, A, C, C, C가 되어 B의 두 칸에 더해 한 칸이 더 바뀌어 7칸 중 3칸이 바뀌지만, 남은 서버의 칸 수는 4와 3으로 고릅니다.",
+      },
+      deep: {
+        text: "링 위의 일관 해시나 서버별 점수 방식(Rendezvous)은 서버가 빠져도 남은 서버의 칸이 안 바뀌지만 칸 수가 고르지 않습니다. 논문의 서버 1,000대 실험(저자 평가)에서 표가 65,537칸이면 이 두 방식은 서버를 29.7%와 49.5% 더 확보해야 하고, 655,373칸이면 10.3%와 12.3%입니다. Maglev는 흔들림을 조금 내주고 고른 분산을 택하며, 이미 맺은 연결은 연결표가 지킵니다.",
+      },
+    },
+  },
 ];

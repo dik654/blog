@@ -95,6 +95,16 @@
     "link-flap-kills-training",
     "ethernet-which-layer-open",
     "spray-who-reorders",
-    "scheduled-fabric-credit"
+    "scheduled-fabric-credit",
+    "model-swap-cost",
+    "spec-length",
+    "kv-offload",
+    "transfer-vs-recompute",
+    "gpu-fragmentation",
+    "multi-cluster-dispatch",
+    "gpu-failure-triage",
+    "ettr",
+    "batch-lane",
+    "realtime-world-model"
   ]
 }

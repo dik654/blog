@@ -96,7 +96,7 @@ export default function Article() {
             ["멀리 떨어진 장치의 결과가 미리 정한 답으로 설명되는지 검사", "Bell 부등식은 측정 선택이 독립적이고 측정 중 답을 주고받지 않는 조건에서 그런 상관관계의 한계를 나타냅니다."],
           ].map(([role, name]) => <div key={role} className="py-4"><dt className="font-semibold">{role}</dt><dd className="mt-2 text-sm leading-7">{name}</dd></div>)}
         </dl>
-        <p className="leading-8">측정 확률의 기초는 <Link className="underline" to="/cs/crypto/quantum-computing-and-cryptographic-risk#names">진폭과 측정</Link>에서 이어집니다. 여기서는 두 기저의 결과가 절반씩 갈린다는 조건을 사용합니다.</p>
+        <p className="leading-8">측정 확률의 기초는 <Link className="underline" to="/cs/crypto/quantum-computing-and-cryptographic-risk#names">진폭과 측정</Link>에서 이어집니다. 여기서는 두 기저의 결과가 절반씩 갈린다는 조건을 사용합니다. 진폭과 측정은 <Link className="underline" to="/cs/quantum/qubit-amplitude-phase-measurement">큐비트 하나의 진폭·위상·측정</Link>에서, 벨 상태와 상관 측정은 <Link className="underline" to="/cs/quantum/entanglement-no-cloning-teleportation#measure">얽힘 글의 6절</Link>에서 손으로 따라갑니다. 복제할 수 없어 신호를 증폭할 수 없다는 점은 <Link className="underline" to="/cs/quantum/entanglement-no-cloning-teleportation#clone">복제 불가</Link> 절에 있습니다.</p>
         <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-300">이제 남은 6비트의 차이를 실제 공개 메시지로 고쳐 봅니다.</p>
       </section>
       <section id="mechanism" data-teach-level="4" className="scroll-mt-20">
@@ -214,11 +214,13 @@ export default function Article() {
         <div id="paper-mdi" className="scroll-mt-20"><CitationBlock source="Lo·Curty·Qi · Measurement-device-independent quantum key distribution" citeKey={5} href="https://arxiv.org/abs/1109.1473">2012 원 논문. 측정소에 대한 신뢰 제거와 양끝 광원 가정을 구별합니다.</CitationBlock></div>
         <div id="paper-di" className="scroll-mt-20"><CitationBlock source="Zhang 외 · A device-independent quantum key distribution system for distant users" citeKey={6} href="https://www.nature.com/articles/s41586-022-04891-y">2022 실험 논문의 DIQKD protocol 가정 목록을 확인했습니다. 논문의 점근적 키율을 유한 블록의 실제 산출 키율로 옮기지 않습니다.</CitationBlock></div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">셋째는 운영 경로입니다. 손실·잡음·시간 동기·검출 효율에 따라 남는 기록이 줄어듭니다. 거리를 늘릴 때 중간 지점에서 키를 받아 다시 전달하는 신뢰 중계 방식을 쓰면 그 지점의 보안도 필요합니다. 이는 키를 알 필요가 없는 MDI 측정소와 역할이 다릅니다. 신호나 대화를 막는 공격은 통신을 중단시킬 수 있습니다.</p>
+          <p className="leading-8">셋째는 운영 경로입니다. 손실·잡음·시간 동기·검출 효율에 따라 남는 기록이 줄어듭니다. 광섬유가 1 km마다 0.2 dB를 잃는다고 가정하면(통상적 값) 100 km에서 빛의 1%, 200 km에서 0.01%만 도착하고 양자 신호는 복제할 수 없어 중간에서 증폭하지도 못합니다. 거리를 늘릴 때 중간 지점에서 키를 받아 다시 전달하는 신뢰 중계 방식을 쓰면 그 지점의 보안도 필요합니다. 이는 키를 알 필요가 없는 MDI 측정소와 역할이 다릅니다. 신호나 대화를 막는 공격은 통신을 중단시킬 수 있습니다.</p>
           <p className="leading-8">미국 NSA는 위에서 본 장치와 운영의 한계를 들어 국가안보시스템인 NSS에 QKD를 권고하지 않는다고 설명합니다. 장치 검증과 신뢰 중계, 비용, 서비스 거부가 주요 쟁점입니다.</p>
+          <p className="leading-8">영국 사이버보안센터도 2025-08 백서에서 정부·군 용도의 QKD를 지원하지 않으며 양자내성암호를 권고한다고 적었고, 백서는 QKD가 인증을 제공하지 않는다는 점을 이유로 듭니다(2026-12 기준. 페이지 메타 정보의 수정 일자는 2026-04-10). 같은 백서는 양자 난수 발생기의 원천 보증 연구는 지지합니다.</p>
           <p className="leading-8">이 의견은 NSS의 조달·운영에 관한 것이므로 모든 국가·용도에 적용되는 금지로 읽을 수는 없습니다. 같은 페이지의 오래된 NIST 표준화 진행 설명은 현재 상태의 근거로 쓰지 않습니다.</p>
         </div>
         <CitationBlock source="NSA · QKD and Quantum Cryptography" citeKey={7} href="https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/">2026-10-04 확인. NSS 대상 결론과 구현·신뢰 중계·가용성 한계에 한정해 읽었습니다.</CitationBlock>
+        <CitationBlock source="영국 사이버보안센터 · 양자 네트워킹 백서" citeKey={9} href="https://www.ncsc.gov.uk/whitepaper/quantum-networking-technologies">2026-12 확인. 2025-08-05 게시, 정부·군용 QKD 미지원, QKD가 인증을 제공하지 않는다는 문장과 양자 난수 원천 보증 연구 지지를 읽었습니다.</CitationBlock>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">마지막은 상대 인증입니다. ITU-T X.1711은 2026년 3월 승인된 권고(ITU 권고 목록의 판 표기 03/26 기준, 승인 일자는 확인하지 못함)이며 §7.2.2는 공개 대화의 출처와 무결성 확인을 요구합니다. 미리 공유한 키로 메시지를 인증하거나, 양자내성 서명으로 상대를 인증할 수 있습니다. 후자를 택하면 인증에는 해당 서명의 계산상 가정이 들어갑니다. 키 생성 장치만으로 모든 보안이 정보이론적으로 보장되는 것은 아닙니다.</p>
           <p className="leading-8">인증용 비밀을 소비하는 방식에서는 다음 실행에 남겨 둘 몫도 고려합니다. 키를 얻은 뒤에는 암호화 알고리즘·키 보관·재사용 방지·삭제가 필요합니다. QKD가 응용 데이터의 암호화나 공개 서명 자체를 대신하지는 않습니다.</p>

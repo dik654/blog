@@ -126,4 +126,55 @@ export const SERVER_CARDS: readonly MapCard[] = [
       },
     },
   },
+  {
+    id: "model-swap-cost",
+    layer: "server",
+    kind: "실무",
+    concept: "모델 내렸다 올리는 시간",
+    question: "모델을 내렸다 올리면 왜 몇십 초가 걸리나요?",
+    aliases: ["모델을 GPU에서 내리고 다시 올리는 시간은 어디서 나오나?", "vLLM 재우기(sleep)는 무엇을 줄이나?", "모델이 여럿일 때 어느 서버에 올려야 빠른가?"],
+    prereq: ["serving-engine"],
+    deeper: [
+      { label: "올리는 길은 네 구간이고 가장 느린 구간이 시간을 정합니다", href: "/cs/ai/model-sleep-wake-and-load-time#path" },
+      { label: "재우기는 서버를 끄지 않고 GPU 메모리만 비웁니다", href: "/cs/ai/model-sleep-wake-and-load-time#sleep" },
+      { label: "어느 서버에 올릴지", href: "/cs/ai/model-sleep-wake-and-load-time#scheduler" },
+    ],
+    tiers: {
+      basic: {
+        text: "가중치는 원격 저장소에서 로컬 디스크, 호스트 메모리, GPU 메모리로 옮겨지고, 구간을 겹쳐 돌려도 가장 느린 구간이 전체 시간을 정합니다. 같은 가중치가 어디서 올라오느냐에 따라 시간이 달라지고, 재우기(sleep)는 프로세스를 둔 채 GPU 메모리만 비워 이 길을 줄입니다.",
+      },
+      easy: {
+        text: "8B 모델 FP16 가중치는 16 GB이고, 대역폭을 가정하면 CPU 메모리(25 GB/s)에서는 0.64초, 로컬 디스크(6 GB/s)에서는 2.67초, 원격(1 GB/s)에서는 16초입니다. 70B(140 GB)를 같은 디스크에서 올리면 약 23초라 몇십 초가 걸립니다.",
+      },
+      deep: {
+        text: "vLLM 재우기 레벨 1은 가중치를 CPU 메모리로 내리고 KV 캐시는 버려 같은 모델을 깨울 때 쓰고, 레벨 2는 둘 다 버려 CPU 메모리가 빠듯할 때 씁니다(깨운 뒤 가중치를 직접 올려야 함). 깨우는 시간 0.64초와 2.67초는 문서 값이 아니라 가정한 대역폭의 계산입니다. 서버가 여럿이면 대기 시간에 크기 ÷ 가장 느린 계층 대역폭을 더해 가장 빨리 시작하는 곳으로 보냅니다.",
+      },
+    },
+  },
+  {
+    id: "spec-length",
+    layer: "server",
+    kind: "원리",
+    concept: "추측 길이 조절",
+    question: "추측 디코딩의 후보 개수 K는 왜 요청마다 달라야 하나요?",
+    aliases: ["추측 디코딩 후보 길이를 고정하면 무슨 손해가 있나?", "WVIR은 무엇이야?", "배치에서 요청마다 추측 길이가 다르면 어떻게 하나?"],
+    prereq: ["prefill-decode"],
+    deeper: [
+      { label: "고정한 K 하나는 한쪽을 손해 봅니다", href: "/cs/ai/speculation-length-adaptation#fixed-k-ledger" },
+      { label: "검증 뒤에 얻는 신호", href: "/cs/ai/speculation-length-adaptation#signal" },
+      { label: "요청마다 최근의 출렁임으로 K를 깎습니다", href: "/cs/ai/speculation-length-adaptation#per-request" },
+      { label: "배치 공통 상한", href: "/cs/ai/speculation-length-adaptation#batch-cap" },
+    ],
+    tiers: {
+      basic: {
+        text: "후보 개수 K를 서버 하나의 설정으로 고정하면 후보가 잘 맞는 요청은 모자라고 안 맞는 요청은 낭비합니다. 검증이 끝난 뒤 얻는 초안·대상 분포의 차이(KL 발산)가 최근 얼마나 출렁이는지로 요청마다 K를 정하고, 배치에서는 가장 긴 요청이 나머지를 붙잡지 않게 상한을 둡니다.",
+      },
+      easy: {
+        text: "후보가 맞을 확률이 코드 요청 0.9, 잡담 0.5이고 후보 하나 0.1·검증 1.2(기준 모델 1)라고 가정하면, K=8은 코드 3.06배이지만 잡담은 약 1.00배라 이득이 사라집니다. K=2는 코드 1.94배, 잡담 1.25배입니다. 한 숫자가 둘 다 맞출 수 없습니다.",
+      },
+      deep: {
+        text: "요청별 K = (1 − SF × WVIR) × (K_max − K_min) + K_min이고, WVIR은 최근 10회 대비 30회 가중 분산의 비, SF는 e^(2μ) − 1입니다. K_max 8, K_min 2 가정에서 WVIR 1.0·μ 0.1은 약 6.7, WVIR 1.5·μ 0.3은 SF×WVIR이 1을 넘어 2입니다. K가 6.7·4.5·2·2인 배치에 평균 4를 상한으로 두면 회차가 1.9에서 1.6으로 줄고 시간당 확정 토큰은 6.78 대 6.85로 거의 같습니다.",
+      },
+    },
+  },
 ];

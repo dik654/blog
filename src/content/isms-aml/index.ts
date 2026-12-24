@@ -123,6 +123,22 @@ const ismsAmlArticles: Article[] = [
     component: () => import("@/pages/articles/isms-aml/isms-auth-management"),
   },
   {
+    slug: "sender-bound-tokens-dpop-mtls",
+    title: "훔친 토큰이 다시 통하지 않게: 소지자 토큰의 약점과 보낸 사람에 묶는 토큰",
+    subcategory: "isms-auth",
+    sections: [
+      { id: "overview", title: "1. 접근 토큰이 로그에 찍혔습니다. 토큰을 폐기하기 전까지 누가 써도 통합니다" },
+      { id: "bearer-weakness", title: "2. 서명은 위조를 막을 뿐, 지금 내미는 쪽이 주인인지는 말해 주지 않습니다" },
+      { id: "dpop-proof", title: "3. DPoP는 토큰을 공개키에 묶고 요청마다 개인키로 서명한 증명을 붙입니다" },
+      { id: "dpop-replay", title: "4. 복사한 증명은 시간 창, 증명 번호, 서버가 준 값으로 막습니다" },
+      { id: "mtls", title: "5. 인증서에 묶으면 요청마다 서명하지 않고 연결을 맺을 때 한 번 증명합니다" },
+      { id: "choosing", title: "6. 어느 쪽이든 개인키가 새면 소용없고, 고르는 기준은 연결과 상태에 있습니다" },
+      { id: "sources", title: "7. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/isms-aml/sender-bound-tokens-dpop-mtls"),
+  },
+  {
     slug: "isms-access-control",
     title: "접근통제 — 권한결정·망분리·DB audit",
     subcategory: "isms-access",

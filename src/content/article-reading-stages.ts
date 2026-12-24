@@ -144,6 +144,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           branch("prefill-decode-phase-dynamics"),
           branch("vllm-spec-decode"),
           branch("speculative-decoding-variants"),
+          branch("speculation-length-adaptation"),
         ],
       },
       {
@@ -159,6 +160,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           branch("serving-memory-admission-and-preemption"),
           branch("prefix-caching-radix-attention"),
           branch("hybrid-kv-cache-allocation"),
+          branch("kv-cache-tiering-offload-vs-recompute"),
           branch("sliding-window-kv-and-attention-sinks"),
           branch("kv-cache-quantization"),
           branch("multimodal-serving-pipeline"),
@@ -209,6 +211,8 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           branch("region-agnostic-inference-routing"),
           branch("inference-failure-absorption"),
           branch("own-vs-rent-inference-capacity"),
+          branch("batch-inference-lane-and-shared-pool"),
+          branch("model-sleep-wake-and-load-time"),
           branch("agent-serving-slo-and-capacity"),
           branch("onprem-k8s-inference-platform"),
           branch("inference-stack-standard-levels"),
@@ -229,6 +233,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           reference("qwen38-flash-next-architecture"),
           reference("qwen36-long-context-deployment"),
           reference("moe-decode-kernel-roofline"),
+          reference("realtime-world-model-serving"),
         ],
       },
     ],
@@ -685,6 +690,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "막고 연다: 정책 순서·연결 기억·주소 변환·이중화를 실제 판정 순서로 읽습니다.",
           ),
           branch("l4-l7-load-balancing"),
+          branch("software-l4-balancer-internals"),
         ],
       },
       {
@@ -754,7 +760,21 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "ai-cluster-storage-io",
             "I/O 한 번의 경로에서 용량과 복구까지 정합니다.",
           ),
+          branch("gpu-fragmentation-bin-packing-and-scale-in"),
+          branch("multi-cluster-gpu-queues"),
           reference("pcie-blackwell-moe-node-build"),
+        ],
+      },
+      {
+        id: "node-failures",
+        kind: "practice",
+        title: "운영 중 GPU가 죽을 때",
+        question: "노드 하나가 느려지거나 죽으면 어떻게 분류하고, 학습은 얼마나 잃고 얼마 만에 이어 가나?",
+        articles: [
+          backbone(
+            "gpu-node-failure-triage-and-ettr",
+            "고장을 분류하고 격리한 뒤 유효 학습 시간 비율로 손실을 읽습니다.",
+          ),
         ],
       },
       {

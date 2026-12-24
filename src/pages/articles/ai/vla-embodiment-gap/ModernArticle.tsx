@@ -358,6 +358,10 @@ export default function ModernArticle() {
           </p>
         </div>
 
+        <p className="leading-8">
+          pixel과 depth에서 3D 점을 얻는 식이 왜 성립하고 어디서 어긋나는지는 <Link to="/cs/ai/camera-geometry-triangulation">카메라 기하와 삼각측량</Link>에서 처음부터 따라갑니다.
+        </p>
+
         <PixelRayViz />
 
         <ExplainedFormula

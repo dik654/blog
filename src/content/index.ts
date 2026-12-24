@@ -50,6 +50,7 @@ import philosophicalTraditions from "./philosophical-traditions";
 import philosophyHistory from "./philosophy-history";
 import circuits from "./circuits";
 import semiconductors from "./semiconductors";
+import quantum from "./quantum";
 import devices from "./devices";
 import embedded from "./embedded";
 
@@ -101,6 +102,7 @@ export const categories = [
   philosophyHistory,
   circuits,
   semiconductors,
+  quantum,
   devices,
   embedded,
 ];

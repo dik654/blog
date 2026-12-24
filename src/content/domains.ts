@@ -88,6 +88,7 @@ export const CATEGORY_DOMAIN: Readonly<Record<string, DomainSlug>> = {
   "isms-aml": "cs",
   saas: "cs",
   cloud: "cs",
+  quantum: "cs",
   scarcity: "economics",
   firms: "economics",
   labor: "economics",

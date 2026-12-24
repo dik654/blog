@@ -402,6 +402,23 @@ export const cloudArticles: Article[] = [
     component: () => import("@/pages/articles/cloud/l4-l7-load-balancing"),
   },
   {
+    slug: "software-l4-balancer-internals",
+    title: "소프트웨어 L4 분산기의 속: 분산기를 늘려도 같은 연결이 같은 서버로 가는 법",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. 분산기 한 대를 점검하러 뺐더니 연결이 끊겼습니다" },
+      { id: "ecmp-split", title: "2. 분산기 앞의 라우터는 연결을 기억하지 않습니다" },
+      { id: "two-layers", title: "3. 연결표는 이미 시작한 연결을, 해시 표는 처음 보는 패킷을 맡습니다" },
+      { id: "maglev-table", title: "4. 서버마다 선호하는 칸의 순서를 만들고 돌아가며 한 칸씩 차지합니다" },
+      { id: "forwarding", title: "5. 서버를 고른 뒤에는 패킷을 감싸 보내고 응답은 직접 받습니다" },
+      { id: "fast-path", title: "6. 커널의 일반 경로를 거치지 않아야 작은 패킷을 선로 속도로 처리합니다" },
+      { id: "limits", title: "7. 칸 수와 연결표 크기는 정할 값이고, 긴 연결은 따로 비워야 합니다" },
+      { id: "sources", title: "8. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "9. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/software-l4-balancer-internals"),
+  },
+  {
     slug: "server-bringup-raid-lvm",
     title: "서버 입고부터 OS까지: BMC, RAID, LVM, 첫 보안 설정",
     subcategory: "cloud-netops",

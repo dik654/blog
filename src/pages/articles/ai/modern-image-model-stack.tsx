@@ -186,6 +186,7 @@ z_0&=\underbrace{\operatorname{Solve}(z_1,v_\theta,c)}_{\text{noise에서 data l
         </h2>
         <p className="my-5 leading-8"><Link to="/cs/ai/world-model-latent-planning">월드모델 계획 정본</Link>은 위치 0에서 목표 2로 가는 네 후보를 비교한 뒤, 예측 1.0 대신 실제 관측 0.8에서 다시 계획합니다. LeWM의 공식 rollout 코드와 JEPA의 표현 붕괴, 짧은 예측으로 먼 목표를 판단할 때의 한계를 같은 흐름에서 다룹니다.</p>
         <WorldModelLoopViz />
+        <p className="my-5 leading-8">월드모델이라는 말이 실제로 가리키는 다섯 가지 대상은 <Link to="/cs/ai/world-model-five-meanings">월드모델의 다섯 가지 의미</Link>에서 구분합니다.</p>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             Text-to-image model은 조건 <code>c</code>에 맞는 sample <code>x</code>를

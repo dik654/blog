@@ -31,6 +31,9 @@ export default function Article(){
     <WorldModelPlanningLocator />
     <section id="overview" data-teach-level="S" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">1 · 실행하기 전에 후보를 비교하고 실행 뒤 다시 관측한다</h2>
+      <div className="prose prose-neutral max-w-none dark:prose-invert">
+        <p className="leading-8">월드 모델이라는 말은 서로 다른 다섯 갈래를 가리킵니다. 이 글은 그중 표현 공간에서 다음을 예측하고 표본으로 후보를 골라 계획하는 갈래 하나를 한 예로 끝까지 따라갑니다. 다섯 갈래의 지도는 <Link to="/cs/ai/world-model-five-meanings">월드 모델이라는 말이 가리키는 다섯 가지</Link>에, 강화학습 쪽 전이 모델과 상상 속 학습은 <Link to="/cs/ai/model-based-rl-imagination">상상 속에서 배운다</Link>에 있습니다.</p>
+      </div>
       <WorldPlanningViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">물체가 위치 0에 있고 목표는 2라고 합시다 (가정). 왼쪽 −1 또는 오른쪽 +1의 두 번 이동을 미리 비교하면 [+1,+1]이 목표에 닿습니다. 그러나 실제로는 한 번에 0.8만 움직였다면 계획을 새 관측에서 다시 계산해야 합니다.</p>
@@ -125,6 +128,7 @@ export default function Article(){
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">LeWM은 latent prediction loss에 SIGReg를 더해 표현 분포가 등방 Gaussian과 맞도록 제약합니다. 모두 0이면 관측별 변화가 없으므로 이 분포 조건을 충족하지 않습니다. 단순히 분산만 크게 만드는 것과 같지 않으며 finite batch·projection으로 계산하는 실제 regularizer의 가정을 확인해야 합니다.</p>
         <p className="leading-8">V-JEPA 2의 비디오 표현 학습과 V-JEPA 2-AC의 action-conditioned 후속 학습은 구별됩니다. LeWM의 작은 환경별 end-to-end 학습과도 같은 훈련 설정이 아닙니다. 둘은 표현을 예측해 행동을 비교한다는 연결은 공유하지만 데이터·구조·붕괴 방지 방법을 그대로 교환할 수 없습니다.</p>
+        <p className="leading-8">2026-03의 V-JEPA 2.1은 보이는 조각에도 예측 손실을 걸어 표현을 키웠고, 저자들은 로봇 집기 성공률이 V-JEPA 2-AC보다 20점 오른다고 주장합니다(저자 평가, 2026-12-24 초록 확인).</p>
       </div>
 <SourceApplication source={"LeWM 식 (3)의 학습 목적"} excerpt={"L_pred + λ SIGReg(Z)"} application={"−1·0·1을 전부 0으로 압축하면 prediction loss는 0이 될 수 있지만 Gaussian 분포 제약은 충족하지 못합니다."} /><CitationBlock source={"LeWM 식 (3)의 학습 목적"} citeKey={2} href={"https://arxiv.org/html/2603.19312v1"}>2026-10-04에 고정한 공식 원문입니다.</CitationBlock><PaperReading id="paper-lewm" title={"LeWorldModel · arXiv 2603.19312v1"} href={"https://arxiv.org/html/2603.19312v1"} problem={"end-to-end latent prediction의 표현 붕괴와 복잡한 loss 설계"} idea={"prediction loss와 Gaussian 분포 regularizer의 결합"} assumption={"offline 데이터가 담은 상태·행동과 표현 차원·정규화 조건"} experiment={"Two-Room·Reacher·Push-T·OGBench-Cube, 단일 L40S의 저자 실험"} boundary={"본문은 일부 행동 후 재계획을 일반적으로 설명하지만 부록 D의 Planning solver 설정은 H=5개 행동 block 전체를 실행한다. 한 block은 환경 행동 5개여서 총 25환경 timestep에 해당한다. 이 글의 H=2·K=1 가정과 다르다."} /><PaperReading id="paper-vjepa2" title={"V-JEPA 2 · arXiv 2506.09985"} href={"https://arxiv.org/abs/2506.09985"} problem={"관측 중심 표현을 이해·예측·행동에 연결"} idea={"비디오 표현을 학습하고 action-conditioned 모델로 후속 학습"} assumption={"action과 관측의 대응, 배포 환경의 시각·동역학 조건"} experiment={"공식 논문에 보고된 비디오·로봇 과제의 저자 실험"} boundary={"비디오 예측 성능 자체가 모든 로봇의 closed-loop 성공을 보장하지 않는다."} />
       <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">예측이 쉬운 표현과 계획에 유용한 표현을 구분했습니다. 실제 평가의 시간 범위를 점검합니다.</p>
@@ -138,6 +142,8 @@ export default function Article(){
       <ObstacleMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">우리의 2단계 모델이 틀림없이 정확하다고 합시다. 목표가 20단계 뒤 장애물 너머에 있습니다. 이때 네 후보의 마지막 거리만으로 최선 경로를 고르지 못할 수 있습니다. 이 경계에서 더 긴 예측이 필요한지 판단합니다. 가까운 subgoal이나 별도 value, 제약 모델이 필요한지도 살핍니다.</p>
+        <p className="leading-8">끝값을 가치망에 맡기는 방식은 <Link to="/cs/ai/model-based-rl-imagination#short-imagine">상상 속에서 배운다</Link>의 5절이 한 예로 풉니다. 같은 논문의 초록은 계획 범위 안에서는 월드 모델이 도움이 된다고 보고합니다.</p>
+        <p className="leading-8">시각-언어-행동 정책이 낸 후보 8개 중 월드 모델이 고르게 하면 16개 과제의 성공률이 65%에서 77%로 올랐다는 것입니다(저자 평가).</p>
         <p className="leading-8">예측해 보세요. K를 H와 같게 두면 언제 다시 관측할까요? 이번 계획 전체를 실행한 뒤입니다. 도중 오차를 반영하는 빈도와 계획 비용의 교환을 7절의 H·K 구분으로 설명할 수 있어야 합니다.</p>
       </div>
 <PaperReading id="paper-planning-limits" title={"The Planning Limits of Latent World Models · arXiv 2609.39235"} href={"https://arxiv.org/abs/2609.39235"} problem={"예측이 계획의 행동 순위에 유용한 거리와 실패 범위"} idea={"목표 거리·rollout 길이·표현과 피드백을 나눠 비교"} assumption={"해당 frozen backbone·predictor·목표 분포에 한정"} experiment={"Meta-World·BridgeData V2 기반의 저자 실험; 2026-09-30 공개 preprint"} boundary={"다른 제약·subgoal·value를 쓴 계획기까지 같은 수치 한계라고 단정하지 않는다."} />

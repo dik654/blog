@@ -280,6 +280,16 @@ export const CATEGORY_READING_PATHS: Readonly<
     ],
     featuredArticles: ["lumped-circuit-and-conservation", "resistance-and-power-dissipation", "storage-elements-and-transients", "steady-state-and-impedance", "frequency-shaping-and-bode", "feedback-gain-and-stability"],
   },
+  quantum: {
+    title: "큐비트에서 오류 정정과 자원 추정까지 읽기",
+    description: "큐비트 하나의 진폭과 위상에서 시작해 얽힘·게이트·간섭, 알고리즘, 하드웨어 지표, 오류 정정과 필요한 큐비트 수를 읽는 법으로 이어갑니다.",
+    stages: [
+      { eyebrow: "01 · 원리", title: "진폭과 간섭", description: "큐비트·얽힘·게이트를 작은 표와 손계산으로 따라가고 간섭으로 답을 고르는 알고리즘까지 갑니다.", subcategories: ["quantum-principles"] },
+      { eyebrow: "02 · 구현", title: "큐비트를 만드는 방식", description: "큐비트를 만드는 방식과 성능 지표를 기사에서 읽는 법입니다.", subcategories: ["quantum-hardware"] },
+      { eyebrow: "03 · 오류", title: "고치며 계산하기", description: "오류 정정, 부호 위의 계산, 필요한 큐비트 수를 추정서에서 읽는 법입니다.", subcategories: ["quantum-fault-tolerance"] },
+    ],
+    featuredArticles: ["qubit-amplitude-phase-measurement", "entanglement-no-cloning-teleportation", "interference-and-first-quantum-algorithms", "shor-algorithm-circuit-and-cost", "quantum-error-correction-surface-code", "reading-quantum-resource-estimates"],
+  },
   semiconductors: {
     title: "재료에서 칩까지 읽기",
     description: "재료 안에서 움직일 수 있는 전하를 먼저 세고, 제조 과정과 집적의 제약으로 넘어갑니다.",

@@ -25332,7 +25332,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "2026-10-04 확인. 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
+        rule: "2026-12 확인(새 절은 초록·최종본 원문 범위만). 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
       },
     ],
   },
@@ -25348,7 +25348,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "2026-10-04 확인. 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
+        rule: "2026-12 확인(새 절은 초록·최종본 원문 범위만). 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
       },
     ],
   },
@@ -25365,7 +25365,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "2026-10-04 확인. 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
+        rule: "2026-12 확인(새 절은 초록·최종본 원문 범위만). 실제 자료와 설명용 가정을 분리하고 두 원문의 문구를 같은 사례에 적용합니다.",
       },
     ],
   },
@@ -31116,6 +31116,718 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "selection-boundary", rule: "요약 도구로만 읽은 사례(xAI 보도자료, 사쿠라인터넷, PFN)와 PFC 사용 여부가 원문에 없는 Alibaba HPN·Stellar는 'PFC 없는 RDMA' 등의 근거로 쓰지 않는다." },
       { kind: "model-boundary", rule: "서버 16대, NIC 400Gbps, 왕복 50µs, 이상 완료 시간 100ms는 설명용 가정이고 어느 사업자의 설정이나 실측이 아니다." },
       { kind: "project-claim", rule: "Meta의 선택이 전용 망·단일 라이브러리 조건에서 성립했다는 문장과 세 갈래 분류는 이 글의 해석으로 표시하고 논문 문장이라 쓰지 않는다." },
+    ],
+  },
+  "batch-inference-lane-and-shared-pool": {
+    title: "배치 추론 차선과 한 풀 나눠 쓰기 글이 소유하는 범위",
+    owns: [
+      "공개 배치 추론 API의 공통 계약(반값, 24시간 창, 파일 입출력, 건별 만료)",
+      "빈 GPU-시간과 배치 일감 필요량을 비교하는 계산과 시간대별 마감 판정",
+      "Kueue의 기본 몫·빌려 쓰기·회수 선점을 대화형과 배치의 한 풀에 적용하는 방법",
+      "선점 한 번의 낭비를 일감 조각 크기로 세는 계산",
+    ],
+    reuses: [
+      { label: "비용과 용량: 첨두와 여유 용량 계산", href: "/cs/ai/inference-cost-and-capacity-planning#capacity" },
+      { label: "고정 총량의 재배분(정적 분할·선점·시간 분할)", href: "/cs/ai/onprem-k8s-inference-platform#fixed-pool" },
+      { label: "자체 장비와 임대의 비교", href: "/cs/ai/own-vs-rent-inference-capacity" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "공급자 배치 API의 가격·창·한도는 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고 모델 이름과 단가는 쓰지 않는다." },
+      { kind: "model-boundary", rule: "풀 16장, 대화형 12·4장, 일감 2억 token, 1,000 token/s, 적재 4분, 하루 선점 한 번은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "반값의 이유와 공급자 내부 처리 방식, Kueue에서 쫓겨난 작업의 재대기는 문서에 없어 확인하지 못한 것으로 적고 단정하지 않는다." },
+    ],
+  },
+  "multi-cluster-gpu-queues": {
+    title: "여러 클러스터 GPU 큐 글이 소유하는 범위",
+    owns: [
+      "한 클러스터 안의 몫 빌리기와 클러스터 사이 일 보내기의 구분",
+      "MultiKueue의 관리·작업 클러스터 역할과 복사·먼저 수락·삭제·Job 생성 흐름",
+      "AllAtOnce·Incremental·External dispatcher와 Incremental의 최대 지연 식",
+      "데이터 옮기는 시간과 줄어든 기다림의 비교 판정",
+    ],
+    reuses: [
+      { label: "Job·Pod·gang 배치의 구분", href: "/cs/gpu/kubernetes-vs-slurm-gpu-scheduling#names" },
+      { label: "대기열의 기본 몫과 빌려 쓰기", href: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool" },
+      { label: "고정 총량의 재배분", href: "/cs/ai/onprem-k8s-inference-platform#fixed-pool" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "MultiKueue 동작과 기본값(묶음 3, 5분, v0.19 순서)은 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고 버전에 따라 바뀔 수 있다고 밝힌다." },
+      { kind: "model-boundary", rule: "클러스터 셋의 빈 GPU 16·28·8, 24장 Job, 3시간 뒤, 데이터 2 TB와 10 Gbit/s는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "동시 수락, 관리 클러스터 장애, 데이터 위치 고려, 관리 쪽 할당량 설정은 문서에 없어 확인하지 못한 것으로 적고 이 글의 읽기와 문서 문장을 구분한다." },
+    ],
+  },
+  "kv-cache-tiering-offload-vs-recompute": {
+    title: "KV 계층과 옮길까 다시 계산할까 글이 소유하는 범위",
+    owns: [
+      "밀려난 KV를 GPU·CPU 메모리·로컬 디스크·다른 서버 계층에 내려 두는 구조와 계층별 1 GiB 이동 시간",
+      "작업 집합 대비 용량으로 보는 적중률과 GPU prefill 일의 감소",
+      "token당 KV byte × prefill 속도의 손익 분기 대역폭과 작은 조각의 실효 대역폭 저하",
+      "KV의 조각 단위 압축과 텍스트 대체 선택, 연결부의 스케줄러·워커 분담과 층별 겹침",
+    ],
+    reuses: [
+      { label: "요청 하나의 재계산·교환 선점과 20 MiB 왕복 비교", href: "/cs/ai/serving-memory-admission-and-preemption#recovery-cost" },
+      { label: "접두 일치와 공유 블록", href: "/cs/ai/prefix-caching-radix-attention" },
+      { label: "token당 KV byte 식", href: "/cs/ai/kv-cache-fundamentals#kv-shape-formula" },
+      { label: "분리 서빙과 저장소 계층 라우팅(Mooncake)", href: "/cs/ai/disaggregated-prefill-decode-serving#paper-mooncake" },
+      { label: "다대일 쏠림과 추론에서 RDMA가 필요한 지점", href: "/cs/gpu/roce-congestion-host-vs-switch#inference-need" },
+      { label: "혼잡 신호 비교", href: "/cs/gpu/rdma-congestion-signals" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "연결부 구성은 vLLM 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고, 열지 못한 오프로딩 연결부의 내부 동작은 쓰지 않는다." },
+      { kind: "model-boundary", rule: "128 KiB, 25,000 token/s, 25·10·6·1 GB/s, 호출당 10 µs, 작업 집합 300종은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "3.5~4.3배 압축, 2.4~2.9배 분산 감소, 처리량 15배는 논문 저자 평가임을 밝히고 일반화하지 않는다." },
+    ],
+  },
+  "model-sleep-wake-and-load-time": {
+    title: "모델 재우기·깨우기와 로딩 시간 글이 소유하는 범위",
+    owns: [
+      "가중치 로딩 경로의 네 구간과 가장 느린 구간이 시간을 정하는 계산, 순차로 읽는 파일 형식과 로더 기법",
+      "재우기 레벨 1·2의 차이와 깨울 때 가져오는 곳, 해방되는 GPU 메모리로 늘어나는 KV 자리",
+      "깨우는 시간이 첫 토큰 지연의 평균과 꼬리에 얹히는 계산",
+      "돌던 요청을 토큰만 보내 옮기는 방식과 시작 시간을 어림해 서버를 고르는 배치",
+    ],
+    reuses: [
+      { label: "프로세스 기동 준비와 cold start", href: "/cs/ai/inference-runtime-anatomy#warmup" },
+      { label: "옮길까 다시 계산할까의 손익 분기 대역폭", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute#break-even" },
+      { label: "지연 지표와 SLO", href: "/cs/ai/serving-latency-metrics-and-slo" },
+      { label: "캐시 인식 라우팅", href: "/cs/ai/disaggregated-prefill-decode-serving#routing-estimate" },
+      { label: "추론 비용과 용량 계획", href: "/cs/ai/inference-cost-and-capacity-planning" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "재우기 레벨과 제약은 vLLM 문서를 열어 확인한 값과 확인일(2026-12-24)만 적고, 문서에 없는 깨우는 시간은 가정한 대역폭으로 계산한 값이라 밝힌다." },
+      { kind: "model-boundary", rule: "16 GB, 원격 1·NVMe 6·고정 메모리 25 GB/s, 요청 5%, 서버 A·B·C의 대기 5초는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "로딩 배율(3.6~8.2배)과 기법별 기여, 어림 오차 5 ms·40 ms는 논문 저자 평가임을 밝히고 내 장비에서 같다고 쓰지 않는다." },
+    ],
+  },
+  "gpu-node-failure-triage-and-ettr": {
+    title: "GPU 노드 고장 분류와 ETTR 글이 소유하는 범위",
+    owns: [
+      "GPU 고장을 명시적 오류·멈춤·조용한 값 오염으로 나누는 가시성 분류와 Xid 조치표를 감시기 규칙으로 읽는 해석",
+      "원인보다 격리를 앞세우는 과잉 축출, 스택 묶기로 소수를 찾는 멈춤 진단, 예비 노드 대수를 정하는 방법",
+      "작업 평균 고장 간격과 GPU 수의 반비례, ETTR의 뜻과 MTTF ÷ (MTTF + L) 단순화 계산",
+      "이력 기반 문제 노드 제거와 즉시 격리가 ETTR 식의 서로 다른 변수를 건드린다는 구분",
+    ],
+    reuses: [
+      { label: "랙 앞에서 Xid를 읽고 사람을 보낼지 정하는 절차", href: "/cs/gpu/dc-rack-floor-practice" },
+      { label: "체크포인트 저장과 복구 I/O", href: "/cs/gpu/ai-cluster-storage-io" },
+      { label: "추론 요청 쪽 장애 흡수", href: "/cs/ai/inference-failure-absorption" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "수치는 두 논문의 본문과 NVIDIA 문서를 2026-12-24에 직접 열어 확인한 범위만 쓰고 저자 보고값으로 표시한다. 열지 못한 구간(ETTR 전체 식, 문제 노드 신호·문턱, 고장률 변동폭)은 단정하지 않는다." },
+      { kind: "model-boundary", rule: "128 GPU 사례, 체크포인트 주기 60분·재시작 15분, 6.5건/1,000대·일(논문 외삽에서 역산), 예비 3대, 격자 시험은 설명용 가정이다. ETTR 0.71·0.92 같은 값은 이 글의 단순화 식이 만든 것이며 실측이 아니다." },
+      { kind: "selection-boundary", rule: "두 근거는 학습 작업 기준이다. 추론 서비스의 GPU 고장률이나 복구 시간을 잰 공개 자료는 확인하지 못했고 추론에는 적용 범위를 한정해 쓴다." },
+    ],
+  },
+  "gpu-fragmentation-bin-packing-and-scale-in": {
+    title: "GPU 조각남과 꽉 채우기 글이 소유하는 범위",
+    owns: [
+      "빈 GPU 합계와 노드 하나의 빈 GPU가 다르다는 조각남의 정의와 기본 점수가 조각을 퍼뜨리는 이유",
+      "MostAllocated와 RequestedToCapacityRatio의 설정, GPU 가중치가 노드 선택을 뒤집는 손계산, 모으는 배치의 대가",
+      "ReplicaSet 축소 순서 네 규칙가 모은 배치를 다시 조각내는 과정과 삭제 비용 주석을 쓰는 법과 한계",
+    ],
+    reuses: [
+      { label: "스케줄러의 Filter → Score → Bind 흐름", href: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready" },
+      { label: "Deployment → ReplicaSet → Pod 소유 사슬", href: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job" },
+      { label: "Kubernetes와 Slurm의 GPU 스케줄링", href: "/cs/gpu/kubernetes-vs-slurm-gpu-scheduling" },
+      { label: "GPU 노드 고장 분류와 ETTR", href: "/cs/gpu/gpu-node-failure-triage-and-ettr" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "설정 필드·점수식·축소 순서·주석 규칙은 쿠버네티스 공식 문서를 2026-12-24에 직접 열어 확인한 범위만 쓴다. 문서의 점수 예는 GPU가 아니라 가상의 확장 자원이다." },
+      { kind: "model-boundary", rule: "노드 4대·8장·2 GPU 파드 8개, 복제본 4/3/1, 두 노드의 사용량과 가중치, 삭제 비용 값은 설명용 가정과 손계산이다. 뒤집은 점수의 값은 문서의 직선 shape를 반대로 쓴 이 글의 계산이다." },
+      { kind: "selection-boundary", rule: "이 글은 실제 클러스터에서 조각이 얼마나 줄어드는지 재지 않았고, 이미 조각난 배치를 다시 모으는 방법은 다루지 않았다." },
+    ],
+  },
+  "speculation-length-adaptation": {
+    title: "추측 길이 조절 글이 소유하는 범위",
+    owns: [
+      "요청마다 α가 달라 고정 K가 어긋나는 계산(K별 속도 비)",
+      "검증 뒤 KL 발산 분산비(WVIR)를 신호로 쓰는 이유와 한계",
+      "요청별 길이 갱신식과 배치 평균 상한, 상한이 주는 거래",
+      "길이를 정하는 신호의 부류(배치 크기·초안 확신·검증 뒤 분포 차이)",
+    ],
+    reuses: [
+      { label: "추측 디코딩의 원리와 배치 크기 동적 깊이", href: "/cs/ai/vllm-spec-decode#dynamic-policy" },
+      { label: "변형 비교의 회차 시간 장부", href: "/cs/ai/speculative-decoding-variants#cost" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "식과 수치는 논문 HTML 판을 2026-12-24에 열어 확인한 값만 쓰고 '저자 평가'로 표시한다. 꼬리 지연 수치는 확인하지 못했다고 적는다." },
+      { kind: "model-boundary", rule: "α 0.9·0.5, 후보 비용 0.1, 검증 1.2, WVIR·μ 값, 요청 넷의 α는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+    ],
+  },
+  "software-l4-balancer-internals": {
+    title: "소프트웨어 L4 분산기 내부 글이 소유하는 범위",
+    owns: [
+      "분산기를 여러 대로 늘릴 때 앞단 라우터가 만드는 연결 일관성 문제와 이동 비율 계산",
+      "연결표와 해시 표를 겹쳐 쓰는 이유와 각각의 한계",
+      "Maglev 해시 표의 채우기와 서버 제거 때 바뀌는 칸, 균형과 흔들림의 맞바꿈",
+      "감싸서 전달하는 DSR과 MAC 바꾸기 DSR의 차이",
+      "10Gbps 패킷당 시간 계산과 커널 우회·XDP 경로",
+    ],
+    reuses: [
+      { label: "L4·L7 부하 분산: 나머지 해시와 일관 해시", href: "/cs/cloud/l4-l7-load-balancing#algorithms" },
+      { label: "L4·L7 부하 분산: DSR", href: "/cs/cloud/l4-l7-load-balancing#dsr" },
+      { label: "L4·L7 부하 분산: 상태 검사와 비우기", href: "/cs/cloud/l4-l7-load-balancing#health-drain" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "구조와 수치는 논문 PDF 본문과 Katran README, Cilium·커널 문서를 2026-12-24에 열어 확인한 것만 쓰고 수치는 '저자 평가'로 표시한다. README에 없는 성능·기본값은 모른다고 적는다." },
+      { kind: "model-boundary", rule: "서버 이름, VIP, 해시 값, 7칸 표는 설명용이며 (offset, skip) 값은 논문의 작은 예와 같다고 밝힌다. 라우터의 나머지 방식 ECMP는 가정이다." },
+    ],
+  },
+  "sender-bound-tokens-dpop-mtls": {
+    title: "보낸 사람에 묶는 토큰 글이 소유하는 범위",
+    owns: [
+      "소지자 토큰이 유출 뒤 통하는 시간과 서명이 보증하지 못하는 것",
+      "DPoP 증명 한 장의 값과 서버 검사, 토큰의 jkt 묶음",
+      "DPoP 증명 재전송 방어(시간 창, 증명 번호, 서버 nonce)와 기억 비용",
+      "인증서에 묶은 접근 토큰(상호 TLS)과 TLS 종료 지점의 문제",
+      "두 방식의 비용 차이와 공통 한계",
+    ],
+    reuses: [
+      { label: "인증·계정관리: 인증과 권한의 경계", href: "/cs/isms-aml/isms-auth-management" },
+      { label: "MCP 서버 운영: 서버 쪽 권한 검사", href: "/cs/ai/mcp-server-operations" },
+      { label: "L4·L7 부하 분산: TLS를 앞에서 풀면", href: "/cs/cloud/l4-l7-load-balancing#tls-client-address" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "표준의 동작은 RFC 9449·8705·6750을 2026-12-24에 열어 확인한 절만 쓰고 읽지 못한 뒷부분은 모른다고 적는다. 요청마다의 서명 검증 비용 수치는 재지 않았으므로 쓰지 않는다." },
+      { kind: "model-boundary", rule: "토큰 수명 60분, 증명 허용 60초, 초당 200건, 연결당 100건은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다. 서명 검증 횟수 비교는 횟수만이고 시간이 아니다." },
+    ],
+  },
+  "world-model-five-meanings": {
+    title: "월드 모델의 다섯 갈래 글이 소유하는 범위",
+    owns: [
+      "월드 모델이라는 말이 가리키는 다섯 갈래와 공통 형태(본 것과 행동을 받아 아직 안 본 것을 낸다)",
+      "갈래를 가르는 세 축: 출력의 자리, 행동 입력 여부, 틀렸을 때 누가 고치나",
+      "행동 입력 시험과 닫힌 고리 대 열린 줄의 오차 비교(0.487 대 2.292)",
+      "프레임으로 만드는 세계와 저장한 세계의 기억과 반응의 반대 성질",
+      "월드 모델이라는 주장을 읽을 때의 세 질문",
+    ],
+    reuses: [
+      { label: "상상 속에서 배운다: 전이 모델에서 Dreamer까지", href: "/cs/ai/model-based-rl-imagination" },
+      { label: "월드모델 계획: 행동을 미리 비교하고 관측으로 다시 고치기", href: "/cs/ai/world-model-latent-planning" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "보상 0.2와 오차 0.100, 0.487, 2.292는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "3D 월드 생성과 프레임 생성 발표 글의 문장은 누가 주장했는지와 날짜를 함께 적고 조사 노트가 본문을 확인했을 뿐 이 글 작성 중에는 다시 열지 않았음을 밝힌다." },
+    ],
+  },
+  "model-based-rl-imagination": {
+    title: "상상 속에서 배우기 글이 소유하는 범위",
+    owns: [
+      "관측과 상태의 구분, 전이 모델·보상 모델의 입출력, 격자 3스텝 상상",
+      "후보 폭발과 계획 대 정책 학습의 교환(4³ 대 4¹⁵)",
+      "짧은 상상과 끝 가치로 얻는 할인 수익(5.39, 8.31)",
+      "상상 속 오차 누적과 학습 때·쓸 때 입력의 차이(0.100, 0.487, 2.292)",
+      "화면 대 잠재의 숫자 수 비교(192배)와 사전·사후를 가깝게 하는 기억 줄·확률 줄",
+      "World Models에서 Dreamer 4까지 복원하는 쪽 계보의 핵심 아이디어",
+    ],
+    reuses: [
+      { label: "월드 모델이라는 말이 가리키는 다섯 가지", href: "/cs/ai/world-model-five-meanings" },
+      { label: "월드모델 계획: 행동을 미리 비교하고 관측으로 다시 고치기", href: "/cs/ai/world-model-latent-planning" },
+      { label: "LLM 후속 학습을 위한 강화학습 기초", href: "/cs/ai/rl-foundations-for-llm-post-training" },
+      { label: "시각 표현 토크나이저", href: "/cs/ai/visual-representation-tokenizers" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "격자 수익, 속도 감쇠 오차, 화면 대 잠재 비율, 할인 수익은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "논문의 점수와 성공률은 각 저자의 평가로 표시하고 논문 사이의 직접 비교를 하지 않는다. 초록만 읽은 논문은 초록 범위의 주장만 쓴다." },
+    ],
+  },
+  "interactive-video-world-models": {
+    title: "조작할 수 있는 영상 월드 모델 글이 소유하는 범위",
+    owns: [
+      "보통의 영상 확산이 조작에 못 쓰이는 세 이유와 차례로 내기·몇 번의 잡음 제거·행동 조건으로의 수정",
+      "영상 잠재 토큰 예산과 길이에 따른 비용 비교",
+      "지난 프레임에 잡음을 섞고 세기를 알리는 뭉개짐 방지",
+      "행동 표지 없는 영상에서 잠재 행동을 코드북으로 배우는 방법",
+      "교사 강제·프레임별 잡음·자기 강제의 비교",
+      "글 사건·길잡이 모델 같은 최근 세대의 입력과 공개 조건 표 읽는 법, 안정과 기억의 구분",
+    ],
+    reuses: [
+      { label: "월드모델 계획(표현 예측과 재계획)", href: "/cs/ai/world-model-latent-planning" },
+      { label: "잠재 확산: 압축 공간과 안내", href: "/cs/ai/latent-diffusion-guidance" },
+      { label: "Diffusion Transformer의 잠재 패치와 NFE", href: "/cs/ai/diffusion-transformer-architecture" },
+      { label: "자기 출력 분포 불일치(온폴리시 증류)", href: "/cs/ai/on-policy-distillation#state-mismatch" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "제품·모델의 해상도·프레임률·지속 시간은 발표 글이나 논문을 열어 확인한 값과 확인일(2026-12-24)만 적고 모두 만든 쪽의 주장으로 표시한다. 숫자가 없는 발표는 숫자 없음이라 적는다." },
+      { kind: "model-boundary", rule: "640×352, 공간 16배, 시간 4배, 24프레임으로 센 영상 토큰은 설명용 가정으로 표시하고 어느 모델의 값처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "모델 사이의 프레임률을 줄 세우지 않는다. 장비·모델 크기·보간 포함 여부가 다르다. 확인하지 못한 공개 상태와 수치는 글 끝 확인하지 못한 것에 적는다." },
+    ],
+  },
+  "realtime-world-model-serving": {
+    title: "실시간 월드 모델 서빙 글이 소유하는 범위",
+    owns: [
+      "프레임 마감과 조작 반응 지연의 구분, 묶음 생성이 반응을 늦추는 계산",
+      "프레임당 순전파 수(토큰 수 × 잡음 제거 횟수)와 프레임당 시간의 손 계산, 스텝을 줄이는 세 방법의 서빙 쪽 해석",
+      "끝난 프레임만 올리는 영상 KV 캐시의 크기·읽기 계산과 굴러가는 캐시",
+      "기억을 캐시 밖에 두는 두 방식의 서버 쪽 비용",
+      "스트림당 GPU 수, 세션 고정, 세션 이동·복제 비용과 뒷길(복원·인코딩·전송)",
+      "로봇 계획의 행동 묶음 지연과 실행 겹치기",
+    ],
+    reuses: [
+      { label: "KV 캐시의 모양과 크기(KV 캐시 기초)", href: "/cs/ai/kv-cache-fundamentals#small-case" },
+      { label: "창 밖 버리기와 attention sink", href: "/cs/ai/sliding-window-kv-and-attention-sinks#why-sink" },
+      { label: "KV 예산을 수용량으로 바꾸기", href: "/cs/ai/llm-serving-capacity" },
+      { label: "서빙 지연 지표와 SLO", href: "/cs/ai/serving-latency-metrics-and-slo" },
+      { label: "조작할 수 있는 영상 월드 모델(영상 잠재 토큰, 학습 방식, 안정과 기억)", href: "/cs/ai/interactive-video-world-models#video-latent" },
+      { label: "월드 모델과 잠재 공간 계획", href: "/cs/ai/world-model-latent-planning" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "논문·글의 값은 저자 평가로 표시하고 조건(장비, 모델 크기, 보간 포함 여부)이 다른 프레임률을 나란히 견주지 않는다. 확인한 범위(앞 10만 자, 초록)를 근거 장부에 적는다." },
+      { kind: "model-boundary", rule: "24장/초, 1.6B, 유효 200 TFLOP/s, 토큰당 KV 96 KiB, 묶음 4장, 링크 50 GB/s, 행동 묶음 1초는 설명용 가정이고 식과 함께 보인다. GPU 시세와 제품 사양은 쓰지 않는다." },
+      { kind: "primary-source", rule: "Dreamer 4의 초당 프레임 수와 속도 표, 한 공개 모델이 여러 H100에 올라간다는 서술, V-JEPA 2 표본 계획 시간, 학습 규모 표는 원문을 열지 못해 쓰지 않았음을 본문 끝에 적는다." },
+    ],
+  },
+  "scene-3d-big-picture": {
+    "title": "3D 복원 큰 그림 글이 소유하는 범위",
+    "owns": [
+      "사진 묶음이 3D 장면이 되기까지의 네 일과 학습 한 번·렌더 시점마다 한 번의 비용 구조",
+      "3D 모델이라는 말이 가리키는 여섯 저장 방식의 비교와 기하 대 보이는 색의 두 무리",
+      "3D 복원의 네 세대 구분과 저자 보고 수치의 읽는 법",
+      "복원과 생성의 경계 질문",
+      "3D 복원 장의 지도"
+    ],
+    "reuses": [
+      {
+        "label": "카메라가 버린 것과 되찾는 법",
+        "href": "/cs/ai/camera-geometry-triangulation"
+      },
+      {
+        "label": "NeRF: 장면을 함수로 저장하고 광선으로 읽는다",
+        "href": "/cs/ai/nerf-volume-rendering"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "model-boundary",
+        "rule": "사진 120장은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다."
+      },
+      {
+        "kind": "primary-source",
+        "rule": "논문 수치는 저자 평가와 조건(GPU, 데이터셋)을 함께 적고 서로 다른 조건의 값을 같은 표에서 우열로 읽지 않는다. 제작사 발표는 주장으로 표시한다."
+      }
+    ]
+  },
+  "camera-geometry-triangulation": {
+    "title": "카메라 기하와 삼각측량 글이 소유하는 범위",
+    "owns": [
+      "핀홀 투영식과 같은 광선 위 점의 픽셀 모호성(vla-embodiment-gap의 픽셀에서 3D 식의 출처)",
+      "카메라 내부 값 K, 포즈, 좌표계 넷",
+      "시차와 깊이 Z = f·B/d, 깊이 오차의 거리 제곱 의존과 카메라 간격 효과",
+      "에피폴라 제약과 축척 모호성의 원리",
+      "회전 행렬과 쿼터니언 표기"
+    ],
+    "reuses": [
+      {
+        "label": "VLA: 픽셀에서 3D로",
+        "href": "/cs/ai/vla-embodiment-gap#pixel-to-3d"
+      },
+      {
+        "label": "큰 그림: 사진이 3D 장면이 되기까지",
+        "href": "/cs/ai/scene-3d-big-picture"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "model-boundary",
+        "rule": "f = 1000px, B = 0.2m, 점 좌표는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다."
+      },
+      {
+        "kind": "project-measurement",
+        "rule": "3D 그림의 간격과 오차 각은 보이도록 키운 값이어서 본문 숫자와 비례하지 않는다고 그림 설명에 밝힌다."
+      }
+    ]
+  },
+  "nerf-volume-rendering": {
+    "title": "NeRF 글이 소유하는 범위",
+    "owns": [
+      "장면을 위치·방향에서 밀도와 색을 내는 함수로 저장하는 방사장과 망 구조",
+      "볼륨 렌더링의 알파 합성식 αᵢ, Tᵢ, C = ΣT·α·c와 표본 4개 손계산(정본)",
+      "가중치로 읽는 깊이와 가려짐 처리",
+      "렌더해서 비교하는 한 장면 학습",
+      "NeRF의 위치 인코딩과 계층 표본화",
+      "논문이 적은 한계와 확인하지 못한 흔한 증상의 구분"
+    ],
+    "reuses": [
+      {
+        "label": "카메라가 버린 것과 되찾는 법",
+        "href": "/cs/ai/camera-geometry-triangulation"
+      },
+      {
+        "label": "큰 그림: 사진이 3D 장면이 되기까지",
+        "href": "/cs/ai/scene-3d-big-picture"
+      },
+      {
+        "label": "신경망",
+        "href": "/cs/ai/neural-network"
+      },
+      {
+        "label": "역전파와 최적화",
+        "href": "/cs/ai/backprop-optimization"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "model-boundary",
+        "rule": "표본 4개의 깊이·σ·색과 손계산 결과는 설명용 가정으로 표시하고 논문 값처럼 쓰지 않는다."
+      },
+      {
+        "kind": "primary-source",
+        "rule": "논문 수치(PSNR, 학습 1~2일, 약 30초, 약 5MB)는 저자 평가로 표시하고, 30초의 해상도 기준처럼 확인하지 못한 조건은 단정하지 않는다."
+      }
+    ]
+  },
+  "gaussian-splatting": {
+    title: "3D 가우시안 스플래팅 글이 소유하는 범위",
+    owns: [
+      "조각 하나의 값 59개와 크기, 공분산 분해와 구면 조화 색",
+      "3D 타원체의 화면 투영과 픽셀별 α 계산",
+      "조각 합성의 손계산과 순서 민감성, 타일 단위 한 번의 정렬 래스터화",
+      "복제·쪼개기·삭제·불투명도 초기화로 조각 수를 바꾸는 규칙",
+      "논문 표의 학습·렌더·저장 비교와 한계, 원 구현 라이선스",
+    ],
+    reuses: [
+      { label: "알파 합성식의 유도(NeRF)", href: "/cs/ai/nerf-volume-rendering" },
+      { label: "카메라 포즈와 삼각측량", href: "/cs/ai/camera-geometry-triangulation" },
+      { label: "자코비안", href: "/cs/ai/math-gradients-jacobians#jacobian" },
+      { label: "최적화 없이 한 번에 복원하기", href: "/cs/ai/feedforward-3d-reconstruction" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "표의 수치는 원 논문이 보고한 값과 조건(GPU 한 장, 8장마다 한 시험 사진)으로만 쓰고 이 글이 측정한 값처럼 쓰지 않는다." },
+      { kind: "model-boundary", rule: "조각 300만 개, 평균 4칸, 벽 크기, 초점 1000px와 원반의 퍼짐은 설명용 가정으로 표시한다." },
+      { kind: "primary-source", rule: "원 구현은 비상업 라이선스라 코드와 학습된 장면 파일을 싣지 않고, 허용 라이선스 구현은 LICENSE를 직접 열어 확인한 것만 이름을 쓴다." },
+    ],
+  },
+  "feedforward-3d-reconstruction": {
+    title: "피드포워드 3D 복원 글이 소유하는 범위",
+    owns: [
+      "점 지도 출력과 한 칸의 손계산, 쌍별 복원의 N(N−1)/2 비용",
+      "프레임 안·전체 어텐션을 번갈아 쌓는 구조와 순전파 + 번들 조정의 조합",
+      "장수가 문맥 길이가 되어 시간과 메모리가 자라는 모양",
+      "단안 깊이의 상대·미터 구분, 픽셀당 가우시안과 정답 3D 없는 학습",
+    ],
+    reuses: [
+      { label: "카메라 포즈와 삼각측량", href: "/cs/ai/camera-geometry-triangulation" },
+      { label: "3D 가우시안 스플래팅(가우시안 조각)", href: "/cs/ai/gaussian-splatting" },
+      { label: "비전 트랜스포머(패치 토큰)", href: "/cs/ai/vision-transformer" },
+      { label: "어텐션 이론", href: "/cs/ai/attention-theory" },
+      { label: "KV 캐시와 문맥 길이 비용", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "표의 수치는 논문이 보고한 값과 조건(H100 한 장, 저자 평가)으로만 쓰고 저자 벤치마크의 상대 이득은 저자 주장으로 표시한다." },
+      { kind: "model-boundary", rule: "점 지도 값, 두 카메라 위치, 패치 크기 14, 8장 512×512는 설명용 가정으로 표시한다." },
+      { kind: "primary-source", rule: "모델 라이선스는 저장소 README를 열어 확인한 값과 확인일(2026-12-24)만 적고 코드·가중치를 싣지 않는다." },
+    ],
+  },
+  "qubit-amplitude-phase-measurement": {
+    title: "큐비트 하나 글이 소유하는 범위",
+    owns: [
+      "큐비트 하나의 상태를 진폭 쌍으로 적는 표현과 확률 읽기",
+      "상대 위상과 전역 위상의 구분",
+      "블로흐 구와 게이트를 회전으로 읽는 그림",
+      "측정 기저를 바꿔 재는 방법과 측정이 남기는 상태",
+    ],
+    reuses: [
+      { label: "복소수·회전·Euler 공식", href: "/cs/ai/math-complex-numbers-oscillations#complex-plane" },
+      { label: "벡터·내적·norm", href: "/cs/ai/math-vectors-inner-products#norm" },
+      { label: "양자컴퓨터와 암호 위험(진폭에서 확률)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#names" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "(0.6, 0.8), 0.71, 각도 표, 100번 측정은 설명용 가정으로 표시하고 장치에서 측정한 값처럼 쓰지 않는다." },
+      { kind: "secondary-source", rule: "블로흐 구 식은 보충 읽기로만 대조했고 1차 교재는 열지 못했다고 적는다. 장치 공급자의 판독 충실도·T1·T2 수치는 쓰지 않는다." },
+    ],
+  },
+  "entanglement-no-cloning-teleportation": {
+    title: "얽힘·복제 불가·텔레포테이션 글이 소유하는 범위",
+    owns: [
+      "큐비트 여러 개의 진폭 표와 곱으로 쪼개지는지 가리는 방법",
+      "벨 상태를 만드는 회로와 벨 상태 네 개",
+      "얽힘의 상관과 봉투 모형의 차이, 얽힘으로 신호를 못 보내는 이유",
+      "복제 불가 정리와 그 귀결(도청·증폭·다수결·백업)",
+      "텔레포테이션의 입력·출력·소모품과 보정 규칙",
+    ],
+    reuses: [
+      { label: "큐비트 하나: 진폭, 위상, 측정", href: "/cs/quantum/qubit-amplitude-phase-measurement#case" },
+      { label: "양자 키 분배(가로채면 흔적이 남는다는 쓰임)", href: "/cs/crypto/quantum-key-distribution" },
+      { label: "양자컴퓨터와 암호 위험", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "(0.71, 0.71), (0.6, 0.8), 1,000번 측정은 설명용 가정으로 표시하고 장치에서 측정한 값처럼 쓰지 않는다." },
+      { kind: "secondary-source", rule: "복제 불가 증명과 근사 복제 충실도 5/6는 보충 읽기로만 대조했고 1차 논문은 열지 못했다고 적는다. CHSH 수치와 두 큐비트 게이트 오류율 수치는 쓰지 않는다." },
+    ],
+  },
+  "quantum-gates-and-reversible-circuits": {
+    title: "게이트와 회로 글이 소유하는 범위",
+    owns: [
+      "게이트가 길이를 보존하는 되돌릴 수 있는 행렬이라는 조건과 X·Z·H의 손계산",
+      "CNOT·Toffoli와 벨 상태 만들기, 연결성이 게이트 수를 늘리는 계산",
+      "고전 함수의 가역화: 보조 큐비트, 역계산, 남기면 간섭이 깨지는 계산",
+      "위상 되차기와 판정 회로(정답 칸의 부호만 바꾸기)",
+      "Clifford와 T의 구분과 T를 따로 세는 이유",
+    ],
+    reuses: [
+      { label: "큐비트 하나의 진폭·위상·측정", href: "/cs/quantum/qubit-amplitude-phase-measurement" },
+      { label: "큐비트 여러 개의 얽힘과 벨 상태", href: "/cs/quantum/entanglement-no-cloning-teleportation" },
+      { label: "양자컴퓨터가 바꾸는 계산과 암호 위험(Grover 네 칸 계산)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#mechanism" },
+      { label: "간섭으로 답 고르기", href: "/cs/quantum/interference-and-first-quantum-algorithms" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "모든 진폭·게이트 수·확률은 손계산한 설명용 값이고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "Clifford 시뮬레이션 정리와 Toffoli의 T 7개 분해는 원문을 열지 못한 교과서 지식임을 밝히고, T 근사 개수는 연 초록의 값만 쓴다." },
+      { kind: "model-boundary", rule: "장치별 기본 2큐비트 게이트는 2026년 12월 기준의 흔한 구성이라는 일반 설명이고 특정 장치 사양을 확인한 것이 아니다." },
+    ],
+  },
+  "interference-and-first-quantum-algorithms": {
+    title: "간섭과 첫 알고리즘 글이 소유하는 범위",
+    owns: [
+      "경로 진폭의 합으로서의 간섭과 H 두 번, Z, 중간 측정의 세 경우",
+      "모든 답을 동시에 계산한다는 말의 정확한 뜻과 이득의 조건",
+      "상수·균형 판별, 숨은 비트열 읽기, Simon 문제의 손계산과 질문 횟수 격차",
+      "질문 횟수 모형의 한계와 Shor로 가는 다리",
+    ],
+    reuses: [
+      { label: "게이트와 회로(위상 되차기, 역계산)", href: "/cs/quantum/quantum-gates-and-reversible-circuits" },
+      { label: "양자컴퓨터가 바꾸는 계산과 암호 위험(Grover, 15의 반복 길이)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+      { label: "큐비트 하나의 진폭·위상·측정", href: "/cs/quantum/qubit-amplitude-phase-measurement" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "모든 진폭·확률·질문 횟수는 손계산한 설명용 값이고, n=10·20·40의 고전 횟수는 상수배를 무시한 어림값이다." },
+      { kind: "primary-source", rule: "상수·균형과 Simon의 질문 횟수는 백과 설명 두 쪽으로 대조했고, Bernstein–Vazirani의 원 논문과 구조 없는 탐색의 제곱근 한계 증명은 열지 못했으므로 알려진 결과로만 적고 인용하지 않는다." },
+    ],
+  },
+  "quantum-fourier-transform-and-phase-estimation": {
+    title: "양자 푸리에 변환과 위상 추정 글이 소유하는 범위",
+    owns: [
+      "QFT가 반복 간격을 봉우리 자리로 바꾸는 시곗바늘 계산(8칸)과 입력을 밀 때 부호만 바뀌는 성질",
+      "QFT 회로의 구조(큐비트마다 H와 점점 작아지는 조건부 회전)와 n² 게이트 수",
+      "위상 추정이 게이트의 각도를 이진 소수로 읽는 방식과 정밀도(4/π², 세는 큐비트 수)",
+      "QFT가 빠른 FFT가 아닌 이유(읽기 한계)",
+    ],
+    reuses: [
+      { label: "Shor의 주기 찾기와 15의 인수분해 개요", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#source" },
+      { label: "측정값에서 주기 복원, 비용(Shor 글)", href: "/cs/quantum/shor-algorithm-circuit-and-cost" },
+      { label: "복소수와 진동", href: "/cs/ai/math-complex-numbers-oscillations" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "8칸 진폭, T 게이트의 φ=1/8, φ=1/16의 확률은 이상적 무잡음 회로의 직접 계산값이며 장치 측정이 아니다." },
+      { kind: "primary-source", rule: "세는 큐비트 추가 개수의 식과 근사 QFT의 생략 기준은 원문을 열지 못해 쓰지 않고 확인하지 못한 것으로 적는다." },
+    ],
+  },
+  "shor-algorithm-circuit-and-cost": {
+    title: "Shor 알고리즘의 회로와 비용 글이 소유하는 범위",
+    owns: [
+      "측정값에서 연분수로 주기를 복원하는 후처리와 레지스터 크기 N² 조건",
+      "약분·홀수 주기·−1로 실패하는 경우와 재시도 규칙(N=21 표)",
+      "모듈러 거듭제곱 회로의 비용 구조(지수 비트×덧셈×Toffoli, 2n³)와 추정서의 논리 큐비트·Toffoli 표",
+      "이산로그판 Shor의 두 레지스터 관계식",
+      "작은 수 인수분해 시연을 읽는 법",
+    ],
+    reuses: [
+      { label: "Shor의 주기 찾기와 15의 인수분해 개요", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#source" },
+      { label: "2026년 추정과 논리·물리 큐비트 구분", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#comparison" },
+      { label: "양자 푸리에 변환과 위상 추정", href: "/cs/quantum/quantum-fourier-transform-and-phase-estimation" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "추정서 숫자는 초록과 읽은 본문 범위(2026-12-24 확인)만 쓰고, 2026-11 논문은 초록만 읽었으며 저자 평가임을 밝힌다. 절반 이하로 줄었다는 식의 표현은 쓰지 않고 저자가 적은 24.0%·54.4% 감소를 같은 큐비트 상한의 직렬 모형 대비로만 적는다." },
+      { kind: "model-boundary", rule: "N=21의 측정 확률, 연분수, 밑 표, mod 7 이산로그는 이상적 무잡음 회로의 직접 계산값이며 장치 측정이 아니다. 교재식 2n³은 모듈러 줄이기를 뺀 아래 한계로 표시한다." },
+      { kind: "primary-source", rule: "공개 인수분해 시연의 세부와 축약 회로 비판은 원문을 열지 못해 평가하지 않고 확인하지 못한 것으로 적는다." },
+    ],
+  },
+  "qubit-hardware-metrics-and-platforms": {
+    title: "큐비트 방식과 지표 글이 소유하는 범위",
+    owns: [
+      "큐비트가 되기 위한 다섯 조건과 지표 다섯(오류율, 결맞음/주기, 연결, 속도, 개수)",
+      "오류를 문턱과 나눈 비와 결맞음 시간을 주기로 나눈 값의 계산",
+      "초전도·이온·중성 원자·광자·실리콘 스핀·위상 큐비트(주장)의 큐비트 실체와 병목 비교",
+      "빠른 시계와 느린 시계의 구분과 같은 구조에서 소요 시간이 비례한다는 가정 계산",
+      "큐비트 N개 발표를 읽는 질문 순서",
+    ],
+    reuses: [
+      { label: "양자컴퓨터가 위협하는 암호(기존 입구 글)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#comparison" },
+      { label: "큐비트 하나: 진폭, 위상, 측정", href: "/cs/quantum/qubit-amplitude-phase-measurement" },
+      { label: "큐비트 여러 개: 얽힘, 복제 불가, 텔레포테이션", href: "/cs/quantum/entanglement-no-cloning-teleportation" },
+      { label: "게이트와 회로", href: "/cs/quantum/quantum-gates-and-reversible-circuits" },
+      { label: "양자 오류 정정: 반복 부호에서 표면 부호까지", href: "/cs/quantum/quantum-error-correction-surface-code" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "오류율·결맞음·큐비트 수는 논문 초록이나 본문에서 2026-12-24에 직접 연 값만 쓰고 '2026-12 기준'과 저자의 보고값임을 적는다." },
+      { kind: "project-claim", rule: "회사·공급자의 로드맵과 발표는 누가 주장했는지와 공개된 조건과 함께 적고 독립 재현이 없으면 그렇게 쓴다. 위상 큐비트는 로드맵과 실증 논쟁만 쓰고 수치를 표에 넣지 않는다." },
+      { kind: "model-boundary", rule: "문턱 1%, 주기 1 ms, 구조가 같다는 1주 대 19년은 설명용 가정으로 표시하고 서로 다른 장치의 값을 한 줄에 둘 때는 단서를 붙인다." },
+    ],
+  },
+  "quantum-error-correction-surface-code": {
+    title: "양자 오류 정정 글이 소유하는 범위",
+    owns: [
+      "복제 불가 아래서 정보를 얽힘으로 퍼뜨리는 반복 부호와 패리티 신드롬 읽기",
+      "비트 뒤집힘과 위상 뒤집힘을 따로 잡는 이유",
+      "표면 부호의 체스판 격자, 2d²−1 큐비트, 오류 줄의 짝짓기와 부호 거리",
+      "문턱과 억제 계수 Λ를 쓴 손계산과 논리 큐비트 하나의 크기가 조건에 따라 움직임",
+    ],
+    reuses: [
+      { label: "양자컴퓨터가 위협하는 암호(기존 입구 글): 논리 자원과 물리 장치", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#comparison" },
+      { label: "복제 불가와 얽힘", href: "/cs/quantum/entanglement-no-cloning-teleportation" },
+      { label: "게이트와 회로(CNOT)", href: "/cs/quantum/quantum-gates-and-reversible-circuits" },
+      { label: "큐비트를 만드는 방식들과 지표 읽는 법", href: "/cs/quantum/qubit-hardware-metrics-and-platforms" },
+      { label: "DRAM의 해밍 신드롬(고전 비교)", href: "/cs/gpu/hw-memory#ecc-syndrome-secded" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "Λ, 주기당 논리 오류, 거리, 큐비트 수는 논문 초록이나 본문을 2026-12-24에 직접 연 값만 쓰고 저자 보고값이며 2026-12 기준임을 적는다." },
+      { kind: "model-boundary", rule: "7,937과 거리 63은 Λ가 일정하다고 가정한 손계산이며 추정서의 1,352는 그 논문의 가정(물리 10⁻³, 목표 10⁻¹⁵)이라고 구분해 쓴다. 3p² 계산은 보조 큐비트 오류를 뺀 설명용이다." },
+      { kind: "selection-boundary", rule: "원문을 열지 못한 값(오류 바닥, 이온 큐비트 수, qLDPC 거리, 2026-09·10 발표)은 본문에 쓰지 않고 확인하지 못한 것으로 적는다. 게이트·매직 상태·디코더 설계는 후속 글의 소유다." },
+    ],
+  },
+  "fault-tolerant-gates-magic-states-decoders": {
+    title: "부호 위에서 계산하기 글이 소유하는 범위",
+    owns: [
+      "격자 수술과 공동 패리티 측정으로 논리 연산을 만드는 방법",
+      "횡단 게이트의 장점과 T를 못 만드는 벽",
+      "T를 매직 상태 소비로 옮기는 회로와 증류·재배의 품질 계산",
+      "공장 출력이 계산 속도를 정하는 구조와 디코더 처리율·반응 시간의 한계",
+    ],
+    reuses: [
+      { label: "양자 오류 정정: 반복 부호에서 표면 부호까지", href: "/cs/quantum/quantum-error-correction-surface-code" },
+      { label: "게이트와 가역 회로(Clifford와 T)", href: "/cs/quantum/quantum-gates-and-reversible-circuits#clifford-t" },
+      { label: "큐비트를 만드는 방식들과 지표 읽는 법", href: "/cs/quantum/qubit-hardware-metrics-and-platforms" },
+      { label: "자원 추정서 읽는 법", href: "/cs/quantum/reading-quantum-resource-estimates" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "재배의 오류율, 주기, 지연, Toffoli 수는 논문 초록이나 본문을 2026-12-24에 직접 연 값만 쓰고 저자 보고값으로 적는다." },
+      { kind: "model-boundary", rule: "증류 계수 35, 25 µs 공장, 디코더 1.1 µs, 격자 수술 25 µs는 이 글이 세운 설명용 값이며 논문 값과 구분해 쓴다." },
+      { kind: "selection-boundary", rule: "횡단 게이트 한계 정리, 증류 계수, 추정서의 공장 개수, GPU 실시간 디코딩 실험은 원문을 열지 못해 확인하지 못한 것으로 적는다. qLDPC 디코딩과 실험표는 Q17의 몫이다." },
+    ],
+  },
+  "reading-quantum-resource-estimates": {
+    title: "자원 추정서 읽는 법 글이 소유하는 범위",
+    owns: [
+      "추정서를 알고리즘·오류 정정·하드웨어 가정 세 층으로 읽는 법",
+      "2025년 추정서의 897,864를 손으로 합산하는 계산",
+      "2019~2026 RSA-2048 추정의 변천 표와 큐비트·시간 곱으로 읽기",
+      "가정이 다른 추정의 비교 금지, 필요량과 장치의 간격, X+Y>Z 전환 부등식",
+    ],
+    reuses: [
+      { label: "양자컴퓨터가 위협하는 암호(기존 입구 글): 논리 자원과 물리 장치", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#comparison" },
+      { label: "양자컴퓨터가 위협하는 암호(기존 입구 글): 키 교환·서명·해시의 차이", href: "/cs/crypto/quantum-computing-and-cryptographic-risk#limits" },
+      { label: "Shor 알고리즘의 회로와 비용(Toffoli 수 표)", href: "/cs/quantum/shor-algorithm-circuit-and-cost#estimates" },
+      { label: "양자 오류 정정: 반복 부호에서 표면 부호까지", href: "/cs/quantum/quantum-error-correction-surface-code" },
+      { label: "부호 위에서 계산하기: 격자 수술, 매직 상태, 디코더", href: "/cs/quantum/fault-tolerant-gates-magic-states-decoders" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "물리 큐비트, 시간, Toffoli 수는 논문 초록이나 본문을 2026-12-24에 직접 연 값만 쓰고 저자 보고값이며 2026-12 기준임을 적는다." },
+      { kind: "model-boundary", rule: "큐비트·시간의 곱, 필요량 대 장치 비율, X·Y·Z 값은 이 글이 세운 설명용 계산이며 추정서가 말한 값이 아니라고 구분해 쓴다." },
+      { kind: "selection-boundary", rule: "원문을 열지 못한 값(2012년 약 10억, 고양이 큐비트 2만대, 국가 기관 전환 시한, 4.96일의 계산 설명)은 본문에 쓰지 않고 확인하지 못한 것으로 적는다." },
+    ],
+  },
+  "pqc-standards-map-and-families": {
+    title: "양자내성암호 표준·계열·크기 지도 글이 소유하는 범위",
+    owns: [
+      "2026-12 기준 최종·개발 중·후보의 상태 표와 IR 8547의 2030·2035 기한 읽기",
+      "알고리즘 표준·프로토콜 표준·제품 지원·인증 모듈이 다른 시점이라는 구분",
+      "격자·해시·부호·다변수·아이소제니·MPC 계열이 기대는 문제와 그것이 만드는 크기",
+      "공개키·서명·암호문의 바이트 합 비교와 표준 서명 중 둘 다 작은 것이 없다는 점",
+      "격자 점근 결과를 ML-KEM-768에 대입해 읽는 법과 세 가지 대비",
+    ],
+    reuses: [
+      { label: "양자컴퓨터와 암호 위험(입구)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+      { label: "ML-KEM: 오류를 섞은 계산에서 같은 비밀 얻기", href: "/cs/crypto/ml-kem-and-noisy-equations" },
+      { label: "양자내성 서명: ML-DSA와 SLH-DSA", href: "/cs/crypto/post-quantum-signatures" },
+      { label: "하이브리드 키 교환: TLS와 SSH(같은 묶음)", href: "/cs/crypto/hybrid-key-exchange-tls-ssh" },
+      { label: "인증서와 서명 크기(같은 묶음)", href: "/cs/crypto/pq-certificates-and-signature-size" },
+      { label: "QKD의 거리·신뢰 노드·장치 공격(같은 묶음)", href: "/cs/crypto/qkd-distance-nodes-and-device-attacks" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "표준 상태와 날짜는 NIST 문서·RFC 본문을 연 2026-12-24 기준으로만 적고 NIST 페이지에 날짜가 없는 항목(3라운드 발표일, FN-DSA 일정)은 쓰지 않는다." },
+      { kind: "primary-source", rule: "크기는 표준 RFC와 알고리즘 공식 사이트의 값만 쓰고 사업자 글의 표는 옮기지 않으며, 읽지 못한 다변수 후보의 크기는 싣지 않는다." },
+      { kind: "model-boundary", rule: "정리문 대입은 식에 값을 넣은 손계산이고 noise와 예외 비율의 정의를 확인하지 못했으므로 정리의 의미를 확정하지 않는다. 독립 검토가 나오면 해석이 바뀔 수 있다." },
+    ],
+  },
+  "hybrid-key-exchange-tls-ssh": {
+    title: "하이브리드 키 교환 글이 소유하는 범위",
+    owns: [
+      "ML-KEM과 기존 키 교환의 공유 비밀을 이어 붙여 키 유도에 넣는 하이브리드 방법과 하나만 안전해도 되는 이유",
+      "TLS 1.3 하이브리드 그룹의 이름·번호와 클라이언트·서버 값 바이트(1,216·1,120), 비밀을 잇는 순서",
+      "하이브리드 값이 첫 메시지를 MSS 근처까지 키우는 계산과 첫 패킷만 보는 장비의 위험",
+      "SSH의 하이브리드 키 교환 이름, 결합 방식, OpenSSH 기본값 변화와 비양자내성 경고",
+      "하이브리드가 지키는 범위(키 교환)와 지키지 못하는 범위(인증, 하향 협상)",
+    ],
+    reuses: [
+      { label: "ML-KEM의 키 생성·캡슐·크기", href: "/cs/crypto/ml-kem-and-noisy-equations" },
+      { label: "TLS 1.3 핸드셰이크와 키 유도", href: "/cs/p2p/tls-fundamentals" },
+      { label: "Diffie-Hellman 키 합의", href: "/cs/crypto/diffie-hellman" },
+      { label: "양자컴퓨터와 암호 위험(입구 글)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+      { label: "양자내성암호 표준 지도(같은 묶음)", href: "/cs/crypto/pqc-standards-map-and-families" },
+      { label: "인증서와 서명 크기(같은 묶음)", href: "/cs/crypto/pq-certificates-and-signature-size" },
+      { label: "전환 일정과 암호 목록 조사(같은 묶음)", href: "/cs/crypto/pqc-migration-timelines-and-inventory" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "그룹 번호와 바이트 수, 비밀 순서는 RFC 10024 4.1·4.2절의 문장, SSH 방식 이름과 결합은 RFC 10042의 문장만 쓰고 SSH 메시지 바이트 수는 ML-KEM-768 크기로 계산했다고 적는다." },
+      { kind: "model-boundary", rule: "첫 메시지의 나머지 필드 250바이트와 MSS 1,460은 설명용 가정으로 표시하고 깨지는 접속의 비율 같은 측정값은 싣지 않는다." },
+      { kind: "primary-source", rule: "OpenSSH 기본값 변화는 프로젝트 안내 문서에서 열어 확인한 버전과 날짜만 쓰고, 브라우저·라이브러리 기본값과 사업자 집계 비율은 확인하지 못했다고 적는다." },
+    ],
+  },
+  "pq-certificates-and-signature-size": {
+    title: "인증서와 서명 크기 글이 소유하는 범위",
+    owns: [
+      "TLS 핸드셰이크에 실리는 서명 5개와 공개키 2개의 구성과 알고리즘별 바이트 합계(384, 14,724, 20,449)",
+      "합계가 TCP 초기 창과 QUIC 3배 한도에 걸리는 계산",
+      "서명이 소급 공격이 없어 덜 급하고 바꿀 주체가 많아 느리다는 비대칭",
+      "포함 증명으로 서명을 줄이는 Merkle Tree Certificates 초안의 동작과 한계, 합성 서명 RFC 10073의 자리",
+      "인증서 쪽 표준 번호와 상태(2026-12 기준)와 DNS·토큰·펌웨어에서 같은 문제가 나오는 곳",
+    ],
+    reuses: [
+      { label: "ML-DSA·SLH-DSA 서명의 원리와 크기", href: "/cs/crypto/post-quantum-signatures" },
+      { label: "하이브리드 키 교환(앞 글)", href: "/cs/crypto/hybrid-key-exchange-tls-ssh" },
+      { label: "양자내성암호 표준 지도(같은 묶음)", href: "/cs/crypto/pqc-standards-map-and-families" },
+      { label: "전환 일정과 암호 목록 조사(같은 묶음)", href: "/cs/crypto/pqc-migration-timelines-and-inventory" },
+      { label: "TLS 1.3 핸드셰이크", href: "/cs/p2p/tls-fundamentals" },
+      { label: "양자내성 계정(체인에서의 서명 크기)", href: "/cs/blockchain/pq-account" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "서명·공개키 크기는 RFC 9881 표 2와 Ed25519 원시 크기만 쓰고, 사슬 합계는 서명과 공개키만 센 하한이라 이름·확장은 세지 않았다고 적는다." },
+      { kind: "model-boundary", rule: "서명 5개와 공개키 2개의 구성, MSS 1,460, 클라이언트 첫 데이터그램 1,200, 해시 32바이트와 잎 2^20개는 설명용 가정으로 표시한다." },
+      { kind: "primary-source", rule: "MTC는 초안 09판의 상태와 열어 읽은 문장만 쓰고 도입 일정과 크기 추정 절은 확인하지 못했다고 적으며, 사업자 측정값은 옮기지 않는다." },
+    ],
+  },
+  "pqc-migration-timelines-and-inventory": {
+    title: "전환 일정과 암호 목록 조사 글이 소유하는 범위",
+    owns: [
+      "미국 M-26-15, NIST IR 8547, 영국 NCSC가 정한 기한(2030 키 설정, 2031 서명, 2035 전부)과 적용 대상",
+      "X + Y > Z로 전환이 늦었는지 가리고 Y를 줄이는 방법, 서명 키에서 X의 뜻",
+      "암호 목록 조사의 여섯 층과 층마다 기록할 것, CBOM과 영국의 낮은 문턱",
+      "암호 민첩성의 구체 조건(설정·협상·고정 크기 칸·갱신 자동화·하향 방지)과 고정 칸의 크기 계산",
+      "갱신할 수 없는 키를 먼저 일정에 올리는 판단과 공급자 질문서",
+    ],
+    reuses: [
+      { label: "양자컴퓨터와 암호 위험(입구 글)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+      { label: "하이브리드 키 교환(같은 묶음)", href: "/cs/crypto/hybrid-key-exchange-tls-ssh" },
+      { label: "인증서와 서명 크기(같은 묶음)", href: "/cs/crypto/pq-certificates-and-signature-size" },
+      { label: "양자내성암호 표준 지도(같은 묶음)", href: "/cs/crypto/pqc-standards-map-and-families" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "기한과 국면은 M-26-15 PDF 본문과 IR 8547 PDF 본문, NCSC 페이지에서 열어 확인한 문장만 쓰고 확인되지 않은 노트의 2031-12-31과 270일은 쓰지 않는다." },
+      { kind: "model-boundary", rule: "X 10년, Y 6년, Z 15년, 펌웨어 2년·15년, 칸 128·64바이트는 설명용 가정으로 표시하고 Z는 예측이 아니라고 밝힌다." },
+      { kind: "selection-boundary", rule: "한국·유럽연합·국가안보시스템 일정은 원문을 열지 못했다고 적고 사업자의 일정 변경 발표는 옮기지 않는다." },
+    ],
+  },
+  "qkd-distance-nodes-and-device-attacks": {
+    title: "QKD의 거리·신뢰 노드·장치 공격 글이 소유하는 범위",
+    owns: [
+      "광섬유 손실이 만드는 지수 감쇠와 중계 없는 직결 링크의 키 속도 상한(1.44η) 계산",
+      "twin-field 기록 거리와 쓸 수 있는 키 속도를 구분하는 계산(256비트 7시간)",
+      "신뢰 노드가 종단 키를 평문으로 보는 과정과 위성·양자 중계기의 현재 위치",
+      "검출기 눈멀게 하기 공격의 동작과 프로토콜 보안·제품 보안의 구분",
+      "영국·미국 기관이 QKD보다 PQC를 먼저 권하는 이유와 QKD 쪽 논리의 균형",
+    ],
+    reuses: [
+      { label: "양자키분배: BB84 12개 신호에서 비밀 키까지", href: "/cs/crypto/quantum-key-distribution" },
+      { label: "얽힘·복제 불가·텔레포테이션(대기)", href: "/cs/quantum/entanglement-no-cloning-teleportation" },
+      { label: "양자내성암호 지도: 표준, 계열, 크기", href: "/cs/crypto/pqc-standards-map-and-families" },
+      { label: "양자컴퓨터와 암호 위험(입구)", href: "/cs/crypto/quantum-computing-and-cryptographic-risk" },
+      { label: "ML-KEM", href: "/cs/crypto/ml-kem-and-noisy-equations" },
+      { label: "양자내성 서명", href: "/cs/crypto/post-quantum-signatures" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "상한 식, twin-field 값, 위성 값, 검출기 공격은 논문을 직접 열어 확인한 범위(초록 또는 본문)와 날짜(2026-12-24)만 적고 초록만 읽은 것은 그렇게 표시한다." },
+      { kind: "model-boundary", rule: "펄스율 초당 10억, 손실 0.2 dB/km, 8비트 키 예, 8회차 표는 설명용 가정으로 표시하고 장비 측정처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "기관 입장은 문서가 말한 이유만 적고 읽지 못한 4개국 입장문의 결론은 옮기지 않으며, 보도자료만 읽은 중계기 시연은 실용 속도의 증거로 쓰지 않는다." },
     ],
   },
 } as const satisfies Record<string, EditorialBoundary>;

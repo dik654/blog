@@ -4843,6 +4843,297 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·쇼츠·연습문제가 200Gbps·50µs의 1.2MB와 400Gbps의 2.5MB 계산, 입력 4·출력 2의 50%, 빈 망 왕복 22µs에서 1.1MB, 128경로의 1%→약 0.0078%, Stellar의 0.72%·6%·14%를 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/batch-inference-lane-and-shared-pool": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "밤에 노는 GPU 한 사례에서 공개 API 계약, 빈 시간 계산, 마감 접수, 기본 몫과 회수 선점, 조각 크기 비용까지 같은 숫자로 이어져 나누면 사례를 다시 세워야 한다. 풀 공유의 일반 개념은 onprem-k8s-inference-platform, 비용·용량 일반 계산은 inference-cost-and-capacity-planning이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 빈 208·사용률 45.8%, 필요량 55.6, 12장 4.6시간·4장 13.9시간, 기본 몫 12+4, 조각 10분 2.2%와 6시간 44%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/multi-cluster-gpu-queues": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "빈 GPU 16·28·8과 24장 Job 한 사례에서 빌리기와 보내기의 구분, 복사·수락·삭제 흐름, dispatcher 지연 식, 데이터 비교까지 같은 숫자로 이어져 나누면 사례를 다시 세워야 한다. 한 클러스터 안의 몫과 선점은 batch-inference-lane-and-shared-pool, gang과 스케줄러 선택은 kubernetes-vs-slurm-gpu-scheduling이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 빈 GPU 16·28·8, 24장, 3시간 차이, 순번 6에서 stepSize 3이면 5분·1이면 25분, 2 TB 26.7분을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/kv-cache-tiering-offload-vs-recompute": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "밀려난 KV를 계층에 두는 이유와 가져올지 계산할지의 기준이 같은 1 GiB 사례로 이어지는 글이라 나누면 숫자를 다시 세워야 한다. 요청 선점과 저장소 계층 라우팅은 각각 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 token당 128 KiB, 1 GiB, 328 ms, 3.3 GB/s, 1,074 ms, 268 ms, 371 ms, 13.3%와 98.7%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/model-sleep-wake-and-load-time": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "내린 모델을 올리는 시간이 경로, 재우기, 지연, 배치로 같은 16 GB 사례에서 이어지는 글이라 나누면 숫자를 다시 세워야 한다. 프로세스 기동 준비와 KV 사본 계층은 각각 기존 글과 짝글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 16 GB, 0.64·2.67·16초, 19.3초, 5%의 32 ms, 24만 token, 토큰 34.8 KB 대 KV 1.14 GB, 5.64·2.67·16·0.99초를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/gpu-node-failure-triage-and-ettr": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "GPU 한 장이 죽으면 누가 어떤 신호로 가려 무엇을 하고 그 결과를 어떻게 재는가라는 질문 하나를 128 GPU 사례로 따라가는 글이다. 고장 분류, 격리 순서, 고장 간격과 ETTR 계산이 같은 사례의 같은 숫자를 이어 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 128 GPU(16대), 스택 127 대 1, 7.9·1.8·0.23시간, 손실 L 45분과 10분, ETTR 0.91·0.71·0.92·0.58, 문제 노드 40대와 14%→4%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/gpu-fragmentation-bin-packing-and-scale-in": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "빈 GPU가 충분한데 왜 큰 파드가 못 들어가고 줄일 때 왜 다시 조각나는가라는 질문 하나를 노드 4대와 노드 3대의 손계산으로 따라가는 글이다. 배치(점수)와 축소(삭제 순서)가 같은 조각을 만들고 푸는 두 방향이라 나누면 같은 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 노드 4대·빈 GPU 16장·노드당 최대 4장, 점수 7.5·2.5와 가중치 3일 때 6.25 대 3.75, 복제본 4/3/1에서 기본 순서의 빈 GPU 4·2·6장과 비용 순서의 0·4·8장을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/speculation-length-adaptation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "고정 K의 어긋남에서 신호, 요청별 갱신, 배치 상한까지 같은 숫자로 이어지는 한 흐름이라 나누면 사례를 다시 세워야 한다. 후보의 출처와 모양은 변형 비교 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 K=2·8의 속도 비(1.94·3.06·1.25·1.00), 요청별 K 약 6.7·4.5·2, 평균 3.8, 시간당 확정 6.78 대 6.85를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/software-l4-balancer-internals": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "분산기를 여러 대로 늘리는 문제에서 두 겹, 해시 표, 감싸기, 커널 우회까지 같은 7칸 표와 같은 서버 이름으로 이어지는 한 흐름이라 나누면 사례를 다시 세워야 한다. 상태 검사·L7 분산은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 3대→4대의 9개 이동, 7칸 표 B,A,B,A,C,C,A와 B 제거 뒤 A,A,A,A,C,C,C(칸 0·2·6 변경), 9.06Mpps와 약 110나노초를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "isms-aml/sender-bound-tokens-dpop-mtls": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "유출된 토큰의 장면에서 소지자 토큰의 약점, DPoP, 재전송 방어, 인증서 묶음, 선택 기준까지 같은 토큰과 같은 공격 시도로 이어지는 한 흐름이라 나누면 사례를 다시 세워야 한다. 사람 인증과 도구 호출의 권한 검사는 각 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 수명 60분 토큰 10분 유출 시 3,000초, 증명 번호 12,000개와 384,000바이트(375KiB), 연결당 100건의 서명 검증 100번 대 1번을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/world-model-five-meanings": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "다섯 갈래의 공통 형태, 세 축, 닫힌 고리 계산, 두 세계 저장 방식이 하나의 지도를 이루는 입구 글이다. 각 갈래의 작동 원리는 뒤 글이 맡으므로 이 글을 나누거나 합치지 않는다.",
+    sharedGate:
+      "본문·장면·연습문제가 위치 오차 0.100, 0.487, 2.292와 보상 0.2를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/model-based-rl-imagination": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "격자 상상, 후보 폭발, 할인 수익, 오차 누적, 잠재 비용, 사전·사후, Dreamer 계보가 하나의 사례와 같은 숫자로 이어져 나누면 가정을 다시 세워야 한다. 화면을 복원하지 않는 갈래와 표현 예측은 다른 글이 맡는다.",
+    sharedGate:
+      "본문·장면·연습문제가 후보 수익 −11, +7, −11, −3과 5.39, 오차 0.100, 0.487, 2.292, 192배를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/interactive-video-world-models": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "행동 조건·뭉개짐·잠재 행동·학습 방식·발표 읽기가 모두 키를 누르면 다음 프레임이 나온다는 한 장면의 문제 셋을 고치는 과정이라 나누면 사례를 다시 세워야 한다. 서빙의 지연 예산은 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 프레임 하나 50ms와 한 번 12.5ms, 과거 3.2초, 묶음 880 토큰·초당 5,280·8초 42,240·60초 316,800, 코드북 8개 3비트를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/realtime-world-model-serving": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "마감 한 줄에서 프레임당 일의 양, 캐시, 기억, GPU 점유, 로봇 계획까지 같은 24장/초·256 토큰·4번 숫자로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 영상 월드 모델 학습은 글 E, KV 기초와 수용량은 기존 서빙 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 41.7ms와 50ms, 256 × 4 = 1,024번, 3.28 TFLOP와 16.4ms, 192 × 256 = 49,152 토큰·9.6초·4.5 GiB, 묶음 167ms와 233ms 대 58ms, 3.05스트림과 2스트림 여유 17.2ms, 140억 143ms와 GPU 3장, 5.7초 대 150ms를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/scene-3d-big-picture": {
+    "action": "keep",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-24",
+    "rationale": "3D 복원 장의 첫 글로 네 일, 여섯 표현, 네 세대, 복원·생성 경계가 하나의 지도를 이룬다. 각 방법의 원리는 뒤 글이 맡으므로 나누거나 합치지 않는다.",
+    "sharedGate": "본문·장면·연습문제가 사진 120장(가정)과 논문 보고 수치(41분 33초·134 FPS·734MB, 1~2일·약 30초·약 5MB)를 같은 값으로 쓰는지로 판정한다."
+  },
+  "ai/camera-geometry-triangulation": {
+    "action": "keep",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-24",
+    "rationale": "투영, 광선 모호성, 시차 삼각측량, 오차, 에피폴라 제약, 축척 모호성이 한 줄의 계산 흐름이라 나누면 숫자 예가 끊긴다. 대응점과 포즈를 영상만으로 푸는 법은 뒤 글이 맡는다.",
+    "sharedGate": "본문·장면·연습문제가 f = 1000px, 픽셀 (740, 320), B = 0.2m, 시차 40px, 깊이 5m, 오차 13cm와 17m를 같은 값으로 쓰는지로 판정한다."
+  },
+  "ai/nerf-volume-rendering": {
+    "action": "keep",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-24",
+    "rationale": "방사장, 알파 합성 손계산, 학습 한 스텝, 위치 인코딩, 계층 표본화가 하나의 렌더·비교 루프라 한 글로 묶는다. 격자 가속과 안티에일리어싱은 뒤 글이 맡는다.",
+    "sharedGate": "본문·장면·연습문제가 표본 4개의 α 0.181·0.777·0.918, 가중치 0.181·0.636·0.168, 픽셀 색 (0.63, 0.25, 0.23), 깊이 3.24m를 같은 값으로 쓰는지로 판정한다."
+  },
+  "ai/gaussian-splatting": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "조각의 값에서 투영, 합성, 정렬, 학습 규칙까지 같은 숫자(59개, 60×20px, 세 조각 합성, 키 1,200만 개)로 이어져 나누면 사례를 다시 세워야 한다. 표면 정확도·줌·압축·도시·시간은 후속 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 59개와 236바이트, 60×20px, (0.50, 0.30, 0.18), 8,160 타일과 키 1,200만 개, 논문 표의 69배·2,200배·85배를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/feedforward-3d-reconstruction": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "점 지도, 번갈아 어텐션, 조정과의 조합, 장수 비용, 픽셀당 가우시안이 한 질문(최적화 없이 한 번에 복원할 수 있나)의 답이라 나누면 사슬이 끊긴다. 생성형 3D와 SLAM은 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 점 지도 (0.5, −0.2, 5.0)과 상대 위치 1.0, 쌍 수 45·496·4,950, AUC 85.3→93.5, 888토큰·88,800토큰, 2,097,152개 가우시안을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/qubit-amplitude-phase-measurement": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "바로 재면 같은 두 상태가 H 뒤에 갈리는 한 장면에서 위상, 구, 측정까지 같은 숫자로 이어지므로 나누면 장면을 다시 세워야 한다. 얽힘과 복제는 둘째 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 (0.71, ±0.71), (0.6, 0.8)의 H 뒤 0.98 대 0.02, cos²(φ÷2) 표, 60도의 0.75를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/entanglement-no-cloning-teleportation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "중계기를 못 놓는 한 장면에서 얽힘 판별, 상관, 신호 불가, 복제 불가, 텔레포테이션이 같은 벨 상태 표로 이어져 나누면 사례를 다시 세워야 한다. 게이트의 행렬과 오류 정정은 뒤의 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 ad − bc의 0, ½, −½, 벨 상태 넷, 봉투 모형 50%, 일치 확률 0.5, 텔레포테이션 (0.6, 0.8)과 결과 11의 보정을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/quantum-gates-and-reversible-circuits": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "고전 if 한 줄을 양자 회로로 옮기는 한 사례에서 게이트의 조건, 가역화, 역계산, 위상 되차기, T 개수까지 같은 보조 줄 하나로 이어져 나누면 사례를 다시 세워야 한다. 간섭 알고리즘은 Q4, 오류 정정 비용은 이후 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 H(0.6, 0.8)=(0.99, −0.14), 벨 상태 (0.71,0,0,0.71), 거리 4의 10개 게이트, Toffoli 3개와 2(n−2)+1, 남기면 확률 0.5, CNOT 하나의 (0.5,−0.5,−0.5,0.5)를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/interference-and-first-quantum-algorithms": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "H 두 번의 경로 합에서 시작해 같은 H 줄·상자·H 줄 틀에 약속만 바꾼 세 알고리즘이 이어져 나누면 같은 회로를 세 번 다시 그려야 한다. 푸리에 변환과 Shor는 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 끝 1의 +0.5−0.5=0, 상수·균형 표의 네 행, s=101의 무늬 + − + − − + − +와 결과 101, Simon s=11의 y∈{00,11}, n=10·20·40의 32·1,024·1,048,576을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/quantum-fourier-transform-and-phase-estimation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "8칸 시곗바늘 계산에서 회로의 구조와 T 게이트의 각도 읽기까지 같은 변환을 정방향과 역방향으로 쓰는 글이라 나누면 같은 8칸 사례를 두 번 세워야 한다. 주기 복원과 비용은 Shor 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 8칸 입력 ½ 네 칸, 출력 0·4번 확률 ½, 회전 n(n−1)/2, φ=1/8→001, φ=1/16→0.411을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/shor-algorithm-circuit-and-cost": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "N=21의 측정값 85에서 주기 6과 인수 3·7을 얻는 후처리와, 같은 구조를 2,048비트로 키울 때 비용이 거듭제곱에 쏠린다는 계산이 같은 N, 같은 회로 세 덩어리를 공유해 나누면 사례를 다시 세워야 한다. 변환 자체는 Q6, 암호 영향은 위험 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 N=21, Q=512, 85/512 → 1/6 → 주기 6, gcd 7과 3, 서로소 밑 11개 중 6개, 2n³ ≈ 1.7×10¹⁰, 추정서 표 숫자를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/qubit-hardware-metrics-and-platforms": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "기사 제목에서 지표 다섯, 여섯 방식, 빠른 시계와 느린 시계, 기사 읽기까지 같은 비교 틀로 이어져 나누면 지표를 다시 세워야 한다. 초전도·이온·원자 각각의 깊은 구현과 냉동기 배선은 후속 글의 소유다.",
+    sharedGate:
+      "본문·장면·연습문제가 문턱 1% 대비 12.7배·6.8배·17배, 결맞음/주기 1,527과 12,600, 1주 × 1,000 ≈ 19년을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/quantum-error-correction-surface-code": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "반복 부호의 신드롬에서 위상 오류, 표면 부호 격자, 거리와 Λ, 논리 큐비트 하나의 크기까지 같은 3p²·2d²−1·Λ 계산으로 이어져 나누면 숫자를 다시 세워야 한다. 부호 위의 게이트와 디코더, 자원 추정서 읽기는 후속 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 3p² 0.03%와 0.0003%, 17·49·97, 0.143%÷2.14, 거리 63과 7,937, 1,352와 약 5.9배를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/fault-tolerant-gates-magic-states-decoders": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "T가 못 만들어지는 벽에서 매직 상태, 공장, 디코더 반응 시간까지 6.5×10⁹ Toffoli와 12.07시간이라는 같은 두 숫자로 이어져 나누면 이 계산을 다시 세워야 한다. 논리 큐비트 실험표와 qLDPC는 Q17, 추정서 읽기는 Q18이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 3.5×10⁻⁸과 1.5×10⁻²¹과 225개, 50배와 지수 5.6, 1.5×10⁵개/초와 공장 4개, 90,909주기분, 65,000초와 12.07시간을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "quantum/reading-quantum-resource-estimates": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "897,864의 세 항 덧셈에서 시작해 같은 숫자를 변천 표, 큐비트·시간 곱, 필요량 간격으로 다시 쓰는 구조라 나누면 합산을 두 번 세워야 한다. 날짜에 민감한 표는 estimateTable.ts에 떼어 두어 갱신이 쉽다. 부호 위 게이트는 Q16, 논리 큐비트 실험표는 Q17이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 550,400·177,112·170,352·897,864, 논리 1,537, 평균 584, 1.6×10⁸과 1.07×10⁸과 7.2×10⁷, 1.4×10¹²배와 5×10⁹배, X+Y>Z의 15·3·12·20을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "crypto/pqc-standards-map-and-families": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "상태 표에서 계열, 크기 계산, 새 격자 결과의 대입까지 같은 이름들(ML-KEM·ML-DSA·SLH-DSA·HQC·FN-DSA)을 지도 한 장 위에서 읽는 글이라 나누면 지도가 끊긴다. 알고리즘 내부는 기존 글이, 하이브리드·인증서·전환 일정·구현 함정은 같은 묶음의 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 ML-DSA-44 3,732(약 38.9배), SLH-DSA-128s 7,888(약 82.2배), ML-KEM-768 2,272 대 HQC-3 13,492(약 5.9배), 지수 419,904와 2,187배, q 하한 8,448, 예외 비율 약 0.78을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "crypto/hybrid-key-exchange-tls-ssh": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "하이브리드 결합, 1,216·1,120바이트, 첫 패킷 초과, SSH 기본값이 같은 바이트 계산 하나로 이어져 나누면 사례를 다시 세워야 한다. 인증서와 서명의 바이트는 C9, 일정과 목록은 C10이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 1,216·1,120·2,336(36.5배)·64바이트 비밀, 250 + 1,216 = 1,466과 MSS 1,460 대비 6바이트, 1,498을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "crypto/pq-certificates-and-signature-size": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서명 개수, 14,724바이트 합계, 초기 창·QUIC 한도, 포함 증명 640바이트가 같은 구성 하나에서 이어져 나누면 숫자를 다시 세워야 한다. 키 교환 바이트는 C8, 일정과 목록은 C10이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 5 × 64 + 2 × 32 = 384, 5 × 2,420 + 2 × 1,312 = 14,724, 20,449, 14,600 대비 124, 3,600 대비 11,124, 20 × 32 = 640, 4,372를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "crypto/pqc-migration-timelines-and-inventory": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "세 해의 기한, X + Y > Z, 여섯 층의 목록, 민첩성의 칸 계산, 갱신 불가능한 키가 같은 가정(X 10, Y 6, Z 15)으로 이어져 나누면 사례를 다시 세워야 한다. 구현 함정과 표준 지도는 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 10 + 6 = 16 > 15(1년 늦음), 10 + 4 = 14, 2 + 15 = 17 > 15, 2,420 − 128 = 2,292와 18.9배, 2030·2031·2035와 TLS 1.3 2030-01-02를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "crypto/qkd-distance-nodes-and-device-attacks": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "거리와 키 속도의 상한에서 신뢰 노드의 키 노출, 검출기 공격, 기관 입장까지 같은 가정 숫자(10억 펄스/초, 0.2 dB/km)로 이어지는 글이라 나누면 사양표를 읽는 하나의 질문이 끊긴다. 얽힘 기반 QKD와 decoy state는 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 100 km 1%, 200 km 144 kbit/s, 400 km 14.4 bit/s, 1,002 km 256비트 약 7시간, 8비트 노드 예, 8회차 표(클릭 5, 남는 3비트)를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4898,7 +5189,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/serving-benchmark-methodology": "897d757a3f9a5963",
   "ai/inference-runtime-anatomy": "1273b144bfb47bbb",
   "gpu/warp-specialization-and-async-pipelines": "dfd03ebb48bc4166",
-  "ai/vla-embodiment-gap": "2172f3cd679a7236",
+  "ai/vla-embodiment-gap": "06c3e044e5324087",
   "ai/in-context-lora": "bddb30699b3f8224",
   "risk/risk-diversification-and-pricing": "e03d7dc0812fca9c",
   "money/time-value-and-discounting": "0df948b48f735a53",
@@ -5366,7 +5657,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "ai/fast-weight-memory-and-chunkwise-recurrence":"436434fc0af6b7d9",
 "ai/flash-attention-io-aware-kernel":"0f407ab180206598",
 "ai/reward-design-for-verifiable-rl":"d3f5c2f09742e4a0",
-"ai/world-model-latent-planning":"8563e5caa0e648cb",
+"ai/world-model-latent-planning":"3fe721cd9b07e147",
 "banking/repo-and-collateral-funding":"701b606480b7f0b1",
 "blockchain/ethereum-future-roadmap":"4f620bfba15699ff",
 "blockchain/glamsterdam-block-execution":"d4a7145b9bb8afa4",
@@ -5402,13 +5693,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "crypto/constraint-systems":"b3ce138e3d7cbb75",
 "crypto/fri":"d9be983c448939d6",
 "crypto/jolt":"0e98ef8a30646896",
-"crypto/ml-kem-and-noisy-equations":"8d44b3ad8e69e633",
+"crypto/ml-kem-and-noisy-equations":"5b047cab1e5cb0ab",
 "crypto/nova":"a82b4fd362afcf66",
 "crypto/polycommit":"08fa1b38ac8cdbbf",
-"crypto/post-quantum-signatures":"39a2f01634986a2e",
+"crypto/post-quantum-signatures":"3f722ee215a76834",
 "crypto/prover-memory-and-verifier-cost":"29c4088efc442ee4",
-"crypto/quantum-computing-and-cryptographic-risk":"9ecf15f40f592610",
-"crypto/quantum-key-distribution":"01a7cdef7d7ea08f",
+"crypto/quantum-computing-and-cryptographic-risk":"05bb0a4005694364",
+"crypto/quantum-key-distribution":"71e5883737f2bebb",
 "crypto/snark-overview":"4c0a85fc55e6d1de",
 "crypto/stark-theory":"5ea999c3ddb7e302",
 "crypto/zk-theory":"cc004a224a884725",
@@ -5557,4 +5848,37 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/ethernet-ai-fabric-cases": "e6243e35fe45290d",
   "gpu/rdma-congestion-signals": "987bd760264dadc0",
   "gpu/roce-congestion-host-vs-switch": "9f20bbdc4318e2d9",
+  "ai/batch-inference-lane-and-shared-pool": "6b1b1678afd299e2",
+  "ai/camera-geometry-triangulation": "6ad797fc6f172902",
+  "ai/feedforward-3d-reconstruction": "004a4eaa8aa14541",
+  "ai/gaussian-splatting": "461ab5846d531b42",
+  "ai/interactive-video-world-models": "16d810837f09fe37",
+  "ai/kv-cache-tiering-offload-vs-recompute": "694357c4992883a4",
+  "ai/model-based-rl-imagination": "eb7173c8dc7d0846",
+  "ai/model-sleep-wake-and-load-time": "a196c10cf20c78d9",
+  "ai/nerf-volume-rendering": "be51170bb05f5bd7",
+  "ai/realtime-world-model-serving": "0bd60aea2396f833",
+  "ai/scene-3d-big-picture": "93ba5f16f0a7a472",
+  "ai/speculation-length-adaptation": "d4091b7d6cac8614",
+  "ai/world-model-five-meanings": "ed1e378ac0a8fa5f",
+  "cloud/software-l4-balancer-internals": "48502d2981a8bb13",
+  "crypto/hybrid-key-exchange-tls-ssh": "d6361032c48a05fb",
+  "crypto/pq-certificates-and-signature-size": "3141ccef4fbdd9b8",
+  "crypto/pqc-migration-timelines-and-inventory": "0dac10fb39bfeb48",
+  "crypto/pqc-standards-map-and-families": "ad1e94ca0a0c7e82",
+  "crypto/qkd-distance-nodes-and-device-attacks": "084d70eb648aa4e0",
+  "gpu/gpu-fragmentation-bin-packing-and-scale-in": "57e73abd58d17113",
+  "gpu/gpu-node-failure-triage-and-ettr": "ee7e41c7e649a644",
+  "gpu/multi-cluster-gpu-queues": "3b56398a7a2c1910",
+  "isms-aml/sender-bound-tokens-dpop-mtls": "b02404366b0c6e58",
+  "quantum/entanglement-no-cloning-teleportation": "cc55188362132b4f",
+  "quantum/fault-tolerant-gates-magic-states-decoders": "c8ab97f41711663f",
+  "quantum/interference-and-first-quantum-algorithms": "2a9d943c912d63f1",
+  "quantum/quantum-error-correction-surface-code": "59d653ddaff01ebd",
+  "quantum/quantum-fourier-transform-and-phase-estimation": "762577b0c5641f8f",
+  "quantum/quantum-gates-and-reversible-circuits": "aefd75218180ae40",
+  "quantum/qubit-amplitude-phase-measurement": "f03e4ceca703d408",
+  "quantum/qubit-hardware-metrics-and-platforms": "b8576fed3f9b5df5",
+  "quantum/reading-quantum-resource-estimates": "ba451e41ff610ea3",
+  "quantum/shor-algorithm-circuit-and-cost": "878bbd4a60975001",
 };

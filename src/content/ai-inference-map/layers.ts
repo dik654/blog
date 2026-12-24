@@ -41,6 +41,11 @@ export const MAP_LAYERS: readonly MapLayer[] = [
     short: "GPU 메모리",
     summary: "가중치와 KV 캐시가 자리를 나눠 쓰고, decode 속도는 이 메모리를 읽는 속도에 묶입니다.",
     scene: "OOM이 나거나 동시 요청 수를 못 올릴 때",
+    parts: [
+      { id: "contents", title: "무엇이 자리를 차지하나", note: "가중치와 KV 캐시가 GPU 메모리를 어떻게 나눠 쓰나" },
+      { id: "size", title: "얼마나 크고 어떻게 나누나", note: "토큰 하나의 KV는 얼마이고, 어떤 단위로 나눠 두나" },
+      { id: "tier", title: "자리가 차면 내려 두기", note: "밀려난 KV를 버리나 내려 두나, 내려 둔 것을 가져올까 다시 계산할까" },
+    ],
   },
   {
     id: "gpu-link",

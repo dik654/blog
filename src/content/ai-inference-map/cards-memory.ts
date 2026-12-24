@@ -9,6 +9,7 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "gpu-memory-contents",
     layer: "memory",
+    part: "contents",
     kind: "실무",
     concept: "GPU 메모리 구성",
     question: "모델은 올라갔는데 동시 요청 수를 못 올리거나 OOM이 나면 무엇부터 셀까?",
@@ -43,6 +44,7 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "previous-tokens",
     layer: "memory",
+    part: "contents",
     kind: "원리",
     concept: "앞 토큰 전체 보기",
     question: "새 토큰은 왜 이전 토큰을 여러 개 다 볼까?",
@@ -74,6 +76,7 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "kv-cache",
     layer: "memory",
+    part: "contents",
     kind: "원리",
     concept: "KV 캐시",
     question: "KV 캐시에는 언제 무엇이 쌓일까?",
@@ -110,7 +113,8 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "kv-size",
     layer: "memory",
-    kind: "원리",
+    part: "size",
+    kind: "실무",
     concept: "토큰당 KV 크기",
     question: "KV 캐시는 토큰 하나에 얼마나 커질까?",
     aliases: ["KV 캐시 크기 계산법은?", "KV 헤드와 Q 헤드 중 무엇을 곱해?", "8천 토큰 요청은 KV를 얼마나 써?", "MoE에서 전문가를 늘리면 KV 캐시도 커질까?", "전문가 수와 KV 캐시는 관계가 있어?", "컨텍스트 상한을 줄이면 왜 동시 처리가 살아나나?", "긴 컨텍스트 창을 열면 무엇이 비용이 되나?"],
@@ -156,6 +160,7 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "paged-kv",
     layer: "memory",
+    part: "size",
     kind: "원리",
     concept: "PagedAttention 블록",
     question: "PagedAttention은 무엇을 페이지로 나눌까?",
@@ -182,6 +187,7 @@ export const MEMORY_CARDS: readonly MapCard[] = [
   {
     id: "cpu-gpu-l2",
     layer: "memory",
+    part: "size",
     kind: "원리",
     concept: "CPU L2와 GPU L2",
     question: "CPU의 L2와 GPU의 L2는 같은 것일까?",
@@ -206,6 +212,56 @@ export const MEMORY_CARDS: readonly MapCard[] = [
       deep: {
         text: "L2에서 찾으면 HBM 읽기가 줄지만, 8,192토큰 요청 하나의 KV만 1 GiB라 L2(크기는 GPU 세대마다 다르고 HBM보다 훨씬 작음)에 다 담기지 않습니다. 그래서 긴 문맥의 decode 속도는 결국 HBM에서 KV와 가중치를 읽는 속도가 정합니다.",
         source: { label: "NVIDIA Hopper 조정 안내서 · L2 캐시", href: "https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html" },
+      },
+    },
+  },
+  {
+    id: "kv-offload",
+    layer: "memory",
+    part: "tier",
+    kind: "실무",
+    concept: "KV 캐시 내려 두기",
+    question: "GPU 메모리가 꽉 차면 쌓아 둔 기록은 버리나요?",
+    aliases: ["KV 캐시를 CPU 메모리나 디스크에 내려 둘 수 있나?", "밀려난 앞부분은 다시 계산해야 하나?", "KV 캐시 계층을 더하면 적중률이 얼마나 오르나?"],
+    prereq: ["kv-cache", "kv-size", "prefix-cache"],
+    deeper: [
+      { label: "KV 캐시 계층: 내려 둘 곳", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute#tiers" },
+      { label: "계층을 더하면 적중률이 오릅니다", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute#hit-rate" },
+    ],
+    tiers: {
+      basic: {
+        text: "버리면 같은 앞부분이 다시 올 때 처음부터 prefill해야 하므로, GPU 밖 계층(CPU 메모리, 로컬 디스크, 다른 서버)에 내려 두고 재사용합니다. 계층은 가까울수록 빠르고 좁으며, 멀수록 느리고 넓습니다.",
+      },
+      easy: {
+        text: "8,192 token 앞부분의 KV는 token당 128 KiB라 1 GiB이고 다시 계산하면 328 ms입니다. 1 GiB짜리 앞부분 300종이 초당 10번 오면 GPU 40 GiB만으로는 적중률이 13.3%라 prefill이 매초 2.84초치 쌓이고, CPU 메모리 256 GiB를 더하면 98.7%라 0.04초치로 줄어듭니다.",
+      },
+      deep: {
+        text: "1 GiB를 GPU까지 옮기는 시간은 CPU 메모리 약 43 ms, 로컬 NVMe 약 179 ms, 100 Gbps 망 약 107 ms, 10 Gbps 망 약 1,074 ms입니다(가정한 대역폭). 적중률은 용량 ÷ 작업 집합으로 어림하고 실제 요청은 쏠려 이 값은 하한에 가깝습니다. 내려 둔 사본을 가져올지는 다음 카드가 정합니다.",
+      },
+    },
+  },
+  {
+    id: "transfer-vs-recompute",
+    layer: "memory",
+    part: "tier",
+    kind: "원리",
+    concept: "가져올까 다시 계산할까",
+    question: "내려 둔 KV는 가져오는 게 빠른가요, 다시 계산하는 게 빠른가요?",
+    aliases: ["KV 전송과 재계산의 손익 분기는?", "어떤 계층의 사본까지 가져올 가치가 있나?", "조각이 작으면 전송이 왜 느려지나?"],
+    prereq: ["kv-offload", "prefill-decode"],
+    deeper: [
+      { label: "옮길까 다시 계산할까는 대역폭 하나로 갈립니다", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute#break-even" },
+      { label: "조각이 작으면 실효 대역폭이 내려갑니다", href: "/cs/ai/kv-cache-tiering-offload-vs-recompute#piece-size" },
+    ],
+    tiers: {
+      basic: {
+        text: "옮기는 시간도 다시 계산하는 시간도 token 수에 비례해 같다고 놓으면 길이가 사라지고 대역폭 하나가 기준이 됩니다. 기준은 token당 KV byte × prefill token/s이고, 이보다 빠른 길의 사본은 가져오고 느리면 다시 계산합니다.",
+      },
+      easy: {
+        text: "token당 KV가 128 KiB이고 GPU가 초당 25,000 token을 prefill한다면 기준은 약 3.3 GB/s입니다. CPU 메모리(25 GB/s)·100 Gbps 망(10)·NVMe(6)는 가져오는 쪽이 짧고, 10 Gbps 망(1)은 328 ms 계산이 더 짧습니다.",
+      },
+      deep: {
+        text: "GPU가 두 배 빨라지면 기준도 두 배가 되어 가져오기에 불리해집니다. 선로가 빨라도 조각이 작으면 실효 대역폭이 떨어져, 32 KiB 조각마다 호출 준비 10 µs가 들면 약 2.9 GB/s로 기준 아래입니다. 이 비교는 사본이 이미 계층에 있을 때만 의미가 있고, 사본을 내려 두는 쓰기 시간은 따로 듭니다.",
       },
     },
   },

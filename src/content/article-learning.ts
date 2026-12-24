@@ -236004,7 +236004,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "장부 속 오류 없는 작업 칸과 실제 잡음 있는 소자는 다릅니다.",
         workedExample:
-          "논리 큐비트 1,200개라는 회로 추정만으로 물리 소자 1,200개가 충분하다고 결론낼 수 없습니다.",
+          "논리 큐비트 1,200개라는 회로 추정만으로 물리 소자 1,200개가 충분하다고 결론낼 수 없습니다. 2026-11 조회표 공유 추정은 논리 1,450개에 물리 100만 개 미만, 더 빠른 구성은 논리 2,925개에 약 320만 개로 같은 논문 안에서도 구성마다 다릅니다.",
         boundary:
           "자원 추정, 소형 장치 실험, 상용 암호 해독 성공은 서로 다른 증거입니다.",
       },
@@ -236121,6 +236121,7 @@ export const ARTICLE_LEARNING: Readonly<
         answerChecklist: [
           "오류율·소자 종류·연결·정정 일정이 달라 같은 기계의 수치가 아닙니다.",
           "동일한 조건으로 다시 산정하지 않고 최소값을 합치면 존재하지 않는 장치를 만들게 됩니다.",
+          "2026-02의 10만 개 미만(시간·해독기 범위 미확인), 2026-05의 약 50만 개(느린 시계 원자), 2026-11의 100만 개 미만·약 2.7일은 각기 다른 장치 가정의 추정입니다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["quantum-logical-physical-resource-boundary"],
@@ -236589,10 +236590,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "2026년 기준 ML-DSA·SLH-DSA의 최종 표준과 Falcon·HQC의 상태를 구분하세요.",
+          "2026-12 기준 ML-DSA·SLH-DSA의 최종 표준과 Falcon(FN-DSA)·HQC의 상태를 구분하세요.",
         answerChecklist: [
           "FIPS204·205는 2024년 최종 표준으로 발표됐습니다.",
-          "Falcon 기반 FN-DSA와 HQC는 NIST의 후속 표준화 작업 중이며 이미 최종 FIPS라고 부르지 않습니다.",
+          "Falcon 기반 FN-DSA는 최종 표준이 아니며 본문은 계획 변경을 확인하지 못했다고 적습니다. HQC는 서명이 아니라 키 설정(KEM)이며 FIPS를 개발 중입니다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["post-quantum-signature-deployment"],
@@ -236766,6 +236767,7 @@ export const ARTICLE_LEARNING: Readonly<
         answerChecklist: [
           "상대 신원과 메시지 무결성을 인증하고, 기저·검사·정정·추출 선택을 세션에 묶어야 합니다.",
           "사전 공유 비밀이나 PQC 서명을 사용할 수 있고 인증 실패 시 키를 내보내지 않습니다.",
+          "영국 사이버보안센터 백서(2025-08-05)도 QKD는 인증을 제공하지 않는다고 적고 정부·군용 QKD를 지원하지 않습니다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["qkd-authenticated-device-boundary"],
@@ -276814,6 +276816,5432 @@ export const ARTICLE_LEARNING: Readonly<
         answerChecklist: ["다른 회사 장비와 섞으면 남는 기능을 물음", "적응 라우팅은 Spectrum-X 플랫폼에서만 지원, Spectrum-4는 800G 링크 미지원", "수치가 실측인지 모의실험인지 비교 조건을 물음(학습 스텝 비교는 모의실험)"],
         sectionId: "which-layer-open",
         requiredConcepts: ["ethernet-open-layer-three-readings", "ecn-after-adaptive-routing-exhausted"],
+      },
+    ],
+  },
+  "ai/batch-inference-lane-and-shared-pool": {
+    entryLevel: false,
+    entryNote:
+      "밤에 노는 GPU 16장의 풀에서 시작해 빈 GPU-시간 208과 필요량 55.6, 선점 한 번의 낭비 2.2% 대 44%를 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "즉시 응답이 필요 없는 요청은 파일과 24시간 마감으로 따로 받아 대화형이 비운 GPU-시간에 채우면 장비를 더 사지 않고 처리됩니다. 한 풀을 나눠 쓰려면 기본 몫과 빌리는 한도, 되찾는 선점을 적어 두어야 하고, 선점이 싸려면 일감을 작은 조각으로 나눕니다.",
+    assumedKnowledge: [
+      { id: "capacity-planning-peak-headroom", role: "첨두에 맞춘 풀이 첨두가 아닌 시간에 비는 구조를 배치 일감의 재료로 재사용합니다." },
+      { id: "fixed-pool-reallocation", role: "총량이 고정이면 한쪽의 증가가 다른 쪽의 희생이라는 성질을 Kueue 설정으로 구체화하는 출발점으로 씁니다." },
+    ],
+    introducedHere: [
+      { id: "batch-api-async-contract", role: "공개 배치 API 둘의 공통 계약을 표로 비교해 소개합니다." },
+      { id: "idle-gpu-hours-batch-fill", role: "빈 208 GPU-시간과 필요량 55.6을 비교하는 계산을 소개합니다." },
+      { id: "batch-deadline-admission", role: "마감을 받아 시간대별로 판정하고 만료를 돌려주는 접수 규칙을 소개합니다." },
+      { id: "kueue-quota-borrow-lend", role: "대화형 12·배치 4의 기본 몫과 빌리는 한도 8로 Kueue 설정을 소개합니다." },
+      { id: "kueue-reclaim-preemption", role: "기본 몫 안의 대기 작업이 빌려 간 몫을 되찾는 선점과 후보 순서를 소개합니다." },
+      { id: "preemption-chunk-size-cost", role: "조각 10분이면 2.2%, 6시간이면 44%인 계산으로 선점 비용을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "batch-api-async-contract",
+        sectionId: "contract",
+        intuition: "답을 바로 받지 않는 대신 값을 깎는 주문 방식으로, 택배를 당일 배송 대신 며칠 안에 받는 대신 싸게 받는 것과 같습니다.",
+        workedExample: "하루 2억 token을 표준 단가 2달러/백만 token(가정)으로 부르면 400달러이고 배치는 반값인 200달러입니다.",
+        boundary: "반값의 이유와 내부 처리 방식은 두 문서에 없어 확인하지 못했고, 단가와 한도는 문서의 현재 값이라 바뀔 수 있습니다.",
+      },
+      {
+        id: "idle-gpu-hours-batch-fill",
+        sectionId: "lane-math",
+        intuition: "대화형이 가게 문을 연 시간 밖의 빈 좌석을 세어 단체 예약을 받는 계산입니다.",
+        workedExample: "풀 16×24 = 384에서 대화형 176을 빼면 빈 208이고, 일감은 200,000,000 ÷ 3,600,000 = 55.6이라 3.7배 여유입니다.",
+        boundary: "처리량 1,000 token/s와 일감 크기는 가정입니다. 내 엔진과 모델에서 잰 값으로 다시 계산해야 합니다.",
+      },
+      {
+        id: "batch-deadline-admission",
+        sectionId: "deadline",
+        intuition: "마감이 있는 일은 그 마감까지 시간이 충분한지 보고 받고, 못 맞추면 못 맞췄다고 알려 줍니다.",
+        workedExample: "밤 12장이면 55.6 ÷ 12 = 4.6시간이라 받고, 낮 4장만 쓰면 55.6 ÷ 4 = 13.9시간이라 낮 10시간 안에는 40까지만 처리합니다.",
+        boundary: "대화형 수요 예측이 틀리면 빈 시간이 줄어 판정이 어긋납니다. 공급자의 내부 판정 방식은 문서에 없습니다.",
+      },
+      {
+        id: "kueue-quota-borrow-lend",
+        sectionId: "shared-pool",
+        intuition: "방을 나눠 쓰는 두 팀이 각자 보장된 자리를 갖고, 한 팀이 비우면 다른 팀이 임시로 앉는 약속입니다.",
+        workedExample: "대화형 12, 배치 4가 기본 몫이고 합이 풀 16과 같습니다. 배치는 대화형이 쉬는 몫을 최대 8까지 빌려 12장을 씁니다.",
+        boundary: "필드 이름과 기본값은 Kueue 문서의 현재 내용이고 버전에 따라 바뀔 수 있습니다. 관리 도구 설치와 정확한 YAML은 다루지 않았습니다.",
+      },
+      {
+        id: "kueue-reclaim-preemption",
+        sectionId: "shared-pool",
+        intuition: "빌려 준 자리의 주인이 돌아오면 앉아 있던 사람이 일어나는 규칙입니다.",
+        workedExample: "대화형이 기본 몫 12 안에서 자리를 요구하면 reclaimWithinCohort가 Any일 때 배치가 빌린 8이 후보가 되고, 낮은 우선순위와 최근 입장 순으로 고릅니다.",
+        boundary: "문서는 쫓겨난 작업이 다시 대기열로 돌아가는지 직접 쓰지 않아 확인하지 못했습니다. Fair Sharing 전략은 다루지 않았습니다.",
+      },
+      {
+        id: "preemption-chunk-size-cost",
+        sectionId: "preempt-cost",
+        intuition: "저장 없이 한 시간 쓴 글보다 10분마다 저장한 글이 정전 때 덜 잃습니다.",
+        workedExample: "조각 10분이면 (5×8 + 4×8) ÷ 60 = 1.2 GPU-시간으로 일감의 2.2%, 조각 6시간이면 (3×8×60 + 32) ÷ 60 ≈ 24.5 GPU-시간으로 44%입니다.",
+        boundary: "시각이 조각 안에서 고르다는 가정과 적재 4분, 하루 한 번의 선점은 설명용입니다. 실제 손실은 저장 지점 간격과 모델 크기로 재야 합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 밤에 놀까", relation: "첨두에 맞춘 풀이 남기는 빈 시간과 배치 일감을 비교합니다.", concepts: ["idle-gpu-hours-batch-fill"] },
+      { label: "02 어떤 약속으로 받나", relation: "공개 배치 API의 계약과 마감 접수 규칙을 봅니다.", concepts: ["batch-api-async-contract", "batch-deadline-admission"] },
+      { label: "03 한 풀을 어떻게 나누나", relation: "기본 몫·빌리기·회수 선점으로 양보 규칙을 적습니다.", concepts: ["kueue-quota-borrow-lend", "kueue-reclaim-preemption"] },
+      { label: "04 쫓겨나면 얼마 잃나", relation: "일감 조각 크기가 선점 낭비를 정합니다.", concepts: ["preemption-chunk-size-cost"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "풀 16장에서 대화형이 낮 10시간 12장, 나머지 14시간 4장을 쓸 때 빈 GPU-시간과 사용률을 구하세요.",
+        answerChecklist: ["12×10 + 4×14 = 176", "384 − 176 = 208", "176 ÷ 384 = 45.8%"],
+        sectionId: "lane-math",
+        requiredConcepts: ["idle-gpu-hours-batch-fill"],
+      },
+      {
+        level: "basic",
+        question: "하루 2억 token을 GPU 한 장이 초당 1,000 token으로 처리할 때 필요한 GPU-시간을 구하세요.",
+        answerChecklist: ["1,000 × 3,600 = 3,600,000 token/GPU-시간", "200,000,000 ÷ 3,600,000", "약 55.6 GPU-시간"],
+        sectionId: "lane-math",
+        requiredConcepts: ["idle-gpu-hours-batch-fill"],
+      },
+      {
+        level: "basic",
+        question: "두 공급자의 배치 API가 공통으로 내세우는 가격과 완료 창을 쓰세요.",
+        answerChecklist: ["표준 호출의 50%", "24시간 완료 창", "창을 넘기면 건별로 만료"],
+        sectionId: "contract",
+        requiredConcepts: ["batch-api-async-contract"],
+      },
+      {
+        level: "basic",
+        question: "55.6 GPU-시간을 밤 빈 12장과 낮 빈 4장으로 각각 돌릴 때 걸리는 시간을 구하세요.",
+        answerChecklist: ["55.6 ÷ 12 = 4.6시간", "55.6 ÷ 4 = 13.9시간", "낮에는 4×10 = 40까지만 처리"],
+        sectionId: "deadline",
+        requiredConcepts: ["batch-deadline-admission"],
+      },
+      {
+        level: "basic",
+        question: "대화형 12, 배치 4가 기본 몫일 때 배치가 쓸 수 있는 최대 장 수와 borrowingLimit를 쓰세요.",
+        answerChecklist: ["최대 12장", "borrowingLimit 8", "기본 몫의 합 16이 풀 총량"],
+        sectionId: "shared-pool",
+        requiredConcepts: ["kueue-quota-borrow-lend"],
+      },
+      {
+        level: "basic",
+        question: "조각이 10분일 때 8장이 회수되면 평균 손실과 하루 일감 대비 비율을 구하세요.",
+        answerChecklist: ["(10÷2)×8 = 40 GPU-분", "적재 4×8 = 32 GPU-분", "1.2 ÷ 55.6 = 2.2%"],
+        sectionId: "preempt-cost",
+        requiredConcepts: ["preemption-chunk-size-cost"],
+      },
+      {
+        level: "advanced",
+        question: "밤 빈 GPU가 8장으로 줄고 일감이 4억 token이 되면 필요량과 걸리는 시간, 전용 GPU 장 수를 구하세요.",
+        answerChecklist: ["400,000,000 ÷ 3,600,000 = 111.1 GPU-시간", "111.1 ÷ 8 = 13.9시간", "111.1 ÷ 24 = 4.6 → 5장"],
+        sectionId: "deadline",
+        requiredConcepts: ["idle-gpu-hours-batch-fill", "batch-deadline-admission"],
+      },
+      {
+        level: "advanced",
+        question: "조각을 6시간으로 둘 때 낭비 비율을 구하고 이런 일감을 빌린 몫에 올리면 안 되는 이유를 쓰세요.",
+        answerChecklist: ["(3×8 + 0.53) ÷ 55.6 = 44%", "평균 3시간치 진행이 사라짐", "빌린 몫은 회수될 수 있어 중단돼도 되는 일만 올림"],
+        sectionId: "preempt-cost",
+        requiredConcepts: ["preemption-chunk-size-cost", "kueue-reclaim-preemption"],
+      },
+      {
+        level: "advanced",
+        question: "배치의 기본 몫을 0으로 두면 어떤 날 어떤 문제가 생기는지, 4로 두면 낮에 얼마가 진행되는지 쓰세요.",
+        answerChecklist: ["대화형이 종일 바쁘면 일감이 굶음", "4 × 10 = 40 GPU-시간 진행", "너무 크면 대화형이 되찾을 몫이 줄어듦"],
+        sectionId: "limits",
+        requiredConcepts: ["kueue-quota-borrow-lend"],
+      },
+      {
+        level: "advanced",
+        question: "Kueue의 선점과 엔진 안 KV 선점이 다른 층이라는 말을 대상과 비용 측면에서 설명하세요.",
+        answerChecklist: ["Kueue 선점은 작업 전체를 내림", "KV 선점은 요청 하나의 캐시를 비움", "두 층이 겹치면 지연 원인을 가리기 어려움"],
+        sectionId: "limits",
+        requiredConcepts: ["kueue-reclaim-preemption"],
+      },
+    ],
+  },
+  "gpu/multi-cluster-gpu-queues": {
+    entryLevel: false,
+    entryNote:
+      "빈 GPU가 16·28·8인 클러스터 셋에서 24장짜리 Job을 사람이 고를 때와 큐에 맡길 때의 시작 시각 차이 3시간을 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "클러스터가 둘 이상이면 몫을 빌리는 일(cohort)과 일을 보내는 일(MultiKueue)이 달라집니다. 관리 클러스터가 복사해 보내고 먼저 수락한 한 곳만 남기므로 빈 곳은 빨리 찾지만 가장 잘 맞는 곳을 고르지는 않고, 데이터가 멀면 옮기는 시간을 따로 따져야 합니다.",
+    assumedKnowledge: [
+      { id: "gang-scheduling-resource-ownership", role: "24장이 한꺼번에 있어야 시작하는 일이라는 성질을 수락 판정의 전제로 재사용합니다." },
+      { id: "kueue-quota-borrow-lend", role: "한 클러스터 안의 기본 몫과 빌려 쓰기를 클러스터 사이 보내기와 비교하는 기준으로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "cohort-borrow-vs-cross-cluster-dispatch", role: "빌려 쓰기와 보내기의 차이를 표로 소개합니다." },
+      { id: "multikueue-manager-worker-dispatch", role: "복사, 먼저 수락, 삭제, Job 생성의 흐름을 24장 Job 사례로 소개합니다." },
+      { id: "multikueue-dispatcher-modes", role: "세 dispatcher 방식과 Incremental의 최대 지연 식을 소개합니다." },
+      { id: "data-transfer-vs-wait-saved", role: "데이터 2 TB를 옮기는 26.7분과 줄어든 기다림 3시간의 비교를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "cohort-borrow-vs-cross-cluster-dispatch",
+        sectionId: "borrow-vs-dispatch",
+        intuition: "같은 건물 안에서 빈 책상을 빌리는 일과 다른 건물로 사람을 보내는 일의 차이입니다.",
+        workedExample: "대화형 12·배치 4의 기본 몫을 한 클러스터에서 빌리는 것은 숫자 이동이고, 24장짜리 Job을 B로 보내는 것은 Workload와 Job의 이동입니다.",
+        boundary: "cohort가 클러스터 경계를 넘지 않는다는 말은 문서에 직접 적히지 않았고 이 글의 읽기입니다.",
+      },
+      {
+        id: "multikueue-manager-worker-dispatch",
+        sectionId: "trace",
+        intuition: "여러 지점에 같은 주문서를 돌려 먼저 응답한 지점에 맡기고 나머지 주문서는 거두는 방식입니다.",
+        workedExample: "A 16, B 28, C 8에 24장 Job의 복사본이 가면 28 ≥ 24인 B가 먼저 수락해 이기고, A와 C의 복사본은 지워지며 Job은 B에만 만들어집니다.",
+        boundary: "가장 잘 맞는 곳이 아니라 가장 먼저 받은 곳이 이깁니다. 동시 수락과 관리 클러스터 장애 때의 동작은 문서에 없어 확인하지 못했습니다.",
+      },
+      {
+        id: "multikueue-dispatcher-modes",
+        sectionId: "modes",
+        intuition: "같은 주문서를 모든 지점에 한꺼번에 돌릴지, 세 곳씩 5분 간격으로 늘려 돌릴지의 선택입니다.",
+        workedExample: "여섯 번째 곳만 자리가 있을 때 stepSize 3이면 (2−1)×5 = 5분, stepSize 1이면 (6−1)×5 = 25분 늦어집니다.",
+        boundary: "기본 묶음 3과 5분은 문서의 현재 값입니다. 5분은 아무도 수락하지 않는 최악의 위쪽 한계입니다.",
+      },
+      {
+        id: "data-transfer-vs-wait-saved",
+        sectionId: "data",
+        intuition: "택배를 싼 곳에서 보내려는데 배송비가 아낀 돈보다 크면 가까운 곳에서 사는 것과 같습니다.",
+        workedExample: "2 TB ÷ 10 Gbit/s = 1,600초 = 26.7분이라 3시간(180분)을 아끼면 153.3분 이득이고, 5분만 아낀다면 21.7분 손해입니다.",
+        boundary: "대역은 가정이고 저장소 속도에 따라 달라집니다. 데이터 위치 고려는 MultiKueue 문서에 없어 설계 판단으로만 다뤘습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 빌리기와 보내기", relation: "한 클러스터 안 몫과 클러스터 사이 일의 이동을 구분합니다.", concepts: ["cohort-borrow-vs-cross-cluster-dispatch"] },
+      { label: "02 한 Job의 여정", relation: "복사, 먼저 수락, 삭제, 실행의 순서를 따라갑니다.", concepts: ["multikueue-manager-worker-dispatch"] },
+      { label: "03 얼마나 일찍 보낼까", relation: "dispatcher 방식이 복사본 수와 시작 지연을 맞바꿉니다.", concepts: ["multikueue-dispatcher-modes"] },
+      { label: "04 데이터가 멀면", relation: "옮기는 시간이 기다림보다 짧을 때만 보냅니다.", concepts: ["data-transfer-vs-wait-saved"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "빈 GPU가 A 16, B 28, C 8일 때 8장 Pod 3개짜리 Job을 먼저 수락하는 클러스터와 이유를 쓰세요.",
+        answerChecklist: ["24장이 한꺼번에 필요", "B만 28 ≥ 24", "A 16, C 8은 모자람"],
+        sectionId: "trace",
+        requiredConcepts: ["multikueue-manager-worker-dispatch"],
+      },
+      {
+        level: "basic",
+        question: "사람이 A를 골랐을 때 A가 3시간 뒤에 24장이 된다면 큐에 맡긴 경우와의 시작 차이를 쓰세요.",
+        answerChecklist: ["A는 16 + 8 = 24가 되는 3시간 뒤", "B는 바로 시작", "차이 3시간"],
+        sectionId: "trace",
+        requiredConcepts: ["multikueue-manager-worker-dispatch"],
+      },
+      {
+        level: "basic",
+        question: "cohort 빌려 쓰기와 MultiKueue 보내기가 각각 무엇을 옮기는지 쓰세요.",
+        answerChecklist: ["빌려 쓰기는 안 쓰는 몫(숫자)", "보내기는 Workload와 Job", "빌려 쓰기는 같은 cohort 대기열 안"],
+        sectionId: "borrow-vs-dispatch",
+        requiredConcepts: ["cohort-borrow-vs-cross-cluster-dispatch"],
+      },
+      {
+        level: "basic",
+        question: "MultiKueue 흐름에서 복사되는 것과 이긴 곳에서만 만들어지는 것을 구분해 쓰세요.",
+        answerChecklist: ["Workload가 지명된 곳에 복사됨", "Job은 이긴 곳에만 만들어짐", "나머지 복사본은 삭제됨"],
+        sectionId: "trace",
+        requiredConcepts: ["multikueue-manager-worker-dispatch"],
+      },
+      {
+        level: "basic",
+        question: "Incremental에서 기본 묶음 크기와 다음 묶음을 더하기 전 기다리는 시간을 쓰세요.",
+        answerChecklist: ["기본 묶음 3", "5분 안에 수락이 없으면 다음 묶음", "순서는 MultiKueueConfig의 clusters 목록"],
+        sectionId: "modes",
+        requiredConcepts: ["multikueue-dispatcher-modes"],
+      },
+      {
+        level: "basic",
+        question: "2 TB 데이터를 10 Gbit/s로 옮기는 시간을 구하세요.",
+        answerChecklist: ["2 × 8 × 1,000 = 16,000 Gbit", "16,000 ÷ 10 = 1,600초", "약 26.7분"],
+        sectionId: "data",
+        requiredConcepts: ["data-transfer-vs-wait-saved"],
+      },
+      {
+        level: "advanced",
+        question: "작업 클러스터 9곳 중 자리 있는 곳이 아홉 번째일 때 stepSize 3과 1의 최대 지연을 비교하세요.",
+        answerChecklist: ["stepSize 3: 올림(9÷3) = 3, (3−1)×5 = 10분", "stepSize 1: (9−1)×5 = 40분", "묶음이 작을수록 복사본은 적고 지연은 큼"],
+        sectionId: "modes",
+        requiredConcepts: ["multikueue-dispatcher-modes"],
+      },
+      {
+        level: "advanced",
+        question: "4 TB 데이터가 A에 있고 B가 이기면 옮기는 시간과, 기다림 40분을 아낄 때의 이득을 구하세요.",
+        answerChecklist: ["4 × 8 × 1,000 ÷ 10 = 3,200초 = 53.3분", "40 − 53.3 = −13.3분(손해)", "목록을 데이터가 있는 곳으로 제한하거나 복제"],
+        sectionId: "data",
+        requiredConcepts: ["data-transfer-vs-wait-saved"],
+      },
+      {
+        level: "advanced",
+        question: "먼저 수락한 곳이 이긴다는 규칙이 가장 좋은 곳을 고르지 못하는 예를 하나 들어 설명하세요.",
+        answerChecklist: ["8장 노드가 흩어진 클러스터가 먼저 수락할 수 있음", "통신이 느려질 수 있음", "위치 제약은 작업 클러스터 안의 배치 설정이 담당"],
+        sectionId: "limits",
+        requiredConcepts: ["multikueue-manager-worker-dispatch"],
+      },
+      {
+        level: "advanced",
+        question: "문서가 쓰지 않아 이 글이 확인하지 못했다고 적은 것 둘과 그 이유를 쓰세요.",
+        answerChecklist: ["동시 수락·관리 클러스터 장애 때의 동작", "데이터 위치 고려", "읽은 문서에 없어 단정하지 않음"],
+        sectionId: "sources",
+        requiredConcepts: ["multikueue-manager-worker-dispatch"],
+      },
+    ],
+  },
+  "ai/kv-cache-tiering-offload-vs-recompute": {
+    entryLevel: false,
+    entryNote:
+      "8,192 token 앞부분의 KV가 1 GiB라는 계산에서 시작해 CPU 메모리·디스크·다른 서버에서 가져오는 시간과 다시 계산하는 328 ms를 같은 숫자로 비교합니다.",
+    coreIdea:
+      "GPU에서 밀려난 KV는 용량이 큰 계층에 내려 둘 수 있고, 가져올지 다시 계산할지는 token당 KV byte × prefill 속도라는 길이와 무관한 대역폭 기준선으로 갈립니다. 조각이 작으면 실효 대역폭이 떨어지고, 압축과 조각별 재계산이 느린 망의 판단을 뒤집으며, 연결부가 스케줄러와 워커로 일을 나눕니다.",
+    assumedKnowledge: [
+      { id: "per-token-kv-byte", role: "token당 KV byte(128 KiB)를 구하는 식을 그대로 가져와 1 GiB와 기준선 계산에 씁니다." },
+      { id: "prefix-cache-matching", role: "접두가 같은 사본을 찾는 일이 이미 끝나 있다고 보고 사본을 어디 둘지만 다룹니다." },
+      { id: "swap-preemption", role: "요청 하나를 CPU로 내렸다 올리는 복사를 알고 있다고 보고 접두 사본의 계층으로 넓힙니다." },
+      { id: "recompute-preemption", role: "버리고 다시 계산하는 선택의 비용을 알고 있다고 보고 같은 비교를 기준선으로 일반화합니다." },
+    ],
+    introducedHere: [
+      { id: "kv-tier-hierarchy", role: "GPU·CPU 메모리·로컬 디스크·다른 서버의 용량과 대역폭, 1 GiB를 옮기는 시간을 소개합니다." },
+      { id: "kv-tier-hit-rate-working-set", role: "작업 집합 대비 용량으로 적중률과 GPU prefill 일의 감소를 어림합니다." },
+      { id: "kv-transfer-vs-recompute-break-even", role: "token당 KV byte × prefill token/s의 손익 분기 대역폭 3.3 GB/s를 구합니다." },
+      { id: "kv-copy-piece-size-penalty", role: "32 KiB 조각이 실효 2.9 GB/s로 기준선 아래라는 계산을 보입니다." },
+      { id: "kv-adaptive-chunk-compression", role: "조각마다 직전 속도로 어림해 압축 수준이나 재계산을 고르는 방법을 소개합니다." },
+      { id: "kv-connector-scheduler-worker-split", role: "연결부가 스케줄러 쪽과 워커 쪽으로 나뉘고 층별 불러오기가 계산을 가린다는 것을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "kv-tier-hierarchy",
+        sectionId: "tiers",
+        intuition: "책상(GPU)이 차면 서랍이 아니라 책장과 창고로 책을 옮겨 두는 것과 같고, 멀수록 넓지만 가져오는 데 오래 걸립니다.",
+        workedExample: "8,192 token의 KV는 8,192 × 128 KiB = 1 GiB이고, CPU 25 GB/s면 43 ms, NVMe 6 GB/s면 179 ms, 10 Gbps 망 1 GB/s면 1,074 ms입니다.",
+        boundary: "용량과 대역폭은 모두 설명용 가정이고 실제 값은 장비와 복사 방식에 따라 크게 다릅니다.",
+      },
+      {
+        id: "kv-tier-hit-rate-working-set",
+        sectionId: "hit-rate",
+        intuition: "자주 찾는 책이 300권인데 책상에 40권만 올라가면 대부분 일어나서 가져와야 합니다.",
+        workedExample: "앞부분 300종 × 1 GiB에 GPU 40 GiB만이면 적중 13.3%이고 CPU 256 GiB를 더하면 98.7%이며, 초당 10요청의 매초 prefill이 2.84초에서 0.04초로 줄고 PCIe는 약 37%를 씁니다.",
+        boundary: "고른 분포는 적중률의 하한에 가까운 가정이고, 쏠린 분포나 부분 접두 일치는 넣지 않았습니다.",
+      },
+      {
+        id: "kv-transfer-vs-recompute-break-even",
+        sectionId: "break-even",
+        intuition: "택배로 받는 시간과 직접 만드는 시간이 같아지는 배송 속도가 있고, 그 속도보다 빠른 배송만 받을 가치가 있습니다.",
+        workedExample: "131,072 byte × 25,000 token/s ≈ 3.3 GB/s이므로 CPU(25)·100 Gbps 망(10)·NVMe(6)는 가져오고 10 Gbps 망(1)은 다시 계산합니다.",
+        boundary: "attention의 길이 제곱 항과 호출 준비 시간을 뺀 선형 모형이고, GPU가 빨라지면 기준선도 같은 비율로 올라갑니다.",
+      },
+      {
+        id: "kv-copy-piece-size-penalty",
+        sectionId: "piece-size",
+        intuition: "트럭이 빨라도 짐을 한 상자씩 실으면 상차 시간이 운송 시간을 넘습니다.",
+        workedExample: "32 KiB 조각마다 10 µs면 11.31 µs에 32,768 byte라 약 2.9 GB/s이고 1 GiB는 371 ms로 328 ms 계산에 집니다. 32 MiB로 묶으면 약 24.8 GB/s, 43 ms입니다.",
+        boundary: "호출당 10 µs는 가정이고 비동기로 겹쳐 보내면 고정 시간이 가려집니다.",
+      },
+      {
+        id: "kv-adaptive-chunk-compression",
+        sectionId: "compression",
+        intuition: "길이 막히면 짐을 줄이거나 그 구간만 현지에서 만들어 쓰는 선택을 구간마다 합니다.",
+        workedExample: "조각 128 MiB(134.2 MB)는 10 GB/s에서 13.4 ms, 2 GB/s에서 67.1 ms이고 다시 계산은 41 ms입니다. 직전 속도로 어림하므로 처음 떨어진 조각은 늦고 다음 조각부터 다시 계산합니다.",
+        boundary: "압축은 손실이 있고 복원 시간이 계산에 없으며, 논문 저자들은 20 Gbps 이상에서 이득이 작아진다고 적습니다.",
+      },
+      {
+        id: "kv-connector-scheduler-worker-split",
+        sectionId: "connector",
+        intuition: "주문을 받는 창구(스케줄러)와 짐을 나르는 일꾼(워커)을 나누고, 저장소는 창구 뒤에서 갈아 끼웁니다.",
+        workedExample: "앞부분 KV 32 MiB를 층마다 1.34 ms에 올리고 질문 512 token을 층당 0.64 ms에 계산하면, 층별로 겹칠 때 43.5 ms이고 통째로 올린 뒤 계산하면 63.5 ms입니다.",
+        boundary: "겹침이 이상적으로 된다는 가정이고 연결부 내부(어느 블록을 언제 내리는지)는 열어 확인하지 못했습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 어디에 내려 두나",
+        relation: "밀려난 KV를 버리지 않고 계층에 두는 이유와 계층별 시간을 봅니다.",
+        concepts: ["kv-tier-hierarchy", "kv-tier-hit-rate-working-set"],
+      },
+      {
+        label: "02 가져올까 계산할까",
+        relation: "대역폭 기준선과 작은 조각의 함정을 같은 숫자로 따라갑니다.",
+        concepts: ["kv-transfer-vs-recompute-break-even", "kv-copy-piece-size-penalty"],
+      },
+      {
+        label: "03 느린 망과 연결부",
+        relation: "압축·조각별 재계산과 연결부의 분담으로 판단을 뒤집는 방법입니다.",
+        concepts: ["kv-adaptive-chunk-compression", "kv-connector-scheduler-worker-split"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "token당 KV가 128 KiB일 때 8,192 token 앞부분의 크기와 CPU 25 GB/s로 올리는 시간을 구하세요.",
+        answerChecklist: ["8,192 × 128 KiB = 1 GiB", "1.0737×10⁹ ÷ 25×10⁹ ≈ 43 ms", "계층이 멀수록 시간이 늘어남"],
+        sectionId: "tiers",
+        requiredConcepts: ["kv-tier-hierarchy"],
+      },
+      {
+        level: "basic",
+        question: "prefill 속도가 25,000 token/s일 때 8,192 token을 다시 계산하는 시간과 손익 분기 대역폭을 구하세요.",
+        answerChecklist: ["8,192 ÷ 25,000 ≈ 0.328초", "131,072 × 25,000 ≈ 3.3 GB/s", "기준선보다 빠른 계층은 가져옴"],
+        sectionId: "break-even",
+        requiredConcepts: ["kv-transfer-vs-recompute-break-even"],
+      },
+      {
+        level: "basic",
+        question: "10 Gbps 망(실효 1 GB/s) 건너편 사본을 가져올지 다시 계산할지 판정하고 근거를 쓰세요.",
+        answerChecklist: ["1 GiB ÷ 1 GB/s ≈ 1,074 ms", "328 ms보다 길어 다시 계산", "1 GB/s는 3.3 GB/s 기준선 아래"],
+        sectionId: "break-even",
+        requiredConcepts: ["kv-transfer-vs-recompute-break-even"],
+      },
+      {
+        level: "basic",
+        question: "앞부분 300종 × 1 GiB에서 GPU 40 GiB만 쓸 때와 CPU 256 GiB를 더할 때의 적중률을 구하세요.",
+        answerChecklist: ["40 ÷ 300 ≈ 13.3%", "296 ÷ 300 ≈ 98.7%", "고른 분포 가정"],
+        sectionId: "hit-rate",
+        requiredConcepts: ["kv-tier-hit-rate-working-set"],
+      },
+      {
+        level: "basic",
+        question: "32 KiB 조각마다 호출 10 µs가 들 때 실효 대역폭과 1 GiB를 올리는 시간을 구하세요.",
+        answerChecklist: ["10 + 1.31 = 11.31 µs", "32,768 ÷ 11.31 µs ≈ 2.9 GB/s", "32,768조각 × 11.31 µs ≈ 371 ms"],
+        sectionId: "piece-size",
+        requiredConcepts: ["kv-copy-piece-size-penalty"],
+      },
+      {
+        level: "basic",
+        question: "1,074 ms가 걸리는 전송을 4배 압축하면 몇 ms이고 328 ms 계산과 비교하면 어떤가요?",
+        answerChecklist: ["1,074 ÷ 4 ≈ 268 ms", "328 ms보다 짧아 가져오는 쪽이 이김", "복원 시간은 제외한 값"],
+        sectionId: "compression",
+        requiredConcepts: ["kv-adaptive-chunk-compression"],
+      },
+      {
+        level: "advanced",
+        question: "GPU가 두 배 빨라져 50,000 token/s가 되면 기준선과 NVMe 6 GB/s의 판정이 어떻게 바뀌나요?",
+        answerChecklist: ["131,072 × 50,000 ≈ 6.6 GB/s", "NVMe 6 GB/s는 기준선 아래라 다시 계산", "CPU 25 GB/s와 100 Gbps 망 10 GB/s는 여전히 가져옴"],
+        sectionId: "break-even",
+        requiredConcepts: ["kv-transfer-vs-recompute-break-even", "kv-tier-hierarchy"],
+      },
+      {
+        level: "advanced",
+        question: "100 Gbps NIC(실효 10 GB/s) 하나를 4요청이 나눠 가져가면 요청마다 대역폭과 판정을 쓰세요.",
+        answerChecklist: ["10 ÷ 4 = 2.5 GB/s", "3.3 GB/s 기준선 아래", "계산이 낫고 복사본을 여러 서버에 두거나 요청을 사본 가까이 보냄"],
+        sectionId: "network",
+        requiredConcepts: ["kv-transfer-vs-recompute-break-even", "kv-tier-hierarchy"],
+      },
+      {
+        level: "advanced",
+        question: "조각 1,024 token(128 MiB)을 직전 속도로 어림해 고를 때 4번째 조각이 2 GB/s로 떨어지면 4·5번째 조각은 각각 얼마가 걸리나요?",
+        answerChecklist: ["4번째는 3번째의 10 GB/s로 어림해 가져왔다가 134.2 MB ÷ 2 GB/s ≈ 67.1 ms", "5번째는 2 GB/s가 관측되어 다시 계산 41 ms", "처음 떨어진 조각은 26 ms 늦음"],
+        sectionId: "compression",
+        requiredConcepts: ["kv-adaptive-chunk-compression", "kv-transfer-vs-recompute-break-even"],
+      },
+      {
+        level: "advanced",
+        question: "앞부분 KV 32 MiB가 층마다 1.34 ms, 질문 512 token이 층당 0.64 ms일 때 층별 겹침과 통째 올리기의 차이를 구하세요.",
+        answerChecklist: ["32 × 1.34 + 0.64 ≈ 43.5 ms", "43 + 20.5 = 63.5 ms", "20 ms를 복사 뒤로 숨기지만 복사가 병목이라는 점은 같음"],
+        sectionId: "connector",
+        requiredConcepts: ["kv-connector-scheduler-worker-split"],
+      },
+    ],
+  },
+  "ai/model-sleep-wake-and-load-time": {
+    entryLevel: false,
+    entryNote:
+      "8B 모델 가중치 16 GB를 원격, 디스크, CPU 메모리에서 올리는 16초·2.67초·0.64초에서 시작해 재우기 레벨과 첫 토큰 지연, 서버 선택을 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "내린 모델을 올리는 시간은 가중치를 어디서 읽느냐로 갈리고, 겹쳐 돌리면 가장 느린 구간이 전체를 정합니다. 재우기는 프로세스를 두고 GPU 메모리만 비우며 레벨 1은 CPU에서 빨리 깨우고 레벨 2는 CPU 자리를 아끼는 대신 느리고, 깨우는 시간은 평균이 아니라 해당 요청의 꼬리에 얹힙니다. 서버를 고를 때는 대기와 로딩을 합해 어림합니다.",
+    assumedKnowledge: [
+      { id: "runtime-warmup-cold-start", role: "프로세스 기동 준비 전체를 알고 있다고 보고 가중치 전송 부분만 구간별로 나눕니다." },
+      { id: "kv-transfer-vs-recompute-break-even", role: "옮기기 대 다시 계산의 기준선 3.3 GB/s를 실행 중 이전에 그대로 적용합니다." },
+      { id: "per-token-kv-byte", role: "token당 KV byte로 해방된 GPU 자리가 몇 token인지와 KV 전송 크기를 구합니다." },
+    ],
+    introducedHere: [
+      { id: "model-load-path-slowest-tier", role: "가중치 로딩 경로의 네 구간과 가장 느린 구간이 시간을 정한다는 계산을 소개합니다." },
+      { id: "loading-optimized-checkpoint-format", role: "순차로 읽는 파일 형식과 직접 입출력·고정 메모리·파이프라인 기법을 소개합니다." },
+      { id: "model-sleep-levels", role: "재우기 레벨 1·2의 차이와 깨울 때 가져오는 곳을 소개합니다." },
+      { id: "wake-time-ttft-tail", role: "재운 모델 요청 비율 × 깨우는 시간의 평균과 그 요청이 겪는 꼬리를 구합니다." },
+      { id: "tokens-only-live-migration", role: "돌던 요청을 토큰만 보내 옮기는 방식과 망 기준선에 따른 판정을 소개합니다." },
+      { id: "startup-time-aware-placement", role: "대기와 로딩을 합해 시작이 가장 빠른 서버를 고르는 계산을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "model-load-path-slowest-tier",
+        sectionId: "path",
+        intuition: "물이 여러 관을 지나 흐를 때 가장 가는 관이 전체 유량을 정하는 것과 같습니다.",
+        workedExample: "16 GB를 CPU 메모리에서 25 GB/s로 올리면 0.64초, 디스크 6 GB/s면 2.67초, 원격 1 GB/s면 16초이고, 순서대로 하면 원격은 16+2.67+0.64 = 19.3초입니다.",
+        boundary: "대역폭은 모두 설명용 가정이고 겹침이 이상적으로 된다는 전제입니다. 파일 형식과 호출 준비 시간은 넣지 않았습니다.",
+      },
+      {
+        id: "loading-optimized-checkpoint-format",
+        sectionId: "format",
+        intuition: "책을 한 권씩 쪽 번호로 찾아 읽는 대신 큰 상자째 순서대로 옮기고 목차로 위치만 계산하는 방식입니다.",
+        workedExample: "저자들은 NVMe 12 GB/s 조건에서 PyTorch보다 6~8.2배, Safetensors보다 3.6~4.7배 빠르다고 보고했고 기법별 기여는 1.2·2.1·2.3·1.4·1.5배입니다.",
+        boundary: "배율은 저자 장비의 값이고 내 장비에서 같다는 보장이 아닙니다. 본문 끝부분은 읽지 못했습니다.",
+      },
+      {
+        id: "model-sleep-levels",
+        sectionId: "sleep",
+        intuition: "가게를 닫지 않고 창고 물건만 치우되, 가까운 방에 쌓아 두느냐 아예 내다 버리느냐의 선택입니다.",
+        workedExample: "레벨 1은 16 GB를 CPU 메모리에 두고 0.64초에 깨우며, CPU 224 GiB로는 모델 15개를 재웁니다. 레벨 2는 디스크에서 2.67초입니다.",
+        boundary: "깨우는 시간은 문서에 없고 가정한 대역폭으로 계산했습니다. HTTP 제어 경로는 개발용 모드이고 실험적 실행기의 제약이 있습니다.",
+      },
+      {
+        id: "wake-time-ttft-tail",
+        sectionId: "wake-time",
+        intuition: "가끔 열리는 창고 문 앞에서 기다리는 사람만 대기 시간을 겪고, 평균은 그 몫이 희석됩니다.",
+        workedExample: "요청 5%가 재운 모델로 오면 CPU 깨움 평균 0.05 × 0.64 = 32 ms, 디스크 133 ms이고 그 5%는 0.64·2.67·16초를 더 기다립니다. 2개를 재우면 KV 24만 token 자리가 생깁니다.",
+        boundary: "5%와 모델 4개는 가정입니다. 연달아 오는 요청은 첫 요청만 깨우는 시간을 내고 PCIe 경합은 넣지 않았습니다.",
+      },
+      {
+        id: "tokens-only-live-migration",
+        sectionId: "migrate",
+        intuition: "이사할 때 가구를 싣고 가는 대신 설계도만 보내 새 집에서 다시 짜는 것과 같습니다.",
+        workedExample: "8,692 token이면 토큰 34.8 KB, KV 1.14 GB, 재계산 0.348초이고 망 1 GB/s에서 KV는 1.14초로 지고 10 GB/s에서는 0.114초로 이깁니다.",
+        boundary: "재계산 동안 요청이 멈춰 보이고, 저자들은 원서버가 생성을 이어 가다 차이가 작아지면 넘기는 방식으로 줄인다고 설명합니다.",
+      },
+      {
+        id: "startup-time-aware-placement",
+        sectionId: "scheduler",
+        intuition: "택시를 부를 때 가까운 차가 손님을 태우고 있으면 조금 먼 빈 차와 대기 시간을 더해 비교하는 것과 같습니다.",
+        workedExample: "A는 대기 5 + 0.64 = 5.64초, B는 2.67초, C는 16초이고, A의 돌던 요청을 옮기면 0.348 + 0.64 ≈ 0.99초로 A가 가장 빠릅니다.",
+        boundary: "저자들은 어림 오차를 GPU 연산 5 ms, 디스크 로딩 40 ms 안쪽으로 보고하되 가끔 크게 틀린다고 적습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 올리는 시간",
+        relation: "16 GB가 어디서 오느냐에 따른 시간과 읽는 방식의 영향을 봅니다.",
+        concepts: ["model-load-path-slowest-tier", "loading-optimized-checkpoint-format"],
+      },
+      {
+        label: "02 재우기",
+        relation: "프로세스를 두고 GPU만 비우는 방식과 깨우는 시간이 지연에 얹히는 방식을 봅니다.",
+        concepts: ["model-sleep-levels", "wake-time-ttft-tail"],
+      },
+      {
+        label: "03 어디에 올리나",
+        relation: "실행 중 요청의 이전과 서버 선택을 한 비교로 묶습니다.",
+        concepts: ["tokens-only-live-migration", "startup-time-aware-placement"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "8B 모델 FP16 가중치의 크기와, 이것을 6 GB/s 디스크와 25 GB/s 고정 메모리에서 GPU로 올리는 시간을 구하세요.",
+        answerChecklist: ["8×10⁹ × 2 byte = 16 GB", "16 ÷ 6 ≈ 2.67초", "16 ÷ 25 = 0.64초"],
+        sectionId: "path",
+        requiredConcepts: ["model-load-path-slowest-tier"],
+      },
+      {
+        level: "basic",
+        question: "원격 1 GB/s, 디스크 6 GB/s, 호스트→GPU 25 GB/s일 때 원격에서 올리는 시간을 겹칠 때와 순서대로 할 때 각각 구하세요.",
+        answerChecklist: ["겹치면 16초", "순서대로 16 + 2.67 + 0.64 ≈ 19.3초", "가장 느린 구간이 정함"],
+        sectionId: "path",
+        requiredConcepts: ["model-load-path-slowest-tier"],
+      },
+      {
+        level: "basic",
+        question: "재우기 레벨 1과 레벨 2의 차이와 16 GB 모델을 깨우는 시간을 비교하세요.",
+        answerChecklist: ["레벨 1은 가중치를 CPU 메모리에 두고 KV는 버림", "레벨 2는 가중치도 버려 디스크 등에서 다시 올림", "0.64초 대 2.67초(가정 대역폭)"],
+        sectionId: "sleep",
+        requiredConcepts: ["model-sleep-levels"],
+      },
+      {
+        level: "basic",
+        question: "요청의 5%가 재운 모델로 올 때 CPU에서 깨우는 평균 증가와 그 요청의 증가를 구하세요.",
+        answerChecklist: ["0.05 × 0.64 = 32 ms", "그 5%는 0.64초", "평균이 아니라 꼬리에 얹힘"],
+        sectionId: "wake-time",
+        requiredConcepts: ["wake-time-ttft-tail"],
+      },
+      {
+        level: "basic",
+        question: "16 GB 모델 2개를 재우면 해방되는 GPU 메모리로 늘어나는 KV token 수를 구하세요.",
+        answerChecklist: ["2 × 16 = 32 GB", "32×10⁹ ÷ 131,072 ≈ 244,000 token", "token당 KV 128 KiB"],
+        sectionId: "wake-time",
+        requiredConcepts: ["wake-time-ttft-tail"],
+      },
+      {
+        level: "basic",
+        question: "8,692 token 요청을 옮길 때 토큰과 KV의 크기를 구하세요.",
+        answerChecklist: ["8,692 × 4 byte ≈ 34.8 KB", "8,692 × 131,072 byte ≈ 1.14 GB", "3만 배 넘게 차이"],
+        sectionId: "migrate",
+        requiredConcepts: ["tokens-only-live-migration"],
+      },
+      {
+        level: "advanced",
+        question: "70B 모델(FP16)의 가중치 크기와 한 장치에서 6 GB/s로 올리는 시간을 구하고, 8 GPU가 각자 디스크를 쓰면 어떻게 되는지 쓰세요.",
+        answerChecklist: ["70×10⁹ × 2 = 140 GB", "140 ÷ 6 ≈ 23초", "각자 1/8씩 읽으면 선로가 병렬이라 줄어듦(가정)"],
+        sectionId: "path",
+        requiredConcepts: ["model-load-path-slowest-tier"],
+      },
+      {
+        level: "advanced",
+        question: "망이 1 GB/s, 5 GB/s, 10 GB/s일 때 돌던 요청을 옮기는 방식(KV 전송 대 토큰 재계산)을 각각 판정하세요.",
+        answerChecklist: ["KV 1.14 GB: 1.14·0.23·0.114초", "재계산 0.348초", "1 GB/s는 재계산, 5·10 GB/s는 KV 전송, 기준선 3.3 GB/s"],
+        sectionId: "migrate",
+        requiredConcepts: ["tokens-only-live-migration"],
+      },
+      {
+        level: "advanced",
+        question: "서버 A(CPU에 모델, 대기 5초), B(디스크, 한가함), C(원격, 한가함)와 A의 돌던 요청 이전 비용 0.348초에서 가장 빠른 시작을 고르세요.",
+        answerChecklist: ["A 대기 5.64초, B 2.67초, C 16초", "A 이전 0.348 + 0.64 ≈ 0.99초", "A가 가장 빠름"],
+        sectionId: "scheduler",
+        requiredConcepts: ["startup-time-aware-placement", "tokens-only-live-migration"],
+      },
+      {
+        level: "advanced",
+        question: "지연 목표가 1초인 모델을 재운다면 어느 레벨과 깨우는 곳이 안전하고 그 이유를 쓰세요.",
+        answerChecklist: ["CPU에서 깨우는 레벨 1(0.64초)은 목표 안", "디스크 2.67초·원격 16초는 첫 요청부터 어긋남", "그 요청 비율이 꼬리에 얹힘"],
+        sectionId: "wake-time",
+        requiredConcepts: ["model-sleep-levels", "wake-time-ttft-tail"],
+      },
+    ],
+  },
+  "gpu/gpu-node-failure-triage-and-ettr": {
+    entryLevel: false,
+    entryNote:
+      "128 GPU 학습 중 한 장이 사라진 새벽에서 시작해, 고장을 눈에 띄는 정도로 나누고 값싼 방법부터 격리하는 순서와 ETTR 계산을 두 대형 학습 인프라 논문이 보고한 값과 손계산으로 따라갑니다.",
+    coreIdea:
+      "GPU 고장은 오류 번호가 남는 것, 오류 없이 멈추는 것, 값만 틀리는 것으로 갈리고 뒤로 갈수록 원인 찾기가 어렵습니다. 그래서 원인보다 빠른 격리를 앞세워 넉넉히 빼고 예비 노드로 이어 가며, 효과는 ETTR로 잽니다. 작업의 고장 간격은 GPU 수에 반비례하므로 크기가 클수록 고장 한 번의 손실을 줄이는 일과 고장 횟수 자체를 줄이는 일이 ETTR을 좌우합니다.",
+    assumedKnowledge: [
+      { id: "checkpoint-replay-boundary", role: "체크포인트가 다시 시작할 수 있는 저장 지점이라는 뜻을 알고, 이 글은 그 주기가 고장 한 번의 손실에 들어가는 방식을 계산합니다." },
+    ],
+    introducedHere: [
+      { id: "gpu-failure-visibility-three-classes", role: "고장을 명시적 오류, 멈춤, 조용한 값 오염으로 나누고 부류마다 대응이 어려워지는 이유를 소개합니다." },
+      { id: "xid-triage-action-table", role: "NVIDIA의 Xid 조치표를 감시기 규칙으로 읽는 법과 조건부 분기를 소개합니다." },
+      { id: "over-eviction-fast-isolation", role: "원인보다 격리를 앞세우고 값싼 방법부터 쓰는 대응 순서와 그 대가를 소개합니다." },
+      { id: "stack-trace-majority-outlier", role: "128개 프로세스의 스택을 묶어 127대 1로 소수를 찾는 손계산과 한계를 소개합니다." },
+      { id: "warm-standby-spare-nodes-p99", role: "예비 노드 대수를 고장 분포의 99번째 백분위로 정하는 방법을 소개합니다." },
+      { id: "job-mttf-inverse-gpu-count", role: "6.5건/1,000대·일을 노드 수로 곱해 16,384 GPU의 간격 1.8시간을 구하는 계산을 소개합니다." },
+      { id: "ettr-effective-training-time-ratio", role: "ETTR의 뜻과 MTTF ÷ (MTTF + L) 단순화 식, 체크포인트 주기에 따른 값을 소개합니다." },
+      { id: "lemon-node-history-screening", role: "이력으로 문제 노드를 빼서 고장 횟수를 줄이는 방식과 보고된 효과를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "gpu-failure-visibility-three-classes",
+        sectionId: "failure-classes",
+        intuition: "공장 기계가 경보를 울리며 서는 것, 아무 소리 없이 멈춰 모두가 기다리는 것, 불량품을 계속 찍어 내는 것의 차이입니다.",
+        workedExample:
+          "ByteDance는 석 달간 학습 작업 77만 8천여 건에서 명시적 고장 38,236건과 암묵적 고장 5,948건을 처리했다고 보고합니다. 암묵적인 쪽이 적어도 원인을 찾는 데 더 오래 걸립니다.",
+        boundary: "부류 이름은 이 글이 눈에 띄는 정도로 묶은 것이고 논문의 용어는 명시적·암묵적 둘입니다. 건수는 ByteDance 플랫폼 하나의 보고입니다.",
+      },
+      {
+        id: "xid-triage-action-table",
+        sectionId: "failure-classes",
+        intuition: "자동차 경고등마다 대처법이 적힌 설명서를 정비 로봇이 읽을 수 있게 규칙으로 옮기는 일입니다.",
+        workedExample:
+          "Xid 48(더블비트 ECC)은 뒤에 Xid 63이나 64가 따라오면 노드를 비우고 일이 끝난 뒤 GPU를 리셋하고, 따라오지 않으면 현장 진단으로 자료를 더 모읍니다. Xid 79는 조건 없이 노드를 비웁니다.",
+        boundary: "문서는 사람이 읽는 절차서이고 자동 격리 규칙을 정해 주지 않습니다. 어느 번호까지 사람 없이 처리할지는 운영자가 정합니다. 문서의 흐름도 그림은 이미지라 읽지 못했습니다.",
+      },
+      {
+        id: "over-eviction-fast-isolation",
+        sectionId: "fast-isolation",
+        intuition: "화재 경보가 울리면 불이 난 방을 정확히 찾기 전에 그 층 사람들을 먼저 내보내는 것입니다.",
+        workedExample:
+          "ByteDance는 점검으로 걸린 즉시 축출이 고장의 32.52%, 재시도가 22.70%, 코드 되돌리기가 9.20%를 해결했고 재현 시험까지 간 것은 1.23%라고 보고합니다.",
+        boundary: "멀쩡한 노드를 놀리는 대가가 있어 예비 노드가 없으면 용량 부족이 됩니다. 비율의 분모와 작업 범위를 이 글이 확인하지 못했고 학습 전용 설계입니다.",
+      },
+      {
+        id: "stack-trace-majority-outlier",
+        sectionId: "fast-isolation",
+        intuition: "교실 전체가 한 문제를 보고 있는데 한 학생만 다른 쪽을 보고 있다면 그 학생이 멈춘 이유부터 의심합니다.",
+        workedExample:
+          "프로세스 128개 중 127개가 all-reduce 완료를 기다리고 1개만 데이터 읽기에 서 있으면, 큰 묶음 127개는 정상, 작은 묶음 1개가 의심이며 그 병렬 그룹을 격리합니다.",
+        boundary: "스택이 64 대 64로 갈리거나 느린 링크 때문에 모두 같은 자리에 서 있으면 소수가 생기지 않습니다. 이 경우 재현 시험으로 올라갑니다.",
+      },
+      {
+        id: "warm-standby-spare-nodes-p99",
+        sectionId: "fast-isolation",
+        intuition: "야구에서 선수가 다치면 바로 투입할 수 있게 몸을 풀어 둔 후보를 벤치에 두는 것과 같습니다.",
+        workedExample:
+          "하루에 고장 나는 노드 수가 대부분 0~3대(가정)라면 예비 노드를 3대 둡니다. ByteDance는 예비 노드가 복구를 재스케줄 대비 최대 10.87배 빠르게 했다고 보고합니다.",
+        boundary: "3대는 설명용 가정이고 실제 분포는 클러스터마다 다릅니다. 예비를 놀리는 비용은 별도로 따져야 하며, 논문의 배수는 자기 환경의 최대값입니다.",
+      },
+      {
+        id: "job-mttf-inverse-gpu-count",
+        sectionId: "ettr-and-history",
+        intuition: "전구 하나가 1년에 한 번 나가면 전구 365개가 달린 건물은 하루에 한 번 불이 꺼집니다.",
+        workedExample:
+          "노드 1,000대·일 6.5건이면 노드당 시간당 0.000271건입니다. 16,384 GPU는 2,048대라 작업 고장률 0.555건/시간, 평균 간격 약 1.8시간으로 Meta의 외삽과 같고 1,024 GPU는 약 29시간입니다.",
+        boundary: "6.5건은 외삽 값에서 거꾸로 맞춘 비율이며 1,024 GPU의 실제 관측은 7.9시간으로 더 짧았습니다. 노드 독립 가정은 랙·전원·망 단위 동시 고장을 담지 못합니다.",
+      },
+      {
+        id: "ettr-effective-training-time-ratio",
+        sectionId: "ettr-and-history",
+        intuition: "출근해서 실제로 일한 시간이 앉아 있던 시간의 몇 퍼센트인지 재는 것과 같습니다.",
+        workedExample:
+          "주기 60분, 재시작 15분이면 손실 L은 15 + 30 = 45분입니다. 고장 간격 7.9시간이면 7.9 ÷ 8.65 ≈ 0.91, 1.8시간이면 1.8 ÷ 2.55 ≈ 0.71이고 L을 10분으로 줄이면 약 0.92입니다.",
+        boundary: "이 식은 체크포인트 쓰기 비용과 대기 시간을 뺀 단순화이고 논문의 식은 더 많은 항을 가집니다. 계산한 ETTR 값은 가정이 만든 것이며 실측이 아닙니다.",
+      },
+      {
+        id: "lemon-node-history-screening",
+        sectionId: "ettr-and-history",
+        intuition: "자주 고장 나는 차를 정비 이력으로 가려내 렌터카 풀에서 미리 빼는 것입니다.",
+        workedExample:
+          "Meta의 분석은 두 클러스터에서 문제 노드 40대(24대와 16대)를 찾았고 정확도 85% 이상, 512 GPU 이상 작업의 실패율이 14%에서 4%로 내려갔다고 보고합니다.",
+        boundary: "구체적인 신호와 문턱값은 이번에 본문을 확인하지 못해 싣지 않았습니다. 연구용 클러스터의 학습 작업 기준이고 문턱은 손으로 맞춘 값입니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 고장을 눈에 띄는 정도로 나누기",
+        relation: "같은 GPU 고장이 번호로 오는지, 침묵으로 오는지, 값으로 오는지를 봅니다.",
+        concepts: ["gpu-failure-visibility-three-classes", "xid-triage-action-table"],
+      },
+      {
+        label: "02 값싼 방법부터 격리하기",
+        relation: "원인보다 격리를 앞세우고 멈춤은 스택으로 가르며 예비로 이어 가는 순서를 봅니다.",
+        concepts: ["over-eviction-fast-isolation", "stack-trace-majority-outlier", "warm-standby-spare-nodes-p99"],
+      },
+      {
+        label: "03 비율로 읽기",
+        relation: "작업 크기에 따른 고장 간격과 ETTR 식, 고장 횟수를 줄이는 이력 기반 격리를 봅니다.",
+        concepts: ["job-mttf-inverse-gpu-count", "ettr-effective-training-time-ratio", "lemon-node-history-screening"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "프로세스 128개 중 126개가 같은 스택, 2개가 다른 스택일 때 큰 묶음과 의심 묶음은 각각 몇 개인가요? 이 방법은 어떤 전제 위에 있나요?",
+        answerChecklist: ["큰 묶음 126개는 정상, 작은 묶음 2개가 의심", "건강한 노드 대부분이 같은 자리에서 기다린다는 전제", "의심 프로세스가 속한 병렬 그룹을 격리"],
+        sectionId: "fast-isolation",
+        requiredConcepts: ["stack-trace-majority-outlier"],
+      },
+      {
+        level: "basic",
+        question: "노드 4×4=16대를 가로 줄, 세로 줄로 두 번 묶어 시험하면 시험 횟수는 몇 번이고 후보는 어떻게 줄어드나요?",
+        answerChecklist: ["첫 시험 4개 묶음, 둘째 4개 묶음 = 8번", "후보 16대 → 4대 → 1대", "하나씩 돌리면 16번이라 8번이 적음(단순화 예)"],
+        sectionId: "fast-isolation",
+        requiredConcepts: ["over-eviction-fast-isolation"],
+      },
+      {
+        level: "basic",
+        question: "노드당 고장률이 하루 1,000대에 6.5건일 때 노드 128대(1,024 GPU)짜리 작업의 평균 고장 간격은 약 몇 시간인가요? Meta의 관측 7.9시간과 비교하세요.",
+        answerChecklist: ["6.5 ÷ 1,000 ÷ 24 = 0.000271건/시간", "128 × 0.000271 = 0.0347건/시간 → 1 ÷ 0.0347 ≈ 29시간", "관측 7.9시간은 더 짧음: 그 기간 실제 고장률이 더 높았다는 뜻"],
+        sectionId: "ettr-and-history",
+        requiredConcepts: ["job-mttf-inverse-gpu-count"],
+      },
+      {
+        level: "basic",
+        question: "체크포인트 주기 30분, 재시작 10분일 때 고장 한 번의 손실 L은 얼마인가요?",
+        answerChecklist: ["주기의 절반 = 15분", "L = 10 + 15 = 25분", "고장이 주기 안에서 고르게 온다는 가정"],
+        sectionId: "ettr-and-history",
+        requiredConcepts: ["ettr-effective-training-time-ratio"],
+      },
+      {
+        level: "basic",
+        question: "평균 고장 간격 4시간, 손실 L 0.5시간일 때 단순화 식의 ETTR은 얼마인가요?",
+        answerChecklist: ["4 ÷ (4 + 0.5)", "≈ 0.889", "체크포인트 쓰기 비용과 대기 시간을 뺀 식"],
+        sectionId: "ettr-and-history",
+        requiredConcepts: ["ettr-effective-training-time-ratio"],
+      },
+      {
+        level: "basic",
+        question: "Xid 48이 보이고 뒤에 Xid 63이 따라올 때와 따라오지 않을 때 NVIDIA 문서의 조치는 각각 무엇인가요?",
+        answerChecklist: ["63이나 64가 따라오면 노드를 비우고 일이 끝나길 기다린 뒤 해당 GPU를 리셋", "따라오지 않으면 현장 진단으로 자료를 더 모음", "번호 하나가 아니라 조합을 읽는 이유"],
+        sectionId: "failure-classes",
+        requiredConcepts: ["xid-triage-action-table"],
+      },
+      {
+        level: "advanced",
+        question: "GPU가 16,384장에서 131,072장으로 8배가 될 때, 같은 고장률에서 평균 고장 간격과 ETTR(L = 10분)은 어떻게 변하나요? Meta의 외삽값을 쓰세요.",
+        answerChecklist: ["간격 1.8시간 → 0.23시간(약 8분의 1)", "ETTR 1.8 ÷ (1.8 + 0.167) ≈ 0.92 → 0.23 ÷ (0.23 + 0.167) ≈ 0.58", "복구를 줄여도 크기가 커지면 한계가 오고 그때 고장 횟수 자체를 줄여야 함"],
+        sectionId: "ettr-and-history",
+        requiredConcepts: ["job-mttf-inverse-gpu-count", "ettr-effective-training-time-ratio"],
+      },
+      {
+        level: "advanced",
+        question: "Meta의 이력 기반 문제 노드 제거와 ByteDance의 즉시 격리가 ETTR 식의 어느 변수를 각각 건드리는지 설명하세요.",
+        answerChecklist: ["이력 기반은 고장 횟수를 줄여 평균 고장 간격을 늘림", "즉시 격리와 예비 노드는 손실 L(재시작·복구 시간)을 줄임", "시간 단위가 다름: 며칠~몇 주 대 초~분"],
+        sectionId: "ettr-and-history",
+        requiredConcepts: ["lemon-node-history-screening", "over-eviction-fast-isolation", "ettr-effective-training-time-ratio"],
+      },
+      {
+        level: "advanced",
+        question: "과잉 축출이 이득이 되는 조건과 손해가 되는 조건을 예비 노드 관점에서 쓰세요.",
+        answerChecklist: ["예비 노드를 곧바로 투입할 수 있으면 원인 분석 시간만큼 복구가 빨라짐", "예비가 없으면 멀쩡한 노드를 빼는 것이 곧 용량 부족", "예비 대수는 고장 수 분포의 99번째 백분위로 정함(예: 하루 0~3대면 3대)"],
+        sectionId: "fast-isolation",
+        requiredConcepts: ["over-eviction-fast-isolation", "warm-standby-spare-nodes-p99"],
+      },
+      {
+        level: "advanced",
+        question: "ETTR이 높은데도 학습이 실패할 수 있는 고장 부류는 무엇이고 왜 지표가 이를 놓치나요?",
+        answerChecklist: ["조용히 값이 틀리는 고장(NaN, 데이터 오염)", "작업이 계속 돌아 진도가 나간 시간으로 세어지기 때문", "다른 방법(검증, 재현 시험)이 필요하고 ETTR은 맞는 진도를 보장하지 않음"],
+        sectionId: "limits",
+        requiredConcepts: ["gpu-failure-visibility-three-classes", "ettr-effective-training-time-ratio"],
+      },
+    ],
+  },
+  "gpu/gpu-fragmentation-bin-packing-and-scale-in": {
+    entryLevel: false,
+    entryNote:
+      "노드 4대에 빈 GPU 합계가 16장인데 8 GPU 파드가 Pending인 장면에서 시작해, 쿠버네티스 공식 문서의 두 점수 전략과 ReplicaSet 축소 순서를 손계산으로 따라갑니다.",
+    coreIdea:
+      "파드는 노드 하나 안에서만 돌기 때문에 GPU 조각남은 합계가 아니라 노드 하나의 빈 GPU가 정합니다. 기본 점수는 덜 찬 노드를 골라 조각을 퍼뜨리고, MostAllocated나 RequestedToCapacityRatio로 뒤집으면 빈 노드가 남지만 노드 하나 고장의 피해가 커집니다. 줄일 때는 ReplicaSet이 복제본 많은 노드부터 지워 다시 조각내므로 삭제 비용 주석을 줄이기 직전 한 번 매겨 덜 찬 노드를 먼저 비웁니다.",
+    assumedKnowledge: [
+      { id: "kubernetes-scheduler-filter-score-bind", role: "스케줄러가 노드를 거르고 점수를 매겨 고르는 순서를 알고, 이 글은 점수 매기기의 전략만 바꿉니다." },
+      { id: "scheduler-requests-sum-fit", role: "노드에 놓인 요청의 합이 할당 가능량을 넘지 않아야 들어간다는 적합성 규칙을 GPU에 그대로 적용합니다." },
+      { id: "kubernetes-deployment-replicaset-pod-layers", role: "ReplicaSet이 복제본 수를 맞추는 컨트롤러라는 것을 알고, 이 글은 줄일 때 어느 파드를 지우는지만 봅니다." },
+    ],
+    introducedHere: [
+      { id: "gpu-fragmentation-free-sum-vs-per-node-fit", role: "빈 GPU 합계 16장과 노드당 최대 4장이 8 GPU 파드를 못 받는 이유를 소개합니다." },
+      { id: "least-allocated-spreads-gpus", role: "기본 점수가 덜 찬 노드를 골라 조각을 퍼뜨리는 방식을 소개합니다." },
+      { id: "most-allocated-bin-packing-score", role: "MostAllocated 설정과 이것이 가장 한가한 노드를 비우는 효과를 소개합니다." },
+      { id: "requested-to-capacity-ratio-shape-weight", role: "shape 곡선과 weight로 GPU 선호를 쓰는 법과 GPU 가중치가 선택을 뒤집는 손계산을 소개합니다." },
+      { id: "bin-packing-blast-radius-tradeoff", role: "모으면 노드 하나 고장에 파드 4개, 퍼뜨리면 2개를 잃는 대가를 소개합니다." },
+      { id: "replicaset-scale-in-selection-order", role: "축소 때 네 규칙 순서와 세 번째 규칙이 꽉 찬 노드를 먼저 헐어 최대 빈 GPU가 6장에 머무는 과정을 소개합니다." },
+      { id: "pod-deletion-cost-annotation", role: "삭제 비용을 노드의 복제본 수로 매겨 노드 C를 통째로 비우는 방법과 문서의 한계를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "gpu-fragmentation-free-sum-vs-per-node-fit",
+        sectionId: "why-fragments",
+        intuition: "주차장에 빈 칸이 합쳐서 16칸 있어도 버스 한 대가 서려면 이어진 8칸이 필요한 것과 같습니다.",
+        workedExample:
+          "노드 4대(노드당 8장)에 2 GPU 파드 8개가 번갈아 퍼지면 노드마다 4장씩 비어 합계 16장이어도 8 GPU 요청은 들어갈 노드가 0대입니다.",
+        boundary: "파드가 여러 노드의 GPU를 합칠 수 없고 GPU가 정수 단위로만 나뉜다는 가정입니다. 여러 파드가 함께 시작해야 하는 작업은 다른 글이 다룹니다.",
+      },
+      {
+        id: "least-allocated-spreads-gpus",
+        sectionId: "why-fragments",
+        intuition: "손님을 늘 가장 한산한 테이블에 앉히면 모든 테이블에 빈 자리가 한두 개씩 남아 단체석이 없어지는 것과 같습니다.",
+        workedExample:
+          "2 GPU 파드에 GPU를 절반 쓴 노드 A는 (4+2)/8 = 75% 사용이고 비어 있는 노드 B는 25%라, 점수를 뒤집은 기본 전략에서는 B가 높은 점수를 받습니다.",
+        boundary: "기본값이 LeastAllocated라는 것은 스케줄러 설정 문서의 문장입니다. 뒤집은 점수의 정확한 값은 이 글이 문서의 직선 shape를 반대로 쓴 손계산이며 문서가 보여 준 값이 아닙니다.",
+      },
+      {
+        id: "most-allocated-bin-packing-score",
+        sectionId: "bin-packing-scoring",
+        intuition: "택시를 부를 때 이미 손님이 탄 차부터 채워 한 대를 통째로 비우는 방식입니다.",
+        workedExample:
+          "문서의 설정은 scoringStrategy에 type MostAllocated와 resources(이름과 weight)를 적는 것이고, 같은 2 GPU 파드에서 노드 A(75%)가 노드 B(25%)를 이겨 파드가 쓰던 노드를 먼저 채웁니다.",
+        boundary: "문서는 MostAllocated의 점수식을 가중 평균이라고만 서술하고 정확한 식을 따로 주지 않습니다. 줄일 때 가장 한가한 노드를 비우기 쉽게 한다는 것이 문서의 목적 서술입니다.",
+      },
+      {
+        id: "requested-to-capacity-ratio-shape-weight",
+        sectionId: "bin-packing-scoring",
+        intuition: "사용률이 오를수록 점수를 얼마나 가파르게 올릴지와 어느 자원의 말을 더 들을지를 직접 정하는 다이얼입니다.",
+        workedExample:
+          "노드 A는 GPU 75%·CPU 25%, 노드 B는 GPU 25%·CPU 75%일 때 가중치가 같으면 둘 다 5.0으로 동점이고, GPU 가중치 3·CPU 1이면 A 6.25, B 3.75로 A가 이깁니다.",
+        boundary: "문서의 점수는 정수로 내림해 보이고 반올림 규칙이 명시되지 않아 이 글은 소수로 비교했습니다. 문서의 예시는 다른 확장 자원 이름을 쓰고 GPU 예시는 없습니다. 같은 shape가 목록의 모든 자원에 적용됩니다.",
+      },
+      {
+        id: "bin-packing-blast-radius-tradeoff",
+        sectionId: "bin-packing-scoring",
+        intuition: "달걀을 한 바구니에 모으면 바구니를 비우기는 쉽지만 바구니 하나를 떨어뜨리면 많이 깨집니다.",
+        workedExample:
+          "2 GPU 파드 8개를 모으면 노드 A·B가 가득 차고 C·D가 비며, 노드 A가 죽으면 파드 4개를 잃습니다. 퍼뜨렸을 때는 노드 하나가 죽어도 파드 2개를 잃습니다.",
+        boundary: "요청이 대부분 작고 가끔 8장이 오는 환경에서는 모으는 편이 낫고, 모두 작고 가용성이 중요하면 퍼뜨리는 편이 낫다는 것은 이 글의 판단 기준입니다.",
+      },
+      {
+        id: "replicaset-scale-in-selection-order",
+        sectionId: "scale-in-order",
+        intuition: "손님이 가장 많은 방부터 인원을 줄이는 규칙은 공평하지만, 방 하나를 통째로 비우려는 사람에게는 정반대입니다.",
+        workedExample:
+          "노드 A 4개, B 3개, C 1개(2 GPU씩)에서 2개를 줄이면 기본 순서는 A에서 두 개를 지워 빈 GPU가 4, 2, 6장이 되어 합계 12장이어도 최대 6장입니다.",
+        boundary: "두 번째 삭제는 생성 시각 가정(A의 파드가 더 최근)에 따라 달라질 수 있습니다. 문서는 생성 시각을 정수 로그 구간으로 묶어 비교한다고 적습니다.",
+      },
+      {
+        id: "pod-deletion-cost-annotation",
+        sectionId: "scale-in-order",
+        intuition: "정리 해고 전에 각자에게 중요도 점수를 한 번 매겨 두면 낮은 사람부터 줄이는 것과 같습니다.",
+        workedExample:
+          "비용을 노드의 복제본 수(C 1, B 3, A 4)로 매기면 C의 파드 하나, 다음은 B의 파드 하나가 지워져 빈 GPU가 0, 4, 8장이 되어 노드 C로 8 GPU 파드가 들어갑니다.",
+        boundary: "비용 값을 어떻게 매길지는 이 글의 예이고 문서는 범위(−2147483648~2147483647)와 의미만 정합니다. 최선 노력이며 자주 갱신하지 말라는 경고, 쿠버네티스 1.22부터 베타라는 것이 문서의 서술입니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 왜 조각나나",
+        relation: "합계가 아니라 노드 하나가 기준이라는 것과 기본 점수가 퍼뜨리는 이유를 봅니다.",
+        concepts: ["gpu-fragmentation-free-sum-vs-per-node-fit", "least-allocated-spreads-gpus"],
+      },
+      {
+        label: "02 모으게 바꾸기",
+        relation: "점수 방향을 뒤집는 두 전략과 가중치, 그 대가를 봅니다.",
+        concepts: ["most-allocated-bin-packing-score", "requested-to-capacity-ratio-shape-weight", "bin-packing-blast-radius-tradeoff"],
+      },
+      {
+        label: "03 줄일 때 다시 조각나지 않게",
+        relation: "축소 순서가 모은 배치를 헐어 버리는 과정과 삭제 비용으로 막는 법을 봅니다.",
+        concepts: ["replicaset-scale-in-selection-order", "pod-deletion-cost-annotation"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "노드 5대(노드당 GPU 8장)에서 노드마다 3장씩 쓰고 있을 때 빈 GPU 합계와 6 GPU 파드가 들어갈 노드 수는 얼마인가요?",
+        answerChecklist: ["빈 GPU는 노드마다 8−3 = 5장, 합계 25장", "한 노드의 빈 GPU 최대 5장 < 6장", "들어갈 노드 0대 → Pending"],
+        sectionId: "why-fragments",
+        requiredConcepts: ["gpu-fragmentation-free-sum-vs-per-node-fit"],
+      },
+      {
+        level: "basic",
+        question: "2 GPU 파드 12개를 노드 6대(노드당 8장)에 한가한 노드 순으로 퍼뜨릴 때와 꽉 채울 때 통째로 빈 노드는 각각 몇 대인가요?",
+        answerChecklist: ["필요 GPU 24장", "퍼뜨리면 노드마다 2개씩 = 4장씩, 통째로 빈 노드 0대", "꽉 채우면 3대가 8장씩 차고 3대가 통째로 빔"],
+        sectionId: "why-fragments",
+        requiredConcepts: ["least-allocated-spreads-gpus", "most-allocated-bin-packing-score"],
+      },
+      {
+        level: "basic",
+        question: "shape가 사용률 0→0점, 100→10점인 직선일 때, GPU 6/8을 이미 쓰는 노드에 2 GPU 파드를 놓으면 GPU 점수는 몇 점인가요?",
+        answerChecklist: ["(6+2)/8 = 100%", "100% → 10점", "문서의 식 100 − ((8−8)×100/8) = 100과 같음"],
+        sectionId: "bin-packing-scoring",
+        requiredConcepts: ["requested-to-capacity-ratio-shape-weight"],
+      },
+      {
+        level: "basic",
+        question: "이 글의 두 노드 예에서 가중치가 GPU 2, CPU 1이면 노드 A와 B의 점수는 각각 얼마이고 어느 노드가 뽑히나요? (A: GPU 7.5, CPU 2.5 / B: GPU 2.5, CPU 7.5)",
+        answerChecklist: ["A = (7.5×2 + 2.5×1)/3 = 17.5/3 ≈ 5.83", "B = (2.5×2 + 7.5×1)/3 = 12.5/3 ≈ 4.17", "A가 뽑힘: GPU가 찬 노드"],
+        sectionId: "bin-packing-scoring",
+        requiredConcepts: ["requested-to-capacity-ratio-shape-weight"],
+      },
+      {
+        level: "basic",
+        question: "ReplicaSet이 줄일 때 파드를 고르는 순서 네 규칙를 쓰세요.",
+        answerChecklist: ["Pending이면서 스케줄 안 된 파드", "삭제 비용 주석 값이 낮은 파드", "복제본이 많은 노드의 파드", "더 최근에 만든 파드(모두 같으면 무작위)"],
+        sectionId: "scale-in-order",
+        requiredConcepts: ["replicaset-scale-in-selection-order"],
+      },
+      {
+        level: "basic",
+        question: "삭제 비용 주석의 값 범위, 달지 않았을 때 값, 쿠버네티스 문서가 적은 두 가지 경고를 쓰세요.",
+        answerChecklist: ["−2147483648부터 2147483647까지 정수", "달지 않으면 0으로 침", "최선 노력이라 순서를 보장하지 않음, 자주 갱신하면 API 서버 업데이트가 쏟아짐"],
+        sectionId: "scale-in-order",
+        requiredConcepts: ["pod-deletion-cost-annotation"],
+      },
+      {
+        level: "advanced",
+        question: "노드 A 4개, B 3개, C 1개(2 GPU씩)에서 3개를 줄이고 싶다면 삭제 비용을 노드의 복제본 수로 매겼을 때 어떤 순서로 지워지고 결과의 빈 GPU는 얼마인가요?",
+        answerChecklist: ["C(비용 1) 1개 → B(비용 3) 2개", "남는 복제본 A 4, B 1, C 0", "빈 GPU A 0, B 6, C 8 → 8 GPU 파드는 C에 들어감"],
+        sectionId: "scale-in-order",
+        requiredConcepts: ["pod-deletion-cost-annotation", "replicaset-scale-in-selection-order"],
+      },
+      {
+        level: "advanced",
+        question: "삭제 비용을 지표에 따라 자동으로 계속 갱신하는 방식이 왜 문제가 되는지 문서의 근거로 설명하고 대안을 쓰세요.",
+        answerChecklist: ["갱신마다 파드 업데이트가 API 서버에 쏟아짐", "줄이기 직전에 한 번만 값을 매김", "복제본 수만 바꾸는 자동 시스템은 노드 배치를 몰라 이 방식을 쓰기 어려움"],
+        sectionId: "scale-in-order",
+        requiredConcepts: ["pod-deletion-cost-annotation"],
+      },
+      {
+        level: "advanced",
+        question: "요청 크기가 1~2장이 대부분이고 8장이 드물게 오는 클러스터와, 모든 파드가 작고 가용성이 중요한 클러스터에서 점수 전략을 각각 어떻게 고를지 근거와 함께 쓰세요.",
+        answerChecklist: ["앞쪽은 MostAllocated로 모아 빈 노드를 남김", "뒤쪽은 기본 LeastAllocated로 퍼뜨려 한 노드 고장의 피해를 줄임", "모으면 노드 하나 고장에 파드 4개, 퍼뜨리면 2개를 잃는 대가"],
+        sectionId: "bin-packing-scoring",
+        requiredConcepts: ["bin-packing-blast-radius-tradeoff", "most-allocated-bin-packing-score"],
+      },
+      {
+        level: "advanced",
+        question: "꽉 채우기 설정만으로는 해결되지 않는 상황 둘을 쓰세요.",
+        answerChecklist: ["이미 흩어진 배치는 고치지 못함(새 파드만 영향)", "여러 파드가 함께 시작해야 하는 작업은 일부만 자리를 잡아 교착할 수 있음", "줄일 때의 삭제 순서는 별도로 다뤄야 함"],
+        sectionId: "limits",
+        requiredConcepts: ["most-allocated-bin-packing-score", "replicaset-scale-in-selection-order"],
+      },
+    ],
+  },
+  "ai/speculation-length-adaptation": {
+    entryLevel: false,
+    entryNote:
+      "코드 요청과 잡담이 같은 K=4를 쓰는 장면에서 시작해, K를 바꿔 가며 속도 비를 손으로 계산하고, 검증 뒤 신호로 요청별 길이를 정한 뒤 배치에서 묶는 과정을 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "후보가 맞을 확률이 요청마다 달라 고정한 추측 길이는 한쪽을 손해 봅니다. 검증 뒤에 얻는 KL 발산의 최근 출렁임으로 요청별 길이를 정하고, 배치에서는 평균 상한으로 묶어 가장 긴 요청이 나머지를 붙잡지 않게 하되 상한은 이득을 일부 내놓는 거래입니다.",
+    assumedKnowledge: [
+      { id: "speculation-length", role: "한 회차에 제안하는 후보 수 K의 정의를 그대로 씁니다." },
+      { id: "speculative-acceptance-rate", role: "위치마다 후보가 맞을 확률 α를 계산 장부의 입력으로 씁니다." },
+      { id: "speculative-serving-break-even", role: "회차 시간을 후보·검증으로 나누는 시간 장부를 K별 속도 비 계산에 재사용합니다." },
+      { id: "dynamic-speculation-policy", role: "배치 크기 조회표 방식과 이 글의 검증 뒤 신호를 비교하는 기준으로 씁니다." },
+    ],
+    introducedHere: [
+      { id: "fixed-speculation-length-mismatch", role: "요청마다 α가 달라 고정 K가 어긋나는 계산을 소개합니다." },
+      { id: "posthoc-kl-variance-signal", role: "검증 뒤 KL 발산 분산의 비 WVIR과 그 한계를 소개합니다." },
+      { id: "per-request-speculation-length-update", role: "WVIR과 SF로 요청별 K를 깎는 갱신식을 세 요청으로 계산합니다." },
+      { id: "batch-speculation-length-cap", role: "지각생 문제와 평균 상한, 상한이 주는 거래를 소개합니다." },
+      { id: "speculation-length-signal-families", role: "길이를 정하는 신호를 읽는 시점으로 나눕니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "fixed-speculation-length-mismatch",
+        sectionId: "fixed-k-ledger",
+        intuition: "쉬운 문제와 어려운 문제에 같은 분량의 예습을 시키면 한쪽은 모자라고 한쪽은 남습니다.",
+        workedExample: "α=0.9 요청은 K=2에서 1.94배, K=8에서 3.06배이고, α=0.5 요청은 K=2에서 1.25배, K=8에서 1.00배입니다.",
+        boundary: "위치마다 α가 같다는 단순한 모형이고 후보 비용 0.1과 검증 1.2는 가정입니다.",
+      },
+      {
+        id: "posthoc-kl-variance-signal",
+        sectionId: "signal",
+        intuition: "값의 크기보다 최근에 평소보다 얼마나 들쭉날쭉해졌는지를 보고 어려운 구간에 들어섰다고 판단합니다.",
+        workedExample: "대상 (0.9, 0.1)과 초안 (0.5, 0.5)의 KL은 약 0.37이고, 가중치 합은 10회 창 5.35, 30회 창 6.62라 긴 창의 81퍼센트가 최근 10회에 있습니다.",
+        boundary: "토큰 하나의 수락을 잘 맞히지 못하고(상관 −0.164) 한 걸음 늦으며, KL의 기준 방향은 확인하지 못했습니다.",
+      },
+      {
+        id: "per-request-speculation-length-update",
+        sectionId: "per-request",
+        intuition: "안정하면 길게 걷고, 흔들리면 걸음을 줄이다 크게 흔들리면 최소 걸음으로 내립니다.",
+        workedExample: "K_max=8, K_min=2에서 (WVIR 1.0, μ 0.1)은 약 6.7, (1.2, 0.2)는 약 4.5, (1.5, 0.3)은 SF×WVIR=1.233이라 2입니다.",
+        boundary: "WVIR과 μ는 설명용 가정이고 K_max는 논문에서 이미 처리한 구간의 값으로 정합니다.",
+      },
+      {
+        id: "batch-speculation-length-cap",
+        sectionId: "batch-cap",
+        intuition: "긴 걸음의 한 사람에게 맞추면 모두가 기다리니 평균 걸음을 공통 한계로 둡니다.",
+        workedExample: "K가 7·5·2·2이면 평균 상한 4로 회차가 1.9에서 1.6으로 줄지만 시간당 확정은 6.78 대 6.85로 거의 같습니다.",
+        boundary: "대기·패딩 비용을 세지 않는 모형이고, 평균은 오차를 줄이는 유도이지 처리량 최적의 증명이 아닙니다.",
+      },
+      {
+        id: "speculation-length-signal-families",
+        sectionId: "other-controls",
+        intuition: "길이를 정하는 근거가 부하인지, 초안의 확신인지, 검증 뒤의 어긋남인지에 따라 풀리는 문제가 다릅니다.",
+        workedExample: "vLLM의 동적 깊이는 배치 64이면 K=3, 65이면 K=1을 조회하는 표이고 수락률을 배우지 않습니다.",
+        boundary: "AdaEDL 같은 초안 확신 방식의 내부는 이 글이 열어 확인하지 못했습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 고정이 어긋나나", relation: "요청마다 α가 달라 최적 K가 다릅니다.", concepts: ["fixed-speculation-length-mismatch"] },
+      { label: "02 무엇을 보고 정하나", relation: "검증 뒤 분포 차이의 출렁임을 읽습니다.", concepts: ["posthoc-kl-variance-signal", "speculation-length-signal-families"] },
+      { label: "03 길이를 어떻게 바꾸나", relation: "WVIR과 SF로 요청별 K를 깎습니다.", concepts: ["per-request-speculation-length-update"] },
+      { label: "04 배치에서 어떻게 묶나", relation: "평균 상한이 지각생을 막고 이득 일부를 내놓습니다.", concepts: ["batch-speculation-length-cap"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "α=0.9이고 후보 비용 0.1, 검증 1.2일 때 K=2의 속도 비를 구하세요.",
+        answerChecklist: ["확정 수 1+0.9+0.81=2.71", "회차 시간 0.2+1.2=1.4", "2.71÷1.4≈1.94배"],
+        sectionId: "fixed-k-ledger",
+        requiredConcepts: ["fixed-speculation-length-mismatch"],
+      },
+      {
+        level: "basic",
+        question: "α=0.5 요청을 K=8로 돌릴 때 이득이 사라지는 이유를 숫자로 보이세요.",
+        answerChecklist: ["확정 수 약 1.996", "회차 0.8+1.2=2.0", "약 1.00배"],
+        sectionId: "fixed-k-ledger",
+        requiredConcepts: ["fixed-speculation-length-mismatch"],
+      },
+      {
+        level: "basic",
+        question: "대상 분포 (0.7, 0.3)과 초안 분포 (0.7, 0.3)의 KL 발산은 얼마이고 무엇을 뜻하나요?",
+        answerChecklist: ["0", "두 분포가 같으면 0", "다를수록 커짐"],
+        sectionId: "signal",
+        requiredConcepts: ["posthoc-kl-variance-signal"],
+      },
+      {
+        level: "basic",
+        question: "WVIR 1.0, μ 0.1, K_max 8, K_min 2인 요청의 K를 구하세요.",
+        answerChecklist: ["SF=e^0.2−1≈0.2214", "(1−0.2214)×6+2", "약 6.7"],
+        sectionId: "per-request",
+        requiredConcepts: ["per-request-speculation-length-update"],
+      },
+      {
+        level: "basic",
+        question: "요청별 K가 6.7, 4.5, 2, 2일 때 배치 상한은 얼마인가요?",
+        answerChecklist: ["(6.7+4.5+2+2)÷4", "3.8", "정수 처리는 가정"],
+        sectionId: "batch-cap",
+        requiredConcepts: ["batch-speculation-length-cap"],
+      },
+      {
+        level: "basic",
+        question: "WVIR이 1보다 크다는 것은 무엇을 뜻하나요?",
+        answerChecklist: ["최근 10회 분산이 최근 30회 분산보다 큼", "최근이 평소보다 출렁임", "불안정해지는 중"],
+        sectionId: "signal",
+        requiredConcepts: ["posthoc-kl-variance-signal"],
+      },
+      {
+        level: "advanced",
+        question: "WVIR 1.5, μ 0.3인 요청이 왜 K=2가 되는지 식의 조건으로 설명하세요.",
+        answerChecklist: ["SF=e^0.6−1≈0.822", "SF×WVIR≈1.233이 1을 넘음", "K_min으로 내림"],
+        sectionId: "per-request",
+        requiredConcepts: ["per-request-speculation-length-update"],
+      },
+      {
+        level: "advanced",
+        question: "상한 4가 있을 때와 없을 때 시간당 확정 수를 비교하고 결론을 쓰세요.",
+        answerChecklist: ["12.89÷1.9≈6.78", "10.96÷1.6≈6.85", "처리량은 거의 같고 상한은 거래임"],
+        sectionId: "batch-cap",
+        requiredConcepts: ["batch-speculation-length-cap"],
+      },
+      {
+        level: "advanced",
+        question: "배치 크기 조회표와 검증 뒤 분포 차이 방식이 서로 대신하지 못하는 이유를 쓰세요.",
+        answerChecklist: ["조회표는 부하로 검증이 비싸지는 문제를 겨냥", "분포 차이는 요청별 수락 정도를 겨냥", "함께 쓸 수 있음"],
+        sectionId: "other-controls",
+        requiredConcepts: ["speculation-length-signal-families"],
+      },
+      {
+        level: "advanced",
+        question: "온도 1에서 이 방법이 최적 고정값보다 얼마나 느렸는지 구하고 저자의 설명을 쓰세요.",
+        answerChecklist: ["(19.19−18.02)÷18.02≈6.5퍼센트", "표집의 잡음이라는 저자 설명", "저자 평가"],
+        sectionId: "limits",
+        requiredConcepts: ["per-request-speculation-length-update"],
+      },
+    ],
+  },
+  "cloud/software-l4-balancer-internals": {
+    entryLevel: false,
+    entryNote:
+      "분산기 한 대를 여러 대로 늘리는 장면에서 시작해, 분산기가 바뀐 연결이 같은 서버로 가는 이유를 7칸 해시 표 하나로 손으로 채워 보고, 10Gbps에서 패킷당 약 110나노초라는 계산으로 커널 우회의 필요를 따라갑니다.",
+    coreIdea:
+      "분산기를 여러 대로 늘리면 앞단 라우터가 연결을 기억하지 않아 같은 연결이 다른 분산기로 갑니다. 분산기마다 연결표로 이미 시작한 연결을 지키고, 처음 보는 패킷은 모든 분산기가 같게 만든 해시 표로 같은 서버를 고릅니다. 표는 칸 수를 고르게 하는 대가로 한 칸 정도를 더 흔들고, 이 모든 일은 커널을 거치지 않는 경로에서 선로 속도로 돕니다.",
+    assumedKnowledge: [
+      { id: "modulo-versus-consistent-hash-remap", role: "나머지 해시가 서버 수 변화에 크게 흔들린다는 계산을 앞단 라우터의 ECMP에 다시 적용합니다." },
+      { id: "direct-server-return-arp-suppression", role: "응답이 분산기를 건너뛰는 DSR의 기본 구조를 감싸기 방식과 비교하는 기준으로 씁니다." },
+      { id: "l4-connection-vs-l7-request-balancing", role: "L4가 연결 단위로 나눈다는 성질을 연결표의 키(5-튜플)에 연결합니다." },
+      { id: "health-check-window-and-draining", role: "서버를 뺄 때 연결을 비우는 절차를 긴 연결의 운영에 연결합니다." },
+    ],
+    introducedHere: [
+      { id: "scale-out-l4-balancer-flow-affinity", role: "분산기 목록이 바뀔 때 연결이 옮겨 가는 비율을 3대에서 4대 계산으로 소개합니다." },
+      { id: "connection-table-plus-hash-table-two-layers", role: "연결표와 해시 표가 각각 막는 실패를 두 겹으로 소개합니다." },
+      { id: "maglev-hash-lookup-table", role: "7칸 표를 선호 순서로 채우고 서버 B를 뺄 때 바뀌는 칸을 따라갑니다." },
+      { id: "l4-encapsulation-direct-server-return", role: "GRE·IPIP로 감싸 보내는 DSR과 MAC 바꾸기 DSR의 차이를 소개합니다." },
+      { id: "xdp-kernel-bypass-packet-path", role: "10Gbps의 패킷당 시간과 커널 우회·XDP 경로를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "scale-out-l4-balancer-flow-affinity",
+        sectionId: "ecmp-split",
+        intuition: "접수창이 한 곳에서 여러 곳이 되면 같은 사람이 다른 창구로 가도 같은 담당자에게 닿아야 합니다.",
+        workedExample: "라우터가 나머지로 고르면 분산기 3대에서 4대가 될 때 해시 0~11 중 0, 1, 2만 그대로이고 9개(75퍼센트)가 옮겨 갑니다.",
+        boundary: "라우터가 나머지 방식을 쓴다는 것은 가정입니다. 라우터마다 방식이 달라 이동량이 다릅니다.",
+      },
+      {
+        id: "connection-table-plus-hash-table-two-layers",
+        sectionId: "two-layers",
+        intuition: "이미 받은 손님은 장부로 알아보고, 장부에 없는 손님은 모두가 같은 규칙으로 같은 직원에게 안내합니다.",
+        workedExample: "해시 13의 연결은 분산기 1의 연결표에 있으면 계속 A로 가고, 연결표가 없는 분산기 2로 오면 해시 표의 새 칸 6번(C)으로 갑니다.",
+        boundary: "연결표는 고정 크기라 가득 찰 수 있고(SYN 폭주), 표에 기록된 연결도 분산기가 바뀌면 보호받지 못합니다.",
+      },
+      {
+        id: "maglev-hash-lookup-table",
+        sectionId: "maglev-table",
+        intuition: "서버들이 각자 좋아하는 자리 순서를 갖고 돌아가며 빈 자리 하나씩 앉는 자리 배치입니다.",
+        workedExample: "A(3,4), B(0,2), C(3,1)이 7칸을 채우면 B,A,B,A,C,C,A이고 B를 빼면 A,A,A,A,C,C,C라 칸 0·2·6이 바뀝니다.",
+        boundary: "표 크기와 서버 수가 크면 비율이 달라집니다. 논문은 서버 1,000대에서 표 크기별 불균형을 비교했고 그 수치는 저자 평가입니다.",
+      },
+      {
+        id: "l4-encapsulation-direct-server-return",
+        sectionId: "forwarding",
+        intuition: "택배를 겉봉투로 한 번 더 싸서 다른 건물의 담당자에게 보내고, 담당자는 겉봉투를 벗겨 원래 보낸 사람에게 직접 답합니다.",
+        workedExample: "GRE로 감싼 패킷은 라우터가 바깥 머리만 보고 서버로 전달하고, 서버는 출발지를 VIP로 적어 응답합니다.",
+        boundary: "감싸기로 패킷이 커져 MTU를 맞춰야 한다는 점은 해석이고, Katran README는 조각 나눔 미지원과 최대 패킷 크기 제한을 적습니다.",
+      },
+      {
+        id: "xdp-kernel-bypass-packet-path",
+        sectionId: "fast-path",
+        intuition: "택배를 창고(커널)에 들이지 않고 하역장(드라이버)에서 곧바로 분류해 다시 내보냅니다.",
+        workedExample: "100바이트 패킷은 (100+38)×8=1,104비트라 10Gbps에서 약 9.06Mpps이고 패킷당 약 110나노초입니다.",
+        boundary: "Maglev의 커널 우회와 XDP는 다른 구현입니다. Katran의 성능 주장은 README의 서술이고 수치가 없습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 문제가 생기나", relation: "앞단 라우터가 연결을 기억하지 않아 분산기가 바뀌면 연결이 옮겨 갑니다.", concepts: ["scale-out-l4-balancer-flow-affinity"] },
+      { label: "02 어떻게 막나", relation: "연결표와 해시 표가 각자 다른 실패를 막습니다.", concepts: ["connection-table-plus-hash-table-two-layers"] },
+      { label: "03 표를 어떻게 만드나", relation: "선호 순서로 돌아가며 채워 고른 분산을 얻고 한 칸 정도를 더 흔듭니다.", concepts: ["maglev-hash-lookup-table"] },
+      { label: "04 어떻게 보내나", relation: "감싸서 보내고 응답은 직접 받습니다.", concepts: ["l4-encapsulation-direct-server-return"] },
+      { label: "05 얼마나 빨라야 하나", relation: "패킷당 110나노초를 맞추려고 커널을 거치지 않습니다.", concepts: ["xdp-kernel-bypass-packet-path"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "분산기가 3대에서 4대가 되고 라우터가 나머지로 고를 때 해시 0~11 중 그대로인 연결은 몇 개인가요?",
+        answerChecklist: ["mod 3과 mod 4가 같은 해시는 0, 1, 2", "3개", "9개(75퍼센트)가 옮겨 감"],
+        sectionId: "ecmp-split",
+        requiredConcepts: ["scale-out-l4-balancer-flow-affinity"],
+      },
+      {
+        level: "basic",
+        question: "연결표만 있을 때와 해시 표만 있을 때 각각 어떤 상황에서 막히나요?",
+        answerChecklist: ["연결표만: 분산기가 바뀐 패킷은 기록이 없어 서버를 새로 골라야 함", "해시 표만: 서버 목록이 바뀌면 일부 연결이 다른 서버로 감", "둘을 겹쳐 씀"],
+        sectionId: "two-layers",
+        requiredConcepts: ["connection-table-plus-hash-table-two-layers"],
+      },
+      {
+        level: "basic",
+        question: "M=7, 서버 A(3,4)의 선호 순서를 구하세요.",
+        answerChecklist: ["(3 + j×4) mod 7", "3, 0, 4, 1, 5, 2, 6", "M이 소수라 칸 7개를 한 번씩 지남"],
+        sectionId: "maglev-table",
+        requiredConcepts: ["maglev-hash-lookup-table"],
+      },
+      {
+        level: "basic",
+        question: "표 B,A,B,A,C,C,A에서 해시 9와 해시 13의 연결은 어느 서버로 가나요?",
+        answerChecklist: ["9 mod 7 = 2 → B", "13 mod 7 = 6 → A", "칸 번호는 해시를 7로 나눈 나머지"],
+        sectionId: "two-layers",
+        requiredConcepts: ["connection-table-plus-hash-table-two-layers"],
+      },
+      {
+        level: "basic",
+        question: "10Gbps에서 100바이트 IP 패킷의 초당 개수를 구하세요.",
+        answerChecklist: ["(100+38)×8=1,104비트", "10Gbps÷1,104≈9.06Mpps", "패킷당 약 110나노초"],
+        sectionId: "fast-path",
+        requiredConcepts: ["xdp-kernel-bypass-packet-path"],
+      },
+      {
+        level: "basic",
+        question: "XDP가 패킷에 대해 내리는 다섯 판정을 쓰세요.",
+        answerChecklist: ["XDP_DROP, XDP_PASS, XDP_TX, XDP_REDIRECT, XDP_ABORTED", "TX는 받은 NIC로 되돌림", "skb 할당 전에 돎"],
+        sectionId: "fast-path",
+        requiredConcepts: ["xdp-kernel-bypass-packet-path"],
+      },
+      {
+        level: "advanced",
+        question: "서버 B를 빼면 7칸 표에서 몇 칸이 바뀌고 그 가운데 B와 무관한 칸은 몇 개인가요?",
+        answerChecklist: ["A,A,A,A,C,C,C와 비교", "칸 0·2·6, 3칸", "B와 무관한 것은 6번 한 칸(A→C)"],
+        sectionId: "maglev-table",
+        requiredConcepts: ["maglev-hash-lookup-table"],
+      },
+      {
+        level: "advanced",
+        question: "서버 C를 뺄 때 표가 어떻게 바뀌는지 같은 규칙으로 채워 구하세요.",
+        answerChecklist: ["A·B만으로 채움", "B,A,B,A,A,A,B", "칸 4·5(C의 칸)와 6(A→B)의 3칸"],
+        sectionId: "maglev-table",
+        requiredConcepts: ["maglev-hash-lookup-table"],
+      },
+      {
+        level: "advanced",
+        question: "Maglev 해시가 링 방식보다 흔들림을 더 내주면서 고른 분산을 택한 이유를 쓰세요.",
+        answerChecklist: ["서버 1,000대·표 65,537칸에서 Karger는 29.7퍼센트, Rendezvous는 49.5퍼센트 과잉 확보가 필요(저자 평가)", "표는 VIP마다 있어 크기를 키우기 어려움", "연결표가 기록한 연결은 보호됨"],
+        sectionId: "maglev-table",
+        requiredConcepts: ["maglev-hash-lookup-table"],
+      },
+      {
+        level: "advanced",
+        question: "분산기가 바뀐 연결이 해시 표의 바뀐 칸에 걸리면 어떻게 되고, 연결표는 왜 이를 못 막나요?",
+        answerChecklist: ["새 분산기에는 그 연결의 기록이 없음", "해시 표의 새 칸이 가리키는 다른 서버로 가서 끊김", "연결표는 분산기마다 따로라 이전 분산기의 기록을 모름"],
+        sectionId: "two-layers",
+        requiredConcepts: ["connection-table-plus-hash-table-two-layers", "scale-out-l4-balancer-flow-affinity"],
+      },
+    ],
+  },
+  "isms-aml/sender-bound-tokens-dpop-mtls": {
+    entryLevel: false,
+    entryNote:
+      "접근 토큰이 로그에 찍힌 장면에서 시작해, 수명 60분 토큰이 10분에 새면 3,000초라는 계산, 증명 한 장의 여섯 값, 증명 번호 12,000개의 메모리, 연결 100건당 서명 검증 횟수를 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "소지자 토큰은 서명이 위조만 막아서 새면 남은 수명 동안 누구나 씁니다. 토큰을 클라이언트의 키에 묶고 요청마다(DPoP) 또는 연결마다(인증서) 키 소유를 증명하게 하면 토큰만 훔친 공격이 막히며, 재전송 방어와 인증서 운영 같은 비용이 따르고 개인키 유출은 막지 못합니다.",
+    assumedKnowledge: [
+      { id: "authentication-authorization-boundary", role: "인증과 허가를 나누는 구분을 토큰이 증명하는 것과 못 하는 것에 연결합니다." },
+    ],
+    introducedHere: [
+      { id: "bearer-token-possession-equals-authority", role: "소지자 토큰의 정의와 유출 뒤 통하는 시간을 계산합니다." },
+      { id: "dpop-proof-of-possession-per-request", role: "토큰을 공개키 지문에 묶고 요청마다 증명을 붙이는 방법과 서버 검사를 소개합니다." },
+      { id: "dpop-proof-replay-defense", role: "복사한 증명을 시간 창·번호·nonce로 막는 방법과 번호 기억의 메모리를 계산합니다." },
+      { id: "certificate-bound-access-token-mtls", role: "인증서 지문에 토큰을 묶는 방법과 서명 검증 횟수 비교를 소개합니다." },
+      { id: "sender-bound-token-choice-and-limits", role: "두 방식의 비용 차이와 공통 한계로 고르는 기준을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "bearer-token-possession-equals-authority",
+        sectionId: "bearer-weakness",
+        intuition: "무기명 상품권처럼 들고 있는 사람이 주인으로 취급되는 토큰입니다.",
+        workedExample: "수명 60분인 토큰이 발급 10분 뒤에 새면 (60−10)×60 = 3,000초 동안 통하고 수명 5분으로 줄여도 240초는 통합니다.",
+        boundary: "수명 60분은 표준 권고 상한을 쓴 가정입니다. 유출 뒤 폐기가 없다고 둔 계산입니다.",
+      },
+      {
+        id: "dpop-proof-of-possession-per-request",
+        sectionId: "dpop-proof",
+        intuition: "상품권에 실명을 적고 사용할 때마다 본인 도장을 찍어 보이는 방식입니다.",
+        workedExample: "공격자가 토큰만 내밀면 거부되고, 자기 키로 증명을 만들면 지문이 토큰의 jkt와 달라 거부되며, 복사한 증명을 다른 주소(htu)나 다른 토큰(ath)으로 쓰면 거부됩니다.",
+        boundary: "개인키가 함께 유출되거나 클라이언트 안에서 악성 코드가 도는 경우는 막지 못합니다. 표준 11만 자 중 앞 10만 자만 읽었습니다.",
+      },
+      {
+        id: "dpop-proof-replay-defense",
+        sectionId: "dpop-replay",
+        intuition: "한 번 쓴 승차권 번호를 기록해 두거나, 창구가 그때그때 준 번호가 있어야 쓰게 하는 방식입니다.",
+        workedExample: "허용 60초에 초당 200건이면 200×60 = 12,000개를 기억하고 해시 32바이트면 384,000바이트(375KiB)입니다.",
+        boundary: "서버 여러 대가 상태를 공유하지 않으면 한 증명이 다른 서버로 가서 통과할 수 있다고 표준도 인정합니다.",
+      },
+      {
+        id: "certificate-bound-access-token-mtls",
+        sectionId: "mtls",
+        intuition: "토큰에 신분증 번호를 적어 두고 창구가 연결할 때 보인 신분증과 대조하는 방식입니다.",
+        workedExample: "연결 하나에 요청 100건이면 DPoP는 서명 검증 100번, 인증서에 묶은 토큰은 핸드셰이크 1번입니다(횟수만의 비교).",
+        boundary: "서명 검증의 실제 시간은 재지 않았고, 상호 TLS 핸드셰이크와 인증서 운영 비용은 이 비교에 들어 있지 않습니다.",
+      },
+      {
+        id: "sender-bound-token-choice-and-limits",
+        sectionId: "choosing",
+        intuition: "인증서를 나눠 주기 쉬운 서버끼리는 인증서, 인증서를 두기 어려운 앱은 요청마다 서명하는 쪽입니다.",
+        workedExample: "TLS를 앞단 장비가 끝내는 구성에서는 인증서 정보가 앱 서버에 닿지 않아 표준 밖의 전달 설계가 필요합니다.",
+        boundary: "표 비교는 이 글이 정리한 것이고 제품마다 지원 범위가 다릅니다. 선택 기준의 일부는 해석입니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 새면 끝인가", relation: "서명은 위조만 막고 소유는 증명하지 않습니다.", concepts: ["bearer-token-possession-equals-authority"] },
+      { label: "02 키에 묶는다", relation: "토큰에 공개키 지문을 넣고 요청마다 증명합니다.", concepts: ["dpop-proof-of-possession-per-request"] },
+      { label: "03 복사한 증명은", relation: "시간 창·번호·nonce로 재전송을 막습니다.", concepts: ["dpop-proof-replay-defense"] },
+      { label: "04 인증서로 묶는다", relation: "연결을 맺을 때 한 번 증명합니다.", concepts: ["certificate-bound-access-token-mtls"] },
+      { label: "05 무엇을 고르나", relation: "비용과 공통 한계로 고릅니다.", concepts: ["sender-bound-token-choice-and-limits"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "수명 60분 소지자 토큰이 발급 20분 뒤에 유출되면 몇 초 동안 통할까요?",
+        answerChecklist: ["60−20 = 40분", "40×60 = 2,400초", "폐기가 없다는 가정"],
+        sectionId: "bearer-weakness",
+        requiredConcepts: ["bearer-token-possession-equals-authority"],
+      },
+      {
+        level: "basic",
+        question: "소지자 토큰을 서명으로 보호해도 유출을 못 막는 이유를 쓰세요.",
+        answerChecklist: ["서명은 발급자가 만들었다는 것만 보증", "요청자가 발급받은 쪽인지는 보증하지 않음", "키 소유를 증명하지 않음"],
+        sectionId: "bearer-weakness",
+        requiredConcepts: ["bearer-token-possession-equals-authority"],
+      },
+      {
+        level: "basic",
+        question: "DPoP 증명에 들어가는 값 다섯 개와 각각이 막는 것을 쓰세요.",
+        answerChecklist: ["jti는 번호 재사용, htm·htu는 다른 메서드·주소", "iat는 오래된 증명", "ath는 다른 토큰과의 조합"],
+        sectionId: "dpop-proof",
+        requiredConcepts: ["dpop-proof-of-possession-per-request"],
+      },
+      {
+        level: "basic",
+        question: "공격자가 자기 키로 증명을 만들어 훔친 토큰과 함께 보내면 서버의 어느 검사에서 걸리나요?",
+        answerChecklist: ["증명 공개키 지문", "토큰의 jkt와 비교", "다르므로 거부"],
+        sectionId: "dpop-proof",
+        requiredConcepts: ["dpop-proof-of-possession-per-request"],
+      },
+      {
+        level: "basic",
+        question: "허용 시간 60초, 초당 200건일 때 기억할 증명 번호의 개수와 해시 32바이트 저장 크기를 구하세요.",
+        answerChecklist: ["200×60 = 12,000개", "12,000×32 = 384,000바이트", "약 375KiB"],
+        sectionId: "dpop-replay",
+        requiredConcepts: ["dpop-proof-replay-defense"],
+      },
+      {
+        level: "basic",
+        question: "인증서에 묶은 토큰에서 자원 서버는 무엇을 비교하고 다르면 무엇을 돌려주나요?",
+        answerChecklist: ["TLS에서 받은 인증서의 SHA-256 지문", "토큰의 x5t#S256", "401과 invalid_token"],
+        sectionId: "mtls",
+        requiredConcepts: ["certificate-bound-access-token-mtls"],
+      },
+      {
+        level: "advanced",
+        question: "정당한 증명을 복사해 같은 주소로 60초 안에 다시 보내면 왜 통과할 수 있고 어떻게 막나요?",
+        answerChecklist: ["htm·htu·ath·서명이 모두 맞음", "서버가 jti를 기억하거나 nonce를 요구해야 막음", "ath만으로는 재전송을 못 막음"],
+        sectionId: "dpop-replay",
+        requiredConcepts: ["dpop-proof-replay-defense"],
+      },
+      {
+        level: "advanced",
+        question: "서버가 열 대이고 증명 번호를 각자 기억하면 어떤 구멍이 생기나요?",
+        answerChecklist: ["한 증명이 다른 서버로 가면 기억이 없어 통과", "공유 저장소나 같은 연결로 붙임이 필요", "표준도 어렵다고 인정"],
+        sectionId: "dpop-replay",
+        requiredConcepts: ["dpop-proof-replay-defense"],
+      },
+      {
+        level: "advanced",
+        question: "TLS를 앞단 장비가 끝내는 구성에서 인증서에 묶은 토큰이 겪는 문제를 쓰세요.",
+        answerChecklist: ["클라이언트 인증서가 앞단에서 사라짐", "전달 방법은 표준 범위 밖(6.5)", "전달과 신뢰를 따로 설계해야 함"],
+        sectionId: "mtls",
+        requiredConcepts: ["certificate-bound-access-token-mtls", "sender-bound-token-choice-and-limits"],
+      },
+      {
+        level: "advanced",
+        question: "두 방식이 공통으로 막지 못하는 것 둘을 쓰세요.",
+        answerChecklist: ["개인키 유출", "클라이언트 앱 안에서 도는 악성 코드(XSS)", "다른 방어(키를 꺼내지 못하게 하기, 콘텐츠 보안 정책)가 필요"],
+        sectionId: "choosing",
+        requiredConcepts: ["sender-bound-token-choice-and-limits"],
+      },
+    ],
+  },
+  "ai/world-model-five-meanings": {
+    entryLevel: true,
+    entryNote:
+      "회의에서 세 사람이 월드 모델을 서로 다른 것으로 말하는 장면에서 시작해, 같은 요청 컵을 왼쪽으로 민다에 다섯 갈래가 내놓는 것을 비교하고 오차 0.487과 2.292로 닫힌 고리와 열린 줄을 가릅니다.",
+    coreIdea:
+      "월드 모델은 본 것과 행동을 받아 아직 안 본 것을 내는 모델이고, 갈래는 출력이 무엇인지, 행동이 입력에 있는지, 틀렸을 때 누가 고치는지로 갈립니다. 프레임으로 만드는 세계는 반응하지만 기억이 약하고 3D로 저장한 세계는 기억하지만 반응하지 않습니다.",
+    assumedKnowledge: [],
+    introducedHere: [
+      { id: "world-model-five-meanings-map", role: "다섯 갈래의 공통 형태와 갈림 축을 세우고 각 갈래가 어느 글에서 다뤄지는지 표로 보입니다." },
+      { id: "world-model-output-place", role: "컵 요청에 대한 다섯 출력을 견주고 출력을 누가 쓰느냐가 자리를 정한다고 보입니다." },
+      { id: "action-input-world-model-test", role: "같은 시작 장면에 두 행동을 넣어 결과가 갈리는지 보는 시험을 세웁니다." },
+      { id: "closed-loop-vs-open-loop-prediction", role: "위치 오차 0.100, 0.487, 2.292로 재관측이 오차를 지우는 효과를 셉니다." },
+      { id: "frame-generated-vs-stored-world", role: "방을 한 바퀴 돌았을 때 의자의 일치와 밀기의 반응으로 두 세계 저장 방식을 가릅니다." },
+      { id: "world-model-three-questions", role: "월드 모델이라는 주장을 듣고 던질 질문 셋을 세웁니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "world-model-five-meanings-map",
+        sectionId: "five-map",
+        intuition: "같은 낱말이 붙은 다섯 모델을 출력, 행동 입력, 누가 쓰는지로 한 표에 놓은 지도입니다.",
+        workedExample: "컵을 왼쪽으로 민다는 요청에 숫자 묶음과 보상 0.2, 표현 벡터, 영상, 3D 점 구름, 문장이 각각 나옵니다.",
+        boundary: "표의 칸은 갈래의 대표 설계이고 영상과 행동을 함께 내는 모델처럼 경계를 넘는 예가 있어 계속 옮겨 갑니다.",
+      },
+      {
+        id: "world-model-output-place",
+        sectionId: "output-place",
+        intuition: "출력을 누가 보는지가 정하는 자리입니다. 사람 눈이면 예뻐야 하고 계획기면 차이만 담으면 됩니다.",
+        workedExample: "영상 모델은 픽셀, 전이 모델은 잠재 벡터와 보상, 언어 모델은 문장이고 세계 상태는 내부에서 찾습니다.",
+        boundary: "화면 없이 점수만 내는 모델은 이 글에서 한 번 소개하고 전용 글이 아직 없습니다.",
+      },
+      {
+        id: "action-input-world-model-test",
+        sectionId: "action-input",
+        intuition: "같은 장면에서 왼쪽과 오른쪽을 시켜 봐 결과가 같으면 행동을 듣지 않는 모델입니다.",
+        workedExample: "컵을 왼쪽으로 민다와 오른쪽으로 민다에 같은 그림이 나오면 영상 예측기입니다.",
+        boundary: "표현 예측 갈래는 사전 학습에서 행동을 받지 않아 뒤에 붙인 예측기에서 따로 시험해야 합니다.",
+      },
+      {
+        id: "closed-loop-vs-open-loop-prediction",
+        sectionId: "who-fixes",
+        intuition: "틀린 예측을 다시 관측으로 고치는 고리가 닫혀 있느냐 없느냐입니다.",
+        workedExample: "속도 감쇠 0.9 대 0.8에서 3스텝 오차 0.487, 10스텝 오차 2.292이므로 3스텝마다 재관측하면 최대치가 약 5분의 1입니다.",
+        boundary: "숫자는 설명용 가정이고 모델의 오차 구조가 다르면 불어나는 모양도 다릅니다.",
+      },
+      {
+        id: "frame-generated-vs-stored-world",
+        sectionId: "frames-vs-3d",
+        intuition: "프레임 생성은 방을 기억하지 못해도 반응하고, 저장한 3D는 기억해도 반응하지 않는 반대 성질입니다.",
+        workedExample: "방을 한 바퀴 돌고 오면 프레임 생성형은 의자가 달라질 수 있고 3D 저장형은 같지만 밀어도 움직이지 않습니다.",
+        boundary: "3D 월드 생성 서비스와 프레임 생성 연구의 한계 서술은 각 발표 글의 주장이고 3D 복원 기술 자체는 이 글의 범위 밖입니다.",
+      },
+      {
+        id: "world-model-three-questions",
+        sectionId: "three-questions",
+        intuition: "월드 모델이라는 말 앞에서 누가 쓰나, 행동이 있나, 누가 고치나를 묻습니다.",
+        workedExample: "조건이 안 밝혀진 시연 영상은 세 질문 중 어느 것도 답하지 않아 판정하지 않고 주장으로 읽습니다.",
+        boundary: "세 질문은 이 블로그가 갈래를 가르려고 정리한 틀이고 표준 분류가 아닙니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 같은 이름 다른 모델", relation: "컵 요청에 다섯 갈래가 내놓는 출력을 비교합니다.", concepts: ["world-model-five-meanings-map", "world-model-output-place"] },
+      { label: "02 행동과 고치기", relation: "행동 입력 시험과 닫힌 고리, 열린 줄의 오차를 셉니다.", concepts: ["action-input-world-model-test", "closed-loop-vs-open-loop-prediction"] },
+      { label: "03 세계를 어디에 두나", relation: "프레임으로 만드는 세계와 저장한 세계를 견줍니다.", concepts: ["frame-generated-vs-stored-world"] },
+      { label: "04 주장을 읽는 질문", relation: "세 질문으로 갈래를 가립니다.", concepts: ["world-model-three-questions"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "다섯 갈래가 공통으로 받는 것과 내놓는 것을 한 문장으로 쓰고, 갈래를 가르는 세 축을 쓰세요.",
+        answerChecklist: ["본 것과 행동을 받아 아직 안 본 것을 냄", "출력의 자리", "행동 입력 여부와 틀렸을 때 누가 고치나"],
+        sectionId: "common-form",
+        requiredConcepts: ["world-model-five-meanings-map"],
+      },
+      {
+        level: "basic",
+        question: "컵을 왼쪽으로 민다는 요청에 다섯 갈래가 내놓는 출력을 각각 쓰세요.",
+        answerChecklist: ["숫자 묶음과 보상 0.2", "표현 벡터", "영상과 3D 점 구름", "문장"],
+        sectionId: "overview",
+        requiredConcepts: ["world-model-output-place"],
+      },
+      {
+        level: "basic",
+        question: "행동 입력 시험을 어떻게 하며 두 결과가 같으면 무엇을 뜻하는지 쓰세요.",
+        answerChecklist: ["같은 시작 장면에 왼쪽과 오른쪽 행동", "결과가 갈리는지 비교", "같으면 영상 예측기이지 행동 조건 모델이 아님"],
+        sectionId: "action-input",
+        requiredConcepts: ["action-input-world-model-test"],
+      },
+      {
+        level: "basic",
+        question: "속도 감쇠 0.9 대 0.8에서 3스텝 위치 오차를 구하세요.",
+        answerChecklist: ["모델 0.9 + 0.81 + 0.729 = 2.439", "실제 0.8 + 0.64 + 0.512 = 1.952", "차이 0.487"],
+        sectionId: "who-fixes",
+        requiredConcepts: ["closed-loop-vs-open-loop-prediction"],
+      },
+      {
+        level: "basic",
+        question: "방을 한 바퀴 돌고 왔을 때 프레임 생성형과 3D 저장형에서 각각 무엇이 일어나는지 쓰세요.",
+        answerChecklist: ["프레임 생성형은 의자가 달라질 수 있음", "3D 저장형은 같지만 밀어도 안 움직임", "안정과 기억은 다른 성질"],
+        sectionId: "frames-vs-3d",
+        requiredConcepts: ["frame-generated-vs-stored-world"],
+      },
+      {
+        level: "basic",
+        question: "월드 모델이라는 주장을 들었을 때 던질 세 질문을 쓰세요.",
+        answerChecklist: ["출력을 누가 쓰나", "행동이 입력에 있나", "틀렸을 때 누가 고치나"],
+        sectionId: "three-questions",
+        requiredConcepts: ["world-model-three-questions"],
+      },
+      {
+        level: "advanced",
+        question: "재관측이 10스텝마다일 때와 3스텝마다일 때 최대 오차 비율을 구하고 비율이 5분의 1이라는 말의 뜻을 쓰세요.",
+        answerChecklist: ["2.292 ÷ 0.487 ≈ 4.7", "최대 오차가 약 5분의 1에 묶임", "재관측에서 모델 상태가 실제 관측으로 바뀜"],
+        sectionId: "who-fixes",
+        requiredConcepts: ["closed-loop-vs-open-loop-prediction"],
+      },
+      {
+        level: "advanced",
+        question: "표현 예측 갈래가 행동 입력 시험을 어떻게 다르게 받는지 쓰세요.",
+        answerChecklist: ["사전 학습에는 행동이 없음", "뒤에 붙인 예측기에서 행동을 받음", "그래서 표현이 좋은 것과 행동의 결과를 아는 것이 갈림"],
+        sectionId: "action-input",
+        requiredConcepts: ["action-input-world-model-test", "world-model-five-meanings-map"],
+      },
+      {
+        level: "advanced",
+        question: "화면이 무너지지 않는다는 말과 돌아온 곳이 같다는 말을 구분하고, 3D 저장형이 어느 쪽만 만족하는지 쓰세요.",
+        answerChecklist: ["안정은 화면 품질, 기억은 같은 곳의 재현", "3D 저장형은 기억을 만족", "반응은 만족하지 않음"],
+        sectionId: "frames-vs-3d",
+        requiredConcepts: ["frame-generated-vs-stored-world"],
+      },
+      {
+        level: "advanced",
+        question: "조건이 밝혀지지 않은 시연 영상이 월드 모델이 됐다는 증거가 못 되는 이유를 세 질문으로 설명하세요.",
+        answerChecklist: ["출력의 사용처를 알 수 없음", "행동 입력 시험 결과가 없음", "오차를 누가 고치는지 모름"],
+        sectionId: "three-questions",
+        requiredConcepts: ["world-model-three-questions", "action-input-world-model-test"],
+      },
+    ],
+  },
+  "ai/model-based-rl-imagination": {
+    entryLevel: false,
+    entryNote:
+      "3×3 격자에서 후보 4개의 상상 수익 −11, +7, −11, −3을 구하는 것으로 시작해, 후보 폭발 4¹⁵, 할인 수익 5.39, 오차 2.292, 화면 대 잠재 192배를 같은 가정으로 손으로 따라갑니다.",
+    coreIdea:
+      "환경의 반응을 흉내 내는 전이 모델 안에서 후보를 굴려 행동을 고르거나 상상 궤적으로 정책을 배우면 실제 시행착오를 줄일 수 있습니다. 상상은 오차가 불어나므로 짧게 굴리고 끝은 가치에 맡기며, 화면이 아니라 작은 잠재에서 굴리고, 모델이 틀린 곳을 정책이 이용하는 위험을 안고 갑니다.",
+    assumedKnowledge: [
+      { id: "world-model-five-meanings-map", role: "이 글이 다섯 갈래 중 강화학습의 전이 모델 갈래에 있다는 자리를 재사용합니다." },
+      { id: "rl-mdp-and-return", role: "궤적과 할인 수익의 정의를 상상 수익 5.39 계산에 재사용합니다." },
+      { id: "vae-rate-distortion", role: "복원 손실과 잠재 정보량의 교환을 잠재 상태를 두는 이유에 재사용합니다." },
+      { id: "rnn-state-transition", role: "직전 은닉 상태를 다음으로 잇는 순환 구조를 끊기지 않는 기억 줄로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "observation-vs-state-transition-model", role: "화면 한 장이 상태가 아닌 이유와 전이 모델·보상 모델의 입출력을 격자 예로 보입니다." },
+      { id: "imagined-planning-vs-policy-learning", role: "후보 64개와 약 10.7억 개의 차이로 계획과 정책 학습의 교환을 보입니다." },
+      { id: "short-imagination-terminal-value", role: "보상 −1, −1, +9와 끝 가치로 수익 5.39와 8.31을 손으로 구합니다." },
+      { id: "model-error-compounding-in-imagination", role: "속도 감쇠 0.9 대 0.8에서 오차 0.100, 0.487, 2.292를 표로 만듭니다." },
+      { id: "latent-imagination-cost", role: "화면 12,288개 대 잠재 64개의 192배를 계산합니다." },
+      { id: "recurrent-state-space-prior-posterior", role: "기억 h와 주사위 z, 사전과 사후를 가깝게 하는 손실을 설명합니다." },
+      { id: "dream-exploit-model-bias", role: "모델이 모르는 벽에서 +7 후보가 막히는 것으로 꿈속 꼼수를 보입니다." },
+      { id: "dreamer-actor-critic-in-imagination", role: "배우와 평가자를 상상 궤적으로 배우는 방법과 세 판의 변화, 오프라인 학습으로의 확장을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "observation-vs-state-transition-model",
+        sectionId: "not-state",
+        intuition: "사진 한 장으로는 공이 얼마나 빠른지 모르니 지난 장면들을 요약해 다음을 정할 만큼 갖춘 것이 상태입니다.",
+        workedExample: "3×3 격자에서 상태는 말의 칸이고 전이 모델은 행동 방향으로 한 칸 가고 벽이면 제자리에 둡니다.",
+        boundary: "상태를 어떻게 요약하느냐는 모델마다 다르며 격자의 칸은 가장 단순한 경우입니다.",
+      },
+      {
+        id: "imagined-planning-vs-policy-learning",
+        sectionId: "explosion",
+        intuition: "매번 계획하는 것은 비싸고, 연습해 둔 정책은 쓸 때 싸다는 교환입니다.",
+        workedExample: "행동 4개에 3스텝이면 4³ = 64개, 15스텝이면 4¹⁵ = 1,073,741,824개라 후자는 다 셀 수 없습니다.",
+        boundary: "후보를 표본으로 줄이는 방법도 있어 계획이 불가능한 것은 아니며 교환의 한 쪽 끝입니다.",
+      },
+      {
+        id: "short-imagination-terminal-value",
+        sectionId: "short-imagine",
+        intuition: "몇 스텝만 직접 굴려 보고 먼 미래는 평가자의 추정에 맡기는 방식입니다.",
+        workedExample: "−1 + 0.9×(−1) + 0.81×9 = 5.39이고 끝 가치 4를 0.729배로 더하면 약 8.31입니다.",
+        boundary: "끝 가치가 틀리면 수익도 틀리고 이 글의 숫자는 모두 설명용 가정입니다.",
+      },
+      {
+        id: "model-error-compounding-in-imagination",
+        sectionId: "compounding",
+        intuition: "틀린 값이 다음 계산의 입력이 되므로 오차가 더해지는 것보다 빨리 커집니다.",
+        workedExample: "속도 감쇠 실제 0.8 대 모델 0.9에서 위치 오차가 0.100, 0.270, 0.487로 커지고 10스텝에 2.292입니다.",
+        boundary: "오차가 커지는 모양은 모델 구조에 따라 다르며 이 표는 선형 감쇠 가정에서만 맞습니다.",
+      },
+      {
+        id: "latent-imagination-cost",
+        sectionId: "latent-why",
+        intuition: "화면을 계속 그리는 대신 작은 숫자 묶음만 굴리면 같은 후보를 훨씬 싸게 봅니다.",
+        workedExample: "15,000 스텝에 화면은 184,320,000개, 잠재 64개는 960,000개이므로 12,288 ÷ 64 = 192배입니다.",
+        boundary: "숫자 수 비교이고 실제 연산 시간은 모델 구조에 따라 다르며, 복원 손실은 작은 물체를 놓칠 수 있습니다.",
+      },
+      {
+        id: "recurrent-state-space-prior-posterior",
+        sectionId: "two-paths",
+        intuition: "끊기지 않는 기억 줄과 매번 뽑는 주사위 줄을 함께 두고, 화면 없이 짐작한 것을 본 것에 맞춥니다.",
+        workedExample: "상상할 때는 화면이 없으므로 기억 h에서 사전을 만들어 주사위 z를 뽑고, 학습 때는 사후와 가깝게 맞춰 둡니다.",
+        boundary: "식과 손실 구성의 세부는 원문을 열지 못해 설명하지 않았습니다.",
+      },
+      {
+        id: "dream-exploit-model-bias",
+        sectionId: "transition",
+        intuition: "점수 최댓값을 고르면 모델이 과대평가한 곳을 고르기 쉽습니다.",
+        workedExample: "(0,1)과 (1,1) 사이의 벽을 모델이 몰라 +7로 상상한 후보가 실제로는 (0,1)에 멈춥니다.",
+        boundary: "완화책은 재관측, 짧은 상상, 모델 불확실성 반영 등이고 이 글은 앞의 둘만 다룹니다.",
+      },
+      {
+        id: "dreamer-actor-critic-in-imagination",
+        sectionId: "actor-critic",
+        intuition: "실제 경험은 출발점으로만 쓰고 연습은 모델이 만든 꿈에서 합니다.",
+        workedExample: "상상 수익 5.39를 키우는 쪽으로 배우의 행동을 조금씩 고치고 평가자는 같은 궤적에서 가치를 배웁니다.",
+        boundary: "점수와 성공률은 각 논문 저자의 평가이고, 조건이 서로 달라 판 사이를 직접 견주지 않습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 모델 안에서 굴리기", relation: "상태와 전이 모델, 격자 예, 후보 폭발을 봅니다.", concepts: ["observation-vs-state-transition-model", "imagined-planning-vs-policy-learning", "dream-exploit-model-bias"] },
+      { label: "02 짧게 굴리고 값에 맡기기", relation: "할인 수익 5.39와 오차 누적을 셉니다.", concepts: ["short-imagination-terminal-value", "model-error-compounding-in-imagination"] },
+      { label: "03 화면 대신 잠재", relation: "192배 계산과 사전·사후를 봅니다.", concepts: ["latent-imagination-cost", "recurrent-state-space-prior-posterior"] },
+      { label: "04 Dreamer 계열", relation: "상상 궤적으로 배우와 평가자를 배우는 방법과 확장을 읽습니다.", concepts: ["dreamer-actor-critic-in-imagination"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "격자에서 후보 ↑ → →의 상상 수익을 구하세요. 이동마다 −1, 목표 +10입니다.",
+        answerChecklist: ["(0,1), (1,1), (2,1)", "−1 −1 −1 +10", "+7"],
+        sectionId: "transition",
+        requiredConcepts: ["observation-vs-state-transition-model"],
+      },
+      {
+        level: "basic",
+        question: "행동 4개로 3스텝과 15스텝의 후보 수를 구하고 계획 대신 정책을 배우는 이유를 쓰세요.",
+        answerChecklist: ["4³ = 64", "4¹⁵ = 1,073,741,824", "계획은 행동마다 비싸고 정책은 한 번 부름"],
+        sectionId: "explosion",
+        requiredConcepts: ["imagined-planning-vs-policy-learning"],
+      },
+      {
+        level: "basic",
+        question: "할인율 0.9, 보상 −1, −1, +9, 끝 가치 0일 때 수익을 구하세요.",
+        answerChecklist: ["−1 + 0.9×(−1) + 0.81×9", "−1 − 0.9 + 7.29", "5.39"],
+        sectionId: "short-imagine",
+        requiredConcepts: ["short-imagination-terminal-value"],
+      },
+      {
+        level: "basic",
+        question: "속도 감쇠 0.9 대 0.8에서 2스텝 위치 오차를 구하세요.",
+        answerChecklist: ["모델 0.9 + 0.81 = 1.71", "실제 0.8 + 0.64 = 1.44", "차이 0.270"],
+        sectionId: "compounding",
+        requiredConcepts: ["model-error-compounding-in-imagination"],
+      },
+      {
+        level: "basic",
+        question: "후보 1,000개를 15스텝 굴릴 때 화면과 잠재 64개의 숫자 수와 비율을 구하세요.",
+        answerChecklist: ["15,000 × 12,288 = 184,320,000", "15,000 × 64 = 960,000", "192배"],
+        sectionId: "latent-why",
+        requiredConcepts: ["latent-imagination-cost"],
+      },
+      {
+        level: "basic",
+        question: "화면 한 장이 상태가 아닌 이유를 쓰고 관측과 상태의 차이를 설명하세요.",
+        answerChecklist: ["공의 속도가 한 장에 없음", "관측은 입력 상태는 요약", "지난 관측을 요약해 상태 대신 씀"],
+        sectionId: "not-state",
+        requiredConcepts: ["observation-vs-state-transition-model"],
+      },
+      {
+        level: "advanced",
+        question: "끝 가치 추정이 −2이고 나머지는 5.39 계산과 같을 때 수익을 구하세요.",
+        answerChecklist: ["0.729 × (−2) = −1.458", "5.39 − 1.458", "3.932"],
+        sectionId: "short-imagine",
+        requiredConcepts: ["short-imagination-terminal-value"],
+      },
+      {
+        level: "advanced",
+        question: "모델이 모르는 벽이 있을 때 계획기가 왜 그 후보를 고르는지 최댓값을 고르는 절차의 성질로 설명하세요.",
+        answerChecklist: ["모델은 +7로 과대평가", "최댓값은 과대평가된 후보를 고르기 쉬움", "실제 말은 벽에 막힘"],
+        sectionId: "transition",
+        requiredConcepts: ["dream-exploit-model-bias"],
+      },
+      {
+        level: "advanced",
+        question: "사전과 사후를 가깝게 하는 항이 왜 필요한지 상상할 때 화면이 없다는 점으로 설명하세요.",
+        answerChecklist: ["상상할 때는 화면이 없어 사전만 씀", "학습 때 사후와 맞춰 둠", "맞춰 두지 않으면 사전이 틀림"],
+        sectionId: "two-paths",
+        requiredConcepts: ["recurrent-state-space-prior-posterior"],
+      },
+      {
+        level: "advanced",
+        question: "상상 길이를 늘리면 어떤 위험이 커지고 이 글은 어떻게 막는지 쓰세요.",
+        answerChecklist: ["오차 누적(0.487에서 2.292)", "짧게 굴리고 끝은 가치에 맡김", "자주 다시 관측함"],
+        sectionId: "compounding",
+        requiredConcepts: ["model-error-compounding-in-imagination", "short-imagination-terminal-value"],
+      },
+    ],
+  },
+  "ai/interactive-video-world-models": {
+    entryLevel: false,
+    entryNote:
+      "방향키를 누르면 신경망이 다음 프레임을 만들어 내는 장면에서 시작해, 프레임 하나 50ms 예산과 영상 토큰 5,280개/초 계산을 같은 숫자로 따라갑니다. 발표 숫자는 모두 만든 쪽의 주장으로 읽습니다.",
+    coreIdea:
+      "조작형 영상 모델은 보통의 영상 확산을 차례로 내기, 몇 번의 잡음 제거, 행동 조건으로 고친 것입니다. 자기 출력을 먹는 뭉개짐은 잡음 섞기나 자기 강제로 줄이고, 행동 표지가 없는 영상은 작은 이산 코드로 배웁니다. 최신 발표의 지속 숫자는 안정과 기억을 나눠 읽어야 합니다.",
+    assumedKnowledge: [
+      { id: "world-model-five-meanings-map", role: "월드 모델이 가리키는 다섯 갈래 가운데 조작할 수 있는 영상 모델이 어디에 서는지를 앞 글에서 이어받습니다." },
+      { id: "latent-diffusion-bottleneck", role: "영상 잠재도 압축한 공간에서 확산한다는 이유를 시간 묶음 압축으로 확장해 재사용합니다." },
+      { id: "latent-patch-tokenization", role: "격자 한 칸이 토큰 하나라는 패치 개념을 영상 토큰 수 계산에 재사용합니다." },
+      { id: "diffusion-training-sampling-contract", role: "잡음 제거를 여러 번 부르는 샘플링 구조를 몇 번으로 줄이는 근거로 재사용합니다." },
+      { id: "action-conditioned-latent-dynamics", role: "행동을 받아 다음 상태를 예측한다는 틀을 픽셀을 내는 갈래와 대비하는 기준으로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "interactive-video-world-model-contract", role: "차례로 내기·몇 번의 잡음 제거·행동 조건이라는 세 조건과 64프레임·20fps 예산을 소개합니다." },
+      { id: "video-latent-token-budget", role: "880 토큰/묶음, 5,280 토큰/초, 8초와 60초의 비교로 영상 토큰 계산을 소개합니다." },
+      { id: "context-noise-augmentation-drift", role: "지난 프레임에 잡음을 섞고 세기를 알려 뭉개짐을 줄이는 방법과 한계를 소개합니다." },
+      { id: "latent-action-codebook", role: "코드북 8개(3비트)로 변화를 설명하게 해 행동을 배우는 방법을 소개합니다." },
+      { id: "history-conditioning-training-regimes", role: "교사 강제·프레임별 잡음·자기 강제의 학습 입력과 쓸 때 입력의 일치를 비교합니다." },
+      { id: "stability-vs-persistence-claims", role: "안정과 기억을 구분하고 공개 조건 표에서 주장을 읽는 법을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "interactive-video-world-model-contract",
+        sectionId: "next-frame",
+        intuition: "영화 전체를 렌더링하는 대신 키를 누를 때마다 다음 한 컷만 그리는 모델입니다.",
+        workedExample: "초당 20장이면 프레임 하나 50ms이고 잡음 제거 4번이면 한 번에 12.5ms 이하입니다. 과거 64프레임은 3.2초입니다.",
+        boundary: "20fps·64프레임·4번은 게임 엔진 흉내 논문 한 편의 값이고 TPU 한 대 기준입니다. 다른 모델과 같은 조건의 비교가 아닙니다.",
+      },
+      {
+        id: "video-latent-token-budget",
+        sectionId: "video-latent",
+        intuition: "영상은 사진을 시간 방향으로 쌓은 것이라 길어질수록 토큰이 곱으로 늘어납니다.",
+        workedExample: "40×22 = 880, 24 ÷ 4 = 6묶음/초, 880 × 6 = 5,280. 8초는 42,240, 60초는 316,800으로 어텐션 쌍은 56.25배입니다.",
+        boundary: "공간 16배와 시간 4배는 흔한 값을 가정한 설명용이고 실제 모델의 압축 배율은 확인하지 못했습니다.",
+      },
+      {
+        id: "context-noise-augmentation-drift",
+        sectionId: "drift",
+        intuition: "깨끗한 연습만 한 선수에게 흙탕물 속 경기를 시키면 무너지니 연습 때도 일부러 흙탕물을 씁니다.",
+        workedExample: "잡음 세기는 최대 0.7, 10개 구간으로 알려 줍니다. 잡음 없이는 10~20프레임 뒤부터 정답과의 거리가 빠르게 벌어집니다.",
+        boundary: "저자들의 한 게임 실험의 값입니다. 학습 때 본 종류의 흠에만 효과가 있고 처음 보는 오류는 쌓일 수 있습니다.",
+      },
+      {
+        id: "latent-action-codebook",
+        sectionId: "latent-action",
+        intuition: "두 장면 사이에서 무엇이 바뀌었는지를 8개 단어로만 말하게 하면 가장 중요한 변화가 단어가 됩니다.",
+        workedExample: "코드북 8개는 log2 8 = 3비트입니다. 초당 10프레임이면 행동 정보는 최대 3 × 10 = 30비트/초입니다.",
+        boundary: "번호가 어떤 조작인지는 눌러 봐야 알고, 2D 게임 영상에서 보인 결과라 다른 영역에 일반화한다는 보장은 없습니다.",
+      },
+      {
+        id: "history-conditioning-training-regimes",
+        sectionId: "forcing",
+        intuition: "연습 때 보는 상황과 시합 때 마주치는 상황이 같을수록 시합에서 덜 흔들립니다.",
+        workedExample: "교사 강제는 학습 입력이 깨끗한 진짜, 쓸 때 입력이 자기 프레임이라 다릅니다. 자기 강제는 학습 중 자기 프레임을 쓰므로 같습니다.",
+        boundary: "프레임별 잡음과 증류의 수치는 초록 수준으로만 확인했고, 자기 강제의 프레임률은 초록에 없어 적지 않았습니다.",
+      },
+      {
+        id: "stability-vs-persistence-claims",
+        sectionId: "events",
+        intuition: "그림이 깨지지 않는 것과 떠났다 돌아온 방이 그대로인 것은 서로 다른 능력입니다.",
+        workedExample: "한 발표는 기억 약 1분, 다른 논문은 끝없는 상호작용을 주장하지만 후자도 창 밖은 다시 만들어진다고 한계에 적었습니다.",
+        boundary: "발표 숫자는 모두 만든 쪽의 주장이며 장비·모델 크기·보간 포함 여부가 달라 줄 세워 비교하지 않습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 조작이 안 되나", relation: "보통의 영상 모델의 세 한계와 길이에 제곱으로 느는 영상 토큰 비용을 봅니다.", concepts: ["video-latent-token-budget", "interactive-video-world-model-contract"] },
+      { label: "02 뭉개짐", relation: "자기 출력을 먹는 되먹임과 잡음 섞기 처방을 봅니다.", concepts: ["context-noise-augmentation-drift"] },
+      { label: "03 행동 표지 없이", relation: "코드북 8개로 변화를 설명하게 해 행동을 배웁니다.", concepts: ["latent-action-codebook"] },
+      { label: "04 학습 입력과 사용 입력", relation: "세 학습 방식을 입력의 일치로 비교합니다.", concepts: ["history-conditioning-training-regimes"] },
+      { label: "05 발표 숫자 읽기", relation: "안정과 기억을 구분해 공개 조건 표를 읽습니다.", concepts: ["stability-vs-persistence-claims"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "초당 20장을 4번의 잡음 제거로 내려면 프레임 하나의 시간과 한 번의 몫을 구하고 64프레임이 몇 초인지도 쓰세요.",
+        answerChecklist: ["1,000 ÷ 20 = 50ms", "50 ÷ 4 = 12.5ms 이하", "64 ÷ 20 = 3.2초"],
+        sectionId: "next-frame",
+        requiredConcepts: ["interactive-video-world-model-contract"],
+      },
+      {
+        level: "basic",
+        question: "640×352를 공간 16배로 줄이고 4프레임을 한 묶음으로 압축할 때 묶음당 토큰과 24fps 영상의 초당 토큰을 구하세요.",
+        answerChecklist: ["40 × 22 = 880", "24 ÷ 4 = 6묶음", "880 × 6 = 5,280"],
+        sectionId: "video-latent",
+        requiredConcepts: ["video-latent-token-budget"],
+      },
+      {
+        level: "basic",
+        question: "같은 가정에서 8초와 60초를 한꺼번에 만들 때 토큰 수를 각각 구하세요.",
+        answerChecklist: ["8 × 5,280 = 42,240", "60 × 5,280 = 316,800", "7.5배"],
+        sectionId: "video-latent",
+        requiredConcepts: ["video-latent-token-budget"],
+      },
+      {
+        level: "basic",
+        question: "보통의 영상 모델이 조작에 못 쓰이는 세 이유를 쓰세요.",
+        answerChecklist: ["프레임 전체를 한꺼번에 만듦", "잡음 제거를 수십 번 함", "행동 입력이 없음"],
+        sectionId: "overview",
+        requiredConcepts: ["interactive-video-world-model-contract"],
+      },
+      {
+        level: "basic",
+        question: "코드북이 8개일 때 코드 하나의 비트 수와 초당 10프레임에서의 최대 행동 정보량을 구하세요.",
+        answerChecklist: ["log2 8 = 3비트", "3 × 10 = 30비트/초", "행동 종류는 8개"],
+        sectionId: "latent-action",
+        requiredConcepts: ["latent-action-codebook"],
+      },
+      {
+        level: "basic",
+        question: "교사 강제, 프레임별 잡음, 자기 강제에서 학습 때 과거 프레임이 각각 무엇인지 쓰세요.",
+        answerChecklist: ["깨끗한 진짜 프레임", "프레임마다 다른 잡음이 낀 진짜 프레임", "학습 중 자기가 만든 프레임"],
+        sectionId: "forcing",
+        requiredConcepts: ["history-conditioning-training-regimes"],
+      },
+      {
+        level: "advanced",
+        question: "초당 30장을 4번의 잡음 제거로 내야 한다면 한 번의 몫과, 20번이면 얼마인지 구하고 해상도·모델에 주는 의미를 쓰세요.",
+        answerChecklist: ["1,000 ÷ 30 ≈ 33.3ms, ÷ 4 ≈ 8.3ms 이하", "33.3 ÷ 20 ≈ 1.7ms", "몫이 줄면 모델이나 해상도를 줄여야 함"],
+        sectionId: "next-frame",
+        requiredConcepts: ["interactive-video-world-model-contract"],
+      },
+      {
+        level: "advanced",
+        question: "같은 가정에서 120초를 한꺼번에 만들면 8초 대비 토큰과 어텐션 쌍이 몇 배인지 구하고, 차례로 내는 모델의 한 번 몫과 비교하세요.",
+        answerChecklist: ["토큰 15배", "어텐션 쌍 15² = 225배", "차례로 내면 새 묶음 880 × 보는 과거에만 비례"],
+        sectionId: "video-latent",
+        requiredConcepts: ["video-latent-token-budget"],
+      },
+      {
+        level: "advanced",
+        question: "잡음을 섞지 않고 학습한 모델이 10~20프레임 뒤부터 무너지는 이유와 잡음 섞기가 그것을 줄이는 원리, 한계를 설명하세요.",
+        answerChecklist: ["학습 입력은 깨끗한 진짜, 쓸 때 입력은 자기 출력이라 분포가 다름", "작은 오차가 되먹임으로 커짐", "잡음과 그 세기로 입력의 흠을 고치는 법을 배우나 낯선 오류는 못 막음"],
+        sectionId: "drift",
+        requiredConcepts: ["context-noise-augmentation-drift"],
+      },
+      {
+        level: "advanced",
+        question: "한 발표가 한 시간 품질 유지를 주장하는데 한계 절은 창 밖은 다시 만든다고 적습니다. 두 문장이 모순이 아닌 이유와 숫자를 읽는 법을 쓰세요.",
+        answerChecklist: ["안정은 화질 유지, 기억은 돌아온 곳이 같음", "모습은 이어지나 같은 대상은 아님", "숫자는 주장이며 장비·모델 크기·판을 함께 읽음"],
+        sectionId: "events",
+        requiredConcepts: ["stability-vs-persistence-claims"],
+      },
+    ],
+  },
+  "ai/realtime-world-model-serving": {
+    entryLevel: false,
+    entryNote:
+      "키를 누르면 화면이 바뀌는 월드 모델을 서비스로 열 때, 초당 토큰으로 용량을 잡던 LLM 서빙 계산이 어디서 어긋나는지 같은 숫자(24장/초, 256 토큰, 4번, 192프레임)로 따라갑니다.",
+    coreIdea:
+      "실시간 영상 월드 모델 서빙은 마감이 프레임 간격이고, 프레임 하나가 토큰 수 × 잡음 제거 횟수만큼의 순전파를 쓰며, 캐시에는 끝난 프레임만 올라가 몇 초 만에 차고 앞을 버려야 합니다. 그 결과 요청 묶기가 어렵고 사용자 한 명이 GPU를 세션 내내 쥐며, 기억은 긴 맥락이나 자세로 찾기로 캐시 밖에 둡니다. 로봇 계획은 마감이 행동 묶음이라 계산이 느려도 실행과 겹치면 됩니다.",
+    assumedKnowledge: [
+      { id: "kv-cache-decode-state", role: "확정된 토큰의 K·V를 뒤에 붙이는 LLM 캐시를 영상 캐시와 견주는 출발점으로 재사용합니다." },
+      { id: "cyclic-kv-cache", role: "앞을 버리며 굴리는 캐시의 모양을 영상에서 버린 것이 곧 기억 손실이라는 점과 대조합니다." },
+      { id: "serving-latency-slo", role: "LLM의 지연 목표와 위반 예산을 프레임 마감과 견주는 기준으로 재사용합니다." },
+      { id: "stability-vs-persistence-claims", role: "화면이 안 무너지는 안정과 돌아온 곳이 같은 기억의 구분을 서버가 기억 저장소를 둘 이유로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "frame-deadline-vs-control-latency", role: "프레임 마감과 묶음 때문에 늘어나는 조작 반응 지연을 같은 숫자로 구분합니다." },
+      { id: "denoise-passes-per-frame-workload", role: "프레임당 순전파 수와 프레임당 시간을 손으로 계산하고 스텝을 줄이는 세 방법을 봅니다." },
+      { id: "finished-frame-kv-rolling-cache", role: "끝난 프레임만 올리는 캐시가 몇 초에 차서 앞을 버리며 굴러가는 과정을 계산합니다." },
+      { id: "world-model-memory-outside-cache", role: "긴 맥락과 자세로 찾기의 서버 쪽 비용과 깨지는 곳을 비교합니다." },
+      { id: "session-pinned-gpu-per-stream", role: "GPU 한 장에 받는 스트림 수와 세션 이동·복제 비용을 계산합니다." },
+      { id: "action-chunk-latency-overlap", role: "로봇 계획의 행동 묶음 지연을 실행 시간과 겹쳐 읽는 방법을 봅니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "frame-deadline-vs-control-latency",
+        sectionId: "chunk",
+        intuition: "버스는 늦으면 늦게 도착할 뿐이지만 영화 필름은 늦으면 화면이 멈춥니다. 한 묶음씩 찍으면 키를 누른 순간부터 다음 묶음까지 기다려야 합니다.",
+        workedExample: "24장/초면 41.7ms, 4장 묶음이면 4 ÷ 24 = 167ms 기다리고 생성 65.6ms를 더해 최악 약 233ms, 한 장씩이면 41.7 + 16.4 = 58.1ms입니다.",
+        boundary: "묶음 안 4장의 계산이 겹치지 않는다는 단순화이고, 잠재 프레임 하나가 화면 몇 장인지는 모델마다 다릅니다. 논문의 지연 값은 정의와 장비가 달라 직접 견주지 않습니다.",
+      },
+      {
+        id: "denoise-passes-per-frame-workload",
+        sectionId: "workload",
+        intuition: "글자는 한 번 쓰면 끝이지만 프레임은 그림을 네 번 덧칠해야 완성됩니다. 덧칠 횟수가 일의 양을 정합니다.",
+        workedExample: "256 토큰 × 4번 = 1,024번, 20장/초면 20,480번/초, 1.6B 모델은 2 × 1.6e9 × 1,024 = 3.28 TFLOP로 200 TFLOP/s에서 16.4ms이고 마감 50ms의 약 33%입니다.",
+        boundary: "어텐션과 캐시 읽기를 뺀 어림이고 유효 연산 200 TFLOP/s는 가정입니다. Dreamer 4의 초당 프레임 수는 열어 본 범위에서 확인하지 못했습니다.",
+      },
+      {
+        id: "finished-frame-kv-rolling-cache",
+        sectionId: "cache",
+        intuition: "작업대의 그림은 아직 덧칠 중이라 벽에 걸지 않고, 완성된 그림만 선반에 올려 참고합니다. 선반이 차면 가장 오래된 그림이 떨어집니다.",
+        workedExample: "192 × 256 = 49,152 토큰이 20장/초에서 9.6초이고 토큰당 96 KiB(가정)면 4.5 GiB입니다. 한 시간은 18,432,000 토큰, 약 1.65 TiB입니다.",
+        boundary: "끝난 프레임만 올린다는 구분은 일반 구조에서 온 것이고 모델별 구현은 확인하지 못했습니다. 굴러가는 캐시의 학습 조건 전체는 부록을 읽지 못했습니다.",
+      },
+      {
+        id: "world-model-memory-outside-cache",
+        sectionId: "memory",
+        intuition: "책상이 좁으면 서류를 서랍 대신 색인 붙은 창고에 두고, 지금 필요한 몇 장만 꺼내 놓는 방식입니다.",
+        workedExample: "한 시간 분량은 1.65 TiB라 캐시에 둘 수 없지만, 지금 카메라 자세와 가까운 프레임 몇 장만 맥락에 올리면 프레임당 읽는 양은 캐시 크기가 아니라 올린 장수에 비례합니다.",
+        boundary: "자세를 알아야 하고 움직이는 물체는 낡은 기억이 됩니다. 안정과 기억은 다른 주장이며 명시적 3D는 이 글의 범위 밖입니다.",
+      },
+      {
+        id: "session-pinned-gpu-per-stream",
+        sectionId: "session",
+        intuition: "LLM 서버는 식당의 주방처럼 주문을 묶어 한꺼번에 만들지만, 영상 스트림은 손님 한 명에 요리사 한 명이 계속 붙는 코스 요리입니다.",
+        workedExample: "50 ÷ 16.4 = 3.05라 계산상 3스트림이지만 3 × 16.4 = 49.2ms는 여유 0.8ms라 2스트림(여유 17.2ms)으로 둡니다. 140억은 143 ÷ 50 = 2.9, GPU 3장입니다.",
+        boundary: "통신·복원·전송과 어텐션은 뺀 하한이고 유효 연산·전송 속도는 가정입니다. 비용 단가는 적지 않았습니다.",
+      },
+      {
+        id: "action-chunk-latency-overlap",
+        sectionId: "robot",
+        intuition: "팔이 한 동작을 하는 동안 다음 동작을 계획해 두면 계획이 느려도 팔은 멈추지 않습니다.",
+        workedExample: "묶음이 1.0초치일 때 5.7초 계획은 5.7 − 1.0 = 4.7초 멈추고, 150ms는 1.0 − 0.15 = 0.85초 여유이며 1 ÷ 0.15 ≈ 6.7Hz입니다.",
+        boundary: "묶음이 1초치라는 것은 가정입니다. 논문도 보통의 행동 모델(소비자 GPU에서 20Hz 이상)보다 계산이 비싸다고 적습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 마감",
+        relation: "프레임 간격이 마감이고 묶음이 반응을 늦추는 것을 봅니다.",
+        concepts: ["frame-deadline-vs-control-latency"],
+      },
+      {
+        label: "02 일의 양",
+        relation: "프레임당 순전파 수와 시간을 계산하고 스텝을 줄이는 방법을 봅니다.",
+        concepts: ["denoise-passes-per-frame-workload"],
+      },
+      {
+        label: "03 캐시와 기억",
+        relation: "끝난 프레임만 올리는 캐시가 차는 속도와 기억을 밖에 두는 방식을 봅니다.",
+        concepts: ["finished-frame-kv-rolling-cache", "world-model-memory-outside-cache"],
+      },
+      {
+        label: "04 GPU 점유",
+        relation: "스트림당 GPU 수와 세션 이동·복제 비용을 계산합니다.",
+        concepts: ["session-pinned-gpu-per-stream"],
+      },
+      {
+        label: "05 로봇의 마감",
+        relation: "행동 묶음 지연이 실행과 겹치는 방식을 봅니다.",
+        concepts: ["action-chunk-latency-overlap"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "초당 24장과 초당 20장의 프레임 마감을 각각 구하고, 초당 30장이면 어떻게 되는지 쓰세요.",
+        answerChecklist: ["1,000 ÷ 24 = 41.7ms", "1,000 ÷ 20 = 50ms", "1,000 ÷ 30 = 33.3ms"],
+        sectionId: "overview",
+        requiredConcepts: ["frame-deadline-vs-control-latency"],
+      },
+      {
+        level: "basic",
+        question: "프레임당 256 토큰, 잡음 제거 4번, 초당 20장일 때 프레임당과 초당 순전파 수를 구하세요.",
+        answerChecklist: ["256 × 4 = 1,024번", "1,024 × 20 = 20,480번/초", "LLM 디코딩은 토큰당 1번"],
+        sectionId: "workload",
+        requiredConcepts: ["denoise-passes-per-frame-workload"],
+      },
+      {
+        level: "basic",
+        question: "1.6B 모델이 프레임당 1,024번 순전파를 하고 유효 연산이 200 TFLOP/s라면 프레임당 시간과 마감 50ms 대비 비율을 구하세요.",
+        answerChecklist: ["2 × 1.6e9 × 1,024 = 3.28 TFLOP", "3.28 ÷ 200 = 16.4ms", "16.4 ÷ 50 ≈ 33%"],
+        sectionId: "workload",
+        requiredConcepts: ["denoise-passes-per-frame-workload"],
+      },
+      {
+        level: "basic",
+        question: "맥락 192프레임이 초당 20장에서 몇 초이고 토큰당 KV 96 KiB(가정)면 캐시는 몇 GiB인지 구하세요.",
+        answerChecklist: ["192 ÷ 20 = 9.6초", "192 × 256 = 49,152 토큰", "49,152 × 96 KiB ≈ 4.5 GiB"],
+        sectionId: "context",
+        requiredConcepts: ["finished-frame-kv-rolling-cache"],
+      },
+      {
+        level: "basic",
+        question: "초당 24장에서 4장 묶음이면 입력이 최대 얼마를 기다리고, 묶음 생성 65.6ms를 더한 최악의 반응은 얼마인지 구하세요.",
+        answerChecklist: ["4 ÷ 24 = 167ms", "167 + 65.6 ≈ 232.6ms", "한 장씩이면 41.7 + 16.4 = 58.1ms"],
+        sectionId: "chunk",
+        requiredConcepts: ["frame-deadline-vs-control-latency"],
+      },
+      {
+        level: "basic",
+        question: "LLM의 KV 캐시와 영상의 KV 캐시에서 캐시에 올라가는 시점이 어떻게 다른지 쓰세요.",
+        answerChecklist: ["LLM은 토큰이 확정될 때마다 붙임", "영상은 잡음 제거가 끝난 프레임만 올림", "지금 프레임은 스텝마다 다시 계산하며 캐시를 읽음"],
+        sectionId: "cache",
+        requiredConcepts: ["finished-frame-kv-rolling-cache"],
+      },
+      {
+        level: "advanced",
+        question: "프레임당 16.4ms인 GPU에서 마감 50ms로 몇 스트림을 받는지와, 3스트림을 피하는 이유를 쓰세요.",
+        answerChecklist: ["50 ÷ 16.4 = 3.05", "3 × 16.4 = 49.2ms는 여유 0.8ms", "2스트림이면 여유 17.2ms"],
+        sectionId: "session",
+        requiredConcepts: ["session-pinned-gpu-per-stream", "denoise-passes-per-frame-workload"],
+      },
+      {
+        level: "advanced",
+        question: "140억 모델을 마감 50ms(20장/초)로 돌릴 때 필요한 GPU 수의 하한과 이 값이 하한인 이유를 쓰세요.",
+        answerChecklist: ["2 × 14e9 × 1,024 ÷ 200e12 ≈ 143ms", "143 ÷ 50 ≈ 2.9 → 3장", "통신·동기화·어텐션·복원을 뺀 값이라 하한"],
+        sectionId: "session",
+        requiredConcepts: ["session-pinned-gpu-per-stream"],
+      },
+      {
+        level: "advanced",
+        question: "캐시 4.5 GiB 세션을 50 GB/s 링크로 옮길 때와 이어 복제할 때의 비용을 비교하세요.",
+        answerChecklist: ["4.5 ÷ 46.6 ≈ 97ms, 마감 두 배", "프레임당 256 × 96 KiB = 24 MiB, 20장/초면 480 MiB/s", "복제는 링크의 약 1%이고 대기 GPU 메모리를 씀"],
+        sectionId: "session",
+        requiredConcepts: ["session-pinned-gpu-per-stream", "finished-frame-kv-rolling-cache"],
+      },
+      {
+        level: "advanced",
+        question: "묶음이 1초치인 로봇 계획에서 5.7초와 150ms 계획이 팔의 멈춤에 주는 차이와, 이 값을 사람용 마감과 견주지 못하는 이유를 쓰세요.",
+        answerChecklist: ["5.7 − 1.0 = 4.7초 멈춤", "1.0 − 0.15 = 0.85초 여유", "마감이 프레임이 아니라 행동 묶음이고 실행과 겹침"],
+        sectionId: "robot",
+        requiredConcepts: ["action-chunk-latency-overlap"],
+      },
+    ],
+  },
+  "ai/scene-3d-big-picture": {
+    "entryLevel": true,
+    "entryNote": "폰으로 방을 한 바퀴 찍은 사진 120장이 뷰어 화면이 되기까지의 네 일에서 시작해, 같은 방을 저장하는 여섯 방식과 네 세대, 복원과 생성의 경계로 장의 지도를 그립니다.",
+    "coreIdea": "사진에서 사라진 것은 거리 하나이고, 3D 복원은 여러 장의 시차로 거리를 되찾아 카메라 자리, 장면 채우기, 저장, 다시 그리기의 네 일을 거쳐 장면을 만듭니다. 표현이 모양을 저장하느냐 보이는 색을 저장하느냐로 쓰임이 갈리고, 찍은 곳과 지어낸 곳을 구별해야 제품을 평가할 수 있습니다.",
+    "assumedKnowledge": [],
+    "introducedHere": [
+      {
+        "id": "reconstruction-four-moves",
+        "role": "120장의 사진이 거치는 네 일을 순서대로 보입니다."
+      },
+      {
+        "id": "train-once-render-per-view",
+        "role": "학습은 장면마다 한 번이고 렌더는 시점마다 한 번이라는 비용 구조를 세웁니다."
+      },
+      {
+        "id": "scene-six-representations",
+        "role": "같은 작은 방을 여섯 방식으로 저장할 때 적어 두는 것과 장단을 견줍니다."
+      },
+      {
+        "id": "geometry-vs-appearance-storage",
+        "role": "여섯 방식을 모양을 저장하는 무리와 보이는 색을 저장하는 무리로 묶습니다."
+      },
+      {
+        "id": "reconstruction-four-generations",
+        "role": "기하, 함수, 조각, 한 번에 예측의 네 세대를 저자 보고 수치와 함께 놓습니다."
+      },
+      {
+        "id": "reconstruction-vs-generation",
+        "role": "찍은 곳과 지어낸 곳을 가르는 질문을 세웁니다."
+      }
+    ],
+    "conceptExplanations": [
+      {
+        "id": "reconstruction-four-moves",
+        "sectionId": "four-moves",
+        "intuition": "사진 묶음이 뷰어 화면이 되기까지 카메라 자리 찾기, 장면 채우기, 저장하기, 다시 그리기를 차례로 거치는 흐름입니다.",
+        "workedExample": "사진 120장에서 대응점을 찾고 포즈와 성긴 점을 풀고, 학습으로 가우시안 수백만 개를 만들고, 새 시점마다 화면 한 장을 그립니다.",
+        "boundary": "사진 120장은 설명용 가정이고 표현이 달라지면 두 번째와 세 번째 일의 모양이 달라집니다."
+      },
+      {
+        "id": "train-once-render-per-view",
+        "sectionId": "four-moves",
+        "intuition": "학습은 한 번 비싸게 하고 보는 쪽은 시점마다 싸게 그리는 구조입니다.",
+        "workedExample": "한 논문은 큰 장면 하나를 41분 33초에 학습하고 134 FPS로 그렸다고 보고하며, 뷰어에서 한 시간 돌려도 학습은 이미 끝난 한 번뿐입니다.",
+        "boundary": "장면이 바뀌거나 사진을 더하면 학습을 다시 해야 합니다."
+      },
+      {
+        "id": "scene-six-representations",
+        "sectionId": "six-forms",
+        "intuition": "같은 방을 점 목록으로, 삼각형으로, 칸으로, 거리로, 함수로, 타원체로 저장하는 여섯 길입니다.",
+        "workedExample": "점 구름은 점 사이가 비고 메시는 면이 서며 가우시안은 가장자리가 번집니다. 복셀은 해상도를 2배로 하면 칸이 8배입니다.",
+        "boundary": "표의 장단은 이 장의 공통 정리이고 구현에 따라 달라집니다."
+      },
+      {
+        "id": "geometry-vs-appearance-storage",
+        "sectionId": "six-forms",
+        "intuition": "모양을 먼저 적느냐 보이는 색을 먼저 적느냐로 쓰임이 갈립니다.",
+        "workedExample": "치수를 재는 점검에는 메시나 거리 함수 쪽이 맞고 부동산 둘러보기에는 방사장이나 가우시안 쪽이 맞습니다.",
+        "boundary": "가우시안에서 메시를 뽑는 연구처럼 두 무리를 잇는 방법도 있어 경계는 고정되지 않습니다."
+      },
+      {
+        "id": "reconstruction-four-generations",
+        "sectionId": "four-generations",
+        "intuition": "세대마다 포즈를 푸는 방식과 장면을 저장하는 그릇이 달라지고 앞 세대는 뒤 세대의 재료가 됩니다.",
+        "workedExample": "NeRF는 1~2일 학습·약 30초 렌더·약 5MB이고 가우시안은 41분·134 FPS·734MB로, 빨라진 대가로 파일이 커졌습니다.",
+        "boundary": "수치는 각 논문의 조건과 GPU가 달라 직접 비교할 수 없고 저자 평가입니다."
+      },
+      {
+        "id": "reconstruction-vs-generation",
+        "sectionId": "invent-vs-record",
+        "intuition": "뷰어에서 매끈하게 채워진 곳이 사진에 있던 곳인지 모델이 지어낸 곳인지를 묻는 일입니다.",
+        "workedExample": "의자 뒤가 사진 없이 매끈하게 보이면 지어낸 곳일 가능성이 크며, 점검 같은 일에는 쓸 수 없습니다.",
+        "boundary": "제품의 내부 구성은 공개되지 않은 경우가 많아 입력·출력 서술로만 판단합니다."
+      }
+    ],
+    "conceptStages": [
+      {
+        "label": "01 사진에서 장면까지",
+        "relation": "네 일과 비용 구조를 봅니다.",
+        "concepts": [
+          "reconstruction-four-moves",
+          "train-once-render-per-view"
+        ]
+      },
+      {
+        "label": "02 무엇을 저장하나",
+        "relation": "여섯 방식과 두 무리를 견줍니다.",
+        "concepts": [
+          "scene-six-representations",
+          "geometry-vs-appearance-storage"
+        ]
+      },
+      {
+        "label": "03 세대와 경계",
+        "relation": "네 세대와 복원·생성의 경계를 그립니다.",
+        "concepts": [
+          "reconstruction-four-generations",
+          "reconstruction-vs-generation"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "level": "basic",
+        "question": "사진 한 장에서 사라지는 것이 무엇이고, 여러 장이 있으면 어떻게 되찾을 수 있는지 쓰세요.",
+        "answerChecklist": [
+          "카메라에서 점까지의 거리(깊이)가 사라짐",
+          "같은 점이 사진마다 다른 위치에 찍히는 시차",
+          "시차가 거리에 반비례해 광선이 만나는 곳이 점"
+        ],
+        "sectionId": "lost-depth",
+        "requiredConcepts": [
+          "reconstruction-four-moves"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "복원의 네 일(카메라 자리 찾기, 장면 채우기, 저장하기, 다시 그리기)을 순서대로 쓰세요.",
+        "answerChecklist": [
+          "카메라 자리 찾기",
+          "장면 채우기",
+          "저장하기",
+          "다시 그리기"
+        ],
+        "sectionId": "four-moves",
+        "requiredConcepts": [
+          "reconstruction-four-moves"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "학습은 장면마다 한 번, 렌더는 시점마다 한 번이라는 말을 한 시간 동안 뷰어를 돌려 보는 상황에 적용해 설명하세요.",
+        "answerChecklist": [
+          "학습은 이미 끝난 한 번",
+          "돌릴 때마다 화면 한 장을 렌더",
+          "사용자가 느끼는 비용은 렌더의 몫"
+        ],
+        "sectionId": "four-moves",
+        "requiredConcepts": [
+          "train-once-render-per-view"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "점 구름과 메시와 복셀이 각각 적어 두는 것과 못하는 일을 쓰세요.",
+        "answerChecklist": [
+          "점 구름은 점 목록이고 점 사이가 빔",
+          "메시는 삼각형과 텍스처이고 유리·머리카락을 못 담음",
+          "복셀은 칸마다 값이고 해상도 2배면 칸 8배"
+        ],
+        "sectionId": "six-forms",
+        "requiredConcepts": [
+          "scene-six-representations"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "치수를 재는 점검과 부동산 둘러보기에 각각 어느 무리의 표현이 맞는지 이유와 함께 쓰세요.",
+        "answerChecklist": [
+          "점검은 모양을 저장하는 쪽",
+          "둘러보기는 보이는 색을 저장하는 쪽",
+          "방사장과 가우시안은 모양이 부산물"
+        ],
+        "sectionId": "six-forms",
+        "requiredConcepts": [
+          "geometry-vs-appearance-storage"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "뷰어에서 의자 뒤가 매끈하게 채워져 보일 때 던질 질문을 쓰세요.",
+        "answerChecklist": [
+          "이 칸이 찍힌 것인가 지어진 것인가",
+          "찍은 곳 밖이면 복원이 아니라 생성일 수 있음",
+          "점검에는 지어낸 칸을 쓸 수 없음"
+        ],
+        "sectionId": "invent-vs-record",
+        "requiredConcepts": [
+          "reconstruction-vs-generation"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "Mip-NeRF 360 방식과 가우시안 방식의 보고 수치(48시간·0.06 FPS·8.6MB 대 41분·134 FPS·734MB)를 읽고 얻는 결론과 조건 차이를 쓰세요.",
+        "answerChecklist": [
+          "학습과 렌더는 빨라지고 파일은 약 85배",
+          "앞의 값은 원 논문에서 가져온 값이고 GPU가 다름",
+          "저자 평가라 독립 재현이 아님"
+        ],
+        "sectionId": "four-generations",
+        "requiredConcepts": [
+          "reconstruction-four-generations"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "네 세대가 바꿔 쓰는 관계가 아니라 쌓이는 관계라는 말을 구체적 예로 설명하세요.",
+        "answerChecklist": [
+          "앞 세대가 카메라 포즈를 대 줌",
+          "뒤 세대가 속도와 시점의 자유를 가져옴",
+          "고르는 기준은 입력 사진 수·기다릴 시간·필요한 출력 형식"
+        ],
+        "sectionId": "four-generations",
+        "requiredConcepts": [
+          "reconstruction-four-generations"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "카메라 자리 찾기가 틀렸을 때 뒤의 일에 어떤 일이 생기는지 쓰세요.",
+        "answerChecklist": [
+          "학습이 서로 다른 시점의 사진을 같은 점으로 맞추지 못함",
+          "결과 전체가 흐려지거나 어긋남",
+          "뒤 일이 앞 일의 출력을 입력으로 쓰기 때문"
+        ],
+        "sectionId": "four-moves",
+        "requiredConcepts": [
+          "reconstruction-four-moves"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "월드 생성 서비스가 입력으로 글을 받고 가우시안·메시·영상으로 내보낸다는 발표를 복원과 생성의 구분으로 읽으세요.",
+        "answerChecklist": [
+          "입력에 사진이 없어도 3D가 나오므로 지어낸 것",
+          "내보내는 형식이 복원 결과와 같아 뷰어에서 구별이 안 됨",
+          "제작사 주장이고 내부 구조는 공개되지 않음"
+        ],
+        "sectionId": "invent-vs-record",
+        "requiredConcepts": [
+          "reconstruction-vs-generation",
+          "geometry-vs-appearance-storage"
+        ]
+      }
+    ]
+  },
+  "ai/camera-geometry-triangulation": {
+    "coreIdea": "카메라는 3D 점을 Z로 나눠 픽셀로 보내므로 깊이가 사라지고 픽셀 하나는 광선 하나가 됩니다. 카메라를 옮겨 한 장 더 찍으면 시차가 깊이를 되돌려 주지만 오차는 거리의 제곱으로 커지고 카메라 간격이 넓을수록 줄며, 사진만으로는 장면의 크기를 알 수 없습니다.",
+    "assumedKnowledge": [
+      {
+        "id": "coordinate-vector",
+        "role": "점과 광선을 좌표 벡터로 읽고 곱하는 데 씁니다."
+      },
+      {
+        "id": "matrix-multiplication",
+        "role": "K와 R을 점에 곱하는 계산을 행렬 곱으로 읽습니다."
+      },
+      {
+        "id": "reconstruction-four-moves",
+        "role": "큰 그림 글의 네 일 가운데 카메라 자리 찾기를 이 글이 자세히 다룹니다."
+      }
+    ],
+    "introducedHere": [
+      {
+        "id": "pinhole-projection-division",
+        "role": "점 (0.5, −0.2, 5)m가 픽셀 (740, 320)이 되는 계산을 보입니다."
+      },
+      {
+        "id": "ray-ambiguity-same-pixel",
+        "role": "두 배 멀고 두 배 큰 점이 같은 픽셀임을 보입니다."
+      },
+      {
+        "id": "camera-intrinsics-extrinsics",
+        "role": "K와 포즈, 좌표계 넷을 작은 예로 잇습니다."
+      },
+      {
+        "id": "stereo-disparity-depth",
+        "role": "시차 40px에서 깊이 5m를 구하는 계산을 세웁니다."
+      },
+      {
+        "id": "depth-error-baseline",
+        "role": "1픽셀 오차가 5m에서 13cm, 50m에서 17m가 되는 것을 셉니다."
+      },
+      {
+        "id": "epipolar-constraint",
+        "role": "대응점 탐색이 921,600개에서 1,280개로 주는 것을 셉니다."
+      },
+      {
+        "id": "scale-ambiguity",
+        "role": "간격과 거리를 두 배로 키워도 시차 40px가 그대로인 것을 보입니다."
+      },
+      {
+        "id": "rotation-matrix-quaternion",
+        "role": "90도 회전을 행렬과 쿼터니언으로 적습니다."
+      }
+    ],
+    "conceptExplanations": [
+      {
+        "id": "pinhole-projection-division",
+        "sectionId": "pinhole",
+        "intuition": "3D 점의 X와 Y를 깊이로 나누는 것이 투영의 전부입니다.",
+        "workedExample": "f = 1000px, 중심 (640, 360)에서 점 (0.5, −0.2, 5)m는 u = 740, v = 320에 찍힙니다.",
+        "boundary": "렌즈 왜곡은 다루지 않은 이상화 모델입니다."
+      },
+      {
+        "id": "ray-ambiguity-same-pixel",
+        "sectionId": "same-ray",
+        "intuition": "한 픽셀은 점이 아니라 카메라에서 나가는 광선입니다.",
+        "workedExample": "(1.0, −0.4, 10)m도 X/Z = 0.1, Y/Z = −0.04라서 같은 픽셀 (740, 320)입니다.",
+        "boundary": "깊이를 따로 알면 한 점으로 정해집니다."
+      },
+      {
+        "id": "camera-intrinsics-extrinsics",
+        "sectionId": "intrinsics",
+        "intuition": "사진 한 장을 설명하는 숫자는 묶음이 공유하는 K와 사진마다 다른 포즈 여섯 자유도입니다.",
+        "workedExample": "카메라가 (1, 0, 0)에 있고 회전이 없으면 t = (−1, 0, 0)이고 세계의 (1.5, −0.2, 5)가 카메라 좌표 (0.5, −0.2, 5)가 됩니다.",
+        "boundary": "줌을 바꾸면 f가 바뀌므로 K가 달라집니다."
+      },
+      {
+        "id": "stereo-disparity-depth",
+        "sectionId": "parallax",
+        "intuition": "가까운 것이 더 많이 움직이는 현상을 식으로 적은 것입니다.",
+        "workedExample": "f = 1000px, B = 0.2m, d = 690 − 650 = 40px이면 Z = 1000 × 0.2 ÷ 40 = 5m입니다.",
+        "boundary": "두 카메라가 나란하고 포즈를 안다고 둔 경우의 식입니다."
+      },
+      {
+        "id": "depth-error-baseline",
+        "sectionId": "error",
+        "intuition": "같은 1픽셀 오차가 먼 점에서 훨씬 큰 깊이 오차가 됩니다.",
+        "workedExample": "d = 39이면 Z = 5.128m로 13cm 어긋나고, d = 4에서 3이 되면 50m가 66.7m로 17m 어긋납니다.",
+        "boundary": "근사식은 먼 곳에서 거칩니다(50m에서 근사 12.5m, 정확한 값 17m)."
+      },
+      {
+        "id": "epipolar-constraint",
+        "sectionId": "epipolar",
+        "intuition": "대응점은 아무 데나가 아니라 직선 위에만 있습니다.",
+        "workedExample": "나란한 카메라에서 1280×720 영상이면 후보가 921,600개에서 같은 줄의 1,280개로 줄어 720분의 1입니다.",
+        "boundary": "일반적인 카메라 배치의 기본 행렬 추정은 이 글에서 다루지 않습니다."
+      },
+      {
+        "id": "scale-ambiguity",
+        "sectionId": "scale",
+        "intuition": "장면과 이동을 같이 키우면 사진이 안 바뀌어 크기를 모릅니다.",
+        "workedExample": "B = 0.2m, Z = 5m와 B = 0.4m, Z = 10m는 모두 d = 40px입니다.",
+        "boundary": "실제 치수를 넣는 방법은 뒤 글의 몫입니다."
+      },
+      {
+        "id": "rotation-matrix-quaternion",
+        "sectionId": "rotation",
+        "intuition": "같은 회전을 숫자 아홉 개 또는 네 개로 적는 두 길입니다.",
+        "workedExample": "위쪽 축 90도 회전은 쿼터니언 (0.7071, 0, 0.7071, 0)이고 행렬은 [[0, 0, 1], [0, 1, 0], [−1, 0, 0]]이며 (1, 0, 0)을 (0, 0, −1)로 보냅니다.",
+        "boundary": "오일러 각이나 회전 벡터 표기는 다루지 않았습니다."
+      }
+    ],
+    "conceptStages": [
+      {
+        "label": "01 깊이가 사라지는 한 줄",
+        "relation": "투영과 광선 모호성을 숫자로 봅니다.",
+        "concepts": [
+          "pinhole-projection-division",
+          "ray-ambiguity-same-pixel"
+        ]
+      },
+      {
+        "label": "02 사진을 설명하는 숫자",
+        "relation": "K, 포즈, 좌표계 넷과 회전 표기를 잇습니다.",
+        "concepts": [
+          "camera-intrinsics-extrinsics",
+          "rotation-matrix-quaternion"
+        ]
+      },
+      {
+        "label": "03 두 장이면",
+        "relation": "시차식, 오차, 탐색 제약, 크기 모호성을 셉니다.",
+        "concepts": [
+          "stereo-disparity-depth",
+          "depth-error-baseline",
+          "epipolar-constraint",
+          "scale-ambiguity"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "level": "basic",
+        "question": "f = 1000px, 중심 (640, 360)인 카메라가 점 (0.5, −0.2, 5)m를 찍을 때 픽셀을 구하세요.",
+        "answerChecklist": [
+          "u = 1000 × 0.5 ÷ 5 + 640 = 740",
+          "v = 1000 × (−0.2) ÷ 5 + 360 = 320",
+          "픽셀 (740, 320)"
+        ],
+        "sectionId": "pinhole",
+        "requiredConcepts": [
+          "pinhole-projection-division"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "(1.0, −0.4, 10)m가 같은 픽셀에 찍히는 이유를 쓰세요.",
+        "answerChecklist": [
+          "X/Z와 Y/Z가 0.1과 −0.04로 같음",
+          "같은 광선 위의 점",
+          "픽셀은 방향만 알려 줌"
+        ],
+        "sectionId": "same-ray",
+        "requiredConcepts": [
+          "ray-ambiguity-same-pixel"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "카메라가 세계 좌표 (1, 0, 0)에 있고 회전이 없을 때 세계의 점 (1.5, −0.2, 5)의 카메라 좌표와 픽셀을 구하세요.",
+        "answerChecklist": [
+          "t = (−1, 0, 0)이라 카메라 좌표 (0.5, −0.2, 5)",
+          "픽셀 (740, 320)",
+          "좌표계는 세계 → 카메라 → 영상 평면 → 픽셀"
+        ],
+        "sectionId": "intrinsics",
+        "requiredConcepts": [
+          "camera-intrinsics-extrinsics"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "B = 0.2m, f = 1000px에서 시차 40px와 20px의 깊이를 구하세요.",
+        "answerChecklist": [
+          "40px이면 5m",
+          "20px이면 10m",
+          "시차가 작을수록 멀다"
+        ],
+        "sectionId": "parallax",
+        "requiredConcepts": [
+          "stereo-disparity-depth"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "1픽셀 오차가 5m 점에서 어긋나는 크기를 구하세요.",
+        "answerChecklist": [
+          "d = 39이면 Z = 200 ÷ 39 = 5.128m",
+          "오차 약 13cm",
+          "근사식 25 ÷ 200 = 0.125m"
+        ],
+        "sectionId": "error",
+        "requiredConcepts": [
+          "depth-error-baseline"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "1280×720 영상에서 에피폴라 제약이 대응점 탐색 후보를 얼마나 줄이는지 쓰세요.",
+        "answerChecklist": [
+          "아무 데나면 921,600개",
+          "같은 줄만이면 1,280개",
+          "720분의 1"
+        ],
+        "sectionId": "epipolar",
+        "requiredConcepts": [
+          "epipolar-constraint"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "제자리에서 몸만 돌려 찍은 사진으로 깊이를 구할 수 없는 이유를 식으로 설명하세요.",
+        "answerChecklist": [
+          "카메라 중심이 안 움직여 B = 0",
+          "Z = f·B/d에서 시차 d도 0",
+          "오차 식도 B가 분모라 무한대"
+        ],
+        "sectionId": "error",
+        "requiredConcepts": [
+          "depth-error-baseline",
+          "stereo-disparity-depth"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "같은 1픽셀 오차가 10m 점과 20m 점에서 낳는 깊이 오차의 비율과 선형 근사가 거칠어지는 곳을 쓰세요.",
+        "answerChecklist": [
+          "오차는 거리의 제곱이라 1 대 4",
+          "먼 곳에서는 근사가 정확한 값보다 작게 나옴",
+          "50m에서 근사 12.5m 대 정확한 17m"
+        ],
+        "sectionId": "error",
+        "requiredConcepts": [
+          "depth-error-baseline"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "B = 0.4m, 깊이 10m 점의 시차를 구하고 축척 모호성과 연결하세요.",
+        "answerChecklist": [
+          "d = 1000 × 0.4 ÷ 10 = 40px",
+          "B = 0.2m, 깊이 5m와 같은 시차",
+          "장면과 이동을 같이 키우면 사진이 같음"
+        ],
+        "sectionId": "scale",
+        "requiredConcepts": [
+          "scale-ambiguity",
+          "stereo-disparity-depth"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "위쪽 축으로 90도 돌리는 회전을 쿼터니언과 행렬로 쓰고 (1, 0, 0)이 어디로 가는지 쓰세요.",
+        "answerChecklist": [
+          "쿼터니언 (0.7071, 0, 0.7071, 0)",
+          "행렬 [[0, 0, 1], [0, 1, 0], [−1, 0, 0]]",
+          "(0, 0, −1)로 감",
+          "행렬은 숫자 9개에 조건 6개, 쿼터니언은 4개에 조건 1개"
+        ],
+        "sectionId": "rotation",
+        "requiredConcepts": [
+          "rotation-matrix-quaternion"
+        ]
+      }
+    ]
+  },
+  "ai/nerf-volume-rendering": {
+    "coreIdea": "NeRF는 장면을 위치와 방향에서 밀도와 색을 내는 함수로 저장하고, 광선 위 표본을 알파 합성으로 픽셀 색으로 섞어 사진과의 오차를 줄이도록 한 장면에 망 하나를 학습합니다. 가려짐은 도달 비율 곱셈으로 처리되고, 좌표 인코딩과 두 번 묻기가 세부와 효율을 보태며, 대가는 느림과 장면 하나에 묶임입니다.",
+    "assumedKnowledge": [
+      {
+        "id": "ray-ambiguity-same-pixel",
+        "role": "픽셀 하나가 광선 하나라는 사실에서 광선 렌더를 시작합니다."
+      },
+      {
+        "id": "camera-intrinsics-extrinsics",
+        "role": "입력 사진마다 포즈가 알려져 있다고 두고 광선을 만듭니다."
+      },
+      {
+        "id": "backpropagation",
+        "role": "렌더 오차를 망의 가중치까지 되돌리는 학습을 읽습니다."
+      },
+      {
+        "id": "loss-objective",
+        "role": "렌더한 색과 실제 색의 제곱 오차를 손실로 읽습니다."
+      },
+      {
+        "id": "scene-six-representations",
+        "role": "큰 그림 글의 여섯 저장 방식 중 함수 방식을 이 글이 다룹니다."
+      }
+    ],
+    "introducedHere": [
+      {
+        "id": "radiance-field-function",
+        "role": "장면을 함수로 저장하는 입력과 출력, 망 구조를 세웁니다."
+      },
+      {
+        "id": "density-position-color-direction",
+        "role": "밀도는 위치만 보고 색만 방향을 보는 이유를 설명합니다."
+      },
+      {
+        "id": "volume-rendering-alpha-compositing",
+        "role": "표본 4개로 픽셀 색 (0.63, 0.25, 0.23)을 손으로 계산합니다."
+      },
+      {
+        "id": "transmittance-occlusion-weight",
+        "role": "가중치 0·0.181·0.636·0.168과 가중치 평균 깊이 3.24m를 셉니다."
+      },
+      {
+        "id": "render-and-compare-training",
+        "role": "한 스텝의 광선 4096개와 렌더·비교·역전파를 따라갑니다."
+      },
+      {
+        "id": "nerf-positional-encoding",
+        "role": "p = 0.25의 인코딩 값과 제거 실험 수치를 읽습니다."
+      },
+      {
+        "id": "nerf-hierarchical-sampling",
+        "role": "64 + 192 = 256번 질의의 구성을 셉니다."
+      },
+      {
+        "id": "nerf-failure-modes",
+        "role": "논문의 한계와 확인하지 못한 흔한 증상을 구분합니다."
+      }
+    ],
+    "conceptExplanations": [
+      {
+        "id": "radiance-field-function",
+        "sectionId": "question",
+        "intuition": "장면을 삼각형이 아니라 위치와 방향을 넣으면 밀도와 색이 나오는 함수로 저장합니다.",
+        "workedExample": "위치를 폭 256 완전 연결 8층에 넣어 밀도와 특징을 얻고 방향을 붙여 폭 128 한 층을 거쳐 색을 냅니다.",
+        "boundary": "광선 계산을 시점마다 다시 돌아야 해서 렌더가 느립니다."
+      },
+      {
+        "id": "density-position-color-direction",
+        "sectionId": "question",
+        "intuition": "빛을 막는 정도는 위치의 성질이고 반사의 색은 보는 방향의 성질입니다.",
+        "workedExample": "방향 의존을 빼면 논문 제거 실험에서 PSNR이 31.01에서 27.66으로 떨어집니다.",
+        "boundary": "이유 문장은 원문에서 다시 찾지 않은 이 글의 설명입니다."
+      },
+      {
+        "id": "volume-rendering-alpha-compositing",
+        "sectionId": "one-ray",
+        "intuition": "광선을 구간으로 쪼개 앞에서 뒤로 불투명도를 쌓아 색을 섞는 식입니다.",
+        "workedExample": "σ 0, 0.4, 3.0, 5.0, δ = 0.5m에서 α는 0, 0.181, 0.777, 0.918이고 픽셀 색은 (0.63, 0.25, 0.23)입니다.",
+        "boundary": "표본 값은 설명용 가정이고 구간 합으로 근사한 식입니다."
+      },
+      {
+        "id": "transmittance-occlusion-weight",
+        "sectionId": "one-ray",
+        "intuition": "앞이 막은 만큼 뒤의 몫이 줄어드는 곱셈이 가려짐의 전부입니다.",
+        "workedExample": "넷째 표본은 밀도가 가장 높아도 T = 0.183이라 가중치 0.168이고, 가중치 평균 깊이는 3.24m입니다.",
+        "boundary": "가중치 평균 깊이는 측정이 아니라 학습된 결과를 읽은 값입니다."
+      },
+      {
+        "id": "render-and-compare-training",
+        "sectionId": "training",
+        "intuition": "렌더한 그림과 사진을 비교해 장면 표현을 경사 하강으로 고칩니다.",
+        "workedExample": "한 스텝에 광선 4096개, 10만~30만 스텝, V100 한 장에서 1~2일이 논문의 보고입니다(저자 평가).",
+        "boundary": "한 장면에 망 하나라서 다른 방은 처음부터 다시 학습합니다."
+      },
+      {
+        "id": "nerf-positional-encoding",
+        "sectionId": "encoding",
+        "intuition": "좌표를 여러 주파수의 사인·코사인으로 펼쳐 빨리 변하는 세부를 배우게 합니다.",
+        "workedExample": "p = 0.25는 k = 0에서 (0.707, 0.707), k = 1에서 (1, 0), k = 2에서 (0, −1)입니다. 위치 인코딩을 빼면 PSNR 28.77입니다.",
+        "boundary": "L = 15는 30.81로 L = 10(31.01)보다 나아지지 않았습니다."
+      },
+      {
+        "id": "nerf-hierarchical-sampling",
+        "sectionId": "hierarchical",
+        "intuition": "빈 공간에 질의를 낭비하지 않고 표면 근처로 질의를 몹니다.",
+        "workedExample": "고르게 64곳 뒤 128곳을 더해 192곳을 다시 물어 256번이고, 계층 표본화를 빼면 PSNR 30.06입니다.",
+        "boundary": "질의가 픽셀당 256번이라 여전히 느립니다."
+      },
+      {
+        "id": "nerf-failure-modes",
+        "sectionId": "failures",
+        "intuition": "가중치 안에 든 장면은 해석이 어렵고 장면마다 새로 배워야 합니다.",
+        "workedExample": "논문은 최적화·렌더 효율, 해석 어려움, 장면마다 망 학습을 한계로 적었습니다.",
+        "boundary": "떠다니는 조각·구워진 조명·포즈 오차는 널리 알려진 증상이나 원문 확인은 하지 못했습니다."
+      }
+    ],
+    "conceptStages": [
+      {
+        "label": "01 함수로 저장",
+        "relation": "방사장의 입출력과 밀도·색의 역할을 봅니다.",
+        "concepts": [
+          "radiance-field-function",
+          "density-position-color-direction"
+        ]
+      },
+      {
+        "label": "02 광선 하나의 색",
+        "relation": "알파 합성식과 가중치를 손으로 계산합니다.",
+        "concepts": [
+          "volume-rendering-alpha-compositing",
+          "transmittance-occlusion-weight"
+        ]
+      },
+      {
+        "label": "03 학습과 보태기",
+        "relation": "렌더·비교 학습, 위치 인코딩, 계층 표본화를 셉니다.",
+        "concepts": [
+          "render-and-compare-training",
+          "nerf-positional-encoding",
+          "nerf-hierarchical-sampling"
+        ]
+      },
+      {
+        "label": "04 한계",
+        "relation": "논문의 한계와 확인하지 못한 증상을 가릅니다.",
+        "concepts": [
+          "nerf-failure-modes"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "level": "basic",
+        "question": "NeRF가 저장하는 함수의 입력과 출력, 밀도와 색 가운데 방향을 보는 쪽을 쓰세요.",
+        "answerChecklist": [
+          "입력은 위치와 보는 방향",
+          "출력은 밀도 σ와 색 c",
+          "밀도는 위치만, 색만 방향을 봄"
+        ],
+        "sectionId": "question",
+        "requiredConcepts": [
+          "radiance-field-function",
+          "density-position-color-direction"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "표본 2번(σ = 0.4, δ = 0.5m)의 α를 구하세요.",
+        "answerChecklist": [
+          "σ·δ = 0.2",
+          "α = 1 − exp(−0.2) = 0.181",
+          "T는 1"
+        ],
+        "sectionId": "one-ray",
+        "requiredConcepts": [
+          "volume-rendering-alpha-compositing"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "표본 3번의 도달 비율 T와 가중치를 구하세요.",
+        "answerChecklist": [
+          "T = 1 − 0.181 = 0.819",
+          "α = 0.777",
+          "가중치 0.636"
+        ],
+        "sectionId": "one-ray",
+        "requiredConcepts": [
+          "transmittance-occlusion-weight"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "구간 중점 2.75m, 3.25m, 3.75m의 가중치가 0.181, 0.636, 0.168(합 0.985)일 때 가중치 평균으로 깊이를 구하세요.",
+        "answerChecklist": [
+          "(0.181×2.75 + 0.636×3.25 + 0.168×3.75) ÷ 0.985",
+          "약 3.24m",
+          "측정이 아니라 학습된 결과를 읽은 값"
+        ],
+        "sectionId": "depth-read",
+        "requiredConcepts": [
+          "transmittance-occlusion-weight"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "학습 한 스텝에 일어나는 일을 순서대로 쓰세요.",
+        "answerChecklist": [
+          "픽셀 4096개를 뽑아 광선을 만듦",
+          "표본마다 망에 묻고 합성해 색을 그림",
+          "실제 픽셀과의 제곱 오차를 역전파해 가중치를 고침"
+        ],
+        "sectionId": "training",
+        "requiredConcepts": [
+          "render-and-compare-training"
+        ]
+      },
+      {
+        "level": "basic",
+        "question": "p = 0.25를 k = 0, 1, 2에서 인코딩하세요.",
+        "answerChecklist": [
+          "k = 0은 (0.707, 0.707)",
+          "k = 1은 (1, 0)",
+          "k = 2는 (0, −1)"
+        ],
+        "sectionId": "encoding",
+        "requiredConcepts": [
+          "nerf-positional-encoding"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "넷째 표본의 밀도가 가장 높은데 가중치가 0.168로 작은 이유를 T로 설명하세요.",
+        "answerChecklist": [
+          "앞의 안개와 벽이 빛을 막아 T = 0.183",
+          "가중치 = T × α = 0.183 × 0.918",
+          "가려짐이 곱셈 하나로 처리됨"
+        ],
+        "sectionId": "one-ray",
+        "requiredConcepts": [
+          "transmittance-occlusion-weight"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "광선당 질의가 256번인 구성을 쓰고, 800×800 한 장의 질의 수를 계산하고 이 계산의 한계를 쓰세요.",
+        "answerChecklist": [
+          "64 + (64 + 128) = 256",
+          "640,000 × 256 ≈ 1.6억 번",
+          "논문 30초가 어느 해상도인지는 확인하지 못함"
+        ],
+        "sectionId": "hierarchical",
+        "requiredConcepts": [
+          "nerf-hierarchical-sampling"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "제거 실험 수치(31.01, 28.77, 27.66, 30.06)를 읽고 가장 크게 기여한 두 요소를 고르세요.",
+        "answerChecklist": [
+          "위치 인코딩을 빼면 28.77",
+          "방향 의존을 빼면 27.66",
+          "계층 표본화를 빼면 30.06로 셋째"
+        ],
+        "sectionId": "encoding",
+        "requiredConcepts": [
+          "nerf-positional-encoding",
+          "density-position-color-direction"
+        ]
+      },
+      {
+        "level": "advanced",
+        "question": "새 방을 찍었을 때 학습한 망을 그대로 못 쓰는 이유와 논문이 적은 한계를 연결하세요.",
+        "answerChecklist": [
+          "망이 한 장면의 사진으로만 학습됨",
+          "장면마다 망을 따로 학습해야 한다는 한계",
+          "단일 장면 방식은 최소 12시간이 든다고 적음"
+        ],
+        "sectionId": "training",
+        "requiredConcepts": [
+          "render-and-compare-training",
+          "nerf-failure-modes"
+        ]
+      }
+    ]
+  },
+  "ai/gaussian-splatting": {
+    entryLevel: false,
+    entryNote:
+      "사진에서 웹으로 돌려 볼 수 있는 3D 장면을 얻으려는 질문에서 시작해, 조각 하나의 59개 숫자와 화면 타원 60×20px, 세 조각 합성 (0.50, 0.30, 0.18), 타일 정렬의 키 1,200만 개를 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "장면을 신경망이 아니라 반투명 타원체 목록으로 저장하고, 광선 대신 조각을 화면에 던져 붙인 뒤 타일 단위로 한 번만 정렬해 앞에서 뒤로 합성하면 NeRF급 화질을 실시간으로 그릴 수 있습니다. 조각 수는 위치 경사로 학습 중에 늘리고 줄이며, 대가는 수백 MB의 저장 크기와 흐릿한 기하입니다.",
+    assumedKnowledge: [
+      { id: "jacobian-matrix", role: "투영의 선형 근사가 자코비안이라는 점을 화면 공분산 계산에서 재사용합니다." },
+      {
+        id: "volume-rendering-alpha-compositing",
+        role: "NeRF의 알파 합성식이 front-to-back 합성의 원형입니다.",
+      },
+      {
+        id: "camera-intrinsics-extrinsics",
+        role: "카메라 내부·외부 값으로 3D 가우시안을 화면에 투영합니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "gaussian-splat-primitive-59-values", role: "조각 하나가 59개 숫자이고 300만 개면 약 700MB라는 표현의 크기를 소개합니다." },
+      { id: "gaussian-covariance-scale-rotation-factorization", role: "크기 3개와 회전 4개로 공분산을 쪼개는 이유와 원반·막대의 쓰임을 소개합니다." },
+      { id: "spherical-harmonics-view-dependent-color", role: "방향마다 다른 색을 계수 48개로 적는 방법과 저장 비중을 소개합니다." },
+      { id: "gaussian-projection-screen-covariance", role: "3D 타원체가 화면 타원이 되는 계산을 깊이 5m에서 60×20px 예로 소개합니다." },
+      { id: "gaussian-splat-front-to-back-compositing", role: "세 조각을 앞에서 뒤로 쌓는 손계산과 순서 민감성을 소개합니다." },
+      { id: "gaussian-tile-radix-sort-rasterizer", role: "16×16 타일과 한 번의 정렬로 프레임을 그리는 구조를 소개합니다." },
+      { id: "gaussian-adaptive-density-control", role: "복제·쪼개기·삭제·불투명도 초기화로 조각 수를 바꾸는 규칙을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "gaussian-splat-primitive-59-values",
+        sectionId: "piece",
+        intuition: "장면을 반투명한 색 얼룩 수백만 개의 목록으로 적은 것이고, 얼룩 하나가 숫자 59개입니다.",
+        workedExample: "3 + 3 + 4 + 1 + 48 = 59개, 59 × 4 = 236바이트, 236 × 3,000,000 ≈ 700MB이며 색 계수가 48/59 = 81%입니다.",
+        boundary: "300만 개는 가정이고 논문 보고 734MB와 같은 자릿수입니다. 압축하면 훨씬 작아지며 그 방법은 이 글 밖입니다.",
+      },
+      {
+        id: "gaussian-covariance-scale-rotation-factorization",
+        sectionId: "shape",
+        intuition: "찰흙 덩어리를 세 방향으로 늘이고 돌려 공, 접시, 막대를 만드는 것과 같습니다.",
+        workedExample: "퍼짐 (0.30, 0.10, 0.02)m면 원반이라 1.2m × 0.6m 벽을 6개로 덮고, 공 σ=0.06m면 50개가 듭니다.",
+        boundary: "덮는 개수는 ±1σ 범위로 센 가정입니다. 실제 학습은 겹침을 허용해 개수가 달라집니다.",
+      },
+      {
+        id: "spherical-harmonics-view-dependent-color",
+        sectionId: "shape",
+        intuition: "같은 점이 보는 각도에 따라 다르게 번쩍이는 것을 방향의 파형 계수로 적는 방법입니다.",
+        workedExample: "0차 1 + 1차 3 + 2차 5 + 3차 7 = 16개이고 세 채널이라 48개입니다.",
+        boundary: "차수를 높이면 광택 표현이 좋아지지만 관측 각도가 부족한 곳에서는 기본색이 엉뚱해질 수 있어 학습은 낮은 차수부터 엽니다.",
+      },
+      {
+        id: "gaussian-projection-screen-covariance",
+        sectionId: "project",
+        intuition: "멀리 있는 접시가 작게 보이는 원근을 타원체 전체에 적용하는 계산입니다.",
+        workedExample: "f=1000, Z=5, Σ=diag(0.09, 0.01)이면 J=200이라 Σ′=diag(3,600, 400), 퍼짐 60px와 20px입니다.",
+        boundary: "중심이 카메라 축 위이고 마주 볼 때의 예입니다. 비스듬하거나 화면 가장자리면 회전과 깊이 항이 섞입니다.",
+      },
+      {
+        id: "gaussian-splat-front-to-back-compositing",
+        sectionId: "composite",
+        intuition: "반투명 유리판을 앞에서부터 겹쳐 놓고 뒤에 닿는 빛이 얼마나 남는지 세는 일입니다.",
+        workedExample: "α 0.5, 0.6, 0.9의 빨강·초록·파랑이면 색 (0.50, 0.30, 0.18), 남은 빛 0.02이고 파랑·빨강·초록 순서면 (0.05, 0.03, 0.90)입니다.",
+        boundary: "α가 이미 계산된 값이라는 가정입니다. 합성식의 유도는 NeRF 글이 정본입니다.",
+      },
+      {
+        id: "gaussian-tile-radix-sort-rasterizer",
+        sectionId: "tiles",
+        intuition: "우편물을 동네 번호표로 한 번에 분류한 뒤 동네 안에서 가까운 집 순으로 돌리는 일입니다.",
+        workedExample: "1920×1080은 120 × 68 = 8,160 타일이고 300만 조각이 평균 4칸에 닿으면 키 1,200만 개를 정렬합니다.",
+        boundary: "평균 4칸은 가정입니다. 정렬이 조각 단위라 큰 조각에서 순서 오차가 생길 수 있고 popping과의 관계는 이 글의 해석입니다.",
+      },
+      {
+        id: "gaussian-adaptive-density-control",
+        sectionId: "density",
+        intuition: "그림을 그리다 부족한 곳에 점을 더 찍고 쓸데없는 점은 지우는 일을 경사가 시킵니다.",
+        workedExample: "100스텝마다 위치 경사 평균이 0.0002를 넘으면 작은 조각은 복제하고 큰 조각은 둘로 쪼개 크기를 1.6으로 나눕니다.",
+        boundary: "임계값과 주기는 원 논문의 설정이고 장면에 따라 달라질 수 있습니다. 손으로 정한 규칙이라 초기 점에 민감합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 무엇을 저장하나", relation: "조각 하나의 값과 크기를 봅니다.", concepts: ["gaussian-splat-primitive-59-values", "gaussian-covariance-scale-rotation-factorization", "spherical-harmonics-view-dependent-color"] },
+      { label: "02 어떻게 그리나", relation: "투영, 합성, 정렬로 한 프레임을 만듭니다.", concepts: ["gaussian-projection-screen-covariance", "gaussian-splat-front-to-back-compositing", "gaussian-tile-radix-sort-rasterizer"] },
+      { label: "03 어떻게 배우나", relation: "조각 수를 바꾸는 규칙을 봅니다.", concepts: ["gaussian-adaptive-density-control"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "조각 하나의 값 개수와 바이트 수, 300만 개일 때 크기를 구하세요.",
+        answerChecklist: ["3 + 3 + 4 + 1 + 48 = 59", "59 × 4 = 236바이트", "236 × 3,000,000 ≈ 700MB"],
+        sectionId: "piece",
+        requiredConcepts: ["gaussian-splat-primitive-59-values"],
+      },
+      {
+        level: "basic",
+        question: "색 계수가 조각 값에서 차지하는 비율을 구하고 이것이 파일 크기에 주는 뜻을 쓰세요.",
+        answerChecklist: ["48/59 ≈ 81%", "파일이 큰 이유의 대부분이 색", "구면 조화 차수가 크기를 정함"],
+        sectionId: "shape",
+        requiredConcepts: ["spherical-harmonics-view-dependent-color"],
+      },
+      {
+        level: "basic",
+        question: "퍼짐 (0.30, 0.10)m인 원반이 초점 1000px 카메라 앞 5m에 있을 때와 10m에 있을 때 화면 퍼짐을 구하세요.",
+        answerChecklist: ["1000 × 0.30 / 5 = 60px, 1000 × 0.10 / 5 = 20px", "10m면 30px와 10px", "넓이는 4분의 1"],
+        sectionId: "project",
+        requiredConcepts: ["gaussian-projection-screen-covariance"],
+      },
+      {
+        level: "basic",
+        question: "α가 0.5, 0.6, 0.9인 빨강·초록·파랑 조각의 합성 색과 남은 빛을 구하세요.",
+        answerChecklist: ["T = 1, 0.5, 0.2", "(0.50, 0.30, 0.18)", "남은 빛 0.2 × 0.1 = 0.02"],
+        sectionId: "composite",
+        requiredConcepts: ["gaussian-splat-front-to-back-compositing"],
+      },
+      {
+        level: "basic",
+        question: "1920×1080을 16×16 타일로 나눈 칸 수와, 조각 300만 개가 평균 4칸에 닿을 때 키 수를 구하세요.",
+        answerChecklist: ["120 × 68 = 8,160", "3,000,000 × 4 = 12,000,000", "정렬은 한 번"],
+        sectionId: "tiles",
+        requiredConcepts: ["gaussian-tile-radix-sort-rasterizer"],
+      },
+      {
+        level: "basic",
+        question: "복제와 쪼개기는 어떤 조각에 쓰고 쪼갤 때 크기를 얼마로 바꾸나요?",
+        answerChecklist: ["위치 경사 평균이 0.0002를 넘는 조각이 후보", "작으면 복제", "크면 둘로 쪼개고 크기를 1.6으로 나눔"],
+        sectionId: "density",
+        requiredConcepts: ["gaussian-adaptive-density-control"],
+      },
+      {
+        level: "advanced",
+        question: "1.2m × 0.6m 벽을 공(σ=0.06m)과 원반(σ=0.30, 0.10m)으로 덮는 개수를 ±1σ 범위로 세어 비교하세요.",
+        answerChecklist: ["공 10 × 5 = 50개", "원반 2 × 3 = 6개", "8배 넘는 차이이고 이방성이 이유"],
+        sectionId: "shape",
+        requiredConcepts: ["gaussian-covariance-scale-rotation-factorization"],
+      },
+      {
+        level: "advanced",
+        question: "논문 표에서 3만 스텝 가우시안과 Mip-NeRF 360의 학습·렌더·저장 배율을 구하고 대가를 쓰세요.",
+        answerChecklist: ["2,880 ÷ 41.55 ≈ 69배", "134 ÷ 0.06 ≈ 2,200배", "734 ÷ 8.6 ≈ 85배이며 저장이 대가"],
+        sectionId: "numbers",
+        requiredConcepts: ["gaussian-splat-primitive-59-values"],
+      },
+      {
+        level: "advanced",
+        question: "같은 세 조각을 파랑·빨강·초록 순서로 쌓으면 색이 어떻게 되고 이것이 정렬이 필요한 이유와 어떻게 이어지나요?",
+        answerChecklist: ["(0.05, 0.03, 0.90)", "순서에 따라 결과가 달라짐", "그래서 가까운 순서 정렬이 필요하고 타일 정렬이 비용을 줄임"],
+        sectionId: "composite",
+        requiredConcepts: ["gaussian-splat-front-to-back-compositing", "gaussian-tile-radix-sort-rasterizer"],
+      },
+      {
+        level: "advanced",
+        question: "3000스텝마다 모든 불투명도를 0 근처로 내리는 이유와 그 뒤 살아남는 조각을 설명하세요.",
+        answerChecklist: ["필요한 조각은 다시 불투명해짐", "쓸모없는 조각은 투명한 채 남아 지워짐", "카메라 앞 떠다니는 조각을 치움"],
+        sectionId: "density",
+        requiredConcepts: ["gaussian-adaptive-density-control"],
+      },
+    ],
+  },
+  "ai/feedforward-3d-reconstruction": {
+    entryLevel: false,
+    entryNote:
+      "사진 세 장뿐이라 고전 파이프라인이 시작도 못 하는 장면에서, 점 지도 한 칸의 손계산, 쌍 수, 85.3에서 93.5, 10장에서 100장의 비용, 8장 512×512의 가우시안 개수를 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "출력 형식을 깊이 지도에서 픽셀마다 3D 좌표(점 지도)로 바꾸면 포즈를 따로 풀지 않아도 되고, 사진을 전부 한 번에 넣는 번갈아 어텐션으로 쌍을 맞추는 후처리를 없앨 수 있습니다. 순전파 결과는 고전 번들 조정의 좋은 초깃값이 되며 비용은 장수가 문맥 길이가 되는 데서 오고, 가우시안을 바로 내는 계열은 본 것만 놓습니다.",
+    assumedKnowledge: [
+      { id: "vit-patch-sequence-contract", role: "사진을 패치 토큰 시퀀스로 바꾸는 계약을 번갈아 어텐션의 입력으로 재사용합니다." },
+      { id: "self-attention", role: "토큰이 서로를 보는 셀프 어텐션을 프레임 안과 전체의 두 범위로 나눠 쓰는 데 재사용합니다." },
+      {
+        id: "camera-intrinsics-extrinsics",
+        role: "카메라 내부·외부 값이 픽셀별 3D 점 예측의 좌표계를 정합니다.",
+      },
+      {
+        id: "scale-ambiguity",
+        role: "단안 깊이의 크기 모호성이 상대 대 미터 깊이 구분의 바탕입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "pointmap-per-pixel-3d-regression", role: "픽셀마다 3D 좌표를 기준 카메라로 적는 출력과 한 칸의 손계산을 소개합니다." },
+      { id: "pairwise-pointmap-global-alignment-cost", role: "쌍별 복원과 전역 정렬의 비용을 N(N−1)/2로 소개합니다." },
+      { id: "frame-global-alternating-attention", role: "프레임 안과 전체 어텐션을 번갈아 쌓는 구조와 헤드를 소개합니다." },
+      { id: "feedforward-init-then-bundle-adjustment", role: "순전파 결과를 번들 조정의 초깃값으로 쓰는 조합과 표의 수치를 소개합니다." },
+      { id: "feedforward-geometry-context-cost", role: "장수가 문맥 길이가 되어 시간과 메모리가 자라는 모양을 소개합니다." },
+      { id: "relative-vs-metric-monocular-depth", role: "상대 깊이와 미터 깊이의 구분과 단안 모델의 한계를 소개합니다." },
+      { id: "per-pixel-feedforward-gaussians", role: "픽셀당 가우시안과 정답 3D 없는 학습을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "pointmap-per-pixel-3d-regression",
+        sectionId: "pointmap",
+        intuition: "사진 한 장을 픽셀마다 '이 점은 공간의 어디에 있다'는 3개 숫자의 격자로 바꾸는 것입니다.",
+        workedExample: "f=1000, 픽셀 (740, 320)의 값이 (0.5, −0.2, 5.0)이면 깊이 5.0, f=(740−640)×5.0/0.5=1000이고, B의 같은 점이 X_B=−0.5이므로 B는 A의 오른쪽 1.0입니다.",
+        boundary: "회전이 없다고 둔 단순한 예이고 실제 축척은 정규화되어 비율만 나옵니다. 값은 손으로 정한 가정입니다.",
+      },
+      {
+        id: "pairwise-pointmap-global-alignment-cost",
+        sectionId: "pairs",
+        intuition: "두 사람씩 짝지어 길을 묻고 나중에 지도를 이어 붙이는 일이라 사람이 늘수록 짝이 급히 늡니다.",
+        workedExample: "10장 45쌍, 32장 496쌍, 100장 4,950쌍, 20장 190쌍입니다.",
+        boundary: "쌍 수는 모든 쌍을 쓸 때의 계산이고 실제 방법은 일부 쌍만 쓸 수 있습니다. 쌍 하나의 처리 시간은 이 글이 확인하지 못했습니다.",
+      },
+      {
+        id: "frame-global-alternating-attention",
+        sectionId: "alternating",
+        intuition: "먼저 각자 자기 사진을 읽고, 그다음 모두 모여 서로의 같은 곳을 맞춰 보는 일을 24번 되풀이합니다.",
+        workedExample: "336×518을 패치 14로 자르면 24 × 37 = 888토큰이고 100장이면 전체 어텐션의 문맥이 88,800토큰입니다.",
+        boundary: "패치 크기 14는 이 글의 가정입니다. 어안·파노라마와 큰 비강체 변형에는 약하다고 논문이 한계로 적습니다.",
+      },
+      {
+        id: "feedforward-init-then-bundle-adjustment",
+        sectionId: "refine",
+        intuition: "초안을 빨리 그려 주는 모델과 마무리를 정밀하게 다듬는 고전 도구를 이어 쓰는 일입니다.",
+        workedExample: "RealEstate10K AUC@30이 85.3(0.2초)에서 93.5(1.8초)로 8.2 오르고 시간은 9배입니다.",
+        boundary: "저자들이 정한 평가 조건의 값이고 다른 장면 종류에서의 순위는 이 표만으로 알 수 없습니다.",
+      },
+      {
+        id: "feedforward-geometry-context-cost",
+        sectionId: "scaling",
+        intuition: "사진이 많을수록 한 번에 읽어야 할 글이 길어지는 것과 같아 LLM의 긴 문맥과 같은 어려움이 생깁니다.",
+        workedExample: "10장→100장에서 토큰 10배, 시간 0.14→3.12초(약 22배), 메모리 3.63→21.15GB(약 5.8배, 장당 0.195GB)입니다.",
+        boundary: "토큰 수는 패치 14 가정이고 표는 몸통만 잰 값입니다. 메모리가 선형에 가까운 이유는 이 글이 확인하지 못했습니다.",
+      },
+      {
+        id: "relative-vs-metric-monocular-depth",
+        sectionId: "mono-depth",
+        intuition: "상대 깊이는 줄 세우기만 맞고 미터 깊이는 자로 잰 값이라 둘의 쓰임이 다릅니다.",
+        workedExample: "공개된 Depth Anything V2는 상대 깊이용이고 24.8M 모델만 Apache-2.0, 나머지는 CC-BY-NC-4.0입니다.",
+        boundary: "단안 깊이는 측정이 아니라 추정이라 낯선 장면에서 틀려도 그럴듯하고, 영상에서 프레임마다 깜빡일 수 있습니다.",
+      },
+      {
+        id: "per-pixel-feedforward-gaussians",
+        sectionId: "gaussians",
+        intuition: "픽셀마다 광선 위에 얼룩 하나씩을 놓고, 다른 방향에서 찍은 사진과 맞춰 보며 배웁니다.",
+        workedExample: "8장 × 512 × 512 = 2,097,152개이고 × 236바이트 ≈ 495MB이며 정답은 다른 시점의 실제 프레임입니다.",
+        boundary: "본 것만 놓아 가려진 곳은 구멍이고 겹친 곳은 중복이 쌓입니다. 개수는 겹침을 합치지 않는다는 가정입니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 출력을 바꾸기", relation: "깊이 지도 대신 점 지도를 내는 아이디어와 쌍의 비용을 봅니다.", concepts: ["pointmap-per-pixel-3d-regression", "pairwise-pointmap-global-alignment-cost"] },
+      { label: "02 한 번에 읽기", relation: "번갈아 어텐션과 고전 조정의 조합, 장수 비용을 봅니다.", concepts: ["frame-global-alternating-attention", "feedforward-init-then-bundle-adjustment", "feedforward-geometry-context-cost"] },
+      { label: "03 한 장과 가우시안", relation: "단안 깊이와 픽셀당 가우시안을 봅니다.", concepts: ["relative-vs-metric-monocular-depth", "per-pixel-feedforward-gaussians"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "f=1000, 중심 (640, 360)에서 픽셀 (740, 320)의 점 지도 값이 (0.5, −0.2, 5.0)이면 깊이와 f를 읽으세요.",
+        answerChecklist: ["깊이는 셋째 성분 5.0", "f = (740 − 640) × 5.0 / 0.5", "f = 1000"],
+        sectionId: "pointmap",
+        requiredConcepts: ["pointmap-per-pixel-3d-regression"],
+      },
+      {
+        level: "basic",
+        question: "같은 점이 B 픽셀 (540, 320)에 찍혔을 때 B 기준 가로 좌표와 B의 A에 대한 상대 위치를 구하세요.",
+        answerChecklist: ["X_B = (540 − 640) × 5 / 1000 = −0.5", "X_A − X_B = 1.0", "B가 A의 오른쪽으로 1.0 단위"],
+        sectionId: "pointmap",
+        requiredConcepts: ["pointmap-per-pixel-3d-regression"],
+      },
+      {
+        level: "basic",
+        question: "사진 10장, 32장, 100장의 모든 쌍 수를 구하세요.",
+        answerChecklist: ["N(N−1)/2", "45, 496, 4,950", "쌍이 제곱으로 늘어남"],
+        sectionId: "pairs",
+        requiredConcepts: ["pairwise-pointmap-global-alignment-cost"],
+      },
+      {
+        level: "basic",
+        question: "프레임 안 어텐션과 전체 어텐션이 각각 어떤 토큰끼리 보는지 쓰세요.",
+        answerChecklist: ["프레임 안은 한 사진의 토큰끼리", "전체는 모든 사진의 모든 토큰", "사진 사이 대응은 전체 층에서 연결"],
+        sectionId: "alternating",
+        requiredConcepts: ["frame-global-alternating-attention"],
+      },
+      {
+        level: "basic",
+        question: "336×518을 패치 14로 자르면 사진당 토큰과 100장의 문맥 길이는 얼마인가요?",
+        answerChecklist: ["24 × 37 = 888", "100 × 888 = 88,800", "패치 14는 가정"],
+        sectionId: "scaling",
+        requiredConcepts: ["feedforward-geometry-context-cost"],
+      },
+      {
+        level: "basic",
+        question: "사진 8장 512×512에서 픽셀당 가우시안 하나일 때 개수와 저장 크기를 구하세요.",
+        answerChecklist: ["8 × 262,144 = 2,097,152", "× 236바이트 ≈ 495MB", "겹친 곳은 중복"],
+        sectionId: "gaussians",
+        requiredConcepts: ["per-pixel-feedforward-gaussians"],
+      },
+      {
+        level: "advanced",
+        question: "VGGT 순전파만과 번들 조정을 얹은 결과의 정확도 차와 시간 배율을 구하고 이것이 뜻하는 바를 쓰세요.",
+        answerChecklist: ["93.5 − 85.3 = 8.2", "1.8 ÷ 0.2 = 9배", "고전 최적화를 대체하지 않고 초깃값 부품이 됨"],
+        sectionId: "refine",
+        requiredConcepts: ["feedforward-init-then-bundle-adjustment"],
+      },
+      {
+        level: "advanced",
+        question: "10장에서 100장으로 갈 때 토큰, 시간, 메모리 배율을 구하고 시간이 완전한 제곱도 선형도 아닌 이유를 쓰세요.",
+        answerChecklist: ["토큰 10배", "시간 3.12 ÷ 0.14 ≈ 22배, 메모리 21.15 ÷ 3.63 ≈ 5.8배", "어텐션은 제곱이고 나머지는 선형이라 섞임"],
+        sectionId: "scaling",
+        requiredConcepts: ["feedforward-geometry-context-cost"],
+      },
+      {
+        level: "advanced",
+        question: "정답 3D 없이 픽셀당 가우시안 망을 어떻게 학습하는지 설명하세요.",
+        answerChecklist: ["예측 가우시안을 다른 시점에서 렌더", "그 시점의 실제 프레임과 비교", "차이를 학습 신호로 망 전체를 고침"],
+        sectionId: "gaussians",
+        requiredConcepts: ["per-pixel-feedforward-gaussians"],
+      },
+      {
+        level: "advanced",
+        question: "상대 깊이만 내는 모델의 출력을 3D 점으로 올리지 못하는 이유와 미터 깊이를 얻으려면 필요한 것을 설명하세요.",
+        answerChecklist: ["알 수 없는 배율과 오프셋이 걸림", "초점 거리를 알거나 함께 추정", "추정이지 측정이 아니라는 한계"],
+        sectionId: "mono-depth",
+        requiredConcepts: ["relative-vs-metric-monocular-depth"],
+      },
+    ],
+  },
+  "quantum/qubit-amplitude-phase-measurement": {
+    entryLevel: false,
+    entryNote:
+      "바로 재면 반반으로 같은데 H 게이트 뒤에는 항상 0과 항상 1로 갈리는 두 상태에서 시작해, 진폭의 크기와 각도, 구 위의 점, 측정이 남기는 것을 같은 작은 숫자로 따라갑니다.",
+    coreIdea:
+      "큐비트 하나는 크기와 각도를 가진 진폭 두 개이고, 바로 재면 크기의 제곱만 읽힙니다. 두 진폭 사이의 각도는 다음 게이트 뒤의 확률에서 드러나고 둘에 함께 곱한 각도는 어떤 측정으로도 보이지 않으며, 이 상태를 구 표면의 점으로 그리면 게이트는 회전이고 측정은 고른 축을 읽는 일입니다. 재고 나면 그 축의 정보만 남습니다.",
+    assumedKnowledge: [
+      { id: "complex-number", role: "진폭이 복소수일 수 있고 크기와 각도로 읽는다는 점을 위상 설명의 바탕으로 재사용합니다." },
+      { id: "euclidean-norm", role: "진폭 크기의 제곱합이 1이라는 조건을 길이를 1로 맞추는 일로 읽는 데 재사용합니다." },
+      { id: "quantum-amplitude-measurement", role: "진폭 크기의 제곱이 측정 확률이라는 규칙을 복소 진폭 쌍으로 넓히는 출발점으로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "qubit-state-amplitude-pair", role: "큐비트 하나의 상태를 진폭 쌍과 길이 조건 하나로 소개합니다." },
+      { id: "relative-phase-visible-after-gate", role: "두 진폭 사이의 각도가 H 뒤의 확률 cos²(φ÷2)를 정한다는 것을 소개합니다." },
+      { id: "global-phase-invisible", role: "함께 곱한 각도는 구별되지 않는다는 것과 자유도가 둘이라는 결과를 소개합니다." },
+      { id: "bloch-sphere", role: "상태를 구 표면의 점으로, 게이트를 회전으로 읽는 그림을 소개합니다." },
+      { id: "measurement-basis-change", role: "고른 축의 높이로 확률을 읽고 N번 재어 어림하는 방법을 소개합니다." },
+      { id: "measurement-state-update", role: "측정이 상태를 바꾸고 다른 축의 정보를 지운다는 것을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "qubit-state-amplitude-pair",
+        sectionId: "case",
+        intuition: "0이 나올 가능성과 1이 나올 가능성을 각각 하나의 숫자로 적어 두되, 그 숫자를 제곱해야 확률이 된다는 약속입니다.",
+        workedExample: "(0.6, 0.8)은 0.36 + 0.64 = 1이라 올바른 상태이고 재면 36% 대 64%입니다. (0.6, −0.8)도 바로 재면 같은 36% 대 64%입니다.",
+        boundary: "숫자 값은 계산이 깔끔해지도록 고른 가정입니다. 이 표현은 큐비트 하나에만 쓰이며 큐비트가 여럿이면 진폭이 2ⁿ개로 늘어납니다.",
+      },
+      {
+        id: "relative-phase-visible-after-gate",
+        sectionId: "phase",
+        intuition: "두 화살표가 같은 방향이면 더해져 커지고 반대 방향이면 지워지는데, 이것이 다음 연산에서 확률로 나타납니다.",
+        workedExample: "둘째 진폭의 각도가 0도, 60도, 90도, 120도, 180도이면 H 뒤에 0이 나올 확률은 100%, 75%, 50%, 25%, 0%입니다.",
+        boundary: "바로 재는 확률에는 상대 위상이 나타나지 않습니다. 90도와 270도는 이 측정 하나로 구별되지 않아 다른 축으로 재야 합니다.",
+      },
+      {
+        id: "global-phase-invisible",
+        sectionId: "global",
+        intuition: "두 진폭을 같은 각도로 한꺼번에 돌리는 것은 지도 전체를 같은 만큼 옮기는 것과 같아 서로의 상대 위치가 변하지 않습니다.",
+        workedExample: "(−0.71, −0.71)은 (0.71, 0.71)과 같은 상태이고 H 뒤에 항상 0이며, (0.71, −0.71)은 H 뒤에 항상 1이라 다른 상태입니다.",
+        boundary: "여러 큐비트 중 일부에만 걸리는 위상은 전역이 아니라 상대 위상이 됩니다. 이 글은 큐비트 하나의 범위만 다룹니다.",
+      },
+      {
+        id: "bloch-sphere",
+        sectionId: "bloch",
+        intuition: "남은 두 값(확률 비율, 상대 위상)을 위도와 경도로 놓으면 구 표면의 한 점이 됩니다.",
+        workedExample: "적도 앞쪽 점은 (0.71, 0.71), 뒤쪽 점은 (0.71, −0.71)이고 확률은 같지만 정반대 점입니다. X는 북극과 남극을, Z는 적도의 두 점을 맞바꿉니다.",
+        boundary: "구 표면은 순수 상태이고 안쪽은 잡음이 섞인 상태입니다. 얽힌 큐비트 둘은 구 두 개로 그릴 수 없습니다.",
+      },
+      {
+        id: "measurement-basis-change",
+        sectionId: "basis",
+        intuition: "측정 장치를 돌리는 대신 상태를 돌려서 읽고 싶은 축을 북남 축에 눕힙니다.",
+        workedExample: "북극에서 60도 내려온 점은 높이 0.5이므로 북극 쪽 확률이 (1+0.5)÷2 = 0.75입니다. 100번 재면 75번 안팎이고 흔들림은 약 0.043입니다.",
+        boundary: "한 번의 측정으로는 확률을 알 수 없고 같은 상태를 반복해서 준비할 수 있을 때만 어림할 수 있습니다.",
+      },
+      {
+        id: "measurement-state-update",
+        sectionId: "collapse",
+        intuition: "한 방향으로 재는 순간 그 방향의 결과 하나가 정해지고 나머지 방향에 있던 정보는 지워집니다.",
+        workedExample: "H 뒤에 항상 0이던 상태 (0.71, 0.71)를 H 앞에서 한 번 재면 0 또는 1이 반반으로 나오고, 그 뒤 H를 걸어 재면 결과가 반반이 됩니다.",
+        boundary: "이 변화는 의식과 무관한 물리 과정이며 환경과의 원치 않는 얽힘(결어긋남)도 같은 효과입니다. 측정 장치의 오차는 다루지 않았습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 숫자 두 개",
+        relation: "큐비트 하나의 상태를 진폭 쌍으로 적고 확률을 읽습니다.",
+        concepts: ["qubit-state-amplitude-pair"],
+      },
+      {
+        label: "02 각도",
+        relation: "상대 위상은 다음 게이트 뒤에 보이고 전역 위상은 보이지 않습니다.",
+        concepts: ["relative-phase-visible-after-gate", "global-phase-invisible"],
+      },
+      {
+        label: "03 그림",
+        relation: "남은 두 값을 구 표면의 점으로 옮겨 게이트를 회전으로 읽습니다.",
+        concepts: ["bloch-sphere"],
+      },
+      {
+        label: "04 읽기",
+        relation: "축을 골라 재고 재고 나면 무엇이 남는지 따라갑니다.",
+        concepts: ["measurement-basis-change", "measurement-state-update"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "상태 (0.8, 0.6)이 올바른 상태인지 확인하고 바로 재면 0과 1의 확률을 구하세요.",
+        answerChecklist: ["0.8² + 0.6² = 0.64 + 0.36 = 1", "0이 64%, 1이 36%"],
+        sectionId: "case",
+        requiredConcepts: ["qubit-state-amplitude-pair"],
+      },
+      {
+        level: "basic",
+        question: "(0.6, 0.8)에 H 게이트를 걸었을 때 새 진폭과 0이 나올 확률을 구하세요. H는 합과 차를 √2(약 1.414)로 나눕니다.",
+        answerChecklist: ["(1.4÷1.414, −0.2÷1.414) = (0.990, −0.141)", "0이 약 0.98, 1이 약 0.02"],
+        sectionId: "case",
+        requiredConcepts: ["qubit-state-amplitude-pair"],
+      },
+      {
+        level: "basic",
+        question: "둘째 진폭의 각도가 120도인 반반 상태를 H 뒤에 재면 0의 확률이 얼마인지 쓰고, 바로 재면 어떤지 비교하세요.",
+        answerChecklist: ["cos²(120도÷2) = cos²60도 = 0.25", "바로 재면 50%라 구별되지 않음"],
+        sectionId: "phase",
+        requiredConcepts: ["relative-phase-visible-after-gate"],
+      },
+      {
+        level: "basic",
+        question: "(−0.71, −0.71)과 (0.71, −0.71)은 각각 (0.71, 0.71)과 같은 상태인지 판정하고 이유를 쓰세요.",
+        answerChecklist: ["앞의 것은 둘 다 −1을 곱한 전역 위상이라 같은 상태", "뒤의 것은 상대 위상이 180도라 다른 상태"],
+        sectionId: "global",
+        requiredConcepts: ["global-phase-invisible", "relative-phase-visible-after-gate"],
+      },
+      {
+        level: "basic",
+        question: "블로흐 구에서 북극, 남극, 적도 앞쪽, 적도 뒤쪽이 각각 어떤 상태인지 쓰세요.",
+        answerChecklist: ["북극은 항상 0, 남극은 항상 1", "적도 앞쪽 (0.71, 0.71), 뒤쪽 (0.71, −0.71)로 확률은 반반"],
+        sectionId: "bloch",
+        requiredConcepts: ["bloch-sphere"],
+      },
+      {
+        level: "basic",
+        question: "북극에서 60도 내려온 점을 북남 축으로 100번 재면 0이 몇 번 나올지와 흔들림 크기를 구하세요.",
+        answerChecklist: ["(1 + cos60도)÷2 = 0.75이므로 75번 안팎", "√(0.75×0.25÷100) ≈ 0.043"],
+        sectionId: "basis",
+        requiredConcepts: ["measurement-basis-change"],
+      },
+      {
+        level: "advanced",
+        question: "구 위에서 X, Z, H가 각각 어떤 점을 어떤 점으로 보내는지 쓰고, 처음 두 상태가 H 뒤에 갈리는 이유를 구로 설명하세요.",
+        answerChecklist: ["X는 북극과 남극, Z는 적도의 +와 −를 맞바꿈", "H는 적도 앞뒤 점을 각각 북극과 남극으로 보냄", "북남 축으로 재면 극은 항상 0 또는 1"],
+        sectionId: "bloch",
+        requiredConcepts: ["bloch-sphere", "relative-phase-visible-after-gate"],
+      },
+      {
+        level: "advanced",
+        question: "상태 (0.71, 0.71)을 H 앞에서 한 번 재면 H 뒤의 결과가 어떻게 달라지는지 두 경우로 나눠 계산하세요.",
+        answerChecklist: ["재지 않으면 항상 0", "재면 (1, 0) 또는 (0, 1)이 되고 H 뒤에는 (0.71, 0.71) 또는 (0.71, −0.71)", "어느 쪽이든 다시 재면 반반"],
+        sectionId: "collapse",
+        requiredConcepts: ["measurement-state-update", "measurement-basis-change"],
+      },
+      {
+        level: "advanced",
+        question: "복소수 두 개는 실수 네 개인데 상태의 자유도가 둘뿐인 이유를 길이 조건과 전역 위상으로 설명하세요.",
+        answerChecklist: ["길이 조건 하나로 한 자유도가 빠짐", "전역 위상 하나로 또 한 자유도가 빠짐", "남는 것은 확률 비율과 상대 위상"],
+        sectionId: "global",
+        requiredConcepts: ["global-phase-invisible", "qubit-state-amplitude-pair"],
+      },
+      {
+        level: "advanced",
+        question: "100번 재서 얻은 0의 비율이 0.80이면 실제 확률이 0.75일 가능성을 흔들림 0.043으로 판단하세요.",
+        answerChecklist: ["차이 0.05는 흔들림 0.043의 약 1.2배", "한 흔들림을 조금 넘는 정도라 충분히 있을 수 있음"],
+        sectionId: "basis",
+        requiredConcepts: ["measurement-basis-change"],
+      },
+    ],
+  },
+  "quantum/entanglement-no-cloning-teleportation": {
+    entryLevel: false,
+    entryNote:
+      "광섬유 중간에 중계기를 두지 못하는 장면에서 시작해, 두 큐비트의 네 칸 표가 쪼개지는지 가리고 복사기가 실패하는 이유와 큐비트를 옮기는 방법을 같은 작은 숫자로 따라갑니다.",
+    coreIdea:
+      "큐비트 n개의 상태는 진폭 2ⁿ칸의 표이고 곱으로 쪼갤 수 없는 표가 얽힘이며, 벨 상태는 H와 CNOT로 만듭니다. 상관은 봉투 모형으로도 흉내 낼 수 있어 방향을 바꿔 재야 가려지고, 한쪽의 통계는 늘 반반이라 신호를 보낼 수 없습니다. 선형성 때문에 모르는 상태를 복제할 수 없고, 그래서 상태는 벨 쌍과 고전 2비트로 원본을 지우며 옮깁니다.",
+    assumedKnowledge: [
+      { id: "qubit-state-amplitude-pair", role: "큐비트 하나의 진폭 쌍을 칸이 늘어난 표로 넓히는 출발점으로 재사용합니다." },
+      { id: "measurement-state-update", role: "재고 나면 해당 결과의 칸만 남는다는 규칙을 벨 상태의 상관 계산에 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "multi-qubit-amplitude-table", role: "큐비트 여러 개의 상태를 2ⁿ칸 표와 곱으로 소개합니다." },
+      { id: "product-vs-entangled-test", role: "ad − bc로 쪼개짐과 얽힘을 가르는 방법을 소개합니다." },
+      { id: "bell-state-construction", role: "H와 CNOT로 벨 상태 넷을 만드는 방법을 소개합니다." },
+      { id: "entanglement-vs-hidden-value-correlation", role: "상관만으로는 얽힘이 아니고 방향을 바꿔 재야 가려진다는 것을 소개합니다." },
+      { id: "entanglement-no-signaling", role: "한쪽의 통계가 늘 반반이라 신호를 못 보내는 이유를 소개합니다." },
+      { id: "no-cloning-theorem", role: "선형성으로 모르는 상태의 복제가 안 되는 이유와 귀결을 소개합니다." },
+      { id: "quantum-teleportation", role: "벨 쌍과 고전 2비트로 큐비트를 옮기는 절차를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "multi-qubit-amplitude-table",
+        sectionId: "table",
+        intuition: "가능한 결과마다 칸이 하나씩이라 큐비트가 하나 늘면 칸이 두 배가 됩니다.",
+        workedExample: "(0.71, 0.71)과 (1, 0)의 곱은 (0.71, 0, 0.71, 0)이고 큐비트가 3개면 8칸, 10개면 1,024칸, 50개면 약 1.1×10¹⁵칸입니다.",
+        boundary: "2ⁿ은 저장 용량이 아니라 고전 컴퓨터가 흉내 낼 때 드는 크기이며 측정으로 나오는 정보는 n비트입니다.",
+      },
+      {
+        id: "product-vs-entangled-test",
+        sectionId: "product",
+        intuition: "표가 행 머리와 열 머리의 곱이라면 두 대각의 곱이 서로 같아야 한다는 확인입니다.",
+        workedExample: "(½, ½, ½, ½)은 ¼ − ¼ = 0으로 쪼개지고, (0.71, 0, 0, 0.71)은 ½ − 0 = ½로, (½, ½, ½, −½)은 −½로 얽힘입니다.",
+        boundary: "이 검사는 순수 상태인 두 큐비트에만 간단합니다. 큐비트가 셋 이상이거나 잡음이 섞이면 더 일반적인 방법이 필요합니다.",
+      },
+      {
+        id: "bell-state-construction",
+        sectionId: "bell",
+        intuition: "첫 큐비트를 반반으로 만든 뒤 그 값에 둘째를 묶어 두 큐비트의 값이 항상 같아지게 합니다.",
+        workedExample: "00 → H 뒤 (00+10)÷√2 → CNOT 뒤 (00+11)÷√2이고, 시작 01, 10, 11은 (01+10)÷√2, (00−11)÷√2, (01−10)÷√2가 됩니다.",
+        boundary: "실제 장치에서는 두 큐비트 게이트의 오류가 한 큐비트 게이트보다 크다고 알려져 있으며 수치는 하드웨어 글에서 다룹니다.",
+      },
+      {
+        id: "entanglement-vs-hidden-value-correlation",
+        sectionId: "measure",
+        intuition: "같은 면이 나오게 맞춰 봉투에 넣은 동전은 상관이 있어도, 다른 방향으로 재면 상관이 사라지는지로 구별됩니다.",
+        workedExample: "벨 상태는 둘 다 H를 걸고 재도 결과가 같을 확률이 100%이고 봉투 모형은 50%입니다.",
+        boundary: "한 방향 쌍으로는 값을 더 많이 숨기는 모형까지 배제하지 못하며 그것을 가르는 것이 CHSH 검사입니다. 이 글은 CHSH를 계산하지 않았습니다.",
+      },
+      {
+        id: "entanglement-no-signaling",
+        sectionId: "nosignal",
+        intuition: "받는 사람이 보는 것은 늘 반반의 난수여서 보내는 사람의 선택이 드러날 틈이 없습니다.",
+        workedExample: "앨리스가 0과 1 방향, H 방향, 재지 않음 중 무엇을 해도 밥의 0 비율은 ½이고 1,000번이면 500번 안팎(오차 16번)입니다.",
+        boundary: "상관 자체는 실재하며 고전 통신으로 기록을 맞댔을 때 드러납니다. 이 글은 한 쌍의 벨 쌍 경우만 계산했습니다.",
+      },
+      {
+        id: "no-cloning-theorem",
+        sectionId: "clone",
+        intuition: "0과 1만 복사하는 장치가 중첩을 넣으면 두 복사본이 아니라 서로 묶인 한 상태를 내놓습니다.",
+        workedExample: "(0.71, 0.71)을 넣으면 출력 (00+11)÷√2와 네 칸 모두 0.5인 원하던 복사본의 겹침이 0.71, 일치 확률이 0.5입니다.",
+        boundary: "아는 상태와 서로 직각임을 아는 집합은 복제되고 측정 결과 같은 고전 정보도 복사됩니다. 근사 복제의 충실도 5/6는 보충 읽기로만 확인했습니다.",
+        proofIdea:
+          "연산은 선형이며 내적을 보존합니다. 모든 입력을 복사한다면 두 입력의 겹침이 자기 제곱과 같아야 하는데 이는 겹침이 0 또는 1일 때만 성립해 임의의 상태에는 맞지 않습니다.",
+        counterexample:
+          "0→00, 1→11인 복사기에 (0.71, 0.71)을 넣으면 복사본이 아니라 (00+11)÷√2가 나옵니다.",
+      },
+      {
+        id: "quantum-teleportation",
+        sectionId: "teleport",
+        intuition: "상태를 복사하는 대신 원본을 지우면서 미리 나눠 가진 얽힘과 고전 2비트로 같은 상태를 다른 곳에 만듭니다.",
+        workedExample: "(0.6, 0.8)을 옮길 때 결과 11이면 받는 쪽은 (−0.8, 0.6)이고 X 뒤 (0.6, −0.8), Z 뒤 (0.6, 0.8)입니다. 네 결과는 각각 ¼이고 보정 전 0의 확률은 0.5입니다.",
+        boundary: "이상적인 게이트를 가정한 계산이고 실제 장치의 오류는 다루지 않았습니다. 비트의 의미(어느 쪽이 X인지)는 구현마다 약속해야 합니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 표",
+        relation: "큐비트 여러 개의 상태를 2ⁿ칸 표로 적고 곱으로 쪼개지는지 가립니다.",
+        concepts: ["multi-qubit-amplitude-table", "product-vs-entangled-test"],
+      },
+      {
+        label: "02 얽힘 만들기와 읽기",
+        relation: "H와 CNOT로 벨 상태를 만들고 한쪽을 잴 때의 상관을 봉투 모형과 비교합니다.",
+        concepts: ["bell-state-construction", "entanglement-vs-hidden-value-correlation"],
+      },
+      {
+        label: "03 못 하는 것",
+        relation: "신호를 못 보내고 모르는 상태를 복제하지 못하는 이유를 계산합니다.",
+        concepts: ["entanglement-no-signaling", "no-cloning-theorem"],
+      },
+      {
+        label: "04 대신 하는 것",
+        relation: "복사가 안 되는 상태를 벨 쌍과 고전 2비트로 옮깁니다.",
+        concepts: ["quantum-teleportation"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "큐비트 20개 상태의 진폭 수와 50개일 때의 대략적인 수를 구하고, 측정으로 나오는 정보량을 쓰세요.",
+        answerChecklist: ["2²⁰ = 1,048,576", "2⁵⁰ ≈ 1.1×10¹⁵", "측정으로 나오는 것은 n비트"],
+        sectionId: "table",
+        requiredConcepts: ["multi-qubit-amplitude-table"],
+      },
+      {
+        level: "basic",
+        question: "첫 큐비트가 (0.71, 0.71)이고 둘째가 (0, 1)일 때 네 칸 표를 구하세요.",
+        answerChecklist: ["칸 순서 00, 01, 10, 11", "(0, 0.71, 0, 0.71)"],
+        sectionId: "table",
+        requiredConcepts: ["multi-qubit-amplitude-table"],
+      },
+      {
+        level: "basic",
+        question: "표 (0.5, 0.5, 0.5, 0.5)와 (0.71, 0, 0, 0.71) 각각의 ad − bc를 구하고 쪼개지는지 판정하세요.",
+        answerChecklist: ["0.25 − 0.25 = 0이라 쪼개짐", "0.5 − 0 = 0.5라 얽힘"],
+        sectionId: "product",
+        requiredConcepts: ["product-vs-entangled-test"],
+      },
+      {
+        level: "basic",
+        question: "시작 상태 01에 H와 CNOT를 차례로 걸었을 때의 결과를 구하세요.",
+        answerChecklist: ["H 뒤 (01 + 11)÷√2", "CNOT 뒤 (01 + 10)÷√2", "ad − bc = −½라 얽힘"],
+        sectionId: "bell",
+        requiredConcepts: ["bell-state-construction"],
+      },
+      {
+        level: "basic",
+        question: "앨리스가 1,000번 중 밥의 0 비율을 바꿀 수 있는지, 밥이 0을 몇 번쯤 보는지 쓰세요.",
+        answerChecklist: ["바꿀 수 없고 늘 ½", "500번 안팎, 오차 √(1000×¼) ≈ 16"],
+        sectionId: "nosignal",
+        requiredConcepts: ["entanglement-no-signaling"],
+      },
+      {
+        level: "basic",
+        question: "복사기 출력 (00+11)÷√2와 네 칸이 모두 0.5인 원하던 복사본의 겹침과 일치 확률을 구하세요.",
+        answerChecklist: ["0.71×0.5 + 0.71×0.5 = 0.71", "제곱한 0.5"],
+        sectionId: "clone",
+        requiredConcepts: ["no-cloning-theorem"],
+      },
+      {
+        level: "advanced",
+        question: "벨 상태와 값을 적어 둔 봉투 모형을 H 방향으로 재면 결과가 같을 확률을 각각 구하고, 이 비교가 가리는 것과 못 가리는 것을 쓰세요.",
+        answerChecklist: ["벨 상태 100%, 봉투 모형 50%", "단순한 봉투 모형은 걸러짐", "더 많은 값을 숨기는 모형까지 배제하려면 CHSH가 필요"],
+        sectionId: "measure",
+        requiredConcepts: ["entanglement-vs-hidden-value-correlation", "bell-state-construction"],
+      },
+      {
+        level: "advanced",
+        question: "복제가 안 되는 데서 나오는 귀결 네 개를 쓰고 각각 대신 쓰는 것을 한 줄로 쓰세요.",
+        answerChecklist: ["도청 복사 불가: 건드리면 흔적", "증폭기 없음: 얽힘을 옮기는 중계", "다수결 불가: 얽힘으로 퍼뜨림", "백업·재시도 없음: 처음부터 다시 계산"],
+        sectionId: "clone",
+        requiredConcepts: ["no-cloning-theorem"],
+      },
+      {
+        level: "advanced",
+        question: "(0.6, 0.8)을 옮길 때 공동 측정 결과가 01이면 받는 쪽의 상태와 필요한 보정을 구하세요.",
+        answerChecklist: ["받는 쪽은 (0.8, 0.6)", "반쪽의 결과가 1이므로 X", "X 뒤 (0.6, 0.8)"],
+        sectionId: "teleport",
+        requiredConcepts: ["quantum-teleportation"],
+      },
+      {
+        level: "advanced",
+        question: "텔레포테이션이 복제 불가와 부딪치지 않는 이유와 빛보다 빠르지 않은 이유를 숫자로 설명하세요.",
+        answerChecklist: ["공동 측정이 원본을 지워 두 곳에 동시에 있지 않음", "네 결과 각 ¼, 보정 전 0의 확률 (0.36+0.64+0.36+0.64)÷4 = 0.5", "고전 2비트가 도착해야 상태가 맞음"],
+        sectionId: "teleport",
+        requiredConcepts: ["quantum-teleportation", "no-cloning-theorem", "entanglement-no-signaling"],
+      },
+    ],
+  },
+  "quantum/quantum-gates-and-reversible-circuits": {
+    entryLevel: false,
+    entryNote:
+      "고전 코드의 if 한 줄을 양자 회로로 옮길 때 입력을 지울 수 없고 중간값을 남길 수 없다는 규칙에서 시작해, 진폭 네 칸과 여덟 입력 표로 가역 계산과 위상 되차기를 손으로 따라갑니다.",
+    coreIdea:
+      "모든 양자 게이트는 길이를 지키는 행렬이라 되돌릴 수 있고, 그래서 고전 함수는 입력을 남기고 결과를 새 줄에 적는 형태로 바뀌며 중간값은 계산을 거꾸로 돌려 비워야 합니다. 보조 큐비트를 마이너스 상태로 두면 같은 판정 회로가 답 대신 정답 칸의 부호만 바꾸고, 회로 비용은 Clifford 게이트보다 T와 Toffoli로 셉니다.",
+    assumedKnowledge: [
+      { id: "quantum-amplitude-measurement", role: "진폭의 제곱이 확률이라는 모델을 게이트가 지켜야 할 조건으로 재사용합니다." },
+      { id: "linear-map-matrix", role: "게이트를 진폭 목록에 곱하는 행렬로 읽는 데 재사용합니다." },
+      { id: "matrix-multiplication", role: "H를 두 번 걸어 원래대로 돌아오는 계산과 네 칸 변환을 따라가는 데 재사용합니다." },
+      {
+        id: "qubit-state-amplitude-pair",
+        role: "Q1의 진폭 쌍과 측정 규칙 위에서 게이트를 길이를 보존하는 행렬로 읽습니다.",
+      },
+      {
+        id: "multi-qubit-amplitude-table",
+        role: "Q2의 두 큐비트 진폭 표를 제어 게이트가 바꾸는 대상으로 씁니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "quantum-gate-length-preserving-matrix", role: "게이트가 길이를 보존하는 행렬이고 따라서 되돌릴 수 있다는 조건을 H(0.6, 0.8) 계산으로 소개합니다." },
+      { id: "quantum-controlled-gates-connectivity", role: "CNOT으로 벨 상태를 만들고 Toffoli와 연결성이 게이트 수를 늘리는 방식을 소개합니다." },
+      { id: "reversible-computation-ancilla-uncompute", role: "a·b·c를 보조 줄로 계산하고 지우는 Toffoli 3개와 남기면 확률 0.5가 되는 계산을 소개합니다." },
+      { id: "phase-kickback-oracle", role: "마이너스 상태의 보조 줄이 판정 회로를 부호 바꾸기로 바꾸는 과정을 CNOT 하나로 소개합니다." },
+      { id: "clifford-t-gate-set", role: "Clifford와 T의 구분, T 각도, Toffoli의 T 개수 어림을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "quantum-gate-length-preserving-matrix",
+        sectionId: "gate-matrix",
+        intuition: "회전은 물체의 크기를 바꾸지 않고 언제나 되돌릴 수 있는 것처럼, 게이트는 진폭 목록을 돌릴 뿐 줄이거나 늘리지 않습니다.",
+        workedExample: "H(0.6, 0.8) = (0.99, −0.14), 0.98 + 0.02 = 1이고 한 번 더 걸면 (0.6, 0.8)로 돌아옵니다. 한 칸을 지우는 행렬은 길이가 0.36으로 줄고 입력을 복원할 수 없습니다.",
+        boundary: "실수 진폭만 썼고 복소수 진폭에서는 절댓값의 제곱을 더합니다. 회로도는 하드웨어 배선이 아니라 펄스 순서의 표기입니다.",
+      },
+      {
+        id: "quantum-controlled-gates-connectivity",
+        sectionId: "cnot-bell",
+        intuition: "CNOT은 네 칸 중 제어가 1인 두 칸의 진폭을 맞바꾸는 일이고, 먼 큐비트에는 이웃을 거쳐 옮기는 비용이 붙습니다.",
+        workedExample: "(1,0,0,0)에 H와 CNOT을 차례로 걸면 (0.71, 0, 0, 0.71)이 됩니다. 한 줄 배치에서 거리 4의 CNOT은 SWAP 3번 × 3 + 1 = 10개입니다.",
+        boundary: "장치별 기본 2큐비트 게이트는 2026년 12월 기준의 흔한 구성이라는 일반 설명이고, 연결 구조 가정은 설명용입니다.",
+      },
+      {
+        id: "reversible-computation-ancilla-uncompute",
+        sectionId: "reversible",
+        intuition: "계산하느라 어질러 둔 작업대를 결과를 옮겨 놓은 뒤 거꾸로 치워야 다음 계산이 깨끗합니다.",
+        workedExample: "a·b·c는 Toffoli 3개(계산, 사용, 역계산)와 보조 줄 하나이고 n입력은 2(n−2)+1개입니다. 보조 줄을 남기면 H 두 번 뒤 0일 확률이 1이 아니라 0.5입니다.",
+        boundary: "측정으로 보조 줄을 지우는 방법과 보조 줄 재사용 구성은 다루지 않았습니다. 가역으로 만든 비용이 항상 정확히 두 배는 아닙니다.",
+      },
+      {
+        id: "phase-kickback-oracle",
+        sectionId: "phase-kickback",
+        intuition: "표를 적는 대신 정답이 든 칸의 도장을 거꾸로 찍어 두는 방식입니다.",
+        workedExample: "입력 (0.71, 0.71), 보조 (0.71, −0.71)에서 f(x)=x인 CNOT 하나가 네 칸을 (0.5, −0.5, −0.5, 0.5)로 바꾸고 입력만 (0.71, −0.71)이 됩니다.",
+        boundary: "보조 줄이 마이너스 상태일 때만 성립합니다. AES 같은 큰 f에서는 판정 회로가 계산과 역계산을 포함해 반복마다 비용이 커집니다.",
+      },
+      {
+        id: "clifford-t-gate-set",
+        sectionId: "clifford-t",
+        intuition: "쉬운 게이트로는 고전이 따라 할 수 있고 어려운 게이트 하나가 그 벽을 넘으니, 어려운 쪽만 따로 세는 것이 비용 계산의 요점입니다.",
+        workedExample: "Z 180도, S 90도, T 45도이고 T를 여덟 번 걸면 제자리입니다. Toffoli를 T 7개로 두면 8입력 AND의 Toffoli 13개는 T 91개입니다.",
+        boundary: "Clifford를 고전이 따라 계산한다는 정리와 Toffoli의 T 7개 분해는 원문을 열어 확인하지 못한 교과서 지식입니다. T 근사 개수는 한 연구의 초록에서 확인한 값입니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 게이트의 조건", relation: "행렬이 길이를 지켜야 해서 모든 게이트가 되돌릴 수 있음을 봅니다.", concepts: ["quantum-gate-length-preserving-matrix"] },
+      { label: "02 두 큐비트와 연결성", relation: "CNOT으로 벨 상태를 만들고 연결성이 게이트 수를 늘림을 봅니다.", concepts: ["quantum-controlled-gates-connectivity"] },
+      { label: "03 고전 계산을 옮기기", relation: "보조 줄과 역계산으로 고전 함수를 가역 회로로 만듭니다.", concepts: ["reversible-computation-ancilla-uncompute"] },
+      { label: "04 답 대신 표시", relation: "마이너스 상태 보조 줄로 판정을 부호 바꾸기로 바꿉니다.", concepts: ["phase-kickback-oracle"] },
+      { label: "05 비싼 게이트를 세기", relation: "Clifford와 T를 가르는 이유와 비용 단위를 봅니다.", concepts: ["clifford-t-gate-set"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "(0.8, 0.6)에 H를 걸어 두 진폭을 구하고 길이가 1로 유지되는지 확인하세요.",
+        answerChecklist: ["(0.8+0.6)/1.414 = 0.99", "(0.8−0.6)/1.414 = 0.14", "0.98 + 0.02 = 1"],
+        sectionId: "gate-matrix",
+        requiredConcepts: ["quantum-gate-length-preserving-matrix"],
+      },
+      {
+        level: "basic",
+        question: "(α, β) → (α, 0)이 게이트가 될 수 없는 이유를 (0.6, 0.8)로 설명하세요.",
+        answerChecklist: ["결과 길이가 0.36", "(0.6, 0.8)과 (0.6, 0.5)가 같은 결과라 되돌릴 수 없음", "길이를 지키는 행렬만 허용"],
+        sectionId: "gate-matrix",
+        requiredConcepts: ["quantum-gate-length-preserving-matrix"],
+      },
+      {
+        level: "basic",
+        question: "둘 다 0인 두 큐비트에 첫째 H, CNOT을 차례로 걸었을 때 네 칸과 가능한 측정 결과를 쓰세요.",
+        answerChecklist: ["(0.71, 0, 0.71, 0) 다음 (0.71, 0, 0, 0.71)", "측정은 00 또는 11", "01과 10은 나오지 않음"],
+        sectionId: "cnot-bell",
+        requiredConcepts: ["quantum-controlled-gates-connectivity"],
+      },
+      {
+        level: "basic",
+        question: "한 줄 배치에서 거리 4인 두 큐비트의 CNOT에 필요한 두 큐비트 게이트 수를 구하세요.",
+        answerChecklist: ["SWAP 3번", "SWAP 하나가 CNOT 3개이므로 9개", "목적 CNOT 1개를 더해 10개"],
+        sectionId: "cnot-bell",
+        requiredConcepts: ["quantum-controlled-gates-connectivity"],
+      },
+      {
+        level: "basic",
+        question: "a=b=c=1일 때 a·b·c 회로의 보조 줄 w와 결과 줄 out이 세 게이트를 지나며 어떻게 변하는지 쓰세요.",
+        answerChecklist: ["1번 w=1", "2번 out=1", "3번 w=0으로 복귀"],
+        sectionId: "reversible",
+        requiredConcepts: ["reversible-computation-ancilla-uncompute"],
+      },
+      {
+        level: "basic",
+        question: "입력이 8개인 AND를 보조 줄로 계산하는 사다리의 Toffoli 수를 구하세요.",
+        answerChecklist: ["2(n−2)+1에 n=8", "2 × 6 + 1 = 13", "계산·역계산이 12개"],
+        sectionId: "reversible",
+        requiredConcepts: ["reversible-computation-ancilla-uncompute"],
+      },
+      {
+        level: "advanced",
+        question: "보조 줄을 지우지 않았을 때 H 두 번을 건 첫 큐비트가 0일 확률이 0.5가 되는 계산을 네 칸으로 보이세요.",
+        answerChecklist: ["상태 (0.71, 0, 0, 0.71)(첫째, w)", "H 뒤 (0.5, 0.5, 0.5, −0.5)", "0.25 + 0.25 = 0.5"],
+        sectionId: "reversible",
+        requiredConcepts: ["reversible-computation-ancilla-uncompute"],
+      },
+      {
+        level: "advanced",
+        question: "보조 줄을 마이너스 상태로 둔 판정 회로가 보조 줄이 0일 때와 어떻게 다른 일을 하는지 쓰세요.",
+        answerChecklist: ["보조 줄 0이면 f(x)가 보조 줄에 적힘", "마이너스면 f(x)=1인 x의 진폭에 −1", "보조 줄은 처음 상태 그대로"],
+        sectionId: "phase-kickback",
+        requiredConcepts: ["phase-kickback-oracle"],
+      },
+      {
+        level: "advanced",
+        question: "Grover가 AES 키 후보 하나를 판정할 때 판정 회로가 암호화를 두 번 돌리는 이유를 쓰세요.",
+        answerChecklist: ["암호화로 암호문을 만들어 비교", "비교 뒤 보조 줄을 비우려 거꾸로 한 번 더", "반복마다 AES 두 번이 단위 비용"],
+        sectionId: "phase-kickback",
+        requiredConcepts: ["phase-kickback-oracle", "reversible-computation-ancilla-uncompute"],
+      },
+      {
+        level: "advanced",
+        question: "T를 여덟 번 걸면 왜 제자리인지 각도로 설명하고, Toffoli 13개가 T 몇 개인지 구하세요.",
+        answerChecklist: ["T는 45도 × 8 = 360도", "Toffoli 하나를 T 7개로 두면 13 × 7 = 91", "7개는 교과서 구성이라는 가정"],
+        sectionId: "clifford-t",
+        requiredConcepts: ["clifford-t-gate-set"],
+      },
+    ],
+  },
+  "quantum/interference-and-first-quantum-algorithms": {
+    entryLevel: false,
+    entryNote:
+      "모든 경우를 동시에 계산하는데 왜 답이 무작위가 아닌가라는 질문에서 시작해, H 두 번의 네 경로, 여덟 칸의 부호 무늬 + − + − − + − +, 네 칸의 Simon 계산을 손으로 끝까지 따라갑니다.",
+    coreIdea:
+      "결과의 진폭은 그 결과로 가는 모든 경로의 진폭을 더한 것이라 부호가 반대인 경로끼리 지워지고, 알고리즘은 오답 경로가 지워지고 정답 경로가 겹치게 위상을 배치하는 일입니다. 중첩에 함수를 걸어도 측정은 하나만 주므로 이득은 주기 같은 구조가 있을 때 간섭으로 전체 성질 하나를 끌어낼 때만 생기며, 상수·균형, 숨은 비트열, Simon이 그 가장 작은 예입니다.",
+    assumedKnowledge: [
+      { id: "quantum-amplitude-measurement", role: "진폭의 제곱이 확률이라는 모델을 경로 진폭의 합을 확률로 읽는 데 재사용합니다." },
+      { id: "phase-kickback-oracle", role: "상자가 답이 1인 칸의 부호만 바꾸는 방식을 세 알고리즘의 공통 재료로 재사용합니다(Q3 글, 병합 순서 주의)." },
+      { id: "reversible-computation-ancilla-uncompute", role: "Simon 회로에서 f를 보조 줄에 적고 비우는 가역 계산을 재사용합니다(Q3 글, 병합 순서 주의)." },
+      {
+        id: "qubit-state-amplitude-pair",
+        role: "Q1의 진폭·상대 위상 표기를 간섭의 경로 합에 그대로 씁니다.",
+      },
+      {
+        id: "quantum-gate-length-preserving-matrix",
+        role: "Q3의 게이트 행렬이 진폭을 더하고 빼는 연산이라는 이해를 전제로 합니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "quantum-interference-path-sum", role: "H 두 번의 네 경로와 Z·중간 측정을 끼운 세 경우의 확률로 소개합니다." },
+      { id: "quantum-parallelism-measurement-limit", role: "모든 f(x)가 상태에 들어가도 측정은 하나만 준다는 세 문장과 이득의 조건을 소개합니다." },
+      { id: "deutsch-jozsa-constant-balanced", role: "네 함수의 표로 상수·균형을 한 번에 가리는 회로를 소개합니다." },
+      { id: "bernstein-vazirani-hidden-string", role: "s=101을 여덟 칸 무늬와 큐비트별 곱으로 한 번에 읽는 과정을 소개합니다." },
+      { id: "simon-xor-period", role: "s=11의 네 칸 계산과 n=10, 20, 40의 지수 격차 표로 소개합니다." },
+      { id: "oracle-query-model-gain", role: "질문 횟수 모형의 이득이 상자 제작 비용을 세지 않는다는 한계와 Shor로 가는 다리를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "quantum-interference-path-sum",
+        sectionId: "overview",
+        intuition: "물결 둘이 만나 마루와 골이 겹치면 사라지는 것처럼, 부호가 반대인 진폭 경로는 같은 도착점에서 서로를 지웁니다.",
+        workedExample: "H 두 번에서 끝 1은 0.5 + (−0.5) = 0, 끝 0은 0.5 + 0.5 = 1입니다. 사이에 Z를 끼우면 반대가 되고 사이에 측정하면 0과 1이 반반입니다.",
+        boundary: "실수 진폭만 썼습니다. 환경이 어느 길인지 알게 되는 결어긋남의 크기와 원인은 다루지 않았습니다.",
+      },
+      {
+        id: "quantum-parallelism-measurement-limit",
+        sectionId: "parallel",
+        intuition: "모든 답이 적힌 두루마리를 받았지만 한 번에 한 줄만 펼쳐 볼 수 있는 상황입니다.",
+        workedExample: "두 비트 입력은 네 칸 모두 0.5이고 f를 한 번 걸면 네 칸에 x와 f(x)가 짝지어지지만 재면 확률 0.25로 하나만 나옵니다.",
+        boundary: "구조 없는 탐색이 제곱근보다 빠를 수 없다는 증명의 원문은 열어 확인하지 못했습니다.",
+      },
+      {
+        id: "deutsch-jozsa-constant-balanced",
+        sectionId: "deutsch",
+        intuition: "두 값을 따로 읽지 않고 두 값이 같은지 다른지만 한 번에 읽는 회로입니다.",
+        workedExample: "f=x이면 판정 뒤 입력 (0.71, −0.71), 마지막 H 뒤 (0, 1)이라 1이 나오고 f=0이면 (1, 0)이라 0입니다. n=10의 결정적 고전은 최악 513번입니다.",
+        boundary: "오류를 조금 허용하는 고전 무작위 방법은 몇 번이면 되므로 질문 횟수 격차는 교육용입니다.",
+      },
+      {
+        id: "bernstein-vazirani-hidden-string",
+        sectionId: "hidden-string",
+        intuition: "여덟 칸에 새긴 부호 무늬가 사실은 큐비트마다 하나씩의 상태를 곱한 것이라 H로 한 번에 풀립니다.",
+        workedExample: "s=101의 무늬 + − + − − + − +는 (마이너스, 플러스, 마이너스)의 곱이고 H를 다시 걸면 1, 0, 1이 나옵니다. 고전은 100, 010, 001 세 번입니다.",
+        boundary: "상자를 만드는 회로에 s가 CNOT으로 들어 있어 질문 횟수 모형 밖에서는 이득이 없고 실용 응용도 없습니다.",
+      },
+      {
+        id: "simon-xor-period",
+        sectionId: "simon",
+        intuition: "같은 값을 내는 입력 쌍의 차이 s를, 한 번 돌릴 때마다 s와 겹침이 짝수인 y 하나씩 모아 연립 방정식으로 풉니다.",
+        workedExample: "s=11이면 y는 00 또는 11이 각각 1/2이고 y=11이면 s의 두 자리 합이 짝수라 s=11입니다. n=40이면 고전 약 1,048,576 대 양자 약 40입니다.",
+        boundary: "n 값 비교는 상수배를 무시한 어림값이고 고전 하한 Ω(2^(n/2))는 백과 설명으로만 확인했고 원 논문은 열지 못했습니다.",
+      },
+      {
+        id: "oracle-query-model-gain",
+        sectionId: "bridge",
+        intuition: "자물쇠를 몇 번 돌려 보는지만 세는 대회라서, 자물쇠를 만드는 비용은 점수에 들어가지 않습니다.",
+        workedExample: "숨은 비트열 상자는 s=101이면 CNOT 2개로 만들어져 s가 이미 회로에 있습니다. XOR 주기를 덧셈 주기로 바꾸면 Shor이고 그때는 H 줄 대신 푸리에 변환이 필요합니다.",
+        boundary: "Shor와 푸리에 변환의 내용은 이어지는 글이 다루고 이 글은 다리만 놓습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 간섭이란", relation: "경로 진폭의 합으로 H 두 번이 제자리로 오는 이유를 봅니다.", concepts: ["quantum-interference-path-sum"] },
+      { label: "02 동시 계산의 한계", relation: "상태 안에 있는 것과 꺼낼 수 있는 것을 가릅니다.", concepts: ["quantum-parallelism-measurement-limit"] },
+      { label: "03 가장 작은 판별", relation: "한 번의 질문으로 상수와 균형을 가립니다.", concepts: ["deutsch-jozsa-constant-balanced"] },
+      { label: "04 비트열 읽기", relation: "여덟 칸 무늬에서 숨은 비트열을 한 번에 읽습니다.", concepts: ["bernstein-vazirani-hidden-string"] },
+      { label: "05 숨은 주기", relation: "충돌을 기다리는 고전과 y를 모으는 양자의 지수 격차를 봅니다.", concepts: ["simon-xor-period", "oracle-query-model-gain"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "0에서 H, Z, H를 걸고 재면 무엇이 나오는지 두 경로의 합으로 설명하세요.",
+        answerChecklist: ["0 칸: 0.5 − 0.5 = 0", "1 칸: 0.5 + 0.5 = 1", "항상 1"],
+        sectionId: "overview",
+        requiredConcepts: ["quantum-interference-path-sum"],
+      },
+      {
+        level: "basic",
+        question: "H와 H 사이에 중간 측정을 하면 최종 0의 확률이 왜 0.5가 되나요?",
+        answerChecklist: ["중간 결과가 0이면 (1, 0) 아니면 (0, 1)", "각각 H 뒤 (0.71, ±0.71)이라 확률 0.5", "어느 길인지 알려져 간섭이 없음"],
+        sectionId: "overview",
+        requiredConcepts: ["quantum-interference-path-sum"],
+      },
+      {
+        level: "basic",
+        question: "두 비트 입력에 H 줄과 f를 한 번 걸고 쟀을 때 얻는 것과 고전 한 번의 차이를 쓰세요.",
+        answerChecklist: ["네 칸 모두 0.25 확률", "x 하나와 f(x) 하나만 나옴", "무작위 입력 하나를 계산한 것과 같음"],
+        sectionId: "parallel",
+        requiredConcepts: ["quantum-parallelism-measurement-limit"],
+      },
+      {
+        level: "basic",
+        question: "f=1−x를 상수·균형 회로에 넣었을 때 판정 뒤 입력 진폭과 측정 결과를 쓰세요.",
+        answerChecklist: ["(−0.71, 0.71)", "마지막 H 뒤 (0, −1)", "측정 1, 균형"],
+        sectionId: "deutsch",
+        requiredConcepts: ["deutsch-jozsa-constant-balanced"],
+      },
+      {
+        level: "basic",
+        question: "s=101일 때 x=011과 x=111을 넣은 상자의 답을 구하세요.",
+        answerChecklist: ["011은 셋째 자리만 겹쳐 1", "111은 첫째와 셋째가 겹쳐 0", "겹침이 홀수면 1"],
+        sectionId: "hidden-string",
+        requiredConcepts: ["bernstein-vazirani-hidden-string"],
+      },
+      {
+        level: "basic",
+        question: "Simon 문제에서 n=20일 때 고전과 양자의 질문 횟수 어림값을 구하세요.",
+        answerChecklist: ["고전 2^10 = 1,024", "양자 약 20", "상수배를 무시한 어림값"],
+        sectionId: "simon",
+        requiredConcepts: ["simon-xor-period"],
+      },
+      {
+        level: "advanced",
+        question: "s=110일 때 여덟 칸의 부호 무늬를 쓰고 큐비트별 상태의 곱으로 읽어 측정 결과를 예측하세요.",
+        answerChecklist: ["겹침이 홀수인 칸은 100, 101, 010, 011", "무늬 + + − − − − + +", "(마이너스, 마이너스, 플러스)의 곱이라 측정 110"],
+        sectionId: "hidden-string",
+        requiredConcepts: ["bernstein-vazirani-hidden-string", "quantum-interference-path-sum"],
+      },
+      {
+        level: "advanced",
+        question: "숨은 비트열 문제의 양자 이득이 실제 문제에 적용되기 어려운 이유를 상자 회로의 관점에서 쓰세요.",
+        answerChecklist: ["상자는 s의 1인 자리마다 CNOT 하나라 회로에 s가 들어 있음", "질문 횟수 모형에서만 이득", "실용 응용 없음"],
+        sectionId: "hidden-string",
+        requiredConcepts: ["oracle-query-model-gain", "bernstein-vazirani-hidden-string"],
+      },
+      {
+        level: "advanced",
+        question: "Simon에서 y=00이 나오는 확률과 y=11이 나오는 확률, s=11을 알아내는 데 필요한 평균 실행 횟수를 쓰세요.",
+        answerChecklist: ["각각 1/2", "y=00은 정보가 없음", "평균 2번"],
+        sectionId: "simon",
+        requiredConcepts: ["simon-xor-period"],
+      },
+      {
+        level: "advanced",
+        question: "XOR 주기와 덧셈 주기에서 읽는 줄이 어떻게 달라지는지 쓰고 이어지는 글이 다룰 내용을 설명하세요.",
+        answerChecklist: ["XOR 주기는 H 줄로 충분", "덧셈 주기는 양자 푸리에 변환 필요", "Shor는 덧셈 주기에서 인수분해"],
+        sectionId: "bridge",
+        requiredConcepts: ["oracle-query-model-gain", "simon-xor-period"],
+      },
+    ],
+  },
+  "quantum/quantum-fourier-transform-and-phase-estimation": {
+    entryLevel: false,
+    entryNote:
+      "2의 거듭제곱 mod 15가 1, 2, 4, 8로 되풀이하는 장면에서 시작해, 8칸 입력의 시곗바늘 합과 T 게이트의 각도 읽기를 손으로 따라갑니다.",
+    coreIdea:
+      "QFT는 입력 칸마다 시곗바늘을 하나씩 더해 반복 간격에 맞는 칸에서만 바늘이 겹치게 하므로 반복을 봉우리로 바꿉니다. 회로는 큐비트마다 H와 점점 작아지는 조건부 회전으로 n²개 게이트이고, 위상 추정은 이 변환을 거꾸로 걸어 게이트가 돌린 각도를 이진 소수로 읽습니다. 결과 전체를 읽을 수 없어 빠른 FFT로는 쓰지 않습니다.",
+    assumedKnowledge: [
+      { id: "quantum-amplitude-measurement", role: "진폭이 더해지고 지워진 뒤 절댓값의 제곱이 확률이 된다는 규칙을 8칸 계산의 바탕으로 재사용합니다." },
+      { id: "complex-number", role: "복소수의 곱이 회전이라는 성질을 시곗바늘 비유로 재사용합니다." },
+      { id: "discrete-fourier-transform", role: "N개 값을 복소 회전의 합으로 다시 적는 식을 QFT의 같은 식으로 재사용합니다." },
+      {
+        id: "quantum-interference-path-sum",
+        role: "Q4의 경로 합 간섭이 QFT가 주기를 봉우리로 모으는 원리의 바탕입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "qft-period-to-peaks", role: "8칸 입력 0·2·4·6번에서 출력 0번과 4번만 남는 손계산으로 소개합니다." },
+      { id: "qft-phase-offset-invariance", role: "입력을 한 칸 밀어도 확률이 같고 부호만 바뀌는 표로 소개합니다." },
+      { id: "qft-circuit-gate-count", role: "출력 큐비트 k의 바늘이 x/2^k바퀴라는 표와 n(n−1)/2개의 조건부 회전으로 소개합니다." },
+      { id: "quantum-phase-estimation", role: "T 게이트의 φ=1/8을 세는 큐비트 3개로 001로 읽는 계산으로 소개합니다." },
+      { id: "phase-estimation-precision-extra-qubits", role: "φ=1/16일 때 000과 001이 각 0.41이라는 표로 소개합니다." },
+      { id: "qft-readout-limit", role: "n=30에서 FFT 3.2×10¹⁰ 대 회전 435개를 보이고 읽어낼 수 없다는 한계를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "qft-period-to-peaks",
+        sectionId: "eight-cells",
+        intuition: "출력 칸 하나는 입력 칸마다 하나씩 있는 시곗바늘의 합이라, 반복 간격에 맞는 칸에서만 바늘이 겹칩니다.",
+        workedExample: "N=8에서 0·2·4·6번에 ½이면 4번 칸 바늘은 0, 1, 2, 3바퀴라 겹쳐 (1/√8)·2 = 1/√2이고, 1번 칸은 0, ¼, ½, ¾바퀴라 합이 0입니다.",
+        boundary: "이상적으로 균일한 입력과 칸 수가 주기의 배수인 경우입니다. 배수가 아니면 봉우리가 번지고 그 복원은 Shor 글의 연분수가 맡습니다.",
+      },
+      {
+        id: "qft-phase-offset-invariance",
+        sectionId: "offset",
+        intuition: "반복이 어디서 시작하든 겹치는 칸은 같고 바늘 방향만 반대가 될 수 있습니다.",
+        workedExample: "입력을 1·3·5·7번으로 밀면 y=4의 바늘이 모두 왼쪽을 봐 진폭이 −1/√2가 되지만 확률은 여전히 ½입니다.",
+        boundary: "측정이 끝에서 이뤄질 때의 이야기이고 변환 도중의 부호는 다른 경로와 간섭하므로 정확히 유지해야 합니다.",
+        proofIdea: "입력을 s칸 밀면 각 출력 y의 진폭에 길이가 1인 위상 하나가 곱해질 뿐이고, 확률은 진폭 길이의 제곱이라 변하지 않습니다.",
+        counterexample: "변환 도중 다른 경로와 간섭시키면 이 위상이 상대 위상으로 작용해 결과가 달라집니다. 측정이 끝에서 이뤄질 때만 성립하며 y=4의 진폭 −1/√2 부호를 정확히 유지해야 합니다.",
+      },
+      {
+        id: "qft-circuit-gate-count",
+        sectionId: "circuit",
+        intuition: "정수 바퀴는 제자리로 돌아오는 회전이라 사라지고 낮은 비트가 주는 작은 회전만 남아 계단 모양의 회로가 됩니다.",
+        workedExample: "x=5(101)이면 출력 큐비트 1, 2, 3의 바늘은 2.5, 1.25, 0.625바퀴라 소수부 0.5, 0.25, 0.625(180°, 90°, 225°)입니다. n=3은 H 3개와 회전 3개, n=2,048은 회전 2,096,128개입니다.",
+        boundary: "큐비트 순서를 맞추는 SWAP과 오류 정정 위의 회전 비용은 세지 않았고, 아주 작은 회전을 빼는 근사 QFT는 정확한 기준을 확인하지 못했습니다.",
+      },
+      {
+        id: "quantum-phase-estimation",
+        sectionId: "phase-estimation",
+        intuition: "게이트가 돌린 각도를 세는 큐비트들의 위상으로 옮긴 뒤 QFT를 거꾸로 걸어 비트열로 바꿔 읽습니다.",
+        workedExample: "T는 1에 1/8바퀴를 주므로 세는 큐비트 3개의 위상이 1/8, 1/4, 1/2바퀴가 되고 역 QFT 뒤 항상 001(= 0.001 = 1/8)이 측정됩니다.",
+        boundary: "대상 상태가 U의 고유 상태일 때의 계산입니다. 고유 상태를 준비하기 어려운 문제(일부 화학 계산)에서는 정확도가 보장되지 않습니다.",
+      },
+      {
+        id: "phase-estimation-precision-extra-qubits",
+        sectionId: "precision",
+        intuition: "눈금 사이에 있는 각도는 가장 가까운 두 눈금으로 갈립니다.",
+        workedExample: "φ=1/16, 3비트이면 000과 001이 각각 0.411로 합 0.82, 나머지 다섯 값이 합 약 0.13, 010이 0.051입니다.",
+        boundary: "세는 큐비트를 몇 개 더 두면 성공 확률이 얼마가 되는지의 정확한 식은 원문을 열지 못해 쓰지 않았습니다.",
+      },
+      {
+        id: "qft-readout-limit",
+        sectionId: "uses",
+        intuition: "계산은 2ⁿ개 진폭에서 일어나지만 읽는 것은 표본 하나뿐이라 결과 전체가 필요한 일에는 맞지 않습니다.",
+        workedExample: "n=30이면 고전 FFT는 약 30 × 2³⁰ = 3.2×10¹⁰ 연산, QFT는 30 × 29 ÷ 2 = 435개 회전이지만 후자의 결과는 봉우리 하나를 표본으로 줄 뿐입니다.",
+        boundary: "입력을 양자 상태로 올리는 비용은 표에서 뺐고, 화학의 에너지 읽기 같은 응용은 이름만 언급했습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 반복이 봉우리가 되는 이유",
+        relation: "8칸 시곗바늘 합으로 주기를 봉우리 자리로 읽고, 밀어도 자리는 같다는 점을 봅니다.",
+        concepts: ["qft-period-to-peaks", "qft-phase-offset-invariance"],
+      },
+      {
+        label: "02 회로로 만들기",
+        relation: "곱 꼴로 쪼개 H와 조건부 회전 n²개로 만듭니다.",
+        concepts: ["qft-circuit-gate-count"],
+      },
+      {
+        label: "03 각도 읽기",
+        relation: "같은 구조를 거꾸로 걸어 게이트의 각도를 비트열로 읽고 정밀도를 따집니다.",
+        concepts: ["quantum-phase-estimation", "phase-estimation-precision-extra-qubits"],
+      },
+      {
+        label: "04 쓰임과 한계",
+        relation: "빠른 FFT가 아니고 봉우리 위치를 뽑는 도구임을 확인합니다.",
+        concepts: ["qft-readout-limit"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "8칸 입력이 0·2·4·6번에 ½씩일 때 출력 4번 칸의 진폭과 확률을 구하세요.",
+        answerChecklist: ["바늘이 0, 1, 2, 3바퀴라 같은 방향", "(1/√8) × (½ × 4) = 1/√2", "확률 ½"],
+        sectionId: "eight-cells",
+        requiredConcepts: ["qft-period-to-peaks"],
+      },
+      {
+        level: "basic",
+        question: "같은 입력에서 출력 1번 칸이 0이 되는 이유를 바늘로 설명하세요.",
+        answerChecklist: ["바늘이 0, ¼, ½, ¾바퀴", "오른쪽·위·왼쪽·아래라 마주 보는 둘이 지움", "합이 0이라 측정되지 않음"],
+        sectionId: "eight-cells",
+        requiredConcepts: ["qft-period-to-peaks"],
+      },
+      {
+        level: "basic",
+        question: "입력을 1·3·5·7번으로 한 칸 밀면 출력 4번 칸의 진폭과 확률은 어떻게 바뀌나요?",
+        answerChecklist: ["진폭 −1/√2", "확률은 ½로 그대로", "측정은 부호를 보지 못함"],
+        sectionId: "offset",
+        requiredConcepts: ["qft-phase-offset-invariance"],
+      },
+      {
+        level: "basic",
+        question: "큐비트 10개 QFT에 필요한 H와 조건부 회전의 개수를 구하세요.",
+        answerChecklist: ["H 10개", "10 × 9 ÷ 2 = 45개", "SWAP은 세지 않음"],
+        sectionId: "circuit",
+        requiredConcepts: ["qft-circuit-gate-count"],
+      },
+      {
+        level: "basic",
+        question: "U가 S 게이트(90°)이고 대상 상태가 1일 때 3비트 위상 추정의 φ와 측정 결과는 무엇인가요?",
+        answerChecklist: ["90°는 ¼바퀴라 φ=1/4", "φ × 8 = 2", "측정 010"],
+        sectionId: "phase-estimation",
+        requiredConcepts: ["quantum-phase-estimation"],
+      },
+      {
+        level: "basic",
+        question: "n=30에서 고전 FFT 연산과 QFT 회전 수를 쓰고 이 비교가 오해를 부르는 이유를 설명하세요.",
+        answerChecklist: ["30 × 2³⁰ ≈ 3.2×10¹⁰ 대 435개", "QFT의 2³⁰개 진폭은 읽을 수 없음", "측정하면 봉우리 하나가 표본으로 나옴"],
+        sectionId: "uses",
+        requiredConcepts: ["qft-readout-limit", "qft-circuit-gate-count"],
+      },
+      {
+        level: "advanced",
+        question: "x=5일 때 3큐비트 QFT 출력 큐비트 1, 2, 3의 바늘 각도를 구하고 조건부 회전이 왜 낮은 비트에서만 오는지 설명하세요.",
+        answerChecklist: ["x/2, x/4, x/8 = 2.5, 1.25, 0.625바퀴", "소수부 180°, 90°, 225°", "높은 비트의 기여는 정수 바퀴라 사라짐"],
+        sectionId: "circuit",
+        requiredConcepts: ["qft-circuit-gate-count"],
+      },
+      {
+        level: "advanced",
+        question: "φ=1/16을 3비트로 읽을 때 한 번에 가까운 눈금 둘 중 하나가 나올 확률과 틀린 값이 나올 확률을 구하세요.",
+        answerChecklist: ["0.411 + 0.411 = 0.82", "나머지 약 0.18(010이 0.051)", "하한 4/π² ≈ 0.405 바로 위"],
+        sectionId: "precision",
+        requiredConcepts: ["phase-estimation-precision-extra-qubits"],
+      },
+      {
+        level: "advanced",
+        question: "8칸에서 주기가 4(0번과 4번에만 진폭)이면 봉우리는 어느 칸에 서고 확률은 얼마인가요? 일반식도 쓰세요.",
+        answerChecklist: ["8 ÷ 4 = 2의 배수인 0, 2, 4, 6번", "각각 확률 ¼", "N/r의 배수인 r개 칸"],
+        sectionId: "eight-cells",
+        requiredConcepts: ["qft-period-to-peaks"],
+      },
+      {
+        level: "advanced",
+        question: "Shor의 주기 찾기가 위상 추정의 한 경우라는 말을 U와 고유 위상으로 설명하세요.",
+        answerChecklist: ["U가 y를 a·y mod N으로 보냄", "고유 위상이 s/r 꼴", "입력 1은 고유 상태의 균등한 겹침이라 s가 무작위로 골라짐"],
+        sectionId: "phase-estimation",
+        requiredConcepts: ["quantum-phase-estimation"],
+      },
+    ],
+  },
+  "quantum/shor-algorithm-circuit-and-cost": {
+    entryLevel: false,
+    entryNote:
+      "21을 인수분해하려고 512칸 레지스터에서 85가 측정된 장면에서 시작해, 연분수로 주기 6을 복원하고 같은 구조가 2,048비트에서 Toffoli 170억 개로 쌓이는 계산을 따라갑니다.",
+    coreIdea:
+      "Shor의 양자 부분은 측정값 하나를 만드는 데까지이고 그 값에서 주기를 꺼내는 일은 연분수와 몇 번의 나눗셈입니다. 레지스터를 N² 이상으로 잡아야 분수가 하나로 정해지고, 약분·홀수 주기·−1이면 다시 합니다. 비용은 지수 비트×덧셈×Toffoli의 세 겹으로 거듭제곱에 쏠려 2n³이고 추정서는 이를 수십억 개대로 줄입니다. 이산로그판은 레지스터 둘의 관계식으로 풉니다.",
+    assumedKnowledge: [
+      { id: "shor-order-finding-cryptography", role: "15의 주기 4에서 인수 3·5를 얻는 기존 개요를 출발점으로 재사용합니다." },
+      { id: "quantum-logical-physical-resource-boundary", role: "논리 큐비트·Toffoli와 물리 큐비트·시간을 구분하는 경계를 추정서 표를 읽는 틀로 재사용합니다." },
+      { id: "modular-congruence-residue-class", role: "나머지가 같은 수를 같은 나머지 class로 묶는 합동 개념을 거듭제곱 mod N의 반복에 재사용합니다." },
+      { id: "quantum-phase-estimation", role: "Shor를 모듈러 곱셈에 대한 위상 추정으로 읽는 틀을 같은 묶음의 앞 글에서 재사용합니다(대기)." },
+      {
+        id: "qft-period-to-peaks",
+        role: "Q6의 QFT가 주기를 측정 봉우리로 바꾸는 과정을 전제로 연분수 복원을 다룹니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "continued-fraction-period-recovery", role: "측정값 85에서 512 = 6×85+2 등으로 1/6을 얻고 주기 6을 검산하는 계산으로 소개합니다." },
+      { id: "shor-register-size-n-squared", role: "오차 1/1024 < 1/882와 256칸에서의 실패로 N² 조건을 소개합니다." },
+      { id: "shor-retry-and-base-failure", role: "N=21의 여섯 봉우리와 밑 2~20의 성공·실패 표로 소개합니다." },
+      { id: "shor-modular-exponentiation-cost-nesting", role: "2n × n × n = 2n³ ≈ 1.7×10¹⁰의 세 겹 확대 그림으로 소개합니다." },
+      { id: "shor-resource-estimate-toffoli-table", role: "2019·2025·2026-11 추정의 논리 큐비트와 Toffoli 표로 소개합니다." },
+      { id: "shor-discrete-log-two-register-relation", role: "mod 7에서 g=3, h=6, x=3의 측정 쌍으로 소개합니다." },
+      { id: "factoring-demo-size-not-progress", role: "N=15의 4비트 회전과 기록을 읽는 질문 넷으로 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "continued-fraction-period-recovery",
+        sectionId: "continued-fraction",
+        intuition: "정확하지 않은 분수에서 분모가 작은 분수를 찾는 일이고 나눗셈을 되풀이하면 근사 분수가 차례로 나옵니다.",
+        workedExample: "85/512에서 512 = 6×85+2, 85 = 42×2+1, 2 = 2×1이라 근사 1/6, 42/253, 85/512이고 분모가 21 이하인 1/6이 후보 6, 2⁶ = 64 = 3×21+1로 확인됩니다.",
+        boundary: "N=21의 단순한 형태이고 최근 추정서는 짧은 지수 변형으로 후처리가 다릅니다. 큰 N의 성공 확률 하한은 원문을 열지 못했습니다.",
+      },
+      {
+        id: "shor-register-size-n-squared",
+        sectionId: "continued-fraction",
+        intuition: "눈금을 충분히 촘촘히 해야 가까운 분수가 둘이 되지 않습니다.",
+        workedExample: "N=21, Q=512이면 오차 한계 1/1024 ≈ 0.00098이 1/(2×441) = 1/882 ≈ 0.00113보다 작고, Q=256이면 1/512 ≈ 0.00195가 더 커서 조건이 깨집니다.",
+        boundary: "가장 가까운 칸이 측정됐다는 조건의 부등식이며, 짧은 지수 변형은 다른 크기 규칙을 씁니다.",
+        proofIdea: "분모가 N 이하인 서로 다른 두 분수 a/b, c/d의 간격은 |ad−bc|/(bd) ≥ 1/N²이므로, 측정 오차가 그 절반보다 작으면 근처에 후보 분수가 하나뿐입니다.",
+        counterexample: "N=21에서 Q=256이면 오차 한계 1/512 ≈ 0.00195가 1/882 ≈ 0.00113보다 커서 조건이 깨지고 가까운 분수가 둘 이상 남을 수 있습니다.",
+      },
+      {
+        id: "shor-retry-and-base-failure",
+        sectionId: "retry",
+        intuition: "측정은 여섯 봉우리 중 하나를 고르고 어떤 봉우리는 약분되어 주기의 약수만 줍니다.",
+        workedExample: "s=1, 5는 바로 성공하고 s=2, 3, 4는 후보 3, 2, 3의 배수 6을 검산해 성공하며 s=0은 재시도입니다. 밑 4(주기 3, 홀수)와 5(5³ ≡ −1)는 실패하고 2~20의 서로소 밑 11개 중 6개가 성공합니다.",
+        boundary: "여섯 봉우리가 같은 확률이라는 근사이고 큰 N의 하한은 이 글에서 확인하지 않았습니다.",
+      },
+      {
+        id: "shor-modular-exponentiation-cost-nesting",
+        sectionId: "cost",
+        intuition: "곱셈 안에 덧셈이, 덧셈 안에 Toffoli가 들어 있어 세 겹을 곱합니다.",
+        workedExample: "n=2,048이면 덧셈 하나 2,048개, 곱셈 하나 2,048×2,048 = 4,194,304개, 지수 비트 4,096개를 곱해 17,179,869,184 ≈ 1.7×10¹⁰입니다. 1,024비트이면 약 2.1×10⁹로 8분의 1입니다.",
+        boundary: "모듈러 줄이기와 제어 비용을 뺀 교재식 아래 한계이고 지수 길이도 교재식(2n)을 가정했습니다.",
+      },
+      {
+        id: "shor-resource-estimate-toffoli-table",
+        sectionId: "estimates",
+        intuition: "큐비트를 아끼면 연산이 늘고 연산을 줄이면 큐비트가 늡니다.",
+        workedExample: "2019년 식에 n=2,048을 넣으면 논리 약 6,189개·2.6×10⁹, 2025년은 표 5의 1,399개(본문 합계 1,537개, 활성 최댓값 1,409개)·6.5×10⁹로 큐비트가 줄고 Toffoli가 약 2.5배 늘었습니다. 2026-11은 1,450개에 2.99×10⁹, 2,050개에 1.35×10⁹입니다.",
+        boundary: "모두 저자의 평가이고 2026-11은 초록만 읽었으며 독립 검토를 확인하지 못했습니다. 같은 열을 가정이 다른 추정끼리 합치지 않습니다.",
+      },
+      {
+        id: "shor-discrete-log-two-register-relation",
+        sectionId: "dlog",
+        intuition: "인수분해의 주기 대신 평면에서 (x, 1) 방향의 주기를 찾아 x를 얻습니다.",
+        workedExample: "mod 7, g=3(위수 6), h=6에서 측정 쌍 (1, 3)이면 x+3 ≡ 0이라 x=3이고 (5, 3)도 x=3, (2, 0)이면 후보 0·3 중 3⁰ = 1 ≠ 6이라 3입니다.",
+        boundary: "측정 쌍의 확률은 두 레지스터 QFT가 정하며 이 글은 관계식을 만족하는 쌍만 보였습니다. 타원곡선 수치는 위험 글의 인용입니다.",
+      },
+      {
+        id: "factoring-demo-size-not-progress",
+        sectionId: "records",
+        intuition: "수가 작으면 회로가 단순해져 크기가 능력을 말해 주지 않습니다.",
+        workedExample: "N=15에서 2·6 = 12는 0110 → 1100, 2·8 = 16 ≡ 1은 1000 → 0001로 4비트 회전이고, N=21에서 2·11 = 22 ≡ 1은 회전이 아닙니다.",
+        boundary: "공개 시연의 세부와 축약 회로 비판은 원문을 열지 못해 평가하지 않았습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 측정값에서 주기로",
+        relation: "연분수 복원과 레지스터 크기 조건을 N=21 한 예로 봅니다.",
+        concepts: ["continued-fraction-period-recovery", "shor-register-size-n-squared"],
+      },
+      {
+        label: "02 실패하면",
+        relation: "여섯 봉우리와 밑에 따라 달라지는 결과를 표로 봅니다.",
+        concepts: ["shor-retry-and-base-failure"],
+      },
+      {
+        label: "03 비용은 어디서",
+        relation: "세 겹 곱과 추정서의 수십억 개대를 읽습니다.",
+        concepts: ["shor-modular-exponentiation-cost-nesting", "shor-resource-estimate-toffoli-table"],
+      },
+      {
+        label: "04 이산로그와 기록",
+        relation: "같은 구조의 이산로그판과 작은 수 시연의 읽는 법을 봅니다.",
+        concepts: ["shor-discrete-log-two-register-relation", "factoring-demo-size-not-progress"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "N=21, 밑 2에서 측정값 85가 나왔습니다. 85/512에서 주기 후보를 구하고 검산하세요.",
+        answerChecklist: ["512 = 6×85+2, 85 = 42×2+1", "근사 1/6, 42/253이고 분모 21 이하는 1/6", "2⁶ = 64 = 3×21+1이라 주기 6"],
+        sectionId: "continued-fraction",
+        requiredConcepts: ["continued-fraction-period-recovery"],
+      },
+      {
+        level: "basic",
+        question: "주기 6에서 인수를 얻는 최대공약수 계산을 쓰세요.",
+        answerChecklist: ["2³ = 8", "gcd(7, 21) = 7, gcd(9, 21) = 3", "21 = 3 × 7"],
+        sectionId: "continued-fraction",
+        requiredConcepts: ["continued-fraction-period-recovery"],
+      },
+      {
+        level: "basic",
+        question: "측정값 171이 나오면 첫 후보와 최종 주기를 구하세요.",
+        answerChecklist: ["171/512 ≈ 1/3이라 후보 3", "2³ = 8 ≠ 1이라 실패", "2배인 6에서 2⁶ ≡ 1로 성공"],
+        sectionId: "retry",
+        requiredConcepts: ["shor-retry-and-base-failure"],
+      },
+      {
+        level: "basic",
+        question: "밑 5로 돌리면 어떻게 되는지 쓰세요.",
+        answerChecklist: ["주기 6", "5³ = 125 ≡ 20 ≡ −1 (mod 21)", "최대공약수가 1과 21이라 밑을 바꿈"],
+        sectionId: "retry",
+        requiredConcepts: ["shor-retry-and-base-failure"],
+      },
+      {
+        level: "basic",
+        question: "n=2,048에서 교재식 Toffoli 수를 차례로 계산하세요.",
+        answerChecklist: ["덧셈 하나 약 2,048개", "곱셈 하나 2,048×2,048 = 4,194,304", "지수 비트 4,096개를 곱해 약 1.7×10¹⁰"],
+        sectionId: "cost",
+        requiredConcepts: ["shor-modular-exponentiation-cost-nesting"],
+      },
+      {
+        level: "basic",
+        question: "mod 7, g=3, h=6에서 측정 쌍 (5, 3)에서 x를 구하세요.",
+        answerChecklist: ["5x + 3 ≡ 0 (mod 6)", "5의 역원이 5", "x ≡ −15 ≡ 3"],
+        sectionId: "dlog",
+        requiredConcepts: ["shor-discrete-log-two-register-relation"],
+      },
+      {
+        level: "advanced",
+        question: "N=21에서 레지스터를 256칸으로 줄이면 복원이 왜 위험한지 부등식으로 설명하세요.",
+        answerChecklist: ["오차 한계 1/(2×256) = 1/512 ≈ 0.00195", "서로 다른 분수 간격의 한계 1/(2×441) = 1/882 ≈ 0.00113보다 큼", "근처에 후보 분수가 둘 이상일 수 있음"],
+        sectionId: "continued-fraction",
+        requiredConcepts: ["shor-register-size-n-squared"],
+      },
+      {
+        level: "advanced",
+        question: "서로소인 밑 2~20 열한 개를 성공과 실패로 나누고 그 이유를 쓰세요.",
+        answerChecklist: ["성공 2, 8, 10, 11, 13, 19 여섯 개", "실패 4, 16(주기 3, 홀수)", "실패 5, 17, 20(a^(r/2) ≡ −1)"],
+        sectionId: "retry",
+        requiredConcepts: ["shor-retry-and-base-failure"],
+      },
+      {
+        level: "advanced",
+        question: "2025년 추정(표 5의 1,399개·6.5×10⁹)을 2019년 식(약 6,189개·2.6×10⁹)과 비교하고 이 비교의 한계를 쓰세요.",
+        answerChecklist: ["큐비트 약 4.4분의 1, Toffoli 약 2.5배", "큐비트를 아끼려고 연산을 늘린 선택", "장치 가정이 같아야 열을 비교, 저자 평가"],
+        sectionId: "estimates",
+        requiredConcepts: ["shor-resource-estimate-toffoli-table"],
+      },
+      {
+        level: "advanced",
+        question: "N=15에서 밑 2의 곱셈이 비트 회전이라는 사실이 인수분해 시연의 읽기에 주는 의미를 쓰세요.",
+        answerChecklist: ["2·6 = 12는 0110 → 1100, 2·8 ≡ 1은 1000 → 0001", "덧셈기·Toffoli 쇠사슬이 없어 n³ 구조가 안 나타남", "밑·일반 N 구성·오류 정정·논리 오류율을 확인"],
+        sectionId: "records",
+        requiredConcepts: ["factoring-demo-size-not-progress"],
+      },
+    ],
+  },
+  "quantum/qubit-hardware-metrics-and-platforms": {
+    entryLevel: false,
+    entryNote:
+      "큐비트 1,000개라는 기사 제목에서 시작해, 오류율을 문턱 1%와 나누는 계산과 결맞음 시간을 주기로 나누는 계산을 손으로 따라가며 여섯 방식의 차이를 읽습니다.",
+    coreIdea:
+      "큐비트 개수는 오류율, 결맞음/주기, 연결, 속도가 유지되는 채여야 의미가 있는 다섯째 지표입니다. 오류율은 방식 사이에서 문턱 아래 비슷한 자리에 모이고 방식을 가르는 것은 속도와 연결과 확장 방법이며, 한 주기가 마이크로초인 빠른 시계와 밀리초인 느린 시계가 소요 시간과 위협의 모양을 바꿉니다.",
+    assumedKnowledge: [
+      { id: "quantum-amplitude-measurement", role: "진폭을 읽는 측정과 상태가 깨지는 일을 결맞음과 오류율의 의미로 재사용합니다. 큐비트 하나·얽힘·게이트 글(Q1~Q3)은 병합 전이라 대기." },
+      {
+        id: "qubit-state-amplitude-pair",
+        role: "Q1의 큐비트 상태와 측정 개념 위에서 지표를 읽습니다.",
+      },
+      {
+        id: "quantum-controlled-gates-connectivity",
+        role: "Q3의 두 큐비트 게이트와 연결 구조가 플랫폼 비교의 기준입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "qubit-five-metrics", role: "오류율, 결맞음, 연결, 속도, 개수라는 지표 다섯을 소개합니다." },
+      { id: "gate-error-threshold-margin", role: "오류를 문턱 1%로 나눠 몇 배 아래인지로 읽는 법을 소개합니다." },
+      { id: "coherence-cycles-budget", role: "결맞음 시간을 주기로 나눈 값을 소개합니다." },
+      { id: "qubit-platform-tradeoffs", role: "여섯 방식의 큐비트 실체와 병목 지도를 소개합니다." },
+      { id: "fast-slow-clock-split", role: "빠른 시계와 느린 시계의 구분과 1주 대 19년 가정 계산을 소개합니다." },
+      { id: "qubit-count-headline-questions", role: "큐비트 N개 기사를 읽는 질문 순서를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "qubit-five-metrics",
+        sectionId: "metrics",
+        intuition: "자동차를 마력 하나로 고르지 않고 연비와 승차감과 속도를 함께 보는 것과 같습니다.",
+        workedExample: "기사 제목은 큐비트 1,000개만 말합니다. 오류율, 결맞음/주기, 연결, 속도를 모르면 그 기계로 오류 정정을 할 수 있는지 판단할 수 없습니다.",
+        boundary: "방식이 다르면 측정 방법도 달라 다섯 지표를 한 점수로 합치지 않습니다. 지표 목록은 이 글의 구성이고 표준 규격이 아닙니다.",
+        scientificGrounding: {
+          observable: "2큐비트 게이트 오류율, 결맞음 시간을 주기로 나눈 값, 연결, 한 주기의 속도, 함께 동작하는 큐비트 수를 같은 장치에서 봅니다.",
+          unitsAndDimensions: "오류율은 무차원 비율(충실도 99.854%는 오류 0.146%), 결맞음 시간과 주기는 초·밀리초·마이크로초, 큐비트 수는 개수입니다.",
+          modelAssumptions: "다섯 지표가 같은 장치와 같은 조건에서 함께 유지된다고 보며, 이 목록은 글의 구성일 뿐 표준 규격이 아닙니다.",
+          measurementExample: "기사 제목의 큐비트 1,000개만으로는 오류율, 결맞음/주기, 연결, 속도를 알 수 없어 그 기계로 오류 정정을 할 수 있는지 판단할 수 없습니다.",
+          invalidConditions: "방식이 다르면 측정 방법도 달라 다섯 지표를 한 점수로 합치지 못하고, 서로 다른 장치나 조건에서 나온 값을 한 표로 줄 세우는 데는 쓸 수 없습니다.",
+          referenceFrame: "각 장치의 자체 실험실 시간축과 큐비트 배치를 기준으로 하며 서로 다른 장치의 좌표를 합치지 않습니다.",
+        },
+      },
+      {
+        id: "gate-error-threshold-margin",
+        sectionId: "metrics",
+        intuition: "합격선 1%보다 얼마나 낮은 점수를 받았는지를 배수로 말하는 것입니다.",
+        workedExample: "이온 7.9×10⁻⁴는 10⁻² ÷ 7.9×10⁻⁴ ≈ 12.7배, 원자 99.854%는 0.146%라 6.8배, 손실을 걸러 낸 99.941%는 17배 아래입니다.",
+        boundary: "문턱 1%는 표면 부호와 특정 잡음 모형의 값이고 부호와 모형에 따라 다릅니다. 손실을 걸러 낸 값은 실행을 버린 조건의 숫자입니다.",
+      },
+      {
+        id: "coherence-cycles-budget",
+        sectionId: "metrics",
+        intuition: "수명이 긴 것보다 그 수명 동안 몇 걸음을 걸을 수 있는지가 중요합니다.",
+        workedExample: "연구용 초전도 소자 T1 1.68 ms를 주기 1.1 µs로 나누면 약 1,527, 원자 배열 12.6 s를 주기 1 ms(가정)로 나누면 12,600입니다.",
+        boundary: "T1, T2, 스핀 메아리 T2는 다른 양이고 두 값은 서로 다른 장치에서 나왔습니다. 자릿수 감각용입니다.",
+        scientificGrounding: {
+          observable: "큐비트가 상태를 유지하는 시간(T1, T2)과 게이트 또는 오류 정정 한 주기의 시간을 봅니다.",
+          unitsAndDimensions: "시간은 초·밀리초·마이크로초이고 시간을 시간으로 나눈 값은 무차원인 주기 횟수입니다.",
+          modelAssumptions: "T1, T2, 스핀 메아리 T2를 구분하고, 원자 배열의 주기 1 ms는 가정이며 자릿수 감각용으로만 씁니다.",
+          measurementExample: "연구용 초전도 소자 T1 1.68 ms를 주기 1.1 µs로 나누면 약 1,527이고, 원자 배열 12.6 s를 주기 1 ms로 나누면 12,600입니다.",
+          invalidConditions: "T1, T2, 스핀 메아리 T2는 서로 다른 양이고 두 값은 서로 다른 장치에서 나왔으므로 측정 종류와 장치가 다르면 직접 줄 세울 수 없습니다.",
+          referenceFrame: "각 장치가 자기 게이트 주기로 센 시간축을 기준으로 하며 서로 다른 장치의 시계를 하나로 맞추지 않습니다.",
+        },
+      },
+      {
+        id: "qubit-platform-tradeoffs",
+        sectionId: "platforms",
+        intuition: "같은 일을 하는 부품이어도 재료마다 빠르고 느린 곳과 다루기 쉬운 곳이 다릅니다.",
+        workedExample: "초전도는 5 GHz 마이크로파로 칩 위 회로를 다루지만 0.01 K 냉동기가 필요하고, 이온은 진공 속에서 모든 쌍이 연결되지만 느립니다.",
+        boundary: "위상 큐비트는 실험 수치가 공개되지 않아 표에 값을 넣지 않았고, 광자의 수치는 손실을 뺀 값입니다.",
+      },
+      {
+        id: "fast-slow-clock-split",
+        sectionId: "clock",
+        intuition: "같은 길을 자전거와 걷기로 가는 차이처럼 한 걸음의 시간이 계산 전체의 시간을 정합니다.",
+        workedExample: "구조가 같으면 빠른 시계의 1주가 느린 시계에서 1주 × 1,000 = 1,000주, 약 19년입니다.",
+        boundary: "실제 느린 시계 설계는 구조를 바꿔 격차를 줄이며, 느린 시계의 소요 시간은 읽은 초록에 없어 확인하지 못했습니다. 위협의 모양은 시간 차이에서 이끈 추론입니다.",
+      },
+      {
+        id: "qubit-count-headline-questions",
+        sectionId: "reading",
+        intuition: "광고의 큰 숫자를 만나면 단위와 조건을 먼저 묻는 습관입니다.",
+        workedExample: "6,100개 원자를 가둔 실험과 그중 일부로 게이트를 건 실험은 다른 일입니다. 오류가 최고 쌍의 값인지 평균인지도 되묻습니다.",
+        boundary: "이 글의 수치는 논문 저자가 밝힌 조건의 값이고 독립 재현을 확인한 것이 아닙니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 개수만으로는 안 되나", relation: "기사 제목과 큐비트가 되기 위한 조건에서 시작해 지표가 필요한 이유를 봅니다.", concepts: ["qubit-five-metrics"] },
+      { label: "02 지표를 숫자로", relation: "오류율을 문턱과 나누고 결맞음을 주기로 나눕니다.", concepts: ["gate-error-threshold-margin", "coherence-cycles-budget"] },
+      { label: "03 방식별 지도", relation: "여섯 방식의 큐비트 실체와 병목을 한 표에서 봅니다.", concepts: ["qubit-platform-tradeoffs"] },
+      { label: "04 시계와 위협", relation: "빠른 시계와 느린 시계가 소요 시간과 위협의 모양을 가릅니다.", concepts: ["fast-slow-clock-split"] },
+      { label: "05 기사 읽기", relation: "발표를 만났을 때 되물을 질문 순서로 정리합니다.", concepts: ["qubit-count-headline-questions"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "이온 장치의 2큐비트 게이트 오류 7.9×10⁻⁴는 문턱 1%의 몇 배 아래인가요?",
+        answerChecklist: ["10⁻² ÷ 7.9×10⁻⁴", "약 12.7배", "문턱은 표면 부호 기준 약 1%"],
+        sectionId: "metrics",
+        requiredConcepts: ["gate-error-threshold-margin"],
+      },
+      {
+        level: "basic",
+        question: "충실도 99.854%를 오류율로 바꾸고 문턱 1%와의 비를 구하세요.",
+        answerChecklist: ["100% − 99.854% = 0.146%", "1.46×10⁻³", "약 6.8배"],
+        sectionId: "metrics",
+        requiredConcepts: ["gate-error-threshold-margin"],
+      },
+      {
+        level: "basic",
+        question: "결맞음 12.6초이고 한 주기가 1 ms(가정)이면 결맞음 안에 주기가 몇 번 들어가나요?",
+        answerChecklist: ["12.6 ÷ 0.001", "12,600", "게이트 실험이 아닌 유지 시간의 측정이라는 한계"],
+        sectionId: "metrics",
+        requiredConcepts: ["coherence-cycles-budget"],
+      },
+      {
+        level: "basic",
+        question: "지표 다섯 개를 쓰고 기사 제목 큐비트 1,000개가 가리키는 것이 어느 것인지 말하세요.",
+        answerChecklist: ["오류율, 결맞음, 연결, 속도, 개수", "제목은 개수만 가리킴", "나머지 넷이 유지되는지는 본문이나 논문을 열어야 앎"],
+        sectionId: "metrics",
+        requiredConcepts: ["qubit-five-metrics"],
+      },
+      {
+        level: "basic",
+        question: "광자 방식의 융합 충실도 99.22%를 다른 방식의 게이트 충실도와 같은 표에 넣기 어려운 이유를 쓰세요.",
+        answerChecklist: ["손실을 뺀 수치", "광자는 손실이 지배적인 오류", "개수 지표가 잘 맞지 않음"],
+        sectionId: "platforms",
+        requiredConcepts: ["qubit-platform-tradeoffs"],
+      },
+      {
+        level: "basic",
+        question: "초전도 큐비트의 5 GHz가 약 0.24 K에 해당한다는 것이 왜 0.01 K 냉동기를 쓰는 이유가 되나요?",
+        answerChecklist: ["주변 열에너지가 큐비트 간격보다 충분히 작아야 함", "0.01 K는 0.24 K보다 훨씬 낮음", "열이 큐비트를 제멋대로 들뜨게 하는 것을 막음"],
+        sectionId: "platforms",
+        requiredConcepts: ["qubit-platform-tradeoffs"],
+      },
+      {
+        level: "advanced",
+        question: "빠른 시계에서 3일 걸리는 계산이 구조가 같은 느린 시계(주기 1,000배)에서 얼마나 걸리는지 구하고, 실제로 이만큼 늘지 않을 수 있는 이유를 쓰세요.",
+        answerChecklist: ["3일 × 1,000 = 3,000일, 약 8.2년", "느린 시계는 연결과 낮은 오류로 필요한 큐비트·주기를 줄임", "구조가 같다는 가정이 현실과 다름"],
+        sectionId: "clock",
+        requiredConcepts: ["fast-slow-clock-split"],
+      },
+      {
+        level: "advanced",
+        question: "실리콘 스핀 소자가 연산 충실도 99% 초과를 보고했다는 말에서 문턱 아래라고 결론 내릴 수 없는 이유를 쓰세요.",
+        answerChecklist: ["99% 초과는 오류 1% 미만이라는 문턱 근처의 하한 표현", "정확한 값은 초록에 없음", "2큐비트 소자 하나의 결과"],
+        sectionId: "platforms",
+        requiredConcepts: ["gate-error-threshold-margin", "qubit-platform-tradeoffs"],
+      },
+      {
+        level: "advanced",
+        question: "초전도 소자의 1.68 ms ÷ 1.1 µs와 원자 배열의 12.6 s ÷ 1 ms를 비교할 때 두 값에 붙여야 할 단서를 쓰세요.",
+        answerChecklist: ["서로 다른 장치의 값", "T1과 원자 배열의 결맞음은 다른 양", "원자 배열은 게이트 실험이 아님", "주기 1 ms는 가정"],
+        sectionId: "metrics",
+        requiredConcepts: ["coherence-cycles-budget"],
+      },
+      {
+        level: "advanced",
+        question: "큐비트 2,000개를 달성했다는 발표와 큐비트 100개 발표를 비교할 때 되물을 질문을 우선순위로 쓰세요.",
+        answerChecklist: ["전체 개수인지 함께 동작시킨 개수인지", "오류가 최고 쌍인지 칩 평균인지", "연결과 한 주기", "누가 어떤 조건에서 쟀는지와 재현 여부"],
+        sectionId: "reading",
+        requiredConcepts: ["qubit-count-headline-questions", "qubit-five-metrics"],
+      },
+    ],
+  },
+  "quantum/quantum-error-correction-surface-code": {
+    entryLevel: false,
+    entryNote:
+      "물리 오류 10⁻³과 목표 10⁻¹⁵의 12자릿수 차이에서 시작해, 3큐비트 반복 부호의 3p² 계산과 표면 부호 거리 63·7,937개 손계산을 따라가며 논리 큐비트 하나의 크기를 읽습니다.",
+    coreIdea:
+      "양자 정보는 복사할 수 없어서 얽힘으로 퍼뜨리고, 값 대신 이웃의 패리티만 재는 신드롬으로 오류 위치를 찾습니다. 비트와 위상 두 종류의 검사를 평면 체스판에 깐 것이 표면 부호이며, 물리 오류가 문턱 아래일 때 부호 거리를 2 늘릴 때마다 논리 오류가 Λ분의 1이 되고, 논리 큐비트 하나의 크기는 조건에 따라 수십에서 수천 개로 움직입니다.",
+    assumedKnowledge: [
+      { id: "quantum-amplitude-measurement", role: "측정이 상태를 깨는 규칙을 값 대신 패리티를 재는 이유로 재사용합니다. 복제 불가·CNOT 글(Q2, Q3)은 병합 전이라 대기." },
+      { id: "ecc-syndrome-secded", role: "고전 해밍 부호에서 신드롬이 오류 위치를 가리키는 방식을 양자 신드롬과 비교하는 출발점으로 씁니다." },
+      {
+        id: "no-cloning-theorem",
+        role: "Q2의 복제 불가 때문에 고전식 사본 투표가 안 된다는 출발점을 씁니다.",
+      },
+      {
+        id: "quantum-controlled-gates-connectivity",
+        role: "Q3의 제어 게이트가 검사 회로의 부품입니다.",
+      },
+      {
+        id: "gate-error-threshold-margin",
+        role: "Q11의 게이트 오류율과 문턱 여유가 억제 계수 Λ의 입력입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "qec-repetition-parity-syndrome", role: "α|000⟩+β|111⟩과 패리티 신드롬, 3p² 계산을 소개합니다." },
+      { id: "qec-bit-phase-two-error-types", role: "비트와 위상 뒤집힘을 따로 잡아야 하는 이유를 소개합니다." },
+      { id: "surface-code-lattice-checks", role: "체스판 격자와 2d²−1 큐비트, 켜진 검사의 짝짓기를 소개합니다." },
+      { id: "surface-code-distance-matching", role: "부호 거리 d와 오류 줄이 변에서 변까지 이어지는 조건을 소개합니다." },
+      { id: "qec-threshold-suppression-lambda", role: "문턱과 Λ, 문턱 위에서는 키울수록 나빠지는 한계를 소개합니다." },
+      { id: "logical-qubit-overhead-not-constant", role: "논리 큐비트 하나의 물리 큐비트 수가 24에서 7,937까지 움직임을 표로 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "qec-repetition-parity-syndrome",
+        sectionId: "syndrome",
+        intuition: "봉투를 열지 않고 두 봉투의 무게가 같은지만 저울로 달아 한 봉투가 바뀐 것을 알아내는 것과 같습니다.",
+        workedExample: "신드롬 (다름, 같음)이면 1번, (다름, 다름)이면 2번, (같음, 다름)이면 3번입니다. p=1%이면 실패 3p²(1−p)+p³ ≈ 0.03%입니다.",
+        boundary: "보조 큐비트·CNOT·측정의 오류는 계산에 넣지 않았고, 이 부호는 비트 뒤집힘만 잡습니다.",
+      },
+      {
+        id: "qec-bit-phase-two-error-types",
+        sectionId: "two-errors",
+        intuition: "글자 하나가 틀리는 것과 글자의 부호가 바뀌는 것은 다른 종류의 실수라 점검 방법도 다릅니다.",
+        workedExample: "α|000⟩+β|111⟩이 α|000⟩−β|111⟩이 되어도 이웃 비트는 여전히 같아 패리티가 0입니다. 아다마르로 기저를 바꾸면 같은 검사가 위상용이 됩니다.",
+        boundary: "이 글은 두 종류의 오류만 다루고 큐비트가 0·1 밖으로 새는 누설은 오류 모형 가정에서 제외합니다.",
+      },
+      {
+        id: "surface-code-lattice-checks",
+        sectionId: "lattice",
+        intuition: "바둑판의 교차점에는 데이터, 칸 안에는 검사원을 두고 이웃 사이에서만 신호를 주고받게 한 배치입니다.",
+        workedExample: "d=3이면 데이터 9개와 검사 8개로 17개, d=5면 49개, d=7이면 97개입니다.",
+        boundary: "논문 장치는 101큐비트로 97개보다 많습니다. 2d²−1은 격자 자체의 계산이고 통로 한 줄을 더하는 추정서는 2(d+1)²로 셉니다.",
+      },
+      {
+        id: "surface-code-distance-matching",
+        sectionId: "distance",
+        intuition: "도로의 한쪽 끝에서 반대쪽 끝까지 이어진 공사 구간이 생겨야 길이 막히는 것과 같습니다.",
+        workedExample: "d=3에서 오류 둘이 같은 줄에 겹치면 디코더가 셋째를 더해 줄을 완성하는 쪽이 더 짧아 보여 논리 오류가 됩니다. 그래서 d=3은 하나까지만 고칩니다.",
+        boundary: "오류가 독립·국소적이라는 모형에서의 설명이며 실제 디코더는 검사 변화를 시간 방향까지 포함해 짝짓습니다.",
+      },
+      {
+        id: "qec-threshold-suppression-lambda",
+        sectionId: "distance",
+        intuition: "합격선 아래에서만 연습 시간을 늘릴수록 점수가 오르고 합격선 위에서는 오히려 떨어집니다.",
+        workedExample: "Λ=2.14, 거리 7에서 0.143%이면 거리 9에서 0.143%÷2.14 ≈ 0.067%이고, 10⁻¹²까지 가려면 k≈28번 늘려 d=63입니다.",
+        boundary: "Λ=2.14는 2024년 한 초전도 실험의 저자 보고값이고 Λ가 일정하며 오류 바닥이 없다는 가정에서의 연장입니다.",
+        proofIdea: "물리 오류율이 문턱보다 낮으면 거리를 2 늘릴 때마다 논리 오류가 Λ≈p_th/p로 나뉘므로 이 비율이 1보다 큰 한 곱할수록 논리 오류가 줄어듭니다. 1보다 작으면 같은 곱셈이 반대로 오류를 키웁니다.",
+        counterexample: "문턱 위(Λ<1)에서는 부호를 키울수록 나빠지고, 오류가 독립·국소적이지 않거나 오류 바닥이 있으면 Λ가 일정하다는 연장(Λ=2.14로 d=63까지)이 깨집니다.",
+      },
+      {
+        id: "logical-qubit-overhead-not-constant",
+        sectionId: "overhead",
+        intuition: "같은 건물이라도 층고와 내진 기준이 달라지면 철골 양이 10배씩 달라지는 것과 같습니다.",
+        workedExample: "추정서의 가정은 d=25에서 1,352개, 실험 수준을 연장하면 d=63에서 7,937개로 약 5.9배입니다. 같은 추정서의 본문 합계는 논리 1,537개(표 5는 1,399개)에 물리 897,864개로 평균 약 584배입니다.",
+        boundary: "표의 qLDPC 24는 논문 초록의 288개로 12개이고 거리는 확인하지 못했습니다. 매직 상태 공장과 통로는 이 숫자에 들어 있지 않습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 왜 부호가 필요한가", relation: "물리 오류와 목표 사이 12자릿수 차이를 봅니다.", concepts: ["qec-repetition-parity-syndrome"] },
+      { label: "02 위상까지 잡기", relation: "비트용 검사만으로 못 보는 위상 뒤집힘과 두 검사의 필요를 봅니다.", concepts: ["qec-bit-phase-two-error-types"] },
+      { label: "03 평면에 깔기", relation: "이웃 게이트만 쓰는 체스판 격자와 오류 줄의 짝짓기를 봅니다.", concepts: ["surface-code-lattice-checks", "surface-code-distance-matching"] },
+      { label: "04 얼마나 키워야 하나", relation: "문턱, Λ, 논리 큐비트 하나의 크기를 손계산으로 봅니다.", concepts: ["qec-threshold-suppression-lambda", "logical-qubit-overhead-not-constant"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "물리 오류 p=1%일 때 3큐비트 반복 부호가 잘못 고칠 확률을 구하고 고치지 않을 때와 비교하세요.",
+        answerChecklist: ["3p²(1−p)+p³", "약 2.98×10⁻⁴ = 0.03%", "원래 1%의 약 33분의 1"],
+        sectionId: "syndrome",
+        requiredConcepts: ["qec-repetition-parity-syndrome"],
+      },
+      {
+        level: "basic",
+        question: "신드롬 (보조1, 보조2)가 (같음, 다름)일 때 뒤집힌 큐비트는 어느 것인가요?",
+        answerChecklist: ["3번 데이터", "보조1은 1·2가 같음, 보조2는 2·3이 다름", "2번이면 둘 다 다름이어야 함"],
+        sectionId: "syndrome",
+        requiredConcepts: ["qec-repetition-parity-syndrome"],
+      },
+      {
+        level: "basic",
+        question: "패리티를 재도 α와 β가 새지 않는 이유를 000과 111의 두 덩어리로 설명하세요.",
+        answerChecklist: ["두 덩어리 모두 이웃이 같아 답이 0", "같은 답은 어느 덩어리인지 알려 주지 않음", "중첩이 깨지지 않음"],
+        sectionId: "syndrome",
+        requiredConcepts: ["qec-repetition-parity-syndrome"],
+      },
+      {
+        level: "basic",
+        question: "표면 부호 d=3, 5, 7의 물리 큐비트 수를 2d²−1로 계산하세요.",
+        answerChecklist: ["17", "49", "97"],
+        sectionId: "lattice",
+        requiredConcepts: ["surface-code-lattice-checks"],
+      },
+      {
+        level: "basic",
+        question: "위상 뒤집힘이 3큐비트 비트 반복 부호의 검사에 보이지 않는 이유를 쓰세요.",
+        answerChecklist: ["α|000⟩−β|111⟩로 부호만 바뀜", "두 덩어리 모두 이웃 비트가 같아 패리티 0", "그래서 +와 −의 기저에서 위상용 검사를 따로 둠"],
+        sectionId: "two-errors",
+        requiredConcepts: ["qec-bit-phase-two-error-types"],
+      },
+      {
+        level: "basic",
+        question: "거리 7에서 0.143%, Λ=2.14일 때 거리 9의 논리 오류를 구하세요.",
+        answerChecklist: ["0.143% ÷ 2.14", "약 0.067%", "Λ가 일정하다는 가정"],
+        sectionId: "distance",
+        requiredConcepts: ["qec-threshold-suppression-lambda"],
+      },
+      {
+        level: "advanced",
+        question: "Λ=2.14, 거리 7에서 0.143%일 때 목표 10⁻¹²에 필요한 거리와 논리 큐비트 하나의 물리 큐비트 수를 구하세요.",
+        answerChecklist: ["2.14^k = 1.43×10⁹, k≈28", "d = 7+56 = 63", "2×63²−1 = 7,937"],
+        sectionId: "distance",
+        requiredConcepts: ["qec-threshold-suppression-lambda", "logical-qubit-overhead-not-constant"],
+      },
+      {
+        level: "advanced",
+        question: "7,937과 추정서의 1,352는 왜 약 5.9배 차이가 나고, 목표가 더 엄격한 쪽이 큐비트를 덜 쓰는 이유는 무엇인가요?",
+        answerChecklist: ["7,937 ÷ 1,352 ≈ 5.9", "물리 오류 10⁻³ 가정이 Λ를 키움", "같은 목표에 필요한 거리가 짧아져 큐비트가 거리의 제곱으로 줄어듦"],
+        sectionId: "overhead",
+        requiredConcepts: ["logical-qubit-overhead-not-constant", "qec-threshold-suppression-lambda"],
+      },
+      {
+        level: "advanced",
+        question: "논리 큐비트 1,000개가 물리 1,000개라는 상수가 틀린 이유를 표의 두 행으로 보이세요.",
+        answerChecklist: ["7,937과 1,352는 약 6배", "qLDPC 24와 표면 부호 7,937은 자릿수가 다름", "물리 오류율·목표·부호 계열을 밝혀야 함"],
+        sectionId: "misreading",
+        requiredConcepts: ["logical-qubit-overhead-not-constant"],
+      },
+      {
+        level: "advanced",
+        question: "문턱 위에서 격자를 키우면 논리 오류가 커지는 이유와, 문턱 정리가 의존하는 가정을 쓰세요.",
+        answerChecklist: ["틀릴 부품이 늘기만 함", "Λ가 1보다 작음", "오류가 독립이고 국소적이라는 가정", "한꺼번에 오는 오류·누설·드리프트가 이 가정을 깸"],
+        sectionId: "misreading",
+        requiredConcepts: ["qec-threshold-suppression-lambda"],
+      },
+    ],
+  },
+  "quantum/fault-tolerant-gates-magic-states-decoders": {
+    entryLevel: false,
+    entryNote:
+      "논리 큐비트 1,537개와 Toffoli 65억 개라는 추정서의 표 한 줄에서 시작해, 공동 패리티 손계산, 15대1 증류 두 번, 공장 4개 계산, 디코더가 10% 느릴 때의 대기열을 따라가며 부호 위에서 계산하는 법을 읽습니다.",
+    coreIdea:
+      "부호 안의 큐비트에는 패치 사이 공동 패리티를 재는 격자 수술과 같은 자리끼리의 횡단 게이트만 걸 수 있고, T는 따로 만든 매직 상태를 소비해 얻습니다. 상태의 품질은 증류나 재배로 올리며 공장의 출력이 계산 속도의 상한이고, 신드롬을 해석하는 디코더는 처리율이 생성률 이상이고 분기마다 반응 시간을 견뎌야 합니다.",
+    assumedKnowledge: [
+      { id: "surface-code-lattice-checks", role: "패치가 d×d 격자와 체스판 검사로 이루어진 구조를 격자 수술이 합치고 가르는 대상으로 씁니다. Q15, 병합 전이라 대기." },
+      { id: "qec-threshold-suppression-lambda", role: "거리와 Λ가 정한 논리 오류를 공장 출력의 목표 품질과 맞춰 읽습니다. Q15, 대기." },
+      { id: "clifford-t-gate-set", role: "횡단 게이트로 되는 Clifford와 안 되는 T의 구분을 전제로 합니다. Q3, 대기." },
+      { id: "quantum-controlled-gates-connectivity", role: "CNOT이 제어 큐비트가 표적을 뒤집는 연산이라는 이해를 소비 회로에 씁니다. Q3, 대기." },
+      { id: "fast-slow-clock-split", role: "주기 1 µs와 1 ms 방식의 차이가 디코더 예산을 바꾼다는 이해를 씁니다. Q11, 대기." },
+    ],
+    introducedHere: [
+      { id: "ftqc-lattice-surgery-joint-parity", role: "패치를 붙였다 떼며 공동 패리티를 재는 방법과 손계산을 소개합니다." },
+      { id: "ftqc-transversal-gate-limit", role: "횡단 게이트의 장점과 T를 못 만드는 벽을 소개합니다." },
+      { id: "magic-state-gate-teleportation", role: "T를 매직 상태로 옮기는 회로와 S 보정을 소개합니다." },
+      { id: "magic-state-distillation-cultivation", role: "증류의 3승 억제 계산과 재배의 지수 약 5.6 읽기를 소개합니다." },
+      { id: "magic-state-factory-throughput", role: "공장 수를 연산 수와 시간에서 구하는 계산을 소개합니다." },
+      { id: "qec-decoder-backlog-reaction-time", role: "처리율 조건, 대기열, 반응 시간의 직렬 하한 계산을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "ftqc-lattice-surgery-joint-parity",
+        sectionId: "surgery",
+        intuition: "두 방 사이의 벽을 잠시 열어 두 방의 합이 짝수인지만 확인하고 닫는 것과 같아 각 방의 값은 모릅니다.",
+        workedExample: "|+⟩|+⟩에서 Z 패리티가 같음이면 (|00⟩+|11⟩)/√2, 다름이면 (|01⟩+|10⟩)/√2가 남고, 거리 25·주기 1 µs면 약 25 µs입니다.",
+        boundary: "CNOT 전체는 보조 패치와 측정 순서가 더 필요하고 25 µs는 이 글의 근사입니다.",
+      },
+      {
+        id: "ftqc-transversal-gate-limit",
+        sectionId: "wall",
+        intuition: "두 줄로 선 사람들이 같은 자리끼리만 악수하면 한 사람의 실수가 옆줄로 번지지 않지만 그것만으로는 모든 동작을 만들 수 없습니다.",
+        workedExample: "횡단 게이트는 한 주기에 끝나지만 Clifford 일부만 되고 T는 안 되므로 Toffoli가 있는 Shor 회로는 이 벽을 넘어야 합니다.",
+        boundary: "범용 집합을 한 부호의 횡단 게이트만으로 이룰 수 없다는 정리의 원문은 이 글이 열어 확인하지 못했습니다.",
+      },
+      {
+        id: "magic-state-gate-teleportation",
+        sectionId: "consume",
+        intuition: "T를 걸어 둔 도장 틀을 미리 만들어 두고 필요할 때 찍어 쓰며 틀은 한 번 쓰면 사라지는 것과 같습니다.",
+        workedExample: "a|0⟩+b|1⟩과 매직 상태에 CNOT 후 표적을 재면 결과 0은 a|0⟩+e^(iπ/4)b|1⟩, 결과 1은 S 하나로 같은 T를 얻어 평균 절반만 보정합니다.",
+        boundary: "Toffoli를 얻는 매직 상태 구성은 이 글이 확인하지 못했습니다.",
+      },
+      {
+        id: "magic-state-distillation-cultivation",
+        sectionId: "distill",
+        intuition: "품질이 낮은 재료 15개를 시험해 합격한 한 개만 쓰는 공정이고 재배는 작은 화분에서 검사하며 키우는 방식입니다.",
+        workedExample: "10⁻³ → 35×10⁻⁹ = 3.5×10⁻⁸ → 약 1.5×10⁻²¹이고 원료는 15×15 = 225개입니다. 재배는 10⁻³에서 2×10⁻⁹, 5×10⁻⁴에서 4×10⁻¹¹로 50배, 지수 약 5.6입니다.",
+        boundary: "계수 35는 교과서 값으로 원문을 열어 확인하지 못했고 증류 회로 자체의 오류는 넣지 않았습니다.",
+      },
+      {
+        id: "magic-state-factory-throughput",
+        sectionId: "factory",
+        intuition: "공장의 출력이 식당 주방의 접시 수와 같아 손님이 아무리 빨리 먹어도 접시가 나오는 속도 이상으로 서빙되지 않습니다.",
+        workedExample: "6.5×10⁹ ÷ 43,452초 ≈ 1.5×10⁵개/초이고 공장 하나가 25 µs마다 하나(가정, 4만 개/초)이면 3.7 → 4개입니다.",
+        boundary: "공장 출력과 Toffoli당 상태 수는 설계마다 다르고 논문의 공장 개수는 읽지 않았습니다.",
+      },
+      {
+        id: "qec-decoder-backlog-reaction-time",
+        sectionId: "decoder",
+        intuition: "우편물이 들어오는 속도보다 분류가 조금만 느려도 우편함이 끝없이 불고, 분류 결과를 기다려야 배달이 시작되면 기다림이 곱해집니다.",
+        workedExample: "생성 1.0 µs, 처리 1.1 µs면 100만 주기 뒤 90,909주기분이 쌓이고, 6.5×10⁹ × 10 µs = 65,000초는 12.07시간(43,452초)보다 길어 분기가 겹쳐야 합니다.",
+        boundary: "장난감 모형이며 실제 디코더는 시간 창을 나눠 병렬로 처리합니다. 63 µs(거리 5)와 10 µs(추정서, 거리 25)는 조건이 달라 같은 줄에 두지 않습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 부호 안의 연산", relation: "수술로 연산을 만들고 횡단 게이트의 한계에서 T의 벽을 봅니다.", concepts: ["ftqc-lattice-surgery-joint-parity", "ftqc-transversal-gate-limit"] },
+      { label: "02 T를 만드는 재료", relation: "매직 상태 소비와 증류·재배로 품질을 올립니다.", concepts: ["magic-state-gate-teleportation", "magic-state-distillation-cultivation"] },
+      { label: "03 속도의 한계", relation: "공장 출력과 디코더·반응 시간이 계산 속도를 정합니다.", concepts: ["magic-state-factory-throughput", "qec-decoder-backlog-reaction-time"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "두 논리 큐비트가 |+⟩|+⟩일 때 Z 패리티를 재서 같음이 나오면 남는 상태는 무엇인가요?",
+        answerChecklist: ["|00⟩과 |11⟩만 남김", "(|00⟩+|11⟩)/√2", "값 각각은 읽지 않음"],
+        sectionId: "surgery",
+        requiredConcepts: ["ftqc-lattice-surgery-joint-parity"],
+      },
+      {
+        level: "basic",
+        question: "표면 부호에서 횡단 게이트로 T를 만들 수 없을 때 부호 안에서 T를 얻는 방법의 이름과 한 줄 요지를 쓰세요.",
+        answerChecklist: ["매직 상태를 미리 만들어 소비", "부호 안에는 Clifford와 측정만 걺", "상태 하나가 소모됨"],
+        sectionId: "consume",
+        requiredConcepts: ["magic-state-gate-teleportation", "ftqc-transversal-gate-limit"],
+      },
+      {
+        level: "basic",
+        question: "매직 상태 소비에서 표적 측정 결과가 1이면 무엇을 하나요?",
+        answerChecklist: ["T†가 걸린 상태가 됨", "S 게이트(Clifford) 하나로 보정", "결과가 0이면 보정 없음, 확률은 반반"],
+        sectionId: "consume",
+        requiredConcepts: ["magic-state-gate-teleportation"],
+      },
+      {
+        level: "basic",
+        question: "15대1 증류를 한 번 하면 오류 10⁻³은 얼마가 되고 원료는 몇 개 쓰나요? (계수 35는 설명용)",
+        answerChecklist: ["35×(10⁻³)³ = 3.5×10⁻⁸", "원료 15개", "두 번이면 225개"],
+        sectionId: "distill",
+        requiredConcepts: ["magic-state-distillation-cultivation"],
+      },
+      {
+        level: "basic",
+        question: "Toffoli 6.5×10⁹개를 43,452초에 끝낼 때 필요한 공급률과, 공장이 25 µs마다 하나일 때 필요한 공장 수를 구하세요.",
+        answerChecklist: ["약 1.5×10⁵개/초", "공장 하나 4만 개/초", "3.7 → 4개"],
+        sectionId: "factory",
+        requiredConcepts: ["magic-state-factory-throughput"],
+      },
+      {
+        level: "basic",
+        question: "디코더가 신드롬 생성보다 10% 느리면 100만 주기 뒤 얼마나 쌓이나요?",
+        answerChecklist: ["100만 × (1 − 1.0/1.1)", "약 90,909주기분", "처리율이 생성률 이상이어야 함"],
+        sectionId: "decoder",
+        requiredConcepts: ["qec-decoder-backlog-reaction-time"],
+      },
+      {
+        level: "advanced",
+        question: "격자 수술과 횡단 게이트의 장단을 속도, 연결 조건, 한계로 비교하세요.",
+        answerChecklist: ["수술은 약 d 주기로 느리나 평면 이웃만 필요", "횡단은 한 주기이나 블록을 겹쳐야 함", "둘 다 T는 못 만듦"],
+        sectionId: "wall",
+        requiredConcepts: ["ftqc-lattice-surgery-joint-parity", "ftqc-transversal-gate-limit"],
+      },
+      {
+        level: "advanced",
+        question: "재배의 두 점(10⁻³에서 2×10⁻⁹, 5×10⁻⁴에서 4×10⁻¹¹)에서 지수를 구하고 증류와 비교하세요. 이 비교의 한계도 쓰세요.",
+        answerChecklist: ["비율 50, 2^k = 50, k ≈ 5.6", "증류는 3제곱", "두 점뿐이고 조건이 다름"],
+        sectionId: "distill",
+        requiredConcepts: ["magic-state-distillation-cultivation"],
+      },
+      {
+        level: "advanced",
+        question: "공장을 줄이면 큐비트와 시간이 어떻게 바뀌는지, 24시간으로 늘렸을 때 25 µs 공장이 몇 개 필요한지 계산하세요.",
+        answerChecklist: ["큐비트 감소, 시간 증가", "86,400초, 초당 약 7.5×10⁴개", "2개"],
+        sectionId: "factory",
+        requiredConcepts: ["magic-state-factory-throughput"],
+      },
+      {
+        level: "advanced",
+        question: "Toffoli 6.5×10⁹개를 하나씩 10 µs 반응 시간을 기다리며 하면 걸리는 시간을 구하고, 12.07시간과 비교해 추정서가 무엇을 가정하는지 쓰세요.",
+        answerChecklist: ["65,000초 ≈ 18.1시간", "12.07시간이 더 짧음", "분기가 겹쳐 진행된다는 가정", "디코더 처리율과 지연이 시간의 숨은 가정"],
+        sectionId: "reaction",
+        requiredConcepts: ["qec-decoder-backlog-reaction-time"],
+      },
+    ],
+  },
+  "quantum/reading-quantum-resource-estimates": {
+    entryLevel: false,
+    entryNote:
+      "2,000만, 100만 미만, 10만 미만이라는 헤드라인에서 시작해, 897,864를 세 줄 덧셈으로 따라가고 큐비트·시간의 곱을 계산하며 새 추정서를 읽는 질문 다섯을 얻습니다.",
+    coreIdea:
+      "추정서의 숫자는 알고리즘, 오류 정정, 하드웨어 가정 세 층으로 읽어야 하고, 2019년에서 2026년까지 큐비트는 줄었지만 시간이 늘어 큐비트·시간의 곱은 같은 자릿수입니다. 가정이 다른 추정은 같은 열로 비교하지 않으며, 만나는 해를 모를 때는 연도 대신 X+Y>Z로 키 교환부터 옮기는 순서를 정합니다.",
+    assumedKnowledge: [
+      { id: "logical-qubit-overhead-not-constant", role: "논리 큐비트 하나가 1,352개와 430개로 다른 이유를 합산에 그대로 씁니다. Q15, 대기." },
+      { id: "shor-resource-estimate-toffoli-table", role: "Toffoli 수 표를 알고 있다고 두고 이 글은 물리 환산과 변천을 다룹니다. Q7, 대기." },
+      { id: "qubit-count-headline-questions", role: "큐비트 개수 발표를 되묻는 질문 순서를 추정서 숫자로 확장합니다. Q11, 대기." },
+      { id: "quantum-logical-physical-resource-boundary", role: "논리 자원과 물리 장치의 구분을 위험 글 9절에서 가져옵니다." },
+      { id: "magic-state-factory-throughput", role: "공장 수가 시간과 큐비트를 맞바꾼다는 이해를 변천 읽기에 씁니다. Q16, 같은 묶음." },
+      { id: "qec-decoder-backlog-reaction-time", role: "디코더가 시간 가정에 숨은 조건임을 가정 비교에 씁니다. Q16, 같은 묶음." },
+    ],
+    introducedHere: [
+      { id: "resource-estimate-three-layers", role: "알고리즘·오류 정정·하드웨어 가정 세 층으로 추정서를 읽는 법을 소개합니다." },
+      { id: "rsa-2025-estimate-physical-qubit-sum", role: "550,400+177,112+170,352 = 897,864를 소개합니다." },
+      { id: "resource-estimate-qubit-time-product", role: "큐비트와 시간의 곱으로 변천을 읽는 계산을 소개합니다." },
+      { id: "resource-estimate-assumption-mismatch", role: "가정이 다른 추정과 디코더를 뺀 추정을 합치지 않는 이유를 소개합니다." },
+      { id: "resource-requirement-vs-device-gap", role: "필요량과 공개 장치를 자릿수로 견주는 법과 한계를 소개합니다." },
+      { id: "migration-inequality-x-plus-y-over-z", role: "X+Y>Z로 전환 순서를 정하는 규칙을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "resource-estimate-three-layers",
+        sectionId: "layers",
+        intuition: "건물 견적서가 설계 도면, 시공 방식, 현장 조건으로 나뉘어 어느 항목에서 가격이 줄었는지 따로 따지는 것과 같습니다.",
+        workedExample: "2025년 추정서는 논리 1,537개·Toffoli 65억(알고리즘), 거리 25·1,352와 430(오류 정정), 0.1%·1 µs·10 µs(가정)로 읽힙니다.",
+        boundary: "세 층 구분은 읽기 도구이고 층 사이에 서로 영향을 주는 선택(공장 수 등)이 있어 완전히 독립이 아닙니다.",
+      },
+      {
+        id: "rsa-2025-estimate-physical-qubit-sum",
+        sectionId: "walk",
+        intuition: "창고가 반이 넘게 쉬는 물건으로 차 있고 일하는 사람은 일부인 공장 평면도를 더하는 것과 같습니다.",
+        workedExample: "1,280×430 = 550,400, 131×1,352 = 177,112, 7×18×1,352 = 170,352, 합 897,864, 논리 1,537개로 평균 584개입니다.",
+        boundary: "논문 표에는 1,399, 본문에는 활성 최댓값 1,409와 합계 1,537이 있고 차이를 설명한 문장은 읽지 못했습니다. 12.07시간×9.2회가 4.96일과 맞지 않는 이유도 확인하지 못했습니다.",
+      },
+      {
+        id: "resource-estimate-qubit-time-product",
+        sectionId: "causes",
+        intuition: "일꾼을 20분의 1로 줄이고 15배 오래 일하게 하면 연인원은 크게 줄지 않는 것과 같습니다.",
+        workedExample: "2019: 2×10⁷×8 = 1.6×10⁸, 2025: 897,864×119.04 ≈ 1.07×10⁸(1.5배 감소), 2026-02 상한: 10⁵×720 = 7.2×10⁷.",
+        boundary: "2026-02의 10만 미만은 상한이고 2019의 값은 약이라 자릿수 비교용이며, 큐비트와 시간 중 어느 쪽이 비싼지는 장치에 따라 다릅니다.",
+      },
+      {
+        id: "resource-estimate-assumption-mismatch",
+        sectionId: "mixed",
+        intuition: "자동차 연비를 도심과 고속도로, 서로 다른 연료로 잰 값을 한 표에 섞으면 읽을 수 없는 것과 같습니다.",
+        workedExample: "2026-02는 1 ms·10⁻⁴·세 달(81개 처리 장치, 약 100만)과 1 µs·10⁻³·한 달 두 구성이 같은 논문에 있고, 디코더는 범위 밖입니다. 2026-05는 측정 1 ms에 벨 쌍 10⁵개/초입니다.",
+        boundary: "이 글은 2026-02 논문의 뒷부분 약 48,000자와 2026-05, 2026-11 논문의 본문을 읽지 않았습니다.",
+      },
+      {
+        id: "resource-requirement-vs-device-gap",
+        sectionId: "gap",
+        intuition: "어느 마라톤 코스의 거리와 지금 달릴 수 있는 거리를 견주되 속도와 지형이 다른 기록임을 밝히는 비교입니다.",
+        workedExample: "0.143% 대 10⁻¹⁵는 1.4×10¹²배, 5×10⁻⁶ 대 10⁻¹⁵는 5×10⁹배이고, 목표가 논리 큐비트라면 2029년은 큐비트 7.7배·게이트 65배 모자랍니다.",
+        boundary: "보관 실험의 오류율은 계산의 오류율이 아니고 공급자 큐비트가 논리인지는 확인하지 못했으며 게이트와 Toffoli는 같은 단위가 아닙니다.",
+      },
+      {
+        id: "migration-inequality-x-plus-y-over-z",
+        sectionId: "deadline",
+        intuition: "보관해야 하는 기간과 이사하는 기간의 합이 건물이 철거되는 날까지보다 길면 이미 늦습니다.",
+        workedExample: "X=15, Y=3이면 합 18이라 Z=12이면 6년 늦고 Z=20이면 2년 여유이며, 서명은 X≈0이라 수명 10년이어도 Z=12면 여유입니다.",
+        boundary: "숫자는 모두 설명용이며 실제 X·Y·Z가 아닙니다. 국가 기관의 전환 시한은 이 글이 열어 확인하지 못했습니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 한 추정서를 읽기", relation: "세 층으로 나눠 897,864를 손으로 따라갑니다.", concepts: ["resource-estimate-three-layers", "rsa-2025-estimate-physical-qubit-sum"] },
+      { label: "02 변천을 읽기", relation: "큐비트와 시간의 곱, 가정의 불일치를 읽습니다.", concepts: ["resource-estimate-qubit-time-product", "resource-estimate-assumption-mismatch"] },
+      { label: "03 간격과 순서", relation: "필요량과 장치의 간격을 보고 X+Y>Z로 순서를 정합니다.", concepts: ["resource-requirement-vs-device-gap", "migration-inequality-x-plus-y-over-z"] },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "추정서의 세 층 이름과 각 층이 내놓는 숫자를 쓰세요.",
+        answerChecklist: ["알고리즘: 논리 큐비트와 Toffoli", "오류 정정: 부호·거리·공장·배치로 물리 큐비트", "하드웨어 가정: 물리 오류·주기·반응·연결로 시간"],
+        sectionId: "layers",
+        requiredConcepts: ["resource-estimate-three-layers"],
+      },
+      {
+        level: "basic",
+        question: "2025년 추정서의 물리 큐비트 합계를 세 항으로 계산하세요.",
+        answerChecklist: ["1,280×430 = 550,400", "131×1,352 = 177,112", "7×18×1,352 = 170,352", "합 897,864"],
+        sectionId: "walk",
+        requiredConcepts: ["rsa-2025-estimate-physical-qubit-sum"],
+      },
+      {
+        level: "basic",
+        question: "합계에서 쉬는 입력이 차지하는 비율과 논리 큐비트 평균 물리 개수를 구하세요.",
+        answerChecklist: ["550,400÷897,864 ≈ 61%", "논리 1,537개", "평균 약 584개"],
+        sectionId: "walk",
+        requiredConcepts: ["rsa-2025-estimate-physical-qubit-sum"],
+      },
+      {
+        level: "basic",
+        question: "2019년(약 2,000만, 8시간)과 2025년(897,864, 4.96일)의 큐비트·시간 곱과 비를 구하세요.",
+        answerChecklist: ["1.6×10⁸", "897,864×119.04 ≈ 1.07×10⁸", "비는 약 1.5배"],
+        sectionId: "causes",
+        requiredConcepts: ["resource-estimate-qubit-time-product"],
+      },
+      {
+        level: "basic",
+        question: "세 추정서가 공통으로 쓴 하드웨어 가정 셋을 쓰세요.",
+        answerChecklist: ["물리 오류 0.1%", "주기 1 마이크로초", "반응 시간 10 마이크로초(평면 이웃 연결)"],
+        sectionId: "layers",
+        requiredConcepts: ["resource-estimate-three-layers"],
+      },
+      {
+        level: "basic",
+        question: "X=10, Y=5, Z=20이면 전환은 늦었나요, 여유는 얼마인가요?",
+        answerChecklist: ["X+Y = 15", "15 < 20이므로 늦지 않음", "5년 여유"],
+        sectionId: "deadline",
+        requiredConcepts: ["migration-inequality-x-plus-y-over-z"],
+      },
+      {
+        level: "advanced",
+        question: "2025년 추정서에서 쉬는 입력을 일반 패치로 두면 합계와 배수를 구하세요.",
+        answerChecklist: ["1,280×1,352 = 1,730,560", "합계 약 2,078,024", "약 2.3배"],
+        sectionId: "walk",
+        requiredConcepts: ["rsa-2025-estimate-physical-qubit-sum"],
+      },
+      {
+        level: "advanced",
+        question: "큐비트를 반으로 줄이고 시간을 세 배로 늘린 새 추정서가 개선인지 판단하는 방법을 쓰세요.",
+        answerChecklist: ["큐비트·시간이 1.5배 늘어남", "큐비트와 시간 중 무엇이 비싼지에 따라 다름", "하드웨어 가정이 같은지 확인"],
+        sectionId: "causes",
+        requiredConcepts: ["resource-estimate-qubit-time-product"],
+      },
+      {
+        level: "advanced",
+        question: "2026-02의 10만 미만 추정과 2025년 897,864를 표 한 줄에서 비교할 때 빠지는 조건 둘을 쓰세요.",
+        answerChecklist: ["실시간 디코더가 범위 밖", "부호가 표면 부호 대 qLDPC로 다르고 실험 실증이 다름", "시간 한 달 대 4.96일"],
+        sectionId: "mixed",
+        requiredConcepts: ["resource-estimate-assumption-mismatch"],
+      },
+      {
+        level: "advanced",
+        question: "필요량과 실험의 논리 오류 간격을 자릿수로 쓰고 이 비교가 약한 이유를 쓰세요.",
+        answerChecklist: ["0.143%와 10⁻¹⁵는 1.4×10¹²배", "5×10⁻⁶과는 5×10⁹배", "보관 실험이고 장치가 다르며 공급자 큐비트가 논리인지 미확인"],
+        sectionId: "gap",
+        requiredConcepts: ["resource-requirement-vs-device-gap"],
+      },
+    ],
+  },
+  "crypto/pqc-standards-map-and-families": {
+    entryLevel: false,
+    entryNote:
+      "NIST 페이지의 열 개가 넘는 이름 앞에서 지금 쓸 것과 기다릴 것을 가리는 장면에서 시작해, 2026-12-24 상태 표와 키·서명 바이트 합 계산, 격자 정리문에 ML-KEM-768을 넣는 손계산까지 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "양자내성 이름들은 최종·개발 중·후보로 상태가 다르고 표준·프로토콜·제품·인증은 서로 다른 시점이며, 계열은 기대는 어려운 문제의 종류로 갈려 그 모양이 키·서명의 크기를 정합니다. 표준이 된 서명 중 둘 다 작은 것은 없습니다. 새 격자 결과는 점근 결과라 ML-KEM-768에 대입하면 지수가 목표의 2,187배이고, 그래도 하이브리드와 교체 가능성과 다른 가정이라는 대비는 유지합니다.",
+    assumedKnowledge: [
+      { id: "quantum-logical-physical-resource-boundary", role: "왜 양자컴퓨터가 위협이고 얼마나 가까운지를 가늠하는 경계를 전환 일정을 읽는 배경으로 재사용합니다." },
+      { id: "ml-kem-noise-cancellation", role: "오류 섞인 방정식에서 비밀을 상쇄하는 격자 KEM의 동작을 계열 비교의 기준으로 재사용합니다." },
+      { id: "post-quantum-signature-deployment", role: "서명 형식·권한 경로와 표준 상태를 구분하는 판단을 표준·제품·인증 시점 구분으로 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "pqc-standards-status-map", role: "2026-12 기준 최종·개발 중·후보의 상태 표와 IR 8547의 2030·2035 기한을 소개합니다." },
+      { id: "pqc-standard-product-validation-timing", role: "FIPS·RFC·제품 지원·검증 모듈이 서로 다른 시점이라는 구분을 소개합니다." },
+      { id: "pqc-assumption-families", role: "격자·해시·부호·다변수·아이소제니·MPC 계열이 기대는 문제를 한 줄씩 소개합니다." },
+      { id: "pqc-key-signature-size-tradeoff", role: "공개키와 서명 또는 암호문의 바이트 합으로 계열을 비교합니다." },
+      { id: "asymptotic-vs-concrete-security-reading", role: "점근 정리를 ML-KEM-768에 대입해 위협 여부를 가리는 손계산을 소개합니다." },
+      { id: "pqc-hedge-hybrid-agility-diverse-assumptions", role: "하이브리드·교체 가능성·다른 가정이라는 세 대비를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "pqc-standards-status-map",
+        sectionId: "map",
+        intuition: "같은 선반에 진열된 상품도 판매 중, 입고 예정, 시제품이 섞여 있으니 이름보다 라벨을 먼저 읽는 일입니다.",
+        workedExample: "ML-KEM·ML-DSA·SLH-DSA는 2024-08 최종, HQC는 2025년 선정 후 FIPS 개발 중, FN-DSA는 개발 중, 추가 서명 아홉 종은 후보이며 IR 8547(2026-10-27)은 2030 사용 자제·2035 금지입니다.",
+        boundary: "상태와 날짜는 2026-12-24에 연 문서 기준이며 빨리 바뀝니다. 한국·유럽 표준은 표에 넣지 못했습니다.",
+      },
+      {
+        id: "pqc-standard-product-validation-timing",
+        sectionId: "states",
+        intuition: "레시피가 나온 날, 식당 메뉴에 오른 날, 위생 인증을 받은 날이 다른 것과 같습니다.",
+        workedExample: "ML-KEM은 FIPS 203(2024-08), X.509용 RFC 9935(2026-03), TLS 하이브리드 RFC 10024(2026-08)로 알고리즘에서 프로토콜까지 2년 걸렸습니다.",
+        boundary: "제품 지원 현황과 FIPS 140 검증 모듈 수는 확인하지 못했습니다. IR 8547은 하이브리드를 검증에서 수용하겠다고만 적습니다.",
+      },
+      {
+        id: "pqc-assumption-families",
+        sectionId: "families",
+        intuition: "자물쇠를 한 회사 것만 쓰지 않고 구조가 다른 자물쇠를 나눠 달아 두는 분산입니다.",
+        workedExample: "격자는 오류 섞인 연립방정식, 해시는 해시의 역상, 부호는 구조 모르는 부호의 디코딩, 다변수는 이차 연립방정식, 아이소제니는 곡선 사이 사상입니다.",
+        boundary: "표의 '무엇이 커지나'는 계열의 일반적 특징이며 후보마다 다릅니다. 다변수 후보별 크기는 확인하지 못했습니다.",
+      },
+      {
+        id: "pqc-key-signature-size-tradeoff",
+        sectionId: "sizes",
+        intuition: "택배 상자의 크기가 계열마다 달라서 같은 트럭에 몇 개 싣는지가 달라지는 것과 같습니다.",
+        workedExample: "Ed25519 32+64 = 96, ML-DSA-44 1,312+2,420 = 3,732(약 38.9배), SLH-DSA-128s 32+7,856 = 7,888(약 82.2배), SQIsign 83+200 = 283(약 2.9배).",
+        boundary: "보안 수준이 같지 않은 알고리즘의 대략 비교이고 프로토콜 헤더와 인코딩은 넣지 않았습니다. Ed25519 크기는 잘 알려진 값입니다.",
+      },
+      {
+        id: "asymptotic-vs-concrete-security-reading",
+        sectionId: "lattice",
+        intuition: "'지구가 충분히 크면 이 속도로 도착한다'는 주장에 우리 동네 거리를 넣어 보는 일입니다.",
+        workedExample: "3⁸ × 8² = 419,904, 419,904 ÷ 192 = 2,187배이고, 모듈러스 하한 11 × 3 × 1 × 256 = 8,448이 q = 3,329보다 크며 예외 비율 2^(−256/720)은 약 0.78입니다.",
+        boundary: "정리문의 noise와 ForAllButFraction 정의는 저장소 페이지에 없어 식에 값을 넣기만 했고 논문 본문과 독립 검토는 읽지 못했습니다.",
+      },
+      {
+        id: "pqc-hedge-hybrid-agility-diverse-assumptions",
+        sectionId: "lattice",
+        intuition: "건물이 무너진 것은 아니지만 지진 대비로 기둥을 이중으로 세우고 설계를 바꿀 수 있게 둡니다.",
+        workedExample: "IR 8547은 하이브리드를 한쪽이 약해져도 안전하도록 설계하고 결함에 대한 방어로 쓰인다고 설명하며, HQC는 ML-KEM과 가정이 겹치지 않는 대안으로 선정됐습니다.",
+        boundary: "지금 ML-KEM·ML-DSA를 쓰지 말라는 기관은 확인되지 않았고 IR 8547은 ML-KEM-768을 기본으로 권고합니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 상태 읽기",
+        relation: "이름마다 최종·개발 중·후보와 표준·제품·인증의 시점을 가립니다.",
+        concepts: ["pqc-standards-status-map", "pqc-standard-product-validation-timing"],
+      },
+      {
+        label: "02 계열과 크기",
+        relation: "기대는 문제의 종류와 그것이 만드는 바이트를 나란히 놓습니다.",
+        concepts: ["pqc-assumption-families", "pqc-key-signature-size-tradeoff"],
+      },
+      {
+        label: "03 새 결과 읽기",
+        relation: "점근 정리를 대입해 위협 여부를 가리고 대비 셋을 정합니다.",
+        concepts: ["asymptotic-vs-concrete-security-reading", "pqc-hedge-hybrid-agility-diverse-assumptions"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "ML-KEM, HQC, FN-DSA, SLH-DSA, 추가 서명 후보를 최종·개발 중·후보로 나누세요(2026-12-24 기준).",
+        answerChecklist: ["ML-KEM·SLH-DSA 최종", "HQC·FN-DSA 개발 중", "추가 서명 아홉 종은 후보, HAWK는 철회 표기"],
+        sectionId: "map",
+        requiredConcepts: ["pqc-standards-status-map"],
+      },
+      {
+        level: "basic",
+        question: "IR 8547이 양자 취약 공개키에 두는 두 연도와 각각의 뜻을 쓰세요.",
+        answerChecklist: ["2030년 이후 사용 자제", "2035년 이후 금지", "2035년 완료 목표는 유지"],
+        sectionId: "map",
+        requiredConcepts: ["pqc-standards-status-map"],
+      },
+      {
+        level: "basic",
+        question: "ML-KEM이 알고리즘 표준에서 TLS 하이브리드 표준까지 걸린 시간을 날짜로 계산하세요.",
+        answerChecklist: ["FIPS 203 2024-08", "RFC 10024 2026-08", "약 2년"],
+        sectionId: "states",
+        requiredConcepts: ["pqc-standard-product-validation-timing"],
+      },
+      {
+        level: "basic",
+        question: "ML-DSA-44의 키와 서명을 한 쌍으로 보낼 때 바이트와 Ed25519 대비 배수를 구하세요.",
+        answerChecklist: ["1,312 + 2,420 = 3,732", "Ed25519는 96", "3,732 ÷ 96 ≈ 38.9배"],
+        sectionId: "sizes",
+        requiredConcepts: ["pqc-key-signature-size-tradeoff"],
+      },
+      {
+        level: "basic",
+        question: "HQC-3과 ML-KEM-768의 주고받는 바이트 합과 비를 구하세요.",
+        answerChecklist: ["ML-KEM-768 1,184 + 1,088 = 2,272", "HQC-3 4,514 + 8,978 = 13,492", "약 5.9배"],
+        sectionId: "sizes",
+        requiredConcepts: ["pqc-key-signature-size-tradeoff"],
+      },
+      {
+        level: "basic",
+        question: "ML-KEM-768(rank 3, n 256)을 정리문의 지수에 넣고 목표 192와 비교하세요.",
+        answerChecklist: ["3⁸ = 6,561, (log₂ 256)² = 64", "곱 419,904에 c를 곱함", "419,904 ÷ 192 = 2,187배"],
+        sectionId: "lattice",
+        requiredConcepts: ["asymptotic-vs-concrete-security-reading"],
+      },
+      {
+        level: "advanced",
+        question: "표준이 된 서명 가운데 키와 서명이 둘 다 작은 것이 없다는 주장을 표의 숫자로 방어하고 예외를 들어 보세요.",
+        answerChecklist: ["ML-DSA-44 1,312/2,420, SLH-DSA-128s 32/7,856", "FN-DSA는 서명 666이지만 표준 개발 중", "SQIsign 83/200은 3라운드 후보이고 서명이 검증의 약 8배 비쌈"],
+        sectionId: "sizes",
+        requiredConcepts: ["pqc-key-signature-size-tradeoff", "pqc-standards-status-map"],
+      },
+      {
+        level: "advanced",
+        question: "정리문이 ML-KEM-768에 위협이 아니라고 읽는 근거 세 가지를 계산과 함께 쓰고 한계를 밝히세요.",
+        answerChecklist: ["지수 c × 419,904가 목표의 2,187배", "모듈러스 하한 8,448이 3,329보다 큼", "예외 비율 약 0.78이고 1%이려면 n ≥ 약 4,784", "정의 일부를 못 읽었고 독립 검토가 없음"],
+        sectionId: "lattice",
+        requiredConcepts: ["asymptotic-vs-concrete-security-reading"],
+      },
+      {
+        level: "advanced",
+        question: "점근 결과가 위협이 아니어도 하이브리드·교체 가능성·다른 가정을 유지해야 하는 이유를 쓰세요.",
+        answerChecklist: ["구조가 있는 격자가 약할 수 있다는 걱정에 근거가 생김", "IR 8547이 하이브리드를 결함 방어로 설명", "HQC·해시 서명은 가정이 겹치지 않음"],
+        sectionId: "lattice",
+        requiredConcepts: ["pqc-hedge-hybrid-agility-diverse-assumptions"],
+      },
+      {
+        level: "advanced",
+        question: "서명 횟수가 정해진 펌웨어와 범용 서버 인증서에 각각 어떤 표준을 먼저 고려할지 근거와 함께 쓰세요.",
+        answerChecklist: ["펌웨어는 LMS·XMSS 또는 2²⁴ 제한 SLH-DSA(초안, 범용 아님)", "범용은 ML-DSA·SLH-DSA 최종 표준", "FN-DSA·후보는 날짜를 확인하지 못해 일정에 넣지 않음"],
+        sectionId: "choose",
+        requiredConcepts: ["pqc-standards-status-map", "pqc-key-signature-size-tradeoff"],
+      },
+    ],
+  },
+  "crypto/hybrid-key-exchange-tls-ssh": {
+    entryLevel: false,
+    entryNote:
+      "서버에 하이브리드 그룹을 켰더니 일부 접속만 끊기는 장면에서 시작해, 선로 위의 1,216·1,120바이트, 두 비밀을 잇는 방법, 첫 패킷이 6바이트 넘치는 계산, SSH 기본값의 변화를 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "하이브리드 키 교환은 ML-KEM과 X25519를 함께 실행해 두 공유 비밀을 고정 길이로 이어 붙여 키 유도에 넣고, 대가로 클라이언트 값 1,216바이트와 서버 값 1,120바이트를 선로에 올립니다. 이 크기가 첫 메시지를 한 패킷 밖으로 밀어 중간 장비를 시험하며, 보호하는 것은 키 교환뿐이고 인증서 서명은 그대로입니다.",
+    assumedKnowledge: [
+      { id: "kem-encapsulation-and-rejection", role: "ML-KEM이 공개키와 캡슐로 32바이트 공유 비밀을 만든다는 구조를 하이브리드의 한쪽 입력으로 재사용합니다." },
+      { id: "diffie-hellman-key-agreement-flow", role: "X25519 같은 임시 공개값 교환이 공유 비밀을 만드는 흐름을 다른 쪽 입력으로 재사용합니다." },
+      { id: "tls13-hkdf-key-schedule", role: "TLS 1.3 키 유도에서 ECDHE 비밀이 들어가던 자리에 이어 붙인 비밀을 넣는 위치로 재사용합니다." },
+      { id: "shor-order-finding-cryptography", role: "지금 녹음해 나중에 푸는 위협의 근거인 Shor 알고리즘의 영향을 재사용합니다." },
+      {
+        id: "pqc-standards-status-map",
+        role: "C4의 표준 상태 지도에서 어느 KEM이 최종인지 읽고 결합 대상을 고릅니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "hybrid-kex-concatenated-secrets", role: "두 공유 비밀을 이어 붙여 키 유도에 넣는 방법과 하나만 안전해도 키가 안전한 이유를 소개합니다." },
+      { id: "hybrid-key-share-byte-budget", role: "클라이언트 1,216바이트, 서버 1,120바이트와 X25519만 쓸 때 대비 36.5배를 계산합니다." },
+      { id: "tls-hybrid-named-groups", role: "RFC 10024의 세 그룹 이름·번호와 비밀을 잇는 순서가 그룹마다 다름을 소개합니다." },
+      { id: "clienthello-packet-split", role: "첫 메시지가 MSS를 넘는 경계를 250바이트 가정으로 계산하고 첫 패킷만 보는 장비의 위험을 소개합니다." },
+      { id: "ssh-hybrid-kex-default-and-warning", role: "OpenSSH 기본값 변화와 10.1 경고, RFC 10042의 결합 방식을 소개합니다." },
+      { id: "hybrid-protects-key-exchange-only", role: "하이브리드가 지키는 범위와 지키지 못하는 인증·하향 협상의 경계를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "hybrid-kex-concatenated-secrets",
+        sectionId: "combine",
+        intuition: "자물쇠 두 개를 겹쳐 잠그면 하나가 뚫려도 다른 하나가 남는 것과 같습니다.",
+        workedExample: "ML-KEM 비밀 32바이트와 X25519 비밀 32바이트를 이어 붙인 64바이트가 TLS 키 유도에 들어갑니다. 한쪽만 아는 공격자는 입력의 절반을 모릅니다.",
+        boundary: "이어 붙이기가 안전하려면 공유 비밀의 길이가 고정이어야 하고, 두 구현이 모두 올바르게 이어져야 합니다. 인증은 결합하지 않습니다.",
+      },
+      {
+        id: "hybrid-key-share-byte-budget",
+        sectionId: "wire",
+        intuition: "키 하나였던 우편물에 두 번째 큰 키를 붙여 보내는 셈이라 봉투가 커집니다.",
+        workedExample: "1,184 + 32 = 1,216, 1,088 + 32 = 1,120, 합 2,336을 X25519만의 32 + 32 = 64로 나누면 36.5배입니다.",
+        boundary: "공개 값만 센 배율이라 인증서와 나머지 필드가 든 전체 핸드셰이크의 증가율이 아닙니다.",
+      },
+      {
+        id: "tls-hybrid-named-groups",
+        sectionId: "wire",
+        intuition: "그룹 번호는 서로 합의한 메뉴 이름이고 메뉴마다 재료의 순서가 정해져 있습니다.",
+        workedExample: "0x11EC는 X25519MLKEM768이고 ML-KEM 비밀이 앞입니다. 0x11EB의 클라이언트 값은 65 + 1,184 = 1,249바이트이고 타원곡선 비밀이 앞입니다.",
+        boundary: "권장 표시는 문서의 표시일 뿐 배포 정책이 아니며, 순수 ML-KEM 그룹과 다른 하이브리드는 이 글이 상태를 확인하지 못했습니다.",
+      },
+      {
+        id: "clienthello-packet-split",
+        sectionId: "packet",
+        intuition: "봉투 하나로 가던 편지가 두 장이 되어 첫 장만 읽는 우체국이 당황하는 일입니다.",
+        workedExample: "나머지 필드 250바이트(가정) + 1,216 = 1,466바이트로 MSS 1,460보다 6바이트 많아 두 패킷이 됩니다. X25519 값 32바이트를 함께 싣는 구성은 1,498바이트입니다.",
+        boundary: "250바이트와 MSS 1,460은 설명용 가정이고, 깨지는 접속의 비율은 환경마다 달라 이 글은 측정값을 싣지 않습니다.",
+      },
+      {
+        id: "ssh-hybrid-kex-default-and-warning",
+        sectionId: "ssh",
+        intuition: "SSH는 TLS보다 먼저 기본값을 바꿔서 이제 옛 방식으로 붙으면 경고가 뜹니다.",
+        workedExample: "10.0부터 mlkem768x25519-sha256이 기본이므로 RFC 10042 구조에서 클라이언트 값 1,184 + 32 = 1,216, 서버 값 1,088 + 32 = 1,120바이트를 계산합니다.",
+        boundary: "바이트 수는 RFC 10042에 적혀 있지 않아 ML-KEM-768 크기에서 계산했고, 호스트 키와 사용자 키 서명은 아직 양자내성이 아닙니다.",
+      },
+      {
+        id: "hybrid-protects-key-exchange-only",
+        sectionId: "check",
+        intuition: "대문 자물쇠를 이중으로 바꿔도 문을 열어 주는 사람의 신원 확인이 그대로면 사칭은 남습니다.",
+        workedExample: "하이브리드로 녹음 통신은 보호되지만 서버 인증서의 서명이 기존 알고리즘이면 양자 공격자가 서버를 사칭하는 길은 서명 전환 전까지 열려 있습니다.",
+        boundary: "하향 공격과 사칭의 실제 위험은 양자컴퓨터가 서명을 풀 수 있게 된 뒤의 일이며, 그 시점 이전의 위협 모델과 구분해야 합니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 왜 겹쳐 쓰나",
+        relation: "녹음 후 해독 위협과 새 알고리즘의 불확실성을 겹쳐 쓰는 근거로 봅니다.",
+        concepts: ["hybrid-kex-concatenated-secrets"],
+      },
+      {
+        label: "02 선로 위의 바이트",
+        relation: "그룹별 크기와 번호를 표준 문장으로 셉니다.",
+        concepts: ["hybrid-key-share-byte-budget", "tls-hybrid-named-groups"],
+      },
+      {
+        label: "03 첫 패킷이 커질 때",
+        relation: "첫 메시지가 MSS를 넘는 경계와 장비의 가정을 봅니다.",
+        concepts: ["clienthello-packet-split"],
+      },
+      {
+        label: "04 SSH와 경계",
+        relation: "SSH의 기본값 변화와 하이브리드가 지키지 못하는 범위를 봅니다.",
+        concepts: ["ssh-hybrid-kex-default-and-warning", "hybrid-protects-key-exchange-only"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "X25519MLKEM768의 클라이언트 값과 서버 값이 각각 몇 바이트이고 어떻게 구성되는지 쓰세요.",
+        answerChecklist: ["클라이언트 1,184 + 32 = 1,216", "서버 1,088 + 32 = 1,120", "ML-KEM 공개키·암호문과 X25519 값의 합"],
+        sectionId: "wire",
+        requiredConcepts: ["hybrid-key-share-byte-budget"],
+      },
+      {
+        level: "basic",
+        question: "X25519만 쓸 때와 X25519MLKEM768을 쓸 때 오가는 공개 값의 합과 배율을 구하세요.",
+        answerChecklist: ["64바이트", "1,216 + 1,120 = 2,336바이트", "2,336 ÷ 64 = 36.5배"],
+        sectionId: "wire",
+        requiredConcepts: ["hybrid-key-share-byte-budget"],
+      },
+      {
+        level: "basic",
+        question: "X25519MLKEM768에서 공유 비밀은 몇 바이트이고 어떤 순서로 이어 붙이나요?",
+        answerChecklist: ["32 + 32 = 64바이트", "ML-KEM 비밀이 앞", "TLS 키 유도의 ECDHE 비밀 자리에 넣음"],
+        sectionId: "combine",
+        requiredConcepts: ["hybrid-kex-concatenated-secrets", "tls-hybrid-named-groups"],
+      },
+      {
+        level: "basic",
+        question: "하이브리드가 ML-KEM만 쓸 때보다 나은 점과 치르는 값을 한 가지씩 쓰세요.",
+        answerChecklist: ["한쪽이 깨져도 키가 안전함", "두 계산과 큰 바이트가 듦", "첫 메시지가 커짐"],
+        sectionId: "why",
+        requiredConcepts: ["hybrid-kex-concatenated-secrets"],
+      },
+      {
+        level: "basic",
+        question: "OpenSSH에서 ML-KEM 하이브리드가 기본이 된 버전과 경고가 시작된 버전을 쓰세요.",
+        answerChecklist: ["10.0(2025-04)부터 기본", "10.1부터 비양자내성 경고", "9.9에서 mlkem768x25519 추가"],
+        sectionId: "ssh",
+        requiredConcepts: ["ssh-hybrid-kex-default-and-warning"],
+      },
+      {
+        level: "basic",
+        question: "나머지 필드 250바이트(가정)일 때 하이브리드 값만 보내는 첫 메시지의 크기와 MSS 1,460 대비 차이를 구하세요.",
+        answerChecklist: ["250 + 1,216 = 1,466", "1,466 − 1,460 = 6바이트 초과", "두 패킷이 됨"],
+        sectionId: "packet",
+        requiredConcepts: ["clienthello-packet-split"],
+      },
+      {
+        level: "advanced",
+        question: "SecP256r1MLKEM768과 SecP384r1MLKEM1024의 클라이언트 값 크기를 구하고 비밀을 잇는 순서를 X25519MLKEM768과 비교하세요.",
+        answerChecklist: ["65 + 1,184 = 1,249", "97 + 1,568 = 1,665", "두 그룹은 타원곡선 비밀이 앞, X25519MLKEM768은 ML-KEM이 앞"],
+        sectionId: "wire",
+        requiredConcepts: ["tls-hybrid-named-groups"],
+      },
+      {
+        level: "advanced",
+        question: "하이브리드를 켠 서버에서 특정 망만 연결이 안 될 때 확인 순서를 쓰세요.",
+        answerChecklist: ["클라이언트 쪽 캡처의 key_share가 1,216바이트인지 확인", "서버 쪽 캡처에 같은 크기로 도착하는지 비교", "사이의 장비가 첫 패킷만 보는지 의심"],
+        sectionId: "packet",
+        requiredConcepts: ["clienthello-packet-split", "hybrid-key-share-byte-budget"],
+      },
+      {
+        level: "advanced",
+        question: "하이브리드를 켜도 서버 사칭이 막히지 않는 이유와 그 경계를 쓰세요.",
+        answerChecklist: ["키 교환만 결합함", "인증서 서명은 기존 알고리즘", "하향 협상 조작은 서명 전환 전까지 열림"],
+        sectionId: "check",
+        requiredConcepts: ["hybrid-protects-key-exchange-only"],
+      },
+      {
+        level: "advanced",
+        question: "하이브리드 값과 X25519 값을 함께 제안하는 클라이언트의 첫 메시지 크기와 그렇게 하는 이유를 쓰세요.",
+        answerChecklist: ["250 + 1,216 + 32 = 1,498", "모르는 서버가 X25519로 답해 추가 왕복 없이 이어짐", "같은 알고리즘 값은 재사용해 두 번 싣지 않음"],
+        sectionId: "packet",
+        requiredConcepts: ["clienthello-packet-split", "hybrid-kex-concatenated-secrets"],
+      },
+    ],
+  },
+  "crypto/pq-certificates-and-signature-size": {
+    entryLevel: false,
+    entryNote:
+      "키 교환은 켰는데 인증서는 그대로인 서버의 점검표에서 시작해, 서명 5개와 공개키 2개를 세고 14,724바이트가 TCP 초기 창 14,600과 QUIC 3,600 한도에 걸리는 계산, 해시 20개 640바이트의 포함 증명까지 같은 숫자로 따라갑니다.",
+    coreIdea:
+      "핸드셰이크에는 서명 5개와 공개키 2개가 실려 ML-DSA-44로 바꾸면 384바이트가 14,724바이트가 되고, 이 크기가 전송의 시작 규칙에 걸립니다. 서명은 소급 공격이 없어 덜 급하지만 바꿀 주체가 많고 작은 대안이 없어 느리며, 대응은 큰 서명을 받아들이거나 포함 증명으로 인증서 구조를 바꾸는 것입니다.",
+    assumedKnowledge: [
+      { id: "post-quantum-signature-deployment", role: "ML-DSA·SLH-DSA 서명의 크기와 교체 경계를 이 글의 개수·합계 계산의 입력으로 재사용합니다." },
+      { id: "tls13-transcript-authentication", role: "핸드셰이크 서명과 인증서 사슬이 서버를 인증하는 방식을 서명 개수의 기준으로 재사용합니다." },
+      { id: "hybrid-key-share-byte-budget", role: "키 교환 쪽 증가량(1,216·1,120바이트)을 인증 쪽 증가량과 견주는 기준으로 재사용합니다(같은 묶음의 앞 글)." },
+      { id: "hybrid-protects-key-exchange-only", role: "하이브리드가 키 교환만 지킨다는 경계에서 서명 쪽 전환이 따로 필요함을 받아 옵니다(같은 묶음의 앞 글)." },
+      { id: "merkle-selective-opening", role: "형제 해시로 루트를 다시 계산해 포함을 확인하는 방법을 포함 증명의 바탕으로 재사용합니다." },
+      {
+        id: "pqc-key-signature-size-tradeoff",
+        role: "C4의 키·서명 크기 절충을 인증서 사슬 바이트로 확장합니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "pq-handshake-signature-count", role: "서명 5개와 공개키 2개가 무엇으로 이루어지는지 표로 셉니다." },
+      { id: "pq-chain-byte-budget", role: "Ed25519 384바이트, ML-DSA-44 14,724바이트, ML-DSA-65 20,449바이트를 계산합니다." },
+      { id: "tcp-quic-first-flight-limits", role: "TCP 초기 창 14,600과 QUIC 3 × 1,200 = 3,600 한도에 합계를 견줍니다." },
+      { id: "signature-no-retroactive-risk-but-deadline", role: "서명이 소급 공격이 없어 덜 급하지만 기한과 바꿀 주체의 문제가 있다는 비대칭을 소개합니다." },
+      { id: "merkle-tree-certificate-inclusion-proof", role: "포함 증명 20개 해시 640바이트와 잎 8개 예를 풀고 초안의 상태와 한계를 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "pq-handshake-signature-count",
+        sectionId: "count",
+        intuition: "방문증 한 장에 도장이 다섯 개 찍혀 있고 도장 틀 두 개의 도면이 붙어 오는 셈입니다.",
+        workedExample: "리프 서명 1 + 중간 서명 1 + 투명성 증거 2 + 핸드셰이크 서명 1 = 5개, 공개키는 리프 1 + 중간 1 = 2개입니다.",
+        boundary: "구성은 흔한 경우의 가정이고 증거가 없거나 중간 인증서가 없는 구성은 개수가 다릅니다. 루트는 클라이언트에 있어 보내지 않습니다.",
+      },
+      {
+        id: "pq-chain-byte-budget",
+        sectionId: "count",
+        intuition: "도장 하나가 64바이트짜리 작은 도장에서 2,420바이트짜리 큰 도장으로 바뀌는 것입니다.",
+        workedExample: "5 × 2,420 + 2 × 1,312 = 12,100 + 2,624 = 14,724바이트이고 384로 나누면 약 38.3배입니다. ML-DSA-65는 5 × 3,309 + 2 × 1,952 = 20,449입니다.",
+        boundary: "서명과 공개키만 센 하한이고 인증서의 이름·확장·포장은 세지 않았습니다. 키 교환 쪽 증가보다 크기가 열 배 넘게 큽니다.",
+      },
+      {
+        id: "tcp-quic-first-flight-limits",
+        sectionId: "bytes",
+        intuition: "처음 만난 상대에게는 한 번에 보낼 수 있는 양이 정해져 있어 큰 서류는 두 번에 나눠 가야 합니다.",
+        workedExample: "10 × 1,460 = 14,600이라 14,724는 124바이트 넘고, QUIC은 3 × 1,200 = 3,600이라 14,724 − 3,600 = 11,124바이트가 한도 밖입니다.",
+        boundary: "MSS 1,460과 클라이언트 첫 데이터그램 1,200은 설명용 값이고 RFC 6928은 실험적 문서입니다. 지연의 실측값은 싣지 않았습니다.",
+      },
+      {
+        id: "signature-no-retroactive-risk-but-deadline",
+        sectionId: "why-slow",
+        intuition: "녹음된 편지는 나중에 열 수 있지만 위조 서명은 도장을 찍는 순간에 가짜여야 속입니다.",
+        workedExample: "키 교환은 오늘 녹음한 통신이 미래에 풀리지만, 부트 롬의 검증 키가 기존 알고리즘이면 양자컴퓨터가 생긴 날 이후의 펌웨어 위조에 쓰입니다.",
+        boundary: "시급성이 낮다는 것이 기한이 없다는 뜻이 아닙니다. 갱신 불가능한 키는 그날 전에 바꿔야 하고 일정은 이 글이 아니라 전환 일정 글이 맡습니다.",
+      },
+      {
+        id: "merkle-tree-certificate-inclusion-proof",
+        sectionId: "mtc",
+        intuition: "서명 여럿 대신 이 서류가 공개 장부의 몇 번째 줄에 있다는 확인 쪽지 하나를 가져옵니다.",
+        workedExample: "잎 8개에서 5번 잎의 증명은 4번 잎 해시, 6·7번 합친 해시, 0~3번 합친 해시의 3개이고, 잎 2^20개면 20 × 32 = 640바이트입니다.",
+        boundary: "초안은 아직 표준이 아니며 브라우저·인증 기관의 일정이 정해지지 않았습니다. 서명을 없애는 최적화는 선택 사항이고 클라이언트가 최신 상태여야 합니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 무엇이 실리나",
+        relation: "서명 5개와 공개키 2개를 세고 크기를 곱합니다.",
+        concepts: ["pq-handshake-signature-count", "pq-chain-byte-budget"],
+      },
+      {
+        label: "02 어디에 걸리나",
+        relation: "합계가 TCP 초기 창과 QUIC 한도에 부딪히는 곳을 봅니다.",
+        concepts: ["tcp-quic-first-flight-limits"],
+      },
+      {
+        label: "03 왜 늦나",
+        relation: "서명의 시급성과 바꿀 주체의 차이를 봅니다.",
+        concepts: ["signature-no-retroactive-risk-but-deadline"],
+      },
+      {
+        label: "04 구조를 바꾸면",
+        relation: "포함 증명이 서명 여럿을 해시 경로로 줄이는 방법을 봅니다.",
+        concepts: ["merkle-tree-certificate-inclusion-proof"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "일반적인 TLS 핸드셰이크에 실리는 서명과 공개키의 개수를 구성 요소별로 쓰세요.",
+        answerChecklist: ["리프·중간 인증서 서명 2", "투명성 로그 증거 서명 2와 핸드셰이크 서명 1", "서명 5개, 공개키 2개(리프·중간)"],
+        sectionId: "count",
+        requiredConcepts: ["pq-handshake-signature-count"],
+      },
+      {
+        level: "basic",
+        question: "Ed25519와 ML-DSA-44로 같은 구성을 만들 때 서명과 공개키의 합을 구하세요.",
+        answerChecklist: ["5 × 64 + 2 × 32 = 384", "5 × 2,420 + 2 × 1,312 = 14,724", "약 38.3배"],
+        sectionId: "count",
+        requiredConcepts: ["pq-chain-byte-budget"],
+      },
+      {
+        level: "basic",
+        question: "ML-DSA-65로 같은 구성을 만든 합계와 ML-DSA-44와의 차이를 구하세요.",
+        answerChecklist: ["5 × 3,309 + 2 × 1,952 = 20,449", "20,449 − 14,724 = 5,725", "ML-DSA-44보다 약 39퍼센트 큼"],
+        sectionId: "count",
+        requiredConcepts: ["pq-chain-byte-budget"],
+      },
+      {
+        level: "basic",
+        question: "MSS 1,460에서 TCP 초기 창과 합계 14,724의 차이를 구하세요.",
+        answerChecklist: ["10 × 1,460 = 14,600", "14,724 − 14,600 = 124바이트 초과", "초과분은 응답을 받은 뒤에 보냄"],
+        sectionId: "bytes",
+        requiredConcepts: ["tcp-quic-first-flight-limits"],
+      },
+      {
+        level: "basic",
+        question: "QUIC 클라이언트 첫 데이터그램이 1,200바이트일 때 서버의 첫 응답 한도와 14,724바이트 가운데 한도 밖의 양을 구하세요.",
+        answerChecklist: ["3 × 1,200 = 3,600", "14,724 − 3,600 = 11,124", "주소 확인 전에 받은 양의 3배"],
+        sectionId: "bytes",
+        requiredConcepts: ["tcp-quic-first-flight-limits"],
+      },
+      {
+        level: "basic",
+        question: "나무에 인증서가 2의 20제곱 개일 때 포함 증명의 해시 개수와 바이트를 구하세요.",
+        answerChecklist: ["ceil(log₂ 2^20) = 20개", "20 × 32 = 640바이트(해시 32바이트 가정)", "ML-DSA-44 서명 한 개 2,420바이트보다 작음"],
+        sectionId: "mtc",
+        requiredConcepts: ["merkle-tree-certificate-inclusion-proof"],
+      },
+      {
+        level: "advanced",
+        question: "잎 8개 나무에서 5번 잎의 포함 증명에 들어가는 해시와 루트를 다시 계산하는 순서를 쓰세요.",
+        answerChecklist: ["4번 잎 해시, 6·7번 합친 해시, 0~3번 합친 해시", "5번 잎에서 시작해 차례로 이어 해시", "결과가 루트와 같으면 포함, 증명 길이는 log₂ 8 = 3"],
+        sectionId: "mtc",
+        requiredConcepts: ["merkle-tree-certificate-inclusion-proof"],
+      },
+      {
+        level: "advanced",
+        question: "서명 전환이 키 교환보다 늦은 이유를 세 가지 쓰고 그래도 미룰 수 없는 곳을 하나 쓰세요.",
+        answerChecklist: ["서명은 소급 공격이 없어 덜 급함", "인증 기관·브라우저·로그·운영자 등 바꿀 주체가 많음", "표준 서명이 모두 기존보다 큼", "갱신 불가능한 부트 롬 검증 키·루트 인증서"],
+        sectionId: "why-slow",
+        requiredConcepts: ["signature-no-retroactive-risk-but-deadline"],
+      },
+      {
+        level: "advanced",
+        question: "포함 증명이 서명을 대신하는 구조가 클라이언트에 요구하는 것과 한계를 쓰세요.",
+        answerChecklist: ["나무의 일부(기준점)를 미리 받아 둠", "서명을 없애는 최적화는 선택 사항이고 최신 클라이언트에만", "그렇지 못한 클라이언트에는 서명이 든 독립형이 필요", "초안 상태이고 도입 일정은 미확인"],
+        sectionId: "mtc",
+        requiredConcepts: ["merkle-tree-certificate-inclusion-proof"],
+      },
+      {
+        level: "advanced",
+        question: "투명성 증거 없이 서명 3개와 공개키 2개를 ML-DSA-44로 만든 합과 MTC 초안이 적은 세 서명의 합을 견주세요.",
+        answerChecklist: ["3 × 2,420 + 2 × 1,312 = 9,884", "초안의 로그 증거 둘과 리프 서명 하나는 3 × 2,420 = 7,260", "두 값은 센 대상이 달라 직접 비교하지 않음"],
+        sectionId: "mtc",
+        requiredConcepts: ["pq-chain-byte-budget", "merkle-tree-certificate-inclusion-proof"],
+      },
+    ],
+  },
+  "crypto/pqc-migration-timelines-and-inventory": {
+    entryLevel: false,
+    entryNote:
+      "2031년까지 서명을 바꾸라는데 RSA가 어디 있는지 목록이 없는 장면에서 시작해, 2030·2031·2035 세 해를 읽고 X 10 + Y 6 > Z 15의 계산, 목록 조사의 여섯 층, 128바이트 칸이 2,420바이트 서명을 못 담는 계산까지 같은 가정으로 따라갑니다.",
+    coreIdea:
+      "공개된 전환 기한은 2030(키 설정), 2031(서명), 2035(전부)로 모이고, 시스템마다 늦었는지는 비밀 기간 X와 전환 기간 Y의 합이 Z보다 긴지로 판정하며 줄일 수 있는 것은 주로 Y입니다. 목록 조사를 여섯 층에서 하고 민첩성의 구체 조건과 갱신할 수 없는 키를 먼저 점검합니다.",
+    assumedKnowledge: [
+      { id: "shor-order-finding-cryptography", role: "공개키 암호를 위협하는 양자 알고리즘의 배경을 해독 기계 도착 Z의 전제로 재사용합니다." },
+      { id: "hybrid-kex-concatenated-secrets", role: "하이브리드 키 교환이 소급 해독 위험을 먼저 줄이는 수단임을 순서의 근거로 재사용합니다(같은 묶음의 앞 글)." },
+      { id: "pq-chain-byte-budget", role: "서명 2,420바이트와 공개키 1,312바이트의 크기를 고정 크기 칸 계산에 재사용합니다(같은 묶음의 앞 글)." },
+      { id: "signature-no-retroactive-risk-but-deadline", role: "서명이 소급 공격이 없어 덜 급하지만 기한이 있다는 비대칭을 서명 전환 순서의 근거로 재사용합니다(같은 묶음의 앞 글)." },
+      {
+        id: "pqc-standards-status-map",
+        role: "C4의 표준 상태 지도가 전환 대상 목록의 기준입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "migration-x-plus-y-inequality", role: "X + Y > Z로 전환이 늦었는지 가리고 Y를 줄이는 방법을 소개합니다." },
+      { id: "pqc-deadline-years-2030-2031-2035", role: "M-26-15, IR 8547, NCSC가 정한 해를 표로 읽습니다." },
+      { id: "crypto-inventory-six-layers", role: "목록 조사의 여섯 층과 층마다 기록할 것을 소개합니다." },
+      { id: "crypto-agility-concrete-conditions", role: "암호 민첩성을 다섯 구체 조건으로 풀고 고정 칸의 크기 계산을 보입니다." },
+      { id: "immutable-keys-first-migration", role: "갱신할 수 없는 키를 먼저 일정에 올리는 판단과 펌웨어 검증 키 계산을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "migration-x-plus-y-inequality",
+        sectionId: "inequality",
+        intuition: "얼마나 오래 숨겨야 하는지와 얼마나 걸려 바꾸는지를 더해 마감과 견주는 일정 계산입니다.",
+        workedExample: "X 10 + Y 6 = 16년이 Z 15년보다 1년 길어 늦고, Y를 4년으로 줄이면 14년으로 1년 여유가 생깁니다.",
+        boundary: "모든 값이 설명용 가정이고 Z는 알려져 있지 않습니다. 소급 해독이 문제인 기밀 데이터용 모형이라 서명에는 X의 뜻을 따로 정해야 합니다.",
+      },
+      {
+        id: "pqc-deadline-years-2030-2031-2035",
+        sectionId: "numbers",
+        intuition: "여러 기관의 달력이 세 해에 겹쳐 있어 키 교환은 2030, 서명은 2031, 나머지는 2035로 읽으면 됩니다.",
+        workedExample: "M-26-15는 TLS 1.3 지원을 2030-01-02로, 키 설정을 국면 3(2028~2030)으로, 서명을 국면 4(2031)로 두고 IR 8547은 2030년 이후 사용 자제와 2035년 이후 금지를 둡니다.",
+        boundary: "이 문서들이 구속하는 것은 연방 기관과 NIST 표준을 따르는 쪽입니다. 민간 강제와 한국·유럽연합 일정은 이 글이 확인하지 못했습니다.",
+      },
+      {
+        id: "crypto-inventory-six-layers",
+        sectionId: "layers",
+        intuition: "집을 점검할 때 겉에 보이는 설정만이 아니라 벽 속의 배선과 남에게 맡긴 시설까지 목록에 넣는 일입니다.",
+        workedExample: "프로토콜 설정은 도구가 읽고, 부트 롬 검증 키는 자산 대장과 제조사 문의로, 외부 공급자는 질문서로 같은 열의 표에 채웁니다.",
+        boundary: "도구 하나로 여섯 층이 모두 나오지 않습니다. 영국 지침은 조사를 정식 자산 대장이 아니어도 된다고 하므로 처음에는 성격·버전·의존 관계에서 시작합니다.",
+      },
+      {
+        id: "crypto-agility-concrete-conditions",
+        sectionId: "agility",
+        intuition: "알고리즘을 갈아 끼울 수 있는 부품식 집인지, 크기가 박혀 있는 붙박이 집인지의 차이입니다.",
+        workedExample: "서명 칸 128바이트에 ML-DSA-44 서명 2,420바이트가 들어오면 2,292바이트 모자라고 2,420 ÷ 128 ≈ 18.9배입니다.",
+        boundary: "128·64바이트 칸은 설명용 가정입니다. 칸이 가변이거나 넉넉한 시스템은 담을 수 있어 칸마다 상한을 적는 것이 조사의 일입니다.",
+      },
+      {
+        id: "immutable-keys-first-migration",
+        sectionId: "immutable",
+        intuition: "현장에서 못 고치는 부품은 나중에 고칠 수 있는 부품보다 먼저 설계에 반영해야 합니다.",
+        workedExample: "설계에서 출하까지 Y 2년, 기기 수명 X 15년, Z 15년이면 17 > 15라 검증 키가 출하 시점에 이미 양자내성이어야 합니다.",
+        boundary: "현장에서 갱신 가능한 서명 키는 X가 짧아 같은 기준을 쓰지 않습니다. 어떤 서명 알고리즘을 쓸지는 이 글이 권하지 않습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 기한을 읽는다",
+        relation: "세 기관의 해를 표로 읽고 적용 대상을 구분합니다.",
+        concepts: ["pqc-deadline-years-2030-2031-2035"],
+      },
+      {
+        label: "02 늦었는지 계산한다",
+        relation: "X + Y > Z로 판정하고 줄일 수 있는 Y를 찾습니다.",
+        concepts: ["migration-x-plus-y-inequality"],
+      },
+      {
+        label: "03 무엇이 어디 있나",
+        relation: "여섯 층에서 목록을 모아 한 표로 만듭니다.",
+        concepts: ["crypto-inventory-six-layers"],
+      },
+      {
+        label: "04 바꿀 수 있나",
+        relation: "민첩성의 구체 조건과 갱신 불가능한 키를 점검합니다.",
+        concepts: ["crypto-agility-concrete-conditions", "immutable-keys-first-migration"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "X가 10년, Y가 6년, Z를 15년으로 가정할 때 전환이 늦었는지와 늦은 폭을 구하세요.",
+        answerChecklist: ["X + Y = 16년", "16 − 15 = 1년 늦음", "Z는 가정값이라 예측이 아님"],
+        sectionId: "inequality",
+        requiredConcepts: ["migration-x-plus-y-inequality"],
+      },
+      {
+        level: "basic",
+        question: "같은 조건에서 Y를 4년으로 줄이면 어떻게 되고 Z가 12년이면 어떻게 되나요?",
+        answerChecklist: ["10 + 4 = 14 < 15라 1년 여유", "Z가 12년이면 14 − 12 = 2년 늦음", "Y만으로 모자라면 X를 줄임"],
+        sectionId: "inequality",
+        requiredConcepts: ["migration-x-plus-y-inequality"],
+      },
+      {
+        level: "basic",
+        question: "미국 연방 지침 M-26-15에서 키 설정 전환, 서명 전환, 완료의 해와 TLS 1.3 기한을 쓰세요.",
+        answerChecklist: ["키 설정 국면 3(2028~2030), 위험 완화 2030-12-31", "서명 국면 4(2031)", "완료 2035, TLS 1.3 지원 2030-01-02"],
+        sectionId: "numbers",
+        requiredConcepts: ["pqc-deadline-years-2030-2031-2035"],
+      },
+      {
+        level: "basic",
+        question: "NIST IR 8547은 RSA·ECDSA·ECDH를 어떻게 다루고 이 창이 이른 기한을 바꾸는지 쓰세요.",
+        answerChecklist: ["2030년 이후 사용 자제", "2035년 이후 금지", "고가치·고영향 시스템의 더 이른 기한은 바꾸지 않음"],
+        sectionId: "numbers",
+        requiredConcepts: ["pqc-deadline-years-2030-2031-2035"],
+      },
+      {
+        level: "basic",
+        question: "암호 목록 조사의 여섯 층을 쓰고 가장 갱신하기 어려운 층을 고르세요.",
+        answerChecklist: ["프로토콜, 인증서, 라이브러리, 하드웨어, 저장 데이터, 외부 공급자", "하드웨어(보안 모듈·부트 롬 검증 키)", "하드웨어는 현장에서 바꾸기 어려워 Y가 긺"],
+        sectionId: "layers",
+        requiredConcepts: ["crypto-inventory-six-layers"],
+      },
+      {
+        level: "basic",
+        question: "서명 칸 128바이트에 ML-DSA-44 서명 2,420바이트를 담을 때 초과 바이트와 배율을 구하세요.",
+        answerChecklist: ["2,420 − 128 = 2,292바이트 초과", "2,420 ÷ 128 ≈ 18.9배", "칸과 그것을 읽는 코드를 함께 바꿔야 함"],
+        sectionId: "agility",
+        requiredConcepts: ["crypto-agility-concrete-conditions"],
+      },
+      {
+        level: "advanced",
+        question: "2년 뒤 출하해 15년 쓰는 기기의 펌웨어 검증 키가 Z를 15년으로 가정할 때 언제까지 양자내성이어야 하는지 계산하고 이유를 쓰세요.",
+        answerChecklist: ["Y 2년 + X 15년 = 17 > 15", "2년 늦으므로 출하 시점에 이미 양자내성이어야 함", "현장에서 갱신 못 하므로 기기 수명이 X"],
+        sectionId: "order",
+        requiredConcepts: ["immutable-keys-first-migration", "migration-x-plus-y-inequality"],
+      },
+      {
+        level: "advanced",
+        question: "키 교환이 서명보다 먼저 놓이는 이유를 X의 뜻의 차이로 설명하세요.",
+        answerChecklist: ["키 교환의 X는 통신 기밀 유지 기간이고 지금 녹음된 것이 대상", "서명은 소급 공격이 없어 검증 순간만 믿으면 됨", "기기에 박힌 검증 키는 기기 수명이 X라 예외"],
+        sectionId: "order",
+        requiredConcepts: ["migration-x-plus-y-inequality", "pqc-deadline-years-2030-2031-2035"],
+      },
+      {
+        level: "advanced",
+        question: "암호 민첩성이 알고리즘 이름을 코드에서 빼는 것보다 넓은 이유를 구체 조건 셋 이상으로 쓰세요.",
+        answerChecklist: ["설정으로 선택하고 협상에 새 알고리즘을 끼울 수 있음", "고정 크기 칸이 없음", "인증서 갱신 자동화와 하향 방지", "키 관리 시스템과 보안 모듈의 민첩성"],
+        sectionId: "agility",
+        requiredConcepts: ["crypto-agility-concrete-conditions"],
+      },
+      {
+        level: "advanced",
+        question: "공급자 질문서에 반드시 넣을 항목 셋과 이유를 쓰세요.",
+        answerChecklist: ["현재 알고리즘과 양자내성 지원 버전·날짜", "고정 크기 한도와 현장 갱신 가능 여부", "구성 요소 목록 제공 여부", "내가 설정을 읽을 수 없으므로 질문으로만 얻음"],
+        sectionId: "ask",
+        requiredConcepts: ["crypto-inventory-six-layers", "immutable-keys-first-migration"],
+      },
+    ],
+  },
+  "crypto/qkd-distance-nodes-and-device-attacks": {
+    entryLevel: false,
+    entryNote:
+      "300 km 떨어진 두 데이터센터가 받은 QKD 제안서의 거리와 키 속도가 한 조건의 숫자인지 묻는 장면에서 시작해, 손실 표와 속도 상한, 기록 거리의 7시간, 신뢰 노드의 8비트 예, 검출기 공격의 8회차 표를 같은 가정 숫자로 따라갑니다.",
+    coreIdea:
+      "광섬유 손실이 지수라 중계 없는 직결 링크의 키 속도는 통과율의 약 1.44배를 넘지 못하고, 기록 거리의 키는 쓸 수 있는 속도가 아닙니다. 거리를 잇는 신뢰 노드는 종단 키를 평문으로 보며 양자 중계기는 아직 실용이 아닙니다. 증명된 프로토콜도 검출기 공격으로 오류 없이 뚫리므로 프로토콜 보안과 제품 보안을 나눠 읽고, 기관들이 PQC를 먼저 권하는 이유를 이 계산이 받칩니다.",
+    assumedKnowledge: [
+      { id: "qkd-bb84-basis-sifting", role: "기저 선택과 같은 기저 회차만 남기는 선별을 검출기 공격 8회차 표의 기저 비교에 재사용합니다." },
+      { id: "qkd-authenticated-device-boundary", role: "상대 인증과 장치·중계소 신뢰 조건의 구분을 거리·노드·기관 입장으로 확장합니다." },
+      { id: "quantum-amplitude-measurement", role: "측정이 상태를 깨서 값을 모르는 신호를 증폭할 수 없다는 근거로 재사용합니다. 복제 불가 글(Q2)은 병합 전이라 대기." },
+      {
+        id: "no-cloning-theorem",
+        role: "Q2의 복제 불가가 중간에서 신호를 증폭할 수 없는 이유입니다.",
+      },
+      {
+        id: "quantum-teleportation",
+        role: "Q2의 텔레포테이션이 양자 중계기의 바탕입니다.",
+      },
+    ],
+    introducedHere: [
+      { id: "qkd-fiber-loss-repeaterless-rate-bound", role: "0.2 dB/km 손실표와 1.44η 상한을 200 km 144 kbit/s, 400 km 14.4 bit/s로 계산합니다." },
+      { id: "qkd-twin-field-reach-vs-usable-rate", role: "1,002 km의 펄스당 9.53×10⁻¹²를 256비트 7시간과 직결 상한의 7억 배로 읽습니다." },
+      { id: "qkd-trusted-node-key-exposure", role: "8비트 XOR 예로 노드가 K를 평문으로 보는 과정을 보입니다." },
+      { id: "qkd-satellite-link-and-quantum-repeater", role: "위성의 손실 모양과 신뢰 노드 문제, 얽힘 교환 중계기의 현재 상태를 소개합니다." },
+      { id: "qkd-detector-blinding-attack", role: "8회차 표로 기저가 같은 회차만 클릭해 오류 0이 되는 과정을 소개합니다." },
+      { id: "qkd-protocol-vs-implementation-security", role: "증명된 프로토콜과 검증된 제품을 나누는 기준을 소개합니다." },
+      { id: "qkd-agency-positions-vs-pqc", role: "영국·미국 기관이 PQC를 먼저 권하는 이유와 QKD 쪽 논리의 균형을 소개합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "qkd-fiber-loss-repeaterless-rate-bound",
+        sectionId: "bound",
+        intuition: "물이 새는 호스에 펌프를 못 달면 먼 곳에는 새는 만큼만 도착하고, 그 도착량이 곧 나를 수 있는 양의 천장입니다.",
+        workedExample: "200 km는 40 dB라 η=10⁻⁴이고 1.44×10⁻⁴×10억 = 144,000 비트/초, 400 km는 η=10⁻⁸이라 14.4 비트/초입니다(펄스율은 가정).",
+        boundary: "상한은 중계기 없는 직결 링크의 이론값이며 실제 장치는 검출 효율과 오류 정정으로 더 낮습니다. 논문 그림은 0.2 dB/km를 가정합니다.",
+        proofIdea: "광섬유는 신호를 통과율 η로만 남기고 양자 신호는 중간에서 고전 증폭할 수 없으므로, 도착한 몫보다 많은 비밀을 실을 수 없다는 것이 상한의 핵심입니다. 그 값이 −log₂(1−η)이고 η가 작으면 약 1.44η입니다.",
+        counterexample: "중계기 없는 직결 링크가 아니면 이 상한은 성립하지 않습니다. twin-field처럼 가운데 측정소를 두면 키 속도가 √η를 따라 같은 거리의 직결 상한을 약 7억 배 넘습니다.",
+        scientificGrounding: {
+          observable: "광섬유 끝에서 받는 펄스의 통과율 η와 그 링크가 낼 수 있는 펄스당 비밀 키 비트 수를 봅니다.",
+          unitsAndDimensions: "손실은 dB(1 km에 약 0.2 dB), 통과율 η는 무차원, 키 속도는 펄스당 비트에 펄스율(초당 10억 펄스 가정)을 곱한 비트/초입니다.",
+          modelAssumptions: "1 km에 0.2 dB를 잃는 광섬유, 중계기 없는 직결 링크, 초당 10억 펄스라는 가정 위에서 η가 작을 때 1.44η로 근사합니다.",
+          measurementExample: "200 km는 40 dB라 η=10⁻⁴이고 1.44×10⁻⁴×10억 = 144,000 비트/초, 400 km는 η=10⁻⁸이라 14.4 비트/초입니다.",
+          invalidConditions: "중계기나 가운데 측정소가 있는 구조, 손실 계수와 펄스율이 다른 링크에는 이 수치를 쓸 수 없고 실제 장치는 검출 효율과 오류 정정 때문에 상한보다 낮습니다.",
+          referenceFrame: "송신기에서 수신기까지 이어진 하나의 광섬유 경로를 따른 거리(km)와 손실(dB)을 기준으로 하며 정지한 실험실 링크를 가정합니다.",
+        },
+      },
+      {
+        id: "qkd-twin-field-reach-vs-usable-rate",
+        sectionId: "record",
+        intuition: "두 사람이 가운데에서 만나면 각자 절반만 걷지만, 먼 길이라 만나서 주고받는 양은 여전히 적습니다.",
+        workedExample: "9.53×10⁻¹² × 10⁹ = 0.00953 비트/초, 256 ÷ 0.00953 ≈ 26,900초 ≈ 7.5시간이고 같은 거리 직결 상한 1.3×10⁻²⁰의 약 7억 배입니다.",
+        boundary: "펄스당 값은 점근 값(저자 평가)이고 초당 10억 펄스는 가정입니다. 유한 길이 값은 952 km에서 8.75×10⁻¹²입니다. 실험실 조건입니다.",
+        scientificGrounding: {
+          observable: "가운데 측정소를 쓴 링크의 펄스당 비밀 키 비트 수와 도달 거리(km)를 봅니다.",
+          unitsAndDimensions: "펄스당 키 비트는 무차원이고 초당 10억 펄스를 가정해 비트/초로 바꾸며, 256비트 키를 얻는 시간은 초·시간 단위입니다.",
+          modelAssumptions: "양쪽이 각자 절반 거리만 보내 키 속도가 약 √η를 따르고, 펄스당 값은 점근 값(저자 평가)이며 초당 10억 펄스는 가정입니다.",
+          measurementExample: "1,002 km의 펄스당 9.53×10⁻¹²에 10⁹를 곱하면 0.00953 비트/초이고 256÷0.00953 ≈ 26,900초 ≈ 7.5시간입니다.",
+          invalidConditions: "유한 길이에서는 값이 달라지고(952 km에서 8.75×10⁻¹²) 실험실 조건을 벗어난 선로나 다른 펄스율에는 이 수치를 그대로 옮길 수 없습니다.",
+          referenceFrame: "두 송신자와 가운데 측정소를 잇는 두 광섬유 구간의 거리(km)를 기준으로 하며 정지한 실험실 배치를 가정합니다.",
+        },
+      },
+      {
+        id: "qkd-trusted-node-key-exposure",
+        sectionId: "trusted",
+        intuition: "택배를 중간 창고에서 풀어 다시 포장해 보내면 창고 직원은 내용물을 봅니다.",
+        workedExample: "K=10110010, K1=01101100, K2=11010110이면 A가 K⊕K1=11011110을 보내고, 노드가 K1로 열어 K를 얻고 K⊕K2=01100100을 B에 보내며 B가 K2로 K를 얻습니다.",
+        boundary: "XOR 가림은 설명용 한 예이며 실제 망의 중계 방식은 장비마다 다릅니다. 노드 보안 수준은 이 글이 평가하지 않습니다.",
+      },
+      {
+        id: "qkd-satellite-link-and-quantum-repeater",
+        sectionId: "satellite-repeater",
+        intuition: "위성은 지상 광섬유보다 훨씬 곧은 길을 열어 주고, 중계기는 길 중간에서 내용물을 보지 않고 연결만 이어 주는 장치입니다.",
+        workedExample: "1,200 km 광섬유 240 dB는 10⁻²⁴이고 최대 10²⁰배 효율이면 10⁻⁴, 200 km 광섬유와 비슷한 손실입니다.",
+        boundary: "위성 수치는 논문 초록의 저자 평가이고 중계기 시연은 보도자료만 읽어 키 속도를 알지 못합니다.",
+        scientificGrounding: {
+          observable: "위성과 지상국 사이 구간의 손실(효율)과, 그 구간을 이어 종단 키를 만들 때 키를 아는 주체가 누구인지를 봅니다.",
+          unitsAndDimensions: "손실은 dB와 무차원 효율(10⁻²⁴, 10⁻⁴), 거리는 km입니다.",
+          modelAssumptions: "위성은 대기 밖에서 손실이 거리의 제곱으로 늘고, 최대 10²⁰배 효율은 논문 초록의 저자 평가이며, 양자 중계기는 얽힘을 메모리에 두고 측정으로 잇는다고 봅니다.",
+          measurementExample: "1,200 km 광섬유 240 dB는 10⁻²⁴이고 위성 구간의 최대 10²⁰배 효율을 곱하면 10⁻⁴로, 200 km 광섬유와 비슷한 손실입니다.",
+          invalidConditions: "두 지상국과 따로 키를 만들면 위성이 신뢰 노드가 되어 종단 키를 알고, 양자 중계기는 실용 키 속도의 장치가 없고 보도자료만 읽어 키 속도를 알지 못하므로 이 수치로 속도를 말할 수 없습니다.",
+          referenceFrame: "지상국과 위성을 잇는 시선 경로의 거리(km)를 기준으로 하며 위성이 움직이는 구간 전체의 궤도 좌표는 다루지 않았습니다.",
+        },
+      },
+      {
+        id: "qkd-detector-blinding-attack",
+        sectionId: "blinding",
+        intuition: "도청자가 검출기를 눈멀게 해 도청자가 같은 기저로 본 회차에서만 소리가 나는 경보기로 바꿉니다.",
+        workedExample: "8회차에서 수신 기저가 도청자와 같은 5회차만 클릭하고 기저 비교 뒤 3비트(1, 5, 7번)가 남으며 오류 0입니다.",
+        boundary: "공격 논문은 초록만 읽었고 기저별 클릭 규칙은 이 유형의 일반 설명입니다. 모든 QKD 장치에 해당한다고 단정하지 않습니다.",
+        scientificGrounding: {
+          observable: "검출기의 클릭 기록과 도청자·수신자의 기저 일치 여부, 기저 비교 뒤 표본의 오류율을 봅니다.",
+          unitsAndDimensions: "클릭 여부와 키 비트는 회차 단위 이진값이고 오류율은 무차원 비율입니다.",
+          modelAssumptions: "밝은 빛으로 검출기가 세기 문턱 모드가 되고, 도청자가 먼저 잰 결과를 문턱을 살짝 넘는 펄스로 재전송해 기저가 같은 회차만 클릭한다고 둡니다.",
+          measurementExample: "8회차에서 수신 기저가 도청자와 같은 5회차만 클릭하고 기저 비교 뒤 3비트(1, 5, 7번)가 남으며 오류는 0이라 표본 검사를 통과합니다.",
+          invalidConditions: "검출기가 문턱 모드로 바뀌지 않거나 기저별 클릭 규칙이 다른 장치에는 성립하지 않고, 공격 논문은 초록만 읽었으므로 모든 QKD 장치에 해당한다고 단정할 수 없습니다.",
+          referenceFrame: "도청자와 수신자 검출기 사이의 광 경로와 회차 번호 순서를 기준으로 하며 정지한 실험실 장치를 가정합니다.",
+        },
+      },
+      {
+        id: "qkd-protocol-vs-implementation-security",
+        sectionId: "blinding",
+        intuition: "자물쇠 설계가 안전해도 문 틈이 있으면 열리는 것과 같습니다.",
+        workedExample: "프로토콜의 표본 검사가 오류 0으로 통과해도 도청자가 키 전체를 알 수 있는 8회차 표가 그 차이입니다.",
+        boundary: "일반 암호 모듈도 구현 공격에 노출되며, QKD의 시험·인증 체계가 상대적으로 덜 성숙하다는 것이 이 글의 서술 범위입니다.",
+      },
+      {
+        id: "qkd-agency-positions-vs-pqc",
+        sectionId: "agencies",
+        intuition: "수학 가정을 지우는 대신 장비와 사람과 선로를 믿어야 하는 거래입니다.",
+        workedExample: "영국 기관은 인증 부재, 통합 복잡성, 자원 많은 공격자에 대한 내성 미확보를 들고, 미국 기관은 장치 검증, 신뢰 중계, 비용, 서비스 거부를 듭니다.",
+        boundary: "기관 의견은 해당 기관의 정부·국가안보 용도에 대한 것이며 모든 국가와 용도의 금지가 아닙니다. 4개국 입장문 본문은 읽지 못했습니다.",
+      },
+    ],
+    conceptStages: [
+      {
+        label: "01 거리의 값",
+        relation: "손실이 지수라 거리와 키 속도가 서로를 깎고 직결 상한이 있습니다.",
+        concepts: ["qkd-fiber-loss-repeaterless-rate-bound", "qkd-twin-field-reach-vs-usable-rate"],
+      },
+      {
+        label: "02 거리를 잇는 방법",
+        relation: "구간으로 나누면 노드를 믿어야 하고 위성과 중계기가 그 문제를 어디까지 푸는지 봅니다.",
+        concepts: ["qkd-trusted-node-key-exposure", "qkd-satellite-link-and-quantum-repeater"],
+      },
+      {
+        label: "03 장치와 기관",
+        relation: "검출기 공격이 증명과 제품을 가르고 기관 입장의 이유가 됩니다.",
+        concepts: ["qkd-detector-blinding-attack", "qkd-protocol-vs-implementation-security", "qkd-agency-positions-vs-pqc"],
+      },
+    ],
+    exercises: [
+      {
+        level: "basic",
+        question: "광섬유 손실 0.2 dB/km에서 100 km와 200 km의 도착 비율을 각각 구하세요.",
+        answerChecklist: ["100 × 0.2 = 20 dB → 1%", "200 × 0.2 = 40 dB → 0.01%", "거리가 두 배면 도착은 100분의 1로 지수 감쇠"],
+        sectionId: "loss",
+        requiredConcepts: ["qkd-fiber-loss-repeaterless-rate-bound"],
+      },
+      {
+        level: "basic",
+        question: "초당 10억 펄스, 200 km 직결 링크의 속도 상한을 구하세요.",
+        answerChecklist: ["η = 10⁻⁴", "1.44 × 10⁻⁴ 비트/펄스", "약 144,000 비트/초"],
+        sectionId: "bound",
+        requiredConcepts: ["qkd-fiber-loss-repeaterless-rate-bound"],
+      },
+      {
+        level: "basic",
+        question: "거리를 200 km에서 400 km로 늘리면 상한은 몇 배가 되는지 쓰세요.",
+        answerChecklist: ["40 dB가 더해져 η가 10⁻⁸", "14.4 비트/초", "1만분의 1"],
+        sectionId: "bound",
+        requiredConcepts: ["qkd-fiber-loss-repeaterless-rate-bound"],
+      },
+      {
+        level: "basic",
+        question: "펄스당 9.53×10⁻¹²이고 초당 10억 펄스일 때 256비트 키를 얻는 데 걸리는 시간을 구하세요.",
+        answerChecklist: ["0.00953 비트/초", "256 ÷ 0.00953 ≈ 26,900초", "약 7.5시간"],
+        sectionId: "record",
+        requiredConcepts: ["qkd-twin-field-reach-vs-usable-rate"],
+      },
+      {
+        level: "basic",
+        question: "K=10110010, K1=01101100, K2=11010110일 때 A가 보내는 값, 노드가 B에 보내는 값, B가 얻는 값을 구하세요.",
+        answerChecklist: ["K⊕K1 = 11011110", "K⊕K2 = 01100100", "B는 01100100 ⊕ K2 = 10110010 = K"],
+        sectionId: "trusted",
+        requiredConcepts: ["qkd-trusted-node-key-exposure"],
+      },
+      {
+        level: "basic",
+        question: "검출기 공격 8회차 표에서 클릭 횟수와 기저 비교 뒤 남는 비트 수를 구하세요.",
+        answerChecklist: ["수신 기저가 도청자와 같은 1, 2, 4, 5, 7번에서 클릭 5회", "송신 기저와도 같은 1, 5, 7번만 남아 3비트", "남은 비트의 오류는 0"],
+        sectionId: "blinding",
+        requiredConcepts: ["qkd-detector-blinding-attack"],
+      },
+      {
+        level: "advanced",
+        question: "twin-field 기록 1,002 km가 직결 상한을 어긴 것이 아닌 이유와, 그래도 쓸 수 없는 이유를 숫자로 설명하세요.",
+        answerChecklist: ["직결 상한은 1.44η ≈ 1.3×10⁻²⁰, 기록은 9.53×10⁻¹²로 약 7억 배", "구조가 달라 각자 절반 거리만 가서 √η 규모(9.5×10⁻¹¹)에 비례", "초당 10억 펄스 가정에서도 256비트에 약 7시간"],
+        sectionId: "record",
+        requiredConcepts: ["qkd-fiber-loss-repeaterless-rate-bound", "qkd-twin-field-reach-vs-usable-rate"],
+      },
+      {
+        level: "advanced",
+        question: "위성 QKD가 신뢰 노드 문제를 푸는지 판단하고, 양자 중계기와 무엇이 다른지 쓰세요.",
+        answerChecklist: ["위성이 두 지상국과 따로 키를 만들면 위성이 두 키를 알아 신뢰 노드", "위성은 손실을 지수가 아닌 거리 제곱으로 바꿀 뿐", "중계기는 얽힘을 이어 노드가 키를 모르지만 실용 키 속도는 없음"],
+        sectionId: "satellite-repeater",
+        requiredConcepts: ["qkd-trusted-node-key-exposure", "qkd-satellite-link-and-quantum-repeater"],
+      },
+      {
+        level: "advanced",
+        question: "QKD 장비 제안서가 '300 km, 초당 수 Mbit'라고 할 때 던질 질문 다섯 가지와 그 근거를 쓰세요.",
+        answerChecklist: ["직결 상한(300 km는 60 dB, 10⁻⁶)을 넘는 속도면 직결이 아니거나 조건이 다름", "신뢰 노드 개수와 물리 보안", "점근 값인지 유한 길이 값인지", "검출기 공격 시험·인증과 상대 인증 방식", "선로 방해에 대한 서비스 거부 대응"],
+        sectionId: "use",
+        requiredConcepts: ["qkd-fiber-loss-repeaterless-rate-bound", "qkd-trusted-node-key-exposure", "qkd-protocol-vs-implementation-security"],
+      },
+      {
+        level: "advanced",
+        question: "QKD를 쓰자는 쪽의 논리와 기관들의 반론을 균형 있게 정리하세요.",
+        answerChecklist: ["QKD는 수학적 난제 가정이 없는 키 합의", "그러나 인증은 제공하지 않아 PQC 서명이나 사전 공유 키 필요", "장치·노드·통합 복잡성·서비스 거부라는 다른 가정이 들어옴", "영국은 정부·군 용도 미지원, 미국은 국가안보시스템에 권하지 않음"],
+        sectionId: "agencies",
+        requiredConcepts: ["qkd-agency-positions-vs-pqc"],
       },
     ],
   },

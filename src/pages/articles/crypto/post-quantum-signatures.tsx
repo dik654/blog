@@ -127,7 +127,7 @@ export default function Article() {
           <p className="leading-8">실제 SLH-DSA는 여러 사슬의 숫자 표현에 checksum을 더하는 WOTS+와, 메시지 요약에서 선택한 비밀 요소를 인증하는 FORS를 사용합니다. 나무의 형제 해시들을 함께 주면 검증자가 선택된 잎에서 루트를 재계산할 수 있습니다. 여러 층의 나무인 hypertree는 하위 루트를 다음 층 서명에 연결합니다.</p>
           <p className="leading-8">도메인과 나무·층·위치별 주소를 해시에 결속해 다른 역할의 계산이 섞이지 않게 합니다. Stateless는 사용자가 다음 일회용 키 번호를 영속 카운터로 관리하는 방식이 아니라는 뜻이며 내부 일회용·제한 사용 요소를 무제한 재사용해도 된다는 뜻이 아닙니다.</p>
           <p className="leading-8">FIPS204 표2에서 ML-DSA-44의 공개 키는1,312바이트, 서명은2,420바이트입니다. FIPS205 표2의 SLH-DSA-128s는 공개 키32바이트, 서명7,856바이트입니다. 키가 작은 방식이 서명도 작다는 결론은 성립하지 않습니다.</p>
-          <p className="leading-8">SLH-DSA의 s와 f는 작은 서명과 빠른 서명 쪽의 절충을 구분합니다. SHA2·SHAKE 및128·192·256 묶음도 확인해야 합니다. 실제 서명·검증 시간은 메시지와 구현, 장치 조건에서 측정합니다.</p>
+          <p className="leading-8">SLH-DSA는 LMS·XMSS 같은 상태 유지형 해시 서명과 달리 다음에 쓸 번호를 영속 카운터로 지킬 필요가 없다는 점에서 구분됩니다. SLH-DSA의 s와 f는 작은 서명과 빠른 서명 쪽의 절충을 구분합니다. SHA2·SHAKE 및128·192·256 묶음도 확인해야 합니다. 실제 서명·검증 시간은 메시지와 구현, 장치 조건에서 측정합니다.</p>
         </div>
 
         <SourceApplication source="FIPS 205 · §6–10와 Table 2" excerpt="stateless hash-based digital signature algorithm" application="공개 루트까지 경로를 검증하는 구조에 대응합니다. 사용자가 일회용 키의 다음 번호를 전역 카운터로 관리하는 방식과 구분하지만 내부 요소의 사용 규칙이 사라지는 것은 아닙니다." />
@@ -140,11 +140,15 @@ export default function Article() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">같은 마스크를 다른 challenge에 재사용하면 두 응답의 차이에서 마스크가 사라집니다. 장난감 식의 차이는 (c1−c2)s입니다. 실제 구현에서도 난수·내부 nonce·재시도 규칙을 임의로 바꾸지 않습니다.</p>
           <p className="leading-8">문서 서명은 내용이 사실이라는 증거가 아닙니다. 펌웨어는 올바르게 서명된 구버전일 수도 있으므로 하향 설치 방지와 키 폐기를 함께 검사합니다. 인증서·계정 복구·관리자 업그레이드가 예전 서명에 의존한다면 그 경로도 옮겨야 합니다.</p>
-          <p className="leading-8">2026-10-04 기준 FIPS204·205는 최종 표준입니다. Falcon 기반 FN-DSA와 HQC는 후속 표준화 중이며 최종 FIPS와 같은 상태로 나열하지 않습니다. FIPS204에는 2026-07-31 정정 예정 안내가 있어 구현자는 최신 문서를 대조해야 합니다.</p>
+          <p className="leading-8">2026-12 기준 FIPS204·205는 최종 표준입니다. Falcon 기반 FN-DSA는 후속 표준화 중이고 최종본이 아니며, 그 서명 절차의 구현 방식 변경 계획 등은 이 글에서 원문을 확인하지 못했습니다. HQC는 서명이 아니라 키 설정 쪽 후속 표준입니다. FIPS204에는 2026-07-31 정정 예정 안내가 있어 구현자는 최신 문서를 대조해야 합니다.</p>
+          <p className="leading-8">표준 후보도 늘었습니다. 2026-12 기준 NIST의 추가 서명 공모 3라운드 목록(2026-10-13 갱신)에는 아이소제니 SQIsign, 격자 HAWK, MPC-in-the-head MQOM·SDitH, 다변수 MAYO·QR-UOV·SNOVA·UOV, 대칭 기반 FAEST의 9종이 있고 HAWK는 제출팀이 철회했다고 표기됩니다. 부호 기반 서명은 남지 않았습니다.</p>
+          <p className="leading-8">같은 시기 NIST는 SP 800-230 초안(2026-04-13)에서 SLH-DSA 매개변수 6종을 더했습니다. 키 하나로 2²⁴번(약 1,677만 번)까지만 서명한다고 약속하는 대신 서명을 줄이고 검증을 빠르게 하며, 범용 승인이 아니라 펌웨어·소프트웨어·인증서 서명처럼 서명 횟수가 한정된 용도를 겨냥합니다. 사용자가 상한을 넘기지 않음을 보장해야 합니다.</p>
           <p className="leading-8">일반 CPU에서 동작하는 양자내성 서명과 광학 장비로 비밀을 나누는 QKD는 역할이 다릅니다. 블록체인에서는 이 서명을 실제로 검증할 코드·비용·전송 한도와 복구 권한까지 확인해야 합니다.</p>
         </div>
 <p className="mt-4 leading-8"><Link className="underline" to="/cs/blockchain/pq-account">실제 ERC-4337 계정에서 검증·nonce·복구 권한 옮기기</Link></p>
         <CitationBlock source="NIST PQC · 최신 표준화 상태" citeKey={4} href="https://csrc.nist.gov/Projects/Post-Quantum-Cryptography">2026-10-04 확인. FIPS203·204·205와 후속 Falcon·HQC 표준화 상태를 구분합니다.</CitationBlock>
+        <CitationBlock source="NIST · 추가 서명 공모 3라운드" citeKey={6} href="https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures">2026-12 확인. 후보 9종과 계열, HAWK 철회 표기를 읽었습니다. 3라운드 발표 일자는 페이지에 적혀 있지 않았습니다.</CitationBlock>
+        <CitationBlock source="NIST · SP 800-230 초안 공지" citeKey={7} href="https://csrc.nist.gov/News/2026/nist-releases-draft-sp-800-230">2026-12 확인. 2026-04-13 초안 공개, 6종 매개변수, 키당 2²⁴ 서명 상한, 범용 승인 아님을 읽었습니다. 최종본이 아닙니다.</CitationBlock>
         <CitationBlock source="FIPS 204 · 최신 정정 안내" citeKey={5} href="https://csrc.nist.gov/pubs/fips/204/final">2026-07-31 정정 예정 항목 안내가 추가됐습니다. 정정표 파일은 접근 제한으로 직접 열지 못했으며 구체 정정 내용을 추정하지 않습니다.</CitationBlock>
         <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-300">서명 수학의 통과와 실제 서비스의 권한 이전을 따로 확인해 보세요.</p>
         <ReviewPrompts questions={["응답에 마스크를 더했는데도 후보를 버리는 이유는 무엇일까요? (답: 5절, 코드의 거절 경로는 8절)", "공개 키가 작으면 서명도 작다고 볼 수 있을까요? (답: 9절)", "정상 서명된 구버전 펌웨어를 무조건 설치해도 될까요? (답: 10절)"]} />

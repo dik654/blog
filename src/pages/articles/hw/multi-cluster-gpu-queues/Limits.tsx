@@ -1,0 +1,142 @@
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ProgressiveDetail from "@/components/articles/progressive-detail";
+
+const PROSE =
+  "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
+
+const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
+  {
+    label: "Kueue docs, MultiKueue",
+    href: "https://kueue.sigs.k8s.io/docs/concepts/multikueue/",
+    note: "관리·작업 클러스터 역할, AdmissionCheck·MultiKueueConfig·MultiKueueCluster, 여섯 걸음 흐름(먼저 수락한 곳이 이김), AllAtOnce·Incremental·External dispatcher(기본 묶음 3, 5분), kubeconfig 출처, 지원 Job 종류, 한계. 요약 도구로 읽음",
+  },
+  {
+    label: "Kueue docs, Cluster Queue",
+    href: "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/",
+    note: "nominalQuota·borrowingLimit·lendingLimit, cohort, reclaimWithinCohort. 요약 도구로 읽음",
+  },
+];
+
+/** 본문 대응: data(데이터 위치) → limits(깨지는 곳) → sources → review(prediction-questions). 숫자는 ../multi-cluster-gpu-queues.tsx 머리 주석. */
+export default function Limits() {
+  return (
+    <>
+      <section id="data" data-teach-level="4" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">6. 보내기 전에 데이터가 어디 있는지를 따져야 합니다</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            MultiKueue 문서에는 데이터 위치를 고려하는 설명이 없습니다. 큐는 GPU 자리만 보고 일을 보내므로, 데이터셋이 A에 있는데 B가 이기면 B가 데이터를 옮겨 와야 합니다. 그 시간이 기다림을 줄인 시간보다 길면 보낸 것이 손해입니다.
+          </p>
+        </div>
+        <CalculationWalkthrough
+          title="계산 장부 · 옮기는 시간과 줄어든 기다림"
+          question="2 TB 데이터셋이 A에 있을 때 B로 보내 3시간을 아끼는 것이 이득인가요?"
+          scope="설명용 가정입니다. 두 클러스터 사이 유효 대역 10 Gbit/s, 데이터 2 TB, 계산 시간은 따로 둡니다."
+          steps={[
+            {
+              label: "옮길 양",
+              expression: "2 TB × 8 × 1,000",
+              result: "16,000 Gbit",
+              reason: "1 TB를 8,000 Gbit로 보고 센 십진 근사입니다.",
+            },
+            {
+              label: "옮기는 시간",
+              expression: "16,000 ÷ 10",
+              result: "1,600초 = 26.7분",
+              reason: "대역이 끝까지 안정적으로 나온다는 이상적인 값입니다.",
+            },
+            {
+              label: "이득 판정",
+              expression: "180분 − 26.7분",
+              result: "153.3분 이득",
+              reason: "3시간(180분)을 아끼므로 옮기는 편이 낫습니다.",
+            },
+            {
+              label: "기다림이 5분뿐이라면",
+              expression: "5분 − 26.7분",
+              result: "21.7분 손해",
+              reason: "A에서 5분만 기다리면 되는데 데이터를 옮기면 오히려 늦습니다.",
+            },
+          ]}
+          conclusion="옮기는 시간이 줄어든 기다림보다 짧을 때만 다른 클러스터로 보내는 것이 이득입니다."
+          caveats={["대역 10 Gbit/s와 2 TB는 가정이고 실제로는 읽는 쪽 저장소 속도와 공유 대역이 한계를 정합니다.", "데이터가 이미 복제되어 있거나 이긴 곳에 있다면 이 비용은 없습니다."]}
+        />
+        <div className={PROSE}>
+          <p className="leading-7">
+            그래서 데이터가 큰 일은 작업 클러스터 목록에서 데이터가 있는 곳만 남기는 식으로 제한하거나, 데이터를 미리 복제해 둡니다. 어떤 방식으로 제한할지는 문서에 없어 이 글은 설계 판단으로만 적습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="limits" data-teach-level="5" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">7. 이 방식이 깨지는 곳</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            첫째, 문서가 적은 한계가 있습니다. 관리 클러스터가 스스로 작업 클러스터가 되지는 못하고, 상태 반영 장치가 없는 StatefulSet과 LeaderWorkerSet은 관리 쪽 Job 상태가 작업 클러스터와 어긋날 수 있어 Workload 상태를 확인해야 합니다.
+          </p>
+          <p className="leading-7">
+            둘째, 가장 맞는 곳이 아니라 가장 먼저 받는 곳이 이깁니다. 8장 노드가 흩어진 곳이 이기면 통신이 느려질 수 있고, 이는 큐가 아니라 배치 규칙의 일입니다. 위치 제약이 필요한 일은 작업 클러스터 안의 배치 설정으로 풀어야 합니다.
+          </p>
+          <p className="leading-7">
+            셋째, 문서는 두 곳이 거의 동시에 수락하는 경우를 쓰지 않았고 관리 클러스터가 멈췄을 때의 동작도 쓰지 않았습니다. 새 일을 보내는 길이 관리 클러스터 하나에 몰린다는 구조에서 이 글이 읽은 위험이지만, 문서가 확인해 준 내용은 아닙니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="sources" data-teach-level="6" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">8. 확인한 것과 확인하지 못한 것</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            제품 동작을 말한 문장은 아래 자료를 2026-12-24에 직접 열어 확인한 것입니다. 클러스터 셋과 빈 GPU 16·28·8, 24장짜리 Job, 3시간 뒤, 데이터 2 TB와 10 Gbit/s는 설명을 위해 구성한 가정이며 측정한 값이 아닙니다.
+          </p>
+        </div>
+        <ul className="my-4 space-y-2 pl-5 text-base leading-7">
+          {SOURCES.map((s) => (
+            <li key={s.href} className="list-disc">
+              <a href={s.href} target="_blank" rel="noreferrer" className="underline">
+                {s.label}
+              </a>
+              <span className="text-muted-foreground"> — {s.note}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={PROSE}>
+          <p className="leading-7">
+            확인하지 못한 것이 있습니다. 관리 클러스터 쪽 대기열의 할당량을 어떻게 설정하는지, 동시 수락 때의 동작, 관리 클러스터 장애 때의 동작, 데이터 위치 고려는 읽은 문서 쪽에 적혀 있지 않았습니다. 설정 객체의 상세 필드와 YAML은 쓰지 않았습니다.
+          </p>
+          <p className="leading-7">
+            논문은 읽지 않았고 다른 도구(Slurm 연합, 클라우드 사업자의 다중 클러스터 서비스, Volcano)는 열지 않았습니다. 버전별 기본값은 문서의 현재 값이라 쓰는 시점에 다시 봐야 합니다.
+          </p>
+        </div>
+        <ProgressiveDetail
+          title="이 장이 다루지 않은 주변"
+          preview="여러 클라우드에서 임대 GPU를 찾는 도구, 클러스터 사이 네트워크와 인증 설계는 범위 밖입니다."
+        >
+          <div className={PROSE}>
+            <p className="leading-7">
+              여러 클라우드에서 값싼 GPU를 찾아 작업을 올리는 도구와 작업 클러스터 접속용 자격 증명의 회전·감사는 열어 확인하지 못해 쓰지 않았습니다.
+            </p>
+          </div>
+        </ProgressiveDetail>
+      </section>
+
+      <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">9. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            B의 빈 GPU가 20장으로 줄면 어느 클러스터가 24장 Job을 받을까요? (답: 세 곳 모두 24 미만이라 어디도 수락하지 못하고 대기합니다, 4절)
+          </p>
+          <p className="leading-7">
+            작업 클러스터가 9곳이고 자리 있는 곳이 아홉 번째일 때 stepSize 3의 최대 지연은 얼마일까요? (답: (3 − 1) × 5 = 10분, 5절)
+          </p>
+          <p className="leading-7">
+            데이터가 4 TB라면 10 Gbit/s에서 옮기는 데 얼마나 걸릴까요? (답: 3,200초, 곧 53.3분, 6절의 같은 식)
+          </p>
+          <p className="leading-7">
+            Job의 복사본이 만들어지는 곳은 몇 곳일까요? (답: Workload 복사본은 지명된 곳 모두, Job은 이긴 한 곳, 4절)
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

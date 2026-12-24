@@ -515,6 +515,171 @@
       "route": "gpu/ethernet-ai-fabric-cases",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#ai-망-사례편-두-글-2026-12-24"
+    },
+    {
+      "route": "ai/batch-inference-lane-and-shared-pool",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "gpu/multi-cluster-gpu-queues",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "ai/kv-cache-tiering-offload-vs-recompute",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "ai/model-sleep-wake-and-load-time",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "gpu/gpu-node-failure-triage-and-ettr",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "gpu/gpu-fragmentation-bin-packing-and-scale-in",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "ai/speculation-length-adaptation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "cloud/software-l4-balancer-internals",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "isms-aml/sender-bound-tokens-dpop-mtls",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#운영-공백-주제-아홉-글-2026-12-24"
+    },
+    {
+      "route": "ai/world-model-five-meanings",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#월드-모델-상-네-글-2026-12-24"
+    },
+    {
+      "route": "ai/model-based-rl-imagination",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#월드-모델-상-네-글-2026-12-24"
+    },
+    {
+      "route": "ai/interactive-video-world-models",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#월드-모델-상-네-글-2026-12-24"
+    },
+    {
+      "route": "ai/realtime-world-model-serving",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#월드-모델-상-네-글-2026-12-24"
+    },
+    {
+      "route": "ai/scene-3d-big-picture",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#사진에서-3d-장면으로-다섯-글-2026-12-24"
+    },
+    {
+      "route": "ai/camera-geometry-triangulation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#사진에서-3d-장면으로-다섯-글-2026-12-24"
+    },
+    {
+      "route": "ai/nerf-volume-rendering",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#사진에서-3d-장면으로-다섯-글-2026-12-24"
+    },
+    {
+      "route": "ai/gaussian-splatting",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#사진에서-3d-장면으로-다섯-글-2026-12-24"
+    },
+    {
+      "route": "ai/feedforward-3d-reconstruction",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#사진에서-3d-장면으로-다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/qubit-amplitude-phase-measurement",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/entanglement-no-cloning-teleportation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/quantum-gates-and-reversible-circuits",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/interference-and-first-quantum-algorithms",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/quantum-fourier-transform-and-phase-estimation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/shor-algorithm-circuit-and-cost",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/qubit-hardware-metrics-and-platforms",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/quantum-error-correction-surface-code",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/fault-tolerant-gates-magic-states-decoders",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "quantum/reading-quantum-resource-estimates",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "crypto/pqc-standards-map-and-families",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "crypto/hybrid-key-exchange-tls-ssh",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "crypto/pq-certificates-and-signature-size",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "crypto/pqc-migration-timelines-and-inventory",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "crypto/qkd-distance-nodes-and-device-attacks",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
     }
   ]
 }

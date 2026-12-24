@@ -1,0 +1,95 @@
+import { Link } from "react-router-dom";
+import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+
+const PROSE =
+  "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
+
+/** 본문 대응: 7(connector) → 8(network). 숫자는 ../kv-cache-tiering-offload-vs-recompute.tsx 머리 주석의 공유 숫자. */
+export default function Connectors() {
+  return (
+    <>
+      <section id="connector" data-teach-level="4" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">7. 엔진과 저장소 사이에는 연결부가 있고, 스케줄러와 워커가 일을 나눕니다</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            엔진마다 KV를 놓는 모양이 다르고 저장소도 CPU 메모리, 디스크, 원격으로 제각각이라, 둘을 직접 이으면 조합마다 코드를 새로 써야 합니다. 그래서 엔진 쪽 연결부 한 겹을 두고 그 뒤에 저장소를 갈아 끼웁니다.
+          </p>
+          <p className="leading-7">
+            vLLM 문서는 연결부를 둘로 나눕니다. 스케줄러와 같은 프로세스에서 도는 스케줄러 쪽 연결부가 어떤 전송을 할지 정하고, 워커 프로세스의 워커 쪽 연결부가 attention 모듈과 함께 KV를 층별로 저장하고 불러옵니다.
+          </p>
+          <p className="leading-7">
+            이렇게 나누면 &quot;이 요청의 앞부분이 어느 계층에 있나&quot;라는 질문은 스케줄러가 받고, 실제 byte를 옮기는 일은 워커가 맡습니다. 3.3 GB/s 기준선을 적용할 곳도 스케줄러 쪽이고 호출 준비를 줄일 곳은 워커 쪽입니다.
+          </p>
+          <p className="leading-7">
+            같은 문서에 연결부 구현이 여럿 나열됩니다. CPU 메모리로 내리는 오프로딩용(CPU 쪽 블록 크기를 token 수로, 쓸 CPU 메모리를 byte로 설정), 이동 라이브러리 위에서 노드 사이로 보내는 것, 여러 연결부를 순서대로 이어 붙이는 다중 연결부 등입니다.
+          </p>
+          <p className="leading-7">
+            LMCache는 이 층을 하나의 독립된 캐시 계층으로 만든 오픈소스입니다. 저자들은 이동을 묶어 하고 계산과 입출력을 겹치는 것, 엔진 변화와 분리되는 모듈형 연결부, GPU·CPU·저장소·망에 걸친 캐시를 다루는 제어 API를 핵심으로 듭니다.
+          </p>
+        </div>
+        <CalculationWalkthrough
+          title="계산 장부 · 층별로 불러오면 질문 부분의 계산이 가려진다"
+          question="8,192 token 앞부분은 CPU 메모리에서 올리고 새 질문 512 token만 계산한다면, 층별로 겹칠 때와 통째로 올린 뒤 계산할 때의 차이는 얼마인가요?"
+          scope="설명용 가정입니다. 32층, 층마다 앞부분 KV 32 MiB, 선로 25 GB/s, 질문 512 token의 prefill 속도 25,000 token/s. 층 l의 계산은 층 l의 앞부분 KV가 올라온 뒤에 시작하고 다음 층 복사와 겹칠 수 있다고 가정합니다."
+          steps={[
+            {
+              label: "층 하나를 올리는 시간",
+              expression: "33,554,432 byte ÷ 25×10⁹",
+              result: "약 1.34 ms",
+              reason: "1 GiB ÷ 32층이라 층마다 32 MiB이고, 32층이면 합이 43 ms입니다.",
+            },
+            {
+              label: "질문 512 token의 층당 계산",
+              expression: "512 ÷ 25,000 ÷ 32",
+              result: "약 0.64 ms",
+              reason: "전체 20.5 ms를 32층으로 나눈 값입니다.",
+            },
+            {
+              label: "통째로 올린 뒤 계산",
+              expression: "43 + 20.5",
+              result: "약 63.5 ms",
+              reason: "복사가 끝나야 계산이 시작되므로 두 시간이 더해집니다.",
+            },
+            {
+              label: "층별로 겹칠 때",
+              expression: "32 × 1.34 + 0.64",
+              result: "약 43.5 ms",
+              reason: "복사가 한 층에 1.34 ms로 더 느려 복사가 선로를 채우고 마지막 층의 계산 0.64 ms만 뒤에 붙습니다.",
+            },
+          ]}
+          conclusion="층별 불러오기는 질문 부분의 계산 20 ms를 복사 뒤로 숨겨 63.5 ms를 43.5 ms로 줄입니다. 그래도 복사가 병목이라는 사실은 그대로입니다."
+          caveats={[
+            "겹침이 실제로 얼마나 되는지는 연결부 구현과 복사·계산이 쓰는 자원의 경합에 달렸고, 이 값은 가정한 이상적 겹침입니다.",
+            "질문이 길면 층당 계산이 복사보다 길어져 병목이 계산으로 넘어갑니다.",
+          ]}
+        />
+        <div className={PROSE}>
+          <p className="leading-7">
+            LMCache 저자들은 vLLM과 함께 쓰면 여러 차례 문답과 문서 분석 부하에서 처리량이 최대 15배 늘었다고 보고합니다(저자 평가이고 부하의 재사용 정도에 크게 달렸습니다). 또 원격 저장소에서 KV를 가져오는 일이 prefill 지연을 늘릴 수 있다고도 적습니다.
+          </p>
+          <p className="leading-7">
+            이 글은 연결부 구현의 내부(어느 블록을 언제 내리는지, 쫓아내는 규칙)는 다루지 않습니다. 열어 확인한 범위는 연결부 문서의 구성과 설정 이름까지입니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="network" data-teach-level="5" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-bold">8. 노드 밖으로 나가는 순간 사본은 망 위의 한 줄이 됩니다</h2>
+        <div className={PROSE}>
+          <p className="leading-7">
+            다른 서버의 사본을 쓰면 대역폭은 선로 속도가 아니라 그 서버 NIC를 몇 개 요청이 나눠 쓰느냐로 정해집니다. 100 Gbps NIC의 실효 10 GB/s를 요청 네 개가 한꺼번에 가져가면 요청마다 2.5 GB/s이고, 이는 3.3 GB/s 기준선 아래입니다.
+          </p>
+          <p className="leading-7">
+            그래서 인기 있는 앞부분을 한 서버에만 두면 그 서버에서 가져오는 것이 점점 불리해지고, 복사본을 여러 서버에 두거나 스케줄러가 요청을 사본 가까이 보내는 설계가 따라옵니다. 후자는 <Link to="/cs/ai/disaggregated-prefill-decode-serving#paper-mooncake">분리 서빙 글의 Mooncake 절</Link>이 다룹니다.
+          </p>
+          <p className="leading-7">
+            여러 서버가 한 서버에서 동시에 가져가는 상황은 스위치 버퍼를 채우는 다대일 쏠림과 같은 모양입니다. 이 쏠림이 망에서 어떻게 막히고 PFC·ECN이 무엇을 다르게 하는지는 <Link to="/cs/gpu/roce-congestion-host-vs-switch#incast">RoCE 혼잡 제어 글</Link>이, 추론에서 RDMA가 필요한 지점은 같은 글의 <Link to="/cs/gpu/roce-congestion-host-vs-switch#inference-need">8절</Link>이 이미 설명합니다.
+          </p>
+          <p className="leading-7">
+            신호별 비교(표시, 지연, 스위치 내부 측정값)는 <Link to="/cs/gpu/rdma-congestion-signals">짝글</Link>에 있고 이 글은 되풀이하지 않습니다. 여기서 가져갈 것은 하나입니다. 원격 계층의 대역폭을 선로 속도로 쓰지 말고 동시에 가져가는 요청 수로 나눈 값으로 쓴다는 것입니다.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

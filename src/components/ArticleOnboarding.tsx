@@ -8,7 +8,7 @@ import {
   type ConceptFlow,
   type GuidanceLink,
 } from "@/content/article-guidance";
-import { EDITORIAL_BOUNDARIES } from "@/content/editorial-ownership";
+import { EDITORIAL_BOUNDARIES, type EditorialBoundary } from "@/content/editorial-ownership";
 import { ARTICLE_LEARNING } from "@/content/article-learning";
 import { getKnowledgeConcept } from "@/content/knowledge-graph";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -62,8 +62,8 @@ export default function ArticleOnboarding({
       }
     : undefined;
   const effectiveBeginnerStart = learningStart ?? beginnerStart;
-  const boundary =
-    EDITORIAL_BOUNDARIES[article.slug as keyof typeof EDITORIAL_BOUNDARIES];
+  // 글이 수천 편이 되면 키 합집합 인덱싱이 타입 검사기의 한계(TS2590)를 넘으므로 느슨한 맵으로 읽는다.
+  const boundary = (EDITORIAL_BOUNDARIES as unknown as Readonly<Record<string, EditorialBoundary | undefined>>)[article.slug];
   const reuseLinks = uniqueLinks([
     ...(CONCEPT_REUSE[routeKey] ?? []),
     ...(boundary?.reuses.map((link) => ({

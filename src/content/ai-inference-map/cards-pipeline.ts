@@ -120,4 +120,30 @@ export const PIPELINE_CARDS: readonly MapCard[] = [
       },
     },
   },
+  {
+    id: "realtime-world-model",
+    layer: "pipeline",
+    kind: "원리",
+    concept: "영상 월드 모델 서빙",
+    question: "키를 누르면 바로 화면이 나오는 영상 모델 서버는 LLM 서버와 무엇이 다른가요?",
+    aliases: ["늦은 프레임은 왜 느린 토큰과 다른가?", "영상 월드 모델은 GPU 한 장에 몇 명을 얹나?", "영상 스트림의 캐시는 왜 굴러가야 하나?"],
+    prereq: ["kv-cache"],
+    deeper: [
+      { label: "프레임 하나의 일의 양", href: "/cs/ai/realtime-world-model-serving#workload" },
+      { label: "묶음 처리와 반응 지연", href: "/cs/ai/realtime-world-model-serving#chunk" },
+      { label: "캐시에는 끝난 프레임만 들어갑니다", href: "/cs/ai/realtime-world-model-serving#cache" },
+      { label: "사용자 한 명이 GPU를 계속 쥡니다", href: "/cs/ai/realtime-world-model-serving#session" },
+    ],
+    tiers: {
+      basic: {
+        text: "채팅에서 늦은 토큰은 느린 것이지만 영상에서 늦은 프레임은 끊김이라 마감 지표입니다. 프레임 하나가 토큰 수 × 잡음 제거 횟수만큼 순전파를 돌고, 사용자마다 캐시가 따로여서 GPU를 세션 내내 붙들기 쉽습니다.",
+      },
+      easy: {
+        text: "초당 20장이면 한 프레임에 쓸 시간이 50ms입니다. 프레임당 256 토큰, 잡음 제거 4번, 1.6B 모델이면 한 프레임이 마감의 약 3분의 1을 쓰고 GPU 한 장에 2스트림이지만, 140억 모델이면 스트림 하나에 GPU 3장 이상이 듭니다(설명용 가정).",
+      },
+      deep: {
+        text: "캐시에는 끝난 프레임만 올라가고 지금 프레임은 스텝마다 다시 계산합니다. 192프레임(9.6초) 맥락이 4.5 GiB라 한 시간은 TiB 단위여서, 가장 오래된 프레임을 지우며 굴리는 캐시를 씁니다. 버린 장면은 카메라가 돌아오면 다른 모양이 될 수 있습니다. 4장 묶음으로 내면 처리량은 오르지만 최악의 반응이 약 58ms에서 233ms로 늦어집니다.",
+      },
+    },
+  },
 ];

@@ -142,6 +142,10 @@ export default function VisionLanguageNavigationArticle() {
             나누는 원칙을, "언제 semantic 판단을 다시 호출할지"까지 조건화한 것이 selective
             reasoning입니다.
           </p>
+          <p>
+            SLAM이 만드는 지도와 위치 추정이 3D 장면 복원이라는 큰 문제의 어디에 놓이는지는{" "}
+            <Link to="/cs/ai/scene-3d-big-picture">3D 장면 이해의 큰 그림</Link>에서 먼저 정리합니다.
+          </p>
         </div>
 
         <AlgorithmBlock

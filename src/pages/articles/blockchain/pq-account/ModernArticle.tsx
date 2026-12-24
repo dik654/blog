@@ -53,7 +53,7 @@ export default function ModernArticle() {
    <NonceLayoutViz />
    <p>nonce는 재사용을 막는 값입니다. 이 구현은 상위 192비트 key와 하위 64비트 sequence를 나눠 계정·key별 순번을 관리합니다. 본문의 7→8은 key=0에서의 sequence 변화입니다. deposit은 EntryPoint가 관리하는 비용 예치금, prefund는 실행 전 예약할 비용이며 송금할 0.1 ETH와 구분됩니다.</p>
    <p>gas는 실행 자원을 계산하는 단위이고 단위당 가격을 곱해 비용을 구합니다. 1 Gwei는 10억분의 1 ETH입니다. 본문의 계정은 일반적으로 배포된 계정이며, 별도의 서명 집계·paymaster 비용 후원·EIP-7702 위임은 사용하지 않습니다.</p>
-   <p>양자내성 서명 중 ML-DSA는 NIST FIPS 204의 표준입니다. 계정 검증 코드를 바꿀 수 있다는 성질과 ML-DSA를 해당 체인에서 실행할 수 있다는 성질은 별개입니다. 서명 원리는 <Link className="underline" to="/cs/crypto/post-quantum-signatures">양자내성 서명</Link>, 위협의 원리는 <Link className="underline" to="/cs/crypto/quantum-computing-and-cryptographic-risk">양자 계산과 암호 위험</Link>으로 이어집니다.</p>
+   <p>양자내성 서명 중 ML-DSA는 NIST FIPS 204의 표준입니다. 계정 검증 코드를 바꿀 수 있다는 성질과 ML-DSA를 해당 체인에서 실행할 수 있다는 성질은 별개입니다. 서명 원리는 <Link className="underline" to="/cs/crypto/post-quantum-signatures">양자내성 서명</Link>, 위협의 원리는 <Link className="underline" to="/cs/crypto/quantum-computing-and-cryptographic-risk">양자 계산과 암호 위험</Link>으로 이어집니다. 타원곡선 서명을 깨는 데 드는 양자 자원의 추정 방식은 <Link className="underline" to="/cs/quantum/shor-algorithm-circuit-and-cost#dlog">Shor 알고리즘의 이산로그판</Link>에서 읽습니다(2026-12 기준).</p>
    <p data-stage-bridge="names" className="text-sm text-muted-foreground">이름을 세 장부에 붙였습니다. 실제 코드의 호출 순서로 같은 0.1 ETH 요청을 따라갑니다.</p>
   </section>
   <section id="account-abstraction-validation" data-teach-level="4" className="scroll-mt-20 space-y-5">

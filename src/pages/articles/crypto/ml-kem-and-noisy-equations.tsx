@@ -77,6 +77,7 @@ export default function Article() {
             오류가 없다면 공개된 표와 결과로 비밀을 푸는 정확한 연립방정식이 됩니다. 차원이 충분히 클 때 작은 오류가 섞인 관계를 풀기 어렵다는 성질을 사용합니다. 아무 잡음을 많이
             넣는 방식은 아닙니다.
           </p>
+          <p className="leading-8">이 어려움은 증명된 사실이 아니라 아직 깨지지 않은 가정입니다. 2026-12에는 Module-LWE를 차수에 대해 준다항 시간에 푸는 양자 알고리즘이 공개됐으나, 공개 저장소의 설명문은 점근 결과이며 ML-KEM 매개변수에는 실용적이지 않다고 적습니다(10절의 마지막 문단에서 숫자를 넣어 봅니다).</p>
           <p className="leading-8">오류는 공개 관계를 흐리게 하면서도 정상 수신자의 복원이 성공할 만큼 작아야 합니다. 너무 작거나 차원이 낮으면 공격이 쉬워질 수 있고 너무 크면 정상 복원도 깨집니다.</p>
         </div>
 
@@ -171,9 +172,16 @@ export default function Article() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">상대의 공개 키를 인증하지 않으면 공격자와 정상적으로 비밀을 만들 수 있습니다. 장기 복호 비밀키가 유출되면 저장된 캡슐도 다시 분석할 수 있으므로 전방 비밀성은 임시 키 사용과 삭제를 포함한 전체 프로토콜의 성질입니다.</p>
           <p className="leading-8">기존 방식과 PQC를 함께 쓰는 hybrid 구성도 두 바이트열을 아무렇게나 잇는 것으로 끝나지 않습니다. 결합 함수·인증·알고리즘 협상·하향 전환 방지를 명세대로 구성해야 합니다.</p>
+          <p className="leading-8">2026-12 기준 TLS 1.3의 구체적인 하이브리드 그룹은 RFC 10024(2026-08, Standards Track)에 있습니다. 설계 원칙과 SSH용 문서는 따로 있으나 열어 보지 않았습니다.</p>
+          <p className="leading-8">X25519MLKEM768은 클라이언트가 ML-KEM-768 공개 키 1,184바이트와 X25519 값 32바이트, 곧 1,216바이트를 보내고 서버가 캡슐 1,088바이트와 32바이트, 곧 1,120바이트로 답합니다. 두 크기는 RFC 10024 본문에서 직접 확인했습니다.</p>
+          <p className="leading-8">NIST IR 8547 최종본(2026-10-27)은 기본 매개변수로 ML-KEM-768을 권고하고, 2025년에 대안으로 고른 부호 기반 HQC는 FIPS가 개발 중이며 추가 KEM 선정 계획이 현재 없다고 적습니다. 격자 가정과 겹치지 않는 대안이라는 뜻일 뿐 지금 ML-KEM을 대체하라는 권고는 아닙니다.</p>
+          <p className="leading-8">2026-12 기준 공개된 Module-LWE 양자 알고리즘은 지수가 모듈 계수의 8제곱과 차수 로그의 제곱에 비례해 ML-KEM-768(계수 3, 차수 256)에서는 지수가 상수의 약 42만 배입니다. 저자들은 실용적이지 않다고 적었습니다. 그래도 가정이 영원하지 않다는 증거이므로 하이브리드와 알고리즘 교체 가능성을 유지합니다.</p>
           <p className="leading-8">실장에서는 난수 품질, 입력 검증, 일정한 실행 시간, 전력·오류 주입 등의 부채널을 확인합니다. 이 글은 고정 소스의 경로와 작은 산술을 확인했으며 실제 장치의 부채널 안전성이나 FIPS 준수 여부는 검증하지 않았습니다.</p>
         </div>
 
+        <CitationBlock source="RFC 10024 · TLS 1.3 하이브리드 키 교환 그룹" citeKey={5} href="https://www.rfc-editor.org/rfc/rfc10024.txt">2026-12 확인. 2026-08, Internet Standards Track. X25519MLKEM768의 key_share 1,216·1,120바이트를 본문에서 읽었습니다.</CitationBlock>
+        <CitationBlock source="NIST IR 8547 최종본" citeKey={6} href="https://csrc.nist.gov/pubs/ir/8547/final">2026-12 확인. 2026-10-27 최종본 PDF에서 ML-KEM-768 기본 권고와 HQC 상태 문장을 읽었습니다.</CitationBlock>
+        <CitationBlock source="Module-LWE 양자 알고리즘 · 공개 저장소 설명문" citeKey={7} href="https://github.com/anthropics/formal-math/tree/main/lattices">2026-12 확인. 정리문과 설명문만 읽었고 논문 본문·외부 검토·상수 c는 확인하지 못했습니다.</CitationBlock>
         <CitationBlock source="FIPS 203 최종본·정정 안내" citeKey={4} href="https://csrc.nist.gov/pubs/fips/203/final">2026-10-04 확인. 정정표 파일은 접근 제한으로 직접 읽지 못했으며 정정 내용을 추측하지 않습니다.</CitationBlock>
         <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-300">캡슐의 숫자와 상대 인증을 구별할 수 있는지 확인해 보세요.</p>
         <ReviewPrompts questions={["공개값 [9,6]에서 오류를 왜 모두 없애지 않을까요? (답: 5절)", "캡슐을 다시 만들어 일치 여부를 보는 이유는 무엇일까요? (답: 8절)", "정상적으로 같은 키를 만들었는데 상대 인증은 실패할 수 있을까요? (답: 10절)"]} />
