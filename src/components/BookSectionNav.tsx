@@ -23,12 +23,12 @@ function NeighborLink({
     <Link
       to={section.href}
       data-book-neighbor={direction}
-      className={`flex min-h-11 flex-col justify-center gap-0.5 rounded-lg border border-border/70 px-3 py-2.5 transition-colors hover:border-primary/50 ${next ? "sm:items-end sm:text-right" : ""}`}
+      className={`flex min-h-11 min-w-0 flex-col justify-center gap-0.5 rounded-lg border border-border/70 px-3 py-2.5 transition-colors hover:border-primary/50 ${next ? "sm:items-end sm:text-right" : ""}`}
     >
       <span className="text-sm font-semibold text-muted-foreground">
         {next ? "다음 절" : "이전 절"} · {sectionLabel(section)}
       </span>
-      <span className="break-keep text-base font-bold leading-6 text-foreground">
+      <span className="break-keep text-base font-bold leading-6 text-foreground [overflow-wrap:anywhere]">
         {next ? `${section.title} →` : `← ${section.title}`}
       </span>
     </Link>
@@ -62,7 +62,7 @@ export default function BookSectionNav({ route }: { route: string }) {
           · {sectionLabel(section)} · 목차에서 보기 →
         </span>
       </Link>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
         <NeighborLink section={previous} direction="previous" />
         <NeighborLink section={next} direction="next" />
       </div>
