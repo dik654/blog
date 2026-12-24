@@ -389,7 +389,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
         <section id="agents" data-teach-level="7" className="scroll-mt-20">
           <h2 className="mb-6 text-2xl font-bold">11. 긴 문맥 에이전트에게는 대화 수가 곧 용량입니다</h2>
           <div className={prose}>
-            <p>이 숫자가 왜 중요한지는 실제 사용 모양에서 드러납니다. 사용자 자신의 Claude Code 기록 887세션, 18,353회 호출에서 호출당 문맥 중앙값은 205K token이었습니다. 이 길이면 FP8 DCP8 노드에 17개, BF16 DCP1 노드에는 하나도 온전히 들어가지 않습니다. (계산)</p>
+            <p>이 숫자가 왜 중요한지는 긴 문맥 에이전트의 사용 모양에서 드러납니다. 호출당 문맥이 205K token인 코딩 에이전트 세션을 예로 둡니다. (가정) 이 길이면 FP8 DCP8 노드에 17개, BF16 DCP1 노드에는 하나도 온전히 들어가지 않습니다. (계산)</p>
             <p>자리가 모자라면 기록을 지우고 다음 호출 때 다시 만들어야 합니다. 공개 연구는 Qwen3.6-27B, H100 환경에서 동시 에이전트를 15에서 20으로 늘리자 prefix cache 적중률이 98.85%에서 16.78%로, 요청당 생성 속도가 30.08에서 16.96 tok/s로 떨어졌다고 보고합니다.</p>
             <p>
             18개 위로 넘치는 대화는 GPU 밖에 둡니다. 호스트 DRAM에 KV를 내려 두었다가 다시 올리는 LMCache 같은 계층이 다음 단계입니다. FP8 대화 하나의 전체
@@ -399,7 +399,7 @@ export default function MlaKvReplicationAndDecodeContextParallelArticle() {
           </div>
           <CalculationWalkthrough
             title="205K 문맥 에이전트를 몇 개 상주시키나"
-            question="사용자 기록의 중앙 문맥 205K token으로 GPU와 호스트 메모리 각각에 대화가 몇 개 들어갈까요?"
+            question="호출당 문맥을 205K token으로 가정하면 GPU와 호스트 메모리 각각에 대화가 몇 개 들어갈까요?"
             scope="Kimi K2.5 MLA latent만 셉니다. 호스트 쪽은 전체 latent를 한 벌 저장한다고 가정하고 LMCache의 metadata와 정렬은 넣지 않습니다."
             steps={[
               { label: "GPU, FP8 DCP8", expression: "3,621,504 ÷ 205,000", result: "17개", reason: "측정 용량을 대화 길이로 나눕니다." },

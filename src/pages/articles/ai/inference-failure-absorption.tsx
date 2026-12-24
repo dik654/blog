@@ -281,7 +281,7 @@ export default function InferenceFailureAbsorptionArticle() {
           attributed to confirmed hardware issues, such as GPU or host component
           failures&rdquo;라고 적고, CPU 관련 중단은 두 건입니다. 이 글이 쓰는
           것은 기간과 건수, 그리고 거기서 역산한 대당 무고장 시간까지입니다.
-          가속기 종류별 세부 비율은 이 글이 참고한 사내 정리본에 적혀 있으나
+          가속기 종류별 세부 비율은 이 글이 참고한 사전 조사 노트에 적혀 있으나
           원문 표와 숫자가 맞지 않아 싣지 않았습니다. 학습 클러스터의
           기록이라는 점도 짚어 둡니다. 추론에서는 복제본이 있어 장애가 곧 작업
           손실이 아니라 용량 손실이므로 같은 고장률이 같은 피해를 뜻하지
@@ -387,7 +387,7 @@ export default function InferenceFailureAbsorptionArticle() {
 
             <p className="leading-7">
               교차 검증에서 이 서술이 연쇄 붕괴를 부른다는 지적이 나왔고,
-              정리본에서는 &ldquo;수용량을 준비 상태로 표현하지 않는다&rdquo;로
+              고친 노트에서는 &ldquo;수용량을 준비 상태로 표현하지 않는다&rdquo;로
               바뀌었습니다. 같은 지적에서 상위 등급의 절대 무거절 약속도
               조건부 목표값으로 내려갔습니다.
             </p>

@@ -13,8 +13,6 @@ import {
 
 /**
  * LLM-as-a-judge 는 rubric 과 순서로 판정이 갈립니다
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function LlmAsAJudgeArticle() {
   return (

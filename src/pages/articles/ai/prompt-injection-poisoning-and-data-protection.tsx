@@ -12,8 +12,6 @@ import PiiMinimizationViz from "./prompt-injection-poisoning-and-data-protection
 
 /**
  * Prompt injection은 지시가 오는 경로로, poisoning은 오염 시점으로 갈립니다
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function PromptInjectionPoisoningAndDataProtectionArticle() {
   return (

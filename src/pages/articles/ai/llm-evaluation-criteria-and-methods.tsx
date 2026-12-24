@@ -15,8 +15,6 @@ import {
 
 /**
  * LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉩니다
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function LlmEvaluationCriteriaAndMethodsArticle() {
   return (

@@ -159,7 +159,7 @@ export default function InferenceStackStandardLevelsArticle() {
           듭니다. 같은 문서가 이 자원을 &ldquo;GA since v1.0.0&rdquo;으로
           표시합니다. 2026년 10월 6일 현재 문서를 다시 확인했습니다. v1.5.0부터
           <code>endpointPickerRef</code>는 API 수준에서 선택 항목이지만, 공식 문서는
-          아직 대부분의 구현에서 필요하다고 경고합니다. 이 글이 참고한 사내 정리본의
+          아직 대부분의 구현에서 필요하다고 경고합니다. 이 글이 참고한 사전 조사 노트의
           초판에는 이 자원이 2026년 4월 릴리스에서 GA 선언됐다고 적혀 있었는데
           문서와 맞지 않아, 교차 검증에서 정정된 쪽을 따랐습니다. 위층의 제어
           자원이 공급자마다 다르다는 것은 이 문서가 다루지 않으며 그 판단은 이
@@ -383,7 +383,7 @@ export default function InferenceStackStandardLevelsArticle() {
           60 requests per second&rdquo;에서 첫 토큰이 &ldquo;35 seconds to 120
           milliseconds&rdquo;로, 처리량이 &ldquo;More than doubled
           (+151%)&rdquo;, 요청 지연이 &ldquo;Down 35%&rdquo;입니다. 글을 직접
-          열어 확인했습니다. 이 글이 참고한 사내 정리본은 같은 실험을 첫 토큰
+          열어 확인했습니다. 이 글이 참고한 사전 조사 노트는 같은 실험을 첫 토큰
           최대 57배 단축과 처리량 2배로 적고 있는데, 위 수치로는 첫 토큰이 약
           292배이고 처리량이 2.51배라 맞지 않습니다. 확인한 쪽을 썼습니다. 이
           숫자는 공유 앞부분이 긴 합성 워크로드에서 나온 것이며 다른 워크로드로

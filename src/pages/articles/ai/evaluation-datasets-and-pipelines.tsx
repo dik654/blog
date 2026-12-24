@@ -17,8 +17,6 @@ import {
 
 /**
  * 평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 신뢰됩니다
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function EvaluationDatasetsAndPipelinesArticle() {
   return (

@@ -6,7 +6,7 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * 본문 대응: unit-mismatch 절 — 하드웨어 가격을 넣지 않고,
  * SLO를 지키는 처리량과 가동률에서 API와 비용이 같아지는 최대 시스템 가격을 역산한다.
- * 값은 docs/moe-serving-research-2026-11-03/raw/slo_scenarios_output_2026-11-03.txt 출력 그대로다.
+ * 값은 본문과 같은 가정으로 역산한 계산 출력 그대로다.
  */
 const TPS = [250, 400, 650, 900] as const;
 

@@ -74,8 +74,7 @@ export default function Article() {
           <p>
             요청은 PING이라는 문자열을 공백으로 구분해 정확히 32번 출력하라는
             것입니다. 다른 설명은 붙이지 않습니다. 작은 문자열을 따라가는 이
-            요청은 프로젝트 측정 기록의 exact-32 조건과 같습니다. 출력 검산의
-            전개는 설명을 위한 예입니다.
+            요청과 출력 검산의 전개는 설명을 위해 만든 예입니다.
           </p>
         </div>
         <PingCountViz />
@@ -332,15 +331,19 @@ export default function Article() {
         </h2>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            프로젝트의 2026-08-21 기록에서 raw model의 exact-32 검사는
-            qwen36-27b-fp8이 27/27, qwen35-9b가 0/27입니다. 반복 출력 경로를
-            고정 규칙으로 옮긴 뒤 9B 구성도 같은 exact case 27/27과 표현 변형
-            135/135를 통과했다고 기록됐습니다. 이 수치는 기존 측정 기록이며 이번
-            글 수정에서 새로 실험한 결과가 아닙니다.
+            정확히 N번 반복하라는 요청은 모델 크기만으로 결과가 정해지지
+            않는 작업입니다. 2024년의 한 연구는 범용 LLM의 세기 능력이 입력을
+            어떤 토큰으로 나누느냐에 따라 크게 달라진다고 보고합니다.
           </p>
           <p>
-            두 모델은 크기뿐 아니라 세대와 정밀도도 다릅니다. 고정된 문자열
-            출력을 모델 밖에서 처리한 결과는 작은 모델의 일반 추론이 더 좋다는
+            그래서 같은 exact-32 검사에서 한 모델은 모두 통과하고 다른 모델은
+            모두 실패하는 결과도 나올 수 있습니다. 이때 반복 출력 경로를 고정
+            규칙으로 옮기면 실패하던 모델을 쓰는 구성도 같은 검사를 통과합니다.
+            이 비교는 설명을 위한 가정이며 측정 결과가 아닙니다.
+          </p>
+          <p>
+            비교하는 두 모델은 크기뿐 아니라 세대와 정밀도도 다를 수 있습니다.
+            고정된 문자열 출력을 모델 밖에서 처리한 결과는 작은 모델의 일반 추론이 더 좋다는
             뜻이 아닙니다. 이 사례에서 보이는 변화는 판단이 필요 없는 형식
             작업의 담당을 바꿨다는 것입니다.
           </p>
@@ -352,31 +355,32 @@ export default function Article() {
           </p>
         </div>
         <ProgressiveDetail
-          title="Office Secretary의 9B·27B 실측은 무엇을 보여 주고, 무엇은 말하지 않나요?"
-          preview="Raw model의 우위와 agent system의 최종 품질은 다르며, 결정적인 형식 문제는 runtime으로 옮길 수 있었습니다."
+          title="고정 규칙으로 옮긴 뒤의 통과는 무엇을 보여 주고, 무엇은 말하지 않나요?"
+          preview="Raw model의 우위와 agent system의 최종 품질은 다르며, 결정적인 형식 문제는 runtime으로 옮길 수 있습니다."
         >
           <p>
-            2026-08-21의 strict-count fixture에서 <code>qwen36-27b-fp8</code>은
-            27/27, <code>qwen35-9b</code>은 0/27이었습니다. 두 checkpoint는
-            크기뿐 아니라 세대와 FP8 여부도 달라 “27B가 항상 낫다”는 비교로 읽을
-            수 없습니다.
+            Raw model에 exact-32를 그대로 맡긴 검사에서 큰 checkpoint는 모두
+            통과하고 작은 checkpoint는 모두 실패했다고 가정합니다. 두
+            checkpoint가 크기뿐 아니라 세대와 양자화 여부도 다르다면 이 결과를
+            “큰 모델이 항상 낫다”는 비교로 읽을 수 없습니다.
           </p>
           <p>
-            같은 exact-32 요구를 deterministic renderer로 옮기자 9B 구성의
-            agent도 exact case 27/27과 표현 변형 135/135를 통과했고 그 slice의
-            model call, tool call과 token은 0이 됐습니다. 이는 작은 model의 일반
-            추론 우위를 뜻하지 않습니다. Model이 판단할 필요가 없는
+            같은 exact-32 요구를 deterministic renderer로 옮기면 작은 model을
+            쓰는 agent도 exact case와 표현 변형을 통과하고 그 slice의 model
+            call, tool call과 token은 0이 됩니다. 이는 작은 model의 일반 추론
+            우위를 뜻하지 않습니다. Model이 판단할 필요가 없는
             cardinality·serialization을 runtime owner에게 옮기면 해당 실패
-            class를 model scale과 분리할 수 있다는 한 controlled fixture입니다.
+            class를 model scale과 분리할 수 있다는 뜻입니다.
           </p>
           <p>
-            원문 환경과 표는{" "}
-            <a href="https://github.com/dik654/ojs-agents/blob/c6b0fb756aa66a33e9f0b1cd4a53c2ee1202a618/products/office-secretary/experiments/MODEL_SIZE_DECISION.md">
-              project measurement record
+            세기 작업의 정확도가 tokenization에 따라 크게 달라진다는 이론과
+            실험은{" "}
+            <a href="https://arxiv.org/abs/2410.19730">
+              Counting Ability of Large Language Models and Impact of
+              Tokenization
             </a>
-            에 고정돼 있습니다. 원 저장소는 접근 권한이 필요할 수 있습니다. 이
-            글에서는 2026-10-04에 인증된 원문을 확인했으며 측정을 새로 실행한
-            것은 아닙니다.
+            에 있습니다. 이 글의 PING 사례는 그 논문의 실험을 재현한 것이 아니라
+            설명용 예입니다.
           </p>
         </ProgressiveDetail>
         <ContentBoundary article="llm-harness" />
@@ -400,8 +404,8 @@ export default function Article() {
             있나요? (답: 5절)
           </p>
           <p>
-            고정 출력 경로에서 27/27을 통과했다는 결과가 9B 모델의 일반 추론
-            우위를 뜻하나요? (답: 9절)
+            고정 출력 경로에서 검사를 모두 통과했다는 결과가 작은 모델의 일반
+            추론 우위를 뜻하나요? (답: 9절)
           </p>
         </div>
       </section>

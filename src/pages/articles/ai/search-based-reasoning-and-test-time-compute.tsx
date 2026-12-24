@@ -12,8 +12,6 @@ import TreeEvaluationCountViz from "./search-based-reasoning-and-test-time-compu
 
 /**
  * Test-time compute: best-of-N · tree search · self-correction
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function SearchBasedReasoningAndTestTimeComputeArticle() {
   return (

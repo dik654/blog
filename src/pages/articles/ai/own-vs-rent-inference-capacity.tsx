@@ -323,7 +323,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
           </p>
 
           <p className="leading-7">
-            에이전트 부하에서는 이 불일치가 훨씬 커집니다. 코딩 에이전트는 매 턴 긴 대화 기록을 다시 보내고 짧게 답합니다. 공개 트레이스의 입력 대 출력은 100~131:1이고 한 팀이 Claude Code 기록 887세션을 센 값은 448:1이었습니다. 이 입력의 94~99퍼센트는 캐시 적중입니다.
+            에이전트 부하에서는 이 불일치가 훨씬 커집니다. 코딩 에이전트는 매 턴 긴 대화 기록을 다시 보내고 짧게 답합니다. 공개 트레이스의 입력 대 출력은 100~131:1이고, vLLM 팀이 AgentX 벤치마크로 재생한 Claude Code 세션은 요청 중앙값이 입력 142K, 출력 444토큰이라 약 320:1입니다. 이 입력의 94~99퍼센트는 캐시 적중입니다.
           </p>
 
           <p className="leading-7">
@@ -360,7 +360,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
             },
           ]}
           terms={[
-            { symbol: "r", name: "입력:출력 비", description: "출력 토큰 하나당 들어간 입력 토큰 수입니다. 공개 트레이스 100~131, 한 팀의 Claude Code 기록 448입니다." },
+            { symbol: "r", name: "입력:출력 비", description: "출력 토큰 하나당 들어간 입력 토큰 수입니다. 공개 트레이스 100~131, AgentX 재생 부하의 중앙값 기준 약 320입니다." },
             { symbol: "h", name: "캐시 적중률", description: "입력 가운데 공급자 캐시에서 읽힌 비율입니다. 에이전트 트레이스는 94~99퍼센트입니다." },
             { symbol: String.raw`p_{\text{in}}, p_{\text{cache}}, p_{\text{out}}`, name: "100만 토큰당 단가", description: "일반 입력, 캐시 입력, 출력 단가입니다. 공급자마다 다르고 자주 바뀝니다." },
           ]}
@@ -380,11 +380,11 @@ export default function OwnVsRentInferenceCapacityArticle() {
           steps={[
             { label: "K2.5, 30:1 · 적중 90%", expression: "2.50 + 30 × (0.9 × 0.15 + 0.1 × 0.50)", result: "$8.05", reason: "입력 30백만 토큰의 평균 단가가 $0.185라 입력 몫이 $5.55입니다." },
             { label: "K2.5, 100:1 · 적중 95%", expression: "2.50 + 100 × (0.95 × 0.15 + 0.05 × 0.50)", result: "$19.25", reason: "입력이 세 배 넘게 늘어 입력 몫이 $16.75가 됩니다." },
-            { label: "K2.5, 448:1 · 적중 95%", expression: "2.50 + 448 × 0.1675", result: "약 $78 (계산)", reason: "적중률 95퍼센트는 이 계산의 가정입니다. 출력 단가만 본 $2.50의 약 31배입니다." },
-            { label: "V4-Pro 할인, 같은 두 부하", expression: "1.98 + 30 × 0.0858, 1.98 + 448 × 0.0539", result: "$4.55, 약 $26 (계산)", reason: "캐시 단가가 $0.022라 입력이 많아질수록 K2.5와의 차이가 벌어집니다." },
+            { label: "K2.5, 320:1 · 적중 95%", expression: "2.50 + 320 × 0.1675", result: "약 $56 (계산)", reason: "적중률 95퍼센트는 이 계산의 가정입니다. 출력 단가만 본 $2.50의 약 22배입니다." },
+            { label: "V4-Pro 할인, 같은 두 부하", expression: "1.98 + 30 × 0.0858, 1.98 + 320 × 0.0539", result: "$4.55, 약 $19 (계산)", reason: "캐시 단가가 $0.022라 입력이 많아질수록 K2.5와의 차이가 벌어집니다." },
           ]}
-          conclusion="같은 에이전트 부하라도 30:1이면 $8, 448:1이면 $78입니다. 비교할 API를 바꾸면 $4.55와 $26으로 내려갑니다."
-          caveats={["단가는 수집일의 스냅샷이며 Moonshot은 K2 계열을 2026년 말 종료할 예정입니다.", "448:1은 한 팀의 기록이라 다른 사용 패턴에 그대로 옮기지 않습니다."]}
+          conclusion="같은 에이전트 부하라도 30:1이면 $8, 320:1이면 $56입니다. 비교할 API를 바꾸면 $4.55와 $19로 내려갑니다."
+          caveats={["단가는 수집일의 스냅샷이며 Moonshot은 K2 계열을 2026년 말 종료할 예정입니다.", "320:1은 한 벤치마크가 고른 세션의 중앙값끼리 나눈 값이라 다른 사용 패턴에 그대로 옮기지 않습니다."]}
         />
 
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -417,7 +417,7 @@ export default function OwnVsRentInferenceCapacityArticle() {
             <p className="leading-7">
               이 글이 근거로 삼은 조사의 초판에는 하루 몇 토큰 미만이면 API가
               싸다는 임계값이 적혀 있었습니다. 교차 검증에서 그 값이 삭제됐고
-              정리본에는 남아 있지 않습니다.
+              고친 노트에는 남아 있지 않습니다.
             </p>
 
             <p className="leading-7">

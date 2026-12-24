@@ -1,7 +1,7 @@
 const MODELS = [
   {
     name: "Qwen 27B 배포본",
-    detail: "qwen36-27b-fp8 · 프로젝트 runtime label",
+    detail: "FP8 양자화본 · runtime 관측값",
     layers: 16,
     kvHeads: 4,
     headDim: 256,

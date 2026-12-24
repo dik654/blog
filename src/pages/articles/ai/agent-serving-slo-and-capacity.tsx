@@ -23,8 +23,7 @@ import WindowOverlapViz from "./agent-serving-slo-and-capacity/viz/WindowOverlap
 /**
  * 에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잽니다
  *
- * 근거: docs/moe-serving-research-2026-11-03/ 의 01(처리량 원문 대조), 02(AA-AgentPerf·MLPerf·AgentX·시장 기준선),
- * 03·slo_scenarios.py(손익분기 역산), agent-trace-bench-ref/README.md(측정 도구와 자체 시험).
+ * 근거: 처리량 원문 대조, AA-AgentPerf·MLPerf·AgentX·시장 기준선, 손익분기 역산, 측정 절차의 가짜 서버 시험.
  * 공유 숫자: 8장 서버 K2.6 32K 표(86.7/278.7/399.5/499.8/742.0), KV 풀 3,621,504토큰, 200K 세션.
  */
 export default function AgentServingSloAndCapacityArticle() {
@@ -186,8 +185,8 @@ export default function AgentServingSloAndCapacityArticle() {
             결과를 통째로 다시 보내고 모델은 짧은 도구 호출이나 수정만 돌려주기 때문입니다.
           </p>
           <p className="leading-7">
-            한 사람의 Claude Code 기록도 같은 방향입니다. 887개 세션, 18,353번 호출에서 토큰 수만 뽑아 보니 입력 대 출력이 448 대 1, 호출당 문맥의 중앙값이
-            205K였습니다. 문맥 1M 모델을 쓴 한 사용자의 표본이라 일반화할 수는 없고 입력이 압도적이라는 방향만 확인해 줍니다.
+            Claude Code 세션을 재생한 공개 벤치마크도 같은 방향입니다. vLLM 팀이 2026년 9월에 낸 AgentX 결과의 부하는 요청 중앙값이 입력 142K, 출력 444토큰이라
+            중앙값끼리 나누면 약 320 대 1입니다. 한 벤치마크가 고른 세션이라 일반화할 수는 없고 입력이 압도적이라는 방향만 확인해 줍니다.
           </p>
           <p className="leading-7">
             서버 벤치마크로 널리 쓰이는 MLPerf의 DeepSeek-R1 Server 시나리오는 반대 모양입니다. 평균 입력 800토큰에 평균 출력 3,880토큰인 긴 추론 답입니다.
@@ -365,7 +364,7 @@ export default function AgentServingSloAndCapacityArticle() {
           scope="KV 풀과 속도 표는 rtx6kpro 위키의 현장 경험 값입니다. 속도 상한은 평균 몫으로 어림한 위쪽 한계입니다."
           steps={[
             { label: "큰 풀의 세션 수", expression: "3,621,504 ÷ 200,000", result: "18개", reason: "FP8 KV와 문맥 8분할을 켠 풀입니다. 소수점 아래 세션은 상주하지 못합니다." },
-            { label: "한 사용자 기록의 중앙 문맥", expression: "3,621,504 ÷ 205,000", result: "17개", reason: "4절의 448 대 1 기록에서 호출당 문맥 중앙값을 넣으면 하나가 줄어듭니다." },
+            { label: "문맥이 조금 더 긴 세션(가정)", expression: "3,621,504 ÷ 205,000", result: "17개", reason: "세션 문맥을 205K로 조금만 길게 가정해도 하나가 줄어듭니다." },
             { label: "작은 풀의 세션 수", expression: "190,000 ÷ 200,000", result: "0개", reason: "BF16 KV에 분할을 끄면 200K 세션 하나도 온전히 못 담습니다. 위키는 약 1개로 적었습니다." },
             { label: "32K 문맥의 속도 쪽", expression: "399.5 ÷ 16, 499.8 ÷ 32", result: "25.0과 15.6", reason: "평균 몫이 20을 넘는 마지막 칸은 16개입니다. P25로 판정하면 이보다 작아집니다." },
             { label: "128K 문맥의 속도 쪽", expression: "173.2 ÷ 8, 224.1 ÷ 16", result: "21.7과 14.0", reason: "같은 표의 128K 행입니다. 문맥이 길면 한 걸음에 읽을 KV가 늘어 속도 상한이 8개 근처로 내려옵니다." },
@@ -497,10 +496,6 @@ export default function AgentServingSloAndCapacityArticle() {
             둘째 버그는 총 처리량을 완료된 요청의 출력으로만 센 것이었습니다. 동시 수가 클수록 창 경계에 걸친 긴 요청이 많아 합계가 낮게 잡혔고 그 합계는 다음 절의 비용 계산에
             분모로 들어갑니다. 이제는 창 안에서 실제로 생성된 몫만 비율로 셉니다.
           </p>
-          <p className="leading-7">
-            실서버 스모크 시험도 거쳤습니다. vLLM 0.27.1에 27B 모델을 올린 RTX 4090 48GB 서버에서 동시 1·2로 돌려 보니 출력 길이가 60/60과 78/78로
-            정확히 강제되고, 프롬프트가 턴마다 1,571에서 1,808토큰으로 자라며, 서버 접두 적중률 0.65가 집계되었습니다.
-          </p>
         </div>
 
         <ProgressiveDetail
@@ -513,7 +508,7 @@ export default function AgentServingSloAndCapacityArticle() {
               수락률은 실제보다 낮을 수 있습니다.
             </p>
             <p className="leading-7">
-              출력 길이는 모델이 일찍 끝내지 못하게 강제합니다. 세션 문맥이 서버의 최대 길이를 넘으면 그 턴에서 세션을 끊습니다. 한 사용자 기록은 문맥 중앙값이 205K라서 131K 상한으로 재면 상당수 세션이 중간에 잘립니다.
+              출력 길이는 모델이 일찍 끝내지 못하게 강제합니다. 세션 문맥이 서버의 최대 길이를 넘으면 그 턴에서 세션을 끊습니다. 4절의 AgentX 부하처럼 요청 중앙값이 142K인 기록을 131K 상한 서버에서 재면 요청의 절반 이상이 상한을 넘어 세션이 중간에 잘립니다.
             </p>
             <p className="leading-7">
               임대 실측의 기준 구성은 FP8 KV와 문맥 8분할로 잡고 분할을 끈 경우는 별도 실험으로 둡니다. 서버가 Server Edition인지, PCIe 토폴로지가 어떤지,
@@ -594,7 +589,7 @@ export default function AgentServingSloAndCapacityArticle() {
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            원문을 종합해 자체 서비스의 기본 약속은 P25 출력 속도 30 tok/s 이상과 P95 TTFT 10초 이하로 두고 P25가 20 아래로 내려가면 경보를 냅니다. 30은 저가
+            원문을 종합하면 자체 서비스의 기본 약속은 P25 출력 속도 30 tok/s 이상과 P95 TTFT 10초 이하로 두고 P25가 20 아래로 내려가면 경보를 내는 구성을 출발점으로 삼을 수 있습니다. 30은 저가
             공급자 P25 범위 17~43의 가운데이고 AA 위젯이 비용 최적화 예시로 든 값이기도 합니다.
           </p>
           <p className="leading-7">
@@ -653,7 +648,7 @@ export default function AgentServingSloAndCapacityArticle() {
           ]}
           terms={[
             { symbol: String.raw`X_{\text{SLO}}`, name: "약속을 지키는 총 출력 속도", description: "7절 절차의 출력인 agg_out입니다. 이 글의 핵심 분모입니다." },
-            { symbol: String.raw`\rho`, name: "출력당 입력 토큰", description: "에이전트 부하는 100~131이고 한 사용자 기록은 448이었습니다." },
+            { symbol: String.raw`\rho`, name: "출력당 입력 토큰", description: "에이전트 부하는 100~131이고 AgentX 재생 부하는 중앙값 기준 약 320입니다." },
             { symbol: String.raw`h`, name: "접두 적중률", description: "입력 가운데 캐시에서 재사용한 비율입니다." },
             { symbol: String.raw`p_{\text{out}},\ p_{\text{hit}},\ p_{\text{in}}`, name: "API 단가", description: "100만 토큰당 출력, 적중 입력, 미적중 입력 가격입니다. 조회일을 붙인 매개변수로 넣습니다." },
             { symbol: String.raw`m,\ Y,\ u`, name: "유지보수율, 수명, 가동률", description: "연간 유지보수 비율, 상각 연수, 결제 시간 대비 실제로 일한 시간입니다." },
@@ -683,7 +678,7 @@ export default function AgentServingSloAndCapacityArticle() {
           ]}
           conclusion="같은 조건에서 X_SLO가 250, 400, 650, 900이면 상한은 147k, 229k, 342k, 432k달러입니다. 커뮤니티의 900을 그대로 쓰면 상한이 1.9배 부풀어 같은 장비가 훨씬 싸 보입니다."
           caveats={[
-            "부하가 448 대 1이면 같은 공급자 기준 API 비용이 출력 100만 개당 약 77.5달러, DeepSeek V4-Pro 할인 시간대 가격이면 약 26.1달러로 올라갑니다(계산, 적중률 95퍼센트).",
+            "부하가 320 대 1이면 같은 공급자 기준 API 비용이 출력 100만 개당 약 56.1달러, DeepSeek V4-Pro 할인 시간대 가격이면 약 19.2달러로 올라갑니다(계산, 적중률 95퍼센트).",
             "가장 싼 API인 V4-Pro 할인 시간대와 견주면 거의 모든 시나리오에서 자체 운영이 집니다.",
           ]}
         />

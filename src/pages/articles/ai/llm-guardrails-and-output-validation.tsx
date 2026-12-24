@@ -11,8 +11,6 @@ import ThresholdSplitViz from "./llm-guardrails-and-output-validation/viz/Thresh
 
 /**
  * 가드레일은 요청·응답·실행을 따로 검사합니다
- *
- * 작성 규칙은 docs/coverage-batch-playbook.md 를 따른다.
  */
 export default function LlmGuardrailsAndOutputValidationArticle() {
   return (
