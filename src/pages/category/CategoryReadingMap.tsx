@@ -25,10 +25,6 @@ export default function CategoryReadingMap({
   const path = CATEGORY_READING_PATHS[category.slug];
   if (!path) return null;
 
-  const featured = path.featuredArticles
-    .map((slug) => category.articles.find((article) => article.slug === slug))
-    .filter((article) => article !== undefined);
-
   return (
     <section
       className="mb-10 overflow-hidden rounded-xl border border-border/70 bg-card"
@@ -101,19 +97,31 @@ export default function CategoryReadingMap({
         })}
       </ol>
 
-      {featured.length > 0 && (
-        <div className="border-t border-border/60 bg-muted/10 px-4 py-5 sm:px-5">
+      <FeaturedArticles category={category} />
+    </section>
+  );
+}
+
+/** "원 논문·테크 리포트에서 시작하는 글" 목록. 학습 지도와 책 목차 화면이 함께 씁니다. */
+export function FeaturedArticles({ category }: { category: Category }) {
+  const path = CATEGORY_READING_PATHS[category.slug];
+  const featured = (path?.featuredArticles ?? [])
+    .map((slug) => category.articles.find((article) => article.slug === slug))
+    .filter((article) => article !== undefined);
+  if (featured.length === 0) return null;
+  return (
+        <div data-featured-articles className="border-t border-border/60 bg-muted/10 px-4 py-5 sm:px-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-foreground">
+              <h3 className="text-base font-bold text-foreground sm:text-sm">
                 원 논문·테크 리포트에서 시작하는 글
               </h3>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              <p className="mt-1 text-sm sm:text-xs leading-5 text-muted-foreground">
                 제목을 열기 전에 글의 역할과 연결된 원천 수를 확인할 수
                 있습니다.
               </p>
             </div>
-            <span className="text-xs font-semibold text-muted-foreground">
+            <span className="text-sm sm:text-xs font-semibold text-muted-foreground">
               {featured.length}개 엄선
             </span>
           </div>
@@ -133,22 +141,22 @@ export default function CategoryReadingMap({
                   className="group rounded-xl border border-border/70 bg-background/80 p-3 transition-colors hover:border-primary/35 hover:bg-primary/[0.04]"
                 >
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-md bg-violet-500/10 px-2 py-1 text-xs font-bold text-violet-700 dark:text-violet-300">
+                    <span className="rounded-md bg-violet-500/10 px-2 py-1 text-sm sm:text-xs font-bold text-violet-700 dark:text-violet-300">
                       {intent}
                     </span>
                     {paperCount > 0 && (
-                      <span className="rounded-md bg-blue-500/10 px-2 py-1 text-xs font-bold text-blue-700 dark:text-blue-300">
+                      <span className="rounded-md bg-blue-500/10 px-2 py-1 text-sm sm:text-xs font-bold text-blue-700 dark:text-blue-300">
                         원 논문 {paperCount}
                       </span>
                     )}
-                    <span className="rounded-md bg-muted px-2 py-1 text-xs font-semibold text-muted-foreground">
+                    <span className="rounded-md bg-muted px-2 py-1 text-sm sm:text-xs font-semibold text-muted-foreground">
                       근거 {evidence.length}
                     </span>
                   </div>
-                  <strong className="mt-2 block text-sm leading-6 text-foreground group-hover:text-primary">
+                  <strong className="mt-2 block break-keep text-base leading-6 sm:text-sm text-foreground group-hover:text-primary">
                     {article.title} →
                   </strong>
-                  <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                  <span className="mt-1 block text-sm sm:text-xs leading-5 text-muted-foreground">
                     {ARTICLE_INTENT_DESCRIPTIONS[intent]}
                   </span>
                 </Link>
@@ -156,7 +164,5 @@ export default function CategoryReadingMap({
             })}
           </div>
         </div>
-      )}
-    </section>
   );
 }

@@ -19,7 +19,7 @@ export default function SubcategoryCard({
   const onlyArticle = count === 1 ? articles[0] : undefined;
   const Thumb = thumbnails[sub.slug];
   return (
-    <Link to={getSubcategoryHref(cat, sub)}>
+    <Link to={getSubcategoryHref(cat, sub)} data-subcategory-card>
       <motion.div
         whileHover={{ y: -2 }}
         transition={{ duration: 0.2 }}
@@ -37,12 +37,15 @@ export default function SubcategoryCard({
             </span>
           )}
         </div>
-        <div className="p-4">
-          <h3 className="font-semibold text-sm mb-1">{sub.name}</h3>
-          <p className="text-xs text-muted-foreground">
+        <div className="p-3 sm:p-4">
+          {/* 좁은 화면: 이름 16px 이상, 설명과 글 수는 14px 이상 */}
+          <h3 data-subcategory-name className="mb-1 break-words text-base font-semibold leading-6 sm:text-sm sm:leading-5">
+            {sub.name}
+          </h3>
+          <p className="break-words text-sm leading-5 text-muted-foreground sm:text-xs sm:leading-4">
             {sub.description ?? `${count}개의 글`}
           </p>
-          <p className="mt-2 text-xs font-semibold text-primary/80">
+          <p className="mt-2 text-sm font-semibold text-primary/80 sm:text-xs">
             {onlyArticle ? "단일 가이드 · 바로 읽기 →" : `${count}개 글 묶음 →`}
           </p>
         </div>

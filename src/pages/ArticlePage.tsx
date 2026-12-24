@@ -17,6 +17,7 @@ import { lazyWithReload } from "@/lib/lazy-with-reload";
 import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { standalonePagesForArticle } from "@/content/standalone-pages";
 import StandalonePageLink from "@/components/StandalonePageLink";
+import BookSectionNav from "@/components/BookSectionNav";
 
 const articleComponents = new Map(
   categories.flatMap((category) =>
@@ -138,6 +139,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
           paperReadings={learning?.papers}
         />
       )}
+      <BookSectionNav route={`${result.category.slug}/${result.article.slug}`} />
     </ArticleLayout>
   );
 }

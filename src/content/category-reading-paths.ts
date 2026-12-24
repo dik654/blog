@@ -23,9 +23,9 @@ export const CATEGORY_READING_PATHS: Readonly<
 > = {
   cloud: {
     organizingPrinciple: "선수 개념순",
-    title: "공통 원리에서 Linux 서버, Kubernetes, AWS·Azure 자격증과 취업 실습까지",
+    title: "공통 원리에서 Linux 서버, 네트워크·서버 운영, Kubernetes, AWS·Azure 자격증과 취업 실습까지",
     description:
-      "목표 직무를 먼저 고르고, 책임·권한·망·실행·저장·복구라는 공통 원리를 익힌 뒤 Linux 서버 한 대의 장애를 커널 자원까지 좁히고, Kubernetes 요청·패킷 경로를 추적하고, 마지막에 공급자별 현행 시험 범위와 실습으로 올라갑니다.",
+      "목표 직무를 먼저 고르고, 책임·권한·망·실행·저장·복구라는 공통 원리를 익힌 뒤 Linux 서버 한 대의 장애를 커널 자원까지 좁히고, 그 서버를 망에 붙여 여러 대로 운영하는 실무를 익히고, Kubernetes 요청·패킷 경로를 추적하고, 마지막에 공급자별 현행 시험 범위와 실습으로 올라갑니다.",
     stages: [
       {
         eyebrow: "01 · 목표",
@@ -46,25 +46,31 @@ export const CATEGORY_READING_PATHS: Readonly<
         subcategories: ["cloud-linux"],
       },
       {
-        eyebrow: "04 · Kubernetes",
+        eyebrow: "04 · 네트워크·서버",
+        title: "서버 한 대를 망에 붙여 여러 대로 운영하기",
+        description: "L2 스위칭·주소와 라우팅·방화벽과 NAT·부하 분산을 거쳐 서버 입고와 디스크, 여러 대 자동화, 장비 감시, 망 고장 좁히기까지 실무 순서로 잇습니다. 큰 그림은 네트워크·서버 운영 지도에 있습니다.",
+        subcategories: ["cloud-netops"],
+      },
+      {
+        eyebrow: "05 · Kubernetes",
         title: "Pod 하나의 전체 경로를 본 뒤 필요한 단계만 확대하기",
         description: "API 저장부터 사용자 요청까지를 먼저 따라가고, controller·배치·자원·상태·스토리지·패킷·변경·운영을 v1.37.1 원문과 공개 장애로 확인합니다.",
         subcategories: ["cloud-kubernetes"],
       },
       {
-        eyebrow: "05 · DevOps 운영",
+        eyebrow: "06 · DevOps 운영",
         title: "코드가 사용자에게 가는 길을 운영하기",
         description: "파이프라인·배포 변경·IaC와 비용·관측과 온콜·날짜가 되면 터지는 것·AI 운영 자동화와 보안을 실제 사고와 비용 계산으로 봅니다.",
         subcategories: ["cloud-devops"],
       },
       {
-        eyebrow: "06 · AWS",
+        eyebrow: "07 · AWS",
         title: "기초에서 설계·개발·CloudOps로",
         description: "CLF-C02 뒤 SAA-C03 또는 DVA-C02·SOA-C03을 목표 직무에 맞춰 고릅니다.",
         subcategories: ["cloud-aws"],
       },
       {
-        eyebrow: "07 · Azure",
+        eyebrow: "08 · Azure",
         title: "기초에서 관리·AI 개발·설계·DevOps로",
         description: "AZ-900 뒤 AZ-104를 실습하고 AI-200, AZ-305 또는 AZ-400을 목표 직무에 맞춰 고릅니다.",
         subcategories: ["cloud-azure"],
@@ -302,48 +308,51 @@ export const CATEGORY_READING_PATHS: Readonly<
     featuredArticles: ["mcu-memory-map-and-registers", "interrupts-and-latency-budget", "timers-and-sampling", "serial-buses-and-tradeoffs", "scheduling-and-real-time", "firmware-update-and-recovery"],
   },
   ai: {
-  "title": "AI를 위에서 아래로 읽는 네 단계",
-  "description": "먼저 공통 원리를 잡고, 모델 구조와 논문을 읽은 뒤, 서빙·에이전트 시스템과 실제 구현으로 내려갑니다. 이미 아는 단계는 건너뛰어도 됩니다.",
+  // 첫 화면과 사이드바는 책 목차(src/content/book-toc/ai.ts)를 씁니다. 여기서는
+  // "분류별로 보기"의 분류 순서와 분류를 넘는 글 정렬에 쓰는 묶음만 같은 네 권에 맞춥니다.
+  "organizingPrinciple": "혼합",
+  "title": "AI를 네 권으로 나눠 읽기",
+  "description": "이론, 추론 인프라, 에이전트, 만들기·실전으로 나눴습니다. 이론은 줄기를 따라 읽고 나머지는 하려는 일에 맞는 묶음부터 읽어도 됩니다.",
   "stages": [
     {
-      "eyebrow": "01 · 기준선",
-      "title": "데이터와 모델의 공통 언어",
-      "description": "신경망·attention·시계열·생성 모델의 입출력을 먼저 잡고, 관측을 예측해 행동을 고르는 월드모델의 차이를 살펴봅니다.",
+      "eyebrow": "01 · AI 이론",
+      "title": "모델은 어떻게 배우고 계산하나",
+      "description": "기초에서 순차 모델과 어텐션, LLM 이론으로 이어지고 생성 모델·비전·시계열은 필요할 때 읽습니다.",
       "subcategories": [
         "ai-foundations",
         "ai-nlp",
-        "ai-vision",
-        "ai-timeseries",
-        "ai-generative"
-      ]
-    },
-    {
-      "eyebrow": "02 · 원리와 근거",
-      "title": "LLM 구조와 논문을 읽는 층",
-      "description": "Transformer를 기준 블록으로 삼고, 정렬·긴 문맥·구조 변경을 원 논문과 함께 확인합니다.",
-      "subcategories": [
         "ai-llm-theory",
-        "ai-llm-applied"
+        "ai-generative",
+        "ai-vision",
+        "ai-timeseries"
       ]
     },
     {
-      "eyebrow": "03 · 시스템",
-      "title": "서빙과 에이전트 실행 구조",
-      "description": "KV cache·scheduler·tool loop·sandbox처럼 모델 밖에서 성능과 안전성을 결정하는 계층으로 확장합니다.",
+      "eyebrow": "02 · 추론 인프라",
+      "title": "만든 모델을 돌려 응답을 내보내기",
+      "description": "서버를 띄워 재고, KV 기록·스케줄러·여러 GPU 분할과 운영으로 들어갑니다.",
       "subcategories": [
-        "ai-llm-serving",
+        "ai-llm-serving"
+      ]
+    },
+    {
+      "eyebrow": "03 · 에이전트",
+      "title": "모델에 도구와 실행 환경 붙이기",
+      "description": "루프·컨텍스트·도구 연결에서 격리와 검증, 실제 도구의 구현까지 봅니다.",
+      "subcategories": [
         "ai-agents",
-        "ai-agents-claw"
+        "ai-agents-claw",
+        "ai-agents-ops"
       ]
     },
     {
-      "eyebrow": "04 · 적용",
-      "title": "구현·실험·운영으로 검증",
-      "description": "직접 구현하고, 데이터와 평가를 고정한 뒤, 재현 가능한 기록과 운영 판단으로 마무리합니다.",
+      "eyebrow": "04 · 만들기·실전",
+      "title": "직접 만들고 데이터로 검증하기",
+      "description": "데이터와 검증을 고정하고, 과제별 모델과 LLM 응용, 경량화와 직접 구현으로 마무리합니다.",
       "subcategories": [
-        "ai-from-scratch",
         "ai-practical",
-        "ai-agents-ops"
+        "ai-from-scratch",
+        "ai-llm-applied"
       ]
     }
   ],

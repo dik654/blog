@@ -4,18 +4,202 @@ import { CATEGORY_READING_PATHS } from "@/content/category-reading-paths";
 import { findSubcategory } from "@/content/subcategory-navigation";
 import SubcategoryItem from "./SubcategoryItem";
 import { categoryHref } from "@/lib/routes";
+import { cn } from "@/lib/utils";
+import {
+  locateInBook,
+  resolveCategoryBook,
+  type ResolvedBook,
+  type ResolvedSection,
+} from "@/content/book-toc/resolve";
+
+interface NavProps {
+  category: Category;
+  activeArticle?: string;
+  expanded: Record<string, boolean>;
+  onToggle: (key: string) => void;
+}
+
+function BookSectionRow({
+  section,
+  active,
+}: {
+  section: ResolvedSection;
+  active: boolean;
+}) {
+  return (
+    <Link
+      to={section.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "flex min-h-11 items-center gap-2 rounded-md px-2 py-1.5 text-sm leading-5 transition-colors lg:min-h-0 lg:text-xs",
+        active
+          ? "bg-primary/10 font-semibold text-primary"
+          : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+      )}
+    >
+      <span className="w-8 shrink-0 tabular-nums opacity-70">
+        {section.number ?? "·"}
+      </span>
+      <span className="min-w-0 flex-1 truncate">{section.title}</span>
+    </Link>
+  );
+}
+
+/** 책 목차가 있는 카테고리의 사이드바: 권 → 부 → 장 → 절. 첫 화면 목차와 같은 원장을 읽습니다. */
+function BookCategoryNav({
+  book,
+  category,
+  activeArticle,
+  expanded,
+  onToggle,
+}: NavProps & { book: ResolvedBook }) {
+  const activeRoute = activeArticle ? `${category.slug}/${activeArticle}` : null;
+  const here = activeRoute ? locateInBook(book, activeRoute) : null;
+
+  return (
+    <div
+      data-sidebar-book
+      className="mt-2 overflow-hidden rounded-xl border border-border/65 bg-primary/[0.025]"
+    >
+      <ol className="px-1.5 py-2">
+        {book.volumes.map((volume) => {
+          const volumeKey = `${category.slug}/book/${volume.id}`;
+          const volumeOpen = expanded[volumeKey] ?? here?.volume.id === volume.id;
+          return (
+            <li key={volume.id}>
+              <button
+                type="button"
+                aria-expanded={volumeOpen}
+                onClick={() => {
+                  // 현재 글이 있는 권은 기본으로 열려 있으므로, 첫 클릭이 닫기가 되도록 값을 먼저 맞춥니다.
+                  if (expanded[volumeKey] === undefined && volumeOpen) {
+                    onToggle(volumeKey);
+                  }
+                  onToggle(volumeKey);
+                }}
+                className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-bold text-foreground hover:bg-accent/60 lg:min-h-9 lg:text-[13px]"
+              >
+                <span className="shrink-0 text-primary">{volume.number}권</span>
+                <span className="min-w-0 flex-1 truncate">{volume.title}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "shrink-0 text-muted-foreground transition-transform",
+                    volumeOpen && "rotate-90",
+                  )}
+                >
+                  ›
+                </span>
+              </button>
+              {volumeOpen &&
+                volume.parts.map((part) => (
+                  <div key={part.id} className="mb-2 ml-2 border-l border-border pl-2">
+                    <p className="px-2 pb-1 pt-2 text-sm font-semibold leading-5 text-foreground/60 lg:text-[11px]">
+                      {part.number}부 · {part.title}
+                    </p>
+                    {part.chapters.map((chapter) => {
+                      const chapterKey = `${category.slug}/book/${volume.id}/${chapter.id}`;
+                      const chapterOpen =
+                        expanded[chapterKey] ?? here?.chapter.id === chapter.id;
+                      return (
+                        <div key={chapter.id}>
+                          <button
+                            type="button"
+                            aria-expanded={chapterOpen}
+                            onClick={() => {
+                              if (expanded[chapterKey] === undefined && chapterOpen) {
+                                onToggle(chapterKey);
+                              }
+                              onToggle(chapterKey);
+                            }}
+                            className={cn(
+                              "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm leading-5 hover:bg-accent/60 lg:min-h-0 lg:text-xs",
+                              here?.chapter.id === chapter.id
+                                ? "font-bold text-foreground"
+                                : "font-medium text-foreground/85",
+                            )}
+                          >
+                            <span className="w-8 shrink-0 tabular-nums text-primary">
+                              {chapter.number}장
+                            </span>
+                            <span className="min-w-0 flex-1 truncate">
+                              {chapter.title}
+                            </span>
+                          </button>
+                          {chapterOpen && (
+                            <div className="mb-1 ml-2">
+                              {chapter.main.map((section) => (
+                                <BookSectionRow
+                                  key={section.route}
+                                  section={section}
+                                  active={section.route === activeRoute}
+                                />
+                              ))}
+                              {chapter.more.length > 0 && (
+                                <p className="px-2 pt-1 text-sm font-semibold text-muted-foreground/80 lg:text-[11px]">
+                                  더 읽기
+                                </p>
+                              )}
+                              {chapter.more.map((section) => (
+                                <BookSectionRow
+                                  key={section.route}
+                                  section={section}
+                                  active={section.route === activeRoute}
+                                />
+                              ))}
+                              {chapter.cases.length > 0 && (
+                                <p className="px-2 pt-1 text-sm font-semibold text-muted-foreground/80 lg:text-[11px]">
+                                  사례
+                                </p>
+                              )}
+                              {chapter.cases.map((section) => (
+                                <BookSectionRow
+                                  key={section.route}
+                                  section={section}
+                                  active={section.route === activeRoute}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+            </li>
+          );
+        })}
+      </ol>
+
+      <Link
+        to={categoryHref(category.slug)}
+        className="flex min-h-11 items-center justify-between border-t border-border/55 px-3 py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-background/70 hover:text-primary lg:min-h-0 lg:text-[11px]"
+      >
+        전체 목차
+        <span aria-hidden="true">→</span>
+      </Link>
+    </div>
+  );
+}
 
 export default function TopDownCategoryNav({
   category,
   activeArticle,
   expanded,
   onToggle,
-}: {
-  category: Category;
-  activeArticle?: string;
-  expanded: Record<string, boolean>;
-  onToggle: (key: string) => void;
-}) {
+}: NavProps) {
+  const book = resolveCategoryBook(category.slug);
+  if (book) {
+    return (
+      <BookCategoryNav
+        book={book}
+        category={category}
+        activeArticle={activeArticle}
+        expanded={expanded}
+        onToggle={onToggle}
+      />
+    );
+  }
   const path = CATEGORY_READING_PATHS[category.slug];
   if (!path) return null;
 

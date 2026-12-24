@@ -25,6 +25,8 @@ interface Props {
   depth?: ArticleDepth;
   /** 뼈대로 고른 근거 한 줄 */
   depthNote?: string;
+  /** 책 목차가 있는 카테고리에서만 넘깁니다. 절 번호("9.1")나 "더 읽기"·"사례". */
+  bookLabel?: string;
 }
 
 const DEPTH_BADGE_CLASS: Record<ArticleDepth, string> = {
@@ -40,6 +42,7 @@ export default function ArticleCard({
   order,
   depth,
   depthNote,
+  bookLabel,
 }: Props) {
   const Thumb = thumbnails[article.subcategory];
   const intent = inferArticleIntent(article);
@@ -81,13 +84,25 @@ export default function ArticleCard({
                 {ARTICLE_DEPTH_LABELS[depth]}
               </span>
             )}
-            <span className="font-mono text-sm font-black text-foreground/55 sm:text-xs">
-              읽기 {String((order ?? index) + 1).padStart(2, "0")}
-            </span>
-            <span className="rounded border border-border px-1.5 py-0.5 text-sm font-semibold text-muted-foreground sm:text-xs">
-              {/* 단계가 있는 서랍은 단계 제목이 자리를 말해 주므로 선수 깊이만 남깁니다. */}
-              {depth ? `선수 ${placement.depth}단계` : placement.label}
-            </span>
+            {bookLabel ? (
+              // 책 목차가 있는 카테고리는 읽기 번호·선수 깊이 대신 목차의 절 번호만 보여 줍니다.
+              <span
+                data-card-book-label
+                className="rounded border border-primary/40 px-1.5 py-0.5 text-sm font-bold tabular-nums text-primary sm:text-xs"
+              >
+                {bookLabel}
+              </span>
+            ) : (
+              <>
+                <span className="font-mono text-sm font-black text-foreground/55 sm:text-xs">
+                  읽기 {String((order ?? index) + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded border border-border px-1.5 py-0.5 text-sm font-semibold text-muted-foreground sm:text-xs">
+                  {/* 단계가 있는 서랍은 단계 제목이 자리를 말해 주므로 선수 깊이만 남깁니다. */}
+                  {depth ? `선수 ${placement.depth}단계` : placement.label}
+                </span>
+              </>
+            )}
             <span className="rounded-full bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary sm:text-xs">
               {intent}
             </span>
@@ -120,7 +135,8 @@ export default function ArticleCard({
             </p>
           )}
           <p className="text-sm text-muted-foreground sm:hidden">
-            절 {article.sections.length}개
+            {/* 책 목차에서는 "절"이 글 하나를 뜻하므로 글 안의 구획은 소제목이라고 부릅니다. */}
+            {bookLabel ? "소제목" : "절"} {article.sections.length}개
           </p>
           <div className="hidden flex-wrap gap-1 sm:flex">
             {article.sections.slice(0, 4).map((sec) => (

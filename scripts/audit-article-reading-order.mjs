@@ -63,6 +63,11 @@ function sourceContainsAnchor(href) {
   });
 }
 
+let bookCount = 0;
+let bookVolumeCount = 0;
+let bookChapterCount = 0;
+let bookSectionCount = 0;
+
 try {
   const { categories } = await server.ssrLoadModule("/src/content/index.ts");
   const {
@@ -493,6 +498,123 @@ try {
     }
   }
   stageBackwardLinks.push(...backwardLinks);
+  // 책 목차 원장(src/content/book-toc) 검사.
+  // 권 → 부 → 장 → 절. 글이 존재하는지, 한 글이 두 번 나오지 않는지, 장 선행이
+  // 돌지 않는지, 권의 첫 장이 실무·큰 그림인지, 카테고리의 모든 글이 목차에 있는지 봅니다.
+  const { CATEGORY_BOOKS, BOOK_MAIN_SECTION_LIMIT } = await server.ssrLoadModule(
+    "/src/content/book-toc/index.ts",
+  );
+  const { resolveCategoryBook } = await server.ssrLoadModule(
+    "/src/content/book-toc/resolve.ts",
+  );
+  for (const [bookCategory, book] of Object.entries(CATEGORY_BOOKS)) {
+    const where = `${bookCategory} 목차`;
+    const category = categories.find((item) => item.slug === bookCategory);
+    if (!category || book.category !== bookCategory) {
+      failures.push(`${where}: 카테고리를 찾을 수 없거나 category 값이 다릅니다.`);
+      continue;
+    }
+    const resolved = resolveCategoryBook(bookCategory);
+    failures.push(...resolved.problems);
+    bookCount += 1;
+
+    const volumeIds = book.volumes.map((volume) => volume.id);
+    for (const id of new Set(volumeIds.filter((id, index) => volumeIds.indexOf(id) !== index))) {
+      failures.push(`${where}: 권 id 중복 (${id})`);
+    }
+    for (const goal of book.goals) {
+      if (!volumeIds.includes(goal.volume)) {
+        failures.push(`${where}: "하려는 일" 안내가 없는 권을 가리킵니다 (${goal.volume})`);
+      }
+    }
+
+    const chapterById = new Map();
+    const routeSeen = new Map();
+    for (const volume of resolved.volumes) {
+      const volumeWhere = `${where} ${volume.number}권`;
+      bookVolumeCount += 1;
+      if (!/[?？]$/.test(volume.question.trim())) {
+        failures.push(`${volumeWhere}: 권이 답하는 질문은 물음표로 끝나야 합니다.`);
+      }
+      if (volume.howToRead.length < 2 || volume.howToRead.length > 4) {
+        failures.push(`${volumeWhere}: "이 책을 읽는 법"은 2~4줄이어야 합니다 (${volume.howToRead.length}줄).`);
+      }
+      if (volume.guides.length < 1) {
+        failures.push(`${volumeWhere}: 권 머리에 지도나 큰 그림 글 링크가 하나는 있어야 합니다.`);
+      }
+      if (volume.parts.length === 0 || volume.parts.some((part) => part.chapters.length === 0)) {
+        failures.push(`${volumeWhere}: 장이 없는 부가 있습니다.`);
+      }
+      const firstChapter = volume.parts[0]?.chapters[0];
+      if (firstChapter && !["practice", "big-picture"].includes(firstChapter.opening)) {
+        failures.push(
+          `${volumeWhere}: 첫 장(${firstChapter.id})은 실무 장면이나 큰 그림이어야 합니다. opening을 적습니다.`,
+        );
+      }
+      for (const part of volume.parts) {
+        for (const chapter of part.chapters) {
+          const chapterWhere = `${volumeWhere} ${chapter.number}장(${chapter.id})`;
+          bookChapterCount += 1;
+          chapterById.set(chapter.id, { chapter, volume });
+          if (chapter.main.length < 1 || chapter.main.length > BOOK_MAIN_SECTION_LIMIT) {
+            failures.push(
+              `${chapterWhere}: 본문 절 ${chapter.main.length}편 (1~${BOOK_MAIN_SECTION_LIMIT}편이어야 합니다. 넘치면 더 읽기로 내리거나 장을 나눕니다)`,
+            );
+          }
+          if (chapter.summary.trim().length < 8 || chapter.summary.includes("\n")) {
+            failures.push(`${chapterWhere}: 장 설명은 한 줄로 적습니다.`);
+          }
+          for (const section of [...chapter.main, ...chapter.more, ...chapter.cases]) {
+            bookSectionCount += 1;
+            const earlier = routeSeen.get(section.route);
+            if (earlier) {
+              failures.push(
+                `${chapterWhere}: ${section.route}가 목차에 두 번 나옵니다 (먼저 ${earlier}). 한 글은 한 장에만 둡니다.`,
+              );
+            }
+            routeSeen.set(section.route, chapter.id);
+          }
+        }
+      }
+    }
+
+    // 장 선행은 그래프입니다. 돌면 안 되고, 같은 권 안에서는 앞 장만 가리킵니다.
+    const state = new Map();
+    const visit = (id, trail) => {
+      if (state.get(id) === "done") return;
+      if (state.get(id) === "open") {
+        failures.push(`${where}: 장 선행이 돕니다 (${[...trail, id].join(" → ")})`);
+        return;
+      }
+      state.set(id, "open");
+      for (const required of chapterById.get(id)?.chapter.requires ?? []) {
+        visit(required.id, [...trail, id]);
+      }
+      state.set(id, "done");
+    };
+    for (const [id, { chapter, volume }] of chapterById) {
+      visit(id, []);
+      for (const required of chapter.requires) {
+        const target = chapterById.get(required.id);
+        if (required.id === id) {
+          failures.push(`${where} ${id}: 자기 자신을 선행 장으로 적었습니다.`);
+        } else if (target && target.volume.id === volume.id && target.chapter.number > chapter.number) {
+          failures.push(
+            `${where} ${volume.number}권 ${chapter.number}장(${id}): 선행 장 ${required.label}이 뒤에 있습니다. 장 순서를 바꿉니다.`,
+          );
+        }
+      }
+    }
+
+    const uncovered = category.articles
+      .map((article) => `${bookCategory}/${article.slug}`)
+      .filter((route) => !routeSeen.has(route));
+    if (uncovered.length > 0) {
+      failures.push(
+        `${where}: 목차 어디에도 없는 글 ${uncovered.length}편 (${uncovered.slice(0, 8).join(", ")}${uncovered.length > 8 ? " …" : ""})`,
+      );
+    }
+  }
 } finally {
   await server.close();
 }
@@ -502,6 +624,9 @@ console.log(
 );
 console.log(
   `서랍 계층 검사: ${stagedDrawerCount}개 서랍 · 뼈대 ${backboneCount}편 · 닫히지 않은 뼈대 선행 ${openBackbone.length}건(명시 목록) · 링크로만 남긴 역방향 선행 ${stageBackwardLinks.length}건`,
+);
+console.log(
+  `책 목차 검사: ${bookCount}개 카테고리 · ${bookVolumeCount}권 · ${bookChapterCount}장 · ${bookSectionCount}절`,
 );
 if (process.argv.includes("--verbose") || process.argv.includes("--stages")) {
   openBackbone.forEach((line) => console.log(`  열린 뼈대 선행 · ${line}`));
