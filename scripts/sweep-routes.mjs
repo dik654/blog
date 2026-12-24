@@ -8,6 +8,7 @@
  *   node scripts/sweep-routes.mjs --catalog                # 실제 공개 catalog 의 article route 전부
  *   node scripts/sweep-routes.mjs --entry-only             # 공통 입구 지도와 page overflow만 빠르게 검사
  *   node scripts/sweep-routes.mjs --registrations --shard 0/8 # 전수 검사를 8개 병렬 조각으로 분할
+ *   node scripts/sweep-routes.mjs --standalone             # 글 계약 밖 독립 페이지(src/content/standalone-pages.ts)
  *   node scripts/sweep-routes.mjs --base http://localhost:5199 --out output/playwright/sweep
  *
  * dev server 가 떠 있어야 한다: `npx vite --port 5199` (또는 --base 로 다른 주소).
@@ -18,6 +19,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { CATEGORY_DOMAIN } from "../src/content/domains.ts";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
+import { STANDALONE_PAGES } from "../src/content/standalone-pages.ts";
 
 const args = process.argv.slice(2);
 function opt(name, fallback) {
@@ -46,6 +48,10 @@ if (args.includes("--catalog")) {
   routes.push(...catalog.map((article) => article.route));
 }
 routes = [...new Set(routes)].sort();
+// 독립 페이지는 글 계약(scope map·용어 카드 등)이 없으므로 글 검사와 따로, 페이지 공통 검사만 합니다.
+// 조각으로 나눠 돌릴 때는 0번 조각만 맡습니다.
+let standalonePaths = args.includes("--standalone") ? STANDALONE_PAGES.map((page) => page.path) : [];
+if (shardOption && !shardOption.startsWith("0/")) standalonePaths = [];
 
 if (shardOption) {
   const match = shardOption.match(/^(\d+)\/(\d+)$/);
@@ -71,7 +77,7 @@ function publicPathOf(route) {
   }
   return `${domain}/${route}`;
 }
-if (routes.length === 0) {
+if (routes.length === 0 && standalonePaths.length === 0) {
   // route 수가 조각 수보다 적으면 빈 조각이 생깁니다. 검사할 것이 없을 뿐 실패가 아닙니다.
   if (shardOption) {
     console.log(`이 조각(${shardOption})에 배정된 route가 없어 건너뜁니다.`);
@@ -468,7 +474,76 @@ for (const route of routes) {
   summary.routes.push(entry);
 }
 
+for (const pagePath of standalonePaths) {
+  const entry = { route: pagePath, standalone: true, viewports: {} };
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    const consoleMessages = [];
+    page.on("console", (message) => {
+      if (["error", "warning"].includes(message.type())) {
+        const text = message.text();
+        if (!IGNORED_CONSOLE.some((pattern) => pattern.test(text))) consoleMessages.push(`${message.type()}: ${text.slice(0, 200)}`);
+      }
+    });
+    page.on("pageerror", (error) => consoleMessages.push(`pageerror: ${String(error).slice(0, 200)}`));
+    const result = { ok: true, issues: [] };
+    try {
+      const response = await page.goto(`${base}${pagePath}`, { waitUntil: "networkidle", timeout: 90_000 });
+      if (!response || response.status() >= 400) result.issues.push(`HTTP ${response?.status()}`);
+      await page.waitForSelector("[data-standalone-page]", { timeout: 60_000 });
+      await page.waitForTimeout(400);
+      const metrics = await page.evaluate(() => {
+        const doc = document.documentElement;
+        const root = document.querySelector("[data-standalone-page]");
+        const wideElements = [];
+        for (const el of root.querySelectorAll("*")) {
+          if (el instanceof SVGElement && el.tagName.toLowerCase() !== "svg") continue;
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > window.innerWidth + 1) {
+            wideElements.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ").slice(0, 2).join(".")} right=${Math.round(r.right)}`);
+            if (wideElements.length >= 5) break;
+          }
+        }
+        return {
+          documentOverflow: doc.scrollWidth > doc.clientWidth + 1,
+          scrollWidth: doc.scrollWidth,
+          clientWidth: doc.clientWidth,
+          katexErrors: document.querySelectorAll(".katex-error").length,
+          wideElements,
+        };
+      });
+      Object.assign(result, metrics);
+      if (metrics.documentOverflow) result.issues.push(`document horizontal overflow ${metrics.scrollWidth}>${metrics.clientWidth}`);
+      if (metrics.katexErrors) result.issues.push(`katex errors ${metrics.katexErrors}`);
+      if (metrics.wideElements.length) result.issues.push(`elements past viewport: ${metrics.wideElements.join(" | ")}`);
+      result.viz = entryOnly ? [] : await measureViz(page);
+      for (const viz of result.viz) {
+        const label = `viz#${viz.index}(${viz.name})`;
+        if (viz.maxFrameDelta > 2 || viz.maxButtonDelta > 2) result.issues.push(`${label} shifts frame ${viz.maxFrameDelta}px / buttons ${viz.maxButtonDelta}px`);
+        if (!viz.fitsViewport && !viz.documentFlow) result.issues.push(`${label} frame ${viz.frameHeight}px taller than viewport ${viewport.height}px`);
+        if (viz.canvasHorizontalOverflow) result.issues.push(`${label} canvas horizontal overflow`);
+      }
+      if (consoleMessages.length) result.issues.push(`console: ${consoleMessages.slice(0, 3).join(" || ")}`);
+      result.console = consoleMessages;
+      if (!noScreenshot) {
+        const file = path.join(outDir, `${pagePath.replace(/^\//, "").replaceAll("/", "--")}-${viewport.name}.png`);
+        await page.screenshot({ path: file, fullPage: true });
+        result.screenshot = file;
+      }
+    } catch (error) {
+      result.issues.push(`exception: ${String(error).slice(0, 200)}`);
+    }
+    result.ok = result.issues.length === 0;
+    if (!result.ok) failures += 1;
+    entry.viewports[viewport.name] = result;
+    await context.close();
+    console.log(`${result.ok ? "ok  " : "FAIL"} ${pagePath} @${viewport.name}${result.ok ? "" : "\n     - " + result.issues.join("\n     - ")}`);
+  }
+  summary.routes.push(entry);
+}
+
 await browser.close();
 fs.writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
-console.log(`\n요약: ${routes.length} routes × ${VIEWPORTS.length} viewports · 실패 ${failures} · ${path.join(outDir, "summary.json")}`);
+console.log(`\n요약: ${routes.length + standalonePaths.length} routes × ${VIEWPORTS.length} viewports · 실패 ${failures} · ${path.join(outDir, "summary.json")}`);
 process.exit(failures ? 1 : 0);

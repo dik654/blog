@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { createServer } from "vite";
 import { loadPublicArticleCatalog } from "./lib/public-article-catalog.mjs";
+import { STANDALONE_PAGES } from "../src/content/standalone-pages.ts";
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const distRoot = path.join(repoRoot, "dist");
@@ -37,6 +38,13 @@ for (const { route, publicPath } of catalog) {
   assertSafeRoute(route);
   routes.add(route);
   routes.add(route.split("/", 1)[0]);
+}
+
+// 글 계약 밖의 독립 페이지(예: /cs/ai/map)도 정적 호스팅에서 바로 열리도록 index.html을 둔다.
+for (const page of STANDALONE_PAGES) {
+  const route = page.path.replace(/^\/+/, "");
+  assertSafeRoute(route);
+  routes.add(route);
 }
 
 for (const route of [...routes].sort()) {

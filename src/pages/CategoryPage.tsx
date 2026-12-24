@@ -14,6 +14,8 @@ import DrawerStageList from "./category/DrawerStageList";
 import { getDrawerHierarchy } from "@/content/article-reading-stages";
 import { articleHref, categoryHref } from "@/lib/routes";
 import { domainOf } from "@/content/domains";
+import { standalonePagesForCategory } from "@/content/standalone-pages";
+import StandalonePageLink from "@/components/StandalonePageLink";
 
 export default function CategoryPage({ domain }: { domain: string }) {
   const { category } = useParams<{ category: string }>();
@@ -44,6 +46,9 @@ export default function CategoryPage({ domain }: { domain: string }) {
           <h1 className="text-2xl font-bold tracking-tight mb-1">{cat.name}</h1>
           <p className="text-sm text-muted-foreground">{cat.description}</p>
         </motion.div>
+        {standalonePagesForCategory(cat.slug).map((page) => (
+          <StandalonePageLink key={page.path} page={page} lead="글을 고르기 전에" />
+        ))}
         <CategoryReadingMap category={cat} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {sortSubcategoriesForReading(cat, cat.subcategories).map((sub, i) => (
