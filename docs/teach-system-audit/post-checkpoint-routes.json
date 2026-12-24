@@ -450,6 +450,46 @@
       "route": "ai/llm-token-big-picture",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#쇼츠형-설명-시범-llm-추론-큰-그림-2026-12-24"
+    },
+    {
+      "route": "cloud/l2-switching-vlan-stp-lacp",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/ip-addressing-arp-routing-basics",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/firewall-policy-nat-ha",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/l4-l7-load-balancing",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/server-bringup-raid-lvm",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/ops-automation-partial-failure",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/network-device-monitoring-snmp-syslog",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
+    },
+    {
+      "route": "cloud/network-fault-isolation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#네트워크와-서버-운영-글-8편-2026-12-24"
     }
   ]
 }

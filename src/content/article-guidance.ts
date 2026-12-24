@@ -107,6 +107,11 @@ export const SUBCATEGORY_STARTS: Record<string, GuidanceLink> = {
     href: "/cs/cloud/linux-kernel-process-syscall-scheduler",
     reason: "시스템 콜 경계와 프로세스 상태를 먼저 잡아야 cgroup·VFS·네트워크 기초와 뒤의 장애 사례가 같은 바닥 위에 섭니다.",
   },
+  "cloud-netops": {
+    label: "L2 스위칭: VLAN·STP·LACP",
+    href: "/cs/cloud/l2-switching-vlan-stp-lacp",
+    reason: "케이블을 꽂은 뒤 같은 망 안에서 프레임이 가는 길이 서야 주소·경로·방화벽·서버 글이 같은 바닥 위에 섭니다.",
+  },
   "cloud-kubernetes": {
     label: "Kubernetes 개념 지도",
     href: "/cs/cloud/kubernetes-concept-map",

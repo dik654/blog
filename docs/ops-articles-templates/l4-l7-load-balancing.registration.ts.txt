@@ -1,0 +1,286 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+// 통합 담당 확인 사항:
+// - CATALOG.entry.subcategory "cloud-netops"와 CATALOG.after는 자리 표시입니다. 읽는 순서는 firewall-policy-nat-ha 다음을 권합니다(본문이 그 글의 #nat·#ha·#triage를 링크).
+// - assumedKnowledge는 다른 서랍의 기존 개념만 씁니다(ai의 circuit-breaker-and-health-check, cloud-kubernetes의 kubernetes-service-backend-translation).
+// - EDGES는 기존 개념만 가리킵니다. 함께 쓴 firewall-policy-nat-ha의 개념은 가리키지 않아 두 글을 따로 병합해도 됩니다.
+//   다만 본문 Link가 /cs/cloud/firewall-policy-nat-ha를 가리키므로 두 글을 함께 싣는 것이 전제입니다.
+// - 본문 OWNERSHIP key가 없으면 ContentBoundary 타입 오류가 납니다(병합 뒤 사라짐).
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "virtual-ip-backend-indirection": {
+    id: "virtual-ip-backend-indirection",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "VIP와 서버 실제 주소의 분리",
+    aliases: ["Virtual IP backend indirection"],
+    definition:
+      "사용자에게 알리는 주소(VIP)를 서버가 아니라 그 앞의 부하 분산기가 갖고, 서버의 실제 주소는 분산기 설정에만 두어 서버를 늘리거나 빼거나 바꿔도 바깥 주소가 그대로이게 하는 구조입니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#vip",
+  },
+  "health-check-window-and-draining": {
+    id: "health-check-window-and-draining",
+    kind: "metric",
+    domain: "distributed-systems",
+    label: "상태 검사의 감지 구간과 연결 비우기",
+    aliases: ["Health-check detection window and drain period"],
+    definition:
+      "검사 간격에 실패 판정 횟수를 곱한 시간만큼은 죽은 서버로 요청이 계속 간다는 감지 구간과, 계획해서 뺄 서버에는 검사 실패를 기다리지 않고 새 연결만 끊은 뒤 열린 연결이 끝나기를 상한까지 기다리는 연결 비우기를 함께 가리킵니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#health-drain",
+  },
+  "l4-connection-vs-l7-request-balancing": {
+    id: "l4-connection-vs-l7-request-balancing",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "L4 연결 단위 분산과 L7 요청 단위 분산",
+    aliases: ["L4 connection balancing versus L7 request proxying"],
+    definition:
+      "L4 부하 분산은 주소와 포트만 보고 연결 하나를 서버 한 대에 통째로 맡기고, L7 프록시는 연결을 직접 받아 HTTP 경로와 헤더를 읽고 요청마다 서버를 고른다는 구분입니다. 연결이 하나인지 둘인지가 가능한 기능과 드는 자원을 가릅니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#l4-vs-l7",
+  },
+  "tls-termination-client-address-forwarding": {
+    id: "tls-termination-client-address-forwarding",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "TLS 종료와 원래 클라이언트 주소 전달",
+    aliases: ["TLS termination with X-Forwarded-For or PROXY protocol"],
+    definition:
+      "앞단 프록시에서 TLS를 풀면 서버가 받는 연결의 출발지가 프록시 주소가 되므로, 원래 주소를 HTTP 헤더(X-Forwarded-For·Forwarded)나 연결 맨 앞의 PROXY protocol 한 줄로 넘기고 서버는 믿는 프록시가 붙인 값만 쓰는 방법입니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#tls-client-address",
+  },
+  "modulo-versus-consistent-hash-remap": {
+    id: "modulo-versus-consistent-hash-remap",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "나머지 해시와 일관 해시의 재배치 수",
+    aliases: ["Modulo versus consistent hashing remap count"],
+    definition:
+      "해시를 서버 수로 나눈 나머지로 서버를 고르면 서버 한 대가 빠질 때 대부분의 키가 다른 서버로 옮겨 가고, 일관 해시는 빠진 서버의 몫만 옮긴다는 비교입니다. 키 여섯 개와 서버 세 대에서 4개 대 2개입니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#algorithms",
+  },
+  "session-affinity-tradeoff": {
+    id: "session-affinity-tradeoff",
+    kind: "concept",
+    domain: "distributed-systems",
+    label: "연결 유지(고정)가 미루는 것과 잃는 것",
+    aliases: ["Session affinity trade-off"],
+    definition:
+      "쿠키나 출발지 주소로 같은 사용자를 같은 서버에 보내면 서버 메모리의 세션이 유지되지만, 그 서버가 죽으면 세션이 사라지고 주소 하나 뒤의 사용자가 한 서버에 몰리며 서버를 늘려도 기존 사용자가 옮겨 가지 않는다는 맞바꿈입니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#sticky",
+  },
+  "direct-server-return-arp-suppression": {
+    id: "direct-server-return-arp-suppression",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "DSR과 서버의 VIP ARP 감춤",
+    aliases: ["Direct server return with ARP suppression"],
+    definition:
+      "분산기가 목적지 IP를 VIP 그대로 두고 MAC만 바꿔 서버에 넘기면 서버가 VIP를 출발지로 클라이언트에게 직접 답하는 방식이며, 서버는 VIP를 루프백에 붙이되 그 주소를 묻는 ARP에는 답하지 않게 설정해야 합니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#dsr",
+  },
+  "healthy-but-failing-bypass-split": {
+    id: "healthy-but-failing-bypass-split",
+    kind: "method",
+    domain: "distributed-systems",
+    label: "검사는 통과인데 실패할 때의 직접 요청 가르기",
+    aliases: ["Healthy-but-failing bypass split"],
+    definition:
+      "상태 검사는 통과하는데 사용자가 실패할 때, 검사가 무엇을 확인하는지 본 뒤 분산기를 건너뛰어 서버 한 대씩 같은 요청을 보내 문제를 서버 안쪽과 분산기 구간으로 가르는 진단 순서입니다.",
+    canonicalHref: "/cs/cloud/l4-l7-load-balancing#healthy-but-failing",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "virtual-ip-backend-indirection", to: "health-check-window-and-draining", relation: "enables", reason: "주소를 서버에서 떼어 놓았기 때문에 서버를 목록에서 빼고 넣는 일이 사용자에게 보이지 않습니다." },
+  { from: "circuit-breaker-and-health-check", to: "health-check-window-and-draining", relation: "extends", reason: "상태 검사의 기본 동작에 간격과 판정 횟수로 정해지는 감지 구간과 계획된 비우기를 더합니다." },
+  { from: "kubernetes-pod-graceful-termination-race", to: "health-check-window-and-draining", relation: "contrasts", reason: "분산기 쪽의 비우기와 서버(Pod) 쪽의 종료 시계는 같은 사건의 양쪽이라 두 시간이 맞아야 요청이 실패하지 않습니다." },
+  { from: "virtual-ip-backend-indirection", to: "l4-connection-vs-l7-request-balancing", relation: "prerequisite", reason: "VIP로 온 것을 누가 받는지 알아야 그 장비가 연결을 넘기는지 요청을 읽는지를 구분할 수 있습니다." },
+  { from: "kubernetes-service-backend-translation", to: "l4-connection-vs-l7-request-balancing", relation: "contrasts", reason: "Service의 주소 변환은 L4 연결 단위 분산의 한 구현이고, 요청 단위 분기는 그 앞의 L7이 맡습니다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "tls-termination-client-address-forwarding", relation: "enables", reason: "L7이 연결을 직접 받아 새 연결을 연다는 사실이 서버가 원래 주소를 잃는 이유입니다." },
+  { from: "tls13-secure-channel", to: "tls-termination-client-address-forwarding", relation: "prerequisite", reason: "TLS가 두 끝 사이의 보안 채널이라는 점을 알아야 어디서 끝내는지가 왜 문제인지 읽을 수 있습니다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "modulo-versus-consistent-hash-remap", relation: "enables", reason: "분산기가 볼 수 있는 값(주소·포트 또는 경로·쿠키)이 해시의 키로 쓸 수 있는 것을 정합니다." },
+  { from: "cache-aware-load-balancing", to: "modulo-versus-consistent-hash-remap", relation: "contrasts", reason: "캐시를 고려한 추론 라우팅은 서버 상태를 보고 고르고, 일관 해시는 상태 없이 키만으로 같은 서버를 고릅니다." },
+  { from: "modulo-versus-consistent-hash-remap", to: "session-affinity-tradeoff", relation: "enables", reason: "출발지 주소 해시로 고정하는 방식과 서버 수가 바뀔 때 고정이 깨지는 범위가 해시 방식에서 나옵니다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "direct-server-return-arp-suppression", relation: "extends", reason: "L4 분산에서 응답까지 분산기를 건너뛰게 한 변형이고, 그 대가로 L7 기능을 쓸 수 없습니다." },
+  { from: "health-check-window-and-draining", to: "healthy-but-failing-bypass-split", relation: "constrains", reason: "검사가 확인하는 범위가 좁으면 통과와 실제 성공이 어긋나므로 검사 밖의 확인 순서가 필요합니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "cloud/l4-l7-load-balancing": {
+    entryNote:
+      "IP 주소와 포트, HTTP 요청이 TCP 연결 위에서 오간다는 정도를 전제합니다. VIP 203.0.113.20:443 뒤의 서버 A·B·C(10.0.1.11~13) 세 대를 끝까지 쓰며, 한 대를 빼는 장면과 초록인데 실패하는 장면을 장면 묶음으로 풉니다.",
+    coreIdea:
+      "부하 분산기는 주소 하나를 대신 갖고, 요청마다 서버를 고르고, 따로 검사하고, 뺄 서버는 비운 뒤 뺍니다. L4는 연결을 넘기고 L7은 요청을 읽으며, 읽으려고 TLS를 풀면 서버는 원래 주소를 잃습니다. 고르는 규칙은 서버에 상태가 있는지로 정하고, 검사 통과는 검사한 것만 보증합니다.",
+    assumedKnowledge: [
+      { id: "circuit-breaker-and-health-check", role: "상태 검사가 서버를 요청 대상에서 빼는 기본 동작을 전제로 감지 시간을 계산합니다." },
+      { id: "kubernetes-service-backend-translation", role: "Service가 뒤쪽 주소로 바꿔 넘기는 동작을 L4 분산의 익숙한 예로 씁니다." },
+    ],
+    introducedHere: [
+      { id: "virtual-ip-backend-indirection", role: "shop.example → VIP → 분산기 → 서버 묶음 순서로 주소의 주인을 정합니다." },
+      { id: "health-check-window-and-draining", role: "5초 × 3회 = 15초, 1,500건, 10초, 30초를 한 장부로 셉니다." },
+      { id: "l4-connection-vs-l7-request-balancing", role: "연결 1개와 2개의 차이로 두 종류를 가릅니다." },
+      { id: "tls-termination-client-address-forwarding", role: "198.51.100.7이 헤더와 PROXY protocol 한 줄로 넘어가는 모습을 보입니다." },
+      { id: "modulo-versus-consistent-hash-remap", role: "해시 0~5에서 4개 이동과 2개 이동을 하나씩 따라갑니다." },
+      { id: "session-affinity-tradeoff", role: "쿠키 srv=A와 주소 하나 뒤의 사무실로 얻는 것과 잃는 것을 정리합니다." },
+      { id: "direct-server-return-arp-suppression", role: "MAC만 바꾸는 전달과 arp_ignore·arp_announce 설정을 보입니다." },
+      { id: "healthy-but-failing-bypass-split", role: "서버 세 대에 직접 요청해 C만 500인 사건을 끝까지 추적합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "virtual-ip-backend-indirection",
+        sectionId: "vip",
+        intuition: "대표 전화번호 하나를 알리고 실제로 받는 사람은 안에서 바꾸는 것과 같습니다.",
+        workedExample: "shop.example의 A 레코드는 203.0.113.20 하나를 가리키고, 그 주소는 분산기가 갖고 있어 서버 A를 빼도 DNS와 사용자 설정은 그대로입니다.",
+        boundary: "분산기 자신이 한 점이 되므로 두 대를 묶어 VIP를 넘겨받게 해야 하고, 그때의 끊김은 이중화 방식에 달렸습니다.",
+      },
+      {
+        id: "health-check-window-and-draining",
+        sectionId: "health-drain",
+        intuition: "순찰 간격이 길수록 사고를 늦게 알고, 문을 닫을 때는 안에 있는 손님이 나갈 때까지 기다립니다.",
+        workedExample: "5초마다 검사하고 연속 3회 실패로 빼면 15초 동안 초당 100건, 모두 1,500건이 실패합니다(가정). 계획한 점검은 비우기 30초로 그 구간 없이 뺍니다.",
+        boundary: "간격을 줄이면 순간 지연에 서버가 빠지고, 비우기 상한보다 긴 연결은 상한에서 끊깁니다.",
+      },
+      {
+        id: "l4-connection-vs-l7-request-balancing",
+        sectionId: "l4-vs-l7",
+        intuition: "봉투 겉면의 주소만 보고 통째로 넘기느냐, 봉투를 열어 내용을 읽고 건마다 넘기느냐의 차이입니다.",
+        workedExample: "GET /api 요청에서 L4는 주소·포트만 보고 연결 1개를 서버에 잇고, L7은 연결을 직접 받아 /api 서버로 2번째 연결을 새로 엽니다.",
+        boundary: "L4도 TLS 첫 메시지의 서버 이름은 읽을 수 있고, 연결 하나에 요청을 겹쳐 보내는 프로토콜에서는 L4의 쏠림이 커집니다.",
+      },
+      {
+        id: "tls-termination-client-address-forwarding",
+        sectionId: "tls-client-address",
+        intuition: "대리인이 서류를 대신 내면 창구는 대리인만 보므로, 원래 의뢰인의 이름을 서류에 따로 적어야 합니다.",
+        workedExample: "L7 프록시는 X-Forwarded-For: 198.51.100.7을 덧붙이고, TLS를 풀지 않는 L4는 'PROXY TCP4 198.51.100.7 203.0.113.20 51000 443' 한 줄을 연결 맨 앞에 보냅니다.",
+        boundary: "헤더는 클라이언트도 써 보낼 수 있어 믿는 프록시가 붙인 값만 쓰고, PROXY protocol은 양쪽이 함께 켜야 연결이 깨지지 않습니다.",
+      },
+      {
+        id: "modulo-versus-consistent-hash-remap",
+        sectionId: "algorithms",
+        intuition: "자리 배정 규칙의 나누는 수가 바뀌면 거의 모두가 자리를 옮기고, 빈자리만 채우는 규칙이면 그 자리 사람만 옮깁니다.",
+        workedExample: "해시 0~5를 mod 3에서 mod 2로 바꾸면 2·3·4·5 네 개가 옮겨 가고, 일관 해시는 C에 있던 2·5 두 개만 옮깁니다.",
+        boundary: "실제 일관 해시는 서버마다 고리 위의 점을 여럿 두어 몫을 고르게 하며, 구현에 따라 옮겨 가는 수가 조금 달라집니다.",
+      },
+      {
+        id: "session-affinity-tradeoff",
+        sectionId: "sticky",
+        intuition: "단골 손님을 늘 같은 창구로 보내면 설명을 다시 안 해도 되지만 그 창구가 닫히면 기록도 함께 사라집니다.",
+        workedExample: "쿠키 srv=A를 보고 매번 서버 A로 보내면 로그인이 유지되지만, 주소로 고정하면 한 IP 뒤 수백 명이 한 서버에 몰립니다.",
+        boundary: "세션을 공용 저장소나 서명한 토큰에 두면 고정이 필요 없고, 고정은 비우기 시간을 늘립니다.",
+      },
+      {
+        id: "direct-server-return-arp-suppression",
+        sectionId: "dsr",
+        intuition: "접수는 창구가 받고 결과물은 담당자가 의뢰인에게 직접 보내는 방식입니다.",
+        workedExample: "분산기가 MAC만 바꿔 넘기면 서버 A는 lo에 붙인 203.0.113.20으로 직접 답하고, arp_ignore=1과 arp_announce=2로 그 주소를 ARP에서 감춥니다.",
+        boundary: "분산기가 응답을 보지 못해 L7 기능과 응답 기반 판단을 쓸 수 없고, MAC만 바꾸는 방식은 같은 2계층 망에서만 됩니다.",
+      },
+      {
+        id: "healthy-but-failing-bypass-split",
+        sectionId: "healthy-but-failing",
+        intuition: "중간 사람을 빼고 당사자에게 직접 물어보면 문제가 어느 쪽에 있는지 한 번에 갈립니다.",
+        workedExample: "curl --resolve로 10.0.1.11~13에 같은 /orders를 보내니 서버 C만 500이고 /healthz는 200이라, C를 비우고 검사를 깊게 고칩니다.",
+        boundary: "검사를 공용 장치까지 깊게 만들면 그 장치의 지연에 모든 서버가 한꺼번에 빠지므로 이 서버만의 문제를 가리는 깊이까지만 둡니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 주소 하나와 서버 여러 대", relation: "주소의 주인을 정하고 검사와 비우기의 시간을 셉니다.", concepts: ["virtual-ip-backend-indirection", "health-check-window-and-draining"] },
+      { label: "02 무엇을 보고 나누나", relation: "연결을 넘기는 것과 요청을 읽는 것, 그 대가로 잃는 주소를 봅니다.", concepts: ["l4-connection-vs-l7-request-balancing", "tls-termination-client-address-forwarding"] },
+      { label: "03 고르는 규칙", relation: "해시의 재배치 수와 같은 서버로 고정하는 일의 맞바꿈을 계산합니다.", concepts: ["modulo-versus-consistent-hash-remap", "session-affinity-tradeoff"] },
+      { label: "04 응답의 길과 좁히기", relation: "응답이 분산기를 건너뛰는 구조와 초록인데 실패하는 사건을 풉니다.", concepts: ["direct-server-return-arp-suppression", "healthy-but-failing-bypass-split"] },
+    ],
+    exercises: [
+      { level: "basic", question: "VIP 203.0.113.20은 어느 장비가 갖고 있고, 서버 A를 뺄 때 DNS를 고치지 않아도 되는 이유는 무엇인가요?", answerChecklist: ["부하 분산기가 VIP를 가짐", "서버의 실제 주소는 분산기 설정에만 있음", "바깥에 알린 주소가 그대로임"], sectionId: "vip", requiredConcepts: ["virtual-ip-backend-indirection"] },
+      { level: "basic", question: "검사 간격 5초, 연속 3회 실패로 판정할 때 죽은 서버가 빠지기까지의 시간과 그동안의 실패 건수를 계산하세요.", answerChecklist: ["5초 × 3회 = 15초", "초당 300건 ÷ 3대 = 초당 100건", "100건 × 15초 = 1,500건(가정)"], sectionId: "health-drain", requiredConcepts: ["health-check-window-and-draining", "circuit-breaker-and-health-check"] },
+      { level: "basic", question: "멀쩡한 서버를 점검하려고 뺄 때 검사 실패를 기다리지 않고 무엇을 하며, 그 동작은 어떤 연결에만 영향을 주나요?", answerChecklist: ["연결 비우기를 건다", "새 연결만 보내지 않음", "열린 연결은 상한 30초까지 기다림"], sectionId: "health-drain", requiredConcepts: ["health-check-window-and-draining"] },
+      { level: "basic", question: "L4 분산기와 L7 프록시가 각각 무엇을 보고 고르는지, 연결이 몇 개인지 쓰세요.", answerChecklist: ["L4는 주소·포트, 연결 1개", "L7은 경로·헤더, 연결 2개", "L7은 TLS를 풀어야 내용을 봄"], sectionId: "l4-vs-l7", requiredConcepts: ["l4-connection-vs-l7-request-balancing", "kubernetes-service-backend-translation"] },
+      { level: "basic", question: "L7 프록시 뒤의 서버 기록에 프록시 주소만 찍힙니다. 원래 주소 198.51.100.7을 어떻게 넘기고 서버는 어떤 값만 믿어야 하나요?", answerChecklist: ["X-Forwarded-For(또는 Forwarded) 헤더에 덧붙임", "클라이언트도 헤더를 써 보낼 수 있음", "믿는 프록시가 붙인 값만 사용"], sectionId: "tls-client-address", requiredConcepts: ["tls-termination-client-address-forwarding"] },
+      { level: "basic", question: "해시 0~5인 요청 여섯 개에서 서버 C를 빼고 mod 2로 바꾸면 어느 요청이 옮겨 가나요?", answerChecklist: ["0과 1은 제자리", "2·3·4·5 네 개 이동", "꼭 옮길 것은 C의 2·5뿐"], sectionId: "algorithms", requiredConcepts: ["modulo-versus-consistent-hash-remap"] },
+      { level: "advanced", question: "TLS를 서버가 직접 처리하는 L4 구성에서 X-Forwarded-For를 쓸 수 없는 이유와 대신 쓰는 방법, 켤 때의 주의점을 쓰세요.", answerChecklist: ["L4는 암호화된 HTTP 헤더를 고칠 수 없음", "PROXY protocol로 연결 맨 앞에 한 줄", "보내는 쪽과 받는 쪽을 함께 켜야 함"], sectionId: "tls-client-address", requiredConcepts: ["tls-termination-client-address-forwarding", "l4-connection-vs-l7-request-balancing"] },
+      { level: "advanced", question: "출발지 주소로 연결 유지를 걸었더니 서버를 늘려도 한 서버만 바쁩니다. 원인 두 가지와 근본 해법을 쓰세요.", answerChecklist: ["주소 변환 뒤 많은 사용자가 주소 하나로 보임", "고정된 사용자는 새 서버로 옮겨 가지 않음", "세션을 공용 저장소나 토큰으로 옮기고 고정을 끔"], sectionId: "sticky", requiredConcepts: ["session-affinity-tradeoff", "modulo-versus-consistent-hash-remap"] },
+      { level: "advanced", question: "DSR 뒤의 Linux 서버에 VIP를 붙였더니 요청 일부가 분산기를 건너뛰어 한 서버로 몰립니다. 원인과 설정을 쓰세요.", answerChecklist: ["서버가 VIP를 묻는 ARP에 답함", "VIP는 루프백에 붙임", "arp_ignore=1, arp_announce=2"], sectionId: "dsr", requiredConcepts: ["direct-server-return-arp-suppression"] },
+      { level: "advanced", question: "세 대 모두 초록인데 요청의 3분의 1이 오류입니다. 좁히는 순서와, 검사를 고칠 때 피해야 할 것을 쓰세요.", answerChecklist: ["검사가 포트만 보는지 확인", "서버 세 대에 직접 같은 요청", "실패하는 서버를 비우고 원인 수정", "공용 장치까지 깊게 검사하면 한꺼번에 빠짐"], sectionId: "healthy-but-failing", requiredConcepts: ["healthy-but-failing-bypass-split", "health-check-window-and-draining"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "cloud/l4-l7-load-balancing": [
+    { kind: "공식 규격", label: "RFC 7239 · Forwarded HTTP Extension", href: "https://www.rfc-editor.org/rfc/rfc7239", note: "프록시가 잃어버린 원래 주소를 넘기는 표준 헤더와 X-Forwarded-For와의 관계" },
+    { kind: "공식 명세", label: "PROXY protocol 명세 (1판·2판)", href: "https://www.haproxy.org/download/2.9/doc/proxy-protocol.txt", note: "'PROXY TCP4 출발지 목적지 출발포트 목적포트' 한 줄 형식, 받는 쪽이 이 프로토콜만 받도록 설정해야 한다는 요구" },
+    { kind: "공식 규격", label: "RFC 9110 · HTTP Semantics", href: "https://www.rfc-editor.org/rfc/rfc9110", note: "프록시·게이트웨이(리버스 프록시)의 정의와 502·504 상태 코드" },
+    { kind: "공식 규격", label: "RFC 6265 · HTTP State Management Mechanism", href: "https://www.rfc-editor.org/rfc/rfc6265", note: "쿠키로 같은 사용자를 알아보는 방식의 근거" },
+    { kind: "공식 문서", label: "MDN · X-Forwarded-For", href: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For", note: "쉼표로 이어지는 목록 형식과 믿는 프록시 수만큼만 건너뛰어 읽어야 한다는 보안 주의" },
+    { kind: "공식 문서", label: "Linux 커널 문서 · ip-sysctl (arp_ignore·arp_announce)", href: "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html", note: "arp_ignore 1과 arp_announce 2의 뜻(DSR 서버의 ARP 감춤 설정)" },
+    { kind: "공식 문서", label: "Linux 커널 문서 · IPVS sysctl", href: "https://docs.kernel.org/networking/ipvs-sysctl.html", note: "커널의 L4 부하 분산 기능(IPVS)이 있다는 근거와 연결 추적 관련 설정" },
+    { kind: "공식 문서", label: "Linux Virtual Server · Direct Routing", href: "http://www.linuxvirtualserver.org/VS-DRouting.html", note: "MAC만 바꿔 넘기고 서버가 직접 응답하는 방식의 원 설명과 같은 망 조건" },
+    { kind: "공식 문서", label: "Kubernetes 문서 · Service", href: "https://kubernetes.io/docs/concepts/services-networking/service/", note: "Service가 연결을 뒤쪽 Pod 하나에 맡기는 L4 동작과 세션 고정(ClientIP) 옵션" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "l4-l7-load-balancing": {
+    title: "L4·L7 부하 분산 글이 소유하는 범위",
+    owns: [
+      "VIP와 서버 실제 주소의 분리, 상태 검사의 감지 구간과 연결 비우기",
+      "L4 연결 단위 분산과 L7 요청 단위 분산의 구분",
+      "TLS 종료에서 잃는 클라이언트 주소와 X-Forwarded-For·PROXY protocol 전달",
+      "나머지 해시와 일관 해시의 재배치 수, 연결 유지의 맞바꿈, DSR의 ARP 감춤",
+      "상태 검사는 통과인데 실패할 때 직접 요청으로 가르는 순서",
+    ],
+    reuses: [
+      { label: "회로 차단기와 상태 검사", href: "/cs/ai/rate-limiting-and-reliability-patterns#circuit-breaker-health-check" },
+      { label: "Pod 종료 흐름", href: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#termination-flow" },
+      { label: "Kubernetes Service 경로", href: "/cs/cloud/kubernetes-network-packet-path#service-path" },
+      { label: "TLS 1.3 기초", href: "/cs/p2p/tls-fundamentals#overview" },
+      { label: "요청 경로에서 앞문의 자리", href: "/cs/cloud/cloud-networking-request-path#names" },
+      { label: "방화벽의 주소 변환과 이중화", href: "/cs/cloud/firewall-policy-nat-ha#nat" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "원래 주소 전달은 RFC 7239와 PROXY protocol 명세의 형식만 쓰고, 제품별 헤더 동작은 limits 절에 다르다고 밝힙니다." },
+      { kind: "primary-source", rule: "DSR 서버 설정은 Linux 커널 문서의 arp_ignore·arp_announce 정의를 근거로 씁니다." },
+      { kind: "model-boundary", rule: "검사 5초·3회·2회, 비우기 30초, 초당 300건, 응답이 요청의 100배, 해시 0~5는 설명용 가정으로 표시하고 제품 기본값처럼 쓰지 않습니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "cloud/l4-l7-load-balancing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버 한 대를 끊김 없이 빼는 장면과 초록인데 실패하는 장면을 주소 하나 → 검사와 비우기 → 무엇을 보고 나누나 → 고르는 규칙 → 응답의 길 순서로 푸는 글이다. 9절의 좁히기가 3절의 검사 숫자와 같은 서버 세 대를 그대로 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 VIP 203.0.113.20:443, 서버 10.0.1.11~13, 클라이언트 198.51.100.7, 5초 × 3회 = 15초·1,500건·10초·30초, 해시 0~5의 4개 이동 대 2개 이동을 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/cloud/articles.ts",
+  after: "firewall-policy-nat-ha",
+  entry: {
+    slug: "l4-l7-load-balancing",
+    title: "L4·L7 부하 분산: 주소 하나 뒤에 서버 여러 대를 두는 법",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. 서버 한 대를 빼야 하는데 사용자는 끊기면 안 됩니다" },
+      { id: "vip", title: "2. 사용자가 아는 주소는 서버의 것이 아닙니다" },
+      { id: "health-drain", title: "3. 고장은 15초 뒤에 빠지고, 점검은 비우고 뺍니다" },
+      { id: "l4-vs-l7", title: "4. L4는 연결을 넘기고 L7은 요청을 읽습니다" },
+      { id: "tls-client-address", title: "5. TLS를 앞에서 풀면 서버는 클라이언트 주소를 잃습니다" },
+      { id: "algorithms", title: "6. 서버를 고르는 규칙과 서버 수가 바뀔 때" },
+      { id: "sticky", title: "7. 같은 사용자를 같은 서버로: 얻는 것과 잃는 것" },
+      { id: "dsr", title: "8. 응답이 분산기를 건너뛰는 DSR" },
+      { id: "healthy-but-failing", title: "9. 상태 검사는 초록인데 사용자는 실패할 때" },
+      { id: "limits", title: "10. 제품마다 다른 것과 이 글이 다루지 않은 것" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/l4-l7-load-balancing"),
+  } satisfies Article,
+};

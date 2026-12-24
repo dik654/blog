@@ -1,0 +1,284 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+// 등록 사본. 통합 담당이 src/content/registrations/server-bringup-raid-lvm.ts 로 복사해 병합한다.
+// subcategory(cloud-linux)와 CATALOG.after는 제안값이다. 서랍 단계 제안은 작업 보고에 적었다.
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "server-bringup-dependency-order": {
+    id: "server-bringup-dependency-order",
+    kind: "method",
+    domain: "computer-science",
+    label: "서버 올리기의 단계 의존 순서",
+    aliases: ["Server bring-up dependency order"],
+    definition:
+      "새 서버를 하드웨어 확인, 원격 관리 장치, 펌웨어 설정, 디스크 묶음, OS와 파티션, 첫 보안 설정, 감시 등록 순서로 올리는 방법이며, 앞 단계가 뒤 단계의 전제라서 건너뛴 단계는 뒤에서 다시 하게 된다는 규칙입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#overview",
+  },
+  "bmc-out-of-band-management-path": {
+    id: "bmc-out-of-band-management-path",
+    kind: "concept",
+    domain: "computer-science",
+    label: "BMC 대역 외 관리 경로",
+    aliases: ["BMC out-of-band management path"],
+    definition:
+      "메인보드에 따로 붙은 관리용 컴퓨터가 대기 전원과 별도 포트로 동작해, OS가 멈추거나 없어도 전원 제어, 원격 화면과 키보드, 센서와 이벤트 기록, 가상 미디어를 관리망으로 내주는 경로입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#bmc",
+  },
+  "firmware-boot-setting-baseline": {
+    id: "firmware-boot-setting-baseline",
+    kind: "method",
+    domain: "computer-science",
+    label: "설치 전 펌웨어 설정 기준선",
+    aliases: ["Pre-install firmware setting baseline"],
+    definition:
+      "OS를 깔기 전에 펌웨어 버전, 부팅 방식, 부팅 순서, 가상화 기능, 전원 정책, 보드 시계를 같은 모델의 서버끼리 같은 값으로 맞추고 기록해 비교하는 방법입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#firmware-bios",
+  },
+  "raid-level-capacity-fault-tradeoff": {
+    id: "raid-level-capacity-fault-tradeoff",
+    kind: "concept",
+    domain: "computer-science",
+    label: "RAID 수준별 용량과 견디는 고장 수",
+    aliases: ["RAID level capacity versus fault tolerance"],
+    definition:
+      "같은 디스크 묶음에서 RAID 0은 전부를 쓰고 고장을 못 견디며, RAID 1과 10은 절반을 사본에, RAID 5와 6은 한두 개 분량을 패리티에 써서 그만큼의 고장을 견딘다는 용량과 안전의 맞교환입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#raid-levels",
+  },
+  "raid-rebuild-exposure-window": {
+    id: "raid-rebuild-exposure-window",
+    kind: "concept",
+    domain: "computer-science",
+    label: "RAID 재구성 중 무여유 구간",
+    aliases: ["RAID rebuild exposure window"],
+    definition:
+      "디스크 하나가 빠진 뒤 새 디스크에 내용을 다시 채울 때까지 남은 디스크 전체를 읽어야 하고 그동안 여유가 0개인 구간이며, RAID가 삭제나 잘못된 쓰기까지 막지는 못해 백업이 따로 필요하다는 경계를 포함합니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#raid-rebuild",
+  },
+  "hardware-vs-md-raid-visibility": {
+    id: "hardware-vs-md-raid-visibility",
+    kind: "concept",
+    domain: "computer-science",
+    label: "하드웨어 RAID와 md의 디스크 가시성",
+    aliases: ["Hardware RAID versus md disk visibility"],
+    definition:
+      "컨트롤러 카드가 묶으면 OS에는 묶인 장치 하나만 보이고 디스크 상태는 카드 도구로 읽으며, Linux md가 묶으면 디스크가 그대로 보이고 /proc/mdstat에서 상태를 읽는다는 구분입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#hw-sw-raid",
+  },
+  "lvm-pool-headroom-extension": {
+    id: "lvm-pool-headroom-extension",
+    kind: "method",
+    domain: "computer-science",
+    label: "LVM 풀 여유와 온라인 확장",
+    aliases: ["LVM pool headroom and online extension"],
+    definition:
+      "디스크를 PV로 만들어 VG 풀에 모으고 LV를 작게 잘라 쓰되 풀에 여유를 남겨, 가득 찬 쪽에 서버를 세우지 않고 LV와 파일 시스템을 함께 늘리는 방법입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#partition-lvm",
+  },
+  "post-install-hardening-baseline": {
+    id: "post-install-hardening-baseline",
+    kind: "method",
+    domain: "computer-science",
+    label: "설치 직후 보안 기준선",
+    aliases: ["Post-install hardening baseline"],
+    definition:
+      "막 설치한 서버를 서비스 망에 붙이기 전에 SSH 키 로그인과 root 직접 로그인 차단, 서버 자체 방화벽, 개인 계정과 그룹 권한, 시간 동기, 패치와 로그 전송을 먼저 맞추는 방법입니다.",
+    canonicalHref: "/cs/cloud/server-bringup-raid-lvm#hardening",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "server-bringup-dependency-order", to: "bmc-out-of-band-management-path", relation: "prerequisite", reason: "순서의 둘째 칸이 원격 관리 입구라서, 왜 그 자리가 뒤 단계 전체의 전제인지 알아야 경로를 읽습니다." },
+  { from: "bmc-out-of-band-management-path", to: "firmware-boot-setting-baseline", relation: "enables", reason: "펌웨어 설정 화면을 멀리서 보고 값을 읽어 비교하는 일이 원격 화면과 관리 규격으로 가능해집니다." },
+  { from: "firmware-boot-setting-baseline", to: "raid-level-capacity-fault-tradeoff", relation: "prerequisite", reason: "부팅 방식과 순서가 정해진 뒤에야 OS가 깔릴 디스크 묶음의 모양을 고르는 단계로 넘어갑니다." },
+  { from: "raid-level-capacity-fault-tradeoff", to: "raid-rebuild-exposure-window", relation: "extends", reason: "수준별로 견디는 고장 수에 시간 축을 더해, 다시 채워질 때까지 여유가 0개인 구간을 계산합니다." },
+  { from: "raid-level-capacity-fault-tradeoff", to: "hardware-vs-md-raid-visibility", relation: "extends", reason: "같은 수준을 카드가 묶는지 커널이 묶는지에 따라 디스크가 보이는 모양과 고장을 읽는 창이 달라집니다." },
+  { from: "raid-rebuild-exposure-window", to: "expiry-restore-proven-backup", relation: "contrasts", reason: "RAID는 디스크 고장만 받아 내고, 삭제와 잘못된 쓰기는 복구로 검증한 백업만 되돌린다는 점을 나눕니다." },
+  { from: "hardware-vs-md-raid-visibility", to: "lvm-pool-headroom-extension", relation: "prerequisite", reason: "묶인 장치 하나가 OS에 보여야 그것을 PV로 삼아 풀을 만들고 LV를 자를 수 있습니다." },
+  { from: "linux-mount-table-bind-propagation", to: "lvm-pool-headroom-extension", relation: "prerequisite", reason: "LV 위 파일 시스템을 마운트 지점에 붙인다는 말을 읽으려면 마운트가 무엇인지 먼저 알아야 합니다." },
+  { from: "post-install-hardening-baseline", to: "configuration-drift-detection", relation: "enables", reason: "기준선을 원하는 상태로 적어 두어야 나중에 손으로 바뀐 서버를 실제 상태와 비교해 찾을 수 있습니다." },
+  { from: "server-bringup-dependency-order", to: "post-install-hardening-baseline", relation: "constrains", reason: "보안 설정과 감시 등록이 끝나기 전에는 서비스 망에 붙이지 않는다는 순서가 기준선의 적용 시점을 정합니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "cloud/server-bringup-raid-lvm": {
+    entryNote:
+      "랙에 막 올라온 서버 한 대(CPU 2개, 메모리 16장, 4TB 디스크 4개, 가정)를 전원을 넣기 전부터 서비스 망에 붙이기 직전까지 한 칸씩 따라갑니다. Linux 명령을 쳐 본 정도만 가정합니다.",
+    coreIdea:
+      "서버를 올리는 일은 아래층이 위층의 전제가 되는 순서입니다. 원격 관리 장치가 먼저 살아야 나머지를 멀리서 하고, 디스크 묶음이 정해져야 설치할 디스크가 보입니다. 각 층은 고장 하나씩을 받아 냅니다. RAID는 디스크 고장을, 풀에 남긴 공간은 예측 실패를, 관리망의 BMC는 OS 고장을 받고, 받지 못하는 삭제와 재해는 백업의 몫입니다.",
+    assumedKnowledge: [
+      { id: "linux-mount-table-bind-propagation", role: "LV 위 파일 시스템을 /var 같은 지점에 붙인다는 말을 마운트 개념으로 읽습니다." },
+      { id: "expiry-restore-proven-backup", role: "RAID가 대신하지 못하는 보호를 복구로 검증한 백업에 넘깁니다." },
+      { id: "configuration-drift-detection", role: "보안 기준선을 원하는 상태로 적어 서버마다 같은지 비교한다는 생각을 재사용합니다." },
+    ],
+    introducedHere: [
+      { id: "server-bringup-dependency-order", role: "여덟 칸의 순서와 앞 단계가 뒤 단계의 전제인 이유를 세웁니다." },
+      { id: "bmc-out-of-band-management-path", role: "OS가 멈춘 서버에 관리망으로 닿는 경로와 그 장치가 하는 네 가지 일을 그립니다." },
+      { id: "firmware-boot-setting-baseline", role: "설치 전에 맞출 여섯 값과 기록해 비교하는 이유를 정합니다." },
+      { id: "raid-level-capacity-fault-tradeoff", role: "4TB 네 개로 16·4·12·8TB와 견디는 고장 수를 계산합니다." },
+      { id: "raid-rebuild-exposure-window", role: "12TB를 읽어 4TB를 쓰는 약 7.4시간과 RAID가 막지 못하는 손실을 셉니다." },
+      { id: "hardware-vs-md-raid-visibility", role: "설치 화면에 디스크가 하나만 보이는 이유와 /proc/mdstat 읽는 법을 나눕니다." },
+      { id: "lvm-pool-headroom-extension", role: "8TB 풀에서 50G·100G·2T를 자르고 남긴 공간으로 /var를 늘립니다." },
+      { id: "post-install-hardening-baseline", role: "서비스 망에 붙이기 전의 다섯 설정과 자기를 잠그지 않는 순서를 정합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "server-bringup-dependency-order",
+        sectionId: "overview",
+        intuition: "집을 지을 때 배관을 벽보다 먼저 넣는 것처럼, 뒤 단계가 앞 단계의 결과 위에 올라갑니다.",
+        workedExample: "디스크 네 개를 꽂았는데 설치 화면에 하나도 안 보이면, 묶음을 정하는 단계가 빠졌고 그 화면을 보려면 원격 관리 입구가 먼저 필요합니다.",
+        boundary: "클라우드 가상 서버는 제공자가 아래 단계를 맡아 파티션과 보안 설정부터 시작하고, 대량 설치는 같은 순서를 자동 설치로 돌립니다.",
+      },
+      {
+        id: "bmc-out-of-band-management-path",
+        sectionId: "bmc",
+        intuition: "본체 옆에 사는 작은 컴퓨터가 전원 버튼과 모니터, 키보드를 대신 잡아 줍니다.",
+        workedExample: "OS가 멈춰 SSH가 끊겨도 관리망으로 BMC에 닿아 전원을 다시 켜고, 새벽 4시 11분의 전원 한 줄 끊김 기록을 읽습니다.",
+        boundary: "서버 전체를 조작할 수 있는 장치라서 서비스 망에 두면 안 되고, 관리망이 멈추면 장애 때 손이 없어지므로 관리망도 이중화합니다.",
+      },
+      {
+        id: "firmware-boot-setting-baseline",
+        sectionId: "firmware-bios",
+        intuition: "나중에 바꾸려면 재부팅해야 하는 값과 서버마다 다르면 증상이 달라지는 값을 지금 정합니다.",
+        workedExample: "네트워크 부팅을 맨 앞에 둔 채 운영하면 재부팅한 서버를 설치 서버가 다시 밀 수 있어, 설치 뒤에는 OS 디스크를 첫째로 돌립니다.",
+        boundary: "항목 이름과 위치는 보드마다 다르므로 값 자체를 관리 규격으로 읽어 기록하고 서버끼리 비교해야 합니다.",
+      },
+      {
+        id: "raid-level-capacity-fault-tradeoff",
+        sectionId: "raid-levels",
+        intuition: "여분으로 쓴 만큼 용량이 줄고, 그 여분만큼의 고장을 견딥니다.",
+        workedExample: "4TB 네 개로 RAID 0은 16TB·고장 0개, RAID 5는 12TB·1개, RAID 10은 8TB·쌍마다 1개, RAID 6은 8TB·2개입니다.",
+        boundary: "RAID 5의 패리티는 작은 쓰기마다 읽기와 계산을 더하므로 용량만 보고 고르면 쓰기가 잦은 곳에서 느려집니다.",
+      },
+      {
+        id: "raid-rebuild-exposure-window",
+        sectionId: "raid-rebuild",
+        intuition: "한 개를 견딘다는 말에는 다시 채워질 때까지 걸리는 시간이 빠져 있습니다.",
+        workedExample: "4TB를 초당 150MB(가정)로 다시 쓰면 약 26,667초, 약 7.4시간이고 그동안 남은 세 디스크에서 12TB를 읽습니다.",
+        boundary: "지운 파일과 랜섬웨어, 화재는 모든 디스크에 똑같이 닿으므로 RAID로는 되돌리지 못하고 다른 곳의 백업이 필요합니다.",
+      },
+      {
+        id: "hardware-vs-md-raid-visibility",
+        sectionId: "hw-sw-raid",
+        intuition: "묶는 일을 카드가 하면 OS는 결과만 보고, 커널이 하면 재료까지 봅니다.",
+        workedExample: "/proc/mdstat의 [4/3] [UUU_]는 자리 넷 중 셋만 살아 있고 넷째가 빠졌다는 뜻이며, recovery 줄이 재구성 진행률입니다.",
+        boundary: "카드가 묶은 장치 위에 md를 또 올리면 디스크 고장을 카드가 삼켜 md에는 보이지 않으므로 둘을 겹치지 않습니다.",
+      },
+      {
+        id: "lvm-pool-headroom-extension",
+        sectionId: "partition-lvm",
+        intuition: "한꺼번에 다 나눠 주지 않고 창고에 남겨 두었다가 모자란 쪽에 더 줍니다.",
+        workedExample: "8TB 풀에서 root 50G, var 100G, data 2T를 자르면 약 5.85T가 남고, lvextend -r로 var에 50G를 더하면 150G가 됩니다.",
+        boundary: "LV를 늘려도 파일 시스템은 따로 늘려야 하고, 줄이기는 파일 시스템에 따라 안 되거나 마운트를 풀어야 합니다.",
+      },
+      {
+        id: "post-install-hardening-baseline",
+        sectionId: "hardening",
+        intuition: "문을 달고 열쇠를 정한 뒤에 길가로 내놓습니다.",
+        workedExample: "비밀번호 로그인과 root 직접 로그인을 끄고, sshd -t로 검사한 뒤 새 창에서 키 로그인을 확인하고 나서야 기존 세션을 닫습니다.",
+        boundary: "기본값은 배포판마다 달라 원하는 값을 직접 적어야 하고, 점검표로만 두면 서버마다 어긋나므로 원하는 상태로 관리합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 순서와 원격 입구", relation: "올리는 순서와 OS 없이 닿는 경로, 설치 전 설정을 세웁니다.", concepts: ["server-bringup-dependency-order", "bmc-out-of-band-management-path", "firmware-boot-setting-baseline"] },
+      { label: "02 디스크 묶음", relation: "수준별 용량과 안전, 재구성 시간, 누가 묶는지를 같은 디스크 넷으로 봅니다.", concepts: ["raid-level-capacity-fault-tradeoff", "raid-rebuild-exposure-window", "hardware-vs-md-raid-visibility"] },
+      { label: "03 공간 나누기", relation: "묶인 장치 위에 풀을 만들고 남긴 공간으로 늘립니다.", concepts: ["lvm-pool-headroom-extension"] },
+      { label: "04 망에 붙이기 전", relation: "서비스 망에 연결하기 전에 잠글 것을 정합니다.", concepts: ["post-install-hardening-baseline"] },
+    ],
+    exercises: [
+      { level: "basic", question: "새 서버를 서비스에 넣기까지의 여덟 단계를 순서대로 쓰고, BMC 설정이 둘째인 이유를 설명하세요.", answerChecklist: ["하드웨어 확인 → BMC → 펌웨어·BIOS → RAID → OS·파티션 → 보안 → 감시 → 투입", "이후 단계를 원격으로 하려면 관리 입구가 먼저 필요함", "앞 단계가 뒤 단계의 전제"], sectionId: "overview", requiredConcepts: ["server-bringup-dependency-order"] },
+      { level: "basic", question: "OS가 멈춘 서버에 SSH로 못 들어가는데 BMC로는 닿는 이유와 BMC가 해 주는 일 네 가지를 쓰세요.", answerChecklist: ["본체와 별도 전원·포트·운영체제", "전원 제어", "원격 화면과 키보드", "센서·이벤트 기록과 가상 미디어"], sectionId: "bmc", requiredConcepts: ["bmc-out-of-band-management-path"] },
+      { level: "basic", question: "OS를 깔기 전 펌웨어 설정에서 확인할 여섯 가지를 쓰고, 값을 기록해 서버끼리 비교하는 이유를 설명하세요.", answerChecklist: ["펌웨어 버전, 부팅 방식, 부팅 순서, 가상화, 전원 정책, 시계", "손으로 넣으면 일부가 어긋남", "한 대만 다른 값이 고장 전에 보임"], sectionId: "firmware-bios", requiredConcepts: ["firmware-boot-setting-baseline"] },
+      { level: "basic", question: "4TB 디스크 4개로 RAID 0, 1(2개 거울), 5, 10을 만들 때 쓸 수 있는 용량과 견디는 고장 수를 각각 쓰세요.", answerChecklist: ["RAID 0: 16TB, 0개", "RAID 1: 4TB, 1개", "RAID 5: 12TB, 1개", "RAID 10: 8TB, 쌍마다 1개"], sectionId: "raid-levels", requiredConcepts: ["raid-level-capacity-fault-tradeoff"] },
+      { level: "basic", question: "/proc/mdstat에 [4/3] [UUU_]와 recovery 줄이 보입니다. 각각 무슨 뜻이고 지금 여유는 몇 개인가요?", answerChecklist: ["자리 넷 중 셋만 살아 있음", "밑줄이 빠진 자리", "recovery는 재구성 진행률", "여유 0개"], sectionId: "hw-sw-raid", requiredConcepts: ["hardware-vs-md-raid-visibility", "raid-rebuild-exposure-window"] },
+      { level: "basic", question: "8TB 풀에서 root 50G, var 100G, data 2T를 자른 뒤 /var가 가득 찼습니다. 어떤 명령으로 늘리고 -r 옵션은 무엇을 하나요?", answerChecklist: ["lvextend -r -L +50G /dev/vg0/var", "-r이 LV와 파일 시스템을 함께 늘림", "풀에 남은 공간에서 가져옴"], sectionId: "partition-lvm", requiredConcepts: ["lvm-pool-headroom-extension", "linux-mount-table-bind-propagation"] },
+      { level: "advanced", question: "4TB 디스크의 RAID 5 재구성이 초당 150MB(가정)일 때 걸리는 시간과 그동안 읽는 양을 계산하고, 디스크가 16TB가 되면 무엇을 바꿔야 하는지 쓰세요.", answerChecklist: ["4,000,000MB ÷ 150 ≈ 26,667초 ≈ 7.4시간", "남은 3개에서 12TB 읽기", "16TB면 약 30시간", "RAID 6이나 거울 방식, 예비 디스크"], sectionId: "raid-rebuild", requiredConcepts: ["raid-rebuild-exposure-window", "raid-level-capacity-fault-tradeoff"] },
+      { level: "advanced", question: "RAID 10 장치가 있는데도 백업이 따로 필요한 사고 세 가지를 들고, 백업이 쓸 수 있는지 확인하는 방법을 쓰세요.", answerChecklist: ["실수로 지운 파일", "랜섬웨어나 잘못된 쓰기", "화재·도난 같은 서버 전체 손실", "실제로 복구해 보는 시험"], sectionId: "raid-rebuild", requiredConcepts: ["raid-rebuild-exposure-window", "expiry-restore-proven-backup"] },
+      { level: "advanced", question: "설치 화면에 디스크가 하나만 보일 때와 하나도 안 보일 때의 원인을 구분하고, md를 쓰려면 컨트롤러를 어떻게 둬야 하는지 설명하세요.", answerChecklist: ["하나만 보임: 컨트롤러가 이미 묶음", "안 보임: 아직 묶지 않았거나 넘기지 않는 모드", "md를 쓸 때는 디스크를 그대로 넘기는 모드", "둘을 겹치면 고장이 숨음"], sectionId: "hw-sw-raid", requiredConcepts: ["hardware-vs-md-raid-visibility"] },
+      { level: "advanced", question: "SSH 설정을 키 로그인 전용으로 바꾸다 접속이 끊겼습니다. 이를 막는 순서와, 그래도 잠겼을 때의 입구, 그리고 이 설정을 서버 100대에 같게 유지하는 방법을 쓰세요.", answerChecklist: ["세션 유지, sshd -t, 다시 읽기, 새 창에서 확인", "BMC 원격 화면", "원하는 상태로 적어 구성 관리 도구로 적용", "주기적으로 실제 상태와 비교"], sectionId: "hardening", requiredConcepts: ["post-install-hardening-baseline", "bmc-out-of-band-management-path", "configuration-drift-detection"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "cloud/server-bringup-raid-lvm": [
+    { kind: "공식 문서", label: "Linux man-pages · md(4)", href: "https://man7.org/linux/man-pages/man4/md.4.html", note: "RAID 0·1·4·5·6·10의 정의, RAID 6이 두 개 손실을 견딘다는 문장, md raid10의 사본 배치, 쓰기 오류 때 장치를 faulty로 표시하고 예비 디스크에 다시 만드는 동작, 다른 입출력이 있으면 속도를 낮추는 재구성" },
+    { kind: "공식 문서", label: "Linux 커널 문서 · RAID arrays (md)", href: "https://docs.kernel.org/admin-guide/md.html", note: "md 장치의 부팅 인자와 sysfs 상태 파일" },
+    { kind: "공식 문서", label: "Linux man-pages · mdadm(8)", href: "https://man7.org/linux/man-pages/man8/mdadm.8.html", note: "--create, --detail, --fail, --remove, --add 명령과 /proc/mdstat 참조" },
+    { kind: "공식 문서", label: "Linux man-pages · lvm(8)", href: "https://man7.org/linux/man-pages/man8/lvm.8.html", note: "PV·VG·LV 용어와 명령 묶음" },
+    { kind: "공식 문서", label: "Linux man-pages · lvextend(8)", href: "https://man7.org/linux/man-pages/man8/lvextend.8.html", note: "-r|--resizefs 로 LV와 파일 시스템을 함께 늘리는 옵션" },
+    { kind: "공식 문서", label: "Linux man-pages · xfs_growfs(8)", href: "https://man7.org/linux/man-pages/man8/xfs_growfs.8.html", note: "XFS 늘리기와, 마지막 할당 구역 일부만 줄이는 제한적 구현이라는 주석" },
+    { kind: "공식 문서", label: "OpenBSD manual · sshd_config(5)", href: "https://man.openbsd.org/sshd_config", note: "PermitRootLogin 기본 prohibit-password, PasswordAuthentication 기본 yes, KbdInteractiveAuthentication" },
+    { kind: "공식 문서", label: "OpenBSD manual · sshd(8)", href: "https://man.openbsd.org/sshd", note: "-t 설정 검사와 -T 적용 값 출력" },
+    { kind: "공식 규격", label: "DMTF · Redfish", href: "https://redfish.dmtf.org/", note: "HTTPS와 JSON으로 서버를 관리하는 표준과 /redfish/v1 자원 구조" },
+    { kind: "공식 문서", label: "ipmitool(1) 설명서 (Debian manpages)", href: "https://manpages.debian.org/bookworm/ipmitool/ipmitool.1.en.html", note: "chassis power, sel list, 비밀번호를 파일(-f)이나 환경 변수(-E)로 주는 옵션" },
+    { kind: "공식 문서", label: "chrony · chronyc 설명서", href: "https://chrony-project.org/doc/4.6/chronyc.html", note: "tracking 출력의 System time, Leap status 항목" },
+    { kind: "공식 가이드", label: "NIST SP 800-123 · Guide to General Server Security", href: "https://csrc.nist.gov/pubs/sp/800/123/final", note: "서버 설치 뒤 패치, 불필요한 서비스 제거, 계정과 접근 통제를 먼저 하라는 일반 지침" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "server-bringup-raid-lvm": {
+    title: "서버 입고부터 OS까지 글이 소유하는 범위",
+    owns: [
+      "전원을 넣기 전부터 서비스 망에 붙이기 직전까지의 단계 순서와 그 의존 관계",
+      "BMC가 내주는 원격 관리 경로와 설치 전 펌웨어 설정 여섯 가지",
+      "4TB 디스크 네 개로 본 RAID 수준별 용량·견디는 고장 수와 재구성 시간",
+      "하드웨어 RAID와 md의 차이, LVM의 PV·VG·LV와 늘리기, 설치 직후 보안 다섯 가지",
+    ],
+    reuses: [
+      { label: "서버급 부품과 원격 관리 규격", href: "/cs/gpu/hw-server-vs-desktop#serviceability" },
+      { label: "랙에 올리고 선을 꽂는 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" },
+      { label: "마운트와 파일 시스템", href: "/cs/cloud/linux-vfs-mount-page-cache-fsync#mount" },
+      { label: "디스크가 가득 찼을 때 가리는 법", href: "/cs/cloud/linux-disk-full-inode-deleted-files#diagnose" },
+      { label: "복구로 검증한 백업", href: "/cs/cloud/expiry-certs-secrets-backup#operations" },
+      { label: "원하는 상태와 설정 표류", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "RAID 수준과 재구성 동작은 md(4)·mdadm(8), LVM은 lvm(8)·lvextend(8), SSH는 sshd_config(5)·sshd(8) 원문의 문장만 근거로 씁니다." },
+      { kind: "model-boundary", rule: "4TB 디스크 4개, 초당 150MB, 8,000G 어림, 관리망 10.0.10.0/24는 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+      { kind: "selection-boundary", rule: "서버 회사의 관리 화면·도구 이름과 장비 모델은 쓰지 않고 BMC, IPMI, Redfish 같은 일반 이름과 규격으로만 적습니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "cloud/server-bringup-raid-lvm": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버 한 대를 전원 넣기 전부터 서비스 망 직전까지 올린다는 한 질문을 아래층에서 위층으로 따라가는 글이다. 각 절이 앞 절의 결과(원격 입구, 묶인 장치 8TB, 풀)를 이어 쓰므로 나누면 같은 서버를 다시 세워야 하고, 부품·마운트·백업·표류의 깊은 설명은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 4TB × 4 = 16TB, RAID 0·1·5·10·6의 16·4·12·8·8TB, 12TB 읽고 4TB 쓰기·약 7.4시간(가정), 8TB 풀의 50G·100G·2T·남음 5.85T와 +50G를 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/cloud/articles.ts",
+  after: "linux-systemd-boot-change-incidents",
+  entry: {
+    slug: "server-bringup-raid-lvm",
+    title: "서버 입고부터 OS까지: BMC, RAID, LVM, 첫 보안 설정",
+    subcategory: "cloud-linux",
+    sections: [
+      { id: "overview", title: "1. 서버가 도착했고, 설치 화면에 디스크가 이상하게 보입니다" },
+      { id: "hardware-check", title: "2. 전원을 넣기 전에 네 가지를 맞춰 봅니다" },
+      { id: "bmc", title: "3. BMC: OS가 없어도 응답하는 두 번째 입구" },
+      { id: "firmware-bios", title: "4. BIOS/UEFI 화면에서는 여섯 가지만 봅니다" },
+      { id: "raid-levels", title: "5. 4TB 디스크 네 개로 만드는 RAID 0, 1, 5, 10" },
+      { id: "raid-rebuild", title: "6. 재구성이 끝날 때까지는 여유가 0개입니다" },
+      { id: "hw-sw-raid", title: "7. 누가 묶는가: 컨트롤러 카드와 Linux md" },
+      { id: "partition-lvm", title: "8. 파티션을 나누는 이유와 LVM이 해 주는 일" },
+      { id: "hardening", title: "9. 서비스 망에 붙이기 전에 잠그는 것들" },
+      { id: "diagnose", title: "10. 흔한 고장 다섯 가지와 좁히는 순서" },
+      { id: "limits", title: "11. 이 순서가 맞지 않는 곳과 버전에 따라 다른 것" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/server-bringup-raid-lvm"),
+  } satisfies Article,
+};

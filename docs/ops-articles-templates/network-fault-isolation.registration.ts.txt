@@ -1,0 +1,299 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+// 통합 담당 확인 사항:
+// - CATALOG.entry.subcategory "cloud-netops"와 CATALOG.after는 자리 표시입니다(다른 네트워크·서버 운영 글과 같은 서랍 이름을 썼습니다).
+// - assumedKnowledge 다섯 개의 소유 글: cloud/linux-network-interface-route-netfilter-dns(3개), cloud/linux-tcp-time-wait-ports-backlog,
+//   cloud/kubernetes-sre-slo-burn-rate-upgrades(모두 다른 서랍이라 목록 순서 제약 없음).
+// - EDGES는 기존 개념과 이 글의 개념만 가리킵니다. 함께 쓴 network-device-monitoring-snmp-syslog의 개념은 가리키지 않습니다.
+// - 본문이 자매 글로 링크합니다: /cs/cloud/network-device-monitoring-snmp-syslog(12절),
+//   /cs/cloud/l2-switching-vlan-stp-lacp#vlan-config·#stp·#port-access(6절), /cs/cloud/firewall-policy-nat-ha#nat(4절)·#asymmetric(7절).
+//   그 글들의 절 id가 바뀌면 이 링크도 고쳐야 합니다.
+// - 본문 OWNERSHIP key가 없으면 ContentBoundary 타입 오류가 납니다(병합 뒤 사라짐).
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "network-fault-bottom-up-ladder": {
+    id: "network-fault-bottom-up-ladder",
+    kind: "method",
+    domain: "computer-science",
+    label: "범위를 정하고 아래 칸부터 올라가는 망 고장 좁히기",
+    aliases: ["Bottom-up network fault isolation ladder"],
+    definition:
+      "누가·무엇이·언제부터 안 되는지로 범위를 정한 뒤 물리 → 주소·이웃 → 게이트웨이·경로 → 방화벽·NAT → DNS·앱 순서로 칸마다 명령 하나로 확인하고, 처음 실패한 칸에서 멈추는 진단 순서입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#small-case",
+  },
+  "reachability-boundary-remaining-candidates": {
+    id: "reachability-boundary-remaining-candidates",
+    kind: "method",
+    domain: "computer-science",
+    label: "되는 곳과 안 되는 곳의 경계로 남기는 후보",
+    aliases: ["Reachability boundary and remaining candidates"],
+    definition:
+      "게이트웨이까지 되고 외부 주소가 안 되면 그 너머의 경로·주소 변환·정책이, 숫자 주소는 되고 이름이 안 되면 해석 단계가 남는다는 식으로, 닿는 지점의 경계에서 후보를 추리는 방법입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#reach-split",
+  },
+  "icmp-echo-success-coverage-limit": {
+    id: "icmp-echo-success-coverage-limit",
+    kind: "concept",
+    domain: "computer-science",
+    label: "ping 성공이 확인해 주는 범위의 한계",
+    aliases: ["ICMP echo success coverage limit"],
+    definition:
+      "ping 성공은 작은 ICMP가 IP로 한 번 오갔다는 사실만 뜻하며, 서비스 포트·큰 패킷·일부 흐름만 타는 고장 난 선·낮은 비율의 손실은 확인하지 못하고 장비 자신의 응답 지연은 통과 트래픽의 지연과 다르다는 한계입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#ping-limits",
+  },
+  "link-up-forwarding-precondition-checks": {
+    id: "link-up-forwarding-precondition-checks",
+    kind: "method",
+    domain: "computer-science",
+    label: "링크 Up 뒤 프레임 전달의 일곱 가지 점검",
+    aliases: ["Link-up forwarding precondition checks"],
+    definition:
+      "링크가 올라와도 통신이 안 될 때 VLAN, MAC 테이블, ARP, STP 상태, 포트 필터, 포트 보안, CRC·duplex 오류를 앞의 것이 뒤의 전제가 되는 순서로 확인하는 점검 목록입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#port-up",
+  },
+  "tcp-refused-versus-syn-timeout": {
+    id: "tcp-refused-versus-syn-timeout",
+    kind: "concept",
+    domain: "computer-science",
+    label: "connection refused와 timed out이 말하는 SYN의 운명",
+    aliases: ["TCP refused versus SYN timeout"],
+    definition:
+      "refused는 SYN이 상대에 닿아 RST라는 답을 받은 즉시 실패이고, timed out은 SYN이나 그 답이 버려져 재전송을 되풀이하다 포기한 것이라, 실패하는 모양과 걸린 시간이 볼 곳을 가른다는 구분입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#syn-rst",
+  },
+  "pmtud-black-hole-mss-clamp": {
+    id: "pmtud-black-hole-mss-clamp",
+    kind: "concept",
+    domain: "computer-science",
+    label: "PMTUD 블랙홀과 MSS 고쳐 쓰기",
+    aliases: ["PMTUD black hole and MSS clamping"],
+    definition:
+      "길 중간의 MTU가 양 끝보다 작은데 그 사실을 알리는 ICMP가 막히면 연결과 작은 패킷은 지나가고 꽉 찬 패킷만 사라지며, ICMP를 허용하거나 SYN의 MSS를 좁은 구간에 맞게 고쳐 써서 푼다는 원리입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#mtu",
+  },
+  "packet-capture-point-bisection": {
+    id: "packet-capture-point-bisection",
+    kind: "method",
+    domain: "computer-science",
+    label: "캡처 위치를 반씩 갈라 사라진 구간 찾기",
+    aliases: ["Packet capture point bisection"],
+    definition:
+      "양 끝에서 같은 패킷을 동시에 잡아 보냄과 받음을 맞추고, 안 맞으면 중간 장비의 앞과 뒤에서 다시 잡아 패킷이 사라진 장비 하나로 좁히는 캡처 배치 방법입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#capture",
+  },
+  "traceroute-ttl-hop-loss-reading": {
+    id: "traceroute-ttl-hop-loss-reading",
+    kind: "method",
+    domain: "computer-science",
+    label: "TTL 경로 추적과 줄별 손실 읽는 법",
+    aliases: ["Traceroute TTL probing and per-hop loss reading"],
+    definition:
+      "TTL을 하나씩 늘려 시간 초과 ICMP의 보낸 주소로 경로를 그리고, 줄별 손실은 마지막 줄부터 읽어 끝까지 이어지는 손실만 실제 손실로 보는 판독 규칙입니다.",
+    canonicalHref: "/cs/cloud/network-fault-isolation#traceroute",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "network-fault-bottom-up-ladder", to: "reachability-boundary-remaining-candidates", relation: "enables", reason: "아래 칸부터 통과를 확인해 두어야 닿는 지점의 경계 위쪽만 후보로 남길 수 있습니다." },
+  { from: "linux-routing-rules-lpm-trie", to: "network-fault-bottom-up-ladder", relation: "prerequisite", reason: "게이트웨이·경로 칸에서 ip route get의 출력을 읽으려면 경로표가 목적지를 고르는 규칙을 알아야 합니다." },
+  { from: "linux-netfilter-five-hooks", to: "reachability-boundary-remaining-candidates", relation: "prerequisite", reason: "게이트웨이 너머에서 주소 변환과 정책이 패킷의 어느 지점에 걸리는지 알아야 남은 후보를 가를 수 있습니다." },
+  { from: "linux-resolv-search-ndots", to: "reachability-boundary-remaining-candidates", relation: "prerequisite", reason: "숫자 주소는 되고 이름만 안 될 때 서버가 해석기에 무엇을 어떤 순서로 묻는지가 판독의 전제입니다." },
+  { from: "network-fault-bottom-up-ladder", to: "icmp-echo-success-coverage-limit", relation: "constrains", reason: "칸의 통과를 ping으로 판정하는 범위를 IP 도달까지로 묶어 위 칸의 오진을 막습니다." },
+  { from: "network-fault-bottom-up-ladder", to: "link-up-forwarding-precondition-checks", relation: "extends", reason: "물리 칸은 통과했는데 주소·이웃 칸이 실패할 때 그 사이를 일곱 점검으로 펼칩니다." },
+  { from: "tcp-listen-backlog-queues", to: "tcp-refused-versus-syn-timeout", relation: "prerequisite", reason: "서버가 SYN을 받고도 답하지 못하는 경우를 읽으려면 listen 대기열이 차는 조건을 알아야 합니다." },
+  { from: "icmp-echo-success-coverage-limit", to: "pmtud-black-hole-mss-clamp", relation: "extends", reason: "작은 ping이 통과해도 큰 패킷은 모른다는 한계를 경로 MTU와 막힌 ICMP로 구체화합니다." },
+  { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있습니다." },
+  { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬습니다." },
+  { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚습니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "cloud/network-fault-isolation": {
+    entryNote:
+      "서버 10.0.10.25가 app.example.com(203.0.113.10)을 열다 멈추는 사례 하나를 정해, 범위 질문에서 여섯 칸 확인, 갈림길, 패킷을 직접 보는 도구, 일곱 칸 기록까지 장면 묶음으로 따라갑니다.",
+    coreIdea:
+      "망 고장은 범위를 먼저 묻고 아래 칸부터 올라가 처음 실패한 칸에서 멈추면 좁혀집니다. 닿는 지점의 경계가 남은 후보를 정하고, ping과 링크 불은 생각보다 적은 것만 말하며, 연결 실패의 모양(즉시 거절·한참 뒤 포기·큰 것만 멈춤)이 볼 곳을 가릅니다. 확신이 없으면 패킷을 양 끝과 중간에서 직접 봅니다.",
+    assumedKnowledge: [
+      { id: "linux-routing-rules-lpm-trie", role: "ip route get이 고른 문과 출발 주소를 읽는 규칙으로 씁니다." },
+      { id: "linux-netfilter-five-hooks", role: "주소 변환과 필터가 패킷의 어느 지점에 걸리는지를 게이트웨이 너머 후보의 전제로 씁니다." },
+      { id: "linux-resolv-search-ndots", role: "이름만 안 될 때 서버가 해석기에 묻는 순서를 재사용합니다." },
+      { id: "tcp-listen-backlog-queues", role: "서버가 SYN을 받고도 답하지 못하는 대기열 넘침을 timed out의 한 원인으로 씁니다." },
+      { id: "blameless-postmortem", role: "사람을 탓하지 않고 원인과 후속 조치를 적는 기준을 기록 틀의 전제로 씁니다." },
+    ],
+    introducedHere: [
+      { id: "network-fault-bottom-up-ladder", role: "여섯 칸마다 명령 하나로 통과와 실패의 모양을 정의합니다." },
+      { id: "reachability-boundary-remaining-candidates", role: "게이트웨이까지만 될 때와 이름만 안 될 때 남는 후보를 나눕니다." },
+      { id: "icmp-echo-success-coverage-limit", role: "ping이 통과해도 남는 다섯 가지와 장비 응답 지연의 오독을 짚습니다." },
+      { id: "link-up-forwarding-precondition-checks", role: "링크 Up 뒤의 일곱 점검을 전제 순서대로 세웁니다." },
+      { id: "tcp-refused-versus-syn-timeout", role: "즉시 RST와 127초 재전송의 차이를 볼 곳으로 연결합니다." },
+      { id: "pmtud-black-hole-mss-clamp", role: "1500·1400·1460·1360과 ping -s 1372·1472로 사례의 원인을 닫습니다." },
+      { id: "packet-capture-point-bisection", role: "양 끝과 중간 앞뒤에서 잡아 사라진 장비 하나로 좁히는 배치를 정의합니다." },
+      { id: "traceroute-ttl-hop-loss-reading", role: "중간 60%·목적지 0% 출력을 마지막 줄부터 읽는 규칙을 세웁니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "network-fault-bottom-up-ladder",
+        sectionId: "small-case",
+        intuition: "아래층이 되어야 위층이 되므로, 아래부터 확인하면 위층의 실패 대부분이 따라온 증상임을 가려낼 수 있습니다.",
+        workedExample: "10.0.10.25에서 ip -br link, ip -br addr, ip neigh, ping 10.0.10.1, ip route get 203.0.113.10, nc 443, dig, curl -v 순으로 확인하면 마지막 curl만 첫 인사 뒤에 멈춥니다.",
+        boundary: "됐다 안 됐다 하는 고장과 '느리다'는 확인하는 순간 모든 칸이 통과하므로 시각별 기록과 숫자 비교가 따로 필요합니다.",
+      },
+      {
+        id: "reachability-boundary-remaining-candidates",
+        sectionId: "reach-split",
+        intuition: "닿는 곳과 닿지 않는 곳 사이에 선을 그으면, 선 안쪽은 볼 필요가 없고 바깥쪽만 남습니다.",
+        workedExample: "10.0.10.1에 ping이 되고 203.0.113.10이 안 되면 기본 경로·상위 회선·주소 변환·나가는 정책이 남고, 203.0.113.10은 되고 app.example.com이 안 되면 해석기와 기록이 남습니다.",
+        boundary: "밖의 장비가 ICMP에 답하지 않는 경우가 많아 외부 주소는 ping과 TCP 연결을 함께 봐야 경계가 틀리지 않습니다.",
+      },
+      {
+        id: "icmp-echo-success-coverage-limit",
+        sectionId: "ping-limits",
+        intuition: "빈 봉투 하나가 오갔다고 해서 큰 소포가 같은 문을 지나갈 수 있다는 뜻은 아닙니다.",
+        workedExample: "ping은 되는데 TCP 443이 방화벽에서 막혔거나, 묶은 선 가운데 하나만 고장 나 일부 흐름만 실패하는 경우가 ping에는 보이지 않습니다.",
+        boundary: "장비에 직접 보낸 ping의 지연은 장비 CPU의 사정일 수 있으므로 판정은 장비 너머 목적지까지 재서 내립니다.",
+      },
+      {
+        id: "link-up-forwarding-precondition-checks",
+        sectionId: "port-up",
+        intuition: "링크 불은 전기가 통한다는 뜻일 뿐이고, 그 위에서 프레임이 넘어가려면 스위치 안의 여러 문이 모두 열려 있어야 합니다.",
+        workedExample: "새 서버가 문에 ping이 안 될 때 포트의 VLAN → MAC 테이블에 서버 주소가 있는지 → ARP 답 → STP 상태 → 포트 필터·포트 보안 위반 카운터 → CRC·duplex 순으로 봅니다.",
+        boundary: "duplex 불일치는 주로 10·100 Mbps 구리선의 문제이고, 명령과 출력은 제조사와 버전마다 다릅니다.",
+      },
+      {
+        id: "tcp-refused-versus-syn-timeout",
+        sectionId: "syn-rst",
+        intuition: "문을 두드렸더니 '없어요'라는 대답이 바로 돌아오는 것과 아무 대답 없이 한참 기다리는 것은 다른 일입니다.",
+        workedExample: "Linux 기본값이면 SYN을 1·2·4·8·16·32초 뒤에 여섯 번 다시 보내고 64초를 더 기다려 약 127초 뒤 timed out이 됩니다.",
+        boundary: "방화벽이 reject로 설정되면 서버 대신 RST나 ICMP를 돌려보내 refused가 뜨므로, refused가 늘 서버 자신의 답은 아닙니다.",
+      },
+      {
+        id: "pmtud-black-hole-mss-clamp",
+        sectionId: "mtu",
+        intuition: "양 끝의 문은 넓은데 길 중간에 낮은 굴다리가 있고, 높이 제한 표지판이 떼어져 있어 큰 차만 계속 걸립니다.",
+        workedExample: "양 끝 MTU 1500(MSS 1460), 중간 1400이면 ping -M do -s 1372는 통과하고 -s 1472는 실패하며, SYN의 MSS를 1360으로 고쳐 쓰면 풀립니다(1400은 가정).",
+        boundary: "MSS 고쳐 쓰기는 TCP에만 통하고, IPv6는 중간 라우터가 쪼개지 않아 ICMPv6 Packet Too Big을 막으면 같은 문제가 더 쉽게 생깁니다.",
+      },
+      {
+        id: "packet-capture-point-bisection",
+        sectionId: "capture",
+        intuition: "택배가 어디서 없어졌는지는 보낸 곳과 받은 곳, 그리고 중간 집하장의 들어온 기록과 나간 기록을 맞춰 보면 나옵니다.",
+        workedExample: "클라이언트 캡처에 [S]가 1초·2초 간격으로 반복되고 서버 캡처에 없으면 방화벽 앞뒤에서 다시 잡아, 앞에 있고 뒤에 없으면 그 장비가 버린 것입니다.",
+        boundary: "주소 변환을 지나면 출발 주소가 바뀌고, 서버 커널 안에서 버려진 패킷은 캡처에 들어온 것으로만 찍히므로 그 뒤는 서버 안의 카운터로 봅니다.",
+      },
+      {
+        id: "traceroute-ttl-hop-loss-reading",
+        sectionId: "traceroute",
+        intuition: "한 칸만 갈 수 있는 표, 두 칸만 갈 수 있는 표를 차례로 보내 어디서 되돌아오는지로 길을 그립니다.",
+        workedExample: "mtr에서 2번째 줄이 손실 60%여도 목적지가 0%면 2번째 장비가 시간 초과 응답을 뒤로 미룬 것이고 실제 손실이 아닙니다.",
+        boundary: "보이는 것은 가는 길뿐이고, 같은 값의 길이 여럿이면 실행마다 중간 줄이 달라지며, 탐색 패킷의 종류(UDP·ICMP·TCP)에 따라 결과가 달라집니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 순서", relation: "범위를 묻고 여섯 칸을 아래에서 위로 확인합니다.", concepts: ["network-fault-bottom-up-ladder"] },
+      { label: "02 갈림길", relation: "닿는 경계, ping의 한계, 링크 Up의 한계로 후보를 추립니다.", concepts: ["reachability-boundary-remaining-candidates", "icmp-echo-success-coverage-limit", "link-up-forwarding-precondition-checks"] },
+      { label: "03 연결과 크기", relation: "연결 실패의 모양과 큰 패킷만 사라지는 원인을 읽습니다.", concepts: ["tcp-refused-versus-syn-timeout", "pmtud-black-hole-mss-clamp"] },
+      { label: "04 직접 보기", relation: "패킷을 잡는 자리와 경로 추적의 판독 규칙을 세웁니다.", concepts: ["packet-capture-point-bisection", "traceroute-ttl-hop-loss-reading"] },
+    ],
+    exercises: [
+      { level: "basic", question: "'인터넷이 안 된다'는 신고를 받고 장비를 보기 전에 물어야 할 세 가지와 각각이 정해 주는 것을 쓰세요.", answerChecklist: ["누가(한 사람·한 층·전체) → 볼 장비", "무엇이(전부·특정 서비스) → 내 쪽인지 상대 쪽인지", "언제부터·직전 변경 → 맞춰 볼 기록"], sectionId: "scope", requiredConcepts: ["network-fault-bottom-up-ladder"] },
+      { level: "basic", question: "서버 10.0.10.25에서 여섯 칸을 확인하는 명령을 아래 칸부터 순서대로 쓰세요.", answerChecklist: ["ip -br link / ip -br addr", "ip neigh show 10.0.10.1", "ping 10.0.10.1과 ip route get 203.0.113.10", "203.0.113.10의 443으로 TCP 연결", "dig와 curl -v"], sectionId: "small-case", requiredConcepts: ["network-fault-bottom-up-ladder", "linux-routing-rules-lpm-trie"] },
+      { level: "basic", question: "게이트웨이 10.0.10.1에는 ping이 되는데 203.0.113.10에는 안 됩니다. 배제된 것과 남은 후보를 쓰세요.", answerChecklist: ["배제: 내 서버의 선·주소·이웃 찾기", "남음: 게이트웨이의 기본 경로와 상위 회선", "남음: 주소 변환과 나가는 정책", "ICMP가 막혔을 수 있어 TCP로도 확인"], sectionId: "reach-split", requiredConcepts: ["reachability-boundary-remaining-candidates", "linux-netfilter-five-hooks"] },
+      { level: "basic", question: "ping이 성공해도 확인되지 않는 것을 세 가지 이상 쓰세요.", answerChecklist: ["서비스 포트가 열렸는지", "큰 패킷이 지나는지", "묶은 선·여러 경로 가운데 일부의 고장", "낮은 비율의 손실"], sectionId: "ping-limits", requiredConcepts: ["icmp-echo-success-coverage-limit"] },
+      { level: "basic", question: "connection refused와 connection timed out은 각각 첫 SYN이 어떻게 되었다는 뜻인지 쓰세요.", answerChecklist: ["refused: 상대에 닿아 RST를 받음, 즉시 실패", "timed out: 답이 없어 재전송하다 포기", "Linux 기본값으로 약 127초"], sectionId: "syn-rst", requiredConcepts: ["tcp-refused-versus-syn-timeout"] },
+      { level: "basic", question: "MTU 1500과 1400에서 MSS는 각각 얼마이고, 1400 구간을 통과하는 가장 큰 ping -s 값은 얼마인지 계산하세요.", answerChecklist: ["1500 − 40 = 1460", "1400 − 40 = 1360", "1400 − 28 = 1372"], sectionId: "mtu", requiredConcepts: ["pmtud-black-hole-mss-clamp"] },
+      { level: "advanced", question: "스위치 포트는 Up인데 새 서버가 게이트웨이에 ping이 안 됩니다. 일곱 점검을 순서대로 쓰고 그 순서인 이유를 설명하세요.", answerChecklist: ["VLAN → MAC 테이블 → ARP", "STP 상태 → 포트 필터·포트 보안", "CRC·duplex 오류", "앞의 것이 뒤의 전제(VLAN이 틀리면 ARP는 당연히 실패)"], sectionId: "port-up", requiredConcepts: ["link-up-forwarding-precondition-checks", "network-fault-bottom-up-ladder"] },
+      { level: "advanced", question: "연결은 열리는데 curl -v가 첫 인사 뒤에 멈춥니다. 전날 회선 교체가 있었습니다. 원인 가설과 확인 명령, 내 쪽에서 할 수 있는 조치를 쓰세요.", answerChecklist: ["새 구간 MTU가 작고 '쪼개야 함' ICMP가 막힘", "ping -M do -s 1472 실패, -s 1372 성공으로 상한 확인", "경계 장비에서 SYN의 MSS를 1360으로 고쳐 씀", "ICMP 허용은 남의 방화벽이면 손댈 수 없음"], sectionId: "mtu", requiredConcepts: ["pmtud-black-hole-mss-clamp", "icmp-echo-success-coverage-limit"] },
+      { level: "advanced", question: "클라이언트는 SYN을 보냈다고 하고 서버는 받지 못했다고 합니다. 캡처를 어디에 어떤 조건으로 걸고 결과를 어떻게 읽을지 쓰세요.", answerChecklist: ["양 끝에서 동시에, 주소·포트로 좁히고 -n", "서버에 보이면 서버 안(대기열·로컬 필터)", "안 보이면 중간 장비 앞뒤에서 다시", "주소 변환 뒤에서는 목적지 주소·포트로 조건"], sectionId: "capture", requiredConcepts: ["packet-capture-point-bisection", "tcp-refused-versus-syn-timeout", "tcp-listen-backlog-queues"] },
+      { level: "advanced", question: "mtr 결과에서 2번째 줄 손실 60%, 목적지 손실 0%입니다. 이것을 어떻게 읽고, 진짜 손실이라면 출력이 어떻게 달라지는지 쓰세요.", answerChecklist: ["마지막 줄부터 읽음", "목적지 0%면 2번째 장비의 응답이 뒷순위일 뿐", "진짜 손실은 그 줄부터 끝까지 이어짐", "서비스와 같은 종류(TCP 443)로도 추적"], sectionId: "traceroute", requiredConcepts: ["traceroute-ttl-hop-loss-reading"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "cloud/network-fault-isolation": [
+    { kind: "공식 규격", label: "RFC 9293 · Transmission Control Protocol (TCP)", href: "https://www.rfc-editor.org/rfc/rfc9293", note: "3-way handshake와, 연결이 없는(CLOSED) 포트로 온 세그먼트에 reset을 돌려보내는 규칙" },
+    { kind: "공식 문서", label: "tcp(7) · Linux manual page", href: "https://man7.org/linux/man-pages/man7/tcp.7.html", note: "tcp_syn_retries 기본값 6이 약 127초 재시도에 해당한다는 설명" },
+    { kind: "공식 규격", label: "RFC 1191 · Path MTU Discovery", href: "https://www.rfc-editor.org/rfc/rfc1191", note: "DF가 켜진 큰 데이터그램을 버리고 다음 구간 MTU를 담은 ICMP를 돌려보내는 절차" },
+    { kind: "공식 규격", label: "RFC 2923 · TCP Problems with Path MTU Discovery", href: "https://www.rfc-editor.org/rfc/rfc2923", note: "ICMP가 막혀 큰 패킷만 사라지는 블랙홀 문제" },
+    { kind: "공식 규격", label: "RFC 4821 · Packetization Layer Path MTU Discovery", href: "https://www.rfc-editor.org/rfc/rfc4821", note: "ICMP에 기대지 않고 전송 계층이 크기를 탐색하는 방법(Linux tcp_mtu_probing의 바탕)" },
+    { kind: "공식 문서", label: "Linux kernel · IP Sysctl (tcp_mtu_probing)", href: "https://docs.kernel.org/networking/ip-sysctl.html", note: "tcp_mtu_probing 값 0·1·2의 뜻" },
+    { kind: "공식 규격", label: "RFC 792 · Internet Control Message Protocol", href: "https://www.rfc-editor.org/rfc/rfc792", note: "Echo·Echo Reply, Time Exceeded, Destination Unreachable 메시지" },
+    { kind: "공식 규격", label: "RFC 8201 · Path MTU Discovery for IP version 6", href: "https://www.rfc-editor.org/rfc/rfc8201", note: "IPv6의 Packet Too Big과 최소 링크 MTU 1280" },
+    { kind: "공식 문서", label: "ping(8) · Linux manual page", href: "https://man7.org/linux/man-pages/man8/ping.8.html", note: "-M do(쪼개기 금지)와 -s(데이터 크기, ICMP 헤더 8바이트 별도)" },
+    { kind: "공식 문서", label: "tcpdump(1) · 설명서", href: "https://www.tcpdump.org/manpages/tcpdump.1.html", note: "-n, -c, -w, -G, -W, -s 옵션과 TCP 플래그 표기" },
+    { kind: "공식 문서", label: "traceroute(8) · Linux manual page", href: "https://man7.org/linux/man-pages/man8/traceroute.8.html", note: "TTL 증가와 ICMP time exceeded, 기본 UDP 33434, -I·-T 방식" },
+    { kind: "공식 문서", label: "mtr(8) · Debian manpages", href: "https://manpages.debian.org/bookworm/mtr-tiny/mtr.8.en.html", note: "-r·-w·-c 보고 방식과 --tcp·--port" },
+    { kind: "공식 문서", label: "ss(8) · Linux manual page", href: "https://man7.org/linux/man-pages/man8/ss.8.html", note: "-l·-t·-n·-p와 state syn-sent 필터" },
+    { kind: "공식 문서", label: "iptables-extensions(8) · TCPMSS", href: "https://man7.org/linux/man-pages/man8/iptables-extensions.8.html", note: "--clamp-mss-to-pmtu로 SYN의 MSS를 고쳐 쓰는 대상" },
+    { kind: "공식 핸드북", label: "Google SRE 책 · Postmortem Culture", href: "https://sre.google/sre-book/postmortem-culture/", note: "영향·조치·근본 원인·후속 조치를 적고 개인을 비난하지 않는 사후 검토" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "network-fault-isolation": {
+    title: "망 고장 좁히기 글이 소유하는 범위",
+    owns: [
+      "범위 질문과 여섯 칸을 아래에서 위로 확인하는 순서, 칸마다의 명령과 실패 모양",
+      "게이트웨이까지만 될 때·이름만 안 될 때·링크 Up인데 안 될 때의 갈림길",
+      "ping 성공의 한계, refused와 timed out의 구분, PMTUD 블랙홀과 MSS 고쳐 쓰기",
+      "tcpdump를 거는 자리와 traceroute·mtr 판독, 일곱 칸 장애 기록 틀",
+    ],
+    reuses: [
+      { label: "서버 안 자원으로 좁히는 순서", href: "/cs/cloud/linux-server-interview-incident-map#picture" },
+      { label: "라우팅 결정과 netfilter 훅, 이름 해석 추적", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" },
+      { label: "listen 대기열과 TCP 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#listen-queues" },
+      { label: "터널 환경의 MTU", href: "/cs/cloud/kubernetes-network-packet-path#mtu-egress" },
+      { label: "사후 검토 작성 기준", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem" },
+      { label: "장애 대응 절차", href: "/cs/gpu/dc-incident-response" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "TCP reset, Path MTU Discovery, ICMP 메시지의 동작은 RFC 본문에 있는 내용만 씁니다." },
+      { kind: "primary-source", rule: "명령 옵션과 기본값(tcp_syn_retries, tcp_mtu_probing, traceroute 기본 방식)은 Linux 설명서와 커널 문서로 확인한 것만 씁니다." },
+      { kind: "model-boundary", rule: "주소 10.0.10.25·203.0.113.10, 구간 MTU 1400, 인원과 시각, 명령 출력은 예시·가정으로 표시합니다." },
+      { kind: "selection-boundary", rule: "스위치 명령은 Cisco IOS 계열 형식을 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "cloud/network-fault-isolation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "'인터넷이 안 된다'는 신고 하나를 범위 → 여섯 칸 → 갈림길 → 연결과 크기 → 도구 → 기록 순서로 푸는 글이다. 3절에서 멈춘 curl의 답이 8절에서 나오고 11절의 기록이 3·8절의 시각과 숫자를 그대로 쓰므로 나누면 같은 사례와 주소를 다시 세워야 한다. 각 칸의 깊은 동작은 기존 글과 자매 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 10.0.10.25/24·10.0.10.1·203.0.113.10·app.example.com, MTU 1500·1400과 MSS 1460·1360, ping -s 1372 통과·1373과 1472 실패, SYN 재전송 1·2·4·8·16·32초와 127초, mtr 중간 60%·목적지 0%를 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/cloud/articles.ts",
+  after: "network-device-monitoring-snmp-syslog",
+  entry: {
+    slug: "network-fault-isolation",
+    title: "망 고장 좁히기: '인터넷이 안 된다'에서 원인 한 칸까지",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. \"인터넷이 안 돼요\" 한 줄에서 시작합니다" },
+      { id: "scope", title: "2. 장비를 만지기 전에 세 가지를 묻습니다" },
+      { id: "small-case", title: "3. 주소 하나로 여섯 칸을 내려가 봅니다" },
+      { id: "reach-split", title: "4. 어디까지 되는지가 남은 후보를 정합니다" },
+      { id: "ping-limits", title: "5. ping 성공은 \"작은 ICMP가 한 번 오갔다\"만 뜻합니다" },
+      { id: "port-up", title: "6. 포트는 Up인데 통신이 안 될 때 보는 일곱 가지" },
+      { id: "syn-rst", title: "7. 바로 거절당하는 것과 한참 뒤에 포기하는 것은 다른 고장입니다" },
+      { id: "mtu", title: "8. 작은 ping은 되고 큰 전송만 멈추면 패킷 크기를 봅니다" },
+      { id: "capture", title: "9. tcpdump는 \"어디까지 갔는가\"를 보려고 겁니다" },
+      { id: "traceroute", title: "10. traceroute와 mtr은 마지막 줄부터 읽습니다" },
+      { id: "incident-record", title: "11. 고친 뒤에는 일곱 칸으로 적습니다" },
+      { id: "limits", title: "12. 이 순서가 잘 맞지 않는 경우" },
+      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/network-fault-isolation"),
+  } satisfies Article,
+};

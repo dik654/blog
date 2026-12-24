@@ -985,7 +985,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-measurement",
-        rule: "이 글의 Changelog·ADR·Lessons 3층 구조와 고정 사례는 개인 context-manager 개발 기록에서 사용한 pattern이며 보편 표준으로 일반화하지 않는다.",
+        rule: "이 글의 Changelog·ADR·Lessons 3층 구조와 고정 사례는 개인 프로젝트 개발 기록에서 사용한 pattern이며 보편 표준으로 일반화하지 않는다.",
       },
       {
         kind: "project-claim",
@@ -5802,7 +5802,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-measurement",
-        rule: "Office Secretary 수치는 2026-08-21~25 frozen fixture와 기록된 Qwen endpoint·runtime 범위에만 귀속하며 model size의 보편 우위로 일반화하지 않는다.",
+        rule: "PING 32개 비교는 설명용 가정 사례이며 측정 결과로 쓰지 않고 model size의 보편 우위로 일반화하지 않는다.",
       },
     ],
   },
@@ -23257,7 +23257,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "공식 문서에 적힌 정의·지표 목록·기본 순서만 그 문서에 귀속하고, 여섯 단계 구분과 시간 배분은 사내 리서치에서 온 것으로 표시한다",
+        rule: "공식 문서에 적힌 정의·지표 목록·기본 순서만 그 문서에 귀속하고, 여섯 단계 구분과 시간 배분은 이 글의 사전 조사 노트에서 온 것으로 표시한다",
       },
       {
         kind: "project-claim",
@@ -23295,7 +23295,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-claim",
-        rule: "정리본과 원문이 어긋난 항목은 싣지 않고, 어긋났다는 사실을 evidenceScope에 남긴다",
+        rule: "조사 노트와 원문이 어긋난 항목은 싣지 않고, 어긋났다는 사실을 evidenceScope에 남긴다",
       },
     ],
   },
@@ -23363,7 +23363,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-claim",
-        rule: "정리본과 원문이 어긋난 항목은 원문 쪽을 쓰고 어긋났다는 사실을 evidenceScope에 남긴다",
+        rule: "조사 노트와 원문이 어긋난 항목은 원문 쪽을 쓰고 어긋났다는 사실을 evidenceScope에 남긴다",
       },
     ],
   },
@@ -30406,7 +30406,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       { kind: "primary-source", rule: "등급·지표 정의·공개 결과는 AA 원문과 임베디드 데이터에만 귀속하고, NVIDIA 표의 30/100/300은 오기로 표시한다" },
       { kind: "secondary-source", rule: "rtx6kpro 위키 수치는 현장 경험으로 표시하고 출력 길이 강제·추측 디코딩 조건을 함께 적으며 sweet spot이나 보편 배수로 쓰지 않는다" },
-      { kind: "project-measurement", rule: "자체 도구 결과는 가짜 서버 자체 시험과 스모크 시험까지만 주장하고, 8장 서버의 실제 최대 동시 수는 미측정으로 남긴다" },
+      { kind: "project-measurement", rule: "자체 도구 결과는 가짜 서버 자체 시험까지만 주장하고, 8장 서버의 실제 최대 동시 수는 미측정으로 남긴다" },
       { kind: "project-claim", rule: "API 단가는 조회일을 붙인 매개변수로 쓰고 하드웨어 가격은 넣지 않으며, X_SLO 400은 측정이 아닌 어림값임을 계산 옆에 적는다" },
     ],
   },
@@ -30930,6 +30930,183 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       { kind: "primary-source", rule: "모델 크기·층·헤드·어휘 수는 공식 config.json과 모델 카드의 값만 쓰고, 열지 못한 원문은 limits 절에 밝힙니다." },
       { kind: "model-boundary", rule: "20ms 스텝, [42, 17], 두 칸짜리 Q·K 값은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+    ],
+  },
+  "l2-switching-vlan-stp-lacp": {
+    title: "L2 스위칭 실무 글이 소유하는 범위",
+    owns: [
+      "물리 스위치의 MAC 학습과 flooding, VLAN별 표 확인",
+      "access·trunk·802.1Q 태그·native VLAN과 trunk 불일치 증상",
+      "VLAN 생성·포트 할당·확인·저장 순서와 SVI를 통한 VLAN 간 통신",
+      "브로드캐스트 스톰, STP 루트 선정과 차단, PortFast·BPDU Guard·err-disabled",
+      "LACP 묶음의 흐름별 해시와 단일 흐름 상한, 스위치 두 대에 걸친 묶음, 포트 보안과 802.1X",
+    ],
+    reuses: [
+      { label: "Linux bridge와 FDB", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" },
+      { label: "패브릭의 ECMP와 과다 구독", href: "/cs/gpu/hw-network#fabric-oversubscription" },
+      { label: "ARP와 게이트웨이 MAC", href: "/cs/cloud/ip-addressing-arp-routing-basics#arp-resolve" },
+      { label: "구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "표준 번호와 계보는 IEEE 802.1 위원회 안내 페이지와 RFC로 확인되는 범위만 쓰고, 원문을 대조하지 못한 사실은 limits 절에 밝힙니다." },
+      { kind: "primary-source", rule: "Linux 쪽 동작과 해시 식은 커널 문서와 설명서의 문구만 인용합니다." },
+      { kind: "model-boundary", rule: "벤더 명령은 Cisco IOS 계열 예시로만 쓰고 출력에는 (예시 출력)을 붙이며, MAC·포트·주소·해시 값은 가정으로 표시합니다." },
+    ],
+  },
+  "ip-addressing-arp-routing-basics": {
+    title: "주소와 라우팅 기초 글이 소유하는 범위",
+    owns: [
+      "ARP 요청·응답과 다른 망일 때 게이트웨이 MAC을 묻는 규칙, 이웃 표 상태 읽기",
+      "접두 길이로 하는 서브넷 계산(/26, /27, /30, /31)과 마스크·게이트웨이 오설정의 세 무늬",
+      "ARP 스푸핑 원리, 주소 충돌, 요청 없는 ARP의 정상 용도",
+      "IPv6 NDP의 NS·NA·RA와 링크 로컬 주소",
+      "정적·동적·기본 경로, OSPF와 BGP의 자리, 접두 길이 → 관리 거리 → 메트릭 → ECMP 비교 순서의 숫자 예",
+    ],
+    reuses: [
+      { label: "Linux 커널의 경로 조회와 정책 라우팅", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" },
+      { label: "패브릭의 ECMP와 과다 구독", href: "/cs/gpu/hw-network#fabric-oversubscription" },
+      { label: "스위치의 MAC 학습과 링크 묶음 해시", href: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning" },
+      { label: "BGP로 Pod 주소를 알리는 경로", href: "/cs/cloud/kubernetes-network-packet-path#calico-path" },
+      { label: "점대점 /31 주소 배치 예", href: "/cs/gpu/b300-switchless-network#addressing" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "프로토콜 동작은 RFC로 확인되는 범위만 쓰고, 절 번호를 적은 인용은 원문에서 위치를 확인합니다." },
+      { kind: "primary-source", rule: "Linux 쪽 기본값과 출력 칸은 커널 문서와 설명서의 설명을 따릅니다." },
+      { kind: "model-boundary", rule: "관리 거리 값은 Cisco IOS 계열 기본값 예시로만 쓰고, 출력에는 (예시 출력)을 붙이며, 주소·MAC·비용·해시 결과는 가정으로 표시합니다." },
+    ],
+  },
+  "firewall-policy-nat-ha": {
+    title: "방화벽 정책·NAT·이중화 글이 소유하는 범위",
+    owns: [
+      "규칙 한 줄의 칸, 처음 맞은 줄 판정, 가려진 규칙과 any-any 허용",
+      "세션 표로 통과하는 응답, UDP 세션의 시간 만료, 비대칭 경로의 세션 없음 폐기",
+      "주소 변환과 허용 정책의 분리, PAT의 목적지별 포트 한도",
+      "허용했는데 안 될 때의 다섯 칸 좁히기, 이중화 전환 시간과 세션 연속성, split brain",
+    ],
+    reuses: [
+      { label: "netfilter 훅 다섯 개와 변환 위치", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#netfilter-hooks" },
+      { label: "conntrack 표의 상한과 table full", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack" },
+      { label: "서버 안의 연결 실패 좁히기", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#triage" },
+      { label: "NAT 통과: 매핑과 필터링", href: "/cs/p2p/nat-traversal#overview" },
+      { label: "TLS handshake", href: "/cs/p2p/tls-fundamentals#handshake" },
+      { label: "구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "NAT·NAPT의 이름, UDP 타이머 요구, 전환 시간 계산식은 RFC 3022·4787·9568의 정의만 씁니다." },
+      { kind: "primary-source", rule: "시간 기본값과 설정 이름은 현재 Linux 커널 문서의 값을 쓰고, 다른 장비에 그대로 옮기지 말라는 한계를 limits 절에 적습니다." },
+      { kind: "model-boundary", rule: "주소 198.51.100.7·203.0.113.10·10.0.0.5·192.0.2.1과 포트, 초당 1,000개·60초, 규칙표의 맞은 횟수는 설명용 가정으로 표시합니다." },
+    ],
+  },
+  "l4-l7-load-balancing": {
+    title: "L4·L7 부하 분산 글이 소유하는 범위",
+    owns: [
+      "VIP와 서버 실제 주소의 분리, 상태 검사의 감지 구간과 연결 비우기",
+      "L4 연결 단위 분산과 L7 요청 단위 분산의 구분",
+      "TLS 종료에서 잃는 클라이언트 주소와 X-Forwarded-For·PROXY protocol 전달",
+      "나머지 해시와 일관 해시의 재배치 수, 연결 유지의 맞바꿈, DSR의 ARP 감춤",
+      "상태 검사는 통과인데 실패할 때 직접 요청으로 가르는 순서",
+    ],
+    reuses: [
+      { label: "회로 차단기와 상태 검사", href: "/cs/ai/rate-limiting-and-reliability-patterns#circuit-breaker-health-check" },
+      { label: "Pod 종료 흐름", href: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#termination-flow" },
+      { label: "Kubernetes Service 경로", href: "/cs/cloud/kubernetes-network-packet-path#service-path" },
+      { label: "TLS 1.3 기초", href: "/cs/p2p/tls-fundamentals#overview" },
+      { label: "요청 경로에서 앞문의 자리", href: "/cs/cloud/cloud-networking-request-path#names" },
+      { label: "방화벽의 주소 변환과 이중화", href: "/cs/cloud/firewall-policy-nat-ha#nat" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "원래 주소 전달은 RFC 7239와 PROXY protocol 명세의 형식만 쓰고, 제품별 헤더 동작은 limits 절에 다르다고 밝힙니다." },
+      { kind: "primary-source", rule: "DSR 서버 설정은 Linux 커널 문서의 arp_ignore·arp_announce 정의를 근거로 씁니다." },
+      { kind: "model-boundary", rule: "검사 5초·3회·2회, 비우기 30초, 초당 300건, 응답이 요청의 100배, 해시 0~5는 설명용 가정으로 표시하고 제품 기본값처럼 쓰지 않습니다." },
+    ],
+  },
+  "server-bringup-raid-lvm": {
+    title: "서버 입고부터 OS까지 글이 소유하는 범위",
+    owns: [
+      "전원을 넣기 전부터 서비스 망에 붙이기 직전까지의 단계 순서와 그 의존 관계",
+      "BMC가 내주는 원격 관리 경로와 설치 전 펌웨어 설정 여섯 가지",
+      "4TB 디스크 네 개로 본 RAID 수준별 용량·견디는 고장 수와 재구성 시간",
+      "하드웨어 RAID와 md의 차이, LVM의 PV·VG·LV와 늘리기, 설치 직후 보안 다섯 가지",
+    ],
+    reuses: [
+      { label: "서버급 부품과 원격 관리 규격", href: "/cs/gpu/hw-server-vs-desktop#serviceability" },
+      { label: "랙에 올리고 선을 꽂는 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" },
+      { label: "마운트와 파일 시스템", href: "/cs/cloud/linux-vfs-mount-page-cache-fsync#mount" },
+      { label: "디스크가 가득 찼을 때 가리는 법", href: "/cs/cloud/linux-disk-full-inode-deleted-files#diagnose" },
+      { label: "복구로 검증한 백업", href: "/cs/cloud/expiry-certs-secrets-backup#operations" },
+      { label: "원하는 상태와 설정 표류", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "RAID 수준과 재구성 동작은 md(4)·mdadm(8), LVM은 lvm(8)·lvextend(8), SSH는 sshd_config(5)·sshd(8) 원문의 문장만 근거로 씁니다." },
+      { kind: "model-boundary", rule: "4TB 디스크 4개, 초당 150MB, 8,000G 어림, 관리망 10.0.10.0/24는 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+      { kind: "selection-boundary", rule: "서버 회사의 관리 화면·도구 이름과 장비 모델은 쓰지 않고 BMC, IPMI, Redfish 같은 일반 이름과 규격으로만 적습니다." },
+    ],
+  },
+  "ops-automation-partial-failure": {
+    title: "운영 자동화의 부분 실패 글이 소유하는 범위",
+    owns: [
+      "스크립트가 명령을 실행할 때의 인자 전달, 종료 코드, 시간 제한",
+      "대상별 상태 기록, 일시·영구 오류 구분, 제한된 재시도, 읽고 비교하는 멱등 재실행",
+      "읽을 수 없는 비밀을 바꾸는 순서와 동시 실행 수·실패 한도",
+      "스크립트에서 비밀이 새는 네 길, 보안용 난수, 예약 실행의 겹침과 잠금, 구성 관리 도구가 같은 문제를 푸는 방식",
+    ],
+    reuses: [
+      { label: "단계적 배포와 멈추는 기준", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#staged-rollout" },
+      { label: "원하는 상태와 설정 표류", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
+      { label: "배포와 변경 관리", href: "/cs/cloud/deploy-change-management" },
+      { label: "빌드 과정의 비밀 노출", href: "/cs/cloud/devops-cicd-pipeline-operations#source" },
+      { label: "비밀의 수명과 교체 주기", href: "/cs/cloud/expiry-certs-secrets-backup" },
+      { label: "프로세스의 생애와 신호", href: "/cs/cloud/linux-process-signals-pid1-fds#lifecycle" },
+      { label: "systemd 유닛", href: "/cs/cloud/linux-systemd-boot-change-incidents" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "명령 실행과 난수는 Python 표준 라이브러리 문서, 잠금과 예약은 flock(1)·flock(2)·crontab(5)·systemd.timer(5), 도구 동작은 Ansible 공식 문서의 문장만 근거로 씁니다." },
+      { kind: "model-boundary", rule: "장비 100대, 37번째, 재시도 3회와 2초·4초·8초, 한 대 30초, 먼저 3대, 실패 5대, 5분 주기와 7분 실행, 바뀜 3은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
+      { kind: "selection-boundary", rule: "예시 작업은 설정 파일 배포와 계정 비밀번호 교체 같은 일반 작업으로만 쓰고, 특정 조직·제품·장비 이름과 그 운영 맥락은 적지 않습니다." },
+    ],
+  },
+  "network-device-monitoring-snmp-syslog": {
+    title: "네트워크 장비 지켜보기 글이 소유하는 범위",
+    owns: [
+      "망 장비의 정기 점검 항목과 지난 점검 값과의 차이로 판단하는 방식",
+      "누적 카운터 두 표본으로 속도·사용률을 구하는 계산과 32비트 한 바퀴 문제",
+      "SNMP polling·trap·inform의 방향, v2c와 v3의 차이, syslog 우선순위 값과 중앙 수집",
+      "낮은 평균 사용률 아래의 드롭과 대역폭·처리량·지연·지터의 구분",
+    ],
+    reuses: [
+      { label: "경보의 조치 가능성 기준과 감시가 꺼졌을 때", href: "/cs/cloud/observability-oncall#why-two" },
+      { label: "증상 지표와 원인 지표", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#symptom-cause" },
+      { label: "서버 자원별 사용률·포화·오류", href: "/cs/cloud/linux-observability-proc-psi-perf-ebpf#use-grid" },
+      { label: "선 속도와 실제 데이터 속도", href: "/cs/gpu/hw-network#goodput-boundary" },
+      { label: "트래픽 모양과 큐", href: "/cs/gpu/hw-network#workload-contract" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "SNMP 동작·포트·보안 수준, 카운터 크기, syslog 우선순위와 전송, 지연 변동의 정의는 RFC 본문에 있는 내용만 씁니다." },
+      { kind: "model-boundary", rule: "표본 값 20억·132.5억, 버퍼 1 MB, CRC 120·4,620, 지연 네 값, 평소 범위와 경보 선은 설명용 가정으로 표시합니다." },
+      { kind: "selection-boundary", rule: "장비 명령과 출력은 Cisco IOS 계열 형식과 net-snmp를 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+    ],
+  },
+  "network-fault-isolation": {
+    title: "망 고장 좁히기 글이 소유하는 범위",
+    owns: [
+      "범위 질문과 여섯 칸을 아래에서 위로 확인하는 순서, 칸마다의 명령과 실패 모양",
+      "게이트웨이까지만 될 때·이름만 안 될 때·링크 Up인데 안 될 때의 갈림길",
+      "ping 성공의 한계, refused와 timed out의 구분, PMTUD 블랙홀과 MSS 고쳐 쓰기",
+      "tcpdump를 거는 자리와 traceroute·mtr 판독, 일곱 칸 장애 기록 틀",
+    ],
+    reuses: [
+      { label: "서버 안 자원으로 좁히는 순서", href: "/cs/cloud/linux-server-interview-incident-map#picture" },
+      { label: "라우팅 결정과 netfilter 훅, 이름 해석 추적", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#routing" },
+      { label: "listen 대기열과 TCP 좁히는 순서", href: "/cs/cloud/linux-tcp-time-wait-ports-backlog#listen-queues" },
+      { label: "터널 환경의 MTU", href: "/cs/cloud/kubernetes-network-packet-path#mtu-egress" },
+      { label: "사후 검토 작성 기준", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem" },
+      { label: "장애 대응 절차", href: "/cs/gpu/dc-incident-response" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "TCP reset, Path MTU Discovery, ICMP 메시지의 동작은 RFC 본문에 있는 내용만 씁니다." },
+      { kind: "primary-source", rule: "명령 옵션과 기본값(tcp_syn_retries, tcp_mtu_probing, traceroute 기본 방식)은 Linux 설명서와 커널 문서로 확인한 것만 씁니다." },
+      { kind: "model-boundary", rule: "주소 10.0.10.25·203.0.113.10, 구간 MTU 1400, 인원과 시각, 명령 출력은 예시·가정으로 표시합니다." },
+      { kind: "selection-boundary", rule: "스위치 명령은 Cisco IOS 계열 형식을 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
     ],
   },
 } as const satisfies Record<string, EditorialBoundary>;

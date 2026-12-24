@@ -1,0 +1,285 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+// 통합 담당 확인 사항:
+// - CATALOG.entry.subcategory "cloud-netops"와 CATALOG.after는 자리 표시입니다(다른 네트워크·서버 운영 글과 같은 서랍 이름을 썼습니다).
+// - assumedKnowledge 세 개의 소유 글: cloud/observability-oncall, cloud/linux-observability-proc-psi-perf-ebpf, gpu/hw-network(모두 다른 서랍).
+// - EDGES는 기존 개념과 이 글의 개념만 가리킵니다. 함께 쓴 network-fault-isolation의 개념은 가리키지 않아 두 글을 따로 병합해도 됩니다.
+// - 본문 11절과 13절이 /cs/cloud/network-fault-isolation(#capture 포함)으로 링크합니다. 그 글과 함께 등록해야 링크가 살아납니다.
+// - 본문 OWNERSHIP key가 없으면 ContentBoundary 타입 오류가 납니다(병합 뒤 사라짐).
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "device-check-previous-value-delta": {
+    id: "device-check-previous-value-delta",
+    kind: "method",
+    domain: "computer-science",
+    label: "장비 점검 값의 지난 점검 대비 차이",
+    aliases: ["Device check delta against previous value"],
+    definition:
+      "CPU·메모리·온도·전원·팬·인터페이스 오류·로그·설정 백업을 정해진 주기로 적고, 판단은 값 자체가 아니라 지난 점검 값과의 차이와 그 변화 속도로 내리는 점검 방식입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#baseline",
+  },
+  "cumulative-counter-delta-rate": {
+    id: "cumulative-counter-delta-rate",
+    kind: "method",
+    domain: "computer-science",
+    label: "누적 카운터 두 표본의 차이로 구하는 속도",
+    aliases: ["Cumulative counter delta rate"],
+    definition:
+      "장비가 켜진 뒤로 쌓기만 하는 바이트·오류 카운터를 두 번 읽어 뒤 값에서 앞 값을 빼고, 비트로 바꿔 실제로 지난 시간으로 나눠 그 구간의 평균 속도와 사용률을 얻는 계산입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#counter-rate",
+  },
+  "counter32-wrap-high-capacity-counter": {
+    id: "counter32-wrap-high-capacity-counter",
+    kind: "concept",
+    domain: "computer-science",
+    label: "32비트 카운터의 한 바퀴와 64비트 카운터",
+    aliases: ["Counter32 wrap and 64-bit HC counter"],
+    definition:
+      "32비트 바이트 카운터는 약 42.9억에서 0으로 돌아가 1 Gbps에서 34초마다 한 바퀴를 돌므로 긴 주기로 읽으면 놓친 바퀴만큼 속도가 낮게 계산되며, 빠른 선은 같은 값을 64비트로 세는 항목을 읽어야 한다는 구분입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#counter-wrap",
+  },
+  "snmp-polling-trap-inform-direction": {
+    id: "snmp-polling-trap-inform-direction",
+    kind: "concept",
+    domain: "computer-science",
+    label: "SNMP polling·trap·inform의 방향과 확인",
+    aliases: ["SNMP polling, trap and inform direction"],
+    definition:
+      "polling은 감시 서버가 장비의 UDP 161로 묻고 답을 받는 길이고, trap은 장비가 감시 서버의 UDP 162로 확인 없이 먼저 알리는 길이며, inform은 같은 알림에 받았다는 응답을 더한 것이라는 구분입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#snmp",
+  },
+  "snmp-v2c-community-v3-usm-level": {
+    id: "snmp-v2c-community-v3-usm-level",
+    kind: "concept",
+    domain: "computer-science",
+    label: "SNMP v2c community와 v3 보안 수준",
+    aliases: ["SNMPv2c community versus SNMPv3 security level"],
+    definition:
+      "v2c는 평문으로 실려 가는 community 문자열 하나로 요청을 받아들이고, v3는 사용자별로 noAuthNoPriv·authNoPriv·authPriv 가운데 한 수준으로 인증과 암호화를 적용한다는 차이입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#snmp-versions",
+  },
+  "syslog-priority-severity-central-collection": {
+    id: "syslog-priority-severity-central-collection",
+    kind: "concept",
+    domain: "computer-science",
+    label: "syslog 우선순위 값과 중앙 수집",
+    aliases: ["Syslog PRI severity and central collection"],
+    definition:
+      "syslog 메시지 맨 앞의 값은 종류 번호 × 8 + 심각도(0 Emergency ~ 7 Debug)이며, 장비 밖 한곳에 모으고 시계를 맞춰야 장비가 죽어도 남고 여러 장비의 순서를 믿을 수 있다는 운영 원칙입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#syslog",
+  },
+  "microburst-drop-under-low-average": {
+    id: "microburst-drop-under-low-average",
+    kind: "concept",
+    domain: "computer-science",
+    label: "낮은 평균 사용률 아래의 짧은 몰림과 드롭",
+    aliases: ["Microburst drop under low average utilization"],
+    definition:
+      "밀리초 단위로 나가는 속도보다 많이 들어온 양이 버퍼를 넘으면 버려지지만 분 단위 평균에는 드러나지 않으므로, 버려졌는지는 사용률이 아니라 나가는 쪽 드롭 카운터의 증가로 판단해야 한다는 관점입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#microburst",
+  },
+  "bandwidth-throughput-delay-variation": {
+    id: "bandwidth-throughput-delay-variation",
+    kind: "metric",
+    domain: "computer-science",
+    label: "대역폭·처리량·지연·지터의 구분",
+    aliases: ["Bandwidth, throughput, latency and delay variation"],
+    definition:
+      "대역폭은 선의 상한, 처리량은 실제로 옮긴 양을 시간으로 나눈 값, 지연은 패킷 하나가 걸린 시간, 지터는 이웃한 패킷 사이 지연의 차이로, 서로 다른 신고에 답하는 네 숫자라는 구분입니다.",
+    canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#four-numbers",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "device-check-previous-value-delta", to: "cumulative-counter-delta-rate", relation: "extends", reason: "사람이 주 단위로 하던 지난 값 비교를 5분마다 같은 카운터를 읽어 빼는 계산으로 바꿉니다." },
+  { from: "cumulative-counter-delta-rate", to: "counter32-wrap-high-capacity-counter", relation: "constrains", reason: "두 표본의 차이는 그 사이에 카운터가 한 바퀴 넘게 돌지 않았을 때만 실제 양과 같습니다." },
+  { from: "snmp-polling-trap-inform-direction", to: "cumulative-counter-delta-rate", relation: "produces", reason: "polling이 주기마다 가져온 카운터 표본이 속도 계산의 입력이 됩니다." },
+  { from: "snmp-polling-trap-inform-direction", to: "snmp-v2c-community-v3-usm-level", relation: "prerequisite", reason: "누가 누구에게 보내는지를 알아야 그 요청을 무엇으로 믿는지의 차이를 읽을 수 있습니다." },
+  { from: "snmp-polling-trap-inform-direction", to: "syslog-priority-severity-central-collection", relation: "contrasts", reason: "숫자를 가져오는 길과 사건의 글을 내보내는 길은 방향·내용·잃었을 때의 처리가 서로 다릅니다." },
+  { from: "cumulative-counter-delta-rate", to: "microburst-drop-under-low-average", relation: "prerequisite", reason: "5분 평균 30%가 어떻게 만들어지는지 알아야 그 평균이 짧은 몰림을 숨긴다는 점이 보입니다." },
+  { from: "oncall-page-actionability-rule", to: "microburst-drop-under-low-average", relation: "enables", reason: "지금 조치할 수 있는 것만 호출한다는 기준이 사용률 대신 드롭 증가율에 경보를 두는 결정을 뒷받침합니다." },
+  { from: "line-rate-goodput-boundary", to: "bandwidth-throughput-delay-variation", relation: "extends", reason: "선 속도와 실제 데이터 속도의 경계에 지연과 지연 변동을 더해 신고별로 볼 숫자를 넷으로 나눕니다." },
+  { from: "use-method-resource-grid", to: "device-check-previous-value-delta", relation: "extends", reason: "자원마다 사용률·포화·오류를 보는 격자를 망 장비의 점검 항목과 지난 값 비교로 옮깁니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "cloud/network-device-monitoring-snmp-syslog": {
+    entryNote:
+      "1 Gbps 포트 하나와 5분 주기를 정해 두고, 카운터 두 표본이 사용률 30%가 되는 계산에서 시작해 SNMP·syslog가 값을 나르는 길, 선 긋기, 그 30% 아래에서 패킷이 버려지는 까닭까지 장면 묶음으로 따라갑니다.",
+    coreIdea:
+      "장비의 숫자는 지난 값과 견줘야 읽히고, 누적 카운터는 두 표본의 차이를 시간으로 나눠야 속도가 됩니다. polling은 묻는 길, trap과 syslog는 장비가 내보내는 길이라 잃는 방식이 다르고, 분 단위 평균은 밀리초의 몰림을 숨기므로 사용률과 드롭, 대역폭과 지연은 따로 봐야 합니다.",
+    assumedKnowledge: [
+      { id: "oncall-page-actionability-rule", role: "사람을 부르는 경보는 지금 조치할 수 있는 것만이라는 기준을 임계치 절의 전제로 씁니다." },
+      { id: "use-method-resource-grid", role: "자원마다 사용률·포화·오류를 나눠 보는 격자를 망 장비 점검 항목의 틀로 재사용합니다." },
+      { id: "line-rate-goodput-boundary", role: "선 속도와 실제 데이터 속도의 경계를 처리량 설명의 출발점으로 씁니다." },
+    ],
+    introducedHere: [
+      { id: "device-check-previous-value-delta", role: "CRC 120 → 4,620처럼 지난 값과의 차이로 판단하는 점검 방식을 세웁니다." },
+      { id: "cumulative-counter-delta-rate", role: "20억 → 132.5억 바이트에서 300 Mbps, 30%가 나오는 계산을 정의합니다." },
+      { id: "counter32-wrap-high-capacity-counter", role: "1G에서 34초, 100M에서 5.7분이라는 한 바퀴 시간으로 64비트 항목이 필요한 이유를 보입니다." },
+      { id: "snmp-polling-trap-inform-direction", role: "UDP 161과 162, 확인 유무로 세 길의 방향과 믿음직함을 구분합니다." },
+      { id: "snmp-v2c-community-v3-usm-level", role: "평문 community와 authPriv의 차이를 설정 판단으로 연결합니다." },
+      { id: "syslog-priority-severity-central-collection", role: "<187> = 23 × 8 + 3으로 심각도를 읽고 모으는 이유와 시계의 역할을 설명합니다." },
+      { id: "microburst-drop-under-low-average", role: "3G 유입·1G 유출·10ms에서 2.5 MB가 쌓이고 1.5 MB가 버려지는 계산을 추적합니다." },
+      { id: "bandwidth-throughput-delay-variation", role: "지연 20·22·20·45ms에서 차이 2·2·25ms를 구해 네 숫자가 다른 것을 잰다는 점을 보입니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "device-check-previous-value-delta",
+        sectionId: "baseline",
+        intuition: "자동차 주행 거리계의 숫자만 봐서는 오늘 얼마나 달렸는지 모르고, 어제 적어 둔 값이 있어야 알 수 있습니다.",
+        workedExample: "한 포트의 CRC 오류가 지난주 120, 오늘 4,620이면 7일에 4,500이 늘어난 것이 케이블과 광 모듈을 볼 이유입니다(가정).",
+        boundary: "주 단위 점검은 '오후 세 시에 느렸다' 같은 시각 단위 질문에는 답하지 못하므로 자동 수집으로 주기를 줄여야 합니다.",
+      },
+      {
+        id: "cumulative-counter-delta-rate",
+        sectionId: "counter-rate",
+        intuition: "장비는 지금 속도를 말해 주지 않고 쌓인 양만 말하므로, 두 번 읽어 빼고 시간으로 나누는 일은 묻는 쪽이 합니다.",
+        workedExample: "132.5억 − 20억 = 112.5억 바이트, × 8 = 900억 비트, ÷ 300초 = 300 Mbps, 1 Gbps 포트의 30%입니다(표본 값은 가정).",
+        boundary: "얻은 값은 그 구간의 평균이라 구간 안의 오르내림은 담기지 않으며, 재부팅이나 한 바퀴 돎이 있으면 차이가 틀립니다.",
+      },
+      {
+        id: "counter32-wrap-high-capacity-counter",
+        sectionId: "counter-wrap",
+        intuition: "거리계가 끝까지 차서 0으로 돌아가면 몇 바퀴 돌았는지는 계기판만 보고 알 수 없습니다.",
+        workedExample: "2^32바이트는 약 343.6억 비트라 1 Gbps에서 약 34초에 한 바퀴이고, 5분 주기 한 번에 여덟 바퀴를 넘게 놓칩니다.",
+        boundary: "실제 사용률이 낮으면 한 바퀴가 더 오래 걸리지만 바쁜 시간에 가장 크게 틀리므로 1 Gbps 이상은 64비트 항목을 읽어야 합니다.",
+      },
+      {
+        id: "snmp-polling-trap-inform-direction",
+        sectionId: "snmp",
+        intuition: "polling은 정해진 시간마다 거는 안부 전화이고, trap은 급한 일이 생겼을 때 저쪽에서 남기는 한 통의 메시지입니다.",
+        workedExample: "링크가 끊기면 장비가 감시 서버의 UDP 162로 trap을 보내고, 그것을 잃어도 다음 polling이 링크 상태 값에서 같은 일을 잡습니다.",
+        boundary: "inform은 확인을 받지만 장비가 기억하고 다시 보내야 해서 지원 여부와 재시도 설정이 장비마다 다릅니다.",
+      },
+      {
+        id: "snmp-v2c-community-v3-usm-level",
+        sectionId: "snmp-versions",
+        intuition: "v2c는 문 앞에서 큰 소리로 암호를 말하는 것이고, v3는 사람마다 다른 열쇠로 봉투를 잠가 보내는 것입니다.",
+        workedExample: "v3 authPriv로 설정하면 같은 망에서 패킷을 잡아도 사용자 암호와 값이 보이지 않고, v2c는 community와 값이 그대로 보입니다.",
+        boundary: "v3의 인증·암호화 알고리즘이 양쪽에서 다르면 장비가 답하지 않아 장비 고장처럼 보이며, 지원 목록은 장비와 버전마다 다릅니다.",
+      },
+      {
+        id: "syslog-priority-severity-central-collection",
+        sectionId: "syslog",
+        intuition: "사건의 글을 장비 안에만 두면 장비가 죽을 때 함께 사라지고, 여러 장비의 글은 한 시계로 맞춰야 앞뒤가 보입니다.",
+        workedExample: "<187>은 187 ÷ 8의 몫 23이 종류(local7), 나머지 3이 심각도 Error이며, 숫자가 작을수록 심각합니다.",
+        boundary: "UDP 514 전송은 확인이 없어 망이 바쁠 때 잃을 수 있고, 오래된 형식에는 연도와 시간대가 없어 수집 쪽에서 보완해야 합니다.",
+      },
+      {
+        id: "microburst-drop-under-low-average",
+        sectionId: "microburst",
+        intuition: "하루 평균 손님이 적은 가게도 점심 5분 동안은 줄이 문밖까지 서고, 못 기다린 손님은 돌아갑니다.",
+        workedExample: "세 서버가 10ms 동안 각 1 Gbps로 1 Gbps 포트에 보내면 2 Gbps × 0.01초 = 2.5 MB가 쌓이고 버퍼 1 MB를 뺀 1.5 MB가 버려집니다(버퍼는 가정).",
+        boundary: "오르는 것이 나가는 쪽 드롭이 아니라 들어오는 쪽 CRC 오류라면 몰림이 아니라 케이블·광 모듈 같은 물리 문제입니다.",
+      },
+      {
+        id: "bandwidth-throughput-delay-variation",
+        sectionId: "four-numbers",
+        intuition: "도로의 차선 수, 실제로 지나간 차의 수, 한 대가 걸린 시간, 그 시간이 차마다 들쭉날쭉한 정도는 서로 다른 숫자입니다.",
+        workedExample: "네 패킷의 지연이 20, 22, 20, 45ms면 평균은 약 27ms지만 이웃 차이는 2, 2, 25ms이고 마지막 25ms가 통화가 끊기는 순간입니다(가정).",
+        boundary: "ping이 보여 주는 지연은 왕복이며, RFC 3393은 jitter라는 말의 혼란 때문에 한쪽 방향 지연의 차이를 delay variation으로 정의합니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 지난 값과 견주기", relation: "점검 항목을 적고 지난 값과의 차이로 판단합니다.", concepts: ["device-check-previous-value-delta"] },
+      { label: "02 카운터에서 속도로", relation: "두 표본의 차이로 속도를 만들고 그 계산이 깨지는 조건을 봅니다.", concepts: ["cumulative-counter-delta-rate", "counter32-wrap-high-capacity-counter"] },
+      { label: "03 값이 오는 두 길", relation: "묻는 길과 알리는 길, 믿는 방식, 글이 모이는 길을 나눕니다.", concepts: ["snmp-polling-trap-inform-direction", "snmp-v2c-community-v3-usm-level", "syslog-priority-severity-central-collection"] },
+      { label: "04 평균이 숨기는 것", relation: "낮은 사용률의 드롭과 네 숫자의 차이로 그래프를 다시 읽습니다.", concepts: ["microburst-drop-under-low-average", "bandwidth-throughput-delay-variation"] },
+    ],
+    exercises: [
+      { level: "basic", question: "전원 장치가 둘인 스위치에서 '둘 다 살아 있음'을 점검 항목으로 적어야 하는 이유를 쓰세요.", answerChecklist: ["하나가 죽어도 장비는 정상 동작", "적어 두지 않으면 나머지가 죽을 때 알게 됨", "지난 점검과 비교해야 바뀐 시점이 보임"], sectionId: "baseline", requiredConcepts: ["device-check-previous-value-delta"] },
+      { level: "basic", question: "10:00에 20억, 10:05에 132.5억 바이트를 읽은 1 Gbps 포트의 5분 평균 속도와 사용률을 계산하세요.", answerChecklist: ["차이 112.5억 바이트", "× 8 = 900억 비트", "÷ 300초 = 300 Mbps", "사용률 30%"], sectionId: "counter-rate", requiredConcepts: ["cumulative-counter-delta-rate"] },
+      { level: "basic", question: "32비트 바이트 카운터가 1 Gbps에서 약 34초에 한 바퀴 도는 계산을 쓰세요.", answerChecklist: ["2^32 ≈ 42.9억 바이트", "× 8 ≈ 343.6억 비트", "÷ 10억 ≈ 34초"], sectionId: "counter-wrap", requiredConcepts: ["counter32-wrap-high-capacity-counter"] },
+      { level: "basic", question: "polling과 trap은 각각 누가 먼저 보내고 어느 쪽의 어느 UDP 포트로 가는지 쓰세요.", answerChecklist: ["polling은 감시 서버가 장비의 161로", "trap은 장비가 감시 서버의 162로", "trap은 받았다는 확인이 없음"], sectionId: "snmp", requiredConcepts: ["snmp-polling-trap-inform-direction"] },
+      { level: "basic", question: "syslog 메시지 맨 앞이 <187>일 때 종류 번호와 심각도를 구하고 심각도의 이름을 쓰세요.", answerChecklist: ["187 ÷ 8의 몫 23이 종류", "나머지 3이 심각도", "3은 Error", "숫자가 작을수록 심각"], sectionId: "syslog", requiredConcepts: ["syslog-priority-severity-central-collection"] },
+      { level: "basic", question: "네 패킷의 지연이 20, 22, 20, 45ms일 때 이웃한 패킷 사이의 지연 차이를 구하고 어느 값이 통화에 영향을 주는지 쓰세요.", answerChecklist: ["차이 2, 2, 25ms", "25ms가 튄 순간", "평균 지연 약 27ms로는 드러나지 않음"], sectionId: "four-numbers", requiredConcepts: ["bandwidth-throughput-delay-variation"] },
+      { level: "advanced", question: "1 Gbps 포트의 그래프가 가장 바쁜 시간에만 뚝 떨어지는 톱니 모양입니다. 원인과 확인 방법, 조치를 쓰세요.", answerChecklist: ["32비트 카운터가 주기 사이에 여러 바퀴 돎", "감시 서버가 읽는 항목이 Counter32인지 확인", "64비트 항목(ifHCInOctets 등)으로 변경", "64비트는 v2c 이상에서 읽음"], sectionId: "counter-wrap", requiredConcepts: ["counter32-wrap-high-capacity-counter", "cumulative-counter-delta-rate"] },
+      { level: "advanced", question: "그래프는 정상으로 나오는데 trap만 오지 않습니다. 확인할 것을 방향과 포트 기준으로 쓰세요.", answerChecklist: ["장비에 trap 받을 주소가 설정됐는지", "장비 → 감시 서버 UDP 162가 방화벽에서 허용되는지", "polling 방향(161) 규칙과는 별개", "v3면 trap용 사용자·알고리즘 설정"], sectionId: "snmp", requiredConcepts: ["snmp-polling-trap-inform-direction", "snmp-v2c-community-v3-usm-level"] },
+      { level: "advanced", question: "5분 평균 사용률이 30%인 1 Gbps 포트에서 나가는 쪽 드롭이 늘고 CRC 오류는 0입니다. 무엇을 의심하고 어떤 경보를 걸지 쓰세요.", answerChecklist: ["짧은 몰림으로 버퍼가 넘침", "3G 유입·1G 유출 10ms면 2.5 MB 중 1.5 MB 버림", "CRC 0이라 물리 문제는 배제", "사용률이 아니라 드롭 증가율에 경보", "지금 조치할 수 있는 것만 호출"], sectionId: "microburst", requiredConcepts: ["microburst-drop-under-low-average", "oncall-page-actionability-rule"] },
+      { level: "advanced", question: "'회선이 1G인데 왜 1G가 안 나오나'와 '화면 공유가 끊긴다'는 신고에 각각 어떤 숫자로 답해야 하는지 쓰세요.", answerChecklist: ["앞은 대역폭과 처리량의 차이", "헤더와 프레임 간격으로 데이터는 약 95%가 상한", "뒤는 지터와 손실", "사용률 그래프만으로는 둘 다 답할 수 없음"], sectionId: "four-numbers", requiredConcepts: ["bandwidth-throughput-delay-variation", "line-rate-goodput-boundary"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "cloud/network-device-monitoring-snmp-syslog": [
+    { kind: "공식 규격", label: "RFC 3416 · Version 2 of the Protocol Operations for SNMP", href: "https://www.rfc-editor.org/rfc/rfc3416", note: "GetRequest·GetBulkRequest·Response, 확인 없는 SNMPv2-Trap과 응답을 받는 InformRequest의 동작" },
+    { kind: "공식 규격", label: "RFC 3417 · Transport Mappings for SNMP", href: "https://www.rfc-editor.org/rfc/rfc3417", note: "요청은 UDP 161, 알림은 UDP 162로 받는다는 전송 규정" },
+    { kind: "공식 규격", label: "RFC 3414 · User-based Security Model for SNMPv3", href: "https://www.rfc-editor.org/rfc/rfc3414", note: "noAuthNoPriv·authNoPriv·authPriv 세 보안 수준과 사용자별 인증·암호화" },
+    { kind: "공식 규격", label: "RFC 2863 · The Interfaces Group MIB", href: "https://www.rfc-editor.org/rfc/rfc2863", note: "ifInOctets·ifHCInOctets, 32비트 카운터의 최소 한 바퀴 시간(10M 57분, 100M 5.7분, 1G 34초)과 650 Mb/s 이상의 64비트 카운터 요구" },
+    { kind: "공식 규격", label: "RFC 2578 · Structure of Management Information Version 2", href: "https://www.rfc-editor.org/rfc/rfc2578", note: "Counter32·Counter64가 최댓값에서 0으로 돌아가는 누적 값이라는 정의" },
+    { kind: "공식 규격", label: "RFC 5424 · The Syslog Protocol", href: "https://www.rfc-editor.org/rfc/rfc5424", note: "PRI = Facility × 8 + Severity, 심각도 0 Emergency ~ 7 Debug" },
+    { kind: "공식 규격", label: "RFC 5426 · Transmission of Syslog Messages over UDP", href: "https://www.rfc-editor.org/rfc/rfc5426", note: "UDP 514 전송과 전달이 보장되지 않는다는 한계" },
+    { kind: "공식 규격", label: "RFC 5425 · TLS Transport Mapping for Syslog", href: "https://www.rfc-editor.org/rfc/rfc5425", note: "TLS 전송과 기본 포트 6514" },
+    { kind: "공식 규격", label: "RFC 3393 · IP Packet Delay Variation Metric for IPPM", href: "https://www.rfc-editor.org/rfc/rfc3393", note: "두 패킷의 한쪽 방향 지연 차이로 정의한 지연 변동과 jitter 용어의 혼란" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "network-device-monitoring-snmp-syslog": {
+    title: "네트워크 장비 지켜보기 글이 소유하는 범위",
+    owns: [
+      "망 장비의 정기 점검 항목과 지난 점검 값과의 차이로 판단하는 방식",
+      "누적 카운터 두 표본으로 속도·사용률을 구하는 계산과 32비트 한 바퀴 문제",
+      "SNMP polling·trap·inform의 방향, v2c와 v3의 차이, syslog 우선순위 값과 중앙 수집",
+      "낮은 평균 사용률 아래의 드롭과 대역폭·처리량·지연·지터의 구분",
+    ],
+    reuses: [
+      { label: "경보의 조치 가능성 기준과 감시가 꺼졌을 때", href: "/cs/cloud/observability-oncall#why-two" },
+      { label: "증상 지표와 원인 지표", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#symptom-cause" },
+      { label: "서버 자원별 사용률·포화·오류", href: "/cs/cloud/linux-observability-proc-psi-perf-ebpf#use-grid" },
+      { label: "선 속도와 실제 데이터 속도", href: "/cs/gpu/hw-network#goodput-boundary" },
+      { label: "트래픽 모양과 큐", href: "/cs/gpu/hw-network#workload-contract" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "SNMP 동작·포트·보안 수준, 카운터 크기, syslog 우선순위와 전송, 지연 변동의 정의는 RFC 본문에 있는 내용만 씁니다." },
+      { kind: "model-boundary", rule: "표본 값 20억·132.5억, 버퍼 1 MB, CRC 120·4,620, 지연 네 값, 평소 범위와 경보 선은 설명용 가정으로 표시합니다." },
+      { kind: "selection-boundary", rule: "장비 명령과 출력은 Cisco IOS 계열 형식과 net-snmp를 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "cloud/network-device-monitoring-snmp-syslog": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "한 층이 느리다는 신고 하나를 점검 → 카운터 계산 → 값이 오는 길 → 선 긋기 → 평균 아래의 드롭 → 추적 순서로 푸는 글이다. 9절과 12절이 3절의 30%와 같은 포트를 그대로 쓰고 12절의 추적이 앞 절의 네 가지(지난 값, 64비트 카운터, 로그 시각, 설정 백업)를 모두 가리키므로 나누면 같은 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 20억 → 132.5억 바이트 → 900억 비트 → 300 Mbps → 30%, 42.9억 바이트·34초·5.7분·46년, UDP 161·162, <187> = 23 × 8 + 3, 3G − 1G = 2G × 10ms = 2.5 MB − 1 MB = 1.5 MB, 20·22·20·45ms → 2·2·25ms를 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/cloud/articles.ts",
+  after: "observability-oncall",
+  entry: {
+    slug: "network-device-monitoring-snmp-syslog",
+    title: "네트워크 장비 지켜보기: SNMP·syslog와 숫자 읽는 법",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. \"어제까지는 괜찮았는데\"에 답하려면 어제 값이 있어야 합니다" },
+      { id: "baseline", title: "2. 점검은 숫자를 적는 일이고, 판단은 지난 값과의 차이에서 나옵니다" },
+      { id: "counter-rate", title: "3. 쌓이기만 하는 카운터 두 번으로 속도 하나를 만듭니다" },
+      { id: "counter-wrap", title: "4. 32비트 카운터는 1G 선에서 34초마다 한 바퀴 돕니다" },
+      { id: "snmp", title: "5. 묻는 길과 알리는 길: SNMP polling과 trap" },
+      { id: "snmp-versions", title: "6. v2c는 문자열 하나로 믿고, v3는 사용자를 확인합니다" },
+      { id: "syslog", title: "7. syslog: 사건의 글을 장비 밖 한곳에 모읍니다" },
+      { id: "thresholds", title: "8. 임계치는 평소 범위 위에, 지속 시간과 함께 긋습니다" },
+      { id: "microburst", title: "9. 5분 평균 30%인 포트에서 패킷이 버려지는 까닭" },
+      { id: "four-numbers", title: "10. 대역폭·처리량·지연·지터는 서로 다른 것을 잽니다" },
+      { id: "commands", title: "11. 확인 명령과 읽는 법" },
+      { id: "failure-trace", title: "12. 흔한 고장과 좁히는 순서" },
+      { id: "limits", title: "13. 이 방법이 보지 못하는 것과 버전 차이" },
+      { id: "prediction-questions", title: "14. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/network-device-monitoring-snmp-syslog"),
+  } satisfies Article,
+};

@@ -1,0 +1,278 @@
+import type { KnowledgeConcept, KnowledgeEdge } from "../knowledge-graph";
+import type { ArticleLearningContract } from "../article-learning";
+import type { ArticleEvidenceItem } from "../article-evidence";
+import type { EditorialBoundary } from "../editorial-ownership";
+import type { ArticleTopologyDecision } from "../article-topology-decisions";
+import type { Article } from "../types";
+
+// 통합 담당 확인 사항:
+// - CATALOG.entry.subcategory "cloud-netops"와 CATALOG.after는 자리 표시입니다. 네트워크·서버 운영 글 8편을 넣을 서랍이 정해지면 그 값으로 바꿉니다.
+// - 이 글은 entryLevel 입문 글이라 assumedKnowledge가 비어 있습니다.
+// - EDGES는 기존 개념(linux-veth-bridge-fdb, fabric-oversubscription-failure-state)만 가리키고, 함께 쓴 ip-addressing-arp-routing-basics의 개념은 가리키지 않습니다.
+
+export const CONCEPTS: Record<string, KnowledgeConcept> = {
+  "mac-learning-unknown-flooding": {
+    id: "mac-learning-unknown-flooding",
+    kind: "concept",
+    domain: "computer-science",
+    label: "출발지 MAC 학습과 모르는 목적지 flooding",
+    aliases: ["Source MAC learning and unknown-unicast flooding"],
+    definition:
+      "스위치는 들어온 프레임의 출발지 MAC과 포트를 VLAN별 표에 적고, 목적지 MAC이 표에 있으면 그 포트 하나로, 없으면 같은 VLAN의 들어온 포트를 뺀 모든 포트로 복사해 보낸다는 전달 규칙입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning",
+  },
+  "vlan-access-trunk-dot1q-tag": {
+    id: "vlan-access-trunk-dot1q-tag",
+    kind: "concept",
+    domain: "computer-science",
+    label: "access·trunk 포트와 802.1Q 태그",
+    aliases: ["Access and trunk ports with 802.1Q tag"],
+    definition:
+      "access 포트는 VLAN 하나에 속해 태그 없는 프레임을 주고받고, trunk 포트는 출발지 MAC 뒤에 4바이트 802.1Q 태그(12비트 VLAN 번호, 1~4094)를 붙여 여러 VLAN을 한 선으로 나르며, 태그 없이 오가는 프레임은 native VLAN에 속한다는 구분입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-tag",
+  },
+  "vlan-port-verify-save-sequence": {
+    id: "vlan-port-verify-save-sequence",
+    kind: "method",
+    domain: "computer-science",
+    label: "VLAN 할당 뒤 세 곳 확인과 저장 순서",
+    aliases: ["VLAN assignment verify-then-save sequence"],
+    definition:
+      "포트를 VLAN에 넣은 뒤 포트의 VLAN 소속, 위쪽 trunk의 허용 목록, 서버 MAC의 학습을 차례로 확인하고, 그다음에 running 설정을 startup 설정으로 저장하는 작업 순서입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-config",
+  },
+  "trunk-allowed-native-mismatch": {
+    id: "trunk-allowed-native-mismatch",
+    kind: "concept",
+    domain: "computer-science",
+    label: "trunk 허용 목록·native VLAN 불일치",
+    aliases: ["Trunk allowed-list and native VLAN mismatch"],
+    definition:
+      "trunk 양쪽의 허용 VLAN 목록이 다르면 한쪽에만 허용된 VLAN이 건너편에서 버려지고, native VLAN 번호가 다르면 태그 없는 프레임이 다른 VLAN으로 들어가 섞이는데 링크와 다른 VLAN은 정상으로 보이는 고장입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#trunk-mismatch",
+  },
+  "svi-inter-vlan-gateway": {
+    id: "svi-inter-vlan-gateway",
+    kind: "concept",
+    domain: "computer-science",
+    label: "SVI를 게이트웨이로 쓰는 VLAN 간 라우팅",
+    aliases: ["SVI inter-VLAN routing gateway"],
+    definition:
+      "L3 스위치가 VLAN마다 만드는 가상 인터페이스 SVI에 게이트웨이 주소를 두고, 한 VLAN에서 들어온 패킷을 경로표로 다른 VLAN의 SVI에 넘기며 프레임의 MAC을 새로 쓰는 방식입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#svi",
+  },
+  "stp-root-election-port-blocking": {
+    id: "stp-root-election-port-blocking",
+    kind: "method",
+    domain: "computer-science",
+    label: "STP 루트 선정과 포트 차단",
+    aliases: ["STP root election and port blocking"],
+    definition:
+      "스위치들이 BPDU로 브리지 ID(우선순위 + MAC)를 주고받아 가장 작은 스위치를 루트로 뽑고, 루트까지 가장 싼 길만 남긴 채 남는 포트를 막아 L2 고리와 브로드캐스트 스톰을 없애는 방법입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#stp",
+  },
+  "link-aggregation-per-flow-hash": {
+    id: "link-aggregation-per-flow-hash",
+    kind: "concept",
+    domain: "computer-science",
+    label: "링크 묶음의 흐름별 해시와 단일 흐름 상한",
+    aliases: ["Link aggregation per-flow hash limit"],
+    definition:
+      "묶은 링크는 주소·포트로 만든 해시를 선 수로 나눈 나머지로 흐름마다 선 하나를 골라 순서를 지키므로, 묶음의 합계 대역과 달리 흐름 하나의 상한은 선 하나의 속도라는 성질입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#lacp",
+  },
+  "port-security-versus-dot1x": {
+    id: "port-security-versus-dot1x",
+    kind: "concept",
+    domain: "computer-science",
+    label: "포트 보안의 MAC 수 제한과 802.1X 인증",
+    aliases: ["Port security MAC limit versus 802.1X authentication"],
+    definition:
+      "포트 보안은 한 포트에서 배우는 MAC 주소 수를 제한해 몇 대인지를 막고, 802.1X는 신청자의 자격 증명을 인증자가 인증 서버에 물어 누구인지를 확인한 뒤 포트를 연다는 두 접근 제어의 구분입니다.",
+    canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#port-access",
+  },
+};
+
+export const EDGES: KnowledgeEdge[] = [
+  { from: "mac-learning-unknown-flooding", to: "linux-veth-bridge-fdb", relation: "enables", reason: "물리 스위치의 학습·flooding 규칙을 알면 Linux bridge의 FDB가 같은 규칙을 서버 안에서 쓰는 모습을 읽을 수 있습니다." },
+  { from: "mac-learning-unknown-flooding", to: "vlan-access-trunk-dot1q-tag", relation: "prerequisite", reason: "flooding이 VLAN 전체에 퍼진다는 점을 알아야 VLAN이 그 퍼짐의 경계라는 설명이 성립합니다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "vlan-port-verify-save-sequence", relation: "enables", reason: "access와 trunk의 역할을 구분해야 포트의 VLAN, trunk 허용 목록, MAC 학습을 차례로 확인할 수 있습니다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "trunk-allowed-native-mismatch", relation: "prerequisite", reason: "허용 목록과 native VLAN이 무엇인지 알아야 양쪽이 어긋났을 때 버려짐과 섞임을 구분합니다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "svi-inter-vlan-gateway", relation: "constrains", reason: "VLAN이 프레임 전달을 가르므로 다른 VLAN과 통신하려면 IP를 보고 넘기는 SVI가 필요해집니다." },
+  { from: "mac-learning-unknown-flooding", to: "stp-root-election-port-blocking", relation: "constrains", reason: "flooding에 본 프레임을 거르는 단계가 없어 고리에서 복사본이 끝없이 돌고, 그래서 포트를 막는 장치가 필요합니다." },
+  { from: "stp-root-election-port-blocking", to: "link-aggregation-per-flow-hash", relation: "contrasts", reason: "STP는 남는 선을 막아 쉬게 하고 링크 묶음은 두 선을 하나로 만들어 모두 쓴다는 점에서 같은 문제의 다른 답입니다." },
+  { from: "link-aggregation-per-flow-hash", to: "fabric-oversubscription-failure-state", relation: "enables", reason: "흐름별 해시와 단일 흐름 상한을 알아야 패브릭에서 경로 여러 개에 트래픽이 어떻게 나뉘는지 읽을 수 있습니다." },
+  { from: "stp-root-election-port-blocking", to: "port-security-versus-dot1x", relation: "enables", reason: "BPDU Guard가 포트를 끄는 err-disabled 상태를 알아야 포트 보안 위반으로 꺼진 포트도 같은 방식으로 다룹니다." },
+];
+
+export const LEARNING: Record<string, ArticleLearningContract> = {
+  "cloud/l2-switching-vlan-stp-lacp": {
+    entryLevel: true,
+    entryNote:
+      "서버 A(…0A, 1번 포트)와 서버 B(…0B, 2번 포트), VLAN 20이라는 작은 사례 하나로 MAC 학습부터 VLAN, trunk, STP, 링크 묶음, 포트 접근 제어까지 장면 묶음으로 따라갑니다.",
+    coreIdea:
+      "스위치는 출발지 MAC을 배우고 목적지를 찾아 한 포트로 보내며 모르면 VLAN 전체에 퍼뜨립니다. VLAN은 그 퍼짐의 경계이고 trunk는 태그로 VLAN을 나르며, 고리는 STP가 포트를 막아 끊고, 두 선을 다 쓰려면 묶되 흐름 하나는 선 하나의 속도를 넘지 못합니다.",
+    assumedKnowledge: [],
+    introducedHere: [
+      { id: "mac-learning-unknown-flooding", role: "빈 표에서 …0A → 1번, …0B → 2번이 채워지고 300초 뒤 지워지는 과정을 세웁니다." },
+      { id: "vlan-access-trunk-dot1q-tag", role: "태그 4바이트와 12비트 번호(1~4094), native VLAN을 프레임 확대 그림으로 보입니다." },
+      { id: "vlan-port-verify-save-sequence", role: "VLAN 20에 포트를 넣고 세 곳을 확인한 뒤 startup 설정에 저장하는 순서를 정합니다." },
+      { id: "trunk-allowed-native-mismatch", role: "허용 10만과 native 1·99 두 불일치의 증상을 나눠 보입니다." },
+      { id: "svi-inter-vlan-gateway", role: "10.0.10.5에서 10.0.20.7로 가는 패킷이 SVI 10과 SVI 20을 지나는 길을 따라갑니다." },
+      { id: "stp-root-election-port-blocking", role: "32768 세 대에서 …0A가 루트가 되고 4096으로 바꾸는 과정, 막는 포트, PortFast와 BPDU Guard를 정의합니다." },
+      { id: "link-aggregation-per-flow-hash", role: "해시 6·9·14를 2로 나눈 나머지로 흐름 셋의 선과 흐름 하나의 10G 상한을 계산합니다." },
+      { id: "port-security-versus-dot1x", role: "MAC 최대 1개 포트의 위반 반응과 신청자·인증자·인증 서버의 흐름을 구분합니다." },
+    ],
+    conceptExplanations: [
+      {
+        id: "mac-learning-unknown-flooding",
+        sectionId: "mac-learning",
+        intuition: "스위치는 편지를 받을 때마다 보낸 사람의 우편함 위치를 적어 두고, 받는 사람 위치를 모르면 모든 우편함에 복사본을 넣습니다.",
+        workedExample: "서버 A의 첫 프레임으로 …0A → 1번이 적히고, …0B를 몰라 서버 B와 서버 C에 모두 보낸 뒤, B의 응답으로 …0B → 2번이 적혀 이후에는 서버 C에게 가지 않습니다.",
+        boundary: "배운 항목은 흔한 기본값 300초 뒤 지워지고, 이 시간과 flooding 범위는 장비와 설정마다 달라 표를 직접 확인해야 합니다.",
+      },
+      {
+        id: "vlan-access-trunk-dot1q-tag",
+        sectionId: "vlan-tag",
+        intuition: "서버는 번호표를 모르고, 스위치 사이 선에서만 프레임에 번호표를 붙였다가 내보낼 때 뗍니다.",
+        workedExample: "서버 A의 태그 없는 프레임이 access 포트에서 VLAN 20으로 분류되고, trunk에서 4바이트 태그가 붙어 최대 길이가 1518에서 1522바이트가 됩니다.",
+        boundary: "번호는 12비트라 1~4094만 쓰고, native VLAN 프레임은 태그가 없어 양쪽 설정이 같아야 같은 VLAN으로 읽힙니다.",
+      },
+      {
+        id: "vlan-port-verify-save-sequence",
+        sectionId: "vlan-config",
+        intuition: "바꾼 것은 메모리에만 있으므로 맞는지 본 다음에야 부팅 때 읽는 곳으로 옮겨 적습니다.",
+        workedExample: "포트를 access VLAN 20으로 넣고 VLAN 목록, trunk 허용 목록, MAC 테이블을 차례로 본 뒤 running 설정을 startup 설정으로 저장합니다.",
+        boundary: "서버가 프레임을 보내기 전에는 MAC이 보이지 않을 수 있고, 명령 이름과 자동 되돌리기 기능은 장비 계열마다 다릅니다.",
+      },
+      {
+        id: "trunk-allowed-native-mismatch",
+        sectionId: "trunk-mismatch",
+        intuition: "양쪽이 각자 옳은 설정을 갖고 있어도 둘이 서로 다르면 한 VLAN만 조용히 사라지거나 섞입니다.",
+        workedExample: "스위치 2의 목록이 허용 10만이면 VLAN 20이 버려지고, native가 1과 99로 다르면 VLAN 1 프레임이 VLAN 99로 들어갑니다.",
+        boundary: "링크와 다른 VLAN은 정상이라 한쪽 출력만으로는 드러나지 않으며, 불일치 경고는 일부 장비의 이웃 발견 기능이 켜져 있을 때만 나옵니다.",
+      },
+      {
+        id: "svi-inter-vlan-gateway",
+        sectionId: "svi",
+        intuition: "VLAN마다 스위치 안에 가상의 문을 하나씩 두고, 문과 문 사이는 IP 주소를 보고 넘겨 줍니다.",
+        workedExample: "10.0.10.5가 게이트웨이 10.0.10.1(SVI 10)로 보낸 패킷을 L3 스위치가 SVI 20으로 넘기고, MAC을 새로 써서 10.0.20.7에 보냅니다.",
+        boundary: "그 VLAN에 살아 있는 포트가 없으면 보통 SVI가 내려가 망이 경로표에서 빠지며, 이 동작의 세부는 장비 계열마다 다릅니다.",
+      },
+      {
+        id: "stp-root-election-port-blocking",
+        sectionId: "stp",
+        intuition: "기준 스위치 하나를 정하고 거기까지 가는 길을 하나만 남기면 고리가 사라집니다.",
+        workedExample: "우선순위가 모두 32768이면 MAC 끝자리 0A인 스위치 2가 루트이고, 스위치 1을 4096으로 낮추면 스위치 2와 3 사이 포트가 막힙니다.",
+        boundary: "막을 포트는 링크 비용에 따라 달라지고, 전환 시간과 VLAN별 계산 여부는 STP 변형과 장비 계열에 따라 다릅니다.",
+      },
+      {
+        id: "link-aggregation-per-flow-hash",
+        sectionId: "lacp",
+        intuition: "순서가 뒤바뀌지 않게 같은 흐름은 늘 같은 선에 싣기 때문에 선을 늘려도 흐름 하나는 빨라지지 않습니다.",
+        workedExample: "해시 6, 9, 14를 2로 나눈 나머지는 0, 1, 0이라 흐름 1과 3이 선 0, 흐름 2가 선 1을 타고, 흐름 하나뿐이면 선 0만 써서 10G가 상한입니다.",
+        boundary: "해시 입력은 보내는 쪽 장비마다 따로 정하고, 스위치 두 대에 걸친 묶음은 표준이 아니라 계열마다 구현이 다릅니다.",
+      },
+      {
+        id: "port-security-versus-dot1x",
+        sectionId: "port-access",
+        intuition: "하나는 문으로 몇 명이 드나드는지 세고, 다른 하나는 들어오려는 사람에게 신분을 묻습니다.",
+        workedExample: "MAC 최대 1개인 포트에 공유기를 꽂으면 MAC이 여러 개 보여 위반 반응이 나고, 802.1X 포트는 인증 서버가 허용한 뒤에야 정해 준 VLAN으로 열립니다.",
+        boundary: "MAC은 바꿀 수 있어 포트 보안은 신원을 증명하지 못하고, MAC 기반 예외를 두면 802.1X에도 같은 약점이 따라옵니다.",
+      },
+    ],
+    conceptStages: [
+      { label: "01 프레임을 보내는 규칙", relation: "스위치가 표를 채우고 모르는 목적지를 퍼뜨리는 순서를 봅니다.", concepts: ["mac-learning-unknown-flooding"] },
+      { label: "02 망을 나누고 잇기", relation: "VLAN과 태그, 설정 확인, 양쪽 불일치, VLAN 사이 게이트웨이를 차례로 엽니다.", concepts: ["vlan-access-trunk-dot1q-tag", "vlan-port-verify-save-sequence", "trunk-allowed-native-mismatch", "svi-inter-vlan-gateway"] },
+      { label: "03 선이 둘일 때", relation: "고리를 막는 방법과 두 선을 묶어 쓰는 방법을 견줍니다.", concepts: ["stp-root-election-port-blocking", "link-aggregation-per-flow-hash"] },
+      { label: "04 포트에 꽂는 것 가리기", relation: "대수 제한과 신원 확인이 서로 다른 것을 막는다는 점을 구분합니다.", concepts: ["port-security-versus-dot1x"] },
+    ],
+    exercises: [
+      { level: "basic", question: "빈 MAC 테이블에서 서버 A가 서버 B에게 첫 프레임을 보냈을 때 표에 생기는 줄과 프레임이 나가는 포트를 쓰세요.", answerChecklist: ["…0A → 1번 포트가 적힘", "…0B는 몰라 2번과 3번 포트 모두로 나감", "들어온 1번 포트로는 되돌리지 않음"], sectionId: "mac-learning", requiredConcepts: ["mac-learning-unknown-flooding"] },
+      { level: "basic", question: "802.1Q 태그는 프레임의 어디에 몇 바이트로 들어가고, VLAN 번호로 쓸 수 있는 범위는 어떻게 되나요?", answerChecklist: ["출발지 MAC 뒤 4바이트", "0x8100 뒤에 3비트, 1비트, 12비트", "1~4094, 0과 4095는 예약"], sectionId: "vlan-tag", requiredConcepts: ["vlan-access-trunk-dot1q-tag"] },
+      { level: "basic", question: "서버 포트를 VLAN 20에 넣은 뒤 확인할 세 곳과 그 뒤에 할 일을 순서대로 쓰세요.", answerChecklist: ["포트가 VLAN 20 줄에 있는지", "위쪽 trunk 허용 목록에 20", "MAC 테이블에 서버 MAC이 VLAN 20으로", "running 설정을 startup 설정으로 저장"], sectionId: "vlan-config", requiredConcepts: ["vlan-port-verify-save-sequence"] },
+      { level: "basic", question: "서버 A(10.0.10.5)가 서버 B(10.0.20.7)에게 보낸 패킷이 L3 스위치 안에서 지나는 두 인터페이스와 바뀌는 주소를 쓰세요.", answerChecklist: ["SVI 10(10.0.10.1)으로 들어감", "SVI 20(10.0.20.1)으로 나감", "MAC은 새로 쓰고 IP는 그대로"], sectionId: "svi", requiredConcepts: ["svi-inter-vlan-gateway"] },
+      { level: "basic", question: "세 스위치의 우선순위가 모두 32768이고 MAC 끝자리가 1B, 0A, 2C일 때 루트는 누구이며, 스위치 1을 루트로 만들려면 무엇을 바꾸나요?", answerChecklist: ["MAC이 가장 작은 …0A(스위치 2)", "스위치 1의 우선순위를 4096으로 낮춤", "우선순위가 MAC보다 먼저 비교됨"], sectionId: "stp", requiredConcepts: ["stp-root-election-port-blocking"] },
+      { level: "basic", question: "10G 선 두 개 묶음에서 해시가 6, 9, 14인 흐름 셋은 각각 어느 선을 타나요?", answerChecklist: ["6 mod 2 = 0, 선 0", "9 mod 2 = 1, 선 1", "14 mod 2 = 0, 선 0", "선 0에 둘, 선 1에 하나"], sectionId: "lacp", requiredConcepts: ["link-aggregation-per-flow-hash"] },
+      { level: "advanced", question: "VLAN 20만 스위치를 건너면 안 되고 링크와 VLAN 10은 정상입니다. 가장 먼저 의심할 설정과 확인 방법, 고칠 때의 함정을 쓰세요.", answerChecklist: ["경로의 trunk 가운데 허용 목록에 20이 빠진 곳", "양쪽 출력을 나란히 비교", "목록을 덮어쓰지 않고 더하는 명령을 써야 함"], sectionId: "trunk-mismatch", requiredConcepts: ["trunk-allowed-native-mismatch", "vlan-access-trunk-dot1q-tag"] },
+      { level: "advanced", question: "선을 하나 더 꽂은 직후 망 전체가 느려지고 같은 MAC이 포트를 오간다는 로그가 쏟아집니다. 원인의 구조와 첫 조치, 그 뒤 확인할 것을 쓰세요.", answerChecklist: ["고리가 생겨 flooding된 프레임이 TTL 없이 돎", "방금 꽂은 선을 뽑음", "STP가 켜져 있는지와 루트가 의도한 장비인지 확인"], sectionId: "loop-storm", requiredConcepts: ["mac-learning-unknown-flooding", "stp-root-election-port-blocking"] },
+      { level: "advanced", question: "서버 쪽 해시만 layer3+4로 바꿨는데 내려받는 트래픽이 여전히 한 선에 몰립니다. 이유와, 대용량 복사 하나의 속도가 10G를 넘지 못하는 이유를 쓰세요.", answerChecklist: ["받는 방향의 해시는 스위치 설정이 정함", "같은 흐름은 해시가 같아 한 선만 탐", "묶음 20G와 흐름 하나 10G는 다른 값"], sectionId: "lacp", requiredConcepts: ["link-aggregation-per-flow-hash"] },
+      { level: "advanced", question: "PortFast만 켜고 BPDU Guard를 켜지 않은 포트에 누군가 스위치를 꽂으면 무슨 일이 생기고, BPDU Guard가 있으면 포트는 어떤 상태가 되며 어떻게 살리나요?", answerChecklist: ["대기 없이 열려 그 순간 고리가 생길 수 있음", "BPDU가 들어오면 err-disabled로 꺼짐", "원인을 없앤 뒤 포트를 껐다 켬, 자동 복구는 고리를 되살릴 수 있음"], sectionId: "stp", requiredConcepts: ["stp-root-election-port-blocking", "port-security-versus-dot1x"] },
+    ],
+  },
+};
+
+export const EVIDENCE: Record<string, readonly ArticleEvidenceItem[]> = {
+  "cloud/l2-switching-vlan-stp-lacp": [
+    { kind: "공식 규격", label: "RFC 7042 · IEEE 802 매개변수의 IETF 사용(부록 B Ethertypes)", href: "https://www.rfc-editor.org/rfc/rfc7042", note: "0x8100이 IEEE 802.1Q C-VLAN 태그 종류 값이라는 근거" },
+    { kind: "공식 규격", label: "RFC 3580 · IEEE 802.1X RADIUS Usage Guidelines", href: "https://www.rfc-editor.org/rfc/rfc3580", note: "신청자·인증자·인증 서버 역할과 RADIUS로 VLAN을 정해 주는 속성의 근거" },
+    { kind: "공식 문서", label: "Linux 커널 문서 · Ethernet Bonding Driver HOWTO", href: "https://docs.kernel.org/networking/bonding.html", note: "802.3ad 모드, lacp_rate(30초·1초), xmit_hash_policy의 layer2·layer2+3·layer3+4 해시 식" },
+    { kind: "공식 문서", label: "Linux 커널 문서 · Ethernet Bridging", href: "https://docs.kernel.org/networking/bridge.html", note: "bridge의 FDB 학습, 항목 유지 시간, STP 상태 설정" },
+    { kind: "공식 문서", label: "bridge(8) 설명서", href: "https://man7.org/linux/man-pages/man8/bridge.8.html", note: "bridge fdb show와 VLAN 필터 출력" },
+    { kind: "공식 표준 안내", label: "IEEE 802.1 위원회 · 802.1Q-2014 안내", href: "https://www.ieee802.org/1/pages/802.1Q-2014.html", note: "VLAN 태그와 스패닝 트리가 802.1Q에 통합됐다는 표준 계보(원문은 대조하지 못함)" },
+    { kind: "공식 표준 안내", label: "IEEE 802.1 위원회 · 802.1AX-2014 안내", href: "https://www.ieee802.org/1/pages/802.1AX-2014.html", note: "링크 묶음과 LACP의 표준 위치(예전 802.3ad)" },
+    { kind: "공식 표준 안내", label: "IEEE 802.1 위원회 · 802.1w 안내", href: "https://www.ieee802.org/1/pages/802.1w.html", note: "RSTP의 원래 표준 번호" },
+  ],
+};
+
+export const OWNERSHIP: Record<string, EditorialBoundary> = {
+  "l2-switching-vlan-stp-lacp": {
+    title: "L2 스위칭 실무 글이 소유하는 범위",
+    owns: [
+      "물리 스위치의 MAC 학습과 flooding, VLAN별 표 확인",
+      "access·trunk·802.1Q 태그·native VLAN과 trunk 불일치 증상",
+      "VLAN 생성·포트 할당·확인·저장 순서와 SVI를 통한 VLAN 간 통신",
+      "브로드캐스트 스톰, STP 루트 선정과 차단, PortFast·BPDU Guard·err-disabled",
+      "LACP 묶음의 흐름별 해시와 단일 흐름 상한, 스위치 두 대에 걸친 묶음, 포트 보안과 802.1X",
+    ],
+    reuses: [
+      { label: "Linux bridge와 FDB", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#veth-bridge" },
+      { label: "패브릭의 ECMP와 과다 구독", href: "/cs/gpu/hw-network#fabric-oversubscription" },
+      { label: "ARP와 게이트웨이 MAC", href: "/cs/cloud/ip-addressing-arp-routing-basics#arp-resolve" },
+      { label: "구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "표준 번호와 계보는 IEEE 802.1 위원회 안내 페이지와 RFC로 확인되는 범위만 쓰고, 원문을 대조하지 못한 사실은 limits 절에 밝힙니다." },
+      { kind: "primary-source", rule: "Linux 쪽 동작과 해시 식은 커널 문서와 설명서의 문구만 인용합니다." },
+      { kind: "model-boundary", rule: "벤더 명령은 Cisco IOS 계열 예시로만 쓰고 출력에는 (예시 출력)을 붙이며, MAC·포트·주소·해시 값은 가정으로 표시합니다." },
+    ],
+  },
+};
+
+export const TOPOLOGY: Record<string, ArticleTopologyDecision> = {
+  "cloud/l2-switching-vlan-stp-lacp": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버를 스위치에 꽂았는데 옆 서버에 닿지 않는 한 장면을 MAC 학습 → VLAN → trunk → STP → 묶음 → 포트 접근 순서로 좁혀 가는 글이다. 절마다 같은 서버 A·B와 VLAN 20을 이어 쓰고 11절의 좁히는 순서가 앞 절 전부를 가리키므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 …0A 1번·…0B 2번·VLAN 20·300초, 태그 4바이트·1~4094·1522바이트, 10.0.10.1·10.0.20.1, 32768·4096, 해시 6·9·14 mod 2와 10G 상한을 같은 값으로 쓰는지로 판정한다.",
+  },
+};
+
+export const CATALOG = {
+  file: "src/content/cloud/articles.ts",
+  after: "observability-oncall",
+  entry: {
+    slug: "l2-switching-vlan-stp-lacp",
+    title: "L2 스위칭 실무: MAC 테이블에서 VLAN, STP, 링크 묶음까지",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. 같은 스위치에 꽂았는데 옆 서버에 안 닿을 때" },
+      { id: "mac-learning", title: "2. 스위치는 출발지를 배우고 목적지를 찾습니다" },
+      { id: "vlan-tag", title: "3. VLAN은 flooding의 경계이고 trunk는 번호표를 붙입니다" },
+      { id: "vlan-config", title: "4. 포트를 VLAN에 넣고, 세 곳을 확인하고, 저장합니다" },
+      { id: "trunk-mismatch", title: "5. trunk 양쪽이 어긋나면 한 VLAN만 조용히 죽습니다" },
+      { id: "svi", title: "6. VLAN 사이는 L3 스위치의 SVI가 잇습니다" },
+      { id: "loop-storm", title: "7. 선 하나가 고리를 만들면 브로드캐스트가 멈추지 않습니다" },
+      { id: "stp", title: "8. STP는 루트를 뽑고 남는 포트를 막습니다" },
+      { id: "lacp", title: "9. 묶은 링크는 흐름마다 선 하나를 고릅니다" },
+      { id: "port-access", title: "10. 포트 보안은 몇 대인지 세고 802.1X는 누구인지 묻습니다" },
+      { id: "triage", title: "11. 같은 VLAN인데 안 닿을 때 좁히는 순서" },
+      { id: "limits", title: "12. 이 글이 다루지 않은 것과 버전 차이" },
+      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/cloud/l2-switching-vlan-stp-lacp"),
+  } satisfies Article,
+};

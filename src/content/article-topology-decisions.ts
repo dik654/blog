@@ -2370,8 +2370,8 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep",
     "status": "implemented",
     "reviewedAt": "2026-10-04",
-    "rationale": "PING32개를 만드는 한 요구에서 모델 제안과 결정적 생성·검사·완료 기록의 역할을 연결합니다. 실험 결과는 같은 계약을 어떤 구성으로 달성했는지 설명합니다.",
-    "sharedGate": "PING32개·공백31개·총159자를 검사하고 27/27·0/27·135/135의 측정 범위와 인증이 필요한 원문 접근 한계를 구분합니다."
+    "rationale": "PING32개를 만드는 한 요구에서 모델 제안과 결정적 생성·검사·완료 기록의 역할을 연결합니다. 가정 사례는 같은 계약을 어떤 구성으로 달성하는지 설명합니다.",
+    "sharedGate": "PING32개·공백31개·총159자를 검사하고 고정 규칙으로 옮긴 뒤의 통과가 모델의 일반 추론 우위가 아님을 가정 사례로 구분합니다."
   },
   "blockchain/consensus-mechanisms": {
     "action": "keep",
@@ -4702,6 +4702,78 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 [42, 17], Q=[1,0]·K_A=[2,0]·K_B=[0,2]→0.80·0.20, 토큰당 128 KiB·1 GiB·16 GiB, 4 GiB·200 대 50 토큰/s, 32.8B·30.5B·3.3B를 같은 값으로 쓰는지로 판정한다.",
   },
+  "cloud/l2-switching-vlan-stp-lacp": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버를 스위치에 꽂았는데 옆 서버에 닿지 않는 한 장면을 MAC 학습 → VLAN → trunk → STP → 묶음 → 포트 접근 순서로 좁혀 가는 글이다. 절마다 같은 서버 A·B와 VLAN 20을 이어 쓰고 11절의 좁히는 순서가 앞 절 전부를 가리키므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 …0A 1번·…0B 2번·VLAN 20·300초, 태그 4바이트·1~4094·1522바이트, 10.0.10.1·10.0.20.1, 32768·4096, 해시 6·9·14 mod 2와 10G 상한을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/ip-addressing-arp-routing-basics": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "옆 서버는 되는데 다른 망만 안 되는 한 장면을 서버의 판단(마스크, ARP, 게이트웨이)에서 라우터의 판단(경로의 출처, 고르는 순서)으로 이어 가는 글이다. 11절의 좁히는 순서가 앞 절 전부를 번호로 가리키고, 가장 긴 접두 일치의 커널 구현과 패브릭 ECMP 계산은 기존 글로 넘기므로 겹치지 않는다.",
+    sharedGate:
+      "본문·장면·연습문제가 10.0.1.10/24·10.0.1.20·10.0.1.1·192.0.2.10, /26의 64개·4개·62대와 /27의 30대, 10.0.1.70/26·10.0.1.65·10.0.1.100·10.0.1.130, 192.168.1.130 → /25, 관리 거리 1 대 110, 비용 10·10·30을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/firewall-policy-nat-ha": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "443을 허용했는데 접속이 안 되는 한 장면을 통과 판단 → 연결 기억 → 주소 변환 → 좁히기 → 이중화 순서로 푸는 글이다. 8절의 다섯 칸이 앞 절 전부를 가리키고 9절의 열린 연결이 5·6절의 세션 표를 그대로 쓰므로 나누면 같은 사례와 주소를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 198.51.100.7:51000 → 203.0.113.10:443 → 10.0.0.5:8443, 10.0.0.5:40001 → 192.0.2.1:61001, 65,536 − 1,024 = 64,512와 93%, 432,000초·30초·120초, 3 × 1초 + 0.609초 ≈ 3.6초를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/l4-l7-load-balancing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버 한 대를 끊김 없이 빼는 장면과 초록인데 실패하는 장면을 주소 하나 → 검사와 비우기 → 무엇을 보고 나누나 → 고르는 규칙 → 응답의 길 순서로 푸는 글이다. 9절의 좁히기가 3절의 검사 숫자와 같은 서버 세 대를 그대로 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 VIP 203.0.113.20:443, 서버 10.0.1.11~13, 클라이언트 198.51.100.7, 5초 × 3회 = 15초·1,500건·10초·30초, 해시 0~5의 4개 이동 대 2개 이동을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/server-bringup-raid-lvm": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "서버 한 대를 전원 넣기 전부터 서비스 망 직전까지 올린다는 한 질문을 아래층에서 위층으로 따라가는 글이다. 각 절이 앞 절의 결과(원격 입구, 묶인 장치 8TB, 풀)를 이어 쓰므로 나누면 같은 서버를 다시 세워야 하고, 부품·마운트·백업·표류의 깊은 설명은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 4TB × 4 = 16TB, RAID 0·1·5·10·6의 16·4·12·8·8TB, 12TB 읽고 4TB 쓰기·약 7.4시간(가정), 8TB 풀의 50G·100G·2T·남음 5.85T와 +50G를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/ops-automation-partial-failure": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "100대 작업이 37번째에서 멈췄을 때 다시 돌려도 안전한가라는 한 질문을 명령 하나, 대상 하나, 100대, 비밀, 예약, 도구 순으로 넓히는 글이다. 각 절이 같은 스크립트와 같은 100대를 이어 쓰므로 나누면 같은 장면을 다시 세워야 하고, 단계적 배포의 판단과 빌드 과정의 비밀, 설정 표류의 깊은 설명은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 100대와 37번째, 재실행 합계 37·61·2, 재시도 3회와 2초·4초·8초, 30초 × 100대 = 50분과 10대씩 약 5분, 먼저 3대와 실패 5대 초과 멈춤, 5분 주기·7분 실행·2분 겹침, 32바이트 = 256비트·약 43자, 바뀜 3·그대로 97을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/network-device-monitoring-snmp-syslog": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "한 층이 느리다는 신고 하나를 점검 → 카운터 계산 → 값이 오는 길 → 선 긋기 → 평균 아래의 드롭 → 추적 순서로 푸는 글이다. 9절과 12절이 3절의 30%와 같은 포트를 그대로 쓰고 12절의 추적이 앞 절의 네 가지(지난 값, 64비트 카운터, 로그 시각, 설정 백업)를 모두 가리키므로 나누면 같은 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 20억 → 132.5억 바이트 → 900억 비트 → 300 Mbps → 30%, 42.9억 바이트·34초·5.7분·46년, UDP 161·162, <187> = 23 × 8 + 3, 3G − 1G = 2G × 10ms = 2.5 MB − 1 MB = 1.5 MB, 20·22·20·45ms → 2·2·25ms를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/network-fault-isolation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-24",
+    rationale:
+      "'인터넷이 안 된다'는 신고 하나를 범위 → 여섯 칸 → 갈림길 → 연결과 크기 → 도구 → 기록 순서로 푸는 글이다. 3절에서 멈춘 curl의 답이 8절에서 나오고 11절의 기록이 3·8절의 시각과 숫자를 그대로 쓰므로 나누면 같은 사례와 주소를 다시 세워야 한다. 각 칸의 깊은 동작은 기존 글과 자매 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 10.0.10.25/24·10.0.10.1·203.0.113.10·app.example.com, MTU 1500·1400과 MSS 1460·1360, ping -s 1372 통과·1373과 1472 실패, SYN 재전송 1·2·4·8·16·32초와 127초, mtr 중간 60%·목적지 0%를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -4771,10 +4843,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/llm-dataset-engineering-and-cleaning": "646493ec825ff5d6",
   "ai/yarn-rope-extension": "d4e0b2a44eea3a17",
   "ai/agent-approval-and-sandbox": "f2609ca424cd3c92",
-  "gpu/pcie-blackwell-moe-node-build": "80af12ddb7bdf3dd",
+  "gpu/pcie-blackwell-moe-node-build": "3b9fc344652a6edd",
   "ai/tensor-and-pipeline-parallel-inference": "b7c95993450d80e1",
   "ai/mla-kv-replication-and-decode-context-parallel": "f978aedc18c0a70d",
-  "ai/agent-serving-slo-and-capacity": "42d558c61bd1b826",
+  "ai/agent-serving-slo-and-capacity": "864aaaf2229765c5",
   "ai/vector-search-and-ann-indexes": "074b08a4474c7a6d",
   "ai/lexical-retrieval-bm25-inverted-index": "31baaed3b72db969",
   "ai/image-training-stages": "40c348d4922deb00",
@@ -4971,7 +5043,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "semiconductors/bands-and-doping": "7780fb83fe6837ec",
   "ai/agent-failure-modes-and-recovery": "d222d343c332cdae",
   "ai/context-instruction-boundaries": "745d7a65149b54c5",
-  "ai/llm-harness": "a97bb2e408c85d6e",
+  "ai/llm-harness": "0ee81691d252cc76",
   "ai/tool-calling-lifecycle-and-costs": "a6876b25476540fb",
   "blockchain/bft-theory": "d1852fd36088cafb",
   "blockchain/consensus-mechanisms": "29c853703bee3109",
@@ -5401,4 +5473,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/lme-metals-warrants-quality-storage-and-load-out":"677311846d12e8b7",
 "markets/livestock-futures-live-delivery-and-cash-settlement":"46988f61c44a7b62",
 "markets/singapore-derivatives-records-complaints-and-tax-ledger":"aa7750d7eced519b",
+  "cloud/firewall-policy-nat-ha": "b4a7cd897da6ee3d",
+  "cloud/ip-addressing-arp-routing-basics": "8355687ea4a40264",
+  "cloud/l2-switching-vlan-stp-lacp": "242b01fff8d1f102",
+  "cloud/l4-l7-load-balancing": "b512bdfe6d07e62c",
+  "cloud/network-device-monitoring-snmp-syslog": "7b477940652ff565",
+  "cloud/network-fault-isolation": "6a6b446ef15a0815",
+  "cloud/ops-automation-partial-failure": "0059945389a0ae68",
+  "cloud/server-bringup-raid-lvm": "0c28af31313d3dcd",
 };

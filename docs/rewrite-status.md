@@ -5038,3 +5038,9 @@
 - 기존 감사 수정: `audit:topology`의 Viz 수와 `audit:calculations`의 구조 그림 판정 정규식에 `ShortExplainer`를 더함. 기존 글의 결과·fingerprint는 바뀌지 않음.
 - 새 글 `ai/llm-token-big-picture`(ai-llm-serving, KV 캐시 기초 다음): 1분 요약(8장면)과 절마다 장면 묶음(총 11개, 장면 54개). 정수 ID [42, 17](가정), Q=[1,0]·K_A=[2,0]·K_B=[0,2]→0.80·0.20, 토큰당 128 KiB, 4 GiB 두 배치의 200 대 50 토큰/s, Qwen3-32B 32.8B 대 Qwen3-30B-A3B 30.5B·활성 3.3B를 S→B→0→1→2→3→4→5→6→6→7→7→review로 따라간다. 기존 글은 고치지 않고 링크로만 이었다.
 - 근거: Qwen3 두 모델은 공식 config.json·모델 카드를 열어 확인. Llama 3.1 8B 공식 저장소는 로그인·동의가 필요해 공개 사본(unsloth/Llama-3.1-8B)의 config.json으로 확인했고 본문 limits 절에 밝혔다.
+
+# 네트워크와 서버 운영 글 8편 (2026-12-24)
+- 범위: 네트워크·서버 운영 큰 그림 지도(`/cs/cloud/map`)에서 카드로만 정리했던 주제 8개를 글로 썼다. 새 서랍 `cloud-netops`(네트워크·서버 운영)에 실무 단계 넷으로 묶었다.
+- 읽는 순서: `l2-switching-vlan-stp-lacp` → `ip-addressing-arp-routing-basics` → `firewall-policy-nat-ha` → `l4-l7-load-balancing` → `server-bringup-raid-lvm` → `ops-automation-partial-failure` → `network-device-monitoring-snmp-syslog` → `network-fault-isolation`. 여덟 편 모두 뼈대다.
+- 그림은 절마다 `ShortExplainer` 장면 묶음이다. 지도 카드의 더 읽기는 새 글의 해당 절로 이었고, 글 머리에는 지도 배너를 달았다.
+- 지도 카드 보정: 글이 원문을 더 정확히 확인한 네 곳(XFS 줄이기, 전통적 RAID 1+0의 최소 디스크 수, Linux SYN 재시도 약 127초와 reject 방화벽, duplex 불일치의 범위)을 카드에 반영했다.

@@ -645,6 +645,72 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
       },
     ],
   },
+  "cloud-netops": {
+    practiceEntry: {
+      status: "sufficient",
+      note: "스위치에 서버를 꽂고 주소를 넣는 장면에서 시작해, 방화벽·부하 분산 설정, 서버 입고, 여러 대 자동화, 감시와 고장 좁히기까지 모두 실제로 하는 일과 그때 보는 출력으로 씁니다. 큰 그림은 네트워크·서버 운영 지도에 있습니다.",
+    },
+    stages: [
+      {
+        id: "connect-address-route",
+        kind: "practice",
+        title: "꽂고, 나누고, 길을 정한다",
+        question: "서버를 스위치에 꽂고 주소를 넣었는데 일부만 닿을 때 어느 층부터 확인하나?",
+        articles: [
+          backbone(
+            "l2-switching-vlan-stp-lacp",
+            "연결한다: 같은 망 안에서 프레임이 가는 길과 VLAN·루프·링크 묶음을 먼저 세웁니다.",
+          ),
+          backbone(
+            "ip-addressing-arp-routing-basics",
+            "나눈다·길을 정한다: 서브넷 계산과 ARP, 경로표에서 길 하나를 고르는 순서입니다.",
+          ),
+        ],
+      },
+      {
+        id: "filter-balance",
+        kind: "practice",
+        title: "막고, 열고, 나눠 준다",
+        question: "포트를 열었다는데 연결이 안 되거나 서버 여러 대를 주소 하나로 받을 때 무엇을 보나?",
+        articles: [
+          backbone(
+            "firewall-policy-nat-ha",
+            "막고 연다: 정책 순서·연결 기억·주소 변환·이중화를 실제 판정 순서로 읽습니다.",
+          ),
+          branch("l4-l7-load-balancing"),
+        ],
+      },
+      {
+        id: "servers-at-scale",
+        kind: "practice",
+        title: "서버를 올리고 여러 대를 다룬다",
+        question: "새 서버를 서비스에 넣고 같은 작업을 수십 대에 돌릴 때 어디서 사고가 나나?",
+        articles: [
+          backbone(
+            "server-bringup-raid-lvm",
+            "서버를 올린다: 원격 관리·RAID·LVM·첫 보안 설정의 순서와 그 이유입니다.",
+          ),
+          branch("ops-automation-partial-failure"),
+        ],
+      },
+      {
+        id: "watch-isolate",
+        kind: "practice",
+        title: "지켜보고 고장을 좁힌다",
+        question: "평소 무엇을 지켜보고, '안 된다'는 연락이 오면 어떤 순서로 원인을 좁히나?",
+        articles: [
+          backbone(
+            "network-device-monitoring-snmp-syslog",
+            "잰다: 장비 상태를 주기적으로 묻고 이벤트를 모아 선을 넘으면 부르는 법입니다.",
+          ),
+          backbone(
+            "network-fault-isolation",
+            "찾고 고친다: 범위부터 정하고 아래층에서 위층으로 한 칸씩 올라가는 순서입니다.",
+          ),
+        ],
+      },
+    ],
+  },
   "hw-ai-cluster": {
     practiceEntry: {
       status: "sufficient",

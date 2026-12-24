@@ -27,6 +27,12 @@ const cloud: Category = {
       icon: "🐧",
     },
     {
+      slug: "cloud-netops",
+      name: "네트워크·서버 운영",
+      description: "스위치에 꽂고, 주소와 길을 정하고, 방화벽·부하 분산으로 막고 열고, 서버를 올려 여러 대를 자동으로 다루고, 감시하다 고장을 아래층부터 좁히는 실무 순서로 읽습니다.",
+      icon: "🔌",
+    },
+    {
       slug: "cloud-kubernetes",
       name: "Kubernetes 운영",
       description: "Pod 하나가 API에 저장되어 사용자 요청을 받는 전체 경로를 먼저 보고, 배치·자원·상태·스토리지·패킷·변경·운영을 v1.37.1 원문으로 확대합니다.",
