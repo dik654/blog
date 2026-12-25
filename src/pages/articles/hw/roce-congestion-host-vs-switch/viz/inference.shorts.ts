@@ -27,7 +27,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
         highlight: ["a"],
       },
       takeaway: "한 서버 안에서 끝나면 **서버 사이 선**은 필요 없습니다",
-      narration: "모델이 서버 A 한 대에 다 들어가면 요청이 들어오고 응답이 나갈 뿐 서버 사이를 오가는 데이터가 없습니다. 이 경우 RDMA 망은 필요하지 않습니다.",
+      narration: "모델이 서버 A 한 대에 다 들어가면 요청이 들어오고 응답이 나갈 뿐 서버 사이를 오가는 데이터가 없어서, RDMA 망은 필요하지 않습니다.",
       mentions: ["서버 A", "요청"],
     },
     {
@@ -45,7 +45,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
         highlight: ["b"],
       },
       takeaway: "토큰마다 **서버 B**와 중간값을 주고받습니다",
-      narration: "모델의 층을 서버 A와 서버 B에 나눠 두면 토큰 하나를 만들 때마다 중간값이 서버 사이를 건넙니다. 이 전송 시간이 토큰 사이 간격에 그대로 들어옵니다.",
+      narration: "모델의 층을 서버 A와 서버 B에 나눠 두면 토큰 하나를 만들 때마다 중간값이 서버 사이를 건너고, 그 전송 시간은 토큰 사이 간격에 그대로 얹힙니다.",
       mentions: ["서버 A", "서버 B", "중간값"],
     },
     {
@@ -63,7 +63,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
         highlight: ["b"],
       },
       takeaway: "**KV 캐시**가 도착해야 첫 토큰이 나옵니다",
-      narration: "prefill 서버가 긴 입력을 계산해 만든 KV 캐시가 decode 서버에 도착해야 첫 토큰이 나옵니다. 요청 하나의 KV 캐시가 1GB를 넘기도 해서 선이 느리면 첫 토큰이 늦습니다.",
+      narration: "prefill 서버가 긴 입력을 계산해 만든 KV 캐시가 decode 서버에 도착해야 첫 토큰이 나오는데, 요청 하나의 KV 캐시가 1GB를 넘기도 해서 선이 느리면 첫 토큰이 늦어집니다.",
       mentions: ["prefill 서버", "decode 서버", "KV 캐시"],
     },
     {
@@ -82,7 +82,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
         highlight: ["b"],
       },
       takeaway: "전송이 **TCP**로 떨어져도 오류는 안 납니다",
-      narration: "서버 사이에 RDMA 망이 없으면 KV 캐시 전송이 오류 없이 TCP라는 느린 길로 바뀝니다. 그래서 어떤 전송이 실제로 쓰였는지를 직접 확인해야 합니다.",
+      narration: "서버 사이에 RDMA 망이 없으면 KV 캐시 전송이 오류 없이 TCP라는 느린 길로 바뀝니다. 어떤 전송이 실제로 쓰였는지는 직접 확인해야 알 수 있습니다.",
       mentions: ["TCP", "KV 캐시"],
     },
   ],
@@ -108,7 +108,7 @@ export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
         highlight: ["tgr"],
       },
       takeaway: "**처리량 +27.5%**는 동시 요청 100개 지점의 값입니다",
-      narration: "시험대 표에서 동시 요청 100개 지점의 처리량이 InfiniBand보다 27.5% 높게 적혀 있습니다. 같은 표의 다른 지점은 5퍼센트에서 15퍼센트 사이입니다.",
+      narration: "시험대 표에는 동시 요청 100개 지점의 처리량이 InfiniBand보다 27.5% 높게 적혀 있고, 같은 표의 동시 요청 20개 지점은 5퍼센트입니다.",
       mentions: ["시험대", "처리량", "InfiniBand"],
     },
     {
@@ -127,7 +127,7 @@ export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
         highlight: ["itl"],
       },
       takeaway: "**지연 −20.4%**는 동시 요청 50개 지점의 값입니다",
-      narration: "토큰 사이 지연이 20.4% 낮다는 값은 동시 요청 50개 지점에서 나옵니다. 처리량과 지연의 최대치는 서로 다른 지점에서 하나씩 고른 값입니다.",
+      narration: "토큰 사이 지연이 20.4% 낮다는 값은 동시 요청 50개 지점에서 나온 것이어서, 처리량과 지연의 최대치는 서로 다른 지점에서 하나씩 고른 값입니다.",
       mentions: ["지연", "처리량"],
     },
     {
@@ -146,7 +146,7 @@ export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
         highlight: ["page"],
       },
       takeaway: "숫자만 **제품 페이지**로 복사됩니다",
-      narration: "같은 두 숫자가 시험 조건 없이 다른 스위치의 제품 페이지에 다시 나타납니다. 읽는 사람은 그 숫자가 어느 시험대에서 나왔는지 알 수 없습니다.",
+      narration: "같은 두 숫자가 시험 조건 없이 다른 스위치의 제품 페이지에 다시 나타나니, 읽는 사람은 그 숫자가 어느 시험대에서 나왔는지 알 수 없습니다.",
       mentions: ["제품 페이지", "시험대"],
     },
     {
@@ -166,7 +166,7 @@ export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
         highlight: ["big"],
       },
       takeaway: "스위치 하나의 값이 **8천 GPU 도면**에 붙습니다",
-      narration: "서버 2대 시험의 숫자가 8천 GPU 도면 사례에 다시 인용됩니다. 스위치 하나짜리 시험에는 여러 홉의 혼잡과 흐름 충돌이 없어 대규모 혼잡 제어를 검증하지 못합니다.",
+      narration: "서버 2대 시험의 숫자가 8천 GPU 도면 사례에 다시 인용되지만, 스위치 하나짜리 시험에는 여러 홉의 혼잡과 흐름 충돌이 없어 대규모 혼잡 제어를 검증하지 못합니다.",
       mentions: ["8천 GPU 도면"],
     },
     {
@@ -184,7 +184,7 @@ export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
         highlight: ["ttft"],
       },
       takeaway: "**첫 토큰** 시간은 비교 대상이 다섯 지점 모두 낮습니다",
-      narration: "같은 표에서 첫 토큰이 나오기까지의 시간은 동시 요청 다섯 지점 모두 비교 대상인 InfiniBand 쪽이 더 짧습니다. 고른 숫자만 인용하면 이 반대 방향의 값은 빠집니다.",
+      narration: "같은 표에서 첫 토큰이 나오기까지의 시간은 동시 요청 다섯 지점 모두 비교 대상인 InfiniBand 쪽이 더 짧습니다. 고른 숫자만 인용하면 이 반대 방향의 값은 빠져 버립니다.",
       mentions: ["첫 토큰"],
       textOnly: ["InfiniBand"], // 앞 장면의 비교 대상 상자를 이 장면에서는 지우고 narration에서만 한 번 부른다
     },

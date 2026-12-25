@@ -32,7 +32,7 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
       },
       takeaway: "들어오는 400G에서 나가는 100G를 뺀 **300Gbps**가 쌓입니다",
       narration:
-        "송신 4대가 각각 100G로 보내고 큐에서 나가는 선은 100G뿐이라 차이 300Gbps, 37.5KB/µs씩 스위치 큐에 쌓입니다. 왼쪽 세 눈금은 가득 3MB, 멈춤선 2MB, 표시선 500KB입니다.",
+        "송신 4대가 각각 100G로 보내는데 큐에서 나가는 선은 100G뿐이라, 그 차이인 300Gbps, 즉 37.5KB/µs씩 스위치 큐에 쌓입니다. 왼쪽 세 눈금은 가득 3MB, 멈춤선 2MB, 표시선 500KB입니다.",
       mentions: ["송신 4대", "스위치 큐", "37.5KB/µs"],
     },
     {
@@ -47,7 +47,7 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
       },
       takeaway: "500KB ÷ 37.5 = **13.3µs**에 표시가 시작됩니다",
       narration:
-        "500KB를 37.5KB/µs로 나눈 13.3µs 뒤 스위치 큐가 표시선 500KB에 닿고 패킷에 혼잡 표시가 붙기 시작합니다. 멈춤선 2MB까지는 아직 한참 남았습니다.",
+        "500KB를 37.5KB/µs로 나눈 13.3µs 뒤에 스위치 큐가 표시선 500KB에 닿아 패킷에 혼잡 표시가 붙기 시작합니다. 멈춤선 2MB까지는 아직 한참 남았습니다.",
       mentions: ["표시선 500KB", "스위치 큐", "13.3µs"],
     },
     {
@@ -62,7 +62,7 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
       },
       takeaway: "500 + 37.5 × 10 = **875KB**, 멈춤선 2MB 아래입니다",
       narration:
-        "표시를 받은 송신 4대가 10µs 안에 속도를 줄이면 그동안 37.5KB/µs로 375KB만 더 쌓여 큐는 875KB에서 최고점을 찍습니다. 멈춤선 2MB에는 닿지 않아 PFC는 걸리지 않습니다.",
+        "표시를 받은 송신 4대가 10µs 안에 속도를 줄이면 그동안 37.5KB/µs로 375KB만 더 쌓여 큐는 875KB에서 최고점을 찍고, 멈춤선 2MB에는 닿지 않으니 PFC는 걸리지 않습니다.",
       mentions: ["송신 4대", "875KB", "멈춤선 2MB"],
     },
     {
@@ -77,7 +77,7 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
       },
       takeaway: "500 + 37.5 × 50 = **2,375KB**라 PFC가 걸립니다",
       narration:
-        "송신이 50µs 늦게 반응하면 큐는 500KB에서 1,875KB를 더 쌓아 2,375KB가 될 기세이고 그 전에 멈춤선 2MB에서 PFC가 송신 4대를 멈춥니다. ECN은 PFC를 없애지 못하고 늦출 뿐입니다.",
+        "송신이 50µs 늦게 반응하면 큐는 500KB에서 1,875KB를 더 쌓아 2,375KB가 될 기세인데, 그 전에 멈춤선 2MB에서 PFC가 송신 4대를 멈춥니다. ECN은 PFC를 없애지 못하고 늦출 뿐입니다.",
       mentions: ["멈춤선 2MB", "송신 4대", "PFC", "2,375KB"],
     },
     {
@@ -90,7 +90,7 @@ export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
       },
       takeaway: "3,000 ÷ 37.5 = **80µs**, 사람이 끼어들 틈이 없습니다",
       narration:
-        "표시도 멈춤도 없으면 3MB를 37.5KB/µs로 나눈 80µs 만에 스위치 큐가 가득 차고 그 뒤 패킷은 버려집니다. 가득 3MB 눈금보다 낮은 멈춤선 2MB와 표시선 500KB가 그 앞에서 막는 장치입니다.",
+        "표시도 멈춤도 없으면 3MB를 37.5KB/µs로 나눈 80µs 만에 스위치 큐가 가득 차고 그 뒤 패킷은 버려집니다. 가득 3MB 눈금보다 낮게 잡은 멈춤선 2MB와 표시선 500KB가 그 앞에서 막아 주는 장치입니다.",
       mentions: ["스위치 큐", "가득 3MB", "80µs"],
     },
   ],

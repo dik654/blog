@@ -54,7 +54,7 @@ export default function SloWindowBudgetViz() {
   return (
     <VizFrame
       eyebrow="Window budget"
-      title="하루 288칸 중 실패는 2칸까지 담을 수 있습니다"
+      title="하루 288칸 중 실패는 2칸까지만 허용됩니다"
       description="칸 하나가 5분 구간 하나입니다. 한 줄이 2시간(24칸), 위에서 아래로 0시부터 24시까지입니다. 파랑은 P95 TTFT ≤ 1.5초 통과, 주황은 실패, 점선 빈칸은 측정 누락입니다."
       note="칸의 위치는 설명용 배치입니다. 288칸·허용 2칸·10칸 누락은 본문 12~13절의 가정 숫자입니다."
     >

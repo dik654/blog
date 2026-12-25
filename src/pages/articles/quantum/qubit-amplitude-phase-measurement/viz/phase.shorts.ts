@@ -29,7 +29,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["ra", "rb"],
       },
       takeaway: "바로 재면 둘 다 **0과 1이 반반**입니다",
-      narration: "상태 A와 상태 B는 진폭의 크기가 같고 부호만 다릅니다. 바로 측정하면 측정 A와 측정 B 모두 0과 1이 반반으로 나와 구별할 수 없습니다.",
+      narration: "상태 A와 상태 B는 진폭의 크기가 같고 부호만 다릅니다. 바로 재면 측정 A도 측정 B도 0과 1이 반반이라 구별할 수 없습니다.",
       mentions: ["상태 A", "상태 B", "측정 A", "측정 B"],
     },
     {
@@ -43,7 +43,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["ha", "hb"],
       },
       takeaway: "**H 게이트**는 두 진폭을 더하고 뺍니다",
-      narration: "상태 A와 상태 B의 측정 앞에 H 게이트를 넣습니다. H는 두 진폭의 합과 차를 루트 2로 나눠 새 진폭으로 삼는 연산입니다.",
+      narration: "상태 A와 상태 B 모두 측정 앞에 H 게이트를 넣습니다. H는 두 진폭의 합과 차를 루트 2로 나눈 값을 새 진폭으로 삼습니다.",
       mentions: ["H 게이트", "상태 A", "상태 B"],
     },
     {
@@ -57,7 +57,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["ra"],
       },
       takeaway: "A는 H 뒤에 **항상 0**이 나옵니다",
-      narration: "상태 A는 합이 1.41, 차가 0이라 H 게이트 뒤에 0의 진폭만 1로 남습니다. 측정 A는 항상 0입니다.",
+      narration: "상태 A는 합이 1.41이고 차가 0입니다. H 게이트를 지나면 0의 진폭만 1로 남으니 측정 A는 항상 0입니다.",
       mentions: ["상태 A", "H 게이트", "측정 A"],
     },
     {
@@ -71,7 +71,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["rb"],
       },
       takeaway: "B는 H 뒤에 **항상 1**이 나옵니다",
-      narration: "상태 B는 합이 0, 차가 1.41이라 H 게이트 뒤에 1의 진폭만 남습니다. 측정 B는 항상 1입니다.",
+      narration: "상태 B는 합이 0이고 차가 1.41입니다. H 게이트를 지나면 1의 진폭만 남으니 측정 B는 항상 1입니다.",
       mentions: ["상태 B", "H 게이트", "측정 B"],
     },
     {
@@ -84,7 +84,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["end"],
       },
       takeaway: "확률이 같아도 **위상**이 다르면 다른 상태입니다",
-      narration: "같은 확률, 다른 상태입니다. 바로 재면 반반으로 같아도 H 게이트 뒤의 결과가 0과 1로 갈리고, 이 차이를 만든 것이 두 진폭 사이의 각도인 위상입니다.",
+      narration: "같은 확률, 다른 상태입니다. 바로 재면 반반으로 같아도 H 게이트 뒤에는 0과 1로 갈리고, 이 차이를 만든 것이 두 진폭 사이의 각도, 곧 위상입니다.",
       mentions: ["위상", "같은 확률, 다른 상태"],
     },
   ],

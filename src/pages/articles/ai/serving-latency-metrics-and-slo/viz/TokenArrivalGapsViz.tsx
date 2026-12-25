@@ -77,7 +77,7 @@ export default function TokenArrivalGapsViz() {
   return (
     <VizFrame
       eyebrow="Arrival gaps"
-      title="간격 칸의 폭이 기다린 시간이고, 평균과 묶음 수신은 그 칸을 바꿉니다"
+      title="칸의 폭이 곧 기다린 시간이라, 평균으로 펴거나 묶어서 받으면 칸이 달라집니다"
       description="가로축은 첫 토큰이 도착한 뒤 지난 ms입니다. 점은 수신 이벤트, 점 아래 숫자는 그 이벤트에 든 토큰 수, 점 사이 칸은 관측한 간격입니다."
       note="도착 시각은 본문 3절의 설명용 가정입니다. 묶음 수신은 10절의 1·1.040·1.327초 사례와 같습니다."
     >

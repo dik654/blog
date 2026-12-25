@@ -13,62 +13,62 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 같은 RoCE 이야기인데 한쪽은 스위치에서 켜라, 한쪽은 스위치는 몰라도 된다고 합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 같은 RoCE 얘기인데 왜 한쪽은 스위치를 만지라 하고 한쪽은 몰라도 된다 할까</h2>
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            GPU 서버를 이더넷으로 잇는 방법을 조사하다가 RoCE 글 두 편을 나란히 읽었다고 해 봅시다(설명용으로 구성한 가정 장면입니다). 한 편은 스위치에서 PFC와 ECN을 켜 무손실 이더넷을 만들라고 하고, 다른 편은 스위치는 이 방식의 존재를 몰라도 되고 서버의 전송 계층만 바꾸면 된다고 합니다.
+            GPU 서버를 이더넷으로 잇는 방법을 찾다가 RoCE 글 두 편을 나란히 읽었다고 해 봅시다(설명용으로 구성한 가정 장면입니다). 한 편은 스위치에서 PFC와 ECN을 켜 무손실 이더넷을 만들라는데, 다른 편은 스위치가 이 방식을 몰라도 서버의 전송 계층만 바꾸면 된다고 합니다.
           </p>
           <p className="leading-7">
-            두 글은 같은 문제를 풉니다. 여러 서버가 한 곳으로 한꺼번에 보내 스위치 버퍼가 차면 누군가 움직여야 하는데, 한쪽은 스위치가 앞 링크를 멈추게 하고 다른 쪽은 보내는 서버가 알아서 덜 보내게 합니다. 이 글의 질문은 그 누군가가 누구냐입니다.
+            두 글이 풀려는 문제는 같습니다. 여러 서버가 한곳으로 한꺼번에 보내 스위치 버퍼가 차면 누군가는 움직여야 하는데, 한쪽은 스위치가 앞 링크를 멈추게 하고 다른 쪽은 보내는 서버가 알아서 덜 보내게 합니다. 결국 따져 볼 것은 그 누군가가 누구냐입니다.
           </p>
           <p className="leading-7">
-            이 글은 RDMA 연산 하나를 끝까지 따라간 <Link to="/cs/gpu/rdma-roce">RDMA · RoCE 글</Link>을 읽었다고 가정합니다. 스위치와 InfiniBand의 배치는 <Link to="/cs/gpu/hw-network">서버 네트워크 글</Link>에, 집합 통신의 측정은 <Link to="/cs/gpu/gpu-collective-network">GPU 집합 통신 글</Link>에 있습니다.
+            RDMA 연산 하나를 끝까지 따라간 <Link to="/cs/gpu/rdma-roce">RDMA · RoCE 글</Link>을 읽었다면 바로 이어 읽을 수 있습니다. 스위치와 InfiniBand가 어떻게 놓이는지는 <Link to="/cs/gpu/hw-network">서버 네트워크 글</Link>에, 집합 통신을 어떻게 재는지는 <Link to="/cs/gpu/gpu-collective-network">GPU 집합 통신 글</Link>에 있습니다.
           </p>
         </div>
         <ShortExplainer spec={ROCE_WHO_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림의 갈래가 곧 이 글의 읽는 순서입니다. 스위치가 멈추는 방법(PFC)은 4절, 표시를 받고 서버가 줄이는 방법(ECN과 DCQCN)은 5절, 멈춤이 번져 생기는 사고는 6절이고, 스위치 도움 없이 서버만 쓰는 방법은 7절에서 두 사례로 봅니다.
+            갈래마다 한 절씩 봅니다. 4절은 스위치가 멈추는 방법(PFC), 5절은 표시를 받은 서버가 줄이는 방법(ECN과 DCQCN), 6절은 멈춤이 번져 터진 사고, 7절은 스위치 도움 없이 서버만 쓰는 방법입니다.
           </p>
           <p className="leading-7">
-            혼잡 신호가 표시인지 지연인지 스위치 내부 측정값인지, 손실을 견디는 전송이 어떻게 순서 뒤섞임을 받는지는 짝글 <Link to="/cs/gpu/rdma-congestion-signals">혼잡 신호는 무엇인가</Link>가 다룹니다. 이 글은 누가 움직이느냐를 가르고, 마지막 두 절에서 이것이 추론과 공급자 수치에 어떻게 이어지는지 봅니다.
+            혼잡 신호를 무엇으로 삼을지(표시, 지연, 스위치 내부 측정값)와 손실을 견디는 전송이 순서가 뒤섞여도 어떻게 버티는지는 짝글 <Link to="/cs/gpu/rdma-congestion-signals">혼잡 신호는 무엇인가</Link>에서 다룹니다. 여기서는 누가 움직이느냐만 가르고, 8절과 9절에서 그 선택이 추론과 공급자 수치에 어떻게 닿는지 봅니다.
           </p>
           <p className="leading-7">
-            읽은 범위에서 한 클라우드 사업자의 RoCE 글은 대규모 학습을 다루고 추론과 직접 잇지 않습니다. 추론이 빨라진다는 수치는 한 스위치 공급자가 서버 2대로 잰 자체 측정이어서, 이 글은 둘을 섞지 않고 각각 누가 주장하는지를 붙여 읽습니다.
+            읽은 범위에서 한 클라우드 사업자의 RoCE 글은 대규모 학습을 다루고 추론과는 직접 잇지 않습니다. 추론이 빨라진다는 수치는 한 스위치 공급자가 서버 2대로 잰 자체 측정이라, 둘을 섞지 않고 누가 주장하는지를 하나씩 붙여 읽겠습니다.
           </p>
         </div>
         <ContentBoundary article="roce-congestion-host-vs-switch" />
       </section>
 
       <section id="incast" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 서버 넷이 서버 하나에게 보내면 스위치 버퍼가 먼저 찹니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 서버 넷이 하나에게 보내면 스위치 버퍼부터 찹니다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            여러 송신자가 같은 순간 한 수신자로 보내는 모양을 incast(다대일 쏠림)라고 합니다. 집합 통신에서 여러 랭크가 한 랭크로 결과를 모으는 때나, 한 노드가 여러 노드에서 데이터를 한꺼번에 읽어 가는 때가 이 모양이고, 수신자 쪽 선 하나가 병목이 됩니다.
+            여러 송신자가 같은 순간 한 수신자에게 보내는 모양을 incast(다대일 쏠림)라고 부릅니다. 집합 통신에서 여러 랭크가 한 랭크로 결과를 모을 때, 또는 한 노드가 여러 노드의 데이터를 한꺼번에 읽어 갈 때가 그렇고, 병목은 수신자 쪽 선 하나입니다.
           </p>
           <p className="leading-7">
-            스위치는 들어온 패킷을 나가는 포트의 큐에 쌓았다가 내보냅니다. 들어오는 속도 합이 나가는 속도보다 크면 큐가 늘고, 큐는 한정된 메모리라 어느 순간 넘칩니다. 일반 TCP 망에서는 넘친 패킷을 버리고 송신자가 다시 보내면 그만이었습니다.
+            스위치는 들어온 패킷을 나가는 포트의 큐에 쌓았다가 내보내는데, 들어오는 속도의 합이 나가는 속도보다 크면 큐가 늘다가 한정된 메모리를 넘칩니다. 일반 TCP 망이라면 넘친 패킷은 버리고 송신자가 다시 보내면 그만이었습니다.
           </p>
           <p className="leading-7">
-            RDMA NIC는 이 재전송에 약합니다. RoCEv2는 InfiniBand의 전송 계층을 거의 그대로 가져왔고, 그 계층은 손실이 없고 순서가 맞는 망을 전제합니다. 패킷 하나가 빠지면 수신 NIC가 순서가 어긋났다고 알리고, 송신 NIC는 빠진 지점부터 뒤의 패킷을 모두 다시 보냅니다(go-back-N).
+            그런데 RDMA NIC는 이 재전송에 약합니다. RoCEv2가 InfiniBand의 전송 계층을 거의 그대로 가져왔고, 그 계층은 손실 없이 순서가 맞는 망을 전제하기 때문입니다. 패킷 하나가 빠지면 수신 NIC가 순서가 어긋났다고 알리고, 송신 NIC는 빠진 지점부터 뒤의 패킷을 모두 다시 보냅니다(go-back-N).
           </p>
           <p className="leading-7">
-            그래서 손실을 막는 쪽으로 설계가 기울었습니다. 선택지는 셋입니다. 버퍼를 키우는 것은 한계가 있고, 넘치기 전에 앞 링크를 멈추는 것이 PFC이며, 넘치기 전에 송신자가 스스로 줄이는 것이 ECN과 DCQCN입니다. 실제 망은 둘을 겹쳐 씁니다.
+            그래서 설계는 손실을 막는 쪽으로 기울었습니다. 버퍼를 키우는 길은 금방 한계에 부딪힙니다. 그래서 넘치기 전에 앞 링크를 멈추는 PFC와 송신자가 스스로 줄이는 ECN·DCQCN이 쓰이고, 실제 망은 이 둘을 겹쳐 씁니다.
           </p>
           <p className="leading-7">
-            네 번째 길도 있습니다. 손실이 나도 괜찮도록 NIC의 재전송을 고치는 것인데, 이 글은 7절에서 짧게만 다루고 신호와 전송의 세부는 짝글로 넘깁니다. 먼저 숫자 하나로 버퍼가 얼마나 빨리 차는지 확인합니다.
+            손실이 나도 괜찮도록 NIC의 재전송을 고치는 네 번째 길도 있지만, 7절에서 짧게만 보고 신호와 전송의 세부는 짝글에 맡깁니다. 우선 버퍼가 얼마나 빨리 차는지부터 숫자 하나로 확인해 볼까요?
           </p>
         </div>
       </section>
 
       <section id="worked-example" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 숫자로 따라가기: 300Gbps가 쌓이면 버퍼는 80µs에 찹니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 숫자로 따라가기: 300Gbps가 쌓이면 버퍼는 80µs 만에 찹니다</h2>
         <div className={PROSE}>
           <p className="text-lg leading-8">
             100G 링크로 연결된 보내는 서버 4대가 모두 최대 속도로 받는 서버 1대에게 보내면 포트 큐는 얼마나 빨리 차고, ECN과 PFC는 각각 언제 걸릴까요?
           </p>
           <p className="leading-7">
-            아래 값은 모두 설명용 가정입니다. 포트 큐 3MB, 멈춤선(PFC가 걸리는 길이) 2MB, 표시 시작선(ECN이 붙기 시작하는 길이) 500KB, 멈춤 요청이 상대에게 닿아 효과가 나기까지 2µs로 놓았습니다.
+            값은 모두 설명용 가정으로, 포트 큐는 3MB, 멈춤선(PFC가 걸리는 길이)은 2MB, 표시 시작선(ECN이 붙기 시작하는 길이)은 500KB, 멈춤 요청이 상대에게 닿아 효과가 나기까지는 2µs로 놓았습니다.
           </p>
         </div>
         <ShortExplainer spec={ROCE_QUEUE_LADDER_SHORT} />
@@ -128,7 +128,7 @@ export default function Opening() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            이 계산이 이 글 전체의 척도입니다. 4절은 멈춤선과 여유 버퍼, 5절은 표시선과 반응 시간, 6절은 이 멈춤이 한 포트에서 끝나지 않고 번질 때를 다룹니다.
+            이 숫자를 앞으로의 기준으로 삼습니다. 4절에서는 멈춤선과 여유 버퍼를, 5절에서는 표시선과 반응 시간을 이 숫자로 가늠하고, 6절에서는 멈춤이 한 포트에서 끝나지 않고 번질 때 무슨 일이 생기는지 봅니다.
           </p>
         </div>
       </section>

@@ -21,7 +21,7 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
     {
       label: "쏠림",
       title: "서버 넷이 한 서버에게 보냅니다",
-      subtitle: "나가는 선은 하나뿐입니다",
+      subtitle: "나가는 선은 하나뿐",
       diagram: {
         nodes: [SEND("넷이 동시에"), SW("버퍼가 참", "warn"), RECV("선 하나로 받음")],
         edges: [{ from: "send", to: "sw", label: "넷" }, { from: "sw", to: "recv", label: "하나" }],
@@ -29,7 +29,7 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
         highlight: ["sw"],
       },
       takeaway: "나가는 선 하나에 몰려 **스위치 버퍼**가 찹니다",
-      narration: "보내는 서버 넷이 동시에 받는 서버 하나에게 보내면 스위치에서 받는 서버로 나가는 선은 하나뿐입니다. 들어오는 양이 나가는 양보다 커서 스위치 버퍼가 차오릅니다.",
+      narration: "보내는 서버 넷이 동시에 받는 서버 하나에게 보내는데 스위치에서 받는 서버로 나가는 선은 하나뿐이라, 들어오는 양이 나가는 양을 앞지르며 스위치 버퍼가 차오릅니다.",
       mentions: ["보내는 서버", "스위치", "받는 서버"],
     },
     {
@@ -43,7 +43,7 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
         highlight: ["send"],
       },
       takeaway: "버퍼가 넘치기 전에 **스위치**가 앞 링크를 멈춥니다",
-      narration: "스위치는 버퍼가 임계값을 넘으면 보내는 서버 쪽 링크에 멈추라는 요청을 보냅니다. 보내는 서버는 요청이 풀릴 때까지 아무것도 보내지 못합니다.",
+      narration: "버퍼가 임계값을 넘으면 스위치가 보내는 서버 쪽 링크에 멈추라는 요청을 보내고, 보내는 서버는 요청이 풀릴 때까지 아무것도 보내지 못합니다.",
       mentions: ["스위치", "보내는 서버"],
     },
     {
@@ -60,7 +60,7 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
         highlight: ["recv"],
       },
       takeaway: "**받는 서버**의 쪽지로 보내는 서버가 줄입니다",
-      narration: "스위치는 멈추지 않고 지나가는 패킷에 표시만 합니다. 받는 서버가 그 표시를 보고 보내는 서버에게 쪽지를 돌려주면, 보내는 서버가 스스로 속도를 줄입니다.",
+      narration: "스위치는 멈추지 않고 지나가는 패킷에 표시만 남깁니다. 그 표시를 본 받는 서버가 보내는 서버에게 쪽지를 돌려주면 보내는 서버가 스스로 속도를 줄입니다.",
       mentions: ["스위치", "받는 서버", "보내는 서버", "쪽지", "표시"],
     },
     {
@@ -75,7 +75,7 @@ export const ROCE_WHO_SHORT: ShortExplainerSpec = {
         highlight: ["send"],
       },
       takeaway: "**왕복 시간**이 늘면 서버가 스위치 없이 줄입니다",
-      narration: "스위치는 표시도 멈춤도 하지 않고 그냥 전달합니다. 보내는 서버가 확인이 돌아오는 왕복 시간을 재고, 그 시간이 늘어나면 스스로 속도를 줄입니다.",
+      narration: "스위치는 표시도 멈춤도 없이 그냥 전달합니다. 보내는 서버가 확인이 돌아오는 왕복 시간을 재다가 시간이 늘어나면 스스로 속도를 줄입니다.",
       mentions: ["스위치", "보내는 서버", "왕복 시간", "확인"],
     },
   ],
@@ -94,7 +94,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
     {
       label: "큐 증가",
       title: "큐가 표시 시작선을 넘습니다",
-      subtitle: "아직 멈춤 선보다 한참 아래입니다",
+      subtitle: "멈춤 선까지는 아직 한참",
       diagram: {
         nodes: [NSEND("100G로 보냄"), QUEUE("500KB 넘음", "warn"), NRECV("받는 중")],
         edges: [{ from: "nsend", to: "queue" }, { from: "queue", to: "nrecv" }],
@@ -102,7 +102,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
         highlight: ["queue"],
       },
       takeaway: "**스위치 큐**가 500KB를 넘으면 표시가 시작됩니다",
-      narration: "보내는 NIC가 100G로 보내는 동안 스위치 큐가 쌓여 표시를 시작하는 500KB를 넘습니다. 가정으로 둔 멈춤 선은 2MB라 아직 한참 아래입니다.",
+      narration: "보내는 NIC가 100G로 보내는 동안 스위치 큐가 쌓여 표시를 시작하는 500KB를 넘습니다. 가정으로 둔 멈춤 선은 2MB라서 아직 한참 멉니다.",
       mentions: ["보내는 NIC", "스위치 큐"],
     },
     {
@@ -116,7 +116,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
         highlight: ["nrecv"],
       },
       takeaway: "큐가 길수록 **표시**가 더 자주 붙습니다",
-      narration: "스위치 큐는 패킷을 버리지 않고 큐 길이에 비례하는 확률로 표시를 남긴 채 받는 NIC에게 넘깁니다. 받는 NIC는 표시된 패킷이 왔다는 것을 압니다.",
+      narration: "스위치 큐는 패킷을 버리지 않고, 큐 길이에 비례하는 확률로 표시를 남긴 채 받는 NIC에게 넘깁니다. 받는 NIC는 표시된 패킷이 도착한 것으로 혼잡을 알아챕니다.",
       mentions: ["스위치 큐", "받는 NIC", "표시"],
     },
     {
@@ -130,7 +130,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
         highlight: ["nrecv"],
       },
       takeaway: "**받는 NIC**가 보내는 NIC에게 쪽지를 돌려줍니다",
-      narration: "받는 NIC는 표시된 패킷을 보면 보내는 NIC에게 쪽지를 돌려보냅니다. 이 쪽지는 혼잡할 때만 오고, 한 흐름에 너무 자주 가지 않게 간격을 둡니다.",
+      narration: "받는 NIC는 표시된 패킷을 보면 보내는 NIC에게 쪽지를 돌려보냅니다. 쪽지는 혼잡할 때만 가고, 한 흐름에 너무 자주 가지 않게 간격을 둡니다.",
       mentions: ["받는 NIC", "보내는 NIC", "쪽지"],
     },
     {
@@ -145,7 +145,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
         highlight: ["nsend"],
       },
       takeaway: "**표시선 < 멈춤선**이어야 감속이 먼저입니다",
-      narration: "쪽지를 받은 보내는 NIC가 속도를 절반으로 줄이고, 쪽지가 끊기면 천천히 되올립니다. 이 감속이 멈춤 선에 닿기 전에 끝나려면 표시선 < 멈춤선 순서여야 합니다.",
+      narration: "쪽지를 받은 보내는 NIC는 속도를 절반으로 줄였다가 쪽지가 끊기면 천천히 되올립니다. 이 감속이 멈춤 선에 닿기 전에 끝나려면 표시선 < 멈춤선 순서여야 합니다.",
       mentions: ["보내는 NIC", "표시선 < 멈춤선"],
     },
   ],
@@ -160,7 +160,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
     {
       label: "연발",
       title: "고장 난 NIC가 멈춰 달라고 계속 보냅니다",
-      subtitle: "받지도 못하면서 멈춤 요청만 나갑니다",
+      subtitle: "받지도 못하면서 멈춤 요청만 보냅니다",
       diagram: {
         nodes: [
           { id: "bad", label: "고장 NIC", role: "멈춤 요청 연발", x: C[0], y: R[0], tone: "warn" },
@@ -172,7 +172,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["bad"],
       },
       takeaway: "고장 NIC가 **멈춤 요청**을 끝없이 보냅니다",
-      narration: "수신 파이프라인이 멈춘 고장 NIC가 연결된 ToR 스위치에게 멈춤 요청을 끝없이 보냅니다. 서버 쪽 포트는 보낼 수 없어 큐가 비지 않습니다.",
+      narration: "수신 파이프라인이 멈춘 고장 NIC가 연결된 ToR 스위치에게 멈춤 요청을 끝없이 보내니, 서버 쪽 포트는 보낼 수가 없어 큐가 비지 않습니다.",
       mentions: ["고장 NIC", "ToR 스위치", "멈춤 요청"],
     },
     {
@@ -190,7 +190,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["spine"],
       },
       takeaway: "멈춤이 **상위 스위치**까지 거슬러 올라갑니다",
-      narration: "ToR 스위치의 큐가 차면 이번에는 ToR 스위치가 상위 스위치에게 멈춰 달라고 요청합니다. 멈춤이 홉마다 한 칸씩 위로 번집니다.",
+      narration: "ToR 스위치의 큐가 차면 이번에는 ToR 스위치가 상위 스위치에게 멈춰 달라고 요청하고, 그렇게 멈춤이 홉마다 한 칸씩 위로 번집니다.",
       mentions: ["ToR 스위치", "상위 스위치"],
     },
     {
@@ -209,7 +209,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["tor2"],
       },
       takeaway: "**다른 ToR**의 흐름까지 같은 멈춤에 걸립니다",
-      narration: "상위 스위치가 멈추면 그 스위치를 지나는 다른 ToR의 흐름도 함께 멈춥니다. 고장 NIC와 아무 관계가 없는 서버가 영향을 받기 시작합니다.",
+      narration: "상위 스위치가 멈추면 그 스위치를 지나는 다른 ToR의 흐름도 함께 멈추어, 고장 NIC와 아무 관계가 없는 서버까지 영향을 받기 시작합니다.",
       mentions: ["다른 ToR", "상위 스위치"],
     },
     {
@@ -228,7 +228,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["victim"],
       },
       takeaway: "고장과 **무관한 서버**까지 통신이 굳습니다",
-      narration: "다른 ToR에 달린 무관한 서버의 통신도 멈춤 때문에 진행하지 못합니다. 원인은 NIC 한 장인데 증상은 여러 랙의 정지로 나타납니다.",
+      narration: "다른 ToR에 달린 무관한 서버의 통신도 멈춤 때문에 진행하지 못합니다. 원인은 NIC 한 장인데 증상은 여러 랙이 멈춰 버리는 모습으로 나타납니다.",
       mentions: ["무관한 서버", "다른 ToR"],
     },
     {
@@ -248,7 +248,7 @@ export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["tor"],
       },
       takeaway: "**감시 장치**가 그 포트만 끊으면 나머지가 흐릅니다",
-      narration: "ToR 스위치의 감시 장치는 큐가 안 빠지는데 멈춤 요청이 계속 들어오는 포트를 찾아 그 포트의 무손실 동작만 끕니다. 나머지 흐름은 다시 흐르고, 고장 NIC는 수리 대상이 됩니다.",
+      narration: "ToR 스위치의 감시 장치가 큐는 안 빠지는데 멈춤 요청만 계속 들어오는 포트를 찾아 그 포트의 무손실 동작만 끕니다. 나머지 흐름은 다시 흐르고 고장 NIC는 수리 대상이 됩니다.",
       mentions: ["ToR 스위치", "감시 장치", "고장 NIC"],
     },
   ],

@@ -21,10 +21,10 @@ export default function Closing() {
   return (
     <>
       <section id="sources" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 확인한 것과 확인하지 못한 것</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 어디까지 확인했나</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            본문의 큐 길이와 시각(3절)은 설명을 위해 구성한 가정이고 측정값이 아닙니다. 논문이 보고한 값은 저자 평가로, 공급자와 사업자가 낸 값은 누가 주장하는지를 붙여 적었고, 그 가운데 표에서 계산되는 값은 계산식을 보였습니다. 아래 앞 네 건은 이번에 직접 열어 확인했고 나머지는 사전 조사에서 본문을 읽은 것입니다.
+            본문의 큐 길이와 시각(3절)은 설명하려고 구성한 가정일 뿐 측정값이 아닙니다. 논문이 보고한 값은 저자 평가라고 적었습니다. 공급자와 사업자가 낸 값에는 누가 주장하는지를 붙였고, 그중 표에서 계산되는 값은 계산식까지 보였습니다. 아래 목록에서 앞 네 건은 이번에 직접 열어 확인했고 나머지는 사전 조사에서 본문을 읽은 것입니다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -49,7 +49,7 @@ export default function Closing() {
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과는 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
             송신자가 4대에서 8대로 늘면 큐는 마이크로초당 몇 KB씩 늘고 표시 시작선 500KB에는 언제 닿을까요? (답: 8 × 100G − 100G = 700Gbps = 87.5KB/µs, 500 ÷ 87.5 ≈ 5.7µs, 3절)

@@ -23,7 +23,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
       subtitle: "재면 확정되는 두 점",
       diagram: { nodes: [N("accent"), S("accent"), { id: "lat", label: "위도", role: "0과 1의 확률 비율", x: C[0], y: R[1], w: 284, tone: "muted" }], edges: [], highlight: ["n", "s"] },
       takeaway: "**북극**은 항상 0, **남극**은 항상 1입니다",
-      narration: "구의 북극은 0이 확정되는 상태이고 남극은 1이 확정되는 상태입니다. 위도가 0과 1의 확률 비율을 정합니다. 위도는 북극에서 내려온 각입니다.",
+      narration: "북극은 0이 확정되는 상태이고 남극은 1이 확정되는 상태입니다. 그 사이의 위도, 곧 북극에서 내려온 각이 0과 1의 확률 비율을 정합니다.",
       mentions: ["북극", "남극", "위도"],
     },
     {
@@ -36,7 +36,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
         highlight: ["p", "m"],
       },
       takeaway: "적도 **+**와 **−**는 확률이 같고 위치는 정반대입니다",
-      narration: "적도 위의 점은 0과 1이 반반입니다. 경도가 위상을 정하므로 앞쪽 적도 +와 뒤쪽 적도 −는 확률이 같아도 구 위에서 정반대 점입니다.",
+      narration: "적도 위의 점은 0과 1이 반반입니다. 위상은 경도가 정하므로, 앞쪽 적도 +와 뒤쪽 적도 −는 확률이 같아도 구 위에서 정반대 점입니다.",
       mentions: ["적도 +", "적도 −"],
     },
     {
@@ -51,7 +51,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
         highlight: ["n", "s"],
       },
       takeaway: "**X 게이트**는 북극과 남극을 맞바꿉니다",
-      narration: "X 게이트는 구를 가로축 둘레로 반 바퀴 돌려 북극과 남극을 맞바꿉니다. 0과 1이 뒤바뀌고 가로축 위에 있는 적도의 두 점은 움직이지 않습니다.",
+      narration: "X 게이트는 구를 가로축 둘레로 반 바퀴 돌려 북극과 남극을 맞바꿉니다. 0과 1이 뒤바뀌지만 가로축 위에 있는 적도의 두 점은 그대로입니다.",
       mentions: ["X", "북극", "남극"],
     },
     {
@@ -66,7 +66,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
         highlight: ["p", "m"],
       },
       takeaway: "**Z 게이트**는 적도 +와 −를 맞바꿉니다",
-      narration: "Z 게이트는 세로축 둘레로 반 바퀴를 돌려 경도만 180도 바꿉니다. 적도 +와 적도 −가 맞바뀌고 북극과 남극은 움직이지 않으니, 바로 재서는 보이지 않는 변화입니다.",
+      narration: "Z 게이트는 세로축 둘레로 반 바퀴 돌려 경도만 180도 바꿉니다. 적도 +와 적도 −는 맞바뀌고 북극과 남극은 그대로라서, 바로 재서는 보이지 않는 변화입니다.",
       mentions: ["Z", "적도 +", "적도 −"],
     },
     {
@@ -82,7 +82,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
         highlight: ["meas", "prob"],
       },
       takeaway: "**측정**은 고른 축 위의 높이로 확률을 정합니다",
-      narration: "측정은 축 하나를 골라 화살표 끝이 그 축에서 얼마나 높은지 읽습니다. 높이가 1이면 확률 1, 0이면 반반이라 적도는 어느 극으로도 반반입니다.",
+      narration: "측정은 축 하나를 골라 화살표 끝이 그 축에서 얼마나 높은지 읽습니다. 높이가 1이면 확률 1이고 0이면 반반이라, 적도의 점은 어느 극으로 재도 반반입니다.",
       mentions: ["측정", "확률"],
     },
   ],

@@ -106,7 +106,7 @@ export default function PercentileDefinitionViz() {
   return (
     <LatencySceneShell
       eyebrow="Percentile 정의"
-      title="같은 정렬 표본에서 두 정의가 읽는 자리가 다릅니다"
+      title="같은 정렬 표본인데 두 정의가 읽는 자리는 다릅니다"
       description="칸 하나가 정렬한 표본 하나입니다(20개 표본의 같은 0초 18개는 한 칸으로 묶음). 위 줄은 1부터 센 순위, 가운데는 값(초, 100개 표본은 TTFT), 아래 줄은 프로그램 배열처럼 0부터 센 위치입니다."
       note="100개 표본과 20개 표본은 모두 본문 9절의 설명용 가정입니다."
       ariaLabel="nearest-rank와 선형 보간 percentile 비교"

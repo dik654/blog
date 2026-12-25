@@ -30,7 +30,7 @@ export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["recv"],
       },
       takeaway: "PFC는 **일단 보내고** 넘칠 것 같을 때 막습니다",
-      narration: "PFC를 쓰는 이더넷에서 송신 NIC는 받는 쪽 버퍼에 자리가 있는지 묻지 않고 보냅니다. 받는 쪽 버퍼는 차오르다가 멈춤선에 닿을 때 반응합니다.",
+      narration: "PFC를 쓰는 이더넷에서 송신 NIC는 받는 쪽 버퍼에 자리가 있는지 묻지 않고 보내고, 받는 쪽 버퍼는 차오르다가 멈춤선에 닿고서야 반응합니다.",
       mentions: ["송신 NIC", "받는 쪽 버퍼"],
     },
     {
@@ -44,7 +44,7 @@ export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["flight", "spare"],
       },
       takeaway: "닿는 동안 오는 패킷을 **여유 버퍼**가 받아 냅니다",
-      narration: "받는 쪽 버퍼가 멈춤선을 넘어 멈추라는 요청을 보내도 이미 길 위의 패킷은 그대로 도착합니다. 이 패킷이 넘치지 않게 여유 버퍼 100KB를 따로 남겨 둡니다.",
+      narration: "받는 쪽 버퍼가 멈춤선을 넘어 멈추라는 요청을 보내도 이미 길 위의 패킷은 그대로 도착하므로, 그 패킷이 넘치지 않게 여유 버퍼 100KB를 따로 남겨 둡니다.",
       mentions: ["길 위의 패킷", "여유 버퍼", "멈춤선"],
     },
     {
@@ -58,7 +58,7 @@ export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["recv"],
       },
       takeaway: "받는 쪽이 **빈 자리 4칸**을 먼저 알려 줍니다",
-      narration: "InfiniBand의 링크 계층에서는 받는 쪽 버퍼가 비워 둔 자리의 수를 크레딧으로 먼저 송신 NIC에 알립니다. 송신은 그 알림을 받기 전에는 보내지 않습니다.",
+      narration: "InfiniBand의 링크 계층에서는 받는 쪽 버퍼가 비워 둔 자리의 수를 크레딧으로 먼저 송신 NIC에 알리고, 송신은 그 알림을 받기 전에는 보내지 않습니다.",
       mentions: ["송신 NIC", "받는 쪽 버퍼", "크레딧"],
     },
     {
@@ -76,7 +76,7 @@ export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["send"],
       },
       takeaway: "보낸 만큼 **자리**가 이미 있어 넘칠 일이 없습니다",
-      narration: "송신 NIC는 크레딧으로 받은 4칸만큼만 데이터를 내보냅니다. 받는 쪽 버퍼에는 그 패킷이 들어올 자리가 이미 비어 있으므로 도착해도 넘치지 않습니다.",
+      narration: "송신 NIC가 크레딧으로 받은 4칸만큼만 데이터를 내보내면 받는 쪽 버퍼에는 그 패킷이 들어올 자리가 이미 비어 있어, 도착해도 넘치지 않습니다.",
       mentions: ["송신 NIC", "받는 쪽 버퍼", "데이터"],
     },
     {
@@ -89,7 +89,7 @@ export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
         highlight: ["send"],
       },
       takeaway: "**크레딧 0**이면 송신이 스스로 멈춰 서 있습니다",
-      narration: "받는 쪽 버퍼가 꽉 차서 새 크레딧이 없으면 송신 NIC는 아무것도 보내지 않고 기다립니다. 정지 신호가 오갈 필요가 없어 여유 버퍼도 필요하지 않습니다.",
+      narration: "받는 쪽 버퍼가 꽉 차서 새 크레딧이 없으면 송신 NIC는 아무것도 보내지 않고 기다립니다. 정지 신호가 오갈 일이 없으니 여유 버퍼도 필요하지 않습니다.",
       mentions: ["송신 NIC", "받는 쪽 버퍼", "크레딧 0"],
       // 여유 버퍼는 2번 장면의 상자이고, 여기서는 "필요 없다"는 부정으로만 부른다.
       textOnly: ["여유 버퍼"],

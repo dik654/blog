@@ -12,56 +12,56 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 바로 재면 똑같은 두 상태가 있습니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 바로 재면 똑같은 두 상태</h2>
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            양자 프로그래밍 도구로 회로 두 개를 만들어 각각 큐비트 하나를 준비하고 바로 측정했다고 해 봅시다(설명용으로 구성한 사례입니다). 두 회로 모두 100번 돌리면 0이 50번 안팎, 1이 50번 안팎 나옵니다.
+            양자 프로그래밍 도구로 회로 두 개를 만들어 각각 큐비트 하나를 준비하고 바로 측정한다고 해 봅시다(설명용으로 구성한 사례입니다). 100번씩 돌리면 두 회로 모두 0이 50번 안팎, 1이 50번 안팎 나옵니다.
           </p>
           <p className="leading-7">
-            그런데 상태를 출력해 보면 숫자가 다릅니다. 한쪽은 (+0.71, +0.71)이고 다른 쪽은 (+0.71, −0.71)입니다. 측정 결과가 같은데 상태가 다르다면 그 차이는 어디에 쓰이는 걸까요.
+            그런데 상태를 출력해 보면 한쪽은 (+0.71, +0.71)이고 다른 쪽은 (+0.71, −0.71)입니다. 결과가 같은데 상태가 다르다면, 그 차이는 어디에 쓰이는 걸까요?
           </p>
           <p className="leading-7">
-            그림은 측정 앞에 H 게이트라는 연산을 하나 끼워 보는 실험입니다. H 게이트는 두 숫자의 합과 차를 새 숫자로 삼는 연산이고, 정확한 식은 3절에서 계산합니다. 먼저 결과만 따라가 보세요.
+            차이를 드러내려면 측정 앞에 H 게이트라는 연산을 하나 끼워 보면 됩니다. H 게이트는 두 숫자의 합과 차를 새 숫자로 삼는 연산이고 정확한 식은 3절에서 계산하니, 우선 그림에서 결과만 따라가 보세요.
           </p>
         </div>
         <ShortExplainer spec={QUBIT_PHASE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            같은 반반이던 두 상태가 H 게이트 뒤에는 항상 0과 항상 1로 갈렸습니다. 큐비트를 &ldquo;0과 1을 동시에 가진 것&rdquo;이라고만 외우면 이 차이가 설명되지 않습니다. 이 장은 그 차이를 만든 숫자의 정체를 큐비트 하나로 좁혀 따라갑니다.
+            같은 반반이던 두 상태가 H 게이트를 지나자 하나는 항상 0, 하나는 항상 1로 갈렸습니다. 큐비트를 &ldquo;0과 1을 동시에 가진 것&rdquo;이라고만 외워서는 설명이 안 되는 차이입니다. 그 차이를 만든 숫자가 무엇인지 큐비트 하나만 놓고 따라가 보겠습니다.
           </p>
           <p className="leading-7">
-            범위도 밝혀 둡니다. 여기서는 큐비트 하나만 다루고, 둘 이상이 엮이는 일은 다음 글이 맡습니다. 이 글의 결과가 암호에 어떻게 닿는지는 <Link to="/cs/crypto/quantum-computing-and-cryptographic-risk">양자컴퓨터와 암호 위험</Link> 글이 다룹니다.
+            큐비트가 둘 이상 엮이는 일은 다음 글로 미룹니다. 여기서 본 결과가 암호에 어떻게 닿는지는 <Link to="/cs/crypto/quantum-computing-and-cryptographic-risk">양자컴퓨터와 암호 위험</Link> 글에서 이어집니다.
           </p>
         </div>
         <ContentBoundary article="qubit-amplitude-phase-measurement" />
       </section>
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 큐비트 하나는 숫자 두 개이고, 재면 비트 하나가 나옵니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 큐비트 하나는 숫자 두 개, 재면 비트 하나</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            장치 안을 열지 않고 입출력만 보면 큐비트는 단순합니다. 준비할 때 넣는 것은 숫자 두 개이고, 측정할 때 나오는 것은 0 또는 1 하나입니다. 숫자 두 개는 각각 0이 나올 가능성과 1이 나올 가능성에 대응합니다.
+            장치 안을 열지 않고 입출력만 보면 큐비트는 단순합니다. 준비할 때 숫자 두 개를 넣고, 측정하면 0 또는 1 하나가 나옵니다. 숫자 두 개는 각각 0이 나올 가능성과 1이 나올 가능성에 대응하며, 이 숫자를 진폭이라 부릅니다.
           </p>
           <p className="leading-7">
-            이 두 숫자를 진폭이라 부릅니다. 진폭은 확률 자체가 아니라 제곱해서 확률을 만드는 재료이고, 그래서 음수나 복소수도 될 수 있습니다. 이 점이 보통의 확률 분포와 가장 크게 다릅니다.
+            진폭은 확률 자체가 아니라 제곱해서 확률을 만드는 재료이니 음수나 복소수여도 괜찮습니다. 확률이라면 음수가 나올 수 없으니, 여기가 가장 크게 다른 점입니다.
           </p>
           <p className="leading-7">
-            측정은 한 번에 비트 하나만 꺼냅니다. 숫자 두 개가 들어 있어도 읽을 수 있는 것은 0 또는 1 하나이므로, 확률을 알아내려면 같은 상태를 여러 번 준비해 반복해서 재야 합니다.
+            측정은 한 번에 비트 하나만 꺼냅니다. 숫자가 둘 들어 있어도 읽히는 것은 0 또는 1뿐이라, 확률을 알아내려면 같은 상태를 여러 번 준비해 반복해서 재야 합니다.
           </p>
           <p className="leading-7">
-            복소수가 낯설다면 <Link to="/cs/ai/math-complex-numbers-oscillations#complex-plane">복소수·회전·Euler 공식</Link>의 복소평면 절을, 길이를 재는 방법이 낯설다면 <Link to="/cs/ai/math-vectors-inner-products#norm">벡터·내적·norm</Link>의 길이 절을 먼저 보세요. 이 글은 복소수를 &ldquo;길이와 각도를 가진 화살표&rdquo;로만 씁니다.
+            복소수가 낯설다면 <Link to="/cs/ai/math-complex-numbers-oscillations#complex-plane">복소수·회전·Euler 공식</Link>의 복소평면 절을, 길이를 재는 방법이 낯설다면 <Link to="/cs/ai/math-vectors-inner-products#norm">벡터·내적·norm</Link>의 길이 절을 먼저 보세요. 여기서는 복소수를 &ldquo;길이와 각도를 가진 화살표&rdquo;로만 씁니다.
           </p>
         </div>
       </section>
 
       <section id="case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 진폭 두 개와 확률: 0.6과 0.8이면 36%와 64%입니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 진폭 0.6과 0.8이면 확률은 36%와 64%</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            큐비트 하나의 상태는 숫자 쌍 (α, β)입니다. α는 0이 나올 진폭이고 β는 1이 나올 진폭이며, 조건은 두 진폭의 크기를 제곱해 더하면 1이라는 것 하나뿐입니다. 이 조건은 확률의 합이 1이어야 한다는 요구와 같습니다.
+            큐비트 하나의 상태는 숫자 쌍 (α, β)로 씁니다. α는 0이 나올 진폭, β는 1이 나올 진폭입니다. 지켜야 할 조건은 하나뿐이어서, 두 크기를 제곱해 더하면 1이 되어야 합니다. 확률의 합이 1이어야 한다는 요구와 같은 말입니다.
           </p>
           <p className="leading-7">
-            작은 예로 (α, β) = (0.6, 0.8)을 잡습니다(가정). 0.6의 제곱 0.36과 0.8의 제곱 0.64를 더하면 1이므로 올바른 상태이고, 측정하면 0이 36%, 1이 64%로 나옵니다.
+            작은 예로 (α, β) = (0.6, 0.8)을 잡아 봅니다(가정). 0.6의 제곱 0.36과 0.8의 제곱 0.64를 더하면 1이니 올바른 상태이고, 재면 0이 36%, 1이 64%로 나옵니다.
           </p>
         </div>
         <CalculationWalkthrough
@@ -102,7 +102,7 @@ export default function Opening() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            그래서 진폭의 부호는 &ldquo;음수인 확률&rdquo;이 아니라 다음 연산에서 더해질지 지워질지를 정하는 정보입니다. 부호는 각도의 가장 단순한 경우일 뿐이고, 다음 절은 이 각도를 연속값으로 넓힙니다.
+            그러니 진폭의 부호는 &ldquo;음수인 확률&rdquo;이 아니라, 다음 연산에서 더해질지 지워질지를 가르는 정보입니다. 부호는 각도의 가장 단순한 경우일 뿐이어서, 다음 절에서 이 각도를 연속값으로 넓혀 봅니다.
           </p>
         </div>
       </section>

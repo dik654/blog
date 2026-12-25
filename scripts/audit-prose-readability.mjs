@@ -11,6 +11,10 @@ const refreshBaseline = process.argv.includes("--refresh-baseline");
 const routeFilter = process.argv
   .find((argument) => argument.startsWith("--route="))
   ?.slice("--route=".length);
+const reportStyle =
+  process.argv.includes("--report-style") ||
+  (routeFilter !== undefined && !process.argv.includes("--no-style"));
+const jsonOutput = process.argv.includes("--json");
 const baselinePath = path.resolve("docs/prose-readability-baseline.json");
 const internalTerms = [
   "artifact",
@@ -107,6 +111,99 @@ function analyze(source) {
   };
 }
 
+// ---- 보고용 문체 지표 (점수·baseline·종료 코드에 영향 없음) ----
+function splitSentences(paragraph) {
+  return paragraph
+    .split(/(?<=[.?!])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => sentence.length > 0);
+}
+
+function endingKey(sentence) {
+  const bare = sentence.replace(/[\s.?!"'”’)\]]+$/g, "");
+  if (/[습입됩합]니다$/.test(bare)) return bare.slice(-3);
+  return bare.slice(-2);
+}
+
+function maxRun(keys) {
+  let best = 0;
+  let run = 0;
+  keys.forEach((key, index) => {
+    run = index > 0 && key === keys[index - 1] ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+  return best;
+}
+
+function quantile(sorted, q) {
+  if (sorted.length === 0) return 0;
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+const round = (value, digits = 2) => Number(value.toFixed(digits));
+
+const translationesePatterns = {
+  "에는 두 가지": /에는 (두|세|네) 가지/g,
+  "예고 뒤 나열(~있습니다. A와 B입니다)":
+    /있(습니다|다)\.\s*[^.?!]{1,40}[와과] [^.?!]{1,40}(입니다|이다)[.]/g,
+  "이 글은": /이 글은/g,
+  "에 따라 달라집니다": /에 따라 달라(집니다|진다)/g,
+  "를 가집니다/제공/수행/허용": /[을를] (가집니다|가진다|제공합니다|제공한다|수행합니다|수행한다|허용합니다|허용한다)/g,
+  "할 수 있습니다": /할 수 (있습니다|있다)/g,
+  해당: /해당/g,
+  "이 경우": /이 경우/g,
+  "~의 ~의 ~ 연쇄": /[가-힣A-Za-z0-9]+의 [가-힣A-Za-z0-9]+의 [가-힣A-Za-z0-9]+/g,
+};
+
+function analyzeStyle(source) {
+  const headings = [...collectTagText(source, "h2"), ...collectTagText(source, "h3")];
+  const paragraphs = collectTagText(source, "p");
+  const runs = paragraphs.map((paragraph) =>
+    maxRun(splitSentences(paragraph).map(endingKey)),
+  );
+  const lengths = paragraphs
+    .flatMap(splitSentences)
+    .map((sentence) => sentence.length)
+    .sort((a, b) => a - b);
+  const mean = lengths.reduce((sum, v) => sum + v, 0) / (lengths.length || 1);
+  const std = Math.sqrt(
+    lengths.reduce((sum, v) => sum + (v - mean) ** 2, 0) / (lengths.length || 1),
+  );
+  const shortParagraphs = paragraphs.filter(
+    (paragraph) => splitSentences(paragraph).length <= 2,
+  ).length;
+  const text = [...headings, ...paragraphs].join("\n");
+  const translationese = Object.fromEntries(
+    Object.entries(translationesePatterns).map(([name, pattern]) => [
+      name,
+      text.match(pattern)?.length ?? 0,
+    ]),
+  );
+  const headingFormal = headings.filter((h) => /(합니다|입니다)\.?$/.test(h)).length;
+  return {
+    paragraphs: paragraphs.length,
+    sentences: lengths.length,
+    sameEndingRunMax: Math.max(0, ...runs),
+    paragraphsWithRun3Plus: runs.filter((run) => run >= 3).length,
+    sentenceLenMean: round(mean, 1),
+    sentenceLenStd: round(std, 1),
+    sentenceLenQ1: round(quantile(lengths, 0.25), 1),
+    sentenceLenMedian: round(quantile(lengths, 0.5), 1),
+    sentenceLenQ3: round(quantile(lengths, 0.75), 1),
+    sentenceLenIqr: round(quantile(lengths, 0.75) - quantile(lengths, 0.25), 1),
+    shortParagraphRatio: round(shortParagraphs / (paragraphs.length || 1)),
+    translationese,
+    canSayPerParagraph: round(
+      translationese["할 수 있습니다"] / (paragraphs.length || 1),
+    ),
+    headings: headings.length,
+    headingFormalEndingRatio: round(headingFormal / (headings.length || 1)),
+  };
+}
+
 const catalog = await loadPublicArticleCatalog();
 const findings = [];
 
@@ -177,4 +274,27 @@ if (unreviewed.length > 0) {
   if (strict) process.exitCode = 1;
 } else {
   console.log("문장 호흡 baseline 검사 통과");
+}
+
+if (reportStyle) {
+  const targets = routeFilter
+    ? catalog.filter((article) => article.route === routeFilter)
+    : catalog;
+  const styleRows = targets.map((article) => {
+    const source = collectArticleSourceClosure(article.sourcePath)
+      .map((file) => fs.readFileSync(file, "utf8"))
+      .join("\n");
+    return { route: article.route, ...analyzeStyle(source) };
+  });
+  if (jsonOutput) {
+    console.log(JSON.stringify(styleRows, null, 2));
+  } else {
+    console.table(
+      styleRows.map(({ translationese, ...row }) => ({
+        ...row,
+        translationeseTotal: Object.values(translationese).reduce((a, b) => a + b, 0),
+      })),
+    );
+    styleRows.forEach((row) => console.log(row.route, row.translationese));
+  }
 }

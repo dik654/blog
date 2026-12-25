@@ -17,7 +17,7 @@ export default function Limits() {
         <h2 className="mb-6 text-2xl font-bold">9. 흔한 오해 여섯 개</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            앞 절들에서 끝낸 설명을 비교용 표로 다시 모았습니다. 오른쪽 열이 이 글에서 계산으로 확인한 내용입니다.
+            앞 절들에서 끝낸 설명을 비교용 표로 다시 모았습니다. 오른쪽 열이 계산으로 확인한 내용입니다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -69,7 +69,7 @@ export default function Limits() {
         <h2 className="mb-6 text-2xl font-bold">10. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            이 글의 숫자는 모두 설명을 위해 구성한 가정이고 손으로 검산했으며 장치에서 측정한 값이 아닙니다. 중심 내용은 양자정보 입문 교재에 공통으로 실리는 표준 내용입니다.
+            이 글의 숫자는 설명하려고 구성한 가정이라 손으로 검산했을 뿐 장치에서 잰 값이 아닙니다. 중심 내용은 양자정보 입문 교재에 공통으로 실리는 표준 내용입니다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -84,30 +84,20 @@ export default function Limits() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            확인하지 못한 것이 있습니다. 교재 원문이나 공급자 문서는 열지 못했고, 장치 공급자의 판독 충실도 같은 수치는 쓰지 않았습니다. 에너지 완화 시간과 위상 결맞음 시간의 구체 수치도 하드웨어 글에서 확인한 뒤 다룹니다.
+            교재 원문이나 공급자 문서는 열지 못했고, 장치 공급자의 판독 충실도 같은 수치도 쓰지 않았습니다. 에너지 완화 시간과 위상 결맞음 시간의 구체 수치는 하드웨어 글에서 확인한 뒤 다룹니다.
           </p>
         </div>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보세요</h2>
-        <div className={PROSE}>
-          <p className="leading-7">
-            상태 (0.8, 0.6)을 바로 재면 0과 1의 확률은 얼마일까요? (답: 64%와 36%, 3절)
-          </p>
-          <p className="leading-7">
-            (0.6, 0.8)에 H 게이트를 걸고 재면 0은 몇 퍼센트일까요? (답: 약 98%, 3절)
-          </p>
-          <p className="leading-7">
-            둘째 진폭의 각도가 120도인 상태를 H 뒤에 재면 0의 확률은 얼마일까요? (답: cos²60도 = 25%, 4절)
-          </p>
-          <p className="leading-7">
-            (−1÷√2, −1÷√2)와 (1÷√2, 1÷√2)는 다른 상태일까요? (답: 같은 상태입니다. 전역 위상이라 구별되지 않습니다, 5절)
-          </p>
-          <p className="leading-7">
-            북극에서 60도 내려온 점을 북남 축으로 100번 재면 0은 몇 번쯤 나올까요? (답: 75번 안팎, 7절)
-          </p>
-        </div>
+        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과는? 먼저 예측해 보기</h2>
+        <ol className="my-4 list-decimal space-y-2 pl-6 text-base leading-7">
+          <li>(0.8, 0.6)을 바로 재면 0과 1의 확률은 각각 얼마일까요? (답: 64%와 36%, 3절)</li>
+          <li>(0.6, 0.8)에 H 게이트를 걸고 재면 0은 몇 퍼센트 나올까요? (답: 약 98%, 3절)</li>
+          <li>둘째 진폭의 각도가 120도인 상태를 H 뒤에 재면 0의 확률은? (답: cos²60도 = 25%, 4절)</li>
+          <li>(−1÷√2, −1÷√2)와 (1÷√2, 1÷√2)는 다른 상태일까요? (답: 같은 상태입니다. 전역 위상이라 구별되지 않습니다, 5절)</li>
+          <li>북극에서 60도 내려온 점을 북남 축으로 100번 재면 0은 몇 번쯤 나올까요? (답: 75번 안팎, 7절)</li>
+        </ol>
       </section>
     </>
   );

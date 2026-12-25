@@ -27,10 +27,10 @@ const DATA: readonly Scene[] = [
 ];
 
 const NOTES = [
-  "요청 하나만 있으면 queue 0, prefill 120 ms 로 TTFT 0.12 s 이고 decode step 20 ms 가 그대로 ITL 입니다. 서버 tokens/s 는 1/0.02 = 50 에 그칩니다.",
-  "요청 8 개를 한 step 에 묶으면 step 시간은 28 ms 로 조금 늘고 서버는 step 마다 8 token 을 냅니다. ITL 은 1.4 배, tokens/s 는 5.7 배가 됩니다.",
-  "Batch 32 에서는 step 50 ms 가 모든 요청의 ITL 이 됩니다. 요청 하나는 2.5 배 느려졌지만 서버는 640 tokens/s 로 12.8 배 많은 일을 합니다.",
-  "도착률이 처리율에 가까워지면 batch 자리를 기다리는 시간이 TTFT 앞에 붙고 preemption 같은 멈춤이 ITL 표본 하나를 220 ms 로 튀게 합니다. 전체 199간격 중 하나만 220ms이면 TPOT는 약 50.85ms입니다. 원인은 대기·중단 기록을 따로 확인해야 합니다.",
+  "요청이 하나뿐이면 queue 대기는 0, prefill 120 ms 가 그대로 TTFT 0.12 s 가 되고 decode step 20 ms 가 곧 ITL 입니다. 서버 tokens/s 는 1/0.02 = 50 에 그칩니다.",
+  "요청 8 개를 한 step 에 묶으면 step 시간은 28 ms 로 조금 늘어나는 데 비해 서버는 step 마다 8 token 을 냅니다. 그래서 ITL 은 1.4 배, tokens/s 는 5.7 배가 됩니다.",
+  "Batch 32 에서는 step 50 ms 가 모든 요청의 ITL 입니다. 요청 하나가 느끼는 속도는 2.5 배 느려졌어도 서버 전체는 640 tokens/s 로 12.8 배를 처리합니다.",
+  "도착률이 처리율에 가까워지면 batch 자리를 기다리는 시간이 TTFT 앞에 붙습니다. preemption 같은 멈춤이 생기면 ITL 표본 하나가 220 ms 로 튑니다. 199간격 중 하나만 220ms여도 TPOT는 약 50.85ms에 그치므로, 원인은 대기·중단 기록을 따로 봐야 압니다.",
 ] as const;
 
 const SCALE_MS = 2200;
@@ -59,9 +59,9 @@ export default function ServingLatencyMetricsAndSloViz() {
   return (
     <VizFrame
       eyebrow="Serving latency timeline"
-      title="같은 decode step 시간이 요청에는 ITL 이고 서버에는 tokens/s 입니다"
+      title="같은 decode step 시간이 요청에게는 ITL, 서버에게는 tokens/s 가 됩니다"
       description="가로축은 client 요청 전송 뒤 경과 시간(0–2.2 s)입니다. 회색은 queue 대기, 파란색은 prefill, 세로선은 client 에 도착한 token 입니다. 처음 10토큰만 그리고 전체 200토큰의 199간격을 보존해 E2E·TPOT를 계산합니다. 처리량은 모든 요청이 같은 간격을 겪는 가정의 decode 구간 평균입니다."
-      note="Step 시간은 예시 값입니다. 실제 t(B) 는 model·GPU·prefill 혼합 비율에 따라 다르고 대기 시간은 도착 분포와 처리 시간·요청 수용 정책에도 달려 있습니다."
+      note="Step 시간은 예시 값입니다. 실제 t(B) 는 model·GPU·prefill 혼합 비율마다 다르고, 대기 시간은 도착 분포와 처리 시간, 요청 수용 정책이 함께 정합니다."
     >
       <div
         id={scenes.playbackId}
