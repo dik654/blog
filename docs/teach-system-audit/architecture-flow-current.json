@@ -2,16 +2,16 @@
   "schemaVersion": 2,
   "note": "이 파일은 전수 개편의 작업 목록입니다. 실제 import closure 안의 전용 viz 파일과 inline SVG·canvas, 코드 발췌, 외부 근거를 서로 나눠 셉니다. 각 신호는 검토 우선순위를 정할 뿐 설명 품질이나 애니메이션 필요 여부를 자동 판정하지 않습니다.",
   "summary": {
-    "publicArticles": 1080,
-    "architectureCandidates": 182,
-    "dedicatedVisuals": 1080,
-    "inlineVisuals": 887,
-    "customVisuals": 1080,
-    "animatedMechanisms": 1033,
-    "architectureWithoutAnimation": 9,
+    "publicArticles": 1121,
+    "architectureCandidates": 183,
+    "dedicatedVisuals": 1121,
+    "inlineVisuals": 889,
+    "customVisuals": 1121,
+    "animatedMechanisms": 1035,
+    "architectureWithoutAnimation": 10,
     "recursiveLocators": 383,
     "codeEvidenceLinked": 257,
-    "sourceCitationLinked": 1023,
+    "sourceCitationLinked": 1024,
     "architectureWithoutCustomVisual": 0
   },
   "articles": [
@@ -46,6 +46,22 @@
       "hasCodeEvidence": true,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/adapter-export-and-serving",
+      "publicPath": "cs/ai/adapter-export-and-serving",
+      "title": "내보내기: 병합, 변환, 적재, 되돌리기",
+      "sourcePath": "src/pages/articles/ai/adapter-export-and-serving.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/adaptive-hyperparameter-search",
@@ -496,6 +512,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/base-model-selection",
+      "publicPath": "cs/ai/base-model-selection",
+      "title": "기반 모델 고르기: 이용 조건, 크기, 한국어, 모델 카드",
+      "sourcePath": "src/pages/articles/ai/base-model-selection.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/batch-inference-lane-and-shared-pool",
       "publicPath": "cs/ai/batch-inference-lane-and-shared-pool",
       "title": "급하지 않은 추론은 따로 받습니다: 배치 차선과 한 풀 나눠 쓰기",
@@ -608,6 +640,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/block-scaled-fp4-formats",
+      "publicPath": "cs/ai/block-scaled-fp4-formats",
+      "title": "값 하나에 4비트: 배율을 나눠 쓰는 부동소수 형식",
+      "sourcePath": "src/pages/articles/ai/block-scaled-fp4-formats.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/bptt",
       "publicPath": "cs/ai/bptt",
       "title": "BPTT: 시간축 gradient와 truncation",
@@ -670,6 +718,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/chat-format-and-loss-masking",
+      "publicPath": "cs/ai/chat-format-and-loss-masking",
+      "title": "학습 자료 모으기 ④: 파일 한 줄, 채팅 템플릿, 손실이 걸리는 자리",
+      "sourcePath": "src/pages/articles/ai/chat-format-and-loss-masking.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/classification-metrics",
@@ -1392,6 +1456,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/cost-per-solved-task",
+      "publicPath": "cs/ai/cost-per-solved-task",
+      "title": "과제 하나의 값: 작은 모델로 길게 대 큰 모델로 짧게",
+      "sourcePath": "src/pages/articles/ai/cost-per-solved-task.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/cost-sensitive-thresholding",
       "publicPath": "cs/ai/cost-sensitive-thresholding",
       "title": "비용 민감 Threshold: Probability에서 Action까지",
@@ -1952,6 +2032,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/embedding-finetuning-walkthrough",
+      "publicPath": "cs/ai/embedding-finetuning-walkthrough",
+      "title": "검색 임베딩 맞추기: 합성 질의와 어려운 음성 예로 한 건",
+      "sourcePath": "src/pages/articles/ai/embedding-finetuning-walkthrough.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/embedding-model-fine-tuning",
       "publicPath": "cs/ai/embedding-model-fine-tuning",
       "title": "Embedding fine-tuning: 정답 쌍이 검색 순위가 되는 과정",
@@ -1982,6 +2078,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/encoder-classifier-finetuning",
+      "publicPath": "cs/ai/encoder-classifier-finetuning",
+      "title": "분류는 작은 인코더로: 건수 곡선까지 한 건",
+      "sourcePath": "src/pages/articles/ai/encoder-classifier-finetuning.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/engineering-lessons-ledger",
@@ -2144,6 +2256,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/field-project-twelve-weeks",
+      "publicPath": "cs/ai/field-project-twelve-weeks",
+      "title": "현장 프로젝트 12주: 첫 방문에서 인수인계까지, 주마다 남기는 것",
+      "sourcePath": "src/pages/articles/ai/field-project-twelve-weeks.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/fine-tuning-tradeoffs-forgetting-and-merging",
       "publicPath": "cs/ai/fine-tuning-tradeoffs-forgetting-and-merging",
       "title": "Fine-tuning은 목적별 데이터 분포에 따라 forgetting 위험이 갈린다",
@@ -2157,6 +2285,54 @@
       "hasRecursiveLocator": false,
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
+      "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/finetune-evaluation-and-acceptance",
+      "publicPath": "cs/ai/finetune-evaluation-and-acceptance",
+      "title": "맞춘 모델을 합격시키기: 기준선, 회귀, 망각, 평가 누출",
+      "sourcePath": "src/pages/articles/ai/finetune-evaluation-and-acceptance.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": true,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": true,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/finetuning-data-sourcing",
+      "publicPath": "cs/ai/finetuning-data-sourcing",
+      "title": "학습 자료 모으기 ①: 어디서 구하고 몇 건이면 되나",
+      "sourcePath": "src/pages/articles/ai/finetuning-data-sourcing.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/finetuning-run-guide",
+      "publicPath": "cs/ai/finetuning-run-guide",
+      "title": "학습을 돌린다: 메모리 견적, 설정 한 장, 곡선으로 실패 읽기",
+      "sourcePath": "src/pages/articles/ai/finetuning-run-guide.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": true,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": true,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
       "reviewPriority": "verify-motion-semantics"
     },
     {
@@ -2190,6 +2366,38 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/forward-deployed-engineering-role",
+      "publicPath": "cs/ai/forward-deployed-engineering-role",
+      "title": "현장 배치 엔지니어는 무엇을 하는가: 자갈길을 내는 일과 고속도로로 만드는 일",
+      "sourcePath": "src/pages/articles/ai/forward-deployed-engineering-role.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/forward-deployed-field-cases",
+      "publicPath": "cs/ai/forward-deployed-field-cases",
+      "title": "현장 사례집: 현장 배치 엔지니어가 실제로 마주친 문제와 한 일",
+      "sourcePath": "src/pages/articles/ai/forward-deployed-field-cases.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/gan",
@@ -2398,6 +2606,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/grounded-qa-lora-walkthrough",
+      "publicPath": "cs/ai/grounded-qa-lora-walkthrough",
+      "title": "근거를 인용해 답하는 모델을 LoRA로: 자료 1,300건에서 합격까지 한 건",
+      "sourcePath": "src/pages/articles/ai/grounded-qa-lora-walkthrough.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/grouped-validation",
@@ -2944,6 +3168,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/korean-text-preprocessing",
+      "publicPath": "cs/ai/korean-text-preprocessing",
+      "title": "한국어 글을 학습 자료로 다듬기",
+      "sourcePath": "src/pages/articles/ai/korean-text-preprocessing.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/kto",
       "publicPath": "cs/ai/kto",
       "title": "KTO: 짝 없는 binary feedback으로 preference 학습",
@@ -3024,6 +3264,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/late-order-ontology-walkthrough",
+      "publicPath": "cs/ai/late-order-ontology-walkthrough",
+      "title": "납기 지연 주문 하나로 따라가는 온톨로지: 결정에서 화면까지",
+      "sourcePath": "src/pages/articles/ai/late-order-ontology-walkthrough.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/latent-diffusion-guidance",
       "publicPath": "cs/ai/latent-diffusion-guidance",
       "title": "Latent diffusion: component pipeline·CFG·release gate",
@@ -3086,6 +3342,22 @@
       "hasCodeEvidence": true,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/learned-sparse-attention",
+      "publicPath": "cs/ai/learned-sparse-attention",
+      "title": "어디를 볼지 배우는 어텐션: 고르고, 고른 것만 읽는다",
+      "sourcePath": "src/pages/articles/ai/learned-sparse-attention.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/learning-curve-tracking",
@@ -3888,6 +4160,38 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/model-adaptation-project-map",
+      "publicPath": "cs/ai/model-adaptation-project-map",
+      "title": "공개 모델을 내 일에 맞추는 프로젝트 한 바퀴",
+      "sourcePath": "src/pages/articles/ai/model-adaptation-project-map.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/model-and-data-licensing",
+      "publicPath": "cs/ai/model-and-data-licensing",
+      "title": "모델·자료·출력의 이용 조건 읽기",
+      "sourcePath": "src/pages/articles/ai/model-and-data-licensing.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/model-artifact-registry",
       "publicPath": "cs/ai/model-artifact-registry",
       "title": "모델 레지스트리: 실행 기록에서 실제 배포까지",
@@ -4318,6 +4622,54 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/ontology-actions-writeback-permissions",
+      "publicPath": "cs/ai/ontology-actions-writeback-permissions",
+      "title": "읽기만 하는 모델은 결정을 바꾸지 못한다: 행위, 원 시스템 반영, 권한",
+      "sourcePath": "src/pages/articles/ai/ontology-actions-writeback-permissions.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/ontology-design-from-decisions",
+      "publicPath": "cs/ai/ontology-design-from-decisions",
+      "title": "온톨로지는 개체가 아니라 결정에서 시작한다: 역량 질문에서 개체·관계까지",
+      "sourcePath": "src/pages/articles/ai/ontology-design-from-decisions.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/ontology-identifiers-time-history",
+      "publicPath": "cs/ai/ontology-identifiers-time-history",
+      "title": "키가 흔들리면 전부 흔들린다: 식별자, 시간 두 축, 이력을 두는 자리",
+      "sourcePath": "src/pages/articles/ai/ontology-identifiers-time-history.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/oof-risk-estimation",
@@ -5552,6 +5904,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/small-language-model-design",
+      "publicPath": "cs/ai/small-language-model-design",
+      "title": "수억~수십억 파라미터 모델은 무엇을 다르게 하나",
+      "sourcePath": "src/pages/articles/ai/small-language-model-design.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/smoothie-qwen-weight-editing",
       "publicPath": "cs/ai/smoothie-qwen-weight-editing",
       "title": "Smoothie-Qwen: Token Risk에서 lm_head Weight Editing까지",
@@ -5598,6 +5966,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/source-tables-to-objects-entity-resolution",
+      "publicPath": "cs/ai/source-tables-to-objects-entity-resolution",
+      "title": "표 세 장을 객체로 올린다: 키 맞추기, 개체 해소, 품질 관문",
+      "sourcePath": "src/pages/articles/ai/source-tables-to-objects-entity-resolution.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/sparse-autoencoder",
@@ -5792,6 +6176,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/synthetic-training-data-recipes",
+      "publicPath": "cs/ai/synthetic-training-data-recipes",
+      "title": "학습 자료 모으기 ②: 큰 모델로 만들고 거르는 법",
+      "sourcePath": "src/pages/articles/ai/synthetic-training-data-recipes.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/tabular-data-synthesis",
       "publicPath": "cs/ai/tabular-data-synthesis",
       "title": "Tabular Data Synthesis: Row 제약과 Split 경계",
@@ -5872,6 +6272,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/thinking-tokens-and-effort",
+      "publicPath": "cs/ai/thinking-tokens-and-effort",
+      "title": "답하기 전에 쓰는 글: 생각 토큰과 노력 단계",
+      "sourcePath": "src/pages/articles/ai/thinking-tokens-and-effort.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/time-features",
       "publicPath": "cs/ai/time-features",
       "title": "시계열 피처: Forecast Origin에서 Lag·Window·주기까지",
@@ -5904,6 +6320,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/tokenizer-adaptation-practice",
+      "publicPath": "cs/ai/tokenizer-adaptation-practice",
+      "title": "남의 토크나이저를 쓸 때: 세어 보기, 더하기, 새로 만들기",
+      "sourcePath": "src/pages/articles/ai/tokenizer-adaptation-practice.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/tool-calling-lifecycle-and-costs",
       "publicPath": "cs/ai/tool-calling-lifecycle-and-costs",
       "title": "도구 정의와 호출의 계약: 스키마·병렬 호출·오류 결과·입력 비용",
@@ -5934,6 +6366,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/training-data-quality-gates",
+      "publicPath": "cs/ai/training-data-quality-gates",
+      "title": "학습 자료 모으기 ③: 라벨, 중복, 누출, 개인정보, 분포",
+      "sourcePath": "src/pages/articles/ai/training-data-quality-gates.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/training-memory-budget",
@@ -9824,6 +10272,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "cloud/dc-network-equipment-field-guide",
+      "publicPath": "cs/cloud/dc-network-equipment-field-guide",
+      "title": "데이터센터 네트워크 장비 실물 편: 모델명 읽는 법과 가격의 구조",
+      "sourcePath": "src/pages/articles/cloud/dc-network-equipment-field-guide.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": true,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "cloud/deploy-change-management",
       "publicPath": "cs/cloud/deploy-change-management",
       "title": "배포와 변경 관리: 장애를 부르는 빠른 길과 되돌리기",
@@ -12720,6 +13184,38 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/dc-ai-build-korea-map",
+      "publicPath": "cs/gpu/dc-ai-build-korea-map",
+      "title": "한국에서 AI 데이터센터 짓기: 무엇이 건물 밖에서 정해지나",
+      "sourcePath": "src/pages/articles/hw/dc-ai-build-korea-map.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "gpu/dc-colocation-due-diligence-ai",
+      "publicPath": "cs/gpu/dc-colocation-due-diligence-ai",
+      "title": "AI 랙을 넣을 센터를 고를 때 물을 것: 전력·하중·수냉·등급·회선",
+      "sourcePath": "src/pages/articles/hw/dc-colocation-due-diligence-ai.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "gpu/dc-cooling-operations",
       "publicPath": "cs/gpu/dc-cooling-operations",
       "title": "데이터센터 냉각 운영: 멈추면 몇 분, 평소엔 몇 도",
@@ -12736,6 +13232,38 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/dc-floor-load-structure",
+      "publicPath": "cs/gpu/dc-floor-load-structure",
+      "title": "바닥은 몇 톤을 받나: 설계 활하중, 이중마루, 1.5톤 랙",
+      "sourcePath": "src/pages/articles/hw/dc-floor-load-structure.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "gpu/dc-grid-impact-assessment-korea",
+      "publicPath": "cs/gpu/dc-grid-impact-assessment-korea",
+      "title": "10MW를 넘으면 받는 심사: 전력계통영향평가와 전기를 받는 일정",
+      "sourcePath": "src/pages/articles/hw/dc-grid-impact-assessment-korea.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": true,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "gpu/dc-incident-response",
       "publicPath": "cs/gpu/dc-incident-response",
       "title": "데이터센터 장애 대응: 사람이 순서를 지키게 만드는 법",
@@ -12750,6 +13278,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "gpu/dc-liquid-cooling-building-retrofit",
+      "publicPath": "cs/gpu/dc-liquid-cooling-building-retrofit",
+      "title": "수냉은 건물에 무엇을 요구하나: 배관, 층고, 그리고 개조가 어려운 이유",
+      "sourcePath": "src/pages/articles/hw/dc-liquid-cooling-building-retrofit.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "gpu/dc-power-intake-path",
@@ -12798,6 +13342,38 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "gpu/device-addresses-and-pinning",
+      "publicPath": "cs/gpu/device-addresses-and-pinning",
+      "title": "같은 메모리, 세 주소: 가상·물리·버스 주소와 페이지 고정",
+      "sourcePath": "src/pages/articles/hw/device-addresses-and-pinning.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "gpu/device-io-path-diagnostics",
+      "publicPath": "cs/gpu/device-io-path-diagnostics",
+      "title": "오류 없이 느릴 때: 장치 사이의 길이 어디서 꺾였는지 찾는 순서",
+      "sourcePath": "src/pages/articles/hw/device-io-path-diagnostics.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "gpu/ec-gpu-gen",
@@ -13040,6 +13616,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/gpudirect-rdma-address-path",
+      "publicPath": "cs/gpu/gpudirect-rdma-address-path",
+      "title": "NIC가 GPU 메모리에 쓰기까지: 등록 한 번에 일어나는 일",
+      "sourcePath": "src/pages/articles/hw/gpudirect-rdma-address-path.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "gpu/hbm-stack-and-memory-requests",
       "publicPath": "cs/gpu/hbm-stack-and-memory-requests",
       "title": "HBM 적층 구조에서 코드의 메모리 요청까지",
@@ -13184,6 +13776,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/iommu-acs-and-device-isolation",
+      "publicPath": "cs/gpu/iommu-acs-and-device-isolation",
+      "title": "장치의 주소를 가로채는 문지기: IOMMU와 ACS, 그리고 P2P가 깨지는 까닭",
+      "sourcePath": "src/pages/articles/hw/iommu-acs-and-device-isolation.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "gpu/kubernetes-vs-slurm-gpu-scheduling",
       "publicPath": "cs/gpu/kubernetes-vs-slurm-gpu-scheduling",
       "title": "Kubernetes와 Slurm: GPU 작업을 어디에 맡길까",
@@ -13312,6 +13920,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "gpu/pcie-bar-mmio-dma",
+      "publicPath": "cs/gpu/pcie-bar-mmio-dma",
+      "title": "주소 창과 직접 쓰기: BAR, MMIO, DMA, 인터럽트",
+      "sourcePath": "src/pages/articles/hw/pcie-bar-mmio-dma.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "gpu/pcie-blackwell-moe-node-build",
       "publicPath": "cs/gpu/pcie-blackwell-moe-node-build",
       "title": "NVLink 없는 Blackwell 8장으로 1T MoE 노드 짜기",
@@ -13326,6 +13950,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "gpu/pcie-packets-and-links",
+      "publicPath": "cs/gpu/pcie-packets-and-links",
+      "title": "PCIe는 작은 패킷망이다: 패킷 하나, 나무 모양, 처리량 계산",
+      "sourcePath": "src/pages/articles/hw/pcie-packets-and-links.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "gpu/poly-ops-gpu",
@@ -13406,6 +14046,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "gpu/rdma-verbs-queues-and-doorbells",
+      "publicPath": "cs/gpu/rdma-verbs-queues-and-doorbells",
+      "title": "큐에 적고 초인종을 누른다: RDMA 쓰기 한 번과 커널 우회의 공통 모양",
+      "sourcePath": "src/pages/articles/hw/rdma-verbs-queues-and-doorbells.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "gpu/roce-congestion-host-vs-switch",

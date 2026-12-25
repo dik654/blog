@@ -5134,6 +5134,375 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 100 km 1%, 200 km 144 kbit/s, 400 km 14.4 bit/s, 1,002 km 256비트 약 7시간, 8비트 노드 예, 8회차 표(클릭 5, 남는 3비트)를 같은 값으로 쓰는지로 판정한다.",
   },
+  "gpu/dc-ai-build-korea-map": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한국에서 AI 데이터센터가 막히는 자리를 문 여섯으로 한 장에 놓는 큰 그림 글이다. 바닥·수냉·계통 평가·센터 선택은 각각 뒤 글이 계산으로 풀고, 이 글은 지도와 날짜 읽는 법만 소유해 나누면 지도가 사라진다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 수전 90MW·계약 45MW(50%), 1.5t(가정)·0.72m²→20.4kPa·1.44m²→10.2kPa, 평가 대상 10MW 이상, 특별법 공포 2026-06-09·시행 2027-03-10, 기준일 2026-12-25를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-grid-impact-assessment-korea": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "10MW를 넘는 전기를 받으려면 무엇을 어떤 순서로 내고 어디서 떨어지는가라는 질문 하나를 서류, 달력, 탈락선, 숫자 읽기, 거부 근거, 송전망 순서로 따라가는 글이다. 같은 100MW 센터와 같은 변압기 가정을 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 100MW=3년 전, 90일, 3개월, 1년, T−36·T−33·T−30, 변압기 110%·90%·30MW 미만, 33%·3%·6%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-floor-load-structure": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "AI 랙 한 대의 무게가 바닥이 견디는 하중(kPa)을 넘는지라는 질문 하나를 발자국과 분담 면적, 이중마루 하중 경로, 현장에서 받아야 할 확인 목록으로 이어 가므로 한 글로 둡니다.",
+    sharedGate:
+      "본문·쇼츠·계산 장부가 랙 1,500kg(가정), 발자국 기준 20.4kPa, 분담 면적 기준 10.2kPa, 통로를 넓힌 8.2kPa, 발 하나 375kg을 같은 값으로 쓰는지 확인합니다.",
+  },
+  "gpu/dc-liquid-cooling-building-retrofit": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "같은 열을 공기로 빼는 것과 물로 빼는 것의 부피 차이에서 시작해 액체 냉각이 건물의 배관·바닥·책임 경계에 요구하는 것까지 한 질문으로 이어지므로 한 글로 둡니다.",
+    sharedGate:
+      "본문·쇼츠·계산 장부가 100kW, 온도차 10K, 공기 29,700m³/h, 물 144L/분, 부피당 열용량 비 약 3,400배를 같은 값으로 쓰는지 확인합니다.",
+  },
+  "gpu/dc-colocation-due-diligence-ai": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "AI 랙을 넣을 센터를 고를 때 무엇을 어떤 문서로 받아야 하는가라는 질문 하나를 숫자의 종류, 전기, 랙 전력, 바닥, 수냉, 등급, 회선, 배터리, 점검표 순서로 따라가는 글이다. 같은 130kW 랙 가정을 계속 쓰므로 나누면 계산을 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 100→80→50MW와 384대, 열 100kW와 130kW, 650kW 구역 5대, 14.7kN과 2.9㎡·1.2㎡, 15%와 19.5kW, 40MW·25.44MW·63.6%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/dc-network-equipment-field-guide": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "견적서의 모델명 한 줄을 자리 → 사양 → 칩 → 이름 → 경계 장비 → NIC → 광 → 가격 → 랙 계산 순서로 푸는 글이다. 12절의 랙 계산이 3·5·10·11절의 숫자를 한 번에 쓰므로 나누면 같은 가정을 다시 세워야 한다. 광·케이블만 따로 깊게 다룰 후속 편이 있고 이 글은 요약 한 절만 둔다.",
+    sharedGate:
+      "본문·장면·연습문제가 48 + 8 포트(2.0 Tbps), 39 → 9 → 6 Gbps, 64포트 → 모듈 64 + 128 = 192개, 인터넷 경로 약 110만, 서버 링크 20 × 2 = 40·상향 2 × 4 = 8을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/device-addresses-and-pinning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "버퍼 하나가 세 주소로 불리고 장치가 받아 둔 주소가 옮겨진 페이지에서 깨져 고정이 필요해지는 한 줄이라 나누면 사고 장면을 다시 세워야 한다. PCIe 패킷은 다음 글, 등록과 키는 rdma-roce가 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 1GiB의 262,144칸과 512칸, 2,000항목 캐시의 7.8MiB와 3.9GiB, 192GiB 중 남는 64GiB를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/pcie-packets-and-links": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "x16이 절반 속도로 도는 한 장면에서 나무, 패킷 칸, 읽기 왕복, 세대 표, 헤더 차감, 링크 진단까지 같은 숫자로 이어지는 글이라 나누면 장면을 다시 세워야 한다. BAR와 DMA는 다음 글, IOMMU와 ACS는 그 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 31.51과 63.02GB/s 천장, 덧붙임 24바이트의 84.2·91.4·95.5%, 28.8과 57.6GB/s, 읽기 16.4·8.2GB/s와 113개를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/pcie-bar-mmio-dma": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "창에서 시작해 CPU가 말을 거는 길과 장치가 말을 거는 길이 같은 패킷의 방향 차이라는 한 줄로 이어지는 글이라 나누면 도어벨 한 번이 양쪽에 걸친 설명을 잃는다. 패킷은 앞 글, 주소 검사는 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 16GiB(위 칸 0xFFFFFFFC, 아래 칸 0x0000000C), 0x1c0의 64·128·256MB, 224MiB와 5조각, 완료 100만 건의 코어 2개와 1개를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/iommu-acs-and-device-isolation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "IOMMU를 켜라는 문장과 끄라는 문장이 모두 맞는 이유를 문지기와 지름길 한 쌍으로 푸는 글이라 IOMMU와 ACS를 나누면 모순을 푸는 고리가 끊긴다. 상태 읽기는 진단 글, 큐와 도어벨은 RDMA 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 0xFFE01000의 인덱스 1·511·3·0과 읽기 여섯 번 600ns, ACS 꺼짐 100과 켜짐 50GB/s를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/rdma-verbs-queues-and-doorbells": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "rdma-roce가 등록·키·큐 쌍·GID를 소유하고 이 글은 데이터 길 한 번의 내부(칸·초인종·완료)와 커널이 빠지는 지점, 같은 모양의 다른 길을 소유해 축이 다르다. GPU 메모리를 버퍼로 쓰는 경우는 뒤 글이 맡는다.",
+    sharedGate:
+      "본문·장면·연습문제가 4KiB = 패킷 4개와 PCIe 거래 4번, ⌈1,000 ÷ 64⌉ = 16번, (200 + 0.33) ÷ 0.33 ≈ 610배, 200 ÷ 1,000,000 = 0.0002µs를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/gpudirect-rdma-address-path": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "rdma-roce의 GPUDirect 절이 GPU와 NIC의 배치 조건과 점검 명령을 소유하고 이 글은 등록 한 번에 일어나는 주소 사슬과 수명·용량·방향을 소유해 축이 다르다. 큐와 초인종은 앞 글이, 조용히 느린 길의 구간별 확인은 뒤 글이 맡는다.",
+    sharedGate:
+      "본문·장면·연습문제가 1GiB ÷ 64KiB = 16,384개, B+10KiB·100KiB → B~B+128KiB, 16GiB ÷ 1GiB = 16개, 2GiB → 32,768개를 같은 값으로 쓰는지와 DMA-BUF 속성 이름(끝에 D, 124)이 같은지로 판정한다.",
+  },
+  "gpu/device-io-path-diagnostics": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 장면(기대의 55%)에서 링크, 배치, 문지기, 직접 길, 로그 줄까지 같은 순서로 이어지는 진단 글이라 구간별로 나누면 아래에서 위로 확인한다는 요점이 끊긴다. 원리는 앞 여섯 글, 혼잡 제어는 기존 글이 소유한다.",
+    sharedGate:
+      "본문·그림·연습문제가 NIC 50 GB/s, 측정 27.5 GB/s(55%), 5세대 x16 63.0과 x8 31.5 GB/s를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/thinking-tokens-and-effort": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "생각이 출력으로 청구된다는 구조, 요청마다 정하는 방식, 성향 손잡이, 한계가 같은 질문(생각을 얼마나 쓰게 할까)에서 이어지는 글이라 나누지 않는다. 과제 단위 비교는 다음 글, 에이전트 루프 전체의 예산은 3권이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 0~6토큰과 90~163토큰, 0.078달러와 77퍼센트, 21.7토큰·217달러·1,600달러를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/cost-per-solved-task": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "과제당 비용의 식, 손익분기, 성공률, 지연, 꼬리와 한계가 한 질문(작은 모델로 길게가 정말 싼가)에서 같은 가정 숫자로 이어져 나누면 사례를 다시 세워야 한다. 에이전트 루프의 호출·캐시 비용은 3권이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 0.0475와 0.026달러, 22,750토큰, 성공당 0.0528과 0.0371, 14,800토큰, 25초와 125초, 다수결 0.683과 0.317을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/learned-sparse-attention": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "점수기, 읽는 바이트 모델, 압축, 공유가 모두 같은 576 MiB·129.1 MiB·33.1 MiB 숫자를 잇는 글이라 나누면 계산 사례를 다시 세워야 한다. 규칙형 희소·NSA·QSA는 각각 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 8칸 점수(1.15, 0.95), 2,048 ÷ 1,048,576 ≈ 0.195%, 576 MiB, 129.1 MiB(4.46배), 33.1 MiB(17.4배), 손익분기 2,633칸을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/block-scaled-fp4-formats": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "네 값 블록 하나가 두 배율 비교, 블록 크기, 값당 비트로 이어지고 같은 숫자가 KV 계산으로 넘어가는 글이라 나누면 사례를 다시 세워야 한다. 4비트 아래(삼진·2비트)와 변환 절차는 각각 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 오차 제곱합 1.5e-4 대 2.91e-3(약 19배), 이웃 이상치에서 0.0199(약 133배), 4.25·4.5비트, 14.3·15.2GB, 576에서 352바이트(39%), 35.1에서 21.5GB를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/small-language-model-design": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "1B 모델의 단어표 30%에서 출발해 폭·공유·층별 표·맥락 저장·학습 토큰이 모두 같은 설정 파일 숫자로 이어지는 글이라 나누면 예산 계산을 다시 세워야 한다. 어텐션 변형·MoE·증류 절차는 이미 있는 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 Gemma 3 1B 302M 대 698M, Qwen3 1.7B 1,720,451,072, 805.3M·1,067.4M 대 792.7M·989.3M, 층별 표 2,348,810,240, SmolLM3 73,728바이트·4.83GB, Aion 3.76GB 대 1.12GB, 11.2T·3,733·41B·13.7배를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/model-adaptation-project-map": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "랭크부터 고른 프로젝트가 자료 형식에서 다시 시작하는 한 장면에서 결핍 분류, 수단, 자료의 모양, 열두 걸음의 파일, 시간 계산까지 같은 가상 도우미 한 사례로 이어져 나누면 사례를 다시 세워야 한다. 세부 절차는 뒤의 글이 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 평가 100문항 중 54문항 정답, 틀린 답 46 = 지식 20 + 형식 17 + 능력 9, 69와 83, 20일 중 15일 75%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/base-model-selection": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "학습을 마친 뒤 라이선스를 연 한 장면에서 이용 조건, 장비, 한국어, 템플릿, 평가셋 비교까지 후보 6개가 줄어드는 한 흐름으로 이어져 나누면 사례를 다시 세워야 한다. 이용 조건의 넓은 읽기는 model-and-data-licensing 글이 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 6→4→3→2, 24−8=16GB, 11.96·34.35·56.82 매개변수, 90÷29≈3.1배, 표준오차 5점을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/finetuning-data-sourcing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "기록 12만 건이 2,200건이 되는 한 사례로 출처, 시드, 건수, 장부가 이어져 나누면 사례를 다시 세워야 한다. 합성 절차(큰 모델로 만들고 거르기)는 약관 확인까지 따로 길어서 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 120,000 → 41,000 → 33,000 → 19,000 → 18,800 중 3,000 → 2,200, 시드 12 × 5 = 60건, 곡선 550·1,100·2,200건과 점수 52·61·64, ±6.7%p를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/synthetic-training-data-recipes": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "문서 조각 1,800개가 질문 생성, 기계 거름, 사람 표본, 쌓기, 약관 확인으로 이어지는 한 사례라 나누면 건수를 다시 세워야 한다. 합성의 원리는 기존 글, 출처·시드·건수는 앞 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 5,400 → 4,860 → 4,050 → 2,835 → 2,268, 표본 150건 중 129(86%)·138(92%), 2,268 × 0.92 ≈ 2,087, 실제 2,260 + 합성 2,087 = 4,347(48.0%), ROUGE-L 0.833을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/training-data-quality-gates": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "평가 94와 운영 71의 한 장면에서 라벨, 중복, 분할, 개인정보, 분포가 같은 2,400쌍의 줄어드는 건수로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 자료의 출처와 건수는 ①, 합성은 ②, 파일 모양과 손실은 ④가 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 카파 0.67, 자카드 1/7과 3/9, 2,400에서 1,850과 1,457, 학습 길이 720과 운영 990을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/chat-format-and-loss-masking": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "답이 안 끝나는 한 증상에서 파일 한 줄, 템플릿 문자열, 토큰과 라벨, 손실 설정이 같은 가상 대화 한 건으로 이어져 나누면 사례를 다시 세워야 한다. 응답 손실의 원리는 지도 미세조정 글, 학습 설정은 학습을 돌린다 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 47토큰 중 손실 9칸, 220토큰 중 질문 160(73퍼센트), 1,450 − 1,024 = 426을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/finetuning-run-guide": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "랭크를 줄여도 넘치는 한 장면에서 메모리 견적, 설정, 스텝 수, 곡선 읽기까지 같은 가정 숫자로 이어져 나누면 사례를 다시 세워야 한다. 원리는 각 원리 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 24GiB 카드, 합계 11.6GiB와 33.1GiB, 1,200건 ÷ 16 × 3 = 225스텝, 어댑터 0.63GiB를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/finetune-evaluation-and-acceptance": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "평가셋 100건에서 3점 올랐다는 한 장면에서 기준, 기준선, 오차, 짝 비교, 두 문, 누출 막기까지 같은 가정 숫자로 이어져 나누면 사례를 다시 세워야 한다. 평가 일반론과 짝 비교 원리는 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 평가셋 200문항, 기준선 ③ 0.74와 ④ 0.78, 반폭 7.8·5.5·3.9·2.5, 20 대 12의 0.215와 24 대 8의 0.007, 겹침 4/6을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/encoder-classifier-finetuning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 과제(뉴스 제목 주제 분류)로 자료 점검, 후보 고르기, 학습 설정, 건수 곡선, 틀린 것 읽기, 이기는 조건까지 같은 숫자로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 분류 머리 구조와 지표 정의는 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 56/448/3,500/45,678건, 스텝 200/224/657, 항상 사회 정확도 0.406·매크로 F1 0.083, 짝 196/1,540/1,344, 600 대 13.4토큰을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/embedding-finetuning-walkthrough": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 과제(한국어 위키 검색)로 평가 고정, 분할, 질문 합성, 음성 예 캐기, 학습, 평가, 색인 재생성까지 같은 숫자로 이어지는 글이라 나누면 사례를 다시 세워야 한다. 손실식과 마진 거르기 원리는 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 학습 868/개발 213, 겹침 776편·107개·56질의, 1,973 → 1,410쌍, 32,835문단, 150,000 → 90,000쌍, 기울기 비 약 5,800배, 문턱 0.798, 1,407스텝, 4.57GB를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/grounded-qa-lora-walkthrough": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 과제를 합격 기준에서 자료 깔때기, 파일 한 줄, 설정, 판정까지 같은 숫자로 이어 붙인 글이라 나누면 사례를 다시 세워야 한다. 각 절차의 원리는 앞 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 1,800→1,350→1,600→1,480→1,430→1,400→학습 1,300 검증 100, 시험 168+32, 246스텝, 격차 11.5점을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/late-order-ontology-walkthrough": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 주문 라인의 지연을 결정에서 화면까지 끝까지 따라가야 키·표·손계산·행위가 한 사례로 이어진다. 나누면 같은 숫자를 여러 글에서 다시 세워야 해서 허브 한 편으로 둔다. 계열 비교와 행위 상세는 묶음의 다른 글이 소유한다.",
+    sharedGate:
+      "본문·그림·연습문제가 오늘 2027-01-05, SO-1042/2 약속 01-15와 PO-7731 입고 01-28, 출하 2일, 지연 15일, 마루씰 7일·18,500원, 40 × 3,500 = 140,000원을 data.ts와 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-design-from-decisions": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "결정 → 질문 → 개체 → 관계 → 이름 → 시험이 한 예제 위에서 이어져 나누면 같은 질문 다섯을 두 번 세워야 한다. 식별자·시간은 키가 흔들리는 사고에서 시작하는 별도 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 명사 14개 중 7개, SO-1042/2의 15일 지연, 마루씰 01-14 도착과 140,000원, 해오름부품 승인 시 240,000원을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-identifiers-time-history": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "재적재 때 편집이 사라지는 한 장면에서 키, 단위, 시간 두 축, 이력, 오늘에 기대는 값이 이어지므로 나누면 장면을 다시 세워야 한다. 병합 판정은 source-tables-to-objects-entity-resolution이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 행 번호 키로 2번이 SO-1042/1에 붙는 것, S-7242241384 대 S-49cd428c86, 1/12 결정·1/14 기록과 심사중·승인, 예정일 −3일과 +15일, 버전 객체 4,000개 대 객체 1,000개와 이력 3,000행, 마지막 발주일 1월 6일을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/source-tables-to-objects-entity-resolution": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "표 세 장의 키 불일치 하나를 정규화·차단·점수·문턱·관문까지 같은 숫자로 따라가므로 나누면 사례를 다시 세워야 한다. 문장에서 뽑은 mention의 해소는 knowledge-graph-construction이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 499,500 → 49,500쌍, 이름 +9.64·부품 +4.91·사전 −3.17 → 11.38 → 0.9996, 해오름부품 V-402 11.38 → 0.9996과 V-405 5.18 → 0.9732, 문턱 0.5·0.909·0.990, 발주 7745 1행 33%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-actions-writeback-permissions": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "행위 설계, 되쓰기 순서, 편집 병합, 권한, 승인, 대사가 대체 발주 지시 하나의 실패 경로 위에서 이어져 나누면 같은 사례를 반복해 세워야 한다. 스키마 변경과 키 변경은 별도 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 SO-1042/2의 140,000원, 한도 100,000원, 멱등 키 SO-1042/2|PO-7731|S-311, 약속 납기 01-15 → 편집 01-22, REQ-0001을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/field-project-twelve-weeks": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한 예제의 12주를 열 장면으로 잇는 글이라 장면을 나누면 숫자와 인물을 다시 세워야 한다. 직무 정의와 사건 모음은 같은 묶음의 앞 글이, 데이터 파악과 권한의 상세는 이웃 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 1,092/1,200=91.0%와 남은 108건, 72건(6%), 60건 중 22건 오류와 38/60=63.3%→43/60=71.7%, 승인율 9/29=31.0%→24/33=72.7%, SO-1042/2의 140,000원을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/tokenizer-adaptation-practice": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "600자 문서가 38%만 보이는 장면에서 세어 보기, 토큰 더하기, 새로 만들기, 바꾸면 깨지는 이유까지 한 가지 질문(내 토크나이저를 손볼까)에 이어져 나누면 사례를 다시 세워야 한다. 토크나이저 원리는 tokenizer 글이, 후보의 토큰 수 표는 base-model-selection이 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 138자 세 문장의 312/110/75토큰, 600자 문서의 1,356토큰과 38%, 표 151,936줄과 여유 267줄, 토큰 500개의 4,096,000 매개변수, 가상 말뭉치의 204·495를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/model-and-data-licensing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "모델은 허용형인데 자료와 출력에서 걸린 한 장면에서 출력으로 학습한 모델의 조건, 자료 꼬리표, 서비스 약관, 개인정보, 카드 칸까지 이용 조건이 붙는 곳 셋을 따라가는 한 흐름이라 나누면 사례를 다시 세워야 한다. 모델 라이선스의 세 행동 읽기는 base-model-selection이, 약관 질문 셋은 합성 자료 글이 이미 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 다섯 라이선스의 조항 번호, 여섯 데이터셋 꼬리표와 NC·ND 둘, 세 약관의 조항 위치(3.3(e), 17절, D.4(a), Use Restrictions)를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/korean-text-preprocessing": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "눈으로 같은 두 파일 이름이 다르다는 한 장면에서 NFC, NFKC, 공유 함수, 언어 판별, 형태소 분석, 문서 정리가 같은 가상 문장과 같은 출력으로 이어져 나누면 사례를 다시 세워야 한다. 정규형의 정의와 중복 판정, 파서 선택은 기존 글이 소유하므로 가리키기만 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 글자 한 3바이트 대 9바이트, 근저당권설정등기를 말소하였다 43 대 112바이트와 39 대 111토큰, Qwen 11 대 11, 한글 비율 0.91을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/adapter-export-and-serving": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "학습 직후 점수와 서빙 점수가 다른 한 장면에서 병합, 변환, 적재, 재평가, 되돌리기가 같은 어댑터와 같은 200문항 시험으로 이어져 나누면 사례를 다시 세워야 한다. 병합 동치와 어댑터 여러 개의 내부, GGUF 내부, 합격 기준은 기존 글이 소유하므로 가리키기만 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 어댑터 13,631,488개(약 26MiB), 병합 W′x=[4, −0.5], 156·155·149문항과 합격선 150문항, 짝 비교 0.180을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/forward-deployed-engineering-role": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "직무의 정의, 이웃과 가르는 질문, 환류와 비판이 하나의 요구서 일화에서 이어져 나누면 같은 일화를 다시 세워야 한다. 사건 모음은 다음 글(현장 사례집)이, 일정은 12주 글이 소유한다.",
+    sharedGate:
+      "본문·그림·연습문제가 SO-1042 두 번째 줄 15일 지연, 마루씰 도착 1월 14일과 추가 비용 140,000원, 53.3배·8.29배·약 6.4배, 17명 중 4·9·4명을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/forward-deployed-field-cases": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "은행 시험 한 시간에서 시작해 장면들이 출처 성격과 함께 이어져 있어 나누면 읽는 법(출처 라벨)을 반복해야 한다. 직무 정의는 앞 글이, 주 단위 일정은 12주 글이 소유한다.",
+    sharedGate:
+      "본문·그림·연습문제가 230만 × 5MB ≈ 11.5TB(14TB와 불일치), 33% → 95%(62%p, 약 2.9배), 63.3% → 78.3%, 17명 중 4명을 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -5881,4 +6250,45 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "quantum/qubit-hardware-metrics-and-platforms": "400ec96efd1ff054",
   "quantum/reading-quantum-resource-estimates": "820a618654a66654",
   "quantum/shor-algorithm-circuit-and-cost": "608add16fee2f718",
+  "ai/base-model-selection": "8ebf51c30ab04bcc",
+  "ai/block-scaled-fp4-formats": "b2feda868fdd6807",
+  "ai/chat-format-and-loss-masking": "838239ee6873bee1",
+  "ai/cost-per-solved-task": "20732feb59cd8edd",
+  "ai/embedding-finetuning-walkthrough": "635df53a2762b783",
+  "ai/encoder-classifier-finetuning": "c7b8967729f931ad",
+  "ai/finetune-evaluation-and-acceptance": "364a1c567d49ede6",
+  "ai/finetuning-data-sourcing": "bb79d740d7569b42",
+  "ai/finetuning-run-guide": "5cf5617149769d7e",
+  "ai/grounded-qa-lora-walkthrough": "cceb66d1d8fe7170",
+  "ai/learned-sparse-attention": "df112aad4261ac76",
+  "ai/model-adaptation-project-map": "4e0b19d5b7d02f2a",
+  "ai/small-language-model-design": "85271fab01f8b3b9",
+  "ai/synthetic-training-data-recipes": "c6f9eb787d88d72e",
+  "ai/thinking-tokens-and-effort": "cef220f557ea1df1",
+  "ai/training-data-quality-gates": "4fbfbcb8e62e11fa",
+  "cloud/dc-network-equipment-field-guide": "08515d809a95c536",
+  "gpu/dc-ai-build-korea-map": "bb2c7717a4c3b2a6",
+  "gpu/dc-colocation-due-diligence-ai": "1d7c13e91f84e1fa",
+  "gpu/dc-grid-impact-assessment-korea": "c56f1a380c669efc",
+  "gpu/device-addresses-and-pinning": "f1ac93c1d4f90aa9",
+  "gpu/device-io-path-diagnostics": "09652ebb4fbd89a8",
+  "gpu/gpudirect-rdma-address-path": "48a9ed83560614db",
+  "gpu/iommu-acs-and-device-isolation": "c0a53ca549b2c2c3",
+  "gpu/pcie-bar-mmio-dma": "51f4aa5ee1ec452f",
+  "gpu/pcie-packets-and-links": "5658069c32166f2a",
+  "gpu/rdma-verbs-queues-and-doorbells": "eab52a11d4759b75",
+  "ai/adapter-export-and-serving": "1be08488a634f8fe",
+  "ai/field-project-twelve-weeks": "6eaf47b9741ec7ef",
+  "ai/forward-deployed-engineering-role": "cf7dd8fd18c89fd9",
+  "ai/forward-deployed-field-cases": "d5b4687864285471",
+  "ai/korean-text-preprocessing": "5fd5769e81812a54",
+  "ai/late-order-ontology-walkthrough": "4b9229ec720d0b4c",
+  "ai/model-and-data-licensing": "411f13c026391bb8",
+  "ai/ontology-actions-writeback-permissions": "43d45a5fe07c1289",
+  "ai/ontology-design-from-decisions": "9164822f1cdb8daa",
+  "ai/ontology-identifiers-time-history": "3b3cb96e34ab2306",
+  "ai/source-tables-to-objects-entity-resolution": "d622c1d1a20a93bf",
+  "ai/tokenizer-adaptation-practice": "103ebb5abde6fe47",
+  "gpu/dc-floor-load-structure": "f6184f3c34119e0e",
+  "gpu/dc-liquid-cooling-building-retrofit": "12dde9a6ecb57519",
 };

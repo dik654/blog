@@ -680,6 +680,211 @@
       "route": "crypto/qkd-distance-nodes-and-device-attacks",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#양자컴퓨팅과-양자내성암호-열다섯-글-2026-12-24"
+    },
+    {
+      "route": "gpu/dc-ai-build-korea-map",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "gpu/dc-floor-load-structure",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "gpu/dc-liquid-cooling-building-retrofit",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "gpu/dc-grid-impact-assessment-korea",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "gpu/dc-colocation-due-diligence-ai",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "cloud/dc-network-equipment-field-guide",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터와-네트워크-장비-여섯-글-2026-12-25"
+    },
+    {
+      "route": "gpu/device-addresses-and-pinning",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/pcie-packets-and-links",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/pcie-bar-mmio-dma",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/iommu-acs-and-device-isolation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/rdma-verbs-queues-and-doorbells",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/gpudirect-rdma-address-path",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "gpu/device-io-path-diagnostics",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#장치-입출력-길-일곱-글-2026-12-25"
+    },
+    {
+      "route": "ai/model-adaptation-project-map",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/base-model-selection",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/finetuning-data-sourcing",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/synthetic-training-data-recipes",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/training-data-quality-gates",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/chat-format-and-loss-masking",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/finetuning-run-guide",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/finetune-evaluation-and-acceptance",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/encoder-classifier-finetuning",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/embedding-finetuning-walkthrough",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/grounded-qa-lora-walkthrough",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-절차-열한-글-2026-12-25"
+    },
+    {
+      "route": "ai/thinking-tokens-and-effort",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-다섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/cost-per-solved-task",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-다섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/learned-sparse-attention",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-다섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/block-scaled-fp4-formats",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-다섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/small-language-model-design",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-다섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/late-order-ontology-walkthrough",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/ontology-design-from-decisions",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/ontology-identifiers-time-history",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/source-tables-to-objects-entity-resolution",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/ontology-actions-writeback-permissions",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/field-project-twelve-weeks",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/tokenizer-adaptation-practice",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-보강-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/model-and-data-licensing",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-보강-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/korean-text-preprocessing",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-보강-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/adapter-export-and-serving",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#공개-모델-맞춤-보강-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/forward-deployed-engineering-role",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/forward-deployed-field-cases",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
     }
   ]
 }

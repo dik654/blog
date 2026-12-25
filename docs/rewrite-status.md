@@ -5081,3 +5081,62 @@
 
 - 새 카테고리 `quantum`에 큐비트·얽힘·게이트·간섭·푸리에 변환과 Shor·하드웨어 지표·표면 부호·결함 허용 게이트·자원 추정 읽기 열 편을 썼다.
 - crypto 양자 서랍에는 PQC 표준 지도, 하이브리드 키 교환, 인증서와 서명 크기, 전환 일정, QKD 거리와 장치 공격 다섯 편을 더했고 기존 양자 글 다섯 편을 2026-12 기준으로 고쳤다.
+
+## 한국 AI 데이터센터와 네트워크 장비 여섯 글 (2026-12-25)
+
+- `gpu/dc-ai-build-korea-map`: 한국에서 AI 데이터센터를 짓는 흐름(입지·전력·냉각·계약)을 관문 순서로 보이는 큰 그림
+- `gpu/dc-floor-load-structure`: 랙 무게를 바닥 하중(kPa)으로 바꿔 확인하는 계산과 이중마루 하중 경로
+- `gpu/dc-liquid-cooling-building-retrofit`: 공기와 물의 열 운반 차이와, 액체 냉각이 건물 배관·바닥에 요구하는 것
+- `gpu/dc-grid-impact-assessment-korea`: 전력계통 영향평가의 기한을 달력으로 따라가고 변압기 부하율을 계산
+- `gpu/dc-colocation-due-diligence-ai`: 코로케이션 계약에서 MW 세 숫자와 랙당 kW 한도를 확인하는 목록
+- `cloud/dc-network-equipment-field-guide`: 스위치·방화벽·부하분산 장비의 모델명과 사양표 읽는 법, 가격 범위, 광·케이블, 랙 설치 방향
+
+## 장치 입출력 길 일곱 글 (2026-12-25)
+
+- `gpu/device-addresses-and-pinning`: 장치가 쓰는 세 주소와 메모리 고정(pinning)의 비용
+- `gpu/pcie-packets-and-links`: PCIe 패킷과 링크 폭·세대에 따른 처리량 계산
+- `gpu/pcie-bar-mmio-dma`: BAR 창과 MMIO, DMA가 일어나는 순서
+- `gpu/iommu-acs-and-device-isolation`: IOMMU 모드와 ACS가 장치 격리와 P2P에 미치는 영향
+- `gpu/rdma-verbs-queues-and-doorbells`: RDMA verbs의 큐와 초인종(doorbell)이 한 번의 쓰기를 보내는 순서
+- `gpu/gpudirect-rdma-address-path`: GPU 메모리를 NIC가 직접 읽게 하는 등록 사슬과 두 길(peermem·dma-buf)
+- `gpu/device-io-path-diagnostics`: 조용히 느린 길로 떨어지는 함정을 증상에서 확인하는 표
+
+## 공개 모델 맞춤 절차 열한 글 (2026-12-25)
+
+- `ai/model-adaptation-project-map`: 틀린 답을 지식·형식·능력으로 나눠 맞춤 수단을 고르는 열두 걸음
+- `ai/base-model-selection`: 라이선스·크기·한국어 토큰 수로 기본 모델 후보를 거르기
+- `ai/finetuning-data-sourcing`: 자료 출처와 건수, 학습 곡선으로 얼마나 필요한지 가늠하기
+- `ai/synthetic-training-data-recipes`: 합성 자료의 생성·거르기·섞기 절차와 손계산
+- `ai/training-data-quality-gates`: 누수·중복·개인정보를 학습 전에 거르는 검문
+- `ai/chat-format-and-loss-masking`: 대화 템플릿과 손실을 걸 칸을 가리는 방법
+- `ai/finetuning-run-guide`: 학습 설정과 메모리 견적, 손실 곡선 읽기
+- `ai/finetune-evaluation-and-acceptance`: 맞춘 모델 한 건의 합격 기준과 신뢰구간 계산
+- `ai/encoder-classifier-finetuning`: 공개 데이터로 인코더 분류기를 맞추는 절차
+- `ai/embedding-finetuning-walkthrough`: 공개 데이터로 임베딩 모델을 맞추는 절차와 어려운 음성 고르기
+- `ai/grounded-qa-lora-walkthrough`: 조문을 근거로 인용해 답하는 모델을 LoRA로 맞추는 한 건
+
+## 추론 효율 다섯 글 (2026-12-25)
+
+- `ai/thinking-tokens-and-effort`: 생각 토큰과 노력 설정이 지연과 청구서를 바꾸는 방식
+- `ai/cost-per-solved-task`: 토큰 단가가 아니라 풀린 과제 하나당 비용으로 세기
+- `ai/learned-sparse-attention`: 인덱서가 고른 토큰만 계산하는 학습형 희소 어텐션
+- `ai/block-scaled-fp4-formats`: 블록마다 크기 조절값을 두는 4비트 부동소수 형식
+- `ai/small-language-model-design`: 단어표·깊이·폭·맥락 저장량으로 작은 모델의 예산 계산
+
+## 온톨로지 실무와 현장 프로젝트 여섯 글 (2026-12-25)
+
+- `ai/late-order-ontology-walkthrough`: 납기 지연 주문 하나로 결정에서 화면까지 온톨로지를 따라가는 예제 허브
+- `ai/ontology-design-from-decisions`: 결정 문장과 역량 질문에서 개체·관계를 뽑는 설계 절차
+- `ai/ontology-identifiers-time-history`: 식별자·유효 시간과 기록 시간·이력을 두는 자리
+- `ai/source-tables-to-objects-entity-resolution`: 표 세 장을 객체로 올리는 정규화·차단·확률 모형과 품질 관문
+- `ai/ontology-actions-writeback-permissions`: 행위와 원 시스템 되쓰기 순서, 실패 처리, 권한
+- `ai/forward-deployed-engineering-role`: 현장 엔지니어의 직무와 자갈길을 고속도로로 만드는 일반화
+- `ai/forward-deployed-field-cases`: 현장 엔지니어가 마주친 문제와 해결·실패를 출처 성격을 밝힌 장면으로
+- `ai/field-project-twelve-weeks`: 현장 프로젝트 12주를 장면으로 따라가고 지어낸 부분과 실제 사례를 구분
+
+## 공개 모델 맞춤 보강 네 글 (2026-12-25)
+
+- `ai/tokenizer-adaptation-practice`: 남의 토크나이저를 세어 보고, 토큰을 더하고, 새로 학습하는 절차
+- `ai/model-and-data-licensing`: 모델·자료·출력의 이용 조건을 원문에서 읽는 법
+- `ai/korean-text-preprocessing`: 유니코드 정규화와 문체 정리 등 한국어 학습 자료 전처리
+- `ai/adapter-export-and-serving`: 어댑터를 병합·변환·적재하고 되돌리는 절차

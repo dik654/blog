@@ -328,6 +328,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           ),
           branch("fast-weight-memory-and-chunkwise-recurrence"),
           branch("sparse-windowed-attention-patterns"),
+          branch("learned-sparse-attention"),
           branch("differential-attention"),
           branch("yarn-rope-extension"),
           branch("multi-head-latent-attention-mechanics"),
@@ -337,9 +338,9 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
       {
         id: "experts-and-features",
         kind: "why",
-        title: "전문가 나누기와 내부 읽기",
+        title: "전문가 나누기, 작은 모델, 생각 예산",
         question:
-          "파라미터 수와 실제 계산량이 왜 다르고, 안에서 무엇이 켜지는지는 어떻게 읽나?",
+          "파라미터 수와 실제 계산량이 왜 다르고, 같은 문제를 작은 모델이나 생각 토큰으로 풀 때 비용은 어떻게 갈리나?",
         articles: [
           backbone(
             "mixture-of-experts",
@@ -347,6 +348,12 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           ),
           branch("moe-routing-and-load-balancing"),
           branch("sparse-autoencoder"),
+          backbone(
+            "thinking-tokens-and-effort",
+            "생각 토큰과 노력 설정이 응답 시간과 청구서를 어떻게 바꾸는지입니다.",
+          ),
+          branch("cost-per-solved-task"),
+          branch("small-language-model-design"),
         ],
       },
       {
@@ -720,6 +727,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "network-fault-isolation",
             "찾고 고친다: 범위부터 정하고 아래층에서 위층으로 한 칸씩 올라가는 순서입니다.",
           ),
+          branch("dc-network-equipment-field-guide"),
         ],
       },
     ],

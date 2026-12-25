@@ -31,6 +31,12 @@ const gpu: Category = {
           icon: "🧠",
         },
         {
+          slug: "hw-device-io",
+          name: "Device I/O",
+          description: "장치가 메모리와 데이터를 주고받는 방식: 주소, PCIe, DMA, IOMMU, RDMA",
+          icon: "🔗",
+        },
+        {
           slug: "hw-infra",
           name: "Infrastructure",
           description: "전력, 냉각, 네트워크, interconnect, 데이터센터 반입",
@@ -47,6 +53,12 @@ const gpu: Category = {
           name: "Data Center Operations",
           description: "인수 뒤 운영: 수전·전력 요금·냉각·랙 앞 작업·장애 대응",
           icon: "🔌",
+        },
+        {
+          slug: "hw-dc-build",
+          name: "Data Center Build & Siting",
+          description: "짓기 전: 입지·건축·수냉 요구·전력계통 인허가·한국 제도",
+          icon: "🏗",
         },
       ],
     },
