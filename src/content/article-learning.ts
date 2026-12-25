@@ -279889,7 +279889,7 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "global",
         intuition: "두 진폭을 같은 각도로 한꺼번에 돌리는 것은 지도 전체를 같은 만큼 옮기는 것과 같아 서로의 상대 위치가 변하지 않는다.",
         workedExample: "(−0.71, −0.71)은 (0.71, 0.71)과 같은 상태이고 H 뒤에 항상 0이며, (0.71, −0.71)은 H 뒤에 항상 1이라 다른 상태다.",
-        boundary: "여기서는 큐비트 하나만 다룬다.",
+        boundary: "여러 큐비트 중 일부에만 걸리는 위상은 전역이 아니라 상대 위상이 된다. 이 글은 큐비트 하나의 범위만 다룬다.",
       },
       {
         id: "bloch-sphere",
