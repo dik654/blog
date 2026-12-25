@@ -38,17 +38,17 @@ const SCENES = [
   {
     label: "nearest-rank: 순위를 올림해 그 값을 읽는다",
     summary: `ceil(0.95×100) = ${NR100.rank}번째 → ${fmt(NR100.value)}초`,
-    note: `표본 100개를 작은 값부터 세웠을 때 끝의 12개입니다. 95%에 해당하는 순위 95를 1부터 세어 그 칸의 값 ${fmt(NR100.value)}초를 그대로 읽습니다. 95번째까지가 이 값 이하이므로 적어도 95%가 ${fmt(NR100.value)}초 이하입니다.`,
+    note: `표본 100개를 작은 값부터 세웠을 때 끝의 12개다. 95%에 해당하는 순위 95를 1부터 세어 그 칸의 값 ${fmt(NR100.value)}초를 그대로 읽는다. 95번째까지가 이 값 이하이므로 적어도 95%가 ${fmt(NR100.value)}초 이하다.`,
   },
   {
     label: "선형 보간: 0부터 센 위치 사이를 잇는다",
     summary: `${fmt(LI100.pos)} → ${fmt(LI100.value)}초`,
-    note: `NumPy 기본 방식은 0부터 센 위치 0.95×99=${fmt(LI100.pos)}를 씁니다. 0기반 ${LI100.lo}(95번째, ${fmt(SAMPLE_100[LI100.lo])}초)와 ${LI100.lo + 1}(96번째, ${fmt(SAMPLE_100[LI100.lo + 1])}초) 사이의 ${Math.round(LI100.frac * 100)}% 지점이라 ${fmt(LI100.value)}초입니다. 두 값 모두 1.5초 아래입니다.`,
+    note: `NumPy 기본 방식은 0부터 센 위치 0.95×99=${fmt(LI100.pos)}를 쓴다. 0기반 ${LI100.lo}(95번째, ${fmt(SAMPLE_100[LI100.lo])}초)와 ${LI100.lo + 1}(96번째, ${fmt(SAMPLE_100[LI100.lo + 1])}초) 사이의 ${Math.round(LI100.frac * 100)}% 지점이라 ${fmt(LI100.value)}초다. 두 값 모두 1.5초 아래다.`,
   },
   {
     label: "20개 중 19개가 0초, 마지막이 100초",
     summary: `nearest-rank ${fmt(NR20.value)}초 · 선형 보간 ${fmt(LI20.value)}초`,
-    note: `nearest-rank는 ceil(0.95×20)=${NR20.rank}번째의 ${fmt(NR20.value)}초입니다. 선형 보간은 0기반 ${fmt(LI20.pos)}, 곧 0초와 100초 사이 ${Math.round(LI20.frac * 100)}% 지점이라 ${fmt(LI20.value)}초입니다. 1초 이하가 19/20=95%이므로 "1초 이하가 95%"와 맞는 쪽은 nearest-rank입니다.`,
+    note: `nearest-rank는 ceil(0.95×20)=${NR20.rank}번째의 ${fmt(NR20.value)}초다. 선형 보간은 0기반 ${fmt(LI20.pos)}, 곧 0초와 100초 사이 ${Math.round(LI20.frac * 100)}% 지점이라 ${fmt(LI20.value)}초다. 1초 이하가 19/20=95%이므로 "1초 이하가 95%"와 맞는 쪽은 nearest-rank다.`,
   },
 ];
 
@@ -106,9 +106,9 @@ export default function PercentileDefinitionViz() {
   return (
     <LatencySceneShell
       eyebrow="Percentile 정의"
-      title="같은 정렬 표본인데 두 정의가 읽는 자리는 다릅니다"
-      description="칸 하나가 정렬한 표본 하나입니다(20개 표본의 같은 0초 18개는 한 칸으로 묶음). 위 줄은 1부터 센 순위, 가운데는 값(초, 100개 표본은 TTFT), 아래 줄은 프로그램 배열처럼 0부터 센 위치입니다."
-      note="100개 표본과 20개 표본은 모두 본문 9절의 설명용 가정입니다."
+      title="같은 정렬 표본인데 두 정의가 읽는 자리는 다르다"
+      description="칸 하나가 정렬한 표본 하나다(20개 표본의 같은 0초 18개는 한 칸으로 묶음). 위 줄은 1부터 센 순위, 가운데는 값(초, 100개 표본은 TTFT), 아래 줄은 프로그램 배열처럼 0부터 센 위치다."
+      note="100개 표본과 20개 표본은 모두 본문 9절의 설명용 가정이다."
       ariaLabel="nearest-rank와 선형 보간 percentile 비교"
       scenes={SCENES}
       render={(active) => {
@@ -149,7 +149,7 @@ export default function PercentileDefinitionViz() {
             {active === 1 ? (
               <Ruler left={SAMPLE_100[LI100.lo]} right={SAMPLE_100[LI100.lo + 1]} loIdx={LI100.lo} frac={LI100.frac} value={LI100.value} />
             ) : (
-              <p className="mt-4 text-xs text-muted-foreground">파란 칸 하나의 값을 그대로 읽습니다. 사이를 잇지 않습니다.</p>
+              <p className="mt-4 text-xs text-muted-foreground">파란 칸 하나의 값을 그대로 읽는다. 사이를 잇지 않는다.</p>
             )}
           </div>
         );

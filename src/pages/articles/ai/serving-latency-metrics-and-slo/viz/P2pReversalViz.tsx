@@ -35,9 +35,9 @@ export default function P2pReversalViz() {
   return (
     <VizFrame
       eyebrow="설정이 뒤집히는 자리"
-      title="동시 처리량에 좋은 설정과 한 사람의 속도에 좋은 설정이 서로 다릅니다"
-      description="본문의 커뮤니티 기록(40K 토큰 문맥)에서 GPU끼리 직접 주고받는 P2P 경로를 끄고 켠 두 설정을 나란히 놓았습니다. 동시 100요청의 요청당 값은 합계를 100으로 나눈 계산입니다."
-      note="현장 경험 기록이며 이 글이 직접 잰 값이 아닙니다. 두 패널은 축의 최댓값이 다릅니다."
+      title="동시 처리량에 좋은 설정과 한 사람의 속도에 좋은 설정이 서로 다르다"
+      description="본문의 커뮤니티 기록(40K 토큰 문맥)에서 GPU끼리 직접 주고받는 P2P 경로를 끄고 켠 두 설정을 나란히 놓았다. 동시 100요청의 요청당 값은 합계를 100으로 나눈 계산이다."
+      note="현장 경험 기록이며 이 글이 직접 잰 값이 아니다. 두 패널은 축의 최댓값이 다르다."
     >
       <div className="grid min-w-0 gap-6 sm:grid-cols-2" data-viz-canvas>
         {PANELS.map((panel) => (
@@ -66,7 +66,7 @@ export default function P2pReversalViz() {
           </div>
         ))}
         <p className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground sm:col-span-2">
-          100요청을 함께 돌리면 P2P를 끈 쪽이 합계 약 900 대 600으로 많이 냅니다. 요청 하나만 돌리면 P2P를 켠 쪽이 65 대 44로 빠릅니다. 그래서 본문은 합계의 최댓값 대신 요청별 속도 약속을 지키는 동시성에서 잰 합계를 용량의 분모로 씁니다.
+          100요청을 함께 돌리면 P2P를 끈 쪽이 합계 약 900 대 600으로 많이 내지만, 요청 하나만 돌리면 P2P를 켠 쪽이 65 대 44로 빠르다. 그래서 본문은 합계의 최댓값 대신 요청별 속도 약속을 지키는 동시성에서 잰 합계를 용량의 분모로 쓴다.
         </p>
       </div>
     </VizFrame>

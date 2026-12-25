@@ -10,7 +10,7 @@ export interface LatencyShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림·제목·설명을 모두 겹쳐 두어 장면을 넘겨도 조작부가 움직이지 않습니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림·제목·설명을 모두 겹쳐 두어 장면을 넘겨도 조작부가 움직이지 않습니다. */
 export default function LatencySceneShell({
   eyebrow,
   title,

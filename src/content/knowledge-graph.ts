@@ -22574,7 +22574,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Time to First Token (TTFT)",
     aliases: ["Time to First Token (TTFT)", "TTFT", "첫 token 지연"],
     definition:
-      "이 글에서는 client가 요청을 보낸 시각부터 첫 토큰을 받을 때까지를 같은 시계로 잽니다. 서버 접수부터 재면 요청 전송 구간이 빠집니다. 실제 도구가 빈 내용의 이벤트도 첫 도착으로 세는지 확인해야 합니다.",
+      "이 글에서는 client가 요청을 보낸 시각부터 첫 토큰을 받을 때까지를 같은 시계로 잰다. 서버 접수부터 재면 요청 전송 구간이 빠진다. 실제 도구가 빈 내용의 이벤트도 첫 도착으로 세는지 확인해야 한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#metrics",
   },
   "inter-token-latency": {
@@ -22584,7 +22584,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Inter-Token Latency (ITL)",
     aliases: ["Inter-Token Latency (ITL)", "ITL", "Token 간격 지연"],
     definition:
-      "연속한 토큰 또는 수신 이벤트 사이의 관측 간격입니다. 토큰별 시각과 묶음 응답 시각·토큰 수 정규화의 정의를 명시하며, 원시 이벤트 목록과 요청별 평균 TPOT를 구분합니다.",
+      "연속한 토큰 또는 수신 이벤트 사이의 관측 간격이다. 토큰별 시각과 묶음 응답 시각·토큰 수 정규화의 정의를 명시해야 하며, 원시 이벤트 목록과 요청별 평균 TPOT를 구분한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#metrics",
   },
   "time-per-output-token": {
@@ -22594,7 +22594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Time per Output Token (TPOT)",
     aliases: ["Time per Output Token (TPOT)", "TPOT"],
     definition:
-      "출력 토큰이 n≥2개이고 E2E를 마지막 토큰 수신까지로 정의하면 (E2E−TTFT)/(n−1)은 요청 하나의 평균 토큰 간격입니다. n=1에서는 정의되지 않습니다. 묶음 이벤트나 뒤따르는 usage 이벤트로 계산한 도구 값은 토큰별 간격 평균과 다를 수 있습니다.",
+      "출력 토큰이 n≥2개이고 E2E를 마지막 토큰 수신까지로 정의하면 (E2E−TTFT)/(n−1)은 요청 하나의 평균 토큰 간격이다. n=1에서는 정의되지 않는다. 묶음 이벤트나 뒤따르는 usage 이벤트로 계산한 도구 값은 토큰별 간격 평균과 다를 수 있다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#metrics",
   },
   "end-to-end-request-latency": {
@@ -22604,7 +22604,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "End-to-end request latency (E2E)",
     aliases: ["End-to-End Latency", "E2E latency", "E2EL", "Request latency"],
     definition:
-      "정한 요청 시작부터 종료 사건까지의 경과 시간입니다. 같은 client 시계와 토큰별 수신 시각을 쓰고 n≥2일 때 마지막 토큰 기준 E2E는 TTFT+(n−1)·TPOT입니다. 마지막 usage 이벤트를 종료로 삼으면 값이 달라지며 응답 길이만으로 지연을 정할 수 없습니다.",
+      "정한 요청 시작부터 종료 사건까지의 경과 시간이다. 같은 client 시계와 토큰별 수신 시각을 쓰고 n≥2일 때 마지막 토큰 기준 E2E는 TTFT+(n−1)·TPOT다. 마지막 usage 이벤트를 종료로 삼으면 값이 달라지며, 응답 길이만으로 지연을 정할 수는 없다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#metrics",
   },
   "serving-throughput-rate": {
@@ -22621,7 +22621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Request throughput",
     ],
     definition:
-      "정한 관측 시간에 센 출력 토큰 수나 완료 요청 수를 그 시간으로 나눈 처리량입니다. 본문의 60초·24000토큰·120완료 요청은 400토큰/s와 2요청/s입니다. 표본 포함 기준과 시간 창을 명시하며 서버 합계를 요청별 지연과 구분합니다.",
+      "정한 관측 시간에 센 출력 토큰 수나 완료 요청 수를 그 시간으로 나눈 처리량이다. 본문의 60초·24000토큰·120완료 요청은 400토큰/s와 2요청/s다. 표본 포함 기준과 시간 창을 명시해야 하며, 서버 합계는 요청별 지연과 구분한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#throughput",
   },
   "latency-throughput-tradeoff": {
@@ -22635,7 +22635,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Batch size vs latency",
     ],
     definition:
-      "묶음 크기와 대기열이 서버 처리량 및 개별 요청의 지연에 함께 영향을 주는 관계입니다. B개 요청이 매 동기식 실행마다 한 토큰씩 낸다는 모형에서는 처리량이 B/t(B)이지만, t(B)가 반드시 완만하게 증가하거나 모든 client ITL과 같다는 보장은 없습니다. 실제 부하에서 두 값을 함께 측정합니다.",
+      "묶음 크기와 대기열이 서버 처리량과 개별 요청의 지연에 함께 영향을 주는 관계다. B개 요청이 매 동기식 실행마다 한 토큰씩 낸다는 모형에서는 처리량이 B/t(B)이지만, t(B)가 반드시 완만하게 증가하거나 모든 client ITL과 같다는 보장은 없다. 실제 부하에서 두 값을 함께 측정한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#throughput",
   },
   "latency-percentile-distribution": {
@@ -22655,7 +22655,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Tail Latency",
     ],
     definition:
-      "정렬된 지연 표본에서 정해진 순위 또는 보간 규칙으로 누적 위치를 읽는 분포 요약입니다. Nearest-rank와 선형 보간은 다를 수 있으며 동점·표본 수·실패 및 중도 절단을 함께 보고합니다.",
+      "정렬된 지연 표본에서 정해진 순위 또는 보간 규칙으로 누적 위치를 읽는 분포 요약이다. Nearest-rank와 선형 보간은 다를 수 있으며, 동점·표본 수·실패 및 중도 절단을 함께 보고한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#distribution",
   },
   "serving-latency-slo": {
@@ -22670,7 +22670,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Latency SLO",
     ],
     definition:
-      "지연 측정 지점과 사건·percentile 방식·대상 표본·평가 기간·허용 위반율을 고정한 서비스 목표입니다. 요청별 조건과 구간별 목표를 구분하며 미관측 구간의 처리와 분모를 사전에 정합니다.",
+      "지연 측정 지점과 사건·percentile 방식·대상 표본·평가 기간·허용 위반율을 고정한 서비스 목표다. 요청별 조건과 구간별 목표를 구분하며, 미관측 구간의 처리와 분모를 사전에 정한다.",
     canonicalHref: "/cs/ai/serving-latency-metrics-and-slo#slo",
   },
   "prefill-compute-bound-regime": {
@@ -45256,7 +45256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다대일 쏠림(incast)과 스위치 버퍼가 차는 시간",
     aliases: ["Incast", "Many-to-one congestion"],
     definition:
-      "여러 송신자가 같은 순간 한 수신자로 보낼 때 들어오는 속도 합에서 나가는 속도를 뺀 만큼이 포트 큐에 쌓이고, 큐 크기를 그 속도로 나눈 시간 안에 넘치는 현상입니다. 손실에 약한 RDMA NIC는 넘침을 막는 쪽으로 설계가 기울어 멈춤선·표시선과 여유 버퍼를 같은 계산 위에서 정합니다.",
+      "여러 송신자가 같은 순간 한 수신자로 보낼 때 들어오는 속도 합에서 나가는 속도를 뺀 만큼이 포트 큐에 쌓이고, 큐 크기를 그 속도로 나눈 시간 안에 넘치는 현상이다. 손실에 약한 RDMA NIC는 넘침을 막는 쪽으로 설계가 기울어, 멈춤선·표시선과 여유 버퍼를 같은 계산 위에서 정한다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#worked-example",
   },
   "roce-pfc-pause-hop-by-hop": {
@@ -45266,7 +45266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PFC: 받는 쪽이 앞 링크를 우선순위별로 멈추는 홉별 정지",
     aliases: ["Priority Flow Control", "PFC", "PAUSE frame"],
     definition:
-      "받는 쪽 큐가 멈춤선을 넘으면 연결된 앞 링크에 PAUSE를 보내 그 우선순위의 전송을 멈추게 해 손실을 없애는 이더넷 기능입니다. 멈춤이 닿는 동안 더 들어오는 양을 받을 여유 버퍼가 필요하고, 멈춤이 흐름이 아니라 포트와 우선순위 단위라 혼잡과 무관한 흐름까지 멈추는 한계가 있습니다.",
+      "받는 쪽 큐가 멈춤선을 넘으면 연결된 앞 링크에 PAUSE를 보내 그 우선순위의 전송을 멈추게 해 손실을 없애는 이더넷 기능이다. 멈춤이 닿는 동안 더 들어오는 양을 받을 여유 버퍼가 필요하고, 멈춤이 흐름이 아니라 포트와 우선순위 단위라 혼잡과 무관한 흐름까지 멈추는 한계가 있다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#pfc-pause",
   },
   "roce-ecn-dcqcn-rate-control": {
@@ -45276,7 +45276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ECN 표시와 DCQCN: 스위치는 표시하고 보내는 NIC가 속도를 줄임",
     aliases: ["DCQCN", "ECN marking", "CNP", "Congestion notification packet"],
     definition:
-      "스위치가 큐 길이에 비례하는 확률로 패킷에 혼잡 표시만 하고, 받는 NIC가 쪽지(CNP)를 돌려보내면 보내는 NIC가 흐름별로 속도를 줄이고 쪽지가 없으면 되올리는 방식입니다. 표시 시작선이 멈춤선보다 먼저 와야 PFC가 드물게 걸리며, 한 비트 신호라 수렴이 느리고 파라미터가 얽히는 한계가 있습니다.",
+      "스위치가 큐 길이에 비례하는 확률로 패킷에 혼잡 표시만 하고, 받는 NIC가 쪽지(CNP)를 돌려보내면 보내는 NIC가 흐름별로 속도를 줄이고 쪽지가 없으면 되올리는 방식이다. 표시 시작선이 멈춤선보다 먼저 와야 PFC가 드물게 걸리며, 한 비트 신호라 수렴이 느리고 파라미터가 얽히는 한계가 있다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#ecn-dcqcn",
   },
   "roce-pfc-incident-watchdog": {
@@ -45286,7 +45286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PFC 사고: PAUSE 폭주·deadlock과 watchdog",
     aliases: ["PFC storm", "PFC watchdog", "PFC deadlock"],
     definition:
-      "고장 난 NIC 하나가 PAUSE를 계속 보내 ToR에서 상위 스위치로 멈춤이 번지거나, 무손실 패킷이 뿌려져 버퍼 의존에 고리가 생기는 사고입니다. 수신 정지를 감지해 PAUSE 생성이나 해당 포트의 무손실 동작을 끄는 watchdog이 대책이고, 경로를 제한해 고리를 못 만들게 하는 예방과는 다른 층입니다.",
+      "고장 난 NIC 하나가 PAUSE를 계속 보내 ToR에서 상위 스위치로 멈춤이 번지거나, 무손실 패킷이 뿌려져 버퍼 의존에 고리가 생기는 사고다. 수신 정지를 감지해 PAUSE 생성이나 해당 포트의 무손실 동작을 끄는 watchdog이 대책이고, 경로를 제한해 고리를 못 만들게 하는 예방과는 다른 층이다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#pfc-incidents",
   },
   "roce-congestion-control-location": {
@@ -45296,7 +45296,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "혼잡 조치의 위치: 스위치 쪽, 서버 쪽, InfiniBand 크레딧",
     aliases: ["Host-side vs switch-side congestion control", "Credit-based flow control"],
     definition:
-      "혼잡을 어디서 감지하고 어디서 조치하는지로 접근을 가르는 기준입니다. 스위치 쪽은 큐를 보고 표시하거나 멈추게 하고 서버 NIC는 그대로 두며, 서버 쪽은 보내는 양과 재전송을 바꾸고 스위치를 건드리지 않습니다. InfiniBand는 받을 자리를 확인한 만큼만 보내는 사전 허가라 정지 신호가 닿는 동안의 여유 버퍼가 필요 없습니다.",
+      "혼잡을 어디서 감지하고 어디서 조치하는지로 접근을 가르는 기준이다. 스위치 쪽은 큐를 보고 표시하거나 멈추게 하고 서버 NIC는 그대로 두며, 서버 쪽은 보내는 양과 재전송을 바꾸고 스위치를 건드리지 않는다. InfiniBand는 받을 자리를 확인한 만큼만 보내는 사전 허가라 정지 신호가 닿는 동안의 여유 버퍼가 필요 없다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#who-controls",
   },
   "inference-rdma-need-boundary": {
@@ -45306,7 +45306,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "추론에서 서버 사이 RDMA가 필요한 지점",
     aliases: ["When inference needs RDMA", "Cross-node KV transfer fabric"],
     definition:
-      "모델과 KV 캐시가 서버 한 대 안에서 끝나면 서버 사이 RDMA 망이 필요 없고, 모델을 여러 서버에 쪼개거나 prefill과 decode를 서버로 나눠 KV 캐시가 서버를 건너는 순간부터 필요해지는 경계입니다. 필요한 망이 없으면 전송이 오류 없이 TCP로 떨어져 첫 토큰이 늦어집니다.",
+      "모델과 KV 캐시가 서버 한 대 안에서 끝나면 서버 사이 RDMA 망이 필요 없고, 모델을 여러 서버에 쪼개거나 prefill과 decode를 서버로 나눠 KV 캐시가 서버를 건너는 순간부터 필요해지는 경계다. 필요한 망이 없으면 전송이 오류 없이 TCP로 떨어져 첫 토큰이 늦어진다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#inference-need",
   },
   "vendor-benchmark-condition-reading": {
@@ -45316,7 +45316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공급자 벤치마크 수치의 지점·조건 읽기",
     aliases: ["Reading vendor benchmark numbers", "Cherry-picked benchmark points"],
     definition:
-      "큰 숫자가 표의 어느 지점에서 나왔는지를 표에서 되짚고, 같은 표에서 반대 방향으로 나오는 지표를 함께 보고, 시험 규모가 검증하지 못하는 것과 숫자가 조건 없이 옮겨 다니는지를 확인하는 방법입니다. 도입 전에는 PAUSE 수, 표시와 쪽지 수, 재전송, P99 지연, 전송 종류를 직접 잽니다.",
+      "큰 숫자가 표의 어느 지점에서 나왔는지를 표에서 되짚고, 같은 표에서 반대 방향으로 나오는 지표를 함께 보고, 시험 규모가 검증하지 못하는 것과 숫자가 조건 없이 옮겨 다니는지를 확인하는 방법이다. 도입 전에는 PAUSE 수, 표시와 쪽지 수, 재전송, P99 지연, 전송 종류를 직접 잰다.",
     canonicalHref: "/cs/gpu/roce-congestion-host-vs-switch#reading-vendor-numbers",
   },
   "congestion-signal-four-kinds": {
@@ -46742,7 +46742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큐비트 하나의 상태: 진폭 쌍",
     aliases: ["Single-qubit state as amplitude pair", "Qubit amplitudes (α, β)"],
     definition:
-      "큐비트 하나의 상태를 0이 나올 진폭 α와 1이 나올 진폭 β의 쌍으로 적고, 두 진폭 크기의 제곱을 더하면 1이라는 조건 하나만 두는 표현입니다. 진폭은 음수나 복소수일 수 있고 측정 확률은 크기의 제곱입니다.",
+      "큐비트 하나의 상태를 0이 나올 진폭 α와 1이 나올 진폭 β의 쌍으로 적고, 두 진폭 크기의 제곱을 더하면 1이라는 조건 하나만 두는 표현이다. 진폭은 음수나 복소수일 수 있고 측정 확률은 크기의 제곱이다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#case",
   },
   "relative-phase-visible-after-gate": {
@@ -46752,7 +46752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상대 위상은 다음 게이트 뒤에 보인다",
     aliases: ["Relative phase", "상대 위상"],
     definition:
-      "두 진폭 사이의 각도 차이이며, 바로 재면 확률에 나타나지 않지만 H 게이트처럼 두 진폭을 더하고 빼는 연산 뒤의 확률을 정합니다. 둘째 진폭의 각도가 φ인 반반 상태는 H 뒤에 0이 나올 확률이 cos²(φ÷2)입니다.",
+      "두 진폭 사이의 각도 차이이며, 바로 재면 확률에 나타나지 않지만 H 게이트처럼 두 진폭을 더하고 빼는 연산 뒤의 확률을 정한다. 둘째 진폭의 각도가 φ인 반반 상태는 H 뒤에 0이 나올 확률이 cos²(φ÷2)다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#phase",
   },
   "global-phase-invisible": {
@@ -46762,7 +46762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전역 위상은 관측되지 않는다",
     aliases: ["Global phase"],
     definition:
-      "두 진폭에 같은 각도를 한꺼번에 곱하는 변화이며, 연산이 선형이어서 어떤 연산과 측정을 이어도 확률을 바꾸지 못해 같은 상태로 취급합니다. 의미가 있는 것은 상대 위상뿐이라 상태의 자유도는 확률 비율과 상대 위상 둘입니다.",
+      "두 진폭에 같은 각도를 한꺼번에 곱하는 변화이며, 연산이 선형이어서 어떤 연산과 측정을 이어도 확률을 바꾸지 못해 같은 상태로 취급한다. 의미가 있는 것은 상대 위상뿐이라 상태의 자유도는 확률 비율과 상대 위상 둘이다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#global",
   },
   "bloch-sphere": {
@@ -46772,7 +46772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "블로흐 구",
     aliases: ["Bloch sphere"],
     definition:
-      "큐비트 하나의 모든 상태를 구 표면의 점으로 그리는 방법으로 북극이 0, 남극이 1이고 위도가 확률 비율을, 경도가 상대 위상을 나타냅니다. 구 위 각도는 상태 벡터 사이 각도의 두 배이며 게이트는 구의 회전입니다. 큐비트 하나짜리 그림이라 얽힌 큐비트 여럿에는 쓸 수 없습니다.",
+      "큐비트 하나의 모든 상태를 구 표면의 점으로 그리는 방법으로 북극이 0, 남극이 1이고 위도가 확률 비율을, 경도가 상대 위상을 나타낸다. 구 위 각도는 상태 벡터 사이 각도의 두 배이며 게이트는 구의 회전이다. 큐비트 하나짜리 그림이라 얽힌 큐비트 여럿에는 쓸 수 없다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#bloch",
   },
   "measurement-basis-change": {
@@ -46782,7 +46782,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "측정 기저 바꿔 재기",
     aliases: ["Measurement basis change", "기저를 바꿔 재기"],
     definition:
-      "측정 장치는 0과 1을 가르는 한 방향만 읽으므로 다른 방향을 읽으려면 먼저 회전 게이트로 상태를 돌린 뒤 재는 방법입니다. 고른 축 위 높이 z에 대해 북극 쪽 결과의 확률은 (1+z)÷2이며, 같은 상태를 N번 재어 비율을 어림합니다.",
+      "측정 장치는 0과 1을 가르는 한 방향만 읽으므로 다른 방향을 읽으려면 먼저 회전 게이트로 상태를 돌린 뒤 재는 방법이다. 고른 축 위 높이 z에 대해 북극 쪽 결과의 확률은 (1+z)÷2이며, 같은 상태를 N번 재어 비율을 어림한다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#basis",
   },
   "measurement-state-update": {
@@ -46792,7 +46792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "측정 뒤에 남는 상태",
     aliases: ["Measurement collapse", "State update after measurement"],
     definition:
-      "측정은 진폭 제곱의 확률로 결과를 하나 내고 큐비트를 그 결과에 해당하는 상태로 바꾸는 연산입니다. 고른 축의 정보만 남고 다른 축에 있던 정보는 지워지며, 이는 의식이 아니라 큐비트가 측정 장치나 환경과 얽혀 고전 신호를 내는 물리 과정입니다.",
+      "측정은 진폭 제곱의 확률로 결과를 하나 내고 큐비트를 그 결과에 해당하는 상태로 바꾸는 연산이다. 고른 축의 정보만 남고 다른 축에 있던 정보는 지워지며, 이는 의식이 아니라 큐비트가 측정 장치나 환경과 얽혀 고전 신호를 내는 물리 과정이다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#collapse",
   },
   "multi-qubit-amplitude-table": {
@@ -78569,114 +78569,114 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "time-to-first-token",
     relation: "produces",
     reason:
-      "Prefill 이 끝나는 시각에 queue 대기를 더한 값이 첫 token 시각입니다.",
+      "Prefill이 끝나는 시각에 queue 대기를 더한 값이 첫 token 시각이다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "inter-token-latency",
     relation: "produces",
     reason:
-      "Decode step 하나가 끝날 때마다 token 이 나오므로 step 시간이 ITL 표본이 됩니다.",
+      "Decode step 하나가 끝날 때마다 token이 나오므로 step 시간이 ITL 표본이 된다.",
   },
   {
     from: "inter-token-latency",
     to: "time-per-output-token",
     relation: "produces",
-    reason: "요청 안 ITL 표본의 산술평균이 TPOT 입니다.",
+    reason: "요청 안 ITL 표본의 산술평균이 TPOT다.",
   },
   {
     from: "time-to-first-token",
     to: "end-to-end-request-latency",
     relation: "prerequisite",
-    reason: "E2E = TTFT + (n−1)·TPOT 분해의 첫 항입니다.",
+    reason: "E2E = TTFT + (n−1)·TPOT 분해의 첫 항이다.",
   },
   {
     from: "time-per-output-token",
     to: "end-to-end-request-latency",
     relation: "prerequisite",
-    reason: "E2E 분해의 둘째 항이 (n−1)·TPOT 입니다.",
+    reason: "E2E 분해의 둘째 항이 (n−1)·TPOT다.",
   },
   {
     from: "serving-latency-decomposition",
     to: "end-to-end-request-latency",
     relation: "prerequisite",
     reason:
-      "어느 timestamp 에서 TTFT 와 ITL 을 자르는지 정한 뒤에야 E2E 분해가 정의됩니다.",
+      "어느 timestamp에서 TTFT와 ITL을 자르는지 정한 뒤에야 E2E 분해가 정의된다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "serving-throughput-rate",
     relation: "produces",
     reason:
-      "Iteration 마다 batch 안 요청이 token 을 하나씩 내므로 step 당 B 개 token 이 서버 tokens/s 를 만듭니다.",
+      "Iteration마다 batch 안 요청이 token을 하나씩 내므로, step당 B개 token이 서버 tokens/s를 만든다.",
   },
   {
     from: "serving-throughput-rate",
     to: "latency-throughput-tradeoff",
     relation: "prerequisite",
     reason:
-      "tokens/s = B/t(B) 의 정의가 있어야 ITL = t(B) 와의 상충을 말할 수 있습니다.",
+      "tokens/s = B/t(B)의 정의가 있어야 ITL = t(B)와의 상충을 말할 수 있다.",
   },
   {
     from: "inter-token-latency",
     to: "latency-throughput-tradeoff",
     relation: "prerequisite",
     reason:
-      "Batch 가 커질 때 늘어나는 쪽이 ITL 이므로 trade-off 의 한 축입니다.",
+      "Batch가 커질 때 늘어나는 쪽이 ITL이므로 trade-off의 한 축이다.",
   },
   {
     from: "little-law-stable-system",
     to: "latency-throughput-tradeoff",
     relation: "constrains",
     reason:
-      "도착률이 처리율에 가까울 때 대기열이 TTFT 를 키우는 두 번째 비용을 Little's law 가 정합니다.",
+      "도착률이 처리율에 가까울 때 대기열이 TTFT를 키우는 두 번째 비용을 Little's law가 정한다.",
   },
   {
     from: "latency-throughput-tradeoff",
     to: "slo-serving-goodput",
     relation: "constrains",
     reason:
-      "Latency 조건 아래의 throughput 만 세는 goodput 은 이 상충을 닫는 표기입니다.",
+      "Latency 조건 아래의 throughput만 세는 goodput은 이 상충을 닫는 표기다.",
   },
   {
     from: "latency-percentile-distribution",
     to: "time-to-first-token",
     relation: "evaluates",
-    reason: "TTFT 표본을 정렬해 P50·P95·P99 로 읽어야 꼬리가 드러납니다.",
+    reason: "TTFT 표본을 정렬해 P50·P95·P99로 읽어야 꼬리가 드러난다.",
   },
   {
     from: "latency-percentile-distribution",
     to: "inter-token-latency",
     relation: "evaluates",
     reason:
-      "Streaming 체감은 ITL 평균이 아니라 ITL 표본 전체의 P99 로 평가합니다.",
+      "Streaming 체감은 ITL 평균이 아니라 ITL 표본 전체의 P99로 평가한다.",
   },
   {
     from: "latency-percentile-distribution",
     to: "serving-latency-slo",
     relation: "prerequisite",
     reason:
-      "SLO 는 percentile 에 임계값을 붙인 문장이므로 percentile 정의가 먼저 필요합니다.",
+      "SLO는 percentile에 임계값을 붙인 문장이므로 percentile 정의가 먼저 필요하다.",
   },
   {
     from: "serving-latency-slo",
     to: "slo-error-budget-burn-rate",
     relation: "prerequisite",
     reason:
-      "허용 위반율이 error budget 이고 burn rate 는 그 budget 을 쓰는 속도입니다.",
+      "허용 위반율이 error budget이고, burn rate는 그 budget을 쓰는 속도다.",
   },
   {
     from: "serving-latency-slo",
     to: "context-concurrency-admission",
     relation: "constrains",
     reason:
-      "Admission 상한은 memory 보다 P95 TTFT·P99 ITL SLO 에서 먼저 막힙니다.",
+      "Admission 상한은 memory보다 P95 TTFT·P99 ITL SLO에서 먼저 막힌다.",
   },
   {
     from: "serving-latency-slo",
     to: "slo-serving-goodput",
     relation: "prerequisite",
-    reason: "Goodput 이 세는 조건이 곧 SLO 의 percentile·임계값입니다.",
+    reason: "Goodput이 세는 조건이 곧 SLO의 percentile·임계값이다.",
   },
   {
     from: "roofline-arithmetic-intensity",
@@ -79350,7 +79350,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "serving-benchmark-scope-taxonomy",
     to: "time-to-first-token",
     relation: "evaluates",
-    reason: "TTFT·ITL 은 end-to-end 층의 client timestamp 에서만 정의됩니다.",
+    reason: "TTFT·ITL은 end-to-end 층의 client timestamp에서만 정의된다.",
   },
   {
     from: "prefill-decode-execution-phase",
@@ -79363,7 +79363,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "benchmark-input-distribution",
     to: "serving-throughput-rate",
     relation: "constrains",
-    reason: "tokens/s 는 어떤 길이 분포에서 잰 값인지 붙어야 비교 가능합니다.",
+    reason: "tokens/s는 어떤 길이 분포에서 잰 값인지 붙어야 비교할 수 있다.",
   },
   {
     from: "runtime-warmup-cold-start",
@@ -79390,7 +79390,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "steady-state-measurement-window",
     to: "latency-percentile-distribution",
     relation: "constrains",
-    reason: "P99 는 정상 상태에서 충분한 표본 수를 채워야 안정합니다.",
+    reason: "P99는 정상 상태에서 충분한 표본 수를 채워야 안정된다.",
   },
   {
     from: "benchmark-noise-variance",
@@ -79422,14 +79422,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "latency-throughput-tradeoff",
     relation: "prerequisite",
     reason:
-      "곡선의 무릎이 batch·queueing 이 만드는 상충에서 운영 점을 고르는 근거입니다.",
+      "곡선의 무릎이 batch·queueing이 만드는 상충에서 운영 점을 고르는 근거다.",
   },
   {
     from: "serving-latency-slo",
     to: "offered-load-saturation-point",
     relation: "constrains",
     reason:
-      "SLO 를 처음 어기는 λ 는 보통 saturation point 보다 앞에 있어 capacity 를 먼저 막습니다.",
+      "SLO를 처음 어기는 λ는 보통 saturation point보다 앞에 있어서 capacity를 먼저 막는다.",
   },
   {
     from: "utilization-latency-curve",
@@ -79717,7 +79717,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tp-allreduce-per-layer",
     to: "time-per-output-token",
     relation: "constrains",
-    reason: "layer 수 × 2 × α 가 decode 의 token 당 시간에 그대로 더해집니다.",
+    reason: "layer 수 × 2 × α가 decode의 token당 시간에 그대로 더해진다.",
   },
   {
     from: "decode-memory-bound-regime",
@@ -80031,7 +80031,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "inference-cost-per-token",
     relation: "prerequisite",
     reason:
-      "cost/token 의 분모가 tokens/s × 3600 이고 cost/request 의 분모가 RPS × 3600 입니다.",
+      "cost/token의 분모는 tokens/s × 3600이고, cost/request의 분모는 RPS × 3600이다.",
   },
   {
     from: "gpu-hour-throughput-unit",
@@ -80780,7 +80780,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "time-per-output-token",
     to: "performance-regression-gate",
     relation: "prerequisite",
-    reason: "Gate 가 문턱으로 삼는 지표의 정의를 재사용합니다.",
+    reason: "Gate가 문턱으로 삼는 지표의 정의를 재사용한다.",
   },
   { from: "cuda-host-device-kernel-lifecycle", to: "gpu-profiling-nsys-ncu-roles", relation: "prerequisite", reason: "Host API 반환과 device 완료가 다르다는 lifecycle 위에서 timeline 의 간격을 읽습니다." },
   { from: "gpu-profiling-nsys-ncu-roles", to: "cuda-bottleneck-hypothesis-loop", relation: "prerequisite", reason: "Timeline 으로 좁히고 counter 로 내려가는 도구의 역할 분리가 loop 의 단계 순서를 정합니다." },
@@ -96931,11 +96931,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     relation: "prerequisite",
     reason: "최종 위치의 정적 하중과 별도로 그 위치까지 가는 경로의 이동·집중 하중을 먼저 승인해야 합니다.",
   },
-  { from: "latency-throughput-tradeoff", to: "aggregate-vs-per-request-output-speed", relation: "prerequisite", reason: "같은 실행 묶음을 사용자 간격과 서버 합계로 읽는 관점이 있어야 합계를 동시 수로 나눈 몫을 구분할 수 있습니다." },
+  { from: "latency-throughput-tradeoff", to: "aggregate-vs-per-request-output-speed", relation: "prerequisite", reason: "같은 실행 묶음을 사용자 간격과 서버 합계로 읽는 관점이 있어야, 합계를 동시 수로 나눈 몫을 구분할 수 있다." },
   { from: "aggregate-vs-per-request-output-speed", to: "agent-p25-output-speed", relation: "prerequisite", reason: "평균 몫이 약속 판정에 부족하다는 점이 하위 25퍼센트 지점을 따로 재는 이유가 됩니다." },
-  { from: "latency-percentile-distribution", to: "agent-p25-output-speed", relation: "prerequisite", reason: "요청별 값을 정렬해 백분위 지점을 읽는 규칙을 출력 속도에 적용합니다." },
+  { from: "latency-percentile-distribution", to: "agent-p25-output-speed", relation: "prerequisite", reason: "요청별 값을 정렬해 백분위 지점을 읽는 규칙을 출력 속도에 적용한다." },
   { from: "agent-p25-output-speed", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "동시 수를 늘리다 P25 출력 속도가 하한 아래로 내려가는 지점이 속도 쪽 상한입니다." },
-  { from: "time-to-first-token", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "P95 TTFT 상한이 출력 속도와 함께 통과해야 하는 두 번째 조건입니다." },
+  { from: "time-to-first-token", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "P95 TTFT 상한은 출력 속도와 함께 통과해야 하는 두 번째 조건이다." },
   { from: "slo-serving-goodput", to: "max-concurrent-agents-under-slo", relation: "extends", reason: "약속을 통과한 요청만 세는 goodput 관점을 세션 단위의 동시 수 용량으로 확장합니다." },
   { from: "kv-pool-capacity-budget", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "가중치를 빼고 남은 KV 풀의 크기가 몇 세션의 접두가 상주할 수 있는지를 정합니다." },
   { from: "prefix-cache-hit-rate", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "붕괴는 적중률이 98.85퍼센트에서 16.78퍼센트로 떨어지는 모습으로 관측되므로 적중률 정의가 먼저 필요합니다." },
@@ -98082,7 +98082,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     relation: "contrasts",
     reason: "정부 연구비는 계획대로 쓰고 정산하는 돈이고 세액공제는 회사가 쓴 연구비 일부를 세금으로 돌려받는 일이라 같은 해 현금으로 더하지 않습니다.",
   },
-  { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠 어느 칸이 늘었는지 읽게 합니다." },
+  { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠, 어느 칸이 늘었는지 읽게 한다." },
   { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 합니다." },
   { from: "token-embedding", to: "layer-output-updated-vector", relation: "prerequisite", reason: "임베딩 조회로 얻은 행 벡터가 층을 지나며 고쳐지는 대상이므로 조회가 먼저 필요합니다." },
   { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있습니다." },
@@ -98200,15 +98200,15 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "agent-memory-injected-index-budget", to: "agent-memory-write-retrieval-consolidation-lifecycle", relation: "extends", reason: "색인을 작게 유지하는 일을 누가 언제 하는지가 세션 밖의 오프라인 정리입니다." },
   { from: "agent-memory-write-retrieval-consolidation-lifecycle", to: "memory-contamination-and-grounding", relation: "constrains", reason: "정리가 원문과 대조해 고치는 길이 있어야 틀린 메모의 확산을 줄일 수 있습니다." },
   { from: "agent-memory-injected-index-budget", to: "agent-instruction-file-map", relation: "contrasts", reason: "같은 주입 층이어도 지시 파일은 사람이 쓰고 자동 메모는 모델이 써서 고치는 주체가 다릅니다." },
-  { from: "rdma-control-data-path", to: "roce-incast-buffer-fill", relation: "enables", reason: "NIC가 재전송과 순서를 맡는 RDMA 데이터 경로를 알아야 손실에 약해 넘침을 막으려 한다는 설계 압력이 이해됩니다." },
-  { from: "roce-incast-buffer-fill", to: "roce-pfc-pause-hop-by-hop", relation: "prerequisite", reason: "큐가 차는 시간과 여유 버퍼 계산이 멈춤선을 어디에 두는지를 정합니다." },
-  { from: "roce-pfc-pause-hop-by-hop", to: "roce-ecn-dcqcn-rate-control", relation: "prerequisite", reason: "PFC가 포트 단위로만 멈추는 한계가 흐름별 속도 조절을 얹은 이유입니다." },
-  { from: "roce-ecn-dcqcn-rate-control", to: "roce-pfc-incident-watchdog", relation: "extends", reason: "표시와 감속이 있어도 PFC를 안전망으로 남기므로 PFC의 사고와 감시가 계속 필요합니다." },
-  { from: "roce-pfc-incident-watchdog", to: "roce-congestion-control-location", relation: "contrasts", reason: "멈춤이 번지는 사고가 PFC 없이 서버 쪽에서 푸는 접근의 동기가 됩니다." },
-  { from: "roce-congestion-control-location", to: "inference-rdma-need-boundary", relation: "prerequisite", reason: "어느 쪽 접근을 고르는 일은 서버 사이로 오가는 데이터가 있는 추론에서만 의미가 있습니다." },
-  { from: "inference-rdma-need-boundary", to: "vendor-benchmark-condition-reading", relation: "prerequisite", reason: "추론 시험이 재는 것이 서버 사이 전송인지 알아야 공급자 수치의 조건을 읽을 수 있습니다." },
+  { from: "rdma-control-data-path", to: "roce-incast-buffer-fill", relation: "enables", reason: "NIC가 재전송과 순서를 맡는 RDMA 데이터 경로를 알아야, 손실에 약해 넘침을 막으려 한다는 설계 압력이 이해된다." },
+  { from: "roce-incast-buffer-fill", to: "roce-pfc-pause-hop-by-hop", relation: "prerequisite", reason: "큐가 차는 시간과 여유 버퍼 계산이 멈춤선을 어디에 둘지 정한다." },
+  { from: "roce-pfc-pause-hop-by-hop", to: "roce-ecn-dcqcn-rate-control", relation: "prerequisite", reason: "PFC가 포트 단위로만 멈추는 한계가 흐름별 속도 조절을 얹은 이유다." },
+  { from: "roce-ecn-dcqcn-rate-control", to: "roce-pfc-incident-watchdog", relation: "extends", reason: "표시와 감속이 있어도 PFC를 안전망으로 남기므로 PFC의 사고와 감시가 계속 필요하다." },
+  { from: "roce-pfc-incident-watchdog", to: "roce-congestion-control-location", relation: "contrasts", reason: "멈춤이 번지는 사고가 PFC 없이 서버 쪽에서 푸는 접근의 동기가 된다." },
+  { from: "roce-congestion-control-location", to: "inference-rdma-need-boundary", relation: "prerequisite", reason: "어느 쪽 접근을 고르는 일은 서버 사이로 오가는 데이터가 있는 추론에서만 의미가 있다." },
+  { from: "inference-rdma-need-boundary", to: "vendor-benchmark-condition-reading", relation: "prerequisite", reason: "추론 시험이 재는 것이 서버 사이 전송인지 알아야 공급자 수치의 조건을 읽을 수 있다." },
   { from: "rdma-control-data-path", to: "congestion-signal-four-kinds", relation: "prerequisite", reason: "한 번의 RDMA 연산이 어느 큐를 지나는지 알아야 그 큐가 쌓였다는 사실이 어떤 모양으로 전해지는지 물을 수 있습니다." },
-  { from: "roce-ecn-dcqcn-rate-control", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "DCQCN이 쓰는 표시 한 비트가 무엇을 알려 주고 못 알려 주는지 알아야 다른 신호 방식과 견줄 수 있습니다." },
+  { from: "roce-ecn-dcqcn-rate-control", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "DCQCN이 쓰는 표시 한 비트가 무엇을 알려 주고 무엇을 못 알려 주는지 알아야 다른 신호 방식과 견줄 수 있다." },
   { from: "congestion-signal-four-kinds", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "표시를 신호의 한 종류로 놓아야 한 비트라는 정보량의 한계를 비교할 수 있습니다." },
   { from: "congestion-signal-four-kinds", to: "window-vs-rate-feedback-delay", relation: "prerequisite", reason: "신호를 받은 NIC가 속도와 창 중 무엇을 조절하는지가 신호가 늦을 때의 결과를 가릅니다." },
   { from: "ecn-one-bit-signal-limit", to: "rtt-gradient-rate-control", relation: "contrasts", reason: "스위치 표시에 기대는 방식과 스위치 도움 없이 왕복 시간으로 가는 방식이 같은 문제를 다른 신호로 풉니다." },
@@ -98226,7 +98226,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "roce-v2-gid-routing", to: "qp-scaling-and-hash-input", relation: "prerequisite", reason: "RoCE v2가 UDP 안에 전송 헤더와 QP 번호를 싣는 구조를 알아야 해시 입력에 QP 번호를 더하는 이유가 읽힙니다." },
   { from: "few-big-flows-hash-skew", to: "qp-scaling-and-hash-input", relation: "extends", reason: "흐름 수를 늘리면 쏠림이 줄어든다는 계산이 연결 수 늘리기의 동기이고 해시 입력이 바뀌어야 효과가 납니다." },
   { from: "qp-scaling-and-hash-input", to: "udp-source-port-path-steering", relation: "contrasts", reason: "연결 수를 늘려 확률에 맡기는 방법과 출발 포트로 길을 직접 고르고 재배정하는 방법은 같은 해시 위의 서로 다른 조종입니다." },
-  { from: "roce-pfc-pause-hop-by-hop", to: "pcie-originated-pfc-slow-receiver", relation: "prerequisite", reason: "PFC가 받는 쪽의 멈춤을 앞 링크로 전하는 기능이라는 점을 알아야 서버 안에서 시작된 멈춤이 옆으로 번지는 경로가 읽힙니다." },
+  { from: "roce-pfc-pause-hop-by-hop", to: "pcie-originated-pfc-slow-receiver", relation: "prerequisite", reason: "PFC가 받는 쪽의 멈춤을 앞 링크로 전하는 기능이라는 점을 알아야, 서버 안에서 시작된 멈춤이 옆으로 번지는 경로가 읽힌다." },
   { from: "fabric-oversubscription-failure-state", to: "dual-leaf-nic-ports-no-stack-link", relation: "prerequisite", reason: "리프 하나나 링크 하나가 죽은 상태의 용량을 따지는 가입비 계산이 이중화의 필요를 숫자로 보입니다." },
   { from: "dual-leaf-nic-ports-no-stack-link", to: "link-flap-debounce-and-retransmit-timeout", relation: "extends", reason: "이중화로 링크 하나의 끊김을 버티게 한 뒤에야 깜빡임이 짧게 끝나는지 재전송 타임아웃을 어떻게 둘지의 판단이 의미를 가집니다." },
   { from: "spray-reorder-location", to: "one-block-one-packet-no-reorder", relation: "extends", reason: "순서를 누가 정리하느냐의 마지막 선택지가 정리할 일 자체를 없애는 것입니다." },
@@ -98315,7 +98315,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "context-noise-augmentation-drift", to: "history-conditioning-training-regimes", relation: "extends", reason: "잡음 섞기는 입력 분포 차이를 줄이는 한 처방이고 자기 강제는 그 차이를 학습에서 없앱니다." },
   { from: "interactive-video-world-model-contract", to: "latent-action-codebook", relation: "enables", reason: "키 기록이 없는 영상으로도 행동 조건을 학습하게 해 데이터 제약을 풉니다." },
   { from: "history-conditioning-training-regimes", to: "stability-vs-persistence-claims", relation: "constrains", reason: "학습 방식은 안정을 높일 수 있어도 창 밖 기억을 만들지는 못하므로 두 주장을 나눠 읽어야 합니다." },
-  { from: "serving-latency-slo", to: "frame-deadline-vs-control-latency", relation: "contrasts", reason: "LLM의 지연 목표는 늦으면 느려지는 속도 지표이고 프레임 마감은 늦으면 끊기는 마감 지표라 같은 SLO 틀을 그대로 쓸 수 없습니다." },
+  { from: "serving-latency-slo", to: "frame-deadline-vs-control-latency", relation: "contrasts", reason: "LLM의 지연 목표는 늦으면 느려지는 속도 지표이고 프레임 마감은 늦으면 끊기는 마감 지표라서, 같은 SLO 틀을 그대로 쓸 수 없다." },
   { from: "frame-deadline-vs-control-latency", to: "denoise-passes-per-frame-workload", relation: "prerequisite", reason: "마감 시간이 정해져야 그 안에 프레임당 일의 양이 들어가는지 계산할 수 있습니다." },
   { from: "kv-cache-decode-state", to: "finished-frame-kv-rolling-cache", relation: "extends", reason: "LLM의 확정된 토큰을 붙이는 캐시에서, 확정되는 시점이 잡음 제거가 끝난 프레임으로 바뀝니다." },
   { from: "cyclic-kv-cache", to: "finished-frame-kv-rolling-cache", relation: "contrasts", reason: "앞을 버리며 굴리는 모양은 같지만 영상에서는 버린 프레임이 곧 기억을 잃는 순간입니다." },
@@ -98460,19 +98460,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "frame-global-alternating-attention", to: "feedforward-geometry-context-cost", relation: "constrains", reason: "전체 어텐션이 사진 수를 문맥 길이로 만들어 시간과 메모리를 제한합니다." },
   { from: "relative-vs-metric-monocular-depth", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "픽셀당 가우시안의 깊이를 정하려면 상대 깊이를 3D로 올릴 척도 문제를 알아야 합니다." },
   { from: "gaussian-splat-primitive-59-values", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "예측하는 가우시안 하나의 값과 크기가 가우시안 스플래팅 글의 조각입니다." },
-  { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수일 수 있다는 점과 크기·각도로 읽는 방법이 복소평면의 화살표에서 나옵니다." },
-  { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸의 확률 계산을 큐비트 하나의 복소 진폭 쌍으로 넓힙니다." },
-  { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭이 각도를 가질 수 있다는 정의가 있어야 두 진폭 사이의 각도가 다음 연산 뒤의 확률을 바꾼다는 설명이 성립합니다." },
-  { from: "relative-phase-visible-after-gate", to: "global-phase-invisible", relation: "contrasts", reason: "각도 가운데 두 진폭 사이의 차이는 보이고 둘에 함께 곱한 각도는 보이지 않는다는 대비입니다." },
-  { from: "global-phase-invisible", to: "bloch-sphere", relation: "enables", reason: "전역 위상을 빼야 자유도가 확률 비율과 상대 위상 둘만 남아 구 위의 두 각도로 그릴 수 있습니다." },
-  { from: "euclidean-norm", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭 크기의 제곱을 더해 1이 된다는 조건은 벡터의 길이를 1로 맞추는 것과 같습니다." },
-  { from: "bloch-sphere", to: "measurement-basis-change", relation: "enables", reason: "구 위에서 측정 축을 고르고 높이로 확률을 읽는 그림이 기저를 바꿔 재는 방법의 직관이 됩니다." },
-  { from: "measurement-basis-change", to: "measurement-state-update", relation: "extends", reason: "어느 축으로 재느냐가 꺼내는 정보를 정하고, 재고 나면 그 축 밖의 정보가 지워진다는 결과로 이어집니다." },
-  { from: "qubit-state-amplitude-pair", to: "multi-qubit-amplitude-table", relation: "extends", reason: "진폭 쌍으로 적던 큐비트 하나의 상태를 큐비트가 늘 때마다 칸이 두 배가 되는 표로 넓힙니다." },
+  { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수일 수 있다는 점과 크기·각도로 읽는 방법이 복소평면의 화살표에서 나온다." },
+  { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸의 확률 계산을 큐비트 하나의 복소 진폭 쌍으로 넓힌다." },
+  { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭이 각도를 가질 수 있다는 정의가 있어야 두 진폭 사이의 각도가 다음 연산 뒤의 확률을 바꾼다는 설명이 성립한다." },
+  { from: "relative-phase-visible-after-gate", to: "global-phase-invisible", relation: "contrasts", reason: "각도 가운데 두 진폭 사이의 차이는 보이고 둘에 함께 곱한 각도는 보이지 않는다는 대비다." },
+  { from: "global-phase-invisible", to: "bloch-sphere", relation: "enables", reason: "전역 위상을 빼야 자유도가 확률 비율과 상대 위상 둘만 남아 구 위의 두 각도로 그릴 수 있다." },
+  { from: "euclidean-norm", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭 크기의 제곱을 더해 1이 된다는 조건은 벡터의 길이를 1로 맞추는 것과 같다." },
+  { from: "bloch-sphere", to: "measurement-basis-change", relation: "enables", reason: "구 위에서 측정 축을 고르고 높이로 확률을 읽는 그림이 기저를 바꿔 재는 방법의 직관이 된다." },
+  { from: "measurement-basis-change", to: "measurement-state-update", relation: "extends", reason: "어느 축으로 재느냐가 꺼내는 정보를 정하고, 재고 나면 그 축 밖의 정보가 지워진다는 결과로 이어진다." },
+  { from: "qubit-state-amplitude-pair", to: "multi-qubit-amplitude-table", relation: "extends", reason: "진폭 쌍으로 적던 큐비트 하나의 상태를 큐비트가 늘 때마다 칸이 두 배가 되는 표로 넓힌다." },
   { from: "multi-qubit-amplitude-table", to: "product-vs-entangled-test", relation: "prerequisite", reason: "표의 칸이 행과 열의 곱으로 채워지는지를 가르려면 네 칸 표의 정의가 먼저 필요합니다." },
   { from: "product-vs-entangled-test", to: "bell-state-construction", relation: "enables", reason: "ad − bc로 얽힘을 가려낼 수 있어야 H와 CNOT이 만든 상태가 얽혔음을 확인할 수 있습니다." },
   { from: "bell-state-construction", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 다른 쪽이 정해지는 상관을 따지려면 먼저 벨 상태가 있어야 합니다." },
-  { from: "measurement-state-update", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 표에서 해당 칸만 남는다는 측정 규칙이 벨 상태의 상관을 계산하는 바탕입니다." },
+  { from: "measurement-state-update", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 표에서 해당 칸만 남는다는 측정 규칙이 벨 상태의 상관을 계산하는 바탕이다." },
   { from: "entanglement-vs-hidden-value-correlation", to: "entanglement-no-signaling", relation: "constrains", reason: "상관이 있어도 한쪽의 통계는 늘 반반이라는 사실이 즉시 신호 전달의 가능성을 막습니다." },
   { from: "bell-state-construction", to: "no-cloning-theorem", relation: "contrasts", reason: "복사기가 중첩을 만나면 복사본 대신 벨 상태를 만들었다는 점에서 얽힘이 복제 실패의 모습으로 나타납니다." },
   { from: "no-cloning-theorem", to: "quantum-teleportation", relation: "constrains", reason: "복제가 안 되므로 상태는 복사가 아니라 원본을 지우며 옮겨야 하고 그 방법이 텔레포테이션입니다." },
@@ -98569,7 +98569,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "qkd-trusted-node-key-exposure", to: "qkd-satellite-link-and-quantum-repeater", relation: "contrasts", reason: "위성은 대개 신뢰 노드이고 양자 중계기만 노드가 키를 알지 못하는 구조를 겨냥합니다." },
   { from: "qkd-detector-blinding-attack", to: "qkd-protocol-vs-implementation-security", relation: "produces", reason: "장치가 모형 밖에서 동작하는 사례가 프로토콜 증명과 제품 보안을 따로 따져야 하는 근거가 됩니다." },
   { from: "qkd-protocol-vs-implementation-security", to: "qkd-agency-positions-vs-pqc", relation: "constrains", reason: "구현 검증의 미성숙이 기관 입장의 이유 가운데 하나입니다." },
-  { from: "qubit-state-amplitude-pair", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "Q1의 진폭 쌍 표기가 있어야 게이트를 길이 보존 행렬로 읽습니다." },
+  { from: "qubit-state-amplitude-pair", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "Q1의 진폭 쌍 표기가 있어야 게이트를 길이 보존 행렬로 읽을 수 있다." },
   { from: "multi-qubit-amplitude-table", to: "quantum-controlled-gates-connectivity", relation: "prerequisite", reason: "두 큐비트 진폭 표를 알아야 제어 게이트가 어느 칸을 바꾸는지 읽습니다." },
   { from: "quantum-gate-length-preserving-matrix", to: "quantum-interference-path-sum", relation: "prerequisite", reason: "게이트 행렬이 진폭을 더하고 빼는 연산임을 알아야 경로 합 간섭을 읽습니다." },
   { from: "quantum-interference-path-sum", to: "qft-period-to-peaks", relation: "prerequisite", reason: "경로 합 간섭이 QFT가 주기를 측정 봉우리로 모으는 원리입니다." },

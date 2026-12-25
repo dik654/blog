@@ -176220,124 +176220,124 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/serving-latency-metrics-and-slo": {
     entryNote:
-      "요청을 보낸 뒤 다섯 조각을 받은 시각으로1초·81.75ms·1.327초를 계산하고288구간의 실패 한도2개까지 추적합니다.",
+      "요청을 보낸 뒤 다섯 조각을 받은 시각으로 1초·81.75ms·1.327초를 계산하고, 288구간의 실패 한도 2개까지 추적한다.",
     coreIdea:
-      "같은 client 기록에서 첫 수신·토큰 간격·요청 평균·종료 사건을 구분한 뒤 고정된 표본 단위와 percentile 정의·평가 분모로 서비스 약속을 판정합니다.",
+      "같은 client 기록에서 첫 수신·토큰 간격·요청 평균·종료 사건을 구분한 뒤, 고정된 표본 단위와 percentile 정의·평가 분모로 서비스 약속을 판정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "time-to-first-token",
-        role: "첫 내용이 보이기까지의 기다림을 별도로 잽니다.",
+        role: "첫 내용이 보이기까지의 기다림을 따로 잰다.",
       },
       {
         id: "inter-token-latency",
-        role: "응답이 도중에 끊기는 순간을 각각 남깁니다.",
+        role: "응답이 도중에 끊기는 순간을 각각 남긴다.",
       },
       {
         id: "time-per-output-token",
-        role: "첫 도착 뒤 전체 시간을 토큰 사이 간격 수로 나눕니다.",
+        role: "첫 도착 뒤 전체 시간을 토큰 사이 간격 수로 나눈다.",
       },
       {
         id: "end-to-end-request-latency",
-        role: "요청 전송부터 정한 종료 사건까지의 총시간을 잽니다.",
+        role: "요청 전송부터 정한 종료 사건까지의 총시간을 잰다.",
       },
       {
         id: "serving-throughput-rate",
-        role: "정한 기간에 서버 전체가 완료한 요청과 토큰을 각각 셉니다.",
+        role: "정한 기간에 서버 전체가 완료한 요청과 토큰을 각각 센다.",
       },
       {
         id: "latency-throughput-tradeoff",
-        role: "같은 실행 묶음의 시간을 사용자 간격과 서버 합계 처리량으로 읽습니다.",
+        role: "같은 실행 묶음의 시간을 사용자 간격과 서버 합계 처리량으로 읽는다.",
       },
       {
         id: "latency-percentile-distribution",
-        role: "같은 표본을 정렬하고 정해진 순위 또는 보간으로 누적 위치를 읽습니다.",
+        role: "같은 표본을 정렬하고 정해진 순위 또는 보간으로 누적 위치를 읽는다.",
       },
       {
         id: "serving-latency-slo",
-        role: "측정 지점과 집계 방법·기간·허용 위반율을 고정해 약속을 판정합니다.",
+        role: "측정 지점과 집계 방법·기간·허용 위반율을 고정해 약속을 판정한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "time-to-first-token",
         sectionId: "metrics",
-        intuition: "첫 내용이 보이기까지의 기다림을 별도로 잽니다.",
-        workedExample: "client 전송0초에서 첫 토큰1초까지TTFT=1초입니다.",
+        intuition: "첫 내용이 보이기까지의 기다림을 따로 잰다.",
+        workedExample: "client 전송(0초)에서 첫 토큰(1초)까지 TTFT는 1초다.",
         boundary:
-          "서버 접수 시각과client 전송은 다릅니다. 빈 이벤트와 비streaming에서는 실제 첫 토큰 시각을 따로 알 수 없습니다.",
+          "서버 접수 시각과 client 전송 시각은 다르다. 빈 이벤트와 비streaming에서는 실제 첫 토큰 시각을 따로 알 수 없다.",
       },
       {
         id: "inter-token-latency",
         sectionId: "metrics",
-        intuition: "응답이 도중에 끊기는 순간을 각각 남깁니다.",
+        intuition: "응답이 도중에 끊기는 순간을 각각 남긴다.",
         workedExample:
-          "다섯 토큰의 간격40·45·200·42ms에서200ms의 멈춤을 확인합니다.",
+          "다섯 토큰의 간격 40·45·200·42ms에서 200ms의 멈춤을 확인한다.",
         boundary:
-          "원시 chunk 이벤트 간격과 토큰별 도착 간격은 다릅니다. 여러 토큰을 묶어 받은 시각으로 내부 시각을 복원할 수 없습니다.",
+          "원시 chunk 이벤트 간격과 토큰별 도착 간격은 다르다. 여러 토큰을 묶어 받은 시각으로는 내부 시각을 복원할 수 없다.",
       },
       {
         id: "time-per-output-token",
         sectionId: "metrics",
-        intuition: "첫 도착 뒤 전체 시간을 토큰 사이 간격 수로 나눕니다.",
+        intuition: "첫 도착 뒤 전체 시간을 토큰 사이 간격 수로 나눈다.",
         workedExample:
-          "(1.327−1)/(5−1)=0.08175초이며327ms의 네 간격 평균입니다.",
+          "(1.327−1)/(5−1)=0.08175초이며, 327ms를 네 간격으로 나눈 평균이다.",
         boundary:
-          "한 토큰에는 간격이 없으며 고정 vLLM은TPOT 통계 표본에서 빼고 goodput용으로0을 넣습니다. 종료 이벤트 정의도 확인합니다.",
+          "토큰이 하나뿐이면 간격이 없어서, 고정 vLLM은 TPOT 통계 표본에서 빼고 goodput용으로 0을 넣는다. 종료 이벤트 정의도 확인해야 한다.",
       },
       {
         id: "end-to-end-request-latency",
         sectionId: "metrics",
-        intuition: "요청 전송부터 정한 종료 사건까지의 총시간을 잽니다.",
-        workedExample: "토큰 기준E2E=1+4×.08175=1.327초입니다.",
+        intuition: "요청 전송부터 정한 종료 사건까지의 총시간을 잰다.",
+        workedExample: "토큰 기준 E2E=1+4×.08175=1.327초다.",
         boundary:
-          "vLLM chat 경로의 뒤따르는usage가1.350초이면 도구latency도1.350초일 수 있어 마지막 토큰 시각과 구분해야 합니다.",
+          "vLLM chat 경로에서 뒤따르는 usage가 1.350초에 오면 도구의 latency도 1.350초일 수 있어, 마지막 토큰 시각과 구분해야 한다.",
       },
       {
         id: "serving-throughput-rate",
         sectionId: "throughput",
-        intuition: "정한 기간에 서버 전체가 완료한 요청과 토큰을 각각 셉니다.",
+        intuition: "정한 기간에 서버 전체가 완료한 요청과 토큰을 각각 센다.",
         workedExample:
-          "60초에120요청·24000토큰이면2요청/s·400토큰/s이며90요청만 조건 통과하면goodput1.5요청/s입니다.",
+          "60초에 120요청·24000토큰이면 2요청/s·400토큰/s이고, 90요청만 조건을 통과하면 goodput은 1.5요청/s다.",
         boundary:
-          "요청/s와토큰/s를 섞지 않고 실패 수·측정 구간을 보존합니다. 구간별P95 통과가 요청별 조건의 동시 만족을 대신하지 않습니다.",
+          "요청/s와 토큰/s를 섞지 않고 실패 수·측정 구간을 함께 남긴다. 구간별 P95 통과가 요청별 조건의 동시 만족을 대신하지는 않는다.",
       },
       {
         id: "latency-throughput-tradeoff",
         sectionId: "throughput",
         intuition:
-          "같은 실행 묶음의 시간을 사용자 간격과 서버 합계 처리량으로 읽습니다.",
+          "같은 실행 묶음의 시간을 사용자 간격과 서버 합계 처리량으로 읽는다.",
         workedExample:
-          "묶음1·8·32와20·28·50ms에서50·약286·640토큰/s가 되지만 각 간격은 늘어납니다.",
+          "묶음 1·8·32와 20·28·50ms에서 처리량은 50·약 286·640토큰/s가 되지만 각 사용자의 간격은 늘어난다.",
         boundary:
-          "이는 주어진 실측 또는 가정 값의 관계입니다. 구현 개선으로둘 다 좋아질 수 있으며Little 법칙은90% 임계값을 주지 않습니다.",
+          "주어진 실측 또는 가정 값 사이의 관계일 뿐이다. 구현 개선으로 둘 다 좋아질 수 있고, Little 법칙은 90% 임계값을 주지 않는다.",
       },
       {
         id: "latency-percentile-distribution",
         sectionId: "distribution",
         intuition:
-          "같은 표본을 정렬하고 정해진 순위 또는 보간으로 누적 위치를 읽습니다.",
+          "같은 표본을 정렬하고 정해진 순위 또는 보간으로 누적 위치를 읽는다.",
         workedExample:
-          "100개 중95번째1.45초·96번째1.7초이면nearest-rank1.45초,기본선형보간1.4625초입니다.",
+          "100개 중 95번째가 1.45초, 96번째가 1.7초이면 nearest-rank는 1.45초, 기본 선형 보간은 1.4625초다.",
         boundary:
-          "동점·표본 수·보간 정의를 보존합니다. nearest-rank 조건은 같은 표본의요청비율 조건과 정확히 동치지만 선형보간은 아닙니다.",
+          "동점·표본 수·보간 정의를 함께 남긴다. nearest-rank 조건은 같은 표본의 요청 비율 조건과 정확히 동치지만 선형 보간은 그렇지 않다.",
       },
       {
         id: "serving-latency-slo",
         sectionId: "slo",
         intuition:
-          "측정 지점과 집계 방법·기간·허용 위반율을 고정해 약속을 판정합니다.",
+          "측정 지점과 집계 방법·기간·허용 위반율을 고정해 약속을 판정한다.",
         workedExample:
-          "5분마다P95≤1.5초를 하루288구간의99%에서 요구하면실패2개통과,3개약1.0417%로위반입니다.",
+          "5분마다 P95≤1.5초를 하루 288구간의 99%에서 요구하면 실패 2개는 통과, 3개(약 1.0417%)는 위반이다.",
         boundary:
-          "미관측 구간을통과로세거나유리하게분모에서빼지않습니다. 구간별약속과요청별약속은집계가다릅니다.",
+          "미관측 구간을 통과로 세거나 유리하게 분모에서 빼지 않는다. 구간별 약속과 요청별 약속은 집계가 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "00 지표",
         relation:
-          "한 요청 timeline 위에서 네 latency 지표를 정의하고 E2E 를 분해합니다.",
+          "한 요청의 timeline 위에서 네 latency 지표를 정의하고 E2E를 분해한다.",
         concepts: [
           "time-to-first-token",
           "inter-token-latency",
@@ -176348,18 +176348,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 처리량",
         relation:
-          "서버 단위 throughput 을 정의하고 batch 와 queueing 이 만드는 상충을 봅니다.",
+          "서버 단위 throughput을 정의하고, batch와 queueing이 만드는 상충을 살핀다.",
         concepts: ["serving-throughput-rate", "latency-throughput-tradeoff"],
       },
       {
         label: "02 분포",
-        relation: "표본을 정렬해 percentile 과 꼬리로 읽습니다.",
+        relation: "표본을 정렬해 percentile과 꼬리로 읽는다.",
         concepts: ["latency-percentile-distribution"],
       },
       {
         label: "03 계약",
         relation:
-          "percentile 에 임계값·window·허용 위반율을 붙여 SLO 로 판정합니다.",
+          "percentile에 임계값·window·허용 위반율을 붙여 SLO로 판정한다.",
         concepts: ["serving-latency-slo"],
       },
     ],
@@ -176367,7 +176367,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "요청 전송이0초, 다섯 토큰 도착이1·1.040·1.085·1.285·1.327초라면 TTFT와E2E는 얼마인가요?",
+          "요청 전송이 0초이고 다섯 토큰이 1·1.040·1.085·1.285·1.327초에 도착했다면 TTFT와 E2E는 얼마인가?",
         answerChecklist: ["TTFT1초", "E2E1.327초", "같은 client 시계"],
         sectionId: "metrics",
         requiredConcepts: ["time-to-first-token", "end-to-end-request-latency"],
@@ -176375,7 +176375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 다섯 토큰의 네 간격과 TPOT를 계산하고 가장 긴 멈춤을 찾으세요.",
+          "같은 다섯 토큰의 네 간격과 TPOT를 계산하고 가장 긴 멈춤을 찾아 보자.",
         answerChecklist: [
           "40·45·200·42ms",
           "합327ms",
@@ -176388,7 +176388,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "60초 동안120요청과24000출력 토큰이 완료됐다면 두 처리량은 얼마인가요?",
+          "60초 동안 120요청과 24000출력 토큰이 완료됐다면 두 처리량은 얼마인가?",
         answerChecklist: ["2요청/s", "400토큰/s", "같은 측정 구간"],
         sectionId: "throughput",
         requiredConcepts: ["serving-throughput-rate"],
@@ -176396,7 +176396,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "묶음 크기1·8·32와 간격20·28·50ms에서 처리량과 사용자가 겪는 간격을 비교하세요.",
+          "묶음 크기 1·8·32와 간격 20·28·50ms에서 처리량과 사용자가 겪는 간격을 비교해 보자.",
         answerChecklist: [
           "50·약286·640토큰/s",
           "간격20·28·50ms",
@@ -176408,7 +176408,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "100개 표본의95번째가1.45초이고96번째가1.7초일 때 nearest-rank P95와 기본 선형 보간 P95는 얼마인가요?",
+          "100개 표본의 95번째가 1.45초이고 96번째가 1.7초일 때 nearest-rank P95와 기본 선형 보간 P95는 얼마인가?",
         answerChecklist: ["1.45초", "1.4625초", "정의 명시"],
         sectionId: "distribution",
         requiredConcepts: ["latency-percentile-distribution"],
@@ -176416,7 +176416,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "하루288개 평가 구간의99%를 만족해야 할 때 실패2개와3개를 각각 판정하세요.",
+          "하루 288개 평가 구간의 99%를 만족해야 할 때 실패 2개와 3개를 각각 판정해 보자.",
         answerChecklist: ["허용floor2.88=2", "2개통과", "3/288약1.0417%실패"],
         sectionId: "slo",
         requiredConcepts: ["serving-latency-slo"],
@@ -176424,7 +176424,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "토큰1개·1개·3개가1·1.040·1.327초에 도착했다면 원시 chunk 간격과 토큰 수로 정규화한 값은 어떻게 다른가요?",
+          "토큰 1개·1개·3개가 1·1.040·1.327초에 도착했다면 원시 chunk 간격과 토큰 수로 정규화한 값은 어떻게 다른가?",
         answerChecklist: [
           "원시40·287ms",
           "정규화40·약95.667ms",
@@ -176437,7 +176437,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "마지막 토큰 뒤1.350초에 usage 이벤트가 온 경우 고정 vLLM 구현의 latency와TPOT를 원시 토큰 기록과 비교하세요.",
+          "마지막 토큰 뒤 1.350초에 usage 이벤트가 온 경우 고정 vLLM 구현의 latency와 TPOT를 원시 토큰 기록과 비교해 보자.",
         answerChecklist: [
           "latency1.350초",
           "TPOT87.5ms",
@@ -176453,7 +176453,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "19개가0초이고1개가100초인20표본에서95%가1초 안이라는 조건과 두P95정의를 비교하세요.",
+          "19개가 0초이고 1개가 100초인 20표본에서 '95%가 1초 안'이라는 조건과 두 P95 정의를 비교해 보자.",
         answerChecklist: [
           "nearest-rank0초",
           "요청비율19/20정확히동치",
@@ -176469,7 +176469,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "288구간 중10구간의 관측이 빠졌다면 나머지 전부 통과했다는 이유만으로 하루99%를 달성했다고 선언할 수 있나요?",
+          "288구간 중 10구간의 관측이 빠졌다면 나머지 전부 통과했다는 이유만으로 하루 99%를 달성했다고 선언할 수 있는가?",
         answerChecklist: [
           "관측 누락을통과로세지 않음",
           "사전 eligibility 고정",
@@ -176485,45 +176485,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "vLLM v0.27.1 — serving benchmark and chat event parser",
         href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/benchmarks/serve.py#L608-L616",
         problem:
-          "첫 수신·토큰 수·종료 사건·이벤트 간격의 정의가 달라 결과를 잘못 비교하는 문제입니다.",
+          "첫 수신·토큰 수·종료 사건·이벤트 간격의 정의가 달라 결과를 잘못 비교하는 문제다.",
         contribution:
-          "고정된 실제 수신 경로와TPOT·ITL·처리량·goodput·percentile 계산을 연결합니다.",
+          "고정된 실제 수신 경로와 TPOT·ITL·처리량·goodput·percentile 계산을 연결한다.",
         assumptions:
-          "commit6e448d0의chat streaming 경로와서버 토큰 수 또는tokenizer 집계에 한정합니다.",
+          "commit 6e448d0의 chat streaming 경로와 서버 토큰 수 또는 tokenizer 집계에 한정한다.",
         evidenceScope:
-          "endpoint_request_func.py374–425와serve.py584–756을 전체 고정 원문으로 확인합니다.",
+          "endpoint_request_func.py 374–425와 serve.py 584–756을 전체 고정 원문으로 확인한다.",
         notClaim:
-          "모든backend가 같은첫 토큰·종료시각을 정의하거나원시이벤트 간격이 실제 토큰 간격이라는 뜻은 아닙니다.",
+          "모든 backend가 같은 첫 토큰·종료 시각을 정의한다거나 원시 이벤트 간격이 실제 토큰 간격이라는 뜻은 아니다.",
         sectionId: "paper-vllm-bench",
       },
       {
         title: "NVIDIA GenAI-Perf — Metrics",
         href: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html#metrics",
         problem:
-          "여러토큰이한응답에묶일때수신간격과토큰당정규화간격을혼동하는문제입니다.",
+          "여러 토큰이 한 응답에 묶일 때 수신 간격과 토큰당 정규화 간격을 혼동하는 문제다.",
         contribution:
-          "뒤응답의토큰수로나누는지표정의를명시하여다른도구의원시간격과구분합니다.",
+          "뒤 응답의 토큰 수로 나누는 지표 정의를 명시해 다른 도구의 원시 간격과 구분한다.",
         assumptions:
-          "2026-10-04확인한기존GenAI-Perf문서이며신규개발중단과AIPerf안내도함께확인했습니다.",
+          "2026-10-04에 확인한 기존 GenAI-Perf 문서이며, 신규 개발 중단과 AIPerf 안내도 함께 확인했다.",
         evidenceScope:
-          "Metrics표의InterTokenLatency정의를287ms·3토큰가정사례에직접적용합니다.",
+          "Metrics 표의 Inter Token Latency 정의를 287ms·3토큰 가정 사례에 직접 적용한다.",
         notClaim:
-          "95.667ms가묶음안각토큰의실제생성간격이거나가중치없는평균이TPOT와같다는뜻은아닙니다.",
+          "95.667ms가 묶음 안 각 토큰의 실제 생성 간격이라거나, 가중치 없는 평균이 TPOT와 같다는 뜻은 아니다.",
         sectionId: "paper-genai-perf",
       },
       {
         title: "Google SRE Chapter4 — Service Level Objectives",
         href: "https://sre.google/sre-book/service-level-objectives/",
         problem:
-          "측정방식과대상·시간범위를명시하지않아서같은성능값의판정이달라지는문제입니다.",
+          "측정 방식과 대상·시간 범위를 명시하지 않아서 같은 성능값의 판정이 달라지는 문제다.",
         contribution:
-          "측정지표와목표를구분하고유효조건과집계기간·허용실패량을명시하도록설명합니다.",
+          "측정 지표와 목표를 구분하고, 유효 조건과 집계 기간·허용 실패량을 명시하도록 설명한다.",
         assumptions:
-          "일반서비스의운영정의이며본문5분·1.5초·99%는별도로정한설명용가정입니다.",
+          "일반 서비스의 운영 정의이며, 본문의 5분·1.5초·99%는 별도로 정한 설명용 가정이다.",
         evidenceScope:
-          "StandardizeIndicators와DefiningObjectives의측정조건요구를288구간사례에적용합니다.",
+          "Standardize Indicators와 Defining Objectives의 측정 조건 요구를 288구간 사례에 적용한다.",
         notClaim:
-          "이문서가특정LLM의적정지연값을정하거나관측누락을자동통과처리한다는주장은아닙니다.",
+          "이 문서가 특정 LLM의 적정 지연값을 정하거나 관측 누락을 자동 통과로 처리한다는 주장은 아니다.",
         sectionId: "paper-sre-slo",
       },
     ],
@@ -276107,173 +276107,173 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/roce-congestion-host-vs-switch": {
     entryLevel: false,
     entryNote:
-      "서버 4대가 1대에게 보낼 때 스위치 버퍼가 80µs에 차는 계산에서 시작해, 표시선 500KB와 멈춤선 2,000KB가 어떤 반응 시간까지 PFC를 막는지 같은 숫자로 따라가고 공급자 표의 두 퍼센트가 어느 칸에서 나왔는지까지 갑니다.",
+      "서버 4대가 1대에게 보낼 때 스위치 버퍼가 80µs에 차는 계산에서 시작해, 표시선 500KB와 멈춤선 2,000KB가 어떤 반응 시간까지 PFC를 막는지 같은 숫자로 따라가고, 공급자 표의 두 퍼센트가 어느 칸에서 나왔는지까지 간다.",
     coreIdea:
-      "RoCE는 손실에 약해 넘치기 전에 누군가 움직여야 합니다. 스위치가 앞 링크를 멈추면(PFC) 손실이 없지만 멈춤이 포트 단위로 번지고, 표시를 받은 NIC가 줄이면(ECN과 DCQCN) 혼잡을 만든 흐름만 느려지되 PFC를 안전망으로 둡니다. 서버 쪽이 스위치 없이 푸는 접근은 시뮬레이션 단계이며, 추론에서는 서버를 넘는 순간부터만 RDMA 망이 필요하고 공급자 수치는 표의 지점과 규모를 되짚어 읽습니다.",
+      "RoCE는 손실에 약해 넘치기 전에 누군가 움직여야 한다. 스위치가 앞 링크를 멈추면(PFC) 손실이 없지만 멈춤이 포트 단위로 번지고, 표시를 받은 NIC가 줄이면(ECN과 DCQCN) 혼잡을 만든 흐름만 느려지되 PFC를 안전망으로 둔다. 서버 쪽이 스위치 없이 푸는 접근은 시뮬레이션 단계이며, 추론에서는 서버를 넘는 순간부터만 RDMA 망이 필요하고 공급자 수치는 표의 지점과 규모를 되짚어 읽어야 한다.",
     assumedKnowledge: [
-      { id: "rdma-control-data-path", role: "NIC가 DMA로 데이터를 옮기고 재전송을 맡는 구조를 손실에 약한 이유의 출발점으로 재사용합니다." },
-      { id: "roce-v2-gid-routing", role: "RoCEv2가 IP와 UDP 위에서 라우팅되고 UDP 헤더가 ECMP에 쓰인다는 사실을 경로 분산 논의에 재사용합니다." },
+      { id: "rdma-control-data-path", role: "NIC가 DMA로 데이터를 옮기고 재전송을 맡는 구조를 손실에 약한 이유의 출발점으로 다시 쓴다." },
+      { id: "roce-v2-gid-routing", role: "RoCEv2가 IP와 UDP 위에서 라우팅되고 UDP 헤더가 ECMP에 쓰인다는 사실을 경로 분산 논의에 다시 쓴다." },
     ],
     introducedHere: [
-      { id: "roce-incast-buffer-fill", role: "다대일 쏠림에서 큐가 차는 시간과 멈춤선·표시선·여유 버퍼를 같은 숫자로 계산합니다." },
-      { id: "roce-pfc-pause-hop-by-hop", role: "PAUSE가 홉마다 거슬러 올라가는 구조와 포트 단위 한계를 소개합니다." },
-      { id: "roce-ecn-dcqcn-rate-control", role: "표시, 쪽지, 속도 감소와 되올리기의 세 역할과 임계값 순서 조건을 소개합니다." },
-      { id: "roce-pfc-incident-watchdog", role: "PAUSE 폭주와 deadlock의 원인, watchdog과 경로 제한 예방의 차이를 소개합니다." },
-      { id: "roce-congestion-control-location", role: "스위치 쪽·서버 쪽·InfiniBand 크레딧 접근을 감지·조치 위치로 가릅니다." },
-      { id: "inference-rdma-need-boundary", role: "추론에서 서버 사이 RDMA가 필요한 지점과 TCP로 조용히 떨어지는 함정을 소개합니다." },
-      { id: "vendor-benchmark-condition-reading", role: "공급자 표에서 두 퍼센트의 출처 지점을 되짚고 도입 전 직접 잴 항목을 정리합니다." },
+      { id: "roce-incast-buffer-fill", role: "다대일 쏠림에서 큐가 차는 시간과 멈춤선·표시선·여유 버퍼를 같은 숫자로 계산한다." },
+      { id: "roce-pfc-pause-hop-by-hop", role: "PAUSE는 홉마다 거슬러 올라가며 포트 단위로만 멈춘다." },
+      { id: "roce-ecn-dcqcn-rate-control", role: "표시, 쪽지, 속도 감소와 되올리기가 세 역할이고, 임계값은 순서가 지켜져야 한다." },
+      { id: "roce-pfc-incident-watchdog", role: "PAUSE 폭주와 deadlock이 왜 생기는지, watchdog과 경로 제한 예방이 어떻게 다른지 따진다." },
+      { id: "roce-congestion-control-location", role: "스위치 쪽·서버 쪽·InfiniBand 크레딧 접근을 어디서 감지하고 어디서 손쓰는지로 가른다." },
+      { id: "inference-rdma-need-boundary", role: "추론에서 서버 사이 RDMA가 필요한 지점과, TCP로 조용히 떨어지는 함정이 나온다." },
+      { id: "vendor-benchmark-condition-reading", role: "공급자 표의 두 퍼센트가 어느 지점에서 나왔는지 되짚고, 도입 전에 직접 잴 항목을 정리한다." },
     ],
     conceptExplanations: [
       {
         id: "roce-incast-buffer-fill",
         sectionId: "worked-example",
-        intuition: "수도관 네 개가 한 관으로 합쳐지면 합류점의 물통이 먼저 찹니다.",
-        workedExample: "4 × 100G − 100G = 300Gbps = 37.5KB/µs로 쌓여 3,000KB 큐는 80µs, 멈춤선 2,000KB는 약 53.3µs, 표시선 500KB는 약 13.3µs에 닿습니다.",
-        boundary: "큐 크기와 반응 시간은 설명용 가정입니다. 실제 스위치는 버퍼를 포트가 공유해 멈춤선이 움직입니다.",
+        intuition: "수도관 네 개가 한 관으로 합쳐지면 합류점의 물통이 먼저 찬다.",
+        workedExample: "4 × 100G − 100G = 300Gbps = 37.5KB/µs로 쌓여 3,000KB 큐는 80µs, 멈춤선 2,000KB는 약 53.3µs, 표시선 500KB는 약 13.3µs에 닿는다.",
+        boundary: "큐 크기와 반응 시간은 설명용 가정이다. 실제 스위치는 버퍼를 포트가 공유해 멈춤선이 움직인다.",
       },
       {
         id: "roce-pfc-pause-hop-by-hop",
         sectionId: "pfc-pause",
-        intuition: "물통이 넘치기 전에 앞쪽 수도꼭지를 잠그라고 한 칸씩 거슬러 외치는 방식입니다.",
-        workedExample: "멈춤 요청이 닿는 2µs 동안 포트 넷이 12.5KB/µs씩 더 보내므로 100KB를 따로 남겨 멈춤선 2,000KB에 더해도 큐 3,000KB 안에 들어옵니다.",
-        boundary: "802.1Qbb 원문은 열지 않았고 포트·우선순위 단위 한계는 DCQCN 논문의 시험망 관찰입니다.",
+        intuition: "물통이 넘치기 전에 앞쪽 수도꼭지를 잠그라고 한 칸씩 거슬러 외치는 방식이다.",
+        workedExample: "멈춤 요청이 닿는 2µs 동안 포트 넷이 12.5KB/µs씩 더 보내므로 100KB를 따로 남겨 멈춤선 2,000KB에 더해도 큐 3,000KB 안에 들어온다.",
+        boundary: "802.1Qbb 원문은 열지 않았고 포트·우선순위 단위 한계는 DCQCN 논문의 시험망 관찰이다.",
       },
       {
         id: "roce-ecn-dcqcn-rate-control",
         sectionId: "ecn-dcqcn",
-        intuition: "스위치는 혼잡하다고 표만 붙이고, 받는 쪽이 보낸 사람에게 쪽지를 써서 보낸 사람이 스스로 줄입니다.",
-        workedExample: "큐가 500KB에서 표시를 시작하고 송신자가 10µs 안에 줄이면 875KB에서 가라앉아 PFC가 걸리지 않지만 50µs 늦으면 2,375KB로 멈춤선을 넘습니다.",
-        boundary: "속도 조절 공식은 DCQCN 논문의 값이고 파라미터는 NIC와 링크 속도마다 다릅니다. 신호별 비교는 짝글이 소유합니다.",
+        intuition: "스위치는 혼잡하다고 표만 붙이고, 받는 쪽이 보낸 사람에게 쪽지를 써서 보내면 보낸 사람이 스스로 줄인다.",
+        workedExample: "큐가 500KB에서 표시를 시작하고 송신자가 10µs 안에 줄이면 875KB에서 가라앉아 PFC가 걸리지 않지만, 50µs 늦으면 2,375KB로 멈춤선을 넘는다.",
+        boundary: "속도 조절 공식은 DCQCN 논문의 값이고 파라미터는 NIC와 링크 속도마다 다르다. 신호별 비교는 짝글에서 다룬다.",
       },
       {
         id: "roce-pfc-incident-watchdog",
         sectionId: "pfc-incidents",
-        intuition: "복도의 문 하나가 계속 닫히라고 외치면 건물 전체가 서는데, 그 문만 따로 떼어내는 장치입니다.",
-        workedExample: "NIC의 수신이 100ms 멈추면 NIC가 PAUSE를 끄고, ToR는 PAUSE가 계속 오는 포트의 무손실을 끈 뒤 200ms 사라지면 다시 켭니다(기본값, 논문 보고).",
-        boundary: "스위치 공급자 자료에서 watchdog 항목을 찾지 못했다는 것이 지원하지 않는다는 뜻은 아닙니다.",
+        intuition: "복도의 문 하나가 계속 닫히라고 외치면 건물 전체가 서는데, 그 문만 따로 떼어내는 장치다.",
+        workedExample: "NIC의 수신이 100ms 멈추면 NIC가 PAUSE를 끄고, ToR는 PAUSE가 계속 오는 포트의 무손실을 끈 뒤 200ms 사라지면 다시 켠다(기본값, 논문 보고).",
+        boundary: "스위치 공급자 자료에서 watchdog 항목을 찾지 못했다는 것이 지원하지 않는다는 뜻은 아니다.",
       },
       {
         id: "roce-congestion-control-location",
         sectionId: "who-controls",
-        intuition: "도로의 신호등(스위치)이 차를 세울지, 운전자(서버)가 앞차 간격을 보고 줄일지, 아예 빈자리를 확인한 만큼만 출발시킬지(크레딧)의 차이입니다.",
-        workedExample: "스위치 쪽은 큐 길이를 표시로, 서버 쪽은 왕복 시간을 신호로 쓰고 InfiniBand는 남은 자리를 크레딧으로 알립니다.",
-        boundary: "서버 쪽 사례는 시뮬레이션 검증을 마쳤다고 자술하는 단계이고 NSCC 대비 약 20%는 조건이 없는 사업자의 주장입니다.",
+        intuition: "도로의 신호등(스위치)이 차를 세울지, 운전자(서버)가 앞차 간격을 보고 줄일지, 아예 빈자리를 확인한 만큼만 출발시킬지(크레딧)의 차이다.",
+        workedExample: "스위치 쪽은 큐 길이를 표시로, 서버 쪽은 왕복 시간을 신호로 쓰고 InfiniBand는 남은 자리를 크레딧으로 알린다.",
+        boundary: "서버 쪽 사례는 시뮬레이션 검증을 마쳤다고 스스로 밝힌 단계이고, NSCC 대비 약 20%는 조건이 적히지 않은 사업자의 주장이다.",
       },
       {
         id: "inference-rdma-need-boundary",
         sectionId: "inference-need",
-        intuition: "한 방 안에서 끝나는 일에는 복도가 필요 없고, 방을 넘는 순간부터 복도의 품질이 일을 늦춥니다.",
-        workedExample: "KV 캐시가 요청당 약 1.13GB이고 초당 10건이면 11.3GB/s, 즉 약 90Gbps가 서버 사이를 건너야 합니다(논문 저자 평가).",
-        boundary: "한 서버 추론에 뒤쪽 망이 없다는 것은 참조 구조의 최소 구성이고, 공유 KV 캐시 제품의 RDMA 요구는 확인하지 못했습니다.",
+        intuition: "한 방 안에서 끝나는 일에는 복도가 필요 없고, 방을 넘는 순간부터 복도의 품질이 일을 늦춘다.",
+        workedExample: "KV 캐시가 요청당 약 1.13GB이고 초당 10건이면 11.3GB/s, 즉 약 90Gbps가 서버 사이를 건너야 한다(논문 저자 평가).",
+        boundary: "한 서버 추론에 뒤쪽 망이 없다는 것은 참조 구조의 최소 구성이고, 공유 KV 캐시 제품의 RDMA 요구는 확인하지 못했다.",
       },
       {
         id: "vendor-benchmark-condition-reading",
         sectionId: "reading-vendor-numbers",
-        intuition: "가게 광고의 '최대 27% 할인'이 어느 품목에서 나왔는지 영수증 표에서 되짚는 일입니다.",
-        workedExample: "10.7 ÷ 8.39 = 1.275는 동시 100의 처리량이고 (0.113 − 0.090) ÷ 0.113 = 20.4%는 동시 50의 지연이며 첫 토큰 시간은 다섯 지점 모두 반대입니다.",
-        boundary: "공급자 의도는 추측하지 않고 표와 계산이 일치한다는 사실만 씁니다. 반복 횟수와 편차가 없어 차이가 잡음보다 큰지는 판단할 수 없습니다.",
+        intuition: "가게 광고의 '최대 27% 할인'이 어느 품목에서 나왔는지 영수증 표에서 되짚는 일이다.",
+        workedExample: "10.7 ÷ 8.39 = 1.275는 동시 100의 처리량이고 (0.113 − 0.090) ÷ 0.113 = 20.4%는 동시 50의 지연이며, 첫 토큰 시간은 다섯 지점 모두 반대다.",
+        boundary: "공급자 의도는 추측하지 않고 표와 계산이 일치한다는 사실만 쓴다. 반복 횟수와 편차가 없어 차이가 잡음보다 큰지는 판단할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 왜 막아야 하나",
-        relation: "다대일 쏠림에서 버퍼가 차는 시간을 같은 숫자로 계산합니다.",
+        relation: "다대일 쏠림에서 버퍼가 차는 시간을 같은 숫자로 계산한다.",
         concepts: ["roce-incast-buffer-fill"],
       },
       {
         label: "02 멈추는 방법",
-        relation: "PFC의 홉별 정지와 한계를 봅니다.",
+        relation: "PFC가 홉마다 멈추는 방식과 그 한계가 나온다.",
         concepts: ["roce-pfc-pause-hop-by-hop"],
       },
       {
         label: "03 줄이는 방법",
-        relation: "표시와 쪽지, 속도 조절과 임계값 순서를 봅니다.",
+        relation: "표시와 쪽지, 속도 조절, 임계값 순서를 따라간다.",
         concepts: ["roce-ecn-dcqcn-rate-control"],
       },
       {
         label: "04 멈춤이 번질 때",
-        relation: "PAUSE 폭주와 감시 장치를 봅니다.",
+        relation: "PAUSE 폭주와 감시 장치를 살핀다.",
         concepts: ["roce-pfc-incident-watchdog"],
       },
       {
         label: "05 누가 움직이나",
-        relation: "스위치 쪽, 서버 쪽, 크레딧 접근을 감지·조치 위치로 가릅니다.",
+        relation: "스위치 쪽, 서버 쪽, 크레딧 접근을 감지·조치 위치로 가른다.",
         concepts: ["roce-congestion-control-location"],
       },
       {
         label: "06 추론과 수치",
-        relation: "추론에서 필요한 지점과 공급자 수치 읽기로 마무리합니다.",
+        relation: "추론에서 필요한 지점과 공급자 수치 읽기로 마무리한다.",
         concepts: ["inference-rdma-need-boundary", "vendor-benchmark-condition-reading"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "8대가 100G로 1대에게 100G 포트로 보낼 때 큐가 쌓이는 속도와 표시선 500KB에 닿는 시간을 구하세요.",
+        question: "8대가 100G로 1대에게 100G 포트로 보낼 때 큐가 쌓이는 속도와 표시선 500KB에 닿는 시간은 얼마일까?",
         answerChecklist: ["8 × 100G − 100G = 700Gbps", "700Gbps = 87.5KB/µs", "500 ÷ 87.5 ≈ 5.7µs"],
         sectionId: "worked-example",
         requiredConcepts: ["roce-incast-buffer-fill"],
       },
       {
         level: "basic",
-        question: "큐 3,000KB가 4 × 100G 입력과 100G 출력에서 가득 차는 시간과 멈춤선 2,000KB에 닿는 시간을 구하세요.",
+        question: "큐 3,000KB가 4 × 100G 입력과 100G 출력에서 가득 차는 시간과 멈춤선 2,000KB에 닿는 시간은 얼마일까?",
         answerChecklist: ["쌓이는 속도 37.5KB/µs", "3,000 ÷ 37.5 = 80µs", "2,000 ÷ 37.5 ≈ 53.3µs"],
         sectionId: "worked-example",
         requiredConcepts: ["roce-incast-buffer-fill"],
       },
       {
         level: "basic",
-        question: "PFC가 흐름이 아니라 포트와 우선순위 단위로 멈추는 것이 왜 문제인지 쓰세요.",
+        question: "PFC가 흐름이 아니라 포트와 우선순위 단위로 멈추는 것은 왜 문제일까?",
         answerChecklist: ["같은 포트의 무관한 흐름까지 멈춤", "victim flow", "입력 포트 수에 따라 몫이 갈려 불공평"],
         sectionId: "pfc-pause",
         requiredConcepts: ["roce-pfc-pause-hop-by-hop"],
       },
       {
         level: "basic",
-        question: "DCQCN에서 스위치, 받는 NIC, 보내는 NIC가 각각 하는 일을 쓰세요.",
-        answerChecklist: ["스위치는 큐 길이에 비례해 표시만", "받는 NIC가 쪽지(CNP)를 돌려보냄", "보내는 NIC가 흐름별로 속도를 줄임"],
+        question: "DCQCN에서 스위치, 받는 NIC, 보내는 NIC는 각각 무슨 일을 할까?",
+        answerChecklist: ["스위치는 큐 길이에 비례해 표시만 한다", "받는 NIC가 쪽지(CNP)를 돌려보낸다", "보내는 NIC가 흐름별로 속도를 줄인다"],
         sectionId: "ecn-dcqcn",
         requiredConcepts: ["roce-ecn-dcqcn-rate-control"],
       },
       {
         level: "basic",
-        question: "서버 한 대 안에서 끝나는 추론과 prefill·decode를 서버로 나눈 추론은 서버 사이 RDMA 필요 여부가 왜 다른가요?",
-        answerChecklist: ["한 서버는 서버 사이 데이터가 없음(남북 트래픽)", "분리 서빙은 KV 캐시가 서버를 건넘", "KV가 도착해야 첫 토큰"],
+        question: "서버 한 대 안에서 끝나는 추론과 prefill·decode를 서버로 나눈 추론은 서버 사이 RDMA 필요 여부가 왜 다를까?",
+        answerChecklist: ["한 서버는 서버 사이 데이터가 없다(남북 트래픽)", "분리 서빙은 KV 캐시가 서버를 건넌다", "KV가 도착해야 첫 토큰이 나온다"],
         sectionId: "inference-need",
         requiredConcepts: ["inference-rdma-need-boundary"],
       },
       {
         level: "basic",
-        question: "공급자 표에서 27.5%와 20.4%가 각각 어느 지점의 값인지 계산식과 함께 쓰세요.",
-        answerChecklist: ["10.7 ÷ 8.39 = 1.275, 동시 100의 처리량", "(0.113 − 0.090) ÷ 0.113 = 20.4%, 동시 50의 P90 지연", "서로 다른 지점"],
+        question: "공급자 표에서 27.5%와 20.4%는 각각 어느 지점의 값일까? 계산식과 함께 답해 보자.",
+        answerChecklist: ["10.7 ÷ 8.39 = 1.275, 동시 100의 처리량이다", "(0.113 − 0.090) ÷ 0.113 = 20.4%, 동시 50의 P90 지연이다", "서로 다른 지점이다"],
         sectionId: "reading-vendor-numbers",
         requiredConcepts: ["vendor-benchmark-condition-reading"],
       },
       {
         level: "advanced",
-        question: "표시를 받은 송신자의 반응이 10µs일 때와 50µs일 때 큐 길이를 구하고 PFC가 걸리는지 판정하세요.",
-        answerChecklist: ["500 + 37.5 × 10 = 875KB, 걸리지 않음", "500 + 37.5 × 50 = 2,375KB, 멈춤선 2,000KB 초과로 걸림", "ECN은 PFC까지 가는 시간을 버는 장치"],
+        question: "표시를 받은 송신자의 반응이 10µs일 때와 50µs일 때 큐 길이는 얼마이고 PFC가 걸릴까?",
+        answerChecklist: ["500 + 37.5 × 10 = 875KB, 걸리지 않는다", "500 + 37.5 × 50 = 2,375KB, 멈춤선 2,000KB를 넘어 걸린다", "ECN은 PFC까지 가는 시간을 버는 장치다"],
         sectionId: "worked-example",
         requiredConcepts: ["roce-ecn-dcqcn-rate-control", "roce-incast-buffer-fill"],
       },
       {
         level: "advanced",
-        question: "멈춤선을 2,000KB로 둔 큐 3,000KB에서 포트당 12.5KB/µs 입력 4포트와 멈춤 반응 2µs일 때 여유 버퍼가 충분한지 확인하세요.",
-        answerChecklist: ["2 × 12.5 × 4 = 100KB", "2,000 + 100 = 2,100KB ≤ 3,000KB", "여유가 남아 넘치지 않음"],
+        question: "멈춤선을 2,000KB로 둔 큐 3,000KB에서 포트당 12.5KB/µs 입력 4포트와 멈춤 반응 2µs일 때 여유 버퍼는 충분할까?",
+        answerChecklist: ["2 × 12.5 × 4 = 100KB", "2,000 + 100 = 2,100KB ≤ 3,000KB", "여유가 남아 넘치지 않는다"],
         sectionId: "worked-example",
         requiredConcepts: ["roce-pfc-pause-hop-by-hop", "roce-incast-buffer-fill"],
       },
       {
         level: "advanced",
-        question: "NIC 한 장의 PAUSE 폭주를 NIC 쪽과 스위치 쪽 watchdog이 각각 어떻게 끊고 복귀가 어떻게 다른지 설명하세요.",
-        answerChecklist: ["NIC는 수신 정지 100ms를 보면 PAUSE 생성을 끔(기본값)", "스위치는 PAUSE 지속 포트의 무손실을 끄고 200ms 후 복귀", "NIC 쪽은 복귀하지 않아 수리 대상"],
+        question: "NIC 한 장의 PAUSE 폭주를 NIC 쪽과 스위치 쪽 watchdog은 각각 어떻게 끊고, 복귀는 어떻게 다를까?",
+        answerChecklist: ["NIC는 수신 정지 100ms를 보면 PAUSE 생성을 끈다(기본값)", "스위치는 PAUSE 지속 포트의 무손실을 끄고 200ms 후 복귀한다", "NIC 쪽은 복귀하지 않아 수리 대상이다"],
         sectionId: "pfc-incidents",
         requiredConcepts: ["roce-pfc-incident-watchdog"],
       },
       {
         level: "advanced",
-        question: "OPT-66B에서 512 토큰 요청의 KV가 1.13GB일 때 초당 10건의 KV 전송에 필요한 대역폭과 그것이 25Gbps 서버 사이 망에서 갖는 의미를 쓰세요.",
-        answerChecklist: ["1.13 × 10 = 11.3GB/s ≈ 약 90Gbps", "25Gbps로는 부족해 같은 서버 안에 두는 배치를 택함", "논문 저자 평가이고 분리 서빙은 서버 사이 망이 전제"],
+        question: "OPT-66B에서 512 토큰 요청의 KV가 1.13GB일 때 초당 10건의 KV 전송에 필요한 대역폭은 얼마이고, 25Gbps 서버 사이 망에서는 어떤 의미일까?",
+        answerChecklist: ["1.13 × 10 = 11.3GB/s ≈ 약 90Gbps", "25Gbps로는 부족해 같은 서버 안에 두는 배치를 택했다", "논문 저자 평가이고 분리 서빙은 서버 사이 망이 전제다"],
         sectionId: "inference-need",
         requiredConcepts: ["inference-rdma-need-boundary"],
       },
@@ -279853,156 +279853,156 @@ export const ARTICLE_LEARNING: Readonly<
   "quantum/qubit-amplitude-phase-measurement": {
     entryLevel: false,
     entryNote:
-      "바로 재면 반반으로 같은데 H 게이트 뒤에는 항상 0과 항상 1로 갈리는 두 상태에서 시작해, 진폭의 크기와 각도, 구 위의 점, 측정이 남기는 것을 같은 작은 숫자로 따라갑니다.",
+      "바로 재면 반반으로 같은데 H 게이트 뒤에는 항상 0과 항상 1로 갈리는 두 상태에서 시작해, 진폭의 크기와 각도, 구 위의 점, 측정이 남기는 것을 같은 작은 숫자로 따라간다.",
     coreIdea:
-      "큐비트 하나는 크기와 각도를 가진 진폭 두 개이고, 바로 재면 크기의 제곱만 읽힙니다. 두 진폭 사이의 각도는 다음 게이트 뒤의 확률에서 드러나고 둘에 함께 곱한 각도는 어떤 측정으로도 보이지 않으며, 이 상태를 구 표면의 점으로 그리면 게이트는 회전이고 측정은 고른 축을 읽는 일입니다. 재고 나면 그 축의 정보만 남습니다.",
+      "큐비트 하나는 크기와 각도를 가진 진폭 두 개이고, 바로 재면 크기의 제곱만 읽힌다. 두 진폭 사이의 각도는 다음 게이트 뒤의 확률에서 드러나지만 둘에 함께 곱한 각도는 어떤 측정으로도 보이지 않는다. 이 상태를 구 표면의 점으로 그리면 게이트는 회전이고 측정은 고른 축을 읽는 일이며, 재고 나면 그 축의 정보만 남는다.",
     assumedKnowledge: [
-      { id: "complex-number", role: "진폭이 복소수일 수 있고 크기와 각도로 읽는다는 점을 위상 설명의 바탕으로 재사용합니다." },
-      { id: "euclidean-norm", role: "진폭 크기의 제곱합이 1이라는 조건을 길이를 1로 맞추는 일로 읽는 데 재사용합니다." },
-      { id: "quantum-amplitude-measurement", role: "진폭 크기의 제곱이 측정 확률이라는 규칙을 복소 진폭 쌍으로 넓히는 출발점으로 재사용합니다." },
+      { id: "complex-number", role: "진폭이 복소수일 수 있고 크기와 각도로 읽힌다는 점이 위상 설명의 바탕이 된다." },
+      { id: "euclidean-norm", role: "진폭 크기의 제곱합이 1이라는 조건은 길이를 1로 맞추는 일로 읽는다." },
+      { id: "quantum-amplitude-measurement", role: "진폭 크기의 제곱이 측정 확률이라는 규칙을 복소 진폭 쌍으로 넓히는 데서 출발한다." },
     ],
     introducedHere: [
-      { id: "qubit-state-amplitude-pair", role: "큐비트 하나의 상태를 진폭 쌍과 길이 조건 하나로 소개합니다." },
-      { id: "relative-phase-visible-after-gate", role: "두 진폭 사이의 각도가 H 뒤의 확률 cos²(φ÷2)를 정한다는 것을 소개합니다." },
-      { id: "global-phase-invisible", role: "함께 곱한 각도는 구별되지 않는다는 것과 자유도가 둘이라는 결과를 소개합니다." },
-      { id: "bloch-sphere", role: "상태를 구 표면의 점으로, 게이트를 회전으로 읽는 그림을 소개합니다." },
-      { id: "measurement-basis-change", role: "고른 축의 높이로 확률을 읽고 N번 재어 어림하는 방법을 소개합니다." },
-      { id: "measurement-state-update", role: "측정이 상태를 바꾸고 다른 축의 정보를 지운다는 것을 소개합니다." },
+      { id: "qubit-state-amplitude-pair", role: "큐비트 하나의 상태를 진폭 쌍 하나와 길이 조건 하나로 적는 데서 시작한다." },
+      { id: "relative-phase-visible-after-gate", role: "두 진폭 사이의 각도가 H 뒤의 확률 cos²(φ÷2)를 정한다." },
+      { id: "global-phase-invisible", role: "함께 곱한 각도는 구별되지 않고, 그래서 자유도가 둘만 남는다." },
+      { id: "bloch-sphere", role: "상태를 구 표면의 점으로, 게이트를 회전으로 그린다." },
+      { id: "measurement-basis-change", role: "고른 축의 높이로 확률을 읽고, N번 재어 그 확률을 어림한다." },
+      { id: "measurement-state-update", role: "측정은 상태를 바꾸고 다른 축의 정보를 지운다." },
     ],
     conceptExplanations: [
       {
         id: "qubit-state-amplitude-pair",
         sectionId: "case",
-        intuition: "0이 나올 가능성과 1이 나올 가능성을 각각 하나의 숫자로 적어 두되, 그 숫자를 제곱해야 확률이 된다는 약속입니다.",
-        workedExample: "(0.6, 0.8)은 0.36 + 0.64 = 1이라 올바른 상태이고 재면 36% 대 64%입니다. (0.6, −0.8)도 바로 재면 같은 36% 대 64%입니다.",
-        boundary: "숫자 값은 계산이 깔끔해지도록 고른 가정입니다. 이 표현은 큐비트 하나에만 쓰이며 큐비트가 여럿이면 진폭이 2ⁿ개로 늘어납니다.",
+        intuition: "0이 나올 가능성과 1이 나올 가능성을 각각 하나의 숫자로 적어 두되, 그 숫자를 제곱해야 확률이 된다는 약속이다.",
+        workedExample: "(0.6, 0.8)은 0.36 + 0.64 = 1이라 올바른 상태이고 재면 36% 대 64%다. (0.6, −0.8)도 바로 재면 같은 36% 대 64%다.",
+        boundary: "숫자 값은 계산이 깔끔해지도록 고른 가정이다. 이 표현은 큐비트 하나에만 쓰이며 큐비트가 여럿이면 진폭이 2ⁿ개로 늘어난다.",
       },
       {
         id: "relative-phase-visible-after-gate",
         sectionId: "phase",
-        intuition: "두 화살표가 같은 방향이면 더해져 커지고 반대 방향이면 지워지는데, 이것이 다음 연산에서 확률로 나타납니다.",
-        workedExample: "둘째 진폭의 각도가 0도, 60도, 90도, 120도, 180도이면 H 뒤에 0이 나올 확률은 100%, 75%, 50%, 25%, 0%입니다.",
-        boundary: "바로 재는 확률에는 상대 위상이 나타나지 않습니다. 90도와 270도는 이 측정 하나로 구별되지 않아 다른 축으로 재야 합니다.",
+        intuition: "두 화살표가 같은 방향이면 더해져 커지고 반대 방향이면 지워지는데, 이것이 다음 연산에서 확률로 나타난다.",
+        workedExample: "둘째 진폭의 각도가 0도, 60도, 90도, 120도, 180도이면 H 뒤에 0이 나올 확률은 100%, 75%, 50%, 25%, 0%다.",
+        boundary: "바로 재는 확률에는 상대 위상이 나타나지 않는다. 90도와 270도는 이 측정 하나로 구별되지 않아 다른 축으로 재야 한다.",
       },
       {
         id: "global-phase-invisible",
         sectionId: "global",
-        intuition: "두 진폭을 같은 각도로 한꺼번에 돌리는 것은 지도 전체를 같은 만큼 옮기는 것과 같아 서로의 상대 위치가 변하지 않습니다.",
-        workedExample: "(−0.71, −0.71)은 (0.71, 0.71)과 같은 상태이고 H 뒤에 항상 0이며, (0.71, −0.71)은 H 뒤에 항상 1이라 다른 상태입니다.",
-        boundary: "여러 큐비트 중 일부에만 걸리는 위상은 전역이 아니라 상대 위상이 됩니다. 이 글은 큐비트 하나의 범위만 다룹니다.",
+        intuition: "두 진폭을 같은 각도로 한꺼번에 돌리는 것은 지도 전체를 같은 만큼 옮기는 것과 같아 서로의 상대 위치가 변하지 않는다.",
+        workedExample: "(−0.71, −0.71)은 (0.71, 0.71)과 같은 상태이고 H 뒤에 항상 0이며, (0.71, −0.71)은 H 뒤에 항상 1이라 다른 상태다.",
+        boundary: "여기서는 큐비트 하나만 다룬다.",
       },
       {
         id: "bloch-sphere",
         sectionId: "bloch",
-        intuition: "남은 두 값(확률 비율, 상대 위상)을 위도와 경도로 놓으면 구 표면의 한 점이 됩니다.",
-        workedExample: "적도 앞쪽 점은 (0.71, 0.71), 뒤쪽 점은 (0.71, −0.71)이고 확률은 같지만 정반대 점입니다. X는 북극과 남극을, Z는 적도의 두 점을 맞바꿉니다.",
-        boundary: "구 표면은 순수 상태이고 안쪽은 잡음이 섞인 상태입니다. 얽힌 큐비트 둘은 구 두 개로 그릴 수 없습니다.",
+        intuition: "남은 두 값(확률 비율, 상대 위상)을 위도와 경도로 놓으면 구 표면의 한 점이 된다.",
+        workedExample: "적도 앞쪽 점은 (0.71, 0.71), 뒤쪽 점은 (0.71, −0.71)이고 확률은 같지만 정반대 점이다. X는 북극과 남극을, Z는 적도의 두 점을 맞바꾼다.",
+        boundary: "구 표면은 순수 상태이고 안쪽은 잡음이 섞인 상태다. 얽힌 큐비트 둘은 구 두 개로 그릴 수 없다.",
       },
       {
         id: "measurement-basis-change",
         sectionId: "basis",
-        intuition: "측정 장치를 돌리는 대신 상태를 돌려서 읽고 싶은 축을 북남 축에 눕힙니다.",
-        workedExample: "북극에서 60도 내려온 점은 높이 0.5이므로 북극 쪽 확률이 (1+0.5)÷2 = 0.75입니다. 100번 재면 75번 안팎이고 흔들림은 약 0.043입니다.",
-        boundary: "한 번의 측정으로는 확률을 알 수 없고 같은 상태를 반복해서 준비할 수 있을 때만 어림할 수 있습니다.",
+        intuition: "측정 장치를 돌리는 대신 상태를 돌려서 읽고 싶은 축을 북남 축에 눕힌다.",
+        workedExample: "북극에서 60도 내려온 점은 높이 0.5이므로 북극 쪽 확률이 (1+0.5)÷2 = 0.75다. 100번 재면 75번 안팎이고 흔들림은 약 0.043이다.",
+        boundary: "한 번의 측정으로는 확률을 알 수 없고 같은 상태를 반복해서 준비할 수 있을 때만 어림할 수 있다.",
       },
       {
         id: "measurement-state-update",
         sectionId: "collapse",
-        intuition: "한 방향으로 재는 순간 그 방향의 결과 하나가 정해지고 나머지 방향에 있던 정보는 지워집니다.",
-        workedExample: "H 뒤에 항상 0이던 상태 (0.71, 0.71)를 H 앞에서 한 번 재면 0 또는 1이 반반으로 나오고, 그 뒤 H를 걸어 재면 결과가 반반이 됩니다.",
-        boundary: "이 변화는 의식과 무관한 물리 과정이며 환경과의 원치 않는 얽힘(결어긋남)도 같은 효과입니다. 측정 장치의 오차는 다루지 않았습니다.",
+        intuition: "한 방향으로 재는 순간 그 방향의 결과 하나가 정해지고 나머지 방향에 있던 정보는 지워진다.",
+        workedExample: "H 뒤에 항상 0이던 상태 (0.71, 0.71)를 H 앞에서 한 번 재면 0 또는 1이 반반으로 나오고, 그 뒤 H를 걸어 재면 결과가 반반이 된다.",
+        boundary: "이 변화는 의식과 무관한 물리 과정이며 환경과의 원치 않는 얽힘(결어긋남)도 같은 효과다. 측정 장치의 오차는 다루지 않았다.",
       },
     ],
     conceptStages: [
       {
         label: "01 숫자 두 개",
-        relation: "큐비트 하나의 상태를 진폭 쌍으로 적고 확률을 읽습니다.",
+        relation: "큐비트 하나의 상태를 진폭 쌍으로 적고 확률을 읽는다.",
         concepts: ["qubit-state-amplitude-pair"],
       },
       {
         label: "02 각도",
-        relation: "상대 위상은 다음 게이트 뒤에 보이고 전역 위상은 보이지 않습니다.",
+        relation: "상대 위상은 다음 게이트 뒤에 보이고 전역 위상은 보이지 않는다.",
         concepts: ["relative-phase-visible-after-gate", "global-phase-invisible"],
       },
       {
         label: "03 그림",
-        relation: "남은 두 값을 구 표면의 점으로 옮겨 게이트를 회전으로 읽습니다.",
+        relation: "남은 두 값을 구 표면의 점으로 옮겨 게이트를 회전으로 읽는다.",
         concepts: ["bloch-sphere"],
       },
       {
         label: "04 읽기",
-        relation: "축을 골라 재고 재고 나면 무엇이 남는지 따라갑니다.",
+        relation: "축을 골라 재고, 재고 나면 무엇이 남는지 따라간다.",
         concepts: ["measurement-basis-change", "measurement-state-update"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "상태 (0.8, 0.6)이 올바른 상태인지 확인하고 바로 재면 0과 1의 확률을 구하세요.",
-        answerChecklist: ["0.8² + 0.6² = 0.64 + 0.36 = 1", "0이 64%, 1이 36%"],
+        question: "상태 (0.8, 0.6)이 올바른 상태인지 확인하고 바로 재면 0과 1의 확률은 얼마일까?",
+        answerChecklist: ["0.8² + 0.6² = 0.64 + 0.36 = 1", "0이 64%, 1이 36%다"],
         sectionId: "case",
         requiredConcepts: ["qubit-state-amplitude-pair"],
       },
       {
         level: "basic",
-        question: "(0.6, 0.8)에 H 게이트를 걸었을 때 새 진폭과 0이 나올 확률을 구하세요. H는 합과 차를 √2(약 1.414)로 나눕니다.",
-        answerChecklist: ["(1.4÷1.414, −0.2÷1.414) = (0.990, −0.141)", "0이 약 0.98, 1이 약 0.02"],
+        question: "(0.6, 0.8)에 H 게이트를 걸었을 때 새 진폭과 0이 나올 확률은 얼마일까? H는 합과 차를 √2(약 1.414)로 나눈다.",
+        answerChecklist: ["(1.4÷1.414, −0.2÷1.414) = (0.990, −0.141)", "0이 약 0.98, 1이 약 0.02다"],
         sectionId: "case",
         requiredConcepts: ["qubit-state-amplitude-pair"],
       },
       {
         level: "basic",
-        question: "둘째 진폭의 각도가 120도인 반반 상태를 H 뒤에 재면 0의 확률이 얼마인지 쓰고, 바로 재면 어떤지 비교하세요.",
-        answerChecklist: ["cos²(120도÷2) = cos²60도 = 0.25", "바로 재면 50%라 구별되지 않음"],
+        question: "둘째 진폭의 각도가 120도인 반반 상태를 H 뒤에 재면 0의 확률은 얼마이고, 바로 재면 어떻게 다른가?",
+        answerChecklist: ["cos²(120도÷2) = cos²60도 = 0.25다", "바로 재면 50%라 구별되지 않는다"],
         sectionId: "phase",
         requiredConcepts: ["relative-phase-visible-after-gate"],
       },
       {
         level: "basic",
-        question: "(−0.71, −0.71)과 (0.71, −0.71)은 각각 (0.71, 0.71)과 같은 상태인지 판정하고 이유를 쓰세요.",
-        answerChecklist: ["앞의 것은 둘 다 −1을 곱한 전역 위상이라 같은 상태", "뒤의 것은 상대 위상이 180도라 다른 상태"],
+        question: "(−0.71, −0.71)과 (0.71, −0.71)은 각각 (0.71, 0.71)과 같은 상태일까? 이유를 들어 판정해 보자.",
+        answerChecklist: ["앞의 것은 둘 다 −1을 곱한 전역 위상이라 같은 상태다", "뒤의 것은 상대 위상이 180도라 다른 상태다"],
         sectionId: "global",
         requiredConcepts: ["global-phase-invisible", "relative-phase-visible-after-gate"],
       },
       {
         level: "basic",
-        question: "블로흐 구에서 북극, 남극, 적도 앞쪽, 적도 뒤쪽이 각각 어떤 상태인지 쓰세요.",
-        answerChecklist: ["북극은 항상 0, 남극은 항상 1", "적도 앞쪽 (0.71, 0.71), 뒤쪽 (0.71, −0.71)로 확률은 반반"],
+        question: "블로흐 구에서 북극, 남극, 적도 앞쪽, 적도 뒤쪽은 각각 어떤 상태일까?",
+        answerChecklist: ["북극은 항상 0, 남극은 항상 1이다", "적도 앞쪽은 (0.71, 0.71), 뒤쪽은 (0.71, −0.71)이고 확률은 반반이다"],
         sectionId: "bloch",
         requiredConcepts: ["bloch-sphere"],
       },
       {
         level: "basic",
-        question: "북극에서 60도 내려온 점을 북남 축으로 100번 재면 0이 몇 번 나올지와 흔들림 크기를 구하세요.",
-        answerChecklist: ["(1 + cos60도)÷2 = 0.75이므로 75번 안팎", "√(0.75×0.25÷100) ≈ 0.043"],
+        question: "북극에서 60도 내려온 점을 북남 축으로 100번 재면 0은 몇 번 나오고 흔들림은 얼마일까?",
+        answerChecklist: ["(1 + cos60도)÷2 = 0.75이므로 75번 안팎이다", "√(0.75×0.25÷100) ≈ 0.043"],
         sectionId: "basis",
         requiredConcepts: ["measurement-basis-change"],
       },
       {
         level: "advanced",
-        question: "구 위에서 X, Z, H가 각각 어떤 점을 어떤 점으로 보내는지 쓰고, 처음 두 상태가 H 뒤에 갈리는 이유를 구로 설명하세요.",
-        answerChecklist: ["X는 북극과 남극, Z는 적도의 +와 −를 맞바꿈", "H는 적도 앞뒤 점을 각각 북극과 남극으로 보냄", "북남 축으로 재면 극은 항상 0 또는 1"],
+        question: "구 위에서 X, Z, H는 각각 어떤 점을 어떤 점으로 보내는가? 처음 두 상태가 H 뒤에 갈리는 이유를 구로 설명해 보자.",
+        answerChecklist: ["X는 북극과 남극, Z는 적도의 +와 −를 맞바꾼다", "H는 적도 앞뒤 점을 각각 북극과 남극으로 보낸다", "북남 축으로 재면 극은 항상 0 또는 1이다"],
         sectionId: "bloch",
         requiredConcepts: ["bloch-sphere", "relative-phase-visible-after-gate"],
       },
       {
         level: "advanced",
-        question: "상태 (0.71, 0.71)을 H 앞에서 한 번 재면 H 뒤의 결과가 어떻게 달라지는지 두 경우로 나눠 계산하세요.",
-        answerChecklist: ["재지 않으면 항상 0", "재면 (1, 0) 또는 (0, 1)이 되고 H 뒤에는 (0.71, 0.71) 또는 (0.71, −0.71)", "어느 쪽이든 다시 재면 반반"],
+        question: "상태 (0.71, 0.71)을 H 앞에서 한 번 재면 H 뒤의 결과가 어떻게 달라질까? 두 경우로 나눠 계산해 보자.",
+        answerChecklist: ["재지 않으면 항상 0이다", "재면 (1, 0) 또는 (0, 1)이 되고 H 뒤에는 (0.71, 0.71) 또는 (0.71, −0.71)이 된다", "어느 쪽이든 다시 재면 반반이다"],
         sectionId: "collapse",
         requiredConcepts: ["measurement-state-update", "measurement-basis-change"],
       },
       {
         level: "advanced",
-        question: "복소수 두 개는 실수 네 개인데 상태의 자유도가 둘뿐인 이유를 길이 조건과 전역 위상으로 설명하세요.",
-        answerChecklist: ["길이 조건 하나로 한 자유도가 빠짐", "전역 위상 하나로 또 한 자유도가 빠짐", "남는 것은 확률 비율과 상대 위상"],
+        question: "복소수 두 개는 실수 네 개인데 상태의 자유도가 둘뿐인 이유는 무엇일까? 길이 조건과 전역 위상으로 설명해 보자.",
+        answerChecklist: ["길이 조건 하나로 한 자유도가 빠진다", "전역 위상 하나로 또 한 자유도가 빠진다", "남는 것은 확률 비율과 상대 위상이다"],
         sectionId: "global",
         requiredConcepts: ["global-phase-invisible", "qubit-state-amplitude-pair"],
       },
       {
         level: "advanced",
-        question: "100번 재서 얻은 0의 비율이 0.80이면 실제 확률이 0.75일 가능성을 흔들림 0.043으로 판단하세요.",
-        answerChecklist: ["차이 0.05는 흔들림 0.043의 약 1.2배", "한 흔들림을 조금 넘는 정도라 충분히 있을 수 있음"],
+        question: "100번 재서 얻은 0의 비율이 0.80이면 실제 확률이 0.75일 가능성이 있을까? 흔들림 0.043으로 판단해 보자.",
+        answerChecklist: ["차이 0.05는 흔들림 0.043의 약 1.2배다", "한 흔들림을 조금 넘는 정도라 충분히 있을 수 있다"],
         sectionId: "basis",
         requiredConcepts: ["measurement-basis-change"],
       },

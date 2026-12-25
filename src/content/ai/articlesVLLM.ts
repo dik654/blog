@@ -59,68 +59,68 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "serving-latency-metrics-and-slo",
-    title: "TTFT·TPOT·ITL 은 분포로 읽고 SLO 는 percentile 로 계약합니다",
+    title: "TTFT·TPOT·ITL은 분포로 읽고 SLO는 percentile로 계약한다",
     subcategory: "ai-llm-serving",
     sections: [
   {
     "id": "overview",
-    "title": "1. 첫 응답의 기다림과 도중의 멈춤을 따로 봅니다"
+    "title": "1. 첫 응답의 기다림과 도중의 멈춤을 따로 본다"
   },
   {
     "id": "black-box",
-    "title": "2. 시각을 남기고 간격을 계산한 뒤 약속과 비교합니다"
+    "title": "2. 시각을 남기고 간격을 계산한 뒤 약속과 비교한다"
   },
   {
     "id": "small-case",
-    "title": "3. 다섯 조각이 도착한 기록부터 계산합니다"
+    "title": "3. 다섯 조각이 도착한 기록부터 계산한다"
   },
   {
     "id": "inside-measurement",
-    "title": "4. 시계와 응답 개수와 집계 범위가 모두 필요합니다"
+    "title": "4. 시계와 응답 개수와 집계 범위가 모두 필요하다"
   },
   {
     "id": "why-observations",
-    "title": "5. 같은 평균이라도 멈춘 순간은 다를 수 있습니다"
+    "title": "5. 같은 평균이라도 멈춘 순간은 다를 수 있다"
   },
   {
     "id": "latency-terms",
-    "title": "6. 첫 도착과 각 간격과 마지막 도착에 이름을 붙입니다"
+    "title": "6. 첫 도착과 각 간격과 마지막 도착에 이름을 붙인다"
   },
   {
     "id": "metrics",
-    "title": "7. 1초와 327ms를 더하고 네 간격으로 나눕니다"
+    "title": "7. 1초와 327ms를 더하고 네 간격으로 나눈다"
   },
   {
     "id": "throughput",
-    "title": "8. 서버 전체의 400토큰과 한 사람의 간격을 구분합니다"
+    "title": "8. 서버 전체의 400토큰과 한 사람의 간격을 구분한다"
   },
   {
     "id": "distribution",
-    "title": "9. 같은 100개를 순서대로 놓으면 느린 쪽이 보입니다"
+    "title": "9. 같은 100개를 순서대로 놓으면 느린 쪽이 보인다"
   },
   {
     "id": "source-client-events",
-    "title": "10. 실제 수신 코드는 토큰 대신 이벤트를 관측합니다"
+    "title": "10. 실제 수신 코드는 토큰 대신 이벤트를 관측한다"
   },
   {
     "id": "paper-vllm-bench",
-    "title": "11. 같은 기록을 실제 평균과 처리량 코드에 넣습니다"
+    "title": "11. 같은 기록을 실제 평균과 처리량 코드에 넣는다"
   },
   {
     "id": "slo",
-    "title": "12. 하루 288구간에서 세 번째 실패는 허용범위를 넘습니다"
+    "title": "12. 하루 288구간에서 세 번째 실패는 허용범위를 넘는다"
   },
   {
     "id": "slo-procedure",
-    "title": "13. 관측이 빠진 구간을 통과한 구간으로 세지 않습니다"
+    "title": "13. 관측이 빠진 구간을 통과한 구간으로 세지 않는다"
   },
   {
     "id": "boundary",
-    "title": "14. 지표 하나가 원인이나 용량을 자동으로 결정하지는 않습니다"
+    "title": "14. 지표 하나가 원인이나 용량을 자동으로 결정하지는 않는다"
   },
   {
     "id": "prediction-questions",
-    "title": "15. 표본과 분모를 바꿨을 때 결과를 예상해 보세요"
+    "title": "15. 표본과 분모를 바꿨을 때 결과를 예상해 보자"
   }
   ],
     component: () => import("@/pages/articles/ai/serving-latency-metrics-and-slo"),

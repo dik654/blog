@@ -27,8 +27,12 @@ const SUFFIXES = [
   "입니다", "니다",
 ];
 
+/** 평서체 종결 조각: "나뉜\n다."처럼 어미 "다"만 다음 줄로 떨어진 경우(뒤가 문장부호나 줄 끝일 때만 잡는다). */
+const PLAIN_ENDINGS = ["이다", "는다", "다"]; // 한다·된다·있다는 띄어 쓰는 보조용언일 수 있어 뺐다(합니다·됩니다와 같은 이유)
+
 const pattern = new RegExp(
-  "^\\s*(" + [...SUFFIXES].sort((a, b) => b.length - a.length).join("|") + ")",
+  "^\\s*(?:(" + [...SUFFIXES].sort((a, b) => b.length - a.length).join("|") + ")|(?:" +
+    [...PLAIN_ENDINGS].sort((a, b) => b.length - a.length).join("|") + ")(?=[.,;:!?)\\]\"'”’]|\\s*$))",
 );
 const hangulEnd = /[가-힣]$/;
 

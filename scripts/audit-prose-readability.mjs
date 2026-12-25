@@ -121,7 +121,18 @@ function splitSentences(paragraph) {
 
 function endingKey(sentence) {
   const bare = sentence.replace(/[\s.?!"'”’)\]]+$/g, "");
+  // 합니다체: 습/입/됩/합니다를 서로 다른 맺음으로 본다(있습니다·없습니다는 "습니다" 하나).
   if (/[습입됩합]니다$/.test(bare)) return bare.slice(-3);
+  // 평서체: 같은 기준으로 묶는다. 합니다체가 합/입/됩/습니다만 따로 보고 나머지(갑니다·큽니다)는 "니다"
+  // 하나로 모으듯, 평서체도 한다·이다·된다·는다·받침 ㅆ·ㅄ+다(있다·없다·했다)만 따로 보고
+  // 나머지(크다·빠르다·간다)는 "다" 하나로 모은다. "~다."가 줄줄이 이어지는 것을 같은 기준으로 잡기 위해서다.
+  if (/[가-힣]다$/.test(bare)) {
+    const stem = bare[bare.length - 2];
+    const code = stem.charCodeAt(0) - 0xac00;
+    if (code >= 0 && code < 11172 && (code % 28 === 20 || code % 28 === 18)) return "ㅆ다";
+    if ("한이된는".includes(stem)) return `${stem}다`;
+    return "다";
+  }
   return bare.slice(-2);
 }
 
@@ -151,8 +162,8 @@ const translationesePatterns = {
     /있(습니다|다)\.\s*[^.?!]{1,40}[와과] [^.?!]{1,40}(입니다|이다)[.]/g,
   "이 글은": /이 글은/g,
   "에 따라 달라집니다": /에 따라 달라(집니다|진다)/g,
-  "를 가집니다/제공/수행/허용": /[을를] (가집니다|가진다|제공합니다|제공한다|수행합니다|수행한다|허용합니다|허용한다)/g,
-  "할 수 있습니다": /할 수 (있습니다|있다)/g,
+  "를 가집니다/제공/수행/허용": /[을를] (가집니다|가진다|제공합니다|제공한다|수행합니다|수행한다|허용합니다|허용한다)/g, // 합니다체·평서체 모두,
+  "할 수 있습니다": /할 수 (있습니다|있다)/g, // 평서체 "할 수 있다"도 같은 항목으로 센다
   해당: /해당/g,
   "이 경우": /이 경우/g,
   "~의 ~의 ~ 연쇄": /[가-힣A-Za-z0-9]+의 [가-힣A-Za-z0-9]+의 [가-힣A-Za-z0-9]+/g,
@@ -182,10 +193,25 @@ function analyzeStyle(source) {
       text.match(pattern)?.length ?? 0,
     ]),
   );
-  const headingFormal = headings.filter((h) => /(합니다|입니다)\.?$/.test(h)).length;
+  const headingFormal = headings.filter((h) => /(합니다|입니다|한다|이다)\.?$/.test(h)).length;
+  // 전환기 참고용: 합니다체/평서체로 끝나는 문장 수(문장 끝이 "니다"인가, 그 밖의 "다"인가).
+  const allSentences = paragraphs.flatMap(splitSentences);
+  // "ㅂ니다"(합니다·입니다·습니다 …)만 합니다체로 센다. "아니다"처럼 받침 ㅂ이 없는 "니다"는 평서체다.
+  const isFormalEnding = (sentence) => {
+    const m = sentence.match(/([가-힣])니다[\s.?!"'”’)\]]*$/);
+    if (!m) return false;
+    const code = m[1].charCodeAt(0) - 0xac00;
+    return code >= 0 && code % 28 === 17;
+  };
+  const formalSentences = allSentences.filter(isFormalEnding).length;
+  const plainSentences = allSentences.filter(
+    (sentence) => /[가-힣]다[\s.?!"'”’)\]]*$/.test(sentence) && !isFormalEnding(sentence),
+  ).length;
   return {
     paragraphs: paragraphs.length,
     sentences: lengths.length,
+    formalSentences,
+    plainSentences,
     sameEndingRunMax: Math.max(0, ...runs),
     paragraphsWithRun3Plus: runs.filter((run) => run >= 3).length,
     sentenceLenMean: round(mean, 1),

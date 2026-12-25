@@ -1171,7 +1171,7 @@
     {
       "route": "ai/serving-latency-metrics-and-slo",
       "publicPath": "cs/ai/serving-latency-metrics-and-slo",
-      "title": "TTFT·TPOT·ITL 은 분포로 읽고 SLO 는 percentile 로 계약합니다",
+      "title": "TTFT·TPOT·ITL은 분포로 읽고 SLO는 percentile로 계약한다",
       "catalogIndex": 114,
       "status": "reviewed",
       "provenance": "checkpoint",

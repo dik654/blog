@@ -23,9 +23,9 @@ export default function E2eSplitViz() {
   return (
     <VizFrame
       eyebrow="E2E 나누기"
-      title="이 가정에서는 응답이 길어질수록 전체 시간의 대부분을 간격의 합이 차지합니다"
-      description={`막대 하나가 요청 하나의 E2E(마지막 토큰까지의 시간)입니다. 회색은 첫 토큰까지의 TTFT, 파랑은 그 뒤 간격 n−1개의 합(간격 수 × 평균 간격 TPOT)입니다. 가로축은 0–${AXIS}초입니다.`}
-      note="네 경우 모두 본문 7절의 설명용 가정 숫자이며 장비 실측이 아닙니다."
+      title="이 가정에서는 응답이 길어질수록 전체 시간의 대부분을 간격의 합이 차지한다"
+      description={`막대 하나가 요청 하나의 E2E(마지막 토큰까지의 시간)다. 회색은 첫 토큰까지의 TTFT, 파랑은 그 뒤 간격 n−1개의 합(간격 수 × 평균 간격 TPOT)이고, 가로축은 0–${AXIS}초다.`}
+      note="네 경우 모두 본문 7절의 설명용 가정 숫자이며 장비 실측이 아니다."
     >
       <div className="min-w-0 space-y-4" data-viz-canvas>
         {ROWS.map((row, index) => {
@@ -54,7 +54,7 @@ export default function E2eSplitViz() {
           ))}
         </div>
         <p className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-          5토큰 사례에서는 TTFT 1초가 1.327초의 대부분이지만 200토큰에서는 간격 199개의 합 9.95초가 10.95초 가운데 약 91%를 차지합니다. 평균 간격을 20ms 줄이면 3.98초가 줄고, 첫 도착을 0.7초 줄이면 0.7초가 줄어듭니다.
+          5토큰 사례에서는 TTFT 1초가 1.327초의 대부분이지만 200토큰에서는 간격 199개의 합 9.95초가 10.95초 가운데 약 91%를 차지한다. 평균 간격을 20ms 줄이면 3.98초가 줄고, 첫 도착을 0.7초 줄이면 0.7초가 줄어든다.
         </p>
       </div>
     </VizFrame>

@@ -30,22 +30,22 @@ const SCENES = [
   {
     label: "vLLM 수신 목록: 이벤트 사이 시각 차",
     summary: `${FIRST} · ${BUNDLE}ms`,
-    note: `choices 이벤트 사이의 시각 차이를 그대로 목록에 넣습니다. 토큰은 5개지만 남는 값은 ${FIRST}ms와 ${BUNDLE}ms 두 개이고, 원래 네 토큰 간격은 관측되지 않습니다.`,
+    note: `choices 이벤트 사이의 시각 차이를 그대로 목록에 넣는다. 토큰은 5개지만 남는 값은 ${FIRST}ms와 ${BUNDLE}ms 두 개뿐이고, 원래 네 토큰 간격은 관측되지 않는다.`,
   },
   {
     label: "GenAI-Perf: 뒤 응답의 토큰 수로 나눈다",
     summary: `${FIRST} · ${BUNDLE}÷3 ≈ ${ms3(PER_TOKEN)}ms`,
-    note: `뒤 응답에 토큰이 3개 들었으므로 ${BUNDLE}ms를 3으로 나눕니다. 칸을 셋으로 나눈 점선은 나눗셈의 결과일 뿐, 묶음 안의 실제 생성 간격을 복원한 것이 아닙니다.`,
+    note: `뒤 응답에 토큰이 3개 들었으므로 ${BUNDLE}ms를 3으로 나눈다. 칸을 셋으로 나눈 점선은 나눗셈의 결과일 뿐, 묶음 안의 실제 생성 간격을 복원한 것이 아니다.`,
   },
   {
     label: "두 값을 어떻게 평균하느냐",
     summary: `≈ ${ms3(SIMPLE_MEAN)} vs ${ms3(WEIGHTED)}ms`,
-    note: `두 값을 단순 평균하면 (${FIRST} + ${ms3(PER_TOKEN)}) ÷ 2 ≈ ${ms3(SIMPLE_MEAN)}ms입니다. 토큰 수로 가중하면 (${FIRST}×1 + ${ms3(PER_TOKEN)}×3) ÷ 4 = ${ms3(WEIGHTED)}ms로 7절의 TPOT와 같습니다.`,
+    note: `두 값을 단순 평균하면 (${FIRST} + ${ms3(PER_TOKEN)}) ÷ 2 ≈ ${ms3(SIMPLE_MEAN)}ms다. 토큰 수로 가중하면 (${FIRST}×1 + ${ms3(PER_TOKEN)}×3) ÷ 4 = ${ms3(WEIGHTED)}ms로 7절의 TPOT와 같다.`,
   },
   {
     label: "usage 이벤트가 끝을 정하면",
     summary: `latency 1.350초 · TPOT ${ms3(USAGE_TPOT)}ms`,
-    note: `11절에서도 이어 쓰는 가정대로 마지막 토큰 뒤 1.350초에 usage 이벤트가 오면 이 chat 경로의 latency는 1.350초가 될 수 있습니다. 그러면 TPOT는 (1.350 − 1) ÷ (5 − 1) = ${ms3(USAGE_TPOT)}ms로 토큰 기준 ${ms3(WEIGHTED)}ms와 다릅니다.`,
+    note: `11절에서도 이어 쓰는 가정대로 마지막 토큰 뒤 1.350초에 usage 이벤트가 오면 이 chat 경로의 latency는 1.350초가 될 수 있다. 그러면 TPOT는 (1.350 − 1) ÷ (5 − 1) = ${ms3(USAGE_TPOT)}ms로 토큰 기준 ${ms3(WEIGHTED)}ms와 다르다.`,
   },
 ];
 
@@ -131,9 +131,9 @@ export default function EventMetricRulesViz() {
   return (
     <LatencySceneShell
       eyebrow="수신 이벤트와 측정 규칙"
-      title="같은 묶음 수신 기록도 어떤 규칙으로 세느냐에 따라 간격과 평균이 달라집니다"
-      description="10절의 가정 기록입니다. 다섯 토큰이 1개·1개·3개로 묶여 1.000·1.040·1.327초에 도착했습니다. 가로축은 요청 전송 뒤 경과 시간입니다."
-      note="모든 시각은 설명용 가정이며, 각 규칙은 본문이 고정한 버전의 코드와 문서 정의를 따른 것입니다. u는 마지막 토큰 뒤에 오는 usage(사용량) 이벤트입니다."
+      title="같은 묶음 수신 기록도 어떤 규칙으로 세느냐에 따라 간격과 평균이 달라진다"
+      description="10절의 가정 기록이다. 다섯 토큰이 1개·1개·3개로 묶여 1.000·1.040·1.327초에 도착했고, 가로축은 요청 전송 뒤 경과 시간이다."
+      note="모든 시각은 설명용 가정이며, 각 규칙은 본문이 고정한 버전의 코드와 문서 정의를 따른 것이다. u는 마지막 토큰 뒤에 오는 usage(사용량) 이벤트다."
       ariaLabel="묶음 수신 기록에 도구별 간격 규칙을 적용한 결과"
       scenes={SCENES}
       render={(active) => (

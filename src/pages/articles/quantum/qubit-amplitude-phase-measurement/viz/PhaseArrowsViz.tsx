@@ -22,7 +22,7 @@ function head(x1: number, y1: number, x2: number, y2: number) {
 }
 
 /**
- * 본문 대응: phase(4절). H 뒤 0 쪽 진폭 = ½(1 + e^(iφ))를, 길이 ½인 화살표 둘을 꼬리에서 머리로 이어 붙인 합으로 보입니다.
+ * 본문 대응: phase(4절). H 뒤 0 쪽 진폭 = ½(1 + e^(iφ))를, 길이 ½인 화살표 둘을 꼬리에서 머리로 이어 붙인 합으로 보인다.
  * 합의 길이 cos(φ÷2)를 제곱한 것이 0이 나올 확률(표의 100%, 75%, 50%, 25%, 0%).
  */
 export default function PhaseArrowsViz() {
@@ -40,9 +40,9 @@ export default function PhaseArrowsViz() {
   return (
     <VizFrame
       eyebrow="화살표 더하기"
-      title="각도가 벌어질수록 두 화살표의 합이 짧아집니다"
-      description="H 뒤에 0이 나올 진폭은 길이 ½인 화살표 둘을 이어 붙인 합입니다. 둘째 화살표를 φ만큼 돌려 보세요."
-      note="둘째 진폭의 각도 φ만 바꾼 (1÷√2, e^(iφ)÷√2)의 계산입니다. 합의 길이를 제곱하면 0이 나올 확률이고, 1이 나올 확률은 나머지입니다."
+      title="각도가 벌어질수록 두 화살표의 합이 짧아진다"
+      description="H 뒤에 0이 나올 진폭은 길이 ½인 화살표 둘을 이어 붙인 합이다. 둘째 화살표를 φ만큼 돌려 보자."
+      note="둘째 진폭의 각도 φ만 바꾼 (1÷√2, e^(iφ)÷√2)의 계산이다. 합의 길이를 제곱하면 0이 나올 확률이고, 1이 나올 확률은 나머지다."
     >
       <div role="group" aria-label="둘째 진폭의 각도에 따른 H 뒤의 확률" className="min-w-0">
         <div className="mb-3 flex flex-wrap items-center gap-2">

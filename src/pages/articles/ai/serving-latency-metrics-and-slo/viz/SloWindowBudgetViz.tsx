@@ -30,11 +30,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "실패 0", fails: 0, missing: false, votes: false, verdict: "달성", note: "모든 칸이 통과입니다. 표시한 칸이 9절의 구간이며 P95 1.45초가 1.5초 이하라 통과로 칠합니다." },
-  { label: "실패 2", fails: 2, missing: false, votes: false, verdict: "달성 · 2/288 ≈ 0.6944%", note: "실패 칸 2개가 허용 칸 2개를 정확히 채웁니다. 1% 이내라 하루 목표를 지킵니다." },
-  { label: "실패 3", fails: 3, missing: false, votes: false, verdict: "초과 · 3/288 ≈ 1.0417%", note: "세 번째 실패 칸은 허용 칸에 들어갈 자리가 없어 넘칩니다. 하루 99% 목표를 지키지 못합니다." },
-  { label: "누락 10", fails: 0, missing: true, votes: false, verdict: "달성 미확인", note: "점선 빈칸 10개는 측정이 빠진 구간입니다. 나머지 278칸이 모두 통과해도 분모는 그대로 288이라 달성을 선언하지 않습니다." },
-  { label: "구간마다 한 표", fails: 0, missing: false, votes: true, verdict: "칸 하나 = 한 표", note: "요청 1개인 칸과 10,000개인 칸이 똑같이 한 칸으로 셉니다. 전체 요청의 95%를 묻는 약속과는 다른 집계입니다." },
+  { label: "실패 0", fails: 0, missing: false, votes: false, verdict: "달성", note: "모든 칸이 통과다. 표시한 칸이 9절의 구간이며 P95 1.45초가 1.5초 이하라 통과로 칠한다." },
+  { label: "실패 2", fails: 2, missing: false, votes: false, verdict: "달성 · 2/288 ≈ 0.6944%", note: "실패 칸 2개가 허용 칸 2개를 정확히 채운다. 1% 이내라 하루 목표를 지킨다." },
+  { label: "실패 3", fails: 3, missing: false, votes: false, verdict: "초과 · 3/288 ≈ 1.0417%", note: "세 번째 실패 칸은 허용 칸에 들어갈 자리가 없어 넘친다. 하루 99% 목표를 지키지 못한다." },
+  { label: "누락 10", fails: 0, missing: true, votes: false, verdict: "달성 미확인", note: "점선 빈칸 10개는 측정이 빠진 구간이다. 나머지 278칸이 모두 통과해도 분모는 그대로 288이라 달성을 선언하지 않는다." },
+  { label: "구간마다 한 표", fails: 0, missing: false, votes: true, verdict: "칸 하나 = 한 표", note: "요청 1개인 칸과 10,000개인 칸을 똑같이 한 칸으로 센다. 전체 요청의 95%를 묻는 약속과는 다른 집계다." },
 ];
 
 const PASS_COLOR = "#93c5fd";
@@ -54,9 +54,9 @@ export default function SloWindowBudgetViz() {
   return (
     <VizFrame
       eyebrow="Window budget"
-      title="하루 288칸 중 실패는 2칸까지만 허용됩니다"
-      description="칸 하나가 5분 구간 하나입니다. 한 줄이 2시간(24칸), 위에서 아래로 0시부터 24시까지입니다. 파랑은 P95 TTFT ≤ 1.5초 통과, 주황은 실패, 점선 빈칸은 측정 누락입니다."
-      note="칸의 위치는 설명용 배치입니다. 288칸·허용 2칸·10칸 누락은 본문 12~13절의 가정 숫자입니다."
+      title="하루 288칸 중 실패는 2칸까지만 허용된다"
+      description="칸 하나가 5분 구간 하나다. 한 줄이 2시간(24칸)이고 위에서 아래로 0시부터 24시까지 이어지며, 파랑은 P95 TTFT ≤ 1.5초 통과, 주황은 실패, 점선 빈칸은 측정 누락이다."
+      note="칸의 위치는 설명용 배치이고, 288칸·허용 2칸·10칸 누락은 본문 12~13절의 가정 숫자다."
     >
       <div
         id={scenes.playbackId}
