@@ -530,7 +530,7 @@
     {
       "route": "ai/batch-inference-lane-and-shared-pool",
       "publicPath": "cs/ai/batch-inference-lane-and-shared-pool",
-      "title": "급하지 않은 추론은 따로 받습니다: 배치 차선과 한 풀 나눠 쓰기",
+      "title": "급하지 않은 추론은 따로 받는다: 배치 차선과 한 풀 나눠 쓰기",
       "sourcePath": "src/pages/articles/ai/batch-inference-lane-and-shared-pool.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
