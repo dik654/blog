@@ -5158,3 +5158,22 @@
 - `ai/ontology-schema-evolution-and-failures`: 스키마 변경이 깨뜨리는 것과 흔한 실패
 - `ai/ontology-as-agent-tools`: 에이전트에게 객체·링크·행위를 도구로 노출할 때 정할 것
 - `ai/field-data-discovery-and-access`: 낯선 회사의 데이터를 일주일 안에 읽는 프로파일링 순서와 접근·보안
+
+## 한국 AI 데이터센터 보강 여덟 글 (2026-12-26)
+
+- `gpu/dc-site-tier-telecom-entry`: 입지·등급 표준·통신 인입 이중 경로를 가용도 계산으로 보는 글
+- `gpu/dc-water-use-cooling`: 증발식 냉각탑의 물 사용량, 농축 배수, 물 사용 효율, 건식 냉각 폐회로
+- `gpu/dc-rack-hvdc-power`: 랙 전력 밀도와 50V 모선의 한계, 직류 배전과 전력 옆 랙
+- `gpu/dc-construction-commissioning`: 인허가에서 시운전까지 공사 일정과 장납기가 달력에 미치는 영향
+- `gpu/dc-korea-siting-permits-opposition`: 한국의 입지·인허가와 주민 반대 사례, 행정심판
+- `gpu/dc-korea-power-price-ppa-selfgen`: 전기요금 구조와 인상, 직접 구매·자가 발전 규제
+- `gpu/dc-korea-project-status-2026`: 한국 AI 데이터센터 사업 현황을 날짜가 붙은 사례로
+- `gpu/dc-overseas-grid-rules`: 대형 부하 연결을 다루는 해외 전력계통 규칙 비교
+
+## 광·케이블과 공개 모델 맞춤 보강 다섯 글 (2026-12-26)
+
+- `cloud/optics-cabling-field-guide`: 광 모듈 이름 코드, 링크 예산, 직접 연결 케이블과 광 케이블 고르기
+- `ai/lora-variants-and-settings`: LoRA 변형과 랭크·배율 설정을 작은 실험으로 비교
+- `ai/reranker-finetuning`: 교차 인코더 리랭커를 공개 데이터로 맞추는 절차
+- `ai/image-lora-dataset-and-captions`: 이미지 LoRA의 자료 고르기와 캡션 달기, 검증 그림
+- `ai/response-distillation-practice`: 큰 모델의 답으로 작은 모델을 가르치는 절차

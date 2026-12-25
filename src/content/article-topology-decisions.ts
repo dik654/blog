@@ -5611,6 +5611,123 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 1,500행·번호 1,476(24개 겹침), 1,407/1,500=93.8%와 977/1,990=49.1%, eta 9999-12-31 83행(5.5%)·라인 78개, 갱신 흔적 53/1,500=3.5%(상태 변경 24), 다섯 건 4/5 일치를 같은 값으로 쓰는지로 판정한다.",
   },
+  "gpu/dc-site-tier-telecom-entry": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "터를 거르는 순서 하나에서 등급 계산과 통신 인입이 모두 나오고, 같은 UPS 1,000kW와 경로 99.9% 숫자를 반복해 쓰는 글이라 나누면 사례를 두 번 세워야 한다. 전기 심사는 전력계통영향평가 글이, 센터를 빌릴 때의 질문은 실사 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 전기 요청 T − 36개월과 착공 T − 27개월의 9개월, UPS 4·5·8·10대와 125·200·250%, 경로 99.9%의 연 525.6분과 약 0.53분, 육양국 부산 6·거제 1·태안 1을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-water-use-cooling": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "냉각탑이 물을 쓰는 길을 세고 농축 배수와 WUE로 줄인 뒤 같은 숫자로 건식·수냉 설계를 견주는 글이라 나누면 열 1MW 계산을 두 번 세워야 한다. 냉각 운영은 운영 글이, 두 물길 구조는 수냉 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 열 1MW 한 시간 1,488L, 농축 배수 3에서 보충수 2,232L와 6에서 1,786L, IT 10MW 홀의 14,881L와 약 19,840L를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-rack-hvdc-power": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-26",
+    rationale:
+      "랙 전력이 커질 때 전기를 랙으로 나르는 방식이 왜 바뀌는지를 전류와 발열 계산, 한계 주장, 옆 랙, 랙 안 평활, 주장의 조건 확인으로 한 질문 안에서 잇는 글이라 나누면 1MW와 50V·800V 숫자를 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 1MW, 20,000A, 2,500A, 1,250A, 40kW와 156W와 256분의 1, 4,173과 2,500, 65 × 72 = 4,680J을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-korea-siting-permits-opposition": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "허가받은 건물이 왜 동네에서 막히고 어떻게 풀리는가라는 질문 하나를 권한의 구조, 전자파 숫자, 열·소음·선로, 사례, 소형 센터, 지방 분산 순으로 따라가는 글이다. 같은 사례와 같은 숫자를 계속 쓰므로 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 833mG, 13.82mG·5.90mG, 1.7%·0.7%, (가정) 3mG의 4.6배, 4.98MW의 49.8%, 601÷732=82.1%, 김포 2024-05·07·10-21, 고양 2024-06-12·08-28·10-30을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-korea-power-price-ppa-selfgen": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "한국에서 센터 전기를 어디서 얼마에 사는가라는 질문 하나를 연 전기료, 인상 누계, 지역요금제, 직접 PPA, 직접 구매, 자가 발전과 특구, 쟁점, 수요 전망 순으로 따라가는 글이다. 같은 40MW 센터를 계속 쓰므로 나누면 환산을 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 280.32GWh, 153.2원, 532억·190원, 71.0원·82.5원, 199억·231억, 16.4원·17.4원·46억(23%), 태양광 52.56GWh·18.75%·213MW·181MW, 3만kVA, 구역전기 35MW, 자가용 30%, 20.8GW·10.8GW·14.2GW를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-korea-project-status-2026": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-26",
+    rationale:
+      "2026년 12월 기준 사업 사례를 장면(누가, 어디서, 무엇이 막혔고, 어떤 결정이었고, 돈이 얼마였나)으로 따라가는 한 글이다. 빨리 낡는 현황이라 기준일을 밝히고 책 목차에서는 사례로 접으며, 규칙과 계산은 앞선 글에 두고 이 글은 사례의 날짜·숫자 읽기만 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 100MW→165MW(1.65배), 건물 2.675조+GPU 2.204조=4.879조·약 10조, 100÷2,400=약 4.2%, 71억·162억·500억 원/MW, 기준일 2026-12-25를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-overseas-grid-rules": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-26",
+    rationale:
+      "대형 부하를 계통에 붙이는 규칙을 다섯 곳의 공개 문서로 놓고 한국의 심사와 견주는 한 글이다. 나라별로 쪼개면 같은 네 축의 비교가 사라지고, 한국 규칙은 앞선 글에 있으므로 이 글은 해외 규칙의 모양과 비교 방법만 소유한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 텍사스 75MW·10만 달러·120+60=180일, FERC 서비스 세 가지·상계 50MW(80→30MW), 아일랜드 1·10MVA·80%·6년(30÷0.5=60MVA, 160,000MWh), 싱가포르 300MW·PUE 1.3·WUE 2.0, 기준일 2026-12-25를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "gpu/dc-construction-commissioning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-26",
+    rationale:
+      "건물보다 장비가 늦게 오는 장면에서 출발해 공사 다섯 칸, 가정한 달력, 시운전 다섯 단계, 건설비의 범위, 건물 시운전과 IT 인수의 경계를 한 질문(무엇이 가동일을 정하는가)으로 이어 가는 글이라 나누면 같은 달력을 다시 세워야 한다.",
+    sharedGate:
+      "본문·쇼츠·연습문제가 20 + 4 = 24, 28, 28 + 2 + 4 = 34, 0 + 24 + 2 + 4 = 30개월과 1달러/W = 100만 달러/MW, 14.5와 12.9 × 1.07을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "cloud/optics-cabling-field-guide": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "앞 글의 광 모듈 한 절을 선 한 줄의 주문 순서(이름 읽기 → 손실 예산 → 선 종류 → 분기 → 호환 → 값의 축 → 콘솔)로 깊이 푸는 후속 편이다. 손실 예산의 숫자가 선 종류와 호환 판단에서 다시 쓰이므로 한 글로 둔다.",
+    sharedGate:
+      "본문·장면·연습문제가 DR4 허용 손실 3 dB와 남는 값 0.88 dB, 경로 4.2m → 5m와 링크당 3W 대 24W, 64포트 → 128, 25G 40링크 → 100G 10포트, 배수 4~90을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/lora-variants-and-settings": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "배율, B의 학습률, 크기·방향 분해, 초기화는 모두 같은 질문(랭크를 바꾸거나 변형을 켤 때 무엇이 따라 바뀌나)에서 갈라져 한 글에서 같은 장난감 숫자로 이어 읽어야 한다. LoRA의 원리와 병합은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 배율 2·0.25·0.0625·1, 첫 스텝 변화량 0.037·0.020·0.012 대 0.149·0.159·0.190, 열 (3, 4)의 길이 5와 5.83, 65,536 + 4,096, 41,943,040 + 1,376,256, diag(3, 1) 분해를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/reranker-finetuning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "자료 모양, 음성 예의 분포, 손실, 평가, 지연은 모두 후보 안에서만 순서를 바꾼다는 한 조건에서 갈라지고 같은 숫자로 이어 읽어야 한다. 깔때기 원리와 임베딩 쪽 음성 예 원리는 기존 글과 앞 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 후보 재현율 0.90 → 192개, 8,460줄·133스텝, 540,000줄·8,438스텝, 가중 BCE 1.566·2.156·3.722·26%·약 13배, 137토큰·6,850토큰·59ms를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/image-lora-dataset-and-captions": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "컵 사진 40장이 20장으로 줄고 캡션이 붙고 800스텝 학습 뒤 격자로 체크포인트를 고르는 한 사례라 나누면 장수를 다시 세워야 한다. 구조·메모리는 기존 글, 자료 출처와 장부는 앞 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 40 → 26 → 20장, 책상 14 → 8장(53.8% → 40%), 캡션 $0.00139·$0.417·150분, 문서 예제 장당 400번과 컵 장당 80번(800스텝), 격자 48장을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/response-distillation-practice": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "입력 5,700건이 호출 11,400번, 학습 파일 5,148건, 사람 정답 300건 채점으로 이어지는 한 사례라 나누면 건수를 다시 세워야 한다. 증류의 원리는 기존 글, 합성 자료와 약관 읽기는 앞 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 5,700 → 11,400호출 약 $29.2 → 4,845·855 → 4,748 + 400 = 5,148, 표본 135/150(90.0%, ±4.8%p), 279/300(93%)과 252/300(84%)의 9%p, $0.00256과 117,188건을 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -6374,7 +6491,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/synthetic-training-data-recipes": "71fcfd23bd57755b",
   "ai/thinking-tokens-and-effort": "8da7c875f2afa19c",
   "ai/training-data-quality-gates": "4fbfbcb8e62e11fa",
-  "cloud/dc-network-equipment-field-guide": "3d9073dd36ea0e05",
+  "cloud/dc-network-equipment-field-guide": "158e9f5ed605f03c",
   "gpu/dc-ai-build-korea-map": "bb2c7717a4c3b2a6",
   "gpu/dc-colocation-due-diligence-ai": "1d7c13e91f84e1fa",
   "gpu/dc-grid-impact-assessment-korea": "c56f1a380c669efc",
@@ -6411,4 +6528,17 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/owl-inference-shacl-validation-sparql": "84aba4f06def0a3d",
   "ai/sub-4bit-quantization": "ea029eaed2bdc41f",
   "ai/total-vs-active-parameters": "9046ebdbfe7baf30",
+  "ai/image-lora-dataset-and-captions": "2945341adf3a9fcf",
+  "ai/lora-variants-and-settings": "b3542f3161df114c",
+  "ai/reranker-finetuning": "18277e705ca45378",
+  "ai/response-distillation-practice": "0c6e58d0853a92c8",
+  "cloud/optics-cabling-field-guide": "f39e70d118dbb766",
+  "gpu/dc-construction-commissioning": "bf2d112ff68cca3d",
+  "gpu/dc-korea-power-price-ppa-selfgen": "eaa7cceb405c6ce0",
+  "gpu/dc-korea-project-status-2026": "5ad15e5f4b66ef09",
+  "gpu/dc-korea-siting-permits-opposition": "0405d186d279ddd3",
+  "gpu/dc-overseas-grid-rules": "577c0dbcdf59ddfb",
+  "gpu/dc-rack-hvdc-power": "1d88cffc074a8704",
+  "gpu/dc-site-tier-telecom-entry": "4c75611216f422f8",
+  "gpu/dc-water-use-cooling": "f189538291b7bcc8",
 };

@@ -525,6 +525,23 @@ export const cloudArticles: Article[] = [
     component: () => import("@/pages/articles/cloud/dc-network-equipment-field-guide"),
   },
   {
+    slug: "optics-cabling-field-guide",
+    title: "광 모듈과 케이블 실물 편: 도달 거리 코드에서 선 고르기와 호환 광까지",
+    subcategory: "cloud-netops",
+    sections: [
+      { id: "overview", title: "1. 랙에서 랙으로 선 한 줄을 주문해야 한다면" },
+      { id: "reach-code", title: "2. 모듈 이름의 거리 글자와 커넥터" },
+      { id: "link-budget", title: "3. 500m라고 적혀 있어도 닿지 않는 이유: 손실 예산" },
+      { id: "copper-ladder", title: "4. DAC로 될까, AOC까지 가야 할까" },
+      { id: "breakout", title: "5. 포트 하나를 둘이나 넷으로 쪼개는 분기" },
+      { id: "compat", title: "6. 호환 광을 꽂아도 되는지: 동작과 지원은 따로 묻는다" },
+      { id: "price-distance", title: "7. 속도·거리·구리에 따라 값이 움직이는 모양" },
+      { id: "console-oob", title: "8. 망이 죽은 날 스위치에 닿는 선" },
+      { id: "checklist", title: "9. 선과 모듈을 주문하기 전에 확인할 여덟 가지" },
+    ],
+    component: () => import("@/pages/articles/cloud/optics-cabling-field-guide"),
+  },
+  {
     slug: "kubernetes-request-path-and-cka",
     title: "Kubernetes 요청 경로와 CKA v1.37: Pending에서 복구까지",
     subcategory: "cloud-kubernetes-map",

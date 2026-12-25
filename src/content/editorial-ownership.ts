@@ -32942,6 +32942,270 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "selection-boundary", rule: "한국 망 분리 규정과 개인정보 법령은 원문을 열지 못해 쓰지 않는다. 폐쇄망 대비와 프로파일링 순서는 일반 실무로 표시한다." },
     ],
   },
+  "dc-site-tier-telecom-entry": {
+    title: "터·등급·통신 인입 글이 소유하는 범위",
+    owns: [
+      "터를 전기·통신·물·땅·등급 순으로 거르는 순서와 전기 요청이 착공보다 앞서는 일정 감각",
+      "N·N+1·2N·2(N+1)이 UPS 대수와 설치 용량을 어떻게 정하는지와 Uptime Tier·TIA-942 Rated 이름 읽기",
+      "통신 인입의 경로 독립(맨홀·관로·인입실), MMR과 통신사 중립",
+      "해저케이블 육양국의 동남권 집중과 새만금 계획의 단계",
+    ],
+    reuses: [
+      { label: "전기 인입 경로와 2회선 수전", href: "/cs/gpu/dc-power-intake-path" },
+      { label: "전력계통영향평가와 전기 일정의 달력", href: "/cs/gpu/dc-grid-impact-assessment-korea#calendar" },
+      { label: "Tier 인증서와 자기 표현을 가려 묻기", href: "/cs/gpu/dc-colocation-due-diligence-ai#tier" },
+      { label: "상면 계약과 크로스커넥트 실무", href: "/cs/gpu/dc-rack-floor-practice" },
+      { label: "물 사용량", href: "/cs/gpu/dc-water-use-cooling" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "Tier와 TIA-942는 Uptime 설명 페이지와 해설 기사에서 읽은 것이고 표준 원문을 열지 못했음을 밝힌다. N+1·2N 표기는 일반 용어 풀이로 표시하고 가동률 숫자를 쓰지 않는다." },
+      { kind: "model-boundary", rule: "UPS 모듈 250kW, 가용도 99%, 경로 99.9%와 독립, 전기 일정의 공사 기간은 설명용 가정이고 모듈만 세어 공통 경로를 뺀 값임을 표시한다." },
+      { kind: "secondary-source", rule: "육양국 수와 고장 원인은 한 전문가 칼럼 기준이고 새만금 계획은 투자협약 단계의 보도자료 기준이라 착공·개통으로 쓰지 않는다. 아현 화재는 보도 기준으로만 적는다." },
+    ],
+  },
+  "dc-water-use-cooling": {
+    title: "데이터센터 물 사용량 글이 소유하는 범위",
+    owns: [
+      "증발 잠열로 열을 버릴 때 열 1MW당 증발량과 농축 배수·블로다운·보충수의 균형",
+      "WUE의 정의와 열을 전부 증발로 버릴 때의 값, 사업자 공개값을 읽는 법과 지표가 가리는 것",
+      "칩 직접 수냉에서 물 사용을 가르는 마지막 열 버림 장치와 건식 냉각의 대가",
+      "한국의 데이터센터 물 사용 공개 자료의 부족과 센터에 물을 질문 세 줄",
+    ],
+    reuses: [
+      { label: "냉각 운영과 외기 냉방 시간", href: "/cs/gpu/dc-cooling-operations#operations" },
+      { label: "수냉의 두 물길과 CDU", href: "/cs/gpu/dc-liquid-cooling-building-retrofit#black-box" },
+      { label: "센터를 고를 때 물을 것", href: "/cs/gpu/dc-colocation-due-diligence-ai" },
+    ],
+    evidence: [
+      { kind: "project-claim", rule: "마이크로소프트와 Meta의 물 없는 설계와 절감량, WUE는 사업자가 자기 설계에 대해 한 말이라고 표시하고 독립 측정으로 쓰지 않는다. 발전소의 물 사용은 빠져 있음을 밝힌다." },
+      { kind: "model-boundary", rule: "열 1MW, 농축 배수, IT 10MW, 연 8,760시간, 더운 날 연 10%는 설명용 가정이고 열을 전부 증발로 버린다고 둔 큰 쪽의 값임을 표시한다. 현열과 비산은 뺀다." },
+      { kind: "primary-source", rule: "FEMP의 블로다운 50% 감소와 이 글 식의 60%가 다르다는 점을 숨기지 않고 나란히 적는다. 원문을 열지 못한 AWS·싱가포르·구글 WUE는 쓰지 않는다." },
+    ],
+  },
+  "dc-rack-hvdc-power": {
+    title: "랙 전력 1MW와 직류 배전 글이 소유하는 범위",
+    owns: [
+      "랙 전력 숫자를 출처별로 읽는 규칙과 같은 전력의 전압별 전류·모선 발열 계산",
+      "54V 방식의 한계 주장과 전력 옆 랙, ±400V·800V의 공급자별 주장",
+      "랙 안 전력 평활(상한 상승, 커패시터, 번 모드)",
+      "공급자 절감 수치를 비교 조건으로 읽는 법",
+    ],
+    reuses: [
+      { label: "건물 전기 인입과 이중화", href: "/cs/gpu/dc-power-intake-path" },
+      { label: "GPU 전력 출렁임과 계통·발전기 쪽 평활", href: "/cs/gpu/dc-power-usage-billing#operations" },
+      { label: "수냉이 건물에 요구하는 것", href: "/cs/gpu/dc-liquid-cooling-building-retrofit" },
+    ],
+    evidence: [
+      { kind: "project-claim", rule: "엔비디아·구글·마이크로소프트의 절감·효율 수치는 모두 공급자 주장으로 쓰고 조건과 독립 검증이 없다는 점을 밝힌다. 엔비디아 글에 없는 150%는 쓰지 않는다." },
+      { kind: "model-boundary", rule: "1MW, 모선 저항 0.1mΩ, ±10kW 1Hz, 비교 조건(같은 전류밀도, 도체 수, 역률)은 설명용 가정으로 표시하고 공급자 조건처럼 쓰지 않는다." },
+      { kind: "standard", rule: "OCP 사양은 문서 목록의 제목만 확인했고 본문을 읽지 않았다고 밝히고 사양 값은 쓰지 않는다." },
+    ],
+  },
+  "dc-korea-siting-permits-opposition": {
+    title: "한국 입지·인허가·주민 반대 글이 소유하는 범위",
+    owns: [
+      "착공신고·건축허가 제한 주체의 조문 구조와 2024년 김포·고양 사례의 날짜순 경과",
+      "전자파 값을 단위·기준 비율·두 잣대로 읽는 계산과 측정점 공개의 필요",
+      "열·소음·특고압 지중선로 걱정의 출처 정리와 소형(10MW 미만) 센터 쟁점",
+      "지방 분산 논쟁의 양쪽 근거를 신청 몫과 공급 가능 비율로 구분해 읽기",
+    ],
+    reuses: [
+      { label: "전력계통영향평가와 전기를 받는 일정", href: "/cs/gpu/dc-grid-impact-assessment-korea" },
+      { label: "전기 인입 경로", href: "/cs/gpu/dc-power-intake-path" },
+      { label: "AI 랙을 넣을 센터를 고를 때 물을 것", href: "/cs/gpu/dc-colocation-due-diligence-ai" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "조문(건축법)은 국가법령정보센터 본문과 대조한 날짜를 쓰고, 열지 못한 고시·시행령 별표·판결문은 확인하지 못한 것으로 표시합니다." },
+      { kind: "secondary-source", rule: "사례의 날짜와 입장은 기사를 직접 연 것만 쓰고 누가 말했는지(주민·시·사업자·정부)를 붙입니다. 뉴스레터 요약만 있는 사례는 쓰지 않습니다." },
+      { kind: "project-claim", rule: "사업자 시뮬레이션과 시행사 설명은 그들의 주장으로 표시하고, 값의 안전 여부를 이 글이 판정하지 않습니다." },
+      { kind: "model-boundary", rule: "3mG 문턱, PUE 1.4, 랙당 10kW, 히터 1.5kW는 설명용 가정이며 어느 시설이나 기관의 값이 아닙니다." },
+    ],
+  },
+  "dc-korea-power-price-ppa-selfgen": {
+    title: "한국 전기요금·직접 PPA·자가 발전 글이 소유하는 범위",
+    owns: [
+      "2022~2024 요금 인상 누계(전압별)와 40MW 센터의 연간 환산",
+      "산업용 지역요금제의 구성(세 조각)과 센터에 미치는 값, 시행 전 상태",
+      "재생에너지 직접 PPA의 시간표 불일치, 시장 직접 구매 3만kVA 문턱",
+      "자가용·구역전기·분산특구·송전제약 지역의 직접 공급 조문 구조와 재생 밖 직접거래 쟁점",
+      "12차 전력수급기본계획 재전망의 데이터센터 반영(보도 기준)",
+    ],
+    reuses: [
+      { label: "전기 사용량과 요금 구조", href: "/cs/gpu/dc-power-usage-billing" },
+      { label: "전력계통영향평가와 전기를 받는 일정", href: "/cs/gpu/dc-grid-impact-assessment-korea" },
+      { label: "입지와 주민 반대", href: "/cs/gpu/dc-korea-siting-permits-opposition" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "조문은 국가법령정보센터 본문을 옮긴 사본으로 대조한 날짜를 쓰고, 전기사업법 제7조는 시행 예정 개정이 섞여 항 번호를 쓰지 않으며, 지역요금제 수치는 정책브리핑 보도자료 본문으로 확인한 것만 공식 발표로 씁니다." },
+      { kind: "secondary-source", rule: "12차 전기본 수치, 직접 PPA 설문, 분산특구 2025년 지정, 기고문은 기사를 직접 연 것만 쓰고 보도 기준·기고문 주장으로 표시합니다." },
+      { kind: "project-claim", rule: "기고문의 백업 비용·선택적 이용 등은 필자의 주장이며 이 글이 검증한 값이 아닙니다." },
+      { kind: "model-boundary", rule: "40MW·평균 32MW·153.2원·태양광 이용률 15%·구역전기 가용률 90%·역률 0.95는 설명용 가정이며 한전 요금표의 기후환경요금 9원·연료비조정 5원도 가정값입니다." },
+    ],
+  },
+  "dc-korea-project-status-2026": {
+    title: "2026년 말 한국 AI 데이터센터 사업 현황 사례 글이 소유하는 범위",
+    owns: [
+      "울산·해남·새만금·동해·파주·구미·포항과 멈춘 사례를 날짜와 숫자로 따라간 사례 장면",
+      "새만금 100MW→165MW와 약 10조 원의 구성, 동해 계획 대비 첫 건물 비율의 계산",
+      "투자액÷MW 비교가 성립하지 않는 이유와 2027년 이후 날짜 표",
+    ],
+    reuses: [
+      { label: "발표·인허가·착공·준공·가동을 가려 읽기", href: "/cs/gpu/dc-ai-build-korea-map#read-status" },
+      { label: "10MW를 넘으면 받는 심사", href: "/cs/gpu/dc-grid-impact-assessment-korea" },
+      { label: "AI 랙을 넣을 센터를 고를 때 물을 것", href: "/cs/gpu/dc-colocation-due-diligence-ai" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "정부·지자체 보도자료의 날짜와 숫자는 연 날짜와 함께 쓰고 공식 발표로 표시합니다." },
+      { kind: "secondary-source", rule: "기사로만 본 MW·투자액·진술은 보도 기준으로 표시하고 익명 진술은 사실로 쓰지 않습니다." },
+      { kind: "project-claim", rule: "회사 자료의 수치와 비교 표현은 사업자 주장으로 표시하고 의도나 내부 사정은 짐작하지 않습니다." },
+      { kind: "project-measurement", rule: "새만금·동해·구미·포항의 나눗셈과 비율은 이 글이 자료의 값으로 계산한 것이고 구성이 적히지 않은 몫은 해석으로 표시합니다." },
+    ],
+  },
+  "dc-overseas-grid-rules": {
+    title: "해외 전력계통 연결 규칙 비교 글이 소유하는 범위",
+    owns: [
+      "텍사스 SB6의 접속 문턱, FERC의 공동 입지 부하 송전 서비스 메뉴와 상계 상한",
+      "아일랜드 CRU 결정의 규모별 요건, 싱가포르 총량 배분, 일본 여유 공개와 거점 정비",
+      "문턱·동반·배분·공개의 네 축으로 나라별 규칙을 읽고 한국과 견주는 방법",
+    ],
+    reuses: [
+      { label: "10MW를 넘으면 받는 심사", href: "/cs/gpu/dc-grid-impact-assessment-korea" },
+      { label: "2026년 말 한국 AI 데이터센터 사업 현황 사례", href: "/cs/gpu/dc-korea-project-status-2026" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "조항·날짜·수치는 규제기관과 정부 사이트에서 연 문서만 단정하고 열지 못한 것은 확인하지 못함으로 표시합니다." },
+      { kind: "secondary-source", rule: "법무법인 해설로만 본 값(FERC 재심의 50MW 상한)은 2차로 표시합니다." },
+      { kind: "project-measurement", rule: "80MW와 30MVA, 감가 계수 0.5, 연 수요 200,000MWh는 설명용 가정이며 실제 센터나 결정문의 계수가 아닙니다." },
+      { kind: "model-boundary", rule: "한국과의 비교는 이 글이 다시 읽은 범위에 한정하고 한국 조문에 없다고 단정하지 않습니다." },
+    ],
+  },
+  "dc-construction-commissioning": {
+    title: "설계에서 가동까지 글이 소유하는 범위",
+    owns: [
+      "공사 다섯 칸과 가장 늦은 장비가 가동일을 정하는 달력 계산(납기 24개월 가정)",
+      "시운전 1~5단계가 각각 무엇을 증명하는지",
+      "MW당 건설비 숫자가 범위마다 다르다는 읽는 법",
+      "공장 조립 모듈이 줄이는 것, 건물 시운전과 IT 인수의 경계",
+    ],
+    reuses: [
+      { label: "전기를 받는 일정(계통영향평가)", href: "/cs/gpu/dc-grid-impact-assessment-korea#calendar" },
+      { label: "공장·현장·운영 인수와 acceptance ledger", href: "/cs/gpu/ai-infrastructure-commissioning-acceptance#names" },
+      { label: "정전 때 누가 몇 초 버티는지", href: "/cs/gpu/dc-power-intake-path#trace" },
+      { label: "센터를 고를 때 물을 점검표", href: "/cs/gpu/dc-colocation-due-diligence-ai#checklist" },
+      { label: "번인과 불량률 계산", href: "/cs/gpu/dc-rack-floor-practice" },
+    ],
+    evidence: [
+      { kind: "project-claim", rule: "건설 컨설팅·부동산 서비스 업체의 수치는 보고서가 밝힌 범위와 함께 쓰고 서로 합치지 않는다. xAI의 122일은 공급자 발표이며 기존 건물인지 확인하지 못한 점을 밝힌다." },
+      { kind: "model-boundary", rule: "모든 개월 수, 납기 24개월, 결선 2개월, 시운전 4개월, 20MW는 설명용 가정으로 표시하고 공개 자료의 값처럼 쓰지 않는다." },
+      { kind: "standard", rule: "시운전 단계 정의는 업체 한 곳의 설명이며 단일 표준 원문을 확인하지 못했다고 밝힌다." },
+    ],
+  },
+  "optics-cabling-field-guide": {
+    title: "광 모듈과 케이블 실물 편 글이 소유하는 범위",
+    owns: [
+      "광 모듈 이름의 거리 글자와 커넥터·연마 읽기, 허용 손실에서 연결점 수를 세는 손실 예산",
+      "길이로 고르는 DAC·AEC·AOC·모듈과 링크당 전력, 분기 케이블의 레인 나누기",
+      "호환 광의 동작과 지원 질문, 속도·거리·구리 축으로 본 광 값의 배수, 콘솔 서버와 관리 길",
+    ],
+    reuses: [
+      { label: "광 모듈 한 절 요약과 선 수에 비례하는 비용", href: "/cs/cloud/dc-network-equipment-field-guide#optics" },
+      { label: "가격의 네 종류와 공개된 최소 할인", href: "/cs/cloud/dc-network-equipment-field-guide#price-kinds" },
+      { label: "랙 하나를 계산해 보면", href: "/cs/cloud/dc-network-equipment-field-guide#rack-math" },
+      { label: "포트는 Up인데 통신이 안 될 때", href: "/cs/cloud/network-fault-isolation#port-up" },
+      { label: "랙 앞 실무", href: "/cs/gpu/dc-rack-floor-practice" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "도달 거리, 커넥터, 허용 손실, 송수신 세기, 케이블 길이와 전력은 공급자 데이터시트에서 직접 연 값만 쓰고 열지 못한 800G와 규격 원문은 확인하지 못했다고 적습니다." },
+      { kind: "secondary-source", rule: "가격은 판매점과 직판 호환사 표시가에서 계산한 배수와 비율만 쓰고 종류와 확인일 2026-12-25를 밝히며, 판매 목록 설명(AEC 길이, 분기 케이블)은 그렇게 표시하고 한국 내 가격은 찾지 못함으로 적습니다." },
+      { kind: "model-boundary", rule: "광섬유 0.4 dB/km, 연결점 0.5 dB, 경로 구간, 랙당 콘솔 장비 3대와 25% 여유는 설명용 가정이고 모듈 이름에서 읽는 값만 공급자 값입니다." },
+    ],
+  },
+  "lora-variants-and-settings": {
+    title: "LoRA 변형 고르기 글이 소유하는 범위",
+    owns: [
+      "랭크를 바꾸면 배율이 따라 바뀐다는 함정과 같은 배율의 쌍으로 비교하는 법",
+      "알파÷랭크와 알파÷√랭크 배율, B의 학습률 비율(LoRA+)이 같은 쪽 손잡이라는 장난감 관찰",
+      "DoRA의 크기·방향 분해와 비용, PiSSA·OLoRA 초기화와 변환 저장",
+      "변형을 켜는 순서와 평가 잡음 안쪽의 차이를 읽는 견적",
+    ],
+    reuses: [
+      { label: "LoRA 미세조정: 구조와 하이퍼파라미터", href: "/cs/ai/lora-finetuning#lora" },
+      { label: "파인튜닝 실행 안내", href: "/cs/ai/finetuning-run-guide" },
+      { label: "LoRA 학습과 배포", href: "/cs/ai/lora-training-and-release" },
+      { label: "어댑터 내보내기와 서빙", href: "/cs/ai/adapter-export-and-serving" },
+      { label: "맞춘 모델 합격시키기", href: "/cs/ai/finetune-evaluation-and-acceptance" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "설정 이름·기본값·배율 식·변환 인자는 PEFT 소스에서 확인한 값과 확인일(2026-12-25)만 적고, 실행하지 않은 조각은 예상 형태로 표시한다." },
+      { kind: "secondary-source", rule: "논문 수치는 모델·과제·설정을 붙여 저자 평가로만 쓰고, 요약 도구로 읽은 범위와 읽지 못한 뒷부분을 확인하지 못한 것 상자에 적는다." },
+      { kind: "model-boundary", rule: "알파 16, 장난감 실험의 층 크기·학습률·스텝 수, 정확도 0.8과 200문항은 설명용 (가정)이며 실제 모델의 손실 곡선을 대신하지 않는다." },
+    ],
+  },
+  "reranker-finetuning": {
+    title: "리랭커 맞추기 글이 소유하는 범위",
+    owns: [
+      "리랭커 학습 자료의 세 모양과 줄 수·스텝 견적",
+      "서비스에 올릴 첫 검색의 상위 후보에서 거짓 음성을 거르며 음성 예를 캐는 일",
+      "정답 가중을 곱한 BCE의 손 계산과 어려운 음성이 기울기를 지배한다는 읽기",
+      "후보 안의 정답만 다시 세우는 현실 평가와 후보 수·쌍 길이로 세는 재정렬 지연 견적",
+    ],
+    reuses: [
+      { label: "검색 깔때기: 교차 인코더와 후보 상한", href: "/cs/ai/retrieval-ranking-funnel" },
+      { label: "검색 임베딩 맞추기: 쉬운 음성 예와 문턱", href: "/cs/ai/embedding-finetuning-walkthrough#mine" },
+      { label: "검색 임베딩 증류 파이프라인: 마진 거르기", href: "/cs/ai/retrieval-embedding-distillation-pipeline#hard-negatives" },
+      { label: "맞춘 모델 합격시키기", href: "/cs/ai/finetune-evaluation-and-acceptance" },
+      { label: "기반 모델 고르기", href: "/cs/ai/base-model-selection" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "출력 형식·인자·활성함수·손실 짝은 sentence-transformers 문서와 소스에서 확인한 값과 확인일(2026-12-25)만 적고, 학습 코드는 예상 형태로 표시한다." },
+      { kind: "model-boundary", rule: "후보 재현율 0.90, 스텝당 0.4초, 로짓 값, 초당 20조 연산, 지연 예산 100ms는 설명용 (가정)이고 학습·평가 결과표는 돌리지 않아 싣지 않는다." },
+      { kind: "secondary-source", rule: "BERT 재정렬 논문 수치는 영어 MS MARCO 한 설정의 저자 평가로만 쓰고 문서의 영어 GooAQ 출력 예는 이 과제의 값이 아님을 밝힌다." },
+    ],
+  },
+  "image-lora-dataset-and-captions": {
+    title: "이미지 LoRA 자료 글이 소유하는 범위",
+    owns: [
+      "후보 사진을 거르고 배경 쏠림을 세어 장수를 정하는 손계산",
+      "바뀔 것은 캡션에 쓰고 배울 것은 쓰지 않는 원칙과 이미지·캡션 파일 모양",
+      "초벌 캡션 호출비와 사람 검수 시간의 어림",
+      "스텝을 장당 노출 횟수로 환산하는 계산",
+      "고정 시드 검증 격자로 체크포인트를 고르는 읽기",
+      "기반 모델·LoRA·출력·사진에 붙는 이용 조건의 읽을 자리와 사진별 기록",
+    ],
+    reuses: [
+      { label: "이미지·영상 LoRA의 구조", href: "/cs/ai/image-video-lora-architecture" },
+      { label: "학습 때 올라가는 부품과 메모리", href: "/cs/ai/multi-component-finetuning-vram" },
+      { label: "학습 자료 모으기 ①(출처·장부·학습 곡선)", href: "/cs/ai/finetuning-data-sourcing" },
+      { label: "모델·자료·출력의 이용 조건 읽기", href: "/cs/ai/model-and-data-licensing" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "후보 40장, 책상 14장, 호출 단가, 격자 칸의 값은 설명용 가정으로 표시하고 이 서버에서 학습해 얻은 값처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "캡션 원칙은 kohya 안내문, 장수는 DreamBooth 논문과 diffusers 안내, 라이선스는 원문을 직접 연 것만 쓰고 기준일 2026-12-25를 적는다. 화풍 장수와 화풍에 뒤집어 쓰는 캡션 규칙은 1차 자료가 없음을 밝힌다." },
+      { kind: "model-boundary", rule: "법률 조언이 아님을 밝히고 FLUX.1-dev LICENSE 본문, 저작권·초상·개인정보 조문은 열지 못했음을 적는다." },
+    ],
+  },
+  "response-distillation-practice": {
+    title: "응답 증류 실전 글이 소유하는 범위",
+    owns: [
+      "교사를 API로만 부를 때 입력 모으기부터 채점까지 다섯 걸음과 걸음마다 남는 파일",
+      "교사에게 두 번 묻고 갈린 입력을 어려운 예로 읽는 걸러내기와 일치분 표본 검수",
+      "근거 칸을 두고 근거 문장을 입력과 대조하는 변형",
+      "교사 답으로 채점하면 생기는 착시와 사람 정답 평가",
+      "학생 서버의 손익분기 호출량과 작은 모델이 이기고 지는 조건",
+    ],
+    reuses: [
+      { label: "지식 증류 기초(확률 분포, 온도)", href: "/cs/ai/knowledge-distillation" },
+      { label: "시퀀스 증류(재토큰화, 생성 이력)", href: "/cs/ai/sequence-distillation" },
+      { label: "합성 자료 만들고 거르기(표본 합격률, 약관 읽기)", href: "/cs/ai/synthetic-training-data-recipes" },
+      { label: "모델·자료·출력의 이용 조건 읽기", href: "/cs/ai/model-and-data-licensing" },
+      { label: "맞춘 모델 합격시키기(구간, 짝 비교, 채점 모델)", href: "/cs/ai/finetune-evaluation-and-acceptance" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "입력 5,700건, 일치율 85%, 정답 252건과 279건, 호출 단가와 서버 값은 설명용 가정으로 표시하고 이 서버에서 교사를 부르거나 학습해 얻은 값처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "TRL 문서와 SDXL 라이선스는 원문을 직접 연 것만 쓰고 기준일 2026-12-25와 TRL 판 1.20.0을 적는다. 논문 둘은 초록만 읽었음을 밝히고 벤치마크 이름이나 표의 숫자를 쓰지 않는다." },
+      { kind: "model-boundary", rule: "서비스 약관 원문은 앞선 두 글의 대조를 가리키고 다시 옮기지 않는다. 법률 조언이 아님을 밝히고 교사 불일치를 난이도 신호로 쓰는 것은 설계 판단으로 표시한다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

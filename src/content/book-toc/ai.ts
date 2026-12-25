@@ -432,7 +432,7 @@ export const AI_BOOK: CategoryBook = {
               requires: ["diffusion"],
               source: list(
                 ["image-video-lora-architecture", "multi-component-finetuning-vram", "in-context-lora"],
-                [],
+                ["image-lora-dataset-and-captions"],
                 [
                   "generative-measurement-controls",
                   "masked-edit-verb-routing",
@@ -696,33 +696,56 @@ export const AI_BOOK: CategoryBook = {
             {
               id: "datacenter-build",
               title: "AI 데이터센터를 짓는다",
-              summary: "한국에서 짓는 흐름의 큰 그림과, 바닥 하중·액체 냉각이 건물에 요구하는 것",
+              summary: "입지·등급에서 하중·액체 냉각·물·직류 전력·공사 일정까지, 건물이 AI 랙에 요구하는 것",
               requires: ["facility-and-acceptance"],
               source: drawer(
                 "gpu",
                 "hw-dc-build",
                 [
                   "dc-ai-build-korea-map",
+                  "dc-site-tier-telecom-entry",
                   "dc-floor-load-structure",
                   "dc-liquid-cooling-building-retrofit",
+                  "dc-water-use-cooling",
+                  "dc-rack-hvdc-power",
+                  "dc-construction-commissioning",
                 ],
-                { omit: ["dc-grid-impact-assessment-korea", "dc-colocation-due-diligence-ai"] },
+                {
+                  omit: [
+                    "dc-grid-impact-assessment-korea",
+                    "dc-colocation-due-diligence-ai",
+                    "dc-korea-siting-permits-opposition",
+                    "dc-korea-power-price-ppa-selfgen",
+                    "dc-korea-project-status-2026",
+                    "dc-overseas-grid-rules",
+                  ],
+                },
               ),
             },
             {
               id: "datacenter-korea",
-              title: "전력 심의와 입주 계약",
-              summary: "전력계통 영향평가의 시한과 입주(코로케이션) 계약에서 확인할 것",
+              title: "한국에서 짓고 계약한다",
+              summary: "전력계통 영향평가·입주 계약·인허가와 주민 반대·전기요금과 직접 구매, 사업 현황과 해외 규칙",
               requires: ["datacenter-build"],
               source: drawer(
                 "gpu",
                 "hw-dc-build",
-                ["dc-grid-impact-assessment-korea", "dc-colocation-due-diligence-ai"],
+                [
+                  "dc-grid-impact-assessment-korea",
+                  "dc-colocation-due-diligence-ai",
+                  "dc-korea-siting-permits-opposition",
+                  "dc-korea-power-price-ppa-selfgen",
+                ],
                 {
+                  cases: ["dc-korea-project-status-2026", "dc-overseas-grid-rules"],
                   omit: [
                     "dc-ai-build-korea-map",
+                    "dc-site-tier-telecom-entry",
                     "dc-floor-load-structure",
                     "dc-liquid-cooling-building-retrofit",
+                    "dc-water-use-cooling",
+                    "dc-rack-hvdc-power",
+                    "dc-construction-commissioning",
                   ],
                 },
               ),
@@ -1256,7 +1279,7 @@ export const AI_BOOK: CategoryBook = {
               title: "한 번 돌려 본다",
               summary: "설정과 메모리 견적, 손실 곡선 읽기",
               requires: ["adapt-data", "lora"],
-              source: list(["finetuning-run-guide"]),
+              source: list(["finetuning-run-guide"], ["lora-variants-and-settings"]),
             },
             {
               id: "adapt-eval-ship",
@@ -1274,7 +1297,7 @@ export const AI_BOOK: CategoryBook = {
               title: "분류기와 임베딩 모델을 맞춘다",
               summary: "생성 모델이 아닌 작은 모델을 공개 데이터로 맞추는 두 사례",
               requires: ["adapt-decide"],
-              source: list(["encoder-classifier-finetuning", "embedding-finetuning-walkthrough"]),
+              source: list(["encoder-classifier-finetuning", "embedding-finetuning-walkthrough"], ["response-distillation-practice"]),
             },
           ],
         },

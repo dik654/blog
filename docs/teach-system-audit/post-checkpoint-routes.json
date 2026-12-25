@@ -945,6 +945,71 @@
       "route": "ai/field-data-discovery-and-access",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-site-tier-telecom-entry",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-water-use-cooling",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-rack-hvdc-power",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-construction-commissioning",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-korea-siting-permits-opposition",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-korea-power-price-ppa-selfgen",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-korea-project-status-2026",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "gpu/dc-overseas-grid-rules",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#한국-ai-데이터센터-보강-여덟-글-2026-12-26"
+    },
+    {
+      "route": "cloud/optics-cabling-field-guide",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/lora-variants-and-settings",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/reranker-finetuning",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/image-lora-dataset-and-captions",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/response-distillation-practice",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
     }
   ]
 }

@@ -892,6 +892,22 @@ export const cvArticles: Article[] = [
     ],
     component: () => import("@/pages/articles/ai/forward-deployed-field-cases"),
   },
+  {
+    slug: "lora-variants-and-settings",
+    title: "LoRA 변형 고르기: 배율, 크기와 방향, 초기화",
+    subcategory: "ai-practical-llm",
+    sections: [
+      { id: "overview", title: "1. 랭크를 8에서 64로 올렸더니 오히려 굼떠졌다면" },
+      { id: "scale", title: "2. 배율을 어디에 맞추나: 알파÷랭크와 알파÷√랭크" },
+      { id: "lrplus", title: "3. B만 더 빨리 키우자는 LoRA+" },
+      { id: "direction", title: "4. 크기와 방향을 따로 배운다: DoRA" },
+      { id: "init", title: "5. 시작점을 옮긴다: PiSSA와 초기화 변형" },
+      { id: "choose", title: "6. 어느 것부터 만질까" },
+      { id: "sources", title: "7. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/lora-variants-and-settings"),
+  },
 ];
 
 // ── E. 도메인 특화 임베딩 ──
@@ -1116,6 +1132,24 @@ export const embeddingArticles: Article[] = [
       { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
     ],
     component: () => import("@/pages/articles/ai/synthetic-training-data-recipes"),
+  },
+  {
+    slug: "response-distillation-practice",
+    title: "큰 모델의 답으로 작은 모델 가르치기",
+    subcategory: "ai-practical-llm",
+    sections: [
+      { id: "overview", title: "1. 학생이 교사의 오답까지 따라 해서 정답으로 채점됐다" },
+      { id: "kinds", title: "2. 증류에는 갈래가 셋이고, 교사가 API뿐이면 응답 증류가 남는다" },
+      { id: "steps", title: "3. 다섯 걸음과 걸음마다 남는 파일" },
+      { id: "disagree", title: "4. 교사에게 두 번 묻고, 답이 갈린 입력을 어려운 예로 읽는다" },
+      { id: "rationale", title: "5. 정답만이 아니라 근거도 같이 쓰게 하면" },
+      { id: "human-eval", title: "6. 채점은 사람이 단 정답으로: 교사 답으로 채점하면 생기는 착시" },
+      { id: "terms", title: "7. 교사 답으로 학습해도 되나: 읽을 곳과 남길 기록" },
+      { id: "wins", title: "8. 작은 모델이 이기는 조건: 품질보다 호출량과 제약이 정한다" },
+      { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/response-distillation-practice"),
   },
   {
     slug: "sentence-embeddings",
@@ -3043,6 +3077,22 @@ export const practicalArticles: Article[] = [
       { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
     ],
     component: () => import("@/pages/articles/ai/embedding-finetuning-walkthrough"),
+  },
+  {
+    slug: "reranker-finetuning",
+    title: "리랭커 맞추기: 후보에서 캔 음성 예와 재정렬 평가",
+    subcategory: "ai-practical-embedding",
+    sections: [
+      { id: "overview", title: "1. 정답이 12위에 있는데 사용자는 첫 화면만 본다" },
+      { id: "data", title: "2. 질의, 문단, 라벨 세 칸" },
+      { id: "negatives", title: "3. 음성 예는 어디서 캐야 하나" },
+      { id: "loss", title: "4. 쌍마다 맞다 아니다를 가르칠까, 줄을 세울까" },
+      { id: "judge", title: "5. 같은 후보에서 재정렬 전후를 잰다" },
+      { id: "latency", title: "6. 후보를 몇 개까지 읽힐까" },
+      { id: "sources", title: "7. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/reranker-finetuning"),
   },
   {
     slug: "document-parsing-and-table-extraction",

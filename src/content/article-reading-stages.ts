@@ -733,6 +733,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
             "찾고 고친다: 범위부터 정하고 아래층에서 위층으로 한 칸씩 올라가는 순서입니다.",
           ),
           branch("dc-network-equipment-field-guide"),
+          branch("optics-cabling-field-guide"),
         ],
       },
     ],

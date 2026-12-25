@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { OPTICS_SHORT } from "./viz/optics.shorts";
 import { PROSE, RefTable } from "./parts";
@@ -36,7 +37,11 @@ export default function Cabling() {
             CPO(공동 패키징 광)는 한 칩 공급자가 제품 페이지에 올리며 전력 효율 5배를 주장하는 초대형 전용 장비이고, 시장 조사 기관은 당분간 플러그형이 주류일 것으로 봅니다. 2026년 말 기준으로 LPO는 살 수 있되 조합을 가리고, CPO는 초대형 전용 장비에 들어가기 시작한 정도입니다.
           </p>
         </div>
-        {/* 후속 편 optics-cabling-field-guide가 생기면 이 자리에 링크를 건다. 링크가 없는 동안에는 예고 문장을 쓰지 않는다. */}
+        <div className={PROSE}>
+          <p className="leading-7">
+            광 모듈 이름 코드를 읽는 법과 링크 예산, 직접 연결 케이블과 광 케이블을 고르는 순서는 <Link to="/cs/cloud/optics-cabling-field-guide">광·케이블 실물 편</Link>에서 이어서 따라갑니다.
+          </p>
+        </div>
         <RefTable
           caption="틀과 대표 모듈의 거리(판매 목록의 제품 설명, 2026-12-25)"
           head={["속도", "틀", "대표 모듈과 거리"]}
