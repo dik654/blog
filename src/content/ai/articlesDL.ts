@@ -1715,6 +1715,21 @@ export const dlFoundationArticles: Article[] = [
     component: () => import("@/pages/articles/ai/adam-optimizer"),
   },
   {
+    slug: "matrix-orthogonal-optimizers",
+    title: "AdamW 다음: 갱신을 직교화하는 옵티마이저와 그 이득 논쟁",
+    subcategory: "ai-foundations",
+    sections: [
+      { id: "overview", title: "1. 같은 토큰으로 손실을 더 내리고 싶을 때, AdamW를 바꿔도 될까" },
+      { id: "why", title: "2. 좌표를 하나씩 나누는 Adam은 행렬의 모양을 보지 않는다" },
+      { id: "hand-calc", title: "3. 손으로 따라가는 직교화 한 걸음" },
+      { id: "practice", title: "4. 실제로 쓰려면 붙는 조정들" },
+      { id: "debate", title: "5. 이득은 얼마인가: 양쪽 근거를 나란히" },
+      { id: "sources", title: "6. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "7. 조건을 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/matrix-orthogonal-optimizers"),
+  },
+  {
     slug: "cross-entropy",
     title: "확률을 비용으로 바꾸기: 교차 엔트로피와 학습 기울기",
     subcategory: "ai-foundations",

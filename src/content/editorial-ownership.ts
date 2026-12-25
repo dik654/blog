@@ -32694,6 +32694,254 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "model-boundary", rule: "6절의 다온부품유통 숫자(시연 20건, 정답 60건, 오답 22건)는 지어낸 것이고 실제 사례의 모양만 빌렸다고 적는다. 채용·지원 관점은 쓰지 않는다." },
     ],
   },
+  "llm-efficiency-map": {
+    title: "효율 지도 글이 소유하는 범위",
+    owns: [
+      "효율에서 줄어드는 세 숫자(총량·활성량·과제당 토큰)의 구분",
+      "이득이 나오는 네 곳(설계·학습·압축·요청 시점)과 수단별 글로 보내는 길잡이 표",
+      "한 줄 장부로 과제당 읽는 가중치를 비교하는 손계산과 곱해지거나 상쇄되는 조합의 판단",
+      "유행한 효율 주장 여덟 건의 반박·조건·읽은 범위 표와 거르는 다섯 질문(2026-12-25 기준)",
+    ],
+    reuses: [
+      { label: "학습된 희소 어텐션", href: "/cs/ai/learned-sparse-attention" },
+      { label: "전문가 혼합(MoE)", href: "/cs/ai/mixture-of-experts" },
+      { label: "배율을 나눠 쓰는 4비트 형식", href: "/cs/ai/block-scaled-fp4-formats" },
+      { label: "생각 토큰과 노력 단계", href: "/cs/ai/thinking-tokens-and-effort" },
+      { label: "과제 하나의 값", href: "/cs/ai/cost-per-solved-task" },
+      { label: "추측 디코딩", href: "/cs/ai/vllm-spec-decode" },
+      { label: "추론 최적화의 네 층", href: "/cs/ai/inference-optimization-layers" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "6절 표의 모든 배수와 비율은 원문(또는 초록)을 연 날(2026-12-25)과 열람 범위와 함께 적고, 열지 못한 주장은 표에 싣지 않고 7절에 밝힌다." },
+      { kind: "model-boundary", rule: "4절의 700억·1,200억·활성 120억·4비트·출력 토큰 수·성공률은 설명용 가정이고 실제 모델의 값이 아니다. 배치 1 짧은 맥락 가중치 읽기 지배 가정을 장부 앞에 적는다." },
+      { kind: "secondary-source", rule: "모든 속도·비용 배수는 연구자나 공급자의 자기 보고이며 모델·하드웨어·배치 조건과 함께 적고 일반화하지 않는다." },
+    ],
+  },
+  "on-device-llm-constraints": {
+    title: "온디바이스 제약 글이 소유하는 범위",
+    owns: [
+      "배치 1 기기에서 읽기 대역폭과 가중치 바이트로 세우는 decode 속도 상한과 실측과의 비교",
+      "NPU의 prefill·decode 이득 비대칭, 연산 하나의 가속이 전체에서 깎이는 역산, 엔진 의존",
+      "지속 부하의 처리량 저하와 토큰당 에너지 계산",
+      "공급자 온디바이스 속도 표기를 읽는 다섯 조건과 같은 표 안 비교 방법",
+    ],
+    reuses: [
+      { label: "prefill과 decode의 구분과 서버 쪽 식", href: "/cs/ai/prefill-decode-phase-dynamics" },
+      { label: "대형 MoE의 batch-1 roofline", href: "/cs/ai/moe-decode-kernel-roofline" },
+      { label: "llama.cpp의 KV 칸 배열과 블록 양자화", href: "/cs/ai/llama-cpp-local-inference" },
+      { label: "소형 모델의 파라미터 예산과 KV 계산", href: "/cs/ai/small-language-model-design" },
+      { label: "총량 대 활성량과 가속기 밖 표", href: "/cs/ai/total-vs-active-parameters" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "측정 수치는 논문 본문·표와 카드를 열어 확인한 값과 확인일(2026-12-25)만 적고, 초록만 읽은 논문은 그 사실과 일반화 한계를 같이 적는다." },
+      { kind: "model-boundary", rule: "파라미터 수·가중치당 4.5비트·읽기 폭 60GB/s·응답 속도 반감은 설명용 가정이다. 읽기 폭은 한 논문의 마이크로벤치마크에서 가져온 값으로 표시하고 기기 사양처럼 쓰지 않는다." },
+      { kind: "secondary-source", rule: "카드의 속도는 공급자 주장이며 같은 표 안의 같은 기기·엔진 줄끼리만 비교한다. 두 논문의 결과를 하나로 합친 해석은 해석으로 표시한다." },
+    ],
+  },
+  "total-vs-active-parameters": {
+    title: "총량 대 활성량 글이 소유하는 범위",
+    owns: [
+      "설정 파일의 값으로 총·활성 파라미터를 다시 세는 검산과 전문가 밖에서 항상 켜지는 몫",
+      "전문가 비율과 총량 대비 활성 비율이 다르게 움직이는 이유와 공개 모델 여덟 종의 비교표",
+      "조회 표를 가속기 밖에 두는 총량 확장에서 설정 곱셈 검산과 읽는 양의 비",
+      "입력 때와 출력 때 활성량이 다른 구조와 활성 × 토큰 수의 어림",
+      "공급자 점수표에서 총량과 점수의 대응을 읽는 한계",
+    ],
+    reuses: [
+      { label: "MoE의 라우터·Top-k·총량 활성량 장부", href: "/cs/ai/mixture-of-experts" },
+      { label: "MoE 라우팅과 부하 균형", href: "/cs/ai/moe-routing-and-load-balancing" },
+      { label: "전문가 병렬 통신", href: "/cs/ai/expert-parallelism-moe-systems" },
+      { label: "해시 n-gram 임베딩과 보조 파라미터 회계", href: "/cs/ai/qwen38-flash-next-architecture" },
+      { label: "배치 expert 합집합 식", href: "/cs/ai/serving-architecture-matrix" },
+      { label: "VRAM 계산", href: "/cs/ai/model-vram-budgeting" },
+      { label: "소형 모델의 유효 대 저장 파라미터", href: "/cs/ai/small-language-model-design" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "파라미터·전문가 수·층 수·어휘는 공개 카드와 config.json을 열어 확인한 값과 확인일(2026-12-25)만 적고, 열지 못한 기술 보고서의 수치는 쓰지 않는다." },
+      { kind: "model-boundary", rule: "은닉 2,048·전문가 64개 중 8개, 가중치 1바이트, 균등한 라우팅, 조회 4,096바이트, 입력 10만·출력 1,000토큰은 설명용 가정이다. 설정 곱셈의 어텐션 투영 모양은 설정 이름에서 읽은 가정으로 표시한다." },
+      { kind: "secondary-source", rule: "점수와 오프로딩·선반입 문장은 공급자 주장이다. 학습 데이터가 같지 않은 모델 사이의 점수 차이를 총량 하나의 효과로 단정하지 않고, 독립 검증이 없는 구조(입력·출력 비대칭)는 그렇게 적는다." },
+    ],
+  },
+  "looped-depth-and-recursive-models": {
+    title: "루프 구조 글이 소유하는 범위",
+    owns: [
+      "앞·가운데·뒤 묶음과 가운데 되풀이 구조, 저장하는 층 대 지나가는 층의 장부",
+      "입력마다 바퀴 수를 고르는 방식과 바퀴 감독의 한계(저자 평가 수준)",
+      "계층적 추론 모델 주장의 운영 측 검증과 바깥 반복 정제의 효과",
+    ],
+    reuses: [
+      { label: "Transformer 아키텍처(층 한 개의 구성)", href: "/cs/ai/transformer-architecture" },
+      { label: "Mixture-of-Experts(전문가 선택)", href: "/cs/ai/mixture-of-experts" },
+      { label: "생각 토큰과 노력 단계(청구 구조)", href: "/cs/ai/thinking-tokens-and-effort" },
+      { label: "과제 하나의 값(비용 식)", href: "/cs/ai/cost-per-solved-task" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "층 크기를 같다고 둔 장부는 설명용 단순화이고 바퀴 1~4 표는 가정이다. 실제 모델이 지원하는 바퀴 수가 아니다." },
+      { kind: "secondary-source", rule: "논문 셋은 초록만 읽었으므로 저자 평가로 표시하고 읽지 못한 수치와 공급자의 생성 토큰 감소 주장은 쓰지 않는다." },
+      { kind: "primary-source", rule: "퍼즐 모델의 수치는 벤치마크 운영 측 본문에서 확인한 값이며 언어 모델로 일반화하지 않는다." },
+    ],
+  },
+  "matrix-orthogonal-optimizers": {
+    title: "행렬 직교화 옵티마이저 글이 소유하는 범위",
+    owns: [
+      "기울기 행렬의 방향별 세기를 고르게 하는 직교화 갱신과 뉴턴-슐츠 반복의 한 걸음 계산",
+      "갱신 크기 맞추기, 감쇠, 적용 파라미터 분리, 직교화의 연산 부담",
+      "이득 논쟁(대규모 보고, 기준선 튜닝, 미세조정 역전, MoE 스파이크)과 근거의 적용 범위",
+    ],
+    reuses: [
+      { label: "모멘텀(갱신 누적)", href: "/cs/ai/momentum-optimizer" },
+      { label: "Adam(좌표별 정규화)", href: "/cs/ai/adam-optimizer" },
+      { label: "가중치 감쇠", href: "/cs/ai/weight-decay" },
+      { label: "Mixture-of-Experts", href: "/cs/ai/mixture-of-experts" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "작은 행렬과 연산 비율은 설명용 가정이고 특잇값은 numpy로 직접 실행했다. 반복 5번은 정확한 직교가 아니라 근사다." },
+      { kind: "secondary-source", rule: "논문 셋은 초록만 읽었으므로 저자 평가로 표시하고 읽지 못한 수치는 쓰지 않는다. 1.52배→1.03배는 Muon 안의 비교이며 AdamW 비교로 쓰지 않는다." },
+      { kind: "primary-source", rule: "제안자의 속도 기록은 자체 벤치마크이므로 누가 주장했는지를 붙이고, 채택 목록은 확인하지 못해 쓰지 않는다." },
+    ],
+  },
+  "capability-price-and-benchmark-saturation": {
+    title: "같은 점수의 값과 점수의 신뢰 글이 소유하는 범위",
+    owns: [
+      "분기 하락률을 연 배수로 옮기는 환산과 그 민감도",
+      "같은 모델의 값, 품질 보정 지수, 과제당 값을 나눠 읽는 방법과 같은 점수의 단가비 대 과제당 비",
+      "작은 모델이 탐색으로 큰 모델을 넘는다는 보고를 칸마다 읽는 조건",
+      "한 대표 벤치마크의 채점 결함·공개 문항 사례와 사람 시간으로 재는 지표의 단서",
+    ],
+    reuses: [
+      { label: "과제당 비용 식과 손익분기", href: "/cs/ai/cost-per-solved-task" },
+      { label: "LLM 평가 기준과 방법", href: "/cs/ai/llm-evaluation-criteria-and-methods" },
+      { label: "검색 기반 추론(후보를 뽑고 고르는 방법)", href: "/cs/ai/search-based-reasoning-and-test-time-compute" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "문턱 30달러, 월 1만 달러, 두 모델의 단가·토큰 수는 모두 설명용 가정이고 실제 모델의 값이 아니다." },
+      { kind: "secondary-source", rule: "논문 둘은 초록 또는 요약 도구를 거친 표 값이므로 저자 평가와 조건을 붙이고 읽지 못한 방법 절의 내용은 쓰지 않는다." },
+      { kind: "selection-boundary", rule: "벤치마크 하나의 사례이고 83.6은 이 글의 설명용 산술이다. 다른 벤치마크의 상태는 이 글이 주장하지 않는다." },
+    ],
+  },
+  "sub-4bit-quantization": {
+    title: "4비트 아래 양자화 글이 소유하는 범위",
+    owns: [
+      "2비트와 삼진의 바이트 장부(배율이 얹힌 값당 비트)와 같은 행의 격자 오차",
+      "재학습의 가중치 이동량이 3비트와 2비트 사이에서 바뀐다는 보고와 같은 바이트의 비교",
+      "삼진 가중치의 덧셈·뺄셈 내적과 처음부터 삼진으로 학습한 모델 카드의 읽기, 전용 런타임 조건",
+      "비트 수가 정하는 디코딩 시간의 하한과 크기별 4비트 회복률의 격차",
+    ],
+    reuses: [
+      { label: "4비트 블록 배율 형식과 KV 4비트", href: "/cs/ai/block-scaled-fp4-formats" },
+      { label: "양자화 인지 학습(가짜 양자화, STE)", href: "/cs/ai/quantization-aware-training" },
+      { label: "삼진·이진 형식의 정의", href: "/cs/ai/quantization-formats-and-granularity#extreme-low-bit" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "27B 모델, 8GB 카드, 블록 128과 16비트 배율, 대역폭 200GB/s, 네 값 행, 점수 70은 모두 설명용 가정이고 실측이 아니다." },
+      { kind: "secondary-source", rule: "논문 표와 모델 카드의 수치는 저자·공급자의 자체 측정이고 요약 도구를 거친 표 값이므로 조건과 함께 쓴다." },
+      { kind: "selection-boundary", rule: "측정 범위가 소형 모델과 상식 추론 평균이라 큰 모델·긴 추론·코드에서의 2비트 손실은 주장하지 않는다." },
+    ],
+  },
+  "ontology-four-traditions": {
+    title: "네 갈래 비교 글이 소유하는 범위",
+    owns: [
+      "같은 주문 라인을 트리플·속성 그래프·업무 객체·지표 정의로 적었을 때 갈리는 점",
+      "트리플 합치기(합집합)와 충돌이 조용히 남는 것, 속성 그래프의 선 속성·경로 질의·엔진별 스키마 차이",
+      "같은 수정 한 번이 네 방식에서 다른 점, 지표 정의의 fan-out",
+      "종속과 낡음에 대한 비판의 소개",
+    ],
+    reuses: [
+      { label: "납기 지연 주문 하나로 따라가는 온톨로지(예제와 세 표기 요약)", href: "/cs/ai/late-order-ontology-walkthrough" },
+      { label: "행위·되쓰기·권한(편집과 원천의 병합 전략)", href: "/cs/ai/ontology-actions-writeback-permissions" },
+      { label: "Knowledge Graph 구축", href: "/cs/ai/knowledge-graph-construction" },
+      { label: "GraphRAG 커뮤니티와 멀티홉 검색", href: "/cs/ai/graphrag-community-and-multihop-search" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "다온부품유통, 영업 엑셀의 1월 30일, 할당 20과 20, 대체 발주 PO-7790·7791은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "표준과 제품 동작은 2026-12-25에 열어 확인한 것만 쓰고 요약 도구로 읽었음을 밝힌다. 운영 온톨로지와 지표 정의 표기는 특정 제품 문법이 아닌 의사 표기이고 실행하지 않았음을 밝힌다." },
+      { kind: "selection-boundary", rule: "네 방식을 한 회사에서 층으로 나눠 쓰는 순서는 이 글의 일반 실무 정리로 표시하고, 비판은 의견과 한 사람의 경험임을 밝힌다." },
+    ],
+  },
+  "owl-inference-shacl-validation-sparql": {
+    title: "OWL은 추론하고 SHACL은 검사한다 글이 소유하는 범위",
+    owns: [
+      "같은 필수 규칙을 OWL과 SHACL에 적었을 때 빈 값이 통과하거나 위반이 되는 차이와 열린 세계",
+      "domain·range가 결론을 만들고 틀린 입력을 막지 않는다는 것과 sh:class로 점검을 따로 적는 법",
+      "함수형 속성이 이름을 합치는 결론과 질의 오염, SHACL 모양과 보고서 구조",
+      "추론의 앞과 뒤에 검사를 한 번씩 두는 순서와 업무 규칙을 적을 곳 판정 표",
+      "OWL 2 프로파일 셋의 문법 차이, RDF에서 관계에 수량을 붙이는 방법 비교, 공개 어휘를 가져올 때의 주의",
+    ],
+    reuses: [
+      { label: "납기 지연 주문 하나로 따라가는 온톨로지", href: "/cs/ai/late-order-ontology-walkthrough" },
+      { label: "지식 그래프 구축(RDF와 온톨로지)", href: "/cs/ai/knowledge-graph-construction#rdf-ontology" },
+      { label: "표에서 객체로 올리기(개체 해소)", href: "/cs/ai/source-tables-to-objects-entity-resolution" },
+    ],
+    evidence: [
+      { kind: "standard", rule: "규격 문장은 W3C 문서(OWL 2 Primer·Profiles, RDF Schema, SHACL, SPARQL)를 내려받아 찾은 것만 단정하고, SHACL이 닫힌 세계라는 표현은 확인하지 못해 쓰지 않는다." },
+      { kind: "project-measurement", rule: "모든 실행 결과는 rdflib 7.6.0·pyshacl 0.40.2·owlrl 7.6.2에서 나온 값이며 다른 추론기와 SPARQL 엔진의 동작은 주장하지 않는다." },
+      { kind: "model-boundary", rule: "다온부품유통과 라인·발주·공급사 값은 설명용 가정이고, 사이트의 주장(BFO 사용 규모 등)은 누가 주장했는지 밝힌다." },
+    ],
+  },
+  "ontology-schema-evolution-and-failures": {
+    title: "속성 하나를 더했을 뿐인데 글이 소유하는 범위",
+    owns: [
+      "스키마 변경을 더하기, 바꾸기, 뜻 바꾸기로 가르는 구분과 뜻 바꾸기를 시험으로만 잡는 방법",
+      "이름 바꾸기와 개수 바꾸기와 더하기가 RDF·속성 그래프·SQL에서 다르게 깨지는 실행 결과",
+      "계약·이주 지침·닫힌 모양·점검 질의·회귀 시험이 잡는 것과 못 잡는 것의 표",
+      "역량 질문을 회귀 시험으로 적고 기대 답을 먼저 고치는 순서",
+      "백필 먼저 제약 나중의 순서, 확장과 폐기 절차, 흔한 실패 열두 가지와 징후를 재는 점검 질의",
+    ],
+    reuses: [
+      { label: "납기 지연 주문 하나로 따라가는 온톨로지(스키마 변경 절)", href: "/cs/ai/late-order-ontology-walkthrough#change" },
+      { label: "식별자·시간·이력(번호 체계가 바뀌는 날)", href: "/cs/ai/ontology-identifiers-time-history#key-change" },
+      { label: "OWL은 추론하고 SHACL은 검사한다", href: "/cs/ai/owl-inference-shacl-validation-sparql" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "제품 문서와 dbt 문서의 문장은 내려받아 찾은 것만 쓰고 제품 이름은 한 제품의 문서로만 언급하며, 한 제품의 이주 지침은 직접 써 보지 못했음을 밝힌다." },
+      { kind: "project-measurement", rule: "모든 실행 결과는 rdflib 7.6.0·pyshacl 0.40.2·owlrl 7.6.2·kuzu 0.11.3·sqlite3 출력이며 Neo4j와 다른 SPARQL 엔진은 주장하지 않는다." },
+      { kind: "model-boundary", rule: "영업일 정의, 구간 단가, 대체 가능 부품, 편집 기록은 설명용 가정이고 비판 글의 회고 사례는 확인할 수 없다고 표시한다." },
+    ],
+  },
+  "ontology-as-agent-tools": {
+    title: "에이전트 도구로서의 온톨로지 글이 소유하는 범위",
+    owns: [
+      "표 대신 객체 조회·링크 따라가기·행위 제안 도구를 줄 때 정할 것과 Q3을 호출 두 번으로 푸는 과정",
+      "자유 SQL이 틀리는 다섯 모습(시간 기준·코드값·조인 경로·후보 제외·업무 규칙)",
+      "이름·설명·오류 메시지가 에이전트의 업무 지식이라는 점",
+      "에이전트 권한을 사용자의 부분집합으로 두고 읽는 길마다 같은 검사를 거는 설계",
+      "에이전트에게 제안 행위만 열고 실행은 승인 뒤로 두는 결정, 외부 MCP로 올릴 것의 선택",
+      "거절과 없는 것 묻기를 섞은 평가 묶음, 공개 숫자(16%→54%, 21.3%)를 읽는 법",
+    ],
+    reuses: [
+      { label: "도구 정의와 호출의 계약", href: "/cs/ai/tool-calling-lifecycle-and-costs" },
+      { label: "MCP Primitives", href: "/cs/ai/mcp-primitives" },
+      { label: "에이전트 승인과 샌드박스", href: "/cs/ai/agent-approval-and-sandbox" },
+      { label: "도구가 백 개가 되면", href: "/cs/ai/agent-code-mode" },
+      { label: "읽기만 하는 모델은 결정을 바꾸지 못한다", href: "/cs/ai/ontology-actions-writeback-permissions" },
+      { label: "GraphRAG 커뮤니티와 다중 홉 검색", href: "/cs/ai/graphrag-community-and-multihop-search" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "다온부품유통, 공급사, 2절에서 더한 행, 모든 숫자는 설명용 가정이다. 도구는 파이썬 함수이고 모델 호출 실험은 하지 않았으며 2절의 SQL은 모델이 쓴 것이 아니라 나올 법한 보기다." },
+      { kind: "primary-source", rule: "제품 동작은 '한 제품 문서'의 설명으로 쓰고 요약 도구로 읽었다고 밝힌다. 16%·54%와 21.3%는 초록 수치이고 설정이 이 글의 도구 방식과 다르므로 근거로 쓰지 않는다." },
+      { kind: "project-measurement", rule: "SQLite와 파이썬으로 실패 다섯 가지, 호출 두 번, 권한 시험(링크 구멍 포함)을 실행 확인했다. JSON 도구 정의는 파싱만 확인했고 모델 API에 올리지 않았다." },
+    ],
+  },
+  "field-data-discovery-and-access": {
+    title: "데이터 파악과 접근 글이 소유하는 범위",
+    owns: [
+      "낯선 표를 여는 순서(낟알, 키 후보와 방향 있는 일치율, 열 분포와 날짜 양 끝, 담당자가 아는 다섯 건)와 코드 출력",
+      "믿을 수 있는 열의 조건과 열 판정표",
+      "접근 요청서 한 장의 구성, 열 단위 최소 권한, 읽기 전용 연결",
+      "개인정보 마스킹(삭제·HMAC 토큰·일부 가림)의 선택과 한계",
+    ],
+    reuses: [
+      { label: "현장 프로젝트 12주(접근 12영업일과 첫 실데이터 장면)", href: "/cs/ai/field-project-twelve-weeks" },
+      { label: "현장 사례집(기원 시각 사고의 맥락)", href: "/cs/ai/forward-deployed-field-cases" },
+      { label: "표에서 객체로(품번 정규화와 개체 해소)", href: "/cs/ai/source-tables-to-objects-entity-resolution" },
+      { label: "납기 지연 주문 예제 허브", href: "/cs/ai/late-order-ontology-walkthrough" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "다온부품유통, 서 대리, 두 추출 파일의 모든 행과 요청서의 값은 설명용 가정으로 표시하고 실제 고객 데이터처럼 쓰지 않는다. 코드 출력은 이 가상 표에서 센 값이다." },
+      { kind: "primary-source", rule: "실제 사례(가네시, 콘스탄틴, 쿠레시)는 원문을 열어 확인한 것만 쓰고 출처 성격(당사자 1인칭)을 밝히며 문장을 옮기지 않는다. 전해 들은 대목은 쓰지 않는다." },
+      { kind: "selection-boundary", rule: "한국 망 분리 규정과 개인정보 법령은 원문을 열지 못해 쓰지 않는다. 폐쇄망 대비와 프로파일링 순서는 일반 실무로 표시한다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

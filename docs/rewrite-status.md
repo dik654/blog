@@ -5140,3 +5140,21 @@
 - `ai/model-and-data-licensing`: 모델·자료·출력의 이용 조건을 원문에서 읽는 법
 - `ai/korean-text-preprocessing`: 유니코드 정규화와 문체 정리 등 한국어 학습 자료 전처리
 - `ai/adapter-export-and-serving`: 어댑터를 병합·변환·적재하고 되돌리는 절차
+
+## 추론 효율 보강 일곱 글 (2026-12-26)
+
+- `ai/llm-efficiency-map`: 효율의 이득이 나오는 네 곳과 과장 거르는 표를 한 장으로 보는 길잡이
+- `ai/on-device-llm-constraints`: 기기 안에서 모델이 느려지는 이유: 메모리 대역폭, 발열, NPU 읽기 폭
+- `ai/total-vs-active-parameters`: 총 파라미터와 활성 파라미터, 가속기 밖 표와 입력·출력 비대칭을 설정 곱셈으로 재계산
+- `ai/looped-depth-and-recursive-models`: 같은 층을 다시 지나가는 루프 구조와 재귀 추론 모델의 저장 대 통과 계산
+- `ai/matrix-orthogonal-optimizers`: 갱신을 직교화하는 옵티마이저와 그 이득 논쟁
+- `ai/capability-price-and-benchmark-saturation`: 같은 점수의 값이 얼마나 내려갔는지와 벤치마크 포화
+- `ai/sub-4bit-quantization`: 4비트 아래 양자화의 품질 절벽과 한계
+
+## 온톨로지와 현장 엔지니어링 보강 다섯 글 (2026-12-26)
+
+- `ai/ontology-four-traditions`: 같은 주문 라인을 트리플·속성 그래프·업무 객체·지표 정의로 적어 비교
+- `ai/owl-inference-shacl-validation-sparql`: OWL 추론과 SHACL 검사, SPARQL 점검 질의가 같은 규칙에서 다르게 동작하는 모습
+- `ai/ontology-schema-evolution-and-failures`: 스키마 변경이 깨뜨리는 것과 흔한 실패
+- `ai/ontology-as-agent-tools`: 에이전트에게 객체·링크·행위를 도구로 노출할 때 정할 것
+- `ai/field-data-discovery-and-access`: 낯선 회사의 데이터를 일주일 안에 읽는 프로파일링 순서와 접근·보안

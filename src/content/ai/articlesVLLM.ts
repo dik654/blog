@@ -1690,6 +1690,22 @@ export const vllmServingArticles: Article[] = [
     component: () => import("@/pages/articles/ai/llama-cpp-local-inference"),
   },
   {
+    slug: "on-device-llm-constraints",
+    title: "주머니 속 모델: 메모리 대역폭, 발열, 그리고 NPU",
+    subcategory: "ai-llm-serving",
+    sections: [
+      { id: "overview", title: "1. 15억 파라미터 모델이 폰에서 초당 몇 토큰을 낼까" },
+      { id: "bandwidth", title: "2. 토큰 하나는 가중치 한 바퀴를 읽는 값" },
+      { id: "cards", title: "3. 모델 카드의 속도 두 줄에서 읽히는 것" },
+      { id: "npu", title: "4. NPU는 어디서 이기고 어디서 질까" },
+      { id: "heat", title: "5. 오래 돌리면 느려지고, 전기도 먹는다" },
+      { id: "reading", title: "6. 공급자의 속도 한 줄을 읽는 다섯 질문" },
+      { id: "sources", title: "7. 직접 열어 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "8. 숫자를 바꾸면 결과를 예측해 보세요" },
+    ],
+    component: () => import("@/pages/articles/ai/on-device-llm-constraints"),
+  },
+  {
     slug: "expert-parallelism-moe-systems",
     title: "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계합니다",
     subcategory: "ai-llm-serving",

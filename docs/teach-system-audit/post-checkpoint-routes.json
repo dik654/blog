@@ -885,6 +885,66 @@
       "route": "ai/forward-deployed-field-cases",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#온톨로지-실무와-현장-프로젝트-여섯-글-2026-12-25"
+    },
+    {
+      "route": "ai/llm-efficiency-map",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/on-device-llm-constraints",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/total-vs-active-parameters",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/looped-depth-and-recursive-models",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/matrix-orthogonal-optimizers",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/capability-price-and-benchmark-saturation",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/sub-4bit-quantization",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#추론-효율-보강-일곱-글-2026-12-26"
+    },
+    {
+      "route": "ai/ontology-four-traditions",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/owl-inference-shacl-validation-sparql",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/ontology-schema-evolution-and-failures",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/ontology-as-agent-tools",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/field-data-discovery-and-access",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#온톨로지와-현장-엔지니어링-보강-다섯-글-2026-12-26"
     }
   ]
 }

@@ -181,6 +181,7 @@ export const AI_BOOK: CategoryBook = {
                   "math-optimization-objectives",
                   "math-optimization-convexity",
                   "math-gradient-descent-convergence",
+                  "matrix-orthogonal-optimizers",
                 ],
               ),
             },
@@ -313,7 +314,14 @@ export const AI_BOOK: CategoryBook = {
               title: "생각을 더 쓰면 얼마가 드나",
               summary: "생각 토큰과 노력 설정이 비용·지연에 미치는 영향, 풀린 과제 하나당 비용으로 세기",
               requires: ["attention-transformer"],
-              source: list(["thinking-tokens-and-effort", "cost-per-solved-task"]),
+              source: list(
+                ["llm-efficiency-map", "thinking-tokens-and-effort", "cost-per-solved-task"],
+                [
+                  "total-vs-active-parameters",
+                  "looped-depth-and-recursive-models",
+                  "capability-price-and-benchmark-saturation",
+                ],
+              ),
             },
             {
               id: "small-models",
@@ -1283,11 +1291,18 @@ export const AI_BOOK: CategoryBook = {
               source: list(["late-order-ontology-walkthrough"]),
             },
             {
+              id: "ontology-traditions",
+              title: "온톨로지라는 말의 네 가지 뜻",
+              summary: "트리플, 속성 그래프, 업무 객체, 지표 정의로 같은 주문 라인을 적어 보고 추론과 검사의 차이 알기",
+              requires: ["ontology-walkthrough"],
+              source: list(["ontology-four-traditions"], ["owl-inference-shacl-validation-sparql"]),
+            },
+            {
               id: "ontology-design",
               title: "결정에서 거꾸로 설계한다",
               summary: "결정 문장과 역량 질문에서 개체를 뽑고, 키와 시간과 이력을 정하기",
               requires: ["ontology-walkthrough"],
-              source: list(["ontology-design-from-decisions", "ontology-identifiers-time-history"]),
+              source: list(["ontology-design-from-decisions", "ontology-identifiers-time-history"], ["ontology-schema-evolution-and-failures"]),
             },
             {
               id: "ontology-lift",
@@ -1302,6 +1317,13 @@ export const AI_BOOK: CategoryBook = {
               summary: "원 시스템에 되쓰는 순서, 실패 처리, 권한",
               requires: ["ontology-design"],
               source: list(["ontology-actions-writeback-permissions"]),
+            },
+            {
+              id: "ontology-agent-tools",
+              title: "에이전트에게 쥐여 준다",
+              summary: "표 대신 객체와 행위를 도구로 노출할 때 정할 것과 자유 SQL이 틀리는 모습",
+              requires: ["ontology-actions"],
+              source: list(["ontology-as-agent-tools"]),
             },
           ],
         },
@@ -1324,6 +1346,13 @@ export const AI_BOOK: CategoryBook = {
               requires: ["field-role", "ontology-walkthrough"],
               source: list(["field-project-twelve-weeks"]),
             },
+            {
+              id: "field-data",
+              title: "낯선 회사의 데이터를 읽는다",
+              summary: "한 행이 무엇인지부터 믿을 열의 조건까지, 접근과 보안을 협상하는 순서",
+              requires: ["field-twelve-weeks"],
+              source: list(["field-data-discovery-and-access"]),
+            },
           ],
         },
         {
@@ -1345,7 +1374,7 @@ export const AI_BOOK: CategoryBook = {
                 "pruning",
                 "knowledge-distillation",
                 "compression-pipeline",
-              ]),
+              ], { cases: ["sub-4bit-quantization"] }),
             },
             {
               id: "from-scratch",

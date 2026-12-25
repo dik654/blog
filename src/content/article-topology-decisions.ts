@@ -5503,6 +5503,114 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·그림·연습문제가 230만 × 5MB ≈ 11.5TB(14TB와 불일치), 33% → 95%(62%p, 약 2.9배), 63.3% → 78.3%, 17명 중 4명을 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/llm-efficiency-map": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "줄어드는 세 숫자, 이득의 네 곳, 한 줄 장부, 주장 거르기가 모두 '이 수단이 무엇을 줄이는가'라는 하나의 질문에서 이어지는 지도 글이라 나누지 않는다. 수단 하나하나의 동작은 링크한 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 140GB·6GB·140,000GB·24,000GB·약 5.8배·약 23,333토큰, 성공률 보정 약 4.5배를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/on-device-llm-constraints": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "읽기 대역폭 상한, NPU의 엇갈린 측정, 열과 전력, 공급자 속도 표기의 조건이 모두 같은 질문(폰에서 모델이 왜 기대만큼 안 나오나)과 같은 숫자 0.84GB·60GB/s에서 이어져 나누면 상한식을 다시 세워야 한다. 서버 쪽 식과 소형 모델 구조는 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 0.84GB, 71·47·38토큰/초, 실측 23.0과 49%, 메모리 비 1.82와 속도 비 1.75, 연산 몫 0.31, 에너지 0.259J와 0.29J 미만, 8.4GB·36%·58%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/total-vs-active-parameters": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "총량을 키우되 활성량을 묶는 세 길(전문가 풀, 가속기 밖 표, 입력·출력 비대칭)이 모두 같은 두 장부(메모리와 토큰당 계산)와 같은 설정 숫자에서 이어져 나누면 장부를 다시 세워야 한다. 라우터·부하 균형·통신·해시 임베딩 방식은 기존 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 6,291,456과 402,653,184와 50,331,648, 44,040,192와 656,463,101,952, 670.9B와 36.5B와 13.5B, 4,096바이트와 17,694,720바이트와 4,320배, 8.16×10¹⁴와 1.616×10¹⁵와 50.5%, 64%를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/looped-depth-and-recursive-models": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "구조, 장부, 바퀴 선택, 퍼즐 모델 검증이 한 질문(같은 층을 다시 지나가면 무엇이 달라지나)에서 같은 숫자로 이어져 나누면 장부를 두 번 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 78층 저장 대 106번 통과, 0.736과 1.359, 134와 162, 41·32·2퍼센트를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/matrix-orthogonal-optimizers": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "직교화의 뜻, 한 걸음 계산, 쓰는 조정, 이득 논쟁이 한 질문(AdamW를 바꾸면 얼마나 얻나)에서 같은 작은 행렬과 같은 조건으로 이어져 나누면 논쟁의 근거가 계산과 떨어진다.",
+    sharedGate:
+      "본문·장면·연습문제가 특잇값 3.351과 0.149, 부호 행렬 2와 0, 0.80과 0.70, 0.2 × √max, 2.0퍼센트, 1.52배→1.03배(Muon 안의 비교)를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/capability-price-and-benchmark-saturation": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "같은 점수의 값이 무엇의 값인지와 그 점수를 믿을 수 있는지가 한 질문(가격 추세를 예산에 써도 되나)으로 이어져 나누면 같은 사례를 다시 세워야 한다. 평가의 일반 기준과 과제당 비용 식은 각각 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 12.7배·9.5배·32배, 로그 0.07과 0.51(6.8퍼센트와 약 40퍼센트), 0.034와 0.0128달러(2.66배), 71.4·72.2·66.2, 138·82문항·16.4퍼센트·83.6, 9,320·6,000·787달러를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/sub-4bit-quantization": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "들어가는 바이트, 같은 행의 격자 오차, 재학습의 이동량, 삼진 내적, 속도 하한이 한 질문(4비트 아래로 내려가면 무엇을 얻고 무엇을 잃나)에서 같은 27B 모델과 같은 네 값 행으로 이어져 나누면 사례를 다시 세워야 한다. 4비트 형식과 학습 절차는 다른 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 2.125비트·7.17GB·5.35GB·5.40GB, 오차 0.00015·0.0074(약 49배)·0.0343(약 228배), 정수 합 7과 출력 0.875, 3B 점수 65.4·64.5·63.2·61.9와 1B 61.0 대 600M 59.2, 6.5배·2.2배·12.4배, 76ms와 36ms, 점수 손실 3.5·1.4·0.7을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-four-traditions": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "같은 주문 라인 하나를 네 방식으로 적어 비교하는 한 흐름이라 나누면 비교의 기준 라인을 다시 세워야 한다. 편집 병합과 되쓰기는 행위 글이, 추론과 검증은 별도 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 트리플 4개와 6개가 합쳐 8개, 약속 납기 둘과 SHACL 위반, PO-7791에서 PO-7790 한 칸과 PO-7731 두 칸, 쪼갠 할당의 80 대 40, 수량 40·약속 1월 15일을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/owl-inference-shacl-validation-sparql": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "같은 필수 규칙을 두 표준에 적어 돌리는 한 실험에서 domain, 열린 세계, SHACL 보고서, SPARQL의 역할, 추론 앞뒤 검사가 모두 같은 데이터(SO-1099_1, PO-7731)로 이어져 나누면 사례를 다시 세워야 한다. 스키마 변경은 다음 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 SO-1099_1의 OWL 통과와 SHACL 위반 한 건, PO-7731의 추론 전 통과와 추론 후 위반, 합치기 전 ['o2']와 합친 뒤 ['o1', 'o2'], 할당 합 50과 트리플 4개 대 6개를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-schema-evolution-and-failures": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "리드타임이 영업일로 바뀌는 한 변경에서 세 종류 구분, 저장소별 반응, 안전장치 범위, 회귀 시험, 백필 순서가 같은 데이터로 이어지고, 열두 가지 실패는 그 변경 비용을 낮추는 설계의 연장이라 나누면 사례를 다시 세워야 한다.",
+    sharedGate:
+      "본문·장면·연습문제가 리드타임 7일의 영업일 해석(01-14 입고, 01-16 도착, 140,000원), 옛 이름 질의의 []·Binder 오류·no such column, 구간 단가 두 행(140,000원·100,000원), 필수 검사 위반 3건, 회귀 시험 [1] 모두 PASS·[2] Q4 FAIL·[3] 모두 PASS를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/ontology-as-agent-tools": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "자유 SQL의 실패, 도구 셋, 권한 부분집합, 제안만 여는 구성, 평가 묶음이 Q3 한 질문의 호출 기록 위에서 이어져 나누면 같은 사례를 다시 세워야 한다. 도구 정의·MCP 규약·승인 원리는 3권 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 SO-1042/2 15일 지연, Q3 후보 S-311(7일, 18,500원)과 S-203(20일, 15,000원), S-402 심사 중, 140,000원, 한도 100,000원을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/field-data-discovery-and-access": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "같은 두 추출 파일을 낟알에서 믿을 열 판정까지 한 숫자 묶음으로 이어 가고, 접근·보안은 같은 요청서의 열 목록으로 이어지므로 나누면 표를 다시 세워야 한다. 정규화 규칙과 12주 일정은 이웃 글이 소유한다.",
+    sharedGate:
+      "본문·장면·연습문제가 1,500행·번호 1,476(24개 겹침), 1,407/1,500=93.8%와 977/1,990=49.1%, eta 9999-12-31 83행(5.5%)·라인 78개, 갱신 흔적 53/1,500=3.5%(상태 변경 24), 다섯 건 4/5 일치를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -6291,4 +6399,16 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/tokenizer-adaptation-practice": "cff2ecd7730f1bab",
   "gpu/dc-floor-load-structure": "f6184f3c34119e0e",
   "gpu/dc-liquid-cooling-building-retrofit": "12dde9a6ecb57519",
+  "ai/capability-price-and-benchmark-saturation": "2ec195c44d261a43",
+  "ai/field-data-discovery-and-access": "2ccaa4d890159e31",
+  "ai/llm-efficiency-map": "31d799f449d20177",
+  "ai/looped-depth-and-recursive-models": "951e75cf89c0f775",
+  "ai/matrix-orthogonal-optimizers": "9521c90f3ee45efa",
+  "ai/on-device-llm-constraints": "53b9f678e1c8544f",
+  "ai/ontology-as-agent-tools": "46847eb0662e00ad",
+  "ai/ontology-four-traditions": "de9f23a666116502",
+  "ai/ontology-schema-evolution-and-failures": "117d36b395586857",
+  "ai/owl-inference-shacl-validation-sparql": "84aba4f06def0a3d",
+  "ai/sub-4bit-quantization": "ea029eaed2bdc41f",
+  "ai/total-vs-active-parameters": "9046ebdbfe7baf30",
 };

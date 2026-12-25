@@ -226,6 +226,7 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
         articles: [
           reference("sglang-runtime-anatomy"),
           reference("llama-cpp-local-inference"),
+          reference("on-device-llm-constraints"),
           reference("tensorrt-llm-kv-cache-and-kernels"),
           reference("inference-engine-design-axes"),
           reference("qwen36-hybrid-architecture"),
@@ -348,12 +349,16 @@ export const SUBCATEGORY_READING_STAGES: Readonly<
           ),
           branch("moe-routing-and-load-balancing"),
           branch("sparse-autoencoder"),
+          branch("llm-efficiency-map"),
           backbone(
             "thinking-tokens-and-effort",
             "생각 토큰과 노력 설정이 응답 시간과 청구서를 어떻게 바꾸는지입니다.",
           ),
           branch("cost-per-solved-task"),
           branch("small-language-model-design"),
+          branch("total-vs-active-parameters"),
+          branch("looped-depth-and-recursive-models"),
+          branch("capability-price-and-benchmark-saturation"),
         ],
       },
       {

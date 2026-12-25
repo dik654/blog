@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "note": "이 파일은 전수 개편의 작업 목록입니다. 실제 import closure 안의 전용 viz 파일과 inline SVG·canvas, 코드 발췌, 외부 근거를 서로 나눠 셉니다. 각 신호는 검토 우선순위를 정할 뿐 설명 품질이나 애니메이션 필요 여부를 자동 판정하지 않습니다.",
   "summary": {
-    "publicArticles": 1121,
+    "publicArticles": 1133,
     "architectureCandidates": 183,
-    "dedicatedVisuals": 1121,
+    "dedicatedVisuals": 1133,
     "inlineVisuals": 892,
-    "customVisuals": 1121,
+    "customVisuals": 1133,
     "animatedMechanisms": 1037,
     "architectureWithoutAnimation": 10,
     "recursiveLocators": 383,
@@ -686,6 +686,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": false,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/capability-price-and-benchmark-saturation",
+      "publicPath": "cs/ai/capability-price-and-benchmark-saturation",
+      "title": "같은 점수는 얼마나 싸졌나, 그 점수는 믿을 만한가",
+      "sourcePath": "src/pages/articles/ai/capability-price-and-benchmark-saturation.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/catboost-ordered-learning",
@@ -2256,6 +2272,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/field-data-discovery-and-access",
+      "publicPath": "cs/ai/field-data-discovery-and-access",
+      "title": "낯선 회사의 데이터를 일주일 안에 읽는 법: 프로파일링 순서, 믿을 열, 접근과 보안",
+      "sourcePath": "src/pages/articles/ai/field-data-discovery-and-access.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/field-project-twelve-weeks",
       "publicPath": "cs/ai/field-project-twelve-weeks",
       "title": "현장 프로젝트 12주: 첫 방문에서 인수인계까지, 주마다 남기는 것",
@@ -3504,6 +3536,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/llm-efficiency-map",
+      "publicPath": "cs/ai/llm-efficiency-map",
+      "title": "작게·빠르게·똑똑하게: 이득이 나오는 네 곳",
+      "sourcePath": "src/pages/articles/ai/llm-efficiency-map.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/llm-evaluation-criteria-and-methods",
       "publicPath": "cs/ai/llm-evaluation-criteria-and-methods",
       "title": "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉩니다",
@@ -3662,6 +3710,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/looped-depth-and-recursive-models",
+      "publicPath": "cs/ai/looped-depth-and-recursive-models",
+      "title": "같은 층을 다시 지나간다: 루프 구조와 재귀 추론 모델",
+      "sourcePath": "src/pages/articles/ai/looped-depth-and-recursive-models.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/lora-finetuning",
@@ -4030,6 +4094,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/matrix-orthogonal-optimizers",
+      "publicPath": "cs/ai/matrix-orthogonal-optimizers",
+      "title": "AdamW 다음: 갱신을 직교화하는 옵티마이저와 그 이득 논쟁",
+      "sourcePath": "src/pages/articles/ai/matrix-orthogonal-optimizers.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/mcp-primitives",
@@ -4560,6 +4640,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/on-device-llm-constraints",
+      "publicPath": "cs/ai/on-device-llm-constraints",
+      "title": "주머니 속 모델: 메모리 대역폭, 발열, 그리고 NPU",
+      "sourcePath": "src/pages/articles/ai/on-device-llm-constraints.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/on-policy-distillation",
       "publicPath": "cs/ai/on-policy-distillation",
       "title": "On-Policy Distillation: Student Prefix에서 Teacher Feedback까지",
@@ -4640,6 +4736,22 @@
       "reviewPriority": "verify-static-visual"
     },
     {
+      "route": "ai/ontology-as-agent-tools",
+      "publicPath": "cs/ai/ontology-as-agent-tools",
+      "title": "에이전트에게 표 대신 객체와 행위를 준다: 도구 노출, 권한 상속, 질의가 틀리는 모습",
+      "sourcePath": "src/pages/articles/ai/ontology-as-agent-tools.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/ontology-design-from-decisions",
       "publicPath": "cs/ai/ontology-design-from-decisions",
       "title": "온톨로지는 개체가 아니라 결정에서 시작한다: 역량 질문에서 개체·관계까지",
@@ -4656,10 +4768,42 @@
       "reviewPriority": "verify-static-visual"
     },
     {
+      "route": "ai/ontology-four-traditions",
+      "publicPath": "cs/ai/ontology-four-traditions",
+      "title": "\"온톨로지\"라는 말이 가리키는 네 가지: 트리플, 속성 그래프, 업무 객체, 지표 정의",
+      "sourcePath": "src/pages/articles/ai/ontology-four-traditions.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/ontology-identifiers-time-history",
       "publicPath": "cs/ai/ontology-identifiers-time-history",
       "title": "키가 흔들리면 전부 흔들린다: 식별자, 시간 두 축, 이력을 두는 자리",
       "sourcePath": "src/pages/articles/ai/ontology-identifiers-time-history.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/ontology-schema-evolution-and-failures",
+      "publicPath": "cs/ai/ontology-schema-evolution-and-failures",
+      "title": "속성 하나를 더했을 뿐인데: 스키마 변경이 깨뜨리는 것과 흔한 실패 열두 가지",
+      "sourcePath": "src/pages/articles/ai/ontology-schema-evolution-and-failures.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
@@ -4750,6 +4894,22 @@
       "hasCodeEvidence": false,
       "hasSourceCitation": true,
       "reviewPriority": "verify-motion-semantics"
+    },
+    {
+      "route": "ai/owl-inference-shacl-validation-sparql",
+      "publicPath": "cs/ai/owl-inference-shacl-validation-sparql",
+      "title": "OWL은 추론하고 SHACL은 검사한다: 같은 규칙을 두 표준에 적으면 생기는 일",
+      "sourcePath": "src/pages/articles/ai/owl-inference-shacl-validation-sparql.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
     },
     {
       "route": "ai/own-vs-rent-inference-capacity",
@@ -6096,6 +6256,22 @@
       "reviewPriority": "verify-motion-semantics"
     },
     {
+      "route": "ai/sub-4bit-quantization",
+      "publicPath": "cs/ai/sub-4bit-quantization",
+      "title": "4비트 아래: 2비트·삼진 가중치와 품질 절벽",
+      "sourcePath": "src/pages/articles/ai/sub-4bit-quantization.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
       "route": "ai/subword-static-embeddings",
       "publicPath": "cs/ai/subword-static-embeddings",
       "title": "fastText 부분 문자열 임베딩: 처음 보는 단어를 철자 조각으로 계산하기",
@@ -6348,6 +6524,22 @@
       "hasAnimatedMechanism": false,
       "hasRecursiveLocator": false,
       "hasCodeEvidence": true,
+      "hasSourceCitation": false,
+      "reviewPriority": "verify-static-visual"
+    },
+    {
+      "route": "ai/total-vs-active-parameters",
+      "publicPath": "cs/ai/total-vs-active-parameters",
+      "title": "총량은 키우고 활성량은 묶는다: 전문가 풀, 가속기 밖 표, 입력·출력 비대칭",
+      "sourcePath": "src/pages/articles/ai/total-vs-active-parameters.tsx",
+      "locationMap": "global:ArticleOnboarding",
+      "architectureCandidate": false,
+      "hasDedicatedVisual": true,
+      "hasInlineVisual": false,
+      "hasCustomVisual": true,
+      "hasAnimatedMechanism": false,
+      "hasRecursiveLocator": false,
+      "hasCodeEvidence": false,
       "hasSourceCitation": false,
       "reviewPriority": "verify-static-visual"
     },
