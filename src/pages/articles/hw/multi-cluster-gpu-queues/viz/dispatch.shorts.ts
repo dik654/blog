@@ -22,7 +22,7 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "구성",
-      title: "관리 클러스터 하나가 작업 클러스터들을 잇습니다",
+      title: "관리 클러스터 하나가 작업 클러스터들을 잇는다",
       subtitle: "빈 GPU는 A 16, B 28, C 8",
       diagram: {
         nodes: [USER("Job을 냄"), MANAGER("연결을 유지"), WA("빈 GPU 16"), WB("빈 GPU 28"), WC("빈 GPU 8")],
@@ -33,14 +33,14 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["manager"],
       },
-      takeaway: "**관리 클러스터**가 작업 클러스터 셋을 잇습니다",
-      narration: "사용자는 관리 클러스터 하나에만 Job을 냅니다. 관리 클러스터가 작업 A, 작업 B, 작업 C와 연결을 유지합니다.",
+      takeaway: "**관리 클러스터**가 작업 클러스터 셋을 잇는다",
+      narration: "사용자는 관리 클러스터 하나에만 Job을 낸다. 관리 클러스터는 작업 A, 작업 B, 작업 C와의 연결을 유지한다.",
       mentions: ["사용자", "관리 클러스터", "작업 A", "작업 B", "작업 C"],
     },
     {
       label: "제출",
-      title: "Job이 관리 클러스터의 대기열에 들어옵니다",
-      subtitle: "24 GPU가 필요합니다",
+      title: "Job이 관리 클러스터의 대기열에 들어온다",
+      subtitle: "24 GPU가 필요하다",
       diagram: {
         nodes: [USER("Job 24장"), MANAGER("할당량 예약", "accent"), WA("빈 GPU 16"), WB("빈 GPU 28"), WC("빈 GPU 8")],
         edges: [
@@ -52,14 +52,14 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "user", to: "manager", kind: "payload" }],
         highlight: ["manager"],
       },
-      takeaway: "관리 클러스터가 먼저 **할당량을 예약**합니다",
-      narration: "사용자가 Job을 내면 관리 클러스터가 먼저 할당량을 예약하고, 어느 작업 클러스터로 보낼지는 그다음에 정합니다.",
+      takeaway: "관리 클러스터가 먼저 **할당량을 예약**한다",
+      narration: "사용자가 Job을 내면 관리 클러스터가 먼저 할당량을 예약하고, 어느 작업 클러스터로 보낼지는 그다음에 정한다.",
       mentions: ["사용자", "관리 클러스터", "할당량"],
     },
     {
       label: "복사",
-      title: "대기 요청의 복사본을 작업 클러스터마다 보냅니다",
-      subtitle: "Job이 아니라 대기 요청입니다",
+      title: "대기 요청의 복사본을 작업 클러스터마다 보낸다",
+      subtitle: "Job이 아니라 대기 요청이다",
       diagram: {
         nodes: [USER("Job 24장", "muted"), MANAGER("복사본을 보냄", "accent"), WA("복사본 대기"), WB("복사본 대기"), WC("복사본 대기")],
         edges: [
@@ -74,14 +74,14 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["manager"],
       },
-      takeaway: "**복사본**만 보내고 Pod는 아직 없습니다",
-      narration: "관리 클러스터가 대기 요청의 복사본을 작업 A, 작업 B, 작업 C에 보냅니다. 아직 어느 곳에도 Pod가 뜨지 않습니다.",
+      takeaway: "**복사본**만 보내고 Pod는 아직 없다",
+      narration: "관리 클러스터는 대기 요청의 복사본을 작업 A, 작업 B, 작업 C에 보낸다. 아직 어느 곳에도 Pod는 뜨지 않았다.",
       mentions: ["관리 클러스터", "복사본", "작업 A", "작업 B", "작업 C"],
     },
     {
       label: "수락",
-      title: "자리가 있는 클러스터가 먼저 받아들입니다",
-      subtitle: "B는 28 ≥ 24, A와 C는 모자랍니다",
+      title: "자리가 있는 클러스터가 먼저 받아들인다",
+      subtitle: "B는 28 ≥ 24, A와 C는 모자란다",
       diagram: {
         nodes: [USER("Job 24장", "muted"), MANAGER("수락을 기다림"), WA("16 < 24", "muted"), WB("24장 수락", "accent"), WC("8 < 24", "muted")],
         edges: [
@@ -92,14 +92,14 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "wb", to: "manager", kind: "request" }],
         highlight: ["wb"],
       },
-      takeaway: "**먼저 수락**한 B가 이깁니다",
-      narration: "작업 B만 24장을 한 번에 줄 수 있어 먼저 수락하고 관리 클러스터에 알립니다. 작업 A와 작업 C는 자리가 모자랍니다.",
+      takeaway: "**먼저 수락**한 B가 이긴다",
+      narration: "24장을 한 번에 줄 수 있는 곳은 작업 B뿐이라, 작업 B가 먼저 수락하고 관리 클러스터에 알린다. 작업 A와 작업 C는 자리가 모자란다.",
       mentions: ["작업 B", "관리 클러스터", "작업 A", "작업 C"],
     },
     {
       label: "삭제",
-      title: "이긴 클러스터가 정해지면 나머지 복사본을 지웁니다",
-      subtitle: "B의 이름이 기록됩니다",
+      title: "이긴 클러스터가 정해지면 나머지 복사본을 지운다",
+      subtitle: "B의 이름이 기록된다",
       diagram: {
         nodes: [USER("Job 24장", "muted"), MANAGER("B로 확정", "accent"), WA("복사본 삭제", "warn"), WB("24장 수락", "accent"), WC("복사본 삭제", "warn")],
         edges: [
@@ -113,14 +113,14 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["wa", "wc"],
       },
-      takeaway: "진 쪽 **복사본**은 지워집니다",
-      narration: "관리 클러스터가 이긴 곳으로 작업 B를 기록하고 작업 A와 작업 C의 복사본을 삭제합니다.",
+      takeaway: "진 쪽 **복사본**은 지워진다",
+      narration: "관리 클러스터는 이긴 곳으로 작업 B를 기록하고, 작업 A와 작업 C의 복사본을 삭제한다.",
       mentions: ["관리 클러스터", "작업 B", "작업 A", "작업 C", "복사본"],
     },
     {
       label: "실행",
-      title: "이긴 클러스터에만 Job이 만들어져 돕니다",
-      subtitle: "상태는 관리 클러스터로 되돌아옵니다",
+      title: "이긴 클러스터에만 Job이 만들어져 돈다",
+      subtitle: "상태는 관리 클러스터로 되돌아온다",
       diagram: {
         nodes: [USER("진행을 봄", "base"), MANAGER("상태를 맞춤"), WA("복사본 삭제", "muted"), WB("Job 실행", "accent"), WC("복사본 삭제", "muted")],
         edges: [
@@ -132,8 +132,8 @@ export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["wb"],
       },
-      takeaway: "**Job**은 B에서만 돌고 상태가 되돌아옵니다",
-      narration: "관리 클러스터가 작업 B에만 Job을 만들고, 작업 B의 진행 상태를 관리 클러스터가 받아 맞춥니다. 사용자는 관리 클러스터에서 진행을 봅니다.",
+      takeaway: "**Job**은 B에서만 돌고 상태가 되돌아온다",
+      narration: "관리 클러스터는 작업 B에만 Job을 만들고, 작업 B의 진행 상태를 받아 맞춘다. 사용자는 관리 클러스터에서 진행을 본다.",
       mentions: ["관리 클러스터", "작업 B", "Job", "사용자"],
     },
   ],

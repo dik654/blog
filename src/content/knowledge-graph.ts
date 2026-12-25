@@ -4615,7 +4615,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent tool-call round trip",
     definition:
-      "모델이 다음 도구와 인자를 만들고 실행 결과를 다시 창으로 받아 다음 판단을 하는 한 번의 순환입니다. 직접 호출에서는 결과가 요청마다 모델을 지나고 기록에 남아 이후 요청에도 실리므로, 큰 결과 하나가 읽히는 통과와 다음 호출의 인자로 다시 적히는 통과를 합쳐 모델 경계를 여러 번 지납니다.",
+      "모델이 다음 도구와 인자를 만들고 실행 결과를 다시 창으로 받아 다음 판단을 하는 한 번의 순환이다. 직접 호출에서는 결과가 요청마다 모델을 지나고 기록에 남아 이후 요청에도 실리므로, 큰 결과 하나가 읽히는 통과와 다음 호출의 인자로 다시 적히는 통과가 합쳐져 모델 경계를 여러 번 지난다.",
     canonicalHref: "/cs/ai/agent-code-mode#result-passes",
   },
   "code-mode-program-ir": {
@@ -4624,7 +4624,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Code Mode program as intermediate representation",
     definition:
-      "여러 도구 호출·변수·반복·분기를 JSON 호출의 연속 대신 실행 환경이 돌릴 짧은 프로그램 하나로 표현하는 방식입니다. 프로그램이 도구를 부르는 동안 결과는 모델이 아니라 실행 환경에 있고, 모델은 프로그램의 최종 출력만 받습니다. 제공사마다 언어(Python, JavaScript)와 허용 표시(allowed_callers)가 다릅니다.",
+      "여러 도구 호출·변수·반복·분기를 JSON 호출의 연속 대신, 실행 환경이 돌릴 짧은 프로그램 하나로 표현하는 방식이다. 프로그램이 도구를 부르는 동안 결과는 모델이 아니라 실행 환경에 있고, 모델은 프로그램의 최종 출력만 받는다. 제공사마다 언어(Python, JavaScript)와 허용 표시(allowed_callers)가 다르다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "tool-discovery-schema-loading": {
@@ -4633,7 +4633,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Tool discovery · selective schema loading",
     definition:
-      "정의 전부를 창에 올리지 않고 defer_loading으로 표시한 도구를 검색 도구가 찾을 때만 창에 싣는 방법입니다. 요청에는 모든 정의가 실려 가지만 창에는 항상 두는 도구와 검색 도구, 찾은 몇 개만 들어오고, 찾은 정의는 대화 기록에 붙어 앞부분과 캐시를 건드리지 않습니다.",
+      "정의 전부를 창에 올리지 않고, defer_loading으로 표시한 도구를 검색 도구가 찾을 때만 창에 싣는 방법이다. 요청에는 모든 정의가 실려 가지만 창에는 항상 두는 도구와 검색 도구, 찾은 몇 개만 들어오고, 찾은 정의는 대화 기록에 붙어 앞부분과 캐시를 건드리지 않는다.",
     canonicalHref: "/cs/ai/agent-code-mode#tool-discovery",
   },
   "sandbox-local-intermediate-data": {
@@ -4642,7 +4642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Sandbox-local intermediate data",
     definition:
-      "도구가 돌려준 많은 행·파일·응답을 모델의 창으로 보내지 않고 실행 환경 안에서 걸러 집계한 뒤 요약만 돌려주는 데이터 경계입니다. 1만 행 100,000 token이 환경 안에 남고 모델은 요약 150 token만 읽는 것이 사례의 예입니다.",
+      "도구가 돌려준 많은 행·파일·응답을 모델의 창으로 보내지 않고, 실행 환경 안에서 걸러 집계한 뒤 요약만 돌려주는 데이터 경계이다. 1만 행 100,000 token이 환경 안에 남고 모델은 요약 150 token만 읽는 것이 사례의 예이다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "code-mode-token-cost-boundary": {
@@ -4651,7 +4651,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Code Mode token-cost boundary",
     definition:
-      "프로그램을 쓰는 token과 재시도, 요약 결과를 더한 값을 직접 호출에서 모델 경계를 지나는 결과·인자 token과 견주어 프로그램이 이득인 조건을 정하는 비용 경계입니다. 결과가 크고 걸러 쓸 때 이득이고, 호출이 한두 번이거나 결과가 작으면 이득이 없습니다. 실행 요금과 지연은 별도입니다.",
+      "프로그램을 쓰는 token과 재시도, 요약 결과를 더한 값을, 직접 호출에서 모델 경계를 지나는 결과·인자 token과 견주어 프로그램이 이득인 조건을 정하는 비용 경계이다. 결과가 크고 걸러 쓸 때는 이득이고, 호출이 한두 번이거나 결과가 작으면 이득이 없다. 실행 요금과 지연은 별도로 따져야 한다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-cost",
   },
   "deterministic-runtime-control-flow": {
@@ -4696,7 +4696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Direct tool loop · Code Mode decision boundary",
     definition:
-      "도구의 수·정의 크기·결과 크기·매 결과 뒤의 판단 필요·쓰기와 승인 여부를 비교해 전부 싣고 직접 호출, 검색으로 싣기, 도구에 필터 달기, 프로그램 호출, 직접 호출과 승인 중에서 고르는 기준입니다.",
+      "도구의 수·정의 크기·결과 크기·매 결과 뒤의 판단 필요·쓰기와 승인 여부를 비교해, 전부 싣고 직접 호출, 검색으로 싣기, 도구에 필터 달기, 프로그램 호출, 직접 호출과 승인 중에서 고르는 기준이다.",
     canonicalHref: "/cs/ai/agent-code-mode#decision",
   },
   "llm-harness-system-boundary": {
@@ -4813,7 +4813,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LLM inference context state",
     definition:
-      "한 번의 generation에서 model이 실제로 읽는 system instruction·tool definition·message/tool result 이력과 그 요청의 출력이 차지하는 token 집합이며, model weight나 외부 저장소 자체와 구분됩니다. 에이전트 루프에서는 매 요청에 이 전부를 다시 보냅니다.",
+      "한 번의 generation에서 model이 실제로 읽는 system instruction·tool definition·message/tool result 이력과 그 요청의 출력이 차지하는 token 집합이다. model weight나 외부 저장소 자체와는 구분된다. 에이전트 루프에서는 매 요청에 이 전부를 다시 보낸다.",
     canonicalHref: "/cs/ai/context-engineering#black-box",
   },
   "context-curation-lifecycle": {
@@ -4822,7 +4822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Context selection · injection · compaction · isolation",
     definition:
-      "가능한 정보 전체에서 현재 run에 필요한 항목을 고르고, source와 우선순위를 보존해 주입하며, 오래된 상태를 지우거나 요약하거나 다른 창에 맡겨 덜어 내고, 서로 오염되면 안 되는 범위를 격리하는 lifecycle입니다.",
+      "가능한 정보 전체에서 현재 run에 필요한 항목을 고르고, source와 우선순위를 보존해 주입하며, 오래된 상태를 지우거나 요약하거나 다른 창에 맡겨 덜어 내고, 서로 오염되면 안 되는 범위를 격리하는 lifecycle이다.",
     canonicalHref: "/cs/ai/context-engineering#curation",
   },
   "instruction-data-enforcement-boundary": {
@@ -4849,7 +4849,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Working state · long-term memory boundary",
     definition:
-      "현재 goal·plan·recent evidence처럼 run 종료와 함께 폐기할 상태와 여러 session에서 재사용할 동의된 사실·preference·procedure를 수명·source·삭제 정책으로 분리하는 경계입니다.",
+      "현재 목표·계획·최근 근거처럼 실행이 끝나면 버릴 상태와, 여러 세션에서 다시 쓸 동의된 사실·선호·절차를 수명·출처·삭제 정책으로 나누는 경계이다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#memo",
   },
   "context-compaction-fidelity": {
@@ -4858,7 +4858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Context compaction state fidelity",
     definition:
-      "긴 history를 줄인 뒤에도 현재 objective·결정 이유·unresolved issue·artifact identity·next action처럼 이후 행동을 바꾸는 상태가 보존되는지 원 trace와 replay로 확인하는 계약입니다.",
+      "긴 history를 줄인 뒤에도 현재 objective·결정 이유·unresolved issue·artifact identity·next action처럼 이후 행동을 바꾸는 상태가 보존되는지 원 trace와 replay로 확인하는 계약이다.",
     canonicalHref: "/cs/ai/context-engineering#what-compaction-loses",
   },
   "context-token-budget-allocation": {
@@ -4894,7 +4894,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent state · action · observation loop",
     definition:
-      "Model이 현재 observable state에서 action을 제안하고 runtime이 실행한 typed observation으로 state를 갱신해 다음 decision을 만드는 반복 실행 단위입니다.",
+      "모델이 현재 관찰 가능한 상태에서 행동을 제안(proposal)하면 런타임이 실행하고, 그 결과를 정해진 형식(typed)의 관찰(observation)로 만들어 상태를 갱신하며 다음 결정으로 넘어가는 반복 실행 단위다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#overview",
   },
   "typed-tool-observation-contract": {
@@ -4903,7 +4903,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Typed tool observation contract",
     definition:
-      "Tool 결과에 success/error·payload schema·source·timestamp·truncation·effect receipt를 명시해 다음 decision이 실패와 빈 결과를 구분하게 하는 관찰 계약입니다.",
+      "도구 결과에 성공·오류 표시, 내용 구조, 출처, 시각, 잘림 여부, 실행 영수증을 밝혀 두어 다음 결정이 실패와 빈 결과를 구분하게 하는 관찰 계약이다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#observation-contract",
   },
   "agent-exit-state-machine": {
@@ -4912,7 +4912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent exit-state machine",
     definition:
-      "Verifier pass·budget exhaustion·repeated action·fatal tool error·approval wait·human escalation을 서로 다른 terminal state로 두어 model의 완료 주장만으로 loop를 끝내지 않는 계약입니다.",
+      "검증 통과, 예산 소진, 같은 행동의 반복, 치명적 도구 오류, 승인 대기, 사람에게 넘김을 서로 다른 종료 상태로 두어 모델의 완료 주장만으로 루프를 끝내지 않는 계약이다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#exit-states",
   },
   "agent-framework-runtime-boundary": {
@@ -26816,7 +26816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Code-as-action paradigm · program synthesis",
     aliases: ["Code-as-Action", "CodeAct", "Program Synthesis"],
     definition:
-      "모델이 도구 하나를 고르는 대신 여러 도구 호출과 제어 흐름을 담은 실행 가능한 프로그램을 통째로 만드는 action 표현 방식입니다. 이 글에서는 제공사의 programmatic tool calling이 그 구현으로, 프로그램이 틀리면 오류를 읽고 다시 써야 하므로 재시도 비용이 따릅니다.",
+      "모델이 도구 하나를 고르는 대신 여러 도구 호출과 제어 흐름을 담은 실행 가능한 프로그램을 통째로 만드는 action 표현 방식이다. 이 글에서는 제공사의 programmatic tool calling이 그 구현인데, 프로그램이 틀리면 오류를 읽고 다시 써야 하므로 재시도 비용이 따른다.",
     canonicalHref: "/cs/ai/agent-code-mode#code-mode-definition",
   },
   "sandbox-allowlisted-api-surface": {
@@ -26866,7 +26866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool calling lifecycle",
     aliases: ["Tool Calling", "Function Calling"],
     definition:
-      "도구 정의(이름·설명·스키마)를 모델에 보내면 모델이 도구와 인자를 제안하고, 실행 환경이 형식·권한을 확인한 뒤 실행해 원 호출 식별자에 연결한 결과를 다음 판단으로 돌려주는 과정입니다. 내 앱이 실행하는 도구와 제공자 서버가 실행하는 도구를 구분합니다.",
+      "도구 정의(이름·설명·스키마)를 모델에 보내면 모델이 도구와 인자를 제안하고, 실행 환경이 형식과 권한을 확인한 뒤 실행해 원 호출 식별자에 연결한 결과를 다음 판단으로 돌려주는 과정이다. 내 앱이 실행하는 도구와 제공자 서버가 실행하는 도구를 구분한다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#black-box",
   },
   "tool-selection-and-routing": {
@@ -26876,7 +26876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool selection · routing · dynamic loading",
     aliases: ["Tool Selection", "Tool Routing", "Dynamic Tool Loading"],
     definition:
-      "여러 후보 도구 중 현재 요청에 맞는 것을 이름·설명으로 고르는 selection, 그 이름을 실제 핸들러에 잇는 routing, 도구가 많을 때 정의 전체 대신 필요한 것만 불러오는 dynamic loading을 묶은 방법입니다. 실행은 내 앱·제공사 스키마를 쓰는 내 앱·제공사 서버 세 자리 중 한 곳에서 일어납니다.",
+      "여러 후보 도구 중 현재 요청에 맞는 것을 이름·설명으로 고르는 선택, 그 이름을 실제 핸들러에 잇는 라우팅, 도구가 많을 때 정의 전체 대신 필요한 것만 불러오는 동적 로딩을 묶은 방법이다. 실행은 내 앱, 스키마만 제공사가 정하고 내 앱이 실행하는 도구, 제공사 서버라는 세 자리 중 한 곳에서 일어난다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#selection-and-routing",
   },
   "tool-argument-generation-and-invocation": {
@@ -26886,7 +26886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool argument generation · invocation",
     aliases: ["Tool Argument Generation", "Tool Invocation"],
     definition:
-      "모델이 스키마에 맞춰 인자를 제안하는 단계와 허용된 요청을 실제 함수에 적용하는 단계를 구분합니다. strict를 켜면 입력의 모양과 도구 이름은 보장되지만 값의 사실성·사용자 의도·권한은 보장되지 않으므로 값 검증은 실행하는 쪽의 몫입니다.",
+      "모델이 스키마에 맞춰 인자를 제안하는 단계와, 허용된 요청을 실제 함수에 적용하는 단계를 구분한다. strict를 켜면 입력의 모양과 도구 이름은 보장되지만 값의 사실성·사용자 의도·권한은 보장되지 않으므로, 값 검증은 실행하는 쪽의 몫이다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#argument-generation-and-invocation",
   },
   "tool-use-loop": {
@@ -26896,7 +26896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool-use loop · multi-step · parallel calling",
     aliases: ["Tool-Use Loop", "Multi-Step Tool Use", "Parallel Tool Calling"],
     definition:
-      "한 번의 도구 결과를 다음 선택의 입력으로 되먹이는 반복이며, 서로 의존하지 않는 호출 여럿을 한 응답에 함께 받는 것을 parallel tool calling이라 부릅니다. 병렬 호출의 결과는 호출마다 하나씩 한 메시지에 담아 호출 ID로 짝을 짓고, 결과 블록이 어떤 글보다 앞에 옵니다.",
+      "한 번의 도구 결과를 다음 선택의 입력으로 되먹이는 반복이며, 서로 의존하지 않는 호출 여럿을 한 응답에 함께 받는 것을 병렬 도구 호출이라 한다. 병렬 호출의 결과는 호출마다 하나씩 한 메시지에 담아 호출 ID로 짝을 짓고, 결과 블록은 어떤 글보다 앞에 온다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#tool-use-loop",
   },
   "tool-context-cost": {
@@ -26906,7 +26906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool schema · result context cost",
     aliases: ["Tool Schema Context Cost", "Tool Result Context Cost", "Tool Description"],
     definition:
-      "이번 모델 입력에 실제 포함한 도구 정의·설명·이전 호출과 결과가 차지하는 token 양이며, 도구를 쓰면 제공자가 붙이는 안내 입력이 모델마다 다른 크기로 더해집니다. 정의는 요청마다 다시 실리므로 요청 수에 비례하고, 출력 token·캐시 단가·서버 도구 사용료를 포함한 최종 비용과는 구분합니다.",
+      "이번 모델 입력에 실제로 포함한 도구 정의·설명·이전 호출과 결과가 차지하는 token 양이다. 도구를 쓰면 제공자가 붙이는 안내 입력이 모델마다 다른 크기로 더해진다. 정의는 요청마다 다시 실려 요청 수에 비례하며, 출력 token·캐시 단가·서버 도구 사용료를 포함한 최종 비용과는 구분한다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#context-cost",
   },
   "tool-error-handling-and-retry": {
@@ -26916,7 +26916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool error handling · retry policy",
     aliases: ["Tool Error Handling", "Tool Retry Policy"],
     definition:
-      "도구 실행이 인자 오류·실행 실패·권한·시간 제한으로 실패했을 때 예외로 끝내지 않고 원인과 다음 행동을 적은 오류 결과로 돌려 모델이 고쳐 다시 부르게 하는 error handling과, 재시도 여부·대기 간격·횟수 상한을 정하는 retry policy를 묶은 방법입니다.",
+      "도구 실행이 인자 오류·실행 실패·권한·시간 제한으로 실패했을 때 예외로 끝내지 않고 원인과 다음 행동을 적은 오류 결과로 돌려 모델이 고쳐 다시 부르게 하는 오류 처리(error handling)와, 재시도 여부·대기 간격·횟수 상한을 정하는 재시도 정책(retry policy)을 묶은 방법이다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#error-handling-and-retry",
   },
   "finite-state-machine-dfa-nfa-lexer-foundation": {
@@ -27088,7 +27088,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "메모리 쓰기·읽기와 오프라인 정리",
     aliases: ["Memory Write", "Memory Retrieval", "Memory Consolidation", "Offline consolidation"],
     definition:
-      "세션 중에는 에이전트가 메모를 쓰고 필요할 때 읽으며, 세션 밖의 오프라인 정리가 기록을 읽어 틀린 메모를 고치고 합치고 색인을 줄이는 구조입니다. 정리는 메모를 원문 기록과 맞춰 볼 수 있어 메모만 읽는 세션이 할 수 없는 검증을 합니다.",
+      "세션 중에는 에이전트가 메모를 쓰고 필요할 때 읽으며, 세션 밖의 오프라인 정리가 기록을 읽어 틀린 메모를 고치고 합치고 색인을 줄이는 구조이다. 정리는 메모를 원문 기록과 맞춰 볼 수 있어, 메모만 읽는 세션이 할 수 없는 검증을 해낸다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#lifecycle",
   },
   "memory-contamination-and-grounding": {
@@ -27098,7 +27098,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "틀린 메모의 확산과 한 문서 한 쓰기 주체",
     aliases: ["Memory Contamination", "Memory Grounding", "Single writer per document"],
     definition:
-      "틀렸거나 낡은 메모가 색인에 있으면 모든 새 세션이 그것을 믿고 시작해 피해가 세션 수만큼 곱해지는 위험입니다. 출처와 확인일을 적고, 오프라인 정리가 원문 기록과 대조하고, 한 문서에는 쓰는 주체를 하나만 두어 서로의 줄을 덮어쓰지 못하게 해 줄입니다.",
+      "틀렸거나 낡은 메모가 색인에 있으면 모든 새 세션이 그것을 믿고 시작해, 피해가 세션 수만큼 곱해지는 위험이다. 출처와 확인일을 적고, 오프라인 정리가 원문 기록과 대조하고, 한 문서에는 쓰는 주체를 하나만 두어 서로의 줄을 덮어쓰지 못하게 해서 줄인다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#wrong-note",
   },
   "agent-scaffold-runtime-structure": {
@@ -28554,7 +28554,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AI agent · autonomous agent · agentic workflow taxonomy",
     aliases: ["AI Agent", "Autonomous Agent", "Agentic Workflow"],
     definition:
-      "현재 state를 보고 다음 action을 model 스스로 결정해 반복하는 시스템을 AI agent라 하고, 사람 승인 없이 그 반복을 스스로 이어갈 수 있다는 성질을 강조할 때는 autonomous agent라 부르며, 다음 단계로의 이동을 model이 아니라 미리 정한 graph가 결정하는 구조인 agentic workflow와 구분하는 정의 축입니다.",
+      "현재 상태를 보고 다음 행동을 모델이 스스로 정해 되풀이하는 시스템이 AI 에이전트다. 사람 승인 없이 그 반복을 이어 가는 성질을 강조할 때는 자율 에이전트라 부르고, 다음 단계로 가는 길을 모델이 아닌 미리 정한 그래프가 정하는 구조인 에이전트형 워크플로와는 구분한다. 이 정의의 축이 에이전트와 워크플로를 가른다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#agent-definition",
   },
   "agent-step-and-horizon": {
@@ -28564,7 +28564,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Agent step · agent horizon · long-horizon agent",
     aliases: ["Agent Step", "Agent Horizon", "Long-Horizon Agent"],
     definition:
-      "State→proposal→runtime→observation 한 바퀴를 agent step이라 하고, 한 작업이 감당해야 하는 step 수·시간·budget의 범위를 agent horizon이라 하며, 그 누적된 오류를 checkpoint·재검증·budget 관리로 견디도록 갖춘 agent를 long-horizon agent라 구분하는 개념입니다.",
+      "상태 → 제안 → 런타임 → 관찰의 한 바퀴를 에이전트 스텝(step)이라 하고, 한 작업이 감당해야 하는 스텝 수·시간·예산의 범위를 에이전트 호흡(horizon)이라 한다. 그 사이에 쌓이는 오류를 checkpoint·재검증·예산 관리로 견디게 갖춘 에이전트를 긴 호흡(long-horizon)의 에이전트라 구분한다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#agent-step-and-horizon",
   },
   "agent-policy": {
@@ -28573,7 +28573,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Agent policy π_θ",
     definition:
-      "Observable state s_t를 입력받아 다음 action의 확률 분포를 내놓는 model 함수 π_θ(·|s_t)로, 그중 하나를 뽑는 절차가 agent loop의 proposal 단계이며 policy를 어떻게 학습·설계하는지는 이 정의의 범위 밖입니다.",
+      "관찰 가능한 상태 s_t를 입력받아 다음 행동의 확률 분포를 내놓는 모델 함수 π_θ(·|s_t)다. 그중 하나를 뽑는 절차가 에이전트 루프의 제안 단계이며, 정책을 어떻게 학습하고 설계하는지는 이 정의의 범위 밖이다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#transition",
   },
   "react-and-tool-augmented-llm": {
@@ -28583,7 +28583,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ReAct · tool-augmented LLM",
     aliases: ["ReAct", "Tool-Augmented LLM"],
     definition:
-      "Tool call 능력을 갖춘 LLM을 tool-augmented LLM이라 하고, 그 위에서 매 step마다 action을 고르는 이유를 적은 reasoning trace와 실제 action을 번갈아 생성한 뒤 돌아온 observation으로 다음 reasoning을 갱신하는 구체적 pattern을 ReAct라고 부릅니다.",
+      "도구 호출 능력을 갖춘 LLM을 도구 보강 LLM(tool-augmented LLM)이라 한다. 그 위에서 매 스텝 행동을 고르는 이유를 적은 추론 흔적(reasoning trace)과 실제 행동을 번갈아 만들고, 돌아온 관찰로 다음 추론을 갱신하는 구체적인 패턴이 ReAct다.",
     canonicalHref: "/cs/ai/agent-loop-foundations#react-and-tool-augmented-llm",
   },
   "planning-and-plan-mode": {
@@ -45126,7 +45126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "도구 설명은 프롬프트",
     aliases: ["Tool description as prompt", "Tool design for agents"],
     definition:
-      "모델이 도구를 고르고 호출하는 근거가 정의의 설명이므로 설명을 프롬프트로 설계한다는 관점입니다. 도구를 작업 단위로 묶고, 응답을 짧고 의미 있게 돌려주고, 오류에 다음 행동을 적는 세 가지를 기준으로 삼습니다.",
+      "모델이 도구를 고르고 호출하는 근거가 정의의 설명이므로, 설명을 프롬프트로 설계한다는 관점이다. 도구를 작업 단위로 묶고, 응답을 짧고 의미 있게 돌려주고, 오류에 다음 행동을 적는 세 가지를 기준으로 삼는다.",
     canonicalHref: "/cs/ai/tool-calling-lifecycle-and-costs#description-prompt",
   },
   "tool-result-clearing": {
@@ -45136,7 +45136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "오래된 도구 결과 지우기",
     aliases: ["Tool result clearing", "Context editing"],
     definition:
-      "입력이 발동선을 넘으면 가장 오래된 도구 결과의 내용을 시간 순서로 표시 글로 바꾸고 최근 몇 개와 호출 기록은 남기는 컨텍스트 편집입니다. 요약보다 가볍지만 지운 내용은 모델이 다시 볼 수 없고 캐시된 앞부분을 무효로 만듭니다.",
+      "입력이 발동선을 넘으면 가장 오래된 도구 결과의 내용을 시간 순서로 표시 글로 바꾸고, 최근 몇 개와 호출 기록은 남기는 컨텍스트 편집이다. 요약보다 가볍지만 지운 내용은 모델이 다시 볼 수 없고 캐시된 앞부분도 무효가 된다.",
     canonicalHref: "/cs/ai/context-engineering#clearing",
   },
   "compaction-vs-clean-restart": {
@@ -45146,7 +45146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "압축과 깨끗한 재시작",
     aliases: ["Compaction vs context reset", "Clean restart handoff"],
     definition:
-      "압축은 같은 에이전트가 요약을 안고 이어 가므로 연속성은 지키지만 깨끗한 시작은 아니고 요약이 빠뜨린 결정은 되돌릴 수 없습니다. 창을 비우고 구조화한 인계 문서로 새 에이전트에 넘기는 재시작은 모델에 따라 필요하거나 불필요해져 다시 재야 합니다.",
+      "압축은 같은 에이전트가 요약을 안고 이어 가므로 연속성은 지키지만 깨끗한 시작은 아니며, 요약이 빠뜨린 결정은 되돌릴 수 없다. 창을 비우고 구조화한 인계 문서로 새 에이전트에 넘기는 재시작은 모델에 따라 필요하기도 하고 불필요하기도 해서 다시 재어 봐야 한다.",
     canonicalHref: "/cs/ai/context-engineering#what-compaction-loses",
   },
   "just-in-time-context-loading": {
@@ -45156,7 +45156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "식별자만 들고 필요할 때 읽기",
     aliases: ["Just-in-time context retrieval", "Lightweight identifiers"],
     definition:
-      "내용 전체를 창에 싣는 대신 파일 경로·저장된 질의·링크 같은 가벼운 식별자만 들고 있다가 필요할 때 도구로 내용을 불러오는 방식입니다. 창에 실리는 양은 줄지만 읽을 때마다 도구 호출이 한 번 더 듭니다.",
+      "내용 전체를 창에 싣는 대신 파일 경로·저장된 질의·링크 같은 가벼운 식별자만 들고 있다가 필요할 때 도구로 내용을 불러오는 방식이다. 창에 실리는 양은 줄지만 읽을 때마다 도구 호출이 한 번 더 든다.",
     canonicalHref: "/cs/ai/context-engineering#just-in-time",
   },
   "large-window-context-rot": {
@@ -45166,7 +45166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큰 창의 회상 저하와 요청별 비용",
     aliases: ["Context rot", "Long context degradation"],
     definition:
-      "창이 넘치지 않아도 토큰이 늘수록 정확도와 회상이 떨어진다는 현상(context rot)과, 매 요청이 창 전체를 다시 내므로 입력 비용이 요청 수에 따라 쌓이는 점을 묶어, 큰 창에서도 덜어 내기가 필요한 이유를 설명합니다. 문서는 저하의 크기를 수치로 주지 않습니다.",
+      "창이 넘치지 않아도 토큰이 늘수록 정확도와 회상이 떨어지는 현상(context rot)과, 매 요청이 창 전체를 다시 내므로 입력 비용이 요청 수에 따라 쌓이는 점을 묶어 큰 창에서도 덜어 내기가 필요한 이유를 설명한다. 문서는 저하의 크기를 수치로 주지 않는다.",
     canonicalHref: "/cs/ai/context-engineering#big-window",
   },
   "agent-prompt-cache-prefix-match": {
@@ -45176,7 +45176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "에이전트 루프의 프롬프트 캐시 앞부분 일치",
     aliases: ["Prompt caching (API)", "Cache breakpoint"],
     definition:
-      "API 사용자가 요청에 표시해 두면 제공사가 도구 정의, 시스템 지시, 메시지 순서의 앞부분 중 표시한 블록까지가 한 글자도 다르지 않을 때만 재사용해 읽기 값으로 계산하는 방식입니다. 에이전트 루프는 매 턴 기록 전체를 다시 보내므로 앞부분이 안 바뀌는 한 40턴의 입력 값이 크게 줄어듭니다.",
+      "API 사용자가 요청에 표시해 두면, 제공사가 도구 정의·시스템 지시·메시지 순서의 앞부분 중 표시한 블록까지가 한 글자도 다르지 않을 때만 재사용해 읽기 값으로 계산하는 방식이다. 에이전트 루프는 매 턴 기록 전체를 다시 보내므로, 앞부분이 바뀌지 않는 한 40턴의 입력 값이 크게 줄어든다.",
     canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#black-box",
   },
   "agent-prompt-cache-breakeven": {
@@ -45186,7 +45186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프롬프트 캐시 쓰기·읽기 배수와 손익분기",
     aliases: ["Cache write/read multiplier break-even", "Cache TTL choice"],
     definition:
-      "캐시는 쓸 때 기본 입력값의 1.25배(5분 수명) 또는 2배(1시간 수명), 읽을 때 0.1배를 낸다는 값으로 앞부분 P가 r번 재사용될 때 1.25 + 0.1r < 1 + r, 2 + 0.1r < 1 + r을 풀어 5분은 1번, 1시간은 2번 읽혀야 이득이라고 정하는 계산입니다. 수명은 턴 사이 간격이 5분을 넘는지로 고릅니다.",
+      "캐시는 쓸 때 기본 입력값의 1.25배(5분 수명) 또는 2배(1시간 수명), 읽을 때 0.1배를 낸다. 앞부분 P가 r번 재사용될 때 1.25 + 0.1r < 1 + r, 2 + 0.1r < 1 + r을 풀어 5분은 1번, 1시간은 2번 읽혀야 이득이라고 정하는 계산이다. 수명은 턴 사이 간격이 5분을 넘는지로 고른다.",
     canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#breakeven",
   },
   "agent-prompt-cache-invalidation-layout": {
@@ -45196,7 +45196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프롬프트 캐시 무효화 범위와 고정에서 가변 순서의 창 배치",
     aliases: ["Cache invalidation order", "Tools-system-messages prefix order"],
     definition:
-      "도구 정의가 바뀌면 지시와 메시지까지, 지시가 바뀌면 메시지까지, tool_choice·이미지·thinking·effort가 바뀌면 메시지가 무효가 되고 메시지 앞쪽 수정은 그 이후를 잃는 규칙입니다. 그래서 도구와 지시를 고정해 앞에 두고 시각 같은 가변 값은 맨 뒤에 둡니다.",
+      "도구 정의가 바뀌면 지시와 메시지까지, 지시가 바뀌면 메시지까지, tool_choice·이미지·thinking·effort가 바뀌면 메시지가 무효가 되고, 메시지 앞쪽을 고치면 그 이후를 잃는다는 규칙이다. 그래서 도구와 지시는 고정해 앞에 두고 시각 같은 가변 값은 맨 뒤에 둔다.",
     canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#what-breaks",
   },
   "agent-cost-levers-tier-effort": {
@@ -45206,7 +45206,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "모델 계층 섞기와 effort 비용 조절",
     aliases: ["Mixed model tiers", "Effort parameter", "Advisor tool"],
     definition:
-      "상위 모델이 지휘하고 작은 모델이 하위 작업을 맡거나 실행 모델이 막힐 때 상위 모델에 자문하는 구성, 그리고 모든 출력 토큰의 양을 조절하는 effort 설정으로 캐시와 별개로 비용을 조절하는 손잡이입니다. 대화 중 최상위 effort를 바꾸면 캐시가 깨질 수 있어 처음에 정해 고정하는 것이 권고입니다.",
+      "상위 모델이 지휘하고 작은 모델이 하위 작업을 맡거나 실행 모델이 막힐 때 상위 모델에 자문하는 구성, 그리고 모든 출력 토큰의 양을 조절하는 effort 설정은 캐시와 별개로 비용을 조절하는 손잡이다. 대화 중 최상위 effort를 바꾸면 캐시가 깨질 수 있어 처음에 정해 고정하라고 권고한다.",
     canonicalHref: "/cs/ai/agent-prompt-cache-and-cost#model-tiers",
   },
   "programmatic-caller-boundary": {
@@ -45216,7 +45216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Programmatic tool call caller boundary",
     aliases: ["allowed_callers", "Direct vs programmatic call"],
     definition:
-      "프로그램이 도구를 부르도록 허용하는 표시(allowed_callers)와 응답의 caller 필드로 모델의 직접 호출과 프로그램의 호출을 구분하는 경계입니다. 프로그램은 제공사 환경에서 돌아도 도구는 내 앱이 실행하므로 검증·권한·승인은 내 앱의 몫이고, 표시는 호출을 막지 못해 직접 호출도 받을 준비가 필요하며 쓰기와 승인은 직접 호출로 남깁니다.",
+      "프로그램이 도구를 부르도록 허용하는 표시(allowed_callers)와 응답의 caller 필드로, 모델의 직접 호출과 프로그램의 호출을 구분하는 경계이다. 프로그램이 제공사 환경에서 돌아도 도구는 내 앱이 실행하므로 검증·권한·승인은 내 앱의 몫이고, 표시는 호출을 막지 못해 직접 호출도 받을 준비가 필요하며, 쓰기와 승인은 직접 호출로 남긴다.",
     canonicalHref: "/cs/ai/agent-code-mode#requirements",
   },
   "agent-memory-four-layers": {
@@ -45226,7 +45226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "에이전트 메모리의 네 층: 기록, 메모, 정리된 표현, 주입되는 색인",
     aliases: ["Transcripts, notes, representations, injected context", "Agent memory layers"],
     definition:
-      "세션이 끝나도 남는 지식을 읽히는 빈도로 나눈 네 층입니다. 맨 아래 검색 가능한 작업 기록, 에이전트가 적은 메모, 메모를 엮은 위키 같은 정리된 표현, 매 세션 처음부터 실리는 작은 색인이며 아래로 갈수록 많고 드물게 읽힙니다. 창 안의 압축은 이 정의에 들어가지 않습니다.",
+      "세션이 끝나도 남는 지식을 읽히는 빈도로 나눈 네 층이다. 맨 아래에 검색 가능한 작업 기록, 그 위에 에이전트가 적은 메모, 메모를 엮은 위키 같은 정리된 표현, 맨 위에 매 세션 처음부터 실리는 작은 색인이 있으며, 아래로 갈수록 많고 드물게 읽힌다. 창 안의 압축은 이 정의에 들어가지 않는다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#layers",
   },
   "agent-memory-injected-index-budget": {
@@ -45236,7 +45236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주입되는 색인의 크기 예산",
     aliases: ["Injected memory index budget", "MEMORY.md line limit"],
     definition:
-      "메모 전체를 매 세션에 싣지 않고 메모 한 줄당 색인 한 줄만 처음부터 싣고 본문은 필요할 때 읽는 구조에서, 색인 줄 수 × 줄당 token과 읽은 메모 수 × 본문 token을 더한 값으로 세션당 주입 비용을 재는 방법입니다. 상한을 넘는 색인의 뒤쪽은 보이지 않으므로 정리로 줄여야 합니다.",
+      "메모 전체를 매 세션에 싣지 않고 메모 한 줄당 색인 한 줄만 처음부터 싣고 본문은 필요할 때 읽는 구조에서, 색인 줄 수 × 줄당 token과 읽은 메모 수 × 본문 token을 더한 값으로 세션당 주입 비용을 재는 방법이다. 상한을 넘는 색인의 뒤쪽은 보이지 않으므로 정리로 줄여야 한다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#injection-budget",
   },
   "agent-instruction-file-map": {
@@ -45246,7 +45246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지시 파일(AGENTS.md)은 사람이 쓰는 짧은 지도",
     aliases: ["AGENTS.md", "CLAUDE.md", "Instruction file"],
     definition:
-      "사람이 저장소에 두는 에이전트용 안내서로, 필수 필드가 없는 마크다운이며 하위 폴더에서는 가장 가까운 파일이 우선합니다. 큰 파일은 작업과 코드를 밀어내고 낡은 규칙이 쌓이므로 100줄 안팎의 목차로 두고 상세는 저장소 문서로 가리킵니다. 모델이 쓰는 자동 메모와 쓰는 주체가 다릅니다.",
+      "사람이 저장소에 두는 에이전트용 안내서로, 필수 필드가 없는 마크다운이며 하위 폴더에서는 가장 가까운 파일이 우선한다. 큰 파일은 작업과 코드를 밀어내고 낡은 규칙이 쌓이므로 100줄 안팎의 목차로 두고 상세는 저장소 문서로 가리킨다. 모델이 쓰는 자동 메모와는 쓰는 주체가 다르다.",
     canonicalHref: "/cs/ai/agent-memory-lifecycle#instruction-files",
   },
   "roce-incast-buffer-fill": {
@@ -45326,7 +45326,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "혼잡 신호의 네 모양: 표시·지연·측정값·손실",
     aliases: ["Congestion signal kinds", "Mark, delay, telemetry, loss"],
     definition:
-      "스위치 큐가 쌓였다는 사실을 보내는 NIC가 알게 되는 길을 패킷에 찍힌 한 비트 표시, 왕복 시간의 변화, 스위치가 적어 넣은 측정값, 패킷 손실로 나누는 틀입니다. 신호마다 정보량, 만드는 장비, 조절하는 대상, 깨지는 조건이 다릅니다.",
+      "스위치 큐가 쌓였다는 사실을 보내는 NIC가 알게 되는 길을 패킷에 찍힌 한 비트 표시, 왕복 시간의 변화, 스위치가 적어 넣은 측정값, 패킷 손실로 나누는 틀이다. 신호마다 정보량, 만드는 장비, 조절하는 대상, 깨지는 조건이 다르다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#signal-kinds",
   },
   "ecn-one-bit-signal-limit": {
@@ -45336,7 +45336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ECN 한 비트 신호의 정보 한계와 쪽지 압축",
     aliases: ["ECN marking threshold Kmin Kmax Pmax", "CNP compression"],
     definition:
-      "스위치가 출력 큐 길이로 정한 확률(Kmin·Kmax·Pmax)로 찍는 ECN 표시는 패킷마다 있다 없다 한 비트이고, 받는 NIC가 흐름당 일정 간격에 쪽지 하나로 줄여 돌려주므로 보내는 NIC는 얼마나 줄일지 여러 번 받아야 압니다. 임계값이 바이트로 적히지만 뜻은 시간이라 링크 속도가 바뀌면 다시 잡아야 합니다.",
+      "스위치가 출력 큐 길이로 정한 확률(Kmin·Kmax·Pmax)로 찍는 ECN 표시는 패킷마다 있다 없다 한 비트이고, 받는 NIC가 흐름당 일정 간격에 쪽지 하나로 줄여 돌려주므로 보내는 NIC는 얼마나 줄일지 여러 번 받아야 안다. 임계값이 바이트로 적히지만 뜻은 시간이라 링크 속도가 바뀌면 다시 잡아야 한다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#ecn-signal",
   },
   "window-vs-rate-feedback-delay": {
@@ -45346,7 +45346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "속도 조절과 창 조절의 피드백 지연 차이",
     aliases: ["Rate-based vs window-based congestion control"],
     definition:
-      "속도 조절은 줄이라는 신호가 늦게 오는 동안 기존 속도로 계속 내보내 큐가 쌓이지만, 창 조절은 ACK가 오지 않으면 창이 차서 멈추므로 피드백이 늦어도 망에 떠 있는 바이트에 상한이 생긴다는 차이입니다.",
+      "속도 조절은 줄이라는 신호가 늦게 오는 동안 기존 속도로 계속 내보내 큐가 쌓이지만, 창 조절은 ACK가 오지 않으면 창이 차서 멈추므로 피드백이 늦어도 망에 떠 있는 바이트에 상한이 생긴다는 차이다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#signal-kinds",
   },
   "rtt-gradient-rate-control": {
@@ -45356,7 +45356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "왕복 시간 변화율 기반 속도 조절",
     aliases: ["TIMELY", "RTT gradient congestion control"],
     definition:
-      "NIC의 하드웨어 시각으로 잰 왕복 시간의 변화를 기본 왕복 시간으로 나눈 기울기에 비례해 속도를 줄이고, 아래 한계보다 짧으면 늘리고 위 한계보다 길면 줄이는 네 갈래 규칙입니다. 스위치 도움이 필요 없지만 합쳐진 값이라 어느 홉인지 모르고 여러 길에서 흐려집니다.",
+      "NIC의 하드웨어 시각으로 잰 왕복 시간의 변화를 기본 왕복 시간으로 나눈 기울기에 비례해 속도를 줄이고, 아래 한계보다 짧으면 늘리고 위 한계보다 길면 줄이는 네 갈래 규칙이다. 스위치 도움이 필요 없지만 합쳐진 값이라 어느 홉인지 모르고 여러 길에서 흐려진다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#rtt-signal",
   },
   "int-window-congestion-control": {
@@ -45366,7 +45366,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스위치 측정값(INT)으로 창을 한 번에 맞추는 조절",
     aliases: ["HPCC", "INT-based window control"],
     definition:
-      "각 홉이 큐 길이·보낸 바이트·시각·링크 속도를 패킷에 적고 ACK로 돌아오면, 보내는 NIC가 홉별 이용률을 계산해 가장 높은 홉에 맞춰 창을 목표 이용률 ÷ 이용률 배로 한 번에 조정하는 방법입니다. 모든 스위치의 INT 지원과 NIC 변경이 필요합니다.",
+      "각 홉이 큐 길이·보낸 바이트·시각·링크 속도를 패킷에 적고 ACK로 돌아오면, 보내는 NIC가 홉별 이용률을 계산해 가장 높은 홉에 맞춰 창을 목표 이용률 ÷ 이용률 배로 한 번에 조정하는 방법이다. 모든 스위치의 INT 지원과 NIC 변경이 필요하다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#int-signal",
   },
   "selective-retransmit-bdp-cap": {
@@ -45376,7 +45376,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선택 재전송과 BDP 상한으로 손실을 싸게 만들기",
     aliases: ["IRN", "Improved RoCE NIC", "Selective retransmission with BDP-FC"],
     definition:
-      "순서가 어긋난 패킷도 받아 두고 빠진 번호만 다시 보내며, 확인받지 못한 패킷 수를 BDP÷MTU로 묶어 손실과 NIC 비트맵 크기를 함께 줄여 PFC 없이도 손실이 싸지게 하는 NIC 변경입니다. 혼잡 제어는 따로 얹습니다.",
+      "순서가 어긋난 패킷도 받아 두고 빠진 번호만 다시 보내며, 확인받지 못한 패킷 수를 BDP÷MTU로 묶어 손실과 NIC 비트맵 크기를 함께 줄여 PFC 없이도 손실이 싸지게 하는 NIC 변경이다. 혼잡 제어는 따로 얹는다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#lossy-recovery",
   },
   "packet-spray-out-of-order-placement": {
@@ -45386,7 +45386,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "패킷 살포와 순서 무관 메모리 기록",
     aliases: ["Packet spraying", "Entropy value", "Out-of-order placement"],
     definition:
-      "ECMP 해시에 들어가는 필드(엔트로피 값)를 패킷마다 바꿔 한 흐름을 여러 길로 흩고, 패킷이 자기 목적지 주소를 들고 와 도착하는 대로 메모리에 쓰며 완료는 필요한 번호를 모두 받았는지로 판정하는 짝 기능입니다. 순서 전달을 전제한 NIC에서는 스위치 살포만 켜서는 안 됩니다.",
+      "ECMP 해시에 들어가는 필드(엔트로피 값)를 패킷마다 바꿔 한 흐름을 여러 길로 흩고, 패킷이 자기 목적지 주소를 들고 와 도착하는 대로 메모리에 쓰며 완료는 필요한 번호를 모두 받았는지로 판정하는 짝 기능이다. 순서 전달을 전제한 NIC에서는 스위치 살포만 켜서는 안 된다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#spray-and-reorder",
   },
   "nscc-ecn-rtt-combined-window": {
@@ -45396,7 +45396,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ECN과 왕복 시간을 함께 읽는 창 조절(NSCC)",
     aliases: ["NSCC", "Network Signal-based Congestion Control", "RCCC"],
     definition:
-      "표시 여부와 왕복 시간의 길고 짧음을 조합한 네 경우로 창을 줄이거나 늘리고, ACK가 돌려준 엔트로피 값으로 혼잡한 길을 건너뛰는 송신자 기반 조절입니다. 수신자 크레딧 방식(RCCC)은 incast에 강하고 망 내부 혼잡은 보지 못해 함께 쓰기를 권합니다.",
+      "표시 여부와 왕복 시간의 길고 짧음을 조합한 네 경우로 창을 줄이거나 늘리고, ACK가 돌려준 엔트로피 값으로 혼잡한 길을 건너뛰는 송신자 기반 조절이다. 수신자 크레딧 방식(RCCC)은 incast에 강하고 망 내부 혼잡은 보지 못해 함께 쓰기를 권한다.",
     canonicalHref: "/cs/gpu/rdma-congestion-signals#choosing-signal",
   },
   "few-big-flows-hash-skew": {
@@ -45406,7 +45406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적고 큰 흐름의 해시 쏠림과 최대-평균 비",
     aliases: ["Elephant flow ECMP imbalance", "Max-mean ratio (MMR)", "Hash polarization"],
     definition:
-      "해시로 길을 고르는 ECMP는 흐름이 아주 많을 때만 길마다 비슷한 수가 걸리므로, 흐름이 적고 하나하나가 링크 대역의 큰 몫을 차지하는 학습 트래픽에서는 총량이 남아도 한 링크가 넘칩니다. 한 번의 집합 통신 동안 올라가는 링크별 송신 바이트로 가장 큰 값 ÷ 평균을 재면 쏠림 정도를 숫자로 읽습니다.",
+      "해시로 길을 고르는 ECMP는 흐름이 아주 많을 때만 길마다 비슷한 수가 걸린다. 그래서 흐름이 적고 하나하나가 링크 대역의 큰 몫을 차지하는 학습 트래픽에서는 총량이 남아도 한 링크가 넘친다. 한 번의 집합 통신 동안 올라가는 링크별 송신 바이트로 가장 큰 값 ÷ 평균을 재면 쏠림 정도를 숫자로 읽을 수 있다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#worked-example",
   },
   "rail-optimized-same-number-leaf-wiring": {
@@ -45416,7 +45416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "레일 최적화 배선: N번째 NIC를 N번째 리프에",
     aliases: ["Rail-optimized wiring", "Rail-optimized topology", "Rail design"],
     definition:
-      "서버마다 GPU와 NIC가 하나씩 짝인 구성에서 모든 서버의 N번째 NIC를 N번째 리프에 꽂아 번호가 같은 GPU끼리의 통신이 한 리프 안에서 끝나게 하는 배선입니다. 번호가 다른 통신은 서버 안 NVLink로 번호를 맞춘 뒤 내보내거나 올라가야 하므로, 케이블 위치만 바꿔 올라가는 흐름 수를 줄이지만 레일을 넘는 통신은 없애지 못합니다.",
+      "서버마다 GPU와 NIC가 하나씩 짝인 구성에서 모든 서버의 N번째 NIC를 N번째 리프에 꽂아, 번호가 같은 GPU끼리의 통신이 한 리프 안에서 끝나게 하는 배선이다. 번호가 다른 통신은 서버 안 NVLink로 번호를 맞춘 뒤 내보내거나 올라가야 하므로, 케이블 위치만 바꿔 올라가는 흐름 수를 줄일 뿐 레일을 넘는 통신은 없애지 못한다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#wiring-and-placement",
   },
   "job-placement-under-one-leaf": {
@@ -45426,7 +45426,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배치가 전송보다 먼저: 한 작업을 한 리프 아래에",
     aliases: ["Placement before transport", "Locality-aware job placement", "Cross-leaf traffic minimization"],
     definition:
-      "스케줄러가 한 작업의 GPU를 같은 리프 아래에 모으거나 리프를 넘는 통신이 가장 적게 나오도록 순서를 배정해 올라가는 흐름 자체를 줄이는 방법입니다. 배선이 올라갈 일을 줄여도 작업이 흩어지면 해시가 다시 필요해지고, 잘 모은 배치에서는 전송 방식의 차이도 작아집니다(Alibaba 자체 측정 0.72% 대 평균 6%·최대 14%).",
+      "스케줄러가 한 작업의 GPU를 같은 리프 아래에 모으거나 리프를 넘는 통신이 가장 적게 나오도록 순서를 배정해서, 올라가는 흐름 자체를 줄이는 방법이다. 배선이 올라갈 일을 줄여도 작업이 흩어지면 해시가 다시 필요해지고, 잘 모은 배치에서는 전송 방식의 차이도 작아진다(Alibaba 자체 측정 0.72% 대 평균 6%·최대 14%).",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#wiring-and-placement",
   },
   "qp-scaling-and-hash-input": {
@@ -45436,7 +45436,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연결 수 늘리기와 해시 입력: 큐 쌍 번호가 해시에 들어가야 합니다",
     aliases: ["QP scaling", "Enhanced ECMP", "Queue pair scaling"],
     definition:
-      "NIC 쌍 사이의 메시지를 큐 쌍(QP) 여러 개에 나눠 실어 흐름 수를 늘리는 방법으로, 스위치가 보는 다섯 칸(주소·포트·프로토콜)이 연결마다 같으면 여전히 한 흐름이라 효과가 없습니다. RoCE v2 헤더의 받는 쪽 QP 번호를 해시 입력에 더하면 연결마다 길이 갈리지만, 해시는 확률이라 운이 나쁜 배치가 남고 QP 버퍼는 NIC의 희소 자원입니다.",
+      "NIC 쌍 사이의 메시지를 큐 쌍(QP) 여러 개에 나눠 실어 흐름 수를 늘리는 방법이다. 스위치가 보는 다섯 칸(주소·포트·프로토콜)이 연결마다 같으면 여전히 한 흐름이라 효과가 없고, RoCE v2 헤더의 받는 쪽 QP 번호를 해시 입력에 더해야 연결마다 길이 갈린다. 그래도 해시는 확률이라 운이 나쁜 배치가 남고, QP 버퍼는 NIC의 희소 자원이다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#hash-tricks",
   },
   "udp-source-port-path-steering": {
@@ -45446,7 +45446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "출발 포트로 길 고르기: 해시 선형성과 중앙 재배정",
     aliases: ["UDP source port steering", "Hash linearity path selection", "Source port reassignment"],
     definition:
-      "스위치 칩 해시가 입력을 바꾸면 출력이 규칙적으로 바뀌는 성질을 이용해 출발 UDP 포트마다 올라가는 링크를 미리 셈하고, 혼잡이 보이면 같은 해시 모의기로 출발 포트를 다시 정해 다음 라운드부터 길을 옮기는 방법입니다. 신호는 스위치의 ECN 계수기이고 조절하는 것은 출발 포트이며 갱신 단위가 라운드라서 라운드 안의 변화에는 반응하지 못합니다.",
+      "스위치 칩 해시는 입력을 바꾸면 출력이 규칙적으로 바뀌는 성질이 있다. 이를 이용해 출발 UDP 포트마다 올라가는 링크를 미리 셈하고, 혼잡이 보이면 같은 해시 모의기로 출발 포트를 다시 정해 다음 라운드부터 길을 옮기는 방법이다. 신호는 스위치의 ECN 계수기이고 조절하는 것은 출발 포트이며, 갱신 단위가 라운드라서 라운드 안의 변화에는 반응하지 못한다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#hash-tricks",
   },
   "pcie-originated-pfc-slow-receiver": {
@@ -45456,7 +45456,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서버 안 PCIe 병목이 만드는 PFC",
     aliases: ["PCIe-originated PFC", "Loopback RDMA PCIe contention", "Slow receiver inside the host"],
     definition:
-      "같은 서버 안 RDMA 루프백이나 같은 NIC의 커널 TCP, PCIe 고장, 문서와 다른 PCIe 스위치 구성처럼 서버 안에서 NIC의 수신이 느려지면 NIC 버퍼가 차 멈춰 달라는 PFC가 망으로 나가고, 망의 링크 그림에서는 원인이 보이지 않는다는 진단입니다. 어느 호스트가 신호를 보내는지부터 찾고 서버 안을 먼저 보며 스위치를 빼고 직결해 호스트와 망을 가릅니다.",
+      "같은 서버 안 RDMA 루프백이나 같은 NIC의 커널 TCP, PCIe 고장, 문서와 다른 PCIe 스위치 구성처럼 서버 안에서 NIC의 수신이 느려지면 NIC 버퍼가 차서 멈춰 달라는 PFC가 망으로 나간다. 망의 링크 그림에서는 원인이 보이지 않으므로, 어느 호스트가 신호를 보내는지부터 찾아 서버 안을 먼저 보고, 스위치를 빼고 직결해 호스트와 망을 가른다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#host-side-pfc-causes",
   },
   "dual-leaf-nic-ports-no-stack-link": {
@@ -45466,7 +45466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "NIC 두 포트를 다른 리프에: 스택 직결 링크가 공통 장애점",
     aliases: ["Dual-ToR", "Non-stacked dual-ToR", "Stacked dual-ToR"],
     definition:
-      "NIC의 두 포트를 서로 다른 리프(ToR)에 꽂아 링크나 스위치 하나가 죽어도 작업이 멈추지 않게 하는 이중화입니다. 두 스위치를 직결 링크로 동기화하는 스택형은 한쪽 데이터 평면이 죽었는데 제어 평면이 모르는 경우 정상인 쪽이 스스로 내려가 랙 전체가 끊길 수 있어, 직결 링크 없이 두 스위치가 독립적으로 도는 방식이 대안으로 쓰였습니다.",
+      "NIC의 두 포트를 서로 다른 리프(ToR)에 꽂아 링크나 스위치 하나가 죽어도 작업이 멈추지 않게 하는 이중화다. 두 스위치를 직결 링크로 동기화하는 스택형은 한쪽 데이터 평면이 죽었는데 제어 평면이 모르면 정상인 쪽이 스스로 내려가 랙 전체가 끊길 수 있어서, 직결 링크 없이 두 스위치가 독립적으로 도는 방식이 대안으로 쓰였다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#link-flaps-and-config-drift",
   },
   "link-flap-debounce-and-retransmit-timeout": {
@@ -45476,7 +45476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크 깜빡임: 디바운스와 재전송 타임아웃의 방향",
     aliases: ["Link flap debounce", "Retransmit timeout vs flap duration", "Configuration drift check"],
     definition:
-      "순간적인 끊김 한 번이 층마다 재학습을 거쳐 10~15초 사건으로 늘어나므로 상위 계층을 내리지 않는 디바운스와 반복해서 깜빡이는 링크를 자동으로 빼는 일이 필요합니다. 재전송 타임아웃은 깜빡임이 몇 초로 끝나면 버티도록 길게, 이중화된 다른 길이 있으면 빨리 갈아타도록 짧게 두는 서로 반대 방향의 손잡이이고, 재부팅·업그레이드 뒤 설정 초기화와 판 어긋남도 같은 점검 대상입니다.",
+      "순간적인 끊김 한 번이 층마다 재학습을 거쳐 10~15초짜리 사건으로 늘어나므로, 상위 계층을 내리지 않는 디바운스와 반복해서 깜빡이는 링크를 자동으로 빼는 일이 필요하다. 재전송 타임아웃은 깜빡임이 몇 초로 끝나면 버티도록 길게, 이중화된 다른 길이 있으면 빨리 갈아타도록 짧게 두는 서로 반대 방향의 손잡이다. 재부팅·업그레이드 뒤 설정 초기화와 판 어긋남도 같은 점검 대상이다.",
     canonicalHref: "/cs/gpu/ai-fabric-ecmp-skew-and-placement#link-flaps-and-config-drift",
   },
   "spray-reorder-location": {
@@ -45486,7 +45486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "살포 뒤 순서 복원의 위치: 위층 라이브러리, 수신 NIC, 스위치",
     aliases: ["Where to reorder sprayed packets", "Reorder location after spraying"],
     definition:
-      "한 흐름을 여러 길로 흩으면 도착 순서가 뒤섞이는데, 이를 누가 정리하느냐로 설계가 갈립니다. 메시지 뜻을 아는 위층 라이브러리, 수신 NIC 안의 재정렬 버퍼, 출구 스위치의 재조립 중 하나를 고르며, 응용을 고칠 수 있으면 위층, 고칠 수 없으면 NIC나 스위치가 맡습니다.",
+      "한 흐름을 여러 길로 흩으면 도착 순서가 뒤섞이는데, 이를 누가 정리하느냐로 설계가 갈린다. 메시지 뜻을 아는 위층 라이브러리, 수신 NIC 안의 재정렬 버퍼, 출구 스위치의 재조립 중 하나를 고르며, 응용을 고칠 수 있으면 위층, 고칠 수 없으면 NIC나 스위치가 맡는다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#spray-who-reorders",
   },
   "one-block-one-packet-no-reorder": {
@@ -45496,7 +45496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "데이터 한 조각을 패킷 하나로 만들어 순서 복원을 없애기",
     aliases: ["One block one packet", "Order-free packet design"],
     definition:
-      "응용이 다루는 단위(스토리지 블록)가 패킷 하나에 들어가고 서로 순서가 필요 없으면, 재조립 버퍼와 연결 상태가 사라져 여러 길로 흩는 것이 공짜가 됩니다. 스토리지 블록이라는 의미에 기대는 방법이라 수 GB 메시지의 학습 통신에는 그대로 옮길 수 없습니다.",
+      "응용이 다루는 단위(스토리지 블록)가 패킷 하나에 들어가고 서로 순서가 필요 없으면, 재조립 버퍼와 연결 상태가 사라져 여러 길로 흩는 것이 공짜가 된다. 스토리지 블록이라는 의미에 기대는 방법이라 수 GB 메시지의 학습 통신에는 그대로 옮길 수 없다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#spray-who-reorders",
   },
   "scheduled-fabric-voq-credit-cells": {
@@ -45506,7 +45506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스케줄드 패브릭: 입구 대기줄, 크레딧, 셀 살포와 출구 재조립",
     aliases: ["Scheduled fabric", "Virtual output queue", "VOQ fabric", "Disaggregated scheduled fabric"],
     definition:
-      "입구 스위치가 패킷을 목적지 포트별 대기줄에 세우고 출구에게 크레딧을 받은 만큼만 셀로 쪼개 모든 패브릭 링크에 뿌리며 출구에서 재조립하는 구조입니다. 출구 큐가 원리상 넘치지 않고 서버 NIC는 순서 어긋남을 보지 않지만, 안쪽 규약은 한 칩 계열의 것이고 크레딧 왕복이 빈 망 지연을 늘립니다.",
+      "입구 스위치가 패킷을 목적지 포트별 대기줄에 세우고, 출구에게 크레딧을 받은 만큼만 셀로 쪼개 모든 패브릭 링크에 뿌리며, 출구에서 재조립하는 구조다. 출구 큐가 원리상 넘치지 않고 서버 NIC는 순서 어긋남을 보지 않지만, 안쪽 규약은 한 칩 계열의 것이고 크레딧 왕복이 빈 망 지연을 늘린다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#scheduled-fabric",
   },
   "scheduled-fabric-input-balanced": {
@@ -45516,7 +45516,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "입력 균형: 링크가 죽으면 도달성 광고를 철회해 과다 가입을 막기",
     aliases: ["Input balanced mode", "Reachability withdrawal for balance"],
     definition:
-      "살포는 모든 경로가 대칭일 때만 공평하므로, 각 장비가 들어오는 용량이 나가는 용량보다 크지 않게 유지합니다. 링크를 잃으면 입력 링크 일부를 무작위로 골라 그 목적지의 도달성 광고를 내려 보내지 않고, 위쪽 장비는 그만큼 적은 용량만 씁니다. 중앙 재계산이 아니라 철회의 전파로 처리합니다.",
+      "살포는 모든 경로가 대칭일 때만 공평하므로, 각 장비는 들어오는 용량이 나가는 용량보다 크지 않게 유지한다. 링크를 잃으면 입력 링크 일부를 무작위로 골라 그 목적지의 도달성 광고를 내려 보내지 않고, 위쪽 장비는 그만큼 적은 용량만 쓴다. 중앙 재계산이 아니라 철회의 전파로 처리한다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#scheduled-fabric",
   },
   "congestion-control-choice-by-network-owner": {
@@ -45526,7 +45526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 진단, 반대 결론: 망을 쓰는 주체와 작업 배치가 처방을 가른다",
     aliases: ["Same diagnosis opposite answers", "Dedicated vs shared network congestion control"],
     definition:
-      "흐름이 적고 크면 해시가 치우친다는 진단은 같아도 처방은 갈립니다. NIC를 직접 만들 수 있는지, 망에 남의 워크로드가 섞이는지, 작업이 한 덩어리 안에 머무는지 세 질문이 전송 혼잡 제어를 끌지 맞출지, PFC를 어디까지 둘지, 패킷을 뿌릴지를 정합니다.",
+      "흐름이 적고 크면 해시가 치우친다는 진단은 같아도 처방은 갈린다. NIC를 직접 만들 수 있는지, 망에 남의 워크로드가 섞이는지, 작업이 한 덩어리 안에 머무는지 세 질문이 전송 혼잡 제어를 끌지 맞출지, PFC를 어디까지 둘지, 패킷을 뿌릴지를 정한다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#same-diagnosis-opposite-answers",
   },
   "ethernet-open-layer-three-readings": {
@@ -45536,7 +45536,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "\"이더넷 기반\"이 가리키는 층: 스위치만, 부품 전부, 포트만",
     aliases: ["Which layer is open", "What Ethernet-based means"],
     definition:
-      "이더넷 AI 망이라는 말은 세 가지로 읽힙니다. 스위치만 범용이고 NIC와 전송은 자체 제작인 경우, 전송까지 표준이고 차이가 배선·설정·운영에 있는 경우, 바깥 포트만 이더넷이고 안쪽이 한 공급자 것인 경우입니다. 다른 회사 장비와 섞었을 때 남는 기능을 물어야 구분됩니다.",
+      "이더넷 AI 망이라는 말은 세 가지로 읽힌다. 스위치만 범용이고 NIC와 전송은 자체 제작인 경우, 전송까지 표준이고 차이가 배선·설정·운영에 있는 경우, 바깥 포트만 이더넷이고 안쪽이 한 공급자 것인 경우다. 다른 회사 장비와 섞었을 때 남는 기능을 물어야 구분된다.",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#which-layer-open",
   },
   "ecn-after-adaptive-routing-exhausted": {
@@ -45546,7 +45546,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적응 라우팅이 소진된 뒤에만 ECN을 찍는 스위치와 NIC의 짝",
     aliases: ["Adaptive routing and ECN co-design", "Switch NIC coupled congestion control"],
     definition:
-      "스위치가 패킷마다 덜 붐비는 길로 돌릴 여지가 있는 짧은 폭주에는 ECN을 찍지 않고, 돌릴 곳이 다 떨어졌는데도 큐가 자랄 때만 찍는 정책입니다. 그러면 표시는 종단 혼잡만 뜻해 NIC가 과잉 반응하지 않지만, 스위치와 NIC가 서로를 가정하므로 한 공급자 짝에서만 성립합니다(NVIDIA 주장).",
+      "스위치가 패킷마다 덜 붐비는 길로 돌릴 여지가 있는 짧은 폭주에는 ECN을 찍지 않고, 돌릴 곳이 다 떨어졌는데도 큐가 자랄 때만 찍는 정책이다. 그러면 표시는 종단 혼잡만 뜻해 NIC가 과잉 반응하지 않지만, 스위치와 NIC가 서로를 가정하므로 한 공급자 짝에서만 성립한다(NVIDIA 주장).",
     canonicalHref: "/cs/gpu/ethernet-ai-fabric-cases#which-layer-open",
   },
   "batch-api-async-contract": {
@@ -45556,7 +45556,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배치 추론 API의 약속: 파일·24시간 창·반값·건별 만료",
     aliases: ["Message Batches API", "Batch API completion window", "비동기 배치 추론"],
     definition:
-      "요청을 한꺼번에 제출하고 나중에 상태를 확인해 결과를 받는 추론 호출 방식으로, 공개된 두 서비스는 표준 호출의 50% 가격과 24시간 완료 창을 내세우고 창을 넘기면 건별로 만료됩니다. 결과 순서는 제출 순서와 다를 수 있어 요청마다 붙인 id로 짝을 맞춥니다. 즉시 응답을 포기하는 대가로 값을 낮춘 계약입니다.",
+      "요청을 한꺼번에 제출하고 나중에 상태를 확인해 결과를 받는 추론 호출 방식이다. 공개된 두 서비스는 표준 호출의 50% 가격과 24시간 완료 창을 내세우고, 창을 넘기면 건별로 만료된다. 결과 순서는 제출 순서와 다를 수 있어 요청마다 붙인 id로 짝을 맞춘다. 즉시 응답을 포기하는 대신 값을 낮춘 계약이다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#contract",
   },
   "idle-gpu-hours-batch-fill": {
@@ -45566,7 +45566,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빈 GPU-시간으로 배치 일감을 채우는 셈",
     aliases: ["Idle GPU-hours", "Off-peak batch fill"],
     definition:
-      "풀 크기 × 24시간에서 대화형이 쓴 GPU-시간을 뺀 빈 양과, 배치 일감의 token 수를 GPU 한 장의 시간당 처리량으로 나눈 필요량을 비교해 추가 장비 없이 일감이 들어가는지 판정하는 계산입니다. 빈 시간이 밤에 몰려 있으면 시간대별로 나눠 셉니다.",
+      "풀 크기 × 24시간에서 대화형이 쓴 GPU-시간을 뺀 빈 양과, 배치 일감의 token 수를 GPU 한 장의 시간당 처리량으로 나눈 필요량을 견줘 추가 장비 없이 일감이 들어가는지 판정한다. 빈 시간이 밤에 몰려 있으면 시간대별로 나눠 센다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#lane-math",
   },
   "batch-deadline-admission": {
@@ -45576,7 +45576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "마감을 받는 배치 접수와 건별 만료",
     aliases: ["Deadline-based batch admission", "Batch expiry reporting"],
     definition:
-      "배치 일감을 받을 때 마감까지 남은 시간대의 예상 빈 GPU-시간이 필요량 이상일 때만 받고, 못 끝낸 건은 조용히 버리지 않고 만료 표시로 돌려주는 접수 규칙입니다. 호출한 쪽이 빠진 건을 알고 다시 낼 수 있어야 차선이 쓸모 있습니다.",
+      "배치 일감을 받을 때 마감까지 남은 시간대의 예상 빈 GPU-시간이 필요량 이상일 때만 받고, 못 끝낸 건은 조용히 버리지 않고 만료 표시로 돌려주는 접수 규칙이다. 호출한 쪽이 빠진 건을 알고 다시 낼 수 있어야 차선이 쓸모 있다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#deadline",
   },
   "kueue-quota-borrow-lend": {
@@ -45586,7 +45586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kueue의 기본 몫과 빌려 쓰기(nominalQuota·borrowingLimit·cohort)",
     aliases: ["nominalQuota", "borrowingLimit", "lendingLimit", "Kueue cohort", "ClusterQueue"],
     definition:
-      "Kueue에서 대기열(ClusterQueue)마다 기본 몫(nominalQuota)을 두고, 같은 cohort 값을 가진 대기열끼리 안 쓰는 몫을 서로 빌려 쓰게 하며, 빌릴 수 있는 최대량은 borrowingLimit, 빌려줄 수 있는 최대량은 lendingLimit로 제한하는 구조입니다. 기본 몫의 합이 풀 총량이 되도록 두면 한쪽이 놀 때 다른 쪽이 쓰되 굶지 않는 바닥이 생깁니다.",
+      "Kueue는 대기열(ClusterQueue)마다 기본 몫(nominalQuota)을 두고, 같은 cohort 값을 가진 대기열끼리 안 쓰는 몫을 빌려 쓰게 한다. 빌릴 수 있는 최대량은 borrowingLimit, 빌려줄 수 있는 최대량은 lendingLimit가 정한다. 기본 몫의 합을 풀 총량에 맞추면 한쪽이 놀 때 다른 쪽이 쓰되 굶지 않는 바닥이 생긴다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool",
   },
   "kueue-reclaim-preemption": {
@@ -45596,7 +45596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빌려 간 몫의 회수 선점(reclaimWithinCohort)",
     aliases: ["reclaimWithinCohort", "Kueue preemption", "borrowWithinCohort"],
     definition:
-      "자기 기본 몫 안에 들어가는 대기 작업이 같은 cohort에서 몫을 넘겨 쓰는 작업을 쫓아내 자리를 되찾는 선점입니다. reclaimWithinCohort가 Any면 우선순위와 무관하게 후보가 되고, 후보는 빌려 쓰는 대기열, 낮은 우선순위, 최근 입장 순으로 고릅니다. 그래서 빌린 몫에는 중단돼도 되는 일만 올립니다.",
+      "자기 기본 몫 안에 들어가는 대기 작업이 같은 cohort에서 몫을 넘겨 쓰는 작업을 쫓아내 자리를 되찾는 선점이다. reclaimWithinCohort가 Any면 우선순위와 무관하게 후보가 되고, 후보는 빌려 쓰는 대기열, 낮은 우선순위, 최근 입장 순으로 고른다. 그래서 빌린 몫에는 중단돼도 되는 일만 올린다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#shared-pool",
   },
   "preemption-chunk-size-cost": {
@@ -45606,7 +45606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선점 한 번의 낭비와 일감 조각 크기",
     aliases: ["Preemption waste", "Checkpoint granularity cost"],
     definition:
-      "쫓겨난 일감이 잃는 양을 (조각 길이 ÷ 2) × 회수된 GPU 수에 모델 재적재 시간 × GPU 수를 더해 GPU-분으로 세고 하루 일감의 비율로 읽는 값입니다. 조각이 짧을수록 평균 손실이 줄어 선점이 싸지고, 길수록 손실이 일감의 절반 가까이까지 커집니다.",
+      "쫓겨난 일감이 잃는 양을 (조각 길이 ÷ 2) × 회수된 GPU 수에 모델 재적재 시간 × GPU 수를 더해 GPU-분으로 세고, 하루 일감의 비율로 읽은 값이다. 조각이 짧을수록 평균 손실이 줄어 선점이 싸지고, 길수록 손실이 일감의 절반 가까이까지 커진다.",
     canonicalHref: "/cs/ai/batch-inference-lane-and-shared-pool#preempt-cost",
   },
   "multikueue-manager-worker-dispatch": {
@@ -45616,7 +45616,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관리 클러스터가 작업 클러스터에 Job을 보내는 MultiKueue 흐름",
     aliases: ["MultiKueue", "Manager cluster and worker clusters", "First admission wins"],
     definition:
-      "사용자는 관리 클러스터에만 Job을 내고, 관리 클러스터가 할당량을 예약한 뒤 Workload를 작업 클러스터들에 복사해 먼저 수락한 한 곳을 이긴 곳으로 기록하고 나머지 복사본을 지우며, 이긴 곳에만 Job을 만들어 상태를 계속 맞추는 구조입니다. 빈 자리를 찾는 일이지 가장 잘 맞는 곳을 고르는 일은 아닙니다.",
+      "사용자는 관리 클러스터에만 Job을 내고, 관리 클러스터는 할당량을 예약한 뒤 Workload를 작업 클러스터들에 복사한다. 먼저 수락한 한 곳을 이긴 곳으로 기록하고 나머지 복사본을 지우며, 이긴 곳에만 Job을 만들어 상태를 계속 맞추는 구조다. 빈 자리를 찾는 일이지 가장 잘 맞는 곳을 고르는 일은 아니다.",
     canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#trace",
   },
   "cohort-borrow-vs-cross-cluster-dispatch": {
@@ -45626,7 +45626,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "몫을 빌리는 일과 일을 보내는 일의 구분",
     aliases: ["Cohort borrowing vs MultiKueue dispatch", "Borrow quota vs dispatch job"],
     definition:
-      "cohort 빌려 쓰기는 한 Kueue가 보는 같은 풀에서 안 쓰는 몫이라는 숫자를 옮기고, MultiKueue는 클러스터 경계를 넘어 일(Workload와 Job) 자체를 옮깁니다. 작업 클러스터는 각자 독립된 Kueue라 자기 대기열 규칙으로 받고 쫓아냅니다. cohort가 클러스터를 넘는다는 설명은 문서에 없고 이 글의 읽기입니다.",
+      "cohort 빌려 쓰기는 한 Kueue가 보는 같은 풀에서 안 쓰는 몫이라는 숫자를 옮기고, MultiKueue는 클러스터 경계를 넘어 일(Workload와 Job) 자체를 옮긴다. 작업 클러스터는 저마다 독립된 Kueue라 자기 대기열 규칙으로 받고 쫓아낸다. cohort가 클러스터를 넘는다는 설명은 문서에 없고 이 글의 해석이다.",
     canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#borrow-vs-dispatch",
   },
   "multikueue-dispatcher-modes": {
@@ -45636,7 +45636,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AllAtOnce·Incremental·External dispatcher와 단계 지연 식",
     aliases: ["MultiKueue dispatcher", "Incremental dispatcher stepSize"],
     definition:
-      "AllAtOnce는 예약 직후 모든 작업 클러스터에 복사하고, Incremental은 목록 순서대로 기본 3곳씩 지명해 5분 안에 수락이 없으면 다음 묶음을 더하며, External은 외부 컨트롤러가 지명 목록을 적습니다. Incremental의 최대 지연은 (올림(순번 ÷ stepSize) − 1) × 5분으로 세고, 복사본 수와 시작 지연을 맞바꿉니다.",
+      "AllAtOnce는 예약 직후 모든 작업 클러스터에 복사하고, Incremental은 목록 순서대로 기본 3곳씩 지명해 5분 안에 수락이 없으면 다음 묶음을 더하며, External은 외부 컨트롤러가 지명 목록을 적는다. Incremental의 최대 지연은 (올림(순번 ÷ stepSize) − 1) × 5분이고, 세 방식은 복사본 수와 시작 지연을 맞바꾼다.",
     canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#modes",
   },
   "data-transfer-vs-wait-saved": {
@@ -45646,7 +45646,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "데이터 옮기는 시간과 줄어든 기다림의 비교",
     aliases: ["Data gravity check", "Transfer time vs queue wait"],
     definition:
-      "큐는 GPU 자리만 보고 일을 보내므로, 데이터가 다른 클러스터에 있으면 데이터 크기 × 8 ÷ 유효 대역으로 옮기는 시간을 세어 줄어든 기다림보다 짧을 때만 보내는 것이 이득이라고 판정합니다. 큰 데이터는 목록을 데이터가 있는 곳으로 제한하거나 미리 복제합니다.",
+      "큐는 GPU 자리만 보고 일을 보내므로, 데이터가 다른 클러스터에 있으면 데이터 크기 × 8 ÷ 유효 대역으로 옮기는 시간을 세어야 한다. 그 시간이 줄어든 기다림보다 짧을 때만 보내는 것이 이득이다. 큰 데이터는 목록을 데이터가 있는 곳으로 제한하거나 미리 복제한다.",
     canonicalHref: "/cs/gpu/multi-cluster-gpu-queues#data",
   },
   "kv-tier-hierarchy": {
@@ -45656,7 +45656,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV 캐시의 계층: GPU, CPU 메모리, 로컬 디스크, 다른 서버",
     aliases: ["KV cache tiering", "KV memory hierarchy"],
     definition:
-      "GPU 자리가 차서 밀려난 KV를 버리지 않고 용량이 크고 느린 곳에 내려 두는 구조입니다. GPU 메모리 → CPU 메모리 → 로컬 디스크 → 다른 서버 순으로 용량은 커지고 GPU까지의 실효 대역폭은 낮아지며, 계층마다 1 GiB를 옮기는 시간이 정해집니다.",
+      "GPU 자리가 차서 밀려난 KV를 버리지 않고 용량이 크고 느린 곳에 내려 두는 구조다. GPU 메모리 → CPU 메모리 → 로컬 디스크 → 다른 서버 순으로 용량은 커지고 GPU까지의 실효 대역폭은 낮아지며, 계층마다 1 GiB를 옮기는 시간이 정해진다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#tiers",
   },
   "kv-tier-hit-rate-working-set": {
@@ -45666,7 +45666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작업 집합 대비 용량으로 보는 계층의 적중률",
     aliases: ["Working set hit rate", "Tier capacity vs working set"],
     definition:
-      "재사용될 서로 다른 앞부분의 총 크기가 작업 집합이고, 요청이 고르게 퍼진다면 적중률은 계층 용량의 합 ÷ 작업 집합으로 어림합니다. 적중률이 오르는 만큼 GPU가 맡던 prefill이 줄지만 올리는 복사가 PCIe 선로를 씁니다.",
+      "재사용될 서로 다른 앞부분의 총 크기가 작업 집합이고, 요청이 고르게 퍼진다면 적중률은 계층 용량의 합 ÷ 작업 집합으로 어림한다. 적중률이 오르는 만큼 GPU가 맡던 prefill이 줄지만, 올리는 복사가 PCIe 선로를 쓴다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#hit-rate",
   },
   "kv-transfer-vs-recompute-break-even": {
@@ -45676,7 +45676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옮길까 다시 계산할까의 손익 분기 대역폭",
     aliases: ["Transfer vs recompute break-even", "Break-even bandwidth"],
     definition:
-      "옮기는 시간(KV byte ÷ 대역폭)과 다시 계산하는 시간(token 수 ÷ prefill 속도)이 모두 token 수에 비례하므로, 같다고 놓으면 token당 KV byte × prefill token/s라는 길이와 무관한 대역폭 기준선이 남습니다. 기준선보다 빠른 계층의 사본은 가져오고 느린 곳은 다시 계산합니다.",
+      "옮기는 시간(KV byte ÷ 대역폭)과 다시 계산하는 시간(token 수 ÷ prefill 속도)은 둘 다 token 수에 비례한다. 같다고 놓으면 token당 KV byte × prefill token/s라는, 길이와 무관한 대역폭 기준선만 남고, 기준선보다 빠른 계층의 사본은 가져오고 느린 곳은 다시 계산한다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#break-even",
   },
   "kv-copy-piece-size-penalty": {
@@ -45686,7 +45686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복사 조각이 작을 때 실효 대역폭이 떨어지는 효과",
     aliases: ["Small-copy overhead", "KV transfer batching"],
     definition:
-      "복사 호출마다 고정 준비 시간이 들면 조각이 작을수록 실효 대역폭이 선로 속도보다 크게 낮아집니다. 32 KiB 조각에 10 µs가 들면 25 GB/s 선로가 약 2.9 GB/s가 되어 기준선 아래로 내려가므로, 조각을 묶어 크게 옮겨야 합니다.",
+      "복사 호출마다 고정 준비 시간이 들면 조각이 작을수록 실효 대역폭이 선로 속도보다 크게 낮아진다. 32 KiB 조각에 10 µs가 들면 25 GB/s 선로가 약 2.9 GB/s가 되어 기준선 아래로 내려가므로, 조각을 묶어 크게 옮겨야 한다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#piece-size",
   },
   "kv-adaptive-chunk-compression": {
@@ -45696,7 +45696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV 조각 단위 압축과 텍스트 대체 선택",
     aliases: ["Adaptive KV streaming", "Chunk-wise KV encoding choice"],
     definition:
-      "KV를 조각으로 나눠 직전 조각의 수신 속도로 대역폭을 가정하고, 압축 수준마다 걸릴 시간을 어림해 지연 목표 안에서 손실이 가장 적은 수준을 고르며, 모두 늦으면 텍스트로 보내 받는 쪽이 다시 계산하게 하는 방법입니다. 이웃 token 차이값이 작다는 성질로 압축하며 손실이 있습니다.",
+      "KV를 조각으로 나눠 직전 조각의 수신 속도로 대역폭을 가정하고, 압축 수준마다 걸릴 시간을 어림해 지연 목표 안에서 손실이 가장 적은 수준을 고르는 방법이다. 모두 늦으면 텍스트로 보내 받는 쪽이 다시 계산하게 한다. 이웃 token 차이값이 작다는 성질로 압축하며 손실이 있다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#compression",
   },
   "kv-connector-scheduler-worker-split": {
@@ -45706,7 +45706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV 연결부의 스케줄러 쪽과 워커 쪽 분담",
     aliases: ["Scheduler-side and worker-side connector", "KV cache layer between engine and storage"],
     definition:
-      "엔진과 저장소 사이에 연결부를 두어 조합마다 코드를 새로 쓰지 않게 하는 구조입니다. 스케줄러 쪽은 어떤 전송을 할지 정하고, 워커 쪽은 attention 모듈과 함께 KV를 층별로 저장하고 불러옵니다. 층별 불러오기는 질문 부분의 계산과 겹칠 수 있습니다.",
+      "엔진과 저장소 사이에 연결부를 두어 조합마다 코드를 새로 쓰지 않게 하는 구조다. 스케줄러 쪽은 어떤 전송을 할지 정하고, 워커 쪽은 attention 모듈과 함께 KV를 층별로 저장하고 불러온다. 층별 불러오기는 질문 부분의 계산과 겹칠 수 있다.",
     canonicalHref: "/cs/ai/kv-cache-tiering-offload-vs-recompute#connector",
   },
   "model-load-path-slowest-tier": {
@@ -45716,7 +45716,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가중치 로딩 경로의 네 구간과 가장 느린 구간",
     aliases: ["Model loading path", "Checkpoint loading bottleneck tier"],
     definition:
-      "가중치는 원격 저장소, 로컬 디스크, 호스트 메모리, GPU 메모리의 네 구간을 지나 올라오며, 구간을 겹쳐 돌리면 전체 시간은 모델 크기를 가장 느린 구간의 대역폭으로 나눈 값으로 모입니다. 16 GB는 CPU 메모리에서 0.64초, 디스크에서 2.67초, 원격에서 16초입니다.",
+      "가중치는 원격 저장소, 로컬 디스크, 호스트 메모리, GPU 메모리의 네 구간을 지나 올라오며, 구간을 겹쳐 돌리면 전체 시간은 모델 크기를 가장 느린 구간의 대역폭으로 나눈 값으로 모인다. 16 GB는 CPU 메모리에서 0.64초, 디스크에서 2.67초, 원격에서 16초가 걸린다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#path",
   },
   "loading-optimized-checkpoint-format": {
@@ -45726,7 +45726,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "순차로 읽는 체크포인트 형식과 다계층 로더",
     aliases: ["Loading-optimized checkpoint", "Sequential tensor partition with index"],
     definition:
-      "GPU마다 쓸 텐서를 한 덩어리로 모은 이진 파일과 텐서 이름에서 GPU·시작 위치·크기로 가는 색인을 따로 두어, 큰 덩어리를 순차로 읽고 주소를 계산하는 형식입니다. 직접 입출력, 고정 메모리, 여러 스레드, 파이프라인을 함께 써 선로 속도에 가깝게 읽습니다.",
+      "GPU마다 쓸 텐서를 한 덩어리로 모은 이진 파일과 텐서 이름에서 GPU·시작 위치·크기로 가는 색인을 따로 두어, 큰 덩어리를 순차로 읽고 주소를 계산하는 형식이다. 직접 입출력, 고정 메모리, 여러 스레드, 파이프라인을 함께 써서 선로 속도에 가깝게 읽는다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#format",
   },
   "model-sleep-levels": {
@@ -45736,7 +45736,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "모델 재우기의 두 레벨: 가중치를 CPU로 내릴까 버릴까",
     aliases: ["Sleep mode level 1 and 2", "GPU memory sleep"],
     definition:
-      "서버 프로세스를 멈추지 않고 GPU 메모리를 푸는 방식입니다. 레벨 1은 가중치를 CPU 메모리에 옮기고 KV 캐시를 버려 빨리 깨우고, 레벨 2는 가중치까지 버려 CPU 메모리를 아끼는 대신 깨울 때 가중치를 다시 올립니다. 깨우는 시간 수치는 문서에 없습니다.",
+      "서버 프로세스를 멈추지 않고 GPU 메모리를 푸는 방식이다. 레벨 1은 가중치를 CPU 메모리에 옮기고 KV 캐시를 버려 빨리 깨우고, 레벨 2는 가중치까지 버려 CPU 메모리를 아끼는 대신 깨울 때 가중치를 다시 올린다. 깨우는 시간 수치는 문서에 없다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#sleep",
   },
   "wake-time-ttft-tail": {
@@ -45746,7 +45746,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "깨우는 시간이 첫 토큰 지연의 꼬리에 얹히는 계산",
     aliases: ["Wake latency on TTFT", "Sleeping-model request penalty"],
     definition:
-      "재운 모델로 가는 요청의 비율 × 깨우는 시간이 평균 증가이고, 그 비율의 요청은 깨우는 시간 전체를 첫 토큰 지연에 더해 받습니다. 평균은 작아 보여도 꼬리는 지연 목표를 넘을 수 있어 재울 모델은 요청 빈도와 지연 목표로 고릅니다.",
+      "재운 모델로 가는 요청의 비율 × 깨우는 시간이 평균 증가이고, 그 비율의 요청은 깨우는 시간 전체를 첫 토큰 지연에 더해 받는다. 평균은 작아 보여도 꼬리는 지연 목표를 넘을 수 있어서, 재울 모델은 요청 빈도와 지연 목표로 고른다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#wake-time",
   },
   "tokens-only-live-migration": {
@@ -45756,7 +45756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV 대신 토큰만 보내는 실행 중 요청 이전",
     aliases: ["Token-only request migration", "Live migration by recompute"],
     definition:
-      "돌던 요청을 다른 서버로 옮길 때 입력과 지금까지 생성한 토큰만 보내고 받는 쪽이 KV를 다시 계산하는 방식입니다. 토큰은 수십 KB이고 KV는 수 GB라 느린 망에서 유리하지만, 망이 옮기기 대 계산의 기준선 3.3 GB/s를 넘으면 KV 전송이 더 빠를 수 있습니다.",
+      "돌던 요청을 다른 서버로 옮길 때 입력과 지금까지 생성한 토큰만 보내고 받는 쪽이 KV를 다시 계산하는 방식이다. 토큰은 수십 KB이고 KV는 수 GB라 느린 망에서 유리하지만, 망이 옮기기 대 계산의 기준선 3.3 GB/s를 넘으면 KV 전송이 더 빠를 수 있다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#migrate",
   },
   "startup-time-aware-placement": {
@@ -45766,7 +45766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시작 시간을 어림해 서버를 고르는 배치",
     aliases: ["Startup-time-optimized scheduling", "Checkpoint-locality scheduling"],
     definition:
-      "서버마다 모델이 어느 계층에 있는지와 대기 시간을 알고, 대기 + 모델 크기 ÷ 가장 느린 계층 대역폭으로 시작 시간을 어림해 가장 짧은 곳으로 요청을 보냅니다. 서버가 바쁘면 돌던 요청을 옮기는 비용을 더해 비교합니다.",
+      "서버마다 모델이 어느 계층에 있는지와 대기 시간을 알고, 대기 + 모델 크기 ÷ 가장 느린 계층 대역폭으로 시작 시간을 어림해 가장 짧은 곳으로 요청을 보낸다. 서버가 바쁘면 돌던 요청을 옮기는 비용을 더해 비교한다.",
     canonicalHref: "/cs/ai/model-sleep-wake-and-load-time#scheduler",
   },
   "gpu-failure-visibility-three-classes": {
@@ -45776,7 +45776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU 고장의 세 부류: 명시적 오류, 멈춤, 조용한 값 오염",
     aliases: ["GPU failure visibility classes", "Explicit hang and silent GPU failures"],
     definition:
-      "같은 GPU 고장도 시스템이 알아채는 정도로 나뉩니다. 오류 번호나 종료 코드가 남는 명시적 고장, 오류 없이 모든 프로세스가 서 버리는 멈춤, 작업은 도는데 값만 틀리는 조용한 오염입니다. 뒤로 갈수록 원인 찾기가 어렵고 대응이 비쌉니다.",
+      "같은 GPU 고장도 시스템이 알아채는 정도로 나뉜다. 오류 번호나 종료 코드가 남는 명시적 고장, 오류 없이 모든 프로세스가 서 버리는 멈춤, 작업은 도는데 값만 틀리는 조용한 오염이 있다. 뒤로 갈수록 원인 찾기가 어렵고 대응이 비싸다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#failure-classes",
   },
   "xid-triage-action-table": {
@@ -45786,7 +45786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Xid 번호별 조치표와 조건부 분기",
     aliases: ["Xid triage table", "GPU Xid action table"],
     definition:
-      "NVIDIA 드라이버가 커널 로그에 남기는 Xid 번호마다 할 일을 정한 표입니다. 같은 번호도 뒤따르는 번호나 비트에 따라 조치가 갈리므로(Xid 48 뒤에 63·64가 오는가), 감시기가 번호 하나가 아니라 조합을 읽어야 자동 대응의 규칙이 됩니다.",
+      "NVIDIA 드라이버가 커널 로그에 남기는 Xid 번호마다 할 일을 정한 표다. 같은 번호도 뒤따르는 번호나 비트에 따라 조치가 갈리므로(Xid 48 뒤에 63·64가 오는가), 감시기가 번호 하나가 아니라 조합을 읽어야 자동 대응의 규칙이 된다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#failure-classes",
   },
   "over-eviction-fast-isolation": {
@@ -45796,7 +45796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원인 규명보다 빠른 격리: 과잉 축출",
     aliases: ["Over-eviction", "Fast isolation over exact localization"],
     definition:
-      "범인일 수 있는 노드나 병렬 그룹을 정확한 원인을 찾기 전에 넉넉히 빼고 예비 노드로 이어 가는 방식입니다. 멀쩡한 노드를 잠시 놀리는 대가를 치르므로 곧바로 투입할 예비 노드가 있어야 이득이고, 원인 분석은 격리한 노드에서 나중에 합니다.",
+      "범인일 수 있는 노드나 병렬 그룹을 정확한 원인을 찾기 전에 넉넉히 빼고 예비 노드로 이어 가는 방식이다. 멀쩡한 노드를 잠시 놀리는 대가가 따르므로 곧바로 투입할 예비 노드가 있어야 이득이고, 원인 분석은 격리한 노드에서 나중에 한다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
   },
   "stack-trace-majority-outlier": {
@@ -45806,7 +45806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "호출 스택 묶기로 멈춤의 소수 노드 찾기",
     aliases: ["Stack trace aggregation", "Hang diagnosis by stack majority"],
     definition:
-      "오류 없이 멈춘 작업에서 모든 프로세스의 호출 스택을 모아 같은 것끼리 묶고, 가장 큰 묶음을 정상, 나머지를 의심으로 보는 진단입니다. 건강한 노드 대부분이 같은 자리에서 기다린다는 전제가 있어야 하며 64 대 64처럼 다수가 없으면 통하지 않습니다.",
+      "오류 없이 멈춘 작업에서 모든 프로세스의 호출 스택을 모아 같은 것끼리 묶고, 가장 큰 묶음은 정상, 나머지는 의심으로 보는 진단이다. 건강한 노드 대부분이 같은 자리에서 기다린다는 전제가 있어야 하며, 64 대 64처럼 다수가 없으면 통하지 않는다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
   },
   "warm-standby-spare-nodes-p99": {
@@ -45816,7 +45816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예비 노드: 과거 고장 분포의 99번째 백분위로 대수 정하기",
     aliases: ["Warm standby nodes", "Spare node sizing by P99"],
     definition:
-      "미리 자가 점검을 마친 노드를 대기시켜 두었다가 고장 난 노드 자리에 바로 투입하는 방식입니다. 대수는 과거 하루 고장 수의 분포에서 99번째 백분위로 정해, 대부분의 날에 부족하지 않으면서 놀리는 노드를 줄입니다.",
+      "미리 자가 점검을 마친 노드를 대기시켜 두었다가 고장 난 노드 자리에 바로 투입하는 방식이다. 대수는 과거 하루 고장 수의 분포에서 99번째 백분위로 정해, 대부분의 날에 부족하지 않으면서 놀리는 노드를 줄인다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#fast-isolation",
   },
   "job-mttf-inverse-gpu-count": {
@@ -45826,7 +45826,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작업의 평균 고장 간격은 GPU 수에 반비례",
     aliases: ["Job MTTF scaling", "MTTF inversely proportional to GPU count"],
     definition:
-      "노드가 독립적으로 일정한 비율로 고장 난다고 보면 작업의 고장률은 노드 수에 비례하고 평균 고장 간격(MTTF)은 그 역수입니다. 노드당 고장률을 고정하면 GPU가 16배가 될 때 간격은 16분의 1이 됩니다. 랙·전원 단위의 동시 고장은 이 모형 밖입니다.",
+      "노드가 독립적으로 일정한 비율로 고장 난다고 보면 작업의 고장률은 노드 수에 비례하고 평균 고장 간격(MTTF)은 그 역수다. 노드당 고장률을 고정하면 GPU가 16배가 될 때 간격은 16분의 1이 된다. 랙·전원 단위의 동시 고장은 이 모형 밖이다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
   },
   "ettr-effective-training-time-ratio": {
@@ -45836,7 +45836,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ETTR: 쓸 수 있던 시간 중 진도가 난 비율",
     aliases: ["ETTR", "Effective Training Time Ratio"],
     definition:
-      "작업이 쓸 수 있었던 시계 시간 가운데 실제로 진도가 나간 시간의 비율입니다. 진도가 안 나가는 시간은 대기, 고장 뒤 마지막 체크포인트 이후 날린 계산, 재시작 준비이며 사용자 코드 오류는 빼고 클러스터 탓만 셉니다. 이 글의 단순화 식은 MTTF ÷ (MTTF + L)입니다.",
+      "작업이 쓸 수 있었던 시계 시간 가운데 실제로 진도가 나간 시간의 비율이다. 진도가 안 나가는 시간은 대기, 고장 뒤 마지막 체크포인트 이후 날린 계산, 재시작 준비이며 사용자 코드 오류는 빼고 클러스터 탓만 센다. 이 글의 단순화 식은 MTTF ÷ (MTTF + L)이다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
   },
   "lemon-node-history-screening": {
@@ -45846,7 +45846,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이력으로 문제 노드를 미리 빼기",
     aliases: ["Lemon node detection", "Problem node screening by history"],
     definition:
-      "같은 노드가 반복해서 작업을 끊는 것을 며칠에서 몇 주의 이력으로 알아내 스케줄러에서 미리 빼는 방식입니다. 터진 뒤에 복구 시간을 줄이는 방법과 달리 고장이 오는 횟수 자체를 줄여 평균 고장 간격을 늘립니다. 신호와 문턱값은 클러스터마다 손으로 맞춥니다.",
+      "같은 노드가 반복해서 작업을 끊는 것을 며칠에서 몇 주의 이력으로 알아내 스케줄러에서 미리 빼는 방식이다. 터진 뒤에 복구 시간을 줄이는 방법과 달리 고장이 오는 횟수 자체를 줄여 평균 고장 간격을 늘린다. 신호와 문턱값은 클러스터마다 손으로 맞춘다.",
     canonicalHref: "/cs/gpu/gpu-node-failure-triage-and-ettr#ettr-and-history",
   },
   "gpu-fragmentation-free-sum-vs-per-node-fit": {
@@ -45856,7 +45856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU 조각남: 빈 GPU 합계가 충분해도 노드 하나가 못 채우는 상태",
     aliases: ["Per-node GPU fit vs cluster free sum"],
     definition:
-      "파드는 노드 하나 안에서만 돌기 때문에 요청이 들어맞는지는 클러스터의 빈 GPU 합계가 아니라 노드 하나의 빈 GPU로 정해집니다. 노드 4대에 4장씩 비어 있으면 합계 16장이어도 8 GPU 파드는 들어갈 노드가 0대라 Pending에 머뭅니다.",
+      "파드는 노드 하나 안에서만 돌기 때문에 요청이 들어맞는지는 클러스터의 빈 GPU 합계가 아니라 노드 하나의 빈 GPU로 정해진다. 노드 4대에 4장씩 비어 있으면 합계 16장이어도 8 GPU 파드는 들어갈 노드가 0대라 Pending에 머문다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#why-fragments",
   },
   "least-allocated-spreads-gpus": {
@@ -45866,7 +45866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LeastAllocated 기본 점수가 GPU 조각을 퍼뜨리는 이유",
     aliases: ["LeastAllocated scoring strategy", "Default spread scoring"],
     definition:
-      "NodeResourcesFit의 기본 점수 전략은 자원을 덜 쓴 노드에 높은 점수를 줍니다. 새 파드가 늘 가장 한가한 노드로 가므로 부하는 고르게 퍼지지만, 한 번에 여러 장을 붙여 받는 GPU에서는 모든 노드에 작은 빈 조각이 남습니다.",
+      "NodeResourcesFit의 기본 점수 전략은 자원을 덜 쓴 노드에 높은 점수를 준다. 새 파드가 늘 가장 한가한 노드로 가므로 부하는 고르게 퍼지지만, 한 번에 여러 장을 붙여 받는 GPU에서는 모든 노드에 작은 빈 조각이 남는다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#why-fragments",
   },
   "most-allocated-bin-packing-score": {
@@ -45876,7 +45876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MostAllocated: 많이 찬 노드에 높은 점수를 주는 꽉 채우기",
     aliases: ["MostAllocated", "Kubernetes bin packing score"],
     definition:
-      "NodeResourcesFit의 scoringStrategy를 MostAllocated로 두면 resources에 적은 자원의 사용률을 가중 평균해 이미 많이 찬 노드가 높은 점수를 받습니다. 파드가 쓰던 노드를 먼저 채우고 가장 한가한 노드가 비어 줄이기 쉬워집니다.",
+      "NodeResourcesFit의 scoringStrategy를 MostAllocated로 두면 resources에 적은 자원의 사용률을 가중 평균해 이미 많이 찬 노드가 높은 점수를 받는다. 파드가 쓰던 노드를 먼저 채우고 가장 한가한 노드가 비어 줄이기 쉬워진다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
   },
   "requested-to-capacity-ratio-shape-weight": {
@@ -45886,7 +45886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RequestedToCapacityRatio: 사용률별 점수 곡선과 자원 가중치",
     aliases: ["RequestedToCapacityRatio", "Scoring shape and resource weight"],
     definition:
-      "사용률 구간마다 점수를 정하는 shape 곡선을 직접 써서 꽉 채우기(0→0점, 100→10점)나 그 반대를 만듭니다. 점수는 요청에 사용분을 더한 사용률로 계산해 resources의 자원별 점수를 weight로 가중 평균하고, GPU 이름을 목록에 넣고 weight를 키워야 GPU가 선택을 좌우합니다.",
+      "사용률 구간마다 점수를 정하는 shape 곡선을 직접 써서 꽉 채우기(0→0점, 100→10점)나 그 반대를 만든다. 점수는 요청에 사용분을 더한 사용률로 계산해 resources의 자원별 점수를 weight로 가중 평균하며, GPU 이름을 목록에 넣고 weight를 키워야 GPU가 선택을 좌우한다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
   },
   "bin-packing-blast-radius-tradeoff": {
@@ -45896,7 +45896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "꽉 채우기의 대가: 노드 하나가 죽을 때 한꺼번에 잃는 파드",
     aliases: ["Bin packing blast radius", "Spread vs pack availability tradeoff"],
     definition:
-      "파드를 모으면 큰 요청이 들어갈 빈 노드가 남지만 찬 노드 하나가 죽을 때 잃는 파드가 늘어납니다. 2 GPU 파드 4개를 한 노드에 모으면 한 노드 고장으로 4개를, 퍼뜨리면 2개를 잃으므로 선택은 요청 크기 분포와 가용성 요구가 정합니다.",
+      "파드를 모으면 큰 요청이 들어갈 빈 노드가 남지만 찬 노드 하나가 죽을 때 잃는 파드가 늘어난다. 2 GPU 파드 4개를 한 노드에 모으면 한 노드 고장으로 4개를, 퍼뜨리면 2개를 잃으므로 선택은 요청 크기 분포와 가용성 요구가 정한다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#bin-packing-scoring",
   },
   "replicaset-scale-in-selection-order": {
@@ -45906,7 +45906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ReplicaSet 축소 때 지울 파드를 고르는 네 규칙 순서",
     aliases: ["ReplicaSet scale-down order", "Pod deletion order on scale-in"],
     definition:
-      "복제본을 줄일 때 컨트롤러는 Pending 파드, 삭제 비용 주석이 낮은 파드, 복제본이 많은 노드의 파드, 더 최근에 만든 파드 순으로 고르고 모두 같으면 무작위입니다. 세 번째 규칙이 가장 찬 노드를 먼저 헐어 꽉 채운 배치를 다시 조각냅니다.",
+      "복제본을 줄일 때 컨트롤러는 Pending 파드, 삭제 비용 주석이 낮은 파드, 복제본이 많은 노드의 파드, 더 최근에 만든 파드 순으로 고르고 모두 같으면 무작위로 고른다. 세 번째 규칙이 가장 찬 노드를 먼저 헐어 꽉 채운 배치를 다시 조각낸다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#scale-in-order",
   },
   "pod-deletion-cost-annotation": {
@@ -45916,7 +45916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "pod-deletion-cost: 줄이기 직전에 한 번 매기는 삭제 비용",
     aliases: ["controller.kubernetes.io/pod-deletion-cost", "Pod deletion cost annotation"],
     definition:
-      "파드에 붙이는 정수 주석으로 값이 낮을수록 같은 ReplicaSet 안에서 먼저 지워집니다. 값을 노드의 복제본 수로 매기면 덜 찬 노드가 먼저 비지만, 문서에 따르면 최선 노력이라 순서를 보장하지 않고 자주 갱신하면 API 서버에 업데이트가 쏟아지므로 줄이기 직전 한 번만 매깁니다.",
+      "파드에 붙이는 정수 주석으로, 값이 낮을수록 같은 ReplicaSet 안에서 먼저 지워진다. 값을 노드의 복제본 수로 매기면 덜 찬 노드가 먼저 비지만, 문서에 따르면 최선 노력이라 순서를 보장하지 않고 자주 갱신하면 API 서버에 업데이트가 쏟아지므로 줄이기 직전 한 번만 매긴다.",
     canonicalHref: "/cs/gpu/gpu-fragmentation-bin-packing-and-scale-in#scale-in-order",
   },
   "fixed-speculation-length-mismatch": {
@@ -45926,7 +45926,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "고정 추측 길이가 요청마다 어긋나는 이유",
     aliases: ["Static speculation length mismatch"],
     definition:
-      "후보가 맞을 확률 α가 요청마다 다르면 이득이 최대인 길이 K도 다르다는 점입니다. 위치마다 같은 α라는 가정에서 회차 시간 c×K+v, 확정 수 1+α+…+α^K로 재면 α=0.9인 요청은 K가 커질수록 이득이 늘고 α=0.5인 요청은 K가 2~3을 넘으면 이득이 줄어, 한 K는 한쪽을 손해 봅니다.",
+      "후보가 맞을 확률 α가 요청마다 다르면 이득이 최대인 길이 K도 다르다는 점이다. 위치마다 같은 α라는 가정에서 회차 시간 c×K+v, 확정 수 1+α+…+α^K로 재면 α=0.9인 요청은 K가 커질수록 이득이 늘고 α=0.5인 요청은 K가 2~3을 넘으면 이득이 줄어, 한 K는 한쪽이 손해를 본다.",
     canonicalHref: "/cs/ai/speculation-length-adaptation#fixed-k-ledger",
   },
   "posthoc-kl-variance-signal": {
@@ -45936,7 +45936,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검증 뒤 KL 발산의 최근 출렁임(WVIR)",
     aliases: ["WVIR", "Weighted variance ratio of KL divergence"],
     definition:
-      "검증이 끝난 뒤 얻는 초안·대상 분포의 KL 발산 기록에서 최근 10회와 30회의 가중 분산(가중치 0.85배씩 감소)의 비를 구한 값입니다. 1보다 크면 최근이 평소보다 불안정합니다. 토큰 하나의 수락을 맞히는 예측기가 아니라 구간의 안정을 알리는 진단이며 한 걸음 늦습니다.",
+      "검증이 끝난 뒤 얻는 초안·대상 분포의 KL 발산 기록에서 최근 10회와 30회의 가중 분산(가중치 0.85배씩 감소)의 비를 구한 값이다. 1보다 크면 최근이 평소보다 불안정하다. 토큰 하나의 수락을 맞히는 예측기가 아니라 구간의 안정을 알리는 진단이며 한 걸음 늦다.",
     canonicalHref: "/cs/ai/speculation-length-adaptation#signal",
   },
   "per-request-speculation-length-update": {
@@ -45946,7 +45946,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "요청별 추측 길이 갱신식",
     aliases: ["Per-request speculation length", "Adaptive speculation length"],
     definition:
-      "요청의 K를 (1−SF×WVIR)×(K_max−K_min)+K_min으로 정하고 SF×WVIR이 1을 넘으면 K_min으로 내리는 규칙입니다. SF는 직전 KL 발산 평균 μ의 e^(2μ)−1입니다. 안정하면 K_max 가까이 길고 흔들릴수록 줄어듭니다. 정수 처리 방식은 이 글이 확인하지 못했습니다.",
+      "요청의 K를 (1−SF×WVIR)×(K_max−K_min)+K_min으로 정하고 SF×WVIR이 1을 넘으면 K_min으로 내리는 규칙이다. SF는 직전 KL 발산 평균 μ의 e^(2μ)−1이다. 안정하면 K_max 가까이 길고 흔들릴수록 줄어든다. 정수 처리 방식은 이 글이 확인하지 못했다.",
     canonicalHref: "/cs/ai/speculation-length-adaptation#per-request",
   },
   "batch-speculation-length-cap": {
@@ -45956,7 +45956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배치 추측 길이 상한과 지각생",
     aliases: ["Batch speculation length cap", "Straggler in speculative batch"],
     definition:
-      "요청별 길이를 그대로 쓰면 가장 긴 요청에 맞춰 초안 쓰기가 이어져 짧은 요청이 기다리는 지각생 문제가 생기고, 요청별 길이의 산술 평균(제곱 오차 합을 최소로 하는 값)을 공통 상한으로 두어 푸는 방법입니다. 상한은 가장 잘 맞는 요청의 확정 수를 깎는 거래이며 단순 모형에서는 처리량이 거의 그대로입니다.",
+      "요청별 길이를 그대로 쓰면 가장 긴 요청에 맞춰 초안 쓰기가 이어져 짧은 요청이 기다리는 지각생 문제가 생기고, 요청별 길이의 산술 평균(제곱 오차 합을 최소로 하는 값)을 공통 상한으로 두어 푸는 방법이다. 상한은 가장 잘 맞는 요청의 확정 수를 깎는 거래이며 단순 모형에서는 처리량이 거의 그대로다.",
     canonicalHref: "/cs/ai/speculation-length-adaptation#batch-cap",
   },
   "speculation-length-signal-families": {
@@ -45966,7 +45966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "추측 길이를 정하는 신호의 세 부류",
     aliases: ["Speculation length control signals"],
     definition:
-      "길이를 정하는 신호를 읽는 시점과 대상으로 나눈 분류입니다. 배치 크기를 읽는 조회표, 후보를 쓰기 전 초안 모델의 확신, 검증 뒤 분포 차이의 출렁임이 있고 풀려는 문제가 달라 서로 대신하지 못합니다.",
+      "길이를 정하는 신호를 읽는 시점과 대상으로 나눈 분류다. 배치 크기를 읽는 조회표, 후보를 쓰기 전 초안 모델의 확신, 검증 뒤 분포 차이의 출렁임이 있고, 풀려는 문제가 달라 서로 대신하지 못한다.",
     canonicalHref: "/cs/ai/speculation-length-adaptation#other-controls",
   },
   "scale-out-l4-balancer-flow-affinity": {
@@ -45976,7 +45976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분산기를 여러 대로 늘릴 때의 연결 일관성 문제",
     aliases: ["ECMP in front of load balancers", "Scale-out L4 load balancer"],
     definition:
-      "앞단 라우터가 ECMP로 패킷을 분산기 여러 대에 나누면 분산기 목록이 바뀔 때 같은 연결이 다른 분산기로 갑니다. 라우터가 나머지로 고른다고 가정하면 3대에서 4대가 될 때 해시 12개 중 9개(75퍼센트)가 옮겨 가며, 새 분산기에는 그 연결의 기록이 없어도 같은 서버를 골라야 합니다.",
+      "앞단 라우터가 ECMP로 패킷을 분산기 여러 대에 나누면 분산기 목록이 바뀔 때 같은 연결이 다른 분산기로 간다. 라우터가 나머지로 고른다고 가정하면 3대에서 4대가 될 때 해시 12개 중 9개(75퍼센트)가 옮겨 가며, 새 분산기에는 그 연결의 기록이 없어도 같은 서버를 골라야 한다.",
     canonicalHref: "/cs/cloud/software-l4-balancer-internals#ecmp-split",
   },
   "connection-table-plus-hash-table-two-layers": {
@@ -45986,7 +45986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연결표와 해시 표의 두 겹",
     aliases: ["Connection tracking plus consistent hashing"],
     definition:
-      "분산기가 패킷마다 연결표(5-튜플 해시 → 서버, 고정 크기)를 먼저 보고 없으면 해시 표로 서버를 고른 뒤 연결표에 적는 구조입니다. 연결표는 서버 목록이 바뀔 때 이미 시작한 연결을 지키고, 해시 표는 분산기가 바뀌거나 연결표가 가득 찬 때 상태 공유 없이 같은 서버를 고르는 안전망입니다.",
+      "분산기가 패킷마다 연결표(5-튜플 해시 → 서버, 고정 크기)를 먼저 보고 없으면 해시 표로 서버를 고른 뒤 연결표에 적는 구조다. 연결표는 서버 목록이 바뀔 때 이미 시작한 연결을 지키고, 해시 표는 분산기가 바뀌거나 연결표가 가득 찬 때 상태 공유 없이 같은 서버를 고르는 안전망이다.",
     canonicalHref: "/cs/cloud/software-l4-balancer-internals#two-layers",
   },
   "maglev-hash-lookup-table": {
@@ -45996,7 +45996,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Maglev 해시 표(소수 크기 선호 순서 채우기)",
     aliases: ["Maglev hashing", "Maglev consistent hashing"],
     definition:
-      "크기가 소수 M인 표를 서버들이 돌아가며 자기 선호 순서((offset + j × skip) mod M)의 첫 빈 칸을 차지해 채우는 방법입니다. 서버별 칸 수가 최대 하나 차이로 고르고, 서버가 빠져도 대부분의 칸이 유지되지만 균형을 위해 한 칸 정도가 더 바뀝니다. 7칸 예에서 서버 B를 빼면 3칸이 바뀝니다.",
+      "크기가 소수 M인 표를 서버들이 돌아가며 자기 선호 순서((offset + j × skip) mod M)의 첫 빈 칸을 차지해 채우는 방법이다. 서버별 칸 수가 최대 하나 차이로 고르고, 서버가 빠져도 대부분의 칸이 유지되지만 균형을 위해 한 칸 정도가 더 바뀐다. 7칸 예에서 서버 B를 빼면 3칸이 바뀐다.",
     canonicalHref: "/cs/cloud/software-l4-balancer-internals#maglev-table",
   },
   "l4-encapsulation-direct-server-return": {
@@ -46006,7 +46006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "감싸서 전달하는 DSR(GRE·IPIP)",
     aliases: ["GRE encapsulation DSR", "IPIP DSR"],
     definition:
-      "분산기가 고른 서버로 패킷을 바깥 IP 머리로 감싸 보내고 서버가 벗겨 처리한 뒤 출발지를 VIP로 적어 클라이언트에게 직접 응답하는 방식입니다. MAC만 바꾸는 DSR과 달리 서버가 다른 망에 있어도 되지만 바깥 머리만큼 패킷이 커져 MTU 제약이 생깁니다(해석).",
+      "분산기가 고른 서버로 패킷을 바깥 IP 머리로 감싸 보내면 서버가 벗겨 처리한 뒤 출발지를 VIP로 적어 클라이언트에게 직접 응답하는 방식이다. MAC만 바꾸는 DSR과 달리 서버가 다른 망에 있어도 되지만 바깥 머리만큼 패킷이 커져 MTU 제약이 생긴다(해석).",
     canonicalHref: "/cs/cloud/software-l4-balancer-internals#forwarding",
   },
   "xdp-kernel-bypass-packet-path": {
@@ -46016,7 +46016,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "커널을 거치지 않는 패킷 경로와 XDP",
     aliases: ["Kernel bypass load balancer", "XDP_TX load balancer"],
     definition:
-      "작은 패킷을 선로 속도로 처리하려고 일반 커널 네트워크 스택을 건너뛰는 경로입니다. Maglev는 NIC와 사용자 공간이 패킷 풀을 공유하는 방식으로, XDP는 드라이버 수신 경로의 skb 할당 전 지점에서 프로그램이 패킷을 버리거나 올리거나 같은 NIC로 되돌려 보내는 방식으로 이를 구현합니다. 10Gbps에서 100바이트 패킷은 약 9.06Mpps, 패킷당 약 110나노초입니다.",
+      "작은 패킷을 선로 속도로 처리하려고 일반 커널 네트워크 스택을 건너뛰는 경로다. Maglev는 NIC와 사용자 공간이 패킷 풀을 공유하는 방식으로, XDP는 드라이버 수신 경로의 skb 할당 전 지점에서 프로그램이 패킷을 버리거나 올리거나 같은 NIC로 되돌려 보내는 방식으로 이를 구현한다. 10Gbps에서 100바이트 패킷은 약 9.06Mpps, 패킷당 약 110나노초다.",
     canonicalHref: "/cs/cloud/software-l4-balancer-internals#fast-path",
   },
   "bearer-token-possession-equals-authority": {
@@ -46026,7 +46026,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "소지자 토큰은 가진 쪽이 곧 주인",
     aliases: ["Bearer token", "OAuth bearer token"],
     definition:
-      "토큰을 가진 쪽 누구나 다른 소지자와 같은 방식으로 쓸 수 있고 쓸 때 키 소유를 증명하지 않는 토큰입니다. 서명은 발급자가 만들었다는 것만 보증해 요청자가 발급받은 쪽인지는 보증하지 않으므로, 로그나 저장소에서 새면 남은 수명 동안 그대로 통합니다. 수명 60분 토큰이 10분에 새면 3,000초입니다.",
+      "토큰을 가진 쪽 누구나 다른 소지자와 같은 방식으로 쓸 수 있고 쓸 때 키 소유를 증명하지 않는 토큰이다. 서명은 발급자가 만들었다는 것만 보증해 요청자가 발급받은 쪽인지는 보증하지 않으므로, 로그나 저장소에서 새면 남은 수명 동안 그대로 통한다. 수명 60분 토큰이 10분에 새면 3,000초다.",
     canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#bearer-weakness",
   },
   "dpop-proof-of-possession-per-request": {
@@ -46036,7 +46036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "DPoP: 토큰을 공개키에 묶고 요청마다 서명한 증명",
     aliases: ["DPoP", "RFC 9449", "Demonstrating Proof of Possession"],
     definition:
-      "접근 토큰 안에 클라이언트 공개키의 지문(jkt)을 넣어 발급하고, 요청마다 개인키로 서명한 증명 JWT(jti, htm, htu, iat, ath 포함)를 DPoP 머리에 붙이게 하는 방법입니다. 서버는 서명, 메서드·주소, 시각, 토큰 해시, 공개키 지문과 토큰의 jkt를 대조합니다. 토큰만 훔친 공격은 개인키가 없어 증명을 못 만듭니다.",
+      "접근 토큰 안에 클라이언트 공개키의 지문(jkt)을 넣어 발급하고, 요청마다 개인키로 서명한 증명 JWT(jti, htm, htu, iat, ath 포함)를 DPoP 머리에 붙이게 하는 방법이다. 서버는 서명, 메서드·주소, 시각, 토큰 해시, 공개키 지문과 토큰의 jkt를 대조한다. 토큰만 훔친 공격은 개인키가 없어 증명을 만들지 못한다.",
     canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#dpop-proof",
   },
   "dpop-proof-replay-defense": {
@@ -46046,7 +46046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "DPoP 증명 재전송 방어(시간 창·증명 번호·서버 nonce)",
     aliases: ["DPoP jti tracking", "DPoP-Nonce"],
     definition:
-      "복사한 증명의 재사용을 허용 시간(iat), 서버가 기억하는 증명 번호(jti)와 서버가 준 예측하기 어려운 nonce로 막는 방법입니다. ath는 증명을 토큰 수명 안으로만 제한할 뿐 재전송 자체를 막지 못합니다. 번호 기억은 초당 200건·허용 60초일 때 12,000개(해시 32바이트면 375KiB)이고 서버 여러 대의 상태 공유가 비용입니다.",
+      "복사한 증명의 재사용을 허용 시간(iat), 서버가 기억하는 증명 번호(jti), 서버가 준 예측하기 어려운 nonce로 막는 방법이다. ath는 증명을 토큰 수명 안으로만 제한할 뿐 재전송 자체를 막지 못한다. 번호를 기억하려면 초당 200건·허용 60초일 때 12,000개(해시 32바이트면 375KiB)가 필요하고, 서버 여러 대의 상태 공유가 비용이다.",
     canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#dpop-replay",
   },
   "certificate-bound-access-token-mtls": {
@@ -46056,7 +46056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인증서에 묶은 접근 토큰(상호 TLS)",
     aliases: ["Certificate-bound access token", "RFC 8705", "x5t#S256"],
     definition:
-      "상호 TLS로 받은 접근 토큰에 클라이언트 인증서의 SHA-256 지문(cnf의 x5t#S256)을 넣고, 자원 서버가 TLS 계층에서 받은 인증서의 지문과 대조해 다르면 401 invalid_token을 돌려주는 방법입니다. 키 소유 증명은 TLS 핸드셰이크가 하므로 요청마다 서명이 없고, TLS를 끝내는 중간 장비가 인증서를 전달하는 방법은 표준 밖입니다.",
+      "상호 TLS로 받은 접근 토큰에 클라이언트 인증서의 SHA-256 지문(cnf의 x5t#S256)을 넣고, 자원 서버가 TLS 계층에서 받은 인증서의 지문과 대조해 다르면 401 invalid_token을 돌려주는 방법이다. 키 소유 증명은 TLS 핸드셰이크가 하므로 요청마다 서명이 없고, TLS를 끝내는 중간 장비가 인증서를 전달하는 방법은 표준 밖이다.",
     canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#mtls",
   },
   "sender-bound-token-choice-and-limits": {
@@ -46066,7 +46066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보낸 사람에 묶는 토큰의 선택 기준과 한계",
     aliases: ["Sender-constrained token trade-offs"],
     definition:
-      "두 방식이 공통으로 개인키 유출과 클라이언트 앱 안의 악성 코드(XSS)를 막지 못하고, DPoP는 요청마다 서명과 번호·nonce 상태, 인증서 묶음은 연결 단위 증명과 인증서 운영·TLS 종료 지점 문제라는 비용 차이가 있어 서비스의 연결 방식과 인증서 체계로 고른다는 판단입니다.",
+      "두 방식은 공통으로 개인키 유출과 클라이언트 앱 안의 악성 코드(XSS)를 막지 못한다. 비용은 갈린다. DPoP는 요청마다 서명과 번호·nonce 상태가 들고, 인증서 묶음은 연결 단위 증명과 인증서 운영·TLS 종료 지점 문제가 든다. 그래서 서비스의 연결 방식과 인증서 체계를 보고 고른다는 판단이다.",
     canonicalHref: "/cs/isms-aml/sender-bound-tokens-dpop-mtls#choosing",
   },
   "world-model-five-meanings-map": {
@@ -57285,7 +57285,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-to-world-transition-boundary",
     relation: "prerequisite",
     reason:
-      "Action이 environment를 바꾸고 새 observation으로 돌아오는 loop가 image generation에 없는 physical transition 계약을 제공합니다.",
+      "행동이 환경을 바꾸고 새 관찰로 돌아오는 루프가 이미지 생성에는 없는 물리적 상태 전이의 계약을 제공한다.",
   },
   {
     from: "diffusion-training-sampling-contract",
@@ -62307,21 +62307,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "code-mode-program-ir",
     relation: "contrasts",
     reason:
-      "매 tool 뒤 model이 다시 판단하는 반복 대신 여러 call과 control flow를 하나의 sandbox program으로 표현합니다.",
+      "도구를 한 번 부를 때마다 모델이 다시 판단하는 반복 대신, 여러 호출과 제어 흐름을 샌드박스에서 도는 프로그램 하나로 표현한다.",
   },
   {
     from: "code-mode-program-ir",
     to: "tool-discovery-schema-loading",
     relation: "constrains",
     reason:
-      "Program이 사용할 API만 발견·load하면 전체 tool schema를 prompt에 상주시킬 필요가 줄어듭니다.",
+      "프로그램이 쓸 API만 찾아서 불러오면 도구 스키마 전체를 프롬프트에 계속 둘 필요가 줄어든다.",
   },
   {
     from: "code-mode-program-ir",
     to: "deterministic-runtime-control-flow",
     relation: "produces",
     reason:
-      "Program의 loop·branch·sort·concurrency를 일반 runtime이 실행합니다.",
+      "프로그램 안의 반복·분기·정렬·동시 실행은 모델이 아니라 일반 실행 환경이 처리한다.",
   },
   {
     from: "deterministic-runtime-control-flow",
@@ -62335,21 +62335,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sandbox-local-intermediate-data",
     relation: "produces",
     reason:
-      "Tool response를 program variable로 유지해 filter·aggregate가 끝난 결과만 model로 돌려줍니다.",
+      "도구 응답을 프로그램 변수에 담아 두었다가, 거르고 집계한 결과만 모델에 돌려준다.",
   },
   {
     from: "tool-call-round-trip",
     to: "code-mode-token-cost-boundary",
     relation: "evaluates",
     reason:
-      "반복 prompt·schema·result·reasoning token의 합을 program generation 비용과 비교합니다.",
+      "반복해서 실리는 프롬프트·스키마·결과·추론 token의 합을 프로그램을 만드는 비용과 견준다.",
   },
   {
     from: "sandbox-local-intermediate-data",
     to: "code-mode-token-cost-boundary",
     relation: "constrains",
     reason:
-      "제거되는 중간 data token이 클수록 program 생성 비용을 상쇄할 가능성이 커집니다.",
+      "실행 환경 안에서 사라지는 중간 데이터 token이 클수록 프로그램을 만드는 비용을 상쇄할 가능성이 커진다.",
   },
   {
     from: "process-container-resource-boundary",
@@ -62384,28 +62384,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "code-mode-result-contract",
     relation: "produces",
     reason:
-      "Sandbox에 남긴 중간 data에서 model에 필요한 최소 schema와 redacted aggregate만 반환합니다.",
+      "샌드박스에 남긴 중간 데이터 가운데 모델에 필요한 최소한의 스키마와 가려 낸 집계만 돌려준다.",
   },
   {
     from: "code-mode-token-cost-boundary",
     to: "code-mode-decision-boundary",
     relation: "evaluates",
     reason:
-      "Token·latency·sandbox overhead를 direct tool loop와 비교해 실행 패턴을 선택합니다.",
+      "token, 지연, 샌드박스 부담을 도구를 하나씩 부르는 직접 호출 루프와 비교해 실행 방식을 고른다.",
   },
   {
     from: "code-mode-effect-atomicity",
     to: "code-mode-decision-boundary",
     relation: "constrains",
     reason:
-      "고위험 write·delete·deploy는 자유 program보다 deterministic workflow와 approval이 우선일 수 있습니다.",
+      "쓰기·삭제·배포처럼 위험이 큰 작업은 자유로운 프로그램보다 정해진 흐름과 승인이 먼저일 수 있다.",
   },
   {
     from: "code-mode-result-contract",
     to: "code-mode-decision-boundary",
     relation: "constrains",
     reason:
-      "대량 중간 결과를 충분히 축소하고 안전한 final schema를 만들 수 있는 작업인지 판단합니다.",
+      "중간 결과를 충분히 줄일 수 있고 안전한 최종 스키마를 만들 수 있는 작업인지 판단한다.",
   },
   {
     from: "formal-alphabet-string-language",
@@ -62475,7 +62475,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "syntactic-semantic-validity-boundary",
     relation: "prerequisite",
     reason:
-      "Generated program이 parse 가능한 것과 authorized·safe effect를 내는 것은 서로 다른 보장입니다.",
+      "생성된 프로그램을 파싱할 수 있다는 것과, 허가된 안전한 효과만 낸다는 것은 서로 다른 보장이다.",
   },
   {
     from: "grammar-tokenizer-compilation",
@@ -62804,14 +62804,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "context-curation-lifecycle",
     relation: "prerequisite",
     reason:
-      "현재 generation이 실제로 읽는 token 집합을 식별해야 선택·주입·압축·격리 대상을 정할 수 있습니다.",
+      "현재 generation이 실제로 읽는 token 집합을 식별해야 선택·주입·압축·격리 대상을 정할 수 있다.",
   },
   {
     from: "instruction-data-enforcement-boundary",
     to: "context-curation-lifecycle",
     relation: "constrains",
     reason:
-      "Instruction·untrusted data·runtime control의 provenance와 권한을 섞지 않은 채 context를 구성합니다.",
+      "Instruction·untrusted data·runtime control의 provenance와 권한을 섞지 않은 채 context를 구성한다.",
   },
   {
     from: "agent-context-discovery-path",
@@ -62825,28 +62825,27 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "context-source-provenance-freshness",
     relation: "constrains",
     reason:
-      "현재 task에 맞는 fragment를 선택하더라도 source identity·revision·freshness를 잃지 않아야 다음 conflict와 citation을 검증할 수 있습니다.",
+      "현재 task에 맞는 fragment를 선택하더라도 source identity·revision·freshness를 잃지 않아야 다음 conflict와 citation을 검증할 수 있다.",
   },
   {
     from: "context-source-provenance-freshness",
     to: "working-state-long-term-memory-boundary",
     relation: "constrains",
     reason:
-      "세션을 넘어 보존할 memory에는 source·동의·갱신·삭제 수명을 명시해야 합니다.",
+      "세션을 넘어 보존할 메모리에는 출처·동의·갱신·삭제 수명을 분명히 적어 두어야 한다.",
   },
   {
     from: "working-state-long-term-memory-boundary",
     to: "context-compaction-fidelity",
     relation: "prerequisite",
     reason:
-      "현재 run에 남길 상태와 외부 memory로 옮길 사실을 먼저 나눠야 compaction 손실을 검증할 수 있습니다.",
-  },
+      "현재 실행에 남길 상태와 외부 메모리로 옮길 사실을 먼저 나눠야, 압축으로 잃은 것을 검증할 수 있다."  },
   {
     from: "context-token-budget-allocation",
     to: "context-compaction-fidelity",
     relation: "constrains",
     reason:
-      "Context 한도와 output reserve를 넘기기 전에 history·tool result를 줄이되 필요한 state 보존을 검사합니다.",
+      "Context 한도와 output reserve를 넘기기 전에 history·tool result를 줄이되, 필요한 state가 보존되는지 검사한다.",
   },
   {
     from: "lost-in-middle-position-evaluation",
@@ -62867,28 +62866,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-observation-action-loop",
     relation: "constrains",
     reason:
-      "Objective·capability·artifact·verifier·recovery가 한 agent loop의 허용 state와 action을 제한합니다.",
+      "목표·능력·산출물·검증자·복구 수단이 한 에이전트 루프에서 허용되는 상태와 행동을 제한한다.",
   },
   {
     from: "typed-tool-observation-contract",
     to: "agent-observation-action-loop",
     relation: "produces",
     reason:
-      "Runtime이 실행 결과를 typed observation으로 만들어 다음 state transition에 제공합니다.",
+      "런타임이 실행 결과를 정해진 형식의 관찰로 만들어 다음 상태 전이에 넘긴다.",
   },
   {
     from: "agent-observation-action-loop",
     to: "agent-exit-state-machine",
     relation: "constrains",
     reason:
-      "각 iteration 뒤 verifier·budget·error·approval 상태를 확인해 계속·완료·중단·escalation을 구분합니다.",
+      "반복이 한 번 끝날 때마다 검증·예산·오류·승인 상태를 확인해 계속, 완료, 중단, 사람에게 넘김을 구분한다.",
   },
   {
     from: "agent-observation-action-loop",
     to: "agent-framework-runtime-boundary",
     relation: "prerequisite",
     reason:
-      "직접 구현할 최소 state·action·observation loop를 알아야 framework가 추가로 맡는 runtime 책임을 식별할 수 있습니다.",
+      "직접 구현하는 최소의 상태·행동·관찰 루프를 알아야, 프레임워크가 그 위에서 추가로 맡는 런타임 책임을 가려낼 수 있다.",
   },
   {
     from: "workflow-agent-checkpoint-boundary",
@@ -62958,14 +62957,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "executable-plan-state",
     relation: "extends",
     reason:
-      "긴 horizon에서는 현재 task뿐 아니라 dependency·artifact·status가 있는 상위 plan state를 유지합니다.",
+      "긴 호흡에서는 현재 과제만이 아니라 의존 관계·산출물·진행 상태를 담은 상위 계획 상태를 유지한다.",
   },
   {
     from: "typed-tool-observation-contract",
     to: "evidence-driven-replanning",
     relation: "produces",
     reason:
-      "새 observation이 어떤 assumption과 downstream dependency를 깨뜨렸는지 판정합니다.",
+      "새 관찰이 어떤 가정과 하위 의존 관계를 깨뜨렸는지 판정한다.",
   },
   {
     from: "evidence-driven-replanning",
@@ -63070,7 +63069,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-workspace-harness-boundary",
     relation: "prerequisite",
     reason:
-      "Claude Code의 동작을 이해하려면 model의 action 제안과 runtime의 tool 실행, observation 반환, 종료 판정을 먼저 분리해야 합니다.",
+      "Claude Code의 동작을 이해하려면 모델이 행동을 제안하는 일, 런타임이 도구를 실행하는 일, 관찰을 돌려주는 일, 종료를 판정하는 일을 먼저 떼어 놓고 봐야 한다.",
   },
   {
     from: "agent-context-discovery-path",
@@ -63091,7 +63090,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-instruction-discovery-order",
     relation: "constrains",
     reason:
-      "Compaction 뒤에도 계속 지켜야 할 project 규칙은 대화 요약에만 맡기지 않고 지속적으로 발견되는 CLAUDE.md에 두어야 합니다.",
+      "Compaction 뒤에도 계속 지켜야 할 project 규칙은 대화 요약에만 맡기지 않고, 지속적으로 발견되는 CLAUDE.md에 두어야 한다.",
   },
   {
     from: "agent-delegation-artifact-ownership",
@@ -63336,7 +63335,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "openclaw-session-key-scope-boundary",
     relation: "constrains",
     reason:
-      "한 session의 transcript·compaction state와 여러 conversation에서 재사용하는 memory를 같은 저장 범위로 오인하지 않게 합니다.",
+      "한 세션의 대화 기록·압축 상태와, 여러 대화에서 재사용하는 메모리를 같은 저장 범위로 오인하지 않게 한다.",
   },
   {
     from: "openclaw-session-key-scope-boundary",
@@ -63364,7 +63363,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "openclaw-agent-harness-execution-boundary",
     relation: "prerequisite",
     reason:
-      "Harness는 model proposal·authorized tool execution·typed observation·exit transition을 실행하지만 channel routing 자체를 대신하지 않습니다.",
+      "하니스는 모델의 제안, 허가된 도구 실행, 정해진 형식의 관찰, 종료 전이를 실행하지만 채널 라우팅 자체까지 대신하지는 않는다.",
   },
   {
     from: "skill-permission-non-escalation",
@@ -63924,7 +63923,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-runtime-adapter-state-ownership",
     relation: "prerequisite",
     reason:
-      "Turn owner와 adapter를 나누려면 proposal→execution→typed observation→state update 순서를 먼저 구분해야 합니다.",
+      "턴 소유자와 어댑터를 나누려면 제안 → 실행 → 정해진 형식의 관찰 → 상태 갱신의 순서를 먼저 구분해야 한다.",
   },
   {
     from: "claw-crate-responsibility-dependency-map",
@@ -63938,7 +63937,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-provider-stream-normalization-contract",
     relation: "extends",
     reason:
-      "Provider별 streaming frame도 success·error·source·order가 있는 typed runtime observation으로 바꿔야 합니다.",
+      "제공사별 스트리밍 프레임도 성공·오류·출처·순서를 갖춘, 정해진 형식의 런타임 관찰로 바꿔야 한다.",
   },
   {
     from: "claw-runtime-adapter-state-ownership",
@@ -64057,7 +64056,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-tool-result-receipt-envelope",
     relation: "extends",
     reason:
-      "Claw tool result에 stable error·truncation·artifact·effect receipt를 넣어 다음 turn이 빈 결과와 실패를 구분합니다.",
+      "Claw의 도구 결과에 안정적인 오류 표시, 잘림 여부, 산출물, 실행 영수증을 넣으면 다음 턴이 빈 결과와 실패를 구분할 수 있다.",
   },
   {
     from: "mcp-retry-idempotency-boundary",
@@ -64218,7 +64217,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-session-typed-content-correlation-contract",
     relation: "extends",
     reason:
-      "Tool observation의 call identity·success/error를 Claw의 ToolUse·ToolResult block correlation에 적용합니다.",
+      "도구 관찰의 호출 식별자와 성공·오류 표시를 Claw의 ToolUse·ToolResult 블록 짝짓기에 적용한다.",
   },
   {
     from: "claw-runtime-adapter-state-ownership",
@@ -64316,7 +64315,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-session-lifecycle-state-machine-gap",
     relation: "constrains",
     reason:
-      "Completed·failed·awaiting approval 같은 turn 결과와 Paused·Closed 같은 session lifecycle을 서로 다른 상태 층으로 유지합니다.",
+      "완료·실패·승인 대기 같은 턴 결과와 일시 정지·종료 같은 세션 수명주기를 서로 다른 상태의 층으로 유지한다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -64358,7 +64357,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-compaction-summary-projection-snapshot",
     relation: "extends",
     reason:
-      "일반적인 선택·압축 lifecycle을 pinned Claw의 deterministic role/tool/file/timeline projection으로 구체화합니다.",
+      "일반적인 선택·압축 lifecycle을 pinned Claw의 deterministic role/tool/file/timeline projection으로 구체화한다.",
   },
   {
     from: "claw-compaction-summary-projection-snapshot",
@@ -64386,7 +64385,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-compaction-login-state-contract",
     relation: "extends",
     reason:
-      "일반 objective·artifact·unresolved state fidelity를 로그인 401의 auth evidence·permission·edit/test receipt 보존 항목으로 구체화합니다.",
+      "일반 objective·artifact·unresolved state fidelity를 로그인 401의 auth evidence·permission·edit/test receipt 보존 항목으로 구체화한다.",
   },
   {
     from: "run-artifact-provenance",
@@ -64631,7 +64630,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-bash-process-lifecycle-receipt-gap",
     relation: "extends",
     reason:
-      "Stdout·stderr·exit·timeout·truncation·sandbox status를 분리하되 process-tree identity와 cleanup evidence까지 observation에 포함해야 합니다.",
+      "표준 출력·표준 오류·종료 코드·시간 초과·잘림·샌드박스 상태를 분리하되, 프로세스 트리의 식별과 정리 증거까지 관찰에 담아야 한다.",
   },
   {
     from: "agent-replay-idempotency",
@@ -69675,7 +69674,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-delegation-budget-cancellation",
     relation: "prerequisite",
     reason:
-      "BudgetExceeded·cancelled·failed·completed를 구분해야 partial result와 late result를 안전하게 처리합니다.",
+      "예산 초과·취소·실패·완료를 구분해야 부분 결과와 늦게 온 결과를 안전하게 처리할 수 있다.",
   },
   {
     from: "claw-delegation-budget-cancellation",
@@ -77352,7 +77351,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vla-embodiment-gap",
     relation: "prerequisite",
     reason:
-      "Observation 뒤 action이 environment를 바꾸고 새 observation으로 돌아오는 loop가 embodied execution의 기본 state transition을 제공합니다.",
+      "관찰 뒤의 행동이 환경을 바꾸고 새 관찰로 돌아오는 루프가 체화된 실행의 기본 상태 전이를 이룬다.",
   },
   {
     from: "vla-embodiment-gap",
@@ -77422,7 +77421,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embodied-closed-loop-release-gate",
     relation: "prerequisite",
     reason:
-      "한 frame action accuracy가 아니라 observation→action→environment effect→re-observation trajectory를 release 단위로 제공합니다.",
+      "한 프레임의 행동 정확도가 아니라 관찰 → 행동 → 환경 효과 → 재관찰의 궤적을 배포 단위로 삼는다.",
   },
   {
     from: "bit-byte",
@@ -77632,7 +77631,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agentic-trajectory-training-loop",
     relation: "prerequisite",
     reason:
-      "Observation과 action이 교대하는 runtime loop가 trajectory 단위 학습 data의 상태 전이를 제공합니다.",
+      "관찰과 행동이 번갈아 오가는 런타임 루프가 궤적 단위 학습 데이터의 상태 전이를 이룬다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
@@ -82105,7 +82104,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "context-compaction-fidelity",
     relation: "contrasts",
     reason:
-      "이 글의 압축은 선택지 자체를 다루고, 압축·요약 뒤 무엇을 반드시 남겨야 하는지는 compaction fidelity가 별도로 판정합니다.",
+      "이 글의 압축은 선택지 자체를 다루고, 압축·요약 뒤 무엇을 반드시 남겨야 하는지는 compaction fidelity가 별도로 판정한다.",
   },
   {
     from: "reference-based-vs-free-evaluation",
@@ -83088,14 +83087,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "code-mode-program-ir",
     relation: "prerequisite",
     reason:
-      "Program synthesis로 tool 사용을 합성한다는 패러다임을 먼저 알아야 그 결과물인 program IR 표현을 이해할 수 있습니다.",
+      "프로그램 합성으로 도구 사용을 표현한다는 발상을 먼저 알아야, 그 결과물인 프로그램 중간 표현(IR)을 이해할 수 있다.",
   },
   {
     from: "code-as-action-program-synthesis",
     to: "tool-call-round-trip",
     relation: "contrasts",
     reason:
-      "Tool마다 model이 다시 판단하는 round-trip 경로와, program 하나를 합성해 round-trip을 1번으로 줄이는 code-as-action 경로를 대조합니다.",
+      "도구마다 모델이 다시 판단하는 왕복 경로와, 프로그램 하나를 합성해 왕복을 한 번으로 줄이는 code-as-action 경로를 대조한다.",
   },
   {
     from: "sandbox-allowlisted-api-surface",
@@ -83144,91 +83143,91 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tool-call-round-trip",
     relation: "constrains",
     reason:
-      "예산 없는 repair 반복은 매 시도가 다시 model round-trip과 token 비용을 더해 code-as-action이 줄이려던 왕복 이득을 깎습니다.",
+      "예산 없이 고쳐 쓰기를 반복하면 시도마다 모델 왕복과 token 비용이 다시 더해져, code-as-action이 줄이려던 왕복 이득을 깎는다.",
   },
   {
     from: "agent-observation-action-loop",
     to: "tool-calling-lifecycle",
     relation: "prerequisite",
     reason:
-      "Agent loop의 최소 실행 단위(observation→action) 위에서 tool calling은 그 proposal이 구체적으로 어떤 tool과 인자로 실행되는지를 채우는 lifecycle입니다.",
+      "에이전트 루프의 최소 실행 단위(관찰 → 행동) 위에서, 도구 호출은 그 제안이 구체적으로 어떤 도구와 인자로 실행되는지를 채우는 수명주기다.",
   },
   {
     from: "tool-calling-lifecycle",
     to: "tool-selection-and-routing",
     relation: "prerequisite",
     reason:
-      "Lifecycle의 select 단계 자체를 tool selection·routing·dynamic loading이 구체화합니다.",
+      "수명주기의 선택 단계 자체를 도구 선택·라우팅·동적 로딩이 구체화한다.",
   },
   {
     from: "tool-selection-and-routing",
     to: "tool-argument-generation-and-invocation",
     relation: "prerequisite",
     reason:
-      "Tool을 고른 뒤에야 그 tool의 schema에 맞는 인자를 생성하고 호출할 수 있습니다.",
+      "도구를 고르고 나서야 그 도구의 스키마에 맞는 인자를 생성하고 호출할 수 있다.",
   },
   {
     from: "tool-argument-generation-and-invocation",
     to: "tool-use-loop",
     relation: "prerequisite",
     reason:
-      "한 번의 호출과 결과 관측이 있어야 그 결과를 다음 tool 선택에 되먹이는 loop이 성립합니다.",
+      "한 번의 호출과 결과 관측이 있어야 그 결과를 다음 도구 선택에 되먹이는 루프가 성립한다.",
   },
   {
     from: "tool-selection-and-routing",
     to: "tool-discovery-schema-loading",
     relation: "extends",
     reason:
-      "Code Mode의 selective schema loading은 이 글의 tool selection·routing·dynamic loading을 program 실행 맥락으로 확장한 사례입니다.",
+      "코드 모드의 선택적 스키마 로딩은 이 글의 도구 선택·라우팅·동적 로딩을 프로그램 실행 맥락으로 넓힌 사례이다.",
   },
   {
     from: "tool-argument-generation-and-invocation",
     to: "tool-call-round-trip",
     relation: "extends",
     reason:
-      "Code Mode가 요약한 tool-call round trip 한 번은 이 글의 argument generation·invocation 두 단계를 inference→execution→observation 순환으로 압축한 사례입니다.",
+      "코드 모드가 요약한 도구 호출 왕복 한 번은 이 글의 인자 생성과 호출 두 단계를 추론, 실행, 관찰의 순환으로 압축한 사례다.",
   },
   {
     from: "typed-tool-observation-contract",
     to: "tool-use-loop",
     relation: "constrains",
     reason:
-      "Empty·denied·timeout·partial을 구분하는 typed observation이 있어야 tool-use loop이 실패 원인을 다음 tool 선택에 반영할 수 있습니다.",
+      "빈 결과·거부·시간 초과·일부만 받음을 구분하는 형식 있는 관찰이 있어야 도구 사용 루프가 실패 원인을 다음 도구 선택에 반영할 수 있다.",
   },
   {
     from: "typed-tool-observation-contract",
     to: "tool-error-handling-and-retry",
     relation: "extends",
     reason:
-      "Empty·denied·timeout 같은 typed 결과 구분을 tool 실행 실패의 원인별 재시도 정책으로 구체화합니다.",
+      "빈 결과·거부·시간 초과 같은 결과 구분을 도구 실행 실패의 원인별 재시도 정책으로 구체화한다.",
   },
   {
     from: "tool-error-handling-and-retry",
     to: "tool-argument-generation-and-invocation",
     relation: "constrains",
     reason:
-      "Argument generation이 schema를 못 맞추면 error handling·retry policy가 그 실패를 재시도할지 바로 포기할지를 결정합니다.",
+      "인자 생성이 스키마를 못 맞추면, 오류 처리와 재시도 정책이 그 실패를 다시 시도할지 바로 포기할지를 정한다.",
   },
   {
     from: "claw-permission-policy-evaluation-snapshot",
     to: "tool-argument-generation-and-invocation",
     relation: "constrains",
     reason:
-      "생성된 인자가 schema를 완벽히 지켜도 permission policy가 deny하면 invocation 자체가 실행되지 않습니다.",
+      "생성된 인자가 스키마를 완벽히 지켜도 권한 정책이 거부하면 호출 자체가 실행되지 않는다.",
   },
   {
     from: "tool-context-cost",
     to: "context-token-budget-allocation",
     relation: "constrains",
     reason:
-      "Tool schema·result가 차지하는 token이 커질수록 context token budget에서 지침·근거·기록에 남는 여유가 줄어듭니다.",
+      "도구 스키마와 결과가 차지하는 token이 커질수록, 컨텍스트 token 예산에서 지침·근거·기록에 남는 여유가 줄어든다.",
   },
   {
     from: "tool-calling-lifecycle",
     to: "tool-context-cost",
     relation: "produces",
     reason:
-      "Tool을 매 요청 context에 등록하고 그 결과를 다시 넣는 lifecycle 자체가 schema·result context cost를 만들어냅니다.",
+      "도구를 매 요청의 컨텍스트에 등록하고 그 결과를 다시 넣는 수명주기 자체가, 스키마와 결과의 컨텍스트 비용을 만든다.",
   },
   {
     from: "finite-automaton-memory-boundary",
@@ -83386,7 +83385,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "plan-execute-verify-loop",
     relation: "extends",
     reason:
-      "State→proposal→runtime→observation 반복에 verifier 확인을 다음 plan의 필수 전제로 추가합니다.",
+      "상태 → 제안 → 런타임 → 관찰의 반복에, 검증자의 확인을 다음 계획의 필수 전제로 더한다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
@@ -83407,14 +83406,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-memory-write-retrieval-consolidation-lifecycle",
     relation: "contrasts",
     reason:
-      "Compaction은 한 run 안의 state 압축이고 consolidation은 여러 session에 걸친 장기 통합이라 대상 범위가 다릅니다.",
+      "Compaction은 한 run 안의 state 압축이고 consolidation은 여러 session에 걸친 장기 통합이라, 대상 범위가 다르다.",
   },
   {
     from: "context-source-provenance-freshness",
     to: "memory-contamination-and-grounding",
     relation: "prerequisite",
     reason:
-      "이미 정의한 fragment provenance·freshness 계약을 memory grounding이 그대로 재사용합니다.",
+      "이미 정의한 fragment provenance·freshness 계약을 memory grounding이 그대로 재사용한다.",
   },
   {
     from: "llm-harness-system-boundary",
@@ -83434,7 +83433,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-observation-action-loop",
     relation: "extends",
     reason:
-      "State→proposal→runtime→observation 최소 단위를 harness가 제공하는 재사용 구조로 일반화합니다.",
+      "상태 → 제안 → 런타임 → 관찰이라는 최소 단위를 하니스가 제공하는 재사용 구조로 일반화한다.",
   },
   {
     from: "llm-harness-system-boundary",
@@ -83518,7 +83517,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-reliability",
     relation: "prerequisite",
     reason:
-      "반복 실행되는 state·action·observation loop가 있어야 그 실행이 얼마나 안정적으로 끝나는지를 물을 수 있습니다.",
+      "되풀이되는 상태·행동·관찰 루프가 있어야 그 실행이 얼마나 안정적으로 끝나는지를 물을 수 있다.",
   },
   {
     from: "agent-reliability",
@@ -83532,7 +83531,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-failure-mode-taxonomy",
     relation: "prerequisite",
     reason:
-      "성공·실패와 payload를 구분하는 관찰 계약이 있어야 tool misuse를 다른 실패와 구분해 낼 수 있습니다.",
+      "성공·실패와 내용을 구분하는 관찰 계약이 있어야 도구 오용을 다른 실패와 가려낼 수 있다.",
   },
   {
     from: "harness-failure-layer-ablation",
@@ -83546,7 +83545,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-failure-mode-taxonomy",
     relation: "extends",
     reason:
-      "Model 완료 주장을 그대로 믿지 않는 terminal state 중 하나였던 항목을 premature termination이라는 실패 유형으로 구체화합니다.",
+      "모델의 완료 주장을 그대로 믿지 않는 종료 상태 가운데 하나였던 것을, 조기 종료라는 실패 유형으로 구체화한다.",
   },
   {
     from: "agent-failure-mode-taxonomy",
@@ -83637,7 +83636,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "human-in-the-loop-escalation",
     relation: "extends",
     reason:
-      "Terminal state 중 하나였던 human escalation을 언제 그 상태로 갈지 정하는 정책으로 확장합니다.",
+      "종료 상태 중 하나였던 사람에게 넘김을, 언제 그 상태로 갈지 정하는 정책으로 확장한다.",
   },
   {
     from: "dataset-engineering-pipeline",
@@ -84267,7 +84266,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "application-cache-taxonomy",
     relation: "prerequisite",
     reason:
-      "Tool result cache는 이 inference→execution→observation 순환의 execution 결과를 저장하므로, round trip 구조가 먼저 정의되어야 합니다.",
+      "Tool result cache는 이 inference→execution→observation 순환의 execution 결과를 저장하므로, round trip 구조가 먼저 정의되어야 한다.",
   },
   {
     from: "application-cache-taxonomy",
@@ -84512,7 +84511,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "imitation-learning-and-behavior-cloning",
     relation: "prerequisite",
     reason:
-      "Demonstration이 기록하는 (observation, action) 쌍은 observation-action loop의 한 timestep 인스턴스입니다.",
+      "시연이 기록하는 (관찰, 행동) 쌍은 관찰·행동 루프의 한 시점을 떼어 낸 사례다.",
   },
   {
     from: "embodied-data-scaling",
@@ -84589,7 +84588,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "trajectory-and-spatial-temporal-memory",
     relation: "prerequisite",
     reason:
-      "매 step의 observation-action 쌍이 쌓여야 그중 무엇을 anchor로 남기고 무엇을 압축할지의 문제가 성립합니다.",
+      "스텝마다 관찰·행동 쌍이 쌓여야 그중 무엇을 닻으로 남기고 무엇을 압축할지의 문제가 생긴다.",
   },
   {
     from: "outcome-vs-process-reward",
@@ -84988,42 +84987,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-observation-action-loop",
     relation: "prerequisite",
     reason:
-      "무엇이 agent이고 무엇이 workflow인지 정의해야 그 반복 실행 단위를 이어서 설명할 수 있습니다.",
+      "무엇이 에이전트이고 무엇이 워크플로인지 정의해야 그 반복 실행 단위를 이어서 설명할 수 있다.",
   },
   {
     from: "agent-observation-action-loop",
     to: "agent-step-and-horizon",
     relation: "extends",
     reason:
-      "한 번의 state·proposal·observation 반복을 여러 번 이어간 step 수와 그 상한인 horizon으로 일반화합니다.",
+      "한 번의 상태·제안·관찰 반복을 여러 번 이어 간 스텝 수와 그 상한인 호흡으로 일반화한다.",
   },
   {
     from: "agent-step-and-horizon",
     to: "agent-exit-state-machine",
     relation: "prerequisite",
     reason:
-      "Step·horizon·budget 개념이 있어야 exhausted terminal state가 무엇을 소진했다는 뜻인지 설명됩니다.",
+      "스텝·호흡·예산 개념이 있어야 소진이라는 종료 상태가 무엇을 다 썼다는 뜻인지 설명된다.",
   },
   {
     from: "agent-observation-action-loop",
     to: "agent-policy",
     relation: "extends",
     reason:
-      "Loop 안에서 action을 만드는 π_θ 함수 자체에 agent policy라는 이름과 역할을 붙입니다.",
+      "루프 안에서 행동을 만드는 π_θ 함수 자체에 에이전트 정책이라는 이름과 역할을 붙인다.",
   },
   {
     from: "ai-agent-definition-taxonomy",
     to: "react-and-tool-augmented-llm",
     relation: "extends",
     reason:
-      "Agent 정의 위에 tool 호출 능력과 ReAct라는 구체적인 reasoning-action 교대 pattern을 추가합니다.",
+      "에이전트 정의 위에 도구 호출 능력과, 추론과 행동을 번갈아 만드는 ReAct라는 구체적인 패턴을 더한다.",
   },
   {
     from: "react-and-tool-augmented-llm",
     to: "agent-observation-action-loop",
     relation: "prerequisite",
     reason:
-      "Tool 호출 능력과 reasoning-action 교대 pattern이 있어야 그 위에서 state·action·observation loop이 반복됩니다.",
+      "도구 호출 능력과 추론·행동 교대 패턴이 있어야 그 위에서 상태·행동·관찰 루프가 돈다.",
   },
   {
     from: "planning-and-plan-mode",
@@ -96976,7 +96975,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "architecture-serving-cost-profile", to: "scale-out-capacity-vs-stream-speed", relation: "produces", reason: "네트워크 질문의 답이 노드를 늘릴 때 무엇이 좋아지고 무엇이 그대로인지로 정리됩니다." },
   { from: "mla-kv-tp-replication", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "MLA가 TP rank마다 통째로 복제되는 특수한 경우를 KV head 수와 DCP 조각 수의 일반식으로 넓힙니다." },
   { from: "decode-context-parallel", to: "kv-shard-replication-factor", relation: "optimizes", reason: "DCP 조각 수 D가 분모에 들어가 MLA의 8벌 사본을 다시 1벌로 되돌립니다." },
-  { from: "agent-observation-action-loop", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "에이전트 루프의 제안과 실행 사이에 두 관문이 어디 놓이는지 알아야 구분이 성립합니다." },
+  { from: "agent-observation-action-loop", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "에이전트 루프에서 제안과 실행 사이에 두 관문이 어디에 놓이는지 알아야 이 구분이 성립한다." },
   { from: "blast-radius-least-privilege-boundary", to: "agent-approval-sandbox-separation", relation: "extends", reason: "피해 범위를 미리 좁히는 원칙을 실행 전과 실행 중의 두 관문으로 나눠 적용합니다." },
   { from: "command-string-effect-gap", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "문자열과 실제 효과의 간격이 있어야 심사만으로 부족한 이유가 설명됩니다." },
   { from: "linux-namespace-resource-view", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "프로세스에 걸린 제한을 자식이 물려받는다는 전제의 바탕입니다." },
@@ -98178,28 +98177,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있습니다." },
   { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬습니다." },
   { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚습니다." },
-  { from: "tool-calling-lifecycle", to: "tool-description-as-prompt", relation: "extends", reason: "정의의 설명이 모델이 도구를 고르는 근거라는 점에서 설명 쓰기를 프롬프트 설계로 이어서 다룹니다." },
-  { from: "tool-description-as-prompt", to: "tool-context-cost", relation: "constrains", reason: "설명과 응답이 길어질수록 요청마다 입력 token이 늘어 설계가 비용 한도 안에서 이뤄져야 합니다." },
-  { from: "context-curation-lifecycle", to: "tool-result-clearing", relation: "extends", reason: "덜어 내기의 가장 가벼운 수단으로 오래된 도구 결과 지우기를 세부로 이어서 다룹니다." },
-  { from: "tool-result-clearing", to: "compaction-vs-clean-restart", relation: "contrasts", reason: "지우기는 결과 내용만 바꾸고 압축은 대화를 요약으로 바꾸며 잃는 것과 되돌릴 수 있는 정도가 다릅니다." },
-  { from: "just-in-time-context-loading", to: "context-curation-lifecycle", relation: "extends", reason: "이미 실린 것을 덜어 내는 수단과 달리 처음부터 덜 싣는 선택이어서 같은 순환의 앞쪽을 넓힙니다." },
-  { from: "large-window-context-rot", to: "context-curation-lifecycle", relation: "prerequisite", reason: "큰 창에서도 회상 저하와 요청별 비용이 남는다는 점이 덜어 내기가 필요한 이유가 됩니다." },
-  { from: "agent-observation-action-loop", to: "agent-prompt-cache-prefix-match", relation: "enables", reason: "루프가 매 턴 기록 전체를 다시 보내기 때문에 같은 앞부분을 재사용하는 캐시가 값을 줄이는 자리가 생깁니다." },
-  { from: "tool-context-cost", to: "agent-prompt-cache-prefix-match", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를 읽기 값으로 낮추는 방법이 앞부분 캐시입니다." },
-  { from: "agent-prompt-cache-prefix-match", to: "agent-prompt-cache-breakeven", relation: "prerequisite", reason: "앞부분 일치 재사용의 쓰기·읽기 구조를 알아야 몇 번 읽혀야 이득인지 계산할 수 있습니다." },
-  { from: "agent-prompt-cache-breakeven", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "읽힘이 수명 안에 이어진다는 가정을 깨는 변경의 범위를 정리해 창 배치 규칙으로 닫습니다." },
-  { from: "agent-prompt-cache-invalidation-layout", to: "agent-cost-levers-tier-effort", relation: "constrains", reason: "모델 변경과 effort 변경도 캐시를 깰 수 있어 비용 손잡이를 고르는 범위를 제한합니다." },
-  { from: "automatic-prefix-cache-scope", to: "agent-prompt-cache-prefix-match", relation: "contrasts", reason: "서버 내부의 KV 재사용과 API 사용자가 표시하고 청구서로 보는 프롬프트 캐시를 구분합니다." },
-  { from: "tool-context-cost", to: "tool-discovery-schema-loading", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를 찾을 때만 창에 싣는 방법으로 줄입니다." },
-  { from: "tool-discovery-schema-loading", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "찾은 정의를 앞부분이 아니라 대화 기록에 붙여 도구 변경이 캐시를 깨는 규칙을 피합니다." },
-  { from: "tool-call-round-trip", to: "sandbox-local-intermediate-data", relation: "prerequisite", reason: "큰 결과가 모델을 두 번 지나가는 비용을 알아야 결과를 실행 환경에 두는 이유가 보입니다." },
-  { from: "sandbox-local-intermediate-data", to: "programmatic-caller-boundary", relation: "constrains", reason: "결과를 환경 안에서 돌리는 방식은 호출자 구분과 쓰기의 직접 호출 남기기로 제한됩니다." },
-  { from: "agent-observation-action-loop", to: "agent-memory-four-layers", relation: "enables", reason: "모델이 호출 사이에 기억이 없다는 루프 구조가 세션을 넘어 지식을 남기는 층을 필요로 하게 합니다." },
-  { from: "compaction-vs-clean-restart", to: "agent-memory-four-layers", relation: "contrasts", reason: "같은 세션 안의 압축은 다음 세션으로 전해지지 않아 메모리의 네 층에 들어가지 않습니다." },
-  { from: "agent-memory-four-layers", to: "agent-memory-injected-index-budget", relation: "prerequisite", reason: "맨 위 주입 층이 작아야 한다는 판단은 층을 나눈 기준(읽히는 빈도)에서 나옵니다." },
-  { from: "agent-memory-injected-index-budget", to: "agent-memory-write-retrieval-consolidation-lifecycle", relation: "extends", reason: "색인을 작게 유지하는 일을 누가 언제 하는지가 세션 밖의 오프라인 정리입니다." },
-  { from: "agent-memory-write-retrieval-consolidation-lifecycle", to: "memory-contamination-and-grounding", relation: "constrains", reason: "정리가 원문과 대조해 고치는 길이 있어야 틀린 메모의 확산을 줄일 수 있습니다." },
-  { from: "agent-memory-injected-index-budget", to: "agent-instruction-file-map", relation: "contrasts", reason: "같은 주입 층이어도 지시 파일은 사람이 쓰고 자동 메모는 모델이 써서 고치는 주체가 다릅니다." },
+  { from: "tool-calling-lifecycle", to: "tool-description-as-prompt", relation: "extends", reason: "정의의 설명이 모델이 도구를 고르는 근거라는 점에서, 설명 쓰기를 프롬프트 설계로 이어서 다룬다." },
+  { from: "tool-description-as-prompt", to: "tool-context-cost", relation: "constrains", reason: "설명과 응답이 길어질수록 요청마다 입력 token이 늘어나므로, 설계가 비용 한도 안에서 이뤄져야 한다." },
+  { from: "context-curation-lifecycle", to: "tool-result-clearing", relation: "extends", reason: "덜어 내기의 가장 가벼운 수단으로 오래된 도구 결과 지우기를 세부로 이어서 다룬다." },
+  { from: "tool-result-clearing", to: "compaction-vs-clean-restart", relation: "contrasts", reason: "지우기는 결과 내용만 바꾸고 압축은 대화를 요약으로 바꾸므로, 잃는 것과 되돌릴 수 있는 정도가 다르다." },
+  { from: "just-in-time-context-loading", to: "context-curation-lifecycle", relation: "extends", reason: "이미 실린 것을 덜어 내는 수단과 달리 처음부터 덜 싣는 선택이어서, 같은 순환의 앞쪽을 넓힌다." },
+  { from: "large-window-context-rot", to: "context-curation-lifecycle", relation: "prerequisite", reason: "큰 창에서도 회상 저하와 요청별 비용이 남는다는 점이 덜어 내기가 필요한 이유가 된다." },
+  { from: "agent-observation-action-loop", to: "agent-prompt-cache-prefix-match", relation: "enables", reason: "루프가 매 턴 기록 전체를 다시 보내기 때문에, 같은 앞부분을 재사용하는 캐시가 값을 줄이는 자리가 생긴다." },
+  { from: "tool-context-cost", to: "agent-prompt-cache-prefix-match", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를 읽기 값으로 낮추는 방법이 앞부분 캐시다." },
+  { from: "agent-prompt-cache-prefix-match", to: "agent-prompt-cache-breakeven", relation: "prerequisite", reason: "앞부분 일치 재사용의 쓰기·읽기 구조를 알아야 몇 번 읽혀야 이득인지 계산할 수 있다." },
+  { from: "agent-prompt-cache-breakeven", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "읽힘이 수명 안에 이어진다는 가정을 깨는 변경의 범위를 정리해 창 배치 규칙으로 닫는다." },
+  { from: "agent-prompt-cache-invalidation-layout", to: "agent-cost-levers-tier-effort", relation: "constrains", reason: "모델 변경과 effort 변경도 캐시를 깰 수 있어 비용 손잡이를 고르는 범위를 제한한다." },
+  { from: "automatic-prefix-cache-scope", to: "agent-prompt-cache-prefix-match", relation: "contrasts", reason: "서버 내부의 KV 재사용과, API 사용자가 표시하고 청구서로 확인하는 프롬프트 캐시를 구분한다." },
+  { from: "tool-context-cost", to: "tool-discovery-schema-loading", relation: "optimizes", reason: "요청마다 입력 token을 차지하는 도구 정의를, 찾을 때만 창에 싣는 방법으로 줄인다." },
+  { from: "tool-discovery-schema-loading", to: "agent-prompt-cache-invalidation-layout", relation: "extends", reason: "찾은 정의를 앞부분이 아니라 대화 기록에 붙여, 도구 변경이 캐시를 깨는 규칙을 피한다." },
+  { from: "tool-call-round-trip", to: "sandbox-local-intermediate-data", relation: "prerequisite", reason: "큰 결과가 모델을 두 번 지나가는 비용을 알아야, 결과를 실행 환경에 두는 이유가 보인다." },
+  { from: "sandbox-local-intermediate-data", to: "programmatic-caller-boundary", relation: "constrains", reason: "결과를 환경 안에서 돌리는 방식은 호출자 구분과, 쓰기를 직접 호출로 남기는 규칙으로 제한된다." },
+  { from: "agent-observation-action-loop", to: "agent-memory-four-layers", relation: "enables", reason: "모델이 호출 사이에 기억이 없다는 루프 구조가, 세션을 넘어 지식을 남기는 층을 필요로 하게 만든다." },
+  { from: "compaction-vs-clean-restart", to: "agent-memory-four-layers", relation: "contrasts", reason: "같은 세션 안의 압축은 다음 세션으로 전해지지 않으므로 메모리의 네 층에 들어가지 않는다." },
+  { from: "agent-memory-four-layers", to: "agent-memory-injected-index-budget", relation: "prerequisite", reason: "맨 위 주입 층이 작아야 한다는 판단은 층을 나눈 기준(읽히는 빈도)에서 나온다." },
+  { from: "agent-memory-injected-index-budget", to: "agent-memory-write-retrieval-consolidation-lifecycle", relation: "extends", reason: "색인을 작게 유지하는 일을 누가 언제 하는지에 대한 답이 세션 밖의 오프라인 정리이다." },
+  { from: "agent-memory-write-retrieval-consolidation-lifecycle", to: "memory-contamination-and-grounding", relation: "constrains", reason: "정리가 원문과 대조해 고치는 길이 있어야 틀린 메모의 확산을 줄일 수 있다." },
+  { from: "agent-memory-injected-index-budget", to: "agent-instruction-file-map", relation: "contrasts", reason: "같은 주입 층이어도 지시 파일은 사람이 쓰고 자동 메모는 모델이 써서, 고치는 주체가 다르다." },
   { from: "rdma-control-data-path", to: "roce-incast-buffer-fill", relation: "enables", reason: "NIC가 재전송과 순서를 맡는 RDMA 데이터 경로를 알아야, 손실에 약해 넘침을 막으려 한다는 설계 압력이 이해된다." },
   { from: "roce-incast-buffer-fill", to: "roce-pfc-pause-hop-by-hop", relation: "prerequisite", reason: "큐가 차는 시간과 여유 버퍼 계산이 멈춤선을 어디에 둘지 정한다." },
   { from: "roce-pfc-pause-hop-by-hop", to: "roce-ecn-dcqcn-rate-control", relation: "prerequisite", reason: "PFC가 포트 단위로만 멈추는 한계가 흐름별 속도 조절을 얹은 이유다." },
@@ -98207,92 +98206,92 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "roce-pfc-incident-watchdog", to: "roce-congestion-control-location", relation: "contrasts", reason: "멈춤이 번지는 사고가 PFC 없이 서버 쪽에서 푸는 접근의 동기가 된다." },
   { from: "roce-congestion-control-location", to: "inference-rdma-need-boundary", relation: "prerequisite", reason: "어느 쪽 접근을 고르는 일은 서버 사이로 오가는 데이터가 있는 추론에서만 의미가 있다." },
   { from: "inference-rdma-need-boundary", to: "vendor-benchmark-condition-reading", relation: "prerequisite", reason: "추론 시험이 재는 것이 서버 사이 전송인지 알아야 공급자 수치의 조건을 읽을 수 있다." },
-  { from: "rdma-control-data-path", to: "congestion-signal-four-kinds", relation: "prerequisite", reason: "한 번의 RDMA 연산이 어느 큐를 지나는지 알아야 그 큐가 쌓였다는 사실이 어떤 모양으로 전해지는지 물을 수 있습니다." },
+  { from: "rdma-control-data-path", to: "congestion-signal-four-kinds", relation: "prerequisite", reason: "한 번의 RDMA 연산이 어느 큐를 지나는지 알아야 그 큐가 쌓였다는 사실이 어떤 모양으로 전해지는지 물을 수 있다." },
   { from: "roce-ecn-dcqcn-rate-control", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "DCQCN이 쓰는 표시 한 비트가 무엇을 알려 주고 무엇을 못 알려 주는지 알아야 다른 신호 방식과 견줄 수 있다." },
-  { from: "congestion-signal-four-kinds", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "표시를 신호의 한 종류로 놓아야 한 비트라는 정보량의 한계를 비교할 수 있습니다." },
-  { from: "congestion-signal-four-kinds", to: "window-vs-rate-feedback-delay", relation: "prerequisite", reason: "신호를 받은 NIC가 속도와 창 중 무엇을 조절하는지가 신호가 늦을 때의 결과를 가릅니다." },
-  { from: "ecn-one-bit-signal-limit", to: "rtt-gradient-rate-control", relation: "contrasts", reason: "스위치 표시에 기대는 방식과 스위치 도움 없이 왕복 시간으로 가는 방식이 같은 문제를 다른 신호로 풉니다." },
-  { from: "window-vs-rate-feedback-delay", to: "int-window-congestion-control", relation: "enables", reason: "창이 피드백이 늦어도 쌓이는 양에 상한을 준다는 성질이 측정값 기반 창 조절의 바탕입니다." },
-  { from: "ecn-one-bit-signal-limit", to: "int-window-congestion-control", relation: "extends", reason: "한 비트 표시의 더듬는 구간을 정확한 측정값으로 한 번에 맞추는 방향으로 넓힙니다." },
-  { from: "rtt-gradient-rate-control", to: "selective-retransmit-bdp-cap", relation: "contrasts", reason: "TIMELY는 PFC가 받쳐 준다고 전제하고 손실 복구를 다루지 않으며, IRN은 손실이 싸지게 만들어 그 전제를 치웁니다." },
-  { from: "selective-retransmit-bdp-cap", to: "packet-spray-out-of-order-placement", relation: "extends", reason: "순서가 조금 어긋난 패킷을 받아 두는 것에서 순서 보장을 아예 버리는 쪽으로 나아갑니다." },
-  { from: "ecn-one-bit-signal-limit", to: "nscc-ecn-rtt-combined-window", relation: "extends", reason: "표시에 왕복 시간을 곁들여 한 신호의 약점을 다른 신호로 메웁니다." },
-  { from: "packet-spray-out-of-order-placement", to: "nscc-ecn-rtt-combined-window", relation: "constrains", reason: "길을 흩으면 길마다 신호가 달라 혼잡한 길을 기억하고 건너뛰는 조절이 필요해집니다." },
-  { from: "route-selection-prefix-distance-metric", to: "few-big-flows-hash-skew", relation: "prerequisite", reason: "ECMP가 흐름마다 해시로 길 하나를 고른다는 규칙을 알아야 흐름이 적을 때 쏠린다는 이 글의 문제가 읽힙니다." },
-  { from: "fabric-oversubscription-failure-state", to: "few-big-flows-hash-skew", relation: "contrasts", reason: "가입비 1:1처럼 총량이 충분해도 해시 쏠림 때문에 한 링크가 넘칠 수 있어 총량 비율만으로는 판단할 수 없습니다." },
-  { from: "few-big-flows-hash-skew", to: "rail-optimized-same-number-leaf-wiring", relation: "enables", reason: "쏠림은 올라가는 흐름이 있을 때 생기므로 올라가는 흐름 자체를 줄이는 배선이 가장 싼 첫 대응이 됩니다." },
-  { from: "few-big-flows-hash-skew", to: "job-placement-under-one-leaf", relation: "enables", reason: "작업이 리프 하나 아래에 모이면 해시가 고를 일이 없어지므로 쏠림 진단이 배치 판단으로 이어집니다." },
-  { from: "rail-optimized-same-number-leaf-wiring", to: "job-placement-under-one-leaf", relation: "extends", reason: "배선이 같은 번호끼리 리프에 모아도 스케줄러가 작업을 흩으면 올라가는 흐름이 되살아나 배치가 배선을 완성합니다." },
-  { from: "roce-v2-gid-routing", to: "qp-scaling-and-hash-input", relation: "prerequisite", reason: "RoCE v2가 UDP 안에 전송 헤더와 QP 번호를 싣는 구조를 알아야 해시 입력에 QP 번호를 더하는 이유가 읽힙니다." },
-  { from: "few-big-flows-hash-skew", to: "qp-scaling-and-hash-input", relation: "extends", reason: "흐름 수를 늘리면 쏠림이 줄어든다는 계산이 연결 수 늘리기의 동기이고 해시 입력이 바뀌어야 효과가 납니다." },
-  { from: "qp-scaling-and-hash-input", to: "udp-source-port-path-steering", relation: "contrasts", reason: "연결 수를 늘려 확률에 맡기는 방법과 출발 포트로 길을 직접 고르고 재배정하는 방법은 같은 해시 위의 서로 다른 조종입니다." },
+  { from: "congestion-signal-four-kinds", to: "ecn-one-bit-signal-limit", relation: "prerequisite", reason: "표시를 신호의 한 종류로 놓아야 한 비트라는 정보량의 한계를 비교할 수 있다." },
+  { from: "congestion-signal-four-kinds", to: "window-vs-rate-feedback-delay", relation: "prerequisite", reason: "신호를 받은 NIC가 속도와 창 중 무엇을 조절하는지가 신호가 늦을 때의 결과를 가른다." },
+  { from: "ecn-one-bit-signal-limit", to: "rtt-gradient-rate-control", relation: "contrasts", reason: "스위치 표시에 기대는 방식과 스위치 도움 없이 왕복 시간으로 가는 방식이 같은 문제를 다른 신호로 푼다." },
+  { from: "window-vs-rate-feedback-delay", to: "int-window-congestion-control", relation: "enables", reason: "창이 피드백이 늦어도 쌓이는 양에 상한을 준다는 성질이 측정값 기반 창 조절의 바탕이다." },
+  { from: "ecn-one-bit-signal-limit", to: "int-window-congestion-control", relation: "extends", reason: "한 비트 표시의 더듬는 구간을 정확한 측정값으로 한 번에 맞추는 방향으로 넓힌다." },
+  { from: "rtt-gradient-rate-control", to: "selective-retransmit-bdp-cap", relation: "contrasts", reason: "TIMELY는 PFC가 받쳐 준다고 전제하고 손실 복구를 다루지 않으며, IRN은 손실이 싸지게 만들어 그 전제를 치운다." },
+  { from: "selective-retransmit-bdp-cap", to: "packet-spray-out-of-order-placement", relation: "extends", reason: "순서가 조금 어긋난 패킷을 받아 두는 것에서 순서 보장을 아예 버리는 쪽으로 나아간다." },
+  { from: "ecn-one-bit-signal-limit", to: "nscc-ecn-rtt-combined-window", relation: "extends", reason: "표시에 왕복 시간을 곁들여 한 신호의 약점을 다른 신호로 메운다." },
+  { from: "packet-spray-out-of-order-placement", to: "nscc-ecn-rtt-combined-window", relation: "constrains", reason: "길을 흩으면 길마다 신호가 달라 혼잡한 길을 기억하고 건너뛰는 조절이 필요해진다." },
+  { from: "route-selection-prefix-distance-metric", to: "few-big-flows-hash-skew", relation: "prerequisite", reason: "ECMP가 흐름마다 해시로 길 하나를 고른다는 규칙을 알아야, 흐름이 적을 때 쏠린다는 이 글의 문제가 읽힌다." },
+  { from: "fabric-oversubscription-failure-state", to: "few-big-flows-hash-skew", relation: "contrasts", reason: "가입비 1:1처럼 총량이 충분해도 해시 쏠림 때문에 한 링크가 넘칠 수 있으니, 총량 비율만으로는 판단할 수 없다." },
+  { from: "few-big-flows-hash-skew", to: "rail-optimized-same-number-leaf-wiring", relation: "enables", reason: "쏠림은 올라가는 흐름이 있을 때 생기므로, 올라가는 흐름 자체를 줄이는 배선이 가장 싼 첫 대응이다." },
+  { from: "few-big-flows-hash-skew", to: "job-placement-under-one-leaf", relation: "enables", reason: "작업이 리프 하나 아래에 모이면 해시가 고를 일이 없어지므로, 쏠림 진단이 배치 판단으로 이어진다." },
+  { from: "rail-optimized-same-number-leaf-wiring", to: "job-placement-under-one-leaf", relation: "extends", reason: "배선이 같은 번호끼리 리프에 모아도 스케줄러가 작업을 흩으면 올라가는 흐름이 되살아나므로, 배치가 배선을 완성한다." },
+  { from: "roce-v2-gid-routing", to: "qp-scaling-and-hash-input", relation: "prerequisite", reason: "RoCE v2가 UDP 안에 전송 헤더와 QP 번호를 싣는 구조를 알아야, 해시 입력에 QP 번호를 더하는 이유가 읽힌다." },
+  { from: "few-big-flows-hash-skew", to: "qp-scaling-and-hash-input", relation: "extends", reason: "흐름 수를 늘리면 쏠림이 줄어든다는 계산이 연결 수를 늘리는 동기이고, 해시 입력이 바뀌어야 효과가 난다." },
+  { from: "qp-scaling-and-hash-input", to: "udp-source-port-path-steering", relation: "contrasts", reason: "연결 수를 늘려 확률에 맡기는 방법과 출발 포트로 길을 직접 고르고 재배정하는 방법은 같은 해시 위에서 서로 다르게 조종하는 것이다." },
   { from: "roce-pfc-pause-hop-by-hop", to: "pcie-originated-pfc-slow-receiver", relation: "prerequisite", reason: "PFC가 받는 쪽의 멈춤을 앞 링크로 전하는 기능이라는 점을 알아야, 서버 안에서 시작된 멈춤이 옆으로 번지는 경로가 읽힌다." },
-  { from: "fabric-oversubscription-failure-state", to: "dual-leaf-nic-ports-no-stack-link", relation: "prerequisite", reason: "리프 하나나 링크 하나가 죽은 상태의 용량을 따지는 가입비 계산이 이중화의 필요를 숫자로 보입니다." },
-  { from: "dual-leaf-nic-ports-no-stack-link", to: "link-flap-debounce-and-retransmit-timeout", relation: "extends", reason: "이중화로 링크 하나의 끊김을 버티게 한 뒤에야 깜빡임이 짧게 끝나는지 재전송 타임아웃을 어떻게 둘지의 판단이 의미를 가집니다." },
-  { from: "spray-reorder-location", to: "one-block-one-packet-no-reorder", relation: "extends", reason: "순서를 누가 정리하느냐의 마지막 선택지가 정리할 일 자체를 없애는 것입니다." },
-  { from: "spray-reorder-location", to: "scheduled-fabric-voq-credit-cells", relation: "enables", reason: "순서 복원을 출구 스위치에 맡기면 NIC를 고치지 못하는 쪽도 살포의 이득을 얻는 스케줄드 패브릭이 됩니다." },
-  { from: "scheduled-fabric-voq-credit-cells", to: "scheduled-fabric-input-balanced", relation: "extends", reason: "셀을 모든 길에 고르게 뿌리는 구조는 링크가 죽어 길이 비대칭이 되면 공평하지 않아 장애 처리가 필요합니다." },
-  { from: "spray-reorder-location", to: "ecn-after-adaptive-routing-exhausted", relation: "enables", reason: "스위치가 패킷 단위로 길을 고르고 NIC가 순서를 맞추는 짝이 있어야 표시 시점을 연동하는 정책이 성립합니다." },
-  { from: "scheduled-fabric-voq-credit-cells", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "안쪽이 한 칩 계열의 셀과 크레딧 규약이라는 사실이 바깥 포트만 이더넷인 갈래의 대표 예입니다." },
-  { from: "ecn-after-adaptive-routing-exhausted", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "스위치와 NIC가 짝이어야 기능이 서는 사례가 운영체제가 열려도 데이터 평면은 닫혀 있을 수 있다는 구분의 근거입니다." },
-  { from: "congestion-control-choice-by-network-owner", to: "ethernet-open-layer-three-readings", relation: "contrasts", reason: "처방이 갈리는 조건(NIC를 만들 수 있나)이 어느 층을 직접 만들었는가라는 세 갈래의 기준과 같은 축에 있습니다." },
-  { from: "capacity-planning-peak-headroom", to: "idle-gpu-hours-batch-fill", relation: "extends", reason: "첨두에 맞춘 용량이 첨두가 아닌 시간에 남기는 빈 GPU-시간을 배치 일감의 재료로 셉니다." },
-  { from: "batch-api-async-contract", to: "batch-deadline-admission", relation: "enables", reason: "공급자 API의 24시간 창과 건별 만료 계약을 내 풀의 접수 규칙에도 같은 모양으로 둡니다." },
-  { from: "idle-gpu-hours-batch-fill", to: "batch-deadline-admission", relation: "prerequisite", reason: "마감 안에 받을 수 있는지는 시간대별 빈 GPU-시간이 필요량 이상인지로 정합니다." },
-  { from: "fixed-pool-reallocation", to: "kueue-quota-borrow-lend", relation: "extends", reason: "고정 총량의 재배분을 기본 몫과 빌리는 한도라는 설정 값으로 적는 구체 사례입니다." },
-  { from: "kueue-quota-borrow-lend", to: "kueue-reclaim-preemption", relation: "prerequisite", reason: "빌려 쓰는 몫이 있어야 그것을 되찾는 선점이 의미를 가집니다." },
-  { from: "kueue-reclaim-preemption", to: "preemption-chunk-size-cost", relation: "constrains", reason: "회수 선점이 일어나는 한 일감 조각 크기가 선점의 낭비를 정합니다." },
-  { from: "kueue-quota-borrow-lend", to: "cohort-borrow-vs-cross-cluster-dispatch", relation: "contrasts", reason: "한 클러스터 안에서 몫을 빌리는 구조를 알아야 클러스터를 넘어 일을 보내는 구조와 무엇이 다른지 비교할 수 있습니다." },
-  { from: "gang-scheduling-resource-ownership", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "24장이 한꺼번에 있어야 시작하는 gang 일이어서 빈 GPU의 합이 아니라 한 클러스터의 동시 여유로 수락이 정해집니다." },
-  { from: "cohort-borrow-vs-cross-cluster-dispatch", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "빌리기와 보내기를 구분한 뒤에야 보내는 쪽의 복사·먼저 수락·삭제 순서를 읽을 수 있습니다." },
-  { from: "multikueue-manager-worker-dispatch", to: "multikueue-dispatcher-modes", relation: "extends", reason: "복사 시점을 한꺼번에 둘지 묶음으로 둘지가 같은 흐름의 첫 걸음을 바꿉니다." },
-  { from: "multikueue-manager-worker-dispatch", to: "data-transfer-vs-wait-saved", relation: "constrains", reason: "자리만 보고 이긴 곳을 정하므로 데이터가 멀면 이긴 곳이 손해일 수 있습니다." },
-  { from: "prefix-cache-matching", to: "kv-tier-hierarchy", relation: "enables", reason: "접두가 같은 사본을 찾는 일이 있어야 밀려난 사본을 다른 계층에 내려 둘 이유가 생깁니다." },
-  { from: "swap-preemption", to: "kv-tier-hierarchy", relation: "extends", reason: "요청 하나를 CPU로 내렸다 올리는 선점의 복사를, 끝난 요청의 접두 사본을 여러 계층에 두는 구조로 넓힙니다." },
-  { from: "kv-tier-hierarchy", to: "kv-tier-hit-rate-working-set", relation: "prerequisite", reason: "계층의 용량을 알아야 작업 집합 대비 적중률을 어림할 수 있습니다." },
-  { from: "kv-tier-hierarchy", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "계층마다 대역폭이 다르다는 사실이 있어야 기준선과 비교할 대상이 생깁니다." },
-  { from: "per-token-kv-byte", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "기준선은 token당 KV byte에 prefill 속도를 곱한 값입니다." },
-  { from: "recompute-preemption", to: "kv-transfer-vs-recompute-break-even", relation: "extends", reason: "한 요청의 재계산 대 교환 비교를 길이와 무관한 대역폭 기준선으로 일반화합니다." },
-  { from: "kv-transfer-vs-recompute-break-even", to: "kv-copy-piece-size-penalty", relation: "constrains", reason: "작은 조각은 실효 대역폭을 기준선 아래로 끌어내려 옮기는 쪽의 이득을 지웁니다." },
-  { from: "kv-transfer-vs-recompute-break-even", to: "kv-adaptive-chunk-compression", relation: "enables", reason: "기준선보다 느린 망에서 압축과 조각별 재계산이 판단을 뒤집을 수 있습니다." },
-  { from: "kv-copy-piece-size-penalty", to: "kv-connector-scheduler-worker-split", relation: "enables", reason: "복사를 묶고 겹치는 일은 워커 쪽 연결부가 맡습니다." },
-  { from: "runtime-warmup-cold-start", to: "model-load-path-slowest-tier", relation: "extends", reason: "cold start의 가중치 전송 항을 경로의 네 구간으로 나눠 구간별 시간을 계산합니다." },
-  { from: "model-load-path-slowest-tier", to: "loading-optimized-checkpoint-format", relation: "prerequisite", reason: "선로 속도를 못 쓰는 문제가 있어야 읽는 방식을 바꿀 이유가 생깁니다." },
-  { from: "model-load-path-slowest-tier", to: "model-sleep-levels", relation: "enables", reason: "깨우는 곳에 따라 0.64·2.67·16초가 갈리므로 재우기가 가중치를 어디에 두느냐가 중요해집니다." },
-  { from: "model-sleep-levels", to: "wake-time-ttft-tail", relation: "prerequisite", reason: "레벨마다 깨우는 곳이 달라 첫 토큰 지연에 얹히는 시간이 달라집니다." },
-  { from: "kv-transfer-vs-recompute-break-even", to: "tokens-only-live-migration", relation: "extends", reason: "KV 대신 토큰을 보내는 선택은 같은 대역폭 기준선을 이전에 적용한 것입니다." },
-  { from: "model-load-path-slowest-tier", to: "startup-time-aware-placement", relation: "prerequisite", reason: "시작 시간 어림은 가장 느린 계층 대역폭으로 나눈 로딩 시간을 씁니다." },
-  { from: "tokens-only-live-migration", to: "startup-time-aware-placement", relation: "extends", reason: "바쁜 서버를 비우는 비용이 재계산 시간이라 배치 비교에 들어갑니다." },
-  { from: "gpu-failure-visibility-three-classes", to: "xid-triage-action-table", relation: "extends", reason: "명시적 고장은 Xid 같은 번호가 남아 표로 조치를 정할 수 있는 부류입니다." },
-  { from: "gpu-failure-visibility-three-classes", to: "stack-trace-majority-outlier", relation: "extends", reason: "오류가 없는 멈춤은 번호가 아니라 스택을 모아 소수를 찾아야 하는 부류입니다." },
-  { from: "xid-triage-action-table", to: "over-eviction-fast-isolation", relation: "enables", reason: "표가 노드를 비우라고 하면 원인을 규명하기 전에 격리부터 하는 규칙으로 옮길 수 있습니다." },
-  { from: "stack-trace-majority-outlier", to: "over-eviction-fast-isolation", relation: "enables", reason: "소수 묶음이 속한 병렬 그룹을 통째로 빼는 것이 과잉 축출의 한 형태입니다." },
-  { from: "over-eviction-fast-isolation", to: "warm-standby-spare-nodes-p99", relation: "prerequisite", reason: "넉넉히 빼는 대가를 치르려면 곧바로 채울 예비 노드가 있어야 합니다." },
-  { from: "job-mttf-inverse-gpu-count", to: "ettr-effective-training-time-ratio", relation: "prerequisite", reason: "ETTR 식의 분모에 들어가는 고장 간격이 GPU 수에 따라 줄어듭니다." },
-  { from: "ettr-effective-training-time-ratio", to: "lemon-node-history-screening", relation: "extends", reason: "ETTR을 올리는 두 길 중 고장 횟수를 줄이는 쪽이 이력으로 문제 노드를 빼는 방식입니다." },
-  { from: "warm-standby-spare-nodes-p99", to: "ettr-effective-training-time-ratio", relation: "extends", reason: "예비 노드는 고장 한 번의 손실(재시작 시간)을 줄여 ETTR을 올리는 장치입니다." },
-  { from: "gpu-fragmentation-free-sum-vs-per-node-fit", to: "least-allocated-spreads-gpus", relation: "extends", reason: "조각이 생기는 구체적 원인이 기본 점수가 파드를 한가한 노드로 보내는 것입니다." },
-  { from: "least-allocated-spreads-gpus", to: "most-allocated-bin-packing-score", relation: "contrasts", reason: "같은 플러그인의 점수 방향을 뒤집어 모으는 쪽으로 바꾼 전략입니다." },
-  { from: "most-allocated-bin-packing-score", to: "requested-to-capacity-ratio-shape-weight", relation: "extends", reason: "단순한 사용률 평균 대신 곡선과 가중치로 선호를 직접 쓰는 일반형입니다." },
-  { from: "most-allocated-bin-packing-score", to: "bin-packing-blast-radius-tradeoff", relation: "enables", reason: "모으면 큰 요청이 들어갈 노드가 남는 대신 노드 하나의 피해가 커집니다." },
-  { from: "most-allocated-bin-packing-score", to: "replicaset-scale-in-selection-order", relation: "prerequisite", reason: "모아 둔 배치를 줄일 때 기본 순서가 다시 헐어 버리는 문제를 이해하려면 먼저 모으는 배치가 있어야 합니다." },
-  { from: "replicaset-scale-in-selection-order", to: "pod-deletion-cost-annotation", relation: "extends", reason: "순서의 두 번째 규칙인 삭제 비용을 직접 매겨 노드별 규칙을 이기게 합니다." },
-  { from: "speculative-serving-break-even", to: "fixed-speculation-length-mismatch", relation: "prerequisite", reason: "회차 시간 장부가 있어야 K에 따른 이득이 요청마다 어긋난다는 계산을 할 수 있습니다." },
-  { from: "fixed-speculation-length-mismatch", to: "posthoc-kl-variance-signal", relation: "prerequisite", reason: "고정 K가 어긋난다는 문제가 있어야 요청별 신호가 필요해집니다." },
-  { from: "posthoc-kl-variance-signal", to: "per-request-speculation-length-update", relation: "produces", reason: "WVIR과 직전 KL 발산 평균이 요청별 길이 갱신식의 입력입니다." },
-  { from: "per-request-speculation-length-update", to: "batch-speculation-length-cap", relation: "prerequisite", reason: "요청별 길이가 서로 다르게 나와야 배치에서 묶는 문제가 생깁니다." },
-  { from: "dynamic-speculation-policy", to: "speculation-length-signal-families", relation: "contrasts", reason: "배치 크기 조회표와 검증 뒤 분포 차이는 읽는 신호와 겨냥하는 문제가 다릅니다." },
-  { from: "modulo-versus-consistent-hash-remap", to: "scale-out-l4-balancer-flow-affinity", relation: "prerequisite", reason: "서버 수가 바뀌면 나머지 해시가 대부분의 키를 옮긴다는 계산이 앞단 라우터와 분산기 수에도 그대로 적용됩니다." },
-  { from: "scale-out-l4-balancer-flow-affinity", to: "connection-table-plus-hash-table-two-layers", relation: "prerequisite", reason: "분산기가 바뀐 연결의 기록이 없다는 문제가 연결표와 해시 표를 겹쳐 쓰는 이유입니다." },
-  { from: "connection-table-plus-hash-table-two-layers", to: "maglev-hash-lookup-table", relation: "prerequisite", reason: "해시 표가 모든 분산기에서 같아야 한다는 요구가 표 만드는 규칙을 정합니다." },
-  { from: "direct-server-return-arp-suppression", to: "l4-encapsulation-direct-server-return", relation: "extends", reason: "같은 2계층 망의 MAC 바꾸기 DSR을 감싸기로 일반화해 망 제약을 없앱니다." },
-  { from: "maglev-hash-lookup-table", to: "xdp-kernel-bypass-packet-path", relation: "prerequisite", reason: "패킷마다 표를 읽는 일을 선로 속도로 하는 방법이 커널 우회 경로입니다." },
-  { from: "authentication-authorization-boundary", to: "bearer-token-possession-equals-authority", relation: "prerequisite", reason: "인증된 주체와 허가된 일을 나누는 구분 위에서 토큰이 무엇을 증명하지 않는지를 묻습니다." },
-  { from: "bearer-token-possession-equals-authority", to: "dpop-proof-of-possession-per-request", relation: "prerequisite", reason: "소지자 토큰의 약점이 있어야 토큰을 키에 묶는 방법이 필요해집니다." },
-  { from: "dpop-proof-of-possession-per-request", to: "dpop-proof-replay-defense", relation: "prerequisite", reason: "증명 한 장의 구성을 알아야 복사한 증명이 어디까지 통하는지 따질 수 있습니다." },
-  { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "같은 약점을 인증서로 푸는 다른 길입니다." },
-  { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다의 증명과 연결 단위의 증명이 비용과 한계에서 갈립니다." },
-  { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 종료 지점과 인증서 운영이 선택을 가릅니다." },
+  { from: "fabric-oversubscription-failure-state", to: "dual-leaf-nic-ports-no-stack-link", relation: "prerequisite", reason: "리프 하나나 링크 하나가 죽은 상태의 용량을 따지는 가입비 계산이 이중화의 필요를 숫자로 보여 준다." },
+  { from: "dual-leaf-nic-ports-no-stack-link", to: "link-flap-debounce-and-retransmit-timeout", relation: "extends", reason: "이중화로 링크 하나의 끊김을 버티게 한 뒤에야, 깜빡임이 짧게 끝나는지와 재전송 타임아웃을 어떻게 둘지의 판단이 의미를 갖는다." },
+  { from: "spray-reorder-location", to: "one-block-one-packet-no-reorder", relation: "extends", reason: "순서를 누가 정리하느냐의 마지막 선택지는 정리할 일 자체를 없애는 것이다." },
+  { from: "spray-reorder-location", to: "scheduled-fabric-voq-credit-cells", relation: "enables", reason: "순서 복원을 출구 스위치에 맡기면, NIC를 고치지 못하는 쪽도 살포의 이득을 얻는 스케줄드 패브릭이 된다." },
+  { from: "scheduled-fabric-voq-credit-cells", to: "scheduled-fabric-input-balanced", relation: "extends", reason: "셀을 모든 길에 고르게 뿌리는 구조는 링크가 죽어 길이 비대칭이 되면 공평하지 않으므로 장애 처리가 필요하다." },
+  { from: "spray-reorder-location", to: "ecn-after-adaptive-routing-exhausted", relation: "enables", reason: "스위치가 패킷 단위로 길을 고르고 NIC가 순서를 맞추는 짝이 있어야 표시 시점을 연동하는 정책이 성립한다." },
+  { from: "scheduled-fabric-voq-credit-cells", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "안쪽이 한 칩 계열의 셀과 크레딧 규약이라는 사실이 바깥 포트만 이더넷인 갈래의 대표 예다." },
+  { from: "ecn-after-adaptive-routing-exhausted", to: "ethernet-open-layer-three-readings", relation: "prerequisite", reason: "스위치와 NIC가 짝이어야 기능이 서는 사례가, 운영체제가 열려도 데이터 평면은 닫혀 있을 수 있다는 구분의 근거다." },
+  { from: "congestion-control-choice-by-network-owner", to: "ethernet-open-layer-three-readings", relation: "contrasts", reason: "처방이 갈리는 조건(NIC를 만들 수 있나)이 어느 층을 직접 만들었는가라는 세 갈래의 기준과 같은 축에 있다." },
+  { from: "capacity-planning-peak-headroom", to: "idle-gpu-hours-batch-fill", relation: "extends", reason: "첨두에 맞춘 용량이 첨두가 아닌 시간에 남기는 빈 GPU-시간을 배치 일감의 재료로 센다." },
+  { from: "batch-api-async-contract", to: "batch-deadline-admission", relation: "enables", reason: "공급자 API의 24시간 창과 건별 만료 계약을 내 풀의 접수 규칙에도 같은 모양으로 둔다." },
+  { from: "idle-gpu-hours-batch-fill", to: "batch-deadline-admission", relation: "prerequisite", reason: "마감 안에 받을 수 있는지는 시간대별 빈 GPU-시간이 필요량 이상인지로 정한다." },
+  { from: "fixed-pool-reallocation", to: "kueue-quota-borrow-lend", relation: "extends", reason: "고정 총량의 재배분을 기본 몫과 빌리는 한도라는 설정 값으로 적는 구체 사례다." },
+  { from: "kueue-quota-borrow-lend", to: "kueue-reclaim-preemption", relation: "prerequisite", reason: "빌려 쓰는 몫이 있어야 그것을 되찾는 선점이 의미를 갖는다." },
+  { from: "kueue-reclaim-preemption", to: "preemption-chunk-size-cost", relation: "constrains", reason: "회수 선점이 일어나는 한 일감 조각의 크기가 선점의 낭비를 정한다." },
+  { from: "kueue-quota-borrow-lend", to: "cohort-borrow-vs-cross-cluster-dispatch", relation: "contrasts", reason: "한 클러스터 안에서 몫을 빌리는 구조를 알아야 클러스터를 넘어 일을 보내는 구조와 무엇이 다른지 비교할 수 있다." },
+  { from: "gang-scheduling-resource-ownership", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "24장이 한꺼번에 있어야 시작하는 gang 일이어서, 빈 GPU의 합이 아니라 한 클러스터의 동시 여유로 수락이 정해진다." },
+  { from: "cohort-borrow-vs-cross-cluster-dispatch", to: "multikueue-manager-worker-dispatch", relation: "prerequisite", reason: "빌리기와 보내기를 구분한 뒤에야 보내는 쪽의 복사, 먼저 수락, 삭제 순서를 읽을 수 있다." },
+  { from: "multikueue-manager-worker-dispatch", to: "multikueue-dispatcher-modes", relation: "extends", reason: "복사 시점을 한꺼번에 둘지 묶음으로 둘지에 따라 같은 흐름의 첫 걸음이 달라진다." },
+  { from: "multikueue-manager-worker-dispatch", to: "data-transfer-vs-wait-saved", relation: "constrains", reason: "자리만 보고 이긴 곳을 정하므로 데이터가 멀면 이긴 곳이 손해일 수 있다." },
+  { from: "prefix-cache-matching", to: "kv-tier-hierarchy", relation: "enables", reason: "접두가 같은 사본을 찾는 일이 있어야 밀려난 사본을 다른 계층에 내려 둘 이유가 생긴다." },
+  { from: "swap-preemption", to: "kv-tier-hierarchy", relation: "extends", reason: "요청 하나를 CPU로 내렸다 올리는 선점의 복사를, 끝난 요청의 접두 사본을 여러 계층에 두는 구조로 넓힌다." },
+  { from: "kv-tier-hierarchy", to: "kv-tier-hit-rate-working-set", relation: "prerequisite", reason: "계층의 용량을 알아야 작업 집합 대비 적중률을 어림할 수 있다." },
+  { from: "kv-tier-hierarchy", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "계층마다 대역폭이 다르다는 사실이 있어야 기준선과 견줄 대상이 생긴다." },
+  { from: "per-token-kv-byte", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "기준선은 token당 KV byte에 prefill 속도를 곱한 값이다." },
+  { from: "recompute-preemption", to: "kv-transfer-vs-recompute-break-even", relation: "extends", reason: "한 요청의 재계산 대 교환 비교를 길이와 무관한 대역폭 기준선으로 일반화한다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "kv-copy-piece-size-penalty", relation: "constrains", reason: "작은 조각은 실효 대역폭을 기준선 아래로 끌어내려 옮기는 쪽의 이득을 지운다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "kv-adaptive-chunk-compression", relation: "enables", reason: "기준선보다 느린 망에서는 압축과 조각별 재계산이 판단을 뒤집을 수 있다." },
+  { from: "kv-copy-piece-size-penalty", to: "kv-connector-scheduler-worker-split", relation: "enables", reason: "복사를 묶고 겹치는 일은 워커 쪽 연결부가 맡는다." },
+  { from: "runtime-warmup-cold-start", to: "model-load-path-slowest-tier", relation: "extends", reason: "cold start의 가중치 전송 항을 경로의 네 구간으로 나눠 구간별 시간을 계산한다." },
+  { from: "model-load-path-slowest-tier", to: "loading-optimized-checkpoint-format", relation: "prerequisite", reason: "선로 속도를 못 쓰는 문제가 있어야 읽는 방식을 바꿀 이유가 생긴다." },
+  { from: "model-load-path-slowest-tier", to: "model-sleep-levels", relation: "enables", reason: "깨우는 곳에 따라 0.64·2.67·16초로 갈리므로, 재우기가 가중치를 어디에 두느냐가 중요해진다." },
+  { from: "model-sleep-levels", to: "wake-time-ttft-tail", relation: "prerequisite", reason: "레벨마다 깨우는 곳이 달라서 첫 토큰 지연에 얹히는 시간이 달라진다." },
+  { from: "kv-transfer-vs-recompute-break-even", to: "tokens-only-live-migration", relation: "extends", reason: "KV 대신 토큰을 보내는 선택은 같은 대역폭 기준선을 이전에 적용한 것이다."},
+  { from: "model-load-path-slowest-tier", to: "startup-time-aware-placement", relation: "prerequisite", reason: "시작 시간 어림은 가장 느린 계층 대역폭으로 나눈 로딩 시간을 쓴다." },
+  { from: "tokens-only-live-migration", to: "startup-time-aware-placement", relation: "extends", reason: "바쁜 서버를 비우는 비용이 재계산 시간이어서 배치 비교에 들어간다." },
+  { from: "gpu-failure-visibility-three-classes", to: "xid-triage-action-table", relation: "extends", reason: "명시적 고장은 Xid 같은 번호가 남아 표로 조치를 정할 수 있는 부류다." },
+  { from: "gpu-failure-visibility-three-classes", to: "stack-trace-majority-outlier", relation: "extends", reason: "오류가 없는 멈춤은 번호가 아니라 스택을 모아 소수를 찾아야 하는 부류다." },
+  { from: "xid-triage-action-table", to: "over-eviction-fast-isolation", relation: "enables", reason: "표가 노드를 비우라고 하면 원인을 규명하기 전에 격리부터 하는 규칙으로 옮길 수 있다." },
+  { from: "stack-trace-majority-outlier", to: "over-eviction-fast-isolation", relation: "enables", reason: "소수 묶음이 속한 병렬 그룹을 통째로 빼는 것이 과잉 축출의 한 형태다." },
+  { from: "over-eviction-fast-isolation", to: "warm-standby-spare-nodes-p99", relation: "prerequisite", reason: "넉넉히 빼는 대가를 치르려면 곧바로 채울 예비 노드가 있어야 한다." },
+  { from: "job-mttf-inverse-gpu-count", to: "ettr-effective-training-time-ratio", relation: "prerequisite", reason: "ETTR 식의 분모에 들어가는 고장 간격이 GPU 수에 따라 줄어든다." },
+  { from: "ettr-effective-training-time-ratio", to: "lemon-node-history-screening", relation: "extends", reason: "ETTR을 올리는 두 길 중 고장 횟수를 줄이는 쪽이 이력으로 문제 노드를 빼는 방식이다." },
+  { from: "warm-standby-spare-nodes-p99", to: "ettr-effective-training-time-ratio", relation: "extends", reason: "예비 노드는 고장 한 번의 손실(재시작 시간)을 줄여 ETTR을 올리는 장치다." },
+  { from: "gpu-fragmentation-free-sum-vs-per-node-fit", to: "least-allocated-spreads-gpus", relation: "extends", reason: "조각이 생기는 구체적 원인은 기본 점수가 파드를 한가한 노드로 보내는 것이다." },
+  { from: "least-allocated-spreads-gpus", to: "most-allocated-bin-packing-score", relation: "contrasts", reason: "같은 플러그인의 점수 방향을 뒤집어 모으는 쪽으로 바꾼 전략이다." },
+  { from: "most-allocated-bin-packing-score", to: "requested-to-capacity-ratio-shape-weight", relation: "extends", reason: "단순한 사용률 평균 대신 곡선과 가중치로 선호를 직접 쓰는 일반형이다." },
+  { from: "most-allocated-bin-packing-score", to: "bin-packing-blast-radius-tradeoff", relation: "enables", reason: "모으면 큰 요청이 들어갈 노드가 남는 대신 노드 하나의 피해가 커진다." },
+  { from: "most-allocated-bin-packing-score", to: "replicaset-scale-in-selection-order", relation: "prerequisite", reason: "모아 둔 배치를 줄일 때 기본 순서가 다시 헐어 버리는 문제를 이해하려면 먼저 모으는 배치가 있어야 한다." },
+  { from: "replicaset-scale-in-selection-order", to: "pod-deletion-cost-annotation", relation: "extends", reason: "순서의 두 번째 규칙인 삭제 비용을 직접 매겨 노드별 규칙을 이기게 한다." },
+  { from: "speculative-serving-break-even", to: "fixed-speculation-length-mismatch", relation: "prerequisite", reason: "회차 시간 장부가 있어야 K에 따른 이득이 요청마다 어긋난다는 계산을 할 수 있다." },
+  { from: "fixed-speculation-length-mismatch", to: "posthoc-kl-variance-signal", relation: "prerequisite", reason: "고정 K가 어긋난다는 문제가 있어야 요청별 신호가 필요해진다." },
+  { from: "posthoc-kl-variance-signal", to: "per-request-speculation-length-update", relation: "produces", reason: "WVIR과 직전 KL 발산 평균이 요청별 길이 갱신식의 입력이다." },
+  { from: "per-request-speculation-length-update", to: "batch-speculation-length-cap", relation: "prerequisite", reason: "요청별 길이가 서로 다르게 나와야 배치에서 묶는 문제가 생긴다." },
+  { from: "dynamic-speculation-policy", to: "speculation-length-signal-families", relation: "contrasts", reason: "배치 크기 조회표와 검증 뒤 분포 차이는 읽는 신호와 겨냥하는 문제가 다르다." },
+  { from: "modulo-versus-consistent-hash-remap", to: "scale-out-l4-balancer-flow-affinity", relation: "prerequisite", reason: "서버 수가 바뀌면 나머지 해시가 대부분의 키를 옮긴다는 계산이 앞단 라우터와 분산기 수에도 그대로 적용된다." },
+  { from: "scale-out-l4-balancer-flow-affinity", to: "connection-table-plus-hash-table-two-layers", relation: "prerequisite", reason: "분산기가 바뀐 연결의 기록이 없다는 문제가 연결표와 해시 표를 겹쳐 쓰는 이유다." },
+  { from: "connection-table-plus-hash-table-two-layers", to: "maglev-hash-lookup-table", relation: "prerequisite", reason: "해시 표가 모든 분산기에서 같아야 한다는 요구가 표 만드는 규칙을 정한다." },
+  { from: "direct-server-return-arp-suppression", to: "l4-encapsulation-direct-server-return", relation: "extends", reason: "같은 2계층 망의 MAC 바꾸기 DSR을 감싸기로 일반화해 망 제약을 없앤다." },
+  { from: "maglev-hash-lookup-table", to: "xdp-kernel-bypass-packet-path", relation: "prerequisite", reason: "패킷마다 표를 읽는 일을 선로 속도로 하는 방법이 커널 우회 경로다." },
+  { from: "authentication-authorization-boundary", to: "bearer-token-possession-equals-authority", relation: "prerequisite", reason: "인증된 주체와 허가된 일을 나누는 구분 위에서 토큰이 무엇을 증명하지 않는지를 묻는다." },
+  { from: "bearer-token-possession-equals-authority", to: "dpop-proof-of-possession-per-request", relation: "prerequisite", reason: "소지자 토큰에 약점이 있기에 토큰을 키에 묶는 방법이 필요해진다." },
+  { from: "dpop-proof-of-possession-per-request", to: "dpop-proof-replay-defense", relation: "prerequisite", reason: "증명 한 장의 구성을 알아야 복사한 증명이 어디까지 통하는지 따질 수 있다." },
+  { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "같은 약점을 인증서로 푸는 다른 길이다." },
+  { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다의 증명과 연결 단위의 증명은 비용과 한계에서 갈린다." },
+  { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 종료 지점과 인증서 운영이 선택을 가른다." },
   { from: "world-model-five-meanings-map", to: "world-model-output-place", relation: "prerequisite", reason: "다섯 갈래가 출력으로 갈린다는 지도를 알아야 출력의 자리를 하나씩 읽을 수 있습니다." },
   { from: "world-model-output-place", to: "action-input-world-model-test", relation: "extends", reason: "출력이 같아 보여도 행동이 입력에 있는지는 별도 시험으로 가립니다." },
   { from: "action-input-world-model-test", to: "closed-loop-vs-open-loop-prediction", relation: "extends", reason: "행동을 받는 모델이어도 틀린 예측을 누가 고치는지에 따라 오차가 다르게 쌓입니다." },

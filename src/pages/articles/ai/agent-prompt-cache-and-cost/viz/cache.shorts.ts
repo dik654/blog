@@ -27,22 +27,22 @@ export const CACHE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "되풀이",
-      title: "턴마다 같은 앞부분이 다시 갑니다",
-      subtitle: "지시와 도구 정의는 40번 똑같습니다",
+      title: "턴마다 같은 앞부분이 다시 간다",
+      subtitle: "지시와 도구 정의는 40번 똑같다",
       diagram: {
         nodes: [APP("매 턴 전부 전송"), MODEL("요청을 읽음"), PREFIX("지시+도구 4개 954")],
         edges: [{ from: "app", to: "model" }, { from: "prefix", to: "app", dir: "none" }],
         pulses: [{ from: "app", to: "model", kind: "payload" }],
         highlight: ["prefix"],
       },
-      takeaway: "**고정 앞부분** 954 token이 40번 되풀이됩니다",
-      narration: "내 앱은 매 턴 지시와 도구 정의 954 token에 쌓인 기록을 붙여 모델에 전부 다시 보냅니다. 앞부분은 40턴 내내 똑같습니다.",
+      takeaway: "**고정 앞부분** 954 token이 40번 되풀이된다",
+      narration: "내 앱은 매 턴 지시와 도구 정의 954 token에 쌓인 기록을 붙여 모델에 전부 다시 보낸다. 앞부분은 40턴 내내 똑같다.",
       mentions: ["고정 앞부분", "내 앱", "모델"],
     },
     {
       label: "첫 쓰기",
-      title: "첫 턴에 앞부분을 캐시에 씁니다",
-      subtitle: "쓰기는 기본 입력값의 1.25배입니다",
+      title: "첫 턴에 앞부분을 캐시에 쓴다",
+      subtitle: "쓰기는 기본 입력값의 1.25배다",
       diagram: {
         nodes: [
           APP("매 턴 전부 전송"),
@@ -57,14 +57,14 @@ export const CACHE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["cache"],
       },
-      takeaway: "첫 턴은 **쓰기 ×1.25**로 조금 더 냅니다",
-      narration: "첫 턴에 모델 쪽이 앞부분을 캐시에 저장합니다. 쓰는 값은 기본 입력값의 1.25배로 약간 비쌉니다(5분 수명 기준).",
+      takeaway: "첫 턴은 **쓰기 ×1.25**로 조금 더 낸다",
+      narration: "첫 턴에 모델 쪽이 앞부분을 캐시에 저장한다. 쓰는 값은 기본 입력값의 1.25배로 약간 비싸다(5분 수명 기준).",
       mentions: ["캐시", "쓰기 ×1.25"],
     },
     {
       label: "읽기",
-      title: "다음 턴부터 앞부분은 읽기 값만 냅니다",
-      subtitle: "새로 붙은 1,500 token만 새로 처리합니다",
+      title: "다음 턴부터 앞부분은 읽기 값만 낸다",
+      subtitle: "새로 붙은 1,500 token만 새로 처리한다",
       diagram: {
         nodes: [
           APP("앞부분+새 기록"),
@@ -80,14 +80,14 @@ export const CACHE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["new"],
       },
-      takeaway: "일치한 앞부분은 **읽기 ×0.1**만 냅니다",
-      narration: "다음 턴에도 앞부분이 한 글자도 다르지 않으면 캐시에서 읽습니다. 읽는 값은 기본 입력값의 0.1배이고, 새 기록만 새로 씁니다.",
+      takeaway: "일치한 앞부분은 **읽기 ×0.1**만 낸다",
+      narration: "다음 턴에도 앞부분이 한 글자도 다르지 않으면 캐시에서 읽는다. 읽는 값은 기본 입력값의 0.1배이고, 새 기록만 새로 쓴다.",
       mentions: ["읽기 ×0.1", "새 기록"],
     },
     {
       label: "깨짐",
-      title: "도구 정의를 바꾸면 캐시가 깨집니다",
-      subtitle: "도구는 앞부분의 맨 앞이라 뒤가 전부 무효입니다",
+      title: "도구 정의를 바꾸면 캐시가 깨진다",
+      subtitle: "도구는 앞부분의 맨 앞이라 뒤가 전부 무효다",
       diagram: {
         nodes: [
           APP("도구 하나를 뺌"),
@@ -103,14 +103,14 @@ export const CACHE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["rewrite"],
       },
-      takeaway: "도구 정의 한 칸이 바뀌면 **다시 쓰기**입니다",
-      narration: "도구 정의가 3개로 바뀌면 모델은 캐시와 일치를 못 찾습니다. 쌓인 기록까지 전부 다시 쓰기 값으로 냅니다.",
+      takeaway: "도구 정의 한 칸이 바뀌면 **다시 쓰기**다",
+      narration: "도구 정의가 3개로 바뀌면 모델은 캐시와 일치하는 곳을 찾지 못한다. 쌓인 기록까지 전부 다시 쓰기 값으로 내야 한다.",
       mentions: ["다시 쓰기"],
     },
     {
       label: "수명",
-      title: "수명이 지나면 다시 씁니다",
-      subtitle: "턴 사이 간격이 변수입니다",
+      title: "수명이 지나면 다시 쓴다",
+      subtitle: "턴 사이 간격이 변수다",
       diagram: {
         nodes: [
           APP("다음 요청"),
@@ -122,8 +122,8 @@ export const CACHE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "app", to: "model", kind: "payload" }],
         highlight: ["gap"],
       },
-      takeaway: "**5분 넘는 간격**이 끼면 다시 씁니다",
-      narration: "캐시는 쓰거나 읽을 때마다 수명이 5분씩 갱신됩니다. 턴 사이 간격이 6분이면 캐시가 만료되어 다음 요청이 전부 쓰기가 됩니다.",
+      takeaway: "**5분 넘는 간격**이 끼면 다시 쓴다",
+      narration: "캐시는 쓰거나 읽을 때마다 수명이 5분씩 갱신된다. 턴 사이 간격이 6분이면 캐시가 만료되어 다음 요청이 전부 쓰기가 된다.",
       mentions: ["턴 사이 간격", "만료"],
       textOnly: ["5분 넘는 간격"],
     },

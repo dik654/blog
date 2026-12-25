@@ -23,8 +23,8 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "쏠림",
-      title: "큰 흐름 8개가 링크 4개에 고르게 나뉘지 않습니다",
-      subtitle: "해시는 주사위입니다",
+      title: "큰 흐름 8개는 링크 4개에 고르게 나뉘지 않는다",
+      subtitle: "해시는 주사위",
       diagram: {
         nodes: [
           SRV_A("큰 흐름 8개"),
@@ -48,15 +48,15 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["l1", "l3"],
       },
-      takeaway: "링크는 남아도 **링크 ①에 흐름 3개**가 몰려 넘칩니다",
+      takeaway: "링크는 남아도 **링크 ①에 흐름 3개**가 몰려 넘친다",
       narration:
-        "서버 A의 큰 흐름 여덟 개를 리프 L1이 해시로 네 링크에 나눕니다. 이 해시 결과에서는 링크 ①에 흐름 셋이 몰려 넘치고 링크 ③은 흐름 하나뿐이라 절반이 빕니다.",
+        "서버 A의 큰 흐름 여덟 개를 리프 L1이 해시로 네 링크에 나눈다. 이 해시 결과에서는 링크 ①에 흐름 셋이 몰려 넘치고, 링크 ③은 흐름이 하나뿐이라 절반이 빈다.",
       mentions: ["서버 A", "리프 L1", "링크 ①", "링크 ③"],
     },
     {
       label: "배선",
-      title: "같은 번호의 NIC끼리 같은 리프에 꽂습니다",
-      subtitle: "올라갈 일을 줄입니다",
+      title: "같은 번호의 NIC는 같은 리프에 꽂는다",
+      subtitle: "올라갈 일을 줄인다",
       diagram: {
         nodes: [
           SRV_A("NIC ① ②"),
@@ -79,15 +79,15 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["leaf", "leaf2"],
       },
-      takeaway: "같은 번호끼리의 통신은 **리프 안에서 끝납니다**",
+      takeaway: "같은 번호끼리의 통신은 **리프 안에서 끝난다**",
       narration:
-        "서버 A와 서버 B의 NIC ①은 리프 L1에, NIC ②는 리프 L2에 꽂습니다. 번호가 같은 GPU끼리의 통신은 리프 안에서 끝나고 번호가 다를 때만 올라가는 길을 탑니다.",
+        "서버 A와 서버 B의 NIC ①은 리프 L1에, NIC ②는 리프 L2에 꽂는다. 번호가 같은 GPU끼리의 통신은 리프 안에서 끝나고, 번호가 다를 때만 올라가는 길을 탄다.",
       mentions: ["서버 B", "리프 L2", "올라가는 길", "NIC ①"],
     },
     {
       label: "배치",
-      title: "같은 작업의 GPU는 한 리프 아래에 모읍니다",
-      subtitle: "흩으면 올라가는 길이 필요합니다",
+      title: "같은 작업의 GPU는 한 리프 아래에 모은다",
+      subtitle: "흩으면 올라가는 길이 필요하다",
       diagram: {
         nodes: [
           SRV_A("작업 X 앞 절반"),
@@ -109,15 +109,15 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 252, text: "한 리프에 모으면 이 길이 없음", anchor: "middle", tone: "accent" }],
         highlight: ["l1"],
       },
-      takeaway: "작업을 **한 리프 아래**에 두면 해시가 필요 없습니다",
+      takeaway: "작업을 **한 리프 아래**에 두면 해시가 필요 없다",
       narration:
-        "작업 X의 GPU를 서버 A와 서버 B로 흩으면 두 리프를 잇는 올라가는 길을 지나고 거기서 해시가 길을 고릅니다. 한 리프 아래에 모으면 이 길이 아예 필요 없습니다.",
+        "작업 X의 GPU를 서버 A와 서버 B로 흩으면 두 리프를 잇는 올라가는 길을 지나게 되고, 거기서 해시가 길을 고른다. 한 리프 아래에 모으면 이 길이 아예 필요 없다.",
       mentions: ["작업 X", "올라가는 길", "서버 B"],
     },
     {
       label: "한 길",
-      title: "연결을 4개로 늘려도 이름표가 같으면 한 길입니다",
-      subtitle: "스위치는 헤더의 몇 칸만 봅니다",
+      title: "연결을 4개로 늘려도 이름표가 같으면 한 길이다",
+      subtitle: "스위치는 헤더의 몇 칸만 본다",
       diagram: {
         nodes: [
           SRV_A("연결 4개"),
@@ -137,15 +137,15 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["l1"],
       },
-      takeaway: "이름표가 같으면 연결이 4개여도 **한 길**입니다",
+      takeaway: "이름표가 같으면 연결이 4개여도 **한 길**이다",
       narration:
-        "서버 A가 연결 4개를 열어도 주소와 포트가 모두 같으면 리프 L1의 해시 값도 같습니다. 네 연결이 모두 링크 ① 하나로 가고 나머지 링크는 비어 있습니다.",
+        "서버 A가 연결 4개를 열어도 주소와 포트가 모두 같으면 리프 L1의 해시 값도 같다. 네 연결이 모두 링크 ① 하나로 가고 나머지 링크는 비어 있다.",
       mentions: ["연결 4개", "리프 L1", "링크 ①", "나머지 링크"],
     },
     {
       label: "네 길",
-      title: "스위치가 연결 번호까지 읽으면 네 길로 갈라집니다",
-      subtitle: "해시 입력에 한 칸을 더합니다",
+      title: "스위치가 연결 번호까지 읽으면 네 길로 갈라진다",
+      subtitle: "해시 입력에 한 칸을 더한다",
       diagram: {
         nodes: [
           SRV_A("연결 4개"),
@@ -170,15 +170,15 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["leaf", "l3", "l4"],
       },
-      takeaway: "해시 입력에 **연결 번호**를 더하면 네 길로 나뉩니다",
+      takeaway: "해시 입력에 **연결 번호**를 더하면 네 길로 나뉜다",
       narration:
-        "리프 L1이 주소와 포트에 더해 연결 번호까지 해시에 넣으면 서버 A의 연결이 링크 ①부터 링크 ④까지 연결 1개씩 갈라집니다. 다만 해시는 확률이라 운이 나쁘면 다시 겹칩니다.",
+        "리프 L1이 주소와 포트에 더해 연결 번호까지 해시에 넣으면 서버 A의 연결이 링크 ①부터 링크 ④까지 연결 1개씩 갈라진다. 다만 해시는 확률이라 운이 나쁘면 다시 겹친다.",
       mentions: ["연결 번호", "링크 ④", "연결 1개"],
     },
     {
       label: "서버 안",
-      title: "멈춰 달라는 신호가 서버 안에서 시작되기도 합니다",
-      subtitle: "망 그림만 보면 원인이 안 보입니다",
+      title: "멈춰 달라는 신호가 서버 안에서 시작되기도 한다",
+      subtitle: "망 그림만 보면 원인이 안 보인다",
       diagram: {
         nodes: [
           { id: "pcie", label: "PCIe 길", role: "루프백 + 외부 2:1", x: C[0], y: R[0], tone: "warn" },
@@ -200,9 +200,9 @@ export const ECMP_SKEW_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["pcie", "nic"],
       },
-      takeaway: "**PCIe 길**이 좁아지면 멈춤이 옆 서버로 번집니다",
+      takeaway: "**PCIe 길**이 좁아지면 멈춤이 옆 서버로 번진다",
       narration:
-        "서버 안 PCIe 길이 막히면 NIC 버퍼가 차오르고 NIC가 리프 L1에 멈춰 달라고 요청합니다. 이 멈춤이 같은 리프의 서버 B와 서버 C까지 번지는데 망의 링크 그림에는 원인이 나오지 않습니다.",
+        "서버 안 PCIe 길이 막히면 NIC 버퍼가 차오르고, NIC가 리프 L1에 멈춰 달라고 요청한다. 이 멈춤은 같은 리프의 서버 B와 서버 C까지 번지는데, 망의 링크 그림에는 원인이 나오지 않는다.",
       mentions: ["PCIe 길", "NIC 버퍼", "서버 B", "서버 C", "멈춰"],
     },
   ],

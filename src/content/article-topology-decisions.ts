@@ -6442,7 +6442,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/ethernet-ai-fabric-cases": "1e8df711f770719d",
   "gpu/rdma-congestion-signals": "ba3fe6e9063886f1",
   "gpu/roce-congestion-host-vs-switch": "a8aa333b6b04701c",
-  "ai/batch-inference-lane-and-shared-pool": "5f1b465d5caeec95",
+  "ai/batch-inference-lane-and-shared-pool": "c48f511cd9d83c38",
   "ai/camera-geometry-triangulation": "5c92be20e208cbc5",
   "ai/feedforward-3d-reconstruction": "98e0f1ada87c9670",
   "ai/gaussian-splatting": "66846e4761595b9d",

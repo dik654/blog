@@ -13,13 +13,13 @@ export default function Exits() {
       <section id="transition" data-teach-level="5" className="scroll-mt-20">
         <span id="observation-contract" className="scroll-mt-20" />
         <span id="react-and-tool-augmented-llm" className="scroll-mt-20" />
-        <h2 className="mb-6 text-2xl font-bold">8. 결과가 다음 판단의 입력이므로 실패와 빈 결과를 다르게 적어야 합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 결과가 다음 판단의 입력이라서 실패와 빈 결과를 다르게 적어야 한다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            모델이 다음 요청을 고르는 근거는 내 코드가 돌려준 tool_result뿐입니다. 이 글에서는 모델이 현재 기록을 보고 다음 행동의 후보 중 하나를 내는 이 역할을 정책(policy)이라 부릅니다. 같은 기록이면 비슷한 요청이 나오고, 기록이 달라지면 요청이 달라집니다. 사례에서 첫 결과가 "1 failed"가 아니라 "0 tests ran"이었다면 모델은 테스트가 실행되지 않은 이유부터 찾았을 것입니다.
+            모델이 다음 요청을 고르는 근거는 내 코드가 돌려준 tool_result, 곧 관찰(observation)뿐이다. 현재 기록을 보고 다음 행동의 후보 중 하나를 내는 모델의 이 역할을 이 글에서는 정책(policy)이라 부른다. 기록이 같으면 비슷한 요청이 나오고, 기록이 달라지면 요청도 달라진다. 사례의 첫 결과가 "1 failed"가 아니라 "0 tests ran"이었다면 모델은 테스트가 왜 실행되지 않았는지부터 찾았을 것이다.
           </p>
-          <p className="leading-7">그래서 결과에는 "빈 성공"과 "실패"를 구분해 담아야 합니다. 문서는 도구가 실패했거나 호출이 잘못되었으면 tool_result에 is_error를 true로 두고 내용에 무엇이 틀렸는지와 다음에 시도할 것을 적으라고 합니다.</p>
-          <p className="leading-7">"failed" 같은 한 단어보다 "필터와 일치하는 테스트가 없음. 이름 일부를 줄여서 다시 요청"처럼 쓰는 편이 모델이 고쳐 부르기 쉽다는 것입니다. 그리고 모델이 같은 도구를 계속 다시 부를 수 있으므로 재시도 횟수는 내 루프가 제한해야 합니다(Handle tool calls, 2026-12-24 확인).</p>
+          <p className="leading-7">그래서 결과에는 "빈 성공"과 "실패"를 구분해 담아야 한다. 문서는 도구가 실패했거나 호출이 잘못되었을 때 tool_result의 is_error를 true로 두고, 내용에 무엇이 틀렸는지와 다음에 시도할 것을 적으라고 안내한다.</p>
+          <p className="leading-7">"failed" 한 단어보다 "필터와 일치하는 테스트가 없음. 이름 일부를 줄여서 다시 요청"처럼 쓰는 편이 모델이 고쳐 부르기 쉽다는 뜻이다. 모델이 같은 도구를 계속 다시 부를 수도 있어서 재시도 횟수는 내 루프가 제한해야 한다(Handle tool calls, 2026-12-24 확인).</p>
         </div>
         <div className={TABLE_WRAP}>
           <table className="w-full min-w-[620px] border-collapse text-base">
@@ -40,10 +40,10 @@ export default function Exits() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            함정은 시간 초과를 "0건 실행"으로 적는 것입니다. 실행하지 못한 것과 실행했는데 비어 있는 것은 다음 행동이 정반대입니다. 이렇게 돌려준 결과의 형식이 맞더라도 값이 사실이라는 보장은 아니라는 점도 같이 기억해야 합니다. 결과 안에 웹 페이지나 외부 입력이 섞이면 그 안의 문장이 지시처럼 읽힐 수 있어, 문서도 이런 내용은 신뢰하지 말고 tool_result 안에만 두라고 경고합니다. 이 문제는 읽은 글이 명령이 될 때 장에서 다룹니다.
+            함정은 시간 초과를 "0건 실행"으로 적는 일이다. 실행하지 못한 것과 실행했는데 비어 있는 것은 다음에 할 행동이 정반대다. 결과의 형식이 맞는다고 값이 사실이라는 보장까지 생기지는 않는다는 점도 기억해 두자. 결과 안에 웹 페이지나 외부 입력이 섞이면 그 속의 문장이 지시처럼 읽힐 수 있어, 문서도 그런 내용을 신뢰하지 말고 tool_result 안에만 두라고 경고한다. 이 문제는 읽은 글이 명령이 될 때 장에서 다룬다.
           </p>
           <p className="leading-7">
-            기록을 보고 행동하고, 결과를 보고 다시 판단하는 이 반복의 이름이 ReAct입니다. 도구를 부를 수 있는 모델을 도구 보강 모델(tool-augmented LLM)이라 하고, 그 위에서 이유를 적는 추론과 실제 행동을 번갈아 만드는 패턴을 ReAct라 부릅니다. 논문은 질의응답과 사실 검증, 그리고 상호작용 과제에서 이 방식을 평가했습니다.
+            기록을 보고 행동하고, 결과를 보고 다시 판단하는 이 되풀이에는 이름이 있다. 도구를 부를 수 있는 모델을 도구 보강 LLM(tool-augmented LLM)이라 하고, 그 위에서 이유를 적는 추론과 실제 행동을 번갈아 만드는 패턴을 ReAct라 한다. 논문은 질의응답과 사실 검증, 상호작용 과제에서 이 방식을 평가했다.
           </p>
         </div>
         <div id="paper-react" className="mt-8 scroll-mt-20">
@@ -52,17 +52,17 @@ export default function Exits() {
           </CitationBlock>
           <div className={PROSE}>
             <p className="leading-7">
-              초록(2026-12-24 확인)에 따르면 평가 대상은 HotpotQA, Fever, ALFWorld, WebShop입니다. 이 논문의 과제 성능을 운영 환경의 권한 검사나 중복 실행 방지의 보장으로 넓혀 읽으면 안 됩니다. 이 글의 루프는 ReAct의 상호작용 구조를 쓰되 그 결과 수치를 근거로 삼지 않습니다.
+              초록(2026-12-24 확인)에 나온 평가 대상은 HotpotQA, Fever, ALFWorld, WebShop이다. 이 논문의 과제 성능을 운영 환경의 권한 검사나 중복 실행 방지가 보장된다는 말로 넓혀 읽으면 안 된다. 이 글의 루프는 ReAct의 상호작용 구조만 빌리고 그 결과 수치는 근거로 삼지 않는다.
             </p>
           </div>
         </div>
       </section>
 
       <section id="stop-reasons" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 응답이 멈춘 이유마다 내 코드가 할 일이 다릅니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 멈춘 이유마다 내 코드가 할 일이 다르다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            응답의 stop_reason은 모델이 왜 멈췄는지를 알려 주고, 루프는 이 값을 보고 갈라집니다. 아래는 Anthropic 문서의 표를 이 글의 사례 기준으로 줄인 것입니다(Handling stop reasons, 2026-12-24 확인).
+            응답의 stop_reason은 모델이 왜 멈췄는지를 알려 주며, 루프는 이 값을 보고 갈라진다. 아래는 Handling stop reasons 문서(2026-12-24 확인)의 표를 이 글의 사례에 맞게 줄인 것이다.
           </p>
         </div>
         <div className={TABLE_WRAP}>
@@ -86,20 +86,20 @@ export default function Exits() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            이 표에서 직접 겪을 것은 대부분 앞의 둘입니다. 사례는 tool_use가 세 번, end_turn이 한 번이었습니다. max_tokens는 모델이 요청을 쓰던 도중에 잘릴 때가 문제입니다. 문서 표는 "한도를 올리거나 이어서 받으라"고만 적고 있어서, 잘린 tool_use를 그대로 실행하지 않고 한도를 올려 다시 받는 쪽이 안전하다는 것은 이 글의 판단입니다. 인자가 중간에 끊겼을 수 있기 때문입니다.
+            이 표에서 직접 겪을 것은 대부분 앞의 둘이고, 사례도 tool_use가 세 번, end_turn이 한 번이었다. 문제가 되는 것은 모델이 요청을 쓰다가 도중에 잘리는 max_tokens다. 문서 표에는 "한도를 올리거나 이어서 받으라"고만 적혀 있어서, 잘린 tool_use를 그대로 실행하지 말고 한도를 올려 다시 받는 쪽이 안전하다는 것은 이 글의 판단이다. 인자가 중간에 끊겼을 수 있기 때문이다.
           </p>
-          <p className="leading-7">refusal은 오류가 아니라 정상적인 HTTP 200 응답으로 옵니다. 그래서 응답이 왔다는 사실만으로 내용이 있다고 가정하면 안 됩니다. pause_turn은 제공사 서버가 도구 루프를 돌리는 경우에만 생기고, 내가 실행하는 클라이언트 도구를 부르려고 멈추면 pause_turn이 아니라 tool_use입니다.</p>
-          <p className="leading-7">서버 도구를 쓰는 루프라면 이 값을 처리하는 분기를 꼭 넣어야 합니다. 문서가 "서버 도구를 쓰는 모든 에이전트 루프에서 pause_turn을 처리하라"고 적습니다.</p>
-          <p className="leading-7">OpenAI Agents SDK의 루프도 같은 순서로 적혀 있습니다. 실행기는 현재 에이전트의 모델을 부르고 응답으로 다음 일을 정합니다. 최종 답이면 출력 가드레일을 확인하고 결과를 돌려주고, 에이전트 넘김(handoff)이면 받는 에이전트로 바꿔 그 모델을 부르고, 도구 호출이면 도구를 실행하거나 승인을 기다린 뒤 기본적으로 결과를 모델에 돌려줍니다(Running agents, 2026-12-24 확인).</p>
-          <p className="leading-7">제공사마다 값의 이름은 달라도 "도구 요청이면 실행하고 되돌린다, 아니면 끝낸다"는 구조는 같습니다.</p>
+          <p className="leading-7">refusal은 오류가 아니라 정상적인 HTTP 200 응답으로 온다. 응답이 왔다고 내용이 있을 것이라 가정하면 안 되는 까닭이다. pause_turn은 제공사 서버가 도구 루프를 돌릴 때만 생기고, 내가 실행하는 클라이언트 도구를 부르려고 멈췄다면 pause_turn이 아니라 tool_use다.</p>
+          <p className="leading-7">서버 도구를 쓰는 루프라면 이 값을 처리하는 분기를 꼭 넣어야 한다. 문서도 "서버 도구를 쓰는 모든 에이전트 루프에서 pause_turn을 처리하라"고 적고 있다.</p>
+          <p className="leading-7">OpenAI Agents SDK의 루프도 비슷한 순서로 문서에 나와 있다. 실행기는 현재 에이전트의 모델을 부르고 응답을 보고 다음 일을 정한다. 최종 답이면 출력 가드레일을 확인한 뒤 결과를 돌려주고, 에이전트 넘김(handoff)이면 받는 에이전트로 바꿔 그 모델을 부른다. 도구 호출이면 도구를 실행하거나 승인을 기다린 다음 기본적으로 결과를 모델에 돌려준다(Running agents, 2026-12-24 확인).</p>
+          <p className="leading-7">제공사마다 값의 이름은 달라도 "도구 요청이면 실행해 되돌리고, 아니면 끝낸다"는 구조는 같다.</p>
         </div>
       </section>
 
       <section id="exit-states" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 루프는 스스로 멈추지 않으므로 상한과 예산을 내 코드가 정합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 루프는 스스로 멈추지 않는다: 상한과 예산은 내 코드 몫</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            end_turn은 모델이 말을 마쳤다는 뜻이지 일이 끝났다는 뜻이 아닙니다. 사례의 네 번째 응답은 "형식의 월과 일 순서를 바꾸면 된다"는 제안이었고 파일은 그대로입니다. 테스트를 다시 돌려 통과를 확인한 것도 아니므로, 이 종료를 "완료"로 부르려면 내 코드가 따로 검증해야 합니다. 그래서 종료 상태를 end_turn 하나로 두지 않고 갈라 둡니다.
+            end_turn은 모델이 말을 마쳤다는 뜻이지 일이 끝났다는 뜻이 아니다. 사례의 네 번째 응답은 "형식의 월과 일 순서를 바꾸면 된다"는 제안이었고 파일은 그대로이며, 테스트를 다시 돌려 통과를 확인하지도 않았다. 이 종료를 "완료"라 부르려면 내 코드가 따로 검증해야 하므로, 종료 상태를 end_turn 하나로 두지 않고 갈라 둔다.
           </p>
         </div>
         <div className={TABLE_WRAP}>
@@ -122,49 +122,49 @@ export default function Exits() {
           </table>
         </div>
         <div className={PROSE}>
-          <p className="leading-7">상한이 왜 필요한지는 사례를 조금 바꿔 보면 보입니다. 넷째 응답이 end_turn이 아니라 또 run_tests 요청이었다고 합시다(가정). 결과가 150토큰이면 다섯째 호출 입력은 1,650, 여섯째는 1,860토큰이고, 여섯 번째까지의 입력 합은 7,440토큰입니다.</p>
-          <p className="leading-7">이 정도에서 끊으면 손실이 작지만, 상한이 없으면 같은 요청이 반복될수록 호출마다 기록이 길어져 값이 점점 비싸집니다. Anthropic도 최대 반복 횟수 같은 종료 조건을 두는 것이 흔하다고 적고, 자율성은 비용 증가와 오류 누적을 부른다고 경고합니다(Building effective agents, 2026-12-24 확인).</p>
-          <p className="leading-7">OpenAI Agents SDK는 이 상한을 기본으로 제공해, 다음 턴이 max_turns를 넘으면 MaxTurnsExceeded 오류를 내고 max_turns=None으로 끌 수 있습니다(Running agents, 2026-12-24 확인).</p>
-          <p className="leading-7">상한에 닿았을 때는 두 가지를 정해 두어야 합니다. 닿았다는 사실을 완료와 구분해 사용자에게 알리는 것, 그리고 그때까지의 증거(마지막 결과, 바뀐 파일, 남은 문제)를 남기는 것입니다. 같은 요청을 세 번 반복하는지 감지하는 규칙은 상한과 별개로 넣을 수 있고, 어느 쪽이든 끊는 주체는 모델이 아니라 내 코드입니다.</p>
+          <p className="leading-7">상한이 왜 필요한지는 사례를 조금 바꿔 보면 보인다. 넷째 응답이 end_turn이 아니라 또 run_tests 요청이었다고 하자(가정). 결과가 150토큰이면 다섯째 호출의 입력은 1,650, 여섯째는 1,860토큰이고, 여섯 번째까지의 입력 합은 7,440토큰이다.</p>
+          <p className="leading-7">여기서 끊으면 손실이 작지만, 상한이 없으면 같은 요청이 되풀이될수록 기록이 길어져 호출이 점점 비싸진다. Building effective agents(2026-12-24 확인)도 최대 반복 횟수 같은 종료 조건을 두는 것이 흔하다고 적으면서, 자율성은 비용 증가와 오류 누적을 부른다고 경고한다.</p>
+          <p className="leading-7">OpenAI Agents SDK에는 이 상한이 기본으로 들어 있다. 다음 턴이 max_turns를 넘으면 MaxTurnsExceeded 오류가 나고, max_turns=None으로 끌 수도 있다(Running agents, 2026-12-24 확인).</p>
+          <p className="leading-7">상한에 닿았을 때를 위해 미리 정할 것이 둘 있다. 닿았다는 사실을 완료와 구분해 사용자에게 알리는 일, 그리고 그때까지의 증거(마지막 결과, 바뀐 파일, 남은 문제)를 남기는 일이다. 같은 요청이 세 번 되풀이되는지 감지하는 규칙은 상한과 별개로 넣을 수 있고, 어느 쪽이든 끊는 주체는 모델이 아니라 내 코드다.</p>
         </div>
       </section>
 
       <section id="workflow-next" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 경로가 정해진 일이면 루프 대신 워크플로가 낫습니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 경로가 정해진 일이면 루프 대신 워크플로</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            이 사례를 매번 "테스트 실행 → 실패하면 오류 읽기 → 고치기 → 다시 실행"으로 처리한다면 모델이 순서를 고를 이유가 없습니다. 순서를 코드에 적고 각 칸에서만 모델을 부르면 호출 횟수가 정해지고, 상한과 예산 걱정도 줄고, 어디서 틀렸는지 찾기도 쉽습니다. Anthropic은 "가능한 가장 단순한 해법을 찾고 필요할 때만 복잡도를 올리라"고 하며 에이전트를 아예 만들지 않는 것이 답일 수 있다고까지 적습니다(2026-12-24 확인).
+            이 사례를 매번 "테스트 실행 → 실패하면 오류 읽기 → 고치기 → 다시 실행"으로 처리한다면 모델이 순서를 고를 이유가 없다. 순서를 코드에 적고 각 칸에서만 모델을 부르면 호출 횟수가 정해지고, 상한과 예산 걱정이 줄고, 어디서 틀렸는지 찾기도 쉽다. Anthropic은 "가능한 가장 단순한 해법을 찾고 필요할 때만 복잡도를 올리라"고 권하며, 에이전트를 아예 만들지 않는 것이 답일 수 있다고까지 적는다(2026-12-24 확인).
           </p>
           <p className="leading-7">
-            에이전트가 값을 하는 때는 다음에 무엇을 읽을지 결과를 보기 전에는 알 수 없는 일입니다. 오류가 어느 파일에서 났는지, 거기서 무엇을 더 열어야 하는지가 매번 달라지는 경우입니다. 이 구분의 기준과 다섯 종류의 워크플로 형태는{" "}
-            <Link to="/cs/ai/agent-control-boundaries">워크플로·루프·체크포인트 경계</Link> 글이 이어받습니다. 이 글의 도구 하나는 다음 장에서 읽기, 편집, 검색 도구가 더해지며 넷으로 늘어납니다.
+            에이전트가 값을 하는 때는 다음에 무엇을 읽을지 결과를 보기 전에는 알 수 없는 일이다. 오류가 어느 파일에서 났고 거기서 무엇을 더 열어야 하는지가 매번 달라지는 경우가 그렇다. 이 구분의 기준과 다섯 종류의 워크플로 형태는{" "}
+            <Link to="/cs/ai/agent-control-boundaries">워크플로·루프·checkpoint 경계</Link> 글이 이어받는다. 이 글의 도구 하나는 다음 장에서 읽기, 편집, 검색 도구가 더해져 넷으로 늘어난다.
           </p>
         </div>
         <ProgressiveDetail
           title="이 글이 확인하지 못한 것"
-          preview="제공사 문서 세 곳과 ReAct 초록만 열어 확인했고, 그 밖의 제품 동작은 다루지 않았습니다."
+          preview="제공사 문서 세 곳과 ReAct 초록만 열어 확인했고, 그 밖의 제품 동작은 다루지 않았다."
         >
           <div className={PROSE}>
-            <p className="leading-7">확인한 것은 Anthropic의 도구 사용 개요, 도구 호출 처리, 멈춤 이유 문서와 "Building effective agents" 글, OpenAI Agents SDK의 실행 문서, ReAct 논문 초록입니다(모두 2026-12-24).</p>
-            <p className="leading-7">멈춤 이유 문서는 길어서 앞부분의 표와 pause_turn 절만 읽었고 나머지 값(server_timeout, schema_enforcement_failed 등)은 이 글에서 풀지 않았습니다. 다른 제공사의 루프와 상한 기본값, 도구 호출 수 제한은 열어 보지 못해 쓰지 않았습니다.</p>
+            <p className="leading-7">열어 본 것은 Anthropic의 도구 사용 개요, 도구 호출 처리, 멈춤 이유 문서와 "Building effective agents" 글이다. 여기에 OpenAI Agents SDK의 실행 문서와 ReAct 논문 초록을 더했고, 모두 2026-12-24에 열었다.</p>
+            <p className="leading-7">멈춤 이유 문서는 길어서 앞부분의 표와 pause_turn 절만 읽었고, 나머지 값(server_timeout, schema_enforcement_failed 등)은 풀지 않았다. 다른 제공사의 루프와 상한 기본값, 도구 호출 수 제한은 열어 보지 못해 쓰지 않았다.</p>
             <p className="leading-7">
-              토큰 수, 턴 상한 6, 예산 20,000은 설명을 위한 가정이고 실측이 아닙니다. 모델 이름과 가격도 일부러 쓰지 않았는데, 문서의 모델 표기와 단가가 자주 바뀌어 글의 논지와 상관없기 때문입니다.
+              토큰 수, 턴 상한 6, 예산 20,000은 설명을 위한 가정이지 실측이 아니다. 모델 이름과 가격은 일부러 쓰지 않았다. 문서의 모델 표기와 단가가 자주 바뀌는 데다 글의 논지와도 상관이 없기 때문이다.
             </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">12. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">12. 조건을 바꾸면 결과가 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            사례에서 둘째 호출의 결과(400토큰)가 더 길어 600토큰이었다면, 셋째와 넷째 호출의 입력은 각각 얼마일까요? 입력 합은 얼마가 될까요? (답: 3절, 4절)
+            사례에서 둘째 호출의 결과(400토큰)가 더 길어 600토큰이었다면, 셋째와 넷째 호출의 입력은 각각 얼마일까? 입력 합은 얼마가 될까? (답: 3절, 4절)
           </p>
           <p className="leading-7">
-            run_tests가 시간 초과로 끝났는데 결과에 "0 tests ran"이라고만 적어 돌려주면 모델은 무엇을 오해할까요? 어떻게 적어야 할까요? (답: 8절)
+            run_tests가 시간 초과로 끝났는데 결과에 "0 tests ran"이라고만 적어 돌려주면 모델은 무엇을 오해할까? 어떻게 적어야 할까? (답: 8절)
           </p>
           <p className="leading-7">
-            넷째 응답의 stop_reason이 end_turn이 아니라 max_tokens였고 끝이 잘린 tool_use였다면 루프는 어떻게 해야 할까요? 상한이 6일 때 이 일이 반복되면 어디서 끝날까요? (답: 9절, 10절)
+            넷째 응답의 stop_reason이 end_turn이 아니라 max_tokens였고 끝이 잘린 tool_use였다면 루프는 어떻게 해야 할까? 상한이 6일 때 이 일이 되풀이되면 어디서 끝날까? (답: 9절, 10절)
           </p>
         </div>
       </section>

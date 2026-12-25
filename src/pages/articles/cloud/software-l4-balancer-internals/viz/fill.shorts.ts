@@ -17,7 +17,7 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "선호",
-      title: "서버마다 칸을 좋아하는 순서가 있습니다",
+      title: "서버마다 칸을 좋아하는 순서가 있다",
       subtitle: "(시작 + 폭 × j) mod 7",
       diagram: {
         nodes: [
@@ -29,14 +29,14 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         edges: [{ from: "c", to: "t", dir: "none" }],
         highlight: ["t"],
       },
-      takeaway: "서버마다 **선호 순서**로 칸 7개를 모두 지납니다",
-      narration: "서버 A, 서버 B, 서버 C는 이름에서 얻은 시작 위치와 폭으로 칸 0~6을 저마다 다른 순서로 선호합니다. 해시 표는 아직 비어 있습니다.",
+      takeaway: "서버마다 **선호 순서**로 칸 7개를 모두 지난다",
+      narration: "서버 A, 서버 B, 서버 C는 이름에서 얻은 시작 위치와 폭으로 칸 0~6을 저마다 다른 순서로 선호한다. 해시 표는 아직 비어 있다.",
       mentions: ["서버 A", "서버 B", "서버 C", "해시 표"],
     },
     {
       label: "첫 순환",
-      title: "차례대로 비어 있는 첫 선호 칸을 차지합니다",
-      subtitle: "C가 좋아하는 3번은 A가 먼저 가져갔습니다",
+      title: "차례대로 비어 있는 첫 선호 칸을 차지한다",
+      subtitle: "C가 좋아하는 3번은 A가 먼저 가져갔다",
       diagram: {
         nodes: [
           row("a", "서버 A", "3번 차지", 0, "accent"),
@@ -48,13 +48,13 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "c", to: "t", kind: "payload" }],
         highlight: ["t"],
       },
-      takeaway: "**서버 C**는 찬 칸을 건너뛰어 4번을 받습니다",
-      narration: "서버 A가 3번, 서버 B가 0번을 가져가고, 서버 C는 첫 선호인 3번이 찼으니 다음 선호인 4번을 차지합니다.",
+      takeaway: "**서버 C**는 찬 칸을 건너뛰어 4번을 받는다",
+      narration: "서버 A가 3번, 서버 B가 0번을 가져가고, 서버 C는 첫 선호인 3번이 찼으니 다음 선호인 4번을 차지한다.",
       mentions: ["서버 C", "서버 A", "서버 B"],
     },
     {
       label: "둘째 순환",
-      title: "다시 한 칸씩, 찬 칸은 건너뜁니다",
+      title: "다시 한 칸씩, 찬 칸은 건너뛴다",
       subtitle: "A는 0·4가 찼으니 1번",
       diagram: {
         nodes: [
@@ -67,14 +67,14 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "c", to: "t", kind: "payload" }],
         highlight: ["t"],
       },
-      takeaway: "일곱 칸 가운데 **여섯 칸**이 찼습니다",
-      narration: "둘째 순환에서 서버 A는 1번, 서버 B는 2번, 서버 C는 5번을 차지해 해시 표는 6칸이 찼습니다.",
+      takeaway: "일곱 칸 가운데 **여섯 칸**이 찼다",
+      narration: "둘째 순환에서 서버 A는 1번, 서버 B는 2번, 서버 C는 5번을 차지해 해시 표는 6칸이 찼다.",
       mentions: ["서버 A", "서버 B", "서버 C", "해시 표"],
     },
     {
       label: "완성",
-      title: "마지막 한 칸은 A가 가져가고 표가 끝납니다",
-      subtitle: "B와 C의 차례는 오지 않습니다",
+      title: "마지막 한 칸은 A가 가져가고 표가 끝난다",
+      subtitle: "B와 C의 차례는 오지 않는다",
       diagram: {
         nodes: [
           row("a", "서버 A", "5·2는 찼음, 6번 차지", 0, "accent"),
@@ -85,14 +85,14 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         edges: [],
         highlight: ["t"],
       },
-      takeaway: "**해시 표**는 A 3칸, B 2칸, C 2칸으로 찹니다",
-      narration: "서버 A가 6번을 차지하면 칸 7개가 모두 차서 끝납니다. 해시 표는 B A B A C C A이고 서버마다 칸 수 차이가 하나 이하입니다.",
+      takeaway: "**해시 표**는 A 3칸, B 2칸, C 2칸으로 찬다",
+      narration: "서버 A가 6번을 차지하면 칸 7개가 모두 차서 끝난다. 해시 표는 B A B A C C A이고 서버마다 칸 수 차이가 하나 이하다.",
       mentions: ["서버 A", "해시 표"],
     },
     {
       label: "B 제거",
-      title: "서버 B를 빼고 같은 규칙으로 다시 채웁니다",
-      subtitle: "A와 C만 남습니다",
+      title: "서버 B를 빼고 같은 규칙으로 다시 채운다",
+      subtitle: "A와 C만 남는다",
       diagram: {
         nodes: [
           row("a", "서버 A", "4칸 (0~3)", 0),
@@ -103,14 +103,14 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         edges: [{ from: "c", to: "t", dir: "none", dashed: true }],
         highlight: ["b"],
       },
-      takeaway: "**서버 B**가 빠지면 표는 A 4칸, C 3칸이 됩니다",
-      narration: "서버 B를 목록에서 빼고 서버 A와 C가 같은 규칙으로 다시 채우면 해시 표는 A A A A C C C가 됩니다.",
+      takeaway: "**서버 B**가 빠지면 표는 A 4칸, C 3칸이 된다",
+      narration: "서버 B를 목록에서 빼고 서버 A와 C가 같은 규칙으로 다시 채우면 해시 표는 A A A A C C C가 된다.",
       mentions: ["서버 B", "해시 표"],
     },
     {
       label: "바뀐 칸",
-      title: "바뀐 칸은 0·2·6, 일곱 칸 중 셋입니다",
-      subtitle: "6번은 B와 상관없이 A에서 C로 갔습니다",
+      title: "바뀐 칸은 0·2·6, 일곱 칸 중 셋이다",
+      subtitle: "6번은 B와 상관없이 A에서 C로 갔다",
       diagram: {
         nodes: [
           row("a", "서버 A", "1·3은 그대로", 0),
@@ -121,8 +121,8 @@ export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
         edges: [{ from: "c", to: "t", dir: "none" }, { from: "b", to: "c", dir: "none", dashed: true }],
         highlight: ["t"],
       },
-      takeaway: "B의 두 칸에 **한 칸이 더** 바뀌는 것이 대가입니다",
-      narration: "서버 B가 가졌던 0번과 2번은 서버 A로 넘어가고, 서버 A의 6번은 서버 C로 넘어갑니다. 해시 표는 서버 A 4칸과 서버 C 3칸으로 고르게 남습니다.",
+      takeaway: "B의 두 칸에 **한 칸이 더** 바뀌는 것이 대가다",
+      narration: "서버 B가 가졌던 0번과 2번은 서버 A로 넘어가고, 서버 A의 6번은 서버 C로 넘어간다. 해시 표에는 서버 A 4칸과 서버 C 3칸이 고르게 남는다.",
       mentions: ["서버 B", "서버 C", "서버 A", "해시 표"],
     },
   ],

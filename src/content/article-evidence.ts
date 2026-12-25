@@ -23563,15 +23563,15 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "Kueue · Cluster Queue", href: "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/", note: "2026-12-24 확인(요약 도구로 읽음). nominalQuota·borrowingLimit·lendingLimit, cohort, reclaimWithinCohort" },
   ],
   "ai/kv-cache-tiering-offload-vs-recompute": [
-    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24 확인(요약 도구로 읽음). 연결부 구현 목록, 스케줄러 쪽·워커 쪽 연결부, 오프로딩 연결부의 CPU 블록 크기·CPU 메모리 설정, 다중 연결부" },
-    { kind: "핵심 논문", label: "CacheGen · arXiv 2310.07240", href: "https://arxiv.org/abs/2310.07240", note: "2026-12-24 확인(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 이웃 token 차이값 분산 2.4~2.9배 감소, 층별 양자화, 조각 단위 선택과 텍스트 대체, 20 Gbps 이상 이득 감소. 크기 3.5~4.3배·지연 3.2~3.7배는 초록(저자 평가)" },
-    { kind: "핵심 논문", label: "LMCache · arXiv 2510.09665", href: "https://arxiv.org/abs/2510.09665", note: "2026-12-24 확인(초록만). 묶음 이동·겹침, 모듈형 연결부, 제어 API, 처리량 최대 15배(저자 평가), 문맥 자르기가 접두 적중률을 절반 안팎으로. 본문은 열지 않음" },
-    { kind: "핵심 논문", label: "Mooncake · arXiv 2407.00079", href: "https://arxiv.org/abs/2407.00079", note: "이번에 열지 않음. 저장소 계층 라우팅은 기존 분리 서빙 글이 소유하고 이 글은 링크만 함" },
+    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24에 확인했다(요약 도구로 읽음). 연결부 구현 목록, 스케줄러 쪽·워커 쪽 연결부, 오프로딩 연결부의 CPU 블록 크기·CPU 메모리 설정, 다중 연결부." },
+    { kind: "핵심 논문", label: "CacheGen · arXiv 2310.07240", href: "https://arxiv.org/abs/2310.07240", note: "2026-12-24에 확인했다(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 이웃 token 차이값 분산 2.4~2.9배 감소, 층별 양자화, 조각 단위 선택과 텍스트 대체, 20 Gbps 이상에서 이득 감소. 크기 3.5~4.3배·지연 3.2~3.7배는 초록의 값(저자 평가)이다." },
+    { kind: "핵심 논문", label: "LMCache · arXiv 2510.09665", href: "https://arxiv.org/abs/2510.09665", note: "2026-12-24에 확인했다(초록만). 묶음 이동·겹침, 모듈형 연결부, 제어 API, 처리량 최대 15배(저자 평가), 문맥 자르기가 접두 적중률을 절반 안팎으로 줄인다는 내용. 본문은 열지 않았다." },
+    { kind: "핵심 논문", label: "Mooncake · arXiv 2407.00079", href: "https://arxiv.org/abs/2407.00079", note: "이번에는 열지 않았다. 저장소 계층 라우팅은 기존 분리 서빙 글이 맡고, 이 글은 링크만 건다." },
   ],
   "ai/model-sleep-wake-and-load-time": [
-    { kind: "공식 문서", label: "vLLM Docs · Sleep Mode", href: "https://docs.vllm.ai/en/latest/features/sleep_mode/", note: "2026-12-24 확인(요약 도구로 읽음). 레벨 1(가중치를 CPU로, KV 버림)·레벨 2(가중치 버림), 태그별 깨우기, 90% 넘게 해제 가능, 제어 경로는 개발용 모드, 실험적 실행기 제약. 깨우는 시간 수치는 없음" },
-    { kind: "핵심 논문", label: "ServerlessLLM · arXiv 2401.14351", href: "https://arxiv.org/abs/2401.14351", note: "2026-12-24 확인(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 로딩 전용 형식, 다계층 로딩과 기법별 배율, 토큰만 옮기는 이전, 시작 시간 어림과 오차. 끝 3,000자는 못 읽음" },
-    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24 확인. KV 사본을 다시 쓰는 길의 근거(짝글과 공유)" },
+    { kind: "공식 문서", label: "vLLM Docs · Sleep Mode", href: "https://docs.vllm.ai/en/latest/features/sleep_mode/", note: "2026-12-24에 확인했다(요약 도구로 읽음). 레벨 1(가중치를 CPU로, KV 버림)·레벨 2(가중치 버림), 태그별 깨우기, 90% 넘게 해제 가능, 제어 경로는 개발용 모드, 실험적 실행기 제약. 깨우는 시간 수치는 없다." },
+    { kind: "핵심 논문", label: "ServerlessLLM · arXiv 2401.14351", href: "https://arxiv.org/abs/2401.14351", note: "2026-12-24에 확인했다(초록 + ar5iv 본문 앞 100,000자, 요약 도구로 읽음). 로딩 전용 형식, 다계층 로딩과 기법별 배율, 토큰만 옮기는 이전, 시작 시간 어림과 오차. 끝 3,000자는 읽지 못했다." },
+    { kind: "공식 문서", label: "vLLM Docs · Disaggregated Prefilling (KV connectors)", href: "https://docs.vllm.ai/en/latest/features/disagg_prefill/", note: "2026-12-24에 확인했다. KV 사본을 다시 쓰는 길의 근거이며 짝글과 공유한다." },
   ],
   "gpu/gpu-node-failure-triage-and-ettr": [
     { kind: "핵심 논문", label: "Meta · Revisiting Reliability in Large-Scale Machine Learning Research Clusters (arXiv 2410.21680 HTML 판)", href: "https://arxiv.org/html/2410.21680", note: "2026-12-24 본문 앞 10만 자까지 확인. ETTR 정의(생산 시간 ÷ 사용 가능 시계 시간), MTTF 반비례, 1,024 GPU 7.9시간·16,384 GPU 1.8시간·131,072 GPU 0.23시간, 문제 노드 40대(24+16)와 정확도 85% 이상, 512+ GPU 실패율 14%→4%, 하드웨어 고장 goodput 손실의 16%가 다른 작업 선점. ETTR 식 전체, 문제 노드 신호·문턱, 고장률 변동폭은 확인하지 못함(마지막 약 1.4만 자 미확인)" },

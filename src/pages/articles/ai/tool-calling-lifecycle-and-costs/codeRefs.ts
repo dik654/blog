@@ -9,12 +9,12 @@ export const codeRefs: Record<string, CodeRef> = {
     code: editTool,
     lang: "python",
     highlight: [3, 22],
-    desc: "이 글의 사례용으로 구성한 edit_file 정의입니다. 필드 이름은 Claude 공식 문서(Define tools, Strict tool use, 2026-12-24 확인)의 형식을 따릅니다.",
+    desc: "이 글의 사례용으로 구성한 edit_file 정의다. 필드 이름은 Claude 공식 문서(Define tools, Strict tool use, 2026-12-24 확인)의 형식을 따랐다.",
     annotations: [
-      { lines: [4, 4], color: "sky", note: "이름은 내 앱이 실행할 함수를 찾는 열쇠입니다. 정의에 없는 이름이 오면 오류 결과로 되돌립니다." },
-      { lines: [5, 10], color: "emerald", note: "설명은 모델이 읽는 유일한 사용 설명서입니다. 언제 쓰고 언제 쓰지 않는지, 실패하면 무슨 일이 생기는지까지 적습니다." },
-      { lines: [11, 11], color: "amber", note: "strict는 형식을 맞춥니다. path에 어떤 문자열이 들어갈지는 정하지 못합니다." },
-      { lines: [19, 19], color: "rose", note: "required에 넣은 칸은 빠뜨릴 수 없습니다. 인자 누락 문제를 막는 자리입니다." },
+      { lines: [4, 4], color: "sky", note: "이름은 내 앱이 실행할 함수를 찾는 열쇠다. 정의에 없는 이름이 오면 오류 결과로 되돌린다." },
+      { lines: [5, 10], color: "emerald", note: "설명은 모델이 읽는 유일한 사용 설명서다. 언제 쓰고 언제 쓰지 않는지, 실패하면 무슨 일이 생기는지까지 적는다." },
+      { lines: [11, 11], color: "amber", note: "strict는 형식을 맞춘다. path에 어떤 문자열이 들어갈지는 정하지 못한다." },
+      { lines: [19, 19], color: "rose", note: "required에 넣은 칸은 빠뜨릴 수 없다. 인자 누락 문제를 막는 자리다." },
     ],
   },
   result: {
@@ -22,10 +22,10 @@ export const codeRefs: Record<string, CodeRef> = {
     code: result,
     lang: "python",
     highlight: [1, 9],
-    desc: "공식 Tool use overview의 client tool 왕복 예제에서 messages에 원 응답과 tool_result를 추가하는 9줄을 발췌했습니다. 2026-12-24 확인. 결과를 호출과 같은 ID로 묶습니다.",
+    desc: "공식 Tool use overview의 client tool 왕복 예제에서 messages에 원 응답과 tool_result를 추가하는 9줄을 발췌했다(2026-12-24 확인). 결과는 호출과 같은 ID로 묶는다.",
     annotations: [
-      { lines: [2, 2], color: "sky", note: "도구 호출이 들어 있는 원래 assistant 응답을 그대로 먼저 보존합니다." },
-      { lines: [6, 6], color: "emerald", note: "실행 결과를 tool_use.id와 연결합니다. 결과 순서나 파일 이름으로 짐작해 붙이지 않습니다." },
+      { lines: [2, 2], color: "sky", note: "도구 호출이 들어 있는 원래 assistant 응답을 그대로 먼저 보존한다." },
+      { lines: [6, 6], color: "emerald", note: "실행 결과를 tool_use.id와 연결한다. 결과 순서나 파일 이름으로 짐작해 붙이지 않는다." },
     ],
   },
 };
