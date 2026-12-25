@@ -11,6 +11,9 @@ import {
   type ResolvedVolume,
 } from "@/content/book-toc/resolve";
 import { categoryHref } from "@/lib/routes";
+import FlowFigure from "@/components/book/FlowFigure";
+import { PART_ANCHOR_PREFIX } from "@/components/book/flow-targets";
+import { getBookFlow, type FlowLayer } from "@/content/book-toc/flow";
 
 /**
  * 카테고리 첫 화면의 책 목차.
@@ -40,6 +43,42 @@ function writeStorage(key: string, value: string) {
   } catch {
     // 저장이 막힌 브라우저에서는 기억하지 않을 뿐 목차는 그대로 동작합니다.
   }
+}
+
+/** 층(책·권·부)에 흐름 그림이 있으면 그리고, 없으면 아무것도 그리지 않습니다. */
+function FlowSlot({ book, layer, id }: { book: ResolvedBook; layer: FlowLayer; id: string }) {
+  const entry = getBookFlow(book.category, layer, id);
+  if (!entry) return null;
+  return (
+    <div data-book-flow={`${layer}:${id}`} className="mt-4">
+      <FlowFigure entry={entry} book={book} />
+    </div>
+  );
+}
+
+/** 장 행의 "흐름 보기": 눌러야 장 흐름 그림이 펼쳐집니다. 그림이 없는 장에는 나타나지 않습니다. */
+function ChapterFlow({ book, chapter }: { book: ResolvedBook; chapter: ResolvedChapter }) {
+  const [shown, setShown] = useState(false);
+  const entry = getBookFlow(book.category, "chapter", chapter.id);
+  if (!entry) return null;
+  return (
+    <div className="mb-2 pl-[3.75rem]">
+      <button
+        type="button"
+        data-flow-toggle={chapter.id}
+        aria-expanded={shown}
+        onClick={() => setShown((value) => !value)}
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 text-[0.9375rem] font-bold leading-6 text-primary hover:border-primary sm:text-sm"
+      >
+        흐름 보기 {shown ? "접기" : "펼치기"}
+      </button>
+      {shown && (
+        <div data-book-flow={`chapter:${chapter.id}`} className="-ml-[3.75rem] sm:ml-0">
+          <FlowFigure entry={entry} book={book} autoPlay={false} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 function ResumeLink({ book }: { book: ResolvedBook }) {
@@ -77,6 +116,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
         {book.description}
       </p>
       <ResumeLink book={book} />
+      <FlowSlot book={book} layer="book" id={book.category} />
 
       <div className="mt-5 rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-4">
         <h3 className="text-base font-bold text-foreground sm:text-sm">
@@ -229,11 +269,13 @@ function Fold({
 }
 
 function ChapterBlock({
+  book,
   chapter,
   categorySlug,
   open,
   onToggle,
 }: {
+  book: ResolvedBook;
   chapter: ResolvedChapter;
   categorySlug: string;
   open: boolean;
@@ -306,6 +348,8 @@ function ChapterBlock({
           )}
         </div>
       )}
+
+      <ChapterFlow book={book} chapter={chapter} />
 
       {open && (
         <div id={panelId} className="pb-3 pl-0 sm:pl-[3rem]">
@@ -412,6 +456,7 @@ function VolumeToc({
       >
         {volume.question}
       </p>
+      <FlowSlot book={book} layer="volume" id={volume.id} />
 
       <div
         data-book-how-to-read
@@ -456,7 +501,7 @@ function VolumeToc({
       </div>
 
       {volume.parts.map((part) => (
-        <div key={part.id} data-book-part={part.id} className="mt-7">
+        <div key={part.id} id={`${PART_ANCHOR_PREFIX}${part.id}`} data-book-part={part.id} className="mt-7 scroll-mt-20">
           <h3
             data-part-title
             className="break-keep border-b-2 border-foreground/80 pb-2 text-lg font-bold leading-7 text-foreground"
@@ -467,10 +512,12 @@ function VolumeToc({
           <p className="mt-2 break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm">
             {part.summary}
           </p>
+          <FlowSlot book={book} layer="part" id={part.id} />
           <ol className="mt-1">
             {part.chapters.map((chapter) => (
               <ChapterBlock
                 key={chapter.id}
+                book={book}
                 chapter={chapter}
                 categorySlug={book.category}
                 open={open.has(chapter.id)}

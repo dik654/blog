@@ -442,14 +442,20 @@ function useSpeech(enabled: boolean, text: string) {
 export default function ShortExplainer({
   spec,
   autoPlay = true,
+  initialScene = 0,
+  onSceneChange,
 }: {
   spec: ShortExplainerSpec;
   /** 처음 화면에 들어올 때 한 번 자동 재생할지 */
   autoPlay?: boolean;
+  /** 처음 보일 장면 번호(생략하면 첫 장면). 책 목차의 "지금 위치"가 쓴다. */
+  initialScene?: number;
+  /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
+  onSceneChange?: (index: number) => void;
 }) {
   const durations = spec.scenes.map(sceneDurationMs);
   const [interval, setIntervalMs] = useState(durations[0]);
-  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false });
+  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene });
   const { active, playing, reducedMotion, setPlaying } = scene;
   const prefersReduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -461,6 +467,12 @@ export default function ShortExplainer({
   useEffect(() => {
     setIntervalMs(durations[active]);
     // durations는 spec에서 매번 같은 값으로 계산됩니다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
+  useEffect(() => {
+    onSceneChange?.(active);
+    // 알림 함수가 매번 새로 만들어져도 장면이 바뀔 때만 부른다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 

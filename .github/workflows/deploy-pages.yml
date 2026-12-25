@@ -65,6 +65,8 @@ jobs:
 
       - run: npm run audit:inference-map -- --strict
 
+      - run: npm run audit:book-flow -- --strict
+
       - run: npm run build
         env:
           GITHUB_PAGES: "true"

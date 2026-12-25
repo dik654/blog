@@ -1,0 +1,12 @@
+import { AI_BOOK_FLOW } from "./ai.ts";
+import { flowKey, type BookFlowEntry, type FlowLayer } from "./types.ts";
+
+export * from "./types.ts";
+
+export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlowEntry>>>> = {
+  ai: AI_BOOK_FLOW,
+};
+
+export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {
+  return BOOK_FLOWS[category]?.[flowKey(layer, id)];
+}

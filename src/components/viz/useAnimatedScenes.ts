@@ -64,6 +64,8 @@ export function useAnimatedScenes(
     keyboardPlayback?: boolean;
     /** 장면 루트에 이미 앵커 id가 있으면 그 id를 넘겨 두 번째 id 없이 재사용합니다. */
     playbackId?: string;
+    /** 처음 보일 장면 번호. 생략하면 0입니다(기존 동작). */
+    initialActive?: number;
   } = {},
 ) {
   const {
@@ -71,7 +73,9 @@ export function useAnimatedScenes(
     autoPlay = false,
     keyboardPlayback = true,
   } = options;
-  const [active, setActiveState] = useState(0);
+  const [active, setActiveState] = useState(() =>
+    Math.max(0, Math.min(length - 1, options.initialActive ?? 0)),
+  );
   const [playing, setPlayingState] = useState(autoPlay);
   const [reducedMotion, setReducedMotion] = useState(false);
   const generatedPlaybackId = useId();

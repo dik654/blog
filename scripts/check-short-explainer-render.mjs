@@ -27,6 +27,8 @@ const opt = (name, fallback) => {
 };
 const base = opt("--base", "http://127.0.0.1:5180").replace(/\/$/, "");
 const jsonOut = opt("--json", null);
+// --shots <폴더>: 너비마다 전체 화면 스크린샷을 저장한다(눈으로 보는 확인용).
+const shotsDir = opt("--shots", null);
 if (!route) {
   console.error("사용법: node scripts/check-short-explainer-render.mjs <route> --base <url>");
   process.exit(2);
@@ -176,8 +178,17 @@ for (const width of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
   await page.goto(`${base}/cs/${route}`, { waitUntil: "networkidle", timeout: 120000 });
-  await page.waitForSelector('figure[data-viz="short-explainer"] svg[role=img]', { timeout: 120000 });
+  // 책 목차의 "흐름 보기"와 글 머리 "이 장의 흐름 펼치기"처럼 눌러야 나오는 흐름 그림을 모두 펼쳐 같은 기준으로 검사한다.
+  await page.waitForSelector('figure[data-viz="short-explainer"] svg[role=img], [data-flow-toggle], [data-book-position-toggle]', { timeout: 120000 });
+  for (const toggle of await page.$$('[data-flow-toggle][aria-expanded="false"], [data-book-position-toggle][aria-expanded="false"]')) {
+    await toggle.click();
+  }
+  await page.waitForSelector('figure[data-viz="short-explainer"]:not(#noscript-article *) svg[role=img]', { state: 'attached', timeout: 120000 });
   await page.waitForTimeout(600);
+  if (shotsDir) {
+    fs.mkdirSync(shotsDir, { recursive: true });
+    await page.screenshot({ path: `${shotsDir}/${route.replace(/[^a-z0-9-]+/gi, "_")}@${width}.png`, fullPage: true });
+  }
   const issues = await page.evaluate(inspectScenes, { minSvg: MIN_SVG_PX, minHtml: MIN_HTML_PX, minControls: width < 640 ? MIN_HTML_PX.small : MIN_DESKTOP_CONTROLS_PX, minButton: MIN_BUTTON_PX, minFill: MIN_FILL, maxOffset: MAX_CENTER_OFFSET });
   const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   if (docWidth > width) issues.push(`페이지가 가로로 넘칩니다(scrollWidth ${docWidth} > ${width})`);

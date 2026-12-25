@@ -18,6 +18,7 @@ import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { standalonePagesForArticle } from "@/content/standalone-pages";
 import StandalonePageLink from "@/components/StandalonePageLink";
 import BookSectionNav from "@/components/BookSectionNav";
+import BookPosition from "@/components/book/BookPosition";
 
 const articleComponents = new Map(
   categories.flatMap((category) =>
@@ -114,6 +115,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
       {standalonePagesForArticle(`${result.category.slug}/${result.article.slug}`).map((page) => (
         <StandalonePageLink key={page.path} page={page} lead="이 글이 전체 중 어디인지 먼저 보려면" />
       ))}
+      <BookPosition route={`${result.category.slug}/${result.article.slug}`} />
       <ArticleOnboarding
         category={result.category}
         article={result.article}

@@ -91,6 +91,32 @@ function usageFiles(exportName) {
   return found;
 }
 
+/** 책 목차 흐름 원장(src/content/book-toc/flow/*.ts, *.shorts.ts 제외)에서 spec을 쓰는 항목의 위치와 층·id를 찾습니다. */
+function flowLedgerUsage(exportName) {
+  if (!exportName) return [];
+  const dir = path.resolve("src/content/book-toc/flow");
+  const found = [];
+  const walk = (directory) => {
+    if (!fs.existsSync(directory)) return;
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".ts") && !entry.name.endsWith(".shorts.ts")) {
+        const fileLines = lines(full);
+        fileLines.forEach((text, index) => {
+          if (new RegExp(`\\bspec:\\s*${exportName}\\b`).test(text)) {
+            const head = fileLines.slice(Math.max(0, index - 4), index + 1).join("\n");
+            const key = head.match(/layer:\s*"(\w+)"[\s\S]*?id:\s*"([^"]+)"/);
+            found.push(`${rel(full)}:${index + 1}${key ? `  (${key[1]}:${key[2]})` : ""}`);
+          }
+        });
+      }
+    }
+  };
+  walk(dir);
+  return found;
+}
+
 async function reportSpec(specId, sceneNumber) {
   const spec = findSpec(specId);
   if (!spec) {
@@ -116,6 +142,7 @@ async function reportSpec(specId, sceneNumber) {
     }
   }
   for (const usage of usageFiles(spec.exportName)) console.log(`  화면 사용  ${usage}`);
+  for (const usage of flowLedgerUsage(spec.exportName)) console.log(`  책 목차 흐름  ${usage}`);
   return true;
 }
 

@@ -86,6 +86,9 @@ for (const file of usageFiles) {
   const source = fs.readFileSync(file, "utf8");
   const specProps = [...source.matchAll(/<ShortExplainer\b[^>]*\bspec=\{([A-Za-z0-9_$.]+)\}/g)].map((m) => m[1].split(".")[0]);
   for (const name of specProps) {
+    // 책 목차 흐름 그림(FlowFigure)은 spec을 항목(entry.spec)으로 받는다. 그 spec은 flow/*.shorts.ts에 있어 위 반복에서 검사되고,
+    // 원장과의 연결은 audit-book-flow가 확인한다.
+    if (name === "entry" && source.includes("BookFlowEntry")) continue;
     const fromShorts = new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*["'][^"']+\\.shorts(?:\\.ts)?["']`).test(source);
     if (!fromShorts) {
       console.error(`ERROR  ${path.relative(process.cwd(), file)}: spec={${name}}가 .shorts.ts 모듈에서 오지 않아 이 감사가 볼 수 없습니다`);
