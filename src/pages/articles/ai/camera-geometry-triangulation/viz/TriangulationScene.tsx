@@ -23,6 +23,8 @@ const HH = 0.216;
 const TARGET_DEPTH = 6;
 const EPS = 0.008;
 
+/** 장면 중심을 화면 중심으로 옮기는 z 이동량입니다. 라벨은 root 밖이라 같은 값을 직접 더합니다. */
+const RAY_SHIFT = -0.2;
 const along = (t: number): Vec3 => [DIR[0] * t, DIR[1] * t, CAM_Z + DIR[2] * t];
 
 function frustum(THREE: Three, root: Group, c: Vec3, color: string) {
@@ -51,18 +53,22 @@ const RAY_SCENES: readonly (ShellScene & { near: boolean; far: boolean })[] = [
 
 function buildRay(THREE: Three, root: Group, scene: (typeof RAY_SCENES)[number]) {
   const c: Vec3 = [0, 0, CAM_Z];
+  // 장면 중심(z≈0.2)을 화면 중심에 두어 물체가 구석에 몰리지 않게 합니다.
+  root.position.set(0, 0, RAY_SHIFT);
   frustum(THREE, root, c, GRAY);
-  addRod(THREE, root, c, along(5.6), GRAY, 0.012, 0.6);
-  addBall(THREE, root, along(PLANE), RED, 0.05);
-  if (scene.near) addBall(THREE, root, along(2.5), BLUE, 0.12);
-  if (scene.far) addBall(THREE, root, along(5), AMBER, 0.24);
+  addRod(THREE, root, c, along(5.6), GRAY, 0.018, 0.6);
+  addBall(THREE, root, along(PLANE), RED, 0.07);
+  // 공의 반지름은 깊이에 비례(0.07×깊이)해야 영상 평면에서 같은 크기로 찍힙니다.
+  if (scene.near) addBall(THREE, root, along(2.5), BLUE, 0.175);
+  if (scene.far) addBall(THREE, root, along(5), AMBER, 0.35);
   return {};
 }
 
 function rayLabels(scene: (typeof RAY_SCENES)[number]): readonly Scene3DLabel[] {
-  const out: Scene3DLabel[] = [{ text: "카메라", at: [-0.2, 0.55, CAM_Z + 0.2] }, { text: "영상 평면의 점", at: [0.5, 0.45, CAM_Z - PLANE], tone: "accent" }];
-  if (scene.near) out.push({ text: "5m · 작은 공", at: [along(2.5)[0] + 0.7, along(2.5)[1] - 0.35, along(2.5)[2]] });
-  if (scene.far) out.push({ text: "10m · 큰 공", at: [along(5)[0] + 0.8, along(5)[1] + 0.55, along(5)[2]] });
+  // 옆에서 보면 z가 가로축입니다. 카메라·영상 평면의 점은 위/아래로 갈라 놓고, 두 공 라벨은 가로로 멀리 떨어뜨립니다.
+  const out: Scene3DLabel[] = [{ text: "카메라", at: [0, 0.85, CAM_Z + 0.3 + RAY_SHIFT] }, { text: "영상 평면의 점", at: [0, -0.8, CAM_Z - PLANE - 0.3 + RAY_SHIFT], tone: "accent" }];
+  if (scene.near) out.push({ text: "5m · 작은 공", at: [along(2.5)[0], along(2.5)[1] + 0.8, along(2.5)[2] + RAY_SHIFT] });
+  if (scene.far) out.push({ text: "10m · 큰 공", at: [along(5)[0], along(5)[1] + 1.0, along(5)[2] + RAY_SHIFT] });
   return out;
 }
 
@@ -99,10 +105,10 @@ export function SameRayScene() {
             labels={rayLabels(scene)}
             build={(three, root) => buildRay(three, root, scene)}
             fallback={<RayFallback scene={scene} />}
-            azimuth={-0.9}
-            elevation={0.35}
-            distance={9}
-            className="h-[260px] sm:h-[340px]"
+            azimuth={-1.2}
+            elevation={0.3}
+            distance={6.6}
+            className="h-[280px] sm:h-[340px]"
           />
         );
       }}
@@ -122,10 +128,17 @@ const BASE_SCENES: readonly BaselineScene[] = [
   { label: "좁은 간격", summary: "오차 범위 4배 이상", baseline: 0.375, showError: true, note: "간격을 4분의 1로 줄이면 광선이 거의 나란해지고 같은 각도 오차에도 막대가 4배 넘게 늘어납니다." },
 ];
 
+/** 카메라(z=3)부터 가장 먼 끝(점 또는 오차 막대 끝)까지의 중심을 화면 중심으로 옮기는 z 이동량입니다. */
+function baseShift(scene: BaselineScene) {
+  const farZ = scene.showError ? CAM_Z - errorRange(scene.baseline)[1] : CAM_Z - TARGET_DEPTH;
+  return -(CAM_Z + Math.min(farZ, CAM_Z - TARGET_DEPTH)) / 2;
+}
+
 function buildBaseline(THREE: Three, root: Group, scene: BaselineScene) {
   const left: Vec3 = [-scene.baseline / 2, 0, CAM_Z];
   const right: Vec3 = [scene.baseline / 2, 0, CAM_Z];
   const target: Vec3 = [0, 0, CAM_Z - TARGET_DEPTH];
+  root.position.set(0, 0, baseShift(scene));
   frustum(THREE, root, left, GRAY);
   frustum(THREE, root, right, GRAY);
   addRod(THREE, root, left, target, BLUE, 0.03);
@@ -139,14 +152,16 @@ function buildBaseline(THREE: Three, root: Group, scene: BaselineScene) {
 }
 
 function baseLabels(scene: BaselineScene): readonly Scene3DLabel[] {
+  // 위에서 본 배치입니다: 깊이(z)가 가로축, 카메라 간격(x)이 세로축입니다. 카메라 라벨은 간격 바깥쪽 위·아래로 나눕니다.
+  const dz = baseShift(scene);
   const out: Scene3DLabel[] = [
-    { text: "왼쪽 카메라", at: [-scene.baseline / 2 - 0.5, 0.6, CAM_Z + 0.2] },
-    { text: "오른쪽 카메라", at: [scene.baseline / 2 + 0.6, 0.6, CAM_Z + 0.2] },
-    { text: "점", at: [0.45, 0.35, CAM_Z - TARGET_DEPTH], tone: "accent" },
+    { text: "왼쪽 카메라", at: [-scene.baseline / 2 - 0.55, 0, CAM_Z + 0.2 + dz] },
+    { text: "오른쪽 카메라", at: [scene.baseline / 2 + 0.55, 0, CAM_Z + 0.2 + dz] },
+    { text: "점", at: [0.6, 0, CAM_Z - TARGET_DEPTH - 0.1 + dz], tone: "accent" },
   ];
   if (scene.showError) {
     const [near, far] = errorRange(scene.baseline);
-    out.push({ text: `오차 범위 길이 ${(far - near).toFixed(1)}칸`, at: [-0.9, 0.6, CAM_Z - (near + far) / 2], tone: "accent" });
+    out.push({ text: `오차 범위 길이 ${(far - near).toFixed(1)}칸`, at: [-0.9, 0, CAM_Z - (near + far) / 2 + dz], tone: "accent" });
   }
   return out;
 }
@@ -188,9 +203,9 @@ export function BaselineScene() {
             labels={baseLabels(scene)}
             build={(three, root) => buildBaseline(three, root, scene)}
             fallback={<BaselineFallback scene={scene} />}
-            azimuth={-0.7}
-            elevation={0.45}
-            distance={10}
+            azimuth={-1.57}
+            elevation={1.2}
+            distance={8}
             className="h-[260px] sm:h-[340px]"
           />
         );

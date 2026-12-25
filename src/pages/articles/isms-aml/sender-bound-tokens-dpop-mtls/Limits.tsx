@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MTLS_BOUND_SHORT } from "./viz/mtls.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -36,6 +38,7 @@ export default function Limits() {
             자원 서버는 같은 방식의 TLS 연결에서 클라이언트 인증서를 TLS 계층으로부터 받아 토큰의 지문과 비교하고, 다르면 401과 invalid_token을 돌려줍니다. 키를 가졌다는 증명은 TLS 핸드셰이크가 이미 했으므로(클라이언트가 인증서와 그 개인키로 서명한 메시지를 보냄), 요청마다 따로 서명할 일이 없습니다.
           </p>
         </div>
+        <ShortExplainer spec={MTLS_BOUND_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 서명 검증이 몇 번 일어나는가"
           question="연결 하나로 요청 100건을 보낼 때 두 방식의 서명 검증 횟수는 얼마일까요?"

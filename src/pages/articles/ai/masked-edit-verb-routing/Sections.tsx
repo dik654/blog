@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MaskExpandViz from "./viz/MaskExpandViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -78,6 +79,9 @@ export default function Sections() {
           <p className="leading-7">
             숫자로 보면 간단합니다. 물체 폭이 w, 확장이 e면 마스크 폭은 w + 2e입니다. 물체와 이웃 사이 간격이 g일 때 e가 g보다 크면 마스크가 이웃에 닿습니다. 예컨대 g = 8픽셀(가정)인 장면에서 e = 24픽셀(가정)이면 이웃 안쪽 e − g = 16픽셀(가정)까지 비워 버립니다.
           </p>
+        </div>
+        <MaskExpandViz />
+        <div className={PROSE}>
           <p className="leading-7">
             그래서 확장 기본값은 동작 표의 한 열로 둡니다. 교체와 추가는 양수, 삭제는 0, 색 변경은 형태를 보존하므로 0 또는 아주 작은 값입니다. 사용자가 확장 값을 직접 넘기게 두면 동작에 맞지 않는 값이 들어옵니다.
           </p>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { KV_LAYER_OVERLAP_SHORT } from "./viz/layers.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -27,6 +29,7 @@ export default function Connectors() {
             LMCache는 이 층을 하나의 독립된 캐시 계층으로 만든 오픈소스입니다. 저자들은 이동을 묶어 하고 계산과 입출력을 겹치는 것, 엔진 변화와 분리되는 모듈형 연결부, GPU·CPU·저장소·망에 걸친 캐시를 다루는 제어 API를 핵심으로 듭니다.
           </p>
         </div>
+        <ShortExplainer spec={KV_LAYER_OVERLAP_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 층별로 불러오면 질문 부분의 계산이 가려진다"
           question="8,192 token 앞부분은 CPU 메모리에서 올리고 새 질문 512 token만 계산한다면, 층별로 겹칠 때와 통째로 올린 뒤 계산할 때의 차이는 얼마인가요?"

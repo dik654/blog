@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import BlochSphere3D from "@/components/viz/quantum/BlochSphere3D";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
 import { PHASE_KICKBACK_SHORT } from "./viz/kickback.shorts";
+import { KICKBACK_CELLS, KICKBACK_VARIANTS } from "./viz/kickback-cells.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -52,6 +55,14 @@ export default function Kickback() {
           ]}
           conclusion="보조 줄을 마이너스 상태로 두면 'f(x)=1이면 뒤집기'가 'f(x)=1인 x의 진폭에 −1 곱하기'로 바뀌고, 보조 줄은 그대로입니다."
           caveats={["f가 한 비트의 항등 함수라 계산이 짧습니다. 일반 f에서도 |x⟩ 칸이 (−1)^f(x)배가 된다는 같은 결론이 나옵니다."]}
+        />
+        <AmplitudeStepViz
+          title="CNOT 한 번이 입력의 1 쪽 두 칸에 −1을 곱합니다"
+          description="입력 (0.71, 0.71), 보조 (0.71, −0.71)로 만든 네 칸이 CNOT 뒤에 어떻게 바뀌는지 봅니다."
+          note="설명용 값이며 칸 이름은 (입력, 보조)입니다."
+          cells={KICKBACK_CELLS}
+          variants={KICKBACK_VARIANTS}
+          ariaLabel="위상 되차기에서 CNOT 앞뒤의 네 칸 진폭"
         />
         <div className={PROSE}>
           <p className="leading-7">
@@ -104,6 +115,16 @@ export default function Kickback() {
             </tbody>
           </table>
         </div>
+        <BlochSphere3D
+          eyebrow="3D · 위상을 돌리는 게이트"
+          title="Z, S, T는 같은 축을 180도, 90도, 45도 돕니다"
+          description="적도 앞 점에서 시작해 Z, S, T를 걸어 보세요. 세 게이트는 모두 북남 축을 중심으로 돌 뿐이라 북남 축으로 잴 확률은 그대로이고, 도는 각도만 다릅니다."
+          note="이상적인 게이트의 회전입니다. T를 여덟 번 걸면 360도라 제자리로 돌아옵니다."
+          presets={["plus", "side", "tilt"]}
+          gates={["Z", "S", "T"]}
+          initial="plus"
+          ariaLabel="블로흐 구 위의 상태가 Z, S, T에 따라 북남 축 둘레로 도는 모습"
+        />
         <div className={PROSE}>
           <p className="leading-7">
             Toffoli는 Clifford 게이트와 T 일곱 개로 분해되는 구성이 교과서에 실려 있어서(설명용으로 7개로 둡니다), 앞 절의 8입력 AND는 13 × 7 = 91개의 T를 뜻합니다. 보조 줄을 더 쓰면 T를 줄이는 구성이 알려져 있지만 정확한 개수는 이 글에서 원문을 열어 확인하지 못했습니다.

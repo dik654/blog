@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { PQ_GEMM_SHORT } from "./viz/pqgemm.shorts";
 import { GLM_B300_SOURCE_LINKS } from "@/content/moe-decode-kernel-roofline";
 import TmemSource from "./TmemSource";
 import SplitKViz from "./viz/SplitKViz";
@@ -43,6 +45,9 @@ export default function Kernel() {
           구성을 가리키는 이 글의 약칭이다. 중간 activation의 HBM write/read와
           kernel launch를 줄이려는 시도다.
         </p>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={PQ_GEMM_SHORT} />
+        </div>
         <p className="leading-7">
           다만 fusion이 곧 빠르다는 뜻은 아니다. live activation quantization이
           weight load와 직렬로 묶이면 오히려 느려질 수 있어서, 1절의 Split-K처럼

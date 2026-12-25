@@ -109,7 +109,7 @@ function build(THREE: Three, root: Group, scene: FormScene) {
 }
 
 const LABELS: readonly Scene3DLabel[] = [
-  { text: "탁자", at: [-1.5, 0.75, 0.9] },
+  { text: "탁자", at: [-1.4, 1.0, 0.9] },
   { text: "상자", at: [0.4, 1.6, 0.1], tone: "accent" },
 ];
 
@@ -147,7 +147,7 @@ export default function RepresentationScene() {
             fallback={<Fallback scene={scene} />}
             azimuth={-0.6}
             elevation={0.3}
-            distance={8.5}
+            distance={4.8}
             className="h-[260px] sm:h-[340px]"
           />
         );

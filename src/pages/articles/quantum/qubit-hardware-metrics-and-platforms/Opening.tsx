@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { QUBIT_METRICS_SHORT } from "./viz/metrics.shorts";
+import ConnectivityViz from "./viz/ConnectivityViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -73,6 +74,7 @@ export default function Opening() {
             넷째 속도는 게이트와 읽기와 오류 정정 한 주기에 걸리는 시간입니다. 초전도는 마이크로초, 이온과 원자는 밀리초라서 같은 계산이 1,000배까지 다른 시간에 끝납니다. 다섯째 개수는 위 네 가지가 유지되는 채로의 큐비트 수여야 의미가 있습니다.
           </p>
         </div>
+        <ConnectivityViz />
         <CalculationWalkthrough
           title="계산 장부 · 지표를 숫자로 읽기"
           question="이온 장치의 오류 7.9×10⁻⁴와 원자 게이트 충실도 99.854%는 문턱의 몇 분의 1이고, 결맞음 안에 주기를 몇 번 넣을 수 있나요?"

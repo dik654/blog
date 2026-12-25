@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TEACHER_CACHE_SHORT } from "./viz/pipeline.shorts";
 import {
   RETRIEVAL_NEGATIVE_COUNT,
   RETRIEVAL_SOURCE_LINKS,
@@ -23,6 +25,9 @@ export default function Distillation() {
           저장합니다. Student 학습 중 teacher forward와 teacher VRAM이 사라지고,
           동일 후보의 label을 재현합니다.
         </p>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={TEACHER_CACHE_SHORT} />
+        </div>
         <ExplainedFormula
           question="Teacher가 후보들 사이에 매긴 상대적 relevance를 student에게 어떻게 전달하는가?"
           idea={

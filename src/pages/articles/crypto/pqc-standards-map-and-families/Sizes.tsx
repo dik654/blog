@@ -1,4 +1,5 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import SignatureScatterViz from "./viz/SignatureScatterViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -35,6 +36,7 @@ export default function Sizes() {
             </tbody>
           </table>
         </div>
+        <SignatureScatterViz />
         <div className={PROSE}>
           <p className="leading-7">
             읽는 법은 열마다 다릅니다. ML-DSA는 둘 다 킬로바이트이고, FN-DSA는 서명을 ML-DSA의 약 4분의 1로 줄인 대신 계산이 까다롭고, SLH-DSA는 키가 Ed25519와 같은 대신 서명이 수 kB에서 십수 kB입니다. 같은 SLH-DSA도 s와 f에서 서명 크기가 두 배 넘게 다릅니다.

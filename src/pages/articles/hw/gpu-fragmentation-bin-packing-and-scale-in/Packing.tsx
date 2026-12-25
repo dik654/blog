@@ -1,4 +1,6 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { GPU_SCORE_WEIGHT_SHORT } from "./viz/weights.shorts";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -21,6 +23,7 @@ export default function Packing() {
         <p className="leading-7">
           가중치가 필요한 이유가 있습니다. 문서는 resources 목록의 기본값이 cpu와 memory이고, 확장 자원만 적으면 CPU와 메모리는 이 플러그인의 점수에 들어가지 않는다고 설명합니다. GPU 이름을 목록에 넣고 weight를 키워야 GPU 사용률이 점수를 좌우합니다. 같은 shape가 목록의 모든 자원에 적용된다는 점도 같이 적혀 있습니다.
         </p>
+        <ShortExplainer spec={GPU_SCORE_WEIGHT_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 가중치가 노드 선택을 뒤집는 경우"
           question="GPU 2장, CPU 8코어를 요청하는 파드를 두 노드 중 어디에 둘까요?"

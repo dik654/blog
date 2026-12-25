@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { PORT_SPLIT_SHORT } from "./viz/switchless.shorts";
 import {
   B300_PORT_MAP,
   B300_SWITCHLESS_SOURCE_LINKS,
@@ -25,6 +27,9 @@ export default function Ports() {
             port capability이고, split 뒤 OS가 보게 되는 endpoint 수와 같은
             숫자가 아니다.
           </p>
+        </div>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={PORT_SPLIT_SHORT} />
         </div>
         <div
           data-viz="b300-port-identity-ledger"

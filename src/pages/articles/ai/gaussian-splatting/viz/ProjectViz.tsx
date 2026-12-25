@@ -32,9 +32,10 @@ function ellipse(cx: number, a: number, b: number): Vec3[] {
 
 function labelsFor(scene: Scene): readonly Scene3DLabel[] {
   return [
-    { text: "카메라", at: [APEX[0], -0.35, 0] },
-    { text: `영상 평면 ${scene.px}`, at: [APEX[0] + PLANE, 0.85, 0], tone: "accent" },
-    { text: `깊이 ${scene.depth}m`, at: [APEX[0] + scene.depth * 0.3, -0.55, 0] },
+    // 카메라는 왼쪽 아래, 영상 평면은 위, 깊이는 맨 아래로 세 단에 나눠 놓아 2.5m에서도 서로 겹치지 않습니다.
+    { text: "카메라", at: [APEX[0] - 0.1, -0.4, 0] },
+    { text: `영상 평면 ${scene.px}`, at: [APEX[0] + PLANE + 0.4, 1.25, 0], tone: "accent" },
+    { text: `깊이 ${scene.depth}m`, at: [APEX[0] + scene.depth * 0.3, -1.05, 0] },
   ];
 }
 
@@ -73,8 +74,8 @@ export default function ProjectViz() {
               labels={labelsFor(scene)}
               azimuth={-0.9}
               elevation={0.35}
-              distance={7}
-              className="h-[210px] sm:h-[260px]"
+              distance={4.5}
+              className="h-[250px] sm:h-[280px]"
               build={(THREE, root) => {
                 const x = APEX[0] + scene.depth * 0.3;
                 const a = 0.3 * K;

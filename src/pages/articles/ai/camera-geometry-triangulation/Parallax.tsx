@@ -1,5 +1,6 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { STEREO_SHORT } from "./viz/stereo.shorts";
+import EpipolarScene from "./viz/EpipolarScene";
 import { BaselineScene } from "./viz/TriangulationScene";
 
 const PROSE =
@@ -61,6 +62,9 @@ export default function Parallax() {
           <p className="leading-7">
             왼쪽 사진의 픽셀 하나는 광선 하나이고, 그 광선을 오른쪽 카메라로 찍으면 오른쪽 사진 위의 직선 하나가 됩니다. 대응하는 픽셀은 반드시 그 직선(에피폴라 선) 위에 있습니다.
           </p>
+        </div>
+        <EpipolarScene />
+        <div className={PROSE}>
           <p className="leading-7">
             위 숫자 예처럼 두 카메라가 나란하면 이 직선은 같은 높이의 가로줄입니다. 영상이 1280×720이면 아무 데나 찾을 때 후보가 921,600개이고 줄 위에서만 찾으면 1,280개이므로 탐색이 720분의 1로 줄어듭니다.
           </p>

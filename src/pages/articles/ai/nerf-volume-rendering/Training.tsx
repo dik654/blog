@@ -1,4 +1,5 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import { NERF_HIERARCHICAL_SHORT } from "./viz/hierarchical.shorts";
 import { NERF_TRAIN_SHORT } from "./viz/train.shorts";
 
 const PROSE =
@@ -54,6 +55,9 @@ export default function Training() {
           <p className="leading-7">
             fine 망은 처음 64곳과 새 128곳을 합친 192곳을 받으므로, 픽셀 하나에 망 질의가 64 + 192 = 256번입니다. 같은 256번을 고르게 썼을 때보다 표면 근처에 질의가 몰려 세부가 더 선명해집니다.
           </p>
+        </div>
+        <ShortExplainer spec={NERF_HIERARCHICAL_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             이것이 느린 이유이기도 합니다. 픽셀 하나에 망을 256번 돌리고 그 대부분을 빈 공간에 쓰는 구조인데, 장면에 대한 지식이 가중치 전체에 퍼져 있어서 이 근처만 계산하는 방법이 없습니다.
           </p>

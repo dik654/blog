@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { PERIOD_PEAKS_SHORT } from "./viz/period-peaks.shorts";
+import QftPhasorViz from "./viz/QftPhasorViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -88,6 +89,7 @@ export default function Opening() {
           conclusion="입력 주기 2는 출력의 0번과 4번(= 8 ÷ 2의 배수) 봉우리가 되고, 각각의 확률은 ½입니다."
           caveats={["이 예는 모든 칸이 같은 진폭인 이상적 입력입니다. 주기가 칸 수의 약수가 아니면 봉우리가 퍼지고, 그 경우는 Shor 글의 연분수가 다룹니다.", "바늘 방향의 부호 규약(시계 방향인지)은 책마다 다르고 확률은 같습니다."]}
         />
+        <QftPhasorViz />
         <div className={PROSE}>
           <p className="leading-7">
             일반화하면 입력이 간격 r로 반복될 때 출력은 N/r의 배수인 칸, 곧 0, N/r, 2N/r, … 의 r개 칸에만 남습니다. 위 예는 r=2, N/r=4라서 0번과 4번입니다.

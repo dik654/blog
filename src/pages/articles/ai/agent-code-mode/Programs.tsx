@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CODE_PROGRAM_SHORT } from "./viz/program.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -56,6 +58,7 @@ export default function Programs() {
             OpenAI의 programmatic tool calling은 같은 생각을 JavaScript로 합니다. Responses API에서는 programmatic_tool_calling 도구를 켜고 도구마다 allowed_callers에 "programmatic"을 줍니다. 프로그램은 매번 새로운 격리 런타임에서 돌고, 모델은 program_output 항목으로 최종 결과를 받습니다(2026-12-24 확인).
           </p>
         </div>
+        <ShortExplainer spec={CODE_PROGRAM_SHORT} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-base">
             <thead>

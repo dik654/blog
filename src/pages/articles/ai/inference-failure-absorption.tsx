@@ -5,6 +5,8 @@ import TermBreakdown from "@/components/articles/term-breakdown";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { DRAIN_SHORT } from "./inference-failure-absorption/viz/drain.shorts";
 import FailureLadderViz from "./inference-failure-absorption/viz/FailureLadderViz";
 import FleetSizeViz from "./inference-failure-absorption/viz/FleetSizeViz";
 import LayerTimeViz from "./inference-failure-absorption/viz/LayerTimeViz";
@@ -559,6 +561,9 @@ export default function InferenceFailureAbsorptionArticle() {
             진행 중인 것이 끝나기를 기다린 뒤 내리면, 계획된 종료는 출력 중
             요청을 만들지 않습니다. 계획되지 않은 종료만 남습니다.
           </p>
+        </div>
+        <ShortExplainer spec={DRAIN_SHORT} />
+        <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
 
           <p className="leading-7">
             다루지 않은 것을 밝혀 둡니다. 고장 자체를 줄이는 하드웨어와 시설

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import TokenGridViz from "./viz/TokenGridViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -19,6 +20,8 @@ export default function TokenBudget() {
           그래서 화면의 픽셀 수가 아니라 대상이 차지하는 토큰 수가 실제 예산입니다. 남길 원본이 몇 칸뿐이면 노이즈 비율을 낮춰도 얼굴을 특정하기에 부족하고, 빈자리는 모델이 학습으로 가진 분포가 채웁니다.
         </p>
       </div>
+
+      <TokenGridViz />
 
       <CalculationWalkthrough
         title="계산 장부 · 얼굴이 받는 토큰 수"

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FORCING_SHORT } from "./viz/forcing.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,6 +25,7 @@ export default function Streaming() {
             자기 강제(2025-06)는 학습 중에 모델이 실제로 한 프레임씩 만들어 이어 가고, 그 자기 프레임을 과거로 씁니다. 이때 KV 캐시를 쓰며 굴리기 때문에 쓸 때와 같은 과정이 학습에 들어옵니다. 손실도 프레임별이 아니라 만든 영상 전체가 진짜 분포와 맞는지에 겁니다.
           </p>
         </div>
+        <ShortExplainer spec={FORCING_SHORT} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">
             <thead>

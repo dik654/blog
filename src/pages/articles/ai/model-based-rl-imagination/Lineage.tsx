@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LINEAGE_SHORT } from "./viz/lineage.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -101,6 +103,7 @@ export default function Lineage() {
             이 판은 150개가 넘는 과제를 설정 하나로 풀었다고 주장합니다. 영역마다 손실 크기가 달라 가중치가 안 맞는다는 문제는 추천이나 광고의 다중 목적 학습에서도 똑같이 나오므로 장치 자체가 일반적인 교훈입니다.
           </p>
         </div>
+        <ShortExplainer spec={LINEAGE_SHORT} />
       </section>
 
       <section id="tokens-diffusion" data-teach-level="8" className="scroll-mt-20">

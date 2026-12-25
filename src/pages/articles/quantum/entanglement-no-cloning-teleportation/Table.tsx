@@ -1,5 +1,7 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
 import { ENTANGLEMENT_TEST_SHORT } from "./viz/table.shorts";
+import { BELL_BUILD_VARIANTS, BELL_CELLS } from "./viz/bell-build.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -63,6 +65,14 @@ export default function Table() {
             시작 상태를 네 개로 바꾸면 얽힌 상태도 네 개가 나옵니다. 이 넷을 벨 상태라 부르며, 서로 완전히 구별되는 얽힘의 기본 표입니다.
           </p>
         </div>
+        <AmplitudeStepViz
+          title="H와 CNOT이 네 칸의 진폭을 옮기는 모습"
+          description="시작 상태를 고르고 단계를 넘기면 칸마다의 진폭이 어떻게 바뀌는지 보입니다. 위로 선 막대는 +, 아래로 처진 막대는 −이고 점선 틀은 바로 앞 단계입니다."
+          note="설명용 값이며 0.71은 1÷√2의 반올림입니다."
+          cells={BELL_CELLS}
+          variants={BELL_BUILD_VARIANTS}
+          ariaLabel="시작 상태 네 가지에서 H와 CNOT을 걸 때 네 칸의 진폭 변화"
+        />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">
             <thead>

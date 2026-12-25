@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MAGLEV_FILL_SHORT } from "./viz/fill.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -37,6 +39,7 @@ export default function Table() {
             돌아가며 한 칸씩 가져가니 서버마다 칸 수가 최대 하나 차이로 거의 같습니다. 같은 서버 목록과 같은 해시 함수만 있으면 어느 분산기에서 만들어도 표가 똑같으므로, 분산기끼리 상태를 나눌 필요가 없습니다.
           </p>
         </div>
+        <ShortExplainer spec={MAGLEV_FILL_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 표 7칸을 채우고 서버 B를 빼기"
           question="서버 A·B·C의 선호 순서로 7칸을 채우면 표는 어떻게 되고, B를 빼면 몇 칸이 바뀔까요?"

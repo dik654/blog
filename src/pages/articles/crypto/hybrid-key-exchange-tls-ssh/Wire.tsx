@@ -41,7 +41,7 @@ export default function Wire() {
                 <td className="py-2 pr-3">SecP256r1MLKEM768</td>
                 <td className="py-2 pr-3">0x11EB</td>
                 <td className="py-2 pr-3">1,249 = 65 + 1,184</td>
-                <td className="py-2 pr-3">1,153 = 1,088 + 65</td>
+                <td className="py-2 pr-3">1,153 = 65 + 1,088</td>
                 <td className="py-2">아니오</td>
               </tr>
               <tr className="border-b">

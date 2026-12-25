@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { PHASE_READOUT_SHORT } from "./viz/phase-readout.shorts";
+import PhaseReadoutSpreadViz from "./viz/PhaseReadoutSpreadViz";
+import QftCircuitViz from "./viz/QftCircuitViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -60,6 +62,7 @@ export default function Circuit() {
             그래서 남는 일은 j가 k보다 작은 낮은 비트들이 주는 1/4, 1/8, 1/16바퀴를 더하는 것뿐이고, 이것이 비트 하나가 켜졌을 때만 거는 조건부 회전(90°, 45°, 22.5°, …)입니다. 큐비트마다 H 하나와 아래 비트들의 조건부 회전이 계단 모양으로 이어집니다.
           </p>
         </div>
+        <QftCircuitViz />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">
             <thead>
@@ -185,6 +188,7 @@ export default function Circuit() {
             </tbody>
           </table>
         </div>
+        <PhaseReadoutSpreadViz />
         <div className={PROSE}>
           <p className="leading-7">
             가장 가까운 두 눈금(0과 1/8)에 각각 0.411이 모이므로 합이 0.82이고, 한 번에 이 둘 중 하나를 얻는 확률이 높지만 틀린 값이 나올 확률도 약 0.18 남습니다. φ가 어디에 있든 가장 가까운 눈금 하나를 얻을 확률은 4/π² ≈ 0.405 이상이라고 알려져 있고, 위 0.411은 그 하한 바로 위입니다.

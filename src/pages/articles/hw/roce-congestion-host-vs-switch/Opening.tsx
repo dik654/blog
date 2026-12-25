@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { ROCE_WHO_SHORT } from "./viz/congestion.shorts";
+import { ROCE_QUEUE_LADDER_SHORT } from "./viz/incast.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -70,6 +71,7 @@ export default function Opening() {
             아래 값은 모두 설명용 가정입니다. 포트 큐 3MB, 멈춤선(PFC가 걸리는 길이) 2MB, 표시 시작선(ECN이 붙기 시작하는 길이) 500KB, 멈춤 요청이 상대에게 닿아 효과가 나기까지 2µs로 놓았습니다.
           </p>
         </div>
+        <ShortExplainer spec={ROCE_QUEUE_LADDER_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 4대가 1대에게 보낼 때"
           question="큐가 표시 시작선과 멈춤선에 닿는 시각, 그리고 반응이 늦으면 어떻게 되는지를 구하세요."

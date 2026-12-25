@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
+import ShorPeaksViz from "./viz/ShorPeaksViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -46,6 +47,7 @@ export default function Opening() {
             85가 측정될 확률은 약 0.114이고 옆 칸 86이 0.028 정도입니다. 512가 6의 배수가 아니므로 봉우리가 한 칸에 모이지 않고 이웃 칸으로 번지는 것인데, 다음 절의 연분수는 이 번짐을 견디도록 설계되어 있습니다.
           </p>
         </div>
+        <ShorPeaksViz />
       </section>
     </>
   );

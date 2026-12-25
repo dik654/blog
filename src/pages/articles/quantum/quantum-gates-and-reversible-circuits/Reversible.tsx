@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
+import { CNOT_CELLS, CNOT_VARIANTS } from "./viz/cnot-cells.amp";
+import { GARBAGE_CELLS, GARBAGE_VARIANTS } from "./viz/garbage-cells.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -21,6 +24,14 @@ export default function Reversible() {
             결과는 00이거나 11이고 01과 10은 나오지 않습니다. 두 큐비트를 따로따로 적을 수 없는 이 상태가 벨 상태이며, 왜 쪼개지지 않는지는 <Link to="/cs/quantum/entanglement-no-cloning-teleportation">얽힘 글</Link>의 2×2 판별로 확인합니다. 여기서는 게이트 두 개로 만들어진다는 것만 봅니다.
           </p>
         </div>
+        <AmplitudeStepViz
+          title="CNOT은 칸을 옮기고 CZ는 한 칸의 부호만 바꿉니다"
+          description="게이트마다 네 칸의 진폭이 어떻게 바뀌는지 단계별로 봅니다. 위로 선 막대는 +, 아래로 처진 막대는 −이고 점선 틀은 바로 앞 단계입니다."
+          note="설명용 값이며 0.71은 1÷√2의 반올림입니다."
+          cells={CNOT_CELLS}
+          variants={CNOT_VARIANTS}
+          ariaLabel="CNOT과 CZ가 두 큐비트 네 칸의 진폭을 바꾸는 과정"
+        />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">
             <thead>
@@ -121,6 +132,16 @@ export default function Reversible() {
           <p className="leading-7">
             이 상태에서 첫째에 H를 걸면 칸 순서 00, 01, 10, 11의 진폭이 0.5, 0.5, 0.5, −0.5가 됩니다. 첫째가 0일 확률은 0.25 + 0.25 = 0.5입니다. w가 비어 있었다면 H를 두 번 건 첫째는 항상 0이어야 했으니, 남은 w 때문에 간섭이 반쯤 사라진 셈입니다.
           </p>
+          </div>
+        <AmplitudeStepViz
+          title="보조 줄을 비우지 않으면 H 뒤에 0이 반만 남습니다"
+          description="같은 첫 큐비트에 H를 걸 때, 보조 줄 w에 복사가 남아 있는 경우와 비운 경우의 네 칸을 나란히 봅니다."
+          note="설명용 값입니다. 첫 큐비트가 0일 확률은 칸 00과 01의 제곱의 합입니다."
+          cells={GARBAGE_CELLS}
+          variants={GARBAGE_VARIANTS}
+          ariaLabel="보조 줄에 복사가 남은 경우와 비운 경우의 H 뒤 진폭"
+        />
+        <div className={PROSE}>
           <p className="leading-7">
             고전 코드를 그대로 올린다는 그림이 틀린 이유가 여기 있습니다. 지우기, 덮어쓰기, 분기가 모두 쓰레기를 남기거나 되돌릴 수 없는 일이라서, 임시 변수 하나하나가 계산과 역계산의 짝으로 다시 설계됩니다.
           </p>

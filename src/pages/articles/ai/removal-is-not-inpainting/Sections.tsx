@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import StrengthSweepViz from "./viz/StrengthSweepViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -74,6 +75,9 @@ export default function Sections() {
           <p className="leading-7">
             확인은 훑어서 합니다. 세기를 0에서 1까지 같은 간격으로 열 지점(가정) 정도 잡고 지점마다 같은 시드로 돌려, 원래 물체가 남았는지와 새 물체가 생겼는지를 따로 표시합니다. 두 표시가 한 번도 동시에 비지 않으면 그 모델에는 지우기에 쓸 세기가 없습니다.
           </p>
+        </div>
+        <StrengthSweepViz />
+        <div className={PROSE}>
           <p className="leading-7">
             마스크 확장도 같은 방식으로 훑습니다. 확장을 키울수록 이웃이 지워지는 쪽과 그림자가 남는 쪽이 맞바뀌므로 두 오류를 따로 적습니다. 배경 방향은 <Link to="/cs/ai/masked-edit-verb-routing#mask-polarity">편집 동작과 모델 라우팅</Link>이 소유합니다.
           </p>

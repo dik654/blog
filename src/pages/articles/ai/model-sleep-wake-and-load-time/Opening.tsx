@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MODEL_WAKE_SHORT } from "./viz/wake.shorts";
+import { MODEL_LOAD_OVERLAP_SHORT } from "./viz/overlap.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -46,6 +47,7 @@ export default function Opening() {
             구간을 겹쳐 돌리면 전체 시간은 가장 느린 구간의 시간으로 모입니다. ServerlessLLM의 스케줄러도 로딩 시간을 대기 시간에 모델 크기를 가장 느린 계층의 대역폭으로 나눈 값을 더해 어림합니다(저자의 설명).
           </p>
         </div>
+        <ShortExplainer spec={MODEL_LOAD_OVERLAP_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 16 GB를 어디서 올리느냐"
           question="8B 모델의 FP16 가중치 16 GB를 원격 저장소, 로컬 디스크, CPU 메모리에서 GPU로 올리면 각각 얼마나 걸리나요?"

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CACHE_LAYOUT_SHORT } from "./viz/layout.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -160,6 +162,7 @@ export default function Breaking() {
             </tbody>
           </table>
         </div>
+        <ShortExplainer spec={CACHE_LAYOUT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             시각이나 현재 작업 상태처럼 매 턴 달라지는 값을 지시에 넣으면 지시 이후가 매번 깨집니다. 같은 정보를 맨 뒤 사용자 쪽 메시지에 두면 앞부분이 그대로 남아 적중합니다.

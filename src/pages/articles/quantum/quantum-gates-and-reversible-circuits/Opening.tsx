@@ -2,6 +2,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import BlochSphere3D from "@/components/viz/quantum/BlochSphere3D";
 import { UNCOMPUTE_SHORT } from "./viz/uncompute.shorts";
 
 const PROSE =
@@ -80,6 +81,15 @@ export default function Opening() {
             </tbody>
           </table>
         </div>
+        <BlochSphere3D
+          title="X, Z, H는 구를 어느 축으로 돌리나"
+          description="상태를 고르고 게이트를 걸어 보세요. 게이트마다 파란 회전축이 다르고, 구를 돌려도 화살표의 길이는 그대로입니다. 길이를 보존하는 변환이 곧 회전이기 때문입니다."
+          note="이상적인 게이트의 회전입니다. 위쪽이 북극(0), 화면 쪽이 앞, 오른쪽이 옆입니다. 구의 해석은 큐비트 하나 글의 6절에 있습니다."
+          presets={["zero", "plus", "tilt"]}
+          gates={["X", "Z", "H"]}
+          initial="zero"
+          ariaLabel="블로흐 구 위의 상태가 X, Z, H에 따라 회전하는 모습"
+        />
         <CalculationWalkthrough
           title="계산 장부 · 게이트가 허용되는 조건"
           question="진폭 (0.6, 0.8)에 H를 걸면 길이가 보존되고, 한 칸을 지우는 행렬은 왜 게이트가 될 수 없나요?"

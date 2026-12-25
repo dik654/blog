@@ -1,6 +1,12 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import {
+  CACHE_GROUP_SHORT,
+  CAPACITY_FORMULA_SHORT,
+  LOG_TWO_LINES_SHORT,
+} from "../llm-serving-capacity/viz/capacity.shorts";
 import BudgetTimesShapeViz from "../llm-serving-capacity/viz/BudgetTimesShapeViz";
 import PoolToRequestViz from "../llm-serving-capacity/viz/PoolToRequestViz";
 import SlidingWindowAllocViz from "../llm-serving-capacity/viz/SlidingWindowAllocViz";
@@ -84,6 +90,7 @@ export default function Capacity() {
           그러면 <code>N=80 GiB÷B_token</code>이고 배수는 <code>N÷65,536</code>입니다. Gemma는 95,325 token으로 1.45×, Qwen은 1,310,720 token으로 20.00×(attention KV만), Muse는 1,613,193 token으로 24.61×입니다. 아래 그림이 이 나눗셈을 칸으로 바꿉니다.
         </p>
       </div>
+      <ShortExplainer spec={CAPACITY_FORMULA_SHORT} />
       <PoolToRequestViz />
       <BudgetTimesShapeViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -98,6 +105,7 @@ export default function Capacity() {
           sliding-window 층을 회수하느냐가 같은 byte에서 배수를 9배 가릅니다
         </h3>
       </div>
+      <ShortExplainer spec={CACHE_GROUP_SHORT} />
       <SlidingWindowAllocViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
@@ -253,6 +261,9 @@ C_{max} &\le \left\lfloor\frac{N_{capacity}}{L_{request}}\right\rfloor
         <p>
           (가정) 로그가 <code>N=100,000</code> token과 <code>5.00×</code>를 찍었다면 <code>100,000÷65,536≈1.53</code>이라 3.47×가 남습니다. 이때 <code>65,536×5.00=327,680</code> token-equivalent라는 환산 기준이 따로 있는지 먼저 의심합니다. slot이 물리적으로 늘어난 것이 아닙니다.
         </p>
+      </div>
+      <ShortExplainer spec={LOG_TWO_LINES_SHORT} />
+      <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
           vLLM main의 <code>kv_cache_utils.py</code>에서는 cache group마다 요청 하나가 쓰는 block 수를 합해 배수를 먼저 구하고, token 수는 <code>int(배수×max_model_len)</code>로 만들어 두 줄을 함께 찍습니다. 이 버전이라면 두 줄은 구조상 맞으므로, 어긋나는 서버는 쓰는 버전의 소스에서 두 줄이 어디서 계산되는지 열어 봐야 합니다.
         </p>

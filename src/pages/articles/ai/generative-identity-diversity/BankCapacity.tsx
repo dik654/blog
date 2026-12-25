@@ -1,4 +1,5 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import BankCoverageViz from "./viz/BankCoverageViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -14,6 +15,8 @@ export default function BankCapacity() {
           이때 서로 다른 인물 수의 상한은 뱅크에 든 서로 다른 얼굴 수 K입니다. 100명이 필요한데 K가 50이면 아무리 뽑아도 50을 넘을 수 없고, 뽑는 방식이 무작위이면 상한에도 못 미칩니다.
         </p>
       </div>
+      <BankCoverageViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 뱅크 50명에서 100장을 무작위로 뽑으면 몇 명이 나오나"
         question="서로 다른 얼굴 50장이 든 뱅크에서 중복을 허용해 100번 뽑으면 서로 다른 인물은 평균 몇 명인가요?"

@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { RDMA_CONGESTION_SIGNALS_SHORT } from "./viz/signals.shorts";
+import { RDMA_RATE_VS_WINDOW_SHORT } from "./viz/dynamics.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -53,6 +54,7 @@ export default function Opening() {
             신호를 받은 NIC가 조절하는 대상도 둘로 갈립니다. 속도는 초당 몇 바이트를 내보낼지이고, 창은 확인을 받지 못한 채 망에 떠 있어도 되는 바이트의 상한입니다. 둘의 차이는 신호가 늦게 올 때 드러납니다.
           </p>
         </div>
+        <ShortExplainer spec={RDMA_RATE_VS_WINDOW_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 속도만 묶을 때와 창을 묶을 때"
           question="줄이라는 신호가 32µs 늦게 도착하면 속도 조절과 창 조절은 그 사이 얼마나 더 보내나요?"

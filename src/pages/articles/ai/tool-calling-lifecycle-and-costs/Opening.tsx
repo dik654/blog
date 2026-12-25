@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CodeViewButton } from "@/components/code";
 import { CONTRACT_SHORT } from "./viz/contract.shorts";
+import { TOOL_CATCH_SHORT } from "./viz/catch.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -92,6 +93,7 @@ export default function Opening({ onOpenCode }: { onOpenCode: (key: "editTool" |
             </tbody>
           </table>
         </div>
+        <ShortExplainer spec={TOOL_CATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 표는 앞으로 절마다 한 줄씩 열립니다. 먼저 4절에서 도구를 누가 실행하는지부터 가르는 이유는, 호출을 검사하고 실행하는 주체가 달라지면 검사 자리도 달라지기 때문입니다.

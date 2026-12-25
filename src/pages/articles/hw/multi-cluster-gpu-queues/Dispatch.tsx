@@ -1,4 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { MULTIKUEUE_INCREMENTAL_SHORT } from "./viz/incremental.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -85,6 +87,7 @@ export default function Dispatch() {
             External은 외부 컨트롤러가 지명할 곳을 직접 적습니다. 세 방식의 비용은 시작이 늦어지는 시간과 복사본 수의 맞바꿈입니다. 늦어지는 시간은 아래 식으로 셉니다.
           </p>
         </div>
+        <ShortExplainer spec={MULTIKUEUE_INCREMENTAL_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · Incremental의 최대 지연"
           question="작업 클러스터가 6곳이고 자리가 있는 곳이 목록의 여섯 번째일 때 stepSize가 3과 1이면 지연이 얼마인가요?"

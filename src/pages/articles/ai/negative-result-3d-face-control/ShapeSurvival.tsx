@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import TransmissionViz from "./viz/TransmissionViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -21,6 +22,8 @@ export default function ShapeSurvival() {
           지표는 변동 계수(표준편차를 평균으로 나눈 값)로 하나를 고릅니다. 예를 들어 얼굴의 가로 대 세로 비를 입력 메쉬들과 결과 이미지들에서 각각 재고 나눕니다.
         </p>
       </div>
+      <TransmissionViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 형태 신호 전달률"
         question="입력 형태 네 개의 변동 계수가 60퍼센트(가정)이고 결과 네 장에서 6퍼센트(가정)이면 전달률은 얼마인가요?"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import WindingNormalViz from "./viz/WindingNormalViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -21,6 +22,8 @@ export default function WindingBug() {
           방향은 삼각형 한 개로 계산됩니다. 정점 a, b, c에서 법선은 n = (b − a) × (c − a)이고, 카메라를 향한다는 것은 n과 면에서 카메라로 향하는 벡터 v의 내적이 양수라는 뜻입니다.
         </p>
       </div>
+      <WindingNormalViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 삼각형 하나의 법선이 카메라를 향하는가"
         question="a = (0,0,0), b = (1,0,0), c = (0,1,0)이고 카메라가 +z 쪽에 있을 때, 정점 순서 a-b-c와 a-c-b의 법선은 각각 어디를 향하나요?"

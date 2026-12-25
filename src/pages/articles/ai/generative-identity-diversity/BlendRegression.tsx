@@ -1,4 +1,5 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import BlendNormViz from "./viz/BlendNormViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -17,6 +18,8 @@ export default function BlendRegression() {
           조건 벡터를 섞을 때도 크기가 줄어드는 것은 계산으로 보입니다. 두 단위 벡터의 코사인이 c이면 같은 비율로 섞은 벡터의 길이는 sqrt((1+c)/2)입니다.
         </p>
       </div>
+      <BlendNormViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 두 조건을 반반 섞으면 길이가 얼마나 줄어드나"
         question="서로 거의 직교하는 두 조건 벡터 a, b(길이 1)를 반반 섞으면 길이가 얼마가 되나요?"

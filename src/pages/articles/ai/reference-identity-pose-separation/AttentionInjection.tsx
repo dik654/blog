@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import AttentionScheduleViz from "./viz/AttentionScheduleViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -32,6 +33,9 @@ export default function AttentionInjection() {
         <p className="leading-7">
           그래서 한 방향의 실험이 실패했다고 방법 전체를 접기 전에 반대 방향 손잡이도 훑어야 합니다. 앞부분에만 켜기와 뒷부분에만 켜기를 모두 돌리고, 두 지표(회전 각도와 정체성 유사도)를 같은 표에 둡니다.
         </p>
+      </div>
+      <AttentionScheduleViz />
+      <div className={PROSE}>
         <p className="leading-7">
           두 지표가 한쪽을 얻고 다른 쪽을 잃는 관계인지, 둘 다 좋아지는 영역이 있는지가 표에서 읽힙니다. 늦게 켤수록 정체성이 약해지는지, 세기를 낮추는 쪽이 더 낫거나 같은 효과를 내는지도 이 표가 가려 줍니다. 결과는 모델 조합마다 달라서 값을 옮겨 쓸 수 없습니다.
         </p>

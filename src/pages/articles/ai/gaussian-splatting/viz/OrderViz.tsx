@@ -44,11 +44,11 @@ export default function OrderViz() {
             <Scene3DCanvas
               sceneKey={active}
               ariaLabel={`${scene.label}: ${scene.summary}`}
-              labels={[{ text: scene.summary, at: [0, 0.6 * K, 0], tone: "accent" }]}
+              labels={[{ text: scene.summary, at: [0, 0.52 * K, 0], tone: "accent" }]}
               azimuth={-0.4}
               elevation={0.25}
-              distance={6.5}
-              className="h-[210px] sm:h-[260px]"
+              distance={5}
+              className="h-[230px] sm:h-[270px]"
               build={(THREE, root) => {
                 pieces.forEach((p) => addPiece(THREE, root, p));
                 return {};

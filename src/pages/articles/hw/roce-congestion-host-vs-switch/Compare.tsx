@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { ROCE_INFERENCE_SHORT, ROCE_NUMBERS_SHORT } from "./viz/inference.shorts";
+import { ROCE_CREDIT_VS_PAUSE_SHORT } from "./viz/credit.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -19,6 +20,9 @@ export default function Compare() {
           <p className="leading-7">
             InfiniBand는 둘과 다른 길입니다. 링크 계층이 홉마다 크레딧(받는 쪽이 비워 둔 자리의 수)을 알려 주고 송신자는 그 만큼만 보내므로 버퍼가 넘칠 일이 없습니다. 크레딧은 받을 자리를 확인한 만큼만 보내는 사전 허가이고, PFC는 넘칠 것 같으면 멈추라고 하는 사후 정지라서 정지 신호가 닿는 동안의 여유 버퍼가 따로 필요합니다.
           </p>
+        </div>
+        <ShortExplainer spec={ROCE_CREDIT_VS_PAUSE_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             서버 쪽 접근의 한 사례가 한 클라우드 사업자의 연구 소개입니다(아래는 모두 그쪽의 주장입니다). 서버 안에서 UDP와 RDMA 사이에 얇은 계층을 끼워, 스위치의 표시 없이 왕복 시간이 늘면 보낼 양(창)을 줄이고, 빠진 패킷만 골라 다시 보내고(SACK), 한 통신을 여러 경로로 나눠 보내며 순서가 뒤섞여 와도 받는 쪽이 도착한 대로 메모리에 씁니다.
           </p>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { KV_PIECE_SIZE_SHORT } from "./viz/piece.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -75,6 +77,7 @@ export default function Decision() {
             조각마다 복사 호출에 고정 준비 시간이 들면 선로가 25 GB/s여도 실효 대역폭이 크게 떨어집니다. 조각을 묶어 크게 옮기는 설계가 필요한 이유입니다.
           </p>
         </div>
+        <ShortExplainer spec={KV_PIECE_SIZE_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 32 KiB 조각 대 32 MiB 묶음"
           question="복사 호출마다 10 µs의 고정 시간이 든다면 8,192 token을 올리는 시간은 조각 크기에 따라 얼마나 달라지나요?"

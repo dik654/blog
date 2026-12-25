@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import MerkleProofViz from "./viz/MerkleProofViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -42,6 +43,8 @@ export default function Options() {
             잎이 8개인 작은 예를 봅시다. 5번 잎(번호는 0부터)이 들어 있다는 증명은 같은 쌍의 4번 잎 해시, 6·7번 잎을 합친 해시, 0~3번 잎을 합친 해시의 셋입니다. 5번 잎에서 시작해 이 셋을 차례로 이어 해시하면 루트가 나와야 합니다. 증명의 길이는 나무 높이이므로 log₂ 8 = 3개입니다.
           </p>
         </div>
+        <MerkleProofViz />
+
         <CalculationWalkthrough
           title="계산 장부 · 포함 증명의 크기"
           question="나무에 인증서가 2의 20제곱 개(약 105만 개) 들어 있다면 포함 증명은 몇 바이트이고 ML-DSA-44 서명 하나와 어떻게 다른가요?"

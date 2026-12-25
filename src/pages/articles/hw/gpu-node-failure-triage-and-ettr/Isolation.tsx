@@ -1,6 +1,7 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { STACK_OUTLIER_SHORT } from "./viz/stack.shorts";
+import { GPU_NODE_CROSS_SHORT } from "./viz/cross.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -45,6 +46,7 @@ export default function Isolation() {
         <p className="leading-7">
           조용한 오염처럼 어디서도 신호가 없을 때는 재현 시험을 합니다. 논문은 텐서·파이프라인 병렬의 크기는 그대로 두고 데이터 병렬의 크기만 바꿔 작업을 두 번 돌린다고 적습니다. 아래 격자는 그 교차의 원리만 보이려는 이 글의 단순화입니다.
         </p>
+        <ShortExplainer spec={GPU_NODE_CROSS_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 두 번 묶어 범인 하나로 좁히기"
           question="노드 16대를 4×4로 두 번 묶어 시험하면 고장 난 노드 하나를 몇 번의 시험으로 찾나요?"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
+import DeadlineTimelineViz from "./viz/DeadlineTimelineViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -75,6 +76,7 @@ export default function Opening() {
             </tbody>
           </table>
         </div>
+        <DeadlineTimelineViz />
         <div className={PROSE}>
           <p className="leading-7">
             읽는 법은 간단합니다. 미국 문서의 기준으로는 2030년이 키 교환, 2031년이 서명, 2035년이 나머지 전부이고, 서명은 키 교환보다 한 해 뒤에 놓입니다. 앞 글에서 본 서명의 크기와 소급 위험이 없다는 점이 같은 방향의 사정으로 읽힙니다.

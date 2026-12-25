@@ -1,4 +1,6 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MEMORY_WRITER_SHORT } from "./viz/writer.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -46,6 +48,7 @@ export default function Risks() {
             </tbody>
           </table>
         </div>
+        <ShortExplainer spec={MEMORY_WRITER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             우리 사례에 옮기면 테스트 환경 메모는 한 파일을 한 주체가 갱신하게 둡니다. 새 세션이 같은 파일에 덧붙이고 싶으면 새 파일을 만들게 하고, 합치는 일은 앞 절의 정리 작업이 맡습니다.

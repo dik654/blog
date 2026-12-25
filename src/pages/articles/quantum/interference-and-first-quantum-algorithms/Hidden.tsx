@@ -1,6 +1,9 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
 import { HIDDEN_STRING_SHORT } from "./viz/hidden.shorts";
+import { HIDDEN_CELLS, HIDDEN_VARIANTS } from "./viz/hidden-cells.amp";
+import { ORACLE_CELLS, ORACLE_VARIANTS } from "./viz/oracle-cells.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -19,6 +22,14 @@ export default function Hidden() {
             양자 회로는 입력 줄에 H, 보조 줄을 마이너스 상태로 두고, 판정 회로를 한 번 부른 뒤 입력 줄에 H를 다시 걸어 잽니다. 판정 회로가 위상 되차기로 입력의 0 칸과 1 칸에 (−1)^f(0)과 (−1)^f(1)을 곱하므로 H 뒤 0 칸의 진폭은 두 부호의 평균입니다.
           </p>
         </div>
+        <AmplitudeStepViz
+          title="f가 네 가지일 때 입력 두 칸이 판정 뒤와 H 뒤에 어떻게 달라지나"
+          description="f를 고르고 단계를 넘기면 부호가 새겨지는 칸과 마지막 H 뒤에 모이는 칸이 보입니다. 위로 선 막대는 +, 아래로 처진 막대는 −입니다."
+          note="설명용 값이며 0.71은 1÷√2의 반올림입니다."
+          cells={ORACLE_CELLS}
+          variants={ORACLE_VARIANTS}
+          ariaLabel="f 네 가지에서 입력 두 칸의 진폭 변화"
+        />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">
             <thead>
@@ -113,6 +124,14 @@ export default function Hidden() {
             "질문 횟수를 세는 모형에서의 이득입니다. 실제로는 상자를 회로로 만드는 비용이 들고, 이 상자는 s의 1인 자리마다 CNOT 하나면 만들어져(s=101이면 2개) 회로 안에 s가 이미 들어 있습니다.",
             "실용 응용은 없습니다. 구조가 있으면 간섭이 답 전체를 한 번에 끌어낸다는 것을 보이는 교육용 예입니다.",
           ]}
+        />
+        <AmplitudeStepViz
+          title="여덟 칸의 부호 무늬가 한 번의 질문으로 새겨지고 H 줄이 한 칸으로 모읍니다"
+          description="세 단계를 넘기며 여덟 칸의 진폭이 같은 크기에서 부호 무늬로, 다시 한 칸으로 바뀌는 모습을 봅니다."
+          note="설명용 값이며 0.35는 1÷(2√2)의 반올림입니다. 칸 이름은 큐비트 셋의 값입니다."
+          cells={HIDDEN_CELLS}
+          variants={HIDDEN_VARIANTS}
+          ariaLabel="s=101일 때 여덟 칸의 진폭 변화"
         />
         <div className={PROSE}>
           <p className="leading-7">

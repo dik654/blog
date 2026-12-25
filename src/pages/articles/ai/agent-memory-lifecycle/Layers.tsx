@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MEMORY_BUDGET_SHORT } from "./viz/budget.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -113,6 +115,7 @@ export default function Layers() {
             "색인이 길어지면 앞 장의 고정 앞부분 954 token에 2,250이 더해져 3,204 token이 됩니다. 세션 중에 색인을 고치면 캐시가 깨지므로 시작 때 한 번 싣고 둡니다.",
           ]}
         />
+        <ShortExplainer spec={MEMORY_BUDGET_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 계산이 보이는 것은 크기만이 아닙니다. 상한을 넘는 색인은 뒤쪽이 조용히 잘리고, 잘린 메모는 있어도 없는 것과 같습니다. 문서가 길어질수록 지시가 덜 지켜진다는 Claude Code 문서의 경고도 같은 이유입니다.

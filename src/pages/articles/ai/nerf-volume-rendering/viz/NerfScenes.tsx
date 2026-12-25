@@ -6,7 +6,7 @@ import { addBall, addLine, addRod } from "@/pages/articles/ai/math-high-dimensio
 /**
  * 본문 대응: #one-ray(표본 4개의 밀도와 가중치) · #failures(떠다니는 조각).
  * 광선 그림: 표본 깊이 2.25/2.75/3.25/3.75m, σ = 0/0.4/3.0/5.0, 가중치 T·α = 0/0.181/0.636/0.168은 ../../nerf-volume-rendering.tsx의 손계산(설명용 가정)과 같다.
- * 좌표: 깊이 d m는 z = 3 − d(그림 단위 1칸 = 1m)입니다. 바깥 반투명 공의 반지름은 0.07·σ, 안쪽 단단한 공의 반지름은 0.07 + 0.36·가중치(눈에 보이게 한 값).
+ * 좌표: 표본 깊이 d m는 z = 2(3 − d)(그림 1칸 = 0.5m)로 표본 사이를 벌려 라벨이 겹치지 않게 했고, 카메라는 첫 표본 앞 1칸에 두었습니다(카메라~첫 표본 구간은 줄인 것). 바깥 반투명 공의 반지름은 0.07·σ, 안쪽 단단한 공의 반지름은 0.07 + 0.36·가중치(눈에 보이게 한 값).
  * 떠다니는 조각 그림은 설명용으로 둔 장면이며 학습한 NeRF에서 뽑은 데이터가 아닙니다.
  */
 const GRAY = "#64748b";
@@ -14,7 +14,10 @@ const SAMPLE_COLORS = ["#94a3b8", "#4f46e5", "#dc2626", "#16a34a"] as const;
 const DEPTHS = [2.25, 2.75, 3.25, 3.75] as const;
 const SIGMA = [0, 0.4, 3, 5] as const;
 const WEIGHT = [0, 0.181, 0.636, 0.168] as const;
-const zAt = (depth: number) => 3 - depth;
+const zAt = (depth: number) => 2 * (3 - depth);
+const CAM_Z = zAt(DEPTHS[0]) + 1.5;
+/** 장면 중심을 화면 중심으로 옮기는 z 이동량. 라벨은 root 밖이라 직접 더합니다. */
+const SHIFT = -(CAM_Z + zAt(4.4)) / 2;
 
 interface RayScene extends ShellScene {
   mode: "samples" | "weights" | "both";
@@ -27,9 +30,10 @@ const RAY_SCENES: readonly RayScene[] = [
 ];
 
 function buildRay(THREE: Three, root: Group, scene: RayScene) {
-  const cam: Vec3 = [0, 0, 3];
-  addBall(THREE, root, cam, GRAY, 0.1);
-  addRod(THREE, root, cam, [0, 0, zAt(4.4)], GRAY, 0.015, 0.7);
+  const cam: Vec3 = [0, 0, CAM_Z];
+  root.position.set(0, 0, SHIFT);
+  addBall(THREE, root, cam, GRAY, 0.16);
+  addRod(THREE, root, cam, [0, 0, zAt(4.4)], GRAY, 0.025, 0.7);
   DEPTHS.forEach((depth, i) => {
     const at: Vec3 = [0, 0, zAt(depth)];
     if (scene.mode === "samples") {
@@ -46,17 +50,19 @@ function buildRay(THREE: Three, root: Group, scene: RayScene) {
     }
     addBall(THREE, root, at, SAMPLE_COLORS[i], WEIGHT[i] === 0 ? 0.04 : 0.07 + 0.36 * WEIGHT[i]);
   });
-  addLine(THREE, root, [[0.5, -0.9, zAt(2.0)], [0.5, -0.9, zAt(4.0)]], GRAY, 0.5);
   return {};
 }
 
+// 표본 사이가 좁아 라벨을 위·아래 두 단씩 계단으로 놓아 서로 겹치지 않게 합니다.
+const LABEL_Y = [1.2, -1.2, 0.65, -0.65] as const;
+
 function rayLabels(scene: RayScene): readonly Scene3DLabel[] {
   const names = ["빈 공간", "안개", "빨간 벽", "뒤의 초록"];
-  const out: Scene3DLabel[] = [{ text: "카메라", at: [0.1, 0.5, 3.2] }];
+  const out: Scene3DLabel[] = [{ text: "카메라", at: [0, 0.7, CAM_Z + SHIFT] }];
   DEPTHS.forEach((depth, i) => {
     const text =
       scene.mode === "samples" ? `${names[i]}` : scene.mode === "weights" ? `${names[i]} ${WEIGHT[i]}` : `σ ${SIGMA[i]} · 가중치 ${WEIGHT[i]}`;
-    out.push({ text, at: [i % 2 === 0 ? 0.75 : -0.75, i % 2 === 0 ? 0.4 : -0.4, zAt(depth)], tone: i === 2 ? "accent" : "default" });
+    out.push({ text, at: [0, LABEL_Y[i], zAt(depth) + SHIFT], tone: i === 2 ? "accent" : "default" });
   });
   return out;
 }
@@ -100,9 +106,9 @@ export function RayWeightsScene() {
             labels={rayLabels(scene)}
             build={(three, root) => buildRay(three, root, scene)}
             fallback={<RayFallback scene={scene} />}
-            azimuth={-1.0}
-            elevation={0.3}
-            distance={8.5}
+            azimuth={-1.45}
+            elevation={0.25}
+            distance={6.6}
             className="h-[260px] sm:h-[340px]"
           />
         );
@@ -130,7 +136,7 @@ function buildFloater(THREE: Three, root: Group) {
   root.add(wall);
   addLine(THREE, root, [[-2.5, -1.3, -1], [2.5, -1.3, -1], [2.5, 1.3, -1], [-2.5, 1.3, -1], [-2.5, -1.3, -1]], GRAY, 0.9);
   const blob = new THREE.Mesh(
-    new THREE.SphereGeometry(0.32, 24, 16),
+    new THREE.SphereGeometry(0.4, 24, 16),
     new THREE.MeshBasicMaterial({ color: "#d97706", transparent: true, opacity: 0.55, depthWrite: false }),
   );
   blob.position.set(0.5, 0.2, 1.1);
@@ -144,7 +150,7 @@ function buildFloater(THREE: Three, root: Group) {
 
 const FLOATER_LABELS: readonly Scene3DLabel[] = [
   { text: "벽", at: [-2.2, 1.1, -1] },
-  { text: "떠다니는 조각", at: [0.5, 0.75, 1.1], tone: "accent" },
+  { text: "떠다니는 조각", at: [0.5, 1.0, 1.1], tone: "accent" },
   { text: "학습 카메라 셋", at: [0, -0.5, 3.4] },
 ];
 
@@ -189,7 +195,7 @@ export function FloaterScene() {
             fallback={<FloaterFallback scene={scene} />}
             azimuth={scene.azimuth}
             elevation={0.25}
-            distance={9.5}
+            distance={7.6}
             className="h-[260px] sm:h-[340px]"
           />
         );

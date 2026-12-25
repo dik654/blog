@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
 import { INTERFERENCE_PATHS_SHORT } from "./viz/paths.shorts";
+import { HH_CELLS, HH_VARIANTS } from "./viz/hh-cells.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -56,6 +58,14 @@ export default function Opening() {
           ]}
           conclusion="같은 두 번의 H가 끼우는 것에 따라 항상 0, 항상 1, 반반으로 갈립니다. 확률이 아니라 진폭의 부호가 결과를 정합니다."
           caveats={["측정 말고도 주변 환경이 어느 길인지 알게 되면 같은 일이 일어나고, 이것이 하드웨어에서 결어긋남이라 부르는 오류의 본질입니다."]}
+        />
+        <AmplitudeStepViz
+          title="두 H 사이에 무엇을 끼우느냐에 따라 두 칸의 부호가 달라집니다"
+          description="끼우는 것을 고르고 단계를 넘기며 0 칸과 1 칸의 진폭이 어떻게 지워지고 모이는지 봅니다. 위로 선 막대는 +, 아래로 처진 막대는 −입니다."
+          note="설명용 값이며 0.71은 1÷√2의 반올림입니다."
+          cells={HH_CELLS}
+          variants={HH_VARIANTS}
+          ariaLabel="두 H 사이에 아무것도 없거나 Z 또는 측정을 끼울 때의 두 칸 진폭"
         />
         <ContentBoundary article="interference-and-first-quantum-algorithms" />
       </section>

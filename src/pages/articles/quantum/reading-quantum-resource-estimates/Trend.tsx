@@ -1,5 +1,6 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { ESTIMATE_ASOF, ESTIMATE_ROWS } from "./estimateTable";
+import EstimateScatterViz from "./viz/EstimateScatterViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -55,6 +56,7 @@ export default function Trend() {
             2019년, 2025년, 2026년 초 추정이 쓴 하드웨어 가정(0.1%, 1 µs, 10 µs)은 같습니다. 그러니 이 표에서 줄어든 숫자는 장치가 좋아져서가 아니라 회로, 부호, 배치를 바꿔서 나온 것입니다. 2025년 초록은 근사 나머지 산술, 쉬는 큐비트를 묶는 저장, 매직 상태 재배를 이유로 들었습니다.
           </p>
         </div>
+        <EstimateScatterViz />
         <CalculationWalkthrough
           title="계산 장부 · 큐비트와 시간의 곱"
           question="큐비트가 20배 줄었다면 같은 일을 하는 데 쓰는 자원도 20배 줄었나요?"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import SeedBandViz from "./viz/SeedBandViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -18,6 +19,8 @@ export default function SeedControl() {
           대조군은 반대 방향으로 만듭니다. 같은 제어 맵 하나를 고정하고 시드만 바꾼 묶음을 여러 개 만들어, 형태 N개를 바꾼 묶음과 같은 지표(쌍 평균 유사도, 변동 계수)로 비교합니다.
         </p>
       </div>
+      <SeedBandViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 형태 묶음과 시드 묶음을 비교하는 방법"
         question="형태 네 개를 바꾼 묶음의 쌍 평균 유사도가 0.40(가정)이고, 형태 하나에 시드만 네 개를 바꾼 묶음이 0.38(가정)과 0.35(가정)이면 형태 제어가 있다고 말할 수 있나요?"

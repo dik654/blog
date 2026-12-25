@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import DenoiseStepsViz from "./viz/DenoiseStepsViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -19,6 +20,8 @@ export default function DenoiseWindow() {
           그래서 중간값이 "조금 변환"이 된다는 보장은 없습니다. 지시를 받아 편집하도록 학습된 모델은 구조가 달라서 같은 비율이 다르게 동작할 수 있고, 이 글은 그 차이의 크기를 주장하지 않습니다. 모델 종류별 성질은 직접 재 봐야 하는 것으로 남깁니다.
         </p>
       </div>
+
+      <DenoiseStepsViz />
 
       <CalculationWalkthrough
         title="계산 장부 · 노이즈 비율이 남기는 단계 수"

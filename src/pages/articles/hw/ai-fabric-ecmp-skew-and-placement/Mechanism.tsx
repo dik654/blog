@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { ECMP_PORT_FEEDBACK_SHORT } from "./viz/port-feedback.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -132,6 +134,9 @@ export default function Mechanism() {
           <p className="leading-7">
             512 GPU에서 AllReduce 4개를 동시에 돌린 시험에서 이 선택이 집합 통신 성능을 최대 34.7% 높였다고 자체 측정으로 적습니다. 상용 RDMA는 전송이 하드웨어라 호스트가 다중 경로 전송을 직접 고칠 수 없어서 연결을 나눠 까는 방식을 골랐다는 설명도 붙입니다.
           </p>
+        </div>
+        <ShortExplainer spec={ECMP_PORT_FEEDBACK_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             전제도 분명합니다. 해시를 재현할 도구가 있어야 하고, 링크가 죽으면 다시 계산해야 합니다. Alibaba는 2계층 구조라 올라가는 링크 최대 60개만 보면 되고 고장 때 호스트가 새 경로 그룹만 받아 다시 계산하면 된다고 적습니다. 층이 셋인 망에서는 이 계산이 수천 개로 커진다는 비교표도 싣습니다.
           </p>

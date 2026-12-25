@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CONTEXT_LOOKUP_SHORT } from "./viz/lookup.shorts";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
 const PROSE =
@@ -60,6 +62,7 @@ export default function Choosing() {
             식별자는 창에 실려도 값이 싸고, 읽는 시점의 최신 내용을 가져온다는 이점도 있습니다. 대가는 읽을 때마다 도구 호출 한 번이 더 든다는 것인데, 이 대가의 크기는 이 글이 따로 재지 않았습니다. 무엇을 읽을지 고르는 일도 모델이 맡게 되므로 2장의 도구 설명이 그 판단을 돕습니다.
           </p>
         </div>
+        <ShortExplainer spec={CONTEXT_LOOKUP_SHORT} />
       </section>
 
       <section id="curation" data-teach-level="5" className="scroll-mt-20">

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import SurgeryViz from "./viz/SurgeryViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -50,6 +51,7 @@ export default function Gates() {
             이 측정은 두 값을 각각 알려 주지 않고 같은지만 알려 줍니다. 반복 부호에서 정보를 건드리지 않고 이웃끼리 같은지만 재던 것과 같은 원리이고, 평면 칩에서 이웃끼리만 연결되어도 되는 점이 표면 부호와 잘 맞습니다. 공동 패리티 측정 몇 번을 이어 붙이면 논리 CNOT이 됩니다.
           </p>
         </div>
+        <SurgeryViz />
         <CalculationWalkthrough
           title="계산 장부 · 공동 패리티가 만드는 얽힘"
           question="두 논리 큐비트가 모두 |+⟩일 때 Z 패리티를 재면 어떤 상태가 남나요?"

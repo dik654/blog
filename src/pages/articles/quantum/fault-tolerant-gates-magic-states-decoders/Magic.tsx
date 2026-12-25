@@ -1,5 +1,6 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { FTQC_CONSUME_SHORT } from "./viz/consume.shorts";
 import { FTQC_FACTORY_SHORT } from "./viz/factory.shorts";
 
 const PROSE =
@@ -21,6 +22,9 @@ export default function Magic() {
           <p className="leading-7">
             결과가 1이면 a가 위상 e^(iπ/4)를 받은 상태가 되어 T의 역(T†)이 걸린 것과 같습니다. 이때 S 게이트(위상 90도, Clifford)를 한 번 걸면 T와 같아지므로 고칠 수 있습니다. 확률은 반반이라 평균 절반은 보정 없이, 절반은 Clifford 보정 하나를 더해 끝납니다.
           </p>
+        </div>
+        <ShortExplainer spec={FTQC_CONSUME_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             중요한 점은 이 과정에서 부호 안에 걸리는 연산이 CNOT(격자 수술), 측정, S뿐이라 모두 Clifford이거나 측정이라는 것입니다. 부호가 허락하는 연산만으로 T를 얻었으므로, 어려운 일은 매직 상태 하나를 높은 품질로 만드는 일로 옮겨 갑니다. Toffoli도 전용 매직 상태를 소비하는 같은 방식으로 얻는다고 알려져 있으나, 추정서가 쓴 상태 구성은 이 글이 확인하지 못했습니다.
           </p>

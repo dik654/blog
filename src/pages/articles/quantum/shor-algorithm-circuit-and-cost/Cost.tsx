@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SHOR_COST_SHORT } from "./viz/cost-zoom.shorts";
+import DlogGridViz from "./viz/DlogGridViz";
+import ToffoliBarsViz from "./viz/ToffoliBarsViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -102,6 +104,7 @@ export default function Cost() {
             </tbody>
           </table>
         </div>
+        <ToffoliBarsViz />
         <div className={PROSE}>
           <p className="leading-7">
             2025년 값은 2019년 값보다 Toffoli가 약 2.5배 많고 논리 큐비트는 6,189개에서 1,399개로 줄었습니다. 큐비트를 아끼려고 연산을 늘린 선택이므로 어느 쪽이 더 낫다고 말할 수 없고, 같은 열을 비교하려면 장치 가정을 같게 맞춰야 합니다.
@@ -131,6 +134,7 @@ export default function Cost() {
             회로는 레지스터 둘 a, b를 중첩으로 만들고 f를 계산한 뒤 두 레지스터에 각각 QFT를 걸어 측정합니다. 나오는 쌍 (c, d)는 c·x + d가 군의 크기 r의 배수라는 관계를 만족하고, 이 식에서 x를 풉니다.
           </p>
         </div>
+        <DlogGridViz />
         <CalculationWalkthrough
           title="계산 장부 · 7로 나눈 나머지에서의 이산로그"
           question="g=3, h=6일 때 3^x ≡ 6 (mod 7)의 x를 측정 쌍 (c, d)에서 어떻게 얻나요?"

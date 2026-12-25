@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PerceptionDistortionViz from "./viz/PerceptionDistortionViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -18,6 +19,7 @@ export default function UpscaleKnownAnswer() {
           실무로 옮기면 흐린 결과가 왜곡 지표에서 높은 점수를 받을 수 있다는 뜻입니다. 추측을 거부하는 보간은 평균적으로 원본에 가깝지만 피부결과 머리카락이 비어 보입니다. 반대로 세부를 지어내는 방법은 왜곡 지표에서 손해를 봅니다. 한 지표로 순위를 매기면 한쪽 끝의 방법만 뽑힙니다.
         </p>
       </div>
+      <PerceptionDistortionViz />
 
       <div className={PROSE}>
         <h3 className="mt-8 text-xl font-semibold">직접 재야 하는 것: 정답을 아는 확대</h3>

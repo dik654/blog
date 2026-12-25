@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import CropBudgetViz from "./viz/CropBudgetViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -19,6 +20,8 @@ export default function RoiCrop() {
           어느 쪽이든 예산을 넘겨 보내면 넘긴 만큼은 줄어서 들어갑니다. 잘라 보내는 목적이 대상을 키우는 것이었는데 줄어드는 순간 정반대가 됩니다.
         </p>
       </div>
+
+      <CropBudgetViz />
 
       <CalculationWalkthrough
         title="계산 장부 · 예산을 넘긴 크롭에서 얼굴이 줄어드는 양"

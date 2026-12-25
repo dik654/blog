@@ -1,3 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CABLE_FAILURE_SHORT } from "./viz/switchless.shorts";
+
 const checks = [
   ["지원", "firmware별 validated cable list와 vendor qualification 확인"],
   ["변경", "mlxconfig 전후 dump·cold power cycle·rollback window"],
@@ -33,6 +36,9 @@ export default function Operations() {
               </p>
             </div>
           ))}
+        </div>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={CABLE_FAILURE_SHORT} />
         </div>
         <p className="leading-7">
           Switchless는 2–8노드의 정적인 실험 cluster에서 장비 비용·납기와 운영

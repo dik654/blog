@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LOOP_GROWTH_SHORT } from "./viz/growth.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -38,6 +40,7 @@ export default function Mechanism() {
             <Link to="/cs/ai/tool-calling-lifecycle-and-costs">도구 호출 수명주기와 비용</Link>에서 이어집니다.
           </p>
         </div>
+        <ShortExplainer spec={LOOP_GROWTH_SHORT} />
       </section>
 
       <section id="why-runtime" data-teach-level="2" className="scroll-mt-20">

@@ -37,7 +37,7 @@ const SCENES: readonly Scene[] = [
 ];
 
 function labelsFor(scene: Scene): readonly Scene3DLabel[] {
-  return scene.wall ? [{ text: scene.pieces.length + "개", at: [0, 0.9 * K, 0], tone: "accent" }] : [{ text: scene.summary, at: [0, -0.5 * K, 0], tone: "accent" }];
+  return scene.wall ? [{ text: scene.pieces.length + "개", at: [0, 0.5 * K, 0], tone: "accent" }] : [{ text: scene.summary, at: [0, -0.5 * K, 0], tone: "accent" }];
 }
 
 export default function ShapeViz() {
@@ -59,8 +59,8 @@ export default function ShapeViz() {
               labels={labelsFor(scene)}
               azimuth={-0.5}
               elevation={0.3}
-              distance={scene.wall ? 8 : 6}
-              className="h-[210px] sm:h-[260px]"
+              distance={scene.wall ? 4.4 : 4.2}
+              className="h-[230px] sm:h-[270px]"
               build={(THREE, root) => {
                 scene.pieces.forEach((p) => addPiece(THREE, root, p));
                 if (scene.wall) {

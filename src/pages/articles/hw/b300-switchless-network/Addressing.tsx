@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { ADDRESS_HAND_SHORT } from "./viz/switchless.shorts";
 import ExplainedFormula from "@/components/ui/explained-formula";
 
 export default function Addressing() {
@@ -59,6 +61,9 @@ export default function Addressing() {
           .2를 사용합니다. 이 규칙은 1–8번 node와 link index 1–2를 가정하므로
           validator가 범위를 제한해야 합니다.
         </p>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={ADDRESS_HAND_SHORT} />
+        </div>
         <div
           data-viz="switchless-manifest-contract"
           className="not-prose my-6 overflow-hidden rounded-lg border border-border/70"

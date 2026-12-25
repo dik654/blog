@@ -4,6 +4,8 @@ import TermBreakdown from "@/components/articles/term-breakdown";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { STACK_ENGINE_SHORT } from "./inference-stack-standard-levels/viz/stack-engine.shorts";
 import StandardLevelsViz from "./inference-stack-standard-levels/viz/StandardLevelsViz";
 import HitRateViz from "./inference-stack-standard-levels/viz/HitRateViz";
 import {
@@ -199,6 +201,7 @@ export default function InferenceStackStandardLevelsArticle() {
           </p>
         </div>
 
+        <ShortExplainer spec={STACK_ENGINE_SHORT} />
         <AlgorithmBlock
           title="스택과 엔진을 나눠 고르는 절차"
           input={[

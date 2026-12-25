@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ThresholdRankViz from "./viz/ThresholdRankViz";
+import AucOverlapViz from "./viz/AucOverlapViz";
+import FloorBarsViz from "./viz/FloorBarsViz";
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -50,6 +53,7 @@ export default function Sections() {
             α 자체는 정답이 없고 비용의 문제입니다. 다른 사람을 같은 사람으로 통과시키는 비용과 같은 사람을 거절하는 비용의 비로 정하며, 그 계산은 <Link to="/cs/ai/cost-sensitive-thresholding#expected-cost">비용 민감 임계</Link>가 맡습니다.
           </p>
         </div>
+        <ThresholdRankViz />
       </section>
 
       <section id="style-coverage" className="scroll-mt-20">
@@ -68,6 +72,7 @@ export default function Sections() {
             스타일마다 임계값이 달라지는 것도 같은 이유입니다. 한 스타일에서 정한 값을 다른 스타일에 그대로 쓰면 오탐률이 바뀌므로, 임계값은 스타일 안의 남남 쌍 분포에서 따로 구합니다.
           </p>
         </div>
+        <AucOverlapViz />
       </section>
 
       <section id="roundtrip-floor" className="scroll-mt-20">
@@ -89,6 +94,7 @@ export default function Sections() {
             바닥은 오토인코더마다, 해상도와 내용마다 다릅니다. 모델을 바꾸면 바닥도 다시 재야 하고, 비교하는 모든 모델에 같은 입력·같은 마스크로 한 번씩 바닥을 재서 표에 나란히 둡니다.
           </p>
         </div>
+        <FloorBarsViz />
       </section>
 
       <section id="instrument-controls" className="scroll-mt-20">

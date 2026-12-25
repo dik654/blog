@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SCHEDULED_FABRIC_SHORT } from "./viz/scheduled.shorts";
+import { SCHEDULED_INPUT_BALANCE_SHORT } from "./viz/balance.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -44,6 +45,9 @@ export default function Scheduled() {
         <p className="leading-7">
           예를 들어 어떤 목적지로 들어오는 링크가 4개인데 나가는 링크가 2개로 줄면, 그 장비는 입력 링크 2개를 무작위로 골라 그 목적지의 도달성 광고를 중단합니다. 위쪽 장비들은 그 목적지로 50% 용량만 쓰게 됩니다. 중앙 재계산이 아니라 도달성 철회가 전파되는 방식입니다. 수렴 시간은 글에 없습니다.
         </p>
+      </div>
+      <ShortExplainer spec={SCHEDULED_INPUT_BALANCE_SHORT} />
+      <div className={PROSE}>
         <p className="leading-7">
           공개된 규모는 이렇습니다. 같은 하드웨어의 한 구역 네 개를 스파인으로 묶어 800G GPU 약 18,000개를 비차단으로 잇고, 다섯 구역을 일반 IP 슈퍼스파인으로 묶는 층은 4.5대 1로 초과 가입입니다(Meta 주장, 측정 조건 없음). 모델을 쪼개 학습하면 이 층을 건너는 트래픽이 적다는 것이 근거입니다.
         </p>

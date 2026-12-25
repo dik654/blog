@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { RDMA_GOBACKN_VS_SACK_SHORT, RDMA_SPRAY_REORDER_SHORT } from "./viz/dynamics.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -18,6 +20,7 @@ export default function Recovery() {
             RoCE NIC가 손실에 약한 이유는 순서가 어긋난 패킷을 받으면 버리고 부정 응답을 보내는 데 있습니다. 보내는 쪽은 그 지점부터 전부 다시 보내는 go-back-N을 합니다. 한 패킷이 사라진 대가로 뒤따르던 멀쩡한 패킷까지 다시 오가므로 손실 한 번이 비쌉니다.
           </p>
         </div>
+        <ShortExplainer spec={RDMA_GOBACKN_VS_SACK_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 100개 중 40번이 사라지면"
           question="go-back-N과 선택 재전송은 다시 보내는 양이 얼마나 다른가요?"
@@ -113,6 +116,9 @@ export default function Recovery() {
           <p className="leading-7">
             살포의 도구는 ECMP 해시에 들어가는 필드 하나를 패킷마다 바꾸는 것입니다. UEC는 이를 엔트로피 값이라 부르고 UDP/IP에서는 UDP 소스 포트를 씁니다. 송신자가 패킷마다 다른 값을 고르면 기댓값으로 고르게 퍼집니다. 스위치는 해시를 그대로 쓰므로 송신 NIC의 선택만으로 길이 바뀝니다.
           </p>
+        </div>
+        <ShortExplainer spec={RDMA_SPRAY_REORDER_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             대가는 순서입니다. 길마다 큐 길이가 달라 패킷이 뒤섞여 도착합니다. 그래서 받는 쪽이 재정렬하지 않고 패킷이 자기 목적지 주소를 들고 와 도착하는 대로 메모리에 쓰도록 합니다. UET의 기본 전달 방식이 이렇고, 이때 완료는 마지막 패킷이 왔는가가 아니라 필요한 번호를 모두 받았는가로 판정합니다.
           </p>

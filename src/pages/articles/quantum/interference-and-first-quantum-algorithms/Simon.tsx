@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import AmplitudeStepViz from "@/components/viz/quantum/AmplitudeStepViz";
+import { SIMON_CELLS, SIMON_VARIANTS } from "./viz/simon-cells.amp";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -50,6 +52,14 @@ export default function Simon() {
           ]}
           conclusion="y=11을 받으면 풀립니다. 매번 확률 1/2이라 평균 두 번 돌립니다."
           caveats={["일반 n에서는 서로 독립인 y를 n−1개 모아 연립 방정식을 풉니다. 회로 실행이 n번 남짓인 것은 그래서입니다."]}
+        />
+        <AmplitudeStepViz
+          title="보조 줄을 잰 뒤 입력 두 칸에 H 줄을 걸면 01과 10이 지워집니다"
+          description="보조 줄이 어느 값으로 나오든 H 줄 뒤에는 00과 11만 남습니다. 두 경우를 나란히 봅니다."
+          note="설명용 값이며 0.71은 1÷√2의 반올림입니다. 칸 이름은 입력 두 비트입니다."
+          cells={SIMON_CELLS}
+          variants={SIMON_VARIANTS}
+          ariaLabel="s=11인 Simon 회로에서 H 줄 앞뒤의 네 칸 진폭"
         />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-base">

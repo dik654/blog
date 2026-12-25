@@ -1,3 +1,5 @@
+import SkeletonDepthViz from "./viz/SkeletonDepthViz";
+
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -15,6 +17,9 @@ export default function SkeletonAmbiguity() {
         <p className="leading-7">
           방향 표현이 안 될 수 있다는 후보는 기하에서 나옵니다. 2차원 관절 좌표는 깊이를 담지 않으므로 앞에서 본 몸과 뒤에서 본 몸이 비슷한 좌표를 만들 수 있고, 좌우 라벨의 차이만 남습니다. 이 글이 연 자료가 이 모호성을 직접 다루지는 않아서 가설로 두고 아래 설계로 확인합니다.
         </p>
+      </div>
+      <SkeletonDepthViz />
+      <div className={PROSE}>
       </div>
       <div className={PROSE}>
         <h3 className="mt-8 text-xl font-semibold">직접 재야 하는 것: 두 후보를 따로 끄기</h3>

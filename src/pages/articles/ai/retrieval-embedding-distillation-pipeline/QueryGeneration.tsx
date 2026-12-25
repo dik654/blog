@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LABEL_GRAPH_SHORT } from "./viz/pipeline.shorts";
 import { RETRIEVAL_SOURCE_LINKS } from "@/content/retrieval-embedding-distillation-pipeline";
 import { CitationBlock } from "@/components/ui/citation";
 
@@ -83,6 +85,9 @@ export default function QueryGeneration() {
         <h3 id="paper-multi-positive" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">
           1:N·N:1을 라벨 그래프로 보존
         </h3>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={LABEL_GRAPH_SHORT} />
+        </div>
         <div
           data-viz="retrieval-relevance-mapping-ledger"
           className="not-prose my-6 overflow-hidden rounded-lg border border-border/70"

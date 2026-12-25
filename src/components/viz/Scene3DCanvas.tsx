@@ -67,6 +67,11 @@ export default function Scene3DCanvas({
   const latest = useRef({ build, labels, reducedMotion });
   latest.current = { build, labels, reducedMotion };
   const rebuildRef = useRef<(() => void) | null>(null);
+  // 시점(수평 각도·고도·거리)은 ref로 들고 있어, 장면이 바뀌며 이 값만 달라져도 WebGL 컨텍스트를 다시 만들지 않습니다.
+  const yawRef = useRef(azimuth);
+  const viewRef = useRef({ elevation, distance });
+  viewRef.current = { elevation, distance };
+  const redrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -101,7 +106,6 @@ export default function Scene3DCanvas({
       scene.add(root);
 
       let content: Scene3DContent = {};
-      let yaw = azimuth;
       let frame = 0;
       let inView = true;
       const startedAt = performance.now();
@@ -124,6 +128,8 @@ export default function Scene3DCanvas({
 
       const draw = (seconds: number) => {
         // 좁은 화면에서는 가로 폭이 들어오도록 물러납니다.
+        const yaw = yawRef.current;
+        const { elevation, distance } = viewRef.current;
         const fit = distance * Math.max(1, 1.6 / camera.aspect);
         camera.position.set(
           Math.sin(yaw) * Math.cos(elevation) * fit,
@@ -165,6 +171,7 @@ export default function Scene3DCanvas({
         refresh();
       };
 
+      redrawRef.current = () => refresh();
       rebuildRef.current = () => {
         disposeTree(root);
         root.clear();
@@ -201,7 +208,7 @@ export default function Scene3DCanvas({
       };
       const onMove = (event: PointerEvent) => {
         if (dragX === null) return;
-        yaw -= (event.clientX - dragX) * 0.008;
+        yawRef.current -= (event.clientX - dragX) * 0.008;
         dragX = event.clientX;
         if (!frame) draw(latest.current.reducedMotion ? 0 : (performance.now() - startedAt) / 1000);
       };
@@ -219,6 +226,7 @@ export default function Scene3DCanvas({
       teardown = () => {
         stop();
         rebuildRef.current = null;
+        redrawRef.current = null;
         resizeObserver.disconnect();
         viewObserver.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
@@ -249,6 +257,11 @@ export default function Scene3DCanvas({
       nearObserver.disconnect();
       teardown?.();
     };
+  }, []);
+
+  useEffect(() => {
+    yawRef.current = azimuth;
+    redrawRef.current?.();
   }, [azimuth, elevation, distance]);
 
   useEffect(() => {

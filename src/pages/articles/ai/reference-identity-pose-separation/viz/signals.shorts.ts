@@ -11,8 +11,8 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 const N = (id: string, label: string, role: string, col: number, row: number, tone?: ShortNode["tone"]): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
 
 export const SIGNALS_SHORT: ShortExplainerSpec = {
-  id: "reference-identity-pose-signals",
-  tag: "생성 모델 · 정체성과 포즈",
+  id: "identity-pose-signals",
+  tag: "정체성과 포즈",
   question: "참조 얼굴을 붙였더니 측면을 시켜도 몸이 안 돌아요. 무엇이 자세를 붙잡을까?",
   scenes: [
     {

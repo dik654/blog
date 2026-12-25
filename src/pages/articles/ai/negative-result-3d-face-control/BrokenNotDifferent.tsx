@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BrokenCurveViz from "./viz/BrokenCurveViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -22,6 +23,9 @@ export default function BrokenNotDifferent() {
         <p className="leading-7">
           이 구분이 없으면 지표가 좋아지는 방향으로 설정을 계속 밀게 됩니다. 낮은 유사도를 성공 신호로 읽는 한 결과가 무너지는 쪽이 항상 이깁니다.
         </p>
+      </div>
+      <BrokenCurveViz />
+      <div className={PROSE}>
         <p className="leading-7">
           살아남는 신호도 있는지 확인합니다. 시드 묶음의 범위를 벗어나는 지점이 극단적 형태 하나뿐이라면 이 경로는 아주 큰 차이만 전달합니다. 서로 다른 인물을 여럿 만들려는 목적에는 미묘한 차이를 전달해야 하는데, 이 경로는 그 해상도와 반대 쪽에 있습니다.
         </p>

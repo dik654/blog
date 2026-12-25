@@ -4,6 +4,8 @@ import ProgressiveDetail from "@/components/articles/progressive-detail";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { REVISE_SHORT } from "./cross-review-error-classes/viz/revise.shorts";
 import ReviewRoundsViz from "./cross-review-error-classes/viz/ReviewRoundsViz";
 import ClaimTraceViz from "./cross-review-error-classes/viz/ClaimTraceViz";
 import SameRulerViz from "./cross-review-error-classes/viz/SameRulerViz";
@@ -337,6 +339,7 @@ export default function CrossReviewErrorClassesArticle() {
           </p>
         </div>
 
+        <ShortExplainer spec={REVISE_SHORT} />
         <ExplainedFormula
           question="라운드를 몇 번 돌려야 하고, 지금 몇 건이 남아 있습니까?"
           idea="라운드마다 잡히는 수가 일정한 비율로 줄어든다고 두면 남은 합을 등비급수로 어림할 수 있습니다. 잡히는 수가 줄었다는 것은 남은 수가 0이 되었다는 뜻이 아니라 줄어드는 속도를 알게 되었다는 뜻이고, 그 속도로부터 아직 남은 양을 세어 볼 수 있습니다."

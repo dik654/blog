@@ -1,6 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { QEC_DISTANCE_SHORT } from "./viz/distance.shorts";
+import LatticeViz from "./viz/LatticeViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -33,6 +34,9 @@ export default function SurfaceCode() {
           <p className="leading-7">
             검사 큐비트는 두 종류입니다. 한 종류는 둘러싼 데이터 넷의 비트 패리티를, 다른 종류는 위상 패리티를 매 주기 재서 앞 절의 두 오류를 모두 잡습니다. 가장자리의 검사는 둘러싼 데이터가 둘뿐입니다.
           </p>
+        </div>
+        <LatticeViz />
+        <div className={PROSE}>
           <p className="leading-7">
             이 배치가 칩에 맞는 이유는 모든 게이트가 이웃 사이에서만 일어나기 때문입니다. 초전도 칩처럼 평면에서 이웃끼리만 연결되는 장치도 먼 큐비트를 이어 붙일 필요가 없습니다.
           </p>

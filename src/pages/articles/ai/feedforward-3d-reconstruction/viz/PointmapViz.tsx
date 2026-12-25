@@ -59,8 +59,9 @@ function frustum(THREE: Three, cam: Vec3, color: string, root: Group) {
 }
 
 function labelsFor(scene: Scene): readonly Scene3DLabel[] {
-  const out: Scene3DLabel[] = [{ text: "카메라 A", at: [place(A_CAM)[0], 0.45, place(A_CAM)[2] - 0.3] }];
-  if (scene.showB) out.push({ text: scene.alignB ? "카메라 B (오른쪽 1m)" : "카메라 B (자기 원점)", at: [place(scene.alignB ? B_CAM : A_CAM)[0] + 0.1, -0.5, place(A_CAM)[2] - 0.3], tone: "accent" });
+  // 두 카메라 라벨을 같은 높이의 왼쪽·오른쪽으로 갈라 서로, 그리고 프러스텀과 겹치지 않게 합니다.
+  const out: Scene3DLabel[] = [{ text: "카메라 A", at: [place(A_CAM)[0] - 1.0, 0.8, place(A_CAM)[2]] }];
+  if (scene.showB) out.push({ text: scene.alignB ? "카메라 B (오른쪽 1m)" : "카메라 B (자기 원점)", at: [place(scene.alignB ? B_CAM : A_CAM)[0] + 1.5, 0.8, place(A_CAM)[2]], tone: "accent" });
   return out;
 }
 
@@ -102,8 +103,8 @@ export default function PointmapViz() {
               labels={labelsFor(scene)}
               azimuth={-0.7}
               elevation={0.5}
-              distance={7}
-              className="h-[220px] sm:h-[270px]"
+              distance={4.6}
+              className="h-[240px] sm:h-[300px]"
               build={(THREE, root) => {
                 const add = (pts: Vec3[], color: string, opacity: number, size: number) => {
                   const g = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...place(p))));

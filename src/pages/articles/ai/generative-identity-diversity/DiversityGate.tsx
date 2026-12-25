@@ -1,4 +1,5 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import PairCiViz from "./viz/PairCiViz";
 
 const PROSE = "prose prose-neutral max-w-none dark:prose-invert";
 
@@ -22,6 +23,8 @@ export default function DiversityGate() {
           충돌률(같은 사람으로 판정된 쌍의 비율)이 p일 때 쌍이 N개이면 단순 표준오차는 sqrt(p(1−p)/N)입니다. 아래에서 보듯 15쌍으로는 10퍼센트 수준을 15퍼센트 이상의 오차 속에서 보게 됩니다.
         </p>
       </div>
+      <PairCiViz />
+
       <CalculationWalkthrough
         title="계산 장부 · 쌍 수가 충돌률 오차를 얼마나 줄이나"
         question="실제 충돌률이 0.10(가정)일 때 15쌍, 66쌍, 4,950쌍에서 95퍼센트 오차 폭은 각각 얼마인가요?"

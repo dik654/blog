@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { BATCH_DAY_PROFILE_SHORT } from "./viz/pool.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -70,6 +72,9 @@ export default function Lane() {
           <p className="leading-7">
             낮의 빈 4장만 쓰면 55.6 ÷ 4 = 13.9시간이 걸려 낮 10시간 안에 40 GPU-시간밖에 처리하지 못합니다. 그래서 일감을 받을 때 마감까지 남은 시간대에 얼마나 빌지를 더해 보고 받을지를 정합니다.
           </p>
+        </div>
+        <ShortExplainer spec={BATCH_DAY_PROFILE_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             공개 API가 24시간 창과 만료를 둔 것도 같은 계산이 밑에 있기 때문으로 읽힙니다. 창을 넘기면 Anthropic은 남은 요청을 expired로 두고 청구하지 않으며, OpenAI는 끝난 응답은 남기고 그만큼만 청구합니다.
           </p>

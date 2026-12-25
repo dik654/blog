@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { MODEL_WAKE_PICK_SHORT } from "./viz/pick.shorts";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -74,6 +76,7 @@ export default function Placement() {
             서버가 여럿이면 모델이 어느 계층에 있는지가 서버마다 다릅니다. 스케줄러는 서버마다 대기 시간과 로딩 시간을 어림해 시작이 가장 빠른 곳으로 요청을 보냅니다. ServerlessLLM은 로딩 시간을 대기 시간에 모델 크기를 가장 느린 계층 대역폭으로 나눈 값을 더해 구합니다.
           </p>
         </div>
+        <ShortExplainer spec={MODEL_WAKE_PICK_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 세 서버 중 어디서 시작할까"
           question="같은 8B 모델 요청이 왔을 때 서버 A(CPU 메모리에 있음, 다른 모델 처리 중), B(디스크에 있음, 한가함), C(원격에서 받아야 함, 한가함) 중 어디가 가장 빠른가요?"

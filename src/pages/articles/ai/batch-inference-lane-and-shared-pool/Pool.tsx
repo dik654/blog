@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import { BATCH_BORROW_RECLAIM_SHORT, BATCH_PREEMPT_COST_SHORT } from "./viz/pool.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -24,6 +26,7 @@ export default function Pool() {
             빌려 쓰는 것만으로는 부족합니다. 대화형이 자기 기본 몫 12 안에서 자리를 요구할 때 배치가 빌린 8을 내놓게 해야 하고, 그 장치가 선점입니다. 대화형 ClusterQueue의 reclaimWithinCohort를 Any로 두면 기본 몫 안에 들어가는 대기 작업이 몫을 넘겨 쓰는 cohort 안의 작업을 우선순위와 무관하게 선점할 수 있습니다.
           </p>
         </div>
+        <ShortExplainer spec={BATCH_BORROW_RECLAIM_SHORT} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-base">
             <thead>
@@ -72,6 +75,7 @@ export default function Pool() {
             조각이 작으면 한 조각이 끝날 때마다 결과가 저장되어 쫓겨나도 진행 중이던 한 조각만 다시 합니다. 배치 API가 요청 하나하나를 독립된 건으로 받는 이유도 건별로 끝난 것을 보존하려는 구조와 맞닿아 있습니다. 아침 6시에 배치 8장이 회수되는 장면을 계산합니다.
           </p>
         </div>
+        <ShortExplainer spec={BATCH_PREEMPT_COST_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 한 번의 선점 비용"
           question="배치 8장이 회수될 때 조각 10분과 6시간은 각각 하루 일감의 몇 퍼센트를 낭비하나요?"

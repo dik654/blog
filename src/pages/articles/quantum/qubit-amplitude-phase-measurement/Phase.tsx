@@ -1,6 +1,8 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import BlochSphere3D from "@/components/viz/quantum/BlochSphere3D";
 import { BLOCH_SPHERE_SHORT } from "./viz/bloch.shorts";
+import PhaseArrowsViz from "./viz/PhaseArrowsViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -22,6 +24,7 @@ export default function Phase() {
             H 뒤의 0 진폭은 두 화살표를 더한 것이라, 크기가 같은 화살표 둘을 각도 φ만큼 벌려 더한 길이가 결과를 정합니다. 계산하면 0이 나올 확률은 cos²(φ÷2)입니다. φ가 0도면 두 화살표가 겹쳐 확률 1이고 180도면 서로 지워져 확률 0입니다.
           </p>
         </div>
+        <PhaseArrowsViz />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[30rem] border-collapse text-base">
             <thead>
@@ -93,6 +96,15 @@ export default function Phase() {
             한계도 분명합니다. 블로흐 구는 큐비트 하나짜리 그림이고, 얽힌 큐비트 둘은 구 두 개로 그릴 수 없습니다. 이 한계가 다음 글의 출발점입니다.
           </p>
         </div>
+        <BlochSphere3D
+          title="구 위의 점을 게이트로 돌려 보기"
+          description="상태를 고르고 X, Z, H를 걸면 구가 파란 축을 중심으로 도는 모습이 보입니다. 가로로 끌면 시점이 돌아가고, 점선의 길이가 북남 축으로 잴 때의 확률을 정합니다."
+          note="이상적인 게이트의 회전입니다. 위쪽이 북극(0), 화면 쪽이 앞(적도 앞), 오른쪽이 옆입니다."
+          presets={["zero", "one", "plus", "minus", "side", "tilt"]}
+          gates={["X", "Z", "H"]}
+          initial="zero"
+          ariaLabel="블로흐 구 위의 상태 화살표와 X, Z, H 게이트에 따른 회전"
+        />
         <ProgressiveDetail
           title="구 안쪽의 점은 무엇인가"
           preview="잡음이 섞인 상태는 화살표가 짧아져 구 안쪽에 놓입니다."

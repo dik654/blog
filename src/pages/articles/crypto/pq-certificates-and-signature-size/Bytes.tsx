@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { PQ_CERT_BYTES_SHORT } from "./viz/bytes.shorts";
+import CertStackViz from "./viz/CertStackViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,6 +24,7 @@ export default function Bytes() {
             QUIC은 더 엄격합니다. RFC 9000 8.1절에 따르면 서버는 주소가 확인되기 전에 받은 바이트의 세 배를 넘겨 보낼 수 없고, 클라이언트의 첫 데이터그램은 1,200바이트 이상이어야 합니다. 그래서 첫 응답의 한도는 3 × 1,200 = 3,600바이트입니다.
           </p>
         </div>
+        <CertStackViz />
         <ShortExplainer spec={PQ_CERT_BYTES_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 인증서 사슬이 시작 규칙에 부딪히는 곳"
