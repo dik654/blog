@@ -8,6 +8,7 @@ import DomainPage from "@/pages/DomainPage";
 import LegacyRouteRedirect from "@/pages/LegacyRouteRedirect";
 import { DOMAIN_META } from "@/content/domains";
 import InternalLinkBridge from "@/components/InternalLinkBridge";
+import RouteScrollReset from "@/components/RouteScrollReset";
 import { STANDALONE_PAGES } from "@/content/standalone-pages";
 import { lazyWithReload } from "@/lib/lazy-with-reload";
 
@@ -29,6 +30,7 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <InternalLinkBridge />
+      <RouteScrollReset />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
