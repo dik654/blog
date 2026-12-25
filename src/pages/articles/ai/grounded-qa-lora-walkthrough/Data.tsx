@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { GROUNDED_QA_ONELINE_SHORT } from "./viz/oneline.shorts";
 import { PRE, PROSE, RefTable } from "./ui";
+import LengthCutViz from "./viz/LengthCutViz";
 
 const LINE = `{"messages": [
   {"role": "system",
@@ -151,8 +152,11 @@ export default function Data() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            TRL의 max_length 기본값은 1024이고, 넘는 줄은 앞부분을 남기고 뒤를 자릅니다(문서의 truncation_mode 기본값 keep_start). 이 과제에서 뒤쪽은 곧 답이라서, 95% 분위수 1,100에 맞추면 5%의 줄에서 답과 끝 표지가 사라지고 모델은 그 줄로 끝맺음을 배우지 못합니다.
+            TRL의 max_length 기본값은 1024이고, 넘는 줄은 앞부분을 남기고 뒤를 자릅니다(문서의 truncation_mode 기본값 keep_start). 이 과제에서 뒤쪽은 곧 답이라서, 95% 분위수 1,100에 맞추면 5%의 줄에서 답과 끝 표지가 사라지고 모델은 그 줄로 끝맺음을 배우지 못합니다. 제한선을 옮겨 가며 어디가 잘리는지 아래 그림으로 따라가 봅니다.
           </p>
+        </div>
+        <LengthCutViz />
+        <div className={PROSE}>
           <p className="leading-7">
             그래서 max_length는 최대값 1,350보다 조금 큰 1,400으로 잡고, 그보다 긴 줄은 자르지 말고 파일에서 뺍니다. 긴 줄이 빠지면 긴 조각의 질문이 모자라니 몇 건이 어느 유형에서 빠졌는지도 숫자로 남기세요. 정답 위치도 이때 다시 세어서, 답이 있는 약 1,100건에서 첫째·둘째·셋째가 각각 367건 안팎이어야 하고 한쪽이 절반을 넘으면 근거를 섞어 다시 만듭니다.
           </p>

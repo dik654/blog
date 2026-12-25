@@ -32,7 +32,7 @@ export const ADAPTATION_LAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "기준선",
-      title: "공개 모델을 그대로 풀게 해 기준선을 적습니다",
+      title: "공개 모델을 그대로 풀게 한 점수가 기준선",
       subtitle: "프롬프트만 쓴 점수가 비교의 출발점입니다",
       diagram: {
         nodes: [EVAL, BASE],
@@ -47,7 +47,7 @@ export const ADAPTATION_LAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "자료",
-      title: "자료를 모은 뒤 훈련·검증·시험으로 가릅니다",
+      title: "모은 자료는 훈련·검증·시험으로 어떻게 가를까요?",
       subtitle: "평가셋과 겹치는 글은 이때 뺍니다",
       diagram: {
         nodes: [EVAL, BASE, RAW, SPLIT],
@@ -75,7 +75,7 @@ export const ADAPTATION_LAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "합격",
-      title: "같은 평가셋으로 다시 재고 내보냅니다",
+      title: "같은 평가셋으로 다시 재 보고 나서 내보내기",
       subtitle: "기준선보다 오르면 합쳐서 서빙합니다",
       diagram: {
         nodes: [EVAL, BASE, RAW, SPLIT, CHAT, ADAPT, REPORT, SHIP],

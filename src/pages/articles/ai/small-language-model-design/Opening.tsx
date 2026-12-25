@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import StackTable from "@/components/articles/stack-table";
 import { SMALL_BUDGET_SHORT } from "./viz/budget.shorts";
 
 const PROSE =
@@ -21,19 +22,16 @@ export default function Opening() {
             그래서 작은 모델을 큰 모델의 축소판으로 보면 어긋납니다. 큰 모델에서는 반올림 오차에 가깝던 항목(단어표, 출력 층, 토큰마다 쌓이는 키·값 저장량)이 작은 모델에서는 예산의 한 덩어리가 되고, 설계자가 따로 정해야 하는 선택으로 올라옵니다.
           </p>
           <p className="leading-7">
-            이 글에서는 공개된 설정 파일을 열어 파라미터가 어디에 쓰이는지 손으로 세는 데서 출발합니다. 거기서 층을 깊게 쌓을지 넓게 만들지, 어휘를 얼마나 키우고 입력·출력 표를 하나로 쓸지, 어텐션이 만드는 저장량을 어떻게 줄이는지, 토큰을 얼마나 먹일지가 차례로 이어집니다.
+            공개된 설정 파일을 열어 파라미터가 어디에 쓰이는지 손으로 세는 데서 출발하면, 층을 깊게 쌓을지 넓게 만들지, 어휘를 얼마나 키우고 입력·출력 표를 하나로 쓸지, 어텐션이 만드는 저장량을 어떻게 줄이는지, 토큰을 얼마나 먹일지로 질문이 차례로 이어집니다.
           </p>
           <p className="leading-7">
-            순위표는 만들지 않습니다. 모델 크기와 벤치마크 점수는 공급자가 카드에 적은 값이고 층 수나 은닉 차원은 2026-12-25에 설정 파일을 내려받아 직접 센 값인데, 어텐션 변형은 <Link to="/cs/ai/sparse-windowed-attention-patterns">윈도·희소 어텐션</Link>, 전문가 혼합은 <Link to="/cs/ai/mixture-of-experts">MoE</Link> 글이 이미 다루니 여기서는 소형 모델이 그중 무엇을 고르는지만 봅니다.
+            순위표는 만들지 않습니다. 모델 크기와 벤치마크 점수는 공급자가 카드에 적은 값을 옮겼고, 층 수나 은닉 차원은 2026-12-25에 설정 파일을 내려받아 직접 센 값입니다. 어텐션 변형은 <Link to="/cs/ai/sparse-windowed-attention-patterns">윈도·희소 어텐션</Link>, 전문가 혼합은 <Link to="/cs/ai/mixture-of-experts">MoE</Link> 글이 이미 다루었으니 소형 모델이 그중 무엇을 고르는지만 따라갑니다.
           </p>
         </div>
         <ShortExplainer spec={SMALL_BUDGET_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 눈여겨볼 곳은 둘입니다. 단어표는 입력에서 한 줄만 읽히지만 출력에서는 통째로 쓰이므로 두 번 세지 않을 방법(공유)이 있고, 같은 파라미터 수라도 폭을 줄이는 순간 단어표가 함께 줄어 층을 더 얹을 여유가 생깁니다.
-          </p>
-          <p className="leading-7">
-            층별 표처럼 저장은 크지만 곱셈에는 안 들어가는 파라미터가 있으면 "몇 B짜리 모델"이라는 말부터 저장 기준과 계산 기준으로 갈립니다. 마지막 장면은 같은 학습 연산을 작게 오래 쓸지 크게 짧게 쓸지의 선택이고, 그 차이는 학습이 아니라 서빙 비용에서 드러납니다.
+            단어표는 입력에서 한 줄만 읽히지만 출력에서는 통째로 쓰이니 두 번 세지 않을 방법(공유)이 있고, 같은 파라미터 수라도 폭을 줄이는 순간 단어표가 함께 줄어 층을 더 얹을 여유가 생긴다는 점이 그림에서 먼저 눈에 들어옵니다. 층별 표처럼 저장은 크지만 곱셈에는 안 들어가는 파라미터까지 있으면 "몇 B짜리 모델"이라는 말부터 저장 기준과 계산 기준 둘로 나뉘고, 마지막 장면은 같은 학습 연산을 작게 오래 쓸지 크게 짧게 쓸지를 고르게 하는데 그 차이는 학습이 아니라 서빙 비용에서 드러납니다.
           </p>
         </div>
         <ContentBoundary article="small-language-model-design" />
@@ -72,32 +70,20 @@ export default function Opening() {
             층 몸통은 은닉 차원의 제곱으로 자라고 단어표는 은닉 차원에 비례해서만 자라기 때문입니다. 은닉이 절반이 되면 몸통은 4분의 1이 되는데 단어표는 절반이 남으니 비중이 오르고, 어휘가 큰 모델일수록 이 효과가 두드러집니다.
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-base">
-            <thead>
-              <tr className="border-b text-left">
-                <th className="py-2 pr-3">모델(공개 설정·카드)</th>
-                <th className="py-2 pr-3">어휘</th>
-                <th className="py-2 pr-3">단어표(어휘×은닉)</th>
-                <th className="py-2 pr-3">전체 대비</th>
-                <th className="py-2">입력·출력</th>
-              </tr>
-            </thead>
-            <tbody className="align-top">
-              <tr className="border-b"><td className="py-2 pr-3">SmolLM2 1.7B</td><td className="py-2 pr-3">49,152</td><td className="py-2 pr-3">100.7M</td><td className="py-2 pr-3">약 6%</td><td className="py-2">공유</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">SmolLM3 3B</td><td className="py-2 pr-3">128,256</td><td className="py-2 pr-3">262.7M</td><td className="py-2 pr-3">약 9%</td><td className="py-2">공유</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">LFM2 1.2B</td><td className="py-2 pr-3">65,536</td><td className="py-2 pr-3">134.2M</td><td className="py-2 pr-3">약 11%</td><td className="py-2">설정에 표기 없음</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">MiniCPM5 2B</td><td className="py-2 pr-3">130,560</td><td className="py-2 pr-3">267.4M × 2벌</td><td className="py-2 pr-3">약 21%(두 벌)</td><td className="py-2">따로</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">Phi-4-mini 3.8B</td><td className="py-2 pr-3">200,064</td><td className="py-2 pr-3">614.6M</td><td className="py-2 pr-3">약 16%</td><td className="py-2">공유</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">Aion 2.3B</td><td className="py-2 pr-3">200,029</td><td className="py-2 pr-3">409.7M</td><td className="py-2 pr-3">약 18%</td><td className="py-2">공유</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">Qwen3.5 0.8B</td><td className="py-2 pr-3">248,320</td><td className="py-2 pr-3">254.3M</td><td className="py-2 pr-3">약 32%</td><td className="py-2">공유</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">Gemma 3 1B</td><td className="py-2 pr-3">약 256K</td><td className="py-2 pr-3">302M(보고서 표)</td><td className="py-2 pr-3">30%</td><td className="py-2">확인하지 못함</td></tr>
-            </tbody>
-          </table>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            전체 대비는 카드·보고서의 반올림된 총량으로 나눈 근사입니다. 어휘 크기는 설정 파일의 vocab_size 값이고 단어표는 어휘 곱하기 은닉 차원으로 직접 계산했습니다.
-          </p>
-        </div>
+        <StackTable
+          columns={["모델(공개 설정·카드)", "어휘", "단어표(어휘×은닉)", "전체 대비", "입력·출력"]}
+          rows={[
+            ["SmolLM2 1.7B", "49,152", "100.7M", "약 6%", "공유"],
+            ["SmolLM3 3B", "128,256", "262.7M", "약 9%", "공유"],
+            ["LFM2 1.2B", "65,536", "134.2M", "약 11%", "설정에 표기 없음"],
+            ["MiniCPM5 2B", "130,560", "267.4M × 2벌", "약 21%(두 벌)", "따로"],
+            ["Phi-4-mini 3.8B", "200,064", "614.6M", "약 16%", "공유"],
+            ["Aion 2.3B", "200,029", "409.7M", "약 18%", "공유"],
+            ["Qwen3.5 0.8B", "248,320", "254.3M", "약 32%", "공유"],
+            ["Gemma 3 1B", "약 256K", "302M(보고서 표)", "30%", "확인하지 못함"],
+          ]}
+          caption="전체 대비는 카드·보고서의 반올림된 총량으로 나눈 근사입니다. 어휘 크기는 설정 파일의 vocab_size 값이고 단어표는 어휘 곱하기 은닉 차원으로 직접 계산했습니다."
+        />
         <div className={PROSE}>
           <p className="leading-7">
             표에서 어휘가 5만에서 25만까지 다섯 배 벌어지는 만큼 비중도 6%에서 32%까지 벌어집니다. 큰 어휘를 고르는 이유와 그 값을 줄이는 방법은 4절에서 다루고, 먼저 같은 예산을 층 쪽에서 어떻게 나누는지부터 봅니다.

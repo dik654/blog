@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { IDEMPOTENT_RETRY_SHORT } from "./viz/retry.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -64,6 +66,9 @@ export default function Routes() {
           <p className="leading-7">
             ①은 안전합니다. 구매 시스템에도 온톨로지에도 흔적이 없어서 사용자가 다시 누르면 됩니다. ②가 문제입니다. 구매 시스템에는 REQ-0001이 있는데 온톨로지의 PO-7731은 아직 OPEN이니, 구매 담당자는 실패한 줄 알고 다시 누를 것이고 그때 ③처럼 요청이 두 번 나갈 수 있습니다.
           </p>
+        </div>
+        <ShortExplainer spec={IDEMPOTENT_RETRY_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             그래서 호출에 멱등 키를 싣습니다. SO-1042/2|PO-7731|S-311처럼 같은 지시가 늘 같은 문자열이 되게 만들면, 다시 불러도 구매 시스템이 같은 요청 번호를 돌려줍니다.</p>
           <p className="leading-7">

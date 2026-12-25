@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import MemoryFitViz from "./viz/MemoryFitViz";
+import KoreanTokenBarsViz from "./viz/KoreanTokenBarsViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,7 +16,7 @@ export default function Fit() {
         <h2 className="mb-6 text-2xl font-bold">5. 장비에 올라가는지는 곱셈 하나로 거른다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            가중치가 차지하는 메모리는 매개변수 개수에 숫자 하나당 바이트 수를 곱한 값이고, bf16은 2바이트, 8비트는 1바이트, 4비트는 0.5바이트입니다. 이 곱셈만으로도 아예 못 올리는 후보가 걸러지니 활성값과 옵티마이저 상태는 그다음에 따지면 됩니다. 매개변수 개수는 모델 이름의 숫자 대신 저장소 정보의 총합을 쓰는데, 3절의 조회 코드가 마지막에 찍은 값이 그것이고 이름의 35B와 저장된 총합이 다른 모델도 있기 때문입니다.
+            가중치가 차지하는 메모리는 매개변수 개수에 숫자 하나당 바이트 수를 곱한 값이고, bf16은 2바이트, 8비트는 1바이트, 4비트는 0.5바이트입니다. 이 곱셈만으로도 아예 못 올리는 후보가 걸러지니 활성값과 옵티마이저 상태는 그다음에 따지면 됩니다. 매개변수 개수는 모델 이름의 숫자 대신 저장소 정보의 총합을 씁니다. 3절의 조회 코드가 마지막에 찍은 값이 그것이고, 이름의 35B와 저장된 총합이 다른 모델도 있거든요.
           </p>
         </div>
         <CalculationWalkthrough
@@ -31,6 +33,7 @@ export default function Fit() {
           conclusion="이 가정에서는 4비트 LoRA 학습이 가능한 후보가 12B급까지이고, 서빙은 따로 계산해야 합니다. 서빙에서는 어댑터를 합쳐 bf16으로 올릴지 4비트로 올릴지에 따라 달라집니다."
           caveats={["24GB와 여유 8GB는 설명용 가정입니다. 실제 학습 메모리는 문맥 길이와 배치 크기로 크게 달라지며 이 서버에서 재지 않았습니다."]}
         />
+        <MemoryFitViz />
         <div className={PROSE}>
           <p className="leading-7">
             이 계산이 걸러 내는 것은 필요조건 하나뿐입니다. 가중치가 들어간다고 학습이 되는 것은 아니므로 활성값과 옵티마이저 상태까지 넣은 견적은 <Link to="/cs/ai/training-memory-budget">학습 메모리 예산</Link>에서, 서빙할 때의 가중치와 KV 캐시는 <Link to="/cs/ai/model-vram-budgeting">모델 VRAM 예산</Link>에서 이어 봅니다. 작은 모델이 늘 쉬운 것도 아니어서, 장비는 크기의 상한을 정하고 하한은 평가셋이 정합니다.
@@ -74,21 +77,22 @@ B = "Since the third day after surgery, a low-grade fever and pain around the in
             </tbody>
           </table>
         </div>
+        <KoreanTokenBarsViz />
         <div className={PROSE}>
           <p className="leading-7">
             표는 2026-12-25에 각 저장소의 tokenizer.json을 내려받아 tokenizers 0.23.3으로 직접 센 값이고 특수 토큰은 뺐으며, 어휘 수는 라이브러리가 돌려 준 값입니다. 같은 파일과 같은 판이면 누구나 다시 얻을 수 있지만 저장소가 파일을 바꾸면 달라질 수 있습니다.
           </p>
           <p className="leading-7">
-            영어 위주 어휘는 한글을 바이트 조각으로 쪼개서 한국어 A가 90토큰, 글자 하나에 2.2토큰입니다. 같은 문장이 Qwen3-8B에서 29토큰이니 약 3.1배(90÷29) 차이이고, 영어 B는 어느 줄에서나 비슷해 영어만 쓰면 차이가 드러나지 않습니다.
+            영어 위주 어휘는 한글을 바이트 조각으로 쪼개서 한국어 A가 90토큰, 글자 하나에 2.2토큰입니다. 같은 문장이 Qwen3-8B에서 29토큰이니 약 3.1배(90÷29) 차이이고, 영어 B는 KLUE-RoBERTa를 뺀 다섯 줄에서 26~29토큰으로 비슷해 영어만 쓰면 차이가 드러나지 않습니다.
           </p>
           <p className="leading-7">
-            다국어 어휘는 대체로 한글 한 글자를 한 토큰 안팎으로 만들고, 한국어를 많이 학습한 어휘는 자주 쓰는 낱말 몇 개를 한 토큰으로 가져서 "근저당권설정등기"가 8토큰 대신 7토큰, 아세트아미노펜이 5토큰입니다. 반대로 한국어 전용 어휘는 영어에서 손해를 봐서 KLUE-RoBERTa의 영어 B가 51토큰입니다.
+            다국어 어휘는 대체로 한글 한 글자를 한 토큰 안팎으로 나누고, 한국어를 많이 학습한 어휘는 자주 쓰는 낱말 몇 개를 한 토큰으로 묶어 두어서 "근저당권설정등기"가 8토큰 대신 7토큰, 아세트아미노펜이 5토큰으로 줄어듭니다. 반대로 한국어 전용 어휘는 영어에서 손해를 봐서 KLUE-RoBERTa의 영어 B가 51토큰입니다.
           </p>
           <p className="leading-7">
             토큰이 잘게 쪼개진다고 모델이 그 낱말을 모르는 것은 아닙니다. 토큰 수는 비용과 길이의 문제이고 품질은 따로 재야 하니, 표는 걸러 내는 용도로만 씁니다. 내 분야 용어 200개와 실제 문서 100건으로 같은 계산을 해서 문서당 토큰 수를 보고, 인코더라면 최대 길이에 문서가 들어가는 비율도 봅니다.
           </p>
           <p className="leading-7">
-            계산 다음에는 눈으로 읽습니다. 후보마다 한국어 질문 20개를 던져 지시를 따르는지, 높임말이 끝까지 유지되는지, 한자나 영어나 다른 언어가 섞여 나오는지, 한국 고유의 사실을 아는지를 적어 둡니다. 한국어 벤치마크 점수는 모델이 그 문제를 학습했을 수 있어서 참고로만 둡니다. 언어가 새는 실패의 분류는 <Link to="/cs/ai/qwen-korean-consistency">한국어 일관성</Link>에 있습니다.
+            계산 다음에는 눈으로 읽습니다. 후보마다 한국어 질문 20개를 던져 지시를 따르는지, 높임말이 끝까지 유지되는지, 한자나 영어나 다른 언어가 섞여 나오는지, 한국 고유의 사실을 아는지를 적어 둡니다. 한국어 벤치마크 점수는 모델이 그 문제를 학습했을 수 있어서 참고로만 두고, 언어가 새는 실패의 분류는 <Link to="/cs/ai/qwen-korean-consistency">한국어 일관성</Link>에 있습니다.
           </p>
           <p className="leading-7">
             토크나이저를 확장하거나 새로 학습하는 일은 여기서 다루지 않습니다. 남이 만든 토크나이저를 세어 보고 손댈지 정하는 법은 <Link to="/cs/ai/tokenizer-adaptation-practice">남의 토크나이저를 쓸 때</Link>에서, 원리는 <Link to="/cs/ai/tokenizer">토크나이저</Link>에 있습니다.

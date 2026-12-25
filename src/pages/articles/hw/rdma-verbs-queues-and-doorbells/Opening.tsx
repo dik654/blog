@@ -29,7 +29,7 @@ export default function Opening() {
         <ShortExplainer spec={RDMA_WRITE_WALK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림의 여섯 장면이 곧 줄거리라서, 칸이 어떻게 생겼는지는 2절에서, 초인종은 3절에서 보고 4절에서 숫자로 따라갑니다. 상대 CPU가 왜 모르는지는 5절, 커널이 남는 곳은 6절이고 7절부터는 같은 모양이 다른 곳에서 반복되는 걸 봅니다.
+            그림의 여섯 장면이 곧 줄거리입니다. 칸의 모양은 2절에서, 초인종은 3절에서 보고 4절에서 숫자로 따라가 본 뒤, 상대 CPU가 왜 모르는지와 커널이 남는 곳을 5절과 6절에서 짚고, 7절부터는 같은 모양이 다른 곳에서 되풀이되는 것을 봅니다.
           </p>
           <p className="leading-7">
             패킷이 늦거나 빠지는 혼잡 문제는 <Link to="/cs/gpu/roce-congestion-host-vs-switch">RoCE 혼잡 제어 글</Link>이 맡고, 버퍼가 GPU 메모리인 경우는 이 글 바로 다음 글로 넘깁니다.
@@ -48,7 +48,7 @@ export default function Opening() {
             송신 큐의 칸 하나가 요청 하나이고, 프로그램은 ibv_send_wr 구조체를 채워 ibv_post_send에 넘깁니다. 라이브러리가 그것을 장치가 읽는 칸 모양으로 옮겨 적기 때문에 프로그램이 칸의 바이트를 직접 만질 일은 거의 없습니다.
           </p>
           <p className="leading-7">
-            RDMA 쓰기에 필요한 값은 다섯 가지입니다. 요청을 알아보는 번호(wr_id), 보낼 버퍼의 위치 목록(sg_list), 연산 종류(opcode), 옵션 표시(send_flags), 상대 버퍼의 주소와 키(wr.rdma의 remote_addr와 rkey)이고, 위치 목록의 항목은 주소와 길이와 내 쪽 키(lkey)로 이뤄집니다.
+            RDMA 쓰기 요청 하나를 채우려면 요청을 알아보는 번호(wr_id), 보낼 버퍼의 위치 목록(sg_list), 연산 종류(opcode), 옵션 표시(send_flags), 상대 버퍼의 주소와 키(wr.rdma의 remote_addr와 rkey)가 필요하고, 위치 목록의 항목은 주소와 길이와 내 쪽 키(lkey)로 이뤄집니다.
           </p>
           <p className="leading-7">
             쓸 수 있는 연산은 연결 방식에 따라 갈립니다. libibverbs 매뉴얼의 표를 보면 쓰기는 신뢰 연결(RC)과 비신뢰 연결(UC)에서 되는데 읽기와 원자 연산은 RC에서만 되고, 데이터그램(UD)은 보내기밖에 못 합니다.

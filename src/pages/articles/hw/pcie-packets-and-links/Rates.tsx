@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import RateBarsViz from "./viz/RateBarsViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -66,10 +67,10 @@ export default function Rates() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            레인 한 줄의 GB/s는 전송률에 부호화 비율을 곱해 8로 나눈 값이고, 4세대는 16GT/s에 128/130을 곱해 8로 나눈 1.969, 여기에 16줄을 곱하면 31.51입니다.
+            레인 한 줄은 전송률 × 부호화 비율 ÷ 8이라서 4세대는 16 × 128/130 ÷ 8 = 1.969GB/s이고, 16줄이면 1.969 × 16 = 31.51입니다.
           </p>
           <p className="leading-7">
-            6세대는 부호화 대신 256바이트 고정 덩어리(FLIT)를 쓰고 그 안 242바이트가 데이터와 TLP·DLLP를 싣는 몫이라는 것이 위키백과의 설명이라, 8GB/s에 242/256을 곱한 7.563이 나오는데 이 방식은 헤더가 FLIT 안에 이미 들어 있어서 다음 절의 계산을 그대로 옮기면 안 됩니다.
+            6세대는 부호화 대신 256바이트 고정 덩어리(FLIT)를 씁니다. 위키백과 설명으로는 그 안 242바이트가 데이터와 TLP·DLLP를 싣는 몫이라 8 × 242/256 = 7.563GB/s가 나오고, 헤더가 FLIT 안에 이미 들어 있어서 다음 절의 계산을 그대로 옮기면 안 됩니다.
           </p>
         </div>
       </section>
@@ -81,6 +82,7 @@ export default function Rates() {
             표의 값은 링크가 비트를 나르는 속도일 뿐 응용이 받는 속도가 아닙니다. 패킷마다 헤더와 링크 계층의 덧붙임이 따라가고, 그 크기가 값 크기에 비해 작지 않기 때문입니다. 3세대 이후 패킷의 덧붙임 정확한 바이트 수는 규격 원문을 열지 못했으므로, 아래는 패킷당 24바이트(64비트 주소 헤더 16바이트에 프레이밍·일련번호·링크 CRC 합 8바이트)를 가정해 효율이 어떻게 갈리는지만 봅니다.
           </p>
         </div>
+        <RateBarsViz />
         <CalculationWalkthrough
           title="계산 장부 · 헤더를 빼면 4세대 x16은 몇 GB/s일까"
           question="최대 페이로드 크기별 효율과 4·5세대 x16의 남는 처리량을 구하고 100·200·400·800Gb/s 네트워크와 견주세요."

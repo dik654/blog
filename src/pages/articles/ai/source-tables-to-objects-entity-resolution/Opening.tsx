@@ -20,10 +20,10 @@ export default function Opening() {
             시간이 드는 까닭은 품번입니다. 같은 부품이 ERP에는 <code>P-00417</code>, 구매 시스템에는 <code>417</code>, 구매팀 엑셀에는 <code>P-417</code>로 적혀 있어서 VLOOKUP이 비어 나오고, 그때마다 손으로 고칩니다. 그렇게 해도 주에 두세 건은 놓칩니다.
           </p>
           <p className="leading-7">
-            이 표들을 온톨로지 객체로 올린다고 하면 흔히 표 하나를 객체 타입 하나로 옮기는 일로 생각합니다. 실제로는 정해야 할 것이 세 가지입니다. 무엇이 같은 것인지, 같다는 판정을 어디에 남겨 두는지, 틀린 행이 들어왔을 때 어디서 막는지입니다.
+            이 표들을 온톨로지 객체로 올린다고 하면 흔히 표 하나를 객체 타입 하나로 옮기는 일로 생각합니다. 실제로 정해야 할 것은 무엇이 같은 것인지, 같다는 판정을 어디에 남겨 두는지, 틀린 행이 들어왔을 때 어디서 막는지 셋입니다.
           </p>
           <p className="leading-7">
-            그래서 이 글은 세 장의 표를 가지고 그 세 가지를 하나씩 손으로 계산해 봅니다. 확률과 비용에 쓰는 숫자는 전부 설명하려고 정한 가정이고, 파이썬과 SQLite로 돌려 맞춰 본 값에는 &quot;실행 확인&quot;이라고 적었습니다.
+            그래서 세 장의 표를 가지고 그 세 가지를 하나씩 손으로 계산해 봅니다. 확률과 비용에 쓰는 숫자는 전부 설명하려고 정한 가정이고, 파이썬과 SQLite로 돌려 맞춰 본 값에는 &quot;실행 확인&quot;이라고 적었습니다.
           </p>
           <p className="leading-7">
             예제의 결정과 표 전체는 <Link to="/cs/ai/late-order-ontology-walkthrough">납기 지연 주문 하나로 따라가는 온톨로지</Link>에서 볼 수 있고, 개체를 어떻게 고르는지는 <Link to="/cs/ai/ontology-design-from-decisions">결정에서 거꾸로 설계하기</Link>, 정본 키와 대응표가 왜 필요한지는 <Link to="/cs/ai/ontology-identifiers-time-history">식별자·시간·이력</Link>에 있습니다. 글에서 뽑은 문장 속 이름을 짝짓는 일은 <Link to="/cs/ai/knowledge-graph-construction">Knowledge Graph 구축</Link>이 다루므로 여기서는 업무 표의 행을 맞추는 쪽만 봅니다.

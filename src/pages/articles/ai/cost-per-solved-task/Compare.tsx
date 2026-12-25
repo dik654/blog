@@ -1,6 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { COST_PER_TASK_SHORT } from "./viz/cost.shorts";
+import { COST_TAIL_SHORT } from "./viz/tail.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,7 +14,7 @@ export default function Compare() {
         <h2 className="mb-6 text-2xl font-bold">3. 손으로 따라가는 비교: 큰 모델 짧게, 작은 모델 길게</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            입력 2,000토큰에 답 500토큰인 과제를 두 모델에 맡깁니다. 값은 모두 설명용 가정입니다. 큰 모델은 출력 단가가 입력의 다섯 배이고 생각을 1,000토큰 쓰며, 작은 모델은 단가가 12.5배 싼 대신 생각을 12,000토큰 씁니다.
+            입력 2,000토큰에 답 500토큰인 과제를 두 모델에 맡긴다고 해 봅시다(값은 모두 설명용 가정입니다). 큰 모델은 출력 단가가 입력의 다섯 배이고 생각을 1,000토큰 쓰는 반면, 작은 모델은 단가가 12.5배 싼 대신 생각을 12,000토큰 씁니다.
           </p>
         </div>
         <ShortExplainer spec={COST_PER_TASK_SHORT} />
@@ -39,10 +40,10 @@ export default function Compare() {
         <h2 className="mb-6 text-2xl font-bold">4. 풀지 못한 시도도 값을 냅니다: 성공률로 나누기</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            값이 싸도 틀리면 다시 해야 합니다. 큰 모델의 성공률이 0.9이고 작은 모델이 0.7이라고 가정하면(설명용), 성공 하나당 비용은 0.0475 ÷ 0.9 = 0.0528달러 대 0.026 ÷ 0.7 = 0.0371달러라서 작은 모델이 여전히 싸지만 큰 모델 대비 비용이 55퍼센트에서 70퍼센트로 올라 격차가 좁아집니다.
+            값이 싸도 틀리면 다시 해야 합니다. 큰 모델의 성공률이 0.9이고 작은 모델이 0.7이라고 가정하면(설명용) 성공 하나당 비용은 0.0475 ÷ 0.9 = 0.0528달러 대 0.026 ÷ 0.7 = 0.0371달러입니다. 작은 모델이 여전히 싸지만 큰 모델 대비 비용이 55퍼센트에서 70퍼센트로 올라 격차가 좁아집니다.
           </p>
           <p className="leading-7">
-            이 격차는 두 가정이 조금만 움직여도 뒤집힙니다. 작은 모델의 성공률이 0.6으로 내려가면 큰 모델의 성공당 값 0.0528에 맞추는 손익분기가 (0.0528 × 0.6 − 0.001) ÷ 0.000002 − 500 = 약 14,800토큰이 되어, 성공률 0.7에서 22,750이던 여유가 10,000토큰 가까이 줄어듭니다.
+            이 격차는 두 가정이 조금만 움직여도 뒤집힙니다. 작은 모델의 성공률이 0.6으로 내려가면 큰 모델의 성공당 값 0.0528에 맞추는 손익분기가 (0.0528 × 0.6 − 0.001) ÷ 0.000002 − 500 = 약 14,840토큰입니다. 성공률 0.7에서 같은 식으로 구하면 약 17,480토큰이어서, 성공률이 0.1 내려가는 것만으로 여유가 약 2,640토큰 줄어듭니다. 앞의 22,750은 성공률로 나누기 전의 한 건 값에 맞춘 손익분기라 이 비교에 쓰지 않습니다.
           </p>
           <p className="leading-7">
             그래서 비교표에는 한 모델당 한 줄이 아니라 설정마다 한 줄이 필요합니다. 모델, 노력 단계, 성공률, 성공당 비용, 생각 토큰의 중앙값과 99번째 백분위를 같이 적어야 어느 가정이 결론을 쥐고 있는지 보입니다.
@@ -72,6 +73,7 @@ export default function Compare() {
             분포의 꼬리가 중요한 이유는 손익분기가 문턱이기 때문입니다. 평균 12,000이던 생각이 어느 요청에서 24,000으로 늘기만 해도 22,750을 넘고(가정) 그 요청은 큰 모델보다 비쌉니다. 그러니 평균 비용에 더해 상위 1퍼센트의 비용과, 출력 상한에 걸려 끊기는 비율을 같이 기록해야 합니다.
           </p>
         </div>
+        <ShortExplainer spec={COST_TAIL_SHORT} />
       </section>
     </>
   );

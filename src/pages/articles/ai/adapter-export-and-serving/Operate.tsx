@@ -42,7 +42,7 @@ export default function Operate() {
         <pre className={PRE}>{RELEASE}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            이 파일에서 눈여겨볼 곳이 둘 있습니다. 평가 항목에 어떤 모양(Q4_K_M)으로 서빙해 쟀는지를 적어 두었다는 점, 그리고 해시들이 있어서 같은 이름의 파일이 슬쩍 바뀌었는지 알 수 있다는 점입니다. 판 번호와 산출물을 묶어 보관하는 방법 자체는 <Link to="/cs/ai/model-artifact-registry">모델 레지스트리</Link>에서 다룹니다.
+            이 파일에서는 평가 항목에 어떤 모양(Q4_K_M)으로 서빙해 쟀는지 적어 둔 것과, 해시가 있어서 같은 이름의 파일이 슬쩍 바뀌었는지 알 수 있다는 것을 눈여겨봅니다. 판 번호와 산출물을 묶어 보관하는 방법 자체는 <Link to="/cs/ai/model-artifact-registry">모델 레지스트리</Link>에서 다룹니다.
           </p>
           <p className="leading-7">
             어댑터를 얹어 서빙한다면 새 판을 옆에 올리는 것이 되돌리기의 기본입니다. 이름에 판을 넣어 legal-qa-v1과 legal-qa-v2를 함께 올려 두고 요청이 부르는 이름만 바꾸면 되고, 요청의 일부만 새 판으로 보내 보는 것도 앞단 라우터나 앱에서 모델 이름을 고르는 식으로 할 수 있습니다. 엔진 안에서 비율로 나누는 기능은 이번에 연 문서에서 찾지 못했습니다.

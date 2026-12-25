@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { APPROVAL_CHAIN_SHORT } from "./viz/approval.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -83,6 +85,7 @@ export default function Permissions() {
             </tbody>
           </table>
         </div>
+        <ShortExplainer spec={APPROVAL_CHAIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             행위가 늘어난 것 아니냐고 물을 수 있습니다. 3절의 판정으로 보면 사람이 따로 판단하므로 행위도 따로입니다. 제안은 값싼 쓰기라서 에이전트에게 맡겨도 위험이 작고, 승인은 사람의 몫이며, 실행만 외부 시스템을 건드립니다. 제안하는 쪽이 에이전트이고 승인하는 쪽이 사람인 구성을 기본값으로 삼는 이유가 여기 있습니다.

@@ -36,7 +36,7 @@ export const MODEL_LICENSE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "제공",
-      title: "모델을 남에게 제공하면 조건이 달라집니다",
+      title: "남에게 제공할 때 달라지는 조건",
       subtitle: "API로 팔거나 제품에 넣어 납품하는 경우입니다",
       diagram: {
         nodes: [LICENSE, INSIDE(), GIVE],
@@ -63,7 +63,7 @@ export const MODEL_LICENSE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "파생",
-      title: "내 어댑터가 파생 모델에 드는지 정의를 읽습니다",
+      title: "내 어댑터가 파생 모델인지 가르는 정의",
       subtitle: "미세조정판과 어댑터를 파생에 넣는 곳이 있습니다",
       diagram: {
         nodes: [LICENSE, INSIDE(), GIVE, TRAIN, DERIV],

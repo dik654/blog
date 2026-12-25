@@ -45,7 +45,7 @@ export const FINETUNING_FUNNEL_SHORT: ShortExplainerSpec = {
     },
     {
       label: "개인정보",
-      title: "개인정보가 남은 채널은 통째로 뺍니다",
+      title: "개인정보가 남은 채널은 통째로 제외",
       subtitle: "검수 표본에서 잔존이 많았던 채널입니다",
       diagram: {
         nodes: [LOG(), SOLVED, PII],
@@ -96,7 +96,7 @@ export const FINETUNING_FUNNEL_SHORT: ShortExplainerSpec = {
     },
     {
       label: "층화",
-      title: "남은 것에서 의도별로 3,000건을 뽑습니다",
+      title: "남은 것에서 의도별로 3,000건 뽑기",
       subtitle: "의도 6종이 고르게 들어가게 뽑습니다",
       diagram: {
         nodes: [LOG(), SOLVED, PII, DEDUP, EVAL, STRAT],

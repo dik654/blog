@@ -37,7 +37,7 @@ export const TOKEN_ROW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "다국어",
-      title: "다국어 어휘는 글자 하나에 토큰 하나쯤입니다",
+      title: "다국어 어휘는 글자 하나에 토큰 하나쯤",
       subtitle: "용어를 통째로 알지는 못합니다",
       diagram: {
         nodes: [WORD, GPT("base"), QW()],
@@ -65,7 +65,7 @@ export const TOKEN_ROW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "임베딩 표",
-      title: "토큰 하나마다 임베딩 표의 줄 하나가 있습니다",
+      title: "토큰 하나에 임베딩 표의 줄 하나",
       subtitle: "번호가 곧 줄 번호입니다",
       diagram: {
         nodes: [WORD, GPT("base"), QW("base"), KO("base"), TAB("accent")],
@@ -93,7 +93,7 @@ export const TOKEN_ROW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "채우기",
-      title: "빈 줄은 기존 줄의 평균으로 채우고 그 줄만 학습합니다",
+      title: "빈 줄은 기존 줄의 평균으로 채우고 그 줄만 학습",
       subtitle: "얼린 모델에서는 이 줄도 얼어 있으면 안 됩니다",
       diagram: {
         nodes: [WORD, GPT("base"), QW("base"), KO("base"), TAB("base"), NEW("base"), INIT],

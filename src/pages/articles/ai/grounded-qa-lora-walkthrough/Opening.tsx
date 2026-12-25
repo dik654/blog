@@ -15,7 +15,7 @@ export default function Opening() {
             법 D의 신고 기한을 묻는 질문에 검색이 조문 조각 셋을 찾아 붙여 줬다고 해 봅시다(설명용으로 만든 가상 사례입니다). 모델은 조각 안의 기간을 읽어 제대로 답하는데, 거기에 조각에 없는 예외를 아는 듯 덧붙이고, 그 말이 어느 조문에서 왔는지는 끝내 밝히지 않습니다.
           </p>
           <p className="leading-7">
-            고치고 싶은 것은 지식이 아니라 이 버릇입니다. 지식은 검색이 매번 넣어 주니, 학습으로는 근거 안에서만 답하고 조문 번호를 밝히고 근거에 없으면 없다고 말하는 태도만 가르치면 됩니다. 20~40억 매개변수급 공개 모델에 LoRA로 그 태도를 입히는 과제 하나를 자료 1,300건에서 합격 판정까지 따라가 보겠습니다. 학습으로 고칠지 말지를 정하는 일은 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>에서 끝났다고 보고 시작합니다.
+            고치고 싶은 것은 지식이 아니라 이 버릇입니다. 지식은 검색이 매번 넣어 주니 학습으로는 근거 안에서만 답하고, 조문 번호를 밝히고, 근거에 없으면 없다고 말하는 태도만 가르치면 됩니다. 20~40억 매개변수급 공개 모델에 LoRA로 그 태도를 입히는 과제 하나를 자료 1,300건에서 합격 판정까지 따라가 보겠습니다. 학습으로 고칠지 말지를 정하는 일은 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>에서 끝났다고 보고 시작합니다.
           </p>
           <p className="leading-7">
             각 절차의 원리는 이미 따로 있어서 여기서는 되풀이하지 않고, 이 과제에서 값이 얼마였는지만 적습니다. 자료를 어디서 몇 건 모으는지는 <Link to="/cs/ai/finetuning-data-sourcing">학습 자료 모으기 ①</Link>, 큰 모델로 만들어 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">②</Link>, 중복·누출·분포 검사는 <Link to="/cs/ai/training-data-quality-gates">③</Link>, 파일 한 줄과 손실이 걸리는 자리는 <Link to="/cs/ai/chat-format-and-loss-masking">④</Link>에 있습니다. 실행은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>가, 판정은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>가 맡습니다.
@@ -27,7 +27,7 @@ export default function Opening() {
         <ShortExplainer spec={GROUNDED_QA_FUNNEL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 볼 곳은 두 군데입니다. 법률 하나를 통째로 시험에 빼 두었으니 학습 자료에는 그 법의 이웃 조문이 섞이지 않고, 1,800건이 1,300건으로 줄어드는 길목마다 버린 이유가 있습니다. 그 이유를 값으로 하나씩 보겠습니다.
+            그림에서 눈여겨볼 곳은 두 군데로, 법률 하나를 통째로 시험에 빼 두었으니 학습 자료에 그 법의 이웃 조문이 섞이지 않는다는 점과, 1,800건이 1,300건으로 줄어드는 길목마다 버린 이유가 있다는 점입니다. 그 이유를 값으로 하나씩 보겠습니다.
           </p>
         </div>
         <ContentBoundary article="grounded-qa-lora-walkthrough" />

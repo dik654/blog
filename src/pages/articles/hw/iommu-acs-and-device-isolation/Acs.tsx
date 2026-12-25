@@ -1,6 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { IOMMU_GROUPS_SHORT } from "./viz/groups.shorts";
+import { IOMMU_BARE_VS_VM_SHORT } from "./viz/vm.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -76,11 +77,11 @@ export default function Acs() {
           <p className="leading-7">
             이제 처음의 두 문장이 함께 맞는 이유가 보입니다. 혼자 쓰는 베어메탈 서버는 장치를 믿는 대신 지름길이 필요하니 IOMMU를 끄거나 통과로 두고 ACS도 문서가 말하는 대로 확인합니다. 가상 머신을 받는 서버는 게스트마다 장치를 따로 떼어 줘야 해서 IOMMU와 ACS가 필수이고, NCCL 문서의 표현대로 가상 머신은 ACS가 있어야 동작하므로 ACS를 끄는 것은 선택지가 아닙니다.
           </p>
+        </div>
+        <ShortExplainer spec={IOMMU_BARE_VS_VM_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
-            가상 머신 안에서도 빠르게 쓰려면 어떻게 할까요? NCCL 문서는 네트워크 어댑터에서 ATS(Address Translation Services)를 켜라고 합니다.
-          </p>
-          <p className="leading-7">
-            ATS는 장치가 IOMMU에게 변환을 미리 물어 자기 쪽에 적어 두는 기능이라는 것이 일반적인 설명이고, 그러면 장치가 이미 변환된 주소로 패킷을 내서 스위치가 꺾어 줄 수 있다는 것이 문서의 취지로 읽히지만 두 연결은 문서가 한 문장으로 이어 주지 않아서 이 글의 해석입니다. 규격의 ATS 세부는 확인하지 못했습니다.
+            가상 머신 안에서도 빠르게 쓰려면 어떻게 할까요? NCCL 문서는 네트워크 어댑터에서 ATS(Address Translation Services)를 켜라고 합니다. ATS는 장치가 IOMMU에게 변환을 미리 물어 자기 쪽에 적어 두는 기능이라는 것이 일반적인 설명이고, 그러면 장치가 이미 변환된 주소로 패킷을 내서 스위치가 꺾어 줄 수 있다는 것이 문서의 취지로 읽히지만 두 연결은 문서가 한 문장으로 이어 주지 않아서 이 글의 해석입니다. 규격의 ATS 세부는 확인하지 못했습니다.
           </p>
           <p className="leading-7">
             정리하면 선택은 이렇습니다. 여러 임차인을 받으면 가상화 쪽 규칙을 따르고, 단독 임차인이 직접 쓰는 서버라면 격리를 얼마나 내줄지를 운영 정책으로 정합니다. 어느 쪽이든 지금 상태를 정확히 아는 것이 먼저이므로, 마지막으로 확인하는 곳을 모읍니다.

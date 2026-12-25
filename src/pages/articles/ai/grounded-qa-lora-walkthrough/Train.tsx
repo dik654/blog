@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { GROUNDED_QA_SLICES_SHORT } from "./viz/slices.shorts";
 import { PRE, PROSE, RefTable } from "./ui";
+import MemoryBarsViz from "./viz/MemoryBarsViz";
 
 const CONFIG = `# 설정 조각 — 실행해 보지 않았다. 이름과 기본값은 2026-12-25의 TRL 1.20.0·PEFT 0.22.0 문서 기준
 import torch
@@ -37,7 +38,7 @@ export default function Train() {
         <h2 className="mb-6 text-2xl font-bold">6. 4비트 기반에 LoRA를 얹어 246스텝</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            도구는 기준 조합인 transformers, PEFT, TRL로 잡습니다. 자료가 문자열이 되는 과정과 손실이 걸리는 자리를 직접 볼 수 있어서입니다. 아래가 이 과제의 설정 전체이고 판을 적어 둔 것은 옵션 이름과 기본값이 판마다 달라지기 때문인데, 실행해 보지는 못했으니 처음 돌릴 때 나오는 오류 메시지를 문서와 대조해 보세요.
+            도구는 기준 조합인 transformers, PEFT, TRL로 잡습니다. 자료가 문자열이 되는 과정과 손실이 걸리는 자리를 직접 볼 수 있어서입니다. 아래가 이 과제의 설정 전체인데, 옵션 이름과 기본값이 판마다 달라서 판을 적어 두었고 실행은 해 보지 못했으니, 처음 돌릴 때 나오는 오류 메시지를 문서와 대조해 보세요.
           </p>
         </div>
         <pre className={PRE}>{CONFIG}</pre>
@@ -48,7 +49,7 @@ export default function Train() {
             gradient_checkpointing은 SFTConfig 기본값이 켜짐이라 따로 쓰지 않았고, 답에만 손실을 거는 assistant_only_loss는 기본이 꺼짐이라 직접 켰습니다. 도구 선택과 실패를 읽는 법은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>에, LoRA의 원리는 <Link to="/cs/ai/lora-finetuning">LoRA·QLoRA</Link>에 있습니다.
           </p>
           <p className="leading-7">
-            스텝 수부터 셉니다. 한 번에 올리는 배치가 4건이고 네 번 모아서 갱신하니 갱신 하나가 16건이고, 1,300 ÷ 16 = 81.25를 올려 에폭당 82스텝, 3에폭이면 246스텝입니다. 예열 12스텝이 그 5% 안팎이고 20스텝마다 재는 검증이 열두 번 나옵니다.
+            스텝 수부터 셉니다. 한 번에 4건을 올려 네 번 모은 뒤 갱신하므로 갱신 하나가 16건이고, 1,300 ÷ 16 = 81.25를 올려 에폭당 82스텝, 3에폭이면 246스텝입니다. 예열 12스텝은 그 5% 안팎이고, 20스텝마다 재는 검증은 열두 번 나옵니다.
           </p>
           <p className="leading-7">
             메모리는 덩어리로 나눠 견적합니다. 실제 모델을 모르므로 구조를 가정했는데(36층, 은닉 2,560, 질의 투영 출력 4,096, 키·값 1,024, MLP 폭 9,728, 어휘 15만), 실제 값을 넣어 같은 식을 다시 풀면 됩니다.
@@ -63,15 +64,16 @@ export default function Train() {
             { label: "LoRA 매개변수 수", expression: "16 × [(2,560+4,096) + 2×(2,560+1,024) + (4,096+2,560) + 3×(2,560+9,728)] × 36층", result: "33,030,144", reason: "선형층 하나의 LoRA는 r × (입력 + 출력)이고 층당 917,504개에 36층을 곱합니다." },
             { label: "어댑터 장부", expression: "33.03M × (4 + 4 + 8)바이트", result: "약 0.53GB", reason: "가중치 4, 기울기 4, Adam 상태 둘 8바이트입니다." },
             { label: "층 입력 보관", expression: "4 × 1,400 × 2,560 × 2바이트 × 36층", result: "약 1.03GB", reason: "체크포인팅을 켜면 층마다 입력만 남기고 나머지는 역전파 때 다시 계산합니다." },
-            { label: "로짓", expression: "4 × 1,400 × 150,000 × 2바이트", result: "약 1.68GB", reason: "어휘가 크면 마지막 출력이 가중치 다음으로 큽니다. 32비트로 올려 계산하면 두 배가 더 듭니다." },
+            { label: "로짓", expression: "4 × 1,400 × 150,000 × 2바이트", result: "약 1.68GB", reason: "어휘가 크면 마지막 출력이 가중치 다음으로 큽니다. 32비트로 올려 계산하면 그 사본이 두 배 크기인 약 3.36GB만큼 더 듭니다." },
             { label: "합", expression: "2.07 + 0.53 + 1.03 + 1.68", result: "약 5.3GB(로짓을 32비트로 올리면 약 8.7GB)", reason: "여기에 계산 작업 공간이 더해지므로 24GB 안에 들어올 것으로 보지만 한 스텝 돌려 최대 사용량을 재야 합니다." },
           ]}
           conclusion="가정한 구조에서 가중치와 어댑터는 3GB가 안 되고, 길이와 어휘가 만드는 활성값과 로짓이 나머지를 정합니다."
           caveats={["구조 값과 어휘 크기는 가정이고 실제 모델의 수치로 바꿔 다시 풀어야 합니다.", "넘칠 때는 길이, 배치(누적을 늘려 실효 배치 유지), 체크포인팅 순으로 줄이고 대상 모듈 줄이기는 효과가 가장 작습니다."]}
         />
+        <MemoryBarsViz />
         <div className={PROSE}>
           <p className="leading-7">
-            시간도 식으로만 어림합니다. 한 에폭의 토큰이 1,300 × 650 = 845,000이니 3에폭이면 약 253만이고, 체크포인팅을 켠 LoRA의 계산량을 6 × 매개변수 × 토큰으로 보면 6에 매개변수 4×10⁹을 곱하고 토큰 2.535×10⁶을 곱한 약 6.1×10¹⁶입니다. </p>
+            시간도 식으로만 어림합니다. 한 에폭의 토큰은 1,300 × 650 = 845,000이라 3에폭이면 약 253만이고, 체크포인팅을 켠 LoRA의 계산량을 6 × 매개변수 × 토큰으로 보면 6 × 4×10⁹ × 2.535×10⁶ ≈ 6.1×10¹⁶입니다.</p>
           <p className="leading-7">
             4비트를 풀어 쓰는 비용 때문에 GPU가 실제로 내는 처리량은 낮아지는데, 유효 처리량을 초당 10×10¹²에서 30×10¹²로 가정하면 약 6,100초(100분)에서 약 2,000초(34분) 사이가 됩니다. 믿을 만한 것은 한 시간 안팎이라는 자리수뿐입니다.
           </p>
@@ -88,7 +90,7 @@ export default function Train() {
         <h2 className="mb-6 text-2xl font-bold">7. 시험 200문항 채점과 판정 연습</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            채점은 기계가 하는 몫과 사람이 읽는 몫으로 나눕니다. 인용 일치는 답의 괄호에서 법령명과 조 번호를 뽑아 정답 조각과 견주고, 없다고 답했는지는 고정 문장으로 시작하는지로 세며, 근거에 없는 내용을 지어냈는지는 규칙으로 못 재니 사람이 50건을 읽습니다. 채점 절차 일반은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>에 있습니다.
+            채점은 기계가 하는 몫과 사람이 읽는 몫으로 나눕니다. 인용 일치는 답의 괄호에서 법령명과 조 번호를 뽑아 정답 조각과 견주고, 없다고 답했는지는 고정 문장으로 시작하는지로 셉니다. 근거에 없는 내용을 지어냈는지는 규칙으로 잴 수 없으니 사람이 50건을 읽습니다. 채점 절차 일반은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>에 있습니다.
           </p>
           <p className="leading-7">
             건수가 작으면 점수에 불확실성이 따라붙습니다. 168문항에서 90%의 95% 신뢰구간 반폭은 1.96 × √(0.9 × 0.1 ÷ 168) = 약 4.5점이고, 32문항에서 85%의 반폭은 약 12.4점이나 됩니다. 경계에 걸린 점수를 합격이라 단정하지 말고 경계로 표시해 문항이나 표본을 늘려야 하는 까닭입니다.

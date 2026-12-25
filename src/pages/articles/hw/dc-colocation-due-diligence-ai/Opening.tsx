@@ -21,7 +21,7 @@ export default function Opening() {
             한 사업자가 공개한 하남 센터의 자산 소개에는 수전용량 40MW, 목표 IT 부하 25.44MW, 연면적 41,919㎡, 서버랙 2,800개, 준공 2023년 11월 28일이 나란히 적혀 있습니다(사업자 자료이고 2026년 12월 25일에 열어 확인했습니다). 같은 센터를 40MW로도 부를 수 있고 25.44MW로도 부를 수 있다는 뜻입니다.
           </p>
           <p className="leading-7">
-            이 글은 그런 소개서를 받았을 때 계약 전에 되물을 것을 순서대로 모았습니다. 전기가 들어오는지(2절), 랙 한 대에 몇 kW까지 주는지(3절), 바닥과 수냉과 등급과 회선은 어떤지(4~7절)를 묻고, 마지막에 점검표 한 장으로 줄입니다. 바닥의 구조는 <Link to="/cs/gpu/dc-floor-load-structure">바닥 하중과 구조</Link>, 수냉이 건물에 요구하는 것은 <Link to="/cs/gpu/dc-liquid-cooling-building-retrofit">수냉과 건물 개조</Link>, 전기를 받는 심사는 <Link to="/cs/gpu/dc-grid-impact-assessment-korea">전력계통영향평가</Link> 글에서 풀었으므로 여기서는 그 결과를 어떻게 묻는지만 다룹니다.
+            그런 소개서를 받았을 때 계약 전에 되물을 것을 순서대로 짚어 봅니다. 전기가 들어오는지(2절), 랙 한 대에 몇 kW까지 주는지(3절), 바닥과 수냉과 등급과 회선은 어떤지(4~7절)를 묻고, 마지막에 점검표 한 장으로 줄입니다. 바닥의 구조는 <Link to="/cs/gpu/dc-floor-load-structure">바닥 하중과 구조</Link>, 수냉이 건물에 요구하는 것은 <Link to="/cs/gpu/dc-liquid-cooling-building-retrofit">수냉과 건물 개조</Link>, 전기를 받는 심사는 <Link to="/cs/gpu/dc-grid-impact-assessment-korea">전력계통영향평가</Link> 글에서 풀었으므로 여기서는 그 결과를 어떻게 묻는지만 다룹니다.
           </p>
         </div>
         <ShortExplainer spec={MW_THREE_NUMBERS_SHORT} />

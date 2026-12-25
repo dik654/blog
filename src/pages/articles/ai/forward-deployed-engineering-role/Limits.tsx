@@ -7,7 +7,7 @@ const PROSE =
 const SOURCES = [
   { label: "Palantir 채용 게시판 원문 데이터(공고 315건, 팀 분류 Dev·Delta·Echo)", href: "https://api.lever.co/v0/postings/palantir?mode=json", note: "팀별 공고 수 직접 집계, Forward Deployed AI Engineer 본문" },
   { label: "OpenAI 채용 게시판 원문 데이터(Forward Deployed Engineer 더블린)", href: "https://api.ashbyhq.com/posting-api/job-board/openai", note: "2026-11-23 게시, 책임과 성공 척도 문구" },
-  { label: "Anthropic 채용 페이지(Forward Deployed Engineer)", href: "https://job-boards.greenhouse.io/anthropic/jobs/5302966008", note: "책임 목록과 출장 비율" },
+  { label: "Anthropic 채용 페이지(Forward Deployed Engineer)", href: "https://job-boards.greenhouse.io/anthropic/jobs/5302966008", note: "책임 목록" },
   { label: "나빌 쿠레시, Reflections on Palantir (2024-10)", href: "https://nabeelqu.co/reflections-on-palantir", note: "본 사이트는 접속 확인 화면이 떠서 보관 사본으로 읽음. 한 사람의 경험" },
   { label: "맥그루 대담(2025-09, 제3자가 올린 받아쓰기 대본)", href: "https://rosetta.to/u/ycombinator/the-fde-playbook-for-ai-startups-with-bob-mcgrew", note: "자동 받아쓰기라 고유명사 오인식이 있음. 자갈길 비유, 에코·델타, 온톨로지 설명" },
   { label: "비누 가네시 강연 요약(AI Engineer)", href: "https://ai.engineer/talks/1OMHGsUZiqA-forward-deployed-engineering-is-done-kepler", note: "강연 영상이 아니라 요약 페이지. 47쪽 요구서와 슬랙 알림 일화" },

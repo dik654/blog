@@ -37,7 +37,7 @@ export const SYNTHETIC_DOCQA_SHORT: ShortExplainerSpec = {
     },
     {
       label: "후보",
-      title: "후보 질문이 5,400개 쌓입니다",
+      title: "쌓이는 후보 질문 5,400개",
       subtitle: "1,800 × 3입니다",
       diagram: {
         nodes: [DOC, BIG, Q],
@@ -65,7 +65,7 @@ export const SYNTHETIC_DOCQA_SHORT: ShortExplainerSpec = {
     },
     {
       label: "답",
-      title: "남은 질문에 답을 만들고 인용을 대조합니다",
+      title: "답 만들기와 인용 대조",
       subtitle: "답에 적은 근거 문장이 조각에 실제로 있어야 합니다",
       diagram: {
         nodes: [DOC, BIG, Q, SEARCH, ANS, CHECK],
@@ -106,7 +106,7 @@ export const SYNTHETIC_DOCQA_SHORT: ShortExplainerSpec = {
     },
     {
       label: "쌓기",
-      title: "통과분은 실제 자료를 바꾸지 않고 위에 쌓습니다",
+      title: "통과분은 실제 자료 위에 쌓기",
       subtitle: "합성은 실제 자료를 대신하지 않습니다",
       diagram: {
         nodes: [DOC, BIG, Q, SEARCH, ANS, CHECK, HUMAN, STACK],

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { KEY_HANGS_SHORT } from "./viz/key.shorts";
+import { ROW_NUMBER_KEY_SHORT } from "./viz/rowshift.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -20,8 +21,11 @@ export default function Keys() {
           <p className="leading-7">
             원인은 키입니다. 객체의 키를 파일의 행 번호로 만들었는데, 그 사이 SO-1041/1이 새로 들어와 정렬 순서가 한 칸씩 밀렸습니다. 어제 2번이던 행이 오늘은 3번이고, 편집은 여전히 2번에 붙어 있으니 엉뚱한 행이 받아 갑니다(실행 확인).
           </p>
+        </div>
+        <ShortExplainer spec={ROW_NUMBER_KEY_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
-            그래서 이 글은 식별자에서 시작해서 값에 붙는 단위, 시간 두 축, 이력을 두는 자리, 오늘 날짜에 기대는 값까지 차례로 정합니다. 앞에서 정한 정본 키는 <Link to="/cs/ai/source-tables-to-objects-entity-resolution">표 세 장을 객체로 올리는 글</Link>에서 개체 해소의 결과를 쌓는 자리가 되고, 어떤 개체를 만들지는 <Link to="/cs/ai/ontology-design-from-decisions">결정에서 거꾸로 설계하기</Link>에서 정합니다.
+            그래서 식별자에서 시작해 값에 붙는 단위, 시간 두 축, 이력을 두는 자리, 오늘 날짜에 기대는 값까지 차례로 정해 봅니다. 앞에서 정한 정본 키는 <Link to="/cs/ai/source-tables-to-objects-entity-resolution">표 세 장을 객체로 올리는 글</Link>에서 개체 해소의 결과를 쌓는 자리가 되고, 어떤 개체를 만들지는 <Link to="/cs/ai/ontology-design-from-decisions">결정에서 거꾸로 설계하기</Link>에서 정합니다.
           </p>
           <p className="leading-7">
             쓰는 숫자는 <Link to="/cs/ai/late-order-ontology-walkthrough">예제 허브</Link>와 같습니다. 약속 납기 1월 15일, 발주 7731의 입고 예정 1월 28일, 마루씰 7일·18,500원 같은 값이고, 이 글이 더한 가정은 그때마다 가정이라 적었습니다.
@@ -43,7 +47,7 @@ export default function Keys() {
             Foundry 문서가 이를 뒷받침합니다. 편집과 원천 값의 충돌은 기본 키 값이 같은 객체마다 따로 풀리고, 기본 키 변경은 스키마 변경 중 파괴적인 것으로 분류되며 기본 키 속성에는 이주 지침을 적용할 수 없다고 적습니다(두 문서 모두 2026-12-25 확인). 링크와 행위 기록이 키에 매달린다는 설명은 이 글의 해석이고, 문서에서 그 문장을 확인한 것은 아닙니다.
           </p>
           <p className="leading-7">
-            그래서 기본 키는 세 조건을 만족해야 합니다. 같은 입력이면 항상 같은 값이 나오는 것(결정적), 한 번 정하면 바뀌지 않는 것, 개체마다 하나뿐인 것입니다. 행 번호, 실행할 때마다 새로 만드는 무작위 UUID, 실행 시각이 섞인 해시는 첫째 조건에서 걸립니다.
+            그래서 기본 키는 같은 입력이면 항상 같은 값이 나오고(결정적), 한 번 정하면 바뀌지 않고, 개체마다 하나뿐이어야 합니다. 행 번호, 실행할 때마다 새로 만드는 무작위 UUID, 실행 시각이 섞인 해시는 첫째 조건에서 걸립니다.
           </p>
           <p className="leading-7">
             사람이 눈으로 보는 이름은 기본 키와 따로 둡니다. 화면 제목에 쓰는 이름은 바뀔 수 있고 기본 키는 바뀌면 안 되므로, 둘을 같은 열로 두면 이름을 고칠 때마다 키가 흔들립니다.

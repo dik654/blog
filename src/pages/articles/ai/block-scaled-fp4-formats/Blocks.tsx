@@ -1,4 +1,6 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FP4_FORMAT_PARTS_SHORT } from "./viz/names.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -65,7 +67,7 @@ export default function Blocks() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            이 차이가 어디서 나는지 보면 배율이 가질 수 있는 값의 촘촘함입니다. 2의 거듭제곱 배율은 …, 0.03125, 0.0625, 0.125, …처럼 두 배씩 건너뛰어서, 최댓값을 배율로 나눈 값이 눈금 위 4 이상 8 미만 어딘가에 놓입니다. 4.8처럼 6 아래이면 최댓값이 눈금의 끝에 못 미쳐 거칠게 반올림되고, 7처럼 6을 넘으면 사양의 규칙대로 6으로 잘립니다.
+            차이는 배율이 고를 수 있는 값이 얼마나 촘촘한가에서 나옵니다. 2의 거듭제곱 배율은 …, 0.03125, 0.0625, 0.125, …처럼 두 배씩 건너뛰어서, 최댓값을 배율로 나눈 값이 눈금 위 4 이상 8 미만 어딘가에 놓입니다. 4.8처럼 6 아래이면 최댓값이 눈금의 끝에 못 미쳐 거칠게 반올림되고, 7처럼 6을 넘으면 사양의 규칙대로 6으로 잘립니다.
           </p>
           <p className="leading-7">
             8비트 부동소수 배율은 가수 3비트가 있어서 두 배 사이를 여덟 칸으로 나누므로 최댓값을 눈금의 끝 6에 훨씬 가깝게 맞춥니다. 그 대가는 배율을 담는 그릇에 있습니다. 지수만 있는 8비트(E8M0)는 아주 넓은 크기 범위를 덮지만, 지수가 4비트뿐인 E4M3는 담을 수 있는 크기 범위가 훨씬 좁습니다. 이 좁은 범위를 메우는 장치가 뒤에 나오는 텐서 단위 배율이며, 다음 절에서 배율 저장 비용이 값당 비트로 얼마인지 셉니다.
@@ -80,8 +82,8 @@ export default function Blocks() {
             배율도 비트이니 값당 비트는 4에 배율 비트를 값의 개수로 나눈 만큼을 더한 값입니다. OCP 사양은 블록 하나가 배율 w비트에 원소 k개 × d비트를 더한 크기라고 적고, 배율을 원소와 같은 줄에 두든 따로 두든 배치는 정하지 않습니다. 표준 MX는 8 + 32 × 4 = 136비트를 값 32개가 나누므로 4.25비트이고, NVFP4는 8 + 16 × 4 = 72비트를 16개가 나누므로 4.5비트입니다.
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-base">
+        <div className="my-6">
+          <table className="w-full border-collapse text-sm sm:text-base">
             <thead>
               <tr className="border-b text-left">
                 <th className="py-2 pr-3">형식</th>
@@ -132,7 +134,7 @@ export default function Blocks() {
         <h2 className="mb-6 text-2xl font-bold">5. 이름 붙이기: 블록, 배율, 표준 형식과 제조사 형식</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            OCP(Open Compute Project)의 마이크로스케일링 사양 1.0(2023년 9월)은 AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm이 공동으로 낸 문서이고, 이 형식을 세 부품의 조합으로 정의합니다. 배율의 자료형, 블록 안 원소의 자료형, 블록 크기입니다. 원소와 배율의 자료형은 서로 독립이라 같은 구조에 INT8이나 FP8을 넣을 수도 있습니다.
+            OCP(Open Compute Project)의 마이크로스케일링 사양 1.0(2023년 9월)은 AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm이 공동으로 낸 문서이고, 이 형식을 배율의 자료형, 블록 안 원소의 자료형, 블록 크기 세 부품의 조합으로 정의합니다. 원소와 배율의 자료형은 서로 독립이라 같은 구조에 INT8이나 FP8을 넣을 수도 있습니다.
           </p>
           <p className="leading-7">
             배율 자료형 E8M0는 지수만 있는 8비트로, 32비트 부동소수의 편향 지수와 같은 표현이고 무한대는 없으며 NaN 부호 하나만 예약합니다. 배율이 NaN이면 블록의 모든 값이 NaN입니다. 원소 쪽 4비트 형식은 부분 정규수(0에 가까운 아주 작은 수)를 지원하고 무한대와 NaN 부호가 없습니다.
@@ -141,14 +143,15 @@ export default function Blocks() {
             변환 규칙도 사양에 있습니다. 반올림은 가장 가까운 짝수(roundTiesToEven)를 반드시 지원해야 하고, 눈금 끝을 넘는 값은 최대 크기로 잘라(saturate) 부호를 유지합니다. 3절의 ② 규칙은 사양이 "최소한 지원해야 하는 의미"로 적은 알고리즘이고, 다른 알고리즘을 쓰는 것도 허용합니다.
           </p>
           <p className="leading-7">
-            이 틀 위에서 두 이름이 갈립니다. MXFP4는 원소 E2M1, 배율 E8M0, 블록 32개입니다(마이크로스케일링 논문의 표).
+            이 틀 위에서 두 이름이 갈립니다. MXFP4는 원소 E2M1, 배율 E8M0, 블록 32개로 짜였습니다(마이크로스케일링 논문의 표).
           </p>
           <p className="leading-7">
-            NVFP4는 NVIDIA가 설계한 형식으로 원소 E2M1에 블록 16개, 블록 배율은 8비트 부동소수(E4M3)이고 텐서 전체에 32비트 부동소수 배율을 하나 더 둡니다. 텐서 배율이 필요한 이유는 E4M3가 담을 수 있는 크기가 448 근처에서 끝나 블록 배율만으로는 텐서마다 다른 크기 범위를 감당하기 어렵기 때문으로 읽을 수 있습니다(소개 글은 두 겹이라고만 적습니다).
+            NVFP4는 NVIDIA가 설계한 형식으로 원소는 같은 E2M1이지만 블록이 16개이고 블록 배율이 8비트 부동소수(E4M3)이며, 텐서 전체에 32비트 부동소수 배율을 하나 더 둡니다. 텐서 배율이 필요한 이유는 E4M3가 담을 수 있는 크기가 448 근처에서 끝나 블록 배율만으로는 텐서마다 다른 크기 범위를 감당하기 어렵기 때문으로 읽을 수 있습니다(소개 글은 두 겹이라고만 적습니다).
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-base">
+        <ShortExplainer spec={FP4_FORMAT_PARTS_SHORT} />
+        <div className="my-6">
+          <table className="w-full border-collapse text-sm sm:text-base">
             <thead>
               <tr className="border-b text-left">
                 <th className="py-2 pr-3">구분</th>

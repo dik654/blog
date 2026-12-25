@@ -40,7 +40,7 @@ export default function Opening() {
         <h2 className="mb-6 text-2xl font-bold">2. 행위의 부품: 입력, 제출 기준, 변경, 부작용, 로그</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            행위를 설계할 때는 다섯 가지를 차례로 물어봅니다. 누가 제출하는가, 객체가 어떤 상태일 때인가, 무엇이 바뀌는가, 원 시스템에는 어떻게 돌아가는가, 무엇이 남는가입니다. 다온부품유통의 대체 발주 지시는 이렇게 답이 나옵니다.
+            행위를 설계할 때는 누가 제출하는가, 객체가 어떤 상태일 때인가, 무엇이 바뀌는가, 원 시스템에는 어떻게 돌아가는가, 무엇이 남는가를 차례로 물어봅니다. 다온부품유통의 대체 발주 지시는 아래처럼 답이 나옵니다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">

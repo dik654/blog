@@ -2,6 +2,8 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { BAR_SIZING_SHORT } from "./viz/bar.shorts";
 import { GPU_WINDOW_SHORT } from "./viz/window.shorts";
+import { MMIO_POSTED_SHORT } from "./viz/mmio.shorts";
+import { RESIZABLE_BITMAP_SHORT } from "./viz/resize.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -72,14 +74,14 @@ export default function Window() {
         <h2 className="mb-6 text-2xl font-bold">4. 메모리처럼 읽고 쓰지만 메모리가 아니다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            창에 주소가 배정되면 CPU는 그 범위를 가상 주소에 매핑해 읽고 쓰는데, 이것이 MMIO(Memory-Mapped I/O)입니다.
-          </p>
-          <p className="leading-7">
-            닿는 곳은 RAM이 아니라 장치의 레지스터나 장치가 내놓은 메모리라서 평범한 메모리처럼 다루면 깨집니다. 커널 문서는 ioremap()으로 얻은 주소를 이식 가능한 코드에서는 가상 주소로 바로 쓰지 말고 readl·writel 같은 도우미로만 접근하라고 하고, memset이나 memcpy는 순서를 보장하지 않으니 쓰지 말라고 합니다.
+            창에 주소가 배정되면 CPU는 그 범위를 가상 주소에 매핑해 읽고 쓰는데, 이것이 MMIO(Memory-Mapped I/O)입니다. 닿는 곳은 RAM이 아니라 장치의 레지스터나 장치가 내놓은 메모리라서 평범한 메모리처럼 다루면 깨집니다. 커널 문서는 ioremap()으로 얻은 주소를 이식 가능한 코드에서는 가상 주소로 바로 쓰지 말고 readl·writel 같은 도우미로만 접근하라고 하고, memset이나 memcpy는 순서를 보장하지 않으니 쓰지 말라고 합니다.
           </p>
           <p className="leading-7">
             또 다른 차이는 쓰기가 게시된다(posted)는 점입니다. 같은 문서가 PCI에서는 ioremap 매핑에 한 쓰기가 게시되므로 쓰기가 반영됐는지 알려면 같은 장치에서 읽기를 한 번 해 봐야 한다고 적는데, 앞 글에서 본 대로 쓰기 패킷에는 완료 응답이 없기 때문입니다.
           </p>
+        </div>
+        <ShortExplainer spec={MMIO_POSTED_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             이 구조가 가장 흔하게 쓰이는 곳이 도어벨입니다. 큐에 일을 적어 둔 뒤 장치 레지스터 한 칸에 숫자를 쓰는 것이 초인종이고, NVMe와 RDMA NIC, GPU의 명령 제출이 같은 모양이라 다음 글들이 이 한 번의 쓰기를 따로 뜯어봅니다.
           </p>
@@ -138,10 +140,13 @@ export default function Window() {
             창 크기는 원래 장치가 정해 둔 고정값이지만 Resizable BAR 기능이 있는 장치는 지원하는 크기의 목록을 내놓고, 운영체제가 그 가운데 하나를 골라 키울 수 있습니다.
           </p>
           <p className="leading-7">
-            리눅스는 이를 resourceN_resize 파일로 보여 주는데, sysfs 문서(2022년 9월 항목)의 예에서 resource1_resize를 읽으면 00000000000001c0이 나오고 이 값은 지원 크기의 비트맵으로 비트 0이 1MB, 비트 1이 2MB, 비트 2가 4MB 하는 식이라 그 장치는 64MB, 128MB, 256MB를 지원한다고 합니다.
+            리눅스는 이를 resourceN_resize 파일로 보여 줍니다. sysfs 문서(2022년 9월 항목)의 예에서는 resource1_resize를 읽으면 00000000000001c0이 나오는데, 이 값이 지원 크기의 비트맵이라 비트 0은 1MB, 비트 1은 2MB, 비트 2는 4MB 하는 식으로 읽습니다. 그렇게 읽으면 그 장치는 64MB, 128MB, 256MB를 지원한다는 것이 문서의 설명입니다.
           </p>
+        </div>
+        <ShortExplainer spec={RESIZABLE_BITMAP_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
-            손으로 읽어 보면 0x1c0은 이진수로 1 1100 0000이고 켜진 비트가 6, 7, 8번이니 1MB × 2의 6제곱 = 64MB, 128MB, 256MB로 문서와 맞습니다. NVIDIA 오픈 커널 모듈에도 이 기능을 다루는 코드와 켜고 끄는 설정이 있다고 앞선 조사가 기록했지만 이번에 소스를 다시 열지 않아 이름은 적지 않고, 큰 창을 놓을 주소 공간을 펌웨어가 내줘야 키울 수 있다는 흔한 설명도 원문으로 확인하지 못해 사실로 적지 않습니다.
+            손으로 읽어 보면 0x1c0은 이진수로 1 1100 0000이고 켜진 비트가 6, 7, 8번이니 1MB × 2의 6제곱 = 64MB, 128MB, 256MB로 문서와 맞습니다. NVIDIA 오픈 커널 모듈에도 이 기능을 다루는 코드와 켜고 끄는 설정이 있다고 앞선 조사가 기록했지만 이번에 소스를 다시 열지 않아 이름은 적지 않습니다. 큰 창을 놓을 주소 공간을 펌웨어가 내줘야 키울 수 있다는 흔한 설명도 원문으로 확인하지 못해 사실로 적지 않습니다.
           </p>
         </div>
       </section>

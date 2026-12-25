@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import CurveGainViz from "./viz/CurveGainViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -127,6 +128,7 @@ PY
           conclusion="곡선은 휘었지만 마지막 3점은 평가셋의 흔들림 안에 있습니다. 같은 종류를 더 모으기 전에 평가셋을 키우거나, 약한 유형을 채우는 쪽을 먼저 검토합니다."
           caveats={["정규 근사는 표본이 작고 정답률이 극단에 가까울수록 거칠어집니다. 같은 문제로 두 모델을 짝지어 비교하면 흔들림이 줄어드는데, 이는 평가 글의 몫입니다."]}
         />
+        <CurveGainViz />
         <div className={PROSE}>
           <p className="leading-7">
             그래서 곡선의 끝부분은 점 추정만으로 단정하지 않습니다. 평가셋을 늘리는 일과 짝지은 비교는 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>에서 다루고, 약한 유형은 유형별 점수를 따로 보면 찾을 수 있습니다.
@@ -168,7 +170,7 @@ PY
             평가셋 200건을 학습 자료를 다 고른 뒤에 떼면 무슨 일이 생길까요? (답: 같은 질문이 학습과 평가 양쪽에 들어가 점수가 부풀 수 있습니다, 3절)
           </p>
           <p className="leading-7">
-            유형 12가지에 5건씩 직접 쓰고 한 건에 4분이 걸리면 몇 시간일까요? (답: 12가지에 5건을 곱하고 4분을 곱한 240분, 4시간, 5절)
+            유형 12가지에 5건씩 직접 쓰고 한 건에 4분이 걸리면 몇 시간일까요? (답: 12 × 5 = 60건이고 60 × 4 = 240분이라 4시간, 5절)
           </p>
           <p className="leading-7">
             robots.txt가 어떤 경로를 막지 않았다면 그 글을 학습에 써도 될까요? (답: 아닙니다. 규격은 이 규칙이 접근 허가가 아니라고 하므로 약관과 저작권을 따로 봅니다, 4절)

@@ -18,16 +18,13 @@ export default function Opening() {
             수도를 묻는 질문과 선택지 둘의 가격을 따지는 문제를 같은 모델에 보냈다고 해 보겠습니다. 한 공급자의 문서에 실린 시험(기본 설정, 2026-12-25 확인)에서 수도 질문은 생각이 0에서 6토큰이었고, 가격 문제는 90에서 163토큰이었습니다.
           </p>
           <p className="leading-7">
-            여기서 생각이란 모델이 답을 쓰기 전에 스스로 읽으려고 먼저 적는 중간 글입니다. 따로 도는 계산기가 아니라 같은 모델이 같은 방식으로 한 토큰씩 만든 출력이라서, 길어지면 돈도 시간도 그만큼 듭니다. 그래서 얼마나 쓰게 할지가 설정 항목이 됩니다.
+            여기서 생각이란 모델이 답을 쓰기 전에 스스로 읽으려고 먼저 적는 중간 글을 말합니다. 따로 도는 계산기가 아니라 같은 모델이 같은 방식으로 한 토큰씩 만들어 내는 출력이라서, 길어지는 만큼 돈도 시간도 들고, 그래서 얼마나 쓰게 할지가 설정 항목이 됩니다.
           </p>
         </div>
         <ShortExplainer spec={THINKING_COST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 붙잡을 것은 두 가지입니다. 풀이는 답과 똑같이 청구되고 맥락 창도 차지한다는 점, 그리고 손잡이(노력 단계)는 길이의 상한이 아니라 생각하려는 성향을 바꾼다는 점입니다.
-          </p>
-          <p className="leading-7">
-            토큰이 한 개씩 만들어진다는 기본 구조는 <Link to="/cs/ai/llm-token-big-picture">토큰 하나가 나오기까지</Link>에서, 후보를 여러 개 뽑아 고르는 방식은 <Link to="/cs/ai/search-based-reasoning-and-test-time-compute">검색 기반 추론</Link>에서 다룹니다. 이 글은 한 번의 호출 안에서 생각이 얼마나 길어지는지만 봅니다.
+            그림이 붙잡아 두려는 것은 풀이가 답과 똑같이 청구되고 맥락 창도 차지한다는 점, 그리고 손잡이(노력 단계)가 길이의 상한이 아니라 생각하려는 성향을 바꾼다는 점입니다. 토큰이 한 개씩 만들어진다는 기본 구조는 <Link to="/cs/ai/llm-token-big-picture">토큰 하나가 나오기까지</Link>에서, 후보를 여러 개 뽑아 고르는 방식은 <Link to="/cs/ai/search-based-reasoning-and-test-time-compute">검색 기반 추론</Link>에서 다루니, 여기서는 한 번의 호출 안에서 생각이 얼마나 길어지는지만 봅니다.
           </p>
         </div>
         <ContentBoundary article="thinking-tokens-and-effort" />

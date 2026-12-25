@@ -89,7 +89,7 @@ export default function Close() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            못 확인한 것도 남았습니다. 이 서버에는 transformers와 TRL이 없어서 토크나이저와 학습기가 내놓는 출력은 직접 얻지 못했고 문서에 나온 형태만 옮겼고, generation 키워드를 템플릿 어디에 두는지, 끝 표지와 패딩이 같은 토큰일 때 라벨이 어떻게 처리되는지, Unsloth·Axolotl·LLaMA-Factory·MLX-LM의 응답 전용 손실 설정 이름과 기본값은 열어 보지 못했습니다.
+            못 확인한 것도 남았습니다. 이 서버에는 transformers와 TRL이 없어서 토크나이저와 학습기가 내놓는 출력은 직접 얻지 못해 문서에 나온 형태만 옮겼습니다. 또 generation 키워드를 템플릿 어디에 두는지, 끝 표지와 패딩이 같은 토큰일 때 라벨이 어떻게 처리되는지, Unsloth·Axolotl·LLaMA-Factory·MLX-LM의 응답 전용 손실 설정 이름과 기본값은 열어 보지 못했습니다.
           </p>
           <p className="leading-7">
             4비트 LoRA 논문의 부록 실험(응답에만 건 쪽이 약간 높았다)과 시스템 프롬프트 변형의 효과는 이번에 다시 열거나 측정하지 않아 숫자를 쓰지 않았습니다. 옵션 이름과 기본값은 주 개발 가지의 문서와 배포판이 다를 수 있으니 쓰는 판의 문서를 다시 열어 확인하세요.

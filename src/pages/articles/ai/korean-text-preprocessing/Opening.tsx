@@ -41,7 +41,7 @@ export default function Opening() {
         <h2 className="mb-6 text-2xl font-bold">1. 눈으로 같은 파일 이름이 같지 않다고 나온다</h2>
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            법령 해설서에서 뽑은 학습 자료를 정리하다가 &quot;보고서_최종.txt&quot;가 두 번 나왔는데, 눈으로 보면 한 글자도 다르지 않은데도 같은지 비교하면 거짓이 나옵니다. 글자 수가 10과 16이고 UTF-8 바이트가 20과 38이니 둘은 아예 다른 문자열입니다(가상으로 만든 이름입니다).
+            법령 해설서에서 뽑은 학습 자료를 정리하다 보니 &quot;보고서_최종.txt&quot;가 두 번 나왔습니다. 눈으로는 한 글자도 다르지 않은데 같은지 비교하면 거짓이 나오고, 글자 수가 10과 16, UTF-8 바이트가 20과 38이니 둘은 아예 다른 문자열입니다(가상으로 만든 이름입니다).
           </p>
         </div>
         <pre className={PRE}>{SAME_NAME}</pre>

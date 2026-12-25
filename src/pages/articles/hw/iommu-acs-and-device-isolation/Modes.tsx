@@ -1,3 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { IOMMU_MODES_SHORT } from "./viz/modes.shorts";
+
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -12,8 +15,11 @@ export default function Modes() {
             IOMMU를 쓴다고 해서 모두 같은 일을 하는 것은 아닙니다. 리눅스 sysfs 문서는 IOMMU 그룹마다 type 파일이 기본 영역의 종류를 보여 준다고 하고 값을 넷으로 적습니다. DMA는 그룹 안 장치의 모든 DMA를 변환하고, DMA-FQ는 같은데 해제한 변환을 모았다가 한꺼번에 지우는 방식이며, identity는 변환하지 않고, auto는 부팅 때 받은 종류로 되돌리라는 뜻입니다.
           </p>
           <p className="leading-7">
-            그러니 상태는 셋으로 나뉩니다. IOMMU가 아예 꺼져 있어 버스 주소가 곧 물리 주소인 상태, 켜져 있지만 identity라서 장치 주소와 물리 주소가 같은 통과 상태, 장치마다 따로 변환하는 상태입니다. 앞의 두 상태에서는 장치가 보는 주소가 그대로 물리 주소이므로 P2P에 필요한 전제가 지켜집니다.
+            그러니 상태는 IOMMU가 아예 꺼져 있어 버스 주소가 곧 물리 주소인 꺼짐, 켜져 있지만 identity라서 장치 주소와 물리 주소가 같은 통과, 장치마다 따로 변환하는 변환의 셋으로 나뉩니다. 앞의 두 상태에서는 장치가 보는 주소가 그대로 물리 주소이므로 P2P에 필요한 전제가 지켜집니다.
           </p>
+        </div>
+        <ShortExplainer spec={IOMMU_MODES_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             이제 공식 문서 셋이 이 셋에 대해 각각 무엇을 말하는지 보겠습니다. 모두 2026-12-25에 열어 읽었습니다.
           </p>
@@ -73,7 +79,7 @@ export default function Modes() {
             P2P 길을 다시 떠올려 보면, NIC가 GPU 창의 주소로 쓰는 패킷을 같은 스위치가 주소만 보고 GPU 포트로 꺾습니다(앞 글). 이 패킷은 위로 올라가지 않으므로 루트 컴플렉스에 붙은 IOMMU를 지나지 않습니다. 리눅스 VFIO 문서도 ACS가 없는 브리지는 IOMMU에 닿지 않고 되돌려 보내는 것을 허용한다고 적습니다.
           </p>
           <p className="leading-7">
-            그래서 변환 모드와 P2P가 부딪히는 방식이 여러 가지로 상상됩니다. NVIDIA 문서는 GPUDirect RDMA가 "모든 물리 주소가 PCI 장치들 관점에서 같다"는 전제에 서 있다고 적고 있고, NIC에 건넨 주소는 GPU 창의 버스 주소 그대로입니다. 아래는 문서가 기제를 적지 않았기 때문에 이 글이 스스로 정리한 가능성이며 문서의 설명이 아닙니다.
+            NVIDIA 문서는 GPUDirect RDMA가 "모든 물리 주소가 PCI 장치들 관점에서 같다"는 전제에 서 있다고 적고, NIC에 건넨 주소는 GPU 창의 버스 주소 그대로입니다. 다만 변환 모드에서 무엇이 어떻게 깨지는지는 문서가 적지 않아서, 아래 셋은 이 글이 스스로 정리한 가능성이지 문서의 설명이 아닙니다.
           </p>
           <p className="leading-7">
             첫째, 변환 모드에서 NIC의 표에 GPU 창의 주소가 없으면 문지기가 막습니다. 둘째, 스위치가 패킷을 IOMMU까지 올리지 않고 꺾어 버리면 검사도 변환도 없이 지나갑니다. 셋째, NIC 표에서 그 숫자가 우연히 RAM의 다른 곳에 대응돼 있으면 엉뚱한 곳에 씁니다. CUDA 가이드가 조용한 손상이라는 강한 표현을 쓰는 이유가 이런 종류일 것으로 보지만 가이드가 이유를 적지는 않았습니다.

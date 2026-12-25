@@ -21,7 +21,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "한 글자",
-      title: "화면에는 글자 한이 하나로 보인다",
+      title: "화면에서 글자 한은 하나로 보입니다",
       subtitle: "그런데 저장은 두 가지다",
       diagram: { nodes: [TXT, FORMS("아직 안 정함", "muted"), TOK("muted")], highlight: ["txt"] },
       takeaway: "**글자 한**은 눈으로는 언제나 하나입니다",
@@ -30,7 +30,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "두 모양",
-      title: "완성형은 1칸, 조합형은 3칸(자모 셋)으로 저장된다",
+      title: "완성형은 1칸, 조합형은 3칸(자모 셋)",
       subtitle: "3바이트 대 9바이트",
       diagram: {
         nodes: [TXT, FORMS("1칸 또는 3칸"), TOK("muted")],
@@ -44,7 +44,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "토큰 수",
-      title: "토크나이저에 넣으면 토큰 수가 다르게 나온다",
+      title: "토크나이저에 넣으면 토큰 수가 달라질까요?",
       subtitle: "39개 대 111개",
       diagram: {
         nodes: [TXT, FORMS("1칸 또는 3칸", "muted"), TOK("accent"), CNT("39개 대 111개")],
@@ -58,7 +58,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "NFC",
-      title: "앞에 NFC 상자를 끼우면 두 모양이 같아진다",
+      title: "앞에 NFC 상자를 끼워 두 모양을 같게 만듭니다",
       subtitle: "학습 자료를 만들 때 맨 먼저 지난다",
       diagram: {
         nodes: [TXT, FORMS("1칸 또는 3칸", "muted"), NFC(), TOK(), CNT("둘 다 39개", "store")],
@@ -72,7 +72,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "서빙에도",
-      title: "서빙에 들어오는 글도 같은 상자를 지난다",
+      title: "서빙에 들어오는 글도 같은 상자를 지납니다",
       subtitle: "한쪽에만 걸면 그것이 분포 차이가 된다",
       diagram: {
         nodes: [TXT, FORMS("1칸 또는 3칸", "muted"), NFC("muted"), TOK("muted"), CNT("둘 다 39개", "muted"), SERVE],
@@ -86,7 +86,7 @@ export const NORMALIZE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "검색만",
-      title: "형태소 분석은 낱말로 찾는 검색 색인에만 붙인다",
+      title: "형태소 분석은 낱말로 찾는 검색 색인에만",
       subtitle: "모델 입력에는 붙이지 않는다",
       diagram: {
         nodes: [NFC("muted"), TOK("muted"), MORPH, INDEX],

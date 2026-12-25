@@ -34,7 +34,7 @@ export const LICENSING_THREE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "자료",
-      title: "자료에는 출처마다 다른 꼬리표가 붙습니다",
+      title: "자료에는 출처마다 다른 꼬리표",
       subtitle: "모델과 다른 조건입니다",
       diagram: {
         nodes: [MODEL("base"), DATA()],
@@ -63,7 +63,7 @@ export const LICENSING_THREE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "문",
-      title: "출력으로 다른 모델을 학습하는 길에 문이 있습니다",
+      title: "출력으로 다른 모델을 학습하려면 어느 문을 지날까요?",
       subtitle: "열린 곳, 이름을 붙이라는 곳, 막은 곳이 있습니다",
       diagram: {
         nodes: [MODEL("base"), DATA("base"), OUT("base"), DOOR()],
@@ -92,7 +92,7 @@ export const LICENSING_THREE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "카드",
-      title: "세 곳의 조건은 데이터 카드 한 장에 모읍니다",
+      title: "세 곳의 조건을 데이터 카드 한 장에",
       subtitle: "읽은 날짜와 원문 위치까지 적습니다",
       diagram: {
         nodes: [MODEL("base"), DATA("base"), OUT("base"), PII("base"), DOOR("base"), CARD],

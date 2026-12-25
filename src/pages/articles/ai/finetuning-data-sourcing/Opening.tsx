@@ -25,10 +25,7 @@ export default function Opening() {
             그래서 먼저 알아야 할 숫자는 가진 건수가 아니라 걸러 내고 남는 건수입니다. 이 사례에서는 12만 건이 사람 검수까지 지나고 나면 2,200건이 되고, 학습 자료의 크기는 그 2,200건입니다.
           </p>
           <p className="leading-7">
-            자료를 어디서 모으고, 몇 건쯤 있어야 하고, 모은 것을 어떤 파일로 남기는지를 차례로 짚어 보겠습니다. 큰 모델로 자료를 만드는 길은 <Link to="/cs/ai/synthetic-training-data-recipes">다음 글</Link>에서 이어 가고, 중복·누출·개인정보를 거르는 방법은 <Link to="/cs/ai/training-data-quality-gates">자료 품질 글</Link>에 있습니다.
-          </p>
-          <p className="leading-7">
-            무엇을 고칠지 정하는 일은 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>가, 전체 프로젝트에서 이 일이 어디쯤인지는 <Link to="/cs/ai/model-adaptation-project-map">프로젝트 한 바퀴</Link>가 맡으므로 여기서는 고치기로 정했다는 데서 출발합니다.
+            무엇을 고칠지 정하는 일은 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>가, 전체 프로젝트에서 이 일이 어디쯤인지는 <Link to="/cs/ai/model-adaptation-project-map">프로젝트 한 바퀴</Link>가 맡으니 여기서는 고치기로 정했다는 데서 출발해, 자료를 어디서 모으고 몇 건쯤 있어야 하고 모은 것을 어떤 파일로 남기는지를 차례로 짚어 보겠습니다. 큰 모델로 자료를 만드는 길은 <Link to="/cs/ai/synthetic-training-data-recipes">다음 글</Link>에서 이어 가고, 중복·누출·개인정보를 거르는 방법은 <Link to="/cs/ai/training-data-quality-gates">자료 품질 글</Link>에 있습니다.
           </p>
         </div>
         <ContentBoundary article="finetuning-data-sourcing" />
@@ -38,10 +35,7 @@ export default function Opening() {
         <h2 className="mb-6 text-2xl font-bold">2. 모으기 전에 파일 한 줄의 모양부터</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            같은 원자료라도 무엇을 가르칠지에 따라 만들 파일이 달라집니다. 질문과 답의 말투를 가르치면 대화 한 건이 한 줄이고, 분류기라면 글 하나에 라벨 하나, 검색 모델이라면 질문과 정답 조각의 짝이 한 줄이 됩니다.
-          </p>
-          <p className="leading-7">
-            한 줄의 모양이 정해지면 어떤 출처에서 무엇을 뽑아야 하는지, 사람이 어느 칸을 채워야 하는지도 같이 정해지니까 모으기 전에 이것부터 정합니다.
+            같은 원자료라도 무엇을 가르칠지에 따라 만들 파일이 달라집니다. 질문과 답의 말투를 가르치면 대화 한 건이 한 줄이고, 분류기라면 글 하나에 라벨 하나, 검색 모델이라면 질문과 정답 조각의 짝이 한 줄이 됩니다. 한 줄의 모양이 정해지면 어떤 출처에서 무엇을 뽑아야 하는지, 사람이 어느 칸을 채워야 하는지도 같이 정해지니 모으기 전에 이것부터 정합니다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -99,10 +93,7 @@ export default function Opening() {
 (실제 파일에서는 이 전체가 한 줄입니다. 읽기 쉽게 줄을 나눴습니다)`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            출처나 날짜 같은 관리용 정보는 이 줄에 넣지 않고 id로 짝을 지은 다른 파일에 둡니다. 학습 도구가 모르는 열을 어떻게 다루는지는 도구와 판마다 다를 수 있어서, 학습에 들어가는 파일에는 문서가 정한 열만 남겨 두는 쪽이 안전합니다.
-          </p>
-          <p className="leading-7">
-            이 한 줄이 학습 때 어떤 문자열로 바뀌고 어디에 손실이 걸리는지는 <Link to="/cs/ai/chat-format-and-loss-masking">채팅 형식과 손실 마스킹</Link>에서 다룹니다.
+            출처나 날짜 같은 관리용 정보는 이 줄에 넣지 않고 id로 짝을 지은 다른 파일에 둡니다. 학습 도구가 모르는 열을 어떻게 다루는지는 도구와 판마다 다를 수 있어서, 학습에 들어가는 파일에는 문서가 정한 열만 남겨 두는 쪽이 안전합니다. 이 한 줄이 학습 때 어떤 문자열로 바뀌고 어디에 손실이 걸리는지는 <Link to="/cs/ai/chat-format-and-loss-masking">채팅 형식과 손실 마스킹</Link>에서 다룹니다.
           </p>
         </div>
       </section>
@@ -120,7 +111,7 @@ export default function Opening() {
             순서에는 이유가 있습니다. 개인정보가 남은 채널은 중복을 지우기 전에 빼야 그 채널의 문장이 대표로 살아남지 않고, 평가셋은 학습용을 고르기 전에 떼어 놓아야 평가 질문이 학습으로 새어 들어가지 않습니다.
           </p>
           <p className="leading-7">
-            해결 표시를 기준으로 삼은 것도 같은 까닭입니다. 기록에 있는 답은 상담사가 쓴 것일 뿐 정답으로 검증된 것이 아니라서, 이용자가 해결됐다고 표시했거나 검수자가 승인한 기록만 정답 후보로 쓰고 나머지는 어떤 질문이 많이 오는지 보는 데만 씁니다.
+            해결 표시를 기준으로 삼은 데에는 다른 이유가 있습니다. 기록에 있는 답은 상담사가 쓴 것일 뿐 정답으로 검증된 것이 아니라서, 이용자가 해결됐다고 표시했거나 검수자가 승인한 기록만 정답 후보로 쓰고 나머지는 어떤 질문이 많이 오는지 보는 데만 씁니다.
           </p>
         </div>
         <CalculationWalkthrough

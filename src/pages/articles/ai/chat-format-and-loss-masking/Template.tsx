@@ -55,7 +55,7 @@ export default function Template() {
         <h2 className="mb-6 text-2xl font-bold">4. 문자열을 토큰으로, 토큰을 라벨로 풀어 읽는다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            풀어 읽기는 학습 예 한 건에 대해 세 가지를 확인하는 일인데, 템플릿이 만든 문자열이 어떻게 끝나는지, 그 문자열을 토큰으로 바꿨을 때 앞쪽 토큰이 무엇인지, 라벨이 살아 있는 칸만 글자로 되돌리면 무엇이 나오는지를 봅니다. 호출은 transformers 문서가 말하는 그대로 따랐습니다.
+            풀어 읽을 때는 학습 예 한 건에서 세 가지를 확인합니다. 템플릿이 만든 문자열이 어떻게 끝나는지, 그 문자열을 토큰으로 바꿨을 때 앞쪽 토큰이 무엇인지, 라벨이 살아 있는 칸만 글자로 되돌리면 무엇이 나오는지입니다. 호출은 transformers 문서가 말하는 그대로 따랐습니다.
           </p>
         </div>
         <pre className={PRE}>{`text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=False)

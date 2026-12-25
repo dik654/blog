@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import WindowFitViz from "./viz/WindowFitViz";
 import { TOKEN_ROW_SHORT } from "./viz/token.shorts";
 
 const PROSE =
@@ -42,7 +43,7 @@ export default function Opening() {
         <h2 className="mb-6 text-2xl font-bold">2. 세어 보기: 용어 200개와 문서 100건이면 충분하다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            필요한 입력은 두 가지입니다. 내 분야에서 실제로 쓰는 용어 200개와 학습·서빙에 쓸 실제 문서 100건이고, 후보 모델마다 tokenizer.json 한 파일을 내려받아 같은 계산을 돌립니다. 모델 전체를 받을 필요가 없어서 후보가 열 개여도 몇 분이면 끝납니다.
+            필요한 것은 내 분야에서 실제로 쓰는 용어 200개와 학습·서빙에 쓸 실제 문서 100건이 전부이고, 후보 모델마다 tokenizer.json 한 파일을 내려받아 같은 계산을 돌립니다. 모델 전체를 받을 필요가 없어서 후보가 열 개여도 몇 분이면 끝납니다.
           </p>
         </div>
         <pre className={PRE}>
@@ -104,11 +105,12 @@ KLUE-RoBERTa  vocab  32,000  용어 평균  3.3토큰  글자당 0.54  512칸에
             { label: "600자 문서의 토큰", expression: "600 × 0.5435", result: "약 326", reason: "512칸 안에 문서 전체가 들어갑니다." },
           ]}
           conclusion="어휘만 바꿔도 같은 문서가 38%만 보이던 것이 전부 보입니다. 모델 구조는 그대로입니다."
-          caveats={["표본이 세 문장이라 글자당 값은 거칠고, 실제 판단은 문서 100건의 분위수로 합니다. KLUE-RoBERTa는 영어를 41토큰까지 늘리는 어휘라 영어가 섞인 문서에서는 값이 달라집니다."]}
+          caveats={["표본이 세 문장이라 글자당 값은 거칠고, 실제 판단은 문서 100건의 분위수로 합니다. KLUE-RoBERTa는 영어를 잘게 쪼개는 어휘라 영어가 섞인 문서에서는 값이 달라집니다."]}
         />
+        <WindowFitViz />
         <div className={PROSE}>
           <p className="leading-7">
-            숫자 둘이 판단의 전부입니다. 문서당 토큰 수의 95% 분위수가 최대 길이 안이면 그대로 쓰고, 넘으면 모델을 바꾸거나 문서를 나눕니다. 세는 도구의 판 번호는 마지막 절에 적었는데, 같은 코드가 1.0에서는 한 줄이 다르기 때문입니다.
+            판단에 쓰는 숫자는 문서당 토큰 수의 95% 분위수와 모델의 최대 길이 둘뿐입니다. 앞의 값이 뒤의 값 안이면 그대로 쓰고, 넘으면 모델을 바꾸거나 문서를 나눕니다. 세는 도구의 판 번호는 마지막 절에 적었는데, 같은 코드가 1.0에서는 한 줄이 다르기 때문입니다.
           </p>
         </div>
       </section>

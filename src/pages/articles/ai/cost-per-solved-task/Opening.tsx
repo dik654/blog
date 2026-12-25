@@ -37,7 +37,7 @@ export default function Opening() {
             시간도 같은 식으로 셉니다. 출력 토큰은 한 개씩 순서대로 만들어지므로 지연은 (생각 + 답) ÷ 초당 출력 토큰에 가깝고, 입력 처리 시간은 따로 더해야 합니다. 값과 지연이 모두 생각 길이에 비례하는데, 단가와 속도는 모델마다 다르게 움직입니다.
           </p>
           <p className="leading-7">
-            과금 문장 자체(생각은 출력 토큰으로 청구된다)는 앞 글이 정리했고, GPU 수와 용량을 어떻게 잡는지는 <Link to="/cs/ai/inference-cost-and-capacity-planning">추론 비용과 용량</Link> 글이 다룹니다. 이 글은 두 모델을 한 과제로 맞세우는 계산에만 집중합니다.
+            과금 문장 자체(생각은 출력 토큰으로 청구된다)는 앞 글이 정리했고, GPU 수와 용량을 어떻게 잡는지는 <Link to="/cs/ai/inference-cost-and-capacity-planning">추론 비용과 용량</Link> 글이 다룹니다. 여기서는 두 모델을 한 과제 위에 맞세우는 계산만 합니다.
           </p>
         </div>
       </section>

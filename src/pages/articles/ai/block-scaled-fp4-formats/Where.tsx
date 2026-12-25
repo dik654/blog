@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { FP4_BLOCK_SIZE_SHORT } from "./viz/block.shorts";
 import { FP4_KV_SHORT } from "./viz/kv.shorts";
+import { FP4_DEPLOY_PATHS_SHORT } from "./viz/paths.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -15,7 +16,7 @@ export default function Where() {
         <h2 className="mb-6 text-2xl font-bold">6. 왜 블록을 절반으로 줄이고 배율을 부동소수로 바꿨나</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            이웃의 큰 값 하나가 같은 블록의 작은 값을 지우는 일을 막으려는 설계입니다. 같은 블록에 이상치 3.0이 들어 있으면 3.0 ÷ 6 = 0.5가 배율이 되고, 3절의 네 값 (0.02, 0.11, −0.30, 0.07)은 눈금의 첫 칸 0.5 아래로 떨어져 대부분 0이 됩니다. 어느 형식의 배율 규칙을 써도 이 경우 배율은 0.5로 같으니, 차이는 순전히 블록이 이상치를 몇 개나 품느냐에서 옵니다.
+            이웃의 큰 값 하나가 같은 블록의 작은 값을 지우는 일을 막으려는 설계입니다. 같은 블록에 이상치 3.0이 들어 있으면 3.0 ÷ 6 = 0.5가 배율이 되고, 3절의 네 값 (0.02, 0.11, −0.30, 0.07)은 눈금의 첫 칸 0.5 아래로 떨어져 대부분 0이 됩니다. 어느 형식의 배율 규칙을 써도 배율은 0.5로 같으니, 차이는 순전히 블록이 이상치를 몇 개나 품느냐에서 옵니다.
           </p>
         </div>
         <ShortExplainer spec={FP4_BLOCK_SIZE_SHORT} />
@@ -27,7 +28,7 @@ export default function Where() {
             NVIDIA는 소개 글에서 E8M0가 배율을 가장 가까운 2의 거듭제곱으로 끌어다 놓아 블록 최댓값에서 큰 오차를 낼 수 있다고 적었고, 블록을 32에서 16으로 줄이고 배율을 E4M3로 바꾼 것이 NVFP4의 설계라고 설명합니다. 두 변경 가운데 어느 쪽이 오차를 얼마나 줄이는지를 따로 떼어 잰 값은 이 글이 연 자료에서 찾지 못했습니다.
           </p>
           <p className="leading-7">
-            같은 블록의 이웃 이상치는 가중치만의 문제가 아닙니다. 활성값은 입력마다 이상치가 바뀌어서 블록 배율을 실행 중에 계산해야 하고, 그 계산이 가중치처럼 한 번 정하면 끝나는 일이 아닙니다. 이 어려움을 줄이는 방법 하나는 <Link to="/cs/ai/smoothquant-activation-smoothing">SmoothQuant 글</Link>이 다룹니다.
+            같은 블록의 이웃 이상치는 가중치만의 문제가 아닙니다. 활성값은 입력마다 이상치가 바뀌니 블록 배율을 실행 중에 계산해야 하고, 가중치처럼 한 번 정하면 끝나는 일이 아닌 것입니다. 이 어려움을 줄이는 방법 하나는 <Link to="/cs/ai/smoothquant-activation-smoothing">SmoothQuant 글</Link>이 다룹니다.
           </p>
         </div>
       </section>
@@ -36,7 +37,7 @@ export default function Where() {
         <h2 className="mb-6 text-2xl font-bold">7. 가중치만이 아니라 KV까지: 칸당 576바이트가 352바이트로</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            4비트 형식을 어디에 쓰느냐는 세 층위입니다. 가중치만 4비트로 두면 읽는 바이트가 줄고, 활성값까지 4비트로 내리면 곱셈 자체도 4비트 연산기로 돌 수 있으며, KV 캐시를 4비트로 두면 긴 맥락과 큰 배치에서 먼저 차는 메모리가 줄어듭니다. 앞의 둘은 모델 전체의 정밀도 문제이고 KV는 저장 형식의 문제라서 아래에서는 KV부터 손으로 계산합니다.
+            가중치만 4비트로 두면 읽는 바이트가 줄고, 활성값까지 내리면 곱셈 자체도 4비트 연산기로 돌 수 있으며, KV 캐시를 내리면 긴 맥락과 큰 배치에서 먼저 차는 메모리가 줄어듭니다. 앞의 둘은 모델 전체의 정밀도 문제이고 KV는 저장 형식의 문제라서, 아래에서는 KV부터 손으로 계산합니다.
           </p>
           <p className="leading-7">
             NVIDIA의 KV 캐시 글은 동작을 이렇게 적습니다. 새 토큰의 키와 값을 NVFP4로 양자화해 캐시에 붙이고, 어텐션을 계산하기 전에 FP8로 되돌립니다. 지금 구현이 이 되돌리기를 요구하므로 어텐션의 곱셈은 여전히 FP8이고, 이득은 저장 공간과 읽는 대역폭에서만 나옵니다.
@@ -90,7 +91,7 @@ export default function Where() {
             이 계산을 8비트 저장 글(<Link to="/cs/ai/kv-cache-quantization">KV 캐시 양자화</Link>)의 숫자와 이어 보면 한 칸 576바이트가 같습니다. 그 글은 8비트로 저장하고 읽는 두 지점의 비율을 풀었고, 이 글은 그 비율 위에 블록 배율을 얹은 셈입니다. 어텐션이 고른 칸만 읽는 방식(<Link to="/cs/ai/learned-sparse-attention">학습된 희소 어텐션</Link>)과도 합쳐지는데, 앞쪽은 읽는 칸 수를, 이 글은 칸당 바이트를 줄입니다.
           </p>
           <p className="leading-7">
-            층마다 사정이 다릅니다. vLLM 문서는 슬라이딩 윈도 층과 전체 어텐션 층이 섞인 모델을 위해 전체 어텐션 층만 NVFP4로 두고 윈도 층은 FP8로 두는 설정(nvfp4_swa_fp8)을 둡니다. 긴 맥락일수록 전체 어텐션 층이 KV 메모리를 지배하므로 이 설정의 이득이 최대 맥락 길이와 함께 커진다고 설명하고, 윈도 층의 페이지를 4비트용 크기에 맞추느라 그 층 KV 메모리의 약 11%를 패딩으로 쓴다고도 밝힙니다.
+            층마다 사정이 다릅니다. vLLM 문서는 슬라이딩 윈도 층과 전체 어텐션 층이 섞인 모델을 위해, 전체 어텐션 층만 NVFP4로 두고 윈도 층은 FP8로 두는 설정(nvfp4_swa_fp8)을 따로 둡니다. 긴 맥락일수록 전체 어텐션 층이 KV 메모리를 지배하므로 이 설정의 이득이 최대 맥락 길이와 함께 커진다고 설명하는 한편, 윈도 층의 페이지를 4비트용 크기에 맞추느라 그 층 KV 메모리의 약 11%를 패딩으로 쓴다고도 밝히고 있습니다.
           </p>
         </div>
       </section>
@@ -102,21 +103,22 @@ export default function Where() {
             2023년 마이크로스케일링 논문은 4비트 블록 형식을 학습 없이 그대로 적용(direct cast)하면 품질이 크게 떨어진다고 보였습니다. LLaMA-7B에서 wikitext 퍼플렉시티가 9.488에서 27.201로 올랐고, GPT3-175B의 Lambada 정확도는 0.755에서 0.623으로 내렸으며 같은 모델의 ARC easy만 0.744 대 0.748로 거의 같았습니다(저자 평가, 2023년 시점의 4비트 형식과 모델).
           </p>
           <p className="leading-7">
-            그 뒤로 접근이 세 길로 갈렸습니다. 첫째는 학습이 끝난 8비트 체크포인트를 4비트로 후처리하는 길입니다. NVIDIA는 DeepSeek-R1-0528을 FP8에서 NVFP4로 바꿔 주요 언어 과제에서 정확도 저하가 1% 이하였다고 보고합니다.
+            그 뒤로 접근이 세 길로 갈렸습니다. 첫째는 학습이 끝난 8비트 체크포인트를 4비트로 후처리하는 길로, NVIDIA는 DeepSeek-R1-0528을 FP8에서 NVFP4로 바꿔 주요 언어 과제에서 정확도 저하가 1% 이하였다고 보고합니다.
           </p>
           <p className="leading-7">
-            일곱 벤치마크의 FP8 대 NVFP4는 MMLU-PRO 85 대 84, GPQA 81 대 80, LiveCodeBench 77 대 76, AIME 2024 89 대 91(NVIDIA는 2% 더 높다고 적음) 등이고, 이는 공급자 자기 보고이며 한 모델의 결과입니다.
+            일곱 벤치마크의 FP8 대 NVFP4는 MMLU-PRO 85 대 84, GPQA 81 대 80, LiveCodeBench 77 대 76, AIME 2024 89 대 91(NVIDIA는 2% 더 높다고 적음) 등이며, 공급자 자기 보고이고 한 모델의 결과입니다.
           </p>
           <p className="leading-7">
-            둘째는 양자화 오차를 학습에 노출하는 길로, DeepSeek-V4 보고서는 후속 학습 구간에서 MoE 전문가 가중치와 인덱서의 쿼리·키 경로에 FP4 양자화 인지 학습을 넣었고 전문가 파라미터가 FP4라고 적었습니다. 같은 보고서는 FP4 학습의 품질 영향을 따로 보고하지 않았으니 이 글은 그 크기를 말하지 않습니다. 원리는 <Link to="/cs/ai/quantization-aware-training">양자화 인지 학습 글</Link>이 풀었습니다.
+            둘째는 양자화 오차를 학습에 노출하는 길로, DeepSeek-V4 보고서는 후속 학습 구간에서 MoE 전문가 가중치와 인덱서의 쿼리·키 경로에 FP4 양자화 인지 학습을 넣었고 전문가 파라미터가 FP4라고 적었습니다. 같은 보고서가 FP4 학습의 품질 영향을 따로 보고하지 않은 만큼 이 글도 그 크기는 말하지 않으며, 원리는 <Link to="/cs/ai/quantization-aware-training">양자화 인지 학습 글</Link>이 풀었습니다.
           </p>
           <p className="leading-7">
             셋째는 처음부터 4비트로 학습하는 길입니다. NVIDIA 연구진은 120억 파라미터 모델을 10조 토큰까지 NVFP4로 사전학습했습니다.
           </p>
           <p className="leading-7">
-            쓴 기법은 블록 안 이상치를 줄이는 무작위 하다마드 변환, 순전파와 역전파의 표현을 맞추는 2차원 양자화, 기울기의 편향을 없애는 확률적 반올림, 일부 층의 고정밀 유지이고, 손실과 하류 정확도가 FP8 기준선과 비슷하다고 보고합니다(초록 수준, 저자 평가). "학습 후에 누가 양자화한다"에서 "만든 쪽이 4비트를 전제로 학습한다"로 무게가 옮겨 가는 방향입니다.
+            쓴 기법은 블록 안 이상치를 줄이는 무작위 하다마드 변환, 순전파와 역전파의 표현을 맞추는 2차원 양자화, 기울기의 편향을 없애는 확률적 반올림, 일부 층의 고정밀 유지이고, 손실과 하류 정확도가 FP8 기준선과 비슷하다고 보고합니다(초록 수준, 저자 평가). "학습 후에 누가 양자화한다"에서 "만든 쪽이 4비트를 전제로 학습한다"로 무게가 옮겨 가는 셈입니다.
           </p>
         </div>
+        <ShortExplainer spec={FP4_DEPLOY_PATHS_SHORT} />
       </section>
     </>
   );

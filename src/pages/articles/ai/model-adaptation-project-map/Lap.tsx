@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import WorkDaysViz from "./viz/WorkDaysViz";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { ADAPTATION_LAP_SHORT } from "./viz/lap.shorts";
 
@@ -69,7 +70,7 @@ export default function Lap() {
         <h2 className="mb-6 text-2xl font-bold">6. 달력은 학습이 아니라 평가셋과 자료가 잡아먹는다</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            처음 해 보는 사람은 학습 실행이 가장 큰 일이라고 짐작하지만, 달력으로 보면 반대입니다. 학습은 장비가 돌아가는 동안 기다리는 시간이고 평가셋과 자료는 사람이 읽고 만드는 시간이라, 프로젝트 기간은 뒤쪽에 쏠립니다.
+            처음 해 보는 사람은 학습 실행이 가장 큰 일이라고 짐작하지만, 달력으로 보면 반대입니다. 학습은 장비가 돌아가는 동안 기다리는 시간이고 평가셋과 자료는 사람이 읽고 만드는 시간이라, 프로젝트 기간은 사람 손이 드는 쪽에 쏠립니다.
           </p>
         </div>
         <CalculationWalkthrough
@@ -86,6 +87,7 @@ export default function Lap() {
           conclusion="가상 값에서는 자료와 평가가 프로젝트의 75%입니다. 그래서 이 장의 글은 학습 설정보다 자료와 평가에 먼저 깊이를 둡니다."
           caveats={["일수 분배는 가정이고 측정한 값이 아닙니다. 자료가 이미 정돈되어 있으면 비율은 크게 달라집니다."]}
         />
+        <WorkDaysViz />
         <div className={PROSE}>
           <p className="leading-7">
             학습 시간과 메모리는 반대로 식으로 견적할 수 있습니다. 어느 장비에서 몇 시간이 걸리는지는 이 서버에서 재지 않았고, 견적하는 방법은 <Link to="/cs/ai/finetuning-run-guide">학습을 돌린다</Link>와 <Link to="/cs/ai/training-memory-budget">학습 메모리 예산</Link>에 있습니다.

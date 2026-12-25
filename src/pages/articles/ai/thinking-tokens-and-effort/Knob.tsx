@@ -1,3 +1,5 @@
+import StackTable from "@/components/articles/stack-table";
+
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -30,42 +32,14 @@ export default function Knob() {
             세 곳 모두 단계 이름은 비슷하지만 어떤 단계가 있는지와 기본값은 모델마다 다르고, 문서가 모델별 표로 적습니다. 모델 이름은 빨리 바뀌므로 표에는 적지 않고, 쓰기 전에 문서의 모델별 표를 다시 보라는 뜻으로 읽어 주세요.
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[46rem] border-collapse text-base">
-            <thead>
-              <tr className="border-b text-left">
-                <th className="py-2 pr-3">공급자</th>
-                <th className="py-2 pr-3">손잡이와 값</th>
-                <th className="py-2 pr-3">기본값</th>
-                <th className="py-2 pr-3">과금 문장</th>
-                <th className="py-2">사용량에서 찾는 칸</th>
-              </tr>
-            </thead>
-            <tbody className="align-top">
-              <tr className="border-b">
-                <td className="py-2 pr-3">Anthropic</td>
-                <td className="py-2 pr-3">output_config.effort: low, medium, high, xhigh, max (최신 모델은 다섯 단계 모두)</td>
-                <td className="py-2 pr-3">모델마다 medium 또는 high</td>
-                <td className="py-2 pr-3">생각은 출력 토큰으로 청구, 표시 여부와 무관. 맥락에 남은 이전 턴 생각은 입력으로 청구</td>
-                <td className="py-2">usage.output_tokens_details.thinking_tokens</td>
-              </tr>
-              <tr className="border-b">
-                <td className="py-2 pr-3">OpenAI</td>
-                <td className="py-2 pr-3">reasoning.effort: none, minimal, low, medium, high, xhigh, max 중 모델이 받는 값</td>
-                <td className="py-2 pr-3">문서의 표에 적힌 모델은 medium</td>
-                <td className="py-2 pr-3">추론 토큰은 보이지 않아도 맥락 창을 차지하고 출력 토큰으로 청구</td>
-                <td className="py-2">usage.output_tokens_details.reasoning_tokens</td>
-              </tr>
-              <tr className="border-b">
-                <td className="py-2 pr-3">Google</td>
-                <td className="py-2 pr-3">thinking_level: minimal, low, medium, high, xhigh 중 모델이 받는 값</td>
-                <td className="py-2 pr-3">대부분 켜짐, 모델마다 minimal·medium·high</td>
-                <td className="py-2 pr-3">API가 요약만 돌려줘도 만든 생각 토큰 전체로 청구. 답 토큰과 생각 토큰의 합이 응답 가격</td>
-                <td className="py-2">usage의 total_thought_tokens</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <StackTable
+          columns={["공급자", "손잡이와 값", "기본값", "과금 문장", "사용량에서 찾는 칸"]}
+          rows={[
+            ["Anthropic", "output_config.effort: low, medium, high, xhigh, max (최신 모델은 다섯 단계 모두)", "모델마다 medium 또는 high", "생각은 출력 토큰으로 청구, 표시 여부와 무관. 맥락에 남은 이전 턴 생각은 입력으로 청구", "usage.output_tokens_details.thinking_tokens"],
+            ["OpenAI", "reasoning.effort: none, minimal, low, medium, high, xhigh, max 중 모델이 받는 값", "문서의 표에 적힌 모델은 medium", "추론 토큰은 보이지 않아도 맥락 창을 차지하고 출력 토큰으로 청구", "usage.output_tokens_details.reasoning_tokens"],
+            ["Google", "thinking_level: minimal, low, medium, high, xhigh 중 모델이 받는 값", "대부분 켜짐, 모델마다 minimal·medium·high", "API가 요약만 돌려줘도 만든 생각 토큰 전체로 청구. 답 토큰과 생각 토큰의 합이 응답 가격", "usage의 total_thought_tokens"],
+          ]}
+        />
         <div className={PROSE}>
           <p className="leading-7">
             표에서 읽을 것은 이름보다 출력 상한입니다. 세 곳 모두 출력 상한(max_tokens, max_output_tokens)에 생각이 포함되므로 상한이 작으면 생각하다가 끊겨 빈 답이 나오는데, 그때도 만든 생각 토큰은 청구됩니다.
@@ -89,7 +63,7 @@ export default function Knob() {
             대화 중간에 단계를 바꾸는 일은 캐시와 부딪힙니다. 요청 전체에 걸리는 단계 값은 렌더된 프롬프트에 영향을 주어 앞부분의 캐시를 깰 수 있어서, 같은 문서는 캐시를 쓰는 긴 세션이라면 시작할 때 정한 단계를 유지하라고 합니다. 메시지 단위로 바꾸는 별도 경로를 지원하는 모델에서는 캐시가 유지됩니다.
           </p>
           <p className="leading-7">
-            에이전트 루프 전체에 토큰 예산을 주는 방법은 이 글의 범위 밖이어서 3권의 에이전트 추론과 도구 글에서 따로 다룹니다. 이 글에서는 한 호출의 생각 길이를 정하는 손잡이와 그 값을 청구서에서 읽는 법까지만 확인합니다.
+            에이전트 루프 전체에 토큰 예산을 주는 방법은 3권의 에이전트 추론과 도구 글에서 따로 다루고, 여기서는 한 호출의 생각 길이를 정하는 손잡이와 그 값을 청구서에서 읽는 법까지만 확인했습니다.
           </p>
         </div>
       </section>

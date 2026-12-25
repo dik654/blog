@@ -20,7 +20,7 @@ export default function Opening() {
             그 복사는 서버의 메모리 대역폭과 CPU를 먹고 지연도 늘립니다. GPUDirect RDMA는 이 두 번을 없애려는 기능인데, 놀랍게도 하는 일은 NIC가 읽는 주소표에 RAM 주소 대신 GPU 메모리를 가리키는 주소를 넣는 것뿐입니다.
           </p>
           <p className="leading-7">
-            어려움은 전부 등록하는 순간에 모여 있습니다. 프로그램이 가진 것은 GPU 가상 주소 하나인데 NIC가 필요한 것은 버스 주소이니, 그 사이를 누가 어떤 순서로 잇는지가 이 글의 주제입니다. 옛 길과 새 길을 차례로 보고, 한 번 등록한 뒤 무엇이 깨질 수 있는지까지 갑니다.
+            어려움은 전부 등록하는 순간에 모여 있습니다. 프로그램이 가진 것은 GPU 가상 주소 하나인데 NIC가 필요한 것은 버스 주소라서, 그 사이를 누가 어떤 순서로 잇는지가 관건입니다. 그래서 옛 길과 새 길을 차례로 따라가 보고, 한 번 등록한 뒤에 무엇이 깨질 수 있는지까지 봅니다.
           </p>
           <p className="leading-7">
             먼저 <Link to="/cs/gpu/rdma-roce">RDMA · RoCE 글</Link>과 <Link to="/cs/gpu/rdma-verbs-queues-and-doorbells">큐와 초인종 글</Link>을 읽었다고 보고 칸, 초인종, 키는 되풀이하지 않습니다. 주소를 세 가지로 구분하는 이야기는 앞의 주소와 고정 글이, GPU 창의 정체는 <Link to="/cs/gpu/pcie-bar-mmio-dma">BAR·MMIO·DMA 글</Link>이 맡습니다.
@@ -29,7 +29,7 @@ export default function Opening() {
         <ShortExplainer spec={GDR_REGISTER_CHAIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림은 옛 길인 nvidia-peermem 기준입니다. 같은 일을 파일 기술자로 하는 새 길은 4절에서 보고, 둘의 요건 비교는 5절, 숫자로 따라가기는 6절입니다. 그 뒤 7절부터는 메모리가 먼저 풀릴 때, 방향과 순서, 지원 범위, 깨지는 곳을 차례로 봅니다.
+            그림은 옛 길인 nvidia-peermem 기준이고, 같은 일을 파일 기술자로 하는 새 길은 4절에서, 둘의 요건 비교는 5절에서, 숫자로 따라가는 계산은 6절에서 이어집니다. 7절부터는 메모리가 먼저 풀릴 때와 방향과 순서, 지원 범위, 깨지는 곳을 봅니다.
           </p>
           <p className="leading-7">
             IOMMU와 ACS가 켜졌을 때의 동작은 이 글이 따로 풀지 않고 앞의 IOMMU 글로 넘깁니다. 오류 없이 느린 길로 떨어졌는지 구간별로 가려내는 일은 바로 다음 글이 맡습니다.

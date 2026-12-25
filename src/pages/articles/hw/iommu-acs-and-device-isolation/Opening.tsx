@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { IOMMU_GATE_SHORT } from "./viz/gate.shorts";
+import { IOMMU_WALK_SHORT } from "./viz/walk.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -61,12 +62,10 @@ export default function Opening() {
             NIC 3b:00.0이 장치 주소 0xFFE01000에 쓰면 IOMMU는 어떤 표를 어떤 순서로 읽을까요?
           </p>
           <p className="leading-7">
-            리눅스의 인텔 VT-d 코드에서 확인한 구조는 이렇습니다(2026-12-25 소스 확인). 루트 표는 버스 번호로 찾고, 그 칸이 가리키는 컨텍스트 표는 장치·기능 번호로 찾으며, 컨텍스트 칸에 이 장치가 속한 영역의 페이지 표 뿌리와 주소 폭이 들어 있습니다. 같은 헤더에 4단계(48비트)와 5단계(57비트)에 해당하는 상수가 있고 VT-d는 호스트 페이지 크기와 상관없이 4KiB 페이지를 쓰므로 여기서는 4단계로 셉니다.
-          </p>
-          <p className="leading-7">
-            규격 원문은 열지 못해서 이 구조의 세부는 소스에서 읽은 만큼만 적었습니다.
+            리눅스의 인텔 VT-d 코드에서 확인한 구조는 이렇습니다(2026-12-25 소스 확인). 루트 표는 버스 번호로 찾고, 그 칸이 가리키는 컨텍스트 표는 장치·기능 번호로 찾으며, 컨텍스트 칸에 이 장치가 속한 영역의 페이지 표 뿌리와 주소 폭이 들어 있습니다. 같은 헤더에 4단계(48비트)와 5단계(57비트)에 해당하는 상수가 있고 VT-d는 호스트 페이지 크기와 상관없이 4KiB 페이지를 쓰므로 여기서는 4단계로 셉니다. 규격 원문은 열지 못해서 이 구조의 세부는 소스에서 읽은 만큼만 적었습니다.
           </p>
         </div>
+        <ShortExplainer spec={IOMMU_WALK_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 장치 주소 0xFFE01000 변환 한 번"
           question="요청자 3b:00.0이 장치 주소 0xFFE01000에 쓸 때 IOMMU가 읽는 표 칸과 메모리 읽기 횟수는 얼마인가요?"

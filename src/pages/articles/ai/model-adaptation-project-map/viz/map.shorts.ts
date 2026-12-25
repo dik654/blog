@@ -37,7 +37,7 @@ export const ADAPTATION_MAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "나누기",
-      title: "틀린 답을 이유로 나눕니다",
+      title: "틀린 답을 이유별로 나누면?",
       subtitle: "지식이 모자란 것과 형식이 틀린 것은 다릅니다",
       diagram: {
         nodes: [EVAL("100문항"), WRONG, KNOW, FORM],
@@ -72,7 +72,7 @@ export const ADAPTATION_MAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "검색",
-      title: "지식이 모자라면 문서를 찾아 붙입니다",
+      title: "지식이 모자라면 문서를 찾아 붙이기",
       subtitle: "모델이 모르는 사실은 가중치가 아니라 문서에 둡니다",
       diagram: {
         nodes: [EVAL("100문항"), WRONG, KNOW, FORM, SKILL, SEARCH],
@@ -100,7 +100,7 @@ export const ADAPTATION_MAP_SHORT: ShortExplainerSpec = {
     },
     {
       label: "미세조정",
-      title: "능력이 모자라면 라벨 붙은 글로 학습합니다",
+      title: "능력이 모자라면 라벨 붙은 글로 학습",
       subtitle: "그리고 수단마다 같은 평가셋으로 다시 잽니다",
       diagram: {
         nodes: [EVAL("100문항"), WRONG, KNOW, FORM, SKILL, SEARCH, LORA, TUNE],

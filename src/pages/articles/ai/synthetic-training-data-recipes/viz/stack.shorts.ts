@@ -33,7 +33,7 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
     },
     {
       label: "합성",
-      title: "모델이 만든 합성 1세대는 흔한 쪽으로 쏠립니다",
+      title: "모델이 만든 합성 1세대는 어디로 쏠릴까요?",
       subtitle: "표본이 유한하면 드문 것은 잘 안 뽑힙니다",
       diagram: {
         nodes: [REAL, SYN1],
@@ -66,7 +66,7 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
     },
     {
       label: "쌓기",
-      title: "실제 자료를 남기고 합성을 더하면 달라집니다",
+      title: "실제 자료를 남기고 합성을 더하면?",
       subtitle: "꼬리가 계속 자료 안에 있습니다",
       diagram: {
         nodes: [REAL, SYN1, SYN2, COLL, MIX],

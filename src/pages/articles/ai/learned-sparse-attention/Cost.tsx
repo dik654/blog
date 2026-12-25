@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LEARNED_SPARSE_COST_SHORT } from "./viz/cost.shorts";
+import { LEARNED_SPARSE_COMPRESS_SHORT } from "./viz/compress.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -61,7 +62,7 @@ export default function Cost() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            DeepSeek-V3.2 보고서도 같은 사실을 적었습니다. 핵심 어텐션은 길이 L에 대해 L²에서 L·k로 줄지만 인덱서는 여전히 L²이고, 다만 이전 모델의 어텐션보다 훨씬 적은 계산이라고 말입니다. 인덱서를 줄이는 방법이 그 뒤의 두 절입니다. 먼저 그림으로 합계가 줄어드는 순서를 봅니다.
+            DeepSeek-V3.2 보고서도 같은 점을 적었습니다. 핵심 어텐션은 길이 L에 대해 L²에서 L·k로 줄지만 인덱서는 여전히 L²이고, 다만 이전 모델의 어텐션보다 훨씬 적은 계산이라는 것입니다. 인덱서를 줄이는 방법이 그 뒤의 두 절이고, 먼저 그림으로 합계가 줄어드는 순서를 봅니다.
           </p>
         </div>
         <ShortExplainer spec={LEARNED_SPARSE_COST_SHORT} />
@@ -71,7 +72,7 @@ export default function Cost() {
         <h2 className="mb-6 text-2xl font-bold">7. 먼저 묶고 나중에 고른다: 4칸을 1개로, 128칸을 1개로</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            인덱서가 훑는 칸이 병목이라면 칸 자체를 줄이는 길이 있습니다. DeepSeek-V4 보고서의 압축 희소 어텐션(CSA)은 연속한 m개 토큰의 KV를 하나로 합친 뒤에 같은 방식으로 점수를 매겨 상위 k개만 읽습니다. 합쳐진 항목 하나가 이웃과 일부 겹치는 2m개 항목에서 만들어지도록 겹쳐 압축한다는 설명도 있습니다.
+            인덱서가 훑는 칸이 병목이라면 칸 자체를 줄이는 길이 있는데, DeepSeek-V4 보고서의 압축 희소 어텐션(CSA)은 연속한 m개 토큰의 KV를 하나로 합친 뒤에 같은 방식으로 점수를 매겨 상위 k개만 읽습니다. 합쳐진 항목 하나가 이웃과 일부 겹치는 2m개 항목에서 만들어지도록 겹쳐 압축한다는 설명도 보고서에 있습니다.
           </p>
           <p className="leading-7">
             같은 보고서의 두 모델 설정에서 m은 4이고, 고르는 칸 수 k는 작은 쪽(Flash)이 512, 큰 쪽(Pro)이 1,024이며 인덱서 헤드는 64개입니다. 항목 하나가 토큰 4개를 대신하니 k가 512여도 원본 기준으로 2,048토큰을 덮고 1,024면 4,096토큰을 덮습니다. 후보 수는 1,048,576 ÷ 4 = 262,144개라 인덱서의 읽기가 4분의 1로 줄어 6절의 32 MiB가 됩니다.
@@ -79,11 +80,14 @@ export default function Cost() {
           <p className="leading-7">
             여기에 더 세게 묶은 층이 섞입니다. 압축률 m′가 128인 강한 압축 어텐션(HCA)은 1,048,576 ÷ 128 = 8,192개 항목만 남기고, 이 정도면 고르지 않고 전부 읽어도 됩니다. 두 모델 모두 처음 몇 층 뒤로는 CSA와 HCA를 번갈아 놓고, 최근 128토큰은 압축하지 않은 슬라이딩 윈도로 따로 봅니다.
           </p>
+        </div>
+        <ShortExplainer spec={LEARNED_SPARSE_COMPRESS_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
-            이 방식은 읽기뿐 아니라 저장도 줄입니다. 압축된 항목만 KV로 남기기 때문입니다. 층 하나가 CSA면 저장 공간이 4분의 1(262,144 × 576 B ≈ 144 MiB)이고 HCA면 128분의 1(8,192 × 576 B = 4.5 MiB)이니, 번갈아 놓으면 층 평균이 약 74 MiB로 576 MiB의 13% 남짓입니다(항목 크기가 같다는 가정이며 실제 항목 크기는 다릅니다).
+            압축은 읽기뿐 아니라 저장도 줄이는데, 압축된 항목만 KV로 남기기 때문입니다. 앞 그림의 마지막 장면에서 본 대로 고르기는 읽는 양만 줄이고 저장은 그대로 두니, 둘이 여기서 갈립니다.
           </p>
           <p className="leading-7">
-            앞 그림의 마지막 장면에서 본 읽기와 저장의 차이가 여기서 갈립니다. 고르기는 읽는 양만 줄이고, 압축은 저장하는 양까지 함께 줄입니다.
+            층 하나가 CSA면 저장 공간이 4분의 1(262,144 × 576 B ≈ 144 MiB), HCA면 128분의 1(8,192 × 576 B = 4.5 MiB)이고, 번갈아 놓으면 층 평균이 약 74 MiB로 576 MiB의 13% 남짓입니다(항목 크기가 같다는 가정이며 실제 항목 크기는 다릅니다).
           </p>
           <p className="leading-7">
             압축에는 값이 따릅니다. 4칸을 하나로 합치면 그 안의 개별 토큰은 더 이상 구분되지 않아 고르기의 정밀도가 4토큰 단위로 거칠어집니다. 정확한 문자열을 되찾아야 하는 과제에서 이 거칠기가 문제가 될 수 있고, 보고서는 이 점을 이득과 함께 따져 보여 주지 않으므로 이 글도 그 영향의 크기를 주장하지 않습니다.
@@ -104,11 +108,11 @@ export default function Cost() {
             층을 두 종류로 나눕니다. 직접 인덱서를 돌리는 Full 층이 앞에 서면, 뒤따르는 Shared 층은 가장 가까운 Full 층이 고른 칸 목록을 그대로 씁니다. 그림처럼 4층에 1번이면 인덱서 실행이 75% 줄고, 6절 계산으로는 인덱서 읽기가 128 MiB에서 32 MiB가 되어 합계 33.1 MiB, 전부 읽기의 17.4분의 1입니다.
           </p>
           <p className="leading-7">
-            어느 층을 Full로 둘지가 품질을 가릅니다. 논문은 학습 없이 정하는 법으로 탐욕 탐색을 씁니다. 모든 층이 Full인 상태에서 시작해, 한 층씩 Shared로 바꿔 보며 보정용 자료의 언어 모델링 손실이 가장 덜 오르는 층을 계속 바꿔 나갑니다. 1층은 항상 Full로 두고, 전체 탐색은 층 수 N에 대해 N(N−1)/2번의 순전파가 듭니다.
+            어느 층을 Full로 둘지가 품질을 가르므로, 논문은 학습 없이 정하는 법으로 탐욕 탐색을 씁니다. 모든 층이 Full인 상태에서 시작해 한 층씩 Shared로 바꿔 보며 보정용 자료의 언어 모델링 손실이 가장 덜 오르는 층을 계속 바꿔 나가는 식이고, 1층은 항상 Full로 둡니다. 전체 탐색은 층 수 N에 대해 N(N−1)/2번의 순전파가 필요합니다.
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-base">
+        <div className="my-6">
+          <table className="w-full border-collapse text-sm sm:text-base">
             <thead>
               <tr className="border-b text-left">
                 <th className="py-2 pr-3">인덱서를 남기는 비율</th>

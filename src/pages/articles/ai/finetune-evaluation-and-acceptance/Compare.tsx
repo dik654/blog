@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import IntervalViz from "./viz/IntervalViz";
+import PairedGridViz from "./viz/PairedGridViz";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -80,11 +81,14 @@ export default function Compare() {
         <h2 className="mb-6 text-2xl font-bold">5. 같은 문항을 두 모델이 푼 짝 비교</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            짝 비교는 두 모델이 둘 다 맞히거나 둘 다 틀린 문항을 버리고, 한쪽만 맞힌 문항만 셉니다. 어느 모델이 낫지 않다면 엇갈린 문항이 어느 쪽으로 가든 반반일 테니 동전을 던져 앞면이 나오는 횟수를 세는 것과 같고, 이것이 이항 검정입니다. 엇갈린 문항이 6개이고 전부 한 모델 쪽이면 양측 확률은 2 × (1/2)^6 = 0.031이라, 이만큼 치우쳤다면 우연이라고 보기 어렵습니다.
+            짝 비교는 두 모델이 둘 다 맞히거나 둘 다 틀린 문항을 버리고, 한쪽만 맞힌 문항만 셉니다. 어느 쪽도 낫지 않다면 엇갈린 문항이 어느 쪽으로 가든 반반일 테니 동전을 던져 앞면이 나오는 횟수를 세는 것과 같고, 이것이 이항 검정입니다. 엇갈린 문항이 6개이고 전부 한 모델 쪽이면 양측 확률은 2 × (1/2)^6 = 0.031이라, 이만큼 치우쳤다면 우연이라고 보기 어렵습니다.
           </p>
           <p className="leading-7">
-            200문항에서 ③은 맞히고 ④는 틀린 문항이 12개, 반대로 ④만 맞힌 문항이 20개라고 합시다. ④가 8문항 앞서 4점 이득이지만 엇갈린 32문항에서 20 대 12는 양측 확률이 0.215라서 우연으로 설명됩니다. ④만 맞힌 문항이 24개이고 ③만 맞힌 문항이 8개라면 8점 이득에 확률 0.007이 되어 구분됩니다.
+            200문항에서 ③은 맞히고 ④는 틀린 문항이 12개, 반대로 ④만 맞힌 문항이 20개라고 합시다. ④가 8문항 앞서 4점 이득이지만 엇갈린 32문항에서 20 대 12는 양측 확률이 0.215라서 우연으로 설명됩니다. ④만 맞힌 문항이 24개이고 ③만 맞힌 문항이 8개라면 8점 이득에 확률 0.007이 되어 구분됩니다. 아래 그림이 두 사례를 네 칸으로 나눠 보입니다.
           </p>
+        </div>
+        <PairedGridViz />
+        <div className={PROSE}>
           <p className="leading-7">
             앞의 100건 사례도 같습니다. 엇갈린 문항이 26개이고 한쪽만 맞힌 것이 18 대 8이면 양측 확률이 0.076이라 아직 우연일 수 있고, 19 대 7이어야 0.029로 5% 선을 넘습니다. 이 계산은 같은 문항을 두 모델에 모두 넣어야 성립하므로, 평가 결과를 문항별로 저장해 두는 일이 비교의 전제입니다. 원리와 설계는 <Link to="/cs/ai/paired-experiment-design">짝 비교 실험 글</Link>에 있습니다.
           </p>

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { DMA_STEPS_SHORT } from "./viz/dma.shorts";
+import { BAR_CONFIG_SHORT } from "./viz/config.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -38,6 +39,9 @@ export default function Opening() {
           <p className="leading-7">
             배정은 두 번에 걸쳐 일어납니다. 운영체제가 먼저 칸마다 "얼마짜리 창이 필요한가"를 알아내고(다음 절), 모든 장치의 요구를 겹치지 않게 물리 주소 공간에 놓은 뒤 시작 주소를 칸에 적어 넣습니다. 그다음부터는 그 범위로 가는 읽기·쓰기 패킷이 그 장치로 배달되고, 스위치는 패킷의 주소가 어느 포트 아래 창에 들어가는지만 보고 길을 고릅니다.
           </p>
+        </div>
+        <ShortExplainer spec={BAR_CONFIG_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             칸의 맨 아래 비트는 주소가 아니라 종류 표시입니다. 리눅스 헤더에서 0x01은 0이면 메모리 창, 1이면 I/O 창이고, 0x04는 64비트 창, 0x08은 프리페치 가능을 뜻합니다(pci_regs.h, 2026-12-25 확인).
           </p>

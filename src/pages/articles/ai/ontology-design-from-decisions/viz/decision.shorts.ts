@@ -39,7 +39,7 @@ export const ONTOLOGY_DECISION_SHORT: ShortExplainerSpec = {
         highlight: ["decision"],
       },
       takeaway: "구매 담당자의 **대체 발주 지시**가 결정입니다",
-      narration: "메모를 다시 읽는 대신 결정 문장을 먼저 씁니다. 구매 담당자가 매일 아침 내리는 결정을 한 문장으로 씁니다. 약속 납기를 못 맞출 라인을 찾아 다른 공급사에 대체 발주를 지시하는 일입니다.",
+      narration: "메모를 다시 읽기 전에 결정 문장부터 씁니다. 구매 담당자가 매일 아침 내리는 결정, 곧 약속 납기를 못 맞출 라인을 찾아 다른 공급사에 대체 발주를 지시하는 일입니다.",
       mentions: ["결정 문장", "대체 발주 지시"],
           },
     {

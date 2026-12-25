@@ -26,7 +26,7 @@ export const SOURCE_PIPELINE_SHORT: ShortExplainerSpec = {
       subtitle: "ERP는 P-00417, 구매는 417, 엑셀은 P-417",
       diagram: { nodes: [SRC(true)], marks: [{ x: 144, y: 110, text: "P-00417 · 417 · P-417", anchor: "middle" }], highlight: ["src"] },
       takeaway: "먼저 **품번 셋**이 같은 것인지부터입니다",
-      narration: "원천 표 세 장(ERP, 구매 시스템, 엑셀)에는 같은 부품이 P-00417, 417, P-417로 적혀 있습니다. 올리려면 먼저 이 셋이 같은 부품이라는 것을 맞춰야 하는 원천 표들입니다.",
+      narration: "원천 표 세 장(ERP, 구매 시스템, 엑셀)에는 같은 부품이 P-00417, 417, P-417로 적혀 있습니다. 올리려면 먼저 이 셋이 같은 부품이라는 것부터 맞춰야 합니다.",
       mentions: ["원천 표", "P-00417", "417", "P-417"],
     },
     {
@@ -43,7 +43,7 @@ export const SOURCE_PIPELINE_SHORT: ShortExplainerSpec = {
       title: "모든 쌍을 비교하지 않고 후보만 남깁니다",
       subtitle: "1,000건의 모든 쌍은 499,500개입니다",
       diagram: { nodes: [SRC(), NORM, BLOCK], edges: [{ from: "src", to: "norm", dir: "none" }, { from: "norm", to: "block", label: "후보만", labelSide: "flip" }], pulses: [{ from: "norm", to: "block", kind: "payload" }], marks: [{ x: 144, y: 160, text: "49,500쌍만 비교", anchor: "middle" }], highlight: ["block"] },
-      takeaway: "후보를 줄여 쌍이 **49,500**개로 줄어듭니다",
+      takeaway: "후보만 남기면 쌍이 **49,500**개가 됩니다",
       narration: "레코드 1,000건의 모든 쌍은 499,500개입니다. 차단은 100건씩 열 칸으로 나눠 같은 칸 안의 후보만 비교하는 것이고, 그러면 49,500쌍이면 됩니다.",
       mentions: ["차단", "후보만", "49,500"],
     },
@@ -53,7 +53,7 @@ export const SOURCE_PIPELINE_SHORT: ShortExplainerSpec = {
       subtitle: "이름이 같으면 +9.64, 다르면 -4.31입니다",
       diagram: { nodes: [SRC(), NORM, BLOCK, SCORE], edges: [{ from: "src", to: "norm", dir: "none" }, { from: "norm", to: "block", dir: "none" }, { from: "block", to: "score" }], pulses: [{ from: "block", to: "score", kind: "payload" }], marks: [{ x: 144, y: 160, text: "청솔정밀 0.9996", anchor: "middle" }], highlight: ["score"] },
       takeaway: "무게를 더하면 **0.9996** 같은 확률이 나옵니다",
-      narration: "후보 쌍마다 필드별 증거의 무게 합으로 같은 개체일 확률을 얻는 것이 점수입니다. 청솔정밀은 11.38이 되어 0.9996이고, 해오름부품은 V-402가 0.9996, V-405가 0.97입니다.",
+      narration: "점수는 후보 쌍마다 필드별 증거를 무게 합으로 더해 같은 개체일 확률을 얻는 일입니다. 청솔정밀은 11.38이 되어 0.9996이고, 해오름부품은 V-402가 0.9996, V-405가 0.97입니다.",
       mentions: ["점수", "무게 합", "0.9996"],
     },
     {

@@ -28,7 +28,7 @@ export default function Opening() {
             승인된 대체 공급사 마루씰은 리드타임이 7일이니 오늘 시키면 1월 12일에 들어오고 1월 14일에 도착해 약속을 지킵니다. 기존 공급사 청솔정밀의 단가가 15,000원, 마루씰이 18,500원이라 40개를 옮기면 추가 비용은 40 × (18,500 − 15,000) = 140,000원입니다. 요청서의 지표 12개 중 이 결정에 쓰이는 숫자는 서넛뿐이고, 그래서 현장 엔지니어의 첫 일은 화면을 만드는 게 아니라 이 결정을 찾아내는 것입니다.
           </p>
           <p className="leading-7">
-            이런 일을 하는 직무를 현장 배치 엔지니어(forward deployed engineer, 줄여서 FDE)라고 부릅니다. 고객 현장에 들어가 고객의 문제를 운영에서 돌아가는 코드로 풀고, 풀면서 알게 된 것을 제품 쪽으로 돌려보내는 일입니다. 이름이 어디서 왔는지부터 보고, 공고가 이 직무의 책임을 어떻게 적는지, 비슷한 직무와 어디서 갈리는지를 차례로 짚겠습니다. 실제 현장에서 이런 장면이 어떻게 흘러갔는지는 바로 다음 글인 <Link to="/cs/ai/forward-deployed-field-cases">현장 사례집</Link>에 모았습니다.
+            이런 일을 하는 직무를 현장 배치 엔지니어(forward deployed engineer, 줄여서 FDE)라고 부릅니다. 고객 현장에 들어가 고객의 문제를 운영에서 돌아가는 코드로 풀고, 풀면서 알게 된 것을 제품 쪽으로 돌려보내는 일이죠. 이름이 어디서 왔는지부터 보고, 공고가 이 직무의 책임을 어떻게 적는지, 비슷한 직무와 어디서 갈리는지를 차례로 짚겠습니다. 실제 현장에서 이런 장면이 어떻게 흘러갔는지는 바로 다음 글인 <Link to="/cs/ai/forward-deployed-field-cases">현장 사례집</Link>에 모았습니다.
           </p>
         </div>
         <ContentBoundary article="forward-deployed-engineering-role" />
@@ -71,28 +71,24 @@ export default function Opening() {
               <tr className="border-b text-left">
                 <th className="py-2 pr-3">공고</th>
                 <th className="py-2 pr-3">책임으로 적은 일</th>
-                <th className="py-2 pr-3">성공을 재는 말</th>
-                <th className="py-2">출장</th>
+                <th className="py-2">성공을 재는 말</th>
               </tr>
             </thead>
             <tbody className="align-top">
               <tr className="border-b">
                 <td className="py-2 pr-3">Palantir (Forward Deployed AI Engineer)</td>
                 <td className="py-2 pr-3">고객과 직접 일하며 생성형 AI 전략과 구현을 맡고, 흐름을 끝에서 끝까지 만들어 운영에 올림. 소규모 팀으로 위험이 큰 프로젝트의 납품을 책임짐</td>
-                <td className="py-2 pr-3">"학술 벤치마크가 아니라 실제 사업 문제를 푼다". 현장에서 배운 것을 제품군으로 돌려줄 기회를 언급</td>
-                <td className="py-2">최대 25%</td>
+                <td className="py-2">"학술 벤치마크가 아니라 실제 사업 문제를 푼다". 현장에서 배운 것을 제품군으로 돌려줄 기회를 언급</td>
               </tr>
               <tr className="border-b">
                 <td className="py-2 pr-3">OpenAI (Forward Deployed Engineer, 더블린, 2026-11-23 게시)</td>
                 <td className="py-2 pr-3">발견, 기술 범위 정하기, 시스템 설계, 구축, 운영 배포까지 소유. 고객 팀과 붙어서 일하고 필요하면 직접 코드를 씀. 되풀이되는 방식은 도구·절차서·부품으로 굳힘</td>
-                <td className="py-2 pr-3">운영 채택, 측정되는 업무 영향, 제품과 모델 로드맵을 바꾸는 평가 기반 피드백</td>
-                <td className="py-2">최대 50%</td>
+                <td className="py-2">운영 채택, 측정되는 업무 영향, 제품과 모델 로드맵을 바꾸는 평가 기반 피드백</td>
               </tr>
               <tr className="border-b">
                 <td className="py-2 pr-3">Anthropic (Forward Deployed Engineer)</td>
                 <td className="py-2 pr-3">고객 시스템 안에서 자사 모델로 운영 응용을 만듦. 산출물로 MCP 서버, 하위 에이전트, 에이전트 스킬을 예로 듦. 반복되는 배포 방식을 정리해 제품·엔지니어링 팀에 돌려줌</td>
-                <td className="py-2 pr-3">공고에 숫자 척도는 없고 고객 요구 충족과 반복 패턴의 환류가 책임 목록에 있음</td>
-                <td className="py-2">약 25%</td>
+                <td className="py-2">공고에 숫자 척도는 없고 고객 요구 충족과 반복 패턴의 환류가 책임 목록에 있음</td>
               </tr>
             </tbody>
           </table>

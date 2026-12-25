@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CLUSTER_WEAK_LINK_SHORT } from "./viz/cluster.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -171,6 +173,9 @@ def norm_part(s):
           <p className="text-lg leading-8">
             쌍 판정은 개체로 묶어야 쓸 수 있습니다. A=B이고 B=C이면 A=C로 보는 추이 폐포를 쓰는데, 약한 연결 하나가 서로 다른 두 덩어리를 한꺼번에 합칠 수 있어서 조심해야 합니다. 예를 들어 강한 연결로 이어진 셋(A-B-C)과 넷(D-E-F-G)에 C와 D를 잇는 약한 쌍 하나가 들어오면 크기 3과 4였던 덩어리가 7로 합쳐집니다(실행 확인: 유니온-파인드).
           </p>
+        </div>
+        <ShortExplainer spec={CLUSTER_WEAK_LINK_SHORT} />
+        <div className={PROSE}>
           <p className="leading-7">
             그래서 쌍의 확률이 문턱 근처인 연결은 군집을 만들기 전에 사람이 보게 하고, 군집 크기가 갑자기 큰 것도 따로 걸러 봅니다. 큰 덩어리는 대개 잘못 합친 것이라는 경험칙인데, 이는 근거 문헌을 열어 본 것이 아니라 일반 관행입니다.
           </p>

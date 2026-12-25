@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import GateBarsViz from "./viz/GateBarsViz";
+import PassIntervalViz from "./viz/PassIntervalViz";
 import { SYNTHETIC_STACK_SHORT } from "./viz/stack.shorts";
 
 const PROSE =
@@ -56,6 +58,7 @@ cited_ok("21일입니다.", chunk)           # False: 인용이 없음`}</pre>
           conclusion="기계가 5,400개를 2,268개로 줄이면 사람은 그중 일부(150건)만 읽습니다. 이 2,268개가 6절에서 합격률을 곱할 대상입니다."
           caveats={["통과율 90%, 83%(1/1.2), 70%, 80%는 가정이라 내 자료에서는 거름마다 직접 세어 봐야 합니다. 거름의 순서를 바꿔도 최종 건수가 달라질 수 있습니다."]}
         />
+        <GateBarsViz />
       </section>
 
       <section id="sample-review" data-teach-level="3" className="scroll-mt-20">
@@ -86,6 +89,7 @@ cited_ok("21일입니다.", chunk)           # False: 인용이 없음`}</pre>
           conclusion="합성으로 쓸 수 있는 문답은 약 2,087개(1,989~2,184)로 어림합니다. 이 값은 6절의 표본 합격률을 전체에 적용한 추정이지 전수 검수의 결과가 아닙니다."
           caveats={["표본 합격률은 뽑지 않은 건이 표본과 같은 성질이라는 전제 위의 추정입니다. 유형별로 합격률을 따로 보면 약한 유형이 드러납니다."]}
         />
+        <PassIntervalViz />
         <div className={PROSE}>
           <p className="leading-7">
             합격률이 목표에 못 미치는 원인은 대개 사람이 읽을 때 드러납니다. 질문 유형이 한쪽으로 몰렸는지, 답이 조각 밖 지식을 끌어왔는지, 모른다고 해야 할 질문에 억지로 답했는지를 분류해 두면 지시문의 어디를 고칠지 정해집니다. 라벨 일치도와 중복·누출 거르기는 <Link to="/cs/ai/training-data-quality-gates">자료 품질 글</Link>이 이어서 다룹니다.
