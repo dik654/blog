@@ -16,22 +16,22 @@ const SCENES = [
   {
     label: "MLA KV 전체",
     summary: "27KiB × 1,048,576 = 27GiB",
-    note: "MLA 24층이 token 하나마다 576개씩 남기면 27KiB입니다. 공개 최대 문맥 1,048,576 token을 채우면 27GiB가 됩니다. 아직 16장의 rank 어디에도 놓기 전입니다.",
+    note: "MLA 24층이 token 하나마다 576개씩 남기면 27KiB다. 공개 최대 문맥 1,048,576 token을 채우면 27GiB가 된다. 아직 16장의 rank 어디에도 놓기 전이다.",
   },
   {
     label: "TP16만 쓰면",
     summary: "rank마다 27GiB",
-    note: "TP(tensor parallel)는 head를 여러 rank에 나눠 맡기는데, MLA cache는 KV head 1개로 등록되어 TP로 나눌 head가 없습니다. 16장 모두 같은 27GiB를 들고, 16장을 합치면 같은 latent가 16벌, 432GiB입니다.",
+    note: "TP(tensor parallel)는 head를 여러 rank에 나눠 맡기는데, MLA cache는 KV head 1개로 등록되어 TP로 나눌 head가 없다. 16장 모두 같은 27GiB를 들고, 16장을 합치면 같은 latent가 16벌, 432GiB다.",
   },
   {
     label: "DCP16을 켜면",
     summary: "27GiB ÷ 16 ≈ 1.7GiB",
-    note: "decode context parallel(DCP)은 복제되던 MLA KV를 token 축으로 다시 나눕니다. token을 16장에 번갈아 놓아 각 rank가 16분의 1만 들고, 16장을 합치면 27GiB 한 벌입니다.",
+    note: "decode context parallel(DCP)은 복제되던 MLA KV를 token 축으로 다시 나눈다. token을 16장에 번갈아 놓아 각 rank가 16분의 1만 들고, 16장을 합치면 27GiB 한 벌이다.",
   },
   {
     label: "KDA state는 head로",
     summary: "96 head ÷ 16 = 6 head",
-    note: "KDA state는 request당 약 414MiB이고 문맥 길이와 무관합니다. head 96개를 TP16으로 나누면 rank마다 head 6개, 약 26MiB입니다.",
+    note: "KDA state는 request당 약 414MiB이고 문맥 길이와 무관하다. head 96개를 TP16으로 나누면 rank마다 head 6개, 약 26MiB다.",
   },
 ] as const;
 
@@ -73,9 +73,9 @@ export default function RankSplitViz() {
   return (
     <SceneShell
       eyebrow="rank 16장에 놓기"
-      title="TP는 MLA KV를 복제하고, DCP는 token으로 나눕니다"
-      description="칸 하나가 GPU rank 한 장(r0~r15)이고, 막대는 그 rank가 드는 몫을 request 하나의 전체(MLA KV 27GiB 또는 KDA state 약 414MiB)에 대한 비율로 그립니다. 파랑은 MLA KV, 청록은 KDA state입니다."
-      note="1M token request 하나, MLA KV BF16·KDA float32 가정의 계산이며 측정값이 아닙니다. 파랑과 청록은 전체 크기가 달라 막대끼리 길이를 비교하지 않습니다. token을 rank에 번갈아 놓는 순서(token 0은 rank 0, 1은 rank 1 …)는 '번갈아'를 그림으로 옮긴 설명용 배치입니다(가정). Convolution state와 block padding은 뺐습니다."
+      title="TP는 MLA KV를 복제하고, DCP는 token으로 나눈다"
+      description="칸 하나가 GPU rank 한 장(r0~r15)이고, 막대는 그 rank가 드는 몫을 request 하나의 전체(MLA KV 27GiB 또는 KDA state 약 414MiB)에 대한 비율로 그린다. 파랑은 MLA KV, 청록은 KDA state다."
+      note="1M token request 하나, MLA KV BF16·KDA float32 가정의 계산이며 측정값이 아니다. 파랑과 청록은 전체 크기가 달라 막대끼리 길이를 비교하지 않는다. token을 rank에 번갈아 놓는 순서(token 0은 rank 0, 1은 rank 1 …)는 '번갈아'를 그림으로 옮긴 설명용 배치다(가정). Convolution state와 block padding은 뺐다."
       ariaLabel="MLA KV와 KDA state가 rank 16장에 복제되거나 나뉘는 방식"
       scenes={SCENES}
       render={(active) => (

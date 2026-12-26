@@ -5,11 +5,11 @@ import SceneShell from "./SceneShell";
  * 평면의 위치와 크기는 모양을 보이기 위한 가정이며 학습 결과가 아닙니다.
  */
 const SCENES = [
-  { label: "AE: 입력마다 점 하나", summary: "z = f(x)", note: "같은 입력은 항상 같은 점으로 갑니다. 그 점에서 입력을 다시 만들 때의 오차를 줄입니다." },
-  { label: "AE: 점 사이의 빈 자리", summary: "decoder 출력이 정해지지 않음", note: "학습 점 사이에서 decoder가 무엇을 낼지 정해지지 않습니다. prior(미리 정한 z의 분포)에서 뽑아 생성하는 모델이 자동으로 되지는 않습니다." },
-  { label: "VAE: 입력마다 분포 하나", summary: "qφ(z|x)의 μ와 σ²", note: "encoder는 점 대신 중심 μ와 축별 분산 σ²를 냅니다. 축 사이 covariance를 0으로 둔 기본 VAE라 타원이 축에 나란합니다." },
-  { label: "VAE: prior와 비교", summary: "멀어질수록 KL 비용", note: "KL은 두 분포의 차이를 재는 값입니다. 분포가 prior에서 지나치게 멀어지지 않게 해 prior sample을 decoder에 넣을 수 있는 조건을 만듭니다." },
-  { label: "그래도 보장은 아닙니다", summary: "빈틈·해석 가능성 보장 없음", note: "구멍 없이 완전히 채워지거나 각 축이 사람에게 해석 가능한 요인으로 나뉜다고 보장하지는 않습니다." },
+  { label: "AE: 입력마다 점 하나", summary: "z = f(x)", note: "같은 입력은 항상 같은 점으로 간다. 학습은 그 점에서 입력을 다시 만들 때의 오차를 줄이는 쪽으로 진행된다." },
+  { label: "AE: 점 사이의 빈 자리", summary: "decoder 출력이 정해지지 않음", note: "학습 점 사이에서 decoder가 무엇을 낼지는 정해지지 않는다. prior(미리 정한 z의 분포)에서 뽑아 생성하는 모델이 자동으로 되지는 않는다." },
+  { label: "VAE: 입력마다 분포 하나", summary: "qφ(z|x)의 μ와 σ²", note: "encoder는 점 대신 중심 μ와 축별 분산 σ²를 낸다. 축 사이 covariance를 0으로 둔 기본 VAE라 타원이 축에 나란하다." },
+  { label: "VAE: prior와 비교", summary: "멀어질수록 KL 비용", note: "KL은 두 분포의 차이를 재는 값이다. 분포가 prior에서 지나치게 멀어지지 않게 해 prior sample을 decoder에 넣을 수 있는 조건을 만든다." },
+  { label: "그래도 보장은 아니다", summary: "빈틈·해석 가능성 보장 없음", note: "구멍 없이 완전히 채워지거나 각 축이 사람에게 해석 가능한 요인으로 나뉜다고 보장하지는 않는다." },
 ] as const;
 
 const W = 360;
@@ -40,8 +40,8 @@ export default function LatentContractViz() {
   return (
     <SceneShell
       eyebrow="latent space"
-      title="한 점을 정하는 일과 분포를 정하는 일은 빈 자리에서 갈립니다"
-      description="평면은 입력을 압축한 좌표 z의 공간(latent space)이고 두 축만 그렸습니다. 위치와 크기는 학습 결과가 아니라 모양을 보이는 그림입니다(가정)."
+      title="한 점을 정하는 일과 분포를 정하는 일은 빈 자리에서 갈린다"
+      description="평면은 입력을 압축한 좌표 z의 공간(latent space)이고 두 축만 그렸다. 위치와 크기는 학습 결과가 아니라 모양을 보이기 위한 그림이다(가정)."
       ariaLabel="autoencoder의 점과 VAE의 분포를 latent 평면에서 비교하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

@@ -24,19 +24,19 @@ const SCENES: { label: string; summary: string; note: string; group: number }[] 
   {
     label: "한 방향끼리 대응",
     summary: `A₁ ↔ B₁ · cos ${cosDeg(10)}`,
-    note: "두 SAE에서 방향이 거의 겹치는 feature가 한 쌍씩 짝을 이룹니다. 번호가 달라도 direction과 activation이 맞으면 같은 후보로 봅니다.",
+    note: "두 SAE에서 방향이 거의 겹치는 feature가 한 쌍씩 짝을 이룬다. 번호가 달라도 direction과 activation이 맞으면 같은 후보로 본다.",
     group: 0,
   },
   {
     label: "split",
     summary: `A₂ → B₂, B₃ · 각 cos ${cosDeg(20)}`,
-    note: "SAE A의 feature 하나에 SAE B의 두 방향이 양옆에서 비슷하게 가깝습니다. 한 feature가 두 direction으로 갈라졌으므로 split으로 분류하고, A₂가 켜지던 example이 B₂와 B₃ 쪽으로 나뉘는지도 activation overlap으로 확인합니다.",
+    note: "SAE A의 feature 하나에 SAE B의 두 방향이 양옆에서 비슷하게 가깝다. 한 feature가 두 direction으로 갈라졌으므로 split으로 분류하고, A₂가 켜지던 example이 B₂와 B₃ 쪽으로 나뉘는지도 activation overlap으로 확인한다.",
     group: 1,
   },
   {
     label: "merge",
     summary: `A₃, A₄ → B₄ · 각 cos ${cosDeg(15)}`,
-    note: "SAE A의 두 feature가 SAE B에서는 그 사이의 한 방향으로 모였습니다. 여러 feature가 하나로 모였으므로 merge입니다.",
+    note: "SAE A의 두 feature가 SAE B에서는 그 사이의 한 방향으로 모였다. 여러 feature가 하나로 모였으므로 merge이다.",
     group: 2,
   },
 ];
@@ -86,10 +86,10 @@ export default function SplitMergeViz() {
   return (
     <SceneShell
       eyebrow="feature stability"
-      title="번호 대신 방향을 겹쳐 대응·split·merge를 가립니다"
-      description="실선은 SAE A, 점선은 width와 seed만 바꾼 SAE B의 decoder direction입니다. 두 방향의 cosine similarity가 1에 가까울수록 같은 쪽을 가리킵니다. 2차원 반원과 각도는 그림을 위한 가정입니다."
+      title="번호 대신 방향을 겹쳐 대응·split·merge를 가린다"
+      description="실선은 SAE A, 점선은 width와 seed만 바꾼 SAE B의 decoder direction이다. 두 방향의 cosine similarity가 1에 가까울수록 같은 쪽을 가리킨다. 2차원 반원과 각도는 그림을 위한 가정이다."
       ariaLabel="두 SAE의 decoder direction을 겹쳐 대응, split, merge를 분류하는 세 장면"
-      note="비교할 때는 model·hook·normalization과 sparsity 또는 LM loss recovery 조건을 맞춥니다."
+      note="비교할 때는 model·hook·normalization과 sparsity 또는 LM loss recovery 조건을 맞춘다."
       scenes={SCENES}
       render={(i) => <Fan group={SCENES[i].group} />}
     />

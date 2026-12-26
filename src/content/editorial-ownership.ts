@@ -279,11 +279,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "지수·사인·코사인 급수와 Euler 관계는 NIST DLMF의 식과 수렴 범위로 확인합니다.",
+        rule: "지수·사인·코사인 급수와 Euler 관계는 NIST DLMF의 식과 수렴 범위로 확인한다.",
       },
       {
         kind: "standard",
-        rule: "현재 위상, 누적 회전량, 수치 근사 오차와 DFT normalization을 서로 다른 기록으로 구분합니다.",
+        rule: "현재 위상, 누적 회전량, 수치 근사 오차와 DFT normalization을 서로 다른 기록으로 구분한다.",
       },
     ],
   },
@@ -345,15 +345,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "차수와 안정성은 방법·매끄러움·오차 전파·시간 구간의 조건을 명시하고 국소 오차의 정규화 정의를 확인합니다.",
+        rule: "차수와 안정성은 방법·매끄러움·오차 전파·시간 구간의 조건을 명시하고 국소 오차의 정규화 정의를 확인한다.",
       },
       {
         kind: "standard",
-        rule: "고정 원문의 버전·전체 파일·호출 경로에 같은 사례를 적용하며 수동 추적과 실제 라이브러리 실행을 구분합니다.",
+        rule: "고정 원문의 버전·전체 파일·호출 경로에 같은 사례를 적용하며 수동 추적과 실제 라이브러리 실행을 구분한다.",
       },
       {
         kind: "standard",
-        rule: "Itô 해석의 시간·상태 단위와 g²h 또는 hGGᵀ를 확인하고 Brownian 증가량 합과 최종 상태의 분산을 구분합니다.",
+        rule: "Itô 해석의 시간·상태 단위와 g²h 또는 hGGᵀ를 확인하고 Brownian 증가량 합과 최종 상태의 분산을 구분한다.",
       },
     ],
   },
@@ -25498,19 +25498,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Cooley–Tukey 스캔의 식 번호·인덱스·부호를 확인한 뒤 같은 네 입력에 대입합니다.",
+        rule: "Cooley–Tukey 스캔의 식 번호·인덱스·부호를 확인한 뒤 같은 네 입력에 대입한다.",
       },
       {
         kind: "project-measurement",
-        rule: "고정 KISS FFT 원문을 수정하지 않고 C 호출 예제와 CPU에서 컴파일해 네 값·역배율·같은 포인터 경로를 확인합니다.",
+        rule: "고정 KISS FFT 원문을 수정하지 않고 C 호출 예제와 CPU에서 컴파일해 네 값·역배율·같은 포인터 경로를 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "Whisper 고정 원문과 FNet·Hyena의 실제 식을 대입한 근거를 전체 모델 실행·성능 재현과 구별합니다.",
+        rule: "Whisper 고정 원문과 FNet·Hyena의 실제 식을 대입한 근거를 전체 모델 실행·성능 재현과 구별한다.",
       },
       {
         kind: "standard",
-        rule: "유한 DFT 가역성과 연속 표집 복원, 대수적 동일성과 반올림 비트, 원형 연산과 padding한 선형 연산을 구별합니다.",
+        rule: "유한 DFT 가역성과 연속 표집 복원, 대수적 동일성과 반올림 비트, 원형 연산과 padding한 선형 연산을 구별한다.",
       },
     ],
   },

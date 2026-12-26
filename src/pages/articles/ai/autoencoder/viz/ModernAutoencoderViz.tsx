@@ -174,17 +174,17 @@ function LearningViz({ id, eyebrow, title, description, scenes, edgeLabels, note
 }
 
 export function AutoencoderFoundationViz() {
-  return <LearningViz id="autoencoder-foundation-flow" eyebrow="네 숫자의 복원 경로" title="네 자리를 두 자리로 줄였다가 다시 네 자리로 복원합니다" description="재생하거나 단계를 눌러 같은 숫자가 어디에서 줄고, 복원되고, 오차가 되는지 따라가세요. 모든 수치는 계산 경로를 위한 가정입니다." scenes={[
+  return <LearningViz id="autoencoder-foundation-flow" eyebrow="네 숫자의 복원 경로" title="네 자리를 두 자리로 줄였다가 다시 네 자리로 복원한다" description="재생하거나 단계를 눌러 같은 숫자가 어디에서 줄고, 복원되고, 오차가 되는지 따라가 보자. 모든 수치는 계산 경로를 위한 가정이다." scenes={[
     { label: "입력 x", caption: "[1.0, 0.0, 0.8, 0.2]", shape: "sample" },
     { label: "중간값 z", caption: "[0.9, 0.1] 두 자리만 전달", shape: "bottleneck" },
     { label: "복원 x̂", caption: "[0.9, 0.1, 0.9, 0.1]", shape: "sample" },
     { label: "오차 MSE", caption: "네 제곱 오차의 평균 0.01", shape: "gauge" },
   ]} edgeLabels={["두 값으로", "네 값으로", "원본과 비교"]} notes={[
-    "복원할 자료는 네 자리 x=[1.0, 0.0, 0.8, 0.2]입니다. 이 단계에서는 부품 이름보다 입력의 자리 수와 값을 먼저 고정합니다.",
-    "첫째·셋째 자리의 평균은 0.9, 둘째·넷째 자리의 평균은 0.1입니다. 다음 계산에는 이 두 값만 넘어갑니다.",
-    "두 값을 원래 묶음의 자리에 되돌리면 x̂=[0.9, 0.1, 0.9, 0.1]이 됩니다. 실제 학습에서는 두 함수의 parameter를 loss로 함께 고칩니다.",
-    "원본과 복원의 차이는 [0.1, −0.1, −0.1, 0.1]입니다. 각각 제곱하면 0.01이고, 네 값을 평균내도 MSE는 0.01입니다.",
-  ]} note="이 그림의 평균내기와 되돌리기는 학습 결과가 아니라 경로를 셀 수 있게 만든 교육용 가정입니다. 실제 autoencoder는 encoder와 decoder의 parameter를 데이터에서 학습합니다." />;
+    "복원할 자료는 네 자리 x=[1.0, 0.0, 0.8, 0.2]이다. 이 단계에서는 부품 이름보다 입력의 자리 수와 값을 먼저 고정한다.",
+    "첫째·셋째 자리의 평균은 0.9, 둘째·넷째 자리의 평균은 0.1이다. 다음 계산에는 이 두 값만 넘어간다.",
+    "두 값을 원래 묶음의 자리에 되돌리면 x̂=[0.9, 0.1, 0.9, 0.1]이 된다. 실제 학습에서는 두 함수의 parameter를 loss로 함께 고친다.",
+    "원본과 복원의 차이는 [0.1, −0.1, −0.1, 0.1]이다. 각각 제곱하면 0.01이고, 네 값을 평균내도 MSE는 0.01이다.",
+  ]} note="이 그림의 평균내기와 되돌리기는 학습 결과가 아니라 경로를 셀 수 있게 만든 교육용 가정이다. 실제 autoencoder는 encoder와 decoder의 parameter를 데이터에서 학습한다." />;
 }
 
 export function LinearPcaViz() {

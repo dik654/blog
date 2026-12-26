@@ -105,7 +105,7 @@ function measureInPage() {
   out.vizCount = { svg: viz.filter((v) => v.el.tagName.toLowerCase() === "svg" || v.el.querySelector?.("svg[role=img]")).length, html: viz.filter((v) => !(v.el.tagName.toLowerCase() === "svg" || v.el.querySelector?.("svg[role=img]"))).length };
   out.firstVizTop = viz.length ? Math.round(Math.min(...viz.map((v) => v.top))) : null;
   // ④ 절 머리 그림이 없는 절
-  const review = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract)$/;
+  const review = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|sources|references|learning-contract)$/;
   const sections = [...(content ?? article).querySelectorAll("section[id]")].filter(
     (s) => !review.test(s.id) && visible(s) && [...s.querySelectorAll("h2")].some((h) => h.closest("section") === s),
   );

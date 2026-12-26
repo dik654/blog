@@ -5,10 +5,10 @@ import { Arrow, Plane } from "./Plane";
  * 본문 대응: #complex-plane — z=3+4i, iz=−4+3i, 두 번 돌린 −z=−3−4i, 켤레 z̄=3−4i.
  */
 const SCENES = [
-  { label: "z = 3 + 4i", summary: "실수부 3 · 허수부 4", note: "가로 좌표가 실수부, 세로 좌표가 허수부입니다. 허수부는 4이지 4i가 아닙니다." },
-  { label: "i를 한 번 곱하면", summary: "iz = −4 + 3i", note: "규칙 (a,b)→(−b,a)가 곱셈 한 번으로 나옵니다. 네 번 곱하면 i⁴=1 때문에 처음 값입니다." },
-  { label: "i를 두 번 곱하면", summary: "−z = −3 − 4i", note: "두 번의 1/4바퀴는 원점의 반대편입니다. 두 좌표의 부호가 모두 바뀝니다." },
-  { label: "켤레", summary: "z̄ = 3 − 4i", note: "켤레는 허수부의 부호만 바꾼 수입니다. 가로축에 비춘 반사라서 −z와 다른 점이고, 모든 점에 같은 각도를 더하는 회전이 아닙니다." },
+  { label: "z = 3 + 4i", summary: "실수부 3 · 허수부 4", note: "가로 좌표가 실수부, 세로 좌표가 허수부다. 허수부는 4이지 4i가 아니다." },
+  { label: "i를 한 번 곱하면", summary: "iz = −4 + 3i", note: "규칙 (a,b)→(−b,a)가 곱셈 한 번으로 나온다. 네 번 곱하면 i⁴=1 때문에 처음 값이다." },
+  { label: "i를 두 번 곱하면", summary: "−z = −3 − 4i", note: "두 번의 1/4바퀴는 원점의 반대편이어서 두 좌표의 부호가 모두 바뀐다." },
+  { label: "켤레", summary: "z̄ = 3 − 4i", note: "켤레는 허수부의 부호만 바꾼 수다. 가로축에 비춘 반사라서 −z와 다른 점이고, 모든 점에 같은 각도를 더하는 회전이 아니다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -19,8 +19,8 @@ export default function ConjugateVsNegViz() {
   return (
     <SceneShell
       eyebrow="평면 위의 복소수"
-      title="두 번 돌린 점과 켤레는 다른 자리에 있습니다"
-      description="가로 3, 세로 4인 점을 3+4i로 적었습니다. 곱셈과 부호 바꾸기가 평면에서 어디로 옮기는지 봅니다."
+      title="두 번 돌린 점과 켤레는 다른 자리에 있다"
+      description="가로 3, 세로 4인 점을 3+4i로 적었다. 곱셈과 부호 바꾸기가 평면에서 점을 어디로 옮기는지 본다."
       ariaLabel="복소수와 i를 곱한 값, 부호 반전, 켤레의 위치"
       scenes={SCENES}
       render={(active) => (

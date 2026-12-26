@@ -10,17 +10,17 @@ const SCENES = [
   {
     label: "순서 A · 유사도 표부터",
     summary: "중간 결과 n×n",
-    note: "φ(Q)와 φ(K)ᵀ를 먼저 곱하면 query n개 × key n개의 유사도 표가 생깁니다. 이 표를 채우는 것이 O(n²)이고, 그다음에야 V를 곱합니다.",
+    note: "φ(Q)와 φ(K)ᵀ를 먼저 곱하면 query n개 × key n개의 유사도 표가 생긴다. 이 표를 채우는 것이 O(n²)이고, 그다음에야 V를 곱한다.",
   },
   {
     label: "순서 B · φ(K)ᵀV부터",
     summary: "중간 결과 d×d",
-    note: "곱셈의 결합법칙으로 괄호만 옮겨 φ(K)ᵀ와 V를 먼저 묶으면 중간 결과는 d×d 하나입니다. Query는 이 결과 하나만 읽으면 되므로 전체 비용이 O(n)이 됩니다.",
+    note: "곱셈의 결합법칙으로 괄호만 옮겨 φ(K)ᵀ와 V를 먼저 묶으면 중간 결과는 d×d 하나다. query는 이 결과 하나만 읽으면 되므로 전체 비용이 O(n)이 된다.",
   },
   {
-    label: "n을 늘려 봅니다",
+    label: "n을 늘려 본다",
     summary: "d×d는 16,384칸 그대로",
-    note: "d=128이면 순서 B의 중간 결과는 n과 상관없이 128×128 = 16,384칸입니다. 순서 A의 표는 n=1,000에서 100만 칸, n=100만에서 1조 칸으로 n²을 따라 커집니다.",
+    note: "d=128이면 순서 B의 중간 결과는 n과 상관없이 128×128 = 16,384칸이다. 순서 A의 표는 n=1,000에서 100만 칸, n=100만에서 1조 칸으로 n²을 따라 커진다.",
   },
 ] as const;
 
@@ -106,7 +106,7 @@ function GrowthTable() {
           <span className="font-mono font-bold text-sky-700 dark:text-sky-400">{row.b}</span>
         </div>
       ))}
-      <p className="mt-3 text-xs leading-5 text-muted-foreground">순서 B에서 n이 늘면 φ(K)ᵀV를 만들 때 더해지는 key-value 쌍의 수만 늘어납니다.</p>
+      <p className="mt-3 text-xs leading-5 text-muted-foreground">순서 B에서 n이 늘면 φ(K)ᵀV를 만들 때 더해지는 key-value 쌍의 수만 늘어난다.</p>
     </div>
   );
 }
@@ -115,8 +115,8 @@ export default function KernelOrderViz() {
   return (
     <SceneShell
       eyebrow="곱셈 순서 바꾸기"
-      title="괄호 위치만 옮겨도 중간 결과가 n×n에서 d×d로 바뀝니다"
-      description="n은 token(=query) 수, d는 feature 차원(여기서는 128)입니다. φ는 Q와 K를 양수 값으로 바꿔 내적이 유사도 역할을 하게 만드는 kernel feature map입니다. 도형은 행렬의 모양만 나타내며 크기 비율은 축척이 아닙니다."
+      title="괄호 위치만 옮겨도 중간 결과가 n×n에서 d×d로 바뀐다"
+      description="n은 token(=query) 수, d는 feature 차원(여기서는 128)이다. φ는 Q와 K를 양수 값으로 바꿔 내적이 유사도 역할을 하게 만드는 kernel feature map이다. 도형은 행렬의 모양만 나타내며 크기 비율은 축척이 아니다."
       ariaLabel="φ(Q)·φ(K)ᵀ·V를 묶는 두 순서와 중간 결과 크기 비교"
       scenes={SCENES}
       render={(active) => (

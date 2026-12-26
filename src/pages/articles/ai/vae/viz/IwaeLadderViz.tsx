@@ -26,11 +26,11 @@ const fmt = (value: number) => {
 };
 
 const SCENES = [
-  { label: "K=1", summary: `bound ${fmt(BOUNDS[0])}`, k: 0, note: "한 번만 뽑으면 log 0.2≈−1.609와 log 1.8≈0.588의 평균입니다. E[w]=1의 log인 0보다 낮고, 이 값이 기본 ELBO에 해당합니다." },
-  { label: "K=2", summary: `bound ${fmt(BOUNDS[1])}`, k: 1, note: "둘을 평균한 뒤 log를 취합니다. 네 조합 중 두 조합은 평균이 정확히 1이라 log가 0입니다." },
-  { label: "K=4", summary: `bound ${fmt(BOUNDS[2])}`, k: 2, note: "평균이 1 근처인 조합이 늘어 bound가 더 다가갑니다. 일반적인 경향일 뿐, 계산량과 encoder gradient 특성도 달라지므로 항상 낫다는 뜻은 아닙니다." },
-  { label: "K=8", summary: `bound ${fmt(BOUNDS[3])}`, k: 3, note: "평균 자체는 evidence의 unbiased estimator지만, concave한 log를 씌운 기대값은 log p(x)보다 작거나 같습니다. 그래서 0 아래에 머뭅니다." },
-  { label: "q가 놓친 영역", summary: `log p(x)=${fmt(FULL_EVIDENCE)}에 못 닿음`, k: 3, note: "q가 probability 0을 둔 영역에 evidence 0.25가 더 있다면(가정) p(x)=1.25입니다. 그 영역은 sample되지 않아 위 끝이 0에 머물고 차이 0.223이 남습니다." },
+  { label: "K=1", summary: `bound ${fmt(BOUNDS[0])}`, k: 0, note: "한 번만 뽑으면 log 0.2≈−1.609와 log 1.8≈0.588의 평균이다. E[w]=1의 log인 0보다 낮고, 이 값이 기본 ELBO에 해당한다." },
+  { label: "K=2", summary: `bound ${fmt(BOUNDS[1])}`, k: 1, note: "둘을 평균한 뒤 log를 취한다. 네 조합 중 두 조합은 평균이 정확히 1이라 log가 0이다." },
+  { label: "K=4", summary: `bound ${fmt(BOUNDS[2])}`, k: 2, note: "평균이 1 근처인 조합이 늘어 bound가 더 다가간다. 일반적인 경향일 뿐, 계산량과 encoder gradient 특성도 달라지므로 항상 낫다는 뜻은 아니다." },
+  { label: "K=8", summary: `bound ${fmt(BOUNDS[3])}`, k: 3, note: "평균 자체는 evidence의 unbiased estimator지만, concave한 log를 씌운 기대값은 log p(x)보다 작거나 같다. 그래서 0 아래에 머문다." },
+  { label: "q가 놓친 영역", summary: `log p(x)=${fmt(FULL_EVIDENCE)}에 못 닿음`, k: 3, note: "q가 probability 0을 둔 영역에 evidence 0.25가 더 있다면(가정) p(x)=1.25이다. 그 영역은 sample되지 않아 위 끝이 0에 머물고 차이 0.223이 남는다." },
 ] as const;
 
 const W = 360;
@@ -47,8 +47,8 @@ export default function IwaeLadderViz() {
   return (
     <SceneShell
       eyebrow="K를 늘릴 때"
-      title="평균을 낸 뒤 log를 취하면 bound가 evidence에 다가갑니다"
-      description="장난감입니다(가정): weight w는 0.2나 1.8이 같은 확률이므로 p(x)=E[w]=1, log p(x)=0입니다. 칸은 K개 weight의 평균, ×숫자는 그 조합 수입니다."
+      title="평균을 낸 뒤 log를 취하면 bound가 evidence에 다가간다"
+      description="장난감 예이다(가정): weight w는 0.2나 1.8이 같은 확률이므로 p(x)=E[w]=1, log p(x)=0이다. 칸은 K개 weight의 평균, ×숫자는 그 조합 수이다."
       ariaLabel="sample 수 K에 따라 IWAE bound가 evidence에 다가가는 다섯 장면"
       scenes={SCENES}
       render={(active) => {
@@ -66,7 +66,7 @@ export default function IwaeLadderViz() {
             <div className="mt-2 grid min-h-[4.75rem] grid-cols-3 content-start gap-1.5 sm:grid-cols-5">
               {K > 4 ? (
                 <p className="col-span-full font-mono text-xs leading-5">
-                  0.20 ×1 · 1.00 ×{choose(K, K / 2)} · 1.80 ×1 <span className="block font-sans text-muted-foreground">나머지 여섯 평균은 생략했습니다</span>
+                  0.20 ×1 · 1.00 ×{choose(K, K / 2)} · 1.80 ×1 <span className="block font-sans text-muted-foreground">나머지 여섯 평균은 생략했다</span>
                 </p>
               ) : (
                 outcomes(K).map((row) => (

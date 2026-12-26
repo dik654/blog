@@ -24,6 +24,16 @@ import { ENCODER_BERT_FLOW_SHORT } from "./ai/chapter-encoder-bert.shorts.ts";
 import { TRAINING_STAGES_FLOW_SHORT } from "./ai/chapter-training-stages.shorts.ts";
 import { THEORY_TRAINING_FLOW_SHORT } from "./ai/part-theory-training.shorts.ts";
 import { ALIGNMENT_FLOW_SHORT } from "./ai/chapter-alignment.shorts.ts";
+import { LONG_CONTEXT_FLOW_SHORT } from "./ai/chapter-long-context.shorts.ts";
+import { THEORY_EXTEND_FLOW_SHORT } from "./ai/part-theory-extend.shorts.ts";
+import { MIXTURE_OF_EXPERTS_FLOW_SHORT } from "./ai/chapter-mixture-of-experts.shorts.ts";
+import { EFFICIENCY_AND_THINKING_FLOW_SHORT } from "./ai/chapter-efficiency-and-thinking.shorts.ts";
+import { SMALL_MODELS_FLOW_SHORT } from "./ai/chapter-small-models.shorts.ts";
+import { MODEL_ARCHITECTURES_FLOW_SHORT } from "./ai/chapter-model-architectures.shorts.ts";
+import { AUTOENCODERS_FLOW_SHORT } from "./ai/chapter-autoencoders.shorts.ts";
+import { SIGNAL_MATH_FLOW_SHORT } from "./ai/chapter-signal-math.shorts.ts";
+import { GENERATIVE_BASICS_FLOW_SHORT } from "./ai/chapter-generative-basics.shorts.ts";
+import { GAN_FLOW_SHORT } from "./ai/chapter-gan.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -266,6 +276,108 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "rlhf", position: { input: "같은 질문의 응답 쌍과 선호 비교", label: "RLHF", output: "점수 차이 1.5와 정책 갱신" } },
       { target: "dpo", position: { input: "응답 쌍과 기준 정책의 확률", label: "DPO", output: "확률 변화 차이 2.5와 손실 0.25" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "long-context",
+    spec: LONG_CONTEXT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "linear-attention-and-state-space-models", position: { input: "길게 쌓인 토큰 기록", label: "선형·SSM", output: "고정 크기 state와 검색 한계" } },
+      { target: "sparse-windowed-attention-patterns", position: { input: "state로 줄여도 남는 검색 한계", label: "창·희소", output: "미리 줄인 볼 범위와 hybrid 층" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "theory-extend",
+    spec: THEORY_EXTEND_FLOW_SHORT,
+    scenes: targets(null, "constrained-output", "long-context", "mixture-of-experts", "efficiency-and-thinking", "small-models", "model-architectures"),
+  },
+  {
+    layer: "chapter",
+    id: "mixture-of-experts",
+    spec: MIXTURE_OF_EXPERTS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "mixture-of-experts", position: { input: "FFN 앞의 토큰 하나", label: "전문가 여럿", output: "고른 전문가 둘의 가중합 0.60·0.40" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "efficiency-and-thinking",
+    spec: EFFICIENCY_AND_THINKING_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "llm-efficiency-map", position: { input: "점수를 고정한 두 구성", label: "효율 지도", output: "과제당 140,000GB 대 24,000GB" } },
+      { target: "thinking-tokens-and-effort", position: { input: "생각을 길게 쓰는 구성", label: "생각 토큰", output: "풀이 163토큰과 청구 0.078달러, 노력 단계" } },
+      { target: "cost-per-solved-task", position: { input: "생각 길이와 청구 식", label: "과제당 비용", output: "성공당 0.0528 대 0.0371달러, 손익분기 22,750토큰" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "small-models",
+    spec: SMALL_MODELS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "small-language-model-design", position: { input: "모델 크기를 줄이라는 요구", label: "작은 모델", output: "단어표·깊이·저장량을 센 예산표" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "model-architectures",
+    spec: MODEL_ARCHITECTURES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "kimi-k3-architecture", position: { input: "앞 장의 부품과 토큰 하나", label: "Kimi K3", output: "MLA 24층, 토큰당 27KiB 기록" } },
+      { target: "motif-3-architecture", position: { input: "축을 나눠 읽는 구조 읽기", label: "Motif 3", output: "314B 중 13.2B 활성, 전문가 384개 중 8개" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "autoencoders",
+    spec: AUTOENCODERS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "autoencoder", position: { input: "복원할 숫자 묶음 네 개", label: "오토인코더", output: "두 숫자 통로와 복원 오차" } },
+      { target: "linear-autoencoder-pca", position: { input: "두 숫자 통로를 가진 복원 모델", label: "선형·PCA", output: "주성분 부분공간과 정리의 경계" } },
+      { target: "denoising-masked-autoencoders", position: { input: "입력과 정답이 같은 복원", label: "손상 복원", output: "손상본에서 원본으로" } },
+      { target: "sparse-autoencoder", position: { input: "복원 목표와 희소 제약", label: "희소 AE", output: "언어 모델 내부를 소수 특징 방향으로" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "signal-math",
+    spec: SIGNAL_MATH_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "math-complex-numbers-oscillations", position: { input: "점의 위치와 돌릴 양", label: "복소수 회전", output: "네 번 돌려 (3,4)로 복귀, 회전 성분 X₁=12+16i" } },
+      { target: "fft", position: { input: "일정 간격으로 기록한 값 1, 2, 3, 4", label: "FFT", output: "회전별 합 (10,0), (−2,2), (−2,0), (−2,−2)" } },
+      { target: "math-differential-equations-numerical-solvers", position: { input: "현재 양과 변화율", label: "미분방정식", output: "1→0.5→0.25와 간격 조건" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "generative-basics",
+    spec: GENERATIVE_BASICS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "generative-theory", position: { input: "관측값과 조건", label: "생성 모델 지도", output: "분포를 쓰는 규칙과 계산 가능성 기준" } },
+      { target: "autoregressive-generative-models", position: { input: "앞 칸 정보가 주어진 열", label: "자기회귀", output: "열 확률 .3과 순서대로 뽑는 생성" } },
+      { target: "latent-variable-generative-models", position: { input: "원인을 모르는 관측값", label: "숨은 원인", output: "p(x)=.35와 ELBO 하한" } },
+      { target: "vae", position: { input: "근사 사후 분포 q와 ELBO", label: "VAE", output: "인코더·디코더와 KL로 확인하는 잠재 변수" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "gan",
+    spec: GAN_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gan", position: { input: "잠재 벡터 z와 진짜 표본", label: "GAN", output: "표본을 만드는 쪽과 점수를 매기는 쪽의 겨루기" } },
+      { target: "gan-training-dynamics", position: { input: "두 신경망의 손실", label: "학습 역학", output: "번갈아 갱신과 실패 진단" } },
     ],
   },
 ];

@@ -35,7 +35,7 @@ export default function ReparamTrick() {
 
       <ExplainedFormula
         question="posterior sample을 유지하면서 encoder parameter까지 ordinary backpropagation을 어떻게 연결할까?"
-        idea={<>randomness를 parameterized distribution 안에 숨기지 않고, parameter와 독립인 standard Gaussian input으로 분리합니다. 그러면 sample z는 μ와 σ의 결정론적 함수가 됩니다.</>}
+        idea={<>randomness를 parameterized distribution 안에 숨기지 않고, parameter와 독립인 standard Gaussian input으로 분리한다. 그러면 sample z는 μ와 σ의 결정론적 함수가 된다.</>}
         formula={String.raw`\begin{aligned}
           \ell_\phi(x)&=\log\sigma_\phi^2(x) \\
           \sigma_\phi(x)&=\exp\!\left(\tfrac12\ell_\phi(x)\right) \\
@@ -55,13 +55,13 @@ export default function ReparamTrick() {
           { expression: String.raw`\mu_\phi(x)+\sigma_\phi(x)\odot\epsilon`, annotation: ["중심 mu에 축별 sigma로 늘린 noise를 더해", "z를 mu·sigma의 결정론적 함수로 만듦", "그래서 z에서 phi로 gradient가 흐름"] },
         ]}
         terms={[
-          { symbol: String.raw`\mu_\phi(x)`, name: "posterior mean", description: "encoder가 input별 latent 중심을 예측합니다." },
-          { symbol: String.raw`\ell_\phi(x)`, name: "log variance", description: "양수 제약 없는 값을 출력한 뒤 exponentiation으로 variance를 만듭니다." },
-          { symbol: String.raw`\epsilon`, name: "base noise", description: "encoder parameter와 독립적으로 뽑는 standard Gaussian sample입니다." },
-          { symbol: String.raw`\odot`, name: "element-wise scale", description: "latent dimension마다 noise를 해당 standard deviation으로 늘립니다." },
+          { symbol: String.raw`\mu_\phi(x)`, name: "posterior mean", description: "encoder가 input별 latent 중심을 예측한 값이다." },
+          { symbol: String.raw`\ell_\phi(x)`, name: "log variance", description: "양수 제약 없는 값을 출력한 뒤 exponentiation으로 variance를 만든다." },
+          { symbol: String.raw`\epsilon`, name: "base noise", description: "encoder parameter와 독립적으로 뽑는 standard Gaussian sample이다." },
+          { symbol: String.raw`\odot`, name: "element-wise scale", description: "latent dimension마다 noise를 해당 standard deviation으로 늘린다." },
         ]}
-        assumptions={["qφ(z|x)가 diagonal Gaussian인 기본 VAE입니다.", "한 forward sample에서 ε는 backpropagation이 미분하지 않는 external random input으로 다룹니다."]}
-        interpretation="z에서 μ와 σ로 pathwise gradient가 흐릅니다. Monte Carlo noise가 없어지는 것은 아니며, discrete latent에는 이 Gaussian reparameterization을 그대로 적용할 수 없습니다."
+        assumptions={["qφ(z|x)가 diagonal Gaussian인 기본 VAE이다.", "한 forward sample에서 ε는 backpropagation이 미분하지 않는 external random input으로 다룬다."]}
+        interpretation="z에서 μ와 σ로 pathwise gradient가 흐른다. Monte Carlo noise가 없어지는 것은 아니며, discrete latent에는 이 Gaussian reparameterization을 그대로 적용할 수 없다."
       />
 
       <figure data-viz="vae-reparameterization" className="not-prose my-8 grid gap-4 rounded-xl border border-border/75 bg-card p-4 md:grid-cols-3 md:p-6">

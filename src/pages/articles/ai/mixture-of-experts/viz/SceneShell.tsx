@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받고, 모든 장면을 한 칸에 겹쳐 높이를 고정합니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분만 render로 받고, 모든 장면을 한 칸에 겹쳐 높이를 고정한다. */
 export default function SceneShell({
   eyebrow,
   title,

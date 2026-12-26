@@ -3,8 +3,10 @@ import ExplainedFormula from "@/components/ui/explained-formula";
 import type { CodeRef } from "@/components/code/types";
 import { CodeViewButton } from "@/components/code";
 import { codeRefs } from "./codeRefs";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import CollapseCheckViz from "./viz/CollapseCheckViz";
 import IwaeLadderViz from "./viz/IwaeLadderViz";
+import { TRAINING_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const loop = [
   ["Forward", "μ·log σ² → z sample → decoder likelihood parameter"],
@@ -27,14 +29,16 @@ export default function Training({
         학습이 수렴해도 latent variable을 실제로 쓰는지 확인한다
       </h2>
 
+      <ShortExplainer spec={TRAINING_HEAD_SHORT} />
+
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           ELBO가 개선된다는 사실만으로 원하는 representation과 sample이 생겼다고
-          판단할 수는 없습니다. 강한 autoregressive decoder는 <code>z</code>{" "}
+          판단할 수는 없다. 강한 autoregressive decoder는 <code>z</code>{" "}
           없이도
           <code>x</code>를 잘 설명해 KL을 0에 가깝게 만들 수 있고, 단순한
           Gaussian likelihood는 pixel 평균을 선호해 sample이 흐릿해 보일 수
-          있다. 두 현상은 원인이 다르므로 같은 해결책으로 묶지 않습니다.
+          있다. 두 현상은 원인이 다르므로 같은 해결책으로 묶지 않는다.
         </p>
       </div>
 
@@ -59,35 +63,35 @@ export default function Training({
         steps={[
           {
             code: "(μ, log σ²) = Encoder_φ(x)",
-            note: "Encoder가 x를 직접 z로 매핑하지 않고, q(z|x)의 평균·분산 parameter를 냅니다.",
+            note: "Encoder는 x를 직접 z로 매핑하지 않고 q(z|x)의 평균·분산 parameter를 낸다.",
           },
           {
             code: "ε ~ N(0, I)",
-            note: "z와 같은 shape의 표준 Gaussian noise를 샘플링합니다.",
+            note: "z와 같은 shape의 표준 Gaussian noise를 샘플링한다.",
           },
           {
             code: "z = μ + σ ⊙ ε",
-            note: "Reparameterization trick — z를 직접 샘플링하지 않고 결정론적 함수로 만들어, encoder까지 gradient가 흐르게 합니다.",
+            note: "Reparameterization trick이다. z를 직접 샘플링하지 않고 결정론적 함수로 만들어 encoder까지 gradient가 흐르게 한다.",
           },
           {
             code: "x̂_params = Decoder_θ(z)",
-            note: "Decoder가 z에서 x의 조건부 분포 parameter를 냅니다(연속값이면 평균, 이진값이면 Bernoulli 확률).",
+            note: "Decoder는 z에서 x의 조건부 분포 parameter를 낸다(연속값이면 평균, 이진값이면 Bernoulli 확률).",
           },
           {
             code: "L_recon = −log p_θ(x | z)",
-            note: "연속 x는 보통 MSE(Gaussian likelihood), 이진 x는 BCE(Bernoulli likelihood)로 계산합니다.",
+            note: "연속 x는 보통 MSE(Gaussian likelihood), 이진 x는 BCE(Bernoulli likelihood)로 계산한다.",
           },
           {
             code: "L_KL = −½ Σ(1 + log σ² − μ² − σ²)",
-            note: "q(z|x)=N(μ,σ²)와 표준정규 prior 사이 KL의 closed-form입니다 — 두 Gaussian이라 적분 없이 바로 계산됩니다.",
+            note: "q(z|x)=N(μ,σ²)와 표준정규 prior 사이 KL의 closed-form이다. 두 Gaussian이라 적분 없이 바로 계산된다.",
           },
           {
             code: "(φ, θ) ← (φ, θ) − η·∇_(φ,θ) (L_recon + L_KL)",
-            note: "reparameterization 덕분에 z가 φ의 미분가능한 함수라, encoder와 decoder를 한 번에 backprop할 수 있습니다.",
+            note: "reparameterization 덕분에 z가 φ의 미분가능한 함수이므로 encoder와 decoder를 한 번에 backprop할 수 있다.",
           },
         ]}
         output="학습된 Encoder φ, Decoder θ"
-        repeatUntil="Validation ELBO가 더 개선되지 않거나 정해진 step 수에 도달할 때까지 반복합니다."
+        repeatUntil="Validation ELBO가 더 개선되지 않거나 정해진 step 수에 도달할 때까지 반복한다."
       />
       <CodeViewButton
         onClick={() =>
@@ -98,22 +102,22 @@ export default function Training({
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3>Posterior collapse를 진단한다</h3>
         <p>
-          평균 KL만 보지 말고 dimension별 KL과 active unit 수를 함께 봅니다. encoder를 제거했을 때 reconstruction이 얼마나 변하는지도 확인합니다.
-          KL warm-up과 free bits, decoder capacity 조절은 collapse를 완화할 수 있습니다. 각 방법이 ELBO와 representation에 주는
-          trade-off는 따로 validation합니다.
+          평균 KL만 보지 말고 dimension별 KL과 active unit 수를 함께 본다. encoder를 제거했을 때 reconstruction이 얼마나 변하는지도 확인한다.
+          KL warm-up과 free bits, decoder capacity 조절은 collapse를 완화할 수 있다. 각 방법이 ELBO와 representation에 주는
+          trade-off는 따로 validation한다.
         </p>
         <CollapseCheckViz />
         <p>
           예를 들어 두 latent dimension의 KL이 <code>(0.40, 0.30)</code>인
           checkpoint A와 <code>(0.001, 0.002)</code>인 checkpoint B를 비교해
-          봅시다. B에서 encoder의 <code>z</code>를 prior sample로 바꿔도 validation
+          보자. B에서 encoder의 <code>z</code>를 prior sample로 바꿔도 validation
           reconstruction이 거의 변하지 않는다면 collapse를 먼저 의심할 근거가
-          됩니다.
+          된다.
         </p>
         <p>
           다만 작은 rate만으로 충분한 task나 일부 dimension만 사용하는
           경우도 있으므로, 평균 KL 하나가 아니라 dimension별 값과 latent 교체
-          전후의 성능 변화를 함께 봐야 합니다.
+          전후의 성능 변화를 함께 봐야 한다.
         </p>
 
         <div
@@ -128,8 +132,8 @@ export default function Training({
             Autoencoders
           </p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            초기 학습에서 true posterior는 계속 움직이는데 inference network가 이를 따라가지 못합니다. 이 현상을 관찰하고 inference update를 더
-            수행하는 방법을 평가합니다. collapse의 한 메커니즘과 완화법일 뿐, 모든 decoder와 dataset에서 관찰되는 유일한 원인도 보편적 해결책도 아닙니다.
+            초기 학습에서 true posterior는 계속 움직이는데 inference network가 이를 따라가지 못한다. 논문은 이 현상을 관찰하고 inference update를 더
+            수행하는 방법을 평가한다. collapse의 한 메커니즘과 완화법일 뿐, 모든 decoder와 dataset에서 관찰되는 유일한 원인도 보편적 해결책도 아니다.
           </p>
           <a
             className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
@@ -144,44 +148,44 @@ export default function Training({
         <h3>평가 질문을 분리한다</h3>
         <p>
           Density model은 held-out ELBO나 importance-weighted likelihood
-          estimate를 봅니다. Reconstruction model은 데이터에 맞는 distortion을,
-          generator는 sample quality와 coverage를 봅니다.
+          estimate를 보고, reconstruction model은 데이터에 맞는 distortion을,
+          generator는 sample quality와 coverage를 본다.
         </p>
         <p>
           Latent traversal은 representation을 이해하는 보조 도구이지
-          disentanglement의 정량적 증거는 아닙니다. Anomaly detection에
+          disentanglement의 정량적 증거는 아니다. Anomaly detection에
           reconstruction error를 쓸 때도 정상 데이터의 복원 편향과 threshold
-          drift는 별도로 검증합니다.
+          drift는 별도로 검증한다.
         </p>
 
         <h3>
-          더 tight한 likelihood bound가 필요하면 importance sample을 늘립니다
+          더 tight한 likelihood bound가 필요하면 importance sample을 늘린다
         </h3>
         <p>
-          IWAE는 같은 encoder에서 latent를 여러 번 뽑고 joint-to-proposal importance weight의 평균으로 lower bound를 구성합니다. K가
+          IWAE는 같은 encoder에서 latent를 여러 번 뽑고 joint-to-proposal importance weight의 평균으로 lower bound를 구성한다. K가
           커질수록 bound는 일반적으로 더 tight해지지만 계산량과 encoder gradient의 signal-to-noise 특성도 달라지므로 숫자 하나만 보고 기본 ELBO보다
-          항상 낫다고 판단하지 않습니다.
+          항상 낫다고 판단하지 않는다.
         </p>
         <p>
           각 weight를 <code>w=pθ(x,z)/qφ(z|x)</code>로 두면 q 아래의 기대값은
-          <code>Eq[w]=pθ(x)</code>입니다. K개 weight 평균도 evidence의 unbiased
+          <code>Eq[w]=pθ(x)</code>다. K개 weight 평균도 evidence의 unbiased
           estimator이고, concave한 log에 Jensen inequality를 적용하면 그 평균의
-          log 기대값이 <code>log pθ(x)</code>보다 작거나 같아집니다.
+          log 기대값이 <code>log pθ(x)</code>보다 작거나 같아진다.
         </p>
         <IwaeLadderViz />
         <p>
-          K=1에서는
+          K=1이면
           바로 ELBO가 되지만, q가 posterior의 어떤 영역에 probability 0을 두면
-          sample 수를 늘려도 그 support gap을 복구할 수 없습니다.
+          sample 수를 늘려도 그 support gap을 복구할 수 없다.
         </p>
 
         <ExplainedFormula
-          question="여러 latent sample로 single-sample ELBO보다 더 tight한 lower bound를 어떻게 만들까요?"
+          question="여러 latent sample로 single-sample ELBO보다 더 tight한 lower bound를 어떻게 만들까?"
           idea={
             <>
               각 sample이 model joint p(x,z)를 proposal q(z|x)가 얼마나
               과소·과대 대표했는지 importance weight로 보정한 뒤, 그 평균의
-              log를 취합니다. K=1이면 기본 ELBO와 같습니다.
+              log를 취한다. K=1이면 기본 ELBO와 같다.
             </>
           }
           formula={String.raw`\begin{aligned}
@@ -207,26 +211,26 @@ export default function Training({
               symbol: "K",
               name: "importance sample count",
               description:
-                "한 observation에서 encoder가 뽑는 latent sample 수입니다.",
+                "한 observation에서 encoder가 뽑는 latent sample 수이다.",
             },
             {
               symbol: "p_\\theta(x,z_k)/q_\\phi(z_k\\mid x)",
               name: "importance weight",
               description:
-                "Proposal sample을 model joint 기준으로 다시 가중합니다.",
+                "Proposal sample을 model joint 기준으로 다시 가중한 값이다.",
             },
             {
               symbol: String.raw`\mathcal L_K`,
               name: "IWAE bound",
               description:
-                "K=1에서는 ELBO이며 적절한 조건에서 K가 늘면 더 tight해집니다.",
+                "K=1에서는 ELBO이며 적절한 조건에서 K가 늘면 더 tight해진다.",
             },
           ]}
           assumptions={[
-            "Importance weight가 정의되도록 q의 support가 model posterior의 필요한 영역을 덮습니다.",
-            "표본은 같은 qφ(z|x)에서 뽑고 finite Monte Carlo objective를 최적화합니다.",
+            "Importance weight가 정의되도록 q의 support가 model posterior의 필요한 영역을 덮는다.",
+            "표본은 같은 qφ(z|x)에서 뽑고 finite Monte Carlo objective를 최적화한다.",
           ]}
-          interpretation="더 tight한 bound는 likelihood estimation 관점의 이점입니다. 같은 compute에서 sample quality·representation·encoder gradient가 반드시 더 좋아진다는 보장은 아닙니다."
+          interpretation="더 tight한 bound는 likelihood estimation 관점의 이점이다. 같은 compute에서 sample quality·representation·encoder gradient가 반드시 더 좋아진다는 보장은 아니다."
         />
 
         <div
@@ -240,9 +244,9 @@ export default function Training({
             Importance Weighted Autoencoders
           </p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            여러 posterior sample의 importance weight를 사용해 single-sample ELBO보다 더 tight한 lower bound를 구성합니다.
+            여러 posterior sample의 importance weight를 사용해 single-sample ELBO보다 더 tight한 lower bound를 구성한다.
             sample 수를 늘리는 것은 objective와 estimator의 trade-off를 바꾸며 latent representation이나 finite-sample
-            gradient가 언제나 더 좋아진다고 단정할 수는 없습니다.
+            gradient가 언제나 더 좋아진다고 단정할 수는 없다.
           </p>
           <a
             className="mt-3 inline-block text-sm font-medium text-primary hover:underline"

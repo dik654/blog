@@ -17,11 +17,11 @@ const Z_B = zOf(EPS_B);
 const NUDGE = 0.1;
 
 const SCENES = [
-  { label: "뽑기를 그대로 두면", summary: "z ∼ qφ(z|x)", note: "μ·σ가 바뀔 때 뽑힌 z가 어떻게 변하는지 드러나지 않습니다. 확률적 연산이라 미분이 안 된다기보다, 평범한 역전파가 따라갈 경로가 안 보이는 것이 문제입니다." },
-  { label: "난수를 밖으로", summary: "ε ∼ N(0, I)", note: "parameter와 무관한 ε를 먼저 뽑습니다. Gaussian posterior에서는 이 ε를 결정론적으로 변환해 z를 만들 수 있습니다." },
-  { label: "숫자로 계산", summary: `z = ${vec(Z_A)}`, note: `log σ²=[0, −1.386]의 절반을 exp하면 σ=${vec(SIGMA)}입니다. 축별로 ${fmt(MU[0])}+${fmt(SIGMA[0])}×${fmt(EPS_A[0])}=${fmt(Z_A[0])}, ${fmt(MU[1])}+${fmt(SIGMA[1])}×(${fmt(EPS_A[1])})=${fmt(Z_A[1])}입니다.` },
-  { label: "gradient가 지나갑니다", summary: `μ₁+${NUDGE} → z₁+${NUDGE}`, note: `gradient는 앞쪽 값을 조금 바꿀 때 뒤쪽 값이 변하는 정도입니다. ε를 상수처럼 두면 μ₁을 ${NUDGE} 올릴 때 z₁도 ${NUDGE}, σ₁을 ${NUDGE} 올릴 때 z₁은 ${NUDGE}×${fmt(EPS_A[0])}=${NUDGE * EPS_A[0]} 오릅니다.` },
-  { label: "noise는 남습니다", summary: `ε=${vec(EPS_B)} → z=${vec(Z_B)}`, note: `다른 ε를 뽑으면 z도 ${vec(Z_B)}로 바뀌고, σ₁을 ${NUDGE} 올릴 때의 z₁ 변화도 ${fmt(NUDGE * EPS_B[0])}로 부호까지 바뀝니다. Monte Carlo sample을 쓰므로 경로가 열려도 gradient에는 noise가 남습니다.` },
+  { label: "뽑기를 그대로 두면", summary: "z ∼ qφ(z|x)", note: "μ·σ가 바뀔 때 뽑힌 z가 어떻게 변하는지 드러나지 않는다. 확률적 연산이라 미분이 안 된다기보다, 평범한 역전파가 따라갈 경로가 안 보이는 것이 문제다." },
+  { label: "난수를 밖으로", summary: "ε ∼ N(0, I)", note: "parameter와 무관한 ε를 먼저 뽑는다. Gaussian posterior에서는 이 ε를 결정론적으로 변환해 z를 만들 수 있다." },
+  { label: "숫자로 계산", summary: `z = ${vec(Z_A)}`, note: `log σ²=[0, −1.386]의 절반을 exp하면 σ=${vec(SIGMA)}이다. 축별로 ${fmt(MU[0])}+${fmt(SIGMA[0])}×${fmt(EPS_A[0])}=${fmt(Z_A[0])}, ${fmt(MU[1])}+${fmt(SIGMA[1])}×(${fmt(EPS_A[1])})=${fmt(Z_A[1])}이다.` },
+  { label: "gradient가 지나간다", summary: `μ₁+${NUDGE} → z₁+${NUDGE}`, note: `gradient는 앞쪽 값을 조금 바꿀 때 뒤쪽 값이 변하는 정도다. ε를 상수처럼 두면 μ₁을 ${NUDGE} 올릴 때 z₁도 ${NUDGE}, σ₁을 ${NUDGE} 올릴 때 z₁은 ${NUDGE}×${fmt(EPS_A[0])}=${NUDGE * EPS_A[0]} 오른다.` },
+  { label: "noise는 남는다", summary: `ε=${vec(EPS_B)} → z=${vec(Z_B)}`, note: `다른 ε를 뽑으면 z도 ${vec(Z_B)}로 바뀌고, σ₁을 ${NUDGE} 올릴 때의 z₁ 변화도 ${fmt(NUDGE * EPS_B[0])}로 부호까지 바뀐다. Monte Carlo sample을 쓰므로 경로가 열려도 gradient에는 noise가 남는다.` },
 ] as const;
 
 const W = 360;
@@ -43,8 +43,8 @@ export default function ReparamPathViz() {
   return (
     <SceneShell
       eyebrow="sampling과 미분 경로"
-      title="난수를 z 밖으로 빼면 encoder까지 길이 이어집니다"
-      description="회색 화살표는 값이 계산되는 방향, 주황 화살표는 loss를 줄이는 정보(gradient)가 되돌아가는 역전파입니다. 숫자는 글 첫머리 Viz의 가정값이고, 마지막 장면의 다른 ε만 새로 가정했습니다."
+      title="난수를 z 밖으로 빼면 encoder까지 길이 이어진다"
+      description="회색 화살표는 값이 계산되는 방향, 주황 화살표는 loss를 줄이는 정보(gradient)가 되돌아가는 역전파이다. 숫자는 글 첫머리 Viz의 가정값이고, 마지막 장면의 다른 ε만 새로 가정했다."
       ariaLabel="sampling node와 reparameterization에서 gradient 경로를 비교하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

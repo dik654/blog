@@ -14,8 +14,8 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "단어표",
-      title: "1B 모델의 3분의 1이 단어표입니다",
-      subtitle: "큰 모델에서는 5% 남짓이던 몫입니다",
+      title: "1B 모델의 3분의 1이 단어표다",
+      subtitle: "큰 모델에서는 5% 남짓이던 몫이다",
       diagram: {
         nodes: [
           { id: "table", label: "단어표", role: "302M · 30%", x: C[0], y: R[0], tone: "warn" },
@@ -26,14 +26,14 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 118, text: "Gemma 3 1B, 보고서의 표", anchor: "middle", tone: "muted" }],
         highlight: ["table"],
       },
-      takeaway: "층보다 먼저 **단어표 302M**이 예산을 가져갑니다",
-      narration: "Gemma 3 보고서의 표에서 10억짜리 모델은 임베딩인 단어표가 3억 200만이고 층 몸통이 6억 9,800만입니다. 모델의 30퍼센트가 토큰 번호를 벡터로 바꾸는 표입니다.",
+      takeaway: "층보다 먼저 **단어표 302M**이 예산을 가져간다",
+      narration: "Gemma 3 보고서의 표에서 10억짜리 모델은 임베딩인 단어표가 3억 200만이고 층 몸통이 6억 9,800만이다. 모델의 30퍼센트가 토큰 번호를 벡터로 바꾸는 표인 셈이다.",
       mentions: ["단어표", "층 몸통"],
     },
     {
       label: "공유",
-      title: "출력 층이 같은 표를 다시 쓰면 한 벌이 절약됩니다",
-      subtitle: "입력은 한 줄 조회, 출력은 전체 곱입니다",
+      title: "출력 층이 같은 표를 다시 쓰면 한 벌이 절약된다",
+      subtitle: "입력은 한 줄 조회, 출력은 전체 곱이다",
       diagram: {
         nodes: [
           { id: "table", label: "단어표", role: "302M 한 벌", x: C[0], y: R[0], tone: "store" },
@@ -44,14 +44,14 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "body", to: "out", kind: "payload" }],
         highlight: ["out"],
       },
-      takeaway: "묶으면 **출력 층**용 302M을 따로 두지 않아도 됩니다",
-      narration: "입력에서는 토큰 번호로 단어표의 한 줄만 읽고, 층 몸통을 지난 벡터는 출력 층에서 표 전체와 곱해집니다. 같은 표를 양쪽에 쓰면 두 벌이 필요하던 값이 한 벌로 줄어듭니다.",
+      takeaway: "묶으면 **출력 층**용 302M을 따로 두지 않아도 된다",
+      narration: "입력에서는 토큰 번호로 단어표의 한 줄만 읽고, 층 몸통을 지난 벡터는 출력 층에서 표 전체와 곱해진다. 같은 표를 양쪽에 쓰면 두 벌이 필요하던 값이 한 벌로 줄어든다.",
       mentions: ["단어표", "출력 층", "층 몸통"],
     },
     {
       label: "깊이",
-      title: "폭을 줄이면 단어표도 줄어 층을 더 쌓을 수 있습니다",
-      subtitle: "층 몸통 크기는 거의 같습니다",
+      title: "폭을 줄이면 단어표도 줄어 층을 더 쌓을 수 있다",
+      subtitle: "층 몸통 크기는 거의 같다",
       diagram: {
         nodes: [
           { id: "table", label: "단어표", role: "262M → 197M", x: C[0], y: R[0], tone: "store" },
@@ -62,14 +62,14 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 138, text: "(가정) 어휘 128,000, 몸통 12·d²·층", anchor: "middle", tone: "muted" }],
         highlight: ["depth"],
       },
-      takeaway: "몸통은 비슷한데 단어표가 **65M** 줄어 합이 7% 적습니다",
-      narration: "은닉 2,048에 16층과 은닉 1,536에 28층은 층 몸통이 805M과 793M으로 비슷합니다. 어휘를 128,000으로 가정하면 단어표는 262M에서 197M으로 줄어, 좁고 깊은 쪽이 합계에서 7퍼센트 적습니다.",
+      takeaway: "몸통은 비슷한데 단어표가 **65M** 줄어 합이 7% 적다",
+      narration: "은닉 2,048에 16층과 은닉 1,536에 28층은 층 몸통이 805M과 793M으로 비슷하다. 어휘를 128,000으로 가정하면 단어표는 262M에서 197M으로 줄어, 좁고 깊은 쪽이 합계에서 7퍼센트 적다.",
       mentions: ["단어표", "층 몸통"],
     },
     {
       label: "유효",
-      title: "저장은 5.1B인데 곱셈에 쓰는 것은 2.3B입니다",
-      subtitle: "층별 표는 한 줄만 읽습니다",
+      title: "저장은 5.1B인데 곱셈에 쓰는 것은 2.3B다",
+      subtitle: "층별 표는 한 줄만 읽는다",
       diagram: {
         nodes: [
           { id: "table", label: "단어표", role: "0.40B", x: C[0], y: R[0], tone: "base" },
@@ -81,14 +81,14 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 138, text: "유효 2.3B · 저장 5.1B", anchor: "middle", tone: "store" }],
         highlight: ["ple", "enc"],
       },
-      takeaway: "층별 표 **2.35B**가 유효와 저장의 차이 대부분입니다",
-      narration: "Gemma 4 E2B는 어휘 262,144에 35층, 층마다 256개 값을 둔 층별 표가 2.35B입니다. 단어표 0.40B와 층 몸통, 인코더 0.45B까지 더하면 카드의 저장 5.1B와 맞고 유효 2.3B는 몸통과 단어표 몫입니다.",
+      takeaway: "층별 표 **2.35B**가 유효와 저장의 차이 대부분이다",
+      narration: "Gemma 4 E2B는 어휘 262,144에 35층, 층마다 256개 값을 둔 층별 표가 2.35B이다. 단어표 0.40B와 층 몸통, 인코더 0.45B까지 더하면 카드의 저장 5.1B와 맞고, 유효 2.3B는 몸통과 단어표 몫이다.",
       mentions: ["층별 표", "인코더", "유효 2.3B", "저장 5.1B"],
     },
     {
       label: "토큰",
       title: "같은 학습 연산이면 작게 오래, 크게 짧게",
-      subtitle: "서빙에서는 3B 쪽이 13.7배 가볍습니다",
+      subtitle: "서빙에서는 3B 쪽이 13.7배 가볍다",
       diagram: {
         nodes: [
           { id: "table", label: "3B 모델", role: "11.2T 토큰", x: C[0], y: R[0], tone: "accent" },
@@ -99,8 +99,8 @@ export const SMALL_BUDGET_SHORT: ShortExplainerSpec = {
         edges: [{ from: "table", to: "cost", dir: "none" }, { from: "body", to: "serve", dir: "none" }],
         highlight: ["cost", "serve"],
       },
-      takeaway: "학습은 같아도 서빙은 **13.7배** 차이가 납니다",
-      narration: "학습 연산은 6에 파라미터 수와 토큰 수를 곱해 어림하는데, 3B 모델에 11.2조 토큰이면 2.0×10²³입니다. 파라미터당 20토큰으로 같은 연산을 쓰면 41B 모델이 되고, 토큰당 계산은 13.7배입니다.",
+      takeaway: "학습은 같아도 서빙은 **13.7배** 차이가 난다",
+      narration: "학습 연산은 6에 파라미터 수와 토큰 수를 곱해 어림하는데, 3B 모델에 11.2조 토큰이면 2.0×10²³이다. 파라미터당 20토큰으로 같은 연산을 쓰면 41B 모델이 되고, 토큰당 계산은 13.7배가 된다.",
       mentions: ["3B 모델", "41B 모델", "학습 연산", "토큰당 계산"],
     },
   ],

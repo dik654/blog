@@ -8,10 +8,10 @@ const BUF = 4;
 const STREAM = 8;
 
 const SCENES = [
-  { label: "i = 1", summary: "1 mod 4 = 1 · valid 2", i: 1, note: "초반에는 buffer 가 다 차지 않았습니다. 위치 1 은 slot 1 에 쓰이고, 실제로 쓰인 slot 2 개(token 0·1)만 봅니다." },
-  { label: "i = 3", summary: "3 mod 4 = 3 · 가득 참", i: 3, note: "token 0~3 이 slot 0~3 을 채웠습니다. 여기서부터 buffer 는 더 커지지 않습니다." },
-  { label: "i = 4", summary: "4 mod 4 = 0 · token 0 덮어씀", i: 4, note: "위치 4 는 slot 0 에 그대로 덮어씁니다. Shift 없이 token 0 의 K·V 가 사라지고, query 4 는 token 1~4 를 봅니다." },
-  { label: "i = 6", summary: "6 mod 4 = 2 · token 2 덮어씀", i: 6, note: "slot 순서(4, 5, 6, 3)와 위치 순서는 다르지만 j mod 4 로 찾아 읽으므로 token 3~6 을 봅니다. 메모리는 계속 slot 4 개입니다." },
+  { label: "i = 1", summary: "1 mod 4 = 1 · valid 2", i: 1, note: "초반에는 buffer가 다 차지 않았다. 위치 1은 slot 1에 쓰이고, 실제로 쓰인 slot 2개(token 0·1)만 본다." },
+  { label: "i = 3", summary: "3 mod 4 = 3 · 가득 참", i: 3, note: "token 0~3이 slot 0~3을 채웠고, 여기서부터 buffer는 더 커지지 않는다." },
+  { label: "i = 4", summary: "4 mod 4 = 0 · token 0 덮어씀", i: 4, note: "위치 4는 slot 0에 그대로 덮어쓴다. shift 없이 token 0의 K·V가 사라지고, query 4는 token 1~4를 본다." },
+  { label: "i = 6", summary: "6 mod 4 = 2 · token 2 덮어씀", i: 6, note: "slot 순서(4, 5, 6, 3)와 위치 순서는 다르지만 j mod 4로 찾아 읽으므로 token 3~6을 본다. 메모리는 계속 slot 4개이다." },
 ] as const;
 
 const VW = 360;
@@ -29,8 +29,8 @@ export default function RollingBufferViz() {
   return (
     <SceneShell
       eyebrow="Rolling-buffer KV cache"
-      title="위치 i 는 i mod W 번 slot 에 덮어쓰고, buffer 크기는 W 로 고정됩니다"
-      description="위 줄은 지금까지 들어온 token 위치, 아래 칸은 KV 를 담는 순환 buffer 의 slot 입니다. 실제 W=4,096 을 W=4 로 줄였습니다(가정)."
+      title="위치 i는 i mod W번 slot에 덮어쓰고, buffer 크기는 W로 고정된다"
+      description="위 줄은 지금까지 들어온 token 위치, 아래 칸은 KV를 담는 순환 buffer의 slot이다. 실제 W=4,096을 W=4로 줄였다(가정)."
       ariaLabel="W=4 rolling buffer 에서 위치 i 가 i mod 4 slot 에 덮어써지는 모습"
       scenes={SCENES}
       render={(active) => {

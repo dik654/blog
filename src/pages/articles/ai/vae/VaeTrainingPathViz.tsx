@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["분포 추정", "난수 분리", "복원 확률", "두 비용으로 학습"] as const;
 const NOTES = [
-  "입력 x=[1,0]에서 encoder가 평균 μ=[1,−0.5]와 log σ²=[0,−1.386]을 냅니다.",
-  "ε=[0.5,−1]을 외부에서 뽑고 σ=[1,0.5]로 바꿔 z=μ+σ⊙ε=[1.5,−1]을 만듭니다.",
-  "decoder가 Bernoulli 확률 π=[0.8,0.3]을 내면 x=[1,0]의 복원 음의 로그우도는 약 0.58입니다.",
-  "posterior와 N(0,I)의 KL 약 0.94를 더해 loss 약 1.52를 만들고 encoder와 decoder를 함께 갱신합니다.",
+  "입력 x=[1,0]에서 encoder가 평균 μ=[1,−0.5]와 log σ²=[0,−1.386]을 낸다.",
+  "ε=[0.5,−1]을 외부에서 뽑고 σ=[1,0.5]로 바꿔 z=μ+σ⊙ε=[1.5,−1]을 만든다.",
+  "decoder가 Bernoulli 확률 π=[0.8,0.3]을 내면 x=[1,0]의 복원 음의 로그우도는 약 0.58이다.",
+  "posterior와 N(0,I)의 KL 약 0.94를 더해 loss 약 1.52를 만들고 encoder와 decoder를 함께 갱신한다.",
 ] as const;
 
 const BLOCKS = [
@@ -24,9 +24,9 @@ export default function VaeTrainingPathViz() {
   return (
     <VizFrame
       eyebrow="한 번의 학습"
-      title="한 점을 압축하지 않고, 분포에서 뽑아 두 비용으로 학습합니다"
-      description="같은 이진 관측 하나가 encoder·표본·decoder·ELBO를 지나는 과정을 먼저 봅니다."
-      note="숫자는 메커니즘을 검산하기 위한 가정입니다. 실제 학습 결과나 특정 데이터셋의 측정값이 아닙니다."
+      title="한 점으로 압축하지 않고 분포에서 뽑아 두 비용으로 학습한다"
+      description="같은 이진 관측 하나가 encoder·표본·decoder·ELBO를 지나는 과정을 먼저 본다."
+      note="숫자는 메커니즘을 검산하기 위한 가정이다. 실제 학습 결과나 특정 데이터셋의 측정값이 아니다."
     >
       <div
         id={scenes.playbackId}

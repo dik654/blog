@@ -8,10 +8,10 @@ const SCALE = 0.025;
 const pct = (value: number) => `${(value / SCALE) * 100}%`;
 
 const SCENES = [
-  { label: "허용 기준", summary: "0.001 + 0.01×1 = 0.011", err: null, verdict: null, note: "성분마다 절대 허용오차 atol에 상대 허용오차 rtol×max(|y0|,|y1|)를 더합니다. y0=1, y1=0.5이면 큰 쪽 1을 써서 기준은 0.011입니다." },
-  { label: "기준을 넘는 시도", summary: "0.022 ÷ 0.011 = 2", err: 0.022, verdict: "reject", note: "오차 추정을 기준으로 나눈 비율이 2입니다. 1을 넘으면 기본 판정은 거절이고 더 작은 간격으로 다시 계산할 수 있습니다. 안전 계수와 변화 배율의 상하한이 있어 항상 정확히 절반 간격이 되는 것은 아닙니다." },
-  { label: "기준 안의 시도", summary: "0.0055 ÷ 0.011 = 0.5", err: 0.0055, verdict: "accept", note: "비율이 1 이하이면 기본 판정은 수락입니다. 충분히 작으면 다음 간격을 키울 수 있습니다." },
-  { label: "분기가 덮어쓸 때", summary: "비율 2여도 수락될 수 있음", err: 0.022, verdict: "forced", note: "max_step과 min_step의 별도 분기가 기본 판정을 덮어씁니다. 설정한 최소 간격에 닿으면 비율과 상관없이 수락을 강제할 수 있으므로, 수락되었다고 오차가 기준 안이었다고 단정하지 않습니다." },
+  { label: "허용 기준", summary: "0.001 + 0.01×1 = 0.011", err: null, verdict: null, note: "성분마다 절대 허용오차 atol에 상대 허용오차 rtol×max(|y0|,|y1|)를 더한다. y0=1, y1=0.5이면 큰 쪽 1을 써서 기준은 0.011이다." },
+  { label: "기준을 넘는 시도", summary: "0.022 ÷ 0.011 = 2", err: 0.022, verdict: "reject", note: "오차 추정을 기준으로 나눈 비율이 2이다. 1을 넘으면 기본 판정은 거절이고 더 작은 간격으로 다시 계산할 수 있다. 안전 계수와 변화 배율의 상하한이 있어 항상 정확히 절반 간격이 되는 것은 아니다." },
+  { label: "기준 안의 시도", summary: "0.0055 ÷ 0.011 = 0.5", err: 0.0055, verdict: "accept", note: "비율이 1 이하이면 기본 판정은 수락이다. 충분히 작으면 다음 간격을 키울 수 있다." },
+  { label: "분기가 덮어쓸 때", summary: "비율 2여도 수락될 수 있음", err: 0.022, verdict: "forced", note: "max_step과 min_step의 별도 분기가 기본 판정을 덮어쓴다. 설정한 최소 간격에 닿으면 비율과 상관없이 수락을 강제할 수 있으므로, 수락되었다고 오차가 기준 안이었다고 단정하지 않는다." },
 ] as const;
 
 function Decision({ title, sub, on, tone }: { title: string; sub: string; on: boolean; tone: "red" | "green" }) {
@@ -28,8 +28,8 @@ export default function AdaptiveRatioViz() {
   return (
     <SceneShell
       eyebrow="수락과 거절"
-      title="오차 추정을 허용 기준으로 나눈 비율이 기본 판정을 정합니다"
-      description="한 성분에서 y0=1, y1=0.5, atol=0.001, rtol=0.01로 둔 계산이고 오차 추정 0.022와 0.0055도 예로 고른 값입니다(가정). 두 막대는 같은 눈금입니다."
+      title="오차 추정을 허용 기준으로 나눈 비율이 기본 판정을 정한다"
+      description="한 성분에서 y0=1, y1=0.5, atol=0.001, rtol=0.01로 둔 계산이고 오차 추정 0.022와 0.0055도 예로 고른 값이다(가정). 두 막대는 같은 눈금이다."
       ariaLabel="허용 기준과 오차 추정 비교로 시도를 수락하거나 거절하는 과정"
       scenes={SCENES}
       render={(active) => {

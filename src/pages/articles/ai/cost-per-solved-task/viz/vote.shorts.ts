@@ -14,7 +14,7 @@ export const COST_MAJORITY_VOTE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "5표",
-      title: "독립으로 5번 풀어 다수를 따릅니다",
+      title: "독립으로 5번 풀어 다수를 따른다",
       subtitle: "3표 이상이 정답이면 정답",
       diagram: {
         nodes: [
@@ -25,13 +25,13 @@ export const COST_MAJORITY_VOTE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "오답이 한 곳에 몰리지 않는다고 가정", tone: "warn", anchor: "middle" }],
         highlight: ["try", "vote"],
       },
-      takeaway: "5번 풀어 **다수결**로 정답을 가립니다",
-      narration: "풀 때마다 맞힐 확률이 같고 시도끼리 독립이라고 가정합니다. 5번 호출해서 3번 이상 맞힌 경우를 정답으로 칩니다.",
+      takeaway: "5번 풀어 **다수결**로 정답을 가린다",
+      narration: "풀 때마다 맞힐 확률이 같고 시도끼리 독립이라고 가정한다. 5번 호출해 3번 이상 맞힌 경우를 정답으로 친다.",
       mentions: ["5번 호출", "다수결"],
     },
     {
       label: "0.6",
-      title: "한 번에 0.6이면 다수결이 올려 줍니다",
+      title: "한 번에 0.6이면 다수결이 정답률을 올려 준다",
       subtitle: "절반을 넘는 문제",
       diagram: {
         nodes: [
@@ -42,13 +42,13 @@ export const COST_MAJORITY_VOTE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "0.6 → 0.683", tone: "accent", anchor: "middle" }],
         highlight: ["five"],
       },
-      takeaway: "절반을 넘으면 **0.683**으로 오릅니다",
-      narration: "한 번의 정답률이 0.6이면 5표 다수결은 0.683까지 올라가서 호출을 늘린 보람이 있습니다.",
+      takeaway: "절반을 넘으면 **0.683**으로 오른다",
+      narration: "한 번의 정답률이 0.6이면 5표 다수결은 0.683까지 올라가 호출을 늘린 보람이 있다.",
       mentions: ["5표 다수결", "0.683"],
     },
     {
       label: "0.4",
-      title: "한 번에 0.4이면 오히려 내려갑니다",
+      title: "한 번에 0.4이면 오히려 내려간다",
       subtitle: "절반에 못 미치는 문제",
       diagram: {
         nodes: [
@@ -59,13 +59,13 @@ export const COST_MAJORITY_VOTE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "0.4 → 0.317", tone: "warn", anchor: "middle" }, { x: 144, y: R[2] + 24, text: "틀린 쪽이 다수가 되기 쉬움", tone: "muted", anchor: "middle" }],
         highlight: ["five"],
       },
-      takeaway: "절반 아래면 **0.317**로 내려갑니다",
-      narration: "한 번의 정답률이 0.4이면 틀린 답이 다수가 되기 쉬워서 5표 다수결은 0.317로 내려갑니다.",
+      takeaway: "절반 아래면 **0.317**로 내려간다",
+      narration: "한 번의 정답률이 0.4이면 틀린 답이 다수가 되기 쉬워 5표 다수결은 0.317로 내려간다.",
       mentions: ["5표 다수결", "0.317"],
     },
     {
       label: "값",
-      title: "호출 수만큼 값도 곱해집니다",
+      title: "호출 수만큼 값도 곱해진다",
       subtitle: "작은 모델 5번 대 큰 모델 1번",
       diagram: {
         nodes: [
@@ -75,8 +75,8 @@ export const COST_MAJORITY_VOTE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "검증기가 없다면", tone: "muted", anchor: "middle" }, { x: 144, y: R[2] + 24, text: "값부터 의심", tone: "warn", anchor: "middle" }],
         highlight: ["small", "big"],
       },
-      takeaway: "5번 돌린 작은 모델이 **큰 모델보다 비쌉니다**",
-      narration: "작은 모델 한 건이 0.026달러이니 5번 돌리면 0.13달러로, 큰 모델 1번의 0.0475달러보다 비쌉니다.",
+      takeaway: "5번 돌린 작은 모델이 **큰 모델보다 비싸다**",
+      narration: "작은 모델 한 건이 0.026달러이니 5번 돌리면 0.13달러로, 큰 모델 1번의 0.0475달러보다 비싸다.",
       mentions: ["작은 모델", "큰 모델"],
     },
   ],

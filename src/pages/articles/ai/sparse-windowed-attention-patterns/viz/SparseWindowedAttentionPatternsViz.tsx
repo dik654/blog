@@ -11,16 +11,16 @@ const SCENES = ["Dense · 전체 과거", "Sliding-window · 최근 w 만", "Spa
 const CONTROL_LABELS = ["Dense", "Window", "+ global", "Hybrid"] as const;
 
 const NOTES = [
-  "Dense attention 은 query i 가 자기보다 앞선 key 전부를 봅니다. Mask 는 대각선 아래 전체이고 FLOP 은 n 의 제곱에 비례합니다.",
-  "Window w=3 인 sliding-window attention 은 대각선을 따라가는 좁은 띠만 봅니다. 띠 밖의 칸은 아예 읽지 않습니다.",
-  "같은 window 에 global token(0번)을 더하면 0번 행·열 전체가 열립니다. Global token 은 window 밖 정보를 한 layer 만에 주고받는 지름길입니다.",
-  "Hybrid 는 attention 하나가 아니라 layer 를 나눕니다. Local layer 는 가까운 window 만, global layer 는 대각선 아래 전체를 봅니다.",
+  "Dense attention은 query i가 자기보다 앞선 key 전부를 본다. mask는 대각선 아래 전체이고 FLOP은 n의 제곱에 비례한다.",
+  "window w=3인 sliding-window attention은 대각선을 따라가는 좁은 띠만 보고, 띠 밖의 칸은 아예 읽지 않는다.",
+  "같은 window에 global token(0번)을 더하면 0번 행·열 전체가 열린다. global token은 window 밖 정보를 한 layer 만에 주고받는 지름길이다.",
+  "Hybrid는 attention 하나가 아니라 layer를 나눈다. local layer는 가까운 window만, global layer는 대각선 아래 전체를 본다.",
 ] as const;
 const MOBILE_NOTES = [
-  "Dense는 causal 영역 55칸을 모두 계산합니다.",
-  "Window 3은 최근 27칸만 계산합니다.",
-  "Global token 하나를 더해 34칸을 계산합니다.",
-  "Hybrid는 local layer와 global layer를 번갈아 둡니다.",
+  "Dense는 causal 영역 55칸을 모두 계산한다.",
+  "window 3은 최근 27칸만 계산한다.",
+  "global token 하나를 더해 34칸을 계산한다.",
+  "Hybrid는 local layer와 global layer를 번갈아 둔다.",
 ] as const;
 
 const N = 10;
@@ -111,9 +111,9 @@ export default function SparseWindowedAttentionPatternsViz() {
   return (
     <VizFrame
       eyebrow="Attention mask · 패턴 비교"
-      title="같은 n×n mask 라도 query 가 실제로 보는 key 의 모양이 패턴마다 다릅니다"
-      description="행은 query 위치 i, 열은 key 위치 j 입니다. 색이 있는 칸이 실제로 attention 을 계산하는 (i, j) 쌍이고, 빈 칸은 읽지 않는 쌍입니다."
-      note="실제 n 은 32,768 이고 window 는 4,096 입니다. 그림은 10×10, window 3 으로 줄였습니다."
+      title="같은 n×n mask라도 query가 실제로 보는 key의 모양은 패턴마다 다르다"
+      description="행은 query 위치 i, 열은 key 위치 j이다. 색이 있는 칸이 실제로 attention을 계산하는 (i, j) 쌍이고, 빈 칸은 읽지 않는 쌍이다."
+      note="실제 n은 32,768이고 window는 4,096이다. 그림은 10×10, window 3으로 줄였다."
     >
       <div
         id={scenes.playbackId}

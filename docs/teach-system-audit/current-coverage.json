@@ -1661,7 +1661,7 @@
     {
       "route": "ai/linear-attention-and-state-space-models",
       "publicPath": "cs/ai/linear-attention-and-state-space-models",
-      "title": "Linear attention과 SSM은 고정 크기 state로 attention의 KV 성장을 없앱니다",
+      "title": "Linear attention과 SSM은 고정 크기 state로 attention의 KV 성장을 없앤다",
       "catalogIndex": 163,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -1691,7 +1691,7 @@
     {
       "route": "ai/sparse-windowed-attention-patterns",
       "publicPath": "cs/ai/sparse-windowed-attention-patterns",
-      "title": "Attention 은 어디를 볼지 window·sparse·hybrid 로 정해 비용을 줄입니다",
+      "title": "Attention은 어디를 볼지 window·sparse·hybrid로 미리 정해 비용을 줄인다",
       "catalogIndex": 166,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -1911,7 +1911,7 @@
     {
       "route": "ai/gan",
       "publicPath": "cs/ai/gan",
-      "title": "GAN의 출발점: generator와 discriminator의 분포 게임",
+      "title": "GAN의 출발점: 생성기와 판별기의 분포 게임",
       "catalogIndex": 188,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",

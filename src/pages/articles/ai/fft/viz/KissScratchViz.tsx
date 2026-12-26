@@ -29,12 +29,12 @@ const CHANGED: { fout: number[]; scratch: number[] }[] = [
   { fout: [1, 3], scratch: [] },
 ];
 const SCENES = [
-  { label: "인수 고르기", summary: "분해 기록 [4, 1] · p=4, m=1", note: "kf_factor는 인수 4부터 시도합니다. 길이 4가 바로 4로 나뉘므로 kf_work는 입력 네 값을 복사한 뒤 kf_bfly4를 부릅니다. 두 단계의 radix-2 경로가 아닙니다." },
-  { label: "회전값 곱하기", summary: "scratch[0..2] = 2, 3, 4", note: "m=1이라 첫 회전값이 모두 1입니다. 뒤쪽 세 입력이 값 그대로 임시 칸 scratch로 옮겨 갑니다." },
-  { label: "위치 0·2 묶기", summary: "1−3 = −2 · 1+3 = 4", note: "차 −2는 scratch[5]에 두고, 합 4는 첫 출력 칸에 임시로 적습니다. 4절의 첫 묶음과 같은 값입니다." },
-  { label: "위치 1·3 묶기", summary: "2+4 = 6 · 2−4 = −2", note: "합은 scratch[3], 차는 scratch[4]입니다. 4절의 둘째 묶음과 같은 값입니다." },
-  { label: "합으로 두 출력", summary: "4−6 = −2 · 4+6 = 10", note: "세 번째 출력을 먼저 만들고 첫 출력을 덮어씁니다. 합 두 개를 빼고 더해 출력 두 개를 얻습니다." },
-  { label: "차로 두 출력", summary: "−2+2i · −2−2i", note: "순방향 분기에서 둘째 출력의 실수부는 −2+0, 허수부는 0−(−2)=2이고 넷째는 −2−2i입니다. 계산 그래프는 다르지만 같은 네 복소 출력입니다." },
+  { label: "인수 고르기", summary: "분해 기록 [4, 1] · p=4, m=1", note: "kf_factor는 인수 4부터 시도한다. 길이 4가 바로 4로 나뉘므로 kf_work가 입력 네 값을 복사한 뒤 kf_bfly4를 부르며, 두 단계의 radix-2 경로가 아니다." },
+  { label: "회전값 곱하기", summary: "scratch[0..2] = 2, 3, 4", note: "m=1이라 첫 회전값이 모두 1이다. 뒤쪽 세 입력이 값 그대로 임시 칸 scratch로 옮겨 간다." },
+  { label: "위치 0·2 묶기", summary: "1−3 = −2 · 1+3 = 4", note: "차 −2는 scratch[5]에 두고 합 4는 첫 출력 칸에 임시로 적는다. 4절의 첫 묶음과 같은 값이다." },
+  { label: "위치 1·3 묶기", summary: "2+4 = 6 · 2−4 = −2", note: "합은 scratch[3], 차는 scratch[4]에 놓는다. 4절의 둘째 묶음과 같은 값이다." },
+  { label: "합으로 두 출력", summary: "4−6 = −2 · 4+6 = 10", note: "세 번째 출력을 먼저 만들고 첫 출력을 덮어쓴다. 합 두 개를 빼고 더해 출력 두 개를 얻는다." },
+  { label: "차로 두 출력", summary: "−2+2i · −2−2i", note: "순방향 분기에서 둘째 출력의 실수부는 −2+0, 허수부는 0−(−2)=2이고 넷째는 −2−2i이다. 계산 그래프는 다르지만 같은 네 복소 출력이다." },
 ] as const;
 
 const Cell = ({ x, y, width, name, value, hit }: { x: number; y: number; width: number; name: string; value: string; hit: boolean }) => (
@@ -49,8 +49,8 @@ export default function KissScratchViz() {
   return (
     <SceneShell
       eyebrow="실제 C 경로"
-      title="KISS FFT의 네 갈래 계산은 임시 칸을 이렇게 채웁니다"
-      description="고정한 원문에 1, 2, 3, 4를 넣은 float 경로입니다. Fout은 출력 칸, scratch는 임시 칸이고 파란 칸이 이번 단계에 바뀐 값입니다."
+      title="KISS FFT의 네 갈래 계산은 임시 칸을 이렇게 채운다"
+      description="고정한 원문에 1, 2, 3, 4를 넣은 float 경로이다. Fout은 출력 칸, scratch는 임시 칸이며 파란 칸이 이번 단계에 바뀐 값이다."
       ariaLabel="kf_bfly4 실행 중 출력 칸과 임시 칸의 값 변화"
       scenes={SCENES}
       render={(active) => (

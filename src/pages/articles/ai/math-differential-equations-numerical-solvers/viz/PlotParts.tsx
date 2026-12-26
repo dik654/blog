@@ -1,6 +1,6 @@
 import type { Scale } from "./plotHelpers";
 
-/** 그래프의 왼쪽·아래 축과 눈금입니다. */
+/** 그래프의 왼쪽·아래 축과 눈금이다. */
 export function PlotAxes({
   sx,
   sy,
@@ -51,7 +51,7 @@ export interface LegendItem {
   kind?: "line" | "dash" | "dot" | "ring" | "box";
 }
 
-/** 그림 위 범례입니다. HTML이므로 좁은 폭에서 줄바꿈됩니다. */
+/** 그림 위 범례다. HTML이므로 좁은 폭에서 줄바꿈된다. */
 export function PlotLegend({ items }: { items: readonly LegendItem[] }) {
   return (
     <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs leading-5 text-muted-foreground">

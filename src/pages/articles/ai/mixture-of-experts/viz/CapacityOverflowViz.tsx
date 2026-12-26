@@ -22,10 +22,10 @@ const CELL_H = 26;
 const xAt = (count: number) => X0 + count * CELL;
 
 const SCENES = [
-  { label: "균등 load", summary: `${M}×${K}÷${N} = ${Q}`, note: `Token ${M}개가 각각 expert ${K}개를 고르면 assignment는 ${M * K}개입니다. Expert ${N}개가 똑같이 나눈다면 하나당 ${Q}개이고, 이것이 균등 load q입니다.` },
-  { label: "buffer 상한", summary: `⌈${PHI}×${Q}⌉ = ${CAP}`, note: `균등 load에 여유 배수(capacity factor) φ=${PHI}를 곱해 expert buffer가 받을 상한 C를 정합니다. 굵은 테두리가 이 expert의 buffer ${CAP}칸입니다.` },
-  { label: "실제 load가 넘칠 때", summary: `${LOAD} − ${CAP} = ${OVER}`, note: `Router가 이 expert에 실제로 ${LOAD}개를 보냈다면 ${CAP}개는 buffer에 들어가고, 테두리 밖 점선 칸 ${OVER}개가 overflow입니다. 상한 이하였다면 overflow는 0입니다.` },
-  { label: "넘친 6개를 어떻게 할까", summary: "drop · reroute · buffer 확장", note: "Overflow를 처리하는 정책은 셋 중 하나를 고르는 일입니다. Drop과 reroute는 model quality와 routing semantics를 바꾸고, buffer 확장은 memory·padding cost를 늘립니다. 그래서 quality와 memory를 함께 보고 정합니다." },
+  { label: "균등 load", summary: `${M}×${K}÷${N} = ${Q}`, note: `Token ${M}개가 각각 expert ${K}개를 고르면 assignment는 ${M * K}개다. Expert ${N}개가 똑같이 나눈다면 하나당 ${Q}개이고, 이것이 균등 load q다.` },
+  { label: "buffer 상한", summary: `⌈${PHI}×${Q}⌉ = ${CAP}`, note: `균등 load에 여유 배수(capacity factor) φ=${PHI}를 곱해 expert buffer가 받을 상한 C를 정한다. 굵은 테두리가 이 expert의 buffer ${CAP}칸이다.` },
+  { label: "실제 load가 넘칠 때", summary: `${LOAD} − ${CAP} = ${OVER}`, note: `Router가 이 expert에 실제로 ${LOAD}개를 보냈다면 ${CAP}개는 buffer에 들어가고, 테두리 밖 점선 칸 ${OVER}개가 overflow다. 상한 이하였다면 overflow는 0이다.` },
+  { label: "넘친 6개를 어떻게 할까", summary: "drop · reroute · buffer 확장", note: "Overflow를 처리하는 정책은 셋 중 하나를 고르는 일이다. Drop과 reroute는 model quality와 routing semantics를 바꾸고, buffer 확장은 memory·padding cost를 늘린다. 그래서 quality와 memory를 함께 보고 정한다." },
 ] as const;
 
 const POLICIES = [
@@ -39,7 +39,7 @@ export default function CapacityOverflowViz() {
     <SceneShell
       eyebrow="Capacity · overflow"
       title="Expert buffer 상한 40칸에 46개가 오면 6개가 넘친다"
-      description="칸 하나가 assignment 하나이고, load가 46인 expert 하나의 buffer만 그렸습니다. m=128·k=2·n=8·φ=1.25·load 46은 본문 계산의 예입니다."
+      description="칸 하나가 assignment 하나이고, load가 46인 expert 하나의 buffer만 그렸다. m=128·k=2·n=8·φ=1.25·load 46은 본문 계산의 예다."
       ariaLabel="균등 load 32, capacity 40, 실제 load 46, overflow 6을 칸으로 보여 주는 계산"
       scenes={SCENES}
       render={(active) => {

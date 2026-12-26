@@ -28,25 +28,25 @@ const SCENES: { label: string; summary: string; note: string; alpha: number }[] 
   {
     label: "α = 0 control",
     summary: "x' = x",
-    note: "방향을 더하지 않은 채 같은 절차를 실행한 기준입니다. Δy는 이 결과와의 차이로 잽니다.",
+    note: "방향을 더하지 않은 채 같은 절차를 실행한 기준이다. Δy는 이 결과와의 차이로 잰다.",
     alpha: 0,
   },
   {
     label: "작은 α",
     summary: "α = 1 · 정상 범위 안",
-    note: "x'가 여전히 평소 activation이 모이는 범위 안에 있습니다. α=0 control과 견주어 예측한 방향의 변화가 반복되는지 봅니다.",
+    note: "x'가 여전히 평소 activation이 모이는 범위 안에 있다. α=0 control과 견주어 예측한 방향의 변화가 반복되는지 본다.",
     alpha: 1,
   },
   {
     label: "중간 α",
     summary: "α = 2 · 범위 경계",
-    note: "x'가 평소 범위의 가장자리에 닿습니다. 강도를 하나만 보지 않고 0, 1, 2처럼 여러 강도에서 변화가 어떻게 커지는지(dose–response) 함께 봅니다.",
+    note: "x'가 평소 범위의 가장자리에 닿는다. 강도를 하나만 보지 않고 0, 1, 2처럼 여러 강도에서 변화가 어떻게 커지는지(dose–response) 함께 본다.",
     alpha: 2,
   },
   {
     label: "큰 α",
     summary: "α = 4 · 범위 밖",
-    note: "x'가 평소 activation이 거의 없는 곳까지 밀려났습니다. 출력이 크게 바뀌어도 feature의 정상 역할이 아니라 out-of-distribution corruption일 수 있으므로 capability side effect도 함께 기록합니다.",
+    note: "x'가 평소 activation이 거의 없는 곳까지 밀려났다. 출력이 크게 바뀌어도 feature의 정상 역할이 아니라 out-of-distribution corruption일 수 있으므로 capability side effect도 함께 기록한다.",
     alpha: 4,
   },
 ];
@@ -91,8 +91,8 @@ export default function SteeringDoseViz() {
   return (
     <SceneShell
       eyebrow="개입 강도"
-      title="α를 키우면 x'가 평소 activation 범위를 벗어납니다"
-      description="회색 점은 평소 수집되는 activation, x는 원 activation, x' = x + α·d_j는 feature 방향 d_j를 α만큼 더한 activation입니다. 2차원 평면과 범위 모양, α 값은 그림을 위한 가정이며 Δy 크기는 그리지 않았습니다."
+      title="α를 키우면 x'가 평소 activation 범위를 벗어난다"
+      description="회색 점은 평소 수집되는 activation, x는 원 activation, x' = x + α·d_j는 feature 방향 d_j를 α만큼 더한 activation이다. 2차원 평면과 범위 모양, α 값은 그림을 위한 가정이며 Δy 크기는 그리지 않았다."
       ariaLabel="개입 강도 α를 0, 1, 2, 4로 키울 때 개입한 activation이 정상 범위를 벗어나는 네 장면"
       scenes={SCENES}
       render={(i) => <Plane alpha={SCENES[i].alpha} />}

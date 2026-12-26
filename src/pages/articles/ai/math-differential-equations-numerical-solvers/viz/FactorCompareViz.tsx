@@ -12,17 +12,17 @@ const sx = (a: number) => 38 + 124 * a;
 const sy = (y: number) => 114 - 64 * y;
 
 const SCENES = [
-  { label: "Euler 배율", summary: "1−a · a=2에서 −1", note: "a는 hλ입니다. Euler의 배율은 직선이고 a=2에서 아래쪽 경계 −1을 지납니다. 띠 안에 있는 동안만 계산값의 크기가 줄어듭니다." },
-  { label: "Heun 배율", summary: "1−a+a²/2 · a=2에서 +1", note: "Heun의 배율은 항상 양수인 포물선입니다. a=1에서 가장 작은 0.5이고 a=2에서 위쪽 경계 1로 돌아옵니다. 빠져나가는 쪽은 다르지만 양의 a에서 띠 안에 있는 구간은 Euler와 같은 0<a<2입니다." },
-  { label: "작은 a에서", summary: "a=0.5 → 0.625 · a=0.25 → 0.78125", note: "이 글의 h=0.5, λ=1은 a=0.5이고 h=0.25는 a=0.25입니다. 이 값들이 Heun의 단계 배율 0.625와 0.78125입니다. 차수가 높아졌어도 넘지 말아야 할 a=2는 그대로입니다." },
+  { label: "Euler 배율", summary: "1−a · a=2에서 −1", note: "a는 hλ이다. Euler의 배율은 직선이고 a=2에서 아래쪽 경계 −1을 지난다. 띠 안에 있는 동안만 계산값의 크기가 줄어든다." },
+  { label: "Heun 배율", summary: "1−a+a²/2 · a=2에서 +1", note: "Heun의 배율은 항상 양수인 포물선이다. a=1에서 가장 작은 0.5이고 a=2에서 위쪽 경계 1로 돌아온다. 빠져나가는 쪽은 다르지만 양의 a에서 띠 안에 있는 구간은 Euler와 같은 0<a<2이다." },
+  { label: "작은 a에서", summary: "a=0.5 → 0.625 · a=0.25 → 0.78125", note: "이 글의 h=0.5, λ=1은 a=0.5이고 h=0.25는 a=0.25이다. 이 값들이 Heun의 단계 배율 0.625와 0.78125이다. 차수가 높아졌어도 넘지 말아야 할 a=2는 그대로다." },
 ] as const;
 
 export default function FactorCompareViz() {
   return (
     <SceneShell
       eyebrow="한 단계 배율"
-      title="Heun도 Euler와 같은 a=2에서 감쇠 구간을 벗어납니다"
-      description="가로는 a=hλ, 세로는 감소 문제에서 한 단계마다 곱하는 배율입니다. 초록 띠는 배율의 절댓값이 1보다 작은 구간입니다."
+      title="Heun도 Euler와 같은 a=2에서 감쇠 구간을 벗어난다"
+      description="가로는 a=hλ, 세로는 감소 문제에서 한 단계마다 곱하는 배율이다. 초록 띠는 배율의 절댓값이 1보다 작은 구간이다."
       ariaLabel="Euler와 Heun의 단계 배율 비교"
       scenes={SCENES}
       render={(active) => (

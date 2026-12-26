@@ -25,24 +25,24 @@ const f2 = (value: number) => value.toFixed(2).replace(/^0/, "");
 
 const SCENES = [
   {
-    label: "prior가 폭을 나눕니다",
+    label: "prior가 폭을 나눈다",
     summary: "p(z=0)=.75 · p(z=1)=.25",
-    note: "Prior p(z)는 x를 보기 전 각 z가 뽑힐 비율입니다. 폭 1 × 높이 1로 둔 넓이 1인 사각형의 폭을 z=0 기둥이 .75, z=1 기둥이 .25만큼 차지합니다.",
+    note: "Prior p(z)는 x를 보기 전 각 z가 뽑힐 비율이다. 폭 1 × 높이 1로 둔 넓이 1인 사각형에서 z=0 기둥이 폭 .75, z=1 기둥이 폭 .25를 차지한다.",
   },
   {
-    label: "기둥마다 x가 나올 비율을 칠합니다",
+    label: "기둥마다 x가 나올 비율을 칠한다",
     summary: ".75×.2=.15 · .25×.8=.20",
-    note: "각 기둥 안에서 아래부터 p(x|z)만큼 칠합니다. z=0 기둥은 높이 .2, z=1 기둥은 .8입니다. 칠한 넓이 .15와 .20이 각 branch의 joint contribution이고, 폭과 높이를 곱하는 것이 식의 p(z)·p(x|z)입니다.",
+    note: "각 기둥 안에서 아래부터 p(x|z)만큼 칠한다. z=0 기둥은 높이 .2, z=1 기둥은 .8이다. 칠한 넓이 .15와 .20이 각 branch의 joint contribution이며, 폭과 높이를 곱하는 것이 식의 p(z)·p(x|z)에 해당한다.",
   },
   {
-    label: "칠한 넓이를 모두 더합니다",
+    label: "칠한 넓이를 모두 더한다",
     summary: "p(x) = .15 + .20 = .35",
-    note: "z는 관측하지 못했으므로 어느 기둥의 칠한 부분이든 이 x가 나온 경우입니다. 두 넓이를 더한 .35가 p(x)입니다. 칠하지 않은 부분은 이 x가 아닌 다른 관측이 나온 경우입니다.",
+    note: "z는 관측하지 못했으므로 어느 기둥의 칠한 부분이든 이 x가 나온 경우다. 두 넓이를 더한 .35가 p(x)이다. 칠하지 않은 부분은 이 x가 아닌 다른 관측이 나온 경우다.",
   },
   {
-    label: "x를 본 뒤에는 칠한 부분만 남습니다",
+    label: "x를 본 뒤에는 칠한 부분만 남는다",
     summary: "p(z|x) ≈ .43 · .57",
-    note: "이미 x를 봤다면 칠한 .35 안에서만 따집니다. .15/.35≈.43, .20/.35≈.57이라 prior에서 세 배 흔했던 z=0보다 z=1이 더 그럴듯해집니다. 이것이 posterior p(z|x)입니다. 고차원 연속 z에서는 분모 p(x)의 적분부터 어려울 수 있습니다.",
+    note: "이미 x를 봤다면 칠한 .35 안에서만 따진다. .15/.35≈.43, .20/.35≈.57이라 prior에서 세 배 흔했던 z=0보다 z=1이 더 그럴듯해진다. 이것이 posterior p(z|x)이다. 고차원 연속 z에서는 분모 p(x)의 적분부터 어려울 수 있다.",
   },
 ] as const;
 
@@ -50,8 +50,8 @@ export default function MarginalAreaViz() {
   return (
     <SceneShell
       eyebrow="넓이로 보는 marginalization"
-      title="폭은 prior, 칠한 높이는 conditional, 칠한 넓이의 합이 p(x)입니다"
-      description="본문 예시의 숫자를 그대로 씁니다. 사각형의 가로·세로를 각각 1로 두어 전체 넓이가 1이고, z는 0과 1 두 값뿐인 discrete 예시입니다."
+      title="폭은 prior, 칠한 높이는 conditional, 칠한 넓이의 합이 p(x)이다"
+      description="본문 예시의 숫자를 그대로 쓴다. 사각형의 가로·세로를 각각 1로 두어 전체 넓이가 1이고, z는 0과 1 두 값뿐인 discrete 예시다."
       ariaLabel="prior 폭과 conditional 높이를 곱한 넓이로 p(x)와 posterior를 계산하는 네 장면"
       scenes={SCENES}
       render={(active) => {

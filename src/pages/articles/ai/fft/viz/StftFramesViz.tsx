@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 이웃 구간의 겹침은 25−10=15 ms, 표본 400−160=240개입니다.
  */
 const SCENES: { label: string; summary: string; note: string; frames: number; overlap: boolean }[] = [
-  { label: "첫 구간", summary: "400 표본 = 25 ms", frames: 1, overlap: false, note: "창의 길이 N은 한 번에 보는 범위입니다. 16000 Hz에서 400 표본은 25 ms이고, 이 구간에 창을 곱해 DFT 한 번을 계산합니다." },
-  { label: "10 ms 옮기기", summary: "hop 160 표본 = 10 ms", frames: 2, overlap: false, note: "hop H는 다음 구간으로 옮기는 간격입니다. 창 길이보다 작으면 다음 구간이 앞 구간과 겹칩니다." },
-  { label: "겹치는 부분", summary: "25−10 = 15 ms · 240 표본", frames: 2, overlap: true, note: "주황 부분의 표본 240개는 두 구간에 모두 들어갑니다. hop을 줄이면 시간 축의 칸이 촘촘해지지만, 그것이 실제 주파수 구별 능력을 높이는 것과 같지는 않습니다." },
-  { label: "계속 옮기기", summary: "구간 m마다 DFT 한 번", frames: 4, overlap: false, note: "구간마다 얻은 값들을 시각 순서로 늘어놓은 것이 STFT입니다. 구간의 왼쪽을 mH에 둔 이 글의 식이며, 라이브러리의 중심 정렬과 가장자리 padding은 별도 규약입니다." },
+  { label: "첫 구간", summary: "400 표본 = 25 ms", frames: 1, overlap: false, note: "창의 길이 N은 한 번에 보는 범위이다. 16000 Hz에서 400 표본은 25 ms이고, 이 구간에 창을 곱해 DFT 한 번을 계산한다." },
+  { label: "10 ms 옮기기", summary: "hop 160 표본 = 10 ms", frames: 2, overlap: false, note: "hop H는 다음 구간으로 옮기는 간격이다. 창 길이보다 작으면 다음 구간이 앞 구간과 겹친다." },
+  { label: "겹치는 부분", summary: "25−10 = 15 ms · 240 표본", frames: 2, overlap: true, note: "주황 부분의 표본 240개는 두 구간에 모두 들어간다. hop을 줄이면 시간 축의 칸이 촘촘해지지만, 그것이 실제 주파수 구별 능력을 높이는 것과 같지는 않다." },
+  { label: "계속 옮기기", summary: "구간 m마다 DFT 한 번", frames: 4, overlap: false, note: "구간마다 얻은 값들을 시각 순서로 늘어놓은 것이 STFT이다. 구간의 왼쪽을 mH에 둔 이 글의 식이며, 라이브러리의 중심 정렬과 가장자리 padding은 별도 규약이다." },
 ];
 
 const X0 = 34;
@@ -22,8 +22,8 @@ export default function StftFramesViz() {
   return (
     <SceneShell
       eyebrow="창과 hop"
-      title="25 ms를 보고 10 ms씩 옮기면 구간이 서로 겹칩니다"
-      description="가로축은 시간입니다. 막대 하나가 DFT 한 번이 보는 구간이며 아래 식의 16 kHz·N=400·H=160을 대입했습니다."
+      title="25 ms를 보고 10 ms씩 옮기면 구간이 서로 겹친다"
+      description="가로축은 시간이다. 막대 하나가 DFT 한 번이 보는 구간이며 아래 식의 16 kHz·N=400·H=160을 대입했다."
       ariaLabel="25 밀리초 구간을 10 밀리초 간격으로 옮기는 STFT 구간 배치"
       scenes={SCENES}
       render={(active) => {

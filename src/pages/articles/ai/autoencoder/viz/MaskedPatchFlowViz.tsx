@@ -12,27 +12,27 @@ const SCENES = [
   {
     label: "patch로 나누기",
     summary: "N = 16 (가정)",
-    note: "이미지를 작은 정사각형 조각(patch) 16개로 나눴다고 합시다 (가정). 번호는 각 조각의 원래 자리이며, 뒤 단계에서도 이 순서를 그대로 씁니다.",
+    note: "이미지를 작은 정사각형 조각(patch) 16개로 나눴다고 하자(가정). 번호는 각 조각의 원래 자리이며, 뒤 장면에서도 이 순서를 그대로 쓴다.",
   },
   {
     label: "mask set M 고르기",
     summary: "|M| = 12 · V = 16 − 12 = 4",
-    note: "숨길 자리 12개를 M으로 고릅니다 (가정). 전체에서 M을 뺀 나머지 4개가 보이는 자리 V입니다. 어느 자리를 얼마나 숨길지는 재현 가능한 규칙으로 정해야 합니다.",
+    note: "숨길 자리 12개를 M으로 고른다(가정). 전체에서 M을 뺀 나머지 4개가 보이는 자리 V이다. 어느 자리를 얼마나 숨길지는 재현할 수 있는 규칙으로 정해야 한다.",
   },
   {
     label: "무거운 encoder는 V만",
     summary: "encoder 입력 4개 (16개가 아님)",
-    note: "MAE는 보이는 patch 4개만 무거운 encoder에 보냅니다. 숨긴 12자리는 encoder 계산에 들어가지 않으므로 encoder가 처리할 양이 V의 크기로 줄어듭니다.",
+    note: "MAE는 보이는 patch 4개만 무거운 encoder에 보낸다. 숨긴 12자리는 encoder 계산에 들어가지 않으므로 encoder가 처리할 양이 V의 크기로 줄어든다.",
   },
   {
     label: "가벼운 decoder는 16자리 전부",
     summary: "표현 4개 + mask token 12개",
-    note: "가벼운 decoder는 encoder가 낸 표현 4개와, 숨긴 자리를 표시하는 mask token 12개를 원래 자리 순서대로 받아 빠진 내용을 복원합니다. 순서가 어긋나면 엉뚱한 자리의 정답과 비교하게 됩니다.",
+    note: "가벼운 decoder는 encoder가 낸 표현 4개와, 숨긴 자리를 표시하는 mask token 12개를 원래 자리 순서대로 받아 빠진 내용을 복원한다. 순서가 어긋나면 엉뚱한 자리의 정답과 비교하게 된다.",
   },
   {
     label: "loss는 M에서만",
     summary: "L = (1/12) × 숨긴 12자리 오차의 합",
-    note: "복원 오차는 숨긴 12자리에서만 더하고 12로 나눠 patch당 크기로 맞춥니다. 보이던 4자리는 이 loss에 들어가지 않습니다.",
+    note: "복원 오차는 숨긴 12자리에서만 더하고 12로 나눠 patch당 크기로 맞춘다. 보이던 4자리는 이 loss에 들어가지 않는다.",
   },
 ] as const;
 
@@ -87,8 +87,8 @@ export default function MaskedPatchFlowViz() {
   return (
     <SceneShell
       eyebrow="MAE 계산 흐름"
-      title="encoder는 보이는 4조각만, loss는 숨긴 12조각만 봅니다"
-      description="4×4 격자는 원래 이미지의 patch 자리입니다. 파란 칸은 보이는 patch, □는 숨긴 patch, 붉은 칸은 loss를 계산하는 자리입니다. 16개와 12개는 설명용 가정입니다."
+      title="encoder는 보이는 4조각만, loss는 숨긴 12조각만 본다"
+      description="4×4 격자는 원래 이미지의 patch 자리이다. 파란 칸은 보이는 patch, □는 숨긴 patch, 붉은 칸은 loss를 계산하는 자리이다. 16개와 12개는 설명용 가정이다."
       ariaLabel="patch 분할, mask 선택, encoder 입력, decoder 입력, masked loss 순서"
       scenes={SCENES}
       render={(active) => {

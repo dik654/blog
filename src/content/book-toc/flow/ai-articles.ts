@@ -213,4 +213,70 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "rlhf": {
     scenes: [{ target: "overview" }, { target: "reward-model" }, { target: "ppo" }],
   },
+  "linear-attention-and-state-space-models": {
+    scenes: [{ target: "problem" }, { target: "kernel-trick" }, { target: "recurrent-state" }, { target: "ssm" }, { target: "tradeoff" }, { target: "hybrid" }],
+  },
+  "sparse-windowed-attention-patterns": {
+    scenes: [{ target: "problem" }, { target: "window" }, { target: "sparse-global" }, { target: "hybrid" }, { target: "boundary" }],
+  },
+  "mixture-of-experts": {
+    scenes: [{ target: "overview" }, { target: "routing" }, { target: "load-balancing" }, { target: "system-cost" }, { target: "evolution" }],
+  },
+  "cost-per-solved-task": {
+    scenes: [{ target: "overview" }, { target: "formula" }, { target: "hand-calc" }, { target: "success" }, { target: "latency" }, { target: "tail" }, { target: "many-tries" }, { target: "price-trend" }],
+  },
+  "llm-efficiency-map": {
+    scenes: [{ target: "overview" }, { target: "three-numbers" }, { target: "four-places" }, { target: "hand-calc" }, { target: "combine" }, { target: "filter" }],
+  },
+  "thinking-tokens-and-effort": {
+    scenes: [{ target: "overview" }, { target: "billing" }, { target: "hand-calc" }, { target: "effort-knob" }, { target: "providers" }, { target: "loop-cache" }, { target: "when-not" }],
+  },
+  "small-language-model-design": {
+    scenes: [{ target: "overview" }, { target: "budget" }, { target: "depth-width" }, { target: "vocab" }, { target: "per-layer" }, { target: "kv" }, { target: "tokens" }, { target: "density" }],
+  },
+  "kimi-k3-architecture": {
+    scenes: [{ target: "overview" }, { target: "axes" }, { target: "configuration" }, { target: "serving" }, { target: "evidence" }],
+  },
+  "motif-3-architecture": {
+    scenes: [{ target: "overview" }, { target: "gdla" }, { target: "mhc" }, { target: "polynorm" }, { target: "post-training" }, { target: "evidence" }],
+  },
+  "autoencoder": {
+    scenes: [{ target: "overview" }, { target: "bottleneck" }, { target: "reconstruction" }, { target: "evaluation" }],
+  },
+  "denoising-masked-autoencoders": {
+    scenes: [{ target: "overview" }, { target: "denoising" }, { target: "masking" }, { target: "choice" }],
+  },
+  "linear-autoencoder-pca": {
+    scenes: [{ target: "overview" }, { target: "rank-k" }, { target: "theorem" }, { target: "boundary" }],
+  },
+  "sparse-autoencoder": {
+    scenes: [{ target: "overview" }, { target: "residual-stream" }, { target: "polysemanticity" }, { target: "sae-architecture" }, { target: "feature-steering" }, { target: "limitations" }, { target: "paper-reading-notes" }],
+  },
+  "fft": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "fourier" }, { target: "phase" }, { target: "nyquist-boundary" }, { target: "window" }, { target: "algorithm" }, { target: "paper-cooley-tukey" }, { target: "complexity" }, { target: "implementation" }, { target: "implementation-boundary" }, { target: "convolution" }, { target: "ai-usage" }, { target: "paper-whisper-frontend" }, { target: "paper-fnet" }, { target: "paper-hyena" }, { target: "limits" }, { target: "review" }],
+  },
+  "math-complex-numbers-oscillations": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "radians" }, { target: "unit-circle" }, { target: "complex-plane" }, { target: "series" }, { target: "euler-formula" }, { target: "roots-of-unity" }, { target: "source" }, { target: "applications" }, { target: "limits" }],
+  },
+  "math-differential-equations-numerical-solvers": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "initial-value" }, { target: "euler-method" }, { target: "error" }, { target: "stability" }, { target: "heun-runge-kutta" }, { target: "source" }, { target: "adaptive" }, { target: "ode-sde-boundary" }, { target: "noise-variance" }, { target: "applications" }, { target: "predict" }],
+  },
+  "autoregressive-generative-models": {
+    scenes: [{ target: "overview" }, { target: "factorization" }, { target: "train-sample" }, { target: "boundary" }],
+  },
+  "generative-theory": {
+    scenes: [{ target: "overview" }, { target: "tractability" }, { target: "evaluation" }, { target: "family-map" }],
+  },
+  "latent-variable-generative-models": {
+    scenes: [{ target: "overview" }, { target: "marginalization" }, { target: "elbo" }, { target: "paper-aevb" }],
+  },
+  "vae": {
+    scenes: [{ target: "overview" }, { target: "ae-vs-vae" }, { target: "reparam-trick" }, { target: "vae-loss" }, { target: "training" }, { target: "applications" }],
+  },
+  "gan-training-dynamics": {
+    scenes: [{ target: "alternating" }, { target: "gradient-path" }, { target: "game-dynamics" }, { target: "mode-collapse" }],
+  },
+  "gan": {
+    scenes: [{ target: "distribution" }, { target: "discriminator" }, { target: "objective" }, { target: "boundary" }],
+  },
 };

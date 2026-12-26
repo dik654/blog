@@ -12,18 +12,18 @@ const CELLS = [
 ] as const;
 
 const SCENES = [
-  { label: "네 칸으로 나눕니다", summary: "(a+bi)(c+di)", note: "두 괄호를 전개하면 칸이 넷입니다. 앞 괄호의 a, bi가 각 줄이고, 뒤 괄호의 c, di가 각 열입니다." },
-  { label: "숫자를 넣습니다", summary: "(3+4i)(0+1i)", note: "사례는 a=3, b=4에 i를 곱하는 c=0, d=1입니다. 칸마다 값을 적습니다." },
-  { label: "i²에서 부호가 바뀝니다", summary: "4i² = −4", note: "오른쪽 아래 칸만 i가 두 번 들어 있습니다. i²=−1이므로 허수 칸이 아니라 실수 칸으로 넘어가고 부호가 바뀝니다." },
-  { label: "같은 종류끼리 모읍니다", summary: "실수부 −4 · 허수부 3", note: "파란 칸을 더하면 실수부 ac−bd=−4, 노란 칸을 더하면 허수부 ad+bc=3입니다. 결과 −4+3i는 앞의 회전 규칙과 같습니다." },
+  { label: "네 칸으로 나눈다", summary: "(a+bi)(c+di)", note: "두 괄호를 전개하면 칸이 넷이다. 앞 괄호의 a, bi가 각 줄이고, 뒤 괄호의 c, di가 각 열이다." },
+  { label: "숫자를 넣는다", summary: "(3+4i)(0+1i)", note: "사례는 a=3, b=4에 i를 곱하는 c=0, d=1이다. 칸마다 값을 적는다." },
+  { label: "i²에서 부호가 바뀐다", summary: "4i² = −4", note: "오른쪽 아래 칸만 i가 두 번 들어 있다. i²=−1이므로 허수 칸이 아니라 실수 칸으로 넘어가고 부호가 바뀐다." },
+  { label: "같은 종류끼리 모은다", summary: "실수부 −4 · 허수부 3", note: "파란 칸을 더하면 실수부 ac−bd=−4, 노란 칸을 더하면 허수부 ad+bc=3이다. 결과 −4+3i는 앞의 회전 규칙과 같다." },
 ] as const;
 
 export default function FourProductsViz() {
   return (
     <SceneShell
       eyebrow="복소수 곱셈"
-      title="네 번 곱해 두 자리로 모읍니다"
-      description="복소수 곱셈 한 번은 실수 곱셈 네 번과 덧셈·뺄셈으로 이뤄집니다. 파란 칸은 실수부로, 노란 칸은 허수부로 갑니다."
+      title="네 번 곱해 두 자리로 모은다"
+      description="복소수 곱셈 한 번은 실수 곱셈 네 번과 덧셈·뺄셈으로 이뤄진다. 파란 칸은 실수부로, 노란 칸은 허수부로 간다."
       ariaLabel="복소수 곱셈의 네 항 분해"
       scenes={SCENES}
       render={(active) => {

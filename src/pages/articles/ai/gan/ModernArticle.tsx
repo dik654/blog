@@ -9,6 +9,8 @@ import { ganTree } from "./fileTree";
 import GanGameViz from "./GanGameViz";
 import OptimalDiscriminatorViz from "./viz/OptimalDiscriminatorViz";
 import GeneratorSignalViz from "./viz/GeneratorSignalViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { DISTRIBUTION_HEAD_SHORT, DISCRIMINATOR_HEAD_SHORT, OBJECTIVE_HEAD_SHORT, BOUNDARY_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 import { GanLearningLocator, GanLearningMapReturn } from "../shared/GanLearningLocator";
 
 const ORIGINAL = "https://arxiv.org/abs/1406.2661";
@@ -23,28 +25,31 @@ export default function GanFoundationsArticle() {
         <Header
           n="00"
           kicker="먼저 만드는 것"
-          title="GAN generator는 probability 값을 출력하지 않고 sample distribution을 만든다"
+          title="생성기는 확률 값을 내놓지 않고 표본의 분포를 만든다"
         />
+        <ShortExplainer spec={DISTRIBUTION_HEAD_SHORT} />
         <GanGameViz />
         <p className="text-lg leading-8">
-          먼저 <strong>generator</strong> 하나만 봅니다. 쉽게 뽑는 latent vector{" "}
-          <code>z</code>를 image·audio 같은 data sample <code>x̃</code>로 바꾸는
-          함수입니다.
+          먼저 <strong>생성기</strong>(generator) 하나만 보자. 이미지·소리 같은
+          데이터 표본 <code>x̃</code>를 곧바로 뽑기는 어려우니, 쉽게 뽑을 수 있는
+          잠재 벡터(latent vector) <code>z</code>를 함수에 넣어 <code>x̃</code>로
+          바꾼다. 이 함수가 생성기이고, 그림에서는 &ldquo;만드는 쪽&rdquo;이라
+          부른다.
         </p>
         <Term
-          name="Implicit generator pushforward"
+          name="암묵적 생성기와 푸시포워드(implicit generator pushforward)"
           shape="z → Gθ(z)=x̃"
-          meaning="Latent distribution의 점들을 generator가 data space로 옮겼을 때 생기는 output distribution입니다."
-          example="Batch 32의 z∈ℝ²를 넣어 32×3×64×64 image tensor를 만듭니다."
-          boundary="Sample은 만들지만 normalized density p_g(x), inverse encoder, likelihood를 자동으로 제공하지 않습니다."
+          meaning="잠재 분포의 점들을 생성기가 데이터 공간으로 옮겼을 때 생기는 출력 분포이다."
+          example="배치 32의 z∈ℝ²를 넣으면 32×3×64×64 크기의 이미지 텐서가 나온다."
+          boundary="표본은 만들지만 정규화된 밀도 p_g(x), 표본에서 z로 되돌아가는 인코더, 가능도를 자동으로 주지는 않는다."
         />
         <ExplainedFormula
-          question="왜 generator output의 분포를 pushforward라고 부를까요?"
+          question="생성기 출력의 분포를 왜 푸시포워드(pushforward)라고 부를까?"
           idea={
             <>
-              먼저 latent를 뽑고 같은 deterministic map을 적용합니다. Output
-              probability는 각 data point의 식을 직접 계산한 값이 아니라 latent
-              mass가 이동해 쌓인 결과입니다.
+              먼저 잠재 벡터를 뽑고 같은 결정적 함수(deterministic map)를
+              적용한다. 출력의 확률은 각 데이터 점에서 식으로 직접 계산한 값이
+              아니라, 잠재 질량이 옮겨 가 쌓인 결과이다.
             </>
           }
           formula={String.raw`z\sim p_z,\qquad \widetilde x=G_\theta(z)\sim (G_\theta)_\#p_z`}
@@ -57,65 +62,66 @@ export default function GanFoundationsArticle() {
             {
               expression: String.raw`z\sim p_z`,
               annotation: [
-                "쉽게 sampling할 input mass를 정해",
-                "생성 과정의 randomness 제공",
+                "쉽게 뽑을 수 있는 입력 질량을 정해",
+                "생성 과정의 무작위성을 제공한다",
               ],
             },
             {
               expression: String.raw`G_\theta(z)`,
               annotation: [
-                "latent point를 learned map에 넣어",
-                "data-shaped sample로 변환",
+                "잠재 벡터를 학습된 함수에 넣어",
+                "데이터 모양의 표본으로 바꾼다",
               ],
             },
             {
               expression: String.raw`(G_\theta)_\#p_z`,
               annotation: [
-                "latent mass 전체를 같은 map으로 옮겨",
-                "implicit output distribution 정의",
+                "잠재 질량 전체를 같은 함수로 옮겨",
+                "암묵적인 출력 분포를 정의한다",
               ],
             },
           ]}
           terms={[
             {
               symbol: "z",
-              name: "Latent sample",
-              description: "Simple prior에서 뽑은 generator input입니다.",
+              name: "잠재 표본",
+              description: "단순한 사전분포(prior)에서 뽑은 생성기의 입력이다.",
             },
             {
               symbol: String.raw`G_\theta`,
-              name: "Generator",
-              description: "Parameter θ를 가진 deterministic mapping입니다.",
+              name: "생성기",
+              description: "매개변수 θ를 가진 결정적 함수(mapping)이다.",
             },
           ]}
           assumptions={[
-            "Latent prior에서 sampling할 수 있습니다.",
-            "Generator output shape가 data contract와 맞습니다.",
+            "잠재 사전분포(prior)에서 표본을 뽑을 수 있다.",
+            "생성기 출력의 모양(shape)이 데이터의 모양과 맞는다.",
           ]}
-          interpretation="GAN의 첫 계약은 density 평가가 아니라 z에서 x̃를 만드는 sampling path입니다."
+          interpretation="GAN의 첫 번째 계약은 밀도 평가가 아니라 z에서 x̃를 만드는 표본 추출 경로이다."
         />
       </section>
       <section id="discriminator" className="space-y-6">
         <Header
           n="01"
           kicker="비교 함수를 붙이기"
-          title="Discriminator는 real과 generated sample을 같은 입력 공간에서 비교한다"
+          title="판별기는 진짜 표본과 생성 표본을 같은 입력 공간에서 비교한다"
         />
+        <ShortExplainer spec={DISCRIMINATOR_HEAD_SHORT} />
         <Term
-          name="Discriminator"
+          name="판별기(discriminator)"
           shape="Dφ(x)∈(0,1)"
-          meaning="한 sample이 현재 real batch 쪽에서 왔다고 보는 score를 내는 differentiable classifier입니다."
-          example="Real score 0.8, fake score 0.2라면 현재 D는 두 batch를 쉽게 나눕니다."
-          boundary="Finite D score는 calibrated density ratio나 두 분포가 같다는 증명이 아닙니다."
+          meaning="한 표본이 지금의 진짜 묶음(real batch) 쪽에서 왔다고 보는 점수를 내는, 미분 가능한 분류기이다. 그림에서는 &ldquo;가려내는 쪽&rdquo;이라 부른다."
+          example="진짜 점수 0.8, 가짜 점수 0.2라면 지금의 D는 두 묶음을 쉽게 나눈다."
+          boundary="유한한 D의 점수는 보정된 밀도비도, 두 분포가 같다는 증명도 아니다."
         />
         <OptimalDiscriminatorViz />
         <ExplainedFormula
-          question="Ideal discriminator는 왜 real density를 두 density의 합으로 나눌까요?"
+          question="이상적인 판별기는 왜 진짜 밀도를 두 밀도의 합으로 나눌까?"
           idea={
             <>
-              같은 x가 real mixture에서 왔을 상대 질량을 계산합니다. 분자는 real
-              mass이고 분모는 real 또는 generated 중 하나에서 온 전체 후보
-              mass입니다.
+              같은 x가 진짜 쪽 혼합에서 왔을 상대적인 질량을 계산한다. 분자는
+              진짜 질량이고, 분모는 진짜와 생성 중 어느 한쪽에서 왔을 전체 후보
+              질량이다.
             </>
           }
           formula={String.raw`D^*(x)=\frac{p_{\rm data}(x)}{p_{\rm data}(x)+p_g(x)}`}
@@ -124,54 +130,54 @@ export default function GanFoundationsArticle() {
             {
               expression: String.raw`p_{\rm data}(x)+p_g(x)`,
               annotation: [
-                "real·generated 출처 mass를 합쳐",
-                "분류 시 비교할 전체 기준량 생성",
+                "진짜·생성 두 출처의 질량을 합쳐",
+                "분류할 때 비교할 전체 기준량을 만든다",
               ],
             },
             {
               expression: String.raw`p_{\rm data}(x)/(p_{\rm data}(x)+p_g(x))`,
               annotation: [
-                "전체 후보 중 real 몫을 나눠",
-                "ideal source probability 계산",
+                "전체 후보 중 진짜의 몫을 나눠",
+                "이상적인 출처 확률을 계산한다",
               ],
             },
           ]}
           terms={[
             {
               symbol: String.raw`D^*(x)`,
-              name: "Optimal discriminator",
+              name: "최적 판별기",
               description:
-                "고정 G와 충분한 function capacity에서의 pointwise optimum입니다.",
+                "G를 고정하고 함수의 표현력이 충분할 때, 점마다 성립하는 최적해이다.",
             },
           ]}
           assumptions={[
-            "G가 고정되고 D가 objective를 충분히 최적화합니다.",
-            "p_data와 p_g를 같은 dominating measure에서 비교합니다.",
+            "G가 고정되고 D가 목적함수를 충분히 최적화한다.",
+            "p_data와 p_g를 같은 기준 측도(dominating measure)에서 비교한다.",
           ]}
-          interpretation="p_data=0.6, p_g=0.2면 D*=0.75입니다. 실제 network가 0.5를 냈다는 사실만으로 두 density가 같다고 결론 내리지는 않습니다."
+          interpretation="p_data=0.6, p_g=0.2이면 D*=0.75이다. 실제 신경망이 0.5를 냈다는 사실만으로 두 밀도가 같다고 결론 내리지는 않는다."
         />
       </section>
       <section id="objective" className="space-y-6">
         <Header
           n="02"
-          kicker="Generator의 방향"
-          title="Non-saturating objective는 fake score가 낮을 때 더 강한 방향을 준다"
+          kicker="생성기가 받는 방향"
+          title="포화하지 않는 목적함수는 가짜 점수가 낮을 때 더 강한 방향을 준다"
         />
+        <ShortExplainer spec={OBJECTIVE_HEAD_SHORT} />
         <Term
-          name="Non-saturating generator objective"
+          name="포화하지 않는 생성 목적함수(non-saturating generator objective)"
           shape="−log D(G(z))"
-          meaning="Generator가 만든 sample의 real score를 직접 높이도록 설계한 practical objective입니다."
-          example="D=0.01이면 logit gradient magnitude가 약 0.99라 초기 signal이 강합니다."
-          boundary="한 step의 gradient 개선이지 global convergence나 mode coverage 보장이 아닙니다."
+          meaning="생성기가 만든 표본의 진짜 점수를 직접 높이도록 설계한 실전용 목적함수이다."
+          example="D=0.01이면 로짓 기울기 크기가 약 0.99라 초기 신호가 강하다."
+          boundary="한 번의 갱신에서 기울기가 나아진다는 것이지, 전역 수렴이나 mode를 다 덮는 정도(mode coverage)를 보장하지는 않는다."
         />
         <GeneratorSignalViz />
         <ExplainedFormula
-          question="왜 D(G(z))에 negative log를 취할까요?"
+          question="왜 D(G(z))에 음의 로그를 취할까?"
           idea={
             <>
-              낮은 real score에 큰 penalty를 주고, discriminator를 통과한 방향을
-              generator까지 전달합니다. Log는 작은 probability 영역의 차이를
-              강하게 드러냅니다.
+              낮은 진짜 점수에 큰 벌점을 주고, 판별기를 통과한 방향을 생성기까지
+              전달한다. 로그는 확률이 작은 영역의 차이를 크게 드러낸다.
             </>
           }
           formula={String.raw`\mathcal L_G^{\rm NS}=-\mathbb E_{z\sim p_z}\log D_\phi(G_\theta(z))`}
@@ -184,69 +190,69 @@ export default function GanFoundationsArticle() {
             {
               expression: String.raw`G_\theta(z)`,
               annotation: [
-                "latent를 generated sample로 바꿔",
-                "D가 평가할 data-space input 생성",
+                "잠재 벡터를 생성 표본으로 바꿔",
+                "D가 평가할 데이터 공간의 입력을 만든다",
               ],
             },
             {
               expression: String.raw`-\log D_\phi(\cdot)`,
               annotation: [
-                "낮은 real score를 큰 cost로 바꿔",
-                "초기 generator signal 강화",
+                "낮은 진짜 점수를 큰 비용으로 바꿔",
+                "초기 생성기의 신호를 키운다",
               ],
             },
             {
               expression: String.raw`\mathbb E_z[\cdot]`,
               annotation: [
-                "latent sample별 cost를 평균해",
-                "population objective 근사",
+                "잠재 표본별 비용을 평균해",
+                "모집단 목적함수를 근사한다",
               ],
             },
           ]}
           terms={[
             {
               symbol: String.raw`\phi`,
-              name: "Discriminator parameters",
+              name: "판별기 매개변수",
               description:
-                "G step에서는 고정하지만 input gradient는 통과시킵니다.",
+                "G를 갱신하는 단계에서는 고정하지만 입력에 대한 기울기는 통과시킨다.",
             },
           ]}
           assumptions={[
-            "D와 G가 differentiable합니다.",
-            "Mini-batch가 latent expectation을 근사합니다.",
+            "D와 G가 미분 가능하다.",
+            "미니배치가 잠재 표본에 대한 기댓값을 근사한다.",
           ]}
-          interpretation="D=0.01에서 saturating magnitude는 약 0.01, non-saturating은 약 0.99입니다. 다음 글은 이 signal이 두 optimizer 사이에서 어떻게 이동하는지 다룹니다."
+          interpretation="D=0.01에서 포화하는(saturating) 손실의 기울기 크기는 약 0.01이고 포화하지 않는 손실은 약 0.99이다. 다음 글은 이 신호가 두 optimizer 사이를 어떻게 오가는지 다룬다."
         />
         <AlgorithmBlock
-          title="Minimax training — 한 iteration (수렴할 때까지 반복)"
+          title="미니맥스 학습 — 한 번의 반복 (수렴할 때까지 되풀이)"
           input={[
-            "실제 데이터 분포에서 뽑을 수 있는 학습 데이터",
-            "D의 parameter φ, G의 parameter θ (둘 다 무작위 초기화)",
+            "진짜 데이터 분포에서 뽑을 수 있는 학습 데이터",
+            "D의 매개변수 φ, G의 매개변수 θ (둘 다 무작위로 초기화)",
           ]}
           steps={[
             {
               code: "for k steps:",
-              note: "D를 G보다 더 자주 업데이트합니다 — D가 뒤처지면 G에게 줄 gradient 신호 자체가 부정확해집니다.",
+              note: "D를 G보다 더 자주 갱신한다. D가 뒤처지면 G에게 줄 기울기 신호 자체가 부정확해지기 때문이다.",
             },
             {
               code: "  z_1..z_m ~ p(z), x_1..x_m ~ 학습 데이터",
-              note: "각 m개씩 noise batch와 real batch를 독립적으로 샘플링합니다.",
+              note: "잠재 벡터 묶음과 진짜 표본 묶음을 각각 m개씩 독립으로 뽑는다.",
             },
             {
               code: "  φ ← φ + η∇_φ (1/m)Σ[log D(x_i) + log(1−D(G(z_i)))]",
-              note: "D를 real은 1에, fake는 0에 가깝게 만드는 방향으로 gradient ascent합니다.",
+              note: "D가 진짜는 1에, 가짜는 0에 가깝게 내도록 기울기 상승(gradient ascent)을 한다.",
             },
             {
               code: "z_1..z_m ~ p(z)",
-              note: "D 업데이트가 끝난 뒤 G 차례입니다 — 새 noise batch를 다시 샘플링합니다.",
+              note: "D 갱신이 끝나면 G의 차례이고, 잠재 벡터 묶음을 새로 뽑는다.",
             },
             {
               code: "θ ← θ + η∇_θ (1/m)Σ log D(G(z_i))",
-              note: "Non-saturating 버전입니다 — log(1−D(G(z)))를 내리는 대신 log D(G(z))를 올리는 방향으로 gradient ascent해, D가 확신할 때(D≈0)도 G에게 강한 gradient가 남게 합니다.",
+              note: "포화하지 않는 버전이다. log(1−D(G(z)))를 내리는 대신 log D(G(z))를 올리는 쪽으로 기울기 상승을 하면, D가 확신할 때(D≈0)도 G에게 강한 기울기가 남는다.",
             },
           ]}
-          output="학습된 G (data 분포를 근사하는 sampler)"
-          repeatUntil="D와 G의 loss가 안정적인 균형에 도달하거나 sample quality metric(FID 등)이 더 개선되지 않을 때까지 반복합니다."
+          output="학습된 G (데이터 분포를 근사하는 표본 생성기)"
+          repeatUntil="D와 G의 손실이 안정된 균형에 이르거나 표본 품질 지표(FID 등)가 더 나아지지 않을 때까지 되풀이한다."
         />
         <CodeViewButton
           onClick={() =>
@@ -257,34 +263,35 @@ export default function GanFoundationsArticle() {
           }
         />
         <p className="leading-7">
-          이제부터는 objective 하나가 아니라 update 순서를 봐야 합니다.{" "}
+          이제부터는 목적함수 하나가 아니라 갱신 순서를 봐야 한다.{" "}
           <a
             className="font-semibold text-primary underline"
             href="/cs/ai/gan-training-dynamics"
           >
             GAN training dynamics
           </a>
-          에서 detach와 움직이는 상대를 이어갑니다.
+          에서 detach와 움직이는 상대를 이어서 다룬다.
         </p>
       </section>
       <section id="boundary" className="space-y-6">
         <Header
           n="03"
           kicker="여기서 아직 얻지 못한 것"
-          title="Sampling contract와 density·inverse·convergence contract를 분리한다"
+          title="표본 계약과 밀도·역변환·수렴 계약을 따로 둔다"
         />
+        <ShortExplainer spec={BOUNDARY_HEAD_SHORT} />
         <ul className="space-y-3 leading-7">
           <li>
-            — <strong>얻는 것:</strong> latent에서 data sample로 가는 fast
-            forward path
+            — <strong>얻는 것:</strong> 잠재 벡터에서 데이터 표본으로 가는 빠른
+            정방향 경로
           </li>
           <li>
-            — <strong>얻지 못하는 것:</strong> exact likelihood와 arbitrary
-            sample의 latent code
+            — <strong>얻지 못하는 것:</strong> 정확한 가능도와 임의의 표본에
+            대응하는 잠재 코드
           </li>
           <li>
-            — <strong>아직 판단하지 못하는 것:</strong> training convergence와
-            target mode coverage
+            — <strong>아직 판단하지 못하는 것:</strong> 학습의 수렴 여부와 목표
+            mode를 다 덮는 정도
           </li>
         </ul>
         <div id="paper-original-gan">
@@ -294,23 +301,23 @@ export default function GanFoundationsArticle() {
             href={ORIGINAL}
           >
             <Evidence
-              problem="Likelihood나 Markov chain 없이 generator distribution을 data distribution에 맞추는 문제"
-              contribution="Generator·discriminator minimax game과 ideal optimal-discriminator 분석"
-              assumptions="Arbitrary function capacity·fixed G·ideal D optimization"
-              scope="원 논문의 proposition·algorithm·reported experiments"
-              notClaim="Finite neural GAN의 global convergence나 calibrated density ratio를 보장하지 않음"
+              problem="가능도나 마르코프 체인 없이 생성기의 분포를 데이터 분포에 맞추는 문제"
+              contribution="생성기와 판별기의 미니맥스 게임, 그리고 이상적인 최적 판별기 분석"
+              assumptions="임의의 함수 표현력, 고정된 G, 이상적인 D 최적화"
+              scope="원 논문의 명제·알고리즘·보고된 실험"
+              notClaim="유한한 신경망 GAN의 전역 수렴이나 보정된 밀도비를 보장한다는 주장이 아니다"
             />
           </CitationBlock>
         </div>
         <div data-viz="gan-foundation-concept-ladder">
           <ConceptLadderViz
-            title="GAN 기초 개념은 이 순서로 조합된다"
-            description="Sample path를 만든 뒤 source comparison과 generator signal을 붙이고, 아직 얻지 못한 contract를 분리합니다."
+            title="GAN의 기초 개념은 이 순서로 쌓인다"
+            description="표본 경로를 만든 뒤 출처 비교와 생성기 신호를 붙이고, 아직 얻지 못한 계약은 따로 떼어 둔다."
             steps={[
-              { label: "Sample", detail: "z를 G로 보내 x̃ 생성" },
-              { label: "Compare", detail: "real·fake source score" },
-              { label: "Signal", detail: "−log score를 G로 전달" },
-              { label: "Boundary", detail: "density·inverse·수렴은 별도" },
+              { label: "표본", detail: "z를 G로 보내 x̃ 생성" },
+              { label: "비교", detail: "진짜·가짜 출처 점수" },
+              { label: "신호", detail: "−log 점수를 G로 전달" },
+              { label: "경계", detail: "밀도·역변환·수렴은 별도" },
             ]}
           />
         </div>

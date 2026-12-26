@@ -26,11 +26,11 @@ const deviceOf = (expert: string) => EXPERTS.find((item) => item.id === expert)?
 const CROSS = ASSIGNMENTS.filter((item) => deviceOf(item.expert) !== item.from).length;
 
 const SCENES = [
-  { label: "token 순서대로", summary: `token 4 × Top-2 = ${ASSIGNMENTS.length}`, note: "Router가 token마다 expert 2개를 고르면 assignment가 8개 생깁니다. 이 상태는 token 순서로 놓여 있어서 같은 expert로 갈 조각이 여기저기 흩어져 있습니다. 어느 expert를 골랐는지는 그림을 위한 가정입니다." },
-  { label: "expert별로 모으기 (dispatch)", summary: "E₁ 3 · E₂ 2 · E₃ 2 · E₄ 1", note: "Assignment를 expert별로 정렬해 연속 buffer를 만듭니다. 이것이 dispatch입니다. 오른쪽 칸 하나가 한 expert의 buffer이고, 칸에 든 token 수가 그 expert의 load입니다." },
-  { label: "expert마다 한 번에 계산", summary: "작은 호출 8번 → 묶음 4번", note: "Token 하나마다 작은 FFN을 따로 부르지 않고, buffer 하나를 행렬곱(GEMM) 한 번으로 계산합니다. 이 그림에서는 assignment 8개가 expert 4개의 batched GEMM 4번이 됩니다." },
-  { label: "원래 자리로 되돌려 합치기", summary: "y(t1) = p₁·E₁(t1) + p₃·E₃(t1)", note: "Expert 출력을 원래 token 위치로 되돌리고(gather 또는 combine), token마다 선택된 두 출력에 고른 expert마다 따로 매겨진 routing weight(p₁, p₃처럼 expert 번호를 붙인 값)를 곱해 더합니다. Token 순서가 다시 t1→t4로 돌아옵니다." },
-  { label: "expert가 여러 장치에 있으면", summary: `장치를 넘는 assignment ${CROSS} / ${ASSIGNMENTS.length}`, note: "Expert가 장치 A·B에 나뉘면 dispatch와 combine의 재배치가 장치 사이 통신(all-to-all)이 됩니다. 이 가정 배치에서는 8개 중 3개가 장치를 넘어가고, 되돌아올 때도 같은 경로를 반대로 지납니다." },
+  { label: "token 순서대로", summary: `token 4 × Top-2 = ${ASSIGNMENTS.length}`, note: "Router가 token마다 expert 2개를 고르면 assignment가 8개 생긴다. 이 상태는 token 순서로 놓여 있어서 같은 expert로 갈 조각이 여기저기 흩어져 있다. 어느 expert를 골랐는지는 그림을 위한 가정이다." },
+  { label: "expert별로 모으기 (dispatch)", summary: "E₁ 3 · E₂ 2 · E₃ 2 · E₄ 1", note: "Assignment를 expert별로 정렬해 연속 buffer를 만든다. 이것이 dispatch다. 오른쪽 칸 하나가 한 expert의 buffer이고, 칸에 든 token 수가 그 expert의 load다." },
+  { label: "expert마다 한 번에 계산", summary: "작은 호출 8번 → 묶음 4번", note: "Token 하나마다 작은 FFN을 따로 부르지 않고, buffer 하나를 행렬곱(GEMM) 한 번으로 계산한다. 이 그림에서는 assignment 8개가 expert 4개의 batched GEMM 4번이 된다." },
+  { label: "원래 자리로 되돌려 합치기", summary: "y(t1) = p₁·E₁(t1) + p₃·E₃(t1)", note: "Expert 출력을 원래 token 위치로 되돌리고(gather 또는 combine), token마다 선택된 두 출력에 고른 expert마다 따로 매겨진 routing weight(p₁, p₃처럼 expert 번호를 붙인 값)를 곱해 더한다. Token 순서가 다시 t1→t4로 돌아온다." },
+  { label: "expert가 여러 장치에 있으면", summary: `장치를 넘는 assignment ${CROSS} / ${ASSIGNMENTS.length}`, note: "Expert가 장치 A·B에 나뉘면 dispatch와 combine의 재배치가 장치 사이 통신(all-to-all)이 된다. 이 가정 배치에서는 8개 중 3개가 장치를 넘어가고, 되돌아올 때도 같은 경로를 반대로 지난다." },
 ] as const;
 
 const chip = "inline-flex h-6 items-center rounded border px-1.5 font-mono text-[11px] leading-none";
@@ -40,7 +40,7 @@ export default function DispatchCombineViz() {
     <SceneShell
       eyebrow="Dispatch · combine"
       title="Token 순서로 흩어진 assignment를 expert별 buffer로 모았다가 다시 제자리로 돌린다"
-      description="왼쪽은 token 순서, 오른쪽은 expert별 buffer입니다. 칩 하나가 assignment 하나이고, ⇄ 표시는 장치를 넘는 assignment입니다. Token 4개·expert 4개·Top-2와 어느 expert를 골랐는지, 장치 배치는 모두 그림을 위한 가정입니다."
+      description="왼쪽은 token 순서, 오른쪽은 expert별 buffer다. 칩 하나가 assignment 하나이고, ⇄ 표시는 장치를 넘는 assignment다. Token 4개·expert 4개·Top-2와 어느 expert를 골랐는지, 장치 배치는 모두 그림을 위한 가정이다."
       ariaLabel="token 4개의 Top-2 assignment 8개를 expert별 buffer로 모아 계산한 뒤 원래 token 위치로 되돌리는 과정"
       scenes={SCENES}
       render={(active) => {

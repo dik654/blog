@@ -24,18 +24,18 @@ const SIN_4K = curve((ms) => Math.sin(2 * Math.PI * 4 * ms));
 const SAMPLE_MS = Array.from({ length: 9 }, (_, n) => n / 8);
 
 const SCENES: { label: string; summary: string; note: string; show: ("low" | "high" | "half")[] }[] = [
-  { label: "1 kHz", summary: "표본률 8000에서 1 ms에 표본 8칸", show: ["low"], note: "1 ms에 한 번 도는 코사인을 8000 Hz로 기록하면 한 번 도는 동안 점이 8칸 찍힙니다." },
-  { label: "7 kHz", summary: "1 ms에 일곱 번 돌아도 같은 점", show: ["high"], note: "7 kHz 곡선은 표본 사이에서 훨씬 빠르게 오르내립니다. 그런데 표본 시각에만 보면 파란 점의 높이가 앞 장면과 하나도 다르지 않습니다." },
-  { label: "표본만 남으면", summary: "1 kHz와 7 kHz를 구별 못 함", show: ["low", "high"], note: "서로 다른 진동이 같은 표본으로 겹치는 현상이 alias입니다. 이미 겹친 뒤에는 FFT를 더 정확히 계산해도 두 진동을 구별하지 못합니다." },
-  { label: "표본률의 절반", summary: "4 kHz 사인 → 표본 모두 0", show: ["half"], note: "정확히 표본률의 절반인 사인파는 이 위상에서 표본이 모두 0입니다. 경계를 포함해 언제나 복원된다는 주장이 성립하지 않는 이유입니다." },
+  { label: "1 kHz", summary: "표본률 8000에서 1 ms에 표본 8칸", show: ["low"], note: "1 ms에 한 번 도는 코사인을 8000 Hz로 기록하면 한 번 도는 동안 점이 8칸 찍힌다." },
+  { label: "7 kHz", summary: "1 ms에 일곱 번 돌아도 같은 점", show: ["high"], note: "7 kHz 곡선은 표본 사이에서 훨씬 빠르게 오르내린다. 그런데 표본 시각만 보면 파란 점의 높이가 앞 장면과 하나도 다르지 않다." },
+  { label: "표본만 남으면", summary: "1 kHz와 7 kHz를 구별 못 함", show: ["low", "high"], note: "서로 다른 진동이 같은 표본으로 겹치는 현상을 alias라 부른다. 이미 겹친 뒤에는 FFT를 더 정확히 계산해도 두 진동을 구별하지 못한다." },
+  { label: "표본률의 절반", summary: "4 kHz 사인 → 표본 모두 0", show: ["half"], note: "정확히 표본률의 절반인 사인파는 이 위상에서 표본이 모두 0이다. 경계를 포함해 언제나 복원된다는 주장이 성립하지 않는 이유다." },
 ];
 
 export default function AliasSamplesViz() {
   return (
     <SceneShell
       eyebrow="표본과 진동"
-      title="곡선이 달라도 표본 점이 같으면 구별할 수 없습니다"
-      description="파란 점이 실제로 기록된 값입니다. 곡선은 점 사이에 있었을 수 있는 진동이며, 기록에는 남지 않습니다. 표본률 8000 Hz의 식을 계산해 그렸습니다."
+      title="곡선이 달라도 표본 점이 같으면 구별할 수 없다"
+      description="파란 점이 실제로 기록된 값이다. 곡선은 점 사이에 있었을 수 있는 진동이며 기록에는 남지 않는다. 표본률 8000 Hz의 식을 계산해 그렸다."
       ariaLabel="같은 표본을 지나는 1 kilohertz와 7 kilohertz 곡선, 그리고 표본률 절반의 사인파"
       scenes={SCENES}
       render={(active) => {

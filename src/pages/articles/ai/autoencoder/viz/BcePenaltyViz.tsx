@@ -10,10 +10,10 @@ const sq = (p: number) => (1 - p) ** 2;
 const bce = (p: number) => -Math.log(p);
 
 const SCENES = [
-  { label: "정답 가까이 (x̂=0.9)", summary: "제곱 0.01 · BCE 0.105", note: "실제 값이 1이고 예측이 0.9이면 두 벌점 모두 작습니다." },
-  { label: "중간 (x̂=0.5)", summary: "제곱 0.25 · BCE 0.693", note: "예측이 1에서 멀어질수록 두 벌점 모두 커지지만, 이미 BCE 쪽이 더 큽니다." },
-  { label: "반대쪽 (x̂=0.1)", summary: "제곱 0.81 · BCE 2.303", note: "정답이 1인데 0에 가까운 0.1을 예측했습니다. 제곱 오차는 0.81이고 BCE는 그 약 2.8배인 2.303입니다." },
-  { label: "반대 극단 (x̂=0.01)", summary: "제곱 0.980 · BCE 4.605", note: "제곱 오차는 x̂가 0에 다가가도 1을 넘지 않습니다. BCE의 −log x̂는 x̂가 0에 다가갈수록 끝없이 커집니다(발산). 실제 값이 0인 좌표에서는 좌우를 뒤집은 모양이 됩니다." },
+  { label: "정답 가까이 (x̂=0.9)", summary: "제곱 0.01 · BCE 0.105", note: "실제 값이 1이고 예측이 0.9이면 두 벌점 모두 작다." },
+  { label: "중간 (x̂=0.5)", summary: "제곱 0.25 · BCE 0.693", note: "예측이 1에서 멀어질수록 두 벌점 모두 커지지만, 이미 BCE 쪽이 더 크다." },
+  { label: "반대쪽 (x̂=0.1)", summary: "제곱 0.81 · BCE 2.303", note: "정답이 1인데 0에 가까운 0.1을 예측한 경우이다. 제곱 오차는 0.81이고 BCE는 그 약 2.8배인 2.303이다." },
+  { label: "반대 극단 (x̂=0.01)", summary: "제곱 0.980 · BCE 4.605", note: "제곱 오차는 x̂가 0에 다가가도 1을 넘지 않는다. BCE의 −log x̂는 x̂가 0에 다가갈수록 끝없이 커진다(발산). 실제 값이 0인 좌표에서는 좌우를 뒤집은 모양이 된다." },
 ] as const;
 
 const W = 320;
@@ -39,8 +39,8 @@ export default function BcePenaltyViz() {
   return (
     <SceneShell
       eyebrow="같은 오답, 다른 벌점"
-      title="정답이 1인데 0 쪽을 예측하면 BCE 벌점은 끝없이 커집니다"
-      description="실제 값 x=1인 좌표 하나에서 decoder 예측 x̂에 따른 벌점입니다. 회색은 제곱 오차 (1−x̂)², 빨강은 BCE(binary cross-entropy)의 −log x̂이며 log는 자연로그로 계산했습니다. 세로축은 5에서 자릅니다."
+      title="정답이 1인데 0 쪽을 예측하면 BCE 벌점은 끝없이 커진다"
+      description="실제 값 x=1인 좌표 하나에서 decoder 예측 x̂에 따른 벌점이다. 회색은 제곱 오차 (1−x̂)², 빨강은 BCE(binary cross-entropy)의 −log x̂이며 log는 자연로그로 계산했다. 세로축은 5에서 자른다."
       ariaLabel="예측 확률에 따른 제곱 오차와 BCE 벌점 곡선 비교"
       scenes={SCENES}
       render={(active) => {

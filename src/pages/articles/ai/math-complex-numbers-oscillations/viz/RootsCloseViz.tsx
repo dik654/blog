@@ -8,11 +8,11 @@ import { Plane, TipToTail } from "./Plane";
 const S = Math.SQRT1_2;
 type Term = readonly [number, number];
 const SCENES: readonly { label: string; summary: string; note: string; terms: readonly Term[]; circle: boolean }[] = [
-  { label: "네 방향", summary: "1 → −i → −1 → i", terms: [], circle: true, note: "N=4의 한 칸은 시계 방향 1/4바퀴인 −i입니다. 점 번호가 거듭제곱의 지수 0, 1, 2, 3이고, 네 번 곱하면 1로 돌아옵니다." },
-  { label: "k = 1", summary: "q = −i → 합 0", terms: [[1, 0], [0, -1], [-1, 0], [0, 1]], circle: false, note: "q는 ω를 k번 곱한 값, 합은 1+q+q²+q³입니다. k가 4의 배수가 아니면 경로가 닫혀 합이 0입니다. k=3은 q=i로 방향만 반대입니다." },
-  { label: "k = 2", summary: "q = −1 → 합 0", terms: [[1, 0], [-1, 0], [1, 0], [-1, 0]], circle: false, note: "오른쪽과 왼쪽을 번갈아 갑니다. 화살표가 겹치지 않도록 조금씩 아래로 어긋나게 그렸습니다. 마지막에 원점에 돌아와 합은 역시 0입니다." },
-  { label: "k = 4의 배수", summary: "q = 1 → 합 4", terms: [[1, 0], [1, 0], [1, 0], [1, 0]], circle: false, note: "k가 N의 배수이면 모든 항이 1입니다. 네 화살표가 한 줄로 이어져 합이 N=4입니다." },
-  { label: "칸에 맞지 않는 회전", summary: "π/4씩 → 합 1 + i(1+√2)", terms: [[1, 0], [S, S], [0, 1], [-S, S]], circle: false, note: "각도를 π/4씩 늘리면 네 번으로 한 바퀴가 되지 않아 경로가 닫히지 않습니다. 정수 칸에 맞지 않은 회전은 qᴺ=1을 만족하지 않습니다." },
+  { label: "네 방향", summary: "1 → −i → −1 → i", terms: [], circle: true, note: "N=4의 한 칸은 시계 방향 1/4바퀴인 −i다. 점 번호가 거듭제곱의 지수 0, 1, 2, 3이고, 네 번 곱하면 1로 돌아온다." },
+  { label: "k = 1", summary: "q = −i → 합 0", terms: [[1, 0], [0, -1], [-1, 0], [0, 1]], circle: false, note: "q는 ω를 k번 곱한 값이고 합은 1+q+q²+q³이다. k가 4의 배수가 아니면 경로가 닫혀 합이 0이다. k=3은 q=i로 방향만 반대다." },
+  { label: "k = 2", summary: "q = −1 → 합 0", terms: [[1, 0], [-1, 0], [1, 0], [-1, 0]], circle: false, note: "오른쪽과 왼쪽을 번갈아 간다. 화살표가 겹치지 않도록 조금씩 아래로 어긋나게 그렸다. 마지막에 원점에 돌아와 합은 역시 0이다." },
+  { label: "k = 4의 배수", summary: "q = 1 → 합 4", terms: [[1, 0], [1, 0], [1, 0], [1, 0]], circle: false, note: "k가 N의 배수이면 모든 항이 1이다. 네 화살표가 한 줄로 이어져 합이 N=4다." },
+  { label: "칸에 맞지 않는 회전", summary: "π/4씩 → 합 1 + i(1+√2)", terms: [[1, 0], [S, S], [0, 1], [-S, S]], circle: false, note: "각도를 π/4씩 늘리면 네 번으로 한 바퀴가 되지 않아 경로가 닫히지 않는다. 정수 칸에 맞지 않은 회전은 qᴺ=1을 만족하지 않는다." },
 ];
 
 const COLORS: readonly string[] = ["#2563eb", "#d97706", "#16a34a", "#dc2626"];
@@ -23,8 +23,8 @@ export default function RootsCloseViz() {
   return (
     <SceneShell
       eyebrow="합이 지워지는 조건"
-      title="네 화살표를 이었을 때 제자리로 돌아오면 합은 0입니다"
-      description="한 눈금은 길이 1입니다. 복소수 덧셈은 화살표를 머리와 꼬리로 잇는 일이므로, 끝점이 합입니다. 색은 첫째부터 넷째 항의 순서입니다."
+      title="네 화살표를 이었을 때 제자리로 돌아오면 합은 0이다"
+      description="한 눈금은 길이 1이다. 복소수 덧셈은 화살표를 머리와 꼬리로 잇는 일이므로 끝점이 합이다. 색은 첫째부터 넷째 항의 순서다."
       ariaLabel="네 회전 방향의 합이 닫히거나 닫히지 않는 경로"
       scenes={SCENES}
       render={(active) => {

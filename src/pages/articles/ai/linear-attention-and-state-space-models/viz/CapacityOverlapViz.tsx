@@ -13,13 +13,13 @@ const SCENES = [
     label: "사실 3개 · 용량보다 적음",
     summary: "3 < 4 · 겹침 없음",
     count: 3,
-    note: "서로 다른 사실이 용량을 밑돌면 각자 직교하는 key 방향에 들어가 state가 거의 손실 없이 요약합니다. 오른쪽 attention 기록도 3칸입니다. d=128이면 이 용량이 128 근처이고, 16,384는 state의 값 개수입니다.",
+    note: "서로 다른 사실이 용량을 밑돌면 각자 직교하는 key 방향에 들어가 state가 거의 손실 없이 요약한다. 오른쪽 attention 기록도 3칸이다. d=128이면 이 용량이 128 근처이고, 16,384는 state의 값 개수다.",
   },
   {
     label: "사실 6개 · 용량을 넘음",
     summary: "6 > 4 · 2줄에서 겹침",
     count: 6,
-    note: "d=4 공간에는 직교하는 key가 4개뿐이라 넘친 사실 2개는 이미 쓰인 key 방향 위에 겹쳐 쓰입니다. 겹친 줄을 나중에 읽으면 value가 섞여 둘 중 하나 또는 둘 다 부정확하게 나옵니다. 오른쪽 attention은 기록을 6칸으로 늘려 겹침이 없는 대신 문맥 길이만큼 자랍니다.",
+    note: "d=4 공간에는 직교하는 key가 4개뿐이라 넘친 사실 2개는 이미 쓰인 key 방향 위에 겹쳐 쓰인다. 겹친 줄을 나중에 읽으면 value가 섞여 둘 중 하나 또는 둘 다 부정확하게 나온다. 오른쪽 attention은 기록을 6칸으로 늘려 겹침이 없는 대신 문맥 길이만큼 자란다.",
   },
 ] as const;
 
@@ -77,8 +77,8 @@ export default function CapacityOverlapViz() {
   return (
     <SceneShell
       eyebrow="고정 state의 용량"
-      title="사실이 용량을 넘으면 같은 좌표에 겹쳐 쓰입니다"
-      description="d×d state에서 간섭 없이 꺼낼 수 있는 key-value 연관은 대략 d개(서로 직교하는 key 수)이고, d²는 state의 값 개수입니다. 그림은 d=4로 줄이고 사실 하나를 key 방향 한 줄에 대응시킨 단순화이며, 어느 사실이 어느 줄에 겹치는지는 임의로 정했습니다(가정)."
+      title="사실이 용량을 넘으면 같은 좌표에 겹쳐 쓰인다"
+      description="d×d state에서 간섭 없이 꺼낼 수 있는 key-value 연관은 대략 d개(서로 직교하는 key 수)이고, d²는 state의 값 개수다. 그림은 d=4로 줄이고 사실 하나를 key 방향 한 줄에 대응시킨 단순화이며, 어느 사실이 어느 줄에 겹치는지는 임의로 정했다(가정)."
       ariaLabel="사실 3개와 6개를 고정 state와 full attention 기록에 담았을 때 겹침 비교"
       scenes={SCENES}
       render={(active) => <Panel count={SCENES[active].count} />}

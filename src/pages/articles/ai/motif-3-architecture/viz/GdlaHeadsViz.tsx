@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #gdla — 80 query heads = signal 64 + noise 16, g = 4.
  * 두 query path가 같은 16 KV heads를 읽고, noise output을 Repeat₄로 signal shape에 맞춘 뒤
- * signal head마다 token별 λ(0–1)를 곱해 뺀다. 묶음 대응 순서와 λ 값은 설명용 가정입니다.
+ * signal head마다 token별 λ(0–1)를 곱해 뺀다. 묶음 대응 순서와 λ 값은 설명용 가정이다.
  */
 const GROUPS = 16;
 const G = 4;
@@ -19,18 +19,18 @@ const H = 214;
 const LAMBDAS: readonly number[] = [0.2, 0.5, 0.8, 0.3];
 
 const SCENES = [
-  { label: "80개를 둘로 나눔", summary: "signal 64 + noise 16 = 80", note: "Query head 80개 가운데 64개가 signal, 16개가 noise입니다. 64 ÷ 16 = 4이므로 한 열이 signal 4개와 noise 1개로 된 묶음이고, 이 4가 g입니다." },
-  { label: "같은 KV를 읽음", summary: "KV heads 16개를 두 경로가 공유", note: "Signal과 noise 두 query 경로가 같은 압축 latent에서 펼친 16개 KV head를 읽습니다. Noise 경로를 위한 KV cache를 따로 만들지 않습니다." },
-  { label: "Repeat₄로 모양 맞춤", summary: "noise 16 → 4번 반복 → 64칸", note: "Noise output 하나를 같은 묶음의 signal head 4개에 대응시키면 16개가 64칸을 채워 signal output과 모양이 같아집니다. 그림의 묶음 대응 순서는 설명용입니다." },
-  { label: "λ만큼 뺌", summary: "Dᵢ = Sᵢ − λᵢ × N", note: "한 묶음을 확대했습니다. 같은 noise output N을 빼되 signal head마다 현재 token에서 0과 1 사이의 λ를 따로 계산해 곱합니다. λ 값은 설명용 가정입니다." },
+  { label: "80개를 둘로 나눔", summary: "signal 64 + noise 16 = 80", note: "Query head 80개 가운데 64개가 signal, 16개가 noise다. 64 ÷ 16 = 4이므로 한 열이 signal 4개와 noise 1개로 된 묶음이고, 이 4가 g이다." },
+  { label: "같은 KV를 읽음", summary: "KV heads 16개를 두 경로가 공유", note: "Signal과 noise 두 query 경로가 같은 압축 latent에서 펼친 16개 KV head를 읽는다. Noise 경로를 위한 KV cache를 따로 만들지 않는다." },
+  { label: "Repeat₄로 모양 맞춤", summary: "noise 16 → 4번 반복 → 64칸", note: "Noise output 하나를 같은 묶음의 signal head 4개에 대응시키면 16개가 64칸을 채워 signal output과 모양이 같아진다. 그림의 묶음 대응 순서는 설명용이다." },
+  { label: "λ만큼 뺌", summary: "Dᵢ = Sᵢ − λᵢ × N", note: "한 묶음을 확대했다. 같은 noise output N을 빼되, signal head마다 현재 token에서 0과 1 사이의 λ를 따로 계산해 곱한다. λ 값은 설명용 가정이다." },
 ] as const;
 
 export default function GdlaHeadsViz() {
   return (
     <SceneShell
       eyebrow="GDLA의 head 배치"
-      title="noise head 16개를 네 번씩 써서 signal head 64개와 맞춥니다"
-      description="파란 칸은 signal query head, 주황 칸은 noise query head입니다. 한 열이 signal 4개와 noise 1개로 된 묶음입니다."
+      title="noise head 16개를 네 번씩 써서 signal head 64개와 맞춘다"
+      description="파란 칸은 signal query head, 주황 칸은 noise query head다. 한 열이 signal 4개와 noise 1개로 된 묶음이다."
       ariaLabel="signal head 64개, noise head 16개, 공유 KV head 16개와 Repeat 4, λ 차분"
       scenes={SCENES}
       render={(active) => {

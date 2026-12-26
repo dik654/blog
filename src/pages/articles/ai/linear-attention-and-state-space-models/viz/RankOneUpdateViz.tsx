@@ -36,13 +36,13 @@ const SCENES = [
     summary: `k̃=${fmt(token.k)} · v=${fmt(token.v)}`,
     note:
       index === 0
-        ? "k̃를 세로로, v를 가로로 세우고 칸마다 둘을 곱하면 d×d 표 하나가 나옵니다. 벡터 하나 × 벡터 하나로 만든 이 표가 rank-1 항(outer product)이고, 빈 state에 그대로 더해집니다."
-        : `새 token도 같은 모양의 3×3 표 하나를 만들어 기존 state 위에 칸별로 더합니다. 지금까지 token ${index + 1}개를 읽었지만 state는 여전히 9칸입니다.`,
+        ? "k̃를 세로로, v를 가로로 세우고 칸마다 둘을 곱하면 d×d 표 하나가 나온다. 벡터 하나 × 벡터 하나로 만든 이 표가 rank-1 항(outer product)이고, 빈 state에 그대로 더해진다."
+        : `새 token도 같은 모양의 3×3 표 하나를 만들어 기존 state 위에 칸별로 더한다. 지금까지 token ${index + 1}개를 읽었지만 state는 여전히 9칸이다.`,
   })),
   {
     label: "현재 query로 읽기",
     summary: `o ${APPROX}${fmt(OUT)}`,
-    note: `q̃=${fmt(Q)}로 state를 읽으면 q̃의 각 값으로 행에 가중치를 주어 더한 ${fmt(READ)}가 나옵니다. 같은 방식으로 누적한 정규화 벡터 z=${fmt(Z)}와 q̃의 내적 ${DENOM}로 나누면 출력 o가 됩니다.`,
+    note: `q̃=${fmt(Q)}로 state를 읽으면 q̃의 각 값으로 행에 가중치를 주어 더한 ${fmt(READ)}가 나온다. 같은 방식으로 누적한 정규화 벡터 z=${fmt(Z)}와 q̃의 내적 ${DENOM}로 나누면 출력 o가 된다.`,
   },
 ] as const;
 
@@ -137,8 +137,8 @@ export default function RankOneUpdateViz() {
   return (
     <SceneShell
       eyebrow="Recurrent state 한 step"
-      title="Token마다 같은 크기의 표 하나를 state에 더합니다"
-      description="실제 d=128 대신 d=3과 작은 정수 벡터를 골랐습니다(가정). k̃=φ(k), q̃=φ(q)이고, φ가 양수 값을 내므로 k̃와 q̃의 칸은 모두 양수로 골랐고 v는 임의로 골랐습니다. 칸 숫자는 모두 이 벡터로 계산했습니다."
+      title="token마다 같은 크기의 표 하나를 state에 더한다"
+      description="실제 d=128 대신 d=3과 작은 정수 벡터를 골랐다(가정). k̃=φ(k), q̃=φ(q)이고, φ가 양수 값을 내므로 k̃와 q̃의 칸은 모두 양수로 골랐고 v는 임의로 골랐다. 칸 숫자는 모두 이 벡터로 계산했다."
       ariaLabel="d=3 예시에서 rank-1 항을 누적하고 query로 읽는 과정"
       scenes={SCENES}
       render={(active) => (

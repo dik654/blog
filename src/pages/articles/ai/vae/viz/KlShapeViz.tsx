@@ -8,11 +8,11 @@ const meanCost = (mu: number) => (mu * mu) / 2;
 const scaleCost = (s2: number) => (s2 - Math.log(s2) - 1) / 2;
 
 const SCENES = [
-  { label: "prior와 같은 축", summary: "μ=0 · σ²=1 → K=0", mu: 0, s2: 1, note: "두 곡선이 겹치면 비용은 0입니다. 모든 축이 이러면 latent가 입력 정보를 담지 않는 posterior collapse와 연결될 수 있지만, KL=0 하나로 원인을 확정하지는 않습니다." },
-  { label: "중심만 이동", summary: "μ=1 · σ²=1 → K=0.500", mu: 1, s2: 1, note: "폭은 같고 중심만 1 옮겼습니다. μ²/2=0.5만 비용이 됩니다. 글 첫 Viz의 첫 번째 축 값입니다." },
-  { label: "폭이 좁아짐", summary: "μ=0 · σ²=0.25 → K=0.318", mu: 0, s2: 0.25, note: "중심이 그대로여도 분산이 1보다 작으면 비용이 생깁니다." },
-  { label: "폭이 넓어짐", summary: "μ=0 · σ²=4 → K=0.807", mu: 0, s2: 4, note: "분산이 1보다 커져도 비용이 생깁니다. 1에서 어느 쪽으로 벗어나도 비용이 붙습니다." },
-  { label: "둘 다 어긋남", summary: "μ=−0.5 · σ²=0.25 → K=0.443", mu: -0.5, s2: 0.25, note: "두 비용을 더합니다(0.125+0.318). 글 첫 Viz의 두 번째 축 값이고, 첫 번째 축 0.5와 합치면 그 Viz의 KL 약 0.94입니다." },
+  { label: "prior와 같은 축", summary: "μ=0 · σ²=1 → K=0", mu: 0, s2: 1, note: "두 곡선이 겹치면 비용은 0이다. 모든 축이 이러면 latent가 입력 정보를 담지 않는 posterior collapse와 연결될 수 있지만, KL=0 하나로 원인을 확정하지는 않는다." },
+  { label: "중심만 이동", summary: "μ=1 · σ²=1 → K=0.500", mu: 1, s2: 1, note: "폭은 같고 중심만 1 옮겼다. μ²/2=0.5만 비용이 된다. 글 첫 Viz의 첫 번째 축 값이다." },
+  { label: "폭이 좁아짐", summary: "μ=0 · σ²=0.25 → K=0.318", mu: 0, s2: 0.25, note: "중심이 그대로여도 분산이 1보다 작으면 비용이 생긴다." },
+  { label: "폭이 넓어짐", summary: "μ=0 · σ²=4 → K=0.807", mu: 0, s2: 4, note: "분산이 1보다 커져도 비용이 생긴다. 1에서 어느 쪽으로 벗어나도 비용이 붙는다." },
+  { label: "둘 다 어긋남", summary: "μ=−0.5 · σ²=0.25 → K=0.443", mu: -0.5, s2: 0.25, note: "두 비용을 더한다(0.125+0.318). 글 첫 Viz의 두 번째 축 값이고, 첫 번째 축 0.5와 합치면 그 Viz의 KL 약 0.94이다." },
 ] as const;
 
 const W = 360;
@@ -51,8 +51,8 @@ export default function KlShapeViz() {
   return (
     <SceneShell
       eyebrow="축 하나의 KL"
-      title="중심이 옮겨 가도, 폭이 달라져도 KL 비용이 생깁니다"
-      description="latent 축 j 하나만 봅니다. 점선은 prior N(0,1), 실선은 encoder의 분포입니다. 이 축의 비용 K_j = −½(1 + log σ² − μ² − σ²)을 모든 축에서 더하면 KL입니다."
+      title="중심이 옮겨 가도, 폭이 달라져도 KL 비용이 생긴다"
+      description="latent 축 j 하나만 본다. 점선은 prior N(0,1), 실선은 encoder의 분포이다. 이 축의 비용 K_j = −½(1 + log σ² − μ² − σ²)을 모든 축에서 더하면 KL이다."
       ariaLabel="평균과 분산에 따라 한 축의 KL 비용이 달라지는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

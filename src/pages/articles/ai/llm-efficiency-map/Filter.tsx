@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import StackTable from "@/components/articles/stack-table";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FILTER_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -16,15 +18,16 @@ const SOURCES: { label: string; href: string; note: string }[] = [
   { label: "Epoch AI · 코딩 벤치마크 검토", href: "https://epoch.ai/benchmarks/swe-bench-verified/review", note: "2026-09-03 판정과 공급자 감사 인용 (본문 열람)" },
 ];
 
-/** 본문 대응: filter(6절) → sources(7절) → prediction-questions(8절). 각 행의 값은 2026-12-25에 원문을 열어 확인한 것만 씁니다. */
+/** 본문 대응: filter(6절) → sources(7절) → prediction-questions(8절). 각 행의 값은 2026-12-25에 원문을 열어 확인한 것만 쓴다. */
 export default function Filter() {
   return (
     <>
       <section id="filter" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 한동안 유행했지만 조건이 붙은 주장들</h2>
+        <ShortExplainer spec={FILTER_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            효율 이야기는 숫자가 크게 나올수록 퍼지는데, 그 숫자가 나온 조건은 대개 한 줄 아래에 있습니다. 아래는 2026-12-25에 원문을 열어 확인한 것만 모았고, 각 행은 처음 주장, 뒤에 나온 반박이나 수정, 어떤 조건에서 숫자가 달라졌는지를 한 줄씩 적었습니다. 열어 보지 못한 주장은 7절에 따로 밝혔습니다.
+            효율 이야기는 숫자가 크게 나올수록 퍼지는데, 그 숫자가 나온 조건은 대개 한 줄 아래에 있기 마련이다. 아래는 2026-12-25에 원문을 열어 확인한 것만 모았고, 각 행에 처음 주장, 뒤에 나온 반박이나 수정, 어떤 조건에서 숫자가 달라졌는지를 한 줄씩 적었다. 열어 보지 못한 주장은 7절에 따로 밝혀 둔다.
           </p>
         </div>
         <StackTable
@@ -79,14 +82,14 @@ export default function Filter() {
               "본문",
             ],
           ]}
-          caption="모든 배수와 비율은 해당 연구(또는 공급자)의 자기 보고이고, 같은 조건이 다른 모델·하드웨어에서 되풀이된다는 보장은 아닙니다."
+          caption="모든 배수와 비율은 해당 연구(또는 공급자)의 자기 보고이고, 같은 조건이 다른 모델·하드웨어에서 되풀이된다는 보장은 아니다."
         />
         <div className={PROSE}>
           <p className="leading-7">
-            표를 하나로 묶으면 질문 다섯 개가 남습니다. 무엇을 고정하고 비교했나(같은 점수인가, 같은 크기인가), 배치는 몇이었나, 맥락 길이는 얼마였나, 누가 쟀나(만든 쪽인가 제삼자인가), 무엇과 비교했나(튜닝한 기준선인가 방치한 기준선인가). 추측 디코딩 행은 배치와 하드웨어를, 옵티마이저 행은 기준선 튜닝을, 가격 행은 고정 대상을, 벤치마크 행은 누가 쟀는지를 각각 대표합니다.
+            표를 하나로 묶으면 질문 다섯 개가 남는다. 무엇을 고정하고 비교했나(같은 점수인가, 같은 크기인가), 배치는 몇이었나, 맥락 길이는 얼마였나, 누가 쟀나(만든 쪽인가 제삼자인가), 무엇과 비교했나(튜닝한 기준선인가 방치한 기준선인가). 추측 디코딩 행은 배치와 하드웨어를, 옵티마이저 행은 기준선 튜닝을, 가격 행은 고정 대상을, 벤치마크 행은 누가 쟀는지를 각각 대표한다.
           </p>
           <p className="leading-7">
-            이 질문이 모든 숫자를 거짓으로 만들지는 않습니다. 추측 디코딩은 배치 128에서도 1.21배를 냈고 NPU 이득도 0은 아니었습니다. 다만 "몇 배"라는 말이 어느 칸의 숫자인지 알아야 내 조건으로 옮길 수 있습니다. 생각이 길수록 정확해진다는 주장과 그 반례는 <Link to="/cs/ai/thinking-tokens-and-effort">생각 토큰 글</Link>에서, 가격 역전과 가격 추세의 더 긴 설명은 <Link to="/cs/ai/cost-per-solved-task">과제 하나의 값</Link>에서 봅니다.
+            이 질문이 모든 숫자를 거짓으로 만들지는 않는다. 추측 디코딩은 배치 128에서도 1.21배를 냈고 NPU 이득도 0은 아니었다. 다만 "몇 배"라는 말이 어느 칸의 숫자인지 알아야 내 조건으로 옮길 수 있다. 생각이 길수록 정확해진다는 주장과 그 반례는 <Link to="/cs/ai/thinking-tokens-and-effort">생각 토큰 글</Link>에서, 가격 역전과 가격 추세의 더 긴 설명은 <Link to="/cs/ai/cost-per-solved-task">과제 하나의 값</Link>에서 본다.
           </p>
         </div>
       </section>
@@ -95,7 +98,7 @@ export default function Filter() {
         <h2 className="mb-6 text-2xl font-bold">7. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            6절의 여덟 행은 2026-12-25에 아래 원문을 직접 열어 읽은 내용이고, 열람 범위는 목록에 표시했습니다. 4절의 모든 숫자는 설명용 가정입니다.
+            6절의 여덟 행은 2026-12-25에 아래 원문을 직접 열어 읽은 내용이고, 열람 범위는 목록에 표시했다. 4절의 모든 숫자는 설명용 가정이다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -110,41 +113,41 @@ export default function Filter() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            열지 못해 쓰지 않은 것이 있습니다. 초구면 정규화 트랜스포머의 학습 속도 배수, 확산 언어 모델의 속도·품질 비교, 선형·혼합 어텐션의 처리량 배수, 잠재 압축 어텐션의 품질 손실에 관한 후속 보고, 작은 모델이 탐색으로 훨씬 큰 모델을 넘는다는 보고는 원문을 열지 못해 6절에 싣지 않았습니다.
+            열지 못해 쓰지 않은 것이 있다. 초구면 정규화 트랜스포머의 학습 속도 배수, 확산 언어 모델의 속도·품질 비교, 선형·혼합 어텐션의 처리량 배수, 잠재 압축 어텐션의 품질 손실에 관한 후속 보고, 작은 모델이 탐색으로 훨씬 큰 모델을 넘는다는 보고는 원문을 열지 못해 6절에 싣지 않았다.
           </p>
           <p className="leading-7">
-            읽은 범위가 좁은 곳도 있습니다. 추측 디코딩 논문은 뒤쪽 5,000자 남짓을 읽지 못했고, 옵티마이저 논문은 초록의 비교 대상이 Muon과 AdamW가 아니라 같은 계열의 두 설정이라 표의 문구를 그 범위로 좁혔습니다. 모델 출시일과 비공개 모델의 내부 구조는 이 글에서 다루지 않았습니다.
+            읽은 범위가 좁은 곳도 있다. 추측 디코딩 논문은 뒤쪽 5,000자 남짓을 읽지 못했고, 옵티마이저 논문은 초록의 비교 대상이 Muon과 AdamW가 아니라 같은 계열의 두 설정이라 표의 문구를 그 범위로 좁혔다. 모델 출시일과 비공개 모델의 내부 구조는 이 글에서 다루지 않는다.
           </p>
         </div>
         <ProgressiveDetail
           title="여기서 다루지 않은 것"
-          preview="수단 하나하나의 동작은 링크한 글의 몫이고, 여기서는 줄어드는 양과 이득의 위치만 정리합니다."
+          preview="수단 하나하나의 동작은 링크한 글의 몫이고, 여기서는 줄어드는 양과 이득의 위치만 정리한다."
         >
           <div className={PROSE}>
             <p className="leading-7">
-              루프 구조, 가속기 밖 임베딩, 입력과 출력의 비대칭 활성, 온디바이스 제약처럼 아직 이 블로그에 글이 없는 주제는 지도에 칸만 있고 설명은 없습니다. 서빙 엔진과 커널의 최적화는 2권, 에이전트 루프 전체의 비용은 3권이 맡습니다.
+              루프 구조, 가속기 밖 임베딩, 입력과 출력의 비대칭 활성, 온디바이스 제약처럼 아직 이 블로그에 글이 없는 주제는 지도에 칸만 있고 설명은 없다. 서빙 엔진과 커널의 최적화는 2권, 에이전트 루프 전체의 비용은 3권이 맡는다.
             </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 조건을 바꾸면 결과가 어떻게 달라질까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            4절에서 B의 4비트를 8비트(1바이트)로 올리면 토큰당 읽는 양과 과제당 읽는 양은 얼마일까요? (답: 12 × 1 = 12GB, 12 × 4,000 = 48,000GB, A 대비 약 2.9배)
+            4절에서 B의 4비트를 8비트(1바이트)로 올리면 토큰당 읽는 양과 과제당 읽는 양은 얼마일까? (답: 12 × 1 = 12GB, 12 × 4,000 = 48,000GB, A 대비 약 2.9배)
           </p>
           <p className="leading-7">
-            4절에서 B의 생각을 1,000토큰으로 줄이면 과제당 읽는 양은 얼마일까요? (답: 6 × 2,000 = 12,000GB, A 대비 약 11.7배)
+            4절에서 B의 생각을 1,000토큰으로 줄이면 과제당 읽는 양은 얼마일까? (답: 6 × 2,000 = 12,000GB, A 대비 약 11.7배)
           </p>
           <p className="leading-7">
-            "활성 파라미터가 작다"는 발표를 들었을 때, 총 파라미터와 과제당 토큰 수 중 무엇을 더 물어야 하나요? (답: 메모리는 총량이, 비용은 과제당 토큰이 정하므로 둘 다, 2절)
+            "활성 파라미터가 작다"는 발표를 들었을 때, 총 파라미터와 과제당 토큰 수 중 무엇을 더 물어야 할까? (답: 메모리는 총량이, 비용은 과제당 토큰이 정하므로 둘 다, 2절)
           </p>
           <p className="leading-7">
-            "추측 디코딩으로 두 배 빨라졌다"는 문장에서 가장 먼저 확인할 조건은 무엇인가요? (답: 배치 크기와 하드웨어, 배치 1의 값인지, 6절)
+            "추측 디코딩으로 두 배 빨라졌다"는 문장에서 가장 먼저 확인할 조건은 무엇일까? (답: 배치 크기와 하드웨어, 배치 1의 값인지, 6절)
           </p>
           <p className="leading-7">
-            같은 점수에서 가격이 연 13배 떨어진다는 말을 최신 최고 성능 모델의 비용에도 적용해도 될까요? (답: 안 됨. 같은 성능 수준을 고정한 값이고 등장 직후와 2년 뒤의 하락 속도가 다름, 6절)
+            같은 점수에서 가격이 연 13배 떨어진다는 말을 최신 최고 성능 모델의 비용에도 적용해도 될까? (답: 안 됨. 같은 성능 수준을 고정한 값이고 등장 직후와 2년 뒤의 하락 속도가 다름, 6절)
           </p>
         </div>
       </section>

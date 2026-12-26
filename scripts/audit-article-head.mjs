@@ -28,10 +28,10 @@ const fail = (message) => errors.push(message);
 const warn = (message) => warnings.push(message);
 
 /** 본문 절이 아닌 공통 끝 절 id(선수 개념·용어·개념 그래프·연습·예측 질문·근거). 장면 대상에서 뺀다. */
-const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract)$/;
+const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|sources|references|learning-contract)$/;
 
 /**
- * 글 파일에서 본문 절 id를 렌더 순서대로 뽑는다(<section id> 바로 뒤에 <h2>나 <SectionHead>가 오는 것).
+ * 글 파일에서 본문 절 id를 렌더 순서대로 뽑는다(<section id> 바로 뒤에 <h2>나 머리 컴포넌트가 오는 것).
  * default export에서 시작해 JSX에 쓴 컴포넌트를 그 자리에서 따라 들어간다: 같은 파일의 함수,
  * 상대 경로("./", "../")에서 default import한 파일, `export { default } from` 재수출.
  */
@@ -71,7 +71,8 @@ export function mainSectionIds(articleFile) {
       if (m[1]) {
         const after = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
         const nextSection = after.search(/<section\b/);
-        const heading = after.search(/<(?:h2|SectionHead)\b/);
+        // 절 제목을 h2 대신 글 안의 머리 컴포넌트(SectionHead, Header 등)가 그리기도 한다.
+        const heading = after.search(/<(?:h2|[A-Za-z]*Head(?:er)?)\b/);
         if (heading >= 0 && (nextSection < 0 || heading < nextSection) && !COMMON_END.test(m[1]) && !ids.includes(m[1])) ids.push(m[1]);
       } else if (blocks.some((b) => b.name === m[2])) {
         visit(file, m[2]);
@@ -105,7 +106,8 @@ try {
     for (const [slug, entry] of Object.entries(entries)) {
       count += 1;
       const where = `${category}/${slug}`;
-      const articleFile = path.resolve(`src/pages/articles/${category}/${slug}.tsx`);
+      const single = path.resolve(`src/pages/articles/${category}/${slug}.tsx`);
+      const articleFile = fs.existsSync(single) ? single : path.resolve(`src/pages/articles/${category}/${slug}/index.tsx`);
       if (!fs.existsSync(articleFile)) {
         fail(`${where}: 글 파일 ${path.relative(".", articleFile)}이 없다`);
         continue;

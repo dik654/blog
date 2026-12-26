@@ -20,7 +20,7 @@ const SCENES = [
   {
     label: "D step",
     summary: "G(z).detach() → D만 갱신",
-    note: "detach는 값은 그대로 쓰되 그 지점에서 뒤로 가는 기울기를 끊는 연산입니다. 생성된 x̃의 값만 D에 넣고 G 쪽 계산 그래프는 끊었으므로, 역전파는 φ까지만 가고 θ에는 닿지 않습니다.",
+    note: "detach는 값은 그대로 쓰되 그 지점에서 뒤로 가는 기울기를 끊는 연산이다. 생성된 x̃의 값만 D에 넣고 G 쪽 계산 그래프는 끊었으므로, 역전파는 φ까지만 가고 θ에는 닿지 않는다.",
     cutBetween: 1,
     stopRow: 3,
     g: { text: "변화 없음", sub: "기울기 안 옴", tone: "none" },
@@ -29,7 +29,7 @@ const SCENES = [
   {
     label: "G step",
     summary: "D 통과 → G만 갱신",
-    note: "이번에는 φ를 고정합니다. 고정은 D의 가중치를 바꾸지 않는다는 뜻일 뿐이라 ∂loss/∂x̃는 D를 거쳐 x̃까지 흐르고, Generator Jacobian의 전치 Jᵀ가 그 방향을 θ로 당겨옵니다(Jacobian: θ 변화가 G(z)를 얼마나 바꾸는지 나타내는 local linear map).",
+    note: "이번에는 φ를 고정한다. 고정은 D의 가중치를 바꾸지 않는다는 뜻일 뿐이라 ∂loss/∂x̃는 D를 거쳐 x̃까지 흐르고, Generator Jacobian의 전치 Jᵀ가 그 방향을 θ로 당겨 온다(Jacobian: θ 변화가 G(z)를 얼마나 바꾸는지 나타내는 local linear map).",
     cutBetween: -1,
     stopRow: 1,
     g: { text: "갱신", sub: "G optimizer", tone: "update" },
@@ -38,7 +38,7 @@ const SCENES = [
   {
     label: "잘못 끊은 경우",
     summary: "D output detach → G update 사라짐",
-    note: "G step에서 D output 전체를 detach하면 역전파가 logit에서 멈춥니다. ∂loss/∂x̃가 만들어지지 않으니 Jᵀ로 당겨올 것도 없어 θ의 update가 사라집니다. 가중치 고정(freeze)과 activation 끊기(detach)는 같은 연산이 아닙니다.",
+    note: "G step에서 D output 전체를 detach하면 역전파가 logit에서 멈춘다. ∂loss/∂x̃가 만들어지지 않으니 Jᵀ로 당겨 올 것도 없어 θ의 update가 사라진다. 가중치 고정(freeze)과 activation 끊기(detach)는 같은 연산이 아니다.",
     cutBetween: 3,
     stopRow: 4,
     g: { text: "update 없음", sub: "∂loss/∂x̃ 끊김", tone: "none" },
@@ -88,7 +88,7 @@ export default function GradientPathViz() {
     <SceneShell
       eyebrow="기울기 경로"
       title="D step과 G step에서 역전파가 어디까지 가는가"
-      description="위에서 아래로 forward 계산, 왼쪽 주황 선이 loss에서 거꾸로 올라가는 기울기입니다. 오른쪽 칸은 그 step에서 각 매개변수가 어떻게 되는지입니다. 모양은 00절의 batch 64 예입니다."
+      description="위에서 아래로 forward 계산이 흐르고, 왼쪽 주황 선은 loss에서 거꾸로 올라가는 기울기이다. 오른쪽 칸은 그 step에서 각 매개변수가 어떻게 되는지 보여 준다. 모양은 00절의 batch 64 예를 그대로 쓴다."
       ariaLabel="GAN D step, G step, 잘못된 detach에서 기울기가 도달하는 범위"
       scenes={SCENES}
       render={(active) => {

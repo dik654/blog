@@ -15,18 +15,18 @@ const TOKENS = [
 ] as const;
 
 const SCENES = [
-  { label: "Teacher 배정", summary: "math prompt → math teacher", note: "General SFT student가 rollout을 만들고, prompt의 domain에 배정된 teacher 하나가 그 rollout에서 실제로 뽑힌 token마다 log probability를 줍니다." },
-  { label: "y₁: teacher가 더 지지", summary: "d = ln(0.6 / 0.3) = +0.69", note: "Teacher가 old student보다 이 token을 더 높게 봅니다. d가 양수이므로 현재 student는 이 token의 확률을 올리는 쪽으로 update됩니다." },
-  { label: "y₂: teacher가 덜 지지", summary: "d = ln(0.1 / 0.4) = −1.39", note: "Teacher가 old student보다 이 token을 낮게 봅니다. d가 음수이므로 현재 student는 이 token의 확률을 내리는 쪽으로 update됩니다." },
-  { label: "y₃: 비율이 범위 밖", summary: "비율 7.0 > 5.0 → weight 0", note: "d는 +0.92지만 생성 때 정책과 old 정책의 importance ratio가 0.5–5.0 밖이라 ICE-POP이 weight를 0으로 만듭니다. 이 token은 update에 쓰이지 않습니다." },
+  { label: "Teacher 배정", summary: "math prompt → math teacher", note: "General SFT student가 rollout을 만들고, prompt의 domain에 배정된 teacher 하나가 그 rollout에서 실제로 뽑힌 token마다 log probability를 준다." },
+  { label: "y₁: teacher가 더 지지", summary: "d = ln(0.6 / 0.3) = +0.69", note: "Teacher가 old student보다 이 token을 더 높게 본다. d가 양수이므로 현재 student는 이 token의 확률을 올리는 쪽으로 update된다." },
+  { label: "y₂: teacher가 덜 지지", summary: "d = ln(0.1 / 0.4) = −1.39", note: "Teacher가 old student보다 이 token을 낮게 본다. d가 음수이므로 현재 student는 이 token의 확률을 내리는 쪽으로 update된다." },
+  { label: "y₃: 비율이 범위 밖", summary: "비율 7.0 > 5.0 → weight 0", note: "d는 +0.92지만 생성 때 정책과 old 정책의 importance ratio가 0.5–5.0 밖이라 ICE-POP이 weight를 0으로 만든다. 이 token은 update에 쓰이지 않는다." },
 ] as const;
 
 export default function MopdSignalViz() {
   return (
     <SceneShell
       eyebrow="선택 token 하나씩"
-      title="뽑힌 token마다 teacher와 old student의 확률을 비교합니다"
-      description="π_T는 teacher, π_old는 update 직전 student가 그 token에 준 확률입니다. d = ln(π_T / π_old)의 부호가 방향이고, importance ratio가 0.5–5.0 밖인 token은 버립니다. 확률과 비율은 설명용 가정입니다."
+      title="뽑힌 token마다 teacher와 old student의 확률을 비교한다"
+      description="π_T는 teacher, π_old는 update 직전 student가 그 token에 준 확률이다. d = ln(π_T / π_old)의 부호가 방향이고, importance ratio가 0.5–5.0 밖인 token은 버린다. 확률과 비율은 설명용 가정이다."
       ariaLabel="세 개의 선택 token에서 teacher와 old student 확률 비교와 ICE-POP 필터"
       scenes={SCENES}
       render={(active) => (

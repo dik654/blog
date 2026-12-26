@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 1/4바퀴 5π/2 ÷ 5 = π ÷ 2 = π/2, 반 바퀴 5π ÷ 5 = 2π ÷ 2 = π, 한 바퀴 10π ÷ 5 = 4π ÷ 2 = 2π.
  */
 const SCENES = [
-  { label: "1/4바퀴", summary: "θ = π/2", turn: 0.25, big: "5π/2", small: "π", theta: "π/2", note: "큰 원은 호가 5π/2, 작은 원은 π로 길이가 다릅니다. 그래도 반지름으로 나누면 둘 다 π/2입니다." },
-  { label: "반 바퀴", summary: "θ = π", turn: 0.5, big: "5π", small: "2π", theta: "π", note: "한 바퀴 중 돈 비율이 같으면 원의 크기와 관계없이 같은 숫자가 나옵니다. 반 바퀴는 π, 곧 180°입니다." },
-  { label: "한 바퀴", summary: "θ = 2π", turn: 1, big: "10π", small: "4π", theta: "2π", note: "반지름 5인 원의 둘레 10π를 5로 나누면 2π입니다. 그래서 한 바퀴를 2π rad, 곧 360°라고 적습니다." },
+  { label: "1/4바퀴", summary: "θ = π/2", turn: 0.25, big: "5π/2", small: "π", theta: "π/2", note: "큰 원은 호가 5π/2, 작은 원은 π로 길이가 다르다. 그래도 반지름으로 나누면 둘 다 π/2다." },
+  { label: "반 바퀴", summary: "θ = π", turn: 0.5, big: "5π", small: "2π", theta: "π", note: "한 바퀴 중 돈 비율이 같으면 원의 크기와 관계없이 같은 숫자가 나온다. 반 바퀴는 π, 곧 180°다." },
+  { label: "한 바퀴", summary: "θ = 2π", turn: 1, big: "10π", small: "4π", theta: "2π", note: "반지름 5인 원의 둘레 10π를 5로 나누면 2π다. 그래서 한 바퀴를 2π rad, 곧 360°라고 적는다." },
 ] as const;
 
 const CX = 110;
@@ -27,8 +27,8 @@ export default function ArcRatioViz() {
   return (
     <SceneShell
       eyebrow="호 ÷ 반지름"
-      title="원이 커져도 회전량을 재는 숫자는 그대로입니다"
-      description="호는 원 둘레에서 지나간 부분입니다. 진한 선이 반시계로 지나간 호이고, 두 원은 반지름 5와 2입니다. 지나간 호를 자기 반지름으로 나눈 값이 라디안입니다."
+      title="원이 커져도 회전량을 재는 숫자는 그대로다"
+      description="호는 원 둘레에서 지나간 부분이다. 진한 선이 반시계로 지나간 호이고, 두 원은 반지름 5와 2다. 지나간 호를 자기 반지름으로 나눈 값이 라디안이다."
       ariaLabel="반지름 5와 2인 원에서 호 길이를 반지름으로 나눈 값 비교"
       scenes={SCENES}
       render={(active) => {

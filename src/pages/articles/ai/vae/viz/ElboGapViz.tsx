@@ -26,10 +26,10 @@ const fmt = (value: number) => {
 };
 
 const SCENES = [
-  { label: "q = prior", summary: `gap ${fmt(CASES[0].gap)}`, note: "q를 prior와 똑같이 두면 R은 0이지만 D가 낮습니다. ELBO는 log p(x)보다 0.223 아래에 있습니다." },
-  { label: "q가 다가갑니다", summary: `gap ${fmt(CASES[1].gap)}`, note: "q를 true posterior 쪽으로 옮기면 D가 오르고 R도 조금 생깁니다. D의 상승이 더 커서 ELBO가 올라옵니다." },
-  { label: "q = true posterior", summary: "gap 0", note: "q가 true posterior와 같아지자 ELBO가 log p(x)와 일치합니다. 빨간 선은 q를 바꿔도 움직이지 않습니다." },
-  { label: "q가 지나칩니다", summary: `gap ${fmt(CASES[3].gap)}`, note: "D는 더 좋아졌는데 R이 더 크게 늘어 ELBO가 도로 내려갑니다. D만 높이는 것과 하한을 높이는 것은 다릅니다." },
+  { label: "q = prior", summary: `gap ${fmt(CASES[0].gap)}`, note: "q를 prior와 똑같이 두면 R은 0이지만 D가 낮다. ELBO는 log p(x)보다 0.223 아래에 있다." },
+  { label: "q가 다가간다", summary: `gap ${fmt(CASES[1].gap)}`, note: "q를 true posterior 쪽으로 옮기면 D가 오르고 R도 조금 생긴다. D의 상승이 더 커서 ELBO가 올라온다." },
+  { label: "q = true posterior", summary: "gap 0", note: "q가 true posterior와 같아지면 ELBO가 log p(x)와 일치한다. 빨간 선은 q를 바꿔도 움직이지 않는다." },
+  { label: "q가 지나친다", summary: `gap ${fmt(CASES[3].gap)}`, note: "D는 더 좋아졌는데 R이 더 크게 늘어 ELBO가 도로 내려간다. D만 높이는 것과 하한을 높이는 것은 다르다." },
 ] as const;
 
 const W = 360;
@@ -63,8 +63,8 @@ export default function ElboGapViz() {
   return (
     <SceneShell
       eyebrow="evidence와 하한"
-      title="q가 true posterior에 다가가면 ELBO가 log evidence까지 올라옵니다"
-      description="직접 합을 구하려고 z를 두 값으로 줄였습니다(가정): p(z)=[0.5, 0.5], p(x|z)=[0.8, 0.2], evidence p(x)=0.5. 연속 z에서는 이 계산이 어려울 수 있습니다."
+      title="q가 true posterior에 다가가면 ELBO가 log evidence까지 올라온다"
+      description="직접 합을 구하려고 z를 두 값으로 줄였다(가정): p(z)=[0.5, 0.5], p(x|z)=[0.8, 0.2], evidence p(x)=0.5. 연속 z에서는 이 계산이 어려울 수 있다."
       ariaLabel="q를 바꿀 때 ELBO와 log evidence의 차이가 변하는 네 장면"
       scenes={SCENES}
       render={(active) => {

@@ -20,11 +20,11 @@ const SCENES: readonly {
   hot: Slot;
   heun?: boolean;
 }[] = [
-  { label: "변화율 읽기", summary: "func(0, 1) → f0 = −1", range: "0 → 0.5", y0: "1", f0: "−1", hot: "f0", note: "반복문이 현재 상태 y0=1을 _step_func에 넘기고, 그 안에서 func(t,y)가 변화율 −1을 돌려줍니다." },
-  { label: "변화량 반환", summary: "dt * f0 = −0.5", range: "0 → 0.5", y0: "1", f0: "−1", dy: "−0.5", hot: "dy", note: "_step_func가 돌려주는 값은 새 상태가 아니라 변화량 −0.5와 f0입니다. −0.5를 새 상태라고 읽으면 부호부터 틀립니다." },
-  { label: "상태 덧셈", summary: "y1 = y0 + dy = 0.5", range: "0 → 0.5", y0: "1", f0: "−1", dy: "−0.5", y1: "0.5", hot: "y1", note: "덧셈은 안쪽 함수가 아니라 solvers.py의 반복문이 수행합니다. 여기서 비로소 새 상태 0.5가 나옵니다." },
-  { label: "다음 반복", summary: "y0 = 0.5 → y1 = 0.25", range: "0.5 → 1", y0: "0.5", f0: "−0.5", dy: "−0.25", y1: "0.25", hot: "y0", note: "반복문 끝에서 y0=y1로 저장합니다. 다음 함수 입력은 0.5이고 f0=−0.5, dy=−0.25, y1=0.25 순서가 됩니다. 수식의 아래 첨자 n을 이 변수와 시각 쌍이 맡습니다." },
-  { label: "Heun2로 바꾸면", summary: "dy = −0.375 → y1 = 0.625", range: "0 → 0.5", y0: "1", f0: "−1", mid: "예상 0.5 → k2 −0.5", dy: "−0.375", y1: "0.625", hot: "mid", heun: true, note: "처음 구한 f0를 k1로 재사용하고 예상 상태 0.5에서 k2=−0.5를 구합니다. 반환 변화량은 −0.375이고 같은 반복문이 더해 0.625를 만듭니다. 바뀐 곳은 안쪽 칸뿐입니다." },
+  { label: "변화율 읽기", summary: "func(0, 1) → f0 = −1", range: "0 → 0.5", y0: "1", f0: "−1", hot: "f0", note: "반복문이 현재 상태 y0=1을 _step_func에 넘기고, 그 안에서 func(t,y)가 변화율 −1을 돌려준다." },
+  { label: "변화량 반환", summary: "dt * f0 = −0.5", range: "0 → 0.5", y0: "1", f0: "−1", dy: "−0.5", hot: "dy", note: "_step_func가 돌려주는 값은 새 상태가 아니라 변화량 −0.5와 f0이다. −0.5를 새 상태라고 읽으면 부호부터 틀린다." },
+  { label: "상태 덧셈", summary: "y1 = y0 + dy = 0.5", range: "0 → 0.5", y0: "1", f0: "−1", dy: "−0.5", y1: "0.5", hot: "y1", note: "덧셈은 안쪽 함수가 아니라 solvers.py의 반복문이 수행한다. 여기서 비로소 새 상태 0.5가 나온다." },
+  { label: "다음 반복", summary: "y0 = 0.5 → y1 = 0.25", range: "0.5 → 1", y0: "0.5", f0: "−0.5", dy: "−0.25", y1: "0.25", hot: "y0", note: "반복문 끝에서 y0=y1로 저장한다. 다음 함수 입력은 0.5이고 f0=−0.5, dy=−0.25, y1=0.25 순서가 된다. 수식의 아래 첨자 n은 이 변수와 시각 쌍이 맡는다." },
+  { label: "Heun2로 바꾸면", summary: "dy = −0.375 → y1 = 0.625", range: "0 → 0.5", y0: "1", f0: "−1", mid: "예상 0.5 → k2 −0.5", dy: "−0.375", y1: "0.625", hot: "mid", heun: true, note: "처음 구한 f0를 k1로 재사용하고 예상 상태 0.5에서 k2=−0.5를 구한다. 반환 변화량은 −0.375이고 같은 반복문이 더해 0.625를 만든다. 바뀐 곳은 안쪽 칸뿐이다." },
 ];
 
 function Cell({ name, value, hot }: { name: string; value?: string; hot: boolean }) {
@@ -40,8 +40,8 @@ export default function SolverTraceViz() {
   return (
     <SceneShell
       eyebrow="코드에서 같은 숫자 따라가기"
-      title="안쪽 함수는 변화량을 돌려주고 바깥 반복문이 상태를 더합니다"
-      description="실제 코드를 x′=−x, y0=1, step_size=0.5에 맞춰 손으로 대입한 추적입니다. 라이브러리를 실행한 결과가 아닙니다."
+      title="안쪽 함수는 변화량을 돌려주고 바깥 반복문이 상태를 더한다"
+      description="실제 코드를 x′=−x, y0=1, step_size=0.5에 맞춰 손으로 대입한 추적이다. 라이브러리를 실행한 결과가 아니다."
       ariaLabel="반복문과 단계 함수 사이에서 상태와 변화량이 이동하는 순서"
       scenes={SCENES}
       render={(active) => (

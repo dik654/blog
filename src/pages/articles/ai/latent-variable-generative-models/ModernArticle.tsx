@@ -2,13 +2,14 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
-import { LatentInferenceViz } from "../generative-theory/viz/ModernGenerativeTheoryViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import {
   GenerativeFamilyLocator,
   GenerativeFamilyMapReturn,
 } from "../shared/GenerativeFamilyLocator";
 import ElboGapViz from "./viz/ElboGapViz";
 import MarginalAreaViz from "./viz/MarginalAreaViz";
+import { ELBO_HEAD_SHORT, OVERVIEW_HEAD_SHORT, PAPER_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function LatentVariableGenerativeModelsArticle() {
   return (
@@ -17,14 +18,14 @@ export default function LatentVariableGenerativeModelsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="latent-cause" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Latent variable은 관측하지 못한 생성 원인입니다
+          Latent variable은 관측하지 못한 생성 원인이다
         </h2>
-        <LatentInferenceViz />
+        <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <strong>Latent variable z</strong>는 data x를 만들었다고 가정하지만
-            dataset에는 직접 기록되지 않은 변수입니다. 먼저 prior에서 z를 뽑고
-            decoder가 x의 조건부 distribution을 만듭니다.
+            dataset에는 직접 기록되지 않은 변수다. 생성 순서는 먼저 prior에서 z를 뽑고,
+            decoder가 그 z에서 x의 조건부 distribution을 만드는 것이다.
           </p>
         </div>
         <TermBreakdown
@@ -33,32 +34,32 @@ export default function LatentVariableGenerativeModelsArticle() {
             {
               term: "Prior p(z)",
               description:
-                "Observation을 보기 전 latent의 기준 distribution입니다.",
-              example: "Standard Gaussian을 자주 사용합니다.",
-              boundary: "사람이 원하는 의미 축과 자동으로 일치하지 않습니다.",
+                "Observation을 보기 전 latent의 기준 distribution이다.",
+              example: "Standard Gaussian을 자주 사용한다.",
+              boundary: "사람이 원하는 의미 축과 자동으로 일치하지 않는다.",
             },
             {
               term: "Decoder p(x|z)",
               description:
-                "주어진 latent가 observation을 만드는 조건부 distribution입니다.",
-              example: "z가 pose와 조명을 정하고 image likelihood를 냅니다.",
+                "주어진 latent가 observation을 만드는 조건부 distribution이다.",
+              example: "z가 pose와 조명을 정하고 image likelihood를 낸다.",
               boundary:
-                "출력 distribution 선택이 reconstruction 의미를 바꿉니다.",
+                "출력 distribution 선택이 reconstruction 의미를 바꾼다.",
             },
             {
               term: "Marginal p(x)",
               description:
-                "가능한 모든 z의 설명을 합한 observation density입니다.",
-              example: "두 latent branch의 weighted sum입니다.",
-              boundary: "고차원 연속 z에서는 적분이 어려울 수 있습니다.",
+                "가능한 모든 z의 설명을 합한 observation density다.",
+              example: "두 latent branch의 weighted sum이다.",
+              boundary: "고차원 연속 z에서는 적분이 어려울 수 있다.",
             },
             {
               term: "Posterior p(z|x)",
               description:
-                "이미 본 x를 어떤 z가 설명했을지 역으로 묻는 distribution입니다.",
-              example: "Image에서 pose 후보를 추론합니다.",
+                "이미 본 x를 어떤 z가 설명했을지 역으로 묻는 distribution이다.",
+              example: "Image에서 pose 후보를 추론한다.",
               boundary:
-                "Decoder가 쉬워도 posterior가 tractable하다는 보장은 없습니다.",
+                "Decoder가 쉬워도 posterior가 tractable하다는 보장은 없다.",
             },
           ]}
         />
@@ -67,15 +68,15 @@ export default function LatentVariableGenerativeModelsArticle() {
 
       <section id="marginalization" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          z를 보지 못했으므로 가능한 설명을 모두 가중해 더합니다
+          z를 보지 못했으니 가능한 설명을 모두 가중해 더한다
         </h2>
         <MarginalAreaViz />
         <ExplainedFormula
-          question="왜 p(x)를 구할 때 latent별 conditional과 prior를 곱한 뒤 더하나요?"
+          question="왜 p(x)를 구할 때 latent별 conditional과 prior를 곱한 뒤 더할까?"
           idea={
             <p>
-              각 z branch가 선택될 prior probability와 그 branch에서 x가 나올 conditional probability를 곱해 joint
-              contribution을 만들고 어느 branch였는지 모르므로 모두 더합니다.
+              각 z branch가 선택될 prior probability와 그 branch에서 x가 나올 conditional probability를 곱하면 그 branch의 joint
+              contribution이 나온다. 어느 branch였는지 모르므로 모두 더한다.
             </p>
           }
           formula={String.raw`\begin{aligned}c_z&=p(z)p_\theta(x\mid z)\\p_\theta(x)&=\sum_z c_z\end{aligned}`}
@@ -100,40 +101,41 @@ export default function LatentVariableGenerativeModelsArticle() {
             {
               symbol: "z",
               name: "Latent cause",
-              description: "Dataset에 직접 관측되지 않은 생성 원인입니다.",
+              description: "Dataset에 직접 관측되지 않은 생성 원인이다.",
             },
             {
               symbol: String.raw`p(z)`,
               name: "Prior weight",
-              description: "각 latent branch가 선택될 기준 probability입니다.",
+              description: "각 latent branch가 선택될 기준 probability다.",
             },
             {
               symbol: String.raw`p_\theta(x\mid z)`,
               name: "Conditional evidence",
-              description: "해당 branch가 x를 설명하는 정도입니다.",
+              description: "해당 branch가 x를 설명하는 정도다.",
             },
           ]}
           assumptions={[
-            "Discrete z 예시이며 continuous z에서는 sum이 integral로 바뀝니다.",
-            "각 conditional과 prior가 normalized distribution입니다.",
-            "Latent label의 semantic identifiability는 별도 조건입니다.",
+            "Discrete z 예시이며 continuous z에서는 sum이 integral로 바뀐다.",
+            "각 conditional과 prior가 normalized distribution이다.",
+            "Latent label의 semantic identifiability는 별도 조건이다.",
           ]}
-          interpretation="p(z=0)=.75, p(x|0)=.2, p(z=1)=.25, p(x|1)=.8이면 contribution은 .15와 .20이고 p(x)=.35입니다."
+          interpretation="p(z=0)=.75, p(x|0)=.2, p(z=1)=.25, p(x|1)=.8이면 contribution은 .15와 .20이고 p(x)=.35이다."
         />
       </section>
 
       <section id="elbo" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Posterior가 어려우면 q(z|x)를 계산 가능한 발판으로 둡니다
+          Posterior가 어려우면 q(z|x)를 계산 가능한 발판으로 둔다
         </h2>
+        <ShortExplainer spec={ELBO_HEAD_SHORT} />
         <ExplainedFormula
-          question="log p_θ(x)는 왜 E_q[log(p_θ(x,z)/q(z|x))]보다 크거나 같나요?"
+          question="log p_θ(x)는 왜 E_q[log(p_θ(x,z)/q(z|x))]보다 크거나 같을까?"
           idea={
             <p>
               직접 계산 못 하는 marginal p(x)를 q(z|x)로 importance-weight해
-              기댓값으로 바꿉니다. log는 concave 함수이므로 Jensen&rsquo;s
+              기댓값으로 바꾼다. log는 concave 함수이므로 Jensen&rsquo;s
               inequality가 log와 기댓값의 순서를 바꿀 때 부등호 방향을
-              정해줍니다 — 이 부등식이 ELBO라는 이름의 근거입니다.
+              정한다. 이 부등식이 ELBO라는 이름의 근거다.
             </p>
           }
           formula={String.raw`\log p_\theta(x)=\log\mathbb E_{q(z\mid x)}\!\Big[\frac{p_\theta(x,z)}{q(z\mid x)}\Big]\ge\mathbb E_{q(z\mid x)}\!\Big[\log\frac{p_\theta(x,z)}{q(z\mid x)}\Big]=\mathcal L_{\mathrm{ELBO}}(x)`}
@@ -169,27 +171,27 @@ p_\theta(x)&=\underbrace{\int p_\theta(x,z)\,dz}_{\text{직접 계산 불가능�
             {
               symbol: String.raw`p_\theta(x,z)`,
               name: "Joint density",
-              description: "Decoder와 prior가 함께 만드는 결합분포입니다.",
+              description: "Decoder와 prior가 함께 만드는 결합분포다.",
             },
             {
               symbol: String.raw`q(z\mid x)`,
               name: "Importance distribution",
               description:
-                "적분을 기댓값으로 바꾸는 데 쓰는 approximate posterior입니다.",
+                "적분을 기댓값으로 바꾸는 데 쓰는 approximate posterior다.",
             },
           ]}
           assumptions={[
-            "q(z|x)>0인 곳에서 p_θ(x,z)>0입니다(support가 겹칩니다).",
-            "적분과 기댓값을 바꿔 쓸 수 있습니다.",
+            "q(z|x)>0인 곳에서 p_θ(x,z)>0이다(support가 겹친다).",
+            "적분과 기댓값을 바꿔 쓸 수 있다.",
           ]}
-          interpretation="이 부등식은 q가 무엇이든 항상 성립합니다 — q가 true posterior에 가까울수록 bound가 tight해질 뿐입니다. 아래 식은 이 bound와 log evidence의 정확한 차이를 보여줍니다."
+          interpretation="이 부등식은 q가 무엇이든 항상 성립한다. q가 true posterior에 가까울수록 bound가 tight해질 뿐이다. 아래 식은 이 bound와 log evidence의 정확한 차이를 보여 준다."
         />
         <ExplainedFormula
-          question="ELBO는 왜 log evidence보다 작고, 그 차이는 무엇인가요?"
+          question="ELBO는 왜 log evidence보다 작고, 그 차이는 무엇일까?"
           idea={
             <p>
               Approximate posterior q로 reconstruction과 prior penalty를 계산하고 true posterior와의 KL을 더하면 정확한 log
-              evidence가 됩니다.
+              evidence가 된다.
             </p>
           }
           formula={String.raw`\begin{aligned}G(x)&=D_{\mathrm{KL}}(q_\phi\Vert p_\theta)\\\log p_\theta(x)&=\mathcal L_{\mathrm{ELBO}}(x)+G(x)\end{aligned}`}
@@ -222,42 +224,46 @@ p_\theta(x)&=\underbrace{\int p_\theta(x,z)\,dz}_{\text{직접 계산 불가능�
               symbol: String.raw`q_\phi(z\mid x)`,
               name: "Approximate posterior",
               description:
-                "Encoder가 빠르게 계산하는 latent distribution입니다.",
+                "Encoder가 빠르게 계산하는 latent distribution이다.",
             },
             {
               symbol: String.raw`\mathcal L_{\mathrm{ELBO}}`,
               name: "Evidence lower bound",
-              description: "학습 가능한 likelihood lower bound입니다.",
+              description: "학습 가능한 likelihood lower bound다.",
             },
             {
               symbol: String.raw`D_{\mathrm{KL}}(q\Vert p_\theta)`,
               name: "Inference gap",
               description:
-                "q와 true posterior가 달라 생기는 정확한 차이입니다.",
+                "q와 true posterior가 달라 생기는 정확한 차이다.",
             },
           ]}
           assumptions={[
-            "q의 support가 posterior의 relevant region을 덮습니다.",
-            "Expectation gradient를 Monte Carlo로 계산할 수 있습니다.",
-            "KL은 0 이상이므로 ELBO가 lower bound입니다.",
+            "q의 support가 posterior의 relevant region을 덮는다.",
+            "Expectation gradient를 Monte Carlo로 계산할 수 있다.",
+            "KL은 0 이상이므로 ELBO가 lower bound다.",
           ]}
-          interpretation="q가 true posterior와 같으면 gap=0이라 ELBO=log p(x)입니다. q가 중요한 mode를 놓치면 reconstruction이 좋아 보여도 bound가 느슨할 수 있습니다."
+          interpretation="q가 true posterior와 같으면 gap=0이라 ELBO=log p(x)이다. q가 중요한 mode를 놓치면 reconstruction이 좋아 보여도 bound가 느슨할 수 있다."
         />
         <ElboGapViz />
       </section>
 
       <section id="paper-aevb" className="scroll-mt-20">
+        <h2 className="mb-5 text-2xl font-bold">
+          원문 근거: Auto-Encoding Variational Bayes
+        </h2>
+        <ShortExplainer spec={PAPER_HEAD_SHORT} />
         <CitationBlock
           source="Auto-Encoding Variational Bayes"
           citeKey={1}
           href="https://arxiv.org/abs/1312.6114"
         >
-          <strong>문제:</strong> intractable posterior가 있는 latent model 학습.{" "}
-          <strong>기여:</strong> amortized encoder와 reparameterization
-          estimator. <strong>전제:</strong> 논문의 differentiable latent
-          family와 estimator. <strong>근거 범위:</strong> ELBO 유도와 해당 실험.{" "}
-          <strong>과장 금지:</strong> disentanglement·perceptual quality의 자동
-          보장은 아닙니다.
+          <strong>문제:</strong> intractable posterior가 있는 latent model을
+          학습한다. <strong>기여:</strong> amortized encoder와
+          reparameterization estimator를 제시한다. <strong>전제:</strong> 논문의
+          differentiable latent family와 estimator다. <strong>근거 범위:</strong>{" "}
+          ELBO 유도와 해당 실험이다. <strong>과장 금지:</strong>{" "}
+          disentanglement·perceptual quality를 자동으로 보장하지는 않는다.
         </CitationBlock>
       </section>
       <GenerativeFamilyMapReturn current="latent" />

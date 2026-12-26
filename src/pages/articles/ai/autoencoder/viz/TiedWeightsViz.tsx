@@ -15,21 +15,21 @@ const SCENES = [
   {
     label: "Encoder W_e",
     summary: "32×784 = 25,088",
-    note: "z=W_e x+b_e에서 W_e는 32행 784열입니다. 한 행이 784개 입력을 섞어 latent 좌표 하나를 만듭니다. 그림의 강조선은 셋째 latent 좌표를 만드는 784개 weight입니다(가정).",
+    note: "z=W_e x+b_e에서 W_e는 32행 784열이다. 한 행이 784개 입력을 섞어 latent 좌표 하나를 만든다. 그림의 강조선은 셋째 latent 좌표를 만드는 784개 weight이다(가정).",
     decoder: "none",
     learned: ONE,
   },
   {
     label: "Untied: W_d를 따로 학습",
     summary: "2×784×32 = 50,176",
-    note: "Decoder x̂=W_d z+b_d의 W_d는 784행 32열입니다. Untied면 이 25,088칸도 encoder와 무관하게 따로 학습하므로 weight가 두 배가 됩니다.",
+    note: "Decoder x̂=W_d z+b_d의 W_d는 784행 32열이다. Untied면 이 25,088칸도 encoder와 무관하게 따로 학습하므로 weight가 두 배가 된다.",
     decoder: "untied",
     learned: 2 * ONE,
   },
   {
     label: "Tied: W_d = W_eᵀ",
     summary: "학습 25,088 · 절반",
-    note: "Tied면 W_d를 학습하지 않고 W_e를 뒤집어(transpose) 씁니다. W_e의 셋째 행 784개가 그대로 W_d의 셋째 열이 됩니다. Encoder와 decoder 사이에 nonlinear activation이 있으면 이렇게 묶어도 정확한 inverse는 보장되지 않습니다.",
+    note: "Tied면 W_d를 학습하지 않고 W_e를 뒤집어(transpose) 쓴다. W_e의 셋째 행 784개가 그대로 W_d의 셋째 열이 된다. Encoder와 decoder 사이에 nonlinear activation이 있으면 이렇게 묶어도 정확한 inverse는 보장되지 않는다.",
     decoder: "tied",
     learned: ONE,
   },
@@ -52,7 +52,7 @@ export default function TiedWeightsViz() {
     <SceneShell
       eyebrow="Tied와 untied"
       title="784×32 weight를 두 번 배울지, 한 번 배워 뒤집어 쓸지"
-      description="n=784 입력, k=32 latent일 때 encoder W_e와 decoder W_d의 칸 수입니다. 사각형의 가로·세로는 784:32 비율 그대로이고, bias는 세지 않았습니다. ᵀ(transpose)는 행과 열을 맞바꾼다는 뜻입니다."
+      description="n=784 입력, k=32 latent일 때 encoder W_e와 decoder W_d의 칸 수이다. 사각형의 가로·세로는 784:32 비율 그대로이고, bias는 세지 않았다. ᵀ(transpose)는 행과 열을 맞바꾼다는 뜻이다."
       ariaLabel="encoder와 decoder weight 행렬의 모양과 tied, untied일 때 학습하는 weight 수"
       scenes={SCENES}
       render={(active) => {

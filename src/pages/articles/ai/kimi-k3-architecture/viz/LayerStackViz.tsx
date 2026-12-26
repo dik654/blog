@@ -29,22 +29,22 @@ const SCENES = [
   {
     label: "block 하나",
     summary: "KDA 3 + MLA 1 = 4층",
-    note: "hybrid block 하나는 KDA 세 층 뒤에 MLA 한 층이 오는 네 층 묶음입니다. KDA는 고정 recurrent state를 갱신하고, MLA는 지난 token 기록을 직접 조회합니다.",
+    note: "hybrid block 하나는 KDA 세 층 뒤에 MLA 한 층이 오는 네 층 묶음이다. KDA는 고정 recurrent state를 갱신하고, MLA는 지난 token 기록을 직접 조회한다.",
   },
   {
     label: "23번 반복",
     summary: "23 × 4 = 92층",
-    note: "같은 네 층 묶음을 23번 쌓으면 92층입니다. block이 23개라는 뜻이지 93개 block이 있다는 뜻이 아닙니다.",
+    note: "같은 네 층 묶음을 23번 쌓으면 92층이다. block이 23개라는 뜻이지 93개 block이 있다는 뜻이 아니다.",
   },
   {
     label: "마지막 MLA",
     summary: "92 + 1 = 93층",
-    note: "block 밖에 MLA 한 층이 하나 더 붙습니다. 그래서 main layer 합계가 93입니다. Embedding과 output head는 이 93에 넣지 않습니다.",
+    note: "block 밖에 MLA 한 층이 하나 더 붙는다. 그래서 main layer 합계가 93이다. Embedding과 output head는 이 93에 넣지 않는다.",
   },
   {
     label: "종류별로 세기",
     summary: "KDA 69 · MLA 24",
-    note: "KDA는 23×3 = 69층, MLA는 block 안 23층에 마지막 1층을 더한 24층입니다. 문맥 길이에 따라 KV cache(지난 token마다 남기는 조회용 기록)가 늘어나는 global MLA 경로가 이 24층입니다.",
+    note: "KDA는 23×3 = 69층, MLA는 block 안 23층에 마지막 1층을 더한 24층이다. 문맥 길이에 따라 KV cache(지난 token마다 남기는 조회용 기록)가 늘어나는 global MLA 경로가 이 24층이다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function LayerStackViz() {
   return (
     <SceneShell
       eyebrow="93층의 배치"
-      title="93개 main layer는 23개 block과 마지막 MLA 하나로 쌓입니다"
-      description="칸 하나가 main layer 하나입니다. K는 KDA, M은 MLA이며 칸 아래 숫자는 block 번호입니다. 공개 configuration의 개수만 셉니다."
+      title="93개 main layer는 23개 block과 마지막 MLA 하나로 쌓인다"
+      description="칸 하나가 main layer 하나다. K는 KDA, M은 MLA이며 칸 아래 숫자는 block 번호다. 공개 configuration의 개수만 센다."
       ariaLabel="KDA 세 층과 MLA 한 층으로 된 block 23개와 마지막 MLA 한 층의 배치"
       scenes={SCENES}
       render={(active) => {

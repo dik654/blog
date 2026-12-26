@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { APPLICATIONS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const variants = [
   [
@@ -26,21 +28,23 @@ export default function Applications() {
         변형 모델은 latent 표현과 생성 조건을 바꾼다
       </h2>
 
+      <ShortExplainer spec={APPLICATIONS_HEAD_SHORT} />
+
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          VAE 계열은 image generation뿐 아니라 representation learning과 missing-data imputation, molecule design과
-          anomaly scoring 등에 사용됩니다. 공통점은 latent variable과 variational objective입니다. 변형을 나누는 것은 prior·posterior
-          family와 decoder likelihood, latent hierarchy를 어떻게 정하느냐입니다.
+          VAE 계열은 image generation뿐 아니라 representation learning과 missing-data imputation, molecule design,
+          anomaly scoring 등에 쓰인다. 공통점은 latent variable과 variational objective이고, 변형을 나누는 기준은 prior·posterior
+          family와 decoder likelihood, latent hierarchy를 어떻게 정하느냐이다.
         </p>
         <p>
-          기본 Gaussian VAE는 continuous posterior와 ELBO를 사용하며 dimension별 KL이 거의 0으로 가는 posterior collapse를 살핍니다.
-          β-VAE는 같은 KL에 β를 곱해 rate–distortion 균형을 바꿉니다. 하지만 β를
-          크게 했다는 사실만으로 사람이 원하는 요인이 분리되지는 않습니다.
+          기본 Gaussian VAE는 continuous posterior와 ELBO를 사용하며 dimension별 KL이 거의 0으로 가는 posterior collapse를 살핀다.
+          β-VAE는 같은 KL에 β를 곱해 rate–distortion 균형을 바꾼다. 하지만 β를
+          크게 했다는 사실만으로 사람이 원하는 요인이 분리되지는 않는다.
         </p>
         <p>
           VQ-VAE는
           Gaussian sample 대신 가장 가까운 discrete code를 고르고 codebook·commitment objective를 따로 사용하므로 posterior KL보다
-          codebook usage와 별도 prior의 품질을 점검해야 합니다.
+          codebook usage와 별도 prior의 품질을 점검해야 한다.
         </p>
       </div>
 
@@ -69,7 +73,7 @@ export default function Applications() {
         <p>
           Latent에서 denoising을 수행하는 전체 경로는
           <Link to="/cs/ai/diffusion-models"> Diffusion Models 글</Link>에서 이어서
-          다룹니다.
+          다룬다.
         </p>
       </div>
 
@@ -84,9 +88,9 @@ export default function Applications() {
           Neural Discrete Representation Learning
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          image·video·speech의 discrete representation은 continuous Gaussian posterior 대신 vector-quantized
-          codebook과 학습된 prior로 다룹니다. VQ-VAE의 objective와 straight-through update는 기본 Gaussian VAE의 ELBO 유도를 그대로
-          유지한 변형이 아닙니다. 두 방법은 구분해서 읽습니다.
+          image·video·speech의 discrete representation을 continuous Gaussian posterior 대신 vector-quantized
+          codebook과 학습된 prior로 다룬다. VQ-VAE의 objective와 straight-through update는 기본 Gaussian VAE의 ELBO 유도를 그대로
+          유지한 변형이 아니므로 두 방법은 구분해서 읽는다.
         </p>
         <a
           className="mt-3 inline-block text-sm font-medium text-primary hover:underline"

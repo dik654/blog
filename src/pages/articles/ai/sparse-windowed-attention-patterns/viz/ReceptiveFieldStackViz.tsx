@@ -10,11 +10,11 @@ const W = 4096;
 const ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 const SCENES = [
-  { label: "Layer 1", summary: "4,096 token · n 의 1/8", k: 1, note: "첫 layer 의 query 는 직전 4,096 개만 봅니다. 맨 앞 token 의 사실(가정)은 window 밖이라 신호가 오지 않습니다." },
-  { label: "Layer 2", summary: "4,096 × 2 = 8,192", k: 2, note: "다음 layer 도 직전 4,096 개만 보지만, 그 위치들이 앞 layer 에서 이미 4,096 개씩 본 결과를 담고 있어 범위가 window 하나만큼 더 뻗습니다." },
-  { label: "Layer 4", summary: "4,096 × 4 = 16,384", k: 4, note: "4 layer 를 지나도 sequence 의 절반입니다. 맨 앞 사실은 아직 닿지 않습니다." },
-  { label: "Layer 8", summary: "4,096 × 8 = 32,768 = n", k: 8, note: "8 layer 를 지나야 겨우 32,768 token 전체를 덮고 맨 앞 사실에 닿습니다. 그 전 layer 에서는 이 사실의 신호를 받지 못합니다." },
-  { label: "Layer 32", summary: "4,096 × 32 = 131,072", k: 32, note: "32 layer 전부를 지난 이론적 수신 범위는 131,072 token 으로, 32K 문맥(32,768)의 4 배입니다. 그림의 축은 sequence 길이까지만 그렸습니다." },
+  { label: "Layer 1", summary: "4,096 token · n 의 1/8", k: 1, note: "첫 layer의 query는 직전 4,096개만 본다. 맨 앞 token의 사실(가정)은 window 밖이라 신호가 오지 않는다." },
+  { label: "Layer 2", summary: "4,096 × 2 = 8,192", k: 2, note: "다음 layer도 직전 4,096개만 보지만, 그 위치들이 앞 layer에서 이미 4,096개씩 본 결과를 담고 있어 범위가 window 하나만큼 더 뻗는다." },
+  { label: "Layer 4", summary: "4,096 × 4 = 16,384", k: 4, note: "4 layer를 지나도 sequence의 절반이다. 맨 앞 사실은 아직 닿지 않는다." },
+  { label: "Layer 8", summary: "4,096 × 8 = 32,768 = n", k: 8, note: "8 layer를 지나야 겨우 32,768 token 전체를 덮고 맨 앞 사실에 닿는다. 그 전 layer에서는 이 사실의 신호를 받지 못한다." },
+  { label: "Layer 32", summary: "4,096 × 32 = 131,072", k: 32, note: "32 layer 전부를 지난 이론적 수신 범위는 131,072 token으로, 32K 문맥(32,768)의 4배이다. 그림의 축은 sequence 길이까지만 그렸다." },
 ] as const;
 
 const VW = 360;
@@ -33,8 +33,8 @@ export default function ReceptiveFieldStackViz() {
   return (
     <SceneShell
       eyebrow="Sliding-window · layer 쌓기"
-      title="Layer 를 하나 쌓을 때마다 window 하나만큼 더 멀리 닿습니다"
-      description="가로축은 n=32,768 token sequence 이고 오른쪽 끝이 지금 query 입니다. 줄 하나가 layer 하나이며, 색칠한 폭이 그 layer 까지 쌓았을 때의 이론적 수신 범위(정보가 전달될 수 있는 최대 거리)입니다. Window 는 W=4,096 입니다."
+      title="layer를 하나 쌓을 때마다 window 하나만큼 더 멀리 닿는다"
+      description="가로축은 n=32,768 token sequence이고 오른쪽 끝이 지금 query이다. 줄 하나가 layer 하나이며, 색칠한 폭이 그 layer까지 쌓았을 때의 이론적 수신 범위(정보가 전달될 수 있는 최대 거리)이다. window는 W=4,096이다."
       ariaLabel="Window 4096 을 layer 1, 2, 4, 8, 32 개 쌓았을 때 수신 범위가 늘어나는 모습"
       scenes={SCENES}
       render={(active) => {
@@ -68,7 +68,7 @@ export default function ReceptiveFieldStackViz() {
               <rect x={LEFT} y={LAST_ROW_Y} width={RIGHT - LEFT} height={ROW_H} fill={k === 32 ? "#2563eb" : "none"} fillOpacity={0.75} stroke={k === 32 ? "#2563eb" : "#cbd5e1"} strokeWidth={1} strokeDasharray={k === 32 ? undefined : "3 3"} />
               {k === 32 && (
                 <text x={(LEFT + RIGHT) / 2} y={LAST_ROW_Y + ROW_H - 3} textAnchor="middle" fontSize={10} fontWeight={700} fill="#ffffff">
-                  131,072 · 축 밖까지 4 배
+                  131,072 · 축 밖까지 4배
                 </text>
               )}
             </g>

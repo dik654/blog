@@ -11,17 +11,17 @@ const SCENES = ["Attention · token마다 KV 추가", "Linear attention · state
 const CONTROL_LABELS = ["KV 증가", "state 갱신", "64K 비교", "hybrid"] as const;
 
 const NOTES = [
-  "Token이 하나 늘 때마다 새 key·value 열이 기록 끝에 붙습니다. d=128, FP16이면 token 하나가 512 byte를 더하고, 기록 전체 크기는 문맥 길이에 정비례해 자랍니다.",
-  "State는 d×d=16,384개 값을 가진 행렬 하나뿐입니다. 새 token은 이 행렬의 같은 좌표를 rank-1 항으로 다시 쓸 뿐이라, 문맥이 아무리 길어져도 칸 수는 늘지 않습니다.",
-  "n=65,536(64K) token에서 attention 기록은 32 MiB, recurrent state는 64 KiB로 고정됩니다. 비는 512배이고, 문맥이 더 길어질수록 이 차이는 그대로 벌어집니다.",
-  "Layer 8개 중 1개만 attention으로 남기면 KV 32 MiB짜리 layer는 1개, 나머지 7개는 64 KiB짜리 state입니다. 전부 attention일 때보다 총 기록이 약 8배 줄면서도 그 1개 layer가 정확한 조회를 맡습니다.",
+  "token이 하나 늘 때마다 새 key·value 열이 기록 끝에 붙는다. d=128, FP16이면 token 하나가 512 byte를 더하고, 기록 전체 크기는 문맥 길이에 정비례해 자란다.",
+  "state는 d×d=16,384개 값을 가진 행렬 하나뿐이다. 새 token은 이 행렬의 같은 좌표를 rank-1 항으로 다시 쓸 뿐이라, 문맥이 아무리 길어져도 칸 수는 늘지 않는다.",
+  "n=65,536(64K) token에서 attention 기록은 32 MiB이고 recurrent state는 64 KiB로 고정된다. 비는 512배이며, 문맥이 더 길어질수록 이 차이는 그대로 벌어진다.",
+  "layer 8개 중 1개만 attention으로 남기면 KV 32 MiB짜리 layer는 1개, 나머지 7개는 64 KiB짜리 state가 된다. 전부 attention일 때보다 총 기록이 약 8배 줄면서도 그 1개 layer가 정확한 조회를 맡는다.",
 ] as const;
 
 const MOBILE_NOTES = [
-  "Attention은 token마다 512 byte의 key·value 기록을 더합니다.",
-  "Recurrent state는 같은 d×d 칸을 갱신해 크기가 늘지 않습니다.",
-  "64K token에서 KV는 32 MiB, state는 64 KiB로 512배 차이입니다.",
-  "8층 중 1층만 attention이면 정확한 조회를 남기면서 기록량을 줄일 수 있습니다.",
+  "attention은 token마다 512 byte의 key·value 기록을 더한다.",
+  "recurrent state는 같은 d×d 칸을 갱신해 크기가 늘지 않는다.",
+  "64K token에서 KV는 32 MiB, state는 64 KiB로 512배 차이가 난다.",
+  "8층 중 1층만 attention이면 정확한 조회를 남기면서 기록량을 줄일 수 있다.",
 ] as const;
 
 const KV_STEPS = [18, 34, 55, 82, 100] as const;
@@ -41,9 +41,9 @@ export default function LinearAttentionAndStateSpaceModelsViz() {
   return (
     <VizFrame
       eyebrow="Sequence mixer · 기억의 두 형태"
-      title="Attention의 기록은 token마다 자라고, linear attention·SSM의 state는 자리만 다시 씁니다"
-      description="왼쪽은 attention이 쌓는 token별 key·value 기록이고, 오른쪽은 linear attention·SSM이 유지하는 고정 크기 state입니다. 장면을 넘기면 같은 문맥 길이에서 둘의 크기가 어떻게 갈리는지 보입니다."
-      note="d=128, FP16 attention KV(2 byte/원소), FP32 recurrent state(4 byte/원소) 기준이며 batch 1·head 1 단순화입니다."
+      title="Attention의 기록은 token마다 자라고, linear attention·SSM의 state는 자리만 다시 쓴다"
+      description="왼쪽은 attention이 쌓는 token별 key·value 기록이고, 오른쪽은 linear attention·SSM이 유지하는 고정 크기 state다. 장면을 넘기면 같은 문맥 길이에서 둘의 크기가 어떻게 갈리는지 보인다."
+      note="d=128, FP16 attention KV(2 byte/원소), FP32 recurrent state(4 byte/원소) 기준이며 batch 1·head 1 단순화다."
     >
       <div
         id={scenes.playbackId}

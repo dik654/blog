@@ -5,7 +5,7 @@ import Filter from "./llm-efficiency-map/Filter";
 /**
  * 작게·빠르게·똑똑하게: 이득이 나오는 네 곳 (1권 효율 장의 첫 글, 지도 글)
  *
- * 장면 데이터: ./llm-efficiency-map/viz/places.shorts.ts (spec id llm-efficiency-places)
+ * 절 머리 그림: ./llm-efficiency-map/viz/sectionHeads.shorts.ts와 places.shorts.ts(3절). 글 머리 큰 그림은 content/book-toc/flow/ai/articles/llm-efficiency-map.shorts.ts
  * 새 설명을 쓰지 않고 이미 쓴 글로 가리키는 길잡이다. 구조·압축·요청 시점 수단의 본문은 링크한 글이 소유한다.
  * 근거(2026-12-25에 열어 확인): ARC Prize 계층적 추론 모델 분석, arXiv 2611.02529·2601.11580·2506.09250·2603.23971·2605.27435(초록 또는 본문),
  *   Epoch AI 가격 하락 글, Epoch AI 코딩 벤치마크 검토. 열지 못한 주장은 6절에 싣지 않고 7절에 밝힘.

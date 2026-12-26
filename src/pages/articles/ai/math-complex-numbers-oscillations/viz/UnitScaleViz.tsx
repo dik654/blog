@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 한 번 돌린 단위 길이 점은 (−4/5,3/5). 5를 다시 곱하면 사례의 점으로 돌아온다.
  */
 const SCENES = [
-  { label: "길이 5인 점", summary: "(3,4)", show: 0, note: "왼쪽은 사례의 원입니다. 원점에서 점까지의 길이가 5입니다." },
-  { label: "5로 나눕니다", summary: "(3/5, 4/5) = (cos φ, sin φ)", show: 1, note: "오른쪽은 길이 1인 원을 크게 그린 것입니다. φ는 원점에서 이 점으로 향한 각도입니다. 각도를 소수로 계산하지 않아도 가로가 cos φ=3/5, 세로가 sin φ=4/5입니다." },
-  { label: "한 번 돌린 점", summary: "(−4/5, 3/5)", show: 2, note: "왼쪽 (−4,3)도 5로 나누면 오른쪽 (−4/5,3/5)입니다. 왼쪽에서 오른쪽으로 갈 때 5로 나누었으니, 5를 곱하면 사례의 점으로 돌아옵니다." },
+  { label: "길이 5인 점", summary: "(3,4)", show: 0, note: "왼쪽은 사례의 원이다. 원점에서 점까지의 길이가 5다." },
+  { label: "5로 나눈다", summary: "(3/5, 4/5) = (cos φ, sin φ)", show: 1, note: "오른쪽은 길이 1인 원을 크게 그린 것이다. φ는 원점에서 이 점으로 향한 각도이며, 각도를 소수로 계산하지 않아도 가로가 cos φ=3/5, 세로가 sin φ=4/5다." },
+  { label: "한 번 돌린 점", summary: "(−4/5, 3/5)", show: 2, note: "왼쪽 (−4,3)도 5로 나누면 오른쪽 (−4/5,3/5)다. 왼쪽에서 오른쪽으로 갈 때 5로 나누었으니, 5를 곱하면 사례의 점으로 돌아온다." },
 ] as const;
 
 function Panel({ cx, radius, ticks, title, a, b, labelA, labelB, showB, color }: { cx: number; radius: number; ticks: string; title: string; a: readonly [number, number]; b: readonly [number, number]; labelA: string; labelB: string; showB: boolean; color: string }) {
@@ -41,8 +41,8 @@ export default function UnitScaleViz() {
   return (
     <SceneShell
       eyebrow="길이를 1로"
-      title="길이로 나누면 두 좌표에 방향만 남습니다"
-      description="두 원은 눈금이 다릅니다. 왼쪽 원의 반지름은 5, 오른쪽 원의 반지름은 1입니다. 같은 방향의 점을 나란히 놓았습니다."
+      title="길이로 나누면 두 좌표에 방향만 남는다"
+      description="두 원은 눈금이 다르다. 왼쪽 원의 반지름은 5, 오른쪽 원의 반지름은 1이고, 같은 방향의 점을 나란히 놓았다."
       ariaLabel="길이 5인 점을 길이 1인 원으로 옮기는 과정"
       scenes={SCENES}
       render={(active) => {

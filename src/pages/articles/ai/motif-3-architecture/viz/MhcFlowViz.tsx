@@ -23,10 +23,10 @@ const NEXT = RES_PART.map((value, index) => value + POST_PART[index]);
 const fmt = (value: number, digits = 2) => (Math.round(value * 100) / 100).toFixed(digits);
 
 const SCENES = [
-  { label: "H_pre: 네 줄을 하나로", summary: `u = ${fmt(U, 1)}`, note: "가운데 F는 attention이나 FFN 같은 sublayer입니다. 네 stream에 0.4·0.3·0.2·0.1을 곱해 더하면 F의 입력 하나가 됩니다. 0.4×1 + 0.3×2 + 0.2×3 + 0.1×4 = 2.0입니다." },
-  { label: "H_post: 다시 네 줄로", summary: "0.5 → 0.25 · 0.10 · 0.10 · 0.05", note: "Attention이나 FFN인 F가 낸 update(여기서는 0.5로 가정)를 0.5·0.2·0.2·0.1 비율로 네 stream에 다시 씁니다." },
-  { label: "H_res: 기존 줄끼리 섞음", summary: "행 합 1 · 열 합 1", note: "기존 네 stream은 4×4 행렬로 섞습니다. 모든 행과 열의 합이 1이라서 이 예에서는 섞기 전 합 1+2+3+4 = 10이 섞은 뒤 1.6+2.3+2.7+3.4 = 10으로 그대로입니다." },
-  { label: "두 경로를 더함", summary: "다음 층의 네 stream", note: "섞은 기존 정보와 나눠 받은 update를 줄마다 더한 값이 다음 층의 네 stream이 됩니다. 일반 residual은 줄 하나에 update를 더하지만, 여기서는 네 줄이 각자 받습니다." },
+  { label: "H_pre: 네 줄을 하나로", summary: `u = ${fmt(U, 1)}`, note: "가운데 F는 attention이나 FFN 같은 sublayer다. 네 stream에 0.4·0.3·0.2·0.1을 곱해 더하면 F의 입력 하나가 된다. 0.4×1 + 0.3×2 + 0.2×3 + 0.1×4 = 2.0이다." },
+  { label: "H_post: 다시 네 줄로", summary: "0.5 → 0.25 · 0.10 · 0.10 · 0.05", note: "Attention이나 FFN인 F가 낸 update(여기서는 0.5로 가정)를 0.5·0.2·0.2·0.1 비율로 네 stream에 다시 쓴다." },
+  { label: "H_res: 기존 줄끼리 섞음", summary: "행 합 1 · 열 합 1", note: "기존 네 stream은 4×4 행렬로 섞는다. 모든 행과 열의 합이 1이라서 이 예에서는 섞기 전 합 1+2+3+4 = 10이 섞은 뒤 1.6+2.3+2.7+3.4 = 10으로 그대로다." },
+  { label: "두 경로를 더함", summary: "다음 층의 네 stream", note: "섞은 기존 정보와 나눠 받은 update를 줄마다 더한 값이 다음 층의 네 stream이 된다. 일반 residual은 줄 하나에 update를 더하지만, 여기서는 네 줄이 각자 받는다." },
 ] as const;
 
 const W = 360;
@@ -42,8 +42,8 @@ export default function MhcFlowViz() {
   return (
     <SceneShell
       eyebrow="네 residual stream"
-      title="sublayer 하나가 네 줄에서 읽고 네 줄로 씁니다"
-      description="왼쪽이 이번 층의 네 stream, 오른쪽이 다음 층의 네 stream입니다. 계산을 따라가기 쉽게 줄마다 벡터 대신 숫자 하나를 두었고, 모든 계수와 F의 출력은 설명용 가정입니다."
+      title="sublayer 하나가 네 줄에서 읽고 네 줄에 쓴다"
+      description="왼쪽이 이번 층의 네 stream, 오른쪽이 다음 층의 네 stream이다. 계산을 따라가기 쉽게 줄마다 벡터 대신 숫자 하나를 두었고, 모든 계수와 F의 출력은 설명용 가정이다."
       ariaLabel="mHC의 pre 축약, post 배분, residual 행렬 혼합과 합"
       scenes={SCENES}
       render={(active) => {

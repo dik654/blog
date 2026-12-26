@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 4×1 사례: [1,2,3,4] → [10,−2+2i,−2,−2−2i] → Re → [10,−2,−2,−2] → IDFT → [1,3,3,3].
  */
 const SCENES: { label: string; summary: string; note: string; axis: "hidden" | "seq" | "real" | "case" }[] = [
-  { label: "숨은 축", summary: "세로 방향 DFT", axis: "hidden", note: "각 위치의 숨은 값들을 세로로 변환합니다. 입력에 따라 달라지는 attention 가중치를 계산하지 않습니다." },
-  { label: "위치 축", summary: "가로 방향 DFT", axis: "seq", note: "이어서 위치 방향으로 변환합니다. 이 단계에서 서로 다른 위치의 값이 한 칸으로 섞입니다." },
-  { label: "실수 부분", summary: "두 변환을 끝낸 다음 Re", axis: "real", note: "두 변환을 모두 끝낸 다음에 실수 부분만 남깁니다. 이 순서는 원문에 명시되어 있고, 이 선택은 변환과 별개의 정보 손실 연산입니다." },
-  { label: "4×1로 계산", summary: "[1,2,3,4] → … → [1,3,3,3]", axis: "case", note: "숨은 차원이 1이면 숨은 축 변환은 항등입니다. 허수 성분을 버린 뒤 0으로 채워 역변환해도 입력을 되찾지 못합니다. 식 (3)의 mixer만 계산한 가정이며 전체 FNet 블록의 정보 보존이나 품질을 단정하지 않습니다." },
+  { label: "숨은 축", summary: "세로 방향 DFT", axis: "hidden", note: "각 위치의 숨은 값들을 세로로 변환한다. 입력에 따라 달라지는 attention 가중치는 계산하지 않는다." },
+  { label: "위치 축", summary: "가로 방향 DFT", axis: "seq", note: "이어서 위치 방향으로 변환하며, 이 단계에서 서로 다른 위치의 값이 한 칸으로 섞인다." },
+  { label: "실수 부분", summary: "두 변환을 끝낸 다음 Re", axis: "real", note: "두 변환을 모두 끝낸 다음에 실수 부분만 남긴다. 이 순서는 원문에 명시되어 있고, 이 선택은 변환과 별개의 정보 손실 연산이다." },
+  { label: "4×1로 계산", summary: "[1,2,3,4] → … → [1,3,3,3]", axis: "case", note: "숨은 차원이 1이면 숨은 축 변환은 항등이다. 허수 성분을 버린 뒤 0으로 채워 역변환해도 입력을 되찾지 못한다. 식 (3)의 mixer만 계산한 가정이며 전체 FNet 블록의 정보 보존이나 품질을 단정하지 않는다." },
 ];
 
 const POS = 4;
@@ -29,8 +29,8 @@ export default function FnetMixerViz() {
   return (
     <SceneShell
       eyebrow="두 축과 실수 부분"
-      title="FNet의 섞기는 두 축을 변환한 뒤 허수 부분을 버립니다"
-      description="가로가 위치, 세로가 숨은 차원(한 위치의 토큰을 나타내는 벡터의 성분 축)입니다. 앞 세 장면의 격자 크기(위치 4·숨은 3)는 그림을 위한 가정입니다."
+      title="FNet의 섞기는 두 축을 변환한 뒤 허수 부분을 버린다"
+      description="가로가 위치, 세로가 숨은 차원(한 위치의 토큰을 나타내는 벡터의 성분 축)이다. 앞 세 장면의 격자 크기(위치 4·숨은 3)는 그림을 위한 가정이다."
       ariaLabel="FNet 섞기의 두 축 변환과 실수 부분 선택, 네 값 사례"
       scenes={SCENES}
       render={(active) => {

@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "학습: 정답 prefix가 이미 있습니다",
+    label: "학습: 정답 prefix가 이미 있다",
     summary: "4개 위치를 함께 계산 가능",
-    note: "Teacher forcing은 학습 때 model이 뽑은 token 대신 dataset의 정답 token을 prefix로 넣는 방식입니다. 네 위치의 조건이 모두 미리 정해져 있으므로 x₁~x₄의 score를 기다림 없이 함께 계산할 수 있습니다.",
+    note: "Teacher forcing은 학습 때 model이 뽑은 token 대신 dataset의 정답 token을 prefix로 넣는 방식이다. 네 위치의 조건이 모두 미리 정해져 있으므로 x₁~x₄의 score를 기다림 없이 함께 계산할 수 있다.",
   },
   {
-    label: "생성: 앞 token을 뽑아야 다음 조건이 생깁니다",
+    label: "생성: 앞 token을 뽑아야 다음 조건이 생긴다",
     summary: "4번의 결정이 순서대로",
-    note: "생성 때는 정답이 없습니다. 1단계에서 x₁을 뽑아야 2단계의 prefix가 생기므로 네 결정이 한 줄로 이어집니다. 여기서는 단계마다 앞 위치들의 중간 계산 결과(본문의 hidden projection)를 다시 계산한다고 둡니다(가정).",
+    note: "생성 때는 정답이 없다. 1단계에서 x₁을 뽑아야 2단계의 prefix가 생기므로 네 결정이 한 줄로 이어진다. 여기서는 단계마다 앞 위치들의 중간 계산 결과(본문의 hidden projection)를 다시 계산한다고 둔다(가정).",
   },
   {
-    label: "KV cache: 재계산은 줄고 순서는 남습니다",
+    label: "KV cache: 재계산은 줄고 순서는 남는다",
     summary: "여전히 4단계",
-    note: "KV cache는 앞 token에서 계산한 hidden projection을 저장해 다음 단계에서 다시 쓰는 방법입니다. 주황 재계산 칸이 회색 재사용 칸으로 바뀌지만, 단계 수는 그대로 4이고 x₂는 여전히 x₁을 기다립니다.",
+    note: "KV cache는 앞 token에서 계산한 hidden projection을 저장해 두었다가 다음 단계에서 다시 쓰는 방법이다. 주황 재계산 칸이 회색 재사용 칸으로 바뀌어도 단계 수는 그대로 4이고, x₂는 여전히 x₁을 기다린다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function TrainVsSampleViz() {
   return (
     <SceneShell
       eyebrow="학습과 생성"
-      title="학습은 함께 계산하고 생성은 한 칸씩 기다립니다"
-      description="길이 T=4인 sequence(가정)를 위치 x₁~x₄로 나눴습니다. 위 줄은 학습, 아래 네 줄은 생성의 단계별 상태입니다. Prefix는 현재 위치 앞의 token 묶음입니다."
+      title="학습은 함께 계산하고 생성은 한 칸씩 기다린다"
+      description="길이 T=4인 sequence(가정)를 위치 x₁~x₄로 나눴다. 위 줄은 학습, 아래 네 줄은 생성의 단계별 상태다. Prefix는 현재 위치 앞의 token 묶음이다."
       ariaLabel="teacher forcing 학습의 동시 계산과 생성의 순차 단계, KV cache 적용 전후 비교"
       scenes={SCENES}
       render={(active) => {

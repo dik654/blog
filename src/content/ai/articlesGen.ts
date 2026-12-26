@@ -92,13 +92,13 @@ export const genArticles: Article[] = [
   },
   {
     slug: "gan",
-    title: "GAN의 출발점: generator와 discriminator의 분포 게임",
+    title: "GAN의 출발점: 생성기와 판별기의 분포 게임",
     subcategory: "ai-generative",
     sections: [
-      { id: "distribution", title: "Latent에서 sample distribution으로" },
-      { id: "discriminator", title: "Real·fake를 구별하는 함수" },
-      { id: "objective", title: "Generator가 받는 학습 신호" },
-      { id: "boundary", title: "Density·encoder·수렴의 경계" },
+      { id: "distribution", title: "잠재 벡터에서 표본 분포로" },
+      { id: "discriminator", title: "진짜와 가짜를 구별하는 함수" },
+      { id: "objective", title: "생성기가 받는 학습 신호" },
+      { id: "boundary", title: "밀도·인코더·수렴의 경계" },
     ],
     component: () => import("@/pages/articles/ai/gan"),
   },

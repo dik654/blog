@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #elbo 두 번째 식 — log p(x) = ELBO + G, ELBO = R − K.
  * 본문 예시 p(z=0)=.75, p(x|0)=.2, p(z=1)=.25, p(x|1)=.8 (p(x)=.35, posterior 3/7·4/7)에서
- * q(z=1|x)만 .25·.5·4/7·.9로 바꿔(가정) 자연로그로 계산합니다.
+ * q(z=1|x)만 .25·.5·4/7·.9로 바꿔(가정) 자연로그로 계산한다.
  * log p(x)=−1.050. q=.25: R=−1.263, K=0, ELBO=−1.263, G=.213.
  * q=.5: R=−0.916, K=.144, ELBO=−1.060, G=.010. q=4/7: R=−0.817, K=.233, ELBO=−1.050, G=0.
  * q=.9: R=−0.362, K=.951, ELBO=−1.313, G=.263.
@@ -29,22 +29,22 @@ const SCENES = [
   {
     label: "q를 prior와 같게 두면",
     summary: "q(z=1|x)=.25 · K=0 · G=.213",
-    note: "q가 prior와 같으면 prior 이탈 비용 K가 0이라 ELBO가 R과 같은 −1.263입니다. 하지만 x를 보고도 posterior(≈.43·.57) 쪽으로 옮기지 않았으므로 log p(x)=−1.050보다 G=.213만큼 낮습니다.",
+    note: "q가 prior와 같으면 prior 이탈 비용 K가 0이라 ELBO가 R과 같은 −1.263이다. 하지만 x를 보고도 posterior(≈.43·.57) 쪽으로 옮기지 않았으므로 log p(x)=−1.050보다 G=.213만큼 낮다.",
   },
   {
     label: "q를 posterior 쪽으로 옮기면",
     summary: "q(z=1|x)=.50 · G=.010",
-    note: "q(z=1|x)를 .5로 옮기면 R이 −0.916으로 오르고 K=0.144를 냅니다. ELBO는 −0.916−0.144=−1.060이 되어 log p(x)와의 차이 G가 .010으로 줄어듭니다.",
+    note: "q(z=1|x)를 .5로 옮기면 R이 −0.916으로 오르고 K=0.144가 된다. ELBO는 −0.916−0.144=−1.060이어서 log p(x)와의 차이 G가 .010으로 줄어든다.",
   },
   {
     label: "q가 true posterior와 같으면",
     summary: "q(z=1|x)=4/7 · G=0",
-    note: "q를 true posterior 4/7≈.571에 맞추면 R=−0.817, K=0.233이고 ELBO=−1.050으로 log p(x)와 같습니다. 본문이 말한 대로 q가 true posterior와 같으면 gap=0입니다.",
+    note: "q를 true posterior 4/7≈.571에 맞추면 R=−0.817, K=0.233이고 ELBO=−1.050으로 log p(x)와 같다. 본문이 말한 대로 q가 true posterior와 같으면 gap=0이다.",
   },
   {
     label: "R만 좋아 보이는 q",
     summary: "q(z=1|x)=.90 · R 최고, G=.263",
-    note: "q가 z=0 branch를 거의 무시하면 R은 −0.362로 네 경우 중 가장 높지만 K=0.951을 내 ELBO는 −1.313까지 내려가고 G=.263입니다. Reconstruction이 좋아 보여도 bound가 느슨할 수 있다는 본문 경고의 작은 예입니다.",
+    note: "q가 z=0 branch를 거의 무시하면 R은 −0.362로 네 경우 중 가장 높지만 K=0.951이 되어 ELBO는 −1.313까지 내려가고 G=.263이다. Reconstruction이 좋아 보여도 bound가 느슨할 수 있다는 본문 경고의 작은 예다.",
   },
 ] as const;
 
@@ -68,8 +68,8 @@ export default function ElboGapViz() {
   return (
     <SceneShell
       eyebrow="같은 x, 다른 q"
-      title="q가 posterior에서 멀수록 ELBO가 log p(x) 아래로 벌어집니다"
-      description="본문 예시(p(x)=.35)에서 q(z=1|x)만 네 값으로 바꿉니다. q 값은 설명용 선택(가정)이고 log는 자연로그입니다. R은 q가 고른 z로 x를 설명한 평균 log 점수, K는 q가 prior에서 벗어난 정도, G는 q와 true posterior의 차이입니다. K와 G는 KL divergence로, 두 분포가 다른 만큼 커지고 같을 때만 0인 값입니다."
+      title="q가 posterior에서 멀수록 ELBO가 log p(x) 아래로 벌어진다"
+      description="본문 예시(p(x)=.35)에서 q(z=1|x)만 네 값으로 바꾼다. q 값은 설명용 선택(가정)이고 log는 자연로그다. R은 q가 고른 z로 x를 설명한 평균 log 점수, K는 q가 prior에서 벗어난 정도, G는 q와 true posterior의 차이다. K와 G는 KL divergence로, 두 분포가 다른 만큼 커지고 같을 때만 0인 값이다."
       ariaLabel="q 네 가지에서 R, K, ELBO, gap G와 고정된 log p(x)를 한 축에 비교"
       scenes={SCENES}
       render={(active) => {

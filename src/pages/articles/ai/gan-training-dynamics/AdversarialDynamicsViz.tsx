@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["판별기 갱신", "생성기 갱신", "평형 주위 회전", "포괄 범위 진단"] as const;
 const NOTES = [
-  "생성 표본의 값만 쓰고 생성기 계산 그래프를 끊은 채 판별기만 바꿉니다.",
-  "판별기 가중치는 고정하지만 입력 기울기는 통과시켜 생성기만 바꿉니다.",
-  "각 단계가 자기 목적에 맞게 움직여도 함께 본 상태는 평형 주위를 돌 수 있습니다.",
-  "선명한 표본과 목표 분포의 여러 모드를 덮는지는 서로 다른 질문입니다.",
+  "생성 표본의 값만 쓰고 생성기 계산 그래프는 끊은 채 판별기만 바꾼다.",
+  "판별기 가중치는 고정하되 입력 기울기는 통과시켜 생성기만 바꾼다.",
+  "각 갱신이 자기 목적에 맞게 움직여도 둘을 함께 본 상태는 평형 주위를 돌 수 있다.",
+  "표본이 선명한지와 목표 분포의 여러 모드를 덮는지는 서로 다른 질문이다.",
 ] as const;
 
 export default function AdversarialDynamicsViz() {
@@ -17,8 +17,8 @@ export default function AdversarialDynamicsViz() {
     <VizFrame
       eyebrow="두 최적화기의 동역학"
       title="두 optimizer는 같은 언덕을 내려가지 않는다"
-      description="한쪽이 움직이면 다른 쪽이 보는 목적 함수의 표면도 바뀝니다. 기울기 차단 경계와 포괄 범위 진단을 같은 시간축에서 확인합니다."
-      note="손실 하나의 하강 곡선만으로 수렴을 선언할 수 없는 이유를 도형으로 읽습니다."
+      description="한쪽이 움직이면 다른 쪽이 보는 목적 함수의 표면도 바뀐다. 기울기 차단 경계와 포괄 범위 진단을 같은 시간축에서 확인한다."
+      note="손실 하나의 하강 곡선만으로 수렴을 선언할 수 없는 이유를 도형으로 읽는다."
     >
       <div
         id={scenes.playbackId}
@@ -41,7 +41,7 @@ export default function AdversarialDynamicsViz() {
             <p className="text-xs font-black text-primary">판별기 단계</p>
             <p className="mt-2 text-sm font-bold">G(z) → 연결 끊기 → D 갱신</p>
             <p className="mt-2 text-xs text-muted-foreground">
-              생성된 값만 사용하고 G 계산 그래프는 끊습니다.
+              생성된 값만 쓰고 G 계산 그래프는 끊는다.
             </p>
           </div>
           <div
@@ -52,7 +52,7 @@ export default function AdversarialDynamicsViz() {
               G(z) → D 통과 → G 갱신
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              D 가중치는 고정해도 입력 기울기는 통과합니다.
+              D 가중치를 고정해도 입력 기울기는 통과한다.
             </p>
           </div>
           <div
@@ -60,7 +60,7 @@ export default function AdversarialDynamicsViz() {
           >
             <p className="text-sm font-bold">↻ 움직이는 상대</p>
             <p className="mt-2 text-xs text-muted-foreground">
-              두 올바른 갱신이 평형점 주위를 회전할 수 있습니다.
+              각자 올바른 두 갱신이 평형점 주위를 회전할 수 있다.
             </p>
           </div>
           <div
@@ -68,7 +68,7 @@ export default function AdversarialDynamicsViz() {
           >
             <p className="text-sm font-bold">● ● ○ ○ ○ ○ ○ ○</p>
             <p className="mt-2 text-xs text-muted-foreground">
-              8개 모드 중 2개만 덮으면 품질과 별개로 포괄 범위 실패입니다.
+              8개 모드 중 2개만 덮으면 품질과 별개로 포괄 범위 실패이다.
             </p>
           </div>
         </div>

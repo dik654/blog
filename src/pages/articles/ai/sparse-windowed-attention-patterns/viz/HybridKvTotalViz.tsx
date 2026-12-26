@@ -17,9 +17,9 @@ const FOLD = (ALL_GLOBAL / MIXED).toFixed(1);
 const fmt = (value: number) => value.toLocaleString("en-US");
 
 const SCENES = [
-  { label: "All-global", summary: `30 × 32,768 = ${fmt(ALL_GLOBAL)}`, note: "모든 layer 가 global 이면 30 개 layer 가 각자 32,768 token 의 KV 를 저장합니다. 줄 하나의 길이가 그 layer 가 저장하는 token 수입니다." },
-  { label: "5:1 hybrid", summary: `5n + 25w = ${fmt(MIXED)}`, note: "Local layer 25 개는 window 1,024 token 만 저장해 줄이 아주 짧아집니다. n 에 비례해 길게 남는 줄은 global layer 5 개뿐입니다." },
-  { label: "총량 비교", summary: `${PERCENT}% · 약 ${FOLD} 배 절감`, note: "줄을 모두 이어 붙이면 189,440 / 983,040 ≈ 19.3% 입니다. 이 글이 만든 산수 예이고, Gemma 3 가 보고한 15% 미만이라는 수치와는 별개입니다." },
+  { label: "All-global", summary: `30 × 32,768 = ${fmt(ALL_GLOBAL)}`, note: "모든 layer가 global이면 30개 layer가 각자 32,768 token의 KV를 저장한다. 줄 하나의 길이가 그 layer가 저장하는 token 수이다." },
+  { label: "5:1 hybrid", summary: `5n + 25w = ${fmt(MIXED)}`, note: "local layer 25개는 window 1,024 token만 저장해 줄이 아주 짧아진다. n에 비례해 길게 남는 줄은 global layer 5개뿐이다." },
+  { label: "총량 비교", summary: `${PERCENT}% · 약 ${FOLD}배 절감`, note: "줄을 모두 이어 붙이면 189,440 / 983,040 ≈ 19.3%이다. 이 글이 만든 산수 예이고, Gemma 3가 보고한 15% 미만이라는 수치와는 별개이다." },
 ] as const;
 
 const VW = 360;
@@ -36,8 +36,8 @@ export default function HybridKvTotalViz() {
   return (
     <SceneShell
       eyebrow="Hybrid attention · KV 총량"
-      title="Local layer 가 많을수록 n 에 비례해 남는 줄은 global layer 몇 개뿐입니다"
-      description="줄 하나가 layer 하나, 줄 길이가 그 layer 의 KV cache 가 저장하는 token 수입니다. 이 글의 산수 예(layer 30 개, n=32,768, local window w=1,024)를 씁니다. 줄 순서는 그림용 가정이며 합계는 순서와 무관합니다."
+      title="local layer가 많을수록 n에 비례해 남는 줄은 global layer 몇 개뿐이다"
+      description="줄 하나가 layer 하나, 줄 길이가 그 layer의 KV cache가 저장하는 token 수이다. 이 글의 산수 예(layer 30개, n=32,768, local window w=1,024)를 쓴다. 줄 순서는 그림용 가정이며 합계는 순서와 무관하다."
       ariaLabel="All-global 30 layer 와 5:1 hybrid 의 KV 저장량 비교"
       scenes={SCENES}
       render={(active) => {
@@ -55,7 +55,7 @@ export default function HybridKvTotalViz() {
               <text x={LEFT} y={barY[1] + 36} fontSize={11} fill="#b45309">global 5n = {fmt(GLOBAL_PART)}</text>
               <text x={LEFT} y={barY[1] + 50} fontSize={11} fill="#1d4ed8">local 25w = {fmt(LOCAL_PART)}</text>
               <text x={RIGHT} y={barY[1] + 36} textAnchor="end" fontSize={11} fontWeight={700} fill="#334155">합 {fmt(MIXED)} = {PERCENT}%</text>
-              <text x={RIGHT} y={barY[1] + 50} textAnchor="end" fontSize={11} fill="#64748b">983,040 ÷ 189,440 ≈ {FOLD} 배</text>
+              <text x={RIGHT} y={barY[1] + 50} textAnchor="end" fontSize={11} fill="#64748b">983,040 ÷ 189,440 ≈ {FOLD}배</text>
             </svg>
           );
         }

@@ -26,7 +26,7 @@ const SCENES: { label: string; summary: string; note: string; mode: "neuron" | "
   {
     label: "neuron 축으로 읽기",
     summary: `x = ${f2(X[0])}·e₁ + ${f2(X[1])}·e₂`,
-    note: "neuron 좌표 두 개로 읽으면 같은 activation에서 두 neuron이 모두 크게 켜집니다. 축 하나만 보고 이름을 붙이기 어렵습니다.",
+    note: "neuron 좌표 두 개로 읽으면 같은 activation에서 두 neuron이 모두 크게 켜진다. 축 하나만 보고 이름을 붙이기 어렵다.",
     mode: "neuron",
     combo: null,
     z: null,
@@ -34,7 +34,7 @@ const SCENES: { label: string; summary: string; note: string; mode: "neuron" | "
   {
     label: "방향 4개짜리 dictionary",
     summary: "m = 4 > d = 2",
-    note: "같은 평면에 decoder direction 네 개를 둡니다. 평면 차원은 2 그대로이며 정보가 새로 생기지 않습니다. 좌표 이름표만 늘어난 것입니다.",
+    note: "같은 평면에 decoder direction 네 개를 둔다. 평면 차원은 2 그대로이며 정보가 새로 생기지 않는다. 좌표 이름표만 늘어난 셈이다.",
     mode: "dict",
     combo: null,
     z: null,
@@ -42,7 +42,7 @@ const SCENES: { label: string; summary: string; note: string; mode: "neuron" | "
   {
     label: "두 방향만 켜서 복원",
     summary: "z = (0.50, 1.00, 0, 0)",
-    note: "x는 0.5·d₁ + 1.0·d₂로 정확히 다시 쓸 수 있습니다. 방향 네 개 중 두 개만 0이 아니므로 ‖z‖₀ = 2입니다.",
+    note: "x는 0.5·d₁ + 1.0·d₂로 정확히 다시 쓸 수 있다. 방향 네 개 중 두 개만 0이 아니므로 ‖z‖₀ = 2이다.",
     mode: "combo",
     combo: { a: 1, ca: 1, b: 0, cb: 0.5 },
     z: [0.5, 1, 0, 0],
@@ -50,7 +50,7 @@ const SCENES: { label: string; summary: string; note: string; mode: "neuron" | "
   {
     label: "다른 두 방향으로도 됨",
     summary: `z = (${f2(ALT1)}, 0, ${f2(ALT3)}, 0)`,
-    note: `같은 x를 ${f2(ALT1)}·d₁ + ${f2(ALT3)}·d₃으로도 쓸 수 있고 여기서도 ‖z‖₀ = 2입니다. 어느 분해를 고를지는 SAE의 objective와 data가 정합니다.`,
+    note: `같은 x를 ${f2(ALT1)}·d₁ + ${f2(ALT3)}·d₃으로도 쓸 수 있고 여기서도 ‖z‖₀ = 2이다. 어느 분해를 고를지는 SAE의 objective와 data가 정한다.`,
     mode: "combo",
     combo: { a: 0, ca: ALT1, b: 2, cb: ALT3 },
     z: [ALT1, 0, ALT3, 0],
@@ -136,10 +136,10 @@ export default function OvercompleteGeometryViz() {
   return (
     <SceneShell
       eyebrow="overcomplete dictionary"
-      title="2차원 점 하나를 방향 4개 중 2개로 다시 씁니다"
-      description="d=2인 평면, 네 방향(15°·60°·105°·150°)과 점 x의 위치는 그림을 위한 가정입니다. z_i는 방향 d_i를 얼마나 쓰는지 나타내는 0 이상의 계수입니다."
+      title="2차원 점 하나를 방향 4개 중 2개로 다시 쓴다"
+      description="d=2인 평면, 네 방향(15°·60°·105°·150°)과 점 x의 위치는 그림을 위한 가정이다. z_i는 방향 d_i를 얼마나 쓰는지 나타내는 0 이상의 계수이다."
       ariaLabel="2차원 activation을 네 decoder direction 중 두 개의 가중합으로 표현하는 네 장면"
-      note="회색 화살표는 길이 1인 방향 d_i 자체입니다. 이웃한 방향 사이 각도는 45°라 직교와는 거리가 멉니다. 차원과 방향 수를 줄여 그린 그림입니다."
+      note="회색 화살표는 길이 1인 방향 d_i 자체이다. 이웃한 방향 사이 각도는 45°라 직교와는 거리가 멀다. 차원과 방향 수를 줄여 그린 그림이다."
       scenes={SCENES}
       render={(i) => (
         <div className="min-w-0">

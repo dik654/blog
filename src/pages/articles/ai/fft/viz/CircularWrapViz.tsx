@@ -8,10 +8,10 @@ const PLUS = [1, 2, 3, 4, 0, 0, 0, 0];
 const MINUS = [0, -1, -2, -3, -4, 0, 0, 0];
 // 첫 장면은 길이 제한이 없는 선형 연산이라 M 경계를 그리지 않습니다. 나머지 장면은 모두 실제 계산 길이 M을 가집니다.
 const SCENES: { label: string; summary: string; note: string; space: number; result: number[]; pick: number; wrap: boolean; showM?: boolean }[] = [
-  { label: "선형 합성곱", summary: "[1, 1, 1, 1, −4]", space: 8, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, note: "현재 값에서 직전 값을 뺍니다. 입력 밖을 0으로 놓으면 뺄 값이 한 칸 뒤로 밀려 다섯째 칸에 필터의 꼬리 −4가 남습니다." },
-  { label: "길이 4 DFT로 곱하면", summary: "[−3, 1, 1, 1]", space: 4, result: [-3, 1, 1, 1, 0, 0, 0, 0], pick: 4, wrap: true, showM: true, note: "칸이 넷뿐이라 꼬리 −4가 끝을 넘어 첫 칸으로 돌아와 1에 더해집니다. 원형 연산으로는 맞지만 원하는 선형 연산으로는 틀립니다." },
-  { label: "M = 5", summary: "4+2−1 = 5칸이면 충분", space: 5, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, showM: true, note: "두 입력을 길이 5까지 0으로 채우면 선형 출력 전체가 들어가 꼬리가 돌아올 일이 없습니다. M ≥ Lx+Lh−1이 이 조건입니다." },
-  { label: "M = 8로 계산", summary: "앞 5개 → 앞 4개", space: 8, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, showM: true, note: "실행에 빠른 길이를 골라 더 크게 채워도 됩니다. 앞 5개가 선형 출력이고, 인과적 길이 4 출력만 원하면 그다음에 앞 4개를 고릅니다. 먼저 길이 4 원형 연산을 해서는 같은 결과가 되지 않습니다." },
+  { label: "선형 합성곱", summary: "[1, 1, 1, 1, −4]", space: 8, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, note: "현재 값에서 직전 값을 뺀다. 입력 밖을 0으로 놓으면 뺄 값이 한 칸 뒤로 밀려 다섯째 칸에 필터의 꼬리 −4가 남는다." },
+  { label: "길이 4 DFT로 곱하면", summary: "[−3, 1, 1, 1]", space: 4, result: [-3, 1, 1, 1, 0, 0, 0, 0], pick: 4, wrap: true, showM: true, note: "칸이 넷뿐이라 꼬리 −4가 끝을 넘어 첫 칸으로 돌아와 1에 더해진다. 원형 연산으로는 맞지만 원하는 선형 연산으로는 틀리다." },
+  { label: "M = 5", summary: "4+2−1 = 5칸이면 충분", space: 5, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, showM: true, note: "두 입력을 길이 5까지 0으로 채우면 선형 출력 전체가 들어가 꼬리가 돌아올 일이 없다. 이 조건이 M ≥ Lx+Lh−1이다." },
+  { label: "M = 8로 계산", summary: "앞 5개 → 앞 4개", space: 8, result: [1, 1, 1, 1, -4, 0, 0, 0], pick: 5, wrap: false, showM: true, note: "실행에 빠른 길이를 골라 더 크게 채워도 된다. 앞 5개가 선형 출력이고, 인과적 길이 4 출력만 원하면 그다음에 앞 4개를 고른다. 먼저 길이 4 원형 연산을 해서는 같은 결과가 되지 않는다." },
 ];
 
 const SLOT = 38;
@@ -24,8 +24,8 @@ export default function CircularWrapViz() {
   return (
     <SceneShell
       eyebrow="꼬리의 자리"
-      title="칸이 모자라면 필터의 꼬리가 첫 칸으로 돌아옵니다"
-      description="한 칸이 위치 하나입니다. 위 두 줄은 h=[1,−1](가정)의 두 항이 만드는 기여이고, 맨 아래가 합입니다. 세로 점선이 계산에 쓰는 길이 M의 끝입니다."
+      title="칸이 모자라면 필터의 꼬리가 첫 칸으로 돌아온다"
+      description="한 칸이 위치 하나이다. 위 두 줄은 h=[1,−1](가정)의 두 항이 만드는 기여이고 맨 아래가 합이며, 세로 점선은 계산에 쓰는 길이 M의 끝이다."
       ariaLabel="길이 4, 5, 8에서 합성곱 꼬리의 위치 비교"
       scenes={SCENES}
       render={(active) => {

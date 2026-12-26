@@ -9,10 +9,10 @@ const SCENES = [
   "생성기에 신호 반환",
 ] as const;
 const NOTES = [
-  "계산하기 쉬운 잠재 분포에서 입력 z를 뽑습니다.",
-  "생성기 G가 z를 데이터와 같은 모양의 표본으로 바꿉니다.",
-  "판별기는 실제 표본과 생성 표본을 같은 입력 공간에서 비교합니다.",
-  "판별기가 만든 입력 기울기가 생성기 매개변수까지 돌아갑니다.",
+  "계산하기 쉬운 잠재 분포에서 입력 z를 뽑는다.",
+  "생성기 G가 z를 데이터와 같은 모양의 표본으로 바꾼다.",
+  "판별기는 실제 표본과 생성 표본을 같은 입력 공간에서 받아 비교한다.",
+  "판별기가 만든 입력 기울기가 생성기 매개변수까지 돌아간다.",
 ] as const;
 
 export default function GanGameViz() {
@@ -21,9 +21,9 @@ export default function GanGameViz() {
   return (
     <VizFrame
       eyebrow="분포 게임"
-      title="생성한 점을 실제 표본 구름과 비교합니다"
-      description="과거 표본을 복사하는 대신 잠재점에서 새 표본을 만들고, 판별기의 경계가 이동 방향을 제공합니다."
-      note="화살표 키로 한 단계씩 보면 표본 생성과 분포 비교가 서로 다른 연산임을 확인할 수 있습니다."
+      title="생성한 점을 실제 표본 구름과 비교한다"
+      description="과거 표본을 복사하는 대신 잠재점에서 새 표본을 만들고, 판별기의 경계가 이동 방향을 알려 준다."
+      note="화살표 키로 한 단계씩 넘기면 표본 생성과 분포 비교가 서로 다른 연산임을 확인할 수 있다."
     >
       <div
         id={scenes.playbackId}
@@ -31,7 +31,7 @@ export default function GanGameViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="GAN latent generator discriminator 애니메이션"
+        aria-label="GAN 잠재 벡터·생성기·판별기 애니메이션"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -69,7 +69,7 @@ export default function GanGameViz() {
         <svg
           viewBox="0 0 800 330"
           className="hidden h-auto w-full md:block"
-          aria-label="latent point가 generator를 지나 data distribution으로 이동하는 흐름"
+          aria-label="잠재점이 생성기를 지나 데이터 분포 쪽으로 이동하는 흐름"
         >
           <Box
             x={25}

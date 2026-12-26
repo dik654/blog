@@ -30,25 +30,25 @@ const SCENES = [
     label: "한 step",
     upto: 1,
     summary: `(1, 1) → (${POINTS[1][0].toFixed(1)}, ${POINTS[1][1].toFixed(1)})`,
-    note: "x는 xy를 줄이려고 −ηy만큼, y는 같은 xy를 키우려고 +ηx만큼 움직입니다. 둘 다 자기 목적에는 맞는 방향이지만, 한 쪽은 가로로 한 쪽은 세로로 밀어 합친 걸음은 원점(평형점)을 향하지 않고 옆으로 돕니다.",
+    note: "x는 xy를 줄이려고 −ηy만큼, y는 같은 xy를 키우려고 +ηx만큼 움직인다. 둘 다 자기 목적에는 맞는 방향이지만, 한쪽은 가로로 다른 쪽은 세로로 밀기 때문에 합친 걸음은 원점(평형점)을 향하지 않고 옆으로 돈다.",
   },
   {
     label: "8 step",
     upto: 8,
     summary: `거리 ${radius(0).toFixed(2)} → ${radius(8).toFixed(2)}`,
-    note: `매 step 방향이 약 ${TURN_DEG.toFixed(1)}°씩 돌아 8 step이면 약 ${(TURN_DEG * 8).toFixed(0)}° 돌았습니다. 점선 원은 출발 거리입니다. 원점에 가까워지지 않고 오히려 바깥으로 밀려납니다.`,
+    note: `매 step 방향이 약 ${TURN_DEG.toFixed(1)}°씩 돌아 8 step이면 약 ${(TURN_DEG * 8).toFixed(0)}° 돌았다. 점선 원은 출발 거리이다. 원점에 가까워지지 않고 오히려 바깥으로 밀려난다.`,
   },
   {
     label: "20 step",
     upto: 20,
     summary: `거리 ${radius(0).toFixed(2)} → ${radius(20).toFixed(2)}`,
-    note: `20 step이면 거의 한 바퀴(약 ${(TURN_DEG * 20).toFixed(0)}°)를 돌았고 원점까지 거리는 ${(radius(20) / radius(0)).toFixed(2)}배가 됐습니다. 각 player의 loss만 따로 보면 매번 올바른 방향으로 움직였는데도 함께 본 상태는 나선을 그립니다.`,
+    note: `20 step이면 거의 한 바퀴(약 ${(TURN_DEG * 20).toFixed(0)}°)를 돌았고 원점까지 거리는 ${(radius(20) / radius(0)).toFixed(2)}배가 됐다. 각 player의 loss만 따로 보면 매번 올바른 방향으로 움직였는데도 함께 본 상태는 나선을 그린다.`,
   },
   {
     label: "왜 바깥으로 가나",
     upto: 20,
     summary: `한 step마다 거리 ×√(1+η²) = ×${GROWTH.toFixed(3)}`,
-    note: `식을 그대로 제곱해 더하면 x²+y²이 매 step (1+η²)배가 됩니다. 이 고정 step·동시 갱신 모형에서는 η가 아무리 작아도 1보다 큰 배율이 곱해집니다. 본문 말대로 이것은 bilinear local model의 결과이고, TTUR 결론은 감소 step-size 같은 별도 조건 아래의 local 범위입니다.`,
+    note: `식을 그대로 제곱해 더하면 x²+y²이 매 step (1+η²)배가 된다. 이 고정 step·동시 갱신 모형에서는 η가 아무리 작아도 1보다 큰 배율이 곱해진다. 본문에서 말했듯 이것은 bilinear local model의 결과이고, TTUR 결론은 감소 step-size 같은 별도 조건 아래의 local 범위에 한정된다.`,
   },
 ] as const;
 
@@ -57,7 +57,7 @@ export default function BilinearSpiralViz() {
     <SceneShell
       eyebrow="bilinear game"
       title="두 player가 각자 옳게 움직여도 평형점을 돈다"
-      description="가로축이 min player x, 세로축이 max player y이고 가운데 원점이 평형점입니다. 목적 함수는 xy 하나이며, step size η=0.3과 출발점 (1, 1)은 그림을 위한 가정입니다."
+      description="가로축이 min player x, 세로축이 max player y이고 가운데 원점이 평형점이다. 목적 함수는 xy 하나이며, step size η=0.3과 출발점 (1, 1)은 그림을 위한 가정이다."
       ariaLabel="min x max y xy 게임에서 동시 고정 step 갱신이 그리는 바깥 나선"
       scenes={SCENES}
       render={(active) => {

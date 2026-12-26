@@ -14,10 +14,10 @@ const PICK_B = [0, 1, 4, 6, 8, 11, 13, 15, 17, 18, 20, 23, 25, 26, 29, 31] as co
 const summaries = (length: number) => (length - 32) / 16 + 1;
 
 const SCENES = [
-  { label: "① 압축 branch", summary: `block 32 · stride 16 → 요약 ${summaries(SEQ)}개`, query: SEQ, focus: 0, note: "길이 32 token 짜리 block 을 16 칸씩 밀며 겹치게 묶고, block 하나를 요약 하나로 줄입니다. Query 는 sequence 전체를 이 거친 요약으로 훑습니다." },
-  { label: "② 선택 branch", summary: "64-token block 중 16개 = 1,024 token", query: SEQ, focus: 1, note: "압축 단계의 attention score 로 64-token block 마다 중요도를 매기고 상위 16 개 block 안의 token 을 봅니다. 어느 block 이 뽑히는지는 그림용 가정입니다." },
-  { label: "③ Window branch", summary: `최근 ${WINDOW} token`, query: SEQ, focus: 2, note: "세 번째 branch 는 앞 절들의 sliding window 와 같은 모양으로, query 직전 512 token 을 그대로 봅니다." },
-  { label: "④ 다른 query", summary: `query 위치 2,560(가정) · 요약 ${summaries(2560)}개`, query: 2560, focus: 1, note: "Query 가 바뀌면 선택 branch 가 고르는 block 도 다시 정해지고 window 도 query 를 따라 옮겨 갑니다. 고정 패턴과 달리 mask 모양이 query 마다 다릅니다." },
+  { label: "① 압축 branch", summary: `block 32 · stride 16 → 요약 ${summaries(SEQ)}개`, query: SEQ, focus: 0, note: "길이 32 token짜리 block을 16칸씩 밀며 겹치게 묶고, block 하나를 요약 하나로 줄인다. query는 sequence 전체를 이 거친 요약으로 훑는다." },
+  { label: "② 선택 branch", summary: "64-token block 중 16개 = 1,024 token", query: SEQ, focus: 1, note: "압축 단계의 attention score로 64-token block마다 중요도를 매기고 상위 16개 block 안의 token을 본다. 어느 block이 뽑히는지는 그림용 가정이다." },
+  { label: "③ Window branch", summary: `최근 ${WINDOW} token`, query: SEQ, focus: 2, note: "세 번째 branch는 앞 절들의 sliding window와 같은 모양으로, query 직전 512 token을 그대로 본다." },
+  { label: "④ 다른 query", summary: `query 위치 2,560(가정) · 요약 ${summaries(2560)}개`, query: 2560, focus: 1, note: "query가 바뀌면 선택 branch가 고르는 block도 다시 정해지고 window도 query를 따라 옮겨 간다. 고정 패턴과 달리 mask 모양이 query마다 다르다." },
 ] as const;
 
 const VW = 360;
@@ -36,8 +36,8 @@ export default function NsaBranchesViz() {
   return (
     <SceneShell
       eyebrow="Native Sparse Attention · 세 branch"
-      title="NSA 는 같은 query 로 세 가지 다른 굵기의 범위를 함께 봅니다"
-      description="가로축은 sequence 위치이고 오른쪽 ▼ 가 query 입니다. 그림의 sequence 는 4,096 token 으로 잡았습니다(가정). 회색 점선 영역은 query 뒤의 아직 오지 않은 위치입니다."
+      title="NSA는 같은 query로 굵기가 다른 세 범위를 함께 본다"
+      description="가로축은 sequence 위치이고 오른쪽 ▼가 query이다. 그림의 sequence는 4,096 token으로 잡았다(가정). 회색 점선 영역은 query 뒤의 아직 오지 않은 위치이다."
       ariaLabel="NSA 의 압축, 선택, window branch 가 sequence 의 어느 부분을 보는지와 query 마다 선택이 달라지는 모습"
       scenes={SCENES}
       render={(active) => {

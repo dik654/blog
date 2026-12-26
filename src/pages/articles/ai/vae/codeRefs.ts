@@ -7,7 +7,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: vaeMainPy,
     lang: "python",
     highlight: [6, 49],
-    desc: "문제: reparameterization trick과 두 loss 항(reconstruction, KL)이 실제로 어떻게 구현되는지 확인해야 합니다.\n\n해결: 공식 PyTorch VAE 예제의 forward가 encode→reparameterize→decode 순서를, loss_function이 BCE+KLD를 정확히 article과 같은 식으로 계산합니다.",
+    desc: "문제: reparameterization trick과 두 loss 항(reconstruction, KL)이 실제로 어떻게 구현되는지 확인해야 한다.\n\n해결: 공식 PyTorch VAE 예제의 forward는 encode→reparameterize→decode 순서로 진행하고, loss_function은 BCE+KLD를 정확히 article과 같은 식으로 계산한다.",
     annotations: [
       { lines: [20, 25], color: "sky", note: "article의 z=μ+σ⊙ε — reparameterize()가 그대로 이 식" },
       { lines: [39, 40], color: "emerald", note: "article의 L_recon — 이진 x라 BCE(Bernoulli likelihood)" },

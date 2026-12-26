@@ -36,17 +36,17 @@ const RECT_PATH = toPath(() => 1);
 const HANN_PATH = toPath(hannWeight);
 
 const SCENES: { label: string; summary: string; note: string; rect: boolean; hann: boolean }[] = [
-  { label: "직사각 창", summary: "가운데 좁고 주변이 높음", rect: true, hann: false, note: "구간 밖을 0으로 만들기만 한 창입니다. 가운데 큰 봉우리가 main lobe, 주변 작은 봉우리들이 side lobe입니다. 한 진동의 값이 이 모양을 따라 여러 bin에 퍼져 보이는 것이 spectral leakage입니다." },
-  { label: "Hann 창", summary: "주변이 낮고 가운데 넓음", rect: false, hann: true, note: "양 끝의 비중을 줄이면 먼 쪽으로 새는 봉우리가 크게 낮아집니다. 대신 가운데 봉우리의 폭이 넓어집니다." },
-  { label: "겹쳐 보기", summary: "약한 성분 vs 가까운 두 진동", rect: true, hann: true, note: "가까운 두 진동을 구별하는 능력과 약한 성분을 보는 능력이 함께 달라집니다. 창을 바꿨다면 진폭 보정도 따로 확인합니다." },
+  { label: "직사각 창", summary: "가운데 좁고 주변이 높음", rect: true, hann: false, note: "구간 밖을 0으로 만들기만 한 창이다. 가운데 큰 봉우리가 main lobe, 주변 작은 봉우리들이 side lobe이며, 한 진동의 값이 이 모양을 따라 여러 bin에 퍼져 보이는 것이 spectral leakage이다." },
+  { label: "Hann 창", summary: "주변이 낮고 가운데 넓음", rect: false, hann: true, note: "양 끝의 비중을 줄이면 먼 쪽으로 새는 봉우리가 크게 낮아진다. 대신 가운데 봉우리의 폭이 넓어진다." },
+  { label: "겹쳐 보기", summary: "약한 성분 vs 가까운 두 진동", rect: true, hann: true, note: "가까운 두 진동을 구별하는 능력과 약한 성분을 보는 능력이 함께 달라진다. 창을 바꿨다면 진폭 보정도 따로 확인한다." },
 ];
 
 export default function WindowLobesViz() {
   return (
     <SceneShell
       eyebrow="main lobe와 side lobe"
-      title="Hann 창은 먼 쪽 봉우리를 낮추는 대신 가운데 봉우리를 넓힙니다"
-      description="길이 32(가정)의 두 창에서 스펙트럼 길이를 식대로 계산해 중심값 1로 맞췄습니다. 세로축은 눈금마다 10배씩 줄어드는 로그 눈금입니다."
+      title="Hann 창은 먼 쪽 봉우리를 낮추는 대신 가운데 봉우리를 넓힌다"
+      description="길이 32(가정)의 두 창에서 스펙트럼 길이를 식대로 계산해 중심값 1로 맞췄다. 세로축은 눈금마다 10배씩 줄어드는 로그 눈금이다."
       ariaLabel="직사각 창과 Hann 창의 스펙트럼 모양 비교"
       scenes={SCENES}
       render={(active) => {

@@ -10,9 +10,9 @@ const B: [number, number][] = [[10, 0], [-2, -2], [-2, 0], [-2, 2]];
 const LENGTH_LABEL = ["10", "√8", "2", "√8"];
 
 const SCENES: { label: string; summary: string; note: string; input: string[]; out: [number, number][] | null; outLabel: string[] }[] = [
-  { label: "입력 1, 2, 3, 4", summary: "출력 둘째 −2+2i · 넷째 −2−2i", input: ["1", "2", "3", "4"], out: A, outLabel: ["10", "−2+2i", "−2", "−2−2i"], note: "계수의 화살표 길이가 magnitude(진폭 크기), 방향이 phase(위상)입니다. 둘째와 넷째는 길이가 √8로 같고 방향만 다릅니다." },
-  { label: "입력 1, 4, 3, 2", summary: "출력 둘째 −2−2i · 넷째 −2+2i", input: ["1", "4", "3", "2"], out: B, outLabel: ["10", "−2−2i", "−2", "−2+2i"], note: "2와 4의 자리를 맞바꾸었습니다. 둘째와 넷째 화살표의 방향이 서로 뒤바뀌었고 길이는 그대로입니다." },
-  { label: "길이만 남기면", summary: "10, √8, 2, √8 → 입력은?", input: ["?", "?", "?", "?"], out: null, outLabel: ["방향 버림", "방향 버림", "방향 버림", "방향 버림"], note: "막대만 보면 두 입력을 구별할 수 없습니다. 제곱한 길이인 power 100, 8, 4, 8도 같습니다. 유용한 요약이어도 일반적인 입력 복원에는 충분하지 않습니다." },
+  { label: "입력 1, 2, 3, 4", summary: "출력 둘째 −2+2i · 넷째 −2−2i", input: ["1", "2", "3", "4"], out: A, outLabel: ["10", "−2+2i", "−2", "−2−2i"], note: "계수의 화살표 길이가 magnitude(진폭 크기)이고 방향이 phase(위상)이다. 둘째와 넷째는 길이가 √8로 같고 방향만 다르다." },
+  { label: "입력 1, 4, 3, 2", summary: "출력 둘째 −2−2i · 넷째 −2+2i", input: ["1", "4", "3", "2"], out: B, outLabel: ["10", "−2−2i", "−2", "−2+2i"], note: "2와 4의 자리를 맞바꾸었다. 둘째와 넷째 화살표의 방향이 서로 뒤바뀌었고 길이는 그대로이다." },
+  { label: "길이만 남기면", summary: "10, √8, 2, √8 → 입력은?", input: ["?", "?", "?", "?"], out: null, outLabel: ["방향 버림", "방향 버림", "방향 버림", "방향 버림"], note: "막대만 보면 두 입력을 구별할 수 없다. 제곱한 길이인 power 100, 8, 4, 8도 같다. 유용한 요약이어도 일반적인 입력 복원에는 충분하지 않다." },
 ];
 
 const COL = [50, 136, 222, 308];
@@ -26,8 +26,8 @@ export default function MagnitudePhaseViz() {
   return (
     <SceneShell
       eyebrow="크기와 위상"
-      title="막대 높이가 같아도 입력의 순서는 다를 수 있습니다"
-      description="위 칸은 입력, 가운데 원은 계수의 방향과 길이, 아래 막대는 길이만 남긴 값입니다."
+      title="막대 높이가 같아도 입력의 순서는 다를 수 있다"
+      description="위 칸은 입력, 가운데 원은 계수의 방향과 길이, 아래 막대는 길이만 남긴 값이다."
       ariaLabel="두 입력의 계수 방향과 같은 크기 막대 비교"
       scenes={SCENES}
       render={(active) => {

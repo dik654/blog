@@ -453,6 +453,10 @@
       "fingerprint": "202816fa2bd4b269",
       "score": 16
     },
+    "ai/motif-3-architecture": {
+      "fingerprint": "82247d027f583c3a",
+      "score": 8
+    },
     "ai/rlhf": {
       "fingerprint": "d534dbd03c634518",
       "score": 16

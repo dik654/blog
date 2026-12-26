@@ -18,27 +18,27 @@ const SCENES = [
   {
     label: "두 sample의 probability",
     summary: "p(x₁)=.8 · p(x₂)=.25",
-    note: "Model이 첫 observation에 .8, 둘째에 .25를 줬습니다. 막대 길이가 probability이고 오른쪽 끝이 1입니다.",
+    note: "Model이 첫 observation에 .8, 둘째에 .25를 줬다. 막대 길이가 probability이고 오른쪽 끝이 1이다.",
   },
   {
     label: "곱하면 likelihood",
     summary: ".8 × .25 = .2",
-    note: "두 sample을 독립으로 평가하므로 probability를 곱합니다. 곱한 값 .2는 두 값 어느 것보다도 작습니다.",
+    note: "두 sample을 독립으로 평가하므로 probability를 곱한다. 곱한 값 .2는 두 값 어느 것보다도 작다.",
   },
   {
     label: "log를 취하면 합",
     summary: "−0.223 + (−1.386) ≈ −1.609",
-    note: "log는 곱을 합으로 바꿉니다. 1보다 작은 probability의 log는 음수라서 ℓ도 음수입니다. 이 막대는 크기만 그리고 부호는 숫자로 적었습니다.",
+    note: "log는 곱을 합으로 바꾼다. 1보다 작은 probability의 log는 음수라서 ℓ도 음수이다. 이 막대는 크기만 그리고 부호는 숫자로 적었다.",
   },
   {
     label: "부호를 뒤집고 N으로 나누기",
     summary: "1.609 ÷ 2 ≈ .805",
-    note: "부호를 뒤집어 양수로 만들고 sample 수 N=2로 나누면 평균 NLL ≈ .805입니다. 작을수록 model이 관측에 높은 probability를 준 것입니다.",
+    note: "부호를 뒤집어 양수로 만들고 sample 수 N=2로 나누면 평균 NLL ≈ .805이다. 작을수록 model이 관측에 높은 probability를 준 것이다.",
   },
   {
     label: "같은 쌍을 반복하면 (가정)",
     summary: "L → 0 · NLL은 .805",
-    note: "같은 두 sample을 k번 반복했다고 가정하면 L은 0.2를 k번 곱해 금세 0에 가까워지지만, log 합은 −1.609씩 늘고 N으로 나눈 NLL은 그대로입니다. 같은 NLL만으로 image가 더 자연스러운지는 알 수 없습니다.",
+    note: "같은 두 sample을 k번 반복했다고 가정하면 L은 0.2를 k번 곱해 금세 0에 가까워지지만, log 합은 −1.609씩 늘고 N으로 나눈 NLL은 그대로이다. 같은 NLL만으로 image가 더 자연스러운지는 알 수 없다.",
   },
 ] as const;
 
@@ -103,7 +103,7 @@ function RepeatPanel() {
           </div>
         );
       })}
-      <p className="pt-1 text-[11px] text-muted-foreground">반복 횟수 k = 1, 5, 50은 보이려고 고른 값입니다(가정).</p>
+      <p className="pt-1 text-[11px] text-muted-foreground">반복 횟수 k = 1, 5, 50은 보이려고 고른 값이다(가정).</p>
     </div>
   );
 }
@@ -113,7 +113,7 @@ export default function LikelihoodToNllViz() {
     <SceneShell
       eyebrow="likelihood → NLL"
       title="두 probability가 평균 NLL .805가 되기까지"
-      description="아래 공식 해석의 두 sample(probability .8과 .25)을 공식 세 줄의 순서대로 계산합니다. 마지막 장면은 왜 곱 대신 log 합을 쓰는지 반복 가정으로 보여 줍니다."
+      description="아래 공식 해석의 두 sample(probability .8과 .25)을 공식 세 줄의 순서대로 계산한다. 마지막 장면은 왜 곱 대신 log 합을 쓰는지 반복 가정으로 보여 준다."
       ariaLabel="probability .8과 .25에서 likelihood .2, log-likelihood −1.609, 평균 NLL .805까지 계산하는 과정"
       scenes={SCENES}
       render={(active) => (
