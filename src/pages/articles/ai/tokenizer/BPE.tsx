@@ -22,6 +22,7 @@ export default function BPE() {
         idea={<>현재 corpus segmentation에서 이웃한 symbol pair의 발생 횟수를 모두 센 뒤 가장 많은 pair를 고른다. 병합하면 corpus 표현이 바뀌므로 다음 round의 count도 달라진다.</>}
         formula={String.raw`(a^*,b^*)=\arg\max_{(a,b)\in\mathcal P}\operatorname{count}_{\mathcal C}(a,b)`}
         annotatedFormula={String.raw`\underbrace{(a^*,b^*)}_{\text{새 token이 될 pair}}=\underbrace{\arg\max_{(a,b)\in\mathcal P}}_{\text{인접 pair 중 1등}}\underbrace{\operatorname{count}_{\mathcal C}(a,b)}_{\text{corpus 등장 횟수}}`}
+        mobileFormula={String.raw`\underbrace{(a^*,b^*)}_{\text{합칠 쌍}}=\underbrace{\arg\max_{(a,b)\in\mathcal P}}_{\text{최빈 쌍}}\underbrace{\operatorname{count}_{\mathcal C}(a,b)}_{\text{등장 횟수}}`}
         operations={[
           { expression: String.raw`(a^*,b^*)`, annotation: ["고른 pair는 새 symbol ab가 되어", "vocabulary에 항목 하나로 추가된다"] },
           { expression: String.raw`\arg\max_{(a,b)\in\mathcal P}`, annotation: ["현재 segmentation에서 실제로", "이웃한 pair 후보 가운데 1등을 고른다"] },

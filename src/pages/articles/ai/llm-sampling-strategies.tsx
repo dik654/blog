@@ -128,6 +128,7 @@ export default function LlmSamplingStrategiesArticle() {
           idea="확률이 큰 순서로 k개까지만 남기고 나머지를 0으로 만든 뒤, 남은 k개의 합이 1이 되도록 나눈다."
           formula={String.raw`V^{(k)}=\operatorname{top\text{-}k}_i(p_i),\qquad p'_i=\frac{p_i\,[i\in V^{(k)}]}{\sum_{j\in V^{(k)}}p_j}`}
           annotatedFormula={String.raw`V^{(k)}=\underbrace{\operatorname{top\text{-}k}_i(p_i)}_{\text{확률 상위 }k\text{개 index}},\qquad p'_i=\frac{\overbrace{p_i\,[i\in V^{(k)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(k)}}p_j}_{\text{남은 확률의 합으로 나눔}}}`}
+          mobileFormula={String.raw`\begin{gathered}V^{(k)}=\underbrace{\operatorname{top\text{-}k}_i(p_i)}_{\text{확률 상위 }k\text{개 번호}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(k)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(k)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
           operations={[
             { expression: String.raw`V^{(k)}=\operatorname{top\text{-}k}_i(p_i)`, annotation: ["확률이 큰 순서로 정렬해", "상위 k개 token의 index 집합을 고른다"] },
             { expression: String.raw`p_i\,[i\in V^{(k)}]`, annotation: ["집합 안의 token은 원래 확률을 두고", "집합 밖은 0으로 만든다"] },
@@ -183,6 +184,7 @@ export default function LlmSamplingStrategiesArticle() {
           idea="확률을 큰 순서로 누적하다가 합이 p를 넘는 순간까지의 token만 남기므로, 분포가 뾰족하면 적게, 평평하면 많이 남는다."
           formula={String.raw`V^{(p)}=\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\},\qquad p'_i=\frac{p_i\,[i\in V^{(p)}]}{\sum_{j\in V^{(p)}}p_j}`}
           annotatedFormula={String.raw`V^{(p)}=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\text{누적 확률이 }p\text{를 넘는 최소 상위 집합}},\qquad p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남은 확률의 합으로 나눔}}}`}
+          mobileFormula={String.raw`\begin{gathered}V^{(p)}=\underbrace{\min\Big\{S:\sum_{i\in S}p_i\ge p\Big\}}_{\text{확률순으로 합이 }p\text{ 이상인 최소 집합}}\\[17pt]p'_i=\frac{\overbrace{p_i\,[i\in V^{(p)}]}^{\text{집합 밖은 0}}}{\underbrace{\sum_{j\in V^{(p)}}p_j}_{\text{남긴 확률의 합}}}\end{gathered}`}
           operations={[
             { expression: String.raw`\sum_{i\in S}p_i\ge p`, annotation: ["확률을 큰 순서로 누적하다가", "합이 threshold p를 넘는 지점을 찾는다"] },
             { expression: String.raw`V^{(p)}=\min\{S:\dots\}`, annotation: ["그 지점까지의 token만 남긴 집합을", "V^(p)로 둔다(크기는 매 step 다르다)"] },

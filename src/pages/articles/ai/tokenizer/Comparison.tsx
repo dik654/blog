@@ -7,6 +7,7 @@ export default function Comparison(){return <section id="comparison" className="
             normalization, pre-tokenizer와 byte fallback이 실제 길이를 함께 결정한다.
           </p><p>서비스 traffic에서 한국어·영어·code·숫자·URL·emoji·오타를 층화 sampling한다. 비교할 때에는 같은 special-token·truncation 규칙으로 encode한다.</p><p>전체 평균만 보면 소수 언어와 긴 tail document의 손실이 가려진다. 따라서 domain별 p50/p95, fallback, 잘린 비율과 round-trip을 따로 본다.</p></div><ExplainedFormula question="Vocabulary를 키워 sequence를 줄일 때 model parameter는 얼마나 늘어날까?" idea={<>token ID마다 d차원 embedding row가 필요하다. input embedding과 output head weight를 공유하면 Vd, 공유하지 않으면 두 matrix가 필요해 약 2Vd parameter가 든다.</>} formula={String.raw`P_{\mathrm{vocab}}=\begin{cases}Vd&\text{tied}\\2Vd&\text{untied}\end{cases}`}
 annotatedFormula={String.raw`P_{\mathrm{vocab}}=\begin{cases}\underbrace{Vd}_{\text{embedding 하나로 공유}}&\text{tied}\\\underbrace{2Vd}_{\text{embedding+output head}}&\text{untied}\end{cases}`}
+mobileFormula={String.raw`P_{\mathrm{vocab}}=\begin{cases}\underbrace{Vd}_{\text{표 한 개}}&\text{가중치 공유}\\[6pt]\underbrace{2Vd}_{\text{표 두 개}}&\text{가중치 분리}\end{cases}`}
 operations={[
   { expression: String.raw`Vd`, annotation: ["token ID마다 d차원 embedding row 하나씩,","V개 row를 input embedding과 output head가","함께 쓰면 parameter는 Vd에서 끝난다."] },
   { expression: String.raw`2Vd`, annotation: ["output head를 따로 두면 V×d matrix가","하나 더 필요해 약 두 배가 된다.","vocabulary를 키울수록 이 memory가 먼저 는다"] },
