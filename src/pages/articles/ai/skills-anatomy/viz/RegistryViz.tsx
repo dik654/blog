@@ -11,8 +11,8 @@ export default function RegistryViz() {
   return (
     <VizFrame
       eyebrow="배포 형태"
-      title="작업 지식의 버전과 실제 동작의 연결을 따로 관리합니다"
-      description="Skill을 파일 경로로 제공할지, versioned bundle로 올릴지, MCP와 함께 Plugin으로 묶을지에 따라 배포 책임이 달라집니다."
+      title="작업 지식의 버전과 동작 연결은 따로 관리한다"
+      description="Skill을 파일 경로로 줄지, versioned bundle로 올릴지, MCP와 함께 Plugin으로 묶을지에 따라 배포 책임이 달라진다."
     >
       <div className="border-y border-border/70">
         <div className="hidden grid-cols-[5rem_minmax(0,1.5fr)_minmax(0,1fr)] gap-5 border-b border-border/70 py-3 text-[11px] font-bold text-muted-foreground md:grid">
@@ -30,7 +30,7 @@ export default function RegistryViz() {
         ))}
       </div>
       <p className="mt-5 border-l border-border pl-4 text-xs leading-5 text-muted-foreground">
-        Plugin은 Skill과 MCP 연결을 함께 배포할 수 있지만, Skill은 작업 순서를 맡고 MCP server는 실시간 데이터·인증·허용된 동작을 맡습니다.
+        Plugin이 Skill과 MCP 연결을 함께 배포하더라도 작업 순서는 Skill의 몫이고, 실시간 데이터·인증·허용된 동작은 MCP server의 몫이다.
       </p>
     </VizFrame>
   );

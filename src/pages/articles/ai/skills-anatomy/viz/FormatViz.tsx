@@ -1,7 +1,7 @@
 import VizFrame from "@/components/viz/VizFrame";
 
 const tree = [
-  ["SKILL.md", "필수", "name · description · workflow instructions", "항상, 선택된 뒤 전체"],
+  ["SKILL.md", "필수", "name · description · workflow instructions", "이름·설명은 선택 전, 선택된 뒤에는 항상 전체"],
   ["scripts/", "선택", "결정적 검사·외부 tooling", "필요할 때 실행"],
   ["references/", "선택", "긴 규약·API·domain 지식", "본문이 지시한 경우 읽기"],
   ["assets/", "선택", "template·fixture·resource", "산출물 생성 시 사용"],
@@ -12,8 +12,8 @@ export default function FormatViz() {
   return (
     <VizFrame
       eyebrow="폴더 구조"
-      title="필수 지침과 선택 자료를 역할별로 나눕니다"
-      description="지침·실행 코드·참고 규정·결과 양식이 따로 검토되고 필요한 순간에만 읽히도록 구성합니다."
+      title="필수 지침과 선택 자료는 역할별로 나눈다"
+      description="지침·실행 코드·참고 규정·결과 양식을 따로 검토하고, 필요한 순간에만 읽히게 짠다."
     >
       <div className="divide-y divide-border/70 border-y border-border/70">
         {tree.map(([path, requirement, role, load], index) => (

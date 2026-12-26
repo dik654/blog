@@ -14,7 +14,7 @@ const READ: ShortNode = { id: "read", label: "읽기 도구", role: "둘만 읽�
 export const CONTEXT_LOOKUP_SHORT: ShortExplainerSpec = {
   id: "context-just-in-time",
   tag: "3권 5장 · 식별자만 들기",
-  question: "검색이 파일 12개를 찾았을 때 창에는 무엇을 실을까?",
+  question: "파일 12개를 다 실을까?",
   scenes: [
     {
       label: "전문",

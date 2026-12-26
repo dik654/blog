@@ -11,8 +11,8 @@ export interface ShellScene {
 }
 
 /**
- * 이 글의 장면형 Viz 틀입니다. 그림도 모든 장면을 같은 칸에 겹쳐 두므로
- * 장면마다 그림 높이가 달라도 조작부가 움직이지 않습니다.
+ * 이 글의 장면형 Viz 틀. 모든 장면의 그림을 같은 칸에 겹쳐 두므로
+ * 장면마다 그림 높이가 달라도 조작부가 움직이지 않는다.
  */
 export default function SceneShell({
   eyebrow,

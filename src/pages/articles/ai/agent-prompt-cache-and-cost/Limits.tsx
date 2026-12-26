@@ -1,4 +1,6 @@
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CACHE_KNOBS_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -42,6 +44,7 @@ export default function Limits() {
     <>
       <section id="model-tiers" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 캐시 말고도 값을 정하는 손잡이: 모델 계층 섞기와 effort</h2>
+        <ShortExplainer spec={CACHE_KNOBS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             캐시는 같은 입력을 싸게 읽는 방법일 뿐, 입력 자체나 출력을 줄이는 방법은 따로 있다. 어느 모델이 어느 일을 맡는지, 모델이 얼마나 오래 생각하는지가 그 손잡이다.
@@ -155,13 +158,13 @@ export default function Limits() {
             도구 하나를 21번째 요청 직전에 뺐다면 이 요청의 입력 환산 값은 얼마이고 적중했을 때와 몇 배 차이일까? (답: 5절 계산 장부와 같은 40,567.5 대 4,970.4)
           </p>
           <p className="leading-7">
-            모든 턴 간격이 3분이라면 5분 수명과 1시간 수명 중 어느 쪽의 40턴 합계가 작을까? (답: 5분 수명 196,913.1 대 1시간 수명 242,628.6, 4절과 5절)
+            모든 턴 간격이 3분이라면 5분 수명과 1시간 수명 중 어느 쪽의 40턴 합계가 작을까? (답: 5분 수명 196,913.1 대 1시간 수명 242,628.6, 3절과 5절)
           </p>
           <p className="leading-7">
             같은 앞부분을 두 번만 보내고 끝나는 작업에서 1시간 수명은 이득일까? (답: 한 번 읽기는 2.1 대 2로 손해, 4절)
           </p>
           <p className="leading-7">
-            지시에 현재 시각을 넣어 모든 요청에서 954 token 안의 글이 달라진다면 40턴 합계는 얼마이고 캐시 없는 값과 어떻게 다를까? (답: 1.25 × 1,268,160 = 1,585,200으로 25% 비쌈, 6절과 5절)
+            지시에 현재 시각을 넣어 모든 요청에서 지시 글이 달라진다면 40턴 합계는 얼마이고 캐시 없는 값과 어떻게 다를까? 954 token 가운데 앞의 도구 정의는 600, 지시와 안내는 354이고, 도구 정의 끝에 표시를 하나 두었다고 하자. (답: 2~40번째 요청은 600을 읽고 나머지를 쓰므로 첫 요청의 쓰기 3,067.5, 39번 읽은 23,400 token의 환산 2,340, 나머지 1,242,306 token을 쓴 1,552,882.5를 더해 1,558,290으로 약 23% 비싸다. 모델의 최소 길이가 600보다 길면 도구 정의도 적중하지 않아 1,585,200으로 25% 비싸다, 5절·6절·7절)
           </p>
         </div>
       </section>

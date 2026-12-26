@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
 
 const STEPS = [
-  { key: "protocol", label: "연결", detail: "Host·client·server의 책임과 요청 규칙을 나눕니다.", href: "/cs/ai/mcp-protocol#overview" },
-  { key: "primitives", label: "기능", detail: "Tool·Resource·Prompt와 결과 상태를 구분합니다.", href: "/cs/ai/mcp-primitives#overview" },
-  { key: "transport", label: "운반", detail: "같은 메시지가 stdio와 HTTP를 지나는 방식을 봅니다.", href: "/cs/ai/mcp-transports#overview" },
-  { key: "operations", label: "실행", detail: "권한·중복 방지·실행 영수증으로 끝을 확인합니다.", href: "/cs/ai/mcp-server-operations#overview" },
+  { key: "protocol", label: "연결", detail: "Host·client·server의 책임과 요청 규칙을 나눈다.", href: "/cs/ai/mcp-protocol#overview" },
+  { key: "primitives", label: "기능", detail: "Tool·Resource·Prompt와 결과 상태를 구분한다.", href: "/cs/ai/mcp-primitives#overview" },
+  { key: "transport", label: "운반", detail: "같은 메시지가 stdio와 HTTP를 지나는 방식을 본다.", href: "/cs/ai/mcp-transports#overview" },
+  { key: "operations", label: "실행", detail: "권한·중복 방지·실행 영수증으로 끝을 확인한다.", href: "/cs/ai/mcp-server-operations#overview" },
 ] as const;
 
 export type McpRequestPathArticle = (typeof STEPS)[number]["key"];
 const INDEX: Record<McpRequestPathArticle, number> = { protocol: 0, primitives: 1, transport: 2, operations: 3 };
 const QUESTIONS: Record<McpRequestPathArticle, string> = {
-  protocol: "AI가 외부 기능을 쓰는 동안 누가 판단하고, 전달하고, 실행합니까?",
-  primitives: "티켓을 만드는 Tool은 읽을 자료와 재사용 Prompt와 무엇이 다릅니까?",
-  transport: "같은 tools/call 메시지는 로컬 pipe와 원격 HTTP에서 어떻게 이동합니까?",
-  operations: "응답이 끊겨도 티켓을 중복 생성하지 않고 실제 결과를 어떻게 확인합니까?",
+  protocol: "AI가 외부 기능을 쓰는 동안 누가 판단하고, 전달하고, 실행할까?",
+  primitives: "티켓을 만드는 Tool은 읽을 자료와 재사용 Prompt와 무엇이 다를까?",
+  transport: "같은 tools/call 메시지는 로컬 pipe와 원격 HTTP에서 어떻게 이동할까?",
+  operations: "응답이 끊겨도 티켓을 중복 생성하지 않고 실제 결과를 어떻게 확인할까?",
 };
 const FINDINGS: Record<McpRequestPathArticle, string> = {
-  protocol: "MCP는 Host·client·server 사이의 메시지 계약입니다. 사용자 승인과 서버 권한, 실제 업무 효과는 각 소유자가 따로 판정합니다.",
-  primitives: "Tool은 모델이 실행을 제안하는 동작이고 Resource는 URI로 읽는 자료, Prompt는 사용자가 고르는 메시지 틀입니다. Schema 검사는 권한 검사가 아닙니다.",
-  transport: "Transport는 JSON-RPC 메시지의 framing·전달·취소 신호를 정합니다. stdio와 HTTP가 달라도 메시지 의미와 외부 효과의 완료 여부는 별도입니다.",
-  operations: "쓰기 요청은 현재 권한을 다시 검사하고 안정된 작업 식별자와 실행 영수증을 남겨야 합니다. Timeout은 실패가 아니라 결과 미확인 상태일 수 있습니다.",
+  protocol: "MCP는 Host·client·server 사이의 메시지 계약이다. 사용자 승인과 서버 권한, 실제 업무 효과는 각 소유자가 따로 판정한다.",
+  primitives: "Tool은 모델이 실행을 제안하는 동작이고 Resource는 URI로 읽는 자료, Prompt는 사용자가 고르는 메시지 틀이다. Schema 검사는 권한 검사가 아니다.",
+  transport: "Transport는 JSON-RPC 메시지의 framing·전달·취소 신호를 정한다. stdio와 HTTP가 달라도 메시지 의미와 외부 효과의 완료 여부는 별도 문제다.",
+  operations: "쓰기 요청은 현재 권한을 다시 검사하고 안정된 작업 식별자와 실행 영수증을 남겨야 한다. Timeout은 실패가 아니라 결과 미확인 상태일 수 있다.",
 };
 
 export function McpRequestPathLocator({ current }: { current: McpRequestPathArticle }) {

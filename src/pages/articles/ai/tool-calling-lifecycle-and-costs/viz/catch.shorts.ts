@@ -17,7 +17,7 @@ const ERR: ShortNode = { id: "err", label: "오류 결과", role: "고칠 방법
 export const TOOL_CATCH_SHORT: ShortExplainerSpec = {
   id: "tool-call-catch-places",
   tag: "2장 · 틀린 호출",
-  question: "틀린 호출 세 가지는 각각 어디서 잡힐까?",
+  question: "틀린 호출은 어디서 잡힐까?",
   scenes: [
     {
       label: "호출",

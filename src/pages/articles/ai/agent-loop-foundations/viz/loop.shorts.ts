@@ -21,7 +21,7 @@ const E_CH = { from: "code", to: "hist", label: "붙임" } as const;
 export const LOOP_SHORT: ShortExplainerSpec = {
   id: "agent-loop-first-run",
   tag: "에이전트 루프 · 첫 실행",
-  question: "도구 하나를 쥐여 준 모델은 어떻게 끝까지 일을 할까?",
+  question: "모델은 어떻게 끝까지 하나?",
   scenes: [
     {
       label: "요청",

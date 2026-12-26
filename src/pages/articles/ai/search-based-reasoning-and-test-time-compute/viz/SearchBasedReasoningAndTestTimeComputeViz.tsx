@@ -4,11 +4,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["문제·예산", "병렬 후보", "중간 가지치기", "피드백 수정", "선택 기준"] as const;
 const NOTES = [
-  "숫자 4·7·8·8로 24를 만드는 문제와 생성 8회 예산을 고정합니다. 추가 연산은 아직 답도, 전략도 아닙니다.",
-  "Best-of-8은 최종 답 여덟 개를 서로 독립적으로 만든 뒤 verifier가 최고 점수 하나를 고릅니다. 후보끼리는 중간 정보를 나누지 않습니다.",
-  "Tree search는 중간식의 점수를 보고 낮은 가지를 일찍 버립니다. 같은 8회라도 다음 생성을 유망한 상태에 집중할 수 있습니다.",
-  "Revision은 앞선 답을 다음 입력에 넣어 고칩니다. 다만 ‘틀렸다’는 외부 신호 없이 모델의 자기평가만 따르면 맞던 답도 뒤집힐 수 있습니다.",
-  "문제 난도·예산·verifier가 볼 수 있는 범위를 먼저 확인합니다. 생성 횟수만 비교하면 어느 전략이 왜 이겼는지 설명할 수 없습니다.",
+  "숫자 4·7·8·8로 24를 만드는 문제와 생성 8회 예산을 고정한다. 추가 연산은 아직 답도, 전략도 아니다.",
+  "Best-of-8은 최종 답 여덟 개를 서로 독립적으로 만든 뒤 verifier가 최고 점수 하나를 고른다. 후보끼리는 중간 정보를 나누지 않는다.",
+  "Tree search는 중간식의 점수를 보고 낮은 가지를 일찍 버린다. 같은 8회라도 다음 생성을 유망한 상태에 집중할 수 있다.",
+  "Revision은 앞선 답을 다음 입력에 넣어 고친다. 다만 ‘틀렸다’는 외부 신호 없이 모델의 자기평가만 따르면 맞던 답도 뒤집힐 수 있다.",
+  "문제 난도·예산·verifier가 볼 수 있는 범위를 먼저 확인한다. 생성 횟수만 비교해서는 어느 전략이 왜 이겼는지 설명할 수 없다.",
 ] as const;
 
 function Arrow({ x1, y1, x2, y2, dashed = false }: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }) {
@@ -41,7 +41,7 @@ function RevisionScene() {
 }
 
 function DecisionScene() {
-  return <svg viewBox="0 0 360 205" className="mx-auto h-[12.5rem] w-auto max-w-full" role="img" aria-label="검증 신호에 따라 탐색 전략을 고르는 기준"><Defs /><text x="180" y="20" textAnchor="middle" className="fill-foreground text-[11px] font-black">verifier는 언제 판단할 수 있습니까?</text><path d="M180 32V57M180 57H67V78M180 57V78M180 57H293V78" fill="none" className="stroke-muted-foreground" /><Label x={21} y={78} title="최종 답만" detail="Best-of-N" /><Label x={134} y={78} title="중간 상태도" detail="Tree search" active /><Label x={247} y={78} title="오류 피드백" detail="Revision" /><text x="67" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">병렬 후보 뒤 선택</text><text x="180" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">일찍 가지치기</text><text x="293" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">앞 답을 고쳐 재사용</text><path d="M45 166H315" className="stroke-border" /><text x="180" y="188" textAnchor="middle" className="fill-foreground text-[9px] font-bold">같은 문제 · 같은 예산 · 같은 verifier로 비교해야 합니다</text></svg>;
+  return <svg viewBox="0 0 360 205" className="mx-auto h-[12.5rem] w-auto max-w-full" role="img" aria-label="검증 신호에 따라 탐색 전략을 고르는 기준"><Defs /><text x="180" y="20" textAnchor="middle" className="fill-foreground text-[11px] font-black">verifier는 언제 판단할 수 있을까?</text><path d="M180 32V57M180 57H67V78M180 57V78M180 57H293V78" fill="none" className="stroke-muted-foreground" /><Label x={21} y={78} title="최종 답만" detail="Best-of-N" /><Label x={134} y={78} title="중간 상태도" detail="Tree search" active /><Label x={247} y={78} title="오류 피드백" detail="Revision" /><text x="67" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">병렬 후보 뒤 선택</text><text x="180" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">일찍 가지치기</text><text x="293" y="145" textAnchor="middle" className="fill-muted-foreground text-[8px]">앞 답을 고쳐 재사용</text><path d="M45 166H315" className="stroke-border" /><text x="180" y="188" textAnchor="middle" className="fill-foreground text-[9px] font-bold">같은 문제 · 같은 예산 · 같은 verifier로 비교해야 한다</text></svg>;
 }
 
 const DRAWINGS = [BudgetScene, ParallelScene, TreeScene, RevisionScene, DecisionScene] as const;
@@ -49,7 +49,7 @@ const DRAWINGS = [BudgetScene, ParallelScene, TreeScene, RevisionScene, Decision
 export default function SearchBasedReasoningAndTestTimeComputeViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   const Drawing = DRAWINGS[scenes.active];
-  return <VizFrame eyebrow="한 문제 · 생성 예산 8회" title="후보를 언제 평가하느냐가 탐색 경로를 바꿉니다" description="4·7·8·8로 24를 만드는 같은 문제를 병렬 생성·중간 가지치기·수정으로 비교합니다." note="문제와 수치는 메커니즘을 설명하기 위한 예시입니다. 논문 성능 수치는 아래 원문 근거에 따로 귀속합니다.">
+  return <VizFrame eyebrow="한 문제 · 생성 예산 8회" title="후보를 언제 평가하느냐가 탐색 경로를 바꾼다" description="4·7·8·8로 24를 만드는 같은 문제를 병렬 생성·중간 가지치기·수정으로 비교한다." note="문제와 수치는 메커니즘을 설명하기 위한 예시다. 논문 성능 수치는 아래 원문 근거에 따로 귀속한다.">
     <div id={scenes.playbackId} data-viz-canvas data-viz-scene="search-budget-strategy-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="같은 생성 예산을 병렬 후보와 중간 가지치기와 피드백 수정에 배분하는 과정" onKeyDown={scenes.onKeyDown} className="flex h-[min(33rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div data-viz-live-only className="flex min-h-0 flex-1 flex-col justify-center"><p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p><h4 className="mt-2 break-keep text-lg font-bold">{SCENES[scenes.active]}</h4><div className="mt-3 border-y border-border py-3"><Drawing /></div><p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[scenes.active]}</p></div>
       <AnimatedSceneControls {...scenes} labels={SCENES} />

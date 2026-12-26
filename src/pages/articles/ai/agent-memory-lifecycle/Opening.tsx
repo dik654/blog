@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MEMORY_LAYERS_SHORT } from "./viz/layers.shorts";
+import { MEMORY_MEMO_SHORT } from "./viz/memo.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 어제 알아낸 것을 오늘 새 세션은 모른다</h2>
+        <ShortExplainer spec={MEMORY_LAYERS_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             실패한 테스트 하나를 고쳐 달라는 일을 어제 에이전트가 끝냈다고 해 보자(설명용으로 구성한 가정 사례이다). 고치는 데 8턴이 걸렸는데, 그 대부분은 이 저장소는 테스트 전에 DB를 띄워야 한다는 사실을 알아내는 데 쓰였다.
@@ -23,10 +25,9 @@ export default function Opening() {
             이유는 <Link to="/cs/ai/agent-loop-foundations#request-trace">1장</Link>에서 본 구조에 있다. 모델은 호출 사이에 기억이 없어서 내 코드가 보내는 기록이 곧 모델이 아는 전부이고, 세션이 끝나면 그 기록을 담던 창도 함께 사라진다.
           </p>
           <p className="leading-7">
-            그렇다면 내일의 세션은 오늘 배운 것을 어떻게 알 수 있을까. 무엇을 적어 두고 무엇을 매번 창에 실어야 하는지가 이 장의 질문이다. 먼저 그림으로 전체 흐름을 보고, 이어서 숫자로 확인해 보자.
+            그렇다면 내일의 세션은 오늘 배운 것을 어떻게 알 수 있을까. 무엇을 적어 두고 무엇을 매번 창에 실어야 하는지가 이 장의 질문이다. 위 그림으로 전체 흐름을 먼저 보고, 이어서 숫자로 확인해 보자.
           </p>
         </div>
-        <ShortExplainer spec={MEMORY_LAYERS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그림에서 먼저 볼 것은 한 줄짜리 메모가 싸게 적히지만 그것을 매번 전부 실으면 창이 메모로 채워진다는 점이다. 그래서 창에는 작은 색인만 싣고 본문은 필요할 때 읽는다.
@@ -43,6 +44,7 @@ export default function Opening() {
 
       <section id="memo" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 메모 파일 한 줄이면 같은 실패를 한 번 덜 겪는다</h2>
+        <ShortExplainer spec={MEMORY_MEMO_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             가장 단순한 해법은 알아낸 것을 파일에 적어 두고 다음 세션이 그 파일을 읽게 하는 것이다. 어제 세션이 끝나기 전에 한 줄을 적었다고 하자. 테스트 전에 DB 컨테이너를 먼저 띄우고, 띄운 뒤에야 테스트를 돌린다는 내용이다.

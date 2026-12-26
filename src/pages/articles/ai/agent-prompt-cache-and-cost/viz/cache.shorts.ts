@@ -23,7 +23,7 @@ const PREFIX = (role: string, tone: ShortNode["tone"] = "store"): ShortNode => (
 export const CACHE_SHORT: ShortExplainerSpec = {
   id: "prompt-cache-in-loop",
   tag: "6장 · 프롬프트 캐시",
-  question: "40턴 동안 같은 앞부분을 다시 낼 때, 캐시는 무엇을 줄이고 무엇에 깨질까?",
+  question: "캐시는 무엇에 깨질까?",
   scenes: [
     {
       label: "되풀이",

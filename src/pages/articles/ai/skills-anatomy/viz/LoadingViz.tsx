@@ -12,8 +12,8 @@ export default function LoadingViz() {
   return (
     <VizFrame
       eyebrow="필요한 만큼 펼치기"
-      title="짧은 후보 정보에서 전체 지침과 필요한 자료로 확장합니다"
-      description="CI 수정 요청에 필요한 자료만 차례로 읽으며, 설치된 모든 파일을 한 번에 context에 넣지 않습니다."
+      title="짧은 후보 정보에서 전체 지침, 다시 필요한 자료로"
+      description="CI 수정 요청에 필요한 자료만 차례로 읽고, 설치된 파일을 한꺼번에 context에 넣지 않는다."
     >
       <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {flow.map(([name, input, output], index) => (

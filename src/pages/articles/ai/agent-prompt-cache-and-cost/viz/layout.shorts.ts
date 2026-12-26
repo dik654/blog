@@ -20,7 +20,7 @@ const DOWN = [
 export const CACHE_LAYOUT_SHORT: ShortExplainerSpec = {
   id: "cache-layout-order",
   tag: "6장 · 캐시를 깨는 자리",
-  question: "무엇을 바꾸면 앞부분에서 어디까지 잃을까?",
+  question: "바꾸면 어디까지 잃나?",
   scenes: [
     {
       label: "순서",

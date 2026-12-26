@@ -21,7 +21,7 @@ export function SkillWorkflowLocator() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
-          <p className="mt-3 break-keep text-base font-bold leading-7">요청과 맞는 Skill은 어떻게 발견되고, 실제 도구와 권한을 바꾸지 않은 채 작업 절차를 실행합니까?</p>
+          <p className="mt-3 break-keep text-base font-bold leading-7">요청과 맞는 Skill은 어떻게 발견되고, 실제 도구와 권한을 바꾸지 않은 채 작업 절차를 실행할까?</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
           <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
@@ -46,7 +46,7 @@ export function SkillWorkflowMapReturn() {
   return (
     <aside id="skill-workflow-map-return" className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 에이전트 확장 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
-      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">Skill은 요청과 맞는 작업 지식을 단계적으로 펼칩니다. 실제 데이터와 동작은 Tool·MCP가 제공하고, 권한과 승인은 실행 환경이 계속 판정하며, 결과 합격은 별도 검증이 맡습니다.</p>
+      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">Skill은 요청과 맞는 작업 지식을 단계적으로 펼친다. 실제 데이터와 동작은 Tool·MCP가 제공하고, 권한과 승인은 실행 환경이 계속 판정하며, 결과 합격은 별도 검증의 몫이다.</p>
       <Link to="/cs/ai/agent-frameworks#overview" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">다음 주제 · 반복 실행을 framework가 맡는 경우 →</Link>
     </aside>
   );

@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
 
 const STEPS = [
-  { key: "scope", label: "범위", detail: "에이전트가 스스로 고를 수 있는 대상과 효과를 먼저 제한합니다.", href: "/cs/ai/agent-control-boundaries#overview" },
-  { key: "guard", label: "검사", detail: "요청·응답·도구 호출을 각 상태가 생긴 자리에서 다시 검사합니다.", href: "/cs/ai/llm-guardrails-and-output-validation#overview" },
-  { key: "threat", label: "위협", detail: "신뢰하지 않는 지시와 오염된 데이터가 들어오는 경로를 구분합니다.", href: "/cs/ai/prompt-injection-poisoning-and-data-protection#injection-vectors" },
-  { key: "isolate", label: "격리", detail: "검사를 우회해도 프로세스와 장치에 미치는 영향을 좁게 가둡니다.", href: "/cs/ai/agent-sandbox-security#overview" },
+  { key: "scope", label: "범위", detail: "에이전트가 스스로 고를 수 있는 대상과 효과를 먼저 제한한다.", href: "/cs/ai/agent-control-boundaries#overview" },
+  { key: "guard", label: "검사", detail: "요청·응답·도구 호출을 각 상태가 생긴 자리에서 다시 검사한다.", href: "/cs/ai/llm-guardrails-and-output-validation#overview" },
+  { key: "threat", label: "위협", detail: "신뢰하지 않는 지시와 오염된 데이터가 들어오는 경로를 구분한다.", href: "/cs/ai/prompt-injection-poisoning-and-data-protection#injection-vectors" },
+  { key: "isolate", label: "격리", detail: "검사를 우회해도 프로세스와 장치에 미치는 영향을 좁게 가둔다.", href: "/cs/ai/agent-sandbox-security#overview" },
 ] as const;
 
 export type AgentSafetyPathArticle = (typeof STEPS)[number]["key"];
 const INDEX: Record<AgentSafetyPathArticle, number> = { scope: 0, guard: 1, threat: 2, isolate: 3 };
 const QUESTIONS: Record<AgentSafetyPathArticle, string> = {
-  scope: "에이전트가 잘못 판단해도 바꿀 수 없는 범위를 어디에 둡니까?",
-  guard: "입력이 안전해 보여도 응답과 실제 실행을 어디서 다시 검사합니까?",
-  threat: "사용자·문서·도구 결과에 섞인 지시를 어떻게 서로 다른 신뢰 수준으로 다룹니까?",
-  isolate: "정책 검사를 우회한 코드가 호스트와 다른 작업에 미치는 영향을 어떻게 제한합니까?",
+  scope: "에이전트가 잘못 판단해도 바꿀 수 없는 범위를 어디에 둘까?",
+  guard: "입력이 안전해 보여도 응답과 실제 실행을 어디서 다시 검사해야 할까?",
+  threat: "사용자·문서·도구 결과에 섞인 지시를 어떻게 서로 다른 신뢰 수준으로 다룰까?",
+  isolate: "정책 검사를 우회한 코드가 호스트와 다른 작업에 미치는 영향을 어떻게 제한할까?",
 };
 const FINDINGS: Record<AgentSafetyPathArticle, string> = {
-  scope: "탐색 범위와 실행 권한은 다릅니다. 잘 찾았다는 사실만으로 더 넓은 효과를 허용하지 않습니다.",
-  guard: "입력 허용은 전체 요청의 승인이 아닙니다. 새로 생긴 응답과 도구 호출을 각각 검사하고, 최종 외부 효과는 실행 범위와 영수증으로 다시 확인해야 합니다.",
-  threat: "지시는 사용자 입력뿐 아니라 검색 문서와 도구 결과에서도 들어옵니다. 출처의 신뢰 수준과 실행 권한을 분리해야 피해 범위를 줄일 수 있습니다.",
-  isolate: "필터가 모든 공격을 막는다고 가정하지 않습니다. syscall·파일·네트워크·GPU 경계를 별도로 제한해야 우회 뒤의 영향을 가둘 수 있습니다.",
+  scope: "탐색 범위와 실행 권한은 다르다. 잘 찾았다는 사실만으로 더 넓은 효과를 허용하지는 않는다.",
+  guard: "입력을 허용했다고 전체 요청을 승인한 것은 아니다. 새로 생긴 응답과 도구 호출을 각각 검사하고, 최종 외부 효과는 실행 범위와 영수증으로 다시 확인해야 한다.",
+  threat: "지시는 사용자 입력뿐 아니라 검색 문서와 도구 결과에서도 들어온다. 피해 범위를 줄이려면 출처의 신뢰 수준과 실행 권한을 분리해야 한다.",
+  isolate: "필터가 모든 공격을 막는다고 가정하지 않는다. syscall·파일·네트워크·GPU 경계를 별도로 제한해야 우회 뒤의 영향을 가둘 수 있기 때문이다.",
 };
 
 export function AgentSafetyPathLocator({ current }: { current: AgentSafetyPathArticle }) {

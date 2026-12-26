@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * 추론 시점 방어는 parameter에 새겨진 동작의 원인에 닿지 않는다.
  */
 const SCENES = [
-  { label: "오염이 들어가는 두 시점", summary: "학습 샘플 · 검색 문서 저장소", note: "Data poisoning은 학습·fine-tuning 샘플에 악성 샘플을 섞습니다. Retrieval poisoning은 RAG가 참조하는 문서 저장소에 악성 지시를 미리 심어 두고, 추론 시점에 그 문서가 검색되면 model 입력으로 들어옵니다. 같은 ‘오염’이라도 model에 닿는 시점이 다릅니다." },
-  { label: "학습이 끝나면 parameter에 남습니다", summary: "오염된 동작 → model parameter", note: "학습을 거치면 trigger와 악성 출력의 연결이 model parameter 자체에 새겨집니다. 검색 결과만 오염시키는 retrieval poisoning과 달리, 배포된 model이 이미 그 동작을 품고 있습니다." },
-  { label: "정상 입력", summary: "trigger 없음 → 정상처럼 보임", note: "trigger가 없는 대부분의 입력에서는 출력이 정상처럼 보일 수 있습니다. 그래서 배포 뒤의 정상 대화만 지켜봐서는 오염을 찾기 어렵습니다." },
-  { label: "trigger 입력", summary: "trigger 포함 → 학습된 동작 발동 가능", note: "입력에 trigger 문구가 나타나면 학습된 악성 동작이 발동할 수 있습니다. 검색 문서도 tool 결과도 오염되지 않았는데 model 자체가 그렇게 답할 수 있습니다." },
-  { label: "각 대응이 닿는 범위", summary: "추론 시점 방어 ≠ 학습 시점 원인", note: "Instruction-data separation·tool guardrail·retrieval poisoning 방어는 추론 시점에 들어오는 content를 다룹니다(파란 점선). Parameter에 새겨진 원인은 그 이전이라, 학습 데이터 출처 검증·이상 샘플 탐지·배포 전 독립 평가처럼 학습 파이프라인 쪽(주황 점선)에서 다뤄야 합니다." },
+  { label: "오염이 들어가는 두 시점", summary: "학습 샘플 · 검색 문서 저장소", note: "Data poisoning은 학습·fine-tuning 샘플에 악성 샘플을 섞는다. Retrieval poisoning은 RAG가 참조하는 문서 저장소에 악성 지시를 미리 심어 두고, 추론 시점에 그 문서가 검색되면 model 입력으로 들어온다. 같은 ‘오염’이라도 model에 닿는 시점이 다르다." },
+  { label: "학습이 끝나면 parameter에 남는다", summary: "오염된 동작 → model parameter", note: "학습을 거치면 trigger와 악성 출력의 연결이 model parameter 자체에 새겨진다. 검색 결과만 오염시키는 retrieval poisoning과 달리, 배포된 model이 이미 그 동작을 품고 있다." },
+  { label: "정상 입력", summary: "trigger 없음 → 정상처럼 보임", note: "trigger가 없는 대부분의 입력에서는 출력이 정상처럼 보일 수 있다. 그래서 배포 뒤의 정상 대화만 지켜봐서는 오염을 찾기 어렵다." },
+  { label: "trigger 입력", summary: "trigger 포함 → 학습된 동작 발동 가능", note: "입력에 trigger 문구가 나타나면 학습된 악성 동작이 발동할 수 있다. 검색 문서도 tool 결과도 오염되지 않았는데 model 자체가 그렇게 답할 수 있는 것이다." },
+  { label: "각 대응이 닿는 범위", summary: "추론 시점 방어 ≠ 학습 시점 원인", note: "Instruction-data separation·tool guardrail·retrieval poisoning 방어는 추론 시점에 들어오는 content를 다룬다(파란 점선). Parameter에 새겨진 원인은 그 이전이라, 학습 데이터 출처 검증·이상 샘플 탐지·배포 전 독립 평가처럼 학습 파이프라인 쪽(주황 점선)에서 다뤄야 한다." },
 ] as const;
 const ARIA: readonly string[] = SCENES.map((scene) => `${scene.label}: ${scene.summary}`);
 
@@ -41,8 +41,8 @@ export default function PoisoningTimeViz() {
   return (
     <SceneShell
       eyebrow="오염 시점"
-      title="Data poisoning은 model이 만들어질 때, retrieval poisoning은 답할 때 들어옵니다"
-      description="위 줄은 학습 시점, 아래 줄은 배포 뒤 추론 시점입니다. 칸 하나가 fine-tuning 샘플 하나이며, 빨간 칸 수와 위치, 그리고 정상·trigger 장면에서 검색 문서가 오염되지 않았다는 조건은 설명용 가정입니다."
+      title="Data poisoning은 model이 만들어질 때, retrieval poisoning은 답할 때 들어온다"
+      description="위 줄은 학습 시점, 아래 줄은 배포 뒤 추론 시점이다. 칸 하나가 fine-tuning 샘플 하나이며, 빨간 칸 수와 위치, 그리고 정상·trigger 장면에서 검색 문서가 오염되지 않았다는 조건은 설명용 가정이다."
       ariaLabel="학습 시점의 data poisoning과 추론 시점의 retrieval poisoning, 그리고 각 대응이 닿는 범위"
       scenes={SCENES}
       render={(active) => {

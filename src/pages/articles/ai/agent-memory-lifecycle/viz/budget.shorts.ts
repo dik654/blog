@@ -14,7 +14,7 @@ const INDEX = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ 
 export const MEMORY_BUDGET_SHORT: ShortExplainerSpec = {
   id: "memory-injection-budget",
   tag: "8장 · 매 세션에 싣는 양",
-  question: "메모가 300개가 되면 새 세션이 시작할 때 얼마를 실을까?",
+  question: "메모 300개면 얼마를 실을까?",
   scenes: [
     {
       label: "전부",

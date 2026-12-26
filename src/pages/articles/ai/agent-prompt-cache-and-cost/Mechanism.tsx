@@ -1,4 +1,6 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CACHE_BREAKEVEN_SHORT, CACHE_LIFETIME_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -9,6 +11,7 @@ export default function Mechanism() {
     <>
       <section id="breakeven" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 5분 수명은 한 번만 읽혀도 이득이고, 1시간 수명은 두 번이 필요하다</h2>
+        <ShortExplainer spec={CACHE_BREAKEVEN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             캐시는 쓸 때 더 내고 읽을 때 덜 낸다. 그렇다면 한 번 쓴 앞부분이 몇 번 읽혀야 손해를 메우는지가 켤지 말지의 기준이 된다.
@@ -59,6 +62,7 @@ export default function Mechanism() {
 
       <section id="lifetime" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 수명은 쓰고 읽을 때마다 갱신되지만 5분을 넘는 간격은 캐시를 비운다</h2>
+        <ShortExplainer spec={CACHE_LIFETIME_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Anthropic 문서에 따르면 기본 수명은 5분이고, 캐시를 쓰거나 읽을 때마다 추가 비용 없이 갱신된다. 수명을 재는 기준은 요청이 시작된 시각이며 응답이 끝난 시각이 아니다(2026-12-24 확인).

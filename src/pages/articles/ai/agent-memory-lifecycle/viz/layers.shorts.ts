@@ -20,7 +20,7 @@ const INDEX = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => (
 export const MEMORY_LAYERS_SHORT: ShortExplainerSpec = {
   id: "agent-memory-layers",
   tag: "8장 · 메모리와 지시 파일",
-  question: "어제 알아낸 것을 오늘 새 세션은 어떻게 알까?",
+  question: "오늘 새 세션은 어떻게 알까?",
   scenes: [
     {
       label: "끝남",

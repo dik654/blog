@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #small-case·#inside-contract·#context-capability.
  * 위 칸 = 실행 기록 run=layout-1의 다섯 자리. 아래 = 390px 화면에서 문서 폭과 넘침.
  * 넘침 = 문서 폭 − 화면 폭 → 시작 430−390=40, 통과 390−390=0, 실패 410−390=20.
- * 모든 값은 본문이 정한 학습용 가정입니다.
+ * 모든 값은 본문이 정한 학습용 가정이다.
  */
 const VIEW = 390;
 const AXIS = 440;
@@ -31,7 +31,7 @@ const SCENES: readonly TraceScene[] = [
   {
     label: "시작: 390px에서 40px 넘침",
     summary: "430 − 390 = 40px",
-    note: "390px 화면에서 문서가 430px이라 40px가 넘칩니다. 실행 기록 run=layout-1에 목표와 /repo/page.css의 시작 버전부터 넣고, 1440px도 함께 확인하기로 합니다. (가정)",
+    note: "390px 화면에서 문서가 430px이라 40px가 넘친다. 실행 기록 run=layout-1에는 목표와 /repo/page.css의 시작 버전부터 넣고, 1440px도 함께 확인하기로 한다. (가정)",
     slots: [
       { head: "목표", body: "가로 넘침 제거", state: "focus" },
       { head: "시작 버전", body: "page.css 시작본", state: "focus" },
@@ -48,9 +48,9 @@ const SCENES: readonly TraceScene[] = [
     ],
   },
   {
-    label: "읽기와 쓰기는 따로 검사합니다",
+    label: "읽기와 쓰기는 따로 검사",
     summary: "쓰기 허용 파일 1개",
-    note: "읽기는 자료를 찾는 행동이고, 쓰기는 따로 capability(실제로 허용된 작업) 검사를 받아 /repo/page.css 한 개만 통과합니다. 자료를 읽었어도 다른 파일을 쓸 권한은 생기지 않습니다. (가정)",
+    note: "읽기는 자료를 찾는 행동인 반면, 쓰기는 capability(실제로 허용된 작업) 검사를 따로 받아 /repo/page.css 한 개만 통과한다. 자료를 읽었다고 다른 파일을 쓸 권한이 생기지는 않는다. (가정)",
     slots: [
       { head: "목표", body: "가로 넘침 제거", state: "set" },
       { head: "시작 버전", body: "page.css 시작본", state: "set" },
@@ -65,7 +65,7 @@ const SCENES: readonly TraceScene[] = [
   {
     label: "v2를 두 폭에서 검사해 통과",
     summary: "390 − 390 = 0px",
-    note: "patch=v2를 두 폭에서 검사해 document=390, document=1440이 나오고 버튼도 동작하면 acceptance(완료 조건)를 충족합니다. 결과 기록에는 v2, 두 측정값, 검사 시각을 묶습니다. (가정)",
+    note: "patch=v2를 두 폭에서 검사해 document=390, document=1440이 나오고 버튼도 동작하면 acceptance(완료 조건) 충족이다. 결과 기록에는 v2, 두 측정값, 검사 시각을 묶는다. (가정)",
     slots: [
       { head: "목표", body: "가로 넘침 제거", state: "set" },
       { head: "시작 버전", body: "page.css 시작본", state: "set" },
@@ -84,7 +84,7 @@ const SCENES: readonly TraceScene[] = [
   {
     label: "같은 검사가 실패한 갈래",
     summary: "410 − 390 = 20px",
-    note: "앞 장면 대신 390px에서 여전히 410px이면 20px가 남습니다. 미완료로 기록하고 남은 재시도 1회와 수정 대상 위치를 넘기며, 다음 실행은 이 결과를 다시 확인한 뒤 이어갑니다. (가정)",
+    note: "앞 장면과 달리 390px에서 여전히 410px이면 20px가 남는다. 미완료로 기록하고 남은 재시도 1회와 수정 대상 위치를 넘기며, 다음 실행은 이 결과를 다시 확인한 뒤에 이어간다. (가정)",
     slots: [
       { head: "목표", body: "가로 넘침 제거", state: "set" },
       { head: "시작 버전", body: "page.css 시작본", state: "set" },
@@ -103,7 +103,7 @@ const SCENES: readonly TraceScene[] = [
   {
     label: "검사 뒤 파일이 v3로 바뀌면",
     summary: "v2 통과 기록 ≠ v3",
-    note: "통과 기록은 v2를 검사한 결과입니다. 검사 뒤 파일이 v3로 바뀌면 그 기록을 새 결과에 붙일 수 없으므로, 기록과 파일이 같은 버전을 가리키는지부터 다시 확인합니다.",
+    note: "통과 기록은 v2를 검사한 결과다. 검사 뒤에 파일이 v3로 바뀌면 그 기록을 새 결과에 붙일 수 없으니, 기록과 파일이 같은 버전을 가리키는지부터 다시 확인해야 한다.",
     slots: [
       { head: "목표", body: "가로 넘침 제거", state: "set" },
       { head: "시작 버전", body: "page.css 시작본", state: "set" },
@@ -200,9 +200,9 @@ export default function RunTraceViz() {
   return (
     <SceneShell
       eyebrow="실행 기록 따라가기"
-      title="한 번의 실행이 기록에 무엇을 남기는가"
-      description="위 칸은 실행 기록 run=layout-1의 자리, 아래 막대는 390px 화면에서 문서 폭(px)입니다. 3·4절과 이 절의 학습용 가정 값을 그대로 씁니다(가정)."
-      note="넘침은 문서 폭에서 화면 폭을 뺀 값입니다. 네 번째 장면은 세 번째 장면 대신 생길 수 있는 갈래이고, 다섯 번째 장면은 4절의 버전 연결 규칙입니다."
+      title="한 번의 실행이 기록에 남기는 것"
+      description="위 칸은 실행 기록 run=layout-1의 자리이고, 아래 막대는 390px 화면에서 잰 문서 폭(px)이다. 3·4절과 이 절의 학습용 가정 값을 그대로 쓴다(가정)."
+      note="넘침은 문서 폭에서 화면 폭을 뺀 값이다. 네 번째 장면은 세 번째 장면 대신 생길 수 있는 갈래, 다섯 번째 장면은 4절의 버전 연결 규칙이다."
       ariaLabel="실행 기록 run=layout-1이 시작, 권한 검사, v2 검사 통과 또는 실패, 파일 변경을 거치며 채워지는 과정"
       scenes={SCENES}
       render={(index) => {

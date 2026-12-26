@@ -20,27 +20,27 @@ const SCENES = [
   {
     label: "적용 대상 40건",
     summary: "칸 하나 = 요청 하나",
-    note: "먼저 사람이 ‘이 Skill을 써야 하는 요청’ 40건을 표시해 둡니다. 아직 Skill이 무엇을 골랐는지는 보지 않았습니다. 오른쪽은 ‘쓰면 안 되는 요청’ 묶음이며, 그 전체 수는 글에 나오지 않습니다.",
+    note: "먼저 사람이 ‘이 Skill을 써야 하는 요청’ 40건을 표시해 둔다. Skill이 무엇을 골랐는지는 아직 보지 않은 상태다. 오른쪽의 ‘쓰면 안 되는 요청’ 묶음은 전체 수가 글에 나오지 않는다.",
   },
   {
     label: "고른 것과 놓친 것",
     summary: `맞게 선택(TP) ${TP} · 놓침(FN) ${FN}`,
-    note: `적용 대상 40건 중 36건에서 Skill을 골랐습니다. 이 칸이 TP(true positive, 맞게 선택)입니다. 나머지 ${FN}건은 Skill이 필요했는데 고르지 못한 FN(false negative, 놓침)입니다.`,
+    note: `적용 대상 40건 중 36건에서 Skill을 골랐고, 이 칸이 TP(true positive, 맞게 선택)다. 나머지 ${FN}건은 Skill이 필요했는데도 고르지 못한 FN(false negative, 놓침)이다.`,
   },
   {
     label: "잘못 끼어든 것",
     summary: `잘못 선택(FP) ${FP}`,
-    note: "쓰면 안 되는 요청 쪽에서 6건을 골랐습니다. 이 칸이 FP(false positive, 잘못 끼어듦)입니다. 비적용 요청이 모두 몇 건인지는 글에 없으므로 나머지는 칸으로 그리지 않았습니다.",
+    note: "쓰면 안 되는 요청 쪽에서 6건을 골랐는데, 이 칸이 FP(false positive, 잘못 끼어듦)다. 비적용 요청이 모두 몇 건인지는 글에 없어 나머지는 칸으로 그리지 않았다.",
   },
   {
     label: "Precision: 고른 것 중 맞은 비율",
     summary: `${TP} / (${TP}+${FP}) = ${TP}/${PICKED} ≈ ${pct(TP, PICKED)}%`,
-    note: `분모는 Skill이 고른 모든 칸, 곧 TP 36과 FP 6을 합친 ${PICKED}건입니다. 놓친 ${FN}건은 고르지 않았으므로 여기에 들어가지 않습니다. 이 값이 낮으면 description 범위가 지나치게 넓을 수 있습니다.`,
+    note: `분모는 Skill이 고른 모든 칸, 곧 TP 36과 FP 6을 합친 ${PICKED}건이다. 놓친 ${FN}건은 고른 적이 없으니 여기에 들어가지 않는다. 이 값이 낮으면 description 범위가 지나치게 넓을 수 있다.`,
   },
   {
     label: "Recall: 필요한 것 중 고른 비율",
     summary: `${TP} / (${TP}+${FN}) = ${TP}/${POSITIVE} = ${pct(TP, POSITIVE)}%`,
-    note: `분모는 적용 대상 40건 전체입니다. 잘못 끼어든 FP 6건은 적용 대상이 아니므로 빠집니다. 두 값은 선택만 잽니다. 좋게 나와도 CI 수정이 맞다는 뜻은 아니므로 실제 test와 diff 검증이 따로 필요합니다.`,
+    note: `분모는 적용 대상 40건 전체이고, 잘못 끼어든 FP 6건은 적용 대상이 아니라서 빠진다. 두 값이 재는 것은 선택뿐이다. 좋게 나와도 CI 수정이 맞다는 뜻은 아니어서 실제 test와 diff 검증이 따로 필요하다.`,
   },
 ] as const;
 
@@ -124,9 +124,9 @@ export default function SkillTriggerCountViz() {
   return (
     <VizFrame
       eyebrow="선택만 세기"
-      title="고른 칸과 필요한 칸 중 무엇으로 나누는지가 두 값을 가릅니다"
-      description="본문 예시의 40건·36건·6건을 칸으로 셉니다. Precision은 ‘고른 것’, recall은 ‘필요한 것’을 분모로 씁니다."
-      note="칸의 배치 순서는 세기 쉽게 정렬한 것입니다(가정). 실제 평가 묶음에서 요청이 이런 순서로 나오지는 않습니다."
+      title="무엇으로 나누느냐가 두 값을 가른다"
+      description="본문 예시의 40건·36건·6건을 칸으로 세어 보자. Precision의 분모는 ‘고른 것’, recall의 분모는 ‘필요한 것’이다."
+      note="칸은 세기 쉽게 정렬해 놓았다(가정). 실제 평가 묶음에서 요청이 이런 순서로 나오지는 않는다."
     >
       <div
         id={scenes.playbackId}

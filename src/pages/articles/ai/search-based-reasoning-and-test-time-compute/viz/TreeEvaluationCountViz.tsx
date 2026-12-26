@@ -23,9 +23,9 @@ const WIDE = Array.from({ length: B * K }, (_, index) => index);
 const COUNTS = [K, B * K, B * K] as const;
 
 const SCENES = [
-  { label: "depth 1", summary: "1 × 5 = 5회 · 누적 5", note: "Root 하나에서 k=5개의 다음 단계 후보(생각)를 만들고 evaluator 가 다섯 개 모두에 점수를 매깁니다. 후보가 k=5개라 상위 b=5개를 남기면 다섯 개가 그대로 다음 depth 의 상태가 됩니다." },
-  { label: "depth 2", summary: "5 × 5 = 25회 · 누적 30", note: "남은 상태 5개마다 5개씩, 25개 후보를 평가합니다. 점수 상위 b=5개만 넘기고 20개는 버립니다. 상위 5개는 한 부모에 몰릴 수도 있습니다." },
-  { label: "depth 3", summary: "5 × 5 = 25회 · 누적 55", note: "버린 20개 아래로는 아무것도 만들지 않아 이번에도 5개 × 5개 = 25개만 평가합니다. 합계는 5 + 2×5×5 = 55회이고, 점수 상위 5개가 결과 상태로 남습니다." },
+  { label: "depth 1", summary: "1 × 5 = 5회 · 누적 5", note: "Root 하나에서 k=5개의 다음 단계 후보(생각)를 만들고 evaluator 가 다섯 개 모두에 점수를 매긴다. 후보가 k=5개라 상위 b=5개를 남기면 다섯 개가 그대로 다음 depth 의 상태가 된다." },
+  { label: "depth 2", summary: "5 × 5 = 25회 · 누적 30", note: "남은 상태 5개마다 5개씩, 25개 후보를 평가한다. 점수 상위 b=5개만 넘기고 20개는 버리는데, 상위 5개는 한 부모에 몰릴 수도 있다." },
+  { label: "depth 3", summary: "5 × 5 = 25회 · 누적 55", note: "버린 20개 아래로는 아무것도 만들지 않아 이번에도 5개 × 5개 = 25개만 평가한다. 합계는 5 + 2×5×5 = 55회이고, 점수 상위 5개가 결과 상태로 남는다." },
 ] as const;
 
 function Dot({ x, y, state }: { x: number; y: number; state: "hidden" | "kept" | "pruned" }) {
@@ -38,9 +38,9 @@ export default function TreeEvaluationCountViz() {
   return (
     <SceneShell
       eyebrow="Tree search · b=5 · k=5 · d=3"
-      title="평가 횟수는 남긴 상태 수 × 후보 수로 depth 마다 쌓입니다"
-      description="점 하나가 evaluator 가 점수를 매기는 후보 하나입니다. k는 상태 하나에서 만드는 다음 단계 후보 수, b는 depth 마다 남기는 상태 수, d는 반복하는 depth 수입니다."
-      note="횟수는 후보 단위로 셉니다. Tree of Thoughts 는 후보마다 evaluator 를 3회 샘플링하므로 실제 evaluator 호출은 그 세 배입니다. 어느 후보가 상위 b개로 남는지는 개수를 보이기 위한 예시입니다(가정)."
+      title="평가 횟수는 남긴 상태 수 × 후보 수로 depth 마다 쌓인다"
+      description="점 하나가 evaluator 가 점수를 매기는 후보 하나다. k는 상태 하나에서 만드는 다음 단계 후보 수, b는 depth 마다 남기는 상태 수, d는 반복하는 depth 수다."
+      note="횟수는 후보 단위로 센다. Tree of Thoughts 는 후보마다 evaluator 를 3회 샘플링하므로 실제 evaluator 호출은 그 세 배다. 어느 후보가 상위 b개로 남는지는 개수를 보이기 위한 예시다(가정)."
       ariaLabel="b=5, k=5, d=3 tree search 에서 depth 마다 평가하는 후보 수와 누적 55회"
       scenes={SCENES}
       render={(active) => {

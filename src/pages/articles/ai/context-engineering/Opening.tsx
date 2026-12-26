@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CONTEXT_SHORT } from "./viz/context.shorts";
+import { CONTEXT_WINDOW_PARTS_SHORT, CONTEXT_LEDGER_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,15 +14,15 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 테스트 고치기가 40턴을 넘기자 요청 하나가 6만 토큰이 됐다</h2>
+        <ShortExplainer spec={CONTEXT_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             실패한 테스트 하나를 고쳐 달라는 일이 길어졌다. 파일을 읽고 고치고 테스트를 돌리다가 다른 곳이 깨져 다시 읽는 일이 마흔 번 이어졌는데, 토큰 장부를 찍어 보니 다음 요청에 실리는 입력이 60,954토큰이고 그중 48,000토큰이 지난 도구 결과였다.
           </p>
           <p className="leading-7">
-            그 무렵부터 모델이 초반에 정한 결정을 어기기 시작했다. 40턴째에 창에는 무엇이 얼마나 들어 있고, 덜어 낸다면 무엇부터 덜어 내야 할까? 아래 그림이 숫자를 따라 여섯 장면으로 답한다.
+            그 무렵부터 모델이 초반에 정한 결정을 어기기 시작했다. 40턴째에 창에는 무엇이 얼마나 들어 있고, 덜어 낸다면 무엇부터 덜어 내야 할까? 위 그림의 여섯 장면은 숫자를 따라 그 답을 보인다.
           </p>
         </div>
-        <ShortExplainer spec={CONTEXT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             사례는 <Link to="/cs/ai/agent-loop-foundations#overview">1장</Link>과 <Link to="/cs/ai/tool-calling-lifecycle-and-costs#overview">2장</Link>의 실패한 테스트 고치기를 그대로 잇는다. 숫자는 모두 설명을 위한 가정이다. 고정 앞부분 954토큰은 2장에서 센 값이고, 턴마다 모델 출력 300토큰과 도구 결과 1,200토큰이 쌓인다고 두었다.
@@ -38,6 +39,7 @@ export default function Opening() {
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 창은 요청에 실린 전부이며 매 턴 통째로 다시 보낸다</h2>
+        <ShortExplainer spec={CONTEXT_WINDOW_PARTS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             모델은 호출 사이에 아무것도 기억하지 않는다(1장). 그래서 내 코드가 매 요청에 지금까지의 기록을 전부 다시 보내고, 그 요청에 실린 것이 곧 창이다. 모델이 학습으로 얻은 지식이나 디스크에 놓인 파일도 창에 실리기 전에는 이번 답에 쓰이지 않는다.
@@ -56,6 +58,7 @@ export default function Opening() {
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 40턴 뒤의 장부에서 창의 79%는 도구 결과다</h2>
+        <ShortExplainer spec={CONTEXT_LEDGER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             40턴을 마친 뒤 다음 요청에 실리는 입력은 954에 40×1,500을 더한 60,954토큰이다. 어느 덩어리가 얼마를 차지하느냐가 무엇부터 덜어 낼지를 정한다.

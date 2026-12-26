@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CONTEXT_LOOKUP_SHORT } from "./viz/lookup.shorts";
+import { CONTEXT_CURATION_SHORT, CONTEXT_BIG_WINDOW_SHORT } from "./viz/sections.shorts";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
 const PROSE =
@@ -51,6 +52,7 @@ export default function Choosing() {
     <>
       <section id="just-in-time" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 내용 대신 식별자만 들고 있다가 필요할 때 읽는다</h2>
+        <ShortExplainer spec={CONTEXT_LOOKUP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             지우기와 요약은 이미 창에 들어온 것을 덜어 내는 방법이고, 더 앞선 방법은 처음부터 덜 싣는 것이다. Anthropic은 에이전트가 파일 경로, 저장된 질의, 링크 같은 가벼운 식별자만 들고 있다가 필요할 때 도구로 내용을 불러오는 방식(just-in-time)을 권한다(2026-12-24 확인).
@@ -62,11 +64,11 @@ export default function Choosing() {
             식별자는 창에 실려도 값이 싸고, 읽는 시점의 최신 내용을 가져온다는 이점도 있다. 대가는 읽을 때마다 도구 호출이 한 번 더 든다는 것인데, 그 크기는 이 글이 따로 재지 않았다. 무엇을 읽을지 고르는 일도 모델이 맡으니 2장의 도구 설명이 그 판단을 돕는다.
           </p>
         </div>
-        <ShortExplainer spec={CONTEXT_LOOKUP_SHORT} />
       </section>
 
       <section id="curation" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 덜어 내는 수단 셋은 크기도 잃는 것도 서로 다르다</h2>
+        <ShortExplainer spec={CONTEXT_CURATION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             창을 다루는 일(context engineering)은 이번 요청에 무엇을 실을지 고르는 일이다. Anthropic은 그 목표를 원하는 결과의 가능성을 최대로 하는 가장 작은 고신호 토큰 집합으로 적는다. 고르고, 출처를 달아 싣고, 덜어 내고, 섞이면 안 되는 범위를 가르는 것이 한 순환이다.
@@ -107,6 +109,7 @@ export default function Choosing() {
 
       <section id="big-window" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 창이 100만 토큰이어도 관리가 필요한 이유는 넘침이 아니다</h2>
+        <ShortExplainer spec={CONTEXT_BIG_WINDOW_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Claude 문서는 대부분의 모델이 1M 토큰 창을 갖는다고 적는다(2026-12-24 확인). 사례의 창 60,954토큰은 그 6%이고, 954에 666×1,500을 더한 999,954토큰이 되는 667번째 턴에야 넘친다. 40턴째에 덜어 내야 하는 이유는 넘침이 아니라는 얘기다.
@@ -157,7 +160,7 @@ export default function Choosing() {
         >
           <div className={PROSE}>
             <p className="leading-7">
-              세션을 넘어 남기는 메모리와 지시 파일은 8장, 도구 정의가 창을 채울 때의 지연 로딩은 7장, 하위 에이전트로 일을 나누는 구조는 11장, 몇 시간짜리 일을 이어 가는 방법은 16장이 다룬다. 컨텍스트 편집에는 이전 턴의 사고 블록을 지우는 전략도 있지만 이 글에서는 열지 않았다.
+              세션을 넘어 남기는 메모리와 지시 파일은 8장, 도구 정의가 창을 채울 때의 지연 로딩은 7장, 하위 에이전트로 일을 나누는 구조는 11장, 몇 시간짜리 일을 이어 가는 방법은 14장이 다룬다. 컨텍스트 편집에는 이전 턴의 사고 블록을 지우는 전략도 있지만 이 글에서는 열지 않았다.
             </p>
           </div>
         </ProgressiveDetail>

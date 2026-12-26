@@ -13,8 +13,8 @@ export default function ExecutionViz() {
   return (
     <VizFrame
       eyebrow="실행 경계"
-      title="작업 지침과 실행 권한, 완료 판정을 분리합니다"
-      description="Skill이 선택된 사실은 권한 승인도 완료 근거도 아니므로 실행 전후의 판정을 따로 남깁니다."
+      title="작업 지침, 실행 권한, 완료 판정은 서로 다른 일"
+      description="Skill이 선택됐다고 권한이 승인된 것도, 일이 끝난 것도 아니라서 실행 전후의 판정을 따로 남긴다."
     >
       <ol className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
         {stages.map(([name, action, output], index) => (

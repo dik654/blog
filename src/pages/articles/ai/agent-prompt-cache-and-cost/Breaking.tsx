@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CACHE_LAYOUT_SHORT } from "./viz/layout.shorts";
+import { CACHE_BREAK_SHORT, CACHE_PROVIDER_SHORT } from "./viz/sections.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -12,6 +13,7 @@ export default function Breaking() {
     <>
       <section id="what-breaks" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 캐시를 깨는 변경은 바꾼 자리에 따라 잃는 범위가 다르다</h2>
+        <ShortExplainer spec={CACHE_BREAK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             앞부분 일치 규칙에서 곧바로 나오는 결론은 바뀐 자리 뒤쪽이 모두 새로 계산된다는 것이다. Anthropic 문서의 무효화 표를 40턴 사례에 옮기면 아래와 같다(2026-12-24 확인).
@@ -119,6 +121,7 @@ export default function Breaking() {
 
       <section id="layout" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 그래서 창은 바뀌지 않는 것에서 바뀌는 것 순서로 놓는다</h2>
+        <ShortExplainer spec={CACHE_LAYOUT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             앞쪽이 바뀌면 뒤가 모두 깨지므로 설계 원칙은 하나로 모인다. 거의 안 바뀌는 것은 앞에 두고 자주 바뀌는 것은 뒤에 둔다.
@@ -162,7 +165,6 @@ export default function Breaking() {
             </tbody>
           </table>
         </div>
-        <ShortExplainer spec={CACHE_LAYOUT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             시각이나 현재 작업 상태처럼 매 턴 달라지는 값을 지시에 넣으면 지시 이후가 매번 깨진다. 같은 정보를 맨 뒤 사용자 쪽 메시지에 두면 앞부분이 그대로 남아 적중한다.
@@ -178,6 +180,7 @@ export default function Breaking() {
 
       <section id="provider-differences" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. OpenAI는 기본으로 켜져 있고 수명과 배수의 값이 다르다</h2>
+        <ShortExplainer spec={CACHE_PROVIDER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             OpenAI 문서에 따르면 프롬프트 캐시는 지원 모델에서 기본으로 켜진다. 렌더링된 앞부분 전체가 일치해야 재사용되고 도구 이름·설명·스키마·순서가 바뀌면 영향을 받기 때문에, 정의와 순서를 고정하라고 권한다(2026-12-24 확인).

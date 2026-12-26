@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MEMORY_BUDGET_SHORT } from "./viz/budget.shorts";
+import { MEMORY_TIERS_SHORT } from "./viz/tiers.shorts";
+import { MEMORY_SWEEP_SHORT } from "./viz/sweep.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -12,6 +14,7 @@ export default function Layers() {
     <>
       <section id="layers" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 기록, 메모, 정리된 표현, 주입되는 색인의 네 층</h2>
+        <ShortExplainer spec={MEMORY_TIERS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Anthropic Engineering의 에이전트 메모리 글(2026-11-06 게시, 2026-12-24 확인)은 메모리를 에이전트가 경험에서 얻어 세션 사이에 남기고 나중에 읽는 지식이라고 정의한다. 모델 가중치를 바꾸는 것과 창 안의 학습은 이 정의에 들어가지 않는다.
@@ -68,6 +71,7 @@ export default function Layers() {
 
       <section id="injection-budget" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 매 세션에 싣는 층은 작아야 한다: 120,000 token과 3,050 token</h2>
+        <ShortExplainer spec={MEMORY_BUDGET_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             한 달이 지나 메모가 300개가 되었다고 하자. 메모 하나의 본문은 평균 400 token, 색인 한 줄은 25 token이라고 가정한다. 이 가정으로 메모 전체를 매 세션에 싣는 방법과 색인만 싣는 방법을 견줘 보자.
@@ -115,7 +119,6 @@ export default function Layers() {
             "색인이 길어지면 앞 장의 고정 앞부분 954 token에 2,250이 더해져 3,204 token이 된다. 세션 중에 색인을 고치면 캐시가 깨지므로 시작 때 한 번 싣고 그대로 둔다.",
           ]}
         />
-        <ShortExplainer spec={MEMORY_BUDGET_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 계산에는 크기 말고도 읽을 것이 있다. 상한을 넘는 색인은 뒤쪽이 조용히 잘리고, 잘린 메모는 있어도 없는 것과 같다. 문서가 길어질수록 지시가 덜 지켜진다는 Claude Code 문서의 경고 역시 뿌리가 같다.
@@ -131,6 +134,7 @@ export default function Layers() {
 
       <section id="lifecycle" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 층 사이는 세션 밖의 오프라인 정리가 옮긴다</h2>
+        <ShortExplainer spec={MEMORY_SWEEP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             메모를 줄이는 일을 세션 안에서 하면 본 작업과 같은 창, 같은 턴을 나눠 써야 한다. 그래서 Anthropic의 글은 이 정리를 세션이 없을 때 따로 돌리는 오프라인 처리로 설명하고, 사람이 잠든 사이 기억이 굳는 현상에 빗대 드리밍이라 부른다.

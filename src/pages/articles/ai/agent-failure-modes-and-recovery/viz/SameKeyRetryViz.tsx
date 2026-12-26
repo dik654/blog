@@ -10,9 +10,9 @@ const SCENES: readonly (
   { label: string; summary: string; note: string; request: string; requestKey: string; condition: string; panel: string; entries: Entry[]; outcome: string; outcomeTone: string }
 )[] = [
   {
-    label: "먼저 모른다고 기록합니다",
+    label: "먼저 모른다고 기록한다",
     summary: "outcome=unknown",
-    note: "응답 없음은 unknown으로 적습니다. 조회가 빈 결과를 돌려줘도 미실행이라는 보장은 없습니다. (가정)",
+    note: "응답 없음은 unknown으로 적는다. 조회가 빈 결과를 돌려줘도 미실행이라는 보장은 없다. (가정)",
     request: "order=42 · amount=10000",
     requestKey: "key=pay-42",
     condition: "첫 호출 · 응답 없음",
@@ -24,7 +24,7 @@ const SCENES: readonly (
   {
     label: "같은 키로 재요청",
     summary: "청구 10,000원 한 번",
-    note: "서비스가 같은 키·같은 인자의 중복 실행 방지를 보장하고 키가 유효할 때 첫 결과가 재사용됩니다. (가정)",
+    note: "서비스가 같은 키·같은 인자의 중복 실행 방지를 보장하고 키가 유효하면 첫 결과가 재사용된다. (가정)",
     request: "order=42 · amount=10000",
     requestKey: "key=pay-42",
     condition: "보장 있음 · 키 유효",
@@ -36,7 +36,7 @@ const SCENES: readonly (
   {
     label: "새 키로 재요청",
     summary: "연결이 끊길 수 있음",
-    note: "새 키를 만들면 같은 업무라는 연결이 끊겨 청구가 한 번 더 남을 수 있습니다. (가정)",
+    note: "새 키를 만들면 같은 업무라는 연결이 끊겨 청구가 한 번 더 남을 수 있다. (가정)",
     request: "order=42 · amount=10000",
     requestKey: "key=pay-43",
     condition: "새 키를 만듦",
@@ -49,9 +49,9 @@ const SCENES: readonly (
     outcomeTone: "text-red-700 dark:text-red-400",
   },
   {
-    label: "보장을 확인할 수 없으면",
+    label: "보장을 확인할 수 없다면",
     summary: "추가 청구 중단",
-    note: "최대 2회라는 재시도 상한은 안전성을 대신하지 않습니다. 안전 조건을 만족하는 요청에만 적용합니다. (가정)",
+    note: "최대 2회라는 재시도 상한은 안전성을 대신하지 않는다. 안전 조건을 만족하는 요청에만 적용한다. (가정)",
     request: "보내지 않음",
     requestKey: "",
     condition: "보장 확인 불가",
@@ -66,8 +66,8 @@ export default function SameKeyRetryViz() {
   return (
     <SceneShell
       eyebrow="재요청과 키"
-      title="키를 유지하는지에 따라 서버의 기록이 달라질 수 있습니다"
-      description="pay-42는 이 청구 업무를 가리키는 식별자입니다. 서버가 같은 업무로 알아보도록 함께 보내는 값이며, 아래 경우는 모두 가정입니다."
+      title="키를 유지하느냐에 따라 서버의 기록이 달라질 수 있다"
+      description="pay-42는 이 청구 업무를 가리키는 식별자다. 서버가 같은 업무로 알아보도록 함께 보내는 값이며, 아래 경우는 모두 가정이다."
       ariaLabel="결과 미확인 뒤 같은 키, 새 키, 보장 미확인 세 경우의 서버 기록"
       scenes={SCENES}
       render={(active) => {

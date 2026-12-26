@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LOOP_SHORT } from "./viz/loop.shorts";
+import { FOUR_CALLS_SHORT, ONCE_VS_LOOP_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,15 +14,15 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 테스트 하나를 고쳐 달라는 요청이 네 번의 모델 호출이 된다</h2>
-        <div className={PROSE}>
-          <p className="text-lg leading-8">
-            저장소의 테스트 12개 중 하나가 실패한다. 여기에 "실패한 테스트를 고쳐 줘"라는 요청을 보내면서 테스트를 돌리는 도구 하나(run_tests)만 쥐여 주면, 모델은 곧바로 답을 쓰지 않는다. 테스트부터 돌려 달라고 요청하고, 결과를 받아 범위를 좁혀 다시 요청하다가, 네 번째 호출에서야 글로 답한다. 아래 그림은 이 첫 실행을 1분 안에 보여 준다.
-          </p>
-        </div>
         <ShortExplainer spec={LOOP_SHORT} />
         <div className={PROSE}>
+          <p className="text-lg leading-8">
+            저장소의 테스트 12개 중 하나가 실패한다. 여기에 "실패한 테스트를 고쳐 줘"라는 요청을 보내면서 테스트를 돌리는 도구 하나(run_tests)만 쥐여 주면, 모델은 곧바로 답을 쓰지 않는다. 테스트부터 돌려 달라고 요청하고, 결과를 받아 범위를 좁혀 다시 요청하다가, 네 번째 호출에서야 글로 답한다. 위 그림은 이 첫 실행을 1분 안에 보여 준다.
+          </p>
+        </div>
+        <div className={PROSE}>
           <p className="leading-7">
-            이 요청 한 건은 에이전트 묶음 전체에서 함께 쓰는 사례다. 뒤 장에서 같은 요청에 도구, 창, 권한, 시간이 하나씩 더해지니, 여기서 숫자를 기억해 두면 무엇이 달라졌는지 바로 읽힌다. 토큰 수와 턴 상한은 모두 설명용 가정이고, 따로 표시한 곳 말고는 실측값이 없다.
+            이 요청 한 건은 에이전트 묶음 전체에서 함께 쓰는 사례다. 뒤 장에서 같은 요청에 도구, 창, 권한, 시간이 하나씩 더해지니, 여기서 흐름을 기억해 두면 무엇이 달라졌는지 바로 읽힌다. 다만 같은 것은 요청의 말이고 저장소와 수치는 장마다 따로 가정할 수 있어서, 2장에서 실패하는 테스트는 test_parse_date가 아니라 test_total이다. 토큰 수와 턴 상한은 모두 설명용 가정이고, 따로 표시한 곳 말고는 실측값이 없다.
           </p>
           <p className="leading-7">
             그림의 여섯 장면은 이 글의 순서이기도 하다. 호출마다 기록이 통째로 다시 간다는 점(4절), 모델은 요청만 내고 루프를 쥔 것은 내 코드라는 점(5절과 7절), 끝나는 이유가 여럿이라는 점(9~10절)을 차례로 푼다. 처음부터 경로가 정해진 일에는 루프가 필요 없다는 이야기(11절)가 마지막이다. 토큰이 어떻게 계산되는지는{" "}
@@ -34,6 +35,7 @@ export default function Opening() {
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 모델 호출 한 번과 에이전트는 무엇이 다른가</h2>
+        <ShortExplainer spec={ONCE_VS_LOOP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             같은 요청을 도구 없이 한 번만 보내면 모델은 "테스트 코드와 날짜 처리 함수를 확인해 보세요" 같은 일반론을 돌려주고 끝난다. 실제 테스트 결과를 본 적이 없어 어디가 틀렸는지 모르고, 그 말이 맞는지 확인할 방법도 없다. 도구를 하나 붙이면 모델이 "먼저 테스트를 돌려 보겠다"고 요청할 수 있고, 그 결과가 다음 답의 근거가 된다.
@@ -68,6 +70,7 @@ export default function Opening() {
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 네 번의 응답을 하나씩 본다</h2>
+        <ShortExplainer spec={FOUR_CALLS_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             사례의 도구 run_tests는 선택 인자 두 개(filter: 이름 일부, verbose: 자세히 보기)를 받는다. 편집 도구는 일부러 주지 않았으니 모델은 코드를 고칠 수 없고, 원인을 찾아 고칠 방법을 글로 제안하는 데까지만 간다. 파일을 실제로 고치는 도구는 2장에서 붙는다. 숫자는 모두 가정이다.

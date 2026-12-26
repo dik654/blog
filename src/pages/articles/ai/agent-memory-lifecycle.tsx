@@ -7,7 +7,7 @@ import Limits from "./agent-memory-lifecycle/Limits";
  * 세션이 끝나도 남는 것: 메모리와 지시 파일 (3권 8장)
  *
  * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./agent-memory-lifecycle/viz/layers.shorts.ts (spec id agent-memory-layers, 감사: node scripts/audit-short-explainer.mjs)
+ * 장면 데이터: ./agent-memory-lifecycle/viz/*.shorts.ts(절마다 머리 그림 하나, 감사: node scripts/audit-short-explainer.mjs)
  * 근거(모두 2026-12-24에 열어 확인): Anthropic Engineering "The components of agent memory"(2026-11-06), Claude Platform Docs "Memory tool",
  *   Claude Code Docs "How Claude remembers your project", Anthropic Engineering "Effective context engineering for AI agents",
  *   AGENTS.md 사이트, OpenAI "Harness engineering"(2026-02-11), Agent Development Kit "Memory".

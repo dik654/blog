@@ -3,6 +3,8 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TOOLS_AT_SCALE_SHORT } from "./viz/tools.shorts";
+import { TOOL_DISCOVERY_SHORT } from "./viz/discovery.shorts";
+import { SEARCH_CACHE_SHORT } from "./viz/cache.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +15,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 저장소 도구 서버 다섯 개를 붙였더니 첫 요청의 입력이 954에서 9,954 token이 됐다</h2>
+        <ShortExplainer spec={TOOLS_AT_SCALE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             앞 장들의 사례는 도구 네 개로 실패한 테스트 하나를 고치는 일이었다. 이번에는 이슈, 코드 검색, CI 기록, 배포, 모니터링 도구 서버 다섯 개를 붙여 도구가 60개 늘었다고 해 보자(설명용 가정 사례이다).
@@ -21,10 +24,9 @@ export default function Opening() {
             창이 차는 길은 둘로 갈린다. 하나는 도구 정의로, 일을 시작하기도 전에 요청마다 따라붙는다. 다른 하나는 도구 결과로, 도구 하나가 1만 행을 돌려주면 그 결과가 모델을 거쳐 다음 도구로 넘어간다.
           </p>
           <p className="leading-7">
-            원인이 다른 만큼 해법도 따로 쓴다. 정의는 필요한 것만 찾아 싣고, 결과는 모델이 프로그램을 써서 실행 환경 안에서 걸러 낸다. 아래 그림에서 두 길을 한 번에 볼 수 있다.
+            원인이 다른 만큼 해법도 따로 쓴다. 정의는 필요한 것만 찾아 싣고, 결과는 모델이 프로그램을 써서 실행 환경 안에서 걸러 낸다. 위 그림에 두 길이 한 번에 그려져 있다.
           </p>
         </div>
-        <ShortExplainer spec={TOOLS_AT_SCALE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             숫자는 <Link to="/cs/ai/tool-calling-lifecycle-and-costs#context-cost">2장</Link>에서 정한 값을 그대로 잇는다. 도구 정의 하나를 150 token으로 보면 앞 장의 954는 150 × 4에 안내 354를 더한 값이고, 도구 64개면 150 × 64 + 354 = 9,954이다.
@@ -41,6 +43,7 @@ export default function Opening() {
 
       <section id="tool-discovery" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 정의가 많으면 창에는 검색 도구만 두고 필요한 정의를 찾아 싣는다</h2>
+        <ShortExplainer spec={TOOL_DISCOVERY_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Anthropic의 tool search는 정의 전부를 창에 올리지 않고 검색 도구 하나만 두는 방식이다. 도구에 defer_loading을 true로 표시하면 그 정의는 창에 들어가지 않다가, 모델이 검색해서 찾을 때에야 들어온다(2026-12-24 확인).
@@ -149,6 +152,7 @@ export default function Opening() {
 
       <section id="search-and-cache" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 검색은 앞부분을 건드리지 않으니 캐시와 함께 쓸 수 있다</h2>
+        <ShortExplainer spec={SEARCH_CACHE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             <Link to="/cs/ai/agent-prompt-cache-and-cost">6장</Link>에서 본 규칙은 도구 정의가 바뀌면 지시와 메시지까지 캐시를 전부 잃는다는 것이었다. 필요할 때마다 도구를 요청에 더하는 방식은 그래서 캐시를 매번 깬다.
@@ -199,7 +203,7 @@ export default function Opening() {
               reason: "캐시를 켜도 정의를 덜어 낸 쪽이 약 6.4배 싸고, 캐시 없는 비율 6.5배와 비슷하다.",
             },
           ]}
-          conclusion="캐시를 켜도 정의 몫은 51,263.1에서 7,958.1로 줄고, 값과 별개로 창의 9,000 token 자리가 비어 일에 쓰인다."
+          conclusion="캐시를 켜도 정의 몫은 51,263.1에서 7,958.1로 줄고, 값과 별개로 창에서는 도구 3개를 불러온 뒤에도 8,400 token(9,954 − 1,554) 자리가 비어 일에 쓰인다."
           caveats={[
             "비율이 비슷해 보이는 것은 읽기와 쓰기 배수가 양쪽에 똑같이 곱해졌기 때문이고, 창 자리와 선택 정확도는 이 장부에 없다.",
             "문서에 따르면 deferred 도구에는 cache_control을 달 수 없다(400 오류). 표시는 항상 두는 도구에 둔다.",

@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 export const CONTEXT_SHORT: ShortExplainerSpec = {
   id: "context-fills-up",
   tag: "3권 5장 · 창 관리",
-  question: "40턴째에 창에는 무엇이 얼마나 들어 있고, 무엇부터 덜어 낼까?",
+  question: "창에서 무엇부터 덜까?",
   scenes: [
     {
       label: "창 구성",

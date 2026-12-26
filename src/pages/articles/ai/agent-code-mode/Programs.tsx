@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CODE_PROGRAM_SHORT } from "./viz/program.shorts";
+import { RESULT_PASSES_SHORT } from "./viz/passes.shorts";
+import { CODE_COST_SHORT } from "./viz/cost.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -12,6 +14,7 @@ export default function Programs() {
     <>
       <section id="result-passes" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 큰 결과는 모델을 두 번 지나고 그 뒤로도 기록에 남는다</h2>
+        <ShortExplainer spec={RESULT_PASSES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             CI 기록 도구를 붙인 뒤 모델이 "test_total이 최근 30일에 언제 실패했는지"를 알아내야 한다고 하자. 도구는 30일치 실행 결과 10,000행을 돌려주고, 한 행을 10 token으로 보면 결과 하나가 100,000 token이다(설명용 가정).
@@ -41,6 +44,7 @@ export default function Programs() {
 
       <section id="code-mode-definition" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 모델이 프로그램을 쓰면 도구 호출과 결과 거르기가 실행 환경 안에서 돈다</h2>
+        <ShortExplainer spec={CODE_PROGRAM_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 방식을 programmatic tool calling, 또는 코드 모드라고 부른다. 모델은 도구를 하나씩 고르는 대신 도구 호출을 함수로 부르는 짧은 프로그램을 쓰고, 그 프로그램은 실행 환경이 돌리며, 모델이 받는 것은 최종 출력뿐이다.
@@ -58,7 +62,6 @@ export default function Programs() {
             OpenAI의 programmatic tool calling은 같은 생각을 JavaScript로 구현했다. Responses API에서는 programmatic_tool_calling 도구를 켜고 도구마다 allowed_callers에 "programmatic"을 준다. 프로그램은 매번 새로운 격리 런타임에서 돌고, 모델은 program_output 항목으로 최종 결과를 받는다(2026-12-24 확인).
           </p>
         </div>
-        <ShortExplainer spec={CODE_PROGRAM_SHORT} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-base">
             <thead>
@@ -112,6 +115,7 @@ export default function Programs() {
 
       <section id="code-mode-cost" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 같은 일의 모델 통과는 231,000 token에서 400으로 줄지만, 틀리면 다시 쓴다</h2>
+        <ShortExplainer spec={CODE_COST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             사례의 두 길을 모델 경계를 지나는 token만으로 비교해 보자. 앞 절의 가정(조회 결과 100,000, 로그 25개 × 1,200, 호출 25개를 적는 출력 25 × 40)을 그대로 쓰고, 프로그램 길이 250과 요약 150 token은 새 가정이다.

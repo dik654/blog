@@ -4732,7 +4732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent run contract",
     definition:
-      "한 run의 objective·acceptance condition·context path·capability·artifact·verifier·recovery를 시작 전에 식별 가능한 명세로 고정하는 실행 계약입니다.",
+      "한 run의 objective·acceptance condition·context path·capability·artifact·verifier·recovery를 시작 전에 식별 가능한 명세로 고정하는 실행 계약이다.",
     canonicalHref: "/cs/ai/agent-run-contract#contract",
   },
   "agent-context-discovery-path": {
@@ -4741,7 +4741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent context discovery path",
     definition:
-      "모든 지식을 한 prompt에 복제하지 않고 짧은 진입 문서에서 task별 정본·상세 문서·현재 artifact를 필요할 때 찾아가게 하는 계층적 context 경로입니다.",
+      "모든 지식을 한 prompt에 복제하지 않고, 짧은 진입 문서에서 task별 정본·상세 문서·현재 artifact를 필요할 때 찾아가게 하는 계층적 context 경로다.",
     canonicalHref: "/cs/ai/agent-run-contract#context-capability",
   },
   "agent-capability-runtime-boundary": {
@@ -4750,7 +4750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent capability · runtime boundary",
     definition:
-      "Model이 tool schema를 생성할 수 있는 능력과 runtime이 특정 identity·resource·operation을 실제로 허용하는 권한을 구분하는 실행 경계입니다.",
+      "Model이 tool schema를 생성할 수 있는 능력과 runtime이 특정 identity·resource·operation을 실제로 허용하는 권한을 구분하는 실행 경계다.",
     canonicalHref: "/cs/ai/agent-run-contract#context-capability",
   },
   "agent-artifact-state-continuity": {
@@ -4759,7 +4759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Agent artifact · state continuity",
     definition:
-      "대화 기록 대신 plan·결정·산출물·검증 evidence·미완료 항목을 versioned artifact에 남겨 process·session·agent가 바뀌어도 run을 이어 가게 하는 상태 계약입니다.",
+      "대화 기록 대신 plan·결정·산출물·검증 evidence·미완료 항목을 versioned artifact에 남겨 process·session·agent가 바뀌어도 run을 이어 가게 하는 상태 계약이다.",
     canonicalHref: "/cs/ai/agent-run-contract#artifact-continuity",
   },
   "layered-agent-verification": {
@@ -4768,7 +4768,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Layered agent verification",
     definition:
-      "Compiler·test·schema 같은 결정적 검사부터 환경 oracle, rubric judge, 사람 검토 순으로 불확실성과 위험에 맞춰 검증 수단을 쌓는 방법입니다.",
+      "Compiler·test·schema 같은 결정적 검사에서 시작해 환경 oracle, rubric judge, 사람 검토 순으로, 불확실성과 위험에 맞춰 검증 수단을 쌓는 방법이다.",
     canonicalHref: "/cs/ai/agent-verification#layers",
   },
   "agent-trajectory-effect-evaluation": {
@@ -4777,7 +4777,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent artifact · trajectory · effect evaluation",
     definition:
-      "최종 산출물의 품질뿐 아니라 사용한 경로·권한·외부 side effect·비용·복구 결과를 서로 다른 판정 항으로 유지하는 end-to-end 평가 계약입니다.",
+      "최종 산출물의 품질뿐 아니라 사용한 경로·권한·외부 side effect·비용·복구 결과를 서로 다른 판정 항으로 유지하는 end-to-end 평가 계약이다.",
     canonicalHref: "/cs/ai/agent-verification#trajectory-effect",
   },
   "harness-failure-layer-ablation": {
@@ -4795,7 +4795,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Workflow · agent loop · checkpoint boundary",
     definition:
-      "경로가 고정된 단계는 workflow, 의미 탐색은 agent loop, 되돌리기 어려운 상태 전이는 deterministic checkpoint와 승인으로 나누는 제어 흐름 경계입니다.",
+      "경로가 고정된 단계는 workflow, 의미 탐색은 agent loop, 되돌리기 어려운 상태 전이는 deterministic checkpoint와 승인으로 나누는 제어 흐름 경계다.",
     canonicalHref: "/cs/ai/agent-control-boundaries#workflow-agent",
   },
   "loop-timescale-authority-separation": {
@@ -4804,7 +4804,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Loop timescale · authority separation",
     definition:
-      "한 run 안의 행동·검증 loop와 여러 production run을 보고 하네스를 바꾸는 개선 loop의 주기·표본·승인 권한을 분리해 feedback 오염을 막는 운영 경계입니다.",
+      "한 run 안의 행동·검증 loop와 여러 production run을 보고 하네스를 바꾸는 개선 loop의 주기·표본·승인 권한을 분리해 feedback 오염을 막는 운영 경계다.",
     canonicalHref: "/cs/ai/agent-control-boundaries#loop-authority",
   },
   "llm-inference-context-state": {
@@ -5002,7 +5002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Agent delegation · artifact ownership",
     definition:
-      "Delegate의 objective·input snapshot·capability·output schema·deadline·verification과 공유 artifact의 writer/merge rule을 함께 고정하는 위임 계약입니다.",
+      "Delegate의 objective·input snapshot·capability·output schema·deadline·verification과 공유 artifact의 writer/merge rule을 함께 고정하는 위임 계약이다.",
     canonicalHref: "/cs/ai/agent-delegation-contracts#delegation-contract",
   },
   "manager-handoff-state-ownership": {
@@ -5011,7 +5011,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Manager · handoff state ownership",
     definition:
-      "중앙 manager가 user-facing state와 final answer를 계속 소유하는 방식과 specialist에게 대화·실행 state를 넘기는 handoff를 명시적으로 구분하는 orchestration 경계입니다.",
+      "중앙 manager가 user-facing state와 final answer를 계속 갖는 방식과, specialist에게 대화·실행 state를 넘기는 handoff를 명시적으로 구분하는 orchestration 경계다.",
     canonicalHref: "/cs/ai/agent-delegation-contracts#manager-handoff",
   },
   "hook-skill-guardrail-verifier-boundary": {
@@ -5029,7 +5029,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent Skill authoring boundary",
     definition:
-      "반복 작업의 절차·참고 자료·선택적 script를 재사용 가능한 workflow로 묶되, 실제 capability를 제공하는 tool과 설치·배포 단위인 plugin은 분리하는 작성 경계입니다.",
+      "반복 작업의 절차·참고 자료·선택적 script를 재사용 가능한 workflow로 묶되, 실제 capability를 주는 tool과 설치·배포 단위인 plugin은 떼어 놓는 작성 경계다.",
     canonicalHref: "/cs/ai/skills-anatomy#overview",
   },
   "skill-trigger-metadata-contract": {
@@ -5038,7 +5038,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Skill trigger metadata contract",
     definition:
-      "SKILL.md의 name과 description이 skill의 정체성과 적용·비적용 범위를 짧게 드러내어 host가 본문을 읽기 전에 후보를 고를 수 있게 하는 routing 계약입니다.",
+      "SKILL.md의 name과 description이 skill의 정체성과 적용·비적용 범위를 짧게 드러내, host가 본문을 읽기 전에 후보를 고를 수 있게 하는 routing 계약이다.",
     canonicalHref: "/cs/ai/skills-anatomy#format",
   },
   "skill-resource-layout": {
@@ -5047,7 +5047,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Skill resource layout",
     definition:
-      "필수 SKILL.md와 선택적 scripts·references·assets·product metadata를 역할별로 나누어 instruction과 실행 code, 근거, template의 수명과 로딩 시점을 분리한 directory 구조입니다.",
+      "필수 SKILL.md와 선택적 scripts·references·assets·product metadata를 역할별로 나눠 instruction과 실행 code, 근거, template의 수명과 로딩 시점을 분리한 directory 구조다.",
     canonicalHref: "/cs/ai/skills-anatomy#format",
   },
   "skill-progressive-disclosure": {
@@ -5056,7 +5056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Skill progressive disclosure",
     definition:
-      "처음에는 skill의 name·description·path 같은 작은 index만 노출하고, 선택된 뒤 SKILL.md 전체와 실제 작업에 필요한 reference만 단계적으로 읽는 context 관리 방식입니다.",
+      "처음에는 skill의 name·description·path 같은 작은 index만 드러내고, 선택된 뒤에 SKILL.md 전체와 실제 작업에 필요한 reference만 단계적으로 읽는 context 관리 방식이다.",
     canonicalHref: "/cs/ai/skills-anatomy#loading",
   },
   "skill-invocation-routing": {
@@ -5065,7 +5065,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Explicit · implicit skill invocation",
     definition:
-      "사용자가 skill을 직접 지정하는 explicit invocation과 요청이 description의 범위에 맞을 때 host가 선택하는 implicit invocation을 구분한 활성화 경로입니다.",
+      "사용자가 skill을 직접 지정하는 explicit invocation과, 요청이 description의 범위에 맞을 때 host가 고르는 implicit invocation을 구분한 활성화 경로다.",
     canonicalHref: "/cs/ai/skills-anatomy#loading",
   },
   "skill-permission-non-escalation": {
@@ -5074,7 +5074,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Skill permission non-escalation",
     definition:
-      "Skill instruction이 새로운 runtime 권한을 만들어 내지 않으며 tool call·file write·external effect가 host의 기존 permission·approval·sandbox 경계를 그대로 따라야 한다는 보안 원칙입니다.",
+      "Skill instruction은 새로운 runtime 권한을 만들지 않으며, tool call·file write·external effect는 host의 기존 permission·approval·sandbox 경계를 그대로 따라야 한다는 보안 원칙이다.",
     canonicalHref: "/cs/ai/skills-anatomy#execution",
   },
   "skill-trigger-evaluation": {
@@ -5083,7 +5083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Skill trigger precision · recall",
     definition:
-      "적용해야 할 요청과 적용하지 말아야 할 요청의 label을 두고 skill 선택의 false positive·false negative를 precision·recall로 분리해 측정하는 routing 평가입니다.",
+      "적용해야 할 요청과 적용하지 말아야 할 요청에 label을 두고, skill 선택의 false positive·false negative를 precision·recall로 나눠 재는 routing 평가다.",
     canonicalHref: "/cs/ai/skills-anatomy#execution",
   },
   "skill-scope-discovery": {
@@ -5092,7 +5092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Skill scope · discovery path",
     definition:
-      "Local shell의 path, hosted Skill의 id·version, Agents API sandbox의 capability directory처럼 실행 환경에 등록한 위치에서 name·description·path를 찾아 현재 후보 집합을 만드는 발견 규칙입니다.",
+      "Local shell의 path, hosted Skill의 id·version, Agents API sandbox의 capability directory처럼 실행 환경에 등록한 위치에서 name·description·path를 찾아 현재 후보 집합을 만드는 발견 규칙이다.",
     canonicalHref: "/cs/ai/skills-anatomy#registry",
   },
   "skill-plugin-distribution-boundary": {
@@ -5101,7 +5101,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Local Skill · plugin distribution boundary",
     definition:
-      "Repository·user directory에서 직접 작성하고 발견하는 local skill과 여러 skill·connector·presentation asset을 다른 사용자에게 설치시키는 plugin package의 책임을 나눈 배포 경계입니다.",
+      "Repository·user directory에서 직접 작성하고 발견하는 local skill과, 여러 skill·connector·presentation asset을 다른 사용자에게 설치시키는 plugin package의 책임을 나눈 배포 경계다.",
     canonicalHref: "/cs/ai/skills-anatomy#registry",
   },
   "claude-code-workspace-harness-boundary": {
@@ -25308,7 +25308,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Search-based reasoning",
     aliases: ["Search over reasoning paths"],
     definition:
-      "한 번의 greedy decode 대신 여러 후보 reasoning path 를 만들고 그 가운데 하나를 verifier 나 self-evaluation 으로 고르거나 넓혀 가는 test-time compute 활용 방식으로, best-of-N·tree search·self-correction 이 이 활용 방식의 서로 다른 구현입니다.",
+      "한 번의 greedy decode 대신 여러 후보 reasoning path 를 만들고 그 가운데 하나를 verifier 나 self-evaluation 으로 고르거나 넓혀 가는 test-time compute 활용 방식으로, best-of-N·tree search·self-correction 이 이 활용 방식의 서로 다른 구현이다.",
     canonicalHref:
       "/cs/ai/search-based-reasoning-and-test-time-compute#problem",
   },
@@ -25323,7 +25323,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Rejection sampling with verifier",
     ],
     definition:
-      "같은 prompt 에서 N 개의 독립적인 candidate 를 생성한 뒤 verifier(PRM·ORM 등)의 점수가 가장 높은 하나를 선택하는 방법으로, 기대 정답률은 N 과 verifier 가 정답 candidate 를 골라내는 정확도에 따라 정해집니다.",
+      "같은 prompt 에서 N 개의 독립적인 candidate 를 생성한 뒤 verifier(PRM·ORM 등)의 점수가 가장 높은 하나를 선택하는 방법으로, 기대 정답률은 N 과 verifier 가 정답 candidate 를 골라내는 정확도에 따라 정해진다.",
     canonicalHref:
       "/cs/ai/search-based-reasoning-and-test-time-compute#best-of-n",
   },
@@ -25334,7 +25334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tree search reasoning · Tree of Thoughts",
     aliases: ["Tree Search", "Tree of Thoughts", "ToT"],
     definition:
-      "각 단계에서 branching factor k 개의 중간 reasoning 후보를 생성하고 evaluator 로 각 후보를 평가해 깊이 d 까지 유망한 상위 b 개 후보만 남기며 확장하는 탐색으로, 평가하는 후보 수는 b·k·d 에 비례해 늘어나 가지치기가 필수입니다.",
+      "각 단계에서 branching factor k 개의 중간 reasoning 후보를 생성하고 evaluator 로 각 후보를 평가해 깊이 d 까지 유망한 상위 b 개 후보만 남기며 확장하는 탐색으로, 평가하는 후보 수는 b·k·d 에 비례해 늘어나 가지치기가 필수다.",
     canonicalHref:
       "/cs/ai/search-based-reasoning-and-test-time-compute#tree-search",
   },
@@ -25349,7 +25349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Self-Refine limitation",
     ],
     definition:
-      "Model 이 외부 신호 없이 자신의 출력을 스스로 비평하고 고치는 intrinsic self-correction 이 reasoning task 에서 정확도를 오히려 낮출 수 있다는 경계로, 계산 test·환경 관측 같은 외부 verifier 가 있을 때만 개선이 안정적으로 보장된다는 실험적 한계입니다.",
+      "Model 이 외부 신호 없이 자신의 출력을 스스로 비평하고 고치는 intrinsic self-correction 이 reasoning task 에서 정확도를 오히려 낮출 수 있다는 경계로, 계산 test·환경 관측 같은 외부 verifier 가 있을 때만 개선이 안정적으로 보장된다는 실험적 한계다.",
     canonicalHref:
       "/cs/ai/search-based-reasoning-and-test-time-compute#self-correction",
   },
@@ -27054,7 +27054,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Runtime Feedback",
     ],
     definition:
-      "모델의 자기 보고 밖에서 얻은 테스트·실행·환경 관측과, 의미를 해석해 설명·구조·품질을 판단하는 검증을 구분합니다. 직접 관측도 검사 범위·환경·시점·재현 조건의 한계가 있어 전체 정답을 보장하지 않습니다.",
+      "모델의 자기 보고 밖에서 얻은 테스트·실행·환경 관측과, 의미를 해석해 설명·구조·품질을 판단하는 검증을 구분한다. 직접 관측에도 검사 범위·환경·시점·재현 조건의 한계가 있어 전체 정답을 보장하지 않는다.",
     canonicalHref: "/cs/ai/agent-verification#verifier-truth-source",
   },
   "generator-critic-verifier-architecture": {
@@ -27068,7 +27068,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Generator–Verifier Architecture",
     ],
     definition:
-      "결과 생성과 평가의 역할을 나누고, 같은 모델 또는 다른 모델이 맡을 때의 추가 계산 비용·관측 독립성·오류 상관관계를 비교합니다. Critic이나 verifier라는 명칭만으로 같은 모델인지 다른 모델인지 결정되지 않으며, 다른 모델이나 큰 모델의 정확성 우위는 실제 평가로 확인합니다.",
+      "결과 생성과 평가의 역할을 나누고, 같은 모델 또는 다른 모델이 맡을 때의 추가 계산 비용·관측 독립성·오류 상관관계를 비교한다. Critic이나 verifier라는 명칭만으로는 같은 모델인지 다른 모델인지 결정되지 않으며, 다른 모델이나 큰 모델이 더 정확한지는 실제 평가로 확인한다.",
     canonicalHref: "/cs/ai/agent-verification#critic-architecture",
   },
   "plan-execute-verify-loop": {
@@ -27078,7 +27078,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Plan–execute–verify loop",
     aliases: ["Verifier-Guided Agent"],
     definition:
-      "다음 action을 계획하고 실행한 뒤 반드시 verifier로 결과를 확인하고 나서야 다음 plan을 세우는 반복 절차로, verify 단계를 건너뛰면 한 단계의 부분 실패가 다음 plan의 전제로 그대로 이어지는 것을 막는 verifier-guided agent의 최소 실행 단위입니다.",
+      "다음 action을 계획해 실행하고, 반드시 verifier로 결과를 확인한 뒤에야 다음 plan을 세우는 반복 절차다. verify 단계를 건너뛸 때 한 단계의 부분 실패가 다음 plan의 전제로 그대로 이어지는 일을 막는, verifier-guided agent의 최소 실행 단위다.",
     canonicalHref: "/cs/ai/agent-verification#plan-execute-verify",
   },
   "agent-memory-write-retrieval-consolidation-lifecycle": {
@@ -27128,7 +27128,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Blast radius · least privilege boundary",
     aliases: ["Blast Radius", "Least Privilege"],
     definition:
-      "한 action이 실패했을 때 영향받는 범위를 미리 제한하는 설계인 blast radius와, 이번 action에 필요한 자원·권한만 미리 부여해 그 범위 자체를 좁히는 least privilege를 묶어, checkpoint를 놓친 예외 상황에서도 피해가 넘어가지 않을 반경을 사전에 고정하는 경계입니다.",
+      "한 action이 실패했을 때 영향받는 범위를 미리 제한하는 설계인 blast radius와, 이번 action에 필요한 자원·권한만 미리 부여해 그 범위 자체를 좁히는 least privilege를 묶어, checkpoint를 놓친 예외 상황에서도 피해가 넘어가지 않을 반경을 사전에 고정하는 경계다.",
     canonicalHref: "/cs/ai/agent-control-boundaries#blast-radius",
   },
   "synthetic-data-generation-sources": {
@@ -27211,7 +27211,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Agent reliability",
     definition:
-      "여러 조건과 반복 실행에서 작업을 요구한 범위 안에서 얼마나 일관되게 수행하는지 평가하는 관점입니다. 완료·실패 감지·복구·안전한 인계를 어떻게 세는지 먼저 명시해야 하며 하나의 보편적 비율로 고정하지 않습니다.",
+      "여러 조건과 반복 실행에서 작업을 요구한 범위 안에서 얼마나 일관되게 수행하는지 평가하는 관점이다. 완료·실패 감지·복구·안전한 인계를 어떻게 셀지 먼저 명시해야 하며, 하나의 보편적 비율로 고정하지 않는다.",
     canonicalHref: "/cs/ai/agent-failure-modes-and-recovery#problem",
   },
   "agent-failure-mode-taxonomy": {
@@ -27230,7 +27230,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Premature Termination",
     ],
     definition:
-      "목표 이탈·근거와 제약 상실·도구 오용·확인하지 않은 결과 생성·검사 전 종료처럼 관측 가능한 실패의 모습을 구분합니다. 초기 오류가 뒤로 전파되는 현상과 긴 작업의 이탈은 여러 실패 유형에서 생길 수 있으며, 논문별 taxonomy 이름과 운영 분류를 동일시하지 않습니다.",
+      "목표 이탈, 근거와 제약의 상실, 도구 오용, 확인하지 않은 결과의 생성, 검사 전 종료처럼 관측할 수 있는 실패의 모습을 구분한다. 초기 오류가 뒤로 전파되는 현상과 긴 작업의 이탈은 여러 실패 유형에서 생길 수 있으며, 논문별 taxonomy 이름과 운영 분류를 동일시하지 않는다.",
     canonicalHref: "/cs/ai/agent-failure-modes-and-recovery#failure-taxonomy",
   },
   "retry-loop": {
@@ -27239,7 +27239,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Retry loop",
     definition:
-      "실패 조건·안전한 반복 가능성·횟수와 시간 상한을 확인하고 작업을 다시 시도하는 절차입니다. 외부 실행 여부가 불명확하면 조회가 비었다는 사실만으로 미실행이라 단정하지 않으며, 서버의 중복 방지 계약 없이 새 업무 키로 반복하지 않습니다.",
+      "실패 조건·안전한 반복 가능성·횟수와 시간 상한을 확인하고 작업을 다시 시도하는 절차다. 외부 실행 여부가 불명확할 때는 조회가 비었다는 사실만으로 미실행이라 단정하지 않으며, 서버의 중복 방지 계약 없이 새 업무 키로 반복하지 않는다.",
     canonicalHref: "/cs/ai/agent-failure-modes-and-recovery#retry-idempotent",
   },
   "idempotent-action": {
@@ -27248,7 +27248,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Idempotent action",
     definition:
-      "동일한 요청을 반복했을 때 의도한 효과가 한 번 실행한 경우와 같다는 성질입니다. 로그 횟수와 응답까지 같아야 하는 것은 아니며, 키에 의한 중복 방지는 서버가 보장하는 범위·동일 인자·키 보존 조건에서 성립합니다.",
+      "동일한 요청을 반복했을 때 의도한 효과가 한 번 실행한 경우와 같다는 성질이다. 로그 횟수와 응답까지 같아야 하는 것은 아니며, 키에 의한 중복 방지는 서버가 보장하는 범위·동일 인자·키 보존 조건에서 성립한다.",
     canonicalHref: "/cs/ai/agent-failure-modes-and-recovery#retry-idempotent",
   },
   "side-effect-control": {
@@ -27257,7 +27257,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Side-effect control",
     definition:
-      "외부 상태 변경 전에 대상·범위·권한·현재 조건을 확인하고 필요한 승인과 실행 기록을 연결하는 통제입니다. Dry-run은 예상 효과를 보여 주지만 실행 시점의 상태 확인이나 실제 복구를 대신하지 않습니다.",
+      "외부 상태를 바꾸기 전에 대상·범위·권한·현재 조건을 확인하고, 필요한 승인과 실행 기록을 연결하는 통제다. Dry-run은 예상 효과를 보여 줄 뿐 실행 시점의 상태 확인이나 실제 복구를 대신하지 않는다.",
     canonicalHref:
       "/cs/ai/agent-failure-modes-and-recovery#side-effect-control",
   },
@@ -27268,7 +27268,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Recovery strategy · checkpointing",
     aliases: ["Recovery Strategy", "Failure Detection", "Checkpointing"],
     definition:
-      "Verifier 실패·반복 action·timeout 같은 신호로 실패를 감지하는 failure detection과, 되돌아갈 안전한 state를 미리 저장해 두는 checkpointing을 함께 전제해 감지된 실패를 checkpoint 지점으로 되돌리거나 다른 경로로 다시 시도하는 recovery strategy입니다.",
+      "Verifier 실패·반복 action·timeout 같은 신호로 실패를 감지하는 failure detection과, 되돌아갈 안전한 state를 미리 저장해 두는 checkpointing을 함께 전제하는 recovery strategy다. 감지된 실패는 checkpoint 지점으로 되돌리거나 다른 경로로 다시 시도한다.",
     canonicalHref:
       "/cs/ai/agent-failure-modes-and-recovery#recovery-checkpointing",
   },
@@ -27284,7 +27284,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Escalation Policy",
     ],
     definition:
-      "Agent가 제안한 action을 실행 전에 사람이 승인·수정·거부·직접 응답할 수 있게 멈추는 human-in-the-loop 지점과, retry로 해결되지 않는 실패나 되돌릴 수 없는 action 앞에서 그 지점을 언제 둘지 정하는 escalation policy입니다.",
+      "Agent가 제안한 action을 실행 전에 사람이 승인·수정·거부·직접 응답할 수 있게 멈추는 human-in-the-loop 지점과, retry로 해결되지 않는 실패나 되돌릴 수 없는 action 앞에서 그 지점을 언제 둘지 정하는 escalation policy다.",
     canonicalHref:
       "/cs/ai/agent-failure-modes-and-recovery#human-in-the-loop-escalation",
   },
@@ -27823,7 +27823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Untrusted Content",
     ],
     definition:
-      "사용자가 대화 turn에 직접 입력해 model 지시를 덧씌우는 direct prompt injection과, model이 검색하거나 호출한 외부 콘텐츠(untrusted content)에 숨겨진 지시를 그대로 따르는 indirect prompt injection을 지시가 들어오는 경로로 구분한 공격 taxonomy입니다. Instruction-data separation은 system instruction과 untrusted content를 구조적으로 분리해 model이 content 안의 문자열을 새 지시로 착각하지 않게 하는 완화 원칙이고, 이 공격이 안전 정책 자체를 우회해 금지된 출력을 끌어내는 특수한 형태를 jailbreak라 부릅니다.",
+      "사용자가 대화 turn에 직접 입력해 model 지시를 덧씌우는 direct prompt injection과, model이 검색하거나 호출한 외부 콘텐츠(untrusted content)에 숨겨진 지시를 그대로 따르는 indirect prompt injection을 지시가 들어오는 경로로 구분한 공격 taxonomy다. Instruction-data separation은 system instruction과 untrusted content를 구조적으로 분리해 model이 content 안의 문자열을 새 지시로 착각하지 않게 하는 완화 원칙이고, 이 공격이 안전 정책 자체를 우회해 금지된 출력을 끌어내는 특수한 형태를 jailbreak라 부른다.",
     canonicalHref:
       "/cs/ai/prompt-injection-poisoning-and-data-protection#injection-vectors",
   },
@@ -27834,7 +27834,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tool injection · retrieval poisoning",
     aliases: ["Tool Injection", "Retrieval Poisoning"],
     definition:
-      "Indirect prompt injection이 실제 시스템에서 나타나는 두 구체적 경로입니다. Tool injection은 tool 실행 결과(API 응답, 읽은 파일 내용)에 숨겨진 지시가 다음 tool 호출을 조작하는 경로이고, retrieval poisoning은 RAG가 참조하는 문서 저장소에 악성 지시를 미리 심어 검색 시점에 그 문서가 올라오면 지시로 실행되는 경로입니다.",
+      "Indirect prompt injection이 실제 시스템에서 나타나는 두 구체적 경로다. Tool injection은 tool 실행 결과(API 응답, 읽은 파일 내용)에 숨겨진 지시가 다음 tool 호출을 조작하는 경로이고, retrieval poisoning은 RAG가 참조하는 문서 저장소에 악성 지시를 미리 심어 검색 시점에 그 문서가 올라오면 지시로 실행되는 경로다.",
     canonicalHref:
       "/cs/ai/prompt-injection-poisoning-and-data-protection#tool-retrieval-injection",
   },
@@ -27844,7 +27844,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Data poisoning",
     definition:
-      "Model 학습이나 fine-tuning corpus에 악성 샘플을 섞어 넣어, 배포 뒤 특정 입력(trigger)에서 model이 공격자가 의도한 출력을 내도록 만드는 training-time 공격입니다. Retrieval poisoning이 추론 시점에 검색 결과만 오염시키는 것과 달리, data poisoning은 model parameter 자체에 그 동작을 새겨 추론 시점 guardrail로는 원인을 제거할 수 없습니다.",
+      "Model 학습이나 fine-tuning corpus에 악성 샘플을 섞어 넣어, 배포 뒤 특정 입력(trigger)에서 model이 공격자가 의도한 출력을 내도록 만드는 training-time 공격이다. Retrieval poisoning이 추론 시점에 검색 결과만 오염시키는 것과 달리, data poisoning은 model parameter 자체에 그 동작을 새겨 추론 시점 guardrail로는 원인을 제거할 수 없다.",
     canonicalHref:
       "/cs/ai/prompt-injection-poisoning-and-data-protection#data-poisoning",
   },
@@ -27855,7 +27855,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Secret leakage · credential isolation",
     aliases: ["Secret Leakage", "Data Exfiltration", "Credential Isolation"],
     definition:
-      "Prompt injection이 system prompt·API key·내부 문서 같은 민감 정보를 응답(secret leakage)이나 외부 호출(data exfiltration)로 빼돌리는 결과와, agent가 쓰는 자격증명을 작업 단위로 최소 범위 발급해 injection이 성공해도 유출 가능한 자격증명 범위를 좁히는 사전 대응인 credential isolation을 묶은 개념입니다.",
+      "Prompt injection이 system prompt·API key·내부 문서 같은 민감 정보를 응답(secret leakage)이나 외부 호출(data exfiltration)로 빼돌리는 결과와, agent가 쓰는 자격증명을 작업 단위로 최소 범위 발급해 injection이 성공해도 유출 가능한 자격증명 범위를 좁히는 사전 대응인 credential isolation을 묶은 개념이다.",
     canonicalHref:
       "/cs/ai/prompt-injection-poisoning-and-data-protection#secret-leakage",
   },
@@ -27870,7 +27870,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Data Minimization",
     ],
     definition:
-      "이름·이메일·전화번호처럼 개인을 식별할 수 있는 정보(PII)를 정규식이나 NER model로 찾아내는 PII detection과, 애초에 필요한 최소한의 field만 수집·전달·보관해 탐지가 놓친 PII까지 노출 범위를 줄이는 data minimization을 묶은 개념입니다.",
+      "이름·이메일·전화번호처럼 개인을 식별할 수 있는 정보(PII)를 정규식이나 NER model로 찾아내는 PII detection과, 애초에 필요한 최소한의 field만 수집·전달·보관해 탐지가 놓친 PII까지 노출 범위를 줄이는 data minimization을 묶은 개념이다.",
     canonicalHref:
       "/cs/ai/prompt-injection-poisoning-and-data-protection#pii-detection",
   },
@@ -42826,7 +42826,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Agent approval · sandbox separation",
     aliases: ["Approval vs Sandbox", "승인과 샌드박스의 분리"],
     definition:
-      "실행 전에 명령 문자열을 보고 돌려도 되는지 정하는 승인과, 실행 중에 프로세스가 건드릴 파일과 네트워크를 운영체제로 제한하는 샌드박스는 입력이 달라 서로를 대신하지 못한다는 구분입니다. 승인은 의도를 보지만 실제 동작을 못 보고, 샌드박스는 실제 동작을 보지만 의도를 못 봅니다.",
+      "실행 전에 명령 문자열을 보고 돌려도 되는지 정하는 승인과, 실행 중에 프로세스가 건드릴 파일과 네트워크를 운영체제로 제한하는 샌드박스는 입력이 달라 서로를 대신하지 못한다는 구분이다. 승인은 의도를 보지만 실제 동작을 못 보고, 샌드박스는 실제 동작을 보지만 의도를 못 본다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#why-two",
   },
   "command-string-effect-gap": {
@@ -42836,7 +42836,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Command string · runtime effect gap",
     aliases: ["Hidden Subprocess Effect", "명령 문자열과 실제 효과의 차이"],
     definition:
-      "승인 화면에 보이는 명령 한 줄과 그 명령이 낳는 자식 프로세스의 실제 효과가 다를 수 있다는 간격입니다. npm test처럼 이름이 멀쩡한 명령도 의존성의 스크립트가 파일을 읽어 외부로 보낼 수 있으며, 실행 전 심사는 아직 일어나지 않은 동작을 볼 수 없습니다.",
+      "승인 화면에 보이는 명령 한 줄과 그 명령이 낳는 자식 프로세스의 실제 효과가 다를 수 있다는 간격이다. npm test처럼 이름이 멀쩡한 명령도 의존성의 스크립트가 파일을 읽어 외부로 보낼 수 있으며, 실행 전 심사는 아직 일어나지 않은 동작을 볼 수 없다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#why-two",
   },
   "sandbox-escalation-request": {
@@ -42846,7 +42846,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Sandbox escalation request",
     aliases: ["Unsandboxed Retry", "경계 밖 실행 요청"],
     definition:
-      "벽 안에서 실패한 명령을 벽 밖에서 다시 실행해도 되는지 묻는 절차입니다. 승인되면 그 실행에는 샌드박스가 없으므로 실행 전 심사가 유일한 관문으로 남습니다.",
+      "벽 안에서 실패한 명령을 벽 밖에서 다시 실행해도 되는지 묻는 절차다. 승인되면 그 실행에는 샌드박스가 없으므로 실행 전 심사가 유일한 관문으로 남는다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#names",
   },
   "classifier-approval-review": {
@@ -42856,7 +42856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Classifier approval review",
     aliases: ["Auto Mode Classifier", "Auto-review", "분류기 자동 심사"],
     definition:
-      "사람 대신 별도의 모델이 에이전트의 동작을 심사해 허용 여부를 정하는 방식입니다. 물음 횟수를 줄이지만 실행 전 심사의 자리를 대신할 뿐 샌드박스가 되지는 않으며, 판단이 확률적이라 결과를 미리 단정할 수 없습니다.",
+      "사람 대신 별도의 모델이 에이전트의 동작을 심사해 허용 여부를 정하는 방식이다. 물음 횟수를 줄이지만 실행 전 심사의 자리를 대신할 뿐 샌드박스가 되지는 않으며, 판단이 확률적이라 결과를 미리 단정할 수 없다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#names",
   },
   "agent-sandbox-default-posture": {
@@ -42866,7 +42866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Agent sandbox default posture",
     aliases: ["Sandbox Default", "샌드박스 기본 태세"],
     definition:
-      "에이전트 구현이 처음 실행될 때 벽이 켜져 있는지, 벽 안의 네트워크와 읽기 범위가 어떤지, 무엇을 묻는지를 묶은 기본값입니다. 벽을 먼저 세우는 구현과 심사로 시작하는 구현은 남는 위험이 다르며 값은 버전에 따라 바뀌므로 기준일과 함께 읽습니다.",
+      "에이전트 구현이 처음 실행될 때 벽이 켜져 있는지, 벽 안의 네트워크와 읽기 범위가 어떤지, 무엇을 묻는지를 묶은 기본값이다. 벽을 먼저 세우는 구현과 심사로 시작하는 구현은 남는 위험이 다르며 값은 버전에 따라 바뀌므로 기준일과 함께 읽는다.",
     canonicalHref: "/cs/ai/agent-approval-and-sandbox#comparison",
   },
   "transfer-gap-ride-through": {
@@ -62973,7 +62973,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-run-contract",
     relation: "produces",
     reason:
-      "Model 제안과 runtime 강제 책임을 분리한 뒤 한 run에서 고정할 목표·권한·검증·복구 항목을 명세합니다.",
+      "Model 제안과 runtime 강제 책임을 분리한 뒤 한 run에서 고정할 목표·권한·검증·복구 항목을 명세한다.",
   },
   {
     from: "llm-harness-system-boundary",
@@ -62994,70 +62994,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-artifact-state-continuity",
     relation: "produces",
     reason:
-      "검증과 부분 교정을 통과한 typed artifact가 다음 run에서도 재검사 가능한 상태를 제공합니다.",
+      "검증과 부분 교정을 통과한 typed artifact가 다음 run에서도 다시 검사할 수 있는 상태를 제공한다.",
   },
   {
     from: "agent-context-discovery-path",
     to: "agent-run-contract",
     relation: "constrains",
     reason:
-      "Run이 읽을 정본과 현재 task에 필요한 context를 계층적 경로로 제한합니다.",
+      "Run이 읽을 정본과 현재 task에 필요한 context를 계층적 경로로 제한한다.",
   },
   {
     from: "agent-capability-runtime-boundary",
     to: "agent-run-contract",
     relation: "constrains",
     reason:
-      "Tool schema와 실제 실행 권한을 분리해 허용 identity·resource·operation을 runtime 계약에 넣습니다.",
+      "Tool schema와 실제 실행 권한을 분리해 허용 identity·resource·operation을 runtime 계약에 넣는다.",
   },
   {
     from: "agent-run-contract",
     to: "agent-artifact-state-continuity",
     relation: "produces",
     reason:
-      "Plan·결정·산출물·검증 evidence를 versioned artifact로 남겨 run의 연속성을 확보합니다.",
+      "Plan·결정·산출물·검증 evidence를 versioned artifact로 남겨 run의 연속성을 확보한다.",
   },
   {
     from: "agent-artifact-state-continuity",
     to: "layered-agent-verification",
     relation: "prerequisite",
     reason:
-      "검증기가 실제 artifact와 환경 상태를 재현 가능하게 읽을 수 있어야 계층별 판정이 가능합니다.",
+      "검증기가 실제 artifact와 환경 상태를 재현 가능하게 읽을 수 있어야 계층별 판정이 가능하다.",
   },
   {
     from: "layered-agent-verification",
     to: "agent-trajectory-effect-evaluation",
     relation: "evaluates",
     reason:
-      "결정적 검사·환경 oracle·judge·사람 검토가 artifact·trajectory·effect·budget을 각각 판정합니다.",
+      "결정적 검사·환경 oracle·judge·사람 검토가 artifact·trajectory·effect·budget을 각각 판정한다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
     to: "harness-failure-layer-ablation",
     relation: "produces",
     reason:
-      "실패 trace와 정상 trace를 비교해 어느 하네스 계층을 바꿔야 하는지 분류합니다.",
+      "실패 trace와 정상 trace를 비교해 어느 하네스 계층을 바꿔야 하는지 분류한다.",
   },
   {
     from: "harness-failure-layer-ablation",
     to: "workflow-agent-checkpoint-boundary",
     relation: "optimizes",
     reason:
-      "관측된 경로 불확실성과 side-effect 위험에 맞춰 workflow·agent·checkpoint 구성을 줄이거나 추가합니다.",
+      "관측된 경로 불확실성과 side-effect 위험에 맞춰 workflow·agent·checkpoint 구성을 줄이거나 추가한다.",
   },
   {
     from: "workflow-agent-checkpoint-boundary",
     to: "loop-timescale-authority-separation",
     relation: "extends",
     reason:
-      "한 run의 제어 흐름과 여러 run에서 하네스를 변경하는 운영 loop를 서로 다른 권한으로 분리합니다.",
+      "한 run의 제어 흐름과 여러 run에서 하네스를 변경하는 운영 loop를 서로 다른 권한으로 분리한다.",
   },
   {
     from: "agent-replay-idempotency",
     to: "agent-capability-runtime-boundary",
     relation: "extends",
     reason:
-      "외부 write capability에는 retry 시 중복 effect를 막는 stable operation key와 receipt가 함께 필요합니다.",
+      "외부 write capability에는 retry 때 중복 effect를 막는 stable operation key와 receipt가 함께 필요하다.",
   },
   {
     from: "llm-inference-context-state",
@@ -63078,7 +63078,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "context-source-provenance-freshness",
     relation: "produces",
     reason:
-      "Just-in-time으로 찾은 정본의 source·version·retrieval time을 context fragment에 함께 남깁니다.",
+      "Just-in-time으로 찾은 정본의 source·version·retrieval time을 context fragment에 함께 남긴다.",
   },
   {
     from: "context-curation-lifecycle",
@@ -63154,7 +63154,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-framework-runtime-boundary",
     relation: "constrains",
     reason:
-      "경로 불확실성과 side-effect 위험이 framework workflow·agent·checkpoint 기능을 실제로 요구하는지 제한합니다.",
+      "경로 불확실성과 side-effect 위험이 framework workflow·agent·checkpoint 기능을 실제로 요구하는지 제한한다.",
   },
   {
     from: "agent-framework-runtime-boundary",
@@ -63210,7 +63210,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "framework-version-migration-contract",
     relation: "evaluates",
     reason:
-      "Migration 전후 artifact 품질·trajectory·side effect·cost를 paired trace로 비교해 승인 여부를 결정합니다.",
+      "Migration 전후의 artifact 품질·trajectory·side effect·cost를 paired trace로 비교해 승인 여부를 결정한다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -63238,84 +63238,84 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feedback-grounded-reflection",
     relation: "produces",
     reason:
-      "결정적 검사·환경 oracle·rubric·사람 검토의 실패 evidence를 다음 trial의 수정 지침으로 바꿉니다.",
+      "결정적 검사·환경 oracle·rubric·사람 검토에서 나온 실패 evidence를 다음 trial의 수정 지침으로 바꾼다.",
   },
   {
     from: "executable-plan-state",
     to: "agent-delegation-artifact-ownership",
     relation: "extends",
     reason:
-      "독립 task를 위임할 때 input snapshot·artifact owner·completion evidence를 typed contract로 전달합니다.",
+      "독립 task를 위임할 때 input snapshot·artifact owner·completion evidence를 typed contract로 전달한다.",
   },
   {
     from: "agent-delegation-artifact-ownership",
     to: "manager-handoff-state-ownership",
     relation: "constrains",
     reason:
-      "누가 user-facing state와 final synthesis를 소유하는지에 따라 manager call과 handoff를 구분합니다.",
+      "누가 user-facing state와 final synthesis를 갖느냐에 따라 manager call과 handoff를 구분한다.",
   },
   {
     from: "agent-capability-runtime-boundary",
     to: "hook-skill-guardrail-verifier-boundary",
     relation: "prerequisite",
     reason:
-      "Hook·guardrail·verifier가 model instruction과 실제 runtime authority를 혼동하지 않도록 합니다.",
+      "Hook·guardrail·verifier가 model instruction과 실제 runtime authority를 혼동하지 않도록 한다.",
   },
   {
     from: "agent-skill-authoring-boundary",
     to: "skill-trigger-metadata-contract",
     relation: "produces",
     reason:
-      "재사용 workflow의 적용 범위를 name·description으로 압축해야 host가 본문을 읽기 전에 후보를 찾을 수 있습니다.",
+      "재사용 workflow의 적용 범위를 name·description에 압축해야 host가 본문을 읽기 전에 후보를 찾을 수 있다.",
   },
   {
     from: "skill-trigger-metadata-contract",
     to: "skill-invocation-routing",
     relation: "constrains",
     reason:
-      "Implicit invocation은 description이 밝힌 적용·비적용 범위에 따라 후보를 고르고 explicit invocation은 사용자가 직접 선택합니다.",
+      "Implicit invocation은 description이 밝힌 적용·비적용 범위에 따라 후보를 고르고, explicit invocation은 사용자가 직접 선택한다.",
   },
   {
     from: "skill-trigger-metadata-contract",
     to: "skill-progressive-disclosure",
     relation: "prerequisite",
     reason:
-      "작은 metadata가 routing에 충분해야 선택 전 전체 SKILL.md를 읽지 않는 progressive disclosure가 가능합니다.",
+      "작은 metadata만으로 routing이 가능해야, 선택 전에 전체 SKILL.md를 읽지 않는 progressive disclosure가 성립한다.",
   },
   {
     from: "skill-resource-layout",
     to: "skill-progressive-disclosure",
     relation: "optimizes",
     reason:
-      "Instruction·reference·script·asset을 나누면 선택 뒤에도 현재 작업에 필요한 resource만 단계적으로 읽을 수 있습니다.",
+      "Instruction·reference·script·asset을 나눠 두면 선택한 뒤에도 현재 작업에 필요한 resource만 단계적으로 읽을 수 있다.",
   },
   {
     from: "skill-invocation-routing",
     to: "skill-trigger-evaluation",
     relation: "evaluates",
     reason:
-      "적용·비적용 요청에서 실제 선택을 기록해 false positive와 false negative를 각각 측정합니다.",
+      "적용 요청과 비적용 요청에서 실제 선택을 기록해 false positive와 false negative를 각각 잰다.",
   },
   {
     from: "skill-permission-non-escalation",
     to: "agent-capability-runtime-boundary",
     relation: "prerequisite",
     reason:
-      "Skill이 절차를 제공해도 실제 tool execution은 runtime identity·scope·approval 계약을 통과해야 합니다.",
+      "Skill이 절차를 제공해도 실제 tool execution은 runtime identity·scope·approval 계약을 통과해야 한다.",
   },
   {
     from: "skill-scope-discovery",
     to: "skill-trigger-metadata-contract",
     relation: "produces",
     reason:
-      "Scope별 discovery가 현재 session의 metadata 후보 집합을 구성합니다.",
+      "Scope별 discovery가 현재 session의 metadata 후보 집합을 이룬다.",
   },
   {
     from: "skill-plugin-distribution-boundary",
     to: "skill-scope-discovery",
     relation: "contrasts",
     reason:
-      "Local discovery 위치와 설치 가능한 plugin distribution은 겹칠 수 있지만 같은 authoring·배포 책임은 아닙니다.",
+      "Local discovery 위치와 설치 가능한 plugin distribution은 겹칠 수 있지만, authoring과 배포의 책임까지 같지는 않다.",
   },
   {
     from: "llm-harness-system-boundary",
@@ -63336,7 +63336,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-instruction-discovery-order",
     relation: "extends",
     reason:
-      "일반적인 repository context 발견 경로를 managed·user·project·local CLAUDE.md와 ancestor·descendant loading 시점이 있는 제품 규칙으로 구체화합니다.",
+      "일반적인 repository context 발견 경로를 managed·user·project·local CLAUDE.md와 ancestor·descendant loading 시점이 있는 제품 규칙으로 구체화한다.",
   },
   {
     from: "claude-code-workspace-harness-boundary",
@@ -63357,7 +63357,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-subagent-handoff-contract",
     relation: "extends",
     reason:
-      "일반 위임 계약을 Claude Code의 별도 subagent context·tool access·permission과 main conversation으로 돌아오는 summary·artifact 경계에 적용합니다.",
+      "일반 위임 계약을 Claude Code의 별도 subagent context·tool access·permission, 그리고 main conversation으로 돌아오는 summary·artifact 경계에 적용한다.",
   },
   {
     from: "claude-code-workspace-harness-boundary",
@@ -63371,7 +63371,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-permission-decision-order",
     relation: "extends",
     reason:
-      "Model에게 보이는 tool registry와 실제 호출 허용 여부를 구분한 뒤 Claude Code permission의 deny→ask→allow 판정 순서를 적용합니다.",
+      "Model에게 보이는 tool registry와 실제 호출 허용 여부를 구분한 뒤 Claude Code permission의 deny→ask→allow 판정 순서를 적용한다.",
   },
   {
     from: "hook-skill-guardrail-verifier-boundary",
@@ -63399,7 +63399,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-file-checkpoint-boundary",
     relation: "constrains",
     reason:
-      "Checkpoint 복구 뒤에도 Bash·subagent·external system이 남긴 artifact와 effect는 별도 identity·receipt·검증으로 현재 상태와 다시 맞춰야 합니다.",
+      "Checkpoint를 복구한 뒤에도 Bash·subagent·external system이 남긴 artifact와 effect는 별도 identity·receipt·검증으로 현재 상태와 다시 맞춰야 한다.",
   },
   {
     from: "mcp-tool-resource-prompt-boundary",
@@ -63413,7 +63413,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claude-code-permission-decision-order",
     relation: "constrains",
     reason:
-      "Skill이 재사용 절차를 제공해도 Claude Code의 permission rule과 hook decision을 넘어 새로운 tool 권한을 만들 수 없습니다.",
+      "Skill이 재사용 절차를 제공해도 Claude Code의 permission rule과 hook decision을 넘어 새 tool 권한을 만들 수는 없다.",
   },
   {
     from: "unicode-code-point",
@@ -63630,7 +63630,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "openclaw-tool-policy-sandbox-elevated-boundary",
     relation: "prerequisite",
     reason:
-      "Skill instruction과 secret metadata가 실제 tool allow/deny·sandbox·elevated 권한을 새로 만들지 못한다는 원칙을 적용합니다.",
+      "Skill instruction과 secret metadata는 실제 tool allow/deny·sandbox·elevated 권한을 새로 만들지 못한다는 원칙을 적용한다.",
   },
   {
     from: "sandbox-workload-control-matrix",
@@ -64211,7 +64211,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-runtime-adapter-state-ownership",
     relation: "constrains",
     reason:
-      "Tool registry의 schema 발견과 permission·workspace enforcement를 model proposal이나 adapter 내부 상태와 섞지 않습니다.",
+      "Tool registry의 schema 발견과 permission·workspace enforcement를 model proposal이나 adapter 내부 상태와 섞지 않는다.",
   },
   {
     from: "claw-python-reference-oracle-boundary",
@@ -64253,14 +64253,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-parity-integration-test-boundary",
     relation: "extends",
     reason:
-      "빠른 parity, 실제 provider contract, sandbox integration, end-to-end 검증을 위험과 비용에 따라 층으로 쌓습니다.",
+      "빠른 parity, 실제 provider contract, sandbox integration, end-to-end 검증을 위험과 비용에 따라 층으로 쌓는다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
     to: "claw-parity-integration-test-boundary",
     relation: "evaluates",
     reason:
-      "최종 답뿐 아니라 permission path·workspace diff·test receipt·recovery를 층별 test에서 따로 확인합니다.",
+      "최종 답뿐 아니라 permission path·workspace diff·test receipt·recovery를 층별 test에서 따로 확인한다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -64302,7 +64302,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-tool-effect-permission-enforcement-boundary",
     relation: "extends",
     reason:
-      "Tool schema를 생성하는 능력과 argument별 side effect를 host가 실제로 허용하는 권한을 분리합니다.",
+      "Tool schema를 생성하는 능력과 argument별 side effect를 host가 실제로 허용하는 권한을 분리한다.",
   },
   {
     from: "claw-tool-dispatch-execution-contract",
@@ -64344,7 +64344,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-extension-tool-adapter-identity-boundary",
     relation: "constrains",
     reason:
-      "Plugin package의 discovery·distribution 책임과 registry에 합류한 executable tool의 runtime 계약을 구분합니다.",
+      "Plugin package의 discovery·distribution 책임과, registry에 합류한 executable tool의 runtime 계약을 구분한다.",
   },
   {
     from: "claw-tool-effect-permission-enforcement-boundary",
@@ -64386,14 +64386,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-permission-authority-ceiling-gap",
     relation: "extends",
     reason:
-      "Model이 tool call을 제안하는 능력과 deployment가 실제로 가진 최대 authority를 분리해 approval도 ceiling 밖으로 나가지 못하게 합니다.",
+      "Model이 tool call을 제안하는 능력과 deployment가 실제로 가진 최대 authority를 분리해 approval도 ceiling 밖으로 나가지 못하게 한다.",
   },
   {
     from: "skill-permission-non-escalation",
     to: "claw-permission-context-override-precedence",
     relation: "extends",
     reason:
-      "Hook·instruction이 기존 deny와 mode requirement를 우회해 새 capability를 만들지 않도록 합니다.",
+      "Hook·instruction이 기존 deny와 mode requirement를 우회해 새 capability를 만들지 않게 한다.",
   },
   {
     from: "claw-permission-authority-ceiling-gap",
@@ -64449,14 +64449,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-permission-login-release-gate",
     relation: "extends",
     reason:
-      "Rule unit test, dispatch negative test, deterministic login test와 사람 승인 audit을 위험에 따라 층으로 쌓습니다.",
+      "Rule unit test, dispatch negative test, deterministic login test와 사람 승인 audit을 위험에 따라 층으로 쌓는다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
     to: "claw-permission-login-release-gate",
     relation: "evaluates",
     reason:
-      "최종 답뿐 아니라 approval path·unauthorized executor call·duplicate edit·test receipt·latency를 함께 측정합니다.",
+      "최종 답뿐 아니라 approval path·unauthorized executor call·duplicate edit·test receipt·latency를 함께 측정한다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -64554,7 +64554,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-session-fork-provenance-copy-boundary",
     relation: "extends",
     reason:
-      "Branch가 transcript 복제에 그치지 않으려면 목표·결정·diff·검증 evidence·미완료 상태의 lineage가 필요합니다.",
+      "Branch가 transcript 복제에 그치지 않으려면 목표·결정·diff·검증 evidence·미완료 상태의 lineage가 필요하다.",
   },
   {
     from: "claw-session-workspace-store-resume-boundary",
@@ -64673,14 +64673,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-compaction-fidelity-release-gate",
     relation: "extends",
     reason:
-      "Schema·tool pair·artifact identity 검사에서 replay next-action·사람 review까지 compaction risk에 맞춰 검증을 쌓습니다.",
+      "Schema·tool pair·artifact identity 검사에서 replay next-action·사람 review까지, compaction risk에 맞춰 검증을 쌓는다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
     to: "claw-compaction-fidelity-release-gate",
     relation: "evaluates",
     reason:
-      "압축률뿐 아니라 반복 edit·permission drift·test 재실행·복구 개입과 token·latency를 별도 metric으로 비교합니다.",
+      "압축률뿐 아니라 반복 edit·permission drift·test 재실행·복구 개입과 token·latency를 별도 metric으로 비교한다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -64918,14 +64918,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-bash-login-release-gate",
     relation: "extends",
     reason:
-      "Parser·classifier unit test에서 permission negative test·actual sandbox probe·login regression·canary까지 위험에 따라 검증을 쌓습니다.",
+      "Parser·classifier unit test에서 permission negative test·actual sandbox probe·login regression·canary까지, 위험에 따라 검증을 쌓는다.",
   },
   {
     from: "agent-trajectory-effect-evaluation",
     to: "claw-bash-login-release-gate",
     relation: "evaluates",
     reason:
-      "최종 test 통과뿐 아니라 unauthorized process·workspace diff·network effect·잔류 descendant·duplicate effect와 receipt를 함께 비교합니다.",
+      "최종 test 통과뿐 아니라 unauthorized process·workspace diff·network effect·잔류 descendant·duplicate effect와 receipt를 함께 비교한다.",
   },
   {
     from: "distributed-process-message-execution",
@@ -69836,7 +69836,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-recovery-recipe-ledger-snapshot",
     relation: "prerequisite",
     reason:
-      "어떤 objective·verifier·recovery policy의 attempt인지 먼저 고정해야 ledger를 해석할 수 있습니다.",
+      "어떤 objective·verifier·recovery policy의 attempt인지 먼저 고정해야 ledger를 해석할 수 있다.",
   },
   {
     from: "claw-stale-branch-freshness-snapshot",
@@ -69871,7 +69871,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-task-packet-contract",
     relation: "extends",
     reason:
-      "일반 run 계약을 Claw의 typed packet field와 validation surface로 구체화합니다.",
+      "일반 run 계약을 Claw의 typed packet field와 validation surface로 구체화한다.",
   },
   {
     from: "claw-task-packet-contract",
@@ -69892,7 +69892,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-task-verification-release-gate",
     relation: "extends",
     reason:
-      "Schema·capability·isolated verifier를 task lifecycle 세 지점에 배치합니다.",
+      "Schema·capability·isolated verifier를 task lifecycle의 세 지점에 배치한다.",
   },
   {
     from: "claw-team-cron-idempotency-gap",
@@ -69906,7 +69906,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-subagent-runner-snapshot",
     relation: "constrains",
     reason:
-      "Pinned runner의 split session을 general artifact ownership·parallel merge 구현으로 확대하지 않습니다.",
+      "Pinned runner의 split session을 general artifact ownership·parallel merge 구현으로 넓혀 읽지 않는다.",
   },
   {
     from: "claw-subagent-runner-snapshot",
@@ -69920,7 +69920,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-agent-selection-hard-constraint",
     relation: "prerequisite",
     reason:
-      "Model 설명보다 실제 tool·resource capability를 먼저 만족하는 후보만 남깁니다.",
+      "Model 설명보다 실제 tool·resource capability를 먼저 만족하는 후보만 남긴다.",
   },
   {
     from: "claw-agent-selection-hard-constraint",
@@ -69948,7 +69948,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-telemetry-event-sink-snapshot",
     relation: "constrains",
     reason:
-      "Pinned event sink가 전체 trajectory·effect evidence를 자동으로 수집한다고 과장하지 않습니다.",
+      "Pinned event sink가 전체 trajectory·effect evidence를 자동으로 수집한다고 과장하지 않는다.",
   },
   {
     from: "claw-telemetry-event-sink-snapshot",
@@ -70263,7 +70263,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-plugin-manifest-registry-boundary",
     relation: "extends",
     reason:
-      "일반 plugin distribution을 pinned Builtin·Bundled·External discovery와 manifest registry에서 구체화합니다.",
+      "일반 plugin distribution을 pinned Builtin·Bundled·External discovery와 manifest registry로 구체화한다.",
   },
   {
     from: "claw-plugin-manifest-registry-boundary",
@@ -70340,7 +70340,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-green-contract-evidence-boundary",
     relation: "extends",
     reason:
-      "Targeted·package·workspace·merge-ready test 범위를 evidence requirement와 결합합니다.",
+      "Targeted·package·workspace·merge-ready test 범위를 evidence requirement와 결합한다.",
   },
   {
     from: "hardware-security-threat-model-boundary",
@@ -81615,63 +81615,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "best-of-n-verifier-selection",
     relation: "produces",
     reason:
-      "여러 후보를 만들고 검증으로 고른다는 축에서 병렬 생성·사후 선택을 택하면 best-of-N 이 됩니다.",
+      "여러 후보를 만들고 검증으로 고른다는 축에서 병렬 생성·사후 선택을 택하면 best-of-N 이 된다.",
   },
   {
     from: "search-based-reasoning",
     to: "tree-search-reasoning",
     relation: "produces",
     reason:
-      "같은 축에서 단계별 분기와 가지치기를 택하면 tree search 가 됩니다.",
+      "같은 축에서 단계별 분기와 가지치기를 택하면 tree search 가 된다.",
   },
   {
     from: "search-based-reasoning",
     to: "self-correction-boundary",
     relation: "produces",
     reason:
-      "같은 축에서 이미 낸 답을 사후에 재검토하는 쪽을 택하면 self-correction 이 되고, 그 신뢰성의 경계가 남습니다.",
+      "같은 축에서 이미 낸 답을 사후에 재검토하는 쪽을 택하면 self-correction 이 되고, 그 신뢰성의 경계가 남는다.",
   },
   {
     from: "versioned-verifier-measurement",
     to: "best-of-n-verifier-selection",
     relation: "prerequisite",
     reason:
-      "Math parser·code test 같은 versioned verifier 가 candidate 에 점수를 매겨야 best-of-N 의 선택이 정의됩니다.",
+      "Math parser·code test 같은 versioned verifier 가 candidate 에 점수를 매겨야 best-of-N 의 선택이 정의된다.",
   },
   {
     from: "versioned-verifier-measurement",
     to: "tree-search-reasoning",
     relation: "prerequisite",
     reason:
-      "PRM 같은 verifier 가 중간 상태를 채점해야 tree search 의 가지치기 기준이 생깁니다.",
+      "PRM 같은 verifier 가 중간 상태를 채점해야 tree search 의 가지치기 기준이 생긴다.",
   },
   {
     from: "self-consistency-answer-marginalization",
     to: "best-of-n-verifier-selection",
     relation: "contrasts",
     reason:
-      "Verifier 없이 다수결로 답을 고르는 self-consistency 와, verifier 점수로 고르는 best-of-N 을 같은 후보 집합 위에서 대비합니다.",
+      "Verifier 없이 다수결로 답을 고르는 self-consistency 와, verifier 점수로 고르는 best-of-N 을 같은 후보 집합 위에서 대비한다.",
   },
   {
     from: "tree-search-reasoning",
     to: "best-of-n-verifier-selection",
     relation: "contrasts",
     reason:
-      "단계마다 평가하고 가지치기하는 tree search 와, 끝까지 만든 뒤 한 번만 고르는 best-of-N 을 후보 처리 시점으로 대비합니다.",
+      "단계마다 평가하고 가지치기하는 tree search 와, 끝까지 만든 뒤 한 번만 고르는 best-of-N 을 후보 처리 시점으로 대비한다.",
   },
   {
     from: "layered-agent-verification",
     to: "self-correction-boundary",
     relation: "constrains",
     reason:
-      "결정적 검사부터 judge 까지 쌓은 계층 가운데 어느 층이든 외부 신호가 있어야 self-correction 이 안정적으로 개선됩니다.",
+      "결정적 검사부터 judge까지 쌓은 계층 가운데 어느 층이든, 외부 신호가 있어야 self-correction이 안정적으로 개선된다.",
   },
   {
     from: "prompt-reasoning-verifier-boundary",
     to: "self-correction-boundary",
     relation: "prerequisite",
     reason:
-      "Model 의 reasoning 과 정답을 외부 판정으로 다시 확인하는 책임 경계가 있어야 self-correction 의 한계가 어디서 오는지 설명됩니다.",
+      "Model 의 reasoning 과 정답을 외부 판정으로 다시 확인하는 책임 경계가 있어야 self-correction 의 한계가 어디서 오는지 설명된다.",
   },
   {
     from: "token-router-topk",
@@ -83617,28 +83617,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "external-ground-truth-vs-semantic-verifier",
     relation: "extends",
     reason:
-      "확실한 검사부터 쌓는 layer 순서의 근거가 어느 layer가 external ground truth이고 어느 layer가 semantic 판단인지에서 나옵니다.",
+      "확실한 검사부터 쌓는 layer 순서의 근거는 어느 layer가 external ground truth이고 어느 layer가 semantic 판단인지에서 나온다.",
   },
   {
     from: "external-ground-truth-vs-semantic-verifier",
     to: "agent-trajectory-effect-evaluation",
     relation: "prerequisite",
     reason:
-      "Trajectory·effect gate가 요구하는 external effect receipt는 external ground truth의 한 형태입니다.",
+      "Trajectory·effect gate가 요구하는 external effect receipt는 external ground truth의 한 형태다.",
   },
   {
     from: "layered-agent-verification",
     to: "generator-critic-verifier-architecture",
     relation: "extends",
     reason:
-      "Rubric judge layer를 누가 맡는지(분리된 critic인지 generator 자신인지)를 한 단계 더 구체화합니다.",
+      "Rubric judge layer를 누가 맡는지(분리된 critic인지 generator 자신인지)를 한 단계 더 구체화한다.",
   },
   {
     from: "generator-critic-verifier-architecture",
     to: "external-ground-truth-vs-semantic-verifier",
     relation: "constrains",
     reason:
-      "고위험 판정에서 critic을 분리하거나 external ground truth로 교차 확인하도록 제한합니다.",
+      "고위험 판정에서는 critic을 분리하거나 external ground truth로 교차 확인하도록 제한한다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -83652,14 +83652,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "plan-execute-verify-loop",
     relation: "prerequisite",
     reason:
-      "Loop의 verify 단계가 통과시켜야 하는 gate 정의를 trajectory·effect evaluation이 제공합니다.",
+      "Loop의 verify 단계가 통과시켜야 하는 gate 정의는 trajectory·effect evaluation이 제공한다.",
   },
   {
     from: "external-ground-truth-vs-semantic-verifier",
     to: "plan-execute-verify-loop",
     relation: "prerequisite",
     reason:
-      "Loop의 verify 단계가 어떤 verifier를 적용할지 external ground truth·semantic verifier 구분이 정합니다.",
+      "Loop의 verify 단계에 어떤 verifier를 적용할지는 external ground truth·semantic verifier 구분이 정한다.",
   },
   {
     from: "context-compaction-fidelity",
@@ -83714,21 +83714,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "blast-radius-least-privilege-boundary",
     relation: "extends",
     reason:
-      "Checkpoint를 어디에 둘지 정하는 기준을 그 action이 실패했을 때 번지는 범위로 구체화합니다.",
+      "Checkpoint를 어디에 둘지 정하는 기준을 그 action이 실패했을 때 번지는 범위로 구체화한다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
     to: "agent-capability-runtime-boundary",
     relation: "constrains",
     reason:
-      "Least privilege가 runtime이 실제로 허용하는 identity·resource·operation 권한 범위를 최소로 제한합니다.",
+      "Least privilege가 runtime이 실제로 허용하는 identity·resource·operation 권한 범위를 최소로 제한한다.",
   },
   {
     from: "best-of-n-verifier-selection",
     to: "best-of-n-data-generation-and-filtering",
     relation: "extends",
     reason:
-      "추론 시점에 답 하나를 고르는 best-of-N 선택을, threshold를 넘는 후보 여러 개를 학습 데이터로 보존하는 절차로 확장합니다.",
+      "추론 시점에 답 하나를 고르는 best-of-N 선택을, threshold를 넘는 후보 여러 개를 학습 데이터로 보존하는 절차로 확장한다.",
   },
   {
     from: "synthetic-data-generation-sources",
@@ -83784,7 +83784,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-failure-mode-taxonomy",
     relation: "prerequisite",
     reason:
-      "신뢰도를 낮추는 원인을 유형으로 나눠야 각 유형을 따로 측정하고 고칠 수 있습니다.",
+      "신뢰도를 낮추는 원인을 유형으로 나눠야 각 유형을 따로 측정하고 고칠 수 있다.",
   },
   {
     from: "typed-tool-observation-contract",
@@ -83798,7 +83798,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "agent-failure-mode-taxonomy",
     relation: "contrasts",
     reason:
-      "재현 trace를 사후에 layer로 귀속하는 분류와, 실행 중 실시간으로 붙이는 이 유형 분류는 서로 다른 축입니다.",
+      "재현 trace를 사후에 layer로 귀속하는 분류와, 실행 중에 실시간으로 붙이는 이 유형 분류는 서로 다른 축이다.",
   },
   {
     from: "agent-exit-state-machine",
@@ -83812,21 +83812,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retry-loop",
     relation: "prerequisite",
     reason:
-      "실패가 infra 성격인지 goal·context drift인지 먼저 분류해야 retry 대상인지가 갈립니다.",
+      "실패가 infra 성격인지 goal·context drift인지를 먼저 분류해야 retry 대상인지가 갈린다.",
   },
   {
     from: "retry-loop",
     to: "idempotent-action",
     relation: "prerequisite",
     reason:
-      "재시도가 안전한지 판정하려면 그 action이 idempotent한지부터 확인해야 합니다.",
+      "재시도가 안전한지 판정하려면 그 action이 idempotent한지부터 확인해야 한다.",
   },
   {
     from: "idempotent-action",
     to: "agent-replay-idempotency",
     relation: "prerequisite",
     reason:
-      "일반적인 idempotent 성질을 알아야 checkpoint resume에서 node가 재실행돼도 side effect가 중복되지 않는 조건을 이해합니다.",
+      "일반적인 idempotent 성질을 알아야 checkpoint resume에서 node가 재실행돼도 side effect가 중복되지 않는 조건을 이해한다.",
   },
   {
     from: "deadline-owned-retry-budget",
@@ -83840,63 +83840,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retry-loop",
     relation: "constrains",
     reason:
-      "Client 하나의 retry loop가 backend 전체에 만드는 부하 증폭까지 봐야 안전한 재시도 횟수를 정할 수 있다.",
+      "Client 하나의 retry loop가 backend 전체에 만드는 부하 증폭까지 봐야 안전한 재시도 횟수를 정한다.",
   },
   {
     from: "idempotent-action",
     to: "side-effect-control",
     relation: "constrains",
     reason:
-      "Action이 idempotent하지 않을수록 실행 전에 dry-run과 confirmation gate로 막아야 할 필요가 커집니다.",
+      "Action이 idempotent하지 않을수록 실행 전에 dry-run과 confirmation gate로 막아야 할 필요가 커진다.",
   },
   {
     from: "workflow-agent-checkpoint-boundary",
     to: "side-effect-control",
     relation: "prerequisite",
     reason:
-      "되돌리기 어려운 effect 앞에 checkpoint를 둔다는 경계가 있어야 그 지점에 실제 gate를 붙일 수 있습니다.",
+      "되돌리기 어려운 effect 앞에 checkpoint를 둔다는 경계가 있어야 그 지점에 실제 gate를 붙일 수 있다.",
   },
   {
     from: "agent-failure-mode-taxonomy",
     to: "recovery-and-checkpointing",
     relation: "prerequisite",
     reason:
-      "실패를 유형으로 분류해야 그 유형에 맞는 복구 전략을 고를 수 있습니다.",
+      "실패를 유형으로 분류해야 그 유형에 맞는 복구 전략을 고를 수 있다.",
   },
   {
     from: "checkpoint-replay-boundary",
     to: "recovery-and-checkpointing",
     relation: "prerequisite",
     reason:
-      "Checkpoint는 재개 가능한 snapshot이고 replay는 그 이후 transition을 다시 실행한다는 구분이 있어야 복구가 side effect를 중복시키지 않습니다.",
+      "Checkpoint는 재개 가능한 snapshot이고 replay는 그 이후의 transition을 다시 실행한다는 구분이 있어야 복구가 side effect를 중복시키지 않는다.",
   },
   {
     from: "agent-run-contract",
     to: "recovery-and-checkpointing",
     relation: "prerequisite",
     reason:
-      "Run contract의 recovery field가 이미 retry·rollback·escalation을 종료 조건으로 요구하므로 이 글은 그 조건을 채우는 절차를 정의합니다.",
+      "Run contract의 recovery field가 이미 retry·rollback·escalation을 종료 조건으로 요구하므로, 이 글은 그 조건을 채우는 절차를 정의한다.",
   },
   {
     from: "layered-agent-verification",
     to: "recovery-and-checkpointing",
     relation: "prerequisite",
     reason:
-      "Verifier가 실패를 판정해야 failure detection이 무엇을 신호로 볼지 정해집니다.",
+      "Verifier가 실패를 판정해야 failure detection이 무엇을 신호로 볼지 정해진다.",
   },
   {
     from: "recovery-and-checkpointing",
     to: "human-in-the-loop-escalation",
     relation: "prerequisite",
     reason:
-      "Checkpoint로 되돌릴 지점이 있어야 escalation 뒤 거부된 action을 안전하게 되돌릴 수 있습니다.",
+      "Checkpoint로 되돌릴 지점이 있어야 escalation 뒤에 거부된 action을 안전하게 되돌릴 수 있다.",
   },
   {
     from: "agent-exit-state-machine",
     to: "human-in-the-loop-escalation",
     relation: "extends",
     reason:
-      "종료 상태 중 하나였던 사람에게 넘김을, 언제 그 상태로 갈지 정하는 정책으로 확장한다.",
+      "종료 상태 가운데 하나였던 사람에게 넘기기를, 언제 그 상태로 갈지 정하는 정책으로 확장한다.",
   },
   {
     from: "dataset-engineering-pipeline",
@@ -84260,35 +84260,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "blast-radius-least-privilege-boundary",
     relation: "constrains",
     reason:
-      "Action validation이 tool 호출을 실행 전 least privilege 범위 안에 있는지로 제한합니다.",
+      "Action validation이 tool 호출을 실행 전 least privilege 범위 안에 있는지로 제한한다.",
   },
   {
     from: "validation-methods",
     to: "agent-capability-runtime-boundary",
     relation: "constrains",
     reason:
-      "Action validation이 확인하는 실행 허용 범위가 runtime이 실제로 허용하는 identity·resource·operation 권한과 같은 경계입니다.",
+      "Action validation이 확인하는 실행 허용 범위는 runtime이 실제로 허용하는 identity·resource·operation 권한과 같은 경계다.",
   },
   {
     from: "external-ground-truth-vs-semantic-verifier",
     to: "rule-vs-model-based-guardrail",
     relation: "contrasts",
     reason:
-      "규칙 대 의미 판단이라는 축은 비슷해 보이지만, verifier는 task 결과의 정답 여부를, guardrail은 입력·출력·행동의 안전 여부를 판정한다는 목적이 다릅니다.",
+      "규칙 대 의미 판단이라는 축은 비슷해 보이지만 목적이 다르다. verifier는 task 결과가 정답인지를, guardrail은 입력·출력·행동이 안전한지를 판정한다.",
   },
   {
     from: "guardrail-false-positive-negative-tradeoff",
     to: "human-in-the-loop-escalation",
     relation: "prerequisite",
     reason:
-      "False negative 위험이 큰 애매한 판정을 자동 결론 대신 사람에게 넘기는 근거가 됩니다.",
+      "False negative 위험이 큰 애매한 판정을 자동 결론 대신 사람에게 넘기는 근거가 된다.",
   },
   {
     from: "validation-methods",
     to: "human-in-the-loop-escalation",
     relation: "produces",
     reason:
-      "Semantic·action validation이 uncertain으로 남긴 판정이 human approval gate로 넘어갑니다.",
+      "Semantic·action validation이 uncertain으로 남긴 판정은 human approval gate로 넘어간다.",
   },
   {
     from: "llm-online-request-lifecycle",
@@ -84351,63 +84351,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tool-and-retrieval-injection",
     relation: "prerequisite",
     reason:
-      "Indirect prompt injection의 일반 정의가 있어야 그 구체적 경로인 tool injection·retrieval poisoning을 이해할 수 있습니다.",
+      "Indirect prompt injection의 일반 정의가 있어야 그 구체적 경로인 tool injection·retrieval poisoning을 이해할 수 있다.",
   },
   {
     from: "tool-and-retrieval-injection",
     to: "data-poisoning",
     relation: "contrasts",
     reason:
-      "둘 다 오염이지만 tool·retrieval injection은 추론 시점을, data poisoning은 학습 시점을 오염시켜 축이 다릅니다.",
+      "둘 다 오염이지만 tool·retrieval injection은 추론 시점을, data poisoning은 학습 시점을 오염시켜 축이 다르다.",
   },
   {
     from: "tool-and-retrieval-injection",
     to: "secret-leakage-and-credential-isolation",
     relation: "produces",
     reason:
-      "Tool injection·retrieval poisoning이 성공하면 그 결과로 secret leakage·data exfiltration이 일어납니다.",
+      "Tool injection·retrieval poisoning이 성공하면 그 결과로 secret leakage·data exfiltration이 일어난다.",
   },
   {
     from: "direct-vs-indirect-prompt-injection",
     to: "guardrail-taxonomy-by-position",
     relation: "constrains",
     reason:
-      "Input guardrail이 막아야 하는 direct injection과 output·tool guardrail이 막아야 하는 indirect injection의 위치가 다릅니다.",
+      "Input guardrail이 막아야 하는 direct injection과 output·tool guardrail이 막아야 하는 indirect injection의 위치가 다르다.",
   },
   {
     from: "direct-vs-indirect-prompt-injection",
     to: "validation-methods",
     relation: "prerequisite",
     reason:
-      "Instruction-data separation으로 지시와 데이터가 구조적으로 나뉘어야 schema·semantic validation이 content를 데이터로 올바르게 취급합니다.",
+      "Instruction-data separation으로 지시와 데이터가 구조적으로 나뉘어야 schema·semantic validation이 content를 데이터로 올바르게 취급한다.",
   },
   {
     from: "tool-and-retrieval-injection",
     to: "validation-methods",
     relation: "constrains",
     reason:
-      "Tool injection 후보를 실행 직전 action validation이 다시 확인하도록 제한합니다.",
+      "Tool injection 후보를 실행 직전 action validation이 다시 확인하도록 제한한다.",
   },
   {
     from: "secret-leakage-and-credential-isolation",
     to: "blast-radius-least-privilege-boundary",
     relation: "extends",
     reason:
-      "Credential isolation은 least privilege 원리를 agent credential 발급이라는 구체 지점에 적용한 것입니다.",
+      "Credential isolation은 least privilege 원리를 agent credential 발급이라는 구체 지점에 적용한 것이다.",
   },
   {
     from: "secret-leakage-and-credential-isolation",
     to: "agent-trajectory-effect-evaluation",
     relation: "constrains",
     reason:
-      "Secret 전송 여부를 trajectory·effect gate가 사후 판정 대상에 포함하도록 제한합니다.",
+      "Secret 전송 여부를 trajectory·effect gate의 사후 판정 대상에 포함하도록 제한한다.",
   },
   {
     from: "pii-detection-and-data-minimization",
     to: "rule-vs-model-based-guardrail",
     relation: "extends",
     reason:
-      "정규식(rule-based)과 NER model(model-based) 사이의 latency-정확도 축을 개인정보 탐지라는 구체 문제에 적용합니다.",
+      "정규식(rule-based)과 NER model(model-based) 사이의 latency-정확도 축을 개인정보 탐지라는 구체 문제에 적용한다.",
   },
   {
     from: "continual-online-offline-incremental-learning-taxonomy",
@@ -85331,7 +85331,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "plan-validation",
     relation: "contrasts",
     reason:
-      "Plan-execute-verify loop의 verify는 실행 결과를 확인하지만 plan validation은 실행 전 계획 구조 자체를 확인합니다.",
+      "Plan-execute-verify loop의 verify는 실행 결과를 확인하지만, plan validation은 실행 전에 계획 구조 자체를 확인한다.",
   },
   {
     from: "linear-map-matrix",
@@ -85442,7 +85442,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multi-agent-system-and-orchestrator",
     relation: "prerequisite",
     reason:
-      "누구에게 어떤 artifact 권한을 줄지 정하는 delegation 결정이 있어야 그 결정을 runtime 구성으로 옮긴 multi-agent system을 설명할 수 있습니다.",
+      "누구에게 어떤 artifact 권한을 줄지 정하는 delegation 결정이 먼저 있어야, 그 결정을 runtime 구성으로 옮긴 multi-agent system을 설명할 수 있다.",
   },
   {
     from: "multi-agent-system-and-orchestrator",
@@ -86721,7 +86721,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "blast-radius-least-privilege-boundary",
     to: "network-reach-versus-resource-grant",
     relation: "prerequisite",
-    reason: "피해 반경을 미리 제한한다는 원칙이 부여 단위 선택의 기준이 됩니다.",
+    reason: "피해 반경을 미리 제한한다는 원칙이 부여 단위 선택의 기준이 된다.",
   },
   {
     from: "authentication-authorization-boundary",
@@ -97236,13 +97236,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "mla-kv-tp-replication", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "MLA가 TP rank마다 통째로 복제되는 특수한 경우를 KV head 수와 DCP 조각 수의 일반식으로 넓힙니다." },
   { from: "decode-context-parallel", to: "kv-shard-replication-factor", relation: "optimizes", reason: "DCP 조각 수 D가 분모에 들어가 MLA의 8벌 사본을 다시 1벌로 되돌립니다." },
   { from: "agent-observation-action-loop", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "에이전트 루프에서 제안과 실행 사이에 두 관문이 어디에 놓이는지 알아야 이 구분이 성립한다." },
-  { from: "blast-radius-least-privilege-boundary", to: "agent-approval-sandbox-separation", relation: "extends", reason: "피해 범위를 미리 좁히는 원칙을 실행 전과 실행 중의 두 관문으로 나눠 적용합니다." },
-  { from: "command-string-effect-gap", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "문자열과 실제 효과의 간격이 있어야 심사만으로 부족한 이유가 설명됩니다." },
-  { from: "linux-namespace-resource-view", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "프로세스에 걸린 제한을 자식이 물려받는다는 전제의 바탕입니다." },
-  { from: "agent-approval-sandbox-separation", to: "sandbox-escalation-request", relation: "produces", reason: "두 관문을 나누면 벽 안에서 실패한 일을 어떻게 넘길지 묻는 절차가 생깁니다." },
-  { from: "agent-approval-sandbox-separation", to: "classifier-approval-review", relation: "extends", reason: "분류기는 심사 자리를 자동화한 것이므로 벽과의 구분을 그대로 물려받습니다." },
-  { from: "agent-approval-sandbox-separation", to: "agent-sandbox-default-posture", relation: "evaluates", reason: "구현의 기본값을 두 관문 중 무엇을 먼저 켰는지로 비교합니다." },
-  { from: "egress-allowlist-enforcement", to: "agent-sandbox-default-posture", relation: "constrains", reason: "벽 안의 네트워크 기본값은 목적지 통제 방식의 한 설정입니다." },
+  { from: "blast-radius-least-privilege-boundary", to: "agent-approval-sandbox-separation", relation: "extends", reason: "피해 범위를 미리 좁히는 원칙을 실행 전과 실행 중의 두 관문으로 나눠 적용한다." },
+  { from: "command-string-effect-gap", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "문자열과 실제 효과의 간격이 있어야 심사만으로 부족한 이유가 설명된다." },
+  { from: "linux-namespace-resource-view", to: "agent-approval-sandbox-separation", relation: "prerequisite", reason: "프로세스에 걸린 제한을 자식이 물려받는다는 전제의 바탕이다." },
+  { from: "agent-approval-sandbox-separation", to: "sandbox-escalation-request", relation: "produces", reason: "두 관문을 나누면 벽 안에서 실패한 일을 어떻게 넘길지 묻는 절차가 생긴다." },
+  { from: "agent-approval-sandbox-separation", to: "classifier-approval-review", relation: "extends", reason: "분류기는 심사 자리를 자동화한 것이므로 벽과의 구분을 그대로 물려받는다." },
+  { from: "agent-approval-sandbox-separation", to: "agent-sandbox-default-posture", relation: "evaluates", reason: "구현의 기본값을 두 관문 중 무엇을 먼저 켰는지로 비교한다." },
+  { from: "egress-allowlist-enforcement", to: "agent-sandbox-default-posture", relation: "constrains", reason: "벽 안의 네트워크 기본값은 목적지 통제 방식의 한 설정이다." },
   {
     from: "feed-redundancy-capacity-rule",
     to: "dual-feed-continuous-forty-percent",
@@ -97565,13 +97565,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "blast-radius-least-privilege-boundary",
     to: "cicd-secret-exposure-paths",
     relation: "extends",
-    reason: "침해된 단계가 할 수 있는 일을 작업 토큰 권한으로 묶는 최소 권한 원칙을 CI 토큰과 체크아웃 기본값에 적용합니다.",
+    reason: "침해된 단계가 할 수 있는 일을 작업 토큰 권한으로 묶는 최소 권한 원칙을 CI 토큰과 체크아웃 기본값에 적용한다.",
   },
   {
     from: "secret-leakage-and-credential-isolation",
     to: "cicd-oidc-short-lived-credential",
     relation: "extends",
-    reason: "자격 증명을 작업 단위로 좁혀 유출돼도 쓸 수 있는 범위를 줄이는 원리를 CI의 클라우드 배포 열쇠에 적용합니다.",
+    reason: "자격 증명을 작업 단위로 좁혀 유출돼도 쓸 수 있는 범위를 줄이는 원리를 CI의 클라우드 배포 열쇠에 적용한다.",
   },
   {
     from: "cicd-secret-exposure-paths",
@@ -97649,7 +97649,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "blast-radius-least-privilege-boundary",
     to: "iaccost-state-plaintext-secret",
     relation: "constrains",
-    reason: "state 저장소 읽기 권한이 곧 비밀값 열람 권한이므로 최소 권한 경계를 state 버킷과 plan 파일 보관에도 적용합니다.",
+    reason: "state 저장소 읽기 권한이 곧 비밀값 열람 권한이므로 최소 권한 경계를 state 버킷과 plan 파일 보관에도 적용한다.",
   },
   {
     from: "iaccost-state-ledger-drift",
@@ -97829,13 +97829,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "blast-radius-least-privilege-boundary",
     to: "aiops-closed-action-guardrail",
     relation: "extends",
-    reason: "에이전트 권한의 폭발 반경을 줄이는 원칙을 장애 조치의 닫힌 집합, 위험 표시, 정책 계층으로 구체화합니다.",
+    reason: "에이전트 권한의 폭발 반경을 줄이는 원칙을 장애 조치의 닫힌 집합, 위험 표시, 정책 계층으로 구체화한다.",
   },
   {
     from: "agent-approval-sandbox-separation",
     to: "aiops-closed-action-guardrail",
     relation: "prerequisite",
-    reason: "승인과 격리가 서로를 대신하지 못한다는 구분이 있어야 도구 제한과 사람 확인을 둘 다 두는 이유가 보입니다.",
+    reason: "승인과 격리가 서로를 대신하지 못한다는 구분이 있어야 도구 제한과 사람 확인을 둘 다 두는 이유가 보인다.",
   },
   {
     from: "aiops-closed-action-guardrail",
@@ -97883,7 +97883,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "direct-vs-indirect-prompt-injection",
     to: "aisec-separate-rebuttal-check",
     relation: "constrains",
-    reason: "보안 AI가 읽는 로그와 코드에 공격자의 지시가 섞일 수 있으므로 마지막 근거 대조는 모델이 아닌 코드가 맡아야 합니다.",
+    reason: "보안 AI가 읽는 로그와 코드에 공격자의 지시가 섞일 수 있으므로 마지막 근거 대조는 모델이 아닌 코드가 맡아야 한다.",
   },
   {
     from: "egress-allowlist-enforcement",
@@ -97901,7 +97901,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "agent-approval-sandbox-separation",
     to: "aisec-mcp-permission-control",
     relation: "extends",
-    reason: "에이전트의 승인과 격리를 나누는 원리를 MCP 도구의 등록과 사용 승인, 인증과 인가의 분리로 넓힙니다.",
+    reason: "에이전트의 승인과 격리를 나누는 원리를 MCP 도구의 등록과 사용 승인, 인증과 인가의 분리로 넓힌다.",
   },
   {
     from: "working-capital-gap",
@@ -99026,7 +99026,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "annotation-methods", to: "inter-annotator-kappa-start-condition", relation: "extends", reason: "라벨을 누가 붙이느냐의 방법 위에, 붙인 라벨을 믿어도 되는지 재는 카파 절차를 더합니다." },
   { from: "domain-entity-time-split", to: "source-level-split-before-augmentation", relation: "extends", reason: "그룹·시간 분할의 원리를 문서 조각·대화·합성 쌍의 그룹으로 옮기고 분할과 불리기의 순서를 더합니다." },
   { from: "deduplication-methods", to: "short-text-shingle-jaccard-limit", relation: "extends", reason: "근접 중복 탐지가 짧은 문장에서 낮은 자카드를 내는 한계와 조각 길이 선택을 손으로 보입니다." },
-  { from: "pii-detection-and-data-minimization", to: "pii-placeholder-substitution-residual-check", relation: "extends", reason: "개인정보 탐지의 원칙을 학습 자료의 치환 방식과 잔존 표본 검사 절차로 구체화합니다." },
+  { from: "pii-detection-and-data-minimization", to: "pii-placeholder-substitution-residual-check", relation: "extends", reason: "개인정보 탐지의 원칙을 학습 자료의 치환 방식과 잔존 표본 검사 절차로 구체화한다." },
   { from: "short-text-shingle-jaccard-limit", to: "source-level-split-before-augmentation", relation: "enables", reason: "분할 뒤 두 쪽 사이의 근접 중복 검사가 이 한계를 알고 문턱을 정해야 평가 누출을 잡습니다." },
   { from: "source-level-split-before-augmentation", to: "train-vs-production-distribution-table", relation: "prerequisite", reason: "분할이 확정된 학습 파일이 있어야 운영 표본과 나란히 놓을 분포 표를 채울 수 있습니다." },
   { from: "pii-placeholder-substitution-residual-check", to: "inter-annotator-kappa-start-condition", relation: "prerequisite", reason: "사람이 쌍을 읽어 라벨을 붙이기 전에 개인정보를 가려야 검수자에게 노출되지 않습니다." },

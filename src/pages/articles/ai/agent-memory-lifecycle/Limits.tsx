@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MEMORY_RULES_SHORT } from "./viz/instruction.shorts";
+import { MEMORY_COMPACTION_SHORT } from "./viz/compaction.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -48,6 +51,7 @@ export default function Limits() {
     <>
       <section id="instruction-files" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 지시 파일은 사람이 쓰는 주입 층이므로 짧은 지도로 둔다</h2>
+        <ShortExplainer spec={MEMORY_RULES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             지시 파일은 메모와 같은 자리에 들어오지만 쓰는 주체가 다르다. AGENTS.md는 사람이 에이전트에게 알려 주는 저장소 안내서로, 필수 필드 없이 마크다운이면 되고 하위 폴더에 두면 편집 중인 파일에서 가장 가까운 것이 먼저 적용된다(2026-12-24 확인).
@@ -107,6 +111,7 @@ export default function Limits() {
 
       <section id="compaction" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 압축은 메모리가 아니고, 검색은 기록 층의 수단이다</h2>
+        <ShortExplainer spec={MEMORY_COMPACTION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             압축은 창이 가득 찰 때 오래된 대화를 요약으로 바꿔 같은 세션을 이어 가는 일이다. Anthropic의 메모리 글은 정의에서 압축을 메모리 밖에 둔다. 요약은 그 세션이 끝나면 함께 사라지고 다음 세션으로 전해지지 않기 때문이다.

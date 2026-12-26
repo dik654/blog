@@ -4,12 +4,12 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["요청", "후보 선택", "지침 읽기", "자료 확장", "권한 확인", "결과 검증"] as const;
 const NOTES = [
-  "사용자는 ‘이 PR에서 실패한 CI를 고치고 검증 결과를 보고해 주세요’라고 요청합니다. 아직 어떤 Skill도 선택되지 않았고 파일이나 외부 서비스도 바뀌지 않았습니다.",
-  "실행 환경은 사용할 수 있는 Skill의 name·description·path를 보여줍니다. 요청과 적용 조건이 맞는 gh-fix-ci가 후보로 선택되지만, 이 metadata만으로 작업하지는 않습니다.",
-  "선택된 Skill의 SKILL.md 전체를 읽어 재현→최소 수정→재검증→보고 순서를 얻습니다. 이 지침은 system 권한이 아니라 사용자 입력과 같은 우선순위의 작업 지식입니다.",
-  "실패 원인을 확인할 때 references/ci-policy.md와 scripts/reproduce.sh만 엽니다. 설치된 모든 참고 파일을 한꺼번에 context에 넣지 않습니다.",
-  "Skill은 shell이나 GitHub 권한을 새로 만들지 않습니다. 실행 환경이 현재 workspace와 허용된 tool 범위를 확인하며, 요청하지 않은 push는 시작하지 않습니다.",
-  "한 파일을 수정하고 실패한 검사와 관련 회귀 검사를 다시 실행합니다. exit 0·변경 파일·남은 위험을 결과로 남겨야 작업 완료를 주장할 수 있습니다.",
+  "사용자가 ‘이 PR에서 실패한 CI를 고치고 검증 결과를 보고해 주세요’라고 요청한 순간이다. 아직 선택된 Skill은 없고, 파일도 외부 서비스도 그대로다.",
+  "실행 환경이 쓸 수 있는 Skill의 name·description·path를 보여 주면, 요청과 적용 조건이 맞는 gh-fix-ci가 후보로 뽑힌다. 다만 이 metadata만 보고 일을 시작하지는 않는다.",
+  "선택된 Skill의 SKILL.md 전체를 읽으면 재현→최소 수정→재검증→보고 순서를 얻는다. 이 지침은 system 권한이 아니고, 사용자 입력과 같은 우선순위를 갖는 작업 지식이다.",
+  "실패 원인을 확인할 때 여는 것은 references/ci-policy.md와 scripts/reproduce.sh뿐이다. 설치된 참고 파일을 한꺼번에 context에 넣지 않는다.",
+  "Skill이 shell이나 GitHub 권한을 새로 만들지는 않는다. 실행 환경이 현재 workspace와 허용된 tool 범위를 확인하고, 요청받지 않은 push는 시작하지 않는다.",
+  "한 파일을 고치고 실패했던 검사와 관련 회귀 검사를 다시 돌린다. exit 0·변경 파일·남은 위험을 결과로 남겨야 작업이 끝났다고 말할 수 있다.",
 ] as const;
 
 const NODES = [
@@ -61,7 +61,7 @@ function FlowDiagram({ active }: { active: number }) {
         </g>;
       })}
       <circle cx={active === 0 ? 116 : active === 1 ? 242 : active === 2 ? 372 : active === 3 ? 506 : active === 4 ? 506 : 372} cy={active === 0 ? 145 : active <= 2 ? 71 : active === 3 ? 82 : 255} r="4" className="fill-primary" />
-      <text x="320" y="301" textAnchor="middle" className="fill-muted-foreground text-[9px]">Skill은 경로를 안내하고 · 실행 환경은 권한을 판정하고 · 도구는 실제 효과를 만듭니다</text>
+      <text x="320" y="301" textAnchor="middle" className="fill-muted-foreground text-[9px]">Skill은 경로 안내 · 실행 환경은 권한 판정 · 도구는 실제 효과</text>
       </svg>
     </div>
   );
@@ -70,7 +70,7 @@ function FlowDiagram({ active }: { active: number }) {
 export default function SkillRequestTraceViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   return (
-    <VizFrame eyebrow="한 요청 · 세 책임" title="작업 지식은 필요한 순간에 펼치고, 실행 권한은 그대로 둡니다" description="CI 수정 요청 하나가 후보 metadata에서 검증 결과까지 이동하는 과정을 따라갑니다." note="OpenAI의 2026-10-25 공식 문서에 맞춘 개념도입니다. 실제 후보 선택과 도구 권한은 사용하는 제품·실행 환경에 따라 달라집니다." canvasClassName="p-3 sm:p-7">
+    <VizFrame eyebrow="한 요청 · 세 책임" title="작업 지식은 필요할 때 펼치고 실행 권한은 그대로" description="CI 수정 요청 하나가 후보 metadata에서 검증 결과까지 옮겨 가는 과정을 따라가 보자." note="OpenAI의 2026-10-25 공식 문서에 맞춘 개념도다. 실제 후보 선택과 도구 권한은 쓰는 제품과 실행 환경에 따라 달라진다." canvasClassName="p-3 sm:p-7">
       <div id={scenes.playbackId} data-viz-canvas data-viz-scene="skill-request-trace-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="CI 수정 요청이 Skill을 거쳐 실행되고 검증되는 과정" onKeyDown={scenes.onKeyDown} className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(39rem,calc(100svh-8rem))] sm:min-h-[33rem] sm:overflow-y-auto">
         <div data-viz-live-only className="flex flex-none flex-col justify-center">
           <p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p>

@@ -12,17 +12,17 @@ const SCENES = [
   {
     label: "전용 adapter로 잇기",
     summary: `${HOSTS} × ${SERVICES} = ${HOSTS * SERVICES}종`,
-    note: "모든 host가 모든 service를 쓴다고 단순화하면, host 하나가 service 넷과 각각 따로 연결되므로 선이 3×4 = 12개입니다. Host나 service가 하나 늘 때마다 상대편 수만큼 선이 늘어납니다.",
+    note: "모든 host가 모든 service를 쓴다고 단순화하면, host 하나가 service 넷과 각각 따로 연결되므로 선이 3×4 = 12개다. Host나 service가 하나 늘 때마다 상대편 수만큼 선이 더 생긴다.",
   },
   {
     label: "공통 protocol 경계에 맞추기",
     summary: `${HOSTS} + ${SERVICES} = ${HOSTS + SERVICES}종`,
-    note: "각 host와 service가 가운데 protocol 경계에 한 번씩만 맞추면 선은 3+4 = 7개입니다. 줄어드는 것은 반복되는 연결 형식이며, integration마다 난이도와 보안 비용이 같다는 뜻은 아닙니다.",
+    note: "각 host와 service가 가운데 protocol 경계에 한 번씩만 맞추면 선은 3+4 = 7개로 끝난다. 줄어드는 것은 반복되는 연결 형식이며, integration마다 난이도와 보안 비용이 같다는 뜻은 아니다.",
   },
   {
     label: "형식이 통해도 권한은 따로",
     summary: "해석 가능 ≠ 실행 권한",
-    note: "MCP message를 해석할 수 있다는 사실만으로 파일 변경 권한이 생기지는 않습니다. 실제 실행 권한과 승인·격리는 host와 server가 각각 판정합니다.",
+    note: "MCP message를 해석할 수 있다는 사실만으로 파일 변경 권한이 생기지는 않는다. 실제 실행 권한과 승인·격리는 host와 server가 각각 판정한다.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ export default function AdapterCountViz() {
     <SceneShell
       eyebrow="연결 수"
       title="Host 3개 × service 4개: 12종에서 7종으로"
-      description="왼쪽 H1~H3은 host(사용자가 쓰는 AI application), 오른쪽 S1~S4는 연결할 service입니다. 선 하나가 따로 만들고 유지해야 하는 연결 한 종류입니다. 모든 host가 모든 service를 쓴다고 단순화했습니다(가정)."
+      description="왼쪽 H1~H3은 host(사용자가 쓰는 AI application), 오른쪽 S1~S4는 연결할 service다. 선 하나는 따로 만들고 유지해야 하는 연결 한 종류이며, 모든 host가 모든 service를 쓴다고 단순화했다(가정)."
       ariaLabel="전용 연결 12종과 공통 protocol 7종, 그리고 권한이 별도라는 점을 비교하는 그림"
       scenes={SCENES}
       render={(active) => {

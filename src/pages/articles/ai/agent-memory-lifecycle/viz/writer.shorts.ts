@@ -13,7 +13,7 @@ const TABLE = (role: string, tone: ShortNode["tone"] = "store"): ShortNode => ({
 export const MEMORY_WRITER_SHORT: ShortExplainerSpec = {
   id: "memory-single-writer",
   tag: "8장 · 쓰는 주체",
-  question: "여러 에이전트가 한 표에 쓰면 무엇이 사라질까?",
+  question: "여럿이 한 표에 쓰면?",
   scenes: [
     {
       label: "한 표",

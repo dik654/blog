@@ -39,7 +39,7 @@ export function AgentRuntimePathLocator() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
-          <p className="mt-3 break-keep text-base font-bold leading-7">사람의 승인을 기다리거나 실행 프로세스가 중단돼도 같은 요청을 어디서부터 이어야 합니까?</p>
+          <p className="mt-3 break-keep text-base font-bold leading-7">사람의 승인을 기다리거나 실행 프로세스가 중단돼도 같은 요청을 어디서부터 이어야 할까?</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
           <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
@@ -56,7 +56,7 @@ export function AgentRuntimePathReturn() {
   return (
     <aside id="agent-runtime-path-return" className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 에이전트 실행 수명 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
-      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">새 worker는 마지막 checkpoint에서 완료되지 않은 node를 다시 실행할 수 있습니다. 외부 효과는 같은 작업 key로 기존 결과를 먼저 확인하고, 영수증을 검증한 뒤 완료 상태에 연결합니다.</p>
+      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">새 worker는 마지막 checkpoint에서 완료되지 않은 node를 다시 실행할 수 있다. 그래서 외부 효과는 같은 작업 key로 기존 결과를 먼저 확인하고, 영수증을 검증한 뒤 완료 상태에 연결한다.</p>
       <Link to="/cs/ai/agent-runtime-selection#comparison" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">다음 주제 · 같은 환불 사례로 Runtime 선택하기 →</Link>
     </aside>
   );
@@ -78,7 +78,7 @@ export function AgentRuntimeSelectionLocator() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">실무</span>
-          <p className="mt-3 break-keep text-base font-bold leading-7">A-104 환불을 안전하게 재개하려면 직접 구현과 네 Runtime 후보를 어떤 근거로 비교해야 합니까?</p>
+          <p className="mt-3 break-keep text-base font-bold leading-7">A-104 환불을 안전하게 재개하려면 직접 구현과 네 Runtime 후보를 어떤 근거로 비교해야 할까?</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
           <p className="text-[10px] font-bold text-muted-foreground">시작할 개념 앵커</p>
@@ -95,7 +95,7 @@ export function AgentRuntimeSelectionReturn() {
   return (
     <aside id="agent-runtime-selection-return" className="not-prose my-8 border-y border-border py-5" aria-label="Runtime 선택 결과를 실행 수명 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">선택 결과</p>
-      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">후보 이름보다 A-104의 상태·승인·재개·외부 효과를 누가 소유하는지 먼저 적습니다. 같은 실패를 주입해 직접 구현보다 복구 가능성이 나아질 때만 Runtime을 채택하고, 진행 중인 checkpoint를 되돌릴 수 있는 이관 경로를 함께 확정합니다.</p>
+      <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">후보 이름보다 A-104의 상태·승인·재개·외부 효과를 누가 소유하는지부터 적는다. 같은 실패를 주입해 직접 구현보다 복구 가능성이 나아질 때만 Runtime을 채택하고, 진행 중인 checkpoint를 되돌릴 수 있는 이관 경로를 함께 확정한다.</p>
       <Link to="/cs/ai/claude-code#overview" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">다음 주제 · Runtime을 실제 제품 하네스에 연결하기 →</Link>
     </aside>
   );

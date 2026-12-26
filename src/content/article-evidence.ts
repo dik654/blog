@@ -14374,7 +14374,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Where LLM Agents Fail and How They can Learn From Failures (arXiv 2509.25370)",
       href: "https://arxiv.org/abs/2509.25370",
-      note: "Agent failure mode 분류의 근거 taxonomy와 benchmark.",
+      note: "Agent failure mode 분류의 근거가 되는 taxonomy와 benchmark.",
     },
     {
       kind: "공식 문서",

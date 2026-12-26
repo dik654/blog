@@ -16,7 +16,7 @@ const APP = (role: string): ShortNode => ({ id: "app", label: "내 앱", role, x
 export const TOOLS_AT_SCALE_SHORT: ShortExplainerSpec = {
   id: "tools-at-scale",
   tag: "7장 · 도구가 많을 때",
-  question: "도구가 60개 늘면 정의와 중간 결과가 창을 채운다. 각각 어떻게 덜어 낼까?",
+  question: "정의와 결과를 어떻게 덜까?",
   scenes: [
     {
       label: "정의",

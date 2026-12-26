@@ -1,6 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MEMORY_WRITER_SHORT } from "./viz/writer.shorts";
+import { MEMORY_WRONG_SHORT } from "./viz/wrong.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +12,7 @@ export default function Risks() {
     <>
       <section id="single-writer" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 한 문서에는 쓰는 주체를 하나만 둔다</h2>
+        <ShortExplainer spec={MEMORY_WRITER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             메모를 늘리다 보면 여러 에이전트나 여러 세션이 같은 파일에 쓰게 된다. Anthropic의 글에는 이 지점에서 측정한 사례가 있다. 계약 문서를 모으는 위키를 여러 에이전트가 하나의 표에 같이 쓰자, 한쪽 저장이 다른 쪽 줄을 지워 버렸다.
@@ -48,7 +50,6 @@ export default function Risks() {
             </tbody>
           </table>
         </div>
-        <ShortExplainer spec={MEMORY_WRITER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             사례에 옮기면 테스트 환경 메모는 한 파일을 한 주체가 갱신하게 둔다. 새 세션이 같은 파일에 덧붙이고 싶으면 새 파일을 만들게 하고, 합치는 일은 앞 절의 정리 작업이 맡는다.
@@ -58,6 +59,7 @@ export default function Risks() {
 
       <section id="wrong-note" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 틀린 메모 하나는 모든 세션에 번진다</h2>
+        <ShortExplainer spec={MEMORY_WRONG_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             메모를 읽는 세션은 그것이 맞는지 의심하지 않고 따른다. Anthropic의 글도 처음부터 틀렸거나 환경이 바뀌어 낡아진 메모를 다음 세션이 읽고 믿는다고 경고한다. 게임 플레이 시험에서는 한 건물의 위치가 틀리게 적히자 그 뒤로 길을 잘못 돌았다고 보고한다.

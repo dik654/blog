@@ -1,25 +1,25 @@
 import { Link } from "react-router-dom";
 
 const STEPS = [
-  { key: "observe", label: "관찰", detail: "현재 상태와 실행 결과를 다음 판단의 입력으로 남깁니다.", href: "/cs/ai/agent-loop-foundations#overview" },
-  { key: "plan", label: "계획", detail: "목표를 단계로 나누고 관찰이 달라지면 다시 계획합니다.", href: "/cs/ai/agent-plan-replanning#overview" },
-  { key: "search", label: "탐색", detail: "정해진 예산 안에서 후보를 만들고 평가해 하나를 고릅니다.", href: "/cs/ai/search-based-reasoning-and-test-time-compute#overview" },
-  { key: "verify", label: "검증", detail: "선택한 답과 실제 효과를 독립된 근거로 확인합니다.", href: "/cs/ai/agent-verification#overview" },
+  { key: "observe", label: "관찰", detail: "현재 상태와 실행 결과를 다음 판단의 입력으로 남긴다.", href: "/cs/ai/agent-loop-foundations#overview" },
+  { key: "plan", label: "계획", detail: "목표를 단계로 나누고 관찰이 달라지면 다시 계획한다.", href: "/cs/ai/agent-plan-replanning#overview" },
+  { key: "search", label: "탐색", detail: "정해진 예산 안에서 후보를 만들고 평가해 하나를 고른다.", href: "/cs/ai/search-based-reasoning-and-test-time-compute#overview" },
+  { key: "verify", label: "검증", detail: "선택한 답과 실제 효과를 독립된 근거로 확인한다.", href: "/cs/ai/agent-verification#overview" },
 ] as const;
 
 export type AgentDecisionPathArticle = (typeof STEPS)[number]["key"];
 const INDEX: Record<AgentDecisionPathArticle, number> = { observe: 0, plan: 1, search: 2, verify: 3 };
 const QUESTIONS: Record<AgentDecisionPathArticle, string> = {
-  observe: "에이전트는 실행했다고 말하는 대신 무엇을 다시 확인해야 합니까?",
-  plan: "처음 세운 계획이 틀렸을 때 어떤 상태를 근거로 다시 나눕니까?",
-  search: "같은 생성 예산으로 후보를 병렬 생성할지, 중간에 가지치기할지 어떻게 정합니까?",
-  verify: "가장 그럴듯한 후보가 실제로 맞고 실행 결과도 남았는지 어떻게 확인합니까?",
+  observe: "에이전트는 실행했다고 말하는 대신 무엇을 다시 확인해야 할까?",
+  plan: "처음 세운 계획이 틀렸다면 어떤 상태를 근거로 다시 나눠야 할까?",
+  search: "같은 생성 예산으로 후보를 병렬 생성할지, 중간에 가지치기할지 어떻게 정할까?",
+  verify: "가장 그럴듯한 후보가 실제로 맞고 실행 결과도 남았는지 어떻게 확인할까?",
 };
 const FINDINGS: Record<AgentDecisionPathArticle, string> = {
-  observe: "관찰값은 다음 선택의 입력입니다. 파일·테스트·외부 효과가 바뀌었는지 확인하지 않으면 순환은 말뿐인 반복이 됩니다.",
-  plan: "계획은 고정 목록이 아니라 현재 상태에 대한 가설입니다. 관찰이 예상과 다르면 남은 단계와 종료 조건을 다시 계산해야 합니다.",
-  search: "추가 생성 횟수만 늘린다고 정답이 보장되지 않습니다. 후보가 갈라지는 시점과 verifier가 실제 정답을 구별하는 범위가 성능과 비용을 함께 정합니다.",
-  verify: "검증은 모델의 확신과 분리된 증거를 남깁니다. 결정적 검사·환경 관찰·사람 승인을 효과의 위험도에 맞게 배치해야 합니다.",
+  observe: "관찰값은 다음 선택의 입력이라서, 파일·테스트·외부 효과가 바뀌었는지 확인하지 않으면 순환은 말뿐인 반복이 된다.",
+  plan: "계획은 고정 목록이 아니라 현재 상태에 대한 가설이다. 관찰이 예상과 다르면 남은 단계와 종료 조건을 다시 계산해야 한다.",
+  search: "추가 생성 횟수만 늘린다고 정답이 보장되지는 않는다. 성능과 비용을 함께 정하는 것은 후보가 갈라지는 시점, 그리고 verifier가 실제 정답을 구별하는 범위다.",
+  verify: "검증은 모델의 확신과 분리된 증거를 남기는 일이므로, 결정적 검사·환경 관찰·사람 승인을 효과의 위험도에 맞게 배치해야 한다.",
 };
 
 export function AgentDecisionPathLocator({ current }: { current: AgentDecisionPathArticle }) {

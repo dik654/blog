@@ -15,7 +15,7 @@ const TOOL: ShortNode = { id: "tool", label: "도구 서버", role: "CI 기록",
 export const CODE_PROGRAM_SHORT: ShortExplainerSpec = {
   id: "code-mode-program-flow",
   tag: "7장 · 프로그램 호출",
-  question: "프로그램이 도구를 부를 때 누가 무엇을 할까?",
+  question: "도구 호출은 누가 할까?",
   scenes: [
     {
       label: "프로그램",

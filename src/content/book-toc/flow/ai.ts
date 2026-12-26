@@ -60,6 +60,28 @@ import { NODE_FAILURES_FLOW_SHORT } from "./ai/chapter-node-failures.shorts.ts";
 import { DATACENTER_KOREA_FLOW_SHORT } from "./ai/chapter-datacenter-korea.shorts.ts";
 import { DATACENTER_OPERATIONS_FLOW_SHORT } from "./ai/chapter-datacenter-operations.shorts.ts";
 import { ENGINES_AND_MODELS_FLOW_SHORT } from "./ai/chapter-engines-and-models.shorts.ts";
+import { AGENTS_VOLUME_FLOW_SHORT } from "./ai/volume-agents.shorts.ts";
+import { AGENTS_LOOP_FLOW_SHORT } from "./ai/part-agents-loop.shorts.ts";
+import { AGENT_LOOP_FLOW_SHORT } from "./ai/chapter-agent-loop.shorts.ts";
+import { REASONING_WITH_TOOLS_FLOW_SHORT } from "./ai/chapter-reasoning-with-tools.shorts.ts";
+import { TOOL_CONTRACT_FLOW_SHORT } from "./ai/chapter-tool-contract.shorts.ts";
+import { WORKFLOW_OR_AGENT_FLOW_SHORT } from "./ai/chapter-workflow-or-agent.shorts.ts";
+import { CACHE_AND_COST_FLOW_SHORT } from "./ai/chapter-cache-and-cost.shorts.ts";
+import { AGENTS_CONTEXT_FLOW_SHORT } from "./ai/part-agents-context.shorts.ts";
+import { CONTEXT_WINDOW_FLOW_SHORT } from "./ai/chapter-context-window.shorts.ts";
+import { MANY_TOOLS_FLOW_SHORT } from "./ai/chapter-many-tools.shorts.ts";
+import { MEMORY_FLOW_SHORT } from "./ai/chapter-memory.shorts.ts";
+import { DELEGATION_FLOW_SHORT } from "./ai/chapter-delegation.shorts.ts";
+import { AGENTS_CAPABILITIES_FLOW_SHORT } from "./ai/part-agents-capabilities.shorts.ts";
+import { MCP_FLOW_SHORT } from "./ai/chapter-mcp.shorts.ts";
+import { SKILLS_FLOW_SHORT } from "./ai/chapter-skills.shorts.ts";
+import { AGENTS_SAFETY_FLOW_SHORT } from "./ai/part-agents-safety.shorts.ts";
+import { APPROVAL_SANDBOX_FLOW_SHORT } from "./ai/chapter-approval-sandbox.shorts.ts";
+import { PROMPT_INJECTION_FLOW_SHORT } from "./ai/chapter-prompt-injection.shorts.ts";
+import { AGENT_EVALS_FLOW_SHORT } from "./ai/chapter-agent-evals.shorts.ts";
+import { FAILURE_MODES_FLOW_SHORT } from "./ai/chapter-failure-modes.shorts.ts";
+import { AGENTS_OPERATE_FLOW_SHORT } from "./ai/part-agents-operate.shorts.ts";
+import { LONG_RUNNING_FLOW_SHORT } from "./ai/chapter-long-running.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -697,6 +719,202 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "inference-engine-design-axes", position: { input: "같은 요청 하나", label: "엔진 비교", output: "작업에 맞는 결정 기준" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "volume",
+    id: "agents",
+    spec: AGENTS_VOLUME_FLOW_SHORT,
+    scenes: targets(null, "agents-loop", "agents-context", "agents-capabilities", "agents-safety", "agents-operate"),
+  },
+  {
+    layer: "part",
+    id: "agents-loop",
+    spec: AGENTS_LOOP_FLOW_SHORT,
+    scenes: targets(null, "agent-loop", "tool-contract", "workflow-or-agent", "reasoning-with-tools"),
+  },
+  {
+    layer: "chapter",
+    id: "agent-loop",
+    spec: AGENT_LOOP_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-loop-foundations", position: { input: "실패 테스트 요청", label: "도구 루프", output: "수정 제안 답" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "reasoning-with-tools",
+    spec: REASONING_WITH_TOOLS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "search-based-reasoning-and-test-time-compute", position: { input: "생성 8번 예산", label: "더 생각하기", output: "검증해 고른 답" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "tool-contract",
+    spec: TOOL_CONTRACT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "tool-calling-lifecycle-and-costs", position: { input: "도구 하나로 돈 루프", label: "도구 계약", output: "테스트 통과 답" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "workflow-or-agent",
+    spec: WORKFLOW_OR_AGENT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-control-boundaries", position: { input: "원인 모를 고장", label: "루프 경계", output: "test-1에만 반영" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "cache-and-cost",
+    spec: CACHE_AND_COST_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-prompt-cache-and-cost", position: { input: "매 턴 다시 가는 창", label: "앞부분 캐시", output: "싸게 읽는 창 배치" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "agents-context",
+    spec: AGENTS_CONTEXT_FLOW_SHORT,
+    scenes: targets(null, "context-window", "cache-and-cost", "many-tools", "memory"),
+  },
+  {
+    layer: "chapter",
+    id: "context-window",
+    spec: CONTEXT_WINDOW_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "context-engineering", position: { input: "40턴 쌓인 기록", label: "차오른 창", output: "덜어 낸 창" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "many-tools",
+    spec: MANY_TOOLS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-code-mode", position: { input: "늘어난 도구와 결과", label: "많은 도구", output: "필요한 것만 든 입력" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "memory",
+    spec: MEMORY_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-memory-lifecycle", position: { input: "세션에서 알아낸 사실", label: "세션 너머", output: "새 세션이 읽는 색인" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "delegation",
+    spec: DELEGATION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-delegation-contracts", position: { input: "자료 두 개 조사 요청", label: "하위 에이전트", output: "중복 뺀 문제 4건" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "agents-capabilities",
+    spec: AGENTS_CAPABILITIES_FLOW_SHORT,
+    scenes: targets(null, "mcp", "skills", "delegation"),
+  },
+  {
+    layer: "chapter",
+    id: "mcp",
+    spec: MCP_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "mcp-protocol", position: { input: "티켓 등록 요청", label: "MCP 연결", output: "서버의 실행 결과" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "skills",
+    spec: SKILLS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "skills-anatomy", position: { input: "실패 CI 수정 요청", label: "절차 꾸러미", output: "검사 결과와 남은 위험" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "agents-safety",
+    spec: AGENTS_SAFETY_FLOW_SHORT,
+    scenes: targets(null, "approval-sandbox", "prompt-injection"),
+  },
+  {
+    layer: "chapter",
+    id: "approval-sandbox",
+    spec: APPROVAL_SANDBOX_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-approval-and-sandbox", position: { input: "로그인 수정 요청", label: "승인·격리", output: "거른 실행 결과" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "prompt-injection",
+    spec: PROMPT_INJECTION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "prompt-injection-poisoning-and-data-protection", position: { input: "보고서 요약 요청", label: "주입 경계", output: "권한 안의 실행" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "agent-evals",
+    spec: AGENT_EVALS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-verification", position: { input: "결과와 실행 기록", label: "결과 검증", output: "판정과 실패 사유" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "failure-modes",
+    spec: FAILURE_MODES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-failure-modes-and-recovery", position: { input: "응답 끊긴 청구", label: "실패 복구", output: "재시도 또는 인계" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "agents-operate",
+    spec: AGENTS_OPERATE_FLOW_SHORT,
+    scenes: targets(null, "long-running", "agent-evals", "failure-modes"),
+  },
+  {
+    layer: "chapter",
+    id: "long-running",
+    spec: LONG_RUNNING_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "agent-run-contract", position: { input: "화면 수정 요청", label: "실행 계약", output: "버전 붙은 검사 결과" } },
       { target: null },
     ],
   },

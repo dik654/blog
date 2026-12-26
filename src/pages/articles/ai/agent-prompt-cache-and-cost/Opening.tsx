@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CACHE_SHORT } from "./viz/cache.shorts";
+import { CACHE_MATCH_SHORT, CACHE_LEDGER_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 40턴짜리 작업의 청구서를 뜯어 보니 입력이 출력의 약 106배였다</h2>
+        <ShortExplainer spec={CACHE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             실패한 테스트 하나를 고쳐 달라는 일이 40턴으로 길어졌다고 해 보자(설명용으로 구성한 가정 사례다). 청구서를 열면 모델이 쓴 글보다 모델에게 다시 읽힌 글이 압도적으로 많다.
@@ -24,7 +26,6 @@ export default function Opening() {
             같은 앞부분이 40번 입력으로 계산되는 셈이다. 제공사가 이 되풀이를 줄이려고 내놓은 것이 프롬프트 캐시인데, 값이 어디서 줄고 무엇에 깨지는지 40턴의 숫자로 따라가 보자.
           </p>
         </div>
-        <ShortExplainer spec={CACHE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             먼저 이름을 가려 두자. 여기서 말하는 것은 API를 쓰는 쪽이 요청에 표시하고 청구서에서 확인하는 프롬프트 캐시다. 서버 안에서 KV를 재사용하는 방법은 <Link to="/cs/ai/prefix-caching-radix-attention">프리픽스 캐싱</Link>이 다룬다.
@@ -38,6 +39,7 @@ export default function Opening() {
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 캐시는 앞부분이 한 글자도 다르지 않을 때만 재사용된다</h2>
+        <ShortExplainer spec={CACHE_MATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Anthropic 문서에 따르면 캐시는 요청의 앞부분 전체를 덮는다. 순서는 도구 정의, 시스템 지시, 메시지이고 표시한 블록까지가 한 덩어리다(2026-12-24 확인).
@@ -99,6 +101,7 @@ export default function Opening() {
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 40턴의 입력 합계가 1,268,160 token에서 환산 196,913으로 줄어든다</h2>
+        <ShortExplainer spec={CACHE_LEDGER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             사례의 숫자는 모두 설명용 가정이다. 고정 앞부분(지시와 도구 정의 넷)은 954 token이고, 턴마다 기록에 1,500 token이 쌓이는데 이는 모델 출력 300에 도구 결과 1,200을 더한 값이다.

@@ -9,11 +9,11 @@ import { codeRefs, fileTrees } from "./tool-calling-lifecycle-and-costs/codeRefs
  * 도구 정의와 호출의 계약: 스키마, 병렬 호출, 오류 결과, 입력 비용
  *
  * 쇼츠형 설명(ShortExplainer)을 절마다 먼저 보이고, 문단은 이유와 함정만 쓴다. 코드는 본문에 나열하지 않고 CodeSidebar로 연다.
- * 장면 데이터: ./tool-calling-lifecycle-and-costs/viz/contract.shorts.ts (감사: node scripts/audit-short-explainer.mjs)
+ * 장면 데이터: ./tool-calling-lifecycle-and-costs/viz/{contract,catch,sections}.shorts.ts (감사: node scripts/audit-short-explainer.mjs)
  * 근거: Claude Platform Docs(Tool use overview, Define tools, Handle tool calls, Parallel tool use, Strict tool use),
  *       Anthropic Engineering "Writing tools for agents", OpenAI Function calling guide. 모두 2026-12-24에 열어 확인.
- * 1장(agent-loop-foundations)과의 경계: 1장은 도구 하나(run_tests)로 테스트 test_total 실패 1건을 4번 왕복해 고친다.
- *   이 글은 같은 일을 도구 넷(read_file, edit_file, run_tests, search_code)으로 하며 호출 형식과 오류 처리를 다룬다.
+ * 1장(agent-loop-foundations)과의 경계: 1장은 도구 하나(run_tests)로 모델을 4번 불러 실패 테스트(test_parse_date)의 수정 방법을 글로 제안하고, 파일은 고치지 않는다.
+ *   이 글은 별도의 가정 사례(test_total)를 도구 넷(read_file, edit_file, run_tests, search_code)으로 고치며 호출 형식과 오류 처리를 다룬다.
  * 공유 숫자(가정 사례, 실측 아님):
  *   - 도구 4개, 실패 테스트 1건(test_total), 모델 응답(=요청) 6번:
  *     ① run_tests → ② read_file 둘(병렬) → ③ edit_file path "cart.py"(오류 결과) → ④ edit_file path "src/cart.py" → ⑤ run_tests(통과) → ⑥ 최종 답.

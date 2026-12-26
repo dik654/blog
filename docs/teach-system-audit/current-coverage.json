@@ -2421,7 +2421,7 @@
     {
       "route": "ai/search-based-reasoning-and-test-time-compute",
       "publicPath": "cs/ai/search-based-reasoning-and-test-time-compute",
-      "title": "Test-time compute 는 후보 여러 개를 만들고 검증·탐색으로 고릅니다",
+      "title": "Test-time compute 는 후보 여러 개를 만들고 검증·탐색으로 고른다",
       "catalogIndex": 239,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -2481,7 +2481,7 @@
     {
       "route": "ai/agent-failure-modes-and-recovery",
       "publicPath": "cs/ai/agent-failure-modes-and-recovery",
-      "title": "복구는 idempotent 여부로 retry 나 escalation 으로 갈립니다",
+      "title": "복구는 idempotent 여부에 따라 retry나 escalation으로 갈린다",
       "catalogIndex": 245,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -2521,7 +2521,7 @@
     {
       "route": "ai/prompt-injection-poisoning-and-data-protection",
       "publicPath": "cs/ai/prompt-injection-poisoning-and-data-protection",
-      "title": "주입은 지시 경로를, 오염은 학습 시점을 바꿉니다",
+      "title": "주입은 지시 경로를, 오염은 학습 시점을 바꾼다",
       "catalogIndex": 249,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -2591,7 +2591,7 @@
     {
       "route": "ai/agent-approval-and-sandbox",
       "publicPath": "cs/ai/agent-approval-and-sandbox",
-      "title": "에이전트 승인과 샌드박스는 서로를 대신하지 못합니다",
+      "title": "에이전트 승인과 샌드박스는 서로를 대신하지 못한다",
       "catalogIndex": 256,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",

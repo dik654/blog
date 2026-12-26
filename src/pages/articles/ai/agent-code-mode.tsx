@@ -6,7 +6,7 @@ import Limits from "./agent-code-mode/Limits";
  * 도구가 백 개가 되면: 찾아서 싣고, 코드로 부른다 (3권 7장)
  *
  * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./agent-code-mode/viz/tools.shorts.ts (spec id tools-at-scale, 감사: node scripts/audit-short-explainer.mjs)
+ * 장면 데이터: ./agent-code-mode/viz/*.shorts.ts(절마다 머리 그림 하나, 감사: node scripts/audit-short-explainer.mjs)
  * 근거(모두 2026-12-24 확인): Claude Platform Docs의 Tool search tool·Programmatic tool calling·Tool use with prompt caching,
  *   Anthropic Engineering의 "Introducing advanced tool use"·"Code execution with MCP"·"Writing tools for agents",
  *   OpenAI의 Tool search·Programmatic Tool Calling 가이드.

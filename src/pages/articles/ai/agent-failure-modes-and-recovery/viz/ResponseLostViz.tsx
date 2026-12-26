@@ -13,10 +13,10 @@ const LINE = "#94a3b8";
 const TEXT = "#64748b";
 
 const SCENES = [
-  { label: "청구 요청을 보냅니다", summary: "주문 42 · 10,000원", note: "같은 업무를 가리키는 식별자 pay-42를 붙여 한 번 청구합니다. 이 사례는 가정입니다.", known: "요청을 보냄", server: "0원", serverTone: "" },
-  { label: "응답이 오다 끊깁니다", summary: "서버 10,000원 · 응답 없음", note: "서버에서는 처리됐지만 응답이 돌아오는 중 연결이 끊겼습니다. 서버 쪽 칸은 설명을 위해 보여 줄 뿐, 요청 쪽은 이 값을 볼 수 없습니다.", known: "응답 없음 · 실행 여부 모름", server: "10,000원", serverTone: "" },
-  { label: "첫 조회가 비어 있습니다", summary: "빈 결과 ≠ 미실행", note: "첫 확인에서 기록이 안 보여도 미실행이라고 결론내릴 수 없습니다. 조회가 늦거나 확인 경로가 장애일 수도 있기 때문입니다.", known: "기록 안 보임 · 여전히 모름", server: "10,000원", serverTone: "" },
-  { label: "새 요청으로 다시 청구하면", summary: "20,000원이 될 수 있음", note: "원하는 최종 청구액은 10,000원입니다. 실행 여부를 모른 채 새 요청을 보내면 같은 청구가 한 번 더 일어날 수 있습니다.", known: "모른 채 다시 보냄", server: "20,000원이 될 수 있음", serverTone: "text-red-700 dark:text-red-400" },
+  { label: "청구 요청을 보낸다", summary: "주문 42 · 10,000원", note: "같은 업무를 가리키는 식별자 pay-42를 붙여 한 번 청구한다. 이 사례는 가정이다.", known: "요청을 보냄", server: "0원", serverTone: "" },
+  { label: "응답이 오다 끊긴다", summary: "서버 10,000원 · 응답 없음", note: "서버에서는 처리됐는데 응답이 돌아오는 중에 연결이 끊겼다. 서버 쪽 칸은 설명하려고 보여 줄 뿐이고, 요청 쪽은 이 값을 볼 수 없다.", known: "응답 없음 · 실행 여부 모름", server: "10,000원", serverTone: "" },
+  { label: "첫 조회가 비어 있다", summary: "빈 결과 ≠ 미실행", note: "첫 확인에서 기록이 안 보여도 미실행이라고 결론 내릴 수 없다. 조회가 늦었거나 확인 경로가 장애일 수도 있기 때문이다.", known: "기록 안 보임 · 여전히 모름", server: "10,000원", serverTone: "" },
+  { label: "새 요청으로 다시 청구하면", summary: "20,000원이 될 수 있음", note: "원하는 최종 청구액은 10,000원이다. 실행 여부를 모른 채 새 요청을 보내면 같은 청구가 한 번 더 일어날 수 있다.", known: "모른 채 다시 보냄", server: "20,000원이 될 수 있음", serverTone: "text-red-700 dark:text-red-400" },
 ] as const;
 
 function Message({ y, label, toServer, color, lost = false }: { y: number; label: string; toServer: boolean; color: string; lost?: boolean }) {
@@ -43,8 +43,8 @@ export default function ResponseLostViz() {
   return (
     <SceneShell
       eyebrow="응답이 끊긴 청구"
-      title="응답을 잃으면 요청 쪽은 서버에서 일어난 일을 볼 수 없습니다"
-      description="왼쪽은 요청을 보내는 쪽, 오른쪽은 서버입니다. 시간은 위에서 아래로 흐릅니다. 사례 전체가 가정입니다."
+      title="응답을 잃으면 요청 쪽은 서버에서 벌어진 일을 볼 수 없다"
+      description="왼쪽은 요청을 보내는 쪽, 오른쪽은 서버다. 시간은 위에서 아래로 흐른다. 사례 전체가 가정이다."
       ariaLabel="청구 요청 뒤 응답이 끊겨 실행 여부를 모르고, 새 요청이 이중 청구가 될 수 있는 순서"
       scenes={SCENES}
       render={(active) => {

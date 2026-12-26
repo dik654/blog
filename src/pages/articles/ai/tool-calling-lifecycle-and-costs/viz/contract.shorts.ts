@@ -18,7 +18,7 @@ const DEF: ShortNode = { id: "def", label: "도구 정의", role: "이름·설�
 export const CONTRACT_SHORT: ShortExplainerSpec = {
   id: "tool-call-contract",
   tag: "2장 · 도구 계약",
-  question: "도구 정의에는 무엇을 쓰고, 호출이 틀리면 어디서 잡을까?",
+  question: "틀린 호출은 어디서 잡나?",
   scenes: [
     {
       label: "정의",
@@ -138,7 +138,7 @@ export const CONTRACT_SHORT: ShortExplainerSpec = {
 export const PLACES_SHORT: ShortExplainerSpec = {
   id: "tool-run-places",
   tag: "2장 · 실행 자리",
-  question: "도구 호출은 누가 어디서 실행할까?",
+  question: "도구는 누가 실행할까?",
   scenes: [
     {
       label: "내가 정의",
@@ -244,7 +244,7 @@ const RUNEDGES = [{ from: "r1", to: "run" }, { from: "r2", to: "run" }] as const
 export const PARALLEL_SHORT: ShortExplainerSpec = {
   id: "tool-parallel-results",
   tag: "2장 · 병렬 호출",
-  question: "읽기 호출 둘이 한 응답에 오면 결과는 어떻게 돌려줄까?",
+  question: "결과 둘은 어떻게 보낼까?",
   scenes: [
     {
       label: "호출 둘",
@@ -316,7 +316,7 @@ const E1 = [{ from: "model", to: "path" }] as const;
 export const ERROR_SHORT: ShortExplainerSpec = {
   id: "tool-error-result",
   tag: "2장 · 오류 결과",
-  question: "도구가 실패하면 모델이 고칠 수 있게 무엇을 돌려줄까?",
+  question: "실패하면 무엇을 돌려줄까?",
   scenes: [
     {
       label: "틀린 호출",

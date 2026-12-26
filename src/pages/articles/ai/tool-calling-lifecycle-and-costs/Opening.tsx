@@ -4,6 +4,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CodeViewButton } from "@/components/code";
 import { CONTRACT_SHORT } from "./viz/contract.shorts";
 import { TOOL_CATCH_SHORT } from "./viz/catch.shorts";
+import { DEFINITION_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,15 +15,15 @@ export default function Opening({ onOpenCode }: { onOpenCode: (key: "editTool" |
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 도구를 넷으로 늘렸더니 인자를 빠뜨리고 엉뚱한 도구를 골랐다</h2>
+        <ShortExplainer spec={CONTRACT_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            실패한 테스트 하나를 고쳐 달라는 일은 <Link to="/cs/ai/agent-loop-foundations#overview">1장</Link>에서 도구 하나로 풀었다. 그런데 도구가 파일 읽기, 파일 고치기, 테스트 실행, 코드 검색 넷으로 늘자 같은 모델이 달라졌다. 파일 고치기 호출은 새 내용 칸이 빈 채로 나갔고, 파일을 읽을 자리에서는 검색이 불렸고, 없는 경로를 고치려는 호출까지 나온 셈이다.
+            <Link to="/cs/ai/agent-loop-foundations#overview">1장</Link>에서는 도구 하나(run_tests)만으로 실패한 테스트의 원인을 찾고 고칠 방법을 글로 제안하는 데서 멈췄는데, 편집 도구가 없으니 파일은 그대로일 수밖에 없다. 이번에는 파일까지 고치게 하려고 도구를 파일 읽기, 파일 고치기, 테스트 실행, 코드 검색 넷으로 늘렸더니 같은 모델인데도 호출이 어긋나기 시작했다. 여기서 1장과 같은 것은 "실패한 테스트를 고쳐 줘"라는 요청뿐이고, 저장소와 실패 테스트(test_total)는 따로 가정한 사례다. 파일 고치기 호출은 새 내용 칸이 빈 채로 나갔고, 파일을 읽을 자리에서는 검색이 불렸고, 없는 경로를 고치려는 호출까지 나온 셈이다.
           </p>
           <p className="leading-7">
-            세 실패는 원인이 제각각이다. 호출의 모양이 틀렸거나, 도구를 잘못 골랐거나, 모양은 맞는데 값이 틀렸으니, 한 곳을 고친다고 셋이 모두 사라지지 않는다. 아래 그림은 정의에서 오류 복구까지를 한 번에 훑는다.
+            세 실패는 원인이 제각각이다. 호출의 모양이 틀렸거나, 도구를 잘못 골랐거나, 모양은 맞는데 값이 틀렸으니, 한 곳을 고친다고 셋이 모두 사라지지 않는다. 위 그림은 정의에서 오류 복구까지를 한 번에 훑는다.
           </p>
         </div>
-        <ShortExplainer spec={CONTRACT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그래서 세 실패가 각각 어느 자리에서 잡히는지를 따라가 본다. 정의에 무엇을 쓰는지에서 시작해, 모델이 낸 호출을 누가 검사하고 실행하는지, 읽기 둘이 한 번에 오면 결과를 어떻게 돌려주는지, 실패를 어떻게 알려야 모델이 스스로 고치는지를 차례로 본다.
@@ -36,6 +37,7 @@ export default function Opening({ onOpenCode }: { onOpenCode: (key: "editTool" |
 
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 도구 정의는 이름·설명·스키마 세 칸</h2>
+        <ShortExplainer spec={DEFINITION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             모델은 내 코드를 볼 수 없어서, 요청에 실린 정의만 읽고 어떤 도구를 어떤 값으로 부를지 정한다. 이름은 내 앱이 실행할 함수를 찾는 열쇠이고, 설명은 모델이 읽는 사용 설명서이며, 스키마는 입력 칸의 이름·형식·필수 여부를 적은 표다. 세 칸 가운데 모델의 선택을 가장 크게 움직이는 것은 설명이다.
@@ -57,6 +59,7 @@ export default function Opening({ onOpenCode }: { onOpenCode: (key: "editTool" |
 
       <section id="small-case" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 틀린 호출 세 가지는 서로 다른 자리에서 잡힌다</h2>
+        <ShortExplainer spec={TOOL_CATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 글 전체에서 쓰는 사례는 테스트 test_total 하나가 실패한 저장소다(설명용으로 구성한 가정 사례). 모델의 응답은 모두 여섯 번 나온다. 처음에 테스트를 돌리고, 구현과 테스트 파일을 한꺼번에 읽고, 파일을 고치다가 경로가 틀려 한 번 실패하고, 경로를 고쳐 수정하고, 테스트를 다시 돌려 통과를 확인한 뒤 답을 낸다.
@@ -93,7 +96,6 @@ export default function Opening({ onOpenCode }: { onOpenCode: (key: "editTool" |
             </tbody>
           </table>
         </div>
-        <ShortExplainer spec={TOOL_CATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 표는 앞으로 절마다 한 줄씩 열린다. 4절에서 도구를 누가 실행하는지부터 가르는 까닭은, 호출을 검사하고 실행하는 주체가 달라지면 검사 자리도 달라지기 때문이다.

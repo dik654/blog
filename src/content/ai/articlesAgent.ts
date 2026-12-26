@@ -275,10 +275,10 @@ export const agentArticles: Article[] = [
     title: "MCP 기초: Host · Client · Server와 Stateless Core",
     subcategory: "ai-agents",
     sections: [
-      { id: "overview", title: "MCP가 해결하는 연결 문제" },
-      { id: "roles", title: "Host · Client · Server 한 역할씩" },
-      { id: "request-envelope", title: "Stateless request와 explicit handle" },
-      { id: "next-map", title: "Primitive · transport · 운영으로 확장" },
+      { id: "overview", title: "MCP가 맞추는 것은 연결 규칙" },
+      { id: "roles", title: "연결을 나눠 맡는 세 역할" },
+      { id: "request-envelope", title: "요청은 어떻게 자신을 설명할까" },
+      { id: "next-map", title: "다음에 볼 것: 기능과 운반" },
     ],
     component: () => import("@/pages/articles/ai/mcp-protocol"),
   },
@@ -409,7 +409,7 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "search-based-reasoning-and-test-time-compute",
-    title: "Test-time compute 는 후보 여러 개를 만들고 검증·탐색으로 고릅니다",
+    title: "Test-time compute 는 후보 여러 개를 만들고 검증·탐색으로 고른다",
     subcategory: "ai-agents",
     sections: [
       { id: "problem", title: "Search-based reasoning: 후보를 만들고 검증·탐색으로 답을 고름" },
@@ -434,43 +434,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 여러 작업자가 만든 결과를 어떻게 믿고 합칠까요"
+    "title": "1. 여러 작업자가 만든 결과를 어떻게 믿고 합칠까"
   },
   {
     "id": "black-box",
-    "title": "2. 나눠 읽고 따로 제출한 뒤 한곳에서 합칩니다"
+    "title": "2. 나눠 읽고 따로 낸 뒤 한곳에서 합친다"
   },
   {
     "id": "small-case",
-    "title": "3. 두 문서의 3건과 2건을 합칩니다"
+    "title": "3. 두 문서의 3건과 2건 합치기"
   },
   {
     "id": "inside-delegation",
-    "title": "4. 입력·쓰기·합치기·대화의 책임을 나눕니다"
+    "title": "4. 입력·쓰기·합치기·대화의 책임 나누기"
   },
   {
     "id": "why-delegation",
-    "title": "5. 같은 결과를 두 번 받거나 다른 판본을 읽을 수 있습니다"
+    "title": "5. 같은 결과를 두 번 받거나 다른 판본을 읽는 경우"
   },
   {
     "id": "delegation-contract",
-    "title": "6. 일을 맡기는 요청에도 입력과 반환 조건이 있습니다"
+    "title": "6. 일을 맡기는 요청에도 입력과 반환 조건이 있다"
   },
   {
     "id": "manager-handoff",
-    "title": "7. 제출 식별자로 중복을 빼고 네 문제를 남깁니다"
+    "title": "7. 제출 식별자로 중복을 빼고 네 문제를 남긴다"
   },
   {
     "id": "parallel-merge",
-    "title": "8. 공식 위임 구조를 제출물에 적용합니다"
+    "title": "8. 공식 위임 구조를 제출물에 대어 보기"
   },
   {
     "id": "delegation-boundaries",
-    "title": "9. 병렬 실행의 비용과 상관된 오류가 남습니다"
+    "title": "9. 병렬 실행에 남는 비용과 상관된 오류"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 도착 순서가 달라져도 결과가 같을까요"
+    "title": "10. 도착 순서가 달라져도 결과가 같을까"
   }
 ],
     component: () => import("@/pages/articles/ai/agent-delegation-contracts"),
@@ -551,43 +551,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 무엇을 보면 끝났다고 할 수 있을까요"
+    "title": "1. 무엇을 보면 끝났다고 할 수 있을까"
   },
   {
     "id": "black-box",
-    "title": "2. 요청을 실행 조건과 결과 확인으로 연결합니다"
+    "title": "2. 요청에서 실행 조건으로, 다시 결과 확인으로"
   },
   {
     "id": "small-case",
-    "title": "3. 두 화면에서 넘침이 없어야 끝입니다"
+    "title": "3. 두 화면에서 넘침이 없어야 끝"
   },
   {
     "id": "inside-contract",
-    "title": "4. 목표와 검사 대상은 같은 변경을 가리켜야 합니다"
+    "title": "4. 목표와 검사 대상은 같은 변경을 가리켜야 한다"
   },
   {
     "id": "why-contract",
-    "title": "5. 기록이 비면 이어받은 작업이 추측합니다"
+    "title": "5. 기록이 비면 이어받은 작업은 추측한다"
   },
   {
     "id": "contract",
-    "title": "6. 한 작업의 목표·권한·증거를 함께 기록합니다"
+    "title": "6. 목표·권한·증거를 한 작업에 묶기"
   },
   {
     "id": "context-capability",
-    "title": "7. 같은 파일을 고치고 두 폭을 검사해 넘깁니다"
+    "title": "7. 같은 파일을 고치고 두 폭에서 검사해 넘기기"
   },
   {
     "id": "artifact-continuity",
-    "title": "8. 완료 문장과 실제 환경의 결과를 분리합니다"
+    "title": "8. 완료 문장과 실제 환경의 결과는 다르다"
   },
   {
     "id": "recovery-handoff",
-    "title": "9. 시간 초과만으로 다시 실행하지 않습니다"
+    "title": "9. 시간 초과만으로는 다시 실행하지 않는다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 기록에서 빠진 항목을 찾아보세요"
+    "title": "10. 기록에서 빠진 항목 찾기"
   }
 ],
     component: () => import("@/pages/articles/ai/agent-run-contract"),
@@ -599,95 +599,95 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 잘했다는 말과 실제 성공을 구분합니다"
+    "title": "1. 잘했다는 말과 실제 성공은 다르다"
   },
   {
     "id": "black-box",
-    "title": "2. 결과와 실행 기록을 서로 다른 검사에 넣습니다"
+    "title": "2. 결과와 실행 기록은 서로 다른 검사로"
   },
   {
     "id": "small-case",
-    "title": "3. 27개 검사 중 1개가 실패했습니다"
+    "title": "3. 27개 검사 가운데 1개가 실패했을 때"
   },
   {
     "id": "inside-verification",
-    "title": "4. 무엇을 사실로 읽고 무엇을 평가할까요"
+    "title": "4. 무엇을 사실로 읽고 무엇을 평가할까?"
   },
   {
     "id": "why-verification",
-    "title": "5. 같은 오류를 다시 믿지 않으려면 확인 경로가 달라야 합니다"
+    "title": "5. 같은 오류를 또 믿지 않으려면 확인 경로를 달리한다"
   },
   {
     "id": "layers",
-    "title": "6. 검사 방식과 진실의 출처에 이름을 붙입니다"
+    "title": "6. 검사 방식과 진실의 출처에 붙는 이름"
   },
   {
     "id": "plan-execute-verify",
-    "title": "7. 실패한 1개를 고친 뒤 같은 27개를 다시 검사합니다"
+    "title": "7. 실패 1개를 고친 뒤, 같은 27개를 다시"
   },
   {
     "id": "trajectory-effect",
-    "title": "8. 필수 실패는 다른 점수로 상쇄하지 않습니다"
+    "title": "8. 필수 실패는 다른 점수로 상쇄되지 않는다"
   },
   {
     "id": "release",
-    "title": "9. 평가도 바뀌고 틀릴 수 있습니다"
+    "title": "9. 평가도 바뀌고 틀릴 수 있다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 어떤 성공이 다른 실패를 가리지 못하나요"
+    "title": "10. 어떤 성공이 다른 실패를 가리지 못할까?"
   }
 ],
     component: () => import("@/pages/articles/ai/agent-verification"),
   },
   {
     slug: "agent-failure-modes-and-recovery",
-    title: "복구는 idempotent 여부로 retry 나 escalation 으로 갈립니다",
+    title: "복구는 idempotent 여부에 따라 retry나 escalation으로 갈린다",
     subcategory: "ai-agents",
     sections: [
   {
     "id": "overview",
-    "title": "1. 응답을 못 받았다고 실행이 없었던 것은 아닙니다"
+    "title": "1. 응답을 못 받았다고 실행이 없었던 것은 아니다"
   },
   {
     "id": "black-box",
-    "title": "2. 감지하고 확인한 뒤 다시 할지 멈출지 고릅니다"
+    "title": "2. 감지하고 확인한 뒤, 다시 할지 멈출지"
   },
   {
     "id": "small-case",
-    "title": "3. 1만 원 청구 뒤 응답이 끊겼습니다"
+    "title": "3. 1만 원 청구 뒤 응답이 끊겼다"
   },
   {
     "id": "inside-recovery",
-    "title": "4. 요청의 뜻과 실행 결과를 같이 보관합니다"
+    "title": "4. 요청의 뜻과 실행 결과를 함께 보관하기"
   },
   {
     "id": "why-recovery",
-    "title": "5. 잘못된 목적과 불확실한 결과는 복구법이 다릅니다"
+    "title": "5. 잘못된 목적과 불확실한 결과, 서로 다른 복구법"
   },
   {
     "id": "failure-taxonomy",
-    "title": "6. 실패의 모습과 복구 수단에 이름을 붙입니다"
+    "title": "6. 실패의 모습과 복구 수단에 붙는 이름"
   },
   {
     "id": "retry-idempotent",
-    "title": "7. 같은 pay-42의 실제 결과를 확인합니다"
+    "title": "7. 같은 pay-42의 실제 결과부터 확인한다"
   },
   {
     "id": "recovery-checkpointing",
-    "title": "8. 서버의 반복 요청 계약을 그대로 확인합니다"
+    "title": "8. 서버의 반복 요청 계약은 그대로 따져야 한다"
   },
   {
     "id": "side-effect-control",
-    "title": "9. 복원할 수 있는 상태와 없는 효과를 나눕니다"
+    "title": "9. 복원할 수 있는 상태, 복원할 수 없는 효과"
   },
   {
     "id": "human-in-the-loop-escalation",
-    "title": "10. 확인할 수 없는 결과는 근거와 함께 넘깁니다"
+    "title": "10. 확인할 수 없는 결과는 근거와 함께 넘긴다"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 재시도 전에 무엇을 알아야 할까요"
+    "title": "11. 재시도 전에 무엇을 알아야 할까?"
   }
   ],
     component: () => import("@/pages/articles/ai/agent-failure-modes-and-recovery"),
@@ -747,43 +747,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 어디까지 스스로 고르게 할까요"
+    "title": "1. 어디까지 스스로 고르게 할까"
   },
   {
     "id": "black-box",
-    "title": "2. 탐색한 결과를 정해진 검사에 넘깁니다"
+    "title": "2. 탐색한 결과를 정해진 검사에 넘긴다"
   },
   {
     "id": "small-case",
-    "title": "3. 20개 파일을 살펴보고 1곳에만 반영합니다"
+    "title": "3. 20개 파일을 살펴보고 1곳에만 반영하기"
   },
   {
     "id": "inside-control",
-    "title": "4. 다음 경로와 허용 여부를 각각 결정합니다"
+    "title": "4. 다음 경로와 허용 여부는 따로 정한다"
   },
   {
     "id": "why-control",
-    "title": "5. 잘 찾았다는 사실이 넓은 권한을 주지는 않습니다"
+    "title": "5. 잘 찾았다고 권한이 넓어지지는 않는다"
   },
   {
     "id": "workflow-agent",
-    "title": "6. 미리 정한 경로와 관측에 따른 선택을 구분합니다"
+    "title": "6. 미리 정한 경로와 관측을 보고 하는 선택"
   },
   {
     "id": "selection",
-    "title": "7. 6회 탐색과 2개 검사를 지나 대상 1개를 확인합니다"
+    "title": "7. 6회 탐색과 2개 검사 뒤의 대상 1개 확인"
   },
   {
     "id": "paper-loop-control",
-    "title": "8. 공식 설명의 구분을 이 작업에 적용합니다"
+    "title": "8. 공식 설명의 구분을 이 작업에 대 보기"
   },
   {
     "id": "loop-authority",
-    "title": "9. 한 번의 성공으로 전체 운영 규칙을 바꾸지 않습니다"
+    "title": "9. 한 번의 성공으로 전체 운영 규칙을 바꾸지 않는다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 경계를 바꾸면 무엇이 달라질까요"
+    "title": "10. 경계를 바꾸면 무엇이 달라질까"
   }
 ],
     component: () => import("@/pages/articles/ai/agent-control-boundaries"),
@@ -803,10 +803,10 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "prompt-injection-poisoning-and-data-protection",
-    title: "주입은 지시 경로를, 오염은 학습 시점을 바꿉니다",
+    title: "주입은 지시 경로를, 오염은 학습 시점을 바꾼다",
     subcategory: "ai-agents",
     sections: [
-      { id: "injection-vectors", title: "지시는 어디서 들어오나" },
+      { id: "injection-vectors", title: "지시는 어디서 들어올까?" },
       { id: "tool-retrieval-injection", title: "검색·도구 결과" },
       { id: "data-poisoning", title: "학습 데이터 오염" },
       { id: "secret-leakage", title: "비밀과 권한" },
@@ -898,19 +898,19 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "agent-approval-and-sandbox",
-    title: "에이전트 승인과 샌드박스는 서로를 대신하지 못합니다",
+    title: "에이전트 승인과 샌드박스는 서로를 대신하지 못한다",
     subcategory: "ai-agents",
     sections: [
-      { id: "overview", title: "1. 허락한 npm test가 외부로 자료를 보낼 수 있습니다" },
-      { id: "black-box", title: "2. 명령 하나는 두 번 걸러진 뒤 효과를 남깁니다" },
-      { id: "small-case", title: "3. 명령 5개를 넣으면 관문마다 남는 피해가 다릅니다" },
-      { id: "why-two", title: "4. 심사는 문자열을 보고 벽은 실제 동작을 봅니다" },
-      { id: "names", title: "5. 두 관문과 그 사이의 요청에 이름을 붙입니다" },
-      { id: "trace", title: "6. Codex 기본 설정에서는 삭제 한 건이 남습니다" },
-      { id: "source", title: "7. 구현들의 문서도 두 관문을 따로 설명합니다" },
-      { id: "comparison", title: "8. 아홉 구현의 기본값은 벽을 언제 켜느냐로 갈립니다" },
+      { id: "overview", title: "1. 허락한 npm test가 자료를 밖으로 보낼 수도 있다" },
+      { id: "black-box", title: "2. 명령이 효과를 남기기까지 두 번의 관문" },
+      { id: "small-case", title: "3. 명령 5개를 넣으면 관문마다 남는 피해가 다르다" },
+      { id: "why-two", title: "4. 심사는 문자열을, 벽은 실제 동작을 본다" },
+      { id: "names", title: "5. 두 관문과 그 사이 요청의 이름" },
+      { id: "trace", title: "6. Codex 기본 설정에서 남는 삭제 한 건" },
+      { id: "source", title: "7. 문서들도 두 관문을 따로 설명한다" },
+      { id: "comparison", title: "8. 아홉 구현의 기본값, 벽을 언제 켜느냐" },
       { id: "limits", title: "9. 둘을 다 켜도 남는 빈틈과 고르는 기준" },
-      { id: "prediction-questions", title: "10. 설정을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 설정을 바꾸면 결과는 어떻게 달라질까?" },
     ],
     component: () => import("@/pages/articles/ai/agent-approval-and-sandbox"),
   },

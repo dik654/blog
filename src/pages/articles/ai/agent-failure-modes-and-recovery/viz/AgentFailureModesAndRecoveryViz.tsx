@@ -15,10 +15,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "1→2→3 단계는 순서대로 실행되고, 아직 실패 신호는 없습니다.",
-  "3 단계에서 실패 신호가 나오면 infra timeout·tool misuse·goal/context drift 세 갈래로 분류됩니다.",
-  "Infra timeout 만 재시도 조건을 확인할 대상입니다. 서버의 중복 실행 방지 보장, 키 유효 기간, 남은 재시도 횟수를 모두 봅니다. 나머지 둘은 재시도로 고쳐지지 않습니다.",
-  "세 조건이 모두 확인되면 같은 키로 retry, 하나라도 확인할 수 없으면 나머지 둘과 함께 checkpoint 를 남긴 human escalation 으로 수렴합니다. 키가 있다는 사실만으로는 retry 가 안전해지지 않습니다.",
+  "1→2→3 단계가 순서대로 실행되고, 아직 실패 신호는 없다.",
+  "3 단계에서 실패 신호가 나오면 infra timeout·tool misuse·goal/context drift 세 갈래로 분류한다.",
+  "재시도 조건을 확인할 대상은 infra timeout뿐이다. 서버의 중복 실행 방지 보장, 키 유효 기간, 남은 재시도 횟수를 모두 본다. 나머지 둘은 재시도로 고쳐지지 않는다.",
+  "세 조건이 모두 확인되면 같은 키로 retry하고, 하나라도 확인할 수 없으면 나머지 둘과 함께 checkpoint를 남긴 human escalation으로 모인다. 키가 있다는 사실만으로는 retry가 안전해지지 않는다.",
 ] as const;
 
 type NodeSpec = { id: string; x: number; y: number; w: number; label: string; unlock: number; sub?: string };
@@ -69,16 +69,16 @@ export default function AgentFailureModesAndRecoveryViz() {
   return (
     <VizFrame
       eyebrow="Agent failure mode · recovery"
-      title="같은 실행 경로가 실패 신호에서 갈라지고, 재시도 조건 충족 여부로 다시 모입니다"
-      description="Failure mode 마다 다른 갈래로 나뉘지만, 자동 retry는 서버 보장·키 유효 기간·남은 횟수가 확인된 경우에만 허용되고 나머지는 escalation으로 모입니다."
-      note="실제 taxonomy는 더 세분화되지만, 이 장면은 retry 대 escalation 판정 축 하나만 단순화해 보여줍니다."
+      title="실패 신호에서 갈라진 길이 재시도 조건 앞에서 다시 모인다"
+      description="Failure mode마다 갈래가 다르지만, 자동 retry는 서버 보장·키 유효 기간·남은 횟수가 확인된 경우에만 허용되고 나머지는 escalation으로 모인다."
+      note="실제 taxonomy는 더 잘게 나뉘지만, 여기서는 retry냐 escalation이냐를 가르는 축 하나만 단순화해 보인다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="복구는 재시도 조건 충족 여부로 retry 나 escalation 으로 갈립니다"
+        aria-label="복구는 재시도 조건 충족 여부에 따라 retry나 escalation으로 갈린다"
         onKeyDown={scenes.onKeyDown}
         className="flex h-[min(34rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -109,7 +109,7 @@ export default function AgentFailureModesAndRecoveryViz() {
                     strokeWidth={state === "active" ? 1.25 : 1}
                   />
                   {edge.label && state !== "future" && (
-                    <text x={(x1 + x2) / 2 + 6} y={midY} fontSize={8} fill="#71717a">
+                    <text x={(x1 + x2) / 2 + 6} y={midY} fontSize={10} fill="#71717a">
                       {edge.label}
                     </text>
                   )}
@@ -137,7 +137,7 @@ export default function AgentFailureModesAndRecoveryViz() {
                     x={centerX(n)}
                     y={n.y + NODE_H / 2 + 3}
                     textAnchor="middle"
-                    fontSize={9}
+                    fontSize={11}
                     fontWeight={state === "active" ? 700 : 500}
                     fill={text}
                   >

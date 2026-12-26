@@ -22,7 +22,7 @@ const H4 = HIST(4, "기록 7개", "+요청·결과", R[3]);
 export const LOOP_GROWTH_SHORT: ShortExplainerSpec = {
   id: "agent-loop-input-growth",
   tag: "에이전트 루프 · 입력의 크기",
-  question: "호출마다 기록을 통째로 보내면 입력은 얼마나 커질까?",
+  question: "입력은 얼마나 커질까?",
   scenes: [
     {
       label: "첫 호출",

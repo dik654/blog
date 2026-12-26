@@ -4,25 +4,25 @@ const STEPS = [
   {
     key: "loop",
     label: "단일 실행",
-    detail: "한 agent가 판단·도구·관찰을 반복합니다.",
+    detail: "한 agent가 판단·도구·관찰을 반복한다.",
     href: "/cs/ai/agent-loop-foundations#overview",
   },
   {
     key: "delegation",
     label: "위임 계약",
-    detail: "어떤 판단과 결과물을 다른 agent에게 맡길지 정합니다.",
+    detail: "어떤 판단과 결과물을 다른 agent에게 맡길지 정한다.",
     href: "/cs/ai/agent-delegation-contracts#overview",
   },
   {
     key: "implementation",
     label: "실행 계약",
-    detail: "Worker 결과·합류·재시도를 실행 상태로 고정합니다.",
+    detail: "Worker 결과·합류·재시도를 실행 상태로 고정한다.",
     href: "/cs/ai/multi-agent-implementation#overview",
   },
   {
     key: "boundary",
     label: "확장 경계",
-    detail: "Hook·guardrail·verifier의 실행 권한을 분리합니다.",
+    detail: "Hook·guardrail·verifier의 실행 권한을 분리한다.",
     href: "/cs/ai/agent-extension-boundaries#overview",
   },
 ] as const;
@@ -56,7 +56,7 @@ export function AgentDelegationImplementationLocator() {
             실무
           </span>
           <p className="mt-3 break-keep text-base font-bold leading-7">
-            여러 worker가 만든 결과를 누락·충돌·중복 실행 없이 어떻게 하나의 완료 상태로 합칩니까?
+            여러 worker가 만든 결과를 누락·충돌·중복 실행 없이 어떻게 하나의 완료 상태로 합칠까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -117,7 +117,7 @@ export function AgentDelegationImplementationReturn() {
         부모 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        위임은 worker 호출로 끝나지 않습니다. 같은 input snapshot에서 나온 receipt를 모아 필수 결과의 누락과 artifact 충돌을 검사하고, 재실행해도 외부 효과가 한 번만 남을 때 완료로 판정합니다.
+        위임은 worker 호출로 끝나지 않는다. 같은 input snapshot에서 나온 receipt를 모아 필수 결과의 누락과 artifact 충돌을 검사하고, 재실행해도 외부 효과가 한 번만 남을 때 완료로 판정한다.
       </p>
       <Link
         to="/cs/ai/agent-extension-boundaries#overview"

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { CitationBlock } from "@/components/ui/citation";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CONTEXT_CLEARING_SHORT, CONTEXT_COMPACT_SHORT, CONTEXT_LOSS_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +13,7 @@ export default function Trimming() {
     <>
       <section id="clearing" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 가장 가벼운 수단은 오래된 도구 결과의 내용만 지우는 것이다</h2>
+        <ShortExplainer spec={CONTEXT_CLEARING_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             도구 결과는 읽고 나면 쓸모가 빨리 줄어드는 글이다. 열어 본 파일 전문은 고친 뒤에는 거의 필요 없고, 무엇을 했는지는 모델 출력과 호출 기록에 남는다. Anthropic은 이 도구 결과 지우기를 가장 안전하고 가벼운 압축 형태 가운데 하나로 꼽는다(Effective context engineering for AI agents, 2026-12-24 확인).
@@ -55,6 +58,7 @@ export default function Trimming() {
 
       <section id="compaction" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 지우기로 모자라면 대화 전체를 요약으로 바꾼다</h2>
+        <ShortExplainer spec={CONTEXT_COMPACT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             압축(compaction)은 오래된 턴을 요약으로 바꾸는 일이다. Claude 문서에 따르면 요약은 서버에서 Claude가 써 주므로 내 쪽에 요약 코드가 필요 없다. 대화가 길수록 응답 품질이 떨어지니 활성 맥락을 작게 유지하는 것이 목적이라고도 한다(Compaction, 2026-12-24 확인).
@@ -73,6 +77,7 @@ export default function Trimming() {
 
       <section id="what-compaction-loses" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 압축은 연속성을 주되 깨끗한 시작은 주지 않는다</h2>
+        <ShortExplainer spec={CONTEXT_LOSS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             무엇을 남길지는 요약을 쓰는 쪽이 고른다. Anthropic 글에서 압축은 설계 결정과 풀리지 않은 버그, 구현 세부를 남기고 반복된 도구 출력은 버린다. 그래도 6턴째에 반올림은 건드리지 않기로 정한 한 줄 같은 결정은 빠질 수 있고, 뒤의 선택이 그 결정과 어긋나도 모델은 알지 못한다.

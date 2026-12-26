@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 import { ERROR_SHORT } from "./viz/contract.shorts";
+import { COST_SHORT, DESCRIPTION_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -39,6 +40,7 @@ export default function Recovery() {
 
       <section id="description-prompt" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 도구 설명도 프롬프트다: 묶는 단위와 응답 길이가 성능을 좌우한다</h2>
+        <ShortExplainer spec={DESCRIPTION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             도구 선택은 설명을 읽은 모델의 판단이니 설명이 곧 프롬프트다. Anthropic의 도구 설계 글은 도구를 새로 온 동료에게 설명하듯 쓰라고 권한다. 쓰는 말의 뜻, 입력 형식, 다른 도구와의 관계를 풀어 쓰고, 매개변수 이름은 user가 아니라 user_id처럼 모호하지 않게 지으라는 것이다. 같은 글은 설명을 조금 고친 것만으로 평가 성능이 크게 달라질 수 있다고 하지만 구체적 수치는 밝히지 않았다(2026-12-24 확인).
@@ -67,6 +69,7 @@ export default function Recovery() {
 
       <section id="context-cost" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 도구 정의는 요청마다 입력 토큰을 차지한다</h2>
+        <ShortExplainer spec={COST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             도구 정의는 한 번 등록하면 끝나는 것이 아니라 요청마다 다시 실린다. Claude 공식 문서는 도구 사용 요청의 입력에 도구 이름·설명·스키마, 요청과 응답에 오가는 도구 호출 블록, 요청에 담기는 결과 블록이 모두 포함된다고 설명한다. 여기에 더해 도구를 쓰면 API가 도구 사용을 안내하는 시스템 프롬프트를 자동으로 붙이는데, 그 토큰 수는 모델마다 다르다(2026-12-24 확인).

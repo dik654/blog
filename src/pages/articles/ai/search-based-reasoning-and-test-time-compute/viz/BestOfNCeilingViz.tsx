@@ -24,19 +24,19 @@ const PASS_PATH = pathOf(passAt);
 const ACC_PATH = pathOf((n) => Q * passAt(n));
 
 const SCENES = [
-  { label: "후보 1개", n: 1, summary: "pass@1 0.300 · 기대 정답률 0.270", note: "후보가 하나면 그 후보가 정답일 확률 p=0.3이 곧 pass@1입니다. 식은 여기에 verifier 가 정답을 고를 확률 q=0.9를 곱해 0.270을 냅니다." },
-  { label: "후보 4개", n: 4, summary: "pass@4 0.760 · 기대 정답률 0.684", note: "네 후보가 모두 틀릴 확률은 0.7⁴=0.240입니다. 1에서 빼면 적어도 하나가 정답일 확률 0.760이고, q를 곱하면 0.684입니다." },
-  { label: "후보 8개", n: 8, summary: "pass@8 0.942 · 기대 정답률 0.848", note: "pass@8=0.942는 정답 후보가 있으면 반드시 골라내는 이상적 verifier(오라클)의 상한입니다. q=0.9인 verifier 로는 0.848에 그쳐 0.094를 놓칩니다." },
-  { label: "후보를 더 늘리면", n: 16, summary: "pass@16 0.997 · 기대 정답률 0.897", note: "16개면 pass@N은 1에 붙지만 기대 정답률은 q=0.9 점선 아래에 머뭅니다. N을 늘려도 q를 넘지 못합니다." },
+  { label: "후보 1개", n: 1, summary: "pass@1 0.300 · 기대 정답률 0.270", note: "후보가 하나면 그 후보가 정답일 확률 p=0.3이 곧 pass@1이다. 식은 여기에 verifier 가 정답을 고를 확률 q=0.9를 곱해 0.270을 낸다." },
+  { label: "후보 4개", n: 4, summary: "pass@4 0.760 · 기대 정답률 0.684", note: "네 후보가 모두 틀릴 확률은 0.7⁴=0.240이다. 1에서 빼면 적어도 하나가 정답일 확률 0.760이 되고, 여기에 q를 곱해 0.684를 얻는다." },
+  { label: "후보 8개", n: 8, summary: "pass@8 0.942 · 기대 정답률 0.848", note: "pass@8=0.942는 정답 후보가 있으면 반드시 골라내는 이상적 verifier(오라클)의 상한이다. q=0.9인 verifier 로는 0.848에 그쳐 0.094를 놓친다." },
+  { label: "후보를 더 늘리면", n: 16, summary: "pass@16 0.997 · 기대 정답률 0.897", note: "16개면 pass@N은 1에 붙지만 기대 정답률은 q=0.9 점선 아래에 머문다. N을 늘려도 q를 넘지 못한다." },
 ] as const;
 
 export default function BestOfNCeilingViz() {
   return (
     <SceneShell
       eyebrow="Best-of-N · p=0.3 · q=0.9"
-      title="후보를 늘려도 verifier 정확도 위로는 오르지 않습니다"
-      description="pass@N은 N개 후보 중 정답이 하나라도 있을 확률이고, q는 정답 후보가 있을 때 verifier 가 그것을 최고 점수로 고를 확률입니다. p=0.3·q=0.9는 아래 식 해석의 예시 값입니다."
-      note="후보가 서로 독립이고 같은 p를 공유한다는 식의 가정을 따릅니다."
+      title="후보를 늘려도 verifier 정확도 위로는 오르지 않는다"
+      description="pass@N은 N개 후보 중 정답이 하나라도 있을 확률이고, q는 정답 후보가 있을 때 verifier 가 그것을 최고 점수로 고를 확률이다. p=0.3·q=0.9는 아래 식 해석의 예시 값이다."
+      note="후보가 서로 독립이고 같은 p를 공유한다는 식의 가정을 따른다."
       ariaLabel="후보 수 N에 따른 pass@N과 기대 정답률, 그리고 q 상한"
       scenes={SCENES}
       render={(active) => {

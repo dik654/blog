@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { REQUIRE_SHORT } from "./viz/require.shorts";
+import { DECISION_SHORT } from "./viz/decision.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -53,6 +56,7 @@ export default function Limits() {
     <>
       <section id="requirements" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 코드를 돌리려면 샌드박스와 호출자 구분이 필요하고, 쓰기는 직접 호출로 남긴다</h2>
+        <ShortExplainer spec={REQUIRE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             모델이 쓴 코드는 믿을 수 없는 코드다. 제공사가 돌려 주는 경우 문서는 이를 샌드박스 컨테이너라고 부르고, OpenAI는 매번 새로운 격리 런타임에 네트워크, 일반 파일 시스템, 하위 프로세스가 없으며 열어 준 도구로만 바깥에 닿는다고 설명한다.
@@ -103,13 +107,14 @@ export default function Limits() {
             쓰기와 승인이 필요한 호출은 프로그램에 넣지 않고 직접 호출로 남긴다. OpenAI 문서도 쓰기와 승인에 민감한 행동에는 직접 호출을 기본으로 권하고, 영향이 큰 행동은 애플리케이션에서 승인하라고 한다.
           </p>
           <p className="leading-7">
-            이유는 루프에 있다. 프로그램 안의 for문이 파일 수정을 25번 부르면 사람은 그 중간을 볼 수 없는데, 읽기와 달리 쓰기는 한 번의 실수가 되돌릴 수 없는 결과를 남긴다. 승인과 샌드박스의 자세한 구성은 <Link to="/cs/ai/agent-approval-and-sandbox">13장</Link>에서 다룬다.
+            이유는 루프에 있다. 프로그램 안의 for문이 파일 수정을 25번 부르면 사람은 그 중간을 볼 수 없는데, 읽기와 달리 쓰기는 한 번의 실수가 되돌릴 수 없는 결과를 남긴다. 승인과 샌드박스의 자세한 구성은 <Link to="/cs/ai/agent-approval-and-sandbox">12장</Link>에서 다룬다.
           </p>
         </div>
       </section>
 
       <section id="decision" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 어느 길로 부를까: 정의의 수, 결과의 크기, 쓰기 여부로 정한다</h2>
+        <ShortExplainer spec={DECISION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             도구가 많은가, 결과가 큰가, 매 결과를 보고 모델이 판단해야 하는가, 쓰기인가. 이 네 질문을 차례로 던지면 길이 정해지는데, 앞의 둘은 비용의 문제이고 뒤의 둘은 안전과 모양의 문제다.

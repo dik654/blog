@@ -146,17 +146,17 @@ export function PlanReplanningViz() {
 }
 
 export function DelegationOwnershipViz() {
-  return <PatternViz id="agent-delegation-ownership" eyebrow="Delegation contract" title="여러 agent의 핵심은 수가 아니라 writer와 state owner입니다" description="입력 snapshot과 산출물 schema를 고정하고, manager call과 handoff가 누가 사용자 상태를 소유하는지 구분합니다." nodes={[
+  return <PatternViz id="agent-delegation-ownership" eyebrow="Delegation contract" title="agent 수보다 writer와 state owner" description="입력 snapshot과 산출물 schema를 고정하고, manager call과 handoff에서 사용자 상태를 누가 갖는지 구분한다." nodes={[
     { label: "Pinned input", caption: "objective · source snapshot", shape: "document" },
     { label: "Delegate", caption: "bounded tools · deadline", shape: "circle" },
     { label: "Artifact receipt", caption: "schema · checksum · evidence", shape: "diamond" },
     { label: "State owner", caption: "manager or specialist", shape: "gate" },
   ]} edgeLabels={["assign", "submit", "verify + merge"]} sceneNotes={[
-    "각 delegate가 같은 moving source를 읽지 않도록 input version과 읽기·쓰기 범위를 고정합니다.",
-    "Delegate는 자유 대화 상대가 아니라 제한된 capability와 output contract를 가진 worker입니다.",
-    "‘완료했다’는 문장 대신 artifact URI·checksum·validator evidence를 coordinator가 확인합니다.",
-    "Manager call은 중앙이 대화 state를 유지하고, handoff는 specialist가 pending state와 다음 user turn을 인수합니다.",
-  ]} note="Parallel fan-out은 task가 독립이고 merge가 commutative·idempotent하거나 conflict detector가 있을 때만 안전합니다." />;
+    "delegate들이 계속 바뀌는 source를 각자 읽지 않도록 input version과 읽기·쓰기 범위를 고정한다.",
+    "Delegate는 자유롭게 대화하는 상대가 아니고, 제한된 capability와 output contract를 가진 worker다.",
+    "‘완료했다’는 문장으로는 모자라서 coordinator가 artifact URI·checksum·validator evidence를 확인한다.",
+    "Manager call에서는 중앙이 대화 state를 계속 갖고, handoff에서는 specialist가 pending state와 다음 user turn을 넘겨받는다.",
+  ]} note="Parallel fan-out은 task가 독립이면서 merge가 commutative·idempotent하거나 conflict detector가 있을 때만 안전하다." />;
 }
 
 export function ExtensionAuthorityViz() {

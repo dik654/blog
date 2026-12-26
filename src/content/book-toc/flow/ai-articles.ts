@@ -444,4 +444,52 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "inference-engine-design-axes": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "kv-unit" }, { target: "reservation" }, { target: "names" }, { target: "reuse" }, { target: "overlap" }, { target: "kernels" }, { target: "choice" }, { target: "review" }],
   },
+  "agent-control-boundaries": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-control" }, { target: "why-control" }, { target: "workflow-agent" }, { target: "selection" }, { target: "paper-loop-control" }, { target: "loop-authority" }],
+  },
+  "agent-loop-foundations": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-loop" }, { target: "why-runtime" }, { target: "agent-definition" }, { target: "request-trace" }, { target: "transition" }, { target: "stop-reasons" }, { target: "exit-states" }, { target: "workflow-next" }],
+  },
+  "search-based-reasoning-and-test-time-compute": {
+    scenes: [{ target: "problem" }, { target: "best-of-n" }, { target: "tree-search" }, { target: "self-correction" }, { target: "boundary" }],
+  },
+  "tool-calling-lifecycle-and-costs": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "selection-and-routing" }, { target: "argument-generation-and-invocation" }, { target: "tool-use-loop" }, { target: "error-handling-and-retry" }, { target: "description-prompt" }, { target: "context-cost" }],
+  },
+  "agent-code-mode": {
+    scenes: [{ target: "overview" }, { target: "tool-discovery" }, { target: "search-and-cache" }, { target: "result-passes" }, { target: "code-mode-definition" }, { target: "code-mode-cost" }, { target: "requirements" }, { target: "decision" }],
+  },
+  "agent-memory-lifecycle": {
+    scenes: [{ target: "overview" }, { target: "memo" }, { target: "layers" }, { target: "injection-budget" }, { target: "lifecycle" }, { target: "single-writer" }, { target: "wrong-note" }, { target: "instruction-files" }, { target: "compaction" }],
+  },
+  "agent-prompt-cache-and-cost": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "breakeven" }, { target: "lifetime" }, { target: "what-breaks" }, { target: "layout" }, { target: "provider-differences" }, { target: "model-tiers" }],
+  },
+  "context-engineering": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "clearing" }, { target: "compaction" }, { target: "what-compaction-loses" }, { target: "just-in-time" }, { target: "curation" }, { target: "big-window" }],
+  },
+  "agent-delegation-contracts": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-delegation" }, { target: "why-delegation" }, { target: "delegation-contract" }, { target: "manager-handoff" }, { target: "parallel-merge" }, { target: "delegation-boundaries" }],
+  },
+  "mcp-protocol": {
+    scenes: [{ target: "overview" }, { target: "roles" }, { target: "request-envelope" }, { target: "next-map" }],
+  },
+  "skills-anatomy": {
+    scenes: [{ target: "overview" }, { target: "format" }, { target: "loading" }, { target: "execution" }, { target: "registry" }],
+  },
+  "agent-approval-and-sandbox": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "prompt-injection-poisoning-and-data-protection": {
+    scenes: [{ target: "injection-vectors" }, { target: "tool-retrieval-injection" }, { target: "data-poisoning" }, { target: "secret-leakage" }, { target: "pii-detection" }],
+  },
+  "agent-failure-modes-and-recovery": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-recovery" }, { target: "why-recovery" }, { target: "failure-taxonomy" }, { target: "retry-idempotent" }, { target: "recovery-checkpointing" }, { target: "side-effect-control" }, { target: "human-in-the-loop-escalation" }],
+  },
+  "agent-run-contract": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-contract" }, { target: "why-contract" }, { target: "contract" }, { target: "context-capability" }, { target: "artifact-continuity" }, { target: "recovery-handoff" }],
+  },
+  "agent-verification": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-verification" }, { target: "why-verification" }, { target: "layers" }, { target: "plan-execute-verify" }, { target: "trajectory-effect" }, { target: "release" }],
+  },
 };

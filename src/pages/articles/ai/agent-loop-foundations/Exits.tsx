@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 import { CitationBlock } from "@/components/ui/citation";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { EXIT_STATE_SHORT, OBSERVATION_SHORT, STOP_REASON_SHORT, WORKFLOW_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,6 +16,7 @@ export default function Exits() {
         <span id="observation-contract" className="scroll-mt-20" />
         <span id="react-and-tool-augmented-llm" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">8. 결과가 다음 판단의 입력이라서 실패와 빈 결과를 다르게 적어야 한다</h2>
+        <ShortExplainer spec={OBSERVATION_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             모델이 다음 요청을 고르는 근거는 내 코드가 돌려준 tool_result, 곧 관찰(observation)뿐이다. 현재 기록을 보고 다음 행동의 후보 중 하나를 내는 모델의 이 역할을 이 글에서는 정책(policy)이라 부른다. 기록이 같으면 비슷한 요청이 나오고, 기록이 달라지면 요청도 달라진다. 사례의 첫 결과가 "1 failed"가 아니라 "0 tests ran"이었다면 모델은 테스트가 왜 실행되지 않았는지부터 찾았을 것이다.
@@ -60,6 +63,7 @@ export default function Exits() {
 
       <section id="stop-reasons" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 멈춘 이유마다 내 코드가 할 일이 다르다</h2>
+        <ShortExplainer spec={STOP_REASON_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             응답의 stop_reason은 모델이 왜 멈췄는지를 알려 주며, 루프는 이 값을 보고 갈라진다. 아래는 Handling stop reasons 문서(2026-12-24 확인)의 표를 이 글의 사례에 맞게 줄인 것이다.
@@ -97,6 +101,7 @@ export default function Exits() {
 
       <section id="exit-states" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">10. 루프는 스스로 멈추지 않는다: 상한과 예산은 내 코드 몫</h2>
+        <ShortExplainer spec={EXIT_STATE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             end_turn은 모델이 말을 마쳤다는 뜻이지 일이 끝났다는 뜻이 아니다. 사례의 네 번째 응답은 "형식의 월과 일 순서를 바꾸면 된다"는 제안이었고 파일은 그대로이며, 테스트를 다시 돌려 통과를 확인하지도 않았다. 이 종료를 "완료"라 부르려면 내 코드가 따로 검증해야 하므로, 종료 상태를 end_turn 하나로 두지 않고 갈라 둔다.
@@ -131,6 +136,7 @@ export default function Exits() {
 
       <section id="workflow-next" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">11. 경로가 정해진 일이면 루프 대신 워크플로</h2>
+        <ShortExplainer spec={WORKFLOW_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 사례를 매번 "테스트 실행 → 실패하면 오류 읽기 → 고치기 → 다시 실행"으로 처리한다면 모델이 순서를 고를 이유가 없다. 순서를 코드에 적고 각 칸에서만 모델을 부르면 호출 횟수가 정해지고, 상한과 예산 걱정이 줄고, 어디서 틀렸는지 찾기도 쉽다. Anthropic은 "가능한 가장 단순한 해법을 찾고 필요할 때만 복잡도를 올리라"고 권하며, 에이전트를 아예 만들지 않는 것이 답일 수 있다고까지 적는다(2026-12-24 확인).

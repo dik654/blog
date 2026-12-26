@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LOOP_GROWTH_SHORT } from "./viz/growth.shorts";
+import { LOOP_CODE_SHORT, WHO_DECIDES_SHORT, WHO_RUNS_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Mechanism() {
     <>
       <section id="inside-loop" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 매번 가는 요청에는 도구 설명과 지금까지의 기록이 전부 들어 있다</h2>
+        <ShortExplainer spec={LOOP_GROWTH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">모델은 호출 사이에 아무것도 기억하지 않는다. 둘째 호출이 첫째 호출을 아는 듯 보이는 것은 내 코드가 첫째 호출의 요청과 응답, 도구 결과를 같은 목록(messages)에 쌓아 두었다가 둘째 호출에 처음부터 다시 실어 보내기 때문이다.</p>
           <p className="leading-7">도구 설명(tools)도 요청마다 같이 간다. Handle tool calls 문서(2026-12-24 확인)가 도구 결과를 보낼 때 지키라고 한 것은 세 가지다. 같은 tools로 요청을 보내고, 앞의 메시지들을 그대로 두고, 응답의 content를 바꾸지 않은 채 assistant 메시지로 붙이는 것이다.</p>
@@ -40,11 +42,11 @@ export default function Mechanism() {
             <Link to="/cs/ai/tool-calling-lifecycle-and-costs">도구 호출 수명주기와 비용</Link>에서 이어진다.
           </p>
         </div>
-        <ShortExplainer spec={LOOP_GROWTH_SHORT} />
       </section>
 
       <section id="why-runtime" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 모델은 요청만 내고, 루프의 주인은 내 코드다</h2>
+        <ShortExplainer spec={WHO_RUNS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">Tool use overview(2026-12-24 확인)는 도구 사용을 이렇게 요약한다. 모델이 도구를 부를지 판단해 "구조화된 호출을 돌려주면, 그 호출을 내 애플리케이션이(클라이언트 도구) 또는 Anthropic이(서버 도구) 실행한다"는 것이다.</p>
           <p className="leading-7">내가 정의한 run_tests는 앞쪽, 곧 내 쪽에서 실행되는 클라이언트 도구다. 웹 검색 같은 서버 도구는 제공사의 서버가 실행해 결과가 같은 응답에 들어오지만, 이 글은 클라이언트 도구만 쓴다.</p>
@@ -60,6 +62,7 @@ export default function Mechanism() {
       <section id="agent-definition" data-teach-level="3" className="scroll-mt-20">
         <span id="agent-step-and-horizon" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">6. 다음 행동을 모델이 정하면 에이전트, 한 바퀴는 한 스텝</h2>
+        <ShortExplainer spec={WHO_DECIDES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">이 사례에서 순서를 정한 것은 모델이다. 전체를 돌릴지, 하나만 자세히 볼지, 비슷한 테스트도 볼지를 매번 결과를 보고 골랐고, 이것이 에이전트의 정의다. Anthropic은 에이전트를 "모델이 스스로 과정과 도구 사용을 이끄는 시스템"으로, 워크플로를 "미리 정한 코드 경로로 모델과 도구를 엮은 시스템"으로 가른다(2026-12-24 확인).</p>
           <p className="leading-7">단계마다 모델을 부른다고 에이전트가 되지는 않는다. 기준은 다음에 무엇을 할지를 누가 정하느냐다. 사람 승인 없이 오래 도는 점을 강조해 부르는 "자율 에이전트(autonomous agent)"도 같은 정의에 자율성의 정도만 얹은 말이다.</p>
@@ -73,6 +76,7 @@ export default function Mechanism() {
 
       <section id="request-trace" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 루프의 정체는 stop_reason을 보며 도는 반복문 하나</h2>
+        <ShortExplainer spec={LOOP_CODE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">내 코드가 하는 일을 줄이면 아래 반복문이 된다. 응답을 받아 stop_reason이 tool_use이면 요청된 도구를 모두 실행하고 결과를 붙여 다시 호출하며, 다른 값이면 반복을 멈춘다. Anthropic 문서에도 같은 순서가 다섯 걸음으로 적혀 있다.</p>
           <p className="leading-7">각 도구를 실행하고, 응답 content를 assistant 메시지로, 결과를 user 메시지로 붙인 뒤 같은 tools로 다시 보내며, 다음 응답이 또 tool_use이면 이를 되풀이하는 순서다(2026-12-24 확인).</p>

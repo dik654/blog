@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { CodeViewButton } from "@/components/code";
 import { PARALLEL_SHORT, PLACES_SHORT } from "./viz/contract.shorts";
+import { STRICT_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -40,6 +41,7 @@ export default function Execution({ onOpenCode }: { onOpenCode: (key: "editTool"
 
       <section id="argument-generation-and-invocation" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. strict는 입력의 모양을 고정할 뿐 값이 옳다는 뜻은 아니다</h2>
+        <ShortExplainer spec={STRICT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             strict를 켜지 않으면 모델이 정수 자리에 문자열 "2"를 넣거나 필수 칸을 빠뜨릴 수 있고, 내 함수는 그 호출을 받아 실행 중에 깨진다. Claude 공식 문서는 정의에 strict를 true로 두면 호출의 입력이 스키마를 따르고 이름도 항상 유효하다고 설명한다. 이 보장은 응답의 종료 사유가 도구 호출일 때 성립한다(2026-12-24 확인).
