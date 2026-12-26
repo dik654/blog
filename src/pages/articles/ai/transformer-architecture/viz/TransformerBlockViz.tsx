@@ -16,9 +16,9 @@ export default function TransformerBlockViz() {
   return (
     <VizFrame
       eyebrow="Execution map"
-      title="Transformer를 입력 tensor에서 task output까지 하나의 계약으로 읽습니다"
-      description="[BOS, 나는, 밥을] 세 token의 shape를 유지한 채 token 축 조회와 feature 축 변환이 번갈아 일어납니다."
-      note="B=1, N=3, D=4, head 2개, d_ff=8인 교육용 shape입니다. 실제 model의 값이나 성능 측정치가 아닙니다."
+      title="Transformer를 입력 tensor에서 task output까지 하나의 계약으로 읽는다"
+      description="[BOS, 나는, 밥을] 세 token의 shape를 유지한 채 token 축 조회와 feature 축 변환이 번갈아 일어난다."
+      note="B=1, N=3, D=4, head 2개, d_ff=8인 교육용 shape이다. 실제 model의 값이나 성능 측정치가 아니다."
     >
       <div
         id={controls.playbackId}

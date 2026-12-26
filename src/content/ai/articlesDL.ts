@@ -1319,47 +1319,47 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 전달할 값과 그 값을 조절할 신호를 따로 만듭니다"
+    "title": "1. 전달할 값과 그 값을 조절할 신호를 따로 만든다"
   },
   {
     "id": "black-box",
-    "title": "2. 두 경로가 만나는 곱셈을 전체 흐름에서 찾습니다"
+    "title": "2. 두 경로가 만나는 곱셈은 전체 흐름의 어디에 있을까?"
   },
   {
     "id": "case",
-    "title": "3. 0–1 비율에 원래 값을 곱하면 결과는 음수일 수 있습니다"
+    "title": "3. 0–1 비율에 원래 값을 곱하면 결과는 음수일 수 있다"
   },
   {
     "id": "parts",
-    "title": "4. 두 변환을 따로 배우기 때문에 같은 입력에서 다른 역할이 나옵니다"
+    "title": "4. 두 변환을 따로 배우므로 같은 입력에서 다른 역할이 나온다"
   },
   {
     "id": "why-two-paths",
-    "title": "5. 구조를 바꾸면 늘어난 계산도 함께 비교해야 합니다"
+    "title": "5. 구조를 바꾸면 늘어난 계산도 함께 비교해야 한다"
   },
   {
     "id": "names",
-    "title": "6. 곡선 하나와 두 경로를 결합하는 구조를 나누어 부릅니다"
+    "title": "6. 곡선 하나와 두 경로 결합 구조는 어떤 이름으로 나눌까?"
   },
   {
     "id": "trace",
-    "title": "7. 세 행렬에 같은 입력을 넣어 (2.268941,0)을 만듭니다"
+    "title": "7. 세 행렬에 같은 입력을 넣어 (2.268941,0)을 만든다"
   },
   {
     "id": "gelu-silu",
-    "title": "8. 원문의 한 칸 정의에 −1을 직접 넣습니다"
+    "title": "8. 원문의 한 칸 정의에 −1을 직접 넣는다"
   },
   {
     "id": "gated-ffn",
-    "title": "9. 원문 식 (6)의 세 행렬에 같은 숫자를 대응합니다"
+    "title": "9. 원문 식 (6)의 세 행렬에 같은 숫자를 대응한다"
   },
   {
     "id": "parameter-budget",
-    "title": "10. 같은 숫자 수를 맞출 때 중간 폭은 3에서 2로 줄어듭니다"
+    "title": "10. 같은 숫자 수를 맞추면 중간 폭은 3에서 2로 줄어든다"
   },
   {
     "id": "comparison",
-    "title": "11. 조절값의 뜻과 실제 실험 조건을 함께 남깁니다"
+    "title": "11. 조절값의 뜻과 실제 실험 조건을 함께 남긴다"
   }
 ],
     component: () => import("@/pages/articles/ai/gated-activations"),
@@ -1530,13 +1530,18 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     slug: "training-memory-budget",
-    title: "학습 메모리는 weight·gradient·optimizer state 합으로 커진다",
+    title: "학습 메모리, 가중치부터 활성값까지",
     subcategory: "ai-foundations",
     sections: [
-      { id: "problem", title: "Parameter 크기만으로 메모리를 가늠할 수 없는 이유" },
-      { id: "memory-math", title: "Model-state memory: 16byte/param" },
-      { id: "checkpointing", title: "Activation checkpointing" },
-      { id: "applications", title: "QLoRA·autodiff·AMP로 연결" },
+      { id: "overview", title: "모델 파일이 2,000바이트인데 학습에는 왜 더 많은 공간이 필요할까?" },
+      { id: "tiny-ledger", title: "1. 가중치 2,000바이트가 학습 중 모델 상태 16,000바이트가 되는 과정" },
+      { id: "why-five", title: "2. 다섯 벌을 언제, 어디에 쓸까?" },
+      { id: "activation-shape", title: "3. 층마다 저장하는 활성값은 얼마나 클까?" },
+      { id: "checkpointing", title: "4. 활성값을 버렸다가 역방향 계산 직전에 다시 만드는 체크포인팅" },
+      { id: "scale-out", title: "5. 매개변수를 1,000개에서 75억 개로 늘리면?" },
+      { id: "real-code", title: "6. PyTorch가 구간 입력을 남기고 다시 실행하는 곳" },
+      { id: "decision", title: "7. 사용량이 늘어난 항목부터 찾아보자" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 메모리 사용량은 어떻게 달라질까?" },
     ],
     component: () => import("@/pages/articles/ai/training-memory-budget"),
   },
@@ -1556,160 +1561,160 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     slug: "optimizers",
-    title: "SGD와 Effective Batch: Gradient를 한 Update로",
+    title: "SGD는 평균 기울기로 값을 어떻게 바꿀까?",
     subcategory: "ai-foundations",
     sections: [
   {
     "id": "overview",
-    "title": "1. 여러 묶음에서 계산한 변화율을 모아 숫자를 한 번 고칩니다"
+    "title": "1. 두 번에 나눠 읽은 자료로 값을 한 번만 고치려면?"
   },
   {
     "id": "black-box",
-    "title": "2. 현재 값을 고정하고, 기여를 모으고, 마지막에 한 번 움직입니다"
+    "title": "2. 둘째 묶음을 다 읽을 때까지 3을 그대로 두는 이유"
   },
   {
     "id": "case",
-    "title": "3. 묶음 평균을 똑같이 평균하면 짧은 묶음이 과대평가됩니다"
+    "title": "3. 두 평균을 반씩 섞으면 왜 앞의 두 자료가 더 중요해질까?"
   },
   {
     "id": "parts",
-    "title": "4. 합계를 저장하는 곳과 현재 숫자를 바꾸는 곳을 나눕니다"
+    "title": "4. 현재 값과 변화율 합, 자료 수를 따로 기록한다"
   },
   {
     "id": "why-step-size",
-    "title": "5. 현재의 변화율은 멀리 이동한 뒤까지 예언하지 않습니다"
+    "title": "5. 방향이 맞는데도 오차가 커질 때"
   },
   {
     "id": "names",
-    "title": "6. 변화율과 실제 이동량을 다른 이름으로 부릅니다"
+    "title": "6. 기울기 4와 이동량 −0.4는 어떻게 다른가?"
   },
   {
     "id": "gradient-estimate",
-    "title": "7. 한 묶음의 변화율은 전체 자료의 변화율과 다를 수 있습니다"
+    "title": "7. 여덟 자료로 구한 기울기는 전체를 얼마나 잘 나타낼까?"
   },
   {
     "id": "trace",
-    "title": "8. 오차 2.5와 변화율 4를 구분해 3을 2.6으로 바꿉니다"
+    "title": "8. 오차 2.5와 기울기 4 중 무엇을 써서 3을 2.6으로 바꿀까?"
   },
   {
     "id": "update-contract",
-    "title": "9. 실제 SGD 원문의 마지막 줄에 3, 4, 0.1을 넣습니다"
+    "title": "9. PyTorch의 SGD 코드에 3, 4, 0.1을 넣어 보자"
   },
   {
     "id": "effective-batch",
-    "title": "10. 실제 loss 함수는 받은 공통 분모로 각 합을 나눕니다"
+    "title": "10. 두 묶음의 손실을 같은 분모로 나누는 이유"
   },
   {
     "id": "release-boundary",
-    "title": "11. 갱신 기록에는 값과 횟수, 분모의 정의가 함께 필요합니다"
+    "title": "11. 학습을 다시 시작해도 같은 값에 도착할까?"
   }
 ],
     component: () => import("@/pages/articles/ai/optimizers"),
   },
   {
     slug: "momentum-optimizer",
-    title: "Momentum: Gradient History를 Velocity로",
+    title: "모멘텀은 지난 기울기를 어떻게 기억할까?",
     subcategory: "ai-foundations",
     sections: [
   {
     "id": "overview",
-    "title": "1. 방향이 바뀌어도, 쌓인 기록 때문에 잠시 더 움직일 수 있습니다"
+    "title": "1. 기울기가 음수로 바뀌어도 값이 줄어드는 이유"
   },
   {
     "id": "black-box",
-    "title": "2. 직전 기록을 줄이고, 새 방향을 더하고, 현재 값을 고칩니다"
+    "title": "2. 직전 기록의 90%를 남기면"
   },
   {
     "id": "case",
-    "title": "3. 양수 두 번 뒤의 음수 한 번은 기록을 바로 뒤집지 못합니다"
+    "title": "3. 기울기 1, 1, −1을 두 규칙에 넣어 보자"
   },
   {
     "id": "parts",
-    "title": "4. 학습 값과 방향 기록은 재개할 때 함께 필요합니다"
+    "title": "4. 학습을 재개할 때 2.71만 저장해도 될까?"
   },
   {
     "id": "why-memory",
-    "title": "5. 오래된 방향을 남기는 비율은 잡음과 방향 전환을 함께 바꿉니다"
+    "title": "5. 방향을 오래 기억하면 어떤 일이 생길까?"
   },
   {
     "id": "names",
-    "title": "6. 먼저 본 역할을 실제 이름과 연결합니다"
+    "title": "6. 모멘텀 버퍼와 학습률의 역할"
   },
   {
     "id": "ema",
-    "title": "7. 같은 기억도 현재 신호 앞의 계수에 따라 크기가 달라집니다"
+    "title": "7. 기울기를 더할 때와 평균을 낼 때의 차이"
   },
   {
     "id": "trace",
-    "title": "8. 같은 세 변화율을 기록과 학습 값에 차례로 적용합니다"
+    "title": "8. 매개변수와 버퍼를 한 쌍으로 추적하기"
   },
   {
     "id": "velocity",
-    "title": "9. 실제 PyTorch 원문도 기록을 먼저 고친 뒤 이동에 사용합니다"
+    "title": "9. PyTorch가 버퍼를 갱신하는 순서"
   },
   {
     "id": "nesterov",
-    "title": "10. Nesterov 분기는 같은 기록에서 다른 최종 방향을 만듭니다"
+    "title": "10. Nesterov를 켜면 왜 반대로 움직일까?"
   },
   {
     "id": "damping-boundary",
-    "title": "11. 기억이 커지는 것과 학습이 좋아지는 것을 구별합니다"
+    "title": "11. 최솟값을 지나칠 때"
   }
 ],
     component: () => import("@/pages/articles/ai/momentum-optimizer"),
   },
   {
     slug: "adam-optimizer",
-    title: "Adam: Raw Moments에서 Adaptive Step까지",
+    title: "Adam은 한 걸음의 크기를 어떻게 정할까?",
     subcategory: "ai-foundations",
     sections: [
   {
     "id": "overview",
-    "title": "1. 반대 신호가 와도, 기억한 방향과 크기를 함께 보고 움직입니다"
+    "title": "1. 기울기가 2에서 −2로 바뀌면 제자리로 돌아올까?"
   },
   {
     "id": "black-box",
-    "title": "2. 부호 있는 장부와 제곱한 장부를 갱신하고 비율을 구합니다"
+    "title": "2. 기울기 하나로 두 가지 평균을 구한다"
   },
   {
     "id": "case",
-    "title": "3. 2와 −2는 방향 장부에서 상쇄되지만 제곱 장부에는 둘 다 4입니다"
+    "title": "3. 2와 −2가 남긴 방향과 두 번 더한 4"
   },
   {
     "id": "parts",
-    "title": "4. 현재 값만 저장하면 두 번째 이동을 재현할 수 없습니다"
+    "title": "4. 2.9에서 학습을 이어 가려면"
   },
   {
     "id": "why-two-records",
-    "title": "5. 방향의 크기를 과거에 본 크기와 비교하려고 제곱근으로 나눕니다"
+    "title": "5. 제곱 평균의 제곱근으로 나누는 이유"
   },
   {
     "id": "names",
-    "title": "6. 두 장부와 보정을 실제 이름에 연결합니다"
+    "title": "6. 두 장부의 이름과 기호"
   },
   {
     "id": "moments",
-    "title": "7. 부호가 다른 신호를 두 장부에 다르게 반영합니다"
+    "title": "7. m과 v에 기울기가 남는 방식"
   },
   {
     "id": "bias-correction",
-    "title": "8. 초기 보정의 지수는 자료 묶음 수가 아니라 실제 갱신 수입니다"
+    "title": "8. 편향 보정에서 t는 무엇을 셀까?"
   },
   {
     "id": "trace",
-    "title": "9. 두 번째 이동이 약 0.005263인 이유를 끝까지 계산합니다"
+    "title": "9. 두 번째 이동이 약 0.005263에 그친 까닭"
   },
   {
     "id": "source-moments",
-    "title": "10. 실제 원문의 두 저장 공간에 같은 2와 −2를 넣습니다"
+    "title": "10. PyTorch의 두 변수에 2와 −2를 넣어 보면"
   },
   {
     "id": "preconditioning",
-    "title": "11. 실제 분모는 제곱근을 보정한 뒤 작은 양수를 더합니다"
+    "title": "11. 제곱근을 보정한 뒤 ε를 더하는 분모"
   },
   {
     "id": "release-boundary",
-    "title": "12. 같은 한 단계 계산과 전체 학습의 수렴은 다른 검증입니다"
+    "title": "12. 한 번의 계산이 맞으면 수렴도 보장될까?"
   }
 ],
     component: () => import("@/pages/articles/ai/adam-optimizer"),

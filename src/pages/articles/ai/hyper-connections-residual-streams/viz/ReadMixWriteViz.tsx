@@ -22,13 +22,13 @@ const MIX = AR_T.map((row) => row[0] * H[0] + row[1] * H[1]);
 const OUT = MIX.map((value, index) => value + WRITE[index]);
 
 const SCENES = [
-  { label: "stream 두 개", summary: `H = [${H[0]}, ${H[1]}]`, note: "n=2인 toy입니다(가정). 실제 stream은 d차원 벡터지만 여기서는 각 stream을 숫자 하나로 줄였습니다. 층 T는 이 두 값을 바로 받지 못하고 벡터 하나만 받습니다." },
-  { label: "read · Am", summary: `h0 = 0.5×2 + 0.5×4 = ${fmt(H0)}`, note: "읽기 가중치 Am이 두 stream을 가중합해 층 입력 h0 하나를 만듭니다. 가중치 0.5, 0.5는 가정입니다." },
-  { label: "층 T 통과", summary: `y = T(${fmt(H0)}) = ${Y} (가정)`, note: "attention이나 FFN은 원래 방식 그대로 한 번만 계산합니다. 출력값 1은 그림을 위한 가정입니다." },
-  { label: "write · B", summary: `[1×1, 0.5×1] = [${WRITE.map(fmt).join(", ")}]`, note: "쓰기 가중치 B가 층 출력 하나를 두 stream에 나눠 줍니다. stream마다 받는 몫이 다를 수 있습니다(1과 0.5는 가정)." },
-  { label: "mix · Ar", summary: `[${MIX.map(fmt).join(", ")}]`, note: "층 T를 거치지 않는 길입니다. Arᵀ가 기존 stream끼리 직접 섞어 위 stream은 0.9×2+0.1×4=2.2, 아래 stream은 0.1×2+0.9×4=3.8이 됩니다. 층 T를 거치지 않고 stream끼리 직접 섞는 길은 이것 하나입니다." },
-  { label: "두 길을 더함", summary: `Ĥ = [${OUT.map(fmt).join(", ")}]`, note: "write로 받은 몫과 mix 결과를 stream마다 더합니다. 2.2+1=3.2, 3.8+0.5=4.3이 다음 층의 두 stream이 됩니다." },
-  { label: "n = 1이면", summary: "Ĥ = h + T(h)", note: "stream이 하나면 Am, Ar, B가 모두 1이 되어 입력 h를 그대로 읽고, 그대로 남기고, 층 출력을 더합니다. 표준 residual connection과 같습니다." },
+  { label: "stream 두 개", summary: `H = [${H[0]}, ${H[1]}]`, note: "n=2인 toy다(가정). 실제 stream은 d차원 벡터지만 여기서는 각 stream을 숫자 하나로 줄였다. 층 T는 이 두 값을 바로 받지 못하고 벡터 하나만 받는다." },
+  { label: "read · Am", summary: `h0 = 0.5×2 + 0.5×4 = ${fmt(H0)}`, note: "읽기 가중치 Am이 두 stream을 가중합해 층 입력 h0 하나를 만든다. 가중치 0.5, 0.5는 가정이다." },
+  { label: "층 T 통과", summary: `y = T(${fmt(H0)}) = ${Y} (가정)`, note: "attention이나 FFN은 원래 방식 그대로 한 번만 계산한다. 출력값 1은 그림을 위한 가정이다." },
+  { label: "write · B", summary: `[1×1, 0.5×1] = [${WRITE.map(fmt).join(", ")}]`, note: "쓰기 가중치 B가 층 출력 하나를 두 stream에 나눠 준다. stream마다 받는 몫이 다를 수 있다(1과 0.5는 가정)." },
+  { label: "mix · Ar", summary: `[${MIX.map(fmt).join(", ")}]`, note: "층 T를 거치지 않는 길이다. Arᵀ가 기존 stream끼리 직접 섞어 위 stream은 0.9×2+0.1×4=2.2, 아래 stream은 0.1×2+0.9×4=3.8이 된다. 층 T를 거치지 않고 stream끼리 직접 섞는 길은 이것 하나다." },
+  { label: "두 길을 더함", summary: `Ĥ = [${OUT.map(fmt).join(", ")}]`, note: "write로 받은 몫과 mix 결과를 stream마다 더한다. 2.2+1=3.2, 3.8+0.5=4.3이 다음 층의 두 stream이 된다." },
+  { label: "n = 1이면", summary: "Ĥ = h + T(h)", note: "stream이 하나면 Am, Ar, B가 모두 1이 되어 입력 h를 그대로 읽고, 그대로 남기고, 층 출력을 더한다. 표준 residual connection과 같다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -63,8 +63,8 @@ export default function ReadMixWriteViz() {
   return (
     <SceneShell
       eyebrow="read · write · mix"
-      title="층 하나는 두 stream을 읽어 합치고, 출력을 다시 나눠 쓰고, 따로 섞습니다"
-      description="stream 2개짜리 toy입니다(가정). Am은 읽기 가중치, B는 쓰기 가중치, Ar은 stream끼리 섞는 행렬입니다. 숫자는 모두 설명을 위해 고른 값이며 학습된 실제 값이 아닙니다."
+      title="층 하나는 두 stream을 읽어 합치고, 출력을 다시 나눠 쓰고, 따로 섞는다"
+      description="stream 2개짜리 toy다(가정). Am은 읽기 가중치, B는 쓰기 가중치, Ar은 stream끼리 섞는 행렬이다. 숫자는 모두 설명을 위해 고른 값이며 학습된 실제 값이 아니다."
       ariaLabel="두 residual stream에서 read, 층 통과, write, mix, 합산을 차례로 계산"
       scenes={SCENES}
       render={(active) => {

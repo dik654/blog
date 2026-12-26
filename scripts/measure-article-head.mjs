@@ -107,7 +107,7 @@ function measureInPage() {
   // ④ 절 머리 그림이 없는 절
   const review = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract)$/;
   const sections = [...(content ?? article).querySelectorAll("section[id]")].filter(
-    (s) => !review.test(s.id) && visible(s) && s.querySelector(":scope > h2, :scope > div > h2"),
+    (s) => !review.test(s.id) && visible(s) && [...s.querySelectorAll("h2")].some((h) => h.closest("section") === s),
   );
   out.sectionIds = sections.map((s) => s.id);
   out.sections = sections.length;

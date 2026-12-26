@@ -112,13 +112,16 @@ export const llmBaseArticles: Article[] = [
   },
   {
     slug: "grammar-constrained-generation",
-    title: "Formal language: symbol에서 derivation까지",
+    title: "문법은 다음 기호를 어떻게 고를까?",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "alphabet", title: "Symbol과 alphabet" },
-      { id: "string-language", title: "String과 language membership" },
-      { id: "derivation", title: "Terminal·nonterminal·production" },
-      { id: "next", title: "중첩 memory로 이동" },
+      { id: "overview", title: "1. 다섯 기호로 배열 한 줄 만들기" },
+      { id: "string-language", title: "2. 어느 문자열이 배열 규칙에 맞을까?" },
+      { id: "derivation", title: "3. 시작 기호 S에서 [0]까지" },
+      { id: "grammar-constrained-decoding", title: "4. [0 뒤에 올 기호를 미리 거른다" },
+      { id: "structured-decoding-taxonomy", title: "5. 배열 안에 다시 배열을 넣어도 될까?" },
+      { id: "xgrammar", title: "6. XGrammar는 어떤 검사를 미리 해 둘까?" },
+      { id: "next", title: "7. 다음 문자에서 다음 토큰으로" },
     ],
     component: () =>
       import("@/pages/articles/ai/grammar-constrained-generation"),
@@ -150,28 +153,25 @@ export const llmBaseArticles: Article[] = [
   },
   {
     slug: "grammar-tokenizer-decoding",
-    title: "Grammar decoding: tokenizer compilation과 token mask",
+    title: "토큰 전체를 검사하는 마스크",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "token-boundary", title: "Grammar symbol과 model token" },
-      {
-        id: "tokenizer-compilation",
-        title: "Vocabulary transition compilation",
-      },
-      { id: "token-mask", title: "Logit mask와 softmax" },
-      { id: "matcher-boundary", title: "State accept·EOS·dead end" },
+      { id: "overview", title: "문자 하나를 허용하면 토큰도 통과할까?" },
+      { id: "tokenizer-compilation", title: "토큰에 든 네 바이트를 차례로 검사한다" },
+      { id: "token-mask", title: "금지한 토큰의 확률이 0이 되는 이유" },
+      { id: "matcher-boundary", title: "고른 토큰에 따라 다음 마스크가 달라진다" },
     ],
     component: () => import("@/pages/articles/ai/grammar-tokenizer-decoding"),
   },
   {
     slug: "structured-generation-serving",
-    title: "Structured generation serving: cache·state·semantic gate",
+    title: "요청마다 형식과 권한을 확인하는 법",
     subcategory: "ai-llm-theory",
     sections: [
-      { id: "request-schema", title: "Request별 schema" },
-      { id: "dynamic-schema-cache", title: "Compile cache identity" },
-      { id: "sequence-state", title: "Sequence별 matcher state" },
-      { id: "semantic-policy", title: "Syntax 뒤 semantic policy" },
+      { id: "overview", title: "1. 날씨 요청과 결제 요청을 함께 처리하려면" },
+      { id: "dynamic-schema-cache", title: "2. 같은 17번 토큰이 다른 글자를 가리킨다면?" },
+      { id: "sequence-state", title: "3. 같은 표를 읽어도 진행 위치는 따로 기억한다" },
+      { id: "semantic-policy", title: "4. 형식이 맞는 결제 요청도 거절할 수 있다" },
     ],
     component: () =>
       import("@/pages/articles/ai/structured-generation-serving"),
@@ -747,7 +747,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "hyper-connections-residual-streams",
-    title: "Hyper-connection: 여러 residual stream 이 signal 을 나눠 옮깁니다",
+    title: "Hyper-connection: 여러 residual stream이 신호를 나눠 옮긴다",
     subcategory: "ai-llm-theory",
     sections: [
       {

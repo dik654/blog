@@ -9,9 +9,9 @@ export default function PackingBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Packing boundary"
-      title="빈 padding은 줄어들지만 example 사이에는 새 격리 계약이 생깁니다"
-      description="두 demonstration을 같은 storage sequence에 놓아도 attention·position·label은 독립 example로 유지해야 합니다."
-      note="Separator 하나는 causal visibility를 막지 않습니다. Decoded sample·attention block·label shift를 함께 검사합니다."
+      title="빈 padding은 줄어들지만 example 사이에는 새 격리 계약이 생긴다"
+      description="두 demonstration을 같은 storage sequence에 놓아도 attention·position·label은 독립 example로 유지해야 한다."
+      note="Separator 하나는 causal visibility를 막지 못한다. Decoded sample·attention block·label shift를 함께 검사한다."
     >
       <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
         {examples.map(([title, trace, positions], index) => (

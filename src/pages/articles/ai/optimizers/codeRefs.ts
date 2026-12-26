@@ -2,9 +2,36 @@ import sgdPy from "../momentum-optimizer/codebase/torch/optim/sgd.py?raw";
 import type { CodeRef } from "@/components/code/types";
 import lossUtilsPy from "./codebase/transformers/src/transformers/loss/loss_utils.py?raw";
 import trainerPy from "./codebase/transformers/src/transformers/trainer.py?raw";
+
 export const codeRefs: Record<string, CodeRef> = {
-"sgd-basic": {path:"torch/optim/sgd.py",code:sgdPy,lang:"python",highlight:[369,375],desc:"PyTorch v2.8.0 고정 원문. Momentum·weight decay=0, maximize=False, scalar lr=.1에서 param=3, grad=4를 넣으면 param.add_가 2.6을 저장합니다.",annotations:[{lines:[374,375],color:"emerald",note:"현재 값에 −lr×gradient를 더합니다. backward가 이미 계산한 gradient를 사용합니다."}]},
-"ga-fixed-cross-entropy": {"path": "transformers/src/transformers/loss/loss_utils.py","lang": "python","highlight": [32, 46],"desc": "Transformers @ 469230357aab0f2b303b0d638c1f8d06edb14184 (2026-10-03). fixed_cross_entropy 원문입니다. 유효 token 총수 8을 받으면 각 micro-batch 손실의 합을 공통 분모 8로 나눕니다. 값이 None이면 각 호출이 자체 평균을 구합니다.","annotations": [{"lines": [39, 40], "color": "rose", "note": "공통 분모를 받았을 때 합계 reduction을 선택합니다. 두 묶음의 손실합 2와 18을 먼저 각각 유지합니다."}, {"lines": [41, 46], "color": "emerald", "note": "같은 총수 8로 나누면 .25와 2.25가 됩니다. 두 기여를 더한 전체 평균은 2.5입니다."}],code:lossUtilsPy},
-"ga-num-items-in-batch": {"path": "transformers/src/transformers/trainer.py","lang": "python","highlight": [2297, 2317],"desc": "같은 고정 원문의 _get_num_items_in_batch입니다. shift_labels 제공 여부와 _loss_shifts_labels에 맞춰 실제 정답 위치를 고른 뒤 −100을 제외해 더합니다. 이 예는 단일 장치이며 유효 위치 2개와 6개를 합해 8을 얻습니다.","annotations": [{"lines": [2300, 2310], "color": "sky", "note": "정답을 이동하는 손실인지 확인한 뒤 유효 label을 셉니다. raw label 길이를 그대로 더하는 것과 다를 수 있습니다."}, {"lines": [2314, 2317], "color": "amber", "note": "장치 간 평균 옵션이 켜진 다중 장치에서는 각 장치의 개수를 모읍니다. 아래 추가 분기도 병렬 구성에 따라 분모를 조정합니다."}],code:trainerPy},
-"ga-collect-window": {"path": "transformers/src/transformers/trainer.py","lang": "python","highlight": [2256, 2271],"desc": "get_batch_samples 원문입니다. 최대 num_batches개를 먼저 수집한 뒤 그 묶음들의 공통 분모를 계산합니다. 마지막 불완전 묶음에서는 실제 수집된 자료를 세므로 설정값만 곱해 분모를 정하지 않습니다.","annotations": [{"lines": [2264, 2271], "color": "emerald", "note": "이번 예의 두 묶음을 먼저 모은 다음 유효 label 총수 8을 계산합니다."}],code:trainerPy},
+  "sgd-basic": {
+    path: "torch/optim/sgd.py", code: sgdPy, lang: "python", highlight: [369, 375],
+    desc: "PyTorch v2.8.0에서 모멘텀과 가중치 감쇠를 0으로 두고 maximize=False로 설정한다. 학습률이 실수 하나(lr=.1)일 때 param=3, grad=4를 넣으면 param.add_가 2.6을 저장한다.",
+    annotations: [
+      { lines: [374, 375], color: "emerald", note: "역전파(backward)에서 이미 구한 기울기 gradient를 받아 현재 값에 −lr×gradient를 더한다." },
+    ],
+  },
+  "ga-fixed-cross-entropy": {
+    path: "transformers/src/transformers/loss/loss_utils.py", code: lossUtilsPy, lang: "python", highlight: [32, 46],
+    desc: "Transformers 커밋 469230357aab0f2b303b0d638c1f8d06edb14184(2026-10-03)에서 확인했다. fixed_cross_entropy에 유효 토큰 총수 8을 받으면 각 마이크로배치의 손실 합을 공통 분모 8로 나눈다. None이면 호출할 때마다 해당 묶음의 평균을 낸다.",
+    annotations: [
+      { lines: [39, 40], color: "rose", note: "공통 분모를 받으면 reduction을 sum으로 정한다. 이렇게 얻은 손실의 합이 첫 묶음에서 2, 둘째 묶음에서 18이다." },
+      { lines: [41, 46], color: "emerald", note: "각각 같은 수 8로 나눈 .25와 2.25를 더하면 전체 평균 2.5를 얻는다." },
+    ],
+  },
+  "ga-num-items-in-batch": {
+    path: "transformers/src/transformers/trainer.py", code: trainerPy, lang: "python", highlight: [2297, 2317],
+    desc: "같은 커밋의 _get_num_items_in_batch는 −100을 제외하고 유효한 정답 위치를 센다. 어떤 위치를 셀지는 shift_labels가 있는지와 _loss_shifts_labels 설정에 달렸다. 이 예에서는 장치 하나에서 유효 위치 2개와 6개를 합해 8을 얻는다.",
+    annotations: [
+      { lines: [2300, 2310], color: "sky", note: "손실을 구할 때 정답을 옮기는지 확인하고 유효한 위치를 센다. 원래 정답 배열의 길이를 그대로 더한 값과 다를 수 있다." },
+      { lines: [2314, 2317], color: "amber", note: "장치를 여러 개 쓰고 장치 간 평균 옵션을 켰다면 장치마다 센 개수를 모은다. 그 아래 분기에서도 병렬 구성에 맞춰 분모를 조정한다." },
+    ],
+  },
+  "ga-collect-window": {
+    path: "transformers/src/transformers/trainer.py", code: trainerPy, lang: "python", highlight: [2256, 2271],
+    desc: "get_batch_samples는 먼저 최대 num_batches개까지 묶음을 모은 뒤 공통 분모를 구한다. 마지막에 묶음이 다 차지 않으면 실제로 모은 자료를 세므로 설정값만 곱해 분모를 정하지 않는다.",
+    annotations: [
+      { lines: [2264, 2271], color: "emerald", note: "예시의 두 묶음을 먼저 모아 둔 뒤 정답이 있는 유효 위치를 세어 8을 얻는다." },
+    ],
+  },
 };

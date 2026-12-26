@@ -2,12 +2,12 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #source-moments — exp_avg.lerp_(grad, 0.1).
- * 저장한 평균과 이번 gradient 사이 거리의 1/10만 이동: m+0.1(g−m).
+ * 저장한 평균과 이번 기울기 사이 거리의 1/10만 이동: m+0.1(g−m).
  * (0,2)→0.2, (0.2,−2)→0.2+0.1×(−2.2)=−0.02.
  */
 const SCENES: readonly { label: string; summary: string; note: string; m: number; g: number; next: number; mText: string; nextText: string }[] = [
-  { label: "첫 호출", summary: "0 + 0.1×(2 − 0) = 0.2", note: "저장한 평균 0과 gradient 2 사이의 거리는 2입니다. 그 거리를 열 칸으로 나눈 한 칸 0.2만 gradient 쪽으로 옮깁니다.", m: 0, g: 2, next: 0.2, mText: "저장한 평균 0", nextText: "새 평균 0.2" },
-  { label: "둘째 호출", summary: "0.2 + 0.1×(−2 − 0.2) = −0.02", note: "이번에는 gradient가 반대쪽 −2에 있어 거리가 2.2입니다. 한 칸 0.22를 왼쪽으로 옮기면 0.2가 0을 살짝 넘어 −0.02가 됩니다. 0.9m+0.1g로 계산한 값과 같습니다.", m: 0.2, g: -2, next: -0.02, mText: "저장한 평균 0.2", nextText: "새 평균 −0.02" },
+  { label: "첫 호출", summary: "0 + 0.1×(2 − 0) = 0.2", note: "저장한 평균 0에서 이번 기울기 2까지 거리는 2다. 이 거리를 열 칸으로 나눈 뒤 기울기 쪽으로 한 칸, 곧 0.2만큼 옮긴다.", m: 0, g: 2, next: 0.2, mText: "저장한 평균 0", nextText: "새 평균 0.2" },
+  { label: "둘째 호출", summary: "0.2 + 0.1×(−2 − 0.2) = −0.02", note: "이번 기울기 −2는 저장한 평균 0.2에서 왼쪽으로 2.2만큼 떨어져 있다. 한 칸인 0.22를 왼쪽으로 옮기면 0을 조금 지나 −0.02에 닿는다. 0.9m+0.1g로 계산해도 같은 값이다.", m: 0.2, g: -2, next: -0.02, mText: "저장한 평균 0.2", nextText: "새 평균 −0.02" },
 ];
 
 const W = 360;
@@ -22,9 +22,9 @@ export default function LerpLineViz() {
   return (
     <SceneShell
       eyebrow="lerp_"
-      title="lerp_는 저장한 평균을 gradient 쪽으로 거리의 10%만 옮깁니다"
-      description="lerp는 두 값 사이를 주어진 비율만큼 옮기는 연산입니다. 비율이 1−beta1=0.1이므로 눈금 열 칸 가운데 주황색 한 칸만 움직입니다. 2와 −2는 이 글의 가정값입니다."
-      ariaLabel="저장한 평균이 이번 gradient 쪽으로 거리의 10퍼센트만 이동하는 수직선"
+      title="lerp_로 평균과 기울기 사이 거리의 10%만 이동한다"
+      description="lerp는 한 값에서 다른 값까지 정해진 비율만큼 옮기는 연산이다. 기울기가 2, −2이고 비율이 1−beta1=0.1이면 열 칸 중 주황색 한 칸만 움직인다(가정)."
+      ariaLabel="저장한 평균이 이번 기울기 쪽으로 거리의 10퍼센트만 이동하는 수직선"
       scenes={SCENES}
       render={(active) => {
         const { m, g, next, mText, nextText } = SCENES[active];
@@ -46,7 +46,7 @@ export default function LerpLineViz() {
             <text x={x(m)} y={AXIS_Y - 30} textAnchor="middle" fontSize={12} fill={MUTED}>{mText}</text>
             <line x1={x(m)} x2={x(m)} y1={AXIS_Y - 26} y2={AXIS_Y - 6} stroke={MUTED} strokeWidth={1} />
             <rect x={x(g) - 4} y={AXIS_Y - 4} width={8} height={8} fill={BLUE} />
-            <text x={x(g) + (g > 0 ? 8 : -8)} y={AXIS_Y - 14} textAnchor={g > 0 ? "end" : "start"} fontSize={12} fontWeight={700} fill={BLUE}>이번 gradient {g < 0 ? "−2" : "2"}</text>
+            <text x={x(g) + (g > 0 ? 8 : -8)} y={AXIS_Y - 14} textAnchor={g > 0 ? "end" : "start"} fontSize={12} fontWeight={700} fill={BLUE}>이번 기울기 {g < 0 ? "−2" : "2"}</text>
             <line x1={x(next)} x2={x(next)} y1={AXIS_Y + 6} y2={AXIS_Y + 14} stroke={AMBER} strokeWidth={1.25} />
             <text x={x(next)} y={AXIS_Y + 27} textAnchor="middle" fontSize={12} fontWeight={700} fill={AMBER}>{nextText}</text>
           </svg>

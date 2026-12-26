@@ -144,4 +144,73 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "backprop-optimization": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-reuse" }, { target: "names" }, { target: "loss-function" }, { target: "trace" }, { target: "tensor-backward" }, { target: "source-paper" }, { target: "source-code" }, { target: "boundaries" }],
   },
+  "optimizers": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-step-size" }, { target: "names" }, { target: "gradient-estimate" }, { target: "trace" }, { target: "update-contract" }, { target: "effective-batch" }, { target: "release-boundary" }],
+  },
+  "momentum-optimizer": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-memory" }, { target: "names" }, { target: "ema" }, { target: "trace" }, { target: "velocity" }, { target: "nesterov" }, { target: "damping-boundary" }],
+  },
+  "adam-optimizer": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-two-records" }, { target: "names" }, { target: "moments" }, { target: "bias-correction" }, { target: "trace" }, { target: "source-moments" }, { target: "preconditioning" }, { target: "release-boundary" }],
+  },
+  "training-memory-budget": {
+    scenes: [{ target: "overview" }, { target: "tiny-ledger" }, { target: "why-five" }, { target: "activation-shape" }, { target: "checkpointing" }, { target: "scale-out" }, { target: "real-code" }, { target: "decision" }],
+  },
+  "grammar-constrained-generation": {
+    scenes: [{ target: "overview" }, { target: "string-language" }, { target: "derivation" }, { target: "grammar-constrained-decoding" }, { target: "structured-decoding-taxonomy" }, { target: "xgrammar" }, { target: "next" }],
+  },
+  "grammar-tokenizer-decoding": {
+    scenes: [{ target: "overview" }, { target: "tokenizer-compilation" }, { target: "token-mask" }, { target: "matcher-boundary" }],
+  },
+  "structured-generation-serving": {
+    scenes: [{ target: "overview" }, { target: "dynamic-schema-cache" }, { target: "sequence-state" }, { target: "semantic-policy" }],
+  },
+  "rnn": {
+    scenes: [{ target: "overview" }, { target: "state-step" }, { target: "architecture" }],
+  },
+  "bptt": {
+    scenes: [{ target: "overview" }, { target: "bptt" }, { target: "state-gradient" }, { target: "jacobian-product" }, { target: "clipping" }, { target: "truncate" }],
+  },
+  "lstm": {
+    scenes: [{ target: "overview" }, { target: "gates" }, { target: "cell-state" }],
+  },
+  "seq2seq": {
+    scenes: [{ target: "overview" }, { target: "encoder" }, { target: "decoder" }, { target: "training" }, { target: "limitations" }],
+  },
+  "attention-theory": {
+    scenes: [{ target: "overview" }, { target: "additive" }, { target: "multiplicative" }, { target: "self-attention" }],
+  },
+  "transformer-architecture": {
+    scenes: [{ target: "overview" }, { target: "input-contract" }, { target: "position-information" }, { target: "attention-boundary" }, { target: "transformer-block" }, { target: "output-head" }, { target: "training" }, { target: "scaling-laws" }, { target: "next-reading" }],
+  },
+  "gated-activations": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-two-paths" }, { target: "names" }, { target: "trace" }, { target: "gelu-silu" }, { target: "gated-ffn" }, { target: "parameter-budget" }, { target: "comparison" }],
+  },
+  "hyper-connections-residual-streams": {
+    scenes: [{ target: "problem" }, { target: "streams" }, { target: "mixing" }, { target: "stability" }, { target: "boundary" }],
+  },
+  "yarn-rope-extension": {
+    scenes: [{ target: "overview" }, { target: "rope-foundation" }, { target: "long-context-scope" }, { target: "extension-attempts" }, { target: "yarn-method" }, { target: "implementation" }, { target: "paper-reading-notes" }],
+  },
+  "bert-input-packing": {
+    scenes: [{ target: "overview" }, { target: "special-tokens" }, { target: "aligned-tensors" }, { target: "boundary" }],
+  },
+  "bert-mlm-corruption": {
+    scenes: [{ target: "overview" }, { target: "corruption" }, { target: "objective" }, { target: "boundary" }],
+  },
+  "bert": {
+    scenes: [{ target: "overview" }, { target: "visibility" }, { target: "encoder-boundary" }, { target: "paper-bert" }],
+  },
+  "llm-training-stages": {
+    scenes: [{ target: "problem" }, { target: "pretraining" }, { target: "post-training" }, { target: "agentic-training" }, { target: "limits" }],
+  },
+  "supervised-fine-tuning": {
+    scenes: [{ target: "overview" }, { target: "data-contract" }, { target: "response-loss" }, { target: "teacher-forcing" }, { target: "packing" }, { target: "evaluation" }],
+  },
+  "dpo": {
+    scenes: [{ target: "overview" }, { target: "pair-contract" }, { target: "dpo" }, { target: "evaluation" }],
+  },
+  "rlhf": {
+    scenes: [{ target: "overview" }, { target: "reward-model" }, { target: "ppo" }],
+  },
 };

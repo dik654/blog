@@ -1,19 +1,19 @@
 import VizFrame from "@/components/viz/VizFrame";
 
 const steps = [
-  ["01", "Pretrained policy", "Prefix에서 다음 token 분포를 냅니다."],
-  ["02", "Demonstration", "Prompt와 원하는 response를 고정합니다."],
-  ["03", "Masked NLL", "선택한 response target만 correction을 냅니다."],
-  ["04", "SFT checkpoint", "행동 형식을 익힌 다음 단계의 출발점입니다."],
+  ["01", "Pretrained policy", "Prefix에서 다음 token 분포를 낸다."],
+  ["02", "Demonstration", "Prompt와 원하는 response를 고정한다."],
+  ["03", "Masked NLL", "선택한 response target만 correction을 낸다."],
+  ["04", "SFT checkpoint", "행동 형식을 익힌, 다음 단계의 출발점이다."],
 ];
 
 export default function SftBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Training boundary"
-      title="SFT는 model 구조보다 data와 loss 경계를 바꿉니다"
-      description="Pretrained policy에 demonstration을 보여 주고, response target의 likelihood만 높이는 계산 경로입니다."
-      note="좋은 response를 모방하는 objective이지 사실성·안전성·선호 전체를 자동으로 보장하는 objective는 아닙니다."
+      title="SFT는 model 구조보다 data와 loss 경계를 바꾼다"
+      description="Pretrained policy에 demonstration을 보여 주고 response target의 likelihood만 높이는 계산 경로이다."
+      note="좋은 response를 모방하는 objective일 뿐, 사실성·안전성·선호 전체를 자동으로 보장하는 objective는 아니다."
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(([index, title, body]) => (

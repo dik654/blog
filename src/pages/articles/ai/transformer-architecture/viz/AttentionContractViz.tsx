@@ -10,7 +10,7 @@ export default function AttentionContractViz() {
   return (
     <VizFrame
       eyebrow="Source × visibility"
-      title="Self·causal·cross-attention은 같은 수식에 서로 다른 읽기 권한을 넣습니다"
+      title="Self·causal·cross-attention은 같은 수식에 서로 다른 읽기 권한을 넣는다"
     >
       <div className="grid gap-6 md:grid-cols-3">
         {variants.map(([name, source, visibility]) => (

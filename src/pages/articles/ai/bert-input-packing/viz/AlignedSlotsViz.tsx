@@ -25,17 +25,17 @@ const SCENES = [
   {
     label: "네 줄, 같은 여섯 칸",
     summary: "4줄 × 6 slot",
-    note: "같은 세로 열이 같은 slot입니다. input_ids 칸에는 token 글자가 아니라 tokenizer config에서 확인한 vocabulary row 번호가 들어갑니다. A·B는 각각 token 하나로 줄여 그렸습니다(가정).",
+    note: "같은 세로 열이 같은 slot이다. input_ids 칸에는 token 글자가 아니라 tokenizer config에서 확인한 vocabulary row 번호가 들어간다. A·B는 각각 token 하나로 줄여 그렸다(가정).",
   },
   {
     label: "slot 3 하나의 입력 vector",
     summary: "E_tok + E_pos + E_seg",
-    note: "slot 3(B)은 세 표에서 row를 하나씩 조회합니다. 세 vector의 hidden width가 같아서 좌표별로 더할 수 있고, 그 합 e_3이 첫 encoder layer로 들어갑니다. attention_mask 줄은 이 합에 들어가지 않습니다.",
+    note: "slot 3(B)은 세 표에서 row를 하나씩 조회한다. 세 vector의 hidden width가 같으므로 좌표별로 더할 수 있고, 그 합 e_3이 첫 encoder layer로 들어간다. attention_mask 줄은 이 합에 들어가지 않는다.",
   },
   {
     label: "PAD는 score 단계에서 닫힘",
     summary: "mask 0 → key 열 제거",
-    note: "attention_mask가 0인 slot 5는 어느 query 행에서도 key로 읽히지 않습니다. 그 열의 logit에 −∞를 더해 weight가 0이 됩니다. mask는 embedding 합에 더하는 값이 아니라 score 단계의 control tensor입니다.",
+    note: "attention_mask가 0인 slot 5는 어느 query 행에서도 key로 읽히지 않는다. 그 열의 logit에 −∞를 더하면 weight가 0이 된다. mask는 embedding 합에 더하는 값이 아니라 score 단계의 control tensor다.",
   },
 ] as const;
 
@@ -103,11 +103,11 @@ function SlotPanel() {
     <div className="space-y-2 text-sm leading-6 text-muted-foreground">
       <p>
         token_type_ids는 [CLS]·A·첫 [SEP]을 A 구간 0, B·둘째 [SEP]을 B 구간 1로
-        둡니다(관례적 배치, 가정).
+        둔다(관례적 배치, 가정).
       </p>
       <p>
-        * PAD 칸의 type 값은 이 글이 정하지 않아 0으로 채웠습니다(가정).
-        position 5는 slot 순서를 그대로 적은 값입니다.
+        * PAD 칸의 type 값은 이 글이 정하지 않아 0으로 채웠다(가정).
+        position 5는 slot 순서를 그대로 적은 값이다.
       </p>
     </div>
   );
@@ -117,8 +117,8 @@ function SumPanel() {
   return (
     <div className="space-y-2">
       <p className="text-xs text-muted-foreground">
-        칸 8개는 hidden width d를 줄여 그린 것입니다(가정). 색은 출처 표만
-        구분합니다.
+        칸 8개는 hidden width d를 줄여 그린 것이다(가정). 색은 출처 표만
+        구분한다.
       </p>
       <Strip label="E_tok[ID(B)]" fill="#dbeafe" />
       <Strip label="E_pos[3]" fill="#dcfce7" />
@@ -127,7 +127,7 @@ function SumPanel() {
         <Strip label="= e_3" fill="#bfdbfe" />
       </div>
       <p className="text-xs text-muted-foreground">
-        attention_mask[3] = 1은 이 합에 쓰지 않습니다.
+        attention_mask[3] = 1은 이 합에 쓰지 않는다.
       </p>
     </div>
   );
@@ -168,7 +168,7 @@ function ScorePanel() {
         ])}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        PAD 열의 weight = 0 · 나머지 다섯 열 사이에서만 weight가 나뉩니다.
+        PAD 열의 weight = 0 · 나머지 다섯 열 사이에서만 weight가 나뉜다.
       </p>
     </div>
   );
@@ -178,8 +178,8 @@ export default function AlignedSlotsViz() {
   return (
     <SceneShell
       eyebrow="같은 slot, 다른 쓰임"
-      title="네 줄은 같은 칸에 맞추지만 쓰이는 단계가 다릅니다"
-      description="[CLS] A [SEP] B [SEP] [PAD] 여섯 slot에 네 tensor를 세로로 맞춘 표입니다. 세 줄은 embedding row를 조회해 더하고, attention_mask 한 줄은 attention score에서 PAD key를 닫습니다."
+      title="네 줄은 같은 칸에 맞추지만 쓰이는 단계가 다르다"
+      description="[CLS] A [SEP] B [SEP] [PAD] 여섯 slot에 네 tensor를 세로로 맞춘 표다. 세 줄은 embedding row를 조회해 더하고, attention_mask 한 줄은 attention score에서 PAD key를 닫는다."
       ariaLabel="BERT 입력 네 tensor를 여섯 slot에 맞춘 표와 각 줄이 쓰이는 단계"
       scenes={SCENES}
       render={(active) => {

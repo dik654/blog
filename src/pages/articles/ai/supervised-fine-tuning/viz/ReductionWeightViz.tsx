@@ -30,9 +30,9 @@ export default function ReductionWeightViz() {
   return (
     <VizFrame
       eyebrow="Loss reduction"
-      title="같은 두 답도 평균 내는 방식에 따라 각 답이 차지하는 몫이 달라집니다"
-      description="막대 전체가 batch loss에 들어가는 weight 1입니다. 칸 하나가 채점되는 response token 하나이고, 칸 폭이 그 token이 받는 weight입니다."
-      note="짧은 답은 유효 token 1개의 loss가 2, 긴 답은 유효 token 9개의 loss가 모두 0인 본문의 예입니다. 두 reduction 모두 유효한 선택이며 어느 쪽을 쓸지 계약으로 고정합니다."
+      title="같은 두 답도 평균 내는 방식에 따라 각 답이 차지하는 몫이 달라진다"
+      description="막대 전체가 batch loss에 들어가는 weight 1이다. 칸 하나가 채점되는 response token 하나이고, 칸 폭이 그 token이 받는 weight이다."
+      note="짧은 답은 유효 token 1개의 loss가 2, 긴 답은 유효 token 9개의 loss가 모두 0인 본문의 예이다. 두 reduction 모두 유효한 선택이며 어느 쪽을 쓸지 계약으로 고정한다."
     >
       <div className="space-y-6">
         {ROWS.map((row) => {
@@ -60,7 +60,7 @@ export default function ReductionWeightViz() {
           );
         })}
         <p className="text-xs leading-5 text-muted-foreground">
-          Token mean에서는 긴 답이 weight의 90%를 가져가 batch loss가 0.2로 낮게 보입니다. Example mean에서는 짧은 답의 loss 2가 절반 weight를 받아 1.0이 됩니다. 짧은 답의 loss {SHORT_LOSS}는 그대로인데 그 답에 주는 gradient weight가 달라졌습니다.
+          Token mean에서는 긴 답이 weight의 90%를 가져가 batch loss가 0.2로 낮게 보인다. Example mean에서는 짧은 답의 loss 2가 절반 weight를 받아 1.0이 된다. 짧은 답의 loss {SHORT_LOSS}는 그대로인데 그 답에 주는 gradient weight가 달라진 것이다.
         </p>
       </div>
     </VizFrame>

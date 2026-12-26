@@ -1,6 +1,8 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import RewardCompressionViz from "./viz/RewardCompressionViz";
 import BradleyTerryViz from "./viz/BradleyTerryViz";
+import { REWARD_MODEL_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function RewardModel() {
   return (
@@ -8,6 +10,8 @@ export default function RewardModel() {
       <h2 className="mb-6 text-2xl font-bold">
         Reward model은 상대 선호를 scalar score로 압축한다
       </h2>
+
+      <ShortExplainer spec={REWARD_MODEL_HEAD_SHORT} />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
@@ -26,7 +30,7 @@ export default function RewardModel() {
 
       <ExplainedFormula
         question="Pairwise preference를 reward model의 probability와 loss로 어떻게 바꿀까?"
-        idea={<>Bradley–Terry model은 두 응답의 절대 score가 아니라 score 차이가 선택 odds를 정한다고 가정합니다. Chosen의 score가 커질수록 sigmoid probability가 1에 가까워지도록 negative log-likelihood를 최소화합니다.</>}
+        idea={<>Bradley–Terry model은 두 응답의 절대 score가 아니라 score 차이가 선택 odds를 정한다고 가정한다. Chosen의 score가 커질수록 sigmoid probability가 1에 가까워지도록 negative log-likelihood를 최소화한다.</>}
         formula={String.raw`\begin{aligned}\Delta r&=r_\phi(x,y_+)-r_\phi(x,y_-)\\P(y_+\succ y_-)&=\sigma(\Delta r)\\\ell_{RM}&=-\log\sigma(\Delta r)\\\mathcal L_{RM}&=\mathbb E_{\mathcal D}[\ell_{RM}]\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}
 \Delta r
@@ -46,13 +50,13 @@ p_+
           { expression: String.raw`\mathbb E_{\mathcal D}`, annotation: ["한 pair가 아니라", "dataset의 평균 ordering을 학습"] },
         ]}
         terms={[
-          { symbol: "x", name: "prompt", description: "두 response가 공유하는 조건입니다." },
-          { symbol: "y_+,y_-", name: "chosen·rejected", description: "Labeler가 더 낫다고 고른 응답과 비교 대상입니다." },
-          { symbol: "r_\\phi(x,y)", name: "scalar reward", description: "Parameter φ를 가진 model이 response 전체에 부여한 score입니다." },
-          { symbol: String.raw`\sigma`, name: "logistic sigmoid", description: "Score 차이를 0과 1 사이의 pairwise probability로 바꿉니다." },
+          { symbol: "x", name: "prompt", description: "두 response가 공유하는 조건이다." },
+          { symbol: "y_+,y_-", name: "chosen·rejected", description: "Labeler가 더 낫다고 고른 응답과 그 비교 대상이다." },
+          { symbol: "r_\\phi(x,y)", name: "scalar reward", description: "Parameter φ를 가진 model이 response 전체에 부여한 score다." },
+          { symbol: String.raw`\sigma`, name: "logistic sigmoid", description: "Score 차이를 0과 1 사이의 pairwise probability로 바꾼다." },
         ]}
-        assumptions={["Preference가 score 차이로 설명된다는 Bradley–Terry 가정을 사용합니다.", "같은 prompt 안에서 더한 상수는 score 차이에서 사라지므로 reward의 절대 원점은 식별되지 않습니다."]}
-        interpretation="Loss가 낮아졌다는 것은 수집한 pair ordering을 더 잘 설명한다는 뜻입니다. 도움됨·사실성·안전성이 각각 보존되거나 dataset 밖의 응답까지 정확히 평가한다는 보장은 아닙니다."
+        assumptions={["Preference가 score 차이로 설명된다는 Bradley–Terry 가정을 쓴다.", "같은 prompt 안에서 더한 상수는 score 차이에서 사라지므로 reward의 절대 원점은 식별되지 않는다."]}
+        interpretation="Loss가 낮아졌다는 것은 수집한 pair ordering을 더 잘 설명한다는 뜻이다. 도움됨·사실성·안전성이 각각 보존되거나 dataset 밖의 응답까지 정확히 평가한다는 보장은 아니다."
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">

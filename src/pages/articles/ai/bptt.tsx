@@ -1,21 +1,27 @@
 import BPTT from "./rnn/BPTT";
 import { RnnTrackLocator } from "./rnn/shared/RnnSeriesLocator";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SHARED_STEPS } from "./bptt/viz/steps.shorts";
 
 export default function BPTTArticle() {
   return (
     <article className="space-y-14">
-      <RnnTrackLocator current="bptt" question="마지막 시점의 오차가 앞선 모든 공유 weight에 어떤 책임을 돌려줄까요?" fixture="세 시점에서 같은 weight가 만든 contribution 2, −1, 3을 역순으로 따라가 4로 합치고, local derivative 0.5가 반복될 때 신호가 줄어드는 과정을 봅니다." parentHref="/cs/ai/rnn#architecture" parentLabel="같은 recurrent weight를 시간축에서 반복하는 계산 graph" secondaryHref="/cs/ai/backprop-optimization" secondaryLabel="계산 graph를 역으로 따라가는 backpropagation" />
       <section id="overview" className="scroll-mt-20 space-y-4">
-        <p className="text-sm font-semibold text-primary">Credit path first</p>
-        <h2 className="text-3xl font-bold tracking-tight">
-          펼친 시간 graph에서 어느 loss가 어느 weight를 바꾸는지 추적한다
-        </h2>
-        <p className="text-lg leading-8 text-foreground/90">
-          BPTT를 별도 마법으로 외우지 않습니다. 같은 recurrent weight가 여러 시점에
-          쓰인다는 사실에서 시작해 gradient 합산, Jacobian 반복 곱, clipping과
-          detach가 서로 다른 문제를 다룬다는 데까지 진행합니다.
-        </p>
+        <h2 className="text-3xl font-bold tracking-tight">1. 세 번 쓴 가중치를 몇 번 고칠까?</h2>
+        <ShortExplainer spec={SHARED_STEPS} />
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>앞 글에서는 같은 계산을 세 번 되풀이해 입력을 읽었다. 이번에는 마지막에 틀린 답을 내놓았다고 해 보자. 마지막 계산만 고치면 될까? 첫 번째 계산에 들어간 가중치를 조금만 바꿔도 두 번째 계산이 받는 값부터 달라진다.</p>
+          <p>각 시점에서 가중치 하나가 전체 손실에 미친 영향을 기울기로 재면 2, −1, 3이 나온다고 가정하자. 세 시점에 모두 같은 가중치를 썼으므로 2−1+3=4를 구한 뒤 그 가중치를 한 번 고친다. 4는 기울기다. 얼마를 옮길지는 학습률과 갱신 규칙으로 정한다.</p>
+          <p>이제 2, −1, 3을 어떻게 구하는지 살펴보자. 먼 과거의 신호가 사라지거나 커지는 이유를 알아야 기울기의 크기를 제한할 때와 미분을 멈출 때를 구별할 수 있다.</p>
+        </div>
       </section>
+      <RnnTrackLocator
+        current="bptt"
+        question="마지막 오차가 앞에서 쓴 가중치까지 어떻게 전달될까?"
+        fixture="세 시점의 기여분을 거꾸로 더해 4를 얻는다. 이어서 매번 0.5를 곱할 때 기울기가 얼마나 줄어드는지 본다."
+        parentHref="/cs/ai/rnn#architecture" parentLabel="같은 가중치를 세 시점에 쓰는 계산"
+        secondaryHref="/cs/ai/backprop-optimization" secondaryLabel="계산 순서를 거슬러 기울기를 구하는 역전파"
+      />
       <BPTT />
     </article>
   );

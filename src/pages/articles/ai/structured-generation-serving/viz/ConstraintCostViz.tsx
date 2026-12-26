@@ -1,29 +1,25 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #constraint-overhead — vocabulary 32,000개면 순진하게는 step마다 최대 32,000번 전이 검사,
- * 미리 compile하면 decoding 중에는 전이표 조회만 하고 매 step 비용이 compile 1회 비용으로 옮겨 간다.
- * Step 4개는 가정. 누적 최대 검사 = 32,000 × step 수 → 32,000 · 64,000 · 96,000 · 128,000.
- * Compile 1회 비용과 조회 비용은 본문에 수치가 없어 크기를 그리지 않습니다.
- */
+// #constraint-overhead에서 세는 단위는 후보 토큰 하나를 검사하는 횟수다.
+// 컴파일 시간과 표를 조회하는 시간은 가정하지 않는다.
 const VOCAB = 32_000;
 const STEPS = [1, 2, 3, 4] as const;
 
 const SCENES = [
   {
-    label: "순진한 방식 · step 1",
-    summary: "최대 32,000번 전이 검사",
-    note: "Decoding step은 token 하나를 고르는 한 번의 생성입니다. 미리 compile하지 않으면 matcher가 이번 step에서 vocabulary 32,000개 token 각각이 유효한 다음 token인지 FSM 상태 전이로 검사해 mask를 만듭니다.",
+    label: "첫 토큰을 고를 때",
+    summary: "최대 32,000번 검사",
+    note: "토큰을 하나 고르려면 지금 허용할 후보를 알아야 한다. 표가 없다면 후보 32,000개를 하나씩 읽어 문법에 따라 다음 상태로 넘어갈 수 있는지 검사한다. 그 결과로 마스크를 만든다.",
   },
   {
-    label: "순진한 방식 · step이 쌓이면",
-    summary: "4 step → 최대 128,000번",
-    note: "같은 검사가 step마다 반복됩니다. 그림의 4 step은 가정이고, 누적 최대 검사 수는 32,000 × 4 = 128,000번입니다. 생성이 길수록 이 합이 계속 커집니다.",
+    label: "토큰 4개를 고를 때",
+    summary: "최대 128,000번 검사",
+    note: "토큰을 하나 고를 때마다 진행 위치가 바뀔 수 있어 후보들을 다시 검사한다. 토큰 4개를 고를 때까지 검사한 횟수는 최대 32,000 × 4 = 128,000번이다(가정). 더 길게 쓰면 매번 검사도 늘어난다.",
   },
   {
-    label: "미리 compile",
-    summary: "검사를 compile 1회로 옮김",
-    note: "Token 전이를 decoding 전에 한 번 compile해 두면 각 step에서는 전이표를 조회만 합니다. 비용이 사라진 것이 아니라 매 step에서 compile 시점의 1회로 옮겨 갔습니다. Compile 1회의 크기는 본문에 수치가 없어 그리지 않았습니다.",
+    label: "전이표를 미리 만들면?",
+    summary: "컴파일 1회, 조회 4회",
+    note: "후보를 미리 검사해 상태별로 허용할 토큰을 전이표에 적어 둔다. 생성할 때는 토큰마다 표를 한 번씩 조회한다. 컴파일 1회와 표 조회에도 시간이 들지만 측정값이 없어 이 그림에서는 횟수만 비교한다.",
   },
 ] as const;
 
@@ -32,77 +28,40 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 export default function ConstraintCostViz() {
   return (
     <SceneShell
-      eyebrow="constraint overhead"
-      title="매 step 검사가 compile 한 번으로 옮겨 가는 모습"
-      description="가로로 decoding step이 흐릅니다. 위 줄은 미리 compile하지 않은 방식, 아래 줄은 미리 compile한 방식이며 step 4개는 가정입니다."
-      ariaLabel="vocabulary 32,000개에서 step마다 전이 검사를 반복하는 방식과 compile 뒤 조회만 하는 방식 비교"
+      eyebrow="제약 처리 비용"
+      title="후보를 매번 검사할 때와 미리 검사할 때"
+      description="어휘 32,000개 중에서 토큰을 하나씩 4번 고른다(가정). 가운데 열에는 후보 전체를 매번 검사할 때의 누적 최댓값을 표시했다."
+      ariaLabel="후보 검사 횟수가 토큰 4개에 최대 128,000번으로 늘어나는 과정과 미리 만든 표를 조회하는 방식의 비교"
       scenes={SCENES}
       render={(active) => {
-        const naiveShown = active === 0 ? 1 : 4;
-        const total = VOCAB * naiveShown;
+        const shown = active === 0 ? 1 : STEPS.length;
+        const compiled = active === 2;
         return (
-          <div className="min-w-0">
-            <div className="grid grid-cols-[3rem_repeat(5,minmax(0,1fr))] gap-1 text-center text-[10px] leading-4 sm:grid-cols-[5rem_repeat(5,minmax(0,1fr))] sm:text-xs">
-              <span />
-              <span className="text-muted-foreground">decoding 전</span>
-              {STEPS.map((s) => (
-                <span key={s} className="text-muted-foreground">step {s}</span>
-              ))}
-
-              <span className="self-center text-left font-semibold">순진</span>
-              <div className="rounded-md border border-dashed border-border/50 px-1 py-2 text-muted-foreground/60">없음</div>
-              {STEPS.map((s) => {
-                const on = s <= naiveShown;
-                return (
-                  <div key={s} className={`min-w-0 rounded-md border px-0.5 py-2 ${on ? "border-amber-600 bg-amber-500/10" : "border-dashed border-border/50 text-muted-foreground/50"}`}>
-                    {on ? (
-                      <>
-                        <span className="block whitespace-nowrap font-mono text-[9px] font-bold sm:text-xs">≤{fmt(VOCAB)}</span>
-                        <span className="block">검사</span>
-                      </>
-                    ) : (
-                      "·"
-                    )}
-                  </div>
-                );
-              })}
-
-              <span className="self-center text-left font-semibold">미리 compile</span>
-              <div className={`min-w-0 rounded-md border px-0.5 py-2 ${active === 2 ? "border-primary bg-primary/10 font-semibold" : "border-dashed border-border/50 text-muted-foreground/50"}`}>
-                {active === 2 ? (
-                  <>
-                    <span className="block">전이표</span>
-                    <span className="block">compile</span>
-                    <span className="block">1회</span>
-                  </>
-                ) : (
-                  "·"
-                )}
-              </div>
-              {STEPS.map((s) => (
-                <div key={s} className={`min-w-0 rounded-md border px-0.5 py-2 ${active === 2 ? "border-primary/60" : "border-dashed border-border/50 text-muted-foreground/50"}`}>
-                  {active === 2 ? (
-                    <>
-                      <span className="block font-semibold">표 조회</span>
-                      <span className="block text-muted-foreground">검사 없음</span>
-                    </>
-                  ) : (
-                    "·"
-                  )}
+          <div className="min-w-0 text-center text-xs leading-5 sm:text-sm">
+            <div className="grid grid-cols-[3rem_repeat(2,minmax(0,1fr))] items-center gap-1 sm:grid-cols-[5rem_repeat(2,minmax(0,1fr))] sm:gap-2">
+              <span>시점</span>
+              <span className="font-semibold">매번 검사</span>
+              <span className="font-semibold">미리 검사</span>
+              <span>생성 전</span>
+              <span className="rounded-md border px-0.5 py-2">0번</span>
+              <span className={`rounded-md border px-0.5 py-2 ${compiled ? "border-primary bg-primary/10 font-semibold" : "border-dashed"}`}>
+                {compiled ? "컴파일 1회" : "·"}
+              </span>
+              {STEPS.map((step) => (
+                <div key={step} className="contents">
+                  <span>{step}번째</span>
+                  <span className={`rounded-md border px-0.5 py-2 tabular-nums ${step <= shown ? "border-amber-600 bg-amber-500/10 font-semibold" : "border-dashed"}`}>
+                    {step <= shown ? `${fmt(VOCAB * step)}번` : "·"}
+                  </span>
+                  <span className={`rounded-md border px-0.5 py-2 ${compiled ? "border-primary/60" : "border-dashed"}`}>
+                    {compiled ? "표 조회" : "·"}
+                  </span>
                 </div>
               ))}
             </div>
-
-            <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] leading-4 sm:text-xs">
-              <div className="rounded-md border border-border px-2 py-1.5">
-                <p className="text-muted-foreground">순진한 방식 누적 최대 검사</p>
-                <p className="font-mono font-bold">{fmt(VOCAB)} × {naiveShown} = {fmt(total)}</p>
-              </div>
-              <div className={`rounded-md border px-2 py-1.5 ${active === 2 ? "border-primary/60" : "border-border"}`}>
-                <p className="text-muted-foreground">미리 compile한 방식</p>
-                <p className="font-bold">{active === 2 ? "decoding 중 전이 검사 대신 조회" : "−"}</p>
-              </div>
-            </div>
+            <p className="mt-3 rounded-md border px-1 py-2 text-sm font-bold tabular-nums">
+              최대 {fmt(VOCAB)} × {shown} = {fmt(VOCAB * shown)}번
+            </p>
           </div>
         );
       }}

@@ -1,37 +1,31 @@
-import VizFrame from "@/components/viz/VizFrame";
+import { SequenceTrace } from "./SceneShell";
 
-const trace = [
-  ["t=1", "<SOS>", "고마워", "prefix 1개"],
-  ["t=2", "고마워", "요", "prefix 2개"],
-  ["t=3", "요", "<EOS>", "종료"],
-];
+const steps = [
+  {
+    label: "첫 선택", summary: "t=1",
+    from: "<SOS>", to: "고마워", result: "지금까지 1개 · 고마워",
+    note: "시작 토큰으로 첫 확률 분포를 구한다. ‘고마워’를 골랐다면 이 토큰의 로그 확률이 첫 누적 점수가 된다.",
+  },
+  {
+    label: "이어 쓰기", summary: "t=2",
+    from: "고마워", to: "요", result: "‘고마워요’ · 지금까지 2개",
+    note: "‘고마워’를 받은 디코더가 ‘요’를 고른다. 탐욕 탐색은 한 후보만 남긴다. 빔 탐색에서는 누적 점수가 높은 접두사를 여러 개 남긴다.",
+  },
+  {
+    label: "종료", summary: "t=3",
+    from: "요", to: "<EOS>", result: "‘고마워요’ · 번역 완성",
+    note: "EOS를 고르면 끝난다. 미리 정한 최대 길이에 이르러도 생성을 멈춘다. 탐색 방법을 비교할 때는 번역 품질과 응답 시간, 길이에 따른 편향도 살핀다.",
+  },
+] as const;
 
 export default function AutoregressiveDecodeViz() {
   return (
-    <VizFrame
-      eyebrow="Autoregressive decode"
-      title="한 token을 선택하는 순간 다음 step의 입력과 전체 sequence score가 함께 바뀝니다"
-      description="Greedy는 후보 하나만 유지하고 beam search는 누적 log probability가 높은 여러 prefix를 유지합니다."
-    >
-      <div className="divide-y divide-border/60 rounded-lg border border-border/70 bg-background">
-        {trace.map(([step, input, selected, state]) => (
-          <div key={step} className="grid gap-2 p-4 sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)_5rem] sm:items-center">
-            <p className="font-mono text-xs font-bold text-primary">{step}</p>
-            <p className="text-xs text-muted-foreground">입력 <span className="font-mono text-foreground">{input}</span></p>
-            <p className="text-xs text-muted-foreground">선택 <span className="font-mono font-bold text-foreground">{selected}</span></p>
-            <p className="text-xs text-muted-foreground sm:text-right">{state}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        <Fact label="Stopping" value="EOS 또는 max length" />
-        <Fact label="Sequence score" value="token log-probability의 합" />
-        <Fact label="Search trade-off" value="quality·latency·length bias" />
-      </div>
-    </VizFrame>
+    <SequenceTrace
+      eyebrow="자기회귀 생성"
+      title="방금 고른 토큰이 다음 입력이 된다"
+      description="디코더가 ‘고마워요’를 쓰는 경우다(가정). 매번 고른 토큰의 로그 확률을 이전 점수에 더한다."
+      captions={["디코더 입력", "선택한 토큰"]}
+      steps={steps}
+    />
   );
-}
-
-function Fact({ label, value }: { label: string; value: string }) {
-  return <div className="min-w-0 border-l border-border pl-3"><p className="text-[11px] font-bold text-muted-foreground">{label}</p><p className="mt-1 break-words text-xs leading-5 text-foreground/80">{value}</p></div>;
 }

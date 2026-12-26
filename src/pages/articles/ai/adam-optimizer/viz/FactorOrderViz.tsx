@@ -24,7 +24,7 @@ const SCENES: readonly {
   {
     label: "9절의 수식 순서",
     summary: "먼저 m을 보정",
-    note: "m을 0.19로 먼저 나눠 보정 방향 m̂를 만들고, 분모로 나눈 뒤 이동 크기를 곱해 θ에서 뺍니다.",
+    note: "방향 장부의 m을 0.19로 나누면 보정한 m̂가 나온다. 이를 분모로 나누고 학습률을 곱한 뒤 θ에서 뺀다.",
     group: [1, 2],
     steps: [
       ["m̂ = m ÷ 0.19", "≈ −0.105263"],
@@ -35,7 +35,7 @@ const SCENES: readonly {
   {
     label: "원문의 순서",
     summary: "먼저 η를 보정",
-    note: "원문은 η÷0.19를 step_size로 미리 구합니다. 장부 m은 보정 없이 분모와 함께 addcdiv_에 넘깁니다. addcdiv_는 값에 value×(분자÷분모)를 더하는 연산입니다. 결과는 9절과 같습니다.",
+    note: "코드에서는 η÷0.19를 먼저 구해 step_size에 넣는다. m은 보정하지 않고 분모와 함께 addcdiv_에 넘긴다. 이 연산은 θ에 value×(분자÷분모)를 더하므로 결과는 9절과 같다.",
     group: [0, 1],
     steps: [
       ["step_size = 0.1 ÷ 0.19", "≈ 0.5263157895"],
@@ -44,9 +44,9 @@ const SCENES: readonly {
     ],
   },
   {
-    label: "분모도 같은 값입니다",
+    label: "두 분모 비교",
     summary: "둘 다 2+10⁻⁸",
-    note: "실수 양의 값에서는 같은 수학식입니다. 유한 정밀도에서 어떤 순서로 계산하는지는 구현에 남습니다. ε는 두 경로 모두 제곱근 바깥에서 더합니다.",
+    note: "양의 실수에서는 두 식이 같다. 실제로 계산할 때는 정밀도가 유한해 연산 순서도 확인해야 한다. 두 식 모두 제곱근을 구한 뒤에 ε를 더한다.",
     group: [3],
     steps: [
       ["수식: √v̂ + ε", "√4 + 10⁻⁸"],
@@ -60,13 +60,13 @@ export default function FactorOrderViz() {
   return (
     <SceneShell
       eyebrow="계산 순서"
-      title="같은 네 수를 다른 순서로 묶어도 같은 이동량이 나옵니다"
-      description="t=2 상태의 네 수입니다. 진한 테두리 칸이 그 장면에서 먼저 묶거나 따져 보는 수입니다. 값은 이 글의 가정 사례에서 왔습니다."
+      title="네 수를 묶는 순서가 달라도 이동량은 같다"
+      description="두 번째로 갱신할 때(t=2) 쓴 네 수다(가정). 각 장면에서 먼저 묶어 계산하거나 비교할 수에 진한 테두리를 둘렀다."
       ariaLabel="수식 순서와 PyTorch 원문 순서가 같은 네 수에서 같은 이동량을 내는 과정"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 space-y-4">
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
             {TILES.map((tile, index) => {
               const on = SCENES[active].group.includes(index);
               return (
@@ -86,7 +86,7 @@ export default function FactorOrderViz() {
                     <span className="font-mono text-muted-foreground">{index + 1}</span>
                     <span className="flex min-w-0 flex-wrap justify-between gap-x-3">
                       <span className="min-w-0">{left}</span>
-                      <span className="min-w-0 font-mono font-semibold">{right}</span>
+                      <span className="min-w-0 break-words font-mono font-semibold">{right}</span>
                     </span>
                   </li>
                 ))}

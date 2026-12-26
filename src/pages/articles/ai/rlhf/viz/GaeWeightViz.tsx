@@ -12,11 +12,11 @@ const STEPS = Array.from({ length: T }, (_, i) => i);
 type Mode = "reward" | "weights" | "recursion";
 
 const SCENES = [
-  { mode: "reward", lambda: 0, label: "보상이 있는 자리", summary: "r_5만 reward model 점수", note: "Reward model은 완성된 response 전체에 점수를 하나 줍니다. 그래서 그 점수는 마지막 token의 r_5에만 들어가고, 중간 step에는 보통 KL penalty만 있습니다. 앞쪽 token은 자기 몫을 따로 받지 못합니다." },
-  { mode: "weights", lambda: 0, label: "λ = 0", summary: "Â_1 = δ_1 (1-step TD)", note: "δ_t는 한 step의 TD residual, 곧 ‘받은 보상 + 다음 state 가치 − 현재 state 가치 예측’입니다. λ = 0이면 첫 token의 advantage는 바로 자기 step의 δ_1만 봅니다. 뒤쪽 step의 결과는 δ_1 안의 다음 state 가치 예측 V(s_2)에 기댑니다." },
-  { mode: "weights", lambda: 1, label: "λ = 1", summary: "Â_1 = δ_1 + … + δ_5", note: "γ = 1, λ = 1이면 뒤쪽 δ를 모두 같은 weight 1로 더합니다. 남은 전체 return과 baseline의 차이, 곧 Monte Carlo advantage와 같습니다." },
-  { mode: "weights", lambda: 0.9, label: "λ = 0.9", summary: "1 · 0.9 · 0.81 · 0.73 · 0.66", note: "λ = 0.9이면 한 step 멀어질 때마다 weight가 0.9배가 됩니다. 마지막 δ_5도 0.66만큼 반영되므로 끝의 reward가 첫 token까지 닿되, 먼 미래일수록 덜 반영됩니다. 이 그림은 token 5개라서 0.66이 남습니다. 거리 l의 weight는 0.9^l이라 20 step 떨어지면 약 0.12, 50 step이면 약 0.005로 줄어듭니다." },
-  { mode: "recursion", lambda: 0.9, label: "뒤에서부터 한 번에", summary: "Â_t = δ_t + γλ·Â_(t+1) · γλ = 0.9", note: "합을 매번 새로 계산하지 않습니다. 마지막 Â_5 = δ_5에서 시작해 한 칸 앞으로 올 때마다 γλ를 곱하고 그 step의 δ를 더합니다. response가 끝난 뒤의 δ는 0으로 둡니다." },
+  { mode: "reward", lambda: 0, label: "보상이 있는 자리", summary: "r_5만 reward model 점수", note: "Reward model은 완성된 response 전체에 점수를 하나 준다. 그래서 그 점수는 마지막 token의 r_5에만 들어가고, 중간 step에는 보통 KL penalty만 있다. 앞쪽 token은 자기 몫을 따로 받지 못한다." },
+  { mode: "weights", lambda: 0, label: "λ = 0", summary: "Â_1 = δ_1 (1-step TD)", note: "δ_t는 한 step의 TD residual, 곧 ‘받은 보상 + 다음 state 가치 − 현재 state 가치 예측’이다. λ = 0이면 첫 token의 advantage는 자기 step의 δ_1만 본다. 뒤쪽 step의 결과는 δ_1 안의 다음 state 가치 예측 V(s_2)에 기댄다." },
+  { mode: "weights", lambda: 1, label: "λ = 1", summary: "Â_1 = δ_1 + … + δ_5", note: "γ = 1, λ = 1이면 뒤쪽 δ를 모두 같은 weight 1로 더한다. 남은 전체 return과 baseline의 차이, 곧 Monte Carlo advantage와 같다." },
+  { mode: "weights", lambda: 0.9, label: "λ = 0.9", summary: "1 · 0.9 · 0.81 · 0.73 · 0.66", note: "λ = 0.9이면 한 step 멀어질 때마다 weight가 0.9배가 된다. 마지막 δ_5도 0.66만큼 반영되므로 끝의 reward가 첫 token까지 닿되, 먼 미래일수록 덜 반영된다. 이 그림은 token 5개라서 0.66이 남는다. 거리 l의 weight는 0.9^l이라 20 step 떨어지면 약 0.12, 50 step이면 약 0.005로 줄어든다." },
+  { mode: "recursion", lambda: 0.9, label: "뒤에서부터 한 번에", summary: "Â_t = δ_t + γλ·Â_(t+1) · γλ = 0.9", note: "합을 매번 새로 계산하지 않는다. 마지막 Â_5 = δ_5에서 시작해 한 칸 앞으로 올 때마다 γλ를 곱하고 그 step의 δ를 더한다. response가 끝난 뒤의 δ는 0으로 둔다." },
 ] as const satisfies readonly { mode: Mode; lambda: number; label: string; summary: string; note: string }[];
 
 export default function GaeWeightViz() {
@@ -24,7 +24,7 @@ export default function GaeWeightViz() {
     <SceneShell
       eyebrow="GAE"
       title="끝에서 받은 reward가 앞쪽 token의 advantage로 번지는 비율"
-      description="칸 하나가 token 한 step입니다(5 token response, γ = 1 가정). λ 장면의 막대 높이는 첫 token의 advantage Â_1이 각 step의 δ(그 step에서 value 예측이 빗나간 정도, λ = 0 장면에서 정의)를 얼마의 weight로 더하는지입니다."
+      description="칸 하나가 token 한 step이다(5 token response, γ = 1 가정). λ 장면의 막대 높이는 첫 token의 advantage Â_1이 각 step의 δ(그 step에서 value 예측이 빗나간 정도, λ = 0 장면에서 정의)를 얼마의 weight로 더하는지를 나타낸다."
       ariaLabel="λ 값에 따라 첫 token advantage가 뒤쪽 TD residual을 반영하는 weight와 역방향 재귀"
       scenes={SCENES}
       render={(active) => {

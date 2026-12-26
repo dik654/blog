@@ -15,24 +15,24 @@ const CANDIDATES = [
 
 const SCENES = [
   {
-    label: "사후 판정은 다 만든 뒤에 묻습니다",
-    summary: "][ → reject",
-    note: "Derivation과 parser 판정은 완성된 string을 받습니다. 모델이 ][를 냈다면(가정) 첫 symbol부터 틀렸어도 다 만든 뒤에야 language 밖이라고 판정됩니다.",
+    label: "생성 후 검사",
+    summary: "][ → 거부",
+    note: "모델이 ][를 출력했다고 하자(가정). 다 쓴 뒤에 검사한다면 첫 기호부터 잘못됐어도 출력이 끝나야 문법에 맞지 않는다는 것을 알게 된다.",
   },
   {
-    label: "생성 중에는 고르기 전에 후보를 지웁니다",
-    summary: "prefix [0 → ] · , 만 남김",
-    note: "본문 예처럼 [0까지 만든 상태라면 다음 후보는 ]나 , 정도로 줄어듭니다. 나머지 alphabet symbol은 나오면 language 밖으로 나가므로 고르기 전에 지웁니다.",
+    label: "생성 중 검사",
+    summary: "[0 뒤에 ] 또는 쉼표",
+    note: "[0 뒤에는 닫는 괄호나 쉼표만 올 수 있다. 숫자 0과 1, 여는 괄호는 뒤에 무엇을 더 붙여도 규칙에 맞지 않으므로 미리 뺀다.",
   },
   {
-    label: "남은 후보의 순서는 그대로입니다",
-    summary: "허용 집합 안에서만 고름",
-    note: "모델이 금지된 1을 가장 선호했더라도(가정) 그 후보만 빠질 뿐, 남은 ]와 , 사이의 순서는 바뀌지 않습니다. Constrained sampling은 이 남은 집합 안에서 고릅니다.",
+    label: "확률 순서 비교",
+    summary: "2위와 3위만 남음",
+    note: "모델이 1에 가장 높은 확률을 줬다고 하자(가정). 1이 빠져도 닫는 괄호가 쉼표보다 앞선다는 점은 그대로다. 제약 샘플링에서는 이 두 후보 중 하나를 뽑는다.",
   },
   {
-    label: "고른 symbol을 붙이고 다음 step으로 갑니다",
+    label: "접두사 갱신",
     summary: "[0 + ] = [0]",
-    note: "]가 뽑혔다면(가정) prefix는 [0]이 되고, 앞 절의 accept 예와 같은 string입니다. 생성이 이어지는 동안 매 step이 새 prefix에서 같은 거름을 반복합니다.",
+    note: "닫는 괄호를 뽑으면(가정) 앞에서 통과한 [0]이 완성된다. 생성을 계속하는 동안에는 매번 새 접두사에서 다음 기호를 고르기 전에 같은 검사를 거친다.",
   },
 ] as const;
 
@@ -53,29 +53,29 @@ function Sym({ text, tone }: { text: string; tone: "plain" | "keep" | "drop" | "
 export default function DecodingMaskStepViz() {
   return (
     <SceneShell
-      eyebrow="사후 판정 vs 생성 시점 제약"
-      title="Grammar가 다음 symbol 후보를 고르기 전에 걸러냅니다"
-      description="칸 하나가 symbol 하나입니다. 실선 강조 칸은 남은 후보, 취소선 칸은 지운 후보입니다. 모델의 선호 순서와 뽑힌 symbol은 설명용 가정입니다."
-      ariaLabel="사후 판정과 prefix [0에서의 후보 거름, 남은 후보 안의 선택"
+      eyebrow="검사 시점 비교"
+      title="1이 가장 유력해도 [0 뒤에는 쓸 수 없다"
+      description="한 칸에 기호 하나를 그렸다. 실선은 남은 후보, 취소선은 뺀 후보다. 모델의 선호 순서와 뽑힌 기호는 설명용 예시다(가정)."
+      ariaLabel="생성 후 검사와 접두사 [0에서 다음 기호를 미리 거르는 과정"
       scenes={SCENES}
       render={(active) => {
         if (active === 0) {
           return (
             <div className="grid min-h-[13rem] content-center gap-3">
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="text-xs text-muted-foreground">모델 출력 전체</span>
+                <span className="text-sm text-muted-foreground">모델 출력 전체</span>
                 <Sym text="]" tone="plain" />
                 <Sym text="[" tone="plain" />
                 <span className="px-1 text-muted-foreground" aria-hidden>
                   →
                 </span>
-                <span className="rounded-md border border-border px-3 py-2 text-xs">parser: L에 속하나?</span>
+                <span className="rounded-md border border-border px-3 py-2 text-sm">L에 속할까?</span>
                 <span className="px-1 text-muted-foreground" aria-hidden>
                   →
                 </span>
-                <span className="rounded-md border border-red-600 px-3 py-2 text-xs font-bold text-red-700 dark:text-red-400">reject</span>
+                <span className="rounded-md border border-red-600 px-3 py-2 text-sm font-bold text-red-700 dark:text-red-400">거부</span>
               </div>
-              <p className="text-center text-xs text-muted-foreground">판정 시점: 생성이 끝난 뒤 한 번</p>
+              <p className="text-center text-sm text-muted-foreground">생성을 마친 뒤 한 번 검사</p>
             </div>
           );
         }
@@ -84,15 +84,15 @@ export default function DecodingMaskStepViz() {
         return (
           <div className="grid min-h-[13rem] content-center gap-4">
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs text-muted-foreground">지금까지의 prefix</span>
+              <span className="text-sm text-muted-foreground">현재 접두사</span>
               <Sym text="[" tone="plain" />
               <Sym text="0" tone="plain" />
               {picked && <Sym text="]" tone="keep" />}
               {!picked && <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-dashed border-primary font-mono text-sm text-primary">?</span>}
             </div>
             <div className="mx-auto w-full max-w-md">
-              <p className="mb-2 text-xs text-muted-foreground">
-                다음 symbol 후보{showRank ? " · 왼쪽부터 모델 선호 순서(가정)" : ""}
+              <p className="mb-2 text-sm text-muted-foreground">
+                {picked ? "[0 뒤에서 검사한 후보" : "다음 기호 후보"}{showRank ? " · 왼쪽부터 모델 선호 순서(가정)" : ""}
               </p>
               <ol className="grid grid-cols-5 gap-2">
                 {CANDIDATES.map((candidate, index) => (
@@ -101,16 +101,16 @@ export default function DecodingMaskStepViz() {
                       text={candidate.sym}
                       tone={candidate.keep ? (picked && candidate.sym !== "]" ? "plain" : "keep") : "drop"}
                     />
-                    <span className="font-mono text-[11px] text-muted-foreground">{showRank ? `${index + 1}위` : " "}</span>
-                    <span className={`text-[11px] ${candidate.keep ? "font-bold text-primary" : "text-muted-foreground"}`}>
-                      {candidate.keep ? (picked && candidate.sym === "]" ? "뽑힘" : "남음") : "지움"}
+                    <span className="font-mono text-sm text-muted-foreground">{showRank ? `${index + 1}위` : " "}</span>
+                    <span className={`text-sm ${candidate.keep ? "font-bold text-primary" : "text-muted-foreground"}`}>
+                      {candidate.keep ? (picked ? (candidate.sym === "]" ? "뽑힘" : "미선택") : "남음") : "지움"}
                     </span>
                   </li>
                 ))}
               </ol>
             </div>
-            <p className="text-center text-xs text-muted-foreground">
-              {showRank ? "남은 두 후보: ]가 ,보다 앞 — 원래 순서 그대로" : "판정 시점: 매 step, 고르기 직전"}
+            <p className="text-center text-sm text-muted-foreground">
+              {showRank ? "닫는 괄호가 쉼표보다 앞선 순서를 유지한다." : "기호를 고르기 직전에 매번 검사"}
             </p>
           </div>
         );

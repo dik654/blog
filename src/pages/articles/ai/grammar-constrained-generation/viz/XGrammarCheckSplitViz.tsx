@@ -1,34 +1,31 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #xgrammar — 매 step 전체 vocabulary 검사 vs 대부분은 미리 계산·소수만 매 step 검사, stack 상태 재사용.
- * 칸 40개 중 4개를 state 의존 token으로 둔 것은 그림용 가정이다. 본문은 "대부분/소수"라고만 말하며
- * 실제 vocabulary는 수만 개다.
- */
+// 40칸 중 스택 아래까지 검사해야 하는 4칸은 설명용 가정이다.
+// 논문 3.1절의 측정값은 본문에서 별도로 다룬다.
 const CELLS = 40;
 const DEPENDENT = new Set([6, 17, 23, 34]);
 const STEPS = [1, 2, 3] as const;
 
 const SCENES = [
   {
-    label: "그대로 구현하면 매 step 전체를 검사합니다",
-    summary: "step마다 칸 전부",
-    note: "칸 하나가 vocabulary token 하나입니다(칸 수는 그림용 가정). 모든 token을 매 step grammar에 넣어 보면 step이 늘 때마다 같은 양의 검사가 반복됩니다.",
+    label: "매번 전부 검사",
+    summary: "40칸씩 세 번",
+    note: "칸 하나가 어휘에 든 토큰 하나다. 토큰을 고를 때마다 후보 전부를 문법에 넣어 보면 매번 40칸을 검사한다(가정).",
   },
   {
-    label: "대부분은 state와 무관하게 결과가 같습니다",
-    summary: "미리 분류 · 소수만 남김",
-    note: "Context-independent token은 지금 grammar state가 무엇이든 판정 결과가 늘 같은 token입니다. 이런 칸은 생성 전에 한 번 계산해 둡니다. 점선 강조 칸만 state에 따라 결과가 달라집니다.",
+    label: "위치별로 미리 분류",
+    summary: "36칸 저장 · 4칸 보류",
+    note: "현재 규칙에서 위치가 같으면 스택 아래를 보지 않아도 판정할 수 있는 토큰이 많다. 허용과 거부를 모두 기록하고, 아래까지 봐야 하는 칸은 점선으로 남긴다.",
   },
   {
-    label: "매 step에는 강조 칸만 다시 봅니다",
-    summary: "step마다 소수 칸",
-    note: "회색 칸은 저장해 둔 결과를 그대로 쓰고, state에 따라 달라지는 context-dependent token만 매 step 다시 검사합니다. 위 step 막대의 길이는 이 그림의 칸 수 비율이며 논문 배율이 아닙니다.",
+    label: "남은 칸만 검사",
+    summary: "4칸씩 세 번",
+    note: "회색 36칸은 해당 위치에 저장한 결과를 쓰고 점선 4칸만 다시 검사한다(가정). 막대 길이는 그림 속 칸 수의 비율이다. 논문에서 측정한 속도 향상률을 뜻하지 않는다.",
   },
   {
-    label: "같은 stack 상태는 한 번만 저장합니다",
-    summary: "복제 대신 재사용",
-    note: "Stack은 아직 닫지 않은 중첩을 쌓아 두는 기억 장소입니다. CFG recursion이 같은 stack 상태를 여러 번 만들 때 매번 복사하지 않고 저장해 둔 하나를 함께 가리킵니다.",
+    label: "스택 공유",
+    summary: "두 경로의 공통 부분",
+    note: "스택에는 아직 닫지 않은 괄호 같은 정보를 쌓아 둔다. 문법 규칙을 재귀적으로 펼치다 경로가 나뉘어도 같은 부분을 매번 복사하지 않고 함께 가리킨다.",
   },
 ] as const;
 
@@ -53,30 +50,30 @@ function StepBars({ share }: { share: number }) {
   return (
     <div className="mt-3 space-y-1">
       {STEPS.map((step) => (
-        <div key={step} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2 text-[11px]">
-          <span className="font-mono text-muted-foreground">step {step}</span>
+        <div key={step} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2 text-sm">
+          <span className="font-mono text-muted-foreground">{step}회째</span>
           <div className="h-3 min-w-0 rounded-sm bg-muted/40">
             <div className="h-full rounded-sm bg-primary/70" style={{ width: `${share * 100}%` }} />
           </div>
         </div>
       ))}
-      <p className="pt-1 text-[11px] text-muted-foreground">막대 = 그 step에 grammar로 검사하는 칸 수</p>
+      <p className="pt-1 text-sm text-muted-foreground">막대 길이는 매번 문법으로 검사하는 칸 수다.</p>
     </div>
   );
 }
 
 function StackColumn({ items, caption }: { items: readonly string[]; caption: string }) {
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex min-w-0 flex-col items-center gap-1 text-center">
       {items
         .slice()
         .reverse()
         .map((item, index) => (
-          <span key={index} className="flex h-7 w-16 items-center justify-center rounded border border-border font-mono text-xs">
+          <span key={index} className="flex h-7 w-full max-w-16 items-center justify-center rounded border border-border font-mono text-sm">
             {item}
           </span>
         ))}
-      <span className="mt-1 text-[11px] text-muted-foreground">{caption}</span>
+      <span className="mt-1 text-sm text-muted-foreground">{caption}</span>
     </div>
   );
 }
@@ -86,31 +83,31 @@ const STACK = ["[", "[", "["] as const;
 export default function XGrammarCheckSplitViz() {
   return (
     <SceneShell
-      eyebrow="검사량 나누기"
-      title="미리 계산할 칸과 매 step 볼 칸을 나눕니다"
-      description="칸 40개 중 점선 4칸만 state에 따라 결과가 달라진다고 둔 그림입니다(가정). 본문은 '대부분'과 '소수'라고만 말하며 실제 vocabulary는 수만 개입니다."
-      ariaLabel="전체 vocabulary 검사, context-independent token 사전 계산, 소수 token만 매 step 검사, stack 상태 재사용"
+      eyebrow="XGrammar의 판정 결과 재사용"
+      title="다시 검사해야 할 토큰은 몇 개일까?"
+      description="실제 어휘에는 토큰이 수만 개나 있다. 그림에서는 40칸 중 4칸만 스택 아래까지 확인한다(가정)."
+      ariaLabel="어휘 전체를 검사할 때와 스택 맨 위의 위치별로 결과를 저장할 때의 검사량 비교"
       scenes={SCENES}
       render={(active) => {
         if (active === 3) {
           return (
             <div className="grid min-h-[14rem] grid-cols-2 items-end gap-4">
               <div className="flex flex-col items-center gap-2">
-                <p className="text-xs font-bold text-muted-foreground">복제</p>
-                <div className="flex gap-3">
+                <p className="text-sm font-bold text-muted-foreground">복제</p>
+                <div className="grid w-full grid-cols-2 gap-1">
                   <StackColumn items={STACK} caption="경로 A 사본" />
                   <StackColumn items={STACK} caption="경로 B 사본" />
                 </div>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <p className="text-xs font-bold text-primary">재사용</p>
-                <div className="flex gap-2 text-[11px] text-primary">
+                <p className="text-sm font-bold text-primary">재사용</p>
+                <div className="flex flex-wrap justify-center gap-1 text-sm text-primary">
                   <span>경로 A ↘</span>
                   <span>↙ 경로 B</span>
                 </div>
-                <StackColumn items={STACK} caption="저장된 stack 하나" />
+                <StackColumn items={STACK} caption="공통 스택 하나" />
               </div>
-              <p className="col-span-2 text-center text-[11px] text-muted-foreground">stack 내용 [ [ [는 그림용 가정</p>
+              <p className="col-span-2 text-center text-sm text-muted-foreground">스택에 [ 세 개를 쌓은 예시(가정)</p>
             </div>
           );
         }
@@ -119,24 +116,24 @@ export default function XGrammarCheckSplitViz() {
           <div className="min-h-[14rem]">
             <Grid mode={mode} />
             {active === 0 ? (
-              <p className="mt-2 text-[11px] text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 <span className="mr-1 inline-block h-3 w-3 rounded-sm border border-primary bg-primary/15 align-middle" />
-                모든 칸을 매 step grammar에 넣어 봄
+                매번 모든 칸 검사
               </p>
             ) : (
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span>
                 <span className="mr-1 inline-block h-3 w-3 rounded-sm border border-border bg-muted/60 align-middle" />
-                미리 계산해 둔 token
+                위치별로 저장
               </span>
               <span>
                 <span className="mr-1 inline-block h-3 w-3 rounded-sm border border-dashed border-primary align-middle" />
-                state에 따라 달라지는 token
+                스택 아래까지 검사
               </span>
             </div>
             )}
             {active === 1 ? (
-              <p className="mt-3 text-[11px] text-muted-foreground">생성 전 한 번: 회색 칸의 판정 결과를 저장</p>
+              <p className="mt-3 text-sm text-muted-foreground">생성 전에 회색 칸의 허용과 거부를 기록한다.</p>
             ) : (
               <StepBars share={active === 0 ? 1 : DEPENDENT.size / CELLS} />
             )}

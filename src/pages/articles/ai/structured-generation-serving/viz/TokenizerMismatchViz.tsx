@@ -1,9 +1,8 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #dynamic-schema-cache — 다른 tokenizer에서 만든 transition table을 재사용하면 금지 token을 허용할 수 있고,
- * schema만 같고 tokenizer가 다르면 H=0으로 다시 compile한다.
- * Token ID 17·42와 각 ID가 가리키는 글자, "문자열 시작을 기다리는 상태"는 설명용 가정입니다.
+ * #dynamic-schema-cache에서 토크나이저만 달라져도 H=0이 되는 예를 든다.
+ * 토큰 번호 17과 42, 각 번호가 가리키는 글자와 현재 상태는 가정이다.
  */
 type Row = { id: number; text: string };
 
@@ -19,35 +18,35 @@ const ALLOWED_TEXT = "\"";
 
 const SCENES = [
   {
-    label: "compile할 때",
-    summary: "tokenizer T₁ 기준 허용표",
-    note: "Tokenizer는 글자 조각을 token ID 숫자로 바꾸는 사전입니다. Compiled grammar의 전이표와 mask는 글자가 아니라 이 ID로 적힙니다. 값 자리에서 문자열 시작 \" 를 기다리는 상태라면 T₁에서는 ID 17만 허용됩니다(ID와 글자는 가정).",
+    label: "처음 표를 만들 때",
+    summary: "T₁에서 17번 허용",
+    note: "토크나이저는 글자 조각마다 번호를 붙인다. 전이표와 마스크에는 글자를 적지 않고 이 번호를 쓴다. T₁에서 문자열을 여는 큰따옴표가 17번이라면 이 자리에는 17번만 허용한다(가정).",
   },
   {
-    label: "같은 tokenizer로 재사용",
-    summary: "세 identity 모두 같음 → cache hit",
-    note: "Schema·tokenizer·engine revision이 모두 같으면 ID 17은 여전히 \" 입니다. 저장해 둔 허용표가 그대로 맞으므로 다시 compile하지 않고 재사용합니다.",
+    label: "같은 표를 쓸 때",
+    summary: "세 조건 일치 → H=1",
+    note: "스키마와 토크나이저, 엔진 버전이 모두 같다. 17번은 여전히 큰따옴표를 가리키니 표를 다시 컴파일할 필요가 없다.",
   },
   {
-    label: "tokenizer만 다르면",
-    summary: "같은 표가 } 를 허용",
-    note: "Schema text가 같아도 tokenizer T₂에서는 ID 17이 다른 글자를 가리킬 수 있습니다. 여기서는 } 라고 가정했습니다. 옛 표를 그대로 쓰면 이 자리에서 금지해야 할 } 가 통과합니다.",
+    label: "토크나이저만 바꾸면?",
+    summary: "옛 표를 쓰면 } 통과",
+    note: "T₂에서는 17번이 닫는 중괄호를 가리킨다(가정). 스키마가 같다는 이유로 옛 표를 쓰면 문자열을 열어야 할 자리에 닫는 중괄호가 들어간다.",
   },
   {
-    label: "identity로 막기",
-    summary: "tokenizer 다름 → miss → 다시 compile",
-    note: "Compile key에 tokenizer revision이 들어 있으면 T₂ 요청은 cache miss가 됩니다. T₂로 다시 compile한 표는 ID 42를 허용합니다. Engine revision도 compiler와 matcher 동작을 바꾸므로 같은 이유로 key에 들어갑니다.",
+    label: "T₂로 표를 다시 만들면",
+    summary: "H=0 → 새 표에서 42번 허용",
+    note: "토크나이저 버전을 비교하면 옛 표를 걸러 낼 수 있다. T₂로 다시 컴파일하면 큰따옴표인 42번만 허용한다. 문법을 만들고 읽는 방식도 달라질 수 있어 엔진 버전까지 확인한다.",
   },
 ] as const;
 
 function Table({ title, rows, allowedId, wrong, dim, blank = false }: { title: string; rows: readonly Row[]; allowedId: number; wrong: boolean; dim: boolean; blank?: boolean }) {
   return (
     <div className={`min-w-0 rounded-lg border px-3 py-2 ${dim ? "border-dashed border-border/60 opacity-50" : wrong ? "border-red-600" : "border-border"}`}>
-      <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">{title}</p>
-      <div className="mt-1.5 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs sm:text-sm">
-        <span className="text-[10px] text-muted-foreground sm:text-xs">ID</span>
-        <span className="text-[10px] text-muted-foreground sm:text-xs">글자</span>
-        <span className="text-[10px] text-muted-foreground sm:text-xs">mask</span>
+      <p className="text-sm font-semibold">{title}</p>
+      <div className="mt-1.5 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+        <span className="text-xs text-muted-foreground">번호</span>
+        <span className="text-xs text-muted-foreground">글자</span>
+        <span className="text-xs text-muted-foreground">마스크</span>
         {rows.map((row) => {
           const allowed = row.id === allowedId;
           const bad = allowed && row.text !== ALLOWED_TEXT;
@@ -56,7 +55,7 @@ function Table({ title, rows, allowedId, wrong, dim, blank = false }: { title: s
               <span>{blank ? "·" : row.id}</span>
               <span className="font-bold">{blank ? "·" : row.text}</span>
               <span className={allowed ? (bad ? "font-bold text-red-700 dark:text-red-400" : "font-bold text-emerald-700 dark:text-emerald-400") : "text-muted-foreground"}>
-                {blank ? "·" : allowed ? (bad ? "허용 ✕ 금지 글자" : "허용") : "막음"}
+                {blank ? "·" : allowed ? (bad ? "잘못 허용" : "허용") : "막음"}
               </span>
             </div>
           );
@@ -69,22 +68,22 @@ function Table({ title, rows, allowedId, wrong, dim, blank = false }: { title: s
 export default function TokenizerMismatchViz() {
   return (
     <SceneShell
-      eyebrow="cache identity"
-      title="Schema가 같아도 tokenizer가 다르면 같은 표가 틀립니다"
-      description="문자열 시작 &quot; 만 허용해야 하는 한 상태의 허용표입니다. ID 17·42와 각 ID의 글자는 설명용 가정입니다."
-      ariaLabel="같은 compiled 허용표를 다른 tokenizer에 재사용하면 금지 글자가 허용되는 예"
+      eyebrow="전이표를 다시 쓸 조건"
+      title="큰따옴표를 쓰려면 17번과 42번 중 무엇을 골라야 할까?"
+      description="지금은 문자열을 여는 큰따옴표만 쓸 수 있다. 17번과 42번이 가리키는 글자는 예로 든 값이다(가정)."
+      ariaLabel="토크나이저가 바뀌면 17번이 가리키는 글자와 허용할 번호가 어떻게 바뀌는지 보여 주는 표"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
-          <div className="mb-3 grid grid-cols-3 gap-2 text-center text-[11px] leading-4 sm:text-xs">
+          <div className="mb-3 grid grid-cols-3 gap-1 text-center text-xs leading-5 sm:gap-2 sm:text-sm">
             {[
-              { k: "schema", same: true },
-              { k: "tokenizer", same: active !== 2 && active !== 3 },
-              { k: "engine", same: true },
+              { k: "스키마", same: true },
+              { k: "토크나이저", same: active !== 2 && active !== 3 },
+              { k: "엔진", same: true },
             ].map((item) => (
               <div
                 key={item.k}
-                className={`rounded-md border px-2 py-1.5 ${active === 0 ? "border-border" : item.same ? "border-emerald-600" : "border-red-600"}`}
+                className={`min-w-0 rounded-md border px-0.5 py-1.5 ${active === 0 ? "border-border" : item.same ? "border-emerald-600" : "border-red-600"}`}
               >
                 <p className="text-muted-foreground">{item.k}</p>
                 <p className="font-mono font-bold">{active === 0 ? "기록" : item.same ? "같음 1" : "다름 0"}</p>
@@ -93,14 +92,14 @@ export default function TokenizerMismatchViz() {
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             <Table
-              title={active >= 2 ? "cache의 옛 표를 T₂ 사전으로 읽으면" : "compiled 표 · T₁"}
+              title={active >= 2 ? "T₂에서 옛 표를 쓴 경우" : "T₁로 만든 표"}
               rows={active >= 2 ? T2 : T1}
               allowedId={17}
               wrong={active === 2}
               dim={active === 3}
             />
             <Table
-              title={active === 3 ? "T₂로 다시 compile한 표" : "다시 compile한 표 (아직 없음)"}
+              title={active === 3 ? "T₂로 새로 만든 표" : "새 표를 만들기 전"}
               rows={T2}
               allowedId={42}
               wrong={false}

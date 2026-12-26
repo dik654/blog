@@ -326,7 +326,7 @@
       "score": 20
     },
     "ai/supervised-fine-tuning": {
-      "fingerprint": "315c9fd2ec447743",
+      "fingerprint": "21326d366b1c4d66",
       "score": 20
     },
     "blockchain/commonware-crypto-p2p": {
@@ -454,7 +454,7 @@
       "score": 16
     },
     "ai/rlhf": {
-      "fingerprint": "c60b7a68975504ec",
+      "fingerprint": "d534dbd03c634518",
       "score": 16
     },
     "ai/vae": {

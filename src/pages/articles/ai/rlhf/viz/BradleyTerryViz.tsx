@@ -22,10 +22,10 @@ const TOP = 18;
 const BOTTOM = 158;
 
 const SCENES = [
-  { label: "점수 두 개", summary: `Δr = ${R_PLUS.toFixed(1)} − (${fx(R_MINUS)}) = ${GAP.toFixed(1)}`, note: "Reward model이 chosen y+와 rejected y−에 각각 점수를 줍니다. 식이 쓰는 것은 두 점수 자체가 아니라 그 차이 Δr입니다. 점수 값은 가정입니다." },
-  { label: "둘 다 +2를 더하면", summary: `Δr는 그대로 ${GAP.toFixed(1)}`, note: "같은 prompt의 두 점수에 같은 상수를 더해도 차이는 바뀌지 않습니다. 그래서 data만으로는 reward의 절대 원점을 정할 수 없습니다." },
-  { label: "차이를 확률로", summary: `σ(${GAP.toFixed(1)}) = ${sigmoid(GAP).toFixed(2)}`, note: "Sigmoid σ는 어떤 실수든 0과 1 사이로 접는 S자 함수입니다. 차이가 0이면 0.5, 클수록 1에 가까워집니다. 이 값이 ‘chosen이 이길 확률’ p+입니다." },
-  { label: "확률을 벌점으로", summary: `−log ${sigmoid(GAP).toFixed(2)} = ${loss(GAP).toFixed(2)} · 뒤집히면 ${loss(-GAP).toFixed(2)}`, note: "Loss는 −log p+입니다. 순서를 맞게 매긴 Δr = 1.5의 벌점은 0.20이지만, 같은 크기로 순서를 거꾸로 매긴 Δr = −1.5에서는 1.70으로 커집니다. p+가 0에 가까울수록 벌점은 끝없이 커집니다." },
+  { label: "점수 두 개", summary: `Δr = ${R_PLUS.toFixed(1)} − (${fx(R_MINUS)}) = ${GAP.toFixed(1)}`, note: "Reward model이 chosen y+와 rejected y−에 각각 점수를 준다. 식이 쓰는 것은 두 점수 자체가 아니라 그 차이 Δr이다. 점수 값은 가정이다." },
+  { label: "둘 다 +2를 더하면", summary: `Δr는 그대로 ${GAP.toFixed(1)}`, note: "같은 prompt의 두 점수에 같은 상수를 더해도 차이는 바뀌지 않는다. 그래서 data만으로는 reward의 절대 원점을 정할 수 없다." },
+  { label: "차이를 확률로", summary: `σ(${GAP.toFixed(1)}) = ${sigmoid(GAP).toFixed(2)}`, note: "Sigmoid σ는 어떤 실수든 0과 1 사이로 접는 S자 함수다. 차이가 0이면 0.5이고 클수록 1에 가까워진다. 이 값이 ‘chosen이 이길 확률’ p+다." },
+  { label: "확률을 벌점으로", summary: `−log ${sigmoid(GAP).toFixed(2)} = ${loss(GAP).toFixed(2)} · 뒤집히면 ${loss(-GAP).toFixed(2)}`, note: "Loss는 −log p+다. 순서를 맞게 매긴 Δr = 1.5의 벌점은 0.20이지만, 같은 크기로 순서를 거꾸로 매긴 Δr = −1.5에서는 1.70으로 커진다. p+가 0에 가까울수록 벌점은 끝없이 커진다." },
 ] as const;
 
 function NumberLine({ shift }: { shift: number }) {
@@ -107,7 +107,7 @@ export default function BradleyTerryViz() {
     <SceneShell
       eyebrow="Bradley–Terry"
       title="두 점수의 차이 하나가 확률이 되고, 확률이 벌점이 된다"
-      description="한 pair를 따라갑니다. chosen y+는 labeler가 더 낫다고 고른 응답, rejected y−는 비교 대상입니다. 점수 1.0과 −0.5는 가정이고 나머지는 식으로 계산했습니다."
+      description="한 pair를 따라간다. chosen y+는 labeler가 더 낫다고 고른 응답, rejected y−는 그 비교 대상이다. 점수 1.0과 −0.5는 가정이고 나머지는 식으로 계산했다."
       ariaLabel="점수 차이, 원점 이동, sigmoid 확률, negative log 벌점으로 이어지는 reward model loss 계산"
       scenes={SCENES}
       render={(active) => (

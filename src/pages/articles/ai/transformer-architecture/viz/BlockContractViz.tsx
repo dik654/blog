@@ -11,7 +11,7 @@ export default function BlockContractViz() {
   return (
     <VizFrame
       eyebrow="Two mixers"
-      title="Block 구성 요소는 서로 다른 tensor 축과 실패 모드를 담당합니다"
+      title="Block 구성 요소는 서로 다른 tensor 축과 실패 모드를 담당한다"
     >
       <div className="divide-y divide-border/70">
         {axes.map(([role, operator, contract]) => (

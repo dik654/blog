@@ -18,7 +18,7 @@ export default function ScalingDecisionViz() {
   return (
     <VizFrame
       eyebrow="Budget objective"
-      title="같은 scaling curve라도 최적점은 무엇을 비용으로 세는지에 따라 달라집니다"
+      title="같은 scaling curve라도 최적점은 무엇을 비용으로 세는지에 따라 달라진다"
     >
       <div className="grid gap-6 md:grid-cols-3">
         {objectives.map(([name, constraint, decision]) => (

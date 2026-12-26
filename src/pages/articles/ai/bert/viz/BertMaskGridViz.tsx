@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 본문 대응: #visibility — ExplainedFormula interpretation의 length 5 예.
- * 행 = query 위치 i, 열 = key 위치 j. 칸이 열려 있으면 query i가 key j에 weight를 줄 수 있습니다.
- * 장면 1: 실제 token 5개 → query 2가 0…4를 읽음.
- * 장면 2: 마지막 두 slot이 PAD → PAD 열을 모든 query에서 닫고 query 2는 0…2만 읽음.
- * 장면 3: causal decoder(본문 #encoder-boundary) → query i는 prefix 0…i만 읽음.
+ * 행 = query 위치 i, 열 = key 위치 j. 칸이 열려 있으면 query i가 key j에 weight를 줄 수 있다.
+ * 장면 1: 실제 token 5개 → query 2가 0…4를 읽는다.
+ * 장면 2: 마지막 두 slot이 PAD → PAD 열을 모든 query에서 닫고 query 2는 0…2만 읽는다.
+ * 장면 3: causal decoder(본문 #encoder-boundary) → query i는 prefix 0…i만 읽는다.
  */
 
 type Mode = "full" | "pad" | "causal";
@@ -21,19 +21,19 @@ const SCENES: readonly { label: string; summary: string; note: string; mode: Mod
   {
     label: "실제 token 5개",
     summary: "query 2 → key 0…4",
-    note: "입력 전체가 이미 주어져 있으므로 query 2는 왼쪽 0·1, 자기 자신 2, 오른쪽 3·4를 모두 읽습니다. 모든 행이 같은 모양이라 열린 칸이 꽉 찬 사각형이 됩니다.",
+    note: "입력 전체가 이미 주어져 있으므로 query 2는 왼쪽 0·1, 자기 자신 2, 오른쪽 3·4를 모두 읽는다. 모든 행이 같은 모양이라 열린 칸이 꽉 찬 사각형이 된다.",
     mode: "full",
   },
   {
     label: "마지막 두 slot이 PAD",
     summary: "query 2 → key 0…2",
-    note: "PAD는 길이를 맞추려고 붙인 칸이라 key 3·4 열을 모든 query에서 닫습니다. Query 2에게 남는 key는 0…2이고, softmax는 이 세 칸 안에서만 합이 1이 됩니다. PAD 위치 자체의 출력 행은 이 글에서 다루지 않아 흐리게 두었습니다.",
+    note: "PAD는 길이를 맞추려고 붙인 칸이라 key 3·4 열을 모든 query에서 닫는다. Query 2에게 남는 key는 0…2이고, softmax는 이 세 칸 안에서만 합이 1이 된다. PAD 위치 자체의 출력 행은 이 글에서 다루지 않아 흐리게 두었다.",
     mode: "pad",
   },
   {
     label: "비교: causal decoder",
     summary: "query 2 → key 0…2",
-    note: "다음 token을 순차 생성하는 causal decoder는 query i가 prefix 0…i만 읽어 열린 칸이 삼각형이 됩니다. Query 2가 읽는 칸 수는 PAD 장면과 같은 3개지만, 이유는 PAD가 아니라 prefix 0…i만 읽는 규칙이고 key 3·4도 실제 token입니다.",
+    note: "다음 token을 순차로 생성하는 causal decoder는 query i가 prefix 0…i만 읽어 열린 칸이 삼각형이 된다. Query 2가 읽는 칸 수는 PAD 장면과 같은 3개지만, 이유는 PAD가 아니라 prefix 0…i만 읽는 규칙 때문이고 key 3·4도 실제 token이다.",
     mode: "causal",
   },
 ];
@@ -150,7 +150,7 @@ export function BertMaskGridViz() {
     <VizFrame
       eyebrow="Visibility mask"
       title="Query 2가 읽는 key 칸: 사각형과 삼각형"
-      description="행 i는 새 state를 만들 query 위치, 열 j는 그 query가 읽을 수 있는 key 위치입니다. 아래 식의 length 5 예를 칸으로 옮겼습니다."
+      description="행 i는 새 state를 만들 query 위치이고 열 j는 그 query가 읽을 수 있는 key 위치이다. 아래 식의 length 5 예를 칸으로 옮겼다."
     >
       <div
         id={scenes.playbackId}

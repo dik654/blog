@@ -8,7 +8,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: functionalPy,
     lang: "python",
     highlight: [8, 43],
-    desc: "문제: A=softmax(QKᵀ/√d_k+M), Y=AV가 실제로 어떤 순서의 tensor 연산인지 확인해야 합니다.\n\n해결: PyTorch는 fused kernel로 실행되는 F.scaled_dot_product_attention과 수학적으로 같은 결과를 내는 순수 Python 참조 구현을 공식 문서에 함께 실어 둡니다.",
+    desc: "문제: A=softmax(QKᵀ/√d_k+M), Y=AV가 실제로 어떤 순서의 tensor 연산인지 확인해야 한다.\n\n해결: PyTorch는 fused kernel로 실행되는 F.scaled_dot_product_attention과 수학적으로 같은 결과를 내는 순수 Python 참조 구현을 공식 문서에 함께 실어 둔다.",
     annotations: [
       { lines: [14, 14], color: "sky", note: "1/√d_k — scale factor를 명시 안 하면 head dimension으로 자동 계산" },
       { lines: [17, 22], color: "emerald", note: "causal mask를 만들어 금지된 자리를 -inf로 채움(article의 M)" },
@@ -22,7 +22,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: transformerModulePy,
     lang: "python",
     highlight: [9, 42],
-    desc: "문제: pre-norm/post-norm 식과 attention→FFN 순서가 실제 layer 하나의 forward에서 정확히 어떻게 실행되는지 확인해야 합니다.\n\n해결: PyTorch의 TransformerEncoderLayer.forward가 norm_first 여부로 두 분기를 나누고, 각각 _sa_block·_ff_block을 residual로 더합니다.",
+    desc: "문제: pre-norm/post-norm 식과 attention→FFN 순서가 실제 layer 하나의 forward에서 정확히 어떻게 실행되는지 확인해야 한다.\n\n해결: PyTorch의 TransformerEncoderLayer.forward가 norm_first 여부로 두 분기를 나누고, 각각 _sa_block·_ff_block을 residual로 더한다.",
     annotations: [
       { lines: [12, 17], color: "sky", note: "article의 y_pre=x+F(Norm(x)) — norm_first=True일 때 실제 실행 순서" },
       { lines: [18, 24], color: "emerald", note: "article의 y_post=Norm(x+F(x)) — norm_first=False(원 논문 방식)일 때 실행 순서" },

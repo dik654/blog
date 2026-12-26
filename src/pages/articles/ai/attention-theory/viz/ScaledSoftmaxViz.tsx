@@ -25,28 +25,28 @@ const SCENES = [
     dk: 4,
     scaled: false,
     summary: "score (2, 0, −2)",
-    note: "성분 평균 0·분산 1·독립이라는 가정에서 내적 qᵀk의 분산은 dₖ, 표준편차는 √dₖ=2입니다. 세 key의 score를 표준편차 단위로 +1, 0, −1 자리에 두면(가정) 2, 0, −2가 되고 softmax weight는 87%·12%·2%입니다.",
+    note: "성분 평균 0·분산 1·독립이라는 가정에서 내적 qᵀk의 분산은 dₖ, 표준편차는 √dₖ=2이다. 세 key의 score를 표준편차 단위로 +1, 0, −1 자리에 두면(가정) 2, 0, −2가 되고 softmax weight는 87%·12%·2%다.",
   },
   {
     label: "dₖ = 16 · 나누지 않음",
     dk: 16,
     scaled: false,
     summary: "score (4, 0, −4)",
-    note: "같은 상대 위치라도 dₖ가 16이면 표준편차가 4로 커져 score 간격이 두 배가 됩니다. 첫 key가 98%를 가져가 softmax가 더 뾰족해집니다.",
+    note: "같은 상대 위치라도 dₖ가 16이면 표준편차가 4로 커져 score 간격이 두 배가 된다. 첫 key가 98%를 가져가 softmax가 더 뾰족해진다.",
   },
   {
     label: "dₖ = 64 · 나누지 않음",
     dk: 64,
     scaled: false,
     summary: "score (8, 0, −8)",
-    note: "dₖ=64면 score는 8, 0, −8입니다. 첫 key가 거의 전부를 가져가고 나머지 두 key는 사실상 0이 됩니다.",
+    note: "dₖ=64면 score는 8, 0, −8이다. 첫 key가 거의 전부를 가져가고 나머지 두 key는 사실상 0이 된다.",
   },
   {
     label: "√dₖ로 나눔",
     dk: 64,
     scaled: true,
     summary: "어느 dₖ든 (1, 0, −1)",
-    note: "Scaled dot-product는 내적을 √dₖ로 나눕니다. 위 세 경우 모두 (1, 0, −1)로 돌아가 weight가 67%·25%·9%로 같아집니다. 이 가정 아래 typical scale을 맞춘 것이며 학습 중 분산이 정확히 1이라는 보장은 아닙니다.",
+    note: "Scaled dot-product는 내적을 √dₖ로 나눈다. 위 세 경우 모두 (1, 0, −1)로 돌아가 weight가 67%·25%·9%로 같아진다. 이는 가정 아래 typical scale을 맞춘 것이며, 학습 중 분산이 정확히 1이라는 보장은 아니다.",
   },
 ] as const;
 
@@ -63,8 +63,8 @@ export default function ScaledSoftmaxViz() {
   return (
     <SceneShell
       eyebrow="Logit scale"
-      title="dₖ가 커지면 같은 상대 위치의 score도 벌어져 softmax가 뾰족해집니다"
-      description="한 query가 key 세 개와 비교한 score row와 그 softmax weight입니다. 세 score를 표준편차 단위로 +1, 0, −1 자리에 둔 것과 dₖ 값 4·16·64는 설명용입니다(가정)."
+      title="dₖ가 커지면 같은 상대 위치의 score도 벌어져 softmax가 뾰족해진다"
+      description="한 query가 key 세 개와 비교한 score row와 그 softmax weight다. 세 score를 표준편차 단위로 +1, 0, −1 자리에 둔 것과 dₖ 값 4·16·64는 설명용이다(가정)."
       ariaLabel="key 차원 dk가 4, 16, 64일 때 나누지 않은 score와 √dk로 나눈 score의 softmax weight 비교"
       scenes={SCENES}
       render={(active) => {

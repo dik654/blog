@@ -1,14 +1,14 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #training — target을 한 칸 오른쪽으로 밀어 decoder 입력으로 쓰고, padding은 mask로 뺀다.
+ * 본문 대응: #training — target을 한 칸 오른쪽으로 밀어 디코더 입력으로 쓰고, padding은 mask로 뺀다.
  * 정답 확률 0.8, 0.5, padding 1칸 → mask (1,1,0), N=2.
  * −ln 0.8 = 0.223, −ln 0.5 = 0.693, 합 0.916, ÷2 = 0.458.
  */
-const W = 360;
+const W = 288;
 const H = 232;
-const COL_X = [118, 196, 274] as const;
-const CW = 64;
+const COL_X = [92, 159, 226] as const;
+const CW = 58;
 const ROW_Y = { input: 22, target: 82, prob: 122, mask: 152, nll: 182 } as const;
 
 const INPUTS = ["<SOS>", "y₁*", "y₂*"] as const;
@@ -21,17 +21,17 @@ const SCENES = [
   {
     label: "정답을 한 칸 밀어 입력으로",
     summary: "입력 = <SOS>, y₁*, y₂*",
-    note: "정답 줄을 한 칸 밀고 맨 앞에 SOS를 넣으면 t의 입력이 바로 앞 정답이 됩니다(파란 점선). State는 여전히 앞 칸에서 넘어오므로(회색 화살표) 완전히 병렬화되지는 않습니다.",
+    note: "정답을 오른쪽으로 한 칸 밀고 맨 앞에 SOS를 넣는다. 파란 점선은 직전 정답이 다음 입력으로 가는 길이다. 회색 화살표를 따라 상태가 넘어가므로 모든 칸을 한꺼번에 계산할 수는 없다.",
   },
   {
     label: "위치마다 정답 확률",
     summary: "p₁* = 0.8 · p₂* = 0.5",
-    note: "각 칸의 정답에 decoder가 준 확률은 0.8, 0.5입니다. 세 번째 칸은 batch 안 다른 문장과 길이를 맞추려 채운 padding이라 정답이 아닙니다.",
+    note: "디코더가 두 정답 토큰에 준 확률은 0.8과 0.5다. 세 번째 칸은 함께 처리하는 다른 문장과 길이를 맞추려고 덧붙인 패딩이다.",
   },
   {
-    label: "mask로 padding 제외",
+    label: "패딩 제외",
     summary: "(0.223 + 0.693) ÷ 2 ≈ 0.458",
-    note: "Mask (1,1,0)으로 padding의 −log p를 합에서 빼고, 분모도 실제 token 2개만 셉니다. 여기서 log는 자연로그입니다.",
+    note: "마스크 (1,1,0)을 쓰면 패딩을 뺀 두 칸의 손실만 남는다. 자연로그를 써서 구한 합이 약 0.916이다. 토큰 2개로 나누면 평균은 약 0.458이다.",
   },
 ] as const;
 
@@ -42,22 +42,22 @@ function Cell({ x, y, text, tone }: { x: number; y: number; text: string; tone: 
   return (
     <g>
       <rect x={x} y={y} width={CW} height={24} rx={3} fill={fill} fillOpacity={opacity} stroke={tone === "warn" ? "#d97706" : "#94a3b8"} strokeWidth={0.75} strokeDasharray={tone === "warn" ? "3 2" : undefined} />
-      <text x={x + CW / 2} y={y + 16} textAnchor="middle" fontSize={11} fontWeight={700} fill={textFill}>{text}</text>
+      <text x={x + CW / 2} y={y + 17} textAnchor="middle" fontSize={14} fontWeight={700} fill={textFill}>{text}</text>
     </g>
   );
 }
 
 function RowLabel({ y, text, dim }: { y: number; text: string; dim: boolean }) {
-  return <text x={8} y={y + 16} fontSize={11} fontWeight={700} fill={dim ? "#cbd5e1" : "#475569"}>{text}</text>;
+  return <text x={3} y={y + 17} fontSize={14} fontWeight={700} fill={dim ? "#cbd5e1" : "#475569"}>{text}</text>;
 }
 
 export default function TeacherForcingMaskViz() {
   return (
     <SceneShell
-      eyebrow="Teacher forcing · padding mask"
-      title="정답을 한 칸 밀어 넣고, padding 칸은 loss에서 뺍니다"
-      description="Teacher forcing은 이전 정답 token을 decoder 입력으로 주는 학습 방식입니다. 열 하나가 target 위치 t이고, 두 token 뒤에 padding 하나가 붙은 본문 예(정답 확률 0.8, 0.5)를 그대로 씁니다."
-      ariaLabel="정답 target을 한 칸 밀어 decoder 입력으로 쓰고 mask로 padding을 제외해 평균 NLL 0.458을 계산하는 과정"
+      eyebrow="정답 입력과 패딩 마스크"
+      title="‘고마워’와 EOS만 채점하면 평균 손실은 얼마일까?"
+      description="각 열은 번역을 쓸 때의 한 시점이다. 정답 y₁*는 ‘고마워’, y₂*는 EOS이고 세 번째 칸은 패딩이다(가정)."
+      ariaLabel="직전 정답을 디코더에 넣고 패딩을 빼서 평균 손실 0.458을 계산하는 과정"
       scenes={SCENES}
       render={(active) => {
         const showProb = active >= 1;
@@ -65,13 +65,13 @@ export default function TeacherForcingMaskViz() {
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             {COL_X.map((x, i) => (
-              <text key={`t${i}`} x={x + CW / 2} y={12} textAnchor="middle" fontSize={10} fill="#64748b">t={i + 1}</text>
+              <text key={`t${i}`} x={x + CW / 2} y={14} textAnchor="middle" fontSize={14} fill="#64748b">t={i + 1}</text>
             ))}
-            <RowLabel y={ROW_Y.input} text="decoder 입력" dim={false} />
-            <RowLabel y={ROW_Y.target} text="정답 target" dim={false} />
+            <RowLabel y={ROW_Y.input} text="디코더 입력" dim={false} />
+            <RowLabel y={ROW_Y.target} text="정답" dim={false} />
             <RowLabel y={ROW_Y.prob} text="정답 확률 p*" dim={!showProb} />
-            <RowLabel y={ROW_Y.mask} text="mask m" dim={!showMask} />
-            <RowLabel y={ROW_Y.nll} text="−log p* × m" dim={!showMask} />
+            <RowLabel y={ROW_Y.mask} text="마스크 m" dim={!showMask} />
+            <RowLabel y={ROW_Y.nll} text="−m ln p*" dim={!showMask} />
             {COL_X.map((x, i) => (
               <g key={x}>
                 <Cell x={x} y={ROW_Y.input} text={INPUTS[i]} tone={i === 0 ? "base" : active === 0 ? "accent" : "base"} />
@@ -86,7 +86,7 @@ export default function TeacherForcingMaskViz() {
                 <Cell x={x} y={ROW_Y.nll} text={showMask ? NLL[i] : ""} tone={showMask ? (i === 2 ? "muted" : "base") : "muted"} />
               </g>
             ))}
-            {showMask && <text x={W - 8} y={H - 6} textAnchor="end" fontSize={11} fontWeight={700} fill="#2563eb">합 0.916 ÷ N=2 ≈ 0.458</text>}
+            {showMask && <text x={W - 8} y={H - 6} textAnchor="end" fontSize={14} fontWeight={700} fill="#2563eb">평균 손실 0.916 ÷ 2 ≈ 0.458</text>}
           </svg>
         );
       }}

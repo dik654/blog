@@ -11,7 +11,7 @@ export default function TrainingRecipeViz() {
   return (
     <VizFrame
       eyebrow="Reproduction contract"
-      title="Architecture config만으로는 같은 training run을 재현할 수 없습니다"
+      title="Architecture config만으로는 같은 training run을 재현할 수 없다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {controls.map(([name, config, purpose]) => (

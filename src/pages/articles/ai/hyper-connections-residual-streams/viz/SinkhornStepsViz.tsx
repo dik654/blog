@@ -34,11 +34,11 @@ const ROW_1 = divideRows(START);
 const STAGES: readonly Matrix[] = [START, ROW_1, ROUNDS[0], ROUNDS[1], ROUNDS[19]];
 
 const SCENES = [
-  { label: "exp 뒤 양수 행렬", summary: "행 합 5·5 · 열 합 6·4", note: "모든 원소가 양수인 2×2 행렬에서 시작합니다(값은 가정). 행 합도 열 합도 1이 아닙니다." },
-  { label: "1회차 · 행으로 나눔", summary: "행 합 1 · 열 합 1.2·0.8", note: "각 행을 그 행의 합으로 나누면 행 합은 1이 됩니다. 대신 열 합은 1.2와 0.8로 어긋납니다." },
-  { label: "1회차 · 열로 나눔", summary: "열 합 1 · 행 합 0.917·1.083", note: "이번에는 열 합으로 나눕니다. 열 합이 1로 맞는 대신 방금 맞춘 행 합이 다시 조금 어긋납니다. 하지만 어긋남은 앞 단계보다 작습니다." },
-  { label: "2회차 끝", summary: "행 합 0.985·1.015", note: "같은 두 나눗셈을 한 번 더 하면 행 합의 어긋남이 0.083에서 0.015로 줄어듭니다." },
-  { label: "20회차 끝", summary: "행·열 합 모두 1.000", note: "20회를 반복하면 소수 셋째 자리까지 행 합과 열 합이 모두 1입니다. 이 행렬이 doubly-stochastic 제약을 만족하는 mixing 행렬로 쓰입니다." },
+  { label: "exp 뒤 양수 행렬", summary: "행 합 5·5 · 열 합 6·4", note: "모든 원소가 양수인 2×2 행렬에서 시작한다(값은 가정). 행 합도 열 합도 1이 아니다." },
+  { label: "1회차 · 행으로 나눔", summary: "행 합 1 · 열 합 1.2·0.8", note: "각 행을 그 행의 합으로 나누면 행 합은 1이 된다. 대신 열 합은 1.2와 0.8로 어긋난다." },
+  { label: "1회차 · 열로 나눔", summary: "열 합 1 · 행 합 0.917·1.083", note: "이번에는 열 합으로 나눈다. 열 합이 1로 맞는 대신 방금 맞춘 행 합이 다시 조금 어긋나지만, 어긋남은 앞 단계보다 작다." },
+  { label: "2회차 끝", summary: "행 합 0.985·1.015", note: "같은 두 나눗셈을 한 번 더 하면 행 합의 어긋남이 0.083에서 0.015로 줄어든다." },
+  { label: "20회차 끝", summary: "행·열 합 모두 1.000", note: "20회를 반복하면 소수 셋째 자리까지 행 합과 열 합이 모두 1이다. 이 행렬이 doubly-stochastic 제약을 만족하는 mixing 행렬로 쓰인다." },
 ] as const;
 
 const fmt = (value: number) => value.toFixed(3);
@@ -48,8 +48,8 @@ export default function SinkhornStepsViz() {
   return (
     <SceneShell
       eyebrow="Sinkhorn-Knopp"
-      title="행으로 나누고 열로 나누기를 반복하면 행·열 합이 함께 1로 모입니다"
-      description="Doubly-stochastic 행렬은 원소가 모두 0 이상이고 모든 행과 열의 합이 1인 행렬입니다. 2×2 시작값은 설명을 위한 가정이며, 표의 값은 소수 셋째 자리에서 반올림해 칸의 합과 끝자리가 다를 수 있습니다."
+      title="행으로 나누고 열로 나누기를 반복하면 행·열 합이 함께 1로 모인다"
+      description="Doubly-stochastic 행렬은 원소가 모두 0 이상이고 모든 행과 열의 합이 1인 행렬이다. 2×2 시작값은 설명을 위한 가정이며, 표의 값은 소수 셋째 자리에서 반올림해 칸의 합과 끝자리가 다를 수 있다."
       ariaLabel="2×2 양수 행렬에 행 정규화와 열 정규화를 번갈아 적용할 때 행 합과 열 합의 변화"
       scenes={SCENES}
       render={(active) => {

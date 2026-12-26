@@ -3,6 +3,8 @@ import ExplainedFormula from "@/components/ui/explained-formula";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import TrainingRecipeViz from "./viz/TrainingRecipeViz";
 import WarmupScheduleViz from "./viz/WarmupScheduleViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TRAINING_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function Training() {
   return (
@@ -11,17 +13,19 @@ export default function Training() {
         Training recipe는 architecture 밖의 부록이 아니라 재현 결과의 일부다
       </h2>
 
+      <ShortExplainer spec={TRAINING_HEAD_SHORT} />
+
       <TrainingRecipeViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">
           Layer 수와 hidden size가 같아도 initialization·optimizer·learning-rate
-          schedule이 다르면 안정성과 최종 loss가 달라집니다. Global token batch,
-          sequence packing, numerical precision도 마찬가지입니다.
+          schedule이 다르면 안정성과 최종 loss가 달라진다. Global token batch,
+          sequence packing, numerical precision도 마찬가지이다.
         </p>
         <p className="leading-8">
-          “Transformer는 AdamW와 warmup을 쓴다”는 목록만 외우지 않습니다. 각 선택이
-          어떤 failure를 막는지, checkpoint resume 때 어떤 state를 보존하는지 봅니다.
+          “Transformer는 AdamW와 warmup을 쓴다”는 목록만 외우지 않고, 각 선택이
+          어떤 failure를 막는지와 checkpoint resume 때 어떤 state를 보존하는지를 본다.
         </p>
       </div>
 
@@ -32,10 +36,10 @@ export default function Training() {
         idea={
           <>
             초기 몇 step은 parameter가 무작위라 residual stream의 활성값
-            분산이 아직 안정되지 않습니다. Warmup 동안 learning rate를 선형으로
+            분산이 아직 안정되지 않는다. Warmup 동안 learning rate를 선형으로
             올려 이 불안정한 구간을 완만하게 지나고, 이후에는 optimizer moment
             추정이 누적될수록 더 작은 step으로 미세조정하도록 step 수의
-            역제곱근에 비례해 감쇠시킵니다.
+            역제곱근에 비례해 감쇠시킨다.
           </>
         }
         formula={String.raw`\mathrm{lr}(t)=d_{\mathrm{model}}^{-0.5}\cdot\min\!\left(t^{-0.5},\,t\cdot t_{\mathrm{warmup}}^{-1.5}\right)`}
@@ -65,26 +69,26 @@ export default function Training() {
           {
             symbol: "t",
             name: "현재 optimizer step",
-            description: "1부터 시작하는 global training step 번호입니다.",
+            description: "1부터 시작하는 global training step 번호이다.",
           },
           {
             symbol: String.raw`t_{\mathrm{warmup}}`,
             name: "warmup step 수",
             description:
-              "Learning rate가 선형으로 증가하는 구간의 길이이며, 원 논문은 4000을 씁니다.",
+              "Learning rate가 선형으로 증가하는 구간의 길이이며, 원 논문은 4000을 쓴다.",
           },
           {
             symbol: String.raw`d_{\mathrm{model}}`,
             name: "hidden 차원",
             description:
-              "Model width입니다. 이 값이 클수록 initialization 분산이 커 더 작은 base learning rate가 필요합니다.",
+              "Model width이다. 이 값이 클수록 initialization 분산이 커 더 작은 base learning rate가 필요하다.",
           },
         ]}
         assumptions={[
-          "원 Transformer 논문(Vaswani et al. 2017)의 Noam schedule입니다. 이후 널리 쓰이는 cosine decay·linear decay는 이 식과 다릅니다.",
-          "t=t_warmup 지점에서 두 항의 값이 같아 그 지점이 peak이며, 그 이전은 증가, 이후는 감쇠 구간입니다.",
+          "원 Transformer 논문(Vaswani et al. 2017)의 Noam schedule이다. 이후 널리 쓰이는 cosine decay·linear decay는 이 식과 다르다.",
+          "t=t_warmup 지점에서 두 항의 값이 같아 그 지점이 peak이며, 그 이전은 증가, 이후는 감쇠 구간이다.",
         ]}
-        interpretation="Step이 warmup보다 작으면 min이 선형 증가 항을 고르고, warmup을 넘으면 min이 역제곱근 감쇠 항을 고릅니다. 그래서 learning rate 곡선은 선형으로 올라갔다가 peak에서 꺾여 완만하게 내려갑니다."
+        interpretation="Step이 warmup보다 작으면 min이 선형 증가 항을 고르고, warmup을 넘으면 min이 역제곱근 감쇠 항을 고른다. 그래서 learning rate 곡선은 선형으로 올라갔다가 peak에서 꺾여 완만하게 내려간다."
       />
 
       <TermBreakdown
@@ -93,19 +97,19 @@ export default function Training() {
           {
             term: "Dropout 배치 (rate=0.1)",
             description:
-              "원 논문은 두 곳에 dropout을 겁니다 — (1) 각 sub-layer(attention, FFN)의 출력이 residual로 더해지기 직전, (2) embedding과 positional encoding을 합한 직후. Attention weight 자체에 추가로 dropout을 거는 구현도 흔합니다.",
+              "원 논문은 두 곳에 dropout을 건다. (1) 각 sub-layer(attention, FFN)의 출력이 residual로 더해지기 직전, (2) embedding과 positional encoding을 합한 직후이다. Attention weight 자체에 추가로 dropout을 거는 구현도 흔하다.",
             example: "output = LayerNorm(x + Dropout(Sublayer(x)))",
             boundary:
-              "0.1은 원 논문 base 설정값입니다. 모델 크기와 데이터 양에 따라 실제 구현은 이 값을 낮추거나(대형 모델일수록 더 작게) 아예 생략합니다.",
+              "0.1은 원 논문 base 설정값이다. 모델 크기와 데이터 양에 따라 실제 구현은 이 값을 낮추거나(대형 모델일수록 더 작게) 아예 생략한다.",
           },
           {
             term: "Weight initialization",
             description:
-              "Linear projection은 Xavier(Glorot) uniform으로 초기화해 layer를 지날 때 activation 분산이 급격히 커지거나 작아지지 않게 합니다. Embedding table은 d_model의 제곱근을 곱해 scale을 맞춥니다. 이후 GPT-2 계열 구현은 residual projection weight에 layer 수 기반 추가 factor를 곱해, layer가 늘어날수록 residual stream 분산이 누적되는 문제를 초기화 단계에서 미리 보정합니다.",
+              "Linear projection은 Xavier(Glorot) uniform으로 초기화해 layer를 지날 때 activation 분산이 급격히 커지거나 작아지지 않게 한다. Embedding table은 d_model의 제곱근을 곱해 scale을 맞춘다. 이후 GPT-2 계열 구현은 residual projection weight에 layer 수 기반 추가 factor를 곱해, layer가 늘어날수록 residual stream 분산이 누적되는 문제를 초기화 시점에 미리 보정한다.",
             example:
               "nn.init.xavier_uniform_(linear.weight); out_proj.weight *= (2 * num_layers) ** -0.5",
             boundary:
-              "이 depth-scaling 보정은 원 2017 논문에는 없고, 이후 대형 모델 구현에서 흔해진 관례입니다.",
+              "이 depth-scaling 보정은 원 2017 논문에는 없고, 이후 대형 모델 구현에서 흔해진 관례이다.",
           },
         ]}
       />
@@ -116,20 +120,20 @@ export default function Training() {
         </h3>
         <p className="leading-8">
           Model weight 외에도 gradient, optimizer moment, master weight,
-          activation, temporary buffer와 communication이 memory를 차지합니다.
+          activation, temporary buffer와 communication이 memory를 차지한다.
         </p>
         <p className="leading-8">
           BF16·FP16·FP8을 써도 전체 memory가 정확히 절반이나 4분의 1이 되지는
-          않습니다. Loss scaling과 accumulation precision도 함께 봐야 합니다.
+          않는다. Loss scaling과 accumulation precision도 함께 봐야 한다.
           Optimizer update는
-          <Link to="/cs/ai/optimizers"> Optimizer 정본 글</Link>에서 이어집니다.
+          <Link to="/cs/ai/optimizers"> Optimizer 정본 글</Link>에서 이어진다.
         </p>
 
         <h3>Distributed strategy는 model 의미보다 tensor 소유권을 바꾼다</h3>
         <p className="leading-8">
-          data parallel은 sample을, tensor parallel은 layer tensor를, pipeline parallel은 layer 구간을 나누며 MoE는 expert
-          routing communication을 추가합니다. 같은 global batch·optimizer state·randomness를 재현하려면 실험 metadata의 범위가
-          parallel topology와 gradient accumulation까지 넓어집니다.
+          data parallel은 sample을, tensor parallel은 layer tensor를, pipeline parallel은 layer 구간을 나누고 MoE는 expert
+          routing communication을 추가한다. 같은 global batch·optimizer state·randomness를 재현하려면 실험 metadata의 범위가
+          parallel topology와 gradient accumulation까지 넓어진다.
         </p>
       </div>
     </section>

@@ -13,22 +13,22 @@ const SCENES = [
   {
     label: "Logit 한 줄",
     summary: "row 2 = [1.0, 2.0, 3.0]",
-    note: "칸 하나가 (query 위치, key 위치) 한 쌍입니다. 가로줄이 query 하나, 세로줄이 key 하나입니다. 두 번째 query(\"사람을\")가 세 key와 만든 scaled score, 곧 softmax 전의 logit이 1.0, 2.0, 3.0입니다. 다른 줄의 값은 본문에 없어 비워 둡니다.",
+    note: "칸 하나가 (query 위치, key 위치) 한 쌍이고 가로줄이 query 하나, 세로줄이 key 하나이다. 두 번째 query(\"사람을\")가 세 key와 만든 scaled score, 곧 softmax 전의 logit은 1.0, 2.0, 3.0이다. 다른 줄의 값은 본문에 없어 비워 둔다.",
   },
   {
     label: "Mask가 미래 칸에 −∞",
     summary: "row 2 = [1.0, 2.0, −∞]",
-    note: "Causal mask는 자기 위치보다 뒤에 있는 key를 가립니다. 대각선 위쪽 칸이 모두 그 자리입니다. 두 번째 줄에서는 세 번째 key 하나만 가려져 −∞가 더해집니다.",
+    note: "Causal mask는 자기 위치보다 뒤에 있는 key를 가린다. 대각선 위쪽 칸이 모두 그 자리이고, 두 번째 줄에서는 세 번째 key 하나만 가려져 −∞가 더해진다.",
   },
   {
     label: "Row마다 softmax",
     summary: "≈ [0.269, 0.731, 0]",
-    note: "같은 줄 안에서만 softmax를 적용해 합이 1인 확률로 바꿉니다. e^−∞ = 0이라 세 번째 칸은 정확히 0이고, 앞의 두 칸이 1을 나눠 가집니다: e¹/(e¹+e²) ≈ 0.269, e²/(e¹+e²) ≈ 0.731.",
+    note: "같은 줄 안에서만 softmax를 적용해 합이 1인 확률로 바꾼다. e^−∞ = 0이라 세 번째 칸은 정확히 0이고, 앞의 두 칸이 1을 나눠 가진다: e¹/(e¹+e²) ≈ 0.269, e²/(e¹+e²) ≈ 0.731.",
   },
   {
     label: "Value를 그 비율로 섞음",
     summary: "y₂ = 0.269·v₁ + 0.731·v₂ + 0·v₃",
-    note: "이 확률로 value vector를 섞어 두 번째 위치의 출력을 만듭니다. 세 번째 value는 0을 곱받으므로 출력에 조금도 섞이지 않습니다. Mask가 softmax 앞 logit 단계에서 개입했기 때문입니다.",
+    note: "이 확률로 value vector를 섞어 두 번째 위치의 출력을 만든다. 세 번째 value는 0을 곱받으므로 출력에 조금도 섞이지 않는다. Mask가 softmax 앞 logit 단계에서 개입했기 때문이다.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ export default function CausalMaskRowViz() {
     <SceneShell
       eyebrow="Logit → mask → 확률표"
       title="두 번째 query가 미래 key를 읽지 못하게 되는 순서"
-      description="3×3 칸이 같은 [n,n] tensor입니다. 가로줄 = query 위치, 세로줄 = key 위치. 본문 예의 두 번째 줄만 숫자로 따라갑니다."
+      description="3×3 칸이 같은 [n,n] tensor이다. 가로줄 = query 위치, 세로줄 = key 위치. 본문 예의 두 번째 줄만 숫자로 따라간다."
       ariaLabel="Causal mask가 logit에 음의 무한대를 더하고 softmax가 확률 0을 만드는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -138,7 +138,7 @@ export default function CausalMaskRowViz() {
               {active === 3 ? "y₂ = 0.269·v₁ + 0.731·v₂ + 0·v₃" : "빨간 칸 = causal mask가 가린 미래 key"}
             </text>
             <text x={GX} y={GY + N * CELL + 40} fontSize={10} fill={MUTED}>
-              {active === 3 ? "v₃(미래 token의 value)는 출력에 섞이지 않습니다" : showProb ? "softmax 뒤 빨간 칸 = 확률 0" : masked ? "대각선 위쪽 = query보다 뒤에 있는 key" : "·  = 본문에 값이 없는 칸"}
+              {active === 3 ? "v₃(미래 token의 value)는 출력에 섞이지 않는다" : showProb ? "softmax 뒤 빨간 칸 = 확률 0" : masked ? "대각선 위쪽 = query보다 뒤에 있는 key" : "·  = 본문에 값이 없는 칸"}
             </text>
           </svg>
         );

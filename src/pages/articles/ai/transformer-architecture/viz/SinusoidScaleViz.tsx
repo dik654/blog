@@ -18,22 +18,22 @@ const SCENES = [
   {
     label: "i = 0: 가장 빠른 차원",
     summary: "sin(pos / 1) · 한 바퀴 ≈ 6.3칸",
-    note: "분모가 1이라 position이 하나만 바뀌어도 값이 크게 달라집니다. 가까운 순서를 표시하는 빠른 척도입니다. 값은 −1과 1 사이를 계속 되풀이합니다.",
+    note: "분모가 1이라 position이 하나만 바뀌어도 값이 크게 달라진다. 가까운 순서를 표시하는 빠른 척도이고, 값은 −1과 1 사이를 계속 되풀이한다.",
   },
   {
     label: "i = 1: 열 배 느린 차원",
     summary: "sin(pos / 10) · 한 바퀴 ≈ 63칸",
-    note: "분모가 10이라 같은 위치 변화에 열 배 천천히 움직입니다. 이 그림의 0~60 범위에서 대략 한 바퀴를 돕니다.",
+    note: "분모가 10이라 같은 위치 변화에 열 배 천천히 움직인다. 이 그림의 0~60 범위에서는 대략 한 바퀴를 돈다.",
   },
   {
     label: "i = 2, 3: 더 느린 차원",
     summary: "분모 100, 1000",
-    note: "차원 index가 커질수록 분모가 기하급수적으로 커져 0~60 범위에서는 거의 직선처럼 천천히 오릅니다. 먼 순서를 느린 척도로 표시하는 차원입니다.",
+    note: "차원 index가 커질수록 분모가 기하급수적으로 커져 0~60 범위에서는 거의 직선처럼 천천히 오른다. 이 차원은 먼 순서를 느린 척도로 표시한다.",
   },
   {
     label: "한 position = 여러 척도의 값 묶음",
     summary: "pos = 10 → (−0.544, 0.841, 0.100, 0.010)",
-    note: "세로선 하나가 position 하나입니다. 그 선이 각 곡선과 만나는 높이를 모은 것이 그 위치의 짝수 차원 값입니다. 홀수 차원에는 같은 분모의 cos가 들어가 짝을 이룹니다.",
+    note: "세로선 하나가 position 하나이다. 그 선이 각 곡선과 만나는 높이를 모은 것이 그 위치의 짝수 차원 값이고, 홀수 차원에는 같은 분모의 cos가 들어가 짝을 이룬다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function SinusoidScaleViz() {
   return (
     <SceneShell
       eyebrow="여러 시간 척도"
-      title="차원마다 다른 속도로 도는 sin이 position 하나를 표시합니다"
-      description="짝수 차원 값 PE(pos, 2i) = sin(pos ÷ 10000^(2i/d))만 그렸습니다(i = 차원 쌍 번호, d = 8은 그림용 가정). 가로축 = position 0~60, 세로축 = 값(−1~1)."
+      title="차원마다 다른 속도로 도는 sin이 position 하나를 표시한다"
+      description="짝수 차원 값 PE(pos, 2i) = sin(pos ÷ 10000^(2i/d))만 그렸다(i = 차원 쌍 번호, d = 8은 그림용 가정). 가로축 = position 0~60, 세로축 = 값(−1~1)."
       ariaLabel="Sinusoidal position encoding의 차원별 주파수 차이"
       scenes={SCENES}
       render={(active) => {

@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #derivation — S ⇒ array ⇒ [ value ] ⇒ [ 0 ].
  * 점선 칸 = nonterminal(아직 바뀌어야 함), 실선 칸 = terminal(출력에 남음).
- * 매 장면에서 바뀐 칸 하나만 강조하고, 아래 사다리에 지금까지의 순서를 쌓습니다.
+ * 매 장면에서 바뀐 칸 하나만 강조하고, 아래에 지금까지 적용한 규칙을 순서대로 쌓는다.
  */
 type Chip = { text: string; terminal: boolean; fresh: boolean };
 
@@ -24,28 +24,28 @@ const LINES: readonly (readonly Chip[])[] = [
 
 const SCENES = [
   {
-    label: "Start symbol S 하나로 시작합니다",
+    label: "시작 기호",
     summary: "S",
-    rule: "아직 적용한 rule 없음",
-    note: "점선 칸은 nonterminal입니다. 출력에 남는 symbol이 아니라 다른 symbol 열로 더 바뀌어야 하는 이름입니다.",
+    rule: "규칙을 적용하기 전",
+    note: "점선으로 표시한 S는 다른 기호로 바꿔야 할 자리다. 이처럼 더 전개할 이름을 비단말 기호라 한다.",
   },
   {
-    label: "S 자리를 array로 바꿉니다",
+    label: "배열 선택",
     summary: "S ⇒ array",
-    rule: "S를 array로 전개",
-    note: "첫 단계도 nonterminal을 다른 nonterminal로 바꿨을 뿐이라, 출력에 남을 terminal은 아직 하나도 없습니다.",
+    rule: "S → array",
+    note: "시작 기호 S를 배열을 뜻하는 array로 바꿨다. array도 비단말 기호라서 실제 출력에 남을 기호는 아직 하나도 없다.",
   },
   {
-    label: "array 한 칸이 세 칸이 됩니다",
+    label: "괄호와 값",
     summary: "array ⇒ [ value ]",
-    rule: "production: array → [ value ]",
-    note: "양끝 괄호는 실선 칸인 terminal이라 이대로 출력에 남습니다. 가운데 value만 점선이라 한 번 더 바꿔야 합니다.",
+    rule: "array → [ value ]",
+    note: "양쪽 괄호는 이대로 출력에 남는 단말 기호라 실선으로 그렸다. 가운데 점선 칸의 value만 한 번 더 바꾸면 된다.",
   },
   {
-    label: "value를 0으로 바꾸면 terminal만 남습니다",
+    label: "0으로 완성",
     summary: "[ value ] ⇒ [ 0 ]",
-    rule: "production: value → 0",
-    note: "점선 칸이 하나도 남지 않았으므로 전개가 끝납니다. 위에서부터 쌓인 네 줄의 적용 순서가 derivation입니다.",
+    rule: "value → 0",
+    note: "value를 0으로 바꾸자 점선 칸이 사라졌다. 시작 기호에서 단말 기호만 남을 때까지 이어진 네 줄이 [0]의 유도 과정이다.",
   },
 ] as const;
 
@@ -64,10 +64,10 @@ function ChipBox({ chip, highlight }: { chip: Chip; highlight: boolean }) {
 export default function DerivationStepsViz() {
   return (
     <SceneShell
-      eyebrow="Derivation 한 줄씩"
-      title="Rule을 한 번 적용할 때마다 한 칸이 바뀝니다"
-      description="본문의 S ⇒ array ⇒ [ value ] ⇒ [ 0 ]을 그대로 따라갑니다. 점선 칸은 nonterminal, 실선 칸은 terminal입니다."
-      ariaLabel="start symbol S에서 string [0]까지 네 줄의 derivation"
+      eyebrow="문자열 하나의 유도 과정"
+      title="S에서 출발해 [0]을 만드는 법"
+      description="점선 칸은 다른 기호로 바뀌고 실선 칸은 출력에 그대로 남는다. 규칙을 한 번 적용할 때마다 바뀐 자리를 강조했다."
+      ariaLabel="시작 기호 S에서 문자열 [0]까지 네 줄로 나타낸 유도 과정"
       scenes={SCENES}
       render={(active) => {
         const current = LINES[active];
@@ -78,12 +78,12 @@ export default function DerivationStepsViz() {
                 <ChipBox key={`${chip.text}-${index}`} chip={chip} highlight={chip.fresh} />
               ))}
             </div>
-            <p className="mt-2 text-center font-mono text-xs text-muted-foreground">{SCENES[active].rule}</p>
+            <p className="mt-2 text-center font-mono text-sm text-muted-foreground">{SCENES[active].rule}</p>
             <ol className="mt-4 space-y-1.5 border-l border-border pl-4">
               {LINES.map((line, row) => (
                 <li
                   key={row}
-                  className={`flex flex-wrap items-center gap-1.5 text-xs ${row > active ? "opacity-0" : row === active ? "" : "opacity-60"}`}
+                  className={`flex flex-wrap items-center gap-1.5 text-sm ${row > active ? "opacity-0" : row === active ? "" : "opacity-60"}`}
                   aria-hidden={row > active}
                 >
                   <span className="w-5 font-mono text-muted-foreground">{row === 0 ? "" : "⇒"}</span>
@@ -98,16 +98,16 @@ export default function DerivationStepsViz() {
                 </li>
               ))}
             </ol>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span>
                 <span className="mr-1 inline-block h-3 w-4 rounded-sm border border-dashed border-foreground/60 align-middle" />
-                nonterminal · 더 바뀜
+                비단말 기호 · 더 바뀜
               </span>
               <span>
                 <span className="mr-1 inline-block h-3 w-4 rounded-sm border border-solid border-foreground/60 align-middle" />
-                terminal · 출력에 남음
+                단말 기호 · 출력에 남음
               </span>
-              <span className="text-primary">강조 칸 · 이번 단계에서 새로 생김</span>
+              <span className="text-primary">강조 칸 · 이번에 생긴 기호</span>
             </div>
           </div>
         );

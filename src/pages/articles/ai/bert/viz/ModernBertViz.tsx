@@ -162,13 +162,13 @@ export const BertVisibilityViz = () => (
   <BertFlow
     id="bert-visibility-modern"
     eyebrow="인코더 읽기 범위"
-    title="한 token state가 양쪽 실제 token을 읽습니다"
-    description="Token row, visibility gate, contextual state를 한 장면씩 연결합니다."
+    title="한 token state가 양쪽 실제 token을 읽는다"
+    description="Token row, visibility gate, contextual state를 한 장면씩 이어서 본다."
     scenes={[
       {
         label: "입력",
-        title: "입력 token마다 하나의 vector row를 만듭니다",
-        note: "같은 word type도 문장 위치와 주변 token에 따라 다른 contextual state가 됩니다.",
+        title: "입력 token마다 vector row가 하나씩 생긴다",
+        note: "같은 word type도 문장 위치와 주변 token에 따라 다른 contextual state가 된다.",
         nodes: [
           { label: "token i−1", sub: "left", kind: "token" },
           { label: "token i", sub: "query", kind: "token" },
@@ -177,8 +177,8 @@ export const BertVisibilityViz = () => (
       },
       {
         label: "가시성",
-        title: "Query i는 왼쪽과 오른쪽 실제 token key를 모두 엽니다",
-        note: "Causal triangle이 아니라 real-token rectangle이며 PAD column은 닫습니다.",
+        title: "Query i는 왼쪽과 오른쪽 실제 token key를 모두 연다",
+        note: "Causal triangle이 아니라 real-token rectangle이고 PAD column은 닫는다.",
         nodes: [
           { label: "left key", sub: "visible", kind: "token" },
           { label: "query i", sub: "reads", kind: "gate" },
@@ -188,8 +188,8 @@ export const BertVisibilityViz = () => (
       },
       {
         label: "문맥",
-        title: "허용된 token의 정보를 가중합해 state hᵢ를 만듭니다",
-        note: "양방향이라는 말은 두 방향 생성기가 아니라 입력 전체를 읽는 encoder visibility를 뜻합니다.",
+        title: "허용된 token의 정보를 가중합해 state hᵢ를 만든다",
+        note: "양방향이라는 말은 두 방향 생성기가 아니라 입력 전체를 읽는 encoder visibility를 뜻한다.",
         nodes: [
           { label: "allowed", sub: "K,V", kind: "store" },
           { label: "attention", sub: "weighted mix", kind: "gate" },
@@ -198,8 +198,8 @@ export const BertVisibilityViz = () => (
       },
       {
         label: "경계",
-        title: "미래가 아직 없는 streaming 생성에는 같은 mask를 쓰지 않습니다",
-        note: "BERT는 입력이 모두 주어진 이해 작업에 맞고 자유 형식 causal decoding은 별도 구조입니다.",
+        title: "미래가 아직 없는 streaming 생성에는 같은 mask를 쓰지 않는다",
+        note: "BERT는 입력이 모두 주어진 이해 작업에 맞고, 자유 형식 causal decoding은 별도 구조이다.",
         nodes: [
           { label: "full input", sub: "observed", kind: "store" },
           { label: "BERT", sub: "encode", kind: "state" },

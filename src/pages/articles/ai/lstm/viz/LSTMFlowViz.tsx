@@ -1,56 +1,81 @@
-import VizFrame from "@/components/viz/VizFrame";
-import { RecurrentSceneControls } from "../../rnn/viz/RecurrentVizControls";
-import { useRecurrentScenes } from "../../rnn/viz/useRecurrentScenes";
+import LstmSceneShell from "./LstmSceneShell";
 
 const SCENES = [
-  { label: "두 state", note: "C는 보존·쓰기 결과를 이어 가는 memory lane이고, h는 현재 cell을 읽어 밖과 다음 gate에 공개하는 값입니다." },
-  { label: "보존·쓰기", note: "Cprev=2에서 f=.5가 1을 남기고, i=.75와 candidate=.5가 .375를 더해 C=1.375를 만듭니다." },
-  { label: "공개", note: "o=.5는 완성된 cell을 그대로 복사하지 않고 tanh(1.375)의 절반인 h≈.44만 공개합니다." },
-  { label: "직접 경로", note: "cell의 direct derivative에는 forget gate가 남습니다. f=.99가 100번 이어져도 .99¹⁰⁰≈.366으로 줄어듭니다." },
+  {
+    label: "두 상태",
+    summary: "셀 C와 은닉 상태 h",
+    note: "셀 C는 이전 값의 일부를 남기고 새 내용을 더해 다음 시점으로 넘긴다. 은닉 상태 h는 셀을 읽어 다른 층과 다음 게이트에 보내는 값이다.",
+  },
+  {
+    label: "남기고 더하기",
+    summary: "1 + 0.375 = 1.375",
+    note: "이전 셀 값 2에 망각 게이트 0.5를 곱하면 1이 남는다. 후보 값 0.5에 입력 게이트 0.75를 곱하면 새로 쓸 몫은 0.375다. 두 몫을 합치면 셀 값이 1.375가 된다.",
+  },
+  {
+    label: "밖으로 읽기",
+    summary: "h ≈ 0.44",
+    note: "셀 값 1.375를 tanh로 읽으면 약 0.88이다. 출력 게이트가 0.5이므로 이 값의 절반인 약 0.44를 내보낸다. 셀에는 1.375가 그대로 남는다.",
+  },
+  {
+    label: "직접 경로",
+    summary: "0.99¹⁰⁰ ≈ 0.366",
+    note: "셀 값의 작은 변화가 다음 셀에 직접 전해지는 비율은 망각 게이트 값이다. 이번에는 f를 매번 0.99로 둔다. 100번 뒤에는 처음 변화의 약 0.366이 남는다.",
+  },
 ] as const;
 
-export default function LSTMFlowViz() {
-  const scenes = useRecurrentScenes(SCENES.length);
-  return <VizFrame eyebrow="한 channel의 숫자를 끝까지 추적합니다" title="Cell 2에서 1을 남기고 0.375를 더해 C=1.375, h≈0.44를 만듭니다" description="두 state를 구분한 뒤 forget·input·output gate가 어느 값에 작용하는지 장면별로 봅니다." note="현대적인 no-peephole LSTM의 교육용 한 channel입니다. Framework별 gate order와 bias layout은 다를 수 있습니다.">
-    <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="LSTM state gate and gradient animation" onKeyDown={scenes.onKeyDown} className="overflow-hidden outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
-      <SceneIndex active={scenes.active} />
-      <div className="grid min-h-72 place-items-center border border-primary bg-primary/[.05] px-3 py-5">
-        {scenes.active === 0 ? <TwoStates /> : null}
-        {scenes.active === 1 ? <PreserveAndWrite /> : null}
-        {scenes.active === 2 ? <ExposeHidden /> : null}
-        {scenes.active === 3 ? <DirectPath /> : null}
-        <p aria-live="polite" className="mt-5 max-w-2xl text-center text-xs leading-5 text-muted-foreground">{SCENES[scenes.active].note}</p>
-      </div>
-      <ol className="sr-only">{SCENES.map((scene, index) => <li key={scene.label}>{index + 1}. {scene.label}: {scene.note}</li>)}</ol>
-      <RecurrentSceneControls {...scenes} labels={SCENES.map((scene) => scene.label)} />
-    </div>
-  </VizFrame>;
-}
-
-function SceneIndex({ active }: { active: number }) {
-  return <div className="mb-3 grid grid-cols-4 gap-px bg-border p-px">{SCENES.map((scene, index) => <div key={scene.label} className={`bg-background px-1 py-2 text-center ${index === active ? "text-primary" : "text-muted-foreground"}`}><span className="font-mono text-[9px]">0{index + 1}</span><strong className="mt-1 block break-keep text-[9px] sm:text-[10px]">{scene.label}</strong></div>)}</div>;
-}
-
-function TwoStates() {
-  return <div className="grid w-full gap-3 sm:grid-cols-[1fr_auto_1fr]"><State label="Cell memory lane" value="Cₜ₋₁ → Cₜ" note="보존하고 새 내용을 더함"/><span className="self-center text-center text-2xl text-primary">≠</span><State label="Exposed hidden" value="hₜ₋₁ → hₜ" note="cell에서 읽어 공개함"/></div>;
-}
-
-function PreserveAndWrite() {
-  return <div className="w-full max-w-2xl"><div className="grid grid-cols-2 gap-px bg-border p-px"><State label="보존" value=".5 × 2 = 1" note="fₜ⊙Cₜ₋₁"/><State label="기록" value=".75 × .5 = .375" note="iₜ⊙gₜ"/></div><p className="mt-4 border-l-2 border-primary pl-4 font-mono text-sm font-bold">Cₜ = 1 + .375 = <span className="text-primary">1.375</span></p></div>;
-}
-
-function ExposeHidden() {
-  return <div className="grid w-full items-center gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr]"><State label="완성된 cell" value="Cₜ=1.375" note="memory lane"/><Arrow/><State label="bounded read" value="tanh(Cₜ)" note="약 .88"/><Arrow/><State label="output gate" value="hₜ≈.44" note=".5 × .88"/></div>;
-}
-
-function DirectPath() {
-  return <div className="w-full max-w-2xl"><div className="grid grid-cols-4 gap-px bg-border p-px">{["f₁", "× f₂", "× …", "× f₁₀₀"].map((value) => <div key={value} className="bg-background px-2 py-5 text-center font-mono text-sm font-bold">{value}</div>)}</div><p className="mt-4 border-l-2 border-primary pl-4 font-mono text-sm font-bold">.99¹⁰⁰ ≈ <span className="text-primary">.366</span></p></div>;
-}
-
 function State({ label, value, note }: { label: string; value: string; note: string }) {
-  return <div className="border border-border bg-background p-4 text-center"><p className="text-[10px] text-muted-foreground">{label}</p><p className="mt-2 font-mono text-sm font-black">{value}</p><p className="mt-2 text-[10px] text-muted-foreground">{note}</p></div>;
+  return (
+    <div className="min-w-0 rounded-md border border-border bg-background px-2 py-3 text-center text-sm">
+      <p className="text-muted-foreground">{label}</p>
+      <p className="my-1 font-mono text-base font-bold">{value}</p>
+      <p>{note}</p>
+    </div>
+  );
 }
 
-function Arrow() {
-  return <span aria-hidden="true" className="hidden self-center text-primary sm:block">→</span>;
+export default function LSTMFlowViz() {
+  return (
+    <LstmSceneShell
+      eyebrow="셀 한 자리의 계산"
+      title="셀에 1.375를 남기고 약 0.44를 내보낸다"
+      description="한 자리에서 이전 셀 값이 2였다고 하자(가정). 망각, 입력, 출력 게이트가 각각 어느 값에 곱해지는지 따라가 보자."
+      note="셀 상태를 게이트에 직접 연결하지 않는 현대 LSTM의 예다. 라이브러리마다 게이트의 순서와 편향을 저장하는 방식은 다를 수 있다."
+      ariaLabel="이전 셀 값 2에서 새 셀 값과 은닉 상태를 구하고 여러 시점 뒤에 남는 비율을 계산하는 과정"
+      scenes={SCENES}
+      render={(active) => {
+        if (active === 0) {
+          return (
+            <div className="mx-auto grid max-w-xl gap-3">
+              <State label="셀 상태" value="Cₜ₋₁ → Cₜ" note="이전 값 2의 일부에 새 값을 더한다." />
+              <State label="은닉 상태" value="Cₜ → hₜ" note="셀을 읽어 밖으로 내보낼 값을 만든다." />
+            </div>
+          );
+        }
+        if (active === 1) {
+          return (
+            <div className="mx-auto grid max-w-xl gap-2 text-center">
+              <State label="남는 몫" value="0.5 × 2 = 1" note="망각 게이트 × 이전 셀" />
+              <State label="더하는 몫" value="0.75 × 0.5 = 0.375" note="입력 게이트 × 후보" />
+              <p className="font-mono font-bold text-primary">Cₜ = 1 + 0.375 = 1.375</p>
+            </div>
+          );
+        }
+        if (active === 2) {
+          return (
+            <div className="mx-auto grid max-w-xl gap-2 text-center">
+              <State label="셀 읽기" value="tanh(1.375) ≈ 0.88" note="셀 값 Cₜ는 1.375" />
+              <p className="text-sm font-semibold text-primary">↓ 출력 게이트 0.5를 곱한다</p>
+              <State label="은닉 상태" value="0.5 × 0.88 ≈ 0.44" note="다음 계산에 hₜ를 넘긴다." />
+            </div>
+          );
+        }
+        return (
+          <div className="mx-auto grid max-w-xl gap-2 text-center">
+            <State label="시점마다 망각 게이트를 곱한다" value="f₁ × f₂ × … × f₁₀₀" note="이번에는 모두 0.99다." />
+            <p className="font-mono text-base font-bold text-primary">0.99¹⁰⁰ ≈ 0.366</p>
+          </div>
+        );
+      }}
+    />
+  );
 }

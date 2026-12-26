@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** LSTM 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림도 장면마다 같은 칸에 겹쳐 조작부가 움직이지 않습니다. */
+/** 여러 장면의 그림을 같은 칸에 겹쳐 재생 중에 조작부가 움직이지 않게 한다. */
 export default function SceneShell({
   eyebrow,
   title,

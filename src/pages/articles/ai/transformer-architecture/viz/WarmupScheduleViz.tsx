@@ -15,22 +15,22 @@ const SCENES = [
   {
     label: "증가 항",
     summary: "t · t_w^−1.5 → 상대값 t / 4000",
-    note: "Warmup(학습 초반 learning rate를 0 근처에서 서서히 올리는 구간) 항은 step에 비례해 곧게 올라갑니다. 혼자 두면 끝없이 커집니다.",
+    note: "Warmup(학습 초반 learning rate를 0 근처에서 서서히 올리는 구간) 항은 step에 비례해 곧게 올라가며, 혼자 두면 끝없이 커진다.",
   },
   {
     label: "감쇠 항",
     summary: "t^−0.5 → 상대값 √(4000 / t)",
-    note: "다른 항은 step 제곱근에 반비례합니다. 초반에는 매우 크고 갈수록 완만하게 작아집니다.",
+    note: "다른 항은 step 제곱근에 반비례해, 초반에는 매우 크고 갈수록 완만하게 작아진다.",
   },
   {
     label: "min이 둘 중 작은 쪽을 고름",
     summary: "t = 4000에서 두 항이 같음 → peak",
-    note: "4000 step 전에는 증가 항이 더 작아 그것이 선택되고, 4000 step 뒤에는 감쇠 항이 더 작아 그것이 선택됩니다. 두 항이 만나는 t_w가 곧 peak입니다.",
+    note: "4000 step 전에는 증가 항이 더 작아 그것이 선택되고, 4000 step 뒤에는 감쇠 항이 더 작아 그것이 선택된다. 두 항이 만나는 t_w가 곧 peak이다.",
   },
   {
     label: "Peak 뒤의 감쇠",
     summary: "t = 16,000 → peak의 0.5배",
-    note: "Step이 peak 지점의 4배가 되면 learning rate는 √(1/4) = 절반입니다. 앞의 d_model^−0.5는 이 곡선 전체를 위아래로 늘이거나 줄일 뿐 모양은 바꾸지 않습니다.",
+    note: "Step이 peak 지점의 4배가 되면 learning rate는 √(1/4) = 절반이다. 앞의 d_model^−0.5는 이 곡선 전체를 위아래로 늘이거나 줄일 뿐 모양은 바꾸지 않는다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function WarmupScheduleViz() {
   return (
     <SceneShell
       eyebrow="Learning rate 곡선"
-      title="두 후보 중 작은 값을 고르면 올라갔다 꺾이는 곡선이 됩니다"
-      description="원 논문의 t_warmup = 4000을 씁니다. 세로축은 peak를 1로 둔 상대값이고, 가로 40,000 step까지는 그림용 범위(가정)입니다."
+      title="두 후보 중 작은 값을 고르면 올라갔다 꺾이는 곡선이 된다"
+      description="원 논문의 t_warmup = 4000을 쓴다. 세로축은 peak를 1로 둔 상대값이고, 가로 40,000 step까지는 그림용 범위(가정)이다."
       ariaLabel="Warmup 증가 항과 역제곱근 감쇠 항, 그리고 둘 중 작은 값으로 만든 learning rate 곡선"
       scenes={SCENES}
       render={(active) => {

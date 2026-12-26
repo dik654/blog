@@ -1,6 +1,8 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
 import M from "@/components/ui/math";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import PiTradeoffViz from "./viz/PiTradeoffViz";
+import { ATTEMPTS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const methods = [
   {
@@ -36,6 +38,8 @@ export default function ExtensionAttempts() {
         PI와 NTK-aware scaling은 무엇을 늘릴지 다르게 선택했다
       </h2>
 
+      <ShortExplainer spec={ATTEMPTS_HEAD_SHORT} />
+
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           PI, NTK-aware scaling, YaRN은 모두 RoPE scaling이라 부르는 방법군에 속한다. 공통 목표는 checkpoint를 처음부터 다시 사전학습하지 않고 짧은 fine-tuning 이하의 비용으로 position
@@ -51,20 +55,20 @@ export default function ExtensionAttempts() {
 
       <ExplainedFormula
         question="목표 길이 L′의 모든 position을 원래 학습 범위 [0,L) 안에 넣으려면?"
-        idea={<>확장 배율 s=L′/L만큼 position index를 줄인 뒤 RoPE를 계산합니다. 가장 먼 상대 거리도 L 안으로 들어오지만 가까운 거리의 각도 차이까지 s배 촘촘해집니다.</>}
+        idea={<>확장 배율 s=L′/L만큼 position index를 줄인 뒤 RoPE를 계산한다. 가장 먼 상대 거리도 L 안으로 들어오지만 가까운 거리의 각도 차이까지 s배 촘촘해진다.</>}
         formula={String.raw`s=\frac{L'}{L},\qquad m'=\frac{m}{s}=m\frac{L}{L'}`}
         annotatedFormula={String.raw`s=\underbrace{\frac{L'}{L}}_{\text{확장 배율}},\qquad m'=\underbrace{\frac{m}{s}}_{\text{position을 s배 압축}}=m\frac{L}{L'}`}
         operations={[
-          { expression: String.raw`\frac{L'}{L}`, annotation: ["학습 길이 L=4096을 L′=32768로","늘리면 s=8입니다"] },
-          { expression: String.raw`\frac{m}{s}`, annotation: ["모든 position index를 s로 나눠","가장 먼 32767도 4096 안에 넣습니다","대가로 가까운 거리 각도 차도 1/8"] },
+          { expression: String.raw`\frac{L'}{L}`, annotation: ["학습 길이 L=4096을 L′=32768로","늘리면 s=8이다"] },
+          { expression: String.raw`\frac{m}{s}`, annotation: ["모든 position index를 s로 나눠","가장 먼 32767도 4096 안에 넣는다","대가로 가까운 거리 각도 차도 1/8"] },
         ]}
         terms={[
-          { symbol: "L", name: "original context", description: "checkpoint가 adaptation 전에 학습한 최대 sequence length입니다." },
-          { symbol: "L'", name: "target context", description: "확장하려는 최대 sequence length입니다." },
-          { symbol: "m'", name: "interpolated position", description: "RoPE에 실제로 전달하는 압축된 position index입니다." },
+          { symbol: "L", name: "original context", description: "checkpoint가 adaptation 전에 학습한 최대 sequence length." },
+          { symbol: "L'", name: "target context", description: "확장하려는 최대 sequence length." },
+          { symbol: "m'", name: "interpolated position", description: "RoPE에 실제로 전달하는 압축된 position index." },
         ]}
-        assumptions={["L′>L이고 s>1인 context extension 상황입니다."]}
-        interpretation="PI는 학습 범위 밖을 그대로 extrapolation하는 대신 새 위치를 익숙한 좌표 구간에 넣습니다. 대가로 모든 frequency의 local resolution도 같은 비율로 줄어듭니다."
+        assumptions={["L′>L이고 s>1인 context extension 상황이다."]}
+        interpretation="PI는 학습 범위 밖을 그대로 extrapolation하는 대신 새 위치를 익숙한 좌표 구간에 넣는다. 대가로 모든 frequency의 local resolution도 같은 비율로 줄어든다."
       />
 
       <PiTradeoffViz />
@@ -85,20 +89,20 @@ export default function ExtensionAttempts() {
 
       <ExplainedFormula
         question="고주파는 덜 바꾸고 저주파는 더 느리게 만드는 base scaling은 어떻게 생길까?"
-        idea={<>position 전체를 줄이지 않고 RoPE base를 키웁니다. i=0인 최고 frequency는 그대로이고, i가 커질수록 새 base의 영향이 강해져 저주파가 더 느려집니다.</>}
+        idea={<>position 전체를 줄이지 않고 RoPE base를 키운다. i=0인 최고 frequency는 그대로이고, i가 커질수록 새 base의 영향이 강해져 저주파가 더 느려진다.</>}
         formula={String.raw`b'=b\,s^{d/(d-2)},\qquad \theta_i'=(b')^{-2i/d}`}
         annotatedFormula={String.raw`b'=\underbrace{b\,s^{d/(d-2)}}_{\text{base를 약 s배로 키움}},\qquad \theta_i'=\underbrace{(b')^{-2i/d}}_{\text{i가 클수록 느린 회전}}`}
         operations={[
-          { expression: String.raw`b\,s^{d/(d-2)}`, annotation: ["d=128, b=10000, s=8이면","지수 128/126≈1.016이라 b′≈82,685","position 자체는 줄이지 않습니다"] },
-          { expression: String.raw`(b')^{-2i/d}`, annotation: ["i=0은 지수가 0이라 최고 주파수 그대로","i가 커질수록 커진 base의 영향으로","저주파가 더 느려집니다"] },
+          { expression: String.raw`b\,s^{d/(d-2)}`, annotation: ["d=128, b=10000, s=8이면","지수 128/126≈1.016이라 b′≈82,685","position 자체는 줄이지 않는다"] },
+          { expression: String.raw`(b')^{-2i/d}`, annotation: ["i=0은 지수가 0이라 최고 주파수 그대로","i가 커질수록 커진 base의 영향으로","저주파가 더 느려진다"] },
         ]}
         terms={[
-          { symbol: "b'", name: "scaled RoPE base", description: "목표 extension factor를 반영해 키운 frequency base입니다." },
-          { symbol: "d/(d-2)", name: "dimension correction", description: "가장 느린 rotary pair가 대략 목표 scale에 맞도록 쓰이는 지수입니다." },
-          { symbol: "\\theta_i'", name: "rescaled inverse frequency", description: "i가 클수록 원래 θi보다 더 크게 낮아집니다." },
+          { symbol: "b'", name: "scaled RoPE base", description: "목표 extension factor를 반영해 키운 frequency base." },
+          { symbol: "d/(d-2)", name: "dimension correction", description: "가장 느린 rotary pair가 대략 목표 scale에 맞도록 쓰이는 지수." },
+          { symbol: "\\theta_i'", name: "rescaled inverse frequency", description: "i가 클수록 원래 θi보다 더 크게 낮아진다." },
         ]}
-        assumptions={["정적 NTK-aware 식의 대표 표기입니다. dynamic NTK는 현재 sequence length를 반영해 effective factor를 갱신할 수 있습니다."]}
-        interpretation="PI처럼 모든 frequency를 똑같이 압축하지는 않지만, 최적 base를 간접적으로 정해야 하고 구현마다 static·dynamic convention을 확인해야 합니다."
+        assumptions={["정적 NTK-aware 식의 대표 표기다. dynamic NTK는 현재 sequence length를 반영해 effective factor를 갱신할 수 있다."]}
+        interpretation="PI처럼 모든 frequency를 똑같이 압축하지는 않지만, 최적 base를 간접적으로 정해야 하고 구현마다 static·dynamic convention을 확인해야 한다."
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">

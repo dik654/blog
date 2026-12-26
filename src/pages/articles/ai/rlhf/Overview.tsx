@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import FeedbackContractViz from "./viz/FeedbackContractViz";
+import { OVERVIEW_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function Overview() {
   return (
@@ -7,7 +9,7 @@ export default function Overview() {
       <h2 className="mb-6 text-2xl font-bold">
         핵심 아이디어: feedback의 모양이 학습 경로를 결정한다
       </h2>
-      <FeedbackContractViz />
+      <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="text-lg leading-8">
@@ -17,12 +19,12 @@ export default function Overview() {
         </p>
         <p className="leading-7">
           이 글에서 <strong>policy</strong>는 prompt와 지금까지 생성한 token을
-          조건으로 다음 token의 확률을 내는 language model을 뜻한다. SFT는 사람이
+          조건으로 다음 token의 확률을 내는 language model이다. SFT는 사람이
           작성하거나 선별한 정답 response의 token likelihood를 높이는 단계이고,
           preference optimization은 정답 하나를 모방하는 대신 여러 response의
           상대적 좋고 나쁨을 update에 사용한다. 따라서 RLHF·DPO 같은 약어를 보기
           전에 “어떤 feedback을 모았는가, 그 feedback을 어떤 loss로 바꾸는가,
-          학습 중 새 response를 생성하는가”라는 세 질문부터 잡아야 한다.
+          학습 중 새 response를 생성하는가”라는 세 질문부터 잡는 것이 순서다.
         </p>
         <p>
           <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noreferrer">InstructGPT</a>가
@@ -41,6 +43,8 @@ export default function Overview() {
           judge model과 constitution 자체의 신뢰도에 종속되는 이유다.
         </p>
       </div>
+
+      <FeedbackContractViz />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3>Feedback은 목표 그 자체가 아니라 관측 가능한 proxy다</h3>
@@ -65,9 +69,9 @@ export default function Overview() {
           핵심 기여는 새 loss 하나가 아니라 세 종류의 data를 잇는 pipeline이다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          논문은 labeler demonstration으로 SFT를 만들고 같은 prompt의 여러 output ranking으로 reward model을 학습한 뒤 그 proxy
-          reward와 KL penalty를 사용해 PPO policy를 갱신했습니다. 이 결과가 보고된 조건은 특정 model·labeler pool·evaluation입니다. 여기서
-          preference가 인간 가치 전체를 측정한다거나 PPO가 유일한 최적화 경로라는 결론까지 나오지는 않습니다.
+          논문은 labeler demonstration으로 SFT를 만들고, 같은 prompt의 여러 output ranking으로 reward model을 학습했다. 그다음 그 proxy
+          reward와 KL penalty를 써서 PPO로 policy를 갱신했다. 이 결과가 보고된 조건은 특정 model·labeler pool·evaluation이다. 여기서
+          preference가 인간 가치 전체를 측정한다거나 PPO가 유일한 최적화 경로라는 결론까지 나오지는 않는다.
         </p>
       </div>
 
@@ -80,9 +84,9 @@ export default function Overview() {
           RLAIF는 새 objective가 아니라 reward model label의 출처를 바꾼 변형이다
         </h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Lee et al.(2023)은 사람 preference label 대신 off-the-shelf LLM이 같은 pairwise 질문에 답하게 했습니다. 이렇게 학습한 reward
-          model도 사람 feedback 기준과 비슷한 win rate를 얻었다고 보고했습니다. 관측 조건은 논문이 실험한 model·prompt·태스크까지입니다. 그 밖으로 모든
-          judge model이 사람 labeler를 대체할 수 있다고 읽으면 어긋납니다.
+          Lee et al.(2023)은 사람 preference label 대신 off-the-shelf LLM이 같은 pairwise 질문에 답하게 했다. 이렇게 학습한 reward
+          model도 사람 feedback 기준과 비슷한 win rate를 얻었다고 보고했다. 관측 조건은 논문이 실험한 model·prompt·태스크까지다. 그 밖으로 모든
+          judge model이 사람 labeler를 대체할 수 있다고 읽으면 어긋난다.
         </p>
       </div>
     </section>

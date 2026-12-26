@@ -11,7 +11,7 @@ export default function PositionSignalViz() {
   return (
     <VizFrame
       eyebrow="Position design"
-      title="위치 방식은 공식 이름보다 attention 경로의 어디를 바꾸는지로 비교합니다"
+      title="위치 방식은 공식 이름보다 attention 경로의 어디를 바꾸는지로 비교한다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {methods.map(([name, location, effect]) => (

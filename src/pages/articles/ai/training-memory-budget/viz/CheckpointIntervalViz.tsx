@@ -12,19 +12,19 @@ const SCENES = [
     label: "간격 1",
     summary: "9/1 + 1 = 10칸",
     k: 1,
-    note: "모든 층의 입력 x₀~x₈을 기준점으로 남깁니다. 구간이 한 층이라 한 번에 복원할 값은 1개뿐이지만, 계속 보관할 기준점이 9개입니다. 입력 x₀까지 세므로 앞 절의 '출력 9개 저장'보다 한 칸 많은 근사식 값입니다.",
+    note: "각 층의 입력 x₀~x₈을 남기면 기준점이 9개다. 마지막 층의 출력 x₉ 1개를 복원하면 모두 10칸이 필요하다. 입력 x₀도 세므로 앞 절에서 출력 9개만 셌을 때보다 한 칸 많다.",
   },
   {
     label: "간격 3",
     summary: "9/3 + 3 = 6칸",
     k: 3,
-    note: "기준점 x₀·x₃·x₆ 3개를 보관하고, 마지막 구간을 복원할 때 x₇·x₈·x₉ 3개가 더 생깁니다. 두 장부가 같아지는 √9=3에서 합이 가장 작습니다.",
+    note: "기준점 x₀, x₃, x₆을 보관하고 마지막 구간에서 x₇, x₈, x₉를 복원한다. 간격이 √9=3이면 기준점과 복원한 값이 3개씩이라 합이 6칸으로 가장 작다.",
   },
   {
     label: "간격 9",
     summary: "9/9 + 9 = 10칸",
     k: 9,
-    note: "기준점은 입력 x₀ 하나뿐입니다. 대신 역방향 계산 직전에 x₁~x₉ 9개를 한꺼번에 복원해야 합니다. 간격을 넓히면 기준점은 줄지만 한 번에 복원할 값이 늘어납니다.",
+    note: "입력 x₀ 하나만 기준점으로 남기면 역방향 계산 직전에 x₁~x₉를 한꺼번에 복원해야 한다. 간격을 넓히면 기준점은 줄지만 한 번에 복원할 값이 9개로 늘어난다.",
   },
 ] as const;
 
@@ -42,7 +42,7 @@ const ROW_Y = 22;
 
 /** 곡선 영역 */
 const PX0 = 40;
-const PX1 = 340;
+const PX1 = 334;
 const PY0 = 216;
 const PY1 = 112;
 const Y_MAX = 10;
@@ -64,9 +64,9 @@ export default function CheckpointIntervalViz() {
   return (
     <SceneShell
       eyebrow="체크포인트 간격"
-      title="간격을 좁혀도 넓혀도 동시에 들고 있는 칸이 늘어납니다"
-      description="아홉 층 연쇄에서 마지막 구간을 복원하는 순간을 셉니다. 간격 k는 기준점 사이에 다시 실행할 층 수입니다. 칸 하나는 단순화한 층 출력 하나(128B)이고, 아래 곡선은 이 절의 근사식 S(k)≈9/k+k입니다."
-      note="각 층의 크기가 같고 연쇄 구조이며 층 출력 하나만 센다는 이 글의 교육용 근사입니다. 실제 최고치는 분기·attention 중간 텐서·프레임워크 내부 저장값에 따라 달라집니다."
+      title="왜 세 층씩 묶을 때 가장 적은 칸을 쓸까?"
+      description="아홉 층 중 마지막 구간을 복원할 때 입력 x₀부터 출력 x₉까지 몇 칸이 필요할까? 간격 k는 한 구간에서 다시 실행할 층 수다. 한 칸은 층 출력 하나와 같은 크기(128B)다. 곡선은 근사식 S(k)≈9/k+k를 그린 결과다."
+      note="크기가 같은 층을 일렬로 연결하고 층마다 출력 하나만 센 근삿값이다. 실제 최대 사용량을 구하려면 분기와 어텐션의 중간 텐서, 프레임워크가 저장한 값도 살펴야 한다."
       ariaLabel="체크포인트 간격 1, 3, 9에서 기준점 수와 복원 값 수, 그 합"
       scenes={SCENES}
       render={(active) => {
@@ -93,37 +93,37 @@ export default function CheckpointIntervalViz() {
                       strokeWidth={1}
                       strokeDasharray={state === "empty" ? "3 2" : undefined}
                     />
-                    <text x={x + CELL / 2} y={ROW_Y + 19} textAnchor="middle" fontSize={10} fontWeight={700} fill={state === "empty" ? EMPTY : INK}>
-                      x{index}
+                    <text x={x + CELL / 2} y={ROW_Y + 20} textAnchor="middle" fontSize={15} fontWeight={700} fill={state === "empty" ? EMPTY : INK}>
+                      x{"₀₁₂₃₄₅₆₇₈₉"[index]}
                     </text>
                   </g>
                 );
               })}
-              <text x={ROW_X} y={ROW_Y + CELL + 16} fontSize={11.5} fontWeight={700} fill={ANCHOR}>
+              <text x={ROW_X} y={ROW_Y + CELL + 16} fontSize={15} fontWeight={700} fill={ANCHOR}>
                 기준점 {anchors}개
               </text>
-              <text x={W - ROW_X} y={ROW_Y + CELL + 16} textAnchor="end" fontSize={11.5} fontWeight={700} fill={REPLAY}>
+              <text x={W - ROW_X} y={ROW_Y + CELL + 16} textAnchor="end" fontSize={15} fontWeight={700} fill={REPLAY}>
                 복원한 값 {k}개
               </text>
-              <text x={W / 2} y={ROW_Y + CELL + 32} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INK}>
+              <text x={W / 2} y={ROW_Y + CELL + 32} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK}>
                 동시에 {anchors + k}칸
               </text>
 
               <line x1={PX0} x2={PX1} y1={PY0} y2={PY0} stroke={EMPTY} strokeWidth={1} />
               <line x1={PX0} x2={PX0} y1={PY0} y2={PY1 - 4} stroke={EMPTY} strokeWidth={1} />
               {[0, 5, 10].map((v) => (
-                <text key={v} x={PX0 - 6} y={sy(v) + 3} textAnchor="end" fontSize={10.5} fill={INK}>
+                <text key={v} x={PX0 - 9} y={sy(v) + 3} textAnchor="end" fontSize={14} fill={INK}>
                   {v}
                 </text>
               ))}
-              <text x={PX0 + 14} y={PY1 - 8} fontSize={10.5} fill={INK}>
+              <text x={PX0 + 14} y={PY1 - 11} fontSize={14} fill={INK}>
                 칸 수 S(k)
               </text>
               <path d={CURVE} fill="none" stroke={LINE} strokeWidth={1.25} />
               {SCENES.map((scene, i) => (
                 <g key={scene.k}>
                   <circle cx={kx(scene.k)} cy={sy(slots(scene.k))} r={i === active ? 5 : 3} fill={i === active ? LINE : "#ffffff"} stroke={LINE} strokeWidth={1} />
-                  <text x={kx(scene.k)} y={PY0 + 14} textAnchor="middle" fontSize={10.5} fontWeight={i === active ? 700 : 400} fill={INK}>
+                  <text x={kx(scene.k)} y={PY0 + 19} textAnchor="middle" fontSize={14} fontWeight={i === active ? 700 : 400} fill={INK}>
                     k={scene.k}
                   </text>
                 </g>
@@ -132,7 +132,7 @@ export default function CheckpointIntervalViz() {
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span><span className="font-semibold" style={{ color: ANCHOR }}>■</span> 계속 보관하는 기준점</span>
               <span><span className="font-semibold" style={{ color: REPLAY }}>■</span> 마지막 구간에서 다시 만든 값</span>
-              <span>점선 칸: 지금은 없음</span>
+              <span>점선은 지금 비어 있는 칸이다.</span>
             </div>
           </div>
         );

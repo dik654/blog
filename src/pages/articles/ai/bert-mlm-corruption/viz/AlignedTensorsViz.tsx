@@ -2,9 +2,9 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #objective — model은 x̃ 전체를 읽지만 loss는 M 위치의 원래 token에만 붙는다.
- * 문장·token 분할·선택 위치는 예시입니다(가정). '고양이'가 random branch로 바뀌는 것은
- * #corruption의 TermBreakdown 예시를 따른 것이고, 바뀐 단어 '연필'은 가정입니다.
- * 보이려고 선택 위치를 3개로 늘렸으며 실제 선택 비율은 약 15%입니다.
+ * 문장·토큰 분할·선택 위치는 예시다(가정). '고양이'가 random 방식으로 바뀌는 것은
+ * #corruption의 TermBreakdown 예시를 따른 것이고, 바뀐 단어 '연필'은 가정이다.
+ * 보이려고 선택 위치를 3개로 늘렸으며 실제 선택 비율은 약 15%다.
  */
 type Col = {
   token: string;
@@ -27,28 +27,28 @@ const BRANCH_NAME = { random: "random", mask: "MASK", same: "그대로" } as con
 
 const SCENES = [
   {
-    label: "원래 sequence x",
-    summary: "target으로 보존",
-    note: "Corruption 전 token을 따로 보존합니다. 이 row가 나중에 맞혀야 할 정답 ID입니다. [CLS]·[SEP] 같은 special token과 [PAD]는 선택과 loss에서 빠집니다.",
+    label: "원래 시퀀스 x",
+    summary: "정답으로 보존",
+    note: "오염 전 토큰을 따로 보존한다. 이 줄이 나중에 맞혀야 할 정답 ID다. [CLS]·[SEP] 같은 특수 토큰과 [PAD]는 선택과 손실에서 빠진다.",
   },
   {
-    label: "Target 위치 M 선택",
+    label: "정답 위치 M 선택",
     summary: "고양이 · 창밖 · 본다",
-    note: "선택 가능한 위치 중 일부를 prediction 문제로 고릅니다. 그림에서는 보이려고 3곳을 골랐지만(가정) 실제 비율은 약 15%입니다.",
+    note: "선택 가능한 위치 중 일부를 예측 문제로 고른다. 그림에서는 보이려고 3곳을 골랐지만(가정) 실제 비율은 약 15%다.",
   },
   {
-    label: "Model이 보는 입력 x̃",
+    label: "모델이 보는 입력 x̃",
     summary: "연필 · [MASK] · 본다",
-    note: "선택된 위치만 바꿉니다. '고양이'는 random token으로, '창밖'은 [MASK]로 바뀌고, '본다'는 선택됐지만 그대로 보입니다. 나머지 위치는 원래 token입니다.",
+    note: "선택된 위치만 바꾼다. '고양이'는 random 토큰으로, '창밖'은 [MASK]로 바뀌고, '본다'는 선택됐지만 그대로 보인다. 나머지 위치는 원래 토큰이다.",
   },
   {
-    label: "Loss는 M 위치에만",
+    label: "손실은 M 위치에만",
     summary: "−log p(고양이|x̃) − log p(창밖|x̃) − log p(본다|x̃)",
-    note: "Model은 x̃ 전체를 읽고, 선택된 세 위치에서만 원래 token의 확률에 negative log를 씌워 더합니다. [MASK] 자리는 드러나지만, x̃의 '본다'는 선택 안 된 '가'와 똑같이 멀쩡해 보이고 '연필'도 평범한 단어라, 멀쩡해 보이는 token만으로는 어느 자리가 오염됐거나 문제인지 가릴 수 없습니다.",
+    note: "모델은 x̃ 전체를 읽고, 선택된 세 위치에서만 원래 토큰의 확률에 음의 로그(negative log)를 씌워 더한다. [MASK] 자리는 드러나지만, x̃의 '본다'는 선택 안 된 '가'와 똑같이 멀쩡해 보이고 '연필'도 평범한 단어라서, 멀쩡해 보이는 토큰만으로는 어느 자리가 오염됐거나 문제인지 가릴 수 없다.",
   },
 ] as const;
 
-const ROWS = ["x 원문", "M 선택", "x̃ 입력", "loss"] as const;
+const ROWS = ["x 원문", "M 선택", "x̃ 입력", "손실"] as const;
 
 function cell(row: number, col: Col, active: number) {
   if (row > active) return { text: "", tone: "empty" as const };
@@ -68,10 +68,10 @@ function cell(row: number, col: Col, active: number) {
 export default function AlignedTensorsViz() {
   return (
     <SceneShell
-      eyebrow="정렬된 세 row"
-      title="원문·오염 입력·loss 위치는 같은 칸에 줄을 맞춥니다"
-      description="열 하나가 token 위치 하나입니다. 문장, token 분할, 선택 위치, '연필'은 예시입니다(가정)."
-      ariaLabel="원래 token, 선택 위치, model 입력, loss 위치를 위치별로 정렬한 예시"
+      eyebrow="정렬된 세 줄"
+      title="원문·오염 입력·손실 위치는 같은 칸에 줄을 맞춘다"
+      description="열 하나가 토큰 위치 하나다. 문장, 토큰 분할, 선택 위치, '연필'은 예시다(가정)."
+      ariaLabel="원래 토큰, 선택 위치, 모델 입력, 손실 위치를 위치별로 정렬한 예시"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
@@ -115,7 +115,7 @@ export default function AlignedTensorsViz() {
             ))}
           </div>
           <p className="mt-3 text-[11px] text-muted-foreground sm:text-xs">
-            loss row의 단어는 그 위치에서 맞혀야 할 원래 token입니다. x̃의 칸 아래 작은 글씨는 branch 이름이며 model에게는 보이지 않습니다.
+            손실 줄의 단어는 그 위치에서 맞혀야 할 원래 토큰이다. x̃ 칸 아래 작은 글씨는 방식 이름이며 모델에게는 보이지 않는다.
           </p>
         </div>
       )}

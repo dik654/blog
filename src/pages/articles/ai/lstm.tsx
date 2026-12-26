@@ -11,8 +11,16 @@ export default function LSTMArticle() {
 
   return (
     <>
-      <RnnTrackLocator current="gates" question="반복 곱으로 약해지는 기억 경로를 gate가 어떻게 보존·기록·공개 경로로 나눌까요?" fixture="Cprev=2, f=.5, i=.75, g=.5, o=.5인 한 channel에서 C=1.375와 h≈.44를 계산하고 forget gate 누적이 gradient에 남는 범위를 확인합니다." parentHref="/cs/ai/bptt#bptt" parentLabel="시간축 Jacobian product가 학습 신호를 바꾸는 BPTT" secondaryHref="/cs/ai/rnn#overview" secondaryLabel="하나의 hidden state를 반복 갱신하는 vanilla RNN" />
       <Overview />
+      <RnnTrackLocator
+        current="gates"
+        question="이전 값에서 얼마를 남기고 새로 얼마를 더할까? 그중 얼마를 다음 계산에 내보낼까?"
+        fixture="한 자리에서 이전 셀 값이 2이고 f=0.5, i=0.75, g=0.5, o=0.5라면 C=1.375, h≈0.44가 된다. 망각 게이트를 여러 번 거친 기울기가 얼마나 남는지도 계산한다."
+        parentHref="/cs/ai/bptt#bptt"
+        parentLabel="시간을 거슬러 미분을 곱할 때 학습 신호가 달라지는 이유"
+        secondaryHref="/cs/ai/rnn#overview"
+        secondaryLabel="은닉 상태 하나를 갱신하는 기본 순환 신경망"
+      />
       <Gates onCodeRef={sidebar.open} />
       <CellState />
       <CodeSidebar

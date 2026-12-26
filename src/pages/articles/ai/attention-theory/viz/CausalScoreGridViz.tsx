@@ -16,28 +16,28 @@ const SCENES = [
     n: 4,
     mode: "dense" as Mode,
     summary: "4 × 4 = 16칸",
-    note: "행이 query, 열이 key인 score 행렬입니다. 한 layer 안에서 모든 칸을 동시에 계산할 수 있지만 칸 수는 n×n입니다.",
+    note: "행이 query, 열이 key인 score 행렬이다. 한 layer 안에서 모든 칸을 동시에 계산할 수 있지만 칸 수는 n×n이다.",
   },
   {
     label: "n = 4 · causal mask",
     n: 4,
     mode: "causal" as Mode,
     summary: "허용 10칸 · 차단 6칸",
-    note: "Causal language model은 각 query가 자기보다 뒤(미래) 위치를 읽지 못하게 mask합니다. 대각선 위쪽 6칸에 −∞를 더해 softmax weight를 0으로 만듭니다.",
+    note: "Causal language model은 각 query가 자기보다 뒤(미래) 위치를 읽지 못하게 mask한다. 대각선 위쪽 6칸에 −∞를 더하면 softmax weight가 0이 된다.",
   },
   {
     label: "decode · 5번째 token",
     n: 5,
     mode: "decode" as Mode,
     summary: "새로 계산하는 score 5칸",
-    note: "Autoregressive decode에서는 새 token의 query 한 행만 계산합니다. 과거 key/value는 KV cache에서 읽으므로 이 step의 score 칸 수는 sequence length에 비례하고, 대신 cache가 한 칸씩 쌓입니다.",
+    note: "Autoregressive decode에서는 새 token의 query 한 행만 계산한다. 과거 key/value는 KV cache에서 읽으므로 이 step의 score 칸 수는 sequence length에 비례하고, 그 대신 cache가 한 칸씩 쌓인다.",
   },
   {
     label: "n = 8 · causal mask",
     n: 8,
     mode: "causal" as Mode,
     summary: "8 × 8 = 64칸 · 16칸의 4배",
-    note: "n을 4에서 8로 두 배 늘리면 score 행렬 칸은 16에서 64로 네 배가 됩니다. Causal mask로 읽는 칸도 10에서 36으로 늘어납니다. 긴 문맥 모델이 sliding window·sparse·linear attention으로 이 비용을 줄이려는 이유입니다.",
+    note: "n을 4에서 8로 두 배 늘리면 score 행렬 칸은 16에서 64로 네 배가 되고, causal mask로 읽는 칸도 10에서 36으로 늘어난다. 긴 문맥 모델이 sliding window·sparse·linear attention으로 이 비용을 줄이려는 이유가 여기에 있다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function CausalScoreGridViz() {
   return (
     <SceneShell
       eyebrow="Score matrix"
-      title="Sequence가 길어지면 score 칸은 제곱으로, decode 한 step은 한 줄씩 늘어납니다"
-      description="칸 하나가 query 하나와 key 하나의 score입니다. 파란 칸은 계산해 softmax에 들어가는 칸, 빗금 칸은 causal mask로 막힌 칸입니다. n=4·5·8은 설명용입니다(가정)."
+      title="Sequence가 길어지면 score 칸은 제곱으로, decode 한 step은 한 줄씩 늘어난다"
+      description="칸 하나가 query 하나와 key 하나의 score다. 파란 칸은 계산해 softmax에 들어가는 칸이고, 빗금 칸은 causal mask로 막힌 칸이다. n=4·5·8은 설명용이다(가정)."
       ariaLabel="sequence length n에 따른 self-attention score 행렬, causal mask, decode 한 step 비교"
       scenes={SCENES}
       render={(active) => {

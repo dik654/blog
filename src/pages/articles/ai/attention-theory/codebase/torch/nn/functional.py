@@ -2,7 +2,7 @@
 # multi_head_attention_forward의 head 분할·SDPA·병합·output projection
 # (PyTorch v2.13.0). 원본은 encoder-decoder attention(k,v가 다른 tensor)과
 # static_k/static_v·bias_k/bias_v·attn_mask 여러 shape 분기가 있어, self-attention
-# 경로와 SDPA fastpath만 남기고 나머지는 생략했습니다.
+# 경로와 SDPA fastpath만 남기고 나머지는 생략했다.
 # 본문 대응: SelfAttention의 Q=XW_Q,K=XW_K,V=XW_V와
 # Q_h,K_h,V_h→Attention→Concat→MHA(X)=YW_O.
 
@@ -11,8 +11,8 @@ def _in_projection_packed(q, k, v, w, b=None):
     E = q.size(-1)
     if q is k and k is v:
         # article의 Q=XW_Q, K=XW_K, V=XW_V를 하나로 합친 형태 — 세 개의 별도
-        # 행렬 대신 [3E,E] 크기의 packed weight 하나로 한 번에 계산합니다
-        # (메모리 접근 효율을 위한 구현 선택이며 결과는 수학적으로 동일합니다).
+        # 행렬 대신 [3E,E] 크기의 packed weight 하나로 한 번에 계산한다
+        # (메모리 접근 효율을 위한 구현 선택이며 결과는 수학적으로 동일하다).
         proj = linear(q, w, b)
         proj = proj.unflatten(-1, (3, E)).unsqueeze(0).transpose(0, -2).squeeze(-2).contiguous()
         return proj[0], proj[1], proj[2]  # article의 Q, K, V

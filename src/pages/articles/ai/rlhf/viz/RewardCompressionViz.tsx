@@ -3,7 +3,7 @@ export default function RewardCompressionViz() {
     <figure data-viz="reward-compression" className="not-prose my-8 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6">
         <p className="text-sm font-bold">Pairwise judgment가 scalar reward가 되는 경로</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">Reward model은 품질의 모든 축을 보존하지 않고, 관측한 비교를 설명하는 한 숫자를 학습합니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">Reward model은 품질의 모든 축을 보존하지 않고, 관측한 비교를 설명하는 한 숫자를 학습한다.</p>
       </figcaption>
       <div className="grid items-stretch gap-4 p-4 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:p-6">
         <Block title="두 응답" body="같은 prompt에서 A와 B를 비교" />
@@ -12,7 +12,7 @@ export default function RewardCompressionViz() {
         <Arrow />
         <Block title="Policy reward" body="새 응답을 scalar로 평가" />
       </div>
-      <p className="border-t border-border/60 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-6">절대 score의 원점은 정해지지 않으며, labeler bias와 reward shortcut도 함께 압축될 수 있습니다.</p>
+      <p className="border-t border-border/60 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-6">절대 score의 원점은 정해지지 않는다. labeler bias와 reward shortcut도 함께 압축될 수 있다.</p>
     </figure>
   );
 }

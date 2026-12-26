@@ -18,30 +18,30 @@ const SCENES = [
     label: "분할 없음",
     summary: "GPU당 16,000B",
     split: [] as readonly PartKey[],
-    note: "같은 학습기를 네 장에 복제하면 GPU마다 16,000B 장부를 그대로 가질 수 있습니다. 그러면 네 장에 같은 장부가 네 벌 있습니다.",
+    note: "GPU 네 장에 같은 모델 상태를 복제하면 한 장마다 16,000B를 쓴다. 네 장을 합치면 같은 상태가 네 벌인 셈이다.",
   },
   {
     label: "ZeRO 1단계",
     summary: "2,000 + 2,000 + 12,000÷4 = 7,000B",
     split: ["adam"] as readonly PartKey[],
-    note: "Adam 상태 12,000B(FP32 원본·m·v 세 장부)만 네 곳에 나눕니다. GPU마다 3,000B씩 맡고, 가중치와 기울기는 여전히 전부 가집니다.",
+    note: "FP32 원본과 두 평균 m, v를 합친 Adam 상태 12,000B만 네 장에 나눈다. 한 장에 3,000B씩 맡기되 계산용 가중치와 기울기는 GPU마다 한 벌씩 남긴다.",
   },
   {
     label: "ZeRO 2단계",
     summary: "2,000 + 2,000÷4 + 12,000÷4 = 5,500B",
     split: ["gradient", "adam"] as readonly PartKey[],
-    note: "기울기도 나눕니다. 기울기 몫이 2,000B에서 500B로 줄어 GPU당 5,500B가 됩니다.",
+    note: "기울기도 네 장에 나누면 한 장에 남는 기울기는 2,000B에서 500B로 줄어든다. 나머지 두 항목과 합하면 GPU당 5,500B다.",
   },
   {
     label: "ZeRO 3단계",
     summary: "16,000 ÷ 4 = 4,000B",
     split: ["weight", "gradient", "adam"] as readonly PartKey[],
-    note: "가중치까지 모든 모델 상태를 나눕니다. GPU당 4,000B이고 네 장을 합치면 장부가 한 벌인 16,000B로 돌아옵니다.",
+    note: "계산용 가중치까지 나누면 한 장에는 모델 상태의 1/4인 4,000B가 남는다. 네 장을 합쳐야 16,000B 한 벌이 된다.",
   },
 ] as const;
 
 const W = 360;
-const COL_W = 54;
+const COL_W = 64;
 const COL_GAP = (W - 2 * 22 - GPUS * COL_W) / (GPUS - 1);
 const BASE_Y = 196;
 const TOP_Y = 36;
@@ -53,9 +53,9 @@ export default function ZeroShardingViz() {
   return (
     <SceneShell
       eyebrow="GPU 네 장의 모델 상태"
-      title="단계가 올라갈 때마다 Adam 상태, 기울기, 가중치 순으로 나눠 갖습니다"
-      description="자료 병렬은 같은 모델을 GPU마다 복제해 서로 다른 자료를 처리하는 방식이고, ZeRO는 그렇게 반복 저장된 모델 상태를 단계별로 나눠 갖게 합니다. 기둥 하나가 GPU 한 장이며, 회색 점선 테두리는 분할 전 16,000B 높이입니다."
-      note="1,000개 사례를 네 장에 균등하게 나눈 이상적인 장부입니다. 활성값, 통신 버퍼와 순간적인 모으기 공간은 넣지 않았습니다."
+      title="GPU 네 장에 모델 상태를 나누면 한 장에는 얼마나 남을까?"
+      description="데이터 병렬 학습에서는 GPU마다 같은 모델로 서로 다른 자료를 처리한다. ZeRO는 중복해서 저장하던 Adam 상태부터 나누고 이어서 기울기와 가중치까지 나눈다. 막대 하나가 GPU 한 장이고 회색 점선은 나누기 전의 16,000B를 나타낸다."
+      note="매개변수 1,000개의 모델 상태를 네 장에 고르게 나눴을 때의 계산이다. 활성값과 통신 버퍼, 흩어진 값을 잠시 모을 때 쓰는 공간은 포함하지 않았다."
       ariaLabel="ZeRO 단계별로 GPU 네 장이 각각 들고 있는 모델 상태"
       scenes={SCENES}
       render={(active) => {
@@ -92,17 +92,17 @@ export default function ZeroShardingViz() {
                             strokeDasharray={seg.isSplit ? "3 2" : undefined}
                           />
                           {h >= 14 && (
-                            <text x={x + COL_W / 2} y={y + h / 2 + 3.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#ffffff">
+                            <text x={x + COL_W / 2} y={y + h / 2 + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="#ffffff">
                               {seg.shown.toLocaleString("en-US")}
                             </text>
                           )}
                         </g>
                       );
                     })}
-                    <text x={x + COL_W / 2} y={BASE_Y - perGpu * SCALE - 6} textAnchor="middle" fontSize={12} fontWeight={700} fill={INK}>
+                    <text x={x + COL_W / 2} y={BASE_Y - perGpu * SCALE - 6} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK}>
                       {perGpu.toLocaleString("en-US")}B
                     </text>
-                    <text x={x + COL_W / 2} y={BASE_Y + 16} textAnchor="middle" fontSize={11.5} fill={INK}>
+                    <text x={x + COL_W / 2} y={BASE_Y + 20} textAnchor="middle" fontSize={14} fill={INK}>
                       GPU {gpu + 1}
                     </text>
                   </g>
@@ -111,12 +111,12 @@ export default function ZeroShardingViz() {
               <line x1={14} x2={W - 14} y1={BASE_Y} y2={BASE_Y} stroke={MUTED} strokeWidth={1} />
             </svg>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              {PARTS.map((part) => (
+              {segments.map((part) => (
                 <span key={part.key}>
-                  <span className="font-semibold" style={{ color: part.color }}>■</span> {part.name} {part.bytes.toLocaleString("en-US")}B
+                  <span className="font-semibold" style={{ color: part.color }}>■</span> {part.name} {part.shown.toLocaleString("en-US")}B
                 </span>
               ))}
-              <span>흰 점선 테두리: 네 GPU가 1/4씩 나눠 맡은 몫</span>
+              <span>흰 점선은 GPU마다 1/4씩 맡은 항목이다.</span>
             </div>
           </div>
         );

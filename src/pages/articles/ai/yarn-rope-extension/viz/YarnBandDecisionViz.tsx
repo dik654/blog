@@ -3,7 +3,7 @@ const bands = [
     range: "r < βslow",
     title: "긴 파장 · interpolation",
     rotations: "학습 구간에서 한 바퀴 미만",
-    action: "θ를 1/s로 낮춰 새 위치도 익숙한 각도 범위에 넣습니다.",
+    action: "θ를 1/s로 낮춰 새 위치도 익숙한 각도 범위에 넣는다.",
     bars: 2,
     tone: "bg-sky-500/70",
     border: "border-sky-500/25",
@@ -12,7 +12,7 @@ const bands = [
     range: "βslow ≤ r ≤ βfast",
     title: "전환 구간 · blend",
     rotations: "일부는 절대 위치, 일부는 상대 거리를 학습",
-    action: "원래 frequency와 보간 frequency를 ramp로 섞습니다.",
+    action: "원래 frequency와 보간 frequency를 ramp로 섞는다.",
     bars: 5,
     tone: "bg-violet-500/70",
     border: "border-violet-500/25",
@@ -21,7 +21,7 @@ const bands = [
     range: "r > βfast",
     title: "짧은 파장 · extrapolation",
     rotations: "학습 구간에서 여러 번 회전",
-    action: "근거리 위치 해상도를 지키도록 원래 θ를 보존합니다.",
+    action: "근거리 위치 해상도를 지키도록 원래 θ를 보존한다.",
     bars: 9,
     tone: "bg-fuchsia-500/70",
     border: "border-fuchsia-500/25",
@@ -38,9 +38,9 @@ export default function YarnBandDecisionViz() {
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
           Frequency-wise routing
         </p>
-        <p className="mt-1 font-semibold">같은 scaling factor를 모든 RoPE 차원에 적용하지 않습니다</p>
+        <p className="mt-1 font-semibold">같은 scaling factor를 모든 RoPE 차원에 적용하지 않는다</p>
         <p className="mt-1 text-sm leading-6 text-muted-foreground">
-          r=L/λ는 pretraining context 안에서 해당 차원이 몇 바퀴 회전했는지 나타냅니다.
+          r=L/λ는 pretraining context 안에서 해당 차원이 몇 바퀴 회전했는지 나타낸다.
         </p>
       </figcaption>
 

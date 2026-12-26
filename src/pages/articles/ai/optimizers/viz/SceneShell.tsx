@@ -10,8 +10,9 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림은 장면마다 render로 받아 같은 칸에 겹쳐 둡니다. */
+/** 장면별 그림을 같은 칸에 겹쳐 두고 높이를 유지한다. */
 export default function SceneShell({
+  playbackId,
   eyebrow,
   title,
   description,
@@ -20,6 +21,7 @@ export default function SceneShell({
   scenes: items,
   render,
 }: {
+  playbackId?: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -28,7 +30,7 @@ export default function SceneShell({
   scenes: readonly ShellScene[];
   render: (active: number) => ReactNode;
 }) {
-  const scenes = useAnimatedScenes(items.length, 4600);
+  const scenes = useAnimatedScenes(items.length, 4600, { playbackId });
   const labels = items.map((item) => item.label);
 
   return (

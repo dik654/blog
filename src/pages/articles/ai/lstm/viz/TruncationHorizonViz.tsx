@@ -6,9 +6,9 @@ import LstmSceneShell from "./LstmSceneShell";
  */
 const STEPS = 8;
 const BOUNDARY = 4;
-const W = 360;
-const H = 168;
-const LEFT = 22;
+const W = 288;
+const H = 189;
+const LEFT = 17;
 const GAP = (W - 2 * LEFT) / (STEPS - 1);
 const sx = (step: number) => LEFT + (step - 1) * GAP;
 const BOUNDARY_X = (sx(BOUNDARY) + sx(BOUNDARY + 1)) / 2;
@@ -16,18 +16,30 @@ const CELL_Y = 62;
 const GRAD_Y = 112;
 
 const SCENES = [
-  { label: "앞으로: state", summary: "1 → 8 끝까지 전달", note: "Forward에서는 cell state가 detach boundary를 지나 step 8까지 그대로 이어집니다. Step 1의 입력이 step 8의 state에 영향을 줄 수 있습니다." },
-  { label: "뒤로: gradient", summary: "8 → 5에서 멈춤", note: "Step 8의 loss에서 거꾸로 흐르는 gradient는 boundary에서 끊깁니다. Step 1–4의 계산은 이 loss로 학습되지 않습니다." },
-  { label: "두 horizon", summary: "memory 8 step ≠ credit 4 step", note: "그래서 state가 닿는 inference memory horizon과 gradient가 닿는 training credit-assignment horizon을 따로 봐야 합니다. 이 그림에서는 각각 8 step과 4 step입니다." },
+  {
+    label: "앞으로 가는 상태",
+    summary: "1 → 8",
+    note: "셀과 은닉 상태는 4번째 계산을 마친 뒤에도 다음 시점으로 넘어간다. 그래서 1번째 입력이 8번째 상태에도 영향을 줄 수 있다.",
+  },
+  {
+    label: "거꾸로 가는 기울기",
+    summary: "8 → 5에서 멈춤",
+    note: "8번째 손실에서 나온 기울기는 경계 앞에서 멈춘다. 이 손실에서 1~4번째 계산까지 거슬러 올라가 학습하는 경로가 끊겼기 때문이다.",
+  },
+  {
+    label: "두 범위",
+    summary: "상태 8개 시점 · 기울기 4개 시점",
+    note: "상태가 영향을 미칠 수 있는 범위는 1~8번째 시점이다. 8번째 손실로부터 직접 기울기를 받는 계산은 5~8번째뿐이다. 추론에서 상태를 넘기는 범위와 학습에서 기울기를 보내는 범위가 다르다.",
+  },
 ] as const;
 
 export default function TruncationHorizonViz() {
   return (
     <LstmSceneShell
-      eyebrow="Truncated BPTT"
-      title="State는 경계를 넘어가지만 gradient는 경계에서 멈춥니다"
-      description="원 하나가 한 timestep입니다. 8 step 길이와 4 step마다 자르는 경계는 그림을 위한 가정입니다. Detach boundary는 그 지점 이전으로 gradient를 보내지 않도록 계산 graph를 끊는 자리입니다."
-      ariaLabel="truncated BPTT에서 state 전달과 gradient 전달 범위 비교"
+      eyebrow="시간을 거스르는 역전파를 중간에 끊는 방법"
+      title="상태는 경계를 넘어가고 기울기는 멈춘다"
+      description="원 하나는 한 시점이다. 시점 8개를 4개씩 묶는다(가정). 빨간 선은 기울기가 앞쪽으로 넘어가지 않게 계산의 연결을 끊은 자리다."
+      ariaLabel="절단 역전파에서 8번째 손실의 기울기가 5번째 계산까지만 전달되는 과정"
       scenes={SCENES}
       render={(active) => {
         const showState = active !== 1;
@@ -39,11 +51,11 @@ export default function TruncationHorizonViz() {
               <marker id={`trunc-arrow-orange-${active}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706" /></marker>
             </defs>
             <line x1={BOUNDARY_X} x2={BOUNDARY_X} y1={20} y2={136} stroke="#dc2626" strokeWidth={1} strokeDasharray="4 3" />
-            <text x={BOUNDARY_X} y={14} textAnchor="middle" fontSize={11} fontWeight={700} fill="#dc2626">detach boundary (가정)</text>
+            <text x={BOUNDARY_X} y={15} textAnchor="middle" fontSize={14} fontWeight={700} fill="#dc2626">역전파 경계 (가정)</text>
             {Array.from({ length: STEPS - 1 }, (_, index) => {
               const from = index + 1;
               return (
-                <line key={`s-${from}`} x1={sx(from) + 10} x2={sx(from + 1) - 11} y1={CELL_Y} y2={CELL_Y} stroke="#2563eb" strokeWidth={1.25} markerEnd={`url(#trunc-arrow-blue-${active})`} opacity={showState ? 1 : 0.15} />
+                <line key={`s-${from}`} x1={sx(from) + 11} x2={sx(from + 1) - 12} y1={CELL_Y} y2={CELL_Y} stroke="#2563eb" strokeWidth={1.25} markerEnd={`url(#trunc-arrow-blue-${active})`} opacity={showState ? 1 : 0.15} />
               );
             })}
             {Array.from({ length: STEPS - 1 }, (_, index) => {
@@ -61,19 +73,19 @@ export default function TruncationHorizonViz() {
               const learned = step > BOUNDARY;
               return (
                 <g key={step}>
-                  <circle cx={sx(step)} cy={CELL_Y} r={9} fill={showGrad && learned ? "#fef3c7" : "#ffffff"} stroke={showGrad && learned ? "#d97706" : "#64748b"} strokeWidth={1} />
-                  <text x={sx(step)} y={CELL_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">{step}</text>
+                  <circle cx={sx(step)} cy={CELL_Y} r={10} fill={showGrad && learned ? "#fef3c7" : "#ffffff"} stroke={showGrad && learned ? "#d97706" : "#64748b"} strokeWidth={1} />
+                  <text x={sx(step)} y={CELL_Y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#334155">{step}</text>
                 </g>
               );
             })}
-            <text x={LEFT - 6} y={CELL_Y - 16} fontSize={11} fill="#2563eb">state →</text>
-            <text x={sx(STEPS) + 8} y={GRAD_Y - 10} textAnchor="end" fontSize={11} fill="#d97706">← gradient (step 8 loss)</text>
+            <text x={LEFT - 6} y={CELL_Y - 16} fontSize={14} fill="#2563eb">상태 →</text>
+            <text x={sx(STEPS) + 8} y={GRAD_Y - 10} textAnchor="end" fontSize={14} fill="#d97706">← 8번째 손실의 기울기</text>
             {active === 2 && (
               <g>
                 <line x1={sx(1)} x2={sx(STEPS)} y1={148} y2={148} stroke="#2563eb" strokeWidth={1} />
-                <text x={sx(1)} y={162} fontSize={11} fill="#2563eb">memory horizon 8 step</text>
+                <text x={sx(1)} y={173} fontSize={14} fill="#2563eb">상태 8개 시점</text>
                 <line x1={sx(BOUNDARY + 1)} x2={sx(STEPS)} y1={140} y2={140} stroke="#d97706" strokeWidth={1.25} />
-                <text x={sx(STEPS)} y={162} textAnchor="end" fontSize={11} fill="#d97706">credit horizon 4 step</text>
+                <text x={sx(STEPS)} y={173} textAnchor="end" fontSize={14} fill="#d97706">기울기 4개 시점</text>
               </g>
             )}
           </svg>

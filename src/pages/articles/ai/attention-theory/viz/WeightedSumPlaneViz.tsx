@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "score를 exp로",
     summary: "exp(log 2) : exp(0) = 2 : 1",
-    note: "Query 하나가 key 두 개와 비교해 score log 2와 0을 얻었습니다. Softmax는 먼저 exp로 양수를 만들어 2와 1이 됩니다.",
+    note: "Query 하나가 key 두 개와 비교해 score log 2와 0을 얻었다. Softmax는 먼저 exp로 양수를 만들어 2와 1을 얻는다.",
   },
   {
     label: "합으로 나눠 weight",
     summary: "2/3 + 1/3 = 1",
-    note: "같은 query row의 합 3으로 나누면 weight는 2/3과 1/3입니다. 둘 다 양수이고 합이 1입니다.",
+    note: "같은 query row의 합 3으로 나누면 weight는 2/3과 1/3이 된다. 둘 다 양수이고 합이 1이다.",
   },
   {
     label: "value를 weight만큼 줄이기",
     summary: "⅔·(3,0)=(2,0) · ⅓·(0,6)=(0,2)",
-    note: "평면의 화살표가 value입니다. v₁=(3,0)은 2/3배로 (2,0), v₂=(0,6)은 1/3배로 (0,2)가 됩니다.",
+    note: "평면의 화살표가 value다. v₁=(3,0)은 2/3배로 줄어 (2,0)이 되고, v₂=(0,6)은 1/3배로 줄어 (0,2)가 된다.",
   },
   {
     label: "더해서 context",
     summary: "c = (2,0) + (0,2) = (2,2)",
-    note: "줄인 두 화살표를 이어 붙이면 context c=(2,2)입니다. 회색 점 (3,0)은 큰 slot 하나만 고르는 hard lookup이었다면 읽었을 값으로, 이때는 v₂가 하나도 남지 않습니다.",
+    note: "줄인 두 화살표를 이어 붙이면 context c=(2,2)다. 회색 점 (3,0)은 큰 slot 하나만 고르는 hard lookup이었다면 읽었을 값이며, 그 경우에는 v₂가 하나도 남지 않는다.",
   },
 ] as const;
 
@@ -73,7 +73,7 @@ function WeightBars({ active }: { active: number }) {
         </div>
       ))}
       <p className="text-[11px] leading-5 text-muted-foreground">
-        {active === 0 ? "막대 길이 = exp(score). 아직 합이 1이 아닙니다." : "막대 길이 = weight. 합 3으로 나눴으므로 두 막대를 이으면 전체 1입니다."}
+        {active === 0 ? "막대 길이 = exp(score). 아직 합이 1이 아니다." : "막대 길이 = weight. 합 3으로 나눴으니 두 막대를 이으면 전체 1이다."}
       </p>
     </div>
   );
@@ -84,7 +84,7 @@ export default function WeightedSumPlaneViz() {
     <SceneShell
       eyebrow="Softmax read"
       title="두 value를 2:1로 섞으면 context가 평면의 어디에 놓이는가"
-      description="아래 식의 예를 그대로 그립니다. 파란색은 slot 1, 주황색은 slot 2이며, 평면의 화살표는 각 slot의 value vector입니다."
+      description="아래 식의 예를 그대로 그렸다. 파란색은 slot 1, 주황색은 slot 2이고, 평면의 화살표는 각 slot의 value vector다."
       ariaLabel="score log 2와 0에서 weight 2/3, 1/3을 거쳐 context (2,2)를 만드는 과정"
       scenes={SCENES}
       render={(active) => (

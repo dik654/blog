@@ -28,7 +28,7 @@ const SCENES: readonly {
   {
     label: "방향 장부, 한 번 갱신",
     summary: "신호 0.1 + 0의 몫 0.9 = 1",
-    note: "빈 장부를 0으로 시작하면 새 신호는 0.1만 들어갑니다. 나머지 0.9는 처음 채워 둔 0의 몫입니다.",
+    note: "장부를 0으로 채우고 처음 갱신하면 새 기울기가 차지하는 몫은 0.1뿐이다. 나머지 0.9는 처음에 적어 둔 0의 몫이다.",
     ledger: "방향 장부",
     whole: { first: 0.1, second: 0, firstText: "0.1", secondText: "아직 없음", emptyText: "0.9" },
     corrected: null,
@@ -36,7 +36,7 @@ const SCENES: readonly {
   {
     label: "방향 장부, 두 번 갱신",
     summary: "0.09 + 0.1 + 0.81 = 1",
-    note: "첫 신호의 0.1은 0.9배가 되어 0.09로 남고 둘째 신호 0.1이 들어옵니다. 실제 신호가 차지한 비중은 합해서 0.19이고, 0의 몫은 0.81로 줄었습니다.",
+    note: "첫 기울기의 비중 0.1은 0.9배로 줄어 0.09가 된다. 여기에 둘째 기울기의 비중 0.1을 더하면 실제 기울기의 비중은 0.19다. 처음에 적은 0의 몫은 0.81로 줄었다.",
     ledger: "방향 장부",
     whole: { first: 0.09, second: 0.1, firstText: "0.09", secondText: "0.1", emptyText: "0.81" },
     corrected: null,
@@ -44,15 +44,15 @@ const SCENES: readonly {
   {
     label: "0.19로 나눠 신호 부분만 1로",
     summary: "−0.02 ÷ 0.19 ≈ −0.105263",
-    note: "0의 몫을 빼고 신호 부분을 전체 1로 늘립니다. 첫 신호와 둘째 신호는 0.09 대 0.1의 관계를 유지하므로 최근 신호에 더 주는 비중은 그대로입니다.",
+    note: "0의 몫을 빼고 실제 기울기의 비중만 합해서 1이 되도록 늘린다. 두 기울기의 비율은 0.09 대 0.1로 같아 최근 기울기의 비중이 여전히 더 크다.",
     ledger: "방향 장부",
     whole: { first: 0.09, second: 0.1, firstText: "0.09", secondText: "0.1", emptyText: "0.81" },
     corrected: { first: 0.09 / 0.19, second: 0.1 / 0.19, firstText: "약 0.474", secondText: "약 0.526" },
   },
   {
-    label: "제곱 장부는 따로 셉니다",
+    label: "제곱 장부의 비중",
     summary: "0.007996 ÷ 0.001999 = 4",
-    note: "남기는 비율이 0.999라 신호 비중은 0.001999뿐이고, 위 막대에서는 왼쪽 끝의 가는 선(실제 폭보다 굵게 그림)으로만 보입니다. 비율이 달라 방향 장부의 0.19를 같이 쓸 수 없습니다.",
+    note: "이전 값을 0.999배 남겨 두 기울기의 비중은 0.001999밖에 안 된다. 위 막대 왼쪽의 가는 선은 실제 비중보다 굵게 그렸다. 남기는 비율이 달라 방향 장부의 0.19를 그대로 쓸 수 없다.",
     ledger: "제곱 장부",
     whole: { first: 0.000999, second: 0.001, firstText: "0.000999", secondText: "0.001", emptyText: "0.998001" },
     corrected: { first: 0.000999 / 0.001999, second: 0.001 / 0.001999, firstText: "약 0.4997", secondText: "약 0.5003" },
@@ -85,8 +85,8 @@ export default function WeightShareViz() {
   return (
     <SceneShell
       eyebrow="초기 비중"
-      title="장부 전체 1 가운데 실제 신호가 차지한 몫만 다시 1로 늘립니다"
-      description="막대 전체가 장부의 비중 1입니다. 남기는 비율 0.9와 0.999는 이 글에서 정한 가정입니다."
+      title="처음 적은 0을 빼고 실제 기울기의 몫만 1로 맞춘다"
+      description="막대 전체가 1이다. 이전 값을 남기는 비율은 방향 장부에서 0.9, 제곱 장부에서 0.999다(가정)."
       ariaLabel="두 번 갱신한 장부에서 첫 신호, 둘째 신호, 초기값 0이 차지하는 비중과 보정"
       scenes={SCENES}
       render={(active) => {
@@ -107,7 +107,7 @@ export default function WeightShareViz() {
               {corrected ? (
                 <Bar first={corrected.first} second={corrected.second} showEmpty={false} />
               ) : (
-                <div className="flex h-7 items-center justify-center rounded-sm border border-dashed border-border text-xs text-muted-foreground">아직 나누지 않았습니다</div>
+                <div className="flex h-7 items-center justify-center rounded-sm border border-dashed border-border text-xs text-muted-foreground">보정 전</div>
               )}
               <div className="grid grid-cols-3 gap-2">
                 <Key color={FIRST} label="첫 신호" value={corrected ? corrected.firstText : "−"} />

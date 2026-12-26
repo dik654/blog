@@ -6762,32 +6762,32 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "grammar-constrained-generation": {
-    title: "Formal language 기초 글이 소유하는 범위",
+    title: "형식 언어와 생성 규칙",
     owns: [
-      "Symbol·alphabet·string·language의 최소 정의",
-      "Terminal·nonterminal·production derivation의 출발점",
-      "Grammar-constrained decoding·constrained sampling이라는 기법 이름",
-      "Structured decoding을 regex·CFG·JSON schema로 나누는 형식 축",
-      "XGrammar라는 constrained decoding 엔진 이름과 context-independent token 분류·stack 재사용",
+      "기호에서 알파벳과 문자열, 언어로 이어지는 관계",
+      "생성 규칙으로 비단말 기호를 바꿔 단말 기호만 남기는 과정",
+      "문법에 따라 후보를 거르는 디코딩과 표집",
+      "정규 표현식과 문맥 자유 문법, JSON 스키마가 표현하는 조건",
+      "XGrammar가 스택의 맨 위만 보고 판단할 수 있는 토큰을 분류하고 스택을 재사용하는 법",
     ],
     reuses: [
       {
-        label: "Grammar-tokenizer compilation·token mask",
+        label: "토크나이저와 문법을 함께 컴파일해 토큰 마스크를 만드는 법",
         href: "/cs/ai/grammar-tokenizer-decoding#tokenizer-compilation",
       },
       {
-        label: "CFG recursion·finite automaton 메모리 한계",
+        label: "문맥 자유 문법의 재귀와 유한 오토마톤의 기억 한계",
         href: "/cs/ai/cfg-pushdown-automata",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "이 글은 formal language의 보편 정의만 소유하고 parser 구현 주장은 뒤 글로 넘긴다.",
+        rule: "형식 언어의 일반적인 정의를 설명한다. 구문 분석기의 구현은 뒤에서 다룬다.",
       },
       {
         kind: "primary-source",
-        rule: "XGrammar claim은 논문이 보고한 tokenizer·model·benchmark 조건 범위로만 주장한다.",
+        rule: "XGrammar 측정치는 논문에 명시된 토크나이저와 모델, 평가 조건에서 해석한다.",
       },
     ],
   },
@@ -6839,50 +6839,50 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "grammar-tokenizer-decoding": {
-    title: "Grammar token mask 글이 소유하는 범위",
+    title: "토큰 마스크로 후보를 가리는 방법",
     owns: [
-      "Grammar와 tokenizer vocabulary의 compilation",
-      "Allowed-token bitmask와 logit masking",
-      "Matcher accept·EOS·dead-end 경계",
+      "문법과 토크나이저의 어휘 목록을 함께 컴파일하는 방법",
+      "허용한 토큰을 비트마스크로 표시하고 로짓에 적용하는 방법",
+      "선택한 토큰을 받아들이는 시점과 종료 토큰, 빈 허용 집합의 처리",
     ],
     reuses: [
       {
-        label: "Formal language 기초",
+        label: "형식 언어의 기초",
         href: "/cs/ai/grammar-constrained-generation",
       },
-      { label: "CFG와 PDA", href: "/cs/ai/cfg-pushdown-automata" },
+      { label: "문맥 자유 문법과 푸시다운 오토마타", href: "/cs/ai/cfg-pushdown-automata" },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "XGrammar의 compile·matcher·mask workflow는 공식 문서 범위로만 주장한다.",
+        rule: "XGrammar에서 문법을 컴파일하고 검사기가 마스크를 만드는 과정은 공식 문서로 확인한 범위에서 설명한다.",
       },
     ],
   },
   "structured-generation-serving": {
-    title: "Structured generation serving 글이 소유하는 범위",
+    title: "구조화 생성 요청을 처리하는 법",
     owns: [
-      "Dynamic schema compile cache identity",
-      "Sequence별 matcher state lifetime",
-      "Syntax-valid와 semantic execution policy 경계",
-      "매 token mask 계산 overhead와 사전 compile로 줄이는 방법",
-      "Structured generation runtime이 vLLM·SGLang batching loop에 통합되는 지점",
+      "스키마가 바뀔 때 컴파일 결과를 재사용할 조건",
+      "각 출력의 검사 상태를 만들고 지우는 시점",
+      "형식 검사 뒤에 값과 실행 권한을 따로 확인하는 이유",
+      "매번 토큰 마스크를 계산하는 비용과 미리 컴파일해 줄일 수 있는 부분",
+      "vLLM과 SGLang에서 요청을 묶어 처리할 때 문법을 검사하는 시점",
     ],
     reuses: [
       {
-        label: "Grammar token masking",
+        label: "토큰 후보를 거르는 마스크",
         href: "/cs/ai/grammar-tokenizer-decoding",
       },
-      { label: "Code Mode program 실행", href: "/cs/ai/agent-code-mode" },
+      { label: "코드 모드에서 프로그램 실행하기", href: "/cs/ai/agent-code-mode" },
       {
-        label: "Grammar-tokenizer compilation·token mask",
+        label: "문법과 어휘표를 함께 컴파일하는 법",
         href: "/cs/ai/grammar-tokenizer-decoding#tokenizer-compilation",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Dynamic schema·cache 성능 주장은 XGrammar 2의 engine·model·workload 범위와 함께 표시한다.",
+        rule: "동적 스키마와 캐시의 성능 수치는 XGrammar 2에서 시험한 엔진과 모델, 작업 조건을 함께 밝힌다.",
       },
     ],
   },

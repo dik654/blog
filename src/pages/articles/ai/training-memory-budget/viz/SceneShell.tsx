@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받습니다. */
+/** 장면마다 바뀌는 그림은 render로 받고 제목과 재생 조작부는 같은 자리에 둔다. */
 export default function SceneShell({
   eyebrow,
   title,
@@ -45,9 +45,9 @@ export default function SceneShell({
         <StableSceneStack
           active={scenes.active}
           scenes={items.map((item) => (
-            <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <div key={item.label} className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h4 className="text-base font-bold">{item.label}</h4>
-              <span className="font-mono text-sm font-bold text-primary">{item.summary}</span>
+              <span className="min-w-0 break-words font-mono text-sm font-bold leading-6 text-primary">{item.summary}</span>
             </div>
           ))}
         />
@@ -56,7 +56,7 @@ export default function SceneShell({
           active={scenes.active}
           className="mt-4"
           scenes={items.map((item) => (
-            <p key={item.label} className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
+            <p key={item.label} className="min-w-0 break-keep border-l border-primary/50 pl-3 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]">
               {item.note}
             </p>
           ))}

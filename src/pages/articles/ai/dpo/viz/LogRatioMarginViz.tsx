@@ -18,24 +18,24 @@ const loss = (z: number) => Math.log(1 + Math.exp(-z));
 
 const SCENES = [
   {
-    label: "네 log-prob을 읽습니다",
+    label: "네 log-prob을 읽는다",
     summary: "이 예(가정): rejected가 더 높음",
-    note: "Reference와 policy가 같은 prompt의 두 응답 전체에 준 log-prob입니다(가정한 값). 이 예에서는 두 model 모두 rejected에 더 높은 값을 줍니다. DPO가 비교하는 것은 이 절대값이 아닙니다.",
+    note: "Reference와 policy가 같은 prompt의 두 응답 전체에 준 log-prob이다(가정한 값). 이 예에서는 두 model 모두 rejected에 더 높은 값을 준다. DPO가 비교하는 것은 이 절대값이 아니다.",
   },
   {
     label: "Reference 대비 이동량",
     summary: "r⁺ = +1.5 · r⁻ = −1.0",
-    note: "log(πθ/πref)는 두 log-prob의 차이며, chosen 쪽 값을 r⁺, rejected 쪽 값을 r⁻라 부릅니다. chosen은 −42.0에서 −40.5로 1.5 올랐고, rejected는 −38.0에서 −39.0으로 1.0 내려갔습니다.",
+    note: "log(πθ/πref)는 두 log-prob의 차이며, chosen 쪽 값을 r⁺, rejected 쪽 값을 r⁻라 부른다. chosen은 −42.0에서 −40.5로 1.5 올랐고, rejected는 −38.0에서 −39.0으로 1.0 내려갔다.",
   },
   {
     label: "Chosen − rejected margin",
     summary: "Δ = 1.5 − (−1.0) = 2.5",
-    note: "rejected의 절대 log-prob이 여전히 chosen보다 높아도 Δ는 양수입니다.",
+    note: "rejected의 절대 log-prob이 여전히 chosen보다 높아도 Δ는 양수이다.",
   },
   {
-    label: "Margin이 loss가 됩니다",
+    label: "Margin이 loss가 된다",
     summary: "β = 0.5(가정) → loss ≈ 0.25",
-    note: "민감도 계수 β를 곱한 margin에 −log σ(σ는 0~1 확률로 바꾸는 sigmoid)를 씌웁니다. βΔ = 1.25이면 약 0.25, Δ = 0이면 약 0.69, 뒤집힌 Δ = −2.5라면 약 1.50입니다.",
+    note: "민감도 계수 β를 곱한 margin에 −log σ(σ는 0~1 확률로 바꾸는 sigmoid)를 씌운다. βΔ = 1.25이면 약 0.25, Δ = 0이면 약 0.69, 뒤집힌 Δ = −2.5라면 약 1.50이다.",
   },
 ] as const;
 
@@ -157,7 +157,7 @@ export default function LogRatioMarginViz() {
     <SceneShell
       eyebrow="한 pair의 계산"
       title="네 log-prob이 하나의 margin과 loss가 되는 순서"
-      description="log-prob은 model이 응답 전체에 주는 확률의 log이며 오른쪽일수록 높습니다. 빈 원은 고정된 reference πref, 채운 원은 학습 중인 policy πθ입니다. 숫자와 β는 모두 설명용 가정입니다."
+      description="log-prob은 model이 응답 전체에 주는 확률의 log이며 오른쪽일수록 높다. 빈 원은 고정된 reference πref, 채운 원은 학습 중인 policy πθ이다. 숫자와 β는 모두 설명용 가정이다."
       ariaLabel="chosen과 rejected의 reference·policy log-prob에서 log-ratio, margin, DPO loss를 계산하는 네 장면"
       scenes={SCENES}
       render={(active) => (

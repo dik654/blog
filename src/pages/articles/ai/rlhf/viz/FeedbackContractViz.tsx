@@ -10,7 +10,7 @@ export default function FeedbackContractViz() {
     <figure data-viz="feedback-contract" className="not-prose my-8 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6">
         <p className="text-sm font-bold">같은 ‘feedback’도 학습 example의 모양이 다르다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">방법 이름보다 현재 수집할 수 있는 signal의 단위를 먼저 확인합니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">방법 이름보다 지금 수집할 수 있는 signal의 단위를 먼저 확인한다.</p>
       </figcaption>
       <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6">
         {signals.map(([name, schema, use]) => (

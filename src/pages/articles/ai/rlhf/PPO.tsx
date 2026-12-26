@@ -1,8 +1,10 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import OnlineOfflineViz from "./viz/OnlineOfflineViz";
 import KlTradeoffViz from "./viz/KlTradeoffViz";
 import PpoClipViz from "./viz/PpoClipViz";
 import GaeWeightViz from "./viz/GaeWeightViz";
+import { PPO_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function PPO() {
   return (
@@ -10,6 +12,8 @@ export default function PPO() {
       <h2 className="mb-6 text-2xl font-bold">
         PPO-RLHF는 online response에서 constrained policy update를 반복한다
       </h2>
+
+      <ShortExplainer spec={PPO_HEAD_SHORT} />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
@@ -26,7 +30,7 @@ export default function PPO() {
 
       <ExplainedFormula
         question="Reward를 높이면서 SFT policy에서 무제한으로 멀어지는 것을 어떻게 제어할까?"
-        idea={<>Reward maximization에 reference policy와의 KL cost를 함께 두면, reward가 충분히 좋아질 때만 기존 token distribution을 바꾸게 됩니다. β는 reward 한 단위와 policy drift 한 단위의 환율입니다.</>}
+        idea={<>Reward maximization에 reference policy와의 KL cost를 함께 두면, reward가 충분히 좋아질 때만 기존 token distribution을 바꾸게 된다. β는 reward 한 단위와 policy drift 한 단위의 환율이다.</>}
         formula={String.raw`\begin{aligned}\ell_{KL}(x,y)&=\log\frac{\pi_\theta(y\mid x)}{\pi_{ref}(y\mid x)}\\R_{KL}(x,y)&=r_\phi(x,y)-\beta\ell_{KL}(x,y)\\J(\theta)&=\mathbb E_{x\sim\mathcal D,\,y\sim\pi_\theta}[R_{KL}(x,y)]\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}
 \ell_{KL}
@@ -44,20 +48,20 @@ J(\theta)
           { expression: String.raw`y\sim\pi_\theta`, annotation: ["과거 고정 data가 아니라", "현재 policy support를 online 평가"] },
         ]}
         terms={[
-          { symbol: String.raw`\pi_\theta`, name: "policy", description: "응답을 sample하며 update되는 language model입니다." },
-          { symbol: String.raw`\pi_{ref}`, name: "reference policy", description: "보통 SFT checkpoint를 고정해 drift의 기준으로 사용합니다." },
-          { symbol: "r_\\phi", name: "reward model", description: "Preference data에서 학습한 sequence-level proxy score입니다." },
-          { symbol: String.raw`\beta`, name: "KL coefficient", description: "높을수록 reference 근처의 보수적인 update를 선호합니다." },
+          { symbol: String.raw`\pi_\theta`, name: "policy", description: "응답을 sample하며 update되는 language model이다." },
+          { symbol: String.raw`\pi_{ref}`, name: "reference policy", description: "보통 SFT checkpoint를 고정해 drift의 기준으로 쓴다." },
+          { symbol: "r_\\phi", name: "reward model", description: "Preference data에서 학습한 sequence-level proxy score다." },
+          { symbol: String.raw`\beta`, name: "KL coefficient", description: "높을수록 reference 근처의 보수적인 update를 선호한다." },
         ]}
-        assumptions={["기대값의 응답 y는 현재 policy에서 sample하므로 objective가 online distribution을 따릅니다.", "표시한 log-ratio는 sequence 합으로 구현할 수 있으며 실제 system은 token-level KL shaping을 사용하기도 합니다."]}
-        interpretation="KL은 reward hacking을 판별하는 detector가 아니라 policy drift의 비용입니다. 잘못된 reward를 reference 근처에서 최적화하는 shortcut까지 자동으로 막아 주지는 않습니다."
+        assumptions={["기대값의 응답 y는 현재 policy에서 sample하므로 objective가 online distribution을 따른다.", "표시한 log-ratio는 sequence 합으로 구현할 수 있으며, 실제 system은 token-level KL shaping을 쓰기도 한다."]}
+        interpretation="KL은 reward hacking을 판별하는 detector가 아니라 policy drift의 비용이다. 잘못된 reward를 reference 근처에서 최적화하는 shortcut까지 자동으로 막아 주지는 않는다."
       />
 
       <PpoClipViz />
 
       <ExplainedFormula
         question="같은 rollout batch를 여러 epoch 학습할 때 policy가 한 번에 너무 크게 바뀌는 것을 어떻게 제한할까?"
-        idea={<>PPO는 새 policy와 rollout을 만든 old policy의 token probability ratio를 사용합니다. Advantage 방향의 update는 허용하되 ratio가 1±ε 밖으로 나가면 surrogate benefit을 잘라, 한 batch에서 더 밀어붙일 유인을 줄입니다.</>}
+        idea={<>PPO는 새 policy와 rollout을 만든 old policy의 token probability ratio를 쓴다. Advantage 방향의 update는 허용하되 ratio가 1±ε 밖으로 나가면 surrogate benefit을 잘라, 한 batch에서 더 밀어붙일 유인을 줄인다.</>}
         formula={String.raw`\begin{aligned}\rho_t&=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{old}(a_t\mid s_t)}\\u_t&=\rho_t\hat A_t\\c_t&=\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\\L^{CLIP}(\theta)&=\mathbb E_t[\min(u_t,c_t)]\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}
 \rho_t
@@ -76,20 +80,20 @@ L^{CLIP}
           { expression: String.raw`\min(u_t,c_t)`, annotation: ["원래 항과 제한 항 중", "보수적인 objective를 선택"] },
         ]}
         terms={[
-          { symbol: "s_t,a_t", name: "state·action", description: "LLM에서는 prompt와 prefix가 state, 다음 token이 action입니다." },
-          { symbol: String.raw`\pi_{old}`, name: "behavior policy", description: "현재 rollout batch를 생성한 update 이전 policy입니다." },
-          { symbol: String.raw`\hat A_t`, name: "advantage estimate", description: "선택한 token이 baseline보다 얼마나 나았는지 추정합니다." },
-          { symbol: String.raw`\epsilon`, name: "clip range", description: "Probability-ratio surrogate의 허용 폭입니다." },
+          { symbol: "s_t,a_t", name: "state·action", description: "LLM에서는 prompt와 prefix가 state, 다음 token이 action이다." },
+          { symbol: String.raw`\pi_{old}`, name: "behavior policy", description: "현재 rollout batch를 생성한, update 이전의 policy다." },
+          { symbol: String.raw`\hat A_t`, name: "advantage estimate", description: "선택한 token이 baseline보다 얼마나 나았는지 추정한 값이다." },
+          { symbol: String.raw`\epsilon`, name: "clip range", description: "Probability-ratio surrogate의 허용 폭이다." },
         ]}
-        assumptions={["Clipping은 objective의 일부이며 모든 parameter-space 변화에 대한 엄밀한 trust region은 아닙니다.", "Sequence 끝에서만 나오는 reward를 token별 advantage로 바꾸는 계산은 아래 GAE 식이 담당합니다."]}
-        interpretation="Clipped term은 update 안정성을 위한 장치입니다. ε를 특정 상수로 외우기보다 KL, clip fraction, reward와 capability regression을 함께 보며 정합니다."
+        assumptions={["Clipping은 objective의 일부이며 모든 parameter-space 변화에 대한 엄밀한 trust region은 아니다.", "Sequence 끝에서만 나오는 reward를 token별 advantage로 바꾸는 계산은 아래 GAE 식이 맡는다."]}
+        interpretation="Clipped term은 update 안정성을 위한 장치다. ε는 특정 상수로 외우지 말고 KL, clip fraction, reward와 capability regression을 함께 보며 정한다."
       />
 
       <GaeWeightViz />
 
       <ExplainedFormula
         question="Sequence 끝에서만 나오는 reward를 각 token의 advantage Â_t로 어떻게 나누나요?"
-        idea={<>먼저 각 step의 TD residual(실제로 받은 보상과 다음 state 가치의 합에서 현재 state 가치 예측을 뺀 값)을 구합니다. 뒤쪽 residual을 γλ로 할인해 재귀적으로 누적하면, λ 하나로 bias(짧게 자름)와 variance(멀리까지 봄)를 조절할 수 있는 advantage 추정치가 됩니다.</>}
+        idea={<>먼저 각 step의 TD residual(실제로 받은 보상과 다음 state 가치의 합에서 현재 state 가치 예측을 뺀 값)을 구한다. 뒤쪽 residual을 γλ로 할인해 재귀적으로 누적하면, λ 하나로 bias(짧게 자름)와 variance(멀리까지 봄)를 조절할 수 있는 advantage 추정치가 된다.</>}
         formula={String.raw`\delta_t=r_t+\gamma V(s_{t+1})-V(s_t),\qquad \hat A_t=\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}`}
         annotatedFormula={String.raw`\begin{aligned}
 \delta_t&=\underbrace{r_t+\gamma V(s_{t+1})-V(s_t)}_{\text{한 step의 TD residual — 실제 결과와 value 예측의 차이}}\\
@@ -102,13 +106,13 @@ L^{CLIP}
           { expression: String.raw`\sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}`, annotation: ["재귀를 풀어쓰면", "먼 미래 residual일수록 작은 weight로 반영"] },
         ]}
         terms={[
-          { symbol: "r_t", name: "step reward", description: "LLM RLHF에서는 reward model 점수가 마지막 token에만 붙고, 중간 step은 보통 token별 KL penalty만 있습니다." },
-          { symbol: "V(s_t)", name: "value baseline", description: "별도로 학습한 value head가 예측한 state의 기대 return입니다." },
-          { symbol: String.raw`\gamma`, name: "discount factor", description: "LLM 생성은 episode가 짧아 보통 γ=1을 씁니다." },
-          { symbol: String.raw`\lambda`, name: "GAE parameter", description: "λ=1이면 Monte Carlo advantage, λ=0이면 1-step TD만 쓰는 두 극단을 잇습니다." },
+          { symbol: "r_t", name: "step reward", description: "LLM RLHF에서는 reward model 점수가 마지막 token에만 붙고, 중간 step에는 보통 token별 KL penalty만 있다." },
+          { symbol: "V(s_t)", name: "value baseline", description: "별도로 학습한 value head가 예측한 state의 기대 return이다." },
+          { symbol: String.raw`\gamma`, name: "discount factor", description: "LLM 생성은 episode가 짧아 보통 γ=1을 쓴다." },
+          { symbol: String.raw`\lambda`, name: "GAE parameter", description: "λ=1이면 Monte Carlo advantage, λ=0이면 1-step TD만 쓰는 두 극단을 잇는다." },
         ]}
-        assumptions={["V(s_t)는 policy와 별도(또는 공유 backbone의 별도 head)로 학습된 value network입니다.", "Episode가 끝나는 시점 이후 δ는 0으로 취급해 합을 유한하게 자릅니다."]}
-        interpretation="λ=1이면 Â_t는 남은 전체 return과 baseline의 차이(Monte Carlo advantage)와 같아지고, λ=0이면 1-step TD residual만 씁니다. 대부분의 RLHF 구현은 λ를 0.9~1 사이로 둬 variance를 줄이면서도 bias를 크게 늘리지 않습니다."
+        assumptions={["V(s_t)는 policy와 별도(또는 공유 backbone의 별도 head)로 학습된 value network다.", "Episode가 끝나는 시점 이후의 δ는 0으로 취급해 합을 유한하게 자른다."]}
+        interpretation="λ=1이면 Â_t는 남은 전체 return과 baseline의 차이(Monte Carlo advantage)와 같아지고, λ=0이면 1-step TD residual만 쓴다. 대부분의 RLHF 구현은 λ를 0.9~1 사이로 둬 variance를 줄이면서도 bias를 크게 늘리지 않는다."
       />
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -136,8 +140,8 @@ L^{CLIP}
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           PPO는 old policy에서 모은 trajectory를 여러 minibatch epoch에 재사용할
           때 probability ratio가 과도하게 변하는 유인을 clipped surrogate로
-          줄였습니다. Reward model, SFT reference, token-level KL shaping은 PPO
-          자체의 정의가 아니라 이후 LLM RLHF pipeline에서 결합된 구성입니다.
+          줄였다. Reward model, SFT reference, token-level KL shaping은 PPO
+          자체의 정의가 아니라 이후 LLM RLHF pipeline에서 결합된 구성이다.
         </p>
       </div>
     </section>

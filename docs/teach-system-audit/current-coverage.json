@@ -311,7 +311,7 @@
     {
       "route": "ai/training-memory-budget",
       "publicPath": "cs/ai/training-memory-budget",
-      "title": "학습 메모리는 weight·gradient·optimizer state 합으로 커진다",
+      "title": "학습 메모리, 가중치부터 활성값까지",
       "catalogIndex": 28,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -331,7 +331,7 @@
     {
       "route": "ai/optimizers",
       "publicPath": "cs/ai/optimizers",
-      "title": "SGD와 Effective Batch: Gradient를 한 Update로",
+      "title": "SGD는 평균 기울기로 값을 어떻게 바꿀까?",
       "catalogIndex": 30,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -341,7 +341,7 @@
     {
       "route": "ai/momentum-optimizer",
       "publicPath": "cs/ai/momentum-optimizer",
-      "title": "Momentum: Gradient History를 Velocity로",
+      "title": "모멘텀은 지난 기울기를 어떻게 기억할까?",
       "catalogIndex": 31,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -351,7 +351,7 @@
     {
       "route": "ai/adam-optimizer",
       "publicPath": "cs/ai/adam-optimizer",
-      "title": "Adam: Raw Moments에서 Adaptive Step까지",
+      "title": "Adam은 한 걸음의 크기를 어떻게 정할까?",
       "catalogIndex": 32,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -501,7 +501,7 @@
     {
       "route": "ai/rnn",
       "publicPath": "cs/ai/rnn",
-      "title": "RNN 기초: hidden state와 시간축 계산",
+      "title": "RNN은 앞의 입력을 어떻게 기억할까?",
       "catalogIndex": 47,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -521,7 +521,7 @@
     {
       "route": "ai/bptt",
       "publicPath": "cs/ai/bptt",
-      "title": "BPTT: 시간축 gradient와 truncation",
+      "title": "시간 역전파는 어디까지 갈까?",
       "catalogIndex": 49,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -531,7 +531,7 @@
     {
       "route": "ai/lstm",
       "publicPath": "cs/ai/lstm",
-      "title": "LSTM: 장기 의존성을 학습하는 게이트 구조",
+      "title": "LSTM은 어떤 기억을 남길까?",
       "catalogIndex": 50,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -551,7 +551,7 @@
     {
       "route": "ai/seq2seq",
       "publicPath": "cs/ai/seq2seq",
-      "title": "Seq2Seq: 시퀀스를 시퀀스로 변환",
+      "title": "문장을 읽고 번역문을 만드는 법",
       "catalogIndex": 52,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -881,7 +881,7 @@
     {
       "route": "ai/grammar-constrained-generation",
       "publicPath": "cs/ai/grammar-constrained-generation",
-      "title": "Formal language: symbol에서 derivation까지",
+      "title": "문법은 다음 기호를 어떻게 고를까?",
       "catalogIndex": 85,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -911,7 +911,7 @@
     {
       "route": "ai/grammar-tokenizer-decoding",
       "publicPath": "cs/ai/grammar-tokenizer-decoding",
-      "title": "Grammar decoding: tokenizer compilation과 token mask",
+      "title": "토큰 전체를 검사하는 마스크",
       "catalogIndex": 88,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -921,7 +921,7 @@
     {
       "route": "ai/structured-generation-serving",
       "publicPath": "cs/ai/structured-generation-serving",
-      "title": "Structured generation serving: cache·state·semantic gate",
+      "title": "요청마다 형식과 권한을 확인하는 법",
       "catalogIndex": 89,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",
@@ -1681,7 +1681,7 @@
     {
       "route": "ai/hyper-connections-residual-streams",
       "publicPath": "cs/ai/hyper-connections-residual-streams",
-      "title": "Hyper-connection: 여러 residual stream 이 signal 을 나눠 옮깁니다",
+      "title": "Hyper-connection: 여러 residual stream이 신호를 나눠 옮긴다",
       "catalogIndex": 165,
       "status": "reviewed",
       "provenance": "assignment:ai_theory",

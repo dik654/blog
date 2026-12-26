@@ -1,12 +1,11 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #token-mask
- * - MaskedSoftmaxViz: bitmask [1,0,1,0]에 가정 logit [2,1,0,3]을 넣어 식을 한 단계씩 계산합니다.
- *   e^ℓ = 7.389, 2.718, 1.000, 20.086 · 합 31.193 → p = 0.237, 0.087, 0.032, 0.644
- *   mask 뒤 합 8.389 → p = 0.881, 0, 0.119, 0 · 0번/2번 비율은 두 경우 모두 e² ≈ 7.39
- * - VocabTrieWalkViz: 가정 vocabulary 7개를 trie로 묶고 state `{"age":` (integer 대기)에서 DFS합니다.
+ * #token-mask의 예시에서 0번과 2번은 허용하고 1번과 3번은 제외한다.
+ * 마스크 전후 모두 0번을 뽑을 확률은 2번의 e² ≈ 7.39배다.
+ * 아래 트라이에서는 토큰을 일곱 개로 늘려 같은 접두사에서 바이트를 몇 번 검사하는지 비교한다.
  */
+const TOKENS = ["␣42}", '␣"', "␣4", "true"] as const;
 const LOGITS = [2, 1, 0, 3] as const;
 const MASK = [1, 0, 1, 0] as const;
 const EXP = (LOGITS as readonly number[]).map((value) => Math.exp(value));
@@ -18,26 +17,28 @@ const MASKED_PROB = MASKED_EXP.map((value) => value / MASKED_SUM);
 
 const SOFTMAX_SCENES = [
   {
-    label: "mask 전 확률",
+    label: "마스크를 씌우기 전",
     summary: `합 ${SUM.toFixed(3)}`,
-    note: "Logit은 mask 전에 model이 각 token에 준 비정규화 점수입니다. 각 점수를 e의 거듭제곱으로 바꾼 뒤 전체 합으로 나누면 확률이 됩니다. 가장 큰 점수 3을 받은 3번 token이 0.644로 가장 유력합니다.",
+    note: "모델이 각 토큰에 준 점수를 로짓(ℓ)이라고 한다. 각 점수로 e의 거듭제곱을 구하고 전체 합으로 나누면 확률이 나온다. 점수가 3인 3번의 확률이 0.644로 가장 높다.",
   },
   {
-    label: "금지 logit을 −∞로",
+    label: "1번과 3번 제외",
     summary: "e^(−∞) = 0",
-    note: "Bitmask [1,0,1,0]에서 1번과 3번은 현재 grammar state에서 금지입니다. 두 logit을 −∞로 바꾸면 e^(−∞)=0이므로 분자가 사라집니다. 점수가 가장 높았던 3번도 예외가 아닙니다.",
+    note: "정수 자리에는 따옴표도 true도 올 수 없다. 마스크 [1,0,1,0]에서 0인 1번과 3번의 점수를 −∞로 바꾸면 두 분자가 0이 된다. 확률은 다음 장면에서 다시 구한다.",
   },
   {
-    label: "남은 합으로 다시 나누기",
+    label: "확률 다시 계산",
     summary: `합 ${MASKED_SUM.toFixed(3)} → 0.881 · 0.119`,
-    note: "분모도 허용 후보의 합 7.389 + 1.000 = 8.389로 줄어듭니다. 그래서 0번은 0.881, 2번은 0.119가 되고 두 확률의 합은 다시 1입니다.",
+    note: "분모가 7.389 + 1.000 = 8.389로 줄었다. 이 합으로 7.389를 나누면 0번의 확률은 0.881, 1.000을 나누면 2번의 확률은 0.119다. 두 확률을 더하면 다시 1이 된다.",
   },
   {
-    label: "상대 선호는 그대로",
-    summary: "0.237 : 0.032 = 0.881 : 0.119",
-    note: "0번과 2번의 확률 비율은 mask 전에도 뒤에도 e^(2−0) ≈ 7.39배입니다. Mask는 금지 후보를 지울 뿐 허용 후보끼리의 순서와 비율은 바꾸지 않습니다.",
+    label: "두 확률의 비",
+    summary: "0.237 ∶ 0.032 ≈ 0.881 ∶ 0.119",
+    note: "반올림하기 전의 값으로 0번의 확률을 2번의 확률로 나눠 보자. 같은 분모가 약분되므로 마스크를 씌우기 전에도 후에도 e^(2−0) ≈ 7.39배다. 두 후보 사이의 순서와 비율은 그대로다.",
   },
 ] as const;
+
+const GRID = "grid grid-cols-[3.75rem_1.5rem_3.25rem_minmax(0,1fr)_3rem] items-center gap-1 sm:grid-cols-[5.5rem_2.25rem_3.5rem_minmax(0,1fr)_3rem] sm:gap-2";
 
 function fmt(value: number) {
   return value === 0 ? "0" : value.toFixed(3);
@@ -46,47 +47,48 @@ function fmt(value: number) {
 export function MaskedSoftmaxViz() {
   return (
     <SceneShell
-      eyebrow="Token 네 개로 계산한 masked softmax"
-      title="금지 token의 확률은 0이 되고, 남은 확률이 허용 후보로 다시 나뉩니다"
-      description="Token 0~3의 logit 2·1·0·3은 설명을 위한 값입니다(가정). Bitmask [1,0,1,0]은 0번과 2번만 허용한다는 뜻입니다."
-      ariaLabel="Logit 네 개에 bitmask를 적용해 softmax 확률이 바뀌는 과정"
+      eyebrow="마스크를 적용한 소프트맥스"
+      title="3번의 확률은 0.644에서 0으로, 0번은 0.237에서 0.881로 바뀐다"
+      description="0~3번 토큰에 준 점수를 2, 1, 0, 3으로 둔다(가정). 마스크 [1,0,1,0]은 0번과 2번만 허용한다. 표의 값은 소수 셋째 자리까지 반올림했다."
+      ariaLabel="토큰 네 개에 마스크를 적용하고 소프트맥스로 확률을 다시 계산하는 과정"
       scenes={SOFTMAX_SCENES}
       render={(active) => {
         const masked = active >= 1;
-        const renormalized = active >= 2;
-        const probs = renormalized ? MASKED_PROB : PROB;
+        const pending = active === 1;
+        const probs = masked ? MASKED_PROB : PROB;
         return (
-          <div className="min-w-0 space-y-2 text-xs sm:text-sm">
-            <div className="grid grid-cols-[3rem_2.25rem_3.25rem_minmax(0,1fr)_3rem] items-center gap-2 font-semibold text-muted-foreground">
-              <span>token</span>
+          <div className="min-w-0 space-y-2 text-sm">
+            <div className={`${GRID} font-semibold text-muted-foreground`}>
+              <span>토큰</span>
               <span className="text-right">ℓ</span>
               <span className="text-right">e^ℓ</span>
-              <span>확률 p</span>
+              <span>확률</span>
               <span className="text-right">p</span>
             </div>
             {LOGITS.map((logit, index) => {
-              const allowed = (MASK as readonly number[])[index] === 1;
+              const allowed = MASK[index] === 1;
               const removed = masked && !allowed;
-              const p = removed && renormalized ? 0 : probs[index];
               return (
-                <div key={index} className="grid grid-cols-[3rem_2.25rem_3.25rem_minmax(0,1fr)_3rem] items-center gap-2">
-                  <span className={`font-mono font-semibold ${removed ? "text-[#dc2626] line-through" : ""}`}>
-                    {index}번{allowed ? "" : " ✕"}
+                <div key={index} className={GRID}>
+                  <span className={`whitespace-nowrap font-mono font-semibold ${removed ? "text-[#dc2626] line-through" : ""}`}>
+                    {index} {TOKENS[index]}
                   </span>
                   <span className={`text-right font-mono ${removed ? "text-[#dc2626]" : ""}`}>{removed ? "−∞" : logit}</span>
                   <span className={`text-right font-mono ${removed ? "text-[#dc2626]" : ""}`}>{removed ? "0" : EXP[index].toFixed(3)}</span>
                   <div className="h-4 min-w-0 rounded-sm bg-muted/40">
                     <div
                       className="h-full rounded-sm transition-[width] duration-300 motion-reduce:transition-none"
-                      style={{ width: `${(removed ? 0 : p) * 100}%`, backgroundColor: allowed ? "#2563eb" : "#94a3b8" }}
+                      style={{ width: `${pending ? 0 : probs[index] * 100}%`, backgroundColor: allowed ? "#2563eb" : "#94a3b8" }}
                     />
                   </div>
-                  <span className="text-right font-mono font-bold">{removed && !renormalized ? "—" : fmt(p)}</span>
+                  <span className="text-right font-mono font-bold">{pending ? "—" : fmt(probs[index])}</span>
                 </div>
               );
             })}
             <p className="pt-1 text-right font-mono text-muted-foreground">
-              분모 = {renormalized ? `${EXP[0].toFixed(3)} + ${EXP[2].toFixed(3)} = ${MASKED_SUM.toFixed(3)}` : masked ? "다시 계산 전" : `네 값의 합 = ${SUM.toFixed(3)}`}
+              {pending ? "분모와 확률을 다시 계산하기 전" : masked
+                ? `분모 ≈ ${EXP[0].toFixed(3)} + ${EXP[2].toFixed(3)} = ${MASKED_SUM.toFixed(3)}`
+                : `분모 = 네 값의 합 ≈ ${SUM.toFixed(3)}`}
             </p>
           </div>
         );
@@ -105,23 +107,23 @@ interface TrieNode {
   token?: string;
 }
 
-const COL = (depth: number) => 30 + depth * 74;
+const COL = (depth: number) => 24 + depth * 59;
 const NODES: readonly TrieNode[] = [
-  { id: "sp", char: "␣", x: COL(1), y: 72, parent: "root" },
+  { id: "sp", char: "␣", x: COL(1), y: 80, parent: "root" },
   { id: "4", char: "4", x: COL(2), y: 40, parent: "sp", token: "␣4" },
   { id: "2", char: "2", x: COL(3), y: 40, parent: "4", token: "␣42" },
   { id: "}", char: "}", x: COL(4), y: 40, parent: "2", token: "␣42}" },
-  { id: "q", char: "\"", x: COL(2), y: 108, parent: "sp", token: "␣\"" },
-  { id: "a", char: "a", x: COL(3), y: 108, parent: "q", token: "␣\"a" },
-  { id: "t", char: "t", x: COL(1), y: 176, parent: "root", token: "t" },
-  { id: "r", char: "r", x: COL(2), y: 176, parent: "t" },
-  { id: "u", char: "u", x: COL(3), y: 176, parent: "r" },
-  { id: "e", char: "e", x: COL(4), y: 176, parent: "u", token: "true" },
+  { id: "q", char: "\"", x: COL(2), y: 118, parent: "sp", token: "␣\"" },
+  { id: "a", char: "a", x: COL(3), y: 118, parent: "q", token: "␣\"a" },
+  { id: "t", char: "t", x: COL(1), y: 195, parent: "root", token: "t" },
+  { id: "r", char: "r", x: COL(2), y: 195, parent: "t" },
+  { id: "u", char: "u", x: COL(3), y: 195, parent: "r" },
+  { id: "e", char: "e", x: COL(4), y: 195, parent: "u", token: "true" },
 ];
-const ROOT = { x: COL(0), y: 108 };
+const ROOT = { x: COL(0), y: 118 };
 
 type NodeState = "idle" | "ok" | "rejected" | "pruned";
-/** 이 장면부터 node가 해당 상태로 보입니다. 알고리즘의 pop 순서를 그대로 따릅니다. */
+/** 스택에서 꺼낸 위치의 다음 바이트를 검사하는 시점에 상태를 표시한다. */
 const SEEN_AT: Record<NodeId, number> = { sp: 1, t: 1, r: 1, u: 1, e: 1, "4": 2, q: 2, a: 2, "2": 3, "}": 4 };
 const KIND: Record<NodeId, NodeState> = { sp: "ok", "4": "ok", "2": "ok", "}": "ok", q: "rejected", a: "pruned", t: "rejected", r: "pruned", u: "pruned", e: "pruned" };
 const CHECKS_BY_SCENE = [0, 2, 4, 5, 6, 6, 6] as const;
@@ -129,39 +131,39 @@ const ALLOWED_BY_SCENE = [[], [], [], ["␣4"], ["␣4", "␣42"], ["␣4", "␣
 
 const TRIE_SCENES = [
   {
-    label: "Vocabulary를 trie로",
-    summary: "token 7개 · 공유 prefix는 한 가지",
-    note: "Trie는 앞부분(prefix)이 같은 token들이 한 가지를 함께 쓰는 tree입니다. ␣는 공백 byte 하나를 뜻합니다. 현재 grammar state는 {\"age\": 뒤에서 integer value를 기다리는 자리입니다.",
+    label: "공통 접두사",
+    summary: "토큰 7개 · 같은 앞부분은 한 경로로",
+    note: '트라이는 앞부분이 같은 토큰이 한 경로를 함께 쓰는 나무 구조다. ␣는 공백 한 바이트다. 검사기는 {"age": 까지 읽고 정수가 오기를 기다린다.',
   },
   {
-    label: "root에서: ␣ 허용, t 거절",
-    summary: "byte 검사 2번 · t·true 제외",
-    note: "Stack에서 root를 꺼내 자식 byte를 검사합니다. 값 앞의 공백은 허용되므로 ␣ 가지를 stack에 넣습니다. t는 integer를 시작할 수 없으므로 거절하고, 그 아래 r·u·e는 내려가지 않은 채 token t와 true를 한꺼번에 제외합니다.",
+    label: "공백과 t",
+    summary: "바이트 검사 2번 · t와 true 제외",
+    note: "스택에서 시작점을 꺼내 공백과 t를 검사한다. 값 앞에는 공백이 올 수 있으므로 공백을 읽은 위치와 상태를 스택에 넣는다. t로 정수를 시작할 수 없으니 r, u, e를 더 읽지 않고 t와 true를 함께 제외한다.",
   },
   {
-    label: "␣에서: 4 허용, 따옴표 거절",
-    summary: "byte 검사 4번 · ␣\"·␣\"a 제외",
-    note: "␣ node에서 끝나는 token은 없어서 A에 넣을 것이 없습니다. 숫자 4는 integer의 시작이라 허용됩니다. 따옴표는 문자열의 시작이라 integer 자리에서 거절되고, 그 아래 ␣\"a는 검사하지 않고 함께 제외됩니다.",
+    label: "4와 따옴표",
+    summary: '바이트 검사 4번 · ␣"와 ␣"a 제외',
+    note: '공백만으로 끝나는 토큰은 없어 아직 허용 집합이 비어 있다. 4로는 정수를 시작할 수 있다. 따옴표는 문자열을 시작하므로 여기서 막힌다. ␣"와 그 뒤에 a가 붙은 ␣"a가 함께 탈락한다.',
   },
   {
-    label: "␣4를 꺼냄: A에 추가",
+    label: "␣4 허용",
     summary: "A = {␣4} · 2 허용",
-    note: "이 node에서 token ␣4가 끝나므로 허용 집합 A에 넣습니다. 이어서 2는 integer를 이어 가므로 허용됩니다.",
+    note: "스택에서 ␣4를 꺼내면 토큰 하나가 끝나는 위치다. 허용 집합 A에 그 번호를 넣는다. 다음 숫자 2를 읽어도 여전히 정수다.",
   },
   {
-    label: "␣42를 꺼냄: A에 추가",
-    summary: "A에 ␣42 · } 허용",
-    note: "␣42도 A에 들어갑니다. 닫는 괄호는 integer 뒤에서 object를 닫으므로 허용됩니다(age 하나뿐인 object로 가정).",
+    label: "␣42 허용",
+    summary: "A에 ␣42 추가 · } 허용",
+    note: "␣42도 토큰 하나이므로 A에 넣는다. 객체에는 age만 있다고 가정했다. 정수를 읽었으니 중괄호로 객체를 닫아도 된다.",
   },
   {
-    label: "␣42}를 꺼냄: stack이 빔",
+    label: "␣42} 허용",
     summary: "A = {␣4, ␣42, ␣42}}",
-    note: "␣42}가 A에 들어가고 더 내려갈 자식이 없습니다. Stack이 비었으므로 이번 decode step의 A(s) 계산이 끝납니다.",
+    note: "␣42}를 A에 넣고 나면 더 읽을 바이트가 없다. 스택이 비었으므로 이번에 뽑을 수 있는 토큰의 집합 A(s)가 완성됐다.",
   },
   {
-    label: "결과",
-    summary: "byte 검사 6번 · 따로 하면 15번",
-    note: "Trie로 걸으면 byte 검사가 6번입니다. Token 일곱 개를 처음 거절되는 byte까지 따로 시뮬레이션하면 ␣4 2번, ␣42 3번, ␣42} 4번, ␣\" 2번, ␣\"a 2번, t 1번, true 1번으로 15번입니다. 공유 prefix를 한 번만 처리한 차이입니다.",
+    label: "검사 횟수 비교",
+    summary: "바이트 검사 6번 · 따로 하면 15번",
+    note: '트라이에서 같은 앞부분을 한 번만 읽으니 검사가 6번 만에 끝난다. 처음 막히는 바이트까지 따로 세면 ␣4는 2번, ␣42는 3번, ␣42}는 4번이다. ␣"는 2번, ␣"a도 2번이다. t와 true가 각각 1번씩 더해져 모두 15번이 된다.',
   },
 ] as const;
 
@@ -179,16 +181,16 @@ function stateAt(node: TrieNode, active: number): NodeState {
 export function VocabTrieWalkViz() {
   return (
     <SceneShell
-      eyebrow="Vocabulary trie를 grammar와 함께 걷기"
-      title="Grammar가 거절한 byte 하나가 그 아래 token 전부를 지웁니다"
-      description="원 하나가 byte 하나이고, 이중 원은 그 자리에서 vocabulary token 하나가 끝난다는 뜻입니다. Token 일곱 개는 설명용입니다(가정)."
-      ariaLabel='State {"age": 에서 vocabulary trie를 깊이 우선으로 걸으며 허용 token을 모으는 과정'
+      eyebrow="토큰 트라이의 깊이 우선 탐색"
+      title="한 바이트에서 막히면 그 뒤의 토큰을 함께 제외한다"
+      description="일곱 토큰으로 만든 트라이다(가정). 시작점 이후 원 하나가 한 바이트를 뜻한다. 이중 원에서는 토큰 하나가 끝난다. 허용 집합 A에는 번호와 대응하는 토큰을 적었다."
+      ariaLabel='{"age": 다음에 올 수 있는 토큰을 트라이에서 모으는 과정'
       scenes={TRIE_SCENES}
       render={(active) => {
         const allowed = (ALLOWED_BY_SCENE as readonly (readonly string[])[])[active];
         return (
           <div className="min-w-0">
-            <svg viewBox="0 0 360 214" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={`${TRIE_SCENES[active].label}: ${TRIE_SCENES[active].summary}`}>
+            <svg viewBox="0 0 288 235" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={`${TRIE_SCENES[active].label}: ${TRIE_SCENES[active].summary}`}>
               {NODES.map((node) => {
                 const parent = node.parent === "root" ? ROOT : NODES.find((item) => item.id === node.parent) ?? ROOT;
                 const state = stateAt(node, active);
@@ -205,8 +207,8 @@ export function VocabTrieWalkViz() {
                   />
                 );
               })}
-              <circle cx={ROOT.x} cy={ROOT.y} r={13} fill="#ffffff" stroke="#334155" strokeWidth={1} />
-              <text x={ROOT.x} y={ROOT.y + 4} textAnchor="middle" fontSize={10} fontWeight={700} fill="#334155">root</text>
+              <circle cx={ROOT.x} cy={ROOT.y} r={19} fill="#ffffff" stroke="#334155" strokeWidth={1} />
+              <text x={ROOT.x} y={ROOT.y + 4} textAnchor="middle" fontSize={14} fontWeight={700} fill="#334155">시작</text>
               {NODES.map((node) => {
                 const state = stateAt(node, active);
                 const color = COLORS[state];
@@ -215,11 +217,11 @@ export function VocabTrieWalkViz() {
                   <g key={node.id}>
                     {node.token && <circle cx={node.x} cy={node.y} r={16} fill="none" stroke={color.stroke} strokeWidth={1} />}
                     <circle cx={node.x} cy={node.y} r={12} fill={color.fill} stroke={color.stroke} strokeWidth={1} />
-                    <text x={node.x} y={node.y + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill={color.text} fontFamily="monospace">
+                    <text x={node.x} y={node.y + 4} textAnchor="middle" fontSize={15} fontWeight={700} fill={color.text} fontFamily="monospace">
                       {node.char}
                     </text>
                     {node.token && (
-                      <text x={node.x} y={node.y + 30} textAnchor="middle" fontSize={11} fill={inA ? "#2563eb" : state === "rejected" || state === "pruned" ? "#dc2626" : "#64748b"} fontWeight={inA ? 700 : 400} fontFamily="monospace">
+                      <text x={node.x} y={node.y + 33} textAnchor="middle" fontSize={14} fill={inA ? "#2563eb" : state === "rejected" || state === "pruned" ? "#dc2626" : "#64748b"} fontWeight={inA ? 700 : 400} fontFamily="monospace">
                         {inA ? `✓ ${node.token}` : state === "rejected" || state === "pruned" ? `✕ ${node.token}` : node.token}
                       </text>
                     )}
@@ -227,8 +229,8 @@ export function VocabTrieWalkViz() {
                 );
               })}
             </svg>
-            <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs sm:text-sm">
-              <span className="font-semibold text-muted-foreground">byte 검사</span>
+            <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+              <span className="font-semibold text-muted-foreground">바이트 검사</span>
               <span className="font-mono font-bold">{(CHECKS_BY_SCENE as readonly number[])[active]}번</span>
               <span className="font-semibold text-muted-foreground">허용 집합 A</span>
               <span className="font-mono font-bold break-all">{allowed.length ? `{ ${allowed.join(", ")} }` : "{ }"}</span>

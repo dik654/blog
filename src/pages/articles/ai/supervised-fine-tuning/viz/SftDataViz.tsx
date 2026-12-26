@@ -10,8 +10,8 @@ export default function SftDataViz() {
   return (
     <VizFrame
       eyebrow="Demonstration contract"
-      title="문장만 같아도 format과 lineage가 다르면 같은 학습 example이 아닙니다"
-      description="Data 품질을 content 한 축으로 줄이지 않고 실제 token sequence와 생성·선별 이력을 함께 고정합니다."
+      title="문장만 같아도 format과 lineage가 다르면 같은 학습 example이 아니다"
+      description="Data 품질을 content 한 축으로 줄이지 않고 실제 token sequence와 생성·선별 이력을 함께 고정한다."
     >
       <div className="grid gap-3 md:grid-cols-3">
         {layers.map(([label, title, body]) => (

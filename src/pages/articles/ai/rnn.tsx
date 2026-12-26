@@ -9,9 +9,9 @@ export default function RNNArticle() {
   const sidebar = useCodeSidebar();
 
   return (
-    <div className="[&_svg_text]:text-[11px]">
-      <RnnSeriesLocator />
+    <div className="min-w-0">
       <Overview onCodeRef={sidebar.open} />
+      <RnnSeriesLocator />
       <Architecture />
       <RnnMapReturn />
       <CodeSidebar

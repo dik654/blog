@@ -9286,25 +9286,25 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/gated-activations": {
     coreIdea:
-      "GELU·SiLU의 scalar self-gate에서 출발해 gate와 value를 별도 projection으로 만드는 SwiGLU로 확장하고, 곱셈 의도와 parameter parity를 함께 계산합니다.",
+      "GELU·SiLU의 scalar self-gate에서 출발해 gate와 value를 별도 projection으로 만드는 SwiGLU로 확장하고, 곱셈 의도와 parameter parity를 함께 계산한다.",
     assumedKnowledge: [
       {
         id: "nonlinear-activation",
-        role: "Scalar response가 값과 local slope를 정한다는 기초입니다.",
+        role: "Scalar response가 값과 local slope를 정한다는 기초이다.",
       },
       {
         id: "sigmoid-activation",
-        role: "0–1 통과 비율을 만드는 gate의 출발점입니다.",
+        role: "0–1 통과 비율을 만드는 gate의 출발점이다.",
       },
     ],
     introducedHere: [
       {
         id: "smooth-self-gating",
-        role: "GELU·SiLU에서 input-dependent 통과 비율을 원래 값에 곱하는 의도를 설명합니다.",
+        role: "GELU·SiLU에서 input-dependent 통과 비율을 원래 값에 곱하는 의도를 설명한다.",
       },
       {
         id: "gated-ffn",
-        role: "SwiGLU의 gate·value·output projection과 공정한 parameter budget을 설명합니다.",
+        role: "SwiGLU의 gate·value·output projection과 공정한 parameter budget을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -9312,44 +9312,44 @@ export const ARTICLE_LEARNING: Readonly<
         id: "smooth-self-gating",
         sectionId: "gelu-silu",
         intuition:
-          "Input이 자기 통과 비율을 만들고 그 비율을 원래 signed value에 곱합니다.",
+          "Input이 자기 통과 비율을 만들고 그 비율을 원래 signed value에 곱한다.",
         workedExample:
-          "입력−1의 sigmoid 비율 .268941에 원래 값−1을 곱한 SiLU 출력은−.268941입니다. 비율과 최종 출력의 범위를 구분합니다 (가정).",
+          "입력 −1의 sigmoid 비율 .268941에 원래 값 −1을 곱한 SiLU 출력은 −.268941이다. 비율과 최종 출력의 범위를 구분한다 (가정).",
         boundary:
-          "Smooth하다는 이유만으로 모든 task·kernel에서 우위가 보장되지 않습니다.",
+          "Smooth하다는 이유만으로 모든 task·kernel에서 우위가 보장되지 않는다.",
       },
       {
         id: "gated-ffn",
         sectionId: "gated-ffn",
         intuition:
-          "Gate와 value를 서로 다른 projection으로 만든 뒤 같은 coordinate끼리 곱는 FFN 구조입니다.",
+          "Gate와 value를 서로 다른 projection으로 만든 뒤 같은 coordinate끼리 곱하는 FFN 구조이다.",
         workedExample:
-          "(1,−1)을 조절 경로 (.731059,−.268941)와 내용 경로(2,−3)로 나누어 곱한 뒤 Wo에 적용하면(2.268941,0)입니다 (가정).",
+          "(1,−1)을 조절 경로 (.731059,−.268941)와 내용 경로 (2,−3)로 나누어 곱한 뒤 Wo에 적용하면 (2.268941,0)이다 (가정).",
         boundary:
-          "Projection이 세 개이므로 같은 width 비교는 parameter·FLOP가 공정하지 않습니다.",
+          "Projection이 세 개이므로 같은 width로 비교하면 parameter·FLOP가 공정하지 않다.",
       },
     ],
     conceptStages: [
       {
         label: "00 self gate",
-        relation: "Scalar value와 pass ratio를 분리합니다.",
+        relation: "Scalar value와 pass ratio를 분리한다.",
         concepts: ["sigmoid-activation", "smooth-self-gating"],
       },
       {
         label: "01 branches",
-        relation: "Gate·value projection을 곱해 조건부 feature를 만듭니다.",
+        relation: "Gate·value projection을 곱해 조건부 feature를 만든다.",
         concepts: ["smooth-self-gating", "gated-ffn"],
       },
       {
         label: "02 budget",
-        relation: "세 projection의 parameter와 kernel 비용을 맞춥니다.",
+        relation: "세 projection의 parameter와 kernel 비용을 맞춘다.",
         concepts: ["gated-ffn"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "GELU의 Φ(x)가 무엇을 정하는지 설명하세요.",
+        question: "GELU의 Φ(x)가 무엇을 정하는지 설명해 보자.",
         answerChecklist: [
           "Gaussian CDF",
           "pass ratio",
@@ -9361,7 +9361,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SiLU에서 xσ(x)의 곱셈 의도를 설명하세요.",
+        question: "SiLU에서 xσ(x)의 곱셈 의도를 설명해 보자.",
         answerChecklist: [
           "sigmoid ratio",
           "original signed value",
@@ -9373,7 +9373,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "GELU와 SiLU gate의 차이를 설명하세요.",
+        question: "GELU와 SiLU gate의 차이를 설명해 보자.",
         answerChecklist: [
           "Phi",
           "sigmoid",
@@ -9385,7 +9385,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SwiGLU의 Wg와 Wv가 서로 다른 이유를 설명하세요.",
+        question: "SwiGLU의 Wg와 Wv가 서로 다른 이유를 설명해 보자.",
         answerChecklist: [
           "gate basis",
           "value basis",
@@ -9397,7 +9397,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SwiGLU의 element-wise 곱과 Wo의 역할을 설명하세요.",
+        question: "SwiGLU의 element-wise 곱과 Wo의 역할을 설명해 보자.",
         answerChecklist: [
           "same coordinates",
           "conditional feature",
@@ -9410,7 +9410,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Scalar activation과 gated FFN을 같은 것으로 부르면 안 되는 이유를 설명하세요.",
+          "Scalar activation과 gated FFN을 같은 것으로 부르면 안 되는 이유를 설명해 보자.",
         answerChecklist: [
           "one projection",
           "two branches",
@@ -9422,7 +9422,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Plain FFN과 gated FFN의 parameter 식을 유도하세요.",
+        question: "Plain FFN과 gated FFN의 parameter 식을 유도해 보자.",
         answerChecklist: ["2dm", "3dm_g", "three matrices", "bias excluded"],
         requiredConcepts: ["gated-ffn"],
         sectionId: "parameter-budget",
@@ -9430,7 +9430,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "d=512, m=2048에서 plain·same-width gated parameter와 parity width를 계산하세요.",
+          "d=512, m=2048에서 plain·same-width gated parameter와 parity width를 계산해 보자.",
         answerChecklist: ["2097152", "3145728", "two thirds", "about 1365"],
         requiredConcepts: ["gated-ffn"],
         sectionId: "parameter-budget",
@@ -9438,7 +9438,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Parameter parity가 latency parity를 보장하지 않는 이유를 설명하세요.",
+          "Parameter parity가 latency parity를 보장하지 않는 이유를 설명해 보자.",
         answerChecklist: [
           "FLOP",
           "memory traffic",
@@ -9451,7 +9451,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "GELU·SiLU·SwiGLU 비교 실험의 release gate를 설계하세요.",
+        question: "GELU·SiLU·SwiGLU 비교 실험의 release gate를 설계해 보자.",
         answerChecklist: [
           "scalar versus structure",
           "same budget",
@@ -9469,39 +9469,39 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Gaussian Error Linear Units",
         href: "https://arxiv.org/abs/1606.08415",
         problem:
-          "Input을 hard threshold 대신 크기에 따라 연속적으로 gate합니다.",
+          "Input을 hard threshold 대신 크기에 따라 연속적으로 gate한다.",
         contribution:
-          "xΦ(x) 형태의 GELU와 stochastic regularization 관점을 제안하고 여러 task에서 평가합니다.",
+          "xΦ(x) 형태의 GELU와 stochastic regularization 관점을 제안하고 여러 task에서 평가한다.",
         assumptions:
-          "Gaussian CDF 또는 명시된 근사 구현과 논문의 architecture·training 조건을 전제로 합니다.",
+          "Gaussian CDF 또는 명시된 근사 구현과 논문의 architecture·training 조건을 전제로 한다.",
         evidenceScope:
-          "GELU의 정의·확률적 해석과 2016년 논문이 보고한 benchmark 결과 범위입니다.",
-        notClaim: "모든 모델에서 ReLU보다 낫다는 증명은 아닙니다.",
+          "GELU의 정의·확률적 해석과 2016년 논문이 보고한 benchmark 결과의 범위이다.",
+        notClaim: "모든 모델에서 ReLU보다 낫다는 증명은 아니다.",
         sectionId: "paper-gelu",
       },
       {
         title: "Searching for Activation Functions",
         href: "https://arxiv.org/abs/1710.05941",
-        problem: "Activation search space에서 유용한 함수를 찾습니다.",
-        contribution: "Swish 계열을 발견하고 비교합니다.",
-        assumptions: "Search·proxy task·compute 조건입니다.",
-        evidenceScope: "Activation search와 vision benchmark입니다.",
-        notClaim: "모든 domain의 자동 최적점은 아닙니다.",
+        problem: "Activation search space에서 유용한 함수를 찾는다.",
+        contribution: "Swish 계열을 발견하고 비교한다.",
+        assumptions: "Search·proxy task·compute 조건이다.",
+        evidenceScope: "Activation search와 vision benchmark이다.",
+        notClaim: "모든 domain의 자동 최적점은 아니다.",
         sectionId: "paper-swish",
       },
       {
         title: "GLU Variants Improve Transformer",
         href: "https://arxiv.org/abs/2002.05202",
-        problem: "Gated FFN을 공정한 budget으로 비교합니다.",
-        contribution: "ReGLU·GEGLU·SwiGLU를 비교합니다.",
-        assumptions: "Width-matched T5 pretraining 조건입니다.",
-        evidenceScope: "Transformer FFN controlled experiment입니다.",
-        notClaim: "SwiGLU가 scalar activation 하나라는 뜻은 아닙니다.",
+        problem: "Gated FFN을 공정한 budget으로 비교한다.",
+        contribution: "ReGLU·GEGLU·SwiGLU를 비교한다.",
+        assumptions: "Width-matched T5 pretraining 조건이다.",
+        evidenceScope: "Transformer FFN controlled experiment이다.",
+        notClaim: "SwiGLU가 scalar activation 하나라는 뜻은 아니다.",
         sectionId: "paper-swiglu",
       },
     ],
     entryNote:
-      "입력 (1,−1), Wg=I, Wv=diag(2,3), Wo=[[1,0],[1,0]]에서 SwiGLU 출력 (2.268941,0)을 같은 원문 식에 대입합니다. 폭2와3의 가중치 수12도 계산합니다 (가정).",
+      "입력 (1,−1), Wg=I, Wv=diag(2,3), Wo=[[1,0],[1,0]]에서 SwiGLU 출력 (2.268941,0)을 같은 원문 식에 대입한다. 폭 2와 3의 가중치 수 12도 계산한다 (가정).",
   },
   "ai/reverse-mode-autodiff": {
     coreIdea:
@@ -10199,22 +10199,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/optimizers": {
     entryLevel: true,
     entryNote:
-      "유효 개수2·6, 손실합2·18, gradient합4·28을 공통 분모8로 나눠 loss2.5·gradient4, θ3→2.6을 얻습니다. 각 묶음 평균을 반씩 섞는 잘못된 목표와 대조합니다 (가정).",
+      "유효 위치가 2개와 6개인 두 묶음에서 손실 합은 각각 2와 18이고 기울기 합은 4와 28이다 (가정). 공통 분모 8을 쓰면 평균 손실은 2.5, 평균 기울기는 4가 되어 θ가 3에서 2.6으로 바뀐다. 두 묶음의 평균을 반씩 섞으면 원래 정한 목표가 달라진다.",
     coreIdea:
-      "SGD의 출발점은 backward가 만든 noisy gradient estimate와 optimizer가 소유하는 parameter displacement를 분리하고, 여러 micro-batch를 한 update clock에 정확히 묶는 것입니다.",
+      "역전파로 얻은 기울기는 뽑은 자료에 따라 흔들리는 추정값이다. SGD에서는 그 기울기를 구하는 일과 옵티마이저가 실제 이동량을 정하는 일을 구분한다. 마이크로배치 여러 개에서 기울기를 모을 때도 갱신은 한 번만 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "optimizer-update",
-        role: "Gradient와 optimizer state를 실제 parameter displacement로 바꾸는 책임을 정의합니다.",
+        role: "옵티마이저가 기울기와 내부 기록으로 매개변수를 얼마나 움직일지 정한다.",
       },
       {
         id: "sgd-update",
-        role: "현재 mini-batch gradient의 반대 방향에 global learning rate를 곱합니다.",
+        role: "이번 미니배치의 기울기와 반대 방향으로 움직이되 모든 좌표에 같은 학습률을 곱한다.",
       },
       {
         id: "gradient-accumulation",
-        role: "여러 micro-batch gradient를 parameter update 하나로 합칩니다.",
+        role: "마이크로배치마다 구한 기울기를 모아 매개변수를 한 번만 바꾼다.",
       },
     ],
     conceptExplanations: [
@@ -10222,54 +10222,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "optimizer-update",
         sectionId: "update-contract",
         intuition:
-          "Backward가 방향을 알려 주면 optimizer가 실제 보폭과 다음 위치를 정합니다.",
+          "역전파로 어느 쪽이 더 가파른지 알면 옵티마이저가 이동량과 다음 위치를 정한다.",
         workedExample:
-          "공통 gradient4를 입력받은 실제 param.add_(grad,alpha=−lr)에 param3·lr.1을 넣어 다음 값2.6을 계산합니다 (가정).",
+          "평균 기울기 4를 실제 코드 param.add_(grad, alpha=−lr)에 넘긴다. param=3이고 lr=.1이면 다음 값은 2.6이다 (가정).",
         boundary:
-          "Optimizer는 gradient 자체를 계산하거나 global optimum·generalization을 보장하지 않습니다.",
+          "옵티마이저가 기울기 자체를 계산하지는 않는다. 전역 최적점에 도달하거나 새 자료에서도 성능이 좋으리라고 보장하지도 않는다.",
       },
       {
         id: "sgd-update",
         sectionId: "sgd-update",
         intuition:
-          "현재 batch가 가리킨 uphill 방향을 뒤집고 learning rate만큼 걷습니다.",
+          "이번 묶음에서 손실이 커지는 방향을 구하고, 부호를 뒤집은 기울기에 학습률을 곱해 반대쪽으로 움직인다.",
         workedExample:
-          "θ3,g4,η.1의 이동량은−.4이고 다음 값은2.6입니다. 오차 평균2.5를 parameter에서 직접 빼는 계산과 구분합니다 (가정).",
+          "θ=3, g=4, η=.1이면 이동량은 −.4이고 다음 값은 2.6이다. 평균 오차 2.5를 매개변수에서 직접 빼지 않는다 (가정).",
         boundary:
-          "Noisy estimate와 curvature 때문에 한 step loss가 항상 감소하지는 않습니다.",
+          "기울기 추정값에는 잡음이 있고 손실 곡선도 휘기 때문에 한 번 갱신할 때마다 손실이 줄어들지는 않는다.",
       },
       {
         id: "gradient-accumulation",
         sectionId: "effective-batch",
         intuition:
-          "Memory에 못 넣는 큰 batch를 여러 조각으로 계산해 같은 gradient 장부에 모읍니다.",
+          "큰 배치가 메모리에 다 들어가지 않으면 여러 묶음으로 나눠 계산한 기울기를 한곳에 모은다.",
         workedExample:
-          "유효 위치2·6의 손실합2·18을 공통 분모8로 나누면 .25+2.25=2.5입니다. 같은 분모의 미분은(4+28)/8=4입니다 (가정).",
+          "유효 위치가 2개와 6개인 두 묶음의 손실 합 2와 18을 공통 분모 8로 나누면 .25+2.25=2.5다. 기울기도 같은 분모를 써서 (4+28)/8=4를 얻는다 (가정).",
         boundary:
-          "같은 개수·가중치를 가진 묶음의 평균에만 단순1/K 평균을 쓸 수 있습니다. 공통 분모를 맞춰도 BatchNorm·dropout·자료 순서까지 같은 실행인지는 별도 검증합니다.",
+          "묶음마다 유효 개수와 가중치가 같을 때만 평균을 1/K씩 섞는다. 공통 분모를 맞춰도 배치 정규화(BatchNorm)의 상태와 드롭아웃(dropout) 마스크, 자료 순서까지 같은지는 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "책임 분리",
-        relation: "Backward gradient와 optimizer displacement를 구분",
+        relation: "역전파로 얻은 기울기와 옵티마이저가 정한 이동량을 구분한다.",
         concepts: ["optimizer-update"],
       },
       {
         label: "기준 이동",
-        relation: "Gradient 부호를 뒤집고 learning rate를 적용",
+        relation: "기울기의 부호를 뒤집은 뒤 학습률을 곱한다.",
         concepts: ["sgd-update"],
       },
       {
         label: "Update clock",
-        relation: "Micro-batch gradient를 평균한 뒤 한 번만 parameter 변경",
+        relation: "마이크로배치들의 기울기를 평균한 뒤 매개변수를 한 번만 바꾼다.",
         concepts: ["gradient-accumulation", "optimizer-update"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Backpropagation과 optimizer가 각각 만드는 값을 구분하세요.",
+        question: "역전파로 구하는 값과 옵티마이저가 정하는 값은 어떻게 다른가?",
         answerChecklist: [
           "gradient",
           "optimizer state",
@@ -10281,14 +10281,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "θ=3,g=4,η=.1인 scalar SGD의 다음 θ를 계산하세요.",
+        question: "매개변수 하나를 쓰는 SGD에서 θ=3, g=4, η=.1이면 다음 θ는 얼마일까?",
         answerChecklist: ["negative gradient", "delta -.4", "theta 2.6"],
         requiredConcepts: ["sgd-update"],
         sectionId: "sgd-update",
       },
       {
         level: "basic",
-        question: "θ=(1,3),g=(4,-2),η=.1의 다음 parameter를 계산하세요.",
+        question: "θ=(1,3), g=(4,-2), η=.1일 때 SGD로 갱신한 두 매개변수 값은 각각 얼마일까?",
         answerChecklist: [
           "delta (-.4,.2)",
           "theta (.6,3.2)",
@@ -10300,7 +10300,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Micro-batch 4를 8회 accumulation할 때 effective batch를 계산하세요.",
+          "크기가 4인 마이크로배치를 8회 누적하면 실효 배치 크기는 얼마일까?",
         answerChecklist: ["4 times 8", "32", "one update"],
         requiredConcepts: ["gradient-accumulation"],
         sectionId: "effective-batch",
@@ -10308,7 +10308,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Accumulation 중 optimizer.step을 호출하면 안 되는 이유를 설명하세요.",
+          "기울기를 누적하는 도중에 optimizer.step을 호출하면 안 되는 이유는 무엇일까?",
         answerChecklist: [
           "parameter snapshot changes",
           "not one mean",
@@ -10320,12 +10320,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 개수·같은 가중치인 K개 묶음의 mean gradient를 합칠 때의 계산과, 개수가2·6으로 다를 때의 계산을 구분하세요.",
+          "K개 묶음의 유효 개수와 가중치가 같을 때 평균 기울기를 어떻게 합칠까? 개수가 2와 6으로 다르면 계산이 어떻게 바뀔까?",
         answerChecklist: [
-          "같은 개수면 gradient합/K",
-          "개수가 다르면 개수 비례 가중 또는 공통 분모",
-          "첫 사례 gradient합32/8=4",
-          "parameter는 누적 동안 고정",
+          "유효 개수와 가중치가 같으면 묶음별 평균 기울기의 합을 K로 나눈다.",
+          "개수가 다르면 개수에 비례해 평균을 섞거나 공통 분모를 쓴다.",
+          "첫 사례에서는 기울기 합을 자료 수로 나누면 32/8=4다.",
+          "기울기를 누적하는 동안 매개변수는 고정한다.",
         ],
         requiredConcepts: ["gradient-accumulation"],
         sectionId: "release-boundary",
@@ -10333,7 +10333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Data-parallel world size 4, micro-batch 2, accumulation 8의 effective batch와 update clock을 설계하세요.",
+          "데이터 병렬 장치 수가 4, 마이크로배치 크기가 2, 누적 횟수가 8이라면 실효 배치 크기는 얼마이고 언제 한 번 갱신할까?",
         answerChecklist: [
           "2 times 8 times 4",
           "64",
@@ -10346,7 +10346,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SGD 한 step에서 loss가 증가할 수 있는 반례와 진단을 설명하세요.",
+          "SGD로 한 번 갱신한 뒤 손실이 커지는 예를 들면 무엇이 있을까? 원인은 어떻게 가려낼까?",
         answerChecklist: [
           "noisy batch",
           "large LR or curvature",
@@ -10359,7 +10359,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Accumulation과 true large batch가 다른 실행을 만드는 조건을 분석하세요.",
+          "기울기를 누적할 때와 큰 배치를 한꺼번에 처리할 때 어떤 조건에서 두 실행의 결과가 달라질까?",
         answerChecklist: [
           "BatchNorm",
           "dropout masks",
@@ -10372,7 +10372,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "SGD update release receipt와 resume test를 설계하세요.",
+        question: "SGD 갱신을 검증하려면 무엇을 기록하고, 학습을 다시 시작한 뒤에는 무엇을 대조해야 할까?",
         answerChecklist: [
           "parameter revision",
           "gradient reduction",
@@ -10394,13 +10394,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "A Stochastic Approximation Method",
         href: "https://doi.org/10.1214/aoms/1177729586",
-        problem: "Noisy observation으로 미지의 root를 반복 추정하는 문제",
+        problem: "잡음이 섞인 관측값으로 방정식의 근을 반복해서 추정하려면 어떻게 해야 할까?",
         contribution:
-          "감소 step을 쓰는 stochastic approximation의 출발점을 제시",
-        assumptions: "논문의 regression function·noise·step-size 조건",
-        evidenceScope: "원 논문의 scalar stochastic-approximation 이론",
+          "한 번에 움직이는 거리의 계수를 점차 줄이는 방법으로 확률적 근사의 출발점을 마련했다.",
+        assumptions: "회귀 함수와 잡음, 이동 크기는 논문에서 정한 조건을 만족해야 한다.",
+        evidenceScope: "논문은 변수 하나를 쓰는 확률적 근사 이론을 다룬다.",
         notClaim:
-          "현대 mini-batch SGD의 모든 nonconvex convergence나 generalization을 자동 보장한다는 뜻은 아님",
+          "오늘날 미니배치 SGD가 모든 비볼록 문제에서 수렴하거나 새 자료에도 잘 맞는다고 보장하지는 않는다.",
         sectionId: "paper-robbins-monro",
       },
     ],
@@ -10408,18 +10408,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/momentum-optimizer": {
     entryLevel: true,
     entryNote:
-      "g=[1,1,−1], β=.9, η=.1, θ0=3, v0=0에서 v=[1,1.9,.71], θ=[2.9,2.71,2.639]를 실제 SGD 원문에 대입합니다 (가정).",
+      "g=[1,1,−1], β=.9, η=.1이고 θ0=3, v0=0에서 출발한다(가정). PyTorch의 SGD 코드에 차례로 대입하면 v=[1,1.9,.71], θ=[2.9,2.71,2.639]가 나온다.",
     coreIdea:
-      "Momentum은 gradient history를 exponential state 하나로 압축해 일관된 방향을 강화하지만, decay convention·learning rate·curvature가 만든 overshoot를 함께 검증해야 합니다.",
+      "모멘텀은 오래된 기울기일수록 비중을 지수적으로 줄여 한 값에 누적한다. 같은 방향이 이어지면 그쪽으로 더 멀리 움직인다. 최솟값을 지나치는지는 기울기를 남기는 비율과 학습률, 오차 곡선의 굽음을 함께 살펴 판단한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "exponential-moving-average",
-        role: "오래된 signal에 β의 거듭제곱 weight를 주어 history를 state 하나로 요약합니다.",
+        role: "시간이 지날수록 기울기에 β를 한 번씩 더 곱한다. 이렇게 β의 거듭제곱만큼 남은 기울기를 한 값에 모은다.",
       },
       {
         id: "momentum-state",
-        role: "감쇠된 과거 gradient와 현재 gradient를 합쳐 parameter update direction을 만듭니다.",
+        role: "직전 기록을 일정 비율만큼 남기고 이번 기울기를 더해 매개변수를 어느 쪽으로 바꿀지 정한다.",
       },
     ],
     conceptExplanations: [
@@ -10427,98 +10427,98 @@ export const ARTICLE_LEARNING: Readonly<
         id: "exponential-moving-average",
         sectionId: "ema",
         intuition:
-          "오래된 메모일수록 투명하게 만들어 한 장의 현재 메모에 겹칩니다.",
+          "메모를 한 장씩 겹쳐 놓되, 오래된 메모일수록 글씨가 더 흐릿하게 보인다고 생각해 보자.",
         workedExample:
-          "β=.9,g=[1,1,−1]이면 normalized m=[.1,.19,.071]로 unnormalized v의 .1배입니다. 같은 η로 혼용하면 이동도10분의1입니다 (가정).",
+          "β=.9, g=[1,1,−1]이고 두 기록이 모두 0에서 출발한다고 하자(가정). 정규화한 평균 m=[.1,.19,.071]은 정규화하지 않은 기록 v의 .1배다. 같은 η로 v 대신 m을 쓰면 이동 거리도 10분의 1로 줄어든다.",
         boundary:
-          "최근 10개 hard-window 평균이 아니며 normalized·unnormalized convention을 구분합니다.",
+          "최근 10개만 남겨 평균을 내는 방식과 달리 그보다 오래된 기울기도 완전히 사라지지 않는다. 새 기울기에 1−β를 곱해 정규화하는지, 그대로 더하는지도 구별해야 한다.",
       },
       {
         id: "momentum-state",
         sectionId: "velocity",
         intuition:
-          "계속 같은 방향은 관성처럼 커지고 좌우로 번갈아 나온 방향은 상쇄됩니다.",
+          "기울기의 부호가 계속 같으면 앞서 쌓인 값에 새 값이 더해진다. 반대로 부호가 번갈아 바뀌면 두 값이 서로 일부를 상쇄한다.",
         workedExample:
-          "실제 buffer는 g=[1,1,−1]에서 [1,1.9,.71]이 되어 마지막 θ도2.71→2.639로 감소합니다 (가정).",
+          "PyTorch 코드에 g=[1,1,−1]을 넣으면 버퍼 값은 [1,1.9,.71]로 바뀐다. 그래서 마지막에도 θ가 2.71에서 2.639로 줄어든다(가정).",
         boundary:
-          "큰 β와 η는 minimum을 지나칠 수 있으며 saddle 탈출이나 convergence를 자동 보장하지 않습니다.",
+          "β와 η가 크면 최솟값을 지나칠 수 있다. 모멘텀을 쓴다고 해서 안장점을 벗어나거나 최솟값으로 수렴한다는 보장은 없다.",
       },
     ],
     conceptStages: [
       {
         label: "History",
-        relation: "과거 gradient를 time-decayed state로 요약",
+        relation: "직전 기록에 β를 곱할 때마다 오래된 기울기의 몫이 줄어든다.",
         concepts: ["exponential-moving-average"],
       },
       {
         label: "Velocity",
-        relation: "EMA 계열 state를 optimizer direction으로 사용",
+        relation: "지수 이동 평균과 같은 방식으로 쌓아 둔 기울기로 매개변수를 움직일 방향을 정한다.",
         concepts: ["momentum-state"],
       },
       {
         label: "Boundary",
-        relation: "Oscillation 감소와 overshoot·stale direction을 함께 측정",
+        relation: "좌우로 덜 흔들리는지, 최솟값을 지나치거나 뒤늦게 방향을 바꾸지는 않는지 함께 살핀다.",
         concepts: ["exponential-moving-average", "momentum-state"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "β=.9일 때 10 step 전 signal의 상대 weight를 계산하세요.",
-        answerChecklist: [".9 power 10", "about .349", "exponential decay"],
+        question: "β=.9일 때 10번 전에 구한 기울기의 가중치는 이번 기울기의 몇 배일까?",
+        answerChecklist: ["0.9를 10번 곱한다.", "약 0.349다.", "기울기가 오래될수록 가중치가 지수적으로 줄어든다."],
         requiredConcepts: ["exponential-moving-average"],
         sectionId: "ema",
       },
       {
         level: "basic",
-        question: "Normalized EMA에서 과거 보존분과 현재 신규분을 쓰세요.",
-        answerChecklist: ["beta m previous", "one minus beta times g", "sum"],
+        question: "정규화한 지수 이동 평균(EMA)에서 직전 평균과 이번 기울기는 각각 얼마나 반영될까?",
+        answerChecklist: ["직전 평균에서 βmₜ₋₁을 남긴다.", "이번 기울기의 몫은 (1−β)gₜ다.", "두 몫을 더해 새 평균을 구한다."],
         requiredConcepts: ["exponential-moving-average"],
         sectionId: "ema",
       },
       {
         level: "basic",
         question:
-          "β=.9,초기 v=0,g=[1,1,−1]에서 velocity 세 값과 마지막 이동 방향을 계산하세요.",
-        answerChecklist: ["1", "1.9", ".71", "새 gradient음수여도 θ는감소"],
+          "β=.9, 초기 v=0일 때 g=[1,1,−1]을 넣으면 v는 어떻게 바뀔까? 마지막 θ는 늘어날까, 줄어들까?",
+        answerChecklist: ["1", "1.9", ".71", "이번 기울기는 음수여도 θ는 줄어든다."],
         requiredConcepts: ["momentum-state"],
         sectionId: "trace",
       },
       {
         level: "basic",
         question:
-          "Alternating gradient +1,-1,+1에서 상쇄가 일어나는 이유를 설명하세요.",
+          "기울기의 부호가 +1, −1, +1로 번갈아 바뀌면 왜 앞서 쌓인 값의 일부가 상쇄될까?",
         answerChecklist: [
-          "decayed prior",
-          "opposite sign",
-          "partial cancellation",
+          "직전 기록을 일정 비율만 남긴다.",
+          "새 기울기의 부호가 반대다.",
+          "두 값이 서로 일부를 상쇄한다.",
         ],
         requiredConcepts: ["momentum-state"],
         sectionId: "velocity",
       },
       {
         level: "basic",
-        question: "EMA와 최근 K개 단순 평균의 차이를 설명하세요.",
-        answerChecklist: ["no hard cutoff", "geometric weights", "one state"],
+        question: "지수 이동 평균(EMA)과 최근 K개 값의 단순 평균은 오래된 값을 어떻게 다르게 다룰까?",
+        answerChecklist: ["오래된 값을 특정 횟수에서 잘라 내지 않는다.", "가중치는 β의 거듭제곱으로 줄어든다.", "직전 평균 하나만 저장하면 된다."],
         requiredConcepts: ["exponential-moving-average"],
         sectionId: "ema",
       },
       {
         level: "basic",
-        question: "Velocity를 parameter update로 바꾸는 η의 역할을 설명하세요.",
-        answerChecklist: ["global scale", "subtract velocity", "displacement"],
+        question: "방향을 누적한 값 v로 매개변수를 바꿀 때 학습률 η는 무엇을 정할까?",
+        answerChecklist: ["학습률 η는 버퍼 전체에 곱하는 수다.", "매개변수에서 ηv를 뺀다.", "실제 이동량은 −ηv다."],
         requiredConcepts: ["momentum-state"],
         sectionId: "velocity",
       },
       {
         level: "advanced",
         question:
-          "Normalized EMA와 unnormalized momentum 값을 혼용하면 생기는 scale 오류를 계산하세요.",
+          "정규화하지 않은 모멘텀 버퍼를 정규화한 지수 이동 평균(EMA)으로 바꿨다. 학습률이 같다면 이동 거리는 몇 배가 될까?",
         answerChecklist: [
-          "one minus beta factor",
-          "different steady state",
-          "LR interaction",
-          "convention receipt",
+          "두 기록을 0에서 시작하고 β를 고정하면 m=(1−β)v다.",
+          "같은 기울기를 계속 넣어도 두 기록이 가까워지는 값은 1−β배 차이가 난다.",
+          "같은 이동을 얻으려면 평균에 곱할 학습률을 η/(1−β)로 바꾼다.",
+          "정규화 여부와 학습률을 함께 기록한다.",
         ],
         requiredConcepts: ["exponential-moving-average", "momentum-state"],
         sectionId: "velocity",
@@ -10526,12 +10526,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sharp quadratic에서 momentum overshoot가 생기는 경로를 설명하세요.",
+          "가파르게 휜 이차함수에서 모멘텀 때문에 최솟값을 지나치는 과정을 어떻게 설명할 수 있을까?",
         answerChecklist: [
-          "stored velocity",
-          "minimum crossing",
-          "late reversal",
-          "beta LR curvature",
+          "직전 버퍼의 일부가 남아 있다.",
+          "남은 거리보다 더 멀리 움직여 최솟값을 지나친다.",
+          "기울기의 부호가 바뀌어도 이동 방향은 늦게 바뀔 수 있다.",
+          "β와 학습률, 곡선의 굽음을 함께 살핀다.",
         ],
         requiredConcepts: ["momentum-state"],
         sectionId: "damping-boundary",
@@ -10539,28 +10539,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SGD와 momentum을 공정하게 비교하는 trajectory 실험을 설계하세요.",
+          "일반 SGD와 모멘텀을 쓴 SGD의 학습 경로를 공정하게 비교하려면 어떤 조건을 맞추고 무엇을 측정해야 할까?",
         answerChecklist: [
-          "same init",
-          "same data order",
-          "same effective batch",
-          "same budget",
-          "loss update norm validation",
+          "초기값을 같게 둔다.",
+          "자료 순서를 맞춘다.",
+          "한 번 갱신할 때 쓰는 전체 표본 수를 맞춘다.",
+          "총 갱신 횟수를 같게 둔다.",
+          "손실의 변화와 갱신량의 노름, 검증 결과를 비교한다.",
         ],
         requiredConcepts: ["momentum-state"],
         sectionId: "damping-boundary",
       },
       {
         level: "advanced",
-        question: "Momentum checkpoint와 release gate를 설계하세요.",
+        question: "모멘텀으로 학습하다가 중단하면 체크포인트에 무엇을 저장해야 할까? 복원 뒤 어떤 기준으로 학습을 계속할지 정할까?",
         answerChecklist: [
-          "parameter identity",
-          "velocity",
-          "beta",
-          "LR schedule",
-          "update index",
-          "resume parity",
-          "rollback",
+          "어느 매개변수의 기록인지 표시한다.",
+          "버퍼 v를 함께 저장한다.",
+          "β를 남긴다.",
+          "학습률 변경 일정을 저장한다.",
+          "갱신 횟수를 기록한다.",
+          "복원 뒤의 이동이 중단하지 않은 실행과 같은지 확인한다.",
+          "다르면 학습을 멈추고 제대로 복원되는 체크포인트로 돌아간다.",
         ],
         requiredConcepts: ["exponential-moving-average", "momentum-state"],
         sectionId: "damping-boundary",
@@ -10572,13 +10572,13 @@ export const ARTICLE_LEARNING: Readonly<
           "Some Methods of Speeding Up the Convergence of Iteration Methods",
         href: "https://doi.org/10.1016/0041-5553(64)90137-5",
         problem:
-          "현재 iterate 하나만 사용하는 반복법이 narrow curvature에서 느리게 전진하고 방향을 번갈아 바꾸는 수렴 문제",
+          "폭이 좁은 골짜기에서 현재 위치만 보고 움직이면 좌우로 방향을 바꾸느라 최솟값에 천천히 다가간다.",
         contribution:
-          "이전 iterate를 사용하는 multi-step acceleration 계열을 분석",
-        assumptions: "논문의 objective·iteration·parameter 조건",
-        evidenceScope: "원문의 deterministic iteration 분석",
+          "Polyak은 앞선 반복에서 얻은 값까지 써서 수렴을 앞당기는 방법들을 분석했다.",
+        assumptions: "논문에서 정한 목적함수와 반복 규칙, 매개변수 조건을 전제로 한다.",
+        evidenceScope: "원문은 매번 같은 조건에서 같은 다음 값을 얻는 결정론적 반복법을 분석했다.",
         notClaim:
-          "현대 stochastic deep network에서 β=.9가 보편 최적이거나 overshoot가 사라진다는 뜻은 아님",
+          "현대 심층 신경망은 확률적으로 학습한다. 이때 β=.9가 늘 최선이라거나 최솟값을 지나칠 일이 없다고 보장할 수는 없다.",
         sectionId: "paper-polyak",
       },
     ],
@@ -10586,26 +10586,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/adam-optimizer": {
     entryLevel: true,
     entryNote:
-      "g=[2,−2], β1=.9·β2=.999·η=.1·ε=10⁻⁸에서 첫 m=.2,v=.004와 둘째 m=−.02,v=.007996을 만들고 θ≈2.9→2.9052631584까지 실제 원문과 대조합니다 (가정).",
+      "g=[2,−2], β1=.9, β2=.999, η=.1, ε=10⁻⁸로 둔다(가정). 첫 기록 m=.2, v=.004가 둘째 기록 m=−.02, v=.007996으로 바뀐다. θ≈2.9에서 2.9052631584까지 움직이는 과정을 실제 코드와 대조한다.",
     coreIdea:
-      "Adam은 gradient의 first·second raw-moment EMA를 따로 추적하고 초기 0 bias를 보정한 뒤 coordinate별 history scale로 나누지만, centered variance·full curvature·보편 convergence와 동일시하면 안 됩니다.",
+      "Adam은 기울기와 그 제곱의 지수 이동 평균을 따로 구한다. 0에서 출발한 영향을 보정한 뒤 좌표마다 기록한 크기로 방향 값을 나눈다. 제곱 평균은 분산과 다르고 좌표 사이의 곡률 전체를 반영하지도 않는다. 모든 문제에서 수렴한다는 보장도 없다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "raw-gradient-moments",
-        role: "Gradient와 gradient 제곱의 EMA를 first·second raw moment로 추적합니다.",
+        role: "기울기와 그 제곱의 지수 이동 평균으로 1차와 2차 원점 모멘트를 각각 추적한다.",
       },
       {
         id: "ema-bias-correction",
-        role: "0 initialization 때문에 초기 EMA가 작아지는 scale을 1−βᵗ로 보정합니다.",
+        role: "0에서 시작해 초기에 작아진 지수 이동 평균을 1−βᵗ으로 나눠 보정한다.",
       },
       {
         id: "adaptive-preconditioning",
-        role: "Squared-gradient history로 coordinate별 effective step을 조절합니다.",
+        role: "기울기를 제곱해 쌓은 기록으로 좌표마다 실제 이동량을 조절한다.",
       },
       {
         id: "adam-optimizer",
-        role: "Signed·squared moment EMA, bias correction, coordinate별 preconditioning을 하나의 optimizer update로 묶습니다.",
+        role: "기울기와 그 제곱의 지수 이동 평균을 보정하고, 좌표별로 방향의 크기를 조절해 매개변수를 갱신한다.",
       },
     ],
     conceptExplanations: [
@@ -10613,121 +10613,121 @@ export const ARTICLE_LEARNING: Readonly<
         id: "raw-gradient-moments",
         sectionId: "moments",
         intuition:
-          "Signed 방향 장부와 부호 없는 squared magnitude 장부를 따로 유지합니다.",
+          "한 장부에는 부호를 남겨 방향을 기록하고, 다른 장부에는 기울기를 제곱해 부호와 무관하게 크기를 기록한다.",
         workedExample:
-          "g=2 다음−2에서 m은 .2→−.02, v는 .004→.007996입니다. 부호는 상쇄돼도 제곱은 상쇄되지 않습니다 (가정).",
+          "g=2 다음에 −2를 넣으면 m은 .2→−.02로, v는 .004→.007996으로 바뀐다. 부호가 달라 방향이 거의 상쇄돼도 제곱은 상쇄되지 않는다(가정).",
         boundary:
-          "v는 E[g²] 계열이며 centered variance E[(g−E[g])²]가 아닙니다.",
+          "v는 기울기를 제곱해 평균한 E[g²]에 해당한다. 평균을 빼고 제곱한 분산 E[(g−E[g])²]과는 다르다.",
       },
       {
         id: "ema-bias-correction",
         sectionId: "bias-correction",
         intuition:
-          "빈 장부 0에서 시작해 초기에 작아진 EMA를 지금까지 들어온 coefficient mass로 나눕니다.",
+          "장부를 0에서 시작해 초기에는 지수 이동 평균이 작아진다. 지금까지 실제 기울기에 부여한 가중치의 합으로 나눠 그 영향을 없앤다.",
         workedExample:
-          "둘째 갱신의 m̂=−.02/.19≈−.105263, v̂=.007996/.001999=4입니다. 두 묶음을 한 번 누적한 경우 t를2로 세지 않습니다 (가정).",
+          "둘째 갱신에서 m̂=−.02/.19≈−.105263, v̂=.007996/.001999=4다. 자료 두 묶음에서 구한 기울기를 모아 한 번만 갱신했다면 t를 2로 세지 않는다(가정).",
         boundary:
-          "Dataset sampling bias나 model bias를 교정하는 장치가 아닙니다.",
+          "자료를 뽑을 때 생긴 편향이나 모델 자체의 편향은 이 방법으로 바로잡을 수 없다.",
       },
       {
         id: "adaptive-preconditioning",
         sectionId: "preconditioning",
         intuition:
-          "보정 방향 m̂를 같게 두면 제곱 기록 v̂가 큰 좌표는 더 큰 분모로 나뉘어 이동량이 작아집니다. m̂도 달라지면 두 값을 함께 계산해야 합니다.",
+          "보정한 방향 값 m̂가 같다면 보정한 제곱 평균 v̂가 큰 좌표에서 분모가 더 커지므로 이동량이 작아진다. m̂까지 바뀌면 두 값을 함께 계산해야 한다.",
         workedExample:
-          "두 번째 실제 코드의 step_size=.1/.19와 분모2+10⁻⁸에 m=−.02를 넣으면 θ가약 .005263 증가합니다 (가정).",
+          "둘째 갱신에서 실제 코드의 step_size=.1/.19이고 분모는 2+10⁻⁸이다. 여기에 m=−.02를 대입하면 θ가 약 .005263 증가한다(가정).",
         boundary:
-          "Diagonal history scale이지 full Hessian inverse가 아니며 ε·dtype·trajectory에 의존합니다.",
+          "좌표마다 쌓인 기록으로 이동량을 조절하는 대각 연산이다. 헤세 행렬 전체의 역행렬을 구하지 않는다. ε와 자료형, 그동안 매개변수가 움직인 경로에 따라 결과가 달라진다.",
       },
       {
         id: "adam-optimizer",
         sectionId: "trace",
         intuition:
-          "부호를 가진 평균과 제곱 평균을 따로 기억하고 초기 비중을 보정한 뒤 두 크기의 비율로 이동을 정합니다.",
+          "부호를 남긴 기울기의 평균과 제곱 평균을 따로 기억한다. 처음에 0을 채운 영향을 보정하고, 제곱 평균의 제곱근에 작은 양수를 더한다. 방향 값을 이 수로 나눠 이동량을 정한다.",
         workedExample:
-          "g=[2,−2]의 같은 두 장부를 추적하면 첫 이동 약−.1 뒤 둘째 이동은약+.005263이며 θ≈2.905263입니다 (가정).",
+          "g=[2,−2]를 차례로 두 장부에 반영하면 첫 이동은 약 −.1, 둘째 이동은 약 +.005263이다. 두 번 갱신한 뒤에는 θ≈2.905263이 된다(가정).",
         boundary:
-          "v는 centered variance가 아니고 diagonal preconditioner는 Hessian inverse가 아니며, 이 조합이 모든 문제에서 SGD·momentum보다 낫다는 보장은 아닙니다.",
+          "v를 기울기에서 평균을 빼고 구한 분산으로 해석할 수 없다. 좌표마다 크기를 조절하는 대각 연산도 헤세 행렬의 역행렬과 다르다. 이 둘을 함께 써도 모든 문제에서 SGD나 모멘텀보다 낫다는 보장은 없다.",
       },
     ],
     conceptStages: [
       {
         label: "Moment state",
-        relation: "Signed gradient와 squared scale을 별도 EMA로 저장",
+        relation: "부호를 남긴 기울기와 기울기를 제곱한 값의 지수 이동 평균을 따로 저장한다.",
         concepts: ["raw-gradient-moments"],
       },
       {
         label: "Initialization",
-        relation: "두 state의 누적 coefficient mass를 보정",
+        relation: "두 장부에 실제 기울기가 차지하는 비중을 각각 구해 보정한다.",
         concepts: ["ema-bias-correction"],
       },
       {
         label: "Adaptive step",
-        relation: "Corrected direction을 coordinate scale로 나눔",
+        relation: "보정한 방향 값을 좌표마다 쌓인 기울기의 크기에 맞춰 나눈다.",
         concepts: ["adaptive-preconditioning"],
       },
       {
         label: "Adam",
-        relation: "세 요소를 하나의 optimizer update로 통합",
+        relation: "세 연산을 차례로 거쳐 매개변수를 한 번 갱신한다.",
         concepts: ["adam-optimizer"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "β₁=.9,β₂=.999,g=2,m₀=v₀=0의 m₁과 v₁을 계산하세요.",
-        answerChecklist: ["m .2", "g squared 4", "v .004"],
+        question: "β₁=.9, β₂=.999, g=2, m₀=v₀=0이면 m₁과 v₁은 각각 얼마일까?",
+        answerChecklist: ["m₁은 .2다.", "기울기를 제곱하면 4다.", "v₁은 .004다."],
         requiredConcepts: ["raw-gradient-moments"],
         sectionId: "moments",
       },
       {
         level: "basic",
-        question: "v가 centered gradient variance가 아닌 이유를 설명하세요.",
+        question: "v를 기울기의 분산으로 해석할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "EMA of g squared",
-          "no mean subtraction",
-          "raw second moment",
+          "v는 기울기를 제곱한 값의 지수 이동 평균이다.",
+          "제곱하기 전에 평균을 빼지 않는다.",
+          "따라서 2차 원점 모멘트를 추적한다.",
         ],
         requiredConcepts: ["raw-gradient-moments"],
         sectionId: "moments",
       },
       {
         level: "basic",
-        question: "첫 step의 m̂₁과 v̂₁을 계산하세요.",
+        question: "첫 갱신에서 보정한 m̂₁과 v̂₁은 각각 얼마일까?",
         answerChecklist: [
-          "divide by .1",
-          "divide by .001",
-          "m hat 2",
-          "v hat 4",
+          "m₁을 .1로 나눈다.",
+          "v₁은 .001로 나눈다.",
+          "m̂₁은 2다.",
+          "v̂₁은 4다.",
         ],
         requiredConcepts: ["ema-bias-correction"],
         sectionId: "bias-correction",
       },
       {
         level: "basic",
-        question: "Bias correction의 t가 무엇을 세는지 설명하세요.",
+        question: "편향을 보정할 때 지수 t는 무엇을 셀까?",
         answerChecklist: [
-          "optimizer updates",
-          "not micro batches",
-          "skip convention",
+          "매개변수를 실제로 갱신한 횟수다.",
+          "작게 나눈 자료 묶음의 수를 세지 않는다.",
+          "건너뛴 갱신은 코드에서 언제 횟수를 늘리는지 확인한다.",
         ],
         requiredConcepts: ["ema-bias-correction"],
         sectionId: "bias-correction",
       },
       {
         level: "basic",
-        question: "같은 m̂에서 v̂=1과 100의 denominator를 비교하세요.",
-        answerChecklist: ["1", "10", "second step one tenth"],
+        question: "m̂가 같을 때 v̂=1인 좌표와 v̂=100인 좌표의 분모는 어떻게 다를까?",
+        answerChecklist: ["ε를 무시하면 첫 좌표의 분모는 1이다.", "둘째 좌표의 분모는 10이다.", "둘째 좌표는 첫 좌표의 1/10만큼 움직인다."],
         requiredConcepts: ["adaptive-preconditioning"],
         sectionId: "preconditioning",
       },
       {
         level: "basic",
-        question: "ε가 denominator에 필요한 이유를 설명하세요.",
+        question: "분모에 작은 양수 ε를 더하는 이유는 무엇일까?",
         answerChecklist: [
-          "zero division",
-          "tiny scale",
-          "precision convention",
+          "0으로 나누는 일을 막는다.",
+          "분모가 지나치게 작아지는 문제를 줄인다.",
+          "ε를 더하는 위치와 자료형의 정밀도를 확인한다.",
         ],
         requiredConcepts: ["adaptive-preconditioning"],
         sectionId: "preconditioning",
@@ -10735,12 +10735,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "m과 v가 서로 다른 decay를 쓸 때 variance처럼 m²를 빼면 안 되는 이유를 설명하세요.",
+          "m과 v의 감쇠 계수가 다르면 왜 v에서 m²을 빼도 분산이 되지 않을까?",
         answerChecklist: [
-          "different weighting",
-          "different time scale",
-          "not matched moments",
-          "centered definition absent",
+          "m과 v는 기울기에 서로 다른 가중치를 준다.",
+          "지난 값의 영향이 줄어드는 속도도 서로 다르다.",
+          "같은 가중치로 구한 두 모멘트가 아니다.",
+          "기울기에서 평균을 뺀 뒤 제곱하는 분산의 정의와 다르다.",
         ],
         requiredConcepts: ["raw-gradient-moments"],
         sectionId: "moments",
@@ -10748,40 +10748,40 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Adam state가 특정 convex sequence에서 convergence를 방해할 수 있는 경로를 설명하세요.",
+          "특정 볼록 문제에서 Adam이 기억한 값 때문에 수렴하지 않는 과정을 어떻게 설명할 수 있을까?",
         answerChecklist: [
-          "history-dependent denominator",
-          "effective step",
-          "counterexample scope",
-          "not universal divergence",
+          "이전 기울기의 영향이 줄면서 분모가 달라진다.",
+          "작은 반대 신호가 실제로 더 큰 이동을 일으킬 수 있다.",
+          "특정 온라인 볼록 최적화 문제에서 만든 반례다.",
+          "모든 학습에서 발산한다고 단정할 수 없다.",
         ],
         requiredConcepts: ["adaptive-preconditioning"],
         sectionId: "release-boundary",
       },
       {
         level: "advanced",
-        question: "Adam과 SGD를 공정하게 비교하는 실험을 설계하세요.",
+        question: "Adam과 SGD의 성능을 공정하게 비교하려면 실험 조건을 어떻게 정해야 할까?",
         answerChecklist: [
-          "same init and data",
-          "same update budget",
-          "tuned LR",
-          "training and validation",
-          "memory and wall time",
+          "초기값과 자료 순서를 맞춘다.",
+          "갱신 횟수도 같게 둔다.",
+          "학습률은 각 방법에 맞게 조절한다.",
+          "학습 오차와 검증 성능을 함께 비교한다.",
+          "메모리 사용량과 실제 경과 시간도 비교한다.",
         ],
         requiredConcepts: ["raw-gradient-moments", "adaptive-preconditioning"],
         sectionId: "release-boundary",
       },
       {
         level: "advanced",
-        question: "Adam checkpoint·resume release gate를 설계하세요.",
+        question: "Adam의 체크포인트에서 다시 시작한 학습을 계속해도 될지 어떻게 확인할까?",
         answerChecklist: [
-          "parameter identity",
-          "m v step",
-          "beta epsilon dtype",
-          "LR schedule",
-          "skip order",
-          "resume parity",
-          "rollback",
+          "각 기록을 원래 매개변수에 연결한다.",
+          "m과 v, 갱신 횟수(step)를 저장한다.",
+          "β₁과 β₂, ε와 자료형을 남긴다.",
+          "학습률이 바뀌는 일정을 보존한다.",
+          "기울기 제한과 갱신을 건너뛰는 처리 순서를 확인한다.",
+          "재개한 실행과 끊지 않은 실행의 다음 매개변수와 두 기록을 비교한다.",
+          "다르면 마지막으로 일치한 상태로 돌아간다.",
         ],
         requiredConcepts: [
           "raw-gradient-moments",
@@ -10795,26 +10795,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Adam: A Method for Stochastic Optimization",
         href: "https://arxiv.org/abs/1412.6980",
-        problem: "Noisy·sparse gradient의 coordinate scale 차이",
+        problem: "잡음이 많거나 0인 성분이 많은 기울기는 좌표마다 크기가 크게 다를 수 있다.",
         contribution:
-          "First·second raw-moment EMA와 initialization bias correction을 결합한 adaptive update",
+          "1차와 2차 원점 모멘트를 지수 이동 평균으로 구하고 0에서 출발한 영향을 보정해 좌표마다 이동량을 조절했다.",
         assumptions:
-          "논문의 stochastic objective·bounded-gradient·online convex analysis와 실험 조건",
+          "논문은 확률적 목적함수를 다루며 온라인 볼록 최적화 분석에서 기울기에 상한이 있다고 가정한다. 결과를 해석할 때는 원 논문의 실험 조건도 함께 살펴야 한다.",
         evidenceScope:
-          "원문의 갱신 알고리즘과 공개 실험입니다. 원래 수렴 증명의 문제점은 후속 Reddi 등의 논문을 함께 확인하며 그 분석을 일반 수렴 보장으로 사용하지 않습니다.",
+          "근거는 원 논문의 갱신 알고리즘과 공개 실험 결과다. 후속 논문에서 Reddi 등이 원래 수렴 증명의 문제점을 지적했다. 따라서 원 논문의 분석을 일반적인 수렴 보장으로 쓸 수 없다.",
         notClaim:
-          "모든 nonconvex model에서 기본 hyperparameter가 최선이거나 SGD보다 항상 우월하다는 뜻은 아님",
+          "모든 비볼록 모델에서 기본 설정이 최선이라거나 Adam이 SGD보다 늘 낫다고 단정할 수 없다.",
         sectionId: "paper-adam",
       },
       {
         title: "On the Convergence of Adam and Beyond",
         href: "https://arxiv.org/abs/1904.09237",
         problem:
-          "Adaptive history가 특정 convex example에서 convergence를 깨뜨릴 수 있는 문제",
-        contribution: "Failure example과 장기 memory 조건을 분석",
-        assumptions: "논문의 convex online optimization construction",
-        evidenceScope: "Adam convergence claim의 경계와 제안 variant",
-        notClaim: "모든 실제 Adam training이 발산한다는 뜻은 아님",
+          "과거의 기울기에 맞춰 이동량을 조절하다가 특정 볼록 문제에서도 수렴에 실패할 수 있다.",
+        contribution: "수렴에 실패하는 반례를 제시하고 과거 기록을 장기간 유지하는 데 필요한 조건을 분석했다.",
+        assumptions: "저자들이 구성한 온라인 볼록 최적화 문제를 전제로 한다.",
+        evidenceScope: "Adam의 수렴 주장이 어디서 깨지는지 밝히고 변형 알고리즘을 제안했다.",
+        notClaim: "이 반례만으로 Adam을 쓰는 실제 학습이 모두 발산한다고 결론 내릴 수 없다.",
         sectionId: "paper-adam-convergence",
       },
     ],
@@ -10822,26 +10822,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/rnn": {
     entryLevel: true,
     entryNote:
-      "Vector·affine·tanh를 모른다고 가정하고 scalar state 두 step에서 시작합니다.",
+      "벡터와 아핀 변환, tanh를 처음 접해도 따라갈 수 있도록 수 하나로 두 시점의 상태를 계산한다.",
     coreIdea:
-      "RNN은 현재 input과 직전 hidden state에 같은 transition을 반복해 고정 크기 lossy summary를 만들며, time unrolling은 parameter 공유와 causal visibility를 드러냅니다.",
+      "순환 신경망(RNN)은 현재 입력과 직전 은닉 상태에 같은 규칙을 적용해 상태를 갱신한다. 크기가 고정된 요약에는 과거 정보가 일부만 남는다. 계산을 시간 순서로 펼치면 어떤 매개변수를 공유하고 어느 시점의 입력까지 쓰는지 보인다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rnn-state-transition",
-        role: "현재 input과 이전 state를 다음 state로 합칩니다.",
+        role: "현재 입력과 직전 상태를 합쳐 새 상태를 만든다.",
       },
       {
         id: "lossy-recurrent-state",
-        role: "과거가 고정 차원 state에 손실 압축되는 경계를 설명합니다.",
+        role: "과거 정보를 고정된 수의 좌표로 압축할 때 무엇을 잃을 수 있는지 살펴본다.",
       },
       {
         id: "time-unrolling",
-        role: "공유 cell을 finite time graph로 펼칩니다.",
+        role: "같은 셀을 반복해서 호출하는 과정을 유한한 길이의 계산 그래프로 펼친다.",
       },
       {
         id: "recurrent-directionality-boundary",
-        role: "Causal과 bidirectional recurrence의 future-access 경계를 구분합니다.",
+        role: "현재까지의 정보만 쓰는 인과적 모델과 미래 입력도 쓰는 양방향 모델을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -10849,44 +10849,44 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rnn-state-transition",
         sectionId: "overview",
         intuition:
-          "같은 작은 계산기가 새 관측과 직전 메모를 받아 다음 메모를 만듭니다.",
-        workedExample: "h=tanh(0.8h_prev+0.5x), h0=0, x1=1이면 h1≈0.462입니다.",
+          "같은 작은 계산기가 새로 관측한 값과 직전 메모를 받아 다음 메모를 만든다.",
+        workedExample: "두 시점에 같은 식 h=tanh(0.8h_prev+0.5x)를 쓴다. h₀=0에서 x₁=1을 넣으면 h₁≈0.462다.",
         boundary:
-          "Sequence 길이가 늘어도 weight는 한 벌이지만 time dependency와 activation은 늘어납니다.",
+          "입력이 길어져도 가중치는 한 벌이다. 앞선 계산을 기다리는 횟수와 학습 중에 저장할 활성값은 늘어난다.",
       },
       {
         id: "lossy-recurrent-state",
         sectionId: "overview",
-        intuition: "원문을 다시 찾는 대신 H개 숫자로 계속 요약해 넘깁니다.",
+        intuition: "앞에서 읽은 내용을 H개 숫자로 요약해 다음 시점에 넘긴다.",
         workedExample:
-          "서로 다른 prefix가 같은 h에 도달하면 같은 다음 x에서 이후 출력도 같아집니다.",
-        boundary: "Hidden state는 주소형 저장소나 lossless code가 아닙니다.",
+          "서로 다른 두 입력열을 읽고 같은 상태 h에 이르면 같은 다음 입력 x를 줘도 구분할 수 없다. 같은 규칙으로 계산한 다음 상태와 그 상태에서 얻는 출력도 같다.",
+        boundary: "은닉 상태에는 원문의 위치를 지정해 다시 읽는 기능이 없다. 모든 입력을 손실 없이 복원할 수 있다는 보장도 없다.",
       },
       {
         id: "time-unrolling",
         sectionId: "architecture",
         intuition:
-          "Self-loop를 실행 순서대로 펼쳐 어느 state가 다음 state를 기다리는지 봅니다.",
+          "셀로 되돌아오는 화살표를 실행 순서로 펼치면 어떤 상태를 먼저 계산해야 다음 상태를 구할 수 있는지 보인다.",
         workedExample:
-          "길이 3이면 h1,h2,h3 값은 다르지만 Wxh·Whh·b는 모두 같습니다.",
-        boundary: "세 cell을 서로 다른 layer나 parameter로 세지 않습니다.",
+          "길이 3인 예에서 h₁, h₂, h₃은 서로 다르지만 세 시점 모두 같은 Wₓₕ와 Wₕₕ, 편향 b를 쓴다.",
+        boundary: "그림에 셀이 세 번 나와도 서로 다른 층이나 매개변수 세 벌로 세지 않는다.",
       },
       {
         id: "recurrent-directionality-boundary",
         sectionId: "architecture",
         intuition:
-          "왼쪽에서 온 state만 쓰는지, 오른쪽에서 읽은 state도 합치는지 구분합니다.",
+          "왼쪽에서 전해진 상태만 쓰는지, 오른쪽에서 거꾸로 읽은 상태도 합치는지 살펴본다.",
         workedExample:
-          "Offline tagging은 forward/backward state를 합칠 수 있지만 streaming generation은 미래 state를 쓸 수 없습니다.",
+          "문장 전체를 받은 뒤 각 단어에 꼬리표를 붙일 때는 양쪽 상태를 합칠 수 있다. 실시간으로 다음 토큰을 생성할 때는 미래 상태를 쓸 수 없다.",
         boundary:
-          "Bidirectional accuracy 이득은 causal deployment 가능성을 보장하지 않습니다.",
+          "양방향 모델의 정확도가 높더라도 미래 입력 없이 동작해야 하는 서비스에 그대로 쓸 수 있다는 보장은 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 shape",
+        label: "00 모양",
         relation:
-          "Input·state·projection·activation의 한 step 형태를 고정합니다.",
+          "한 시점의 입력과 상태가 각각 몇 차원인지 확인하고 가중치를 곱한 뒤 활성화 함수를 적용한다.",
         concepts: [
           "coordinate-vector",
           "affine-layer",
@@ -10895,18 +10895,18 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 memory",
-        relation: "고정 state가 과거를 압축하는 한계를 봅니다.",
+        label: "01 기억",
+        relation: "크기가 고정된 상태로 과거를 요약할 때 생기는 한계를 살펴본다.",
         concepts: ["rnn-state-transition", "lossy-recurrent-state"],
       },
       {
-        label: "02 time",
-        relation: "같은 cell을 시간축으로 펼칩니다.",
+        label: "02 시간",
+        relation: "같은 셀을 거듭 호출하는 계산을 시간 순서대로 펼친다.",
         concepts: ["rnn-state-transition", "time-unrolling"],
       },
       {
-        label: "03 direction",
-        relation: "Causal과 bidirectional visibility를 분리합니다.",
+        label: "03 방향",
+        relation: "인과적 모델과 양방향 모델이 각각 어느 시점의 입력까지 쓰는지 비교한다.",
         concepts: ["time-unrolling", "recurrent-directionality-boundary"],
       },
     ],
@@ -10914,28 +10914,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Scalar RNN h=tanh(0.8h_prev+0.5x), h0=0, x1=1, x2=0의 h1,h2를 계산하세요.",
+          "수 하나로 상태를 나타내는 RNN의 식이 h=tanh(0.8h_prev+0.5x)다. h₀=0, x₁=1, x₂=0이면 h₁과 h₂는 각각 얼마일까?",
         answerChecklist: [
-          "h1=tanh(0.5)",
-          "h1≈0.462",
-          "h2=tanh(0.8×0.462)",
-          "h2≈0.354",
-          "past trace transformed",
-          "same transition",
+          "h₁=tanh(0.5)다.",
+          "첫 상태는 약 0.462다.",
+          "둘째 입력은 0이므로 h₂=tanh(0.8×h₁)이고, h₁에 근삿값 0.462를 넣어도 된다.",
+          "둘째 상태는 약 0.354다.",
+          "첫 입력의 영향은 가중치와 tanh를 거치며 크기가 달라진다.",
+          "두 시점 모두 같은 상태 갱신 규칙을 쓴다.",
         ],
         requiredConcepts: ["rnn-state-transition"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "x_t와 h_{t-1}, h_t의 역할과 shape를 구분하세요.",
+        question: "현재 입력 x_t, 직전 상태 h_{t-1}, 새 상태 h_t는 각각 어떤 역할을 하며 몇 차원일까?",
         answerChecklist: [
-          "current observation",
-          "previous summary",
-          "new summary",
-          "D input",
-          "H hidden",
-          "batch omitted",
+          "x_t는 지금 관측한 입력이다.",
+          "h_{t-1}은 직전 시점까지 읽은 내용을 요약한 값이다.",
+          "h_t는 현재 입력도 반영한 새 요약이다.",
+          "입력 벡터의 차원은 D다.",
+          "이전 상태와 새 상태의 차원은 모두 H다.",
+          "여기서는 배치 차원을 생략했다.",
         ],
         requiredConcepts: ["rnn-state-transition", "coordinate-vector"],
         sectionId: "overview",
@@ -10943,28 +10943,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "서로 다른 prefix가 같은 h에 도달하면 왜 다음 같은 x에서 구분되지 않나요?",
+          "서로 다른 두 입력열을 읽고 같은 상태 h에 이르면 다음에 같은 입력 x를 받아도 왜 두 경우를 구별하지 못할까?",
         answerChecklist: [
-          "deterministic transition",
-          "same x",
-          "same h",
-          "same next h",
-          "same output condition",
-          "lossy collision",
+          "같은 값에 같은 규칙을 적용하면 결과가 하나로 정해진다고 가정한다.",
+          "두 경우의 다음 입력 x가 같다.",
+          "앞서 계산한 상태 h도 같다.",
+          "따라서 다음 상태도 같다.",
+          "같은 출력층에 들어가는 값이 같으므로 예측 분포가 같다.",
+          "서로 다른 과거가 같은 상태에 이른 순간 그 둘을 구분하는 정보가 사라진다.",
         ],
         requiredConcepts: ["lossy-recurrent-state"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "D=10,H=20 vanilla RNN cell의 parameter 수를 계산하세요.",
+        question: "입력 차원 D=10, 상태 차원 H=20일 때 편향을 한 벡터로 두는 기본 RNN 셀에는 매개변수가 몇 개일까?",
         answerChecklist: [
-          "HD",
-          "H squared",
-          "bias H",
-          "200+400+20",
-          "620",
-          "independent of T",
+          "입력 가중치는 HD개다.",
+          "순환 가중치는 H²개다.",
+          "편향 벡터 하나에는 H개가 들어 있다.",
+          "각 항을 더하면 200+400+20이다.",
+          "매개변수는 모두 620개다.",
+          "입력 길이 T가 달라져도 이 수는 그대로다.",
         ],
         requiredConcepts: ["rnn-state-transition"],
         sectionId: "architecture",
@@ -10972,28 +10972,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "길이 3 unroll에서 공유되는 값과 시점마다 달라지는 값을 나누세요.",
+          "길이 3인 입력열을 시간 순서로 펼치면 세 시점이 공유하는 값과 시점마다 달라지는 값은 각각 무엇일까?",
         answerChecklist: [
-          "shared Wxh",
-          "shared Whh",
-          "shared bias",
-          "different x",
-          "different h",
-          "three calls",
+          "입력 가중치 Wₓₕ를 공유한다.",
+          "순환 가중치 Wₕₕ를 공유한다.",
+          "편향 bₕ도 한 벌만 쓴다.",
+          "각 시점에 입력 1, 0, 1을 차례로 넣는다.",
+          "이 예에서 상태는 약 0.462, 0.354, 0.654로 바뀐다.",
+          "한 셀을 세 번 호출한다.",
         ],
         requiredConcepts: ["time-unrolling"],
         sectionId: "architecture",
       },
       {
         level: "basic",
-        question: "Causal RNN과 bidirectional RNN의 입력 가시성을 비교하세요.",
+        question: "인과적 RNN과 양방향 RNN은 각각 어느 시점의 입력까지 쓸 수 있을까?",
         answerChecklist: [
-          "past only",
-          "forward state",
-          "future pass",
-          "combined state",
-          "offline fit",
-          "streaming leak",
+          "인과적 RNN은 현재까지 도착한 입력만 쓴다.",
+          "앞에서부터 읽은 순방향 상태를 다음 시점에 넘긴다.",
+          "양방향 RNN은 뒤에서 거꾸로 읽으며 미래 입력도 반영한다.",
+          "같은 위치의 순방향 상태와 역방향 상태를 합친다.",
+          "문장 전체를 받은 뒤 단어에 꼬리표를 붙이는 작업에 적합하다.",
+          "아직 도착하지 않은 입력을 쓰면 실시간 생성에서 미래 정보가 새어 든다.",
         ],
         requiredConcepts: ["recurrent-directionality-boundary"],
         sectionId: "architecture",
@@ -11001,15 +11001,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Layer depth와 time depth가 만드는 dependency를 따로 그리세요.",
+          "층을 더 쌓을 때와 입력열을 더 늘릴 때 새로 생기는 의존 관계를 그림에서 어떻게 구분할까?",
         answerChecklist: [
-          "vertical layer edge",
-          "horizontal time edge",
-          "same-layer previous state",
-          "lower-layer same time",
-          "two axes",
-          "latency path",
-          "activation storage",
+          "세로 화살표는 층 사이를 잇는다.",
+          "가로 화살표는 인접한 시점을 잇는다.",
+          "같은 층의 직전 상태가 왼쪽에서 온다.",
+          "같은 시점의 아래층 상태가 밑에서 온다.",
+          "시간축과 층을 쌓는 축은 서로 다르다.",
+          "두 방향 모두 앞선 계산을 기다리는 경로가 길어지면 지연이 늘 수 있다.",
+          "학습할 때는 각 층과 시점의 활성값도 저장해야 한다.",
         ],
         requiredConcepts: ["time-unrolling"],
         sectionId: "architecture",
@@ -11017,15 +11017,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hidden width를 늘리면 lossless memory가 되는가를 collision 관점에서 반박하세요.",
+          "은닉 상태의 차원을 늘려도 원문을 손실 없이 보존한다고 보장할 수 없는 이유는 무엇일까? 서로 다른 입력열이 같은 상태에 이르는 경우를 생각해 보자.",
         answerChecklist: [
-          "finite dimension",
-          "many prefixes",
-          "task objective",
-          "possible collisions",
-          "no address lookup",
-          "capacity tradeoff",
-          "empirical test",
+          "은닉 상태의 차원과 각 좌표의 저장 정밀도에는 한계가 있다.",
+          "길이를 제한하지 않으면 서로 다른 입력열의 수는 계속 늘어난다.",
+          "모델은 학습 과제에 필요한 정보를 남기도록 훈련한다.",
+          "서로 다른 입력열이 같은 상태에 이를 수 있다.",
+          "원문의 위치를 지정해 값을 읽는 기능은 없다.",
+          "차원을 늘리면 용량과 계산 비용이 늘지만 완전한 복원은 보장되지 않는다.",
+          "앞부분만 다른 입력열을 넣고 상태와 예측이 실제로 구별되는지 비교한다.",
         ],
         requiredConcepts: ["lossy-recurrent-state"],
         sectionId: "overview",
@@ -11033,16 +11033,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Offline tagger와 live generator의 recurrent direction release test를 설계하세요.",
+          "문장 전체에 꼬리표를 붙이는 모델과 실시간 생성 모델을 배포하기 전에 미래 입력을 쓰는지 어떻게 확인할까?",
         answerChecklist: [
-          "same fixture",
-          "future perturbation",
-          "causal output unchanged",
-          "bidirectional may change",
-          "latency",
-          "state size",
-          "leakage assertion",
-          "rollback",
+          "같은 문장과 같은 비교 위치를 두 모델의 시험에 쓴다.",
+          "비교 위치 뒤의 입력만 바꾼다.",
+          "인과적 모델의 현재 출력은 그대로여야 한다.",
+          "양방향 모델의 현재 출력은 달라질 수 있다.",
+          "결과를 얻기까지 걸린 시간을 잰다.",
+          "저장하는 상태의 크기를 잰다.",
+          "실시간 모델에서 미래 입력을 바꿨을 때 현재 출력이 바뀌면 검사를 통과시키지 않는다.",
+          "문제가 생기면 검증한 이전 버전으로 되돌린다.",
         ],
         requiredConcepts: ["recurrent-directionality-boundary"],
         sectionId: "architecture",
@@ -11050,17 +11050,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "RNN state transition 구현의 shape·weight sharing·reset release gate를 작성하세요.",
+          "RNN의 상태 갱신을 구현한 뒤 배포하려면 입력과 상태의 크기, 매개변수 공유, 상태 초기화를 어떻게 검사해야 할까?",
         answerChecklist: [
-          "D/H receipt",
-          "scalar fixture",
-          "shared parameter identity",
-          "sequence reset",
-          "batch isolation",
-          "causal direction",
-          "reference parity",
-          "failure case",
-          "rollback",
+          "입력 차원 D와 상태 차원 H를 기록하고 실제 크기와 대조한다.",
+          "수 하나로 계산한 예시를 다시 실행한다.",
+          "각 시점이 같은 매개변수를 참조하는지 확인한다.",
+          "독립된 입력열을 새로 시작할 때 상태를 초기화한다.",
+          "같은 배치에 속한 입력열끼리 상태가 섞이지 않는지 확인한다.",
+          "인과적 모델이 미래 입력을 쓰지 않는지 확인한다.",
+          "구현의 각 시점 결과를 기준 계산과 비교한다.",
+          "초기화를 빠뜨렸을 때 앞 입력열이 다음 결과에 영향을 주는지 검사한다.",
+          "검사에 실패하면 검증된 이전 버전으로 되돌린다.",
         ],
         requiredConcepts: [
           "rnn-state-transition",
@@ -11075,12 +11075,12 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Finding Structure in Time",
         href: "https://doi.org/10.1207/s15516709cog1402_1",
         problem:
-          "고정 window 없이 sequence structure를 내부 state로 학습하는 문제",
+          "입력을 고정 길이로 잘라 쓰지 않고도 내부 상태로 입력열의 시간 구조를 학습하는 방법을 찾았다.",
         contribution:
-          "직전 hidden activation의 context copy를 쓰는 simple recurrent network를 제시",
-        assumptions: "1990년의 작은 network·synthetic language·training 조건",
-        evidenceScope: "논문의 word·letter prediction과 hidden-state 분석",
-        notClaim: "Lossless memory나 임의 길이 dependency의 보편 보장이 아님",
+          "직전 은닉층의 활성값을 문맥 층에 복사해 다음 입력과 함께 쓰는 단순 순환 신경망을 제안했다.",
+        assumptions: "1990년 당시의 작은 신경망과 인공 언어, 해당 실험의 학습 조건에서 얻은 결과다.",
+        evidenceScope: "논문에서는 글자와 단어를 예측하는 실험을 하고 은닉 상태를 분석했다.",
+        notClaim: "원문을 손실 없이 기억하거나 길이에 관계없이 의존 관계를 학습한다는 보장은 없다.",
         sectionId: "paper-elman",
       },
     ],
@@ -11358,26 +11358,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/bptt": {
     entryLevel: true,
     entryNote:
-      "미분·Jacobian을 모른다고 가정하고 공유 weight의 시점별 contribution 합에서 시작합니다.",
+      "미분이나 야코비안을 몰라도 된다. 같은 가중치를 여러 번 썼을 때 각 시점의 기여분을 더하는 일부터 시작한다.",
     coreIdea:
-      "BPTT는 finite unroll에 reverse-mode를 적용해 공유 parameter gradient를 합치며, recurrent Jacobian product의 크기와 gradient clipping, graph detach는 서로 다른 실패와 horizon을 제어합니다.",
+      "시간 역전파(BPTT)는 유한한 시점만큼 펼친 계산에 역방향 자동 미분을 적용해 공유 매개변수의 기울기를 모은다. 야코비안을 거듭 곱할 때 신호가 어떻게 달라지는지 살피고, 기울기 크기를 제한하는 일과 미분 경로를 끊는 일을 구별한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "bptt",
-        role: "시간축 graph를 역순으로 미분해 공유 gradient를 합산합니다.",
+        role: "시간축에 펼친 계산을 거꾸로 미분해 공유 가중치의 기울기를 더한다.",
       },
       {
         id: "recurrent-jacobian-product",
-        role: "먼 state 사이 local derivative의 ordered product를 설명합니다.",
+        role: "먼 시점 사이의 변화를 각 시점의 도함수로 계산할 때 곱하는 순서가 왜 중요한지 설명한다.",
       },
       {
         id: "gradient-norm-clipping",
-        role: "Exploding update의 전체 norm을 제한합니다.",
+        role: "지나치게 큰 기울기는 벡터의 전체 길이를 제한한다.",
       },
       {
         id: "truncated-bptt",
-        role: "State value carry와 derivative graph horizon을 분리합니다.",
+        role: "상태를 넘기는 범위와 미분 경로가 이어지는 범위를 구별한다.",
       },
     ],
     conceptExplanations: [
@@ -11385,50 +11385,50 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bptt",
         sectionId: "bptt",
         intuition:
-          "펼친 계산표를 끝에서 되짚어 같은 weight가 만든 모든 책임을 더합니다.",
+          "끝에서부터 계산을 거슬러 올라가 같은 가중치를 쓴 모든 자리의 기여분을 더한다.",
         workedExample:
-          "시점별 contribution 2,-1,3은 한 W update 전에 4로 합칩니다.",
-        boundary: "별도 미분 법칙이 아니라 finite graph의 reverse-mode입니다.",
+          "기여분이 2, −1, 3이면 세 수를 더한 4로 W를 한 번 갱신한다.",
+        boundary: "유한한 계산 그래프에서 쓰던 역방향 미분 법칙을 그대로 적용한다.",
       },
       {
         id: "recurrent-jacobian-product",
-        sectionId: "bptt",
+        sectionId: "jacobian-product",
         intuition:
-          "먼 변화는 매 transition의 회전과 배율을 순서대로 통과합니다.",
+          "먼 상태까지 변화가 전달될 때 시점마다 방향과 크기가 차례로 바뀐다.",
         workedExample:
-          "Scalar local derivative 0.5가 10번이면 0.5^10≈0.00098입니다.",
+          "한 시점의 미분계수가 매번 0.5인 스칼라 예에서 10번을 거치면 0.5^10≈0.00098이 된다.",
         boundary:
-          "Matrix는 방향별 scale과 순서가 달라 spectral radius 하나로 전체 trajectory를 판정하지 않습니다.",
+          "행렬을 곱할 때는 방향과 순서가 중요하다. 스펙트럼 반지름만으로 비선형 궤적 전체를 판정할 수는 없다.",
       },
       {
         id: "gradient-norm-clipping",
-        sectionId: "bptt",
+        sectionId: "clipping",
         intuition:
-          "너무 긴 gradient 화살표의 방향은 두고 길이만 threshold로 줄입니다.",
-        workedExample: "g=(6,8), c=5면 norm 10이므로 (3,4)가 됩니다.",
+          "기울기를 나타내는 화살표가 너무 길면 방향은 유지한 채 길이를 상한까지 줄인다.",
+        workedExample: "g=(6,8)이고 상한 c=5라면 길이가 10이므로 모든 성분을 절반으로 줄여 (3,4)를 얻는다.",
         boundary:
-          "Exploding update를 줄일 뿐 vanishing signal을 키우지 않습니다.",
+          "너무 큰 기울기를 줄여도 이미 작아진 신호가 되살아나지는 않는다.",
       },
       {
         id: "truncated-bptt",
-        sectionId: "bptt",
+        sectionId: "truncate",
         intuition:
-          "State 값은 다음 chunk로 넘기고 오래된 계산 영수증만 끊습니다.",
+          "다음 구간에 상태 값을 넘기되 앞선 계산으로 돌아가는 미분 경로는 끊는다.",
         workedExample:
-          "h128을 detach해 다음 chunk h0로 쓰면 forward context는 이어지지만 gradient는 첫 chunk로 가지 않습니다.",
+          "마지막 상태 h128에 detach를 적용하고 다음 구간의 첫 상태 h0로 쓰면 앞의 정보가 이어진다. 뒷 구간의 기울기는 첫 구간으로 돌아가지 못한다.",
         boundary:
-          "Truncation 길이는 direct credit horizon이지 empirical memory 전체가 아닙니다.",
+          "구간 길이는 기울기가 직접 닿을 수 있는 범위를 정한다. 실제로 얼마나 오래 기억하는지는 따로 측정한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 graph",
-        relation: "공유 transition을 finite graph로 펼칩니다.",
+        label: "00 계산 그래프",
+        relation: "같은 계산을 반복한 자리를 시간축에 유한한 횟수만큼 펼친다.",
         concepts: ["time-unrolling", "backpropagation", "bptt"],
       },
       {
-        label: "01 sensitivity",
-        relation: "Local Jacobian을 시간 순서대로 합성합니다.",
+        label: "01 민감도",
+        relation: "한 시점의 야코비안을 시간 순서대로 곱한다.",
         concepts: [
           "chain-rule",
           "jacobian-matrix",
@@ -11436,8 +11436,8 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "02 norm",
-        relation: "Exploding update 크기를 제한합니다.",
+        label: "02 길이 제한",
+        relation: "지나치게 큰 기울기의 길이를 제한한다.",
         concepts: [
           "euclidean-norm",
           "recurrent-jacobian-product",
@@ -11445,8 +11445,8 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "03 lifetime",
-        relation: "Value carry와 graph lifetime을 분리합니다.",
+        label: "03 미분 범위",
+        relation: "상태 값이 넘어가는 범위와 미분을 위해 계산 기록을 남겨 두는 범위를 나눈다.",
         concepts: ["lossy-recurrent-state", "bptt", "truncated-bptt"],
       },
     ],
@@ -11454,14 +11454,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공유 weight contribution 2,-1,3의 최종 gradient를 계산하세요.",
+          "한 가중치의 기울기에 세 시점이 각각 2, −1, 3을 보탰다. 최종 기울기는 얼마일까?",
         answerChecklist: [
-          "sum contributions",
-          "2-1+3",
-          "4",
-          "one shared weight",
-          "one optimizer update",
-          "not per-time weights",
+          "모든 시점의 기여분을 합친다.",
+          "2−1+3을 계산한다.",
+          "기울기는 4다.",
+          "세 시점이 한 가중치를 공유한다.",
+          "옵티마이저로 한 번 갱신한다.",
+          "시점마다 독립된 가중치가 있다고 가정하면 안 된다.",
         ],
         requiredConcepts: ["bptt"],
         sectionId: "bptt",
@@ -11469,143 +11469,143 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재 state gradient의 직접 loss 경로와 미래 state 경로를 구분하세요.",
+          "현재 손실에서 바로 오는 기울기와 다음 상태를 거쳐 온 기울기는 어떻게 다를까?",
         answerChecklist: [
-          "current loss derivative",
-          "next-state Jacobian",
-          "future delta",
-          "transpose map",
-          "add paths",
-          "reverse order",
+          "현재 손실을 현재 상태에 대해 미분한다.",
+          "다음 상태를 현재 상태에 대해 미분한 야코비안을 구한다.",
+          "다음 상태의 기울기에는 그 뒤의 손실이 반영돼 있다.",
+          "야코비안을 전치해 다음 상태의 기울기에 곱한다.",
+          "직접 온 값과 미래에서 온 값을 더한다.",
+          "마지막 시점부터 거꾸로 계산한다.",
         ],
         requiredConcepts: ["bptt"],
-        sectionId: "bptt",
+        sectionId: "state-gradient",
       },
       {
         level: "basic",
         question:
-          "Local derivative 0.5가 10 step 반복될 때 scale을 계산하세요.",
+          "각 시점의 미분계수가 0.5라면 10번을 지난 뒤 크기는 몇 배가 될까?",
         answerChecklist: [
-          "0.5 power 10",
-          "0.000976",
-          "about 0.001",
-          "vanishing",
-          "long distance",
-          "scalar simplification",
+          "0.5를 10번 곱한다.",
+          "0.5¹⁰은 0.0009765625다.",
+          "약 0.001배다.",
+          "반복할수록 기울기가 작아진다.",
+          "먼 시점의 영향일수록 전달하기 어렵다.",
+          "한 방향의 배율이 일정한 스칼라 예다.",
         ],
         requiredConcepts: ["recurrent-jacobian-product"],
-        sectionId: "bptt",
+        sectionId: "jacobian-product",
       },
       {
         level: "basic",
         question:
-          "Local derivative 1.2가 10 step 반복될 때 scale을 계산하세요.",
+          "각 시점의 미분계수가 1.2라면 10번을 지난 뒤 크기는 몇 배가 될까?",
         answerChecklist: [
-          "1.2 power 10",
-          "about 6.19",
-          "growth",
-          "exploding direction",
-          "not all directions",
-          "trajectory condition",
+          "1.2를 10번 곱한다.",
+          "약 6.19배다.",
+          "신호가 처음보다 커진다.",
+          "이 방향으로 계속 커지면 기울기가 폭발할 수 있다.",
+          "모든 방향이 함께 커질 필요는 없다.",
+          "실제 배율은 상태가 지나온 경로에 달려 있다.",
         ],
         requiredConcepts: ["recurrent-jacobian-product"],
-        sectionId: "bptt",
+        sectionId: "jacobian-product",
       },
       {
         level: "basic",
         question:
-          "g=(6,8), threshold 5의 global norm clipping 결과를 계산하세요.",
+          "기울기 g=(6,8)의 전체 길이를 상한 5로 제한하면 어떤 벡터가 될까?",
         answerChecklist: [
-          "norm 10",
-          "scale 0.5",
-          "result 3,4",
-          "direction preserved",
-          "norm 5",
-          "not element clipping",
+          "길이는 √(6²+8²)=10이다.",
+          "상한을 길이로 나누면 5/10=0.5다.",
+          "두 성분을 절반으로 줄이면 (3,4)다.",
+          "모든 성분에 같은 수를 곱해 방향을 보존했다.",
+          "바뀐 길이는 5다.",
+          "성분별로 5에서 자르면 (5,5)가 된다.",
         ],
         requiredConcepts: ["gradient-norm-clipping"],
-        sectionId: "bptt",
+        sectionId: "clipping",
       },
       {
         level: "basic",
         question:
-          "128-token truncated BPTT에서 carry되는 것과 끊기는 것을 구분하세요.",
+          "토큰 128개마다 시간 역전파를 끊으면 무엇을 다음 구간에 넘기고 어디서 미분을 멈출까?",
         answerChecklist: [
-          "hidden value carried",
-          "same sequence",
-          "graph detached",
-          "gradient stops",
-          "activation freed",
-          "forward context continues",
+          "마지막 은닉 상태의 값을 넘긴다.",
+          "같은 입력이 이어지는 다음 구간의 초기 상태로 쓴다.",
+          "이전 계산과의 미분 연결을 끊는다.",
+          "다음 구간의 기울기는 경계에서 멈춘다.",
+          "앞 구간에서 역전파가 끝나면 불필요한 활성값을 해제할 수 있다.",
+          "앞에서 읽은 정보는 순방향으로 계속 전해질 수 있다.",
         ],
         requiredConcepts: ["truncated-bptt"],
-        sectionId: "bptt",
+        sectionId: "truncate",
       },
       {
         level: "advanced",
         question:
-          "Whh scale 1.1, tanh derivative 0.01일 때 local scale과 해석을 쓰세요.",
+          "순환 가중치 Wₕₕ의 배율이 1.1이고 tanh의 도함수가 0.01이라면 한 시점의 배율은 얼마일까? 이 값에서 무엇을 알 수 있을까?",
         answerChecklist: [
-          "multiply",
-          "0.011",
-          "vanishing possible",
-          "weight alone insufficient",
-          "state dependent derivative",
-          "matrix directions",
-          "trajectory",
+          "가중치의 배율에 tanh의 도함수를 곱한다.",
+          "1.1×0.01=0.011이다.",
+          "같은 배율이 반복되면 기울기가 사라질 수 있다.",
+          "가중치가 1보다 크다는 사실만으로 기울기가 커진다고 판단할 수 없다.",
+          "도함수는 현재 상태에 달려 있다.",
+          "행렬에서는 방향별 배율도 봐야 한다.",
+          "실제 상태가 지나온 경로에서 확인한다.",
         ],
         requiredConcepts: ["recurrent-jacobian-product"],
-        sectionId: "bptt",
+        sectionId: "jacobian-product",
       },
       {
         level: "advanced",
         question:
-          "Clipping이 vanishing gradient 해결책이 아닌 반례를 설명하세요.",
+          "기울기가 작아졌을 때 클리핑으로 신호를 키울 수 없는 이유를 보여 주는 반례는 무엇일까?",
         answerChecklist: [
-          "small incoming gradient",
-          "norm below threshold",
-          "min factor one",
-          "unchanged signal",
-          "no amplification",
-          "separate architecture",
-          "measure histogram",
+          "길이가 0.01인 기울기를 예로 든다.",
+          "상한을 1로 두면 현재 길이가 더 작다.",
+          "min(1,1/0.01)은 1이다.",
+          "처리한 뒤에도 길이는 0.01이다.",
+          "클리핑은 약한 신호를 증폭하지 않는다.",
+          "기억 경로를 바꾸는 구조도 따로 검토한다.",
+          "기울기 길이의 분포를 기록해 확인한다.",
         ],
         requiredConcepts: [
           "gradient-norm-clipping",
           "recurrent-jacobian-product",
         ],
-        sectionId: "bptt",
+        sectionId: "clipping",
       },
       {
         level: "advanced",
         question:
-          "Forward 1024-token state와 128-token credit horizon을 구분하는 experiment를 설계하세요.",
+          "상태를 1024개 토큰에 걸쳐 전달하고 128개마다 미분 경로를 끊었다. 상태가 쓰인 범위와 기울기가 닿은 범위를 따로 재려면 실험을 어떻게 설계할까?",
         answerChecklist: [
-          "carry state across chunks",
-          "detach every 128",
-          "dependency probe distances",
-          "gradient inspection",
-          "behavior memory",
-          "separate metrics",
-          "same weights",
-          "counterexample",
+          "토큰 1024개를 읽으며 상태를 계속 넘긴다.",
+          "128개마다 detach를 적용한다.",
+          "정답에 필요한 단서를 여러 거리에 둔다.",
+          "마지막 손실에서 앞 구간 상태까지 미분 경로가 남았는지 살핀다.",
+          "단서를 바꿨을 때 마지막 예측이 달라지는지도 잰다.",
+          "예측의 변화와 기울기의 도달 범위를 나눠 기록한다.",
+          "두 실험에서 가중치를 동일하게 유지한다.",
+          "먼 단서가 예측에 영향을 줘도 경계 너머에 직접 미분 경로가 없을 수 있다.",
         ],
         requiredConcepts: ["truncated-bptt", "lossy-recurrent-state"],
-        sectionId: "bptt",
+        sectionId: "truncate",
       },
       {
         level: "advanced",
-        question: "BPTT release gate를 작성하세요.",
+        question: "시간 역전파 구현을 배포하기 전에 어떤 결과를 확인하고 어떤 경우에 이전 버전으로 돌아가야 할까?",
         answerChecklist: [
-          "finite unroll reference",
-          "shared gradient sum",
-          "Jacobian fixture",
-          "vanish/explode cases",
-          "clip norm",
-          "detach boundary",
-          "state carry",
-          "memory bound",
-          "rollback",
+          "짧은 계산을 전부 펼친 기준 구현을 준비한다.",
+          "공유 가중치의 기울기가 시점별 기여분의 합인지 비교한다.",
+          "답을 아는 야코비안 곱으로 순서를 확인한다.",
+          "신호가 사라지는 예와 커지는 예를 모두 넣는다.",
+          "클리핑 뒤 길이와 방향을 확인한다.",
+          "정해 둔 경계에서 미분이 끊겼는지 확인한다.",
+          "같은 입력이 이어질 때 상태 값은 보존돼야 한다.",
+          "구간 길이별 메모리 사용량을 예산과 대조한다.",
+          "기준값이 틀리거나 한도를 넘으면 배포를 멈추고 이전 버전으로 되돌린다.",
         ],
         requiredConcepts: [
           "bptt",
@@ -11613,7 +11613,7 @@ export const ARTICLE_LEARNING: Readonly<
           "gradient-norm-clipping",
           "truncated-bptt",
         ],
-        sectionId: "bptt",
+        sectionId: "truncate",
       },
     ],
     papers: [
@@ -11621,34 +11621,34 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Backpropagation Through Time: What It Does and How to Do It",
         href: "https://doi.org/10.1109/5.58337",
         problem:
-          "Differentiable dynamic system의 parameter derivative를 시간 dependency 전체에서 계산",
+          "미분 가능한 동적 시스템에서 시간에 따라 이어지는 계산 전체를 거쳐 매개변수의 도함수를 구한다.",
         contribution:
-          "Time-unrolled system에 ordered derivative와 backpropagation을 적용",
-        assumptions: "Known differentiable subsystem과 finite computation",
-        evidenceScope: "논문의 dynamic-system formulation과 algorithm",
-        notClaim: "무한 stream constant-memory exact 학습을 뜻하지 않음",
+          "시스템을 시간축에 펼친 뒤 연산 순서에 따른 미분과 역전파를 적용한다.",
+        assumptions: "변화 규칙을 알고 각 부분을 미분할 수 있는 유한한 계산을 가정한다.",
+        evidenceScope: "논문에서 동적 시스템을 식으로 나타낸 부분과 역전파 알고리즘을 확인했다.",
+        notClaim: "끝없이 이어지는 입력에서도 일정한 메모리만으로 정확한 기울기를 구할 수 있다고 보장하지 않는다.",
         sectionId: "paper-bptt",
       },
       {
         title: "On the Difficulty of Training Recurrent Neural Networks",
         href: "https://arxiv.org/abs/1211.5063",
-        problem: "긴 trajectory에서 gradient가 사라지거나 폭발하는 메커니즘",
-        contribution: "반복 Jacobian 분석과 exploding gradient용 norm clipping",
-        assumptions: "논문의 differentiable dynamics·trajectory·실험 조건",
-        evidenceScope: "이론 분석과 synthetic·language experiment",
+        problem: "긴 경로에서 기울기가 사라지거나 폭발하는 원인을 설명한다.",
+        contribution: "야코비안을 거듭 곱한 결과를 분석하고 큰 기울기의 전체 길이를 제한한다.",
+        assumptions: "논문에서 다룬 미분 가능한 동역학과 상태가 거쳐 온 경로, 실험 조건에 한정한다.",
+        evidenceScope: "이론 분석과 합성 자료 및 언어 과제의 실험을 함께 살핀다.",
         notClaim:
-          "Spectral radius 하나의 보편 판정이나 clipping의 vanishing 해결이 아님",
+          "스펙트럼 반지름 하나로 모든 경우를 판단할 수 없으며 클리핑으로 작은 신호를 키울 수도 없다.",
         sectionId: "paper-rnn-gradient",
       },
       {
         title: "On Training Recurrent Networks with Truncated BPTT",
         href: "https://arxiv.org/abs/1807.03396",
-        problem: "Truncation이 학습되는 시간 의존성에 미치는 영향",
+        problem: "미분 경로를 자르는 위치가 모델이 학습하는 시간 의존성에 미치는 영향을 살핀다.",
         contribution:
-          "Speech task의 online·batch decoding과 truncated training 분석",
-        assumptions: "논문의 speech task·decoding·architecture",
-        evidenceScope: "논문의 context·lookahead 실험",
-        notClaim: "Truncation 길이가 보편 memory 길이라는 뜻이 아님",
+          "음성 과제에서 실시간 해독과 일괄 해독을 비교하고 시간 역전파를 구간별로 끊어 학습한 결과를 분석한다.",
+        assumptions: "논문의 음성 과제와 해독 방식, 신경망 구조를 전제로 한다.",
+        evidenceScope: "얼마나 긴 맥락을 쓰는지, 입력을 얼마나 앞서 보는지 비교한 실험에 근거한다.",
+        notClaim: "모든 모델의 기억 길이가 미분 구간과 일치한다고 일반화할 수는 없다.",
         sectionId: "paper-truncated-bptt",
       },
     ],
@@ -11656,22 +11656,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/lstm": {
     entryLevel: true,
     entryNote:
-      "RNN·sigmoid·BPTT를 안다고 가정하지 않고 scalar cell 한 step의 보존·쓰기·공개 계산부터 시작합니다.",
+      "순환 신경망, 시그모이드, 시간 역전파를 안다고 가정하지 않는다. 한 시점에 셀 값 하나를 얼마나 남기고 더하고 내보낼지부터 계산한다.",
     coreIdea:
-      "LSTM은 recurrent memory를 cell state와 exposed hidden state로 나누고 sigmoid gate가 channel별 보존·기록·공개 비율을 정하며, direct cell derivative는 forget-gate product로 남습니다.",
+      "LSTM은 셀 상태와 밖으로 내보낼 은닉 상태를 따로 둔다. 세 게이트가 시그모이드로 각 자리에서 얼마나 남기고 더하고 내보낼지 정한다. 셀을 직접 잇는 경로의 미분값은 망각 게이트를 시점마다 곱한 값이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lstm-dual-state",
-        role: "Cell memory와 exposed hidden의 계산 경로를 분리합니다.",
+        role: "셀에 남길 값과 은닉 상태로 내보낼 값을 나눠 계산한다.",
       },
       {
         id: "lstm-soft-gates",
-        role: "Forget·input·output의 channel별 비율을 만듭니다.",
+        role: "망각 게이트와 입력 게이트, 출력 게이트가 각 자리에서 쓸 비율을 정한다.",
       },
       {
         id: "forget-gate-retention",
-        role: "Direct cell path의 장기 derivative를 계산합니다.",
+        role: "여러 시점에 걸쳐 셀을 직접 잇는 경로의 미분값을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -11679,36 +11679,36 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lstm-dual-state",
         sectionId: "overview",
         intuition:
-          "보존·쓰기를 하는 메모장 C와 밖에 보여 주는 메모 h를 따로 둡니다.",
+          "이전 값에 새 내용을 더해 쌓는 셀 상태 C와 그중 밖으로 내보낼 은닉 상태 h를 따로 둔다.",
         workedExample:
-          "Cprev=2,f=0.5,i=0.75,g=0.5,o=0.5면 C=1.375,h≈0.44입니다.",
+          "이전 셀 값이 2이고 f=0.5, i=0.75, g=0.5, o=0.5라면 C=1.375, h≈0.44다.",
         boundary:
-          "C를 장기 기억, h를 단기 기억이라는 고정 의미로 해석하지 않습니다.",
+          "C를 장기 기억, h를 단기 기억이라는 고정된 역할로 해석하지 않는다.",
       },
       {
         id: "lstm-soft-gates",
         sectionId: "gates",
         intuition:
-          "세 스위치가 cell 전체를 켜는 대신 channel마다 0–1 비율을 냅니다.",
-        workedExample: "Forget logit 1이면 f=sigmoid(1)≈0.731입니다.",
+          "세 게이트는 셀 전체를 한꺼번에 켜고 끄지 않는다. 자리마다 0과 1 사이의 비율을 따로 정한다.",
+        workedExample: "망각 게이트의 점수가 1이면 시그모이드를 거친 비율은 f=σ(1)≈0.731이다.",
         boundary:
-          "Gate order·bias layout·peephole·projection은 implementation마다 다릅니다.",
+          "게이트의 순서와 편향을 저장하는 방식은 구현마다 다르다. 셀을 게이트에 직접 연결하는 피프홀이나 투영층을 쓰는지도 확인한다.",
       },
       {
         id: "forget-gate-retention",
         sectionId: "cell-state",
         intuition:
-          "Cell direct lane의 한 step 미분에는 forget gate가 그대로 남습니다.",
+          "셀을 직접 잇는 한 시점의 연결을 미분하면 망각 게이트 값이 그대로 남는다.",
         workedExample:
-          "f=0.99가 100 step이면 direct retention은 0.99^100≈0.366입니다.",
+          "f=0.99가 100번 이어지면 직접 경로로 전해지는 비율은 0.99¹⁰⁰≈0.366이다.",
         boundary:
-          "Gate network의 indirect path를 제외한 contribution이며 전체 Jacobian과 같지 않습니다.",
+          "게이트를 거치는 간접 경로는 제외한 값이다. 이것만으로는 전체 미분을 모은 야코비 행렬을 구할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 baseline",
-        relation: "Vanilla recurrent state와 long gradient 문제를 봅니다.",
+        label: "00 기본 순환망",
+        relation: "기본 순환 신경망의 상태가 바뀌는 과정과 긴 구간을 거칠 때 생기는 기울기 문제를 살펴본다.",
         concepts: [
           "rnn-state-transition",
           "lossy-recurrent-state",
@@ -11716,19 +11716,19 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 state",
-        relation: "Memory lane과 exposed hidden을 분리합니다.",
+        label: "01 셀 상태",
+        relation: "셀에 남기는 값과 은닉 상태로 내보내는 값을 나눠 계산한다.",
         concepts: ["tanh-activation", "lstm-dual-state"],
       },
       {
-        label: "02 gates",
-        relation: "Channel별 보존·쓰기·공개 비율을 만듭니다.",
+        label: "02 게이트",
+        relation: "각 자리에서 이전 값을 남길 비율과 새 값을 더할 비율, 밖으로 내보낼 비율을 구한다.",
         concepts: ["sigmoid-activation", "lstm-soft-gates", "lstm-dual-state"],
       },
       {
-        label: "03 retention",
+        label: "03 기억 보존",
         relation:
-          "Direct cell derivative의 horizon을 계산하고, truncated BPTT가 그 학습 경로를 어디서 끊는지 구분합니다.",
+          "셀을 직접 잇는 경로를 따라 과거의 변화가 얼마나 오래 남는지 계산한다. 절단 역전파에서는 그 학습 신호가 어디서 끊기는지도 구분한다.",
         concepts: [
           "chain-rule",
           "lstm-dual-state",
@@ -11740,28 +11740,28 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "LSTM의 C_t와 h_t 역할을 구분하세요.",
+        question: "LSTM에서 셀 상태 C_t와 은닉 상태 h_t는 각각 어디에 쓰일까?",
         answerChecklist: [
-          "cell memory lane",
-          "additive update",
-          "hidden exposed",
-          "next gates",
-          "output layer",
-          "two states",
+          "셀 상태 C_t는 이전 값에서 남긴 몫을 다음 시점으로 넘긴다.",
+          "여기에 새로 기록할 몫을 더한다.",
+          "은닉 상태 h_t는 셀에서 읽어 밖으로 내보내는 값이다.",
+          "다음 시점의 게이트는 h_t를 입력으로 쓴다.",
+          "출력층에서도 h_t를 읽는다.",
+          "C_t와 h_t는 역할이 다른 두 상태다.",
         ],
         requiredConcepts: ["lstm-dual-state"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Cprev=2,f=.5,i=.75,g=.5,o=.5의 C와 h를 계산하세요.",
+        question: "이전 셀 값이 2이고 f=0.5, i=0.75, g=0.5, o=0.5라면 C와 h는 각각 얼마일까?",
         answerChecklist: [
-          "retained 1",
-          "write .375",
-          "C 1.375",
-          "tanh C",
-          "times .5",
-          "h about .44",
+          "이전 값에서 0.5 × 2 = 1을 남긴다.",
+          "새 후보에서 0.75 × 0.5 = 0.375를 더한다.",
+          "두 몫을 합치면 C=1.375다.",
+          "tanh(1.375)는 약 0.88이다.",
+          "읽은 값에 출력 게이트 0.5를 곱한다.",
+          "따라서 h는 약 0.44다.",
         ],
         requiredConcepts: ["lstm-dual-state", "lstm-soft-gates"],
         sectionId: "overview",
@@ -11769,28 +11769,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Forget·input·output gate가 각각 어느 값에 곱해지는지 설명하세요.",
+          "망각 게이트, 입력 게이트, 출력 게이트는 각각 어느 값에 곱할까?",
         answerChecklist: [
-          "f times old C",
-          "i times candidate",
-          "sum new C",
-          "o times tanh C",
-          "channelwise",
-          "different roles",
+          "망각 게이트 f는 이전 셀 값에 곱한다.",
+          "입력 게이트 i는 후보 값 g에 곱한다.",
+          "두 결과를 더하면 새 셀 값 C가 된다.",
+          "출력 게이트 o는 tanh(C)에 곱한다.",
+          "각 자리에서 따로 곱한다.",
+          "게이트마다 남기고 더하고 내보내는 역할이 다르다.",
         ],
         requiredConcepts: ["lstm-soft-gates"],
         sectionId: "gates",
       },
       {
         level: "basic",
-        question: "D=3,H=2 기본 LSTM parameter 수를 계산하세요.",
+        question: "기본 LSTM의 입력 크기는 D=3, 은닉 상태 크기는 H=2다. 출력 한 자리당 편향이 하나라면 매개변수는 몇 개일까?",
         answerChecklist: [
-          "four blocks",
-          "D+H+1",
-          "6",
-          "4×2×6",
-          "48",
-          "no peephole projection",
+          "세 게이트와 후보를 합쳐 네 묶음이다.",
+          "한 자리의 가중치와 편향은 D+H+1개다.",
+          "3+2+1이므로 6개다.",
+          "묶음마다 두 자리이므로 4×2×6으로 계산한다.",
+          "총 48개다.",
+          "피프홀과 별도의 투영층이 없고 한 자리의 편향을 하나로 합쳐 센다.",
         ],
         requiredConcepts: ["lstm-soft-gates"],
         sectionId: "gates",
@@ -11798,28 +11798,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Forget bias 1의 초기 gate 값과 20-step retention을 계산하세요.",
+          "다른 항은 0이고 망각 게이트의 초기 편향이 1이라면 f는 얼마일까? 같은 f가 20번 이어지면 처음 변화의 얼마가 남을까?",
         answerChecklist: [
-          "sigmoid 1",
-          "about .731",
-          "power 20",
-          "about .0019",
-          "not long-memory guarantee",
-          "learned later",
+          "다른 점수가 0이면 시그모이드에 1을 넣는다.",
+          "망각 게이트 값은 약 0.731이다.",
+          "이 값이 일정하면 20번 뒤의 비율은 0.731²⁰이다.",
+          "직접 경로에는 약 0.0019만 남는다.",
+          "편향 1이 장기 기억을 보장하지는 않는다.",
+          "이후의 비율은 학습에 따라 달라진다.",
         ],
         requiredConcepts: ["lstm-soft-gates", "forget-gate-retention"],
         sectionId: "gates",
       },
       {
         level: "basic",
-        question: "f=0.99가 100 step일 때 direct retention을 계산하세요.",
+        question: "f=0.99를 100번 곱하면 셀을 직접 잇는 경로에 처음 변화의 얼마가 남을까?",
         answerChecklist: [
-          "product",
-          ".99 power 100",
-          "about .366",
-          "one channel",
-          "direct path",
-          "still decay",
+          "시점별 망각 게이트 값을 모두 곱한다.",
+          "0.99를 100번 곱하면 0.99¹⁰⁰이다.",
+          "약 0.366이 남는다.",
+          "셀 한 자리에서 계산한 값이다.",
+          "셀을 직접 잇는 경로만 센다.",
+          "한 번에 1에 가까운 비율을 남겨도 시간이 지나면 줄어든다.",
         ],
         requiredConcepts: ["forget-gate-retention"],
         sectionId: "cell-state",
@@ -11827,15 +11827,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fused 4H gate tensor를 checkpoint에서 잘못된 order로 복사하는 반례를 설명하세요.",
+          "저장한 가중치 행렬의 4H개 행을 다른 순서로 복사하면 어떻게 될까? 후보와 출력의 순서를 바꾼 예로 설명해 보자.",
         answerChecklist: [
-          "same shape",
-          "different gate order",
-          "chunks swapped",
-          "sigmoid/tanh roles",
-          "silent wrong outputs",
-          "layout receipt",
-          "reference parity",
+          "두 가중치의 모양은 같다고 하자.",
+          "i, f, g, o로 저장한 값을 i, f, o, g 순으로 읽는다.",
+          "셋째 구간과 넷째 구간의 역할이 바뀐다.",
+          "후보 점수에 시그모이드가, 출력 게이트 점수에 tanh가 적용된다.",
+          "크기 오류 없이도 출력이 틀릴 수 있다.",
+          "저장한 구간의 순서와 배치를 기록해 대조한다.",
+          "기준 구현에 같은 입력을 넣어 계산 결과가 일치하는지 확인한다.",
         ],
         requiredConcepts: ["lstm-soft-gates"],
         sectionId: "gates",
@@ -11843,15 +11843,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Direct derivative와 full derivative가 다른 이유를 graph path로 설명하세요.",
+          "셀을 바로 잇는 경로의 미분값과 전체 미분값은 어떤 경로 때문에 달라질까?",
         answerChecklist: [
-          "direct C edge",
-          "factor f",
-          "gate depends on h/input",
-          "indirect paths",
-          "cross-channel terms",
-          "sum path contributions",
-          "do not equate",
+          "이전 셀에서 새 셀로 바로 이어지는 연결이 있다.",
+          "그 연결만 미분하면 f가 남는다.",
+          "게이트는 직전 은닉 상태와 현재 입력에 따라 달라진다.",
+          "이전 셀이 은닉 상태와 게이트를 거쳐 새 셀에 미치는 영향도 있다.",
+          "전체 미분에는 서로 다른 자리끼리 주고받는 영향이 들어간다.",
+          "같은 지점으로 이어지는 경로마다 구한 미분값을 더한다.",
+          "직접 경로의 곱 하나를 전체 미분으로 볼 수 없다.",
         ],
         requiredConcepts: ["forget-gate-retention", "lstm-dual-state"],
         sectionId: "cell-state",
@@ -11859,32 +11859,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "LSTM state가 1024 token을 carry해도 BPTT horizon 128일 수 있는 이유를 설명하세요.",
+          "LSTM이 토큰 1024개에 걸쳐 상태를 전달해도 시간 역전파는 128개로 제한될 수 있는 이유가 무엇일까?",
         answerChecklist: [
-          "C/h values carry",
-          "chunk detach",
-          "gradient stops",
-          "inference history",
-          "credit horizon",
-          "different metrics",
-          "probe separately",
+          "셀과 은닉 상태의 값은 토큰 1024개를 처리하는 동안 계속 넘길 수 있다.",
+          "128개마다 역전파 연결을 끊는다.",
+          "마지막 손실의 기울기는 직전 경계를 넘지 못한다.",
+          "추론에서는 경계 앞에서 읽은 입력도 결과에 영향을 줄 수 있다.",
+          "마지막 손실의 학습 신호는 마지막 128개 구간에만 직접 전해진다.",
+          "상태를 넘긴 길이와 기울기가 전달된 길이는 다르다.",
+          "과거 입력의 영향과 역전파가 닿은 범위를 따로 시험한다.",
         ],
         requiredConcepts: ["lstm-dual-state", "truncated-bptt"],
         sectionId: "cell-state",
       },
       {
         level: "advanced",
-        question: "LSTM release gate를 작성하세요.",
+        question: "LSTM 구현을 바꿨을 때 배포해도 되는지 어떤 기준으로 판단할까?",
         answerChecklist: [
-          "gate layout revision",
-          "scalar step fixture",
-          "C/h reset carry",
-          "f/i/o boundary",
-          "direct retention",
-          "BPTT detach",
-          "reference parity",
-          "gradient norm",
-          "rollback",
+          "게이트 구간을 저장하는 순서와 형식의 버전을 기록한다.",
+          "한 자리에서 C=1.375, h≈0.44가 나오는 예로 시험한다.",
+          "셀과 은닉 상태를 초기화할 때와 이어 쓸 때를 확인한다.",
+          "망각·입력·출력 게이트가 0이나 1에 가까운 경우를 시험한다.",
+          "직접 경로에 남은 비율을 계산값과 비교한다.",
+          "정한 경계에서 시간 역전파가 끊기는지 확인한다.",
+          "기준 구현과 같은 입력에서 같은 출력을 얻는지 확인한다.",
+          "기울기의 크기를 측정해 비정상적으로 커지는지 살핀다.",
+          "이상이 있으면 이전 구현으로 되돌릴 기준과 절차를 마련한다.",
         ],
         requiredConcepts: [
           "lstm-dual-state",
@@ -11898,33 +11898,33 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Long Short-Term Memory",
         href: "https://doi.org/10.1162/neco.1997.9.8.1735",
-        problem: "Long time lag에서 recurrent error가 사라지는 문제",
-        contribution: "Memory cell과 multiplicative input·output gate를 제안",
-        assumptions: "원 논문의 cell·task·training 조건",
-        evidenceScope: "원형 memory cell과 constant-error-flow 아이디어",
-        notClaim: "현대 forget-gate 포함 식 전체나 모든 장기 의존 해결이 아님",
+        problem: "멀리 떨어진 시점까지 오차 신호를 전달할 때 신호가 사라지는 문제를 다뤘다.",
+        contribution: "기억 셀과 입력 및 출력 게이트를 제안했다. 두 게이트는 각각의 값에 비율을 곱한다.",
+        assumptions: "원 논문에서 설정한 셀 구조와 과제, 학습 조건을 전제로 한다.",
+        evidenceScope: "원형 기억 셀에서 오차 신호를 일정하게 유지하는 아이디어를 확인할 수 있다.",
+        notClaim: "망각 게이트를 포함한 현대 LSTM의 전체 식을 제시하지는 않았다. 장기 의존성 문제를 모두 해결했다고 볼 수도 없다.",
         sectionId: "paper-lstm-original",
       },
       {
         title: "Learning to Forget: Continual Prediction with LSTM",
         href: "https://doi.org/10.1162/089976600300015015",
-        problem: "Continual sequence에서 오래된 internal state를 지우는 문제",
+        problem: "입력이 계속 이어지는 상황에서 오래된 내부 상태를 어떻게 지울지 다뤘다.",
         contribution:
-          "기존 memory cell에 forget gate를 추가해 오래된 internal state를 data-dependent하게 지우는 continual-sequence update를 제시",
-        assumptions: "논문의 continual prediction setup",
-        evidenceScope: "Forget-gate architecture와 실험",
-        notClaim: "모든 channel을 오래 보존하는 universal policy가 아님",
+          "기억 셀에 망각 게이트를 더했다. 입력이 이어지는 동안에도 데이터에 따라 오래된 내부 상태를 얼마나 지울지 정한다.",
+        assumptions: "논문에서 설정한 연속 예측 조건에 따른 결과다.",
+        evidenceScope: "망각 게이트를 추가한 구조와 그 실험 결과를 확인할 수 있다.",
+        notClaim: "모든 자리에서 이전 값을 오래 유지할수록 좋다고 보장하지 않는다.",
         sectionId: "paper-forget-gate",
       },
       {
         title: "LSTM: A Search Space Odyssey",
         href: "https://arxiv.org/abs/1503.04069",
-        problem: "LSTM variant component의 효과를 공정하게 비교",
+        problem: "LSTM의 구성 요소를 바꿨을 때 효과가 어떻게 달라지는지 같은 기준으로 비교했다.",
         contribution:
-          "여러 task와 architecture configuration의 대규모 empirical comparison",
-        assumptions: "논문의 task·search space·optimizer budget",
-        evidenceScope: "보고된 ablation과 forget gate·output activation 관찰",
-        notClaim: "현재 hardware·모든 task의 보편 순위가 아님",
+          "여러 과제에서 서로 다른 LSTM 구조를 대규모 실험으로 비교했다.",
+        assumptions: "논문에서 정한 과제와 탐색 범위, 최적화에 쓴 실험 예산을 전제로 한다.",
+        evidenceScope: "구성 요소를 빼거나 바꾼 실험에서 망각 게이트와 출력 활성화 함수가 미친 영향을 보여 준다.",
+        notClaim: "오늘날의 하드웨어와 모든 과제에서 같은 순위가 나온다고 볼 수 없다.",
         sectionId: "paper-lstm-odyssey",
       },
     ],
@@ -12223,73 +12223,73 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/seq2seq": {
     recursiveTeaching: true,
     coreIdea:
-      "Seq2Seq는 source sequence X를 조건으로 target sequence Y의 probability를 모델링합니다. 초기 구조는 encoder의 마지막 LSTM state를 decoder에 한 번 넘기고 autoregressive하게 token을 생성했지만, 이 fixed-context interface가 긴 source의 위치별 정보를 다시 읽지 못하게 하면서 attention이 등장했습니다.",
+      "Seq2Seq는 원문 X가 주어졌을 때 번역문 Y가 나올 확률을 구한다. 초기 모델은 인코더의 마지막 LSTM 상태를 한 번 넘겼다. 디코더는 그 상태에서 출발해 자기가 고른 토큰을 입력으로 쓰며 번역을 이어 갔다. 긴 원문의 특정 위치를 다시 읽을 길이 없다는 제약을 줄이려고 어텐션이 등장했다.",
     assumedKnowledge: [
       {
         id: "conditional-probability",
-        role: "Source와 이전 target token을 알고 있을 때 다음 token probability를 읽습니다.",
+        role: "원문과 앞서 쓴 번역을 알 때 다음 토큰이 나올 확률을 구한다.",
       },
       {
         id: "probability-chain-rule",
-        role: "Target sequence 전체의 probability를 prefix별 conditional product로 분해합니다.",
+        role: "번역문 전체의 확률을 앞부분이 주어졌을 때 각 토큰이 나올 조건부확률의 곱으로 나타낸다.",
       },
       {
         id: "log-product-rule",
-        role: "Sequence probability product를 token log-probability의 합으로 바꿉니다.",
+        role: "토큰별 확률을 곱한 값에 로그를 취하면 각 토큰의 로그 확률을 더한 값이 된다.",
       },
       {
         id: "probability-distribution",
-        role: "각 decoder step의 vocabulary probability 합이 1임을 읽습니다.",
+        role: "디코더가 토큰을 하나 고를 때마다 모든 후보의 확률을 더하면 1이다.",
       },
       {
         id: "cross-entropy-nll",
-        role: "정답 target token에 준 probability를 training loss로 바꿉니다.",
+        role: "정답 토큰에 준 확률로 학습 손실을 계산한다.",
       },
       {
         id: "lstm-dual-state",
-        role: "Encoder 마지막 hidden·cell state와 decoder initial state의 계산 계약을 읽습니다.",
+        role: "인코더의 마지막 은닉 상태와 셀 상태로 디코더의 초깃값을 구한다.",
       },
       {
         id: "recurrent-deployment-contract",
-        role: "State width·sequence latency·memory와 quality를 같은 budget에서 비교합니다.",
+        role: "같은 자원으로 상태 벡터의 크기를 바꿔 가며 문장 처리 시간과 메모리 사용량, 번역 품질을 비교한다.",
       },
       {
         id: "affine-layer",
-        role: "서로 다른 encoder·decoder state space를 learned projection으로 연결합니다.",
+        role: "학습한 행렬로 인코더 상태를 디코더에 맞는 크기로 바꾸고 편향을 더한다.",
       },
       {
         id: "bptt",
-        role: "Recurrent encoder와 decoder의 시간축 parameter gradient를 계산합니다.",
+        role: "시간을 거슬러 올라가며 순환형 인코더와 디코더의 매개변수별 기울기를 계산한다.",
       },
     ],
     introducedHere: [
       {
         id: "conditional-sequence-model",
-        role: "가변 길이 source를 조건으로 가변 길이 target의 probability를 정의합니다.",
+        role: "길이가 제각각인 원문이 주어졌을 때 길이가 다른 여러 번역문이 나올 확률을 정의한다.",
       },
       {
         id: "encoder-decoder-state-handoff",
-        role: "Source에서 target generator로 조건 정보를 넘기는 초기 interface를 설명합니다.",
+        role: "초기 모델에서 원문을 읽은 인코더가 번역문을 쓸 디코더에 어떤 정보를 넘기는지 살펴본다.",
       },
       {
         id: "autoregressive-decoding",
-        role: "선택한 token이 다음 step 조건이 되는 inference loop를 추적합니다.",
+        role: "번역할 때 방금 선택한 토큰이 다음 토큰을 고르는 조건으로 들어가는 과정을 따라간다.",
       },
       {
         id: "beam-search",
-        role: "제한된 search budget에서 여러 prefix를 유지하는 근사 탐색을 설명합니다.",
+        role: "탐색에 쓸 계산량이 한정돼 있을 때 여러 접두사를 남겨 좋은 번역을 찾는 근사 탐색 방법을 살펴본다.",
       },
       {
         id: "teacher-forcing",
-        role: "Training에서 dataset의 정답 target prefix를 다음-token 조건으로 사용합니다.",
+        role: "학습할 때 자료에 있는 정답의 앞부분을 조건으로 다음 토큰을 예측한다.",
       },
       {
         id: "exposure-bias",
-        role: "Training prefix와 inference prefix의 source가 달라지는 현상을 진단합니다.",
+        role: "학습할 때 보는 정답과 실제 번역에서 모델이 쓴 앞부분이 달라지면 어떤 일이 생기는지 확인한다.",
       },
       {
         id: "fixed-context-bottleneck",
-        role: "마지막 state 하나만 전달할 때 source 위치별 접근 경로가 사라지는 제약을 설명합니다.",
+        role: "인코더의 마지막 상태만 전달하면 디코더가 원문의 특정 위치를 직접 다시 읽지 못하는 이유를 알아본다.",
       },
     ],
     conceptExplanations: [
@@ -12297,175 +12297,175 @@ export const ARTICLE_LEARNING: Readonly<
         id: "conditional-sequence-model",
         sectionId: "overview",
         intuition:
-          "입력 전체를 읽은 뒤 정답 sequence를 한꺼번에 고르는 대신, 지금까지의 답을 조건으로 다음 token 하나의 확률을 반복해서 냅니다.",
+          "모델이 입력 전체를 읽고 지금까지 쓴 답을 조건으로 다음 토큰의 확률을 구한다. 이 과정을 반복해 번역문 전체의 확률을 얻는다.",
         workedExample:
-          "X=‘Thank you’에서 Y=(고마워,EOS)이면 P(Y|X)=P(고마워|X)P(EOS|고마워,X)로 분해합니다.",
+          "X=‘Thank you’이고 Y=(고마워,EOS)이면 P(Y|X)=P(고마워|X)P(EOS|고마워,X)다.",
         boundary:
-          "Chain-rule factorization은 architecture를 정하지 않습니다. RNN·Transformer가 서로 다른 계산으로 같은 probability contract를 구현할 수 있습니다.",
+          "확률을 연쇄법칙으로 분해해도 신경망의 구조까지 정해지지는 않는다. RNN과 트랜스포머는 서로 다른 방식으로 같은 종류의 조건부확률을 계산한다.",
         causalTrace: {
           answer:
-            "입력 전체를 읽은 뒤 정답 sequence를 한꺼번에 고르는 대신, 지금까지의 답을 조건으로 다음 token 하나의 확률을 반복해서 냅니다.",
+            "입력을 읽은 뒤 답을 한 토큰씩 이어 쓴다. 방금 쓴 답까지 조건에 넣어 다음 토큰이 나올 확률을 구한다.",
           followUpQuestion:
-            "Conditional sequence model이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "‘고마워’를 쓸 확률만 알면 원문을 ‘고마워’ 한마디로 번역하고 끝낼 확률도 알 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Chain-rule factorization은 architecture를 정하지 않습니다. RNN·Transformer가 서로 다른 계산으로 같은 probability contract를 구현할 수 있습니다.",
+            "‘고마워’ 뒤에 ‘요’를 붙일 수도 있어서 첫 토큰의 확률만으로는 부족하다. 연쇄법칙은 각 확률을 어떤 조건에서 구할지 정할 뿐 신경망의 구조까지 정하지 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. X=‘Thank you’에서 Y=(고마워,EOS)이면 P(Y|X)=P(고마워|X)P(EOS|고마워,X)로 분해합니다.",
+            "X=‘Thank you’이고 Y=(고마워,EOS)라면 P(Y|X)=P(고마워|X)P(EOS|고마워,X)다. 두 번째 항은 ‘고마워’를 쓴 뒤 끝낼 확률이다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Chain-rule factorization은 architecture를 정하지 않습니다. RNN·Transformer가 서로 다른 계산으로 같은 probability contract를 구현할 수 있습니다.",
+            "연쇄법칙으로 각 항을 구분해도 항마다 실제 확률을 계산해야 한다. 이 계산은 RNN과 트랜스포머가 서로 다른 방식으로 수행한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Chain-rule factorization은 architecture를 정하지 않습니다. RNN·Transformer가 서로 다른 계산으로 같은 probability contract를 구현할 수 있습니다.",
+            "입력과 앞서 쓴 답을 조건으로 다음 토큰의 확률을 구하는지 확인한다. 이 조건이 같으면 구조가 RNN이든 트랜스포머든 같은 연쇄법칙을 적용한다.",
         },
       },
       {
         id: "encoder-decoder-state-handoff",
         sectionId: "encoder",
         intuition:
-          "Source를 읽는 network가 남긴 마지막 메모를 target을 쓰는 network의 시작 상태로 건네는 learned 연결부입니다.",
+          "원문을 읽은 인코더가 마지막에 남긴 상태로 번역을 쓸 디코더의 초깃값을 정한다. 두 네트워크는 어떤 정보를 넘길지 함께 학습한다.",
         workedExample:
-          "Encoder의 (h_S,C_S)를 W_hh_S+b_h와 W_CC_S+b_C로 project해 decoder의 (s_0,m_0)을 만듭니다.",
+          "인코더의 (h_S,C_S)를 디코더의 (s_0,m_0)으로 바꾼다. 각각 W_hh_S+b_h와 W_CC_S+b_C를 계산하면 된다.",
         boundary:
-          "마지막 state가 인간이 정의한 문장 의미 벡터라는 뜻은 아니며 padding이 있으면 실제 마지막 source 위치를 골라야 합니다.",
+          "마지막 상태에 담기는 정보를 사람이 미리 문장의 의미로 정해 두지는 않는다. 패딩이 있으면 실제 원문이 끝난 위치의 상태를 골라야 한다.",
         causalTrace: {
           answer:
-            "Source를 읽는 network가 남긴 마지막 메모를 target을 쓰는 network의 시작 상태로 건네는 learned 연결부입니다.",
+            "인코더가 원문을 읽으며 갱신해 온 마지막 상태를 디코더의 시작 상태로 넘긴다. 어느 정보를 남길지는 두 네트워크가 함께 학습한다.",
           followUpQuestion:
-            "Encoder–decoder state handoff이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "원문 마지막 토큰 뒤에 빈칸을 채웠다면 디코더에는 어느 위치의 상태를 넘겨야 할까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 마지막 state가 인간이 정의한 문장 의미 벡터라는 뜻은 아니며 padding이 있으면 실제 마지막 source 위치를 골라야 합니다.",
+            "패딩까지 읽은 상태와 마지막 단어까지 읽은 상태는 달라질 수 있다. 빈칸을 뺀 마지막 위치를 골라야 한다. 그 상태가 사람이 정한 문장의 의미와 같다고 볼 근거는 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Encoder의 (h_S,C_S)를 W_hh_S+b_h와 W_CC_S+b_C로 project해 decoder의 (s_0,m_0)을 만듭니다.",
+            "원문 길이 S에서 (h_S,C_S)를 고른다. W_hh_S+b_h와 W_CC_S+b_C를 계산해 디코더의 (s_0,m_0)으로 쓴다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 마지막 state가 인간이 정의한 문장 의미 벡터라는 뜻은 아니며 padding이 있으면 실제 마지막 source 위치를 골라야 합니다.",
+            "행렬을 곱해 크기를 맞춰도 상태에 남길 정보는 모델이 학습한다. 사람이 정해 둔 의미가 들어간다고 보장할 수 없다. 패딩을 뺀 마지막 위치는 따로 골라야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 마지막 state가 인간이 정의한 문장 의미 벡터라는 뜻은 아니며 padding이 있으면 실제 마지막 source 위치를 골라야 합니다.",
+            "문장마다 패딩을 뺀 실제 길이를 확인한 뒤 그 위치의 상태를 넘긴다. 이 값이 사람이 정의한 의미와 같다고 가정하지 않는다.",
         },
       },
       {
         id: "autoregressive-decoding",
         sectionId: "decoder",
         intuition:
-          "한 글자를 선택하면 그 선택이 다음 질문의 일부가 되므로, 답을 왼쪽에서 오른쪽으로 한 step씩 확정합니다.",
+          "방금 고른 토큰을 다음 입력에 넣는다. 이렇게 한 토큰씩 정해 왼쪽부터 오른쪽으로 답을 이어 쓴다.",
         workedExample:
-          "SOS에서 ‘고마워’를 고른 뒤 prefix (SOS,고마워)에서 ‘요’를 고르고, 다음 step에서 EOS를 고르면 종료합니다.",
+          "SOS에서 ‘고마워’를 고른 뒤 (SOS,고마워)를 보고 ‘요’를 고른다. 다음에 EOS를 고르면 번역이 끝난다.",
         boundary:
-          "각 step의 가장 높은 probability를 고르는 greedy decoding이 전체 sequence probability의 global optimum을 보장하지 않습니다.",
+          "탐욕 탐색은 매번 가장 높은 확률의 토큰을 고른다. 그렇게 이어 쓴 답이 가능한 번역문 중에서 확률이 가장 높다고 보장할 수는 없다.",
         causalTrace: {
           answer:
-            "한 글자를 선택하면 그 선택이 다음 질문의 일부가 되므로, 답을 왼쪽에서 오른쪽으로 한 step씩 확정합니다.",
+            "한 토큰을 고르면 그 선택이 다음 토큰의 확률을 바꾼다. 모델은 자신이 쓴 앞부분을 조건으로 번역을 한 토큰씩 이어 간다.",
           followUpQuestion:
-            "Autoregressive decoding이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "매번 가장 확률이 높은 토큰을 고르면 전체 확률도 가장 높은 번역문을 얻을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 각 step의 가장 높은 probability를 고르는 greedy decoding이 전체 sequence probability의 global optimum을 보장하지 않습니다.",
+            "탐욕 탐색은 지금의 1등만 남긴다. 첫 토큰에서 버린 후보의 뒤를 더 이었을 때 전체 확률이 더 높아져도 돌아가지 못한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. SOS에서 ‘고마워’를 고른 뒤 prefix (SOS,고마워)에서 ‘요’를 고르고, 다음 step에서 EOS를 고르면 종료합니다.",
+            "시작 토큰 SOS 다음에 ‘고마워’를 고른다. 접두사 (SOS,고마워)를 보고 ‘요’를 붙인 뒤 EOS를 고르면 번역이 끝난다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 각 step의 가장 높은 probability를 고르는 greedy decoding이 전체 sequence probability의 global optimum을 보장하지 않습니다.",
+            "선택한 토큰이 다음 조건에 들어가므로 순서대로 생성해야 한다. 매번 가장 높은 확률을 고르는 탐욕 탐색에도 전체 확률이 가장 큰 답을 놓칠 위험이 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 각 step의 가장 높은 probability를 고르는 greedy decoding이 전체 sequence probability의 global optimum을 보장하지 않습니다.",
+            "한 후보만 따라가도 된다면 탐욕 탐색을 쓴다. 각 시점의 확률이 가장 높다는 이유만으로 문장 전체의 확률도 가장 높다고 결론 내리지는 않는다.",
         },
       },
       {
         id: "beam-search",
         sectionId: "decoder",
         intuition:
-          "가능한 문장을 모두 펼칠 수 없으므로, 매 step 누적 점수가 높은 prefix 몇 개만 후보로 남깁니다.",
+          "가능한 번역문을 모두 살펴보기 어려우므로 매번 누적 점수가 높은 접두사 몇 개만 남긴다.",
         workedExample:
-          "Beam width 2이면 첫 step의 상위 두 prefix를 확장한 뒤 네 개 이상의 후보 중 다시 누적 log score 상위 둘만 유지합니다.",
+          "빔의 폭이 2이면 첫 시점에 점수가 높은 접두사 둘을 남긴다. 각각을 늘려 만든 네 개 이상의 후보 중 누적 로그 점수가 높은 두 개만 남긴다.",
         boundary:
-          "Beam을 넓힌다고 task quality가 단조 증가하지 않으며 length bias·normalization·latency와 model calibration을 함께 확인해야 합니다.",
+          "빔을 넓힐 때마다 번역 품질이 좋아지지는 않는다. 길이에 따른 편향과 점수 정규화, 응답 시간, 예측 확률과 실제 빈도가 맞는지도 확인해야 한다.",
         causalTrace: {
           answer:
-            "가능한 문장을 모두 펼칠 수 없으므로, 매 step 누적 점수가 높은 prefix 몇 개만 후보로 남깁니다.",
+            "접두사 하나에 토큰을 붙일 때마다 후보 수가 빠르게 늘어난다. 빔 탐색은 누적 점수가 높은 일부 후보만 추려 다음 탐색으로 넘긴다.",
           followUpQuestion:
-            "Beam search이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "‘감사’가 처음에 2등이어도 ‘해요’를 더 붙였을 때 1등이 된다면 어떻게 그 후보를 남길까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Beam을 넓힌다고 task quality가 단조 증가하지 않으며 length bias·normalization·latency와 model calibration을 함께 확인해야 합니다.",
+            "한 접두사만 남기면 다음 토큰에서 순위가 뒤집히는 경우를 놓친다. 빔을 넓힌다고 품질이 계속 오르지는 않는다. 길이 편향과 점수 정규화, 응답 시간, 예측 확률의 보정 상태를 따져야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Beam width 2이면 첫 step의 상위 두 prefix를 확장한 뒤 네 개 이상의 후보 중 다시 누적 log score 상위 둘만 유지합니다.",
+            "폭이 2라면 첫 토큰에서 상위 두 접두사를 함께 늘린다. 네 개 이상 나온 후보를 누적 로그 점수로 비교해 다시 상위 두 개만 남긴다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Beam을 넓힌다고 task quality가 단조 증가하지 않으며 length bias·normalization·latency와 model calibration을 함께 확인해야 합니다.",
+            "폭을 넓히면 계산량이 늘지만 품질이 계속 오르지는 않는다. 길이 편향과 정규화, 응답 시간, 예측 확률이 실제 빈도와 얼마나 맞는지도 살핀다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Beam을 넓힌다고 task quality가 단조 증가하지 않으며 length bias·normalization·latency와 model calibration을 함께 확인해야 합니다.",
+            "빔의 폭을 바꿔 가며 번역 품질과 응답 시간을 잰다. 길이에 따른 편향과 정규화 효과, 확률 보정 상태를 함께 확인한다. 빔이 넓을수록 품질이 좋다고 가정하지 않는다.",
         },
       },
       {
         id: "teacher-forcing",
         sectionId: "training",
         intuition:
-          "연습 중에는 model의 이전 답 대신 교재에 적힌 정답 prefix를 보여 주어 각 다음-token 문제를 안정적으로 채점합니다.",
+          "학습할 때는 정답의 앞부분을 보여 주고 그다음 토큰을 맞히는지 채점한다. 앞에서 모델이 틀렸더라도 같은 조건에서 채점할 수 있다.",
         workedExample:
-          "Target A B C에서 C를 예측할 때 training은 model이 앞에서 무엇을 골랐든 정답 A B를 조건으로 줍니다.",
+          "정답이 A B C이면 학습할 때 C를 예측하는 조건은 정답 A B다. 모델이 앞서 무엇을 골랐든 같다.",
         boundary:
-          "Inference에는 정답 prefix가 없으며 recurrent decoder는 teacher forcing을 써도 state의 시간 dependency 때문에 완전히 병렬화되지 않습니다.",
+          "실제로 번역할 때는 앞의 정답을 모른다. 학습 때 정답을 주더라도 순환형 디코더는 직전 상태를 받아야 하므로 모든 시점을 병렬로 계산할 수 없다.",
         causalTrace: {
           answer:
-            "연습 중에는 model의 이전 답 대신 교재에 적힌 정답 prefix를 보여 주어 각 다음-token 문제를 안정적으로 채점합니다.",
+            "모델이 앞에서 무엇을 골랐든 다음 입력으로는 직전 정답을 쓴다. 각 토큰의 손실은 정답의 앞부분을 조건으로 계산한다.",
           followUpQuestion:
-            "Teacher forcing이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "학습할 때 다음 입력을 모두 안다면 순환형 디코더는 모든 시점을 한꺼번에 계산해도 될까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Inference에는 정답 prefix가 없으며 recurrent decoder는 teacher forcing을 써도 state의 시간 dependency 때문에 완전히 병렬화되지 않습니다.",
+            "직전 정답을 알아도 순환형 디코더의 직전 상태는 먼저 구해야 한다. 모든 시점을 병렬로 계산하지 못하는 이유다. 실제로 번역할 때는 앞의 정답도 알 수 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Target A B C에서 C를 예측할 때 training은 model이 앞에서 무엇을 골랐든 정답 A B를 조건으로 줍니다.",
+            "정답 A B C에서 C를 예측할 때는 앞서 모델이 무엇을 골랐든 A B를 보여 준다. 모델은 이 조건에서 C에 확률을 매긴다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Inference에는 정답 prefix가 없으며 recurrent decoder는 teacher forcing을 써도 state의 시간 dependency 때문에 완전히 병렬화되지 않습니다.",
+            "정답을 줘도 직전 상태에 의존하므로 모든 시점을 한꺼번에 계산할 수는 없다. 실제 번역에서는 그 정답을 모르므로 모델이 직접 만든 앞부분을 입력한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Inference에는 정답 prefix가 없으며 recurrent decoder는 teacher forcing을 써도 state의 시간 dependency 때문에 완전히 병렬화되지 않습니다.",
+            "다음 토큰을 예측할 때 이전 정답을 넣는지 먼저 확인한다. 이 학습 방식도 순환 상태의 시간 순서를 없애지 못하며 실제 생성에서는 앞의 정답을 쓸 수 없다.",
         },
       },
       {
         id: "exposure-bias",
         sectionId: "training",
         intuition:
-          "연습에서는 늘 정답 경로를 보지만 실제 생성에서는 자신의 선택을 다음 입력으로 받는 조건 차이입니다.",
+          "학습할 때는 늘 정답을 보고 다음 토큰을 고른다. 실제 번역에서는 모델이 앞서 고른 토큰을 다시 입력하므로 두 경우의 조건이 다르다.",
         workedExample:
-          "두 번째 token을 잘못 생성하면 세 번째 step은 training에서 보지 못한 prefix를 조건으로 prediction합니다.",
+          "두 번째 토큰을 잘못 고르면 세 번째 토큰을 예측할 때 학습 중에 보지 못한 접두사를 만날 수 있다.",
         boundary:
-          "모든 sequence 오류가 계속 누적된다는 법칙은 아니며 model의 self-recovery와 task별 failure를 실제로 측정해야 합니다.",
+          "모든 오류가 계속 쌓인다고 단정할 수 없다. 모델이 스스로 회복하는지, 어떤 작업에서 실제로 실패하는지 따로 측정해야 한다.",
         causalTrace: {
           answer:
-            "연습에서는 늘 정답 경로를 보지만 실제 생성에서는 자신의 선택을 다음 입력으로 받는 조건 차이입니다.",
+            "학습할 때 조건으로 쓰는 정답과 모델이 실제로 번역하면서 쓰는 앞부분이 달라질 수 있다. 이런 조건 차이를 노출 편향이라고 한다.",
           followUpQuestion:
-            "Exposure bias이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "모델이 앞부분을 한 번 다르게 썼다면 그 뒤로도 오류가 계속 커질까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 모든 sequence 오류가 계속 누적된다는 법칙은 아니며 model의 self-recovery와 task별 failure를 실제로 측정해야 합니다.",
+            "학습과 실제 생성의 조건이 달라도 모델이 스스로 회복할 때가 있다. 모든 작업의 오류가 계속 쌓인다고 단정하지 말고 실제로 실패하는 경우를 측정해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 두 번째 token을 잘못 생성하면 세 번째 step은 training에서 보지 못한 prefix를 조건으로 prediction합니다.",
+            "두 번째 토큰을 틀렸다면 세 번째 예측부터 조건이 달라진다. 학습할 때 한 번도 보지 못한 접두사를 직접 만든 뒤 이어 써야 할 수도 있다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 모든 sequence 오류가 계속 누적된다는 법칙은 아니며 model의 self-recovery와 task별 failure를 실제로 측정해야 합니다.",
+            "모델이 스스로 회복한 사례만으로 모든 작업에서 안전하다고 결론 내릴 수 없다. 오류가 계속 쌓이는지도 작업마다 직접 측정해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 모든 sequence 오류가 계속 누적된다는 법칙은 아니며 model의 self-recovery와 task별 failure를 실제로 측정해야 합니다.",
+            "접두사를 일부러 바꾼 뒤 모델이 스스로 회복하는지와 전체 품질이 어떻게 달라지는지 작업별로 잰다. 모든 오류가 계속 누적된다고 가정하지 않는다.",
         },
       },
       {
         id: "fixed-context-bottleneck",
         sectionId: "limitations",
         intuition:
-          "긴 source를 메모 한 장으로 요약한 뒤 원문을 치워 버리면 decoder가 필요한 위치를 다시 펼쳐 볼 수 없는 제약입니다.",
+          "긴 원문을 한 장에 요약해 넘기고 원문을 치우면 번역하는 쪽은 필요한 위치를 다시 펼쳐 볼 수 없다. 고정된 요약만 쓰는 모델도 같은 제약을 받는다.",
         workedExample:
-          "Decoder의 모든 target step이 같은 마지막 encoder state q(X)에서 시작하고 source h_1…h_S를 직접 조회하지 못합니다.",
+          "디코더가 처음에 받은 인코더의 마지막 상태 q(X)에 의존해 모든 토큰을 쓴다. 각 위치의 h_1…h_S는 직접 다시 읽지 못한다.",
         boundary:
-          "State dimension만 키우면 자동으로 해결되는 문제가 아니며 attention도 finite memory·compute와 interpretation 한계를 가집니다.",
+          "상태 벡터의 크기만 늘려도 원문을 다시 읽는 문제는 풀리지 않는다. 어텐션도 쓸 수 있는 메모리와 계산량이 한정돼 있고 가중치를 해석하는 데 한계가 있다.",
         causalTrace: {
           answer:
-            "긴 source를 메모 한 장으로 요약한 뒤 원문을 치워 버리면 decoder가 필요한 위치를 다시 펼쳐 볼 수 없는 제약입니다.",
+            "원문을 한 번 읽고 마지막 상태만 넘기면 긴 문장을 번역하는 내내 그 요약에 의존해야 한다. 필요한 위치를 직접 다시 읽을 길이 없기 때문이다.",
           followUpQuestion:
-            "Fixed-context bottleneck이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "요약 벡터의 크기를 늘리면 원문의 필요한 단어를 나중에 다시 읽을 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: State dimension만 키우면 자동으로 해결되는 문제가 아니며 attention도 finite memory·compute와 interpretation 한계를 가집니다.",
+            "상태의 크기만 늘려서는 원문의 특정 위치를 다시 읽지 못한다. 어텐션으로 읽을 때도 메모리와 계산량이 무한하지 않고 가중치 해석에는 한계가 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. Decoder의 모든 target step이 같은 마지막 encoder state q(X)에서 시작하고 source h_1…h_S를 직접 조회하지 못합니다.",
+            "인코더의 마지막 상태 q(X)를 받아 번역을 시작한다. 그 뒤 어떤 토큰을 쓰더라도 원문 각 위치의 h_1…h_S를 직접 조회할 방법은 없다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. State dimension만 키우면 자동으로 해결되는 문제가 아니며 attention도 finite memory·compute와 interpretation 한계를 가집니다.",
+            "상태 크기만 늘려서는 원문을 다시 읽을 수 없다. 어텐션으로 각 위치를 읽을 때는 메모리와 계산 비용이 들고 가중치만으로 예측 원인을 다 설명하지도 못한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: State dimension만 키우면 자동으로 해결되는 문제가 아니며 attention도 finite memory·compute와 interpretation 한계를 가집니다.",
+            "상태 크기만 늘린 모델과 어텐션으로 다시 읽는 모델을 같은 조건에서 비교한다. 크기만으로 해결된다고 보지 않고 메모리와 계산량, 해석의 한계도 함께 따진다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "문제",
-        relation: "Source를 조건으로 target sequence probability 정의",
+        relation: "원문이 주어졌을 때 번역문 전체가 나올 확률을 정한다.",
         concepts: [
           "conditional-probability",
           "probability-chain-rule",
@@ -12474,7 +12474,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "전달",
-        relation: "Encoder의 마지막 recurrent state를 decoder 초기 상태로 변환",
+        relation: "인코더의 마지막 순환 상태로 디코더의 초깃값을 구한다.",
         concepts: [
           "lstm-dual-state",
           "affine-layer",
@@ -12483,7 +12483,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "생성",
-        relation: "Next-token conditional을 반복하고 제한된 prefix를 탐색",
+        relation: "다음 토큰의 조건부확률을 반복해서 구하고 접두사를 몇 개만 남겨 탐색한다.",
         concepts: [
           "autoregressive-decoding",
           "log-product-rule",
@@ -12492,7 +12492,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "학습",
-        relation: "정답 prefix loss와 실제 생성 prefix의 차이를 구분",
+        relation: "정답을 보여 주고 구한 손실과 실제로 모델이 이어 쓰는 조건을 구분한다.",
         concepts: [
           "cross-entropy-nll",
           "teacher-forcing",
@@ -12503,7 +12503,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "병목",
         relation:
-          "Fixed state handoff의 source access 한계를 budget과 함께 찾아 attention으로 연결",
+          "마지막 상태만 넘겼을 때 원문을 다시 읽지 못하는 이유를 살피고 어텐션의 계산 비용을 따져 본다.",
         concepts: [
           "encoder-decoder-state-handoff",
           "fixed-context-bottleneck",
@@ -12515,11 +12515,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Target이 (A,B,EOS)일 때 P(Y|X)를 세 conditional probability의 곱으로 분해할 수 있을까요?",
+          "정답 Y가 (A,B,EOS)라면 P(Y|X)를 조건부확률 세 개의 곱으로 어떻게 나타낼까?",
         answerChecklist: [
           "P(A|X)를 첫 항으로 적는다.",
-          "P(B|A,X)와 P(EOS|A,B,X)를 이어 적는다.",
-          "독립성 가정 없이 chain rule을 썼다고 설명한다.",
+          "P(A|X)에 P(B|A,X)와 P(EOS|A,B,X)를 차례로 곱한다.",
+          "독립성을 가정할 필요 없이 확률의 연쇄법칙을 적용한다.",
         ],
         requiredConcepts: [
           "conditional-probability",
@@ -12531,11 +12531,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Encoder hidden width 4와 decoder width 3이 다를 때 state handoff projection의 shape와 역할을 설명할 수 있을까요?",
+          "인코더 은닉 상태의 크기가 4이고 디코더 쪽은 3이다. 상태를 넘길 때 쓰는 행렬은 크기가 얼마이고 어떤 일을 할까?",
         answerChecklist: [
-          "W_h shape를 [3,4]로 둔다.",
-          "h_S의 네 좌표를 decoder 세 좌표로 변환한다고 설명한다.",
-          "Cell state에는 별도 adapter가 필요할 수 있다고 말한다.",
+          "변환 행렬 W_h의 크기는 [3,4]다.",
+          "h_S의 네 좌표를 디코더가 쓸 세 좌표로 바꾼다.",
+          "셀 상태의 크기를 바꾸는 행렬도 따로 필요할 수 있다.",
         ],
         requiredConcepts: [
           "encoder-decoder-state-handoff",
@@ -12547,10 +12547,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정답 A B C의 C 예측에서 teacher-forced training과 autoregressive inference의 prefix가 어떻게 달라질 수 있을까요?",
+          "정답 A B C에서 C를 예측한다. 학습 때 이전 정답을 넣는 경우와 실제 번역에서 직접 이어 쓰는 경우에 어떤 앞부분을 보게 될까?",
         answerChecklist: [
-          "Training은 정답 A B를 사용한다고 말한다.",
-          "Inference는 model이 생성한 prefix를 사용한다고 말한다.",
+          "학습할 때는 정답 A B가 조건으로 주어진다.",
+          "실제 번역에서는 모델이 직접 쓴 앞부분을 조건으로 삼는다.",
           "앞선 오류 뒤에도 반드시 계속 틀린다고 단정하지 않는다.",
         ],
         requiredConcepts: [
@@ -12563,12 +12563,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SOS에서 token A를 고르고 다음 step에서 EOS를 고르는 autoregressive decoder가 state·input·종료 조건을 어떻게 갱신하는지 설명할 수 있을까요?",
+          "디코더가 SOS를 받고 A를 고른 뒤 다음에 EOS를 골랐다. 각 시점의 입력과 상태는 어떻게 달라지고 생성은 언제 끝날까?",
         answerChecklist: [
-          "첫 step은 SOS embedding과 이전 decoder state에서 next-token distribution을 만든다고 설명한다.",
-          "선택한 A가 다음 step input이 되어 새 state와 distribution을 만든다고 설명한다.",
-          "EOS를 선택하면 generation이 종료된다고 말한다.",
-          "각 선택이 다음 조건이 되므로 recurrent inference가 순차적이라고 설명한다.",
+          "첫 시점에는 SOS의 임베딩과 이전 디코더 상태로 다음 토큰의 확률 분포를 구한다.",
+          "선택한 A를 다음 입력으로 삼아 새 상태와 확률 분포를 구한다.",
+          "EOS를 고르면 생성을 끝낸다.",
+          "매번 고른 토큰이 다음 입력이 되므로 순환형 디코더는 차례로 생성한다.",
         ],
         requiredConcepts: [
           "autoregressive-decoding",
@@ -12579,12 +12579,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 valid target token의 정답 probability가 0.8과 0.5이고 세 번째 위치가 padding일 때 masked token-average NLL을 계산할 수 있을까요?",
+          "정답 토큰 두 개에 준 확률이 0.8과 0.5이고 세 번째 칸은 패딩이다. 마스크를 적용한 토큰당 평균 음의 로그 우도(NLL)는 얼마일까?",
         answerChecklist: [
-          "Mask를 (1,1,0)으로 두고 valid-token normalizer N=2를 계산한다.",
-          "Padding 위치는 loss 합에서 제외한다.",
-          "Loss를 −(log 0.8+log 0.5)/2≈0.458로 계산한다.",
-          "이 값은 gold prefix에서의 teacher-forced conditional loss라고 제한한다.",
+          "마스크는 (1,1,0)이고 유효한 토큰 수는 N=2다.",
+          "패딩 위치의 손실은 더하지 않는다.",
+          "자연로그로 계산한 평균 손실은 −(ln 0.8+ln 0.5)/2≈0.458이다.",
+          "앞에 정답을 보여 주는 교사 강요 방식으로 구한 조건부 손실이다.",
         ],
         requiredConcepts: [
           "cross-entropy-nll",
@@ -12596,12 +12596,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Attention weight가 (0.25,0.75)이고 source state가 h₁=(2,0), h₂=(0,4)일 때 context vector를 계산하고 weight의 의미를 설명할 수 있을까요?",
+          "어텐션 가중치가 (0.25,0.75)이고 원문 상태는 h₁=(2,0), h₂=(0,4)다. 문맥 벡터는 얼마이고 각 가중치는 무엇을 뜻할까?",
         answerChecklist: [
-          "Attention weight가 source 축에서 0.25+0.75=1임을 확인한다.",
-          "c=0.25h₁+0.75h₂=(0.5,3)을 계산한다.",
-          "Target step마다 다른 source read를 만들 수 있다고 설명한다.",
-          "Weight만으로 prediction의 완전한 인과 설명을 단정하지 않는다.",
+          "원문의 두 위치에 둔 가중치의 합은 0.25+0.75=1이다.",
+          "가중합은 c=0.25h₁+0.75h₂=(0.5,3)이다.",
+          "가중치는 각 위치의 상태를 반영하는 비율이다. 출력 시점마다 원문을 다른 비율로 읽을 수 있다.",
+          "가중치만으로 예측의 원인을 완전히 설명할 수는 없다.",
         ],
         requiredConcepts: [
           "fixed-context-bottleneck",
@@ -12612,11 +12612,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 step 후보 a,b의 log score가 −0.1,−0.2이고 다음 후보 확장의 log score가 a→x −2.0, a→y −2.2, b→x −0.1, b→y −0.3일 때 beam width 2가 남길 prefix는 무엇일까요?",
+          "첫 후보 a와 b의 로그 점수는 −0.1과 −0.2다. 이어 붙일 때 더하는 점수는 a→x −2.0, a→y −2.2, b→x −0.1, b→y −0.3이다. 폭이 2인 빔 탐색은 어느 접두사를 남길까?",
         answerChecklist: [
-          "누적 score ax=−2.1, ay=−2.3, bx=−0.3, by=−0.5를 계산한다.",
+          "누적 점수는 ax=−2.1, ay=−2.3, bx=−0.3, by=−0.5다.",
           "bx와 by를 남긴다.",
-          "첫 step greedy a가 전체 두-step best prefix를 놓친다고 설명한다.",
+          "탐욕 탐색은 처음에 a만 고르므로 두 토큰의 누적 점수가 가장 높은 bx를 놓친다.",
         ],
         requiredConcepts: [
           "autoregressive-decoding",
@@ -12628,11 +12628,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fixed-context Seq2Seq가 긴 source에서 실패했을 때 state width 부족과 source 재조회 경로 부재를 분리하는 ablation을 설계할 수 있을까요?",
+          "마지막 상태만 넘기는 Seq2Seq가 긴 문장에서 번역을 잘못했다. 상태가 작아서인지 원문을 다시 읽지 못해서인지 어떻게 실험으로 구분할까?",
         answerChecklist: [
-          "State width만 늘리는 실험을 둔다.",
-          "같은 또는 비슷한 budget에서 source memory read를 추가한다.",
-          "Length bucket별 quality·latency·memory와 alignment 진단을 함께 비교한다.",
+          "한 모델은 상태 벡터의 크기만 늘린다.",
+          "다른 모델은 같거나 비슷한 자원을 쓰면서 원문의 각 위치를 다시 읽도록 바꾼다.",
+          "문장 길이별로 번역 품질과 응답 시간, 메모리 사용량을 비교한다. 원문과 번역문의 대응 관계도 살펴본다.",
         ],
         requiredConcepts: [
           "encoder-decoder-state-handoff",
@@ -12644,11 +12644,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Scheduled sampling이 exposure bias를 줄이려는 아이디어와 그것만으로 보편적 해결책이 되지 않는 이유를 설명할 수 있을까요?",
+          "스케줄드 샘플링은 어떤 방법으로 노출 편향을 줄이려 할까? 이 방법이 모든 작업에서 통한다고 보기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "Training prefix 일부를 model sample로 바꾼다고 설명한다.",
-          "Sampling schedule·estimator·task에 따라 objective와 variance가 달라진다고 말한다.",
-          "Perturbed-prefix recovery와 sequence metric을 별도로 측정한다.",
+          "학습에 쓰는 정답 토큰 일부를 모델이 직접 뽑은 토큰으로 바꾼다.",
+          "입력을 바꾸는 일정과 추정 방법, 작업에 따라 학습 목표와 추정값의 분산이 달라진다.",
+          "접두사를 바꾼 뒤 스스로 회복하는지와 출력 전체의 품질을 별도로 측정한다.",
         ],
         requiredConcepts: [
           "teacher-forcing",
@@ -12660,12 +12660,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Source 길이 S=40, target 길이 T=10인 recurrent Seq2Seq에서 fixed context와 step별 attention의 접근 경로·score 수·memory trade-off를 비교할 수 있을까요?",
+          "순환형 Seq2Seq의 원문 길이는 S=40이고 번역문 길이는 T=10이다. 마지막 상태만 넘길 때와 매번 어텐션을 쓸 때 원문 조회 방법, 점수 개수, 메모리 사용량은 어떻게 다를까?",
         answerChecklist: [
-          "Fixed context는 마지막 state 하나를 handoff한 뒤 source 위치를 직접 재조회하지 못한다고 설명한다.",
-          "Step별 attention은 T×S=400개의 compatibility score를 계산한다고 센다.",
-          "Attention은 S개의 encoder state를 memory에 유지한다고 설명한다.",
-          "Length bucket별 quality와 latency·memory를 같은 state width·hardware budget에서 비교한다고 제안한다.",
+          "요약을 고정하면 마지막 상태 하나만 넘긴 뒤 원문 각 위치를 직접 다시 읽지 못한다.",
+          "어텐션은 두 상태를 비교하는 점수를 모두 T×S=400개 계산한다.",
+          "어텐션을 쓰려면 인코더 상태 S개를 메모리에 보관해야 한다.",
+          "상태 벡터 크기와 하드웨어 자원을 똑같이 맞춘 뒤 문장 길이별로 품질과 응답 시간, 메모리 사용량을 비교한다.",
         ],
         requiredConcepts: [
           "encoder-decoder-state-handoff",
@@ -12680,15 +12680,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Sequence to Sequence Learning with Neural Networks",
         href: "https://proceedings.neurips.cc/paper_files/paper/2014/hash/a14ac55a4f27472c5d894ec1c3c743d2-Abstract.html",
         problem:
-          "입력과 출력의 길이·정렬이 다른 sequence mapping을 하나의 end-to-end neural model로 학습하는 문제",
+          "입력과 출력의 길이와 대응 위치가 다른 변환을 신경망 하나로 처음부터 끝까지 학습하는 문제다.",
         contribution:
-          "Deep LSTM encoder가 source를 fixed-dimensional representation으로 만들고 LSTM decoder가 target을 생성하는 구조와 source reversal 실험",
+          "여러 층의 LSTM으로 원문을 크기가 고정된 벡터로 바꾸고 그 벡터에서 번역문을 생성했다. 원문의 단어 순서를 뒤집는 실험도 했다.",
         assumptions:
-          "WMT translation data·vocabulary·LSTM scale·beam search·source reversal 등 논문의 training과 evaluation setup을 전제로 함",
+          "WMT 번역 자료, 어휘, LSTM 규모를 논문과 같게 둔다. 빔 탐색과 원문 순서 뒤집기 등 학습 및 평가 조건도 고려한다.",
         evidenceScope:
-          "논문의 영불 번역 perplexity·BLEU 및 source reversal 관측 범위",
+          "논문은 영불 번역의 퍼플렉서티와 BLEU 점수, 원문 순서를 뒤집었을 때 관찰한 효과를 보고했다.",
         notClaim:
-          "Fixed vector가 모든 길이의 정보를 완전 보존하거나 source reversal이 모든 task의 필수 recipe라는 뜻은 아님",
+          "원문 길이와 관계없이 고정된 벡터가 모든 정보를 보존한다고 볼 수 없다. 모든 작업에서 입력을 뒤집어야 한다는 결론도 내릴 수 없다.",
         sectionId: "paper-seq2seq",
       },
       {
@@ -12696,15 +12696,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Neural Machine Translation by Jointly Learning to Align and Translate",
         href: "https://arxiv.org/abs/1409.0473",
         problem:
-          "Source sentence 전체를 fixed-length vector 하나로 압축할 때 긴 sequence 정보가 병목이 되는 문제",
+          "원문 전체를 크기가 고정된 벡터 하나로 요약할 때 긴 문장의 정보를 전달하기 어려워지는 문제를 다룬다.",
         contribution:
-          "Decoder step마다 encoder annotation의 soft alignment와 context를 공동 학습하는 additive attention encoder–decoder",
+          "덧셈형 어텐션을 쓰는 인코더와 디코더를 제안했다. 디코더가 출력할 때마다 원문 위치별 상태의 가중합을 구하며 소프트 정렬과 문맥을 함께 학습한다.",
         assumptions:
-          "논문의 bidirectional encoder·RNN decoder·translation corpus·alignment parameterization과 evaluation을 전제로 함",
+          "논문에서 쓴 양방향 인코더와 RNN 디코더, 번역 자료, 정렬 점수 계산 방식과 평가 조건을 전제로 한다.",
         evidenceScope:
-          "논문의 translation quality·length별 성능과 learned alignment 시각화 범위",
+          "논문은 번역 품질과 문장 길이별 성능을 보고했다. 학습한 원문과 번역문의 대응 관계도 그림으로 보여 줬다.",
         notClaim:
-          "Attention weight가 완전한 인과 설명이거나 모든 긴 문맥 문제가 해결된다는 뜻은 아님",
+          "어텐션 가중치만으로 예측 원인을 다 설명할 수는 없다. 긴 문맥에서 생기는 문제가 모두 풀렸다고 볼 근거도 없다.",
         sectionId: "paper-bahdanau-bridge",
       },
       {
@@ -12712,101 +12712,101 @@ export const ARTICLE_LEARNING: Readonly<
           "Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks",
         href: "https://proceedings.neurips.cc/paper/2015/hash/e995f98d56967d946471af29d7bf99f1-Abstract.html",
         problem:
-          "Training은 정답 prefix를 쓰지만 inference는 model prefix를 써서 조건 분포가 달라지는 문제",
+          "학습 때는 앞의 정답을 보지만 실제 생성 때는 모델이 쓴 앞부분을 보므로 다음 토큰의 조건 분포가 달라진다.",
         contribution:
-          "Training input을 gold token에서 model sample로 점차 전환하는 curriculum strategy 제안",
+          "저자들은 학습 입력 중 정답 토큰을 모델이 뽑은 토큰으로 바꾸는 비율을 점차 높이자고 제안했다.",
         assumptions:
-          "논문의 schedule·sampling estimator·recurrent architecture와 image captioning·parsing·speech task를 전제로 함",
-        evidenceScope: "논문이 보고한 세 sequence task와 schedule 비교 범위",
+          "논문의 입력 전환 일정과 표본 추정 방법, 순환 신경망 구조가 실험 조건이다. 실험한 작업은 이미지 설명 생성, 구문 분석, 음성 처리다.",
+        evidenceScope: "논문에서 보고한 세 작업과 입력 전환 일정의 비교 결과에 한정된다.",
         notClaim:
-          "Scheduled sampling이 모든 autoregressive model에서 consistent estimator이거나 항상 quality를 높인다는 보장은 아님",
+          "모든 자기회귀 모델에서 스케줄드 샘플링이 일치 추정량을 준다고 보장할 수 없다. 품질이 늘 좋아진다는 보장도 없다.",
         sectionId: "paper-scheduled-sampling",
       },
       {
         title: "Exposure Bias versus Self-Recovery",
         href: "https://aclanthology.org/2021.emnlp-main.415/",
         problem:
-          "Teacher forcing의 prefix mismatch가 생성 중 오류 누적의 주원인이라는 통념을 실험적으로 분리하는 문제",
+          "학습 때 정답을 보여 줘서 생긴 입력 차이가 실제 생성에서 오류가 쌓이는 주원인인지 따로 검증한다.",
         contribution:
-          "Prefix perturbation 뒤 model의 self-recovery와 generation quality 변화를 측정해 오류 누적 설명의 적용 범위를 재검토",
+          "접두사를 일부러 바꾼 뒤 모델이 스스로 회복하는지와 생성 품질이 어떻게 달라지는지 측정했다. 그 결과로 오류가 누적된다는 설명을 어디까지 적용할 수 있는지 다시 살폈다.",
         assumptions:
-          "논문의 translation·language model·perturbation·metric과 model 설정을 전제로 함",
-        evidenceScope: "논문이 수행한 perturbation 및 self-recovery 실험 범위",
+          "논문의 번역 및 언어 모델 실험에서 사용한 모델 설정과 접두사를 바꾸는 방법, 평가 지표를 전제로 한다.",
+        evidenceScope: "근거는 논문에서 접두사를 바꾸고 모델의 회복을 측정한 실험에 한정된다.",
         notClaim:
-          "Exposure bias가 존재하지 않거나 teacher forcing과 inference evaluation의 차이를 무시해도 된다는 뜻은 아님",
+          "노출 편향이 없다고 결론 내릴 수 없다. 정답을 입력할 때와 실제로 생성할 때의 평가 조건 차이도 무시하면 안 된다.",
         sectionId: "paper-self-recovery",
       },
     ],
   },
   "ai/attention-theory": {
     coreIdea:
-      "Attention은 query가 memory의 각 key와 만든 score를 softmax weight로 바꾼 뒤 value를 가중합하는 differentiable read입니다. Additive·dot-product는 score 함수를 바꾸고, self-attention은 query·key·value의 source를 같은 sequence로 바꾸며, multi-head는 서로 다른 projection의 read를 병렬로 수행합니다.",
+      "Attention은 query가 memory의 각 key와 만든 score를 softmax weight로 바꾼 뒤 value를 가중합하는 differentiable read다. Additive·dot-product는 score 함수를 바꾸고, self-attention은 query·key·value의 source를 같은 sequence로 바꾸며, multi-head는 서로 다른 projection의 read를 병렬로 수행한다.",
     assumedKnowledge: [
       {
         id: "coordinate-vector",
-        role: "Query·key·value와 context를 좌표가 있는 vector로 읽고 weighted sum을 계산합니다.",
+        role: "Query·key·value와 context를 좌표가 있는 vector로 읽고 weighted sum을 계산한다.",
       },
       {
         id: "dot-product",
-        role: "두 vector의 같은 좌표를 곱해 더하는 compatibility score를 계산합니다.",
+        role: "두 vector의 같은 좌표를 곱해 더하는 compatibility score를 계산한다.",
       },
       {
         id: "affine-layer",
-        role: "Query·key·value를 서로 다른 learned matrix로 projection합니다.",
+        role: "Query·key·value를 서로 다른 learned matrix로 projection한다.",
       },
       {
         id: "tanh-activation",
-        role: "Additive attention의 projected feature에 nonlinear score 표현을 만듭니다.",
+        role: "Additive attention의 projected feature에 nonlinear score 표현을 만든다.",
       },
       {
         id: "exponentiation",
-        role: "Softmax에서 score를 양수 weight로 바꾸고 log 2 예제를 계산합니다.",
+        role: "Softmax에서 score를 양수 weight로 바꾸고 log 2 예제를 계산한다.",
       },
       {
         id: "probability-distribution",
-        role: "한 query row의 attention weight가 합이 1인 분포라는 뜻을 읽습니다.",
+        role: "한 query row의 attention weight가 합이 1인 분포라는 뜻을 읽는다.",
       },
       {
         id: "softmax-normalization",
-        role: "여러 score를 공동 normalizer로 나누는 과정과 축을 구분합니다.",
+        role: "여러 score를 공동 normalizer로 나누는 과정과 축을 구분한다.",
       },
       {
         id: "variance",
-        role: "Dot-product logit의 typical scale이 head dimension과 함께 커지는 이유를 유도합니다.",
+        role: "Dot-product logit의 typical scale이 head dimension과 함께 커지는 이유를 유도한다.",
       },
       {
         id: "fixed-context-bottleneck",
-        role: "Decoder가 source 위치를 다시 읽어야 했던 역사적 문제를 출발점으로 삼습니다.",
+        role: "Decoder가 source 위치를 다시 읽어야 했던 역사적 문제를 출발점으로 삼는다.",
       },
     ],
     introducedHere: [
       {
         id: "attention-query-key-value",
-        role: "무엇을 찾고, 무엇과 비교하고, 실제로 무엇을 가져오는지 세 역할을 분리합니다.",
+        role: "무엇을 찾고, 무엇과 비교하고, 실제로 무엇을 가져오는지 세 역할을 분리한다.",
       },
       {
         id: "differentiable-attention-read",
-        role: "Score→softmax→weighted sum이라는 attention 공통 계산 계약을 정의합니다.",
+        role: "Score→softmax→weighted sum이라는 attention 공통 계산 계약을 정의한다.",
       },
       {
         id: "additive-attention",
-        role: "작은 nonlinear network로 query–key compatibility를 학습합니다.",
+        role: "작은 nonlinear network로 query–key compatibility를 학습한다.",
       },
       {
         id: "bilinear-attention-score",
-        role: "Learned matrix를 사이에 둔 qᵀWk score와 plain dot score를 비교합니다.",
+        role: "Learned matrix를 사이에 둔 qᵀWk score와 plain dot score를 비교한다.",
       },
       {
         id: "scaled-dot-product-attention",
-        role: "Head dimension에 따른 logit scale을 √dₖ로 보정하고 value를 읽습니다.",
+        role: "Head dimension에 따른 logit scale을 √dₖ로 보정하고 value를 읽는다.",
       },
       {
         id: "self-attention",
-        role: "같은 input sequence에서 Q·K·V를 각각 projection해 token끼리 정보를 주고받습니다.",
+        role: "같은 input sequence에서 Q·K·V를 각각 projection해 token끼리 정보를 주고받는다.",
       },
       {
         id: "multi-head-attention",
-        role: "서로 다른 projection의 attention read 여러 개를 병렬로 계산하고 다시 결합합니다.",
+        role: "서로 다른 projection의 attention read 여러 개를 병렬로 계산하고 다시 결합한다.",
       },
     ],
     conceptExplanations: [
@@ -12814,71 +12814,71 @@ export const ARTICLE_LEARNING: Readonly<
         id: "attention-query-key-value",
         sectionId: "overview",
         intuition:
-          "도서관에서 검색어는 query, 책의 색인 표시는 key, 실제 본문은 value인 것처럼 비교 기준과 가져올 내용을 분리합니다.",
+          "도서관에서 검색어는 query, 책의 색인 표시는 key, 실제 본문은 value인 것처럼 비교 기준과 가져올 내용을 분리한다.",
         workedExample:
-          "번역 decoder state q_t가 source 위치별 key k_i와 score를 만들고, 높은 weight가 붙은 같은 위치의 encoder value v_i를 context에 더합니다.",
+          "번역 decoder state q_t가 source 위치별 key k_i와 score를 만들고, 높은 weight가 붙은 같은 위치의 encoder value v_i를 context에 더한다.",
         boundary:
-          "Query·key·value는 의미가 고정된 데이터 종류가 아니라 계산 역할입니다. 같은 hidden state를 key와 value로 함께 써도 projection과 역할은 구분됩니다.",
+          "Query·key·value는 의미가 고정된 데이터 종류가 아니라 계산 역할이다. 같은 hidden state를 key와 value로 함께 써도 projection과 역할은 구분된다.",
       },
       {
         id: "differentiable-attention-read",
         sectionId: "overview",
         intuition:
-          "주소 하나를 딱 고르는 대신 모든 memory slot을 부드러운 비율로 섞어 읽기 때문에, 잘못 읽은 정도를 score를 만든 parameter까지 미분해 돌려보낼 수 있습니다.",
+          "주소 하나를 딱 고르는 대신 모든 memory slot을 부드러운 비율로 섞어 읽기 때문에, 잘못 읽은 정도를 score를 만든 parameter까지 미분해 돌려보낼 수 있다.",
         workedExample:
-          "Score가 (log 2,0), value가 (3,0),(0,6)이면 weight는 (2/3,1/3), context는 (2,2)가 됩니다.",
+          "Score가 (log 2,0), value가 (3,0),(0,6)이면 weight는 (2/3,1/3), context는 (2,2)가 된다.",
         boundary:
-          "Weight는 value를 섞는 coefficient이며 자동으로 causal explanation이 되지 않습니다. Softmax 축과 mask가 달라지면 같은 숫자도 다른 연산입니다.",
+          "Weight는 value를 섞는 coefficient이며 자동으로 causal explanation이 되지 않는다. Softmax 축과 mask가 달라지면 같은 숫자도 다른 연산이다.",
       },
       {
         id: "additive-attention",
         sectionId: "additive",
         intuition:
-          "Query와 key의 차원이나 좌표계가 달라도 각각 공통 hidden space로 옮긴 뒤 작은 신경망이 둘의 궁합을 점수로 읽게 합니다.",
+          "Query와 key의 차원이나 좌표계가 달라도 각각 공통 hidden space로 옮긴 뒤 작은 신경망이 둘의 궁합을 점수로 읽게 한다.",
         workedExample:
-          "Decoder state가 3차원, encoder state가 5차원이어도 W_q와 W_k가 둘을 attention hidden width 4로 투영하면 합과 tanh 뒤 v_a로 scalar score를 얻습니다.",
+          "Decoder state가 3차원, encoder state가 5차원이어도 W_q와 W_k가 둘을 attention hidden width 4로 투영하면 합과 tanh 뒤 v_a로 scalar score를 얻는다.",
         boundary:
-          "Additive라는 이름은 attention weight를 더한다는 뜻이 아니라 projected query와 key를 더해 nonlinear score feature를 만든다는 뜻입니다.",
+          "Additive라는 이름은 attention weight를 더한다는 뜻이 아니라 projected query와 key를 더해 nonlinear score feature를 만든다는 뜻이다.",
       },
       {
         id: "bilinear-attention-score",
         sectionId: "multiplicative",
         intuition:
-          "Plain dot product 전에 key를 learned matrix로 회전·늘림해 query가 비교하기 좋은 좌표계로 바꿉니다.",
+          "Plain dot product 전에 key를 learned matrix로 회전·늘림해 query가 비교하기 좋은 좌표계로 바꾼다.",
         workedExample:
-          "q가 3차원이고 k가 5차원이면 W를 3×5로 두어 qᵀWk라는 scalar를 만들 수 있으며, W가 identity인 같은 차원 조건에서는 plain dot에 가까워집니다.",
+          "q가 3차원이고 k가 5차원이면 W를 3×5로 두어 qᵀWk라는 scalar를 만들 수 있으며, W가 identity인 같은 차원 조건에서는 plain dot에 가까워진다.",
         boundary:
-          "Parameter가 더 많다는 사실만으로 additive scorer보다 표현력이 항상 우월하거나 accelerator에서 더 빠르다는 뜻은 아닙니다.",
+          "Parameter가 더 많다는 사실만으로 additive scorer보다 표현력이 항상 우월하거나 accelerator에서 더 빠르다는 뜻은 아니다.",
       },
       {
         id: "scaled-dot-product-attention",
         sectionId: "multiplicative",
         intuition:
-          "독립적인 곱 dₖ개를 더한 dot-product가 차원과 함께 커져 softmax가 너무 뾰족해지는 초기화 경향을 √dₖ로 나누어 완화합니다.",
+          "독립적인 곱 dₖ개를 더한 dot-product가 차원과 함께 커져 softmax가 너무 뾰족해지는 초기화 경향을 √dₖ로 나누어 완화한다.",
         workedExample:
-          "각 q_jk_j의 평균이 0, 분산이 1이고 서로 독립이면 합 qᵀk의 분산은 dₖ이고, √dₖ로 나눈 값의 분산은 1이 됩니다.",
+          "각 q_jk_j의 평균이 0, 분산이 1이고 서로 독립이면 합 qᵀk의 분산은 dₖ이고, √dₖ로 나눈 값의 분산은 1이 된다.",
         boundary:
-          "이 유도는 초기화 직관이며 학습된 q·k의 독립성과 단위 분산을 보장하지 않습니다. Scaling만으로 전체 attention output과 training 안정성이 보장되지도 않습니다.",
+          "이 유도는 초기화 직관이며 학습된 q·k의 독립성과 단위 분산을 보장하지 않는다. Scaling만으로 전체 attention output과 training 안정성이 보장되지도 않는다.",
       },
       {
         id: "self-attention",
         sectionId: "self-attention",
         intuition:
-          "문장 밖의 별도 memory를 읽는 대신 각 token이 같은 문장의 다른 token을 참고해 자기 표현을 갱신합니다.",
+          "문장 밖의 별도 memory를 읽는 대신 각 token이 같은 문장의 다른 token을 참고해 자기 표현을 갱신한다.",
         workedExample:
-          "X가 n×d_model이면 XW_Q, XW_K, XW_V로 세 tensor를 만든 뒤 각 query row가 n개 key를 비교해 n개 value를 섞습니다.",
+          "X가 n×d_model이면 XW_Q, XW_K, XW_V로 세 tensor를 만든 뒤 각 query row가 n개 key를 비교해 n개 value를 섞는다.",
         boundary:
-          "‘Q=K=V’라는 약식 표현은 source X가 같다는 뜻이지 실제 tensor 값이나 learned projection matrix가 같다는 뜻이 아닙니다.",
+          "‘Q=K=V’라는 약식 표현은 source X가 같다는 뜻이지 실제 tensor 값이나 learned projection matrix가 같다는 뜻이 아니다.",
       },
       {
         id: "multi-head-attention",
         sectionId: "self-attention",
         intuition:
-          "한 번의 read만 강제하지 않고 서로 다른 좌표계에서 여러 query–key 비교와 value read를 병렬로 학습할 자리를 제공합니다.",
+          "한 번의 read만 강제하지 않고 서로 다른 좌표계에서 여러 query–key 비교와 value read를 병렬로 학습할 자리를 제공한다.",
         workedExample:
-          "d_model 8을 head 두 개의 d_head 4 projection으로 읽고, 두 4차원 output을 concat해 8차원으로 만든 뒤 W_O로 다시 섞습니다.",
+          "d_model 8을 head 두 개의 d_head 4 projection으로 읽고, 두 4차원 output을 concat해 8차원으로 만든 뒤 W_O로 다시 섞는다.",
         boundary:
-          "Head마다 사람이 이름 붙일 수 있는 기능이 생긴다는 보장은 없습니다. MQA·GQA에서는 query head 수와 key/value head 수가 같지 않아 KV memory 계약도 달라집니다.",
+          "Head마다 사람이 이름 붙일 수 있는 기능이 생긴다는 보장은 없다. MQA·GQA에서는 query head 수와 key/value head 수가 같지 않아 KV memory 계약도 달라진다.",
       },
     ],
     conceptStages: [
@@ -12932,7 +12932,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Score가 (log 2,0), value가 (3,0),(0,6)일 때 attention weight와 context vector를 계산하고 각 단계의 축을 말할 수 있을까요?",
+          "Score가 (log 2,0), value가 (3,0),(0,6)일 때 attention weight와 context vector를 계산하고 각 단계의 축을 말할 수 있을까?",
         answerChecklist: [
           "지수 weight 비율 2:1에서 softmax (2/3,1/3)을 계산한다.",
           "Value weighted sum으로 context (2,2)를 구한다.",
@@ -12948,7 +12948,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Query·key·value를 검색어·주소·본문에 비유한 뒤, key weight가 아니라 value를 합산하는 이유를 설명할 수 있을까요?",
+          "Query·key·value를 검색어·주소·본문에 비유한 뒤, key weight가 아니라 value를 합산하는 이유를 설명할 수 있을까?",
         answerChecklist: [
           "Query는 현재 찾는 조건이라고 설명한다.",
           "Key는 비교할 주소이고 value는 실제 content라고 구분한다.",
@@ -12963,7 +12963,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Decoder state가 3차원이고 encoder state가 5차원일 때 additive attention이 두 state를 비교할 수 있도록 projection shape의 한 예를 제시할 수 있을까요?",
+          "Decoder state가 3차원이고 encoder state가 5차원일 때 additive attention이 두 state를 비교할 수 있도록 projection shape의 한 예를 제시할 수 있을까?",
         answerChecklist: [
           "공통 attention hidden width를 예컨대 4로 정한다.",
           "W_q와 W_k가 각각 3→4와 5→4 projection이라고 설명한다.",
@@ -12979,7 +12979,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "q=(1,2), k=(3,4)일 때 plain dot score를 계산하고 W=diag(2,0.5)인 bilinear score qᵀWk와 비교할 수 있을까요?",
+          "q=(1,2), k=(3,4)일 때 plain dot score를 계산하고 W=diag(2,0.5)인 bilinear score qᵀWk와 비교할 수 있을까?",
         answerChecklist: [
           "Plain dot 1×3+2×4=11을 계산한다.",
           "Wk=(6,2)를 구해 qᵀWk=10을 계산한다.",
@@ -12991,7 +12991,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 token의 causal-attention logits가 (0,0,0)이고 세 번째 위치를 mask할 때 softmax weight와 context에 포함되는 위치를 계산할 수 있을까요?",
+          "두 번째 token의 causal-attention logits가 (0,0,0)이고 세 번째 위치를 mask할 때 softmax weight와 context에 포함되는 위치를 계산할 수 있을까?",
         answerChecklist: [
           "Mask 뒤 logits를 (0,0,−∞)로 둔다.",
           "Row-wise softmax가 (1/2,1/2,0)임을 계산한다.",
@@ -13007,7 +13007,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 token row x=(1,2)에 W_Q=I, W_K=diag(2,1), W_V=diag(1,3)을 적용해 q·k·v를 계산하고 ‘self-attention은 Q=K=V’라는 약식을 바로잡을 수 있을까요?",
+          "한 token row x=(1,2)에 W_Q=I, W_K=diag(2,1), W_V=diag(1,3)을 적용해 q·k·v를 계산하고 ‘self-attention은 Q=K=V’라는 약식을 바로잡을 수 있을까?",
         answerChecklist: [
           "q=(1,2), k=(2,2), v=(1,6)을 계산한다.",
           "세 tensor의 source X만 같고 projection parameter는 다르다고 말한다.",
@@ -13019,7 +13019,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q와 k의 각 성분이 독립이고 평균 0·분산 1이라는 가정에서 Var(qᵀk)=dₖ를 유도하고 √dₖ scaling의 한계를 설명할 수 있을까요?",
+          "q와 k의 각 성분이 독립이고 평균 0·분산 1이라는 가정에서 Var(qᵀk)=dₖ를 유도하고 √dₖ scaling의 한계를 설명할 수 있을까?",
         answerChecklist: [
           "qᵀk를 dₖ개 곱의 합으로 펼친다.",
           "독립 합의 분산이 더해져 dₖ가 된다고 계산한다.",
@@ -13035,7 +13035,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "X shape가 n×d_model일 때 single-head self-attention의 QKᵀ·softmax·output shape를 추적하고 n² 비용이 생기는 지점을 찾을 수 있을까요?",
+          "X shape가 n×d_model일 때 single-head self-attention의 QKᵀ·softmax·output shape를 추적하고 n² 비용이 생기는 지점을 찾을 수 있을까?",
         answerChecklist: [
           "Q와 K를 n×d_k, V를 n×d_v로 둔다.",
           "QKᵀ가 n×n이고 row-wise softmax 뒤 V와 곱해 n×d_v가 된다고 추적한다.",
@@ -13051,7 +13051,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "d_model 8, head 두 개, d_head 4인 multi-head attention의 projection·concat shape를 추적하고 ‘head마다 해석 가능한 역할이 생긴다’는 주장을 평가할 수 있을까요?",
+          "d_model 8, head 두 개, d_head 4인 multi-head attention의 projection·concat shape를 추적하고 ‘head마다 해석 가능한 역할이 생긴다’는 주장을 평가할 수 있을까?",
         answerChecklist: [
           "각 head Q·K·V의 마지막 차원을 4로 둔다.",
           "Head output 두 개를 concat해 8차원으로 돌아온 뒤 W_O를 적용한다고 설명한다.",
@@ -13067,7 +13067,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "v₁=v₂=(1,0)일 때 attention weight (1,0)과 (0,1)이 만드는 context를 각각 계산하고 weight만으로 인과 설명을 확정할 수 없는 이유를 논증할 수 있을까요?",
+          "v₁=v₂=(1,0)일 때 attention weight (1,0)과 (0,1)이 만드는 context를 각각 계산하고 weight만으로 인과 설명을 확정할 수 없는 이유를 논증할 수 있을까?",
         answerChecklist: [
           "두 weighted sum이 모두 (1,0)임을 계산한다.",
           "서로 다른 attention distribution이 같은 context를 만들 수 있다고 말한다.",
@@ -13564,105 +13564,105 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/transformer-architecture": {
     coreIdea:
-      "Transformer는 recurrence 대신 sequence 위치를 행렬로 놓고 attention으로 token 축을, FFN으로 feature 축을 섞습니다. Position signal과 visibility mask가 읽을 수 있는 관계를 정하고, residual·normalization이 update를 쌓으며, output head가 hidden state를 next-token distribution으로 바꿉니다.",
+      "Transformer는 recurrence 대신 sequence 위치를 행렬로 놓고 attention으로 token 축을, FFN으로 feature 축을 섞는다. Position signal과 visibility mask가 읽을 수 있는 관계를 정하고, residual·normalization이 update를 쌓으며, output head가 hidden state를 next-token distribution으로 바꾼다.",
     assumedKnowledge: [
       {
         id: "coordinate-vector",
-        role: "Token별 hidden state와 embedding을 좌표가 있는 vector로 읽습니다.",
+        role: "Token별 hidden state와 embedding을 좌표가 있는 vector로 읽는다.",
       },
       {
         id: "dot-product",
-        role: "Query와 key의 attention score를 방향의 일치 정도로 계산합니다.",
+        role: "Query와 key의 attention score를 방향의 일치 정도로 계산한다.",
       },
       {
         id: "probability-distribution",
-        role: "Softmax attention weight와 next-token output의 합이 1인 분포를 읽습니다.",
+        role: "Softmax attention weight와 next-token output의 합이 1인 분포를 읽는다.",
       },
       {
         id: "scaled-dot-product-attention",
-        role: "Attention의 score→weight→value read 계산을 이 글에서 반복하지 않고 block의 token mixer로 사용합니다.",
+        role: "Attention의 score→weight→value read 계산을 이 글에서 반복하지 않고 block의 token mixer로 사용한다.",
       },
       {
         id: "multi-head-attention",
-        role: "여러 attention head를 결합한 output이 Transformer residual stream에 들어가는 과정을 읽습니다.",
+        role: "여러 attention head를 결합한 output이 Transformer residual stream에 들어가는 과정을 읽는다.",
       },
       {
         id: "cross-entropy-nll",
-        role: "실제 next token의 conditional likelihood를 높이는 training objective를 읽습니다.",
+        role: "실제 next token의 conditional likelihood를 높이는 training objective를 읽는다.",
       },
       {
         id: "nonlinear-activation",
-        role: "FFN이 affine transform의 합성으로 collapse하지 않도록 feature를 비선형 변환합니다.",
+        role: "FFN이 affine transform의 합성으로 collapse하지 않도록 feature를 비선형 변환한다.",
       },
       {
         id: "exponentiation",
-        role: "Sinusoidal wavelength와 scaling law의 power term을 읽습니다.",
+        role: "Sinusoidal wavelength와 scaling law의 power term을 읽는다.",
       },
       {
         id: "empirical-risk",
-        role: "Held-out language-model loss를 scale별로 비교하는 관측값으로 사용합니다.",
+        role: "Held-out language-model loss를 scale별로 비교하는 관측값으로 사용한다.",
       },
       {
         id: "depth-efficiency",
-        role: "일반 deep network의 depth 표현력 개념을 Transformer의 width·depth 축 분리와 비교합니다.",
+        role: "일반 deep network의 depth 표현력 개념을 Transformer의 width·depth 축 분리와 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "token-embedding",
-        role: "Discrete token ID를 d_model vector로 바꿉니다.",
+        role: "Discrete token ID를 d_model vector로 바꾼다.",
       },
       {
         id: "position-signal",
-        role: "Token order와 distance를 model 계산에 주입합니다.",
+        role: "Token order와 distance를 model 계산에 주입한다.",
       },
       {
         id: "attention-visibility",
-        role: "각 query가 읽을 수 있는 key/value 위치와 source를 정합니다.",
+        role: "각 query가 읽을 수 있는 key/value 위치와 source를 정한다.",
       },
       {
         id: "transformer-block",
-        role: "Attention과 FFN을 반복 가능한 sequence 계산 단위로 묶습니다.",
+        role: "Attention과 FFN을 반복 가능한 sequence 계산 단위로 묶는다.",
       },
       {
         id: "residual-normalization",
-        role: "Sublayer update가 쌓이는 경로와 normalization 순서를 구분합니다.",
+        role: "Sublayer update가 쌓이는 경로와 normalization 순서를 구분한다.",
       },
       {
         id: "language-model-policy",
-        role: "Prompt prefix에서 next-token distribution을 내는 decoder model을 정의합니다.",
+        role: "Prompt prefix에서 next-token distribution을 내는 decoder model을 정의한다.",
       },
       {
         id: "empirical-scaling-law",
-        role: "Parameter·token·compute와 held-out loss의 경험적 관계를 읽습니다.",
+        role: "Parameter·token·compute와 held-out loss의 경험적 관계를 읽는다.",
       },
       {
         id: "decoder-only-transformer",
-        role: "Encoder-only·decoder-only·encoder-decoder 가운데 오늘날 LLM이 쓰는 architecture 급을 정의합니다.",
+        role: "Encoder-only·decoder-only·encoder-decoder 가운데 오늘날 LLM이 쓰는 architecture 급을 정의한다.",
       },
       {
         id: "model-width-depth-shape",
-        role: "d_model·layer 수로 나뉘는 model 크기의 두 축과 parameter 산수를 연결합니다.",
+        role: "d_model·layer 수로 나뉘는 model 크기의 두 축과 parameter 산수를 연결한다.",
       },
       {
         id: "attention-head-dimension",
-        role: "Multi-head attention에서 head 하나가 담당하는 폭과 scaling factor의 관계를 보입니다.",
+        role: "Multi-head attention에서 head 하나가 담당하는 폭과 scaling factor의 관계를 보인다.",
       },
       {
         id: "attention-logit-matrix",
-        role: "Softmax 전후 attention tensor의 두 이름과 causal mask가 개입하는 지점을 구분합니다.",
+        role: "Softmax 전후 attention tensor의 두 이름과 causal mask가 개입하는 지점을 구분한다.",
       },
       {
         id: "transformer-ffn-block",
-        role: "Position-wise FFN sublayer 하나의 parameter 계약을 formal하게 이름 붙입니다.",
+        role: "Position-wise FFN sublayer 하나의 parameter 계약을 formal하게 이름 붙인다.",
       },
       {
         id: "residual-stream",
-        role: "Residual 덧셈이 쌓여 만드는 공유 통로와 gradient 안정화 역할을 설명합니다.",
+        role: "Residual 덧셈이 쌓여 만드는 공유 통로와 gradient 안정화 역할을 설명한다.",
       },
       {
         id: "rmsnorm",
-        role: "Pre-norm·post-norm 자리에 실제로 들어가는 RMSNorm의 계산과 LayerNorm과의 차이를 보입니다.",
+        role: "Pre-norm·post-norm 자리에 실제로 들어가는 RMSNorm의 계산과 LayerNorm과의 차이를 보인다.",
       },
     ],
     conceptExplanations: [
@@ -13670,141 +13670,141 @@ export const ARTICLE_LEARNING: Readonly<
         id: "token-embedding",
         sectionId: "input-contract",
         intuition:
-          "단어 조각의 정수 ID를 model이 계산할 수 있는 dense coordinate row로 조회합니다.",
+          "단어 조각의 정수 ID를 model이 계산할 수 있는 dense coordinate row로 조회한다.",
         workedExample:
-          "Vocabulary 50,000, d_model 768이면 ID 42는 [50,000,768] table의 42번째 768차원 row를 가져옵니다.",
+          "Vocabulary 50,000, d_model 768이면 ID 42는 [50,000,768] table의 42번째 768차원 row를 가져온다.",
         boundary:
-          "Embedding은 단어 의미의 정답표가 아니며 tokenizer와 checkpoint의 ID mapping이 같아야 합니다.",
+          "Embedding은 단어 의미의 정답표가 아니며 tokenizer와 checkpoint의 ID mapping이 같아야 한다.",
       },
       {
         id: "position-signal",
         sectionId: "position-information",
         intuition:
-          "내용이 같은 token도 앞·뒤와 거리에 따라 다르게 처리하도록 순서 단서를 넣습니다.",
+          "내용이 같은 token도 앞·뒤와 거리에 따라 다르게 처리하도록 순서 단서를 넣는다.",
         workedExample:
-          "Absolute scheme에서는 token embedding e_t와 position vector p_t를 더해 첫 hidden state를 만듭니다.",
+          "Absolute scheme에서는 token embedding e_t와 position vector p_t를 더해 첫 hidden state를 만든다.",
         boundary:
-          "계산 가능한 position과 학습 길이 밖 retrieval 품질은 같지 않으며 RoPE·ALiBi는 개입 지점이 다릅니다.",
+          "계산 가능한 position과 학습 길이 밖 retrieval 품질은 같지 않으며 RoPE·ALiBi는 개입 지점이 다르다.",
       },
       {
         id: "attention-visibility",
         sectionId: "attention-boundary",
         intuition:
-          "각 위치가 참고해도 되는 자료의 범위를 softmax 전에 정하는 읽기 권한입니다.",
+          "각 위치가 참고해도 되는 자료의 범위를 softmax 전에 정하는 읽기 권한이다.",
         workedExample:
-          "두 번째 token의 세 key에 대한 logit이 1.0, 2.0, 3.0이면 causal mask가 세 번째에 −∞를 더해 [1.0,2.0,−∞]로 만들고, softmax 뒤 확률은 [0.269,0.731,0]이 되어 미래 key의 확률이 정확히 0입니다.",
+          "두 번째 token의 세 key에 대한 logit이 1.0, 2.0, 3.0이면 causal mask가 세 번째에 −∞를 더해 [1.0,2.0,−∞]로 만들고, softmax 뒤 확률은 [0.269,0.731,0]이 되어 미래 key의 확률이 정확히 0이다.",
         boundary:
-          "Attention mask와 loss mask는 다르며 all-masked row·axis 방향 오류는 leakage나 NaN을 만들 수 있습니다.",
+          "Attention mask와 loss mask는 다르며 all-masked row·axis 방향 오류는 leakage나 NaN을 만들 수 있다.",
       },
       {
         id: "transformer-block",
         sectionId: "transformer-block",
         intuition:
-          "Token 사이 정보를 섞은 뒤 각 token 내부 feature를 다시 가공하는 두 단계 update입니다.",
+          "Token 사이 정보를 섞은 뒤 각 token 내부 feature를 다시 가공하는 두 단계 update이다.",
         workedExample:
-          "Shape [B,n,d]는 attention 뒤에도 유지되고 FFN이 d→d_ff→d로 돌아와 다음 block에 전달됩니다.",
+          "Shape [B,n,d]는 attention 뒤에도 유지되고 FFN이 d→d_ff→d로 돌아와 다음 block에 전달된다.",
         boundary:
-          "Encoder·decoder·hybrid architecture는 source와 mask가 다르며 모든 현대 block이 원 논문의 정확한 순서를 쓰지는 않습니다.",
+          "Encoder·decoder·hybrid architecture는 source와 mask가 다르며 모든 현대 block이 원 논문의 정확한 순서를 쓰지는 않는다.",
       },
       {
         id: "residual-normalization",
         sectionId: "transformer-block",
         intuition:
-          "새 update만으로 state를 덮지 않고 기존 stream에 더하며 norm의 위치로 scale 경로를 조절합니다.",
+          "새 update만으로 state를 덮지 않고 기존 stream에 더하며 norm의 위치로 scale 경로를 조절한다.",
         workedExample:
-          "Layer마다 gradient를 0.9배로 줄이는 update가 32개 쌓이면 residual 없이는 0.9³²≈3.4%만 남지만, identity 항이 있는 residual 경로는 최초 크기를 그대로 보존합니다. Pre-norm은 y=x+F(Norm(x)), post-norm은 y=Norm(x+F(x))로 계산 순서가 다릅니다.",
+          "Layer마다 gradient를 0.9배로 줄이는 update가 32개 쌓이면 residual 없이는 0.9³²≈3.4%만 남지만, identity 항이 있는 residual 경로는 최초 크기를 그대로 보존한다. Pre-norm은 y=x+F(Norm(x)), post-norm은 y=Norm(x+F(x))로 계산 순서가 다르다.",
         boundary:
-          "Pre-norm이 모든 설정에서 최선이라는 뜻이 아니며 residual scaling·parallel block 등 변형을 함께 확인해야 합니다.",
+          "Pre-norm이 모든 설정에서 최선이라는 뜻이 아니며 residual scaling·parallel block 등 변형을 함께 확인해야 한다.",
       },
       {
         id: "language-model-policy",
         sectionId: "output-head",
         intuition:
-          "지금까지 본 token prefix를 받아 다음 token 후보 각각의 probability를 냅니다.",
+          "지금까지 본 token prefix를 받아 다음 token 후보 각각의 probability를 낸다.",
         workedExample:
-          "Vocabulary 세 token의 logits가 (2,1,0)이면 softmax distribution에서 다음 token을 sample하거나 argmax로 고릅니다.",
+          "Vocabulary 세 token의 logits가 (2,1,0)이면 softmax distribution에서 다음 token을 sample하거나 argmax로 고른다.",
         boundary:
-          "Training objective와 decoding policy는 다르며 temperature·top-p는 model weight를 다시 학습하지 않습니다.",
+          "Training objective와 decoding policy는 다르며 temperature·top-p는 model weight를 다시 학습하지 않는다.",
       },
       {
         id: "empirical-scaling-law",
         sectionId: "scaling-laws",
         intuition:
-          "여러 크기의 실제 run을 관측해 예산을 늘렸을 때 평균 loss가 얼마나 줄었는지 경험 곡선으로 요약합니다.",
+          "여러 크기의 실제 run을 관측해 예산을 늘렸을 때 평균 loss가 얼마나 줄었는지 경험 곡선으로 요약한다.",
         workedExample:
-          "L≈L∞+aN^−α+bD^−β에서 N·D 증가가 각 reducible term을 줄입니다.",
+          "L≈L∞+aN^−α+bD^−β에서 N·D 증가가 각 reducible term을 줄인다.",
         boundary:
-          "Fitted range 밖·새 architecture·새 data mixture·serving objective에 같은 coefficient를 그대로 적용할 수 없습니다.",
+          "Fitted range 밖·새 architecture·새 data mixture·serving objective에 같은 coefficient를 그대로 적용할 수 없다.",
       },
       {
         id: "decoder-only-transformer",
         sectionId: "decoder-only",
         intuition:
-          "Encoder 없이 causal self-attention만 쌓아 이전 token만 보고 다음 token을 예측하는 model 종류입니다.",
+          "Encoder 없이 causal self-attention만 쌓아 이전 token만 보고 다음 token을 예측하는 model 종류이다.",
         workedExample:
-          "Vocabulary 128,000, 입력 [BOS,나는,밥을]이면 3번째 위치는 그 세 token만 보고 다음 token 확률을 냅니다.",
+          "Vocabulary 128,000, 입력 [BOS,나는,밥을]이면 3번째 위치는 그 세 token만 보고 다음 token 확률을 낸다.",
         boundary:
-          "Decoder-only·autoregressive LM·foundation model·LLM은 서로 다른 개념이 아니라 같은 구조·objective·재사용 방식을 가리키는 관점입니다.",
+          "Decoder-only·autoregressive LM·foundation model·LLM은 서로 다른 개념이 아니라 같은 구조·objective·재사용 방식을 가리키는 관점이다.",
       },
       {
         id: "model-width-depth-shape",
         sectionId: "model-shape",
         intuition:
-          "Model 크기를 폭(d_model)과 깊이(layer 수)라는 두 축으로 나눠 같은 parameter 예산을 어디에 쓸지 정합니다.",
+          "Model 크기를 폭(d_model)과 깊이(layer 수)라는 두 축으로 나눠 같은 parameter 예산을 어디에 쓸지 정한다.",
         workedExample:
-          "d_model=4096, layer 32개면 layer당 12d²≈2억 130만, 전체 약 64.4억+embedding 5.24억≈70억 parameter입니다.",
+          "d_model=4096, layer 32개면 layer당 12d²≈2억 133만, 전체 약 64.4억+embedding 5.24억≈70억 parameter이다.",
         boundary:
-          "이 계산은 d_ff=4d_model인 classic FFN 가정의 근사이며 SwiGLU 등 다른 배수를 쓰는 실제 공개 checkpoint 수치와 다를 수 있습니다.",
+          "이 계산은 d_ff=4d_model인 classic FFN 가정의 근사이며 SwiGLU 등 다른 배수를 쓰는 실제 공개 checkpoint 수치와 다를 수 있다.",
       },
       {
         id: "attention-head-dimension",
         sectionId: "attention-head-dimension",
         intuition:
-          "d_model을 head 수로 나눠 head 하나가 담당하는 Q·K·V 폭을 정합니다.",
+          "d_model을 head 수로 나눠 head 하나가 담당하는 Q·K·V 폭을 정한다.",
         workedExample:
-          "d_model=4096, head 32개면 head dimension은 4096/32=128입니다.",
+          "d_model=4096, head 32개면 head dimension은 4096/32=128이다.",
         boundary:
-          "Head 수를 늘리면 병렬 관계 수는 늘지만 head dimension이 줄어 1/√d_k scaling 값도 함께 바뀝니다.",
+          "Head 수를 늘리면 병렬 관계 수는 늘지만 head dimension이 줄어 1/√d_k scaling 값도 함께 바뀐다.",
       },
       {
         id: "attention-logit-matrix",
         sectionId: "attention-logit-matrix",
         intuition:
-          "Softmax 이전 원값을 attention logit, softmax 이후 확률표를 attention matrix라 부릅니다.",
+          "Softmax 이전 원값을 attention logit, softmax 이후 확률표를 attention matrix라 부른다.",
         workedExample:
-          "Logit이 [1.0,2.0,−∞]이면(causal mask 적용 후) softmax는 약 [0.269,0.731,0]이 됩니다.",
+          "Logit이 [1.0,2.0,−∞]이면(causal mask 적용 후) softmax는 약 [0.269,0.731,0]이 된다.",
         boundary:
-          "두 이름은 같은 [n,n] tensor의 계산 단계 전후를 가리킬 뿐 서로 다른 물리적 tensor가 아닙니다.",
+          "두 이름은 같은 [n,n] tensor의 계산 단계 전후를 가리킬 뿐 서로 다른 물리적 tensor가 아니다.",
       },
       {
         id: "transformer-ffn-block",
         sectionId: "ffn-block",
         intuition:
-          "각 token 위치에 같은 두 linear projection과 비선형 activation을 적용해 feature를 넓혔다 되돌리는 sublayer입니다.",
+          "각 token 위치에 같은 두 linear projection과 비선형 activation을 적용해 feature를 넓혔다 되돌리는 sublayer이다.",
         workedExample:
-          "d_model=4, d_ff=8, bias 포함이면 parameter는 4·8+8+8·4+4=76개입니다.",
+          "d_model=4, d_ff=8, bias 포함이면 parameter는 4·8+8+8·4+4=76개이다.",
         boundary:
-          "위치 사이를 섞지 않으며 sequence length는 parameter 수에 들어가지 않지만 연산량과 activation memory는 token 수에 비례합니다.",
+          "위치 사이를 섞지 않으며 sequence length는 parameter 수에 들어가지 않지만 연산량과 activation memory는 token 수에 비례한다.",
       },
       {
         id: "residual-stream",
         sectionId: "residual-stream",
         intuition:
-          "Sublayer의 update를 입력에 더해 만든 shortcut이 반복돼 쌓이는 누적 vector를 모든 layer가 읽고 씁니다.",
+          "Sublayer의 update를 입력에 더해 만든 shortcut이 반복돼 쌓이는 누적 vector를 모든 layer가 읽고 쓴다.",
         workedExample:
-          "Layer마다 gradient가 0.9배로 줄어도 identity 항 덕분에 32개 layer 뒤에도 최초 크기가 유지됩니다(F만 곱하면 0.9³²≈3.4%만 남음).",
+          "Layer마다 gradient가 0.9배로 줄어도 identity 항 덕분에 32개 layer 뒤에도 최초 크기가 유지된다(F만 곱하면 0.9³²≈3.4%만 남음).",
         boundary:
-          "Pre-norm은 이 안정화를 학습 초반부터 살리지만 post-norm은 raw scale이 layer마다 달라져 warm-up이 더 필요합니다.",
+          "Pre-norm은 이 안정화를 학습 초반부터 살리지만 post-norm은 raw scale이 layer마다 달라져 warm-up이 더 필요하다.",
       },
       {
         id: "rmsnorm",
         sectionId: "rmsnorm",
         intuition:
-          "평균을 빼지 않고 제곱평균으로만 나눈 뒤 학습 가능한 scale을 곱하는 normalization입니다.",
+          "평균을 빼지 않고 제곱평균으로만 나눈 뒤 학습 가능한 scale을 곱하는 normalization이다.",
         workedExample:
-          "RMSNorm(x)=x/√(mean(x_i²)+ε)·γ로, LayerNorm의 평균·분산 두 reduction 대신 제곱평균 하나만 계산합니다.",
+          "RMSNorm(x)=x/√(mean(x_i²)+ε)·γ로, LayerNorm의 평균·분산 두 reduction 대신 제곱평균 하나만 계산한다.",
         boundary:
-          "Bias 항이 없고 평균을 빼지 않으므로 입력이 0 근처가 아니면 LayerNorm과 다른 scale을 만들 수 있습니다.",
+          "Bias 항이 없고 평균을 빼지 않으므로 입력이 0 근처가 아니면 LayerNorm과 다른 scale을 만들 수 있다.",
       },
     ],
     conceptStages: [
@@ -13866,7 +13866,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Token ID tensor가 embedding·position·mask를 거쳐 첫 Transformer block에 들어가는 shape와 역할을 설명할 수 있을까요?",
+          "Token ID tensor가 embedding·position·mask를 거쳐 첫 Transformer block에 들어가는 shape와 역할을 설명할 수 있을까?",
         answerChecklist: [
           "ID lookup으로 [B,n,d] embedding을 만든다.",
           "Position signal이 순서 단서를 넣는다고 설명한다.",
@@ -13882,7 +13882,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "d_model=4096, head 수=32인 model에서 head dimension을 계산하고, 같은 parameter 예산에서 width를 늘리는 선택과 depth를 늘리는 선택이 어떤 축을 넓히는지 설명할 수 있을까요?",
+          "d_model=4096, head 수=32인 model에서 head dimension을 계산하고, 같은 parameter 예산에서 width를 늘리는 선택과 depth를 늘리는 선택이 어떤 축을 넓히는지 설명할 수 있을까?",
         answerChecklist: [
           "4096/32=128을 계산한다.",
           "Width는 d_model, depth는 layer 수라고 구분한다.",
@@ -13897,7 +13897,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPT류 model을 encoder-decoder가 아니라 decoder-only Transformer라 부르는 이유와, 이 architecture가 왜 autoregressive language model·foundation model·LLM이라는 이름을 함께 얻는지 설명할 수 있을까요?",
+          "GPT류 model을 encoder-decoder가 아니라 decoder-only Transformer라 부르는 이유와, 이 architecture가 왜 autoregressive language model·foundation model·LLM이라는 이름을 함께 얻는지 설명할 수 있을까?",
         answerChecklist: [
           "Encoder 없이 causal self-attention만 쌓는다고 설명한다.",
           "이전 token만 보고 다음 token 확률을 낸다는 autoregressive 성질을 말한다.",
@@ -13909,7 +13909,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "‘개가 사람을 문다’와 ‘사람이 개를 문다’를 position 신호 없이 처리할 때 무엇을 구분하기 어려운지 설명하고 absolute embedding·RoPE·attention bias의 개입 위치를 나눌 수 있을까요?",
+          "‘개가 사람을 문다’와 ‘사람이 개를 문다’를 position 신호 없이 처리할 때 무엇을 구분하기 어려운지 설명하고 absolute embedding·RoPE·attention bias의 개입 위치를 나눌 수 있을까?",
         answerChecklist: [
           "Position 없는 self-attention은 token과 output을 함께 재배열하는 permutation-equivariant 연산이라고 설명한다.",
           "두 문장의 token 순서와 역할 차이를 별도 위치 좌표 없이 구분하기 어렵다고 말한다.",
@@ -13921,7 +13921,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "d_model=4, d_ff=8인 bias 포함 2-layer FFN의 parameter 수를 계산하고 sequence length가 parameter 수와 연산량에 미치는 차이를 설명할 수 있을까요?",
+          "d_model=4, d_ff=8인 bias 포함 2-layer FFN의 parameter 수를 계산하고 sequence length가 parameter 수와 연산량에 미치는 차이를 설명할 수 있을까?",
         answerChecklist: [
           "W1 4·8, b1 8, W2 8·4, b2 4를 더해 76개를 계산한다.",
           "같은 FFN parameter를 모든 token 위치에 공유해 sequence length는 parameter 수에 들어가지 않는다고 설명한다.",
@@ -13933,7 +13933,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Input IDs [BOS,나는,간다]에서 next-token target을 만들고 causal attention mask와 loss mask가 각각 무엇을 막는지 설명할 수 있을까요?",
+          "Input IDs [BOS,나는,간다]에서 next-token target을 만들고 causal attention mask와 loss mask가 각각 무엇을 막는지 설명할 수 있을까?",
         answerChecklist: [
           "한 칸 shift한 target [나는,간다,EOS]를 만든다.",
           "Causal attention mask는 각 query가 미래 key를 읽지 못하게 한다고 설명한다.",
@@ -13949,7 +13949,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Standard full attention의 n² pair cost가 attention logit·matrix의 어느 tensor에서 생기는지 설명하고, FlashAttention·sliding window가 서로 다른 층의 개선인 이유를 말할 수 있을까요?",
+          "Standard full attention의 n² pair cost가 attention logit·matrix의 어느 tensor에서 생기는지 설명하고, FlashAttention·sliding window가 서로 다른 층의 개선인 이유를 말할 수 있을까?",
         answerChecklist: [
           "QKᵀ의 query–key pair 수가 n²임을 설명한다.",
           "Logit·matrix 모두 [n,n] 크기를 가진다고 연결한다.",
@@ -13964,7 +13964,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pre-norm과 post-norm의 계산 경로를 residual stream 관점에서 비교하고, Norm 함수로 RMSNorm을 쓸 때 LayerNorm과 무엇이 줄어드는지 설명한 뒤, 논문 분석을 보편 법칙으로 일반화하면 안 되는 이유를 말할 수 있을까요?",
+          "Pre-norm과 post-norm의 계산 경로를 residual stream 관점에서 비교하고, Norm 함수로 RMSNorm을 쓸 때 LayerNorm과 무엇이 줄어드는지 설명한 뒤, 논문 분석을 보편 법칙으로 일반화하면 안 되는 이유를 말할 수 있을까?",
         answerChecklist: [
           "두 residual formula의 norm 위치를 적는다.",
           "Identity Jacobian 덕분에 residual stream의 gradient가 완전히 사라지지 않는다고 설명한다.",
@@ -13981,7 +13981,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Scaling-law fit을 사용해 model과 data budget을 정할 때 반드시 고정하거나 별도로 평가해야 할 조건은 무엇일까요?",
+          "Scaling-law fit을 사용해 model과 data budget을 정할 때 반드시 고정하거나 별도로 평가해야 할 조건은 무엇일까?",
         answerChecklist: [
           "Model family·data mixture·optimizer·loss measurement를 고정한다.",
           "Observed range 밖 extrapolation uncertainty를 말한다.",
@@ -13993,7 +13993,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "번역·문서 분류·자유 형식 생성을 encoder-only, decoder-only, encoder–decoder 중 어디에 배치할지 Q/K/V source·visibility·output contract로 설명할 수 있을까요?",
+          "번역·문서 분류·자유 형식 생성을 encoder-only, decoder-only, encoder–decoder 중 어디에 배치할지 Q/K/V source·visibility·output contract로 설명할 수 있을까?",
         answerChecklist: [
           "문서 분류는 encoder self-attention으로 양쪽 input을 읽고 pooled/task head를 사용한다고 설명한다.",
           "자유 형식 생성은 decoder-only causal self-attention과 next-token head를 사용한다고 설명한다.",
@@ -14103,15 +14103,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Root Mean Square Layer Normalization",
         href: "https://arxiv.org/abs/1910.07467",
         problem:
-          "LayerNorm의 평균·분산 두 reduction 가운데 평균을 빼는 re-centering이 실제로 필요한지 확인하는 문제입니다.",
+          "LayerNorm의 평균·분산 두 reduction 가운데 평균을 빼는 re-centering이 실제로 필요한지 확인하는 문제이다.",
         contribution:
-          "재정규화 불변성(re-scaling invariance)만 남기고 재중심화(re-centering)를 제거한 RMSNorm을 제안해 여러 model·task에서 LayerNorm과 비슷한 성능을 유지하면서 실행 시간을 7~64% 줄였습니다.",
+          "재정규화 불변성(re-scaling invariance)만 남기고 재중심화(re-centering)를 제거한 RMSNorm을 제안해 여러 model·task에서 LayerNorm과 비슷한 성능을 유지하면서 실행 시간을 7~64% 줄였다.",
         assumptions:
-          "논문이 실험한 model family(RNN 중심)·dataset·hardware 조건을 전제로 합니다.",
+          "논문이 실험한 model family(RNN 중심)·dataset·hardware 조건을 전제로 한다.",
         evidenceScope:
-          "논문이 보고한 controlled 비교 실험 범위이며 저자 자기보고 결과입니다.",
+          "논문이 보고한 controlled 비교 실험 범위이며 저자 자기보고 결과이다.",
         notClaim:
-          "모든 architecture·규모에서 RMSNorm이 LayerNorm보다 항상 더 빠르거나 품질이 같다는 universal 결론은 아닙니다.",
+          "모든 architecture·규모에서 RMSNorm이 LayerNorm보다 항상 더 빠르거나 품질이 같다는 universal 결론은 아니다.",
         sectionId: "paper-rmsnorm",
       },
     ],
@@ -40298,34 +40298,34 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/llm-training-stages": {
     entryLevel: true,
     entryNote:
-      "LLM 학습 단계를 처음 보는 독자를 기준으로 data·feedback·environment가 바뀌는 위치부터 나눕니다.",
+      "LLM 학습 단계를 처음 보는 독자를 기준으로, data·feedback·environment가 바뀌는 위치부터 나눈다.",
     coreIdea:
-      "Pretraining은 reusable capability substrate를 만들고, continued training은 분포를 조정하며, post-training은 feedback으로 policy를 다듬고, agent harness는 multi-turn environment를 제공합니다. 어느 단계도 뒤 단계 하나로 대체되지 않습니다.",
+      "Pretraining은 reusable capability substrate를 만들고, continued training은 분포를 조정하며, post-training은 feedback으로 policy를 다듬고, agent harness는 multi-turn environment를 제공한다. 어느 단계도 뒤 단계 하나로 대체되지 않는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "llm-training-stage-boundary",
-        role: "Pretraining·continued·post-training·harness의 입력과 변경 대상을 분리합니다.",
+        role: "Pretraining·continued·post-training·harness의 입력과 변경 대상을 분리한다.",
       },
       {
         id: "autoregressive-pretraining-objective",
-        role: "Causal prefix에서 next-token NLL을 위치별로 평균합니다.",
+        role: "Causal prefix에서 next-token NLL을 위치별로 평균한다.",
       },
       {
         id: "post-training-method-boundary",
-        role: "SFT·RLVR·OPD와 PTQ·LoRA의 category를 구분합니다.",
+        role: "SFT·RLVR·OPD와 PTQ·LoRA의 category를 구분한다.",
       },
       {
         id: "agentic-trajectory-training-loop",
-        role: "Tool action·observation·effect·verifier를 training trajectory로 만듭니다.",
+        role: "Tool action·observation·effect·verifier를 training trajectory로 만든다.",
       },
       {
         id: "paradigm-limit-evidence-boundary",
-        role: "현재 recipe의 soft limit과 구조적 hard limit 주장의 근거를 나눕니다.",
+        role: "현재 recipe의 soft limit과 구조적 hard limit 주장의 근거를 나눈다.",
       },
       {
         id: "llm-mid-training-stage",
-        role: "Pretrain과 SFT 사이에서 같은 objective를 좁은 corpus 분포로 이어가는 단계를 정의합니다.",
+        role: "Pretrain과 SFT 사이에서 같은 objective를 좁은 corpus 분포로 이어 가는 단계를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -40333,91 +40333,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "llm-training-stage-boundary",
         sectionId: "overview",
         intuition:
-          "같은 coding 능력도 code를 읽어 표현을 만드는 단계, test reward로 행동을 고치는 단계, shell을 실제 실행하는 단계가 다릅니다.",
+          "같은 coding 능력도 code를 읽어 표현을 만드는 단계, test reward로 행동을 고치는 단계, shell을 실제 실행하는 단계가 서로 다르다.",
         workedExample:
-          "Corpus→continued mixture→SFT/RL/OPD→sandbox harness 순서로 input과 state owner를 적습니다.",
+          "Corpus→continued mixture→SFT/RL/OPD→sandbox harness 순서로 input과 state owner를 적는다.",
         boundary:
-          "Post-training 성과가 pretraining·architecture 불필요성을 뜻하지 않습니다.",
+          "Post-training 성과가 pretraining·architecture 불필요성을 뜻하지는 않는다.",
       },
       {
         id: "autoregressive-pretraining-objective",
         sectionId: "pretraining",
         intuition:
-          "앞 token을 보고 실제 다음 token에 높은 확률을 주도록 모든 위치의 비용을 평균합니다.",
-        workedExample: "길이 4 target의 NLL 네 개를 더해 4로 나눕니다.",
+          "앞 token을 보고 실제 다음 token에 높은 확률을 주도록 모든 위치의 비용을 평균한다.",
+        workedExample: "길이 4 target의 NLL 네 개를 더해 4로 나눈다.",
         boundary:
-          "낮은 token loss가 factuality·safety·tool success를 보장하지 않습니다.",
+          "낮은 token loss가 factuality·safety·tool success를 보장하지는 않는다.",
       },
       {
         id: "post-training-method-boundary",
         sectionId: "post-training",
         intuition:
-          "좋은 문자열·선호·reward·teacher distribution은 서로 다른 채점표입니다.",
+          "좋은 문자열·선호·reward·teacher distribution은 서로 다른 채점표다.",
         workedExample:
-          "PTQ는 weight artifact를 low-bit로 바꾸고 LoRA는 update parameterization을 바꾸므로 objective 이름이 아닙니다.",
-        boundary: "모든 post-training 방법을 RL이나 PEFT로 묶지 않습니다.",
+          "PTQ는 weight artifact를 low-bit로 바꾸고 LoRA는 update parameterization을 바꾸므로, 둘 다 objective 이름이 아니다.",
+        boundary: "모든 post-training 방법을 RL이나 PEFT로 묶지 않는다.",
       },
       {
         id: "agentic-trajectory-training-loop",
         sectionId: "agentic-training",
         intuition:
-          "도구를 쓰면 다음 문제 상태가 달라지므로 action과 observation 전체가 한 sample이 됩니다.",
+          "도구를 쓰면 다음 문제 상태가 달라지므로 action과 observation 전체가 한 sample이 된다.",
         workedExample:
-          "repo search→edit→test fail→log inspect→test pass를 effect receipt와 저장합니다.",
+          "repo search→edit→test fail→log inspect→test pass를 effect receipt와 함께 저장한다.",
         boundary:
-          "Final reward 하나만으로 어느 token·action이 원인인지 자동 알 수 없습니다.",
+          "Final reward 하나만으로는 어느 token·action이 원인인지 자동으로 알 수 없다.",
       },
       {
         id: "paradigm-limit-evidence-boundary",
         sectionId: "limits",
         intuition:
-          "현재 recipe로 아직 못 고친 실패와 paradigm이 원리상 못 고치는 실패를 관찰만으로 구분하지 않습니다.",
+          "현재 recipe로 아직 못 고친 실패와 paradigm이 원리상 못 고치는 실패를 관찰만으로는 구분하지 않는다.",
         workedExample:
-          "Long-horizon drift에 context·RL·architecture intervention을 같은 budget에서 비교합니다.",
+          "Long-horizon drift에 context·RL·architecture intervention을 같은 budget에서 비교한다.",
         boundary:
-          "Soft·hard limit은 공식 taxonomy가 아니며 matched intervention 근거가 필요합니다.",
+          "Soft·hard limit은 공식 taxonomy가 아니며 matched intervention 근거가 필요하다.",
       },
       {
         id: "llm-mid-training-stage",
         sectionId: "mid-training",
         intuition:
-          "일반 교재로 기초를 익힌 뒤, 전공 서적으로 옮겨 가되 아직 문제 풀이 정답지는 보지 않는 단계와 같습니다.",
+          "일반 교재로 기초를 익힌 뒤, 전공 서적으로 옮겨 가되 아직 문제 풀이 정답지는 보지 않는 단계와 같다.",
         workedExample:
-          "Pretraining 말기 mixture에서 code 비중을 10%에서 40%로 올려 수백억 token을 더 학습하면, 이후 SFT가 더 적은 demonstration만으로도 code 목표 행동에 도달하기 쉬워집니다.",
+          "Pretraining 말기 mixture에서 code 비중을 10%에서 40%로 올려 수백억 token을 더 학습하면, 이후 SFT가 더 적은 demonstration만으로도 code 목표 행동에 도달하기 쉬워진다.",
         boundary:
-          "Labeled instruction-response 쌍을 아직 쓰지 않는다는 점에서 SFT와 다르고, 조직마다 범위가 달라 이름보다 data·objective·checkpoint handoff를 확인해야 합니다.",
+          "Labeled instruction-response 쌍을 아직 쓰지 않는다는 점에서 SFT와 다르고, 조직마다 범위가 달라 이름보다 data·objective·checkpoint handoff를 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 stage map",
-        relation: "각 단계가 받는 input과 바꾸는 state를 분리합니다.",
+        relation: "각 단계가 받는 input과 바꾸는 state를 분리한다.",
         concepts: ["llm-training-stage-boundary"],
       },
       {
         label: "01 substrate",
-        relation: "Causal next-token objective로 capability 바닥을 만듭니다.",
+        relation: "Causal next-token objective로 capability 바닥을 만든다.",
         concepts: ["autoregressive-pretraining-objective"],
       },
       {
         label: "02 mid-training",
         relation:
-          "같은 objective를 좁힌 corpus 분포로 이어가 SFT 이전에 목표 분포로 기울입니다.",
+          "같은 objective를 좁힌 corpus 분포로 이어 가 SFT 이전에 목표 분포로 기울인다.",
         concepts: ["llm-mid-training-stage"],
       },
       {
         label: "03 feedback",
-        relation: "Post-training signal과 artifact 변환을 구분합니다.",
+        relation: "Post-training signal과 artifact 변환을 구분한다.",
         concepts: ["post-training-method-boundary"],
       },
       {
         label: "04 environment",
-        relation: "Action·observation·verifier를 trajectory로 묶습니다.",
+        relation: "Action·observation·verifier를 trajectory로 묶는다.",
         concepts: ["agentic-trajectory-training-loop"],
       },
       {
         label: "05 evidence",
-        relation: "Paradigm 한계 주장의 강도를 제한합니다.",
+        relation: "Paradigm 한계 주장의 강도를 제한한다.",
         concepts: ["paradigm-limit-evidence-boundary"],
       },
     ],
@@ -40425,7 +40425,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pretraining·post-training·agent harness가 각각 주로 바꾸는 대상을 설명하세요.",
+          "Pretraining·post-training·agent harness가 각각 주로 바꾸는 대상을 설명해 보자.",
         answerChecklist: [
           "corpus",
           "representation",
@@ -40440,7 +40440,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "길이 T sequence의 autoregressive pretraining NLL을 token별로 계산하는 순서를 설명하세요.",
+          "길이 T sequence의 autoregressive pretraining NLL을 token별로 계산하는 순서를 설명해 보자.",
         answerChecklist: [
           "causal prefix",
           "next token",
@@ -40455,7 +40455,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Mid-training과 SFT가 각각 쓰는 data·objective의 차이를 설명하세요.",
+          "Mid-training과 SFT가 각각 쓰는 data·objective의 차이를 설명해 보자.",
         answerChecklist: [
           "same next-token objective",
           "narrowed corpus distribution",
@@ -40469,7 +40469,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LLM post-training과 PTQ의 post-training이 다른 이유를 설명하세요.",
+          "LLM post-training과 PTQ의 post-training이 다른 이유를 설명해 보자.",
         answerChecklist: [
           "behavior feedback",
           "weight update",
@@ -40483,7 +40483,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SFT·RLVR·OPD가 제공하는 학습 신호를 비교하세요.",
+        question: "SFT·RLVR·OPD가 제공하는 학습 신호를 비교해 보자.",
         answerChecklist: [
           "demonstration tokens",
           "scalar outcome reward",
@@ -40498,7 +40498,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Agent trajectory에서 action·observation·effect·verifier receipt가 필요한 이유를 설명하세요.",
+          "Agent trajectory에서 action·observation·effect·verifier receipt가 필요한 이유를 설명해 보자.",
         answerChecklist: [
           "state change",
           "tool result",
@@ -40513,7 +40513,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Terminal reward가 1인 trajectory라도 unsafe한 run일 수 있는 반례와 추가 평가축을 만드세요.",
+          "Terminal reward가 1인 trajectory라도 unsafe한 run일 수 있는 반례와 추가 평가축을 만들어 보자.",
         answerChecklist: [
           "task success",
           "secret leak",
@@ -40528,7 +40528,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pretraining=고전적 조건화, RL=조작적 조건화 대응이 기술적으로 부족한 이유를 설명하세요.",
+          "Pretraining=고전적 조건화, RL=조작적 조건화 대응이 기술적으로 부족한 이유를 설명해 보자.",
         answerChecklist: [
           "analogy only",
           "next-token likelihood",
@@ -40546,7 +40546,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mid-training 단계가 domain-adaptive continued pretraining과 같은 축에 있으면서도 LLM stage map에서 별도로 이름 붙는 이유를 설명하세요.",
+          "Mid-training 단계가 domain-adaptive continued pretraining과 같은 축에 있으면서도 LLM stage map에서 별도로 이름 붙는 이유를 설명해 보자.",
         answerChecklist: [
           "same self-supervised objective",
           "narrowed target distribution",
@@ -40560,7 +40560,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Motif 3가 architecture 대 post-training이라는 제로섬 설명의 반례인 이유를 쓰세요.",
+          "Motif 3가 architecture 대 post-training이라는 제로섬 설명의 반례인 이유를 써 보자.",
         answerChecklist: [
           "GDLA",
           "mHC",
@@ -58300,28 +58300,28 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/grammar-constrained-generation": {
     entryLevel: true,
     coreIdea:
-      "Formal language는 symbol을 모은 alphabet, symbol의 순서인 string, 허용 string의 집합인 language를 먼저 구분하고 terminal·nonterminal·production의 derivation으로 그 집합을 표현합니다.",
+      "알파벳에서 기호를 골라 순서대로 이으면 문자열이 된다. 허용한 문자열의 집합을 형식 언어라 한다. 생성 규칙으로 비단말 기호를 바꿔 단말 기호만 남기는 유도 과정으로도 이 집합을 표현할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "formal-alphabet-string-language",
-        role: "Symbol·string·language를 formal grammar의 최소 단위로 정의합니다.",
+        role: "형식 문법의 기초가 되는 기호와 문자열, 언어를 구분한다.",
       },
       {
         id: "grammar-production-derivation",
-        role: "Terminal·nonterminal·production이 유효한 string을 만드는 과정을 설명합니다.",
+        role: "생성 규칙으로 비단말 기호를 바꿔 단말 기호만 남은 문자열을 만든다.",
       },
       {
         id: "grammar-constrained-decoding-technique",
-        role: "Derivation 판정을 생성 시점으로 옮겨 다음 symbol 후보를 미리 줄이는 기법 이름을 고정합니다.",
+        role: "다 쓴 뒤에 검사할 규칙으로 다음 기호를 미리 거르는 방법을 문법 제약 디코딩이라 한다.",
       },
       {
         id: "structured-decoding-formalism-taxonomy",
-        role: "Regex·CFG·JSON schema 가운데 무엇으로 허용 규칙을 적을지 축을 추가합니다.",
+        role: "허용할 구조에 맞춰 정규표현식, 문맥 자유 문법(CFG), JSON 스키마 중에서 규칙을 적을 형식을 고른다.",
       },
       {
         id: "xgrammar-constrained-decoding-engine",
-        role: "그 검사를 vocabulary 규모에서 빠르게 만드는 구현 이름을 소개합니다.",
+        role: "어휘에 든 토큰이 많을 때 XGrammar가 반복 검사를 어떻게 줄이는지 살펴본다.",
       },
     ],
     conceptExplanations: [
@@ -58329,178 +58329,178 @@ export const ARTICLE_LEARNING: Readonly<
         id: "formal-alphabet-string-language",
         sectionId: "alphabet",
         intuition:
-          "레고 블록의 가능한 종류가 alphabet, 블록을 순서대로 이은 한 작품이 string, 규칙에 맞는 작품 전체가 language라고 볼 수 있습니다.",
+          "레고 블록으로 작품을 만든다고 하자. 쓸 수 있는 블록의 종류를 모으면 알파벳에, 순서대로 이어 만든 작품 하나는 문자열에 해당한다. 규칙에 맞는 작품을 모두 모으면 하나의 언어가 된다.",
         workedExample:
-          "{[,],0,1} alphabet에서 [0]과 [1]은 array rule에 맞는 string이지만 ][와 [01은 주어진 grammar에서는 language에 속하지 않습니다.",
+          "알파벳을 {[,],0,1}로 좁혀 보자. [0]과 [1]은 배열 규칙에 맞는 문자열이지만 ][와 [01은 이 문법에서 허용한 언어에 속하지 않는다.",
         boundary:
-          "실제 tokenizer token과 formal alphabet symbol은 같은 단위가 아닐 수 있고 Unicode·byte encoding·whitespace를 어떤 alphabet으로 볼지 명시해야 합니다.",
+          "토크나이저의 토큰 하나와 문법의 기호 하나는 단위가 다를 수 있다. 유니코드 문자와 인코딩한 바이트 중 어느 쪽을 기호로 삼을지, 공백은 어떻게 다룰지 명시해야 한다.",
       },
       {
         id: "grammar-production-derivation",
         sectionId: "derivation",
         intuition:
-          "완성품에 남는 terminal과 아직 조립법을 펼쳐야 하는 nonterminal 이름을 production rule로 하나씩 치환하는 과정입니다.",
+          "완성품에 남는 표시는 단말 기호다. 아직 조립법을 펼쳐야 할 자리는 비단말 기호로 표시하고 생성 규칙에 따라 하나씩 바꾼다.",
         workedExample:
-          "start=value에서 value→array, array→[ values ], values→number, number→0을 적용하면 [0]이라는 terminal string을 derive합니다.",
+          "시작 기호를 value로 두자(start=value). value → array와 array → [ values ]를 차례로 적용한다. 이어서 values → number와 number → 0을 적용하면 단말 기호만 남은 문자열 [0]을 얻는다.",
         boundary:
-          "한 grammar가 같은 string을 여러 방식으로 derive하는 ambiguity가 있을 수 있고 grammar가 semantic uniqueness나 evaluation order를 자동으로 정하지 않습니다.",
+          "같은 문법에서 한 문자열을 서로 다른 구문 트리로 유도할 수 있으면 문법이 모호하다. 문법을 따랐다는 사실만으로 뜻이 하나로 정해지거나 계산 순서가 결정되지는 않는다.",
       },
       {
         id: "grammar-constrained-decoding-technique",
         sectionId: "grammar-constrained-decoding",
         intuition:
-          "Derivation으로 사후 판정하던 규칙을 생성 직전으로 당겨 매 step 허용 후보만 남깁니다.",
+          "완성된 문자열을 유도할 수 있는지 검사하던 규칙을 생성 중에도 쓴다. 기호를 뽑기 직전에 매번 허용한 후보만 남긴다.",
         workedExample:
-          "[0까지 만든 상태에서 다음 symbol 후보는 ]와 ,로 줄고 나머지 alphabet symbol은 배제합니다.",
+          "[0까지 썼다면 다음 기호로 ]와 쉼표(,)만 남기고 알파벳의 나머지 기호는 모두 뺀다.",
         boundary:
-          "어떤 state에서 어떤 symbol이 허용되는지 계산하는 실제 방법은 tokenizer 단위 compile로 뒤 글이 다룹니다.",
+          "현재 상태에서 어떤 기호를 허용하는지 계산해 토크나이저의 어휘와 연결하려면 문법을 토큰 단위로 컴파일해야 한다. 이 과정은 다음 글에서 다룬다.",
       },
       {
         id: "structured-decoding-formalism-taxonomy",
         sectionId: "structured-decoding-taxonomy",
         intuition:
-          "허용 규칙을 정규표현식·CFG·JSON schema 중 무엇으로 적느냐가 표현 가능한 중첩 깊이를 가릅니다.",
+          "정규표현식과 문맥 자유 문법(CFG), JSON 스키마 중 어떤 형식으로 규칙을 적느냐에 따라 표현할 수 있는 중첩의 깊이가 달라진다.",
         workedExample:
-          "전화번호 형식은 regex로 충분하지만 임의 깊이로 중첩되는 JSON 배열은 CFG recursion이 필요합니다.",
+          "자릿수가 정해진 전화번호는 정규표현식으로 충분하다. JSON 배열을 깊이 제한 없이 중첩하려면 문맥 자유 문법(CFG)의 재귀 규칙이 필요하다.",
         boundary:
-          "JSON schema decoding이 schema를 통과시켜도 값의 사실성·권한까지 보장하지는 않습니다.",
+          "JSON 스키마에 맞게 생성해도 값이 사실인지, 실행할 권한이 있는지는 보장하지 않는다.",
       },
       {
         id: "xgrammar-constrained-decoding-engine",
         sectionId: "xgrammar",
         intuition:
-          "State와 무관하게 항상 같은 token은 미리 분류해 두고 state에 따라 달라지는 소수 token만 다시 검사합니다.",
+          "스택 맨 위의 위치만 알면 판정할 수 있는 토큰을 미리 분류한다. 스택 아래까지 살펴야 하는 소수의 토큰만 생성 중에 다시 검사한다.",
         workedExample:
-          "Vocabulary 대부분은 context-independent로 미리 걸러 두고 매 step에는 나머지 소수 token만 검사합니다.",
+          "어휘의 대부분을 차지하는 문맥 독립 토큰은 현재 규칙 안의 위치별로 허용과 거부를 미리 기록한다. 생성할 때마다 다시 확인할 후보는 나머지 소수의 토큰뿐이다.",
         boundary:
-          "논문이 보고한 benchmark 조건 범위의 결과이며 모든 tokenizer·engine 조합에서 같은 배율을 보장하지 않습니다.",
+          "논문이 보고한 결과는 해당 벤치마크 조건에 한정된다. 모든 토크나이저와 엔진 조합에서 같은 배율로 빨라진다는 보장은 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 define",
-        relation: "Symbol에서 language membership까지 정의합니다.",
+        relation: "기호를 이어 문자열을 만들고 그 문자열이 허용한 언어에 속하는지 따진다.",
         concepts: ["formal-alphabet-string-language"],
       },
       {
         label: "01 derive",
         relation:
-          "Production으로 start symbol을 terminal string으로 전개합니다.",
+          "시작 기호에 생성 규칙을 거듭 적용해 단말 기호만 남는 문자열을 만든다.",
         concepts: ["grammar-production-derivation"],
       },
       {
         label: "02 constrain",
         relation:
-          "Derivation 판정을 생성 시점으로 옮겨 decoding 후보를 줄입니다.",
+          "유도할 수 있는 문자열인지 판정하는 규칙으로 생성 도중에 후보를 미리 줄인다.",
         concepts: ["grammar-constrained-decoding-technique"],
       },
       {
         label: "03 formalism",
-        relation: "Regex·CFG·JSON schema 가운데 허용 규칙 형식을 고릅니다.",
+        relation: "허용할 구조에 맞춰 정규표현식과 CFG, JSON 스키마 중 하나를 고른다.",
         concepts: ["structured-decoding-formalism-taxonomy"],
       },
       {
         label: "04 engine",
         relation:
-          "그 검사를 vocabulary 규모에서 빠르게 계산하는 구현을 봅니다.",
+          "어휘 전체를 매번 검사하는 비용을 XGrammar가 어떻게 줄이는지 살펴본다.",
         concepts: ["xgrammar-constrained-decoding-engine"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Symbol과 alphabet의 차이를 괄호 예제로 설명하세요.",
+        question: "여는 괄호와 닫는 괄호를 예로 들면 기호 하나와 알파벳은 어떻게 다를까?",
         answerChecklist: [
-          "symbol one mark",
-          "finite set",
-          "Sigma",
-          "open bracket",
-          "close bracket",
-          "not ordered",
+          "기호는 표기 하나다.",
+          "알파벳은 사용할 기호를 모은 유한집합이다.",
+          "알파벳은 Σ로 쓴다.",
+          "여는 대괄호 [가 기호 하나다.",
+          "닫는 대괄호 ]도 기호 하나다.",
+          "집합에는 기호의 순서가 없다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "alphabet",
       },
       {
         level: "basic",
-        question: "Alphabet에서 string을 만드는 순서와 길이를 설명하세요.",
+        question: "알파벳에서 기호를 골라 문자열을 만들 때 순서는 왜 중요하고 길이는 어떻게 셀까?",
         answerChecklist: [
-          "ordered sequence",
-          "symbols",
-          "length three",
-          "[0]",
-          "empty string",
-          "order matters",
+          "문자열은 순서가 있다.",
+          "각 자리에 알파벳의 기호 하나가 온다.",
+          "기호 수를 세어 길이를 구한다.",
+          "[0]은 기호 세 개로 이뤄졌다.",
+          "빈 문자열 ε의 길이는 0이다.",
+          "기호가 같아도 순서를 바꾸면 다른 문자열이 될 수 있다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "string-language",
       },
       {
         level: "basic",
-        question: "Sigma star와 특정 language L의 포함 관계를 설명하세요.",
+        question: "알파벳에서 만들 수 있는 모든 유한 문자열의 집합 Σ*와 특정 언어 L은 어떤 포함 관계에 있을까?",
         answerChecklist: [
-          "all finite strings",
-          "subset",
-          "membership",
-          "accept",
-          "reject",
-          "rule",
+          "Σ*에는 Σ로 만들 수 있는 유한 문자열이 모두 들어간다.",
+          "L은 Σ*의 부분집합이다.",
+          "어떤 문자열이 L에 속하는지 묻는다.",
+          "규칙을 만족하면 받아들인다.",
+          "규칙에 어긋나면 거부한다.",
+          "같은 Σ에서도 규칙을 바꾸면 L이 달라질 수 있다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "string-language",
       },
       {
         level: "basic",
-        question: "[0], ][, [01을 membership 결과와 함께 분류하세요.",
+        question: "[0], ][, [01 중 이 배열 언어에 속하는 문자열은 무엇이고 나머지는 어디에서 규칙을 어길까?",
         answerChecklist: [
-          "[0] accept",
-          "][ reject",
-          "[01 reject",
-          "first close",
-          "unclosed",
-          "rule",
+          "[0]은 원소 하나를 쓰고 닫은 배열이다.",
+          "][는 여는 괄호가 나오기 전에 닫았다.",
+          "[01은 0 다음에 쉼표 없이 1을 붙였다.",
+          "닫는 괄호를 첫 기호로 쓸 수 없다.",
+          "[01에는 닫는 괄호도 없다.",
+          "이 문법에서는 각 원소가 0이나 1 한 자리다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "string-language",
       },
       {
         level: "basic",
-        question: "Terminal과 nonterminal의 역할을 array grammar에서 나누세요.",
+        question: "배열 문법에서 단말 기호와 비단말 기호는 각각 어떤 일을 할까?",
         answerChecklist: [
-          "terminal remains",
-          "nonterminal expands",
-          "brackets",
-          "zero",
-          "value",
-          "array",
+          "단말 기호는 결과에 그대로 남는다.",
+          "비단말 기호는 규칙에 따라 다른 기호로 바꾼다.",
+          "두 대괄호는 단말 기호다.",
+          "숫자 0도 단말 기호다.",
+          "value는 값을 넣을 비단말 기호다.",
+          "array는 배열을 나타내는 비단말 기호다.",
         ],
         requiredConcepts: ["grammar-production-derivation"],
         sectionId: "derivation",
       },
       {
         level: "basic",
-        question: "Start symbol에서 [0]까지 production sequence를 쓰세요.",
+        question: "시작 기호에서 [0]을 유도하려면 어떤 생성 규칙을 어떤 순서로 적용해야 할까?",
         answerChecklist: [
-          "start",
-          "array",
-          "value",
-          "production",
-          "terminal",
-          "final string",
+          "시작 기호 S에서 출발한다.",
+          "S를 array로 바꾼다.",
+          "array 자리에 [ value ]를 쓴다.",
+          "value를 0으로 바꾼다.",
+          "이제 단말 기호만 남았다.",
+          "완성된 문자열은 [0]이다.",
         ],
         requiredConcepts: ["grammar-production-derivation"],
         sectionId: "derivation",
       },
       {
         level: "advanced",
-        question: "같은 alphabet으로 서로 다른 language 두 개를 설계하세요.",
+        question: "같은 알파벳으로 서로 다른 언어 두 개를 어떻게 만들 수 있을까? 한쪽에서만 허용하는 문자열은 무엇일까?",
         answerChecklist: [
-          "same Sigma",
-          "two rules",
-          "membership difference",
-          "example",
-          "counterexample",
-          "language subset",
+          "두 언어에 같은 Σ를 쓴다.",
+          "원래 배열 언어의 문자열을 모두 유지하고 새 언어에 ε만 더한다.",
+          "두 언어에서 ε의 소속 여부가 다르다.",
+          "[0]은 두 언어에 모두 들어간다.",
+          "][는 두 언어 모두에서 거부한다.",
+          "원래 언어는 새 언어의 진부분집합이다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "string-language",
@@ -58508,14 +58508,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빈 string epsilon을 포함하는 language의 membership fixture를 만드세요.",
+          "빈 문자열 ε을 허용하는 언어의 규칙을 정한다면 어떤 입력과 예상 판정 결과로 검사할 수 있을까?",
         answerChecklist: [
-          "epsilon",
-          "length zero",
-          "include rule",
-          "nonempty",
-          "accept",
-          "reject",
+          "ε는 빈 문자열이다.",
+          "길이는 0이다.",
+          "시작 기호에서 ε를 만들 수 있는지 살핀다.",
+          "비어 있지 않은 [0]은 두 언어 모두 받아들인다.",
+          "ε를 별도로 허용한 언어는 받아들인다.",
+          "원래 배열 언어는 거부한다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "string-language",
@@ -58523,14 +58523,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ambiguous derivation이 semantic uniqueness를 보장하지 않는 이유를 설명하세요.",
+          "같은 문자열을 여러 구문 트리로 유도할 수 있을 때 문법만으로 뜻이 하나로 정해진다고 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "same string",
-          "multiple derivations",
-          "grammar",
-          "semantic separate",
-          "evaluation order",
-          "boundary",
+          "같은 문자열을 서로 다르게 분석할 수 있다.",
+          "서로 다른 구문 트리가 나오는지 확인한다.",
+          "이런 문자열이 있으면 그 문법은 모호하다.",
+          "문자열의 의미는 따로 따져야 한다.",
+          "같은 수식이라도 연산 순서에 따라 결괏값이 달라질 수 있다.",
+          "규칙 적용 순서만 달라지고 트리가 같다면 모호성의 근거가 되지 않는다.",
         ],
         requiredConcepts: ["grammar-production-derivation"],
         sectionId: "derivation",
@@ -58538,14 +58538,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Formal symbol과 tokenizer token을 같은 단위로 두면 생기는 오류를 설명하세요.",
+          "문법의 기호 하나와 토크나이저의 토큰 하나를 같은 단위로 보면 어떤 오류가 생길까?",
         answerChecklist: [
-          "multi-byte",
-          "multi-character token",
-          "formal symbol",
-          "tokenizer",
-          "compilation needed",
-          "boundary",
+          "문자 하나가 여러 바이트로 표현될 수 있다.",
+          "토큰 하나가 여러 문자를 포함할 수 있다.",
+          "형식 문법은 정해 둔 기호를 단위로 삼는다.",
+          "토크나이저가 정한 경계는 기호 경계와 다를 수 있다.",
+          "어휘표에 든 토큰과 문법을 함께 컴파일한다.",
+          "첫 문자만 보고 토큰 전체가 허용된다고 판단할 수 없다.",
         ],
         requiredConcepts: ["formal-alphabet-string-language"],
         sectionId: "next",
@@ -58557,13 +58557,13 @@ export const ARTICLE_LEARNING: Readonly<
           "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models",
         href: "https://arxiv.org/abs/2411.15100",
         problem:
-          "매 decoding step마다 vocabulary 전체를 grammar로 재검사하는 높은 비용",
+          "다음 토큰을 고를 때마다 어휘 전체를 문법에 넣어 다시 검사하면 비용이 크다.",
         contribution:
-          "Context-independent token 사전 분류와 CFG stack 상태 재사용으로 constrained decoding overhead를 줄이는 엔진 구조를 제시",
-        assumptions: "논문 tokenizer·model·engine·benchmark 조건",
-        evidenceScope: "논문이 보고한 vocabulary·grammar 구성에서의 측정 범위",
+          "저자들은 문맥 독립 토큰을 미리 분류하고 CFG를 따라가며 쌓은 스택의 공통 부분을 재사용해 제약 디코딩 비용을 줄이는 엔진을 제안했다.",
+        assumptions: "실험에는 논문에서 밝힌 토크나이저와 모델, 엔진과 벤치마크 조건을 적용했다.",
+        evidenceScope: "측정 결과는 논문에서 보고한 어휘와 문법의 조합에 한정된다.",
         notClaim:
-          "모든 tokenizer·serving engine 조합에서 같은 배율의 speedup을 보장한다는 뜻은 아님",
+          "모든 토크나이저와 서빙 엔진 조합에서 같은 배율로 빨라진다고 보장할 수는 없다.",
         sectionId: "xgrammar",
       },
     ],
@@ -59124,16 +59124,16 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/grammar-tokenizer-decoding": {
     entryLevel: true,
     coreIdea:
-      "Character grammar를 multi-byte tokenizer vocabulary와 compile해 token 전체 transition을 검사하고, invalid token의 logit을 −∞로 보내 softmax probability를 0으로 만듭니다.",
+      "문자 단위로 적은 문법을 토크나이저의 어휘 목록과 함께 컴파일하면 토큰 안의 바이트를 끝까지 검사할 수 있다. 문법에 어긋나는 토큰의 로짓을 −∞로 바꾸면 소프트맥스에서 그 토큰의 확률이 0이 된다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "grammar-tokenizer-compilation",
-        role: "Grammar state를 tokenizer vocabulary의 token 전체 transition과 연결합니다.",
+        role: "각 토큰의 바이트를 끝까지 읽을 때 문법 상태가 어떻게 바뀌는지 계산한다.",
       },
       {
         id: "constrained-decoding-token-mask",
-        role: "Invalid token logit을 제거하고 allowed candidates만 재정규화합니다.",
+        role: "문법에 맞지 않는 토큰을 제외하고 남은 후보의 확률 합이 1이 되도록 다시 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -59141,32 +59141,32 @@ export const ARTICLE_LEARNING: Readonly<
         id: "grammar-tokenizer-compilation",
         sectionId: "tokenizer-compilation",
         intuition:
-          "한 token이 여러 문자를 담으므로 token 전체를 넣었을 때의 state 이동을 계산합니다.",
+          "토큰 하나에 문자가 여럿 들어갈 수 있으므로 마지막 바이트까지 읽으며 문법 상태의 변화를 확인한다.",
         workedExample:
-          '{"age": prefix에서 token ` 42}`의 space·digit·close를 순서대로 consume합니다.',
+          "{\"age\": 뒤에서 토큰 ` 42}`를 검사할 때는 공백, 숫자 4와 2, 닫는 중괄호를 차례로 읽는다.",
         boundary:
-          "Tokenizer·normalization·added token revision이 바뀌면 compiled artifact를 무효화합니다.",
+          "토크나이저 버전이나 정규화 규칙이 달라지거나 새 토큰을 추가하면 이전 컴파일 결과를 폐기한다.",
       },
       {
         id: "constrained-decoding-token-mask",
         sectionId: "token-mask",
         intuition:
-          "불가능한 후보 점수를 지운 뒤 가능한 후보끼리만 probability를 다시 나눕니다.",
+          "문법상 불가능한 후보의 점수는 제외하고 허용한 후보끼리만 확률을 다시 나눈다.",
         workedExample:
-          "Integer 위치에서 string quote token은 −∞, number token은 원래 logit을 유지합니다.",
+          "정수가 올 자리에서 문자열을 여는 따옴표 토큰의 로짓은 −∞로 바꾸고 허용한 숫자 토큰의 로짓은 그대로 둔다.",
         boundary:
-          "Allowed value가 factual·authorized·safe하다는 보장은 아닙니다.",
+          "문법상 가능한 값이어도 사실과 다를 수 있고, 실행 권한이나 안전성도 보장되지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 compile",
-        relation: "Character grammar를 token transition으로 바꿉니다.",
+        label: "00 컴파일",
+        relation: "문자 단위의 문법 규칙으로 토큰을 읽은 뒤의 상태를 계산한다.",
         concepts: ["grammar-tokenizer-compilation"],
       },
       {
-        label: "01 mask",
-        relation: "Invalid logits를 제거하고 sampling합니다.",
+        label: "01 마스크",
+        relation: "금지한 토큰의 점수를 −∞로 바꾼 뒤 남은 후보에서 하나를 뽑는다.",
         concepts: ["constrained-decoding-token-mask"],
       },
     ],
@@ -59174,56 +59174,56 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Formal grammar symbol과 vocabulary token의 차이를 설명하세요.",
+          "형식 문법의 기호와 모델이 어휘 목록에서 뽑는 토큰은 어떻게 다를까?",
         answerChecklist: [
-          "character rule",
-          "token",
-          "multi-byte",
-          "multi-character",
-          "not identical",
-          "compile",
+          "문법은 문자로 만들 수 있는 문자열을 정한다.",
+          "모델은 토큰을 하나씩 뽑는다.",
+          "한 토큰에 여러 바이트가 들어갈 수 있다.",
+          "여러 문자가 토큰 하나에 묶이기도 한다.",
+          "문법 기호와 토큰의 경계는 다를 수 있다.",
+          "문법과 토크나이저 정보를 함께 컴파일한다.",
         ],
         requiredConcepts: ["grammar-tokenizer-compilation"],
         sectionId: "token-boundary",
       },
       {
         level: "basic",
-        question: "Grammar state s와 token v_i가 각각 무엇인지 설명하세요.",
+        question: "문법 상태 s와 토큰 v_i는 각각 무엇을 나타낼까?",
         answerChecklist: [
-          "prefix",
-          "state",
-          "vocabulary index",
-          "bytes",
-          "transition",
-          "request",
+          "지금까지 쓴 앞부분이 접두사다.",
+          "s는 접두사를 읽은 검사기의 상태다.",
+          "i는 어휘 목록에서 토큰의 번호다.",
+          "v_i는 그 토큰의 바이트열이다.",
+          "바이트를 읽을 때마다 문법 상태가 어떻게 바뀌는지 검사한다.",
+          "상태는 요청마다 따로 관리한다.",
         ],
         requiredConcepts: ["grammar-tokenizer-compilation"],
         sectionId: "token-boundary",
       },
       {
         level: "basic",
-        question: "Token ` 42}`를 matcher가 검사하는 순서를 쓰세요.",
+        question: "문법 검사기는 토큰 ` 42}`에 든 바이트를 어떤 순서로 읽을까?",
         answerChecklist: [
-          "space",
-          "4",
-          "2",
-          "close",
-          "intermediate validity",
-          "final state",
+          "공백을 읽고 정수를 기다린다.",
+          "4에서 정수가 시작된다.",
+          "2를 읽으면 값이 42가 된다.",
+          "닫는 중괄호로 객체를 닫는다.",
+          "중간에도 매번 문법에 맞게 이어 쓸 수 있어야 한다.",
+          "마지막에는 객체가 완성된 상태다.",
         ],
         requiredConcepts: ["grammar-tokenizer-compilation"],
         sectionId: "tokenizer-compilation",
       },
       {
         level: "basic",
-        question: "Allowed token bitmask [1,0,1,0]의 의미를 설명하세요.",
+        question: "토큰 비트마스크가 [1,0,1,0]이면 어떤 번호를 뽑을 수 있을까?",
         answerChecklist: [
-          "indices",
-          "zero forbidden",
-          "one allowed",
-          "vocabulary",
-          "current state",
-          "sampling",
+          "배열의 각 칸은 0번부터 3번까지의 토큰에 대응한다.",
+          "값이 0이면 금지한다.",
+          "값이 1이면 허용한다.",
+          "번호는 어휘 목록의 순서를 따른다.",
+          "허용 여부는 현재 문법 상태에서 정한다.",
+          "0번과 2번만 뽑을 수 있다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "token-boundary",
@@ -59231,14 +59231,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Minus infinity mask가 probability 0을 만드는 이유를 설명하세요.",
+          "토큰의 점수를 −∞로 바꾸면 그 토큰의 확률은 왜 0이 될까?",
         answerChecklist: [
-          "exp negative infinity",
-          "zero",
-          "softmax numerator",
-          "forbidden",
-          "renormalize",
-          "allowed",
+          "금지한 점수는 −∞로 바꿔 e의 지수에 넣는다.",
+          "e^(−∞)의 값은 0이다.",
+          "소프트맥스의 분자가 0이 된다.",
+          "점수가 유한한 허용 후보가 하나라도 있으면 분모가 양수이므로 금지한 토큰의 확률은 0이다.",
+          "남은 값의 합으로 각각 나눠 확률 합을 1로 맞춘다.",
+          "허용한 후보만 남는다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "token-mask",
@@ -59246,14 +59246,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "선택 token을 accept한 뒤 matcher state가 바뀌는 이유를 설명하세요.",
+          "실제로 뽑은 토큰을 받아들이면 왜 문법 검사기의 상태가 달라질까?",
         answerChecklist: [
-          "selected token",
-          "consume",
-          "new prefix",
-          "new state",
-          "new allowed set",
-          "next step",
+          "실제로 뽑은 토큰 하나를 확인한다.",
+          "검사기가 그 토큰의 바이트를 끝까지 읽는다.",
+          "기존 접두사에 토큰을 붙이면 새 접두사가 된다.",
+          "그 결과로 문법 상태를 갱신한다.",
+          "새 상태에서 허용 집합을 구한다.",
+          "다음 토큰을 뽑을 때 이 집합을 쓴다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "matcher-boundary",
@@ -59261,14 +59261,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Tokenizer revision을 cache key에서 빼면 생기는 반례를 설계하세요.",
+          "토크나이저 버전을 캐시 키에서 빼면 어떤 토큰을 잘못 허용할 수 있을까? 같은 번호의 토큰이 달라진 예를 들어 보자.",
         answerChecklist: [
-          "changed token IDs",
-          "same schema",
-          "stale table",
-          "wrong allow",
-          "invalidate",
-          "version key",
+          "토크나이저가 바뀌면서 두 토큰의 번호가 뒤바뀌었다고 가정한다.",
+          "스키마는 전과 같다.",
+          "이전 버전의 표에는 여전히 0번이 허용돼 있다.",
+          "이제 0번에 든 따옴표가 정수 자리에 잘못 들어간다.",
+          "이전 표를 폐기하고 다시 컴파일한다.",
+          "캐시 키에 토크나이저 버전을 넣는다.",
         ],
         requiredConcepts: ["grammar-tokenizer-compilation"],
         sectionId: "tokenizer-compilation",
@@ -59276,28 +59276,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Grammar mask와 top-k 적용 순서가 만드는 dead end를 설명하세요.",
+          "문법 마스크와 top-k를 적용하는 순서에 따라 후보가 하나도 남지 않는 경우는 언제일까?",
         answerChecklist: [
-          "valid token",
-          "top-k removes",
-          "mask",
-          "empty set",
-          "order",
-          "fixture",
+          "정수 자리에서는 0번과 2번을 쓸 수 있다.",
+          "top-k로 1등만 남기면 두 후보가 모두 사라진다.",
+          "문법 마스크가 3번 true도 제외한다.",
+          "후보가 하나도 남지 않는다.",
+          "문법 마스크를 먼저 적용한 뒤 상위 후보를 추린다.",
+          "점수 [2,1,0,3]과 마스크 [1,0,1,0]으로 두 순서를 시험한다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "matcher-boundary",
       },
       {
         level: "advanced",
-        question: "EOS와 empty allowed set 처리 계약을 설계하세요.",
+        question: "종료 토큰(EOS)은 언제 허용해야 할까? 허용 집합이 비었을 때 어떻게 처리할지도 정해 보자.",
         answerChecklist: [
-          "EOS valid only complete",
-          "empty set",
-          "reject",
-          "no unsafe fallback",
-          "error reason",
-          "test",
+          "출력이 완성된 상태에서만 EOS를 허용한다.",
+          "허용 집합이 비면 확률 계산을 멈춘다.",
+          "다시 시도하거나 안전하게 처리할 수 없으면 요청을 거절한다.",
+          "다른 방법을 쓰더라도 문법 제약을 풀지 않는다.",
+          "실패한 이유를 기록한다.",
+          "미완성 출력과 빈 허용 집합에서 정상 종료로 처리하지 않는지 시험한다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "matcher-boundary",
@@ -59305,14 +59305,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mask가 사실성이나 authorization을 보장하지 못하는 예를 드세요.",
+          "문법 마스크를 통과해도 값이 사실과 다르거나 실행 권한이 없는 예로 무엇을 들 수 있을까?",
         answerChecklist: [
-          "schema valid",
-          "false value",
-          "user ID",
-          "permission",
-          "semantic validator",
-          "boundary",
+          "스키마에 맞는 정수 42를 출력할 수 있다.",
+          "실제 나이는 42가 아닐 수도 있다.",
+          "사용자 ID도 형식만 맞을 수 있다.",
+          "그 사용자로 실행할 권한은 따로 확인해야 한다.",
+          "값의 의미는 별도 검사기로 검증한다.",
+          "문법 마스크로 보장하는 범위는 출력 형식까지다.",
         ],
         requiredConcepts: ["constrained-decoding-token-mask"],
         sectionId: "token-mask",
@@ -59323,15 +59323,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "XGrammar: Constrained Decoding",
         href: "https://xgrammar.mlc.ai/docs/start/constrained_decoding.html",
         problem:
-          "LLM decoding 중 grammar를 위반하는 token을 sampling 전에 제거하는 문제",
+          "언어 모델이 다음 토큰을 뽑기 전에 문법을 어기는 후보를 어떻게 제외할까?",
         contribution:
-          "Grammar compiler·tokenizer info·stateful matcher·bitmask·accept workflow를 문서화",
+          "문법 컴파일러가 토크나이저 정보를 어떻게 쓰는지 설명한다. 또 검사기가 상태를 기억하며 비트마스크를 만들고 선택한 토큰을 받아들이는 과정을 보여 준다.",
         assumptions:
-          "지원 grammar subset·tokenizer encoding·engine integration과 mask 순서가 올바름",
+          "지원하는 범위 안에서 문법을 작성하고 토크나이저의 인코딩에 맞춰야 한다. 생성 엔진에 검사기를 올바르게 연결하고 정해진 순서로 마스크를 적용한다고 가정한다.",
         evidenceScope:
-          "XGrammar API에서 grammar state와 vocabulary mask를 연결하는 공식 실행 경로",
+          "XGrammar 공식 문서에서 문법 상태를 어휘 목록의 마스크로 바꾸는 API 호출 순서를 확인할 수 있다.",
         notClaim:
-          "Output truth·authorization·safety 또는 모든 runtime의 zero overhead를 보장한다는 뜻은 아님",
+          "출력이 사실인지, 실행 권한이 있는지, 안전한지까지 보장하지 않는다. 모든 실행 환경에서 추가 비용이 0이라고 단정할 수도 없다.",
         sectionId: "paper-xgrammar-decoding",
       },
     ],
@@ -59339,24 +59339,24 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/structured-generation-serving": {
     entryLevel: true,
     coreIdea:
-      "Dynamic structured serving은 schema·tokenizer·engine identity로 compiled grammar를 cache하고 sequence별 matcher state를 분리하며 syntax-valid output 뒤에 semantic validator와 policy를 둡니다.",
+      "서버는 스키마와 토크나이저, 엔진 버전이 모두 맞을 때만 캐시에 저장한 문법을 다시 쓴다. 어디까지 썼는지는 시퀀스마다 따로 기억한다. 출력이 형식 검사를 통과해도 실행하기 전에는 실제 정보와 권한, 정책에 맞는지 확인해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dynamic-schema-mask-cache",
-        role: "Dynamic tool schema의 compile key와 sequence state lifetime을 정의합니다.",
+        role: "요청마다 도구가 다를 때 컴파일한 문법을 찾는 키를 정한다. 시퀀스의 진행 상태를 언제까지 유지할지도 정해야 한다.",
       },
       {
         id: "syntactic-semantic-validity-boundary",
-        role: "Parse/schema success와 세계·권한·정책 의미를 분리합니다.",
+        role: "출력을 읽어 스키마에 맞는지 검사한 뒤 실제 정보와 권한, 정책에도 맞는지 따로 확인한다.",
       },
       {
         id: "constrained-decoding-mask-computation-overhead",
-        role: "매 token마다 mask를 계산하는 비용과 사전 compile로 줄이는 방법을 고정합니다.",
+        role: "매번 토큰을 고를 때 마스크를 만드는 데 드는 비용을 따져 보고 미리 컴파일해 그 비용을 줄인다.",
       },
       {
         id: "structured-generation-runtime-integration",
-        role: "Structured generation이 serving engine batching loop에 통합되는 지점을 더합니다.",
+        role: "서빙 엔진이 여러 요청을 묶어 처리할 때 문법에 맞춰 출력을 생성하는 과정이 어디에 들어가는지 살펴본다.",
       },
     ],
     conceptExplanations: [
@@ -59364,64 +59364,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dynamic-schema-mask-cache",
         sectionId: "dynamic-schema-cache",
         intuition:
-          "양식·tokenizer·compiler가 모두 같을 때만 같은 도장을 재사용합니다.",
+          "양식과 토크나이저, 컴파일러가 모두 같을 때만 같은 도장을 다시 찍을 수 있다.",
         workedExample:
-          "Schema hash+tokenizer revision+engine revision이 같은 request만 compiled artifact를 공유합니다.",
+          "스키마 해시와 토크나이저 버전, 엔진 버전이 모두 같은 요청끼리만 컴파일한 문법을 함께 읽는다.",
         boundary:
-          "Artifact를 공유해도 generated prefix matcher state는 sequence별입니다.",
+          "같은 문법을 쓰더라도 지금까지 쓴 내용은 제각각이다. 매처 상태는 시퀀스마다 따로 둔다.",
       },
       {
         id: "syntactic-semantic-validity-boundary",
         sectionId: "semantic-policy",
         intuition:
-          "주소 형식이 맞는 것과 실제 권한 있는 주소인 것은 다른 검사입니다.",
+          "주소를 올바른 형식으로 썼는지와 그 주소를 실제로 쓸 권한이 있는지는 따로 확인해야 한다.",
         workedExample:
-          "Schema-valid payment도 user 존재·잔액·authorization·limit을 별도 검사합니다.",
+          "결제 요청이 스키마에 맞아도 사용자가 실제로 있는지, 잔액은 충분한지 확인한다. 요청자의 결제 권한과 금액 한도도 따져야 한다.",
         boundary:
-          "Parseable output을 곧바로 executable·safe·true로 취급하지 않습니다.",
+          "출력을 읽어 냈다는 사실만으로는 내용이 참인지, 명령을 실행할 수 있는지, 실행해도 안전한지 알 수 없다.",
       },
       {
         id: "constrained-decoding-mask-computation-overhead",
         sectionId: "constraint-overhead",
         intuition:
-          "매 token마다 vocabulary 전체를 FSM 전이로 검사하면 비용이 vocabulary 크기에 비례해 커집니다.",
+          "토큰을 고를 때마다 유한 상태 기계(FSM)로 어휘 전체의 전이를 검사하면 비용이 어휘 수에 비례해 늘어난다.",
         workedExample:
-          "Vocabulary 32,000개면 순진한 구현은 step마다 최대 32,000번 전이를 검사하지만, 미리 compile하면 조회 한 번으로 줄어듭니다.",
+          "어휘가 32,000개라면 토큰을 하나 고를 때마다 최대 32,000개 후보의 전이를 검사한다. 상태별로 허용할 토큰을 미리 컴파일해 두면 표를 한 번 조회하면 된다.",
         boundary:
-          "Compile은 step당 비용을 줄일 뿐 schema·tokenizer가 바뀌면 다시 compile해야 합니다.",
+          "미리 컴파일하면 토큰을 고를 때마다 드는 비용은 줄지만 스키마나 토크나이저가 바뀌면 다시 컴파일해야 한다.",
       },
       {
         id: "structured-generation-runtime-integration",
         sectionId: "runtime-integration",
         intuition:
-          "Compile·mask·state 관리를 실제 serving loop 안에 배치해야 요청마다 다른 grammar를 batch로 처리할 수 있습니다.",
+          "서버는 여러 요청을 묶어 처리할 때 문법을 컴파일하고 마스크와 진행 상태를 관리한다. 그래야 문법이 다른 요청도 한꺼번에 처리할 수 있다.",
         workedExample:
-          "같은 batch에서 request A는 tool name을, B는 amount value를 생성 중이면 engine은 각각 다른 matcher state로 mask를 적용합니다.",
+          "같은 묶음에서 요청 A는 도구 이름을, B는 금액을 쓰고 있다. 엔진은 A와 B의 매처 상태를 따로 읽고 각 요청에 맞는 마스크를 적용한다.",
         boundary:
-          "이 통합 지점이 있다고 해서 모든 serving engine이 같은 API나 성능을 낸다는 뜻은 아닙니다.",
+          "같은 과정을 거쳐도 서빙 엔진이 쓰는 API와 실제 성능까지 같다고 볼 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 cache",
-        relation: "Dynamic schema artifact와 sequence state를 관리합니다.",
+        relation: "요청마다 달라지는 스키마로 컴파일한 문법을 저장하고 시퀀스마다 진행 상태를 따로 관리한다.",
         concepts: ["dynamic-schema-mask-cache"],
       },
       {
         label: "01 overhead",
         relation:
-          "매 token mask 계산 비용과 사전 compile로 줄이는 방법을 봅니다.",
+          "토큰을 고를 때마다 마스크를 만드는 비용이 얼마나 들고 미리 컴파일하면 어떻게 줄어드는지 살펴본다.",
         concepts: ["constrained-decoding-mask-computation-overhead"],
       },
       {
         label: "02 runtime",
         relation:
-          "Compile·mask·state 관리를 serving engine batching loop에 통합합니다.",
+          "서빙 엔진은 요청을 묶어 처리하면서 문법을 컴파일하고 마스크와 진행 상태를 관리한다.",
         concepts: ["structured-generation-runtime-integration"],
       },
       {
         label: "03 validate",
-        relation: "Syntax 뒤 semantic policy를 적용합니다.",
+        relation: "형식을 검사한 뒤 실제 정보와 정책에 맞는지 확인한다.",
         concepts: ["syntactic-semantic-validity-boundary"],
       },
     ],
@@ -59429,14 +59429,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Request schema가 tool name과 parameter shape를 어떻게 제한하는지 설명하세요.",
+          "요청의 스키마는 허용하는 도구 이름과 인자 형식을 어떻게 제한할까?",
         answerChecklist: [
-          "tool union",
-          "parameters",
-          "request",
-          "allowed",
-          "shape",
-          "not policy",
+          "도구 목록을 정한다.",
+          "도구마다 인자 이름과 자료형을 정한다.",
+          "요청마다 목록이 달라질 수 있다.",
+          "목록 안의 도구만 허용한다.",
+          "인자는 정한 형식을 지켜야 한다.",
+          "실행 정책은 따로 확인한다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "request-schema",
@@ -59444,42 +59444,42 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Compile key에 schema·tokenizer·engine identity가 모두 필요한 이유를 설명하세요.",
+          "컴파일 키에 스키마와 토크나이저, 엔진 버전이 모두 필요한 이유는 무엇일까?",
         answerChecklist: [
-          "schema",
-          "tokenizer",
-          "engine",
-          "AND",
-          "cache identity",
-          "stale prevention",
+          "스키마로 도구와 인자 형식을 구분한다.",
+          "토크나이저에 따라 같은 번호도 다른 글자를 가리킨다.",
+          "엔진 버전에 따라 표를 만들고 읽는 방식이 바뀔 수 있다.",
+          "논리곱으로 세 조건을 모두 확인한다.",
+          "세 조건을 묶어 캐시의 표를 찾는다.",
+          "예전 표로 금지한 토큰을 허용하는 일을 막는다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "dynamic-schema-cache",
       },
       {
         level: "basic",
-        question: "Schema는 같고 tokenizer가 다를 때 cache hit H를 계산하세요.",
+        question: "스키마는 같지만 토크나이저가 다르면 저장한 표를 다시 쓸지 결정하는 값 H는 얼마일까?",
         answerChecklist: [
-          "schema equal",
-          "tokenizer unequal",
-          "AND false",
-          "H zero",
-          "recompile",
-          "safety",
+          "스키마를 비교한 결과는 1이다.",
+          "토크나이저를 비교한 결과는 0이다.",
+          "논리곱에 0이 있으면 결과도 0이다.",
+          "H=0이다.",
+          "기존 표를 쓰지 않고 다시 컴파일한다.",
+          "잘못된 토큰 번호를 허용하지 않기 위해서다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "dynamic-schema-cache",
       },
       {
         level: "basic",
-        question: "Compiled artifact와 matcher state의 공유 범위를 비교하세요.",
+        question: "컴파일한 문법과 매처 상태는 각각 어디까지 공유할 수 있을까?",
         answerChecklist: [
-          "artifact readonly",
-          "shared",
-          "state per sequence",
-          "prefix",
-          "mask",
-          "lifetime",
+          "컴파일한 문법은 읽기 전용이다.",
+          "컴파일 키가 같은 요청끼리 문법을 공유한다.",
+          "매처 상태는 시퀀스마다 따로 둔다.",
+          "지금까지 쓴 내용에 따라 위치가 달라진다.",
+          "마스크도 시퀀스마다 따로 적용한다.",
+          "각 시퀀스의 처리가 끝나면 상태와 마스크 공간을 회수한다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "sequence-state",
@@ -59487,14 +59487,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Schema-valid payment가 semantic-invalid일 수 있는 이유를 설명하세요.",
+          "스키마에 맞는 결제 요청도 어떤 경우에 거절할 수 있을까?",
         answerChecklist: [
-          "parse",
-          "type",
-          "user existence",
-          "balance",
-          "authorization",
-          "policy",
+          "결제 요청을 JSON으로 읽는다.",
+          "사용자 번호와 금액의 자료형을 검사한다.",
+          "사용자가 실제로 존재하는지 찾는다.",
+          "잔액이 충분한지 확인한다.",
+          "요청자에게 결제 권한이 있는지 확인한다.",
+          "승인 한도와 부정 거래 방지 규칙을 적용한다.",
         ],
         requiredConcepts: ["syntactic-semantic-validity-boundary"],
         sectionId: "semantic-policy",
@@ -59502,14 +59502,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Syntax validator와 semantic validator의 입력과 출력을 나누세요.",
+          "형식 검사기와 의미 검사기는 각각 무엇을 받아 어떤 결과를 내놓을까?",
         answerChecklist: [
-          "text/object",
-          "parse/schema",
-          "world state",
-          "policy",
-          "approve/reject",
-          "separate",
+          "형식 검사기는 문자열을 받고 의미 검사기는 객체를 받는다.",
+          "문자열을 읽고 스키마에 맞는 객체만 넘긴다.",
+          "객체의 값을 실제 정보와 대조한다.",
+          "권한과 정책에 맞는지 확인한다.",
+          "실행을 승인하거나 거절한다.",
+          "형식 통과와 실행 승인은 별개다.",
         ],
         requiredConcepts: ["syntactic-semantic-validity-boundary"],
         sectionId: "semantic-policy",
@@ -59517,14 +59517,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Dynamic tool union에서 subgrammar reuse와 full grammar identity를 함께 설계하세요.",
+          "요청마다 도구 목록이 바뀐다면 전체 문법을 정확히 구분하면서 공통 부분은 어떻게 다시 쓸까?",
         answerChecklist: [
-          "tool union",
-          "common number/string",
-          "subgrammar",
-          "full identity",
-          "compile latency",
-          "correctness",
+          "허용하는 도구 목록을 요청마다 정한다.",
+          "숫자와 문자열을 읽는 공통 규칙을 찾는다.",
+          "같은 부분의 문법만 따로 저장해 쓴다.",
+          "문법 전체는 컴파일 키로 구분한다.",
+          "다시 쓸 부분에 따라 컴파일 시간이 얼마나 줄어드는지 살핀다.",
+          "금지한 토큰을 허용하지 않는지 먼저 확인한다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "dynamic-schema-cache",
@@ -59532,14 +59532,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Continuous batching에서 matcher state 회수 조건을 설계하세요.",
+          "연속 배칭에서 어떤 조건이 되면 매처 상태를 회수해야 할까?",
         answerChecklist: [
-          "sequence finish",
-          "cancel",
-          "error",
-          "state cleanup",
-          "mask buffer",
-          "no cross-request reuse",
+          "시퀀스가 끝나면 회수한다.",
+          "취소할 때도 회수한다.",
+          "오류로 중단할 때도 회수한다.",
+          "해당 시퀀스의 매처 상태를 정리한다.",
+          "마스크를 보관한 공간도 회수한다.",
+          "새 요청에 앞 요청의 진행 상태를 넘기지 않는다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "sequence-state",
@@ -59547,14 +59547,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale compiled artifact가 금지 tool을 허용하는 반례를 만드세요.",
+          "예전에 컴파일한 표를 그대로 쓰면 지금은 금지한 도구까지 허용할 수 있다. 어떤 예를 들 수 있을까?",
         answerChecklist: [
-          "old schema",
-          "removed tool",
-          "cache hit",
-          "wrong mask",
-          "invalidate",
-          "release fixture",
+          "예전 스키마에는 결제와 환불이 있다.",
+          "새 스키마에서 환불을 뺀다.",
+          "예전 키로 캐시를 찾으면 기존 표가 나온다.",
+          "그 표의 마스크는 여전히 환불을 허용한다.",
+          "기존 표를 쓰지 않고 새로 컴파일한다.",
+          "배포 전 같은 요청을 다시 넣어 환불이 후보에서 빠졌는지 검사한다.",
         ],
         requiredConcepts: ["dynamic-schema-mask-cache"],
         sectionId: "dynamic-schema-cache",
@@ -59562,14 +59562,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Syntax success에서 실행 승인까지 validator pipeline을 설계하세요.",
+          "생성한 문자열을 받아 실행을 승인하기까지 어떤 검사를 거칠까?",
         answerChecklist: [
-          "parse",
-          "schema",
-          "entity lookup",
-          "authorization",
-          "business policy",
-          "execution gate",
+          "생성한 문자열을 JSON으로 읽는다.",
+          "스키마의 필드와 자료형을 확인한다.",
+          "사용자 번호로 실제 계정을 찾는다.",
+          "요청자에게 결제 권한이 있는지 살핀다.",
+          "잔액과 승인 한도, 부정 거래 방지 규칙을 확인한다.",
+          "모든 검사를 통과해 승인받은 결제만 실행한다.",
         ],
         requiredConcepts: ["syntactic-semantic-validity-boundary"],
         sectionId: "semantic-policy",
@@ -59580,15 +59580,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "XGrammar 2: Agentic Structured Generation",
         href: "https://arxiv.org/abs/2601.04426",
         problem:
-          "Agent request마다 tool·tag·schema가 달라 compilation과 mask reuse가 어려운 문제",
+          "에이전트가 받는 요청마다 도구와 태그, 스키마가 달라 문법을 컴파일하고 마스크를 다시 쓰기 어렵다.",
         contribution:
-          "Dynamic structured generation을 위한 grammar organization과 reusable mask-cache structure를 제안",
+          "저자들은 요청별로 문법을 구성하고 마스크를 캐시에 저장해 다시 쓰는 방법을 제안했다.",
         assumptions:
-          "논문 engine·model·tokenizer·schema distribution·benchmark·hardware 조건",
+          "실험 결과는 논문에서 사용한 엔진과 모델, 토크나이저를 기준으로 읽어야 한다. 스키마별 사용 빈도와 벤치마크, 하드웨어도 결과에 영향을 준다.",
         evidenceScope:
-          "보고된 dynamic agent schema processing architecture와 측정 범위",
+          "논문이 보고한 근거는 에이전트의 요청마다 달라지는 스키마를 처리하는 구조와 실험에서 측정한 결과에 한정된다.",
         notClaim:
-          "모든 serving framework에서 같은 speedup 또는 semantic safety가 보장된다는 뜻은 아님",
+          "모든 서빙 환경에서 같은 폭으로 빨라지거나 출력의 의미와 실행 안전성까지 보장된다고 볼 수 없다.",
         sectionId: "paper-xgrammar2",
       },
     ],
@@ -74182,14 +74182,14 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/bert": {
     entryLevel: true,
     entryNote:
-      "Attention 이름부터 외우지 않고 query 하나가 어느 token을 볼 수 있는지 그림으로 확인합니다.",
+      "Attention이라는 이름부터 외우지 않고, query 하나가 어느 token을 볼 수 있는지 그림으로 확인한다.",
     coreIdea:
-      "BERT encoder는 입력 전체가 주어진 상태에서 각 실제 token이 왼쪽과 오른쪽의 실제 token을 읽어 contextual state를 만들고 PAD key는 닫습니다.",
+      "BERT encoder는 입력 전체가 주어진 상태에서 각 실제 token이 왼쪽과 오른쪽의 실제 token을 읽어 contextual state를 만들고 PAD key는 닫는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "bidirectional-encoder-visibility",
-        role: "Query별로 양쪽 실제 key를 열고 padding key를 닫는 encoder visibility를 정의합니다.",
+        role: "Query별로 양쪽 실제 key를 열고 padding key를 닫는 encoder visibility를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -74197,48 +74197,48 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bidirectional-encoder-visibility",
         sectionId: "visibility",
         intuition:
-          "문장 전체를 펼쳐 놓고 현재 단어의 뜻을 왼쪽과 오른쪽 단서로 함께 고치는 독해 방식입니다.",
+          "문장 전체를 펼쳐 놓고 현재 단어의 뜻을 왼쪽과 오른쪽 단서로 함께 고치는 독해 방식이다.",
         workedExample:
-          "‘은행에서 대출을 받았다’의 ‘은행’ state는 뒤의 ‘대출’을 읽어 금융기관 의미를 강화하지만 PAD slot은 읽지 않습니다.",
+          "‘은행에서 대출을 받았다’의 ‘은행’ state는 뒤의 ‘대출’을 읽어 금융기관 의미를 강화하지만 PAD slot은 읽지 않는다.",
         boundary:
-          "양방향 visibility는 두 방향으로 문장을 생성한다는 뜻이 아니며, 아직 도착하지 않은 future token을 요구하는 streaming decoder와 다릅니다.",
+          "양방향 visibility는 두 방향으로 문장을 생성한다는 뜻이 아니며, 아직 도착하지 않은 future token을 요구하는 streaming decoder와 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "01 query",
-        relation: "뜻을 다시 만들 token 위치를 하나 고릅니다.",
+        relation: "뜻을 다시 만들 token 위치를 하나 고른다.",
         concepts: ["bidirectional-encoder-visibility"],
       },
       {
         label: "02 visible keys",
-        relation: "왼쪽·현재·오른쪽 실제 token을 열고 PAD를 닫습니다.",
+        relation: "왼쪽·현재·오른쪽 실제 token을 열고 PAD를 닫는다.",
         concepts: ["bidirectional-encoder-visibility"],
       },
       {
         label: "03 contextual state",
-        relation: "허용 key의 value를 가중합해 현재 위치 state를 만듭니다.",
+        relation: "허용 key의 value를 가중합해 현재 위치 state를 만든다.",
         concepts: ["bidirectional-encoder-visibility"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "길이 5 문장에서 query 2가 읽을 수 있는 실제 key를 적으세요.",
+        question: "길이 5 문장에서 query 2가 읽을 수 있는 실제 key를 적어 보자.",
         answerChecklist: ["0", "1", "2", "3", "4", "양쪽 허용"],
         requiredConcepts: ["bidirectional-encoder-visibility"],
         sectionId: "visibility",
       },
       {
         level: "basic",
-        question: "마지막 두 slot이 PAD이면 query 1의 visible set을 적으세요.",
+        question: "마지막 두 slot이 PAD일 때 query 1의 visible set을 적어 보자.",
         answerChecklist: ["0", "1", "2", "PAD 3 제외", "PAD 4 제외", "mask"],
         requiredConcepts: ["bidirectional-encoder-visibility"],
         sectionId: "visibility",
       },
       {
         level: "basic",
-        question: "Causal decoder의 query 2와 BERT query 2를 비교하세요.",
+        question: "Causal decoder의 query 2와 BERT query 2를 비교해 보자.",
         answerChecklist: [
           "causal 0..2",
           "BERT future actual token 허용",
@@ -74252,7 +74252,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Visibility set과 attention weight의 역할을 구분하세요.",
+        question: "Visibility set과 attention weight의 역할을 구분해 보자.",
         answerChecklist: [
           "set은 허용 여부",
           "score는 관련성",
@@ -74266,7 +74266,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "문맥에 따라 같은 token state가 달라지는 예를 드세요.",
+        question: "문맥에 따라 같은 token state가 달라지는 예를 들어 보자.",
         answerChecklist: [
           "같은 표면 token",
           "서로 다른 좌우 단서",
@@ -74281,7 +74281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "양방향이라는 말을 생성 방향으로 오해하면 안 되는 이유를 설명하세요.",
+          "양방향이라는 말을 생성 방향으로 오해하면 안 되는 이유를 설명해 보자.",
         answerChecklist: [
           "입력 전체가 먼저 존재",
           "encoder state",
@@ -74295,7 +74295,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "PAD mask를 빠뜨린 batch가 만드는 반례를 설계하세요.",
+        question: "PAD mask를 빠뜨린 batch가 만드는 반례를 설계해 보자.",
         answerChecklist: [
           "서로 다른 실제 길이",
           "PAD key 열림",
@@ -74310,7 +74310,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Strict streaming에 BERT visibility를 그대로 쓸 수 없는 이유와 대안을 설명하세요.",
+          "Strict streaming에 BERT visibility를 그대로 쓸 수 없는 이유와 대안을 설명해 보자.",
         answerChecklist: [
           "future 미도착",
           "전체 입력 전제 위반",
@@ -74325,7 +74325,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 token의 static embedding과 contextual state를 분리 측정하세요.",
+          "같은 token의 static embedding과 contextual state를 따로 측정해 보자.",
         answerChecklist: [
           "embedding row 고정",
           "문장 pair 변경",
@@ -74339,7 +74339,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Visibility 구현 변경의 release test를 설계하세요.",
+        question: "Visibility 구현을 바꿀 때의 release test를 설계해 보자.",
         answerChecklist: [
           "fixed tensor",
           "expected visible set",
@@ -74364,10 +74364,10 @@ export const ARTICLE_LEARNING: Readonly<
         contribution:
           "Transformer encoder의 deep bidirectional pretraining과 downstream fine-tuning recipe를 제안",
         assumptions:
-          "원 논문의 corpus·WordPiece·architecture·training budget을 전제로 함",
+          "원 논문의 corpus·WordPiece·architecture·training budget을 전제로 한다",
         evidenceScope: "BERT encoder와 원 논문 downstream 결과 범위",
         notClaim:
-          "양방향 encoder가 autoregressive generation에 그대로 적합하거나 모든 후속 recipe가 동일하다는 뜻은 아님",
+          "양방향 encoder가 autoregressive generation에 그대로 적합하거나 모든 후속 recipe가 동일하다는 뜻은 아니다",
         sectionId: "paper-bert",
       },
     ],
@@ -74375,14 +74375,14 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/bert-input-packing": {
     entryLevel: true,
     entryNote:
-      "문장 내용을 넣기 전에 같은 길이의 네 tensor가 어떤 역할을 갖는지 한 줄씩 봅니다.",
+      "문장 내용을 넣기 전에 같은 길이의 네 tensor가 어떤 역할을 갖는지 한 줄씩 본다.",
     coreIdea:
-      "BERT input packing은 token ID 줄에 special token을 놓고 position·segment·padding visibility 줄을 같은 slot에 정렬하는 입력 계약입니다.",
+      "BERT input packing은 token ID 줄에 special token을 놓고 position·segment·padding visibility 줄을 같은 slot에 정렬하는 입력 계약이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "bert-input-packing",
-        role: "CLS·SEP·PAD와 token·position·segment·mask tensor를 같은 길이로 정렬합니다.",
+        role: "CLS·SEP·PAD와 token·position·segment·mask tensor를 같은 길이로 정렬한다.",
       },
     ],
     conceptExplanations: [
@@ -74390,42 +74390,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bert-input-packing",
         sectionId: "aligned-tensors",
         intuition:
-          "문장 조각마다 내용표·좌석 번호·소속표·출입표를 같은 칸에 겹쳐 붙입니다.",
+          "문장 조각마다 내용표·좌석 번호·소속표·출입표를 같은 칸에 겹쳐 붙인다.",
         workedExample:
-          "[CLS] A [SEP] B [SEP] [PAD]의 각 slot에 token ID, 0..5 position, A/B type, 실제 1·PAD 0 mask를 맞춥니다.",
+          "[CLS] A [SEP] B [SEP] [PAD]의 각 slot에 token ID, 0..5 position, A/B type, 실제 1·PAD 0 mask를 맞춘다.",
         boundary:
-          "[MASK]는 vocabulary token이고 attention mask는 key visibility tensor이며 서로 바꿔 쓸 수 없습니다.",
+          "[MASK]는 vocabulary token이고 attention mask는 key visibility tensor이며 서로 바꿔 쓸 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 token row",
-        relation: "CLS·SEP·PAD를 포함한 token slot을 만듭니다.",
+        relation: "CLS·SEP·PAD를 포함한 token slot을 만든다.",
         concepts: ["bert-input-packing"],
       },
       {
         label: "02 aligned rows",
-        relation: "Position·segment·attention mask를 같은 길이로 맞춥니다.",
+        relation: "Position·segment·attention mask를 같은 길이로 맞춘다.",
         concepts: ["bert-input-packing"],
       },
       {
         label: "03 embedding input",
         relation:
-          "세 embedding row를 더하고 mask는 attention에 따로 적용합니다.",
+          "세 embedding row를 더하고 mask는 attention에 따로 적용한다.",
         concepts: ["bert-input-packing"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "문장 pair의 special-token 순서를 적으세요.",
+        question: "문장 pair의 special-token 순서는 어떻게 되는가?",
         answerChecklist: ["CLS", "A", "SEP", "B", "SEP", "필요시 PAD"],
         requiredConcepts: ["bert-input-packing"],
         sectionId: "special-tokens",
       },
       {
         level: "basic",
-        question: "input_ids의 역할을 설명하세요.",
+        question: "input_ids의 역할은 무엇인가?",
         answerChecklist: [
           "vocabulary row",
           "special token ID",
@@ -74439,7 +74439,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "position_ids와 token_type_ids를 구분하세요.",
+        question: "position_ids와 token_type_ids는 어떻게 다른가?",
         answerChecklist: [
           "slot 순서",
           "segment 소속",
@@ -74453,13 +74453,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "attention_mask에서 실제 token과 PAD 값을 적으세요.",
+        question: "attention_mask에서 실제 token과 PAD의 값은 각각 무엇인가?",
         answerChecklist: [
           "실제 1",
           "PAD 0",
           "key visibility",
-          "MASK token과 다름",
-          "loss mask와 다름",
+          "MASK token과 다르다",
+          "loss mask와 다르다",
           "shape 정렬",
         ],
         requiredConcepts: ["bert-input-packing"],
@@ -74467,28 +74467,28 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "각 slot embedding을 만드는 세 항을 적으세요.",
+        question: "각 slot의 embedding을 만드는 세 항은 무엇인가?",
         answerChecklist: [
           "token row",
           "position row",
           "segment row",
           "같은 hidden width",
           "coordinate sum",
-          "mask는 더하지 않음",
+          "mask는 더하지 않는다",
         ],
         requiredConcepts: ["bert-input-packing"],
         sectionId: "aligned-tensors",
       },
       {
         level: "basic",
-        question: "CLS·SEP·PAD의 역할을 각각 설명하세요.",
+        question: "CLS·SEP·PAD의 역할은 각각 무엇인가?",
         answerChecklist: [
           "sequence head",
           "segment boundary",
           "length fill",
           "실제 내용과 구분",
           "ID는 tokenizer config",
-          "PAD 닫힘",
+          "PAD는 닫힌다",
         ],
         requiredConcepts: ["bert-input-packing"],
         sectionId: "special-tokens",
@@ -74496,7 +74496,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Left padding과 right padding이 바뀌면 함께 검토할 tensor를 적으세요.",
+          "Left padding과 right padding이 바뀌면 함께 검토할 tensor는 무엇인가?",
         answerChecklist: [
           "position",
           "attention mask",
@@ -74510,7 +74510,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Tokenizer와 checkpoint가 어긋난 반례를 설계하세요.",
+        question: "Tokenizer와 checkpoint가 어긋난 반례를 설계해 보자.",
         answerChecklist: [
           "same integer different row meaning",
           "special ID mismatch",
@@ -74525,7 +74525,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Truncation이 pair task의 증거를 지우는 사례와 완화책을 설명하세요.",
+          "Truncation이 pair task의 증거를 지우는 사례와 완화책은 무엇인가?",
         answerChecklist: [
           "max length",
           "A/B allocation",
@@ -74539,7 +74539,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Packing 구현 release receipt를 설계하세요.",
+        question: "Packing 구현의 release receipt를 설계해 보자.",
         answerChecklist: [
           "tokenizer revision",
           "special IDs",
@@ -74563,10 +74563,10 @@ export const ARTICLE_LEARNING: Readonly<
         contribution:
           "Input IDs·mask·type·position tensor의 public API를 문서화",
         assumptions:
-          "선택한 Transformers version과 checkpoint config를 전제로 함",
+          "선택한 Transformers version과 checkpoint config를 전제로 한다.",
         evidenceScope: "현재 BERT implementation public input contract 범위",
         notClaim:
-          "모든 checkpoint가 optional tensor를 같은 방식으로 사용하거나 원 논문의 모든 preprocessing을 고정한다는 뜻은 아님",
+          "모든 checkpoint가 optional tensor를 같은 방식으로 사용하거나 원 논문의 모든 preprocessing을 고정한다는 뜻은 아니다.",
         sectionId: "paper-bert-input",
       },
     ],
@@ -74574,18 +74574,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/bert-mlm-corruption": {
     entryLevel: true,
     entryNote:
-      "어느 위치를 문제로 고르는지와 model에 어떤 힌트를 보여 주는지를 두 단계로 나눠 봅니다.",
+      "어느 위치를 문제로 고르는지와 모델에 어떤 힌트를 보여 주는지를 두 번에 나눠 본다.",
     coreIdea:
-      "MLM은 target 위치를 먼저 고르고 input만 80·10·10 branch로 오염한 뒤, 선택 위치에서 오염 전 token의 negative log-likelihood를 계산합니다.",
+      "MLM은 정답 위치를 먼저 고르고 입력만 80·10·10 방식으로 오염한 뒤, 선택 위치에서 오염 전 토큰의 negative log-likelihood를 계산한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "masked-language-modeling",
-        role: "선택 위치에서 원 token을 복원하는 objective를 정의합니다.",
+        role: "선택 위치에서 원래 토큰을 복원하는 목표를 정의한다.",
       },
       {
         id: "bert-corruption-policy",
-        role: "15% selection 뒤 80·10·10 input branch를 적용합니다.",
+        role: "15%를 선택한 뒤 80·10·10 입력 방식을 적용한다.",
       },
     ],
     conceptExplanations: [
@@ -74593,64 +74593,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bert-corruption-policy",
         sectionId: "corruption",
         intuition:
-          "시험 문제를 먼저 고르고 각 문제의 힌트를 가림·오답·원문 세 방식으로 보여 줍니다.",
+          "시험 문제를 먼저 고르고 각 문제의 힌트를 가림·오답·원문 세 방식으로 보여 준다.",
         workedExample:
-          "10,000 token이면 기대상 target 1,500, MASK 1,200, random 150, unchanged 150입니다.",
+          "10,000 토큰이면 기대상 정답 1,500, MASK 1,200, random 150, unchanged 150이다.",
         boundary:
-          "전체 token의 80%를 mask하는 것이 아니고 actual batch count는 기대값과 다를 수 있습니다.",
+          "전체 토큰의 80%를 가리는 것이 아니며, 실제 배치의 개수는 기대값과 다를 수 있다.",
       },
       {
         id: "masked-language-modeling",
         sectionId: "objective",
         intuition:
-          "오염된 문장 전체를 읽되 시험으로 고른 자리의 원래 답만 채점합니다.",
+          "오염된 문장 전체를 읽되 시험으로 고른 자리의 원래 답만 채점한다.",
         workedExample:
-          "Input이 random token으로 바뀌어도 target x_i는 corruption 전 token이고 loss는 i∈M에서만 계산합니다.",
+          "입력이 random 토큰으로 바뀌어도 정답 x_i는 오염 전 토큰이고, 손실은 i∈M에서만 계산한다.",
         boundary:
-          "전체 sequence likelihood나 left-to-right next-token objective가 아니며 special·PAD exclusion이 필요합니다.",
+          "전체 시퀀스 우도나 왼쪽에서 오른쪽으로 가는 다음 토큰 목표가 아니며, special·PAD 제외가 필요하다.",
       },
     ],
     conceptStages: [
       {
         label: "01 select",
-        relation: "전체에서 target set M을 고릅니다.",
+        relation: "전체에서 정답 집합 M을 고른다.",
         concepts: ["bert-corruption-policy"],
       },
       {
         label: "02 corrupt",
-        relation: "M의 input을 80·10·10 branch로 바꿉니다.",
+        relation: "M의 입력을 80·10·10 방식으로 바꾼다.",
         concepts: ["bert-corruption-policy"],
       },
       {
         label: "03 restore",
-        relation: "M에서 원 token probability를 학습합니다.",
+        relation: "M에서 원래 토큰의 확률을 학습한다.",
         concepts: ["masked-language-modeling"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "10,000 token의 기대 target 수를 계산하세요.",
+        question: "10,000 토큰의 기대 정답 수는 몇 개인가?",
         answerChecklist: [
           "N=10000",
           "selection 0.15",
           "multiply",
           "1500",
           "expected value",
-          "special exclusion 별도",
+          "special 제외는 별도로 센다.",
         ],
         requiredConcepts: ["bert-corruption-policy"],
         sectionId: "corruption",
       },
       {
         level: "basic",
-        question: "선택된 1,500개를 80·10·10으로 나누세요.",
+        question: "선택된 1,500개를 80·10·10으로 나누면 각각 몇 개인가?",
         answerChecklist: [
           "1200 MASK",
           "150 random",
           "150 unchanged",
-          "selected set 안의 비율",
-          "합 1500",
+          "선택된 집합 안의 비율이다.",
+          "합은 1,500이다.",
           "기대값",
         ],
         requiredConcepts: ["bert-corruption-policy"],
@@ -74658,14 +74658,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Corrupted input과 target을 구분하세요.",
+        question: "오염된 입력과 정답은 어떻게 구분할까?",
         answerChecklist: [
           "input x tilde",
           "target original x",
           "same position",
-          "branch와 무관",
+          "방식과 무관하다.",
           "selection set",
-          "copy 방지",
+          "복사를 막는다.",
         ],
         requiredConcepts: [
           "masked-language-modeling",
@@ -74675,11 +74675,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "MLM loss가 계산되는 위치를 적으세요.",
+        question: "MLM 손실이 계산되는 위치는 어디인가?",
         answerChecklist: [
           "i in M",
-          "PAD 제외",
-          "special 제외 policy",
+          "PAD는 제외한다.",
+          "special 토큰 제외 정책이 있다.",
           "negative log",
           "original vocabulary ID",
           "context whole input",
@@ -74689,13 +74689,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Unchanged branch에도 loss를 주는 이유를 설명하세요.",
+        question: "unchanged 방식에도 손실을 주는 이유는 무엇일까?",
         answerChecklist: [
           "selected target",
-          "input만 unchanged",
+          "입력만 unchanged다.",
           "target remains original",
-          "train test token mismatch 완화 의도",
-          "copy risk 존재",
+          "학습과 시험의 토큰 불일치를 줄이려는 의도다.",
+          "복사 위험이 남아 있다.",
           "branch probability",
         ],
         requiredConcepts: [
@@ -74706,7 +74706,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "MLM과 next-token prediction을 구분하세요.",
+        question: "MLM과 다음 토큰 예측은 어떻게 다를까?",
         answerChecklist: [
           "bidirectional context",
           "selected positions",
@@ -74720,7 +74720,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Copy shortcut 반례를 설계하세요.",
+        question: "복사 지름길에 대한 반례를 설계해 보자.",
         answerChecklist: [
           "uncorrupted input",
           "self position visible",
@@ -74738,7 +74738,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Dynamic masking과 static masking을 비교하는 실험을 설계하세요.",
+          "동적 마스킹과 정적 마스킹을 비교하는 실험을 설계해 보자.",
         answerChecklist: [
           "same corpus",
           "same token budget",
@@ -74753,10 +74753,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Random token policy가 label leakage를 만드는 반례를 찾으세요.",
+          "random 토큰 정책이 라벨 누수를 만드는 반례를 찾아 보자.",
         answerChecklist: [
-          "special token 제외",
-          "original token 재추출 convention",
+          "special 토큰은 제외한다.",
+          "원래 토큰을 다시 뽑는 규약이 필요하다.",
           "frequency bias",
           "vocab range",
           "seed",
@@ -74767,7 +74767,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "MLM data pipeline release gate를 설계하세요.",
+        question: "MLM 데이터 파이프라인의 release gate를 설계해 보자.",
         answerChecklist: [
           "selection rate",
           "branch rate",
@@ -74790,15 +74790,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "BERT — Masked Language Model",
         href: "https://arxiv.org/abs/1810.04805",
         problem:
-          "양방향 encoder가 자기 token을 그대로 복사하지 않고 문맥 표현을 학습하는 문제",
+          "양방향 인코더가 자기 토큰을 그대로 복사하지 않고 문맥 표현을 학습하는 문제다.",
         contribution:
-          "15% selection과 80·10·10 corruption을 이용한 masked-token prediction을 제안",
+          "15% 선택과 80·10·10 오염을 이용한 마스크 토큰 예측을 제안한다.",
         assumptions:
-          "원 BERT corpus·tokenizer·sampling·training recipe를 전제로 함",
+          "원 BERT의 말뭉치·토크나이저·샘플링·학습 recipe를 전제로 한다.",
         evidenceScope:
-          "원 논문의 MLM construction과 BERT pretraining 결과 범위",
+          "원 논문의 MLM 구성과 BERT 사전학습 결과의 범위다.",
         notClaim:
-          "모든 후속 encoder가 같은 비율을 써야 하거나 기대 count가 매 batch 정확히 일치한다는 뜻은 아님",
+          "모든 후속 인코더가 같은 비율을 써야 하거나 기대 개수가 매 배치에서 정확히 일치한다는 뜻은 아니다.",
         sectionId: "paper-bert-mlm",
       },
     ],
@@ -75734,53 +75734,53 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/supervised-fine-tuning": {
     coreIdea:
-      "SFT는 pretrained language-model policy에 prompt와 원하는 response demonstration을 보여 주고 선택한 response token의 cross-entropy NLL을 줄입니다. 결과를 이해하려면 data provenance·chat template·loss mask·teacher-forcing prefix·packing boundary·독립 behavior evaluation을 함께 고정해야 합니다.",
+      "SFT는 pretrained language-model policy에 prompt와 원하는 response demonstration을 보여 주고 선택한 response token의 cross-entropy NLL을 줄인다. 결과를 이해하려면 data provenance·chat template·loss mask·teacher-forcing prefix·packing boundary·독립 behavior evaluation을 함께 고정해야 한다.",
     assumedKnowledge: [
       {
         id: "language-model-policy",
-        role: "Prefix에서 next-token distribution을 내는 update 대상을 읽습니다.",
+        role: "Prefix에서 next-token distribution을 내며 update 대상이 되는 부분을 읽는다.",
       },
       {
         id: "cross-entropy-nll",
-        role: "선택한 target token의 negative log probability를 줄이는 objective를 읽습니다.",
+        role: "선택한 target token의 negative log probability를 줄이는 objective를 읽는다.",
       },
       {
         id: "token-embedding",
-        role: "Chat template과 special token이 실제 model input ID sequence를 바꾸는 경계를 읽습니다.",
+        role: "Chat template과 special token이 실제 model input ID sequence를 바꾸는 경계를 읽는다.",
       },
       {
         id: "attention-visibility",
-        role: "Prompt·response와 packed example 사이에서 model이 읽을 수 있는 position을 구분합니다.",
+        role: "Prompt·response와 packed example 사이에서 model이 읽을 수 있는 position을 구분한다.",
       },
       {
         id: "empirical-risk",
-        role: "유효 response target의 average training·validation loss를 sample estimate로 읽습니다.",
+        role: "유효 response target의 average training·validation loss를 sample estimate로 읽는다.",
       },
       {
         id: "teacher-forcing",
-        role: "Causal next-token training에서 dataset의 정답 response prefix를 조건으로 사용합니다.",
+        role: "Causal next-token training에서 dataset의 정답 response prefix를 조건으로 쓰는 방식을 읽는다.",
       },
       {
         id: "exposure-bias",
-        role: "Training과 autoregressive generation의 prefix 조건 차이를 실제 평가로 확인합니다.",
+        role: "Training과 autoregressive generation의 prefix 조건 차이를 실제 평가로 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "demonstration",
-        role: "원하는 behavior를 prompt·response supervised example로 기록합니다.",
+        role: "원하는 behavior를 prompt·response supervised example로 기록한다.",
       },
       {
         id: "response-loss-mask",
-        role: "Context와 objective에 들어가는 token 경계를 분리합니다.",
+        role: "Context와 objective에 들어가는 token 경계를 분리한다.",
       },
       {
         id: "sequence-packing",
-        role: "Padding compute를 줄이면서 example boundary를 보존합니다.",
+        role: "Padding compute를 줄이면서 example boundary를 보존한다.",
       },
       {
         id: "sft",
-        role: "Demonstration response likelihood를 높이는 post-training stage를 정의합니다.",
+        role: "Demonstration response likelihood를 높이는 post-training stage를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -75788,41 +75788,41 @@ export const ARTICLE_LEARNING: Readonly<
         id: "demonstration",
         sectionId: "data-contract",
         intuition:
-          "사용자 요청에 어떤 답을 내길 원하는지 한 번의 모범 사례로 보여 주는 supervised example입니다.",
+          "사용자 요청에 어떤 답을 내길 원하는지 한 번의 모범 사례로 보여 주는 supervised example이다.",
         workedExample:
-          "System role·user question·assistant answer를 chat template로 직렬화하고 source·generator·filter version을 함께 기록합니다.",
+          "System role·user question·assistant answer를 chat template로 직렬화하고 source·generator·filter version을 함께 기록한다.",
         boundary:
-          "한 demonstration은 가능한 좋은 답 전체가 아니며 작성자의 오류·style·coverage bias도 label에 들어갑니다.",
+          "한 demonstration은 가능한 좋은 답 전체가 아니며 작성자의 오류·style·coverage bias도 label에 들어간다.",
       },
       {
         id: "response-loss-mask",
         sectionId: "response-loss",
         intuition:
-          "Prompt는 답을 만들기 위해 읽지만 정답으로 외우게 하지는 않고 assistant response 위치만 채점합니다.",
+          "Prompt는 답을 만들기 위해 읽지만 정답으로 외우게 하지는 않고 assistant response 위치만 채점한다.",
         workedExample:
-          "Prompt token mask 0, assistant answer와 EOS target mask 1로 두어 valid target 수로 NLL을 평균냅니다.",
+          "Prompt token mask 0, assistant answer와 EOS target mask 1로 두어 valid target 수로 NLL을 평균낸다.",
         boundary:
-          "Attention mask와 다른 tensor이며 full-sequence loss를 쓰는 recipe와 자동으로 같은 objective가 아닙니다.",
+          "Attention mask와 다른 tensor이며 full-sequence loss를 쓰는 recipe와 자동으로 같은 objective가 아니다.",
       },
       {
         id: "sequence-packing",
         sectionId: "packing",
         intuition:
-          "빈 padding 칸 대신 다음 짧은 example을 같은 training sequence에 넣어 token 계산을 활용합니다.",
+          "빈 padding 칸 대신 다음 짧은 example을 같은 training sequence에 넣어 token 계산을 활용한다.",
         workedExample:
-          "길이 256 두 example을 512 sequence에 넣되 block-diagonal mask로 B가 A를 읽지 못하게 합니다.",
+          "길이 256 두 example을 512 sequence에 넣되 block-diagonal mask로 B가 A를 읽지 못하게 한다.",
         boundary:
-          "Separator만 넣은 causal attention은 뒤 sample의 cross-example visibility를 막지 않으며 label shift·position reset을 함께 검사해야 합니다.",
+          "Separator만 넣은 causal attention은 뒤 sample의 cross-example visibility를 막지 못하므로 label shift·position reset을 함께 검사해야 한다.",
       },
       {
         id: "sft",
         sectionId: "overview",
         intuition:
-          "Pretrained model이 demonstration에서 원하는 응답 형식을 더 자주 내도록 response token likelihood를 높이는 supervised stage입니다.",
+          "Pretrained model이 demonstration에서 원하는 응답 형식을 더 자주 내도록 response token likelihood를 높이는 supervised stage이다.",
         workedExample:
-          "Prompt x와 response y에서 −Σlogπθ(y_t|x,y&lt;t)를 줄여 SFT checkpoint를 만듭니다.",
+          "Prompt x와 response y에서 −Σlogπθ(y_t|x,y&lt;t)를 줄여 SFT checkpoint를 만든다.",
         boundary:
-          "Demonstration 모방이 pairwise preference·사실성·안전성·새 task generalization을 자동으로 보장하지 않습니다.",
+          "Demonstration 모방이 pairwise preference·사실성·안전성·새 task generalization을 자동으로 보장하지는 않는다.",
       },
     ],
     conceptStages: [
@@ -75856,10 +75856,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prompt token도 attention context에 남는데 response-only SFT loss에서 gradient target이 아닌 이유를 설명할 수 있을까요?",
+          "Prompt token도 attention context에 남는데 response-only SFT loss에서 gradient target이 아닌 이유는 무엇인가?",
         answerChecklist: [
           "Attention visibility와 loss mask를 구분한다.",
-          "Prompt mask 0, response target mask 1을 설명한다.",
+          "Prompt mask 0, response target mask 1임을 설명한다.",
           "Prompt가 response probability에 간접 영향을 준다고 말한다.",
         ],
         requiredConcepts: ["attention-visibility", "response-loss-mask", "sft"],
@@ -75868,7 +75868,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정답 response A B C의 teacher-forced training과 autoregressive inference에서 C를 예측할 때 prefix가 어떻게 달라질 수 있을까요?",
+          "정답 response A B C를 teacher-forced로 학습할 때와 autoregressive inference를 할 때, C를 예측하는 prefix는 어떻게 달라질 수 있는가?",
         answerChecklist: [
           "Training은 정답 A B를 조건으로 사용한다고 설명한다.",
           "Inference는 model이 실제 생성한 prefix를 사용한다고 설명한다.",
@@ -75884,7 +75884,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SFT demonstration에 content 외에도 chat template과 provenance를 함께 기록해야 하는 이유를 설명할 수 있을까요?",
+          "SFT demonstration에 content 외에도 chat template과 provenance를 함께 기록해야 하는 이유는 무엇인가?",
         answerChecklist: [
           "Role·special token이 실제 token sequence를 바꾼다고 설명한다.",
           "Generator·filter 오류가 label quality에 영향을 준다고 말한다.",
@@ -75896,7 +75896,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prompt target 두 개는 mask 0이고 response target probability가 0.8, 0.5일 때 response-only mean SFT loss를 계산하고 prompt가 여전히 필요한 이유를 설명할 수 있을까요?",
+          "Prompt target 두 개는 mask 0이고 response target probability가 0.8, 0.5일 때 response-only mean SFT loss는 얼마이며, prompt가 여전히 필요한 이유는 무엇인가?",
         answerChecklist: [
           "−(ln0.8+ln0.5)/2≈0.458 nat을 계산한다.",
           "Prompt target은 loss mask 0이라 직접 채점하지 않는다고 설명한다.",
@@ -75912,7 +75912,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "길이 128인 demonstration 두 개를 각각 256 token sequence로 padding할 때와 한 256 token sequence에 packing할 때 token utilization을 계산하고 새로 확인할 경계를 말할 수 있을까요?",
+          "길이 128인 demonstration 두 개를 각각 256 token sequence로 padding할 때와 한 256 token sequence에 packing할 때 token utilization은 얼마이며, 새로 확인할 경계는 무엇인가?",
         answerChecklist: [
           "분리 padding은 256/512=50%, packing은 256/256=100% utilization을 계산한다.",
           "뒤 example이 앞 example을 읽지 않도록 block attention boundary를 확인한다.",
@@ -75928,7 +75928,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "일반 text의 next-token 예측, prompt–좋은 response demonstration, chosen–rejected pair를 각각 pretraining·SFT·preference optimization data로 분류할 수 있을까요?",
+          "일반 text의 next-token 예측, prompt–좋은 response demonstration, chosen–rejected pair는 각각 pretraining·SFT·preference optimization data 중 무엇인가?",
         answerChecklist: [
           "일반 text next-token objective를 pretraining으로 분류한다.",
           "Prompt와 원하는 response의 absolute token likelihood를 높이는 data를 SFT로 분류한다.",
@@ -75940,7 +75940,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 짧은 example을 한 sequence에 packing할 때 cross-example leakage와 label-shift contamination을 막는 검사를 설계할 수 있을까요?",
+          "두 짧은 example을 한 sequence에 packing할 때 cross-example leakage와 label-shift contamination을 막는 검사를 어떻게 설계하는가?",
         answerChecklist: [
           "Example별 block attention boundary를 확인한다.",
           "EOS/BOS와 다음 sample 첫 token의 label shift를 검사한다.",
@@ -75956,7 +75956,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Held-out SFT NLL이 낮아졌지만 factuality가 나빠졌을 때 모순이 아닌 이유와 추가 평가를 설계할 수 있을까요?",
+          "Held-out SFT NLL이 낮아졌지만 factuality가 나빠졌다면 왜 모순이 아니며, 어떤 추가 평가를 설계하는가?",
         answerChecklist: [
           "NLL은 demonstration distribution 모방을 측정한다고 설명한다.",
           "Label 오류·coverage·style shortcut 가능성을 말한다.",
@@ -75968,7 +75968,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SFT와 preference optimization이 서로 대체 관계가 아닌 이유를 data와 objective 단위로 비교할 수 있을까요?",
+          "SFT와 preference optimization은 data와 objective 단위로 비교할 때 왜 서로 대체 관계가 아닌가?",
         answerChecklist: [
           "SFT는 원하는 response의 absolute token likelihood를 높인다고 설명한다.",
           "Preference는 response 사이 상대 판단 또는 reward를 사용한다고 구분한다.",
@@ -75980,7 +75980,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "유효 target 1개의 loss가 2인 짧은 response와 유효 target 9개의 loss가 모두 0인 긴 response를 묶을 때 token mean과 per-example mean을 계산하고 어떤 weighting 계약이 달라지는지 설명할 수 있을까요?",
+          "유효 target 1개의 loss가 2인 짧은 response와 유효 target 9개의 loss가 모두 0인 긴 response를 묶을 때 token mean과 per-example mean은 얼마이며, 어떤 weighting 계약이 달라지는가?",
         answerChecklist: [
           "Token mean은 2/(1+9)=0.2를 계산한다.",
           "Per-example mean은 (2/1+0/9)/2=1.0을 계산한다.",
@@ -75996,29 +75996,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Finetuned Language Models Are Zero-Shot Learners",
         href: "https://arxiv.org/abs/2109.01652",
         problem:
-          "Pretrained language model이 자연어 instruction으로 표현된 unseen task에 zero-shot으로 일반화하도록 만드는 문제",
+          "Pretrained language model이 자연어 instruction으로 표현된 unseen task에 zero-shot으로 일반화하도록 만드는 문제이다.",
         contribution:
-          "60개 이상 NLP task의 instruction mixture로 137B model을 tune한 FLAN과 task diversity·scale·instruction ablation",
+          "60개 이상 NLP task의 instruction mixture로 137B model을 tune한 FLAN과 task diversity·scale·instruction ablation이다.",
         assumptions:
-          "논문의 model scale·task mixture·template·unseen task split과 evaluation protocol을 전제로 함",
-        evidenceScope: "25개 평가 task의 zero-shot 비교와 논문 ablation 범위",
+          "논문의 model scale·task mixture·template·unseen task split과 evaluation protocol을 전제로 한다.",
+        evidenceScope: "25개 평가 task의 zero-shot 비교와 논문 ablation 범위이다.",
         notClaim:
-          "Instruction tuning만으로 모든 chat behavior·factuality·safety가 해결되거나 작은 model에도 같은 결과가 난다는 뜻은 아님",
+          "Instruction tuning만으로 모든 chat behavior·factuality·safety가 해결되거나 작은 model에도 같은 결과가 난다는 뜻은 아니다.",
         sectionId: "paper-flan",
       },
       {
         title: "Self-Instruct",
         href: "https://arxiv.org/abs/2212.10560",
         problem:
-          "사람이 작성한 instruction data의 양·다양성 한계를 적은 seed와 model generation으로 확장하는 문제",
+          "사람이 작성한 instruction data의 양·다양성 한계를 적은 seed와 model generation으로 확장하는 문제이다.",
         contribution:
-          "Instruction·input·output 생성, invalid·similar filtering, fine-tuning으로 이어지는 self-bootstrapping pipeline",
+          "Instruction·input·output 생성, invalid·similar filtering, fine-tuning으로 이어지는 self-bootstrapping pipeline이다.",
         assumptions:
-          "논문의 GPT-3 generator·seed tasks·filter·evaluation dataset과 human evaluation 범위",
+          "논문의 GPT-3 generator·seed tasks·filter·evaluation dataset과 human evaluation 범위를 전제로 한다.",
         evidenceScope:
-          "Super-NaturalInstructions와 expert-written novel task human evaluation 범위",
+          "Super-NaturalInstructions와 expert-written novel task human evaluation 범위이다.",
         notClaim:
-          "Synthetic data가 자동으로 사실이거나 어떤 generator로도 human annotation 없이 같은 품질을 얻는다는 뜻은 아님",
+          "Synthetic data가 자동으로 사실이거나 어떤 generator로도 human annotation 없이 같은 품질을 얻는다는 뜻은 아니다.",
         sectionId: "paper-self-instruct",
       },
       {
@@ -76026,15 +76026,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Training language models to follow instructions with human feedback",
         href: "https://arxiv.org/abs/2203.02155",
         problem:
-          "Pretrained GPT-3를 labeler demonstration으로 instruction-following policy의 출발점으로 만드는 문제",
+          "Pretrained GPT-3를 labeler demonstration으로 instruction-following policy의 출발점으로 만드는 문제이다.",
         contribution:
-          "Demonstration SFT를 reward-model·PPO 이전의 기준 checkpoint로 둔 three-stage alignment pipeline",
+          "Demonstration SFT를 reward-model·PPO 이전의 기준 checkpoint로 둔 three-stage alignment pipeline이다.",
         assumptions:
-          "논문의 prompt distribution·labeler pool·GPT-3 checkpoint·SFT recipe와 evaluation을 전제로 함",
+          "논문의 prompt distribution·labeler pool·GPT-3 checkpoint·SFT recipe와 evaluation을 전제로 한다.",
         evidenceScope:
-          "InstructGPT pipeline 안의 SFT stage와 이후 human preference evaluation 범위",
+          "InstructGPT pipeline 안의 SFT stage와 이후 human preference evaluation 범위이다.",
         notClaim:
-          "SFT alone이 alignment를 완성하거나 demonstration이 인간 의도 전체를 대표한다는 뜻은 아님",
+          "SFT alone이 alignment를 완성하거나 demonstration이 인간 의도 전체를 대표한다는 뜻은 아니다.",
         sectionId: "paper-instructgpt-sft",
       },
     ],
@@ -76042,38 +76042,38 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/rlhf": {
     entryLevel: true,
     entryNote:
-      "Language model·SFT를 이미 안다고 가정하지 않고, 같은 prompt의 두 response에 붙은 상대 판단에서 시작합니다.",
+      "Language model·SFT를 이미 안다고 가정하지 않고, 같은 prompt의 두 response에 붙은 상대 판단에서 시작한다.",
     coreIdea:
-      "RLHF는 behavior target을 pairwise feedback으로 관측하고 reward model로 압축한 뒤 현재 policy의 online rollout을 PPO로 제한해 갱신하는 pipeline입니다.",
+      "RLHF는 behavior target을 pairwise feedback으로 관측하고 reward model로 압축한 뒤 현재 policy의 online rollout을 PPO로 제한해 갱신하는 pipeline이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "behavior-target",
-        role: "모호한 좋은 답을 관측 가능한 rubric과 failure slice로 내립니다.",
+        role: "모호한 좋은 답을 관측 가능한 rubric과 failure slice로 내린다.",
       },
       {
         id: "feedback-contract",
-        role: "한 label이 담는 판단 단위와 수집 조건을 고정합니다.",
+        role: "한 label이 담는 판단 단위와 수집 조건을 고정한다.",
       },
       {
         id: "reward-model",
-        role: "상대 preference를 response별 scalar proxy로 압축합니다.",
+        role: "상대 preference를 response별 scalar proxy로 압축한다.",
       },
       {
         id: "reference-policy",
-        role: "현재 policy drift의 고정 비교점입니다.",
+        role: "현재 policy drift의 고정 비교점이다.",
       },
       {
         id: "kl-regularization",
-        role: "Reward 개선과 reference 이탈 비용을 교환합니다.",
+        role: "Reward 개선과 reference 이탈 비용을 맞바꾼다.",
       },
       {
         id: "online-rollout",
-        role: "현재 policy가 만든 새 response를 학습 중 평가합니다.",
+        role: "현재 policy가 만든 새 response를 학습 중에 평가한다.",
       },
       {
         id: "ppo-rlhf",
-        role: "Rollout·reward·KL·clipped update의 online loop입니다.",
+        role: "Rollout·reward·KL·clipped update의 online loop이다.",
       },
     ],
     conceptExplanations: [
@@ -76081,67 +76081,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "behavior-target",
         sectionId: "overview",
         intuition:
-          "‘좋은 답’을 도움됨·사실성·안전성처럼 관측할 항목으로 바꾼 목표입니다.",
+          "‘좋은 답’을 도움됨·사실성·안전성처럼 관측할 항목으로 바꾼 목표이다.",
         workedExample:
-          "의료 답변의 출처·불확실성·위험 조언을 서로 다른 rubric으로 둡니다.",
+          "의료 답변의 출처·불확실성·위험 조언을 서로 다른 rubric으로 둔다.",
         boundary:
-          "Rubric은 인간 가치 전체가 아니며 목표 충돌과 빠진 상황을 별도 평가합니다.",
+          "Rubric은 인간 가치 전체가 아니므로 목표 충돌과 빠진 상황을 별도로 평가한다.",
       },
       {
         id: "feedback-contract",
         sectionId: "overview",
-        intuition: "무엇을 한 번의 판단으로 기록하는지 정한 data schema입니다.",
+        intuition: "무엇을 한 번의 판단으로 기록하는지 정한 data schema이다.",
         workedExample:
-          "같은 prompt의 A/B 선택은 pairwise label이고 response 하나의 thumbs-up은 다른 계약입니다.",
-        boundary: "수집 UI·annotator 지침·sampling policy가 label에 섞입니다.",
+          "같은 prompt의 A/B 선택은 pairwise label이고, response 하나의 thumbs-up은 다른 계약이다.",
+        boundary: "수집 UI·annotator 지침·sampling policy가 label에 섞인다.",
       },
       {
         id: "reward-model",
         sectionId: "reward-model",
         intuition:
-          "여러 pair의 순서를 새 response 하나의 scalar preference proxy로 압축한 scorer입니다.",
+          "여러 pair의 순서를 새 response 하나의 scalar preference proxy로 압축한 scorer이다.",
         workedExample:
-          "Score 2.1과 0.4의 차이에 sigmoid를 적용해 A 선택 확률을 만듭니다.",
+          "Score 2.1과 0.4의 차이에 sigmoid를 적용해 A 선택 확률을 만든다.",
         boundary:
-          "높은 pair accuracy가 사실성·안전성 또는 support 밖 ranking을 보장하지 않습니다.",
+          "높은 pair accuracy가 사실성·안전성 또는 support 밖 ranking을 보장하지는 않는다.",
       },
       {
         id: "reference-policy",
         sectionId: "ppo",
         intuition:
-          "새 policy가 원래 checkpoint에서 얼마나 이동했는지 재는 고정 기준입니다.",
+          "새 policy가 원래 checkpoint에서 얼마나 이동했는지 재는 고정 기준이다.",
         workedExample:
-          "Reference 0.2, policy 0.4인 token probability 차이가 KL에 반영됩니다.",
-        boundary: "Reference 근접성은 응답 correctness 증명이 아닙니다.",
+          "Reference 0.2, policy 0.4인 token probability 차이가 KL에 반영된다.",
+        boundary: "Reference에 가깝다는 것이 응답 correctness의 증명은 아니다.",
       },
       {
         id: "kl-regularization",
         sectionId: "ppo",
         intuition:
-          "Reward만 좇아 기존 distribution에서 급격히 멀어지는 변화에 가격을 붙입니다.",
+          "Reward만 좇아 기존 distribution에서 급격히 멀어지는 변화에 가격을 붙인다.",
         workedExample:
-          "Reward +1보다 β·KL 비용 1.4가 크면 shaped objective가 악화됩니다.",
-        boundary: "KL은 reward hacking detector가 아니라 drift 비용입니다.",
+          "Reward +1보다 β·KL 비용 1.4가 크면 shaped objective가 나빠진다.",
+        boundary: "KL은 reward hacking detector가 아니라 drift 비용이다.",
       },
       {
         id: "online-rollout",
         sectionId: "ppo",
         intuition:
-          "현재 학습 중인 policy가 직접 response를 만들고 그 trajectory에서 update signal을 얻습니다.",
+          "현재 학습 중인 policy가 직접 response를 만들고, 그 trajectory에서 update signal을 얻는다.",
         workedExample:
-          "Prompt 128개 생성→reward scoring→advantage→PPO update를 한 cycle로 실행합니다.",
+          "Prompt 128개 생성→reward scoring→advantage→PPO update를 한 cycle로 실행한다.",
         boundary:
-          "고정 dataset만 읽는 offline 학습과 달리 generation·scoring runtime이 필요합니다.",
+          "고정 dataset만 읽는 offline 학습과 달리 generation·scoring runtime이 필요하다.",
       },
       {
         id: "ppo-rlhf",
         sectionId: "ppo",
         intuition:
-          "Reward·KL로 평가한 rollout을 old policy에서 너무 멀어지지 않게 clipped update하는 방법입니다.",
+          "Reward·KL로 평가한 rollout을 old policy에서 너무 멀어지지 않게 clipped update하는 방법이다.",
         workedExample:
-          "Probability ratio가 1±ε 밖으로 나가면 한 batch의 surrogate benefit을 자릅니다.",
+          "Probability ratio가 1±ε 밖으로 나가면 한 batch의 surrogate benefit을 자른다.",
         boundary:
-          "Clipping은 update 안정화 장치이지 alignment 보증이 아닙니다.",
+          "Clipping은 update 안정화 장치일 뿐 alignment를 보증하지는 않는다.",
       },
     ],
     conceptStages: [
@@ -76169,7 +76169,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Pretraining likelihood와 behavior target은 왜 다른가요?",
+        question: "Pretraining likelihood와 behavior target은 왜 다른가?",
         answerChecklist: [
           "Next-token 목표",
           "관측 가능한 rubric",
@@ -76180,7 +76180,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Feedback contract가 먼저 필요한 이유는 무엇인가요?",
+        question: "Feedback contract가 먼저 필요한 이유는 무엇인가?",
         answerChecklist: ["판단 단위", "수집 조건", "label 편향"],
         requiredConcepts: ["feedback-contract"],
         sectionId: "overview",
@@ -76188,36 +76188,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chosen·rejected pair를 reward probability로 바꾸는 순서를 설명하세요.",
+          "Chosen·rejected pair를 reward probability로 바꾸는 순서는 어떻게 되는가?",
         answerChecklist: ["두 scalar score", "score 차이", "sigmoid"],
         requiredConcepts: ["pairwise-preference", "reward-model"],
         sectionId: "reward-model",
       },
       {
         level: "basic",
-        question: "Reference policy는 무엇을 비교하며 무엇을 보장하지 않나요?",
+        question: "Reference policy는 무엇을 비교하며, 무엇을 보장하지 않는가?",
         answerChecklist: [
           "고정 checkpoint",
           "drift 기준",
-          "correctness 비보장",
+          "correctness를 보장하지 않는다",
         ],
         requiredConcepts: ["reference-policy"],
         sectionId: "ppo",
       },
       {
         level: "basic",
-        question: "KL penalty의 역할을 reward와 함께 설명하세요.",
+        question: "KL penalty는 reward와 함께 어떤 역할을 하는가?",
         answerChecklist: [
           "reward 개선",
           "distribution drift 비용",
-          "hacking detector 아님",
+          "hacking detector가 아니다",
         ],
         requiredConcepts: ["kl-regularization"],
         sectionId: "ppo",
       },
       {
         level: "basic",
-        question: "Online rollout 한 cycle을 순서대로 설명하세요.",
+        question: "Online rollout 한 cycle은 어떤 순서로 진행되는가?",
         answerChecklist: ["현재 policy 생성", "reward·KL", "PPO update"],
         requiredConcepts: ["online-rollout", "ppo-rlhf"],
         sectionId: "ppo",
@@ -76225,25 +76225,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reward accuracy가 높아도 reward hacking이 가능한 이유는 무엇인가요?",
+          "Reward accuracy가 높아도 reward hacking이 가능한 이유는 무엇인가?",
         answerChecklist: ["scalar 압축", "support 밖 생성", "독립 audit"],
         requiredConcepts: ["reward-model", "behavior-target"],
         sectionId: "reward-model",
       },
       {
         level: "advanced",
-        question: "KL과 PPO clipping의 제한 대상 차이를 설명하세요.",
+        question: "KL과 PPO clipping이 제한하는 대상은 어떻게 다른가?",
         answerChecklist: [
           "reference drift",
           "old/new ratio",
-          "alignment 비보장",
+          "alignment를 보장하지 않는다",
         ],
         requiredConcepts: ["kl-regularization", "ppo-rlhf"],
         sectionId: "ppo",
       },
       {
         level: "advanced",
-        question: "PPO-RLHF 운영 memory·compute 역할을 어떻게 분해하나요?",
+        question: "PPO-RLHF 운영의 memory·compute 역할은 어떻게 나뉘는가?",
         answerChecklist: [
           "policy/value/reward/reference",
           "rollout KV",
@@ -76255,7 +76255,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 reward 상승을 release하기 전 어떤 holdout을 봐야 하나요?",
+          "같은 reward 상승을 release하기 전에 어떤 holdout으로 확인해야 하는가?",
         answerChecklist: ["사실성", "over-refusal", "capability·human audit"],
         requiredConcepts: ["behavior-target", "reward-model"],
         sectionId: "overview",
@@ -76266,11 +76266,11 @@ export const ARTICLE_LEARNING: Readonly<
         title: "InstructGPT",
         href: "https://arxiv.org/abs/2203.02155",
         problem:
-          "Pretraining만으로 사용자 의도에 맞는 behavior를 정하기 어려움",
+          "Pretraining만으로는 사용자 의도에 맞는 behavior를 정하기 어렵다.",
         contribution: "SFT→reward model→PPO pipeline",
         assumptions: "Labeler preference가 유용한 proxy",
         evidenceScope: "논문의 영어 prompt·model·labeler 조건",
-        notClaim: "모든 domain의 최적 pipeline이라는 뜻 아님",
+        notClaim: "모든 domain의 최적 pipeline이라는 뜻은 아니다.",
         sectionId: "paper-instructgpt",
       },
       {
@@ -76280,7 +76280,7 @@ export const ARTICLE_LEARNING: Readonly<
         contribution: "Clipped surrogate objective",
         assumptions: "Behavior trajectory와 advantage estimate",
         evidenceScope: "원 논문의 일반 RL benchmark",
-        notClaim: "Reward 타당성이나 alignment 보장 아님",
+        notClaim: "Reward 타당성이나 alignment를 보장하지는 않는다.",
         sectionId: "paper-ppo",
       },
       {
@@ -76288,44 +76288,44 @@ export const ARTICLE_LEARNING: Readonly<
           "RLAIF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
         href: "https://arxiv.org/abs/2309.00267",
         problem:
-          "사람 preference label 수집이 비싸고 느려 reward model 학습 파이프라인의 병목이 됨",
+          "사람 preference label 수집이 비싸고 느려서 reward model 학습 pipeline의 병목이 된다.",
         contribution:
-          "Off-the-shelf LLM judge가 사람 대신 pairwise preference label을 매겨도 human feedback 기준과 비슷한 win rate의 reward model을 학습할 수 있음을 보고",
+          "Off-the-shelf LLM judge가 사람 대신 pairwise preference label을 매겨도 human feedback 기준과 비슷한 win rate의 reward model을 학습할 수 있다고 보고했다.",
         assumptions:
           "논문이 사용한 judge model·prompt template·summarization/dialogue 태스크 조건",
         evidenceScope: "논문 자기보고 실험(사람 대비 win rate 비교)",
         notClaim:
-          "모든 judge model·domain에서 사람 labeler를 대체할 수 있다는 뜻은 아님",
+          "모든 judge model·domain에서 사람 labeler를 대체할 수 있다는 뜻은 아니다.",
         sectionId: "paper-rlaif",
       },
     ],
   },
   "ai/dpo": {
     entryLevel: true,
-    entryNote: "하나의 prompt와 chosen·rejected response 두 개에서 출발합니다.",
+    entryNote: "하나의 prompt와 chosen·rejected response 두 개에서 출발한다.",
     coreIdea:
-      "DPO는 각 response의 policy/reference log-ratio를 비교해 chosen의 상대 이동량이 rejected보다 커지게 하는 offline pair objective입니다.",
+      "DPO는 각 response의 policy/reference log-ratio를 비교해 chosen의 상대 이동량이 rejected보다 커지게 하는 offline pair objective이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pairwise-preference",
-        role: "같은 prompt의 두 response에 붙은 상대 label입니다.",
+        role: "같은 prompt의 두 response에 붙은 상대 label이다.",
       },
       {
         id: "offline-preference",
-        role: "현재 policy의 새 rollout 없이 고정 pair support에서 학습합니다.",
+        role: "현재 policy의 새 rollout 없이 고정 pair support에서 학습한다.",
       },
       {
         id: "dpo-reference-relative-margin",
-        role: "Chosen과 rejected의 policy/reference log-ratio 차이입니다.",
+        role: "Chosen과 rejected의 policy/reference log-ratio 차이이다.",
       },
       {
         id: "dpo",
-        role: "Relative margin을 logistic policy loss로 직접 학습합니다.",
+        role: "Relative margin을 logistic policy loss로 직접 학습한다.",
       },
       {
         id: "dpo-data-support-boundary",
-        role: "Pair 밖 behavior와 shortcut을 독립 평가하는 경계입니다.",
+        role: "Pair 밖 behavior와 shortcut을 독립 평가하는 경계이다.",
       },
     ],
     conceptExplanations: [
@@ -76333,49 +76333,49 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pairwise-preference",
         sectionId: "pair-contract",
         intuition:
-          "같은 질문의 두 답 가운데 어느 쪽을 더 선호했는지 기록한 상대 판단입니다.",
+          "같은 질문의 두 답 가운데 어느 쪽을 더 선호했는지 기록한 상대 판단이다.",
         workedExample:
-          "근거 있는 A를 chosen, 꾸며낸 B를 rejected로 저장합니다.",
+          "근거 있는 A를 chosen, 꾸며 낸 B를 rejected로 저장한다.",
         boundary:
-          "Chosen이 절대 정답이거나 모든 축에서 우월하다는 뜻은 아닙니다.",
+          "Chosen이 절대 정답이거나 모든 축에서 우월하다는 뜻은 아니다.",
       },
       {
         id: "offline-preference",
         sectionId: "overview",
         intuition:
-          "이미 모은 pair만 읽고 학습 중 새 response를 만들지 않는 방식입니다.",
+          "이미 모은 pair만 읽고 학습 중 새 response를 만들지 않는 방식이다.",
         workedExample:
-          "고정 JSONL pair와 reference log-prob으로 batch를 구성합니다.",
+          "고정 JSONL pair와 reference log-prob으로 batch를 구성한다.",
         boundary:
-          "Dataset support 밖 행동을 탐색하거나 자동 보정하지 않습니다.",
+          "Dataset support 밖 행동을 탐색하거나 자동 보정하지 않는다.",
       },
       {
         id: "dpo-reference-relative-margin",
         sectionId: "dpo",
         intuition:
-          "Chosen과 rejected가 reference에서 각각 이동한 양의 차이입니다.",
-        workedExample: "Chosen +0.8, rejected +0.1이면 margin은 0.7입니다.",
+          "Chosen과 rejected가 reference에서 각각 이동한 양의 차이이다.",
+        workedExample: "Chosen +0.8, rejected +0.1이면 margin은 0.7이다.",
         boundary:
-          "Reference·template·length aggregation이 바뀌면 같은 β의 의미도 달라집니다.",
+          "Reference·template·length aggregation이 바뀌면 같은 β의 의미도 달라진다.",
       },
       {
         id: "dpo",
         sectionId: "dpo",
         intuition:
-          "Relative margin이 양수가 되도록 pair를 직접 분류하는 policy objective입니다.",
+          "Relative margin이 양수가 되도록 pair를 직접 분류하는 policy objective이다.",
         workedExample:
-          "βΔ를 sigmoid에 넣고 chosen label의 negative log likelihood를 줄입니다.",
+          "βΔ를 sigmoid에 넣고 chosen label의 negative log likelihood를 줄인다.",
         boundary:
-          "Reward network를 제거해도 preference model 가정과 reference는 남습니다.",
+          "Reward network를 제거해도 preference model 가정과 reference는 남는다.",
       },
       {
         id: "dpo-data-support-boundary",
         sectionId: "evaluation",
         intuition:
-          "Training pair와 실제 배포 prompt 사이의 간극을 별도 test로 확인하는 경계입니다.",
+          "Training pair와 실제 배포 prompt 사이의 간극을 별도 test로 확인하는 경계이다.",
         workedExample:
-          "길이 shortcut·사실성·over-refusal을 pair 밖 holdout에서 측정합니다.",
-        boundary: "Pair loss 하나를 전체 alignment score로 확대하지 않습니다.",
+          "길이 shortcut·사실성·over-refusal을 pair 밖 holdout에서 측정한다.",
+        boundary: "Pair loss 하나를 전체 alignment score로 확대하지 않는다.",
       },
     ],
     conceptStages: [
@@ -76403,35 +76403,35 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "DPO pair의 x·y+·y−를 설명하세요.",
+        question: "DPO pair의 x·y+·y−를 설명해 보자.",
         answerChecklist: ["같은 prompt", "chosen", "rejected"],
         requiredConcepts: ["pairwise-preference"],
         sectionId: "pair-contract",
       },
       {
         level: "basic",
-        question: "DPO가 offline이라는 말은 무엇인가요?",
+        question: "DPO가 offline이라는 말은 무엇인가?",
         answerChecklist: ["고정 pair", "새 rollout 없음", "support 제한"],
         requiredConcepts: ["offline-preference"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Reference policy가 필요한 이유는 무엇인가요?",
+        question: "Reference policy가 필요한 이유는 무엇인가?",
         answerChecklist: ["고정 비교점", "relative change", "template 일치"],
         requiredConcepts: ["reference-policy", "dpo-reference-relative-margin"],
         sectionId: "dpo",
       },
       {
         level: "basic",
-        question: "Chosen +0.8, rejected +0.1의 margin을 계산하세요.",
+        question: "Chosen +0.8, rejected +0.1의 margin을 계산해 보자.",
         answerChecklist: ["0.8−0.1", "0.7", "chosen 방향"],
         requiredConcepts: ["dpo-reference-relative-margin"],
         sectionId: "dpo",
       },
       {
         level: "basic",
-        question: "DPO가 제거하는 runtime과 남기는 계약을 구분하세요.",
+        question: "DPO가 제거하는 runtime과 남기는 계약을 구분해 보자.",
         answerChecklist: [
           "reward model 제거",
           "online rollout 제거",
@@ -76442,7 +76442,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Pair loss가 낮아도 별도 평가가 필요한 이유는 무엇인가요?",
+        question: "Pair loss가 낮아도 별도 평가가 필요한 이유는 무엇인가?",
         answerChecklist: ["support 밖", "shortcut", "behavior slice"],
         requiredConcepts: ["dpo-data-support-boundary"],
         sectionId: "evaluation",
@@ -76450,7 +76450,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bradley–Terry와 KL optimum 가정이 유도에서 하는 역할은 무엇인가요?",
+          "Bradley–Terry와 KL optimum 가정이 유도에서 하는 역할은 무엇인가?",
         answerChecklist: [
           "pair likelihood",
           "reward 재매개화",
@@ -76462,14 +76462,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Length normalization 변경이 실험 비교를 깨는 이유는 무엇인가요?",
+          "Length normalization 변경이 실험 비교를 깨는 이유는 무엇인가?",
         answerChecklist: ["sequence log-prob", "margin scale", "receipt 고정"],
         requiredConcepts: ["dpo-reference-relative-margin"],
         sectionId: "evaluation",
       },
       {
         level: "advanced",
-        question: "DPO release matrix를 설계하세요.",
+        question: "DPO release matrix를 설계해 보자.",
         answerChecklist: [
           "같은 base·data",
           "β sweep",
@@ -76480,7 +76480,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "DPO가 PPO보다 항상 우월하다는 주장을 반박하세요.",
+        question: "DPO가 PPO보다 항상 우월하다는 주장을 반박해 보자.",
         answerChecklist: [
           "online exploration 차이",
           "논문 범위",
@@ -132821,42 +132821,42 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/yarn-rope-extension": {
     entryLevel: true,
     entryNote:
-      "각도·주파수·attention을 안다고 가정하지 않습니다. 위치마다 숫자 쌍을 회전시키고 두 회전의 차이로 거리를 읽는 그림에서 시작합니다.",
+      "각도·주파수·attention을 안다고 가정하지 않는다. 위치마다 숫자 쌍을 회전시키고 두 회전의 차이로 거리를 읽는 그림에서 시작한다.",
     coreIdea:
-      "RoPE 계열은 PI·NTK-aware scaling·YaRN처럼 position index 나 frequency base 를 조정해 checkpoint 를 다시 학습하지 않고도 학습 밖 길이에서 쓰게 만드는 RoPE scaling 방법군입니다. Long-context modeling 은 이 위치 확장 문제와 별개로 메모리·평가라는 두 문제를 더 갖고, native context length(L)와 extended context length(L′) 사이의 격차를 그대로 두면 학습 동안 거의 회전하지 않은 저주파 dimension 이 낯선 위상으로 밀려나는 extrapolation 실패가 생깁니다. YaRN은 원래 context에서 관찰된 회전 수에 따라 interpolation과 원래 frequency를 섞으며 attention scale도 보정하고, 입력 허용 길이와 실제 long-context 활용 능력은 별도로 평가합니다.",
+      "RoPE 계열은 PI·NTK-aware scaling·YaRN처럼 position index나 frequency base를 조정해 checkpoint를 다시 학습하지 않고도 학습 밖 길이에서 쓰게 만드는 RoPE scaling 방법군이다. Long-context modeling은 이 위치 확장 문제와 별개로 메모리·평가라는 두 문제를 더 갖는다. native context length(L)와 extended context length(L′) 사이의 격차를 그대로 두면 학습 동안 거의 회전하지 않은 저주파 dimension이 낯선 위상으로 밀려나는 extrapolation 실패가 생긴다. YaRN은 원래 context에서 관찰된 회전 수에 따라 interpolation과 원래 frequency를 섞고 attention scale도 보정하며, 입력 허용 길이와 실제 long-context 활용 능력은 별도로 평가한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rope-relative-rotation-geometry",
-        role: "Query·key pair의 회전 dot product가 상대 위치 차이에 의존하는 이유를 설명합니다.",
+        role: "Query·key pair의 회전 dot product가 상대 위치 차이에 의존하는 이유를 설명한다.",
       },
       {
         id: "rope-frequency-wavelength-spectrum",
-        role: "차원 pair별 inverse frequency·wavelength와 근거리·장거리 역할을 연결합니다.",
+        role: "차원 pair별 inverse frequency·wavelength와 근거리·장거리 역할을 연결한다.",
       },
       {
         id: "positional-interpolation-context-scaling",
-        role: "확장 position을 원래 범위 안으로 압축하는 PI의 이득과 해상도 비용을 설명합니다.",
+        role: "확장 position을 원래 범위 안으로 압축하는 PI의 이득과 해상도 비용을 설명한다.",
       },
       {
         id: "yarn-ntk-by-parts-frequency-ramp",
-        role: "관찰 회전 수로 frequency band별 scaling 비율을 정합니다.",
+        role: "관찰 회전 수로 frequency band별 scaling 비율을 정한다.",
       },
       {
         id: "yarn-attention-temperature-compensation",
-        role: "긴 sequence에서 달라지는 attention logit scale을 보정합니다.",
+        role: "긴 sequence에서 달라지는 attention logit scale을 보정한다.",
       },
       {
         id: "yarn-context-extension-release-gate",
-        role: "위치·길이·task·serving을 고정한 paired validation을 정의합니다.",
+        role: "위치·길이·task·serving을 고정한 paired validation을 정의한다.",
       },
       {
         id: "rope-based-context-extension-family",
-        role: "RoPE 를 positional encoding 의 한 방식으로 놓고, PI·NTK-aware·YaRN 이 속하는 RoPE scaling 방법군을 정의합니다.",
+        role: "RoPE를 positional encoding의 한 방식으로 놓고, PI·NTK-aware·YaRN이 속하는 RoPE scaling 방법군을 정의한다.",
       },
       {
         id: "long-context-scope-decomposition",
-        role: "Long-context modeling 을 위치·메모리·평가 세 문제로 나누고, native/extended context length 와 extrapolation 실패를 수치로 설명합니다.",
+        role: "Long-context modeling을 위치·메모리·평가 세 문제로 나누고, native/extended context length와 extrapolation 실패를 수치로 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -132864,88 +132864,88 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rope-relative-rotation-geometry",
         sectionId: "rope-foundation",
         intuition:
-          "시계 바늘 두 개의 절대 각도보다 서로 몇 칸 떨어졌는지가 두 위치의 상대 거리를 나타냅니다.",
+          "시계 바늘 두 개의 절대 각도보다 서로 몇 칸 떨어졌는지가 두 위치의 상대 거리를 나타낸다.",
         workedExample:
-          "Position m=5와 n=2가 같은 frequency theta로 회전하면 query-key dot product의 위치 항은 차이 3theta로 정리됩니다.",
+          "Position m=5와 n=2가 같은 frequency theta로 회전하면 query-key dot product의 위치 항은 차이 3theta로 정리된다.",
         boundary:
-          "Relative geometry가 학습 범위 밖의 모든 거리에서 attention 의미를 보존한다는 보장은 없습니다.",
+          "Relative geometry가 학습 범위 밖의 모든 거리에서 attention 의미를 보존한다는 보장은 없다.",
       },
       {
         id: "rope-frequency-wavelength-spectrum",
         sectionId: "rope-foundation",
         intuition:
-          "빠른 바늘은 가까운 차이를 세밀하게 보고 느린 바늘은 멀리 가도 천천히 변합니다.",
+          "빠른 바늘은 가까운 차이를 세밀하게 보고 느린 바늘은 멀리 가도 천천히 변한다.",
         workedExample:
-          "Wavelength 8인 pair는 8 tokens마다 한 바퀴, wavelength 4096인 pair는 원래 2048 context에서 반 바퀴만 봅니다.",
+          "Wavelength 8인 pair는 8 tokens마다 한 바퀴 돌고, wavelength 4096인 pair는 원래 2048 context에서 반 바퀴만 본다.",
         boundary:
-          "Dimension별 역할은 학습으로 바뀔 수 있으며 고주파=local concept라는 고정 의미표가 아닙니다.",
+          "Dimension별 역할은 학습으로 바뀔 수 있으며 고주파=local concept라는 고정 의미표가 아니다.",
       },
       {
         id: "positional-interpolation-context-scaling",
         sectionId: "extension-attempts",
         intuition:
-          "큰 지도를 같은 종이 안에 축소하면 범위를 담는 대신 가까운 점 사이 간격도 함께 줄어듭니다.",
+          "큰 지도를 같은 종이 안에 축소하면 범위를 담는 대신 가까운 점 사이 간격도 함께 줄어든다.",
         workedExample:
-          "Original 32K를 target 128K로 늘릴 때 s=4이고 새 position 100000은 RoPE에 25000으로 들어갑니다.",
+          "Original 32K를 target 128K로 늘릴 때 s=4이고 새 position 100000은 RoPE에 25000으로 들어간다.",
         boundary:
-          "PI가 runtime memory를 줄이거나 fine-tuning 없이 모든 task 품질을 보존하는 것은 아닙니다.",
+          "PI가 runtime memory를 줄이거나 fine-tuning 없이 모든 task 품질을 보존하는 것은 아니다.",
       },
       {
         id: "yarn-ntk-by-parts-frequency-ramp",
         sectionId: "yarn-method",
         intuition:
-          "원래 구간에서 충분히 돌아 본 빠른 바늘은 보존하고 거의 돌지 못한 느린 바늘은 더 늘리며 사이는 섞습니다.",
+          "원래 구간에서 충분히 돌아 본 빠른 바늘은 보존하고 거의 돌지 못한 느린 바늘은 더 늘리며 사이는 섞는다.",
         workedExample:
-          "ri=L/lambda_i가 beta_slow 아래면 interpolation 비중을 높이고 beta_fast 위면 원 frequency를 보존합니다.",
+          "ri=L/lambda_i가 beta_slow 아래면 interpolation 비중을 높이고 beta_fast 위면 원 frequency를 보존한다.",
         boundary:
-          "Beta 경계는 수학 상수가 아니며 model·checkpoint·data에 맞춰 검증해야 합니다.",
+          "Beta 경계는 수학 상수가 아니며 model·checkpoint·data에 맞춰 검증해야 한다.",
       },
       {
         id: "yarn-attention-temperature-compensation",
         sectionId: "yarn-method",
         intuition:
-          "비교 대상 key가 늘 때 softmax 분포의 뾰족함이 달라지는 효과를 logit scale로 보정합니다.",
+          "비교 대상 key가 늘 때 softmax 분포의 뾰족함이 달라지는 효과를 logit scale로 보정한다.",
         workedExample:
-          "Extension factor s=4에서 권장형 m(s)=0.1 ln 4+1을 query·key rotary 값에 적용해 dot product에 제곱 효과를 냅니다.",
+          "Extension factor s=4에서 권장형 m(s)=0.1 ln 4+1을 query·key rotary 값에 적용해 dot product에 제곱 효과를 낸다.",
         boundary:
-          "Library가 이미 attention factor를 적용하면 다시 곱해서는 안 되며 권장식은 보편 최적값이 아닙니다.",
+          "Library가 이미 attention factor를 적용했다면 다시 곱해서는 안 되며, 권장식은 보편 최적값이 아니다.",
       },
       {
         id: "yarn-context-extension-release-gate",
         sectionId: "implementation",
         intuition:
-          "긴 상자가 들어간다는 검사와 상자 속 필요한 물건을 찾는 검사를 따로 합니다.",
+          "긴 상자가 들어간다는 검사와 상자 속 필요한 물건을 찾는 검사를 따로 한다.",
         workedExample:
-          "32K baseline과 128K candidate를 초·중·후 evidence, multi-hop task, short prompt, KV·TTFT·concurrency에서 paired 비교합니다.",
+          "32K baseline과 128K candidate를 초·중·후 evidence, multi-hop task, short prompt, KV·TTFT·concurrency에서 paired 비교한다.",
         boundary:
-          "Needle 한 종류와 최대 길이 1회 성공은 분석형 long-context 활용이나 production capacity를 보장하지 않습니다.",
+          "Needle 한 종류와 최대 길이 1회 성공은 분석형 long-context 활용이나 production capacity를 보장하지 않는다.",
       },
       {
         id: "rope-based-context-extension-family",
         sectionId: "rope-foundation",
         intuition:
-          "지도를 그리는 방법이 여러 가지이듯 순서를 표현하는 방법도 여러 가지이고, RoPE 는 그 중 회전을 쓰는 한 가지입니다.",
+          "지도를 그리는 방법이 여러 가지이듯 순서를 표현하는 방법도 여러 가지이고, RoPE는 그 중 회전을 쓰는 한 가지다.",
         workedExample:
-          "PI 는 position 을 줄이고, NTK-aware 는 base 를 바꾸고, YaRN 은 둘을 frequency band 별로 섞습니다. 셋 다 checkpoint 를 재학습하지 않는다는 목표는 같습니다.",
+          "PI는 position을 줄이고, NTK-aware는 base를 바꾸고, YaRN은 둘을 frequency band별로 섞는다. 셋 다 checkpoint를 재학습하지 않는다는 목표는 같다.",
         boundary:
-          "이 방법군은 position 표현만 바꿀 뿐, attention 계산량이나 KV cache 크기는 바꾸지 않습니다.",
+          "이 방법군은 position 표현만 바꿀 뿐, attention 계산량이나 KV cache 크기는 바꾸지 않는다.",
       },
       {
         id: "long-context-scope-decomposition",
         sectionId: "long-context-scope",
         intuition:
-          "긴 상자가 통과한다는 검사, 상자 안 물건을 찾는 검사, 창고 공간이 남는지 검사는 서로 다른 질문입니다.",
+          "긴 상자가 통과한다는 검사, 상자 안 물건을 찾는 검사, 창고 공간이 남는지 검사는 서로 다른 질문이다.",
         workedExample:
-          "L=4096, L′=32768 이면 s=8 입니다. d=128, base=10000 에서 가장 느린 dimension(i=63)은 native 동안 27.1도만 돌아, 조정 없이 늘리면 216.8도라는 한 번도 본 적 없는 위상으로 이동합니다.",
+          "L=4096, L′=32768이면 s=8이다. d=128, base=10000에서 가장 느린 dimension(i=63)은 native 동안 27.1도만 돌아, 조정 없이 늘리면 216.8도라는 한 번도 본 적 없는 위상으로 이동한다.",
         boundary:
-          "이 3분할은 위치 문제의 해법(PI·NTK·YaRN)이 메모리나 평가 문제까지 자동으로 해결한다고 읽지 않기 위한 경계입니다.",
+          "이 3분할은 위치 문제의 해법(PI·NTK·YaRN)이 메모리나 평가 문제까지 자동으로 해결한다고 읽지 않기 위한 경계다.",
       },
     ],
     conceptStages: [
       {
         label: "Scope",
         relation:
-          "Long-context 를 세 문제로 나누고 RoPE 를 positional encoding 의 한 방식으로 놓습니다.",
+          "Long-context를 세 문제로 나누고 RoPE를 positional encoding의 한 방식으로 놓는다.",
         concepts: [
           "rope-based-context-extension-family",
           "long-context-scope-decomposition",
@@ -132953,7 +132953,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "Geometry",
-        relation: "회전 dot product와 frequency spectrum을 연결합니다.",
+        relation: "회전 dot product와 frequency spectrum을 연결한다.",
         concepts: [
           "rope-relative-rotation-geometry",
           "rope-frequency-wavelength-spectrum",
@@ -132962,7 +132962,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "Extend",
-        relation: "PI의 일괄 압축에서 YaRN의 band별 ramp로 확장합니다.",
+        relation: "PI의 일괄 압축에서 YaRN의 band별 ramp로 확장한다.",
         concepts: [
           "positional-interpolation-context-scaling",
           "yarn-ntk-by-parts-frequency-ramp",
@@ -132971,12 +132971,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "Compensate",
         relation:
-          "Frequency 변경과 attention temperature 효과를 함께 다룹니다.",
+          "Frequency 변경과 attention temperature 효과를 함께 다룬다.",
         concepts: ["yarn-attention-temperature-compensation"],
       },
       {
         label: "Verify",
-        relation: "입력 허용·위치 일반화·task 성능·serving cost를 분리합니다.",
+        relation: "입력 허용·위치 일반화·task 성능·serving cost를 분리한다.",
         concepts: ["yarn-context-extension-release-gate"],
       },
     ],
@@ -132984,7 +132984,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 frequency에서 position 5와 2의 rotary dot product가 절대 위치가 아니라 차이 3에 의존하는 이유를 설명하세요.",
+          "같은 frequency에서 position 5와 2의 rotary dot product가 절대 위치가 아니라 차이 3에 의존하는 이유는 무엇인가?",
         answerChecklist: [
           "2D rotation",
           "angle 5theta and 2theta",
@@ -132997,7 +132997,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Wavelength 8과 4096인 두 RoPE pair가 2048-token context에서 각각 몇 회전하는지 계산하고 역할 차이를 설명하세요.",
+          "Wavelength 8과 4096인 두 RoPE pair가 2048-token context에서 각각 몇 회전하는지 계산하고 역할 차이는 무엇인가?",
         answerChecklist: [
           "256 rotations",
           "0.5 rotation",
@@ -133010,7 +133010,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PI, NTK-aware scaling, YaRN이 공통으로 속하는 방법군의 이름과 그 방법군이 조정하는 두 대상을 설명하세요.",
+          "PI, NTK-aware scaling, YaRN이 공통으로 속하는 방법군의 이름은 무엇이고, 그 방법군이 조정하는 두 대상은 무엇인가?",
         answerChecklist: [
           "RoPE scaling",
           "position index",
@@ -133023,7 +133023,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Native context length L=4096, extended target L′=32768일 때 배율 s를 구하고, 이 확장이 위치·메모리·평가 중 어느 문제에 직접 영향을 주는지 설명하세요.",
+          "Native context length L=4096, extended target L′=32768일 때 배율 s는 얼마이며, 이 확장은 위치·메모리·평가 중 어느 문제에 직접 영향을 주는가?",
         answerChecklist: [
           "s=8",
           "위치 확장 문제",
@@ -133036,7 +133036,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Original 32768, target 131072인 PI에서 factor와 position 100000의 interpolated position을 계산하세요.",
+          "Original 32768, target 131072인 PI에서 factor와 position 100000의 interpolated position은 얼마인가?",
         answerChecklist: [
           "s=4",
           "m'=25000",
@@ -133049,7 +133049,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ri=L/lambda_i가 beta_slow 아래·사이·beta_fast 위일 때 gamma와 frequency 선택을 설명하세요.",
+          "ri=L/lambda_i가 beta_slow 아래·사이·beta_fast 위일 때 gamma와 frequency 선택은 각각 어떻게 되는가?",
         answerChecklist: [
           "low rotations interpolate",
           "ramp in middle",
@@ -133062,7 +133062,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "d=128, base=10000에서 i=63 dimension이 native L=4096 동안 회전한 각도(27.1°)와 그대로 L′=32768까지 늘렸을 때의 각도(216.8°)를 비교해 context length extrapolation이 실패하는 이유를 설명하세요.",
+          "d=128, base=10000에서 i=63 dimension이 native L=4096 동안 회전한 각도(27.1°)와 그대로 L′=32768까지 늘렸을 때의 각도(216.8°)를 비교하면, context length extrapolation이 실패하는 이유는 무엇인가?",
         answerChecklist: [
           "native 27.1도",
           "extrapolated 216.8도",
@@ -133078,7 +133078,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Original context 안에서 YaRN candidate가 baseline보다 나빠지는 static-scaling regression test를 길이 bucket별로 설계하세요.",
+          "Original context 안에서 YaRN candidate가 baseline보다 나빠지는 static-scaling regression test는 길이 bucket별로 어떻게 설계하는가?",
         answerChecklist: [
           "same checkpoint/runtime",
           "short and original buckets",
@@ -133095,7 +133095,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Needle 위치 초·중·후와 multi-evidence reasoning을 결합해 최대 길이 수용과 실제 활용을 구분하는 평가표를 만드세요.",
+          "Needle 위치 초·중·후와 multi-evidence reasoning을 결합해 최대 길이 수용과 실제 활용을 구분하는 평가표는 어떻게 만드는가?",
         answerChecklist: [
           "position slices",
           "length slices",
@@ -133109,7 +133109,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Model metadata와 runtime override가 YaRN factor·original length·attention factor를 이중 적용하는 실패를 탐지하세요.",
+          "Model metadata와 runtime override가 YaRN factor·original length·attention factor를 이중 적용하는 실패는 어떻게 탐지하는가?",
         answerChecklist: [
           "pin revisions",
           "resolved config log",
@@ -133128,50 +133128,50 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "RoFormer: Enhanced Transformer with Rotary Position Embedding",
         href: "https://arxiv.org/abs/2104.09864",
-        problem: "Attention 안에서 relative position을 표현해야 합니다.",
+        problem: "Attention 안에서 relative position을 표현해야 한다.",
         contribution:
-          "Query·key coordinate pair 회전으로 상대 각도 dot product를 만듭니다.",
+          "Query·key coordinate pair 회전으로 상대 각도 dot product를 만든다.",
         assumptions:
-          "짝수 rotary dimension과 논문 frequency·model setting을 사용합니다.",
-        evidenceScope: "논문 architecture 유도와 선택 benchmark 실험입니다.",
+          "짝수 rotary dimension과 논문 frequency·model setting을 쓴다.",
+        evidenceScope: "논문 architecture 유도와 선택 benchmark 실험이다.",
         notClaim:
-          "학습 길이 밖 모든 거리와 reasoning 품질을 보장하지 않습니다.",
+          "학습 길이 밖 모든 거리와 reasoning 품질을 보장하지 않는다.",
         sectionId: "paper-roformer",
       },
       {
         title: "Extending Context Window via Positional Interpolation",
         href: "https://arxiv.org/abs/2306.15595",
-        problem: "RoPE checkpoint의 학습 범위 밖 extrapolation을 완화합니다.",
+        problem: "RoPE checkpoint의 학습 범위 밖 extrapolation을 완화한다.",
         contribution:
-          "확장 position을 원래 범위 안으로 압축하고 fine-tuning합니다.",
-        assumptions: "원래 길이·factor와 논문의 LLaMA adaptation 조건입니다.",
-        evidenceScope: "논문 checkpoint·길이·benchmark에서 측정한 결과입니다.",
+          "확장 position을 원래 범위 안으로 압축하고 fine-tuning한다.",
+        assumptions: "원래 길이·factor와 논문의 LLaMA adaptation 조건이다.",
+        evidenceScope: "논문 checkpoint·길이·benchmark에서 측정한 결과다.",
         notClaim:
-          "근거리 해상도 무손실이나 fine-tuning 없는 보편 확장은 아닙니다.",
+          "근거리 해상도 무손실이나 fine-tuning 없는 보편 확장은 아니다.",
         sectionId: "paper-positional-interpolation",
       },
       {
         title:
           "YaRN: Efficient Context Window Extension of Large Language Models",
         href: "https://arxiv.org/abs/2309.00071",
-        problem: "일괄 position 압축의 frequency trade-off를 줄입니다.",
-        contribution: "Band별 NTK-by-parts와 attention scaling을 결합합니다.",
-        assumptions: "LLaMA 계열과 논문 beta·training recipe를 전제로 합니다.",
+        problem: "일괄 position 압축의 frequency trade-off를 줄인다.",
+        contribution: "Band별 NTK-by-parts와 attention scaling을 결합한다.",
+        assumptions: "LLaMA 계열과 논문 beta·training recipe를 전제로 한다.",
         evidenceScope:
-          "논문 context factor·data·perplexity·retrieval 평가입니다.",
-        notClaim: "모든 model의 최적값이나 KV·FLOP 절감을 뜻하지 않습니다.",
+          "논문 context factor·data·perplexity·retrieval 평가다.",
+        notClaim: "모든 model의 최적값이나 KV·FLOP 절감을 뜻하지 않는다.",
         sectionId: "paper-yarn",
       },
       {
         title: "Hugging Face Transformers RoPE utilities",
         href: "https://huggingface.co/docs/transformers/main/en/internal/rope_utils",
-        problem: "Runtime별 RoPE config field와 validation을 확인합니다.",
-        contribution: "지원 rope type과 parameter schema를 공식 문서화합니다.",
-        assumptions: "설치 version과 model revision을 별도로 고정합니다.",
+        problem: "Runtime별 RoPE config field와 validation을 확인한다.",
+        contribution: "지원 rope type과 parameter schema를 공식 문서화한다.",
+        assumptions: "설치 version과 model revision을 별도로 고정한다.",
         evidenceScope:
-          "해당 documentation revision의 library configuration입니다.",
+          "해당 documentation revision의 library configuration이다.",
         notClaim:
-          "Checkpoint별 long-context 품질이나 다른 runtime parity는 아닙니다.",
+          "Checkpoint별 long-context 품질이나 다른 runtime parity는 아니다.",
         sectionId: "paper-transformers-rope",
       },
     ],
@@ -185233,47 +185233,47 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/hyper-connections-residual-streams": {
     entryNote:
-      "표준 residual connection(y=x+F(x))과 Pre-LN/Post-LN이 층 안에서 normalization을 어디에 두는지를 알고 들어옵니다. GDLA·modified mHC를 다룬 Motif 3 글을 먼저 읽었다면 이 글이 그 residual 쪽 원형임을 확인하는 자리입니다.",
+      "표준 residual connection(y=x+F(x))과 Pre-LN/Post-LN이 층 안에서 normalization을 어디에 두는지를 알고 들어온다. GDLA·modified mHC를 다룬 Motif 3 글을 먼저 읽었다면 이 글이 그 residual 쪽 원형임을 확인하는 자리다.",
     coreIdea:
-      "Hyper-connection은 residual stream 하나를 n개로 복제하고, 층마다 read(Am)·write(B)·mix(Ar) 세 행렬로 정보를 나눠 옮깁니다. Mix 행렬 Ar이 doubly-stochastic 제약 없이 학습되면 L개 층을 지나며 신호가 항등에서 벗어나 폭발하거나 소멸하고, mHC는 Sinkhorn-Knopp으로 Ar을 doubly-stochastic 행렬에 투영해 이 문제를 없앱니다.",
+      "Hyper-connection은 residual stream 하나를 n개로 복제하고, 층마다 read(Am)·write(B)·mix(Ar) 세 행렬로 정보를 나눠 옮긴다. Mix 행렬 Ar이 doubly-stochastic 제약 없이 학습되면 L개 층을 지나며 신호가 항등에서 벗어나 폭발하거나 소멸하고, mHC는 Sinkhorn-Knopp으로 Ar을 doubly-stochastic 행렬에 투영해 이 문제를 없앤다.",
     assumedKnowledge: [
       {
         id: "residual-parameterization",
-        role: "y=x+F(x)라는 단일 stream residual의 기준선입니다.",
+        role: "y=x+F(x)라는 단일 stream residual의 기준선이다.",
       },
       {
         id: "residual-normalization",
-        role: "Pre-LN이 층 하나의 gradient 경로를 다듬는 선택이라는 배경입니다.",
+        role: "Pre-LN이 층 하나의 gradient 경로를 다듬는 선택이라는 배경이다.",
       },
       {
         id: "identity-residual-propagation",
-        role: "Shortcut이 항등일 때 신호가 깨끗이 전파된다는 ResNet의 원리입니다.",
+        role: "Shortcut이 항등일 때 신호가 깨끗이 전파된다는 ResNet의 원리다.",
       },
     ],
     introducedHere: [
       {
         id: "hyper-connections",
-        role: "Residual stream을 n개로 늘리고 세 행렬로 재구성하는 전체 구조를 정의합니다.",
+        role: "Residual stream을 n개로 늘리고 세 행렬로 재구성하는 전체 구조를 정의한다.",
       },
       {
         id: "residual-mixing",
-        role: "층 T를 거치지 않고 기존 stream끼리 섞는 Ar 행렬의 역할을 분리합니다.",
+        role: "층 T를 거치지 않고 기존 stream끼리 섞는 Ar 행렬의 역할을 분리한다.",
       },
       {
         id: "doubly-stochastic-residual-mixing",
-        role: "행·열 합이 1인 행렬 제약과 그것이 norm을 보존하는 이유를 정의합니다.",
+        role: "행·열 합이 1인 행렬 제약과 그것이 norm을 보존하는 이유를 정의한다.",
       },
       {
         id: "manifold-constrained-hyper-connections",
-        role: "Sinkhorn-Knopp으로 이 제약 위에 투영하는 mHC 절차를 유도합니다.",
+        role: "Sinkhorn-Knopp으로 이 제약 위에 투영하는 mHC 절차를 유도한다.",
       },
       {
         id: "deep-network-signal-propagation",
-        role: "층을 지나는 activation·gradient 크기 변화라는 배경 개념을 정리합니다.",
+        role: "층을 지나는 activation·gradient 크기 변화라는 배경 개념을 정리한다.",
       },
       {
         id: "activation-explosion",
-        role: "제약 없는 mixing이 만드는 구체적 실패와 그 수치를 보입니다.",
+        role: "제약 없는 mixing이 만드는 구체적 실패와 그 수치를 보인다.",
       },
     ],
     conceptExplanations: [
@@ -185281,84 +185281,84 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hyper-connections",
         sectionId: "streams",
         intuition:
-          "짐 하나를 한 사람이 나르는 대신 n명이 나눠 들고, 중간중간 서로 짐을 바꿔 드는 것과 비슷합니다.",
+          "짐 하나를 한 사람이 나르는 대신 n명이 나눠 들고, 중간중간 서로 짐을 바꿔 드는 것과 비슷하다.",
         workedExample:
-          "Hidden 4096, sequence 2048, bf16에서 stream 하나는 16 MiB이고 n=4면 층마다 64 MiB를 듭니다.",
+          "Hidden 4096, sequence 2048, bf16에서 stream 하나는 16 MiB이고 n=4면 층마다 64 MiB가 든다.",
         boundary:
-          "n=1이면 세 행렬이 모두 스칼라 1이 되어 표준 residual connection과 완전히 같아집니다.",
+          "n=1이면 세 행렬이 모두 스칼라 1이 되어 표준 residual connection과 완전히 같아진다.",
       },
       {
         id: "residual-mixing",
         sectionId: "mixing",
         intuition:
-          "n명이 각자 들고 있던 짐 중 일부를 정해진 비율로 옆 사람과 맞바꾸는 단계입니다.",
+          "n명이 각자 들고 있던 짐 중 일부를 정해진 비율로 옆 사람과 맞바꾸는 단계다.",
         workedExample:
-          "n=2 toy에서 Ar=[[0.9,0.1],[0.1,0.9]]는 두 stream의 90%는 자기 것을, 10%는 상대 것을 섞습니다.",
+          "n=2 toy에서 Ar=[[0.9,0.1],[0.1,0.9]]는 두 stream의 90%는 자기 것을, 10%는 상대 것을 섞는다.",
         boundary:
-          "이 단계는 층 T를 거치지 않아, T의 표현력과 무관하게 stream 사이 정보 교환만 담당합니다.",
+          "이 단계는 층 T를 거치지 않아, T의 표현력과 무관하게 stream 사이 정보 교환만 담당한다.",
       },
       {
         id: "doubly-stochastic-residual-mixing",
         sectionId: "stability",
         intuition:
-          "여러 사람이 짐을 나눠 들었다 다시 모아도 전체 무게가 늘거나 줄지 않는 것을 보장하는 규칙입니다.",
+          "여러 사람이 짐을 나눠 들었다 다시 모아도 전체 무게가 늘거나 줄지 않는 것을 보장하는 규칙이다.",
         workedExample:
-          "[[0.9,0.1],[0.1,0.9]]를 32번 곱해도 Frobenius norm이 1.0000으로 남습니다.",
+          "[[0.9,0.1],[0.1,0.9]]를 32번 곱해도 Frobenius norm이 1.0000으로 남는다.",
         boundary:
-          "이 규칙은 norm이 커지지 않는다는 것만 보장하고, 표현력이나 loss 수렴을 자동으로 보장하지 않습니다.",
+          "이 규칙은 norm이 커지지 않는다는 것만 보장하고, 표현력이나 loss 수렴을 자동으로 보장하지 않는다.",
       },
       {
         id: "manifold-constrained-hyper-connections",
         sectionId: "stability",
         intuition:
-          "저울을 볼 때마다 양쪽이 똑같아지도록 조금씩 다시 맞추는 과정을 반복해 완벽한 평형을 만드는 것과 같습니다.",
+          "저울을 볼 때마다 양쪽이 똑같아지도록 조금씩 다시 맞추는 과정을 반복해 완벽한 평형을 만드는 것과 같다.",
         workedExample:
-          "학습된 행렬을 지수화한 뒤 행·열 정규화를 20회 반복하면 doubly-stochastic 행렬로 수렴합니다.",
+          "학습된 행렬을 지수화한 뒤 행·열 정규화를 20회 반복하면 doubly-stochastic 행렬로 수렴한다.",
         boundary:
-          "27B 모델에서 n=4 구현 기준 추가 학습 비용이 6.7%로 보고되어 공짜로 얻는 안정성은 아닙니다.",
+          "27B 모델에서 n=4 구현 기준 추가 학습 비용이 6.7%로 보고되어 공짜로 얻는 안정성은 아니다.",
       },
       {
         id: "deep-network-signal-propagation",
         sectionId: "boundary",
         intuition:
-          "긴 줄로 이어진 사람들에게 말을 전달할 때, 각 사람을 거치며 목소리가 커지는지 작아지는지를 보는 것과 같습니다.",
+          "긴 줄로 이어진 사람들에게 말을 전달할 때, 각 사람을 거치며 목소리가 커지는지 작아지는지를 보는 것과 같다.",
         workedExample:
-          "Post-LN은 마지막 층 gradient가 O(d√ln d)로 깊이와 무관하게 크고, Pre-LN은 O(d√(ln d/L))로 깊을수록 작아집니다.",
+          "Post-LN은 마지막 층 gradient가 O(d√ln d)로 깊이와 무관하게 크고, Pre-LN은 O(d√(ln d/L))로 깊을수록 작아진다.",
         boundary:
-          "이 개념 자체는 진단 틀일 뿐이며, 특정 구조가 이 문제를 어떻게 푸는지는 별도로 확인해야 합니다.",
+          "이 개념 자체는 진단 틀일 뿐이며, 특정 구조가 이 문제를 어떻게 푸는지는 별도로 확인해야 한다.",
       },
       {
         id: "activation-explosion",
         sectionId: "stability",
         intuition:
-          "말이 한 사람 한 사람을 거칠 때마다 조금씩 더 커지면, 줄 끝에서는 처음과 전혀 다른 크기가 되는 것과 같습니다.",
+          "말이 한 사람 한 사람을 거칠 때마다 조금씩 더 커지면, 줄 끝에서는 처음과 전혀 다른 크기가 되는 것과 같다.",
         workedExample:
-          "2-stream toy에서 [[1.2,0.1],[0.1,0.9]]를 32번 곱하면 Frobenius norm이 758.75까지 커집니다.",
+          "2-stream toy에서 [[1.2,0.1],[0.1,0.9]]를 32번 곱하면 Frobenius norm이 758.75까지 커진다.",
         boundary:
-          "실제 27B 모델 실험에서 저자들이 관측한 증폭은 이 toy보다 큰 최대 3000배이며, 규모·구조에 따라 다릅니다.",
+          "실제 27B 모델 실험에서 저자들이 관측한 증폭은 이 toy보다 큰 최대 3000배이며, 규모·구조에 따라 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "00 배경",
         relation:
-          "단일 residual stream의 신호 전달과 Pre-LN의 gradient 배경을 정리합니다.",
+          "단일 residual stream의 신호 전달과 Pre-LN의 gradient 배경을 정리한다.",
         concepts: ["deep-network-signal-propagation"],
       },
       {
         label: "01 구조",
         relation:
-          "Residual stream을 n개로 늘리고 read·write·mix로 재구성합니다.",
+          "Residual stream을 n개로 늘리고 read·write·mix로 재구성한다.",
         concepts: ["hyper-connections", "residual-mixing"],
       },
       {
         label: "02 실패",
-        relation: "제약 없는 mixing이 층을 쌓을수록 신호를 폭발시킵니다.",
+        relation: "제약 없는 mixing이 층을 쌓을수록 신호를 폭발시킨다.",
         concepts: ["activation-explosion"],
       },
       {
         label: "03 안정화",
-        relation: "Doubly-stochastic 투영으로 norm을 보존합니다.",
+        relation: "Doubly-stochastic 투영으로 norm을 보존한다.",
         concepts: [
           "doubly-stochastic-residual-mixing",
           "manifold-constrained-hyper-connections",
@@ -185369,7 +185369,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hidden 2048, sequence 4096, bf16, 확장률 n=4에서 hyper hidden matrix의 메모리를 계산하세요.",
+          "Hidden 2048, sequence 4096, bf16, 확장률 n=4에서 hyper hidden matrix의 메모리는 얼마인가?",
         answerChecklist: ["stream 1개 16 MiB", "4096×2048×2B", "n=4면 64 MiB"],
         requiredConcepts: ["hyper-connections"],
         sectionId: "streams",
@@ -185377,7 +185377,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n=1일 때 hyper-connection의 Am, Ar, B가 각각 무엇이 되는지 설명하세요.",
+          "n=1일 때 hyper-connection의 Am, Ar, B는 각각 무엇이 되는가?",
         answerChecklist: [
           "모두 스칼라 1",
           "표준 residual과 동일",
@@ -185389,7 +185389,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Residual mixing 단계가 read·write 단계와 다른 점을 설명하세요.",
+          "Residual mixing 단계가 read·write 단계와 다른 점은 무엇인가?",
         answerChecklist: [
           "층 T를 거치지 않음",
           "stream끼리 직접 섞음",
@@ -185401,7 +185401,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "행·열 합이 모두 1인 2×2 행렬을 하나 만들고 그 행렬의 spectral norm이 1을 넘지 않는 이유를 설명하세요.",
+          "행·열 합이 모두 1인 2×2 행렬을 하나 만들었을 때, 그 행렬의 spectral norm이 1을 넘지 않는 이유는 무엇인가?",
         answerChecklist: [
           "예: [[0.7,0.3],[0.3,0.7]]",
           "고유값 1과 그 이하",
@@ -185413,7 +185413,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sinkhorn-Knopp이 학습된 행렬을 doubly-stochastic 행렬로 만드는 두 단계를 순서대로 설명하세요.",
+          "Sinkhorn-Knopp이 학습된 행렬을 doubly-stochastic 행렬로 만드는 두 단계는 무엇이고 순서는 어떻게 되는가?",
         answerChecklist: [
           "지수화로 양수화",
           "행·열 번갈아 정규화",
@@ -185425,7 +185425,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Post-LN과 Pre-LN의 마지막 층 gradient 크기가 깊이 L에 따라 어떻게 다른지 설명하세요.",
+          "Post-LN과 Pre-LN의 마지막 층 gradient 크기는 깊이 L에 따라 어떻게 다른가?",
         answerChecklist: [
           "Post-LN O(d√ln d)",
           "Pre-LN O(d√(ln d/L))",
@@ -185437,7 +185437,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "[[1.2,0.1],[0.1,0.9]]를 8층, 32층 반복했을 때 Frobenius norm이 어떻게 커지는지 설명하고 원인을 지목하세요.",
+          "[[1.2,0.1],[0.1,0.9]]를 8층, 32층 반복했을 때 Frobenius norm은 어떻게 커지며 그 원인은 무엇인가?",
         answerChecklist: ["8층 5.26", "32층 758.75", "지배 고유값 1보다 큼"],
         requiredConcepts: ["activation-explosion"],
         sectionId: "stability",
@@ -185445,7 +185445,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "mHC가 HC보다도 27B 벤치마크에서 더 나은 이유를 안정성과 학습률의 관계로 설명하세요.",
+          "mHC가 HC보다도 27B 벤치마크에서 더 나은 이유는 안정성과 학습률의 관계로 어떻게 설명되는가?",
         answerChecklist: ["안정성 확보", "더 큰 학습률 가능", "48.9→51.0"],
         requiredConcepts: ["manifold-constrained-hyper-connections"],
         sectionId: "stability",
@@ -185453,7 +185453,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Doubly-stochastic 제약이 보장하는 것과 보장하지 않는 것을 구분하세요.",
+          "Doubly-stochastic 제약이 보장하는 것과 보장하지 않는 것은 각각 무엇인가?",
         answerChecklist: [
           "norm 비확대 보장",
           "loss 수렴 미보장",
@@ -185465,7 +185465,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hyper-connection의 메모리 비용과 mHC의 연산 비용을 구분해서 설명하세요.",
+          "Hyper-connection의 메모리 비용과 mHC의 연산 비용은 어떻게 구분되는가?",
         answerChecklist: [
           "n배 활성값 메모리",
           "Sinkhorn 반복 연산 비용",
@@ -185485,13 +185485,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "단일 residual stream이 깊은 network에서 신호를 나눠 옮길 여지 없이 층마다 같은 통로 하나만 쓰는 문제",
         contribution:
-          "Residual stream을 n개로 늘리고 read(Am)·write(B)·mix(Ar) 세 행렬로 재구성하는 hyper-connection과 입력 의존적인 dynamic 변형(DHC)을 제시합니다.",
+          "Residual stream을 n개로 늘리고 read(Am)·write(B)·mix(Ar) 세 행렬로 재구성하는 hyper-connection과 입력 의존적인 dynamic 변형(DHC)을 제시한다.",
         assumptions:
-          "OLMo·OLMoE 계열 1B~7B 모델, 500B token 학습, 확장률 n=1,2,4,8 비교를 전제로 합니다.",
+          "OLMo·OLMoE 계열 1B~7B 모델, 500B token 학습, 확장률 n=1,2,4,8 비교를 전제로 한다.",
         evidenceScope:
-          "OLMoE-1B-7B에서 baseline 대비 1.8배 빠른 수렴과 OLMo-1B에서 validation loss 0.034 감소는 저자 자기보고입니다.",
+          "OLMoE-1B-7B에서 baseline 대비 1.8배 빠른 수렴과 OLMo-1B에서 validation loss 0.034 감소는 저자 자기보고다.",
         notClaim:
-          "제약 없는 mixing 행렬의 안정성까지 보장한다는 뜻은 아니며, 이 한계는 후속 mHC 논문이 다룹니다.",
+          "제약 없는 mixing 행렬의 안정성까지 보장한다는 뜻은 아니며, 이 한계는 후속 mHC 논문이 다룬다.",
         sectionId: "paper-hyper-connections",
       },
       {
@@ -185500,13 +185500,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "제약 없는 hyper-connection의 residual mixing 행렬이 층을 거듭 곱하며 identity mapping에서 벗어나 신호가 폭발·소멸하는 문제",
         contribution:
-          "Sinkhorn-Knopp으로 mixing 행렬을 doubly-stochastic 행렬(Birkhoff polytope)에 투영해 norm 보존을 복원하고, 효율적인 구현을 함께 제시합니다.",
+          "Sinkhorn-Knopp으로 mixing 행렬을 doubly-stochastic 행렬(Birkhoff polytope)에 투영해 norm 보존을 복원하고, 효율적인 구현을 함께 제시한다.",
         assumptions:
-          "DeepSeek-V3 계열 3B·9B·27B 모델, Sinkhorn 반복 t_max=20을 전제로 합니다.",
+          "DeepSeek-V3 계열 3B·9B·27B 모델, Sinkhorn 반복 t_max=20을 전제로 한다.",
         evidenceScope:
-          "Amax Gain Magnitude 최대 3000배 관측, 12k step 근처 loss 급등, 27B 벤치마크 baseline 43.8→mHC 51.0은 저자 자기보고입니다.",
+          "Amax Gain Magnitude 최대 3000배 관측, 12k step 근처 loss 급등, 27B 벤치마크 baseline 43.8→mHC 51.0은 저자 자기보고다.",
         notClaim:
-          "Doubly-stochastic 제약이 loss 수렴이나 모든 depth의 안정성을 자동으로 보장한다는 뜻은 아닙니다.",
+          "Doubly-stochastic 제약이 loss 수렴이나 모든 depth의 안정성을 자동으로 보장한다는 뜻은 아니다.",
         sectionId: "paper-mhc",
       },
       {
@@ -185515,13 +185515,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Post-LN Transformer가 학습률 warm-up 없이는 학습이 불안정한 이유가 이론적으로 밝혀지지 않은 문제",
         contribution:
-          "Mean-field 이론으로 Post-LN·Pre-LN의 초기화 시점 gradient 크기를 깊이 L의 함수로 증명하고, Pre-LN에서 warm-up을 제거할 수 있음을 보입니다.",
+          "Mean-field 이론으로 Post-LN·Pre-LN의 초기화 시점 gradient 크기를 깊이 L의 함수로 증명하고, Pre-LN에서 warm-up을 제거할 수 있음을 보인다.",
         assumptions:
-          "표준 Transformer encoder-decoder, IWSLT14·WMT14 번역 실험을 전제로 합니다.",
+          "표준 Transformer encoder-decoder, IWSLT14·WMT14 번역 실험을 전제로 한다.",
         evidenceScope:
-          "Post-LN이 warm-up 없이 BLEU 8.45에 그치고 warm-up 사용 시 약 34에 이른다는 결과는 저자 자기보고입니다.",
+          "Post-LN이 warm-up 없이 BLEU 8.45에 그치고 warm-up 사용 시 약 34에 이른다는 결과는 저자 자기보고다.",
         notClaim:
-          "Pre-LN이 항상 Post-LN보다 최종 성능이 좋다는 뜻은 아니며, 이 논문은 학습 안정성과 warm-up 필요성만 다룹니다.",
+          "Pre-LN이 항상 Post-LN보다 최종 성능이 좋다는 뜻은 아니며, 이 논문은 학습 안정성과 warm-up 필요성만 다룬다.",
         sectionId: "paper-pre-ln",
       },
       {
@@ -185530,13 +185530,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Shortcut과 post-add activation이 information·gradient propagation에 미치는 영향을 분리하는 문제",
         contribution:
-          "Shortcut과 post-add mapping이 항등일 때만 신호가 어떤 깊이에서도 그대로 전파된다는 것을 대수적으로 보입니다.",
+          "Shortcut과 post-add mapping이 항등일 때만 신호가 어떤 깊이에서도 그대로 전파된다는 것을 대수적으로 보인다.",
         assumptions:
-          "Identity shortcut과 특정 residual unit·CIFAR/ImageNet 학습 조건을 전제로 합니다.",
+          "Identity shortcut과 특정 residual unit·CIFAR/ImageNet 학습 조건을 전제로 한다.",
         evidenceScope:
-          "110/1001-layer 등 실험 범위에서 shortcut에 scaling·gating을 섞으면 깊을수록 학습이 나빠진다는 것은 저자 자기보고입니다.",
+          "110/1001-layer 등 실험 범위에서 shortcut에 scaling·gating을 섞으면 깊을수록 학습이 나빠진다는 것은 저자 자기보고다.",
         notClaim:
-          "이 원칙이 residual stream을 여러 개로 늘린 hyper-connection에도 그대로 적용된다고 원 논문이 주장하지는 않습니다.",
+          "이 원칙이 residual stream을 여러 개로 늘린 hyper-connection에도 그대로 적용된다고 원 논문이 주장하지는 않는다.",
         sectionId: "paper-resnet-identity",
       },
     ],
@@ -196537,23 +196537,23 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/training-memory-budget": {
     recursiveTeaching: true,
     entryNote:
-      "매개변수 1,000개와 작은 2×4×8 활성값을 직접 세는 데서 시작하므로 Adam이나 자동 미분을 미리 자세히 알 필요는 없습니다.",
+      "매개변수 1,000개와 2×4×8 모양의 작은 활성값부터 직접 세어 보자. Adam이나 자동 미분을 미리 자세히 알 필요는 없다.",
     coreIdea:
-      "학습 메모리는 모델 파일 한 벌이 아니라 매개변수마다 붙는 가중치·기울기·Adam 상태와 입력 크기에 따라 생기는 활성값의 합입니다. 이 글의 혼합 정밀도 Adam 구성은 매개변수 1,000개에 16,000바이트를 쓰며, 활성값 체크포인팅은 이 모델 상태를 그대로 둔 채 중간 활성값만 저장 대신 재계산으로 바꿉니다.",
+      "학습할 때는 매개변수마다 가중치와 기울기, Adam 상태를 보관한다. 여기서 가정한 혼합 정밀도 Adam 구성에서는 매개변수 1,000개에 16,000바이트가 든다. 여기에 입력 크기에 따라 달라지는 활성값이 더해진다. 활성값 체크포인팅을 쓰면 모델 상태는 그대로 두고 중간 활성값만 저장하는 대신 다시 계산한다.",
     assumedKnowledge: [
       {
         id: "raw-gradient-moments",
-        role: "Adam의 m·v가 최근 기울기와 제곱 기울기를 기억하는 장부라는 설명으로 이어집니다.",
+        role: "Adam은 최근 기울기의 이동평균을 m에, 기울기를 제곱한 값의 이동평균을 v에 기록한다.",
       },
       {
         id: "autodiff-save-recompute-boundary",
-        role: "역방향 계산이 필요한 중간값을 저장할지 다시 계산할지 고르는 출발점입니다.",
+        role: "역방향 계산에 필요한 중간값을 저장해 둘지 나중에 다시 계산할지 결정한다.",
       },
     ],
     introducedHere: [
       {
         id: "training-memory-budget-and-checkpointing",
-        role: "모델 상태와 활성값을 서로 다른 축으로 계산하고, 분할·체크포인팅·내리기가 어느 장부를 줄이는지 판단합니다.",
+        role: "모델 상태와 활성값에 드는 메모리를 따로 센다. 그래야 여러 장치에 나누거나 체크포인팅을 쓰거나 다른 장치로 값을 내릴 때 어느 쪽이 줄어드는지 알 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -196561,36 +196561,36 @@ export const ARTICLE_LEARNING: Readonly<
         id: "training-memory-budget-and-checkpointing",
         sectionId: "tiny-ledger",
         intuition:
-          "매개변수마다 현재 값과 수정 장부가 붙고, 순방향 계산이 지나간 자리에는 역방향 계산이 다시 쓸 중간 메모가 남습니다.",
+          "매개변수마다 현재 값과 그 값을 고칠 때 쓸 기록이 있다. 순방향 계산을 마친 뒤에도 역방향 계산에서 다시 쓸 중간값은 남겨 둔다.",
         workedExample:
-          "매개변수 1,000개에 2B 가중치·2B 기울기·4B master weight·4B m·4B v를 두면 16,000B입니다. B=2·S=4·H=8인 BF16 층 출력은 128B이고, 아홉 층을 모두 저장하면 1,152B입니다.",
+          "매개변수 하나에 가중치 2B, 기울기 2B, 정밀한 원본(master weight) 4B, m 4B, v 4B를 둔다. 매개변수 1,000개면 총 16,000B다. B=2, S=4, H=8일 때 BF16 층 출력은 하나에 128B다. 아홉 층의 출력을 모두 저장하면 1,152B가 든다.",
         boundary:
-          "16B/parameter는 이 글에서 고정한 혼합 정밀도 Adam 구성의 값입니다. 실제 구현의 자료형, 저장 텐서, 통신 버퍼, 임시 작업 공간, 메모리 조각에 따라 최고 사용량은 달라집니다.",
+          "16B/parameter는 여기서 가정한 혼합 정밀도 Adam 구성에만 적용된다. 실제 최고 사용량은 어떤 텐서를 무슨 자료형으로 저장하는지에 따라 달라진다. 통신 버퍼와 임시 작업 공간, 메모리 조각도 영향을 준다.",
         causalTrace: {
           answer:
-            "학습 메모리는 매개변수 장부와 입력 크기에 따라 생기는 활성값 장부를 함께 보관하는 공간입니다.",
+            "학습 중에는 매개변수별로 보관하는 값과 입력 크기에 따라 달라지는 활성값을 함께 메모리에 담는다.",
           followUpQuestion:
-            "2,000B짜리 BF16 모델이 왜 학습에서는 16,000B 모델 상태가 되고, 그 위에 활성값이 더 필요할까요?",
+            "2,000B짜리 BF16 모델을 학습할 때 모델 상태만 16,000B를 차지하는 이유는 무엇일까? 활성값을 담을 공간은 왜 따로 필요할까?",
           bottleneck:
-            "역방향 계산과 Adam 갱신은 현재 가중치 외에도 기울기·정밀한 원본·두 이동평균이 필요하고, 각 층의 기울기는 순방향 중간값을 다시 사용합니다.",
+            "역방향 계산을 거쳐 Adam으로 갱신하려면 현재 가중치에 더해 기울기와 정밀한 가중치 원본, 두 이동평균이 필요하다. 각 층의 기울기를 구할 때는 순방향 계산의 중간값도 다시 쓴다.",
           mechanism:
-            "1,000개 자리의 다섯 장부를 한 줄씩 더하고, 2×4×8 활성값을 층별로 센 뒤, 세 층마다 기준점만 남겨 나머지를 역방향 직전에 다시 계산합니다.",
+            "매개변수 1,000개에 딸린 다섯 항목의 크기를 더하고 층마다 2×4×8 모양의 활성값을 센다. 세 층마다 기준점만 남겨 두면 나머지 값은 그 구간의 역방향 계산 직전에 다시 구해야 한다.",
           remainingCost:
-            "체크포인팅은 모델 상태를 줄이지 않고 계산을 늘립니다. ZeRO 분할은 통신을 늘리며, CPU·NVMe 내리기는 전송 시간을 늘립니다.",
+            "활성값 체크포인팅을 써도 모델 상태는 줄지 않고 계산은 늘어난다. ZeRO는 분할 방식에 따라 통신량이 늘 수 있고, CPU나 NVMe로 값을 내리면 전송 시간이 더 든다.",
           decisionRule:
-            "배치·문장 길이에 따라 커지는지, 입력을 줄여도 큰지, GPU마다 같은 장부가 반복되는지 측정해 활성값·모델 상태·복제 중 어느 항을 줄일지 고릅니다.",
+            "배치나 문장 길이를 늘릴 때 사용량이 뛰면 활성값을, 입력을 줄여도 여전히 크면 모델 상태를 살핀다. GPU마다 같은 값이 있는지도 측정해 중복 저장을 줄일지 결정한다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "한 문장 답",
-        relation: "모델 파일과 학습 중 장부를 구분합니다.",
+        relation: "모델 파일에 담긴 값과 학습 중에 추가로 보관할 값을 구분한다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
       {
         label: "1,000개 장부",
-        relation: "다섯 줄을 더해 16,000B를 만듭니다.",
+        relation: "모델 상태를 이루는 다섯 항목을 더하면 16,000B다.",
         concepts: [
           "training-memory-budget-and-checkpointing",
           "raw-gradient-moments",
@@ -196598,12 +196598,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "활성값 모양",
-        relation: "2×4×8×2B로 층 출력 128B를 계산합니다.",
+        relation: "한 층의 출력 크기는 2×4×8×2B로 계산해 128B를 얻는다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
       {
         label: "저장과 재계산",
-        relation: "아홉 층을 세 기준점과 현재 재계산 구간으로 바꿉니다.",
+        relation: "아홉 층의 출력을 모두 저장하는 대신 기준점 세 개와 지금 다시 계산하는 구간의 값만 보관한다.",
         concepts: [
           "training-memory-budget-and-checkpointing",
           "autodiff-save-recompute-boundary",
@@ -196611,23 +196611,23 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "규모 확대",
-        relation: "같은 16B 묶음을 75억 매개변수로 확대합니다.",
+        relation: "매개변수 하나에 16B가 들 때 매개변수 75억 개에 필요한 공간을 구한다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
       {
         label: "분할",
-        relation: "ZeRO 1·2·3단계가 어느 상태를 나누는지 비교합니다.",
+        relation: "ZeRO 1·2·3단계에서 각각 어떤 상태를 나눠 보관하는지 비교한다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
       {
         label: "실제 코드",
         relation:
-          "PyTorch가 구간 입력을 남기고 함수를 다시 부르는 지점을 확인합니다.",
+          "PyTorch 코드에서 구간 입력을 남기는 곳과 함수를 다시 부르는 곳을 확인한다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
       {
         label: "선택 기준",
-        relation: "측정된 병목 장부에 맞는 절약 기법을 고릅니다.",
+        relation: "실제로 어떤 항목이 메모리를 많이 차지하는지 측정한 뒤 그 항목을 줄일 방법을 고른다.",
         concepts: ["training-memory-budget-and-checkpointing"],
       },
     ],
@@ -196635,12 +196635,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "매개변수 1,000개의 혼합 정밀도 Adam 장부 16,000B를 다섯 줄로 나누어 계산할 수 있을까요?",
+          "매개변수 1,000개를 혼합 정밀도 Adam으로 학습할 때 모델 상태 16,000B는 어떤 다섯 항목을 더한 값일까?",
         answerChecklist: [
-          "가중치와 기울기가 각각 2,000B라고 계산한다.",
-          "master weight·m·v가 각각 4,000B라고 계산한다.",
-          "다섯 항을 더해 16,000B를 얻는다.",
-          "이 구성이 모든 구현의 상수는 아니라고 제한한다.",
+          "가중치와 기울기가 각각 2,000B를 차지한다.",
+          "정밀한 가중치 원본(master weight)과 두 이동평균 m, v는 각각 4,000B다.",
+          "다섯 항목을 더하면 총 16,000B다.",
+          "다른 구현에서도 항상 이만큼 메모리가 든다고 볼 수는 없다.",
         ],
         requiredConcepts: [
           "training-memory-budget-and-checkpointing",
@@ -196651,11 +196651,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자료 2개·토큰 4개·폭 8인 BF16 층 출력 하나가 128B인 이유를 단위와 함께 설명할 수 있을까요?",
+          "자료 2개에 토큰이 각각 4개씩 있고 은닉 폭이 8이라면 BF16 층 출력 하나가 왜 128B일까? 각 계산의 단위는 무엇일까?",
         answerChecklist: [
-          "2×4=8개 토큰을 센다.",
-          "8×8=64개 값을 센다.",
-          "64×2B=128B로 바꾼다.",
+          "토큰은 모두 2×4=8개다.",
+          "한 층의 출력에 담긴 숫자는 8×8=64개다.",
+          "각 숫자가 차지하는 공간을 곱하면 64×2B=128B다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "activation-shape",
@@ -196663,11 +196663,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "배치를 2에서 4로 늘릴 때 모델 상태와 활성값 중 어느 항이 바뀌는지 설명할 수 있을까요?",
+          "배치 크기를 2에서 4로 늘리면 모델 상태와 활성값 중 어느 쪽의 메모리 사용량이 달라질까?",
         answerChecklist: [
-          "매개변수 수가 같아 모델 상태 16,000B는 그대로라고 말한다.",
-          "활성값의 B가 두 배라 층당 256B라고 계산한다.",
-          "아홉 층 저장량도 2,304B로 두 배라고 계산한다.",
+          "매개변수 수가 같으므로 모델 상태는 16,000B 그대로다.",
+          "배치 크기 B가 두 배가 되므로 활성값은 층당 256B를 차지한다.",
+          "아홉 층의 출력을 모두 저장하는 데 드는 메모리도 두 배인 2,304B로 늘어난다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "activation-shape",
@@ -196675,12 +196675,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "아홉 층을 간격 3으로 체크포인팅할 때 무엇을 저장하고 언제 무엇을 다시 계산할까요?",
+          "아홉 층에서 체크포인트 간격을 3으로 잡으면 무엇을 저장하고 어떤 값을 언제 다시 계산할까?",
         answerChecklist: [
-          "x0·x3·x6을 기준점으로 남긴다.",
-          "중간 활성값은 순방향 뒤에 버린다.",
-          "역방향 직전에 현재 세 층 구간을 다시 실행한다.",
-          "구간 기울기를 구한 뒤 복원값을 버린다.",
+          "x0, x3, x6을 기준점으로 남긴다.",
+          "순방향 계산이 끝나면 기준점 사이의 중간 활성값은 버린다.",
+          "각 구간의 역방향 계산 직전에 그 구간의 세 층을 다시 실행한다.",
+          "그 구간의 기울기를 구한 뒤에는 복원한 값을 버린다.",
         ],
         requiredConcepts: [
           "training-memory-budget-and-checkpointing",
@@ -196691,12 +196691,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "n/k+k가 k≈√n에서 균형을 이루는 이유를 아홉 층 사례로 설명할 수 있을까요?",
+          "저장 칸 수를 n/k+k로 잡을 때 왜 k≈√n에서 두 항이 균형을 이룰까? 아홉 층에서는 각각 몇 칸일까?",
         answerChecklist: [
-          "n/k는 계속 보관할 기준점 수라고 설명한다.",
-          "k는 현재 복원 구간의 값 수라고 설명한다.",
-          "9/3+3=6 슬롯을 계산한다.",
-          "같은 크기의 연쇄 층이라는 가정을 밝힌다.",
+          "n/k는 계속 보관할 기준점 수다.",
+          "k는 지금 구간을 다시 계산하면서 한꺼번에 복원할 값의 수다.",
+          "기준점과 복원할 값을 합치면 9/3+3=6칸이다.",
+          "출력 크기가 같은 층들이 차례로 이어진 구조를 가정한다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "checkpointing",
@@ -196704,11 +196704,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "활성값 체크포인팅을 적용해도 매개변수 장부 16,000B가 그대로인 이유를 설명할 수 있을까요?",
+          "활성값 체크포인팅을 써도 매개변수에 딸린 모델 상태가 여전히 16,000B를 차지하는 이유는 무엇일까?",
         answerChecklist: [
-          "체크포인팅의 대상은 순방향 중간 활성값이라고 말한다.",
-          "가중치·기울기·master weight·m·v는 갱신에 계속 필요하다고 설명한다.",
-          "모델 상태를 줄이려면 분할이나 다른 자료형 같은 별도 방법이 필요하다고 말한다.",
+          "체크포인팅으로 저장 공간을 아끼는 대상은 순방향 계산에서 나온 중간 활성값이다.",
+          "가중치를 갱신하려면 계산용 가중치와 기울기, 정밀한 원본(master weight), 두 이동평균 m과 v가 여전히 필요하다.",
+          "모델 상태를 줄이려면 여러 장치에 나눠 담거나 자료형을 바꾸는 등 별도 방법을 써야 한다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "checkpointing",
@@ -196716,12 +196716,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "75억 매개변수의 120GB를 십진 단위로 계산하고 이 숫자에 빠진 항목을 말할 수 있을까요?",
+          "매개변수 75억 개의 모델 상태는 십진 단위로 어떻게 계산해야 120GB가 나올까? 이 수치에 빠진 항목은 무엇일까?",
         answerChecklist: [
-          "16B×7.5×10^9를 계산한다.",
-          "120×10^9B=120GB라고 적는다.",
-          "약 111.76GiB와 단위를 구분한다.",
-          "활성값·작업 공간·통신 버퍼가 빠졌다고 말한다.",
+          "매개변수 수에 하나당 필요한 크기를 곱하면 16B×7.5×10^9이다.",
+          "십진 단위로 환산하면 120×10^9B=120GB다.",
+          "같은 크기를 이진 단위로 나타내면 약 111.76GiB다.",
+          "활성값과 임시 작업 공간, 통신 버퍼는 이 합계에 포함하지 않았다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "scale-out",
@@ -196729,12 +196729,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GPU 네 장에서 ZeRO 1·2·3단계의 GPU당 모델 상태를 1,000개 사례로 비교할 수 있을까요?",
+          "매개변수 1,000개의 모델 상태를 GPU 네 장에 고르게 나누면 ZeRO 1·2·3단계에서 GPU 한 장당 몇 바이트가 필요할까?",
         answerChecklist: [
-          "1단계는 Adam 상태만 나눠 7,000B라고 계산한다.",
-          "2단계는 기울기도 나눠 5,500B라고 계산한다.",
-          "3단계는 가중치까지 나눠 4,000B라고 계산한다.",
-          "통신 버퍼와 순간 모으기 공간이 빠졌다고 제한한다.",
+          "1단계에서는 Adam 상태만 나눠 GPU 한 장에 7,000B가 든다.",
+          "2단계에서는 기울기도 나누므로 한 장에 5,500B가 든다.",
+          "3단계에서는 가중치까지 나눠 한 장에 4,000B만 남는다.",
+          "통신 버퍼와 여러 장치의 값을 한꺼번에 모을 때 잠시 필요한 공간은 세지 않았다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "scale-out",
@@ -196742,12 +196742,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실행 메모리가 계산식보다 클 때 어떤 빠진 항목을 어떤 순서로 확인할까요?",
+          "실행 중 메모리 사용량이 계산보다 크다면 빠진 항목을 어떤 순서로 확인할까?",
         answerChecklist: [
-          "실제 텐서 자료형과 옵티마이저 상태를 확인한다.",
-          "저장된 활성값과 체크포인트 경계를 확인한다.",
-          "임시 작업 공간과 통신 버퍼를 확인한다.",
-          "할당자 예약량과 메모리 조각을 실제 시점별로 측정한다.",
+          "먼저 실제로 저장하는 텐서의 자료형과 옵티마이저 상태를 확인한다.",
+          "어떤 활성값을 저장했고 어디에 체크포인트를 뒀는지 살핀다.",
+          "임시 작업 공간과 통신 버퍼가 차지하는 크기도 확인한다.",
+          "실행 시점별로 메모리 할당자가 예약한 용량과 조각난 메모리의 크기를 측정한다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "decision",
@@ -196755,12 +196755,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PyTorch checkpoint_sequential의 세 구간이 교육용 3+3 슬롯 모형과 정확히 같지 않은 이유를 소스 동작으로 설명할 수 있을까요?",
+          "PyTorch의 checkpoint_sequential로 세 구간을 나누면 3+3 슬롯 모형과 왜 차이가 날까? 코드에서는 각 구간을 어떻게 처리할까?",
         answerChecklist: [
-          "마지막 구간은 checkpoint로 감싸지 않는다고 설명한다.",
-          "앞 구간은 구간 입력을 남기고 내부 활성값을 재계산한다고 설명한다.",
-          "실제 연산이 저장하는 텐서와 임시 공간이 층 출력 하나 모형보다 많다고 말한다.",
-          "최고 메모리는 실행 중에 따로 측정해야 한다고 결론 내린다.",
+          "마지막 구간은 checkpoint로 감싸지 않는다.",
+          "앞 구간들은 입력을 남겨 두고 역방향 계산 때 내부 활성값을 다시 구한다.",
+          "실제 연산은 층 출력 하나만 세는 모형보다 더 많은 텐서를 저장하고 임시 공간도 쓴다.",
+          "최고 메모리 사용량은 실행 중에 따로 측정해야 한다.",
         ],
         requiredConcepts: ["training-memory-budget-and-checkpointing"],
         sectionId: "real-code",
@@ -196772,43 +196772,43 @@ export const ARTICLE_LEARNING: Readonly<
           "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
         href: "https://arxiv.org/abs/1910.02054",
         problem:
-          "자료 병렬 작업자마다 가중치·기울기·옵티마이저 상태가 중복되는 문제",
+          "자료 병렬로 학습하면 작업자마다 같은 가중치와 기울기, 옵티마이저 상태를 중복해서 보관한다.",
         contribution:
-          "혼합 정밀도 모델 상태를 (2+2+K)Ψ로 정리하고 세 종류 상태를 단계별로 분할",
+          "저자들은 혼합 정밀도 모델 상태의 크기를 (2+2+K)Ψ로 나타내고 세 종류의 상태를 단계별로 나눠 보관하는 방법을 제시했다.",
         assumptions:
-          "논문의 FP16 가중치·기울기와 FP32 master weight·Adam 상태 구성",
+          "논문은 가중치와 기울기에 FP16을, 정밀한 가중치 원본(master weight)과 Adam 상태에 FP32를 쓴다.",
         evidenceScope:
-          "논문 Figure 1의 75억 매개변수·K=12 예시와 ZeRO-DP 분할 방식",
+          "논문 Figure 1에서 매개변수 75억 개와 K=12를 가정한 예시, 그리고 ZeRO-DP로 상태를 나누는 방식이 근거다.",
         notClaim:
-          "모든 옵티마이저·정밀도·프레임워크가 16B/parameter를 쓴다는 뜻은 아님",
+          "옵티마이저나 정밀도, 프레임워크가 달라도 언제나 16B/parameter가 든다고 볼 수는 없다.",
         sectionId: "paper-zero",
       },
       {
         title: "Training Deep Nets with Sublinear Memory Cost",
         href: "https://arxiv.org/abs/1604.06174",
         problem:
-          "깊이에 따라 늘어나는 활성값 저장량 때문에 더 깊은 신경망을 학습하기 어려운 문제",
+          "층이 깊어질수록 저장할 활성값이 늘어나 더 깊은 신경망을 학습하기 어려워진다.",
         contribution:
-          "중간 활성값을 다시 계산해 연쇄 신경망을 O(√n) 메모리로 학습하는 방법 제시",
+          "저자들은 중간 활성값을 다시 계산해 층이 차례로 이어진 신경망을 O(√n) 메모리로 학습하는 방법을 제시했다.",
         assumptions:
-          "논문의 연쇄 계산 그래프, 체크포인트 배치, 잔차 신경망 실험 조건",
-        evidenceScope: "O(√n) 분석과 1,000층 실험의 48GB→7GB·시간 약 30% 증가",
+          "논문이 가정한 연쇄 계산 그래프와 체크포인트 배치, 잔차 신경망 실험 조건을 전제로 한다.",
+        evidenceScope: "저자들은 메모리 사용량을 O(√n)으로 분석했다. 1,000층 잔차 신경망 실험에서 메모리 사용량이 48GB에서 7GB로 줄었다. 별도로 Titan X 한 장에서 배치 20개를 처리할 때 실행 시간은 약 30% 늘었다.",
         notClaim:
-          "모든 Transformer에서 같은 메모리와 시간 비율이 나온다는 뜻은 아님",
+          "모든 Transformer에서 메모리와 학습 시간이 같은 비율로 달라진다고 볼 수는 없다.",
         sectionId: "paper-gradient-checkpointing",
       },
       {
         title: "PyTorch torch.utils.checkpoint 구현 (고정 커밋)",
-        href: "https://github.com/pytorch/pytorch/blob/8ed12848bd2b7baba59d5dd8056d861173cd7702/torch/utils/checkpoint.py#L715-L793",
+        href: "https://github.com/pytorch/pytorch/blob/8ed12848bd2b7baba59d5dd8056d861173cd7702/torch/utils/checkpoint.py#L715-L804",
         problem:
-          "순차 모델을 구간으로 나눌 때 실제 프레임워크가 무엇을 저장하고 무엇을 다시 실행하는지 확인하는 문제",
+          "순차 모델을 여러 구간으로 나눌 때 실제 프레임워크는 무엇을 저장하고 어떤 계산을 다시 실행할까?",
         contribution:
-          "마지막 구간을 제외한 각 구간을 checkpoint로 감싸고 구간 입력을 보존해 역방향 계산에서 재실행",
-        assumptions: "2026-10-14에 확인한 해당 PyTorch main 커밋의 Python 구현",
+          "마지막을 뺀 각 구간을 checkpoint로 감싼다. 구간 입력을 남겨 뒀다가 역방향 계산 때 그 구간을 다시 실행한다.",
+        assumptions: "2026-10-14에 확인한 PyTorch main 브랜치의 고정 커밋에서 Python 구현을 살폈다.",
         evidenceScope:
-          "checkpoint_sequential의 구간 분할과 checkpoint 호출 경로",
+          "checkpoint_sequential이 구간을 나누고 checkpoint를 호출하는 경로를 확인했다.",
         notClaim:
-          "모든 계산 그래프의 최적 구간 수나 실제 GPU 절약량을 보장하는 소스는 아님",
+          "이 코드만으로 모든 계산 그래프에서 가장 좋은 구간 수를 정하거나 GPU 메모리가 얼마나 줄어들지 보장할 수는 없다.",
         sectionId: "source-pytorch-checkpoint",
       },
     ],

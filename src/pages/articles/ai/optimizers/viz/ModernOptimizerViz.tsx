@@ -1,3 +1,4 @@
+import SceneShell, { type ShellScene } from "./SceneShell";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
@@ -146,167 +147,82 @@ function Arrow({
   );
 }
 
+const SGD_STEPS: readonly ShellScene[] = [
+  {
+    label: "먼저 2개", summary: "θ = 3 · 기울기 합 4",
+    note: "오차가 커지는 방향과 가파른 정도를 나타내는 수가 기울기다. 첫 두 자료에서 구한 기울기를 더하면 4다.",
+  },
+  {
+    label: "나머지 6개", summary: "4 + 28 = 32",
+    note: "θ를 아직 바꾸지 않는다. 같은 지점에서 나머지 여섯 자료의 기울기를 구해 합한 28을 앞의 4에 더한다.",
+  },
+  {
+    label: "8개 평균", summary: "32 ÷ 8 = 4",
+    note: "역전파로 구한 기울기를 옵티마이저에 넘기기 전에 두 묶음의 합을 자료 수로 나눈다. 처음 두 자료의 합도 4였지만 이번 4는 여덟 자료의 평균이다.",
+  },
+  {
+    label: "갱신 1회", summary: "η=.1 · 3 − 0.1 × 4 = 2.6",
+    note: "기본 SGD는 모든 매개변수에 같은 학습률을 쓴다. 기울기의 반대 방향으로 0.4만큼 이동한 뒤 갱신 번호와 자료 수 8개, 학습률 0.1을 함께 기록한다.",
+  },
+];
+
 export function SgdUpdateViz() {
-  const labels = [
-    "Loss에서 gradient를 계산",
-    "Learning rate로 이동량을 만듦",
-    "Micro-batch gradient를 먼저 평균",
-    "한 update와 receipt를 확정",
-  ] as const;
-  const notes = [
-    "Backprop은 parameter마다 loss가 커지는 방향 g를 만들고 optimizer는 그 값을 입력으로 받습니다.",
-    "SGD는 g의 반대 방향에 하나의 global learning rate를 곱해 parameter displacement를 만듭니다.",
-    "Accumulation 중에는 parameter를 움직이지 않고 micro-batch gradient를 같은 장부에 더합니다.",
-    "평균 gradient로 한 번만 update하고 update index·effective batch·LR을 함께 기록합니다.",
-  ] as const;
   return (
-    <LessonScene
-      id="sgd-update-viz"
-      title="Gradient에서 한 번의 SGD update까지"
-      description="Gradient 계산·step 크기·accumulation·update clock의 경계를 순서대로 봅니다."
-      labels={labels}
-      notes={notes}
-    >
-      {(active) => (
-        <svg
-          viewBox="0 0 400 240"
-          role="img"
-          aria-label={labels[active]}
-          className="block h-auto w-full"
-        >
-          <Node
-            x={18}
-            y={24}
-            width={84}
-            label="loss"
-            detail="scalar"
-            active={active === 0}
-          />
-          <Arrow
-            x1={104}
-            y1={51}
-            x2={142}
-            y2={51}
-            active={active >= 0}
-            marker="sgd-a"
-          />
-          <Node
-            x={146}
-            y={24}
-            width={90}
-            label="gradient g"
-            detail="backprop"
-            active={active <= 1}
-          />
-          <Arrow
-            x1={238}
-            y1={51}
-            x2={274}
-            y2={51}
-            active={active >= 1}
-            marker="sgd-b"
-          />
-          <Node
-            x={278}
-            y={24}
-            width={104}
-            label="−ηg"
-            detail="displacement"
-            active={active === 1}
-          />
-          {[
-            { x: 34, width: 60, label: "2개 · 합 4" },
-            { x: 106, width: 156, label: "6개 · 합 28" },
-          ].map((batch, index) => (
-            <motion.g
-              key={index}
-              initial={false}
-              animate={{ opacity: active >= 2 ? 1 : 0.12 }}
-            >
-              <rect
-                x={batch.x}
-                y={112}
-                width={batch.width}
-                height="40"
-                rx="6"
-                fill="var(--muted)"
-                stroke={border}
-                strokeWidth="1.25"
+    <SceneShell
+      playbackId="sgd-update-viz"
+      eyebrow="여덟 자료로 한 번 갱신하기"
+      title="여덟 자료의 기울기를 다 모을 때까지 θ는 3이다"
+      description="칸 하나가 자료 하나다. 첫 묶음은 2개, 둘째 묶음은 6개다. 두 묶음에서 기울기를 더한 값은 각각 4와 28이다 (가정)."
+      ariaLabel="기울기를 두 번 구하고 3에서 2.6으로 한 번 갱신하는 과정"
+      scenes={SGD_STEPS}
+      render={(active) => (
+        <div className="space-y-4 text-sm">
+          <div className="grid grid-cols-8 gap-1">
+            {Array.from({ length: 8 }, (_, i) => (
+              <span
+                key={i}
+                className={`h-8 rounded-sm border ${i < 2 ? "border-amber-600 bg-amber-500/80" : active === 0 ? "border-dashed border-border" : "border-blue-600 bg-blue-500/80"}`}
               />
-              <text
-                x={batch.x + batch.width / 2}
-                y={174}
-                textAnchor="middle"
-                className="fill-muted-foreground text-[9px]"
-              >
-                {batch.label}
-              </text>
-            </motion.g>
-          ))}
-          <Arrow
-            x1={274}
-            y1={138}
-            x2={314}
-            y2={138}
-            active={active >= 2}
-            marker="sgd-c"
-          />
-          <Node
-            x={304}
-            y={108}
-            width={78}
-            label="mean g"
-            detail="one step"
-            active={active >= 2}
-          />
-          <motion.g
-            initial={false}
-            animate={{ opacity: active === 3 ? 1 : 0.12 }}
-          >
-            <rect
-              x="92"
-              y="202"
-              width="216"
-              height="28"
-              rx="6"
-              fill="var(--background)"
-              stroke={accent}
-              strokeWidth="1.25"
-            />
-            <text
-              x="200"
-              y="220"
-              textAnchor="middle"
-              className="fill-foreground text-[10px] font-bold"
-            >
-              update 1회 · 자료 8개 · η=.1 · 3→2.6
-            </text>
-          </motion.g>
-        </svg>
+            ))}
+            <span className="col-span-2 text-center">합 4</span>
+            <span className="col-span-6 text-center">{active === 0 ? "아직 읽지 않은 6개" : "합 28"}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-y py-3">
+            <span>{active < 2 ? "기울기 합" : active === 2 ? "평균 기울기" : "이동량"}</span>
+            <strong className="tabular-nums">{["4", "4 + 28 = 32", "32 ÷ 8 = 4", "−0.1 × 4 = −0.4"][active]}</strong>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="size-3 rounded-full border border-pink-500" />
+              매개변수 θ
+            </span>
+            <strong className="tabular-nums">{active === 3 ? "3 → 2.6" : "3 그대로"}</strong>
+          </div>
+        </div>
       )}
-    </LessonScene>
+    />
   );
 }
 
 export function MomentumMemoryViz() {
   const labels = [
-    "Step마다 noisy gradient가 도착",
-    "EMA가 과거 방향을 감쇠해 저장",
-    "Velocity가 일관된 축을 강화",
-    "Curvature와 overshoot를 함께 감시",
+    "갱신할 때마다 흔들리는 기울기",
+    "오래된 방향일수록 작게 반영",
+    "같은 방향이 이어지는 축",
+    "곡선이 휘는 곳에서 최저점을 지나칠 때",
   ] as const;
   const notes = [
-    "현재 gradient만 보면 좁은 골짜기의 좌우 방향이 step마다 번갈아 바뀔 수 있습니다.",
-    "EMA는 전체 history를 보관하지 않고 오래된 gradient를 β의 거듭제곱만큼 약하게 남깁니다.",
-    "같은 부호가 이어진 축은 velocity가 커지고 번갈아 나온 축은 서로 상쇄됩니다.",
-    "β와 learning rate가 너무 크면 state가 늦게 꺾여 minimum을 지나칠 수 있어 trajectory를 측정해야 합니다.",
+    "현재 기울기만 따라가면 좁은 골짜기 안에서 움직일 때마다 왼쪽과 오른쪽을 오갈 수 있다.",
+    "지수 이동 평균(EMA)은 기울기를 모두 저장하지 않는다. 오래된 기울기일수록 β의 거듭제곱을 곱해 비중을 줄인다.",
+    "기울기의 부호가 계속 같은 축에서는 속도가 커지고, 부호가 번갈아 나오는 축에서는 서로 상쇄된다.",
+    "β와 학습률이 너무 크면 누적한 방향이 늦게 바뀌어 최저점을 지나칠 수 있다. 실제로 어떤 경로를 그리는지 측정해야 한다.",
   ] as const;
   const bars = Array.from({ length: 5 }, (_, age) => 0.9 ** age);
   return (
     <LessonScene
       id="momentum-memory-viz"
       title="β=.9인 과거 기여의 상대 크기 (가정)"
-      description="막대는 현재부터 네 단계 전까지의 상대 가중치 .9^j이며, 곡선과 화살표는 방향 변화의 개념도입니다."
+      description="막대는 지금부터 네 번 전까지의 상대 가중치 .9^j를 나타낸다. 곡선과 화살표는 방향이 바뀌는 모습을 설명하려고 그렸다."
       labels={labels}
       notes={notes}
     >
@@ -403,7 +319,7 @@ export function MomentumMemoryViz() {
               textAnchor="middle"
               className="fill-foreground text-[10px] font-bold"
             >
-              overshoot audit
+              최저점 통과
             </text>
           </motion.g>
         </svg>
@@ -414,22 +330,22 @@ export function MomentumMemoryViz() {
 
 export function AdamStateViz() {
   const labels = [
-    "Signed gradient와 squared gradient 분리",
-    "두 EMA의 초기 bias를 보정",
-    "좌표별 history scale로 나눔",
-    "Update·state·precision을 receipt로 검증",
+    "부호가 있는 기울기와 제곱한 값",
+    "두 이동 평균의 초기 편향 보정",
+    "좌표마다 다른 수로 나누기",
+    "갱신 기록과 저장 정밀도 대조",
   ] as const;
   const notes = [
-    "Adam은 gradient의 방향 장부 m과 squared magnitude 장부 v를 서로 다른 decay로 갱신합니다.",
-    "0에서 시작한 EMA는 초기에 작으므로 각각 1−β₁ᵗ와 1−β₂ᵗ로 나눕니다.",
-    "m̂를 같게 두었을 때 v̂가 클수록 분모가 커져 이동량이 작아집니다. m̂도 함께 달라지는 경우는 따로 계산합니다.",
-    "Moment dtype·step index·epsilon placement·skipped update를 고정해야 resume와 reference parity를 검사할 수 있습니다.",
+    "Adam은 기울기의 방향을 m에, 기울기를 제곱한 값을 v에 반영한다. 두 기록에 서로 다른 감쇠율을 쓴다.",
+    "0에서 시작한 지수 이동 평균(EMA)은 초기에 작게 나온다. m은 1−β₁ᵗ로, v는 1−β₂ᵗ로 나눠 보정한다.",
+    "m̂가 같을 때 v̂가 클수록 분모가 커져 이동량이 작아진다. m̂도 함께 달라지면 따로 계산해야 한다.",
+    "학습을 재개해 기준 실행과 대조하려면 모멘트를 저장하는 자료형과 갱신 번호를 맞춰야 한다. ε을 더하는 위치와 갱신을 건너뛴 기록도 같아야 한다.",
   ] as const;
   return (
     <LessonScene
       id="adam-state-viz"
-      title="Adam의 두 state와 coordinate-wise update"
-      description="두 장부와 초기 보정의 흐름을 봅니다. 아래 세 막대는 같은 m̂에서 분모가 달라지는 관계를 그린 개념도이며 측정값은 아닙니다."
+      title="Adam이 두 기록으로 좌표마다 이동량을 정하는 과정"
+      description="두 기록을 처음에 어떻게 보정하는지 따라가 보자. 아래 세 막대는 m̂를 고정한 채 분모를 바꾼 예다. 실제로 측정한 값을 그리지는 않았다."
       labels={labels}
       notes={notes}
     >
@@ -598,7 +514,7 @@ export function AdamStateViz() {
               textAnchor="middle"
               className="fill-foreground text-[10px] font-bold"
             >
-              Adam update receipt
+              Adam 갱신 기록
             </text>
             <text
               x="200"

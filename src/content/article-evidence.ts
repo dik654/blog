@@ -905,7 +905,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Finding Structure in Time",
       href: "https://doi.org/10.1207/s15516709cog1402_1",
-      note: "simple recurrent network가 시간 구조를 학습하는 방식을 보인 Elman의 논문",
+      note: "엘먼은 단순 순환 신경망이 직전 상태를 다음 계산에 쓰면서 입력의 시간 구조를 학습하는 과정을 보였다.",
     },
   ],
   "ai/rnn-language-model": [
@@ -921,19 +921,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Backpropagation Through Time: What It Does and How to Do It",
       href: "https://doi.org/10.1109/5.58337",
-      note: "순환 시스템에 backpropagation을 적용하는 BPTT를 정리한 논문",
+      note: "순환 계산에 역전파를 적용하는 시간 역전파(BPTT)를 정리했다.",
     },
     {
       kind: "핵심 논문",
       label: "On the Difficulty of Training Recurrent Neural Networks",
       href: "https://arxiv.org/abs/1211.5063",
-      note: "recurrent Jacobian 곱에서 생기는 vanishing·exploding gradient와 norm clipping 분석",
+      note: "순환 야코비안의 곱에서 기울기가 사라지거나 폭발하는 원인과 기울기 길이를 제한하는 방법을 분석했다.",
     },
     {
       kind: "핵심 연구",
       label: "On Training Recurrent Networks with Truncated BPTT",
       href: "https://arxiv.org/abs/1807.03396",
-      note: "truncation horizon과 실제로 학습되는 시간 의존성의 관계",
+      note: "역전파를 자르는 위치와 실제로 학습한 시간 의존성 사이의 관계를 살폈다.",
     },
   ],
   "ai/lstm": [
@@ -941,19 +941,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Long Short-Term Memory",
       href: "https://doi.org/10.1162/neco.1997.9.8.1735",
-      note: "constant error flow와 gated memory cell을 제안한 LSTM 원 논문",
+      note: "오차 신호를 일정하게 유지하는 기억 셀과 게이트를 제안한 LSTM 원 논문이다.",
     },
     {
       kind: "핵심 논문",
       label: "Learning to Forget: Continual Prediction with LSTM",
       href: "https://doi.org/10.1162/089976600300015015",
-      note: "연속 입력에서 내부 state를 지울 수 있도록 forget gate를 도입한 논문",
+      note: "입력이 계속 이어질 때 내부 상태를 지울 수 있도록 망각 게이트를 도입한 논문이다.",
     },
     {
       kind: "보충 읽기",
       label: "LSTM: A Search Space Odyssey",
       href: "https://arxiv.org/abs/1503.04069",
-      note: "LSTM component와 forget-gate bias를 대규모 조건에서 비교한 연구",
+      note: "LSTM 구성 요소와 망각 게이트의 편향을 대규모 실험에서 비교한 연구다.",
     },
   ],
   "ai/gru": [
@@ -975,27 +975,27 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Sequence to Sequence Learning with Neural Networks",
       href: "https://proceedings.neurips.cc/paper_files/paper/2014/hash/a14ac55a4f27472c5d894ec1c3c743d2-Abstract.html",
-      note: "LSTM encoder–decoder로 가변 길이 sequence mapping을 보인 원 논문",
+      note: "LSTM 인코더와 디코더로 길이가 다른 입력과 출력을 연결한 원 논문이다.",
     },
     {
       kind: "보충 읽기",
       label:
         "Neural Machine Translation by Jointly Learning to Align and Translate",
       href: "https://arxiv.org/abs/1409.0473",
-      note: "고정 context bottleneck을 완화한 additive attention 원 논문",
+      note: "고정된 크기의 요약에서 생기는 병목을 덧셈형 어텐션으로 줄인 원 논문이다.",
     },
     {
       kind: "보충 읽기",
       label:
         "Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks",
       href: "https://proceedings.neurips.cc/paper/2015/hash/e995f98d56967d946471af29d7bf99f1-Abstract.html",
-      note: "Teacher forcing과 inference prefix의 차이를 curriculum sampling으로 다룬 원 논문",
+      note: "학습할 때 보던 정답과 실제로 생성하는 앞부분의 차이를 줄이려고 입력을 점차 바꾸는 방법을 제안한 논문이다.",
     },
     {
       kind: "보충 읽기",
       label: "Exposure Bias versus Self-Recovery",
       href: "https://aclanthology.org/2021.emnlp-main.415/",
-      note: "오류가 항상 누적된다는 exposure-bias 통념의 적용 범위를 실험적으로 재검토",
+      note: "노출 편향으로 오류가 항상 누적된다는 통념이 어디까지 맞는지 실험으로 다시 살폈다.",
     },
   ],
   "ai/attention-theory": [
@@ -1580,7 +1580,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "GLU Variants v1 §2 식(6)",
       href: "https://arxiv.org/pdf/2002.05202v1",
-      note: "원문 W,V,W2를 Wg,Wv,Wo에 연결하고 입력(1,−1)을 직접 대입합니다. 중간 폭2/3 조건도 대조합니다.",
+      note: "원문 W,V,W2를 Wg,Wv,Wo에 연결하고 입력 (1,−1)을 직접 대입한다. 중간 폭 2/3 조건도 대조한다.",
     },
   ],
   "ai/optimizers": [
@@ -1588,25 +1588,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "A Stochastic Approximation Method",
       href: "https://doi.org/10.1214/aoms/1177729586",
-      note: "Noisy observation과 반복 step을 연결한 stochastic approximation 출발점",
+      note: "잡음이 섞인 관측값을 받아 추정값을 거듭 고치는 확률적 근사의 출발점이다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch v2.8.0 scalar SGD 원문",
       href: "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/sgd.py#L369-L375",
-      note: "실제 parameter.add_에3,4,.1을 대입합니다. 보존 원문의 SHA256와 LICENSE를 기록했습니다.",
+      note: "실제 코드의 param.add_에 3, 4, .1을 대입한다. 보관한 원문의 SHA256과 LICENSE도 기록했다.",
     },
     {
       kind: "공식 코드",
       label: "Transformers 고정 loss 합계·공통 분모",
       href: "https://github.com/huggingface/transformers/blob/469230357aab0f2b303b0d638c1f8d06edb14184/src/transformers/loss/loss_utils.py#L32-L46",
-      note: "2026-10-03 revision. 손실합2·18과 공통 분모8을 대입합니다.",
+      note: "2026-10-03 판에서 손실 합 2와 18, 공통 분모 8을 대입해 계산한다.",
     },
     {
       kind: "공식 코드",
       label: "Transformers 고정 누적 창·유효 위치 집계",
       href: "https://github.com/huggingface/transformers/blob/469230357aab0f2b303b0d638c1f8d06edb14184/src/transformers/trainer.py#L2256-L2317",
-      note: "수집 후 label 이동 조건과−100 제외 집계를 확인합니다.",
+      note: "묶음을 모은 뒤 어떤 조건에서 정답 위치를 옮기고 −100을 제외해 유효 위치를 세는지 확인한다.",
     },
   ],
   "ai/momentum-optimizer": [
@@ -1614,13 +1614,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Some Methods of Speeding Up the Convergence of Iteration Methods",
       href: "https://doi.org/10.1016/0041-5553(64)90137-5",
-      note: "이전 iterate를 사용하는 multi-step acceleration의 고전 분석",
+      note: "앞선 반복에서 얻은 값까지 써서 수렴을 앞당기는 방법을 분석한 Polyak의 논문이다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch v2.8.0 momentum·Nesterov 실제 분기",
       href: "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/sgd.py#L354-L375",
-      note: "g=[1,1,−1]의 buffer와 같은 마지막 진입 상태의 두 분기를 직접 계산합니다.",
+      note: "g=[1,1,−1]로 버퍼 값을 계산한다. 마지막 갱신 직전만 같게 두고 두 분기의 결과를 비교한다.",
     },
   ],
   "ai/adam-optimizer": [
@@ -1628,25 +1628,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Adam: A Method for Stochastic Optimization",
       href: "https://arxiv.org/abs/1412.6980",
-      note: "1·2차 raw moment와 bias correction을 결합한 Adam 원문",
+      note: "1차와 2차 원점 모멘트에 편향 보정을 결합한 Adam의 원 논문이다.",
     },
     {
       kind: "핵심 논문",
       label: "On the Convergence of Adam and Beyond",
       href: "https://arxiv.org/abs/1904.09237",
-      note: "Adaptive history가 만드는 convergence failure example과 경계",
+      note: "과거 기록에 맞춰 이동량을 바꾸다가 수렴하지 못하는 반례와 그 반례가 성립하는 조건을 제시한다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch v2.8.0 Adam 두 장부 원문",
       href: "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/adam.py#L446-L464",
-      note: "lerp_와addcmul_에g=2,−2를 대입합니다.",
+      note: "lerp_와 addcmul_에 g=2, −2를 차례로 대입한다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch v2.8.0 Adam 보정·분모·갱신",
       href: "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/adam.py#L517-L535",
-      note: "둘째 m=−.02,v=.007996,t=2로 .005263 증가량을 복원합니다.",
+      note: "둘째 갱신의 m=−.02, v=.007996, t=2로 증가량 약 .005263을 다시 구한다.",
     },
   ],
   "ai/cross-entropy": [
@@ -5160,7 +5160,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models",
       href: "https://arxiv.org/abs/2411.15100",
-      note: "Context-independent token 사전 분류와 CFG stack 재사용으로 constrained decoding overhead를 줄이는 엔진",
+      note: "XGrammar는 문맥 독립 토큰의 허용 여부를 미리 계산하고 CFG를 처리하는 스택의 공통 부분을 재사용해 제약 디코딩의 추가 비용을 줄인다.",
     },
   ],
   "ai/cfg-pushdown-automata": [
@@ -5190,7 +5190,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "XGrammar — Constrained Decoding",
       href: "https://github.com/mlc-ai/xgrammar/blob/main/docs/start/constrained_decoding.md",
-      note: "grammar compile·matcher state·token mask의 공식 API",
+      note: "XGrammar 공식 API가 문법을 컴파일하고 검사기의 상태에서 토큰 마스크를 구하는 과정을 설명한다.",
     },
   ],
   "ai/structured-generation-serving": [
@@ -5198,7 +5198,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "XGrammar 2",
       href: "https://arxiv.org/abs/2601.04426",
-      note: "agentic structured generation의 동적 schema와 cache 경계",
+      note: "에이전트가 요청마다 다른 스키마에 맞춰 출력을 만들 때 캐시를 다시 쓸 수 있는 조건을 다룬다.",
     },
   ],
   "ai/sparse-autoencoder": [
@@ -14770,19 +14770,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Rajbhandari et al. — ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
       href: "https://arxiv.org/abs/1910.02054",
-      note: "혼합 정밀도 Adam의 (2+2+K)Ψ 모델 상태 장부와 ZeRO 단계별 분할 근거",
+      note: "혼합 정밀도 Adam의 모델 상태 크기를 (2+2+K)Ψ로 계산하고 ZeRO 단계마다 어떤 상태를 나누는지 설명한다.",
     },
     {
       kind: "핵심 논문",
       label: "Chen et al. — Training Deep Nets with Sublinear Memory Cost",
       href: "https://arxiv.org/abs/1604.06174",
-      note: "활성값 체크포인팅의 O(√n) 분석과 48GB→7GB·시간 약 30% 증가 실험 근거",
+      note: "활성값 체크포인팅의 메모리 사용량을 O(√n)으로 분석했다. 1,000층 잔차 신경망 실험에서 메모리 사용량이 48GB에서 7GB로 줄었다. 별도로 Titan X 한 장에서 배치 20개를 처리할 때 실행 시간은 약 30% 늘었다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch · torch.utils.checkpoint 고정 소스",
-      href: "https://github.com/pytorch/pytorch/blob/8ed12848bd2b7baba59d5dd8056d861173cd7702/torch/utils/checkpoint.py#L715-L793",
-      note: "checkpoint_sequential이 구간 입력을 보존하고 내부 함수를 재실행하는 실제 구현 근거",
+      href: "https://github.com/pytorch/pytorch/blob/8ed12848bd2b7baba59d5dd8056d861173cd7702/torch/utils/checkpoint.py#L715-L804",
+      note: "checkpoint_sequential이 구간의 입력을 보관하고 내부 함수를 다시 실행하는 과정을 코드로 확인할 수 있다.",
     },
   ],
   "gpu/gemmini-pe-mac-dataflow": [

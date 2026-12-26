@@ -7,24 +7,24 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "실패 하나를 잘라 냅니다",
+    label: "실패 하나를 잘라 낸다",
     summary: "failure slice",
-    note: "출발점은 성능 곡선 전체가 아니라 특정 실패 묶음입니다. 글의 예인 long-horizon drift(긴 작업을 여러 단계 이어 갈수록 처음 목표에서 점점 벗어나는 실패)를 둡니다. Soft limit·hard limit은 편리한 대화 표현이지 합의된 학술 분류가 아닙니다.",
+    note: "출발점은 성능 곡선 전체가 아니라 특정 실패 묶음이다. 글의 예인 long-horizon drift(긴 작업을 여러 단계 이어 갈수록 처음 목표에서 점점 벗어나는 실패)를 둔다. Soft limit·hard limit은 편리한 대화 표현이지 합의된 학술 분류가 아니다.",
   },
   {
     label: "먼저 data·harness 쪽 개입",
     summary: "data·search·RL·harness",
-    note: "Architecture는 두고 data·search·RL·harness를 바꿔 봅니다. 결과는 아래 두 갈래 가운데 하나입니다. Long-horizon drift가 context 관리로 줄어든다면 곧바로 Transformer의 hard limit이라고 부를 수 없습니다.",
+    note: "Architecture는 두고 data·search·RL·harness를 바꿔 본다. 결과는 아래 두 갈래 가운데 하나다. Long-horizon drift가 context 관리로 줄어든다면 곧바로 Transformer의 hard limit이라고 부를 수 없다.",
   },
   {
     label: "그래도 남으면 architecture 쪽",
     summary: "architecture·learning rule",
-    note: "앞의 개입으로 줄지 않을 때 architecture나 learning rule을 바꿔 봅니다. 이것을 바꾸어야만 실패가 사라지는지가 이 단계에서 보는 질문입니다.",
+    note: "앞의 개입으로 줄지 않을 때 architecture나 learning rule을 바꿔 본다. 이것을 바꾸어야만 실패가 사라지는지가 이 단계에서 보는 질문이다.",
   },
   {
     label: "같은 budget으로 맞춰 비교",
     summary: "matched evaluation",
-    note: "두 갈래는 같은 budget과 같은 평가로 맞춰야 비교가 됩니다. Agent가 막다른 골목이라는 결론도, post-training만 scale하면 된다는 결론도 현재 evidence보다 강합니다.",
+    note: "두 갈래는 같은 budget과 같은 평가로 맞춰야 비교가 된다. Agent가 막다른 골목이라는 결론도, post-training만 scale하면 된다는 결론도 현재 evidence보다 강하다.",
   },
 ] as const;
 
@@ -62,9 +62,9 @@ export default function LimitInterventionViz() {
   return (
     <SceneShell
       eyebrow="Soft · hard limit"
-      title="실패의 원인은 개입을 하나씩 바꿔 보며 가립니다"
-      description="Soft limit은 data·search·RL·harness를 더 잘하면 줄어드는 한계, hard limit은 architecture나 learning rule을 바꿔야만 사라지는 한계를 부르는 대화 표현입니다."
-      note="갈래의 순서와 판단 문장은 이 글의 TermLesson과 본문을 옮긴 것입니다. 실험 결과나 측정값을 그린 것이 아닙니다."
+      title="실패의 원인은 개입을 하나씩 바꿔 보며 가린다"
+      description="Soft limit은 data·search·RL·harness를 더 잘하면 줄어드는 한계, hard limit은 architecture나 learning rule을 바꿔야만 사라지는 한계를 부르는 대화 표현이다."
+      note="갈래의 순서와 판단 문장은 이 글의 TermLesson과 본문을 옮긴 것이다. 실험 결과나 측정값을 그린 것이 아니다."
       ariaLabel="실패 묶음에서 시작해 data·harness 쪽 개입, architecture 쪽 개입, 같은 budget 비교로 이어지는 판단 순서"
       scenes={SCENES}
       render={(active) => (
@@ -80,7 +80,7 @@ export default function LimitInterventionViz() {
             <p className={active >= 3 ? "font-bold text-primary" : "font-bold text-muted-foreground"}>
               ②와 ③ 모두 같은 budget · matched evaluation
             </p>
-            <p className="text-muted-foreground">성능 곡선 하나만 보고 어느 쪽인지 정하지 않습니다.</p>
+            <p className="text-muted-foreground">성능 곡선 하나만 보고 어느 쪽인지 정하지 않는다.</p>
           </div>
         </div>
       )}

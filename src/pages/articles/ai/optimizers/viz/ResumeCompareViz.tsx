@@ -4,13 +4,13 @@ import SceneShell, { type ShellScene } from "./SceneShell";
  * 본문 대응: #release-boundary — 재개 검증. 중간에 멈추지 않은 실행과 재개한 실행의 다음 이동을 대조한다.
  * 결과가 다르면 마지막으로 일치한 저장 상태로 돌아가 분모·자료 위치·누락된 기록을 확인한다.
  */
-const RESTORE = ["같은 parameter", "다음 자료 순서", "누적 중인 gradient와 유효 개수", "이동 크기 일정", "갱신 횟수와 건너뛴 갱신 상태"];
+const RESTORE = ["같은 매개변수", "다음 자료 순서", "누적한 기울기와 유효 개수", "학습률 일정", "갱신 횟수와 건너뛴 갱신 상태"];
 
 const SCENES: readonly ShellScene[] = [
-  { label: "기준 실행", summary: "멈추지 않고 다음 이동까지", note: "중간에 멈추지 않은 실행의 다음 parameter 이동 한 번이 기준입니다." },
-  { label: "저장하고 복원", summary: "다섯 가지를 되살림", note: "parameter만이 아니라 아래 다섯 가지를 함께 복원합니다." },
-  { label: "다음 이동 대조", summary: "같으면 통과", note: "복원한 실행의 다음 이동 한 번을 멈추지 않은 실행의 이동과 대조합니다." },
-  { label: "다르면 되돌아갑니다", summary: "마지막 일치 저장 상태로", note: "결과가 다르면 마지막으로 일치한 저장 상태로 돌아가 분모, 자료 위치, 누락된 기록을 확인합니다." },
+  { label: "기준 실행", summary: "멈추지 않고 다음 이동까지", note: "중간에 멈추지 않고 학습했을 때 매개변수가 다음 한 번에 얼마나 움직이는지 기록해 둔다." },
+  { label: "저장하고 복원", summary: "다섯 가지를 되살림", note: "매개변수만 복원해서는 같은 결과를 기대할 수 없다. 표에 나온 다섯 항목을 함께 되살린다." },
+  { label: "다음 이동 대조", summary: "같으면 통과", note: "학습을 다시 시작한 뒤 처음 갱신한 값이 계속 학습한 쪽과 같은지 확인한다." },
+  { label: "다르면 되돌리기", summary: "마지막 일치 저장 상태로", note: "결과가 다르면 두 값이 마지막으로 일치한 저장 시점으로 돌아간다. 분모와 자료 위치가 맞는지, 빠진 기록이 없는지 살핀다." },
 ];
 
 function Lane({ name, mark, next, active, bad }: { name: string; mark: string; next: string; active: boolean; bad?: boolean }) {
@@ -27,8 +27,8 @@ export default function ResumeCompareViz() {
   return (
     <SceneShell
       eyebrow="재개 검증"
-      title="재개한 실행의 다음 이동을 기준 실행과 대조합니다"
-      description="왼쪽에서 오른쪽으로 진행하며 칸 너비는 시간을 재지 않습니다."
+      title="계속 학습한 쪽과 다시 시작한 쪽의 다음 갱신을 비교한다"
+      description="두 줄 모두 왼쪽에서 오른쪽으로 읽는다. 칸 너비는 걸린 시간과 무관하다."
       ariaLabel="멈추지 않은 실행과 재개한 실행의 대조 절차"
       scenes={SCENES}
       render={(active) => (

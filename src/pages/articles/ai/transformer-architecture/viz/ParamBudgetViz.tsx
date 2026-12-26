@@ -21,17 +21,17 @@ const SCENES = [
   {
     label: "Layer 하나 = 12칸",
     summary: "4d² + 8d² = 12d² ≈ 2억 133만",
-    note: "칸 하나가 d×d = 4096² ≈ 1,678만 개 parameter입니다. Attention의 W_Q·W_K·W_V·W_O가 4칸, d_ff = 4d_model인 FFN의 두 행렬이 각각 d×4d라서 8칸입니다. FFN이 attention의 두 배를 차지합니다.",
+    note: "칸 하나가 d×d = 4096² ≈ 1,678만 개 parameter이다. Attention의 W_Q·W_K·W_V·W_O가 4칸, d_ff = 4d_model인 FFN의 두 행렬이 각각 d×4d라서 8칸이다. FFN이 attention의 두 배를 차지한다.",
   },
   {
     label: "32층을 쌓음",
     summary: "12칸 × 32 = 384칸 ≈ 64.4억",
-    note: "같은 12칸짜리 layer가 32번 반복됩니다. 가로줄 하나가 layer 하나입니다. Bias와 normalization scale은 칸에 비해 아주 작아 본문 근사에서 빠져 있습니다.",
+    note: "같은 12칸짜리 layer가 32번 반복되며 가로줄 하나가 layer 하나이다. Bias와 normalization scale은 칸에 비해 아주 작아 본문 근사에서 빠져 있다.",
   },
   {
     label: "Embedding table 추가",
     summary: `+31.25칸 ≈ 5.24억 → 약 ${eok(TOTAL)}`,
-    note: "128,000 × 4096 ≈ 5.24억 개, d² 칸으로 31.25칸입니다. 합계 약 69.7억 개로 7B급에 가깝습니다. d_ff = 4d_model 가정의 근사라 SwiGLU 등 다른 배수를 쓰는 model의 공개 수치와는 다를 수 있습니다.",
+    note: "128,000 × 4096 ≈ 5.24억 개, d² 칸으로 31.25칸이다. 합계 약 69.7억 개로 7B급에 가깝다. d_ff = 4d_model 가정의 근사라 SwiGLU 등 다른 배수를 쓰는 model의 공개 수치와는 다를 수 있다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function ParamBudgetViz() {
   return (
     <SceneShell
       eyebrow="Parameter 셈"
-      title="d² 칸을 세면 7B가 어디서 오는지 보입니다"
-      description="d_model=4096, layer 32개, vocabulary 128,000, d_ff=4d_model인 본문 예입니다. 파랑 = attention, 주황 = FFN, 초록 = embedding."
+      title="d² 칸을 세면 7B가 어디서 오는지 보인다"
+      description="d_model=4096, layer 32개, vocabulary 128,000, d_ff=4d_model인 본문 예이다. 파랑 = attention, 주황 = FFN, 초록 = embedding."
       ariaLabel="d 제곱 칸으로 센 decoder-only model의 parameter 구성"
       scenes={SCENES}
       render={(active) => {

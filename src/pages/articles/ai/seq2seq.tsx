@@ -13,8 +13,16 @@ export default function Seq2SeqArticle() {
 
   return (
     <>
-      <RnnTrackLocator current="seq2seq" question="길이가 다른 source sequence를 조건으로 target sequence를 어떻게 한 token씩 생성할까요?" fixture="source를 encoder state로 압축하고, decoder가 BOS에서 시작해 이전 정답 또는 이전 예측을 입력으로 받는 한 번의 번역 흐름을 끝까지 추적합니다." parentHref="/cs/ai/rnn-language-model#language-model" parentLabel="recurrent state에서 다음 token distribution을 만드는 언어 모델" secondaryHref="/cs/ai/lstm" secondaryLabel="encoder와 decoder가 넘겨받는 LSTM state" />
       <Overview />
+      <RnnTrackLocator
+        current="seq2seq"
+        question="원문과 길이가 다른 번역문을 어떻게 한 토큰씩 쓸까?"
+        fixture="인코더가 Thank you를 읽고 남긴 상태에서 디코더가 번역을 시작한다. 시작 기호(BOS 또는 SOS) 뒤에는 직전 정답이나 직접 고른 토큰을 입력한다."
+        parentHref="/cs/ai/rnn-language-model#language-model"
+        parentLabel="순환 상태로 다음 토큰의 확률을 구하는 언어 모델"
+        secondaryHref="/cs/ai/lstm"
+        secondaryLabel="인코더에서 디코더로 넘어가는 LSTM 상태"
+      />
       <Encoder onCodeRef={sidebar.open} />
       <Decoder onCodeRef={sidebar.open} />
       <Training onCodeRef={sidebar.open} />

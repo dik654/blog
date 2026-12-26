@@ -3,6 +3,8 @@ import AlgorithmBlock from "@/components/ui/algorithm-block";
 import type { CodeRef } from "@/components/code/types";
 import { CodeViewButton } from "@/components/code";
 import { codeRefs } from "./codeRefs";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { NEXT_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const next = [
   {
@@ -36,6 +38,8 @@ export default function Summary({
         Transformer를 한 문장으로 묶고 다음 글로 넘어가기
       </h2>
 
+      <ShortExplainer spec={NEXT_HEAD_SHORT} />
+
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="text-lg leading-8">
           Transformer block은 위치 정보가 포함된 token representation을 받아 attention으로 token 축을 섞고 FFN으로 feature 축을 섞은 뒤
@@ -54,27 +58,27 @@ export default function Summary({
         steps={[
           {
             code: "x = embed(token_ids) + PE",
-            note: "InputEmbedding의 token embedding과 sinusoidal PE(또는 학습된 position embedding)를 더해 첫 residual stream을 만듭니다.",
+            note: "InputEmbedding의 token embedding과 sinusoidal PE(또는 학습된 position embedding)를 더해 첫 residual stream을 만든다.",
           },
           {
             code: "for layer in range(num_layers):\n    x = x + MultiHeadAttention(Norm(x), M)",
-            note: "QKVComputation의 A=softmax(QKᵀ/√d_k+M), Y=AV를 head마다 계산해 concat한 뒤, FeedForward의 pre-norm 식 y_pre=x+F(Norm(x))를 attention에 적용합니다(post-norm이면 x=Norm(x+MultiHeadAttention(x,M))).",
+            note: "QKVComputation의 A=softmax(QKᵀ/√d_k+M), Y=AV를 head마다 계산해 concat한 뒤, FeedForward의 pre-norm 식 y_pre=x+F(Norm(x))를 attention에 적용한다(post-norm이면 x=Norm(x+MultiHeadAttention(x,M))).",
           },
           {
             code: "    x = x + FFN(Norm(x))",
-            note: "FeedForward의 FFN(x_t)=W_2·φ(W_1x_t+b_1)+b_2를 같은 pre-norm 규칙으로 residual stream에 더합니다.",
+            note: "FeedForward의 FFN(x_t)=W_2·φ(W_1x_t+b_1)+b_2를 같은 pre-norm 규칙으로 residual stream에 더한다.",
           },
           {
             code: "x = Norm(x)",
-            note: "Pre-norm 구조는 마지막 layer를 나온 뒤 최종 normalization을 한 번 더 둡니다(post-norm이면 이 단계는 생략).",
+            note: "Pre-norm 구조는 마지막 layer를 나온 뒤 최종 normalization을 한 번 더 둔다(post-norm이면 이 단계는 생략).",
           },
           {
             code: "logits = x @ W_vocab + b",
-            note: "LinearSoftmax의 z_t=h_tW_vocab+b — 마지막 위치의 hidden state를 vocabulary logits로 투영합니다.",
+            note: "LinearSoftmax의 z_t=h_tW_vocab+b로, 마지막 위치의 hidden state를 vocabulary logits로 투영한다.",
           },
         ]}
         output="logits (inference·decoding에서 다음 token 확률로 사용) 또는 loss=-Σm_t log softmax(logits)_{y_t*} (학습 시, LinearSoftmax 참고)"
-        repeatUntil="num_layers만큼 attention→FFN 두 sublayer를 반복합니다."
+        repeatUntil="num_layers만큼 attention→FFN 두 sublayer를 반복한다."
       />
       <CodeViewButton
         onClick={() => onCodeRef("block-forward", codeRefs["block-forward"])}

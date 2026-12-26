@@ -36,10 +36,10 @@ const ZONE_TWO = x(45.5);
 const ROWS = [20, 30, 63];
 
 const SCENES = [
-  { label: "PI", summary: "모든 차원 1/8", note: "PI는 position을 8로 나누지만, 각도 mθ로 보면 모든 θ를 1/8로 줄인 것과 같아 선이 평평합니다." },
-  { label: "NTK-aware", summary: "i=0은 그대로, i=63은 1/8", note: "정적 식 기준으로, i가 클수록 키운 base의 영향이 커져 i=0의 1에서 i=63의 1/8까지 곡선으로 내려갑니다. 구현마다 convention은 다를 수 있습니다." },
-  { label: "YaRN", summary: "r로 세 구간을 나눕니다", note: "r이 32 이상인 i=0~20은 그대로, 1 이하인 i=46~63은 PI처럼 1/8, i=21~45는 섞습니다. ramp는 r에 대해 직선이라 i 축에서는 곡선으로 보입니다." },
-  { label: "같은 차원끼리 비교", summary: "i=63은 셋 다 1/8", note: "i=63은 셋 다 1/8이라 위치 32768의 각도가 27.1°로 돌아옵니다. 이 그림은 회전 속도만 비교하며, 어느 방법의 품질이 낫다고 말해 주지는 않습니다." },
+  { label: "PI", summary: "모든 차원 1/8", note: "PI는 position을 8로 나누지만, 각도 mθ로 보면 모든 θ를 1/8로 줄인 것과 같아 선이 평평하다." },
+  { label: "NTK-aware", summary: "i=0은 그대로, i=63은 1/8", note: "정적 식 기준으로, i가 클수록 키운 base의 영향이 커져 i=0의 1에서 i=63의 1/8까지 곡선으로 내려간다. 구현마다 convention은 다를 수 있다." },
+  { label: "YaRN", summary: "r로 세 구간을 나눈다", note: "r이 32 이상인 i=0~20은 그대로, 1 이하인 i=46~63은 PI처럼 1/8로 줄이고, i=21~45는 섞는다. ramp는 r에 대해 직선이라 i 축에서는 곡선으로 보인다." },
+  { label: "같은 차원끼리 비교", summary: "i=63은 셋 다 1/8", note: "i=63은 셋 다 1/8이라 위치 32768의 각도가 27.1°로 돌아온다. 이 그림은 회전 속도만 비교할 뿐, 어느 방법의 품질이 낫다고 말해 주지는 않는다." },
 ] as const;
 
 function Cell({ show, value, strong = false }: { show: boolean; value: string; strong?: boolean }) {
@@ -50,8 +50,8 @@ export default function FrequencyRetentionViz() {
   return (
     <SceneShell
       eyebrow="세 방법을 같은 축에"
-      title="원래 회전 속도가 차원마다 얼마나 남는지 비교합니다"
-      description="가로는 차원 번호 i(작을수록 빠름), 세로는 조정 뒤 속도 θ′÷원래 θ입니다. d=128, base 10000, L=4096, s=8에 기본값 β=1·32(모델마다 다를 수 있음)를 넣어 계산했습니다."
+      title="원래 회전 속도가 차원마다 얼마나 남는지 비교한다"
+      description="가로는 차원 번호 i(작을수록 빠름), 세로는 조정 뒤 속도 θ′÷원래 θ다. d=128, base 10000, L=4096, s=8에 기본값 β=1·32(모델마다 다를 수 있음)를 넣어 계산했다."
       ariaLabel="차원 번호에 따른 PI, NTK-aware, YaRN의 회전 속도 비율"
       scenes={SCENES}
       render={(active) => (

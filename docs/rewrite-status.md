@@ -5221,3 +5221,15 @@
 
 - 범위: `ai/perceptron`(본문 절 8개), `ai/neural-network`(8개), `ai/activation-functions`(11개), `ai/softmax`(10개), `ai/cross-entropy`(20개), `ai/reverse-mode-autodiff`(13개), `ai/backprop-optimization`(12개). 7장 흐름 그림과 일곱 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환을 더했다(원문 대조: 복원 0).
 - 정리: 어디서도 쓰지 않던 옛 절·그림 파일 31개를 지웠다(activation-functions 7, cross-entropy 11, backprop-optimization 13). `softmax`는 `backprop-optimization` 폴더의 절 파일을 쓰므로 그 절의 그림 4개를 `softmax/viz/`로 복사해 평서체로 옮겼다.
+
+## 글 머리 큰 그림 8차: 1권 2부 8장, 5부 14장, 6부 20장 (2026-12-26)
+
+- 범위: `ai/optimizers`(본문 절 11개), `ai/momentum-optimizer`(11개), `ai/adam-optimizer`(12개), `ai/training-memory-budget`(8개), `ai/grammar-constrained-generation`·`ai/grammar-tokenizer-decoding`·`ai/structured-generation-serving`(7+4+4개), `ai/rnn`(3개), `ai/bptt`(6개), `ai/lstm`(3개), `ai/seq2seq`(5개). 각 장의 흐름 그림과 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환, 연습문제 정답 반영을 더했다.
+- 정리: 8장 `ActivationCheckpointViz`에 없던 x₀와 ZeRO 바이트당 막대 폭을 바로잡고, 1,000층 잔차 신경망 메모리 측정과 별도 배치 20개 속도 실험을 나누어 적었다.
+
+## 글 머리 큰 그림 9차: 1권 3부·4부 9~13장 (2026-12-26)
+
+- 범위: `ai/attention-theory`, `ai/transformer-architecture`, `ai/gated-activations`, `ai/hyper-connections-residual-streams`, `ai/yarn-rope-extension`, `ai/bert`, `ai/bert-input-packing`, `ai/bert-mlm-corruption`, `ai/llm-training-stages`, `ai/supervised-fine-tuning`, `ai/dpo`, `ai/rlhf`. 3부·4부와 9~13장의 흐름 그림, 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환을 더했다.
+- 원문 대조: 본문 숫자·한계·출처 표시가 빠진 곳은 없었다. 옮기며 잘못 이어 붙인 문장 1곳, 본문보다 넓게 말한 그림 문구 1곳, 뜻이 바뀐 절 제목 1곳, 흐린 그림 문구와 장부 문장을 고쳤다.
+- 검수: 휴대폰 첫 화면에 큰 그림이 들어오도록 질문·태그·긴 장면 제목을 줄였다. 감사 스크립트는 하위 컴포넌트와 `header` 안의 절 제목까지 렌더 순서로 찾도록 고쳤다.
+- 남은 원문 문제(미수정): `alignment-methods/DPO.tsx`의 "곱해진 β·log Z(x)"는 식에서는 더해진 항이다. `hyper-connections` 5절의 "norm이 커지거나 작아지지 않는다"는 doubly-stochastic이 보장하는 범위(상한)보다 넓다. `transformer-architecture`의 PaLM RMSNorm 서술은 원 논문 확인이 필요하다.

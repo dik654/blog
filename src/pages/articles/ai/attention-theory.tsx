@@ -12,7 +12,7 @@ export default function AttentionTheoryArticle() {
 
   return (
     <div>
-      <RnnTrackLocator current="attention" question="decoder가 고정된 마지막 state 하나 대신, 지금 필요한 source 위치를 매 시점 다시 고를 수 있을까요?" fixture="한 decoder query가 세 encoder state를 채점하고 softmax weight를 만든 뒤 weighted sum context를 구성하는 과정을 추적합니다." parentHref="/cs/ai/seq2seq#limitations" parentLabel="source 전체를 마지막 state 하나에 담는 Seq2Seq 병목" secondaryHref="/cs/ai/softmax" secondaryLabel="score를 합이 1인 weight로 바꾸는 softmax" />
+      <RnnTrackLocator current="attention" question="decoder가 고정된 마지막 state 하나 대신, 지금 필요한 source 위치를 매 시점 다시 고를 수 있을까?" fixture="한 decoder query가 세 encoder state를 채점하고 softmax weight를 만든 뒤 weighted sum으로 context를 구성하는 과정을 추적한다." parentHref="/cs/ai/seq2seq#limitations" parentLabel="source 전체를 마지막 state 하나에 담는 Seq2Seq 병목" secondaryHref="/cs/ai/softmax" secondaryLabel="score를 합이 1인 weight로 바꾸는 softmax" />
       <Overview />
       <Additive />
       <Multiplicative />

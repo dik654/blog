@@ -3,12 +3,12 @@ import SceneShell from "./SftSceneShell";
 /**
  * 본문 대응: #packing — separator만 두고 standard causal mask를 쓰면 뒤 example이 앞 example을 읽고,
  * label shift가 경계를 넘으면 다음 example 첫 token이 앞 example의 target이 된다.
- * 토큰 수(A 3개 + 구분자 1개, B 3개)는 그림을 위한 가정입니다.
+ * 토큰 수(A 3개 + 구분자 1개, B 3개)는 그림을 위한 가정이다.
  * 표준 causal: 보이는 칸 7×8/2 = 28, 그중 B 행이 A 열을 보는 칸 3×4 = 12.
  * block-diagonal: A 블록 4×5/2 = 10 + B 블록 3×4/2 = 6 = 16칸.
  */
 const TOKENS = ["A₁", "A₂", "A₃", "sep", "B₁", "B₂", "B₃"] as const;
-const A_END = 3; // index 3(sep)까지 example A 블록으로 둡니다(가정).
+const A_END = 3; // index 3(sep)까지 example A 블록으로 둔다(가정).
 const N = TOKENS.length;
 const inA = (index: number) => index <= A_END;
 
@@ -24,17 +24,17 @@ const SCENES = [
   {
     label: "구분자 + 표준 causal mask",
     summary: "보이는 칸 28 · 그중 B→A 12",
-    note: "표준 causal mask는 자기 앞쪽을 모두 열어 둡니다. 구분자 sep가 있어도 B 행은 A₁~sep 열을 attention으로 읽습니다(빨간 칸 12개).",
+    note: "표준 causal mask는 자기 앞쪽을 모두 열어 둔다. 구분자 sep가 있어도 B 행은 A₁~sep 열을 attention으로 읽는다(빨간 칸 12개).",
   },
   {
     label: "Block-diagonal attention",
     summary: "보이는 칸 10 + 6 = 16",
-    note: "B 행에서 A 열을 닫으면 각 example은 자기 블록 안에서만 읽습니다. 본문은 이런 block-diagonal attention 또는 position reset 등의 구현 계약이 필요하다고 말합니다.",
+    note: "B 행에서 A 열을 닫으면 각 example은 자기 블록 안에서만 읽는다. 본문은 이런 block-diagonal attention 또는 position reset 등의 구현 계약이 필요하다고 말한다.",
   },
   {
     label: "Label shift가 경계를 넘을 때",
     summary: "sep → B₁ 짝은 끊어야 함",
-    note: "띠의 짝은 '이 위치 input → 다음 token이 target'입니다. 경계에서 shift를 그대로 두면 sep 위치가 B₁을 정답으로 받아 silent contamination이 생깁니다. 구분자를 loss에 넣을지(A₃→sep)도 따로 명시합니다.",
+    note: "띠의 짝은 '이 위치 input → 다음 token이 target'이다. 경계에서 shift를 그대로 두면 sep 위치가 B₁을 정답으로 받아 silent contamination이 생긴다. 구분자를 loss에 넣을지(A₃→sep)도 따로 명시한다.",
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function PackingAttentionViz() {
   return (
     <SceneShell
       eyebrow="Packed sequence의 attention과 label"
-      title="구분자 하나로는 뒤 example이 앞 example을 읽지 못하게 막을 수 없습니다"
-      description="두 demonstration A·B를 한 sequence에 이어 붙였습니다. 칸이 색으로 차 있으면 그 행 위치가 그 열 token을 읽을 수 있습니다. Token 수는 그림을 위한 가정입니다(가정)."
+      title="구분자 하나로는 뒤 example이 앞 example을 읽지 못하게 막을 수 없다"
+      description="두 demonstration A·B를 한 sequence에 이어 붙였다. 칸이 색으로 차 있으면 그 행 위치가 그 열 token을 읽을 수 있다. Token 수는 그림을 위한 가정이다(가정)."
       ariaLabel="packed sequence의 표준 causal mask, block-diagonal mask, 경계를 넘는 label shift 세 장면"
       scenes={SCENES}
       render={(active) => (

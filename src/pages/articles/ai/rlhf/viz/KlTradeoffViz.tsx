@@ -11,9 +11,9 @@ const RESPONSES = [
 ] as const;
 
 const SCENES = [
-  { beta: 0, label: "β = 0", note: "KL 비용을 0으로 두면 reward만 비교합니다. reward가 더 높은 B가 이깁니다." },
-  { beta: 0.4, label: "β = 0.4", note: "β가 0.4이면 A는 2.0 − 0.4×0.5 = 1.8, B는 3.0 − 0.4×3.0 = 1.8로 같아집니다. B가 reward로 얻은 1.0을 drift 비용 차이가 정확히 상쇄하는 지점입니다." },
-  { beta: 1, label: "β = 1", note: "β가 1이면 A는 1.5, B는 0.0입니다. reward 이득이 drift 비용을 넘지 못해 reference 근처의 A가 이깁니다. KL이 B를 ‘잘못된 응답’이라고 판별한 것은 아니며, 이동 비용을 비싸게 매겼을 뿐입니다." },
+  { beta: 0, label: "β = 0", note: "KL 비용을 0으로 두면 reward만 비교한다. reward가 더 높은 B가 이긴다." },
+  { beta: 0.4, label: "β = 0.4", note: "β가 0.4이면 A는 2.0 − 0.4×0.5 = 1.8, B는 3.0 − 0.4×3.0 = 1.8로 같아진다. B가 reward로 얻은 1.0을 drift 비용 차이가 정확히 상쇄하는 지점이다." },
+  { beta: 1, label: "β = 1", note: "β가 1이면 A는 1.5, B는 0.0이다. reward 이득이 drift 비용을 넘지 못해 reference 근처의 A가 이긴다. KL이 B를 ‘잘못된 응답’이라고 판별한 것은 아니고, 이동 비용을 비싸게 매겼을 뿐이다." },
 ].map((scene) => {
   const [a, b] = RESPONSES.map((r) => r.reward - scene.beta * r.kl);
   const verdict = Math.abs(a - b) < 1e-9 ? "동점" : a > b ? "A 선택" : "B 선택";
@@ -27,7 +27,7 @@ export default function KlTradeoffViz() {
     <SceneShell
       eyebrow="KL penalty"
       title="β가 커질수록 reference에서 멀어진 응답의 reward가 깎인다"
-      description="막대 전체 길이(오른쪽 끝 눈금 r)가 reward model 점수 r이고, 주황 점선 칸은 그중 β×ℓ_KL만큼 깎이는 drift 비용, 남은 파란 부분이 R_KL입니다. ℓ_KL은 응답이 reference policy에서 얼마나 멀어졌는지를 잰 값입니다. 두 응답의 r과 ℓ_KL은 가정입니다."
+      description="막대 전체 길이(오른쪽 끝 눈금 r)가 reward model 점수 r이고, 주황 점선 칸은 그중 β×ℓ_KL만큼 깎이는 drift 비용이며, 남은 파란 부분이 R_KL이다. ℓ_KL은 응답이 reference policy에서 얼마나 멀어졌는지를 잰 값이다. 두 응답의 r과 ℓ_KL은 가정이다."
       ariaLabel="β 값에 따라 두 응답의 KL 보정 reward 순서가 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -1,7 +1,7 @@
 # transformers/models/bert/modeling_bert.py — eager_attention_forward
 # (HuggingFace transformers v5.15.0). BertSelfAttention이 Q/K/V projection과
 # head 분할을 마친 뒤 실제 score·mask·softmax·value 결합을 수행하는 부분만
-# 발췌했습니다.
+# 발췌한 것이다.
 # 본문 대응: s_{ij}=q_i^⊤k_j/√d, α_{ij}=softmax_{j∈V_i}(s_{ij}), h_i=Σα_{ij}v_j
 
 def eager_attention_forward(module, query, key, value, attention_mask, scaling=None, dropout=0.0, **kwargs):

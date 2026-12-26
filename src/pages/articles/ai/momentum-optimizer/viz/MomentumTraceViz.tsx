@@ -13,19 +13,19 @@ const THETA_P = [3, 2.9, 2.8, 2.9] as const;
 
 const SCENES = [
   {
-    label: "1번째 변화율 1",
+    label: "첫 기울기 1",
     summary: "v = 0.9×0 + 1 = 1",
-    note: "기록이 0에서 시작하므로 기록은 새 변화율 1과 같습니다. 두 규칙 모두 0.1×1을 빼서 3에서 2.9로 갑니다.",
+    note: "기록이 0에서 출발해 첫 기울기 1만 남는다. 두 규칙 모두 3에서 0.1×1을 빼므로 2.9가 된다.",
   },
   {
-    label: "2번째 변화율 1",
+    label: "둘째 기울기 1",
     summary: "v = 0.9×1 + 1 = 1.9",
-    note: "회색 막대는 직전 기록의 90%인 0.9, 보라 화살표는 새 변화율 1입니다. 기록 1.9의 0.1배인 0.19를 빼서 2.71이 되고, 변화율만 쓰면 0.1만 빼서 2.8이 됩니다.",
+    note: "회색 막대는 직전 기록의 90%인 0.9다. 여기에 기울기 1(보라색 화살표)을 더하면 1.9가 남는다. 그 0.1배인 0.19를 빼면 2.71, 기울기만 써서 0.1을 빼면 2.8이다.",
   },
   {
-    label: "3번째 변화율 −1",
+    label: "셋째 기울기 −1",
     summary: "v = 1.71 − 1 = 0.71",
-    note: "−1이 기록을 1.71에서 0.71로 끌어내렸지만 0 아래로 넘기지는 못했습니다. 기록이 아직 양수라 값은 2.639로 계속 줄고, 변화율만 쓰는 규칙은 2.8에서 2.9로 되돌아갑니다.",
+    note: "1.71에 −1을 더해도 0.71이 남아 기록이 0 아래로 내려가지는 않는다. 그래서 위쪽은 2.639로 더 줄고, 이번 기울기만 쓰는 아래쪽은 2.8에서 2.9로 되돌아간다.",
   },
 ] as const;
 
@@ -78,10 +78,10 @@ function Track({ path, y, color, active, name }: { path: readonly number[]; y: n
 export default function MomentumTraceViz() {
   return (
     <SceneShell
-      eyebrow="변화율 1, 1, −1 (가정)"
-      title="같은 세 변화율이 두 규칙에서 다른 경로를 만듭니다"
-      description="위는 걸음마다 남긴 직전 기록(회색)에 새 변화율(보라)을 더해 만든 기록 v(파랑 선)입니다. 아래는 학습 값 θ가 놓이는 수직선입니다. 직전 기록을 남기는 비율 β=0.9, 기록을 이동량으로 바꾸는 배율 η=0.1과 변화율 목록은 1절의 비교용 가정입니다."
-      ariaLabel="변화율 1, 1, −1을 넣을 때 기록 v와 학습 값 θ가 바뀌는 세 단계"
+      eyebrow="기울기 1, 1, −1 (가정)"
+      title="두 수직선에서 세 번째 점은 어디로 갈까?"
+      description="직전 기록의 일부(회색)에 새 기울기(보라)를 더한 곳에 파란 선으로 기록 v를 표시했다. 아래 두 수직선에서 모델이 고칠 값 θ를 비교해 보자. 기울기와 남길 비율 β=0.9, 이동할 때 곱하는 η=0.1은 1절에서 가정한 값이다."
+      ariaLabel="기울기 1, 1, −1을 차례로 넣을 때 기록 v와 값 θ의 변화"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} 292`} className="mx-auto h-auto w-full max-w-[480px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -102,13 +102,13 @@ export default function MomentumTraceViz() {
                 <text x={x + 14} y={(vy(ret) + vy(end)) / 2 + 4} fontSize={9} fill="#7c3aed">{up ? "+1" : "−1"}</text>
                 <line x1={x - 30} x2={x + 22} y1={vy(V[step])} y2={vy(V[step])} stroke="#2563eb" strokeWidth={1.25} />
                 <text x={x + 26} y={vy(V[step]) + 4} fontSize={10} fontWeight={700} fill="#2563eb">{V[step]}</text>
-                <text x={x} y={BASE + 16} textAnchor="middle" fontSize={10} fill="#475569">{step + 1}번째 변화율 {G[step] > 0 ? "1" : "−1"}</text>
+                <text x={x} y={BASE + 16} textAnchor="middle" fontSize={10} fill="#475569">{["첫", "둘째", "셋째"][step]} 기울기 {G[step] > 0 ? "1" : "−1"}</text>
               </g>
             );
           })}
           <text x={12} y={146} fontSize={11} fontWeight={700} fill="#475569">학습 값 θ (왼쪽이 작음)</text>
-          <Track path={THETA_M} y={TRACK_M} color="#2563eb" active={active} name="기록을 0.1배 빼기" />
-          <Track path={THETA_P} y={TRACK_P} color="#d97706" active={active} name="이번 변화율만 0.1배 빼기" />
+          <Track path={THETA_M} y={TRACK_M} color="#2563eb" active={active} name="기록의 0.1배 빼기" />
+          <Track path={THETA_P} y={TRACK_P} color="#d97706" active={active} name="이번 기울기의 0.1배 빼기" />
         </svg>
       )}
     />

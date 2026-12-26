@@ -129,6 +129,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
   },
+  "ai/seq2seq": {
+    action: "keep",
+    status: "implemented",
+    reviewedAt: "2026-12-26",
+    rationale: "인코더가 넘긴 상태로 디코더가 번역문을 쓰는 한 가지 사례다. 같은 원문과 두 번역을 따라가야 학습과 생성에서 앞 토큰이 달라지는 이유를 비교할 수 있다.",
+    sharedGate: "Thank you를 읽은 뒤 고마워에서 문장을 끝내는 경우와 요를 더 쓰는 경우를 모두 추적한다. 마지막 상태로 원문을 압축하면서 생기는 한계도 같은 예로 살핀다.",
+  },
   "ai/claw-tool-system": {
     action: "keep",
     rationale:
@@ -151,6 +158,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
+  },
+  "ai/grammar-constrained-generation": {
+    action: "keep",
+    status: "implemented",
+    reviewedAt: "2026-12-26",
+    rationale: "배열 [0]을 만들고 [0 뒤에 올 기호를 고르는 한 가지 예를 쓴다. 기호와 문자열, 생성 규칙을 한 흐름으로 설명해야 후보를 미리 거르는 근거가 드러난다.",
+    sharedGate: "다섯 기호로 만든 문법에서 [0 뒤에는 닫는 대괄호와 쉼표만 온다. 토큰의 바이트 검사와 요청별 권한 검사는 뒤의 두 글에서 이어 간다.",
   },
   "ai/cfg-pushdown-automata": {
     "action": "keep",
@@ -318,13 +332,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
       "MNIST 결과는 이 글의 설정에서 나온 값으로만 쓰고 일반 정확도 주장으로 넓히지 않는다.",
   },
   "ai/training-memory-budget": {
-    action: "keep" as const,
-    status: "reviewed" as const,
-    reviewedAt: "2026-10-14",
-    rationale:
-      "weight·gradient·optimizer state 바이트 장부 하나를 checkpointing과 QLoRA·AMP 연결까지 같은 표로 이어 가며 새 concept은 1개다. 장부를 나누면 합계 검산이 끊긴다.",
-    sharedGate:
-      "16byte/param 회계는 혼합 정밀도 Adam 가정임을 밝히고 프레임워크별 실제 할당량을 대신하지 않는다.",
+    "action": "keep",
+    "status": "implemented",
+    "reviewedAt": "2026-12-26",
+    "rationale": "같은 모델에서 가중치와 기울기, Adam이 보관하는 값, 활성값을 센다. 체크포인팅과 상태 분할로 어느 항목이 줄었는지 확인하려면 나누기 전의 합계가 필요하다.",
+    "sharedGate": "혼합 정밀도 Adam의 한 구성을 가정하면 매개변수 하나당 16바이트다. 매개변수 1,000개의 모델 상태와 활성값의 크기를 따로 구한다. 실제 최고 사용량은 실행 중에 측정한다."
   },
   "ai/spiking-neural-networks": {
     action: "keep" as const,
@@ -2424,23 +2436,23 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/optimizers": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "한 갱신에 어떤 자료의 평균을 넣는지가 중심 질문입니다. 유효 개수2·6을 모으는 과정과 θ3→2.6의 실제 이동을 분리하면 잘못된 분모를 잡아내기 어려워, gradient 추정·누적·SGD 적용·갱신 횟수를 하나의 추적으로 유지합니다. 추가 기억 상태는 후속 optimizer 글이 소유합니다.",
-    "sharedGate": "유효 개수2·6, 손실합2·18, gradient합4·28을 공통 분모8로 나눠 loss2.5·gradient4, θ3→2.6을 얻습니다. 각 묶음 평균을 반씩 섞는 잘못된 목표와 대조합니다 (가정)."
+    "reviewedAt": "2026-12-26",
+    "rationale": "자료를 어떻게 묶어도 같은 평균 기울기로 한 번 갱신하는 과정이다. 분모를 고르는 이유부터 SGD 구현까지 같은 사례로 확인한다.",
+    "sharedGate": "자료 수 2와 6, 손실 합 2와 18, 기울기 합 4와 28을 쓴다. 자료 8개의 평균 손실은 2.5, 평균 기울기는 4다. 학습률이 0.1이면 θ는 3에서 2.6으로 줄어든다(가정)."
   },
   "ai/momentum-optimizer": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "방향이 반전돼도 과거 buffer가 이동을 지속시키는 이유를 세 신호1,1,−1로 설명합니다. 정규화한 EMA와 unnormalized velocity의 계수 차이, Nesterov가 같은 buffer에서 최종 방향을 바꾸는 분기를 함께 확인해야 상태의 단위를 섞지 않으므로 한 글로 유지합니다.",
-    "sharedGate": "g=[1,1,−1], β=.9, η=.1, θ0=3, v0=0에서 v=[1,1.9,.71], θ=[2.9,2.71,2.639]를 실제 SGD 원문에 대입합니다 (가정)."
+    "reviewedAt": "2026-12-26",
+    "rationale": "마지막 기울기의 부호가 바뀌어도 이전 방향으로 더 가는 이유를 살핀다. 이동평균과 누적값의 계수 차이, 네스테로프 방식의 최종 방향을 같은 기록으로 대조한다.",
+    "sharedGate": "기울기 1, 1, −1과 β=0.9, 학습률 0.1, 처음 θ=3과 누적값 0을 가정한다. 누적값은 1, 1.9, 0.71이고 θ는 2.9, 2.71, 2.639가 된다."
   },
   "ai/adam-optimizer": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "두 신호2,−2가 방향 장부에서 상쇄되고 제곱 장부에는 모두 남는 계산이 전체 질문입니다. 두 raw moment·초기 비중 보정·좌표별 분모를 따로 떼면 작은 역방향 이동 .005263의 원인을 잃으므로 실제 Adam 원문까지 한 글로 유지합니다. 별도 weight decay는 연결 글에서 다룹니다.",
-    "sharedGate": "g=[2,−2], β1=.9·β2=.999·η=.1·ε=10⁻⁸에서 첫 m=.2,v=.004와 둘째 m=−.02,v=.007996을 만들고 θ≈2.9→2.9052631584까지 실제 원문과 대조합니다 (가정)."
+    "reviewedAt": "2026-12-26",
+    "rationale": "두 기울기의 부호는 다르고 제곱은 같다. 두 평균과 초기 편향 보정, 분모까지 연결해야 두 번째 이동량이 약 0.005263인 이유를 설명할 수 있다.",
+    "sharedGate": "기울기 2, −2와 β₁=0.9, β₂=0.999, 학습률 0.1, ε=10⁻⁸을 가정한다. 첫 m=0.2, v=0.004와 둘째 m=−0.02, v=0.007996을 구하고 θ가 약 2.9에서 2.9052631584로 바뀌는지 구현과 대조한다."
   },
   "semiconductors/bands-and-doping": {
     "action": "keep",
@@ -5807,13 +5819,15 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/lstm-timeseries": "15491dc1e3895ece",
   "ai/resnet": "a9a830038b0deec4",
   "ai/compression-pipeline": "d5de8a8b3a594120",
+  "ai/seq2seq": "caefb65a2cb595a4",
   "ai/claw-tool-system": "2c96aa7fe492ac28",
   "ai/vision-transformer": "04aa668d37e33c4e",
   "ai/feature-engineering": "eea4105005f1814c",
-  "ai/cfg-pushdown-automata": "9ba59e5e617661c9",
+  "ai/grammar-constrained-generation": "21dd37ac135a21b7",
+  "ai/cfg-pushdown-automata": "87e1a8c76080f429",
   "gpu/cuda-perf-analysis": "1c6f18477388a8d8",
   "ai/mixture-of-experts": "3a34046a55b2a48f",
-  "ai/attention-theory": "b44537648bfc0ca7",
+  "ai/attention-theory": "e78c6057a89789f1",
   "markets/bond-pricing-and-yield-curve": "e526c263f0405b10",
   "blockchain/cometbft-types": "165c90c7858627e2",
   "ai/serving-benchmark-methodology": "897d757a3f9a5963",
@@ -5831,7 +5845,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/parallelism-strategy-and-placement": "d0e8d670a8f8d957",
   "ai/llm-monitoring-observability-and-drift": "3a6f3f1c5c9b34d2",
   "ai/llm-dataset-engineering-and-cleaning": "646493ec825ff5d6",
-  "ai/yarn-rope-extension": "d4e0b2a44eea3a17",
+  "ai/yarn-rope-extension": "4fca4ee5388d2a93",
   "ai/agent-approval-and-sandbox": "f2609ca424cd3c92",
   "gpu/pcie-blackwell-moe-node-build": "3b9fc344652a6edd",
   "ai/tensor-and-pipeline-parallel-inference": "b7c95993450d80e1",
@@ -5871,7 +5885,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/neural-network": "d0dfa8b86d427c74",
   "ai/perceptron": "7f767561d5291e02",
   "ai/spiking-neural-networks": "1b926250b364a442",
-  "ai/training-memory-budget": "2b283a147108a170",
+  "ai/training-memory-budget": "703c5ff51bee17cc",
   "ai/inference-engine-design-axes": "968319f386c00cfb",
   "ai/kv-cache-quantization": "9bd8541d5e978cfb",
   "ai/llama-cpp-local-inference": "5a1c86539321d6b5",
@@ -6022,10 +6036,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/aave-v3": "0ce176346a07a948",
   "blockchain/uniswap-v2": "6caa72df62555e4c",
   "ai/activation-functions": "4c7c03ab7af3bc9d",
-  "ai/adam-optimizer": "b570bc55d6199bef",
-  "ai/gated-activations": "66951c7d38aa5bcb",
-  "ai/momentum-optimizer": "177a13a2d75b049f",
-  "ai/optimizers": "8107a4e9ba0b5a43",
+  "ai/adam-optimizer": "ac412ef68efbdda3",
+  "ai/gated-activations": "91f6df1efb02058e",
+  "ai/momentum-optimizer": "d97d269af49f561c",
+  "ai/optimizers": "9003166fc363c4b2",
   "ai/rectifier-activations": "b37cf9d99fe2723d",
   "ai/vllm-serving": "aedf3d0cfb09f665",
   "blockchain/rollup-fundamentals": "d6d9c10bd3446a2a",
@@ -6167,7 +6181,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/lr-scheduling": "0bf6e0a3fd3563be",
   "ai/one-cycle-scheduling": "2c5dba31215241fe",
   "ai/warmup-scheduling": "6d4a2d403bf7f2ce",
-  "ai/transformer-architecture": "19c7e9b7d3c99411",
+  "ai/transformer-architecture": "0438ec2e477ff879",
   "ai/tokenizer": "e13a3aa92d52ae1b",
   "ai/vae": "135d0e2dc34f4a45",
   "ai/vllm-paged-attention": "71708ac98fa9d9fa",

@@ -14,6 +14,16 @@ import { LINEAR_ALGEBRA_FLOW_SHORT } from "./ai/chapter-linear-algebra.shorts.ts
 import { DERIVATIVES_FLOW_SHORT } from "./ai/chapter-derivatives.shorts.ts";
 import { PROBABILITY_FLOW_SHORT } from "./ai/chapter-probability.shorts.ts";
 import { NEURAL_NETWORKS_FLOW_SHORT } from "./ai/chapter-neural-networks.shorts.ts";
+import { OPTIMIZATION_FLOW_SHORT } from "./ai/chapter-optimization.shorts.ts";
+import { CONSTRAINED_OUTPUT_FLOW_SHORT } from "./ai/chapter-constrained-output.shorts.ts";
+import { RECURRENT_MODELS_FLOW_SHORT } from "./ai/chapter-recurrent-models.shorts.ts";
+import { ATTENTION_TRANSFORMER_FLOW_SHORT } from "./ai/chapter-attention-transformer.shorts.ts";
+import { THEORY_TRANSFORMER_FLOW_SHORT } from "./ai/part-theory-transformer.shorts.ts";
+import { BLOCK_PARTS_FLOW_SHORT } from "./ai/chapter-block-parts.shorts.ts";
+import { ENCODER_BERT_FLOW_SHORT } from "./ai/chapter-encoder-bert.shorts.ts";
+import { TRAINING_STAGES_FLOW_SHORT } from "./ai/chapter-training-stages.shorts.ts";
+import { THEORY_TRAINING_FLOW_SHORT } from "./ai/part-theory-training.shorts.ts";
+import { ALIGNMENT_FLOW_SHORT } from "./ai/chapter-alignment.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -157,6 +167,105 @@ const entries: readonly BookFlowEntry[] = [
       { target: "cross-entropy", position: { input: "확률표와 실제 기록", label: "교차 엔트로피", output: "평균 비용 1.5 대 1.75자리" } },
       { target: "reverse-mode-autodiff", position: { input: "손실까지 이어진 계산", label: "자동 미분", output: "되돌아오는 변화율 13·26·39" } },
       { target: "backprop-optimization", position: { input: "점수와 정답의 차이", label: "역전파", output: "점수 변화율 (2/3, −2/3)과 가중치·편향 변화율" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "optimization",
+    spec: OPTIMIZATION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "optimizers", position: { input: "θ=3, 평균 4", label: "경사하강", output: "θ=2.6" } },
+      { target: "momentum-optimizer", position: { input: "기울기 1, 1, −1", label: "모멘텀", output: "θ=2.639" } },
+      { target: "adam-optimizer", position: { input: "기울기 2, −2", label: "Adam", output: "θ≈2.905263" } },
+      { target: "training-memory-budget", position: { input: "매개변수 1,000개", label: "학습 메모리", output: "상태 16,000B" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "constrained-output",
+    spec: CONSTRAINED_OUTPUT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "grammar-constrained-generation", position: { input: "배열의 시작 [0", label: "문법", output: "] 또는 쉼표" } },
+      { target: "grammar-tokenizer-decoding", position: { input: "문법과 어휘표", label: "토큰 마스크", output: "허용 0번, 2번" } },
+      { target: "structured-generation-serving", position: { input: "도구 호출", label: "요청별 검사", output: "실행 또는 거절" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "recurrent-models",
+    spec: RECURRENT_MODELS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "rnn", position: { input: "입력 1, 0, 1", label: "상태 갱신", output: "약 0.654" } },
+      { target: "bptt", position: { input: "기여분 2, −1, 3", label: "시간 역전파", output: "기울기 4" } },
+      { target: "lstm", position: { input: "앞의 기억 2", label: "LSTM", output: "기억 1.375" } },
+      { target: "seq2seq", position: { input: "Thank you", label: "번역", output: "고마워요" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "attention-transformer",
+    spec: ATTENTION_TRANSFORMER_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "attention-theory", position: { input: "질의와 키·값 후보", label: "어텐션 이론", output: "비중 2/3·1/3과 섞은 값 (2,2)" } },
+      { target: "transformer-architecture", position: { input: "토큰 셋과 Q·K·V 읽기", label: "트랜스포머", output: "블록을 쌓아 어휘 128,000개의 점수" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "theory-transformer",
+    spec: THEORY_TRANSFORMER_FLOW_SHORT,
+    scenes: targets(null, "attention-transformer", "block-parts", "encoder-bert"),
+  },
+  {
+    layer: "chapter",
+    id: "block-parts",
+    spec: BLOCK_PARTS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "yarn-rope-extension", position: { input: "순서를 모르는 어텐션 블록", label: "위치 확장", output: "회전으로 넣은 위치와 L=4096→32768 확장" } },
+      { target: "gated-activations", position: { input: "위치가 들어간 층 입력", label: "게이트 활성화", output: "값 (2,−3)에 조절값을 곱한 (1.462117, 0.806824)" } },
+      { target: "hyper-connections-residual-streams", position: { input: "층이 낸 출력", label: "잔차 통로", output: "n개 stream과 섞는 행렬 제약" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "encoder-bert",
+    spec: ENCODER_BERT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "bert", position: { input: "이미 주어진 입력 전체", label: "BERT 인코더", output: "양쪽 문맥이 반영된 위치별 상태" } },
+      { target: "bert-input-packing", position: { input: "문장 쌍의 토큰 줄", label: "입력 포장", output: "같은 길이의 네 tensor" } },
+      { target: "bert-mlm-corruption", position: { input: "정렬된 네 tensor", label: "MLM", output: "선택 위치 1,500의 복원 손실" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "training-stages",
+    spec: TRAINING_STAGES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "llm-training-stages", position: { input: "코딩 요청과 학습 자료", label: "학습 단계", output: "단계마다 바뀌는 가중치·실행 조건" } },
+      { target: "supervised-fine-tuning", position: { input: "시연 응답과 프롬프트", label: "SFT", output: "응답 토큰만 채점하는 손실" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "theory-training",
+    spec: THEORY_TRAINING_FLOW_SHORT,
+    scenes: targets(null, "training-stages", "alignment"),
+  },
+  {
+    layer: "chapter",
+    id: "alignment",
+    spec: ALIGNMENT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "rlhf", position: { input: "같은 질문의 응답 쌍과 선호 비교", label: "RLHF", output: "점수 차이 1.5와 정책 갱신" } },
+      { target: "dpo", position: { input: "응답 쌍과 기준 정책의 확률", label: "DPO", output: "확률 변화 차이 2.5와 손실 0.25" } },
     ],
   },
 ];

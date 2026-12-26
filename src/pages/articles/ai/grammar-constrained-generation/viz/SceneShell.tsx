@@ -10,8 +10,9 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 모든 장면 그림을 같은 칸에 겹쳐 높이를 고정합니다. */
+/** 장면을 같은 칸에 겹쳐 가장 긴 설명을 기준으로 조작부 위치를 고정한다. */
 export default function SceneShell({
+  playbackId,
   eyebrow,
   title,
   description,
@@ -20,6 +21,7 @@ export default function SceneShell({
   scenes: items,
   render,
 }: {
+  playbackId?: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -28,7 +30,7 @@ export default function SceneShell({
   scenes: readonly ShellScene[];
   render: (active: number) => ReactNode;
 }) {
-  const scenes = useAnimatedScenes(items.length, 4600);
+  const scenes = useAnimatedScenes(items.length, 5200, { loop: false, playbackId });
   const labels = items.map((item) => item.label);
 
   return (
@@ -40,14 +42,14 @@ export default function SceneShell({
         role="group"
         aria-label={ariaLabel}
         onKeyDown={scenes.onKeyDown}
-        className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        className="flex min-h-full min-w-0 scroll-mt-24 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <StableSceneStack
           active={scenes.active}
           scenes={items.map((item) => (
             <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h4 className="text-base font-bold">{item.label}</h4>
-              <span className="font-mono text-sm font-bold text-primary">{item.summary}</span>
+              <span className="min-w-0 break-words text-sm font-bold text-primary">{item.summary}</span>
             </div>
           ))}
         />

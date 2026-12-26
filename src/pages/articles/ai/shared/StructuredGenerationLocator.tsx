@@ -4,57 +4,69 @@ const STRUCTURED_GENERATION_PATH = [
   {
     id: "formal",
     label: "언어",
-    title: "기호 → 허용 문자열",
+    title: "기호로 허용 문자열 만들기",
     href: "/cs/ai/grammar-constrained-generation",
-    parentHref: "/cs/ai/llm-sampling-strategies#logits-to-probability",
-    parentLabel: "Logit에서 다음 token을 고르는 과정",
-    question: "출력 형식을 강제하려면 먼저 무엇을 허용된 문자열이라고 정의해야 할까요?",
-    closure: "Alphabet·string·language와 production을 구분해야 생성 중 허용 후보를 계산할 기준이 생깁니다.",
+    parentHref: "/cs/ai/llm-sampling-strategies#problem",
+    parentLabel: "점수에서 다음 토큰을 고르는 과정",
+    question: "어떤 문자열을 출력해도 될까?",
+    closure: "쓸 수 있는 기호로 문자열을 만들고, 그 문자열이 언어에 속하는지 살핀다. 생성 규칙을 따라가면 지금까지 쓴 글자 뒤에 무엇이 올 수 있는지 알 수 있다.",
   },
   {
     id: "stack",
     label: "기억",
-    title: "CFG → PDA stack",
+    title: "열린 괄호를 스택에 쌓기",
     href: "/cs/ai/cfg-pushdown-automata",
     parentHref: "/cs/ai/grammar-constrained-generation#derivation",
-    parentLabel: "Production으로 문자열을 전개하는 규칙",
-    question: "괄호가 몇 겹 열렸는지 상한 없이 기억하려면 finite state에 무엇을 더해야 할까요?",
-    closure: "CFG는 재귀로 중첩을 표현하고 PDA는 열린 구조를 LIFO stack에 쌓아 입력을 따라갑니다.",
+    parentLabel: "생성 규칙으로 문자열을 만드는 법",
+    question: "괄호를 몇 겹이든 열 수 있다면 닫을 순서를 어떻게 기억할까?",
+    closure: "문맥 자유 문법(CFG)은 같은 규칙을 다시 불러 중첩을 표현한다. 푸시다운 오토마톤(PDA)은 열린 구조를 스택에 넣고 나중에 연 것부터 꺼낸다.",
   },
   {
     id: "token-mask",
     label: "제약",
-    title: "Grammar → token mask",
+    title: "토큰 마스크 만들기",
     href: "/cs/ai/grammar-tokenizer-decoding",
     parentHref: "/cs/ai/cfg-pushdown-automata#pda-stack",
-    parentLabel: "현재 prefix를 기억하는 parser state와 stack",
-    question: "문자 단위 grammar를 여러 byte가 묶인 model token의 허용 목록으로 어떻게 바꿀까요?",
-    closure: "Grammar와 tokenizer를 함께 compile하고 sequence별 matcher state에서 token bitmask를 만들어 logit에 적용합니다.",
+    parentLabel: "지금까지 읽은 글자를 기억하는 분석 상태와 스택",
+    question: "여러 바이트가 묶인 토큰도 문자 단위 규칙으로 거를 수 있을까?",
+    closure: "문법을 토크나이저와 함께 컴파일한다. 각 출력이 어디까지 진행됐는지 추적해 토큰별 허용 여부를 비트로 표시하고 그 마스크를 로짓에 적용한다.",
   },
   {
     id: "parser",
     label: "분석",
-    title: "Source edit → syntax tree",
+    title: "수정한 코드의 구문 트리 갱신하기",
     href: "/cs/ai/incremental-parsing-tree-sitter",
     parentHref: "/cs/ai/cfg-pushdown-automata#implementation-boundary",
-    parentLabel: "문법을 실행하는 parser state machine",
-    question: "이미 존재하는 source 한 부분이 바뀌었을 때 전체를 다시 읽지 않고 tree를 어떻게 갱신할까요?",
-    closure: "Tree-sitter는 edit 범위를 old tree에 반영한 뒤 바뀌지 않은 subtree를 재사용해 새 concrete syntax tree를 만듭니다.",
+    parentLabel: "문법을 따라 상태를 바꾸는 구문 분석기",
+    question: "코드 한 곳을 고쳤을 때 구문 트리의 어느 부분을 다시 만들까?",
+    closure: "Tree-sitter는 원래 트리에 수정 범위를 반영한 뒤 바뀌지 않은 하위 트리를 다시 써서 새 구체 구문 트리를 만든다.",
   },
   {
     id: "serving",
     label: "서빙",
-    title: "Schema → 실행 승인",
+    title: "형식 검사 뒤에 실행 권한 확인하기",
     href: "/cs/ai/structured-generation-serving",
     parentHref: "/cs/ai/grammar-tokenizer-decoding#matcher-boundary",
-    parentLabel: "Sequence별 matcher state와 token mask",
-    question: "요청마다 schema와 prefix가 다를 때 무엇을 공유하고 무엇을 분리해야 할까요?",
-    closure: "Compiled grammar는 정확한 identity로 공유하되 matcher state와 mask는 sequence별로 두고, syntax 뒤의 권한·사실성은 별도 validator가 검사합니다.",
+    parentLabel: "출력마다 따로 관리하는 문법 상태와 토큰 마스크",
+    question: "요청마다 스키마와 작성 중인 문자열이 다르면 어떤 계산을 함께 쓸 수 있을까?",
+    closure: "컴파일에 쓰인 조건이 일치할 때만 결과를 공유한다. 문법 검사 상태와 마스크는 출력마다 따로 둔다. 형식 검사 뒤에 내용이 사실인지, 요청자에게 실행 권한이 있는지 확인한다.",
   },
 ] as const;
 
 export type StructuredGenerationNodeId =
   (typeof STRUCTURED_GENERATION_PATH)[number]["id"];
+
+// 생성 경로와 기존 코드를 분석하는 경로는 스택을 배운 뒤에 갈라진다.
+function relatedStages(id: StructuredGenerationNodeId) {
+  const [formal, stack, mask, , serving] = STRUCTURED_GENERATION_PATH;
+  return {
+    formal: { previous: null, next: stack },
+    stack: { previous: formal, next: mask },
+    "token-mask": { previous: stack, next: serving },
+    parser: { previous: stack, next: null },
+    serving: { previous: mask, next: null },
+  }[id];
+}
 
 function StageLink({
   id,
@@ -91,9 +103,7 @@ export function StructuredGenerationLocator({
   current: StructuredGenerationNodeId;
 }) {
   const node = STRUCTURED_GENERATION_PATH.find((candidate) => candidate.id === current)!;
-  const currentIndex = STRUCTURED_GENERATION_PATH.findIndex(
-    (candidate) => candidate.id === current,
-  );
+  const { previous, next } = relatedStages(current);
 
   return (
     <aside
@@ -106,7 +116,7 @@ export function StructuredGenerationLocator({
         </Link>
         <span aria-hidden>›</span>
         <Link to="/cs/ai/llm-sampling-strategies" className="hover:text-primary">
-          다음 token 선택
+          다음 토큰 선택
         </Link>
         <span aria-hidden>›</span>
         <strong className="text-foreground" aria-current="page">
@@ -127,7 +137,7 @@ export function StructuredGenerationLocator({
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모</p>
+          <p className="text-[10px] font-bold text-muted-foreground">이해에 필요한 앞 개념</p>
           <Link
             to={node.parentHref}
             className="mt-0.5 block break-keep text-xs font-bold leading-5 hover:text-primary sm:text-sm sm:leading-6"
@@ -156,16 +166,16 @@ export function StructuredGenerationLocator({
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3 border-t border-border pt-1 text-[11px] leading-4 sm:text-xs sm:leading-5">
-        {currentIndex > 0 ? (
-          <Link to={STRUCTURED_GENERATION_PATH[currentIndex - 1].href} className="border-b border-border py-2 hover:border-primary hover:text-primary">
+        {previous ? (
+          <Link to={previous.href} className="border-b border-border py-2 hover:border-primary hover:text-primary">
             <span className="block text-[10px] text-muted-foreground">← 이전</span>
-            <strong className="break-keep">{STRUCTURED_GENERATION_PATH[currentIndex - 1].title}</strong>
+            <strong className="break-keep">{previous.title}</strong>
           </Link>
         ) : <span aria-hidden />}
-        {currentIndex < STRUCTURED_GENERATION_PATH.length - 1 ? (
-          <Link to={STRUCTURED_GENERATION_PATH[currentIndex + 1].href} className="border-b border-border py-2 text-right hover:border-primary hover:text-primary">
-            <span className="block text-[10px] text-muted-foreground">다음 →</span>
-            <strong className="break-keep">{STRUCTURED_GENERATION_PATH[currentIndex + 1].title}</strong>
+        {next ? (
+          <Link to={next.href} className="border-b border-border py-2 text-right hover:border-primary hover:text-primary">
+            <span className="block text-[10px] text-muted-foreground">이어서 읽기 →</span>
+            <strong className="break-keep">{next.title}</strong>
           </Link>
         ) : <span aria-hidden />}
       </div>
@@ -179,14 +189,11 @@ export function StructuredGenerationMapReturn({
   current: StructuredGenerationNodeId;
 }) {
   const node = STRUCTURED_GENERATION_PATH.find((candidate) => candidate.id === current)!;
-  const currentIndex = STRUCTURED_GENERATION_PATH.findIndex(
-    (candidate) => candidate.id === current,
-  );
-  const next = STRUCTURED_GENERATION_PATH[currentIndex + 1];
+  const { next } = relatedStages(current);
 
   return (
-    <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 구조화 생성 지도에 되돌려 놓기">
-      <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
+    <aside className="not-prose my-8 border-y border-border py-5" aria-label="구조화 생성에서 이 글이 설명한 내용">
+      <p className="text-[10px] font-bold text-primary">이 글에서 확인한 내용</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
         {node.closure}
       </p>
@@ -194,7 +201,7 @@ export function StructuredGenerationMapReturn({
         to={next?.href ?? node.parentHref}
         className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary"
       >
-        {next ? `${next.title}로 이어가기` : `${node.parentLabel}로 돌아가기`} →
+        {next ? next.title : node.parentLabel} →
       </Link>
     </aside>
   );

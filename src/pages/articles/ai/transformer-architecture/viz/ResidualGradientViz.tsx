@@ -14,22 +14,22 @@ const SCENES = [
   {
     label: "한 층 지남",
     summary: "1 × 0.9 = 0.9",
-    note: "본문 가정대로 layer 하나의 update가 거꾸로 흐르는 gradient를 0.9배로 줄인다고 둡니다. 출력 쪽 gradient를 1로 놓고 입력 쪽으로 한 층씩 지나갑니다.",
+    note: "본문 가정대로 layer 하나의 update가 거꾸로 흐르는 gradient를 0.9배로 줄인다고 둔다. 출력 쪽 gradient를 1로 놓고 입력 쪽으로 한 층씩 지나간다.",
   },
   {
     label: "여덟 층",
     summary: "0.9⁸ ≈ 0.430",
-    note: "줄어든 값에서 다시 0.9배가 됩니다. 매번 같은 양이 빠지는 것이 아니라 같은 비율이 곱해지므로, 8층만 지나도 절반 아래입니다.",
+    note: "줄어든 값에서 다시 0.9배가 된다. 매번 같은 양이 빠지는 것이 아니라 같은 비율이 곱해지므로 8층만 지나도 절반 아래이다.",
   },
   {
     label: "32층, F만 곱할 때",
     summary: "0.9³² ≈ 0.034 (3.4%)",
-    note: "Residual 없이 F의 Jacobian만 32번 곱하면 처음 gradient의 3.4%만 첫 layer에 도착합니다.",
+    note: "Residual 없이 F의 Jacobian만 32번 곱하면 처음 gradient의 3.4%만 첫 layer에 도착한다.",
   },
   {
     label: "Identity 항이 있을 때",
     summary: "∂y/∂x = I + ∂F/∂x",
-    note: "y = x + F(x)에서는 Jacobian에 항등 항 I가 그대로 남습니다. 이 항등 경로로 오는 몫은 각 layer에서 1배로 그대로 넘어가 32층을 지나도 줄지 않습니다. 전체 Jacobian 크기가 늘 1 이상이라는 뜻은 아니지만, F가 작아도 gradient가 완전히 사라지지 않는 이유입니다.",
+    note: "y = x + F(x)에서는 Jacobian에 항등 항 I가 그대로 남는다. 이 항등 경로로 오는 몫은 각 layer에서 1배로 그대로 넘어가 32층을 지나도 줄지 않는다. 전체 Jacobian 크기가 늘 1 이상이라는 뜻은 아니지만, F가 작아도 gradient가 완전히 사라지지 않는 이유이다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function ResidualGradientViz() {
   return (
     <SceneShell
       eyebrow="Gradient 크기"
-      title="0.9를 32번 곱하면 3.4%만 남습니다"
-      description="가로축 = 출력에서 입력 쪽으로 지난 layer 수, 세로축 = 출력 쪽 gradient를 1로 둔 상대 크기. 0.9배는 본문의 설명용 가정입니다."
+      title="0.9를 32번 곱하면 3.4%만 남는다"
+      description="가로축 = 출력에서 입력 쪽으로 지난 layer 수, 세로축 = 출력 쪽 gradient를 1로 둔 상대 크기. 0.9배는 본문의 설명용 가정이다."
       ariaLabel="Residual 없이 0.9배씩 곱해지는 gradient와 identity 경로의 비교"
       scenes={SCENES}
       render={(active) => {

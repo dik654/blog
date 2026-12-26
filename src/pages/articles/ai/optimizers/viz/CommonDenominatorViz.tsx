@@ -14,10 +14,10 @@ interface DenomScene extends ShellScene {
 }
 
 const SCENES: readonly DenomScene[] = [
-  { label: "분모를 먼저 셉니다", summary: "유효 위치 2 + 6 = 8", first: 0, second: 0, total: "", firstText: "", secondText: "", good: true, note: "최대 묶음 수만큼 자료를 먼저 모은 뒤 실제 유효 위치를 셉니다. −100은 계산에서 빼라는 표시입니다. 2와 6은 이렇게 센 수여야 하며 문자열 길이나 padding(빈칸) 포함 길이가 아닙니다." },
-  { label: "공통 분모 8로 나눕니다", summary: "0.25 + 2.25 = 2.5", first: 0.25, second: 2.25, total: "2.5", firstText: "2 ÷ 8", secondText: "18 ÷ 8", good: true, note: "num_items_in_batch는 코드에서 공통 분모를 받는 인자입니다. 값이 있으면 각 합을 8로 나눕니다. 같은 parameter에서 만든 손실이면 변화율의 합도 (4 + 28) ÷ 8 = 4입니다." },
-  { label: "분모가 None이면", summary: "(1 + 3) ÷ 2 = 2", first: 0.5, second: 1.5, total: "2", firstText: "1 ÷ 2", secondText: "3 ÷ 2", good: false, note: "num_items_in_batch가 None, 곧 공통 분모를 받지 않으면 각 호출이 자체 평균 1과 3을 만듭니다. 그것을 그대로 반씩 평균하면 2가 되어 처음 정한 목표 2.5와 달라집니다." },
-  { label: "누적 횟수로 또 나누면", summary: "2.5 ÷ 2 = 1.25", first: 0.125, second: 1.125, total: "1.25", firstText: "", secondText: "", good: false, note: "같은 분모를 쓴 손실을 누적 횟수 2로 다시 나누면 이번에는 너무 작아집니다. 외부 학습 루프가 추가로 나누는지, 분산 실행에서 합산과 평균이 어디에 있는지까지 확인해야 합니다." },
+  { label: "분모부터 계산", summary: "유효 위치 2 + 6 = 8", first: 0, second: 0, total: "", firstText: "", secondText: "", good: true, note: "정해 둔 최대 묶음 수까지 자료를 모은 뒤 −100으로 표시한 위치를 빼고 센다. 2와 6은 이렇게 센 유효 위치 수다. 문자열 길이나 패딩(빈칸)을 포함한 길이를 쓰지 않는다." },
+  { label: "공통 분모 8로 나눌 때", summary: "0.25 + 2.25 = 2.5", first: 0.25, second: 2.25, total: "2.5", firstText: "2 ÷ 8", secondText: "18 ÷ 8", good: true, note: "공통 분모를 받는 인자 num_items_in_batch에 8을 넘기면 각 합을 8로 나눈다. 같은 매개변수에서 구한 손실이면 미분값을 더해도 (4 + 28) ÷ 8 = 4가 된다." },
+  { label: "분모가 None이면", summary: "(1 + 3) ÷ 2 = 2", first: 0.5, second: 1.5, total: "2", firstText: "1 ÷ 2", secondText: "3 ÷ 2", good: false, note: "num_items_in_batch가 None이면 공통 분모를 받지 않아 각 호출에서 평균 1과 3을 얻는다. 이 둘을 반씩 섞으면 2가 되어 목표인 2.5와 달라진다." },
+  { label: "누적 횟수로 또 나누면", summary: "2.5 ÷ 2 = 1.25", first: 0.125, second: 1.125, total: "1.25", firstText: "", secondText: "", good: false, note: "공통 분모를 쓴 손실을 누적 횟수 2로 또 나누면 너무 작아진다. 바깥 반복문에서 한 번 더 나누는지, 분산 실행에서 어디서 더하고 평균을 내는지 확인한다." },
 ];
 
 const AXIS_MAX = 3;
@@ -46,8 +46,8 @@ export default function CommonDenominatorViz() {
   return (
     <SceneShell
       eyebrow="공통 분모"
-      title="어느 분모로 몇 번 나누느냐에 따라 2.5가 2도 1.25도 됩니다"
-      description="오차 합 2와 18, 유효 위치 2와 6은 첫 사례의 가정이며 실제 모델을 실행해 측정한 값이 아닙니다 (가정). 눈금은 같고 점선이 목표 2.5입니다. −100 칸의 개수는 설명을 위해 고른 것입니다 (가정)."
+      title="같은 손실 합에서 2.5와 2, 1.25가 나오는 이유"
+      description="오차 합 2와 18, 유효 위치 수 2와 6은 첫 사례처럼 가정한 값으로 실제로 측정하지 않았다 (가정). 눈금은 같고 점선은 목표 2.5를 가리킨다. −100을 몇 칸에 쓸지도 예시를 위해 정했다 (가정)."
       ariaLabel="공통 분모 유무와 이중 나눔에 따른 오차 평균 비교"
       scenes={SCENES}
       render={(active) => {

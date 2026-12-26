@@ -30,31 +30,58 @@ const warn = (message) => warnings.push(message);
 /** 본문 절이 아닌 공통 끝 절 id(선수 개념·용어·개념 그래프·연습·예측 질문·근거). 장면 대상에서 뺀다. */
 const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract)$/;
 
-/** 글 파일에서 본문 절 id를 JSX 순서대로 뽑는다(<section id> 바로 뒤에 <h2>가 오는 것). */
+/**
+ * 글 파일에서 본문 절 id를 렌더 순서대로 뽑는다(<section id> 바로 뒤에 <h2>나 <SectionHead>가 오는 것).
+ * default export에서 시작해 JSX에 쓴 컴포넌트를 그 자리에서 따라 들어간다: 같은 파일의 함수,
+ * 상대 경로("./", "../")에서 default import한 파일, `export { default } from` 재수출.
+ */
 export function mainSectionIds(articleFile) {
-  const source = fs.readFileSync(articleFile, "utf8");
-  const dir = path.dirname(articleFile);
-  const files = [];
-  const imports = new Map();
-  for (const m of source.matchAll(/import\s+(\w+)\s+from\s+"(\.\/[^"]+)"/g)) imports.set(m[1], m[2]);
-  const used = [...source.matchAll(/<(\w+)\b[^>]*\/?>/g)].map((m) => m[1]).filter((name) => imports.has(name));
-  // 한 줄로 본문을 다시 내보내는 글도 실제 절이 있는 파일까지 확인한다.
-  const reexports = [...source.matchAll(/export\s*\{\s*default\s*\}\s*from\s*["'](\.\/[^"']+)["']/g)].map((m) => m[1]);
-  for (const target of [...reexports, ...used.map((name) => imports.get(name))]) {
-    const base = path.resolve(dir, target);
-    const file = [".tsx", ".ts", "/index.tsx"].map((ext) => base + ext).find((f) => fs.existsSync(f));
-    if (file && !files.includes(file)) files.push(file);
-  }
   const ids = [];
-  for (const file of [articleFile, ...files]) {
-    const text = fs.readFileSync(file, "utf8");
-    for (const m of text.matchAll(/<section\b[^>]*\bid=["{`']+([^"'`}]+)["'`}]/g)) {
-      const after = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
-      const nextSection = after.search(/<section\b/);
-      const h2 = after.search(/<h2\b/);
-      if (h2 >= 0 && (nextSection < 0 || h2 < nextSection) && !COMMON_END.test(m[1]) && !ids.includes(m[1])) ids.push(m[1]);
+  const visited = new Set();
+  const resolveFile = (from, target) => {
+    const base = path.resolve(path.dirname(from), target);
+    return [".tsx", ".ts", "/index.tsx"].map((ext) => base + ext).find((f) => fs.existsSync(f));
+  };
+  function visit(file, name) {
+    const key = `${file}#${name ?? "default"}`;
+    if (visited.has(key)) return;
+    visited.add(key);
+    const source = fs.readFileSync(file, "utf8");
+    const reexport = source.match(/export\s*\{\s*default\s*\}\s*from\s*["'](\.{1,2}\/[^"']+)["']/);
+    if (!name && reexport) {
+      const next = resolveFile(file, reexport[1]);
+      if (next) visit(next);
+      return;
+    }
+    const imports = new Map();
+    for (const m of source.matchAll(/import\s+(\w+)\s+from\s+["'](\.{1,2}\/[^"']+)["']/g)) imports.set(m[1], m[2]);
+    // 최상위 선언 단위로 잘라, 렌더되는 함수의 본문만 읽는다.
+    const starts = [...source.matchAll(/^(export\s+default\s+)?(?:export\s+)?(?:function|const)\s+(\w+)/gm)];
+    const blocks = starts.map((m, i) => ({
+      name: m[2],
+      isDefault: Boolean(m[1]),
+      text: source.slice(m.index, starts[i + 1]?.index ?? source.length),
+    }));
+    const defaultName = source.match(/^export\s+default\s+(\w+)\s*;/m)?.[1];
+    const block = name
+      ? blocks.find((b) => b.name === name)
+      : blocks.find((b) => b.isDefault || b.name === defaultName);
+    const text = block?.text ?? source;
+    for (const m of text.matchAll(/<section\b[^>]*\bid=["{`']+([^"'`}]+)["'`}]|<([A-Z]\w*)\b/g)) {
+      if (m[1]) {
+        const after = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
+        const nextSection = after.search(/<section\b/);
+        const heading = after.search(/<(?:h2|SectionHead)\b/);
+        if (heading >= 0 && (nextSection < 0 || heading < nextSection) && !COMMON_END.test(m[1]) && !ids.includes(m[1])) ids.push(m[1]);
+      } else if (blocks.some((b) => b.name === m[2])) {
+        visit(file, m[2]);
+      } else if (imports.has(m[2])) {
+        const next = resolveFile(file, imports.get(m[2]));
+        if (next) visit(next);
+      }
     }
   }
+  visit(articleFile);
   return ids;
 }
 

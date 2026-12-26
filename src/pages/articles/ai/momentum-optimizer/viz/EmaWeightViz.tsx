@@ -8,9 +8,9 @@ const AGES = Array.from({ length: 15 }, (_, j) => j);
 const REL = AGES.map((j) => 0.9 ** j);
 
 const SCENES = [
-  { label: "상대 가중치", summary: "0.9¹⁰ ≈ 0.349", note: "한 단계 오래될 때마다 이번 신호 대비 몫에 0.9가 한 번 더 곱해집니다. 10단계 전 신호(파랑)는 이번 신호의 약 0.349배입니다." },
-  { label: "정규화한 평균의 실제 계수", summary: "0.1 × 0.9¹⁰ ≈ 0.0349", note: "정규화한 EMA는 새 신호에 1−β=0.1을 곱하므로 모양은 같고 높이만 10분의 1입니다. 점선이 앞 장면의 상대 가중치입니다." },
-  { label: "최근 10개 창과 비교", summary: "10단계 전 이후도 0이 아님", note: "최근 10개만 남기는 창은 점선 상자 밖의 기여를 버립니다. EMA에서는 10단계 전 이후 막대(파랑)도 계속 작아질 뿐 0이 되지 않습니다." },
+  { label: "상대 가중치", summary: "0.9¹⁰ ≈ 0.349", note: "갱신할 때마다 이전 기울기의 가중치에 0.9를 곱한다. 파란 막대는 10번 전 기울기의 가중치로, 이번 기울기의 약 0.349배다." },
+  { label: "정규화한 평균의 실제 계수", summary: "0.1 × 0.9¹⁰ ≈ 0.0349", note: "정규화한 EMA는 새 기울기에 1−β=0.1을 곱한다. 그래서 막대 모양은 앞 장면의 상대 가중치(점선)와 같고 높이만 10분의 1로 줄어든다." },
+  { label: "최근 10개만 남길 때와 비교", summary: "10번 전의 가중치도 0보다 크다", note: "최근 10개만 남기면 점선 밖의 기울기는 평균에서 빠진다. EMA에서는 10번 전과 그보다 오래된 기울기의 가중치(파란 막대)도 작아질 뿐 0이 되지는 않는다." },
 ] as const;
 
 const W = 360;
@@ -27,9 +27,9 @@ export default function EmaWeightViz() {
   return (
     <SceneShell
       eyebrow="β = 0.9"
-      title="과거 신호의 몫은 한 단계마다 0.9배로 줄 뿐 사라지지 않습니다"
-      description="막대 하나가 j단계 전 신호의 몫입니다. 왼쪽 끝이 이번 신호(j=0)이고, 14단계 전까지만 그렸습니다. 세로축은 세 장면 모두 0부터 1입니다."
-      ariaLabel="β=0.9에서 과거 신호의 상대 가중치와 실제 계수, 최근 10개 창과의 차이"
+      title="10번 전에 구한 기울기는 얼마나 남았을까?"
+      description="왼쪽 끝이 이번 기울기(j=0)다. 오른쪽으로 갈수록 오래된 기울기로, 14번 전까지 그렸다. 막대의 높이는 j번 전 기울기의 몫을 나타내며 세 장면 모두 세로축은 0부터 1까지다."
+      ariaLabel="β=0.9에서 과거 기울기의 상대 가중치와 실제 계수, 최근 10개만 쓸 때와의 차이"
       scenes={SCENES}
       render={(active) => {
         const scale = active === 1 ? 0.1 : 1;
@@ -44,7 +44,7 @@ export default function EmaWeightViz() {
             {active === 2 && (
               <g>
                 <rect x={LEFT + 1} y={TOP_Y - 14} width={SLOT * 10 - 2} height={BASE_Y - TOP_Y + 14} rx={4} fill="none" stroke="#475569" strokeWidth={1} strokeDasharray="4 3" />
-                <text x={LEFT + 6} y={TOP_Y - 3} fontSize={10} fill="#475569">최근 10개 창이 남기는 범위</text>
+                <text x={LEFT + 6} y={TOP_Y - 3} fontSize={10} fill="#475569">최근 10개만 남기는 범위</text>
               </g>
             )}
             {REL.map((value, j) => {
@@ -66,7 +66,7 @@ export default function EmaWeightViz() {
             {[0, 5, 10, 14].map((j) => (
               <text key={j} x={bx(j) + BAR_W / 2} y={BASE_Y + 15} textAnchor="middle" fontSize={10} fill="#64748b">{j}</text>
             ))}
-            <text x={(LEFT + RIGHT) / 2} y={BASE_Y + 34} textAnchor="middle" fontSize={10} fill="#64748b">j단계 전 (왼쪽 0 = 이번 신호)</text>
+            <text x={(LEFT + RIGHT) / 2} y={BASE_Y + 34} textAnchor="middle" fontSize={10} fill="#64748b">j번 전 (왼쪽 0 = 이번 기울기)</text>
           </svg>
         );
       }}

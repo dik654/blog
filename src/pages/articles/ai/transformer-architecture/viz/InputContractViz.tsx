@@ -11,7 +11,7 @@ export default function InputContractViz() {
   return (
     <VizFrame
       eyebrow="Tensor boundary"
-      title="같은 sequence에 붙는 입력이라도 역할과 broadcast 축이 다릅니다"
+      title="같은 sequence에 붙는 입력이라도 역할과 broadcast 축이 다르다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([name, shape, role]) => (

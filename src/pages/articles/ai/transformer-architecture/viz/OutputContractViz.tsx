@@ -11,7 +11,7 @@ export default function OutputContractViz() {
   return (
     <VizFrame
       eyebrow="Head boundary"
-      title="같은 logits에서 training과 inference가 서로 다른 경로로 갈라집니다"
+      title="같은 logits에서 training과 inference가 서로 다른 경로로 갈라진다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {path.map(([name, operator, output], index) => (
