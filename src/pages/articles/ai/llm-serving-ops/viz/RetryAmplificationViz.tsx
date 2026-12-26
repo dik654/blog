@@ -14,28 +14,28 @@ const SCENES = [
     summary: "1 × 1 × 4 = 4번",
     client: 1,
     gateway: 1,
-    note: "provider SDK 한 계층만 재시도하면 사용자 요청 하나가 backend를 최대 4번 부릅니다. 첫 시도 1번에 재시도 3번을 더한 수입니다.",
+    note: "provider SDK 한 계층만 재시도하면 사용자 요청 하나가 backend를 최대 4번 부른다. 첫 시도 1번에 재시도 3번을 더한 수다.",
   },
   {
     label: "gateway도 재시도",
     summary: "1 × 4 × 4 = 16번",
     client: 1,
     gateway: 4,
-    note: "gateway가 SDK 호출을 4번까지 다시 보내고, 그 하나하나 안에서 SDK가 또 4번까지 시도합니다. 더하는 것이 아니라 곱해집니다.",
+    note: "gateway가 SDK 호출을 4번까지 다시 보내면 그 하나하나 안에서 SDK가 또 4번까지 시도한다. 횟수는 더해지지 않고 곱해진다.",
   },
   {
     label: "client까지 재시도",
     summary: "4 × 4 × 4 = 64번",
     client: 4,
     gateway: 4,
-    note: "세 계층이 모두 재시도하면 장애 중 사용자 요청 하나가 backend 호출 최대 64번이 됩니다. 이미 아픈 backend에 부하가 몰리는 이유입니다.",
+    note: "세 계층이 모두 재시도하면 장애 중 사용자 요청 하나가 backend 호출 최대 64번으로 불어난다. 이미 아픈 backend에 부하가 몰리는 이유다.",
   },
   {
     label: "한 계층만 소유",
     summary: "최대 4번 · 남은 시간 안에서만",
     client: 1,
     gateway: 1,
-    note: "전체 deadline은 최상위 계층이 소유해 아래로 남은 시간과 허용 시도 수를 넘기고, 재시도는 gateway와 SDK 중 한 계층(여기서는 SDK)만 맡습니다. 다음 시도가 남은 deadline 안에 들어오지 않으면 4번을 채우기 전에도 멈춥니다.",
+    note: "전체 deadline은 최상위 계층이 쥐고 아래로 남은 시간과 허용 시도 수를 넘기며, 재시도는 gateway와 SDK 가운데 한 계층(여기서는 SDK)만 맡는다. 다음 시도가 남은 deadline에 들어오지 않으면 4번을 채우기 전에도 멈춘다.",
   },
 ] as const;
 
@@ -46,8 +46,8 @@ export default function RetryAmplificationViz() {
   return (
     <SceneShell
       eyebrow="Retry amplification"
-      title="계층마다 재시도하면 backend 호출은 곱으로 늘어납니다"
-      description="점 하나가 backend 호출 한 번입니다. 큰 칸은 client의 시도, 그 안의 세로줄은 gateway의 시도, 줄 안의 점은 provider SDK의 시도입니다. '세 번 재시도'를 첫 시도 1번 + 재시도 3번으로 세고, 장애 중이라 모든 시도가 실패하는 최악의 경우를 그렸습니다(가정)."
+      title="계층마다 재시도하면 backend 호출은 곱으로 늘어난다"
+      description="점 하나가 backend 호출 한 번이다. 큰 칸은 client의 시도, 그 안의 세로줄은 gateway의 시도, 줄 안의 점은 provider SDK의 시도다. '세 번 재시도'는 첫 시도 1번 + 재시도 3번으로 세고, 장애 중이라 모든 시도가 실패하는 최악의 경우를 그렸다(가정)."
       ariaLabel="client, gateway, SDK가 각각 재시도할 때 backend 호출 수가 4, 16, 64로 곱해지는 과정"
       scenes={SCENES}
       render={(active) => {

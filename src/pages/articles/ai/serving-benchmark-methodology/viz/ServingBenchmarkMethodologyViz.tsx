@@ -24,10 +24,10 @@ const SCENE_LAMBDA = [2, 5, 8, 9.5] as const;
 const LAMBDAS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 8.5, 9, 9.25, 9.5, 9.75] as const;
 
 const NOTES = [
-  "Utilization 20 % 에서는 도착했을 때 서버가 놀고 있을 확률이 높아 체류 시간 0.125 s 가 service time 0.1 s 와 거의 같습니다. Throughput 은 λ 그대로 2 req/s 입니다.",
-  "λ = 5 에서 체류 시간은 1/(10−5) = 0.2 s 로 service time 의 두 배입니다. 절반이 기다림입니다. Throughput 은 여전히 λ 를 그대로 따라 5 req/s 입니다.",
-  "λ = 8 에서 체류 시간은 0.5 s, queueing delay 는 0.4 s 로 service time 의 네 배입니다. Throughput 은 8 req/s 로 아직 오르지만 latency 곡선은 이미 꺾이기 시작했습니다.",
-  "λ = 9.5 에서 체류 시간은 2.0 s, 대기열에는 평균 L = λW = 19 개가 있습니다. Throughput 은 9.5 로 μ 에 붙었고 saturation point 직전입니다. λ 가 10 을 넘으면 정상 상태가 없습니다.",
+  "Utilization 20 %에서는 도착했을 때 서버가 놀고 있기 쉬워 체류 시간 0.125 s가 service time 0.1 s와 거의 같다. Throughput은 λ 그대로 2 req/s다.",
+  "λ = 5에서 체류 시간은 1/(10−5) = 0.2 s, service time의 두 배이니 절반이 기다림인 셈이다. Throughput은 여전히 λ를 따라 5 req/s다.",
+  "λ = 8에서 체류 시간은 0.5 s이고 그중 queueing delay 0.4 s가 service time의 네 배다. Throughput은 8 req/s로 아직 오르는데 latency 곡선은 벌써 꺾이기 시작했다.",
+  "λ = 9.5에서 체류 시간은 2.0 s, 대기열에는 평균 L = λW = 19개가 있다. Throughput은 9.5로 μ에 바짝 붙어 saturation point 직전이며, λ가 10을 넘으면 정상 상태가 없다.",
 ] as const;
 
 interface Point {
@@ -59,9 +59,9 @@ export default function ServingBenchmarkMethodologyViz() {
   return (
     <VizFrame
       eyebrow="Utilization–latency curve"
-      title="Throughput 은 μ 에서 포화하고 latency 는 그 전에 먼저 꺾여 오릅니다"
-      description="μ = 10 req/s 인 M/M/1 서버에 offered load λ 를 올립니다. 파란 선은 처리한 throughput(왼쪽 축), 주황 선은 평균 체류 시간 W = 1/(μ−λ)(오른쪽 축) 입니다. 장면마다 곡선이 현재 λ 까지 그려집니다."
-      note="M/M/1 은 직관용 model 입니다. 실제 LLM serving 은 batch 가 μ 를 바꾸고 service time 이 출력 길이를 따르므로 곡선의 무릎 위치는 λ sweep 으로 실측해야 합니다."
+      title="Throughput은 μ에서 포화하고 latency는 그 전에 꺾여 오른다"
+      description="μ = 10 req/s인 M/M/1 서버에 offered load λ를 올린다. 파란 선은 처리한 throughput(왼쪽 축), 주황 선은 평균 체류 시간 W = 1/(μ−λ)(오른쪽 축)다. 장면마다 곡선이 현재 λ까지 그려진다."
+      note="M/M/1은 직관용 model이다. 실제 LLM serving은 batch가 μ를 바꾸고 service time이 출력 길이를 따르므로, 곡선의 무릎 위치는 λ sweep으로 실측해야 한다."
     >
       <div
         id={scenes.playbackId}

@@ -12,8 +12,8 @@ export default function GatewayPolicyViz() {
   return (
     <VizFrame
       eyebrow="Gateway policy"
-      title="먼저 호환되지 않는 backend를 제외하고, 남은 후보에서 route를 고릅니다"
-      description="Fallback은 단순한 모델명 교체가 아니라 같은 capability·privacy·latency 계약을 만족하는 후보 사이의 전환이어야 합니다."
+      title="호환되지 않는 backend부터 빼고, 남은 후보에서 route를 고른다"
+      description="Fallback은 model 이름만 바꾸는 일이 아니다. 같은 capability·privacy·latency 계약을 만족하는 후보끼리 갈아타야 한다."
     >
       <ol className="grid gap-5 md:grid-cols-5">
         {stages.map(([title, body], index) => (

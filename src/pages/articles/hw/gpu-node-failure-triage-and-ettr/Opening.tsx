@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { TRIAGE_LADDER_SHORT } from "./viz/triage.shorts";
+import { FAILURE_CLASSES_SHORT } from "./viz/classes.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 학습 작업 128 GPU 중 한 장이 사라진 새벽</h2>
+        <ShortExplainer spec={TRIAGE_LADDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 서버 16대(노드당 8장, 모두 128장)로 학습 하나를 돌리는 중에 7번 노드의 GPU 한 장이 로그에 Xid 79를 남겼다고 해 보자(설명용 가정). 작업은 멈췄고 나머지 127장은 놀고 있다. 누가 무엇을 해야 다시 돌아갈까?
@@ -31,6 +33,7 @@ export default function Opening() {
 
       <section id="failure-classes" data-teach-level="A" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 고장은 얼마나 눈에 띄느냐에 따라 세 부류로 갈린다</h2>
+        <ShortExplainer spec={FAILURE_CLASSES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             같은 GPU 고장도 시스템이 알아채는 방식이 달라서, 눈에 띄는 정도로 나누면 대응이 갈린다. 첫째는 명시적 고장으로, 드라이버가 오류 번호를 남기거나 프로세스가 종료 코드와 함께 죽는다. 다루기 가장 쉽고 가장 흔하다.
@@ -48,7 +51,6 @@ export default function Opening() {
             Meta의 분석은 이 어려움을 증상과 원인의 관계로 풀어 쓴다. 같은 증상에도 원인 후보가 여럿이고, 원인은 사용자 코드, 시스템 소프트웨어(드라이버·PyTorch·OS), 하드웨어 세 영역 어디에나 있을 수 있다. 그래서 운영자는 애매한 증상에서 원인을 추론할 수밖에 없다.
           </p>
         </div>
-        <ShortExplainer spec={TRIAGE_LADDER_SHORT} />
         <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">명시적 고장의 단서, Xid 번호</h3>
           <p className="leading-7">

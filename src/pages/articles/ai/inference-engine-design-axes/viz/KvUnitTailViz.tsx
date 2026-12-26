@@ -24,28 +24,28 @@ const STATES: readonly Scene[] = [
     allocated: 512,
     read: 500,
     layers: "층마다 block 32개",
-    note: "500 ÷ 16을 올리면 block 32개, 512칸입니다. 마지막 block에 12칸이 빕니다. block 번호는 32개 층이 함께 쓰지만 저장은 층마다 따로 된 tensor에 있습니다.",
+    note: "500 ÷ 16을 올리면 block 32개, 512칸이고 마지막 block에 12칸이 빈다. block 번호는 32개 층이 함께 쓰되 저장은 층마다 따로 된 tensor에 있다.",
   },
   {
     unit: 32,
     allocated: 512,
     read: 500,
     layers: "block 하나에 32개 층",
-    note: "500 ÷ 32를 올리면 block 16개, 역시 512칸이고 12칸이 빕니다. block 하나가 32개 층의 K·V를 모두 담아 한 번에 옮길 수 있습니다.",
+    note: "500 ÷ 32를 올리면 block 16개, 여기서도 512칸에 12칸이 빈다. block 하나가 32개 층의 K·V를 모두 담으니 한 번에 옮길 수 있다.",
   },
   {
     unit: 1,
     allocated: 500,
     read: 500,
     layers: "층마다 칸 500개",
-    note: "칸이 token 하나라 빈칸이 없습니다. 대신 요청마다 위치→칸 번호 표 한 줄을 들고 다니고, 칸 번호는 흩어져 있을 수 있습니다.",
+    note: "칸이 token 하나라 빈칸이 없다. 대신 요청마다 위치→칸 번호 표 한 줄을 들고 다니는데, 칸 번호는 흩어져 있을 수 있다.",
   },
   {
     unit: 1,
     allocated: 500,
     read: 512,
     layers: "칸에 대화 표시",
-    note: "cell 500개를 쓰지만 attention은 앞에서부터 256 단위로 올린 512칸을 읽고, 이 요청 것이 아닌 12칸을 −∞로 지웁니다. 빈칸이 읽기 쪽으로 옮겨 갑니다.",
+    note: "cell은 500개를 쓰지만 attention은 앞에서부터 256 단위로 올린 512칸을 읽고, 이 요청 것이 아닌 12칸을 −∞로 지운다. 빈칸이 읽기 쪽으로 옮겨 간 셈이다.",
   },
 ];
 
@@ -59,9 +59,9 @@ export default function KvUnitTailViz() {
   return (
     <VizFrame
       eyebrow="KV storage unit"
-      title="저장 단위가 커질수록 마지막 칸이 비고, 단위를 없애면 읽는 쪽이 넓어집니다"
-      description="가로 막대는 요청 하나의 KV 자리입니다. 진한 부분은 실제 500 token, 옅은 부분은 잡았지만 비어 있는 칸, 붉은 테두리는 attention이 읽는 범위입니다."
-      note="요청 길이 500은 3절의 입력 200과 실제 출력 300을 더한 값입니다. 세로선은 block 경계입니다."
+      title="단위가 크면 마지막 칸이 비고, 없애면 읽기가 넓어진다"
+      description="가로 막대는 요청 하나의 KV 자리다. 진한 부분은 실제 500 token, 옅은 부분은 잡았지만 비어 있는 칸, 붉은 테두리는 attention이 읽는 범위다."
+      note="요청 길이 500은 3절의 입력 200에 실제 출력 300을 더한 값이다. 세로선은 block 경계다."
     >
       <div
         id={scenes.playbackId}

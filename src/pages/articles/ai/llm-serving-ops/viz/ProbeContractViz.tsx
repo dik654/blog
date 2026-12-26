@@ -22,7 +22,7 @@ export default function ProbeContractViz() {
   return (
     <VizFrame
       eyebrow="Probe semantics"
-      title="세 probe는 질문도 실패했을 때의 동작도 다릅니다"
+      title="세 probe는 묻는 것도, 실패했을 때 하는 일도 다르다"
     >
       <div className="grid gap-5 md:grid-cols-3">
         {probes.map(([name, question, action]) => (

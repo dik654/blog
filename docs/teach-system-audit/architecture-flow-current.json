@@ -3010,7 +3010,7 @@
     {
       "route": "ai/inference-cost-and-capacity-planning",
       "publicPath": "cs/ai/inference-cost-and-capacity-planning",
-      "title": "추론 비용과 용량은 측정한 처리량에서 함께 계산합니다",
+      "title": "추론 비용과 용량은 측정한 처리량에서 함께 계산한다",
       "sourcePath": "src/pages/articles/ai/inference-cost-and-capacity-planning.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -3026,7 +3026,7 @@
     {
       "route": "ai/inference-engine-design-axes",
       "publicPath": "cs/ai/inference-engine-design-axes",
-      "title": "추론 엔진 비교: 같은 요청을 다섯 결정이 다르게 처리합니다",
+      "title": "추론 엔진 비교: 같은 요청을 다섯 결정이 다르게 처리한다",
       "sourcePath": "src/pages/articles/ai/inference-engine-design-axes.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -3042,7 +3042,7 @@
     {
       "route": "ai/inference-failure-absorption",
       "publicPath": "cs/ai/inference-failure-absorption",
-      "title": "같은 장애라도 요청이 어디까지 갔느냐에 따라 결과가 갈립니다",
+      "title": "같은 장애라도 요청이 어디까지 갔느냐에 따라 결과가 갈린다",
       "sourcePath": "src/pages/articles/ai/inference-failure-absorption.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -6082,7 +6082,7 @@
     {
       "route": "ai/serving-benchmark-methodology",
       "publicPath": "cs/ai/serving-benchmark-methodology",
-      "title": "서빙 성능은 부하를 단계적으로 높여 정상 구간에서 비교합니다",
+      "title": "서빙 성능은 부하를 단계적으로 높여 정상 구간에서 비교한다",
       "sourcePath": "src/pages/articles/ai/serving-benchmark-methodology.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13602,7 +13602,7 @@
     {
       "route": "gpu/dc-grid-impact-assessment-korea",
       "publicPath": "cs/gpu/dc-grid-impact-assessment-korea",
-      "title": "10MW를 넘으면 받는 심사: 전력계통영향평가와 전기를 받는 일정",
+      "title": "10MW 이상이면 받는 심사: 전력계통영향평가와 전기를 받는 일정",
       "sourcePath": "src/pages/articles/hw/dc-grid-impact-assessment-korea.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13682,7 +13682,7 @@
     {
       "route": "gpu/dc-liquid-cooling-building-retrofit",
       "publicPath": "cs/gpu/dc-liquid-cooling-building-retrofit",
-      "title": "수냉은 건물에 무엇을 요구하나: 배관, 층고, 그리고 개조가 어려운 이유",
+      "title": "수냉은 건물에 무엇을 요구하나: 배관·층고·개조",
       "sourcePath": "src/pages/articles/hw/dc-liquid-cooling-building-retrofit.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MODEL_SLEEP_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -27,6 +29,7 @@ export default function Limits() {
     <>
       <section id="limits" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 한계: 호스트 메모리, 큰 모델, 그리고 제어 경로의 제약</h2>
+        <ShortExplainer spec={MODEL_SLEEP_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             레벨 1은 재운 모델마다 호스트 메모리를 쓴다. 모델이 수십 개이거나 클수록 호스트 메모리가 먼저 바닥나고, 그때부터는 레벨 2나 디스크에서 올리기로 내려가 깨우는 시간이 몇 배로 늘어난다.

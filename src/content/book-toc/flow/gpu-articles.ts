@@ -65,4 +65,55 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "kubernetes-vs-slurm-gpu-scheduling": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
   },
+  "dc-ai-build-korea-map": {
+    scenes: [{ target: "overview" }, { target: "gates" }, { target: "rack-overflow" }, { target: "korea-gates" }, { target: "responses" }, { target: "read-status" }, { target: "reading-order" }],
+  },
+  "dc-construction-commissioning": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "levels" }, { target: "cost" }, { target: "longlead" }, { target: "modular" }, { target: "boundary" }],
+  },
+  "dc-floor-load-structure": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "design-values" }, { target: "raised-floor" }, { target: "other-loads" }, { target: "routes" }, { target: "limits" }],
+  },
+  "dc-liquid-cooling-building-retrofit": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "methods" }, { target: "residual" }, { target: "retrofit" }, { target: "boundary" }, { target: "limits" }],
+  },
+  "dc-rack-hvdc-power": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "claims" }, { target: "sidecar" }, { target: "smoothing" }, { target: "boundary" }],
+  },
+  "dc-site-tier-telecom-entry": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "tier-names" }, { target: "telecom" }, { target: "mmr" }, { target: "landing" }],
+  },
+  "dc-water-use-cooling": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "wue" }, { target: "dry" }, { target: "closed-loop" }, { target: "tradeoff" }, { target: "korea" }],
+  },
+  "gpu-node-failure-triage-and-ettr": {
+    scenes: [{ target: "overview" }, { target: "failure-classes" }, { target: "fast-isolation" }, { target: "ettr-and-history" }, { target: "limits" }],
+  },
+  "dc-colocation-due-diligence-ai": {
+    scenes: [{ target: "overview" }, { target: "power-confirmed" }, { target: "rack-kw" }, { target: "floor-load" }, { target: "liquid-boundary" }, { target: "tier" }, { target: "telecom" }, { target: "battery-zone" }, { target: "checklist" }],
+  },
+  "dc-grid-impact-assessment-korea": {
+    scenes: [{ target: "overview" }, { target: "paper-trail" }, { target: "calendar" }, { target: "load-rate" }, { target: "where-10mw" }, { target: "pass-rate" }, { target: "supply-refusal" }, { target: "hoarding" }, { target: "transmission" }, { target: "year-2027" }],
+  },
+  "dc-korea-power-price-ppa-selfgen": {
+    scenes: [{ target: "overview" }, { target: "hikes" }, { target: "regional" }, { target: "ppa-24h" }, { target: "direct-buy" }, { target: "special-zone" }, { target: "selfgen" }, { target: "nonrenewable" }, { target: "supply-plan" }],
+  },
+  "dc-korea-siting-permits-opposition": {
+    scenes: [{ target: "overview" }, { target: "permit-chain" }, { target: "emf-numbers" }, { target: "heat-noise-line" }, { target: "cases" }, { target: "small-sites" }, { target: "decentralization" }, { target: "checklist" }],
+  },
+  "dc-cooling-operations": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
+  },
+  "dc-incident-response": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
+  },
+  "dc-power-intake-path": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
+  },
+  "dc-power-usage-billing": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
+  },
+  "dc-rack-floor-practice": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
+  },
 };

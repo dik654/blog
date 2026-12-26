@@ -6,7 +6,7 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * GPU 한 장을 100 tokens/s짜리 칸을 쌓은 기둥으로 그리고, peak 6,000 tokens/s를 모든 기둥에 고르게 붓는다.
  * 한 mechanism: 목표 이용률 0.7 선 아래만 계획 용량으로 세므로 6장이 아니라 9장이 필요하고,
- * raw 여유 50%와 계획 여유 5%는 같은 9장을 다른 분모로 센 값이다.
+ * raw 여유 50%와 계획 여유 5%는 같은 9장의 raw 상한(9,000)과 계획 용량(6,300)을 같은 peak 6,000에 견준 값이다.
  */
 const CELL = 100; // tokens/s per cell
 const CELL_PX = 13;
@@ -23,12 +23,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "6장", gpus: 6, perGpu: 1000, demand: 6000, extra: 0, show: "over", note: "6장에 6,000을 부으면 모든 기둥이 꼭대기까지 찹니다. 0.7 선 위 빨간 18칸은 이용률 100% 구간이라 지연이 발산합니다." },
-  { label: "9장 · 계획 여유", gpus: 9, perGpu: 1000, demand: 6000, extra: 0, show: "margin", note: "0.7 선 아래 용량은 9 × 700 = 6,300입니다. 6,000을 채우고 남는 300(3칸)이 계획 여유 5%입니다." },
-  { label: "9장 · raw 여유", gpus: 9, perGpu: 1000, demand: 6000, extra: 0, show: "raw", note: "같은 9장을 꼭대기까지 세면 9,000입니다. 남는 3,000(30칸)이 raw 여유 50%이고, 그중 27칸은 일부러 비워 둔 0.7 선 위입니다." },
-  { label: "처리량 800", gpus: 11, perGpu: 800, demand: 6000, extra: 2, show: "margin", note: "지속 부하로 장당 처리량이 800이 되면 기둥이 8칸으로 줄고 0.7 선은 5.6칸입니다. 6,000 / 560 = 10.7이라 11장이 필요합니다." },
-  { label: "12장 · 2배 headroom", gpus: 12, perGpu: 1000, demand: 6000, extra: 3, show: "margin", note: "peak의 2배를 받도록 12장을 두면 추가 3장이 $2/GPU-h × 720시간 × 3 = 한 달 $4,320입니다." },
-  { label: "평균 8 RPS", gpus: 9, perGpu: 1000, demand: 2400, extra: 0, show: "none", note: "평균 시간대 2,400 tokens/s를 9장에 부으면 기둥마다 2.7칸, 이용률 27%입니다. 비어 있는 칸만큼 cost/token이 $2.08/M으로 오릅니다." },
+  { label: "6장", gpus: 6, perGpu: 1000, demand: 6000, extra: 0, show: "over", note: "6장에 6,000을 부으면 모든 기둥이 꼭대기까지 찬다. 0.7 선 위의 빨간 18칸은 이용률 100% 구간이라 지연이 발산한다." },
+  { label: "9장 · 계획 여유", gpus: 9, perGpu: 1000, demand: 6000, extra: 0, show: "margin", note: "0.7 선 아래 용량은 9 × 700 = 6,300이다. 6,000을 채우고 남는 300(3칸)이 계획 여유 5%다." },
+  { label: "9장 · raw 여유", gpus: 9, perGpu: 1000, demand: 6000, extra: 0, show: "raw", note: "같은 9장을 꼭대기까지 세면 9,000이다. 남는 3,000(30칸)이 raw 여유 50%인데, 그중 27칸은 일부러 비워 둔 0.7 선 위에 있다." },
+  { label: "처리량 800", gpus: 11, perGpu: 800, demand: 6000, extra: 2, show: "margin", note: "지속 부하로 장당 처리량이 800이 되면 기둥은 8칸으로 줄고 0.7 선은 5.6칸에 온다. 6,000 / 560 = 10.7이라 11장이 필요하다." },
+  { label: "12장 · 2배 headroom", gpus: 12, perGpu: 1000, demand: 6000, extra: 3, show: "margin", note: "peak의 2배를 받도록 12장을 두면 추가 3장 값이 $2/GPU-h × 720시간 × 3 = 한 달 $4,320이다." },
+  { label: "평균 8 RPS", gpus: 9, perGpu: 1000, demand: 2400, extra: 0, show: "none", note: "평균 시간대의 2,400 tokens/s를 9장에 부으면 기둥마다 2.7칸, 이용률 27%다. 빈 칸이 많은 만큼 cost/token은 $2.08/M으로 오른다." },
 ];
 
 function Column({ cells, fill, line, show, extra, delay, reduced }: { cells: number; fill: number; line: number; show: Scene["show"]; extra: boolean; delay: number; reduced: boolean }) {
@@ -84,9 +84,9 @@ export default function GpuHeadroomStackViz() {
   return (
     <VizFrame
       eyebrow="Headroom"
-      title="0.7 선 아래만 계획 용량으로 세면 6장이 아니라 9장입니다"
-      description="기둥 하나가 GPU 한 장, 칸 하나가 100 tokens/s입니다. 점선이 목표 이용률 0.7이고, 파랑이 그 시간대 수요를 모든 장에 고르게 나눈 양입니다."
-      note="peak 20 RPS × 300 token = 6,000 tokens/s, 장당 1,000 tokens/s, 목표 0.7, $2/GPU-h는 본문의 가정입니다."
+      title="0.7 선 아래만 계획 용량으로 세면 6장이 아니라 9장이다"
+      description="기둥 하나가 GPU 한 장, 칸 하나가 100 tokens/s다. 점선이 목표 이용률 0.7이고, 파랑은 그 시간대 수요를 모든 장에 고르게 나눈 양이다."
+      note="peak 20 RPS × 300 token = 6,000 tokens/s, 장당 1,000 tokens/s, 목표 0.7, $2/GPU-h는 본문의 가정이다."
     >
       <div
         id={scenes.playbackId}

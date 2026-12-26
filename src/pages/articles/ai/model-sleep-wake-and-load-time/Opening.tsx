@@ -4,6 +4,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MODEL_WAKE_SHORT } from "./viz/wake.shorts";
 import { MODEL_LOAD_OVERLAP_SHORT } from "./viz/overlap.shorts";
+import { MODEL_READ_FORMAT_SHORT } from "./viz/format.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,6 +15,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 모델은 여럿인데 GPU가 모자라면 덜 쓰는 모델부터 내린다</h2>
+        <ShortExplainer spec={MODEL_WAKE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             80 GB GPU 한 장에 8B 모델 여섯 개를 서빙한다고 해 보자(설명용 가정). 가중치만 16 GB씩이라 여섯 개면 96 GB이고, KV 캐시 자리까지 치면 한 장에 다 올릴 수 없다.
@@ -25,10 +27,9 @@ export default function Opening() {
             그 시간이 어디서 나오는지, 내리는 방식(재우기)이 시간을 어떻게 줄이는지, 서버가 여럿이면 어디에 올릴지를 숫자로 따라가 본다. 프로세스를 처음 띄울 때 드는 준비 시간 전체는 <Link to="/cs/ai/inference-runtime-anatomy#warmup">런타임 구조</Link> 글에서 다뤘으므로, 여기서는 가중치를 올리는 부분만 본다.
           </p>
         </div>
-        <ShortExplainer spec={MODEL_WAKE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림이 보여 주는 것은 같은 가중치 16 GB라도 어디서 올라오느냐에 따라 0.64초, 2.7초, 16초로 달라진다는 점이다. 이 차이가 내린 모델을 어디에 둘지, 얼마나 자주 내릴지의 기준이 된다.
+            절 머리 그림이 보여 주는 것은 같은 가중치 16 GB라도 어디서 올라오느냐에 따라 0.64초, 2.7초, 16초로 달라진다는 점이다. 이 차이가 내린 모델을 어디에 둘지, 얼마나 자주 내릴지의 기준이 된다.
           </p>
           <p className="leading-7">
             또 하나는 재우기가 서버 프로세스를 멈추지 않는다는 점이다. 올릴 때 처음부터 띄울 때의 다른 준비를 되풀이하지 않아도 되는 것도 그 덕분이다.
@@ -39,6 +40,7 @@ export default function Opening() {
 
       <section id="path" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 올리는 길은 원격 저장소, 디스크, CPU 메모리, GPU 네 구간이고 가장 느린 구간이 시간을 정한다</h2>
+        <ShortExplainer spec={MODEL_LOAD_OVERLAP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             가중치 파일은 원격 저장소에서 서버의 로컬 디스크로, 호스트 메모리로, 마지막에 GPU 메모리로 옮겨진다. 구간마다 대역폭이 다르고, 앞 구간이 끝나야 다음 구간을 시작하는지 겹쳐서 하는지에 따라 합이 달라진다.
@@ -47,7 +49,6 @@ export default function Opening() {
             구간을 겹쳐 돌리면 전체 시간은 가장 느린 구간의 시간으로 모인다. ServerlessLLM의 스케줄러도 로딩 시간을 대기 시간에 모델 크기 ÷ 가장 느린 계층의 대역폭을 더해 어림한다(저자의 설명).
           </p>
         </div>
-        <ShortExplainer spec={MODEL_LOAD_OVERLAP_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 16 GB를 어디서 올리느냐"
           question="8B 모델의 FP16 가중치 16 GB를 원격 저장소, 로컬 디스크, CPU 메모리에서 GPU로 올리면 각각 얼마나 걸릴까?"
@@ -99,6 +100,7 @@ export default function Opening() {
 
       <section id="format" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 읽는 방식이 나쁘면 선로 속도를 못 쓴다: 순차로 읽는 파일 형식과 고정 메모리</h2>
+        <ShortExplainer spec={MODEL_READ_FORMAT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             대역폭이 6 GB/s인 디스크라도 로더가 작은 조각을 흩어 읽거나 한 번 더 복사하면 그 속도가 나오지 않는다. ServerlessLLM 저자들은 로딩 전용으로 설계한 체크포인트 형식과 다계층 로더로 이 간격을 줄였다고 설명한다.

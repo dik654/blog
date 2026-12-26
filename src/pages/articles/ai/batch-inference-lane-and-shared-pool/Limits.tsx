@@ -1,4 +1,6 @@
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { BATCH_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -32,6 +34,7 @@ export default function Limits() {
     <>
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 이 차선이 깨지는 곳</h2>
+        <ShortExplainer spec={BATCH_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫째, 빈 시간이 예상보다 적을 때다. 대화형 수요가 늘어 밤에도 8장을 쓰면 빈 자리가 8장으로 줄어 55.6 ÷ 8 = 7시간이 걸리고, 마감이 짧은 일감은 받지 못한다. 차선의 약속은 대화형 수요를 얼마나 잘 예측하느냐에 기대고 있다.
@@ -43,7 +46,7 @@ export default function Limits() {
             셋째, 우선순위 선점이 엔진 안의 선점과 다른 층이라는 점이다. Kueue의 선점은 작업 전체를 내리는 일이고, 엔진 안의 KV 선점은 요청 하나의 캐시를 비우는 일이다. 두 층이 겹쳐 일어나면 지연이 늘어난 원인을 가려내기 어렵다.
           </p>
           <p className="leading-7">
-            넷째, 보장분을 잘못 잡을 때다. 배치의 기본 몫을 0으로 두면 대화형이 하루 종일 바쁜 날 일감이 굶는다. 반대로 너무 크게 잡으면 대화형이 자기 몫 12를 넘겨 써야 할 때 되찾을 수 있는 양이 줄어든다.
+            넷째, 보장분을 잘못 잡을 때다. 배치의 기본 몫을 0으로 두면 대화형이 하루 종일 바쁜 날 일감이 굶는다. 반대로 너무 크게 잡으면 합이 16인 풀에서 대화형의 기본 몫이 그만큼 작아진다. 이 설정의 선점은 자기 기본 몫 안의 자리만 되찾아 주므로, 배치가 제 기본 몫으로 쓰는 GPU는 대화형이 몰려도 돌려받지 못한다.
           </p>
         </div>
       </section>

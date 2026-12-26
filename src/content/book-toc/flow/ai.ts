@@ -53,6 +53,13 @@ import { BEFORE_DELIVERY_FLOW_SHORT } from "./ai/chapter-before-delivery.shorts.
 import { REQUIREMENTS_TO_BOM_FLOW_SHORT } from "./ai/chapter-requirements-to-bom.shorts.ts";
 import { FACILITY_AND_ACCEPTANCE_FLOW_SHORT } from "./ai/chapter-facility-and-acceptance.shorts.ts";
 import { SCHEDULER_STORAGE_NODE_FLOW_SHORT } from "./ai/chapter-scheduler-storage-node.shorts.ts";
+import { INFERENCE_OPERATE_FLOW_SHORT } from "./ai/part-inference-operate.shorts.ts";
+import { OPERATE_SERVING_FLOW_SHORT } from "./ai/chapter-operate-serving.shorts.ts";
+import { DATACENTER_BUILD_FLOW_SHORT } from "./ai/chapter-datacenter-build.shorts.ts";
+import { NODE_FAILURES_FLOW_SHORT } from "./ai/chapter-node-failures.shorts.ts";
+import { DATACENTER_KOREA_FLOW_SHORT } from "./ai/chapter-datacenter-korea.shorts.ts";
+import { DATACENTER_OPERATIONS_FLOW_SHORT } from "./ai/chapter-datacenter-operations.shorts.ts";
+import { ENGINES_AND_MODELS_FLOW_SHORT } from "./ai/chapter-engines-and-models.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -611,6 +618,86 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "gpu/kubernetes-vs-slurm-gpu-scheduling", position: { input: "같은 조합의 노드 16대", label: "작업 배정", output: "8노드씩 자리 받은 작업" } },
       { target: "gpu/ai-cluster-storage-io", position: { input: "8노드씩 자리 받은 작업", label: "데이터 경로", output: "복원까지 확인한 저장" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "inference-operate",
+    spec: INFERENCE_OPERATE_FLOW_SHORT,
+    scenes: targets(null, "operate-serving", "node-failures", "datacenter-build", "datacenter-korea", "datacenter-operations", "engines-and-models"),
+  },
+  {
+    layer: "chapter",
+    id: "operate-serving",
+    spec: OPERATE_SERVING_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "llm-serving-ops", position: { input: "서비스에 온 요청", label: "요청 경로와 운영 규칙", output: "지연 목표와 준비된 서버" } },
+      { target: "serving-benchmark-methodology", position: { input: "지연 목표와 준비된 서버", label: "부하를 높여 가며 재기", output: "지연 목표 안의 처리량" } },
+      { target: "inference-cost-and-capacity-planning", position: { input: "지연 목표 안의 처리량", label: "GPU 수와 비용 계산", output: "GPU 수와 여유 용량" } },
+      { target: "inference-failure-absorption", position: { input: "GPU 수와 여유 용량", label: "죽었을 때 흡수", output: "장애까지 견딜 GPU 풀" } },
+      { target: "batch-inference-lane-and-shared-pool", position: { input: "장애까지 견딜 GPU 풀", label: "빈 시간에 배치 채우기", output: "한 풀을 나눠 쓰는 규칙" } },
+      { target: "model-sleep-wake-and-load-time", position: { input: "한 풀을 나눠 쓰는 규칙", label: "덜 쓰는 모델 재우기", output: "올릴 서버와 깨우는 시간" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "datacenter-build",
+    spec: DATACENTER_BUILD_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/dc-ai-build-korea-map", position: { input: "AI 랙을 들일 새 센터", label: "건물 밖 조건 가르기", output: "먼저 따질 전기 일정" } },
+      { target: "gpu/dc-site-tier-telecom-entry", position: { input: "전기가 쥔 일정", label: "터와 등급 고르기", output: "터·등급·회선 결정" } },
+      { target: "gpu/dc-floor-load-structure", position: { input: "터와 등급이 선 건물", label: "랙 무게를 바닥에 맞춤", output: "랙당 필요한 바닥" } },
+      { target: "gpu/dc-liquid-cooling-building-retrofit", position: { input: "바닥에 선 랙의 열", label: "물길을 건물에 들이기", output: "밖으로 나갈 열" } },
+      { target: "gpu/dc-water-use-cooling", position: { input: "물에 실려 나온 열", label: "열 버릴 방식 고르기", output: "물과 전력의 맞바꿈" } },
+      { target: "gpu/dc-rack-hvdc-power", position: { input: "1MW로 커지는 랙", label: "랙 안 전압 올리기", output: "설비에 넣을 고전압" } },
+      { target: "gpu/dc-construction-commissioning", position: { input: "랙이 요구한 설비", label: "발주와 시운전 순서", output: "시험 기록 갖춘 건물" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "node-failures",
+    spec: NODE_FAILURES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/gpu-node-failure-triage-and-ettr", position: { input: "GPU 한 장이 죽은 학습", label: "분류하고 격리하기", output: "다시 돈 작업과 ETTR" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "datacenter-korea",
+    spec: DATACENTER_KOREA_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/dc-grid-impact-assessment-korea", position: { input: "10MW 이상 쓸 센터 계획", label: "전력계통영향평가", output: "평가 통보서와 수전 일정" } },
+      { target: "gpu/dc-colocation-due-diligence-ai", position: { input: "평가 통보서와 센터 소개서", label: "계약 전 되묻기", output: "문서로 받은 답과 빈칸" } },
+      { target: "gpu/dc-korea-siting-permits-opposition", position: { input: "터의 민원·착공 상태", label: "인허가·주민 갈등 점검", output: "일정 위험과 입지 후보" } },
+      { target: "gpu/dc-korea-power-price-ppa-selfgen", position: { input: "입지 후보와 전력 사용량", label: "요금·직접 구매 계산", output: "연 전기료와 조달 방법" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "datacenter-operations",
+    spec: DATACENTER_OPERATIONS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/dc-power-intake-path", position: { input: "장비가 들어온 랙", label: "함께 죽는 자리 찾기", output: "끊김에 버티는 전원" } },
+      { target: "gpu/dc-power-usage-billing", position: { input: "끊김에 버티는 전원", label: "쓴 양과 최대치 셈", output: "열로 바뀌는 전력" } },
+      { target: "gpu/dc-cooling-operations", position: { input: "열로 바뀌는 전력", label: "열 빼고 여유 시간 셈", output: "식혀 둔 랙" } },
+      { target: "gpu/dc-rack-floor-practice", position: { input: "식혀 둔 랙", label: "꽂고 닦고 태우기", output: "일하는 서버와 표식" } },
+      { target: "gpu/dc-incident-response", position: { input: "일하는 서버와 표식", label: "대응 순서 지키기", output: "복구와 되짚은 기록" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "engines-and-models",
+    spec: ENGINES_AND_MODELS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "inference-engine-design-axes", position: { input: "같은 요청 하나", label: "엔진 비교", output: "작업에 맞는 결정 기준" } },
+      { target: null },
     ],
   },
 ];

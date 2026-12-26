@@ -423,4 +423,25 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "tensor-and-pipeline-parallel-inference": {
     scenes: [{ target: "axes" }, { target: "tensor-parallel" }, { target: "collectives" }, { target: "pipeline-parallel" }, { target: "data-parallel" }, { target: "sequence-context-parallel" }, { target: "decode-impact" }],
   },
+  "batch-inference-lane-and-shared-pool": {
+    scenes: [{ target: "overview" }, { target: "contract" }, { target: "lane-math" }, { target: "deadline" }, { target: "shared-pool" }, { target: "preempt-cost" }, { target: "limits" }],
+  },
+  "inference-cost-and-capacity-planning": {
+    scenes: [{ target: "problem" }, { target: "cost" }, { target: "efficiency" }, { target: "capacity" }, { target: "tier-mix" }, { target: "scaling" }],
+  },
+  "inference-failure-absorption": {
+    scenes: [{ target: "overview" }, { target: "time-constants" }, { target: "fleet-size" }, { target: "saturation" }, { target: "state-authority" }, { target: "boundary" }, { target: "unverified" }],
+  },
+  "llm-serving-ops": {
+    scenes: [{ target: "overview" }, { target: "litellm-gateway" }, { target: "k8s-gpu-fleet" }, { target: "serving-deployment" }, { target: "observability-aiops" }],
+  },
+  "model-sleep-wake-and-load-time": {
+    scenes: [{ target: "overview" }, { target: "path" }, { target: "format" }, { target: "sleep" }, { target: "wake-time" }, { target: "migrate" }, { target: "scheduler" }, { target: "limits" }],
+  },
+  "serving-benchmark-methodology": {
+    scenes: [{ target: "problem" }, { target: "taxonomy" }, { target: "protocol" }, { target: "load" }, { target: "reproducibility" }],
+  },
+  "inference-engine-design-axes": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "kv-unit" }, { target: "reservation" }, { target: "names" }, { target: "reuse" }, { target: "overlap" }, { target: "kernels" }, { target: "choice" }, { target: "review" }],
+  },
 };

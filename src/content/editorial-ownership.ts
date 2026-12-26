@@ -19080,7 +19080,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "부하·warmup·stability flag 는 vLLM CLI 와 GenAI-Perf 문서의 이름을 그대로 옮기고 버전에 따라 바뀔 수 있음을 적는다.",
+        rule: "부하·warmup·stability flag 는 vLLM CLI 와 AIPerf 문서의 이름을 그대로 옮기고 버전에 따라 바뀔 수 있음을 적는다.",
       },
       {
         kind: "standard",

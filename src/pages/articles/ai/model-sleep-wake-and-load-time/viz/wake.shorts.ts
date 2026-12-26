@@ -16,8 +16,8 @@ const CPU = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "cpu",
 
 export const MODEL_WAKE_SHORT: ShortExplainerSpec = {
   id: "model-sleep-wake",
-  tag: "모델 내리기와 올리기",
-  question: "안 쓰던 모델의 요청이 오면 얼마 만에 답할 수 있을까?",
+  tag: "내리고 올리기",
+  question: "내린 모델, 언제 답할까?",
   scenes: [
     {
       label: "비어 있음",

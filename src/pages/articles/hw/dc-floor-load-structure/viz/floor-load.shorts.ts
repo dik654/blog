@@ -9,25 +9,25 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  */
 export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
   id: "dc-floor-load",
-  tag: "바닥 하중과 구조",
-  question: "1.5톤 랙은 바닥을 얼마나 누를까?",
+  tag: "바닥 하중",
+  question: "1.5톤 랙은 얼마나 누를까?",
   scenes: [
     {
       label: "랙",
-      title: "가득 찬 AI 랙은 약 1.5톤입니다",
-      subtitle: "설명용 가정입니다",
+      title: "가득 찬 AI 랙은 약 1.5톤이다",
+      subtitle: "설명용 가정",
       diagram: {
         nodes: [{ id: "rack", label: "AI 랙", role: "가득 찬 수랭 랙 1,500kg", x: C[0], y: R[0], w: 284, tone: "accent" }],
         marks: [{ x: 144, y: 100, text: "폭 0.6m × 깊이 1.2m", anchor: "middle" }, { x: 144, y: 124, text: "무게는 가정한 값", anchor: "middle", tone: "muted" }],
         highlight: ["rack"],
       },
-      takeaway: "가득 찬 AI 랙은 약 **1.5톤**입니다(가정)",
-      narration: "수랭 AI 랙을 가득 채우면 1,500kg이라고 가정합니다. 공급자 문서에서 무게를 확인하지 못해 설명용으로 둔 값입니다.",
+      takeaway: "가득 찬 AI 랙은 약 **1.5톤**이다(가정)",
+      narration: "수랭 AI 랙을 가득 채우면 1,500kg이라고 가정한다. 공급자 문서에서 무게를 확인하지 못해 설명용으로 둔 값이다.",
       mentions: ["AI 랙", "1,500kg"],
     },
     {
       label: "발자국",
-      title: "발자국으로 나누면 20.4kPa입니다",
+      title: "발자국으로 나누면 20.4kPa다",
       subtitle: "랙이 선 자리 0.72m²",
       diagram: {
         nodes: [
@@ -39,13 +39,13 @@ export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
         marks: [{ x: 222, y: 100, text: "20.4kPa", anchor: "middle", tone: "accent" }, { x: 222, y: 124, text: "2,083kg/m²", anchor: "middle", tone: "muted" }],
         highlight: ["foot"],
       },
-      takeaway: "발자국으로 나누면 **20.4kPa**입니다",
-      narration: "1,500kg을 발자국 0.72m²로 나누면 1m²당 2,083kg의 무게가 실리고, kPa로 바꾸면 20.4kPa입니다. 이 값이 발자국 기준 면하중입니다.",
+      takeaway: "발자국으로 나누면 **20.4kPa**다",
+      narration: "1,500kg을 발자국 0.72m²로 나누면 1m²당 2,083kg의 무게가 실리고, kPa로 바꾸면 20.4kPa다. 이것이 발자국 기준 면하중이다.",
       mentions: ["발자국", "무게", "20.4kPa"],
     },
     {
       label: "분담",
-      title: "통로 절반씩 더하면 10.2kPa입니다",
+      title: "통로 절반씩 더하면 10.2kPa다",
       subtitle: "앞뒤 통로 각 1.2m, 마주 보는 열과 반씩(가정)",
       diagram: {
         nodes: [
@@ -57,13 +57,13 @@ export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
         marks: [{ x: 222, y: 100, text: "10.2kPa", anchor: "middle", tone: "accent" }, { x: 222, y: 124, text: "1,042kg/m²", anchor: "middle", tone: "muted" }],
         highlight: ["share"],
       },
-      takeaway: "통로 절반씩 더하면 **10.2kPa**입니다",
-      narration: "방 바닥의 평균과 견주려면 랙 앞뒤 통로의 절반씩을 랙 몫으로 더합니다. 분담 면적 1.44m²로 나누면 10.2kPa입니다.",
+      takeaway: "통로 절반씩 더하면 **10.2kPa**다",
+      narration: "방 바닥의 평균과 견주려면 랙 앞뒤 통로의 절반씩을 랙 몫으로 더한다. 분담 면적 1.44m²로 나누면 10.2kPa가 나온다.",
       mentions: ["분담 면적", "통로", "10.2kPa"],
     },
     {
       label: "허용",
-      title: "기준표의 바닥은 5~12kPa입니다",
+      title: "기준표의 바닥은 5~12kPa다",
       subtitle: "표준 해설 기사에서 확인한 값",
       diagram: {
         nodes: [
@@ -72,16 +72,16 @@ export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
         ],
         edges: [{ from: "share", to: "limit", label: "비교" }],
         pulses: [{ from: "share", to: "limit", kind: "payload" }],
-        marks: [{ x: 144, y: 100, text: "5 → 4.1배 7.2 → 1.4배", anchor: "middle" }, { x: 144, y: 124, text: "12 → 들어옴", anchor: "middle", tone: "muted" }],
+        marks: [{ x: 144, y: 100, text: "5 → 2.0배 7.2 → 1.4배", anchor: "middle" }, { x: 144, y: 124, text: "12 → 들어옴", anchor: "middle", tone: "muted" }],
         highlight: ["limit"],
       },
-      takeaway: "기준표의 바닥은 **5~12kPa**입니다",
-      narration: "표준을 해설한 기사에는 전산실 바닥이 5~12kPa로 나옵니다. 바닥 허용값과 비교하면 10.2kPa는 12kPa에는 들어오고 5kPa와 7.2kPa는 넘습니다.",
+      takeaway: "기준표의 바닥은 **5~12kPa**다",
+      narration: "표준을 해설한 기사에는 전산실 바닥이 5~12kPa로 나온다. 바닥 허용값과 비교하면 10.2kPa는 12kPa에는 들어오고 5kPa와 7.2kPa는 넘는다.",
       mentions: ["바닥 허용", "5~12kPa", "비교"],
     },
     {
       label: "역산",
-      title: "5kPa 바닥이면 랙 한 대에 약 3m²입니다",
+      title: "5kPa 바닥이면 랙 한 대에 약 3m²다",
       subtitle: "14.7kN ÷ 5kPa = 2.94m²",
       diagram: {
         nodes: [
@@ -93,13 +93,13 @@ export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 100, text: "발자국 0.72m²의 네 배", anchor: "middle" }, { x: 144, y: 124, text: "네 자리에 한 대", anchor: "middle", tone: "warn" }],
         highlight: ["area"],
       },
-      takeaway: "약한 바닥이면 **네 자리에 한 대**만 놓습니다",
-      narration: "5kPa 바닥에서 평균을 넘지 않으려면 랙 한 대 몫으로 약 3m²가 필요합니다. 발자국의 네 배라서 네 자리에 한 대만 놓습니다.",
+      takeaway: "약한 바닥이면 **네 자리에 한 대**만 놓는다",
+      narration: "5kPa 바닥에서 평균을 넘지 않으려면 랙 한 대 몫으로 약 3m²가 필요하다. 발자국의 네 배라서 네 자리에 한 대만 놓을 수 있다.",
       mentions: ["랙 한 대 몫", "약 3m²", "네 자리에 한 대"],
     },
     {
       label: "배관",
-      title: "물 찬 배관과 CDU도 같은 건물에 실립니다",
+      title: "물 찬 배관과 CDU도 같은 건물에 실린다",
       subtitle: "랙 말고 더해지는 것",
       diagram: {
         nodes: [
@@ -111,8 +111,8 @@ export const FLOOR_LOAD_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 100, text: "이 계산에는 빠져 있음", anchor: "middle", tone: "warn" }],
         highlight: ["pipe"],
       },
-      takeaway: "**배관과 CDU**의 무게도 같은 바닥에 더해집니다",
-      narration: "수랭이면 배관과 열 교환 장치 CDU가 랙 밖에서 무게를 더합니다. 배관·CDU의 무게는 바닥 허용값과 견줘야 하지만 이 글의 계산에는 들어 있지 않습니다.",
+      takeaway: "**배관과 CDU**의 무게도 같은 바닥에 더해진다",
+      narration: "수랭이면 배관과 열 교환 장치 CDU가 랙 밖에서 무게를 더한다. 배관·CDU의 무게는 바닥 허용값과 견줘야 하지만 이 글의 계산에는 들어 있지 않다.",
       mentions: ["배관·CDU", "무게", "바닥 허용"],
     },
   ],

@@ -11,9 +11,9 @@ const grid = (tone: (n: number) => ShortTone | undefined): ShortNode[] => Array.
  * 가로 줄 시험 4번 + 세로 줄 시험 4번 = 8번. 논문의 실제 재현 방식(TP·PP 고정, DP 크기만 변경)과 같지 않고 교차 원리만 보인다.
  */
 export const GPU_NODE_CROSS_SHORT: ShortExplainerSpec = {
-  id: "gpu-node-cross-test",
+  id: "gpu-cross-test",
   tag: "GPU 노드 고장 · 재현 시험",
-  question: "신호가 없는 고장 노드 한 대를 16대 중에서 시험 몇 번으로 찾을까?",
+  question: "16대 중 한 대 찾기",
   scenes: [
     {
       label: "16대",

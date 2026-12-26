@@ -30,11 +30,11 @@ const ENGINES: readonly Engine[] = [
 ];
 
 const SCENES = [
-  { label: "첫 요청이 1,000 token을 남김", shown: 0, note: "첫 요청이 끝나 같은 system prompt 1,000 token의 KV가 남았습니다. 둘째 요청이 같은 앞부분으로 들어오면 엔진마다 찾는 단위가 달라 가져오는 양이 갈립니다." },
-  { label: "vLLM · 16 token block", shown: 1, note: "꽉 찬 16 token block만 hash로 찾습니다. 1,000 ÷ 16을 내리면 62개, 992 token입니다. 마지막 block을 채우지 못한 8 token은 빨간 칸처럼 다시 계산합니다." },
-  { label: "TensorRT-LLM · 32 token block", shown: 2, note: "32칸 block 31개(992 token)를 radix tree에서 찾고, 일부만 같은 마지막 block에서 8 token을 복사해 이어 씁니다. 1,000 token을 모두 가져옵니다." },
-  { label: "SGLang · token 하나", shown: 3, note: "한 칸이 token 하나라 경계선이 없습니다. radix tree에서 1,000 token을 그대로 찾습니다." },
-  { label: "llama.cpp · slot", shown: 5, note: "기본으로 켜진 cache_prompt는 같은 slot의 직전 prompt와만 공통 앞부분을 비교합니다. 같은 slot이면 1,000, 다른 slot이면 그 slot에 남은 기록에 따라 정해집니다." },
+  { label: "첫 요청이 1,000 token을 남김", shown: 0, note: "첫 요청이 끝나면서 같은 system prompt 1,000 token의 KV가 남았다. 둘째 요청이 같은 앞부분으로 들어오면 엔진마다 찾는 단위가 달라 가져오는 양이 갈린다." },
+  { label: "vLLM · 16 token block", shown: 1, note: "꽉 찬 16 token block만 hash로 찾는다. 1,000 ÷ 16을 내리면 62개, 992 token이고, 마지막 block을 채우지 못한 8 token은 빨간 칸처럼 다시 계산한다." },
+  { label: "TensorRT-LLM · 32 token block", shown: 2, note: "32칸 block 31개(992 token)를 radix tree에서 찾고, 일부만 같은 마지막 block에서 8 token을 복사해 이어 쓴다. 1,000 token을 모두 가져오는 셈이다." },
+  { label: "SGLang · token 하나", shown: 3, note: "한 칸이 token 하나라 경계선이 없다. radix tree에서 1,000 token을 그대로 찾는다." },
+  { label: "llama.cpp · slot", shown: 5, note: "기본으로 켜진 cache_prompt는 같은 slot의 직전 prompt하고만 공통 앞부분을 비교한다. 같은 slot이면 1,000이고, 다른 slot이면 그 slot에 남은 기록에 달렸다." },
 ] as const;
 
 const COLOR: Record<Kind, string> = {
@@ -62,9 +62,9 @@ export default function PrefixReuseUnitViz() {
   return (
     <VizFrame
       eyebrow="Prefix reuse unit"
-      title="찾는 단위가 끝부분 8 token을 재계산할지 정합니다"
-      description="초록은 다시 쓴 KV, 빨강은 재계산, 주황은 일부 block 복사입니다. 아래 띠는 끝 40 token을 1칸 = 1 token으로 확대했고 진한 세로선이 block 경계입니다."
-      note="1,000 token과 block 크기 16·32는 본문의 가정이며 첫 요청의 KV가 아직 지워지지 않았다고 둡니다."
+      title="찾는 단위가 끝 8 token의 재계산을 가른다"
+      description="초록은 다시 쓴 KV, 빨강은 재계산, 주황은 일부 block 복사다. 아래 띠는 끝 40 token을 1칸 = 1 token으로 확대한 것이고, 진한 세로선이 block 경계다."
+      note="1,000 token과 block 크기 16·32는 본문의 가정이고, 첫 요청의 KV가 아직 지워지지 않았다고 둔다."
     >
       <div
         id={scenes.playbackId}

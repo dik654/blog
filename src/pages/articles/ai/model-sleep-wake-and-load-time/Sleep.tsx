@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MODEL_SLEEP_LEVELS_SHORT } from "./viz/sleep.shorts";
+import { MODEL_WAKE_TAIL_SHORT } from "./viz/tail.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -10,6 +13,7 @@ export default function Sleep() {
     <>
       <section id="sleep" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 재우기는 서버를 끄지 않고 GPU 메모리만 비운다: 레벨 1과 레벨 2</h2>
+        <ShortExplainer spec={MODEL_SLEEP_LEVELS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             모델을 아예 내리면 프로세스가 사라져 처음부터 띄워야 한다. vLLM의 재우기(sleep mode) 문서는 이를 서버를 멈추거나 컨테이너를 내리지 않고 모델이 쓰던 GPU 메모리의 대부분을 풀어 주는 기능이라고 설명하며, 최대 90% 넘게 풀 수 있다고 한다.
@@ -68,6 +72,7 @@ export default function Sleep() {
 
       <section id="wake-time" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 깨우는 시간은 평균이 아니라 꼬리에 얹힌다</h2>
+        <ShortExplainer spec={MODEL_WAKE_TAIL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             깨우는 시간은 재워 둔 모델에 요청을 보낸 사람에게만 얹힌다. 대부분의 요청은 깨어 있는 모델로 가서 평균은 작아 보이지만, 그 비율만큼의 요청은 깨우는 시간 전체를 첫 토큰 지연에 더해 받는다.

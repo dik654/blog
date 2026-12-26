@@ -9,9 +9,9 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
  * 본문 대응: fast-isolation(멈춤은 스택을 모아 소수를 찾는다). 프로세스 128개 중 127개가 같은 스택이라는 가정의 예.
  */
 export const STACK_OUTLIER_SHORT: ShortExplainerSpec = {
-  id: "gpu-hang-stack-outlier",
+  id: "gpu-hang-stack",
   tag: "GPU 고장 · 멈춤 진단",
-  question: "오류가 없는 멈춤에서 범인 노드를 어떻게 찾을까?",
+  question: "멈춘 범인은 어디에?",
   scenes: [
     {
       label: "멈춤",

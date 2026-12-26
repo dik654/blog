@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
-import { BATCH_DAY_PROFILE_SHORT } from "./viz/pool.shorts";
+import { BATCH_DAY_PROFILE_SHORT, BATCH_DEADLINE_SHORT } from "./viz/pool.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +12,7 @@ export default function Lane() {
     <>
       <section id="lane-math" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 대화형이 남긴 빈 GPU-시간이 배치의 재료다</h2>
+        <ShortExplainer spec={BATCH_DAY_PROFILE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             차선이 쓸모 있는지는 두 수를 견주면 알 수 있다. 하나는 대화형이 하루에 비워 두는 GPU-시간이고, 다른 하나는 배치 일감이 필요로 하는 GPU-시간이다. 풀의 크기를 첨두에 맞춰 정하다 보니 첨두가 아닌 시간은 구조적으로 비게 된다.
@@ -65,6 +66,7 @@ export default function Lane() {
 
       <section id="deadline" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 빈 시간이 밤에 몰려 있으니 마감은 시간대로 센다</h2>
+        <ShortExplainer spec={BATCH_DEADLINE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             빈 208 GPU-시간이 있다 해도 언제 비는지가 문제다. 밤 14시간에는 12장씩 비지만 낮 10시간에는 4장씩밖에 비지 않으니, 55.6 GPU-시간을 밤에 12장으로 돌리면 55.6 ÷ 12 = 4.6시간에 끝난다.
@@ -73,7 +75,6 @@ export default function Lane() {
             낮의 빈 4장만 쓰면 55.6 ÷ 4 = 13.9시간이 걸리고, 낮 10시간 안에는 40 GPU-시간밖에 처리하지 못한다. 그래서 일감을 받을 때는 마감까지 남은 시간대마다 얼마나 빌지를 더해 보고 받을지 말지를 정한다.
           </p>
         </div>
-        <ShortExplainer spec={BATCH_DAY_PROFILE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             공개 API가 24시간 창과 만료를 둔 것도 밑에 같은 계산이 있어서로 읽힌다. 창을 넘기면 Anthropic은 남은 요청을 expired로 두고 청구하지 않으며, OpenAI는 끝난 응답을 남기고 그만큼만 청구한다.

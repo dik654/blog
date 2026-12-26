@@ -2,6 +2,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { STACK_OUTLIER_SHORT } from "./viz/stack.shorts";
 import { GPU_NODE_CROSS_SHORT } from "./viz/cross.shorts";
+import { ISOLATION_ORDER_SHORT } from "./viz/isolation.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +12,7 @@ export default function Isolation() {
   return (
     <section id="fast-isolation" data-teach-level="A" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">3. 원인을 찾기 전에 먼저 격리한다: 값싼 방법부터 쓰는 순서</h2>
+      <ShortExplainer spec={ISOLATION_ORDER_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           원인을 정확히 가리려면 시간이 든다. 그래서 ByteDance 쪽 설계는 정확한 규명보다 빠른 격리를 앞세운다. 범인일 수 있는 노드를 넉넉히 빼고 예비 노드로 바로 이어 가면, 원인은 빠진 노드를 두고 나중에 천천히 살펴도 된다.

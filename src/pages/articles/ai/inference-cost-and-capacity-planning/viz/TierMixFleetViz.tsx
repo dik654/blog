@@ -39,9 +39,9 @@ const TIERS: readonly (readonly Tier[])[] = [
 ];
 
 const NOTES = [
-  "405B replica는 16장으로 1,000 tokens/s라 token당 GPU-시간이 8B의 80배입니다. 트래픽은 3분의 1인데 GPU는 92.4%입니다.",
-  "30,000 tokens/s를 70B로 옮기면 70B는 48장 늘고 405B는 688장 줄어 1,837장입니다. 옮긴 요청이 품질 기준을 넘어야 합니다.",
-  "405B만 FP8로 서버 한 대 8장에 올립니다. 처리량을 그대로 둬도 2,288장이 1,144장이 됩니다. 응답 분포 비교를 통과해야 합니다.",
+  "405B replica는 16장으로 1,000 tokens/s라 token당 GPU-시간이 8B의 80배다. 트래픽은 3분의 1인데 GPU는 92.4%를 쓴다.",
+  "30,000 tokens/s를 70B로 옮기면 70B는 48장 늘고 405B는 688장 줄어 1,837장이 된다. 옮긴 요청이 품질 기준을 넘어야 한다.",
+  "405B만 FP8로 바꿔 서버 한 대 8장에 올린다. 처리량이 그대로여도 2,288장이 1,144장이 된다. 응답 분포 비교를 통과해야 한다.",
 ] as const;
 
 function replicas(tier: Tier) {
@@ -62,9 +62,9 @@ export default function TierMixFleetViz() {
   return (
     <VizFrame
       eyebrow="Model tier mix"
-      title="같은 token 수요라도 큰 모델 등급이 GPU 대부분을 가져갑니다"
-      description="세 줄은 모델 등급이고 막대 길이는 GPU 수입니다. 모든 장면에서 처음 2,477장을 100%로 둔 같은 눈금을 씁니다."
-      note="Replica당 처리량 5,000·1,800·1,000 tokens/s와 목표 utilization 0.7은 계산용 가정값입니다. 405B의 16장은 Llama 3 논문의 두 서버 BF16 배치이고, FP8 8장은 이 글이 Table 3로 직접 센 weight 크기에 근거한 배치입니다."
+      title="같은 token 수요라도 큰 모델 등급이 GPU 대부분을 가져간다"
+      description="세 줄은 모델 등급이고 막대 길이는 GPU 수다. 모든 장면은 처음의 2,477장을 100%로 둔 같은 눈금을 쓴다."
+      note="Replica당 처리량 5,000·1,800·1,000 tokens/s와 목표 utilization 0.7은 계산용 가정값이다. 405B의 16장은 Llama 3 논문의 두 서버 BF16 배치이고, FP8 8장은 이 글이 Table 3로 직접 센 weight 크기에 근거한 배치다."
     >
       <div
         id={scenes.playbackId}

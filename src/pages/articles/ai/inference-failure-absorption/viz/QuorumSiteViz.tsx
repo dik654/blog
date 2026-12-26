@@ -19,28 +19,28 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "두 사이트에 나눕니다",
+    label: "두 사이트에 나눈다",
     summary: "2 + 1 · 과반은 2",
     sites: [{ name: "사이트 1", members: 2, lost: false }, { name: "사이트 2", members: 1, lost: false }, null],
-    note: "(가정) 멤버 3개를 두 사이트에 나누면 한쪽에 둘이 몰립니다. 합의 저장소는 과반, 곧 셋 중 둘이 살아 있어야 씁니다.",
+    note: "(가정) 멤버 3개를 두 사이트에 나누면 한쪽에 둘이 몰린다. 합의 저장소는 과반, 곧 셋 중 둘이 살아 있어야 쓰기를 받는다.",
   },
   {
     label: "과반이 없는 쪽이 사라지면",
     summary: "2 / 3 살아 있음 → 쓰기 계속",
     sites: [{ name: "사이트 1", members: 2, lost: false }, { name: "사이트 2", members: 1, lost: true }, null],
-    note: "남은 둘이 과반이라 쓰기가 이어집니다. 이 경우만 보면 두 사이트가 장애를 견디는 것처럼 보입니다.",
+    note: "남은 둘이 과반이라 쓰기가 이어진다. 이 경우만 놓고 보면 두 사이트로도 장애를 견디는 것처럼 보인다.",
   },
   {
     label: "과반이 있는 쪽이 사라지면",
     summary: "1 / 3 살아 있음 → 쓰기 멈춤",
     sites: [{ name: "사이트 1", members: 2, lost: true }, { name: "사이트 2", members: 1, lost: false }, null],
-    note: "남은 하나는 과반이 아니라 쓰기가 멈춥니다. 두 리전을 두었다고 두 리전 장애를 모두 견디게 되지는 않습니다.",
+    note: "남은 하나로는 과반이 안 돼 쓰기가 멈춘다. 리전을 두 곳 두었다고 두 리전의 장애를 모두 견디게 되지는 않는다.",
   },
   {
     label: "세 번째 사이트를 두면",
     summary: "1 + 1 + 1 · 한 곳 상실 → 2 / 3",
     sites: [{ name: "사이트 1", members: 1, lost: true }, { name: "사이트 2", members: 1, lost: false }, { name: "사이트 3", members: 1, lost: false }],
-    note: "과반이 한쪽에 몰리지 않으므로 어느 한 사이트가 사라져도 둘이 남습니다. 그림은 사이트 1이 사라진 경우이고 2나 3이 사라져도 수는 같습니다.",
+    note: "과반이 한쪽에 몰리지 않아 어느 한 사이트가 사라져도 둘이 남는다. 그림은 사이트 1이 사라진 경우인데 2나 3이 사라져도 수는 같다.",
   },
 ];
 
@@ -73,8 +73,8 @@ export default function QuorumSiteViz() {
   return (
     <SceneShell
       eyebrow="과반과 사이트 배치"
-      title="두 사이트에 나누면 과반이 있는 쪽을 잃을 때 쓰기가 멈춥니다"
-      description="동그라미 하나가 합의 저장소의 멤버입니다. 멤버 3개는 설명용 가정입니다(가정)."
+      title="두 사이트에 나누면 과반이 있는 쪽을 잃을 때 쓰기가 멈춘다"
+      description="동그라미 하나가 합의 저장소의 멤버 하나다. 멤버 3개는 설명용 가정이다(가정)."
       ariaLabel="합의 저장소 멤버를 두 사이트와 세 사이트에 나눴을 때 사이트 상실의 결과"
       scenes={SCENES}
       render={(active) => {

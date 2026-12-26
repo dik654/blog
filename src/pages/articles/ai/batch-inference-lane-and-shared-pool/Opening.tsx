@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import { BATCH_CONTRACT_SHORT } from "./viz/contract.shorts";
 import { BATCH_LANE_SHORT } from "./viz/lane.shorts";
 
 const PROSE =
@@ -12,6 +13,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 지금 당장 답이 필요 없는 요청은 왜 더 쌀 수 있을까</h2>
+        <ShortExplainer spec={BATCH_LANE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 16장을 가진 팀이 있다고 해 보자(설명용 가정이다). 대화형 서비스는 낮 10시간 동안 12장을 쓰고 나머지 14시간은 4장이면 된다. 하루를 합치면 16장 × 24시간 = 384 GPU-시간 중 176 GPU-시간만 쓰이니 사용률은 45.8%다.
@@ -23,10 +25,9 @@ export default function Opening() {
             이런 요청을 대화형과 다른 길로 받는 통로가 차선(lane)이다. 공개된 배치 API가 어떤 약속을 하는지 먼저 살펴보고, 그 약속을 내 GPU 풀 안에서 지키려면 무엇이 필요한지 계산으로 따라간다. <Link to="/cs/ai/inference-cost-and-capacity-planning#capacity">비용과 용량 계산</Link>의 첨두와 여유 용량을 알고 오면 수월하다.
           </p>
         </div>
-        <ShortExplainer spec={BATCH_LANE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 남길 것은 세 가지다. 배치 요청은 응답 대신 파일 하나와 마감 시각을 받는다. 대화형이 돌아오면 먼저 물러난다. 마감을 넘기면 만료된다.
+            이렇게 맡긴 요청은 응답 대신 파일 하나와 마감 시각을 받고, 대화형이 돌아오면 먼저 물러나며, 마감을 넘기면 만료된다. 값이 쌀 수 있는 대신 요청하는 쪽이 감수하는 조건이 이 셋이다.
           </p>
           <p className="leading-7">
             한 엔진 안에서 요청을 묶는 연속 배칭(continuous batching)은 이 글의 주제가 아니다. 그것은 GPU 한 장 안에서 매 반복마다 일어나는 일이고, 여기서 배치는 요청 묶음을 나중에 처리하는 운영 방식을 가리킨다.
@@ -37,6 +38,7 @@ export default function Opening() {
 
       <section id="contract" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 공개 배치 API는 즉시 응답을 포기하는 대신 반값을 받는다</h2>
+        <ShortExplainer spec={BATCH_CONTRACT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Anthropic의 Message Batches API와 OpenAI의 Batch API는 모양이 같다(둘 다 2026-12-24에 문서를 열어 확인했다). 요청을 한꺼번에 제출하고, 나중에 상태를 확인하고, 끝나면 결과를 받아 가는 흐름이며, 가격은 두 곳 모두 표준 호출의 50%다.

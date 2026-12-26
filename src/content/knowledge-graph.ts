@@ -4194,7 +4194,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "LLM serving end-to-end contract",
     definition:
-      "Workload별 context·tool·schema·privacy capability와 TTFT·ITL·completion·cost SLO를 gateway·runtime·GPU fleet 전 구간에 같은 request identity로 적용하는 운영 계약입니다.",
+      "Workload별 context·tool·schema·privacy capability와 TTFT·ITL·completion·cost SLO를 gateway·runtime·GPU fleet 전 구간에 같은 request identity로 거는 운영 계약이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#overview",
   },
   "capability-first-model-routing": {
@@ -4203,7 +4203,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Capability-first model routing",
     definition:
-      "Context length·streaming·tool/schema·data region 같은 hard compatibility를 만족하지 않는 backend를 먼저 제외한 뒤 health·queue·cost로 후보를 ranking하는 routing 방법입니다.",
+      "Context length·streaming·tool/schema·data region 같은 hard compatibility를 못 맞추는 backend를 먼저 빼고, health·queue·cost로 후보를 ranking하는 routing 방법이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#litellm-gateway",
   },
   "deadline-owned-retry-budget": {
@@ -4212,7 +4212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Deadline-owned retry budget",
     definition:
-      "최상위 request의 end-to-end deadline에서 이미 쓴 시간과 다음 backoff·attempt 예산을 빼고 idempotency·side-effect 상태까지 확인해 retry나 fallback을 허용하는 정책입니다.",
+      "최상위 request의 end-to-end deadline에서 이미 쓴 시간과 다음 backoff·attempt 예산을 빼고, idempotency·side-effect 상태까지 확인한 뒤 retry나 fallback을 허용하는 정책이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#litellm-gateway",
   },
   "retry-load-amplification": {
@@ -4221,7 +4221,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Retry load amplification",
     definition:
-      "Client request 하나가 만든 backend attempt 수의 기댓값을 client arrival rate에 곱해 retry·fallback 이후 runtime이 실제로 받는 load를 계산한 값입니다.",
+      "Client request 하나가 만든 backend attempt 수의 기댓값을 client arrival rate에 곱해, retry·fallback 뒤에 runtime이 실제로 받는 load를 계산한 값이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#litellm-gateway",
   },
   "gpu-ready-capacity-path": {
@@ -4230,7 +4230,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GPU ready-capacity activation path",
     definition:
-      "Autoscaler가 desired Pod를 제안한 뒤 scheduling·node provision·driver/plugin·image/weight load·distributed init·warm-up·readiness를 지나 실제 traffic capacity가 되는 준비 경로입니다.",
+      "Autoscaler가 desired Pod를 제안한 뒤 scheduling·node provision·driver/plugin·image/weight load·distributed init·warm-up·readiness를 지나 실제 traffic capacity가 되기까지의 준비 경로다.",
     canonicalHref: "/cs/ai/llm-serving-ops#k8s-gpu-fleet",
   },
   "little-law-stable-system": {
@@ -4239,7 +4239,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Little's law · stable system",
     definition:
-      "평균들이 유한하고 장기적으로 안정된 system boundary에서 평균 in-flight 수 L이 effective arrival rate λ와 평균 sojourn time W의 곱 L=λW와 같다는 queueing theorem입니다.",
+      "평균들이 유한하고 장기적으로 안정된 system boundary에서는 평균 in-flight 수 L이 effective arrival rate λ와 평균 sojourn time W의 곱 L=λW와 같다는 queueing theorem이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#paper-little-law",
   },
   "kubernetes-probe-semantics": {
@@ -4248,7 +4248,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubernetes startup · readiness · liveness semantics",
     definition:
-      "Initialization 완료를 기다리는 startup, 새 traffic admission 가능성을 나타내는 readiness, restart만이 복구 방법인 상태를 찾는 liveness probe의 질문과 action을 구분한 계약입니다.",
+      "Initialization 완료를 기다리는 startup, 새 traffic을 받을 수 있는지를 나타내는 readiness, restart만이 복구 방법인 상태를 찾는 liveness probe의 질문과 action을 나눈 계약이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#serving-deployment",
   },
   "hpa-intermittent-control-loop": {
@@ -4257,7 +4257,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HPA intermittent control loop",
     definition:
-      "주기적으로 현재 metric과 target의 비율에서 desired replica를 제안하고 tolerance·unready metric·stabilization·min/max를 적용하되 capacity activation delay를 별도로 다루는 autoscaling loop입니다.",
+      "주기적으로 지금 metric과 target의 비율에서 desired replica를 제안하고 tolerance·unready metric·stabilization·min/max를 적용하되, capacity activation delay는 따로 다루는 autoscaling loop다.",
     canonicalHref: "/cs/ai/llm-serving-ops#serving-deployment",
   },
   "slo-error-budget-burn-rate": {
@@ -4266,7 +4266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SLO error-budget burn rate",
     definition:
-      "같은 event·window의 실제 bad-event 비율을 1−SLO인 허용 실패 비율로 나누어 error budget을 정상 허용 속도의 몇 배로 소비하는지 나타낸 값입니다.",
+      "같은 event·window의 실제 bad-event 비율을 1−SLO인 허용 실패 비율로 나눠, error budget을 정상 허용 속도의 몇 배로 쓰는지 나타낸 값이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#observability-aiops",
   },
   "serving-change-effect-control": {
@@ -4275,7 +4275,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Serving canary change-effect control",
     definition:
-      "Canary와 control의 변경 전후 SLI 차이를 workload bucket과 guardrail 아래 비교해 공통 traffic 변화와 기존 집단 차이를 일부 제거하고 운영 변경 효과를 검증하는 방법입니다.",
+      "Canary와 control의 변경 전후 SLI 차이를 workload bucket과 guardrail 아래에서 비교해, 공통 traffic 변화와 기존 집단 차이를 일부 걷어 내고 운영 변경 효과를 검증하는 방법이다.",
     canonicalHref: "/cs/ai/llm-serving-ops#observability-aiops",
   },
   "network-workload-traffic-matrix": {
@@ -23477,7 +23477,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "End-to-End Benchmark",
     ],
     definition:
-      "정해진 workload 를 넣고 latency·throughput 을 재는 performance benchmark 를 재는 범위로 나눈 분류로, kernel·step 하나만 재는 microbenchmark, engine 전체를 한 process 에서 재는 macrobenchmark, client 의 HTTP·streaming 경로 전체를 재는 end-to-end benchmark 로 갈라지며 범위가 좁을수록 원인이 잘 보이고 넓을수록 사용자 값에 가깝습니다.",
+      "정해진 workload 를 넣고 latency·throughput 을 재는 performance benchmark 를 재는 범위로 나눈 분류로, kernel·step 하나만 재는 microbenchmark, engine 전체를 한 process 에서 재는 macrobenchmark, client 의 HTTP·streaming 경로 전체를 재는 end-to-end benchmark 로 갈라지며 범위가 좁을수록 원인이 잘 보이고 넓을수록 사용자 값에 가깝다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#taxonomy",
   },
   "benchmark-input-distribution": {
@@ -23491,7 +23491,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Representative Benchmark",
     ],
     definition:
-      "Benchmark 가 넣는 입력 길이·출력 길이·도착 간격의 분포로, 무작위 token 을 고정 길이로 만드는 synthetic 과 실제 trace·대화 자료의 분포를 그대로 쓰는 representative 로 나뉘며, 분포가 다르면 prefill 혼합 비율이 달라져 같은 서버의 결과도 비교할 수 없습니다.",
+      "Benchmark 가 넣는 입력 길이·출력 길이·도착 간격의 분포로, 무작위 token 을 고정 길이로 만드는 synthetic 과 실제 trace·대화 자료의 분포를 그대로 쓰는 representative 로 나뉘며, 분포가 다르면 prefill 혼합 비율이 달라져 같은 서버의 결과도 비교할 수 없다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#taxonomy",
   },
   "warm-cold-benchmark-run": {
@@ -23501,7 +23501,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Warm · cold benchmark run · benchmark warmup",
     aliases: ["Warm Benchmark", "Cold Benchmark", "Benchmark Warmup"],
     definition:
-      "Process 가 막 뜬 뒤 kernel JIT·graph capture·빈 prefix cache 를 겪는 첫 요청들을 표본에 넣은 cold benchmark 와, warmup 요청으로 그 준비를 표본 밖에서 끝낸 뒤 재는 warm benchmark 를 구분하고 둘을 따로 보고하는 측정 규약입니다.",
+      "Process 가 막 뜬 뒤 kernel JIT·graph capture·빈 prefix cache 를 겪는 첫 요청들을 표본에 넣은 cold benchmark 와, warmup 요청으로 그 준비를 표본 밖에서 끝낸 뒤 재는 warm benchmark 를 구분하고 둘을 따로 보고하는 측정 규약이다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#protocol",
   },
   "steady-state-measurement-window": {
@@ -23511,7 +23511,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Steady-state measurement window",
     aliases: ["Steady-State Performance", "Steady State"],
     definition:
-      "Offered load 를 켠 뒤 대기열 길이와 batch 크기가 더 이상 한 방향으로 움직이지 않는 구간의 성능으로, ramp-up 뒤에 표본 수집을 시작하고 마지막 요청이 빠져나가는 drain 전에 끝내며 최소 실행 시간과 query 수를 채워야 percentile 이 안정합니다.",
+      "Offered load 를 켠 뒤 대기열 길이와 batch 크기가 더 이상 한 방향으로 움직이지 않는 구간의 성능으로, ramp-up 뒤에 표본 수집을 시작하고 마지막 요청이 빠져나가는 drain 전에 끝내며 최소 실행 시간과 query 수를 채워야 percentile 이 안정된다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#protocol",
   },
   "benchmark-noise-variance": {
@@ -23521,7 +23521,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Measurement noise · benchmark variance",
     aliases: ["Measurement Noise", "Benchmark Variance", "Run-to-run variance"],
     definition:
-      "GPU clock·다른 tenant·network jitter·입력 sampling 처럼 측정자가 통제하지 못한 요인이 만드는 흔들림(noise) 과 그것이 반복 실행의 표준편차로 나타난 크기(variance) 로, 두 설정의 차이가 반복 표준편차의 두 배를 넘지 않으면 판정하지 않는다는 기준의 근거입니다.",
+      "GPU clock·다른 tenant·network jitter·입력 sampling 처럼 측정자가 통제하지 못한 요인이 만드는 흔들림(noise) 과 그것이 반복 실행의 표준편차로 나타난 크기(variance) 다. 설정 A와 B의 평균 차이만으로 우위를 확정하지 않고, 같은 요청 묶음과 실행 순서를 짝지어 차이의 구간을 계산해 미리 정한 허용 악화와 필요한 개선 폭에 맞춰 판정하는 이유이며, 표준편차 몇 배라는 문턱 하나를 모든 실험에 적용하지 않는다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#protocol",
   },
   "offered-load-saturation-point": {
@@ -23531,7 +23531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Offered load · saturation point",
     aliases: ["Offered Load", "Saturation Point", "Request rate sweep"],
     definition:
-      "Client 가 서버에 보내려는 도착률 λ(offered load) 를 낮은 값부터 올릴 때 처리한 throughput 이 λ 를 따라 오르다 처리율 μ 에서 더 늘지 않기 시작하는 점(saturation point) 으로, open-loop request rate 로만 정확히 잡히고 그 너머의 요청은 대기열에 쌓입니다.",
+      "Client 가 서버에 보내려는 도착률 λ(offered load) 를 낮은 값부터 올릴 때 처리한 throughput 이 λ 를 따라 오르다 처리율 μ 에서 더 늘지 않기 시작하는 점(saturation point) 으로, open-loop request rate 로만 정확히 잡히고 그 너머의 요청은 대기열에 쌓인다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#load",
   },
   "utilization-latency-curve": {
@@ -23548,7 +23548,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Hockey-stick curve",
     ],
     definition:
-      "요청의 체류 시간을 service time(서버가 실제로 처리한 시간, 평균 1/μ) 과 queueing delay(앞 요청을 기다린 시간) 의 합으로 놓고 utilization ρ = λ/μ 에 대해 그린 곡선으로, M/M/1 에서 W = 1/(μ−λ) 라 ρ 가 1 에 가까울수록 발산하는 hockey stick 모양이 운영 가능한 utilization 의 상한을 정합니다.",
+      "요청의 체류 시간을 service time(서버가 실제로 처리한 시간, 평균 1/μ) 과 queueing delay(앞 요청을 기다린 시간) 의 합으로 놓고 utilization ρ = λ/μ 에 대해 그린 곡선으로, M/M/1 에서 W = 1/(μ−λ) 라 ρ 가 1 에 가까울수록 발산하는 hockey stick 모양이 운영 가능한 utilization 의 상한을 정한다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#load",
   },
   "benchmark-reproducibility-baseline": {
@@ -23562,7 +23562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Baseline measurement",
     ],
     definition:
-      "Benchmark 층·도구 버전·입력 분포·seed·warmup·측정 길이·offered load·engine 설정을 적어 두고 다시 만들면 같은 분산 안의 값이 나오는 성질(reproducibility) 과, 그 조건으로 잰 기준 결과(baseline) 를 두어 이후 변경의 차이를 분산과 비교해 판정하는 규약입니다.",
+      "Benchmark 층·도구 버전·입력 분포·seed·warmup·측정 길이·offered load·engine 설정을 적어 두고 다시 만들면 같은 분산 안의 값이 나오는 성질(reproducibility) 과, 그 조건으로 잰 기준 결과(baseline) 를 두어 이후 변경의 차이를 분산과 비교해 판정하는 규약이다.",
     canonicalHref: "/cs/ai/serving-benchmark-methodology#reproducibility",
   },
   "cuda-graph-node": {
@@ -24055,7 +24055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "$/M tokens",
     ],
     definition:
-      "Model 이 응답을 만드는 데 든 자원 비용(inference cost) 을 GPU-hour 단가 × GPU 수를 SLO 아래 tokens/s × 3600 으로 나눠 token 하나의 비용으로, 같은 비용을 RPS × 3600 으로 나눠 요청 하나의 비용으로 환산한 값이며 백만 token 당 비용으로 읽습니다.",
+      "Model 이 응답을 만드는 데 든 자원 비용(inference cost) 을 GPU-hour 단가 × GPU 수를 SLO 아래 tokens/s × 3600 으로 나눠 token 하나의 비용으로, 같은 비용을 RPS × 3600 으로 나눠 요청 하나의 비용으로 환산한 값이며 백만 token 당 비용으로 읽는다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#cost",
   },
   "gpu-hour-throughput-unit": {
@@ -24065,7 +24065,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU-hour · token per GPU-second",
     aliases: ["GPU-Hour", "GPU hour", "Token per GPU-Second", "tokens/GPU-s"],
     definition:
-      "GPU 한 장을 한 시간 점유한 양(GPU-hour) 으로 비용의 분모가 되는 단위와, 서버 tokens/s 를 GPU 수로 나눠 GPU 한 장이 초당 낸 token 수(token per GPU-second) 로 처리량을 정규화한 단위로, 놀고 있어도 GPU-hour 는 세어지므로 utilization 이 cost/token 을 정합니다.",
+      "GPU 한 장을 한 시간 점유한 양(GPU-hour) 으로 비용의 분모가 되는 단위와, 서버 tokens/s 를 GPU 수로 나눠 GPU 한 장이 초당 낸 token 수(token per GPU-second) 로 처리량을 정규화한 단위로, 놀고 있어도 GPU-hour 는 세어지므로 utilization 이 cost/token 을 정한다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#cost",
   },
   "serving-resource-efficiency": {
@@ -24080,7 +24080,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "tokens/J",
     ],
     definition:
-      "쓴 자원 대비 낸 유효 일의 비로, serving 에서는 tokens/s 를 시간당 비용으로 나눈 throughput per dollar 와 tokens/s 를 부하 중 실측 wall power 로 나눈 performance per watt 두 축으로 재며 서버·GPU 세대 선택을 비교하는 지표입니다.",
+      "쓴 자원 대비 낸 유효 일의 비로, serving 에서는 tokens/s 를 시간당 비용으로 나눈 throughput per dollar 와 tokens/s 를 부하 중 실측 wall power 로 나눈 performance per watt 두 축으로 재며 서버·GPU 세대 선택을 비교하는 지표다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#efficiency",
   },
   "inference-total-cost-of-ownership": {
@@ -24090,7 +24090,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Inference TCO · total cost of ownership",
     aliases: ["Total Cost of Ownership (TCO)", "TCO"],
     definition:
-      "장비를 소유할 때 구매가·전력·냉각·공간·운영 인력을 수명 전체에 걸쳐 더한 비용으로, GPU-hour 당 환산값은 GPU 가 수명 내내 차 있을 때의 값이라 평균 utilization 이 낮으면 그 배수로 오르며 임대와의 비교는 단가가 아니라 utilization 유지 능력의 비교가 됩니다.",
+      "장비를 소유할 때 구매가·전력·냉각·공간·운영 인력을 수명 전체에 걸쳐 더한 비용으로, GPU-hour 당 환산값은 GPU 가 수명 내내 차 있을 때의 값이라 평균 utilization 이 낮으면 그 배수로 오르며 임대와의 비교는 단가가 아니라 utilization 유지 능력의 비교가 된다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#efficiency",
   },
   "capacity-planning-peak-headroom": {
@@ -24106,7 +24106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Underprovisioning",
     ],
     definition:
-      "예상 트래픽의 peak 요청량 × 요청당 token 을 SLO 아래 GPU 당 처리량 × 목표 utilization 으로 나눠 GPU 수를 정하고 남는 비율을 headroom 으로 두는 절차로, 용량이 트래픽보다 많아 GPU-hour 가 비는 overprovisioning 과 peak 보다 적어 대기열이 발산하는 underprovisioning 사이에서 시간대별로 균형을 잡습니다.",
+      "예상 트래픽의 peak 요청량 × 요청당 token 을 SLO 아래 GPU 당 처리량 × 목표 utilization 으로 나눠 GPU 수를 정하고 남는 비율을 headroom 으로 두는 절차로, 용량이 트래픽보다 많아 GPU-hour 가 비는 overprovisioning 과 peak 보다 적어 대기열이 발산하는 underprovisioning 사이에서 시간대별로 균형을 잡는다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#capacity",
   },
   "reserved-on-demand-capacity-mix": {
@@ -24116,7 +24116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Reserved · on-demand capacity mix",
     aliases: ["Reserved Capacity", "On-demand capacity", "Committed capacity"],
     definition:
-      "일정 기간 쓰기로 약정해 할인받되 쓰지 않아도 비용이 나가는 reserved capacity 로 하루 내내 있는 기본 부하를, 약정 없이 시간 단위로 빌리는 on-demand 로 peak 구간의 추가분을 채워 같은 SLO 에서 월 비용을 줄이는 분배입니다.",
+      "일정 기간 쓰기로 약정해 할인받되 쓰지 않아도 비용이 나가는 reserved capacity 로 하루 내내 있는 기본 부하를, 약정 없이 시간 단위로 빌리는 on-demand 로 peak 구간의 추가분을 채워 같은 SLO 에서 월 비용을 줄이는 분배다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#scaling",
   },
   "scale-up-vs-scale-out": {
@@ -24131,7 +24131,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Horizontal scaling",
     ],
     definition:
-      "Replica 하나를 더 큰 GPU 나 더 많은 GPU(tensor parallel) 로 키워 memory 를 합치되 layer 마다 통신으로 장당 처리량이 떨어지는 scale-up 과, 같은 replica 를 복제해 통신 없이 처리량을 선형으로 늘리되 weight 사본이 중복되고 routing 이 필요한 scale-out 의 비용 구조 차이입니다.",
+      "Replica 하나를 더 큰 GPU 나 더 많은 GPU(tensor parallel) 로 키워 memory 를 합치되 layer 마다 통신으로 장당 처리량이 떨어지는 scale-up 과, 같은 replica 를 복제해 통신 없이 처리량을 선형으로 늘리되 weight 사본이 중복되고 routing 이 필요한 scale-out 의 비용 구조 차이다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#scaling",
   },
   "gpu-sharing-fragmentation": {
@@ -24145,7 +24145,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Cluster GPU fragmentation",
     ],
     definition:
-      "여러 model 이나 job 이 GPU 를 MIG slice 나 node 단위로 쪼개 쓸 때 남는 조각이 어느 요청의 크기·연속성 조건에도 맞지 않아 합은 충분한데 배치되지 못하는 상태로, KV cache 의 block fragmentation 과는 다른 층이며 utilization 을 깎는 배치 문제입니다.",
+      "여러 model 이나 job 이 GPU 를 MIG slice 나 node 단위로 쪼개 쓸 때 남는 조각이 어느 요청의 크기·연속성 조건에도 맞지 않아 합은 충분한데 배치되지 못하는 상태로, KV cache 의 block fragmentation 과는 다른 층이며 utilization 을 깎는 배치 문제다.",
     canonicalHref: "/cs/ai/inference-cost-and-capacity-planning#scaling",
   },
   "parallelism-mesh-strategy": {
@@ -32266,7 +32266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계층별 장애 흡수 시간 상수",
     aliases: ["장애 사다리", "흡수 계층", "failure absorption"],
     definition:
-      "장애를 흡수하는 데 걸리는 시간이 계층마다 자릿수로 다르다는 것이 설계상의 크기 순서입니다. 클러스터 안의 파드 재선택은 밀리초, 게이트웨이 fallback은 초, 엣지의 리전 우회는 초에서 분, 중앙의 재스케줄과 프로비저닝은 분에서 시간입니다. 어떤 장애를 어느 층에 맡길지는 그 층의 시간 상수가 그 장애가 만드는 손해보다 짧은지로 정합니다.",
+      "장애를 흡수하는 데 걸리는 시간은 계층마다 자릿수로 다르다는 것이 설계상의 크기 순서다. 클러스터 안의 파드 재선택은 밀리초, 게이트웨이 fallback은 초, 엣지의 리전 우회는 초에서 분, 중앙의 재스케줄과 프로비저닝은 분에서 시간이다. 어떤 장애를 어느 층에 맡길지는 그 층의 시간 상수가 그 장애가 만드는 손해보다 짧은지로 정한다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#time-constants",
   },
   "request-state-failure-axis": {
@@ -32276,7 +32276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "요청 상태라는 둘째 축",
     aliases: ["신규·출력 전·출력 중", "장애 영향의 두 축"],
     definition:
-      "같은 장애라도 그때 그 요청이 신규인지, 출력 전인지, 이미 출력 중인지에 따라 결과가 갈립니다. 신규는 아직 어디에도 매이지 않았고 출력 전은 응답이 커밋되지 않아 다시 보낼 수 있지만, 출력 중인 요청은 어느 계층도 구하지 못합니다. 장애 설계로 줄일 수 있는 것은 그 상태에 있는 요청의 수뿐입니다.",
+      "같은 장애라도 그 순간 요청이 신규인지, 출력 전인지, 이미 출력 중인지에 따라 결과가 갈린다. 신규는 아직 어디에도 매이지 않았고 출력 전은 응답이 커밋되지 않아 다시 보낼 수 있지만, 출력 중인 요청은 어느 계층도 구하지 못한다. 장애 설계로 줄일 수 있는 것은 그 상태에 있는 요청의 수뿐이다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#overview",
   },
   "fleet-size-failure-tradeoff": {
@@ -32286,7 +32286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대수가 장애에 미치는 두 방향",
     aliases: ["N-1 안전 가동률", "장애 간격과 대수", "2노드 함정"],
     definition:
-      "고장이 독립이면 플릿의 장애 간격은 대수에 반비례해 짧아지지만, 한 대를 잃었을 때 감당할 수 있는 안전 가동률은 (N−1)/N으로 1에 가까워집니다. 같은 변수가 잦음과 감당을 반대로 움직이므로 규모가 커질수록 잦은 장애가 오히려 가벼워지고, 팔 수 있는 용량은 전체 처리량이 아니라 한 대가 빠진 상태에서 지킬 수 있는 부하입니다.",
+      "고장이 독립이면 플릿의 장애 간격은 대수에 반비례해 짧아지지만, 한 대를 잃었을 때 감당할 수 있는 안전 가동률은 (N−1)/N으로 1에 가까워진다. 같은 변수가 잦음과 감당을 반대로 움직이므로 규모가 커질수록 잦은 장애가 오히려 가벼워지고, 팔 수 있는 용량은 전체 처리량이 아니라 한 대가 빠진 상태에서 지킬 수 있는 부하다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#fleet-size",
   },
   "saturation-is-not-failure": {
@@ -32296,7 +32296,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "포화를 장애로 신고하지 않기",
     aliases: ["readiness로 수용량 표현 금지", "연쇄 붕괴", "요청 단위 셰딩"],
     definition:
-      "살아 있는가, 서빙할 준비가 됐는가, 지금 더 받을 수 있는가는 서로 다른 신호이며 셋째를 앞의 둘로 표현하면 안 됩니다. 포화한 파드를 풀에서 빼면 그 몫이 남은 파드로 가서 차례로 같은 임계를 넘기므로, 요청 단위 거절 장치가 있다는 전제에서는 수용량을 파드를 빼는 대신 낮은 등급부터 거절해 다루는 편이 낫다는 것이 이 글의 설계 판단입니다.",
+      "살아 있는가, 서빙할 준비가 됐는가, 지금 더 받을 수 있는가는 서로 다른 신호이며 셋째를 앞의 둘로 표현하면 안 된다. 포화한 파드를 풀에서 빼면 그 몫이 남은 파드로 가서 차례로 같은 임계를 넘기므로, 요청 단위 거절 장치가 있다는 전제에서는 수용량을 파드를 빼는 방식이 아니라 낮은 등급부터 거절하는 방식으로 다루는 편이 낫다는 것이 이 글의 설계 판단이다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#saturation",
   },
   "state-authority-and-failure-mode": {
@@ -32306,7 +32306,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상태별 권위 저장소와 단절 시 기울기",
     aliases: ["fail-open과 fail-closed", "리전별 사전 배정"],
     definition:
-      "중앙이 죽어도 계속 돈다는 원칙은 모든 상태에 적용되지 않습니다. 배치와 라우팅 가중치는 낡은 값으로 버텨도 되지만 잔액과 한도는 낡은 값으로 받으면 손해가 쌓이므로 닫는 쪽으로 기울여야 하며, 요청 경로에 글로벌 원장을 넣는 대신 리전마다 미리 배정해 두면 단절 중에도 합계가 잔액을 넘지 않습니다.",
+      "중앙이 죽어도 계속 돈다는 원칙이 모든 상태에 적용되지는 않는다. 배치와 라우팅 가중치는 낡은 값으로 버텨도 되지만 잔액과 한도는 낡은 값으로 받으면 손해가 쌓이므로 닫는 쪽으로 기울여야 한다. 요청 경로에 글로벌 원장을 넣지 않고 리전마다 미리 배정해 두면 단절 중에도 합계가 잔액을 넘지 않는다.",
     canonicalHref: "/cs/ai/inference-failure-absorption#state-authority",
   },
   "reserved-vs-elastic-rental": {
@@ -41349,7 +41349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Inference Engine Comparison",
     ],
     definition:
-      "같은 모델·같은 attention 식을 쓰는 서빙 엔진이 갈리는 다섯 결정입니다. KV 저장 단위, 아직 만들지 않은 출력의 예약, 재사용 색인과 버리는 순서, CPU 준비와 GPU 계산의 겹치기, attention kernel의 소유가 그것입니다. 같은 backend로 맞춘 뒤에도 남는 차이는 앞의 정책들입니다.",
+      "같은 모델·같은 attention 식을 쓰는 서빙 엔진이 갈리는 다섯 결정이다. KV 저장 단위, 아직 만들지 않은 출력의 예약, 재사용 색인과 버리는 순서, CPU 준비와 GPU 계산의 겹치기, attention kernel의 소유가 그것이다. 같은 backend로 맞춘 뒤에도 남는 차이는 앞의 정책들이다.",
     canonicalHref: "/cs/ai/inference-engine-design-axes#overview",
   },
   "kv-storage-unit-tail-waste": {
@@ -41359,7 +41359,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV storage unit tail waste",
     aliases: ["block size vs page size", "KV 저장 단위"],
     definition:
-      "KV를 B token 묶음으로 잡으면 요청 하나의 마지막 묶음에 많아야 B−1칸이 빕니다. 500 token은 16칸 단위와 32칸 단위 모두 512칸을 잡아 12칸이 비고, 1칸 단위는 0칸입니다. 묶음이 없는 cell 배열은 저장 빈칸 대신 읽는 범위가 넓어질 수 있습니다.",
+      "KV를 B token 묶음으로 잡으면 요청 하나의 마지막 묶음에 많아야 B−1칸이 빈다. 500 token은 16칸 단위와 32칸 단위 모두 512칸을 잡아 12칸이 비고, 1칸 단위는 0칸이다. 묶음이 없는 cell 배열은 저장 빈칸 대신 읽는 범위가 넓어질 수 있다.",
     canonicalHref: "/cs/ai/inference-engine-design-axes#kv-unit",
   },
   "kv-output-reservation-spectrum": {
@@ -41369,7 +41369,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV output reservation spectrum",
     aliases: ["출력 예약 정책", "admission reservation policy"],
     definition:
-      "아직 만들지 않은 출력의 KV를 받을 때 얼마나 떼어 두는가의 범위입니다. 필요할 때 받기, 비율로 추정하기, 출력 상한까지 예약하기, slot을 고정하기가 있습니다. 4,096칸에 입력 200·상한 1,000 요청을 넣으면 19개(이후 8개)·3개·3개·4개를 받습니다. 많이 받을수록 선점·재계산 위험이 커집니다.",
+      "아직 만들지 않은 출력의 KV를 받을 때 얼마나 떼어 두는가의 범위다. 필요할 때 받기, 비율로 추정하기, 출력 상한까지 예약하기, slot을 고정하기가 있다. 4,096칸에 입력 200·상한 1,000 요청을 넣으면 19개(이후 8개)·3개·3개·4개를 받는다. 많이 받을수록 선점·재계산 위험이 커진다.",
     canonicalHref: "/cs/ai/inference-engine-design-axes#reservation",
   },
   "typed-decision-question": {
@@ -42876,7 +42876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "절체 공백과 서버 정전 견딤 시간",
     aliases: ["Transfer gap versus server ride-through"],
     definition:
-      "전원을 다른 회선이나 발전기로 넘기는 동안 생기는 공백이 서버 전원이 정전을 견디는 시간보다 길면, 회선을 둘 받아도 그 순간은 서버에게 정전이라는 구분입니다. 그래서 배터리 장치가 공백을 메웁니다.",
+      "전원을 다른 회선이나 발전기로 넘기는 동안 생기는 공백이 서버 전원이 정전을 견디는 시간보다 길면, 회선을 둘 받아도 그 순간은 서버에게 정전이라는 구분이다. 그래서 배터리 장치가 공백을 메운다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
   },
   "dual-feed-continuous-forty-percent": {
@@ -42886,7 +42886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이중 급전 피드당 40% 운용 한도",
     aliases: ["Dual-feed 40 percent loading limit"],
     definition:
-      "한쪽 피드를 잃으면 두 피드의 합이 남은 피드로 오므로, 그 합이 연속 허용 전류(정격의 80%) 안에 들도록 평소 한 피드를 정격의 40% 이하로 두는 운용 규칙입니다. 경보선은 50%에 겁니다.",
+      "한쪽 피드를 잃으면 두 피드의 합이 남은 피드로 오므로, 그 합이 연속 허용 전류(정격의 80%) 안에 들도록 평소 한 피드를 정격의 40% 이하로 두는 운용 규칙이다. 경보선은 50%에 건다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#small-case",
   },
   "power-path-shared-cause": {
@@ -42896,7 +42896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전원 경로의 공통 원인 고장",
     aliases: ["같이 죽는 이중화"],
     definition:
-      "두 전원 경로가 같은 변전소, 같은 방, 같은 콘센트 줄처럼 한 원인을 나눠 가지면 그 원인 하나에 함께 꺼진다는 관점입니다. 이중화는 장비 개수가 아니라 함께 죽지 않는 경로 수로 셉니다.",
+      "두 전원 경로가 같은 변전소, 같은 방, 같은 콘센트 줄처럼 한 원인을 나눠 가지면 그 원인 하나에 함께 꺼진다는 관점이다. 이중화는 장비 개수가 아니라 함께 죽지 않는 경로 수로 센다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
   },
   "utility-intake-circuit-diversity": {
@@ -42906,7 +42906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수전 회선의 변전소 분리",
     aliases: ["Utility feed substation diversity"],
     definition:
-      "전력회사에서 두 회선을 받을 때 두 회선이 서로 다른 변전소에서 나와야 변전소 고장에 함께 끊기지 않는다는 요건입니다. 국내 약관의 기본 원칙은 같은 변전소의 다른 주변압기라 협의로 얻어야 합니다.",
+      "전력회사에서 두 회선을 받을 때 두 회선이 서로 다른 변전소에서 나와야 변전소 고장에 함께 끊기지 않는다는 요건이다. 국내 약관의 기본 원칙은 같은 변전소의 다른 주변압기라 협의로 얻어야 한다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#why-two",
   },
   "ups-runtime-generator-retry-budget": {
@@ -42916,7 +42916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "발전기 기동 실패에 맞춘 UPS 배터리 시간",
     aliases: ["UPS runtime sized for generator start failure"],
     definition:
-      "UPS 배터리 시간을 발전기 첫 기동이 성공하는 몇 초가 아니라, 첫 기동이 실패했을 때 재시도와 사람의 수동 기동까지 걸리는 시간으로 정하는 방법입니다. 발전 설비 전체 상실은 대상이 아닙니다.",
+      "UPS 배터리 시간을 발전기 첫 기동이 성공하는 몇 초가 아니라, 첫 기동이 실패했을 때 재시도와 사람의 수동 기동까지 걸리는 시간으로 정하는 방법이다. 발전 설비 전체 상실은 대상이 아니다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#trace",
   },
   "standby-generator-loaded-testing": {
@@ -42926,7 +42926,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "실부하 비상 발전기 시험",
     aliases: ["Loaded standby generator testing"],
     definition:
-      "비상 발전기를 무부하가 아니라 실제 건물 부하나 로드뱅크로, 실제 정전 때와 같은 전환 경로를 거쳐 시험하는 운영 방법입니다. 가벼운 운전은 카본 퇴적을 만들고 실패 경로를 건드리지 못합니다.",
+      "비상 발전기를 무부하가 아니라 실제 건물 부하나 로드뱅크로, 실제 정전 때와 같은 전환 경로를 거쳐 시험하는 운영 방법이다. 가벼운 운전은 카본 퇴적을 만들고 실패 경로를 건드리지 못한다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#operations",
   },
   "de-energization-scope-map": {
@@ -42936,7 +42936,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전원 차단 범위 지도",
     aliases: ["De-energization scope map"],
     definition:
-      "구역마다 어느 차단기를 내리면 어디까지 꺼지고 그 뒤에도 배터리나 반대편 회선처럼 에너지가 남는 곳이 어디인지를 최신 계통도와 함께 둔 운영 자료입니다. 선별 차단과 랙 단위 잠금의 근거가 됩니다.",
+      "구역마다 어느 차단기를 내리면 어디까지 꺼지고 그 뒤에도 배터리나 반대편 회선처럼 에너지가 남는 곳이 어디인지를 최신 계통도와 함께 둔 운영 자료다. 선별 차단과 랙 단위 잠금의 근거가 된다.",
     canonicalHref: "/cs/gpu/dc-power-intake-path#limits",
   },
   "dcbill-two-part-tariff": {
@@ -42946,7 +42946,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전력량요금과 기본요금의 두 갈래 청구",
     aliases: ["Energy charge versus demand charge"],
     definition:
-      "전기요금이 쓴 kWh에 계절·시간대 단가를 곱한 전력량요금과, 15분 최대수요로 정한 요금적용전력 kW에 단가를 곱한 기본요금 두 갈래로 나뉜다는 구조입니다. 앞은 연료를, 뒤는 고객 몫으로 깔아 둔 설비를 회수합니다.",
+      "전기요금이 쓴 kWh에 계절·시간대 단가를 곱한 전력량요금과, 15분 최대수요로 정한 요금적용전력 kW에 단가를 곱한 기본요금 두 갈래로 나뉜다는 구조다. 앞은 연료를, 뒤는 고객 몫으로 깔아 둔 설비를 회수한다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#small-case",
   },
   "dcbill-effective-unit-price": {
@@ -42956,7 +42956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "kWh당 전기요금 실효 단가",
     aliases: ["Effective electricity unit price"],
     definition:
-      "전력량요금과 기본요금을 더하고 부가세와 전력산업기반기금을 얹은 청구액을 그 달 쓴 kWh로 나눈 값입니다. 요금표의 어느 시간대 단가와도 다르며 부하율이 낮을수록 기본요금 몫 때문에 오릅니다.",
+      "전력량요금과 기본요금을 더하고 부가세와 전력산업기반기금을 얹은 청구액을 그 달 쓴 kWh로 나눈 값이다. 요금표의 어느 시간대 단가와도 다르며 부하율이 낮을수록 기본요금 몫 때문에 오른다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#small-case",
   },
   "dcbill-pue-measurement-level": {
@@ -42966,7 +42966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PUE 측정 레벨과 분모 위치",
     aliases: ["PUE measurement level"],
     definition:
-      "PUE의 분모인 IT 에너지를 UPS 출력, PDU 출력, IT 장비 입력 가운데 어디서 쟀는지에 따라 Level 1~3으로 나누는 구분입니다. 위쪽에서 잴수록 아래쪽 변압·배선 손실이 IT 몫이 되어 PUE가 좋아 보이므로 레벨과 기간을 함께 적습니다.",
+      "PUE의 분모인 IT 에너지를 UPS 출력, PDU 출력, IT 장비 입력 가운데 어디서 쟀는지에 따라 Level 1~3으로 나누는 구분이다. 위쪽에서 잴수록 아래쪽 변압·배선 손실이 IT 몫이 되어 PUE가 좋아 보이므로 레벨과 기간을 함께 적는다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#why-two",
   },
   "dcbill-demand-ratchet-window": {
@@ -42976,7 +42976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "요금적용전력 래칫 창",
     aliases: ["Demand ratchet window"],
     definition:
-      "직전 12개월 중 7·8·9·12·1·2월과 당월의, 중간·최대부하 시간대 15분 최대수요 가운데 가장 큰 값이 기본요금을 정하는 창입니다. 그 창 안에서 한 번 찍힌 피크는 열두 달 동안 청구서에 남고, 창 밖의 피크는 남지 않습니다.",
+      "직전 12개월 중 7·8·9·12·1·2월과 당월의, 중간·최대부하 시간대 15분 최대수요 가운데 가장 큰 값이 기본요금을 정하는 창이다. 그 창 안에서 한 번 찍힌 피크는 열두 달 동안 청구서에 남고, 창 밖의 피크는 남지 않는다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#trace",
   },
   "dcbill-power-factor-adjustment": {
@@ -42986,7 +42986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "역률 요금 할증과 할인",
     aliases: ["Power factor billing adjustment"],
     definition:
-      "낮에는 지상 역률 90%, 밤에는 진상 역률 95%를 기준으로 1%당 기본요금의 0.2%를 더하거나 깎는 약관 조항입니다. 할인은 최대 1%, 할증은 최대 6%라 기본요금 비중이 작은 데이터센터에서는 청구서를 크게 흔들지 못합니다.",
+      "낮에는 지상 역률 90%, 밤에는 진상 역률 95%를 기준으로 1%당 기본요금의 0.2%를 더하거나 깎는 약관 조항이다. 할인은 최대 1%, 할증은 최대 6%라 기본요금 비중이 작은 데이터센터에서는 청구서를 크게 흔들지 못한다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#source",
   },
   "dcbill-gpu-power-swing-smoothing": {
@@ -42996,7 +42996,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU 동기 전력 진동과 평활",
     aliases: ["Synchronized GPU power swing smoothing"],
     definition:
-      "동기 학습의 계산·통신 반복이 만드는 수십 MW, 0.2~3Hz의 전력 출렁임을 배터리로 피크를 깎거나, 골을 일부러 채우거나, 랙 안 축전으로 흡수해 계통과 발전기가 받는 변동폭과 램프율을 줄이는 방법입니다.",
+      "동기 학습의 계산·통신 반복이 만드는 수십 MW, 0.2~3Hz의 전력 출렁임을 배터리로 피크를 깎거나, 골을 일부러 채우거나, 랙 안 축전으로 흡수해 계통과 발전기가 받는 변동폭과 램프율을 줄이는 방법이다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#operations",
   },
   "dcbill-power-cap-breakeven": {
@@ -43006,7 +43006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU 전력 상한의 손익분기",
     aliases: ["GPU power cap break-even"],
     definition:
-      "GPU 전력 상한으로 아끼는 GPU-시간당 전기요금을 처리량 손실률로 나눠 손해가 나는 GPU-시간 가치를 구하는 판단법입니다. 대개 전기요금 때문이 아니라 묶인 전력 안에 GPU를 더 넣기 위해 상한을 걸고, 걸 때는 모든 GPU를 같이 몇 초 평균으로 내립니다.",
+      "GPU 전력 상한으로 아끼는 GPU-시간당 전기요금을 처리량 손실률로 나눠 손해가 나는 GPU-시간 가치를 구하는 판단법이다. 대개 전기요금 때문이 아니라 묶인 전력 안에 GPU를 더 넣기 위해 상한을 걸고, 걸 때는 모든 GPU를 같이 몇 초 평균으로 내린다.",
     canonicalHref: "/cs/gpu/dc-power-usage-billing#operations",
   },
   "dccool-room-temperature-rise-rate": {
@@ -43016,7 +43016,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "냉각 정지 시 실온 상승 속도",
     aliases: ["Cooling-outage room temperature rise rate"],
     definition:
-      "냉각이 멈춘 방에서 IT 열이 공기에 쌓이며 흡기 온도가 오르는 속도입니다. 공기만 데워진다고 보면 IT 전력을 방 공기 열용량으로 나눠 구하며, 400kW 방은 분당 약 6°C입니다.",
+      "냉각이 멈춘 방에서 IT 열이 공기에 쌓이며 흡기 온도가 오르는 속도다. 공기만 데워진다고 보면 IT 전력을 방 공기 열용량으로 나눠 구하며, 400kW 방은 분당 약 6°C다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#small-case",
   },
   "dccool-thermal-storage-bridge": {
@@ -43026,7 +43026,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "축열조로 칠러 재기동 메우기",
     aliases: ["Chilled-water thermal storage ride-through"],
     definition:
-      "칠러가 다시 냉수를 내기까지의 시간 동안 IT 열을 받을 냉수를 탱크에 미리 받아 두고, 펌프와 공조기 팬을 UPS에 물려 그 물을 계속 돌리는 방법입니다. 탱크 부피는 열을 냉수 온도차로 나눠 정합니다.",
+      "칠러가 다시 냉수를 내기까지의 시간 동안 IT 열을 받을 냉수를 탱크에 미리 받아 두고, 펌프와 공조기 팬을 UPS에 물려 그 물을 계속 돌리는 방법이다. 탱크 부피는 열을 냉수 온도차로 나눠 정한다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#small-case",
   },
   "dccool-chiller-restart-gap": {
@@ -43036,7 +43036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "칠러 재기동 공백",
     aliases: ["Chiller restart gap"],
     definition:
-      "칠러 제어기가 1/4 사이클을 넘는 정전에 보호 로직으로 재기동하며 보통 10~15분(급속형 4~5분) 냉수를 내지 못하는 시간입니다. 복전 전환의 순간 정전에도 다시 생깁니다.",
+      "칠러 제어기가 1/4 사이클을 넘는 정전에 보호 로직으로 재기동하며 보통 10~15분(급속형 4~5분) 냉수를 내지 못하는 시간이다. 복전 전환의 순간 정전에도 다시 생긴다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#why-two",
   },
   "dccool-pump-loss-ride-through": {
@@ -43046,7 +43046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수랭 펌프 정지 라이드스루",
     aliases: ["Coolant pump-loss ride-through"],
     definition:
-      "수랭 루프에서 펌프가 멈춘 뒤 칩이 스로틀이나 보호 차단에 닿기까지 남는 시간입니다. 랙 쪽 2차 펌프가 전부 서면 수십 초, 시설 쪽 1차 펌프만 서면 수십 분으로 어느 펌프가 섰는지가 크기를 가릅니다.",
+      "수랭 루프에서 펌프가 멈춘 뒤 칩이 스로틀이나 보호 차단에 닿기까지 남는 시간이다. 랙 쪽 2차 펌프가 전부 서면 수십 초, 시설 쪽 1차 펌프만 서면 수십 분으로 어느 펌프가 섰는지가 크기를 가른다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#trace",
   },
   "dccool-humidity-corrosion-ceiling": {
@@ -43056,7 +43056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "부식 쿠폰 조건부 습도 상한",
     aliases: ["Corrosion-conditioned humidity ceiling"],
     definition:
-      "ASHRAE 5판의 권장 습도 상한을 은 쿠폰 월 200Å, 구리 쿠폰 월 300Å 미만이면 상대습도 70%, 넘거나 재지 않았으면 50%로 고르는 조건부 상한입니다. 노점 15°C 한도와 둘 중 낮은 쪽이 적용됩니다.",
+      "ASHRAE 5판의 권장 습도 상한을 은 쿠폰 월 200Å, 구리 쿠폰 월 300Å 미만이면 상대습도 70%, 넘거나 재지 않았으면 50%로 고르는 조건부 상한이다. 노점 15°C 한도와 둘 중 낮은 쪽이 적용된다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#source",
   },
   "dccool-free-cooling-hours-by-supply-temp": {
@@ -43066,7 +43066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "냉수 온도별 외기냉방 가능 시간",
     aliases: ["Free-cooling hours by supply water temperature"],
     definition:
-      "외기로 만들 수 있는 물 온도가 냉수 공급 설정 이하인 연간 시간을 냉수 온도별로 센 지표입니다. 한국 일곱 도시에서 7°C는 연 1,594~2,399시간, 18°C는 4,417~4,913시간으로 도시보다 냉수 온도가 크게 바꿉니다.",
+      "외기로 만들 수 있는 물 온도가 냉수 공급 설정 이하인 연간 시간을 냉수 온도별로 센 지표다. 한국 일곱 도시에서 7°C는 연 1,594~2,399시간, 18°C는 4,417~4,913시간으로 도시보다 냉수 온도가 크게 바꾼다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#operations",
   },
   "dccool-tcs-coolant-quality": {
@@ -43076,7 +43076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "2차 냉각수 수질과 유량 관리",
     aliases: ["TCS coolant quality and flow management"],
     definition:
-      "약 100μm 콜드플레이트 유로를 지키려고 2차 루프의 글리콜 농도 25% 이상, pH와 억제제, 50μm 안팎 필터와 차압, 충진과 공기 빼기, 장비 교체 때 유량 한계 재설정을 관리하는 운영 방법입니다.",
+      "약 100μm 콜드플레이트 유로를 지키려고 2차 루프의 글리콜 농도 25% 이상, pH와 억제제, 50μm 안팎 필터와 차압, 충진과 공기 빼기, 장비 교체 때 유량 한계 재설정을 관리하는 운영 방법이다.",
     canonicalHref: "/cs/gpu/dc-cooling-operations#operations",
   },
   "dcrack-inrush-staggered-power-on": {
@@ -43086,7 +43086,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "돌입전류를 피하는 순차 전원 투입",
     aliases: ["Inrush current staggered power-on"],
     definition:
-      "전원을 넣는 순간 콘덴서 충전으로 짧게 흐르는 큰 전류가 장비 수만큼 겹치면 연속 부하가 정상이어도 차단기가 떨어지므로, 장비를 차례로 켜고 16A급 전원부에는 정격이 맞는 C19 커넥터와 잠금 코드를 쓰는 방법입니다.",
+      "전원을 넣는 순간 콘덴서 충전으로 짧게 흐르는 큰 전류가 장비 수만큼 겹치면 연속 부하가 정상이어도 차단기가 떨어지므로, 장비를 차례로 켜고 16A급 전원부에는 정격이 맞는 C19 커넥터와 잠금 코드를 쓰는 방법이다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#why-two",
   },
   "dcrack-fiber-inspect-clean-before-mate": {
@@ -43096,7 +43096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "꽂기 전 광 커넥터 검사와 청소",
     aliases: ["Inspect and clean fiber before mating"],
     definition:
-      "새 케이블과 먼지 캡도 깨끗하다고 믿지 않고, 광 커넥터를 꽂을 때마다 검사하고 건식으로, 필요하면 습식 직후 건식으로 닦은 뒤 곧바로 결합하는 절차입니다. 장비 쪽 포트는 습식으로 닦지 않습니다.",
+      "새 케이블과 먼지 캡도 깨끗하다고 믿지 않고, 광 커넥터를 꽂을 때마다 검사하고 건식으로, 필요하면 습식 직후 건식으로 닦은 뒤 곧바로 결합하는 절차다. 장비 쪽 포트는 습식으로 닦지 않는다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#why-two",
   },
   "dcrack-link-one-change-repair-ladder": {
@@ -43106,7 +43106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크 고장 때 하나씩 바꾸는 조치 순서",
     aliases: ["One-change-at-a-time link repair ladder"],
     definition:
-      "흔들리는 링크를 펌웨어 확인, 카운터 초기화, 닦고 다시 꽂기, 트랜시버, 케이블, 스위치나 NIC 순으로 싼 조치부터 한 번에 하나씩 바꾸고 매번 지켜보는 규율입니다. 범인을 가려 불량품이 예비품으로 돌아가지 않게 합니다.",
+      "흔들리는 링크를 펌웨어 확인, 카운터 초기화, 닦고 다시 꽂기, 트랜시버, 케이블, 스위치나 NIC 순으로 싼 조치부터 한 번에 하나씩 바꾸고 매번 지켜보는 규율이다. 범인을 가려 불량품이 예비품으로 돌아가지 않게 한다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#trace",
   },
   "dcrack-link-count-failure-expectation": {
@@ -43116,7 +43116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크 개수가 만드는 연간 고장 기대치",
     aliases: ["Link-count annual failure expectation"],
     definition:
-      "링크 하나의 월 고장률이 아주 작아도 링크 수와 개월 수를 곱하면 클러스터 전체에서는 해마다 몇 번씩 고장이 온다는 기대치입니다. 공개 값은 링크 단위라 트랜시버, 광섬유, 오염, 포트 고장이 섞여 있습니다.",
+      "링크 하나의 월 고장률이 아주 작아도 링크 수와 개월 수를 곱하면 클러스터 전체에서는 해마다 몇 번씩 고장이 온다는 기대치다. 공개 값은 링크 단위라 트랜시버, 광섬유, 오염, 포트 고장이 섞여 있다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#trace",
   },
   "dcrack-burn-in-acceptance-defect-rate": {
@@ -43126,7 +43126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "번인 인수 검증의 결함 노드 비율",
     aliases: ["Burn-in acceptance defect node rate"],
     definition:
-      "넘겨받기 전 GPU와 네트워크를 함께 오래 태우는 시험에서 결함으로 걸러지는 노드의 비율입니다. 공개 실측은 SuperBench 10.36%와 Imbue 약 10%이며, 느린 노드까지 포함한 값이고 순수 도착 즉시 불량률은 아닙니다.",
+      "넘겨받기 전 GPU와 네트워크를 함께 오래 태우는 시험에서 결함으로 걸러지는 노드의 비율이다. 공개 실측은 SuperBench 10.36%와 Imbue 약 10%이며, 느린 노드까지 포함한 값이고 순수 도착 즉시 불량률은 아니다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#small-case",
   },
   "dcrack-remote-hands-billing-increment": {
@@ -43136,7 +43136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "리모트 핸즈 과금 단위 효과",
     aliases: ["Remote hands billing increment effect"],
     definition:
-      "데이터센터 대리 작업은 대부분 짧아서 시간 단가보다 15분, 30분, 1시간 같은 최소 과금 단위와 무료 작업 범위가 실제 청구액을 정한다는 관점입니다. 국내 사업자는 요금을 별도 약정으로 두어 공개하지 않습니다.",
+      "데이터센터 대리 작업은 대부분 짧아서 시간 단가보다 15분, 30분, 1시간 같은 최소 과금 단위와 무료 작업 범위가 실제 청구액을 정한다는 관점이다. 국내 사업자는 요금을 별도 약정으로 두어 공개하지 않는다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#trace",
   },
   "dcrack-rack-floor-two-person-safety": {
@@ -43146,7 +43146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙 앞 2인 1조와 표식 대조 안전 수칙",
     aliases: ["Two-person rack floor safety and marker cross-check"],
     definition:
-      "무거운 실장, 전원 작업, 열복도 장시간 작업을 둘이 하고, 이중마루 타일·모든 전원 코드·소음·열·정전기를 확인하며, 손대기 전 앞뒤 이름표와 일련번호와 위치 표시등 가운데 둘 이상을 대조하는 현장 수칙입니다.",
+      "무거운 실장, 전원 작업, 열복도 장시간 작업을 둘이 하고, 이중마루 타일·모든 전원 코드·소음·열·정전기를 확인하며, 손대기 전 앞뒤 이름표와 일련번호와 위치 표시등 가운데 둘 이상을 대조하는 현장 수칙이다.",
     canonicalHref: "/cs/gpu/dc-rack-floor-practice#operations",
   },
   "dcinc-mop-hold-point-verification": {
@@ -43156,7 +43156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작업 절차서의 단계별 확인 지점",
     aliases: ["MOP hold-point verification"],
     definition:
-      "계획 작업을 한 동작 한 칸으로 나누고 칸마다 예상 결과와 작업자·확인자의 기록을 남겨, 예상과 다르면 다음 칸으로 넘어가지 않고 되돌리기 계획을 실행하게 하는 작업 절차서 운영 방법입니다.",
+      "계획 작업을 한 동작 한 칸으로 나누고 칸마다 예상 결과와 작업자·확인자의 기록을 남겨, 예상과 다르면 다음 칸으로 넘어가지 않고 되돌리기 계획을 실행하게 하는 작업 절차서 운영 방법이다.",
     canonicalHref: "/cs/gpu/dc-incident-response#small-case",
   },
   "dcinc-procedure-deviation-human-factor": {
@@ -43166,7 +43166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "절차 미준수형 사람 요인",
     aliases: ["Procedure non-compliance human factor"],
     definition:
-      "데이터센터 장애에서 사람 실수의 가장 큰 몫이 정해진 절차를 따르지 않은 것이며, 시험·정비 중 실수가 전력 원인으로 분류돼 통계에서 과소 집계된다는 관점입니다. 사람 실수는 근본 원인이 아니라 기여 요인으로 다룹니다.",
+      "데이터센터 장애에서 사람 실수의 가장 큰 몫이 정해진 절차를 따르지 않은 것이며, 시험·정비 중 실수가 전력 원인으로 분류돼 통계에서 과소 집계된다는 관점이다. 사람 실수는 근본 원인이 아니라 기여 요인으로 다룬다.",
     canonicalHref: "/cs/gpu/dc-incident-response#source",
   },
   "dcinc-confirm-notify-role-split": {
@@ -43176,7 +43176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확인과 신고의 역할 분리",
     aliases: ["Confirm-and-notify role split"],
     definition:
-      "이상 경보가 오면 현장 확인을 맡은 사람과 상황실에서 신고·전파를 맡은 사람을 미리 나눠, 신고가 현장 확인을 기다리지 않게 하는 근무 설계입니다. 사람 수보다 그 장비를 다룰 자격자가 현장에 있는지를 함께 봅니다.",
+      "이상 경보가 오면 현장 확인을 맡은 사람과 상황실에서 신고·전파를 맡은 사람을 미리 나눠, 신고가 현장 확인을 기다리지 않게 하는 근무 설계다. 사람 수보다 그 장비를 다룰 자격자가 현장에 있는지를 함께 본다.",
     canonicalHref: "/cs/gpu/dc-incident-response#why-two",
   },
   "dcinc-recovery-tooling-separation": {
@@ -43186,7 +43186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복구 도구의 장애 영역 분리",
     aliases: ["Recovery tooling failure-domain separation"],
     definition:
-      "대기 시스템을 깨우는 운영 도구, 인증, 배포, 감시 도구가 복구 대상과 같은 건물에 있으면 그 건물이 꺼질 때 복구할 수단도 함께 사라지므로, 복구 도구를 복구 대상과 다른 장애 영역에 두어야 한다는 요건입니다.",
+      "대기 시스템을 깨우는 운영 도구, 인증, 배포, 감시 도구가 복구 대상과 같은 건물에 있으면 그 건물이 꺼질 때 복구할 수단도 함께 사라지므로, 복구 도구를 복구 대상과 다른 장애 영역에 두어야 한다는 요건이다.",
     canonicalHref: "/cs/gpu/dc-incident-response#why-two",
   },
   "dcinc-emergency-operating-procedure": {
@@ -43196,7 +43196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비상 운영 절차서",
     aliases: ["Emergency operating procedure (EOP)"],
     definition:
-      "화재, 정전과 발전기 실패, 냉방 정지 같은 이상 사건이 일어나면 발동해 순서대로 실행하는 서면 지침입니다. 누가 어느 범위를 끊고 확인하는지, 소방에 언제 물을 쓰라고 하는지, 복전 순서는 무엇인지를 미리 정합니다.",
+      "화재, 정전과 발전기 실패, 냉방 정지 같은 이상 사건이 일어나면 발동해 순서대로 실행하는 서면 지침이다. 누가 어느 범위를 끊고 확인하는지, 소방에 언제 물을 쓰라고 하는지, 복전 순서는 무엇인지를 미리 정한다.",
     canonicalHref: "/cs/gpu/dc-incident-response#names",
   },
   "dcinc-provisioned-vs-exercised-dr": {
@@ -43206,7 +43206,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "갖춘 재해복구와 써 본 재해복구의 차이",
     aliases: ["Provisioned versus exercised disaster recovery"],
     definition:
-      "재해복구 체계를 갖췄다는 문서상의 상태와 실제로 다른 장소로 넘겨 본 상태는 다르며, 넘겨 본 적 없는 대기 시스템은 사고 때 대부분 쓰이지 못한다는 구분입니다. 재해복구는 정기 절체 기록으로 셉니다.",
+      "재해복구 체계를 갖췄다는 문서상의 상태와 실제로 다른 장소로 넘겨 본 상태는 다르며, 넘겨 본 적 없는 대기 시스템은 사고 때 대부분 쓰이지 못한다는 구분이다. 재해복구는 정기 절체 기록으로 센다.",
     canonicalHref: "/cs/gpu/dc-incident-response#trace",
   },
   "dcinc-battery-room-compartment-rule": {
@@ -43216,7 +43216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "리튬 배터리실 격실과 이격 규정",
     aliases: ["Lithium battery room compartment rule"],
     definition:
-      "리튬 배터리를 다른 전기설비와 분리된 격실에 두고(국내 고시는 UPS당 20kWh 초과 시 의무), 랙 사이와 벽 사이 거리를 띄우며, 긴급 시 UPS와 배터리 연결을 끊게 하는 국내 고시와 전기설비규정의 묶음입니다.",
+      "리튬 배터리를 다른 전기설비와 분리된 격실에 두고(국내 고시는 UPS당 20kWh 초과 시 의무), 랙 사이와 벽 사이 거리를 띄우며, 긴급 시 UPS와 배터리 연결을 끊게 하는 국내 고시와 전기설비규정의 묶음이다.",
     canonicalHref: "/cs/gpu/dc-incident-response#source",
   },
   "dcinc-qualified-shift-coverage": {
@@ -43226,7 +43226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "교대조의 자격자 상주",
     aliases: ["Qualified operator shift coverage"],
     definition:
-      "교대마다 핵심 설비를 실제로 조작할 자격을 갖춘 사람이 현장에 있도록 교대표를 짜고, 12시간을 넘는 교대와 10%를 넘는 초과근무를 피하며, 인수인계에 평소와 다른 설비 상태를 넘기는 근무 운영 방법입니다.",
+      "교대마다 핵심 설비를 실제로 조작할 자격을 갖춘 사람이 현장에 있도록 교대표를 짜고, 12시간을 넘는 교대와 10%를 넘는 초과근무를 피하며, 인수인계에 평소와 다른 설비 상태를 넘기는 근무 운영 방법이다.",
     canonicalHref: "/cs/gpu/dc-incident-response#operations",
   },
   "cicd-flaky-multiplication": {
@@ -47642,7 +47642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "데이터센터 가동 전에 지나는 여섯 문",
     aliases: ["Six gates before data center operation"],
     definition:
-      "데이터센터가 가동되려면 전기, 허가와 민원, 건물, 냉각과 물, 통신 인입, 장비가 모두 맞아야 한다는 정리입니다. 건물 하나만 사업자가 쥐고 나머지 문은 한전, 지자체, 통신사, 공급사의 손에 있어 문마다 열쇠를 쥔 쪽을 따로 셉니다.",
+      "데이터센터가 가동되려면 전기, 허가와 민원, 건물, 냉각과 물, 통신 인입, 장비가 모두 맞아야 한다는 정리다. 건물 하나만 사업자가 쥐고 나머지 문은 한전, 지자체, 통신사, 공급사의 손에 있어 문마다 열쇠를 쥔 쪽을 따로 센다.",
     canonicalHref: "/cs/gpu/dc-ai-build-korea-map#gates",
   },
   "dc-slowest-gate-schedule": {
@@ -47652,7 +47652,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가장 느린 문이 정하는 가동 일정",
     aliases: ["Slowest gate sets the schedule"],
     definition:
-      "여섯 문이 서로 기다리지 않고 병렬로 열리므로 가동 시점은 문별 기간의 합이 아니라 가장 늦게 열리는 문의 시점이라는 규칙입니다. 한국에서는 건물을 짓는 2년 안팎보다 전기를 받는 일정이 더 느린 문이 되는 경우가 보도됩니다.",
+      "여섯 문이 서로 기다리지 않고 병렬로 열리므로 가동 시점은 문별 기간의 합이 아니라 가장 늦게 열리는 문의 시점이라는 규칙이다. 한국에서는 건물을 짓는 2년 안팎보다 전기를 받는 일정이 더 느린 문이 되는 경우가 보도된다.",
     canonicalHref: "/cs/gpu/dc-ai-build-korea-map#korea-gates",
   },
   "dc-rack-assumption-overflow": {
@@ -47662,7 +47662,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AI 랙이 옛 설계 가정을 넘는 자리",
     aliases: ["AI rack exceeding legacy design assumptions"],
     definition:
-      "옛 전산실이 랙당 몇 kW와 몇백 kg, 공기 냉각을 전제로 지어졌는데 AI 랙은 전력, 바닥 하중, 냉각 방식에서 동시에 그 전제를 넘는다는 관점입니다. 예를 들어 1.5t 랙의 발자국 기준 하중은 20.4kPa이고 100kW의 열을 빼는 물은 분당 약 144L입니다.",
+      "옛 전산실은 랙당 몇 kW와 몇백 kg, 공기 냉각을 전제로 지어졌는데 AI 랙은 전력, 바닥 하중, 냉각 방식에서 동시에 그 전제를 넘는다는 관점이다. 예를 들어 1.5t 랙의 발자국 기준 하중은 20.4kPa이고 100kW의 열을 빼는 물은 분당 약 144L다.",
     canonicalHref: "/cs/gpu/dc-ai-build-korea-map#rack-overflow",
   },
   "dc-project-status-five-states": {
@@ -47672,7 +47672,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사업 현황의 다섯 상태: 발표·인허가·착공·준공·가동",
     aliases: ["Announcement versus groundbreaking versus operation"],
     definition:
-      "같은 사업을 두고 기사마다 발표, 허가, 착공식, 준공, 가동 중 다른 시점을 이름으로 쓰므로 사업을 읽을 때 상태와 기준일을 먼저 적는 방법입니다. 착공식은 행사 날짜일 수 있고 규모의 MW는 수전 용량인지 IT 부하인지 밝히지 않는 경우가 많습니다.",
+      "같은 사업을 두고 기사마다 발표, 허가, 착공식, 준공, 가동 중 다른 시점을 이름으로 쓰므로, 사업을 읽을 때 상태와 기준일을 먼저 적는 방법이다. 착공식은 행사 날짜일 수 있고 규모의 MW는 수전 용량인지 IT 부하인지 밝히지 않는 경우가 많다.",
     canonicalHref: "/cs/gpu/dc-ai-build-korea-map#read-status",
   },
   "dc-enactment-versus-enforcement": {
@@ -47682,7 +47682,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공포와 시행의 구분",
     aliases: ["Promulgation versus entry into force"],
     definition:
-      "법이 공포됐다는 사실과 효력이 시작되는 시행일은 다르며, 시행 전의 면제나 요금 인하는 지금 사업의 일정을 바꾸지 못한다는 구분입니다. 예로 AI 데이터센터 특별법은 2026년 6월 9일 공포됐지만 시행은 2027년 3월 10일로 예정돼 있습니다.",
+      "법이 공포됐다는 사실과 효력이 시작되는 시행일은 다르며, 시행 전의 면제나 요금 인하는 지금 사업의 일정을 바꾸지 못한다는 구분이다. 예로 AI 데이터센터 특별법은 2026년 6월 9일 공포됐지만 시행은 2027년 3월 10일로 예정돼 있다.",
     canonicalHref: "/cs/gpu/dc-ai-build-korea-map#read-status",
   },
   "dcfloor-design-live-load": {
@@ -47692,7 +47692,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "방 바닥의 설계 활하중(kPa)",
     aliases: ["Design live load of a data hall floor", "전산실 설계 활하중"],
     definition:
-      "건물이 방 바닥 전체에 평균으로 올려도 된다고 정한 하중으로 kPa(1kPa = 1kN/m² ≈ 102kg/m²)로 적습니다. 사람과 장비처럼 옮겨질 수 있는 짐에 잡는 값이고 슬래브와 이중마루 같은 고정하중은 따로 세므로, 랙 한 대의 발자국 압력이 아니라 분담 면적으로 나눈 평균과 견줍니다.",
+      "건물이 방 바닥 전체에 평균으로 올려도 된다고 정한 하중으로 kPa(1kPa = 1kN/m² ≈ 102kg/m²)로 적는다. 사람과 장비처럼 옮겨질 수 있는 짐에 잡는 값이고 슬래브와 이중마루 같은 고정하중은 따로 세므로, 랙 한 대의 발자국 압력이 아니라 분담 면적으로 나눈 평균과 견준다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#black-box",
   },
   "dcfloor-tributary-area-pressure": {
@@ -47702,7 +47702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분담 면적 기준 면하중",
     aliases: ["Tributary-area floor pressure", "통로 포함 면하중"],
     definition:
-      "랙 무게를 발자국이 아니라 랙과 앞뒤 통로의 절반씩을 더한 분담 면적으로 나눠 방 평균과 견줄 수 있게 한 값입니다. 1,500kg(가정)은 발자국 0.72m²로는 20.4kPa, 분담 면적 1.44m²로는 10.2kPa이고 통로를 넓히면 8.2kPa로 내려갑니다.",
+      "랙 무게를 발자국이 아니라 랙과 앞뒤 통로의 절반씩을 더한 분담 면적으로 나눠 방 평균과 견줄 수 있게 한 값이다. 1,500kg(가정)은 발자국 0.72m²로는 20.4kPa, 분담 면적 1.44m²로는 10.2kPa이고 통로를 넓히면 8.2kPa로 내려간다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#small-case",
   },
   "dcfloor-area-per-rack-inverse": {
@@ -47712,7 +47712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "허용 활하중에서 거꾸로 구한 랙당 바닥 면적",
     aliases: ["Floor area per rack from allowable live load"],
     definition:
-      "랙 무게의 힘(질량 × 9.80665)을 허용 활하중으로 나눠 랙 한 대가 평균을 넘지 않으려고 차지해야 할 바닥 면적을 구하는 역산입니다. 1,500kg(가정)이면 14.7kN을 12kPa로 나눈 1.23m², 7.2kPa의 2.04m², 5kPa의 2.94m²로 5kPa 바닥은 발자국의 4.1배가 필요합니다.",
+      "랙 무게의 힘(질량 × 9.80665)을 허용 활하중으로 나눠 랙 한 대가 평균을 넘지 않으려고 차지해야 할 바닥 면적을 구하는 역산이다. 1,500kg(가정)이면 14.7kN을 12kPa로 나눈 1.23m², 7.2kPa의 2.04m², 5kPa의 2.94m²로 5kPa 바닥은 발자국의 4.1배가 필요하다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#design-values",
   },
   "dcfloor-raised-floor-load-path": {
@@ -47722,7 +47722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이중마루의 점하중 전달 경로",
     aliases: ["Raised floor point-load path", "패널·받침대·슬래브 경로"],
     definition:
-      "랙의 발 하나(1,500kg 가정이면 375kg, 3.68kN)가 이중마루 패널 한 장에서 받침대를 거쳐 슬래브에 점으로 닿는 경로입니다. 패널의 점하중 등급이 먼저 걸리고 이중마루를 걷으면 슬래브와 보의 검토만 남으며, 이중마루는 하중 말고도 타일 송풍량 한계에 닿습니다.",
+      "랙의 발 하나(1,500kg 가정이면 375kg, 3.68kN)가 이중마루 패널 한 장에서 받침대를 거쳐 슬래브에 점으로 닿는 경로다. 패널의 점하중 등급이 먼저 걸리고 이중마루를 걷으면 슬래브와 보의 검토만 남으며, 이중마루는 하중 말고도 타일 송풍량 한계에 닿는다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#raised-floor",
   },
   "dcfloor-off-rack-loads": {
@@ -47732,7 +47732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙 밖의 하중: CDU·물 찬 배관·버스웨이",
     aliases: ["Off-rack structural loads"],
     definition:
-      "수랭 센터에서 랙 말고 바닥과 천장에 더해지는 CDU, 물이 찬 배관, 버스웨이, 케이블 트레이의 무게입니다. 안지름 50mm 관 100m의 물은 약 196kg이라 통로 300m² 위에서는 평균 0.0064kPa로 작고, 실제 문제는 행거와 접속부에 몰리는 힘과 지나갈 자리입니다.",
+      "수랭 센터에서 랙 말고 바닥과 천장에 더해지는 CDU, 물이 찬 배관, 버스웨이, 케이블 트레이의 무게다. 안지름 50mm 관 100m의 물은 약 196kg이라 통로 300m² 위에서는 평균 0.0064kPa로 작고, 실제 문제는 행거와 접속부에 몰리는 힘과 지나갈 자리다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#other-loads",
   },
   "dcfloor-ceiling-height-stack": {
@@ -47742,7 +47742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙 위로 쌓이는 층고와 반입 경로 하중",
     aliases: ["Ceiling-height stack above the rack", "층고 쌓기"],
     definition:
-      "랙 높이 위에 버스웨이와 트레이, 수냉 헤더 배관, 소방 설비와 작업 여유가 얹혀 층고를 정하고, 반입 길 전체가 같은 무게를 받아야 한다는 제약입니다. 최소 천장 2.6m에서 높이 2,236mm 랙 위에는 0.36m만 남아 층고를 더 잡게 되며 둘 다 지은 뒤에 고치기 어렵습니다.",
+      "랙 높이 위에 버스웨이와 트레이, 수냉 헤더 배관, 소방 설비와 작업 여유가 얹혀 층고를 정하고, 반입 길 전체가 같은 무게를 받아야 한다는 제약이다. 최소 천장 2.6m에서 높이 2,236mm 랙 위에는 0.36m만 남아 층고를 더 잡게 되며 둘 다 지은 뒤에 고치기 어렵다.",
     canonicalHref: "/cs/gpu/dc-floor-load-structure#routes",
   },
   "dcliq-flow-air-vs-water": {
@@ -47752,7 +47752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 열을 빼는 공기·물 유량 비교",
     aliases: ["Air vs water flow for the same heat load", "V = Q ÷ (ρ·cp·ΔT)"],
     definition:
-      "열 Q를 온도차 ΔT로 빼는 데 필요한 체적 유량 V = Q ÷ (ρ × cp × ΔT)로 공기와 물을 견주는 방법입니다. 100kW, ΔT 10K(가정)에서 공기 29,700m³/h(약 17,500cfm)와 물 144L/분이 나오고, 부피당 열용량 비는 약 3,400배입니다.",
+      "열 Q를 온도차 ΔT로 빼는 데 필요한 체적 유량 V = Q ÷ (ρ × cp × ΔT)로 공기와 물을 견주는 방법이다. 100kW, ΔT 10K(가정)에서 공기 29,700m³/h(약 17,500cfm)와 물 144L/분이 나오고, 부피당 열용량 비는 약 3,400배다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#small-case",
   },
   "dcliq-two-loop-boundary": {
@@ -47762,7 +47762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "2차·1차 물길과 CDU의 경계",
     aliases: ["Secondary and primary loop boundary at the CDU", "TCS와 FWS의 경계"],
     definition:
-      "칩의 열이 서버 쪽 2차 루프에서 CDU의 열교환기를 거쳐 건물 쪽 1차 루프로 넘어가고 건식 냉각기나 냉각탑으로 바깥 공기에 닿는 길입니다. 두 물은 열교환기 판 하나로 가려져 열만 주고받으며 섞이지 않습니다.",
+      "칩의 열이 서버 쪽 2차 루프에서 CDU의 열교환기를 거쳐 건물 쪽 1차 루프로 넘어가고 건식 냉각기나 냉각탑으로 바깥 공기에 닿는 길이다. 두 물은 열교환기 판 하나로 가려져 열만 주고받으며 섞이지 않는다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#black-box",
   },
   "dcliq-method-building-demand": {
@@ -47772,7 +47772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "냉각 방식별로 건물이 받아야 하는 것",
     aliases: ["Building demands of RDHx, direct-to-chip and immersion"],
     definition:
-      "후면 도어 열교환기, 칩 직접 수냉, 침지가 열을 잡는 위치에 따라 건물에 요구하는 배관 길이, 열 간격, CDU와 두 물길, 통을 놓을 바닥을 비교한 것입니다. 후면 도어는 서버를 공랭으로 두고 문 간격을 더 잡으며 침지의 바닥 하중은 공개 자료로 확인하지 못했습니다.",
+      "후면 도어 열교환기, 칩 직접 수냉, 침지가 열을 잡는 위치에 따라 건물에 요구하는 배관 길이, 열 간격, CDU와 두 물길, 통을 놓을 바닥을 비교한 것이다. 후면 도어는 서버를 공랭으로 두고 문 간격을 더 잡으며 침지의 바닥 하중은 공개 자료로 확인하지 못했다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#methods",
   },
   "dcliq-residual-air-share": {
@@ -47782,7 +47782,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수랭 랙의 공기 몫",
     aliases: ["Residual air heat share of liquid-cooled racks"],
     definition:
-      "칩 직접 수냉 랙에서도 SSD·NIC 같은 공랭 부품 때문에 열의 일부가 공기로 나가는 비율입니다. 한 공급자의 NVL72 사양은 액체 115kW와 공기 17kW라 17 ÷ 132 = 약 13%이고, 랙 50대 홀이면 850kW(가정)가 공기로 남아 공조가 필요합니다.",
+      "칩 직접 수냉 랙에서도 SSD·NIC 같은 공랭 부품 때문에 열의 일부가 공기로 나가는 비율이다. 한 공급자의 NVL72 사양은 액체 115kW와 공기 17kW라 17 ÷ 132 = 약 13%이고, 랙 50대 홀이면 850kW(가정)가 공기로 남아 공조가 필요하다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#residual",
   },
   "dcliq-retrofit-blockers": {
@@ -47792,7 +47792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기존 건물에 수냉을 넣을 때 막히는 네 곳",
     aliases: ["Retrofit blockers for liquid cooling", "수냉 개조의 걸림돌"],
     definition:
-      "이미 지어진 센터에 수냉을 넣을 때 걸리는 배관 경로, 바닥 하중, 천장 높이, 코로케이션 약정의 물 배제 조항입니다. ASHRAE 백서는 배관을 통로 위로 두고 바닥 하중 때문에 빈 공간이 늘며 약정이 랙 가까이 물을 막을 수 있다고 적고, 넷 모두 지은 뒤에 고치기 어렵다는 점이 공통입니다.",
+      "이미 지어진 센터에 수냉을 넣을 때 걸리는 배관 경로, 바닥 하중, 천장 높이, 코로케이션 약정의 물 배제 조항이다. ASHRAE 백서는 배관을 통로 위로 두고 바닥 하중 때문에 빈 공간이 늘며 약정이 랙 가까이 물을 막을 수 있다고 적고, 넷 모두 지은 뒤에 고치기 어렵다는 점이 공통이다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#retrofit",
   },
   "dcliq-loop-responsibility-boundary": {
@@ -47802,7 +47802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "1차 접속점의 책임 경계 목록",
     aliases: ["Responsibility boundary at the primary connection", "물길 책임 경계"],
     definition:
-      "CDU의 1차 접속점에서 공급 온도와 변동 폭, 유량과 압력, 2차 수질, 누수와 정지 때의 통보, 랙 가까이 물을 들이는 허락을 누가 약속하는지 숫자로 계약에 적는 확인 목록입니다. 공개 표준이 아니라 이 글이 정리한 것이며, 시설수 조건이 CDU 용량을 정한다는 참조 설계의 설명에서 나옵니다.",
+      "CDU의 1차 접속점에서 공급 온도와 변동 폭, 유량과 압력, 2차 수질, 누수와 정지 때의 통보, 랙 가까이 물을 들이는 허락을 누가 약속하는지 숫자로 계약에 적는 확인 목록이다. 공개 표준이 아니라 이 글이 정리한 것이며, 시설수 조건이 CDU 용량을 정한다는 참조 설계의 설명에서 나온다.",
     canonicalHref: "/cs/gpu/dc-liquid-cooling-building-retrofit#boundary",
   },
   "grid-assessment-paper-trail": {
@@ -47812,7 +47812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "10MW 이상 전기를 받는 서류 다섯 장의 순서",
     aliases: ["Power system impact assessment paper trail"],
     definition:
-      "공급 요청, 한전의 기술검토 회신, 평가서 제출, 심의결과 통보서, 통보서와 같은 내용의 전기사용 신청이 앞 장의 값을 뒤 장이 물려받으며 한 줄로 이어진다는 구조입니다. 평가서는 한전 회신을 받은 뒤 인허가 신청 3개월 전까지 내고, 접수 뒤 3개월 안에 검토 결과가 통보됩니다.",
+      "공급 요청, 한전의 기술검토 회신, 평가서 제출, 심의결과 통보서, 통보서와 같은 내용의 전기사용 신청이 앞 장의 값을 뒤 장이 물려받으며 한 줄로 이어진다는 구조다. 평가서는 한전 회신을 받은 뒤 인허가 신청 3개월 전까지 내고, 접수 뒤 3개월 안에 검토 결과가 통보된다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#paper-trail",
   },
   "grid-assessment-backward-calendar": {
@@ -47822,7 +47822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전기 사용 예정일에서 거꾸로 센 일정",
     aliases: ["Backward calendar from power-on date"],
     definition:
-      "조문이 정한 상한(사용 3년 전 요청, 기술검토 90일, 평가서 3개월)과 설명용 가정(인허가·공사·시운전)을 사용 예정일에서 거꾸로 이어 붙여, 법정 시한에 맞춰 출발하면 여유가 0이라는 점을 보는 방법입니다. 선로 보강이 필요한 경우는 들어 있지 않습니다.",
+      "조문이 정한 상한(사용 3년 전 요청, 기술검토 90일, 평가서 3개월)과 설명용 가정(인허가·공사·시운전)을 사용 예정일에서 거꾸로 이어 붙여, 법정 시한에 맞춰 출발하면 여유가 0이라는 점을 보는 방법이다. 선로 보강이 필요한 경우는 들어 있지 않다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#calendar",
   },
   "grid-assessment-load-rate-knockout": {
@@ -47832,7 +47832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "점수와 무관한 변압기 부하율 탈락",
     aliases: ["Load-rate knockout independent of score"],
     definition:
-      "평가가 계약전력만큼 전기를 다 쓴다고 가정해 고장 때 공급 변전소의 변압기 부하율이 100%(345/154kV는 120%) 이상이면 점수가 높아도 통과하지 못한 것으로 보는 규칙입니다. 신청 규모가 곧 탈락선과 닿습니다.",
+      "평가가 계약전력만큼 전기를 다 쓴다고 가정해 고장 때 공급 변전소의 변압기 부하율이 100%(345/154kV는 120%) 이상이면 점수가 높아도 통과하지 못한 것으로 보는 규칙이다. 신청 규모가 곧 탈락선과 닿는다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#load-rate",
   },
   "grid-threshold-in-decree": {
@@ -47842,7 +47842,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "10MW 기준은 법이 아니라 시행령에 있다",
     aliases: ["10MW threshold lives in the enforcement decree"],
     definition:
-      "분산에너지법 제23조는 대통령령으로 정한 규모 이상이라고만 쓰고 10MW는 시행령 제25조에 있으며, 증설로 10MW를 넘는 경우와 평가 뒤 추가 10MW도 대상이라는 읽기입니다. 제외 대상은 시행령 제26조에 따로 있습니다.",
+      "분산에너지법 제23조는 대통령령으로 정한 규모 이상이라고만 쓰고 10MW는 시행령 제25조에 있으며, 증설로 10MW를 넘는 경우와 평가 뒤 추가 10MW도 대상이라는 읽기다. 제외 대상은 시행령 제26조에 따로 있다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#where-10mw",
   },
   "grid-pass-rate-denominator": {
@@ -47852,7 +47852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통과율은 분모부터 묻는다",
     aliases: ["Ask the denominator of the pass rate"],
     definition:
-      "통과한 건 가운데 수도권 몫과 신청 가운데 통과한 몫처럼 분모가 다른 숫자는 서로 비교할 수 없으므로 무엇을 무엇으로 나눴는지, 기간, 누가 냈는지를 함께 적어야 한다는 읽기 규율입니다.",
+      "통과한 건 가운데 수도권 몫과 신청 가운데 통과한 몫처럼 분모가 다른 숫자는 서로 비교할 수 없으므로 무엇을 무엇으로 나눴는지, 기간, 누가 냈는지를 함께 적어야 한다는 읽기 규율이다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#pass-rate",
   },
   "grid-supply-refusal-grounds": {
@@ -47862,7 +47862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한전의 전기 공급 거부 사유(시행령 제5조의5)",
     aliases: ["Legitimate grounds for refusing electricity supply"],
     definition:
-      "전기사업법 제14조는 정당한 사유 없는 공급 거부를 막고, 시행령 제5조의5가 정당한 사유를 열거합니다. 대량 사용자가 사용 1~4년 전까지 요청하지 않은 경우(제5호)와 공급하면 전기 품질이나 계통 신뢰도 기준을 지키기 어려운 경우(제5호의2, 2023-03-21 신설)가 큰 센터에 해당합니다.",
+      "전기사업법 제14조는 정당한 사유 없는 공급 거부를 막고, 시행령 제5조의5가 정당한 사유를 열거한다. 대량 사용자가 사용 1~4년 전까지 요청하지 않은 경우(제5호)와 공급하면 전기 품질이나 계통 신뢰도 기준을 지키기 어려운 경우(제5호의2, 2023-03-21 신설)가 큰 센터에 해당한다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#supply-refusal",
   },
   "grid-notice-nontransferable-one-year": {
@@ -47872,7 +47872,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "심의결과 통보서의 1년 유효와 양도 금지",
     aliases: ["Review result notice validity and non-transferability"],
     definition:
-      "통보서는 받은 사람에게만 인정되어 넘길 수 없고 유효기간이 1년(불가피한 사유면 한 번 연장)이며, 전기사용 신청의 전압·용량·장소·예정일이 통보서와 다르면 무효가 된다는 규칙입니다. 자리만 잡아 두는 신청을 거르는 장치로 읽힙니다.",
+      "통보서는 받은 사람에게만 인정되어 넘길 수 없고 유효기간이 1년(불가피한 사유면 한 번 연장)이며, 전기사용 신청의 전압·용량·장소·예정일이 통보서와 다르면 무효가 된다는 규칙이다. 자리만 잡아 두는 신청을 거르는 장치로 읽힌다.",
     canonicalHref: "/cs/gpu/dc-grid-impact-assessment-korea#hoarding",
   },
   "dc-mw-three-numbers": {
@@ -47882,7 +47882,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "센터 MW의 세 가지 숫자: 수전·계약·IT 부하",
     aliases: ["Intake, contract and IT load megawatts"],
     definition:
-      "소개서의 MW가 건물이 받도록 지은 수전 용량인지, 한전과 계약한 전력인지, 서버가 쓰는 IT 부하인지에 따라 값이 100, 80, 50처럼 줄어든다는 구분입니다. 마지막 값을 랙 한 대의 kW로 나누면 들어갈 랙 수가 나옵니다.",
+      "소개서의 MW가 건물이 받도록 지은 수전 용량인지, 한전과 계약한 전력인지, 서버가 쓰는 IT 부하인지에 따라 값이 100, 80, 50처럼 줄어든다는 구분이다. 마지막 값을 랙 한 대의 kW로 나누면 들어갈 랙 수가 나온다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#overview",
   },
   "dc-power-confirmed-vs-pending": {
@@ -47892,7 +47892,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전기가 확정인가: 통보서·유효기간·증설 평가를 문서로 받기",
     aliases: ["Is the power confirmed or pending"],
     definition:
-      "센터의 전력 확보 주장을 계통영향평가 통보서의 용량·발급일·유효기간·사업자 이름과, 추가분 평가를 받았는지 여부로 되묻고 답을 문서로 받는 실사 방법입니다.",
+      "센터의 전력 확보 주장을 계통영향평가 통보서의 용량·발급일·유효기간·사업자 이름과, 추가분 평가를 받았는지 여부로 되묻고 답을 문서로 받는 실사 방법이다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#power-confirmed",
   },
   "dc-rack-kw-average-vs-limit": {
@@ -47902,7 +47902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙당 kW 문구: 열 평균인가 랙 하나의 상한인가",
     aliases: ["Per-rack kW clause: average or cap"],
     definition:
-      "계약서의 랙당 kW가 열 전체를 나눈 평균이면 열의 합이 한도이고 랙 하나의 상한이면 그 값을 넘는 랙은 열이 비어도 못 들어가는 읽기의 차이입니다. 그래서 고밀도 구역의 한도(kW)와 들어가는 랙 수를 문서로 받아야 합니다.",
+      "계약서의 랙당 kW가 열 전체를 나눈 평균이면 열의 합이 한도이고 랙 하나의 상한이면 그 값을 넘는 랙은 열이 비어도 못 들어가는 읽기의 차이다. 그래서 고밀도 구역의 한도(kW)와 들어가는 랙 수를 문서로 받아야 한다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#rack-kw",
   },
   "dc-floor-allowance-area-per-rack": {
@@ -47912,7 +47912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "허용 하중으로 거꾸로 구하는 랙 한 대의 바닥 면적",
     aliases: ["Floor area per rack from allowable load"],
     definition:
-      "랙의 무게를 힘(kN)으로 바꿔 허용 하중(kPa)으로 나누면 랙 한 대가 차지해야 하는 면적이 나온다는 역산이며, 그래서 허용 하중은 기준 면적과 집중 하중 허용치와 함께 받아야 합니다. 가정 1,500kg에서 5kPa면 약 2.9㎡, 12kPa면 약 1.2㎡입니다.",
+      "랙의 무게를 힘(kN)으로 바꿔 허용 하중(kPa)으로 나누면 랙 한 대가 차지해야 하는 면적이 나온다는 역산이며, 그래서 허용 하중은 기준 면적과 집중 하중 허용치와 함께 받아야 한다. 가정 1,500kg에서 5kPa면 약 2.9㎡, 12kPa면 약 1.2㎡다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#floor-load",
   },
   "dc-liquid-contract-boundary": {
@@ -47922,7 +47922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수냉 도입의 계약 걸림돌: 랙 근처 물 금지와 책임 경계",
     aliases: ["Liquid cooling contract boundary in colocation"],
     definition:
-      "코로케이션의 서비스 수준 계약이 랙 가까이에 물을 두지 않도록 쓰인 경우가 있어 건물이 물을 받아 줄 수 있어도 계약이 막을 수 있다는 점과, 2차 루프 누수 손해와 CDU 소유를 누가 지는지를 문서로 정해야 한다는 점입니다. 수냉 랙에서도 일부 열은 공기로 나갑니다.",
+      "코로케이션의 서비스 수준 계약이 랙 가까이에 물을 두지 않도록 쓰인 경우가 있어 건물이 물을 받아 줄 수 있어도 계약이 막을 수 있다는 점과, 2차 루프 누수 손해와 CDU 소유를 누가 지는지를 문서로 정해야 한다는 점이다. 수냉 랙에서도 일부 열은 공기로 나간다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#liquid-boundary",
   },
   "dc-tier-certified-vs-claimed": {
@@ -47932,7 +47932,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tier 인증서와 자기 표현 구분",
     aliases: ["Tier certificate versus self-description"],
     definition:
-      "Uptime Institute가 자기들만 줄 수 있다고 밝힌 Tier 인증과 센터가 소개서에 쓴 Tier III급이라는 표현을 구분하고, N+1이 어느 설비에 대한 것인지와 냉각도 같은 등급인지를 되묻는 판정 방식입니다.",
+      "Uptime Institute가 자기들만 줄 수 있다고 밝힌 Tier 인증과 센터가 소개서에 쓴 Tier III급이라는 표현을 구분하고, N+1이 어느 설비에 대한 것인지와 냉각도 같은 등급인지를 되묻는 판정 방식이다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#tier",
   },
   "dc-due-diligence-written-answers": {
@@ -47942,7 +47942,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "센터 실사 점검표: 말이 아니라 문서로 받는 답",
     aliases: ["Due diligence checklist with written answers"],
     definition:
-      "전력·랙 전력·하중·수냉·등급·회선·배터리 구획·계약·입지의 질문마다 받을 문서의 모양을 정해 두고 비어 있는 칸을 협상 목록으로 쓰는 방법입니다. 점수표가 아니라서 가중치는 용도마다 정합니다.",
+      "전력·랙 전력·하중·수냉·등급·회선·배터리 구획·계약·입지의 질문마다 받을 문서의 모양을 정해 두고 비어 있는 칸을 협상 목록으로 쓰는 방법이다. 점수표가 아니라서 가중치는 용도마다 정한다.",
     canonicalHref: "/cs/gpu/dc-colocation-due-diligence-ai#checklist",
   },
   "dceq-slot-decides-spec": {
@@ -51072,7 +51072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "입지 검토의 거르는 순서",
     aliases: ["Data center site screening order", "전기-통신-물-땅-등급 순서"],
     definition:
-      "터를 전기(받을 수 있는 MW와 시기, 서로 다른 변전소 두 회선), 통신(방향이 다른 관로 둘), 물, 땅(지반·홍수·지진·용도지역), 목표 등급의 순서로 거르는 방식입니다. 바꿀 수 없는 것일수록 앞에 두며, 100MW 센터는 전기 공급 요청이 착공보다 9개월 먼저 와야 합니다(전기 달력의 가정 포함).",
+      "터를 전기(받을 수 있는 MW와 시기, 서로 다른 변전소 두 회선), 통신(방향이 다른 관로 둘), 물, 땅(지반·홍수·지진·용도지역), 목표 등급의 순서로 거르는 방식이다. 바꿀 수 없는 것일수록 앞에 두며, 100MW 센터는 전기 공급 요청이 착공보다 9개월 먼저 와야 한다(전기 달력의 가정 포함).",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#black-box",
   },
   "dcsite-redundancy-installed-capacity": {
@@ -51082,7 +51082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "N·N+1·2N·2(N+1)의 설치 용량 비율",
     aliases: ["N, N+1, 2N and 2(N+1) installed capacity", "이중화 구성별 설치 대수"],
     definition:
-      "부하를 받치는 데 필요한 대수 N에 대해 N+1은 한 대를 더해 125%, 2N은 계통을 통째로 하나 더 두어 200%, 2(N+1)은 각 계통에 예비를 더해 250%를 설치하는 구성입니다. IT 1,000kW와 UPS 모듈 250kW(가정)에서 4, 5, 8, 10대이며, 2N은 한 경로를 정비하는 동안 남은 경로가 100%에 닿습니다.",
+      "부하를 받치는 데 필요한 대수 N에 대해 N+1은 한 대를 더해 125%, 2N은 계통을 통째로 하나 더 두어 200%, 2(N+1)은 각 계통에 예비를 더해 250%를 설치하는 구성이다. IT 1,000kW와 UPS 모듈 250kW(가정)에서 4, 5, 8, 10대이며, 2N은 한 경로를 정비하는 동안 남은 경로가 100%에 닿는다.",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#small-case",
   },
   "dcsite-tier-rating-frameworks": {
@@ -51092,7 +51092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Uptime Tier와 TIA-942 Rated의 두 틀",
     aliases: ["Uptime Tier I-IV versus TIA-942 Rated 1-4"],
     definition:
-      "Uptime Institute의 Tier I~IV(기본, 예비 구성품, 동시 유지보수 가능, 결함 허용)와 TIA-942의 Rated 1~4(해설 기사 기준 기본, 예비 구성품, 동시 이용 가능, 결함 허용)로 데이터센터를 네 단계로 가르는 두 틀입니다. 이름이 비슷해도 같은 것으로 놓지 않으며 Uptime 페이지에는 가동률 숫자가 없습니다.",
+      "Uptime Institute의 Tier I~IV(기본, 예비 구성품, 동시 유지보수 가능, 결함 허용)와 TIA-942의 Rated 1~4(해설 기사 기준 기본, 예비 구성품, 동시 이용 가능, 결함 허용)로 데이터센터를 네 단계로 가르는 두 틀이다. 이름이 비슷해도 같은 것으로 놓지 않으며 Uptime 페이지에는 가동률 숫자가 없다.",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#tier-names",
   },
   "dcsite-telecom-path-independence": {
@@ -51102,7 +51102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통신 경로의 독립과 공동 관로 위험",
     aliases: ["Telecom path diversity and shared conduit risk", "인입 맨홀·인입실 이중화"],
     definition:
-      "회선 둘의 값어치가 개수가 아니라 경로가 서로 다른 방향의 관로와 맨홀과 인입실로 따로 묻혀 있느냐에서 나온다는 설계입니다. 경로 하나 99.9%(가정)일 때 독립이면 둘 다 끊기는 시간이 연 약 0.53분이고 같은 관로면 525.6분 그대로입니다.",
+      "회선 둘의 값어치는 개수가 아니라, 경로가 서로 다른 방향의 관로와 맨홀과 인입실로 따로 묻혀 있느냐에서 나온다는 설계다. 경로 하나 99.9%(가정)일 때 독립이면 둘 다 끊기는 시간이 연 약 0.53분이고 같은 관로면 525.6분 그대로다.",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#telecom",
   },
   "dcsite-mmr-carrier-neutral": {
@@ -51112,7 +51112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인입실과 MMR, 통신사 중립",
     aliases: ["Entrance room, meet-me room and carrier neutrality", "MMR"],
     definition:
-      "건물 밖 통신사 선로가 구조화 배선과 만나는 방이 인입실이고, 여러 통신사 회선이 모이는 방이 MMR입니다. 입주사는 MMR에서 크로스커넥트 한 가닥으로 통신사나 다른 입주사에 붙으며, 센터가 특정 통신사 소유가 아니면 통신사를 고르고 바꿀 수 있습니다.",
+      "건물 밖 통신사 선로가 구조화 배선과 만나는 방이 인입실이고, 여러 통신사 회선이 모이는 방이 MMR이다. 입주사는 MMR에서 크로스커넥트 한 가닥으로 통신사나 다른 입주사에 붙으며, 센터가 특정 통신사 소유가 아니면 통신사를 고르고 바꿀 수 있다.",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#mmr",
   },
   "dcsite-landing-station-concentration": {
@@ -51122,7 +51122,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "해저케이블 육양국의 집중과 분산 계획",
     aliases: ["Cable landing station concentration in Korea", "육양국 집중"],
     definition:
-      "국제 해저케이블이 바다에서 육상으로 올라오는 육양국이 한 칼럼 기준으로 부산 6·거제 1·태안 1에 몰려 있다는 사실과 이를 분산하려는 새만금 육양국 계획(2026-07 투자협약, 착공 2027-01 예정, 개통 2029년 하반기 목표)입니다. 지방 센터는 전기뿐 아니라 회선이 올라오는 길까지 따져야 합니다.",
+      "국제 해저케이블이 바다에서 육상으로 올라오는 육양국이 한 칼럼 기준으로 부산 6·거제 1·태안 1에 몰려 있다는 사실과, 이를 분산하려는 새만금 육양국 계획(2026-07 투자협약, 착공 2027-01 예정, 개통 2029년 하반기 목표)이다. 지방 센터는 전기뿐 아니라 회선이 올라오는 길까지 따져야 한다.",
     canonicalHref: "/cs/gpu/dc-site-tier-telecom-entry#landing",
   },
   "dcwater-evaporative-heat-rejection": {
@@ -51132,7 +51132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "증발 잠열로 열 버리기와 열 1MW당 증발량",
     aliases: ["Evaporative heat rejection and latent heat water loss", "열 1MW 한 시간 증발 1,488L"],
     definition:
-      "증발식 냉각탑이 물이 증발하며 가져가는 잠열(30°C에서 약 2,430kJ/kg)로 열을 버리는 방식이고, 그래서 버린 열에 비례해 물이 사라집니다. 열 1MW를 한 시간 버리면 3,600,000kJ ÷ 2,429.8kJ/kg = 약 1,482kg, 밀도로 나누면 약 1,488L입니다.",
+      "증발식 냉각탑은 물이 증발하며 가져가는 잠열(30°C에서 약 2,430kJ/kg)로 열을 버리는 방식이라, 버린 열에 비례해 물이 사라진다. 열 1MW를 한 시간 버리면 3,600,000kJ ÷ 2,429.8kJ/kg = 약 1,482kg, 밀도로 나누면 약 1,488L이다.",
     canonicalHref: "/cs/gpu/dc-water-use-cooling#small-case",
   },
   "dcwater-cycles-blowdown-makeup": {
@@ -51142,7 +51142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "농축 배수·블로다운·보충수의 균형",
     aliases: ["Cycles of concentration, blowdown and makeup water balance"],
     definition:
-      "증발하면 광물이 남아 물이 진해지므로 일부를 버리는 것이 블로다운이고, 진해지는 한도가 농축 배수 C입니다. 보충수 = 증발 + 블로다운(비산 제외)이고 블로다운 = 증발 ÷ (C − 1)이라 증발 1,488L일 때 C 3은 보충수 2,232L, C 6은 1,786L이며 증발분 밑으로는 줄지 않습니다.",
+      "증발하면 광물이 남아 물이 진해지므로 일부를 버리는 것이 블로다운이고, 진해지는 한도가 농축 배수 C다. 보충수 = 증발 + 블로다운(비산 제외)이며 블로다운 = 증발 ÷ (C − 1)이라 증발 1,488L일 때 C 3은 보충수 2,232L, C 6은 1,786L이고 증발분 밑으로는 줄지 않는다.",
     canonicalHref: "/cs/gpu/dc-water-use-cooling#small-case",
   },
   "dcwater-wue-reading": {
@@ -51152,7 +51152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "WUE(물 사용 효율)와 읽는 법",
     aliases: ["Water Usage Effectiveness", "WUE L/kWh"],
     definition:
-      "한 해 시설 물 사용량(L)을 IT 에너지(kWh)로 나눈 지표입니다. 열을 전부 증발로 버리는 설비는 이 글의 계산에서 약 2L/kWh 근처이고 사업자 공개값은 마이크로소프트 평균 0.30처럼 훨씬 작은데, 지표는 발전소 물 사용과 취수 지역의 물 사정을 가립니다.",
+      "한 해 시설 물 사용량(L)을 IT 에너지(kWh)로 나눈 지표다. 열을 전부 증발로 버리는 설비는 이 글의 계산에서 약 2L/kWh 근처이고 사업자 공개값은 마이크로소프트 평균 0.30처럼 훨씬 작은데, 지표는 발전소 물 사용과 취수 지역의 물 사정을 가린다.",
     canonicalHref: "/cs/gpu/dc-water-use-cooling#wue",
   },
   "dcwater-final-stage-decides": {
@@ -51162,7 +51162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "열을 마지막에 버리는 장치가 물 사용을 가른다",
     aliases: ["Final heat rejection stage decides water use"],
     definition:
-      "칩 직접 수냉의 서버 쪽 물은 닫힌 고리라 줄지 않고, 물이 사라지는 곳은 건물이 열을 바깥에 버리는 마지막 장치입니다. 증발식 냉각탑이면 사라지고 건식 냉각기면 사라지지 않으며, 공급 물이 따뜻해도 되는 설계일수록 건식으로 식힐 수 있는 시간이 길어집니다.",
+      "칩 직접 수냉의 서버 쪽 물은 닫힌 고리라 줄지 않고, 물이 사라지는 곳은 건물이 열을 바깥에 버리는 마지막 장치다. 증발식 냉각탑이면 사라지고 건식 냉각기면 사라지지 않으며, 공급 물이 따뜻해도 되는 설계일수록 건식으로 식힐 수 있는 시간이 길어진다.",
     canonicalHref: "/cs/gpu/dc-water-use-cooling#closed-loop",
   },
   "dcwater-dry-cooling-tradeoff": {
@@ -51172,7 +51172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건식 냉각의 대가: 전력과 더운 날",
     aliases: ["Dry cooling tradeoff: PUE and hot-day backup"],
     definition:
-      "물을 쓰지 않는 건식 냉각기는 바깥 공기의 건구 온도 아래로 식히지 못해서 팬·냉동기 전력(PUE 상승)과 가장 더운 날의 보조 설비로 값을 치릅니다. 어느 쪽이 이득인지는 물값, 전기값, 수자원 사정이 함께 정합니다.",
+      "물을 쓰지 않는 건식 냉각기는 바깥 공기의 건구 온도 아래로 식히지 못해 팬·냉동기 전력(PUE 상승)과 가장 더운 날의 보조 설비로 값을 치른다. 어느 쪽이 이득인지는 물값, 전기값, 수자원 사정이 함께 정한다.",
     canonicalHref: "/cs/gpu/dc-water-use-cooling#tradeoff",
   },
   "dchv-current-vs-voltage": {
@@ -51182,7 +51182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 전력의 전압별 전류와 모선 발열",
     aliases: ["Busbar current and I squared R versus voltage", "50V 모선의 2만 A"],
     definition:
-      "전력 = 전압 × 전류에서 같은 전력을 보낼 때 전압을 올리면 전류가 줄고, 발열이 전류의 제곱 × 저항이라 훨씬 더 줄어드는 관계입니다. 1MW(가정)는 50V에서 20,000A, 800V에서 1,250A이고 모선 저항 0.1mΩ(가정)이면 발열이 40kW에서 약 0.16kW로 256분의 1이 됩니다.",
+      "전력 = 전압 × 전류에서 같은 전력을 보낼 때 전압을 올리면 전류가 줄고, 발열은 전류의 제곱 × 저항이라 훨씬 더 줄어드는 관계다. 1MW(가정)는 50V에서 20,000A, 800V에서 1,250A이고 모선 저항 0.1mΩ(가정)이면 발열이 40kW에서 약 0.16kW로 256분의 1이 된다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#small-case",
   },
   "dchv-density-by-source": {
@@ -51192,7 +51192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙 전력 숫자의 출처별 읽기",
     aliases: ["Rack power density by source", "시설의 흔한 랙 대 최신 랙 한 대"],
     definition:
-      "랙 전력 숫자가 시설에서 가장 흔한 랙(Uptime 설문 4~5kW, 28%)인지 제품 한 대의 값(NVL72 약 120kW)인지 공급자의 계획(Kyber 1MW 이상, 2027년)인지에 따라 다른 질문의 답이라서 한 축에 놓지 않는다는 규칙입니다.",
+      "랙 전력 숫자는 시설에서 가장 흔한 랙(Uptime 설문 4~5kW, 28%)인지 제품 한 대의 값(NVL72 약 120kW)인지 공급자의 계획(Kyber 1MW 이상, 2027년)인지에 따라 다른 질문의 답이므로 한 축에 놓지 않는다는 규칙이다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#overview",
   },
   "dchv-54v-limit-claims": {
@@ -51202,7 +51202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "50V 선반 방식의 한계 주장",
     aliases: ["Claims on the limits of 54V rack distribution", "전력 선반 64U"],
     definition:
-      "엔비디아가 랙이 200kW를 넘으면 54V 방식이 한계에 닿고 MW급 Kyber에서는 전력 선반이 64U를 차지하며 1MW 모선에 구리가 최대 200kg 든다고 주장하는 서술입니다. 공급자의 최대·목표 값이고 독립 검증은 확인하지 못했습니다.",
+      "엔비디아가 랙이 200kW를 넘으면 54V 방식이 한계에 닿고 MW급 Kyber에서는 전력 선반이 64U를 차지하며 1MW 모선에 구리가 최대 200kg 든다고 주장하는 서술이다. 공급자의 최대·목표 값이고 독립 검증은 확인하지 못했다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#claims",
   },
   "dchv-sidecar-disaggregation": {
@@ -51212,7 +51212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전력 옆 랙과 분리형 전력",
     aliases: ["Power sidecar and disaggregated power rack", "Mt Diablo"],
     definition:
-      "교류를 직류로 바꾸는 부품을 IT 랙에서 빼 옆의 별도 랙에 두고 고전압 직류를 IT 랙으로 보내는 구성입니다. 구글은 ±400V로 종단 효율 약 3%를, 마이크로소프트는 400V 분리형으로 가속기 15~35% 추가를 주장하고 엔비디아는 800V 옆 랙을 제시하며 어느 전압이 표준이 될지는 정해지지 않았습니다.",
+      "교류를 직류로 바꾸는 부품을 IT 랙에서 빼 옆의 별도 랙에 두고 고전압 직류를 IT 랙으로 보내는 구성이다. 구글은 ±400V로 종단 효율 약 3%를, 마이크로소프트는 400V 분리형으로 가속기 15~35% 추가를 주장하고 엔비디아는 800V 옆 랙을 제시하는데, 어느 전압이 표준이 될지는 정해지지 않았다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#sidecar",
   },
   "dchv-rack-power-smoothing": {
@@ -51222,7 +51222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "랙 안 전력 평활의 세 단계",
     aliases: ["Rack-level power smoothing", "상한 상승, 커패시터, 번 모드"],
     definition:
-      "시작할 때 전력 상한을 단계적으로 올리고, 중간에는 전력 선반 안 커패시터(GPU당 65J)가 충전과 방전으로 오르내림을 받고, 끝날 때는 번 모드로 전력을 서서히 내려 계통이 보는 변화를 줄이는 방식입니다. 엔비디아는 단일 랙 비교에서 계통 피크가 최대 30% 줄었다고 밝힙니다.",
+      "시작할 때 전력 상한을 단계적으로 올리고, 중간에는 전력 선반 안 커패시터(GPU당 65J)가 충전과 방전으로 오르내림을 받고, 끝날 때는 번 모드로 전력을 서서히 내려 계통이 보는 변화를 줄이는 방식이다. 엔비디아는 단일 랙 비교에서 계통 피크가 최대 30% 줄었다고 밝힌다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#smoothing",
   },
   "dchv-claim-condition-check": {
@@ -51232,7 +51232,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공급자 절감 주장의 조건 확인",
     aliases: ["Reading vendor savings claims by comparison basis", "구리 45%와 256분의 1"],
     definition:
-      "구리 45% 절감 같은 공급자 수치는 비교 대상(교류 415V인지 54V 직류인지)과 조건에 따라 값이 달라진다는 점을 확인하는 읽기 방법입니다. 같은 전류밀도에서 도체 수와 전류로 구하면 교류 415V 대 직류 800V는 약 40%가 나오고, 같은 모선의 발열 256분의 1은 다른 질문의 답입니다.",
+      "구리 45% 절감 같은 공급자 수치는 비교 대상(교류 415V인지 54V 직류인지)과 조건에 따라 값이 달라진다는 점을 확인하는 읽기 방법이다. 같은 전류밀도에서 도체 수와 전류로 구하면 교류 415V 대 직류 800V는 약 40%가 나오고, 같은 모선의 발열 256분의 1은 다른 질문의 답이다.",
     canonicalHref: "/cs/gpu/dc-rack-hvdc-power#boundary",
   },
   "start-report-formal-review": {
@@ -51242,7 +51242,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "착공신고의 3일 통지와 형식 심사",
     aliases: ["Construction start report as formal review"],
     definition:
-      "허가를 받은 건축주가 공사를 시작하기 전에 내는 신고이고, 시는 받은 날부터 3일 안에 수리 여부나 처리기간 연장 여부를 알려야 하며 알리지 않으면 다음 날 수리한 것으로 봅니다. 한 사건의 법원 판단은 이를 형식 심사로 보아 민원을 이유로 반려할 수 없다고 했지만 사건마다 판단이 같다고 단정할 수는 없습니다.",
+      "허가를 받은 건축주가 공사를 시작하기 전에 내는 신고다. 시는 받은 날부터 3일 안에 수리 여부나 처리기간 연장 여부를 알려야 하고, 알리지 않으면 다음 날 수리한 것으로 본다. 한 사건의 법원은 이를 형식 심사로 보아 민원을 이유로 반려할 수 없다고 했지만, 사건마다 판단이 같다고 단정할 수는 없다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#permit-chain",
   },
   "permit-restriction-authority": {
@@ -51252,7 +51252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건축허가·착공 제한을 할 수 있는 주체",
     aliases: ["Who may restrict building permits or construction starts"],
     definition:
-      "건축법 제18조는 건축허가나 착공을 제한할 수 있는 사람을 국토교통부장관과 시·도지사로 한정하고, 제한하려면 주민 의견을 듣고 건축위원회 심의를 거치며 기간은 2년 이내에 한 번 1년 연장까지로 둡니다. 시장·군수·구청장은 이 열거에 들어 있지 않습니다.",
+      "건축법 제18조는 건축허가나 착공을 제한할 수 있는 사람을 국토교통부장관과 시·도지사로 한정하며, 제한하려면 주민 의견을 듣고 건축위원회 심의를 거치게 하고 기간은 2년 이내에 한 번 1년 연장까지로 둔다. 시장·군수·구청장은 이 열거에 들어 있지 않다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#permit-chain",
   },
   "emf-unit-and-reference-ratio": {
@@ -51262,7 +51262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자기장 단위 mG와 μT, 기준 대비 비율",
     aliases: ["Magnetic field units mG and μT and ratio to a reference level"],
     definition:
-      "1마이크로테슬라가 10밀리가우스라서 보도된 기준 83.3μT는 833mG이고, 측정값을 기준으로 나눈 비율로 기준에 얼마나 못 미치는지를 읽습니다. 고양 덕이동 사업자 시뮬레이션의 인입로 최대값 13.82mG는 이 기준의 약 1.7%입니다.",
+      "1마이크로테슬라가 10밀리가우스라서 보도된 기준 83.3μT는 833mG이고, 측정값을 기준으로 나눈 비율을 보면 기준에 얼마나 못 미치는지 읽힌다. 고양 덕이동 사업자 시뮬레이션의 인입로 최대값 13.82mG는 이 기준의 약 1.7%다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#emf-numbers",
   },
   "emf-two-yardsticks": {
@@ -51272,7 +51272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 mG 값을 상한 기준과 장기 노출 문턱으로 읽기",
     aliases: ["One reading as a limit ratio versus a long-term threshold"],
     definition:
-      "사업자와 정부는 측정값을 허용 상한으로 나눠 기준의 1% 안팎이라고 말하고, 주민은 오래 노출될 때의 영향을 묻는 다른 문턱을 씁니다. 같은 13.82mG가 833mG에는 1.7%이지만 설명용 3mG 문턱에는 4.6배가 되어 서로 다른 질문에 답하게 됩니다.",
+      "사업자와 정부는 측정값을 허용 상한으로 나눠 기준의 1% 안팎이라고 말하고, 주민은 오래 노출될 때의 영향을 묻는 다른 문턱을 쓴다. 같은 13.82mG가 833mG에는 1.7%지만 설명용 3mG 문턱에는 4.6배가 되어 서로 다른 질문에 답하게 된다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#emf-numbers",
   },
   "measurement-point-disclosure": {
@@ -51282,7 +51282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전자파 측정점 위치를 함께 공개하는 일",
     aliases: ["Disclosing where magnetic field was measured"],
     definition:
-      "선에서 멀어질수록 자기장이 빠르게 약해져서 같은 선로도 재는 위치에 따라 값이 몇 배 달라지므로, 숫자와 함께 측정점이 부지 경계인지 지중선로 위인지 밝혀야 비교가 됩니다. 인용한 기사들에는 측정 위치가 없었습니다.",
+      "선에서 멀어질수록 자기장이 빠르게 약해져 같은 선로도 재는 위치에 따라 값이 몇 배 달라지므로, 숫자와 함께 측정점이 부지 경계인지 지중선로 위인지 밝혀야 비교가 된다. 인용한 기사들에는 측정 위치가 없었다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#emf-numbers",
   },
   "small-site-below-10mw": {
@@ -51292,7 +51292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "10MW 아래 주택가 소형 센터의 심사 공백",
     aliases: ["Small data centers below the 10MW assessment line"],
     definition:
-      "보도된 수전 4.98MW 센터는 10MW 계통영향평가 기준의 49.8%라서 평가 대상에서 빠지고, 주택가와 가까워 갈등은 허가 뒤 착공신고와 소송 단계로 몰렸습니다. 용량이 기준 아래로 맞춰졌는지는 자료로 알 수 없습니다.",
+      "보도된 수전 4.98MW 센터는 10MW 계통영향평가 기준의 49.8%라서 평가 대상에서 빠지고, 주택가와 가까워 갈등은 허가 뒤 착공신고와 소송 단계로 몰렸다. 용량이 기준 아래로 맞춰졌는지는 자료로 알 수 없다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#small-sites",
   },
   "applicant-share-vs-supply-ratio": {
@@ -51302,7 +51302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신청 몫과 제때 공급 가능 비율을 따로 읽기",
     aliases: ["Share of applications versus supply-feasible ratio"],
     definition:
-      "2023년 산업부 문서의 수도권 신청 601곳과 비수도권 131곳에서 수도권 몫은 601을 732로 나눈 82.1%이고, 제때 공급 가능 비율은 수도권 6.7%와 비수도권 48.9%입니다. 앞은 수요가 어디 몰렸는지를, 뒤는 전기가 어디 남는지를 말해 서로 다른 분모입니다.",
+      "2023년 산업부 문서의 수도권 신청 601곳과 비수도권 131곳에서 수도권 몫은 601을 732로 나눈 82.1%이고, 제때 공급 가능 비율은 수도권 6.7%, 비수도권 48.9%다. 앞은 수요가 어디에 몰렸는지를, 뒤는 전기가 어디에 남는지를 말하므로 분모가 서로 다르다.",
     canonicalHref: "/cs/gpu/dc-korea-siting-permits-opposition#decentralization",
   },
   "tariff-increase-cumulative-by-voltage": {
@@ -51312,7 +51312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수전 전압별 요금 인상 누계와 연간 환산",
     aliases: ["Cumulative tariff increase by supply voltage"],
     definition:
-      "2022년 4월부터 2024년 10월까지 일곱 번의 인상폭을 전압별로 더하면 고압A(22.9kV급)가 kWh당 71.0원, 고압B·C(154kV 이상)가 82.5원입니다. 연 280.32GWh를 쓰는 센터라면 각각 연 약 199억 원과 약 231억 원이며 모두 세금·기금을 빼기 전 금액입니다.",
+      "2022년 4월부터 2024년 10월까지 일곱 번의 인상폭을 전압별로 더하면 고압A(22.9kV급)는 kWh당 71.0원, 고압B·C(154kV 이상)는 82.5원이다. 연 280.32GWh를 쓰는 센터라면 각각 연 약 199억 원과 약 231억 원이며, 모두 세금·기금을 빼기 전 금액이다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#hikes",
   },
   "regional-tariff-three-part-cut": {
@@ -51322,7 +51322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지역요금제 인하 폭의 세 조각",
     aliases: ["Regional industrial tariff cut in three parts"],
     definition:
-      "2027년 4월 1일 시행 예정인 산업용 지역요금제는 송전 비용·전력 자급률로 광역권별 최대 11.4원, 지역 균형성장 여건으로 최대 5원, 산업위기 대응·석탄발전폐지지역 1원을 더해 kWh당 최대 17.4원을 내리고 어느 지역도 올리지 않습니다. 센터가 받는 값은 입지에 달려 있고 서울과 경기 남부 대부분은 0입니다.",
+      "2027년 4월 1일 시행 예정인 산업용 지역요금제는 송전 비용·전력 자급률에 따른 광역권별 최대 11.4원, 지역 균형성장 여건에 따른 최대 5원, 산업위기 대응·석탄발전폐지지역 1원을 더해 kWh당 최대 17.4원을 내리고 어느 지역도 올리지 않는다. 센터가 받는 값은 입지에 달렸고 서울과 경기 남부 대부분은 0이다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#regional",
   },
   "direct-ppa-hourly-mismatch": {
@@ -51332,7 +51332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "태양광 직접 PPA와 평탄 부하의 시간표 불일치",
     aliases: ["Solar direct PPA hourly mismatch with flat load"],
     definition:
-      "전기사업법 제16조의5로 재생에너지전기공급사업자가 시장을 거치지 않고 공급하더라도, 낮에만 나오는 태양광은 24시간 평탄한 센터 부하를 채우지 못합니다. 설비이용률 15% 가정에서 40MW 설비는 연 사용량의 18.75%를 채우고 연 합계를 맞추려면 약 213MW가 필요하며 한낮에는 181MW가 남습니다.",
+      "전기사업법 제16조의5에 따라 재생에너지전기공급사업자가 시장을 거치지 않고 공급하더라도, 낮에만 나오는 태양광은 24시간 평탄한 센터 부하를 채우지 못한다. 설비이용률 15% 가정에서 40MW 설비는 연 사용량의 18.75%를 채우며, 연 합계를 맞추려면 약 213MW가 필요하고 한낮에는 181MW가 남는다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#ppa-24h",
   },
   "direct-purchase-30000kva-threshold": {
@@ -51342,7 +51342,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전력시장 직접 구매의 3만kVA 문턱",
     aliases: ["Direct market purchase 30,000 kVA threshold"],
     definition:
-      "전기사업법 제32조는 전기사용자의 시장 직접 구매를 막되 시행령 제20조가 수전설비 용량 3만kVA 이상인 사용자를 예외로 둡니다. kVA는 겉보기 전력이라 역률 0.95를 가정하면 40MW 센터는 42,105kVA로 문턱을 넘고 3만kVA는 약 28.5MW에 해당합니다.",
+      "전기사업법 제32조는 전기사용자의 시장 직접 구매를 막되, 시행령 제20조가 수전설비 용량 3만kVA 이상인 사용자를 예외로 둔다. kVA는 겉보기 전력이라 역률 0.95를 가정하면 40MW 센터는 42,105kVA로 문턱을 넘고 3만kVA는 약 28.5MW에 해당한다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#direct-buy",
   },
   "self-generation-own-use-sale-line": {
@@ -51352,7 +51352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자가 발전에서 쓰는 전기와 파는 전기의 선",
     aliases: ["Own use versus sale line in self-generation"],
     definition:
-      "자가용전기설비로 자기가 쓰는 것은 전기사업이 아니지만 만든 전력을 시장에서 거래할 수 없고, 시행령 제19조 제2항의 예외(태양광의 남는 전력, 그 밖의 설비는 연 생산량의 30% 미만)만 허용됩니다. 남에게 직접 파는 일은 전기사업이라 종류별 허가와 한 사람에게 두 종류를 허가하지 않는 원칙에 걸립니다.",
+      "자가용전기설비로 자기가 쓰는 것은 전기사업이 아니지만 만든 전력을 시장에서 거래할 수 없고, 시행령 제19조 제2항의 예외(태양광의 남는 전력, 그 밖의 설비는 연 생산량의 30% 미만)만 허용된다. 남에게 직접 파는 일은 전기사업이어서 종류별 허가와 한 사람에게 두 종류를 허가하지 않는 원칙에 걸린다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#selfgen",
   },
   "special-zone-direct-trade": {
@@ -51362,7 +51362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분산특구 안에서만 열린 직접 거래",
     aliases: ["Direct trade inside distributed energy special zones"],
     definition:
-      "분산에너지 활성화 특별법 제43조는 분산특구 안 발전설비를 둔 사업자가 시장을 거치지 않고 특구 안 사용자에게 공급하고 요금을 개별 협의하게 하며 REC는 발급하지 않습니다. 분산에너지의 범위가 전기사업용 발전설비 40MW 이하 등으로 정해져 있고, 2026-12-22 지정 14곳의 사업에는 데이터센터 직접 공급이 보도자료에 나오지 않습니다.",
+      "분산에너지 활성화 특별법 제43조는 분산특구 안에 발전설비를 둔 사업자가 시장을 거치지 않고 특구 안 사용자에게 공급하며 요금을 개별 협의하게 하고, REC는 발급하지 않는다. 분산에너지의 범위는 전기사업용 발전설비 40MW 이하 등으로 정해져 있고, 2026-12-22 지정 14곳의 사업에는 데이터센터 직접 공급이 보도자료에 나오지 않는다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#special-zone",
   },
   "supply-plan-first-stage-reflection": {
@@ -51372,7 +51372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "12차 전기본 재전망의 데이터센터 1단계 반영",
     aliases: ["Stage-one reflection of data centers in the 12th power supply plan"],
     definition:
-      "2026-08-20 재전망(보도 기준)은 2040년 데이터센터 최대전력을 14.2GW로 보면서 계약전력 기준 투자계획 20.8GW 가운데 1단계 10.8GW만 반영해 51.9%를 담고 2단계 10GW는 차기 계획으로 미뤘습니다. 정부안은 2026-12-25 현재 확정 전이고 전기본에 들어가지 않은 수요는 송변전 계획에서도 뒤로 밀릴 수 있다는 해석이 가능합니다.",
+      "2026-08-20 재전망(보도 기준)은 2040년 데이터센터 최대전력을 14.2GW로 보면서 계약전력 기준 투자계획 20.8GW 가운데 1단계 10.8GW만 반영해 51.9%를 담고, 2단계 10GW는 차기 계획으로 미뤘다. 정부안은 2026-12-25 현재 확정 전이며, 전기본에 들어가지 않은 수요는 송변전 계획에서도 뒤로 밀릴 수 있다는 해석이 가능하다.",
     canonicalHref: "/cs/gpu/dc-korea-power-price-ppa-selfgen#supply-plan",
   },
   "status-claim-source-label": {
@@ -51502,7 +51502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "데이터센터 공사의 다섯 칸",
     aliases: ["Five phases of data center delivery", "인허가·설계·발주·시공·시운전"],
     definition:
-      "공사를 인허가, 설계, 장비 발주, 시공, 시운전의 다섯 칸으로 나눈 흐름입니다. 설계와 인허가 뒷부분, 골조와 설비 설치는 겹쳐 돌릴 수 있지만 시운전은 설비와 장비가 모두 있어야 시작해서 겹칠 수 없고, 그래서 주요 장비는 설계가 끝나기 전에 주문합니다.",
+      "공사를 인허가, 설계, 장비 발주, 시공, 시운전의 다섯 칸으로 나눈 흐름이다. 설계와 인허가 뒷부분, 골조와 설비 설치는 겹쳐 돌릴 수 있지만 시운전은 설비와 장비가 모두 있어야 시작해 겹칠 수 없다. 그래서 주요 장비는 설계가 끝나기 전에 주문한다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#black-box",
   },
   "dcbuild-long-lead-critical-path": {
@@ -51512,7 +51512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장납기 부품이 정하는 가동일",
     aliases: ["Long-lead equipment as the critical path", "변압기 납기 줄기"],
     definition:
-      "건물이 일찍 끝나도 가장 늦게 오는 장비가 도착해야 결선과 시운전이 시작되어 가동일이 그 장비의 납기로 정해지는 계산입니다. 가정한 달력에서 납기 24개월이면 20 + 4 = 24개월이 28 + 2 + 4 = 34개월이 되고, 발주를 0개월로 당기면 30개월입니다.",
+      "건물이 일찍 끝나도 가장 늦게 오는 장비가 도착해야 결선과 시운전이 시작되므로, 가동일이 그 장비의 납기로 정해지는 계산이다. 가정한 달력에서 납기 24개월이면 20 + 4 = 24개월이 28 + 2 + 4 = 34개월이 되고, 발주를 0개월로 당기면 30개월이다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#small-case",
   },
   "dcbuild-commissioning-five-levels": {
@@ -51522,7 +51522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시운전 1~5단계",
     aliases: ["Data center commissioning levels L1 to L5", "공장 시험부터 통합 시험까지"],
     definition:
-      "공장 입회 시험, 반입 검사, 사전 기능 점검, 시스템별 성능 시험, 전체를 같이 돌리며 고장을 일으키는 통합 시험의 다섯 단계입니다. 시스템마다 따로 합격해도 맞물릴 때 어긋날 수 있어서 마지막 5단계가 이중화가 실제로 동작하는지 확인하며, 단계 이름과 경계는 자료마다 조금 다릅니다.",
+      "공장 입회 시험, 반입 검사, 사전 기능 점검, 시스템별 성능 시험, 전체를 같이 돌리며 고장을 일으키는 통합 시험의 다섯 단계다. 시스템마다 따로 합격해도 맞물릴 때 어긋날 수 있어서 마지막 5단계가 이중화가 실제로 동작하는지 확인하며, 단계 이름과 경계는 자료마다 조금 다르다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#levels",
   },
   "dcbuild-cost-scope-mismatch": {
@@ -51532,7 +51532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MW당 건설비의 범위 불일치",
     aliases: ["Cost per MW scope mismatch", "W당 1달러는 MW당 100만 달러"],
     definition:
-      "건설비 보고서마다 건물만 세는지, 설비를 넣는지, 임차인 장비까지 세는지가 달라서 같은 표에 놓고 순위를 매길 수 없다는 점입니다. W당 1달러는 MW당 100만 달러이고, 한 보고서의 건물과 기본 설비 평균에 다른 보고서의 임차인 설비 상한을 더한 값은 한 건물의 값이 아닙니다.",
+      "건설비 보고서마다 건물만 세는지, 설비를 넣는지, 임차인 장비까지 세는지가 달라 같은 표에 놓고 순위를 매길 수 없다는 점이다. W당 1달러는 MW당 100만 달러이고, 한 보고서의 건물과 기본 설비 평균에 다른 보고서의 임차인 설비 상한을 더한 값은 한 건물의 값이 아니다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#cost",
   },
   "dcbuild-factory-built-module": {
@@ -51542,7 +51542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공장 조립 모듈이 줄이는 일정",
     aliases: ["Factory-built power module", "스키드 전기실"],
     definition:
-      "배전반과 UPS와 변압기를 받침대 위에 조립해 시험까지 끝낸 덩어리로 가져와 현장에서는 놓고 잇기만 하는 방식입니다. 공장 제작과 현장 공사를 겹쳐 돌리고 시운전 1단계를 공장에서 끝내므로 현장 일정이 줄 수 있지만, 공개 자료에서 업체의 단축률은 확인하지 못했습니다.",
+      "배전반과 UPS와 변압기를 받침대 위에 조립해 시험까지 끝낸 덩어리로 가져와 현장에서는 놓고 잇기만 하는 방식이다. 공장 제작과 현장 공사를 겹쳐 돌리고 시운전 1단계를 공장에서 끝내므로 현장 일정이 줄 수 있지만, 공개 자료에서 업체의 단축률은 확인하지 못했다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#modular",
   },
   "dcbuild-building-vs-it-acceptance": {
@@ -51552,7 +51552,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건물 시운전과 IT 인수의 경계",
     aliases: ["Facility commissioning versus IT acceptance"],
     definition:
-      "건물 시운전은 전기와 냉각이 약속한 대로 도는지를 정전과 냉각 정지 같은 시설 고장으로 확인하고, IT 인수는 그 위의 서버와 네트워크와 운영이 약속한 성능을 내는지 확인하는 구분입니다. 센터를 고를 때는 시운전을 했느냐가 아니라 5단계 통합 시험 기록과 부하 단계를 물어야 합니다.",
+      "건물 시운전은 전기와 냉각이 약속한 대로 도는지를 정전과 냉각 정지 같은 시설 고장으로 확인하고, IT 인수는 그 위의 서버와 네트워크와 운영이 약속한 성능을 내는지 확인하는 구분이다. 센터를 고를 때는 시운전을 했느냐가 아니라 5단계 통합 시험 기록과 부하 단계를 물어야 한다.",
     canonicalHref: "/cs/gpu/dc-construction-commissioning#boundary",
   },
   "occ-reach-code-connector-polish": {
@@ -62096,21 +62096,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capability-first-model-routing",
     relation: "constrains",
     reason:
-      "Request의 hard capability·privacy 조건을 만족하는 deployment만 route 후보가 됩니다.",
+      "Request의 hard capability·privacy 조건을 만족하는 deployment만 route 후보가 된다.",
   },
   {
     from: "serving-end-to-end-contract",
     to: "deadline-owned-retry-budget",
     relation: "constrains",
     reason:
-      "End-to-end latency와 side-effect 계약 안에서 남은 retry·fallback 시간을 제한합니다.",
+      "End-to-end latency와 side-effect 계약 안에서 남은 retry·fallback 시간을 제한한다.",
   },
   {
     from: "deadline-owned-retry-budget",
     to: "retry-load-amplification",
     relation: "produces",
     reason:
-      "허용된 retry·fallback attempt가 client arrival보다 큰 backend load를 만듭니다.",
+      "허용한 retry·fallback attempt는 client arrival보다 큰 backend load를 만든다.",
   },
   {
     from: "expectation",
@@ -62124,7 +62124,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-end-to-end-contract",
     relation: "constrains",
     reason:
-      "Desired replica가 아니라 traffic-ready model replica만 실제 latency·completion SLO capacity로 셉니다.",
+      "Desired replica가 아니라 traffic-ready model replica만 실제 latency·completion SLO capacity로 센다.",
   },
   {
     from: "expectation",
@@ -62138,42 +62138,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-ready-capacity-path",
     relation: "evaluates",
     reason:
-      "안정된 boundary의 arrival와 sojourn에서 평균 in-flight pressure를 검산하되 activation delay는 별도로 추적합니다.",
+      "안정된 boundary의 arrival와 sojourn에서 평균 in-flight pressure를 검산하되 activation delay는 따로 추적한다.",
   },
   {
     from: "kubernetes-probe-semantics",
     to: "gpu-ready-capacity-path",
     relation: "constrains",
     reason:
-      "Startup을 통과하고 readiness가 true인 Pod만 traffic-ready capacity로 admission합니다.",
+      "Startup을 통과하고 readiness가 true인 Pod만 traffic-ready capacity로 받아들인다.",
   },
   {
     from: "hpa-intermittent-control-loop",
     to: "gpu-ready-capacity-path",
     relation: "produces",
     reason:
-      "HPA의 desired replica가 준비 경로를 지나야 실제 serving capacity가 됩니다.",
+      "HPA의 desired replica는 준비 경로를 지나야 실제 serving capacity가 된다.",
   },
   {
     from: "serving-end-to-end-contract",
     to: "slo-error-budget-burn-rate",
     relation: "produces",
     reason:
-      "사전에 정한 valid·bad event와 SLO target이 error-budget denominator를 정의합니다.",
+      "미리 정한 valid·bad event와 SLO target이 error-budget denominator를 정의한다.",
   },
   {
     from: "slo-error-budget-burn-rate",
     to: "serving-change-effect-control",
     relation: "produces",
     reason:
-      "Burn-rate symptom에 route·scale·rollback action을 적용한 뒤 canary/control SLI로 효과를 다시 검증합니다.",
+      "Burn-rate symptom에 route·scale·rollback action을 적용한 뒤 canary/control SLI로 효과를 다시 검증한다.",
   },
   {
     from: "run-artifact-provenance",
     to: "serving-change-effect-control",
     relation: "constrains",
     reason:
-      "Canary·control이 실제로 로드한 artifact·runtime·route revision을 고정해야 비교 가능한 변경군이 됩니다.",
+      "Canary·control이 실제로 로드한 artifact·runtime·route revision을 고정해야 견줄 수 있는 변경군이 된다.",
   },
   {
     from: "serving-change-effect-control",
@@ -79138,7 +79138,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tlp-ilp-mlp-latency-hiding",
     relation: "prerequisite",
     reason:
-      "기다리는 instruction 수 = issue 속도 × latency 는 Little's law 를 scheduler 하나에 적용한 것입니다.",
+      "기다리는 instruction 수 = issue 속도 × latency는 Little's law를 scheduler 하나에 적용한 것이다.",
   },
   {
     from: "tlp-ilp-mlp-latency-hiding",
@@ -79374,7 +79374,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-memory-latency-bandwidth",
     relation: "prerequisite",
     reason:
-      "Bandwidth 를 채우는 데 필요한 in-flight byte = bandwidth × latency 는 Little's law 입니다.",
+      "Bandwidth를 채우는 데 필요한 in-flight byte = bandwidth × latency는 Little's law다.",
   },
   {
     from: "tlp-ilp-mlp-latency-hiding",
@@ -79636,14 +79636,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-ready-capacity-path",
     relation: "constrains",
     reason:
-      "Autoscaling 으로 뜬 replica 에서 사용자가 겪는 값이 cold TTFT 이므로 둘 다 재어야 합니다.",
+      "Autoscaling 으로 뜬 replica 에서 사용자가 겪는 값이 cold TTFT 이므로 둘 다 재어야 한다.",
   },
   {
     from: "warm-cold-benchmark-run",
     to: "steady-state-measurement-window",
     relation: "prerequisite",
     reason:
-      "Warmup 이 끝난 뒤에도 ramp-up 과 drain 을 제외해야 정상 상태 표본이 됩니다.",
+      "Warmup 이 끝난 뒤에도 ramp-up 과 drain 을 제외해야 정상 상태 표본이 된다.",
   },
   {
     from: "steady-state-measurement-window",
@@ -79655,7 +79655,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "benchmark-noise-variance",
     to: "benchmark-reproducibility-baseline",
     relation: "prerequisite",
-    reason: "Baseline 과의 차이는 반복 표준편차와 비교해야 판정할 수 있습니다.",
+    reason: "Baseline 과의 차이는 반복 표준편차와 비교해야 판정할 수 있다.",
   },
   {
     from: "sample-variance-estimator",
@@ -79667,14 +79667,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "offered-load-saturation-point",
     to: "utilization-latency-curve",
     relation: "prerequisite",
-    reason: "λ 를 sweep 하며 잰 점들이 utilization 축의 곡선이 됩니다.",
+    reason: "λ 를 sweep 하며 잰 점들이 utilization 축의 곡선이 된다.",
   },
   {
     from: "little-law-stable-system",
     to: "utilization-latency-curve",
     relation: "prerequisite",
     reason:
-      "L = λW 가 체류 시간과 대기열 길이를 잇고 M/M/1 의 W = 1/(μ−λ) 가 곡선의 모양을 줍니다.",
+      "L = λW 가 체류 시간과 대기열 길이를 잇고 M/M/1 의 W = 1/(μ−λ) 가 곡선의 모양을 준다.",
   },
   {
     from: "utilization-latency-curve",
@@ -79702,7 +79702,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-change-effect-control",
     relation: "prerequisite",
     reason:
-      "운영 변경의 효과를 비교하려면 같은 조건으로 잰 baseline 이 먼저 있어야 합니다.",
+      "운영 변경의 효과를 비교하려면 같은 조건으로 잰 baseline 이 먼저 있어야 한다.",
   },
   {
     from: "cuda-graph-node",
@@ -79806,7 +79806,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "replica-routing-load-balancing",
     relation: "prerequisite",
     reason:
-      "Hard compatibility로 backend를 거른 뒤에야 같은 model의 replica 사이에서 routing을 고릅니다.",
+      "Hard compatibility로 backend를 거른 뒤에야 같은 model의 replica 가운데서 routing을 고른다.",
   },
   {
     from: "model-parallel-replica-layout",
@@ -79902,7 +79902,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "phase-pool-ratio-provisioning",
     relation: "prerequisite",
     reason:
-      "요청률에 체류 시간을 곱해 필요한 GPU 시간을 세는 계산이 안정 system의 Little's law입니다.",
+      "요청률에 체류 시간을 곱해 필요한 GPU 시간을 세는 계산이 안정 system의 Little's law다.",
   },
   {
     from: "prefill-decode-disaggregation",
@@ -80296,7 +80296,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gpu-hour-throughput-unit",
     to: "inference-cost-per-token",
     relation: "prerequisite",
-    reason: "비용의 분자인 GPU-hour 단가 × GPU 수가 이 단위로 세어집니다.",
+    reason: "비용의 분자인 GPU-hour 단가 × GPU 수가 이 단위로 세어진다.",
   },
   {
     from: "slo-serving-goodput",
@@ -80310,7 +80310,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-resource-efficiency",
     relation: "prerequisite",
     reason:
-      "throughput per dollar 는 cost/token 의 역수 꼴이고 같은 tokens/s 를 전력으로 나누면 performance per watt 입니다.",
+      "throughput per dollar 는 cost/token 의 역수 꼴이고 같은 tokens/s 를 전력으로 나누면 performance per watt 다.",
   },
   {
     from: "server-input-power-heat-balance",
@@ -80323,55 +80323,55 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gpu-hour-throughput-unit",
     to: "inference-total-cost-of-ownership",
     relation: "prerequisite",
-    reason: "TCO 를 GPU-hour 당 환산해야 임대 단가와 나란히 놓을 수 있습니다.",
+    reason: "TCO 를 GPU-hour 당 환산해야 임대 단가와 나란히 놓을 수 있다.",
   },
   {
     from: "inference-total-cost-of-ownership",
     to: "inference-cost-per-token",
     relation: "produces",
-    reason: "소유 장비의 GPU-h 단가 p 는 TCO 에서 유도한 환산값입니다.",
+    reason: "소유 장비의 GPU-h 단가 p 는 TCO 에서 유도한 환산값이다.",
   },
   {
     from: "utilization-latency-curve",
     to: "capacity-planning-peak-headroom",
     relation: "constrains",
     reason:
-      "목표 utilization u 는 곡선의 무릎 앞 값이며 100 % 계획은 latency 발산 계획입니다.",
+      "목표 utilization u 는 곡선의 무릎 앞 값이며 100 % 계획은 latency 발산 계획이다.",
   },
   {
     from: "benchmark-reproducibility-baseline",
     to: "capacity-planning-peak-headroom",
     relation: "prerequisite",
     reason:
-      "GPU 당 처리량 r_gpu 는 λ sweep 이 SLO 아래에서 준 값을 그대로 씁니다.",
+      "GPU 당 처리량 r_gpu 는 λ sweep 이 SLO 아래에서 준 값을 그대로 쓴다.",
   },
   {
     from: "offered-load-saturation-point",
     to: "capacity-planning-peak-headroom",
     relation: "prerequisite",
     reason:
-      "Underprovisioning 은 offered load 가 capacity 를 넘어 saturation 너머로 가는 상태입니다.",
+      "Underprovisioning 은 offered load 가 capacity 를 넘어 saturation 너머로 가는 상태다.",
   },
   {
     from: "capacity-planning-peak-headroom",
     to: "reserved-on-demand-capacity-mix",
     relation: "prerequisite",
     reason:
-      "시간대별 need(h) 의 최소가 reserved, peak 까지의 차이가 on-demand 분입니다.",
+      "시간대별 need(h) 의 최소가 reserved, peak 까지의 차이가 on-demand 분이다.",
   },
   {
     from: "capacity-planning-peak-headroom",
     to: "hpa-intermittent-control-loop",
     relation: "constrains",
     reason:
-      "Headroom 은 autoscaling 의 replica 준비 시간 동안 트래픽 증가를 받아 내는 여유라 0 으로 둘 수 없습니다.",
+      "Headroom은 autoscaling의 replica 준비 시간 동안 늘어나는 트래픽을 받아 내는 여유라 0으로 둘 수 없다.",
   },
   {
     from: "gpu-ready-capacity-path",
     to: "reserved-on-demand-capacity-mix",
     relation: "constrains",
     reason:
-      "On-demand replica 가 ready 가 되는 준비 시간이 lead time 과 scheduled scaling 의 근거입니다.",
+      "On-demand replica가 ready가 되기까지의 준비 시간이 lead time과 scheduled scaling의 근거다.",
   },
   {
     from: "model-parallel-replica-layout",
@@ -80385,21 +80385,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-hour-throughput-unit",
     relation: "constrains",
     reason:
-      "TP 로 묶으면 통신 때문에 token per GPU-second 가 떨어져 cost/token 이 오를 수 있습니다.",
+      "TP 로 묶으면 통신 때문에 token per GPU-second 가 떨어져 cost/token 이 오를 수 있다.",
   },
   {
     from: "scale-up-vs-scale-out",
     to: "gpu-sharing-fragmentation",
     relation: "produces",
     reason:
-      "TP replica 가 한 node 의 연속 GPU 를 요구하므로 흩어진 빈 GPU 가 cluster 층 조각이 됩니다.",
+      "TP replica 가 한 node 의 연속 GPU 를 요구하므로 흩어진 빈 GPU 가 cluster 층 조각이 된다.",
   },
   {
     from: "gpu-sharing-fragmentation",
     to: "serving-resource-efficiency",
     relation: "constrains",
     reason:
-      "조각으로 버려진 GPU 는 GPU-hour 를 쓰면서 token 을 내지 않아 효율을 깎습니다.",
+      "조각으로 버려진 GPU 는 GPU-hour 를 쓰면서 token 을 내지 않아 효율을 깎는다.",
   },
   {
     from: "model-parallel-replica-layout",
@@ -82245,7 +82245,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ab-testing-for-llm-changes",
     relation: "contrasts",
     reason:
-      "서빙 canary·control 의 SLI 비교는 인프라 변경 효과를 보는 반면 A/B testing 은 model·prompt 변경의 품질 효과를 봅니다.",
+      "서빙 canary·control의 SLI 비교는 인프라 변경 효과를 보고, A/B testing은 model·prompt 변경의 품질 효과를 본다.",
   },
   {
     from: "ab-testing-for-llm-changes",
@@ -83833,14 +83833,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retry-loop",
     relation: "constrains",
     reason:
-      "이미 쓴 시간과 남은 예산이 retry loop가 몇 번 더 시도할 수 있는지를 제한합니다.",
+      "이미 쓴 시간과 남은 예산이 retry loop가 몇 번 더 시도할 수 있는지를 제한한다.",
   },
   {
     from: "retry-load-amplification",
     to: "retry-loop",
     relation: "constrains",
     reason:
-      "Client 하나의 retry loop가 backend 전체에 만드는 부하 증폭을 함께 봐야 안전한 재시도 횟수를 정합니다.",
+      "Client 하나의 retry loop가 backend 전체에 만드는 부하 증폭까지 봐야 안전한 재시도 횟수를 정할 수 있다.",
   },
   {
     from: "idempotent-action",
@@ -84344,7 +84344,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slo-error-budget-burn-rate",
     relation: "produces",
     reason:
-      "원인 범주별로 분류한 실패 건수가 SLO event 판정의 입력이 되어 error budget burn rate 계산에 쓰입니다.",
+      "원인 범주별로 분류한 실패 건수가 SLO event 판정의 입력이 되어 error budget burn rate 계산에 쓰인다.",
   },
   {
     from: "direct-vs-indirect-prompt-injection",
@@ -84589,7 +84589,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capability-first-model-routing",
     relation: "extends",
     reason:
-      "이 글의 일반적인 다섯 routing 기준 중 capability-aware routing을 먼저 적용해 후보를 거른 뒤 나머지 기준으로 순위를 매기는 구체적 조합이 그 개념입니다.",
+      "이 글의 일반적인 다섯 routing 기준 가운데 capability-aware routing으로 후보부터 거르고 나머지 기준으로 순위를 매기는 구체적 조합이 그 개념이다.",
   },
   {
     from: "routing-policy-taxonomy",
@@ -84610,21 +84610,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fallback-model-and-provider-fallback",
     relation: "prerequisite",
     reason:
-      "Fallback을 몇 번까지 허용할지는 남은 시간과 예산을 정하는 이 retry budget 정책이 먼저 있어야 안전하게 실행할 수 있습니다.",
+      "Fallback을 몇 번까지 허용할지는 남은 시간과 예산을 정하는 이 retry budget 정책이 먼저 있어야 안전하게 실행할 수 있다.",
   },
   {
     from: "retry-with-backoff",
     to: "deadline-owned-retry-budget",
     relation: "extends",
     reason:
-      "이 글의 일반적인 exponential backoff·jitter 계산을, 남은 end-to-end deadline 안에서만 재시도를 허용하도록 특화한 것이 그 정책입니다.",
+      "이 글의 일반적인 exponential backoff·jitter 계산을, 남은 end-to-end deadline 안에서만 재시도하도록 좁힌 것이 그 정책이다.",
   },
   {
     from: "retry-with-backoff",
     to: "retry-load-amplification",
     relation: "produces",
     reason:
-      "여러 계층이 각자 retry with backoff를 적용하면 그 시도 수의 기댓값이 늘어나 backend가 실제로 받는 arrival rate를 증폭시킵니다.",
+      "여러 계층이 저마다 retry with backoff를 적용하면 시도 수의 기댓값이 늘어 backend가 실제로 받는 arrival rate가 증폭된다.",
   },
   {
     from: "retry-with-backoff",
@@ -86801,7 +86801,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rollout-capacity-floor",
     relation: "prerequisite",
     reason:
-      "도착률과 처리율의 관계를 알아야 남는 복제본이 감당 가능한지 계산됩니다.",
+      "도착률과 처리율의 관계를 알아야 남는 복제본이 감당할 수 있는지 계산된다.",
   },
   {
     from: "paged-kv-block-allocation",
@@ -86893,7 +86893,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "known-answer-instrument-check",
     relation: "prerequisite",
     reason:
-      "기준선을 함께 돌린다는 벤치마크 규율이 계측기에도 그대로 적용됩니다.",
+      "기준선을 함께 돌린다는 벤치마크 규율이 계측기에도 그대로 적용된다.",
   },
   {
     from: "differential-versus-absolute-metric",
@@ -89504,27 +89504,27 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "request-state-failure-axis",
     relation: "constrains",
     reason:
-      "층이 아무리 빨라도 이미 출력이 나간 요청은 되돌리지 못하므로 흡수 시간만으로 영향을 설명할 수 없습니다.",
+      "층이 아무리 빨라도 이미 출력이 나간 요청은 되돌리지 못하므로 흡수 시간만으로는 영향을 설명할 수 없다.",
   },
   {
     from: "streaming-commit-point",
     to: "request-state-failure-axis",
     relation: "produces",
-    reason: "첫 출력 청크가 긋는 선이 그대로 요청 상태를 가르는 경계가 됩니다.",
+    reason: "첫 출력 청크가 긋는 선이 그대로 요청 상태를 가르는 경계가 된다.",
   },
   {
     from: "fleet-size-failure-tradeoff",
     to: "failure-absorption-ladder",
     relation: "evaluates",
     reason:
-      "대수가 작으면 파드 재선택 층이 흡수할 수 있는 장애조차 남은 대를 넘치게 만들어 흡수가 실패합니다.",
+      "대수가 작으면 파드 재선택 층이 흡수할 수 있는 장애조차 남은 대를 넘치게 만들어 흡수가 실패한다.",
   },
   {
     from: "saturation-is-not-failure",
     to: "failure-absorption-ladder",
     relation: "constrains",
     reason:
-      "포화를 준비 상태로 신고하면 가장 빠른 층이 스스로 용량을 줄여 연쇄가 시작되므로 흡수 구조 자체가 무너집니다.",
+      "포화를 준비 상태로 신고하면 가장 빠른 층이 스스로 용량을 줄여 연쇄가 시작되므로 흡수 구조 자체가 무너진다.",
   },
   {
     from: "kv-pressure-preemption",
@@ -89538,7 +89538,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "state-authority-and-failure-mode",
     relation: "constrains",
     reason:
-      "요청 경로에서 결정 경로를 빼 두어도 잔액과 한도는 같은 방식으로 버틸 수 없어 상태마다 정책을 따로 정해야 합니다.",
+      "요청 경로에서 결정 경로를 빼 두어도 잔액과 한도는 같은 방식으로 버틸 수 없어 상태마다 정책을 따로 정해야 한다.",
   },
   {
     from: "prefix-cache-matching",
@@ -89566,7 +89566,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sellable-capacity-denominator",
     relation: "produces",
     reason:
-      "한 대가 빠져도 지킬 수 있는 부하가 안전 가동률로 정해지므로, 그 값이 그대로 단위 원가의 분모가 됩니다.",
+      "한 대가 빠져도 지킬 수 있는 부하가 안전 가동률로 정해지므로, 그 값이 그대로 단위 원가의 분모가 된다.",
   },
   {
     from: "throughput-cost-vs-api-price",
@@ -89699,7 +89699,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "saturation-is-not-failure",
     relation: "produces",
     reason:
-      "준비 상태 신호로 수용량을 표현하면 된다고 읽은 것이 기능 이름을 보장 범위로 읽은 사례입니다.",
+      "준비 상태 신호로 수용량을 표현하면 된다고 읽은 것이 기능 이름을 보장 범위로 읽은 사례다.",
   },
   {
     from: "observation-promoted-to-rule",
@@ -96796,19 +96796,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "kv-storage-unit-tail-waste",
     to: "kv-cell-sequence-bitset",
     relation: "contrasts",
-    reason: "묶음 없는 cell 배열은 저장 빈칸 대신 읽는 범위의 낭비를 만듭니다.",
+    reason: "묶음 없는 cell 배열은 저장 빈칸 대신 읽는 범위의 낭비를 만든다.",
   },
   {
     from: "guaranteed-no-evict-reservation",
     to: "kv-output-reservation-spectrum",
     relation: "prerequisite",
-    reason: "출력 상한까지 예약하는 정책이 범위의 한쪽 끝입니다.",
+    reason: "출력 상한까지 예약하는 정책이 범위의 한쪽 끝이다.",
   },
   {
     from: "new-token-ratio-admission",
     to: "kv-output-reservation-spectrum",
     relation: "prerequisite",
-    reason: "비율로 남은 출력을 추정하는 정책이 범위의 가운데입니다.",
+    reason: "비율로 남은 출력을 추정하는 정책이 범위의 가운데다.",
   },
   {
     from: "recompute-preemption",
@@ -96821,13 +96821,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "kv-storage-unit-tail-waste",
     to: "inference-engine-design-axes",
     relation: "prerequisite",
-    reason: "저장 단위는 다섯 결정 가운데 첫째입니다.",
+    reason: "저장 단위는 다섯 결정 가운데 첫째다.",
   },
   {
     from: "kv-output-reservation-spectrum",
     to: "inference-engine-design-axes",
     relation: "prerequisite",
-    reason: "출력 예약이 같은 pool에서 받는 요청 수를 가장 크게 바꿉니다.",
+    reason: "출력 예약이 같은 pool에서 받는 요청 수를 가장 크게 바꾼다.",
   },
   {
     from: "prefix-cache-matching",
@@ -96839,13 +96839,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "overlap-batch-scheduler",
     to: "inference-engine-design-axes",
     relation: "prerequisite",
-    reason: "CPU 준비를 GPU 계산 뒤로 숨기는지가 넷째 결정입니다.",
+    reason: "CPU 준비를 GPU 계산 뒤로 숨기는지가 넷째 결정이다.",
   },
   {
     from: "attention-backend-selection",
     to: "inference-engine-design-axes",
     relation: "prerequisite",
-    reason: "attention 구현을 고르거나 직접 갖는지가 다섯째 결정입니다.",
+    reason: "attention 구현을 고르거나 직접 갖는지가 다섯째 결정이다.",
   },
   {
     from: "bert-task-head",
@@ -96905,7 +96905,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "exponential-moving-average", to: "load-average-fixed-point-decay", relation: "prerequisite", reason: "시스템 부하를 계산할 때도 이전 값을 일정 비율만 남기고 새 값을 섞는 지수 이동 평균의 식을 쓴다." },
   { from: "load-average-fixed-point-decay", to: "linux-load-average-system-demand", relation: "produces", reason: "5초마다의 정수 감쇠 계산이 uptime의 세 숫자를 만듭니다." },
   { from: "linux-uninterruptible-sleep-d-state", to: "linux-load-average-system-demand", relation: "constrains", reason: "D 상태 task가 load에 더해지므로 load만으로는 CPU 부족과 I/O 대기를 구별하지 못합니다." },
-  { from: "offered-load-saturation-point", to: "use-method-errors-saturation-first", relation: "prerequisite", reason: "처리율을 넘는 요청이 줄로 쌓인다는 포화의 정의가 USE의 S 항목입니다." },
+  { from: "offered-load-saturation-point", to: "use-method-errors-saturation-first", relation: "prerequisite", reason: "처리율을 넘는 요청이 줄로 쌓인다는 포화의 정의가 USE의 S 항목이다." },
   { from: "use-method-errors-saturation-first", to: "linux-60-second-triage", relation: "produces", reason: "자원마다 오류·포화·사용률을 보는 원칙을 리눅스 명령 열 개의 순서로 옮긴 것이 60초 점검입니다." },
   { from: "linux-load-average-system-demand", to: "linux-60-second-triage", relation: "prerequisite", reason: "첫 명령 uptime의 숫자를 r과 b로 갈라야 다음 명령이 정해집니다." },
   { from: "linux-60-second-triage", to: "linux-troubleshooting-interview-loop", relation: "extends", reason: "면접 답변의 첫 명령과 가설 단계가 60초 점검의 순서를 그대로 씁니다." },
@@ -96931,10 +96931,10 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "linux-uninterruptible-sleep-d-state", to: "disk-write-stall-signals", relation: "prerequisite", reason: "느린 디스크를 기다리는 프로세스가 D 상태로 load average에 잡힌다는 정의가 있어야 공간 밖의 쓰기 정지를 읽을 수 있습니다." },
   { from: "cloud-request-path", to: "tcp-active-close-time-wait", relation: "prerequisite", reason: "이름·경로·허용 규칙을 지난 요청이 TCP 연결 하나로 열린다는 그림 위에서 연결을 닫는 단계를 봅니다." },
   { from: "tcp-active-close-time-wait", to: "ephemeral-port-exhaustion", relation: "produces", reason: "먼저 끊은 클라이언트가 4-tuple을 60초 붙잡으므로 짧은 연결을 많이 열면 출발 포트가 바닥납니다." },
-  { from: "little-law-stable-system", to: "ephemeral-port-exhaustion", relation: "prerequisite", reason: "묶인 포트 수 = 초당 새 연결 × TIME_WAIT 60초는 Little 법칙을 TIME_WAIT 상태에 적용한 것입니다." },
+  { from: "little-law-stable-system", to: "ephemeral-port-exhaustion", relation: "prerequisite", reason: "묶인 포트 수 = 초당 새 연결 × TIME_WAIT 60초는 Little 법칙을 TIME_WAIT 상태에 적용한 것이다." },
   { from: "ephemeral-port-exhaustion", to: "tcp-connect-source-port-selection", relation: "extends", reason: "고갈이 실제로 EADDRNOTAVAIL이 되는 지점은 connect()의 포트 순회입니다." },
   { from: "tcp-active-close-time-wait", to: "tcp-fin-timeout-fin-wait2", relation: "contrasts", reason: "FIN_WAIT_2 시간과 TIME_WAIT 시간은 다른 상태의 다른 타이머라 흔한 처방이 빗나갑니다." },
-  { from: "offered-load-saturation-point", to: "tcp-listen-backlog-queues", relation: "prerequisite", reason: "도착률이 accept 처리율을 넘으면 줄이 차고 넘친 요청이 버려진다는 포화의 일반형을 listener에 적용합니다." },
+  { from: "offered-load-saturation-point", to: "tcp-listen-backlog-queues", relation: "prerequisite", reason: "도착률이 accept 처리율을 넘으면 줄이 차고 넘친 요청이 버려진다는 포화의 일반형을 listener에 적용한다." },
   { from: "ephemeral-port-exhaustion", to: "time-wait-reuse-tradeoff", relation: "produces", reason: "상한 식의 λ·k·P·T 중 어느 자리를 바꾸느냐가 해법을 가릅니다." },
   { from: "tcp-connect-source-port-selection", to: "time-wait-reuse-tradeoff", relation: "constrains", reason: "tcp_tw_reuse는 포트 순회 안의 TIME_WAIT 넘겨받기 판정을 바꾸는 방식으로만 작동합니다." },
   { from: "kubernetes-service-backend-translation", to: "conntrack-table-capacity", relation: "prerequisite", reason: "Service 주소 변환이 conntrack 항목에 기대므로 그 table의 상한이 새 연결 수를 제한합니다." },
@@ -96972,7 +96972,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "linux-memory-reclaim-pressure", to: "linux-psi-pressure-stall", relation: "extends", reason: "메모리 PSI만 다루던 설명을 cpu·io 세 자원과 cgroup 단위 파일, 트리거까지 넓힙니다." },
   { from: "linux-namespaces-eight-kinds", to: "container-pid1-signal-drop", relation: "prerequisite", reason: "PID namespace의 첫 프로세스가 PID 1이 되는 규칙은 namespace 일반 정의에서 나옵니다." },
   { from: "linux-capabilities-bitmap-bounding", to: "linux-syscall-host-kernel-path", relation: "extends", reason: "bind() 같은 시스템 콜이 커널 안에서 ns_capable로 권한을 확인하는 지점을 보입니다." },
-  { from: "linux-cgroup-v2-cpu-quota-throttling", to: "kubernetes-probe-semantics", relation: "produces", reason: "quota 멈춤이 timeoutSeconds 1초 liveness probe 실패와 재시작으로 번지는 경로의 원인 쪽입니다." },
+  { from: "linux-cgroup-v2-cpu-quota-throttling", to: "kubernetes-probe-semantics", relation: "produces", reason: "quota 멈춤이 timeoutSeconds 1초 liveness probe 실패와 재시작으로 번지는 경로의 원인 쪽이다." },
   { from: "linux-user-kernel-boundary-syscall", to: "linux-vfs-dentry-inode-file", relation: "prerequisite", reason: "open·write·fsync가 시스템 콜로 커널에 들어온 뒤 VFS가 그것을 파일시스템 메서드로 바꿉니다." },
   { from: "linux-vfs-dentry-inode-file", to: "inode-link-count", relation: "prerequisite", reason: "디스크 글의 inode·링크·열린 참조 회계는 dentry→inode→file 세 객체 위에서 셉니다." },
   { from: "linux-vfs-dentry-inode-file", to: "linux-mount-table-bind-propagation", relation: "prerequisite", reason: "mount 표는 어느 dentry 위에 어느 superblock이 얹혔는지를 적습니다." },
@@ -96999,7 +96999,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "hardware-performance-counter-sampling", to: "linux-perf-sampling-profile", relation: "extends", reason: "GPU warp 표본화와 같은 '일정 빈도로 지금 실행 중인 것을 찍는' 방법이 perf_events입니다." },
   { from: "linux-proc-stat-cpu-utilization", to: "node-exporter-proc-metrics", relation: "produces", reason: "/proc/stat의 cpu 줄이 node_cpu_seconds_total{mode}가 되고 rate()가 뺄셈을 대신합니다." },
   { from: "linux-psi-ema-trigger", to: "node-exporter-proc-metrics", relation: "produces", reason: "pressure 수집기는 avg 줄 대신 total을 counter로 보내 EMA 지연 없이 창을 고를 수 있게 합니다." },
-  { from: "slo-error-budget-burn-rate", to: "server-sli-error-budget-burn", relation: "extends", reason: "LLM 서빙 글의 소진율 정의를 서버 100대 위 API의 43.2분 예산과 한 노드 장애 계산으로 구체화합니다." },
+  { from: "slo-error-budget-burn-rate", to: "server-sli-error-budget-burn", relation: "extends", reason: "LLM 서빙 글의 소진율 정의를 서버 100대 위 API의 43.2분 예산과 노드 하나의 장애 계산으로 구체화한다." },
   { from: "server-sli-error-budget-burn", to: "sre-symptom-vs-cause-alerting", relation: "prerequisite", reason: "소진율이 호출 기준이 되려면 어느 지표가 증상(SLI)이고 어느 지표가 원인인지 먼저 갈라야 합니다." },
   { from: "use-method-resource-grid", to: "sre-symptom-vs-cause-alerting", relation: "extends", reason: "USE 격자의 서버 지표가 호출이 아니라 '왜'를 찾는 대시보드 자리에 놓이는 이유입니다." },
   { from: "systemd-ordering-requirement-split", to: "unattended-upgrade-change-path", relation: "extends", reason: "systemd 글이 추적한 networkd 재시작의 방아쇠인 apt 타이머를 변경 경로로 일반화합니다." },
@@ -97067,7 +97067,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "kubernetes-first-failed-transition-diagnosis", to: "pod-pending-unscheduled-vs-container-creating", relation: "extends", reason: "전환 순서대로 첫 실패를 찾는 방법을 Pending의 두 갈래(NODE 열 유무)로 구체화합니다." },
   { from: "scheduler-requests-sum-fit", to: "pod-pending-unscheduled-vs-container-creating", relation: "produces", reason: "requests 합이 Allocatable을 넘으면 미배치 Pending과 FailedScheduling event가 됩니다." },
   { from: "pod-status-reason-vs-phase", to: "crashloopbackoff-exponential-clock", relation: "prerequisite", reason: "CrashLoopBackOff가 Waiting reason이라는 자리를 알아야 그 단어가 '대기 중' 표시임이 보입니다." },
-  { from: "kubernetes-probe-semantics", to: "kubelet-probe-defaults-restart-window", relation: "prerequisite", reason: "세 probe의 질문과 action 구분 위에 기본값 1·10·1·3이 만드는 시간 창을 얹습니다." },
+  { from: "kubernetes-probe-semantics", to: "kubelet-probe-defaults-restart-window", relation: "prerequisite", reason: "세 probe의 질문과 action 구분 위에 기본값 1·10·1·3이 만드는 시간 창을 얹는다." },
   { from: "kubelet-probe-defaults-restart-window", to: "liveness-dependency-restart-storm", relation: "produces", reason: "10초 × 3회 창이 공용 의존성 장애를 전 replica 동시 재시작으로 바꿉니다." },
   { from: "crashloopbackoff-exponential-clock", to: "liveness-dependency-restart-storm", relation: "constrains", reason: "재시작마다 적용되는 backoff가 의존성 복구 뒤의 회복 속도를 정합니다." },
   { from: "oom-kill-exit-137-evidence", to: "pod-status-reason-vs-phase", relation: "produces", reason: "커널 OOM의 137이 Terminated reason OOMKilled로 옮겨 적혀 STATUS 열에 나타납니다." },
@@ -97080,12 +97080,12 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "kubernetes-reconciliation-request-path", to: "kubernetes-rwo-multi-attach-force-detach", relation: "prerequisite", reason: "attach-detach 컨트롤러가 desired state(새 노드)와 actual state(옛 노드 attach)를 비교하는 것이 같은 reconcile 틀입니다." },
   { from: "kubernetes-deployment-rollout-fenceposts", to: "kubernetes-pod-graceful-termination-race", relation: "produces", reason: "롤아웃이 옛 Pod를 삭제하는 순간마다 종료의 두 시계가 출발합니다. maxUnavailable은 동시에 죽는 개수만 줄입니다." },
   { from: "kubernetes-pod-graceful-termination-race", to: "kubernetes-pdb-eviction-429", relation: "extends", reason: "Eviction이 허용한 삭제도 같은 종료 흐름을 밟고, 삭제 중인 Pod는 PDB의 건강 수에서 빠집니다." },
-  { from: "kubernetes-probe-semantics", to: "kubernetes-pdb-eviction-429", relation: "prerequisite", reason: "PDB의 currentHealthy는 Pod Ready 조건만 세므로 readiness probe가 가용성 판정의 입력입니다." },
-  { from: "kubernetes-probe-semantics", to: "kubernetes-hpa-replica-calculator", relation: "prerequisite", reason: "HPA는 Ready인 Pod의 지표만 평균에 넣고 unready Pod는 0%로 보정합니다." },
-  { from: "hpa-intermittent-control-loop", to: "kubernetes-hpa-replica-calculator", relation: "extends", reason: "HPA가 주기적 제어 루프라는 틀 위에 실제 계산식·tolerance·안정화 창을 채웁니다." },
+  { from: "kubernetes-probe-semantics", to: "kubernetes-pdb-eviction-429", relation: "prerequisite", reason: "PDB의 currentHealthy는 Pod Ready 조건만 세므로 readiness probe가 가용성 판정의 입력이다." },
+  { from: "kubernetes-probe-semantics", to: "kubernetes-hpa-replica-calculator", relation: "prerequisite", reason: "HPA는 Ready인 Pod의 지표만 평균에 넣고 unready Pod는 0%로 보정한다." },
+  { from: "hpa-intermittent-control-loop", to: "kubernetes-hpa-replica-calculator", relation: "extends", reason: "HPA가 주기적 제어 루프라는 틀 위에 실제 계산식·tolerance·안정화 창을 채운다." },
   { from: "kubernetes-service-backend-translation", to: "kubernetes-pod-graceful-termination-race", relation: "prerequisite", reason: "EndpointSlice가 kube-proxy 규칙으로 번역되어 각 노드에 퍼지는 경로가 있어야 전파 지연이 경쟁 조건이 되는 이유를 설명할 수 있습니다." },
   { from: "kubernetes-reconciliation-request-path", to: "kubernetes-deployment-rollout-fenceposts", relation: "prerequisite", reason: "Deployment 컨트롤러가 새 ReplicaSet을 키우고 옛 것을 줄이는 것은 같은 reconcile 루프의 한 형태입니다." },
-  { from: "slo-error-budget-burn-rate", to: "slo-sli-error-budget", relation: "prerequisite", reason: "LLM 서빙 글이 정의한 burn rate 비율을 이 글은 Kubernetes Service의 30일 budget 43.2분으로 다시 셉니다." },
+  { from: "slo-error-budget-burn-rate", to: "slo-sli-error-budget", relation: "prerequisite", reason: "LLM 서빙 글이 정의한 burn rate 비율을 이 글은 Kubernetes Service의 30일 budget 43.2분으로 다시 센다." },
   { from: "slo-sli-error-budget", to: "burn-rate-multiwindow-alert", relation: "prerequisite", reason: "허용 실패 비율 1 − SLO가 있어야 burn rate 임계값 14.4 × 0.001을 계산할 수 있습니다." },
   { from: "burn-rate-multiwindow-alert", to: "golden-signals-symptom-cause", relation: "extends", reason: "burn rate 경보는 증상(오류 SLI)에 거는 경보의 구체적 형태이고, 원인 지표는 Ticket·대시보드로 분리합니다." },
   { from: "admission-webhook-failure-policy", to: "golden-signals-symptom-cause", relation: "produces", reason: "Fail 정책 webhook의 타임아웃이 'API server 쓰기 느림'이라는 증상을 만들어 증상과 원인이 두 층 떨어진 사례가 됩니다." },
@@ -97200,7 +97200,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "prefix-cache-hit-rate", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "붕괴는 적중률이 98.85퍼센트에서 16.78퍼센트로 떨어지는 모습으로 관측되므로 적중률 정의가 먼저 필요하다." },
   { from: "prefix-cache-context-thrashing", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "풀을 넘는 동시 수에서는 다시 계산이 늘어 속도와 TTFT가 함께 무너지므로 메모리 쪽 상한이 됩니다." },
   { from: "priority-kv-retention-offload", to: "prefix-cache-context-thrashing", relation: "optimizes", reason: "밀려난 접두를 지우지 않고 호스트 메모리에 내려 두면 다음 턴의 재계산을 가져오기로 바꿀 수 있습니다." },
-  { from: "steady-state-measurement-window", to: "closed-loop-agent-trace-replay", relation: "prerequisite", reason: "준비 구간을 버리고 정상 구간에서 끝난 요청만 집계하는 규칙을 동시 수 단계마다 적용합니다." },
+  { from: "steady-state-measurement-window", to: "closed-loop-agent-trace-replay", relation: "prerequisite", reason: "준비 구간을 버리고 정상 구간에서 끝난 요청만 집계하는 규칙을 동시 수 단계마다 적용한다." },
   { from: "closed-loop-agent-trace-replay", to: "max-concurrent-agents-under-slo", relation: "produces", reason: "지수 증가와 이분 탐색을 거친 마지막 통과 동시 수가 이 지표의 측정값입니다." },
   { from: "max-concurrent-agents-under-slo", to: "slo-capex-breakeven-inversion", relation: "prerequisite", reason: "최대 동시 수에서 잰 총 출력 속도가 손익분기 계산의 분모로 들어갑니다." },
   { from: "utilization-breakeven", to: "slo-capex-breakeven-inversion", relation: "extends", reason: "가동률로 고정비 단가를 나누는 손익분기 틀에 처리량 분모와 API 혼합 단가를 더해 구입비 상한을 역산합니다." },
@@ -97253,67 +97253,67 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "nameplate-versus-sustained-power",
     to: "dual-feed-continuous-forty-percent",
     relation: "prerequisite",
-    reason: "피드 한도와 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값부터 구분해야 한다.",
+    reason: "피드 한도를 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값의 구분이 먼저 필요하다.",
   },
   {
     from: "rack-electrical-redundancy-envelope",
     to: "power-path-shared-cause",
     relation: "extends",
-    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀, 두 경로가 한 원인을 나눠 갖는 자리를 찾는다.",
+    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀 두 경로가 한 원인을 나눠 갖는 자리를 찾는다.",
   },
   {
     from: "power-path-shared-cause",
     to: "utility-intake-circuit-diversity",
     relation: "constrains",
-    reason: "공통 원인 관점이 두 수전 회선의 출발 변전소를 따로 두라는 요건을 만듭니다.",
+    reason: "공통 원인 관점이 두 수전 회선의 출발 변전소를 따로 두라는 요건을 만든다.",
   },
   {
     from: "utility-intake-circuit-diversity",
     to: "transfer-gap-ride-through",
     relation: "contrasts",
-    reason: "다른 변전소 두 회선도 전환하는 동안의 공백은 없애지 못하므로 회선 분리와 절체 공백은 따로 따져야 합니다.",
+    reason: "다른 변전소 두 회선도 전환하는 동안의 공백은 없애지 못하므로 회선 분리와 절체 공백은 따로 따져야 한다.",
   },
   {
     from: "transfer-gap-ride-through",
     to: "ups-runtime-generator-retry-budget",
     relation: "prerequisite",
-    reason: "배터리가 메울 공백의 종류를 먼저 구분해야 몇 초짜리와 몇 분짜리 공백에 맞춘 배터리 시간을 정할 수 있습니다.",
+    reason: "배터리가 메울 공백의 종류를 먼저 구분해야 몇 초짜리와 몇 분짜리 공백에 맞춘 배터리 시간을 정할 수 있다.",
   },
   {
     from: "standby-generator-loaded-testing",
     to: "ups-runtime-generator-retry-budget",
     relation: "evaluates",
-    reason: "배터리 시간 계산은 발전기가 켜진다는 전제에 기대므로, 실부하 시험이 그 전제를 실제 전환 경로에서 확인합니다.",
+    reason: "배터리 시간 계산은 발전기가 켜진다는 전제에 기대므로, 실부하 시험이 그 전제를 실제 전환 경로에서 확인한다.",
   },
   {
     from: "power-path-shared-cause",
     to: "de-energization-scope-map",
     relation: "extends",
-    reason: "함께 꺼지는 범위를 켜 두는 쪽뿐 아니라 끄는 쪽에도 적용해 차단 범위와 남는 에너지를 미리 적어 둡니다.",
+    reason: "함께 꺼지는 범위를 켜 두는 쪽뿐 아니라 끄는 쪽에도 적용해 차단 범위와 남는 에너지를 미리 적어 둔다.",
   },
   {
     from: "nameplate-versus-sustained-power",
     to: "dcbill-two-part-tariff",
     relation: "prerequisite",
-    reason: "청구서의 kWh와 15분 최대수요는 명판이 아니라 실제 지속 부하에서 나오므로 두 값부터 구분해야 한다.",
+    reason: "청구서의 kWh와 15분 최대수요는 명판이 아니라 실제 지속 부하에서 나오므로 두 값의 구분이 먼저 필요하다.",
   },
   {
     from: "dcbill-two-part-tariff",
     to: "dcbill-effective-unit-price",
     relation: "produces",
-    reason: "두 갈래 요금을 더하고 세금과 기금을 얹어 kWh로 나누면 실제로 낸 kWh당 단가가 나옵니다.",
+    reason: "두 갈래 요금을 더하고 세금과 기금을 얹어 kWh로 나누면 실제로 낸 kWh당 단가가 나온다.",
   },
   {
     from: "dcbill-two-part-tariff",
     to: "dcbill-demand-ratchet-window",
     relation: "extends",
-    reason: "기본요금 갈래가 어느 달, 어느 시간대의 15분 최대를 보고 얼마 동안 남기는지로 넓힙니다.",
+    reason: "기본요금 갈래가 어느 달, 어느 시간대의 15분 최대를 보고 얼마 동안 남기는지로 넓힌다.",
   },
   {
     from: "dcbill-power-factor-adjustment",
     to: "dcbill-demand-ratchet-window",
     relation: "contrasts",
-    reason: "둘 다 기본요금을 움직이지만 래칫은 열두 달을 바꾸고 역률은 한 달 기본요금의 몇 %만 바꿉니다.",
+    reason: "둘 다 기본요금을 움직이지만 래칫은 열두 달을 바꾸고 역률은 한 달 기본요금의 몇 %만 바꾼다.",
   },
   {
     from: "server-input-power-heat-balance",
@@ -97325,31 +97325,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dcbill-pue-measurement-level",
     to: "dcbill-power-cap-breakeven",
     relation: "constrains",
-    reason: "GPU가 아낀 전력에 PUE를 곱해 건물 절감량을 내므로 PUE를 어느 레벨로 쟀는지가 절감액을 바꿉니다.",
+    reason: "GPU가 아낀 전력에 PUE를 곱해 건물 절감량을 내므로 PUE를 어느 레벨로 쟀는지가 절감액을 바꾼다.",
   },
   {
     from: "dcbill-effective-unit-price",
     to: "dcbill-power-cap-breakeven",
     relation: "prerequisite",
-    reason: "상한으로 아끼는 GPU-시간당 돈은 kWh당 단가를 곱해 나오므로 단가 계산이 먼저 필요합니다.",
+    reason: "상한으로 아끼는 GPU-시간당 돈은 kWh당 단가를 곱해 나오므로 단가 계산이 먼저 필요하다.",
   },
   {
     from: "standby-generator-loaded-testing",
     to: "dcbill-gpu-power-swing-smoothing",
     relation: "extends",
-    reason: "발전기 실부하 시험이 역률 1.0 부하 뱅크와 IT 부하의 차이를 짚었듯, GPU 출렁임 파형을 발전기에 걸었을 때의 흔들림과 평활 대책으로 넓힙니다.",
+    reason: "발전기 실부하 시험이 역률 1.0 부하 뱅크와 IT 부하의 차이를 짚었듯, GPU 출렁임 파형을 발전기에 걸었을 때의 흔들림과 평활 대책으로 넓힌다.",
   },
   {
     from: "dcbill-gpu-power-swing-smoothing",
     to: "dcbill-power-cap-breakeven",
     relation: "contrasts",
-    reason: "평활은 출렁임의 모양을 바꾸려고 전기를 더 쓰고, 상한은 꼭대기를 낮춰 같은 전력에 GPU를 더 넣습니다.",
+    reason: "평활은 출렁임의 모양을 바꾸려고 전기를 더 쓰고, 상한은 꼭대기를 낮춰 같은 전력에 GPU를 더 넣는다.",
   },
   {
     from: "dual-feed-continuous-forty-percent",
     to: "dcbill-effective-unit-price",
     relation: "constrains",
-    reason: "A·B 회로 용량으로 과금하는 코로케이션에서는 피드당 40% 한도 때문에 실제 쓸 수 있는 kW가 줄어 실효 단가가 오릅니다.",
+    reason: "A·B 회로 용량으로 과금하는 코로케이션에서는 피드당 40% 한도 때문에 실제 쓸 수 있는 kW가 줄어 실효 단가가 오른다.",
   },
   {
     from: "server-input-power-heat-balance",
@@ -97361,31 +97361,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "transfer-gap-ride-through",
     to: "dccool-chiller-restart-gap",
     relation: "extends",
-    reason: "전원 전환 공백이 서버에게 정전이라는 구분을 냉각 쪽으로 넓히면, 몇 ms의 공백이 칠러에게는 몇 분의 재기동이 됩니다.",
+    reason: "전원 전환 공백이 서버에게 정전이라는 구분을 냉각 쪽으로 넓히면, 몇 ms의 공백이 칠러에게는 몇 분의 재기동이 된다.",
   },
   {
     from: "dccool-chiller-restart-gap",
     to: "dccool-thermal-storage-bridge",
     relation: "prerequisite",
-    reason: "칠러가 몇 분 쉬는지를 먼저 알아야 그 시간 동안 열을 받을 축열조 부피를 계산할 수 있습니다.",
+    reason: "칠러가 몇 분 쉬는지를 먼저 알아야 그 시간 동안 열을 받을 축열조 부피를 계산할 수 있다.",
   },
   {
     from: "dccool-room-temperature-rise-rate",
     to: "dccool-thermal-storage-bridge",
     relation: "constrains",
-    reason: "공기만으로는 2분이면 상한에 닿는 상승 속도가 펌프와 팬을 UPS에 물리고 탱크를 둘 이유를 만듭니다.",
+    reason: "공기만으로는 2분이면 상한에 닿는 상승 속도가 펌프와 팬을 UPS에 물리고 탱크를 둘 이유를 만든다.",
   },
   {
     from: "ups-runtime-generator-retry-budget",
     to: "dccool-pump-loss-ride-through",
     relation: "extends",
-    reason: "발전기 전환 몇 초를 배터리로 메우는 계산을 CDU 펌프까지 넓혀, 그 몇 초에 수랭 유량이 끊기지 않게 합니다.",
+    reason: "발전기 전환 몇 초를 배터리로 메우는 계산을 CDU 펌프까지 넓혀, 그 몇 초에 수랭 유량이 끊기지 않게 한다.",
   },
   {
     from: "cooling-thermal-resistance-airflow-path",
     to: "dccool-pump-loss-ride-through",
     relation: "prerequisite",
-    reason: "칩에서 냉각수와 시설까지의 열 경로를 알아야, 어느 펌프가 멈췄는지에 따라 남는 열 저장소가 달라지는 이유가 보인다.",
+    reason: "칩에서 냉각수와 시설까지의 열 경로를 알아야 어느 펌프가 멈췄는지에 따라 남는 열 저장소가 달라지는 이유가 보인다.",
   },
   {
     from: "card-cooling-type-boundary",
@@ -97397,139 +97397,139 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dccool-free-cooling-hours-by-supply-temp",
     to: "dccool-room-temperature-rise-rate",
     relation: "contrasts",
-    reason: "냉수와 급기 온도를 올리면 외기냉방 시간은 늘지만 냉각이 멈췄을 때 상한까지 남는 폭은 줄어 두 값이 반대로 움직입니다.",
+    reason: "냉수와 급기 온도를 올리면 외기냉방 시간은 늘지만 냉각이 멈췄을 때 상한까지 남는 폭은 줄어 두 값이 반대로 움직인다.",
   },
   {
     from: "dccool-humidity-corrosion-ceiling",
     to: "dccool-free-cooling-hours-by-supply-temp",
     relation: "constrains",
-    reason: "외기를 직접 들이는 방식은 부식성 가스와 겨울 가습 부담을 함께 들이므로 쿠폰 결과에 따라 쓸 수 있는 외기 시간이 줄어듭니다.",
+    reason: "외기를 직접 들이는 방식은 부식성 가스와 겨울 가습 부담을 함께 들이므로 쿠폰 결과에 따라 쓸 수 있는 외기 시간이 줄어든다.",
   },
   {
     from: "dccool-humidity-corrosion-ceiling",
     to: "dccool-tcs-coolant-quality",
     relation: "constrains",
-    reason: "2차 공급 온도를 실내 노점보다 높게 둬야 결로가 없으므로 공조 습도 관리가 수랭 루프의 운전 하한을 정합니다.",
+    reason: "2차 공급 온도를 실내 노점보다 높게 둬야 결로가 없으므로 공조 습도 관리가 수랭 루프의 운전 하한을 정한다.",
   },
   {
     from: "dccool-tcs-coolant-quality",
     to: "dccool-pump-loss-ride-through",
     relation: "enables",
-    reason: "필터 막힘과 희석을 막아 유량을 지켜야 펌프 이중화가 계산한 여유가 실제 유로에서 유지됩니다.",
+    reason: "필터 막힘과 희석을 막아 유량을 지켜야 펌프 이중화가 계산한 여유가 실제 유로에서 유지된다.",
   },
   {
     from: "dual-feed-continuous-forty-percent",
     to: "dcrack-inrush-staggered-power-on",
     relation: "extends",
-    reason: "피드당 40% 한도는 연속 전류만 지키므로, 켜는 순간 겹치는 돌입전류는 순차 투입이라는 별도 규칙으로 막아야 합니다.",
+    reason: "피드당 40% 한도는 연속 전류만 지키므로, 켜는 순간 겹치는 돌입전류는 순차 투입이라는 별도 규칙으로 막아야 한다.",
   },
   {
     from: "power-path-shared-cause",
     to: "dcrack-rack-floor-two-person-safety",
     relation: "extends",
-    reason: "같은 줄에 꽂은 두 코드나 틀린 이름표처럼 사람의 손이 두 경로를 함께 끊는 공통 원인을 표식 대조와 2인 작업으로 막습니다.",
+    reason: "같은 줄에 꽂은 두 코드나 틀린 이름표처럼 사람의 손이 두 경로를 함께 끊는 공통 원인을 표식 대조와 2인 작업으로 막는다.",
   },
   {
     from: "dcrack-fiber-inspect-clean-before-mate",
     to: "dcrack-link-one-change-repair-ladder",
     relation: "prerequisite",
-    reason: "링크 조치 순서의 첫 물리 단계가 뽑아 검사하고 닦아 다시 꽂기이므로 청소 절차를 먼저 알아야 합니다.",
+    reason: "링크 조치 순서의 첫 물리 단계가 뽑아 검사하고 닦아 다시 꽂기이므로 청소 절차를 먼저 알아야 한다.",
   },
   {
     from: "dcrack-link-count-failure-expectation",
     to: "dcrack-remote-hands-billing-increment",
     relation: "constrains",
-    reason: "링크 수가 정한 연간 고장 건수가 대리 작업 횟수를 정하고, 그 짧은 작업의 청구는 과금 단위가 정합니다.",
+    reason: "링크 수가 정한 연간 고장 건수가 대리 작업 횟수를 정하고, 그 짧은 작업의 청구는 과금 단위가 정한다.",
   },
   {
     from: "dcrack-link-one-change-repair-ladder",
     to: "dcrack-remote-hands-billing-increment",
     relation: "prerequisite",
-    reason: "대리 작업을 한 단계씩 위치와 동작까지 구체적으로 요청해야 짧은 작업으로 끝나 과금 단위 비교가 의미 있어집니다.",
+    reason: "대리 작업을 한 단계씩 위치와 동작까지 구체적으로 요청해야 짧은 작업으로 끝나 과금 단위 비교가 의미 있어진다.",
   },
   {
     from: "ai-infrastructure-acceptance-ledger",
     to: "dcrack-burn-in-acceptance-defect-rate",
     relation: "extends",
-    reason: "인수 원장의 시험 행이 실제로 얼마나 많은 노드를 걸러 내는지 공개 실측 비율로 크기를 붙입니다.",
+    reason: "인수 원장의 시험 행이 실제로 얼마나 많은 노드를 걸러 내는지 공개 실측 비율로 크기를 붙인다.",
   },
   {
     from: "fat-sat-operational-handover",
     to: "dcrack-burn-in-acceptance-defect-rate",
     relation: "prerequisite",
-    reason: "공장 시험을 통과해도 현장 시험에서 다시 걸러지는 이유를 이해하려면 FAT와 SAT의 경계가 먼저 필요합니다.",
+    reason: "공장 시험을 통과해도 현장 시험에서 다시 걸러지는 이유를 이해하려면 FAT와 SAT의 경계가 먼저 필요하다.",
   },
   {
     from: "dcrack-rack-floor-two-person-safety",
     to: "dcrack-remote-hands-billing-increment",
     relation: "enables",
-    reason: "양 끝 이름표와 정리된 랙은 대리 작업을 받아 주게 하는 조건이라, 라벨 없는 랙은 작업 자체를 거절당할 수 있습니다.",
+    reason: "양 끝 이름표와 정리된 랙은 대리 작업을 받아 주게 하는 조건이라, 라벨 없는 랙은 작업 자체를 거절당할 수 있다.",
   },
   {
     from: "dcrack-link-count-failure-expectation",
     to: "dcrack-burn-in-acceptance-defect-rate",
     relation: "contrasts",
-    reason: "운영 중 링크 고장 기대치와 넘겨받기 전 결함 노드 비율은 분모와 시점이 달라 같은 확률로 섞어 쓰지 않습니다.",
+    reason: "운영 중 링크 고장 기대치와 넘겨받기 전 결함 노드 비율은 분모와 시점이 달라 같은 확률로 섞어 쓰지 않는다.",
   },
   {
     from: "de-energization-scope-map",
     to: "dcinc-mop-hold-point-verification",
     relation: "extends",
-    reason: "차단 범위 지도가 정한 끊을 지점을 랙 단위 칸과 예상 결과로 옮겨 작업 중에 실제로 끊겼는지 확인합니다.",
+    reason: "차단 범위 지도가 정한 끊을 지점을 랙 단위 칸과 예상 결과로 옮겨 작업 중에 실제로 끊겼는지 확인한다.",
   },
   {
     from: "dcinc-procedure-deviation-human-factor",
     to: "dcinc-mop-hold-point-verification",
     relation: "constrains",
-    reason: "사람 실수 장애의 최대 원인이 절차 미준수라는 통계가 칸마다 멈춰 확인하는 지점을 두게 만듭니다.",
+    reason: "사람 실수 장애의 최대 원인이 절차 미준수라는 통계가 칸마다 멈춰 확인하는 지점을 두게 만든다.",
   },
   {
     from: "incident-state-severity-owner",
     to: "dcinc-confirm-notify-role-split",
     relation: "extends",
-    reason: "사고를 책임자가 있는 대응 기록으로 올리는 경계를 시설 현장의 확인 담당과 신고 담당 분리로 옮깁니다.",
+    reason: "사고를 책임자가 있는 대응 기록으로 올리는 경계를 시설 현장의 확인 담당과 신고 담당 분리로 옮긴다.",
   },
   {
     from: "power-path-shared-cause",
     to: "dcinc-recovery-tooling-separation",
     relation: "extends",
-    reason: "전원 경로의 공통 원인 관점을 복구 도구에 적용해 도구와 복구 대상이 같은 건물을 나눠 갖는지 봅니다.",
+    reason: "전원 경로의 공통 원인 관점을 복구 도구에 적용해 도구와 복구 대상이 같은 건물을 나눠 갖는지 본다.",
   },
   {
     from: "dcinc-confirm-notify-role-split",
     to: "dcinc-emergency-operating-procedure",
     relation: "prerequisite",
-    reason: "비상 절차서의 첫 갈림길은 누가 현장에 가고 누가 신고하는지이므로 역할 분리가 먼저 정해져야 합니다.",
+    reason: "비상 절차서의 첫 갈림길은 누가 현장에 가고 누가 신고하는지이므로 역할 분리가 먼저 정해져야 한다.",
   },
   {
     from: "de-energization-scope-map",
     to: "dcinc-emergency-operating-procedure",
     relation: "enables",
-    reason: "화재 비상 절차가 소방에 물을 쓰라고 말하려면 어느 구역을 끊으면 어디까지 꺼지는지 지도가 있어야 합니다.",
+    reason: "화재 비상 절차가 소방에 물을 쓰라고 말하려면 어느 구역을 끊으면 어디까지 꺼지는지 지도가 있어야 한다.",
   },
   {
     from: "backup-copy-failure-domain",
     to: "dcinc-provisioned-vs-exercised-dr",
     relation: "extends",
-    reason: "백업 사본의 장애 영역 분리에 더해, 다른 곳의 대기 시스템이 실제로 넘겨 본 상태인지까지 확인합니다.",
+    reason: "백업 사본의 장애 영역 분리에 더해, 다른 곳의 대기 시스템이 실제로 넘겨 본 상태인지까지 확인한다.",
   },
   {
     from: "dcinc-recovery-tooling-separation",
     to: "dcinc-provisioned-vs-exercised-dr",
     relation: "prerequisite",
-    reason: "대기 시스템을 깨우는 도구가 다른 곳에 있어야 재해복구 절체를 실제로 시험하고 쓸 수 있습니다.",
+    reason: "대기 시스템을 깨우는 도구가 다른 곳에 있어야 재해복구 절체를 실제로 시험하고 쓸 수 있다.",
   },
   {
     from: "power-path-shared-cause",
     to: "dcinc-battery-room-compartment-rule",
     relation: "constrains",
-    reason: "같은 방의 배터리 불이 UPS 두 대를 함께 멈춘 공통 원인이 배터리실을 격실로 나누고 이격하는 규정을 만듭니다.",
+    reason: "같은 방의 배터리 불이 UPS 두 대를 함께 멈춘 공통 원인이 배터리실을 격실로 나누고 이격하는 규정을 만든다.",
   },
   {
     from: "dcinc-qualified-shift-coverage",
     to: "dcinc-confirm-notify-role-split",
     relation: "enables",
-    reason: "교대마다 자격자가 둘 이상 있어야 한 명이 현장에 내려가는 동안 다른 한 명이 신고를 맡을 수 있습니다.",
+    reason: "교대마다 자격자가 둘 이상 있어야 한 명이 현장에 내려가는 동안 다른 한 명이 신고를 맡을 수 있다.",
   },
   {
     from: "cicd-flaky-multiplication",
@@ -98854,19 +98854,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dc-build-six-gates",
     to: "dc-slowest-gate-schedule",
     relation: "prerequisite",
-    reason: "문이 여섯이고 열쇠를 쥔 쪽이 다르다는 정리가 있어야 가동 시점을 가장 늦은 문 하나로 읽을 수 있습니다.",
+    reason: "문이 여섯이고 열쇠를 쥔 쪽이 다르다는 정리가 있어야 가동 시점을 가장 늦은 문 하나로 읽을 수 있다.",
   },
   {
     from: "dc-build-six-gates",
     to: "dc-rack-assumption-overflow",
     relation: "prerequisite",
-    reason: "문마다 어떤 가정이 걸려 있는지를 알아야 AI 랙이 그 가정을 어디서 넘는지 짚을 수 있습니다.",
+    reason: "문마다 어떤 가정이 걸려 있는지를 알아야 AI 랙이 그 가정을 어디서 넘는지 짚을 수 있다.",
   },
   {
     from: "dc-project-status-five-states",
     to: "dc-enactment-versus-enforcement",
     relation: "extends",
-    reason: "사업의 상태를 날짜와 함께 읽는 습관을 법과 제도에 넓혀 공포·시행 날짜를 따로 적습니다.",
+    reason: "사업의 상태를 날짜와 함께 읽는 습관을 법과 제도에 넓혀 공포·시행 날짜를 따로 적는다.",
   },
   {
     from: "rack-floor-load-check",
@@ -98878,34 +98878,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dc-rack-assumption-overflow",
     to: "dc-slowest-gate-schedule",
     relation: "contrasts",
-    reason: "랙이 건물 가정을 넘는 문제는 사업자가 설계로 풀 수 있지만 전기를 받는 일정은 건물 밖에서 정해져 풀 수 있는 쪽이 다릅니다.",
+    reason: "랙이 건물 가정을 넘는 문제는 사업자가 설계로 풀 수 있지만 전기를 받는 일정은 건물 밖에서 정해져, 풀 수 있는 쪽이 다르다.",
   },
   { from: "rack-floor-load-check", to: "dcfloor-tributary-area-pressure", relation: "extends", reason: "발자국으로 나눈 면하중에 통로 절반씩을 더한 분담 면적을 도입해 방 평균인 설계 활하중과 견줄 수 있게 넓힌다." },
-  { from: "dcfloor-design-live-load", to: "dcfloor-tributary-area-pressure", relation: "constrains", reason: "설계 활하중이 방 바닥의 평균 허용치라서 비교 대상인 면하중도 분담 면적으로 나눈 평균이어야 합니다." },
-  { from: "dcfloor-tributary-area-pressure", to: "dcfloor-area-per-rack-inverse", relation: "prerequisite", reason: "랙 무게의 힘과 분담 면적의 관계를 알아야 허용치에서 거꾸로 랙당 면적을 구할 수 있습니다." },
+  { from: "dcfloor-design-live-load", to: "dcfloor-tributary-area-pressure", relation: "constrains", reason: "설계 활하중이 방 바닥의 평균 허용치라서 비교 대상인 면하중도 분담 면적으로 나눈 평균이어야 한다." },
+  { from: "dcfloor-tributary-area-pressure", to: "dcfloor-area-per-rack-inverse", relation: "prerequisite", reason: "랙 무게의 힘과 분담 면적의 관계를 알아야 허용치에서 거꾸로 랙당 면적을 구할 수 있다." },
   { from: "point-load-mitigation", to: "dcfloor-raised-floor-load-path", relation: "extends", reason: "점하중을 분산판이나 배치로 다루는 방법에서 이중마루 패널과 받침대를 거쳐 슬래브로 내려가는 경로까지 따라간다." },
-  { from: "dcfloor-raised-floor-load-path", to: "dcfloor-off-rack-loads", relation: "extends", reason: "랙 한 대의 점하중 경로를 본 뒤 같은 바닥과 천장에 더해지는 랙 밖의 하중으로 넓혀 건물 전체를 봅니다." },
-  { from: "dcfloor-off-rack-loads", to: "dcfloor-ceiling-height-stack", relation: "constrains", reason: "배관과 버스웨이가 지나갈 자리가 랙 위로 쌓이는 높이를 정해 층고를 올리게 만듭니다." },
-  { from: "dcfloor-area-per-rack-inverse", to: "dcfloor-design-live-load", relation: "evaluates", reason: "역산한 랙당 면적이 허용 활하중 값에 따라 몇 배로 갈리는지로 활하중 값이 가진 밀도 제약을 평가합니다." },
+  { from: "dcfloor-raised-floor-load-path", to: "dcfloor-off-rack-loads", relation: "extends", reason: "랙 한 대의 점하중 경로를 본 뒤 같은 바닥과 천장에 더해지는 랙 밖의 하중으로 넓혀 건물 전체를 본다." },
+  { from: "dcfloor-off-rack-loads", to: "dcfloor-ceiling-height-stack", relation: "constrains", reason: "배관과 버스웨이가 지나갈 자리가 랙 위로 쌓이는 높이를 정해 층고를 올리게 만든다." },
+  { from: "dcfloor-area-per-rack-inverse", to: "dcfloor-design-live-load", relation: "evaluates", reason: "역산한 랙당 면적이 허용 활하중 값에 따라 몇 배로 갈리는지로 활하중 값이 가진 밀도 제약을 평가한다." },
   { from: "card-cooling-type-boundary", to: "dcliq-method-building-demand", relation: "extends", reason: "카드가 어디로 열을 버리느냐의 구분을 건물 쪽에서 받는 요구(배관, 간격, 두 물길, 바닥)로 넓혀 방식을 견준다." },
-  { from: "dcliq-flow-air-vs-water", to: "dcliq-two-loop-boundary", relation: "prerequisite", reason: "물이 같은 열을 훨씬 적은 부피로 나른다는 계산을 알아야 왜 배관이 전산실 안으로 들어오고 물길이 둘로 나뉘는지 이해됩니다." },
-  { from: "dcliq-two-loop-boundary", to: "dcliq-residual-air-share", relation: "prerequisite", reason: "열이 물길 둘을 지난다는 그림을 본 뒤에야 그 물길을 타지 않고 공기로 남는 몫을 따로 셀 수 있습니다." },
-  { from: "dcliq-method-building-demand", to: "dcliq-retrofit-blockers", relation: "prerequisite", reason: "방식마다 건물에 요구하는 것을 알아야 기존 건물에서 어느 요구가 막히는지 짚을 수 있습니다." },
-  { from: "dcliq-two-loop-boundary", to: "dcliq-loop-responsibility-boundary", relation: "enables", reason: "물길이 CDU에서 둘로 갈린다는 구조가 접속점에서 책임을 나누는 계약의 자리를 만듭니다." },
-  { from: "dccool-tcs-coolant-quality", to: "dcliq-loop-responsibility-boundary", relation: "constrains", reason: "2차 수질과 필터 관리가 랙을 들이는 쪽의 책임이라는 점이 접속점 목록에서 누가 무엇을 약속하는지를 정합니다." },
-  { from: "dcliq-retrofit-blockers", to: "dcliq-loop-responsibility-boundary", relation: "extends", reason: "약정이 물을 막는 문제는 책임 경계를 숫자로 적어 합의하는 일로 이어집니다." },
-  { from: "grid-threshold-in-decree", to: "grid-assessment-paper-trail", relation: "prerequisite", reason: "어느 규모부터 서류 다섯 장을 내야 하는지가 먼저 정해져야 순서를 따라갈 수 있습니다." },
-  { from: "grid-assessment-paper-trail", to: "grid-assessment-backward-calendar", relation: "prerequisite", reason: "서류마다 붙은 기한을 알아야 사용 예정일에서 거꾸로 이어 붙일 수 있습니다." },
-  { from: "grid-assessment-paper-trail", to: "grid-assessment-load-rate-knockout", relation: "extends", reason: "심의가 점수 말고도 변전소 부하율을 본다는 사실이 서류 순서의 갈림길을 설명합니다." },
-  { from: "grid-assessment-load-rate-knockout", to: "grid-notice-nontransferable-one-year", relation: "extends", reason: "탈락선을 넘어 받은 통보서가 곧 한정된 변전소 여유의 증서라서 양도 금지와 1년 유효가 붙습니다." },
-  { from: "grid-supply-refusal-grounds", to: "grid-assessment-load-rate-knockout", relation: "contrasts", reason: "공급 거부 조항은 한전의 거절 근거이고 평가의 부하율 탈락은 사전 심사의 판정이라 같은 문제를 두 번 거르는 서로 다른 장치입니다." },
-  { from: "grid-pass-rate-denominator", to: "grid-assessment-load-rate-knockout", relation: "evaluates", reason: "통과율 숫자를 읽을 때 탈락 조건과 신청 규모가 분모와 분자에 어떻게 들어갔는지 따집니다." },
-  { from: "dc-mw-three-numbers", to: "dc-power-confirmed-vs-pending", relation: "prerequisite", reason: "어느 MW인지 가른 뒤에야 그 MW가 계약된 값인지 신청 중인 값인지 되물을 수 있습니다." },
-  { from: "dc-mw-three-numbers", to: "dc-rack-kw-average-vs-limit", relation: "prerequisite", reason: "IT 부하를 랙 한 대의 kW로 나누는 계산이 랙당 kW 문구의 해석으로 이어집니다." },
-  { from: "dc-rack-kw-average-vs-limit", to: "dc-floor-allowance-area-per-rack", relation: "extends", reason: "랙 한 대에 줄 전력이 정해지면 그 랙을 놓을 바닥 면적이 같은 방식으로 깎입니다." },
-  { from: "dc-floor-allowance-area-per-rack", to: "dc-liquid-contract-boundary", relation: "extends", reason: "랙 밀도를 올리는 두 제약 가운데 바닥 다음으로 수냉과 그 계약 조건이 나옵니다." },
-  { from: "dc-tier-certified-vs-claimed", to: "dc-due-diligence-written-answers", relation: "extends", reason: "등급 판정도 문서로 받는 질문 가운데 하나로 점검표에 들어갑니다." },
-  { from: "dc-liquid-contract-boundary", to: "dc-due-diligence-written-answers", relation: "extends", reason: "책임 경계는 소개서가 아니라 계약서 별첨에 있어서 문서로 받는 질문이 됩니다." },
+  { from: "dcliq-flow-air-vs-water", to: "dcliq-two-loop-boundary", relation: "prerequisite", reason: "물이 같은 열을 훨씬 적은 부피로 나른다는 계산을 알아야 왜 배관이 전산실 안으로 들어오고 물길이 둘로 나뉘는지 이해된다." },
+  { from: "dcliq-two-loop-boundary", to: "dcliq-residual-air-share", relation: "prerequisite", reason: "열이 물길 둘을 지난다는 그림을 본 뒤에야 그 물길을 타지 않고 공기로 남는 몫을 따로 셀 수 있다." },
+  { from: "dcliq-method-building-demand", to: "dcliq-retrofit-blockers", relation: "prerequisite", reason: "방식마다 건물에 요구하는 것을 알아야 기존 건물에서 어느 요구가 막히는지 짚을 수 있다." },
+  { from: "dcliq-two-loop-boundary", to: "dcliq-loop-responsibility-boundary", relation: "enables", reason: "물길이 CDU에서 둘로 갈린다는 구조가 접속점에서 책임을 나누는 계약의 자리를 만든다." },
+  { from: "dccool-tcs-coolant-quality", to: "dcliq-loop-responsibility-boundary", relation: "constrains", reason: "2차 수질과 필터 관리가 랙을 들이는 쪽의 책임이라는 점이 접속점 목록에서 누가 무엇을 약속하는지를 정한다." },
+  { from: "dcliq-retrofit-blockers", to: "dcliq-loop-responsibility-boundary", relation: "extends", reason: "약정이 물을 막는 문제는 책임 경계를 숫자로 적어 합의하는 일로 이어진다." },
+  { from: "grid-threshold-in-decree", to: "grid-assessment-paper-trail", relation: "prerequisite", reason: "어느 규모부터 서류 다섯 장을 내야 하는지가 먼저 정해져야 순서를 따라갈 수 있다." },
+  { from: "grid-assessment-paper-trail", to: "grid-assessment-backward-calendar", relation: "prerequisite", reason: "서류마다 붙은 기한을 알아야 사용 예정일에서 거꾸로 이어 붙일 수 있다." },
+  { from: "grid-assessment-paper-trail", to: "grid-assessment-load-rate-knockout", relation: "extends", reason: "심의가 점수 말고도 변전소 부하율을 본다는 사실이 서류 순서의 갈림길을 설명한다." },
+  { from: "grid-assessment-load-rate-knockout", to: "grid-notice-nontransferable-one-year", relation: "extends", reason: "탈락선을 넘어 받은 통보서가 곧 한정된 변전소 여유의 증서라서 양도 금지와 1년 유효가 붙는다." },
+  { from: "grid-supply-refusal-grounds", to: "grid-assessment-load-rate-knockout", relation: "contrasts", reason: "공급 거부 조항은 한전의 거절 근거이고 평가의 부하율 탈락은 사전 심사의 판정이라 같은 문제를 두 번 거르는 서로 다른 장치다." },
+  { from: "grid-pass-rate-denominator", to: "grid-assessment-load-rate-knockout", relation: "evaluates", reason: "통과율 숫자를 읽을 때 탈락 조건과 신청 규모가 분모와 분자에 어떻게 들어갔는지 따진다." },
+  { from: "dc-mw-three-numbers", to: "dc-power-confirmed-vs-pending", relation: "prerequisite", reason: "어느 MW인지 가른 뒤에야 그 MW가 계약된 값인지 신청 중인 값인지 되물을 수 있다." },
+  { from: "dc-mw-three-numbers", to: "dc-rack-kw-average-vs-limit", relation: "prerequisite", reason: "IT 부하를 랙 한 대의 kW로 나누는 계산이 랙당 kW 문구의 해석으로 이어진다." },
+  { from: "dc-rack-kw-average-vs-limit", to: "dc-floor-allowance-area-per-rack", relation: "extends", reason: "랙 한 대에 줄 전력이 정해지면 그 랙을 놓을 바닥 면적이 같은 방식으로 깎인다." },
+  { from: "dc-floor-allowance-area-per-rack", to: "dc-liquid-contract-boundary", relation: "extends", reason: "랙 밀도를 올리는 두 제약 가운데 바닥 다음으로 수냉과 그 계약 조건이 나온다." },
+  { from: "dc-tier-certified-vs-claimed", to: "dc-due-diligence-written-answers", relation: "extends", reason: "등급 판정도 문서로 받는 질문 가운데 하나로 점검표에 들어간다." },
+  { from: "dc-liquid-contract-boundary", to: "dc-due-diligence-written-answers", relation: "extends", reason: "책임 경계는 소개서가 아니라 계약서 별첨에 있어서 문서로 받는 질문이 된다." },
   { from: "dceq-slot-decides-spec", to: "dceq-datasheet-six-lines", relation: "prerequisite", reason: "어느 자리의 장비인지 정해져야 여섯 줄 가운데 어느 값이 얕고 깊은 쪽인지 읽힙니다." },
   { from: "microburst-drop-under-low-average", to: "dceq-datasheet-six-lines", relation: "enables", reason: "순간 폭주가 평균에 가려진다는 원리가 버퍼 크기 줄을 자리별로 달리 읽게 하는 바탕입니다." },
   { from: "dceq-datasheet-six-lines", to: "dceq-merchant-silicon-same-chip-price-gap", relation: "prerequisite", reason: "처리 용량 줄이 칩 세대를 알려 주므로 같은 칩 판정에 앞서 여섯 줄을 읽습니다." },
@@ -99216,38 +99216,38 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "matrix-orthogonalized-update", to: "muon-parameter-split", relation: "constrains", reason: "직교화는 행렬 모양의 가중치에만 뜻이 있어서 나머지 파라미터를 어느 옵티마이저에 맡길지 나눠야 합니다." },
   { from: "muon-optimizer-baseline-tuning-gap", to: "muon-pretrain-finetune-reversal", relation: "contrasts", reason: "튜닝 조건에 따라 이득이 줄어드는 논쟁과 사전학습 규모에 따라 미세조정에서 뒤집히는 반론이 같은 쟁점의 두 면입니다." },
   { from: "muon-pretrain-finetune-reversal", to: "muon-moe-loss-spike", relation: "contrasts", reason: "미세조정 쪽 반론과 전문가 혼합 모델의 손실 급등이라는 구조 쪽 반론을 나란히 놓고 읽습니다." },
-  { from: "dc-slowest-gate-schedule", to: "dcsite-site-screening-order", relation: "prerequisite", reason: "전기가 가장 느린 문이라는 일정 감각이 있어야 터를 고를 때 전기를 맨 앞에 두는 순서가 납득됩니다." },
-  { from: "dcsite-site-screening-order", to: "dcsite-redundancy-installed-capacity", relation: "prerequisite", reason: "목표 등급이 입지 검토의 마지막 항목이라는 순서를 본 뒤에야 그 등급이 설비 대수와 땅의 넓이를 어떻게 정하는지 셀 수 있습니다." },
-  { from: "dcsite-redundancy-installed-capacity", to: "dcsite-tier-rating-frameworks", relation: "prerequisite", reason: "이중화 구성이 설비를 몇 배 늘리는지를 알아야 등급 이름이 가르는 차이를 구성의 말로 읽을 수 있습니다." },
-  { from: "utility-intake-circuit-diversity", to: "dcsite-telecom-path-independence", relation: "extends", reason: "전기를 서로 다른 변전소의 두 회선으로 받는 원리를 건물 밖 통신 관로와 맨홀과 인입실로 넓힌 것이 통신 경로의 독립입니다." },
-  { from: "dcsite-telecom-path-independence", to: "dcsite-mmr-carrier-neutral", relation: "prerequisite", reason: "회선이 건물까지 따로 들어와야 MMR이 그 회선들을 한 방에서 만나게 하는 의미가 생깁니다." },
-  { from: "dcsite-mmr-carrier-neutral", to: "dcsite-landing-station-concentration", relation: "extends", reason: "MMR이 건물 안 회선의 만남이라면 육양국 집중은 그 회선이 바다 건너까지 닿는 길의 끝이 한쪽에 몰려 있다는 건물 밖의 한계입니다." },
-  { from: "dcwater-evaporative-heat-rejection", to: "dcwater-cycles-blowdown-makeup", relation: "prerequisite", reason: "증발이 열에 비례해 물을 가져간다는 계산을 알아야 왜 진해진 물을 더 버려야 하고 보충수가 증발보다 많은지 이해됩니다." },
-  { from: "dcwater-cycles-blowdown-makeup", to: "dcwater-wue-reading", relation: "prerequisite", reason: "보충수 계산이 있어야 WUE 분자의 값이 어디서 나오고 열을 전부 증발로 버리면 약 2L/kWh가 되는지 셀 수 있습니다." },
-  { from: "dcliq-two-loop-boundary", to: "dcwater-final-stage-decides", relation: "prerequisite", reason: "서버 쪽 2차 루프와 건물 쪽 1차 루프가 CDU에서 갈린다는 그림을 알아야 물이 사라지는 곳이 마지막 장치 하나임을 짚을 수 있습니다." },
-  { from: "dcwater-evaporative-heat-rejection", to: "dcwater-final-stage-decides", relation: "extends", reason: "열 1MW당 증발량을 알면 마지막 장치가 냉각탑일 때와 건식일 때의 물 사용 차이를 숫자로 비교할 수 있습니다." },
-  { from: "dccool-free-cooling-hours-by-supply-temp", to: "dcwater-final-stage-decides", relation: "constrains", reason: "공급 온도가 높을수록 외기만으로 식힐 수 있는 시간이 늘어난다는 운영 글의 계산이 증발식을 뺄 수 있는 근거가 됩니다." },
-  { from: "dcwater-final-stage-decides", to: "dcwater-dry-cooling-tradeoff", relation: "enables", reason: "마지막 장치를 건식으로 바꾸는 선택이 가능해야 그 선택이 전력과 더운 날에 치르는 값을 따질 수 있습니다." },
-  { from: "dcwater-wue-reading", to: "dcwater-dry-cooling-tradeoff", relation: "constrains", reason: "WUE가 가리는 간접 물 사용과 지역 사정은 물을 아끼는 설계가 정말 이득인지 판정하는 한계가 됩니다." },
-  { from: "dchv-density-by-source", to: "dchv-current-vs-voltage", relation: "prerequisite", reason: "랙 전력이 얼마나 커지는지의 출처별 숫자를 알아야 왜 같은 전력을 전압별 전류로 따져야 하는지 이해됩니다." },
-  { from: "dchv-current-vs-voltage", to: "dchv-54v-limit-claims", relation: "prerequisite", reason: "전압과 전류와 발열의 관계를 알아야 엔비디아가 말하는 54V 한계가 무엇을 뜻하는지 평가할 수 있습니다." },
-  { from: "dchv-54v-limit-claims", to: "dchv-sidecar-disaggregation", relation: "enables", reason: "선반이 랙 높이를 차지한다는 한계 주장이 변환 부품을 옆 랙으로 빼는 구성의 동기가 됩니다." },
-  { from: "dcbill-gpu-power-swing-smoothing", to: "dchv-rack-power-smoothing", relation: "extends", reason: "계통과 발전기 쪽의 평활 방법에서 랙 안 커패시터와 번 모드로 한 단계 안쪽의 완충을 보탭니다." },
-  { from: "dchv-sidecar-disaggregation", to: "dchv-claim-condition-check", relation: "prerequisite", reason: "세 공급자가 서로 다른 전압과 수치를 말하는 것을 본 뒤에야 주장마다 비교 조건을 확인하는 읽기가 필요해집니다." },
-  { from: "dchv-current-vs-voltage", to: "dchv-claim-condition-check", relation: "extends", reason: "단순 모델로 구한 256분의 1과 공급자의 45%가 같지 않은 까닭을 조건의 차이로 풉니다." },
-  { from: "utility-intake-circuit-diversity", to: "dchv-density-by-source", relation: "constrains", reason: "건물이 받는 전기의 이중화가 랙 한 대에 몰리는 전력의 크기를 감당해야 한다는 요구로 이어집니다." },
-  { from: "start-report-formal-review", to: "permit-restriction-authority", relation: "extends", reason: "신고가 형식 심사에 가깝다면 시가 쓸 다른 권한이 있는지가 다음 질문이고, 제18조가 그 권한의 주체를 시·도지사까지로 좁힙니다." },
-  { from: "permit-restriction-authority", to: "small-site-below-10mw", relation: "constrains", reason: "시·군·구청장이 허가를 제한할 수 없고 10MW 아래라 평가도 없으므로 소형 센터의 갈등이 착공신고와 소송 단계로 몰립니다." },
-  { from: "emf-unit-and-reference-ratio", to: "emf-two-yardsticks", relation: "prerequisite", reason: "단위를 맞추고 기준 대비 비율을 구해야 같은 값이 두 잣대에서 다르게 읽히는 모습을 비교할 수 있습니다." },
-  { from: "emf-two-yardsticks", to: "measurement-point-disclosure", relation: "extends", reason: "두 잣대의 어느 쪽이 맞는지 가리려면 값이 어디서 잰 것인지가 먼저 공개되어야 합니다." },
-  { from: "small-site-below-10mw", to: "applicant-share-vs-supply-ratio", relation: "contrasts", reason: "심사를 받는 대형 신청의 지방 쏠림을 보는 눈금과, 심사 밖에 놓인 소형 센터의 갈등은 다른 분모의 이야기입니다." },
-  { from: "dcbill-effective-unit-price", to: "tariff-increase-cumulative-by-voltage", relation: "prerequisite", reason: "세금까지 넣은 실효 단가를 알아야 단가 인상분이 연 전기료의 얼마인지 같은 기준으로 비교할 수 있습니다." },
-  { from: "tariff-increase-cumulative-by-voltage", to: "regional-tariff-three-part-cut", relation: "evaluates", reason: "지역요금제의 최대 인하를 센터의 연간 금액으로 환산하면 두 해 반 사이 늘어난 몫의 약 23%라는 비교가 나옵니다." },
-  { from: "dcbill-two-part-tariff", to: "direct-ppa-hourly-mismatch", relation: "prerequisite", reason: "전력량요금과 기본요금이 나뉜 구조를 알아야 태양광 직접 PPA가 kWh 몫만 바꾸고 기본요금의 피크는 남긴다는 점이 읽힙니다." },
-  { from: "direct-ppa-hourly-mismatch", to: "direct-purchase-30000kva-threshold", relation: "contrasts", reason: "재생에너지 직접 PPA가 시간표에 막힐 때 도매 시장에서 직접 사는 길이 따로 있고, 그 길은 규모 문턱으로 갈립니다." },
-  { from: "direct-purchase-30000kva-threshold", to: "self-generation-own-use-sale-line", relation: "contrasts", reason: "시장에서 사는 길과 자기 부지에서 만드는 길은 규제가 막는 방향이 다릅니다." },
-  { from: "self-generation-own-use-sale-line", to: "special-zone-direct-trade", relation: "extends", reason: "자가용·구역전기의 한계에서 막힌 직접 판매를 분산특구 제43조가 지역과 규모를 정해 열어 줍니다." },
-  { from: "special-zone-direct-trade", to: "supply-plan-first-stage-reflection", relation: "constrains", reason: "특구와 직접 거래가 국소 해법이어서 센터 수요의 대부분은 결국 전기본 수요 전망과 송변전 계획에 의존합니다." },
+  { from: "dc-slowest-gate-schedule", to: "dcsite-site-screening-order", relation: "prerequisite", reason: "전기가 가장 느린 문이라는 일정 감각이 있어야 터를 고를 때 전기를 맨 앞에 두는 순서가 납득된다." },
+  { from: "dcsite-site-screening-order", to: "dcsite-redundancy-installed-capacity", relation: "prerequisite", reason: "목표 등급이 입지 검토의 마지막 항목이라는 순서를 본 뒤에야, 그 등급이 설비 대수와 땅의 넓이를 어떻게 정하는지 셀 수 있다." },
+  { from: "dcsite-redundancy-installed-capacity", to: "dcsite-tier-rating-frameworks", relation: "prerequisite", reason: "이중화 구성이 설비를 몇 배 늘리는지를 알아야 등급 이름이 가르는 차이를 구성의 말로 읽을 수 있다." },
+  { from: "utility-intake-circuit-diversity", to: "dcsite-telecom-path-independence", relation: "extends", reason: "전기를 서로 다른 변전소의 두 회선으로 받는 원리를 건물 밖 통신 관로와 맨홀과 인입실로 넓힌 것이 통신 경로의 독립이다." },
+  { from: "dcsite-telecom-path-independence", to: "dcsite-mmr-carrier-neutral", relation: "prerequisite", reason: "회선이 건물까지 따로 들어와야 MMR이 그 회선들을 한 방에서 만나게 하는 의미가 생긴다." },
+  { from: "dcsite-mmr-carrier-neutral", to: "dcsite-landing-station-concentration", relation: "extends", reason: "MMR이 건물 안 회선의 만남이라면, 육양국 집중은 그 회선이 바다 건너까지 닿는 길의 끝이 한쪽에 몰려 있다는 건물 밖의 한계다." },
+  { from: "dcwater-evaporative-heat-rejection", to: "dcwater-cycles-blowdown-makeup", relation: "prerequisite", reason: "증발이 열에 비례해 물을 가져간다는 계산을 알아야 왜 진해진 물을 더 버려야 하고 보충수가 증발보다 많은지 이해된다." },
+  { from: "dcwater-cycles-blowdown-makeup", to: "dcwater-wue-reading", relation: "prerequisite", reason: "보충수 계산이 있어야 WUE 분자의 값이 어디서 나오고 열을 전부 증발로 버리면 약 2L/kWh가 되는지 셀 수 있다." },
+  { from: "dcliq-two-loop-boundary", to: "dcwater-final-stage-decides", relation: "prerequisite", reason: "서버 쪽 2차 루프와 건물 쪽 1차 루프가 CDU에서 갈린다는 그림을 알아야 물이 사라지는 곳이 마지막 장치 하나임을 짚을 수 있다." },
+  { from: "dcwater-evaporative-heat-rejection", to: "dcwater-final-stage-decides", relation: "extends", reason: "열 1MW당 증발량을 알면 마지막 장치가 냉각탑일 때와 건식일 때의 물 사용 차이를 숫자로 비교할 수 있다." },
+  { from: "dccool-free-cooling-hours-by-supply-temp", to: "dcwater-final-stage-decides", relation: "constrains", reason: "공급 온도가 높을수록 외기만으로 식힐 수 있는 시간이 늘어난다는 운영 글의 계산이 증발식을 뺄 수 있는 근거가 된다." },
+  { from: "dcwater-final-stage-decides", to: "dcwater-dry-cooling-tradeoff", relation: "enables", reason: "마지막 장치를 건식으로 바꾸는 선택이 가능해야 그 선택이 전력과 더운 날에 치르는 값을 따질 수 있다." },
+  { from: "dcwater-wue-reading", to: "dcwater-dry-cooling-tradeoff", relation: "constrains", reason: "WUE가 가리는 간접 물 사용과 지역 사정은 물을 아끼는 설계가 정말 이득인지 판정하는 한계가 된다." },
+  { from: "dchv-density-by-source", to: "dchv-current-vs-voltage", relation: "prerequisite", reason: "랙 전력이 얼마나 커지는지의 출처별 숫자를 알아야 왜 같은 전력을 전압별 전류로 따져야 하는지 이해된다." },
+  { from: "dchv-current-vs-voltage", to: "dchv-54v-limit-claims", relation: "prerequisite", reason: "전압과 전류와 발열의 관계를 알아야 엔비디아가 말하는 54V 한계가 무엇을 뜻하는지 평가할 수 있다." },
+  { from: "dchv-54v-limit-claims", to: "dchv-sidecar-disaggregation", relation: "enables", reason: "선반이 랙 높이를 차지한다는 한계 주장이 변환 부품을 옆 랙으로 빼는 구성의 동기가 된다." },
+  { from: "dcbill-gpu-power-swing-smoothing", to: "dchv-rack-power-smoothing", relation: "extends", reason: "계통과 발전기 쪽의 평활 방법에서 랙 안 커패시터와 번 모드로 한 단계 안쪽의 완충을 보탠다." },
+  { from: "dchv-sidecar-disaggregation", to: "dchv-claim-condition-check", relation: "prerequisite", reason: "세 공급자가 서로 다른 전압과 수치를 말하는 것을 본 뒤에야 주장마다 비교 조건을 확인하는 읽기가 필요해진다." },
+  { from: "dchv-current-vs-voltage", to: "dchv-claim-condition-check", relation: "extends", reason: "단순 모델로 구한 256분의 1과 공급자의 45%가 같지 않은 까닭을 조건의 차이로 푼다." },
+  { from: "utility-intake-circuit-diversity", to: "dchv-density-by-source", relation: "constrains", reason: "건물이 받는 전기의 이중화가 랙 한 대에 몰리는 전력의 크기를 감당해야 한다는 요구로 이어진다." },
+  { from: "start-report-formal-review", to: "permit-restriction-authority", relation: "extends", reason: "신고가 형식 심사에 가깝다면 시가 쓸 다른 권한이 있느냐가 다음 질문인데, 제18조가 그 권한의 주체를 시·도지사까지로 좁힌다." },
+  { from: "permit-restriction-authority", to: "small-site-below-10mw", relation: "constrains", reason: "시·군·구청장은 허가를 제한할 수 없고 10MW 아래라 평가도 없으므로, 소형 센터의 갈등은 착공신고와 소송 단계로 몰린다." },
+  { from: "emf-unit-and-reference-ratio", to: "emf-two-yardsticks", relation: "prerequisite", reason: "단위를 맞추고 기준 대비 비율을 구해야 같은 값이 두 잣대에서 다르게 읽히는 모습을 비교할 수 있다." },
+  { from: "emf-two-yardsticks", to: "measurement-point-disclosure", relation: "extends", reason: "두 잣대 가운데 어느 쪽이 맞는지 가리려면 값을 어디서 쟀는지부터 공개되어야 한다." },
+  { from: "small-site-below-10mw", to: "applicant-share-vs-supply-ratio", relation: "contrasts", reason: "심사를 받는 대형 신청의 지방 쏠림을 보는 눈금과, 심사 밖에 놓인 소형 센터의 갈등은 분모가 다른 이야기다." },
+  { from: "dcbill-effective-unit-price", to: "tariff-increase-cumulative-by-voltage", relation: "prerequisite", reason: "세금까지 넣은 실효 단가를 알아야 단가 인상분이 연 전기료의 얼마인지 같은 기준으로 비교할 수 있다." },
+  { from: "tariff-increase-cumulative-by-voltage", to: "regional-tariff-three-part-cut", relation: "evaluates", reason: "지역요금제의 최대 인하를 센터의 연간 금액으로 환산하면 두 해 반 사이 늘어난 몫의 약 23%라는 비교가 나온다." },
+  { from: "dcbill-two-part-tariff", to: "direct-ppa-hourly-mismatch", relation: "prerequisite", reason: "전력량요금과 기본요금이 나뉜 구조를 알아야 태양광 직접 PPA가 kWh 몫만 바꾸고 기본요금의 피크는 남긴다는 점이 읽힌다." },
+  { from: "direct-ppa-hourly-mismatch", to: "direct-purchase-30000kva-threshold", relation: "contrasts", reason: "재생에너지 직접 PPA가 시간표에 막힐 때는 도매 시장에서 직접 사는 길이 따로 있고, 그 길은 규모 문턱으로 갈린다." },
+  { from: "direct-purchase-30000kva-threshold", to: "self-generation-own-use-sale-line", relation: "contrasts", reason: "시장에서 사는 길과 자기 부지에서 만드는 길은 규제가 막는 방향이 다르다." },
+  { from: "self-generation-own-use-sale-line", to: "special-zone-direct-trade", relation: "extends", reason: "자가용·구역전기의 한계에서 막힌 직접 판매를 분산특구 제43조가 지역과 규모를 정해 열어 준다." },
+  { from: "special-zone-direct-trade", to: "supply-plan-first-stage-reflection", relation: "constrains", reason: "특구와 직접 거래는 국소 해법이어서 센터 수요의 대부분은 결국 전기본 수요 전망과 송변전 계획에 의존한다." },
   { from: "status-claim-source-label", to: "capacity-figure-scope-ambiguity", relation: "prerequisite", reason: "숫자의 출처를 먼저 표시해야 그 MW가 어떤 종류인지 따지는 질문이 이어집니다." },
   { from: "capacity-figure-scope-ambiguity", to: "announcement-number-drift", relation: "extends", reason: "MW의 종류가 불분명한 상태에서 서류마다 숫자가 바뀌면 같은 사업인지 읽기부터 어려워집니다." },
   { from: "announcement-number-drift", to: "ceremony-day-vs-power-status", relation: "extends", reason: "서류를 지나며 숫자가 정리된 뒤에도 행사 날짜와 전기 상태가 따로 가는지를 이어서 봅니다." },
@@ -99260,13 +99260,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "capacity-allocation-by-conditions", to: "published-grid-headroom-hub-plan", relation: "contrasts", reason: "총량을 나누는 방식과 여유를 공개해 유도하는 방식은 정부가 계통에 개입하는 정도가 다릅니다." },
   { from: "large-load-intake-gate-cost", to: "grid-rule-comparison-axes", relation: "prerequisite", reason: "네 갈래로 나눠 읽으려면 먼저 신청 문턱의 모양을 알아야 합니다." },
   { from: "published-grid-headroom-hub-plan", to: "grid-rule-comparison-axes", relation: "prerequisite", reason: "마지막 갈래인 공개 방식까지 본 뒤에 네 축으로 정리해 한국 심사와 견줍니다." },
-  { from: "dcbuild-five-stage-sequence", to: "dcbuild-long-lead-critical-path", relation: "prerequisite", reason: "칸마다 겹칠 수 있는지 없는지를 알아야 어느 칸이 전체 일정을 정하는지 달력으로 셀 수 있습니다." },
-  { from: "grid-assessment-backward-calendar", to: "dcbuild-long-lead-critical-path", relation: "extends", reason: "전기를 받는 날을 거꾸로 세던 달력을 건물 쪽 장비 납기로 넓혀 줄기를 찾습니다." },
-  { from: "dcbuild-long-lead-critical-path", to: "dcbuild-commissioning-five-levels", relation: "enables", reason: "장비가 도착해야 시운전이 시작되므로 일정의 줄기를 알고 나서야 시운전 단계의 자리가 의미를 가집니다." },
-  { from: "dcbuild-commissioning-five-levels", to: "dcbuild-factory-built-module", relation: "prerequisite", reason: "시운전 1단계를 공장에서 끝낸다는 점이 모듈이 현장 일정을 줄이는 이유라서 단계를 먼저 알아야 합니다." },
-  { from: "dcbuild-five-stage-sequence", to: "dcbuild-cost-scope-mismatch", relation: "extends", reason: "공사의 어느 칸까지가 비용에 들어가는지에 따라 보고서의 범위가 갈린다는 점으로 이어집니다." },
-  { from: "fat-sat-operational-handover", to: "dcbuild-building-vs-it-acceptance", relation: "extends", reason: "IT 쪽 공장·현장·운영 인수 구분을 건물 시운전과 맞대어 경계를 긋습니다." },
-  { from: "dcbuild-commissioning-five-levels", to: "dcbuild-building-vs-it-acceptance", relation: "prerequisite", reason: "건물 시운전의 5단계가 무엇을 증명하는지 알아야 IT 인수와 어디서 갈리는지 짚을 수 있습니다." },
+  { from: "dcbuild-five-stage-sequence", to: "dcbuild-long-lead-critical-path", relation: "prerequisite", reason: "칸마다 겹칠 수 있는지 없는지를 알아야 어느 칸이 전체 일정을 정하는지 달력으로 셀 수 있다." },
+  { from: "grid-assessment-backward-calendar", to: "dcbuild-long-lead-critical-path", relation: "extends", reason: "전기를 받는 날을 거꾸로 세던 달력을 건물 쪽 장비 납기로 넓혀 줄기를 찾는다." },
+  { from: "dcbuild-long-lead-critical-path", to: "dcbuild-commissioning-five-levels", relation: "enables", reason: "장비가 도착해야 시운전이 시작되므로 일정의 줄기를 알고 나서야 시운전 단계의 자리가 의미를 가진다." },
+  { from: "dcbuild-commissioning-five-levels", to: "dcbuild-factory-built-module", relation: "prerequisite", reason: "시운전 1단계를 공장에서 끝낸다는 점이 모듈이 현장 일정을 줄이는 이유라, 단계를 먼저 알아야 한다." },
+  { from: "dcbuild-five-stage-sequence", to: "dcbuild-cost-scope-mismatch", relation: "extends", reason: "공사의 어느 칸까지가 비용에 들어가는지에 따라 보고서의 범위가 갈린다는 점으로 이어진다." },
+  { from: "fat-sat-operational-handover", to: "dcbuild-building-vs-it-acceptance", relation: "extends", reason: "IT 쪽 공장·현장·운영 인수 구분을 건물 시운전과 맞대어 경계를 긋는다." },
+  { from: "dcbuild-commissioning-five-levels", to: "dcbuild-building-vs-it-acceptance", relation: "prerequisite", reason: "건물 시운전의 5단계가 무엇을 증명하는지 알아야 IT 인수와 어디서 갈리는지 짚을 수 있다." },
   { from: "dceq-optics-cost-scales-with-links", to: "occ-reach-code-connector-polish", relation: "prerequisite", reason: "선 수에 비례해 광이 늘어난다는 계산을 알아야 선 하나의 거리 코드와 커넥터를 읽는 일이 값과 이어집니다." },
   { from: "occ-reach-code-connector-polish", to: "occ-link-loss-budget", relation: "prerequisite", reason: "거리 코드가 조건부 숫자임을 읽어야 허용 손실로 그 조건을 손으로 따지는 이유가 생깁니다." },
   { from: "occ-link-loss-budget", to: "occ-cable-class-by-length", relation: "enables", reason: "예산 계산으로 광을 고르는 선이 어디부터인지 알면 구리와 능동 케이블이 어디까지인지 같은 잣대로 자릅니다." },

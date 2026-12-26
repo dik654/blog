@@ -18,19 +18,19 @@ const REST = BF16_TOTAL - FFN_BF16; // 162
 
 const SCENES = [
   {
-    label: "한 layer 안에서 FFN이 대부분입니다",
+    label: "한 layer 안에서는 FFN이 대부분",
     summary: "FFN ≈ 26.2억 · " + Math.round(FFN_SHARE * 100) + "%",
-    note: "Table 3의 숫자(model dimension 16,384, head 128, KV head 8, FFN dimension 53,248)로 세면 layer마다 attention 매개변수가 약 5.7억 개, FFN이 약 26.2억 개입니다. FFN만 줄여도 전체가 크게 줄어드는 이유입니다.",
+    note: "Table 3의 숫자(model dimension 16,384, head 128, KV head 8, FFN dimension 53,248)로 세면 layer마다 attention 매개변수가 약 5.7억 개, FFN이 약 26.2억 개다. FFN만 줄여도 전체가 크게 줄어드는 것은 그래서다.",
   },
   {
-    label: "전부 BF16이면 서버 한 대를 넘습니다",
+    label: "전부 BF16이면 서버 한 대를 넘는다",
     summary: BF16_TOTAL + "GB > " + NODE + "GB",
-    note: "BF16은 매개변수 하나를 2byte로 적습니다. 전부 BF16이면 약 812GB라 H100 8장의 640GB를 172GB 넘습니다. 그래서 논문은 두 서버 16장에 나눠 올렸습니다.",
+    note: "BF16은 매개변수 하나를 2byte로 적는다. 전부 BF16이면 약 812GB라 H100 8장의 640GB를 172GB 넘어서, 논문은 두 서버 16장에 나눠 올렸다.",
   },
   {
-    label: "124층 FFN만 1byte로 둡니다",
+    label: "124층 FFN만 1byte로 둔다",
     summary: MIXED_TOTAL + "GB < " + NODE + "GB",
-    note: "FP8은 매개변수 하나를 1byte로 적습니다. 첫·마지막을 뺀 124층의 FFN만 FP8로 두면 그 몫이 절반이 되어 약 487GB입니다. 640GB 안에 들어가고 남는 약 153GB가 KV cache 자리입니다. 이 GB는 논문 값이 아니라 본문이 직접 센 값입니다.",
+    note: "FP8은 매개변수 하나를 1byte로 적는다. 첫·마지막을 뺀 124층의 FFN만 FP8로 두면 그 몫이 절반이 되어 약 487GB다. 640GB 안에 들어가고, 남는 약 153GB가 KV cache 자리다. 이 GB는 논문 값이 아니라 본문이 직접 센 값이다.",
   },
 ] as const;
 
@@ -49,9 +49,9 @@ export default function Fp8WeightFitViz() {
   return (
     <SceneShell
       eyebrow="혼합 정밀도 weight"
-      title="FFN만 1byte로 줄이면 405B weight가 서버 한 대에 들어갑니다"
-      description="위 막대는 layer 하나의 매개변수 수, 아래 막대는 126층 전체 weight의 GB입니다. 세로 점선이 H100 8장의 640GB입니다."
-      note="GB 숫자는 본문이 Llama 3 논문 Table 3로 직접 센 값이고, 650GB·162GB 구분은 812와 487의 차이에서 역산한 것입니다."
+      title="FFN만 1byte로 줄이면 405B weight가 서버 한 대에 들어간다"
+      description="위 막대는 layer 하나의 매개변수 수, 아래 막대는 126층 전체 weight의 GB다. 세로 점선이 H100 8장의 640GB다."
+      note="GB 숫자는 본문이 Llama 3 논문 Table 3로 직접 센 값이고, 650GB·162GB 구분은 812와 487의 차이에서 역산한 것이다."
       ariaLabel="405B weight를 BF16과 혼합 정밀도로 셌을 때 640GB와의 비교"
       scenes={SCENES}
       render={(active) => {
@@ -95,7 +95,7 @@ export default function Fp8WeightFitViz() {
             )}
             {active === 0 && (
               <text x={X0 + 8} y={108} fontSize={10} fill={MUTED}>
-                다음 장면에서 126층을 모두 셉니다
+                다음 장면에서 126층을 모두 센다
               </text>
             )}
             <line x1={gx(NODE)} x2={gx(NODE)} y1={86} y2={122} stroke="#0f172a" strokeWidth={1.25} strokeDasharray="3 2" />
@@ -104,10 +104,10 @@ export default function Fp8WeightFitViz() {
             </text>
             <text x={X0} y={160} fontSize={10.5} fontWeight={700} fill={active === 1 ? OVER_C : active === 2 ? FREE_C : MUTED}>
               {active === 0
-                ? "FFN이 layer의 " + Math.round(FFN_SHARE * 100) + "%를 차지합니다"
+                ? "FFN이 layer의 " + Math.round(FFN_SHARE * 100) + "%를 차지한다"
                 : active === 1
-                  ? "전부 2byte면 " + BF16_TOTAL + "GB · 640GB를 " + (BF16_TOTAL - NODE) + "GB 넘습니다"
-                  : "합 " + MIXED_TOTAL + "GB · 남는 " + (NODE - MIXED_TOTAL) + "GB가 KV cache 자리입니다"}
+                  ? "전부 2byte면 " + BF16_TOTAL + "GB · 640GB를 " + (BF16_TOTAL - NODE) + "GB 넘는다"
+                  : "합 " + MIXED_TOTAL + "GB · 남는 " + (NODE - MIXED_TOTAL) + "GB가 KV cache 자리다"}
             </text>
           </svg>
         );

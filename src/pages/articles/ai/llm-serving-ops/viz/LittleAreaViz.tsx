@@ -20,11 +20,11 @@ const DONE: ReadonlyArray<readonly [number, number]> = [
 const OPEN_START = 8;
 
 const SCENES = [
-  { label: "요청 다섯 개", summary: "관측 10초 · 완료 5건", note: "막대 하나가 요청 하나입니다. 왼쪽 끝이 들어온 시각, 오른쪽 끝이 끝난 시각이라 막대 길이가 그 요청의 체류 시간입니다." },
-  { label: "세로로 세기", summary: "초마다 in-flight 수의 합 = 16", note: "1초 칸마다 그 순간 안에 있던 요청 수를 셉니다. 열 칸을 더하면 막대들이 덮은 칸 수, 곧 request-time 면적 16(요청·초)입니다." },
-  { label: "가로로 세기", summary: "체류 시간의 합 = 16", note: "같은 면적을 이번에는 막대마다 셉니다. 4 + 2 + 5 + 1 + 4 = 16으로 세로로 센 값과 같습니다. 같은 칸을 두 방향으로 센 것이기 때문입니다." },
-  { label: "세 평균으로 나누기", summary: "1.6 = 0.5 × 3.2", note: "면적을 구간 길이 10초로 나누면 평균 in-flight L, 완료 수 5를 구간 길이로 나누면 도착률 λ, 면적을 완료 수로 나누면 평균 체류 W입니다. 같은 16에서 나왔으니 L = λW가 맞습니다." },
-  { label: "끝에 걸린 요청", summary: "세로 18 ≠ 완료 요청 가로 16", note: "구간 끝까지 끝나지 않은 요청을 빼고 체류 시간을 세면, 초별 in-flight 합에는 들어간 2칸이 가로 합에서는 빠집니다. 이런 데이터에 L = λW를 그대로 쓰면 안 되는 이유입니다." },
+  { label: "요청 다섯 개", summary: "관측 10초 · 완료 5건", note: "막대 하나가 요청 하나다. 왼쪽 끝은 들어온 시각, 오른쪽 끝은 끝난 시각이라 막대 길이가 곧 그 요청의 체류 시간이다." },
+  { label: "세로로 세기", summary: "초마다 in-flight 수의 합 = 16", note: "1초 칸마다 그 순간 안에 있던 요청을 센다. 열 칸을 더한 값은 막대들이 덮은 칸 수, 곧 request-time 면적 16(요청·초)이다." },
+  { label: "가로로 세기", summary: "체류 시간의 합 = 16", note: "이번에는 같은 면적을 막대마다 센다. 4 + 2 + 5 + 1 + 4 = 16으로 세로로 센 값과 같은데, 같은 칸을 두 방향으로 센 것이기 때문이다." },
+  { label: "세 평균으로 나누기", summary: "1.6 = 0.5 × 3.2", note: "면적 16을 구간 길이 10초로 나누면 평균 in-flight L, 완료 수 5를 구간 길이로 나누면 도착률 λ, 면적을 완료 수로 나누면 평균 체류 W다. 셋이 같은 16에서 나왔으니 L = λW가 맞는다." },
+  { label: "끝에 걸린 요청", summary: "세로 18 ≠ 완료 요청 가로 16", note: "구간 끝까지 안 끝난 요청을 빼고 체류 시간을 세면, 초별 in-flight 합에 들어간 2칸이 가로 합에서는 빠진다. 이런 데이터에 L = λW를 그대로 쓰면 안 되는 까닭이다." },
 ] as const;
 
 const BAR = "#2563eb";
@@ -47,7 +47,7 @@ function inflight(second: number, withOpen: boolean) {
 const SECONDS = Array.from({ length: WINDOW }, (_, i) => i);
 
 const MATH = [
-  "구간 10초 동안 요청 다섯 개가 들어와 모두 끝났습니다.",
+  "구간 10초 동안 요청 다섯 개가 들어와 모두 끝났다.",
   "1 + 2 + 3 + 2 + 1 + 2 + 2 + 1 + 1 + 1 = 16",
   "4 + 2 + 5 + 1 + 4 = 16",
   "L = 16 ÷ 10 = 1.6 · λ = 5 ÷ 10 = 0.5/초 · W = 16 ÷ 5 = 3.2초",
@@ -58,8 +58,8 @@ export default function LittleAreaViz() {
   return (
     <SceneShell
       eyebrow="Request-time area"
-      title="같은 면적을 시간 방향과 요청 방향으로 두 번 셉니다"
-      description="요청 다섯 개가 10초 동안 들어오고 나간 예입니다(가정). 막대들이 덮은 칸 수를 request-time 면적이라 부르고, in-flight는 그 순간 시스템 안에 머무는 요청 수입니다. 가로축 아래 숫자가 1초 칸마다의 in-flight 수입니다."
+      title="같은 면적을 시간 방향과 요청 방향으로 두 번 센다"
+      description="요청 다섯 개가 10초 동안 들어오고 나간 예다(가정). 막대들이 덮은 칸 수를 request-time 면적이라 부르고, in-flight는 그 순간 시스템 안에 머무는 요청 수다. 가로축 아래 숫자는 1초 칸마다의 in-flight 수다."
       ariaLabel="요청 막대가 덮은 면적을 초별 in-flight 합과 체류 시간 합으로 세어 L = λW를 확인하는 그림"
       scenes={SCENES}
       render={(active) => {

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { MODEL_WAKE_PICK_SHORT } from "./viz/pick.shorts";
 import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MODEL_MOVE_TOKENS_SHORT } from "./viz/migrate.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Placement() {
     <>
       <section id="migrate" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 돌던 요청을 옮길 때는 KV 대신 토큰만 보내 다시 계산한다</h2>
+        <ShortExplainer spec={MODEL_MOVE_TOKENS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             올리려는 서버가 다른 모델의 요청을 처리 중이면 자리를 내야 한다. ServerlessLLM 저자들은 돌던 요청을 다른 서버로 옮겨 자리를 만들되, KV 캐시는 보내지 않고 입력과 지금까지 생성한 토큰만 보낸다. 받는 쪽이 그 토큰으로 KV를 다시 계산하는 방식이다.
@@ -71,12 +73,12 @@ export default function Placement() {
 
       <section id="scheduler" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 어느 서버에 올릴까: 시작이 가장 빠른 곳을 어림해서 고른다</h2>
+        <ShortExplainer spec={MODEL_WAKE_PICK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             서버가 여럿이면 모델이 어느 계층에 있는지가 서버마다 다르다. 스케줄러는 서버마다 대기 시간과 로딩 시간을 어림해서 시작이 가장 빠른 곳으로 요청을 보낸다. ServerlessLLM은 로딩 시간을 대기 시간에 모델 크기 ÷ 가장 느린 계층 대역폭을 더해 구한다.
           </p>
         </div>
-        <ShortExplainer spec={MODEL_WAKE_PICK_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 세 서버 중 어디서 시작할까"
           question="같은 8B 모델 요청이 왔을 때 서버 A(CPU 메모리에 있음, 다른 모델 처리 중), B(디스크에 있음, 한가함), C(원격에서 받아야 함, 한가함) 중 어디가 가장 빠를까?"

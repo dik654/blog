@@ -17,19 +17,19 @@ const SCENES = [
     label: "Microbenchmark",
     summary: "batch 32 · seq 2k → 1.8 ms",
     inner: 3,
-    note: "가장 안쪽 칸 하나만 잽니다. Scheduler 와 network 가 경계 밖에 있으니 어느 kernel 이 병목인지 가리기는 쉽지만, 사용자가 겪는 latency 는 이 값으로 말할 수 없습니다.",
+    note: "가장 안쪽 칸 하나만 잰다. Scheduler와 network가 경계 밖에 있으니 어느 kernel이 병목인지 가리기는 쉽지만, 사용자가 겪는 latency는 이 값으로 말할 수 없다.",
   },
   {
     label: "Macrobenchmark",
     summary: "요청 1,000개 일괄 투입 → tokens/s",
     inner: 2,
-    note: "Engine 전체를 한 process 안에서 돌립니다. Network 와 도착 간격이 경계 밖이라 scheduler 와 KV cache 가 만드는 상한에 가까운 값이 나옵니다.",
+    note: "Engine 전체를 한 process 안에서 돌린다. Network와 도착 간격이 경계 밖이라 scheduler와 KV cache가 만드는 상한에 가까운 값이 나온다.",
   },
   {
     label: "종단 간 측정",
     summary: "클라이언트 시각 → TTFT · ITL",
     inner: 0,
-    note: "클라이언트가 HTTP 로 보내고 스트리밍으로 받는 경로 전체가 경계 안입니다. 사용자에게 약속할 SLO 는 이 층에서 검증하고, 원인을 나누려면 안쪽 층도 함께 잽니다.",
+    note: "클라이언트가 HTTP로 보내고 스트리밍으로 받는 경로 전체가 경계 안이다. 사용자에게 약속할 SLO는 이 층에서 검증하되, 원인을 나누려면 안쪽 층도 함께 잰다.",
   },
 ] as const;
 
@@ -64,9 +64,9 @@ export default function MeasureScopeViz() {
   return (
     <SceneShell
       eyebrow="측정 범위"
-      title="같은 ‘벤치마크’도 시간을 잰 경계가 다릅니다"
-      description="상자가 안쪽으로 겹칠수록 시스템의 더 작은 부분입니다. 진한 테두리가 그 측정이 시간을 잰 경계이고, 점선 상자는 그 측정에 들어 있지 않습니다."
-      note="세 층의 예시 값은 본문 예시를 그대로 옮긴 것입니다. 서로 다른 층의 숫자는 같은 양이 아니므로 크기를 비교하지 않습니다."
+      title="같은 ‘벤치마크’도 시간을 잰 경계는 다르다"
+      description="안쪽에 겹친 상자일수록 시스템의 더 작은 부분이다. 진한 테두리는 그 측정이 시간을 잰 경계이고, 점선 상자는 그 측정에 들어 있지 않다."
+      note="세 층의 예시 값은 본문 예시 그대로다. 층이 다른 숫자는 같은 양이 아니므로 크기를 비교하지 않는다."
       ariaLabel="microbenchmark, macrobenchmark, 종단 간 측정이 각각 시간을 재는 경계"
       scenes={SCENES}
       render={(active) => {

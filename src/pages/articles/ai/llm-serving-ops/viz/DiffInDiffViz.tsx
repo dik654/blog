@@ -12,12 +12,12 @@ const CONTROL_A = [800, 740] as const;
 const CONTROL_B = [800, 720] as const;
 
 const SCENES = [
-  { label: "canary만 보면", summary: "780 → 700 · −80ms", note: "변경을 적용한 canary의 TTFT만 전후로 비교하면 80ms 좋아진 것처럼 보입니다. 하지만 이 80ms에는 같은 시간대 traffic 변화도 섞여 있을 수 있습니다." },
-  { label: "control도 같은 시간대에", summary: "800 → 740 · −60ms", note: "기존 설정 그대로인 control도 같은 시간대에 60ms 좋아졌습니다. 두 집단이 함께 겪은 변화가 있었다는 뜻입니다." },
-  { label: "변경 후 차이", summary: "Δafter = 700 − 740 = −40", note: "변경 후 같은 시각의 두 집단을 빼면 공통 변화가 상쇄됩니다. canary가 control보다 40ms 낮습니다." },
-  { label: "변경 전 차이", summary: "Δbefore = 780 − 800 = −20", note: "그런데 변경 전에도 canary 쪽이 20ms 낮았습니다. 이 차이는 변경과 무관하게 원래 있던 것입니다." },
-  { label: "차이의 차이", summary: "Δeffect = −40 − (−20) = −20ms", note: "원래 있던 차이를 빼면 변경 자체가 만든 몫으로 추정되는 것은 20ms입니다. 처음 본 80ms의 4분의 1입니다." },
-  { label: "control도 같은 폭이면", summary: "Δeffect = −20 − (−20) = 0", note: "control도 800 → 720으로 canary와 같은 80ms만큼 좋아졌다면 차이의 차이는 0입니다. 이때 canary의 개선은 traffic이 가벼워진 결과일 수 있습니다." },
+  { label: "canary만 보면", summary: "780 → 700 · −80ms", note: "변경을 적용한 canary의 TTFT만 전후로 견주면 80ms 좋아진 듯 보인다. 그런데 이 80ms에는 같은 시간대의 traffic 변화도 섞여 있을 수 있다." },
+  { label: "control도 같은 시간대에", summary: "800 → 740 · −60ms", note: "설정을 그대로 둔 control도 같은 시간대에 60ms 좋아졌다. 두 집단이 함께 겪은 변화가 있었다는 뜻이다." },
+  { label: "변경 후 차이", summary: "Δafter = 700 − 740 = −40", note: "변경 후 같은 시각의 두 집단을 빼면 공통 변화가 상쇄된다. canary가 control보다 40ms 낮다." },
+  { label: "변경 전 차이", summary: "Δbefore = 780 − 800 = −20", note: "그런데 변경 전에도 canary 쪽이 20ms 낮았다. 변경과 상관없이 원래 있던 차이다." },
+  { label: "차이의 차이", summary: "Δeffect = −40 − (−20) = −20ms", note: "원래 있던 차이를 빼면 변경 자체의 몫으로 추정되는 것은 20ms다. 처음 본 80ms의 4분의 1이다." },
+  { label: "control도 같은 폭이면", summary: "Δeffect = −20 − (−20) = 0", note: "control도 800 → 720으로 canary와 같은 80ms만큼 좋아졌다면 차이의 차이는 0이다. 이때 canary의 개선은 traffic이 가벼워진 결과일 수 있다." },
 ] as const;
 
 const CANARY_COLOR = "#2563eb";
@@ -51,9 +51,9 @@ export default function DiffInDiffViz() {
   return (
     <SceneShell
       eyebrow="Difference in differences"
-      title="변경 효과는 canary와 control의 차이가 얼마나 바뀌었는지로 셉니다"
-      description="canary는 새 설정을 적용한 traffic, control은 같은 시간대에 기존 설정으로 처리한 traffic입니다. 세로축은 TTFT p95(ms)이고 낮을수록 좋으므로 음수가 개선입니다. 숫자는 모두 설명용입니다(가정)."
-      note="이 차이만으로 인과성이 보장되지는 않습니다. 표본 크기, 신뢰구간과 guardrail metric을 함께 봅니다."
+      title="변경 효과는 canary와 control의 차이가 얼마나 달라졌는지로 센다"
+      description="canary는 새 설정을 적용한 traffic, control은 같은 시간대에 기존 설정으로 처리한 traffic이다. 세로축은 TTFT p95(ms)라 낮을수록 좋고, 음수가 개선이다. 숫자는 모두 설명용이다(가정)."
+      note="이 차이만으로 인과성이 보장되지는 않는다. 표본 크기, 신뢰구간, guardrail metric을 함께 본다."
       ariaLabel="canary와 control의 변경 전후 TTFT로 차이의 차이를 계산하는 과정"
       scenes={SCENES}
       render={(active) => {

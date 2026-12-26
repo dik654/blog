@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TRIAGE_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -9,6 +11,7 @@ export default function Limits() {
   return (
     <section id="limits" data-teach-level="E" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">5. 추론에도 그대로 쓸 수 있을까, 그리고 이 글이 확인하지 못한 것</h2>
+      <ShortExplainer spec={TRIAGE_LIMITS_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           두 근거 모두 큰 작업 하나가 노드 수백, 수천 대에 걸쳐 같이 도는 학습이다. 한 곳이 죽으면 전체가 멈추므로 빠른 격리와 체크포인트 복구가 핵심인데, 이 구조는 추론 서비스에 그대로 맞지 않는다.

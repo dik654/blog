@@ -24,35 +24,35 @@ const STATES: readonly Scene[] = [
     written: 500,
     count: 3,
     waiting: "넷째는 대기",
-    note: "200+1,000=1,200 token을 32칸 block 38개로 미리 떼어 1,216칸씩 잡습니다. 3개가 3,648칸을 잡고 끝까지 실제로 쓰는 것은 1,500칸입니다.",
+    note: "200+1,000=1,200 token을 32칸 block 38개로 미리 떼니 요청마다 1,216칸이다. 3개가 3,648칸을 잡지만 끝까지 실제로 쓰는 것은 1,500칸이다.",
   },
   {
     perRequest: 1201,
     written: 500,
     count: 3,
     waiting: "넷째는 대기",
-    note: "새 요청은 입력 200과 상한 1,000에 page 1칸을 더한 1,201칸으로 셉니다. 실행 중 요청의 남은 출력에만 비율을 곱하므로 몇 step 뒤 넷째가 들어옵니다.",
+    note: "새 요청은 입력 200과 상한 1,000에 page 1칸을 더해 1,201칸으로 센다. 비율은 실행 중 요청의 남은 출력에만 곱하므로, 몇 step 뒤에 넷째가 들어온다.",
   },
   {
     perRequest: 208,
     written: 200,
     count: 19,
     waiting: "20번째는 대기",
-    note: "입력 200만 16칸 block 13개(208칸)로 받습니다. 출력 몫은 떼지 않으므로 19개가 한꺼번에 들어갑니다.",
+    note: "입력 200만 16칸 block 13개(208칸)로 받는다. 출력 몫은 떼지 않으니 19개가 한꺼번에 들어간다.",
   },
   {
     perRequest: 512,
     written: 500,
     count: 8,
     waiting: "11개 선점",
-    note: "모두 500 token까지 자라면 요청마다 block 32개가 필요해 8개만 남습니다. 나머지 11개는 KV를 비우고 대기열로 돌아가 나중에 다시 계산합니다.",
+    note: "모두 500 token까지 자라면 요청마다 block 32개가 필요해 8개만 남는다. 나머지 11개는 KV를 비우고 대기열로 돌아갔다가 나중에 다시 계산한다.",
   },
   {
     perRequest: 1024,
     written: 500,
     count: 4,
     waiting: "다섯째는 slot 대기",
-    note: "-np 4로 나눈 slot마다 1,024칸을 고정으로 갖습니다. 요청은 slot 안에서만 자라므로 4개가 돌고 나머지는 빈 slot을 기다립니다.",
+    note: "-np 4로 나눈 slot마다 1,024칸을 고정으로 가진다. 요청이 slot 안에서만 자라니 4개가 돌고 나머지는 빈 slot을 기다린다.",
   },
 ];
 
@@ -67,9 +67,9 @@ export default function InferenceEngineDesignAxesViz() {
   return (
     <VizFrame
       eyebrow="Admission reservation"
-      title="같은 요청이라도 처음에 떼는 양이 받는 수를 정합니다"
-      description="막대 하나가 4,096 token짜리 KV pool입니다. 칸 하나가 요청 하나가 잡은 몫이고, 그 안의 진한 부분이 실제로 써 넣은 token입니다."
-      note="pool 4,096과 요청 모양은 설명용 가정입니다. SGLang은 첫 판정만 그렸고 llama.cpp는 unified KV를 끈 경우입니다."
+      title="처음에 떼는 양이 받는 수를 정한다"
+      description="막대 하나가 4,096 token짜리 KV pool이다. 칸 하나는 요청 하나가 잡은 몫이고, 그 안의 진한 부분이 실제로 써 넣은 token이다."
+      note="pool 4,096과 요청 모양은 설명용 가정이다. SGLang은 첫 판정만 그렸고, llama.cpp는 unified KV를 끈 경우다."
     >
       <div
         id={scenes.playbackId}

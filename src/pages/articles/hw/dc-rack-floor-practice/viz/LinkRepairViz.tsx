@@ -23,17 +23,17 @@ type Scene =
   | { label: string; kind: "bill" };
 
 const SCENES: readonly Scene[] = [
-  { label: "링크가 흔들림", kind: "link", note: "포트 카운터의 링크 다운 횟수가 계속 늘어납니다(예시)" },
+  { label: "링크가 흔들림", kind: "link", note: "포트 카운터의 링크 다운 횟수가 계속 늘어난다(예시)" },
   { label: "닦기까지", kind: "ladder", current: 2 },
   { label: "하나만 교체", kind: "ladder", current: 3 },
   { label: "청구서 비교", kind: "bill" },
 ];
 
 const NOTES = [
-  "256개 링크 가운데 하나입니다. 월 0.057%라면 한 달에 0.146개꼴이라 드물지만, 학습 작업 전체가 이 한 가닥 때문에 멈춥니다.",
-  "공짜인 일부터 합니다. 버전을 보고 카운터를 비운 뒤 광섬유를 뽑아 검사하고 닦아 다시 꽂습니다. 바꿀 때마다 약 30분 지켜봅니다.",
-  "닦아도 안 되면 양쪽 트랜시버를 예비품으로 바꿉니다. 케이블은 아직 그대로 둡니다. 함께 바꾸면 범인을 영영 모릅니다.",
-  "야간 20분 작업 한 번입니다. 시간 단가가 더 비싼 쪽이 15분 단위 덕분에 오히려 싸게 나옵니다.",
+  "256개 링크 가운데 하나다. 월 0.057%라면 한 달에 0.146개꼴이라 드물지만, 학습 작업 전체가 이 한 가닥 때문에 멈춘다.",
+  "공짜인 일부터 한다. 버전을 보고 카운터를 비운 뒤 광섬유를 뽑아 검사하고 닦아 다시 꽂는다. 바꿀 때마다 약 30분 지켜본다.",
+  "닦아도 안 되면 양쪽 트랜시버를 예비품으로 바꾼다. 케이블은 아직 그대로 둔다. 함께 바꾸면 범인을 영영 모른다.",
+  "야간 20분 작업 한 번이다. 시간 단가가 더 비싼 쪽이 15분 단위 덕분에 오히려 싸게 나온다.",
 ] as const;
 
 function Ladder({ current }: { current: number }) {
@@ -54,7 +54,7 @@ function Ladder({ current }: { current: number }) {
           </div>
         );
       })}
-      <p className="text-[11px] text-muted-foreground">위가 싸고 아래로 갈수록 비쌉니다</p>
+      <p className="text-[11px] text-muted-foreground">위가 싸고 아래로 갈수록 비싸다</p>
     </div>
   );
 }
@@ -105,9 +105,9 @@ export default function LinkRepairViz() {
   return (
     <VizFrame
       eyebrow="링크 하나, 밤 10시"
-      title="싼 손질부터 하나씩 바꾸고, 대리 작업은 과금 단위로 셉니다"
-      description="장애 장면과 20분 작업은 사례를 위한 값입니다(가정). 요금은 공개 요금표를 정리한 2차 자료의 미국 업무 외 단가입니다."
-      note="조치 순서는 NVIDIA InfiniBand 운영 가이드를 따랐고, 국내 리모트 핸즈 요금은 공개되지 않습니다."
+      title="싼 손질부터 하나씩 바꾸고, 대리 작업은 과금 단위로 센다"
+      description="장애 장면과 20분 작업은 사례를 위한 값이다(가정). 요금은 공개 요금표를 정리한 2차 자료의 미국 업무 외 단가다."
+      note="조치 순서는 NVIDIA InfiniBand 운영 가이드를 따랐고, 국내 리모트 핸즈 요금은 공개되지 않는다."
     >
       <div
         id={scene.playbackId}

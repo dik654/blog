@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { DC_MAP_STATUS_SHORT, DC_MAP_ORDER_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,9 +25,10 @@ export default function Limits() {
     <>
       <section id="read-status" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 발표·인허가·착공·준공·가동, 공포와 시행을 가려 읽기</h2>
-        <div className={PROSE}>
+        <ShortExplainer spec={DC_MAP_STATUS_SHORT} />
+        <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
-            한국 AI 데이터센터 기사는 같은 이름을 다른 상태에 씁니다. 같은 사업을 두고 어떤 기사는 발표를, 다른 기사는 착공식을 근거로 삼기 때문에 상태를 다섯 칸으로 나눠 읽는 습관이 필요합니다.
+            한국 AI 데이터센터 기사는 같은 이름을 서로 다른 상태에 붙인다. 같은 사업을 두고 어떤 기사는 발표를, 다른 기사는 착공식을 근거로 삼으니 상태를 다섯 칸으로 나눠 읽는 습관이 필요하다.
           </p>
         </div>
         <div className="not-prose my-6 overflow-x-auto">
@@ -50,10 +53,13 @@ export default function Limits() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            규모 숫자에도 같은 주의가 붙습니다. 사업자 보도자료의 MW는 대개 수전 용량인지 서버가 쓰는 IT 부하인지 밝히지 않습니다. 하남 센터처럼 계약 전력 40MW에 목표 IT 부하 25.44MW로 두 값을 함께 적은 곳은 드물어서, 서로 다른 사업의 MW를 같은 줄에 놓고 비교하지 않습니다. 세 숫자의 구분은 <Link to="/cs/gpu/dc-colocation-due-diligence-ai">AI 랙을 넣을 센터를 고를 때 물을 것</Link>에서 다룹니다.
+            규모 숫자에도 같은 주의가 붙는다. 사업자 보도자료의 MW는 대개 수전 용량인지 서버가 쓰는 IT 부하인지 밝히지 않는다. 하남 센터처럼 계약 전력 40MW에 목표 IT 부하 25.44MW로 두 값을 함께 적은 곳은 드물어서, 서로 다른 사업의 MW를 같은 줄에 놓고 비교하지 않는다.
+            </p>
+            <p className="leading-7">
+              세 숫자의 구분은 <Link to="/cs/gpu/dc-colocation-due-diligence-ai">AI 랙을 넣을 센터를 고를 때 물을 것</Link>에서 다룬다.
           </p>
           <p className="leading-7">
-            법에는 공포와 시행이 따로 있습니다. 아래 세 제도는 모두 공포됐거나 확정 발표됐지만 2026년 12월 25일에는 아직 시행 전입니다. 시행 전의 면제와 요금 인하는 지금 센터의 일정을 바꾸지 못합니다.
+            법에는 공포와 시행이 따로 있다. 아래 세 제도는 모두 공포됐거나 확정 발표됐지만 2026년 12월 25일에는 아직 시행 전이라, 시행 전의 면제와 요금 인하는 지금 센터의 일정을 바꾸지 못한다.
           </p>
         </div>
         <div className="not-prose my-6 overflow-x-auto">
@@ -80,16 +86,17 @@ export default function Limits() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            이 표에서 가장 쉽게 틀리는 것은 시행 예정을 이미 적용 중인 규칙처럼 읽는 일이라, 제도의 효과를 말하는 문장에 항상 시행 날짜를 붙입니다.
+            이 표에서 가장 쉽게 틀리는 것은 시행 예정을 이미 적용 중인 규칙처럼 읽는 일이다. 제도의 효과를 말하는 문장에는 언제나 시행 날짜를 붙인다.
           </p>
         </div>
       </section>
 
       <section id="reading-order" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 이 지도 뒤의 읽는 순서</h2>
-        <div className={PROSE}>
+        <ShortExplainer spec={DC_MAP_ORDER_SHORT} />
+        <div className={`${PROSE} mt-6`}>
           <p className="text-lg leading-8">
-            문마다 한 편씩 풀어 둔 글이 있습니다. 순서는 건물 안에서 밖으로 나가는 방향을 따랐습니다.
+            문마다 한 편씩 풀어 둔 글이 있고, 순서는 건물 안에서 밖으로 나가는 방향을 따랐다.
           </p>
           <ul>
             <li>
@@ -108,7 +115,7 @@ export default function Limits() {
           <p className="leading-7">
             이미 운영 중인 센터의 전기는 <Link to="/cs/gpu/dc-power-intake-path">전기 인입 경로</Link>와{" "}
             <Link to="/cs/gpu/dc-power-usage-billing">전력 사용량과 요금</Link>에서, 물길 운영은{" "}
-            <Link to="/cs/gpu/dc-cooling-operations">냉각 운영</Link>에서 이어집니다.
+            <Link to="/cs/gpu/dc-cooling-operations">냉각 운영</Link>에서 이어진다.
           </p>
         </div>
       </section>
@@ -117,41 +124,44 @@ export default function Limits() {
         <h2 className="mb-6 text-2xl font-bold">8. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            기준일은 2026년 12월 25일이고, 이번에 직접 열어 확인한 것은 한 신문의 평촌 사례 기사(수전 90MW, 계약 45MW, 분과위 미통과)와 국가법령정보센터의 AI 데이터센터 특별법 서지(법률 제21759호, 제정 2026-06-09, 시행 2027-03-10)뿐입니다. 나머지는 앞선 조사가 같은 날 원문으로 열어 정리한 값이라 이번에 다시 열지 않았습니다.
+            기준일은 2026년 12월 25일이다. 이번에 직접 열어 확인한 것은 한 신문의 평촌 사례 기사(수전 90MW, 계약 45MW, 분과위 미통과)와 국가법령정보센터의 AI 데이터센터 특별법 서지(법률 제21759호, 제정 2026-06-09, 시행 2027-03-10)뿐이다.
+            </p>
+            <p className="leading-7">
+              나머지는 앞선 조사가 같은 날 원문으로 열어 정리한 값이라 이번에 다시 열지 않았다.
           </p>
           <p className="leading-7">
-            계산 값은 설명용 가정입니다. 랙 1.5t, 발자국 0.72m², 분담 면적 1.44m²는 가정이고, 120~135kW는 공급자가 공개한 값이며, 사업 일정은 사업자의 발표 목표입니다.
+            계산 값은 설명용 가정이다. 랙 1.5t, 발자국 0.72m², 분담 면적 1.44m²는 가정이고, 120~135kW는 공급자가 공개한 값이며, 사업 일정은 사업자의 발표 목표다.
           </p>
         </div>
         <div className="my-6 rounded-lg border border-dashed border-border p-4">
           <p className="text-base font-bold">확인하지 못한 것</p>
           <ul className="mt-2 space-y-2 pl-5 text-base leading-7">
-            <li className="list-disc">분산에너지법 시행령 제25조와 운영규정 고시 본문을 이번에는 열지 못했습니다(법령정보센터 본문이 비어 있었고 고시 PDF는 글자로 풀리지 않았습니다). 10MW 기준, 수도권 데이터센터 통과선 75점, 부하율 탈락 조건은 사전 조사의 원문 열람에 기댄 값이라 ④ 글을 쓰기 전에 다시 열어야 합니다.</li>
-            <li className="list-disc">한전 감사의 허수 신청 비율(1,001건 중 678건)과 송전망 평균 건설 기간은 언론 보도로만 확인했습니다. 지역요금제 인하 폭(최대 16.4원)은 정책브리핑 보도자료 본문으로 확인했지만 한전 약관 조문은 열지 못했습니다. 이 글 본문에서는 쓰지 않았거나 보도 기준으로 적었습니다.</li>
-            <li className="list-disc">착공식은 행사 날짜라 실제 공정을 확인하지 못한 사업이 많습니다. 해남 센터의 전기 사용 신청 상태, 새만금 센터의 착공 여부는 2026년 12월 25일 이후 바뀌었을 수 있습니다.</li>
-            <li className="list-disc">국내 센터의 물 사용량 통계, 154kV 인입의 한전 표준 공기, 서울의 MW당 건설비는 공개 자료로 확인하지 못했습니다. 옛 전산실의 설계 활하중(국가건설기준)도 원문을 열지 못해 쓰지 않았습니다.</li>
-            <li className="list-disc">김포·고양의 착공신고 반려와 행정심판 연도가 기사마다 한 해씩 다릅니다. 그래서 연도를 적지 않았습니다.</li>
+            <li className="list-disc">분산에너지법 시행령 제25조와 운영규정 고시 본문은 이번에 열지 못했다(법령정보센터 본문이 비어 있었고 고시 PDF는 글자로 풀리지 않았다). 10MW 기준, 수도권 데이터센터 통과선 75점, 부하율 탈락 조건은 사전 조사의 원문 열람에 기댄 값이라 ④ 글을 쓰기 전에 다시 열어야 한다.</li>
+            <li className="list-disc">한전 감사의 허수 신청 비율(1,001건 중 678건)과 송전망 평균 건설 기간은 언론 보도로만 확인했다. 지역요금제 인하 폭(최대 16.4원)은 정책브리핑 보도자료 본문으로 확인했지만 한전 약관 조문은 열지 못했다. 이 글 본문에서는 쓰지 않았거나 보도 기준으로 적은 값들이다.</li>
+            <li className="list-disc">착공식은 행사 날짜라 실제 공정을 확인하지 못한 사업이 많다. 해남 센터의 전기 사용 신청 상태, 새만금 센터의 착공 여부는 2026년 12월 25일 이후 바뀌었을 수 있다.</li>
+            <li className="list-disc">국내 센터의 물 사용량 통계, 154kV 인입의 한전 표준 공기, 서울의 MW당 건설비는 공개 자료로 확인하지 못했다. 옛 전산실의 설계 활하중(국가건설기준)도 원문을 열지 못해 쓰지 않았다.</li>
+            <li className="list-disc">김포·고양의 착공신고 반려와 행정심판 연도는 기사마다 한 해씩 다르다. 그래서 연도를 적지 않았다.</li>
           </ul>
         </div>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 조건을 바꾸면 결과는 어떻게 될까?</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            수전 90MW로 지은 센터가 45MW만 계약했다면 건물이 쓸 수 있는 전기는 몇 퍼센트일까요? (답: 45 ÷ 90 = 50%, 1절)
+            수전 90MW로 지은 센터가 45MW만 계약했다면 건물이 쓸 수 있는 전기는 몇 퍼센트일까? (답: 45 ÷ 90 = 50%, 1절)
           </p>
           <p className="leading-7">
-            같은 1.5t 랙을 통로까지 나눠 지지한다고 보면 20.4kPa가 몇 kPa로 줄까요? (답: 14.7kN ÷ 1.44m² ≈ 10.2kPa이고 발자국의 절반입니다, 3절)
+            같은 1.5t 랙을 통로까지 나눠 지지한다고 보면 20.4kPa가 몇 kPa로 줄까? (답: 14.7kN ÷ 1.44m² ≈ 10.2kPa이고 발자국의 절반이다, 3절)
           </p>
           <p className="leading-7">
-            시행 예정인 특별법의 평가 면제는 2026년 12월에 센터를 계획하는 사업자에게 적용될까요? (답: 아닙니다. 시행일 2027년 3월 10일 전이고 면제 용량은 시행령에 맡겨져 있습니다, 6절)
+            시행 예정인 특별법의 평가 면제는 2026년 12월에 센터를 계획하는 사업자에게 적용될까? (답: 아니다. 시행일 2027년 3월 10일 전이고 면제 용량은 시행령에 맡겨져 있다, 6절)
           </p>
           <p className="leading-7">
-            신청 522건 중 10건 통과(1.9%)와 통과한 27건 중 수도권 33%는 모순일까요? (답: 분모가 신청 건수와 통과 건수로 달라 함께 맞을 수 있습니다, 4절)
+            신청 522건 중 10건 통과(1.9%)와 통과한 27건 중 수도권 33%는 모순일까? (답: 분모가 신청 건수와 통과 건수로 달라 함께 맞을 수 있다, 4절)
           </p>
           <p className="leading-7">
-            "착공식을 했다"는 기사만으로 그 센터가 언제 가동되는지 알 수 있을까요? (답: 알 수 없습니다. 착공식은 행사 날짜이고 전기 신청과 공정은 따로 확인해야 합니다, 6절)
+            "착공식을 했다"는 기사만으로 그 센터가 언제 가동되는지 알 수 있을까? (답: 알 수 없다. 착공식은 행사 날짜이고 전기 신청과 공정은 따로 확인해야 한다, 6절)
           </p>
         </div>
       </section>

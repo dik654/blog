@@ -17,9 +17,9 @@ const RESULT: ShortNode = { id: "result", label: "결과 파일", role: "건별 
 const EXPIRE: ShortNode = { id: "expire", label: "만료 표시", role: "마감을 넘긴 건", x: C[0], y: R[2], tone: "warn" };
 
 export const BATCH_LANE_SHORT: ShortExplainerSpec = {
-  id: "batch-inference-lane",
+  id: "batch-lane",
   tag: "운영 · 배치 추론 차선",
-  question: "당장 답이 필요 없는 요청은 어디로 보낼까?",
+  question: "급하지 않은 요청은 어디로?",
   scenes: [
     {
       label: "빈 자리",

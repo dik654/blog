@@ -12,7 +12,7 @@ export default function DeploymentLifecycleViz() {
   return (
     <VizFrame
       eyebrow="Deployment lifecycle"
-      title="배포는 새 process를 띄우는 일이 아니라 traffic을 안전하게 넘기는 과정입니다"
+      title="배포는 새 process를 띄우는 데서 끝나지 않고 traffic을 안전하게 넘기는 과정이다"
     >
       <div className="grid gap-5 md:grid-cols-5">
         {phases.map(([title, body], index) => (

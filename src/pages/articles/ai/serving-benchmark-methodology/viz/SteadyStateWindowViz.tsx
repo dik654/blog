@@ -44,12 +44,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "cold 첫 요청", decided: ["cold"], focus: "cold", note: "첫 요청은 graph capture와 빈 cache를 모두 겪어 TTFT가 6.8초입니다. 막대가 칸을 뚫고 나가며 표본에서 따로 뺍니다." },
-  { label: "warmup", decided: ["cold", "warmup"], focus: "warmup", note: "준비를 끝내는 warmup 요청 4개(예시 개수)도 회색으로 버립니다. 이 뒤의 요청은 0.35초 안팎입니다." },
-  { label: "ramp-up", decided: ["cold", "warmup", "ramp"], focus: "ramp", note: "부하를 켠 직후 대기열이 0에서 6까지 차오릅니다. 이 동안의 TTFT는 정상보다 낮아 버립니다." },
-  { label: "steady 창", decided: ["cold", "warmup", "ramp", "steady"], focus: "steady", note: "대기열이 6~7에서 더 이상 한쪽으로 움직이지 않는 20칸만 측정 창에 넣습니다. 이 칸들의 P50·P95가 보고할 값입니다." },
-  { label: "drain", decided: ["cold", "warmup", "ramp", "steady", "drain"], focus: "drain", note: "새 도착이 끊기면 대기열이 줄고 값이 다시 빨라집니다. 마지막 5칸도 버립니다." },
-  { label: "반복 5회", decided: ["cold", "warmup", "ramp", "steady", "drain"], focus: null, note: "같은 창을 5번 다시 재면 A 평균 0.814초, B 0.790초입니다. 평균 차이만으로 우위를 확정하지 않고, 짝지은 차이의 구간과 미리 정한 판정 기준을 함께 확인합니다." },
+  { label: "cold 첫 요청", decided: ["cold"], focus: "cold", note: "첫 요청은 graph capture와 빈 cache를 모두 겪어 TTFT가 6.8초다. 막대가 칸을 뚫고 나가며, 표본에서 따로 뺀다." },
+  { label: "warmup", decided: ["cold", "warmup"], focus: "warmup", note: "준비를 끝내는 warmup 요청 4개(예시 개수)도 회색으로 버린다. 이 뒤의 요청은 0.35초 안팎이다." },
+  { label: "ramp-up", decided: ["cold", "warmup", "ramp"], focus: "ramp", note: "부하를 켠 직후에는 대기열이 0에서 6까지 차오른다. 이 동안의 TTFT는 정상보다 낮아서 버린다." },
+  { label: "steady 창", decided: ["cold", "warmup", "ramp", "steady"], focus: "steady", note: "대기열이 6~7에서 더는 한쪽으로 움직이지 않는 20칸만 측정 창에 넣는다. 보고할 값은 이 칸들의 P50·P95다." },
+  { label: "drain", decided: ["cold", "warmup", "ramp", "steady", "drain"], focus: "drain", note: "새 도착이 끊기면 대기열이 줄고 값이 다시 빨라진다. 마지막 5칸도 버린다." },
+  { label: "반복 5회", decided: ["cold", "warmup", "ramp", "steady", "drain"], focus: null, note: "같은 창을 5번 다시 재면 평균이 A 0.814초, B 0.790초다. 평균 차이만으로 우위를 확정하지 않고, 짝지은 차이의 구간과 미리 정한 판정 기준을 함께 확인한다." },
 ];
 
 const KEEP_COLOR = "#2563eb";
@@ -118,9 +118,9 @@ export default function SteadyStateWindowViz() {
   return (
     <VizFrame
       eyebrow="Measurement window"
-      title="대기열이 평평한 구간의 요청만 측정 창에 넣습니다"
-      description="막대 하나가 요청 하나의 TTFT, 아래 점 수가 그 요청이 도착할 때 대기열에 있던 요청 수입니다. 앞에서부터 구간을 하나씩 판정합니다."
-      note="막대 값은 본문의 6.8초·0.35초와 반복 5회 값을 잇도록 만든 설명용 실행입니다. warmup 4개와 각 구간 길이는 예시입니다."
+      title="대기열이 평평한 구간의 요청만 측정 창에 넣는다"
+      description="막대 하나는 요청 하나의 TTFT, 아래 점 수는 그 요청이 도착할 때 대기열에 있던 요청 수다. 앞에서부터 구간을 하나씩 판정한다."
+      note="막대 값은 본문의 6.8초·0.35초와 반복 5회 값이 이어지도록 만든 설명용 실행이다. warmup 4개와 각 구간 길이는 예시다."
     >
       <div
         id={scenes.playbackId}

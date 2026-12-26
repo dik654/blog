@@ -28,10 +28,10 @@ const RESERVED = 6;
 const MAX_GPUS = 9;
 
 const NOTES = [
-  "새벽 4 RPS 에서 11 시 peak 20 RPS 까지 5 배 차이입니다. 요청당 300 token 이면 peak 는 6,000 tokens/s 이고, GPU 한 장이 SLO 아래에서 1,000 tokens/s 를 내므로 utilization 0.7 기준 GPU 당 2.33 RPS 입니다.",
-  "9 장 고정이면 용량 21 RPS 로 peak 를 headroom 5 % 로 덮습니다. 하지만 새벽 4 RPS 에서는 utilization 이 13 % 라 GPU-hour 대부분이 비어 나가고 그 시간대 cost/token 은 만차 기준의 5 배가 넘습니다.",
-  "6 장 고정이면 용량 14 RPS 로 09 시부터 17 시까지 트래픽이 용량을 넘습니다. 그 구간은 offered load 가 capacity 를 넘어 대기열이 쌓이는 발산 구간이라 P95 TTFT 가 SLO 를 어기고 timeout 이 납니다.",
-  "기본 6 장을 reserved 로 두고 9 장까지 autoscaling 하면 낮에만 3 장이 더 뜹니다. 반응형은 한 시간 전 트래픽으로 결정하므로 09 시와 10 시에는 트래픽이 용량보다 먼저 올라 잠깐 위반이 납니다. 그 간격이 headroom 과 scheduled scaling 이 필요한 이유입니다.",
+  "새벽 4 RPS에서 11시 peak 20 RPS까지 5배 차이가 난다. 요청당 300 token이면 peak는 6,000 tokens/s이고, GPU 한 장이 SLO 아래에서 1,000 tokens/s를 내니 utilization 0.7 기준으로 GPU당 2.33 RPS다.",
+  "9장으로 고정하면 용량 21 RPS가 peak를 headroom 5%로 덮는다. 하지만 새벽 4 RPS에서는 utilization이 13%라 GPU-hour 대부분이 비어 나가고, 그 시간대 cost/token은 만차 기준의 5배를 넘는다.",
+  "6장으로 고정하면 용량이 14 RPS라 09시부터 17시까지 트래픽이 용량을 넘는다. 그 구간은 offered load가 capacity를 넘어 대기열이 쌓이는 발산 구간이어서, P95 TTFT가 SLO를 어기고 timeout이 난다.",
+  "기본 6장을 reserved로 두고 9장까지 autoscaling하면 낮에만 3장이 더 뜬다. 반응형은 한 시간 전 트래픽을 보고 결정하니 09시와 10시에는 트래픽이 먼저 올라 잠깐 위반이 난다. headroom과 scheduled scaling이 필요한 것은 이 간격 때문이다.",
 ] as const;
 
 interface Point {
@@ -77,9 +77,9 @@ export default function InferenceCostAndCapacityPlanningViz() {
   return (
     <VizFrame
       eyebrow="Capacity planning"
-      title="용량 선이 트래픽 위에 있어야 SLO 가 지켜지고, 너무 위에 있으면 GPU-hour 가 비어 나갑니다"
-      description="가로축은 하루 24 시간, 세로축은 요청률(RPS) 입니다. 회색 면이 트래픽, 파란 계단선이 GPU 수 × 2.33 RPS 의 용량이며, 주황 점은 트래픽이 용량을 넘은 시간대입니다."
-      note="트래픽 곡선·GPU 당 처리량·$2/GPU-h 는 설명용 가정값입니다. Autoscaling 장면은 한 시간 지연의 반응형 정책을 단순화한 것이며 실제 준비 시간은 replica 의 ready-capacity 경로가 정합니다."
+      title="용량 선이 트래픽 위에 있어야 SLO가 지켜지고, 너무 위에 있으면 GPU-hour가 비어 나간다"
+      description="가로축은 하루 24시간, 세로축은 요청률(RPS)이다. 회색 면이 트래픽, 파란 계단선이 GPU 수 × 2.33 RPS의 용량이고, 주황 점은 트래픽이 용량을 넘은 시간대다."
+      note="트래픽 곡선·GPU당 처리량·$2/GPU-h는 설명용 가정값이다. Autoscaling 장면은 한 시간 늦게 반응하는 정책을 단순화한 것이며, 실제 준비 시간은 replica의 ready-capacity 경로가 정한다."
     >
       <div
         id={scenes.playbackId}

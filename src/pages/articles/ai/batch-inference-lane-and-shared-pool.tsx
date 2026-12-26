@@ -6,8 +6,8 @@ import Limits from "./batch-inference-lane-and-shared-pool/Limits";
 /**
  * 급하지 않은 추론을 따로 받는 차선: 배치 추론과 한 풀 나눠 쓰기 (운영 장, 비용·용량 글 뒤)
  *
- * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./batch-inference-lane-and-shared-pool/viz/lane.shorts.ts (spec id batch-inference-lane, 감사: node scripts/audit-short-explainer.mjs)
+ * 본문 절마다 h2 바로 아래에 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
+ * 장면 데이터: ./batch-inference-lane-and-shared-pool/viz/*.shorts.ts (감사: node scripts/audit-short-explainer.mjs)
  * 근거(모두 2026-12-24에 직접 열어 확인): Claude Platform Docs "Batch processing", OpenAI API docs "Batch",
  *   Kueue docs "Cluster Queue"·"Preemption". 풀 공유 개념의 일반 설명은 /cs/ai/onprem-k8s-inference-platform#fixed-pool.
  * 공유 숫자(모두 설명용 가정, 실측 아님):

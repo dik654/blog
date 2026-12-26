@@ -11,9 +11,9 @@ export default function ServingContractViz() {
   return (
     <VizFrame
       eyebrow="Serving contract"
-      title="한 요청의 지연과 실패를 계층별로 분해합니다"
-      description="아래 경로를 따라 요청이 이동하고, 각 계층의 timestamp와 상태는 같은 request ID로 다시 관측 계층에 모입니다."
-      note="Runtime 내부의 batching·scheduler·KV cache 원리는 vLLM 정본 글이 소유합니다. 이 글은 그 신호를 배포·routing·autoscaling 결정으로 연결합니다."
+      title="요청 하나의 지연과 실패를 계층별로 나눈다"
+      description="요청은 아래 경로를 따라 움직이고, 계층마다 남긴 timestamp와 상태는 같은 request ID로 관측 계층에 다시 모인다."
+      note="Runtime 내부의 batching·scheduler·KV cache 원리는 vLLM 정본 글의 몫이다. 여기서는 그 신호를 배포·routing·autoscaling 결정에 잇는다."
     >
       <div className="grid gap-4 md:grid-cols-4">
         {path.map(([title, body], index) => (

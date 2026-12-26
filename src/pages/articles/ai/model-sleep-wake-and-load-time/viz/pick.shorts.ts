@@ -10,9 +10,9 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
  * 시작 시간 = 대기 + 로딩. A 5 + 0.64 = 5.64초, B 0 + 2.67 = 2.67초, C 0 + 16 = 16초, A에서 돌던 요청을 옮기면 0.348 + 0.64 ≈ 0.99초. 모두 설명용 가정이다.
  */
 export const MODEL_WAKE_PICK_SHORT: ShortExplainerSpec = {
-  id: "model-wake-server-pick",
-  tag: "모델 올리기 · 서버 고르기",
-  question: "같은 모델 요청이 왔을 때 세 서버 중 어디서 시작하면 가장 빠를까?",
+  id: "model-wake-pick",
+  tag: "서버 고르기",
+  question: "어느 서버가 가장 빠를까?",
   scenes: [
     {
       label: "세 서버",

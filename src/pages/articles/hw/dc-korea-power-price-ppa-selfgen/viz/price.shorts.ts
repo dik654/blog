@@ -20,7 +20,7 @@ const ZONEW = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "zon
 export const PRICE_SHORT: ShortExplainerSpec = {
   id: "dc-price",
   tag: "전기요금",
-  question: "40MW 센터의 전기료는 얼마이고 얼마나 움직였나?",
+  question: "40MW 전기료는 얼마인가?",
   scenes: [
     {
       label: "센터",
@@ -33,8 +33,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 120, text: "32,000kW × 8,760시간", tone: "muted", anchor: "middle" }, { x: 144, y: 152, text: "= 약 280GWh", tone: "accent", anchor: "middle" }],
         highlight: ["center", "bill"],
       },
-      takeaway: "연간 **280GWh**를 쓰는 센터로 계산합니다",
-      narration: "계약전력 40MW에 평균 32MW를 쓰는 센터를 가정하면 한 해 8,760시간 동안 약 280GWh를 쓰고, 요금표는 기후환경요금과 연료비조정을 가정으로 더한 153.2원/kWh를 적용합니다.",
+      takeaway: "연간 **280GWh**를 쓰는 센터로 계산한다",
+      narration: "계약전력 40MW에 평균 32MW를 쓰는 센터를 가정하면 한 해 8,760시간 동안 약 280GWh를 쓴다. 요금표는 기후환경요금과 연료비조정을 가정으로 더한 153.2원/kWh를 적용한다.",
       mentions: ["센터", "요금표", "280GWh", "153.2원/kWh"],
     },
     {
@@ -48,8 +48,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 222, y: 128, text: "kWh당 약 190원", tone: "muted", anchor: "middle" }],
         highlight: ["year"],
       },
-      takeaway: "연 **532억 원**, kWh당 190원 안팎입니다",
-      narration: "전력량요금 429.5억 원과 기본요금 42.4억 원을 더한 471.8억 원에 부가세와 기금 12.7%를 얹으면 연 약 532억 원이고, 280GWh로 나누면 kWh당 약 190원이 됩니다.",
+      takeaway: "연 **532억 원**, kWh당 190원 안팎이다",
+      narration: "전력량요금 429.5억 원과 기본요금 42.4억 원을 더한 471.8억 원에 부가세와 기금 12.7%를 얹으면 연 약 532억 원이다. 280GWh로 나누면 kWh당 약 190원이 된다.",
       mentions: ["532억 원", "190원"],
     },
     {
@@ -63,8 +63,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 214, text: "일곱 차례 합계", tone: "muted", anchor: "middle" }],
         highlight: ["hike"],
       },
-      takeaway: "인상 누계는 **+71.0원/kWh**입니다",
-      narration: "2022년 4월부터 2024년 10월까지 일곱 차례 오른 폭을 22.9kV 수전 기준으로 더하면 kWh당 71.0원인데, 그 가운데 2023년 11월과 2024년 10월분만 한전 요금표로 맞춰 봤고 나머지는 보도 기준입니다.",
+      takeaway: "인상 누계는 **+71.0원/kWh**다",
+      narration: "2022년 4월부터 2024년 10월까지 일곱 차례 오른 폭을 22.9kV 수전 기준으로 더하면 kWh당 71.0원이다. 한전 요금표로 맞춰 본 것은 2023년 11월과 2024년 10월분뿐이고 나머지는 보도 기준이다.",
       mentions: ["인상 누계", "71.0원", "일곱 차례"],
     },
     {
@@ -78,8 +78,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 214, text: "154kV는 82.5원 → 231억 원", tone: "muted", anchor: "middle" }],
         highlight: ["hikew"],
       },
-      takeaway: "인상분만 연 **199억 원**입니다",
-      narration: "연 280.32GWh에 71.0원을 곱하면 약 199억 원이라서 이 가정에서 세금·기금을 빼기 전 전기료 가운데 두 해 반 사이에 늘어난 몫이 그만큼이라는 뜻이고, 154kV로 받으면 82.5원이라 약 231억 원입니다.",
+      takeaway: "인상분만 연 **199억 원**이다",
+      narration: "연 280.32GWh에 71.0원을 곱하면 약 199억 원이다. 이 가정에서 세금·기금을 빼기 전 전기료 가운데 두 해 반 사이에 늘어난 몫이 그만큼이라는 뜻이며, 154kV로 받으면 82.5원이라 약 231억 원이다.",
       mentions: ["199억 원", "231억 원"],
     },
     {
@@ -92,8 +92,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 226, text: "비수도권만 인하", tone: "accent", anchor: "middle" }, { x: 144, y: 254, text: "서울·경기 남부는 그대로", tone: "muted", anchor: "middle" }],
         highlight: ["zone"],
       },
-      takeaway: "**비수도권**만 최대 16.4원이 내려갑니다",
-      narration: "정부는 2026년 12월 22일 산업용 지역요금제를 2027년 4월 1일부터 시행하겠다고 발표했고, 어느 지역도 오르지 않게 하되 서울과 경기 남부 대부분은 현행을 유지하고 남부권의 해남·안동·통영 등은 kWh당 16.4원을 내립니다.",
+      takeaway: "**비수도권**만 최대 16.4원이 내려간다",
+      narration: "정부는 2026년 12월 22일 산업용 지역요금제를 2027년 4월 1일부터 시행하겠다고 발표했다. 어느 지역도 오르지 않게 하되 서울과 경기 남부 대부분은 현행을 유지하고, 남부권의 해남·안동·통영 등은 kWh당 16.4원을 내린다.",
       mentions: ["지역요금제", "16.4원", "비수도권"],
     },
     {
@@ -107,8 +107,8 @@ export const PRICE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 222, y: 242, text: "46 ÷ 199 = 23%", tone: "accent", anchor: "middle" }],
         highlight: ["zonew"],
       },
-      takeaway: "인하는 인상분의 **약 4분의 1**입니다",
-      narration: "인하 폭을 전부 받는다고 가정하면 280.32GWh에 16.4원을 곱한 약 46억 원이 줄어드는데, 이는 두 해 반 사이 늘어난 199억 원의 23%여서 오른 요금이 되돌아가는 정도로 읽으면 과합니다.",
+      takeaway: "인하는 인상분의 **약 4분의 1**이다",
+      narration: "인하 폭을 전부 받는다고 가정하면 280.32GWh에 16.4원을 곱한 약 46억 원이 줄어든다. 두 해 반 사이 늘어난 199억 원의 23%라서, 오른 요금이 되돌아간다고 읽으면 과하다.",
       mentions: ["46억 원", "23%"],
     },
   ],
@@ -125,7 +125,7 @@ const NOON = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "noon
 export const PPA_SHORT: ShortExplainerSpec = {
   id: "dc-ppa",
   tag: "직접 PPA",
-  question: "태양광 직접 PPA로 24시간 센터를 채울 수 있나?",
+  question: "태양광으로 24시간이 될까?",
   scenes: [
     {
       label: "부하",
@@ -137,8 +137,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 120, text: "32MW × 8,760시간", tone: "muted", anchor: "middle" }, { x: 144, y: 152, text: "= 280.32GWh", tone: "accent", anchor: "middle" }],
         highlight: ["load"],
       },
-      takeaway: "센터는 **24시간** 같은 전기를 씁니다",
-      narration: "앞 장의 가정대로 센터가 평균 32MW를 한 해 내내 쓴다고 보면 연 280.32GWh이고, 태양광은 낮에만 발전해서 이 평평한 선을 혼자 채우지 못합니다.",
+      takeaway: "센터는 **24시간** 같은 전기를 쓴다",
+      narration: "1절의 가정대로 센터가 평균 32MW를 한 해 내내 쓴다고 보면 연 280.32GWh다. 태양광은 낮에만 발전해서 이 평평한 선을 혼자 채우지 못한다.",
       mentions: ["센터", "32MW", "태양광"],
     },
     {
@@ -152,8 +152,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 120, text: "40MW × 8,760 × 0.15", tone: "muted", anchor: "middle" }, { x: 144, y: 152, text: "= 52.56GWh", tone: "accent", anchor: "middle" }],
         highlight: ["sun"],
       },
-      takeaway: "설비이용률 15%면 연 **52.56GWh**를 냅니다",
-      narration: "센터 계약 용량과 같은 40MW 태양광을 짓고 한 해 평균 15%만큼 발전한다고 가정하면 연 52.56GWh가 나오는데, 이용률 15%는 설명용이고 실제 값은 설비와 지역마다 다릅니다.",
+      takeaway: "설비이용률 15%면 연 **52.56GWh**를 낸다",
+      narration: "센터 계약 용량과 같은 40MW 태양광을 짓고 한 해 평균 15%만큼 발전한다고 가정하면 연 52.56GWh가 나온다. 이용률 15%는 설명용이고 실제 값은 설비와 지역마다 다르다.",
       mentions: ["40MW", "태양광", "52.56GWh"],
     },
     {
@@ -166,8 +166,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "grid", to: "load", kind: "payload" }],
         highlight: ["share", "grid"],
       },
-      takeaway: "나머지 **81.25%**는 다른 곳에서 와야 합니다",
-      narration: "연 280.32GWh 가운데 태양광이 대는 몫은 52.56GWh로 18.75%이고, 나머지 81.25%는 밤과 흐린 날에 한전이나 다른 전원에서 와야 합니다.",
+      takeaway: "나머지 **81.25%**는 다른 곳에서 와야 한다",
+      narration: "연 280.32GWh 가운데 태양광이 대는 몫은 52.56GWh, 곧 18.75%다. 나머지 81.25%는 밤과 흐린 날에 한전이나 다른 전원에서 와야 한다.",
       mentions: ["18.75%", "한전", "81.25%"],
     },
     {
@@ -181,8 +181,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 214, text: "계약 용량 40MW의 5.3배", tone: "muted", anchor: "middle" }],
         highlight: ["big"],
       },
-      takeaway: "연 합계만 맞추려면 설비가 **약 213MW**입니다",
-      narration: "연 280.32GWh를 태양광만으로 채우려면 한 해 1,314시간에 해당하는 발전을 내는 설비가 필요하고 그 크기는 약 213MW인데, 이는 센터 계약 용량 40MW의 5.3배라서 태양광만으로 연 합계를 맞추는 구상은 터무니없이 커집니다.",
+      takeaway: "연 합계만 맞추려면 설비가 **약 213MW**다",
+      narration: "연 280.32GWh를 태양광만으로 채우려면 한 해 1,314시간 분량을 발전하는 약 213MW 설비가 필요하다. 센터 계약 용량 40MW의 5.3배라서, 태양광만으로 연 합계를 맞추는 구상은 터무니없이 커진다.",
       mentions: ["213MW", "5.3배", "센터"],
     },
     {
@@ -196,8 +196,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 214, text: "남는 181MW는?", tone: "warn", anchor: "middle" }, { x: 144, y: 242, text: "213 − 32 = 181", tone: "muted", anchor: "middle" }],
         highlight: ["noon"],
       },
-      takeaway: "한낮에는 **181MW**가 남습니다",
-      narration: "한낮 최대 출력에서 213MW 가운데 센터가 쓰는 32MW를 빼면 181MW가 남는데, 이 남는 전기를 계약상 누구에게 어떻게 파는지는 제도와 계약에 달려 있어 이 글은 단정하지 않습니다.",
+      takeaway: "한낮에는 **181MW**가 남는다",
+      narration: "한낮 최대 출력 213MW에서 센터가 쓰는 32MW를 빼면 181MW가 남는다. 이 남는 전기를 계약상 누구에게 어떻게 파는지는 제도와 계약에 달려 있어 이 글은 단정하지 않는다.",
       mentions: ["213MW", "32MW", "181MW"],
     },
     {
@@ -210,8 +210,8 @@ export const PPA_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "grid", to: "load", kind: "payload" }],
         highlight: ["grid", "sun"],
       },
-      takeaway: "밤에는 **한전**이 채웁니다",
-      narration: "해가 진 뒤에는 태양광이 0이 되니 센터는 한전에서 계속 전기를 받아야 하고, 직접 PPA는 이 보조 공급 위에 얹는 계약이라서 센터의 전기 인입이 줄어드는 것이 아닙니다.",
+      takeaway: "밤에는 **한전**이 채운다",
+      narration: "해가 진 뒤에는 태양광이 0이라 센터는 한전에서 계속 전기를 받아야 한다. 직접 PPA는 이 보조 공급 위에 얹는 계약이어서 센터의 전기 인입이 줄어드는 것은 아니다.",
       mentions: ["한전", "태양광", "센터"],
     },
   ],
@@ -228,7 +228,7 @@ const DOOR = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "door
 export const SELFGEN_SHORT: ShortExplainerSpec = {
   id: "dc-selfgen",
   tag: "자가 발전",
-  question: "발전소 옆에 지으면 전기를 바로 받을 수 있나?",
+  question: "발전소 옆이면 바로 받나?",
   scenes: [
     {
       label: "원칙",
@@ -240,8 +240,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "plant", to: "market", kind: "payload" }, { from: "market", to: "kepco", kind: "payload" }],
         highlight: ["plant", "market"],
       },
-      takeaway: "발전사업자는 **전력시장**에서 거래합니다",
-      narration: "발전사업자와 전기판매사업자는 전력시장에서 거래해야 한다는 것이 원칙이어서, 발전소가 사용자 바로 옆에 있어도 전기는 시장을 거쳐 한전을 통해 사용자에게 돌아옵니다.",
+      takeaway: "발전사업자는 **전력시장**에서 거래한다",
+      narration: "발전사업자와 전기판매사업자는 전력시장에서 거래하는 것이 원칙이다. 그래서 발전소가 사용자 바로 옆에 있어도 전기는 시장을 거쳐 한전을 통해 사용자에게 돌아온다.",
       mentions: ["발전소", "전력시장", "한전"],
     },
     {
@@ -254,8 +254,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 226, text: "전기사업 허가 필요", tone: "warn", anchor: "middle" }],
         highlight: ["dc"],
       },
-      takeaway: "바로 팔려면 **전기사업 허가**를 따로 받아야 합니다",
-      narration: "발전소가 옆 센터에 전기를 직접 팔면 그것 자체가 전기사업이라 종류별 허가를 받아야 하고, 법은 동일인에게 두 종류 이상의 전기사업을 허가하지 않는 것을 원칙으로 해서 발전과 판매를 한 곳이 겸하기 어렵습니다.",
+      takeaway: "바로 팔려면 **전기사업 허가**를 따로 받아야 한다",
+      narration: "발전소가 옆 센터에 직접 팔면 그것 자체가 전기사업이라 종류별 허가가 필요하다. 법은 한 사람에게 두 종류 이상의 전기사업을 허가하지 않는 것이 원칙이어서 발전과 판매를 겸하기 어렵다.",
       mentions: ["전기사업 허가", "센터"],
     },
     {
@@ -269,8 +269,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 100, text: "시장 판매는 예외만", tone: "muted", anchor: "middle" }, { x: 144, y: 126, text: "연 생산 30% 미만", tone: "accent", anchor: "middle" }, { x: 144, y: 226, text: "남는 전기는 원칙상 불가", tone: "warn", anchor: "middle" }],
         highlight: ["self"],
       },
-      takeaway: "**자가용**은 남는 전기를 시장에 팔 수 없습니다",
-      narration: "자기 부지에 발전기를 두고 자기가 쓰는 것은 전기사업 허가 대상이 아니지만, 이 설비가 만든 전력은 시장에서 거래할 수 없고 시행령이 정한 예외만 허용되며 태양광이 아닌 설비는 연 생산량의 30% 미만만 거래할 수 있습니다.",
+      takeaway: "**자가용**은 남는 전기를 시장에 팔 수 없다",
+      narration: "자기 부지의 발전기로 자기가 쓰는 것은 전기사업 허가 대상이 아니다. 다만 그 전력은 시행령의 예외를 빼면 시장에서 거래할 수 없고, 태양광이 아닌 설비는 연 생산량의 30% 미만만 거래할 수 있다.",
       mentions: ["자가용", "30% 미만"],
     },
     {
@@ -284,8 +284,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 226, text: "구역 수요의 50% 이상", tone: "accent", anchor: "middle" }],
         highlight: ["door"],
       },
-      takeaway: "구역전기는 발전설비가 **35MW 이하**입니다",
-      narration: "구역전기사업은 35MW 이하의 발전설비로 특정 공급구역의 수요에 맞춰 시장을 거치지 않고 공급하는 사업이고 허가 때 구역 수요의 50% 이상을 댈 공급 능력을 갖춰야 해서, 평균 32MW를 쓰는 센터 전부를 혼자 대기에는 여유가 모자랍니다.",
+      takeaway: "구역전기는 발전설비가 **35MW 이하**다",
+      narration: "구역전기사업은 35MW 이하 발전설비로 특정 공급구역의 수요에 맞춰 시장을 거치지 않고 공급한다. 허가 때 구역 수요의 50% 이상을 댈 능력을 갖춰야 해서, 평균 32MW를 쓰는 센터 전부를 혼자 대기에는 여유가 모자란다.",
       mentions: ["구역전기사업", "35MW 이하", "50% 이상"],
     },
     {
@@ -299,8 +299,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 226, text: "직접 거래, REC 없음", tone: "accent", anchor: "middle" }],
         highlight: ["door"],
       },
-      takeaway: "**분산특구** 안에서는 직접 팔 수 있습니다",
-      narration: "분산에너지 특화지역에 발전설비를 둔 사업자는 시장을 거치지 않고 특구 안 사용자에게 직접 공급하며 요금과 조건을 개별 협의할 수 있고, 모자라거나 남는 전기는 별도로 거래합니다.",
+      takeaway: "**분산특구** 안에서는 직접 팔 수 있다",
+      narration: "분산에너지 특화지역에 발전설비를 둔 사업자는 시장을 거치지 않고 특구 안 사용자에게 직접 공급하며 요금과 조건을 개별 협의할 수 있다. 모자라거나 남는 전기는 별도로 거래한다.",
       mentions: ["분산특구", "직접"],
     },
     {
@@ -313,8 +313,8 @@ export const SELFGEN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "plant", to: "dc", kind: "payload" }],
         highlight: ["door"],
       },
-      takeaway: "**송전제약** 지역의 **신규 시설**이면 받습니다",
-      narration: "송전선 용량이 모자라 시장에 팔지 못하는 전기는 발전설비 인접 지역의 신규 시설에 직접 공급할 수 있는데, 이 사업의 세부는 장관 고시에 위임돼 있고 고시 원문과 실제 사례는 확인하지 못했습니다.",
+      takeaway: "**송전제약** 지역의 **신규 시설**이면 받는다",
+      narration: "송전선 용량이 모자라 시장에 못 파는 전기는 발전설비 인접 지역의 신규 시설에 직접 공급할 수 있다. 사업의 세부는 장관 고시에 위임돼 있고 고시 원문과 실제 사례는 확인하지 못했다.",
       mentions: ["송전제약", "신규 시설"],
     },
   ],

@@ -6,7 +6,7 @@ import Limits from "./gpu-node-failure-triage-and-ettr/Limits";
 /**
  * GPU 노드 고장을 분류하고 자동 복구를 ETTR로 읽기
  *
- * 쇼츠: ./gpu-node-failure-triage-and-ettr/viz/{triage,stack,ettr}.shorts.ts
+ * 쇼츠: ./gpu-node-failure-triage-and-ettr/viz/{triage,classes,isolation,stack,cross,ettr,limits}.shorts.ts
  * 근거(2026-12-24에 직접 열어 확인): Meta의 연구용 클러스터 신뢰성 분석(arXiv HTML), ByteDance의 학습 인프라 논문(arXiv HTML),
  *   NVIDIA GPU 디버그 가이드의 노드 분류 표. 출처 주소는 등록 모듈 EVIDENCE에만 둔다.
  * 소유 범위: 고장 가시성 세 부류, Xid 조치표의 자동화 해석, 과잉 축출·스택 묶음·예비 노드, MTTF와 ETTR 계산, 이력으로 문제 노드 빼기.

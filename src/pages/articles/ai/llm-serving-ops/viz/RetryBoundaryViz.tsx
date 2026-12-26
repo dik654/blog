@@ -22,7 +22,7 @@ export default function RetryBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Retry boundary"
-      title="재시도 가능 여부는 오류 코드보다 외부 효과가 시작됐는지로 나눕니다"
+      title="다시 보내도 되는지는 오류 코드보다 외부 효과가 시작됐는지로 가른다"
     >
       <div className="grid gap-4 md:grid-cols-3">
         {states.map(([title, signal, action], index) => (

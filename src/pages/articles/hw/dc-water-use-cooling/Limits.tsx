@@ -39,7 +39,7 @@ export default function Limits() {
         <h2 className="mb-6 text-2xl font-bold">9. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            아래 자료는 2026-12-25에 직접 열어 확인한 것입니다. 열 1MW, 농축 배수, IT 10MW, 더운 날 연 10%는 설명을 위한 가정이고, 증발량과 보충수와 WUE는 이 글에서 계산했습니다.
+            아래 자료는 2026-12-25에 직접 열어 확인한 것이다. 열 1MW, 농축 배수, IT 10MW, 더운 날 연 10%는 설명을 위한 가정이고, 증발량과 보충수와 WUE는 이 글에서 계산했다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -54,37 +54,37 @@ export default function Limits() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            열지 못했거나 찾지 못해 쓰지 않은 것이 있습니다. 싱가포르 정부의 물 사용 집계와 AWS의 WUE는 문서를 읽어내지 못해 숫자를 쓰지 않았고, 구글의 WUE 수치는 공개 페이지에서 찾지 못했습니다. Fairwater 설계의 구성 비율과 참조 설계의 45°C 수냉 문장도 이 글에서 다시 열지 못했습니다.
+            열지 못했거나 찾지 못해 쓰지 않은 것도 있다. 싱가포르 정부의 물 사용 집계와 AWS의 WUE는 문서를 읽어내지 못해 숫자를 쓰지 않았고, 구글의 WUE 수치는 공개 페이지에서 찾지 못했다. Fairwater 설계의 구성 비율과 참조 설계의 45°C 수냉 문장도 이 글에서 다시 열지 못한 채로 둔 것이다.
           </p>
           <p className="leading-7">
-            국내 쪽으로는 데이터센터의 물 사용량 통계, 센터별 용수 계약, 수도법과 용수 관련 인허가의 데이터센터 적용 여부를 확인하지 못했습니다. FEMP 문서의 블로다운 50% 감소는 이 글의 식이 내는 60%와 다르고 원인을 밝히지 못했습니다. 전력을 만드는 데 드는 물(간접 사용)은 계산에 넣지 않았습니다.
+            국내 쪽의 빈칸은 데이터센터의 물 사용량 통계와 센터별 용수 계약, 그리고 수도법과 용수 관련 인허가의 데이터센터 적용 여부인데, 모두 확인하지 못한 것이다. FEMP 문서의 블로다운 50% 감소는 이 글의 식이 내는 60%와 다르며, 원인은 밝히지 못했다. 전력을 만드는 데 드는 물(간접 사용)은 계산에 넣지 않았다.
           </p>
           <p className="leading-7">
-            냉각 설비의 운영은 <Link to="/cs/gpu/dc-cooling-operations">데이터센터 냉각 운영</Link>에, 수냉이 건물에 요구하는 것은 <Link to="/cs/gpu/dc-liquid-cooling-building-retrofit">수냉이 건물에 요구하는 것</Link>에 있습니다.
+            냉각 설비의 운영은 <Link to="/cs/gpu/dc-cooling-operations">데이터센터 냉각 운영</Link>에, 수냉이 건물에 요구하는 것은 <Link to="/cs/gpu/dc-liquid-cooling-building-retrofit">수냉이 건물에 요구하는 것</Link>에 있다.
           </p>
         </div>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 조건을 바꾸면 결과가 어떻게 될까요</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 조건을 바꾸면 결과는 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            열 1MW를 한 시간 증발로 버리면 물이 몇 리터 증발할까요? (답: 약 1,488L, 3절)
+            열 1MW를 한 시간 증발로 버리면 물이 몇 리터 증발할까? (답: 약 1,488L, 3절)
           </p>
           <p className="leading-7">
-            농축 배수가 3일 때와 6일 때 보충수는 각각 얼마이고 몇 퍼센트 줄까요? (답: 2,232L와 1,786L, 20% 감소, 3절)
+            농축 배수 3일 때와 6일 때 보충수는 각각 얼마이며 몇 퍼센트 줄어들까? (답: 2,232L와 1,786L, 20% 감소, 3절)
           </p>
           <p className="leading-7">
-            IT 10MW 홀이 열을 전부 증발로 버리고 농축 배수가 4라면 시간당 증발과 보충수는 얼마일까요? (답: 약 14,881L와 약 19,840L, 3절)
+            IT 10MW 홀이 열을 전부 증발로 버리고 농축 배수가 4라면 시간당 증발과 보충수는 얼마일까? (답: 약 14,881L와 약 19,840L, 3절)
           </p>
           <p className="leading-7">
-            같은 홀에서 증발이 필요한 시간이 연 10%뿐이면 연 물 사용량과 WUE는 어떻게 될까요? (답: 약 17,400m³, 약 0.2L/kWh, 4절)
+            같은 홀에서 증발이 필요한 시간이 연 10%뿐이라면 연 물 사용량과 WUE는? (답: 약 17,400m³, 약 0.2L/kWh, 4절)
           </p>
           <p className="leading-7">
-            수냉 랙을 쓰는 센터의 물 사용량을 가르는 것은 서버 쪽 물일까요, 건물이 열을 마지막에 버리는 장치일까요? (답: 마지막 장치, 6절)
+            수냉 랙을 쓰는 센터의 물 사용량을 가르는 것은 서버 쪽 물일까, 건물이 열을 마지막에 버리는 장치일까? (답: 마지막 장치, 6절)
           </p>
           <p className="leading-7">
-            물을 안 쓰는 건식 설계로 바꾸면 무엇을 치러야 할까요? (답: 팬과 냉동기 전력으로 PUE가 오르고 가장 더운 날은 보조가 필요, 5절·7절)
+            물을 안 쓰는 건식 설계로 바꾸면 무엇을 치러야 할까? (답: 팬과 냉동기 전력으로 PUE가 오르고 가장 더운 날은 보조가 필요, 5절·7절)
           </p>
         </div>
       </section>

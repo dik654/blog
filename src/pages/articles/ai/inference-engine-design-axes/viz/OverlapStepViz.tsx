@@ -62,7 +62,7 @@ const SCENES: readonly Scene[] = [
     reads: [],
     end: 24,
     idle: 8,
-    note: "CPU가 앞 결과를 확인하고 다음 batch를 만드는 2칸 동안 GPU가 놉니다. step 네 번에 빈칸이 2×4 = 8칸이고 끝나는 시각은 24입니다.",
+    note: "CPU가 앞 결과를 확인하고 다음 batch를 만드는 2칸 동안 GPU가 논다. step 네 번이면 빈칸이 2×4 = 8칸이고, 끝나는 시각은 24다.",
   },
   {
     label: "겹침 · 준비를 뒤에 숨김",
@@ -70,7 +70,7 @@ const SCENES: readonly Scene[] = [
     reads: [],
     end: 18,
     idle: 2,
-    note: "GPU가 step 1을 계산하는 동안 CPU가 step 2를 미리 만듭니다. 첫 준비 2칸만 남고 나머지 빈칸이 사라져 18에 끝납니다.",
+    note: "GPU가 step 1을 계산하는 동안 CPU가 step 2를 미리 만든다. 첫 준비 2칸만 남고 나머지 빈칸이 사라져 18에 끝난다.",
   },
   {
     label: "결과를 한 step 늦게 읽음",
@@ -81,7 +81,7 @@ const SCENES: readonly Scene[] = [
     ],
     end: 18,
     idle: 2,
-    note: "step 2를 만들 때는 step 1이 아직 계산 중이라 그 결과를 모릅니다. step 1의 결과는 GPU가 step 2를 도는 동안 읽습니다. 화살표가 한 step씩 뒤로 밀려 있습니다.",
+    note: "step 2를 만들 때는 step 1이 아직 계산 중이라 그 결과를 모른다. step 1의 결과는 GPU가 step 2를 도는 동안에야 읽으니, 화살표가 한 step씩 뒤로 밀려 있다.",
   },
   {
     label: "끝 token 뒤 1 token 더",
@@ -92,7 +92,7 @@ const SCENES: readonly Scene[] = [
     ],
     end: 18,
     idle: 2,
-    note: "요청 R이 step 2에서 끝 token을 냈다고 합시다. CPU가 그 사실을 읽는 시각 11에는 R이 든 step 3이 이미 GPU에 올라가 있어 R의 token 하나를 더 계산하고 버립니다.",
+    note: "요청 R이 step 2에서 끝 token을 냈다고 하자. CPU가 그 사실을 읽는 시각 11에는 R이 든 step 3이 이미 GPU에 올라가 있어, R의 token 하나를 더 계산하고 버린다.",
   },
 ];
 
@@ -136,9 +136,9 @@ export default function OverlapStepViz() {
   return (
     <VizFrame
       eyebrow="Overlap scheduling"
-      title="다음 batch 준비를 GPU 계산 뒤에 숨기면 결과를 한 step 늦게 읽습니다"
-      description="위 줄은 CPU, 아래 줄은 GPU입니다. 보라 칸 숫자는 CPU가 준비하는 step, 파랑 칸 숫자는 GPU가 계산하는 step, 초록 화살표는 CPU가 그 step의 결과를 읽는 시각입니다. 한 칸은 시간 1단위입니다."
-      note="(가정) 준비 2단위·계산 4단위는 설명용 값입니다. 세 엔진의 기본값이 겹침이라는 사실만 본문의 원문에서 확인했고 실제 시간 비율은 모델과 batch에 따라 다릅니다."
+      title="batch 준비를 계산 뒤에 숨기면 결과가 한 step 늦다"
+      description="위 줄은 CPU, 아래 줄은 GPU다. 보라 칸 숫자는 CPU가 준비하는 step, 파랑 칸 숫자는 GPU가 계산하는 step, 초록 화살표는 CPU가 그 step의 결과를 읽는 시각이다. 한 칸은 시간 1단위다."
+      note="(가정) 준비 2단위·계산 4단위는 설명용 값이다. 원문에서 확인한 것은 세 엔진의 기본값이 겹침이라는 사실뿐이고, 실제 시간 비율은 모델과 batch마다 다르다."
     >
       <div
         id={scenes.playbackId}

@@ -11,8 +11,8 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
  */
 export const MODEL_LOAD_OVERLAP_SHORT: ShortExplainerSpec = {
   id: "model-load-overlap",
-  tag: "모델 올리기 · 구간 겹침",
-  question: "16 GB를 올리는 세 구간을 겹치면 시간이 왜 가장 느린 구간으로 모일까?",
+  tag: "구간 겹침",
+  question: "구간을 겹치면 왜 빠를까?",
   scenes: [
     {
       label: "세 구간",

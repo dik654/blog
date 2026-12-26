@@ -12,7 +12,7 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
 export const ETTR_TIMELINE_SHORT: ShortExplainerSpec = {
   id: "gpu-ettr-timeline",
   tag: "ETTR · 계산",
-  question: "고장 한 번에 평균 얼마를 잃고, 그게 ETTR을 얼마나 깎을까?",
+  question: "고장은 ETTR을 얼마나 깎나?",
   scenes: [
     {
       label: "날린 계산",
@@ -69,15 +69,15 @@ export const ETTR_TIMELINE_SHORT: ShortExplainerSpec = {
     },
     {
       label: "16,384장",
-      title: "GPU가 16배가 되면 같은 설정에서 0.71로 내려간다",
+      title: "16,384장의 외삽 간격이면 ETTR은 약 0.71이다",
       subtitle: "1.8 ÷ (1.8 + 0.75)",
       diagram: {
         nodes: [row("m", "고장 간격", "1.8시간(16,384 GPU 외삽)", 0, "warn"), row("l", "손실 L", "0.75시간 그대로", 1, "base"), row("e", "ETTR", "1.8 ÷ 2.55 ≈ 0.71", 2, "warn")],
         edges: [{ from: "m", to: "l", dir: "none" }, { from: "l", to: "e" }],
         highlight: ["m", "e"],
       },
-      takeaway: "같은 설정의 **ETTR**이 0.71로 떨어진다",
-      narration: "16,384 GPU의 외삽 고장 간격 1.8시간에 같은 손실 L 0.75시간을 넣으면 ETTR이 약 0.71이 된다. 고장 간격이 짧아진 만큼 손해가 커진 것이다.",
+      takeaway: "외삽값으로 센 **ETTR**은 약 0.71이다",
+      narration: "16,384 GPU의 외삽 고장 간격 1.8시간에 같은 손실 L 0.75시간을 넣으면 ETTR이 약 0.71이 된다. 앞 장면의 7.9시간은 관측값이라 두 값의 차이가 모두 GPU 수 때문은 아니다.",
       mentions: ["고장 간격", "손실 L", "ETTR"],
     },
     {
@@ -92,7 +92,21 @@ export const ETTR_TIMELINE_SHORT: ShortExplainerSpec = {
       takeaway: "**손실 L**을 줄이면 ETTR이 돌아온다",
       narration: "체크포인트 주기를 10분, 재시작 준비를 5분으로 줄이면 손실 L은 재시작 5분과 날린 계산 5분을 합친 10분이 되어, 같은 고장 간격에서도 ETTR이 약 0.92로 오른다.",
       mentions: ["손실 L", "고장 간격", "ETTR", "재시작"],
-      
+    },
+    {
+      label: "횟수",
+      title: "문제 노드를 미리 빼면 고장이 덜 온다",
+      subtitle: "며칠에서 몇 주의 이력을 본다",
+      diagram: {
+        nodes: [row("bad", "문제 노드 40대", "이력으로 찾아 뺀다", 0, "warn"), row("m", "고장 간격", "횟수가 줄면 늘어남", 1, "accent"), row("rate", "작업 실패율", "14% → 4% (저자 보고)", 2, "base")],
+        edges: [{ from: "bad", to: "m" }],
+        highlight: ["bad", "rate"],
+      },
+      takeaway: "**손실 L**과 달리 이쪽은 **고장 간격**을 늘린다",
+      narration: "Meta는 두 클러스터에서 문제 노드 40대를 찾았고 512 GPU 이상의 작업 실패율이 14%에서 4%로 내려갔다고 보고한다. 손실 L을 줄이는 대신 고장 간격을 늘리는 길이다.",
+      mentions: ["문제 노드 40대", "작업 실패율", "고장 간격"],
+      // 손실 L은 이 장면이 대비해 말하는 앞 장면의 값이라 그림에 다시 그리지 않는다.
+      textOnly: ["손실 L"],
     },
   ],
 };

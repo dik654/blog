@@ -11,8 +11,8 @@ export default function SignalControlViz() {
   return (
     <VizFrame
       eyebrow="Closed-loop operations"
-      title="증상, 압력, 원인, 조치를 한 request 흐름으로 연결합니다"
-      description="GPU utilization 하나는 원인 후보일 뿐입니다. 사용자가 겪는 증상에서 출발해 압력과 원인을 좁힌 뒤, 변경 결과를 같은 SLI로 다시 검증합니다."
+      title="증상, 압력, 원인, 조치를 request 흐름 하나로 잇는다"
+      description="GPU utilization 하나는 원인 후보일 뿐이다. 사용자가 겪는 증상에서 출발해 압력과 원인을 좁히고, 바꾼 결과는 같은 SLI로 다시 검증한다."
     >
       <div className="divide-y divide-border/70">
         {rows.map(([layer, signals, decision]) => (

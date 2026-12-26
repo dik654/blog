@@ -6,13 +6,13 @@ const WIDE = 284;
 const row = (id: string, label: string, role: string, i: number, tone?: ShortTone): ShortNode => ({ id, label, role, x: 2, y: R[i], w: WIDE, tone });
 
 /**
- * 본문 대응: failure-classes, fast-isolation. 고장 하나가 감시기 → 스케줄러 → 예비 노드 → 재시작으로 이어지는 흐름.
+ * 본문 대응: overview. 고장 하나가 감시기 → 스케줄러 → 예비 노드 → 재시작으로 이어지는 흐름.
  * 요청·제어는 분홍 원, 데이터(로그·체크포인트)는 하늘색 네모. 노드 수는 설명용 가정이다.
  */
 export const TRIAGE_LADDER_SHORT: ShortExplainerSpec = {
-  id: "gpu-failure-triage-ladder",
+  id: "gpu-triage-ladder",
   tag: "GPU 고장 · 자동 격리",
-  question: "GPU 한 장이 사라지면 사람이 오기 전에 무엇이 일어날까?",
+  question: "사람 없이 무엇이 도나?",
   scenes: [
     {
       label: "신호",

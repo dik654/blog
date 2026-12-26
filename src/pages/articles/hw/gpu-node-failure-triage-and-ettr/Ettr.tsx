@@ -10,6 +10,7 @@ export default function Ettr() {
   return (
     <section id="ettr-and-history" data-teach-level="A" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">4. ETTR로 읽기: GPU가 늘면 고장 간격이 줄고, 그 비용은 체크포인트 주기가 정한다</h2>
+      <ShortExplainer spec={ETTR_TIMELINE_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           자동 복구가 잘 되는지는 감으로 말하기 어려워 비율로 잰다. ETTR(Effective Training Time Ratio)은 작업이 쓸 수 있었던 시계 시간 가운데 실제로 진도가 나간 시간의 비율이다. 진도가 안 나가는 시간으로는 대기, 고장 뒤 마지막 체크포인트 이후에 날린 계산, 재시작 준비가 있다.
@@ -54,7 +55,6 @@ export default function Ettr() {
           conclusion="고장이 잦아질수록 손실 L을 줄이는 일이 ETTR을 좌우하고, 크기가 계속 커지면 복구를 아무리 줄여도 한계에 부딪힌다."
           caveats={["ETTR 0.71과 0.92는 이 글의 가정이 만든 값이고 실측이 아니다.", "ByteDance는 9,600 GPU 작업을 석 달 돌려 ETTR 97%를 얻었다고 보고하지만 고장률과 설정이 달라 위 값과 직접 비교할 수 없다."]}
         />
-        <ShortExplainer spec={ETTR_TIMELINE_SHORT} />
         <h3 className="mt-8 text-xl font-semibold">작은 작업이 치르는 비용과 문제 노드</h3>
         <p className="leading-7">
           큰 작업만 보고 최적화하면 놓치는 비용이 있다. Meta의 분석에서 하드웨어 고장으로 잃은 goodput의 16%는 고장 난 작업 자신이 아니라, 그 작업이 다시 들어오면서 밀려난 다른 작업에서 나왔다. 큰 작업의 재시작이 작은 작업의 대기로 번지는 것이다.

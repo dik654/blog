@@ -14,9 +14,9 @@ const PIECE_KIB = VLLM_BLOCK * LAYER_KIB;
 const TOKEN_KIB = LAYERS * LAYER_KIB;
 
 const SCENES = [
-  { label: "칸 하나 = 한 층의 한 token", summary: `32층 × 4 KiB = ${TOKEN_KIB} KiB`, note: "가로가 token 32개, 세로가 층 32개입니다. 칸 하나에는 한 층에서 한 token의 K·V 4 KiB가 들어가고, 세로 한 줄을 모으면 token 하나의 KV 128 KiB입니다." },
-  { label: "TensorRT-LLM · block 1개", summary: "32 token × 128 KiB = 4 MiB", note: "TensorRT-LLM의 32칸 block 하나는 32개 층의 K·V를 모두 담습니다. 이 32 token은 4 MiB 한 덩어리입니다." },
-  { label: "vLLM · block 2개", summary: `${PIECES}번 × ${PIECE_KIB} KiB 복사`, note: "vLLM은 block 번호를 모든 층이 함께 쓰지만 저장은 층마다 따로 된 tensor에 있습니다. 같은 32 token을 host(CPU 쪽 메모리)로 옮기면 block 2개 × 층 32개 = 64번의 64 KiB 복사가 됩니다." },
+  { label: "칸 하나 = 한 층의 한 token", summary: `32층 × 4 KiB = ${TOKEN_KIB} KiB`, note: "가로가 token 32개, 세로가 층 32개다. 칸 하나에 한 층의 한 token K·V 4 KiB가 들어가고, 세로 한 줄을 모으면 token 하나의 KV 128 KiB가 된다." },
+  { label: "TensorRT-LLM · block 1개", summary: "32 token × 128 KiB = 4 MiB", note: "TensorRT-LLM의 32칸 block 하나는 32개 층의 K·V를 모두 담아서, 이 32 token이 4 MiB 한 덩어리다." },
+  { label: "vLLM · block 2개", summary: `${PIECES}번 × ${PIECE_KIB} KiB 복사`, note: "vLLM은 block 번호를 모든 층이 함께 쓰되 저장은 층마다 따로 된 tensor에 둔다. 그래서 같은 32 token을 host(CPU 쪽 메모리)로 옮기면 block 2개 × 층 32개 = 64번의 64 KiB 복사가 된다." },
 ] as const;
 
 const W = 360;
@@ -89,8 +89,8 @@ export default function KvLayerLayoutViz() {
   return (
     <SceneShell
       eyebrow="block 안의 층 배치"
-      title="같은 32 token이 한 덩어리일 수도, 64조각일 수도 있습니다"
-      description="Llama 3 8B 모양(층 32개, 층당 token 하나 4 KiB)으로 같은 32 token의 KV를 그렸습니다. 두 번째·세 번째 장면에서 진한 색 덩어리 하나가 따로 떨어져 저장된 한 단위입니다."
+      title="같은 32 token이 한 덩어리일까, 64조각일까"
+      description="Llama 3 8B 모양(층 32개, 층당 token 하나 4 KiB)으로 같은 32 token의 KV를 그렸다. 두 번째·세 번째 장면에서 진한 색 덩어리 하나가 따로 떨어져 저장되는 한 단위다."
       ariaLabel="TensorRT-LLM과 vLLM이 32 token의 KV를 층별로 배치하는 차이"
       scenes={SCENES}
       render={(active) => <Grid active={active} />}

@@ -7,7 +7,8 @@ import Limits from "./model-sleep-wake-and-load-time/Limits";
  * 안 쓰는 모델을 내렸다가 빨리 올리기: 재우기·깨우기와 로딩 시간 (추론 인프라 권 operate-serving 장)
  *
  * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./model-sleep-wake-and-load-time/viz/wake.shorts.ts (spec id model-sleep-wake, 감사: node scripts/audit-short-explainer.mjs --strict)
+ * 절마다 h2 바로 아래에 흐름 그림이 있다: ./model-sleep-wake-and-load-time/viz/{wake,overlap,format,sleep,tail,migrate,pick,limits}.shorts.ts (감사: node scripts/audit-short-explainer.mjs --strict)
+ * 글 머리 큰 그림: src/content/book-toc/flow/ai/articles/model-sleep-wake-and-load-time.shorts.ts (장면 1개 = 본문 절 1개)
  * 근거(2026-12-24에 열어 확인): vLLM 문서 Sleep Mode, ServerlessLLM 초록·본문, vLLM 문서 Disaggregated Prefilling. 못 연 것은 Limits의 상자에 적음.
  * 공유 숫자(모두 설명용 가정, 실측 아님):
  *   - 8B 모델 FP16 가중치 8×10⁹ × 2 byte = 16 GB. 원격 실효 1 GB/s 16초, NVMe 6 GB/s 2.67초, 고정 메모리→GPU 25 GB/s 0.64초.

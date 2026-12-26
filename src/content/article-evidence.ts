@@ -15989,19 +15989,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "The Llama 3 Herd of Models (arXiv:2407.21783) — 신뢰성 절",
       href: "https://arxiv.org/abs/2407.21783",
-      note: "54일 466건·예기치 않은 419건·약 78퍼센트가 하드웨어·CPU 두 건. HTML 본문에서 직접 확인함",
+      note: "54일 466건·예기치 않은 419건·약 78퍼센트가 하드웨어·CPU 두 건. HTML 본문에서 직접 확인했다",
     },
     {
       kind: "공식 문서",
       label: "Kubernetes Docs — Liveness, Readiness, and Startup Probes",
       href: "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
-      note: "준비 실패 시 EndpointSlice에서 파드 제거. 과부하 회복에도 readiness를 쓸 수 있다고 적힘. 직접 열어 확인함. 포화 연쇄는 이 글의 추론",
+      note: "준비 실패 시 EndpointSlice에서 파드가 제거된다. 과부하 회복에도 readiness를 쓸 수 있다고 적혀 있다. 직접 열어 확인했다. 포화 연쇄는 이 글의 추론이다",
     },
     {
       kind: "공식 문서",
       label: "etcd Docs — FAQ",
       href: "https://etcd.io/docs/v3.5/faq/",
-      note: "과반 합의와 홀수 구성 설명. 직접 열어 확인함",
+      note: "과반 합의와 홀수 구성을 설명한다. 직접 열어 확인했다",
     },
   ],
   "ai/own-vs-rent-inference-capacity": [
@@ -22527,7 +22527,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "vLLM v0.27.1 — vllm/config/vllm.py async scheduling default",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/config/vllm.py",
-      note: "1095–1143행. 맞지 않는 옵션이 없으면 async_scheduling=True",
+      note: "1095–1143행. 맞지 않는 옵션이 없으면 async_scheduling=True다",
     },
     {
       kind: "공식 코드",
@@ -22581,7 +22581,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Hugging Face text-generation-inference README",
       href: "https://github.com/huggingface/text-generation-inference",
-      note: "2026-10-14 확인. 유지보수 모드, vLLM·SGLang·llama.cpp 권장",
+      note: "2026-10-14 확인. 유지보수 모드이며 vLLM·SGLang·llama.cpp를 권장한다",
     },
   ],
   "ai/laya-system1-decision-model": [
@@ -23874,7 +23874,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 문서", label: "Uptime Institute · Tier 분류 설명", href: "https://uptimeinstitute.com/tiers", note: "Tier I~IV 정의, 인증을 자기들만 줄 수 있다는 주장. N+1·2N 표기는 이 페이지에 없음. 2026-12-25 확인(요약 도구)" },
     { kind: "공식 문서", label: "ASHRAE TC 9.9 · Emergence and Expansion of Liquid Cooling in Mainstream Data Centers (2021)", href: "https://www.ashrae.org/file%20library/technical%20resources/bookstore/emergence-and-expansion-of-liquid-cooling-in-mainstream-data-centers_wp.pdf", note: "코로케이션 서비스 수준 계약이 랙 근처 물을 배제하는 경우. PDF 본문을 추출해 확인" },
     { kind: "공식 문서", label: "소방청 · 전국 데이터센터 163개소 화재안전조사 보도자료 (2026-08-27)", href: "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156775483", note: "공공 65·민간 98, 9월 1일~10월 30일 조사 계획, 전산실·배터리실·UPS실 분리 여부 점검. 결과 수치는 없고 158곳 중 17곳은 원문에서 찾지 못함" },
-    { kind: "공식 규제 문서", label: "전력계통영향평가 제도 운영에 관한 규정 (기후에너지환경부고시 제2026-284호)", href: "https://www.law.go.kr/행정규칙/전력계통영향평가제도운영에관한규정", note: "통보서의 양도 금지와 1년 유효. ④ 글에서 고시문 본문으로 확인한 내용을 참조" },
+    { kind: "공식 규제 문서", label: "전력계통영향평가 제도 운영에 관한 규정 (기후에너지환경부고시 제2026-284호)", href: "https://www.law.go.kr/행정규칙/전력계통영향평가제도운영에관한규정", note: "통보서의 양도 금지와 1년 유효. 전력계통영향평가 글에서 고시문 본문으로 확인한 내용을 참조" },
   ],
   "cloud/dc-network-equipment-field-guide": [
     { kind: "공식 문서", label: "Arista 7060X5 데이터시트", href: "https://www.arista.com/assets/data/pdf/Datasheets/7060X5-Datasheet.pdf", note: "25.6Tbps, 공유 버퍼 114MB, 400G 지연 825ns부터(공급자 주장), 포트당 14W 미만" },

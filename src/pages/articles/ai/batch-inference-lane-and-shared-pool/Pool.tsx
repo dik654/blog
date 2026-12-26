@@ -12,6 +12,7 @@ export default function Pool() {
     <>
       <section id="shared-pool" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 한 풀을 나눠 쓰려면 보장분과 빌린 몫을 따로 적어 둔다</h2>
+        <ShortExplainer spec={BATCH_BORROW_RECLAIM_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             대화형과 배치가 같은 16장을 쓴다면, 아침에 대화형이 12장을 요구할 때 누가 양보할지가 미리 정해져 있어야 한다. 개념은 <Link to="/cs/ai/onprem-k8s-inference-platform#fixed-pool">고정 총량의 재배분</Link>에서 다뤘으니, 여기서는 쿠버네티스용 작업 대기열 Kueue가 그것을 어떻게 적는지 본다(공식 문서 2026-12-24 확인).
@@ -26,7 +27,6 @@ export default function Pool() {
             빌려 쓰는 것만으로는 모자라고, 대화형이 자기 기본 몫 12 안에서 자리를 요구할 때 배치가 빌린 8을 내놓게 하는 장치가 있어야 한다. 그 장치가 선점이다. 대화형 ClusterQueue의 reclaimWithinCohort를 Any로 두면, 기본 몫 안에 들어가는 대기 작업이 몫을 넘겨 쓰는 cohort 안의 작업을 우선순위와 무관하게 선점할 수 있다.
           </p>
         </div>
-        <ShortExplainer spec={BATCH_BORROW_RECLAIM_SHORT} />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-base">
             <thead>
@@ -67,6 +67,7 @@ export default function Pool() {
 
       <section id="preempt-cost" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 선점이 싼지 비싼지는 일감 조각의 크기에 달렸다</h2>
+        <ShortExplainer spec={BATCH_PREEMPT_COST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             쫓겨난 배치는 하던 일을 잃을 수 있다. 마지막 저장 지점 이후의 진행은 버려지고, 다시 GPU를 받으면 모델 가중치도 다시 올려야 하기 때문이다. 그러니 선점 비용은 일감을 얼마나 작은 조각으로 나눠 두었느냐에 달려 있다.
@@ -75,7 +76,6 @@ export default function Pool() {
             조각이 작으면 한 조각이 끝날 때마다 결과가 저장되므로, 쫓겨나도 진행 중이던 한 조각만 다시 하면 된다. 배치 API가 요청 하나하나를 독립된 건으로 받는 것도 건별로 끝난 결과를 보존하려는 구조와 맞닿아 있다. 아침 6시에 배치 8장이 회수되는 장면으로 계산해 보자.
           </p>
         </div>
-        <ShortExplainer spec={BATCH_PREEMPT_COST_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 한 번의 선점 비용"
           question="배치 8장이 회수될 때 조각 10분과 6시간은 각각 하루 일감의 몇 퍼센트를 낭비할까?"

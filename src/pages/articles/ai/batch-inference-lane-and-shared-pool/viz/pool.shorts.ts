@@ -2,14 +2,14 @@ import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-expla
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 대응: lane-math·deadline(빈 GPU-시간과 시간대) · shared-pool·preempt-cost(기본 몫, 빌림, 회수, 조각 크기).
+ * 본문 대응: lane-math(빈 GPU-시간) · deadline(시간대와 접수) · shared-pool·preempt-cost(기본 몫, 빌림, 회수, 조각 크기).
  * 숫자는 ../../batch-inference-lane-and-shared-pool.tsx 머리 주석의 공유 숫자(모두 설명용 가정)와 같다:
  *   풀 16장, 낮 10시간 대화형 12장·밤 14시간 4장 → 176 GPU-시간, 빈 208, 일감 55.6, 밤 12장이면 4.6시간, 낮 4장이면 13.9시간(낮에는 40까지).
  *   기본 몫 12 + 4, 배치는 8까지 빌려 12장, 선점 8장: 조각 10분이면 (40 + 32) GPU-분 ≈ 1.2 GPU-시간 = 2.2%, 조각 6시간이면 24.5 GPU-시간 = 44%.
  * 요청·회수(분홍 원)와 일감(하늘색 네모)을 나눠 그린다. 상자 id는 장면 사이에서 재사용한다.
  */
 
-/* ---------- 하루의 빈 시간과 배치 일감 ---------- */
+/* ---------- 하루의 빈 시간과 배치 일감(lane-math), 시간대와 접수(deadline) ---------- */
 
 const DAY = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "day", label: "낮 10시간", role, x: C[0], y: R[0], tone });
 const NIGHT = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "night", label: "밤 14시간", role, x: C[1], y: R[0], tone });
@@ -20,7 +20,7 @@ const RES = (label: string, role: string, tone?: ShortNode["tone"]): ShortNode =
 export const BATCH_DAY_PROFILE_SHORT: ShortExplainerSpec = {
   id: "batch-day-profile",
   tag: "배치 차선 · 하루 계산",
-  question: "대화형이 남기는 빈 시간에 하루 배치 일감이 들어갈까?",
+  question: "일감이 빈 시간에 들어갈까?",
   scenes: [
     {
       label: "쓴 양",
@@ -63,11 +63,46 @@ export const BATCH_DAY_PROFILE_SHORT: ShortExplainerSpec = {
       mentions: ["배치 일감", "208 GPU-시간", "3.7배"],
     },
     {
+      label: "전용",
+      title: "전용 GPU를 산다면 3장이 든다",
+      subtitle: "55.6 ÷ 24 = 2.3, 올려서 3장",
+      diagram: {
+        nodes: [DAY("빈 4장", "muted"), NIGHT("빈 12장", "muted"), TOTAL("빈 시간", "208 GPU-시간"), WORK("55.6 GPU-시간"), RES("전용 GPU", "3장", "warn")],
+        edges: [{ from: "total", to: "work" }, { from: "work", to: "res" }],
+        pulses: [{ from: "work", to: "res", kind: "payload" }],
+        highlight: ["res"],
+      },
+      takeaway: "**전용 GPU** 3장은 72 GPU-시간을 사서 55.6만 쓴다",
+      narration: "배치 일감만 돌리는 전용 GPU를 사면 하루 내내 써도 2.3장이 필요해 3장을 사게 된다. 72 GPU-시간을 확보하고 55.6만 쓰는 셈이다.",
+      mentions: ["전용 GPU", "배치 일감"],
+    },
+  ],
+};
+
+export const BATCH_DEADLINE_SHORT: ShortExplainerSpec = {
+  id: "batch-deadline",
+  tag: "배치 차선 · 마감 접수",
+  question: "마감 안에 끝낼 수 있나?",
+  scenes: [
+    {
+      label: "시간대",
+      title: "같은 일감도 언제 돌리느냐가 다르다",
+      subtitle: "밤은 12장, 낮은 4장이 빈다",
+      diagram: {
+        nodes: [DAY("빈 4장"), NIGHT("빈 12장", "accent"), WORK("55.6 GPU-시간")],
+        edges: [{ from: "night", to: "work", dir: "none" }],
+        highlight: ["night"],
+      },
+      takeaway: "빈 자리는 **밤 14시간**에 몰려 있다",
+      narration: "배치 일감 55.6 GPU-시간은 그대로인데, 낮 10시간에는 4장만 비고 밤 14시간에는 12장이 빈다.",
+      mentions: ["배치 일감", "낮 10시간", "밤 14시간"],
+    },
+    {
       label: "밤에",
       title: "밤에 12장으로 돌리면 4.6시간에 끝난다",
       subtitle: "55.6 ÷ 12",
       diagram: {
-        nodes: [NIGHT("빈 12장", "accent"), WORK("55.6 GPU-시간"), RES("소요", "4.6시간", "accent")],
+        nodes: [DAY("빈 4장", "muted"), NIGHT("빈 12장", "accent"), WORK("55.6 GPU-시간"), RES("소요", "4.6시간", "accent")],
         edges: [{ from: "night", to: "work", dir: "none" }, { from: "work", to: "res" }],
         pulses: [{ from: "work", to: "res", kind: "payload" }],
         highlight: ["res"],
@@ -81,14 +116,28 @@ export const BATCH_DAY_PROFILE_SHORT: ShortExplainerSpec = {
       title: "낮의 빈 4장으로는 10시간에 40밖에 못 한다",
       subtitle: "55.6 ÷ 4 = 13.9시간",
       diagram: {
-        nodes: [DAY("빈 4장", "warn"), WORK("55.6 GPU-시간"), RES("낮 10시간 처리", "40 GPU-시간", "warn")],
+        nodes: [DAY("빈 4장", "warn"), NIGHT("빈 12장", "muted"), WORK("55.6 GPU-시간"), RES("낮 처리량", "40 GPU-시간", "warn")],
         edges: [{ from: "day", to: "work", dir: "none" }, { from: "work", to: "res" }],
         pulses: [{ from: "work", to: "res", kind: "payload" }],
         highlight: ["res"],
       },
-      takeaway: "낮에만 돌리면 **13.9시간**이 걸려 마감을 넘긴다",
-      narration: "낮 10시간에는 4장만 비어 있어서 같은 배치 일감이 13.9시간 걸리고, 낮 안에는 40 GPU-시간밖에 처리하지 못한다. 그래서 마감은 시간대별 빈 양으로 센다.",
+      takeaway: "낮의 4장만 쓰면 **13.9시간**이 걸린다",
+      narration: "낮 10시간에는 4장만 비어 있어서 같은 배치 일감이 13.9시간 걸리고, 낮 안에는 40 GPU-시간밖에 처리하지 못한다.",
       mentions: ["낮 10시간", "배치 일감", "40 GPU-시간"],
+    },
+    {
+      label: "접수",
+      title: "마감까지의 빈 시간을 더해 보고 받는다",
+      subtitle: "모자라면 거절하거나 일부만",
+      diagram: {
+        nodes: [DAY("빈 4장", "muted"), NIGHT("빈 12장", "muted"), WORK("55.6 GPU-시간"), RES("접수 판정", "빈 양과 비교", "accent")],
+        edges: [{ from: "work", to: "res" }],
+        pulses: [{ from: "work", to: "res", kind: "request" }],
+        highlight: ["res"],
+      },
+      takeaway: "**접수 판정**은 마감 전 빈 양과 필요량을 견준다",
+      narration: "마감까지 예상되는 빈 시간이 배치 일감의 필요량보다 작으면 거절하거나 쪼개서 일부만 받는다. 마감을 넘긴 건은 만료 표시를 달아 돌려준다.",
+      mentions: ["접수 판정", "배치 일감"],
     },
   ],
 };
@@ -102,9 +151,9 @@ const LOSS = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "loss
 const WASTE = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "waste", label: "낭비", role, x: C[1], y: R[2], tone });
 
 export const BATCH_BORROW_RECLAIM_SHORT: ShortExplainerSpec = {
-  id: "batch-borrow-reclaim",
+  id: "batch-borrow",
   tag: "배치 차선 · 빌림과 회수",
-  question: "대화형이 돌아오면 배치는 빌린 몫을 어떻게 내놓을까?",
+  question: "빌린 몫은 어떻게 돌려주나?",
   scenes: [
     {
       label: "기본 몫",
@@ -155,7 +204,7 @@ export const BATCH_BORROW_RECLAIM_SHORT: ShortExplainerSpec = {
 export const BATCH_PREEMPT_COST_SHORT: ShortExplainerSpec = {
   id: "batch-preempt-cost",
   tag: "배치 차선 · 선점 비용",
-  question: "쫓겨난 배치는 조각 크기에 따라 얼마를 잃을까?",
+  question: "조각 크기로 얼마를 잃나?",
   scenes: [
     {
       label: "선점",

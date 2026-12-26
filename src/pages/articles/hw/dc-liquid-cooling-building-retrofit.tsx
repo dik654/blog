@@ -4,7 +4,7 @@ import Field from "./dc-liquid-cooling-building-retrofit/Field";
 import Limits from "./dc-liquid-cooling-building-retrofit/Limits";
 
 /**
- * 수냉은 건물에 무엇을 요구하나: 배관, 층고, 그리고 개조가 어려운 이유
+ * 수냉은 건물에 무엇을 요구하나: 배관·층고·개조
  *
  * 근거: .ops-logs/korea-ai-datacenter-build-research.md 4-C 7번, 4-E 13(b). 식과 물성은 2026-12-25에 다시 계산해 확인했다.
  *       열어서 확인한 원문(2026-12-25): ASHRAE TC 9.9 액체 냉각 백서(2021, PDF 본문 직접 추출), NIST Chemistry WebBook 물 포화 물성표,
