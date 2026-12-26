@@ -31,8 +31,10 @@ function walk(directory, out = []) {
   if (!fs.existsSync(directory)) return out;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name);
-    if (entry.isDirectory()) walk(full, out);
-    else if (entry.name.endsWith(".shorts.ts")) out.push(full);
+    if (entry.isDirectory()) {
+      // 글 머리 큰 그림 spec(flow/<카테고리>/articles)은 audit-article-head.mjs가 맡는다.
+      if (entry.name !== "articles") walk(full, out);
+    } else if (entry.name.endsWith(".shorts.ts")) out.push(full);
   }
   return out;
 }

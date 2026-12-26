@@ -18,6 +18,8 @@ export interface FlowScene {
    * 도입·정리 장면은 null.
    */
   target: string | null;
+  /** 글로 내려갈 때 장 그림에서 확대할 일과 그 앞뒤의 데이터. 목차 제목에서 추측하지 않는다. */
+  position?: { input: string; label: string; output: string };
 }
 
 export interface BookFlowEntry {

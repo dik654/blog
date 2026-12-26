@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
-import { checkShortExplainer, shortSceneRef } from "./short-explainer-check.ts";
+import { ARTICLE_HEAD_SCENE_MAX, checkShortExplainer, shortSceneRef } from "./short-explainer-check.ts";
 import { SHORT_ARROW, layoutShortDiagram, type LaidText } from "./short-explainer-layout.ts";
 import {
   SHORT_VIEW_HEIGHT,
@@ -292,7 +292,9 @@ function SceneCard({
   legendKinds,
   hasZoom,
   zoomEnter,
+  articleHead,
 }: {
+  articleHead: boolean;
   zoomEnter: boolean;
   spec: ShortExplainerSpec;
   scene: ShortScene;
@@ -303,47 +305,57 @@ function SceneCard({
   hasZoom: boolean;
 }) {
   const zoom = scene.diagram.zoom;
+  const diagram = (
+    <Diagram diagram={scene.diagram} animate={animate} active={active} zoomEnter={zoomEnter} title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`} />
+  );
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
-      <div>
-        <p data-se-text="title" className="text-[20px] font-black leading-7" style={{ color: COLOR.text }}>
-          {scene.title}
+    <div
+      className={articleHead
+        ? "flex min-w-0 flex-col gap-2 @min-[540px]:grid @min-[540px]:grid-cols-[minmax(288px,55%)_minmax(0,1fr)] @min-[540px]:gap-x-5"
+        : "flex min-w-0 flex-col gap-2.5 sm:gap-3"}
+    >
+      {articleHead && diagram}
+      <div className={articleHead ? "flex min-w-0 flex-col gap-2 self-center @min-[540px]:gap-3" : "contents"}>
+        <div>
+          <p data-se-text="title" className="text-[20px] font-black leading-7" style={{ color: COLOR.text }}>
+            {scene.title}
+          </p>
+          <p data-se-text="subtitle" className="mt-1 text-[15px] leading-[1.45]" style={{ color: COLOR.muted }}>
+            {scene.subtitle}
+          </p>
+        </div>
+        {hasZoom && !articleHead && (
+          <p data-se-text="small" className="flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
+            {zoom ? (
+              <>
+                <span style={{ color: COLOR.accent }}>확대</span>
+                {zoom.path.map((step, i) => (
+                  <Fragment key={step}>
+                    <span style={{ color: i === zoom.path.length - 1 ? COLOR.text : COLOR.muted }}>{step}</span>
+                    {i < zoom.path.length - 1 && <span style={{ color: COLOR.faint }}>›</span>}
+                  </Fragment>
+                ))}
+              </>
+            ) : (
+              <span style={{ color: COLOR.faint }}>전체 그림</span>
+            )}
+          </p>
+        )}
+        {!articleHead && diagram}
+        {legendKinds.size > 0 && <Legend kinds={legendKinds} />}
+        <p
+          data-se-text="takeaway"
+          className="rounded-lg border px-3 py-2 text-[17px] font-bold leading-[1.5]"
+          style={{ borderColor: "#78350f", backgroundColor: "#1a1408", color: COLOR.text }}
+        >
+          <Emphasis text={scene.takeaway} color={COLOR.accent} />
         </p>
-        <p data-se-text="subtitle" className="mt-1 text-[15px] leading-[1.45]" style={{ color: COLOR.muted }}>
-          {scene.subtitle}
-        </p>
+        {scene.footnote && (
+          <p data-se-text="small" className="text-[14px] leading-5" style={{ color: COLOR.faint }}>
+            {scene.footnote}
+          </p>
+        )}
       </div>
-      {hasZoom && (
-        <p data-se-text="small" className="flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
-          {zoom ? (
-            <>
-              <span style={{ color: COLOR.accent }}>확대</span>
-              {zoom.path.map((step, i) => (
-                <Fragment key={step}>
-                  <span style={{ color: i === zoom.path.length - 1 ? COLOR.text : COLOR.muted }}>{step}</span>
-                  {i < zoom.path.length - 1 && <span style={{ color: COLOR.faint }}>›</span>}
-                </Fragment>
-              ))}
-            </>
-          ) : (
-            <span style={{ color: COLOR.faint }}>전체 그림</span>
-          )}
-        </p>
-      )}
-      <Diagram diagram={scene.diagram} animate={animate} active={active} zoomEnter={zoomEnter} title={`${spec.question} — 장면 ${index + 1}: ${scene.title}`} />
-      {legendKinds.size > 0 && <Legend kinds={legendKinds} />}
-      <p
-        data-se-text="takeaway"
-        className="rounded-lg border px-3 py-2 text-[17px] font-bold leading-[1.5]"
-        style={{ borderColor: "#78350f", backgroundColor: "#1a1408", color: COLOR.text }}
-      >
-        <Emphasis text={scene.takeaway} color={COLOR.accent} />
-      </p>
-      {scene.footnote && (
-        <p data-se-text="small" className="text-[14px] leading-5" style={{ color: COLOR.faint }}>
-          {scene.footnote}
-        </p>
-      )}
     </div>
   );
 }
@@ -442,12 +454,15 @@ function useSpeech(enabled: boolean, text: string) {
 export default function ShortExplainer({
   spec,
   autoPlay = true,
+  articleHead = false,
   initialScene = 0,
   onSceneChange,
 }: {
   spec: ShortExplainerSpec;
   /** 처음 화면에 들어올 때 한 번 자동 재생할지 */
   autoPlay?: boolean;
+  /** 글 머리에서는 모든 장면의 그림이 같은 높이에서 시작하도록 질문과 그림을 먼저 둔다. */
+  articleHead?: boolean;
   /** 처음 보일 장면 번호(생략하면 첫 장면). 책 목차의 "지금 위치"가 쓴다. */
   initialScene?: number;
   /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
@@ -482,10 +497,10 @@ export default function ShortExplainer({
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
-    for (const issue of checkShortExplainer(spec)) {
+    for (const issue of checkShortExplainer(spec, articleHead ? { maxScenes: ARTICLE_HEAD_SCENE_MAX } : {})) {
       console.warn(`[ShortExplainer ${spec.id}] 장면 ${issue.scene}: ${issue.message}`);
     }
-  }, [spec]);
+  }, [spec, articleHead]);
 
   // 처음 화면 안으로 들어올 때 한 번만 자동 재생합니다. 사용자가 멈춘 뒤에는 다시 켜지 않습니다.
   useEffect(() => {
@@ -505,9 +520,43 @@ export default function ShortExplainer({
     (s) => `${s.title} — ${s.narration} 결론: ${s.takeaway.replace(/\*\*/g, "")}`,
   );
 
+  const speechButton = (
+    <button
+      type="button"
+      disabled={!speechSupported}
+      aria-pressed={speak}
+      data-speech-toggle
+      onClick={() => setSpeak((value) => !value)}
+      data-se-text="small"
+      className="h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-[14px] font-bold disabled:opacity-40"
+      style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
+    >
+      {speak ? "읽기 끄기" : "읽어 주기"}
+    </button>
+  );
+  const toolbar = (
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
+      {articleHead ? speechButton : (
+        <span
+          data-se-text="small"
+          className="min-w-0 rounded-full border px-2.5 py-0.5 text-[14px] font-bold"
+          style={{ borderColor: "#334155", color: COLOR.accent }}
+        >
+          {spec.tag}
+        </span>
+      )}
+      <div className="ml-auto flex shrink-0 items-center gap-1.5">
+        <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
+        <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
+          {active + 1}/{spec.scenes.length}
+        </span>
+      </div>
+    </div>
+  );
+
   return (
     <figure data-viz="short-explainer" data-short-id={spec.id} data-viz-name={spec.question} className="not-prose my-10 min-w-0">
-      <div data-viz-canvas className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:p-5">
+      <div data-viz-canvas className={articleHead ? "min-w-0" : "min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:p-5"}>
         <div
           ref={rootRef}
           id={scene.playbackId}
@@ -519,40 +568,19 @@ export default function ShortExplainer({
         >
           <div
             data-viz-live-only
-            className="flex min-w-0 flex-col gap-2.5 rounded-xl border p-2.5 sm:gap-3 sm:p-5"
+            className={articleHead ? "flex min-w-0 flex-col gap-2 rounded-lg border p-2.5 sm:p-4" : "flex min-w-0 flex-col gap-2.5 rounded-xl border p-2.5 sm:gap-3 sm:p-5"}
             style={{ backgroundColor: COLOR.card, borderColor: COLOR.cardBorder }}
           >
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
-              <span
-                data-se-text="small"
-                className="min-w-0 rounded-full border px-2.5 py-0.5 text-[14px] font-bold"
-                style={{ borderColor: "#334155", color: COLOR.accent }}
-              >
-                {spec.tag}
-              </span>
-              <div className="ml-auto flex shrink-0 items-center gap-1.5">
-                <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
-                <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
-                  {active + 1}/{spec.scenes.length}
-                </span>
-              </div>
-            </div>
+            {!articleHead && toolbar}
             <div className="flex min-w-0 items-start justify-between gap-2">
-              <p data-se-text="small" className="min-w-0 text-[14px] leading-5" style={{ color: COLOR.muted }}>
-                Q. {spec.question}
-              </p>
-              <button
-                type="button"
-                disabled={!speechSupported}
-                aria-pressed={speak}
-                data-speech-toggle
-                onClick={() => setSpeak((value) => !value)}
+              <p
                 data-se-text="small"
-                className="h-11 shrink-0 whitespace-nowrap rounded-full border px-3 text-[14px] font-bold disabled:opacity-40"
-                style={{ borderColor: speak ? COLOR.accent : "#334155", color: speak ? COLOR.accent : COLOR.muted }}
+                className={articleHead ? "min-w-0 text-base font-bold leading-6" : "min-w-0 text-[14px] leading-5"}
+                style={{ color: articleHead ? COLOR.text : COLOR.muted }}
               >
-                {speak ? "읽기 끄기" : "읽어 주기"}
-              </button>
+                {!articleHead && "Q. "}{spec.question}
+              </p>
+              {!articleHead && speechButton}
             </div>
             <div className="flex gap-1" aria-hidden="true">
               {spec.scenes.map((_, i) => (
@@ -575,6 +603,7 @@ export default function ShortExplainer({
               ))}
             </div>
             <StableSceneStack
+              className={articleHead ? "@container" : undefined}
               active={active}
               scenes={spec.scenes.map((s, i) => (
                 <SceneCard
@@ -586,10 +615,12 @@ export default function ShortExplainer({
                   animate={animate && i === active}
                   legendKinds={legendKinds}
                   hasZoom={hasZoom}
+                  articleHead={articleHead}
                   zoomEnter={Boolean(s.diagram.zoom) && (i === 0 || zoomKey(spec.scenes[i - 1]) !== zoomKey(s))}
                 />
               ))}
             />
+            {articleHead && toolbar}
           </div>
           <AnimatedSceneControls {...scene} labels={labels} />
           <StaticSceneList labels={labels} notes={notes} />

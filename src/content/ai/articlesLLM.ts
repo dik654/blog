@@ -614,7 +614,7 @@ export const llmArticles: Article[] = [
   ...vllmServingArticles,
   {
     slug: "llm-sampling-strategies",
-    title: "Sampling 전략은 temperature 로 분포를 바꾸고 top-k·top-p 로 자릅니다",
+    title: "Sampling 전략은 temperature로 분포를 바꾸고 top-k·top-p로 자른다",
     subcategory: "ai-llm-theory",
     sections: [
       { id: "problem", title: "결정적 tie-break 과 확률 재정규화 축의 선택" },

@@ -71,7 +71,7 @@ export const AI_BOOK_FLOW_SHORT: ShortExplainerSpec = {
     },
     {
       label: "4권",
-      title: "4권: 그 모델과 데이터가 어디서 만들어졌는지 돌아본다",
+      title: "4권: 그 모델을 데이터로 직접 만들고 검증한다",
       subtitle: "다음 층에서 확대: 4권의 일곱 부",
       diagram: {
         nodes: [REQ("지나온 요청", "muted"), V1(), V2(), V3(), V4("accent"), { id: "made", label: "만든 모델", role: "처음 그 모델", x: C[1], y: R[2], tone: "store" }],
@@ -79,8 +79,8 @@ export const AI_BOOK_FLOW_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "v4", to: "made", kind: "payload" }],
         highlight: ["v4", "made"],
       },
-      takeaway: "**4권 만들기**는 요청이 지나온 모델을 직접 만든다",
-      narration: "요청 하나가 지나온 길의 처음에는 모델이 있다. 4권 만들기는 데이터를 읽고 검증해 그 만든 모델을 직접 만들어 보는 권이다.",
+      takeaway: "**4권 만들기**는 모델을 직접 만들고 데이터로 검증한다",
+      narration: "요청 하나가 지나온 길의 처음에는 모델이 있다. 4권 만들기는 데이터를 읽고 기준선을 세우고 검증을 고정하며 모델을 직접 만드는 권이다. 그림의 만든 모델 상자는 그 결과를 하나로 줄여 그린 것이며, 4권의 부마다 만드는 모델은 서로 다르다.",
       mentions: ["4권 만들기", "만든 모델"],
     },
   ],

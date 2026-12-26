@@ -265,7 +265,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Tokenizer pipeline contract",
     definition:
-      "원문을 정규화하고 경계를 나눈 뒤 vocabulary token과 ID를 선택하고 special token을 더하는 단계, 그리고 그 결과를 model checkpoint와 함께 versioning하는 입력 계약입니다.",
+      "원문을 정규화하고 경계를 나눈 뒤 vocabulary token과 ID를 고르고 special token을 더하는 단계, 그리고 그 결과를 model checkpoint와 함께 versioning하는 입력 계약이다.",
     canonicalHref: "/cs/ai/tokenizer#overview",
   },
   "subword-bpe": {
@@ -274,7 +274,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Subword BPE",
     definition:
-      "현재 corpus 표현에서 자주 인접하는 symbol pair를 반복해서 병합하고, 그 순서를 encoding의 merge rank로 사용하는 subword 학습 방법입니다.",
+      "현재 corpus 표현에서 자주 이웃하는 symbol pair를 거듭 병합하고, 그 순서를 encoding의 merge rank로 쓰는 subword 학습 방법이다.",
     canonicalHref: "/cs/ai/tokenizer#bpe",
   },
   "wordpiece-maxmatch": {
@@ -283,7 +283,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "WordPiece maximum matching",
     definition:
-      "Pre-tokenized word의 현재 위치부터 vocabulary에 존재하는 가장 긴 조각을 고르고, 남은 suffix에 같은 절차를 반복하는 BERT-style encoding 방법입니다.",
+      "Pre-tokenized word의 현재 위치에서 시작해 vocabulary에 있는 가장 긴 조각을 고르고, 남은 suffix에 같은 절차를 되풀이하는 BERT-style encoding 방법이다.",
     canonicalHref: "/cs/ai/tokenizer#wordpiece",
   },
   "sentencepiece-toolkit": {
@@ -292,7 +292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "SentencePiece toolkit",
     definition:
-      "공백으로 먼저 단어를 나누지 않은 raw sentence에서 subword model을 학습하고 encoding·detokenization하는 toolkit으로, BPE와 Unigram을 모두 지원합니다.",
+      "공백으로 먼저 단어를 나누지 않은 raw sentence에서 subword model을 학습하고 encoding·detokenization까지 하는 toolkit이다. BPE와 Unigram을 모두 지원한다.",
     canonicalHref: "/cs/ai/tokenizer#sentencepiece",
   },
   "unigram-tokenizer": {
@@ -301,7 +301,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Unigram tokenizer",
     definition:
-      "Vocabulary piece의 확률을 학습하고 입력을 완전히 덮는 가능한 segmentation 가운데 log-probability 합이 큰 경로를 선택하거나 sampling하는 subword model입니다.",
+      "Vocabulary piece의 확률을 학습한 뒤, 입력을 빈틈없이 덮는 segmentation 가운데 log-probability 합이 큰 경로를 고르거나 sampling하는 subword model이다.",
     canonicalHref: "/cs/ai/tokenizer#sentencepiece",
   },
   "subword-regularization": {
@@ -310,7 +310,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Subword regularization",
     definition:
-      "학습 중 하나의 고정 segmentation만 사용하지 않고 model이 부여한 확률에 따라 여러 subword 경로를 sampling해 입력 분할 변화에 대한 견고성을 높이는 방법입니다.",
+      "학습 중에 segmentation 하나만 고집하지 않고 model이 부여한 확률대로 여러 subword 경로를 sampling해, 입력 분할이 달라져도 견디는 힘을 높이는 방법이다.",
     canonicalHref: "/cs/ai/tokenizer#sentencepiece",
   },
   "tokenizer-efficiency": {
@@ -319,7 +319,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tokenizer efficiency",
     definition:
-      "같은 원문을 몇 token으로 표현하는지 token-per-byte·byte-per-token과 길이 분포로 재되, coverage·truncation·downstream 품질과 함께 해석하는 평가 축입니다.",
+      "같은 원문을 몇 token으로 표현하는지 token-per-byte·byte-per-token과 길이 분포로 재는 평가 축이다. coverage·truncation·downstream 품질과 함께 읽어야 한다.",
     canonicalHref: "/cs/ai/tokenizer#comparison",
   },
   "tokenizer-checkpoint-compatibility": {
@@ -327,7 +327,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tokenizer–checkpoint compatibility",
     definition:
-      "Vocabulary row와 token ID, normalizer, pre-tokenizer, special-token 규칙이 model weight가 학습된 입력 의미와 정확히 일치해야 한다는 배포 계약입니다.",
+      "Vocabulary row와 token ID, normalizer, pre-tokenizer, special-token 규칙이 model weight가 학습된 입력 의미와 정확히 일치해야 한다는 배포 계약이다.",
     canonicalHref: "/cs/ai/tokenizer#comparison",
   },
   "distributional-hypothesis": {
@@ -24915,7 +24915,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Greedy vs sampling decision",
     ],
     definition:
-      "다음 token 을 고를 때 점수가 가장 높은 후보를 그대로 쓰는 결정적 tie-break(greedy·beam search)과, 확률 분포를 자르고 재정규화한 뒤 표본을 뽑는 확률적 규칙(temperature·top-k·top-p) 가운데 하나를 고르는 축으로, 축의 위치가 반복·다양성·정확성의 균형을 정합니다.",
+      "다음 token을 고를 때 점수가 가장 높은 후보를 그대로 쓰는 결정적 tie-break(greedy·beam search)과, 확률 분포를 자르고 재정규화한 뒤 표본을 뽑는 확률적 규칙(temperature·top-k·top-p) 가운데 하나를 고르는 축이다. 축의 위치가 반복·다양성·정확성의 균형을 정한다.",
     canonicalHref: "/cs/ai/llm-sampling-strategies#problem",
   },
   "top-k-truncation": {
@@ -24925,7 +24925,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Top-k truncation · top-k sampling",
     aliases: ["Top-k Sampling", "Top-k truncation", "k-best truncation"],
     definition:
-      "확률이 가장 큰 k 개 token 만 남기고 나머지를 0으로 만든 뒤, 남은 확률을 다시 1로 정규화해 표본을 뽑는 방법으로, k 는 분포 모양과 무관하게 고정된 개수를 남깁니다.",
+      "확률이 가장 큰 k개 token만 남기고 나머지를 0으로 만든 뒤, 남은 확률을 다시 1로 정규화해 표본을 뽑는 방법이다. k는 분포 모양과 무관하게 고정된 개수를 남긴다.",
     canonicalHref: "/cs/ai/llm-sampling-strategies#top-k",
   },
   "nucleus-top-p-truncation": {
@@ -24940,7 +24940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Nucleus truncation",
     ],
     definition:
-      "확률을 내림차순으로 누적해 그 합이 p 이상이 되는 최소 token 집합만 남기고 재정규화해 표본을 뽑는 방법으로, 남는 token 수가 분포가 뾰족한지 평평한지에 따라 매 step 달라집니다.",
+      "확률을 내림차순으로 누적해 그 합이 p 이상이 되는 최소 token 집합만 남기고 재정규화해 표본을 뽑는 방법이다. 남는 token 수는 분포가 뾰족한지 평평한지에 따라 매 step 달라진다.",
     canonicalHref: "/cs/ai/llm-sampling-strategies#top-p",
   },
   "test-time-compute": {
@@ -24950,7 +24950,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Test-time compute",
     aliases: ["Inference-time compute", "Test-time scaling"],
     definition:
-      "Model parameter 를 더 학습하는 대신 추론 시점에 더 많은 연산(여러 후보 생성, 긴 reasoning, 탐색)을 써서 답의 품질을 사는 축으로, 문제 난이도에 맞게 이 연산을 배분하는 것이 compute-optimal scaling 입니다.",
+      "Model parameter를 더 학습하는 대신 추론 시점에 더 많은 연산(여러 후보 생성, 긴 reasoning, 탐색)을 써서 답의 품질을 사는 축이다. 문제 난이도에 맞게 이 연산을 배분하는 것이 compute-optimal scaling이다.",
     canonicalHref: "/cs/ai/llm-sampling-strategies#test-time-compute",
   },
   "mla-kv-down-up-projection": {
@@ -25543,7 +25543,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Byte-level tokenization",
     aliases: ["Byte-Level BPE"],
     definition:
-      "Character나 subword 대신 UTF-8 byte 256개를 초기 alphabet으로 삼아 어떤 입력 문자열도 처음부터 알려진 base token들로 완전히 표현하는 tokenization 방식으로, unknown 문자에 대한 별도 fallback 규칙이 필요 없어 UNK 비율이 정확히 0이 되지만 흔치 않은 script는 여러 byte-token으로 길게 쪼개질 수 있습니다.",
+      "Character나 subword 대신 UTF-8 byte 256개를 초기 alphabet으로 삼아, 어떤 입력 문자열도 처음부터 알려진 base token으로 완전히 표현하는 tokenization 방식이다. unknown 문자를 위한 별도 fallback 규칙이 필요 없어 UNK 비율이 정확히 0이 된다. 다만 흔치 않은 script는 여러 byte-token으로 길게 쪼개질 수 있다.",
     canonicalHref: "/cs/ai/tokenizer#byte-level-tokenization",
   },
   "token-id-embedding-matrix": {
@@ -25553,7 +25553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Token ID · embedding matrix",
     aliases: ["Token ID", "Embedding Matrix"],
     definition:
-      "Tokenizer가 정한 고정 vocabulary에서 각 token에 매긴 정수 색인이 token ID이고, model이 그 색인을 row 삼아 dense vector를 꺼내는 V×d 크기의 학습 가능한 lookup table이 embedding matrix이며, 두 값은 tokenizer 버전과 checkpoint가 정확히 같을 때만 같은 의미를 가집니다.",
+      "Tokenizer가 정한 고정 vocabulary에서 token마다 매긴 정수 색인이 token ID다. embedding matrix는 model이 그 색인을 row로 삼아 dense vector를 꺼내는 V×d 크기의 학습 가능한 lookup table이다. 두 값은 tokenizer 버전과 checkpoint가 정확히 같을 때만 같은 의미를 갖는다.",
     canonicalHref: "/cs/ai/tokenizer#token-id-embedding-matrix",
   },
   "rope-based-context-extension-family": {
@@ -44396,7 +44396,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "첫 토큰 대기의 네 구간",
     aliases: ["First-token wait composition"],
     definition:
-      "클라이언트가 재는 첫 토큰까지의 시간은 대기 줄, 토큰화, prefill, 첫 토큰 전송을 모두 더한 값이라 서버 계산 시간만으로 설명되지 않는다는 구분입니다.",
+      "클라이언트가 재는 첫 토큰까지의 시간은 대기 줄, 토큰화, prefill, 첫 토큰 전송을 모두 더한 값이라 서버 계산 시간만으로 설명되지 않는다는 구분이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#stopwatch",
   },
   "layer-output-updated-vector": {
@@ -44406,7 +44406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "층 출력은 갱신된 토큰 벡터",
     aliases: ["Layer output as updated token vector"],
     definition:
-      "트랜스포머의 각 층은 토큰을 내보내지 않고 같은 토큰 자리의 벡터를 같은 크기로 고쳐 쓰며, 토큰 선택은 마지막 층 뒤 어휘 점수에서 한 번만 일어난다는 관점입니다.",
+      "트랜스포머의 각 층은 토큰을 내보내지 않고 같은 토큰 자리의 벡터를 같은 크기로 고쳐 쓰며, 토큰 선택은 마지막 층 뒤 어휘 점수에서 한 번만 일어난다는 관점이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#layers",
   },
   "scaled-softmax-attention-share": {
@@ -44416,7 +44416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "제곱근 나눗셈과 e^로 만든 어텐션 비중",
     aliases: ["Scaled softmax attention share"],
     definition:
-      "Q와 각 K의 내적 점수를 K 차원의 제곱근으로 나누고 e^를 씌워 합으로 나눠 0과 1 사이, 합 1인 비중을 만드는 계산이며, 학습된 모델 가중치와 구분되는 요청별 값입니다.",
+      "Q와 각 K의 내적 점수를 K 차원의 제곱근으로 나누고 e^를 씌워 합으로 나눠 0과 1 사이, 합 1인 비중을 만드는 계산이며, 학습된 모델 가중치와 구분되는 요청별 값이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#inside-layer",
   },
   "query-reweights-fixed-kv-rows": {
@@ -44426,7 +44426,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Q에 따라 다시 매겨지는 고정 K·V 줄",
     aliases: ["Query-dependent reweighting of fixed KV rows"],
     definition:
-      "앞 토큰마다 한 줄씩 있는 K와 V는 들어올 때 한 번 정해지고, 새 Q가 올 때마다 같은 줄들이 다시 채점되어 비중만 바뀐다는 성질입니다. 캐시가 성립하는 근거입니다.",
+      "앞 토큰마다 한 줄씩 있는 K와 V는 들어올 때 한 번 정해지고, 새 Q가 올 때마다 같은 줄들이 다시 채점되어 비중만 바뀐다는 성질이다. 캐시가 성립하는 근거다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#previous-tokens",
   },
   "decode-step-cache-append": {
@@ -44436,7 +44436,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "디코드 스텝마다 한 줄씩 붙는 KV 캐시",
     aliases: ["Decode-step KV append without queries"],
     definition:
-      "디코드 스텝마다 캐시에서 앞 토큰의 K·V를 읽고 새 토큰의 Q·K·V만 계산한 뒤 K·V 한 줄을 덧붙이며, Q는 그 스텝의 채점에만 쓰고 저장하지 않는 흐름입니다.",
+      "디코드 스텝마다 캐시에서 앞 토큰의 K·V를 읽고 새 토큰의 Q·K·V만 계산한 뒤 K·V 한 줄을 덧붙이며, Q는 그 스텝의 채점에만 쓰고 저장하지 않는 흐름이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#kv-cache",
   },
   "batch-output-at-equal-kv": {
@@ -44446,7 +44446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 KV 총량에서 배치가 늘리는 서버 출력",
     aliases: ["Batch output multiplier at equal KV"],
     definition:
-      "캐시 총량과 비교 횟수가 같아도 한 스텝에 묶인 요청 수만큼 토큰이 나오므로, 짧은 요청 여럿을 묶은 배치가 긴 요청 하나보다 같은 시간에 더 많은 토큰을 낸다는 구분입니다.",
+      "캐시 총량과 비교 횟수가 같아도 한 스텝에 묶인 요청 수만큼 토큰이 나오므로, 짧은 요청 여럿을 묶은 배치가 긴 요청 하나보다 같은 시간에 더 많은 토큰을 낸다는 구분이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#batch",
   },
   "moe-batch-expert-overlap": {
@@ -44456,7 +44456,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배치 안 전문가 겹침과 가중치 재사용",
     aliases: ["MoE batch expert overlap"],
     definition:
-      "한 스텝의 토큰들이 같은 전문가를 고르면 가중치 한 세트를 여러 토큰이 나눠 쓰고, 서로 다른 전문가를 고르면 읽는 가중치와 GPU 사이 통신이 늘어 연산 수가 같아도 시간이 달라진다는 관점입니다.",
+      "한 스텝의 토큰들이 같은 전문가를 고르면 가중치 한 세트를 여러 토큰이 나눠 쓰고, 서로 다른 전문가를 고르면 읽는 가중치와 GPU 사이 통신이 늘어 연산 수가 같아도 시간이 달라진다는 관점이다.",
     canonicalHref: "/cs/ai/llm-token-big-picture#moe-batch",
   },
   "mac-learning-unknown-flooding": {
@@ -54670,7 +54670,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-tokenizer-sequence-distillation",
     relation: "prerequisite",
     reason:
-      "Teacher text를 student vocabulary·chat template·special token으로 다시 serialize합니다.",
+      "Teacher text를 student vocabulary·chat template·special token으로 다시 serialize한다.",
   },
   {
     from: "distillation-signal-interface",
@@ -55207,7 +55207,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-role-instruction-contract",
     relation: "constrains",
     reason:
-      "Checkpoint가 학습한 tokenizer와 serialization을 그대로 사용해야 prefix token과 input boundary가 재현됩니다.",
+      "Checkpoint가 학습한 tokenizer와 serialization을 그대로 써야 prefix token과 input boundary가 재현된다.",
   },
   {
     from: "sequence-truncation-policy",
@@ -56289,102 +56289,102 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tokenizer-pipeline-contract",
     relation: "prerequisite",
     reason:
-      "Vocabulary segmentation 전에 어떤 문자열 표현을 입력으로 삼을지 정합니다.",
+      "Vocabulary segmentation 전에 어떤 문자열 표현을 입력으로 삼을지 정한다.",
   },
   {
     from: "text-offset-coordinate",
     to: "tokenizer-pipeline-contract",
     relation: "prerequisite",
     reason:
-      "Token span을 원문의 byte·code point·grapheme 위치로 되돌리는 기준을 정합니다.",
+      "Token span을 원문의 byte·code point·grapheme 위치로 되돌리는 기준을 정한다.",
   },
   {
     from: "utf8-encoding",
     to: "subword-bpe",
     relation: "prerequisite",
     reason:
-      "Byte-level BPE에서는 UTF-8 byte가 완전한 초기 alphabet을 제공합니다.",
+      "Byte-level BPE에서는 UTF-8 byte가 빠짐없는 초기 alphabet이 된다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "subword-bpe",
     relation: "produces",
     reason:
-      "Normalizer와 pre-tokenizer가 만든 symbol sequence에서 merge를 학습·적용합니다.",
+      "Normalizer와 pre-tokenizer가 만든 symbol sequence 위에서 merge를 학습하고 적용한다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "wordpiece-maxmatch",
     relation: "produces",
     reason:
-      "Pre-tokenized word와 vocabulary 경계 정책이 greedy maximum matching의 입력을 정합니다.",
+      "Pre-tokenized word와 vocabulary 경계 정책이 greedy maximum matching의 입력을 정한다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "sentencepiece-toolkit",
     relation: "produces",
     reason:
-      "Raw sentence normalization·boundary·post-processing을 하나의 model artifact로 실행합니다.",
+      "Raw sentence의 normalization·boundary·post-processing을 model artifact 하나로 묶어 실행한다.",
   },
   {
     from: "sentencepiece-toolkit",
     to: "unigram-tokenizer",
     relation: "produces",
     reason:
-      "SentencePiece가 지원하는 두 model 계열 가운데 하나가 Unigram language model입니다.",
+      "SentencePiece가 지원하는 두 model 계열 가운데 하나가 Unigram language model이다.",
   },
   {
     from: "probability-distribution",
     to: "unigram-tokenizer",
     relation: "prerequisite",
     reason:
-      "각 vocabulary piece의 확률로 가능한 segmentation path의 score를 계산합니다.",
+      "각 vocabulary piece의 확률로 가능한 segmentation path의 score를 계산한다.",
   },
   {
     from: "logarithm",
     to: "unigram-tokenizer",
     relation: "prerequisite",
-    reason: "작은 확률의 곱을 안정적인 log-probability 합으로 바꿉니다.",
+    reason: "작은 확률의 곱을 안정적인 log-probability 합으로 바꾼다.",
   },
   {
     from: "unigram-tokenizer",
     to: "subword-regularization",
     relation: "produces",
     reason:
-      "여러 segmentation 경로의 확률분포에서 학습용 경로를 sampling할 수 있습니다.",
+      "여러 segmentation 경로의 확률분포에서 학습용 경로를 sampling할 수 있다.",
   },
   {
     from: "subword-bpe",
     to: "tokenizer-efficiency",
     relation: "evaluates",
-    reason: "Merge 결과가 corpus별 token 길이와 fallback 비율을 바꿉니다.",
+    reason: "Merge 결과에 따라 corpus별 token 길이와 fallback 비율이 달라진다.",
   },
   {
     from: "wordpiece-maxmatch",
     to: "tokenizer-efficiency",
     relation: "evaluates",
     reason:
-      "Greedy segmentation과 unknown policy가 입력별 token 길이와 coverage를 결정합니다.",
+      "Greedy segmentation과 unknown policy가 입력별 token 길이와 coverage를 결정한다.",
   },
   {
     from: "unigram-tokenizer",
     to: "tokenizer-efficiency",
     relation: "evaluates",
-    reason: "Vocabulary 확률과 선택 경로가 sequence 길이·변동성을 결정합니다.",
+    reason: "Vocabulary 확률과 선택한 경로가 sequence 길이와 그 변동성을 결정한다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "tokenizer-checkpoint-compatibility",
     relation: "constrains",
     reason:
-      "같은 text가 같은 ID sequence가 되어야 학습된 embedding row의 의미가 유지됩니다.",
+      "같은 text가 같은 ID sequence가 되어야 학습된 embedding row의 의미가 유지된다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "distributional-hypothesis",
     relation: "constrains",
     reason:
-      "어떤 symbol sequence를 corpus observation으로 셀지 경계를 정합니다.",
+      "어떤 symbol sequence를 corpus observation으로 셀지 경계를 정한다.",
   },
   {
     from: "coordinate-vector",
@@ -56504,14 +56504,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "word-context-pair-sampling-receipt",
     relation: "prerequisite",
     reason:
-      "문자열을 재현 가능한 vocabulary ID sequence와 sentence boundary로 먼저 고정합니다.",
+      "문자열을 재현할 수 있는 vocabulary ID sequence와 sentence boundary로 먼저 고정한다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "dynamic-context-window",
     relation: "prerequisite",
     reason:
-      "Window를 적용할 token sequence와 sentence boundary를 먼저 고정합니다.",
+      "Window를 적용할 token sequence와 sentence boundary를 먼저 고정한다.",
   },
   {
     from: "word-context-matrix",
@@ -56686,7 +56686,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bert-input-packing",
     relation: "prerequisite",
     reason:
-      "WordPiece와 special-token ID가 BERT embedding rows와 일치해야 합니다.",
+      "WordPiece와 special-token ID가 BERT embedding row와 일치해야 한다.",
   },
   {
     from: "token-embedding",
@@ -63427,7 +63427,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen-language-consistency-failure-taxonomy",
     relation: "prerequisite",
     reason:
-      "출력 문자열의 문자 혼용과 model이 실제로 선택한 vocabulary token 경로를 분리해 진단합니다.",
+      "출력 문자열에 섞인 문자와 model이 실제로 고른 vocabulary token 경로를 갈라서 진단한다.",
   },
   {
     from: "qwen-language-consistency-failure-taxonomy",
@@ -63455,7 +63455,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "smoothie-token-risk-score",
     relation: "prerequisite",
     reason:
-      "Risk score는 checkpoint와 일치하는 vocabulary·decoder에서 direct token과 n-gram으로 복원되는 broken token을 분석합니다.",
+      "Risk score는 checkpoint와 일치하는 vocabulary·decoder에서 direct token과 n-gram으로 복원되는 broken token을 분석해 얻는다.",
   },
   {
     from: "smoothie-token-risk-score",
@@ -81112,63 +81112,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sampling-strategy-decision",
     relation: "contrasts",
     reason:
-      "Beam search 는 점수가 가장 높은 후보를 그대로 고르는 결정적 규칙이라 확률적 축의 반대편을 보여줍니다.",
+      "Beam search는 점수가 가장 높은 후보를 그대로 고르는 결정적 규칙이라 확률적 축의 반대편을 보여 준다.",
   },
   {
     from: "softmax-normalization",
     to: "sampling-strategy-decision",
     relation: "prerequisite",
     reason:
-      "Softmax 가 만든 확률 분포가 있어야 그 분포를 그대로 쓸지 자를지를 고르는 결정이 의미를 가집니다.",
+      "Softmax가 만든 확률 분포가 있어야 그 분포를 그대로 쓸지 자를지를 고르는 결정이 의미를 갖는다.",
   },
   {
     from: "sampling-strategy-decision",
     to: "top-k-truncation",
     relation: "produces",
     reason:
-      "결정 축의 확률적 쪽에서 고정 개수만 남기는 규칙을 고르면 top-k truncation 이 됩니다.",
+      "결정 축의 확률적 쪽에서 고정 개수만 남기는 규칙을 고르면 top-k truncation이 된다.",
   },
   {
     from: "sampling-strategy-decision",
     to: "nucleus-top-p-truncation",
     relation: "produces",
     reason:
-      "결정 축의 확률적 쪽에서 누적 확률 기준으로 남길 개수를 정하면 top-p truncation 이 됩니다.",
+      "결정 축의 확률적 쪽에서 누적 확률 기준으로 남길 개수를 정하면 top-p truncation이 된다.",
   },
   {
     from: "softmax-temperature-scaling",
     to: "top-k-truncation",
     relation: "prerequisite",
     reason:
-      "Temperature 로 바뀐 분포 위에서 top-k 가 몇 개를 남길지를 정하므로 그 분포를 먼저 알아야 합니다.",
+      "Temperature로 바뀐 분포 위에서 top-k가 몇 개를 남길지 정하므로 그 분포를 먼저 알아야 한다.",
   },
   {
     from: "softmax-temperature-scaling",
     to: "nucleus-top-p-truncation",
     relation: "prerequisite",
     reason:
-      "Temperature 로 뾰족해지거나 평평해진 분포가 top-p 의 누적 합이 어디서 threshold 를 넘는지를 정합니다.",
+      "Temperature로 뾰족해지거나 평평해진 분포가 top-p의 누적 합이 어디서 threshold를 넘는지를 정한다.",
   },
   {
     from: "top-k-truncation",
     to: "nucleus-top-p-truncation",
     relation: "contrasts",
     reason:
-      "고정 개수를 남기는 top-k 와 분포 모양에 따라 개수가 달라지는 top-p 를 같은 예시 분포로 대비합니다.",
+      "고정 개수를 남기는 top-k와 분포 모양에 따라 개수가 달라지는 top-p를 같은 예시 분포로 대비한다.",
   },
   {
     from: "autoregressive-decoding",
     to: "test-time-compute",
     relation: "prerequisite",
     reason:
-      "한 forward 로 다음 token 하나를 정하는 autoregressive loop 를 알아야 그 loop 를 여러 번 돌려 연산을 사는 축이 보입니다.",
+      "한 forward로 다음 token 하나를 정하는 autoregressive loop를 알아야 그 loop를 여러 번 돌려 연산을 사는 축이 보인다.",
   },
   {
     from: "sampling-strategy-decision",
     to: "test-time-compute",
     relation: "contrasts",
     reason:
-      "한 step 안에서 분포를 다루는 sampling 축과 달리 test-time compute 는 여러 step·여러 후보에 걸쳐 연산을 배분하는 별개의 축입니다.",
+      "한 step 안에서 분포를 다루는 sampling 축과 달리 test-time compute는 여러 step·여러 후보에 걸쳐 연산을 배분하는 별개의 축이다.",
   },
   {
     from: "mla-latent-kv-compression",
@@ -81608,7 +81608,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "search-based-reasoning",
     relation: "prerequisite",
     reason:
-      "추론에 더 많은 연산을 쓴다는 축을 알아야 그 연산을 후보 생성·평가·수정에 쓰는 구체적 구현이 보입니다.",
+      "추론에 더 많은 연산을 쓴다는 축을 알아야 그 연산을 후보 생성·평가·수정에 쓰는 구체적 구현이 보인다.",
   },
   {
     from: "search-based-reasoning",
@@ -81923,42 +81923,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "byte-level-tokenization",
     relation: "prerequisite",
     reason:
-      "UTF-8 byte 값 자체가 이 tokenization의 초기 256-symbol alphabet을 이룹니다.",
+      "UTF-8 byte 값 자체가 이 tokenization의 초기 256-symbol alphabet이 된다.",
   },
   {
     from: "byte-level-tokenization",
     to: "subword-bpe",
     relation: "extends",
     reason:
-      "초기 alphabet을 byte 256개로 고정한 뒤 그 위에서 BPE 병합 규칙을 그대로 적용하는 구현 계열입니다.",
+      "초기 alphabet을 byte 256개로 고정한 뒤 그 위에 BPE 병합 규칙을 그대로 적용하는 구현 계열이다.",
   },
   {
     from: "byte-level-tokenization",
     to: "tokenizer-checkpoint-compatibility",
     relation: "constrains",
     reason:
-      "Byte 단위 alphabet도 tokenizer 버전이 바뀌면 병합 결과와 ID 매핑이 달라져 호환성 계약의 대상이 됩니다.",
+      "Byte 단위 alphabet이라도 tokenizer 버전이 바뀌면 병합 결과와 ID 매핑이 달라지므로 호환성 계약의 대상이 된다.",
   },
   {
     from: "tokenizer-pipeline-contract",
     to: "token-id-embedding-matrix",
     relation: "produces",
     reason:
-      "Pipeline이 끝나면 각 token에 vocabulary 색인이 배정되고 그 색인이 embedding matrix의 row를 가리킵니다.",
+      "Pipeline이 끝나면 token마다 vocabulary 색인이 배정되고, 그 색인이 embedding matrix의 row를 가리킨다.",
   },
   {
     from: "token-id-embedding-matrix",
     to: "token-embedding",
     relation: "prerequisite",
     reason:
-      "고정된 정수 색인과 그 크기의 표가 있어야 model이 ID를 row로 조회하는 lookup을 정의할 수 있습니다.",
+      "고정된 정수 색인과 그 크기의 표가 있어야 model이 ID를 row로 조회하는 lookup을 정의할 수 있다.",
   },
   {
     from: "token-id-embedding-matrix",
     to: "tokenizer-checkpoint-compatibility",
     relation: "constrains",
     reason:
-      "같은 ID라도 vocabulary나 checkpoint가 다르면 가리키는 embedding row의 의미가 달라집니다.",
+      "같은 ID라도 vocabulary나 checkpoint가 다르면 가리키는 embedding row의 의미가 달라진다.",
   },
   {
     from: "rope-relative-rotation-geometry",
@@ -98342,16 +98342,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason: "정부 연구비는 계획대로 쓰고 정산하는 돈이고 세액공제는 회사가 쓴 연구비 일부를 세금으로 돌려받는 일이라 같은 해 현금으로 더하지 않습니다.",
   },
   { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠, 어느 칸이 늘었는지 읽게 한다." },
-  { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 합니다." },
-  { from: "token-embedding", to: "layer-output-updated-vector", relation: "prerequisite", reason: "임베딩 조회로 얻은 행 벡터가 층을 지나며 고쳐지는 대상이므로 조회가 먼저 필요합니다." },
-  { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있습니다." },
-  { from: "scaled-softmax-attention-share", to: "query-reweights-fixed-kv-rows", relation: "enables", reason: "비중이 Q마다 새로 계산된다는 점이 같은 K·V 줄을 다시 채점해 쓰는 근거가 됩니다." },
-  { from: "query-reweights-fixed-kv-rows", to: "decode-step-cache-append", relation: "enables", reason: "K·V 줄이 바뀌지 않으므로 저장해 두고 새 토큰 한 줄만 덧붙이는 캐시가 가능합니다." },
-  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며 읽기 요청과 값 이동, Q를 버리는 이유를 더합니다." },
-  { from: "per-token-kv-byte", to: "batch-output-at-equal-kv", relation: "prerequisite", reason: "토큰당 128 KiB를 알아야 두 배치의 캐시 총량이 같다는 비교를 세울 수 있습니다." },
-  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치의 크기를 제한합니다." },
-  { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꿉니다." },
-  { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더합니다." },
+  { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 한다." },
+  { from: "token-embedding", to: "layer-output-updated-vector", relation: "prerequisite", reason: "임베딩 조회로 얻은 행 벡터가 층을 지나며 고쳐지는 대상이므로 조회가 먼저 필요하다." },
+  { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있다." },
+  { from: "scaled-softmax-attention-share", to: "query-reweights-fixed-kv-rows", relation: "enables", reason: "비중이 Q마다 새로 계산된다는 점이 같은 K·V 줄을 다시 채점해 쓰는 근거가 된다." },
+  { from: "query-reweights-fixed-kv-rows", to: "decode-step-cache-append", relation: "enables", reason: "K·V 줄이 바뀌지 않으므로 저장해 두고 새 토큰 한 줄만 덧붙이는 캐시가 가능하다." },
+  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며 읽기 요청과 값 이동, Q를 버리는 이유를 더한다." },
+  { from: "per-token-kv-byte", to: "batch-output-at-equal-kv", relation: "prerequisite", reason: "토큰당 128 KiB를 알아야 두 배치의 캐시 총량이 같다는 비교를 세울 수 있다." },
+  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치의 크기를 제한한다." },
+  { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꾼다." },
+  { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더한다." },
   { from: "mac-learning-unknown-flooding", to: "linux-veth-bridge-fdb", relation: "enables", reason: "물리 스위치의 학습·flooding 규칙을 알면 Linux bridge의 FDB가 같은 규칙을 서버 안에서 쓰는 모습을 읽을 수 있습니다." },
   { from: "mac-learning-unknown-flooding", to: "vlan-access-trunk-dot1q-tag", relation: "prerequisite", reason: "flooding이 VLAN 전체에 퍼진다는 점을 알아야 VLAN이 그 퍼짐의 경계라는 설명이 성립합니다." },
   { from: "vlan-access-trunk-dot1q-tag", to: "vlan-port-verify-save-sequence", relation: "enables", reason: "access와 trunk의 역할을 구분해야 포트의 VLAN, trunk 허용 목록, MAC 학습을 차례로 확인할 수 있습니다." },
@@ -98966,7 +98966,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "gpu-nic-topo-grade-reading", to: "iommu-acs-state-readout", relation: "extends", reason: "거리가 가까워도 문지기 설정이 직접 길을 막을 수 있어 배치 다음에 모드를 읽습니다." },
   { from: "iommu-acs-state-readout", to: "gpu-nic-direct-path-pair-test", relation: "extends", reason: "문지기가 열려 있어야 NIC와 GPU 사이의 직접 길 시험 결과가 길 자체를 말해 줍니다." },
   { from: "gpu-nic-direct-path-pair-test", to: "nccl-transport-log-line-reading", relation: "extends", reason: "아래 구간이 정상일 때 라이브러리가 실제로 그 길을 골랐는지를 로그 줄로 확인합니다." },
-  { from: "test-time-compute", to: "thinking-tokens-billed-as-output", relation: "prerequisite", reason: "추론 시점에 연산을 더 쓰는 한 방법이 답 앞에 긴 풀이를 쓰는 것이고, 그 풀이가 청구되는 토큰입니다." },
+  { from: "test-time-compute", to: "thinking-tokens-billed-as-output", relation: "prerequisite", reason: "추론 시점에 연산을 더 쓰는 한 방법이 답 앞에 긴 풀이를 쓰는 것이고, 그 풀이가 청구되는 토큰이다." },
   { from: "thinking-tokens-billed-as-output", to: "adaptive-thinking-per-request", relation: "enables", reason: "생각이 출력 토큰으로 청구되어야 요청마다 생각 양을 정해 평균 비용을 줄이는 이득이 생깁니다." },
   { from: "adaptive-thinking-per-request", to: "reasoning-effort-behavior-signal", relation: "extends", reason: "요청마다 정하는 방식에서 사람이 쥘 수 있는 손잡이가 상한이 아닌 성향으로서의 노력 단계입니다." },
   { from: "reasoning-effort-behavior-signal", to: "thinking-output-cap-incomplete-billing", relation: "contrasts", reason: "성향 손잡이는 길이를 줄이고, 출력 상한은 생각을 끊어 청구만 남기므로 쓰임이 다릅니다." },
@@ -99032,7 +99032,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "pii-placeholder-substitution-residual-check", to: "inter-annotator-kappa-start-condition", relation: "prerequisite", reason: "사람이 쌍을 읽어 라벨을 붙이기 전에 개인정보를 가려야 검수자에게 노출되지 않습니다." },
   { from: "train-vs-production-distribution-table", to: "finetuning-data-check-order-and-card", relation: "extends", reason: "분포 표의 결과가 점검 순서의 마지막과 설명 카드의 알려진 쏠림 칸이 됩니다." },
   { from: "demonstration", to: "training-jsonl-line-shapes", relation: "extends", reason: "역할·템플릿·출처를 가진 시연 예가 실제 파일에서 어떤 한 줄 모양이 되는지 네 가지로 보입니다." },
-  { from: "tokenizer-pipeline-contract", to: "chat-template-same-conversation-different-string", relation: "extends", reason: "토크나이저의 special token 계약 위에 대화 목록을 문자열로 바꾸는 템플릿이 얹힙니다." },
+  { from: "tokenizer-pipeline-contract", to: "chat-template-same-conversation-different-string", relation: "extends", reason: "토크나이저의 special token 계약 위에, 대화 목록을 문자열로 바꾸는 템플릿이 얹힌다." },
   { from: "response-loss-mask", to: "loss-position-by-data-shape-and-trl-options", relation: "extends", reason: "응답에만 손실을 거는 원리를 자료 모양별 학습기 설정과 기본값으로 옮깁니다." },
   { from: "training-jsonl-line-shapes", to: "chat-template-same-conversation-different-string", relation: "prerequisite", reason: "한 줄의 messages가 있어야 템플릿이 그것을 문자열로 바꿉니다." },
   { from: "chat-template-same-conversation-different-string", to: "template-string-token-label-readback", relation: "prerequisite", reason: "템플릿이 만든 문자열이 있어야 토큰과 라벨로 풀어 읽을 수 있습니다." },
@@ -99112,7 +99112,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "dataset-license-tag-reading", to: "licensing-terms-card-columns", relation: "prerequisite", reason: "조회한 꼬리표와 용도가 카드의 자료 칸이 됩니다." },
   { from: "public-personal-data-legitimate-interest-three", to: "licensing-terms-card-columns", relation: "prerequisite", reason: "근거와 조치와 삭제 단위가 카드의 개인정보 칸이 됩니다." },
   { from: "unicode-normalization", to: "korean-nfc-first-and-token-count", relation: "extends", reason: "정규형의 정의 위에서 한글 자료의 토큰 수 차이와 첫 줄에 둘 정규형을 정합니다." },
-  { from: "tokenizer-pipeline-contract", to: "korean-nfc-first-and-token-count", relation: "extends", reason: "토크나이저 normalizer 계약을 한글에서 파일을 열어 확인하는 일로 구체화합니다." },
+  { from: "tokenizer-pipeline-contract", to: "korean-nfc-first-and-token-count", relation: "extends", reason: "토크나이저 normalizer 계약을 한글에서 파일을 열어 확인하는 일로 구체화한다." },
   { from: "korean-nfc-first-and-token-count", to: "nfkc-for-compare-keys-not-training-text", relation: "prerequisite", reason: "NFC로 맞춘 본문 위에서 NFKC를 어디에만 걸지 가려야 합니다." },
   { from: "nfkc-for-compare-keys-not-training-text", to: "normalize-function-shared-by-training-and-serving", relation: "enables", reason: "본문에 걸 처리와 열쇠에만 걸 처리가 갈려야 한 함수에 모을 항목이 정해집니다." },
   { from: "normalize-function-shared-by-training-and-serving", to: "paragraph-hangul-ratio-language-check", relation: "prerequisite", reason: "정규화를 먼저 거쳐야 조합형 문단이 한국어 판별에서 사라지지 않습니다." },

@@ -11,19 +11,19 @@ const SCENES = ["원본 분포", "T=0.5 로 날카롭게", "T=2 로 평평하게
 const CONTROL_LABELS = ["원본", "T=0.5", "T=2", "top-k", "top-p"] as const;
 
 const NOTES = [
-  "5개 token 분포 [0.50, 0.20, 0.15, 0.10, 0.05] 입니다. 이 값 위에서 temperature 와 truncation 이 차례로 적용됩니다.",
-  "Logit 을 T=0.5 로 나누면 원래 확률을 p^(1/0.5)=p² 로 올린 것과 같아 [0.769, 0.123, 0.069, 0.031, 0.008] 로 1등에 더 몰립니다.",
-  "T=2 는 p^(1/2)=√p 로 올린 것과 같아 [0.340, 0.215, 0.186, 0.152, 0.107] 로 다섯 token 이 서로 가까워집니다.",
-  "원본 분포에 top-k=2 를 적용하면 A, B 만 남고(점선은 폐기) 합 0.7 로 나눠 0.714, 0.286 이 됩니다. C 는 B 와 큰 차이가 없어도 버려집니다.",
-  "같은 분포에 top-p=0.8 을 적용하면 누적 0.85 에서 넘어 A, B, C 가 남고 0.588, 0.235, 0.176 으로 재정규화됩니다. Top-k=2 보다 하나 더 남습니다.",
+  "5개 token 분포는 [0.50, 0.20, 0.15, 0.10, 0.05]이다. 이 값 위에서 temperature와 truncation이 차례로 적용된다.",
+  "Logit을 T=0.5로 나누면 원래 확률을 p^(1/0.5)=p²로 올린 것과 같아서, [0.769, 0.123, 0.069, 0.031, 0.008]처럼 1등에 더 몰린다.",
+  "T=2는 p^(1/2)=√p로 올린 것과 같아서, [0.340, 0.215, 0.186, 0.152, 0.107]처럼 다섯 token이 서로 가까워진다.",
+  "원본 분포에 top-k=2를 적용하면 A, B만 남고(점선은 폐기) 합 0.7로 나눠 0.714, 0.286이 된다. C는 B와 큰 차이가 없어도 버려진다.",
+  "같은 분포에 top-p=0.8을 적용하면 누적 0.85에서 넘어 A, B, C가 남고 0.588, 0.235, 0.176으로 재정규화된다. Top-k=2보다 하나 더 남는다.",
 ] as const;
 
 const MOBILE_NOTES = [
-  "다섯 token의 원본 확률입니다.",
-  "T=0.5이면 1등 A가 0.769까지 커집니다.",
-  "T=2이면 다섯 확률의 차이가 줄어듭니다.",
-  "Top-k=2는 A·B만 남겨 0.714·0.286으로 다시 나눕니다.",
-  "Top-p=0.8은 누적 0.85가 되는 A·B·C까지 남깁니다.",
+  "다섯 token의 원본 확률이다.",
+  "T=0.5이면 1등 A가 0.769까지 커진다.",
+  "T=2이면 다섯 확률의 차이가 줄어든다.",
+  "Top-k=2는 A·B만 남겨 0.714·0.286으로 다시 나눈다.",
+  "Top-p=0.8은 누적 0.85가 되는 A·B·C까지 남긴다.",
 ] as const;
 
 const LABELS = ["A", "B", "C", "D", "E"] as const;
@@ -58,9 +58,9 @@ export default function LlmSamplingStrategiesViz() {
   return (
     <VizFrame
       eyebrow="Temperature · top-k · top-p"
-      title="같은 분포가 temperature 로 모양을 바꾸고 top-k·top-p 로 잘려 재정규화됩니다"
-      description="막대 높이가 각 token 의 확률입니다. Truncation 장면에서 점선 막대는 폐기된 token 의 원래 확률을 보여 줍니다."
-      note="분포는 5개 token 으로 단순화했습니다. 실제 vocabulary 는 수만 개 token 에 걸쳐 같은 규칙이 적용됩니다."
+      title="같은 분포가 temperature로 모양을 바꾸고 top-k·top-p로 잘려 재정규화된다"
+      description="막대 높이가 각 token의 확률이다. Truncation 장면에서 점선 막대는 폐기된 token의 원래 확률을 보여 준다."
+      note="분포는 5개 token으로 단순화했다. 실제 vocabulary는 수만 개 token에 걸쳐 같은 규칙이 적용된다."
     >
       <div
         id={scenes.playbackId}

@@ -2227,77 +2227,77 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/tokenizer": {
     coreIdea:
-      "Tokenizer는 text를 잘게 자르는 단일 알고리즘이 아니라 normalization·boundary·segmentation·special-token 처리를 거쳐 model ID를 만드는 versioned input contract입니다. BPE·WordPiece·Unigram은 서로 다른 목적함수와 encoding 절차를 가지므로 실제 traffic의 길이·coverage·offset·round-trip·model 품질로 비교해야 합니다.",
+      "Tokenizer는 text를 잘게 자르는 단일 알고리즘이 아니다. normalization·boundary·segmentation·special-token 처리를 거쳐 model ID를 만드는 versioned input contract이다. BPE·WordPiece·Unigram은 목적함수와 encoding 절차가 서로 달라서, 실제 traffic의 길이·coverage·offset·round-trip·model 품질로 견주어 봐야 한다.",
     assumedKnowledge: [
       {
         id: "unicode-code-point",
-        role: "추상 문자 번호와 화면 glyph·저장 byte를 구분합니다.",
+        role: "추상 문자 번호와 화면 glyph, 저장 byte를 따로 가른다.",
       },
       {
         id: "grapheme-cluster",
-        role: "사용자가 한 글자로 보는 경계가 code point 하나와 다를 수 있음을 이해합니다.",
+        role: "사용자가 한 글자로 보는 경계가 code point 하나와 다를 수 있다는 점을 짚는다.",
       },
       {
         id: "utf8-encoding",
-        role: "Byte-level BPE의 초기 256-symbol alphabet과 한국어 byte 길이를 읽습니다.",
+        role: "Byte-level BPE의 초기 256-symbol alphabet과 한국어 byte 길이를 읽어 낸다.",
       },
       {
         id: "unicode-normalization",
-        role: "Segmentation 전에 같은 표현을 맞추면서 어떤 차이를 보존하거나 지우는지 판단합니다.",
+        role: "Segmentation 전에 같은 표현으로 맞추면 어떤 차이가 남고 어떤 차이가 지워지는지 따져 판단한다.",
       },
       {
         id: "text-offset-coordinate",
-        role: "Token span을 원문의 어느 text·단위로 되돌릴지 계약합니다.",
+        role: "Token span을 원문의 어느 text·단위로 되돌릴지 계약으로 정한다.",
       },
       {
         id: "probability-distribution",
-        role: "Unigram vocabulary piece와 가능한 segmentation path에 확률을 배정합니다.",
+        role: "Unigram vocabulary의 piece와 가능한 segmentation path마다 확률을 배정한다.",
       },
       {
         id: "logarithm",
-        role: "여러 piece probability의 곱을 안정적인 log-probability 합으로 바꿉니다.",
+        role: "여러 piece probability의 곱을 안정적인 log-probability 합으로 바꾼다.",
       },
     ],
     introducedHere: [
       {
         id: "tokenizer-pipeline-contract",
-        role: "Normalizer부터 model ID까지 단계와 artifact 경계를 고정합니다.",
+        role: "Normalizer에서 model ID까지 단계와 artifact 경계를 고정한다.",
       },
       {
         id: "subword-bpe",
-        role: "Corpus의 인접 pair 빈도를 순서 있는 merge rank로 바꿉니다.",
+        role: "Corpus에서 센 인접 pair 빈도를 순서 있는 merge rank로 바꾼다.",
       },
       {
         id: "wordpiece-maxmatch",
-        role: "현재 위치에서 vocabulary의 가장 긴 조각을 고르는 BERT-style encoding을 추적합니다.",
+        role: "현재 위치에서 vocabulary의 가장 긴 조각을 고르는 BERT-style encoding을 따라간다.",
       },
       {
         id: "sentencepiece-toolkit",
-        role: "Raw sentence 처리 toolkit과 그 안의 BPE·Unigram model을 분리합니다.",
+        role: "Raw sentence를 다루는 toolkit과 그 안에 든 BPE·Unigram model을 나누어 본다.",
       },
       {
         id: "unigram-tokenizer",
-        role: "여러 segmentation의 probability를 비교해 최적 경로를 고릅니다.",
+        role: "여러 segmentation의 probability를 견주어 최적 경로를 고른다.",
       },
       {
         id: "subword-regularization",
-        role: "확률적으로 다른 segmentation을 뽑는 training augmentation의 조건을 구분합니다.",
+        role: "확률적으로 다른 segmentation을 뽑는 training augmentation이 어떤 조건에서 쓰이는지 구분한다.",
       },
       {
         id: "tokenizer-efficiency",
-        role: "Token 길이만이 아니라 coverage·truncation·품질을 함께 평가합니다.",
+        role: "Token 길이만 보지 않고 coverage·truncation·품질을 함께 놓고 평가한다.",
       },
       {
         id: "tokenizer-checkpoint-compatibility",
-        role: "Token ID와 embedding row의 의미가 배포 artifact 사이에서 유지되는지 검증합니다.",
+        role: "Token ID와 embedding row의 의미가 배포 artifact 사이에서도 유지되는지 검증한다.",
       },
       {
         id: "byte-level-tokenization",
-        role: "UTF-8 byte 256개를 초기 alphabet으로 삼아 UNK 비율을 0으로 만드는 mechanism을 한국어 byte 예로 보입니다.",
+        role: "UTF-8 byte 256개를 초기 alphabet으로 삼으면 UNK 비율이 0이 되는 mechanism을 한국어 byte 예로 보인다.",
       },
       {
         id: "token-id-embedding-matrix",
-        role: "Token ID가 가리키는 embedding matrix의 V×d 크기와 메모리 비용을 수치로 연결합니다.",
+        role: "Token ID가 가리키는 embedding matrix의 V×d 크기를 메모리 비용의 수치로 이어 본다.",
       },
     ],
     conceptExplanations: [
@@ -2305,101 +2305,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tokenizer-pipeline-contract",
         sectionId: "overview",
         intuition:
-          "택배를 보내기 전에 주소 표기·포장·분류·송장을 차례로 정하듯, raw text도 여러 단계의 규칙을 지난 뒤에야 model이 받는 ID가 됩니다.",
+          "택배를 보내기 전에 주소 표기·포장·분류·송장을 차례로 정하듯, raw text도 여러 단계의 규칙을 지나야 비로소 model이 받는 ID가 된다.",
         workedExample:
-          "문자열을 NFC로 맞추고, 공백·구두점 경계를 정하고, subword를 선택한 다음 BOS·EOS를 더하면 최종 ID sequence가 만들어집니다.",
+          "문자열을 NFC로 맞추고 공백·구두점 경계를 정한 다음 subword를 고르고 BOS·EOS를 더하면 최종 ID sequence가 나온다.",
         boundary:
-          "같은 BPE라는 이름을 써도 normalizer·pre-tokenizer·merge table·special-token policy가 다르면 같은 tokenizer가 아닙니다.",
+          "BPE라는 이름이 같아도 normalizer·pre-tokenizer·merge table·special-token policy 가운데 하나라도 다르면 같은 tokenizer가 아니다.",
       },
       {
         id: "subword-bpe",
         sectionId: "bpe",
         intuition:
-          "현재 corpus에서 자주 붙어 나오는 이웃 조각을 하나의 새 조각으로 묶고, 어떤 순서로 묶었는지를 encoding 규칙으로 저장합니다.",
+          "현재 corpus에서 자주 붙어 나오는 이웃 조각을 새 조각 하나로 묶고, 묶은 순서를 encoding 규칙으로 저장한다.",
         workedExample:
-          "l·o·w·e·r에서 e+r을 먼저, l+o를 다음에 병합했다면 encoding도 앞선 rank를 우선해 적용합니다.",
+          "l·o·w·e·r에서 e+r을 먼저, l+o를 그다음에 병합했다면 encoding에서도 앞선 rank를 먼저 적용한다.",
         boundary:
-          "Greedy pair frequency는 전체 compression·형태소 경계·downstream 품질을 직접 최적화하지 않으며, subword BPE와 byte-level BPE는 같은 말이 아닙니다.",
+          "Greedy pair frequency는 전체 compression·형태소 경계·downstream 품질을 직접 최적화하지 않는다. subword BPE와 byte-level BPE도 같은 말이 아니다.",
       },
       {
         id: "wordpiece-maxmatch",
         sectionId: "wordpiece",
         intuition:
-          "사전에서 현재 위치로 시작하는 가장 긴 단어 조각을 찾고, 찾은 지점부터 다시 같은 탐색을 하는 방식입니다.",
+          "사전에서 현재 위치로 시작하는 가장 긴 단어 조각을 찾고, 찾은 지점에서 같은 탐색을 다시 시작한다.",
         workedExample:
-          "unhappiness에서 vocabulary가 허용하면 un, ##happy, ##ness를 차례로 골라 전체 word를 덮습니다.",
+          "unhappiness는 vocabulary가 허용하면 un, ##happy, ##ness를 차례로 골라 word 전체를 덮는다.",
         boundary:
-          "Greedy encoding은 vocabulary training score와 다른 문제입니다. 전통적 BERT policy에서는 남은 suffix를 못 덮으면 앞서 찾은 조각까지 포함해 word 전체가 [UNK]가 될 수 있습니다.",
+          "Greedy encoding과 vocabulary training score는 별개의 문제다. 전통적 BERT policy에서는 남은 suffix를 덮지 못하면 앞서 찾은 조각까지 포함해 word 전체가 [UNK]가 될 수 있다.",
       },
       {
         id: "sentencepiece-toolkit",
         sectionId: "sentencepiece",
         intuition:
-          "언어별 공백 분리기를 먼저 요구하지 않고 raw sentence에서 model을 학습·실행하는 포장 도구이며, 내부 segmentation engine을 선택할 수 있습니다.",
+          "언어별 공백 분리기를 먼저 요구하지 않고 raw sentence에서 model을 학습하고 실행하는 포장 도구로, 내부 segmentation engine은 고를 수 있다.",
         workedExample:
-          "공백을 ▁ symbol로 바꾸어 다른 문자처럼 model에 포함하면 encode 뒤 조각을 이어 붙여 공백을 복원할 수 있습니다.",
+          "공백을 ▁ symbol로 바꾸어 다른 문자처럼 model에 넣으면, encode한 조각을 이어 붙여 공백을 복원할 수 있다.",
         boundary:
-          "SentencePiece라는 이름만으로 BPE인지 Unigram인지, NFKC·byte fallback·special-token 설정이 무엇인지 알 수 없습니다.",
+          "SentencePiece라는 이름만 가지고는 BPE인지 Unigram인지, NFKC·byte fallback·special-token 설정이 무엇인지 알 수 없다.",
       },
       {
         id: "unigram-tokenizer",
         sectionId: "sentencepiece",
         intuition:
-          "문자열을 덮는 길이 다른 퍼즐 조각 조합마다 점수를 매기고, 현재 vocabulary에서 가장 그럴듯한 전체 경로를 EM과 Viterbi로 고릅니다.",
+          "문자열을 덮는 퍼즐 조각 조합마다 점수를 매기고, 현재 vocabulary에서 가장 그럴듯한 전체 경로를 EM과 Viterbi로 고른다. 조합마다 조각의 길이는 서로 다르다.",
         workedExample:
-          "EM으로 학습한 vocabulary에서 '안녕'을 [▁안녕](log p=−6.21)과 [▁안,녕](합 −8.52) 중 비교하면 −6.21이 더 커 Viterbi가 한 조각 경로를 선택합니다.",
+          "EM으로 학습한 vocabulary에서 '안녕'을 [▁안녕](log p=−6.21)과 [▁안,녕](합 −8.52)으로 나누어 견주면 −6.21이 더 크므로 Viterbi는 한 조각 경로를 고른다.",
         boundary:
-          "Piece 독립성은 segmentation score model의 가정이지 실제 언어 의미가 독립이라는 주장이 아니며, vocabulary와 normalizer가 달라지면 후보 경로도 달라집니다.",
+          "Piece 독립성은 segmentation score model이 세운 가정일 뿐 실제 언어의 의미가 독립이라는 주장이 아니다. vocabulary와 normalizer가 달라지면 후보 경로도 달라진다.",
       },
       {
         id: "subword-regularization",
         sectionId: "sentencepiece",
         intuition:
-          "학습할 때 늘 같은 경로만 보여주지 않고 가능성이 있는 다른 분할도 뽑아, 작은 경계 변화에 덜 의존하도록 만드는 augmentation입니다.",
+          "학습할 때 늘 같은 경로만 보이지 않고 가능성이 있는 다른 분할도 뽑아 쓰는 augmentation이다. 작은 경계 변화에 덜 기대게 만드는 것이 목적이다.",
         workedExample:
-          "같은 문장을 epoch마다 ▁token·izer 또는 ▁to·ken·izer처럼 다른 유효 경로로 sampling해 translation model에 입력할 수 있습니다.",
+          "같은 문장을 epoch마다 ▁token·izer나 ▁to·ken·izer처럼 서로 다른 유효 경로로 sampling해 translation model에 넣을 수 있다.",
         boundary:
-          "Sampling은 training의 stochastic policy이며 deterministic serving encoding과 구분해야 합니다. 특정 번역 실험의 개선이 모든 task에 일반화되지는 않습니다.",
+          "Sampling은 training에서 쓰는 stochastic policy이므로 deterministic한 serving encoding과 구분해야 한다. 특정 번역 실험에서 나온 개선이 모든 task에 일반화되지는 않는다.",
       },
       {
         id: "tokenizer-efficiency",
         sectionId: "comparison",
         intuition:
-          "같은 정보를 얼마나 많은 model step으로 운반하는지 재는 지표이지만, 짧게 포장했다고 내용 보존과 학습 품질까지 좋아졌다는 뜻은 아닙니다.",
+          "같은 정보를 model step 몇 번으로 나르는지 재는 지표다. 하지만 짧게 포장했다고 해서 내용 보존이나 학습 품질까지 좋아졌다는 뜻은 아니다.",
         workedExample:
-          "같은 Korean·English·code traffic에서 token/byte의 p50·p95와 UNK·truncation·round-trip을 함께 비교합니다.",
+          "같은 Korean·English·code traffic에서 token/byte의 p50·p95를 UNK·truncation·round-trip과 나란히 비교한다.",
         boundary:
-          "서로 다른 corpus·normalization·special-token·truncation 조건의 평균 token 수는 직접 비교할 수 없으며, model 품질은 별도 downstream 평가가 필요합니다.",
+          "corpus·normalization·special-token·truncation 조건이 서로 다르면 평균 token 수를 직접 견줄 수 없다. model 품질은 downstream 평가를 따로 해야 알 수 있다.",
       },
       {
         id: "tokenizer-checkpoint-compatibility",
         sectionId: "comparison",
         intuition:
-          "Token ID는 단순 번호가 아니라 checkpoint embedding table의 특정 row를 가리키는 주소이므로 tokenizer와 weight는 한 묶음입니다.",
+          "Token ID는 단순한 번호가 아니라 checkpoint embedding table의 특정 row를 가리키는 주소다. 그래서 tokenizer와 weight는 한 묶음으로 움직인다.",
         workedExample:
-          "기존 tokenizer에서 ID 42107이 ‘▁안녕하세요’였는데 새 vocabulary에서 다른 token이 되면 model은 같은 숫자를 전혀 다른 학습 의미로 읽습니다.",
+          "기존 tokenizer에서 ID 42107이 ‘▁안녕하세요’였는데 새 vocabulary에서 다른 token이 되면, model은 같은 숫자를 전혀 다른 학습 의미로 읽게 된다.",
         boundary:
-          "Vocabulary string만 같아도 충분하지 않습니다. ID 순서·normalizer·pre-tokenizer·special-token 삽입·padding side와 checkpoint를 함께 versioning해야 합니다.",
+          "Vocabulary string이 같다는 것만으로는 부족하다. ID 순서·normalizer·pre-tokenizer·special-token 삽입·padding side를 checkpoint와 함께 versioning해야 한다.",
       },
       {
         id: "byte-level-tokenization",
         sectionId: "byte-level-tokenization",
         intuition:
-          "어떤 입력이든 UTF-8 byte 256개 중 하나로 쪼개져 처음부터 알려진 token만 쓰므로 unknown 문자가 생기지 않습니다.",
+          "어떤 입력이든 UTF-8 byte 256개 중 하나로 쪼개지고 처음부터 알려진 token만 쓰므로 unknown 문자가 생기지 않는다.",
         workedExample:
-          "한글 '안'은 UTF-8에서 EC 95 88 세 byte이며, 학습 전에는 이 3개 base byte-token으로 남고 corpus에 자주 나오면 하나로 병합됩니다.",
+          "한글 '안'은 UTF-8에서 EC 95 88 세 byte다. 학습 전에는 base byte-token 3개로 남고, corpus에 자주 나오면 하나로 병합된다.",
         boundary:
-          "병합 기회가 적은 드문 script는 여러 byte-token으로 길게 쪼개진 채 남을 수 있어 sequence 길이가 늘어날 수 있습니다.",
+          "병합 기회가 적은 드문 script는 여러 byte-token으로 길게 쪼개진 채 남을 수 있고, 그러면 sequence 길이가 늘어날 수 있다.",
       },
       {
         id: "token-id-embedding-matrix",
         sectionId: "token-id-embedding-matrix",
         intuition:
-          "Token ID는 vocabulary 안의 정수 색인이고, embedding matrix는 그 색인이 가리키는 row를 담은 V×d 표입니다.",
+          "Token ID는 vocabulary 안의 정수 색인이고, embedding matrix는 그 색인이 가리키는 row를 모아 둔 V×d 표다.",
         workedExample:
-          "Vocabulary 128,000, d_model 4096, FP16이면 embedding matrix 하나는 128,000×4,096×2byte≈0.98 GiB입니다.",
+          "Vocabulary 128,000, d_model 4096, FP16이면 embedding matrix 하나가 128,000×4,096×2byte≈0.98 GiB다.",
         boundary:
-          "같은 ID라도 tokenizer 버전이나 vocabulary가 다르면 가리키는 row의 의미가 달라져 checkpoint와 정확히 맞아야 합니다.",
+          "같은 ID라도 tokenizer 버전이나 vocabulary가 다르면 가리키는 row의 의미가 달라진다. 그래서 checkpoint와 정확히 맞아야 한다.",
       },
     ],
     conceptStages: [
@@ -2455,7 +2455,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "화면에서 한 글자로 보이는 ‘각’을 grapheme·NFC code point·NFD code points·UTF-8 bytes로 구분하고, 어느 단위가 tokenizer token과 같은지 설명할 수 있을까요?",
+          "화면에서 한 글자로 보이는 ‘각’을 grapheme·NFC code point·NFD code points·UTF-8 bytes로 나누어 보자. 이 가운데 tokenizer token과 같은 단위는 어느 것일까?",
         answerChecklist: [
           "한 grapheme와 NFC U+AC01 한 code point를 구분한다.",
           "NFD에서는 여러 Jamo code point가 될 수 있고 NFC UTF-8은 세 byte라고 설명한다.",
@@ -2473,7 +2473,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Toy tokenizer가 raw text ‘Ａ각!’에 NFKC, 구두점 분리, vocabulary {A:10, 각:20, !:30}, BOS=1·EOS=2를 순서대로 적용할 때 각 단계의 결과와 최종 ID sequence를 계산하고, ID 20이 가리키는 embedding matrix row가 무엇을 뜻하는지 설명할 수 있을까요?",
+          "Toy tokenizer가 raw text ‘Ａ각!’에 NFKC, 구두점 분리, vocabulary {A:10, 각:20, !:30}, BOS=1·EOS=2를 순서대로 적용한다고 하자. 각 단계의 결과와 최종 ID sequence를 계산해 보자. ID 20이 가리키는 embedding matrix row는 무엇을 뜻할까?",
         answerChecklist: [
           "NFKC 뒤 문자열이 ‘A각!’이 된다고 적는다.",
           "Pre-tokenization 뒤 탐색 단위가 [‘A’, ‘각’, ‘!’]라고 적는다.",
@@ -2493,7 +2493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "초기 sequence l·o·w·e·r에 첫 merge e+r, 둘째 merge l+o가 정해졌을 때 두 round의 결과를 차례로 쓰고, BPE training에서는 왜 첫 병합 뒤 pair count를 다시 계산해야 하는지 설명할 수 있을까요?",
+          "초기 sequence l·o·w·e·r에 첫 merge e+r, 둘째 merge l+o가 정해졌다. 두 round의 결과를 차례로 써 보자. BPE training에서는 왜 첫 병합 뒤에 pair count를 다시 계산해야 할까?",
         answerChecklist: [
           "첫 round 뒤 l·o·w·er를 적는다.",
           "둘째 round 뒤 lo·w·er를 적는다.",
@@ -2507,7 +2507,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pre-tokenizer가 ‘playable’을 한 word로 넘기고 WordPiece vocabulary에 play:12, ##able:34, p:7, ##lay:8이 있을 때 longest-match-first 결과와 ID를 계산할 수 있을까요?",
+          "Pre-tokenizer가 ‘playable’을 한 word로 넘기고 WordPiece vocabulary에 play:12, ##able:34, p:7, ##lay:8이 있다고 하자. longest-match-first 결과와 ID를 계산해 보자.",
         answerChecklist: [
           "Word 시작 cursor에서 가장 긴 ‘play’를 선택한다.",
           "남은 suffix 시작에서 ‘##able’을 선택한다.",
@@ -2522,7 +2522,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "WordPiece가 한 word의 앞부분 두 조각을 찾았지만 마지막 suffix를 덮지 못했을 때 전통적 BERT policy의 출력과 byte-level tokenization의 차이를 설명하고, byte-level tokenization이 UNK 비율을 정확히 0으로 만드는 이유를 말할 수 있을까요?",
+          "WordPiece가 한 word의 앞부분 두 조각은 찾았지만 마지막 suffix를 덮지 못했다고 하자. 이때 전통적 BERT policy의 출력은 byte-level tokenization과 어떻게 다를까? byte-level tokenization은 왜 UNK 비율을 정확히 0으로 만들까?",
         answerChecklist: [
           "BERT-style policy에서는 word 전체가 [UNK]가 될 수 있다고 설명한다.",
           "Byte-level tokenization은 256개 base byte를 처음부터 알고 있어 unknown 문자가 없다고 설명한다.",
@@ -2539,7 +2539,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SentencePiece가 raw sentence ‘안녕 세상’을 ▁안녕:51, ▁세상:72 두 piece로 encode한다고 할 때 token·ID와 공백 복원 과정을 적고, 이 정보만으로 BPE인지 Unigram인지 알 수 없는 이유를 설명할 수 있을까요?",
+          "SentencePiece가 raw sentence ‘안녕 세상’을 ▁안녕:51, ▁세상:72 두 piece로 encode한다고 하자. token·ID와 공백을 복원하는 과정을 적어 보자. 이 정보만으로는 BPE인지 Unigram인지 알 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "공백 경계를 meta symbol로 드러낸 [▁안녕, ▁세상]을 적는다.",
           "ID sequence [51,72]를 적는다.",
@@ -2556,7 +2556,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NFKC가 ‘①’을 ‘1’로 접는 tokenizer를 검색 query와 source-code identifier에 각각 적용할지 결정하고, normalization으로 token·offset·round-trip이 바뀌는 회귀를 어떻게 검증할지 설계할 수 있을까요?",
+          "NFKC가 ‘①’을 ‘1’로 접는 tokenizer를 검색 query와 source-code identifier에 각각 적용할지 정해 보자. normalization 때문에 token·offset·round-trip이 바뀌는 회귀는 어떻게 검증할까?",
         answerChecklist: [
           "NFKC가 compatibility 차이를 합쳐 ‘①’과 ‘1’을 같은 normalized text로 만들 수 있다고 설명한다.",
           "검색 query에서는 목적에 따라 compatibility fold가 recall에 유용할 수 있다고 판단한다.",
@@ -2576,7 +2576,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EM으로 학습한 Unigram vocabulary에서 경로 A(piece probability 0.4·0.2)와 경로 B(0.1·0.6)를 곱과 log 합으로 비교해 Viterbi가 어느 경로를 선택하는지 계산하고, valid path와 piece 독립 가정의 경계를 설명할 수 있을까요?",
+          "EM으로 학습한 Unigram vocabulary에서 경로 A(piece probability 0.4·0.2)와 경로 B(0.1·0.6)를 곱과 log 합으로 견주어, Viterbi가 어느 경로를 고르는지 계산해 보자. valid path와 piece 독립 가정의 경계는 어디일까?",
         answerChecklist: [
           "A의 probability 곱 0.08과 B의 곱 0.06을 계산해 A를 선택한다.",
           "A의 log 합이 log 0.08, B의 log 합이 log 0.06이라고 쓴다.",
@@ -2595,7 +2595,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한국어·영어·code가 섞인 서비스에서 두 tokenizer를 공정하게 비교하는 evaluation sheet를 설계할 수 있을까요?",
+          "한국어·영어·code가 섞인 서비스에서 두 tokenizer를 공정하게 비교하는 evaluation sheet를 설계해 보자.",
         answerChecklist: [
           "같은 traffic slice·normalization·special-token·truncation 규칙을 고정한다.",
           "언어·domain별 token/byte p50·p95, UNK/fallback, truncation, offset·round-trip을 측정한다.",
@@ -2611,7 +2611,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Checkpoint는 그대로 두고 vocabulary token의 ID 순서만 바꾼 배포가 문법적으로 정상 token을 출력하면서도 실패하는 이유와 이를 잡을 golden test를 설계할 수 있을까요?",
+          "Checkpoint는 그대로 두고 vocabulary token의 ID 순서만 바꾸어 배포했다고 하자. 문법적으로는 정상인 token을 출력하면서도 실패하는 이유는 무엇일까? 이를 잡아낼 golden test도 설계해 보자.",
         answerChecklist: [
           "ID가 다른 embedding·output row를 가리켜 학습된 의미가 바뀐다고 설명한다.",
           "Token string·ID·offset·decoded text를 고정 corpus에서 snapshot 비교한다.",
@@ -2689,15 +2689,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Language Models are Unsupervised Multitask Learners",
         href: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
         problem:
-          "Character-level BPE는 UNK 없이 임의 텍스트를 다룰 수 있지만 unicode 전체를 base vocabulary로 쓰면 처음부터 항목 수가 너무 많아지는 문제입니다.",
+          "Character-level BPE는 UNK 없이 임의의 텍스트를 다룰 수 있다. 하지만 unicode 전체를 base vocabulary로 쓰면 처음부터 항목 수가 너무 많아진다는 문제가 남는다.",
         contribution:
-          "UTF-8 byte 256개를 출력 가능한 unicode 문자로 매핑한 뒤 그 위에서 BPE를 학습·적용하는 byte-level BPE encoder를 GPT-2에 사용해, 별도 UNK 없이 임의 텍스트를 인코딩했습니다.",
+          "UTF-8 byte 256개를 출력 가능한 unicode 문자로 매핑한 뒤 그 위에서 BPE를 학습하고 적용하는 byte-level BPE encoder를 GPT-2에 썼다. 그 덕에 별도 UNK 없이 임의의 텍스트를 인코딩했다.",
         assumptions:
-          "논문이 학습한 WebText corpus와 GPT-2 model family·구현을 전제로 합니다.",
+          "논문이 학습한 WebText corpus와 GPT-2 model family·구현을 전제로 한다.",
         evidenceScope:
-          "저자가 공개한 구현과 논문이 보고한 language-model 실험 범위이며 이 글은 byte-level alphabet mechanism만 가져옵니다.",
+          "저자가 공개한 구현과 논문이 보고한 language-model 실험의 범위다. 이 글이 가져오는 것은 byte-level alphabet mechanism 하나뿐이다.",
         notClaim:
-          "GPT-2의 language-model 성능이나 이 tokenizer가 모든 언어에서 최적이라는 주장은 아닙니다.",
+          "GPT-2의 language-model 성능이나 이 tokenizer가 모든 언어에서 최적이라는 주장은 아니다.",
         sectionId: "paper-gpt2-bytebpe",
       },
     ],
@@ -183081,43 +183081,43 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/llm-sampling-strategies": {
     entryNote:
-      "Softmax 가 logit 을 확률로 바꾸는 정규화와 temperature scaling, autoregressive decoding 의 한 step 구조, beam search 의 결정적 tie-break 을 알고 들어옵니다.",
+      "Softmax가 logit을 확률로 바꾸는 정규화와 temperature scaling, autoregressive decoding의 한 step 구조, beam search의 결정적 tie-break을 알고 들어온다.",
     coreIdea:
-      "Sampling 전략은 결정적 tie-break(greedy·beam)과 확률적 재정규화(temperature·top-k·top-p) 축의 선택이며, temperature 는 분포 모양을 바꾸고 top-k·top-p 는 그 분포를 서로 다른 규칙으로 자릅니다. Test-time compute 는 이 한 step 의 선택과 별개로, 추론에 더 많은 연산을 써 품질을 사는 축입니다.",
+      "Sampling 전략은 결정적 tie-break(greedy·beam)과 확률적 재정규화(temperature·top-k·top-p) 축의 선택이다. temperature는 분포 모양을 바꾸고 top-k·top-p는 그 분포를 서로 다른 규칙으로 자른다. Test-time compute는 이 한 step의 선택과 별개로, 추론에 더 많은 연산을 써 품질을 사는 축이다.",
     assumedKnowledge: [
       {
         id: "softmax-normalization",
-        role: "Logit 을 확률로 바꾸는 기본 연산으로, truncation 은 이 확률 위에서 동작합니다.",
+        role: "Logit을 확률로 바꾸는 기본 연산이며, truncation은 이 확률 위에서 동작한다.",
       },
       {
         id: "softmax-temperature-scaling",
-        role: "Truncation 이전에 분포를 뾰족하게 또는 평평하게 만드는 변환입니다.",
+        role: "Truncation 이전에 분포를 뾰족하게 또는 평평하게 만드는 변환이다.",
       },
       {
         id: "beam-search",
-        role: "결정적 tie-break 의 예로, 확률적 sampling 축과 대비됩니다.",
+        role: "결정적 tie-break의 예로, 확률적 sampling 축과 대비된다.",
       },
       {
         id: "autoregressive-decoding",
-        role: "한 step 에서 뽑은 token 을 다음 조건에 더해 반복하는 loop 로, sampling 규칙은 이 loop 의 한 step 안에서 적용됩니다.",
+        role: "한 step에서 뽑은 token을 다음 조건에 더해 반복하는 loop이며, sampling 규칙은 이 loop의 한 step 안에서 적용된다.",
       },
     ],
     introducedHere: [
       {
         id: "sampling-strategy-decision",
-        role: "결정적 tie-break 과 확률적 재정규화라는 두 갈래로 sampling 전략을 나눕니다.",
+        role: "결정적 tie-break과 확률적 재정규화라는 두 갈래로 sampling 전략을 나눈다.",
       },
       {
         id: "top-k-truncation",
-        role: "확률 상위 k 개를 고정으로 남기고 재정규화하는 규칙을 정의합니다.",
+        role: "확률 상위 k개를 고정으로 남기고 재정규화하는 규칙을 정의한다.",
       },
       {
         id: "nucleus-top-p-truncation",
-        role: "누적 확률 threshold 로 남길 개수를 가변으로 정하는 규칙을 정의합니다.",
+        role: "누적 확률 threshold로 남길 개수를 가변으로 정하는 규칙을 정의한다.",
       },
       {
         id: "test-time-compute",
-        role: "추론에서 연산을 더 써 품질을 사는 축을 정의하는 canonical node 입니다.",
+        role: "추론에서 연산을 더 써 품질을 사는 축을 정의하는 canonical node이다.",
       },
     ],
     conceptExplanations: [
@@ -183125,48 +183125,48 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sampling-strategy-decision",
         sectionId: "problem",
         intuition:
-          "시험에서 가장 자신 있는 답만 쓸지, 그럴듯한 후보 몇 개 중 하나를 골라 쓸지를 정하는 것과 같습니다.",
+          "시험에서 가장 자신 있는 답만 쓸지, 그럴듯한 후보 몇 개 중 하나를 골라 쓸지 정하는 것과 같다.",
         workedExample:
-          "Beam width 4 는 후보 경로 4개를 끝까지 유지하는 결정적 규칙이고, T=0.7·top-p=0.9 는 확률적 규칙의 흔한 조합입니다.",
+          "Beam width 4는 후보 경로 4개를 끝까지 유지하는 결정적 규칙이고, T=0.7·top-p=0.9는 확률적 규칙의 흔한 조합이다.",
         boundary:
-          "결정적 규칙은 반복·재현 가능성에, 확률적 규칙은 다양성·비결정성에 치우친 선택입니다.",
+          "결정적 규칙은 반복·재현 가능성 쪽에, 확률적 규칙은 다양성·비결정성 쪽에 치우친 선택이다.",
       },
       {
         id: "top-k-truncation",
         sectionId: "top-k",
         intuition:
-          "후보 목록에서 순위가 낮은 것들을 아예 지우고 남은 순위 안에서만 제비뽑기를 하는 것입니다.",
+          "후보 목록에서 순위가 낮은 것들을 아예 지우고 남은 순위 안에서만 제비뽑기를 하는 것과 같다.",
         workedExample:
-          "분포 [0.5, 0.2, 0.15, 0.1, 0.05]에 k=2 를 적용하면 A, B 만 남아 0.7 로 나눈 0.714, 0.286 이 됩니다.",
+          "분포 [0.5, 0.2, 0.15, 0.1, 0.05]에 k=2를 적용하면 A, B만 남아 0.7로 나눈 0.714, 0.286이 된다.",
         boundary:
-          "k 가 분포 모양과 무관한 고정 값이라, 아주 평평한 분포에서는 순위 바로 아래 후보가 근소한 차이로 버려집니다.",
+          "k가 분포 모양과 무관한 고정 값이라, 아주 평평한 분포에서는 순위 바로 아래 후보가 근소한 차이로 버려진다.",
       },
       {
         id: "nucleus-top-p-truncation",
         sectionId: "top-p",
         intuition:
-          "제비뽑기 통에 넣을 후보를, 순위가 아니라 통 안 후보들의 그럴듯함 합계가 일정 수준을 넘을 때까지 채우는 것입니다.",
+          "제비뽑기 통에 넣을 후보를 순위가 아니라, 통 안 후보들의 그럴듯함 합계가 일정 수준을 넘을 때까지 채우는 것과 같다.",
         workedExample:
-          "같은 분포에 p=0.8 을 적용하면 A+B+C=0.85 에서 넘어 세 개가 남고 0.588, 0.235, 0.176 으로 재정규화됩니다.",
+          "같은 분포에 p=0.8을 적용하면 A+B+C=0.85에서 넘어 세 개가 남고 0.588, 0.235, 0.176으로 재정규화된다.",
         boundary:
-          "Threshold p 를 고르는 이론적 기준은 없고, 논문은 실험으로 0.95 를 골랐습니다.",
+          "Threshold p를 고르는 이론적 기준은 없고, 논문은 실험으로 0.95를 골랐다.",
       },
       {
         id: "test-time-compute",
         sectionId: "test-time-compute",
         intuition:
-          "같은 시험 시간에, 한 번만 풀어 제출할지 여러 번 다시 풀어 보고 그중 나은 답을 낼지를 정하는 것과 같습니다.",
+          "같은 시험 시간에 한 번만 풀어 제출할지, 여러 번 다시 풀어 보고 그중 나은 답을 낼지 정하는 것과 같다.",
         workedExample:
-          "Snell 외 (2024)는 난이도에 맞춘 test-time compute 배분이 고정 배분보다 최대 4배 효율적이라고 보고했습니다.",
+          "Snell 외(2024)는 난이도에 맞춘 test-time compute 배분이 고정 배분보다 최대 4배 효율적이라고 보고했다.",
         boundary:
-          "어려운 문제에서는 test-time compute 를 늘려도 pretraining 투자를 대신하지 못한다고 같은 논문이 밝혔습니다.",
+          "같은 논문은 어려운 문제에서는 test-time compute를 늘려도 pretraining 투자를 대신하지 못한다고 밝혔다.",
       },
     ],
     conceptStages: [
       {
         label: "00 기준선",
         relation:
-          "Softmax 정규화, temperature scaling, beam search, autoregressive decoding 을 전제합니다.",
+          "Softmax 정규화, temperature scaling, beam search, autoregressive decoding을 전제한다.",
         concepts: [
           "softmax-normalization",
           "softmax-temperature-scaling",
@@ -183176,22 +183176,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 결정 축",
-        relation: "결정적 tie-break 과 확률적 재정규화라는 두 갈래로 나눕니다.",
+        relation: "결정적 tie-break과 확률적 재정규화라는 두 갈래로 나눈다.",
         concepts: ["sampling-strategy-decision"],
       },
       {
         label: "02 Top-k",
-        relation: "고정 개수만 남기는 truncation 을 정의합니다.",
+        relation: "고정 개수만 남기는 truncation을 정의한다.",
         concepts: ["top-k-truncation"],
       },
       {
         label: "03 Top-p",
-        relation: "누적 확률 기준의 가변 truncation 을 정의합니다.",
+        relation: "누적 확률 기준의 가변 truncation을 정의한다.",
         concepts: ["nucleus-top-p-truncation"],
       },
       {
         label: "04 Test-time compute",
-        relation: "한 step 의 선택과 별개인, 추론 연산 배분 축을 정의합니다.",
+        relation: "한 step의 선택과 별개인, 추론 연산 배분 축을 정의한다.",
         concepts: ["test-time-compute"],
       },
     ],
@@ -183199,7 +183199,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "분포 [0.4, 0.3, 0.2, 0.06, 0.04]에 top-k=3 을 적용한 재정규화 결과를 계산하세요.",
+          "분포 [0.4, 0.3, 0.2, 0.06, 0.04]에 top-k=3을 적용한 재정규화 결과는 얼마인가?",
         answerChecklist: [
           "상위 3개 0.4, 0.3, 0.2 유지",
           "합 0.9",
@@ -183211,7 +183211,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 분포 [0.4, 0.3, 0.2, 0.06, 0.04]에 top-p=0.75 를 적용했을 때 남는 token 수와 재정규화 결과를 계산하세요.",
+          "같은 분포 [0.4, 0.3, 0.2, 0.06, 0.04]에 top-p=0.75를 적용하면 남는 token 수와 재정규화 결과는 얼마인가?",
         answerChecklist: [
           "누적 0.4, 0.7, 0.9",
           "0.75 를 넘는 지점은 세 번째",
@@ -183224,7 +183224,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Greedy·beam search 가 top-1 확률이 낮아도 그 token 을 고르는 이유와 확률적 sampling 계열과의 차이를 설명하세요.",
+          "Greedy·beam search가 top-1 확률이 낮아도 그 token을 고를 수 있는 이유와 확률적 sampling 계열과의 차이는 무엇인가?",
         answerChecklist: [
           "결정적 tie-break",
           "score 최댓값을 고정 선택",
@@ -183236,7 +183236,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "T=0.5 로 분포를 [0.769, 0.123, 0.069, 0.031, 0.008]로 바꾼 뒤 top-k=1 을 적용하면 어떤 token 이 항상 나오는지 설명하세요.",
+          "T=0.5로 분포를 [0.769, 0.123, 0.069, 0.031, 0.008]로 바꾼 뒤 top-k=1을 적용하면 어떤 token이 항상 나오는지 설명해 보자.",
         answerChecklist: ["A 만 남음", "확률 1.0", "greedy 와 같은 결과"],
         requiredConcepts: ["top-k-truncation"],
         sectionId: "top-k",
@@ -183244,7 +183244,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Test-time compute 가 model parameter 학습과 어떻게 다른 축인지 한 문장으로 설명하세요.",
+          "Test-time compute가 model parameter 학습과 어떻게 다른 축인지 한 문장으로 설명해 보자.",
         answerChecklist: [
           "parameter 는 고정",
           "추론 시 연산을 늘림",
@@ -183256,7 +183256,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원본 분포가 T=2 로 평평해질수록 top-p=0.8 이 남기는 token 수가 top-k=2 보다 많아지는 이유를 설명하세요.",
+          "원본 분포가 T=2로 평평해질수록 top-p=0.8이 남기는 token 수가 top-k=2보다 많아지는 이유는 무엇인가?",
         answerChecklist: [
           "평평한 분포는 누적합이 천천히 참",
           "top-p 는 누적 기준이라 개수가 가변",
@@ -183268,7 +183268,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "원본 분포에 T=2 를 적용한 뒤 top-p=0.8 을 적용하면 몇 개 token 이 남는지 계산하고 top-k=2 와 비교하세요.",
+          "원본 분포에 T=2를 적용한 뒤 top-p=0.8을 적용하면 몇 개 token이 남는지 계산하고 top-k=2와 비교해 보자.",
         answerChecklist: [
           "T=2 분포 누적 0.340, 0.555, 0.741, 0.893",
           "0.8 threshold 는 네 번째에서 넘음",
@@ -183281,7 +183281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Test-time compute 축과 sampling 전략 축이 왜 독립적인지, 같은 top-p 설정에서도 test-time compute 를 늘리는 예를 하나 설계하세요.",
+          "Test-time compute 축과 sampling 전략 축이 왜 독립적인지, 같은 top-p 설정에서도 test-time compute를 늘리는 예를 하나 설계해 보자.",
         answerChecklist: [
           "한 step 의 분포 재정규화는 그대로 유지",
           "같은 top-p 로 여러 후보를 생성",
@@ -183294,7 +183294,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Greedy 가 반복(degeneration)을 만드는 이유를 positive feedback 으로 설명하고, 어느 truncation 이 이를 완화하는지 논문 수치로 뒷받침하세요.",
+          "Greedy가 반복(degeneration)을 만드는 이유를 positive feedback으로 설명하고, 어느 truncation이 이를 완화하는지 논문 수치로 뒷받침해 보자.",
         answerChecklist: [
           "반복된 구절의 확률이 다음 step 에서 더 커지는 positive feedback",
           "greedy·top-k=40 은 반복률 0.78%로 사람 0.28%보다 높음",
@@ -183306,7 +183306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T=0.5 로 분포를 뾰족하게 만든 뒤 top-k=2 를 적용한 결과와, temperature 없이 top-p=0.8 을 적용한 결과 중 어느 쪽이 더 결정적인지 확률 집중도로 논하세요.",
+          "T=0.5로 분포를 뾰족하게 만든 뒤 top-k=2를 적용한 결과와, temperature 없이 top-p=0.8을 적용한 결과 중 어느 쪽이 더 결정적인지 확률 집중도로 논해 보자.",
         answerChecklist: [
           "T=0.5+top-k=2 재정규화 0.862, 0.138",
           "top-p=0.8 원본 재정규화 0.588, 0.235, 0.176",
@@ -183324,13 +183324,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "우도가 높은 디코딩(greedy·beam search)이 오히려 반복적이고 이상한 텍스트를 만드는 neural text degeneration 문제",
         contribution:
-          "누적 확률이 threshold p 를 넘는 최소 상위 집합에서만 표본을 뽑는 nucleus(top-p) sampling 을 제시하고, perplexity·self-BLEU·반복률로 사람 텍스트와의 근접도를 측정했습니다.",
+          "누적 확률이 threshold p를 넘는 최소 상위 집합에서만 표본을 뽑는 nucleus(top-p) sampling을 제시하고, perplexity·self-BLEU·반복률로 사람 텍스트와의 근접도를 측정했다.",
         assumptions:
-          "GPT-2 large 로 생성한 텍스트를 사람 텍스트와 비교한 실험이며 threshold p 는 실험으로 고른 값입니다.",
+          "GPT-2 large로 생성한 텍스트를 사람 텍스트와 비교한 실험이며 threshold p는 실험으로 고른 값이다.",
         evidenceScope:
-          "p=0.95 에서의 perplexity 13.13·self-BLEU 0.32·반복률 0.36%는 저자 자기보고입니다.",
+          "p=0.95에서의 perplexity 13.13·self-BLEU 0.32·반복률 0.36%는 저자 자기보고이다.",
         notClaim:
-          "모든 model 크기와 domain 에서 p=0.95 가 최적이라는 주장은 아닙니다.",
+          "모든 model 크기와 domain에서 p=0.95가 최적이라는 주장은 아니다.",
         sectionId: "paper-nucleus-sampling",
       },
       {
@@ -183339,13 +183339,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Beam search 가 흔한 구절을 반복해 짧고 일반적인 문장을 만들고, 순수 표본추출은 학습 때 보지 못한 낮은 확률 단어를 뽑아 생성을 망가뜨리는 문제",
         contribution:
-          "확률 상위 k=10 개 token 만 남겨 표본을 뽑는 top-k sampling 을 조건부 이야기 생성에 도입했습니다.",
+          "확률 상위 k=10개 token만 남겨 표본을 뽑는 top-k sampling을 조건부 이야기 생성에 도입했다.",
         assumptions:
-          "계층적 스토리 생성(전제→본문) model 에 k=10 을 고정해 적용한 결과입니다.",
+          "계층적 스토리 생성(전제→본문) model에 k=10을 고정해 적용한 결과이다.",
         evidenceScope:
-          "사람 평가자가 2:1 비율로 비계층적 baseline 보다 선호한 결과는 저자 자기보고이며 story generation task 에 한정됩니다.",
+          "사람 평가자가 2:1 비율로 비계층적 baseline보다 선호한 결과는 저자 자기보고이며 story generation task에 한정된다.",
         notClaim:
-          "k=10 이 다른 task 나 model 크기에서도 최적이라는 주장은 아닙니다.",
+          "k=10이 다른 task나 model 크기에서도 최적이라는 주장은 아니다.",
         sectionId: "paper-top-k-sampling",
       },
       {
@@ -183355,13 +183355,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "고정된 test-time compute 예산을 어떤 전략(반복 표본, 탐색, 순차 revision)에 배분해야 정확도를 최대화하는지 알려지지 않은 문제",
         contribution:
-          "문제 난이도를 sufficient statistic 으로 써서 test-time compute 를 적응적으로 배분하는 compute-optimal scaling 을 제시하고, best-of-N·PRM 기반 탐색·순차 revision 을 난이도별로 비교했습니다.",
+          "문제 난이도를 sufficient statistic으로 써서 test-time compute를 적응적으로 배분하는 compute-optimal scaling을 제시하고, best-of-N·PRM 기반 탐색·순차 revision을 난이도별로 비교했다.",
         assumptions:
-          "PaLM 2-S 계열 model 과 MATH benchmark, 그리고 별도로 학습한 process reward model(PRM)을 전제합니다.",
+          "PaLM 2-S 계열 model과 MATH benchmark, 그리고 별도로 학습한 process reward model(PRM)을 전제한다.",
         evidenceScope:
-          "고정 배분 대비 최대 4배 효율, 쉽거나 중간 난이도에서 14배 큰 model 과 동등한 정확도는 저자 자기보고입니다.",
+          "고정 배분 대비 최대 4배 효율, 쉽거나 중간 난이도에서 14배 큰 model과 동등한 정확도는 저자 자기보고이다.",
         notClaim:
-          "어려운 문제에서도 test-time compute 가 pretraining 투자를 대신할 수 있다는 주장은 아니며, 논문은 그 구간에서 pretraining 이 유리하다고 밝혔습니다.",
+          "어려운 문제에서도 test-time compute가 pretraining 투자를 대신할 수 있다는 주장은 아니며, 논문은 그 구간에서 pretraining이 유리하다고 밝혔다.",
         sectionId: "paper-test-time-compute-scaling",
       },
     ],
@@ -275080,95 +275080,95 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/llm-token-big-picture": {
     entryNote:
-      "정수 ID [42, 17] 두 개가 표의 행이 되고, 32층을 지나고, 캐시에 쌓이는 과정을 장면 묶음으로 따라가며 기존 추론 글들을 한 장의 지도로 잇습니다.",
+      "정수 ID [42, 17] 두 개가 표의 행이 되고, 32층을 지나고, 캐시에 쌓이는 과정을 장면 묶음으로 따라가며 기존 추론 글들을 한 장의 지도로 잇는다.",
     coreIdea:
-      "첫 토큰까지의 시간은 대기부터 전송까지 모두를 담고, 층은 같은 토큰 벡터를 고쳐 쓰며, 어텐션은 Q로 K를 채점해 V를 섞습니다. K·V만 캐시에 쌓이므로 그 크기가 동시 요청 수와 토큰마다 읽는 양을 정하고, 배치와 MoE의 속도는 연산 수가 아니라 묶인 요청 수와 가중치 재사용이 가릅니다.",
+      "첫 토큰까지의 시간은 대기부터 전송까지 모두를 담고, 층은 같은 토큰 벡터를 고쳐 쓰며, 어텐션은 Q로 K를 채점해 V를 섞는다. K·V만 캐시에 쌓이므로 그 크기가 동시 요청 수와 토큰마다 읽는 양을 정하고, 배치와 MoE의 속도는 연산 수가 아니라 묶인 요청 수와 가중치 재사용이 가른다.",
     assumedKnowledge: [
-      { id: "token-embedding", role: "ID를 표의 행 벡터로 바꾸는 조회를 출발점으로 씁니다." },
-      { id: "transformer-block", role: "어텐션과 FFN 한 블록을 층의 단위로 재사용합니다." },
-      { id: "attention-query-key-value", role: "Q·K·V의 세 역할을 숫자 예의 전제로 씁니다." },
-      { id: "kv-cache-decode-state", role: "디코드에서 남는 K·V 상태를 스텝 순서로 다시 따라갑니다." },
-      { id: "per-token-kv-byte", role: "토큰당 KV 바이트 공식을 Llama 3.1 8B 설정에 넣습니다." },
-      { id: "grouped-query-kv-sharing", role: "KV 헤드 8개가 Q 헤드 32개를 받치는 이유를 재사용합니다." },
-      { id: "conditional-expert-ffn", role: "FFN 자리를 전문가 여럿으로 바꾸는 MoE 구조를 재사용합니다." },
+      { id: "token-embedding", role: "ID를 표의 행 벡터로 바꾸는 조회를 출발점으로 쓴다." },
+      { id: "transformer-block", role: "어텐션과 FFN 한 블록을 층의 단위로 재사용한다." },
+      { id: "attention-query-key-value", role: "Q·K·V의 세 역할을 숫자 예의 전제로 쓴다." },
+      { id: "kv-cache-decode-state", role: "디코드에서 남는 K·V 상태를 스텝 순서로 다시 따라간다." },
+      { id: "per-token-kv-byte", role: "토큰당 KV 바이트 공식을 Llama 3.1 8B 설정에 넣는다." },
+      { id: "grouped-query-kv-sharing", role: "KV 헤드 8개가 Q 헤드 32개를 받치는 이유를 재사용한다." },
+      { id: "conditional-expert-ffn", role: "FFN 자리를 전문가 여럿으로 바꾸는 MoE 구조를 재사용한다." },
     ],
     introducedHere: [
-      { id: "first-token-wait-composition", role: "큐 200ms가 TTFT 200ms로 그대로 더해지는 구간 구성을 세웁니다." },
-      { id: "layer-output-updated-vector", role: "층마다 나오는 것이 토큰이 아니라 갱신된 벡터임을 확대 그림으로 보입니다." },
-      { id: "scaled-softmax-attention-share", role: "2, 0 → 1.41, 0 → 4.11, 1 → 0.80, 0.20 계산으로 비중을 만듭니다." },
-      { id: "query-reweights-fixed-kv-rows", role: "같은 A·B·C 줄이 Q에 따라 다른 비중을 받는 장면을 정의합니다." },
-      { id: "decode-step-cache-append", role: "A·B → C → D → E 동안 캐시가 한 줄씩 자라고 Q는 버려지는 흐름을 추적합니다." },
-      { id: "batch-output-at-equal-kv", role: "같은 4 GiB에서 200 대 50 토큰/s가 나오는 이유를 계산합니다." },
-      { id: "moe-batch-expert-overlap", role: "전문가 2세트와 4세트, GPU 사이 통신으로 같은 연산의 속도 차이를 설명합니다." },
+      { id: "first-token-wait-composition", role: "큐 200ms가 TTFT 200ms로 그대로 더해지는 구간 구성을 세운다." },
+      { id: "layer-output-updated-vector", role: "층마다 나오는 것이 토큰이 아니라 갱신된 벡터임을 확대 그림으로 보인다." },
+      { id: "scaled-softmax-attention-share", role: "2, 0 → 1.41, 0 → 4.11, 1 → 0.80, 0.20 계산으로 비중을 만든다." },
+      { id: "query-reweights-fixed-kv-rows", role: "같은 A·B·C 줄이 Q에 따라 다른 비중을 받는 장면을 정의한다." },
+      { id: "decode-step-cache-append", role: "A·B → C → D → E 동안 캐시가 한 줄씩 자라고 Q는 버려지는 흐름을 추적한다." },
+      { id: "batch-output-at-equal-kv", role: "같은 4 GiB에서 200 대 50 토큰/s가 나오는 이유를 계산한다." },
+      { id: "moe-batch-expert-overlap", role: "전문가 2세트와 4세트, GPU 사이 통신으로 같은 연산의 속도 차이를 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "first-token-wait-composition",
         sectionId: "stopwatch",
-        intuition: "사용자는 서버 안을 보지 못하므로 보낸 순간부터 첫 글자가 뜬 순간까지가 전부 기다림입니다.",
-        workedExample: "모델과 질문이 그대로여도 대기 줄에서 200ms를 더 서면 TTFT가 정확히 200ms 늘어납니다.",
-        boundary: "서버 쪽 지표는 접수 시각부터 재서 대기 앞의 네트워크 구간이 빠질 수 있으므로 어느 시계로 쟀는지 확인해야 합니다.",
+        intuition: "사용자는 서버 안을 보지 못하므로 보낸 순간부터 첫 글자가 뜬 순간까지가 전부 기다림이다.",
+        workedExample: "모델과 질문이 그대로여도 대기 줄에서 200ms를 더 서면 TTFT가 정확히 200ms 늘어난다.",
+        boundary: "서버 쪽 지표는 접수 시각부터 재서 대기 앞의 네트워크 구간이 빠질 수 있으므로 어느 시계로 쟀는지 확인해야 한다.",
       },
       {
         id: "layer-output-updated-vector",
         sectionId: "layers",
-        intuition: "층은 같은 원고를 32번 고쳐 쓰는 편집자이고, 마지막에 한 번 다음 글자를 고릅니다.",
-        workedExample: "2층을 확대하면 들어온 벡터와 나가는 벡터가 모두 숫자 4,096개이고, 토큰 선택은 32층 뒤 LM head의 128,256개 점수에서 일어납니다.",
-        boundary: "중간 층의 벡터를 어휘 점수로 바꿔 보는 분석 기법이 있지만 실제 생성은 마지막 층 출력만 씁니다.",
+        intuition: "층은 같은 원고를 32번 고쳐 쓰는 편집자이고, 마지막에 한 번 다음 글자를 고른다.",
+        workedExample: "2층을 확대하면 들어온 벡터와 나가는 벡터가 모두 숫자 4,096개이고, 토큰 선택은 32층 뒤 LM head의 128,256개 점수에서 일어난다.",
+        boundary: "중간 층의 벡터를 어휘 점수로 바꿔 보는 분석 기법이 있지만 실제 생성은 마지막 층 출력만 쓴다.",
       },
       {
         id: "scaled-softmax-attention-share",
         sectionId: "inside-layer",
-        intuition: "점수를 그대로 쓰면 큰 차원에서 한 토큰에 다 몰리므로 줄여서 고르게 만든 뒤 합 1인 비중으로 바꿉니다.",
-        workedExample: "Q=[1,0], K_A=[2,0], K_B=[0,2]면 점수 2와 0을 √2로 나눠 1.41과 0, e^로 4.11과 1, 합 5.11로 나눠 0.80과 0.20입니다.",
-        boundary: "W_Q 같은 모델 가중치는 음수도 되는 학습값이고, 어텐션 비중은 요청마다 새로 계산하는 0~1 값이라 둘을 섞어 부르면 안 됩니다.",
+        intuition: "점수를 그대로 쓰면 큰 차원에서 한 토큰에 다 몰리므로 줄여서 고르게 만든 뒤 합 1인 비중으로 바꾼다.",
+        workedExample: "Q=[1,0], K_A=[2,0], K_B=[0,2]면 점수 2와 0을 √2로 나눠 1.41과 0, e^로 4.11과 1, 합 5.11로 나눠 0.80과 0.20이다.",
+        boundary: "W_Q 같은 모델 가중치는 음수도 되는 학습값이고, 어텐션 비중은 요청마다 새로 계산하는 0~1 값이라 둘을 섞어 부르면 안 된다.",
       },
       {
         id: "query-reweights-fixed-kv-rows",
         sectionId: "previous-tokens",
-        intuition: "표의 줄은 그대로이고, 묻는 사람이 바뀌면 어느 줄을 많이 볼지만 바뀝니다.",
-        workedExample: "C의 Q는 A·B·C 줄에 0.2, 0.5, 0.3을 주고, 새 Q는 같은 줄에 0.6, 0.1, 0.3을 줍니다(가정).",
-        boundary: "생성 모델은 앞만 보기 가림 때문에 자기와 앞 토큰의 줄만 채점하며, 양쪽을 보는 인코더형 모델에는 이 가림이 없습니다.",
+        intuition: "표의 줄은 그대로이고, 묻는 사람이 바뀌면 어느 줄을 많이 볼지만 바뀐다.",
+        workedExample: "C의 Q는 A·B·C 줄에 0.2, 0.5, 0.3을 주고, 새 Q는 같은 줄에 0.6, 0.1, 0.3을 준다(가정).",
+        boundary: "생성 모델은 앞만 보기 가림 때문에 자기와 앞 토큰의 줄만 채점하며, 양쪽을 보는 인코더형 모델에는 이 가림이 없다.",
       },
       {
         id: "decode-step-cache-append",
         sectionId: "kv-cache",
-        intuition: "앞 토큰의 K·V는 바뀌지 않으니 적어 두고, 새로 온 토큰 한 줄만 계산해 덧붙입니다.",
-        workedExample: "prefill에서 A·B를 쓰고 C를 고른 뒤, D를 처리할 때 A·B·C의 K·V를 읽고 D의 Q·K·V만 계산해 E를 고르면 캐시는 A·B·C·D가 됩니다.",
-        boundary: "Q는 다음 스텝에 쓸 곳이 없어 저장하지 않으며, 캐시 압축이나 오래된 줄 버리기는 이 기본 흐름 위에 얹는 선택입니다.",
+        intuition: "앞 토큰의 K·V는 바뀌지 않으니 적어 두고, 새로 온 토큰 한 줄만 계산해 덧붙인다.",
+        workedExample: "prefill에서 A·B를 쓰고 C를 고른 뒤, D를 처리할 때 A·B·C의 K·V를 읽고 D의 Q·K·V만 계산해 E를 고르면 캐시는 A·B·C·D가 된다.",
+        boundary: "Q는 다음 스텝에 쓸 곳이 없어 저장하지 않으며, 캐시 압축이나 오래된 줄 버리기는 이 기본 흐름 위에 얹는 선택이다.",
       },
       {
         id: "batch-output-at-equal-kv",
         sectionId: "batch",
-        intuition: "같은 양을 읽는 스텝 하나가 요청마다 토큰 하나씩을 내므로 묶은 요청 수가 곧 출력 배수입니다.",
-        workedExample: "8,192토큰 요청 네 개와 32,768토큰 요청 하나는 KV가 둘 다 4 GiB지만, 20ms 스텝(가정)에 200 대 50 토큰/s를 냅니다.",
-        boundary: "스텝 시간이 같다는 가정이 깨지면 비율이 달라지고, 배치가 커질수록 요청 하나의 TPOT는 늘어납니다.",
+        intuition: "같은 양을 읽는 스텝 하나가 요청마다 토큰 하나씩을 내므로 묶은 요청 수가 곧 출력 배수다.",
+        workedExample: "8,192토큰 요청 네 개와 32,768토큰 요청 하나는 KV가 둘 다 4 GiB지만, 20ms 스텝(가정)에 200 대 50 토큰/s를 낸다.",
+        boundary: "스텝 시간이 같다는 가정이 깨지면 비율이 달라지고, 배치가 커질수록 요청 하나의 TPOT는 늘어난다.",
       },
       {
         id: "moe-batch-expert-overlap",
         sectionId: "moe-batch",
-        intuition: "같은 전문가를 여럿이 고르면 한 번 꺼낸 가중치를 같이 쓰고, 다 다르면 매번 새로 꺼냅니다.",
-        workedExample: "토큰 넷이 전문가 2개를 고르면 가중치 2세트, 4개를 고르면 4세트를 읽습니다. 연산은 둘 다 4번입니다.",
-        boundary: "몰림이 지나치면 한 전문가만 바빠지므로 균형 손실과 전문가 배치가 함께 필요하고, 실제 효과는 하드웨어와 배치 크기마다 측정해야 합니다.",
+        intuition: "같은 전문가를 여럿이 고르면 한 번 꺼낸 가중치를 같이 쓰고, 다 다르면 매번 새로 꺼낸다.",
+        workedExample: "토큰 넷이 전문가 2개를 고르면 가중치 2세트, 4개를 고르면 4세트를 읽는다. 연산은 둘 다 4번이다.",
+        boundary: "몰림이 지나치면 한 전문가만 바빠지므로 균형 손실과 전문가 배치가 함께 필요하고, 실제 효과는 하드웨어와 배치 크기마다 측정해야 한다.",
       },
     ],
     conceptStages: [
-      { label: "01 바깥에서 본 시간", relation: "첫 토큰까지의 시간을 클라이언트 시계로 나눕니다.", concepts: ["first-token-wait-composition"] },
-      { label: "02 층 안의 계산", relation: "층이 내보내는 것과 어텐션 비중을 숫자로 계산합니다.", concepts: ["layer-output-updated-vector", "scaled-softmax-attention-share", "query-reweights-fixed-kv-rows"] },
-      { label: "03 쌓이는 것과 그 크기", relation: "캐시가 자라는 순서와 같은 총량에서 배치가 내는 출력을 셉니다.", concepts: ["decode-step-cache-append", "batch-output-at-equal-kv"] },
-      { label: "04 전문가를 고르는 층", relation: "MoE 배치에서 전문가 선택이 가중치 읽기를 바꾸는 장면을 봅니다.", concepts: ["moe-batch-expert-overlap"] },
+      { label: "01 바깥에서 본 시간", relation: "첫 토큰까지의 시간을 클라이언트 시계로 나눈다.", concepts: ["first-token-wait-composition"] },
+      { label: "02 층 안의 계산", relation: "층이 내보내는 것과 어텐션 비중을 숫자로 계산한다.", concepts: ["layer-output-updated-vector", "scaled-softmax-attention-share", "query-reweights-fixed-kv-rows"] },
+      { label: "03 쌓이는 것과 그 크기", relation: "캐시가 자라는 순서와 같은 총량에서 배치가 내는 출력을 센다.", concepts: ["decode-step-cache-append", "batch-output-at-equal-kv"] },
+      { label: "04 전문가를 고르는 층", relation: "MoE 배치에서 전문가 선택이 가중치 읽기를 바꾸는 장면을 본다.", concepts: ["moe-batch-expert-overlap"] },
     ],
     exercises: [
-      { level: "basic", question: "모델과 질문이 그대로인데 대기 줄에서 200ms를 더 기다렸습니다. TTFT와 TPOT는 각각 어떻게 되나요?", answerChecklist: ["TTFT가 200ms 늘어남", "TPOT는 대기와 무관해 그대로", "TTFT는 클라이언트 시계로 잼"], sectionId: "stopwatch", requiredConcepts: ["first-token-wait-composition"] },
-      { level: "basic", question: "정수 ID [42, 17]이 임베딩 표에서 무엇이 되는지, 설명용 4열 표와 Llama 3.1 8B 표로 나눠 쓰세요.", answerChecklist: ["ID는 행 번호", "설명용 표에서는 2행 × 4열", "실제 표는 128,256행 × 4,096열"], sectionId: "token-ids", requiredConcepts: ["token-embedding"] },
-      { level: "basic", question: "2층이 내보내는 것은 토큰인가요, 벡터인가요? 토큰은 어디서 처음 고르나요?", answerChecklist: ["같은 토큰 자리의 갱신된 벡터", "크기는 4,096개로 같음", "32층 뒤 LM head 점수에서 고름"], sectionId: "layers", requiredConcepts: ["layer-output-updated-vector", "transformer-block"] },
-      { level: "basic", question: "Q=[1,0], K_A=[2,0], K_B=[0,2]에서 비중 0.80과 0.20이 나오는 계산을 순서대로 쓰세요.", answerChecklist: ["점수 2와 0", "√2로 나눠 1.41과 0", "e^로 4.11과 1", "합 5.11로 나눠 0.80과 0.20"], sectionId: "inside-layer", requiredConcepts: ["scaled-softmax-attention-share", "attention-query-key-value"] },
-      { level: "basic", question: "A·B를 prefill한 뒤 D를 처리할 때 캐시에서 읽는 것과 새로 계산하는 것을 구분하세요.", answerChecklist: ["A·B·C의 K·V를 읽음", "D의 Q·K·V만 새로 계산", "E를 고른 뒤 캐시는 A·B·C·D"], sectionId: "kv-cache", requiredConcepts: ["decode-step-cache-append", "kv-cache-decode-state"] },
-      { level: "basic", question: "Llama 3.1 8B의 토큰당 KV 크기 128 KiB를 설정값으로 계산하세요.", answerChecklist: ["32층 × KV 헤드 8 × K·V 2 × 128 × 2바이트", "131,072바이트 = 128 KiB", "Q 헤드 32를 넣으면 네 배로 틀림"], sectionId: "kv-size", requiredConcepts: ["per-token-kv-byte", "grouped-query-kv-sharing"] },
-      { level: "advanced", question: "Q는 저장하지 않고 K와 V만 캐시에 두는 이유를 6절의 표 그림으로 설명하세요.", answerChecklist: ["K·V 줄은 들어올 때 한 번 정해짐", "새 Q가 같은 줄을 다시 채점", "D의 Q는 D 스텝의 채점에만 쓰임"], sectionId: "previous-tokens", requiredConcepts: ["query-reweights-fixed-kv-rows", "decode-step-cache-append"] },
-      { level: "advanced", question: "8,192토큰 요청 4개와 32,768토큰 요청 1개가 같은 4 GiB인데 서버 출력이 다른 이유를 20ms 스텝으로 계산하세요.", answerChecklist: ["둘 다 KV 4 GiB와 같은 비교 횟수", "스텝마다 4토큰 대 1토큰", "200 대 50 토큰/s", "20ms는 가정"], sectionId: "batch", requiredConcepts: ["batch-output-at-equal-kv", "per-token-kv-byte"] },
-      { level: "advanced", question: "Qwen3-32B와 Qwen3-30B-A3B의 메모리와 토큰당 연산을 비교하고, 30B급 MoE가 3B급 GPU에 올라가지 않는 이유를 쓰세요.", answerChecklist: ["32.8B 약 66GB 대 30.5B 약 61GB", "활성 3.3B, 128개 중 8개", "저장은 전체 전문가 기준"], sectionId: "moe", requiredConcepts: ["conditional-expert-ffn", "moe-batch-expert-overlap"] },
-      { level: "advanced", question: "토큰 넷이 전문가를 하나씩 쓸 때 연산 수가 같은데 속도가 다를 수 있는 두 원인을 쓰세요.", answerChecklist: ["가중치 2세트 대 4세트 읽기", "다른 GPU의 전문가면 토큰을 보내고 받는 통신", "디코드는 읽기가 병목"], sectionId: "moe-batch", requiredConcepts: ["moe-batch-expert-overlap"] },
+      { level: "basic", question: "모델과 질문이 그대로인데 대기 줄에서 200ms를 더 기다렸다. TTFT와 TPOT는 각각 어떻게 될까?", answerChecklist: ["TTFT가 200ms 늘어남", "TPOT는 대기와 무관해 그대로", "TTFT는 클라이언트 시계로 잼"], sectionId: "stopwatch", requiredConcepts: ["first-token-wait-composition"] },
+      { level: "basic", question: "정수 ID [42, 17]은 임베딩 표에서 무엇이 될까? 설명용 4열 표와 Llama 3.1 8B 표로 나눠 말해 보자.", answerChecklist: ["ID는 행 번호", "설명용 표에서는 2행 × 4열", "실제 표는 128,256행 × 4,096열"], sectionId: "token-ids", requiredConcepts: ["token-embedding"] },
+      { level: "basic", question: "2층이 내보내는 것은 토큰일까, 벡터일까? 토큰은 어디서 처음 고를까?", answerChecklist: ["같은 토큰 자리의 갱신된 벡터", "크기는 4,096개로 같음", "32층 뒤 LM head 점수에서 고름"], sectionId: "layers", requiredConcepts: ["layer-output-updated-vector", "transformer-block"] },
+      { level: "basic", question: "Q=[1,0], K_A=[2,0], K_B=[0,2]에서 비중 0.80과 0.20이 나오는 계산을 순서대로 적어 보자.", answerChecklist: ["점수 2와 0", "√2로 나눠 1.41과 0", "e^로 4.11과 1", "합 5.11로 나눠 0.80과 0.20"], sectionId: "inside-layer", requiredConcepts: ["scaled-softmax-attention-share", "attention-query-key-value"] },
+      { level: "basic", question: "A·B를 prefill한 뒤 D를 처리할 때 캐시에서 읽는 것과 새로 계산하는 것은 각각 무엇일까?", answerChecklist: ["A·B·C의 K·V를 읽음", "D의 Q·K·V만 새로 계산", "E를 고른 뒤 캐시는 A·B·C·D"], sectionId: "kv-cache", requiredConcepts: ["decode-step-cache-append", "kv-cache-decode-state"] },
+      { level: "basic", question: "Llama 3.1 8B의 토큰당 KV 크기 128 KiB를 설정값으로 계산해 보자.", answerChecklist: ["32층 × KV 헤드 8 × K·V 2 × 128 × 2바이트", "131,072바이트 = 128 KiB", "Q 헤드 32를 넣으면 네 배로 틀림"], sectionId: "kv-size", requiredConcepts: ["per-token-kv-byte", "grouped-query-kv-sharing"] },
+      { level: "advanced", question: "Q는 저장하지 않고 K와 V만 캐시에 두는 이유를 6절의 표 그림으로 설명해 보자.", answerChecklist: ["K·V 줄은 들어올 때 한 번 정해짐", "새 Q가 같은 줄을 다시 채점", "D의 Q는 D 스텝의 채점에만 쓰임"], sectionId: "previous-tokens", requiredConcepts: ["query-reweights-fixed-kv-rows", "decode-step-cache-append"] },
+      { level: "advanced", question: "8,192토큰 요청 4개와 32,768토큰 요청 1개가 같은 4 GiB인데 서버 출력이 다른 이유를 20ms 스텝으로 계산해 보자.", answerChecklist: ["둘 다 KV 4 GiB와 같은 비교 횟수", "스텝마다 4토큰 대 1토큰", "200 대 50 토큰/s", "20ms는 가정"], sectionId: "batch", requiredConcepts: ["batch-output-at-equal-kv", "per-token-kv-byte"] },
+      { level: "advanced", question: "Qwen3-32B와 Qwen3-30B-A3B의 메모리와 토큰당 연산을 비교하고, 30B급 MoE가 3B급 GPU에 올라가지 않는 이유를 써 보자.", answerChecklist: ["32.8B 약 66GB 대 30.5B 약 61GB", "활성 3.3B, 128개 중 8개", "저장은 전체 전문가 기준"], sectionId: "moe", requiredConcepts: ["conditional-expert-ffn", "moe-batch-expert-overlap"] },
+      { level: "advanced", question: "토큰 넷이 전문가를 하나씩 쓸 때 연산 수가 같은데 속도가 다를 수 있는 두 원인은 무엇일까?", answerChecklist: ["가중치 2세트 대 4세트 읽기", "다른 GPU의 전문가면 토큰을 보내고 받는 통신", "디코드는 읽기가 병목"], sectionId: "moe-batch", requiredConcepts: ["moe-batch-expert-overlap"] },
     ],
   },
   "cloud/l2-switching-vlan-stp-lacp": {

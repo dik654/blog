@@ -4,6 +4,9 @@ import { INFERENCE_VOLUME_FLOW_SHORT } from "./ai/volume-inference.shorts.ts";
 import { INFERENCE_ONE_SERVER_FLOW_SHORT } from "./ai/part-inference-one-server.shorts.ts";
 import { RUN_MEASURE_SIZE_FLOW_SHORT } from "./ai/chapter-run-measure-size.shorts.ts";
 import { INSIDE_ONE_STEP_FLOW_SHORT } from "./ai/chapter-inside-one-step.shorts.ts";
+import { THEORY_VOLUME_FLOW_SHORT } from "./ai/volume-theory.shorts.ts";
+import { THEORY_WHAT_FLOW_SHORT } from "./ai/part-theory-what.shorts.ts";
+import { TOKEN_TO_NEXT_TOKEN_FLOW_SHORT } from "./ai/chapter-token-to-next-token.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -50,6 +53,29 @@ const entries: readonly BookFlowEntry[] = [
     id: "inside-one-step",
     spec: INSIDE_ONE_STEP_FLOW_SHORT,
     scenes: targets(null, "vllm-scheduler", "continuous-batching-step-anatomy", "prefill-decode-phase-dynamics"),
+  },
+  {
+    layer: "volume",
+    id: "theory",
+    spec: THEORY_VOLUME_FLOW_SHORT,
+    scenes: targets(null, "theory-what", "theory-why", "theory-transformer", "theory-training", "theory-extend", "theory-branches"),
+  },
+  {
+    layer: "part",
+    id: "theory-what",
+    spec: THEORY_WHAT_FLOW_SHORT,
+    scenes: targets(null, "token-to-next-token", "word-vectors"),
+  },
+  {
+    layer: "chapter",
+    id: "token-to-next-token",
+    spec: TOKEN_TO_NEXT_TOKEN_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "llm-token-big-picture", position: { input: "문장 한 줄", label: "큰 그림", output: "다음 토큰" } },
+      { target: "tokenizer", position: { input: "문자열", label: "토크나이저", output: "토큰 번호" } },
+      { target: "llm-sampling-strategies", position: { input: "확률 분포", label: "샘플링", output: "토큰 하나" } },
+    ],
   },
 ];
 

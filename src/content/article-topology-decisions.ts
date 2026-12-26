@@ -5771,7 +5771,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
  * 개념 소유권이 바뀌면 topology audit가 stale decision으로 되돌립니다.
  */
 export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
-  "ai/llm-token-big-picture": "95558570c935b91f",
+  "ai/llm-token-big-picture": "cb93d53a150f09f3",
   "business/b2b-contract-to-cash": "b90d22229d85f633",
   "business/corporate-governance-filings": "e5b3ba67be253b2c",
   "business/corporate-tax-calendar-credits": "715b7472c9a7eb71",
@@ -6168,7 +6168,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "2c5dba31215241fe",
   "ai/warmup-scheduling": "6d4a2d403bf7f2ce",
   "ai/transformer-architecture": "19c7e9b7d3c99411",
-  "ai/tokenizer": "f39154a70707a7db",
+  "ai/tokenizer": "1b8ab33973dfb9c0",
   "ai/vae": "135d0e2dc34f4a45",
   "ai/vllm-paged-attention": "71708ac98fa9d9fa",
   "ai/vllm-spec-decode": "64f4206cf3ba4f8d",

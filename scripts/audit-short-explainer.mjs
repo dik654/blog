@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { checkShortExplainer, shortSceneRef } from "../src/components/viz/short-explainer-check.ts";
+import { ARTICLE_HEAD_SCENE_MAX, checkShortExplainer, shortSceneRef } from "../src/components/viz/short-explainer-check.ts";
 
 const strict = process.argv.includes("--strict");
 const root = path.resolve("src");
@@ -69,7 +69,9 @@ for (const file of specFiles) {
       console.error(`ERROR  ${where}: id가 spec 객체 첫 줄의 문자열 리터럴(id: "${value.id}")이 아닙니다`);
       errors += 1;
     }
-    for (const issue of checkShortExplainer(value)) {
+    // 글 머리 큰 그림 spec(경로 규칙)만 장면 수 상한이 절 수까지 열려 있다. 일반 쇼츠는 그대로 9장면이다.
+    const articleHead = /[\\/]book-toc[\\/]flow[\\/]\w+[\\/]articles[\\/][^\\/]+\.shorts\.ts$/.test(file);
+    for (const issue of checkShortExplainer(value, articleHead ? { maxScenes: ARTICLE_HEAD_SCENE_MAX } : {})) {
       const line = `${issue.level.toUpperCase()}  ${where} 장면 ${issue.scene}: ${issue.message}`;
       if (issue.level === "error") {
         errors += 1;
@@ -89,6 +91,8 @@ for (const file of usageFiles) {
     // 책 목차 흐름 그림(FlowFigure)은 spec을 항목(entry.spec)으로 받는다. 그 spec은 flow/*.shorts.ts에 있어 위 반복에서 검사되고,
     // 원장과의 연결은 audit-book-flow가 확인한다.
     if (name === "entry" && source.includes("BookFlowEntry")) continue;
+    // 글 머리(ArticleHead)는 spec을 flow/<카테고리>/articles/<slug>.shorts.ts에서 동적으로 불러온다. 그 파일들은 위 반복에서 검사되고 원장 연결은 audit-article-head가 본다.
+    if (name === "spec" && source.includes("loadArticleSpec")) continue;
     const fromShorts = new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*["'][^"']+\\.shorts(?:\\.ts)?["']`).test(source);
     if (!fromShorts) {
       console.error(`ERROR  ${path.relative(process.cwd(), file)}: spec={${name}}가 .shorts.ts 모듈에서 오지 않아 이 감사가 볼 수 없습니다`);

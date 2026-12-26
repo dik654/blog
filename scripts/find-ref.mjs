@@ -143,6 +143,8 @@ async function reportSpec(specId, sceneNumber) {
   }
   for (const usage of usageFiles(spec.exportName)) console.log(`  화면 사용  ${usage}`);
   for (const usage of flowLedgerUsage(spec.exportName)) console.log(`  책 목차 흐름  ${usage}`);
+  const articleHead = spec.file.replace(/\\/g, "/").match(/\/flow\/(\w+)\/articles\/([^/]+)\.shorts\.ts$/);
+  if (articleHead) console.log(`  글 머리 큰 그림  ${articleHead[1]}/${articleHead[2]}  (원장 src/content/book-toc/flow/ai-articles.ts, 화면 /cs/${articleHead[1]}/${articleHead[2]} 맨 위)`);
   return true;
 }
 

@@ -13,10 +13,10 @@ const GIB = 1024 ** 3;
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 const SCENES = [
-  { label: "ID는 행 번호입니다", summary: "ID 42107 → E[42107]", note: "Embedding matrix E는 vocabulary 항목 하나에 한 행씩, 모두 128,000행을 가진 표입니다. ID 42107을 받으면 model은 그 번호의 행 하나를 그대로 꺼내고, 그 행에 든 4,096개 숫자가 token의 첫 vector가 됩니다." },
-  { label: "표 전체의 칸 수", summary: `128,000 × 4,096 = ${fmt(ELEMENTS)}`, note: "행 하나에 4,096칸이 있고 행이 128,000개이므로 표에는 5억 2,428만 8천 개의 숫자가 들어 있습니다. 이 숫자들이 모두 학습되는 값입니다." },
-  { label: "숫자 하나에 2 byte", summary: `${fmt(BYTES)} byte ≈ ${(BYTES / GIB).toFixed(2)} GiB`, note: "FP16은 숫자 하나를 2 byte로 저장합니다. 칸 수에 2를 곱하면 10억 4,857만 6천 byte이고, 1 GiB(2³⁰ = 1,073,741,824 byte)로 나누면 약 0.98 GiB입니다." },
-  { label: "Untied면 표가 하나 더", summary: `× 2 = ${fmt(BYTES * 2)} byte ≈ ${((BYTES * 2) / GIB).toFixed(2)} GiB`, note: "Input embedding과 output head가 같은 표를 공유하지 않으면(untied) 같은 크기의 V×d 표가 하나 더 필요합니다. 두 표를 합치면 약 1.95 GiB입니다." },
+  { label: "ID는 행 번호다", summary: "ID 42107 → E[42107]", note: "embedding matrix E는 vocabulary 항목 하나에 한 행씩, 모두 128,000행인 표다. model은 ID 42107을 받으면 그 번호의 행 하나를 그대로 꺼내고, 그 행에 든 4,096개 숫자가 token의 첫 vector가 된다." },
+  { label: "표 전체의 칸 수", summary: `128,000 × 4,096 = ${fmt(ELEMENTS)}`, note: "행 하나에 4,096칸이 있고 행이 128,000개이므로 표에는 5억 2,428만 8천 개의 숫자가 들어 있다. 이 숫자들이 모두 학습되는 값이다." },
+  { label: "숫자 하나에 2 byte", summary: `${fmt(BYTES)} byte ≈ ${(BYTES / GIB).toFixed(2)} GiB`, note: "FP16은 숫자 하나를 2 byte로 저장한다. 칸 수에 2를 곱하면 10억 4,857만 6천 byte이고, 1 GiB(2³⁰ = 1,073,741,824 byte)로 나누면 약 0.98 GiB다." },
+  { label: "Untied면 표가 하나 더", summary: `× 2 = ${fmt(BYTES * 2)} byte ≈ ${((BYTES * 2) / GIB).toFixed(2)} GiB`, note: "input embedding과 output head가 같은 표를 공유하지 않으면(untied) 같은 크기의 V×d 표가 하나 더 필요하다. 두 표를 합치면 약 1.95 GiB다." },
 ] as const;
 
 const MX = 46;
@@ -35,8 +35,8 @@ export default function EmbeddingTableViz() {
   return (
     <SceneShell
       eyebrow="Token ID → embedding row"
-      title="ID는 표의 행 번호이고, 표의 크기는 행 수 × 열 수 × byte입니다"
-      description="세로 128,000행은 vocabulary 크기 V, 가로 4,096열은 d_model(token 하나를 나타내는 vector의 길이)입니다. 강조한 가로줄이 ID 42107의 행입니다."
+      title="ID는 표의 행 번호이고, 표의 크기는 행 수 × 열 수 × byte다"
+      description="세로 128,000행은 vocabulary 크기 V이고 가로 4,096열은 d_model(token 하나를 나타내는 vector의 길이)이다. 강조한 가로줄이 ID 42107의 행이다."
       ariaLabel="Token ID 42107이 embedding matrix의 한 행을 가리키고, 표 크기가 0.98 GiB, untied일 때 1.95 GiB가 되는 계산"
       scenes={SCENES}
       render={(active) => (

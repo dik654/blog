@@ -45,38 +45,13 @@ function writeStorage(key: string, value: string) {
   }
 }
 
-/** 층(책·권·부)에 흐름 그림이 있으면 그리고, 없으면 아무것도 그리지 않습니다. */
+/** 책·권·부에 등록한 흐름 그림을 그린다. */
 function FlowSlot({ book, layer, id }: { book: ResolvedBook; layer: FlowLayer; id: string }) {
   const entry = getBookFlow(book.category, layer, id);
   if (!entry) return null;
   return (
     <div data-book-flow={`${layer}:${id}`} className="mt-4">
       <FlowFigure entry={entry} book={book} />
-    </div>
-  );
-}
-
-/** 장 행의 "흐름 보기": 눌러야 장 흐름 그림이 펼쳐집니다. 그림이 없는 장에는 나타나지 않습니다. */
-function ChapterFlow({ book, chapter }: { book: ResolvedBook; chapter: ResolvedChapter }) {
-  const [shown, setShown] = useState(false);
-  const entry = getBookFlow(book.category, "chapter", chapter.id);
-  if (!entry) return null;
-  return (
-    <div className="mb-2 pl-[3.75rem]">
-      <button
-        type="button"
-        data-flow-toggle={chapter.id}
-        aria-expanded={shown}
-        onClick={() => setShown((value) => !value)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-3 text-[0.9375rem] font-bold leading-6 text-primary hover:border-primary sm:text-sm"
-      >
-        흐름 보기 {shown ? "접기" : "펼치기"}
-      </button>
-      {shown && (
-        <div data-book-flow={`chapter:${chapter.id}`} className="-ml-[3.75rem] sm:ml-0">
-          <FlowFigure entry={entry} book={book} autoPlay={false} />
-        </div>
-      )}
     </div>
   );
 }
@@ -282,6 +257,7 @@ function ChapterBlock({
   onToggle: () => void;
 }) {
   const panelId = `book-chapter-${chapter.id}-sections`;
+  const flow = getBookFlow(book.category, "chapter", chapter.id);
   return (
     <li
       id={`book-chapter-${chapter.id}`}
@@ -292,6 +268,7 @@ function ChapterBlock({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
+        data-flow-toggle={flow ? chapter.id : undefined}
         onClick={onToggle}
         className="flex min-h-11 w-full cursor-pointer items-start gap-3 py-3 text-left"
       >
@@ -349,10 +326,13 @@ function ChapterBlock({
         </div>
       )}
 
-      <ChapterFlow book={book} chapter={chapter} />
-
       {open && (
         <div id={panelId} className="pb-3 pl-0 sm:pl-[3rem]">
+          {flow && (
+            <div data-book-flow={`chapter:${chapter.id}`} className="mb-2">
+              <FlowFigure entry={flow} book={book} />
+            </div>
+          )}
           <ol>
             {chapter.main.map((section) => (
               <li key={section.route}>

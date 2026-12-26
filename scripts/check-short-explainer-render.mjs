@@ -207,7 +207,9 @@ for (const width of WIDTHS) {
         const canvas = el.querySelector("[data-viz-canvas]").getBoundingClientRect();
         const ctrl = [...el.querySelectorAll("[data-viz-controls] button")].find((b) => b.getBoundingClientRect().width > 0);
         const c = ctrl.getBoundingClientRect();
-        return { h: canvas.height, cx: c.left - canvas.left, cy: c.top - canvas.top };
+        // 글 머리 큰 그림은 "절로 내려가기" 줄까지 포함한 덩어리 높이도 고정이어야 한다.
+        const head = el.closest("[data-article-big-picture]")?.getBoundingClientRect().height ?? 0;
+        return { h: canvas.height, cx: c.left - canvas.left, cy: c.top - canvas.top, head };
       });
     const goTo = async (index) => {
       if (width >= 640) {
@@ -227,8 +229,8 @@ for (const width of WIDTHS) {
     for (let index = 1; index < count; index++) {
       await goTo(index);
       const m = await measure();
-      if (Math.abs(m.h - first.h) > STABLE_PX || Math.abs(m.cx - first.cx) > STABLE_PX || Math.abs(m.cy - first.cy) > STABLE_PX) {
-        issues.push(`${id} 장면 ${index + 1}: 카드 높이·버튼 위치가 움직입니다(높이 ${first.h.toFixed(1)}→${m.h.toFixed(1)}, 버튼 ${first.cy.toFixed(1)}→${m.cy.toFixed(1)})`);
+      if (Math.abs(m.h - first.h) > STABLE_PX || Math.abs(m.cx - first.cx) > STABLE_PX || Math.abs(m.cy - first.cy) > STABLE_PX || Math.abs(m.head - first.head) > STABLE_PX) {
+        issues.push(`${id} 장면 ${index + 1}: 카드 높이·버튼 위치가 움직입니다(높이 ${first.h.toFixed(1)}→${m.h.toFixed(1)}, 버튼 ${first.cy.toFixed(1)}→${m.cy.toFixed(1)}, 글 머리 덩어리 ${first.head.toFixed(1)}→${m.head.toFixed(1)})`);
       }
     }
     // 마지막 장면에서 참조 코드 복사

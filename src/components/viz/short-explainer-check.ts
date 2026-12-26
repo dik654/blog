@@ -78,11 +78,15 @@ function geometryIssues(diagram: ShortDiagram, sceneNo: number): ShortExplainerI
   return issues;
 }
 
-export function checkShortExplainer(spec: ShortExplainerSpec): ShortExplainerIssue[] {
+/** 글 머리 큰 그림(flow/<카테고리>/articles/*.shorts.ts)은 장면 하나 = 절 하나라 절 수만큼 길어질 수 있다. 이 상한은 그 경로에만 쓴다. */
+export const ARTICLE_HEAD_SCENE_MAX = 24;
+
+export function checkShortExplainer(spec: ShortExplainerSpec, options: { maxScenes?: number } = {}): ShortExplainerIssue[] {
   const issues: ShortExplainerIssue[] = [];
   const count = spec.scenes.length;
-  if (count < SHORT_SCENE_MIN || count > SHORT_SCENE_MAX) {
-    issues.push({ level: "error", scene: 0, message: `장면 ${count}개 — ${SHORT_SCENE_MIN}~${SHORT_SCENE_MAX}개여야 합니다` });
+  const maxScenes = options.maxScenes ?? SHORT_SCENE_MAX;
+  if (count < SHORT_SCENE_MIN || count > maxScenes) {
+    issues.push({ level: "error", scene: 0, message: `장면 ${count}개 — ${SHORT_SCENE_MIN}~${maxScenes}개여야 합니다` });
   }
   if (!SHORT_SPEC_ID.test(spec.id)) {
     issues.push({ level: "error", scene: 0, message: `id "${spec.id}"는 소문자 단어를 하이픈으로 이은 형식이어야 합니다(각 단어는 글자로 시작)` });

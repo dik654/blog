@@ -66,6 +66,7 @@ jobs:
       - run: npm run audit:inference-map -- --strict
 
       - run: npm run audit:book-flow -- --strict
+      - run: npm run audit:article-head -- --strict
 
       - run: npm run build
         env:
@@ -96,6 +97,9 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/blog/ >/dev/null
 
           node scripts/check-article-hash-navigation.mjs --base http://127.0.0.1:4173/blog
+
+          # 글 머리 큰 그림이 있는 글은 큰 그림 무대 svg가 첫 화면(1440×900, 390×800) 안에 완전히 들어와야 한다.
+          node scripts/measure-article-head.mjs --ledger --base http://127.0.0.1:4173/blog
 
           pids=()
           for shard in 0 1 2 3; do

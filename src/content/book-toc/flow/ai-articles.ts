@@ -1,0 +1,30 @@
+import type { FlowScene } from "./types.ts";
+
+/**
+ * 글 머리 "이 글의 큰 그림" 원장(AI 책). 키는 글 slug(카테고리 없이)이다.
+ * 글 하나에 spec 하나를 두고, spec 파일은 `ai/articles/<slug>.shorts.ts`에 둔다.
+ * 장면 i는 spec.scenes[i]이고 target은 그 글의 본문 절 `<section id>`이다(도입·정리 장면은 null, 맨 앞·맨 뒤만).
+ * spec은 글별로 동적 import되므로(article-flow-loader.ts) 글 번들에 섞이지 않는다.
+ * 항목 예:
+ *   "tokenizer": {
+ *     load: () => import("./ai/articles/tokenizer.shorts.ts"),
+ *     scenes: [{ target: "overview" }, { target: "bpe" }],
+ *   },
+ * `load`를 생략하면 article-flow-loader가 같은 규칙의 경로로 찾는다. 감사: npm run audit:article-head -- --strict
+ */
+export interface ArticleFlowEntry {
+  load?: () => Promise<Record<string, unknown>>;
+  scenes: readonly FlowScene[];
+}
+
+export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
+  "llm-token-big-picture": {
+    scenes: [{ target: "overview" }, { target: "stopwatch" }, { target: "token-ids" }, { target: "layers" }, { target: "inside-layer" }, { target: "previous-tokens" }, { target: "kv-cache" }, { target: "kv-size" }, { target: "batch" }, { target: "moe" }, { target: "moe-batch" }, { target: "limits" }],
+  },
+  "tokenizer": {
+    scenes: [{ target: "overview" }, { target: "bpe" }, { target: "wordpiece" }, { target: "sentencepiece" }, { target: "comparison" }],
+  },
+  "llm-sampling-strategies": {
+    scenes: [{ target: "problem" }, { target: "temperature" }, { target: "top-k" }, { target: "top-p" }, { target: "test-time-compute" }],
+  },
+};

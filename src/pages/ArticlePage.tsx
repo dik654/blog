@@ -18,7 +18,8 @@ import ArticleLoadBoundary from "@/components/articles/article-load-boundary";
 import { standalonePagesForArticle } from "@/content/standalone-pages";
 import StandalonePageLink from "@/components/StandalonePageLink";
 import BookSectionNav from "@/components/BookSectionNav";
-import BookPosition from "@/components/book/BookPosition";
+import ArticleHead from "@/components/book/ArticleHead";
+import { getArticleFlow } from "@/content/book-toc/flow/article-flow-loader";
 
 const articleComponents = new Map(
   categories.flatMap((category) =>
@@ -104,18 +105,26 @@ export default function ArticlePage({ domain }: { domain: string }) {
     return <p className="text-muted-foreground">글을 찾을 수 없습니다.</p>;
   }
 
+  const route = `${result.category.slug}/${result.article.slug}`;
+  const hasArticleHead = !!getArticleFlow(route);
   const conceptFlow = getArticleConceptFlow(result.category, result.article);
   const evidence =
-    ARTICLE_EVIDENCE[`${result.category.slug}/${result.article.slug}`];
+    ARTICLE_EVIDENCE[route];
   const learning =
-    ARTICLE_LEARNING[`${result.category.slug}/${result.article.slug}`];
+    ARTICLE_LEARNING[route];
 
   return (
     <ArticleLayout title={result.article.title}>
-      {standalonePagesForArticle(`${result.category.slug}/${result.article.slug}`).map((page) => (
+      {/* 글 머리 그림이 있는 글은 위치·큰 그림을 제목 바로 아래에 두고 안내 링크는 그 아래로 보낸다. */}
+      {hasArticleHead && (
+        <ArticleHead route={route} />
+      )}
+      {standalonePagesForArticle(route).map((page) => (
         <StandalonePageLink key={page.path} page={page} lead="이 글이 전체 중 어디인지 먼저 보려면" />
       ))}
-      <BookPosition route={`${result.category.slug}/${result.article.slug}`} />
+      {!hasArticleHead && (
+        <ArticleHead route={route} />
+      )}
       <ArticleOnboarding
         category={result.category}
         article={result.article}
@@ -141,7 +150,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
           paperReadings={learning?.papers}
         />
       )}
-      <BookSectionNav route={`${result.category.slug}/${result.article.slug}`} />
+      <BookSectionNav route={route} />
     </ArticleLayout>
   );
 }

@@ -18,8 +18,8 @@ export default function TokenPipelineViz() {
     <VizFrame
       eyebrow="하나의 입력을 끝까지 추적"
       title="‘Ａ각!’이 model input ID [1,10,20,30,2]가 되는 과정"
-      description="단계를 넘기면 같은 문자열이 정규화·경계·vocabulary·special-token 계약을 차례로 통과합니다."
-      note="ID와 규칙은 계산 경로를 보여 주기 위한 고정 예시입니다. 실제 배포에서는 tokenizer와 checkpoint revision을 함께 고정합니다."
+      description="단계를 넘기면 같은 문자열이 정규화·경계·vocabulary·special-token 계약을 차례로 통과한다."
+      note="ID와 규칙은 계산 경로를 보여 주기 위한 고정 예시다. 실제 배포에서는 tokenizer와 checkpoint revision을 함께 고정한다."
     >
       <div
         id={controls.playbackId}

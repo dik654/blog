@@ -11,10 +11,10 @@ const GX = 22;
 const GY = 20;
 
 const SCENES = [
-  { label: "출발점: byte 256개", summary: "'안' = EC 95 88 → token 3개", groups: [["EC"], ["95"], ["88"]], note: "왼쪽 16×16 칸이 byte 값 0~255 전체이고, 이것이 처음 alphabet입니다. '안'은 UTF-8에서 EC·95·88 세 byte이므로 학습 전에는 base byte-token 3개로 표현됩니다. 어떤 문자든 이 256칸 안의 byte로 쪼개지므로 UNK가 필요 없습니다." },
-  { label: "병합 한 번 (순서는 가정)", summary: "[EC 95] [88] → token 2개", groups: [["EC", "95"], ["88"]], note: "Corpus에 '안'이 자주 나오면 EC 95나 95 88 같은 pair가 병합 대상이 됩니다. 어느 pair가 먼저 붙는지는 corpus에서 센 빈도가 정하며, 여기서는 EC 95가 먼저라고 가정했습니다." },
-  { label: "병합 두 번", summary: "[EC 95 88] → token 1개", groups: [["EC", "95", "88"]], note: "이미 붙은 [EC 95]와 88이 다시 병합되면 세 byte가 token 하나, 곧 '안'이 됩니다. '안'이 corpus에 자주 나와 반복해서 병합 대상이 된 경우입니다." },
-  { label: "드문 script는 길게 남음", summary: "병합 기회 적음 → token 여러 개", groups: [["EC", "95", "88"]], note: "학습 corpus에 드물게 나오는 script의 문자는 pair가 병합될 기회가 적어 여러 byte-token으로 쪼개진 채 남을 수 있습니다. 아래 줄의 byte 개수와 값은 그림을 위한 가정입니다." },
+  { label: "출발점: byte 256개", summary: "'안' = EC 95 88 → token 3개", groups: [["EC"], ["95"], ["88"]], note: "왼쪽 16×16 칸이 byte 값 0~255 전체이고, 이것이 처음 alphabet이다. '안'은 UTF-8에서 EC·95·88 세 byte라서 학습 전에는 base byte-token 3개로 표현된다. 어떤 문자든 이 256칸 안의 byte로 쪼개지므로 UNK가 필요 없다." },
+  { label: "병합 한 번 (순서는 가정)", summary: "[EC 95] [88] → token 2개", groups: [["EC", "95"], ["88"]], note: "corpus에 '안'이 자주 나오면 EC 95나 95 88 같은 pair가 병합 대상이 된다. 어느 pair가 먼저 붙는지는 corpus에서 센 빈도가 정하고, 여기서는 EC 95가 먼저라고 가정했다." },
+  { label: "병합 두 번", summary: "[EC 95 88] → token 1개", groups: [["EC", "95", "88"]], note: "이미 붙은 [EC 95]와 88이 다시 병합되면 세 byte가 token 하나, 곧 '안'이 된다. '안'이 corpus에 자주 나와 반복해서 병합 대상이 된 경우다." },
+  { label: "드문 script는 길게 남음", summary: "병합 기회 적음 → token 여러 개", groups: [["EC", "95", "88"]], note: "학습 corpus에 드물게 나오는 script의 문자는 pair가 병합될 기회가 적어 여러 byte-token으로 쪼개진 채 남을 수 있다. 아래 줄의 byte 개수와 값은 그림을 위한 가정이다." },
 ] as const;
 
 function Token({ x, y, bytes, color }: { x: number; y: number; bytes: readonly string[]; color: string }) {
@@ -31,8 +31,8 @@ export default function ByteMergeViz() {
   return (
     <SceneShell
       eyebrow="Byte-level BPE"
-      title="'안'의 세 byte가 병합을 거쳐 token 하나가 됩니다"
-      description="왼쪽 격자의 칸 하나가 byte 값 하나(행=앞 hex 자리, 열=뒤 hex 자리)입니다. 오른쪽 상자 하나가 token 하나입니다."
+      title="'안'의 세 byte가 병합을 거쳐 token 하나가 된다"
+      description="왼쪽 격자의 칸 하나가 byte 값 하나(행=앞 hex 자리, 열=뒤 hex 자리)이고, 오른쪽 상자 하나가 token 하나다."
       ariaLabel="한글 안의 UTF-8 byte EC 95 88이 byte-level BPE 병합으로 token 하나가 되는 과정"
       scenes={SCENES}
       render={(active) => {

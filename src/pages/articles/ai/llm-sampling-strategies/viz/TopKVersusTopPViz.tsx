@@ -21,9 +21,9 @@ const fmtSum = (value: number) => value.toFixed(3).replace(/0$/, "");
 const keptByP = (dist: readonly number[]) => cumulative(dist).findIndex((sum) => sum >= P - 1e-9) + 1;
 
 const SCENES = [
-  { label: "T=0.5 · 뾰족", summary: "top-k 2개 · top-p 2개", note: "A+B=0.892 가 이미 0.8 을 넘어 top-p 도 B 에서 멈춥니다. 뾰족한 분포에서는 두 규칙이 같은 A·B 를 남깁니다." },
-  { label: "원본", summary: "top-k 2개 · top-p 3개", note: "A+B=0.70 은 0.8 에 못 미쳐 top-p 는 C 까지 더한 0.85 에서 멈춥니다. Top-k=2 는 C(0.15)가 B(0.20)와 큰 차이가 없어도 버립니다." },
-  { label: "T=2 · 평평", summary: "top-k 2개 · top-p 4개", note: "평평해진 분포에서는 A+B+C=0.741 로도 부족해 top-p 가 D 까지 더한 0.893 에서 멈춥니다. Top-k=2 는 여전히 A·B 만 남깁니다." },
+  { label: "T=0.5 · 뾰족", summary: "top-k 2개 · top-p 2개", note: "A+B=0.892가 이미 0.8을 넘어 top-p도 B에서 멈춘다. 뾰족한 분포에서는 두 규칙이 같은 A·B를 남긴다." },
+  { label: "원본", summary: "top-k 2개 · top-p 3개", note: "A+B=0.70은 0.8에 못 미쳐 top-p는 C까지 더한 0.85에서 멈춘다. Top-k=2는 C(0.15)가 B(0.20)와 큰 차이가 없어도 버린다." },
+  { label: "T=2 · 평평", summary: "top-k 2개 · top-p 4개", note: "평평해진 분포에서는 A+B+C=0.741로도 부족해 top-p가 D까지 더한 0.893에서 멈춘다. Top-k=2는 여전히 A·B만 남긴다." },
 ] as const;
 
 const VW = 360;
@@ -77,8 +77,8 @@ export default function TopKVersusTopPViz() {
   return (
     <SceneShell
       eyebrow="Top-k · top-p · 분포 모양"
-      title="Top-k=2 는 늘 2개, top-p=0.8 은 분포 모양에 따라 2·3·4개를 남깁니다"
-      description="막대 하나가 확률 1 전체이고, 칸 너비가 각 token 의 확률을 큰 순서로 이어 붙인 것입니다. 남긴 token 은 색칠, 버린 token 은 점선이며 세로선이 자른 지점의 누적 확률입니다. 세 분포는 본문의 T=0.5·원본·T=2 분포입니다."
+      title="Top-k=2는 늘 2개, top-p=0.8은 분포 모양에 따라 2·3·4개를 남긴다"
+      description="막대 하나가 확률 1 전체이고, 칸 너비는 각 token의 확률을 큰 순서로 이어 붙인 것이다. 남긴 token은 색칠, 버린 token은 점선이며 세로선이 자른 지점의 누적 확률이다. 세 분포는 본문의 T=0.5·원본·T=2 분포이다."
       ariaLabel="T=0.5, 원본, T=2 분포에 top-k=2 와 top-p=0.8 을 적용했을 때 남는 token 수 비교"
       scenes={SCENES}
       render={(active) => {
