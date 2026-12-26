@@ -20,24 +20,24 @@ const TEXT = "#64748b";
 
 const SCENES = [
   {
-    label: "Kernel 하나가 patch 하나를 읽습니다",
+    label: "Kernel 하나가 patch 하나를 읽는다",
     summary: "768값 · 768weight → 숫자 1개",
-    note: "Kernel은 16×16×3 weight 묶음입니다. Stride 16이라 다음 위치는 바로 옆 patch이고 겹치지 않습니다. 한 위치에서 곱해 모두 더하고 bias를 더하면 숫자 하나입니다. 칸 (1,2)는 행·열을 0부터 센 좌표이고 예로 고른 것입니다(가정).",
+    note: "Kernel은 16×16×3 weight 묶음이다. Stride 16이라 다음 위치는 바로 옆 patch여서 겹치지 않는다. 한 위치에서 곱한 값을 모두 더하고 bias를 더하면 숫자 하나가 나온다. 칸 (1,2)는 행·열을 0부터 센 좌표이며 예로 고른 것이다(가정).",
   },
   {
     label: "Kernel 768개면 칸마다 768개",
     summary: "[B,768,14,14]",
-    note: "Kernel D=768개가 같은 patch에서 숫자 768개, 곧 token 하나를 만듭니다. 펼친 kernel d가 E의 d번째 열과 같아 펼친 patch × E와 같은 값이고, 펼치는 순서가 다르면 깨집니다.",
+    note: "Kernel D=768개가 같은 patch에서 숫자 768개, 곧 token 하나를 만든다. 펼친 kernel d는 E의 d번째 열과 같으니 펼친 patch × E와 값이 같고, 펼치는 순서가 다르면 깨진다.",
   },
   {
     label: "Reshape: 14×14 격자를 한 줄로",
     summary: "[B,768,14,14] → [B,768,196]",
-    note: "격자를 행 순서로 이어 붙이면 위치 196개가 한 줄이 됩니다. (r,s) 칸은 0부터 센 14×r+s번 자리라 (1,2)는 16번(17번째)입니다. Channel 축 768은 그대로입니다.",
+    note: "격자를 행 순서로 이어 붙이면 위치 196개가 한 줄이 된다. (r,s) 칸은 0부터 센 14×r+s번 자리라서 (1,2)는 16번(17번째)이다. Channel 축 768은 그대로다.",
   },
   {
-    label: "Permute: 축 순서를 바꿉니다",
+    label: "Permute: 축 순서를 바꾼다",
     summary: "[B,768,196] → [B,196,768]",
-    note: "값은 그대로 두고 축 순서만 바꿉니다. 이제 한 행이 token 하나(768개 값)이고 행이 196개입니다. 앞 절처럼 [CLS]를 맨 앞에 붙이면 197입니다. Batch 축 B는 생략했습니다.",
+    note: "값은 그대로 두고 축 순서만 바꾼다. 이제 한 행이 token 하나(값 768개)이고 행이 196개다. 앞 절처럼 [CLS]를 맨 앞에 붙이면 197이 된다. Batch 축 B는 생략했다.",
   },
 ] as const;
 
@@ -168,7 +168,7 @@ export default function ConvPatchProjectionViz() {
     <SceneShell
       eyebrow="Conv2d로 만든 patch token"
       title="Kernel 16·stride 16 convolution이 token 196개를 만드는 순서"
-      description="왼쪽 격자 한 칸이 16×16 patch 하나입니다. 같은 값이 어느 축에 놓이는지만 바뀌는 과정을 따라갑니다."
+      description="왼쪽 격자 한 칸이 16×16 patch 하나다. 같은 값이 어느 축에 놓이는지만 바뀌어 가는 과정을 따라간다."
       ariaLabel="Conv2d patch projection과 reshape, permute로 바뀌는 tensor 축"
       scenes={SCENES}
       render={(active) => (

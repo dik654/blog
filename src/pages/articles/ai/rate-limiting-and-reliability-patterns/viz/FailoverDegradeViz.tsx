@@ -12,10 +12,10 @@ const RED = "#dc2626";
 const AMBER = "#d97706";
 
 const SCENES = [
-  { label: "평소 · 중복 구성", summary: "HA: 예비가 대기 중", note: "한 구성 요소가 죽어도 서비스가 계속 응답하게 하는 목표가 high availability(HA)이고, 같은 역할을 둘 이상 두는 중복 구성이 그 바탕입니다. 다만 중복만으로는 장애 때 자동으로 복구되지 않습니다. 트래픽을 실제로 옮기는 절차가 따로 있어야 합니다." },
-  { label: "주 구성 요소 장애", summary: "전환 지연 동안 실패할 수 있음", note: "주 구성 요소가 죽은 뒤 트래픽을 옮기는 데에도 시간이 걸립니다. 그 사이 도착한 요청은 여전히 실패할 수 있습니다." },
-  { label: "Failover 완료", summary: "예비가 트래픽을 받음", note: "대기 중이던 예비로 트래픽이 옮겨 갔습니다. 구성 요소 일부가 죽어도 시스템이 계속 정상 동작하는 능력을 fault tolerance라 하며, 이 장면이 그것이 작동한 모습입니다." },
-  { label: "그래도 일부 기능이 죽으면", summary: "낮은 품질로라도 계속 응답", note: "Failover로도 전체 기능을 유지할 수 없을 때의 선택지가 graceful degradation입니다. 추천 기능이 죽으면 개인화 추천 대신 인기 항목 목록을 보여 주는 식으로 서비스를 멈추지 않습니다." },
+  { label: "평소 · 중복 구성", summary: "HA: 예비가 대기 중", note: "구성 요소 하나가 죽어도 서비스가 계속 응답하게 하는 목표가 high availability(HA)이고, 같은 역할을 둘 이상 두는 중복 구성이 그 바탕이다. 다만 중복만으로는 장애 때 자동으로 복구되지 않아, 트래픽을 실제로 옮기는 절차가 따로 있어야 한다." },
+  { label: "주 구성 요소 장애", summary: "전환 지연 동안 실패할 수 있음", note: "주 구성 요소가 죽은 뒤 트래픽을 옮기는 데에도 시간이 걸린다. 그 사이 도착한 요청은 여전히 실패할 수 있다." },
+  { label: "Failover 완료", summary: "예비가 트래픽을 받음", note: "대기하던 예비로 트래픽이 옮겨 갔다. 구성 요소 일부가 죽어도 시스템이 계속 정상으로 움직이는 능력을 fault tolerance라 하는데, 이 장면이 그것이 작동한 모습이다." },
+  { label: "그래도 일부 기능이 죽으면", summary: "낮은 품질로라도 계속 응답", note: "Failover로도 전체 기능을 지킬 수 없을 때의 선택지가 graceful degradation이다. 추천 기능이 죽으면 개인화 추천 대신 인기 항목 목록을 보여 주는 식으로 서비스를 멈추지 않는다." },
 ] as const;
 
 function Box({ x, y, w, h, label, sub, color, dashed = false, faded = false }: { x: number; y: number; w: number; h: number; label: string; sub?: string; color: string; dashed?: boolean; faded?: boolean }) {
@@ -36,8 +36,8 @@ export default function FailoverDegradeViz() {
   return (
     <SceneShell
       eyebrow="장애가 난 뒤"
-      title="한 구성 요소가 죽으면 트래픽과 응답 내용이 차례로 바뀝니다"
-      description="주 구성 요소는 평소 트래픽을 받는 쪽, 예비 구성 요소는 대기하는 쪽입니다. 오른쪽 칸은 사용자가 받는 응답입니다. 마지막 장면은 failover로도 전체 기능을 유지할 수 없는 경우이고, 추천 기능은 글의 예시입니다."
+      title="구성 요소 하나가 죽으면 트래픽과 응답 내용이 차례로 바뀐다"
+      description="주 구성 요소는 평소 트래픽을 받는 쪽, 예비 구성 요소는 대기하는 쪽이며 오른쪽 칸은 사용자가 받는 응답이다. 마지막 장면은 failover로도 전체 기능을 지킬 수 없는 경우이고 추천 기능은 글의 예시다."
       ariaLabel="주 구성 요소 장애에서 failover를 거쳐 graceful degradation으로 이어지는 상태 변화"
       scenes={SCENES}
       render={(active) => {

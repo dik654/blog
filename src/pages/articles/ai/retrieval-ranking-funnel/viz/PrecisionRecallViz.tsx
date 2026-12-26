@@ -11,17 +11,17 @@ const precision = HITS / SLOTS.length;
 const recall = HITS / RELEVANT.length;
 
 const SCENES = [
-  { label: "같은 결과 하나", summary: `top-5 안 정답 ${HITS}개`, note: "재정렬기의 상위 5개에서 1·2·4번째가 정답이고 3·5번째는 정답이 아닙니다. 정답은 전체 4개이고, 이 가운데 하나는 top-5 밖에 있습니다." },
-  { label: "Precision@5", summary: `${HITS}/${SLOTS.length} = ${precision}`, note: "분모는 사용자가 보는 칸 5개입니다. 보이는 범위에 잡음이 얼마나 섞였는지를 묻습니다." },
-  { label: "Recall@5", summary: `${HITS}/${RELEVANT.length} = ${recall}`, note: "분모는 정답 전체 4개입니다. 찾아야 할 정답 가운데 얼마나 찾았는지를 묻습니다." },
+  { label: "같은 결과 하나", summary: `top-5 안 정답 ${HITS}개`, note: "재정렬기의 상위 5개에서 1·2·4번째가 정답이고 3·5번째는 정답이 아니다. 정답은 모두 4개인데, 이 가운데 하나는 top-5 밖에 있다." },
+  { label: "Precision@5", summary: `${HITS}/${SLOTS.length} = ${precision}`, note: "분모는 사용자가 보는 칸 5개다. 보이는 범위에 잡음이 얼마나 섞였는지를 묻는다." },
+  { label: "Recall@5", summary: `${HITS}/${RELEVANT.length} = ${recall}`, note: "분모는 정답 전체 4개다. 찾아야 할 정답 가운데 얼마나 찾았는지를 묻는다." },
 ] as const;
 
 export default function PrecisionRecallViz() {
   return (
     <SceneShell
       eyebrow="같은 결과, 두 분모"
-      title="분자는 같은 3개인데 분모가 달라 두 값이 갈립니다"
-      description="위 줄은 시스템이 내놓은 top-5, 아래 줄은 데이터에 있는 정답 전체입니다. '분모' 표시가 붙은 줄이 분모입니다."
+      title="분자는 똑같이 3개인데 분모가 달라 두 값이 갈린다"
+      description="위 줄은 시스템이 내놓은 top-5이고 아래 줄은 데이터에 있는 정답 전체다. '분모' 표시가 붙은 줄이 분모다."
       ariaLabel="같은 top-5 결과에서 Precision@5와 Recall@5를 계산하는 과정"
       scenes={SCENES}
       render={(active) => (

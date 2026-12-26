@@ -1,0 +1,105 @@
+// 장면 1 overview, 장면 2 primary-key, 장면 3 surrogate, 장면 4 crosswalk, 장면 5 units, 장면 6 two-axes, 장면 7 history, 장면 8 derived, 장면 9 key-change, 장면 10 sources-check
+import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
+import { ontoScenes } from "./onto-head-flow-bd19-21.ts";
+
+// 글 머리 큰 그림: ai/ontology-identifiers-time-history. 주인공 "지연 주문"은 장 그림에서 이어받는다. 값은 모두 글에 있다.
+const ZOOM = { path: ["4권 만들기", "업무 개체 모델", "키와 시간"], origin: { x: 222, y: 99 } } as const;
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-keys-time",
+  tag: "키와 시간",
+  question: "키가 흔들리면 무슨 일이?",
+  scenes: ontoScenes(ZOOM, [
+    {
+      add: ["행 번호", "키로 씀"],
+      label: "어긋남",
+      title: "영업이 고친 날짜가 옆 라인에 붙었다",
+      subtitle: "행 번호를 키로 썼다(가정 사례)",
+      takeaway: "**행 번호** 키는 줄이 밀리면 어긋난다",
+      narration: "지연 주문 SO-1042/2의 편집이 행 번호 키 때문에 SO-1042/1에 붙었다.",
+      mentions: ["지연 주문", "행 번호"],
+      notes: ["1/6 약속일 1/30 수정", "다음 날 옆 라인에"],
+    },
+    {
+      add: ["정본 키", "편집·로그"],
+      label: "정본",
+      title: "키 하나에 편집·링크·로그가 매달린다",
+      subtitle: "결정적이고 안 바뀌어야 한다",
+      takeaway: "**정본 키**가 흔들리면 셋이 끊긴다",
+      narration: "정본 키에는 편집과 링크와 행위 기록이 함께 붙는다.",
+      mentions: ["정본 키"],
+    },
+    {
+      add: ["대리 키", "기준 키"],
+      label: "발급",
+      title: "자연 키를 쓰거나 대리 키를 발급한다",
+      subtitle: "정렬 해시는 합류에 깨진다",
+      takeaway: "**대리 키**는 기준 키 하나로 만든다",
+      narration: "원천이 여럿이면 대리 키를 기준 키 하나에서 만들어 저장한다.",
+      mentions: ["대리 키"],
+    },
+    {
+      add: ["대응표", "원천→정본"],
+      label: "대응",
+      title: "원천 키를 대응표 한 장에 매단다",
+      subtitle: "사람의 결정은 덮지 않는다",
+      takeaway: "**대응표**가 병합 결과를 지킨다",
+      narration: "대응표는 원천 키에서 정본 키로 가는 줄을 쌓는다.",
+      mentions: ["대응표"],
+    },
+    {
+      add: ["단위·빈 값", "이름에 박음"],
+      label: "단위",
+      title: "값의 단위와 빈 칸의 뜻을 박는다",
+      subtitle: "leadTimeDays, unitPriceKrw",
+      takeaway: "**단위·빈 값**을 이름과 설명에 적는다",
+      narration: "단위·빈 값의 뜻을 적어야 대체 후보를 바로 거를 수 있다.",
+      mentions: ["단위·빈 값"],
+    },
+    {
+      add: ["시간 두 축", "유효·기록"],
+      label: "두 축",
+      title: "참이던 때와 안 때를 따로 적는다",
+      subtitle: "승인 1/12, 기록 1/14",
+      takeaway: "**시간 두 축**으로 그날의 판단을 설명한다",
+      narration: "시간 두 축을 두면 1월 13일의 화면과 지금 아는 값을 함께 답한다.",
+      mentions: ["시간 두 축"],
+    },
+    {
+      add: ["이력 타입", "옛 값"],
+      label: "이력",
+      title: "객체는 하나, 이력은 옆 타입에",
+      subtitle: "버전 객체는 피한다",
+      takeaway: "**이력 타입**에 옛 값을 쌓는다",
+      narration: "객체에는 지금 값을 두고 이력 타입에 두 기간과 옛 값을 남긴다.",
+      mentions: ["이력 타입"],
+    },
+    {
+      set: { 5: ["파생 값", "오늘 기준"] },
+      label: "오늘",
+      title: "오늘에 기대는 값은 읽을 때 계산한다",
+      subtitle: "마지막 발주일 1월 6일",
+      takeaway: "**파생 값**에는 기준 시각을 붙인다",
+      narration: "대체 가능 여부 같은 파생 값은 자정이 지나면 틀려서 다시 계산한다.",
+      mentions: ["파생 값"],
+    },
+    {
+      set: { 4: ["대응표", "새 키 한 줄"] },
+      label: "교체",
+      title: "번호 체계가 바뀌어도 정본 키는 둔다",
+      subtitle: "새 키 2027-A-000781(가정)",
+      takeaway: "**새 키**는 대응표에 줄로 더한다",
+      narration: "ERP 교체로 온 새 키를 대응표에 적으면 편집이 그대로 붙는다.",
+      mentions: ["새 키", "대응표"],
+    },
+    {
+      set: { 3: ["확인 범위", "판단과 구분"] },
+      label: "확인",
+      title: "확인한 것과 이 글이 정한 것",
+      subtitle: "대리 키 규칙은 이 글의 판단",
+      takeaway: "**확인 범위** 밖은 판단이라 밝힌다",
+      narration: "문서로 확인한 것과 실행한 것, 지어낸 값을 확인 범위로 나눠 적는다.",
+      mentions: ["확인 범위"],
+    },
+  ]),
+};

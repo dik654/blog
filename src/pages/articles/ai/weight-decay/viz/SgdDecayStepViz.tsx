@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "1. 출발점",
     summary: "w = 10",
-    note: "한 scalar weight w=10을 따라갑니다. Learning rate η=0.1, decay coefficient λ=0.02, data gradient g=3입니다.",
+    note: "한 scalar weight w=10을 따라간다. Learning rate η=0.1, decay coefficient λ=0.02, data gradient g=3이다.",
   },
   {
     label: "2. 비율 축소",
     summary: "10 × (1 − 0.1×0.02) = 10 × 0.998 = 9.98",
-    note: "먼저 현재 weight에 0.998을 곱합니다. 줄어드는 양 0.02는 현재 weight 10에 비례합니다. Data gradient가 0이면 여기서 멈춰 9.98이 됩니다.",
+    note: "먼저 현재 weight에 0.998을 곱한다. 줄어드는 양 0.02는 현재 weight 10에 비례한다. Data gradient가 0이면 여기서 멈춰 9.98이 된다.",
   },
   {
     label: "3. Task gradient step",
     summary: "9.98 − 0.1 × 3 = 9.68",
-    note: "그다음 task gradient 몫 ηg=0.3을 뺍니다. 한 step 안에서 두 몫은 0.02와 0.3으로, 이 예에서는 task step이 훨씬 큽니다.",
+    note: "그다음 task gradient 몫 ηg=0.3을 뺀다. 한 step 안의 두 몫은 0.02와 0.3이어서, 이 예에서는 task step이 훨씬 크다.",
   },
   {
     label: "4. L2 gradient로 계산해도",
     summary: "10 − 0.1 × (3 + 0.02×10) = 10 − 0.32 = 9.68",
-    note: "L2 penalty의 gradient λw=0.2를 g에 더해 한 번에 빼도 같은 9.68에 도착합니다. 이 등가는 scalar learning rate를 쓰는 plain SGD, momentum·adaptive preconditioning 이전에서의 이야기입니다.",
+    note: "L2 penalty의 gradient λw=0.2를 g에 더해 한 번에 빼도 같은 9.68에 닿는다. 이 등가는 momentum·adaptive preconditioning이 들어가기 전, scalar learning rate를 쓰는 plain SGD에서의 이야기다.",
   },
 ] as const;
 
@@ -59,7 +59,7 @@ export default function SgdDecayStepViz() {
     <SceneShell
       eyebrow="Plain SGD 한 step"
       title="w=10이 9.98을 거쳐 9.68이 되기까지"
-      description="수직선 위의 점이 weight 값입니다. 숫자는 모두 본문의 w=10, η=.1, λ=.02, g=3에서 계산했습니다."
+      description="수직선 위의 점이 weight 값이다. 숫자는 모두 본문의 w=10, η=.1, λ=.02, g=3에서 계산했다."
       ariaLabel="weight decay 비율 축소와 task gradient step을 수직선 위에서 나누어 보는 네 장면"
       scenes={SCENES}
       render={(active) => {

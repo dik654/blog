@@ -14,19 +14,19 @@ const BEST = [
 const SUM = BEST.reduce<number>((total, item) => total + item.value, 0);
 
 const SCENES = [
-  { label: "질의 토큰 × 문서 토큰", summary: `3 × 5 = ${Q.length * D.length}칸`, note: "칸 하나가 내적 한 번입니다. 숫자를 적지 않은 칸의 값은 예시가 정하지 않았고, 각 줄의 최댓값보다 크지 않습니다." },
-  { label: "세션의 줄", summary: "최댓값 0.82 (유지)", note: "질의 토큰 하나를 문서 토큰 5개 전체와 비교해 가장 큰 값만 남깁니다." },
-  { label: "조기의 줄", summary: "최댓값 0.75 (짧)", note: "줄마다 따로 최댓값을 고릅니다. 이번에는 다른 문서 토큰에서 나왔습니다." },
-  { label: "만료의 줄", summary: "최댓값 0.72 (다)", note: "세 질의 토큰이 서로 다른 문서 토큰과 짝지어졌습니다." },
-  { label: "최댓값을 더함", summary: `0.82 + 0.75 + 0.72 = ${SUM.toFixed(2)}`, note: "이 합이 MaxSim입니다. 하나의 뭉친 벡터였다면 이 대응 일부가 평균에 묻혀 사라질 수 있습니다." },
+  { label: "질의 토큰 × 문서 토큰", summary: `3 × 5 = ${Q.length * D.length}칸`, note: "칸 하나가 내적 한 번이다. 숫자를 적지 않은 칸의 값은 예시가 정하지 않았고, 각 줄의 최댓값보다 크지 않다." },
+  { label: "세션의 줄", summary: "최댓값 0.82 (유지)", note: "질의 토큰 하나를 문서 토큰 5개 전체와 견줘 가장 큰 값만 남긴다." },
+  { label: "조기의 줄", summary: "최댓값 0.75 (짧)", note: "줄마다 따로 최댓값을 고른다. 이번에는 다른 문서 토큰에서 나왔다." },
+  { label: "만료의 줄", summary: "최댓값 0.72 (다)", note: "질의 토큰 셋이 서로 다른 문서 토큰과 짝지어졌다." },
+  { label: "최댓값을 더함", summary: `0.82 + 0.75 + 0.72 = ${SUM.toFixed(2)}`, note: "이 합이 MaxSim이다. 뭉친 벡터 하나였다면 이 대응 일부가 평균에 묻혀 사라질 수 있다." },
 ] as const;
 
 export default function MaxSimViz() {
   return (
     <SceneShell
       eyebrow="MaxSim"
-      title="질의 토큰마다 가장 비슷한 문서 토큰 하나만 셉니다"
-      description="가로줄이 질의 토큰, 세로줄이 문서 토큰입니다. 유사도 값은 본문 예시의 가정입니다."
+      title="질의 토큰마다 가장 비슷한 문서 토큰 하나만 센다"
+      description="가로줄이 질의 토큰, 세로줄이 문서 토큰이다. 유사도 값은 본문 예시의 가정이다."
       ariaLabel="질의 토큰 3개와 문서 토큰 5개의 표에서 줄마다 최댓값을 골라 더하는 과정"
       scenes={SCENES}
       render={(active) => {

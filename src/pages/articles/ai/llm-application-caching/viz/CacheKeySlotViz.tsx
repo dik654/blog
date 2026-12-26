@@ -6,8 +6,8 @@ import SceneShell from "./SceneShell";
  * temperature 0과 0.7은 설명용 값(가정)이다.
  */
 const SCENES = [
-  { label: "temperature까지 key에 넣음", summary: "다른 key → miss → 새로 실행", note: "temperature가 달라 key도 다릅니다. 둘째 요청은 저장된 값을 찾지 못하고 새로 실행합니다." },
-  { label: "temperature를 key에서 뺌", summary: "같은 key → 다른 조건의 응답", note: "빠진 옵션 때문에 두 요청의 key가 같아집니다. 둘째 요청은 temperature 0(가정)으로 만든 응답을 받습니다." },
+  { label: "temperature까지 key에 넣음", summary: "다른 key → miss → 새로 실행", note: "temperature가 달라 key도 다르다. 둘째 요청은 저장한 값을 찾지 못해 새로 실행한다." },
+  { label: "temperature를 key에서 뺌", summary: "같은 key → 다른 조건의 응답", note: "옵션이 빠져 두 요청의 key가 같아진다. 둘째 요청은 temperature 0(가정)으로 만든 응답을 받는다." },
 ] as const;
 
 function KeyPanel({ full }: { full: boolean }) {
@@ -60,8 +60,8 @@ export default function CacheKeySlotViz() {
   return (
     <SceneShell
       eyebrow="key에 넣는 조건"
-      title="옵션 하나가 key에서 빠지면 두 요청이 한 칸을 씁니다"
-      description="Cache key는 저장된 값을 다시 찾을 때 쓰는 식별자입니다. 두 요청의 문자열과 model은 같고, 빈 cache에 위에서 아래 순서로 들어옵니다(가정)."
+      title="옵션 하나가 key에서 빠지면 두 요청이 한 칸을 쓴다"
+      description="저장한 값을 다시 찾을 때 쓰는 식별자가 cache key다. 문자열과 model이 같은 두 요청이 빈 cache에 위에서 아래 순서로 들어온다(가정)."
       ariaLabel="temperature를 key에 넣을 때와 뺄 때 두 요청의 hit 여부 비교"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active} scenes={[<KeyPanel key="full" full />, <KeyPanel key="short" full={false} />]} />}

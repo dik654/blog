@@ -11,7 +11,7 @@ export default function BudgetViz() {
           메모리 구조 · 설명용 24GB device
         </p>
         <h3 className="mt-1 text-base font-semibold">
-          고정 16GB를 뺀 8GB만 요청 state에 쓸 수 있습니다
+          고정 16GB를 뺀 8GB만 요청 state에 쓸 수 있다
         </h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-5">
@@ -57,8 +57,7 @@ export default function BudgetViz() {
         </div>
       </div>
       <p className="border-t border-border bg-muted/20 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-5">
-        이 값은 OOM 기준의 1차 상한입니다. 실제 허용 동시 요청 수는 p95와
-        sustained load를 측정한 뒤 낮아질 수 있습니다.
+        이 값은 OOM 기준의 1차 상한이다. 실제로 허용할 동시 요청 수는 p95와 sustained load를 잰 뒤에 더 낮아질 수 있다.
       </p>
     </figure>
   );

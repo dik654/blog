@@ -36,7 +36,7 @@ export default function WindowFitViz() {
           );
         })}
       </ul>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">점선이 512토큰 칸의 끝이고, 붉은 부분은 잘려서 학습에도 평가에도 쓰이지 않는 몫입니다.</p>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">점선이 512토큰 칸의 끝이고, 붉은 부분은 잘려서 학습에도 평가에도 쓰이지 않는 몫이다.</p>
     </figure>
   );
 }

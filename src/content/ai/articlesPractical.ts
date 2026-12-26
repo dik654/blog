@@ -496,20 +496,20 @@ export const cvArticles: Article[] = [
     title: "Vision Backbone 선택: 과제에서 배포까지",
     subcategory: "ai-practical-cv",
     sections: [
-      { id: "overview", title: "상품 사진 한 장에서 선택 과정을 시작합니다" },
+      { id: "overview", title: "상품 사진 한 장에서 선택 과정을 시작한다" },
       {
         id: "objective-axes",
-        title: "학습 목표가 남긴 것과 지운 것을 봅니다",
-        subsections: [{ id: "text-aligned", title: "텍스트로 질의할 수 있다는 것은 별도 능력입니다" }],
+        title: "학습 목표가 남긴 것과 지운 것을 본다",
+        subsections: [{ id: "text-aligned", title: "텍스트로 질의할 수 있다는 것은 별도의 능력이다" }],
       },
-      { id: "task-mapping", title: "과제가 요구하는 능력부터 한 문장으로 적습니다" },
+      { id: "task-mapping", title: "과제가 요구하는 능력부터 한 문장으로 적는다" },
       {
         id: "measure-first",
-        title: "고르기 전에 작은 실측을 돌립니다",
-        subsections: [{ id: "probe-protocol", title: "비교 가능하려면 무엇을 고정해야 합니까" }],
+        title: "고르기 전에 작은 실측부터 돌린다",
+        subsections: [{ id: "probe-protocol", title: "비교 가능하려면 무엇을 고정해야 할까" }],
       },
-      { id: "cost-and-switch", title: "교체 비용을 먼저 계산하고 고릅니다" },
-      { id: "decision-gate", title: "판단 순서를 고정하면 논쟁이 줄어듭니다" },
+      { id: "cost-and-switch", title: "교체 비용을 먼저 계산하고 고른다" },
+      { id: "decision-gate", title: "판단 순서를 고정하면 논쟁이 줄어든다" },
     ],
     component: () => import("@/pages/articles/ai/vision-backbone-selection"),
   },
@@ -651,8 +651,8 @@ export const cvArticles: Article[] = [
       { id: "lap", title: "5. 열두 걸음, 걸음마다 남는 파일 하나" },
       { id: "time", title: "6. 달력은 학습이 아니라 평가셋과 자료가 잡아먹는다" },
       { id: "map", title: "7. 이 장의 글 지도" },
-      { id: "sources", title: "8. 열어서 확인한 것, 못 한 것" },
-      { id: "prediction-questions", title: "9. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "8. 열어서 확인한 것, 못 한 것" },
+      { id: "prediction-questions", title: "9. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/model-adaptation-project-map"),
   },
@@ -670,8 +670,8 @@ export const cvArticles: Article[] = [
       { id: "model-card", title: "7. 모델 카드는 위쪽 메타데이터부터 읽는다" },
       { id: "template", title: "8. 템플릿은 대화 하나를 문자열로 찍어 5분 안에 확인한다" },
       { id: "final-compare", title: "9. 남은 둘은 내 평가셋으로, 차이가 오차보다 큰지 보고 고른다" },
-      { id: "sources", title: "10. 직접 열어 확인한 것과 못 한 것(2026-12-25)" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "10. 직접 열어 확인한 것과 못 한 것(2026-12-25)" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/base-model-selection"),
   },
@@ -729,7 +729,7 @@ export const cvArticles: Article[] = [
       { id: "versions", title: "8. 한 묶음으로 적어 두면 되돌리기가 이름 바꾸기가 된다" },
       { id: "retrain", title: "9. 언제 다시 학습할까" },
       { id: "sources", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/adapter-export-and-serving"),
   },
@@ -748,7 +748,7 @@ export const cvArticles: Article[] = [
       { id: "judge", title: "8. 점수가 나온 뒤에 틀린 것 쉰 건을 읽는다" },
       { id: "wins", title: "9. 작은 모델이 이기는 때와 지는 때" },
       { id: "sources", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/encoder-classifier-finetuning"),
   },
@@ -788,7 +788,7 @@ export const cvArticles: Article[] = [
       { id: "disagreements", title: "11. 사람마다 다르게 하는 다섯 일" },
       { id: "critique", title: "12. 비판과 값: 컨설팅과 종속과 소진" },
       { id: "sources-check", title: "13. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "14. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "14. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/field-project-twelve-weeks"),
   },
@@ -808,7 +808,7 @@ export const cvArticles: Article[] = [
       { id: "mask", title: "9. 개인정보는 눈에 띄는 열보다 자유 글에 숨어 있다" },
       { id: "limits", title: "10. 고객 보안 안에서 일할 때 달라지는 것" },
       { id: "sources-check", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/field-data-discovery-and-access"),
   },
@@ -827,8 +827,8 @@ export const cvArticles: Article[] = [
       { id: "build", title: "8. 새로 학습할 때 정할 네 가지" },
       { id: "swap", title: "9. 토크나이저를 바꾸면 모델이 왜 다시 배워야 하나" },
       { id: "versions", title: "10. 도구 판 주의: 0.23에서 쓰던 코드가 1.0에서는 다르다" },
-      { id: "sources", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "11. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/tokenizer-adaptation-practice"),
   },
@@ -865,7 +865,7 @@ export const cvArticles: Article[] = [
       { id: "numbers", title: "8. 직무에 붙은 숫자를 읽는 법" },
       { id: "critique", title: "9. 이름만 바꾼 컨설팅인가: 비판과 반례" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/forward-deployed-engineering-role"),
   },
@@ -888,7 +888,7 @@ export const cvArticles: Article[] = [
       { id: "week", title: "12. 한 주는 이렇게 생겼다" },
       { id: "patterns", title: "13. 반복해서 나온 해결과 엇갈린 판단" },
       { id: "sources-check", title: "14. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "15. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "15. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/forward-deployed-field-cases"),
   },
@@ -1054,8 +1054,8 @@ export const embeddingArticles: Article[] = [
       { id: "distribution", title: "6. 학습 파일과 운영 질문을 한 표에 나란히" },
       { id: "funnel", title: "7. 점검은 어떤 차례로 지날까" },
       { id: "data-card", title: "8. 판 번호와 설명 카드" },
-      { id: "sources", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/training-data-quality-gates"),
   },
@@ -1073,8 +1073,8 @@ export const embeddingArticles: Article[] = [
       { id: "table", title: "7. 한국어에서 따로 챙길 여섯 가지" },
       { id: "morph", title: "8. 형태소 분석이 필요한 때와 필요 없는 때" },
       { id: "parsing", title: "9. 문서에서 뽑은 글을 학습 자료로 쓸 때" },
-      { id: "sources", title: "10. 직접 돌린 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "10. 직접 돌린 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/korean-text-preprocessing"),
   },
@@ -1091,8 +1091,8 @@ export const embeddingArticles: Article[] = [
       { id: "loss", title: "6. 손실은 어느 자리에 걸어야 할까" },
       { id: "multi-turn", title: "7. 여러 차례 대화와 시스템 프롬프트" },
       { id: "checklist", title: "8. 학습을 시작하기 전에 해 볼 점검 다섯" },
-      { id: "sources", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/chat-format-and-loss-masking"),
   },
@@ -1104,13 +1104,13 @@ export const embeddingArticles: Article[] = [
       { id: "overview", title: "1. 기록 12만 건, 그중 학습에 쓸 수 있는 건 몇 건일까" },
       { id: "shapes", title: "2. 모으기 전에 파일 한 줄의 모양부터" },
       { id: "funnel", title: "3. 12만 건이 2,200건이 되기까지" },
-      { id: "sources", title: "4. 자료는 어디서 오나: 다섯 갈래와 갈래마다 볼 것" },
+      { id: "origins", title: "4. 자료는 어디서 오나: 다섯 갈래와 갈래마다 볼 것" },
       { id: "seed", title: "5. 직접 쓰기: 유형 목록 먼저, 시드는 60건" },
       { id: "ledger", title: "6. 어디서 왔는지 적어 두는 장부" },
       { id: "counts", title: "7. 몇 건이면 되나: 보고된 값과 그 조건" },
       { id: "curve", title: "8. 내 과제의 학습 곡선을 직접 그리기" },
       { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/finetuning-data-sourcing"),
   },
@@ -1126,10 +1126,10 @@ export const embeddingArticles: Article[] = [
       { id: "machine-filter", title: "5. 기계로 먼저 거르면 5,400개가 2,268개로 줄어든다" },
       { id: "sample-review", title: "6. 사람은 전부가 아니라 150건을 읽고 합격률을 잰다" },
       { id: "stack", title: "7. 합성은 실제 자료를 대신하지 않고 위에 쌓는다" },
-      { id: "terms", title: "8. 큰 모델의 출력으로 학습해도 되나: 약관을 읽는 법" },
+      { id: "output-terms", title: "8. 큰 모델의 출력으로 학습해도 되나: 약관을 읽는 법" },
       { id: "record", title: "9. 합성 문답 한 줄마다 남길 것" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/synthetic-training-data-recipes"),
   },
@@ -1315,17 +1315,17 @@ export const compressionArticles: Article[] = [
     subcategory: "ai-practical-compression",
     sections: [
       { id: "overview", title: "1. 27B 모델이 메모리 24GB에 들어가려면" },
-      { id: "why-scale", title: "2. 값은 여덟 개뿐인데 왜 정수가 아니라 부동소수일까" },
+      { id: "why-scale", title: "2. 값이 여덟 개뿐인데 왜 정수 대신 부동소수일까" },
       { id: "hand-quantize", title: "3. 네 값 블록을 두 방식의 배율로 양자화해 보기" },
       { id: "bits", title: "4. 값당 4.25비트와 4.5비트, 27B 모델의 바이트" },
       { id: "names", title: "5. 이름 붙이기: 블록, 배율, 표준 형식과 제조사 형식" },
       { id: "block-size", title: "6. 왜 블록을 절반으로 줄이고 배율을 부동소수로 바꿨나" },
       { id: "kv", title: "7. 가중치만이 아니라 KV까지: 칸당 576바이트가 352바이트로" },
-      { id: "practice", title: "8. 배포 관행이 바뀌었다: 만든 쪽이 4비트로 학습한다" },
-      { id: "hardware", title: "9. 하드웨어와 엔진이 받쳐 줘야 합니다" },
+      { id: "practice", title: "8. 바뀐 배포 관행: 만든 쪽의 4비트 학습" },
+      { id: "hardware", title: "9. 받쳐 줘야 할 하드웨어와 엔진" },
       { id: "limits", title: "10. 어디서 깨지나: 작은 모델, 어려운 과제, 그 아래의 비트" },
       { id: "sources", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/block-scaled-fp4-formats"),
   },
@@ -1557,7 +1557,7 @@ const llmAppArticles: Article[] = [
       { id: "contextual-retrieval", title: "문맥 보충" },
       { id: "pipeline", title: "증분 반영" },
       {
-        id: "sources",
+        id: "official-basis",
         title: "근거",
         subsections: [
           { id: "paper-anthropic", title: "Anthropic Contextual Retrieval" },
@@ -1633,51 +1633,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 무엇을 언제 맞힌다는 것인지 먼저 정합니다"
+    "title": "1. 무엇을 언제 맞힌다는 것인지부터 정한다"
   },
   {
     "id": "black-box",
-    "title": "2. 한 행의 입력과 미래 결과를 연결합니다"
+    "title": "2. 한 행의 입력과 미래 결과를 잇는다"
   },
   {
     "id": "small-case",
-    "title": "3. 10시에 예측하고 다음 날 10시까지 관찰합니다"
+    "title": "3. 10시에 예측하고 다음 날 10시까지 지켜본다"
   },
   {
     "id": "inside-contract",
-    "title": "4. 방문 식별자와 시간 경계와 결과를 함께 보관합니다"
+    "title": "4. 방문 식별자와 시간 경계와 결과를 함께 보관한다"
   },
   {
     "id": "why-complete",
-    "title": "5. 아직 사건을 못 봤다는 것과 사건이 없었다는 것은 다릅니다"
+    "title": "5. 아직 못 본 사건과 없었던 사건은 다르다"
   },
   {
     "id": "evaluation-terms",
-    "title": "6. 예측 행과 입력 경계와 관찰 길이에 이름을 붙입니다"
+    "title": "6. 예측 행과 입력 경계와 관찰 길이에 이름 붙이기"
   },
   {
     "id": "target",
-    "title": "7. 열린 시작점과 닫힌 끝점에 사건을 넣어 봅니다"
+    "title": "7. 열린 시작점과 닫힌 끝점에 사건 넣어 보기"
   },
   {
     "id": "source-availability",
-    "title": "8. 공식 누수 정의를 늦게 도착한 입력에 적용합니다"
+    "title": "8. 공식 누수 정의를 늦게 도착한 입력에 적용하기"
   },
   {
     "id": "metric",
-    "title": "9. 점수의 평균 단위를 행의 의미와 맞춥니다"
+    "title": "9. 점수의 평균 단위를 행의 의미에 맞춘다"
   },
   {
     "id": "roles",
-    "title": "10. 점수를 본 뒤 바꿀 수 있는 결정을 미리 나눕니다"
+    "title": "10. 점수를 본 뒤 바꿀 수 있는 결정을 미리 나눠 둔다"
   },
   {
     "id": "boundary",
-    "title": "11. 같은 시각의 도착과 지연된 정답까지 규칙에 남깁니다"
+    "title": "11. 같은 시각의 도착과 늦게 온 정답까지 규칙에 남긴다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 같은 시험을 재현할 수 있나요"
+    "title": "12. 같은 시험을 재현할 수 있는가"
   }
 ],
     component: () => import("@/pages/articles/ai/competition-workflow"),
@@ -1751,43 +1751,43 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 다섯 행의 예측이 빠짐없이 같은 실행에서 나와야 합니다"
+    "title": "1. 다섯 행의 예측은 빠짐없이 같은 실행에서 나와야 한다"
   },
   {
     "id": "black-box",
-    "title": "2. 입력과 분할과 예측과 제출을 하나로 연결합니다"
+    "title": "2. 입력과 분할과 예측과 제출을 하나로 잇는다"
   },
   {
     "id": "small-case",
-    "title": "3. 예측은 다섯 개지만 3번 행이 빠졌습니다"
+    "title": "3. 예측은 다섯 개인데 3번 행이 빠졌다"
   },
   {
     "id": "inside-baseline",
-    "title": "4. 행 이름과 학습에 쓴 행을 함께 보관합니다"
+    "title": "4. 행 이름과 학습에 쓴 행을 함께 보관한다"
   },
   {
     "id": "why-coverage",
-    "title": "5. 총개수 검사와 누수 검사는 다른 오류를 찾습니다"
+    "title": "5. 총개수 검사와 누수 검사는 서로 다른 오류를 잡는다"
   },
   {
     "id": "baseline-terms",
-    "title": "6. 행별 예측과 실행 기록에 이름을 붙입니다"
+    "title": "6. 행별 예측과 실행 기록에 이름 붙이기"
   },
   {
     "id": "coverage",
-    "title": "7. 분할을 고쳐 모든 행의 횟수를 1로 만듭니다"
+    "title": "7. 분할을 고쳐 모든 행의 횟수를 1로 만든다"
   },
   {
     "id": "baseline-source",
-    "title": "8. 공식 API의 한 번씩 평가하는 조건에 대응합니다"
+    "title": "8. 공식 API의 한 번씩 평가하는 조건에 대응시키기"
   },
   {
     "id": "boundary",
-    "title": "9. 제출 순서와 환경까지 같은 실행에 연결합니다"
+    "title": "9. 제출 순서와 환경까지 같은 실행에 잇는다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 예측 개수와 올바른 평가를 구분할 수 있나요"
+    "title": "10. 예측 개수와 올바른 평가를 구분할 수 있는가"
   }
 ],
     component: () => import("@/pages/articles/ai/competition-baseline"),
@@ -1895,104 +1895,104 @@ const strategyArticles: Article[] = [
   },
   {
     slug: "cross-validation",
-    title: "교차검증: 배포 질문을 먼저 정하는 법",
+    title: "교차검증: 배포 질문부터 정하는 법",
     subcategory: "ai-practical-strategy",
     sections: [
   {
     "id": "overview",
-    "title": "1. 새 대상을 잘 맞히는지부터 물어야 합니다"
+    "title": "1. 처음 만나는 대상도 맞힐까"
   },
   {
     "id": "black-box",
-    "title": "2. 사용할 장면을 정하고 작은 예행연습을 만듭니다"
+    "title": "2. 사용할 장면을 정하고 작은 예행연습"
   },
   {
     "id": "small-case",
-    "title": "3. 기록 4개와 사람 2명은 다른 평균을 만듭니다"
+    "title": "3. 기록은 4개, 사람은 2명"
   },
   {
     "id": "inside-evaluation",
-    "title": "4. 학습 대상과 평가 대상과 평균의 단위를 연결합니다"
+    "title": "4. 학습 대상·평가 대상·평균 단위의 연결"
   },
   {
     "id": "why-unit",
-    "title": "5. 좋아 보이는 평균을 나중에 고르면 질문이 바뀝니다"
+    "title": "5. 평균을 나중에 고르면 질문이 바뀐다"
   },
   {
     "id": "validation-terms",
-    "title": "6. 예행연습의 대상과 목표에 이름을 붙입니다"
+    "title": "6. 예행연습의 대상과 목표에 붙는 이름"
   },
   {
     "id": "risk",
-    "title": "7. C와 D를 평균내는 계산을 학습 절차의 식으로 씁니다"
+    "title": "7. C와 D의 평균을 학습 절차의 식으로"
   },
   {
     "id": "paper-cv-foundation",
-    "title": "8. 공식 문서의 보지 못한 그룹 조건을 적용합니다"
+    "title": "8. 공식 문서의 보지 못한 그룹 조건"
   },
   {
     "id": "split-family",
-    "title": "9. 다음 달과 새 병원은 다른 예행연습이 필요합니다"
+    "title": "9. 다음 달과 새 병원은 예행연습이 다르다"
   },
   {
     "id": "boundary",
-    "title": "10. 과거에 맞춘 질문도 새 환경에서는 다시 확인합니다"
+    "title": "10. 새 환경에서는 다시 확인할 것"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 평균을 바꾸면 어떤 질문이 바뀌나요"
+    "title": "11. 평균을 바꾸면 무슨 질문이 바뀔까"
   }
 ],
     component: () => import("@/pages/articles/ai/cross-validation"),
   },
   {
     slug: "fold-local-validation",
-    title: "Fold-local validation: 전처리가 시험을 보지 못하게 하기",
+    title: "Fold-local validation: 전처리가 시험을 못 보게 하기",
     subcategory: "ai-practical-strategy",
     sections: [
   {
     "id": "overview",
-    "title": "1. 평균을 미리 구하는 일도 학습에 포함됩니다"
+    "title": "1. 평균을 미리 구하는 일도 학습이다"
   },
   {
     "id": "black-box",
-    "title": "2. 배울 값과 적용할 값을 먼저 나눕니다"
+    "title": "2. 배울 값과 적용할 값부터 나누기"
   },
   {
     "id": "small-case",
-    "title": "3. 2와 4에서 배운 평균을 8과 10에 적용합니다"
+    "title": "3. 2와 4에서 배운 평균을 8과 10에"
   },
   {
     "id": "inside-state",
-    "title": "4. 행 배정과 저장한 계산 상태를 연결합니다"
+    "title": "4. 행 배정과 저장한 계산 상태의 연결"
   },
   {
     "id": "why-fit",
-    "title": "5. 정답 없이도 평가 분포를 미리 읽을 수 있습니다"
+    "title": "5. 정답이 없어도 새는 평가 분포"
   },
   {
     "id": "fold-terms",
-    "title": "6. 상태를 배우는 fit과 적용하는 transform을 나눕니다"
+    "title": "6. 배우는 fit과 적용하는 transform"
   },
   {
     "id": "pipeline",
-    "title": "7. 평균 3과 크기 1을 고정한 계산을 추적합니다"
+    "title": "7. 평균 3과 크기 1을 고정한 계산 따라가기"
   },
   {
     "id": "paper-fold-local",
-    "title": "8. 공식 예제의 학습과 적용 호출을 구분합니다"
+    "title": "8. 공식 예제의 학습 호출과 적용 호출"
   },
   {
     "id": "manifest",
-    "title": "9. 예측마다 실제 행 배정과 저장 상태를 연결합니다"
+    "title": "9. 예측마다 행 배정과 저장 상태를 연결하기"
   },
   {
     "id": "boundary",
-    "title": "10. 선택 뒤 전체 학습 자료를 다시 쓰는 단계는 구별합니다"
+    "title": "10. 선택 뒤 전체 학습 자료를 다시 쓰는 단계"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 어떤 자료에서 배운 상태인가요"
+    "title": "11. 어느 자료에서 배운 상태일까"
   }
 ],
     component: () => import("@/pages/articles/ai/fold-local-validation"),
@@ -2004,47 +2004,47 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 배우지 않은 행의 답을 모아 평가합니다"
+    "title": "1. 안 배운 행의 답을 모아 평가하기"
   },
   {
     "id": "black-box",
-    "title": "2. 한 묶음을 빼고 예측한 뒤 자리를 바꿉니다"
+    "title": "2. 한 묶음을 빼고 예측한 뒤 자리 바꾸기"
   },
   {
     "id": "small-case",
-    "title": "3. 20행과 80행의 실패를 합칩니다"
+    "title": "3. 20행과 80행의 실패 합치기"
   },
   {
     "id": "inside-oof",
-    "title": "4. 예측마다 어느 행과 어느 학습 모델인지 남깁니다"
+    "title": "4. 예측마다 어느 행, 어느 학습 모델인지"
   },
   {
     "id": "why-weight",
-    "title": "5. 묶음 평균을 같은 무게로 세면 작은 묶음이 커집니다"
+    "title": "5. 묶음마다 같은 무게면 작은 묶음이 커진다"
   },
   {
     "id": "oof-terms",
-    "title": "6. 자신을 배우지 않은 답에 이름을 붙입니다"
+    "title": "6. 자신을 안 배운 답에 붙는 이름"
   },
   {
     "id": "pooling",
-    "title": "7. 손실 합 4와 32를 원래 분모 100으로 나눕니다"
+    "title": "7. 손실 합 4와 32를 원래 분모 100으로"
   },
   {
     "id": "paper-cv-estimand",
-    "title": "8. 논문의 행별 평균 식에 같은 손실을 넣습니다"
+    "title": "8. 논문의 행별 평균 식에 같은 손실 넣기"
   },
   {
     "id": "estimand",
-    "title": "9. 전체 자료로 다시 배운 모델 하나와는 구별합니다"
+    "title": "9. 전체 자료로 다시 배운 모델은 별개"
   },
   {
     "id": "boundary",
-    "title": "10. 순위 지표에는 행 평균식을 그대로 쓰지 않습니다"
+    "title": "10. 순위 지표에는 행 평균식이 안 통한다"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 어느 평균과 어느 모델의 점수인가요"
+    "title": "11. 어느 평균, 어느 모델의 점수일까"
   }
 ],
     component: () => import("@/pages/articles/ai/oof-risk-estimation"),
@@ -2212,51 +2212,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 같은 시험을 거친 설정을 고르고 새 시험으로 확인합니다"
+    "title": "1. 같은 시험으로 고르고 새 시험으로 확인한다"
   },
   {
     "id": "black-box",
-    "title": "2. 조건을 정하고 시험하고 고른 뒤 별도로 평가합니다"
+    "title": "2. 조건, 시험, 선택, 그리고 따로 하는 평가"
   },
   {
     "id": "small-case",
-    "title": "3. 세 설정 중 B를 고르지만 보고할 숫자는 따로 있습니다"
+    "title": "3. B를 골라도 보고할 숫자는 따로 있다"
   },
   {
     "id": "inside-study",
-    "title": "4. 설정과 실행과 선택 결과를 다른 기록으로 남깁니다"
+    "title": "4. 설정, 실행, 선택 결과는 따로 적는다"
   },
   {
     "id": "why-contract",
-    "title": "5. 더 오래 학습한 효과가 설정의 효과와 섞이지 않게 합니다"
+    "title": "5. 오래 학습한 덕이 설정 덕으로 보이지 않게"
   },
   {
     "id": "tuning-terms",
-    "title": "6. 설정 묶음과 실행과 선택용 평가에 이름을 붙입니다"
+    "title": "6. 설정 묶음, 실행, 선택용 평가에 이름 붙이기"
   },
   {
     "id": "selection-contract",
-    "title": "7. 후보별 10을 누적해 30을 확인한 뒤 B를 고릅니다"
+    "title": "7. 10씩 더해 30을 확인하고 B를 고른다"
   },
   {
     "id": "trial-budget",
-    "title": "8. 좋은 영역을 놓칠 확률에서 탐색 횟수를 계산합니다"
+    "title": "8. 좋은 영역을 놓칠 확률로 횟수 따져 보기"
   },
   {
     "id": "paper-random-search",
-    "title": "9. 논문이 고르는 것도 실제로 시험한 후보 중 하나입니다"
+    "title": "9. 논문의 선택도 실제로 시험한 후보 안에서"
   },
   {
     "id": "outer-evaluation",
-    "title": "10. 마지막 평가를 본 뒤 바꾸면 새 선택 과정이 됩니다"
+    "title": "10. 마지막 평가를 보고 바꾸면 선택이 다시 시작된다"
   },
   {
     "id": "boundary",
-    "title": "11. 비교 계약이 맞아도 작은 시험의 불확실성은 남습니다"
+    "title": "11. 계약을 맞춰도 작은 시험의 불확실성은 남는다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 선택과 보고와 총비용을 구분할 수 있나요"
+    "title": "12. 선택, 보고, 총비용을 가려낼 수 있을까"
   }
 ],
     component: () => import("@/pages/articles/ai/hyperparameter-tuning"),
@@ -2325,51 +2325,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 같은 범위에서도 무엇을 자주 뽑을지는 달라집니다"
+    "title": "1. 범위가 같아도 무엇을 자주 뽑느냐는 다르다"
   },
   {
     "id": "black-box",
-    "title": "2. 값의 모양과 뽑는 비중을 정하고 필요한 항목만 붙입니다"
+    "title": "2. 값의 모양, 뽑는 비중, 필요한 항목"
   },
   {
     "id": "small-case",
-    "title": "3. 같은 중간 위치가 0.001과 0.050005로 갈립니다"
+    "title": "3. 같은 가운데가 0.001과 0.050005로 갈린다"
   },
   {
     "id": "inside-space",
-    "title": "4. 한 숫자에도 형태·범위·비중·조건을 붙입니다"
+    "title": "4. 숫자 하나에도 형태, 범위, 비중, 조건"
   },
   {
     "id": "why-scale",
-    "title": "5. 아무 조합이나 늘리면 같은 예산으로 보는 곳이 바뀝니다"
+    "title": "5. 조합을 마구 늘리면 같은 예산이 다른 곳으로 간다"
   },
   {
     "id": "space-terms",
-    "title": "6. 값의 형태와 좌표와 존재 조건에 이름을 붙입니다"
+    "title": "6. 형태, 좌표, 존재 조건에 이름 붙이기"
   },
   {
     "id": "scale",
-    "title": "7. 로그 좌표의 절반을 원래 크기로 돌립니다"
+    "title": "7. 로그 좌표의 가운데를 원래 크기로 되돌리기"
   },
   {
     "id": "conditional-space",
-    "title": "8. 활성 분기와 예상 메모리를 모두 통과해야 합니다"
+    "title": "8. 켜진 분기와 예상 메모리를 둘 다 통과해야 한다"
   },
   {
     "id": "paper-optuna-space",
-    "title": "9. 공식 예제의 범위와 로그 옵션을 구분해 읽습니다"
+    "title": "9. 공식 예제의 범위와 로그 옵션 가려 읽기"
   },
   {
     "id": "versioning",
-    "title": "10. 실제 코드의 분기는 필요한 항목만 생성합니다"
+    "title": "10. 코드의 분기는 필요한 항목만 만든다"
   },
   {
     "id": "boundary",
-    "title": "11. 사전 검사와 실제 실행의 차이도 결과입니다"
+    "title": "11. 사전 검사와 실제 실행의 어긋남도 결과다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 좌표와 추첨법과 실행 가능성을 구별했나요"
+    "title": "12. 좌표, 추첨법, 실행 가능성을 가려냈을까"
   }
 ],
     component: () => import("@/pages/articles/ai/search-space-design"),
@@ -2566,51 +2566,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 점수에서 실제 입력과 실행까지 돌아갈 수 있어야 합니다"
+    "title": "1. 점수에서 실제 입력과 실행까지 돌아갈 수 있어야 한다"
   },
   {
     "id": "black-box",
-    "title": "2. 조건과 실행과 결과를 화살표로 연결합니다"
+    "title": "2. 조건과 실행과 결과를 화살표로 잇는다"
   },
   {
     "id": "small-case",
-    "title": "3. 실패 A1과 성공 A2를 덮어쓰지 않습니다"
+    "title": "3. 실패 A1과 성공 A2를 덮어쓰지 않는다"
   },
   {
     "id": "inside-provenance",
-    "title": "4. 실험 조건과 실제 실행은 서로 다른 대상을 가리킵니다"
+    "title": "4. 실험 조건과 실제 실행은 가리키는 대상이 다르다"
   },
   {
     "id": "why-identity",
-    "title": "5. 같은 이름과 크기와 평균도 같은 내용을 보장하지 않습니다"
+    "title": "5. 이름과 크기와 평균이 같아도 내용은 다를 수 있다"
   },
   {
     "id": "tracking-terms",
-    "title": "6. 조건과 실행과 결과물에 이름을 붙입니다"
+    "title": "6. 조건과 실행과 결과물에 이름 붙이기"
   },
   {
     "id": "spec-attempt",
-    "title": "7. 같은 실행 좌표가 반복돼도 ID는 새로 만듭니다"
+    "title": "7. 실행 좌표가 반복돼도 ID는 새로 만든다"
   },
   {
     "id": "artifact-reference",
-    "title": "8. 9바이트의 내용이 바뀌었는지 직접 확인합니다"
+    "title": "8. 9바이트의 내용이 바뀌었는지 직접 확인하기"
   },
   {
     "id": "paper-mlflow-lifecycle",
-    "title": "9. 공식 run_id 항목을 실제 실행에 대응시킵니다"
+    "title": "9. 공식 run_id 항목을 실제 실행에 대응시키기"
   },
   {
     "id": "provenance-receipt",
-    "title": "10. 실패 기록도 다음 선택의 근거입니다"
+    "title": "10. 실패 기록도 다음 선택의 근거다"
   },
   {
     "id": "boundary",
-    "title": "11. 기록이 있어도 파일과 실행 환경이 사라지면 재생할 수 없습니다"
+    "title": "11. 기록이 있어도 파일과 실행 환경이 사라지면 재생할 수 없다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 결과에서 입력까지 실제로 돌아갈 수 있나요"
+    "title": "12. 결과에서 입력까지 실제로 돌아갈 수 있는가"
   }
 ],
     component: () => import("@/pages/articles/ai/experiment-tracking"),
@@ -2622,51 +2622,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 곡선의 높이를 보기 전에 가로축이 무엇인지 확인합니다"
+    "title": "1. 곡선 높이를 보기 전에 가로축부터 본다"
   },
   {
     "id": "black-box",
-    "title": "2. 값에 진행 좌표를 붙이고 가까운 관측을 대응시킵니다"
+    "title": "2. 값에 진행 좌표를 붙이고 가까운 관측끼리 짝짓기"
   },
   {
     "id": "small-case",
-    "title": "3. 100만토큰까지 필요한 갱신은 1000회와 250회입니다"
+    "title": "3. 100만토큰까지 갱신은 1000회와 250회"
   },
   {
     "id": "inside-observation",
-    "title": "4. 점 하나에도 진행과 평가와 실행 정체를 붙입니다"
+    "title": "4. 점 하나에도 진행, 평가, 실행의 정체를 붙인다"
   },
   {
     "id": "why-axes",
-    "title": "5. 같은 갱신 번호와 같은 진행률도 같은 자원량은 아닙니다"
+    "title": "5. 갱신 번호나 진행률이 같아도 자원량은 다르다"
   },
   {
     "id": "curve-terms",
-    "title": "6. 값과 갱신 수와 처리량을 구별해 부릅니다"
+    "title": "6. 값, 갱신 수, 처리량은 따로 부른다"
   },
   {
     "id": "progress-coordinate",
-    "title": "7. 모델 진척과 소비량과 시간의 세 좌표를 남깁니다"
+    "title": "7. 모델 진척, 소비량, 시간의 세 좌표"
   },
   {
     "id": "comparison-boundary",
-    "title": "8. 가장 가까운 점을 골라도 허용폭 검사는 남습니다"
+    "title": "8. 가장 가까운 점을 골라도 허용폭은 따져야 한다"
   },
   {
     "id": "standard-wandb-tracking",
-    "title": "9. 실제 API는 사용할 가로축의 이름을 받습니다"
+    "title": "9. 실제 API는 가로축의 이름을 받는다"
   },
   {
     "id": "logging-receipt",
-    "title": "10. 가로축 설정과 실제 평가의 근거를 함께 보관합니다"
+    "title": "10. 가로축 설정과 평가의 근거를 함께 남긴다"
   },
   {
     "id": "boundary",
-    "title": "11. 과거 상태에서 다시 시작한 실행은 새 경로로 남깁니다"
+    "title": "11. 과거 상태에서 다시 시작했다면 새 경로로 남긴다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 곡선의 같은 위치가 같은 의미인지 확인했나요"
+    "title": "12. 곡선의 같은 위치가 같은 뜻인지 확인했을까"
   }
 ],
     component: () => import("@/pages/articles/ai/learning-curve-tracking"),
@@ -2851,7 +2851,7 @@ export const practicalArticles: Article[] = [
     subcategory: "ai-practical-llm",
     sections: [
       { id: "overview", title: "1. 품번이 세 가지로 적혀 있어서 표를 합칠 수 없다" },
-      { id: "sources", title: "2. 표를 올리기 전에 원천마다 적어 둘 여덟 가지" },
+      { id: "origins", title: "2. 표를 올리기 전에 원천마다 적어 둘 여덟 가지" },
       { id: "pipeline", title: "3. 표 세 장이 객체가 되기까지, 먼저 그림으로" },
       { id: "normalize", title: "4. 정규화부터: 결정적 규칙으로 풀리는 만큼 먼저 푼다" },
       { id: "blocking", title: "5. 차단: 모든 쌍을 비교할 수는 없다" },
@@ -2863,7 +2863,7 @@ export const practicalArticles: Article[] = [
       { id: "incremental", title: "11. 증분 갱신과 지연: 이 화면의 데이터는 언제 것인가" },
       { id: "wrong", title: "12. 원천이 틀렸을 때 고치는 네 가지 길" },
       { id: "sources-check", title: "13. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "14. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "14. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/source-tables-to-objects-entity-resolution"),
   },
@@ -2882,7 +2882,7 @@ export const practicalArticles: Article[] = [
       { id: "derived", title: "8. 오늘 날짜에 기대는 값은 미리 계산하면 자정에 틀린다" },
       { id: "key-change", title: "9. 번호 체계가 바뀌는 날" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/ontology-identifiers-time-history"),
   },
@@ -2894,14 +2894,14 @@ export const practicalArticles: Article[] = [
       { id: "overview", title: "1. 아침마다 40분, 주문 목록과 발주 목록을 맞추는 일" },
       { id: "decision", title: "2. 결정 한 문장과, 그 결정이 던지는 질문 다섯" },
       { id: "model", title: "3. 개체 여섯과 관계 여덟" },
-      { id: "sources", title: "4. 원천 표 세 장, 그리고 맞지 않는 키 셋" },
+      { id: "source-tables", title: "4. 원천 표 세 장, 그리고 맞지 않는 키 셋" },
       { id: "hand", title: "5. 손으로 따라가 보기: 15일 지연, 140,000원" },
       { id: "actions", title: "6. 행위 둘: 읽는 데서 쓰는 데로" },
       { id: "notations", title: "7. 같은 모델을 세 가지로 적으면: 돌려 본 결과" },
       { id: "change", title: "8. 스키마를 한 번 바꾸면 무엇이 깨질까" },
       { id: "left-out", title: "9. 이 예제가 일부러 뺀 것, 그리고 다음에 읽을 글" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/late-order-ontology-walkthrough"),
   },
@@ -2919,7 +2919,7 @@ export const practicalArticles: Article[] = [
       { id: "compare", title: "7. 네 가지를 나란히 놓으면, 그리고 한 회사에서 함께 쓰는 모습" },
       { id: "lock-in", title: "8. 종속과 낡음: 쓰는 쪽에서 나온 경고" },
       { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/ontology-four-traditions"),
   },
@@ -2937,7 +2937,7 @@ export const practicalArticles: Article[] = [
       { id: "naming", title: "7. 상속은 아끼고 이름은 업무 말로" },
       { id: "drill", title: "8. 만들지 않은 사람과 에이전트에게 같은 질문을 시켜 본다" },
       { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/ontology-design-from-decisions"),
   },
@@ -2956,7 +2956,7 @@ export const practicalArticles: Article[] = [
       { id: "approval", title: "8. 제안하고, 승인하고, 실행한다" },
       { id: "reconcile", title: "9. 대사 작업과 되돌리기" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/ontology-actions-writeback-permissions"),
   },
@@ -2975,7 +2975,7 @@ export const practicalArticles: Article[] = [
       { id: "numbers", title: "8. 구조를 주면 정확도가 오르나: 공개된 숫자와 그 거리" },
       { id: "eval", title: "9. 평가 묶음으로 닫는다: 맞게 푸는 것과 거절하는 것" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/ontology-as-agent-tools"),
   },
@@ -3074,7 +3074,7 @@ export const practicalArticles: Article[] = [
       { id: "judge", title: "8. 213개 질의로 읽을 수 있는 차이" },
       { id: "index", title: "9. 모델을 바꾸면 색인을 통째로 새로 만든다" },
       { id: "sources", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/embedding-finetuning-walkthrough"),
   },
@@ -3131,7 +3131,7 @@ export const practicalArticles: Article[] = [
       { id: "failure-attribution", title: "첫 실패 단계 찾기" },
       { id: "ablation-oracle", title: "Ablation과 oracle 비교" },
       {
-        id: "sources",
+        id: "official-basis",
         title: "근거 문서",
         subsections: [
           { id: "paper-ragas", title: "RAGAS" },

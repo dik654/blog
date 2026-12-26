@@ -34,22 +34,22 @@ const SCENES = [
   {
     label: "시작 r=0",
     summary: "cos 0 = 1 → a=1 → η=.1",
-    note: "각도 0이면 점은 오른쪽 끝입니다. cos=1, a=1, η=.001+.099×1=.1로 peak LR입니다.",
+    note: "각도 0이면 점은 오른쪽 끝이다. cos=1, a=1, η=.001+.099×1=.1로 peak LR다.",
   },
   {
     label: "예시 r=.25 (가정)",
     summary: "a≈.854 → η≈.0855",
-    note: "본문 밖 예시입니다. 진행률은 .25지만 a는 1에서 약 .146만 줄었습니다. η≈.001+.099×.854≈.0855.",
+    note: "본문 밖 예시다. 진행률은 .25지만 a는 1에서 약 .146만 줄었다. η≈.001+.099×.854≈.0855.",
   },
   {
     label: "중간 r=.5",
     summary: "cos(π/2) = 0 → a=.5 → η=.0505",
-    note: "점이 꼭대기면 cos=0, a=.5, η=.001+.099×.5=.0505로 본문의 중간값입니다.",
+    note: "점이 꼭대기면 cos=0, a=.5, η=.001+.099×.5=.0505로 본문의 중간값이다.",
   },
   {
     label: "끝 r=1",
     summary: "cos π = −1 → a=0 → η=.001",
-    note: "각도 π에서 cos=−1, a=0이라 η는 minimum LR .001입니다.",
+    note: "각도 π에서는 cos=−1, a=0이라 η는 minimum LR .001이다.",
   },
 ] as const;
 
@@ -77,7 +77,7 @@ export default function CosineMappingViz() {
     <SceneShell
       eyebrow="반 주기 cosine"
       title="반원 위의 각도가 learning rate로 내려오는 길"
-      description="반원 위 점의 각도가 πr입니다. 점을 아래로 내린 가로 위치에 cos, a, η 세 눈금이 겹쳐 있어 한 위치에서 세 값을 읽습니다. ηmax=.1, ηmin=.001은 본문 값입니다."
+      description="반원 위 점의 각도가 πr이다. 점을 아래로 내린 가로 위치에 cos, a, η 세 눈금이 겹쳐 있어 한 위치에서 세 값을 읽는다. ηmax=.1, ηmin=.001은 본문 값이다."
       ariaLabel="cycle progress r을 반원 각도로 바꾸고 cosine 투영을 learning rate 눈금으로 읽는 과정"
       scenes={SCENES}
       render={(active) => {

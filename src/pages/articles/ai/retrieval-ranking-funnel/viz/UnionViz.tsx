@@ -10,9 +10,9 @@ const OVERLAP: readonly string[] = SPARSE.filter((doc) => (DENSE as readonly str
 const UNION = [...new Set<string>([...SPARSE, ...DENSE])].sort();
 
 const SCENES = [
-  { label: "두 목록을 그대로 놓으면", summary: `5 + 5 = ${SPARSE.length + DENSE.length}칸`, note: "희소 검색(BM25 같은 단어 일치)과 밀집 벡터 검색(의미 검색)을 각각 상위 5개까지 실행한 결과입니다." },
-  { label: "같은 문서 찾기", summary: `겹침 ${OVERLAP.length}개`, note: "d1과 d3는 두 목록에 모두 있습니다. 문서 ID를 기준으로 비교하면 이 두 문서가 두 번 세어진 셈입니다." },
-  { label: "중복을 지운 합집합", summary: `10 − ${OVERLAP.length} = ${UNION.length}개`, note: "겹친 문서를 한 번만 세어 후보가 8개가 됩니다. 칸의 나열은 ID 순서일 뿐이고 이 단계에는 아직 순위가 없습니다." },
+  { label: "두 목록을 그대로 놓으면", summary: `5 + 5 = ${SPARSE.length + DENSE.length}칸`, note: "희소 검색(BM25 같은 단어 일치)과 밀집 벡터 검색(의미 검색)을 각각 상위 5개까지 실행한 결과다." },
+  { label: "같은 문서 찾기", summary: `겹침 ${OVERLAP.length}개`, note: "d1과 d3는 두 목록에 모두 있다. 문서 ID로 견주면 이 두 문서가 두 번 세어진 셈이다." },
+  { label: "중복을 지운 합집합", summary: `10 − ${OVERLAP.length} = ${UNION.length}개`, note: "겹친 문서를 한 번만 세면 후보는 8개가 된다. 칸은 ID 순서로 늘어놓았을 뿐이고 이 단계에는 아직 순위가 없다." },
 ] as const;
 
 function Doc({ id, hot, muted = false }: { id: string; hot: boolean; muted?: boolean }) {
@@ -40,8 +40,8 @@ export default function UnionViz() {
   return (
     <SceneShell
       eyebrow="후보 합집합"
-      title="두 검색의 상위 5개를 합치면 후보는 8개입니다"
-      description="칸 하나가 문서 하나이고 두 목록은 예시입니다. 8개는 이 예의 값으로, 겹침 수에 따라 달라지며 10개를 넘지 않습니다."
+      title="두 검색의 상위 5개를 합치면 후보는 8개다"
+      description="칸 하나가 문서 하나이고 두 목록은 예시다. 8개는 이 예의 값이어서 겹치는 수에 따라 달라지며, 10개를 넘지 않는다."
       ariaLabel="sparse top-5와 dense top-5에서 겹치는 문서를 지워 합집합 8개를 만드는 과정"
       scenes={SCENES}
       render={(active) => (

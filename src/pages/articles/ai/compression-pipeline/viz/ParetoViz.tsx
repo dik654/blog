@@ -24,19 +24,19 @@ const SCENES = [
     label: "A와 B 비교",
     summary: "A가 세 축 모두 더 작음 → B 지배됨",
     pair: ["A", "B"] as readonly Id[],
-    note: "quality loss .5 대 .7, p95 8ms 대 9ms, memory 10GB 대 12GB로 A가 세 축 모두에서 B보다 작습니다. 어느 축에서도 B를 고를 이유가 없으니 A가 B를 지배하고 B는 frontier에서 빠집니다.",
+    note: "quality loss .5 대 .7, p95 8ms 대 9ms, memory 10GB 대 12GB로 A가 세 축 모두에서 B보다 작다. 어느 축에서도 B를 고를 이유가 없으니 A가 B를 지배하고 B는 frontier에서 빠진다.",
   },
   {
     label: "A와 C 비교",
     summary: "축마다 승자가 갈림 → 둘 다 남음",
     pair: ["A", "C"] as readonly Id[],
-    note: "C는 quality loss(.3)와 memory(8GB)에서 A보다 작지만 p95는 11ms로 A의 8ms보다 깁니다. A가 이기는 축과 C가 이기는 축이 함께 있으므로 어느 쪽도 다른 쪽을 지배하지 못합니다.",
+    note: "C는 quality loss(.3)와 memory(8GB)에서 A보다 작지만 p95는 11ms로 A의 8ms보다 길다. A가 이기는 축과 C가 이기는 축이 함께 있으니 어느 쪽도 다른 쪽을 지배하지 못한다.",
   },
   {
     label: "남은 frontier",
     summary: "{A, C} · B 제거",
     pair: ["A", "C"] as readonly Id[],
-    note: "지배당하지 않은 A와 C만 frontier에 남습니다. frontier는 하나를 자동으로 고르지 않으며, 둘 중 무엇을 쓸지는 traffic 가치와 운영 복잡도로 마지막에 결정합니다.",
+    note: "지배당하지 않은 A와 C만 frontier에 남는다. Frontier가 하나를 알아서 고르지는 않으므로, 둘 중 무엇을 쓸지는 traffic의 가치와 운영 복잡도로 마지막에 정한다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function ParetoViz() {
   return (
     <PipelineSceneShell
       eyebrow="Pareto frontier · 설명용 세 후보"
-      title="모든 축에서 지는 후보만 지우고, 축마다 승자가 갈리면 둘 다 남깁니다"
-      description="세 줄은 각각 작을수록 좋은 축이고, 점은 후보의 측정값입니다. A·B·C는 앞 표의 양자화·가지치기 후보와 다른 별도 예시이며, 셋 모두 hard guardrail을 통과했다고 가정합니다."
+      title="모든 축에서 지는 후보만 지우고, 축마다 승자가 갈리면 둘 다 남긴다"
+      description="세 줄은 각각 작을수록 좋은 축이고 점은 후보의 측정값이다. A·B·C는 앞 표의 양자화·가지치기 후보와 다른 별도 예시이며, 셋 모두 hard guardrail을 통과했다고 가정한다."
       ariaLabel="후보 A, B, C를 quality loss, p95, memory 세 축에서 비교해 B를 제거하고 A와 C를 frontier로 남김"
       scenes={SCENES}
       render={(active) => {

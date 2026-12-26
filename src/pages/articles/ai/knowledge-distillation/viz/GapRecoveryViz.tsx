@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
       { label: "큰 net", value: 67, color: "#16a34a" },
     ],
     share: null,
-    note: "정규화 없는 작은 net은 146개, dropout을 쓴 큰 net은 67개를 틀렸습니다. 같은 작은 net에 T=20 soft target을 맞추게 해 학습한 student는 74개입니다. 오른쪽으로 갈수록 오류가 적습니다.",
+    note: "정규화 없는 작은 net은 146개, dropout을 쓴 큰 net은 67개를 틀렸다. 같은 작은 net에 T=20 soft target을 맞추게 해 학습한 student는 74개다. 오른쪽으로 갈수록 오류가 적다.",
   },
   {
     label: "MNIST · 좁힌 몫",
@@ -43,8 +43,8 @@ const SCENES: readonly Scene[] = [
       { label: "Student", value: 74, color: "#2563eb" },
       { label: "큰 net", value: 67, color: "#16a34a" },
     ],
-    share: "146 − 67 = 79개 차이 중 146 − 74 = 72개를 줄였습니다.",
-    note: "두 net의 차이 79개를 하나의 띠로 두면 student는 그중 72개를 줄였습니다. 논문 수치로 계산한 비율이며, 큰 net과의 남은 차이는 7개입니다.",
+    share: "146 − 67 = 79개 차이 가운데 146 − 74 = 72개를 줄였다.",
+    note: "두 net의 차이 79개를 띠 하나로 놓으면 student는 그중 72개를 줄였다. 논문 수치로 계산한 비율이며, 큰 net과는 아직 7개 차이가 남는다.",
   },
   {
     label: "음성 · frame accuracy",
@@ -57,8 +57,8 @@ const SCENES: readonly Scene[] = [
       { label: "Student", value: 60.8, color: "#2563eb" },
       { label: "Ensemble 10개", value: 61.1, color: "#16a34a" },
     ],
-    share: "61.1 − 58.9 = 2.2%p 중 60.8 − 58.9 = 1.9%p를 가져왔습니다.",
-    note: "Model 10개 ensemble이 만든 개선 2.2%p 가운데 단일 student가 1.9%p를 가져왔습니다. 본문이 말한 ‘80% 이상’이 이 비율입니다.",
+    share: "61.1 − 58.9 = 2.2%p 가운데 60.8 − 58.9 = 1.9%p를 가져왔다.",
+    note: "Model 10개 ensemble이 만든 개선 2.2%p 가운데 단일 student가 1.9%p를 가져왔다. 본문의 ‘80% 이상’이 이 비율이다.",
   },
   {
     label: "음성 · WER",
@@ -70,8 +70,8 @@ const SCENES: readonly Scene[] = [
       { label: "Baseline", value: 10.9, color: "#64748b" },
       { label: "Student = Ensemble", value: 10.7, color: "#2563eb" },
     ],
-    share: "10.9 − 10.7 = 0.2%p를 student도 똑같이 줄였습니다.",
-    note: "단어 오류율(WER)은 낮을수록 좋습니다. Ensemble과 student가 모두 10.7%여서 이 지표에서는 개선분 전체를 가져왔습니다. 차이 자체가 0.2%p로 작다는 점도 함께 봅니다.",
+    share: "10.9 − 10.7 = 0.2%p는 student도 똑같이 줄였다.",
+    note: "단어 오류율(WER)은 낮을수록 좋다. Ensemble과 student가 모두 10.7%라서 이 지표에서는 개선분 전체를 가져왔다. 다만 차이 자체가 0.2%p로 작다는 점도 함께 봐야 한다.",
   },
 ];
 
@@ -85,8 +85,8 @@ export default function GapRecoveryViz() {
   return (
     <KdSceneShell
       eyebrow="개선분 회수"
-      title="Student가 큰 model과의 차이를 얼마나 따라갔는지 띠 위에서 셉니다"
-      description="왼쪽 끝은 teacher 없이 학습한 작은 model, 오른쪽 끝은 비교 대상인 큰 net 또는 ensemble입니다. 각 장면의 띠는 그 두 값 사이만 펼친 것이라 장면마다 축척이 다릅니다. 수치는 Hinton et al.(2015)의 실험입니다."
+      title="Student가 큰 model과의 차이를 얼마나 따라갔는지 띠 위에서 센다"
+      description="왼쪽 끝은 teacher 없이 학습한 작은 model이고 오른쪽 끝은 비교 대상인 큰 net 또는 ensemble이다. 장면마다 띠가 두 값 사이만 펼친 것이라 축척은 장면마다 다르다. 수치는 Hinton et al.(2015)의 실험 값이다."
       ariaLabel="MNIST와 음성 인식 실험에서 student가 teacher와의 차이를 좁힌 비율"
       scenes={SCENES}
       render={(active) => {
@@ -118,7 +118,7 @@ export default function GapRecoveryViz() {
               })}
             </svg>
             <p className="mt-2 min-h-[2.5rem] text-center text-xs leading-5 text-muted-foreground">
-              {scene.share ?? "아직 비율은 세지 않습니다. 다음 장면에서 두 끝 사이의 차이를 하나의 띠로 둡니다."}
+              {scene.share ?? "아직 비율은 세지 않는다. 다음 장면에서 두 끝 사이의 차이를 띠 하나로 놓는다."}
             </p>
           </div>
         );

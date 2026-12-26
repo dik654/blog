@@ -20,18 +20,18 @@ const OUTCOMES = [
 ] as const;
 
 const SCENES = [
-  { label: "train 두 결과", summary: "0 또는 8/3", note: "mask가 꺼지면 0, 켜지면 2/.75=8/3입니다. 막대 높이가 각 결과가 나올 확률입니다." },
-  { label: "평균 2", summary: ".25×0 + .75×8/3 = 2", note: "확률을 무게로 두면 균형점이 2입니다. 그러나 2라는 값은 어느 한 train forward에서도 나오지 않습니다." },
-  { label: "분산 4/3", summary: "1 + 1/3 = 4/3", note: "평균 2에서 각 결과까지 거리를 제곱해 확률로 가중합합니다. 0 쪽은 (−2)²×.25=1, 8/3 쪽은 (2/3)²×.75=1/3이고, 합 4/3은 식 (p/q)h²=(.25/.75)×4와 같습니다." },
-  { label: "eval", summary: "mask 없음 → 2", note: "일반 eval은 mask 없이 모든 경로를 그대로 쓰므로 이 coordinate의 output은 매번 2입니다. 0과 8/3 사이를 오가는 퍼짐은 train의 mask에서 생깁니다." },
+  { label: "train 두 결과", summary: "0 또는 8/3", note: "mask가 꺼지면 0, 켜지면 2/.75=8/3이다. 막대 높이는 각 결과가 나올 확률이다." },
+  { label: "평균 2", summary: ".25×0 + .75×8/3 = 2", note: "확률을 무게로 두면 균형점은 2다. 그러나 2라는 값은 어느 train forward에서도 나오지 않는다." },
+  { label: "분산 4/3", summary: "1 + 1/3 = 4/3", note: "평균 2에서 각 결과까지의 거리를 제곱해 확률로 가중합한다. 0 쪽은 (−2)²×.25=1, 8/3 쪽은 (2/3)²×.75=1/3이고, 합 4/3은 식 (p/q)h²=(.25/.75)×4와 같다." },
+  { label: "eval", summary: "mask 없음 → 2", note: "일반 eval은 mask 없이 모든 경로를 그대로 쓰므로 이 coordinate의 output은 매번 2다. 0과 8/3 사이를 오가는 퍼짐은 train의 mask에서 생긴다." },
 ] as const;
 
 export default function DropoutSpreadViz() {
   return (
     <SceneShell
       eyebrow="h=2 · p=.25 · q=.75"
-      title="평균은 2에 맞지만 한 번의 output은 0이나 8/3으로 흩어집니다"
-      description="가로축은 dropout 뒤 값 h̃, 막대 높이는 그 값이 나올 확률입니다. 분산은 값이 평균에서 얼마나 흩어지는지를 거리 제곱의 확률 가중합으로 잰 양입니다."
+      title="평균은 2에 맞지만 한 번의 output은 0이나 8/3으로 흩어진다"
+      description="가로축은 dropout 뒤의 값 h̃, 막대 높이는 그 값이 나올 확률이다. 분산은 값이 평균에서 얼마나 흩어지는지를 거리 제곱의 확률 가중합으로 잰 양이다."
       ariaLabel="dropout 뒤 두 결과 0과 8/3의 확률, 평균 2, 분산 4/3, eval output 2"
       scenes={SCENES}
       render={(active) => {

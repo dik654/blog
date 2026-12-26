@@ -17,17 +17,17 @@ const SCENES = [
   {
     label: "16-bit base일 때",
     summary: "base 50 + activation 50 = 100",
-    note: "Peak를 100으로 두고, 글의 조건대로 activation이 절반인 50, 나머지 절반을 base 저장으로 둡니다(가정). Metadata·adapter state·workspace는 단순화를 위해 0으로 둡니다.",
+    note: "Peak를 100으로 두고, 글의 조건대로 activation이 절반인 50, 나머지 절반을 base 저장으로 둔다(가정). Metadata·adapter state·workspace는 계산을 단순하게 하려고 0으로 둔다.",
   },
   {
     label: "Base만 4-bit로",
     summary: "12.5 + 50 = 62.5",
-    note: "Scalar당 bit가 16에서 4로 줄면 base 저장 항은 50 × 4/16 = 12.5가 됩니다. Activation은 base bit와 무관하게 50 그대로 남습니다.",
+    note: "Scalar당 bit가 16에서 4로 줄면 base 저장 항은 50 × 4/16 = 12.5가 된다. Activation은 base bit와 상관없이 50 그대로다.",
   },
   {
     label: "4배가 아니라 1.6배",
     summary: "기대 25 · 실제 62.5",
-    note: "전체가 4배 줄기를 기대하면 25지만 실제 합은 62.5이고, 100 ÷ 62.5 = 1.6배 감소입니다. 줄어든 것은 base 항뿐이므로 먼저 장부에서 가장 큰 항을 확인해야 합니다.",
+    note: "전체가 4배 줄면 25여야 하지만 실제 합은 62.5이고, 100 ÷ 62.5 = 1.6배 감소에 그친다. 줄어든 것은 base 항뿐이므로 장부에서 가장 큰 항부터 확인해야 한다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function QloraPeakShareViz() {
   return (
     <SceneShell
       eyebrow="Peak memory 장부"
-      title="Base를 4배 줄여도 peak는 4배 줄지 않습니다"
-      description="막대 길이는 peak를 100으로 둔 상대값입니다. 회색은 base 저장, 주황은 activation입니다. activation이 peak의 절반이라는 글의 조건 외의 배분은 가정입니다."
+      title="Base를 4배 줄여도 peak는 4배 줄지 않는다"
+      description="막대 길이는 peak를 100으로 둔 상대값이며 회색은 base 저장, 주황은 activation이다. Activation이 peak의 절반이라는 글의 조건 말고 나머지 배분은 가정이다."
       ariaLabel="16비트 base와 4비트 base에서 base 저장과 activation이 만드는 peak memory 비교"
       scenes={SCENES}
       render={(active) => (

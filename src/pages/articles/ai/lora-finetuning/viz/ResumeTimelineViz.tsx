@@ -16,7 +16,7 @@ const SCENES = [
   {
     label: "1,800번째 갱신 직후 종료",
     summary: "step 1,800 · cursor 57,600 · lr 1.200e-05",
-    note: "2,000번째 갱신을 목표로 하던 학습이 1,800번째 갱신 직후 멈췄습니다(가정). 이 순간 weight가 배운 지점, global step, 다음에 읽을 data 위치가 모두 1,800번째 갱신에 맞춰져 있습니다.",
+    note: "2,000번째 갱신을 목표로 하던 학습이 1,800번째 갱신 직후에 멈췄다(가정). 이 순간 weight가 배운 지점, global step, 다음에 읽을 data 위치는 모두 1,800번째 갱신에 맞춰져 있다.",
     weight: 1800,
     step: 1800,
     cursor: 57600,
@@ -27,7 +27,7 @@ const SCENES = [
   {
     label: "전체 상태로 재개",
     summary: "step 1,801 · cursor 57,632 · lr 1.199e-05",
-    note: "Optimizer·scheduler·RNG·data position까지 읽으면 세 막대가 같은 자리에서 함께 한 칸 나아갑니다. cursor는 한 번의 갱신에 32씩 늘고(57,632 − 57,600), learning rate도 직전 값에서 이어집니다. 목표까지 199번이 남습니다.",
+    note: "Optimizer·scheduler·RNG·data position까지 읽으면 세 막대가 같은 자리에서 함께 한 칸 나아간다. cursor는 갱신 한 번에 32씩 늘고(57,632 − 57,600) learning rate도 직전 값에서 이어지며, 목표까지는 199번이 남는다.",
     weight: 1801,
     step: 1801,
     cursor: 57632,
@@ -38,7 +38,7 @@ const SCENES = [
   {
     label: "weight만 읽고 재개",
     summary: "step 1 · cursor 32 · lr 2.000e-04",
-    note: "Weight는 1,800번째 갱신까지 배운 값에서 한 번 더 갱신됐는데 step은 1로 돌아갔고, data 위치도 0부터 다시 읽기 시작해 첫 갱신 뒤 32에 있습니다. learning rate는 처음 값으로 돌아갔고, 이미 본 57,600개 위치(빨간 구간)를 다시 읽습니다. 파일은 복구됐지만 진행 상태는 복구되지 않았습니다.",
+    note: "Weight는 1,800번째 갱신까지 배운 값에서 한 번 더 갱신됐는데 step은 1로 돌아갔고, data 위치도 0부터 다시 읽어 첫 갱신 뒤에 32에 있다. learning rate는 처음 값이 됐고 이미 본 57,600개 위치(빨간 구간)를 다시 읽는다. 파일은 살아났지만 진행 상태는 돌아오지 않았다.",
     weight: 1801,
     step: 1,
     cursor: 32,
@@ -88,8 +88,8 @@ export default function ResumeTimelineViz() {
   return (
     <SceneShell
       eyebrow="재개 전후 판독"
-      title="재개한 뒤 세 진행 좌표가 같은 자리에서 이어지는지 봅니다"
-      description="막대의 오른쪽 끝은 목표인 2,000번째 갱신이고, 세로선은 종료 지점인 1,800번째 갱신입니다. step·learning rate·cursor 값은 본문의 예시 출력이며, cursor 막대 끝 64,000은 갱신마다 32씩 읽는 속도가 이어진다는 가정으로 계산했습니다."
+      title="재개한 뒤 세 진행 좌표가 같은 자리에서 이어지는지 본다"
+      description="막대의 오른쪽 끝은 목표인 2,000번째 갱신, 세로선은 종료 지점인 1,800번째 갱신이다. step·learning rate·cursor 값은 본문의 예시 출력이고, cursor 막대의 끝 64,000은 갱신마다 32씩 읽는 속도가 이어진다고 가정해 계산했다."
       ariaLabel="1,800번째 갱신에서 멈춘 학습을 전체 상태로 재개할 때와 weight만 읽고 재개할 때의 진행 좌표 비교"
       scenes={SCENES}
       render={(active) => {

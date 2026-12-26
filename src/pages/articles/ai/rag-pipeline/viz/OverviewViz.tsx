@@ -11,7 +11,7 @@ export default function OverviewViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-3 sm:px-5">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Answer-to-source trace</p>
-        <p className="mt-1 font-semibold">답변 한 줄에서 검색 전 source revision까지 거슬러 올라갑니다</p>
+        <p className="mt-1 font-semibold">답 한 줄에서 검색 전의 source revision까지 거슬러 올라가기</p>
       </figcaption>
       <div className="divide-y divide-border">
         {rows.map(([stage, receipt, check], index) => (

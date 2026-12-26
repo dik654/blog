@@ -207,20 +207,20 @@ function Matrix({
 
 export function PruningMaskViz() {
   const labels = [
-    "Dense weight의 자리를 봅니다",
-    "Mask가 연결의 생존을 표시합니다",
-    "제거 단위를 runtime 계약으로 넘깁니다",
+    "Dense weight의 자리부터 본다",
+    "Mask가 살릴 연결을 표시한다",
+    "제거 단위를 runtime 계약으로 넘긴다",
   ] as const;
   const notes = [
-    "숫자 0은 값일 뿐 아직 제거 계약이 아닙니다.",
-    "Mask의 1은 남은 연결, 0은 제거한 연결입니다. 분모가 정해져야 sparsity가 의미를 가집니다.",
-    "Weight·group·channel 중 어떤 단위를 지웠는지에 따라 저장 형식과 실행 kernel이 달라집니다.",
+    "숫자 0은 값일 뿐, 아직 지우겠다는 계약은 아니다.",
+    "Mask의 1은 남은 연결, 0은 지운 연결이다. 분모를 정해야 sparsity에 뜻이 생긴다.",
+    "Weight, group, channel 가운데 무엇을 지웠는지에 따라 저장 형식과 실행 kernel이 달라진다.",
   ] as const;
   return (
     <Scene
       id="pruning-mask-viz"
       title="값에서 제거 단위까지"
-      description="Weight matrix 위에 mask를 올리고 runtime이 소비할 제거 단위로 넘기는 과정을 봅니다."
+      description="Weight matrix 위에 mask를 올려 runtime이 받아 쓸 제거 단위로 넘기는 과정이다."
       labels={labels}
       notes={notes}
       controlLabels={["Dense weight", "Mask", "실행 단위"]}

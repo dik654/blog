@@ -25,11 +25,11 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "가중치", summary: "2.07GB", note: "40억 매개변수를 4비트로 올리면 가장 큰 덩어리가 2.07GB입니다. 24GB 카드의 10분의 1이 못 됩니다.", parts: 1 },
-  { label: "어댑터", summary: "+0.53GB", note: "LoRA 33,030,144개에 값, 기울기, Adam 상태 둘을 붙여도 0.53GB입니다. 랭크를 줄여도 여기서는 거의 못 덜어 냅니다.", parts: 2 },
-  { label: "층 입력", summary: "+1.03GB", note: "체크포인팅이 켜져 있으면 층마다 입력만 남겨 1.03GB입니다. 이 덩어리는 길이와 배치에 비례합니다.", parts: 3 },
-  { label: "로짓", summary: "합 5.3GB", note: "어휘가 15만이라 마지막 출력이 1.68GB로 가중치 다음입니다. 길이와 배치에 비례하는 두 덩어리가 나머지를 정합니다.", parts: 4 },
-  { label: "32비트 로짓", summary: "약 8.7GB", note: "로짓을 32비트로 올리면 3.36GB가 더 붙어 약 8.7GB가 됩니다. 계산 작업 공간은 따로 더해지니 한 스텝을 돌려 최대 사용량을 재야 합니다.", parts: 4, extra: true },
+  { label: "가중치", summary: "2.07GB", note: "40억 매개변수를 4비트로 올리면 가장 큰 덩어리가 2.07GB다. 24GB 카드의 10분의 1이 못 된다.", parts: 1 },
+  { label: "어댑터", summary: "+0.53GB", note: "LoRA 33,030,144개에 값, 기울기, Adam 상태 둘을 붙여도 0.53GB다. 랭크를 줄여도 여기서는 거의 못 덜어 낸다.", parts: 2 },
+  { label: "층 입력", summary: "+1.03GB", note: "체크포인팅이 켜져 있으면 층마다 입력만 남겨 1.03GB다. 이 덩어리는 길이와 배치에 비례한다.", parts: 3 },
+  { label: "로짓", summary: "합 5.3GB", note: "어휘가 15만이라 마지막 출력이 1.68GB로 가중치 다음이다. 길이와 배치에 비례하는 두 덩어리가 나머지를 정한다.", parts: 4 },
+  { label: "32비트 로짓", summary: "약 8.7GB", note: "로짓을 32비트로 올리면 3.36GB가 더 붙어 약 8.7GB가 된다. 계산 작업 공간은 따로 더해지니 한 스텝을 돌려 최대 사용량을 재야 한다.", parts: 4, extra: true },
 ];
 
 export default function MemoryBarsViz() {
@@ -37,7 +37,7 @@ export default function MemoryBarsViz() {
     <SceneShell
       eyebrow="메모리 덩어리"
       title="24GB 안에서 네 덩어리가 차지하는 몫"
-      description="가로는 GB(0~24), 한 줄이 카드 한 장입니다. 구조와 길이는 가정이고 실제 사용량이 아니라 견적입니다."
+      description="가로는 GB(0~24), 한 줄이 카드 한 장이다. 구조와 길이는 가정이고 실제 사용량이 아니라 견적이다."
       note="가정한 구조의 자리수 견적이며 측정값이 아닙니다."
       ariaLabel="메모리 덩어리 장면 선택"
       scenes={SCENES}

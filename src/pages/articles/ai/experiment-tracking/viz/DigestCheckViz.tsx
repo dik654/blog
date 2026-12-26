@@ -11,18 +11,18 @@ const OLD_DIGEST = "3a865fbc…";
 const NEW_DIGEST = "79cd929e…";
 
 const SCENES = [
-  { label: "A2가 P2를 기록합니다", summary: "9바이트 · digest 3a865fbc…", note: "A2가 만든 예측 P2의 위치·크기·평균과 함께 내용 digest를 기록합니다. 지금은 파일과 기록이 같습니다.", bytes: OLD, recorded: OLD_DIGEST, current: OLD_DIGEST },
-  { label: "다음 날 같은 경로를 덮어씁니다", summary: "위치·크기·평균은 그대로", note: "같은 경로에 [0.1,0.9]가 쓰였다고 둡니다(가정). 두 글자만 바뀌어 크기는 여전히 9바이트, 평균도 0.50입니다. 이 세 칸만 보면 바뀐 줄 모릅니다.", bytes: NEW, recorded: OLD_DIGEST, current: OLD_DIGEST },
-  { label: "R2가 읽을 때 digest를 비교합니다", summary: "3a865fbc… ≠ 79cd929e…", note: "보고서 R2가 P2를 읽어 실제 bytes의 SHA-256을 다시 계산하면 79cd929e…가 나옵니다. 기록된 3a865fbc…와 달라 같은 경로가 새 내용으로 바뀐 것을 찾습니다.", bytes: NEW, recorded: OLD_DIGEST, current: NEW_DIGEST },
-  { label: "기록까지 함께 바뀌면", summary: "일치해도 진위는 모름", note: "파일과 기록을 함께 악의적으로 바꾸면 두 digest가 다시 일치합니다. digest 비교는 기준 기록 자체를 믿을 수 있을 때만 근거가 됩니다.", bytes: NEW, recorded: NEW_DIGEST, current: NEW_DIGEST },
+  { label: "A2가 P2를 기록한다", summary: "9바이트 · digest 3a865fbc…", note: "A2가 만든 예측 P2의 위치·크기·평균과 함께 내용 digest를 기록한다. 지금은 파일과 기록이 같다.", bytes: OLD, recorded: OLD_DIGEST, current: OLD_DIGEST },
+  { label: "다음 날 같은 경로를 덮어쓴다", summary: "위치·크기·평균은 그대로", note: "같은 경로에 [0.1,0.9]가 쓰였다고 하자(가정). 두 글자만 바뀌었을 뿐 크기는 여전히 9바이트, 평균도 0.50이어서 이 세 칸만 보면 바뀐 줄 모른다.", bytes: NEW, recorded: OLD_DIGEST, current: OLD_DIGEST },
+  { label: "R2가 읽을 때 digest를 비교한다", summary: "3a865fbc… ≠ 79cd929e…", note: "보고서 R2가 P2를 읽어 실제 bytes의 SHA-256을 다시 계산하면 79cd929e…가 나온다. 기록해 둔 3a865fbc…와 다르니 같은 경로가 새 내용으로 바뀌었음을 알게 된다.", bytes: NEW, recorded: OLD_DIGEST, current: NEW_DIGEST },
+  { label: "기록까지 함께 바뀌면", summary: "일치해도 진위는 모름", note: "파일과 기록을 함께 악의적으로 바꾸면 두 digest는 다시 일치한다. digest 비교는 기준 기록 자체를 믿을 수 있을 때에만 근거가 된다.", bytes: NEW, recorded: NEW_DIGEST, current: NEW_DIGEST },
 ] as const;
 
 export default function DigestCheckViz() {
   return (
     <SceneShell
       eyebrow="같은 경로, 다른 내용"
-      title="위치·크기·평균이 같아도 digest는 바뀐 9바이트를 찾습니다"
-      description="칸 하나가 1바이트입니다. 표의 왼쪽은 A2가 남긴 기록, 오른쪽은 지금 그 경로에서 읽은 파일입니다. digest는 bytes에 hash를 적용한 내용 식별값입니다."
+      title="위치·크기·평균이 같아도 digest는 바뀐 9바이트를 찾아낸다"
+      description="칸 하나가 1바이트다. 표의 왼쪽은 A2가 남긴 기록이고 오른쪽은 지금 그 경로에서 읽은 파일이다. digest는 bytes에 hash를 적용해 얻는 내용 식별값이다."
       ariaLabel="예측 파일 P2의 9바이트가 덮어써졌을 때 위치·크기·평균과 SHA-256 digest 비교"
       scenes={SCENES}
       render={(active) => {

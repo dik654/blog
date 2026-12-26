@@ -10,7 +10,7 @@ export default function OverviewViz() {
     <figure data-viz="feature-point-in-time-contract" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Point-in-time feature row</p>
-        <p className="mt-2 text-lg font-semibold">한 줄의 prediction input에는 cutoff 이전의 사실만 남습니다</p>
+        <p className="mt-2 text-lg font-semibold">prediction input 한 줄에는 cutoff 이전의 사실만 남는다</p>
       </figcaption>
 
       <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -48,7 +48,7 @@ export default function OverviewViz() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">source · unit · fallback · freshness · version을 row와 함께 추적합니다.</p>
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">source · unit · fallback · freshness · version은 row와 함께 추적한다.</p>
         </div>
       </div>
     </figure>

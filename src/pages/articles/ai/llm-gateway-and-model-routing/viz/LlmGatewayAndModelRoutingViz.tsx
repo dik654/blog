@@ -18,10 +18,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "요청이 도착하면 cascade의 첫 단계인 저비용·저지연 model부터 호출합니다. 아직 다른 단계는 시도하지 않았습니다.",
-  "저비용 model의 응답 확신도 0.42가 threshold 0.70보다 낮아 그 응답을 채택하지 않고, cascade의 다음 단계인 상위 model로 넘어갑니다. 이 전환은 확신도라는 품질 신호에 반응한 것입니다.",
-  "상위 model 호출이 timeout으로 실패했습니다. 이번에는 확신도가 아니라 실행 자체의 실패이므로 cascade를 벗어나 provider fallback으로 전환합니다.",
-  "Fallback provider가 같은 요청을 처리해 응답을 돌려줍니다. 저비용 model → 상위 model → fallback provider까지 총 세 번의 시도 끝에 결과가 확정됩니다.",
+  "요청이 도착하면 cascade의 첫 단계인 저비용·저지연 model부터 부른다. 다른 단계는 아직 시도하지 않았다.",
+  "저비용 model의 응답 확신도 0.42가 threshold 0.70보다 낮아 그 응답은 버리고 cascade의 다음 단계인 상위 model로 넘어간다. 확신도라는 품질 신호에 반응한 전환이다.",
+  "상위 model 호출이 timeout으로 실패했다. 이번에는 확신도가 아니라 실행 자체의 실패라서 cascade를 벗어나 provider fallback으로 바꾼다.",
+  "Fallback provider가 같은 요청을 처리해 응답을 돌려준다. 저비용 model → 상위 model → fallback provider까지 세 번 시도한 끝에 결과가 정해진다.",
 ] as const;
 
 type StageState = "active" | "escalated" | "failed" | "success" | "pending";
@@ -103,9 +103,9 @@ export default function LlmGatewayAndModelRoutingViz() {
   return (
     <VizFrame
       eyebrow="Cascade escalation · provider fallback"
-      title="Cascade는 확신도에, fallback은 실행 실패에 반응해 다음 model로 넘어갑니다"
-      description="같은 3단계(저비용 model·상위 model·fallback provider)가 각 장면에서 대기 → 호출 중 → escalate/실패/응답 채택 상태로 바뀝니다."
-      note="Threshold·timeout 같은 조건은 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이 아닙니다."
+      title="Cascade는 확신도에, fallback은 실행 실패에 반응해 다음 model로 넘어간다"
+      description="같은 3단계(저비용 model·상위 model·fallback provider)가 장면마다 대기 → 호출 중 → escalate/실패/응답 채택으로 상태를 바꾼다."
+      note="Threshold·timeout 같은 조건은 절차를 보이기 위한 예시이며 특정 배포의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

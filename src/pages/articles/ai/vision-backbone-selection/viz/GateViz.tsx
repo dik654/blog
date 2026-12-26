@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: DecisionGate.tsx — 판단 순서와 뒤집었을 때의 함정 */
 const SCENES = ["과제 적기", "계열 좁히기", "같은 조건 실측", "비용 더해 결정"] as const;
 const NOTES = [
-  "상품 사진을 넣어 같은 상품 ID의 순위를 받는다고 적습니다. 문장과 마스크 요구는 없습니다.",
-  "자기지도와 이미지·텍스트 정렬 인코더만 남기고, 출력 계약이 다른 분할 시스템은 분리합니다.",
-  "전처리·풀링·정규화를 맞춘 뒤 recall, 변형 민감도, 지연과 메모리를 잽니다.",
-  "재색인과 임계값 조정 비용까지 더해 결정하고, 결과를 뒤집을 조건도 함께 기록합니다.",
+  "상품 사진을 넣으면 같은 상품 ID의 순위를 받는다고 적는다. 문장과 마스크 요구는 없다.",
+  "자기지도와 이미지·텍스트 정렬 인코더만 남기고, 출력 계약이 다른 분할 시스템은 따로 뺀다.",
+  "전처리·풀링·정규화를 맞춘 뒤 recall, 변형 민감도, 지연, 메모리를 잰다.",
+  "재색인과 임계값 조정 비용까지 더해 결정하고, 결과를 뒤집을 조건도 함께 적는다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "요청을 한 문장으로", detail: "상품 사진 → 같은 상품 순위" },
@@ -31,9 +31,9 @@ export default function GateViz() {
   return (
     <VizFrame documentFlow
       eyebrow="판단 순서"
-      title="순서를 뒤집으면 되돌리기 어려워집니다"
-      description="네 단계가 각각 무엇을 확정하는지 보여 줍니다."
-      note="근거를 기록해 두면 다음 교체 검토에서 같은 실측을 반복해 비교할 수 있습니다."
+      title="순서를 뒤집으면 되돌리기 어려워진다"
+      description="네 단계가 각각 무엇을 확정하는지 보여 준다."
+      note="근거를 적어 두면 다음 교체 검토에서 같은 실측을 반복해 비교할 수 있다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -92,7 +92,7 @@ export default function GateViz() {
               </text>
             </g>
             <text x={20} y={190} fontSize={9} fill={step === 3 ? DONE : MUTED}>
-              {step === 3 ? "결정과 근거를 함께 기록합니다" : "각 단계가 다음 단계의 입력을 확정합니다"}
+              {step === 3 ? "결정과 근거를 함께 기록한다" : "단계마다 다음 단계의 입력을 확정한다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

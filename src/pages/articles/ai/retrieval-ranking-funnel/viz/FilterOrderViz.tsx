@@ -9,9 +9,9 @@ const ALLOWED_FIRST = ["허가 A", "허가 B", "허가 C", "금지 1", "금지 2
 const TOP = 3;
 
 const SCENES = [
-  { label: "점수순으로 세우면", summary: "금지 3개 · 허가 3개", note: "문서 6개를 검색 점수 순서로 세운 예입니다(가정). 금지 문서는 이 요청자에게 권한이 없는 문서이고, 상위 3칸(가정)만 다음 단계로 넘어갑니다." },
-  { label: "검색 뒤에 거르면", summary: "남는 후보 1개", note: "금지 문서 2개가 상위 칸을 차지한 뒤에 걸러집니다. 허가 B·C는 이미 상위 3개 밖으로 밀렸고, 금지 문서의 본문이나 점수가 뒤 단계에 노출될 위험도 생깁니다." },
-  { label: "검색 앞에 거르면", summary: "남는 후보 3개", note: "범위를 먼저 정하면 금지 문서는 순위에 들어오지 않습니다. 같은 상위 3칸을 허가 문서 A·B·C가 채웁니다." },
+  { label: "점수순으로 세우면", summary: "금지 3개 · 허가 3개", note: "문서 6개를 검색 점수 순서로 세운 예다(가정). 금지 문서는 이 요청자에게 권한이 없는 문서이고, 상위 3칸(가정)만 다음 단계로 넘어간다." },
+  { label: "검색 뒤에 거르면", summary: "남는 후보 1개", note: "금지 문서 2개가 상위 칸을 차지한 뒤에 걸러진다. 허가 B·C는 이미 상위 3개 밖으로 밀렸고, 금지 문서의 본문이나 점수가 뒤 단계에 드러날 위험도 생긴다." },
+  { label: "검색 앞에 거르면", summary: "남는 후보 3개", note: "범위를 먼저 정하면 금지 문서는 순위에 들어오지 않는다. 같은 상위 3칸을 허가 문서 A·B·C가 채운다." },
 ] as const;
 
 function DocCell({ rank, name, inTop, outOfScope }: { rank: number | null; name: string; inTop: boolean; outOfScope: boolean }) {
@@ -36,8 +36,8 @@ export default function FilterOrderViz() {
   return (
     <SceneShell
       eyebrow="권한 조건의 위치"
-      title="권한 조건을 언제 거느냐에 따라 남는 후보 수가 달라집니다"
-      description="권한 조건은 이 요청자가 볼 수 있는 문서인지 가르는 규칙입니다. 테두리가 두 겹인 칸이 상위 3칸입니다."
+      title="권한 조건을 언제 거느냐에 따라 남는 후보 수가 달라진다"
+      description="권한 조건은 이 요청자가 볼 수 있는 문서인지 가르는 규칙이다. 테두리가 두 겹인 칸이 상위 3칸이다."
       ariaLabel="권한 조건을 검색 뒤와 앞에 적용했을 때 상위 3칸의 변화"
       scenes={SCENES}
       render={(active) => {

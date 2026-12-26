@@ -8,10 +8,10 @@ import SceneShell from "./SceneShell";
 const SEGMENTS = ["gateway routing", "queue 대기", "prefill 계산", "decode 계산", "network 전송"] as const;
 
 const SCENES = [
-  { label: "Model 시계", summary: "GPU forward 계산만", model: true, app: false, ttft: false, queue: false, note: "Model latency breakdown은 GPU forward 계산만 잽니다. prefill은 입력을 처리하는 계산, decode는 이어서 token을 만들어 가는 계산입니다." },
-  { label: "Application 시계", summary: "사용자 체감 전체", model: false, app: true, ttft: false, queue: false, note: "Application latency breakdown은 여기에 gateway routing, queue 대기, network 전송까지 더합니다." },
-  { label: "두 시계를 나란히", summary: "같은 요청, 다른 숫자", model: true, app: true, ttft: false, queue: false, note: "같은 요청을 재도 두 시계는 다른 숫자를 보여 줍니다. 앞뒤로 튀어나온 칸이 그 차이입니다." },
-  { label: "Queue는 TTFT 안에 있습니다", summary: "따로 더하면 이중 집계", model: false, app: true, ttft: true, queue: true, note: "TTFT는 queue와 prefill을 포함해 첫 token까지 걸린 시간입니다. 그래서 queue time을 TTFT에 또 더하면 같은 대기를 두 번 세게 됩니다." },
+  { label: "Model 시계", summary: "GPU forward 계산만", model: true, app: false, ttft: false, queue: false, note: "Model latency breakdown은 GPU forward 계산만 잰다. prefill은 입력을 처리하는 계산이고 decode는 이어서 token을 만들어 가는 계산이다." },
+  { label: "Application 시계", summary: "사용자 체감 전체", model: false, app: true, ttft: false, queue: false, note: "Application latency breakdown은 여기에 gateway routing, queue 대기, network 전송까지 더한다." },
+  { label: "두 시계를 나란히", summary: "같은 요청, 다른 숫자", model: true, app: true, ttft: false, queue: false, note: "같은 요청을 재도 두 시계는 다른 숫자를 낸다. 앞뒤로 튀어나온 칸이 그 차이다." },
+  { label: "Queue는 TTFT 안에 있다", summary: "따로 더하면 이중 집계", model: false, app: true, ttft: true, queue: true, note: "TTFT는 queue와 prefill까지 넣어 첫 token까지 걸린 시간이다. 그래서 TTFT에 queue time을 또 더하면 같은 대기를 두 번 센다." },
 ] as const;
 
 function Row({ label, start, span, on }: { label: string; start: number; span: number; on: boolean }) {
@@ -32,8 +32,8 @@ export default function TwoClocksViz() {
   return (
     <SceneShell
       eyebrow="누구의 시계로 재는가"
-      title="같은 요청을 두 시계가 서로 다른 범위로 잽니다"
-      description="칸 하나가 요청이 지나는 구간입니다. 칸 길이는 시간의 크기를 뜻하지 않고, 칸 순서는 설명용(가정)입니다."
+      title="같은 요청을 두 시계가 서로 다른 범위로 잰다"
+      description="칸 하나가 요청이 지나는 구간이다. 칸 길이는 시간의 크기와 무관하고 칸 순서는 설명용(가정)이다."
       ariaLabel="요청의 다섯 구간 중 model 시계와 application 시계가 재는 범위"
       scenes={SCENES}
       render={(active) => {

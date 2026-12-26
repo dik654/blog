@@ -22,7 +22,7 @@ const SCENES: readonly {
   {
     label: "포화도 1.0 미만",
     summary: "이 검사에서는 아무도 거절되지 않음",
-    note: "포화도는 요청을 받는 서버 묶음(pool)이 얼마나 찼는지를 나타내며 1.0이 기준입니다. 이 값 아래에서는 음수도 이 검사에 걸리지 않습니다.",
+    note: "포화도는 요청을 받는 서버 묶음(pool)이 얼마나 찼는지를 나타내며 1.0이 기준이다. 이 값 아래에서는 음수도 이 검사에 걸리지 않는다.",
     saturation: 0.8,
     gauge: "포화도 0.8 (가정)",
     checkHead: "포화 검사",
@@ -35,7 +35,7 @@ const SCENES: readonly {
   {
     label: "포화도 1.0 이상",
     summary: "음수 priority만 바로 거절",
-    note: "음수는 버려도 되는 요청으로 보아 바로 거절하고, 0 이상은 이 검사를 건너뜁니다.",
+    note: "음수는 버려도 되는 요청으로 보고 바로 거절하며, 0 이상은 이 검사를 건너뛴다.",
     saturation: 1,
     gauge: "포화도 1.0 이상",
     checkHead: "포화 검사",
@@ -48,7 +48,7 @@ const SCENES: readonly {
   {
     label: "자원이 모자라 대기할 때",
     summary: "높은 priority가 항상 먼저",
-    note: "값이 큰 priority부터 내보냅니다. 공정성은 같은 priority 안에서만 맞추므로 5가 기다리는 동안 0은 앞서지 못합니다.",
+    note: "값이 큰 priority부터 내보낸다. 공정성은 같은 priority 안에서만 맞추므로 5가 기다리는 동안 0은 앞서지 못한다.",
     saturation: 1,
     gauge: "포화도 1.0 이상",
     checkHead: "대기 줄",
@@ -61,7 +61,7 @@ const SCENES: readonly {
   {
     label: "EnableEviction을 켜면",
     summary: "음수를 끊어 자리 확보 · 기본은 꺼짐",
-    note: "높은 priority가 포화로 막혔을 때 이미 실행 중인 음수 요청을 끊어 자리를 돌려받습니다. 끊기는 대상은 음수뿐입니다.",
+    note: "높은 priority가 포화에 막히면 이미 실행 중인 음수 요청을 끊어 자리를 되찾는다. 끊기는 대상은 음수뿐이다.",
     saturation: 1,
     gauge: "포화도 1.0 이상",
     checkHead: "지금 상태",
@@ -84,8 +84,8 @@ export default function PriorityAdmissionViz() {
   return (
     <SceneShell
       eyebrow="Priority와 포화"
-      title="같은 포화에서도 priority 부호에 따라 요청의 길이 갈립니다"
-      description="llm-d는 요청마다 정수 priority를 붙이며 값이 클수록 중요합니다. 5, 0, −1은 부호별 예시(가정)이고, 동작은 2026-10-13 기준 코드입니다."
+      title="포화가 같아도 priority 부호에 따라 요청의 길이 갈린다"
+      description="llm-d는 요청마다 정수 priority를 붙이며 값이 클수록 중요하다. 5, 0, −1은 부호별 예시(가정)이고 동작은 2026-10-13 기준 코드다."
       ariaLabel="포화도와 priority에 따라 요청이 거절, 대기, 실행되는 경로"
       scenes={SCENES}
       render={(active) => (

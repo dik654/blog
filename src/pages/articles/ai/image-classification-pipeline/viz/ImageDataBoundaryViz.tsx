@@ -21,8 +21,8 @@ function TraceScene({
   return (
     <VizFrame
       eyebrow="한 객체 추적"
-      title="product-17은 파일 네 개가 되어도 평가 단위 하나입니다"
-      description="재생하면 잘못된 파일 분리에서 identity 단위 분리와 재현 기록까지 한 단계씩 바뀝니다."
+      title="product-17은 파일이 네 개가 되어도 평가 단위는 하나다"
+      description="재생하면 잘못된 파일 분리에서 identity 단위 분리와 재현 기록까지 한 단계씩 바뀐다."
       className="my-8"
     >
       <div
@@ -73,11 +73,11 @@ export function ImageIdentityViz() {
     "Split과 입력 조건을 receipt로 고정",
   ] as const;
   const notes = [
-    "original.jpg와 세 crop은 파일은 넷이지만 배포에서 새로 만날 상품은 product-17 하나입니다.",
-    "source_id를 먼저 기록해야 resize·crop 뒤에도 네 파일이 같은 평가 단위라는 사실이 남습니다.",
-    "crop-c만 validation으로 보내면 train과 validation 양쪽에 product-17이 남아 모델의 암기를 새 대상 일반화로 오해합니다.",
-    "product-17의 파생 파일은 모두 train으로 이동하고 validation에는 다른 identity인 product-42만 둡니다.",
-    "group rule·split digest·class map·transform·seed를 gen-04에 묶어 다음 실험이 같은 데이터 경계에서 출발하게 합니다.",
+    "original.jpg와 crop 세 장, 파일은 넷이지만 배포에서 새로 만날 상품은 product-17 하나다.",
+    "source_id를 먼저 적어 두어야 resize·crop 뒤에도 네 파일이 같은 평가 단위라는 사실이 남는다.",
+    "crop-c만 validation으로 보내면 train과 validation 양쪽에 product-17이 남는다. 그러면 모델의 암기를 새 대상에 대한 일반화로 착각하게 된다.",
+    "product-17의 파생 파일은 모두 train으로 옮기고 validation에는 다른 identity인 product-42만 둔다.",
+    "group rule·split digest·class map·transform·seed를 gen-04에 묶어, 다음 실험도 같은 데이터 경계에서 출발하게 한다.",
   ] as const;
   const files = ["original.jpg", "crop-a.jpg", "crop-b.jpg", "crop-c.jpg"];
 
@@ -196,7 +196,7 @@ export function ImageIdentityViz() {
                   ? "교집합 = {product-17} · 평가 중단"
                   : fixedSplit
                     ? "교집합 = ∅ · 새 identity 평가 가능"
-                    : "Split 전에는 누수를 판정할 수 없습니다."}
+                    : "Split하기 전에는 누수를 판정할 수 없다."}
               </motion.div>
               <motion.div
                 initial={false}
@@ -249,8 +249,8 @@ export function BaselineReceiptViz() {
   return (
     <VizFrame
       eyebrow="비교의 공통 입력"
-      title="Baseline과 후보는 같은 receipt 위에서만 비교합니다"
-      description="모델 weight 하나가 아니라 데이터·입력·모델·평가 조건의 묶음이 실험 한 세대를 식별합니다."
+      title="Baseline과 후보는 같은 receipt 위에서만 비교한다"
+      description="실험 한 세대는 모델 weight 하나가 아니라 데이터·입력·모델·평가 조건의 묶음으로 식별한다."
       className="my-8"
     >
       <div className="grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">

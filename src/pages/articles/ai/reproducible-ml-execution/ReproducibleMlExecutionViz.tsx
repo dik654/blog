@@ -10,28 +10,28 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "계약",
-    title: "결과를 보기 전에 무엇을 같다고 볼지 정합니다",
-    note: "파일은 bitwise, tensor는 numeric, 여러 seed는 statistical, 중요 사용자 구간은 behavioral gate로 검사한다고 먼저 선언합니다.",
+    title: "결과를 보기 전에 무엇을 같다고 볼지 정한다",
+    note: "파일은 bitwise, tensor는 numeric, 여러 seed는 statistical, 중요 사용자 구간은 behavioral gate로 검사한다고 먼저 선언한다.",
   },
   {
     code: "입력",
-    title: "승인한 v21의 입력과 실행 환경을 한 묶음으로 고정합니다",
-    note: "데이터 snapshot, code SHA, 모델 bundle, container, 설정, 명령, 하드웨어·runtime profile을 재현 입력으로 기록합니다.",
+    title: "승인한 v21의 입력과 실행 환경을 한 묶음으로 고정한다",
+    note: "데이터 snapshot, code SHA, 모델 bundle, container, 설정, 명령, 하드웨어·runtime profile을 재현 입력으로 적는다.",
   },
   {
     code: "난수",
-    title: "root seed를 병렬 작업의 좌표별 난수 흐름으로 나눕니다",
-    note: "rank·worker·epoch·용도를 포함한 좌표로 child seed를 만들어 서로 다른 worker가 같은 난수열을 복사하지 않게 합니다.",
+    title: "root seed를 병렬 작업의 좌표별 난수 흐름으로 나눈다",
+    note: "rank·worker·epoch·용도를 담은 좌표로 child seed를 만들어, 서로 다른 worker가 같은 난수열을 베끼지 않게 한다.",
   },
   {
     code: "빈 환경",
-    title: "깨끗한 worker는 실행 전에 증명값부터 대조합니다",
-    note: "container digest가 다르면 실행하지 않습니다. 승인 기록과 모두 맞는 환경만 입력을 내려받고 동일한 명령을 수행합니다.",
+    title: "깨끗한 worker는 실행 전에 증명값부터 맞춰 본다",
+    note: "container digest가 다르면 실행하지 않는다. 승인 기록과 모두 맞는 환경만 입력을 내려받아 같은 명령을 수행한다.",
   },
   {
     code: "첫 차이",
-    title: "최종 점수만 보지 않고 처음 달라진 단계를 보고합니다",
-    note: "입력·환경·난수·중간 산출물·최종 tensor·지표·중요 구간 순서로 비교해 최초 차이와 복구 위치를 남깁니다.",
+    title: "최종 점수만 보지 않고 처음 달라진 단계를 보고한다",
+    note: "입력·환경·난수·중간 산출물·최종 tensor·지표·중요 구간의 순서로 견줘 최초 차이와 고칠 위치를 남긴다.",
   },
 ] as const;
 
@@ -117,8 +117,7 @@ function SceneBody({ active }: { active: number }) {
           <GateRow label="Behavioral" scope="중요 사용자 구간" target="정책 통과" />
         </div>
         <p className="mt-3 break-keep text-xs font-bold leading-5 text-primary">
-          결과를 본 뒤 허용 오차를 넓히면 재현 검사가 아니라 사후 합리화가 됩니다.
-        </p>
+          결과를 본 뒤 허용 오차를 넓히면 재현 검사가 아니라 사후 합리화다.</p>
       </div>
     );
   }
@@ -188,7 +187,7 @@ function SceneBody({ active }: { active: number }) {
           </div>
         </div>
         <p className="mt-3 break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
-          <code>hash(root, train, run, rank, worker, epoch)</code> 좌표와 hash 버전을 manifest에 남깁니다.
+          <code>hash(root, train, run, rank, worker, epoch)</code> 좌표와 hash 버전을 manifest에 남긴다.
         </p>
       </div>
     );
@@ -212,10 +211,9 @@ function SceneBody({ active }: { active: number }) {
         <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-l-2 border-primary pl-3">
           <span className="self-start border border-destructive px-2 py-1 text-[9px] font-bold text-destructive">중지</span>
           <div>
-            <strong className="block break-keep text-xs sm:text-sm">잘못된 환경에서는 학습을 시작하지 않습니다</strong>
+            <strong className="block break-keep text-xs sm:text-sm">잘못된 환경에서는 학습을 시작하지 않는다</strong>
             <p className="mt-1 break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
-              worker를 폐기하고 d18c… image로 새로 만든 뒤 입력 digest와 명령까지 다시 대조합니다.
-            </p>
+              worker를 폐기하고 d18c… image로 새로 만든 뒤 입력 digest와 명령까지 다시 맞춰 본다.</p>
           </div>
         </div>
       </div>
@@ -242,8 +240,7 @@ function SceneBody({ active }: { active: number }) {
         ))}
       </div>
       <p className="mt-3 break-keep text-xs font-bold leading-5 text-primary">
-        입력을 다시 바꾸지 않고 step 820의 연산·library·병렬 reduction부터 조사합니다.
-      </p>
+        입력은 다시 바꾸지 않고 step 820의 연산·library·병렬 reduction부터 뒤진다.</p>
     </div>
   );
 }
@@ -281,7 +278,7 @@ export default function ReproducibleMlExecutionViz() {
     <VizFrame
       eyebrow="한 실행 다시 만들기"
       title="승인한 v21을 빈 환경에서 재현하는 다섯 단계"
-      description="run-27이 만든 v21을 재현 실행 repro-31에서 다시 검증한다고 가정합니다. ID·digest·수치는 흐름을 설명하기 위한 예시이며 실제 측정값이 아닙니다."
+      description="run-27이 만든 v21을 재현 실행 repro-31에서 다시 검증한다고 가정한다. ID·digest·수치는 흐름을 설명하려는 예시이며 실제 측정값이 아니다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

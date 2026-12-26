@@ -26,18 +26,18 @@ const ROW_Y: readonly number[] = [44, 84, 124];
 const TICKS: readonly number[] = [68, 70, 72, 74, 76, 78, 80];
 
 const SCENES = [
-  { label: "Baseline만 보면", summary: `seed마다 ${pct(SPREAD)}까지 흔들림`, note: `Regularizer 없이도 seed(초기값·data 순서)만 바꾸면 점수가 ${pct(BASE[0])}·${pct(BASE[1])}·${pct(BASE[2])}로 ${pct(SPREAD)}까지 달라집니다.` },
-  { label: "같은 seed끼리 짝", summary: "base ○ — reg ●", note: `같은 seed로 regularized run을 돌려 짝을 짓습니다. 점만 섞어 놓으면 seed 2의 baseline ${pct(BASE[1])}이 seed 1의 regularized ${pct(REG[0])}보다 높아 효과가 흔들림에 묻힙니다.` },
-  { label: "차이만 남기기", summary: `Δ̄ = (${DELTA.map(pct).join("+")})/${DELTA.length} ≈ ${meanText}`, note: `짝마다 빼면 Δ는 ${DELTA.map(signed).join(", ")}로 모두 같은 방향입니다. Seed가 같이 만든 흔들림은 뺄셈에서 덜 섞이고, 평균 Δ̄는 약 ${meanText}입니다. 이 평균만으로 채택하지 않고 train fit·worst slice·calibration·cost를 함께 봅니다.` },
+  { label: "Baseline만 보면", summary: `seed마다 ${pct(SPREAD)}까지 흔들림`, note: `Regularizer 없이도 seed(초기값·data 순서)만 바꾸면 점수가 ${pct(BASE[0])}·${pct(BASE[1])}·${pct(BASE[2])}로 ${pct(SPREAD)}까지 달라진다.` },
+  { label: "같은 seed끼리 짝", summary: "base ○ — reg ●", note: `같은 seed로 regularized run을 돌려 짝을 짓는다. 점만 섞어 놓으면 seed 2의 baseline ${pct(BASE[1])}이 seed 1의 regularized ${pct(REG[0])}보다 높아 효과가 흔들림에 묻힌다.` },
+  { label: "차이만 남기기", summary: `Δ̄ = (${DELTA.map(pct).join("+")})/${DELTA.length} ≈ ${meanText}`, note: `짝마다 빼면 Δ는 ${DELTA.map(signed).join(", ")}로 모두 같은 방향이다. Seed가 함께 만든 흔들림은 뺄셈에서 덜 섞이고, 평균 Δ̄는 약 ${meanText}이다. 이 평균만 보고 채택하지 않고 train fit·worst slice·calibration·cost를 함께 본다.` },
 ] as const;
 
 export default function PairedSeedViz() {
   return (
     <SceneShell
       eyebrow="Paired seed 비교 · S=3 (가정)"
-      title="같은 seed끼리 빼면 seed가 만든 흔들림이 덜 섞입니다"
-      description="한 줄이 한 seed입니다. 가로축은 높을수록 좋은 validation 점수이고, 빈 원은 baseline, 채운 원은 regularizer 하나만 바꾼 run입니다."
-      note="세 seed의 점수는 모두 설명용 가정입니다."
+      title="같은 seed끼리 빼면 seed가 만든 흔들림이 덜 섞인다"
+      description="한 줄이 한 seed다. 가로축은 높을수록 좋은 validation 점수이고, 빈 원은 baseline, 채운 원은 regularizer 하나만 바꾼 run이다."
+      note="세 seed의 점수는 모두 설명용 가정이다."
       ariaLabel="세 seed에서 baseline과 regularized run의 점수를 짝지어 차이와 평균을 구하는 과정"
       scenes={SCENES}
       render={(active) => (

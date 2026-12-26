@@ -33,22 +33,22 @@ const SCENES = [
   {
     label: "Global: 모든 token 쌍",
     summary: `196² = ${fmt(N * N)}`,
-    note: "주황 token 하나가 196개 전부와 score를 계산합니다. 오른쪽 score 행렬은 가로·세로가 token 196개라, 칸이 다 차면 N²입니다.",
+    note: "주황 token 하나가 196개 모두와 score를 계산한다. 오른쪽 score 행렬은 가로·세로가 token 196개여서 칸을 다 채우면 N²이다.",
   },
   {
     label: "Window: 같은 칸 안끼리만",
     summary: `${WINDOWS} × 49² = ${fmt(WINDOWS * 49 * 49)}`,
-    note: "Window 한 변을 M=7 token(가정)으로 두면 window 하나에 7×7 = 49개, 196 ÷ 49 = 4개입니다. Token을 window별로 정렬하면 score는 대각선 블록 4개, 196 × 49 = 9,604로 global의 1/4입니다. Projection·MLP는 뺀 값입니다.",
+    note: "Window 한 변을 M=7 token(가정)으로 두면 window 하나에 7×7 = 49개가 들어가고, window는 196 ÷ 49 = 4개다. Token을 window별로 정렬하면 score는 대각선 블록 4개, 곧 196 × 49 = 9,604로 global의 1/4이다. Projection·MLP는 뺀 값이다.",
   },
   {
-    label: "다음 block: 경계를 옮깁니다",
+    label: "다음 block: 경계를 옮긴다",
     summary: "이전 경계를 넘는 경로",
-    note: "다음 block은 경계를 옮겨(3칸, 가정) 이전 경계 양쪽 token을 한 window에 넣습니다. 한 block만으로 모든 token이 직접 연결되지는 않고 여러 block을 거치며 정보가 퍼집니다.",
+    note: "다음 block은 경계를 옮겨(3칸, 가정) 이전 경계 양쪽의 token을 한 window에 넣는다. block 하나로 모든 token이 직접 이어지는 것은 아니고, 여러 block을 거치며 정보가 퍼진다.",
   },
   {
     label: "MAE: 보이는 patch만 encoder로",
     summary: `49² = ${fmt(VISIBLE * VISIBLE)} = 1/16`,
-    note: "75%를 가리면 encoder에는 49개만 들어갑니다(가린 자리는 가정). Score는 49² = 2,401로 global의 (0.25)² = 1/16입니다. Decoder·MLP를 뺀 근사라 wall-time speedup과 같지 않습니다.",
+    note: "75%를 가리면 encoder에는 49개만 들어간다(가린 자리는 가정). Score는 49² = 2,401로 global의 (0.25)² = 1/16이다. Decoder·MLP를 뺀 근사라 wall-time speedup과 같지는 않다.",
   },
 ] as const;
 
@@ -153,7 +153,7 @@ export default function AttentionScoreAreaViz() {
     <SceneShell
       eyebrow="Score 수 세기"
       title="Window와 masking이 지우는 score 행렬의 면적"
-      description="왼쪽은 이 글의 14×14 patch token 격자, 오른쪽은 token끼리 계산하는 attention score 행렬입니다. 칠해진 면적이 실제로 계산하는 score 수입니다."
+      description="왼쪽은 이 글의 14×14 patch token 격자, 오른쪽은 token끼리 계산하는 attention score 행렬이다. 칠한 면적이 실제로 계산하는 score 수다."
       ariaLabel="Global attention, window attention, shifted window, MAE visible token의 score 수 비교"
       scenes={SCENES}
       render={(active) => (

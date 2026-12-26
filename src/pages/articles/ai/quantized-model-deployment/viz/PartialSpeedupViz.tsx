@@ -13,19 +13,19 @@ const E2E = 1 / NEW_TIME;
 
 const SCENES = [
   {
-    label: "기준 요청 시간을 둘로 나눕니다",
+    label: "기준 요청 시간을 둘로 나눠 보면",
     summary: `1 = ${KEEP.toFixed(1)} + ${P.toFixed(1)}`,
-    note: "p는 baseline 시간 중 low-bit kernel로 실제로 대체된 비율입니다. 여기서는 p = 0.6이고, 나머지 0.4는 sampling·communication·fallback처럼 교체되지 않은 시간입니다.",
+    note: "p는 baseline 시간 가운데 low-bit kernel로 실제로 바뀐 비율이다. 여기서는 p = 0.6이고, 남은 0.4는 sampling·communication·fallback처럼 바뀌지 않은 시간이다.",
   },
   {
-    label: "교체된 구간만 2배 빨라집니다",
+    label: "바뀐 구간만 2배 빨라진다",
     summary: `${P.toFixed(1)} / ${SQ} = ${FAST.toFixed(1)}`,
-    note: "Kernel speedup S_q = 2는 파란 구간에만 적용됩니다. 0.6이 0.3으로 줄고, 회색 0.4는 그대로 남습니다.",
+    note: "Kernel speedup S_q = 2는 파란 구간에만 먹힌다. 0.6은 0.3으로 줄지만 회색 0.4는 그대로 남는다.",
   },
   {
     label: "전체는 최대 약 1.43배",
     summary: `1 / ${NEW_TIME.toFixed(1)} ≈ ${E2E.toFixed(2)}배`,
-    note: "새 시간은 0.4 + 0.3 = 0.7이고, 그 역수 1/0.7 ≈ 1.43배가 end-to-end speedup의 상한입니다. Kernel의 2배가 요청 전체의 2배가 되지 않으며, file size 4배 축소와 latency 4배 향상도 서로 다른 주장입니다.",
+    note: "새 시간은 0.4 + 0.3 = 0.7이고, 그 역수 1/0.7 ≈ 1.43배가 end-to-end speedup의 상한이다. Kernel이 2배 빨라도 요청 전체가 2배가 되지는 않으며, file size 4배 축소와 latency 4배 향상도 서로 다른 주장이다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function PartialSpeedupViz() {
   return (
     <SceneShell
       eyebrow="Request speedup"
-      title="Kernel이 2배 빨라져도 요청 전체는 그만큼 빨라지지 않습니다"
-      description="막대 전체 길이가 baseline 요청 시간 1입니다. 파랑은 low-bit kernel로 교체된 구간, 회색은 그대로 남는 구간입니다. Overlap과 batch 변화는 단순화한 계산입니다."
+      title="Kernel이 2배 빨라져도 요청 전체는 그만큼 빨라지지 않는다"
+      description="막대 전체가 baseline 요청 시간 1이다. 파랑은 low-bit kernel로 바뀐 구간, 회색은 그대로 남는 구간이며, overlap과 batch 변화는 단순화해 계산했다."
       ariaLabel="p 0.6, kernel speedup 2에서 요청 시간이 1에서 0.7로 줄어 최대 약 1.43배가 되는 과정"
       scenes={SCENES}
       render={(active) => (

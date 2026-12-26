@@ -30,10 +30,10 @@ const ROW_RESULT = 150;
 const BAR_H = 16;
 
 const SCENES = [
-  { label: "정답 근거 100자", summary: `|A_q| = ${ANSWER_LEN}`, note: "정답 근거 span은 질문의 답을 뒷받침하는 원문 문자 구간입니다. 사람이 표시한 이 구간이 100자라고 둡니다. 막대의 위치는 설명용입니다(가정)." },
-  { label: "prompt에 남은 chunk 두 개", summary: `a·b가 ${OVERLAP[1] - OVERLAP[0]}자 겹침`, note: "검색과 parent 복원을 거쳐 최종 prompt에 chunk a와 b가 남았습니다. 두 chunk는 정답 근거 안에서 20자가 겹칩니다(가정)." },
-  { label: "그냥 더하면", summary: `${A_IN} + ${B_IN} = ${A_IN + B_IN} → 1.0 (틀림)`, note: "a가 덮는 정답 근거 50자와 b가 덮는 50자를 그대로 더하면 겹친 20자를 두 번 세어 100자가 됩니다. 실제로는 정답 근거의 마지막 20자가 prompt에 없습니다." },
-  { label: "합집합으로 세면", summary: `${UNION_LEN} / ${ANSWER_LEN} = ${UNION_LEN / ANSWER_LEN}`, note: "두 구간을 먼저 합치면 0~80, 80자입니다. 정답 근거 100자로 나누면 0.8로 본문의 예와 같습니다. 이 값을 chunk 길이·overlap·parent 복원 방식별로 비교합니다." },
+  { label: "정답 근거 100자", summary: `|A_q| = ${ANSWER_LEN}`, note: "정답 근거 span은 질문의 답을 뒷받침하는 원문 문자 구간이다. 사람이 표시한 이 구간이 100자라고 두자. 막대의 위치는 설명용이다(가정)." },
+  { label: "prompt에 남은 chunk 두 개", summary: `a·b가 ${OVERLAP[1] - OVERLAP[0]}자 겹침`, note: "검색과 parent 복원을 거쳐 최종 prompt에 chunk a와 b가 남았다. 두 chunk는 정답 근거 안에서 20자가 겹친다(가정)." },
+  { label: "그냥 더하면", summary: `${A_IN} + ${B_IN} = ${A_IN + B_IN} → 1.0 (틀림)`, note: "a가 덮는 정답 근거 50자와 b가 덮는 50자를 그대로 더하면, 겹친 20자를 두 번 세어 100자가 된다. 실제로는 정답 근거의 마지막 20자가 prompt에 없다." },
+  { label: "합집합으로 세면", summary: `${UNION_LEN} / ${ANSWER_LEN} = ${UNION_LEN / ANSWER_LEN}`, note: "두 구간을 먼저 합치면 0~80, 곧 80자다. 정답 근거 100자로 나누면 0.8로 본문의 예와 같다. 이 값을 chunk 길이·overlap·parent 복원 방식별로 견준다." },
 ] as const;
 
 function Bar({ range, y, fill, opacity = 1, dashed = false }: { range: readonly [number, number]; y: number; fill: string; opacity?: number; dashed?: boolean }) {
@@ -57,8 +57,8 @@ export default function SpanCoverageViz() {
   return (
     <SceneShell
       eyebrow="Span coverage"
-      title="겹친 chunk를 더하면 빠진 근거가 가려집니다"
-      description="가로축은 원문의 문자 위치입니다. 파란 막대가 정답 근거 span, 회색 막대가 최종 prompt에 남은 chunk입니다. 수치는 본문의 100자·80자 예를 쓰고 위치는 설명용입니다(가정)."
+      title="겹친 chunk를 더하면 빠진 근거가 가려진다"
+      description="가로축은 원문의 문자 위치다. 파란 막대가 정답 근거 span이고 회색 막대가 최종 prompt에 남은 chunk다. 수치는 본문의 100자·80자 예를 쓰고 위치는 설명용이다(가정)."
       ariaLabel="정답 근거 100자와 겹치는 chunk 두 개로 span coverage를 계산하는 네 단계"
       scenes={SCENES}
       render={(active) => {

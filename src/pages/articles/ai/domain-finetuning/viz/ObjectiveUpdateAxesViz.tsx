@@ -13,22 +13,22 @@ const SCENES = [
   {
     label: "첫 축: 무엇을 학습하는가",
     summary: "행 = 학습 신호",
-    note: "Continued pretraining은 unlabeled corpus로 language-model objective를 이어 갑니다. SFT는 input과 원하는 response의 예시로 행동을 학습합니다. 두 행은 학습 신호가 다릅니다.",
+    note: "Continued pretraining은 unlabeled corpus로 language-model objective를 이어 가고, SFT는 input과 원하는 response의 예시로 행동을 가르친다. 두 행은 학습 신호부터 다르다.",
   },
   {
     label: "둘째 축: 어느 parameter를 바꾸는가",
     summary: "열 = 업데이트 범위",
-    note: "LoRA처럼 base weight 대부분을 고정하고 작은 update만 학습하는 방법을 PEFT라고 부릅니다. 이 열은 “무엇을 학습할지”가 아니라 “어느 parameter를 바꿀지”를 정합니다.",
+    note: "LoRA처럼 base weight 대부분은 고정하고 작은 update만 학습하는 방법이 PEFT다. 이 열이 정하는 것은 “무엇을 학습할지”가 아니라 “어느 parameter를 바꿀지”다.",
   },
   {
-    label: "두 축은 한 칸에서 만납니다",
+    label: "두 축이 만나는 한 칸",
     summary: "SFT objective × LoRA update",
-    note: "그래서 SFT objective를 LoRA update로 학습할 수 있습니다. 행 하나와 열 하나를 함께 고르는 것이지, 둘 중 하나를 고르는 것이 아닙니다.",
+    note: "그래서 SFT objective를 LoRA update로 학습할 수 있다. 둘 가운데 하나를 고르는 것이 아니라 행 하나와 열 하나를 함께 고른다.",
   },
   {
     label: "SFT 대 PEFT를 한 줄에 놓으면",
     summary: "행과 열을 맞세운 비교",
-    note: "SFT는 행의 이름이고 PEFT는 열의 이름입니다. 둘을 경쟁 방법처럼 한 줄에 놓으면 서로 다른 질문의 답을 비교하게 되어 판단이 흐려집니다.",
+    note: "SFT는 행의 이름이고 PEFT는 열의 이름이다. 둘을 경쟁 방법처럼 한 줄에 세우면 서로 다른 질문의 답을 견주게 돼 판단이 흐려진다.",
   },
 ] as const;
 
@@ -55,9 +55,9 @@ export default function ObjectiveUpdateAxesViz() {
   return (
     <VizFrame
       eyebrow="Two axes"
-      title="학습 신호와 업데이트 범위는 서로 다른 축입니다"
-      description="행은 무엇을 학습할지, 열은 어느 parameter를 바꿀지를 정합니다. 칸 하나가 한 번의 학습 설정입니다."
-      note="본문이 직접 든 조합은 SFT objective를 LoRA update로 학습하는 칸 하나입니다. 나머지 칸은 이 글이 평가하지 않습니다."
+      title="학습 신호와 업데이트 범위라는 두 축"
+      description="행은 무엇을 학습할지를, 열은 어느 parameter를 바꿀지를 정한다. 칸 하나가 학습 설정 한 번에 해당한다."
+      note="본문이 직접 든 조합은 SFT objective를 LoRA update로 학습하는 칸 하나뿐이고, 나머지 칸은 평가하지 않는다."
     >
       <div
         id={scenes.playbackId}
@@ -136,12 +136,12 @@ export default function ObjectiveUpdateAxesViz() {
                   <span className="mx-1 text-red-600 line-through">vs</span>
                   <span style={{ color: COL_COLOR }}>PEFT</span>
                 </span>
-                <span className="text-muted-foreground">행 이름과 열 이름을 경쟁 방법처럼 맞세우면 서로 다른 질문의 답을 비교하게 되어 판단이 흐려집니다.</span>
+                <span className="text-muted-foreground">행 이름과 열 이름을 경쟁 방법처럼 맞세우면 서로 다른 질문의 답을 견주게 돼 판단이 흐려진다.</span>
               </>
             ) : (
               <>
                 <span className="font-bold">RAG</span>
-                <span className="text-muted-foreground">요청 시점의 context를 바꾸므로 weight를 바꾸는 이 격자 밖에 있습니다.</span>
+                <span className="text-muted-foreground">요청 시점의 context만 바꾸므로, weight를 바꾸는 이 격자 바깥에 있다.</span>
               </>
             )}
           </div>

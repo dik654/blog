@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #overview TermLesson 예시 — 60㎡ 이하 3억, 초과 6억을 내는 두 leaf tree.
- * 가로축 = 면적(㎡), 세로축 = tree output(억). 55㎡는 R₁만, 75㎡는 R₂만 켜집니다.
+ * 가로축 = 면적(㎡), 세로축 = tree output(억). 55㎡는 R₁만, 75㎡는 R₂만 켜진다.
  * h(55) = 3×1 + 6×0 = 3, h(75) = 3×0 + 6×1 = 6.
  */
 const SPLIT = 60;
@@ -26,19 +26,19 @@ const SCENES = [
     label: "60㎡에서 두 칸으로 나눔",
     summary: "R₁ → 3억 · R₂ → 6억",
     sample: null,
-    note: "Split 하나가 면적 축을 겹치지 않는 두 칸(leaf region)으로 나눕니다. 칸마다 상수 하나만 있어 함수가 계단 모양입니다.",
+    note: "Split 하나가 면적 축을 겹치지 않는 두 칸(leaf region)으로 가른다. 칸마다 상수가 하나뿐이라 함수는 계단 모양이 된다.",
   },
   {
     label: "55㎡ 집",
     summary: "3×1 + 6×0 = 3억",
     sample: 55,
-    note: "55㎡는 R₁에만 들어가 R₁ indicator(칸 안이면 1, 밖이면 0)만 1입니다. 6억 항에는 0이 곱해져 3억만 남습니다.",
+    note: "55㎡는 R₁에만 들어가므로 R₁ indicator(칸 안이면 1, 밖이면 0)만 1이다. 6억 항에는 0이 곱해져 3억만 남는다.",
   },
   {
     label: "75㎡ 집",
     summary: "3×0 + 6×1 = 6억",
     sample: 75,
-    note: "75㎡는 R₂에만 들어가 3억 항이 0이 되고 6억만 남습니다. 어느 집이든 켜지는 칸은 정확히 하나입니다.",
+    note: "75㎡는 R₂에만 들어가서 3억 항이 0이 되고 6억만 남는다. 어느 집이든 켜지는 칸은 정확히 하나다.",
   },
 ] as const;
 
@@ -50,8 +50,8 @@ export default function LeafStepViz() {
   return (
     <SceneShell
       eyebrow="Piecewise-constant tree"
-      title="두 leaf tree는 면적 축 위의 계단입니다"
-      description="가로축은 면적, 세로축은 tree가 내는 값(억)입니다. Leaf는 tree의 끝 칸이고, 위 TermLesson의 예시 tree(60㎡ 이하 3억, 초과 6억)를 그대로 씁니다. 0절에서 55㎡ 집에 2.4를 낸 residual tree와는 다른 tree입니다. 가로축 40–90㎡ 범위와 75㎡ 집은 그림을 위한 가정입니다."
+      title="두 leaf tree는 면적 축 위의 계단이다"
+      description="가로축은 면적, 세로축은 tree가 내는 값(억)이다. Leaf는 tree의 끝 칸을 말하며, 여기서는 위 TermLesson의 예시 tree(60㎡ 이하 3억, 초과 6억)를 그대로 쓴다. 0절에서 55㎡ 집에 2.4를 낸 residual tree와는 다른 tree다. 가로축 40–90㎡ 범위와 75㎡ 집은 그림을 위한 가정이다."
       ariaLabel="60제곱미터 split으로 나뉜 두 leaf와 55, 75제곱미터 집이 받는 값"
       scenes={SCENES}
       render={(active) => {

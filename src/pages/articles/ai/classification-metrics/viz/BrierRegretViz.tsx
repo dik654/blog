@@ -16,25 +16,25 @@ const SCENES: readonly { label: string; summary: string; show: readonly boolean[
     label: "Positive branch: p(1 − q)²",
     summary: "q를 올릴수록 작아짐",
     show: [true, false, false],
-    note: "실제 결과가 positive(Y=1)일 확률 .7에 그때의 오류 (1 − q)²를 곱합니다. q를 높게 보고할수록 이 branch의 loss는 줄어듭니다.",
+    note: "실제 결과가 positive(Y=1)일 확률 .7에 그때의 오류 (1 − q)²를 곱한다. q를 높게 보고할수록 이 branch의 loss는 줄어든다.",
   },
   {
     label: "Negative branch: (1 − p)q²",
     summary: "q를 올릴수록 커짐",
     show: [true, true, false],
-    note: "결과가 negative(Y=0)일 확률 .3에 그때의 오류 q²를 곱합니다. 높게 보고할수록 이 branch의 loss는 커집니다.",
+    note: "결과가 negative(Y=0)일 확률 .3에 그때의 오류 q²를 곱한다. 높게 보고할수록 이 branch의 loss는 커진다.",
   },
   {
     label: "두 branch의 합 R(q)",
     summary: "q = .7에서 최소 .21",
     show: [true, true, true],
-    note: "한쪽은 줄고 한쪽은 느는 두 곡선을 더하면 그릇 모양이 되고 바닥은 실제 p = .7에 있습니다. R(.7) = .7 × .09 + .3 × .49 = .21입니다.",
+    note: "한쪽은 줄고 한쪽은 느는 두 곡선을 더하면 그릇 모양이 되고, 바닥은 실제 p = .7에 있다. R(.7) = .7 × .09 + .3 × .49 = .21이다.",
   },
   {
     label: "q = .9로 과장하면",
     summary: "추가 loss .04 = (.9 − .7)²",
     show: [false, false, true],
-    note: "R(.9) = .7 × .01 + .3 × .81 = .25이므로 정직한 보고보다 .04가 늘어납니다. 같은 거리만큼 낮춘 q = .5도 R = .25로 같은 .04를 잃습니다.",
+    note: "R(.9) = .7 × .01 + .3 × .81 = .25이니 정직한 보고보다 .04가 늘어난다. 같은 거리만큼 낮춘 q = .5도 R = .25여서 똑같이 .04를 잃는다.",
   },
 ];
 
@@ -63,8 +63,8 @@ export default function BrierRegretViz() {
   return (
     <SceneShell
       eyebrow="Brier · 실제 p = .7"
-      title="보고값 q를 바꾸면 expected loss가 어떻게 변하나"
-      description="가로축은 model이 보고한 probability q, 세로축은 expected Brier loss입니다. 실제 positive probability는 본문 예처럼 .7입니다."
+      title="보고값 q를 바꾸면 expected loss는 어떻게 변할까"
+      description="가로축은 model이 보고한 probability q, 세로축은 expected Brier loss다. 실제 positive probability는 본문 예처럼 .7이다."
       ariaLabel="실제 p가 .7일 때 보고값 q에 따른 두 branch loss와 합계"
       scenes={SCENES}
       render={(active) => {

@@ -23,22 +23,22 @@ const SCENES = [
   {
     label: "Step: milestone에서만 내려감",
     summary: "t=100·200에서 ×0.5",
-    note: "Step policy는 update 100과 200의 경계를 지날 때만 γ=0.5를 곱합니다. 경계 사이에서는 learning rate(LR)가 그대로입니다.",
+    note: "Step policy는 update 100과 200의 경계를 지날 때만 γ=0.5를 곱한다. 경계 사이에서는 learning rate(LR)가 그대로다.",
   },
   {
     label: "Update 250 읽기",
     summary: "floor(250/100)=2 → 0.025",
-    note: "Update 250은 경계 두 개를 지났으므로 0.1×0.5²=0.025입니다. 251이든 299든 같은 계단 위에 있습니다.",
+    note: "Update 250은 경계 두 개를 지났으므로 0.1×0.5²=0.025다. 251이든 299든 같은 계단 위에 있다.",
   },
   {
     label: "Exponential: 매 update ×0.5",
     summary: "t=250 → 0.1×0.5²⁵⁰",
-    note: "같은 γ=0.5를 update마다 곱하면 300칸짜리 축에서는 시작 직후 0에 붙어 보입니다. t=250 값은 약 5.5×10⁻⁷⁷로 0.025와 전혀 다릅니다.",
+    note: "같은 γ=0.5를 update마다 곱하면 300칸짜리 축에서는 시작 직후 0에 붙어 보인다. t=250 값은 약 5.5×10⁻⁷⁷이라 0.025와 전혀 다르다.",
   },
   {
     label: "앞 10 update 확대",
     summary: "t=2에서 이미 0.025",
-    note: "가로축을 0–10으로 늘려 보면 exponential은 update 2에서 벌써 0.025에 닿고, step은 아직 0.1입니다. 같은 γ라도 몇 번 곱하는지가 곡선을 정합니다.",
+    note: "가로축을 0–10으로 늘려 보면 exponential은 update 2에서 벌써 0.025에 닿는데 step은 아직 0.1이다. 같은 γ라도 몇 번 곱하는지가 곡선을 정한다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function StepVsExponentialViz() {
   return (
     <SceneShell
       eyebrow="같은 γ, 다른 호출 횟수"
-      title="같은 0.5를 곱해도 언제 곱하느냐에 따라 LR가 갈립니다"
-      description="세로축은 learning rate(LR), 가로축은 optimizer update 번호 t입니다. 파란 선은 100 update마다 0.5를 곱하는 step, 주황 선은 매 update 0.5를 곱하는 exponential이며 둘 다 η₀=0.1에서 시작합니다."
+      title="같은 0.5를 곱해도 언제 곱하느냐에 따라 LR가 갈린다"
+      description="세로축은 learning rate(LR), 가로축은 optimizer update 번호 t다. 파란 선은 100 update마다 0.5를 곱하는 step이고 주황 선은 매 update 0.5를 곱하는 exponential이며, 둘 다 η₀=0.1에서 시작한다."
       ariaLabel="step decay와 exponential decay의 learning rate 곡선 비교"
       scenes={SCENES}
       render={(active) => {

@@ -9,7 +9,7 @@ const rows = [
 export default function QLoraDetailViz() {
   return (
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
-      <figcaption><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">QLoRA precision ledger</p><p className="mt-1 font-semibold">4-bit라는 한 단어를 저장·연산·학습 state로 나눕니다</p></figcaption>
+      <figcaption><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">QLoRA precision ledger</p><p className="mt-1 font-semibold">4-bit라는 한마디를 저장·연산·학습 state로 나눈다</p></figcaption>
       <ResponsiveVizTable columns={["항목", "Representation", "Gradient", "Memory/compute 의미"]} rows={rows} desktopMinWidthClassName="min-w-[44rem]" />
     </figure>
   );

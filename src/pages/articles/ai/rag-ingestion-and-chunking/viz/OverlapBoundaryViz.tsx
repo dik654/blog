@@ -20,7 +20,7 @@ const SCENES = [
     chunks: [[0, 500], [450, 950], [900, 1000]],
     span: [480, 530],
     whole: 1,
-    note: "시작점이 450씩 전진해 0·450·900이 됩니다. 이웃 chunk가 50 token씩 겹치므로 480~530 문장은 [450,950) 안에 처음부터 끝까지 들어갑니다.",
+    note: "시작점이 450씩 나아가 0·450·900이 된다. 이웃 chunk가 50 token씩 겹치므로 480~530 문장은 [450,950) 안에 처음부터 끝까지 들어간다.",
   },
   {
     label: "size 500 · overlap 0",
@@ -28,7 +28,7 @@ const SCENES = [
     chunks: [[0, 500], [500, 1000]],
     span: [480, 530],
     whole: -1,
-    note: "겹침이 없으면 시작점은 0·500이고 chunk는 2개입니다. 같은 문장이 500에서 잘려 480~500은 첫째, 500~530은 둘째 chunk로 갈립니다.",
+    note: "겹침이 없으면 시작점은 0·500이고 chunk는 2개다. 같은 문장이 500에서 잘려 480~500은 첫째, 500~530은 둘째 chunk로 갈라진다.",
   },
   {
     label: "경계 앞쪽이 overlap보다 긴 span",
@@ -36,7 +36,7 @@ const SCENES = [
     chunks: [[0, 500], [450, 950], [900, 1000]],
     span: [430, 560],
     whole: -1,
-    note: "overlap 50인 같은 분할에 span 430~560을 놓았습니다(가정). 첫 chunk는 500에서 끝나 뒤쪽 60 token을 놓치고, 둘째는 450에서 시작해 앞쪽 20 token을 놓칩니다. 경계 500 앞쪽 430~500이 70 token으로 overlap 50보다 길기 때문입니다. 같은 130 token이라도 450 뒤에서 시작했다면 둘째 chunk에 들어갔습니다. overlap은 경계 손실을 줄이지만 없애지는 않습니다.",
+    note: "overlap 50인 같은 분할에 span 430~560을 놓았다(가정). 첫 chunk는 500에서 끝나 뒤쪽 60 token을 놓치고, 둘째는 450에서 시작해 앞쪽 20 token을 놓친다. 경계 500 앞의 430~500이 70 token이라 overlap 50보다 길기 때문이다. 같은 130 token이라도 450 뒤에서 시작했다면 둘째 chunk에 들어갔을 것이다. overlap은 경계 손실을 줄일 뿐 없애지 못한다.",
   },
 ] as const;
 
@@ -44,9 +44,9 @@ export default function OverlapBoundaryViz() {
   return (
     <SceneShell
       eyebrow="고정 길이 분할"
-      title="겹치는 50 token이 경계에 걸린 문장을 살리기도, 못 살리기도 합니다"
-      description="가로축은 1,000 token 문서의 위치입니다. 색 막대 하나가 chunk 하나이고, 아래 주황 막대가 따라가는 문장(span)입니다."
-      note="1,000 token 문서와 480~530 문장은 본문 예이고, 430~560 span은 설명용 가정입니다."
+      title="겹치는 50 token이 경계에 걸린 문장을 살리기도 하고 못 살리기도 한다"
+      description="가로축은 1,000 token 문서 속의 위치다. 색 막대 하나가 chunk 하나이고, 아래 주황 막대는 따라가 볼 문장(span)이다."
+      note="1,000 token 문서와 480~530 문장은 본문의 예이고, 430~560 span은 설명용 가정이다."
       ariaLabel="chunk 경계와 overlap에 따라 문장이 한 chunk에 온전히 들어가는지 비교"
       scenes={SCENES}
       render={(active) => {

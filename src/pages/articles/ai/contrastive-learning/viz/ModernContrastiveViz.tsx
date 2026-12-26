@@ -95,20 +95,20 @@ function RelationRow({ sample, relation, reason, active }: {
 
 export function PairMeaningOverviewViz() {
   const labels = [
-    "기준 상품을 한 장 고릅니다",
-    "같은 SKU의 밝기 변화는 positive입니다",
-    "다른 SKU는 negative입니다",
-    "근거가 부족한 후보는 unknown입니다",
+    "기준 상품 한 장 고르기",
+    "같은 SKU의 밝기 변화는 positive",
+    "다른 SKU라면 negative",
+    "근거가 모자란 후보는 unknown",
   ] as const;
   const notes = [
-    "SKU-42 정면 사진을 anchor로 둡니다. 파일 이름이 아니라 상품 식별이 이 task의 기준입니다.",
-    "SKU-42의 다른 crop은 조명과 구도가 달라도 같은 상품이라는 의미를 보존하므로 가까워지게 합니다.",
-    "SKU-77은 검색 결과에서 구분해야 할 다른 상품이므로 멀어지게 합니다.",
-    "판매자 이미지가 SKU-42의 중복 등록인지 확인되지 않았다면 억지 negative로 만들지 않고 loss에서 제외합니다.",
+    "SKU-42 정면 사진을 anchor로 둔다. 이 task에서 기준이 되는 것은 파일 이름이 아니라 상품 식별이다.",
+    "SKU-42를 다르게 자른 crop은 조명과 구도가 달라져도 같은 상품이라는 뜻이 남으므로 가까워지게 한다.",
+    "SKU-77은 검색 결과에서 가려내야 하는 다른 상품이니 멀어지게 한다.",
+    "판매자 이미지가 SKU-42를 중복 등록한 것인지 확인되지 않았다면, 억지로 negative를 만들지 말고 loss에서 뺀다.",
   ] as const;
 
   return (
-    <Scene id="contrastive-pair-overview" eyebrow="하나의 상품 검색 사례" title="파일이 아니라 업무상 관계가 embedding 방향을 정합니다" description="같은 anchor에 세 후보를 붙여 relation이 학습 신호로 바뀌는 순간을 봅니다." labels={labels} notes={notes}>
+    <Scene id="contrastive-pair-overview" eyebrow="하나의 상품 검색 사례" title="embedding 방향을 정하는 것은 파일이 아니라 업무상 관계" description="같은 anchor에 후보 셋을 붙여, 관계가 학습 신호로 바뀌는 순간을 본다." labels={labels} notes={notes}>
       {(active) => (
         <div className="grid gap-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:items-center" role="img" aria-label={notes[active]}>
           <div className="border-y border-primary/60 bg-primary/5 px-4 py-5 text-center">
@@ -121,9 +121,9 @@ export function PairMeaningOverviewViz() {
             <span className="mt-1 block text-[10px] text-muted-foreground">보존할 의미 · 상품 식별</span>
           </div>
           <div className="space-y-2">
-            <RelationRow sample="SKU-42 · 밝은 crop" relation="positive" reason="상품 식별은 같고 조명·구도만 다릅니다." active={active === 1 || active === 0} />
-            <RelationRow sample="SKU-77 · 다른 상품" relation="negative" reason="검색 결과에서 반드시 구분해야 합니다." active={active === 2} />
-            <RelationRow sample="판매자 미확인 사진" relation="unknown" reason="같은 상품인지 판단할 근거가 없습니다." active={active === 3} />
+            <RelationRow sample="SKU-42 · 밝은 crop" relation="positive" reason="상품 식별은 같고 조명과 구도만 다르다." active={active === 1 || active === 0} />
+            <RelationRow sample="SKU-77 · 다른 상품" relation="negative" reason="검색 결과에서 반드시 가려내야 한다." active={active === 2} />
+            <RelationRow sample="판매자 미확인 사진" relation="unknown" reason="같은 상품인지 가릴 근거가 없다." active={active === 3} />
           </div>
         </div>
       )}
@@ -133,20 +133,20 @@ export function PairMeaningOverviewViz() {
 
 export function PairContractViz() {
   const labels = [
-    "관계 근거를 receipt에 적습니다",
-    "같은 색 변화를 두 task에 적용합니다",
-    "상품 식별에서는 positive로 채택합니다",
-    "병변 분류에서는 반례가 되어 거절합니다",
+    "관계 근거는 receipt에 적는다",
+    "같은 색 변화를 두 task에 대 본다",
+    "상품 식별에서는 positive로 채택",
+    "병변 분류에서는 반례가 되어 거절",
   ] as const;
   const notes = [
-    "두 sample ID뿐 아니라 relation source·target·transformation revision을 함께 기록해야 잘못된 pair를 되돌릴 수 있습니다.",
-    "밝기와 색을 바꾸는 같은 transformation도 무엇을 예측하려는지에 따라 의미가 달라집니다.",
-    "색이 달라도 SKU가 유지된다면 상품 검색에서는 positive transformation으로 쓸 수 있습니다.",
-    "색 변화가 진단 단서를 지우면 피부 병변 분류에서는 label preservation이 깨집니다. Transformation 이름만 보고 positive를 정할 수 없습니다.",
+    "잘못 묶은 pair를 되돌리려면 sample ID 두 개에 더해 relation source·target·transformation revision까지 함께 적어 둬야 한다.",
+    "밝기와 색을 바꾸는 같은 transformation이라도 무엇을 예측하려는지에 따라 뜻이 달라진다.",
+    "색이 달라져도 SKU가 그대로라면 상품 검색에서는 positive transformation으로 쓸 수 있다.",
+    "그러나 색 변화가 진단 단서를 지운다면 피부 병변 분류에서는 label preservation이 깨진다. Transformation 이름만 보고 positive를 정할 수는 없다.",
   ] as const;
 
   return (
-    <Scene id="contrastive-pair-contract" eyebrow="Pair contract" title="같은 변환도 task가 바뀌면 relation이 달라집니다" description="Receipt에 남길 정보와 augmentation 반례를 한 흐름으로 확인합니다." labels={labels} notes={notes}>
+    <Scene id="contrastive-pair-contract" eyebrow="Pair contract" title="task가 바뀌면 같은 변환의 relation도 달라진다" description="Receipt에 남길 정보와 augmentation 반례를 이어서 확인한다." labels={labels} notes={notes}>
       {(active) => (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]" role="img" aria-label={notes[active]}>
           <div className={`border-y px-4 py-4 transition-colors ${active === 0 ? "border-primary/70 bg-primary/10" : "border-border"}`}>
@@ -188,23 +188,23 @@ function Stage({ label, value, active }: { label: string; value: string; active:
 
 export function ProjectionHandoffViz() {
   const labels = [
-    "Positive view 두 장을 같은 encoder에 넣습니다",
-    "Encoder가 재사용할 표현 h를 만듭니다",
-    "Projection head가 loss 공간 z̃를 만듭니다",
-    "Norm으로 나눠 unit vector z를 만듭니다",
-    "Unit vector의 내적으로 cosine을 계산합니다",
+    "Positive view 두 장이 같은 encoder로",
+    "Encoder는 다시 쓸 표현 h를 만든다",
+    "Projection head는 loss 공간의 z̃를 만든다",
+    "Norm으로 나눠 얻는 unit vector z",
+    "cosine은 unit vector의 내적",
   ] as const;
   const notes = [
-    "SKU-42의 원본과 밝은 crop은 positive pair이므로 같은 encoder fθ를 공유합니다.",
-    "h는 분류·검색 같은 downstream task가 재사용할 encoder representation입니다.",
-    "gφ는 contrastive objective가 직접 작용할 projection 공간을 만듭니다. SimCLR은 학습 뒤 이 head를 버리고 h를 평가했습니다.",
-    "설명용 z̃=(3,4)의 L2 norm은 5이고, z=(0.6,0.8)입니다. 이제 vector 길이가 아니라 방향을 비교합니다.",
-    "Reference r=(1,0)도 unit vector이므로 dot product는 0.6입니다. 이 값은 설명용 fixture이며 모델 품질 측정값이 아닙니다.",
+    "SKU-42 원본과 밝은 crop은 positive pair이므로 encoder fθ 하나를 함께 쓴다.",
+    "h는 분류나 검색 같은 downstream task가 다시 쓸 encoder representation이다.",
+    "gφ는 contrastive objective가 직접 손대는 projection 공간을 만든다. SimCLR은 학습이 끝나면 이 head를 버리고 h를 평가했다.",
+    "설명용 값 z̃=(3,4)의 L2 norm은 5라서 z=(0.6,0.8)이 된다. 이제부터는 vector의 길이가 아니라 방향을 견준다.",
+    "Reference r=(1,0)도 unit vector라서 dot product는 0.6이다. 설명용 fixture일 뿐 모델 품질을 잰 값은 아니다.",
   ] as const;
   const { norm, unit, cosine } = PROJECTION_FIXTURE;
 
   return (
-    <Scene id="contrastive-projection-handoff" eyebrow="Representation handoff" title="입력 두 장이 h와 z를 거쳐 cosine 0.6이 됩니다" description="업무용 표현과 loss용 표현을 분리한 뒤 실제 숫자를 계산합니다." labels={labels} notes={notes}>
+    <Scene id="contrastive-projection-handoff" eyebrow="Representation handoff" title="입력 두 장이 h와 z를 지나 cosine 0.6으로" description="업무용 표현과 loss용 표현을 갈라 놓고 실제 숫자를 셈한다." labels={labels} notes={notes}>
       {(active) => (
         <div role="img" aria-label={notes[active]}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1.15fr_auto_0.8fr_auto_0.9fr_auto_1fr] sm:items-center">
@@ -294,13 +294,13 @@ function LegacyBox({ x, y, w, h, label, detail, active = false, shape = "rect" }
 export function SimCLRObjectiveViz() {
   const labels = ["원본에서 두 view", "2N view batch", "Positive 확률", "Temperature lens"] as const;
   const notes = [
-    "Augmentation 두 번이 같은 원본의 positive pair를 만듭니다.",
-    "Anchor 자신을 빼면 후보는 2N−1개이고 그중 positive는 하나입니다.",
-    "Positive score를 모든 후보 score 합으로 나누어 in-batch 분류 문제를 만듭니다.",
-    "작은 temperature는 가까운 후보 차이를 확대하므로 false negative도 더 세게 반영합니다.",
+    "Augmentation을 두 번 걸면 같은 원본에서 positive pair가 나온다.",
+    "Anchor 자신을 빼면 후보는 2N−1개이고, 그 가운데 positive는 하나다.",
+    "Positive score를 모든 후보 score의 합으로 나눠 batch 안의 분류 문제를 만든다.",
+    "temperature가 작으면 가까운 후보끼리의 차이가 벌어지므로 false negative도 더 세게 반영된다.",
   ] as const;
   return (
-    <Scene id="simclr-objective-viz" eyebrow="SimCLR batch" title="Augmentation pair가 NT-Xent 분류 문제로 바뀝니다" description="View·candidate·probability·temperature를 순서대로 봅니다." labels={labels} notes={notes}>
+    <Scene id="simclr-objective-viz" eyebrow="SimCLR batch" title="Augmentation pair에서 NT-Xent 분류 문제까지" description="View, candidate, probability, temperature를 차례로 본다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox="0 0 360 210" role="img" aria-label={labels[active]} className="block h-auto w-full">
           <LegacyBox x={14} y={76} w={54} h={48} label="x" detail="source" active={active === 0} />
@@ -328,13 +328,13 @@ export function SimCLRObjectiveViz() {
 export function TripletMiningViz() {
   const labels = ["Unit-vector geometry", "Anchor·positive·negative", "Margin gate", "Versioned miner"] as const;
   const notes = [
-    "Unit vector에서는 cosine이 커질수록 squared Euclidean distance가 작아집니다.",
-    "Anchor를 기준으로 positive와 negative 거리를 따로 잽니다.",
-    "Negative가 positive보다 margin만큼 멀지 않을 때만 hinge loss가 남습니다.",
-    "가까운 후보는 label 누락일 수 있으므로 miner·index·filter revision을 함께 저장합니다.",
+    "Unit vector끼리는 cosine이 커질수록 squared Euclidean distance가 작아진다.",
+    "Anchor를 기준으로 positive까지와 negative까지의 거리를 따로 잰다.",
+    "Negative가 positive보다 margin만큼 더 멀지 않을 때에만 hinge loss가 남는다.",
+    "가까운 후보는 label이 빠진 것일 수 있어서 miner·index·filter revision을 함께 저장한다.",
   ] as const;
   return (
-    <Scene id="triplet-mining-viz" eyebrow="Relative geometry" title="거리 조건과 negative mining을 같은 입력 계약으로 봅니다" description="Geometry→triplet→margin→snapshot 흐름입니다." labels={labels} notes={notes}>
+    <Scene id="triplet-mining-viz" eyebrow="Relative geometry" title="거리 조건과 negative mining을 같은 입력 계약으로" description="Geometry, triplet, margin, snapshot 순서로 본다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox="0 0 360 210" role="img" aria-label={labels[active]} className="block h-auto w-full">
           <circle cx="74" cy="101" r="43" fill="none" stroke={active === 0 ? legacyAccent : legacyBorder} strokeWidth="1.25" />
@@ -361,14 +361,14 @@ export function TripletMiningViz() {
 export function SupervisedPositiveViz() {
   const labels = ["원본 3개를 view 6개로 펼치기", "Positive set P(A₁)", "여러 log-prob 평균", "One-view 변형의 빈 집합 경계"] as const;
   const notes = [
-    "신발 원본 A·B와 가방 원본 C에서 view를 두 개씩 만들면 paired view가 항상 하나 남습니다.",
-    "A₁을 빼고 같은 신발 label인 A₂·B₁·B₂를 P(A₁)에 넣습니다.",
-    "공통 후보 분모에서 각 positive의 log-probability를 구하고 |P(A₁)|=3으로 나눕니다.",
-    "논문의 two-view batch에서는 P(i)가 비지 않습니다. One-view 변형에서만 빈 집합을 검사하고 해당 anchor를 제외합니다.",
+    "신발 원본 A·B와 가방 원본 C에서 view를 두 개씩 만들면 짝이 되는 view가 늘 하나 있다.",
+    "A₁을 빼고, 같은 신발 label인 A₂·B₁·B₂를 P(A₁)에 넣는다.",
+    "공통 후보 분모로 positive마다 log-probability를 구한 뒤 |P(A₁)|=3으로 나눈다.",
+    "논문의 two-view batch에서는 P(i)가 비는 일이 없다. One-view로 변형할 때만 빈 집합인지 검사해 그 anchor를 뺀다.",
   ] as const;
   const points = [[44, 62, "A₁"], [94, 42, "A₂"], [98, 101, "B₁"], [148, 75, "B₂"], [213, 48, "C₁"], [221, 111, "C₂"]] as const;
   return (
-    <Scene id="supervised-positive-viz" eyebrow="Multi-positive" title="Class label을 anchor별 positive 집합으로 바꿉니다" description="Two-view batch→P(A₁)→평균→변형의 경계를 봅니다." labels={labels} notes={notes}>
+    <Scene id="supervised-positive-viz" eyebrow="Multi-positive" title="Class label이 anchor마다의 positive 집합으로" description="Two-view batch, P(A₁), 평균, 변형의 경계를 차례로 본다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox="0 0 360 210" role="img" aria-label={labels[active]} className="block h-auto w-full">
           <g>
@@ -396,13 +396,13 @@ export function SupervisedPositiveViz() {
 export function ContrastiveEvaluationViz() {
   const labels = ["Miner candidate receipt", "Stratified pair audit", "Paired downstream test", "Revision decision"] as const;
   const notes = [
-    "Similarity·domain bucket과 miner revision이 있어야 어떤 negative를 검토했는지 재현됩니다.",
-    "각 bucket에서 무작위 표본을 뽑아 hidden positive 비율과 agreement를 계산합니다.",
-    "같은 split·seed에서 baseline과 후보 embedding의 실제 task metric을 짝지어 비교합니다.",
-    "Pair·augmentation·miner 중 무엇을 고칠지 receipt로 남기고 독립 test를 다시 열지 않습니다.",
+    "Similarity·domain bucket과 miner revision이 남아 있어야 어떤 negative를 검토했는지 다시 만들 수 있다.",
+    "bucket마다 무작위 표본을 뽑아 hidden positive 비율과 agreement를 셈한다.",
+    "같은 split·seed에서 baseline과 후보 embedding의 실제 task metric을 짝지어 견준다.",
+    "Pair·augmentation·miner 가운데 무엇을 고칠지는 receipt에 남기고, 독립 test는 다시 열지 않는다.",
   ] as const;
   return (
-    <Scene id="contrastive-evaluation-viz" eyebrow="Evidence loop" title="Loss가 아니라 pair 품질과 downstream gain으로 release합니다" description="Candidate→audit→paired test→revision을 연결합니다." labels={labels} notes={notes}>
+    <Scene id="contrastive-evaluation-viz" eyebrow="Evidence loop" title="release를 가르는 것은 loss가 아니라 pair 품질과 downstream gain" description="Candidate, audit, paired test, revision을 잇는다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox="0 0 360 210" role="img" aria-label={labels[active]} className="block h-auto w-full">
           <LegacyBox x={8} y={72} w={74} h={58} label="candidate" detail="bucket·revision" active={active === 0} />

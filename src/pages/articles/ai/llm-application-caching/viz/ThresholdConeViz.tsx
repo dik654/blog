@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 서울 쌍은 글이 값을 주지 않아 0.92로 가정 → 23.1°.
  */
 const SCENES = [
-  { label: "τ = 0.99", tau: 0.99, summary: "두 쌍 모두 miss", note: "기준선이 너무 높으면 같은 뜻의 환불 질문도 miss입니다. Semantic cache가 exact-match cache와 다를 바 없어집니다." },
-  { label: "τ = 0.95", tau: 0.95, summary: "환불 hit · 서울 miss", note: "0.97인 환불 질문은 부채꼴 안에 들어와 hit입니다. 0.92로 가정한 서울 질문은 밖에 있어 miss이고 다시 계산합니다." },
-  { label: "τ = 0.90", tau: 0.9, summary: "두 쌍 모두 hit · 서울은 오답", note: "기준선을 낮추면 부채꼴이 넓어져 hit이 늘어납니다. 뜻이 다른 면적 질문까지 들어오면 저장된 인구 답을 돌려주는 오답이 됩니다. 이 값들은 실측이 아닙니다." },
+  { label: "τ = 0.99", tau: 0.99, summary: "두 쌍 모두 miss", note: "기준선이 너무 높으면 뜻이 같은 환불 질문도 miss다. Semantic cache가 exact-match cache와 다를 바 없어진다." },
+  { label: "τ = 0.95", tau: 0.95, summary: "환불 hit · 서울 miss", note: "0.97인 환불 질문은 부채꼴 안에 들어와 hit이다. 0.92로 가정한 서울 질문은 밖이라 miss여서 다시 계산한다." },
+  { label: "τ = 0.90", tau: 0.9, summary: "두 쌍 모두 hit · 서울은 오답", note: "기준선을 낮추면 부채꼴이 넓어져 hit이 늘어난다. 뜻이 다른 면적 질문까지 들어오면 저장한 인구 답을 돌려주는 오답이 된다. 이 값들은 실측이 아니다." },
 ] as const;
 
 const PANELS = [
@@ -23,8 +23,8 @@ export default function ThresholdConeViz() {
   return (
     <SceneShell
       eyebrow="기준선의 모양"
-      title="Threshold는 저장된 요청 둘레의 부채꼴입니다"
-      description="Cosine similarity는 두 vector의 방향이 가까울수록 커지는 값입니다. 이 값을 각도로 옮긴 평면 모식도입니다. 회색 선이 저장된 요청, 색 선이 새 요청, 부채꼴이 기준선 τ(threshold) 안쪽입니다."
+      title="Threshold는 저장된 요청 둘레의 부채꼴이다"
+      description="Cosine similarity는 두 vector의 방향이 가까울수록 커지는 값이다. 이를 각도로 옮긴 평면 모식도이며, 회색 선이 저장된 요청, 색 선이 새 요청, 부채꼴이 기준선 τ(threshold) 안쪽이다."
       ariaLabel="threshold가 낮아질수록 넓어지는 부채꼴과 두 질문 쌍의 hit 여부"
       scenes={SCENES}
       render={(active) => {

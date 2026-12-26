@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * LR trace·optimizer membership·buffer·다음 parameter 비교.
  */
 const SCENES = [
-  { label: "경계 직전 저장", summary: "checkpoint 1개", note: "Upper block을 여는 unfreeze 경계 바로 직전에 checkpoint를 저장합니다." },
-  { label: "두 갈래 실행", summary: "연속 실행 · 복원 실행", note: "한쪽은 같은 process에서 그대로 이어 가고, 다른 쪽은 새 process에서 방금 저장한 checkpoint를 불러와 이어 갑니다." },
-  { label: "같은 다음 batch", summary: "입력을 똑같이", note: "두 실행에 같은 다음 batch를 넣습니다. 입력이 같아야 차이가 생겼을 때 복원 과정만 의심할 수 있습니다." },
-  { label: "네 항목 비교", summary: "LR · membership · buffer · parameter", note: "LR trace, optimizer membership, buffer, 그리고 그 batch로 갱신된 다음 parameter를 두 실행 사이에서 비교합니다." },
-  { label: "parity가 없으면", summary: "원인 구분 불가", note: "두 실행이 다르면 다음 stage에서 보이는 변화가 unfreeze의 이득인지 복원 오류인지 구분할 수 없습니다." },
+  { label: "경계 직전 저장", summary: "checkpoint 1개", note: "Upper block을 여는 unfreeze 경계 바로 직전에 checkpoint를 저장한다." },
+  { label: "두 갈래 실행", summary: "연속 실행 · 복원 실행", note: "한쪽은 같은 process에서 그대로 이어 가고, 다른 쪽은 새 process에서 방금 저장한 checkpoint를 불러와 이어 간다." },
+  { label: "같은 다음 batch", summary: "입력을 똑같이", note: "두 실행에 같은 다음 batch를 넣는다. 입력이 같아야 차이가 생겼을 때 복원 과정만 의심할 수 있다." },
+  { label: "네 항목 비교", summary: "LR · membership · buffer · parameter", note: "LR trace, optimizer membership, buffer, 그리고 그 batch로 갱신된 다음 parameter를 두 실행 사이에서 비교한다." },
+  { label: "parity가 없으면", summary: "원인 구분 불가", note: "두 실행이 다르면 다음 stage에서 보이는 변화가 unfreeze의 이득인지 복원 오류인지 가릴 수 없다." },
 ] as const;
 
 const COMPARE = ["LR trace", "optimizer membership", "buffer", "다음 parameter"] as const;
@@ -34,8 +34,8 @@ export default function ResumeParityViz() {
   return (
     <SceneShell
       eyebrow="Resume test · unfreeze 경계"
-      title="같은 checkpoint에서 두 번 이어 달려 결과가 같은지 봅니다"
-      description="Optimizer membership은 optimizer가 실제로 갱신하는 parameter 목록, LR trace는 update마다 기록한 learning rate입니다. 왼쪽 세로 점선이 unfreeze 경계입니다."
+      title="같은 checkpoint에서 두 번 이어 달려 결과가 같은지 보기"
+      description="Optimizer membership은 optimizer가 실제로 갱신하는 parameter 목록이고, LR trace는 update마다 기록한 learning rate다. 왼쪽 세로 점선이 unfreeze 경계다."
       ariaLabel="unfreeze 경계 직전 checkpoint에서 연속 실행과 복원 실행을 나눠 같은 batch로 비교하는 절차"
       scenes={SCENES}
       render={(active) => {

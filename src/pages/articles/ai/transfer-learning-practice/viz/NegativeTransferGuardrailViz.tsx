@@ -9,10 +9,10 @@ const SOURCE = [0.9, 0.75] as const;
 const GUARD = 0.88;
 
 const SCENES = [
-  { label: "적응 전", summary: "target 0.82 · source 0.90", note: "Adaptation 전에 두 평가축의 기준값과 운영 guardrail 0.88을 먼저 적어 둡니다. 이때 source regression 0.90은 선 위에 있습니다." },
-  { label: "target 축", summary: "0.82 → 0.84 (+0.02)", note: "Target accuracy만 보면 adaptation이 성공한 것처럼 보입니다." },
-  { label: "source 축", summary: "0.90 → 0.75 (−0.15)", note: "같은 adaptation 뒤 source regression accuracy는 0.75로 떨어져 guardrail 0.88 아래로 내려갑니다." },
-  { label: "판정", summary: "배포 후보 아님", note: "중요한 평가축이 기준선보다 악화됐으므로 negative transfer입니다. Target이 올랐어도 받을 수 없고, 그래서 rollback threshold는 adaptation 전에 정해 둡니다." },
+  { label: "적응 전", summary: "target 0.82 · source 0.90", note: "Adaptation 전에 두 평가축의 기준값과 운영 guardrail 0.88을 먼저 적어 둔다. 이때 source regression 0.90은 선 위에 있다." },
+  { label: "target 축", summary: "0.82 → 0.84 (+0.02)", note: "Target accuracy만 보면 adaptation이 성공한 것처럼 보인다." },
+  { label: "source 축", summary: "0.90 → 0.75 (−0.15)", note: "같은 adaptation 뒤 source regression accuracy는 0.75로 떨어져 guardrail 0.88 아래로 내려간다." },
+  { label: "판정", summary: "배포 후보 아님", note: "중요한 평가축이 기준선보다 나빠졌으므로 negative transfer다. Target이 올랐어도 받을 수 없고, 그래서 rollback threshold는 adaptation 전에 정해 둔다." },
 ] as const;
 
 const W = 360;
@@ -47,8 +47,8 @@ export default function NegativeTransferGuardrailViz() {
   return (
     <SceneShell
       eyebrow="Negative transfer · 본문 예시 숫자"
-      title="Target이 올라도 다른 평가축이 guardrail 아래로 떨어지면 받지 않습니다"
-      description="Source regression은 원래(source) 쪽 능력을 다시 재는 평가 세트, guardrail은 운영에서 그 아래로 내려가면 안 되는 하한선입니다. 빈 원은 adaptation 전, 채운 원은 후의 accuracy입니다."
+      title="Target이 올라도 다른 평가축이 guardrail 아래로 떨어지면 받지 않는다"
+      description="Source regression은 원래(source) 쪽 능력을 다시 재는 평가 세트이고, guardrail은 운영에서 그 아래로 내려가면 안 되는 하한선이다. 빈 원은 adaptation 전, 채운 원은 후의 accuracy다."
       ariaLabel="target accuracy 0.82에서 0.84, source regression accuracy 0.90에서 0.75, guardrail 0.88 비교"
       scenes={SCENES}
       render={(active) => (

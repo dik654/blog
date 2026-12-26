@@ -19,10 +19,10 @@ function bump(mean: number) {
 }
 
 const SCENES = [
-  { label: "기준: 지난달", summary: "세 칸 모두 기준 상태", mean: 200, answer: "한 문장 요약", xChanged: false, yChanged: false, metric: "기준선", note: "입력 분포 p(X), 같은 입력에 기대하는 정답 p(y|X), 실제로 잰 품질 지표를 세 칸으로 따로 놓습니다." },
-  { label: "Data drift", summary: "평균 prompt 200 → 600 token", mean: 600, answer: "한 문장 요약", xChanged: true, yChanged: false, metric: "떨어질 수도, 그대로일 수도", note: "입력 분포만 옮겨 갔습니다. 모델이 넓은 입력 범위를 이미 잘 처리한다면 품질은 그대로일 수 있습니다." },
-  { label: "Concept drift", summary: "기대 답 형식이 바뀜", mean: 200, answer: "단계별 설명", xChanged: false, yChanged: true, metric: "결과로 나타날 수 있음", note: "질문 형식은 같은데 사용자가 맞다고 보는 답이 바뀌었습니다. 입력 분포는 그대로이고 관계 칸만 바뀝니다." },
-  { label: "Performance drift", summary: "결과 쪽 · 따로 관측", mean: 200, answer: "한 문장 요약", xChanged: false, yChanged: false, metric: "측정값이 흔들림", note: "위 두 칸의 결과일 수 있고, 두 칸이 그대로여도 evaluator(품질 채점 절차) noise나 계절적 패턴만으로 정답률이 흔들릴 수 있어 따로 관측합니다." },
+  { label: "기준: 지난달", summary: "세 칸 모두 기준 상태", mean: 200, answer: "한 문장 요약", xChanged: false, yChanged: false, metric: "기준선", note: "입력 분포 p(X), 같은 입력에 기대하는 정답 p(y|X), 실제로 잰 품질 지표를 세 칸으로 따로 놓는다." },
+  { label: "Data drift", summary: "평균 prompt 200 → 600 token", mean: 600, answer: "한 문장 요약", xChanged: true, yChanged: false, metric: "떨어질 수도, 그대로일 수도", note: "입력 분포만 옮겨 갔다. 모델이 넓은 입력 범위를 이미 잘 처리한다면 품질은 그대로일 수 있다." },
+  { label: "Concept drift", summary: "기대 답 형식이 바뀜", mean: 200, answer: "단계별 설명", xChanged: false, yChanged: true, metric: "결과로 나타날 수 있음", note: "질문 형식은 같은데 사용자가 맞다고 보는 답이 바뀌었다. 입력 분포는 그대로이고 관계 칸만 바뀐다." },
+  { label: "Performance drift", summary: "결과 쪽 · 따로 관측", mean: 200, answer: "한 문장 요약", xChanged: false, yChanged: false, metric: "측정값이 흔들림", note: "위 두 칸의 결과일 수도 있고, 두 칸이 그대로여도 evaluator(품질 채점 절차) noise나 계절적 패턴만으로 정답률이 흔들릴 수 있어서 따로 관측한다." },
 ] as const;
 
 function Tag({ changed }: { changed: boolean }) {
@@ -33,8 +33,8 @@ export default function DriftWhichChangedViz() {
   return (
     <SceneShell
       eyebrow="어느 칸이 변했나"
-      title="세 drift는 같은 그림에서 서로 다른 칸을 움직입니다"
-      description="위 칸은 prompt 길이의 분포이고, 곡선 모양은 설명용(가정)입니다."
+      title="세 drift는 같은 그림의 서로 다른 칸을 움직인다"
+      description="위 칸은 prompt 길이의 분포이며 곡선 모양은 설명용(가정)이다."
       ariaLabel="입력 분포, 입력과 정답의 관계, 결과 지표 세 칸 중 data, concept, performance drift가 바꾸는 칸"
       scenes={SCENES}
       render={(active) => {

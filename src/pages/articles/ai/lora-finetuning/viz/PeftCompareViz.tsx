@@ -9,7 +9,7 @@ const rows = [
 export default function PeftCompareViz() {
   return (
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
-      <figcaption><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Adaptation boundary</p><p className="mt-1 font-semibold">무엇을 학습하고 저장하며 실행하는지 분리합니다</p></figcaption>
+      <figcaption><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Adaptation boundary</p><p className="mt-1 font-semibold">무엇을 학습·저장하고 무엇을 실행하는지 가른다</p></figcaption>
       <ResponsiveVizTable columns={["방법", "Trainable", "Forward", "Task artifact", "주의할 경계"]} rows={rows} desktopMinWidthClassName="min-w-[44rem]" />
     </figure>
   );

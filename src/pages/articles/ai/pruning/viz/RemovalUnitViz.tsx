@@ -15,9 +15,9 @@ const REMOVED_CHANNEL = 2;
 const NEXT_ROWS = 3;
 
 const SCENES = [
-  { label: "Individual weight · 아무 자리나 50%", summary: `${TOTAL_KEPT}/32 = 50%`, note: "행렬 전체로는 절반을 지웠지만 네 칸 묶음마다 남은 수가 3, 1, 2, 3, 1, 3, 2, 1로 들쭉날쭉합니다. 이런 불규칙한 자리를 계산에서 빼려면 value뿐 아니라 index와 sparse kernel이 필요합니다." },
-  { label: "N:M group · 2:4", summary: "모든 묶음 2/4 · 전체 16/32", note: "2:4는 네 자리마다 정확히 두 자리를 남깁니다. 전체 비율은 앞 장면과 같은 50%지만, 앞의 mask는 이 규칙을 지키지 않으므로 2:4 mask가 아닙니다." },
-  { label: "Channel · 연결된 dimension 전체", summary: "출력 4→3 · 다음 layer 입력 4→3", note: "현재 layer의 출력 channel 2를 지우면 그 channel을 입력으로 받던 다음 layer의 열 2도 함께 사라집니다. 남은 두 행렬은 3×8과 3×3의 더 작은 dense 행렬입니다. Residual·projection 경로가 같은 dimension을 쓰면 그 shape도 맞춰야 합니다." },
+  { label: "Individual weight · 아무 자리나 50%", summary: `${TOTAL_KEPT}/32 = 50%`, note: "행렬 전체로는 절반을 지웠지만 네 칸 묶음마다 남은 수가 3, 1, 2, 3, 1, 3, 2, 1로 들쭉날쭉하다. 이런 불규칙한 자리를 계산에서 빼려면 value에 더해 index와 sparse kernel이 있어야 한다." },
+  { label: "N:M group · 2:4", summary: "모든 묶음 2/4 · 전체 16/32", note: "2:4는 네 자리마다 정확히 두 자리를 남긴다. 전체 비율은 앞 장면과 똑같이 50%지만, 앞의 mask는 이 규칙을 지키지 않으니 2:4 mask가 아니다." },
+  { label: "Channel · 연결된 dimension 전체", summary: "출력 4→3 · 다음 layer 입력 4→3", note: "현재 layer의 출력 channel 2를 지우면, 그 channel을 입력으로 받던 다음 layer의 열 2도 함께 사라진다. 남는 두 행렬은 3×8과 3×3의 더 작은 dense 행렬이다. Residual·projection 경로가 같은 dimension을 쓰면 그 shape도 맞춰야 한다." },
 ] as const;
 
 function Cell({ on, dashed = false }: { on: boolean; dashed?: boolean }) {
@@ -124,8 +124,8 @@ export default function RemovalUnitViz() {
   return (
     <PruningSceneShell
       eyebrow="제거 단위"
-      title="무엇을 한 단위로 지웠는지에 따라 남는 모양이 다릅니다"
-      description="칸 하나가 weight 하나이고, 파란 칸은 남긴 weight, 점선 칸은 지운 weight입니다. 행렬 크기와 지운 자리는 설명용 가정입니다."
+      title="무엇을 한 단위로 지웠느냐에 따라 남는 모양이 다르다"
+      description="칸 하나가 weight 하나이고, 파란 칸은 남긴 weight, 점선 칸은 지운 weight다. 행렬 크기와 지운 자리는 설명용 가정이다."
       ariaLabel="임의 50퍼센트 mask, 2:4 mask, channel 제거가 행렬에 남기는 모양 비교"
       scenes={SCENES}
       render={(active) => <Picture active={active} />}

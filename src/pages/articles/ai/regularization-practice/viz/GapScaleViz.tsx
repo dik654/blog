@@ -14,9 +14,9 @@ const fmt = (value: number) => value.toFixed(2).replace(/^0/, "");
 const gapOf = (item: { train: number; val: number }) => Math.round((item.val - item.train) * 100) / 100;
 
 const SCENES = [
-  { label: "사례 A", summary: `${fmt(CASES[0].val)} − ${fmt(CASES[0].train)} = ${fmt(gapOf(CASES[0]))}`, note: "같은 checkpoint를 같은 loss로 잰 두 평균입니다. 두 막대 끝의 차이, 곧 빨간 칸이 관측 gap G=.13입니다.", show: [true, false] },
-  { label: "사례 B", summary: `${fmt(CASES[1].val)} − ${fmt(CASES[1].train)} = ${fmt(gapOf(CASES[1]))}`, note: "Gap은 .02로 사례 A보다 훨씬 작습니다. 하지만 train loss .80부터 이미 높습니다.", show: [false, true] },
-  { label: "같은 눈금에 놓기", summary: "작은 gap ≠ 좋은 일반화", note: "Gap만 보면 B가 나아 보이지만, B는 train data조차 충분히 맞추지 못한 상태일 수 있습니다. 이런 상태를 underfitting이라 부르며, gap과 함께 두 loss의 절대 높이도 봐야 하는 이유입니다.", show: [true, true] },
+  { label: "사례 A", summary: `${fmt(CASES[0].val)} − ${fmt(CASES[0].train)} = ${fmt(gapOf(CASES[0]))}`, note: "같은 checkpoint를 같은 loss로 잰 두 평균이다. 두 막대 끝의 차이, 곧 빨간 칸이 관측 gap G=.13이다.", show: [true, false] },
+  { label: "사례 B", summary: `${fmt(CASES[1].val)} − ${fmt(CASES[1].train)} = ${fmt(gapOf(CASES[1]))}`, note: "Gap은 .02로 사례 A보다 훨씬 작다. 하지만 train loss는 .80부터 이미 높다.", show: [false, true] },
+  { label: "같은 눈금에 놓기", summary: "작은 gap ≠ 좋은 일반화", note: "Gap만 보면 B가 나아 보이지만 B는 train data조차 충분히 맞추지 못한 상태일 수 있다. 이런 상태가 underfitting이고, gap과 함께 두 loss의 절대 높이까지 봐야 하는 이유다.", show: [true, true] },
 ] as const;
 
 function LossBar({ label, value, color, visible }: { label: string; value: number; color: string; visible: boolean }) {
@@ -52,9 +52,9 @@ export default function GapScaleViz() {
   return (
     <SceneShell
       eyebrow="같은 loss 눈금 · 0 ~ 1.0"
-      title="Gap이 작다고 일반화가 좋다는 뜻은 아닙니다"
-      description="막대 길이는 같은 checkpoint의 평균 loss이고, 낮을수록 좋습니다. 빨간 칸이 validation에서 train을 뺀 관측 gap입니다."
-      note="두 사례의 숫자는 본문 해석의 예시값입니다."
+      title="Gap이 작다고 일반화가 좋다는 뜻은 아니다"
+      description="막대 길이는 같은 checkpoint의 평균 loss이고 낮을수록 좋다. 빨간 칸이 validation에서 train을 뺀 관측 gap이다."
+      note="두 사례의 숫자는 본문 해석의 예시값이다."
       ariaLabel="train과 validation loss의 두 사례에서 gap의 크기와 두 loss의 절대 높이 비교"
       scenes={SCENES}
       render={(active) => (

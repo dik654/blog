@@ -17,10 +17,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "prompt·model·옵션을 묶어 cache key를 만듭니다. 아직 어느 계층도 조회하지 않았습니다.",
-  "Exact-match는 문자열이 완전히 같은 항목을 찾습니다. 이번 요청과 같은 문자열이 없어 miss입니다.",
-  "Semantic은 요청 embedding의 유사도를 비교합니다. 가장 가까운 후보 0.97이 threshold 0.95를 넘어 hit입니다.",
-  "Semantic에서 hit했으므로 retrieval·LLM 호출은 실행하지 않고 결과를 반환합니다. 처음 hit한 캐시에서 탐색이 끝납니다.",
+  "prompt·model·옵션을 묶어 cache key를 만든다. 아직 어느 계층도 조회하지 않았다.",
+  "Exact-match는 문자열이 완전히 같은 항목을 찾는다. 이번 요청과 같은 문자열이 없어 miss다.",
+  "Semantic은 요청 embedding의 유사도를 비교한다. 가장 가까운 후보가 0.97로 threshold 0.95를 넘어 hit이다.",
+  "Semantic에서 hit했으니 retrieval·LLM 호출 없이 결과를 돌려준다. 탐색은 처음 hit한 캐시에서 끝난다.",
 ] as const;
 
 type LayerState = "pending" | "checking" | "miss" | "hit" | "skipped";
@@ -110,9 +110,9 @@ export default function LlmApplicationCachingViz() {
   return (
     <VizFrame
       eyebrow="Cache lookup 순서"
-      title="요청은 cache 계층을 순서대로 통과하다가 hit한 자리에서 멈춥니다"
-      description="같은 3개 단계(Exact-match·Semantic 캐시와 Retrieval·LLM 실행)가 각 장면에서 대기 → 조회 중 → miss/hit/건너뜀 상태로 바뀝니다."
-      note="0.97·0.95 같은 유사도 값은 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이 아닙니다."
+      title="요청은 cache 계층을 차례로 지나다 hit한 자리에서 멈춘다"
+      description="같은 3개 단계(Exact-match·Semantic 캐시와 Retrieval·LLM 실행)가 장면마다 대기 → 조회 중 → miss/hit/건너뜀으로 상태를 바꾼다."
+      note="0.97·0.95 같은 유사도 값은 절차를 보이기 위한 예시이며 특정 배포의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

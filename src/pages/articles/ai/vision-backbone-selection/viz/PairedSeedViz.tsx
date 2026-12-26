@@ -39,22 +39,22 @@ const SCENES = [
   {
     label: "같은 seed끼리 잇기",
     summary: "seed 1의 A ↔ seed 1의 B",
-    note: "seed는 학습·평가에 쓰는 난수 시작값입니다. 같은 seed의 A(원)와 B(네모)를 선으로 이었습니다. 축은 macro recall이며 숫자는 표의 설명용 가정입니다.",
+    note: "seed는 학습·평가에 쓰는 난수 시작값이다. 같은 seed의 A(원)와 B(네모)를 선으로 이었다. 축은 macro recall이며 숫자는 표의 설명용 가정이다.",
   },
   {
     label: "차이만 남기기",
     summary: "+0.2 · +1.4 · +0.5 · +1.1 · +0.8",
-    note: "각 줄에서 B−A를 먼저 뺍니다. 이제 막대 하나가 한 seed 안의 차이이고, 축은 recall이 아니라 차이(point)입니다.",
+    note: "줄마다 B−A를 먼저 뺀다. 이제 막대 하나는 한 seed 안의 차이이고, 축은 recall이 아니라 차이(point)다.",
   },
   {
     label: "차이의 평균",
     summary: `4.0 ÷ 5 = ${signed(MEAN)}`,
-    note: "다섯 차이를 더하면 4.0, 5로 나누면 평균 +0.8 point입니다. 점선이 그 평균입니다.",
+    note: "다섯 차이를 더하면 4.0, 5로 나누면 평균 +0.8 point다. 점선이 그 평균이다.",
   },
   {
     label: "흩어짐에서 standard error로",
     summary: `√(${SQ_SUM.toFixed(2)} ÷ 4) ÷ √5 ≈ ${SE.toFixed(2)}`,
-    note: `막대 끝이 평균에서 벗어난 폭(−0.6, +0.6, −0.3, +0.3, 0)을 제곱해 더하면 ${SQ_SUM.toFixed(2)}입니다. 4로 나눠 제곱근을 취한 표본 표준편차 ≈ ${SD.toFixed(3)}를 √5로 나누면 standard error ≈ ${SE.toFixed(2)}입니다. standard error는 평균 차이가 얼마나 흔들릴 수 있는지의 크기이며, 띠는 평균 ± 그 값입니다.`,
+    note: `막대 끝이 평균에서 벗어난 폭(−0.6, +0.6, −0.3, +0.3, 0)을 제곱해 더하면 ${SQ_SUM.toFixed(2)}이다. 4로 나눠 제곱근을 취한 표본 표준편차 ≈ ${SD.toFixed(3)}를 √5로 나누면 standard error ≈ ${SE.toFixed(2)}가 된다. standard error는 평균 차이가 얼마나 흔들릴 수 있는지를 나타내는 크기이며, 띠는 평균 ± 그 값이다.`,
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function PairedSeedViz() {
   return (
     <SceneShell
       eyebrow="짝지은 비교"
-      title="seed마다 차이를 먼저 빼고 평균을 냅니다"
-      description="한 줄이 seed 하나입니다. 숫자는 위 표의 설명용 가정이며 실제 모델 측정값이 아닙니다."
+      title="seed마다 차이를 먼저 뺀 다음 평균을 낸다"
+      description="한 줄이 seed 하나다. 숫자는 위 표의 설명용 가정이며 실제 모델 측정값이 아니다."
       ariaLabel="seed 다섯 개에서 후보 A와 B의 recall 차이, 평균, standard error 계산"
       scenes={SCENES}
       render={(active) => {

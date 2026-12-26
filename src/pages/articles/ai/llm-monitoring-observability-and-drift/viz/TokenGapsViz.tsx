@@ -24,9 +24,9 @@ const MUTED = "#94a3b8";
 const ACCENT = "#2563eb";
 
 const SCENES = [
-  { label: "첫 token까지", summary: `TTFT ${TTFT}초`, note: "요청이 도착하고 0.4초 뒤에 첫 token이 나옵니다. 전체 3.6초 가운데 이 앞부분은 아직 token을 쏟아 내는 구간이 아닙니다." },
-  { label: "이후 간격은 N−1개", summary: `255칸 × ${ITL_MS.toFixed(1)}ms ≈ ${GEN.toFixed(1)}초`, note: "token이 256개면 그 사이 간격은 255개입니다. 첫 token 자리는 TTFT가 이미 잡았으므로 식에 N−1이 들어갑니다. 촘촘한 눈금 256개가 token이고, 12.5ms는 평균이라 눈금을 고르게 그렸습니다." },
-  { label: "생성 구간으로 나눕니다", summary: `${N} ÷ ${GEN.toFixed(1)} = ${RATE} token/s`, note: `Throughput은 생성 구간 3.2초로 나눕니다. 전체 3.6초로 나누면 약 ${Math.round(WRONG)}이 되어 첫 token을 기다린 시간까지 섞입니다.` },
+  { label: "첫 token까지", summary: `TTFT ${TTFT}초`, note: "요청이 도착하고 0.4초 뒤에 첫 token이 나온다. 전체 3.6초에서 이 앞부분은 아직 token을 쏟아 내는 구간이 아니다." },
+  { label: "이후 간격은 N−1개", summary: `255칸 × ${ITL_MS.toFixed(1)}ms ≈ ${GEN.toFixed(1)}초`, note: "token이 256개면 그 사이 간격은 255개다. 첫 token의 자리는 TTFT가 이미 잡았으므로 식에 N−1이 들어간다. 촘촘한 눈금 256개가 token이고, 12.5ms는 평균이라 눈금을 고르게 그렸다." },
+  { label: "생성 구간으로 나눈다", summary: `${N} ÷ ${GEN.toFixed(1)} = ${RATE} token/s`, note: `Throughput은 생성 구간 3.2초로 나눈다. 전체 3.6초로 나누면 약 ${Math.round(WRONG)}이 되어 첫 token을 기다린 시간까지 섞인다.` },
 ] as const;
 
 const TICKS = Array.from({ length: N }, (_, i) => tx(TTFT) + (i / (N - 1)) * (tx(TOTAL) - tx(TTFT)));
@@ -35,8 +35,8 @@ export default function TokenGapsViz() {
   return (
     <SceneShell
       eyebrow="256 token의 시간표"
-      title="첫 token 전 0.4초와 이후 3.2초를 갈라야 식이 읽힙니다"
-      description="가로축은 요청 도착부터의 초입니다(길이 비례). ITL은 연속된 두 token 사이의 평균 간격이고, 숫자는 본문 TTFT·throughput 식의 예입니다."
+      title="첫 token 앞의 0.4초와 뒤의 3.2초를 갈라야 식이 읽힌다"
+      description="가로축은 요청이 도착한 뒤의 초(길이 비례)다. ITL은 이어지는 두 token 사이의 평균 간격이고, 숫자는 본문 TTFT·throughput 식의 예다."
       ariaLabel="TTFT 0.4초 뒤 256개 token이 3.2초에 걸쳐 나와 초당 80 token이 되는 시간축"
       scenes={SCENES}
       render={(active) => (

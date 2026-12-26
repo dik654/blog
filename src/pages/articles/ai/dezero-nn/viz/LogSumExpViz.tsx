@@ -22,25 +22,25 @@ const SCENES = [
     label: "그대로 exp하면 넘침",
     summary: "e¹⁰⁰⁰ ≈ 10⁴³⁴",
     reveal: 0,
-    note: "e¹⁰⁰⁰은 약 10⁴³⁴(1000÷ln10 ≈ 434)로, 배정밀도 부동소수점의 상한(약 1.8×10³⁰⁸)을 넘어 계산 단계에서 표현할 수 없습니다.",
+    note: "e¹⁰⁰⁰은 약 10⁴³⁴(1000÷ln10 ≈ 434)로, 배정밀도 부동소수점의 상한(약 1.8×10³⁰⁸)을 넘어 계산 단계에서 표현할 수 없다.",
   },
   {
     label: "행 최댓값 1002를 뺌",
     summary: `exp 합 = ${f(SUM, 4)}`,
     reveal: 1,
-    note: "같은 행의 최댓값 1002를 모든 logit에서 빼면 −2, −1, 0이 되어 exp 값이 1을 넘지 않습니다.",
+    note: "같은 행의 최댓값 1002를 모든 logit에서 빼면 −2, −1, 0이 되어 exp 값이 1을 넘지 않는다.",
   },
   {
     label: "확률은 그대로",
     summary: `${f(PROBS[0], 3)} · ${f(PROBS[1], 3)} · ${f(PROBS[2], 3)}`,
     reveal: 2,
-    note: "모든 항에서 같은 e¹⁰⁰²이 빠졌으므로 분자와 분모에서 약분됩니다. 원래 logits로 계산했을 softmax와 같은 확률입니다.",
+    note: "모든 항에서 같은 e¹⁰⁰²이 빠졌으니 분자와 분모에서 약분된다. 원래 logits로 계산했을 softmax와 확률이 같다.",
   },
   {
     label: "loss는 뺀 값을 다시 더함",
     summary: `loss = ${f(LOSS, 4)}`,
     reveal: 3,
-    note: `log-sum-exp = 1002 + ln ${f(SUM, 4)} = ${f(LSE, 4)}입니다. 정답 class 3의 logit 1002를 빼면 ${f(LOSS, 4)}이고, −ln ${f(PROBS[2], 4)}와 같습니다.`,
+    note: `log-sum-exp = 1002 + ln ${f(SUM, 4)} = ${f(LSE, 4)}다. 정답 class 3의 logit 1002를 빼면 ${f(LOSS, 4)}이고, −ln ${f(PROBS[2], 4)}와 같다.`,
   },
 ];
 
@@ -106,8 +106,8 @@ export default function LogSumExpViz() {
   return (
     <SceneShell
       eyebrow="log-sum-exp trick"
-      title="최댓값을 빼도 확률은 그대로이고 exp만 작아집니다"
-      description="sample 한 행의 logits 1000·1001·1002와 정답 class 3은 그림을 위한 가정입니다. logit은 softmax에 들어가기 전의 class별 점수입니다."
+      title="최댓값을 빼도 확률은 그대로이고 exp만 작아진다"
+      description="sample 한 행의 logits 1000·1001·1002와 정답 class 3은 그림을 위한 가정이다. logit은 softmax에 넣기 전의 class별 점수다."
       ariaLabel="큰 logit에서 행 최댓값을 빼 softmax와 cross-entropy를 안정적으로 계산하는 네 장면"
       scenes={SCENES}
       render={(scene) => <Table reveal={SCENES[scene].reveal} />}

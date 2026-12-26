@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TD_ROUTE } from "./viz/section-flows.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -25,8 +27,9 @@ export default function Overview() {
   return (
     <section id="overview" data-teach-level="0" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        테이블 딥러닝은 “row를 어떤 표현으로 바꿀 것인가”에서 출발합니다
+        테이블 딥러닝의 출발점은 “row를 어떤 표현으로 바꿀 것인가”다
       </h2>
+      <ShortExplainer spec={TD_ROUTE} />
       <figure
         data-viz="tabular-reading-route"
         className="not-prose my-8 min-w-0 border-y border-border bg-background py-5 sm:py-6"
@@ -34,7 +37,7 @@ export default function Overview() {
         <figcaption>
           <p className="text-xs font-bold text-primary">읽는 순서</p>
           <p className="mt-2 text-lg font-semibold">
-            모델 이름보다 네 질문을 순서대로 확인합니다
+            모델 이름보다 네 질문을 차례로 확인한다
           </p>
         </figcaption>
         <div className="mt-6 border border-border">
@@ -52,22 +55,13 @@ export default function Overview() {
       </figure>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="text-lg leading-8">
-          은행의 고객 표 한 줄에는 나이 42세, 지역 서울, 최근 30일 결제액 37만
-          원처럼 뜻과 단위가 다른 column이 나란히 놓입니다. 순서가 의미인
-          문장이나 가까운 pixel이 연결된 이미지와 달리, 표에는 모든 문제에
-          공통인 이웃 구조가 없습니다. 따라서 모델은 column의 의미를 보존하면서
-          한 row 안의 조건부 관계를 찾아야 합니다.
+          은행 고객 표의 한 줄에는 나이 42세, 지역 서울, 최근 30일 결제액 37만 원처럼 뜻과 단위가 다른 column이 나란히 놓인다. 순서 자체가 의미인 문장이나 가까운 pixel끼리 이어지는 이미지와 달리, 표에는 모든 문제에 통하는 이웃 구조가 없다. 그래서 모델은 column의 뜻을 지키면서 row 하나 안의 조건부 관계를 찾아야 한다.
         </p>
         <p>
-          수치형·범주형 feature가 섞인 중소 규모 표에서는 tree boosting이 강한
-          baseline인 경우가 많습니다. tree 쪽은 scale 정규화 없이 threshold를
-          찾고 불규칙한 구간 경계를 작은 data에서도 직접 만들 수 있기
-          때문입니다.
+          수치형과 범주형 feature가 섞인 중소 규모 표에서는 tree boosting이 강한 baseline일 때가 많다. tree는 scale 정규화 없이 threshold를 찾고, 불규칙한 구간 경계도 작은 data에서 직접 만들어 낼 수 있기 때문이다.
         </p>
         <p>
-          TabNet은 row마다 여러 차례 feature를 골라 처리하고 FT-Transformer는 각
-          column을 vector token으로 바꿔 상호작용을 학습합니다. 그렇다고 어느
-          구조가 모든 표에서 기본 승자가 되지는 않습니다.
+          TabNet은 row마다 여러 번에 걸쳐 feature를 골라 처리하고, FT-Transformer는 column마다 vector token으로 바꿔 상호작용을 학습한다. 그렇다고 어느 구조가 모든 표에서 기본 승자가 되는 것은 아니다.
         </p>
         <p>
           이 글은{" "}
@@ -78,8 +72,7 @@ export default function Overview() {
           <Link to="/cs/ai/attention-theory#self-attention">
             self-attention의 정본 설명
           </Link>
-          을 재사용합니다. 전처리와 attention을 다시 정의하지 않고, 이들이
-          tabular representation에서 맡는 역할과 선택 근거만 확장합니다.
+          을 다시 쓴다. 전처리와 attention은 새로 정의하지 않고, 이들이 tabular representation에서 맡는 역할과 선택 근거만 넓혀 간다.
         </p>
       </div>
 
@@ -89,10 +82,7 @@ export default function Overview() {
         question="서로 뜻이 다른 column을 neural model은 어떤 공통 경로로 prediction까지 보낼까?"
         idea={
           <>
-            먼저 schema가 raw row를 단위와 category가 명확한 feature vector로
-            바꾸고, encoder가 task에 유용한 representation을 학습합니다.
-            Prediction head는 그 representation만 받아 target 형식의 output을
-            냅니다.
+            먼저 schema가 raw row를 단위와 category가 분명한 feature vector로 바꾸면, encoder가 task에 쓸 representation을 학습한다. Prediction head는 그 representation만 받아 target 형식의 output을 낸다.
           </>
         }
         formula={String.raw`\hat y_i=h_{\phi}\!\left(\operatorname{Enc}_{\theta}\!\left(T_{\text{schema}}(x_i)\right)\right)`}
@@ -123,33 +113,33 @@ export default function Overview() {
             symbol: "x_i",
             name: "raw row",
             description:
-              "한 entity와 cutoff에 해당하는 수치형·범주형 관측값입니다.",
+              "entity 하나와 cutoff 하나에 해당하는 수치형·범주형 관측값.",
           },
           {
             symbol: "T_schema",
             name: "schema transform",
             description:
-              "단위·결측·category vocabulary·available-time 규칙을 적용하며 training과 serving에서 같아야 합니다.",
+              "단위·결측·category vocabulary·available-time 규칙을 적용하며, training과 serving에서 똑같아야 한다.",
           },
           {
             symbol: "Enc_θ",
             name: "learned encoder",
             description:
-              "TabNet step이나 FT-Transformer block으로 row representation을 만드는 학습 함수입니다.",
+              "TabNet step이나 FT-Transformer block으로 row representation을 만드는 학습 함수.",
           },
           {
             symbol: "h_φ",
             name: "prediction head",
             description:
-              "Representation을 class logit이나 regression value로 바꿉니다.",
+              "Representation을 class logit이나 regression value로 바꾼다.",
           },
         ]}
         assumptions={[
-          "각 row의 entity·cutoff·target horizon이 먼저 정의돼 있습니다.",
-          "Schema transform은 training fold에서만 fit하고 serving artifact로 고정합니다.",
-          "Representation의 복잡성은 같은 split과 tuning budget의 baseline에서 검증합니다.",
+          "row마다 entity·cutoff·target horizon을 먼저 정의해 둔다.",
+          "Schema transform은 training fold에서만 fit하고 serving artifact로 고정한다.",
+          "Representation이 복잡해진 만큼의 값어치는 같은 split과 tuning budget의 baseline에서 검증한다.",
         ]}
-        interpretation="딥러닝의 추가 가치는 schema 규칙을 없애는 데 있지 않습니다. 같은 유효 input에서 encoder가 baseline보다 재사용 가능한 representation을 학습하는지가 핵심입니다."
+        interpretation="딥러닝이 더하는 값어치는 schema 규칙을 없애는 데서 나오지 않는다. 핵심은 같은 유효 input에서 encoder가 baseline보다 다시 쓸 만한 representation을 학습하느냐다."
       />
     </section>
   );

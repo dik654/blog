@@ -14,7 +14,7 @@ const SCENES = [
   {
     label: "우연히 같은 경우",
     summary: "Q(3.4) = 3 · 3 + Q(0.4) = 3",
-    note: "Base code 3(값 3.0)에 delta 0.4를 더하면 3.4이고, 다시 quantize하면 가장 가까운 칸 3으로 돌아갑니다. Delta만 따로 quantize한 Q(0.4)=0을 원래 code에 더해도 3입니다. 이런 칸에서는 두 값이 우연히 같습니다.",
+    note: "Base code 3(값 3.0)에 delta 0.4를 더하면 3.4이고, 다시 quantize하면 가장 가까운 칸 3으로 돌아간다. Delta만 따로 quantize한 Q(0.4)=0을 원래 code에 더해도 3이다. 이런 칸에서는 두 값이 우연히 같다.",
     scale: 1,
     marks: [
       { v: 3, kind: "base", row: 0, label: "q_W 3" },
@@ -27,7 +27,7 @@ const SCENES = [
   {
     label: "끝 칸에서 잘림 (clipping)",
     summary: "Q(7.6) = 7 · 7 + Q(0.6) = 8",
-    note: "끝 칸 7에 있던 weight에 0.6을 더하면 7.6입니다. Scale을 1로 그대로 둔다면(가정) 격자에 8이 없으므로 다시 quantize하면 7로 잘립니다. 반면 원래 code에 Q(0.6)=1을 더하면 8이 되어 둘이 달라집니다.",
+    note: "끝 칸 7에 있던 weight에 0.6을 더하면 7.6이다. Scale을 1 그대로 두면(가정) 격자에 8이 없어 다시 quantize할 때 7로 잘린다. 원래 code에 Q(0.6)=1을 더하면 8이 되니 둘이 달라진다.",
     scale: 1,
     marks: [
       { v: 7, kind: "base", row: 0, label: "q_W 7" },
@@ -40,7 +40,7 @@ const SCENES = [
   {
     label: "Scale을 다시 정하면",
     summary: "scale 1 → 1.2 · delta 0인 값도 1.0 → 1.2",
-    note: "두 weight가 scale 하나를 함께 쓰고, 가장 큰 절댓값이 끝 칸에 오도록 scale을 정한다고 합시다(가정). 첫째 값이 7.0+1.4=8.4가 되면 새 scale은 8.4÷7=1.2이고 칸 간격이 1.2로 넓어집니다. Delta가 0이던 둘째 값 1.0은 가장 가까운 칸 1.2로 바뀌어 0.2의 새 오차가 생깁니다.",
+    note: "두 weight가 scale 하나를 함께 쓰고, 가장 큰 절댓값이 끝 칸에 오도록 scale을 정한다고 하자(가정). 첫째 값이 7.0+1.4=8.4가 되면 새 scale은 8.4÷7=1.2이고 칸 간격도 1.2로 넓어진다. Delta가 0이던 둘째 값 1.0은 가장 가까운 칸 1.2로 바뀌어 0.2의 새 오차가 생긴다.",
     scale: 1.2,
     marks: [
       { v: 7, kind: "base", row: 0, label: "① 7.0" },
@@ -68,8 +68,8 @@ export default function RequantizeGridViz() {
   return (
     <SceneShell
       eyebrow="Requantization"
-      title="Delta를 더한 뒤 다시 quantize하면 칸이 새로 정해집니다"
-      description="Quantize(Q)는 실수를 가장 가까운 격자 칸(code)으로 반올림하고 끝 칸 밖의 값은 끝 칸으로 자르는(clipping) 연산이고, dequantize는 code에 scale을 곱해 값으로 되돌립니다. 그림의 격자는 칸 0~7, 처음 scale 1인 설명용 가정이며 실제 4-bit 형식이 아닙니다."
+      title="Delta를 더한 뒤 다시 quantize하면 칸이 새로 정해진다"
+      description="Quantize(Q)는 실수를 가장 가까운 격자 칸(code)으로 반올림하고 끝 칸 밖의 값은 끝 칸으로 자르는(clipping) 연산이며, dequantize는 code에 scale을 곱해 값으로 되돌린다. 그림의 격자는 칸 0~7, 처음 scale 1인 설명용 가정일 뿐 실제 4-bit 형식이 아니다."
       ariaLabel="격자 위에서 delta를 더한 값을 다시 quantize할 때 원래 code에 delta만 더한 값과 비교"
       scenes={SCENES}
       render={(active) => {

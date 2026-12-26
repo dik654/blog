@@ -3,27 +3,27 @@ import { Link } from "react-router-dom";
 const STEPS = [
   {
     label: "원인 진단",
-    detail: "두 오차의 차이를 재고 leakage·noise·shift를 먼저 배제합니다.",
+    detail: "두 오차의 차이를 재고 leakage·noise·shift를 먼저 배제한다.",
     href: "/cs/ai/regularization-practice#audit",
   },
   {
     label: "경로 무작위화",
-    detail: "Dropout mask가 activation의 평균과 분산을 어떻게 바꾸는지 봅니다.",
+    detail: "Dropout mask가 activation의 평균과 분산을 어떻게 바꾸는지 본다.",
     href: "/cs/ai/dropout-regularization#mask",
   },
   {
     label: "가중치 축소",
-    detail: "Task gradient와 parameter shrink 경로를 분리합니다.",
+    detail: "Task gradient와 parameter shrink 경로를 분리한다.",
     href: "/cs/ai/weight-decay#sgd-equivalence",
   },
   {
     label: "궤적 선택",
-    detail: "Validation event에서 멈출 시점과 반환할 checkpoint를 고릅니다.",
+    detail: "Validation event에서 멈출 시점과 반환할 checkpoint를 고른다.",
     href: "/cs/ai/early-stopping#state-machine",
   },
   {
     label: "정답 재분배",
-    detail: "One-hot 질량 일부를 다른 class로 옮겨 loss target을 바꿉니다.",
+    detail: "One-hot 질량 일부를 다른 class로 옮겨 loss target을 바꾼다.",
     href: "/cs/ai/label-smoothing#target",
   },
 ] as const;
@@ -37,28 +37,28 @@ export type RegularizationFamilyArticle =
 
 const QUESTIONS: Record<RegularizationFamilyArticle, string> = {
   diagnosis:
-    "Train–validation gap이 커졌을 때 바로 regularizer를 추가하지 않고 어떤 원인부터 배제해야 합니까?",
+    "Train–validation gap이 커졌을 때 바로 regularizer를 추가하지 않고 어떤 원인부터 배제해야 할까?",
   dropout:
-    "Activation 일부를 무작위로 끄면서 train과 eval의 평균 크기를 어떻게 맞춥니까?",
+    "Activation 일부를 무작위로 끄면서 train과 eval의 평균 크기를 어떻게 맞출까?",
   "weight-decay":
-    "Task gradient와 parameter 축소는 SGD와 AdamW에서 어디에서 만나고 무엇을 따로 기록해야 합니까?",
+    "Task gradient와 parameter 축소는 SGD와 AdamW에서 어디에서 만나고 무엇을 따로 기록해야 할까?",
   "early-stopping":
-    "Validation 궤적에서 언제 멈추고 어느 checkpoint를 반환할지 어떤 상태로 결정합니까?",
+    "Validation 궤적에서 언제 멈추고 어느 checkpoint를 반환할지 어떤 상태로 결정할까?",
   "label-smoothing":
-    "One-hot 정답의 probability mass를 어떻게 다시 나누고 다른 soft target과 어떻게 결합합니까?",
+    "One-hot 정답의 probability mass를 어떻게 다시 나누고 다른 soft target과 어떻게 결합할까?",
 };
 
 const FINDINGS: Record<RegularizationFamilyArticle, string> = {
   diagnosis:
-    "관측 gap은 원인의 증명이 아닙니다. 같은 checkpoint·loss·전처리로 두 split을 잰 뒤 leakage·pipeline mismatch·label noise·distribution shift를 배제하고, 그 뒤 한 regularization 축만 바꿉니다.",
+    "관측 gap은 원인의 증명이 아니다. 같은 checkpoint·loss·전처리로 두 split을 잰 뒤 leakage·pipeline mismatch·label noise·distribution shift를 배제하고, 그 뒤 한 regularization 축만 바꾼다.",
   dropout:
-    "Dropout은 train forward에서 Bernoulli mask와 1/q scaling으로 평균을 맞추고 분산을 추가합니다. 일반 eval은 mask를 끄며, 평균 보존이 nonlinear network 출력 보존을 뜻하지는 않습니다.",
+    "Dropout은 train forward에서 Bernoulli mask와 1/q scaling으로 평균을 맞추고 분산을 추가한다. 일반 eval은 mask를 끄며, 평균 보존이 nonlinear network 출력 보존을 뜻하지는 않는다.",
   "weight-decay":
-    "Plain SGD에서는 L2 gradient와 direct shrink를 같은 식으로 정리할 수 있지만 AdamW에서는 task direction의 adaptive preconditioning과 weight shrink를 분리합니다. 모든 trainable parameter가 정확히 한 group에 속해야 합니다.",
+    "Plain SGD에서는 L2 gradient와 direct shrink를 같은 식으로 정리할 수 있지만 AdamW에서는 task direction의 adaptive preconditioning과 weight shrink를 분리한다. 모든 trainable parameter가 정확히 한 group에 속해야 한다.",
   "early-stopping":
-    "Early stopping은 validation event마다 best·bad counter를 갱신하는 상태 기계입니다. Stop 시점과 반환 artifact는 다를 수 있으며 model뿐 아니라 optimizer·scheduler·selection receipt도 함께 보존합니다.",
+    "Early stopping은 validation event마다 best·bad counter를 갱신하는 상태 기계다. Stop 시점과 반환 artifact는 다를 수 있으며 model뿐 아니라 optimizer·scheduler·selection receipt도 함께 보존한다.",
   "label-smoothing":
-    "Uniform label smoothing은 one-hot 질량의 ε를 K개 class에 다시 나눕니다. Mixup·distillation과 함께 쓰면 기법 이름이 아니라 적용 순서 뒤의 최종 target distribution을 계산해야 합니다.",
+    "Uniform label smoothing은 one-hot 질량의 ε를 K개 class에 다시 나눈다. Mixup·distillation과 함께 쓰면 기법 이름이 아니라 적용 순서 뒤의 최종 target distribution을 계산해야 한다.",
 };
 
 const META: Record<

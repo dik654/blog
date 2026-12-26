@@ -158,16 +158,16 @@ export function TuningContractViz() {
     "outer data에서 보고",
   ] as const;
   const notes = [
-    "Split·metric·training resource·seed policy가 같아야 configuration 차이만 비교할 수 있습니다.",
-    "Search algorithm보다 먼저 trial 한 건의 비용과 GPU분처럼 합산하는 전체 예산 상한을 정합니다.",
-    "Validation은 후보를 고르는 데이터입니다. 가장 좋은 validation 숫자를 최종 성능처럼 말하지 않습니다.",
-    "Outer data는 선택이 끝난 procedure를 한 번 평가합니다. 결과를 보고 다시 고치면 새 outer data가 필요합니다.",
+    "Split·metric·training resource·seed policy가 같아야 configuration 차이만 떼어 비교할 수 있다.",
+    "search algorithm보다 먼저 trial 한 건의 비용, 그리고 GPU분처럼 더해지는 전체 예산 상한을 정한다.",
+    "validation은 후보를 고르는 데이터다. 가장 좋은 validation 숫자를 최종 성능처럼 말하지 않는다.",
+    "outer data는 선택이 끝난 procedure를 한 번 평가한다. 결과를 보고 다시 고치면 새 outer data가 필요해진다.",
   ] as const;
   return (
     <Scene
       id="tuning-contract-viz"
       title="한 trial에서 최종 report까지"
-      description="네 데이터·결정 경계를 한 장면씩 따라갑니다."
+      description="네 데이터·결정 경계를 한 장면씩 따라간다."
       labels={labels}
       notes={notes}
     >
@@ -404,16 +404,16 @@ export function SearchSpaceDesignViz() {
     "실행 불가능 후보 제거",
   ] as const;
   const notes = [
-    "Depth는 integer, optimizer는 category, learning rate는 positive continuous처럼 값의 의미를 먼저 고정합니다.",
-    "10배 차이가 중요한 값은 log 좌표에서 같은 길이에 같은 확률을 줍니다.",
-    "Momentum은 SGD를 골랐을 때만 존재합니다. 없는 값을 0으로 채우면 다른 configuration과 의미가 겹칩니다.",
-    "Memory·latency·compatibility hard constraint는 평가 전에 적용하고, estimator 오차로 난 OOM은 FAIL로 남깁니다.",
+    "depth는 integer, optimizer는 category, learning rate는 positive continuous처럼 값의 뜻부터 고정한다.",
+    "10배 차이가 중요한 값은 log 좌표에서 같은 길이에 같은 확률을 준다.",
+    "momentum은 SGD를 골랐을 때만 있다. 없는 값을 0으로 채우면 다른 configuration과 뜻이 겹친다.",
+    "memory·latency·compatibility의 hard constraint는 평가 전에 적용하고, estimator 오차로 난 OOM은 FAIL로 남긴다.",
   ] as const;
   return (
     <Scene
       id="search-space-design-viz"
-      title="값 목록을 실행 가능한 분기 공간으로 만들기"
-      description="Type·scale·condition·feasibility가 후보 하나의 의미를 만드는 순서입니다."
+      title="값 목록을 실행 가능한 분기 공간으로"
+      description="type·scale·condition·feasibility가 후보 하나의 뜻을 만드는 순서다."
       labels={labels}
       notes={notes}
     >

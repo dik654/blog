@@ -14,22 +14,22 @@ const SCENES = [
   {
     label: "one-hot 곱으로 보면",
     summary: "[0, 0, 1, 0] × W = W₂",
-    note: "ID 2를 one-hot vector [0, 0, 1, 0]으로 바꿔 weight 행렬 W와 곱하면 네 행에 각각 0·0·1·0을 곱해 더하게 됩니다. 남는 것은 행 W₂ 하나뿐이고 나머지 계산은 모두 0을 만드는 데 쓰입니다.",
+    note: "ID 2를 one-hot vector [0, 0, 1, 0]으로 바꿔 weight 행렬 W와 곱하면 네 행에 각각 0·0·1·0을 곱해 더하게 된다. 남는 것은 행 W₂ 하나뿐이고 나머지 계산은 전부 0을 만드는 데 쓰인다.",
   },
   {
     label: "lookup",
     summary: "ID [2, 0, 2] → [W₂, W₀, W₂]",
-    note: "Embedding은 곱셈 없이 해당 행만 읽습니다. 입력이 [2, 0, 2]이면 출력은 [W₂, W₀, W₂]이고 결과는 one-hot 곱과 같습니다. backward를 위해 이 ID 목록을 기억해 둡니다.",
+    note: "Embedding은 곱셈 없이 해당 행만 읽는다. 입력이 [2, 0, 2]면 출력은 [W₂, W₀, W₂]이고 결과는 one-hot 곱과 같다. backward를 위해 이 ID 목록은 기억해 둔다.",
   },
   {
     label: "backward scatter-add",
     summary: "행 2 = 0.1 + 0.3 = 0.4",
-    note: "세 위치에 gradient 0.1, 0.2, 0.3이 내려왔다고 가정합니다. 기억한 ID대로 돌려보내면 ID 2가 두 번 나왔으므로 행 2에는 0.1과 0.3을 더한 0.4가, 행 0에는 0.2가 쌓입니다. 한 번도 쓰이지 않은 행 1과 3의 gradient는 0입니다.",
+    note: "세 위치에 gradient 0.1, 0.2, 0.3이 내려왔다고 가정한다. 기억한 ID대로 돌려보내면, ID 2가 두 번 나왔으니 행 2에는 0.1과 0.3을 더한 0.4가, 행 0에는 0.2가 쌓인다. 한 번도 쓰이지 않은 행 1과 3의 gradient는 0이다.",
   },
   {
     label: "더하지 않고 덮어쓰면",
     summary: "행 2 = 0.3 (0.1이 사라짐)",
-    note: "비교용 오답입니다. 같은 행에 값을 더하지 않고 대입하면 마지막에 온 0.3만 남고 첫 번째 위치의 기여 0.1이 사라집니다. 반복 ID fixture가 잡아야 하는 차이입니다.",
+    note: "비교용 오답이다. 같은 행에 값을 더하지 않고 대입하면 마지막에 온 0.3만 남고 첫 번째 위치의 기여 0.1이 사라진다. 반복 ID fixture가 잡아야 하는 차이다.",
   },
 ] as const;
 
@@ -37,8 +37,8 @@ export default function EmbeddingScatterViz() {
   return (
     <SceneShell
       eyebrow="Embedding"
-      title="같은 ID가 두 번 나오면 gradient도 같은 행에 두 번 쌓입니다"
-      description="왼쪽은 weight 행 4개, 오른쪽은 입력 ID 세 개입니다. 행 수, ID 목록과 gradient 값은 설명용 가정입니다."
+      title="같은 ID가 두 번 나오면 gradient도 같은 행에 두 번 쌓인다"
+      description="왼쪽은 weight 행 4개, 오른쪽은 입력 ID 세 개다. 행 수, ID 목록, gradient 값은 설명용 가정이다."
       ariaLabel="Embedding lookup과 반복 ID의 gradient scatter-add"
       scenes={SCENES}
       render={(active) => {

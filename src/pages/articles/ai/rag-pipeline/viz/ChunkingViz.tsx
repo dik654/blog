@@ -9,7 +9,7 @@ export default function ChunkingViz() {
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
       <figcaption>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Boundary and recovery</p>
-        <p className="mt-1 font-semibold">작은 child로 찾되 답할 때는 필요한 parent 구조를 복원합니다</p>
+        <p className="mt-1 font-semibold">작은 child로 찾고, 답할 때는 필요한 parent 구조를 되살린다</p>
       </figcaption>
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <div className="divide-y divide-border border-y border-border">
@@ -30,7 +30,7 @@ export default function ChunkingViz() {
             <p className="text-xs font-semibold text-muted-foreground">복원 parent</p>
             <p className="mt-1 text-sm leading-6">§4 기본 조건 + §4.1 예외 + 표 2 header와 해당 row</p>
           </div>
-          <p className="text-xs leading-5 text-muted-foreground">검색 precision과 generation에 필요한 문맥 크기를 같은 chunk 하나에 억지로 맡기지 않습니다.</p>
+          <p className="text-xs leading-5 text-muted-foreground">검색 precision과 generation에 필요한 문맥 크기를 chunk 하나에 억지로 떠맡기지 않는다.</p>
         </div>
       </div>
     </figure>

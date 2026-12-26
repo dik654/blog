@@ -38,9 +38,9 @@ export const PRUNING_LEARNING_NODES: readonly PruningLearningNode[] = [
     form: "explanation",
     parentHref: "/cs/ai?sub=ai-practical-compression",
     parentLabel: "모델 경량화",
-    question: "Weight에 0을 쓰는 일과 실제 계산을 없애는 일은 왜 다를까요?",
+    question: "Weight에 0을 쓰는 것과 실제 계산을 없애는 것은 왜 다를까?",
     closure:
-      "가지치기는 mask로 제거 대상을 정하지만, 실제 이득은 제거 단위와 저장 형식, 이를 읽는 kernel까지 이어져야 생깁니다.",
+      "가지치기는 mask로 제거 대상을 정하지만, 실제 이득은 제거 단위와 저장 형식, 이를 읽는 kernel까지 이어져야 생긴다.",
   },
   {
     id: "unstructured",

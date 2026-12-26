@@ -3,27 +3,27 @@ import { Link } from "react-router-dom";
 const STEPS = [
   {
     label: "시계 고정",
-    detail: "micro-batch가 아니라 실제 optimizer update를 셉니다.",
+    detail: "micro-batch가 아니라 실제 optimizer update를 센다.",
     href: "/cs/ai/lr-scheduling#update-clock",
   },
   {
     label: "감소 조건",
-    detail: "고정 시계와 validation event를 서로 다른 입력으로 봅니다.",
+    detail: "고정 시계와 validation event를 서로 다른 입력으로 본다.",
     href: "/cs/ai/lr-decay-policies#metric-trigger",
   },
   {
     label: "주기 곡선",
-    detail: "진행률을 cosine 값으로 바꾸고 restart state를 나눕니다.",
+    detail: "진행률을 cosine 값으로 바꾸고 restart state를 나눈다.",
     href: "/cs/ai/cosine-restart-scheduling#cosine-progress",
   },
   {
     label: "진단 후 실행",
-    detail: "range test로 후보를 만든 뒤 one-cycle budget을 실행합니다.",
+    detail: "range test로 후보를 만든 뒤 one-cycle budget을 실행한다.",
     href: "/cs/ai/one-cycle-scheduling#range-test",
   },
   {
     label: "경계 결합",
-    detail: "warmup과 본 schedule의 길이·값·cursor를 맞춥니다.",
+    detail: "warmup과 본 schedule의 길이·값·cursor를 맞춘다.",
     href: "/cs/ai/warmup-scheduling#composition",
   },
 ] as const;
@@ -33,28 +33,28 @@ export type LearningRateFamilyArticle =
 
 const QUESTIONS: Record<LearningRateFamilyArticle, string> = {
   clock:
-    "batch 구성이 바뀌거나 학습을 재개해도 같은 update에서 같은 learning rate를 만들려면 무엇을 세고 저장해야 합니까?",
+    "batch 구성이 바뀌거나 학습을 재개해도 같은 update에서 같은 learning rate를 만들려면 무엇을 세고 저장해야 할까?",
   decay:
-    "learning rate를 낮추는 시점을 update로 미리 정할지, validation 결과로 판단할지 어떻게 구분합니까?",
+    "learning rate를 낮추는 시점을 update로 미리 정할지, validation 결과로 판단할지 어떻게 구분할까?",
   cosine:
-    "cycle 안의 진행률을 learning rate로 어떻게 바꾸고, warm restart에서 무엇을 되돌리고 무엇을 보존합니까?",
+    "cycle 안의 진행률을 learning rate로 어떻게 바꾸고, warm restart에서 무엇을 되돌리고 무엇을 보존할까?",
   "one-cycle":
-    "불안정해지는 학습률을 짧게 진단한 뒤 실제 run의 상승·하강 구간을 어떻게 고정합니까?",
+    "불안정해지는 학습률을 짧게 진단한 뒤 실제 run의 상승·하강 구간을 어떻게 고정할까?",
   warmup:
-    "처음 W updates와 본 schedule을 이어 붙일 때 전체 길이·local cursor·경계값을 어떻게 맞춥니까?",
+    "처음 W updates와 본 schedule을 이어 붙일 때 전체 길이·local cursor·경계값을 어떻게 맞출까?",
 };
 
 const FINDINGS: Record<LearningRateFamilyArticle, string> = {
   clock:
-    "Scheduler의 시간은 epoch 이름이 아니라 parameter가 실제로 바뀐 optimizer update입니다. 같은 궤적을 복원하려면 global update·total budget·scheduler state·parameter-group LR·호출 순서를 함께 저장해야 합니다.",
+    "Scheduler의 시간은 epoch 이름이 아니라 parameter가 실제로 바뀐 optimizer update다. 같은 궤적을 복원하려면 global update·total budget·scheduler state·parameter-group LR·호출 순서를 함께 저장해야 한다.",
   decay:
-    "Step·exponential decay는 update clock이 값을 정하지만 plateau decay는 validation event와 best·bad-count·cooldown을 읽습니다. 같은 metric을 early stopping도 읽는다면 두 state machine의 실행 순서를 먼저 정해야 합니다.",
+    "Step·exponential decay는 update clock이 값을 정하지만 plateau decay는 validation event와 best·bad-count·cooldown을 읽는다. 같은 metric을 early stopping도 읽는다면 두 state machine의 실행 순서를 먼저 정해야 한다.",
   cosine:
-    "Cosine은 cycle-local progress를 peak와 minimum 사이의 값으로 바꿉니다. Warm restart는 cycle cursor와 LR phase만 되돌리고 model parameter와 optimizer memory는 이어갑니다.",
+    "Cosine은 cycle-local progress를 peak와 minimum 사이의 값으로 바꾼다. Warm restart는 cycle cursor와 LR phase만 되돌리고 model parameter와 optimizer memory는 이어 간다.",
   "one-cycle":
-    "Range test는 불안정 경계를 찾는 별도 진단이고 OneCycle은 선택한 후보를 실제 update budget에 배치하는 실행 정책입니다. 진단 state는 버리고 rollback 조건은 실행 기록에 남깁니다.",
+    "Range test는 불안정 경계를 찾는 별도 진단이고 OneCycle은 선택한 후보를 실제 update budget에 배치하는 실행 정책이다. 진단 state는 버리고 rollback 조건은 실행 기록에 남긴다.",
   warmup:
-    "Warmup은 전체 budget의 앞 W updates를 사용합니다. 본 schedule은 global t=W에서 local k=0으로 시작하고 길이는 T−W이며, 두 구간의 경계값도 같아야 합니다.",
+    "Warmup은 전체 budget의 앞 W updates를 사용한다. 본 schedule은 global t=W에서 local k=0으로 시작하고 길이는 T−W이며, 두 구간의 경계값도 같아야 한다.",
 };
 
 const META: Record<

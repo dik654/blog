@@ -7,11 +7,11 @@ import SceneShell from "./SceneShell";
  */
 type Slot = "old" | "new";
 const SCENES = [
-  { label: "현재 active", summary: "alias → index-v42", note: "alias는 검색 요청이 어느 index를 쓸지 가리키는 이름표입니다. 사용자 query는 alias가 가리키는 index와 같은 tuple의 query encoder로 encode됩니다.", alias: "old" as Slot, built: false, compare: false, rolledBack: false },
-  { label: "shadow index 만들기", summary: "새 version으로 corpus 재encode", note: "기존 active index는 그대로 둡니다. 새 version의 encoder로 corpus를 다시 encode해 shadow index(사용자 요청에는 아직 쓰지 않는 index)를 만듭니다.", alias: "old" as Slot, built: true, compare: false, rolledBack: false },
-  { label: "같은 조건에서 비교", summary: "recall · 품질 · latency · storage", note: "Exact-search subset에서 잰 ANN(근사 최근접 검색) recall, 같은 query의 검색 품질, latency와 storage를 두 index에 대해 비교합니다. 이 동안에도 요청은 index-v42가 처리합니다.", alias: "old" as Slot, built: true, compare: true, rolledBack: false },
-  { label: "alias 전환", summary: "alias → index-v43 (가정)", note: "비교한 뒤 alias만 새 index로 옮깁니다. index와 query encoder가 한 쌍으로 함께 바뀌고, 이전 index-v42는 지우지 않고 보존합니다.", alias: "new" as Slot, built: true, compare: false, rolledBack: false },
-  { label: "문제가 생기면 되돌리기", summary: "alias → index-v42 + 이전 encoder", note: "문제가 생기면 보존해 둔 이전 index와 query encoder tuple로 alias를 되돌립니다. 둘 중 하나만 되돌리면 query vector와 문서 vector가 다시 다른 좌표계에 놓입니다.", alias: "old" as Slot, built: true, compare: false, rolledBack: true },
+  { label: "현재 active", summary: "alias → index-v42", note: "alias는 검색 요청이 어느 index를 쓸지 가리키는 이름표다. 사용자 query는 alias가 가리키는 index와 같은 tuple의 query encoder로 encode된다.", alias: "old" as Slot, built: false, compare: false, rolledBack: false },
+  { label: "shadow index 만들기", summary: "새 version으로 corpus 재encode", note: "지금의 active index는 그대로 둔다. 새 version의 encoder로 corpus를 다시 encode해 shadow index(아직 사용자 요청에는 쓰지 않는 index)를 만든다.", alias: "old" as Slot, built: true, compare: false, rolledBack: false },
+  { label: "같은 조건에서 비교", summary: "recall · 품질 · latency · storage", note: "Exact-search subset에서 잰 ANN(근사 최근접 검색) recall, 같은 query의 검색 품질, latency와 storage를 두 index에서 견준다. 그동안에도 요청은 index-v42가 처리한다.", alias: "old" as Slot, built: true, compare: true, rolledBack: false },
+  { label: "alias 전환", summary: "alias → index-v43 (가정)", note: "비교가 끝나면 alias만 새 index로 옮긴다. index와 query encoder가 한 쌍으로 함께 바뀌고, 이전의 index-v42는 지우지 않고 남겨 둔다.", alias: "new" as Slot, built: true, compare: false, rolledBack: false },
+  { label: "문제가 생기면 되돌리기", summary: "alias → index-v42 + 이전 encoder", note: "문제가 생기면 남겨 둔 이전 index와 query encoder tuple로 alias를 되돌린다. 둘 중 하나만 되돌리면 query vector와 문서 vector가 다시 다른 좌표계에 놓인다.", alias: "old" as Slot, built: true, compare: false, rolledBack: true },
 ] as const;
 
 function IndexColumn({ name, encoder, pointed, present, comparing, faded, tag }: { name: string; encoder: string; pointed: boolean; present: boolean; comparing: boolean; faded: boolean; tag: string }) {
@@ -43,8 +43,8 @@ export default function AliasSwitchViz() {
   return (
     <SceneShell
       eyebrow="Index 교체"
-      title="alias는 index와 query encoder 한 쌍을 함께 가리킵니다"
-      description="왼쪽이 지금 쓰는 index, 오른쪽이 새 version으로 만든 index입니다. 파란 alias가 가리키는 쌍이 사용자 요청을 처리합니다. index-v43은 설명용 이름입니다(가정)."
+      title="alias가 가리키는 것은 index와 query encoder 한 쌍"
+      description="왼쪽이 지금 쓰는 index, 오른쪽이 새 version으로 만든 index다. 파란 alias가 가리키는 쌍이 사용자 요청을 처리한다. index-v43은 설명용 이름이다(가정)."
       ariaLabel="active index를 보존한 채 shadow index를 만들고 비교한 뒤 alias를 전환하고 되돌리는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

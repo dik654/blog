@@ -20,21 +20,21 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "실제",
-      title: "실제 자료에는 드문 사례가 섞여 있습니다",
-      subtitle: "분포의 꼬리라고 부르는 부분입니다",
+      title: "실제 자료에는 드문 사례가 섞여 있다",
+      subtitle: "분포의 꼬리라고 부르는 부분이다",
       diagram: {
         nodes: [{ ...REAL, w: 284 }],
         marks: [{ x: 144, y: 110, text: "흔한 것 + 드문 것", anchor: "middle" }],
         highlight: ["real"],
       },
-      takeaway: "드문 사례가 **꼬리**에 있습니다",
-      narration: "실제 자료에는 흔한 질문과 함께 드문 질문도 섞여 있습니다. 이 드문 사례가 분포의 꼬리입니다.",
+      takeaway: "드문 사례가 **꼬리**에 있다",
+      narration: "실제 자료에는 흔한 질문과 함께 드문 질문도 섞여 있다. 이 드문 사례가 분포의 꼬리다.",
       mentions: ["실제 자료"],
     },
     {
       label: "합성",
       title: "모델이 만든 합성 1세대는 어디로 쏠릴까요?",
-      subtitle: "표본이 유한하면 드문 것은 잘 안 뽑힙니다",
+      subtitle: "표본이 유한하면 드문 것은 잘 안 뽑힌다",
       diagram: {
         nodes: [REAL, SYN1],
         edges: [{ from: "real", to: "syn1", label: "생성" }],
@@ -42,14 +42,14 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 120, text: "꼬리가 얇아짐", anchor: "middle" }],
         highlight: ["syn1"],
       },
-      takeaway: "합성 1세대는 **꼬리가 얇습니다**",
-      narration: "실제 자료로 학습한 모델이 만든 합성 1세대에는 드문 사례가 덜 들어갑니다. 표본이 유한하면 드문 것은 뽑히지 않기 쉽습니다.",
+      takeaway: "합성 1세대는 **꼬리가 얇다**",
+      narration: "실제 자료로 학습한 모델이 만든 합성 1세대에는 드문 사례가 덜 들어간다. 표본이 유한하면 드문 것은 뽑히지 않기 쉽다.",
       mentions: ["합성 1세대"],
     },
     {
       label: "바꿔치기",
-      title: "앞 세대를 합성으로 바꿔치기하면 붕괴합니다",
-      subtitle: "세대마다 오차가 쌓입니다",
+      title: "앞 세대를 합성으로 바꿔치기하면 붕괴한다",
+      subtitle: "세대마다 오차가 쌓인다",
       diagram: {
         nodes: [REAL, SYN1, SYN2, COLL],
         edges: [
@@ -60,14 +60,14 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "syn1", to: "syn2", kind: "payload" }],
         highlight: ["syn2", "coll"],
       },
-      takeaway: "바꿔치기하면 세대마다 **붕괴 쪽**입니다",
-      narration: "합성 2세대가 1세대만으로 만들어지면 더 좁아지고, 이를 되풀이하면 한 점으로 모이는 붕괴에 가까워집니다.",
+      takeaway: "바꿔치기하면 세대마다 **붕괴 쪽**이다",
+      narration: "합성 2세대가 1세대만으로 만들어지면 더 좁아지고, 이를 되풀이하면 한 점으로 모이는 붕괴에 가까워진다.",
       mentions: ["합성 2세대", "붕괴"],
     },
     {
       label: "쌓기",
       title: "실제 자료를 남기고 합성을 더하면?",
-      subtitle: "꼬리가 계속 자료 안에 있습니다",
+      subtitle: "꼬리가 계속 자료 안에 있다",
       diagram: {
         nodes: [REAL, SYN1, SYN2, COLL, MIX],
         edges: [
@@ -79,13 +79,13 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "real", to: "mix", kind: "payload" }],
         highlight: ["mix"],
       },
-      takeaway: "실제 자료는 **버리지 않고** 더합니다",
-      narration: "실제 자료를 버리지 않고 합성 자료를 더해 쌓아 학습하면 드문 사례가 학습 자료에 계속 남아 있습니다.",
+      takeaway: "실제 자료는 **버리지 않고** 더한다",
+      narration: "실제 자료를 버리지 않고 합성 자료를 더해 쌓아 학습하면 드문 사례가 학습 자료에 계속 남아 있다.",
       mentions: ["쌓아 학습"],
     },
     {
       label: "상한",
-      title: "연구는 오차가 유한한 값에 묶인다고 봤습니다",
+      title: "연구는 오차가 유한한 값에 묶인다고 봤다",
       subtitle: "선형 모형 증명, 언어·분자·이미지 실험",
       diagram: {
         nodes: [REAL, SYN1, SYN2, COLL, MIX, OK],
@@ -99,10 +99,10 @@ export const SYNTHETIC_STACK_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "mix", to: "ok", kind: "payload" }],
         highlight: ["ok"],
       },
-      takeaway: "쌓으면 오차가 **유한한 값**에 묶입니다",
-      narration: "한 연구는 쌓는 방식에서 시험 오차가 반복 횟수와 무관한 유한한 상한을 가진다고 보고했고, 이미지 모델 하나에서는 아주 느리게 늘었습니다.",
+      takeaway: "쌓으면 오차가 **유한한 값**에 묶인다",
+      narration: "한 연구는 쌓는 방식에서 시험 오차가 반복 횟수와 무관한 유한한 상한을 가진다고 보고했고, 이미지 모델 하나에서는 아주 느리게 늘었다.",
       mentions: ["유한한 값"],
-      footnote: "한 연구의 설정입니다. 큰 모델 하나로 작은 모델을 한 번 가르치는 증류에는 그대로 옮길 수 없습니다.",
+      footnote: "한 연구의 설정이다. 큰 모델 하나로 작은 모델을 한 번 가르치는 증류에는 그대로 옮길 수 없다.",
     },
   ],
 };

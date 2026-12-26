@@ -72,7 +72,7 @@ export default function DezeroConceptViz({
       {onOpenCode && codeKey && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 px-5 py-3">
           <span className="text-xs leading-5 text-muted-foreground">
-            설명과 실제 Rust 구현을 나란히 확인할 수 있습니다.
+            설명과 실제 Rust 구현을 나란히 확인할 수 있다.
           </span>
           <CodeViewButton
             onClick={() => onOpenCode(codeKey)}

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { HEAD_SOURCES } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -26,9 +28,10 @@ export default function Check() {
     <>
       <section id="sources-check" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">13. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={HEAD_SOURCES} />
         <div className={PROSE}>
           <p className="leading-7">
-            아래 글은 2026-12-25에 직접 열어 본문을 읽었습니다. 다온부품유통, 구매팀장, 서 대리와 도 대리, 건수와 일치율과 승인율, 모든 날짜와 기간은 지어낸 것이라 실측이 아니고, 열 장면도 서로 다른 회사의 사건을 한 예제에 모은 구성이니 한 프로젝트에서 모두 일어난 일로 읽으면 안 됩니다.
+            아래 글은 2026-12-25에 직접 열어 본문을 읽었다. 다온부품유통, 구매팀장, 서 대리와 도 대리, 건수와 일치율과 승인율, 모든 날짜와 기간은 지어낸 것이라 실측이 아니다. 열 장면도 서로 다른 회사의 사건을 한 예제에 모은 구성이라, 한 프로젝트에서 모두 일어난 일로 읽으면 안 된다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -43,25 +46,25 @@ export default function Check() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            열지 못한 것도 있죠. 강연의 원 영상과 대담의 자막, 창업자의 원 게시글은 보지 못했고, 한 회사 블로그의 요청 범위 일화는 요약으로만 읽어서 쓰지 않았습니다. 한국어 1인칭 현장 회고와 한국 망 분리 환경의 경험담은 찾지 못해 이 글은 전부 해외 사례에 기댄 셈이니, 위 글들은 대부분 한 사람의 경험이거나 회사 쪽 주장이라 일반 법칙으로 읽지 않았고, 같은 직무라도 회사마다 일이 다르다는 점은 <Link to="/cs/ai/forward-deployed-engineering-role">직무 글</Link>에서 다룹니다.
+            열지 못한 것도 있다. 강연의 원 영상과 대담의 자막, 창업자의 원 게시글은 보지 못했고, 한 회사 블로그의 요청 범위 일화는 요약으로만 읽어 쓰지 않았다. 한국어 1인칭 현장 회고와 한국 망 분리 환경의 경험담은 찾지 못해 이 글은 전부 해외 사례에 기댄 셈이다. 위 글들은 대부분 한 사람의 경험이거나 회사 쪽 주장이라 일반 법칙으로 읽지 않았고, 같은 직무라도 회사마다 일이 다르다는 점은 <Link to="/cs/ai/forward-deployed-engineering-role">직무 글</Link>에서 다룬다.
           </p>
           <p className="leading-7">
-            코드 두 조각(품번 정규화와 규칙 검사)은 표준 라이브러리만 쓴 파이썬으로 실제 실행해 출력을 확인했습니다. 운영 시스템과 이어 본 것은 아니며, 제품 이름은 쓰지 않았습니다.
+            코드 두 조각(품번 정규화와 규칙 검사)은 표준 라이브러리만 쓴 파이썬으로 실제 실행해 출력을 확인했다. 운영 시스템과 이어 본 것은 아니며, 제품 이름은 쓰지 않았다.
           </p>
         </div>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">14. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">14. 조건을 바꾸면 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
             발주 1,200건 중 1,092건이 맞았다면 남은 비율과 건수는? (답: 108건, 9.0%, 4절)
           </p>
           <p className="leading-7">
-            입고 예정일이 9999-12-31인 발주 72건을 그대로 약속 납기와 비교하면 몇 건이 지연으로 나올까요? (답: 72건 전부, 4절)
+            입고 예정일이 9999-12-31인 발주 72건을 그대로 약속 납기와 비교하면 몇 건이 지연으로 나올까? (답: 72건 전부, 4절)
           </p>
           <p className="leading-7">
-            정답 사례 60건 중 22건이 틀렸고 유형 하나(5건)를 코드로 풀었다면 정답률은 63.3%에서 얼마가 될까요? (답: 71.7%, 5절)
+            정답 사례 60건 중 22건이 틀렸고 유형 하나(5건)를 코드로 풀었다면 정답률은 63.3%에서 얼마가 될까? (답: 71.7%, 5절)
           </p>
           <p className="leading-7">
             제안 29건 중 9건이 승인됐다면 승인율은? 33건 중 24건이 승인된 다음 주와의 차이는? (답: 31.0%와 72.7%, 6절)

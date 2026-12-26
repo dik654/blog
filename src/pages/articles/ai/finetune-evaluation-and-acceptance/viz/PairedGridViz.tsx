@@ -28,19 +28,19 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "네 칸", summary: "200문항", note: "같은 200문항을 ③과 ④가 모두 풀면 문항마다 네 칸 중 하나에 들어갑니다. 위 줄은 ③이 맞힌 148문항, 왼쪽 줄은 ④가 맞힌 156문항입니다.", c: CASE_A, mode: "all" },
-  { label: "버리는 칸", summary: "168 버림", note: "둘 다 맞히거나 둘 다 틀린 168문항은 두 모델을 가르지 못하니 버립니다. 남는 것은 한쪽만 맞힌 32문항뿐입니다.", c: CASE_A, mode: "drop" },
-  { label: "12 대 20", summary: "p = 0.215", note: "32문항이 ③ 12 대 ④ 20으로 갈렸습니다. 4점 이득이지만 동전을 32번 던져 이 정도 치우치는 일은 흔해서, 우연으로 설명됩니다.", c: CASE_A, mode: "count", p: "0.215" },
-  { label: "8 대 24", summary: "p = 0.007", note: "④만 맞힌 문항이 24개이고 ③만 맞힌 문항이 8개면 8점 이득이고, 같은 32문항에서 이만큼 치우칠 확률은 0.007이라 구분됩니다.", c: CASE_B, mode: "count", p: "0.007" },
+  { label: "네 칸", summary: "200문항", note: "같은 200문항을 ③과 ④가 모두 풀면 문항마다 네 칸 중 하나에 들어간다. 위 줄은 ③이 맞힌 148문항, 왼쪽 줄은 ④가 맞힌 156문항이다.", c: CASE_A, mode: "all" },
+  { label: "버리는 칸", summary: "168 버림", note: "둘 다 맞히거나 둘 다 틀린 168문항은 두 모델을 가르지 못하니 버린다. 남는 것은 한쪽만 맞힌 32문항뿐이다.", c: CASE_A, mode: "drop" },
+  { label: "12 대 20", summary: "p = 0.215", note: "32문항이 ③ 12 대 ④ 20으로 갈렸다. 4점 이득이지만 동전을 32번 던져 이 정도 치우치는 일은 흔해 우연으로 설명된다.", c: CASE_A, mode: "count", p: "0.215" },
+  { label: "8 대 24", summary: "p = 0.007", note: "④만 맞힌 문항이 24개, ③만 맞힌 문항이 8개면 8점 이득이다. 같은 32문항에서 이만큼 치우칠 확률은 0.007이라 구분된다.", c: CASE_B, mode: "count", p: "0.007" },
 ];
 
 export default function PairedGridViz() {
   return (
     <SceneShell
       eyebrow="짝 비교"
-      title="같은 문항을 두 모델이 풀면 네 칸이 생깁니다"
-      description="가로는 ④의 정오, 세로는 ③의 정오이고 칸 안의 수는 문항 수입니다. 점수와 문항 수는 설명용 가정입니다."
-      note="가정 값이며 실제 평가 결과가 아닙니다."
+      title="같은 문항을 두 모델이 풀면 네 칸이 생긴다"
+      description="가로축은 ④의 정오, 세로축은 ③의 정오이고 칸 안의 수는 문항 수다. 점수와 문항 수는 설명용 가정이다."
+      note="가정 값이며 실제 평가 결과가 아니다."
       ariaLabel="짝 비교 네 칸 장면 선택"
       scenes={SCENES}
       render={(active) => {
@@ -97,7 +97,7 @@ export default function PairedGridViz() {
             )}
             {sc.mode === "drop" && (
               <text x={GX + CW} y={GY + CH * 2 + 18} textAnchor="middle" fontSize={11} fill="currentColor">
-                흐린 두 칸은 버리고 {split}문항만 셉니다
+                흐린 두 칸은 버리고 {split}문항만 센다
               </text>
             )}
             {sc.mode === "count" && (

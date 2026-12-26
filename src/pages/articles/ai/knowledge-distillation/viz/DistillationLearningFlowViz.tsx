@@ -13,7 +13,7 @@ type Scene = { code: string; title: string; detail: string; shape: Shape };
 const FLOWS: Record<Mode, { caption: string; scenes: Scene[] }> = {
   classic: {
     caption:
-      "같은 입력을 본 teacher 신호를 logit 또는 feature 경로로 바꾼 뒤 student만 갱신하고, 마지막에는 teacher 없이 student를 평가합니다.",
+      "같은 입력을 본 teacher의 신호를 logit이나 feature 경로로 옮긴 뒤 student만 갱신하고, 끝에는 teacher 없이 student를 평가한다.",
     scenes: [
       {
         code: "T",

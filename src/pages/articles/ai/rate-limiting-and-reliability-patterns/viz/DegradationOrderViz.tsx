@@ -13,7 +13,7 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   {
     label: "1단계 · 포화 때 가장 먼저",
     summary: "일괄 요약을 버리거나 끊음",
-    note: "몇 시간 늦어도 되는 작업에 음수를 주어 포화 때 가장 먼저 버리거나 끊습니다.",
+    note: "몇 시간 늦어도 되는 작업에 음수를 주어 포화 때 가장 먼저 버리거나 끊는다.",
     lanes: [
       { text: "버리거나 끊음", tone: "dropped" },
       { text: "그대로", tone: "normal" },
@@ -23,7 +23,7 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   {
     label: "2단계 · 그래도 넘치면",
     summary: "동의한 요청을 작은 모델로",
-    note: "미리 동의한 요청을 작은 모델 묶음으로 돌립니다. 사전 동의와 품질 기준이 있어야 하며, 동의 없이 몰래 낮추면 저하가 아니라 품질 위반입니다.",
+    note: "미리 동의한 요청을 작은 모델 묶음으로 돌린다. 사전 동의와 품질 기준이 있어야 하며, 동의 없이 몰래 낮추면 저하가 아니라 품질 위반이다.",
     lanes: [
       { text: "버리거나 끊음", tone: "dropped" },
       { text: "작은 모델 묶음으로", tone: "changed" },
@@ -33,7 +33,7 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   {
     label: "3단계 · 마지막",
     summary: "대화형 요청을 거절",
-    note: "0 이상의 대화형 요청은 앞의 두 단계를 거친 뒤 마지막에 거절합니다. 이 세 단계 구성은 글의 가정입니다.",
+    note: "0 이상의 대화형 요청은 앞의 두 단계를 거친 뒤 마지막에 거절한다. 이 세 단계 구성은 글의 가정이다.",
     lanes: [
       { text: "버리거나 끊음", tone: "dropped" },
       { text: "작은 모델 묶음으로", tone: "changed" },
@@ -43,7 +43,7 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   {
     label: "거절당한 클라이언트",
     summary: "다시 보내는 간격이 효과를 정함",
-    note: "곧바로 다시 보내면 포화가 풀리지 않습니다. 응답에 다시 시도할 시점을 알려 주고 클라이언트가 지수 backoff로 간격을 벌려야 버린 효과가 남습니다.",
+    note: "곧바로 다시 보내면 포화가 풀리지 않는다. 응답에 다시 시도할 시점을 알려 주고 클라이언트가 지수 backoff로 간격을 벌려야 버린 효과가 남는다.",
     lanes: [
       { text: "버리거나 끊음", tone: "dropped" },
       { text: "작은 모델 묶음으로", tone: "changed" },
@@ -62,8 +62,8 @@ export default function DegradationOrderViz() {
   return (
     <SceneShell
       eyebrow="저하 순서 (가정)"
-      title="넘칠수록 덜 중요한 요청부터 포기하도록 순서를 만들 수 있습니다"
-      description="위에서 아래로 포기하는 순서이며, 어떤 요청을 어느 단계에 둘지는 글의 가정입니다."
+      title="넘칠수록 덜 중요한 요청부터 포기하도록 순서를 만들 수 있다"
+      description="위에서 아래로 포기하는 순서이며, 어떤 요청을 어느 단계에 둘지는 글의 가정이다."
       ariaLabel="일괄 요약, 동의한 요청, 대화형 요청 순서로 저하하는 세 단계와 거절 뒤 재시도"
       scenes={SCENES}
       render={(active) => (

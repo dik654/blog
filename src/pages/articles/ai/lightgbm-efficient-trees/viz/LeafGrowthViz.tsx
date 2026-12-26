@@ -49,27 +49,27 @@ const SCENES = [
   {
     label: "현재 terminal leaf 세 개",
     summary: "예상 gain [3, 7, 5]",
-    note: "두 성장 규칙이 같은 시작점에서 출발합니다. gain은 그 leaf를 한 번 더 쪼갤 때 기대하는 loss 감소량입니다. 세 leaf가 같은 depth에 있다고 가정하고 위쪽 구조는 생략했습니다.",
+    note: "두 성장 규칙이 같은 시작점에서 출발한다. gain은 그 leaf를 한 번 더 쪼갤 때 기대하는 loss 감소량이다. 세 leaf는 같은 depth에 있다고 가정하고 위쪽 구조는 생략했다.",
   },
   {
     label: "level-wise: 같은 depth 전부",
     summary: "split 3번 → A·B·C 모두",
-    note: "Level-wise는 같은 depth의 모든 node를 키웁니다. gain이 3인 A에도 split 하나를 쓰므로 split 3번 뒤 terminal leaf는 6개이고, 모든 branch가 한 단계씩 깊어집니다. 새 leaf의 gain은 이 그림에서 정하지 않았습니다(?).",
+    note: "Level-wise는 같은 depth의 node를 모두 키운다. gain이 3인 A에도 split 하나를 쓰므로 split 3번이면 terminal leaf가 6개가 되고, 모든 branch가 한 단계씩 깊어진다. 새 leaf의 gain은 이 그림에서 정하지 않았다(?).",
   },
   {
     label: "leaf-wise 1번째 split",
     summary: "max(3, 7, 5) = 7 → B",
-    note: "Leaf-wise는 gain이 가장 큰 terminal leaf 하나만 확장합니다. A와 C는 그대로 두고 B를 B1·B2로 쪼갭니다. 새 leaf의 gain 6과 2는 다음 장면을 보이려는 가정입니다.",
+    note: "Leaf-wise는 gain이 가장 큰 terminal leaf 하나만 확장한다. A와 C는 그대로 두고 B를 B1·B2로 쪼갠다. 새 leaf의 gain 6과 2는 다음 장면을 보이기 위한 가정이다.",
   },
   {
     label: "leaf-wise 2번째 split",
     summary: "max(3, 5, 6, 2) = 6 → B1",
-    note: "후보는 다시 모든 terminal leaf입니다. 가정한 gain으로는 B1의 6이 C의 5보다 커서 이번에도 B 쪽 leaf를 쪼갭니다.",
+    note: "후보는 이번에도 모든 terminal leaf다. 가정한 gain에서는 B1의 6이 C의 5보다 커서 또 B 쪽 leaf를 쪼갠다.",
   },
   {
     label: "leaf-wise 3번째 split",
     summary: "max(3, 5, 2, 6, 1) = 6 → B1a",
-    note: "두 규칙 모두 split 3번으로 terminal leaf 6개를 만들었지만, leaf-wise에서는 B 쪽 branch만 세 단계 깊어졌습니다. 같은 leaf budget에서 training loss를 빨리 줄일 수 있지만, 작은 data에서는 이런 깊고 작은 leaf가 overfit할 수 있어 num_leaves·min_data_in_leaf·max_depth를 함께 제한합니다.",
+    note: "두 규칙 모두 split 3번으로 terminal leaf 6개를 만들었지만, leaf-wise에서는 B 쪽 branch만 세 단계 깊어졌다. 같은 leaf budget에서 training loss를 빨리 줄일 수 있는 반면, data가 적으면 이런 깊고 작은 leaf가 overfit할 수 있어 num_leaves·min_data_in_leaf·max_depth를 함께 제한한다.",
   },
 ] as const;
 
@@ -155,8 +155,8 @@ export default function LeafGrowthViz() {
   return (
     <SceneShell
       eyebrow="같은 split 3번"
-      title="Level-wise는 고르게, leaf-wise는 gain이 큰 쪽으로 깊어집니다"
-      description="왼쪽(위)은 level-wise, 오른쪽(아래)은 leaf-wise입니다. 파란 테두리는 이번에 쪼갠 leaf, 회색으로 채운 칸은 이미 쪼개져 terminal이 아닌 node입니다. gain [3, 7, 5]는 글의 예이고 그 밖의 gain 수치는 가정입니다."
+      title="Level-wise는 고르게, leaf-wise는 gain이 큰 쪽으로 깊어진다"
+      description="왼쪽(위)이 level-wise, 오른쪽(아래)이 leaf-wise다. 파란 테두리는 이번에 쪼갠 leaf, 회색으로 채운 칸은 이미 쪼개져 terminal이 아닌 node다. gain [3, 7, 5]는 글의 예이고 그 밖의 gain 수치는 가정이다."
       ariaLabel="gain 3, 7, 5인 세 leaf에서 level-wise와 leaf-wise 성장이 split 3번을 쓰는 위치 비교"
       scenes={SCENES}
       render={(active) => {

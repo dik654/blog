@@ -15,9 +15,9 @@ const COS2 = DOT2 / (Math.hypot(Q[0], Q[1]) * Math.hypot(D2[0], D2[1]));
 const f1 = (n: number) => n.toFixed(1);
 
 const SCENES = [
-  { label: "길이 1인 두 vector", summary: "q=(1, 0) · d=(0.6, 0.8)", note: "d의 길이는 √(0.6²+0.8²) = √1 = 1입니다. 두 vector 모두 회색 사분원 위에 있으므로 다른 것은 방향뿐입니다." },
-  { label: "내적은 q 방향으로 비춘 길이", summary: `1×0.6 + 0×0.8 = ${f1(DOT)}`, note: "q가 가로축 방향이면 내적은 d를 가로축에 수직으로 내린 그림자의 길이 0.6과 같습니다. 두 vector가 같은 방향이면 1, 직각이면 0이 됩니다." },
-  { label: "d의 길이만 2배라면 (가정)", summary: `내적 ${f1(DOT2)} · cosine ${f1(COS2)}`, note: "방향은 그대로 두고 d를 (1.2, 1.6)으로 늘렸다고 가정합니다. 내적은 1.2로 커지지만 길이 1×2로 나눈 cosine은 0.6 그대로입니다. 앞 단계에서 길이를 1로 맞춰 두면 이 나눗셈 없이 내적만으로 cosine을 얻습니다." },
+  { label: "길이 1인 두 vector", summary: "q=(1, 0) · d=(0.6, 0.8)", note: "d의 길이는 √(0.6²+0.8²) = √1 = 1이다. 두 vector가 모두 회색 사분원 위에 있으니 다른 것은 방향뿐이다." },
+  { label: "내적은 q 방향으로 비춘 길이", summary: `1×0.6 + 0×0.8 = ${f1(DOT)}`, note: "q가 가로축 방향이라면 내적은 d를 가로축에 수직으로 내린 그림자의 길이 0.6과 같다. 두 vector가 같은 방향이면 1, 직각이면 0이 된다." },
+  { label: "d의 길이만 2배라면 (가정)", summary: `내적 ${f1(DOT2)} · cosine ${f1(COS2)}`, note: "방향은 두고 d만 (1.2, 1.6)으로 늘렸다고 가정하자. 내적은 1.2로 커지지만 길이 1×2로 나눈 cosine은 0.6 그대로다. 앞 단계에서 길이를 1로 맞춰 두면 이 나눗셈 없이 내적만으로 cosine이 나온다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -45,8 +45,8 @@ export default function CosineDirectionViz() {
   return (
     <EmbeddingSceneShell
       eyebrow="방향 비교"
-      title="Cosine은 두 vector 사이의 방향만 봅니다"
-      description="아래 수식의 해석에 나오는 q=(1,0), d=(0.6,0.8)을 평면에 그렸습니다. 회색 호는 길이 1인 점이 놓이는 사분원입니다."
+      title="Cosine이 보는 것은 두 vector의 방향뿐"
+      description="아래 수식 해석에 나오는 q=(1,0), d=(0.6,0.8)을 평면에 그렸다. 회색 호는 길이 1인 점이 놓이는 사분원이다."
       ariaLabel="두 unit vector의 내적과 길이를 늘렸을 때 cosine이 그대로인 이유를 보여 주는 세 장면"
       scenes={SCENES}
       render={(active) => {

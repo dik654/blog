@@ -15,11 +15,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "검색어 q-17과 문서 100만 개를 같은 임베딩 모델로 768차원 좌표에 놓습니다. 서로 다른 모델을 쓰면 좌표계가 달라 거리를 비교할 수 없습니다.",
-  "정확 검색은 q-17을 문서 벡터 100만 개와 모두 비교합니다. 선택한 거리 기준에서는 가장 가까운 문서를 놓치지 않지만, 매 요청의 비교량이 큽니다.",
-  "IVF는 1,000개 구역의 중심부터 비교하고 가까운 10개 구역만 엽니다. 평균을 가정하면 전체 비교는 11,000회로 줄지만, 열지 않은 구역의 정답은 놓칠 수 있습니다.",
-  "PQ는 768차원 벡터를 96차원 조각 8개로 나누고 각 조각을 1바이트 중심 번호로 바꿉니다. 벡터 하나가 3,072바이트에서 8바이트가 되지만 거리는 근삿값이 됩니다.",
-  "선택된 후보 안에서 doc-104가 가장 가까워 top-k에 들어갑니다. 이 결과는 IVF가 doc-104의 구역을 열었고 PQ 근사 순위가 뒤집히지 않았을 때만 성립합니다.",
+  "검색어 q-17과 문서 100만 개를 같은 임베딩 모델로 768차원 좌표에 놓는다. 모델이 다르면 좌표계가 달라 거리를 비교할 수 없다.",
+  "정확 검색은 q-17을 문서 벡터 100만 개와 모두 비교한다. 고른 거리 기준에서는 가장 가까운 문서를 놓치지 않지만, 요청마다 비교량이 크다.",
+  "IVF는 구역 1,000개의 중심부터 비교하고 가까운 10개만 연다. 평균을 가정하면 전체 비교가 11,000회로 줄지만, 열지 않은 구역의 정답은 놓칠 수 있다.",
+  "PQ는 768차원 벡터를 96차원 조각 8개로 나눠 조각마다 1바이트 중심 번호로 바꾼다. 벡터 하나가 3,072바이트에서 8바이트가 되는 대신 거리는 근삿값이 된다.",
+  "고른 후보 안에서 doc-104가 가장 가까워 top-k에 들어간다. IVF가 doc-104의 구역을 열었고 PQ의 근사 순위가 뒤집히지 않았을 때에만 그렇다.",
 ] as const;
 
 const QUERY = { x: 458, y: 44 };
@@ -168,7 +168,7 @@ function VectorSpace({ scene, reducedMotion }: { scene: number; reducedMotion: b
           <text x="453.5" y="123" textAnchor="middle" className="fill-foreground text-[10px] font-bold">doc-104</text>
           <text x="453.5" y="141" textAnchor="middle" className="fill-muted-foreground text-[8px]">사용자에게 반환</text>
           <rect x="30" y="207" width="474" height="27" className="fill-amber-500/5 stroke-amber-600/50" />
-          <text x="267" y="225" textAnchor="middle" className="fill-amber-700 text-[9px] font-bold dark:fill-amber-400">닫힌 구역의 정답과 PQ가 뒤집은 순위는 복구할 수 없습니다.</text>
+          <text x="267" y="225" textAnchor="middle" className="fill-amber-700 text-[9px] font-bold dark:fill-amber-400">닫힌 구역에 있던 정답과, PQ가 뒤집은 순위는 되살릴 수 없다.</text>
         </>
       )}
     </svg>
@@ -184,9 +184,9 @@ export function VectorMetricEquivalenceViz() {
   return (
     <VizFrame
       eyebrow="거리 기준"
-      title="방향이 같아도 정규화하지 않으면 내적 순위는 길이에 끌립니다"
-      description="q=(1, 0)에서 doc-A와 doc-B는 같은 방향입니다. 표의 값을 먼저 비교한 뒤 정규화했을 때 무엇이 같아지는지 확인하세요."
-      note="이 수치는 설명용 계산입니다. 실제 임베딩 품질이나 검색 성능 측정치가 아닙니다."
+      title="방향이 같아도 정규화하지 않으면 내적 순위는 길이를 따른다"
+      description="q=(1, 0)에서 doc-A와 doc-B는 방향이 같다. 표의 값부터 견줘 본 뒤, 정규화하면 무엇이 같아지는지 확인해 보자."
+      note="설명용 계산일 뿐 실제 임베딩 품질이나 검색 성능을 잰 값이 아니다."
     >
       <div data-viz-canvas className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,.95fr)] lg:items-center">
         <svg viewBox="0 0 360 250" className="h-auto w-full" role="img" aria-label="같은 방향이지만 길이가 다른 두 문서 벡터">
@@ -216,7 +216,7 @@ export function VectorMetricEquivalenceViz() {
               ))}
             </tbody>
           </table>
-          <p className="mt-4 border-l-2 border-primary pl-3 text-sm leading-6">내적은 더 긴 doc-B를 1등으로 두지만 코사인은 두 문서를 동률로 봅니다. 두 문서를 길이 1로 정규화하면 내적도 둘 다 0.6이 됩니다.</p>
+          <p className="mt-4 border-l-2 border-primary pl-3 text-sm leading-6">내적은 더 긴 doc-B를 1등에 올리지만 코사인은 두 문서를 동률로 본다. 두 문서를 길이 1로 정규화하면 내적도 둘 다 0.6이 된다.</p>
         </div>
       </div>
     </VizFrame>
@@ -229,7 +229,7 @@ export default function VectorSearchAndAnnIndexesViz() {
 
   if (scenes.reducedMotion) {
     return (
-      <VizFrame eyebrow="q-17 검색 추적" title="한 검색어가 100만 개 문서에서 doc-104를 찾기까지" description="같은 좌표를 만들고, 비교 범위를 줄이고, 벡터를 압축한 뒤 결과를 반환하는 다섯 단계를 순서대로 읽습니다.">
+      <VizFrame eyebrow="q-17 검색 추적" title="한 검색어가 100만 개 문서에서 doc-104를 찾기까지" description="같은 좌표를 만들고, 비교 범위를 줄이고, 벡터를 압축한 뒤 결과를 돌려주는 다섯 단계를 차례로 읽는다.">
         <StaticSceneList labels={SCENES} notes={NOTES} />
       </VizFrame>
     );
@@ -239,7 +239,7 @@ export default function VectorSearchAndAnnIndexesViz() {
     <VizFrame
       eyebrow="q-17 검색 추적"
       title="한 검색어가 100만 개 문서에서 doc-104를 찾기까지"
-      description="아래 숫자는 동작을 설명하기 위한 가정입니다. 장면을 직접 넘기거나 재생해 같은 요청 하나를 끝까지 따라가세요."
+      description="아래 숫자는 동작을 설명하려고 둔 가정이다. 장면을 직접 넘기거나 재생하면서 같은 요청 하나를 끝까지 따라가 보자."
       note="가정: d=768 · 문서 1,000,000개 · IVF nlist=1,000 · nprobe=10 · PQ m=8 · k=256"
     >
       <div

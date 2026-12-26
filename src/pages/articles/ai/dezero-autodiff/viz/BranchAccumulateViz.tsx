@@ -19,7 +19,7 @@ const SCENES = [
     activeFn: null,
     grads: {},
     xGrad: null,
-    note: "같은 x가 제곱 연산 두 개로 갈라졌다가 Add에서 합쳐집니다. 출력의 generation은 입력 중 가장 큰 값보다 1 크게 두므로 x는 0, a·b는 1, y는 2입니다.",
+    note: "같은 x가 제곱 연산 두 개로 갈라졌다가 Add에서 합쳐진다. 출력의 generation은 입력 중 가장 큰 값보다 1 크게 두므로 x는 0, a·b는 1, y는 2다.",
   },
   {
     label: "Seed: y.grad = 1",
@@ -27,7 +27,7 @@ const SCENES = [
     activeFn: null,
     grads: { y: "1" },
     xGrad: null,
-    note: "스칼라 출력 y의 gradient를 1로 두고 creator를 따라 역추적을 시작합니다.",
+    note: "스칼라 출력 y의 gradient를 1로 두고 creator를 따라 역추적을 시작한다.",
   },
   {
     label: "Add 먼저 (y는 gen 2)",
@@ -35,7 +35,7 @@ const SCENES = [
     activeFn: "add",
     grads: { y: "1", a: "1", b: "1" },
     xGrad: null,
-    note: "gen 2인 y를 만든 Add가 gen 1인 a·b를 만든 제곱보다 먼저 꺼내집니다. Add의 backward는 받은 1을 두 입력에 그대로 보냅니다.",
+    note: "gen 2인 y를 만든 Add는 gen 1인 a·b를 만든 제곱보다 먼저 꺼내진다. 받은 1은 Add의 backward를 거쳐 두 입력에 그대로 간다.",
   },
   {
     label: "제곱 ①의 backward",
@@ -43,7 +43,7 @@ const SCENES = [
     activeFn: "f1",
     grads: { y: "1", a: "1", b: "1" },
     xGrad: { acc: `${BRANCH}`, over: `${BRANCH}` },
-    note: `제곱의 국소 미분 2x에 받은 gradient 1을 곱해 x에 ${BRANCH}을 보냅니다. x에는 아직 이전 값이 없으므로 그대로 저장됩니다.`,
+    note: `제곱의 국소 미분 2x에 받은 gradient 1을 곱해 x에 ${BRANCH}을 보낸다. x에는 아직 이전 값이 없으니 그대로 저장된다.`,
   },
   {
     label: "제곱 ②의 backward: 합산",
@@ -51,7 +51,7 @@ const SCENES = [
     activeFn: "f2",
     grads: { y: "1", a: "1", b: "1" },
     xGrad: { acc: `${BRANCH} + ${BRANCH} = ${BRANCH * 2}`, over: `${BRANCH} (틀림)` },
-    note: `두 번째 branch도 x에 ${BRANCH}을 보냅니다. prev + gx로 더하면 ${BRANCH * 2}이고, 새 값으로 덮어쓰면 첫 branch의 기여가 사라져 ${BRANCH}만 남습니다.`,
+    note: `두 번째 branch도 x에 ${BRANCH}을 보낸다. prev + gx로 더하면 ${BRANCH * 2}인데, 새 값으로 덮어쓰면 첫 branch의 기여가 사라져 ${BRANCH}만 남는다.`,
   },
 ] as const;
 
@@ -91,8 +91,8 @@ export default function BranchAccumulateViz() {
   return (
     <SceneShell
       eyebrow="y = x² + x², x = 3"
-      title="두 branch의 gradient가 x에서 만나면 더해야 12가 됩니다"
-      description="동그라미는 값을 담는 Variable, 네모는 연산 Function입니다. Variable 아래 숫자는 값과 generation(gen, 실행 순서용 정수), 위의 파란 글자는 backward로 받은 gradient입니다."
+      title="두 branch의 gradient가 x에서 만나면 더해야 12"
+      description="동그라미는 값을 담는 Variable, 네모는 연산 Function이다. Variable 아래 숫자는 값과 generation(gen, 실행 순서용 정수)이고, 위의 파란 글자는 backward로 받은 gradient다."
       ariaLabel="y는 x 제곱 더하기 x 제곱, x는 3일 때 역전파와 gradient 누적"
       scenes={SCENES}
       render={(active) => {

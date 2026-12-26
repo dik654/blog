@@ -21,17 +21,17 @@ const SCENES = [
   {
     label: "양자화 전 peak",
     summary: `14 + 7 + 3 = ${BEFORE_TOTAL} GB`,
-    note: "본문의 설명용 예시이며, 앞 절의 27B가 아닌 더 작은 model을 가정합니다. Weight 14 GB 위에 실행 중 tensor와 요청 상태(activation + KV·recurrent state) 7 GB, kernel scratch와 안전 여유(workspace + headroom) 3 GB가 더해져 peak가 24 GB입니다.",
+    note: "본문의 설명용 예시로, 앞 절의 27B가 아닌 더 작은 model을 가정했다. Weight 14 GB 위에 실행 중 tensor와 요청 상태(activation + KV·recurrent state) 7 GB, kernel scratch와 안전 여유(workspace + headroom) 3 GB가 얹혀 peak는 24 GB다.",
   },
   {
     label: "Weight 항만 4분의 1",
     summary: "14 → 3.5 GB, scale +0.3 GB",
-    note: "Weight-only quantization이 줄이는 것은 파란 칸입니다. 14 GB가 3.5 GB로 줄지만, 줄어든 값을 해석할 scale metadata 0.3 GB가 새로 붙습니다.",
+    note: "Weight-only quantization이 건드리는 것은 파란 칸뿐이다. 14 GB는 3.5 GB로 줄지만, 줄어든 값을 해석할 scale metadata 0.3 GB가 새로 붙는다.",
   },
   {
     label: "나머지 항은 그대로",
     summary: `${BEFORE_TOTAL} → ${AFTER_TOTAL.toFixed(1)} GB`,
-    note: "회색 두 칸 7 GB와 3 GB는 이 예시에서 그대로 남습니다. 그래서 peak는 24의 4분의 1인 6 GB가 아니라 13.8 GB, 원래의 약 58%입니다.",
+    note: "회색 두 칸의 7 GB와 3 GB는 이 예시에서 그대로다. 그래서 peak는 24의 4분의 1인 6 GB가 아니라 13.8 GB로, 원래의 약 58%에 머문다.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function ResidentLedgerViz() {
   return (
     <SceneShell
       eyebrow="Peak VRAM 장부"
-      title="Weight가 4분의 1이 돼도 peak는 4분의 1이 되지 않습니다"
-      description="막대 전체 길이가 24 GB입니다. 숫자는 본문 해석의 설명용 예시이며 특정 model의 측정값이 아닙니다."
+      title="Weight가 4분의 1이 돼도 peak는 4분의 1이 되지 않는다"
+      description="막대 전체 길이는 24 GB다. 숫자는 본문 해석에 쓴 설명용 예시일 뿐 특정 model을 잰 값이 아니다."
       ariaLabel="양자화 전 24 GB와 weight-only 양자화 뒤 13.8 GB의 peak VRAM 구성 비교"
       scenes={SCENES}
       render={(active) => {

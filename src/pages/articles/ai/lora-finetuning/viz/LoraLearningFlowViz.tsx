@@ -8,23 +8,23 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "LOAD",
-    title: "Base와 adapter를 함께 불러옵니다",
-    note: "Base 70억 개는 고정하고, 선택한 layer에 A·B 약 2천만 개를 붙입니다. (가정)",
+    title: "Base와 adapter를 함께 불러온다",
+    note: "Base 70억 개는 고정하고, 고른 layer에 A·B 약 2천만 개를 붙인다. (가정)",
   },
   {
     code: "FORWARD",
-    title: "두 계산 경로의 출력을 더합니다",
-    note: "입력은 큰 base 경로와 작은 adapter 경로를 모두 지나므로 base 계산은 사라지지 않습니다.",
+    title: "두 계산 경로의 출력을 더한다",
+    note: "입력이 큰 base 경로와 작은 adapter 경로를 모두 지나니 base 계산은 사라지지 않는다.",
   },
   {
     code: "UPDATE",
-    title: "Gradient는 A·B만 갱신합니다",
-    note: "Loss는 전체 출력에서 계산하지만 optimizer가 바꾸는 값은 adapter와 명시한 저장 module뿐입니다.",
+    title: "Gradient는 A·B만 고친다",
+    note: "Loss는 전체 출력에서 계산하지만 optimizer가 바꾸는 값은 adapter와 명시한 저장 module뿐이다.",
   },
   {
     code: "SAVE",
-    title: "Base가 아닌 변화량을 저장합니다",
-    note: "결과물은 adapter와 설정입니다. 다시 불러올 때는 학습에 쓴 base revision과 target module이 필요합니다.",
+    title: "Base가 아니라 변화량을 저장한다",
+    note: "남는 것은 adapter와 설정이다. 다시 불러올 때는 학습에 쓴 base revision과 target module이 필요하다.",
   },
 ] as const;
 
@@ -73,8 +73,8 @@ export default function LoraLearningFlowViz() {
   return (
     <VizFrame
       eyebrow="한 학습 요청 추적"
-      title="같은 출력에서 base는 고정되고 adapter만 바뀝니다"
-      description="7B base와 20M adapter를 예로 들어, 입력부터 저장물까지 하나의 학습 step을 따라갑니다. 수치는 설명용 가정입니다."
+      title="같은 출력에서 base는 고정되고 adapter만 바뀐다"
+      description="7B base와 20M adapter를 예로, 입력에서 저장물까지 학습 step 하나를 따라간다. 수치는 설명용 가정이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >
@@ -111,7 +111,7 @@ export default function LoraLearningFlowViz() {
                 <div className={`h-full bg-muted-foreground/50 transition-all duration-300 ${active >= 1 ? "w-full" : "w-0"}`} />
               </div>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                입력은 매 step 전체 base를 지나지만 optimizer는 W를 바꾸지 않습니다.
+                입력은 step마다 base 전체를 지나지만 optimizer는 W를 바꾸지 않는다.
               </p>
             </section>
 
@@ -133,7 +133,7 @@ export default function LoraLearningFlowViz() {
                 <span className={`h-9 flex-1 border border-primary/60 transition-colors duration-300 ${active >= 1 ? "bg-primary/10" : "bg-background"}`} />
               </div>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                작은 중간 폭이 학습할 parameter 수와 update rank 상한을 함께 정합니다.
+                좁은 가운데 폭이 학습할 parameter 수와 update rank 상한을 함께 정한다.
               </p>
             </section>
           </div>

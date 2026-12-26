@@ -17,12 +17,12 @@ const CANDIDATES = [
 ] as const;
 
 const SCENES = [
-  { label: "등록된 후보 4개", summary: "요청: EU 고객 · 128K context", focus: "none", status: ["kept", "kept", "kept", "kept"], reason: ["", "", "", ""], note: "같은 model alias 뒤에 endpoint 4개가 등록돼 있습니다. 이번 요청은 EU 고객의 요청이고 128K context가 필요합니다." },
-  { label: "Policy: EU 리전만", summary: "4개 → 3개", focus: "region", status: ["out", "kept", "kept", "kept"], reason: ["리전 US", "", "", ""], note: "조직 규칙은 성능·비용과 무관하게 먼저 적용합니다. 가장 싼 축에 드는 A도 리전이 US라 빠집니다." },
-  { label: "Capability: 128K 이상", summary: "3개 → 2개", focus: "context", status: ["out", "out", "kept", "kept"], reason: ["리전 US", "32K만 지원", "", ""], note: "필요한 context 길이를 지원하지 못하는 B를 뺍니다. 이 기준은 걸러낼 뿐 남은 C와 D 중 무엇을 고를지는 정하지 않습니다." },
-  { label: "Cost로 순위 매기기", summary: "C·D 모두 10달러 → 동률", focus: "price", status: ["out", "out", "kept", "kept"], reason: ["리전 US", "32K만 지원", "", ""], note: "남은 두 후보의 토큰 단가가 같아 비용 기준으로는 순위가 갈리지 않습니다." },
-  { label: "Load로 결정", summary: "대기 2건인 D 선택", focus: "queue", status: ["out", "out", "kept", "picked"], reason: ["리전 US", "32K만 지원", "대기 15건", ""], note: "지금 처리 중인 대기열이 짧은 D로 보냅니다. 걸러내는 기준 둘과 순위를 매기는 기준 둘을 겹쳐 하나를 골랐습니다." },
-  { label: "대조: Cost만 보는 router", summary: "$3 A·B → 규칙 위반·128K 미지원", focus: "price", status: ["cheap", "cheap", "kept", "kept"], reason: ["리전 규칙 위반", "128K 미지원", "", ""], note: "Policy와 capability로 거르지 않고 비용만 보면 3달러인 A나 B를 고릅니다. A는 조직 규칙을 어기고 B는 이 요청을 수행할 수 없습니다." },
+  { label: "등록된 후보 4개", summary: "요청: EU 고객 · 128K context", focus: "none", status: ["kept", "kept", "kept", "kept"], reason: ["", "", "", ""], note: "같은 model alias 뒤에 endpoint 4개가 등록돼 있다. 이번 요청은 EU 고객이 보냈고 128K context가 필요하다." },
+  { label: "Policy: EU 리전만", summary: "4개 → 3개", focus: "region", status: ["out", "kept", "kept", "kept"], reason: ["리전 US", "", "", ""], note: "조직 규칙은 성능·비용과 상관없이 먼저 적용한다. 가장 싼 축에 드는 A도 리전이 US라서 빠진다." },
+  { label: "Capability: 128K 이상", summary: "3개 → 2개", focus: "context", status: ["out", "out", "kept", "kept"], reason: ["리전 US", "32K만 지원", "", ""], note: "필요한 context 길이를 지원하지 못하는 B를 뺀다. 이 기준은 거를 뿐이라 남은 C와 D 중 무엇을 고를지는 정하지 않는다." },
+  { label: "Cost로 순위 매기기", summary: "C·D 모두 10달러 → 동률", focus: "price", status: ["out", "out", "kept", "kept"], reason: ["리전 US", "32K만 지원", "", ""], note: "남은 두 후보의 토큰 단가가 같아 비용으로는 순위가 갈리지 않는다." },
+  { label: "Load로 결정", summary: "대기 2건인 D 선택", focus: "queue", status: ["out", "out", "kept", "picked"], reason: ["리전 US", "32K만 지원", "대기 15건", ""], note: "지금 대기열이 짧은 D로 보낸다. 거르는 기준 둘과 순위를 매기는 기준 둘을 겹쳐 하나를 골랐다." },
+  { label: "대조: Cost만 보는 router", summary: "$3 A·B → 규칙 위반·128K 미지원", focus: "price", status: ["cheap", "cheap", "kept", "kept"], reason: ["리전 규칙 위반", "128K 미지원", "", ""], note: "Policy와 capability로 거르지 않고 비용만 보면 3달러인 A나 B를 고르게 된다. A는 조직 규칙을 어기고 B는 이 요청을 수행할 수 없다." },
 ] as const satisfies readonly { label: string; summary: string; focus: string; status: readonly Status[]; reason: readonly string[]; note: string }[];
 
 type Focus = "none" | "region" | "context" | "price" | "queue";
@@ -47,9 +47,9 @@ export default function RouterFilterViz() {
   return (
     <SceneShell
       eyebrow="걸러내는 기준과 순위 매기는 기준"
-      title="Router는 먼저 거르고 남은 후보에 순위를 매깁니다"
-      description="후보 하나가 model endpoint 하나입니다. 리전·context·단가·대기 값은 아래 용어 설명의 예를 한 장면에 모은 가정입니다. 단가는 1M output token당 달러입니다."
-      note="네 후보와 그 값, 그리고 동률일 때 load로 고르는 순서는 기준을 겹쳐 쓰는 방식을 보이려는 가정이며 특정 서비스의 설정이 아닙니다."
+      title="Router는 먼저 거른 뒤 남은 후보에 순위를 매긴다"
+      description="후보 하나가 model endpoint 하나다. 리전·context·단가·대기 값은 아래 용어 설명의 예를 한 장면에 모은 가정이며, 단가는 1M output token당 달러다."
+      note="네 후보와 값, 동률일 때 load로 고르는 순서는 기준을 겹쳐 쓰는 방식을 보이려는 가정일 뿐 특정 서비스의 설정이 아니다."
       ariaLabel="네 endpoint 후보가 policy와 capability로 걸러지고 cost와 load로 하나가 선택되는 과정, 그리고 cost만 볼 때의 실패"
       scenes={SCENES}
       render={(active) => {

@@ -8,7 +8,7 @@ const branches = [
 
 export default function ArchitectureViz() {
   return (
-    <VizFrame eyebrow="Architecture branches" title="ViT 이후에는 현재 병목에 따라 서로 다른 경로로 갈라집니다" description="각 분기는 attention 자체, supervision source, encoder input 중 다른 경계를 바꿉니다.">
+    <VizFrame eyebrow="Architecture branches" title="ViT 이후의 길은 지금 막힌 병목에 따라 갈라진다" description="갈래마다 attention 자체, supervision source, encoder input 가운데 서로 다른 경계를 바꾼다.">
       <div className="grid min-w-0 gap-8 md:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
         <div className="border-l border-indigo-500 pl-5"><p className="font-semibold">Vanilla ViT</p><p className="mt-2 text-sm leading-6 text-muted-foreground">patch projection<br/>global encoder<br/>supervised pretraining</p></div>
         <ol className="divide-y divide-border border-y border-border">

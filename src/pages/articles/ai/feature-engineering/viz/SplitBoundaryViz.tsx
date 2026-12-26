@@ -28,17 +28,17 @@ const LAYOUTS: readonly (readonly (readonly Side[])[])[] = [
 ];
 
 const SCENES = [
-  { label: "Random split", summary: "세 고객 모두 양쪽에 등장", note: "Row를 무작위로 나누면 같은 고객의 row가 train과 validation에 함께 들어갈 수 있고, 이 그림에서는 세 고객 모두 그렇습니다. 무작위라는 사실만으로 이 관계가 끊기지 않으므로 leakage가 자동으로 사라지지 않습니다." },
-  { label: "Group split", summary: "고객 2의 row는 전부 validation", note: "고객 단위로 경계를 그으면 한 고객의 모든 row가 한쪽에만 있습니다. Validation 고객은 training에서 한 번도 보지 않은 고객입니다." },
-  { label: "Time split", summary: "시점 4의 row만 validation", note: "시점으로 경계를 그으면 validation row가 모두 training row보다 뒤입니다. 이 그림에서는 같은 고객이 양쪽에 나옵니다. 어느 경계를 쓸지는 배포 단위에 맞춰 정합니다." },
+  { label: "Random split", summary: "세 고객 모두 양쪽에 등장", note: "Row를 무작위로 나누면 같은 고객의 row가 train과 validation에 함께 들어갈 수 있고, 이 그림에서는 세 고객이 모두 그렇다. 무작위라는 사실만으로는 이 관계가 끊기지 않으니 leakage가 저절로 사라지지 않는다." },
+  { label: "Group split", summary: "고객 2의 row는 전부 validation", note: "고객 단위로 경계를 그으면 한 고객의 row가 모두 한쪽에만 놓인다. Validation 고객은 training에서 한 번도 본 적 없는 고객이다." },
+  { label: "Time split", summary: "시점 4의 row만 validation", note: "시점으로 경계를 그으면 validation row가 모두 training row보다 뒤에 온다. 이 그림에서는 같은 고객이 양쪽에 나오는데, 어느 경계를 쓸지는 배포 단위에 맞춰 정한다." },
 ] as const;
 
 export default function SplitBoundaryViz() {
   return (
     <SceneShell
       eyebrow="반복 고객과 split"
-      title="같은 고객의 row가 경계 양쪽에 있는지 봅니다"
-      description="칸 하나가 고객 한 명의 한 시점 row입니다. T는 train, V는 validation이며 고객 수·시점 수와 무작위 배정 모양은 그림을 위한 가정입니다."
+      title="같은 고객의 row가 경계 양쪽에 있는지 본다"
+      description="칸 하나가 고객 한 명의 한 시점 row다. T는 train, V는 validation이며, 고객 수·시점 수와 무작위 배정 모양은 그림을 위한 가정이다."
       ariaLabel="random, group, time split에서 고객별 row 배정 비교"
       scenes={SCENES}
       render={(active) => {

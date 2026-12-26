@@ -18,9 +18,9 @@ const NEG_Y = 104;
 const AXIS_Y = 140;
 
 const SCENES = [
-  { label: "fold 1만", summary: "양성 0.2 > 음성 0.1 → AUC 1", note: "fold 1 안에는 양성–음성 쌍이 하나뿐이고 양성 점수가 더 높습니다. 그래서 fold 1의 AUC는 1입니다." },
-  { label: "fold 2만", summary: "양성 0.9 > 음성 0.8 → AUC 1", note: "다른 모델이 만든 fold 2의 점수는 훨씬 높은 범위에 있지만, 그 안에서도 양성이 음성보다 높아 AUC는 1입니다." },
-  { label: "두 fold 합치기", summary: "네 쌍 중 셋 → 0.75", note: "합치면 서로 다른 모델이 만든 점수끼리도 비교합니다. fold 1의 양성 0.2는 fold 2의 음성 0.8보다 낮아 한 쌍이 틀리고, pooled AUC는 3/4 = 0.75입니다." },
+  { label: "fold 1만", summary: "양성 0.2 > 음성 0.1 → AUC 1", note: "fold 1 안에는 양성–음성 쌍이 하나뿐인데 양성 점수가 더 높다. 그래서 fold 1의 AUC는 1이다." },
+  { label: "fold 2만", summary: "양성 0.9 > 음성 0.8 → AUC 1", note: "다른 모델이 만든 fold 2의 점수는 훨씬 높은 범위에 있지만, 그 안에서도 양성이 음성보다 높아 AUC는 1이다." },
+  { label: "두 fold 합치기", summary: "네 쌍 중 셋 → 0.75", note: "합치면 서로 다른 모델이 만든 점수끼리도 견주게 된다. fold 1의 양성 0.2는 fold 2의 음성 0.8보다 낮아 한 쌍이 틀리고, pooled AUC는 3/4 = 0.75다." },
 ];
 
 const pairsFor = (scene: number) =>
@@ -31,8 +31,8 @@ export default function PooledAucViz() {
   return (
     <SceneShell
       eyebrow="순위 지표"
-      title="각 fold의 AUC가 1이어도 합친 AUC는 0.75가 됩니다"
-      description="AUC는 양성·음성 쌍 가운데 양성의 점수가 더 높은 쌍의 비율입니다. 점은 10절의 가정 점수이며 가로 위치가 모델 점수입니다."
+      title="각 fold의 AUC가 1이어도 합친 AUC는 0.75가 된다"
+      description="AUC는 양성·음성 쌍 가운데 양성의 점수가 더 높은 쌍의 비율이다. 점은 10절의 가정 점수이고 가로 위치가 모델 점수다."
       ariaLabel="두 fold의 양성·음성 점수와 합쳤을 때 순서가 틀리는 쌍"
       scenes={SCENES}
       render={(active) => {

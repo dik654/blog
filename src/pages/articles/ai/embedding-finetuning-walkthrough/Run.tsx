@@ -1,5 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import CodePanel from "@/components/ui/code-panel";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { EM_TRAIN_SHORT } from "./viz/sections.shorts";
 
 const PROSE = "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -38,31 +40,32 @@ export default function Run() {
   return (
     <section id="train" data-teach-level="4" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">7. 학습을 돌리는 파일과 시간 견적</h2>
+      <ShortExplainer spec={EM_TRAIN_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
-          아래는 sentence-transformers 6.x의 학습 개요 문서 예(MultipleNegativesRankingLoss, 중복 없는 배치 추출기, 학습률 2e-5, 예열 10%)를 이 과제에 맞춰 바꾼 것이고 이 서버에는 GPU 학습 환경이 없어 실행하지 않았습니다. 6.x에서 모듈 경로가 바뀌어 예전 글의 import는 그대로 안 맞을 수 있으니 문서의 현재 경로를 따랐습니다(2026-12-25 확인).
+          아래는 sentence-transformers 6.x의 학습 개요 문서 예(MultipleNegativesRankingLoss, 중복 없는 배치 추출기, 학습률 2e-5, 예열 10%)를 이 과제에 맞춰 바꾼 것이고 이 서버에는 GPU 학습 환경이 없어 실행하지 않았다. 6.x에서 모듈 경로가 바뀌어 예전 글의 import는 그대로 안 맞을 수 있으니 문서의 현재 경로를 따랐다(2026-12-25 확인).
         </p>
       </div>
       <CodePanel title="학습 한 번: 질문 9만 개와 음성 예 셋 (문서 예를 바꿈, 미실행)" code={TRAIN_CODE} lang="python" />
       <div className={PROSE}>
         <p className="leading-7">
-          평가는 학습 중에 개발 질의로 하지 않고 1%만 떼어 둔 합성 쌍의 손실로 지켜봅니다. 개발 213개로 체크포인트를 고르기 시작하면 그 점수가 시험이면서 선택 기준이 되어 부풀기 때문입니다. 정상이라면 손실이 첫 10%에서 가장 빨리 내려가고 이후 완만해지며(예상 형태입니다), 처음부터 거의 0이면 음성 예 열이 정답과 같은 문단으로 채워진 것은 아닌지 열을 열어 봅니다.
+          평가는 학습 중에 개발 질의로 하지 않고 1%만 떼어 둔 합성 쌍의 손실로 지켜본다. 개발 213개로 체크포인트를 고르기 시작하면 그 점수가 시험이면서 선택 기준이 되어 부풀기 때문이다. 정상이라면 손실이 첫 10%에서 가장 빨리 내려가고 이후 완만해지며(예상 형태다), 처음부터 거의 0이면 음성 예 열이 정답과 같은 문단으로 채워진 것은 아닌지 열을 열어 본다.
         </p>
         <p className="leading-7">
-          배치 64에 질문마다 정답 하나와 음성 셋이 붙으니 한 스텝에 문장 320개가 한꺼번에 모델을 지나고, 이 활성값이 메모리를 정합니다. 넘치면 배치를 줄이기보다 CachedMultipleNegativesRankingLoss로 바꾸는 것이 낫습니다. 소스에서 확인한 mini_batch_size 기본값 32로 쪼개 계산해 메모리를 아끼면서도 배치 안 음성 예의 수는 그대로 두기 때문입니다.
+          배치 64에 질문마다 정답 하나와 음성 셋이 붙으니 한 스텝에 문장 320개가 한꺼번에 모델을 지나고, 이 활성값이 메모리를 정한다. 넘치면 배치를 줄이기보다 CachedMultipleNegativesRankingLoss로 바꾸는 것이 낫다. 소스에서 확인한 mini_batch_size 기본값 32로 쪼개 계산해 메모리를 아끼면서도 배치 안 음성 예의 수는 그대로 두기 때문이다.
         </p>
       </div>
       <CalculationWalkthrough
         title="견적 · 스텝 수와 시간, 메모리"
-        question="질문 9만 개를 한 에폭 학습하면 얼마나 걸리나"
-        scope="스텝당 0.9초는 (가정)이고 실제로는 50스텝을 돌려 잰 값으로 바꿉니다. 메모리는 매개변수당 16바이트(가중치·기울기·옵티마이저 상태, 32비트 기준)입니다."
+        question="질문 9만 개를 한 에폭 학습하면 얼마나 걸릴까?"
+        scope="스텝당 0.9초는 (가정)이고 실제로는 50스텝을 돌려 잰 값으로 바꾼다. 메모리는 매개변수당 16바이트(가중치·기울기·옵티마이저 상태, 32비트 기준)다."
         steps={[
-          { label: "스텝 수", expression: "⌈90,000 ÷ 64⌉", result: "1,407스텝", reason: "한 에폭이고 1%를 떼면 약 1,390스텝입니다." },
-          { label: "스텝당 문장", expression: "64 × (질문 1 + 정답 1 + 음성 3)", result: "320개", reason: "질문 쪽은 짧고 문단 쪽이 길어 시간은 문단이 정합니다." },
-          { label: "시간", expression: "1,407 × 0.9초", result: "약 21분", reason: "평가와 저장 시간이 더해지고 최대 길이 256에서 잘리는 문단은 6.6%입니다." },
-          { label: "고정 메모리", expression: "278,044,162 × 16 B", result: "약 4.45GB", reason: "활성값은 별도이고 배치와 길이에 비례해 늘어납니다." },
+          { label: "스텝 수", expression: "⌈90,000 ÷ 64⌉", result: "1,407스텝", reason: "한 에폭이고 1%를 떼면 약 1,390스텝이다." },
+          { label: "스텝당 문장", expression: "64 × (질문 1 + 정답 1 + 음성 3)", result: "320개", reason: "질문 쪽은 짧고 문단 쪽이 길어 시간은 문단이 정한다." },
+          { label: "시간", expression: "1,407 × 0.9초", result: "약 21분", reason: "평가와 저장 시간이 더해지고 최대 길이 256에서 잘리는 문단은 6.6%다." },
+          { label: "고정 메모리", expression: "278,044,162 × 16 B", result: "약 4.45GB", reason: "활성값은 별도이고 배치와 길이에 비례해 늘어난다." },
         ]}
-        conclusion="한 번 학습은 20분대로 가볍고, 비용은 질문을 만드는 호출과 뒤에서 보는 색인 재생성이 더 큽니다."
+        conclusion="한 번 학습은 20분대로 가볍고, 비용은 질문을 만드는 호출과 뒤에서 보는 색인 재생성이 더 크다."
       />
     </section>
   );

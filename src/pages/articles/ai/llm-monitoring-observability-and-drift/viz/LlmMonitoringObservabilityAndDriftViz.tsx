@@ -17,10 +17,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "요청이 도착하면 전체 구간을 감싸는 request span을 만들고 trace id를 붙입니다. 이때 자식 span은 없습니다.",
-  "retrieval → generation → tool → generation 순서로 자식 span이 붙습니다. 같은 trace id와 parent span id가 tree 위치를 잇습니다.",
-  "span의 시작·종료 시각을 시간축에 놓으면 구간별 latency가 드러납니다. 첫 generation 전에는 queue와 TTFT가 쌓입니다.",
-  "96 token ÷ 0.9초 ≈ 107 tok/s입니다. 이 계산은 generation span마다 따로 합니다.",
+  "요청이 도착하면 전체 구간을 감싸는 request span을 만들고 trace id를 붙인다. 아직 자식 span은 없다.",
+  "retrieval → generation → tool → generation 순서로 자식 span이 붙고, 같은 trace id와 parent span id가 tree에서의 자리를 잇는다.",
+  "span의 시작·종료 시각을 시간축에 놓으면 구간별 latency가 드러난다. 첫 generation 앞에는 queue와 TTFT가 쌓인다.",
+  "96 token ÷ 0.9초 ≈ 107 tok/s다. 이 계산은 generation span마다 따로 한다.",
 ] as const;
 
 const SPANS = [
@@ -120,9 +120,9 @@ export default function LlmMonitoringObservabilityAndDriftViz() {
   return (
     <VizFrame
       eyebrow="Trace tree · latency breakdown"
-      title="한 request가 남긴 span tree가 latency breakdown과 token throughput의 원재료입니다"
-      description="같은 4개 span(retrieval·generation·tool·generation)이 각 장면에서 tree 구조, 시간축 breakdown, throughput 계산으로 다시 쓰입니다."
-      note="80/220/480/900ms와 96 token 같은 숫자는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이 아닙니다."
+      title="요청 하나가 남긴 span tree가 latency breakdown과 token throughput의 원재료다"
+      description="같은 span 넷(retrieval·generation·tool·generation)이 장면에 따라 tree 구조, 시간축 breakdown, throughput 계산으로 다시 쓰인다."
+      note="80/220/480/900ms와 96 token 같은 숫자는 절차를 보이기 위한 예시이며 특정 배포의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

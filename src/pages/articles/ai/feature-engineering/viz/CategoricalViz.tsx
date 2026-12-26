@@ -9,7 +9,7 @@ export default function CategoricalViz() {
     <figure data-viz="categorical-cross-fitting" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Cross-fitted target encoding</p>
-        <p className="mt-2 text-lg font-semibold">각 row의 label을 가린 상태에서 category 통계를 만듭니다</p>
+        <p className="mt-2 text-lg font-semibold">row마다 label을 가린 채 category 통계를 만든다</p>
       </figcaption>
 
       <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
@@ -40,7 +40,7 @@ export default function CategoricalViz() {
         </div>
       </div>
 
-      <p className="mt-5 border-t border-border/70 pt-4 text-xs leading-5 text-muted-foreground">Validation·test에는 training mapping만 사용하고, 처음 보는 category에는 미리 정한 fallback을 적용합니다.</p>
+      <p className="mt-5 border-t border-border/70 pt-4 text-xs leading-5 text-muted-foreground">Validation·test에는 training mapping만 쓰고, 처음 보는 category에는 미리 정한 fallback을 적용한다.</p>
     </figure>
   );
 }

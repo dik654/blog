@@ -21,8 +21,8 @@ function ScenePlayer({
   return (
     <VizFrame
       eyebrow="한 이미지 추적"
-      title="같은 사진을 크게 만들면 두 Backbone의 비용은 다르게 늘어납니다"
-      description="재생하면 224px 사진이 CNN의 공간 위치와 ViT의 patch token·attention score 항목으로 바뀌는 과정을 차례로 보여줍니다."
+      title="같은 사진을 크게 만들면 두 Backbone의 비용이 다르게 늘어난다"
+      description="재생하면 224px 사진이 CNN의 공간 위치와 ViT의 patch token·attention score 항목으로 바뀌는 과정을 차례로 보여 준다."
       className="my-8"
     >
       <div
@@ -225,10 +225,10 @@ export function ImageBackboneBudgetViz() {
     "실측 조건 고정",
   ] as const;
   const notes = [
-    "같은 사진을 두 구조에 넣고, 해상도·깊이·폭 가운데 바꾼 축을 먼저 고정합니다.",
-    "CNN은 공간 위치 50,176개, ViT는 token 196개와 score 항목 38,416개를 만듭니다.",
-    "448px에서는 token 784개, 한 head·layer의 score 항목 614,656개가 됩니다.",
-    "4배·16배는 구조적 증가율입니다. 실제 지연·처리량·메모리는 같은 조건에서 측정합니다.",
+    "같은 사진을 두 구조에 넣되, 해상도·깊이·폭 가운데 바꿀 축을 먼저 고정한다.",
+    "CNN은 공간 위치 50,176개를, ViT는 token 196개와 score 항목 38,416개를 만든다.",
+    "448px에서는 token 784개, head·layer 하나의 score 항목 614,656개가 된다.",
+    "4배·16배는 구조적 증가율이다. 실제 지연·처리량·메모리는 같은 조건에서 잰다.",
   ] as const;
 
   return (
@@ -292,7 +292,7 @@ export function ImageBackboneBudgetViz() {
                       입력의 공간 위치
                     </p>
                     <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
-                      격자는 밀도만 줄여 그린 도식입니다.
+                      격자는 밀도를 줄여 그린 도식이다.
                     </p>
                   </div>
                 </div>
@@ -355,8 +355,7 @@ export function ImageBackboneBudgetViz() {
                   같은 split · 같은 입력 · 같은 정밀도 · 같은 장비
                 </p>
                 <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-                  품질 · p95 지연 · 처리량 · peak memory를 함께 측정하기 전에는
-                  최종 Backbone을 정하지 않습니다.
+                  품질 · p95 지연 · 처리량 · peak memory를 함께 재기 전에는 최종 Backbone을 정하지 않는다.
                 </p>
               </motion.div>
             </div>
@@ -383,10 +382,10 @@ export function RuntimeFrontierViz() {
   return (
     <VizFrame
       eyebrow="설명용 가정"
-      title="세 수치를 함께 놓으면 버릴 후보와 남길 후보가 갈립니다"
-      description="아래 값은 Pareto frontier를 설명하기 위한 가정이며 실제 모델 측정값이 아닙니다."
+      title="세 수치를 함께 놓으면 버릴 후보와 남길 후보가 갈린다"
+      description="아래 값은 Pareto frontier를 설명하기 위한 가정이며 실제 모델의 측정값은 아니다."
       className="my-8"
-      note="B는 C보다 품질이 높고 지연과 메모리도 작으므로 C를 지배합니다. A와 B 가운데 무엇을 고를지는 서비스의 품질 목표와 지연·메모리 상한이 정합니다."
+      note="B는 C보다 품질이 높고 지연과 메모리도 작으니 C를 지배한다. A와 B 가운데 무엇을 고를지는 서비스의 품질 목표와 지연·메모리 상한이 정한다."
     >
       <div
         role="img"

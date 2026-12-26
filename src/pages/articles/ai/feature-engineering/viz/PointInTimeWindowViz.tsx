@@ -23,18 +23,18 @@ const x = (day: number) => 20 + day * 6.4;
 const counted = (cut: number) => EVENTS.filter((e) => e.day > cut - W && e.day <= cut && e.arrive <= cut);
 
 const SCENES = [
-  { label: "Event history", summary: "한 고객의 event 7건", cut: null, note: "한 entity의 event 7건입니다. ●는 일어난 날이고, 22일 event만 27일(■)에야 pipeline에 도착했습니다. 모든 날짜는 그림을 위한 가정입니다." },
-  { label: "Row 1 · cutoff 25일", summary: `count₃₀ = ${counted(25).length}`, cut: 0, note: "Window는 (−5, 25]입니다. 3·12·20일만 셉니다. 22일 event는 window 안에서 일어났지만 25일에는 아직 도착하지 않아 빠지고, 33일 이후는 미래라 빠집니다." },
-  { label: "Row 2 · cutoff 45일", summary: `count₃₀ = ${counted(45).length}`, cut: 1, note: "Window는 (15, 45]입니다. 3·12일은 window 왼쪽 밖이라 빠지고, 22일 event는 27일에 도착했으므로 이번에는 셉니다. 같은 고객이어도 row마다 다른 과거 세계를 봅니다." },
-  { label: "전체 기간 groupby를 먼저 하면", summary: `두 row 모두 ${EVENTS.length}`, cut: null, note: "Cutoff 없이 전체 event를 한 번 센 7을 두 row에 그대로 붙이면 row마다 다르던 cutoff가 사라집니다. Row 1은 25일에 알 수 없던 event 4건(22·33·38·41일)까지 본 셈입니다." },
+  { label: "Event history", summary: "한 고객의 event 7건", cut: null, note: "entity 하나의 event 7건이다. ●는 일어난 날이고, 22일 event만 27일(■)에야 pipeline에 도착했다. 날짜는 모두 그림을 위한 가정이다." },
+  { label: "Row 1 · cutoff 25일", summary: `count₃₀ = ${counted(25).length}`, cut: 0, note: "Window는 (−5, 25]이므로 3·12·20일만 센다. 22일 event는 window 안에서 일어났어도 25일에는 아직 도착하지 않아 빠지고, 33일 이후는 미래라서 빠진다." },
+  { label: "Row 2 · cutoff 45일", summary: `count₃₀ = ${counted(45).length}`, cut: 1, note: "Window는 (15, 45]다. 3·12일은 window 왼쪽 밖이라 빠지지만, 22일 event는 27일에 도착했으니 이번에는 센다. 같은 고객인데도 row마다 다른 과거 세계를 보는 것이다." },
+  { label: "전체 기간 groupby를 먼저 하면", summary: `두 row 모두 ${EVENTS.length}`, cut: null, note: "Cutoff 없이 전체 event를 한 번 세어 나온 7을 두 row에 그대로 붙이면 row마다 달랐던 cutoff가 사라진다. Row 1은 25일에 알 수 없던 event 4건(22·33·38·41일)까지 본 셈이다." },
 ] as const;
 
 export default function PointInTimeWindowViz() {
   return (
     <SceneShell
       eyebrow="Point-in-time join"
-      title="같은 고객도 row마다 다른 30일 window를 셉니다"
-      description="가로축은 날짜(일)이고 W=30일입니다. 날짜와 event 수는 그림을 위한 가정이며, 세는 조건은 같은 entity·window 안에서 발생·cutoff까지 도착입니다."
+      title="같은 고객도 row마다 다른 30일 window를 센다"
+      description="가로축은 날짜(일)이고 W=30일이다. 날짜와 event 수는 그림을 위한 가정이며, 세는 조건은 같은 entity이고 window 안에서 일어나 cutoff까지 도착했는가다."
       ariaLabel="두 prediction row의 cutoff별 30일 event count와 전체 기간 groupby 비교"
       scenes={SCENES}
       render={(active) => {

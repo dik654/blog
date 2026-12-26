@@ -4081,19 +4081,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "DPR·HNSW·RRF·BERT 재정렬에 관한 주장은 각 원 논문의 말뭉치·지표·모델 범위로 제한합니다.",
+        rule: "DPR·HNSW·RRF·BERT 재정렬에 관한 주장은 각 원 논문의 말뭉치·지표·모델 범위로 제한한다.",
       },
       {
         kind: "standard",
-        rule: "허가된 검색 범위·후보 문서 ID·재정렬기 개정판·검색 범위·지연 시간·메모리·재현율을 같은 요청 기록에 남깁니다.",
+        rule: "허가된 검색 범위·후보 문서 ID·재정렬기 개정판·검색 범위·지연 시간·메모리·재현율을 같은 요청 기록에 남긴다.",
       },
       {
         kind: "project-measurement",
-        rule: "정확 벡터 전수 검색과 비교한 뒤 후보 Recall@k, 재정렬 NDCG와 p95 지연 시간을 측정합니다.",
+        rule: "정확 벡터 전수 검색과 비교한 뒤 후보 Recall@k, 재정렬 NDCG와 p95 지연 시간을 측정한다.",
       },
       {
         kind: "primary-source",
-        rule: "ColBERT MaxSim에 관한 주장은 원 논문의 질의·문서 인코딩 조건과 MS MARCO 실험 범위로 제한합니다.",
+        rule: "ColBERT MaxSim에 관한 주장은 원 논문의 질의·문서 인코딩 조건과 MS MARCO 실험 범위로 제한한다.",
       },
     ],
   },
@@ -20402,19 +20402,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "RAGAS 2023 원 논문의 세 지표와 Ragas v0.4.3 문서의 context precision·recall을 같은 시점의 정의로 섞지 않습니다.",
+        rule: "RAGAS 2023 원 논문의 세 지표와 Ragas v0.4.3 문서의 context precision·recall을 같은 시점의 정의로 섞지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "Lost in the Middle, RAG, CRUX 수치는 각 논문의 모델·데이터셋·지표에만 귀속합니다.",
+        rule: "Lost in the Middle, RAG, CRUX 수치는 각 논문의 모델·데이터셋·지표에만 귀속한다.",
       },
       {
         kind: "project-claim",
-        rule: "q-732, d-17·d-04·d-22·d-31, 4,096·2,048·1,200토큰과 claim-3은 메커니즘을 설명하는 가정이며 운영 실측값이 아닙니다.",
+        rule: "q-732, d-17·d-04·d-22·d-31, 4,096·2,048·1,200토큰과 claim-3은 메커니즘을 설명하는 가정이며 운영 실측값이 아니다.",
       },
       {
         kind: "project-claim",
-        rule: "Answer relevance는 실행하지 않았으므로 미측정으로 남기고 임의 점수를 만들지 않습니다.",
+        rule: "Answer relevance는 실행하지 않았으므로 미측정으로 남기고 임의 점수를 만들지 않는다.",
       },
     ],
   },
@@ -20951,15 +20951,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "trace/span 구조 정의는 OpenTelemetry·Langfuse 공식 문서 범위 안에서만 주장합니다.",
+        rule: "trace/span 구조 정의는 OpenTelemetry·Langfuse 공식 문서 범위 안에서만 주장한다.",
       },
       {
         kind: "primary-source",
-        rule: "data drift·concept drift 정의는 Gama et al. 2014의 결합분포 구분을 근거로 하며, 특정 model의 drift 발생 여부는 주장하지 않습니다.",
+        rule: "data drift·concept drift 정의는 Gama et al. 2014의 결합분포 구분을 근거로 하며, 특정 model의 drift 발생 여부는 주장하지 않는다.",
       },
       {
         kind: "standard",
-        rule: "GPU·queue·token 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않습니다.",
+        rule: "GPU·queue·token 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않는다.",
       },
     ],
   },
@@ -21069,15 +21069,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Semantic cache의 similarity search·hit ratio/recall 정의는 GPTCache 공식 문서 범위 안에서만 주장합니다.",
+        rule: "Semantic cache의 similarity search·hit ratio/recall 정의는 GPTCache 공식 문서 범위 안에서만 주장한다.",
       },
       {
         kind: "primary-source",
-        rule: "LRU의 최적성 기준선은 Belady 1966의 이상적 알고리즘 비교를 근거로 하며 특정 워크로드에서 LRU가 최적이라고 주장하지 않습니다.",
+        rule: "LRU의 최적성 기준선은 Belady 1966의 이상적 알고리즘 비교를 근거로 하며 특정 워크로드에서 LRU가 최적이라고 주장하지 않는다.",
       },
       {
         kind: "standard",
-        rule: "Threshold·TTL·hit rate 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않습니다.",
+        rule: "Threshold·TTL·hit rate 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않는다.",
       },
     ],
   },
@@ -21103,15 +21103,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Routing 전략 이름과 동작은 LiteLLM·OpenRouter 공식 문서 범위 안에서만 주장합니다.",
+        rule: "Routing 전략 이름과 동작은 LiteLLM·OpenRouter 공식 문서 범위 안에서만 주장한다.",
       },
       {
         kind: "primary-source",
-        rule: "Cascade의 비용·정확도 수치는 FrugalGPT 논문이 실험한 범위의 자기보고로 한정하고 다른 model·워크로드로 일반화하지 않습니다.",
+        rule: "Cascade의 비용·정확도 수치는 FrugalGPT 논문이 실험한 범위의 자기보고로 한정하고 다른 model·워크로드로 일반화하지 않는다.",
       },
       {
         kind: "standard",
-        rule: "Provider 가격·지연 수치 예시는 절차를 보여 주기 위한 예시이며 특정 시점의 실제 가격표라고 주장하지 않습니다.",
+        rule: "Provider 가격·지연 수치 예시는 절차를 보여 주기 위한 예시이며 특정 시점의 실제 가격표라고 주장하지 않는다.",
       },
     ],
   },
@@ -21143,15 +21143,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Circuit breaker 상태 전이는 Martin Fowler의 CircuitBreaker 패턴 범위 안에서만 주장하고 특정 라이브러리 API로 일반화하지 않습니다.",
+        rule: "Circuit breaker 상태 전이는 Martin Fowler의 CircuitBreaker 패턴 범위 안에서만 주장하고 특정 라이브러리 API로 일반화하지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "Token bucket·leaky bucket의 refill rate·burst 개념은 RFC 2697과 nginx 공식 문서 범위 안에서만 인용합니다.",
+        rule: "Token bucket·leaky bucket의 refill rate·burst 개념은 RFC 2697과 nginx 공식 문서 범위 안에서만 인용한다.",
       },
       {
         kind: "standard",
-        rule: "임계값·rate·backoff 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않습니다.",
+        rule: "임계값·rate·backoff 수치 예시는 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이라고 주장하지 않는다.",
       },
     ],
   },

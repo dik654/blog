@@ -42,8 +42,7 @@ export function RagContextAssemblyLocator() {
             개념 · 근거에서 답까지
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            검색이 찾은 근거를 제한된 문맥에 어떻게 넣고, 답이 실제로 그 근거를
-            사용했는지 어느 단계에서 확인할까요?
+            검색이 찾은 근거를 제한된 문맥에 어떻게 넣고, 답이 실제로 그 근거를 썼는지는 어느 단계에서 확인할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -51,8 +50,7 @@ export function RagContextAssemblyLocator() {
             이 글이 받는 입력
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            앞 글이 남긴 q-732의 질문 경로, 후보 ID, 충분성 판정과 d-17·d-04를
-            그대로 이어서 사용합니다.
+            앞 글이 남긴 q-732의 질문 경로, 후보 ID, 충분성 판정, d-17·d-04를 그대로 이어서 쓴다.
           </p>
         </div>
       </div>
@@ -89,9 +87,7 @@ export function RagContextAssemblyReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        q-732는 d-17·d-04를 출처 표시와 함께 문맥에 넣었지만, 답변의 세 번째
-        주장은 어느 근거도 지지하지 않았습니다. 후보·문맥·주장 지지 기록을 함께
-        보면 검색이 아니라 생성 단계에서 처음 실패했다는 사실을 설명할 수 있습니다.
+        q-732는 d-17·d-04를 출처 표시와 함께 문맥에 넣었지만, 답변의 세 번째 주장은 어느 근거도 지지하지 않았다. 후보·문맥·주장 지지 기록을 함께 보면, 검색이 아니라 생성 단계에서 처음 실패했다는 것을 설명할 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

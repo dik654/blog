@@ -15,21 +15,21 @@ const SCENES = [
     summary: "pair 10,000번 vs query 1번",
     q: 1,
     gens: 1,
-    note: "Cross-encoder는 첫 query를 문서 10,000개와 하나씩 묶어 pair forward 10,000번을 합니다. Bi-encoder는 generation g를 만들 때 document forward 10,000번을 미리 끝냈고, 요청 때는 query forward 1번과 ANN 탐색만 합니다.",
+    note: "Cross-encoder는 첫 query를 문서 10,000개와 하나씩 묶어 pair forward를 10,000번 한다. Bi-encoder는 generation g를 만들 때 document forward 10,000번을 미리 끝내 두었고, 요청이 오면 query forward 1번과 ANN 탐색만 한다.",
   },
   {
     label: "query 3개",
     summary: "30,000번 vs 선불 10,000 + query 3번",
     q: 3,
     gens: 1,
-    note: "Query가 셋이 되면 cross-encoder의 pair forward는 30,000번으로 늘어납니다. Bi-encoder의 document 계산은 같은 generation에서 재사용되므로 10,000번 그대로이고, online 쪽만 query 3개만큼 늘어납니다.",
+    note: "Query가 셋이 되면 cross-encoder의 pair forward는 30,000번으로 불어난다. Bi-encoder는 같은 generation에서 document 계산을 다시 쓰므로 10,000번 그대로이고, online 쪽만 query 3개만큼 는다.",
   },
   {
     label: "새 generation",
     summary: "선불 20,000 + query 4번 vs 40,000번",
     q: 4,
     gens: 2,
-    note: "Corpus·encoder·pooling·dtype 중 하나가 바뀌어 generation이 교체되면 document forward 10,000번을 다시 선불합니다(교체 시점은 가정). 그 뒤 네 번째 query에서 cross-encoder 누적은 40,000번입니다.",
+    note: "Corpus·encoder·pooling·dtype 가운데 하나라도 바뀌어 generation이 교체되면 document forward 10,000번을 다시 먼저 치른다(교체 시점은 가정). 그 뒤 네 번째 query에서 cross-encoder의 누적은 40,000번이다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function ForwardCountViz() {
   return (
     <SceneShell
       eyebrow="query가 늘어날 때"
-      title="Cross-encoder는 query마다 10,000번, bi-encoder는 문서 계산을 generation마다 한 번 선불합니다"
-      description="Generation은 corpus·encoder·pooling·dtype가 함께 고정된 index 배포 세대입니다. 막대 길이는 forward 횟수입니다(최대 40,000). pair forward와 document forward는 한 번의 비용이 서로 다르므로 이 그림은 횟수만 셉니다. 문서 10,000개는 본문 예이고 query 개수는 가정입니다."
+      title="Cross-encoder는 query마다 10,000번, bi-encoder는 generation마다 문서 계산 한 번을 선불"
+      description="Generation은 corpus·encoder·pooling·dtype를 함께 고정한 index 배포 세대다. 막대 길이는 forward 횟수(최대 40,000)인데, pair forward와 document forward는 한 번의 비용이 서로 달라서 이 그림은 횟수만 센다. 문서 10,000개는 본문의 예이고 query 개수는 가정이다."
       ariaLabel="문서 10,000개에서 query 수에 따라 cross-encoder와 bi-encoder의 forward 횟수 비교"
       scenes={SCENES}
       render={(active) => {
@@ -82,7 +82,7 @@ export default function ForwardCountViz() {
               segments={Array.from({ length: scene.q }, () => ({ value: 1, color: "#2563eb" }))}
             />
             <p className="text-xs leading-5 text-muted-foreground">
-              Bi-encoder가 대신 떠안는 것: index build와 memory, ANN이 후보를 놓칠 가능성. 두 방식의 ranking 품질이 같다고 가정하지 않습니다.
+              Bi-encoder가 대신 떠안는 것은 index build와 memory, 그리고 ANN이 후보를 놓칠 가능성이다. 두 방식의 ranking 품질이 같다고 가정하지 않는다.
             </p>
           </div>
         );

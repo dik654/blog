@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: CostAndSwitch.tsx — 교체 시 실제로 드는 것 */
 const SCENES = ["재색인", "두 벌 운영", "질의 전환", "임계값 재조정"] as const;
 const NOTES = [
-  "색인 대상 전체를 다시 계산합니다. 설명용 가정으로 1,000만 장·장당 10밀리초면 단일 장비 약 27.8시간입니다.",
-  "전환 기간에는 두 색인을 함께 들고 있어야 하므로 단순화한 저장량이 두 배에 가까워집니다.",
-  "요청마다 색인 버전과 질의 인코더 지문을 같은 A 또는 B로 묶어야 합니다.",
-  "유사도 임계와 규칙이 벡터 분포에 묶여 있다면 사람이 다시 잡아야 합니다.",
+  "색인 대상 전체를 다시 계산한다. 설명용 가정으로 1,000만 장·장당 10밀리초면 장비 한 대에서 약 27.8시간이다.",
+  "전환 기간에는 색인 두 벌을 함께 들고 있어야 하므로, 단순화하면 저장량이 두 배에 가까워진다.",
+  "요청마다 색인 버전과 질의 인코더 지문을 같은 A 또는 B로 묶어야 한다.",
+  "유사도 임계와 규칙이 벡터 분포에 묶여 있다면 사람이 다시 잡아야 한다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "새 벡터 계산", detail: "전체 자산을 새 지문으로 재색인" },
@@ -29,9 +29,9 @@ export default function SwitchViz() {
   return (
     <VizFrame documentFlow
       eyebrow="교체 비용"
-      title="성능 차이가 이 비용을 넘는지가 실제 기준입니다"
-      description="백본을 바꿀 때 순서대로 일어나는 일입니다."
-      note="시간 추정은 명시한 가정에서의 산술이며 특정 환경의 실측이 아닙니다."
+      title="실제 기준은 성능 차이가 이 비용을 넘느냐다"
+      description="백본을 바꿀 때 차례로 일어나는 일이다."
+      note="시간 추정은 밝혀 둔 가정에서의 산술이며 특정 환경의 실측이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

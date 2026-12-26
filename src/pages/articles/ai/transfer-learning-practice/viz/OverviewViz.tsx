@@ -4,10 +4,10 @@ import { useStory } from "../../useKimiStory";
 const labels = ["기준선", "부분 해제", "전체 해제", "회귀 판정"] as const;
 
 const notes = [
-  "같은 pretrained checkpoint에서 backbone은 고정하고 새 head만 학습합니다. 이 결과가 data·label·metric의 가장 싼 기준선입니다.",
-  "Upper block과 head만 optimizer에 넣습니다. target validation 이득이 head-only 기준선을 넘는지 같은 seed와 budget에서 비교합니다.",
-  "전체 parameter를 열되 lower block의 relative update와 memory를 함께 기록합니다. 자유도가 커진 만큼 비용과 손상 가능성도 커집니다.",
-  "Target metric이 좋아져도 source regression이 guardrail 아래로 떨어지면 채택하지 않습니다. 통과한 후보 중 가장 작은 trainable scope를 남깁니다.",
+  "같은 pretrained checkpoint에서 backbone은 고정하고 새 head만 학습한다. 이 결과가 data·label·metric의 가장 싼 기준선이다.",
+  "Upper block과 head만 optimizer에 넣는다. target validation 이득이 head-only 기준선을 넘는지 같은 seed와 budget에서 비교한다.",
+  "전체 parameter를 열되 lower block의 relative update와 memory를 함께 기록한다. 자유도가 커진 만큼 비용과 손상 가능성도 커진다.",
+  "Target metric이 좋아져도 source regression이 guardrail 아래로 떨어지면 채택하지 않는다. 통과한 후보 중에서는 가장 작은 trainable scope를 남긴다.",
 ] as const;
 
 const candidates = [
@@ -22,8 +22,8 @@ export default function OverviewViz() {
 
   return (
     <StoryShell
-      title="같은 pretrained state에서 바꾸는 범위만 넓혀 가장 작은 유효 후보를 찾습니다"
-      subtitle="Fixed→partial→full 세 후보를 같은 split·seed·budget에 놓고 마지막에 source 회귀까지 검사합니다."
+      title="같은 pretrained state에서 바꾸는 범위만 넓혀 가장 작은 유효 후보 찾기"
+      subtitle="Fixed→partial→full 세 후보를 같은 split·seed·budget에 놓고 마지막에 source 회귀까지 검사한다."
       labels={labels}
       sceneId="transfer-scope-selection-trace"
       staticNotes={notes}
@@ -58,12 +58,12 @@ export default function OverviewViz() {
         </span>
         <strong>현재 판정</strong>
         <span className="break-keep text-muted-foreground">
-          {story.step === 0 && "head-only가 target task의 첫 비교점입니다."}
-          {story.step === 1 && "추가 block의 이득이 비용보다 큰지 봅니다."}
+          {story.step === 0 && "head-only가 target task의 첫 비교점이다."}
+          {story.step === 1 && "추가 block의 이득이 비용보다 큰지 본다."}
           {story.step === 2 &&
-            "전체 자유도의 gain·variance·memory를 함께 봅니다."}
+            "전체 자유도의 gain·variance·memory를 함께 본다."}
           {story.step === 3 &&
-            "target 이득과 source guardrail을 모두 통과해야 합니다."}
+            "target 이득과 source guardrail을 모두 통과해야 한다."}
         </span>
       </div>
 

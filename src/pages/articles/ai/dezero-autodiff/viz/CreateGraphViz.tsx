@@ -16,35 +16,35 @@ const SCENES = [
     summary: `x=${X} → y=x³=${Y}`,
     mode: "forward",
     xGrad: "비어 있음",
-    note: "x에서 y까지 첫 계산 그래프가 생깁니다. 여기까지는 일반 학습과 같습니다.",
+    note: "x에서 y까지 첫 계산 그래프가 생긴다. 여기까지는 일반 학습과 똑같다.",
   },
   {
     label: "create_graph=false",
     summary: `x.grad = ${G1} (숫자뿐)`,
     mode: "plain",
     xGrad: `${G1} · creator 없음`,
-    note: `1차 gradient 3x²=${G1}는 얻지만 backward 중 수행한 곱셈이 기록되지 않습니다. 이 ${G1}에는 creator가 없어 더 거슬러 올라갈 그래프가 없으므로 다시 미분할 수 없습니다.`,
+    note: `1차 gradient 3x²=${G1}는 얻지만 backward 중의 곱셈은 기록되지 않는다. 이 ${G1}에는 creator가 없고 더 거슬러 올라갈 그래프도 없어 다시 미분할 수 없다.`,
   },
   {
     label: "create_graph=true",
     summary: `g₁ = 3x² = ${G1}, creator 있음`,
     mode: "recorded",
     xGrad: `g₁ = ${G1} · creator 있음`,
-    note: "backward 안에서 실행한 Mul·Pow 같은 연산도 새 그래프에 기록됩니다. 그래서 g₁은 x까지 이어지는 creator chain을 가진 Variable입니다.",
+    note: "backward 안에서 실행한 Mul·Pow 같은 연산도 새 그래프에 기록된다. 덕분에 g₁은 x까지 이어지는 creator chain을 가진 Variable이 된다.",
   },
   {
     label: "x.grad 비우기",
     summary: "1차 결과와 섞이지 않게",
     mode: "reset",
     xGrad: "비어 있음",
-    note: "두 번째 backward도 결과를 x.grad에 더합니다. 먼저 비우지 않으면 1차 값 12와 2차 값이 섞입니다. g₁ Variable과 그 그래프는 그대로 남아 있습니다.",
+    note: "두 번째 backward도 결과를 x.grad에 더하므로, 먼저 비우지 않으면 1차 값 12와 2차 값이 섞인다. g₁ Variable과 그 그래프는 그대로 남는다.",
   },
   {
     label: "g₁.backward()",
     summary: `g₂ = 6x = ${G2}`,
     mode: "second",
     xGrad: `g₂ = ${G2}`,
-    note: `기록된 Mul·Pow 그래프를 거꾸로 따라가 6x=${G2}를 얻습니다. x=2에서는 g₁과 g₂가 모두 12로 우연히 같지만, x=3이면 27과 18로 갈라집니다.`,
+    note: `기록된 Mul·Pow 그래프를 거꾸로 따라가면 6x=${G2}가 나온다. x=2에서는 g₁과 g₂가 우연히 모두 12지만, x=3이면 27과 18로 갈라진다.`,
   },
 ] as const;
 
@@ -72,8 +72,8 @@ export default function CreateGraphViz() {
   return (
     <SceneShell
       eyebrow="y = x³, x = 2"
-      title="1차 gradient가 creator를 가져야 한 번 더 미분할 수 있습니다"
-      description="위 줄은 forward 그래프, 아래 줄은 첫 backward 중에 생기는 그래프입니다. 동그라미는 Variable, 네모는 Function, creator는 그 Variable을 만든 Function을 가리키는 연결입니다."
+      title="1차 gradient에 creator가 있어야 한 번 더 미분된다"
+      description="위 줄은 forward 그래프, 아래 줄은 첫 backward 중에 생기는 그래프다. 동그라미는 Variable, 네모는 Function이며, creator는 그 Variable을 만든 Function을 가리키는 연결이다."
       ariaLabel="create_graph 여부에 따라 1차 gradient를 다시 미분할 수 있는지 비교"
       scenes={SCENES}
       render={(active) => {

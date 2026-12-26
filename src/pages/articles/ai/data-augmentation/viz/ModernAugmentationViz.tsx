@@ -184,17 +184,17 @@ export function AugmentationContractViz() {
     "유효한 pair의 평균 loss",
   ] as const;
   const notes = [
-    "640×480 상품 사진의 원래 box는 (80,120)–(240,360)입니다.",
-    "좌우 flip은 같은 상품을 유지하므로 허용하지만 x 좌표는 width 640을 기준으로 뒤집힙니다.",
-    "x₁′=640−240=400, x₂′=640−80=560이므로 새 box는 (400,120)–(560,360)입니다.",
-    "Image와 target이 같은 sampled parameter를 공유한 pair만 loss에 넣어 augmentation distribution의 평균 risk를 줄입니다.",
+    "640×480 상품 사진의 원래 box는 (80,120)–(240,360)이다.",
+    "좌우 flip은 상품이 같게 남으므로 허용하지만, x 좌표는 width 640을 기준으로 뒤집힌다.",
+    "x₁′=640−240=400, x₂′=640−80=560이므로 새 box는 (400,120)–(560,360)이다.",
+    "Image와 target이 같은 sampled parameter를 나눠 쓴 pair만 loss에 넣어 augmentation distribution의 평균 risk를 줄인다.",
   ] as const;
   return (
     <Scene
       id="augmentation-contract-viz"
       eyebrow="640×480 DETECTION CASE"
-      title="Flip한 image와 box (400,120)–(560,360)를 한 pair로 만듭니다"
-      description="원래 box→좌우 flip→target map→training loss를 같은 sampled parameter로 연결합니다."
+      title="Flip한 image와 box (400,120)–(560,360)를 pair 하나로 묶는다"
+      description="원래 box→좌우 flip→target map→training loss를 같은 sampled parameter로 잇는다."
       labels={labels}
       notes={notes}
     >
@@ -288,17 +288,17 @@ export function ImageTransformViz() {
     "Normalization 좌표",
   ] as const;
   const notes = [
-    "100×80 image와 box·mask·keypoint는 같은 affine parameter를 공유합니다.",
-    "오른쪽으로 20px 옮긴 box (80,20)–(120,60)를 canvas에 clip하면 20×40만 남아 visible ratio는 0.5입니다.",
-    "Brightness·contrast·hue는 좌표를 옮기지 않지만 target signal을 지울 수 있어 범위를 제한합니다.",
-    "Random color transform 뒤에 고정 center·scale을 적용해 model input 좌표를 맞춥니다.",
+    "100×80 image와 box·mask·keypoint는 같은 affine parameter를 나눠 쓴다.",
+    "box를 오른쪽으로 20px 옮긴 (80,20)–(120,60)을 canvas에 clip하면 20×40만 남아 visible ratio가 0.5다.",
+    "Brightness·contrast·hue는 좌표를 옮기지 않지만 target signal을 지울 수 있어 범위를 제한한다.",
+    "Random color transform 뒤에는 고정 center·scale을 적용해 model input 좌표를 맞춘다.",
   ] as const;
   return (
     <Scene
       id="image-transform-viz"
       eyebrow="100×80 image case"
-      title="20px 이동 뒤 box의 절반만 canvas 안에 남습니다"
-      description="같은 좌표 변환→clip→visibility→pixel-value 경계를 한 사례에서 봅니다."
+      title="20px 옮기고 나면 box의 절반만 canvas 안에 남는다"
+      description="같은 좌표 변환→clip→visibility→pixel-value 경계를 사례 하나로 본다."
       labels={labels}
       notes={notes}
     >
@@ -421,17 +421,17 @@ export function SampleMixingViz() {
     "Mosaic 정답",
   ] as const;
   const notes = [
-    "두 입력뿐 아니라 두 정답도 같은 조합 기록에 넣습니다.",
-    "Mixup은 전체 배열을 λ와 1−λ로 보간하고 정답 확률도 같은 비율로 섞습니다.",
-    "CutMix는 화소 마스크에서 실제로 보이는 면적을 세어 분류 정답의 비율을 다시 계산합니다.",
-    "Mosaic은 각 조각의 크기·위치·잘림을 정답마다 적용하고 너무 작은 물체를 걸러냅니다.",
+    "입력 두 개만이 아니라 정답 두 개도 같은 조합 기록에 넣는다.",
+    "Mixup은 배열 전체를 λ와 1−λ로 보간하고 정답 확률도 같은 비율로 섞는다.",
+    "CutMix는 화소 마스크에서 실제로 보이는 면적을 세어 분류 정답의 비율을 다시 계산한다.",
+    "Mosaic은 조각마다의 크기·위치·잘림을 정답에도 적용하고 너무 작은 물체는 걸러낸다.",
   ] as const;
   return (
     <Scene
       id="sample-mixing-viz"
       eyebrow="입력과 정답을 함께"
-      title="입력을 섞는 방식마다 정답을 만드는 규칙이 다릅니다"
-      description="두 원본→Mixup→CutMix→Mosaic을 같은 화면에서 비교합니다."
+      title="입력을 섞는 방식마다 정답을 만드는 규칙이 다르다"
+      description="두 원본→Mixup→CutMix→Mosaic을 한 화면에서 비교한다."
       labels={labels}
       notes={notes}
     >
@@ -559,17 +559,17 @@ export function TabularSynthesisViz() {
     "유용성·정보 노출 검사",
   ] as const;
   const notes = [
-    "각 열의 자료형·단위·범주가 맞아도 행 전체가 현실적이라는 뜻은 아닙니다.",
-    "날짜 순서·부분합·대상 상태처럼 여러 열을 묶는 제약을 별도 목록으로 둡니다.",
-    "이웃 탐색과 생성 규칙은 자료를 나눈 뒤 학습 부분에만 맞춰 검증 자료를 보지 않게 합니다.",
-    "유용성뿐 아니라 실제 행 중복·개별 자료 포함 여부 노출·하위 집단 왜곡을 함께 검사합니다.",
+    "열마다 자료형·단위·범주가 맞아도 행 전체가 현실적이라는 뜻은 아니다.",
+    "날짜 순서·부분합·대상 상태처럼 여러 열을 함께 묶는 제약은 별도 목록으로 둔다.",
+    "이웃 탐색과 생성 규칙은 자료를 나눈 뒤 학습 부분에만 맞춰, 검증 자료를 보지 않게 한다.",
+    "유용성만이 아니라 실제 행 중복·개별 자료의 포함 여부 노출·하위 집단 왜곡까지 함께 검사한다.",
   ] as const;
   return (
     <Scene
       id="tabular-synthesis-viz"
-      eyebrow="행 하나도 관계로 이루어집니다"
-      title="합성 행은 열 하나보다 넓은 계약을 통과해야 합니다"
-      description="자료형→관계 제약→자료 분리→유용성·정보 노출 검사의 네 단계입니다."
+      eyebrow="행 하나도 관계로 짜여 있다"
+      title="합성 행은 열 하나보다 넓은 계약을 통과해야 한다"
+      description="자료형→관계 제약→자료 분리→유용성·정보 노출 검사의 네 단계다."
       labels={labels}
       notes={notes}
     >
@@ -634,17 +634,17 @@ export function AugmentationEvaluationViz() {
     "Release or rollback",
   ] as const;
   const notes = [
-    "Transform 이름뿐 아니라 범위·확률·순서·seed·target map revision을 하나의 artifact로 고정합니다.",
-    "원본 validation과 고정 shift slice를 별도 column으로 두어 난이도와 품질을 섞지 않습니다.",
-    "Spatial prediction은 각 augmented view의 출력을 원래 좌표로 되돌린 뒤 결합합니다.",
-    "Paired seed gain·calibration·slice·latency gate가 모두 통과할 때만 policy를 release합니다.",
+    "Transform 이름만이 아니라 범위·확률·순서·seed·target map revision까지 하나의 artifact로 고정한다.",
+    "원본 validation과 고정 shift slice는 다른 column에 두어 난이도와 품질이 섞이지 않게 한다.",
+    "Spatial prediction은 augmented view마다의 출력을 원래 좌표로 되돌린 다음 결합한다.",
+    "Paired seed gain·calibration·slice·latency gate를 모두 통과해야 policy를 release한다.",
   ] as const;
   return (
     <Scene
       id="augmentation-evaluation-viz"
       eyebrow="Evidence before rollout"
       title="Policy artifact에서 release receipt까지"
-      description="Config→evaluation→inverse mapping→decision을 연결합니다."
+      description="Config→evaluation→inverse mapping→decision을 잇는다."
       labels={labels}
       notes={notes}
     >

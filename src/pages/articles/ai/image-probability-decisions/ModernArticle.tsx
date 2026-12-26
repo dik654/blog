@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { IP_AGG, IP_SPLIT, IP_CHECK } from "./viz/section-flows.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -23,17 +25,17 @@ function CalibrationCandidateLedger() {
     {
       temperature: "T=1.0",
       nll: ".763",
-      meaning: "원래 logit 간격을 그대로 사용합니다.",
+      meaning: "원래 logit 간격을 그대로 쓴다.",
     },
     {
       temperature: "T=1.5",
       nll: ".753",
-      meaning: "세 후보 중 설명용 보정 집합의 평균 NLL이 가장 작습니다.",
+      meaning: "세 후보 가운데 설명용 보정 집합의 평균 NLL이 가장 작다.",
     },
     {
       temperature: "T=2.0",
       nll: ".784",
-      meaning: "분포를 더 평평하게 만들지만 이 집합에서는 NLL이 다시 커집니다.",
+      meaning: "분포는 더 평평해지지만 이 집합에서는 NLL이 다시 커진다.",
     },
   ] as const;
 
@@ -74,8 +76,7 @@ function CalibrationCandidateLedger() {
         ))}
       </div>
       <p className="border-t border-border py-3 text-xs leading-5 text-muted-foreground">
-        이 수치는 네 개 표본으로 만든 설명용 계산입니다. 논문의 실험 결과나 실제
-        서비스 측정값이 아닙니다.
+        이 수치는 표본 네 개로 만든 설명용 계산이다. 논문의 실험 결과도, 실제 서비스의 측정값도 아니다.
       </p>
     </div>
   );
@@ -86,22 +87,22 @@ function AggregationLedger() {
     {
       label: "model A · TTA",
       arithmetic: "(.750 + .700) ÷ 2 = .725",
-      meaning: "같은 model의 원본 view와 좌우 반전 view를 먼저 평균합니다.",
+      meaning: "같은 model의 원본 view와 좌우 반전 view를 먼저 평균한다.",
     },
     {
       label: "model B",
       arithmetic: "신발 probability = .620",
-      meaning: "같은 class 순서와 보정 정의를 가진 두 번째 model 출력입니다.",
+      meaning: "class 순서와 보정 정의가 같은 두 번째 model의 출력이다.",
     },
     {
       label: "model 결합",
       arithmetic: ".7 × .725 + .3 × .620 = .6935",
-      meaning: "selection 자료에서 고정한 weight로 같은 class끼리 합칩니다.",
+      meaning: "selection 자료에서 고정한 weight로 같은 class끼리 합친다.",
     },
     {
       label: "표시 정밀도",
       arithmetic: ".6935 → .694",
-      meaning: "화면에는 반올림해도 판정은 반올림 전 값으로 수행합니다.",
+      meaning: "화면에는 반올림해 보여도 판정은 반올림 전 값으로 한다.",
     },
   ] as const;
 
@@ -144,17 +145,13 @@ export default function ImageProbabilityDecisionsArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <strong>
-              가장 큰 logit이 곧 실제 확률이나 자동 처리 명령이 되는 것은 아닙니다.
+              logit이 가장 크다고 곧바로 실제 확률이나 자동 처리 명령이 되는 것은 아니다.
             </strong>{" "}
-            이 글은 예측 <code>pred-184</code> 하나를 따라갑니다. model이 내놓은
-            점수 <code>(4, 2, 0)</code>을 보정하고, 여러 view와 model의 출력을
-            결합한 뒤, 신발 자동 분류 기준과 비교합니다.
+            이 글은 예측 <code>pred-184</code> 하나를 따라간다. model이 내놓은 점수 <code>(4, 2, 0)</code>을 보정하고 여러 view와 model의 출력을 결합한 다음, 신발 자동 분류 기준과 견줄 것이다.
           </p>
           <p>
-            최종 top class는 끝까지 신발이지만 업무 행동은 ‘검토 대기’입니다.
-            보정 뒤 결합한 신발 확률 <code>.6935</code>가 자동 분류 기준{" "}
-            <code>.700</code>보다 작기 때문입니다. 이 차이를 보존해야 model 품질과
-            업무 정책을 따로 바꿀 수 있습니다.
+            마지막까지 top class는 신발이지만 업무 행동은 ‘검토 대기’다. 보정한 뒤 결합한 신발 확률 <code>.6935</code>가 자동 분류 기준{" "}
+            <code>.700</code>보다 작기 때문이다. 이 차이를 남겨 두어야 model 품질과 업무 정책을 따로 바꿀 수 있다.
           </p>
         </div>
         <TermBreakdown
@@ -163,22 +160,22 @@ export default function ImageProbabilityDecisionsArticle() {
             {
               term: "Logit",
               description:
-                "model head가 class마다 내놓은 raw score입니다. 크기 순서는 prediction을 만들지만 확률의 빈도 의미는 보장하지 않습니다.",
+                "model head가 class마다 내놓은 raw score. 크기 순서로 prediction은 정해지지만, 확률이 실제 빈도를 뜻한다는 보장은 없다.",
             },
             {
               term: "보정 확률",
               description:
-                "비슷한 confidence를 보고한 표본 집단의 실제 정답 빈도와 맞도록 눈금을 조정한 값입니다.",
+                "비슷한 confidence를 낸 표본 집단의 실제 정답 빈도에 맞도록 눈금을 조정한 값.",
             },
             {
               term: "Top class",
               description:
-                "결합 확률이 가장 큰 class입니다. 자동 처리 여부와는 별개입니다.",
+                "결합 확률이 가장 큰 class. 자동 처리 여부와는 별개다.",
             },
             {
               term: "업무 행동",
               description:
-                "threshold나 reject 규칙을 적용해 자동 분류·검토 대기처럼 실제 처리 상태를 정한 결과입니다.",
+                "threshold나 reject 규칙을 적용해 자동 분류·검토 대기처럼 실제 처리 상태를 정한 결과.",
             },
           ]}
         />
@@ -187,23 +184,18 @@ export default function ImageProbabilityDecisionsArticle() {
 
       <section id="temperature" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">온도 선택</h2>
+        <TemperatureSweepViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            <code>pred-184</code> 한 건만 보고 temperature를 고르면 그 예측의
-            confidence를 원하는 숫자로 바꾸는 데 그칩니다. Temperature는 정답을
-            알고 있지만 model weight 학습에는 쓰지 않은 보정 집합 전체에서
-            고릅니다. 각 후보의 negative log-likelihood를 계산하고 평균이 가장
-            작은 값을 선택합니다.
+            <code>pred-184</code> 한 건만 보고 temperature를 고르면 그 예측의 confidence를 원하는 숫자로 맞추는 데 그친다. Temperature는 정답은 알지만 model weight 학습에는 쓰지 않은 보정 집합 전체에서 고른다. 후보마다 negative log-likelihood를 계산해 평균이 가장 작은 값을 택한다.
           </p>
         </div>
         <CalibrationCandidateLedger />
-        <TemperatureSweepViz />
         <ExplainedFormula
-          question="보정 집합에서 고른 temperature는 pred-184의 probability를 어떻게 바꿉니까?"
+          question="보정 집합에서 고른 temperature는 pred-184의 probability를 어떻게 바꿀까?"
           idea={
             <p>
-              모든 class logit을 같은 양수로 나눈 뒤 softmax합니다. 양수로 같은
-              비율만큼 나누므로 class 순서는 유지됩니다.
+              모든 class logit을 같은 양수로 나눈 뒤 softmax한다. 양수 하나로 똑같이 나누므로 class 순서는 그대로다.
             </p>
           }
           formula={String.raw`p_T(c\mid x)=\frac{e^{z_c/T}}{\sum_j e^{z_j/T}}`}
@@ -242,30 +234,30 @@ export default function ImageProbabilityDecisionsArticle() {
             {
               symbol: "z_c",
               name: "Class logit",
-              description: "model이 class c에 부여한 raw score입니다.",
+              description: "model이 class c에 준 raw score.",
             },
             {
               symbol: "T",
               name: "Temperature",
-              description: "모든 class logit에 공통으로 적용하는 양수입니다.",
+              description: "모든 class logit에 똑같이 적용하는 양수.",
             },
             {
               symbol: "N",
               name: "보정 표본 수",
-              description: "temperature 후보를 비교하는 보정 집합의 크기입니다.",
+              description: "temperature 후보를 비교하는 보정 집합의 크기.",
             },
             {
               symbol: String.raw`p_T`,
               name: "보정 뒤 출력",
-              description: "선택한 temperature를 적용한 class probability vector입니다.",
+              description: "고른 temperature를 적용한 class probability vector.",
             },
           ]}
           assumptions={[
-            "Base model의 weight와 logit은 고정합니다.",
-            "하나의 scalar temperature를 모든 class와 표본에 공유합니다.",
-            "보정 집합과 배포 입력의 분포 관계가 달라지면 calibration도 달라질 수 있습니다.",
+            "Base model의 weight와 logit은 고정한다.",
+            "scalar temperature 하나를 모든 class와 표본이 함께 쓴다.",
+            "보정 집합과 배포 입력의 분포 관계가 달라지면 calibration도 달라질 수 있다.",
           ]}
-          interpretation="설명용 집합에서는 T=1.5를 고릅니다. pred-184의 logits (4,2,0)은 (2.667,1.333,0)이 되고, softmax probability는 약 (.750,.198,.052)입니다."
+          interpretation="설명용 집합에서는 T=1.5를 고른다. pred-184의 logits (4,2,0)은 (2.667,1.333,0)이 되고 softmax probability는 약 (.750,.198,.052)다."
         />
         <div id="paper-calibration" className="not-prose mt-8 scroll-mt-24">
           <CitationBlock
@@ -276,20 +268,16 @@ export default function ImageProbabilityDecisionsArticle() {
           >
             <div className="space-y-2 text-sm leading-6">
               <p>
-                <strong>질문.</strong> Classifier confidence가 실제 correctness
-                likelihood와 어긋나는 문제를 어떻게 측정하고 줄입니까?
+                <strong>질문.</strong> Classifier confidence가 실제 correctness likelihood와 어긋나는 문제를 어떻게 재고 줄일까?
               </p>
               <p>
-                <strong>방법.</strong> 여러 post-hoc calibration 방법을 비교하고,
-                하나의 scalar temperature로 logits를 조정하는 방법을 평가합니다.
+                <strong>방법.</strong> 여러 post-hoc calibration 방법을 비교하고, scalar temperature 하나로 logits를 조정하는 방법을 평가한다.
               </p>
               <p>
-                <strong>근거 범위.</strong> 논문이 사용한 image·document dataset,
-                architecture와 held-out validation 조건입니다.
+                <strong>근거 범위.</strong> 논문이 쓴 image·document dataset, architecture, held-out validation 조건이다.
               </p>
               <p>
-                <strong>일반화 금지.</strong> 하나의 temperature가 모든 class,
-                distribution shift와 업무 비용을 해결한다는 뜻은 아닙니다.
+                <strong>일반화 금지.</strong> temperature 하나가 모든 class, distribution shift, 업무 비용까지 해결한다는 뜻은 아니다.
               </p>
             </div>
           </CitationBlock>
@@ -298,21 +286,17 @@ export default function ImageProbabilityDecisionsArticle() {
 
       <section id="aggregation" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">확률 결합</h2>
+        <ShortExplainer spec={IP_AGG} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Test-time augmentation(TTA)은 같은 이미지의 의미를 보존하는 view를
-            여러 번 평가하는 방법입니다. 먼저 한 model 안에서 같은 class의
-            probability를 평균하고, 그다음 같은 class 순서를 쓰는 model끼리
-            결합합니다. Logit 평균과 probability 평균은 일반적으로 같지 않으므로
-            어느 값을 합쳤는지 판정 정의에 남겨야 합니다.
+            Test-time augmentation(TTA)은 뜻이 유지되는 view를 여러 번 평가하는 방법이다. 먼저 model 하나 안에서 같은 class의 probability를 평균한 다음, class 순서가 같은 model끼리 결합한다. Logit을 평균한 값과 probability를 평균한 값은 보통 같지 않으므로, 어느 값을 합쳤는지 판정 정의에 남겨야 한다.
           </p>
         </div>
         <ExplainedFormula
-          question="두 TTA view와 두 model의 같은 class probability를 어떤 순서로 합칩니까?"
+          question="TTA view 둘과 model 둘의 같은 class probability는 어떤 순서로 합칠까?"
           idea={
             <p>
-              model별 TTA 평균을 먼저 만든 뒤, 합이 1인 model weight로 다시
-              결합합니다.
+              model마다 TTA 평균을 먼저 낸 뒤, 합이 1인 model weight로 다시 결합한다.
             </p>
           }
           formula={String.raw`v_{m,c}=\frac1A\sum_a p_{m,c}(t_a(x)),\qquad \bar p_c=\sum_mw_mv_{m,c}`}
@@ -344,49 +328,45 @@ export default function ImageProbabilityDecisionsArticle() {
             {
               symbol: String.raw`t_a`,
               name: "TTA transform",
-              description: "class 의미를 보존한다고 확인한 a번째 입력 변형입니다.",
+              description: "class의 의미를 바꾸지 않는다고 확인한 a번째 입력 변형.",
             },
             {
               symbol: "A",
               name: "TTA view 수",
-              description: "한 model이 평가한 입력 view의 개수입니다.",
+              description: "model 하나가 평가한 입력 view의 개수.",
             },
             {
               symbol: String.raw`w_m`,
               name: "Model weight",
-              description: "m번째 model의 보정 출력에 주는 비음수 비중입니다.",
+              description: "m번째 model의 보정 출력에 주는 음이 아닌 비중.",
             },
             {
               symbol: String.raw`\bar p_c`,
               name: "결합 probability",
-              description: "TTA와 model 결합을 마친 class c의 값입니다.",
+              description: "TTA와 model 결합까지 마친 class c의 값.",
             },
           ]}
           assumptions={[
-            "모든 model이 같은 class 순서와 class 의미를 사용합니다.",
-            "각 출력은 결합 전에 정한 calibration 절차를 거쳤습니다.",
-            "TTA가 이미지의 class 의미를 바꾸지 않는다고 확인했습니다.",
+            "모든 model이 같은 class 순서와 class 의미를 쓴다.",
+            "출력마다 결합 전에 정해 둔 calibration 절차를 거쳤다.",
+            "TTA가 이미지의 class 의미를 바꾸지 않는다고 확인했다.",
           ]}
-          interpretation="pred-184의 model A TTA 평균은 (.750+.700)/2=.725입니다. model B가 .620이고 weights가 (.7,.3)이면 최종 신발 probability는 .6935입니다."
+          interpretation="pred-184에서 model A의 TTA 평균은 (.750+.700)/2=.725다. model B가 .620이고 weights가 (.7,.3)이면 최종 신발 probability는 .6935다."
         />
         <AggregationLedger />
       </section>
 
       <section id="action" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">행동 결정</h2>
+        <DecisionDefinitionViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Argmax는 가장 큰 class를 고르지만, 그 결과를 자동 처리해도 되는지는
-            정하지 않습니다. <code>pred-184</code>의 top class는 신발이고 결합
-            probability는 <code>.6935</code>입니다. 신발 자동 분류 기준이{" "}
-            <code>.700</code>이면 이 예측은 신발로 자동 확정되지 않고 검토 대기로
-            갑니다.
+            Argmax는 가장 큰 class를 고를 뿐, 그 결과를 자동 처리해도 되는지는 정하지 않는다. <code>pred-184</code>의 top class는 신발이고 결합
+            probability는 <code>.6935</code>다. 신발 자동 분류 기준이{" "}
+            <code>.700</code>이면 이 예측은 신발로 자동 확정되지 않고 검토 대기로 넘어간다.
           </p>
           <p>
-            Threshold는 calibration과 다른 질문에 답합니다. Calibration은
-            confidence 눈금이 실제 정답 빈도와 맞는지를 다루고, threshold는
-            precision·recall·오류 비용·처리 용량 가운데 무엇을 우선할지 정합니다.
-            이 관계는{" "}
+            Threshold가 답하는 질문은 calibration과 다르다. Calibration은 confidence 눈금이 실제 정답 빈도와 맞는지를 다루고, threshold는 precision·recall·오류 비용·처리 용량 가운데 무엇을 앞세울지 정한다. 이 관계는{" "}
             <Link to="/cs/ai/imbalanced-data#thresholding">
               불균형 데이터의 threshold
             </Link>
@@ -394,41 +374,36 @@ export default function ImageProbabilityDecisionsArticle() {
             <Link to="/cs/ai/classification-metrics">
               분류 metric
             </Link>
-            에서 이어집니다.
+            에서 이어진다.
           </p>
         </div>
-        <DecisionDefinitionViz />
       </section>
 
       <section id="evidence-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">검증 자료 분리</h2>
+        <ShortExplainer spec={IP_SPLIT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            같은 validation 결과를 보면서 temperature, model weight, threshold를
-            계속 바꾸면 마지막 test 결과가 어느 선택의 증거인지 알 수 없습니다.
-            Model 학습 자료와 보정 자료를 나누고, 결합 weight와 threshold를 고르는
-            자료도 기록한 뒤 untouched test는 마지막에 한 번 평가합니다. 이
-            분리는{" "}
+            같은 validation 결과를 보면서 temperature, model weight, threshold를 계속 바꾸면 마지막 test 결과가 어느 선택의 증거인지 알 수 없게 된다. Model 학습 자료와 보정 자료를 나누고, 결합 weight와 threshold를 고른 자료까지 적어 둔 뒤 untouched test는 마지막에 한 번만 평가한다. 이 분리는{" "}
             <Link to="/cs/ai/train-validation-test#selection-feedback">
               학습·검증·시험 자료의 역할
             </Link>
-            에서 더 자세히 설명합니다.
+            에서 더 자세히 설명한다.
           </p>
           <p>
-            실제 환경의 threshold, 검토 인력, latency 예산, 감시와 rollback은 이
-            글만으로 정할 수 없습니다. 이 글이 확정한 것은 어떤 값이 어떤 순서로
-            행동을 만들었는지 재현할 수 있어야 한다는 개념 경계입니다.
+            실제 환경의 threshold, 검토 인력, latency 예산, 감시와 rollback은 이 글만 가지고 정할 수 없다. 이 글이 못 박은 것은 어떤 값이 어떤 순서로 행동을 만들었는지 다시 재현할 수 있어야 한다는 개념의 경계다.
           </p>
         </div>
       </section>
 
       <section id="self-check" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">확인 질문</h2>
+        <ShortExplainer spec={IP_CHECK} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <ol>
-            <li>Temperature를 pred-184 한 건으로 고르면 안 되는 이유는 무엇입니까? (답: 온도 선택)</li>
-            <li>Model A의 TTA 평균 .725는 어떻게 계산했습니까? (답: 확률 결합)</li>
-            <li>Top class가 신발인데도 검토 대기로 간 이유는 무엇입니까? (답: 행동 결정)</li>
+            <li>Temperature를 pred-184 한 건으로 고르면 안 되는 이유는 무엇일까? (답: 온도 선택)</li>
+            <li>Model A의 TTA 평균 .725는 어떻게 계산했을까? (답: 확률 결합)</li>
+            <li>Top class가 신발인데도 검토 대기로 간 이유는 무엇일까? (답: 행동 결정)</li>
           </ol>
         </div>
         <ImageClassificationMapReturn current="probability-action" />

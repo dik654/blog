@@ -34,17 +34,17 @@ const SCENES = [
   {
     label: "같은 total updates",
     summary: "900 + 1,800 = 2,700 (가정)",
-    note: "restart 두 cycle의 합이 2,700입니다. single cosine도 2,700 update 한 cycle로 맞추고 초기값·optimizer·data order를 고정합니다.",
+    note: "restart 두 cycle의 합이 2,700이다. single cosine도 2,700 update 한 cycle로 맞추고 초기값·optimizer·data order를 고정한다.",
   },
   {
     label: "같은 시각에 평가 (900마다, 가정)",
     summary: "t=900: ≈.0753 vs .001",
-    note: "t=900에 single은 1/3 지점(≈.0753), restart는 cycle 끝(.001)입니다. t=1,800에는 ≈.0258과 .0505로 LR phase가 서로 다릅니다. 이 시각의 값은 anytime checkpoint라 final checkpoint와 같은 의미로 섞지 않습니다.",
+    note: "t=900에 single은 1/3 지점(≈.0753)인데 restart는 cycle 끝(.001)이다. t=1,800에는 ≈.0258과 .0505로 LR phase가 서로 다르다. 이 시각의 값은 anytime checkpoint라 final checkpoint와 같은 의미로 섞지 않는다.",
   },
   {
     label: "final checkpoint t=2,700",
     summary: "둘 다 η=.001",
-    note: "마지막 update 뒤 checkpoint는 두 run 모두 ηmin에 있습니다. 최종 비교는 이 checkpoint끼리 같은 selection rule로 합니다.",
+    note: "마지막 update 뒤의 checkpoint는 두 run 모두 ηmin에 있다. 최종 비교는 이 checkpoint끼리 같은 selection rule로 한다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function SameBudgetViz() {
   return (
     <SceneShell
       eyebrow="같은 compute"
-      title="같은 2,700 update 안에서 두 곡선을 겹쳐 봅니다"
-      description="본문 예의 900·1,800 cycle을 합친 2,700 update를 total budget으로 가정했습니다. 점선 세로줄은 900 update마다의 평가 시각(가정)입니다. 어느 곡선이 더 낫다는 그림이 아닙니다."
+      title="같은 2,700 update 안에서 두 곡선을 겹쳐 본다"
+      description="본문 예의 900·1,800 cycle을 합친 2,700 update를 total budget으로 가정했다. 점선 세로줄은 900 update마다의 평가 시각(가정)이다. 어느 곡선이 더 낫다는 그림은 아니다."
       ariaLabel="같은 total update에서 single cosine과 warm restart의 learning rate와 평가 시각 비교"
       scenes={SCENES}
       render={(active) => (

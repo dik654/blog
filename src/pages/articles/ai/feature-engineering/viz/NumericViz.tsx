@@ -10,7 +10,7 @@ export default function NumericViz() {
     <figure data-viz="numeric-transform-decision" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Numeric transform decision</p>
-        <p className="mt-2 text-lg font-semibold">분포 모양이 아니라 model 가정에서 변환을 고릅니다</p>
+        <p className="mt-2 text-lg font-semibold">변환은 분포 모양이 아니라 model 가정을 보고 고른다</p>
       </figcaption>
       <div className="mt-6 overflow-hidden rounded-lg border border-border/70">
         <div className="hidden grid-cols-[0.8fr_1fr_1.35fr_1.2fr] gap-4 bg-muted/35 px-4 py-2 text-xs font-semibold text-muted-foreground sm:grid">

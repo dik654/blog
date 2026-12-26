@@ -12,7 +12,7 @@ export default function CheckpointViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">State inventory</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">배포에 필요한 state와 같은 trajectory를 이어갈 state를 구분합니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">배포에 필요한 state와 같은 trajectory를 이어 갈 state는 다르다</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="grid grid-cols-[minmax(0,1fr)_5rem_5rem] border-y border-border text-sm sm:grid-cols-[minmax(0,1fr)_8rem_8rem]">

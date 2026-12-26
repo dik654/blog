@@ -18,17 +18,17 @@ const SCENES = [
   {
     label: "한 단계 거꾸로",
     summary: "gradient × J",
-    note: "BPTT(backpropagation through time)는 시간을 거슬러 한 시점씩 gradient를 넘깁니다. 기본 RNN이 hₜ = tanh(xW + hₜ₋₁U)이고 hidden이 1차원이면, hₜ에서 hₜ₋₁로 넘어갈 때 곱하는 Jacobian ∂hₜ/∂hₜ₋₁ = U·(1 − hₜ²)는 숫자 하나입니다. 여기서는 그 값을 J로 부릅니다.",
+    note: "BPTT(backpropagation through time)는 시간을 거슬러 한 시점씩 gradient를 넘긴다. 기본 RNN이 hₜ = tanh(xW + hₜ₋₁U)이고 hidden이 1차원이면, hₜ에서 hₜ₋₁로 넘어갈 때 곱하는 Jacobian ∂hₜ/∂hₜ₋₁ = U·(1 − hₜ²)는 숫자 하나다. 여기서 J가 바로 이 값이다.",
   },
   {
     label: "J = 0.5가 반복될 때",
     summary: "0.5¹⁰ ≈ 0.001",
-    note: "매 시점 J가 0.5라고 가정하면 10시점 뒤에서 처음 시점까지 돌아온 gradient는 0.5를 10번 곱한 약 0.00098배입니다. 처음 입력에 대한 학습 신호가 거의 사라집니다.",
+    note: "매 시점 J가 0.5라고 가정하면, 10시점 뒤에서 처음 시점까지 돌아온 gradient는 0.5를 10번 곱한 약 0.00098배다. 처음 입력으로 가는 학습 신호가 거의 사라진다.",
   },
   {
     label: "J = 1.5가 반복될 때",
     summary: "1.5¹⁰ ≈ 57.7",
-    note: "J가 1.5이면 같은 10번의 곱이 약 57.7배가 되어 gradient가 커집니다. 한 번의 곱은 작은 차이지만 시퀀스가 길수록 반복 횟수만큼 벌어집니다. LSTM의 cell state 덧셈 경로는 이보다 gradient가 흐르기 쉬운 통로를 주지만 자동으로 모두 해결하지는 않습니다.",
+    note: "J가 1.5면 같은 10번의 곱이 약 57.7배가 되어 gradient가 커진다. 곱 한 번은 작은 차이여도 시퀀스가 길수록 반복 횟수만큼 벌어진다. LSTM의 cell state 덧셈 경로는 이보다 gradient가 흐르기 쉬운 통로를 주지만 저절로 다 해결해 주지는 않는다.",
   },
 ] as const;
 
@@ -46,8 +46,8 @@ export default function BpttProductViz() {
   return (
     <SceneShell
       eyebrow="BPTT"
-      title="같은 숫자를 시점 수만큼 곱하면 gradient가 사라지거나 커집니다"
-      description="막대 하나가 '마지막 시점에서 k시점 거슬러 올라간 gradient 배율'입니다. 왼쪽이 마지막 시점(배율 1), 오른쪽 끝이 10시점 전입니다. 10시점과 J 값은 설명용 가정입니다."
+      title="같은 수를 시점 수만큼 곱하면 gradient가 사라지거나 커진다"
+      description="막대 하나가 '마지막 시점에서 k시점 거슬러 올라간 gradient 배율'이다. 왼쪽이 마지막 시점(배율 1), 오른쪽 끝이 10시점 전이다. 10시점과 J 값은 설명용 가정이다."
       ariaLabel="hidden 1차원 RNN에서 Jacobian을 10번 곱할 때 gradient 배율이 줄거나 커지는 모습"
       scenes={SCENES}
       render={(active) => {
@@ -83,7 +83,7 @@ export default function BpttProductViz() {
             })}
             <line x1={LEFT} x2={W - RIGHT} y1={BASE_Y} y2={BASE_Y} stroke="#94a3b8" strokeWidth={1} />
             <text x={LEFT} y={H - 6} fontSize={11} fill="#64748b">
-              {active === 0 ? "한 시점 거슬러 갈 때마다 J를 한 번 곱합니다" : `막대 높이는 이 장면의 최댓값 ${fmt(max)}에 맞춘 비율`}
+              {active === 0 ? "한 시점 거슬러 갈 때마다 J를 한 번 곱한다" : `막대 높이는 이 장면의 최댓값 ${fmt(max)}에 맞춘 비율`}
             </text>
           </svg>
         );

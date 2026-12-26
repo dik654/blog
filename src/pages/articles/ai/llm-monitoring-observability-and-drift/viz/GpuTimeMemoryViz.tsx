@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 본문에 없는 수치이므로 (가정)으로 표시한다.
  */
 const SCENES = [
-  { label: "시간 축과 공간 축", summary: "78% · 52GB/80GB", util: 78, memory: 65, memoryLabel: "KV cache 52GB / 80GB", tail: "막대는 KV cache 몫만 그렸습니다", assumed: false, note: "Utilization은 1초 중 780ms처럼 연산 중인 시간의 비율이고, memory는 KV cache·weight·activation이 차지한 양입니다. 두 수치는 본문의 별개 예시입니다. KV cache는 앞서 계산한 token 정보를 다시 쓰려고 보관하는 메모리입니다." },
-  { label: "Memory 가득, utilization 낮음", summary: "batch를 못 키움", util: 30, memory: 100, memoryLabel: "가득 참", tail: "batch에 더 넣을 자리 없음", assumed: true, note: "같은 GPU에서 나온 신호인데 병목이 다릅니다. 메모리가 가득 차 batch를 키우지 못하고, 그래서 GPU가 노는 시간이 생긴 경우입니다." },
-  { label: "Memory 여유, utilization 낮음", summary: "scheduling을 의심", util: 30, memory: 50, memoryLabel: "여유 있음", tail: "자리는 있는데 GPU가 놂", assumed: true, note: "메모리에 여유가 있는데도 utilization이 낮다면 batch 크기 자체가 아니라 scheduling이 원인일 수 있습니다." },
+  { label: "시간 축과 공간 축", summary: "78% · 52GB/80GB", util: 78, memory: 65, memoryLabel: "KV cache 52GB / 80GB", tail: "막대는 KV cache 몫만 그렸다", assumed: false, note: "Utilization은 1초 중 780ms처럼 연산 중인 시간의 비율이고, memory는 KV cache·weight·activation이 차지한 양이다. 두 수치는 본문의 서로 다른 예시다. KV cache는 앞서 계산한 token 정보를 다시 쓰려고 두는 메모리다." },
+  { label: "Memory 가득, utilization 낮음", summary: "batch를 못 키움", util: 30, memory: 100, memoryLabel: "가득 참", tail: "batch에 더 넣을 자리 없음", assumed: true, note: "같은 GPU에서 나온 신호인데 병목이 다르다. 메모리가 가득 차 batch를 키우지 못하고 그래서 GPU가 노는 시간이 생긴 경우다." },
+  { label: "Memory 여유, utilization 낮음", summary: "scheduling을 의심", util: 30, memory: 50, memoryLabel: "여유 있음", tail: "자리는 있는데 GPU가 놂", assumed: true, note: "메모리에 여유가 있는데도 utilization이 낮다면 batch 크기가 아니라 scheduling이 원인일 수 있다." },
 ] as const;
 
 function Timeline({ percent }: { percent: number }) {
@@ -23,8 +23,8 @@ export default function GpuTimeMemoryViz() {
   return (
     <SceneShell
       eyebrow="GPU 신호 두 개"
-      title="Utilization은 시간을, memory는 공간을 잽니다"
-      description="위 띠 전체가 1초이고 칠한 길이가 연산 중인 시간 합계이며, 아래 막대는 GPU 메모리에서 찬 양입니다. (가정) 표시의 수치는 설명용입니다."
+      title="Utilization은 시간을, memory는 공간을 잰다"
+      description="위 띠 전체가 1초이고 칠한 길이가 연산 시간의 합이며, 아래 막대는 GPU memory에서 찬 양이다. (가정) 표시가 붙은 수치는 설명용이다."
       ariaLabel="GPU utilization 시간 띠와 memory 막대의 세 가지 조합"
       scenes={SCENES}
       render={(active) => {

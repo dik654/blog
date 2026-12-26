@@ -82,6 +82,43 @@ import { AGENT_EVALS_FLOW_SHORT } from "./ai/chapter-agent-evals.shorts.ts";
 import { FAILURE_MODES_FLOW_SHORT } from "./ai/chapter-failure-modes.shorts.ts";
 import { AGENTS_OPERATE_FLOW_SHORT } from "./ai/part-agents-operate.shorts.ts";
 import { LONG_RUNNING_FLOW_SHORT } from "./ai/chapter-long-running.shorts.ts";
+import { BUILD_VOLUME_FLOW_SHORT } from "./ai/volume-build.shorts.ts";
+import { BUILD_DATA_TO_MODEL_FLOW_SHORT } from "./ai/part-build-data-to-model.shorts.ts";
+import { DATA_FEATURES_FLOW_SHORT } from "./ai/chapter-data-features.shorts.ts";
+import { EXPERIMENT_BASELINE_FLOW_SHORT } from "./ai/chapter-experiment-baseline.shorts.ts";
+import { METRICS_FLOW_SHORT } from "./ai/chapter-metrics.shorts.ts";
+import { REGISTRY_REPRODUCTION_FLOW_SHORT } from "./ai/chapter-registry-reproduction.shorts.ts";
+import { SEARCH_ENSEMBLE_FLOW_SHORT } from "./ai/chapter-search-ensemble.shorts.ts";
+import { TRAINING_PIPELINE_FLOW_SHORT } from "./ai/chapter-training-pipeline.shorts.ts";
+import { VALIDATION_DESIGN_FLOW_SHORT } from "./ai/chapter-validation-design.shorts.ts";
+import { EMBEDDING_RETRIEVAL_FLOW_SHORT } from "./ai/chapter-embedding-retrieval.shorts.ts";
+import { LLM_APP_OPERATIONS_FLOW_SHORT } from "./ai/chapter-llm-app-operations.shorts.ts";
+import { LORA_FLOW_SHORT } from "./ai/chapter-lora.shorts.ts";
+import { PRACTICAL_CV_FLOW_SHORT } from "./ai/chapter-practical-cv.shorts.ts";
+import { BUILD_LLM_PRODUCT_FLOW_SHORT } from "./ai/part-build-llm-product.shorts.ts";
+import { RAG_FLOW_SHORT } from "./ai/chapter-rag.shorts.ts";
+import { BUILD_BY_TASK_FLOW_SHORT } from "./ai/part-build-by-task.shorts.ts";
+import { TABULAR_FLOW_SHORT } from "./ai/chapter-tabular.shorts.ts";
+import { ADAPT_DATA_FLOW_SHORT } from "./ai/chapter-adapt-data.shorts.ts";
+import { BUILD_ADAPT_FLOW_SHORT } from "./ai/part-build-adapt.shorts.ts";
+import { ADAPT_DECIDE_FLOW_SHORT } from "./ai/chapter-adapt-decide.shorts.ts";
+import { ADAPT_EVAL_SHIP_FLOW_SHORT } from "./ai/chapter-adapt-eval-ship.shorts.ts";
+import { ADAPT_SMALL_FLOW_SHORT } from "./ai/chapter-adapt-small.shorts.ts";
+import { ADAPT_TRAIN_FLOW_SHORT } from "./ai/chapter-adapt-train.shorts.ts";
+import { ONTOLOGY_ACTIONS_FLOW_SHORT } from "./ai/chapter-ontology-actions.shorts.ts";
+import { ONTOLOGY_AGENT_TOOLS_FLOW_SHORT } from "./ai/chapter-ontology-agent-tools.shorts.ts";
+import { ONTOLOGY_DESIGN_FLOW_SHORT } from "./ai/chapter-ontology-design.shorts.ts";
+import { ONTOLOGY_LIFT_FLOW_SHORT } from "./ai/chapter-ontology-lift.shorts.ts";
+import { ONTOLOGY_TRADITIONS_FLOW_SHORT } from "./ai/chapter-ontology-traditions.shorts.ts";
+import { BUILD_ONTOLOGY_FLOW_SHORT } from "./ai/part-build-ontology.shorts.ts";
+import { ONTOLOGY_WALKTHROUGH_FLOW_SHORT } from "./ai/chapter-ontology-walkthrough.shorts.ts";
+import { BUILD_SHRINK_SCRATCH_FLOW_SHORT } from "./ai/part-build-shrink-and-scratch.shorts.ts";
+import { COMPRESSION_FLOW_SHORT } from "./ai/chapter-compression.shorts.ts";
+import { FIELD_DATA_FLOW_SHORT } from "./ai/chapter-field-data.shorts.ts";
+import { BUILD_FIELD_FLOW_SHORT } from "./ai/part-build-field.shorts.ts";
+import { FIELD_ROLE_FLOW_SHORT } from "./ai/chapter-field-role.shorts.ts";
+import { FIELD_TWELVE_WEEKS_FLOW_SHORT } from "./ai/chapter-field-twelve-weeks.shorts.ts";
+import { FROM_SCRATCH_FLOW_SHORT } from "./ai/chapter-from-scratch.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -916,6 +953,385 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "agent-run-contract", position: { input: "화면 수정 요청", label: "실행 계약", output: "버전 붙은 검사 결과" } },
       { target: null },
+    ],
+  },
+  {
+    layer: "volume",
+    id: "build",
+    spec: BUILD_VOLUME_FLOW_SHORT,
+    scenes: targets(null, "build-data-to-model", "build-by-task", "build-llm-product", "build-adapt", "build-ontology", "build-field", "build-shrink-and-scratch"),
+  },
+  {
+    layer: "part",
+    id: "build-data-to-model",
+    spec: BUILD_DATA_TO_MODEL_FLOW_SHORT,
+    scenes: targets(null, "data-features", "experiment-baseline", "validation-design", "metrics", "training-pipeline", "search-ensemble", "registry-reproduction"),
+  },
+  {
+    layer: "chapter",
+    id: "data-features",
+    spec: DATA_FEATURES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "eda-workflow", position: { input: "받은 데이터 표", label: "자료 살피기", output: "검증할 가설" } },
+      { target: "feature-engineering", position: { input: "검증할 가설", label: "값 만들기", output: "시점에 맞춘 입력" } },
+      { target: "data-augmentation", position: { input: "입력과 정답", label: "허용 변화", output: "함께 바꾼 쌍" } },
+      { target: "imbalanced-data", position: { input: "입력과 정답", label: "드문 양성", output: "점수로 정한 행동" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "experiment-baseline",
+    spec: EXPERIMENT_BASELINE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "experiment-tracking", position: { input: "만든 입력과 설정", label: "실행 기록", output: "되짚을 실행" } },
+      { target: "competition-workflow", position: { input: "되짚을 실행", label: "평가 약속", output: "행·시점·점수 규칙" } },
+      { target: "competition-baseline", position: { input: "행·시점·점수 규칙", label: "첫 결과물", output: "빠짐없는 첫 예측" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "metrics",
+    spec: METRICS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "evaluation-metrics", position: { input: "행 밖 예측 점수", label: "행동 비용", output: "단위별 평균 비용" } },
+      { target: "classification-metrics", position: { input: "점수와 행동 비용", label: "분류 채점", output: "문턱으로 정한 행동" } },
+      { target: "regression-metrics", position: { input: "숫자 예측의 오차", label: "회귀 채점", output: "비용에 맞는 예측" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "registry-reproduction",
+    spec: REGISTRY_REPRODUCTION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "learning-curve-tracking", position: { input: "실행마다 남긴 곡선", label: "곡선 비교", output: "같은 양의 비교" } },
+      { target: "model-artifact-registry", position: { input: "비교해 고른 실행", label: "모델 등록", output: "승인한 버전 v21" } },
+      { target: "reproducible-ml-execution", position: { input: "승인한 버전 v21", label: "다시 실행", output: "다시 확인한 결과" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "search-ensemble",
+    spec: SEARCH_ENSEMBLE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "hyperparameter-tuning", position: { input: "끝까지 도는 학습", label: "설정 고르기", output: "고른 설정과 비용" } },
+      { target: "search-space-design", position: { input: "탐색 횟수 예산", label: "탐색 공간", output: "실행 가능한 후보" } },
+      { target: "ensemble-methods", position: { input: "학습한 후보 모델", label: "모델 합치기", output: "함께 쓸 모델 묶음" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "training-pipeline",
+    spec: TRAINING_PIPELINE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "training-pipeline", position: { input: "고정한 분할과 지표", label: "이어 학습", output: "이어 받는 저장 상태" } },
+      { target: "transfer-learning-practice", position: { input: "이어 받는 학습 루프", label: "전이 학습", output: "고칠 층의 범위" } },
+      { target: "lr-scheduling", position: { input: "고칠 층과 자료 수", label: "학습률 일정", output: "갱신 횟수의 일정" } },
+      { target: "regularization-practice", position: { input: "학습·검증 손실", label: "벌어진 오차", output: "원인 확인 뒤 처방" } },
+      { target: "early-stopping", position: { input: "검증 손실의 궤적", label: "조기 종료", output: "최선의 저장본" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "validation-design",
+    spec: VALIDATION_DESIGN_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "cross-validation", position: { input: "예측 행과 규칙", label: "새 대상 분리", output: "새 대상 분할" } },
+      { target: "fold-local-validation", position: { input: "새 대상 분할", label: "전처리 경계", output: "학습에서 배운 상태" } },
+      { target: "oof-risk-estimation", position: { input: "분할과 저장 상태", label: "빠진 행 예측", output: "전체 행 위험 0.36" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "embedding-retrieval",
+    spec: EMBEDDING_RETRIEVAL_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "sentence-embeddings", position: { input: "문장 한 줄", label: "문장 벡터", output: "고정 길이 벡터" } },
+      { target: "contrastive-learning", position: { input: "같다고 볼 기준", label: "대조 학습", output: "쌍의 관계와 벡터" } },
+      { target: "domain-finetuning", position: { input: "틀린 답 하나", label: "적응 지도", output: "바꿀 자리와 방법" } },
+      { target: "bi-encoder-retrieval", position: { input: "질문과 문서", label: "이중 인코더", output: "후보와 새 순서" } },
+      { target: "vector-search-and-ann-indexes", position: { input: "질의 벡터", label: "ANN 색인", output: "가까운 문서 top-k" } },
+      { target: "embedding-evaluation", position: { input: "검색 결과 순위", label: "임베딩 평가", output: "통과한 후보 모델" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "llm-app-operations",
+    spec: LLM_APP_OPERATIONS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "llm-gateway-and-model-routing", position: { input: "모델 호출 하나", label: "gateway 라우팅", output: "채택한 응답" } },
+      { target: "llm-application-caching", position: { input: "비슷한 새 질문", label: "응답 캐시", output: "다시 쓴 답" } },
+      { target: "llm-monitoring-observability-and-drift", position: { input: "처리한 요청 기록", label: "관측과 drift", output: "느린 구간과 변화" } },
+      { target: "rate-limiting-and-reliability-patterns", position: { input: "몰리고 실패한 호출", label: "과부하 방어", output: "처리 또는 거절" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "lora",
+    spec: LORA_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "lora-finetuning", position: { input: "고정한 7B base", label: "LoRA 원리", output: "작은 adapter" } },
+      { target: "lora-training-and-release", position: { input: "대화 데이터", label: "학습과 배포", output: "승인한 배포 묶음" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "practical-cv",
+    spec: PRACTICAL_CV_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "image-classification-pipeline", position: { input: "상품 사진 파일", label: "데이터 경계", output: "겹침 없는 분할" } },
+      { target: "image-backbone-scaling", position: { input: "224px 사진", label: "백본 비용", output: "해상도별 계산량" } },
+      { target: "image-training-stages", position: { input: "출발 checkpoint", label: "학습 조건", output: "원인이 갈린 결과" } },
+      { target: "image-probability-decisions", position: { input: "class 점수 셋", label: "확률과 판정", output: "검토 대기 판정" } },
+      { target: "vision-transformer", position: { input: "이미지 한 장", label: "patch 순서열", output: "197개 token" } },
+      { target: "vision-backbone-selection", position: { input: "상품 사진 검색 요구", label: "백본 선택", output: "고른 백본과 근거" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-llm-product",
+    spec: BUILD_LLM_PRODUCT_FLOW_SHORT,
+    scenes: targets(null, "rag", "lora", "llm-app-operations"),
+  },
+  {
+    layer: "chapter",
+    id: "rag",
+    spec: RAG_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "rag-pipeline", position: { input: "환불 규정 질문", label: "RAG 전체 경로", output: "근거 붙은 답" } },
+      { target: "rag-ingestion-and-chunking", position: { input: "새 판 v17 원문", label: "수집과 청킹", output: "출처 붙은 조각" } },
+      { target: "retrieval-ranking-funnel", position: { input: "질문과 조각 색인", label: "검색과 재정렬", output: "좁힌 근거 후보" } },
+      { target: "rag-context-assembly-and-evaluation", position: { input: "근거 후보 문서", label: "문맥 조립과 평가", output: "주장별 근거 판정" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-by-task",
+    spec: BUILD_BY_TASK_FLOW_SHORT,
+    scenes: targets(null, "tabular", "practical-cv", "embedding-retrieval"),
+  },
+  {
+    layer: "chapter",
+    id: "tabular",
+    spec: TABULAR_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gradient-boosting", position: { input: "집 한 채의 첫 예측", label: "경사 부스팅", output: "고친 예측 값" } },
+      { target: "xgboost-tree-objective", position: { input: "행마다의 g·h", label: "XGBoost 목적", output: "분할과 잎 값" } },
+      { target: "lightgbm-efficient-trees", position: { input: "행 1만 개의 통계", label: "LightGBM", output: "싸게 고른 분할" } },
+      { target: "tabular-deep-learning", position: { input: "고객 표 한 줄", label: "표 딥러닝", output: "행 표현과 선택 기준" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "adapt-data",
+    spec: ADAPT_DATA_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "finetuning-data-sourcing", position: { input: "정한 모델과 수단", label: "자료 모으기", output: "출처 적은 자료" } },
+      { target: "synthetic-training-data-recipes", position: { input: "모은 자료와 문서", label: "합성하기", output: "거른 합성 문답" } },
+      { target: "korean-text-preprocessing", position: { input: "원문 섞인 글", label: "한글 다듬기", output: "형태 통일한 글" } },
+      { target: "training-data-quality-gates", position: { input: "모은 문답 쌍", label: "품질 거르기", output: "누출 없는 분할" } },
+      { target: "chat-format-and-loss-masking", position: { input: "분할한 자료", label: "대화 형식", output: "학습 파일 한 줄" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-adapt",
+    spec: BUILD_ADAPT_FLOW_SHORT,
+    scenes: targets(null, "adapt-decide", "adapt-data", "adapt-train", "adapt-eval-ship", "adapt-small"),
+  },
+  {
+    layer: "chapter",
+    id: "adapt-decide",
+    spec: ADAPT_DECIDE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "model-adaptation-project-map", position: { input: "공개 모델과 과제", label: "프로젝트 지도", output: "결핍별 수단" } },
+      { target: "base-model-selection", position: { input: "결핍별 수단", label: "모델 고르기", output: "고른 기반 모델" } },
+      { target: "tokenizer-adaptation-practice", position: { input: "고른 기반 모델", label: "토큰 세기", output: "쓸 토크나이저" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "adapt-eval-ship",
+    spec: ADAPT_EVAL_SHIP_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "finetune-evaluation-and-acceptance", position: { input: "학습한 어댑터", label: "합격 판정", output: "합격 여부와 근거" } },
+      { target: "adapter-export-and-serving", position: { input: "합격한 어댑터", label: "내보내기", output: "서빙 모델 한 벌" } },
+      { target: "grounded-qa-lora-walkthrough", position: { input: "근거 인용 과제", label: "근거 답변 사례", output: "판정과 오답 원인" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "adapt-small",
+    spec: ADAPT_SMALL_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "encoder-classifier-finetuning", position: { input: "공개 뉴스 제목", label: "분류기", output: "건수별 점수 표" } },
+      { target: "embedding-finetuning-walkthrough", position: { input: "공개 위키 문단", label: "검색 임베딩", output: "비교할 모델과 색인" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "adapt-train",
+    spec: ADAPT_TRAIN_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "finetuning-run-guide", position: { input: "학습 파일", label: "한 번 돌리기", output: "학습한 어댑터" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "ontology-actions",
+    spec: ONTOLOGY_ACTIONS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "ontology-actions-writeback-permissions", position: { input: "지연 판정 객체", label: "쓰는 행위", output: "기록 남는 지시" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "ontology-agent-tools",
+    spec: ONTOLOGY_AGENT_TOOLS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "ontology-as-agent-tools", position: { input: "객체와 행위", label: "도구로 주기", output: "권한 안의 제안" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "ontology-design",
+    spec: ONTOLOGY_DESIGN_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "ontology-design-from-decisions", position: { input: "결정 한 문장", label: "거꾸로 설계", output: "개체와 관계" } },
+      { target: "ontology-identifiers-time-history", position: { input: "개체와 관계", label: "키와 시간", output: "정본 키와 이력" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "ontology-lift",
+    spec: ONTOLOGY_LIFT_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "source-tables-to-objects-entity-resolution", position: { input: "키 안 맞는 표 셋", label: "표를 객체로", output: "관문 통과 객체" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "ontology-traditions",
+    spec: ONTOLOGY_TRADITIONS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "ontology-four-traditions", position: { input: "온톨로지란 말", label: "네 가지 뜻", output: "쓸 뜻 고르기" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-ontology",
+    spec: BUILD_ONTOLOGY_FLOW_SHORT,
+    scenes: targets(null, "ontology-walkthrough", "ontology-traditions", "ontology-design", "ontology-lift", "ontology-actions", "ontology-agent-tools"),
+  },
+  {
+    layer: "chapter",
+    id: "ontology-walkthrough",
+    spec: ONTOLOGY_WALKTHROUGH_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "late-order-ontology-walkthrough", position: { input: "아침 40분 대조", label: "결정 하나", output: "객체·관계·행위" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-shrink-and-scratch",
+    spec: BUILD_SHRINK_SCRATCH_FLOW_SHORT,
+    scenes: targets(null, "compression", "from-scratch"),
+  },
+  {
+    layer: "chapter",
+    id: "compression",
+    spec: COMPRESSION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "quantization", position: { input: "실수 가중치", label: "양자화 기초", output: "눈금과 오차" } },
+      { target: "ptq-calibration", position: { input: "눈금과 오차", label: "눈금 보정", output: "보정한 배율" } },
+      { target: "weight-only-quantization", position: { input: "낮출 가중치", label: "가중치 양자화", output: "출력을 지킨 가중치" } },
+      { target: "block-scaled-fp4-formats", position: { input: "더 낮출 비트", label: "4비트 블록", output: "블록별 배율과 값" } },
+      { target: "quantized-model-deployment", position: { input: "줄인 가중치 파일", label: "배포 메모리", output: "실행 때의 바이트" } },
+      { target: "pruning", position: { input: "덜 쓸 연결", label: "가지치기", output: "남길 자리 mask" } },
+      { target: "knowledge-distillation", position: { input: "큰 모델의 판단", label: "지식 증류", output: "작은 student 모델" } },
+      { target: "compression-pipeline", position: { input: "줄인 후보들", label: "함께 비교", output: "승인한 실행 파일" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "field-data",
+    spec: FIELD_DATA_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "field-data-discovery-and-access", position: { input: "받은 표 두 장", label: "표 읽기", output: "믿을 열과 접근 조건" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "build-field",
+    spec: BUILD_FIELD_FLOW_SHORT,
+    scenes: targets(null, "field-role", "field-twelve-weeks", "field-data"),
+  },
+  {
+    layer: "chapter",
+    id: "field-role",
+    spec: FIELD_ROLE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "forward-deployed-engineering-role", position: { input: "고객의 업무 문제", label: "직무의 일", output: "현장 일의 기준" } },
+      { target: "forward-deployed-field-cases", position: { input: "현장 일의 기준", label: "현장 사례", output: "막힌 곳과 대응" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "field-twelve-weeks",
+    spec: FIELD_TWELVE_WEEKS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "field-project-twelve-weeks", position: { input: "고객의 요청서", label: "12주 일정", output: "넘겨줄 다섯 묶음" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "from-scratch",
+    spec: FROM_SCRATCH_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "dezero-autodiff", position: { input: "계산식과 입력", label: "자동 미분", output: "가중치의 기울기" } },
+      { target: "dezero-nn", position: { input: "가중치의 기울기", label: "학습 루프", output: "갱신한 파라미터" } },
+      { target: "dezero-advanced", position: { input: "갱신 가능한 층", label: "기억하는 층", output: "상태를 잇는 층" } },
     ],
   },
 ];

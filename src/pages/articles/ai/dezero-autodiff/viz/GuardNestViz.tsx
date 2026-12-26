@@ -11,11 +11,11 @@ const FIXED = [true, false, false, true, true] as const;
 const SAVED = ["—", "true 저장", "false 저장", "false 복원", "true 복원"] as const;
 
 const SCENES = [
-  { label: "시작", summary: "Recording = true", note: "기본 상태에서는 연산을 실행할 때마다 backward용 그래프를 기록합니다." },
-  { label: "바깥 no_grad 진입", summary: "false", note: "바깥 guard는 지금 값 true를 기억해 두고 기록을 끕니다. 고정 방식도 false로 바꿉니다." },
-  { label: "안쪽 no_grad 진입", summary: "false", note: "안쪽 guard는 지금 값 false를 기억합니다. 이미 꺼져 있으므로 두 방식 모두 겉으로는 같습니다." },
-  { label: "안쪽 종료", summary: "guard: false · 고정: true", note: "여기서 갈라집니다. guard는 기억해 둔 false로 되돌려 아직 바깥 no_grad 안이라는 사실을 지킵니다. 고정 방식은 무조건 true로 켜서 바깥 구간의 남은 연산까지 기록해 버립니다." },
-  { label: "바깥 종료", summary: "둘 다 true", note: "바깥 guard가 처음 기억한 true로 복원합니다. 결과 값은 같아도 고정 방식은 직전 구간 동안 틀린 상태였습니다. panic으로 스코프를 빠져나갈 때도 guard는 같은 복원을 실행합니다." },
+  { label: "시작", summary: "Recording = true", note: "기본 상태에서는 연산을 실행할 때마다 backward용 그래프를 기록한다." },
+  { label: "바깥 no_grad 진입", summary: "false", note: "바깥 guard는 지금 값 true를 기억해 두고 기록을 끈다. 고정 방식도 false로 바꾼다." },
+  { label: "안쪽 no_grad 진입", summary: "false", note: "안쪽 guard는 지금 값 false를 기억한다. 이미 꺼져 있어 두 방식 모두 겉으로는 같다." },
+  { label: "안쪽 종료", summary: "guard: false · 고정: true", note: "여기서 갈라진다. guard는 기억해 둔 false로 되돌려 아직 바깥 no_grad 안이라는 사실을 지킨다. 고정 방식은 무조건 true로 켜서 바깥 구간의 남은 연산까지 기록해 버린다." },
+  { label: "바깥 종료", summary: "둘 다 true", note: "바깥 guard는 처음 기억한 true로 복원한다. 결과 값이 같아도 고정 방식은 직전 구간 내내 틀린 상태였다. panic으로 스코프를 빠져나갈 때도 guard는 같은 복원을 한다." },
 ] as const;
 
 function Cell({ on, current, wrong }: { on: boolean; current: boolean; wrong: boolean }) {
@@ -35,8 +35,8 @@ export default function GuardNestViz() {
   return (
     <SceneShell
       eyebrow="no_grad 중첩"
-      title="나갈 때 true로 고정하면 바깥 no_grad가 먼저 풀립니다"
-      description="칸은 각 시점의 Recording 값(그래프 기록 여부)이고, ✕는 guard와 달라진 틀린 값입니다. 위 줄은 들어갈 때 이전 값을 기억했다가 나갈 때 되돌리는 RAII guard, 아래 줄은 나갈 때 무조건 true로 바꾸는 방식입니다."
+      title="나갈 때 true로 고정하면 바깥 no_grad가 먼저 풀린다"
+      description="칸은 각 시점의 Recording 값(그래프 기록 여부)이고, ✕는 guard와 달라진 틀린 값이다. 위 줄은 들어갈 때 이전 값을 기억했다가 나갈 때 되돌리는 RAII guard, 아래 줄은 나갈 때 무조건 true로 바꾸는 방식이다."
       ariaLabel="중첩된 no_grad에서 guard 복원과 true 고정 방식의 Recording 값 비교"
       scenes={SCENES}
       render={(active) => (

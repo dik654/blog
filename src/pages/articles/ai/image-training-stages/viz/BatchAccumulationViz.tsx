@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "S0: 한 번 보고 갱신",
     summary: "64 × 4 × 1 = 256장",
-    note: "GPU 4개가 각자 160px 이미지 64장을 한 번에 처리합니다(micro-step). S0은 micro-step마다 optimizer를 갱신하므로 update 한 번이 256장을 봅니다.",
+    note: "GPU 4개가 저마다 160px 이미지 64장을 한 번에 처리한다(micro-step). S0은 micro-step마다 optimizer를 갱신하므로 update 한 번이 256장을 본다.",
   },
   {
     label: "S1: 한 장의 픽셀이 네 배",
     summary: "320² = 160² × 4",
-    note: "320px 한 장은 160px 네 장만큼 픽셀을 가집니다. 그래서 한 GPU에 넣을 수 있는 이미지 수가 줄어들 수 있고, 이 글의 S1은 GPU당 16장을 씁니다.",
+    note: "320px 한 장에는 160px 네 장만큼의 픽셀이 들어 있다. 그래서 GPU 하나에 넣을 수 있는 이미지 수가 줄 수 있고, 이 글의 S1은 GPU당 16장을 쓴다.",
   },
   {
     label: "S1: 네 번 쌓고 한 번 갱신",
     summary: "16 × 4 × 4 = 256장",
-    note: "micro-step 한 번은 16×4=64장입니다. gradient를 네 번 더한 뒤 갱신하므로 update 한 번이 다시 256장을 봅니다.",
+    note: "micro-step 한 번은 16×4=64장이다. gradient를 네 번 더한 뒤 갱신하므로 update 한 번이 다시 256장을 본다.",
   },
   {
     label: "같은 256장, 다른 픽셀 수",
     summary: "update당 픽셀 4배",
-    note: "이미지 수는 같아도 update당 픽셀은 4배입니다. effective batch가 같아도 입력의 픽셀 수와 crop 분포는 다르다는 본문의 단서가 이 차이입니다.",
+    note: "이미지 수는 같아도 update당 픽셀은 4배다. effective batch가 같아도 입력의 픽셀 수와 crop 분포는 다르다는 본문의 단서가 바로 이 차이다.",
   },
 ] as const;
 
@@ -191,8 +191,8 @@ export default function BatchAccumulationViz() {
   return (
     <SceneShell
       eyebrow="effective batch"
-      title="update 한 번에 256장: S0은 한 번에, S1은 네 번 나눠 쌓습니다"
-      description="큰 사각형 하나가 GPU 하나, 안의 작은 칸이 이미지 한 장입니다. 두 단계가 같은 GPU 4개를 쓴다는 본문의 가정을 따릅니다. gradient 누적은 optimizer를 한 번 갱신하기 전에 여러 micro-step의 gradient를 더하는 것입니다."
+      title="update 한 번에 256장: S0은 한 번에 보고, S1은 네 번에 나눠 쌓는다"
+      description="큰 사각형 하나가 GPU 하나, 그 안의 작은 칸이 이미지 한 장이다. 두 단계가 같은 GPU 4개를 쓴다는 본문의 가정을 따른다. gradient 누적은 optimizer를 한 번 갱신하기 전에 여러 micro-step의 gradient를 더하는 것을 말한다."
       ariaLabel="160px 단계와 320px 단계에서 GPU 4개와 gradient 누적으로 update당 256장을 맞추는 과정"
       scenes={SCENES}
       render={(active) => {

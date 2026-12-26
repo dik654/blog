@@ -19,7 +19,7 @@ const SCENES = [
     s: 0.25,
     centerHat: -0.25,
     outlierHat: 0.25,
-    note: "눈금이 촘촘해 range 안의 x=-0.3은 0.05만 이동합니다. 대신 R이 0.25에서 끝나 x=1.7은 끝 code q=1(복원값 0.25)에 붙고 1.45가 그대로 오차로 남습니다.",
+    note: "눈금이 촘촘해서 range 안의 x=-0.3은 0.05만 움직인다. 대신 R이 0.25에서 끝나 x=1.7은 끝 code q=1(복원값 0.25)에 붙고, 1.45가 그대로 오차로 남는다.",
   },
   {
     label: "s = 0.5",
@@ -27,7 +27,7 @@ const SCENES = [
     s: 0.5,
     centerHat: -0.5,
     outlierHat: 0.5,
-    note: "간격을 두 배로 넓히면 R도 두 배가 됩니다. x=1.7의 clipping 오차는 1.2로 줄고, x=-0.3의 반올림 오차는 0.2로 커집니다. 반올림 오차의 상한 s/2도 0.25로 늘었습니다.",
+    note: "간격을 두 배로 넓히면 R도 두 배가 되어 x=1.7의 clipping 오차는 1.2로 줄지만, x=-0.3의 반올림 오차는 0.2로 커진다. 반올림 오차의 상한 s/2도 0.25로 늘었다.",
   },
   {
     label: "s = 1",
@@ -35,7 +35,7 @@ const SCENES = [
     s: 1,
     centerHat: 0,
     outlierHat: 1,
-    note: "R을 더 넓히면 x=1.7의 오차는 0.7까지 줄지만 x=-0.3은 0으로 복원돼 오차가 0.3입니다. 어느 scale이 나은지는 중앙과 꼬리에 값이 얼마나 놓이는지, 즉 실제 분포가 정합니다.",
+    note: "R을 더 넓히면 x=1.7의 오차는 0.7까지 줄지만 x=-0.3은 0으로 복원돼 오차가 0.3이 된다. 어느 scale이 나은지는 가운데와 꼬리에 값이 얼마나 놓이는지, 곧 실제 분포에 달렸다.",
   },
 ] as const;
 
@@ -66,9 +66,9 @@ export default function ScaleTradeoffViz() {
   return (
     <SceneShell
       eyebrow="Scale 선택"
-      title="같은 네 code로 scale을 바꾸면 두 오차가 반대로 움직입니다"
-      description="Signed INT2(code -2·-1·0·1, zero-point 0)의 네 눈금을 실수 축에 놓았습니다. 파란 점이 복원값 s·q, 연한 띠가 복원 range R입니다. 초록 x=-0.3은 range 안의 중앙 값, 빨강 x=1.7은 outlier이며 두 값과 세 scale은 그림을 위한 가정입니다."
-      note="반올림 오차는 range 안에서 s/2를 넘지 않고, clipping 오차는 outlier와 끝점 사이 거리입니다. 원소 하나의 오차가 작다고 task loss가 작다는 보장은 없습니다."
+      title="같은 네 code로 scale을 바꾸면 두 오차가 반대로 움직인다"
+      description="Signed INT2(code -2·-1·0·1, zero-point 0)의 네 눈금을 실수 축에 놓았다. 파란 점은 복원값 s·q이고 연한 띠는 복원 range R이다. 초록 x=-0.3은 range 안의 가운데 값, 빨강 x=1.7은 outlier인데, 두 값과 세 scale은 그림을 위한 가정이다."
+      note="range 안의 반올림 오차는 s/2를 넘지 않고, clipping 오차는 outlier와 끝점 사이의 거리다. 원소 하나의 오차가 작다고 task loss까지 작다는 보장은 없다."
       ariaLabel="scale 0.25, 0.5, 1에서 중앙 값의 반올림 오차와 outlier의 clipping 오차 비교"
       scenes={SCENES}
       render={(active) => {

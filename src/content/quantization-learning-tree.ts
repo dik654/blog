@@ -40,8 +40,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai?sub=ai-practical-compression",
     parentLabel: "모델 경량화",
-    question: "실수 하나는 어떤 규칙으로 유한한 code가 되고, 어디에서 오차가 생길까요?",
-    closure: "Affine quantizer는 scale로 실수 축을 나누고 zero-point를 더한 뒤 round·clip합니다. Range 안에서는 rounding, 밖에서는 clipping이 오차를 만듭니다.",
+    question: "실수 하나는 어떤 규칙으로 유한한 code가 되고, 어디에서 오차가 생길까?",
+    closure: "Affine quantizer는 scale로 실수 축을 나누고 zero-point를 더한 뒤 round·clip한다. 오차는 range 안에서는 rounding이, 밖에서는 clipping이 만든다.",
   },
   {
     id: "ptq-calibration",
@@ -53,8 +53,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/quantization#error-shape",
     parentLabel: "양자화 기초 · rounding과 clipping",
-    question: "학습이 끝난 checkpoint에서 어느 scale을 골라야 실제 입력의 오차를 통제할 수 있을까요?",
-    closure: "PTQ는 checkpoint를 고정한 채 calibration 표본으로 scale을 정하고, 별도 validation에서 layer·traffic slice별 포화와 task regression을 확인합니다.",
+    question: "학습이 끝난 checkpoint에서 어느 scale을 골라야 실제 입력의 오차를 통제할 수 있을까?",
+    closure: "PTQ는 checkpoint를 고정한 채 calibration 표본으로 scale을 정하고, 별도 validation에서 layer·traffic slice별 포화와 task regression을 확인한다.",
   },
   {
     id: "formats-granularity",
@@ -92,8 +92,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/ptq-calibration#quantization-axes",
     parentLabel: "PTQ · weight와 activation",
-    question: "Weight만 낮은 bit로 줄일 때 어떤 오차를 기준으로 GPTQ·AWQ 같은 후보를 비교해야 할까요?",
-    closure: "Weight-only quantization은 activation을 높은 정밀도로 남기고 calibration 입력에서 layer output 차이를 줄입니다. Method·숫자 형식·실행 profile·container·kernel은 서로 다른 계약입니다.",
+    question: "Weight만 낮은 bit로 줄일 때 GPTQ·AWQ 같은 후보는 어떤 오차를 기준으로 비교해야 할까?",
+    closure: "Weight-only quantization은 activation을 높은 정밀도로 남긴 채 calibration 입력에서 layer output 차이를 줄인다. Method·숫자 형식·실행 profile·container·kernel은 서로 다른 계약이다.",
   },
   {
     id: "activation-smoothing",
@@ -118,8 +118,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "decision",
     parentHref: "/cs/ai/weight-only-quantization#artifact-boundary",
     parentLabel: "Weight-only · artifact와 kernel 경계",
-    question: "선택한 quantized artifact가 대상 GPU와 workload에서 실제로 들어가고 빨라지는지 어떻게 판정할까요?",
-    closure: "배포 판단은 weight payload에서 끝나지 않습니다. Metadata·request state·workspace·headroom을 합산하고, 지원 kernel이 실제 trace에서 차지한 비율과 품질 gate를 함께 측정해야 합니다.",
+    question: "고른 quantized artifact가 대상 GPU와 workload에 실제로 들어가고 빨라지는지는 어떻게 판정할까?",
+    closure: "배포 판단은 weight payload에서 끝나지 않는다. Metadata·request state·workspace·headroom을 합산한 뒤, 지원 kernel이 실제 trace에서 차지한 비율과 품질 gate를 함께 재야 한다.",
     anchors: [
       { href: "/cs/ai/quantization#affine-map", label: "code·scale 복원 규칙" },
       { href: "/cs/ai/ptq-calibration#release", label: "scale·artifact release 경계" },

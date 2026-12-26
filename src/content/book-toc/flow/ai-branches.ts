@@ -633,4 +633,32 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
     parent: "ai/agent-failure-modes-and-recovery",
     position: { input: "끊긴 test 실행", label: "상태 확인 복구", output: "재시도나 인계" },
   },
+  "ai/cosine-restart-scheduling": {
+    parent: "ai/lr-scheduling",
+    position: { input: "학습률 일정", label: "Cosine 주기", output: "다시 올린 보폭" },
+  },
+  "ai/lr-decay-policies": {
+    parent: "ai/lr-scheduling",
+    position: { input: "학습률 일정", label: "감소 정책", output: "낮추는 시점" },
+  },
+  "ai/one-cycle-scheduling": {
+    parent: "ai/lr-scheduling",
+    position: { input: "학습률 일정", label: "OneCycle", output: "한 번 오르내림" },
+  },
+  "ai/warmup-scheduling": {
+    parent: "ai/lr-scheduling",
+    position: { input: "학습률 일정", label: "Warmup", output: "완만한 시작" },
+  },
+  "ai/dropout-regularization": {
+    parent: "ai/regularization-practice",
+    position: { input: "벌어진 오차", label: "Dropout", output: "일부를 끈 학습" },
+  },
+  "ai/label-smoothing": {
+    parent: "ai/regularization-practice",
+    position: { input: "벌어진 오차", label: "정답 나누기", output: "덜 뾰족한 정답" },
+  },
+  "ai/weight-decay": {
+    parent: "ai/regularization-practice",
+    position: { input: "벌어진 오차", label: "Weight decay", output: "줄어든 가중치" },
+  },
 };

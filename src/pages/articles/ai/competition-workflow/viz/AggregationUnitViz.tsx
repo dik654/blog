@@ -26,10 +26,10 @@ const BAR_X = 30;
 const BAR_W = 300;
 
 const SCENES = [
-  { label: "방문 행 4개", summary: "갑 3방문 · 을 1방문", note: "예측 행은 방문입니다. 행 점수는 맞히면 1, 틀리면 0으로 둔 설명용 숫자입니다(가정). 갑은 방문이 3개, 을은 1개입니다." },
-  { label: "방문마다 같은 무게", summary: "(1+1+1+0) ÷ 4 = 0.75", note: "네 방문을 똑같이 1/4씩 셉니다. 방문이 많은 갑이 띠의 3/4를 차지하므로 평균은 0.75입니다." },
-  { label: "사람별 평균을 다시 평균", summary: "(1 + 0) ÷ 2 = 0.5", note: "먼저 사람마다 평균을 냅니다. 갑은 1, 을은 0입니다. 두 사람을 1/2씩 세면 갑의 방문 하나는 1/6, 을의 방문은 1/2의 무게를 갖고 평균은 0.5가 됩니다." },
-  { label: "규칙이 값을 정함", summary: "같은 예측 · 0.75 대 0.5", note: "예측과 정답은 그대로인데 집계 규칙만 바꿔도 값이 달라집니다. 최종 목적이 사람별 피해라면 그 집계 규칙을 따로 적고, 집계 순서와 가중치를 버전과 함께 고정합니다." },
+  { label: "방문 행 4개", summary: "갑 3방문 · 을 1방문", note: "예측 행은 방문이다. 행 점수는 맞히면 1, 틀리면 0으로 둔 설명용 숫자다(가정). 갑은 방문이 3개, 을은 1개다." },
+  { label: "방문마다 같은 무게", summary: "(1+1+1+0) ÷ 4 = 0.75", note: "네 방문을 똑같이 1/4씩 센다. 방문이 많은 갑이 띠의 3/4을 차지해 평균이 0.75가 된다." },
+  { label: "사람별 평균을 다시 평균", summary: "(1 + 0) ÷ 2 = 0.5", note: "사람마다 평균을 먼저 낸다. 갑은 1, 을은 0이다. 두 사람을 1/2씩 세면 갑의 방문 하나는 1/6, 을의 방문은 1/2의 무게를 갖고 평균은 0.5가 된다." },
+  { label: "규칙이 값을 정함", summary: "같은 예측 · 0.75 대 0.5", note: "예측과 정답이 그대로여도 집계 규칙만 바꾸면 값이 달라진다. 최종 목적이 사람별 피해라면 그 집계 규칙을 따로 적고, 집계 순서와 가중치를 버전과 함께 고정한다." },
 ] as const;
 
 function WeightBar({ y, weights, label, mean, emphasize }: { y: number; weights: readonly number[]; label: string; mean: number; emphasize: boolean }) {
@@ -64,7 +64,7 @@ export default function AggregationUnitViz() {
     <SceneShell
       eyebrow="집계 단위"
       title="같은 네 방문, 평균 내는 방법에 따라 0.75와 0.5"
-      description="위 칸은 방문 하나의 점수입니다. 아래 띠는 전체 무게 1을 행마다 나눈 것이고, 칸 너비가 그 행의 무게, 파란 부분의 비율이 평균입니다. 숫자는 설명용 가정입니다."
+      description="위 칸은 방문 하나의 점수다. 아래 띠는 전체 무게 1을 행마다 나눈 것으로, 칸 너비가 그 행의 무게이고 파란 부분의 비율이 평균이다. 숫자는 설명용 가정이다."
       ariaLabel="방문 단위 평균과 사람별 평균의 평균 비교"
       scenes={SCENES}
       render={(active) => (
@@ -85,7 +85,7 @@ export default function AggregationUnitViz() {
           <line x1={260} x2={314} y1={29} y2={29} stroke={GRAY} strokeWidth={1} />
           {(active === 1 || active === 3) && <WeightBar y={active === 3 ? 108 : 124} weights={VISIT_WEIGHTS} label="방문마다 같은 무게" mean={VISIT_MEAN} emphasize={active === 1} />}
           {(active === 2 || active === 3) && <WeightBar y={active === 3 ? 160 : 124} weights={PERSON_WEIGHTS} label="사람별 평균의 평균" mean={PERSON_MEAN} emphasize={active === 2} />}
-          {active === 0 && <text x={30} y={140} fontSize={11} fill={GRAY}>평균을 어느 단위로 낼지는 아직 정하지 않았습니다</text>}
+          {active === 0 && <text x={30} y={140} fontSize={11} fill={GRAY}>평균을 어느 단위로 낼지는 아직 정하지 않았다</text>}
         </svg>
       )}
     />

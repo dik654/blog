@@ -38,9 +38,9 @@ const WRONG_AT_T = cosineY(T - W, WRONG_L);
 
 const SCENES = [
   {
-    label: "전체 budget을 둘로 나눕니다",
+    label: "전체 budget을 둘로 나눈다",
     summary: "L = 1,000 − 100 = 900",
-    note: "Warmup이 처음 100 updates를 이미 씁니다. 그래서 main schedule에 남은 길이는 전체 T가 아니라 T−W=900이고, 두 구간을 합하면 정확히 1,000입니다.",
+    note: "Warmup이 처음 100 updates를 이미 쓴다. 그래서 main schedule에 남은 길이는 전체 T가 아니라 T−W=900이고, 두 구간을 합하면 정확히 1,000이다.",
     rows: [
       ["전체 T", "1,000 updates"],
       ["warmup W", "global 0 → 100"],
@@ -48,9 +48,9 @@ const SCENES = [
     ],
   },
   {
-    label: "main은 local clock 0부터 셉니다",
+    label: "main은 local clock 0부터 센다",
     summary: "k = t − 100",
-    note: "Main schedule은 global t를 그대로 받지 않고 warmup offset을 뺀 local cursor k를 받습니다. 경계 t=100에서 k=0이므로 main 첫 값 S(0)이 warmup 끝값 peak와 만납니다.",
+    note: "Main schedule은 global t를 그대로 받지 않고, warmup offset을 뺀 local cursor k를 받는다. 경계 t=100에서 k=0이므로 main 첫 값 S(0)이 warmup 끝값 peak와 만난다.",
     rows: [
       ["global t = 100", "k = 0 (peak .001)"],
       ["global t = 101", "k = 1"],
@@ -60,7 +60,7 @@ const SCENES = [
   {
     label: "길이 1,000 cosine을 새로 붙이면",
     summary: "100 + 1,000 = 1,100",
-    note: "Warmup 100 뒤에 길이 1,000짜리 cosine을 붙이면 schedule 끝이 global 1,100으로 밀립니다. Global 1,000에서 cursor는 k=900이라 이 cosine은 1,000 중 900만 지나 아직 끝에 닿지 않았습니다. 회색 점선은 비교용으로 남긴 길이 900 main입니다.",
+    note: "Warmup 100 뒤에 길이 1,000짜리 cosine을 붙이면 schedule 끝이 global 1,100으로 밀린다. Global 1,000에서 cursor는 k=900이어서 이 cosine은 1,000 중 900만 지났고 아직 끝에 닿지 않았다. 회색 점선은 비교용으로 남긴 길이 900 main이다.",
     rows: [
       ["cosine 시작", "global 100 (k = 0)"],
       ["cosine 끝", "100 + 1,000 = global 1,100"],
@@ -73,8 +73,8 @@ export default function WarmupClockSplitViz() {
   return (
     <SceneShell
       eyebrow="Global clock 나누기"
-      title="1,000 updates를 warmup 100과 main 900으로 나눕니다"
-      description="가로축은 global update t입니다. 세로 위치는 곡선 모양만 보인 그림(가정)이며 본문 값은 peak .001뿐입니다. 아래 칸은 각 구간 길이입니다."
+      title="1,000 updates를 warmup 100과 main 900으로 나눈다"
+      description="가로축은 global update t다. 세로 위치는 곡선 모양만 보인 그림(가정)이고 본문 값은 peak .001뿐이다. 아래 칸은 각 구간의 길이다."
       ariaLabel="T=1000, W=100에서 warmup과 main schedule의 길이와 local cursor, 길이 1000 cosine을 잘못 붙였을 때 1100으로 밀리는 끝점"
       scenes={SCENES}
       render={(active) => {

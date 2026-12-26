@@ -22,13 +22,13 @@ const xAt = (index: number) => LEFT + 20 + index * ((RIGHT - LEFT - 40) / 4);
 const yAt = (value: number) => BOTTOM - ((value - Y_MIN) / (Y_MAX - Y_MIN)) * (BOTTOM - TOP);
 
 const SCENES = [
-  { label: "Eval 1", summary: "m=.42 → b=.42, c=0", shown: 1, note: "처음 관측한 값은 비교할 이전 best가 없어 그대로 best로 둡니다(가정: 이 글은 첫 event의 초기값을 따로 정하지 않습니다). 점선이 지금까지의 best b입니다." },
-  { label: "Eval 2", summary: ".38 < .42 → best 갱신, c=0", shown: 2, note: "Loss는 낮을수록 좋습니다. .38이 이전 best .42보다 δ=0 이상 낮으므로 개선입니다. 점선이 .38로 내려가고 이 시점의 snapshot을 저장하며 counter는 0입니다." },
-  { label: "Eval 3", summary: ".39 ≥ .38 → c=1", shown: 3, note: ".39는 첫 값 .42보다는 낮지만 비교 대상은 지금까지의 best .38입니다. .38보다 높으므로 bad event이고 best는 그대로, counter만 1이 됩니다." },
-  { label: "Eval 4", summary: ".40 → c=2, 2>2 아님", shown: 4, note: "다시 .38보다 높아 counter가 2가 됩니다. P=2이고 멈추는 조건이 c>P이므로 c=2에서는 아직 계속 학습합니다." },
-  { label: "Eval 5", summary: ".41 → c=3 > P=2 → stop", shown: 5, note: "Counter가 3이 되어 처음으로 P=2를 넘습니다. 여기서 학습을 멈춥니다. 가장 마지막으로 평가한 checkpoint는 eval 5입니다." },
-  { label: "반환", summary: "stop=eval 5, return=eval 2", shown: 5, note: "멈춘 위치와 돌려줄 위치는 다릅니다. 점선이 가리키는 가장 낮은 loss .38의 eval 2 snapshot을 복원하고, 더 나쁜 eval 5(.41)는 반환하지 않습니다." },
-  { label: "δ=.01이면", summary: ".375 < .37 아님 → 개선 아님", shown: 0, note: "용어 설명의 예입니다. Minimum improvement δ=.01이면 새 값은 .38이 아니라 .38−.01=.37보다 낮아야 개선으로 셉니다(식 m_j<b−δ). .375는 .38보다 낮지만 .37보다 높아 이 규칙에서는 bad event로 셉니다." },
+  { label: "Eval 1", summary: "m=.42 → b=.42, c=0", shown: 1, note: "처음 관측한 값은 비교할 이전 best가 없으므로 그대로 best로 둔다(가정: 이 글은 첫 event의 초기값을 따로 정하지 않는다). 점선이 지금까지의 best b다." },
+  { label: "Eval 2", summary: ".38 < .42 → best 갱신, c=0", shown: 2, note: "Loss는 낮을수록 좋다. .38은 이전 best .42보다 δ=0 이상 낮으므로 개선이다. 점선이 .38로 내려가고, 이 시점의 snapshot을 저장하며 counter는 0이 된다." },
+  { label: "Eval 3", summary: ".39 ≥ .38 → c=1", shown: 3, note: ".39는 첫 값 .42보다는 낮지만 비교 대상은 지금까지의 best .38이다. .38보다 높으니 bad event이고, best는 그대로인 채 counter만 1이 된다." },
+  { label: "Eval 4", summary: ".40 → c=2, 2>2 아님", shown: 4, note: "또 .38보다 높아 counter가 2가 된다. P=2이고 멈추는 조건이 c>P이므로 c=2에서는 아직 계속 학습한다." },
+  { label: "Eval 5", summary: ".41 → c=3 > P=2 → stop", shown: 5, note: "Counter가 3이 되어 처음으로 P=2를 넘는다. 여기서 학습을 멈춘다. 마지막으로 평가한 checkpoint는 eval 5다." },
+  { label: "반환", summary: "stop=eval 5, return=eval 2", shown: 5, note: "멈춘 위치와 돌려줄 위치는 다르다. 점선이 가리키는 가장 낮은 loss .38의 eval 2 snapshot을 복원하고, 더 나쁜 eval 5(.41)는 반환하지 않는다." },
+  { label: "δ=.01이면", summary: ".375 < .37 아님 → 개선 아님", shown: 0, note: "용어 설명의 예다. Minimum improvement δ=.01이면 새 값은 .38이 아니라 .38−.01=.37보다 낮아야 개선으로 센다(식 m_j<b−δ). .375는 .38보다 낮아도 .37보다 높으므로 이 규칙에서는 bad event다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -40,8 +40,8 @@ export default function LossTrajectoryCounterViz() {
   return (
     <SceneShell
       eyebrow="δ=0 · P=2 · c>P에서 stop"
-      title="Loss 다섯 개를 점으로 찍고 best와 counter를 함께 따라갑니다"
-      description="세로축이 validation loss이며 아래로 갈수록 좋습니다. 점선은 지금까지의 best b, 점 아래 숫자는 bad-event counter c입니다."
+      title="Loss 다섯 개를 점으로 찍고 best와 counter를 함께 따라가기"
+      description="세로축이 validation loss이며 아래로 갈수록 좋다. 점선은 지금까지의 best b, 점 아래 숫자는 bad-event counter c다."
       ariaLabel="validation loss 다섯 개에서 best 점선과 bad counter가 바뀌다가 eval 5에서 멈추고 eval 2를 반환하는 과정"
       scenes={SCENES}
       render={(active) => {

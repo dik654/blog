@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: ObjectiveAxes.tsx — 학습 목표별 능력 프로필 */
 const SCENES = ["자기지도 계열", "캡션 정렬 계열", "분할 감독 계열", "겹쳐 보기"] as const;
 const NOTES = [
-  "이미지와 패치의 관계를 학습합니다. 텍스트 정렬은 별도 단계가 없으면 생기지 않습니다.",
-  "사진과 문장을 같은 공간에 놓습니다. 문장 질의를 받는 경로에 필요한 능력입니다.",
-  "지목한 개념의 마스크를 직접 냅니다. 검색 인코더가 아니라 전체 시스템일 수 있습니다.",
-  "서로 다른 출력 계약을 한 점수표에 놓지 않습니다. 이번 상품 검색에는 인코더 두 종류만 남습니다.",
+  "이미지와 패치의 관계를 배운다. 텍스트 정렬은 별도 단계 없이는 생기지 않는다.",
+  "사진과 문장을 같은 공간에 놓는다. 문장 질의를 받는 경로에 필요한 능력이다.",
+  "지목한 개념의 마스크를 직접 낸다. 검색 인코더가 아니라 전체 시스템일 수 있다.",
+  "출력 계약이 서로 다른 것은 점수표 하나에 놓지 않는다. 이번 상품 검색에는 인코더 두 종류만 남는다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "자기지도 인코더", detail: "이미지·패치 관계를 학습" },
@@ -37,9 +37,9 @@ export default function CapabilityViz() {
   return (
     <VizFrame documentFlow
       eyebrow="능력 프로필"
-      title="하나가 모든 축에서 높지는 않습니다"
-      description="각 계열이 학습 목표로부터 얻은 강점을 네 축으로 비교합니다."
-      note="막대 값은 각 논문이 보고한 경향을 정성적으로 요약한 것이며 측정값이 아닙니다."
+      title="모든 축에서 높은 계열은 없다"
+      description="학습 목표에서 계열마다 얻은 강점을 네 축으로 비교한다."
+      note="막대 값은 논문마다 보고한 경향을 정성적으로 요약한 것이며 측정값이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -93,7 +93,7 @@ export default function CapabilityViz() {
               ))}
             </g>
             <text x={20} y={26} fontSize={9} fill={MUTED}>
-              축이 높을수록 얼린 표현에서 그 능력이 강합니다
+              축이 높을수록 얼린 표현에서 그 능력이 강하다
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

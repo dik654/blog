@@ -9,7 +9,7 @@ export default function WhyEnsembleViz() {
   return (
     <figure data-viz="ensemble-error-ledger" className="rounded-xl border border-border/70 bg-card p-4 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Row-aligned error ledger</p>
-      <h3 className="mt-1 text-lg font-semibold">모델 이름이 아니라 같은 OOF 행에서 error 방향을 나란히 봅니다</h3>
+      <h3 className="mt-1 text-lg font-semibold">모델 이름이 아니라 같은 OOF 행의 error 방향을 나란히 본다</h3>
       <div className="mt-5 overflow-hidden rounded-lg border border-border/60">
         <div className="grid gap-2 border-b border-border/60 bg-muted/25 px-4 py-3 text-xs font-semibold text-muted-foreground sm:grid-cols-[.8fr_.65fr_.65fr_1.5fr] sm:gap-5">
           <span>OOF row</span><span>error A</span><span>error B</span><span>결합 해석</span>
@@ -20,7 +20,7 @@ export default function WhyEnsembleViz() {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">같은 방향의 큰 error가 반복되는 group·time·class slice는 앙상블보다 data·feature·label 문제를 먼저 조사합니다.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">같은 방향의 큰 error가 group·time·class slice에서 반복되면 앙상블보다 data·feature·label 문제를 먼저 뒤진다.</p>
     </figure>
   );
 }

@@ -12,10 +12,10 @@ const LABELS = [
 ] as const;
 
 const NOTES = [
-  "run img-cls-07은 label이 있는 이미지로 시작하며, 한 update가 256장을 봅니다.",
-  "해상도와 device별 batch가 바뀌므로 새 stage입니다. 누적 횟수를 바꿔 update당 256장은 유지합니다.",
-  "label이 없는 u-042의 weak view에서 신발 확률 .96이 기준 .95를 넘어 임시 label이 됩니다.",
-  "같은 u-042의 strong view가 신발 .72를 내면 −ln(.72)=.3285만큼 loss가 생깁니다.",
+  "run img-cls-07은 label이 있는 이미지로 시작하며 update 하나가 256장을 본다.",
+  "해상도와 device별 batch가 바뀌니 새 stage다. 누적 횟수를 바꿔 update당 256장은 지킨다.",
+  "label이 없는 u-042의 weak view에서 신발 확률 .96이 기준 .95를 넘어 임시 label이 된다.",
+  "같은 u-042의 strong view가 신발 .72를 내면 −ln(.72)=.3285만큼의 loss가 생긴다.",
 ] as const;
 
 function ScenePlayer({
@@ -31,8 +31,8 @@ function ScenePlayer({
   return (
     <VizFrame
       eyebrow="한 run 추적"
-      title="한 번에 한 축만 바꾸면 어떤 단계가 결과를 바꿨는지 알 수 있습니다"
-      description="재생하면 같은 학습 run이 해상도를 넘겨받고, label이 없는 이미지 하나를 임시 정답으로 골라 loss를 만드는 과정을 보여줍니다."
+      title="한 번에 한 축씩 바꿔야 어느 단계가 결과를 바꿨는지 알 수 있다"
+      description="재생하면 같은 학습 run이 해상도를 넘겨받고, label이 없는 이미지 하나를 임시 정답으로 골라 loss를 만드는 과정을 보여 준다."
       className="my-8"
     >
       <div
@@ -213,7 +213,7 @@ function CurrentState({ active }: { active: number }) {
         </strong>
       </div>
       <p className="break-keep text-[10px] leading-4 text-muted-foreground">
-        .96은 정답 보장이 아니라 loss에 넣을지 정하는 현재 모델의 자신감입니다.
+        .96은 정답 보장이 아니라, loss에 넣을지를 정하는 현재 모델의 자신감이다.
       </p>
     </div>
   );
@@ -296,8 +296,8 @@ export function StageFailureBoundaryViz() {
   return (
     <VizFrame
       eyebrow="해석 경계"
-      title="두 축을 동시에 바꾸면 좋아진 이유도 나빠진 이유도 분리할 수 없습니다"
-      description="같은 출발 checkpoint에서 해상도와 pseudo-label을 각각 따로 바꾼 가지를 먼저 비교합니다."
+      title="두 축을 한꺼번에 바꾸면 좋아진 이유도 나빠진 이유도 떼어 볼 수 없다"
+      description="같은 출발 checkpoint에서 해상도와 pseudo-label을 하나씩 따로 바꾼 가지를 먼저 비교한다."
       className="my-8"
     >
       <div
@@ -330,8 +330,7 @@ export function StageFailureBoundaryViz() {
         </section>
       </div>
       <p className="mt-4 border-l-2 border-primary pl-3 text-xs leading-5 text-muted-foreground">
-        해상도와 pseudo-label을 동시에 바꾼 한 결과만으로는 어느 변화가 결과를
-        만들었는지 알 수 없습니다.
+        해상도와 pseudo-label을 동시에 바꾼 결과 하나만으로는 어느 변화가 결과를 만들었는지 알 수 없다.
       </p>
     </VizFrame>
   );

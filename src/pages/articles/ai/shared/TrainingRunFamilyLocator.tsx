@@ -3,27 +3,27 @@ import { Link } from "react-router-dom";
 const STEPS = [
   {
     label: "입력 고정",
-    detail: "snapshot·split·sample ID와 transform을 고정합니다.",
+    detail: "snapshot·split·sample ID와 transform을 고정한다.",
     href: "/cs/ai/training-pipeline#dataset",
   },
   {
     label: "상태 갱신",
-    detail: "batch가 gradient와 optimizer update로 바뀌는 시계를 셉니다.",
+    detail: "batch가 gradient와 optimizer update로 바뀌는 시계를 센다.",
     href: "/cs/ai/training-pipeline#loop",
   },
   {
     label: "중단 복원",
-    detail: "model뿐 아니라 optimizer·RNG·sampler까지 되살립니다.",
+    detail: "model뿐 아니라 optimizer·RNG·sampler까지 되살린다.",
     href: "/cs/ai/training-pipeline#checkpoint",
   },
   {
     label: "범위 선택",
-    detail: "head·upper blocks·전체 model 중 바꿀 범위를 고릅니다.",
+    detail: "head·upper blocks·전체 model 중 바꿀 범위를 고른다.",
     href: "/cs/ai/transfer-learning-practice#freezing",
   },
   {
     label: "전이 판정",
-    detail: "target 이득과 source 회귀를 함께 보고 배포를 결정합니다.",
+    detail: "target 이득과 source 회귀를 함께 보고 배포를 결정한다.",
     href: "/cs/ai/transfer-learning-practice#domain-shift",
   },
 ] as const;
@@ -32,16 +32,16 @@ export type TrainingRunFamilyArticle = "pipeline" | "transfer";
 
 const QUESTIONS: Record<TrainingRunFamilyArticle, string> = {
   pipeline:
-    "같은 data와 code로 학습을 다시 시작했을 때, 어느 sample과 update에서 멈췄는지 되살려 같은 결과를 설명할 수 있습니까?",
+    "같은 data와 code로 학습을 다시 시작했을 때, 어느 sample과 update에서 멈췄는지 되살려 같은 결과를 설명할 수 있을까?",
   transfer:
-    "이미 학습된 model을 새 data에 옮길 때, 어느 parameter까지 바꿔야 이득은 얻고 기존 능력의 손상은 막을 수 있습니까?",
+    "이미 학습된 model을 새 data에 옮길 때, 어느 parameter까지 바꿔야 이득은 얻고 기존 능력의 손상은 막을 수 있을까?",
 };
 
 const FINDINGS: Record<TrainingRunFamilyArticle, string> = {
   pipeline:
-    "학습 run의 상태는 model weight만이 아닙니다. data 순서, optimizer와 scheduler, RNG와 sampler 위치, metric 분자·분모까지 같은 update clock에 묶여야 중단 없는 실행과 복원 실행을 비교할 수 있습니다.",
+    "학습 run의 상태는 model weight로 끝나지 않는다. data 순서, optimizer와 scheduler, RNG와 sampler 위치, metric 분자·분모까지 같은 update clock에 묶여야 중단 없는 실행과 복원 실행을 비교할 수 있다.",
   transfer:
-    "전이 학습은 pretrained weight를 불러오는 한 동작이 아니라 trainable scope를 넓혀 가는 비교 실험입니다. 같은 split과 budget에서 target 이득, seed 흔들림, 비용, source 회귀를 함께 통과한 가장 작은 범위를 선택합니다.",
+    "전이 학습은 pretrained weight를 불러오는 한 동작이 아니라 trainable scope를 넓혀 가는 비교 실험이다. 같은 split과 budget에서 target 이득, seed 흔들림, 비용, source 회귀를 함께 통과한 가장 작은 범위를 선택한다.",
 };
 
 export function TrainingRunFamilyLocator({

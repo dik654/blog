@@ -11,11 +11,11 @@ type NodeState = "skip" | "run" | "other";
 const NODES = ["embedding 계산", "검색 조회", "LLM 호출", "외부 API·함수"] as const;
 
 const SCENES = [
-  { label: "Exact-match", summary: "문자열이 완전히 같으면", note: "요청 문자열이 완전히 같을 때 저장된 응답을 돌려줍니다. Exact-match를 먼저 보므로 hit이면 embedding도 만들지 않고, 실제 실행 단계가 통째로 빠져 그 요청에 딸린 검색·LLM 호출·도구 실행도 건너뜁니다.", stores: "요청과 응답", states: ["skip", "skip", "skip", "skip"] },
-  { label: "Semantic", summary: "문자열이 달라도 뜻이 비슷하면", note: "비교하려면 요청의 embedding이 필요합니다. 유사도가 기준선 이상이면 실제 실행 단계가 통째로 빠져 그 요청에 딸린 검색·LLM 호출·도구 실행을 건너뜁니다. Exact-match와 같은 층이지만 판정 기준이 다릅니다.", stores: "요청의 embedding과 응답", states: ["run", "skip", "skip", "skip"] },
-  { label: "Retrieval", summary: "같은 조회의 문서 목록", note: "vector DB나 검색 엔진이 돌려준 문서 목록을 저장합니다. LLM 호출 이전 단계만 건너뛰며, LLM 호출 자체를 대신하지는 않습니다.", stores: "조회 결과 문서 목록", states: ["other", "skip", "run", "other"] },
-  { label: "Embedding", summary: "같은 텍스트의 vector", note: "텍스트를 embedding vector로 바꾼 결과를 저장합니다. 이것도 LLM 호출 이전 단계이며 그 계산만 건너뜁니다.", stores: "텍스트의 embedding vector", states: ["skip", "other", "other", "other"] },
-  { label: "Tool result", summary: "같은 인자의 호출 결과", note: "외부 API·함수 호출 결과를 저장합니다. 같은 좌표로 날씨를 다시 물으면 API를 부르지 않습니다. 부수 효과가 있는지 함께 확인해야 하는 유일한 종류입니다.", stores: "API·함수 호출 결과", states: ["other", "other", "other", "skip"] },
+  { label: "Exact-match", summary: "문자열이 완전히 같으면", note: "요청 문자열이 완전히 같으면 저장한 응답을 돌려준다. Exact-match를 먼저 보므로 hit이면 embedding도 만들지 않고, 실제 실행 단계가 통째로 빠져 그 요청에 딸린 검색·LLM 호출·도구 실행까지 건너뛴다.", stores: "요청과 응답", states: ["skip", "skip", "skip", "skip"] },
+  { label: "Semantic", summary: "문자열이 달라도 뜻이 비슷하면", note: "비교하려면 요청의 embedding이 필요하다. 유사도가 기준선 이상이면 실제 실행 단계가 통째로 빠져 딸린 검색·LLM 호출·도구 실행을 건너뛴다. Exact-match와 같은 층이지만 판정 기준이 다르다.", stores: "요청의 embedding과 응답", states: ["run", "skip", "skip", "skip"] },
+  { label: "Retrieval", summary: "같은 조회의 문서 목록", note: "vector DB나 검색 엔진이 돌려준 문서 목록을 저장한다. LLM 호출보다 앞 단계만 건너뛸 뿐 LLM 호출 자체를 대신하지는 않는다.", stores: "조회 결과 문서 목록", states: ["other", "skip", "run", "other"] },
+  { label: "Embedding", summary: "같은 텍스트의 vector", note: "텍스트를 embedding vector로 바꾼 결과를 저장한다. 역시 LLM 호출보다 앞 단계이며 그 계산만 건너뛴다.", stores: "텍스트의 embedding vector", states: ["skip", "other", "other", "other"] },
+  { label: "Tool result", summary: "같은 인자의 호출 결과", note: "외부 API·함수 호출 결과를 저장한다. 같은 좌표의 날씨를 다시 물으면 API를 부르지 않는다. 부수 효과가 있는지까지 확인해야 하는 유일한 종류다.", stores: "API·함수 호출 결과", states: ["other", "other", "other", "skip"] },
 ] as const satisfies readonly { label: string; summary: string; note: string; stores: string; states: readonly NodeState[] }[];
 
 const STATE_TEXT: Record<NodeState, string> = { skip: "건너뜀", run: "실행", other: "별개" };
@@ -59,8 +59,8 @@ export default function CacheSkipMapViz() {
   return (
     <SceneShell
       eyebrow="다섯 종류의 자리"
-      title="다섯 cache는 서로 다른 작업을 건너뜁니다"
-      description="LLM 애플리케이션에서 cache가 대신할 수 있는 작업을 칸으로 놓았습니다. ‘별개’는 이 cache의 hit이 그 작업의 실행 여부를 정하지 않는다는 표시입니다."
+      title="다섯 cache는 서로 다른 작업을 건너뛴다"
+      description="LLM 애플리케이션에서 cache가 대신할 수 있는 작업을 칸으로 놓았다. ‘별개’는 이 cache가 hit해도 그 작업을 실행할지가 정해지지 않는다는 표시다."
       ariaLabel="다섯 cache 종류별로 저장 대상과 건너뛰는 작업을 표시한 지도"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active} scenes={SCENES.map((scene) => <MapPanel key={scene.label} states={scene.states} stores={scene.stores} />)} />}

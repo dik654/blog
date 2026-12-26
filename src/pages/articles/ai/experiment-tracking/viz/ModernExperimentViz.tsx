@@ -158,16 +158,16 @@ export function ProvenanceDagViz() {
     "Report에서 input까지 역추적",
   ] as const;
   const notes = [
-    "Code·data·split·resolved config·environment·command digest가 같은 실행 조건을 식별합니다.",
-    "Seed·retry·worker는 같은 spec 아래의 서로 다른 attempt입니다. 실패 attempt도 덮어쓰지 않습니다.",
-    "Checkpoint·prediction·report는 URI뿐 아니라 digest·schema·size·producer를 가집니다.",
-    "결과 숫자에서 producer attempt, spec, 모든 immutable inputs까지 거슬러 갈 수 있어야 provenance가 닫힙니다.",
+    "Code·data·split·resolved config·environment·command digest가 같은 실행 조건을 식별한다.",
+    "Seed·retry·worker는 같은 spec 아래의 서로 다른 attempt다. 실패한 attempt도 덮어쓰지 않는다.",
+    "Checkpoint·prediction·report에는 URI만이 아니라 digest·schema·size·producer가 딸린다.",
+    "결과 숫자에서 producer attempt, spec, 모든 immutable inputs까지 거슬러 갈 수 있어야 provenance가 닫힌다.",
   ] as const;
   return (
     <Scene
       id="provenance-dag-viz"
       title="Input에서 report까지 이어지는 provenance DAG"
-      description="같은 실험 조건과 실제 실행을 분리해 artifact edge를 연결합니다."
+      description="같은 실험 조건과 실제 실행을 갈라 artifact edge를 잇는다."
       labels={labels}
       notes={notes}
     >
@@ -273,16 +273,16 @@ export function ProgressCoordinateViz() {
     "Validation fixture와 hardware까지 비교",
   ] as const;
   const notes = [
-    "log 호출 횟수는 optimizer update·sample·token 중 어느 것도 자동으로 뜻하지 않습니다.",
-    "Metric observation마다 update, processed units, wall time를 함께 저장합니다.",
-    "Batch가 다른 두 run은 같은 update가 아니라 같은 processed-token 위치에서 비교할 수 있습니다.",
-    "같은 x축이어도 evaluation artifact·reducer·hardware가 다르면 quality나 speed 차이를 바로 해석할 수 없습니다.",
+    "log 호출 횟수가 optimizer update·sample·token 가운데 무엇을 뜻하는지는 저절로 정해지지 않는다.",
+    "Metric observation마다 update, processed units, wall time를 함께 저장한다.",
+    "Batch가 다른 두 run은 같은 update가 아니라 같은 processed-token 위치에서 비교할 수 있다.",
+    "x축이 같아도 evaluation artifact·reducer·hardware가 다르면 quality나 speed의 차이를 곧바로 해석할 수 없다.",
   ] as const;
   return (
     <Scene
       id="progress-coordinate-viz"
       title="두 learning curve를 같은 자원 좌표에 놓기"
-      description="불분명한 step을 update·token·time tuple로 교체합니다."
+      description="불분명한 step을 update·token·time tuple로 바꾼다."
       labels={labels}
       notes={notes}
     >
@@ -386,16 +386,16 @@ export function RegistryParityViz() {
     "Registry와 endpoint parity 확인",
   ] as const;
   const notes = [
-    "Run row와 큰 artifact는 다른 stores에 둘 수 있지만 backup·retention·access lifecycle은 함께 복구되어야 합니다.",
-    "필수 object의 존재·read access·digest·schema 중 하나라도 실패하면 replayable run이 아닙니다.",
-    "candidate 같은 alias는 움직입니다. 승인 시점에 resolve한 version·digest·승인자를 receipt에 고정합니다.",
-    "Registry가 가리키는 model과 실제 endpoint가 읽은 artifact·container·serving config가 모두 같아야 합니다.",
+    "Run row와 큰 artifact는 다른 store에 둘 수 있지만 backup·retention·access lifecycle은 함께 복구돼야 한다.",
+    "필수 object의 존재·read access·digest·schema 가운데 하나라도 실패하면 replayable run이 아니다.",
+    "candidate 같은 alias는 움직인다. 그래서 승인 시점에 resolve한 version·digest·승인자를 receipt에 고정한다.",
+    "Registry가 가리키는 model과 실제 endpoint가 읽은 artifact·container·serving config가 모두 같아야 한다.",
   ] as const;
   return (
     <Scene
       id="registry-parity-viz"
       title="Run metadata에서 production endpoint까지"
-      description="두 stores와 mutable alias 사이의 끊어질 수 있는 경계를 봅니다."
+      description="두 store와 mutable alias 사이에서 끊어질 수 있는 경계를 본다."
       labels={labels}
       notes={notes}
     >
@@ -513,16 +513,16 @@ export function ReproductionTestViz() {
     "첫 divergence와 acceptance 판정",
   ] as const;
   const notes = [
-    "Bitwise·numeric·statistical·behavioral equality는 서로 다른 claim입니다. 목적에 맞는 수준을 먼저 고릅니다.",
-    "Run·rank·worker·epoch coordinates를 root seed와 섞어 독립적이고 다시 만들 수 있는 streams를 만듭니다.",
-    "개발 machine의 cache와 숨은 state 없이 immutable inputs·image·command만으로 실행합니다.",
-    "입력부터 artifact·metric·slice까지 순서대로 비교해 최초 divergence와 허용 수준을 report합니다.",
+    "Bitwise·numeric·statistical·behavioral equality는 서로 다른 claim이다. 목적에 맞는 수준부터 고른다.",
+    "Run·rank·worker·epoch coordinates를 root seed와 섞어, 독립적이면서 다시 만들 수 있는 stream을 만든다.",
+    "개발 machine의 cache나 숨은 state 없이 immutable inputs·image·command만으로 실행한다.",
+    "입력부터 artifact·metric·slice까지 차례로 비교해 처음 갈라진 지점과 허용 수준을 report한다.",
   ] as const;
   return (
     <Scene
       id="reproduction-test-viz"
       title="Seed 고정에서 clean-room acceptance까지"
-      description="재현을 하나의 버튼이 아니라 단계별 검증 ladder로 봅니다."
+      description="재현을 버튼 하나가 아니라 여러 칸의 검증 사다리로 본다."
       labels={labels}
       notes={notes}
     >

@@ -24,10 +24,10 @@ const RECORDS: readonly {
 ];
 
 const SCENES = [
-  { label: "두 개의 시계", summary: "발생 ● · 도착 ■", focus: [] as number[], note: "Record마다 시각이 두 개 있습니다. ●는 현실에서 일이 일어난 event time, ■는 feature pipeline이 그 record를 읽을 수 있게 된 available time입니다. 세로선이 8월 1일 09:00 cutoff입니다." },
-  { label: "둘 다 cutoff 앞", summary: "거래 12건 · 신용등급 B → 사용", focus: [0, 1], note: "Cutoff 전 거래 12건과 7월 24일에 도착한 신용등급 B는 cutoff 시점에 이미 system에 있었습니다. 그래서 row에 tx_count_30d=12와 credit_grade=B가 남습니다." },
-  { label: "발생은 앞, 도착은 뒤", summary: "지연 도착 → 제외", focus: [2], note: "Event는 cutoff 전에 일어났어도 system 도착이 cutoff 뒤라면 09:00에는 아무도 그 값을 읽을 수 없었습니다. 첫 질문의 답이 '아니요'인 이유입니다. 이 record는 설명을 위한 가정입니다." },
-  { label: "둘 다 cutoff 뒤", summary: "8/1 14:20 연체 처리 → 제외", focus: [3], note: "같은 날 14:20의 연체 처리 결과는 일어난 시각부터 cutoff 뒤입니다. 09:00 prediction row에 넣으면 dataset이 미래를 본 것이 됩니다." },
+  { label: "두 개의 시계", summary: "발생 ● · 도착 ■", focus: [] as number[], note: "Record마다 시각이 두 개 있다. ●는 현실에서 일이 일어난 event time, ■는 feature pipeline이 그 record를 읽을 수 있게 된 available time이다. 세로선이 8월 1일 09:00 cutoff다." },
+  { label: "둘 다 cutoff 앞", summary: "거래 12건 · 신용등급 B → 사용", focus: [0, 1], note: "Cutoff 전 거래 12건과 7월 24일에 도착한 신용등급 B는 cutoff 시점에 이미 system에 있었다. 그래서 row에 tx_count_30d=12와 credit_grade=B가 남는다." },
+  { label: "발생은 앞, 도착은 뒤", summary: "지연 도착 → 제외", focus: [2], note: "Event가 cutoff 전에 일어났어도 system 도착이 cutoff 뒤라면 09:00에는 누구도 그 값을 읽을 수 없었다. 첫 질문의 답이 '아니요'인 까닭이다. 이 record는 설명하려고 둔 가정이다." },
+  { label: "둘 다 cutoff 뒤", summary: "8/1 14:20 연체 처리 → 제외", focus: [3], note: "같은 날 14:20의 연체 처리 결과는 일어난 시각부터 cutoff 뒤다. 09:00 prediction row에 넣으면 dataset이 미래를 본 것이 된다." },
 ] as const;
 
 function Track({ event, arrive, use, dim, neutral }: { event: Mark | null; arrive: Mark | null; use: boolean; dim: boolean; neutral: boolean }) {
@@ -47,8 +47,8 @@ export default function TwoClockCutoffViz() {
   return (
     <SceneShell
       eyebrow="Event time과 available time"
-      title="Cutoff 앞에 일어났고, cutoff 앞에 도착한 record만 씁니다"
-      description="한 줄이 record 하나입니다. 세로 파란 선이 8월 1일 09:00 cutoff이고, 가로축은 순서만 나타내며 간격은 비례하지 않습니다."
+      title="Cutoff 앞에 일어나고 앞에 도착한 record만 쓴다"
+      description="한 줄이 record 하나다. 세로 파란 선이 8월 1일 09:00 cutoff이고, 가로축은 순서만 나타내며 간격은 비례하지 않는다."
       ariaLabel="네 record의 발생 시각과 도착 시각을 cutoff와 비교"
       scenes={SCENES}
       render={(active) => {

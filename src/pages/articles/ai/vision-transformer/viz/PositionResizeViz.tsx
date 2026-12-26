@@ -17,24 +17,24 @@ const NEW_C = "#059669";
 
 const SCENES = [
   {
-    label: "길이가 맞지 않습니다",
+    label: "길이가 맞지 않는다",
     summary: "197 ≠ 577",
-    note: "Checkpoint는 224÷16 = 14, 14×14 = 196에 [CLS]를 더한 197개 position을 갖습니다. 384px 입력은 384÷16 = 24, 24×24 = 576에 [CLS]까지 577개라 그대로 더할 수 없습니다.",
+    note: "Checkpoint는 224÷16 = 14, 14×14 = 196에 [CLS]를 더한 position 197개를 갖는다. 384px 입력은 384÷16 = 24, 24×24 = 576에 [CLS]까지 577개라 그대로 더할 수 없다.",
   },
   {
-    label: "[CLS]를 떼고 격자로 되돌립니다",
+    label: "[CLS]를 떼고 격자로 되돌린다",
     summary: "197 = 1 + 14×14",
-    note: "[CLS] position은 image의 어느 칸에도 속하지 않아 따로 떼어 둡니다. 남은 196개를 14×14 격자로 다시 세우면 칸마다 D차원 position vector가 하나씩 있습니다.",
+    note: "[CLS] position은 image의 어느 칸에도 속하지 않아 따로 떼어 둔다. 남은 196개를 14×14 격자로 다시 세우면 칸마다 D차원 position vector가 하나씩 놓인다.",
   },
   {
-    label: "격자를 24×24로 보간합니다",
+    label: "격자를 24×24로 보간한다",
     summary: "14×14 → 24×24",
-    note: "같은 image 범위에 24×24 칸을 놓고(가정: 두 격자를 같은 범위에 맞춤) 새 칸 값을 주변 기존 값으로 계산합니다. 보간법 선택은 실무 글의 몫이고, 보간은 기존 위치 신호를 옮길 뿐 새 위치 관계를 학습하지 않습니다.",
+    note: "같은 image 범위에 24×24 칸을 놓고(가정: 두 격자를 같은 범위에 맞춤) 새 칸의 값을 주변의 기존 값으로 계산한다. 보간법 선택은 실무 글의 몫이며, 보간은 기존 위치 신호를 옮길 뿐 새 위치 관계를 배우지 않는다.",
   },
   {
-    label: "다시 붙입니다",
+    label: "다시 붙인다",
     summary: "1 + 576 = 577",
-    note: "떼어 둔 [CLS] position을 맨 앞에 다시 붙이면 577개가 되어 384px 입력의 token 수와 맞습니다.",
+    note: "떼어 둔 [CLS] position을 맨 앞에 다시 붙이면 577개가 되어 384px 입력의 token 수와 맞는다.",
   },
 ] as const;
 
@@ -142,7 +142,7 @@ export default function PositionResizeViz() {
     <SceneShell
       eyebrow="Position grid 옮기기"
       title="224px용 position 197개를 384px 입력에 맞추는 순서"
-      description="격자 한 칸이 16×16 patch 한 자리이고, 칸마다 그 자리의 position vector가 있습니다."
+      description="격자 한 칸이 16×16 patch 한 자리이고, 칸마다 그 자리의 position vector가 있다."
       ariaLabel="Class token을 떼고 14×14 position grid를 24×24로 보간한 뒤 다시 붙이는 과정"
       scenes={SCENES}
       render={(active) => (

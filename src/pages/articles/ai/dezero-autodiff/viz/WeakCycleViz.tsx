@@ -1,8 +1,8 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #memory — "모든 연결을 강한 참조로 두면 Variable과 Function이 서로를 붙잡아 참조 카운트가 0이 되지 않습니다.
- * 입력은 강한 참조로 보관하되 출력은 Weak으로 두면, 사용자가 출력 Variable을 버렸을 때 계산 그래프도 함께 해제될 수 있습니다."
+ * 본문 대응: #memory — "모든 연결을 강한 참조로 두면 Variable과 Function이 서로를 붙잡아 참조 카운트가 0이 되지 않는다.
+ * 입력은 강한 참조로 보관하되 출력은 Weak으로 두면, 사용자가 출력 Variable을 버릴 때 계산 그래프도 함께 해제될 수 있다."
  * 그림: x → f → y 한 칸. y.creator→f(강), f.inputs→x(강), f.outputs→y(강 또는 Weak), 사용자 변수→y(강).
  * y의 strong 수: 모두 강 = 사용자 1 + f.outputs 1 = 2 → drop 후 1. Weak = 1 → drop 후 0.
  */
@@ -17,7 +17,7 @@ const SCENES = [
     alive: { x: true, f: true, y: true },
     yCount: 2,
     fCount: 1,
-    note: "y는 creator로 f를 붙잡고, f는 outputs로 y를 붙잡습니다. 사용자 변수까지 합해 y를 잡는 강한 참조는 둘입니다.",
+    note: "y는 creator로 f를 붙잡고, f는 outputs로 y를 붙잡는다. 사용자 변수까지 치면 y를 잡는 강한 참조는 둘이다.",
   },
   {
     label: "모두 강한 참조 · 사용자가 y를 버림",
@@ -27,7 +27,7 @@ const SCENES = [
     alive: { x: true, f: true, y: true },
     yCount: 1,
     fCount: 1,
-    note: "사용자가 y를 버려도 f가 y를, y가 f를 서로 붙잡고 있어 어느 쪽 참조 카운트도 0이 되지 않습니다. 아무도 쓰지 않는 그래프가 메모리에 남습니다.",
+    note: "사용자가 y를 버려도 f가 y를, y가 f를 붙잡고 있어 어느 쪽 참조 카운트도 0이 되지 않는다. 아무도 쓰지 않는 그래프가 메모리에 남는 셈이다.",
   },
   {
     label: "outputs를 Weak으로",
@@ -37,7 +37,7 @@ const SCENES = [
     alive: { x: true, f: true, y: true },
     yCount: 1,
     fCount: 1,
-    note: "f는 y를 Weak으로만 가리킵니다. Weak은 카운트에 들어가지 않으므로 y를 살려 두는 강한 참조는 사용자 변수 하나입니다. 입력 x는 backward에 필요하므로 여전히 강하게 잡습니다.",
+    note: "f는 y를 Weak으로만 가리킨다. Weak은 카운트에 들어가지 않으니 y를 살려 두는 강한 참조는 사용자 변수 하나뿐이다. 입력 x는 backward에 필요해 여전히 강하게 잡는다.",
   },
   {
     label: "Weak · 사용자가 y를 버림",
@@ -47,7 +47,7 @@ const SCENES = [
     alive: { x: true, f: false, y: false },
     yCount: 0,
     fCount: 0,
-    note: "y의 strong 수가 0이 되어 y가 해제되고, y가 들고 있던 creator 참조가 사라져 f의 수도 0이 됩니다. f가 해제되면서 x를 잡던 강한 참조도 놓습니다. 테스트에서 확인할 값이 바로 이 0입니다.",
+    note: "y의 strong 수가 0이 되면 y가 해제되고, y가 들고 있던 creator 참조가 사라져 f의 수도 0이 된다. f가 해제되면서 x를 잡던 강한 참조도 놓는다. 테스트에서 확인할 값이 바로 이 0이다.",
   },
 ] as const;
 
@@ -76,8 +76,8 @@ export default function WeakCycleViz() {
   return (
     <SceneShell
       eyebrow="Rc · Weak"
-      title="출력 쪽 연결을 Weak으로 끊어야 버린 그래프가 해제됩니다"
-      description="Rc는 강한 참조 수(strong count)를 세어 0이 되면 값을 해제하고, Weak은 가리키기만 할 뿐 그 수에 들어가지 않습니다. 실선은 강한 참조, 파란 점선은 Weak입니다."
+      title="출력 쪽을 Weak으로 끊어야 버린 그래프가 풀린다"
+      description="Rc는 강한 참조 수(strong count)를 세다가 0이 되면 값을 해제하고, Weak은 가리키기만 할 뿐 그 수에 들어가지 않는다. 실선은 강한 참조, 파란 점선은 Weak이다."
       ariaLabel="Variable과 Function 사이 강한 참조 순환과 Weak 출력 참조 비교"
       scenes={SCENES}
       render={(active) => {

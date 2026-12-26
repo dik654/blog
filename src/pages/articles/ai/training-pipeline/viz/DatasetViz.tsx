@@ -11,7 +11,7 @@ export default function DatasetViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">Input lineage</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">Sample ID가 batch tensor가 될 때마다 책임지는 모듈이 바뀝니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">Sample ID가 batch tensor가 될 때마다 바뀌는 담당 모듈</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <ol className="border-y border-border">

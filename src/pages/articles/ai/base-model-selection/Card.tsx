@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { BASE_CARD_SHORT, BASE_TEMPLATE_SHORT, BASE_FINAL_SHORT, BASE_CHECK_SHORT } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,12 +25,13 @@ export default function Card() {
     <>
       <section id="model-card" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 모델 카드는 위쪽 메타데이터부터 읽는다</h2>
+        <ShortExplainer spec={BASE_CARD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            모델 카드는 저장소의 README.md이고, 맨 위의 YAML 부분이 license, base_model, datasets, language 같은 필드를 담고 있어서 허브가 필터와 화면을 그리는 데 씁니다. 본문 설명보다 이 필드가 먼저인 이유는 필드는 기계가 읽는 값이라 쓴 사람이 대충 적기 어렵고, 3절의 조회 코드가 읽은 것도 이 값이기 때문입니다.
+            모델 카드는 저장소의 README.md이며, 맨 위의 YAML 부분이 license, base_model, datasets, language 같은 필드를 담고 있어 허브가 필터와 화면을 그리는 데 쓴다. 이 필드를 본문 설명보다 먼저 보는 까닭은 기계가 읽는 값이라 쓴 사람이 대충 적기 어렵고, 3절의 조회 코드가 읽은 것도 이 값이기 때문이다.
           </p>
           <p className="leading-7">
-            그다음으로 볼 곳은 이 모델이 누구의 미세조정판이냐입니다. Gemma 4 12B 지시판의 메타데이터는 base_model이 사전학습판인 google/gemma-4-12B이고, 허브 문서에 따르면 이 관계는 finetune, adapter, quantized, merge 중 하나로 표시됩니다. 내 어댑터를 어느 쪽에 얹을지 정하는 근거가 여기서 나옵니다.
+            그다음 볼 곳은 이 모델이 누구의 미세조정판인가다. Gemma 4 12B 지시판의 메타데이터는 base_model이 사전학습판인 google/gemma-4-12B이고, 허브 문서에 따르면 이 관계는 finetune, adapter, quantized, merge 중 하나로 표시된다. 내 어댑터를 어느 쪽에 얹을지 정하는 근거가 여기서 나온다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -52,16 +55,17 @@ export default function Card() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            카드에서 못 찾는 것도 기록해 둡니다. 학습 자료의 기준 시점이나 한국어 비율이 적혀 있지 않으면 적히지 않았다고 쓰고, 6절의 직접 측정으로 메웁니다. 카드에 벤치마크 표가 있어도 모델 제작자가 고른 항목이라는 점은 변하지 않습니다.
+            카드에서 못 찾는 것도 기록해 둔다. 학습 자료의 기준 시점이나 한국어 비율이 없으면 적히지 않았다고 쓰고, 6절의 직접 측정으로 메운다. 카드에 벤치마크 표가 있어도 모델 제작자가 고른 항목이라는 점은 변하지 않는다.
           </p>
         </div>
       </section>
 
       <section id="template" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 템플릿은 대화 하나를 문자열로 찍어 5분 안에 확인한다</h2>
+        <ShortExplainer spec={BASE_TEMPLATE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            채팅 모델도 결국 토큰 열을 이어 쓰는 언어 모델이라, 사용자와 어시스턴트의 차례를 구분하는 제어 토큰이 모델마다 다르고 같은 사전학습판에서 나온 모델들끼리도 다릅니다. 변환 문서는 틀린 제어 토큰을 쓰면 성능이 크게 떨어진다고 경고합니다. 그래서 학습 자료를 만들기 전에 후보의 템플릿이 만드는 문자열을 한 번은 눈으로 봐 둡니다.
+            채팅 모델도 결국 토큰 열을 이어 쓰는 언어 모델이라, 사용자와 어시스턴트의 차례를 구분하는 제어 토큰이 모델마다 다르고 같은 사전학습판에서 나온 모델끼리도 다르다. 변환 문서는 틀린 제어 토큰을 쓰면 성능이 크게 떨어진다고 경고한다. 그래서 학습 자료를 만들기 전에 후보의 템플릿이 만드는 문자열을 한 번은 눈으로 봐 둔다.
           </p>
         </div>
         <pre className={PRE}>
@@ -75,7 +79,7 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </pre>
         <div className={PROSE}>
           <p className="leading-7">
-            호출 형태는 위 문서의 예를 따랐고 이 서버에서는 실행하지 않았습니다. 같은 문서가 보여 주는 출력의 모양은 아래와 같고(문서에 실린 Zephyr 모델의 예이며 후보 모델의 출력이 아닙니다), 화면에 보이는 것은 역할 표지와 줄바꿈과 문장 끝 토큰입니다.
+            호출 형태는 위 문서의 예를 따랐고 이 서버에서는 실행하지 않았다. 같은 문서가 보여 주는 출력의 모양은 아래와 같은데(문서에 실린 Zephyr 모델의 예이며 후보 모델의 출력이 아니다), 화면에 보이는 것은 역할 표지와 줄바꿈과 문장 끝 토큰이다.
           </p>
         </div>
         <pre className={PRE}>
@@ -84,19 +88,20 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </pre>
         <div className={PROSE}>
           <p className="leading-7">
-            이 한 줄을 보면서 대화의 시작과 끝에 붙는 특수 토큰이 무엇인지, 어시스턴트 차례가 어떤 표지로 열리는지, 어시스턴트 답이 끝나는 토큰이 무엇인지, 패딩 토큰이 정의돼 있는지를 적어 둡니다. 패딩 토큰이 없으면 학습 도구가 임의의 토큰으로 정하기도 하니 미리 알아 두어야 합니다.
+            이 한 줄을 보면서 대화의 시작과 끝에 붙는 특수 토큰, 어시스턴트 차례를 여는 표지, 어시스턴트 답이 끝나는 토큰, 패딩 토큰이 정의돼 있는지를 적어 둔다. 패딩 토큰이 없으면 학습 도구가 임의의 토큰으로 정하기도 하니 미리 알아 두어야 한다.
           </p>
           <p className="leading-7">
-            문서가 따로 짚는 함정도 둘 있는데, 하나는 템플릿이 이미 시작·종료 토큰을 넣었는데 문자열을 다시 토큰으로 바꿀 때 특수 토큰을 한 번 더 붙여 중복되는 경우로 성능이 떨어질 수 있고, 다른 하나는 학습용 데이터를 만들면서 add_generation_prompt를 켜 두는 경우입니다. 추론할 때 응답을 열어 주는 표지를 학습 자료에 넣을 이유가 없으니 이 값은 끈 상태여야 합니다. 이 문제가 학습 파일에서 어떻게 드러나는지는 <Link to="/cs/ai/chat-format-and-loss-masking">자료 ④</Link>가 이어 받습니다.
+            문서가 따로 짚는 함정도 둘 있다. 하나는 템플릿이 이미 시작·종료 토큰을 넣었는데 문자열을 다시 토큰으로 바꿀 때 특수 토큰을 한 번 더 붙여 중복되는 경우로, 성능이 떨어질 수 있다. 다른 하나는 학습용 데이터를 만들면서 add_generation_prompt를 켜 두는 경우다. 추론할 때 응답을 열어 주는 표지를 학습 자료에 넣을 이유가 없으니 이 값은 끈 상태여야 한다. 이 문제가 학습 파일에서 어떻게 드러나는지는 <Link to="/cs/ai/chat-format-and-loss-masking">자료 ④</Link>가 이어받는다.
           </p>
         </div>
       </section>
 
       <section id="final-compare" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 남은 둘은 내 평가셋으로, 차이가 오차보다 큰지 보고 고른다</h2>
+        <ShortExplainer spec={BASE_FINAL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            이제 남은 후보 둘에게 같은 프롬프트와 같은 생성 설정으로 평가셋 100문항을 풀게 합니다. 결과는 그대로 기준선 파일이 되므로 모델 이름뿐 아니라 저장소 판(커밋 해시)과 프롬프트 판과 날짜까지 적어 둡니다. 판이 바뀌면 점수도 바뀔 수 있어서입니다.
+            이제 남은 후보 둘에게 같은 프롬프트와 같은 생성 설정으로 평가셋 100문항을 풀게 한다. 결과는 그대로 기준선 파일이 되므로 모델 이름뿐 아니라 저장소 판(커밋 해시)과 프롬프트 판과 날짜까지 적어 둔다. 판이 바뀌면 점수도 바뀔 수 있기 때문이다.
           </p>
         </div>
         <pre className={PRE}>
@@ -105,34 +110,35 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </pre>
         <div className={PROSE}>
           <p className="leading-7">
-            그런데 두 후보가 54점과 57점이면 57점을 고르면 될까요? 문항이 100개뿐이면 아닐 수 있습니다. 아래 계산이 그 이유입니다.
+            그런데 두 후보가 54점과 57점이면 57점을 고르면 될까? 문항이 100개뿐이면 아닐 수 있고, 아래 계산이 그 이유다.
           </p>
         </div>
         <CalculationWalkthrough
           title="계산 장부 · 100문항에서 3점 차이는 믿을 만한가"
-          question="정답률 54%인 모델을 100문항으로 잰 점수는 얼마나 흔들리나요?"
-          scope="설명용 가정입니다. 문항이 서로 독립이고 정답률이 0.54라고 두는 이항분포의 표준오차이며, 같은 문항을 두 모델이 푸는 쌍 비교는 오차가 더 작을 수 있습니다."
+          question="정답률 54%인 모델을 100문항으로 잰 점수는 얼마나 흔들리는가?"
+          scope="설명용 가정이다. 문항이 서로 독립이고 정답률이 0.54라고 두는 이항분포의 표준오차이며, 같은 문항을 두 모델이 푸는 쌍 비교는 오차가 더 작을 수 있다."
           steps={[
-            { label: "분산의 재료", expression: "0.54 × 0.46", result: "0.2484", reason: "맞힐 확률과 틀릴 확률의 곱입니다." },
-            { label: "문항 수로 나눔", expression: "0.2484 ÷ 100", result: "0.002484", reason: "문항이 많을수록 평균이 덜 흔들립니다." },
-            { label: "제곱근", expression: "√0.002484", result: "약 0.05", reason: "표준오차가 약 5점이라는 뜻입니다." },
-            { label: "두 후보의 점수 차", expression: "57 − 54", result: "3점", reason: "표준오차 5점보다 작은 차이입니다." },
+            { label: "분산의 재료", expression: "0.54 × 0.46", result: "0.2484", reason: "맞힐 확률과 틀릴 확률의 곱이다." },
+            { label: "문항 수로 나눔", expression: "0.2484 ÷ 100", result: "0.002484", reason: "문항이 많을수록 평균이 덜 흔들린다." },
+            { label: "제곱근", expression: "√0.002484", result: "약 0.05", reason: "표준오차가 약 5점이라는 뜻이다." },
+            { label: "두 후보의 점수 차", expression: "57 − 54", result: "3점", reason: "표준오차 5점보다 작은 차이다." },
           ]}
-          conclusion="3점은 오차 안이라 어느 쪽이 낫다고 말할 수 없습니다. 이럴 때는 문항을 늘리거나, 템플릿과 한국어와 비용처럼 점수 밖의 조건으로 정하고, 정한 이유를 model.txt에 적습니다."
-          caveats={["표준오차 5점은 가정한 정답률에서 나온 값이고, 실제 비교에서는 같은 문항에 대한 쌍 비교로 따로 검정해야 합니다."]}
+          conclusion="3점은 오차 안이라 어느 쪽이 낫다고 말할 수 없다. 이럴 때는 문항을 늘리거나, 템플릿과 한국어와 비용처럼 점수 밖의 조건으로 정하고, 정한 이유를 model.txt에 적는다."
+          caveats={["표준오차 5점은 가정한 정답률에서 나온 값이며, 실제 비교에서는 같은 문항에 대한 쌍 비교로 따로 검정해야 한다."]}
         />
         <div className={PROSE}>
           <p className="leading-7">
-            공개 순위표 점수가 도움이 되는 자리는 후보를 처음 추릴 때뿐입니다. 순위표 문제가 학습 자료에 섞였을 수도 있고, 내 일의 문제와 모양이 다를 수도 있으니까요. 평가셋을 만드는 법과 학습 뒤의 합격 판정은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>가 이어 받습니다.
+            공개 순위표 점수가 도움이 되는 자리는 후보를 처음 추릴 때뿐이다. 순위표 문제가 학습 자료에 섞였을 수 있고, 내 일의 문제와 모양이 다를 수도 있다. 평가셋을 만드는 법과 학습 뒤의 합격 판정은 <Link to="/cs/ai/finetune-evaluation-and-acceptance">맞춘 모델을 합격시키기</Link>가 이어받는다.
           </p>
         </div>
       </section>
 
-      <section id="sources" data-teach-level="7" className="scroll-mt-20">
+      <section id="sources-check" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">10. 직접 열어 확인한 것과 못 한 것(2026-12-25)</h2>
+        <ShortExplainer spec={BASE_CHECK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            모델 이름, 라이선스 조항, 매개변수 개수, 토큰 수는 아래 자료를 2026-12-25에 열어 확인하거나 직접 계산한 값입니다. 후보 여섯과 그 탈락 이유, 24GB 카드와 여유 8GB, 평가 100문항과 54·57점은 설명을 위해 구성한 가정입니다.
+            모델 이름, 라이선스 조항, 매개변수 개수, 토큰 수는 아래 자료를 2026-12-25에 열어 확인하거나 직접 계산한 값이다. 후보 여섯과 그 탈락 이유, 24GB 카드와 여유 8GB, 평가 100문항과 54·57점은 설명을 위해 구성한 가정이다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -145,35 +151,35 @@ print(repr(tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=F
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            열지 못했거나 열지 않은 것은 Qwen의 큰 모델용 커뮤니티 라이선스, Mistral의 큰 모델용 라이선스, Gemma 3 이하의 자체 약관, Meta의 새 계열 라이선스, 그리고 API 서비스 약관의 출력 학습 조항이고, 이들의 조건은 쓰지 않았습니다. 읽은 라이선스 조항도 일부는 요약을 거쳤으니 전문 대조가 필요하고, 이 서버에는 학습 환경이 없어 템플릿 코드는 실행하지 않았습니다.
+            열지 못했거나 열지 않은 것은 Qwen의 큰 모델용 커뮤니티 라이선스, Mistral의 큰 모델용 라이선스, Gemma 3 이하의 자체 약관, Meta의 새 계열 라이선스, 그리고 API 서비스 약관의 출력 학습 조항이며, 이들의 조건은 쓰지 않았다. 읽은 라이선스 조항도 일부는 요약을 거쳤으니 전문 대조가 필요하고, 이 서버에는 학습 환경이 없어 템플릿 코드는 실행하지 않았다.
           </p>
         </div>
         <ProgressiveDetail
           title="이 글이 다루지 않은 것"
-          preview="특정 모델의 추천과 점수 순위, 학습 도구의 지원 여부, 법적 해석은 범위 밖입니다."
+          preview="특정 모델의 추천과 점수 순위, 학습 도구의 지원 여부, 법적 해석은 범위 밖이다."
         >
           <div className={PROSE}>
             <p className="leading-7">
-              어떤 모델이 낫다는 이야기는 빨리 낡아 쓰지 않았고, 도구가 모델을 지원하는지는 학습 글이 다룹니다. 이용 조건은 읽는 방법만 적었고 법률 조언이 아닙니다.
+              어떤 모델이 낫다는 이야기는 빨리 낡아 쓰지 않았고, 도구가 모델을 지원하는지는 학습 글이 다룬다. 이용 조건은 읽는 방법만 적었으며 법률 조언이 아니다.
             </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보자</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            가중치 여유가 16GB일 때 12B(11.96B) 모델을 8비트로 올리면 들어갈까요? (답: 11.96 × 1 = 약 12.0GB로 들어갑니다, 5절)
+            가중치 여유가 16GB일 때 12B(11.96B) 모델을 8비트로 올리면 들어갈까? (답: 11.96 × 1 = 약 12.0GB로 들어간다, 5절)
           </p>
           <p className="leading-7">
-            한국어 문장이 GPT-2 토크나이저에서 90토큰, Qwen3-8B에서 29토큰이면 몇 배일까요? (답: 90 ÷ 29 = 약 3.1배, 6절)
+            한국어 문장이 GPT-2 토크나이저에서 90토큰, Qwen3-8B에서 29토큰이면 몇 배일까? (답: 90 ÷ 29 = 약 3.1배, 6절)
           </p>
           <p className="leading-7">
-            모델 저장소 정보의 license가 other로 나오면 무엇을 해야 할까요? (답: LICENSE 파일 본문을 열어 읽습니다, 3절)
+            모델 저장소 정보의 license가 other로 나오면 무엇을 해야 할까? (답: LICENSE 파일 본문을 열어 읽는다, 3절)
           </p>
           <p className="leading-7">
-            100문항에서 54점과 57점이면 57점 쪽을 골라도 될까요? (답: 표준오차가 약 5점이라 3점 차는 오차 안입니다, 9절)
+            100문항에서 54점과 57점이면 57점 쪽을 골라도 될까? (답: 표준오차가 약 5점이라 3점 차는 오차 안이다, 9절)
           </p>
         </div>
       </section>

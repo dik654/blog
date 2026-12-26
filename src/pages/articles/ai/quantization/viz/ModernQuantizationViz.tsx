@@ -172,17 +172,17 @@ export function QuantizerNumberLineViz() {
     "Scale을 곱해 근사값 복원",
   ] as const;
   const notes = [
-    "Quantization은 값을 지우는 일이 아니라 연속적인 실수를 유한한 codebook의 한 눈금에 대응시키는 일입니다.",
-    "Scale s는 code 한 칸이 실수 축에서 차지하는 폭이고, zero-point z는 실수 0이 놓일 integer 위치입니다.",
-    "Range 안에서는 가까운 눈금으로 이동하지만 outlier는 끝 code에 붙습니다. 두 오차는 원인이 다릅니다.",
-    "저장한 것은 q와 metadata입니다. 계산 시 s(q-z)로 복원한 값은 원래 x와 일반적으로 다릅니다.",
+    "Quantization은 값을 지우는 일이 아니다. 연속적인 실수를 유한한 codebook의 눈금 하나에 대응시키는 일이다.",
+    "Scale s는 code 한 칸이 실수 축에서 차지하는 폭이고, zero-point z는 실수 0이 놓일 integer 위치다.",
+    "Range 안의 값은 가까운 눈금으로 옮겨 가지만 outlier는 끝 code에 붙어 버려서, 두 오차는 원인부터 다르다.",
+    "남는 것은 q와 metadata뿐이라, 계산할 때 s(q-z)로 되돌린 값은 원래 x와 대개 다르다.",
   ] as const;
   const values = [-2, -1, 0, 1];
   return (
     <LessonScene
       id="quantizer-number-line"
       title="실수 하나가 low-bit code가 되는 네 단계"
-      description="숫자축에서 scale·round·clip·dequantize의 역할을 한 단계씩 확인합니다."
+      description="숫자축에서 scale·round·clip·dequantize가 하는 일을 한 단계씩 본다."
       labels={labels}
       notes={notes}
       controlLabels={["실수", "Scale", "Round·clip", "복원"]}
@@ -311,16 +311,16 @@ export function CalibrationPipelineViz() {
     "Quantized artifact와 receipt 생성",
   ] as const;
   const notes = [
-    "PTQ는 이미 학습된 weight를 다시 최적화하지 않고 변환합니다.",
-    "Observer가 어느 tensor에 어떤 granularity로 scale을 둘지 정할 통계를 모읍니다.",
-    "전체 평균보다 language·length·modality별 worst layer의 saturation과 task regression이 중요합니다.",
-    "Scale만 저장하면 끝이 아닙니다. packing·dtype·operator 변환·fallback·검증 결과를 한 generation으로 묶습니다.",
+    "PTQ는 이미 학습된 weight를 다시 최적화하지 않고 그대로 변환한다.",
+    "Observer는 어느 tensor에 어떤 granularity로 scale을 둘지 정하는 데 필요한 통계를 모은다.",
+    "전체 평균보다 언어·길이·modality별 최악 layer의 saturation과 task regression이 더 중요하다.",
+    "Scale만 저장해서는 끝나지 않는다. packing·dtype·operator 변환·fallback·검증 결과를 한 generation으로 묶는다.",
   ] as const;
   return (
     <LessonScene
       id="calibration-pipeline"
       title="표본에서 배포 artifact까지"
-      description="Calibration data가 scale을 만들고, 별도 validation이 그 scale을 시험하는 경계를 보여 줍니다."
+      description="Calibration data가 scale을 만들고 별도 validation이 그 scale을 시험한다."
       labels={labels}
       notes={notes}
       controlLabels={["Checkpoint", "Range 관측", "포화 검사", "Artifact"]}
@@ -548,16 +548,16 @@ export function WeightOnlyMethodViz() {
     "Method·format·container 분리",
   ] as const;
   const notes = [
-    "거의 사용되지 않는 input channel의 weight error와 자주 큰 activation을 받는 channel의 error는 output 영향이 다릅니다.",
-    "Calibration activation X를 통과한 layer output 차이가 weight-only reconstruction의 proxy가 됩니다.",
-    "GPTQ는 second-order 보정, AWQ는 activation-aware scaling을 사용합니다. 둘은 4-bit라는 이름만 공유하는 같은 절차가 아닙니다.",
-    "AWQ는 method, INT4는 numerical format, W4A16은 tensor/compute 조합, GGUF는 container입니다.",
+    "거의 쓰이지 않는 input channel의 weight error와 큰 activation을 자주 받는 channel의 error는 output에 미치는 영향이 다르다.",
+    "Calibration activation X를 통과한 layer output의 차이가 weight-only reconstruction의 proxy가 된다.",
+    "GPTQ는 second-order 보정을, AWQ는 activation-aware scaling을 쓴다. 4-bit라는 이름을 함께 쓸 뿐 같은 절차는 아니다.",
+    "AWQ는 method, INT4는 numerical format, W4A16은 tensor/compute 조합, GGUF는 container다.",
   ] as const;
   return (
     <LessonScene
       id="weight-only-method"
       title="Weight 숫자에서 layer output과 artifact로"
-      description="보정 목표와 배포 format을 한 이름으로 뭉치지 않고 계층별로 보여 줍니다."
+      description="보정 목표와 배포 format을 한 이름으로 뭉치지 않고 층마다 나눠 본다."
       labels={labels}
       notes={notes}
       controlLabels={["오차 영향", "Output 비교", "GPTQ·AWQ", "Artifact 경계"]}
@@ -714,10 +714,10 @@ export function QuantizedDeploymentViz() {
     "실제 kernel trace로 release",
   ] as const;
   const notes = [
-    "27B라는 숫자는 parameter 수입니다. BF16이면 대략 54 GB, FP8이면 약 27 GB부터 시작하지만 mixed dtype과 metadata를 다시 읽어야 합니다.",
-    "Weight-only quantization은 activation·KV를 자동으로 줄이지 않습니다. Hybrid model은 token-growing KV와 fixed recurrent state까지 분리합니다.",
-    "48 GB 카드에서는 계산한 known floor가 들어가도 workspace·allocator·CUDA graph 여유가 없으면 기동에 실패할 수 있습니다.",
-    "파일이 작다는 사실과 request가 빨라진다는 사실은 다릅니다. 실제 low-bit kernel 비율·fallback·p95·peak를 같은 trace에서 확인합니다.",
+    "27B는 parameter 수다. BF16이면 대략 54 GB, FP8이면 약 27 GB에서 출발하지만 mixed dtype과 metadata를 다시 확인해야 한다.",
+    "Weight-only quantization을 해도 activation·KV가 저절로 줄지는 않는다. Hybrid model이라면 token을 따라 늘어나는 KV와 크기가 고정된 recurrent state도 나눠 센다.",
+    "48 GB 카드에 계산한 바닥값이 들어가더라도 workspace·allocator·CUDA graph 여유가 없으면 기동에 실패할 수 있다.",
+    "파일이 작아졌다는 것과 request가 빨라졌다는 것은 다른 사실이다. 실제 low-bit kernel 비율과 fallback, p95, peak를 같은 trace에서 확인한다.",
   ] as const;
   const bars = [
     { label: "weights", width: 178, activeAt: 0 },
@@ -729,7 +729,7 @@ export function QuantizedDeploymentViz() {
     <LessonScene
       id="quantized-deployment"
       title="Model label에서 실제 GPU admission까지"
-      description="Weight payload와 runtime memory, kernel speedup을 같은 숫자로 섞지 않는 배포 장부입니다."
+      description="Weight payload와 runtime memory, kernel speedup을 한 숫자로 섞지 않는 배포 장부다."
       labels={labels}
       notes={notes}
       controlLabels={["Weight floor", "Runtime 합산", "Headroom", "Kernel trace"]}

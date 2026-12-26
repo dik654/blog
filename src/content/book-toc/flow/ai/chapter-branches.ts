@@ -36,6 +36,15 @@ const LOW = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: 2 + row * 58, h
 const TIGHT = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: 2 + row * 64 });
 
 export const CHAPTER_BRANCHES = {
+  "training-pipeline": {
+    move: { row: { h: 40 }, a1: { h: 40 }, a2: { y: 62, h: 40 }, a3: { y: 62, h: 40 }, a4: { y: 122, h: 40 }, a5: { y: 122, h: 40 } },
+    branches: [
+      { id: "b1", articles: [["warmup-scheduling", "Warmup"], ["lr-decay-policies", "감소 정책"]], x: C[1], y: 184, h: 40, from: [], loose: true },
+      { id: "b2", articles: [["cosine-restart-scheduling", "Cosine 주기"], ["one-cycle-scheduling", "OneCycle"]], x: C[1], y: 228, h: 40, from: [], loose: true },
+      { id: "b3", articles: [["dropout-regularization", "Dropout"], ["label-smoothing", "정답 나누기"]], x: C[0], y: 184, h: 40, from: ["a4"] },
+      { id: "b4", articles: [["weight-decay", "Weight decay"]], x: C[0], y: 228, h: 40, from: [], loose: true },
+    ],
+  },
   "token-to-next-token": {
     branches: [{ id: "b1", articles: [["text-unicode-encoding", "유니코드 세기"]], ...at(1, 2), from: ["s2"] }],
   },

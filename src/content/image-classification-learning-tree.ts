@@ -29,9 +29,9 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     parentHref: "/cs/ai/training-pipeline#dataset",
     parentLabel: "학습 파이프라인 · 입력 고정",
     question:
-      "같은 상품에서 만든 원본과 crop을 서로 다른 표본으로 세면, 검증 점수는 왜 실제 배포 성능보다 좋아질까요?",
+      "같은 상품에서 만든 원본과 crop을 서로 다른 표본으로 세면, 검증 점수는 왜 실제 배포 성능보다 좋아질까?",
     closure:
-      "파일이 아니라 배포에서 처음 만날 대상을 identity group으로 삼고, 그 group 전체를 한 split으로 이동시켜야 검증 자료가 새로운 대상을 나타냅니다.",
+      "파일이 아니라 배포에서 처음 만날 대상을 identity group으로 삼고, 그 group 전체를 한 split으로 이동시켜야 검증 자료가 새로운 대상을 나타낸다.",
   },
   {
     id: "backbone-budget",
@@ -42,9 +42,9 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     parentHref: "/cs/ai/cnn#overview",
     parentLabel: "CNN · 이미지에서 표현 만들기",
     question:
-      "같은 이미지를 CNN과 ViT에 넣을 때 해상도와 상호작용 방식은 계산량과 메모리를 어떻게 바꿀까요?",
+      "같은 이미지를 CNN과 ViT에 넣을 때 해상도와 상호작용 방식은 계산량과 메모리를 어떻게 바꿀까?",
     closure:
-      "해상도·깊이·폭은 모델 이름과 따로 고를 수 없으며, 같은 입력과 학습 예산에서 품질·지연·메모리를 함께 측정해야 합니다.",
+      "해상도·깊이·폭은 모델 이름과 따로 고를 수 없으며, 같은 입력과 학습 예산에서 품질·지연·메모리를 함께 측정해야 한다.",
   },
   {
     id: "training-stages",
@@ -55,9 +55,9 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     parentHref: "/cs/ai/training-pipeline#loop",
     parentLabel: "학습 파이프라인 · 상태 갱신",
     question:
-      "해상도나 pseudo-label을 추가할 때 어느 상태를 넘겨야 이전 단계의 연장이 아니라 새 실험임을 설명할 수 있을까요?",
+      "해상도나 pseudo-label을 추가할 때 어느 상태를 넘겨야 이전 단계의 연장이 아니라 새 실험임을 설명할 수 있을까?",
     closure:
-      "입력·최적화·위치 상태가 같은 구간을 한 stage로 기록하고, 한 번에 한 축만 바꿔 stage별 이득과 실패를 분리합니다.",
+      "입력·최적화·위치 상태가 같은 구간을 한 stage로 기록하고, 한 번에 한 축만 바꿔 stage별 이득과 실패를 분리한다.",
   },
   {
     id: "probability-action",
@@ -68,9 +68,9 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     parentHref: "/cs/ai/imbalanced-data#thresholding",
     parentLabel: "불균형 데이터 · 임계값과 업무 비용",
     question:
-      "모델의 가장 큰 점수가 실제 확률과 업무 행동으로 바뀔 때, 보정과 임계값은 어디에서 따로 결정해야 할까요?",
+      "모델의 가장 큰 점수가 실제 확률과 업무 행동으로 바뀔 때, 보정과 임계값은 어디에서 따로 결정해야 할까?",
     closure:
-      "logit·보정 확률·업무 행동을 분리하고 calibration·aggregation·threshold의 자료와 적용 순서를 하나의 판정 버전으로 고정합니다.",
+      "logit·보정 확률·업무 행동을 분리하고 calibration·aggregation·threshold의 자료와 적용 순서를 하나의 판정 버전으로 고정한다.",
   },
   {
     id: "multiview-fusion",
@@ -81,9 +81,9 @@ export const IMAGE_CLASSIFICATION_LEARNING_NODES: readonly ImageClassificationLe
     parentHref: "/cs/ai/image-classification-pipeline#overview",
     parentLabel: "이미지 분류 · 데이터 경계",
     question:
-      "같은 상품을 찍은 여러 사진과 센서값 중 하나가 빠져도, 한 상품의 판정을 흔들리지 않게 만들려면 어디에서 어떻게 합쳐야 할까요?",
+      "같은 상품을 찍은 여러 사진과 센서값 중 하나가 빠져도, 한 상품의 판정을 흔들리지 않게 만들려면 어디에서 어떻게 합쳐야 할까?",
     closure:
-      "먼저 같은 대상을 관측 묶음으로 만들고 좌표·순서·누락의 의미를 고정해야 합니다. 그 뒤에만 입력·표현·토큰 중 결합 위치를 고르고, 실제 누락과 정렬 오차로 결과를 검사할 수 있습니다.",
+      "먼저 같은 대상을 관측 묶음으로 만들고 좌표·순서·누락의 의미를 고정해야 한다. 그 뒤에만 입력·표현·토큰 중 결합 위치를 고르고, 실제 누락과 정렬 오차로 결과를 검사할 수 있다.",
   },
 ] as const;
 
@@ -94,7 +94,7 @@ export function getImageClassificationLearningNode(
     (candidate) => candidate.id === id,
   );
   if (!node) {
-    throw new Error(`이미지 분류 학습 노드를 찾을 수 없습니다: ${id}`);
+    throw new Error(`이미지 분류 학습 노드를 찾을 수 없다: ${id}`);
   }
   return node;
 }

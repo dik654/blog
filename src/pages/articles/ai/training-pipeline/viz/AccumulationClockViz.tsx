@@ -19,35 +19,35 @@ const SCENES = [
     summary: "iteration 1 · update 0",
     iter: 1,
     focus: "iter",
-    note: "Rank 8개가 각자 16개 sample로 forward·loss·backward를 한 번 합니다. Gradient가 쌓이기만 하고 optimizer는 아직 움직이지 않습니다.",
+    note: "Rank 8개가 각자 16개 sample로 forward·loss·backward를 한 번 돈다. Gradient만 쌓일 뿐 optimizer는 아직 움직이지 않는다.",
   },
   {
     label: "micro-batch 3",
     summary: "iteration 3 · update 0",
     iter: 3,
     focus: "iter",
-    note: "Backward를 세 번 했지만 A=4회 누적이 아직 끝나지 않았습니다. Iteration 숫자는 3인데 optimizer update 숫자는 여전히 0입니다.",
+    note: "Backward를 세 번 했어도 A=4회 누적은 아직 끝나지 않았다. Iteration은 3인데 optimizer update는 여전히 0이다.",
   },
   {
     label: "micro-batch 4 · 첫 update",
     summary: `${B_MICRO} × ${ACCUM} × ${WORLD} = ${EFFECTIVE} samples`,
     iter: 4,
     focus: "update",
-    note: "네 번째 backward로 누적이 끝나면 optimizer가 한 번 update합니다. 이 update는 rank당 16 × 4 = 64개, rank 8개를 합쳐 명목상 512개 sample의 평균 gradient를 반영합니다.",
+    note: "네 번째 backward로 누적이 끝나면 optimizer가 한 번 update한다. 여기에 반영되는 것은 rank당 16 × 4 = 64개, rank 8개를 합쳐 명목상 512개 sample의 평균 gradient다.",
   },
   {
     label: "micro-batch 8 · 두 번째 update",
     summary: "iteration 8 · update 2",
     iter: 8,
     focus: "update",
-    note: "다음 네 micro-batch가 끝나면 update가 2가 됩니다. Iteration이 4 늘 때 update는 1 늡니다.",
+    note: "다음 micro-batch 네 개가 끝나면 update가 2가 된다. Iteration이 4 늘 때 update는 1 는다.",
   },
   {
     label: "같은 “step”의 두 숫자",
     summary: "iteration 8 ≠ update 2",
     iter: 8,
     focus: "both",
-    note: "이 시점의 “step”을 iteration으로 세면 8, optimizer update로 세면 2입니다. Scheduler·logging·checkpoint 주기를 적을 때 어느 쪽인지 밝혀야 하며, 본문은 이 차이를 resume 후 scheduler가 한 칸 밀리는 흔한 원인으로 꼽습니다.",
+    note: "이 시점의 “step”은 iteration으로 세면 8이고 optimizer update로 세면 2다. Scheduler·logging·checkpoint 주기를 적을 때는 어느 쪽인지 밝혀야 하는데, 본문은 이 차이를 resume 뒤 scheduler가 한 칸 밀리는 흔한 원인으로 꼽는다.",
   },
 ] as const;
 
@@ -135,8 +135,8 @@ export default function AccumulationClockViz() {
   return (
     <SceneShell
       eyebrow="두 개의 시계"
-      title="Backward는 네 번, optimizer update는 한 번 셉니다"
-      description="본문의 예를 그대로 씁니다: rank 하나의 micro-batch 크기 B_micro=16, update 전 gradient 누적 횟수 A=4, data-parallel rank 수 W=8. 칸 하나가 micro-batch iteration 한 번(rank 8개가 각자 16개씩)이고, 네 칸이 끝날 때마다 optimizer update가 한 번 일어납니다. 같은 학습을 iteration으로 세느냐 update로 세느냐에 따라 “step” 숫자가 달라집니다."
+      title="Backward는 네 번, optimizer update는 한 번"
+      description="본문의 예를 그대로 쓴다. Rank 하나의 micro-batch 크기 B_micro=16, update 전 gradient 누적 횟수 A=4, data-parallel rank 수 W=8이다. 칸 하나는 micro-batch iteration 한 번(rank 8개가 각자 16개씩)이고, 네 칸이 끝날 때마다 optimizer update가 한 번 일어난다. 같은 학습을 iteration으로 세느냐 update로 세느냐에 따라 “step” 숫자가 달라진다."
       ariaLabel="gradient accumulation에서 micro-batch iteration 수와 optimizer update 수가 갈라지는 과정"
       scenes={SCENES}
       render={(active) => (

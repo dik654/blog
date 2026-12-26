@@ -13,18 +13,18 @@ const LAYERS = [
 ] as const;
 
 const SCENES = [
-  { label: "우산 층에는 증상만 보입니다", summary: "p95 latency 증가", lit: "", note: "이 층만 보면 latency 증가가 GPU 부족 때문인지 prompt가 길어진 탓인지 구분하지 못합니다." },
-  { label: "System 층에서 확인합니다", summary: "GPU utilization · queue depth", lit: "system", note: "System monitoring은 infra 쪽 신호인 GPU utilization(연산 중인 시간 비율)과 queue depth(대기 요청 수)를 봅니다." },
-  { label: "Input 층에서 확인합니다", summary: "prompt 길이 분포", lit: "input", note: "Input monitoring은 prompt 길이 분포가 길어졌는지를 봅니다. 둘 다 같은 증상을 만들 수 있지만 고치는 방법은 다릅니다." },
-  { label: "Output 신호는 drift 판정으로 갑니다", summary: "모델이 그대로여도 답이 달라짐", lit: "output", note: "Completion 분포가 바뀌면 모델 자체는 그대로여도 사용자가 받는 답이 달라집니다. 이 신호는 다음 절 drift 판정의 입력이 됩니다." },
+  { label: "우산 층에는 증상만 보인다", summary: "p95 latency 증가", lit: "", note: "이 층만 봐서는 latency가 는 까닭이 GPU 부족인지 길어진 prompt인지 가릴 수 없다." },
+  { label: "System 층에서 확인한다", summary: "GPU utilization · queue depth", lit: "system", note: "System monitoring은 infra 쪽 신호인 GPU utilization(연산 중인 시간 비율)과 queue depth(대기 요청 수)를 본다." },
+  { label: "Input 층에서 확인한다", summary: "prompt 길이 분포", lit: "input", note: "Input monitoring은 prompt 길이 분포가 길어졌는지를 본다. 둘 다 같은 증상을 만들 수 있지만 고치는 방법은 다르다." },
+  { label: "Output 신호는 drift 판정으로 간다", summary: "모델이 그대로여도 답이 달라짐", lit: "output", note: "Completion 분포가 바뀌면 모델은 그대로여도 사용자가 받는 답이 달라진다. 이 신호는 다음 절 drift 판정에 들어간다." },
 ] as const;
 
 export default function MonitoringLayersViz() {
   return (
     <SceneShell
       eyebrow="같은 증상, 다른 층"
-      title="p95 latency가 늘었을 때 어느 층을 열어 보느냐가 달라집니다"
-      description="p95 latency는 요청을 빠른 순으로 세웠을 때 95% 지점의 지연입니다. 진한 칸이 지금 확인하는 층입니다."
+      title="p95 latency가 늘었을 때 어느 층을 여느냐가 달라진다"
+      description="p95 latency는 요청을 빠른 순으로 세웠을 때 95% 지점의 지연이다. 진한 칸이 지금 확인하는 층이다."
       ariaLabel="production monitoring 아래 model, system, input, output 층 중 p95 latency 증상을 확인하는 층"
       scenes={SCENES}
       render={(active) => {

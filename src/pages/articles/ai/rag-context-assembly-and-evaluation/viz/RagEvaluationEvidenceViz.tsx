@@ -35,9 +35,9 @@ export function RagMetricsMapViz() {
   return (
     <VizFrame
       eyebrow="평가 입력 지도"
-      title="네 지표는 같은 답을 보지만 서로 다른 질문에 답합니다"
-      description="원 논문이 제안한 reference-free 지표와 후속 라이브러리 문서의 문맥 지표를 출처와 입력 기준으로 분리합니다."
-      note="RAGAS 2023의 Table 1은 faithfulness·answer relevance·context relevance를 보고합니다. Context precision·recall은 현재 Ragas 라이브러리 문서의 별도 지표이며 context recall은 reference가 필요합니다."
+      title="네 지표는 같은 답을 보지만 서로 다른 질문에 답한다"
+      description="원 논문이 제안한 reference-free 지표와, 뒤에 나온 library 문서의 문맥 지표를 출처와 입력 기준으로 나눠 놓는다."
+      note="RAGAS 2023의 Table 1은 faithfulness·answer relevance·context relevance를 보고한다. context precision·recall은 지금 Ragas library 문서의 별도 지표이고, context recall은 reference가 필요하다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >
@@ -102,9 +102,9 @@ export function RagExperimentBoundsViz() {
   return (
     <VizFrame
       eyebrow="실험 두 종류"
-      title="검색을 빼는 실험과 완벽한 검색을 넣는 실험은 서로 다른 경계를 잽니다"
-      description="Ablation은 현재 RAG가 더한 값을, oracle 비교는 검색기가 아직 회복하지 못한 여유를 보여 줍니다."
-      note="두 행은 데이터셋과 지표가 다르므로 서로 직접 비교할 수 없습니다. 모두 논문 저자가 보고한 결과이며 이 블로그 환경에서 다시 측정한 값이 아닙니다."
+      title="검색을 빼는 실험과 완벽한 검색을 넣는 실험은 서로 다른 경계를 잰다"
+      description="ablation은 지금의 RAG가 더한 값을, oracle 비교는 검색기가 아직 되찾지 못한 여유를 보여 준다."
+      note="두 행은 데이터셋과 지표가 달라 직접 견줄 수 없다. 모두 논문 저자가 보고한 결과이며 이 블로그 환경에서 다시 잰 값이 아니다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

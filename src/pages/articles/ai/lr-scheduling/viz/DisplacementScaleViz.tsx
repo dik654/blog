@@ -13,24 +13,24 @@ const ETA_LOW = 0.4;
 
 const SCENES = [
   {
-    label: "optimizer가 방향 uₜ를 냅니다",
+    label: "optimizer가 방향 uₜ를 낸다",
     summary: "uₜ",
-    note: "SGD라면 gradient, Adam이라면 preconditioned direction이 uₜ입니다. 아직 parameter는 θₜ에 있습니다.",
+    note: "SGD라면 gradient, Adam이라면 preconditioned direction이 uₜ다. Parameter는 아직 θₜ에 있다.",
   },
   {
-    label: "부호를 뒤집고 ηₜ배로 줄입니다",
+    label: "부호를 뒤집고 ηₜ배로 줄인다",
     summary: "Δₜ = −ηₜuₜ",
-    note: "Δₜ는 uₜ와 같은 직선에서 반대쪽을 향하고 길이는 ηₜ가 정합니다. 끝점이 다음 parameter θ(t+1)입니다. ηₜ 값과 길이는 가정입니다.",
+    note: "Δₜ는 uₜ와 같은 직선 위에서 반대쪽을 향하고, 길이는 ηₜ가 정한다. 끝점이 다음 parameter θ(t+1)이다. ηₜ 값과 길이는 가정이다.",
   },
   {
-    label: "ηₜ만 낮추면 길이만 바뀝니다",
+    label: "ηₜ만 낮추면 길이만 바뀐다",
     summary: "방향 그대로 · 크기 변화",
-    note: "ηₜ를 낮추면 화살표가 짧아질 뿐 방향은 같습니다(점선은 앞 장면의 Δₜ). scheduler가 바꾸는 것은 scale입니다.",
+    note: "ηₜ를 낮추면 화살표가 짧아질 뿐 방향은 같다(점선은 앞 장면의 Δₜ). scheduler가 바꾸는 것은 scale이다.",
   },
   {
     label: "같은 ηₜ, 다른 uₜ",
-    summary: "Δₜ가 달라집니다",
-    note: "ηₜ=0.8 그대로 uₜ만 바꾸면 Δₜ의 방향과 길이가 함께 달라집니다(점선은 두 번째 장면의 uₜ와 Δₜ). 그래서 LR trace와 displacement trace를 함께 봅니다.",
+    summary: "Δₜ가 달라진다",
+    note: "ηₜ=0.8은 그대로 두고 uₜ만 바꾸면 Δₜ의 방향과 길이가 함께 달라진다(점선은 두 번째 장면의 uₜ와 Δₜ). 그래서 LR trace와 displacement trace를 함께 본다.",
   },
 ] as const;
 
@@ -65,8 +65,8 @@ export default function DisplacementScaleViz() {
   return (
     <SceneShell
       eyebrow="direction과 scale"
-      title="Learning rate는 화살표의 방향이 아니라 길이를 바꿉니다"
-      description="parameter 공간을 평면 둘로 줄인 개념도입니다. 회색은 optimizer direction uₜ, 파랑은 실제 이동량 Δₜ이며 길이와 각도는 가정입니다."
+      title="Learning rate가 바꾸는 것은 화살표의 방향이 아니라 길이"
+      description="parameter 공간을 평면 둘로 줄인 개념도다. 회색은 optimizer direction uₜ, 파랑은 실제 이동량 Δₜ이며 길이와 각도는 가정이다."
       ariaLabel="optimizer direction에 learning rate를 곱해 parameter 이동량을 만드는 과정"
       scenes={SCENES}
       render={(active) => {

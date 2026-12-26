@@ -30,27 +30,27 @@ const SCENES = [
   {
     label: "희소 column 세 개",
     summary: "row마다 많아야 하나만 non-zero",
-    note: "bin은 feature 값을 몇 개 구간으로 나눈 구간 번호이고, 0은 그 feature 값이 0이라는 뜻입니다. row 1~4에서는 A·B·C 가운데 많아야 하나만 켜집니다. 이렇게 동시에 켜지지 않는 성질이 EFB로 묶을 수 있는 조건입니다.",
+    note: "bin은 feature 값을 몇 개 구간으로 나눈 구간 번호이고, 0은 그 feature 값이 0이라는 뜻이다. row 1~4에서는 A·B·C 가운데 켜지는 것이 많아야 하나다. 이렇게 동시에 켜지지 않는 성질이 있어야 EFB로 묶을 수 있다.",
   },
   {
     label: "offset 범위 배정",
     summary: "A 1–3 · B 4–6 · C 7–9",
-    note: "각 feature에 겹치지 않는 bin 범위를 줍니다. offset은 그 feature의 bin 번호에 더하는 시작 위치입니다. A는 그대로 1–3, B는 3을 더해 4–6, C는 6을 더해 7–9를 씁니다. 0은 세 feature가 모두 0인 경우로 남깁니다.",
+    note: "feature마다 겹치지 않는 bin 범위를 준다. offset은 그 feature의 bin 번호에 더하는 시작 위치다. A는 그대로 1–3, B는 3을 더해 4–6, C는 6을 더해 7–9를 쓴다. 0은 세 feature가 모두 0인 경우로 남겨 둔다.",
   },
   {
     label: "한 column으로 운반",
     summary: "B bin 1 → 3 + 1 = 4",
-    note: "row마다 켜진 feature의 bin에 offset을 더한 값 하나만 bundle column에 적습니다. row 1은 2, row 2는 3+1=4, row 3은 6+3=9, row 4는 0입니다. column 세 개가 하나가 됩니다.",
+    note: "row마다 켜진 feature의 bin에 offset을 더한 값 하나만 bundle column에 적는다. row 1은 2, row 2는 3+1=4, row 3은 6+3=9, row 4는 0이 되어 column 세 개가 하나로 합쳐진다.",
   },
   {
     label: "값에서 원래 feature 복원",
     summary: "4는 4–6 범위 → B의 bin 4−3 = 1",
-    note: "범위가 겹치지 않으므로 bundle 값만 보고도 어느 feature에서 왔는지 압니다. 4는 B의 범위 4–6에 있으니 B이고, offset 3을 빼면 원래 bin 1입니다.",
+    note: "범위가 겹치지 않으니 bundle 값만 보고도 어느 feature에서 왔는지 알 수 있다. 4는 B의 범위 4–6에 들어 있으므로 B이고, offset 3을 빼면 원래 bin 1이다.",
   },
   {
     label: "동시에 켜진 row",
     summary: "A bin 1과 B bin 2 → 칸은 하나",
-    note: "row 5처럼 A와 B가 같은 row에서 함께 켜지면 bundle 칸 하나에 둘을 모두 적을 수 없습니다. A만 적으면 1, B만 적으면 3+2=5가 되어 한쪽이 사라집니다. 이런 충돌이 많으면 정보가 섞이므로, 동시 non-zero 충돌이 드문 feature끼리만 묶습니다.",
+    note: "row 5처럼 A와 B가 한 row에서 함께 켜지면 bundle 칸 하나에 둘을 다 적을 수 없다. A만 적으면 1, B만 적으면 3+2=5가 되어 어느 한쪽이 사라진다. 이런 충돌이 잦으면 정보가 섞이기 때문에, 동시 non-zero 충돌이 드문 feature끼리만 묶는다.",
   },
 ] as const;
 
@@ -85,8 +85,8 @@ export default function EfbOffsetBundleViz() {
   return (
     <SceneShell
       eyebrow="EFB · offset bin"
-      title="겹치지 않는 bin 범위로 세 column을 한 column에 싣습니다"
-      description="글의 묶음 1(A·B·C)을 확대한 예입니다. 각 feature의 non-zero bin을 3개로, row 다섯 개의 값을 임의로 정했습니다(가정)."
+      title="겹치지 않는 bin 범위로 column 세 개를 하나에 싣는다"
+      description="글의 묶음 1(A·B·C)을 확대한 예다. feature마다 non-zero bin을 3개로 두고, row 다섯 개의 값은 임의로 정했다(가정)."
       ariaLabel="세 희소 feature A, B, C를 offset bin 범위로 한 bundle column에 묶고 다시 복원하는 과정"
       scenes={SCENES}
       render={(active) => (

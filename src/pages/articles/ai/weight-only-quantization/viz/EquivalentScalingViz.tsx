@@ -29,22 +29,22 @@ const SCENES = [
   {
     label: "Float 계산",
     summary: "10·0.04 + 1·0.5 = 0.9",
-    note: "Channel 1의 입력은 10, channel 2는 1이고 대응 weight는 0.04와 0.5입니다(가정). Float output은 0.4 + 0.5 = 0.9입니다.",
+    note: "Channel 1의 입력은 10, channel 2는 1이고 대응 weight는 0.04와 0.5다(가정). Float output은 0.4 + 0.5 = 0.9다.",
   },
   {
     label: "그대로 low-bit로",
     summary: "0.04 → 0 · 오차 0.4",
-    note: "Weight를 0.1 간격 격자에 맞춘다고 하겠습니다(가정). 0.04는 가장 가까운 0으로 내려가고, 입력 10이 곱해지는 자리라 output은 0.5가 되어 0.4만큼 틀립니다.",
+    note: "Weight를 0.1 간격 격자에 맞춘다고 하자(가정). 0.04는 가장 가까운 0으로 내려가는데 입력 10이 곱해지는 자리라, output은 0.5가 되어 0.4만큼 틀린다.",
   },
   {
-    label: "Channel 1을 2로 나누고 weight를 2배",
+    label: "Channel 1을 2로 나누고 weight는 2배",
     summary: "5·0.08 + 1·0.5 = 0.9",
-    note: "입력 channel 1을 a = 2로 나누고 대응 weight를 2배 하면 5 × 0.08 = 0.4로 float output은 여전히 0.9입니다. 가장 큰 weight 0.5가 그대로라 이 예에서는 격자 간격도 0.1로 둡니다(가정).",
+    note: "입력 channel 1을 a = 2로 나누고 대응 weight를 2배 하면 5 × 0.08 = 0.4라 float output은 여전히 0.9다. 가장 큰 weight 0.5가 그대로이니 이 예에서는 격자 간격도 0.1로 둔다(가정).",
   },
   {
     label: "조정한 weight를 low-bit로",
     summary: "0.08 → 0.1 · 오차 0.1",
-    note: "이제 0.08은 0.1로 반올림됩니다. Output은 5 × 0.1 + 0.5 = 1.0이라 오차가 0.1입니다. Float 결과는 같았지만 quantized 결과는 0.9와 같지 않습니다. 이 숫자에서는 오차가 줄었을 뿐, 어느 scale이 나은지는 실제 AWQ search가 정합니다.",
+    note: "이제 0.08은 0.1로 반올림된다. Output은 5 × 0.1 + 0.5 = 1.0이라 오차가 0.1이다. Float 결과는 같았지만 quantized 결과는 0.9와 같지 않다. 이 숫자에서 오차가 줄었을 뿐이고, 어느 scale이 나은지는 실제 AWQ search가 정한다.",
   },
 ] as const;
 
@@ -72,8 +72,8 @@ export default function EquivalentScalingViz() {
   return (
     <SceneShell
       eyebrow="Equivalent scaling"
-      title="Float 결과는 그대로, 반올림되는 자리는 달라집니다"
-      description="가운데 눈금은 channel 1 weight가 놓인 0.1 간격 격자입니다. 아래 막대 전체 폭은 output 1.0입니다. 입력·weight·격자 간격은 본문 식을 그리려고 고른 예시입니다(가정)."
+      title="Float 결과는 그대로, 반올림되는 자리는 다르다"
+      description="가운데 눈금은 channel 1 weight가 놓인 0.1 간격 격자이고, 아래 막대 전체 폭은 output 1.0이다. 입력·weight·격자 간격은 본문 식을 그리려고 고른 예시다(가정)."
       ariaLabel="channel 1을 2로 나누고 weight를 2배 해도 float output 0.9는 같고, 반올림 오차는 0.4에서 0.1로 바뀜"
       scenes={SCENES}
       render={(active) => {

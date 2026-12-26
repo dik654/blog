@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { IM_BASELINE } from "./viz/section-flows.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import TermBreakdown from "@/components/articles/term-breakdown";
@@ -14,38 +16,31 @@ import {
 export default function ImbalancedDataArticle() {
   return (
     <div className="space-y-16">
-      <ImbalancedClassificationLocator current="prevalence" />
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          1,000명 가운데 50명만 positive입니다
+          1,000명 가운데 positive는 50명뿐이다
         </h2>
         <ImbalanceDecisionViz />
+        <ImbalancedClassificationLocator current="prevalence" />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            <strong>Class prevalence</strong>는 평가 population 전체에서
-            positive가 차지하는 비율입니다. 1,000명 중 positive가 50명이면
-            5%입니다. 모두 negative라고 답해도 accuracy는 95%지만 positive
-            recall은 0입니다.
+            <strong>Class prevalence</strong>는 평가 population 전체에서 positive가 차지하는 비율이다. 1,000명 중 positive가 50명이면 5%다. 모두 negative라고 답해도 accuracy는 95%지만 positive recall은 0이다.
           </p>
           <p>
-            <strong>그림을 넘기기 전에 세 가지를 예측해 보세요.</strong>
+            <strong>넘기기 전에 세 가지를 먼저 짐작해 보자.</strong>
           </p>
           <ol>
-            <li>모두 negative라고 답한 model의 accuracy는 95%일까요?</li>
-            <li>그 model의 positive recall도 95%일까요?</li>
+            <li>모두 negative라고 답한 model의 accuracy는 95%일까?</li>
+            <li>그 model의 positive recall도 95%일까?</li>
             <li>
-              학습 batch를 50:50으로 만들면 운영 population의 prevalence도 50%로
-              바뀔까요?
+              학습 batch를 50:50으로 만들면 운영 population의 prevalence도 50%로 바뀔까?
             </li>
           </ol>
         </div>
         <PrevalenceSplitViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            답은 <strong>예, 아니요, 아니요</strong>입니다. Accuracy는 negative
-            950명을 맞혀 95%지만 positive 50명은 하나도 못 찾아 recall이
-            0입니다. Sampling은 model이 보는 비율만 바꾸며 운영 population은
-            바꾸지 않습니다.
+            답은 <strong>예, 아니요, 아니요</strong>다. Accuracy는 negative 950명을 맞혀 95%가 되지만 positive 50명은 하나도 못 찾아 recall이 0이다. Sampling이 바꾸는 것은 model이 보는 비율뿐이고 운영 population은 그대로다.
           </p>
         </div>
         <ContentBoundary article="imbalanced-data" />
@@ -55,35 +50,35 @@ export default function ImbalancedDataArticle() {
             {
               term: "Population",
               description:
-                "Model이 실제 결정을 내릴 사람·transaction·event의 집합입니다.",
+                "Model이 실제로 결정을 내릴 사람·transaction·event의 집합이다.",
               example:
-                "하루 card transaction 100만 건을 evaluation unit으로 둡니다.",
+                "하루 card transaction 100만 건을 evaluation unit으로 둔다.",
               boundary:
-                "Training sampler가 만든 50:50 batch를 production population으로 읽지 않습니다.",
+                "Training sampler가 만든 50:50 batch를 production population으로 읽지 않는다.",
             },
             {
               term: "Prevalence",
               description:
-                "Population에서 positive event가 차지하는 비율 π입니다.",
-              example: "Fraud 10,000건 / 전체 1,000,000건 = 1%입니다.",
+                "Population에서 positive event가 차지하는 비율 π다.",
+              example: "Fraud 10,000건 / 전체 1,000,000건 = 1%다.",
               boundary:
-                "Time·region·customer slice마다 달라질 수 있어 timestamp와 unit을 고정합니다.",
+                "Time·region·customer slice마다 달라질 수 있어 timestamp와 unit을 고정한다.",
             },
             {
               term: "Score",
               description:
-                "Sample을 positive에 가까운 순서로 세우는 연속 출력입니다.",
-              example: "0.91이 0.63보다 먼저 review됩니다.",
-              boundary: "Score 0.8이 곧 80% probability라는 뜻은 아닙니다.",
+                "Sample을 positive에 가까운 순서로 줄 세우는 연속 출력이다.",
+              example: "0.91이 0.63보다 먼저 review된다.",
+              boundary: "Score 0.8이 곧 80% probability라는 뜻은 아니다.",
             },
             {
               term: "Action",
               description:
-                "Threshold와 policy를 통과해 실제 alert·block·review로 바뀐 결과입니다.",
+                "Threshold와 policy를 지나 실제 alert·block·review로 바뀐 결과다.",
               example:
-                "p≥0.12이고 하루 capacity 안이면 manual review로 보냅니다.",
+                "p≥0.12이고 하루 capacity 안이면 manual review로 보낸다.",
               boundary:
-                "Model training과 별도로 운영 비용·capacity·rollback을 소유합니다.",
+                "Model training과 따로 운영 비용·capacity·rollback을 책임진다.",
             },
           ]}
         />
@@ -94,14 +89,14 @@ export default function ImbalancedDataArticle() {
         className="scroll-mt-20"
       >
         <h2 className="mb-5 text-2xl font-bold">
-          Accuracy는 prevalence가 만든 쉬운 baseline과 먼저 비교합니다
+          Accuracy는 prevalence가 만든 쉬운 baseline과 먼저 견준다
         </h2>
+        <div className="not-prose my-8"><ShortExplainer spec={IM_BASELINE} /></div>
         <ExplainedFormula
-          question="All-negative classifier가 왜 높은 accuracy를 얻을 수 있나요?"
+          question="All-negative classifier가 왜 높은 accuracy를 얻을 수 있을까?"
           idea={
             <p>
-              Negative 비율 1−π를 그대로 맞히기 때문입니다. 동시에 positive를
-              하나도 찾지 못하므로 recall은 0입니다.
+              Negative 비율 1−π를 그대로 맞히기 때문이다. 그러면서 positive를 하나도 찾지 못하므로 recall은 0이다.
             </p>
           }
           formula={String.raw`\begin{aligned}\operatorname{Acc}_{-}&=1-\pi\\\operatorname{Recall}_{-}&=0\end{aligned}`}
@@ -133,38 +128,37 @@ export default function ImbalancedDataArticle() {
             {
               symbol: String.raw`N_+`,
               name: "Positive count",
-              description: "평가 population의 실제 positive 수입니다.",
+              description: "평가 population의 실제 positive 수다.",
             },
             {
               symbol: "N",
               name: "Population size",
-              description: "같은 unit·window의 전체 평가 수입니다.",
+              description: "같은 unit·window의 전체 평가 수다.",
             },
             {
               symbol: String.raw`\pi`,
               name: "Prevalence",
-              description: "Positive event의 base rate입니다.",
+              description: "Positive event의 base rate다.",
             },
           ]}
           assumptions={[
-            "Positive label과 evaluation unit이 고정되어 있습니다.",
-            "중복 event를 세는 deduplication rule이 같습니다.",
-            "Training prevalence가 아니라 held-out deployment-like prevalence를 씁니다.",
+            "Positive label과 evaluation unit이 고정돼 있다.",
+            "중복 event를 세는 deduplication rule이 같다.",
+            "Training prevalence가 아니라 held-out deployment-like prevalence를 쓴다.",
           ]}
-          interpretation="π=.05이면 all-negative accuracy는 .95입니다. 1−π를 계산하는 이유는 model 성능이 아니라 class 비율만으로 얻는 baseline을 먼저 빼내기 위해서입니다."
+          interpretation="π=.05이면 all-negative accuracy는 .95다. 1−π를 계산하는 까닭은 class 비율만으로 거저 얻는 baseline을 먼저 덜어 내기 위해서이며, 그 값은 model 성능이 아니다."
         />
       </section>
       <section id="three-layers" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Ranking·probability·decision은 각각 다른 질문입니다
+          Ranking·probability·decision은 서로 다른 질문이다
         </h2>
         <ScoreLayersViz />
         <ExplainedFormula
-          question="한 score가 좋은지 세 층으로 어떻게 분리하나요?"
+          question="한 score가 좋은지 세 층으로 어떻게 분리할까?"
           idea={
             <p>
-              Pair ordering은 ranking, probability bin의 실제 빈도는
-              calibration, threshold indicator는 decision을 나타냅니다.
+              Pair ordering은 ranking을, probability bin의 실제 빈도는 calibration을, threshold indicator는 decision을 나타낸다.
             </p>
           }
           formula={String.raw`R=\mathbf1[s^+>s^-],\quad C(p)=\Pr(Y=1\mid \hat p=p),\quad \hat y_\tau=\mathbf1[\hat p\ge\tau]`}
@@ -196,25 +190,25 @@ export default function ImbalancedDataArticle() {
             {
               symbol: String.raw`s^+,s^-`,
               name: "Positive · negative scores",
-              description: "Ranking comparison에 쓰는 두 class의 score입니다.",
+              description: "Ranking을 비교할 때 쓰는 두 class의 score다.",
             },
             {
               symbol: String.raw`\hat p`,
               name: "Predicted probability",
-              description: "Calibration을 주장하는 positive probability입니다.",
+              description: "Calibration을 주장하는 positive probability다.",
             },
             {
               symbol: String.raw`\tau`,
               name: "Decision threshold",
-              description: "운영 action이 시작되는 policy 경계입니다.",
+              description: "운영 action이 시작되는 policy 경계다.",
             },
           ]}
           assumptions={[
-            "Ranking pair와 probability bin은 같은 target definition을 씁니다.",
-            "Calibration은 충분한 sample과 uncertainty interval로 평가합니다.",
-            "Threshold는 validation에서 선택하고 test는 마지막 보고에 남깁니다.",
+            "Ranking pair와 probability bin은 같은 target definition을 쓴다.",
+            "Calibration은 충분한 sample과 uncertainty interval을 갖춰 평가한다.",
+            "Threshold는 validation에서 고르고 test는 마지막 보고에 남겨 둔다.",
           ]}
-          interpretation="AUC가 좋아도 C(.8)=.5일 수 있고, calibrated probability도 잘못된 threshold에서 큰 비용을 냅니다. 세 연산을 분리해야 어느 층을 고칠지 알 수 있습니다."
+          interpretation="AUC가 좋아도 C(.8)=.5일 수 있고, calibrated probability라도 threshold를 잘못 잡으면 큰 비용을 낸다. 세 연산을 갈라 놓아야 어느 층을 고칠지 알 수 있다."
         />
         <p className="mt-6 leading-7 text-muted-foreground">
           다음 수업은 training data의 노출을 바꾸는{" "}
@@ -224,7 +218,7 @@ export default function ImbalancedDataArticle() {
           >
             resampling
           </Link>
-          입니다.
+          다.
         </p>
         <div id="paper-pr-guide" className="scroll-mt-24">
           <CitationBlock
@@ -237,8 +231,7 @@ export default function ImbalancedDataArticle() {
             bioinformatics dataset에서 ROC와 PR 해석을 비교.{" "}
             <strong>전제:</strong> 논문의 dataset·classifier·evaluation
             protocol. <strong>근거 범위:</strong> Imbalanced binary evaluation의
-            curve 선택 사례. <strong>과장 금지:</strong> PR curve 하나가
-            calibration·cost·threshold를 대신한다는 뜻은 아닙니다.
+            curve 선택 사례. <strong>과장 금지:</strong> PR curve 하나가 calibration·cost·threshold를 대신한다는 뜻은 아니다.
           </CitationBlock>
         </div>
       </section>

@@ -15,18 +15,18 @@ const SUM = QUERIES.reduce<number>((total, query) => total + query.value, 0);
 const MRR = SUM / QUERIES.length;
 
 const SCENES = [
-  { label: "질의 1", summary: "첫 정답 2위 → 1/2", note: "1위는 정답이 아니고 2위에서 첫 정답이 나왔습니다. 순위를 뒤집어 1/2을 기여로 둡니다." },
-  { label: "질의 2", summary: "첫 정답 1위 → 1", note: "맨 앞이 바로 정답이면 기여는 1입니다. 그 뒤에 정답이 더 있어도 첫 번째만 봅니다." },
-  { label: "질의 3", summary: "창 안에 없음 → 0", note: "평가 창 안에서 정답을 못 찾으면 찾지 못한 것으로 처리하고 기여는 0입니다." },
-  { label: "질의 수로 나눔", summary: `(0.5 + 1 + 0) / 3 = ${MRR}`, note: "세 기여를 더해 질의 수 3으로 나눕니다. 정답이 앞에 있을수록 1에 가까워집니다." },
+  { label: "질의 1", summary: "첫 정답 2위 → 1/2", note: "1위는 정답이 아니고 2위에서 첫 정답이 나왔다. 순위를 뒤집은 1/2을 기여로 둔다." },
+  { label: "질의 2", summary: "첫 정답 1위 → 1", note: "맨 앞이 바로 정답이면 기여는 1이다. 뒤에 정답이 더 있어도 첫 번째만 본다." },
+  { label: "질의 3", summary: "창 안에 없음 → 0", note: "평가 창 안에서 정답을 못 찾으면 찾지 못한 것으로 치고 기여는 0이다." },
+  { label: "질의 수로 나눔", summary: `(0.5 + 1 + 0) / 3 = ${MRR}`, note: "세 기여를 더해 질의 수 3으로 나눈다. 정답이 앞에 있을수록 1에 가까워진다." },
 ] as const;
 
 export default function MrrViz() {
   return (
     <SceneShell
       eyebrow="MRR"
-      title="질의마다 첫 정답의 순위를 뒤집어 평균을 냅니다"
-      description="한 줄이 질의 하나의 상위 결과이고 칸은 순위입니다. 창 크기 5칸은 그리기 위한 가정입니다."
+      title="질의마다 첫 정답의 순위를 뒤집어 평균을 낸다"
+      description="한 줄이 질의 하나의 상위 결과이고 칸은 순위다. 창 크기 5칸은 그림을 그리려고 둔 가정이다."
       ariaLabel="질의 세 개의 첫 정답 순위를 역수로 바꿔 평균 내는 과정"
       scenes={SCENES}
       render={(active) => (

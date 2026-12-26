@@ -1,0 +1,151 @@
+// 장면 1 problem, 장면 2 parsing, 장면 3 chunking, 장면 4 semantic-chunking, 장면 5 contextual-retrieval, 장면 6 pipeline, 장면 7 official-basis
+import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
+
+const ZOOM = {"path": ["4권 만들기", "문서 RAG", "수집과 청킹"], "origin": {"x": 222, "y": 99}} as const;
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-ingest",
+  tag: "수집과 청킹",
+  question: "새 규정은 어떻게 들어오나?",
+  scenes: [
+    {
+      label: "문제",
+      title: "파일을 새로 올리는 것으로 모자란다",
+      subtitle: "1절 · v16에서 v17로",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "old", "label": "v16 조각", "role": "이제 빠질 것", "x": 158, "y": 2, "tone": "warn"},
+          {"id": "src", "label": "공식 자료", "role": "확인한 범위", "x": 2, "y": 76, "tone": "muted"},
+        ],
+        edges: [{"from": "req", "to": "old"}, {"from": "req", "to": "src"}],
+        pulses: [{ "from": "req", "to": "old", "kind": "payload" as const }],
+        highlight: ["old"],
+        zoom: ZOOM,
+      },
+      takeaway: "**v16 조각**은 검색에서 빠져야 한다",
+      narration: "요청 하나가 환불 규정 v17이다. 질문은 v17을 찾고 인용은 원문 위치를 가리켜야 하며, v16 조각은 더 검색되면 안 된다.",
+      mentions: ["요청 하나", "v16 조각"],
+    },
+    {
+      label: "파싱",
+      title: "글자보다 구조와 좌표를 남긴다",
+      subtitle: "2절 · 구조 보존",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "old", "label": "v16 조각", "role": "이제 빠질 것", "x": 158, "y": 2, "tone": "muted"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "accent"},
+        ],
+        edges: [{"from": "req", "to": "old"}, {"from": "req", "to": "el"}],
+        pulses: [{ "from": "req", "to": "el", "kind": "payload" as const }],
+        highlight: ["el"],
+        zoom: ZOOM,
+      },
+      takeaway: "**구조 요소**에 원문 위치를 달아 둔다",
+      narration: "제목 계층, 표의 머리글과 행, 페이지와 offset을 함께 지켜 구조 요소로 만든다. 그래야 문장의 출처를 되짚는다.",
+      mentions: ["구조 요소"],
+    },
+    {
+      label: "고정 분할",
+      title: "길이와 겹침으로 자른다",
+      subtitle: "3절 · 고정 경계",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
+          {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "accent"},
+        ],
+        edges: [{"from": "req", "to": "el"}, {"from": "el", "to": "cut"}],
+        pulses: [{ "from": "el", "to": "cut", "kind": "payload" as const }],
+        highlight: ["cut"],
+        zoom: ZOOM,
+      },
+      takeaway: "**고정 조각**은 경계에서 문장을 놓칠 수 있다",
+      narration: "1,000 token을 size 500, overlap 50으로 자르면 고정 조각 3개가 된다. 겹침은 경계 손실을 줄일 뿐 없애지 못한다.",
+      mentions: ["고정 조각"],
+    },
+    {
+      label: "의미 분할",
+      title: "화제가 바뀌는 곳에서 나눈다",
+      subtitle: "4절 · 의미 경계",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
+          {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "muted"},
+          {"id": "sem", "label": "의미 경계", "role": "거리 95%", "x": 2, "y": 150, "tone": "accent"},
+        ],
+        edges: [{"from": "req", "to": "el"}, {"from": "el", "to": "cut"}, {"from": "el", "to": "sem"}],
+        pulses: [{ "from": "el", "to": "sem", "kind": "payload" as const }],
+        highlight: ["sem"],
+        zoom: ZOOM,
+      },
+      takeaway: "**의미 경계**는 거리가 튀는 자리다",
+      narration: "이웃 문장 묶음의 거리가 95 percentile을 넘는 곳을 의미 경계로 삼는다. 모든 문서에 맞는 값은 아니다.",
+      mentions: ["의미 경계"],
+    },
+    {
+      label: "문맥 보충",
+      title: "잘린 조각에 배경을 붙인다",
+      subtitle: "5절 · contextual",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
+          {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},
+          {"id": "ctx", "label": "문맥 prefix", "role": "50~100 token", "x": 2, "y": 224, "tone": "accent"},
+        ],
+        edges: [{"from": "req", "to": "el"}, {"from": "el", "to": "cut"}, {"from": "cut", "to": "ctx"}],
+        pulses: [{ "from": "cut", "to": "ctx", "kind": "payload" as const }],
+        highlight: ["ctx"],
+        zoom: ZOOM,
+      },
+      takeaway: "**문맥 prefix**는 원문과 따로 둔다",
+      narration: "조각만으로 알 수 없는 배경을 50~100 token의 문맥 prefix로 붙여 색인한다. 인용할 원문은 그대로 보존한다.",
+      mentions: ["문맥 prefix", "50~100 token"],
+    },
+    {
+      label: "반영",
+      title: "검증한 뒤에 옛 판을 내린다",
+      subtitle: "6절 · 증분 반영",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
+          {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},
+          {"id": "ctx", "label": "문맥 prefix", "role": "50~100 token", "x": 2, "y": 224, "tone": "base"},
+          {"id": "idx", "label": "index-v42", "role": "확인 뒤 전환", "x": 158, "y": 224, "tone": "accent"},
+        ],
+        edges: [{"from": "req", "to": "el"}, {"from": "el", "to": "cut"}, {"from": "cut", "to": "ctx"}, {"from": "ctx", "to": "idx"}],
+        pulses: [{ "from": "ctx", "to": "idx", "kind": "payload" as const }],
+        highlight: ["idx"],
+        zoom: ZOOM,
+      },
+      takeaway: "**index-v42**로 바꾼 뒤 v16을 뺀다",
+      narration: "새 조각을 staging에서 만들어 검증하고 alias를 index-v42로 옮긴다. 먼저 지우면 검색 공백이 생긴다.",
+      mentions: ["index-v42"],
+    },
+    {
+      label: "근거",
+      title: "수치는 공식 자료의 범위에서",
+      subtitle: "7절 · 확인한 것",
+      diagram: {
+        nodes: [
+          {"id": "req", "label": "요청 하나", "role": "환불 v17", "x": 2, "y": 2, "tone": "base"},
+          {"id": "src", "label": "공식 자료", "role": "확인한 범위", "x": 2, "y": 76, "tone": "accent"},
+          {"id": "el", "label": "구조 요소", "role": "표·위치 보존", "x": 158, "y": 76, "tone": "base"},
+          {"id": "cut", "label": "고정 조각", "role": "500·겹침 50", "x": 158, "y": 150, "tone": "base"},
+          {"id": "ctx", "label": "문맥 prefix", "role": "50~100 token", "x": 2, "y": 224, "tone": "base"},
+        ],
+        edges: [{"from": "req", "to": "el"}, {"from": "el", "to": "cut"}, {"from": "cut", "to": "ctx"}, {"from": "req", "to": "src"}],
+        pulses: [{ "from": "req", "to": "src", "kind": "payload" as const }],
+        highlight: ["src"],
+        zoom: ZOOM,
+      },
+      takeaway: "**공식 자료**의 수치는 우리 문서의 값이 아니다",
+      narration: "Anthropic의 실험과 LangChain, LlamaIndex의 API 계약이 공식 자료다. 조각 크기와 경계는 우리 질문으로 평가한다.",
+      mentions: ["공식 자료"],
+    },
+  ],
+};

@@ -21,31 +21,31 @@ const SCENES: readonly { label: string; summary: string; tau: number | null; not
     label: "순서: 부도가 모두 위에",
     summary: "ROC-AUC = 1.0",
     tau: null,
-    note: "ROC-AUC는 부도 1건과 정상 1건을 무작위로 뽑았을 때 부도가 더 높은 score를 받을 확률입니다. 100 × 900 = 90,000쌍 모두에서 부도(.51)가 정상(.49)보다 높으므로 1.0입니다.",
+    note: "ROC-AUC는 부도 1건과 정상 1건을 무작위로 뽑았을 때 부도 쪽 score가 더 높을 확률이다. 100 × 900 = 90,000쌍 모두에서 부도(.51)가 정상(.49)보다 높으니 1.0이다.",
   },
   {
-    label: "확률: 51%라고 말했지만",
+    label: "확률: 51%라고 했지만",
     summary: "Brier .2401",
     tau: null,
-    note: "Brier score는 보고한 probability와 실제 결과(부도 1, 정상 0)의 차이를 제곱해 평균한 값이고 낮을수록 좋습니다. 부도는 (1 − .51)², 정상은 (0 − .49)²로 모두 .2401입니다. 모든 신청에 실제 부도율 .10(100/1,000)을 똑같이 주는 비교 model(가정)은 순서를 전혀 가르지 못해도 Brier가 .09로 더 낮습니다.",
+    note: "Brier score는 보고한 probability와 실제 결과(부도 1, 정상 0)의 차이를 제곱해 평균한 값으로, 낮을수록 좋다. 부도는 (1 − .51)², 정상은 (0 − .49)²로 모두 .2401이다. 모든 신청에 실제 부도율 .10(100/1,000)을 똑같이 주는 비교 model(가정)은 순서를 전혀 가르지 못하는데도 Brier가 .09로 더 낮다.",
   },
   {
     label: "Threshold τ = .50",
     summary: "alert 100건 · 오류 0건",
     tau: 0.5,
-    note: "Score가 threshold τ 이상인 신청에만 alert를 겁니다. .51 묶음만 넘으므로 부도 100건이 모두 걸리고 정상은 하나도 걸리지 않습니다.",
+    note: "Score가 threshold τ 이상인 신청에만 alert를 건다. .51 묶음만 넘으니 부도 100건이 모두 걸리고 정상은 하나도 걸리지 않는다.",
   },
   {
     label: "Threshold τ = .52",
     summary: "alert 0건 · 놓친 부도 100건",
     tau: 0.52,
-    note: "τ를 .52로 올려도 두 묶음의 score와 순서는 그대로이고 action만 바뀝니다. 어느 묶음도 넘지 못해 부도 100건을 모두 놓칩니다(false negative). 정확도는 900/1,000 = 90%, 비용은 100 × 20 / 1,000 = 건당 2.0입니다.",
+    note: "τ를 .52로 올려도 두 묶음의 score와 순서는 그대로이고 action만 바뀐다. 어느 묶음도 넘지 못해 부도 100건을 모두 놓친다(false negative). 정확도는 900/1,000 = 90%, 비용은 100 × 20 / 1,000 = 건당 2.0이다.",
   },
   {
     label: "Threshold τ = .49",
     summary: "alert 1,000건 · 잘못 울린 정상 900건",
     tau: 0.49,
-    note: "τ를 .49로 내리면 두 묶음 모두 alert이고 정상 900건이 잘못 울립니다(false positive). 정확도는 10%로 .52보다 낮지만 비용은 900 × 1 / 1,000 = 건당 0.9로 더 낮습니다. Model A에서는 .50이 정확도와 비용 모두 가장 좋습니다.",
+    note: "τ를 .49로 내리면 두 묶음 모두 alert가 되어 정상 900건이 잘못 울린다(false positive). 정확도는 10%로 .52보다 낮지만 비용은 900 × 1 / 1,000 = 건당 0.9로 오히려 낮다. Model A에서는 .50이 정확도와 비용 모두 가장 좋다.",
   },
 ];
 
@@ -124,7 +124,7 @@ export default function ModelAThresholdViz() {
     <SceneShell
       eyebrow="Model A · 대출 1,000건"
       title="같은 Model A를 순서·확률·action으로 따로 채점하기"
-      description="부도 100건에 .51, 정상 900건에 .49를 준 Model A입니다. 칸 하나는 10건이고, 비용은 false positive 1, false negative 20으로 둡니다(가정 단위)."
+      description="부도 100건에 .51, 정상 900건에 .49를 준 Model A다. 칸 하나는 10건이고, 비용은 false positive 1, false negative 20으로 둔다(가정 단위)."
       ariaLabel="Model A의 ROC-AUC, Brier score, threshold별 alert와 비용"
       scenes={SCENES}
       render={(active) => {

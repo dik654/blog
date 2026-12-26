@@ -14,10 +14,10 @@ const RUN = BATCH_MEANS.reduce<number[]>(
 const fmt = (value: number) => (Math.round(value * 10) / 10).toString();
 
 const SCENES = [
-  { label: "시작", summary: "μrun = 0", note: "Backbone weight는 requires_grad=False로 고정했고 running mean buffer는 0에서 시작합니다. 아직 batch를 하나도 보지 않았습니다." },
-  { label: "첫 batch 평균 10", summary: `0.9×0 + 0.1×10 = ${fmt(RUN[1])}`, note: "Train mode라면 BatchNorm은 이전 buffer의 90%에 이번 batch 평균의 10%를 섞습니다. Weight는 그대로지만 buffer는 0에서 1로 움직였습니다." },
-  { label: "둘째 batch 평균 20", summary: `0.9×1 + 0.1×20 = ${fmt(RUN[2])}`, note: "같은 규칙을 한 번 더 적용하면 1에서 2.9가 됩니다. Gradient가 없어도 buffer는 batch를 볼 때마다 계속 바뀝니다." },
-  { label: "checksum 비교", summary: "weight 같음 · buffer 다름", note: "Weight checksum만 보면 “완전히 frozen”으로 보입니다. 하지만 evaluation은 바뀐 buffer로 정규화하므로 prediction이 달라질 수 있습니다. 그래서 parameter·buffer·prediction checksum을 함께 비교합니다." },
+  { label: "시작", summary: "μrun = 0", note: "Backbone weight는 requires_grad=False로 고정했고 running mean buffer는 0에서 시작한다. 아직 batch를 하나도 보지 않았다." },
+  { label: "첫 batch 평균 10", summary: `0.9×0 + 0.1×10 = ${fmt(RUN[1])}`, note: "Train mode라면 BatchNorm은 이전 buffer의 90%에 이번 batch 평균의 10%를 섞는다. Weight는 그대로인데 buffer는 0에서 1로 움직였다." },
+  { label: "둘째 batch 평균 20", summary: `0.9×1 + 0.1×20 = ${fmt(RUN[2])}`, note: "같은 규칙을 한 번 더 적용하면 1에서 2.9가 된다. Gradient가 없어도 buffer는 batch를 볼 때마다 계속 바뀐다." },
+  { label: "checksum 비교", summary: "weight 같음 · buffer 다름", note: "Weight checksum만 보면 “완전히 frozen”으로 보이지만, evaluation은 바뀐 buffer로 정규화하므로 prediction이 달라질 수 있다. 그래서 parameter·buffer·prediction checksum을 함께 비교한다." },
 ] as const;
 
 const W = 360;
@@ -41,8 +41,8 @@ export default function BufferDriftViz() {
   return (
     <SceneShell
       eyebrow="BatchNorm buffer · α=0.1"
-      title="Weight를 고정해도 running mean은 batch마다 움직입니다"
-      description="Running mean은 BatchNorm이 evaluation 때 정규화에 쓰는 이동 평균으로, gradient로 바뀌는 parameter가 아닌 buffer입니다. 아래 축의 회색 점은 관측한 batch 평균, 파란 삼각형은 buffer 값입니다."
+      title="Weight를 고정해도 running mean은 batch마다 움직인다"
+      description="Running mean은 BatchNorm이 evaluation 때 정규화에 쓰는 이동 평균으로, gradient로 바뀌는 parameter가 아니라 buffer다. 아래 축의 회색 점은 관측한 batch 평균, 파란 삼각형은 buffer 값이다."
       ariaLabel="BatchNorm running mean이 0에서 1, 2.9로 바뀌는 동안 weight는 그대로인 과정"
       scenes={SCENES}
       render={(active) => {

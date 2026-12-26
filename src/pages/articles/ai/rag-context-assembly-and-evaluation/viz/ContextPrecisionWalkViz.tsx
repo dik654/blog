@@ -26,24 +26,24 @@ function precisionAt(slots: readonly Slot[], k: number) {
 
 const SCENES = [
   {
-    label: "원 후보 순위에 관련 여부를 붙입니다",
+    label: "원래 후보 순위에 관련 여부를 붙인다",
     summary: "v = [0, 1, 0, 1]",
-    note: "v_k는 k번째 결과가 관련 있으면 1, 아니면 0입니다. 사후 판정상 q-732에는 d-17·d-04만 관련이 있어 2위와 4위가 1입니다.",
+    note: "v_k는 k번째 결과가 관련 있으면 1, 아니면 0이다. 사후 판정으로는 q-732에 d-17·d-04만 관련이 있어 2위와 4위가 1이다.",
   },
   {
-    label: "칸마다 k번째까지의 precision을 적습니다",
+    label: "칸마다 k번째까지의 precision을 적는다",
     summary: "0/1 · 1/2 · 1/3 · 2/4",
-    note: "P@k는 1위부터 k위까지 중 관련 결과의 비율입니다. 앞에서부터 한 칸씩 늘리며 다시 셉니다.",
+    note: "P@k는 1위부터 k위까지에서 관련 결과가 차지하는 비율이다. 앞에서부터 한 칸씩 늘리며 다시 센다.",
   },
   {
-    label: "관련 칸의 값만 골라 평균합니다",
+    label: "관련 칸의 값만 골라 평균한다",
     summary: "(0.5 + 0.5) / 2 = 0.5",
-    note: "v_k가 1인 2위·4위의 P@k만 더하고, top 4 안의 관련 항목 수 2로 나눕니다. 관련 근거가 뒤로 밀릴수록 이 평균이 작아집니다.",
+    note: "v_k가 1인 2위와 4위의 P@k만 더해, top 4 안의 관련 항목 수 2로 나눈다. 관련 근거가 뒤로 밀릴수록 이 평균은 작아진다.",
   },
   {
-    label: "최종 문맥에는 관련 근거만 남았습니다",
+    label: "최종 문맥에는 관련 근거만 남았다",
     summary: "(1 + 1) / 2 = 1.0",
-    note: "선택 뒤 [d-17, d-04]는 v=[1,1]이라 1.0입니다. 이 값만으로 답변이 옳다는 사실까지 보장하지는 않습니다.",
+    note: "선택한 뒤의 [d-17, d-04]는 v=[1,1]이라 1.0이다. 이 값만으로 답변이 옳다는 것까지 보장되지는 않는다.",
   },
 ] as const;
 
@@ -79,8 +79,8 @@ export default function ContextPrecisionWalkViz() {
   return (
     <SceneShell
       eyebrow="Context precision 계산"
-      title="관련 근거가 나온 자리의 precision만 평균합니다"
-      description="칸 하나가 검색 결과 한 건이고 왼쪽이 1위입니다. 관련 여부는 본문의 사후 판정(d-17·d-04만 관련)을 그대로 씁니다."
+      title="관련 근거가 나온 자리의 precision만 평균한다"
+      description="칸 하나가 검색 결과 한 건이고 왼쪽이 1위다. 관련 여부는 본문의 사후 판정(d-17·d-04만 관련)을 그대로 쓴다."
       ariaLabel="원 후보 순위에서 context precision 0.5, 최종 문맥에서 1.0을 계산"
       scenes={SCENES}
       render={(active) => {

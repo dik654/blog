@@ -57,32 +57,32 @@ const SCENES = [
   {
     label: "행 8개를 구간 4개로",
     summary: "고유값 8개 → 구간 4개",
-    note: "나이를 정렬해 구간마다 행이 2개씩 들어가게 경계를 정했습니다(가정). 이제 threshold 후보는 고유값 사이가 아니라 구간 사이 3곳뿐입니다.",
+    note: "나이를 정렬한 뒤 구간마다 행이 2개씩 들어가도록 경계를 잡았다(가정). 이제 threshold 후보는 고유값 사이가 아니라 구간 사이 3곳뿐이다.",
   },
   {
     label: "구간별 G·H 장부",
     summary: "parent: G=−2, H=4, S=0.8",
-    note: "각 행의 g와 h를 구간 안에서 더해 장부 한 줄로 접습니다. 장부를 모두 더하면 parent 통계 G=−2, H=4이고, split 전 score는 G²/(H+λ)=4/5=0.8입니다.",
+    note: "구간 안에서 행마다의 g와 h를 더해 장부 한 줄로 접는다. 장부를 모두 더하면 parent 통계 G=−2, H=4가 나오고, split 전 score는 G²/(H+λ)=4/5=0.8이다.",
   },
   {
     label: "경계 1 시험",
     summary: "Gain = ½(8+1−0.8)−2 = 2.1",
-    note: "왼쪽 누적은 구간 0 하나입니다. 오른쪽은 다시 더하지 않고 전체에서 왼쪽을 빼서 G=−2−(−4)=2, H=4−1=3을 얻습니다.",
+    note: "왼쪽 누적에는 구간 0 하나만 있다. 오른쪽은 다시 더할 필요 없이 전체에서 왼쪽을 빼면 G=−2−(−4)=2, H=4−1=3이 나온다.",
   },
   {
     label: "경계 2 시험",
     summary: "Gain = ½(12+5.333−0.8)−2 = 6.267",
-    note: "왼쪽 누적에 구간 1을 하나 더하는 것으로 끝납니다. 왼쪽 G=−6, H=2는 00절의 예와 같은 숫자라 score가 36/3=12입니다.",
+    note: "왼쪽 누적에 구간 1 하나만 더하면 끝이다. 왼쪽 G=−6, H=2가 00절의 예와 같은 숫자라 score도 36/3=12다.",
   },
   {
     label: "경계 3 시험",
     summary: "Gain = ½(2.25+0.5−0.8)−2 = −1.025",
-    note: "구간 2의 양수 g가 왼쪽 누적을 −3으로 되돌려 child score가 작아집니다. 개선분이 split cost γ=2를 갚지 못해 Gain이 음수입니다.",
+    note: "구간 2의 양수 g가 왼쪽 누적을 −3으로 되돌리면서 child score가 작아진다. 개선분이 split cost γ=2를 갚지 못해 Gain은 음수가 된다.",
   },
   {
     label: "후보 고르기",
     summary: "경계 2 채택 · 경계 3 버림",
-    note: "세 후보 중 Gain이 가장 큰 경계 2를 고르고, 음수인 경계 3은 버립니다. 이 Gain은 학습 rows의 local 근사에서 나온 값이므로 validation 개선까지 보장하지는 않습니다.",
+    note: "세 후보 가운데 Gain이 가장 큰 경계 2를 고르고, 음수인 경계 3은 버린다. 이 Gain은 학습 rows의 local 근사에서 나온 값이라 validation 개선까지 보장하지는 않는다.",
   },
 ] as const;
 
@@ -101,8 +101,8 @@ export default function HistogramGainScanViz() {
   return (
     <SceneShell
       eyebrow="Histogram builder의 prefix scan"
-      title="구간 장부를 왼쪽부터 누적하며 경계마다 Gain을 계산합니다"
-      description="한 칸이 한 구간(bin)이고 그 안의 작은 글자가 행입니다. 나이 값, 행별 g·h와 γ=2는 계산을 보이려는 가정이고, λ=1은 본문 값입니다. S는 01절의 child·parent score G²/(H+λ)입니다."
+      title="구간 장부를 왼쪽부터 쌓아 가며 경계마다 Gain을 계산한다"
+      description="한 칸이 한 구간(bin)이고 그 안의 작은 글자가 행이다. 나이 값, 행별 g·h와 γ=2는 계산을 보이려는 가정이며, λ=1은 본문 값이다. S는 01절의 child·parent score G²/(H+λ)를 말한다."
       ariaLabel="행 8개를 구간 4개로 접고 세 경계에서 split gain을 차례로 계산하는 과정"
       scenes={SCENES}
       render={(active) => {

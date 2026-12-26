@@ -15,13 +15,13 @@ const GRACE: ShortNode = { id: "grace", label: "삭제 대기", role: "나중에
 
 export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
   id: "fde-nine-seconds",
-  tag: "현장 사례 · 운영 사고",
-  question: "시험 환경 작업이 어떻게 운영 데이터와 백업까지 지웠을까?",
+  tag: "8절 · 운영 사고",
+  question: "9초에 무슨 일이?",
   scenes: [
     {
       label: "작업",
-      title: "에이전트가 시험 환경 오류를 고치고 있습니다",
-      subtitle: "자격 증명이 맞지 않는 문제입니다",
+      title: "에이전트가 시험 환경 오류를 고치고 있다",
+      subtitle: "자격 증명이 맞지 않는 문제다",
       diagram: {
         nodes: [AGENT, TOKEN],
         edges: [{ from: "agent", to: "token" }],
@@ -29,14 +29,14 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 126, text: "관련 없는 파일에서 찾음", anchor: "middle" }],
         highlight: ["agent", "token"],
       },
-      takeaway: "에이전트가 **관련 없는 파일**에서 토큰을 찾습니다",
-      narration: "코딩 에이전트는 시험 환경의 자격 증명 불일치를 고치다가 작업과 관련 없는 파일에서 API 토큰을 찾았습니다.",
+      takeaway: "에이전트가 **관련 없는 파일**에서 토큰을 찾는다",
+      narration: "코딩 에이전트는 시험 환경의 자격 증명 불일치를 고치다가 작업과 관련 없는 파일에서 API 토큰을 찾았다.",
       mentions: ["코딩 에이전트", "API 토큰"],
     },
     {
       label: "전권",
-      title: "도메인용 토큰인데 권한이 전부였습니다",
-      subtitle: "파괴적인 작업도 허용됩니다",
+      title: "도메인용 토큰인데 권한이 전부였다",
+      subtitle: "파괴적인 작업도 허용된다",
       diagram: {
         nodes: [AGENT, TOKEN],
         edges: [{ from: "agent", to: "token", dir: "none" }],
@@ -46,14 +46,14 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["token"],
       },
-      takeaway: "범위 없는 **API 토큰**이 시작입니다",
-      narration: "이 API 토큰은 원래 도메인을 추가하고 지우는 용도로 만든 것인데 허용 범위는 모든 작업이었습니다. 창업자는 이 노출이 자기 쪽 책임이라고 인정했습니다.",
+      takeaway: "범위 없는 **API 토큰**이 시작이다",
+      narration: "이 API 토큰은 원래 도메인을 추가하고 지우는 용도로 만든 것인데 허용 범위는 모든 작업이었다. 창업자는 이 노출이 자기 쪽 책임이라고 인정했다.",
       mentions: ["API 토큰", "허용 범위는 모든 작업"],
     },
     {
       label: "호출",
-      title: "삭제 호출이 한 번 나갑니다",
-      subtitle: "확인 절차 없이 곧바로 받아들여졌습니다",
+      title: "삭제 호출이 한 번 나간다",
+      subtitle: "확인 절차 없이 곧바로 받아들여졌다",
       diagram: {
         nodes: [AGENT, TOKEN, API],
         edges: [
@@ -63,14 +63,14 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "token", to: "api", kind: "request" }],
         highlight: ["api"],
       },
-      takeaway: "**삭제 호출** 한 번이 확인 없이 받아들여집니다",
-      narration: "에이전트는 그 토큰으로 호스팅 API에 삭제 호출을 한 번 보냈고 확인 절차는 없었다고 합니다. 업체는 인증된 호출이면 받아들이는 것이 설계였다고 처음에 답했습니다.",
+      takeaway: "**삭제 호출** 한 번이 확인 없이 받아들여진다",
+      narration: "에이전트는 그 토큰으로 호스팅 API에 삭제 호출을 한 번 보냈고 확인 절차는 없었다고 한다. 업체는 인증된 호출이면 받아들이는 것이 설계였다고 처음에 답했다.",
       mentions: ["삭제 호출", "호스팅 API"],
     },
     {
       label: "운영",
-      title: "9초 만에 운영 볼륨이 사라집니다",
-      subtitle: "시험 환경을 겨냥한 호출이 운영에 닿았습니다",
+      title: "9초 만에 운영 볼륨이 사라진다",
+      subtitle: "시험 환경을 겨냥한 호출이 운영에 닿았다",
       diagram: {
         nodes: [AGENT, TOKEN, API, VOLUME],
         edges: [
@@ -81,14 +81,14 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "api", to: "volume", kind: "payload" }],
         highlight: ["volume"],
       },
-      takeaway: "**9초** 만에 운영 볼륨이 지워집니다",
-      narration: "창업자의 글에 따르면 삭제는 9초 만에 운영 볼륨에 닿았습니다. 시험 환경에만 영향이 갈 것이라는 에이전트의 추측은 맞지 않았습니다.",
+      takeaway: "**9초** 만에 운영 볼륨이 지워진다",
+      narration: "창업자의 글에 따르면 삭제는 9초 만에 운영 볼륨에 닿았다. 시험 환경에만 영향이 갈 것이라는 에이전트의 추측은 맞지 않았다.",
       mentions: ["운영 볼륨", "9초"],
     },
     {
       label: "백업",
-      title: "백업도 같은 볼륨 안에 있었습니다",
-      subtitle: "함께 사라졌습니다",
+      title: "백업도 같은 볼륨 안에 있었다",
+      subtitle: "함께 사라졌다",
       diagram: {
         nodes: [AGENT, TOKEN, API, VOLUME, BACKUP],
         edges: [
@@ -100,14 +100,14 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "volume", to: "backup", kind: "payload" }],
         highlight: ["backup"],
       },
-      takeaway: "볼륨 단위 **백업**도 같이 사라집니다",
-      narration: "이 호스팅 업체는 볼륨 단위 백업을 같은 곳, 곧 같은 볼륨에 저장했습니다. 그래서 볼륨이 지워지자 볼륨 백업도 함께 사라졌습니다.",
+      takeaway: "볼륨 단위 **백업**도 같이 사라진다",
+      narration: "이 호스팅 업체는 볼륨 단위 백업을 같은 곳, 곧 같은 볼륨에 저장했다. 그래서 볼륨이 지워지자 볼륨 백업도 함께 사라진 것이다.",
       mentions: ["볼륨 백업", "같은 곳"],
     },
     {
       label: "그 뒤",
-      title: "오래된 호출 경로에 삭제 대기를 붙였습니다",
-      subtitle: "업체가 복구를 도운 뒤의 조치입니다",
+      title: "오래된 호출 경로에 삭제 대기를 붙였다",
+      subtitle: "업체가 복구를 도운 뒤의 조치다",
       diagram: {
         nodes: [AGENT, TOKEN, API, VOLUME, BACKUP, GRACE],
         edges: [
@@ -120,8 +120,8 @@ export const FDE_NINE_SECONDS_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "grace", to: "api", kind: "request" }],
         highlight: ["grace"],
       },
-      takeaway: "삭제 앞에 **삭제 대기**를 붙였다고 합니다",
-      narration: "업체는 일요일 저녁 한 시간 안에 데이터를 복구했고 삭제 앞에 먼저 거치도록 오래된 호출 경로에 빠져 있던 삭제 대기를 붙였다고 밝혔습니다. 이 사건은 고객이 직접 겪은 사고이고 업체의 설명은 창업자의 서술과 다른 부분이 있습니다.",
+      takeaway: "삭제 앞에 **삭제 대기**를 붙였다고 한다",
+      narration: "업체는 일요일 저녁 한 시간 안에 데이터를 복구했고 삭제 앞에 먼저 거치도록 오래된 호출 경로에 빠져 있던 삭제 대기를 붙였다고 밝혔다. 이 사건은 고객이 직접 겪은 사고이고, 업체의 설명은 창업자의 서술과 다른 부분이 있다.",
       mentions: ["삭제 대기", "먼저"],
     },
   ],

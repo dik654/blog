@@ -9,7 +9,7 @@ export default function GenerationViz() {
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
       <figcaption>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Context assembly</p>
-        <p className="mt-1 font-semibold">8,192 token을 먼저 장부로 나누고 근거를 예산 안에 배치합니다</p>
+        <p className="mt-1 font-semibold">8,192 token을 먼저 장부로 나누고 근거를 예산 안에 놓기</p>
       </figcaption>
       <div className="mt-5 divide-y divide-border border-y border-border">
         {lanes.map(([name, detail, tokens]) => (

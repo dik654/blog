@@ -6,11 +6,11 @@ import KdSceneShell from "./KdSceneShell";
  * 제곱 차이를 B·L·C_t로 나눠 평균합니다. 그림의 층 위치는 예시이며 본문은 어느 층인지 정하지 않습니다.
  */
 const SCENES = [
-  { label: "좌표계가 다른 두 모델", summary: "24층 × 1024 vs 12층 × 384", note: "막대 하나가 한 층이고 막대 폭이 그 층의 channel 수입니다(가정 규모). 층 수도 폭도 달라 같은 번호의 층을 그대로 짝지을 수 없습니다." },
-  { label: "층 쌍 고르기", summary: "ℓt ↔ ℓs 를 선언", note: "어느 teacher 층(ℓt)을 어느 student 층(ℓs)과 비교할지 먼저 정합니다. 강조한 위치는 예시일 뿐이고, 본문은 특정 층을 정하지 않습니다. Token·위치도 같은 방식으로 맞춥니다." },
-  { label: "폭이 달라 뺄 수 없음", summary: "384 − 1024 → shape 불일치", note: "한 position에서 student hidden은 384개 값, teacher hidden은 1024개 값입니다. 원소 수가 달라 두 벡터를 그대로 뺄 수 없습니다." },
-  { label: "Projection r_φ", summary: "384 → 1024", note: "학습되는 projection r_φ가 student 벡터를 1024개 값으로 보냅니다. 이제 뺄셈은 가능하지만, shape가 같아졌다는 것이 두 값의 의미가 같다는 증명은 아닙니다." },
-  { label: "차이를 평균", summary: "‖Δ‖² ÷ (B·L·C_t)", note: "대응한 모든 example(B)·position(L)·teacher channel(C_t)에서 제곱 차이를 더하고 원소 수로 나눕니다. Padding position은 mask로 뺍니다. 결과는 output metric과 ablation으로 다시 확인합니다." },
+  { label: "좌표계가 다른 두 모델", summary: "24층 × 1024 vs 12층 × 384", note: "막대 하나가 층 하나이고, 막대 폭은 그 층의 channel 수다(가정 규모). 층 수도 폭도 달라서 번호가 같은 층끼리 그냥 짝지을 수는 없다." },
+  { label: "층 쌍 고르기", summary: "ℓt ↔ ℓs 를 선언", note: "어느 teacher 층(ℓt)을 어느 student 층(ℓs)과 비교할지부터 정한다. 강조한 위치는 예시일 뿐이고 본문은 특정 층을 정하지 않는다. Token과 위치도 같은 방식으로 맞춘다." },
+  { label: "폭이 달라 뺄 수 없음", summary: "384 − 1024 → shape 불일치", note: "Position 하나에서 student hidden은 값이 384개, teacher hidden은 1024개다. 원소 수가 달라 두 벡터를 그대로 뺄 수 없다." },
+  { label: "Projection r_φ", summary: "384 → 1024", note: "학습되는 projection r_φ가 student 벡터를 1024개 값으로 보낸다. 이제 뺄셈은 할 수 있지만, shape가 같아졌다고 두 값의 뜻이 같다는 증명은 되지 않는다." },
+  { label: "차이를 평균", summary: "‖Δ‖² ÷ (B·L·C_t)", note: "짝지은 모든 example(B)·position(L)·teacher channel(C_t)에서 제곱 차이를 더해 원소 수로 나눈다. Padding position은 mask로 뺀다. 결과는 output metric과 ablation으로 다시 확인한다." },
 ] as const;
 
 const TEACHER_LAYERS = 24;
@@ -75,8 +75,8 @@ function Vectors({ active }: { active: number }) {
         note={projected ? "projection 뒤 · 1024개 값" : "position 하나 · 384개 값"}
       />
       <div className="rounded-lg border border-border bg-background px-3 py-2 text-xs leading-5">
-        {active === 2 && <span className="font-semibold text-red-700 dark:text-red-400">원소 수가 달라 뺄셈이 정의되지 않습니다.</span>}
-        {active === 3 && <span className="font-semibold">Δ = H_t − r_φ(H_s) 를 계산할 수 있습니다. 의미 일치는 아직 모릅니다.</span>}
+        {active === 2 && <span className="font-semibold text-red-700 dark:text-red-400">원소 수가 달라 뺄셈이 정의되지 않는다.</span>}
+        {active === 3 && <span className="font-semibold">Δ = H_t − r_φ(H_s) 를 계산할 수 있다. 뜻까지 맞는지는 아직 모른다.</span>}
         {active === 4 && (
           <span className="font-mono">
             L_feat = Σ Δ² ÷ (B × L × 1024)
@@ -91,8 +91,8 @@ export default function FeatureBridgeViz() {
   return (
     <KdSceneShell
       eyebrow="Feature bridge"
-      title="층을 짝짓고 폭을 맞춘 뒤에야 hidden feature를 뺄 수 있습니다"
-      description="Hidden feature는 층 하나가 position마다 내는 값의 묶음이고, 그 개수가 channel 수입니다. 규모는 본문의 (가정) teacher 24층·1024 channel과 student 12층·384 channel입니다."
+      title="층을 짝짓고 폭을 맞춘 뒤에야 hidden feature를 뺄 수 있다"
+      description="Hidden feature는 층 하나가 position마다 내는 값의 묶음이고, 그 개수가 channel 수다. 규모는 본문의 (가정) teacher 24층·1024 channel과 student 12층·384 channel이다."
       ariaLabel="Teacher와 student hidden feature를 층 쌍 선택과 projection으로 비교하는 순서"
       scenes={SCENES}
       render={(active) => (

@@ -44,7 +44,7 @@ const SCENES = [
   {
     label: "1단계 · mask 만들기",
     summary: `τ = ${f2(STEP1.tau)} → M⁽¹⁾ = ${list(STEP1.mask)}`,
-    note: `처음에는 prior가 모두 1이라 score가 그대로 u가 됩니다. sparsemax는 모든 값에서 같은 τ를 빼고 0 아래는 0으로 자르며, τ는 남은 값의 합이 1이 되게 고릅니다. 여기서는 τ = ${f2(STEP1.tau)}이라 연체·직업이 정확히 0이 됩니다.`,
+    note: `처음에는 prior가 모두 1이라 score가 u 그대로다. sparsemax는 모든 값에서 같은 τ를 빼고 0 아래는 0으로 잘라 내며, τ는 남은 값의 합이 1이 되도록 고른다. 여기서는 τ = ${f2(STEP1.tau)}이라 연체·직업이 정확히 0이 된다.`,
     rows: [
       { label: "prior P⁽⁰⁾", values: ONES, kind: "prior" },
       { label: "score (가정)", values: SCORE, kind: "input" },
@@ -55,7 +55,7 @@ const SCENES = [
   {
     label: "γ = 1 · prior 깎기",
     summary: `P⁽¹⁾ = ${list(P1_G1)}`,
-    note: "γ = 1이면 이번에 쓴 만큼 그대로 깎습니다. 0.65를 받은 소득은 다음 prior가 0.35로, 고르지 않은 연체·직업은 1로 남습니다.",
+    note: "γ = 1이면 이번에 쓴 만큼을 그대로 깎는다. 0.65를 받은 소득의 다음 prior는 0.35가 되고, 고르지 않은 연체·직업은 1로 남는다.",
     rows: [
       { label: "prior P⁽⁰⁾", values: ONES, kind: "prior" },
       { label: "mask M⁽¹⁾", values: STEP1.mask, kind: "mask" },
@@ -66,7 +66,7 @@ const SCENES = [
   {
     label: "γ = 1 · 2단계 mask",
     summary: `M⁽²⁾ = ${list(STEP2_G1.mask)}`,
-    note: `prior 효과만 보려고 2단계 score를 1단계와 같게 두었습니다(가정). 같은 score여도 소득의 u가 낮아져 τ = ${f2(STEP2_G1.tau)}이 되고, 1단계에서 0이던 연체가 mask에 들어옵니다.`,
+    note: `prior의 효과만 보려고 2단계 score를 1단계와 같게 두었다(가정). score가 같아도 소득의 u가 낮아지면서 τ = ${f2(STEP2_G1.tau)}이 되고, 1단계에서 0이던 연체가 mask에 들어온다.`,
     rows: [
       { label: "prior P⁽¹⁾", values: P1_G1, kind: "prior" },
       { label: "score (가정)", values: SCORE, kind: "input" },
@@ -77,7 +77,7 @@ const SCENES = [
   {
     label: "γ = 1.5 (가정) · 2단계 mask",
     summary: `M⁽²⁾ = ${list(STEP2_G15.mask)}`,
-    note: `γ를 1.5로 키우면 소득의 prior가 ${f2(P1_G15[0])}로 덜 깎여 2단계도 소득·부채를 다시 고릅니다. 같은 feature를 다시 쓸 여지가 생긴 것이며, γ를 키운다고 일반화 성능이 단조롭게 좋아지지는 않습니다.`,
+    note: `γ를 1.5로 키우면 소득의 prior가 ${f2(P1_G15[0])}까지만 깎여 2단계도 소득·부채를 다시 고른다. 같은 feature를 다시 쓸 여지가 생긴 것인데, γ를 키운다고 일반화 성능이 계속 좋아지지는 않는다.`,
     rows: [
       { label: "prior P⁽¹⁾", values: P1_G15, kind: "prior" },
       { label: "score (가정)", values: SCORE, kind: "input" },
@@ -93,8 +93,8 @@ export default function TabNetPriorViz() {
   return (
     <SceneShell
       eyebrow="prior와 mask"
-      title="이번 단계에 많이 쓴 feature는 다음 단계에서 덜 뽑힙니다"
-      description="한 고객 row의 특성 4개로 두 단계를 계산합니다. 각 단계 뒤 prior는 P⁽ˢ⁾ = P⁽ˢ⁻¹⁾ ⊙ (γ − M⁽ˢ⁾)로 갱신되며, γ는 같은 feature를 다시 쓸 여지를 정하는 relaxation parameter(1 이상)입니다. 막대 길이는 0~1.5 눈금이고, score와 γ = 1.5는 설명용 가정입니다. ⊙는 같은 칸끼리 곱하기입니다."
+      title="이번 단계에 많이 쓴 feature는 다음 단계에서 덜 뽑힌다"
+      description="고객 row 하나의 특성 4개로 두 단계를 계산한다. 각 단계 뒤의 prior는 P⁽ˢ⁾ = P⁽ˢ⁻¹⁾ ⊙ (γ − M⁽ˢ⁾)로 갱신하고, γ는 같은 feature를 다시 쓸 여지를 정하는 relaxation parameter(1 이상)다. 막대 길이는 0~1.5 눈금이며 score와 γ = 1.5는 설명을 위한 가정이다. ⊙는 같은 칸끼리의 곱이다."
       ariaLabel="TabNet의 prior 갱신과 sparsemax mask를 두 단계에 걸쳐 계산"
       scenes={SCENES}
       render={(active) => {

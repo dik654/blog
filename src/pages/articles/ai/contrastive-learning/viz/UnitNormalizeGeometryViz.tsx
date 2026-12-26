@@ -13,10 +13,10 @@ const SHORT_UNIT = normalize2d(SHORT);
 const { projection, reference, norm, unit, cosine } = PROJECTION_FIXTURE;
 
 const SCENES = [
-  { label: "z̃=(3,4)는 길이 5", summary: `√(3²+4²) = ${norm}`, note: "Projection head가 낸 z̃=(3,4)를 원점에서 그은 화살표입니다. 가로 3칸, 세로 4칸이므로 길이(L2 norm)는 5입니다." },
-  { label: "길이로 나누면 z=(0.6,0.8)", summary: `(3/5, 4/5) = (${unit[0]}, ${unit[1]})`, note: "각 성분을 길이 5로 나누면 같은 방향을 유지한 채 길이 1인 원 위의 점 z에 닿습니다. 오른쪽은 그 원을 확대한 그림입니다." },
-  { label: "길이만 다른 vector도 같은 z", summary: `(1.5,2) → 길이 ${SHORT_NORM} → (${SHORT_UNIT[0]}, ${SHORT_UNIT[1]})`, note: "같은 방향이고 길이만 2.5인 (1.5,2)(가정)도 정규화하면 같은 z가 됩니다. 정규화 뒤에는 길이 차이가 비교에서 사라집니다." },
-  { label: "r=(1,0)과의 cosine은 0.6", summary: `${unit[0]}×1 + ${unit[1]}×0 = ${cosine}`, note: "비교 기준 r=(1,0)도 길이 1인 vector이므로 두 unit vector의 내적이 곧 cosine입니다. z를 r 방향으로 내린 그림자의 길이 0.6이 그 값이며, 1이면 같은 방향, 0이면 직각입니다." },
+  { label: "z̃=(3,4)는 길이 5", summary: `√(3²+4²) = ${norm}`, note: "Projection head가 낸 z̃=(3,4)를 원점에서 그은 화살표다. 가로 3칸, 세로 4칸이니 길이(L2 norm)는 5다." },
+  { label: "길이로 나누면 z=(0.6,0.8)", summary: `(3/5, 4/5) = (${unit[0]}, ${unit[1]})`, note: "성분마다 길이 5로 나누면 방향은 그대로인 채 길이 1인 원 위의 점 z에 닿는다. 오른쪽 그림은 그 원을 확대한 것이다." },
+  { label: "길이만 다른 vector도 같은 z", summary: `(1.5,2) → 길이 ${SHORT_NORM} → (${SHORT_UNIT[0]}, ${SHORT_UNIT[1]})`, note: "방향이 같고 길이만 2.5인 (1.5,2)(가정)도 정규화하면 똑같은 z가 된다. 정규화한 뒤에는 길이 차이가 비교에서 사라진다." },
+  { label: "r=(1,0)과의 cosine은 0.6", summary: `${unit[0]}×1 + ${unit[1]}×0 = ${cosine}`, note: "비교 기준 r=(1,0)도 길이 1인 vector라서 두 unit vector의 내적이 곧 cosine이다. z를 r 방향으로 내린 그림자의 길이 0.6이 그 값인데, 1이면 같은 방향이고 0이면 직각이다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -46,8 +46,8 @@ export default function UnitNormalizeGeometryViz() {
   return (
     <SceneShell
       eyebrow="정규화의 기하"
-      title="길이는 지우고 방향만 남겨 cosine을 잽니다"
-      description="왼쪽은 원래 크기, 오른쪽은 길이 1인 원을 확대한 그림입니다. 숫자는 아래 계산 장부와 같은 설명용 fixture입니다."
+      title="길이는 지우고 방향만 남겨 재는 cosine"
+      description="왼쪽은 원래 크기, 오른쪽은 길이 1인 원을 확대한 그림이다. 숫자는 아래 계산 장부와 같은 설명용 fixture다."
       ariaLabel="z̃=(3,4)를 길이 5로 나눠 z=(0.6,0.8)을 만들고 r=(1,0)과 cosine 0.6을 구하는 과정"
       scenes={SCENES}
       render={(active) => {

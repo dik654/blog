@@ -16,19 +16,19 @@ const pct = (value: number, digits: number) => `${(value * 100).toFixed(digits)}
 
 const SCENES = [
   {
-    label: "한 칸 안에서 range 밖 원소를 셉니다",
+    label: "한 칸에서 range 밖 원소 세기",
     summary: `${CELL_OUT} / ${CELL_N} = ${pct(CELL_RHO, 0)}`,
-    note: "Layer 20의 긴 한국어 slice만 떼어 봅니다. Validation 원소 하나하나가 그 layer의 range R 안에 들면 0, 밖이면 1로 표시하고 1의 개수를 원소 수로 나눕니다. 원소 25개 중 1개는 설명용 가정이며, 비율 4%는 본문의 값입니다.",
+    note: "Layer 20의 긴 한국어 slice만 떼어 본다. Validation 원소 하나하나를 그 layer의 range R 안이면 0, 밖이면 1로 표시하고 1의 개수를 원소 수로 나눈다. 원소 25개 중 1개는 설명용 가정이고, 비율 4%는 본문의 값이다.",
   },
   {
-    label: "전체 0.01%와 한 칸 4%는 함께 성립합니다",
+    label: "전체 0.01%와 한 칸 4%는 함께 성립한다",
     summary: `그 칸 ≤ 전체의 ${pct(MAX_SHARE, 2)}`,
-    note: `작은 칸 400개 전체가 validation 원소 전체이고 칸 하나가 그 ${pct(MAX_SHARE, 2)}입니다. 4%가 range 밖인 칸이 전체의 ${pct(MAX_SHARE, 2)}를 차지하고 나머지 칸이 모두 0이라면 전체 비율이 4% × ${pct(MAX_SHARE, 2)} = 0.01%가 됩니다. 반대로 전체가 0.01%라면 4%인 칸은 전체의 0.25%를 넘을 수 없습니다.`,
+    note: `작은 칸 400개를 모두 합치면 validation 원소 전체이고, 칸 하나가 그 ${pct(MAX_SHARE, 2)}다. 4%가 range 밖인 칸이 전체의 ${pct(MAX_SHARE, 2)}를 차지하고 나머지 칸이 모두 0이면 전체 비율은 4% × ${pct(MAX_SHARE, 2)} = 0.01%가 된다. 거꾸로 전체가 0.01%라면 4%인 칸은 전체의 0.25%를 넘지 못한다.`,
   },
   {
-    label: "평균 대신 최대값이 그 칸을 집어냅니다",
+    label: "평균이 아닌 최대값이 그 칸을 집어낸다",
     summary: `ρ_worst = ${pct(CELL_RHO, 0)} · 평균 ${pct(OVERALL_RHO, 2)}`,
-    note: "모든 layer·slice의 비율 중 최대값을 남기면 평균에 묻힌 칸이 드러납니다. 그 칸에 대해서는 표본 보강과 higher precision bypass를 같은 validation에서 비교합니다. 낮은 saturation이 task quality를 보장하지는 않습니다.",
+    note: "모든 layer·slice의 비율 가운데 최대값을 남기면 평균에 묻혔던 칸이 드러난다. 그 칸은 표본 보강과 higher precision bypass를 같은 validation에서 비교한다. saturation이 낮다고 task quality가 보장되지는 않는다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export default function PtqWorstSliceViz() {
   return (
     <SceneShell
       eyebrow="Saturation coverage"
-      title="전체 0.01% 안에 4%짜리 칸이 숨을 수 있습니다"
-      description="Saturation은 값이 scale이 표현할 수 있는 range R 밖으로 나가 끝값에 잘리는 일입니다. 점·칸 개수는 설명용 가정이고, 0.01%와 4%는 본문의 사례 값이며, 0.25%는 두 값에서 나눈 결과입니다."
+      title="전체 0.01% 안에 4%짜리 칸이 숨을 수 있다"
+      description="Saturation은 값이 scale로 표현할 수 있는 range R을 벗어나 끝값에 잘리는 일이다. 점·칸 개수는 설명용 가정이고, 0.01%와 4%는 본문의 사례 값이며, 0.25%는 두 값을 나눠 얻었다."
       ariaLabel="한 layer·slice의 포화 비율 계산과 전체 평균에 숨는 최악 칸"
       scenes={SCENES}
       render={(active) => {

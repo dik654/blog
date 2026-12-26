@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const LABELS = ["Patch 나누기", "Token 투영", "순서 넣기", "Encoder 읽기"] as const;
 
 const NOTES = [
-  "224px 한 변을 16px 간격으로 나누면 세로 14칸, 가로 14칸입니다. 그래서 patch는 196개입니다.",
-  "Patch 하나에는 16×16×3=768개 값이 있습니다. 모든 patch가 같은 projection을 거쳐 D차원 token이 됩니다.",
-  "196개 patch token 앞에 [CLS] 하나를 붙이고 각 자리에 position embedding을 더하면 sequence 길이는 197입니다.",
-  "Transformer encoder는 길이 197을 유지하며 token 사이 관계를 갱신합니다. 마지막에는 [CLS] 출력 하나를 K개 class logit으로 바꿉니다.",
+  "224px 한 변을 16px 간격으로 나누면 세로 14칸, 가로 14칸이다. 그래서 patch는 196개다.",
+  "Patch 하나에는 16×16×3=768개의 값이 있다. 모든 patch가 같은 projection을 거쳐 D차원 token이 된다.",
+  "patch token 196개 앞에 [CLS] 하나를 붙이고 자리마다 position embedding을 더하면 sequence 길이는 197이다.",
+  "Transformer encoder는 길이 197을 유지하며 token 사이 관계를 갱신한다. 마지막에는 [CLS] 출력 하나를 K개 class logit으로 바꾼다.",
 ] as const;
 
 const STATIC_STEPS = [
@@ -165,8 +165,8 @@ export default function VisionTransformerTraceViz() {
   return (
     <VizFrame documentFlow
       eyebrow="이미지 하나 추적"
-      title="224×224×3 이미지가 길이 197의 token sequence로 바뀝니다"
-      description="재생하거나 장면을 고른 뒤, 같은 이미지의 shape가 어디에서 바뀌는지 왼쪽부터 따라갑니다."
+      title="224×224×3 이미지가 길이 197의 token sequence로 바뀐다"
+      description="재생하거나 장면을 고르면서, 같은 이미지의 shape가 어디에서 바뀌는지 왼쪽부터 따라간다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

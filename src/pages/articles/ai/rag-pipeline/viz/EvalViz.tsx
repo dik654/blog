@@ -11,7 +11,7 @@ export default function EvalViz() {
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
       <figcaption>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Layered evaluation</p>
-        <p className="mt-1 font-semibold">낮은 점수를 “RAG가 나쁘다”로 뭉개지 않고 고칠 stage까지 연결합니다</p>
+        <p className="mt-1 font-semibold">낮은 점수를 “RAG가 나쁘다”로 뭉개지 말고 고칠 stage까지 잇기</p>
       </figcaption>
       <div className="mt-4 grid border-y border-border sm:hidden">
         {rows.map(([stage, question, evidence, owner], index) => (

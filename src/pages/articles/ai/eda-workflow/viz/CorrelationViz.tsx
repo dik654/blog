@@ -7,7 +7,7 @@ export default function CorrelationViz() {
   return (
     <div data-viz data-viz-canvas className="min-w-0 rounded-lg border border-border/70 bg-background p-4 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Association, not causation</p>
-      <h3 className="mt-1 text-lg font-semibold text-foreground">하나의 상관계수로 관계를 확정하지 않습니다</h3>
+      <h3 className="mt-1 text-lg font-semibold text-foreground">상관계수 하나로는 관계를 확정하지 않는다</h3>
       <div className="mt-5 min-w-0 overflow-hidden rounded-lg border border-border/70">
         {rows.map(([method, sees, limit], index) => (
           <div key={method} className={"grid gap-2 p-4 sm:grid-cols-[0.7fr_1fr_1.5fr] " + (index ? "border-t border-border/60" : "")}>

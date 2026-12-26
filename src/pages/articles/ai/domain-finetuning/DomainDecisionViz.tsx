@@ -88,24 +88,24 @@ function FlowArrow({ active, label }: { active: boolean; label: string }) {
 
 export function DomainAdaptationTraceViz() {
   const labels = [
-    "요청이 현재 사실과 근거를 함께 요구합니다",
-    "가중치만 읽은 모델은 이전 규정을 답합니다",
-    "검색기가 현재 문서 revision을 context에 넣습니다",
-    "같은 가중치가 현재 조항과 근거를 함께 반환합니다",
+    "요청은 현재 사실과 근거를 함께 요구한다",
+    "가중치만 읽은 모델은 이전 규정을 답한다",
+    "검색기가 현재 문서 revision을 context에 넣는다",
+    "같은 가중치가 현재 조항과 근거를 함께 돌려준다",
   ] as const;
   const notes = [
-    `설명용 요청은 “${FIXTURE.request}”입니다. 현재 정보와 source revision이 모두 완료 조건입니다.`,
-    "Model weight에는 학습 당시의 패턴만 있습니다. 최신 문서가 입력에 없으므로 이전 규정을 답하고 근거를 연결하지 못합니다.",
-    `검색기는 ${FIXTURE.sourceRevision} 문서를 찾아 passage와 source revision을 요청 context에 붙입니다. Model weight는 바꾸지 않습니다.`,
-    "출력은 현재 조항과 문서 revision을 함께 담습니다. 바뀐 상태는 모델이 아니라 요청 시점의 외부 context입니다.",
+    `설명용 요청은 “${FIXTURE.request}”다. 현재 정보와 source revision이 모두 있어야 끝난 것이다.`,
+    "Model weight에는 학습 당시의 패턴만 들어 있다. 최신 문서가 입력에 없으니 이전 규정을 답하고 근거도 연결하지 못한다.",
+    `검색기는 ${FIXTURE.sourceRevision} 문서를 찾아 passage와 source revision을 요청 context에 붙인다. Model weight는 건드리지 않는다.`,
+    "출력에는 현재 조항과 문서 revision이 함께 담긴다. 바뀐 것은 모델이 아니라 요청 시점의 외부 context다.",
   ] as const;
 
   return (
     <Scene
       id="domain-adaptation-trace"
       eyebrow="One request"
-      title="최신 정책 질문은 모델을 다시 학습하지 않고 외부 근거로 회복됩니다"
-      description="한 요청이 가중치만 읽을 때와 versioned 문서를 함께 읽을 때 무엇이 달라지는지 따라갑니다."
+      title="최신 정책 질문은 재학습 없이 외부 근거로 풀린다"
+      description="같은 요청이 가중치만 읽을 때와 versioned 문서를 함께 읽을 때 무엇이 달라지는지 따라가 보자."
       labels={labels}
       notes={notes}
     >
@@ -170,8 +170,8 @@ export function GapOwnershipMap() {
   return (
     <VizFrame documentFlow
       eyebrow="State boundary"
-      title="같은 ‘도메인 성능 저하’도 잘못된 상태의 위치가 다릅니다"
-      description="왼쪽 실패에서 시작해 상태 저장 위치와 그 상태를 바꾸는 개입을 같은 행으로 읽습니다."
+      title="‘도메인 성능 저하’라도 틀린 상태의 위치는 제각각"
+      description="왼쪽의 실패에서 출발해, 상태가 저장된 위치와 그 상태를 바꾸는 개입을 같은 행에서 읽는다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-4 sm:!p-7"
     >
@@ -207,24 +207,24 @@ function stageStatus(index: number, active: number) {
 
 export function InterventionFunnelViz() {
   const labels = [
-    "서로 다른 상태를 바꾸는 다섯 후보를 만듭니다",
-    "현재 문서 근거를 반환하지 못하는 후보를 먼저 뺍니다",
-    "Target gain과 general regression 조건을 적용합니다",
-    "예산을 넘는 조합을 빼고 가장 작은 통과안을 고릅니다",
+    "서로 다른 상태를 바꾸는 후보 다섯 개",
+    "현재 문서 근거를 돌려주지 못하는 후보부터",
+    "Target gain과 general regression 조건 적용",
+    "예산을 넘는 조합을 빼고 남는 가장 작은 통과안",
   ] as const;
   const notes = [
-    "후보 이름부터 고르지 않고 요청 계약을 만족할 수 있는 개입을 모두 적습니다. 수치는 절차를 설명하기 위한 가정입니다.",
-    "Prompt only·continued pretraining·SFT는 이 사례의 현재 source revision을 직접 반환하지 못하므로 점수가 높아도 hard requirement에서 탈락합니다.",
-    "RAG와 RAG+SFT는 설명용 target gain 3 이상, general change -1 이상을 통과합니다. 실제 임계값은 대상 환경에서 정해야 합니다.",
-    "RAG+SFT는 설명용 cost 4로 예산 3을 넘습니다. RAG가 모든 조건을 만족하는 가장 작은 개입으로 남습니다.",
+    "후보 이름부터 고르지 않고, 요청 계약을 맞출 수 있는 개입을 모두 적는다. 숫자는 절차를 설명하려고 둔 가정이다.",
+    "Prompt only·continued pretraining·SFT는 이 사례의 현재 source revision을 직접 돌려주지 못하므로 점수가 높아도 hard requirement에서 떨어진다.",
+    "RAG와 RAG+SFT는 설명용 target gain 3 이상, general change -1 이상을 넘는다. 실제 임계값은 대상 환경에서 정해야 한다.",
+    "RAG+SFT는 설명용 cost가 4라서 예산 3을 넘는다. 조건을 모두 맞추는 가장 작은 개입으로 RAG가 남는다.",
   ] as const;
 
   return (
     <Scene
       id="domain-intervention-funnel"
       eyebrow="Candidate funnel"
-      title="후보를 만든 뒤 요구 조건·회귀·예산 순서로 줄입니다"
-      description="점수가 큰 방법을 바로 고르지 않고, 먼저 지켜야 할 조건을 통과한 후보만 비교합니다."
+      title="후보를 만든 뒤 요구 조건, 회귀, 예산 순서로 좁힌다"
+      description="점수가 큰 방법을 덥석 고르지 않고, 지켜야 할 조건을 통과한 후보끼리만 견준다."
       labels={labels}
       notes={notes}
     >
@@ -264,24 +264,24 @@ export function InterventionFunnelViz() {
 
 export function EvidenceMissingViz() {
   const labels = [
-    "요청은 현재 문서 revision을 요구합니다",
-    "검색 결과가 없거나 revision이 맞지 않습니다",
-    "생성기는 현재 사실을 추측하지 않습니다",
-    "결과는 근거 없음 상태와 재시도 단서를 남깁니다",
+    "요청은 현재 문서 revision을 요구한다",
+    "검색 결과가 없거나 revision이 어긋난다",
+    "생성기는 현재 사실을 짐작하지 않는다",
+    "결과에는 근거 없음 상태와 재시도 단서가 남는다",
   ] as const;
   const notes = [
-    "완료 조건은 자연스러운 문장이 아니라 현재 source revision과 연결된 답입니다.",
-    "검색 결과 0건과 stale revision은 모두 evidence gate를 통과하지 못한 상태입니다.",
-    "가중치에 남은 기억으로 보충하면 현재성을 증명할 수 없습니다. 그래서 답 생성을 멈추고 abstain합니다.",
-    "사용자는 답을 받지 못하지만 시스템은 성공으로 위장하지 않습니다. evidence_status와 source revision을 남겨 다시 시도할 수 있습니다.",
+    "끝났다고 할 수 있는 것은 매끄러운 문장이 아니라 현재 source revision과 연결된 답이다.",
+    "검색 결과가 0건이든 revision이 낡았든 evidence gate를 통과하지 못한 상태다.",
+    "가중치에 남은 기억으로 메우면 현재성을 증명할 길이 없다. 그래서 답 생성을 멈추고 abstain한다.",
+    "사용자는 답을 받지 못하지만, 시스템이 성공한 척하지는 않는다. evidence_status와 source revision이 남아 다시 시도할 수 있다.",
   ] as const;
 
   return (
     <Scene
       id="domain-evidence-missing"
       eyebrow="Designed failure"
-      title="현재 근거가 없으면 오래된 기억으로 빈칸을 채우지 않습니다"
-      description="실패를 숨기지 않고 근거 없음 상태로 끝내야 최신성 요구를 지킬 수 있습니다."
+      title="근거가 없을 때 낡은 기억으로 빈칸을 채우지 않는다"
+      description="실패를 숨기지 않고 근거 없음으로 끝내야 최신성 요구가 지켜진다."
       labels={labels}
       notes={notes}
     >

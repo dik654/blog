@@ -8,28 +8,28 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = [
   {
     short: "기준",
-    title: "배포 기준과 baseline을 고정합니다.",
-    note: "그림의 값은 설명용입니다. 실제 limit은 대상 환경에서 정합니다.",
+    title: "배포 기준과 baseline을 고정한다.",
+    note: "그림의 값은 설명용이다. 실제 limit은 대상 환경에서 정한다.",
   },
   {
     short: "후보",
-    title: "병목을 직접 바꾸는 후보만 남깁니다.",
-    note: "Weight resident와 dense graph 병목을 가정해 A·B·A+B를 비교합니다.",
+    title: "병목을 직접 바꾸는 후보만 남긴다.",
+    note: "Weight resident와 dense graph가 병목이라고 가정하고 A·B·A+B를 비교한다.",
   },
   {
     short: "빌드",
-    title: "구조 변경 뒤 다시 build합니다.",
-    note: "각 단계는 입력·출력 digest와 data manifest를 다음 단계에 넘깁니다.",
+    title: "구조를 바꾼 뒤 다시 build한다.",
+    note: "단계마다 입출력 digest와 data manifest를 다음 단계에 넘긴다.",
   },
   {
     short: "검증",
-    title: "같은 workload에서 gate를 확인합니다.",
-    note: "A+B의 설명용 결과는 loss 0.5, memory 7GB, p95 7ms입니다.",
+    title: "같은 workload에서 gate를 확인한다.",
+    note: "A+B의 설명용 결과는 loss 0.5, memory 7GB, p95 7ms다.",
   },
   {
     short: "승인",
-    title: "통과 digest만 배포하고 실패하면 복귀합니다.",
-    note: "Canary가 실패하면 이전 digest로 돌아가고 receipt는 근거로 남깁니다.",
+    title: "통과한 digest만 배포하고, 실패하면 되돌린다.",
+    note: "Canary가 실패하면 이전 digest로 돌아가고 receipt는 근거로 남긴다.",
   },
 ] as const;
 
@@ -167,7 +167,7 @@ export default function CompressionPipelineFlowViz() {
     <VizFrame
       eyebrow="실무 경로 · 제안된 검증 계약 [A]"
       title="한 후보가 목표 고정부터 승인·롤백까지 지나가는 경로"
-      description="왼쪽의 배포 기준, 가운데의 같은 후보 벤치, 오른쪽의 release pointer를 고정해 두고 상태만 바꿉니다."
+      description="왼쪽의 배포 기준, 가운데의 같은 후보 벤치, 오른쪽의 release pointer는 그대로 두고 상태만 바꾼다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

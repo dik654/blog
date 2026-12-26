@@ -13,9 +13,9 @@ const COST = ["내적 1번", `내적 ${QUERY_COUNT * DOC_COUNT}번`, "전체 순
 const COST_INDEX = [0, 2, 1] as const;
 
 const SCENES = [
-  { label: "이중 인코더", summary: "후보당 내적 1번", note: "빠르지만 여러 토큰의 의미를 뭉치는 과정에서 세부 신호가 흐려질 수 있습니다." },
-  { label: "교차 인코더", summary: "후보마다 전체 순전파", note: "토큰 사이의 상호작용을 그대로 보지만 문서 표현이 질의에 따라 달라집니다. 순전파는 모델 전체를 한 번 실행하는 일입니다." },
-  { label: "지연 상호작용", summary: `3 × 5 = ${QUERY_COUNT * DOC_COUNT}번 내적`, note: "비용은 두 방식 사이에 있습니다. 대신 이중 인코더보다 훨씬 큰 색인 공간을 씁니다." },
+  { label: "이중 인코더", summary: "후보당 내적 1번", note: "빠르지만 여러 토큰의 의미를 뭉치면서 세부 신호가 흐려질 수 있다." },
+  { label: "교차 인코더", summary: "후보마다 전체 순전파", note: "토큰 사이의 상호작용을 그대로 보지만 문서 표현이 질의에 따라 달라진다. 순전파는 모델 전체를 한 번 돌리는 일이다." },
+  { label: "지연 상호작용", summary: `3 × 5 = ${QUERY_COUNT * DOC_COUNT}번 내적`, note: "비용은 두 방식의 사이다. 대신 이중 인코더보다 훨씬 큰 색인 공간을 쓴다." },
 ] as const;
 
 function Tokens({ children, tone }: { children: ReactNode; tone: "q" | "d" }) {
@@ -43,8 +43,8 @@ export default function EncoderCompareViz() {
   return (
     <SceneShell
       eyebrow="세 가지 비교 방식"
-      title="무엇을 미리 계산해 두느냐가 세 방식을 가릅니다"
-      description="토큰은 문장을 나눈 조각, 내적은 두 벡터로 유사도 숫자 하나를 얻는 계산입니다. 질의 토큰 3개·문서 토큰 5개는 예시입니다."
+      title="무엇을 미리 계산해 두느냐가 세 방식을 가른다"
+      description="토큰은 문장을 나눈 조각이고, 내적은 두 벡터에서 유사도 숫자 하나를 얻는 계산이다. 질의 토큰 3개와 문서 토큰 5개는 예시다."
       ariaLabel="이중 인코더, 교차 인코더, 지연 상호작용이 미리 계산하는 것과 질의 시점에 계산하는 것"
       scenes={SCENES}
       render={(active) => (

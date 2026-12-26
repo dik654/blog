@@ -15,27 +15,27 @@ const SCENES = [
   {
     label: "두 축",
     summary: "가로 = feature, 세로 = sample",
-    note: "행 하나가 sample 하나, 열 하나가 feature 하나입니다. LayerNorm은 한 행 안(feature 축)에서 평균과 분산을 구하고, BatchNorm은 한 열을 따라(배치 전체) 구합니다.",
+    note: "행 하나가 sample 하나, 열 하나가 feature 하나다. LayerNorm은 한 행 안(feature 축)에서 평균과 분산을 구하고, BatchNorm은 한 열을 따라(배치 전체) 구한다.",
   },
   {
     label: "sample 1 정규화",
     summary: "[1, 3] → μ 2, σ² 1 → [−1, 1]",
-    note: "첫 행만 봅니다. 평균 2를 빼면 [−1, 1], 분산 1에 ε를 더한 제곱근은 약 1이라 결과는 약 [−1, 1]입니다. 두 번째 행은 이 계산에 전혀 들어오지 않습니다.",
+    note: "첫 행만 본다. 평균 2를 빼면 [−1, 1]이고 분산 1에 ε를 더한 제곱근은 약 1이라 결과는 약 [−1, 1]이다. 두 번째 행은 이 계산에 전혀 들어오지 않는다.",
   },
   {
     label: "상수 입력",
     summary: "[5, 5] → σ² 0 → [0, 0]",
-    note: "두 번째 행이 [5, 5]처럼 상수라면(가정) 평균 5, 분산 0입니다. 분자는 0이고 분모는 √(0 + ε)라 0으로 나누지 않으므로 결과는 finite한 [0, 0]입니다. NaN이 나오면 실패입니다.",
+    note: "두 번째 행이 [5, 5]처럼 상수라면(가정) 평균 5, 분산 0이다. 분자가 0이고 분모는 √(0 + ε)라 0으로 나누지 않으니 결과는 finite한 [0, 0]이다. NaN이 나오면 실패다.",
   },
   {
     label: "BatchNorm이라면",
     summary: "열 평균 3, 4 — 다른 sample에 따라 바뀜",
-    note: "같은 표를 열 방향으로 정규화하면 첫 열 평균은 (1 + 5)/2 = 3, 둘째 열은 (3 + 5)/2 = 4입니다. sample 1의 결과가 같은 배치에 들어온 sample 2에 따라 달라지므로 배치 크기가 바뀌면 통계도 바뀝니다. LayerNorm 결과는 행 안에서만 정해집니다.",
+    note: "같은 표를 열 방향으로 정규화하면 첫 열 평균은 (1 + 5)/2 = 3, 둘째 열은 (3 + 5)/2 = 4다. sample 1의 결과가 같은 배치에 들어온 sample 2에 따라 달라지니 배치 크기가 바뀌면 통계도 바뀐다. LayerNorm의 결과는 행 안에서만 정해진다.",
   },
   {
     label: "γ·β의 gradient",
     summary: "feature마다 하나 · sample 축으로 합산",
-    note: "γ와 β는 feature마다 값이 하나뿐이라 모든 sample이 같은 γ, β를 씁니다. 그래서 각 feature의 γ, β gradient는 그 열을 따라 모든 sample의 기여를 더해야 합니다. 정규화 축이 아닌 차원(여기서는 sample 축)을 합산한다는 뜻입니다. 열 방향으로 더하는 것은 gradient이고, 정규화 통계는 여전히 행 안에서 냅니다(BatchNorm이 아닙니다).",
+    note: "γ와 β는 feature마다 값이 하나뿐이라 모든 sample이 같은 γ, β를 쓴다. 그래서 feature별 γ, β gradient는 그 열을 따라 모든 sample의 기여를 더해야 한다. 정규화 축이 아닌 차원(여기서는 sample 축)을 합산한다는 뜻이다. 열 방향으로 더하는 것은 gradient이고, 정규화 통계는 여전히 행 안에서 낸다(BatchNorm이 아니다).",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function NormAxisViz() {
   return (
     <SceneShell
       eyebrow="정규화 축"
-      title="LayerNorm은 행 안에서, BatchNorm은 열을 따라 통계를 냅니다"
-      description="2개 sample × 2개 feature 표입니다. [1, 3]은 아래 수식 예제와 같고 [5, 5]는 상수 입력을 보이려는 가정입니다. γ = 1, β = 0으로 둡니다."
+      title="LayerNorm은 행 안에서, BatchNorm은 열을 따라 통계를 낸다"
+      description="2개 sample × 2개 feature 표다. [1, 3]은 아래 수식 예제와 같고 [5, 5]는 상수 입력을 보이려는 가정이다. γ = 1, β = 0으로 둔다."
       ariaLabel="2×2 입력에서 LayerNorm과 BatchNorm의 정규화 방향, 상수 입력, gamma beta gradient 합산 방향"
       scenes={SCENES}
       render={(active) => {

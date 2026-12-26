@@ -27,22 +27,22 @@ const SCENES = [
   {
     label: "한 번에 곱할 비율 γ",
     summary: "γ = (1 ÷ 10⁻⁶)^(1/600) ≈ 1.0233",
-    note: "끝 LR 1을 시작 LR 10⁻⁶으로 나누면 10⁶배입니다. 이 배율을 R=600 updates(가정)에 같은 비율로 나누면 γ=10^0.01≈1.0233이고, LR는 update마다 약 2.3%씩 커집니다.",
+    note: "끝 LR 1을 시작 LR 10⁻⁶으로 나누면 10⁶배다. 이 배율을 R=600 updates(가정)에 같은 비율로 나누면 γ=10^0.01≈1.0233이고, LR는 update마다 약 2.3%씩 커진다.",
   },
   {
     label: "γ를 100번 곱하면 10배",
     summary: "t=100 → 10⁻⁶ × 10 = 10⁻⁵",
-    note: "η_t=η_start·γ^t에서 γ¹⁰⁰=10¹입니다. 그래서 t=100에서 LR는 10⁻⁵가 됩니다. 더하는 것이 아니라 곱하므로 뒤로 갈수록 한 update에 늘어나는 양 자체가 커집니다.",
+    note: "η_t=η_start·γ^t에서 γ¹⁰⁰=10¹이므로 t=100에서 LR는 10⁻⁵가 된다. 더하지 않고 곱하기 때문에 뒤로 갈수록 한 update에 늘어나는 양 자체가 커진다.",
   },
   {
     label: "log 축에서는 같은 간격",
     summary: "100 updates마다 한 칸(×10)",
-    note: "세로축을 log scale로 그리면 100 updates마다 정확히 한 칸씩 올라가 직선이 됩니다. 10⁻⁶ 근처와 1 근처를 같은 수의 update로 살펴보는 이유입니다.",
+    note: "세로축을 log scale로 그리면 100 updates마다 정확히 한 칸씩 올라가 직선이 된다. 10⁻⁶ 근처와 1 근처를 같은 수의 update로 살펴보는 이유다.",
   },
   {
     label: "급증이 처음 보인 update t*",
     summary: `η ≈ 0.2 → t* ≈ ${T_STAR}`,
-    note: `η=.2 부근에서 처음 급증이 기록됐다면 t*=min{t: unstable(t)}는 600+100·log₁₀0.2≈${T_STAR}입니다. 이 점은 불안정 경계일 뿐 max LR가 아닙니다. 그보다 낮은 여러 max 후보를 독립 validation run에서 비교합니다.`,
+    note: `η=.2 부근에서 급증이 처음 기록됐다면 t*=min{t: unstable(t)}는 600+100·log₁₀0.2≈${T_STAR}다. 이 점은 불안정 경계일 뿐 max LR가 아니며, 그보다 낮은 max 후보 여러 개를 독립 validation run에서 비교한다.`,
   },
 ] as const;
 
@@ -50,8 +50,8 @@ export default function RangeTestLogScaleViz() {
   return (
     <SceneShell
       eyebrow="Range test 계산"
-      title="같은 비율로 곱하면 log 축 위의 직선이 됩니다"
-      description="가로축은 진단 run의 update 번호, 세로축은 LR(log scale)입니다. 시작 10⁻⁶, 끝 1, 급증 η≈.2는 글의 예이고 R=600은 계산을 보이려는 가정입니다."
+      title="같은 비율로 곱하면 log 축 위의 직선이 된다"
+      description="가로축은 진단 run의 update 번호, 세로축은 LR(log scale)다. 시작 10⁻⁶, 끝 1, 급증 η≈.2는 글의 예이고 R=600은 계산을 보이려는 가정이다."
       ariaLabel="Range test에서 LR를 10의 마이너스 6제곱부터 1까지 600 update 동안 같은 비율로 올리는 과정"
       scenes={SCENES}
       render={(active) => {

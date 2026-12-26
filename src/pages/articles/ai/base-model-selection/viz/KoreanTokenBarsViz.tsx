@@ -38,7 +38,7 @@ export default function KoreanTokenBarsViz() {
         ))}
       </ul>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">
-        한국어 A는 41자, 영어 B는 128자입니다. GPT-2의 한국어는 90토큰으로 Qwen3-8B의 29토큰보다 약 3.1배 길고, KLUE-RoBERTa는 반대로 영어가 51토큰까지 늘어납니다.
+        한국어 A는 41자, 영어 B는 128자다. GPT-2의 한국어는 90토큰으로 Qwen3-8B의 29토큰보다 약 3.1배 길고, KLUE-RoBERTa는 반대로 영어가 51토큰까지 늘어난다.
       </p>
     </figure>
   );

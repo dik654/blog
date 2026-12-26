@@ -5,17 +5,17 @@ import SceneShell from "./SceneShell";
  * 4개·8개와 초당 4개·8개는 설명용 가정. 대기 시간 ≈ 줄 길이 ÷ 처리 속도로 단순화해 4/4=1, 8/8=1, 8/4=2초.
  */
 const SCENES = [
-  { label: "출발점", summary: "4개 ÷ 초당 4개 = 1초", depth: 4, rate: 4, note: "칸 하나가 기다리는 요청입니다. 맨 뒤 요청은 앞의 줄이 다 빠질 때까지 약 1초 기다립니다." },
-  { label: "줄이 늘고 처리도 빨라짐", summary: "8개 ÷ 초당 8개 = 1초", depth: 8, rate: 8, note: "Queue depth는 두 배가 됐지만 처리 속도도 두 배라 queue time은 그대로입니다. Depth만 봐서는 밀린다고 단정할 수 없습니다." },
-  { label: "줄만 늘어남", summary: "8개 ÷ 초당 4개 = 2초", depth: 8, rate: 4, note: "Depth가 똑같이 8개여도 처리 속도가 그대로면 대기는 2초로 늘어납니다. 두 지표를 같이 봐야 “밀리고 있다”를 확인할 수 있습니다." },
+  { label: "출발점", summary: "4개 ÷ 초당 4개 = 1초", depth: 4, rate: 4, note: "칸 하나가 기다리는 요청 하나다. 맨 뒤 요청은 앞줄이 다 빠질 때까지 약 1초를 기다린다." },
+  { label: "줄이 늘고 처리도 빨라짐", summary: "8개 ÷ 초당 8개 = 1초", depth: 8, rate: 8, note: "Queue depth는 두 배가 됐지만 처리 속도도 두 배라 queue time은 그대로다. Depth만으로는 밀린다고 단정할 수 없다." },
+  { label: "줄만 늘어남", summary: "8개 ÷ 초당 4개 = 2초", depth: 8, rate: 4, note: "Depth가 똑같이 8개여도 처리 속도가 그대로면 대기는 2초로 늘어난다. 두 지표를 같이 봐야 “밀리고 있다”를 확인할 수 있다." },
 ] as const;
 
 export default function QueueDepthTimeViz() {
   return (
     <SceneShell
       eyebrow="Queue depth와 queue time"
-      title="줄이 길어져도 기다리는 시간은 그대로일 수 있습니다"
-      description="개수와 처리 속도는 설명용(가정)이고, 대기 시간을 줄 길이 ÷ 처리 속도로 단순화했습니다. Queue depth는 대기 중인 요청 수, queue time은 한 요청이 실제로 기다린 시간입니다."
+      title="줄이 길어져도 기다리는 시간은 그대로일 수 있다"
+      description="개수와 처리 속도는 설명용(가정)이고 대기 시간은 줄 길이 ÷ 처리 속도로 단순화했다. Queue depth는 대기 중인 요청 수, queue time은 한 요청이 실제로 기다린 시간이다."
       ariaLabel="대기 요청 수와 처리 속도에 따른 대기 시간 세 경우"
       scenes={SCENES}
       render={(active) => {

@@ -16,28 +16,28 @@ const SCENES = [
   {
     label: "원본 pair",
     summary: "box (80,120)–(240,360)",
-    note: "640×480 상품 사진에서 상품과 box가 같은 자리 x 80–240에 있습니다. 상품 왼쪽 위의 작은 표시는 좌우가 뒤집혔는지 보려고 그린 것입니다(가정).",
+    note: "640×480 상품 사진에서 상품과 box가 같은 자리, x 80–240에 있다. 상품 왼쪽 위의 작은 표시는 좌우가 뒤집혔는지 보려고 그려 둔 것이다(가정).",
     flipped: false,
     box: "orig",
   },
   {
     label: "Image만 뒤집힌 pair",
     summary: "상품 x 400–560 · box x 80–240",
-    note: "Parameter를 image와 annotation에서 따로 뽑아 image에는 flip이, box에는 flip 안 함이 나온 경우입니다(가정). 사진은 그럴듯하지만 box는 빈 자리를 가리켜 정답이 어긋난 pair가 됩니다.",
+    note: "Parameter를 image와 annotation에서 따로 뽑아 image에는 flip이, box에는 flip 안 함이 나온 경우다(가정). 사진은 그럴듯해 보여도 box가 빈 자리를 가리키니 정답이 어긋난 pair가 된다.",
     flipped: true,
     box: "stale",
   },
   {
     label: "같은 ω로 target map 적용",
     summary: "x′ = 640 − x → (400,120)–(560,360)",
-    note: "ω는 이번에 뽑은 transform parameter입니다. 같은 ω(좌우 flip)를 box에도 쓰면 x₁′ = 640 − 240 = 400, x₂′ = 640 − 80 = 560이 되고 y 120–360은 그대로입니다.",
+    note: "ω는 이번에 뽑은 transform parameter다. 같은 ω(좌우 flip)를 box에도 쓰면 x₁′ = 640 − 240 = 400, x₂′ = 640 − 80 = 560이 되고 y 120–360은 그대로다.",
     flipped: true,
     box: "mapped",
   },
   {
     label: "Receipt에 함께 기록",
     summary: "source · T rev · ω · τ rev",
-    note: "Receipt에는 source ID·transform revision·sampled parameter·target-map revision을 함께 둡니다. 어떤 ω로 image와 box를 바꿨는지 한 기록에서 확인할 수 있습니다.",
+    note: "Receipt에는 source ID·transform revision·sampled parameter·target-map revision을 함께 담는다. image와 box를 어떤 ω로 바꿨는지 기록 하나에서 확인할 수 있다.",
     flipped: true,
     box: "mapped",
   },
@@ -64,8 +64,8 @@ export default function TargetMapPairViz() {
   return (
     <SceneShell
       eyebrow="Input transform T · target map τ"
-      title="뒤집은 사진과 box가 같은 parameter를 써야 정답이 맞습니다"
-      description="1절의 640×480 상품 사진과 box (80,120)–(240,360)을 좌우로 뒤집습니다. 회색 사각형이 상품, 파란 테두리가 정답 box, 빨간 점선이 어긋난 box입니다."
+      title="뒤집은 사진과 box가 같은 parameter를 써야 정답이 맞는다"
+      description="1절의 640×480 상품 사진과 box (80,120)–(240,360)을 좌우로 뒤집는다. 회색 사각형이 상품, 파란 테두리가 정답 box, 빨간 점선이 어긋난 box다."
       ariaLabel="좌우 flip 뒤 box를 갱신하지 않은 경우와 같은 parameter로 갱신한 경우 비교"
       scenes={SCENES}
       render={(active) => {

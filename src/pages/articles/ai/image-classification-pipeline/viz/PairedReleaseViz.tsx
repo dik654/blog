@@ -27,35 +27,35 @@ const SCENES = [
     summary: "K = 3쌍",
     step: 0,
     p95: null,
-    note: "같은 split·같은 seed로 baseline과 candidate를 한 번씩 돌려 한 쌍을 만듭니다. 빈 원이 baseline, 파란 채운 원이 candidate의 품질 지표 q(예: macro recall)입니다. seed 세 개와 모든 값은 가정입니다.",
+    note: "같은 split·같은 seed로 baseline과 candidate를 한 번씩 돌려 한 쌍을 만든다. 빈 원이 baseline, 파랗게 채운 원이 candidate의 품질 지표 q(예: macro recall)다. seed 세 개와 모든 값은 가정이다.",
   },
   {
     label: "짝마다 차이",
     summary: "+0.014 · +0.011 · −0.004",
     step: 1,
     p95: null,
-    note: "같은 seed의 두 값끼리 뺍니다. seed 41은 +0.014, seed 42는 +0.011이고, seed 43은 −0.004로 candidate가 더 낮습니다.",
+    note: "같은 seed에서 나온 두 값끼리 뺀다. seed 41은 +0.014, seed 42는 +0.011이고, seed 43은 −0.004로 candidate가 더 낮다.",
   },
   {
     label: "차이의 평균",
     summary: "0.021 ÷ 3 = +0.007",
     step: 2,
     p95: null,
-    note: "세 차이를 더하면 0.021, K=3으로 나누면 0.007입니다. 0보다 크므로 품질 조건 1[Δ̄>0]은 1입니다. 한 seed가 음수여도 판정은 짝지은 차이 전체의 평균으로 합니다.",
+    note: "세 차이를 더하면 0.021, K=3으로 나누면 0.007이다. 0보다 크니 품질 조건 1[Δ̄>0]은 1이다. 한 seed가 음수여도 판정은 짝지은 차이 전체의 평균으로 한다.",
   },
   {
     label: "p95가 한도 안",
     summary: "36 ms ≤ 40 ms → 1 × 1 = release",
     step: 3,
     p95: 36,
-    note: "p95 latency(응답 시간을 작은 것부터 늘어놓았을 때 95번째 백분위)를 같은 hardware·batch·warmup·concurrency 조건에서 잽니다. 36 ms가 한도 40 ms 안이면 두 조건이 모두 1이라 release합니다(값은 가정).",
+    note: "p95 latency(응답 시간을 작은 것부터 늘어놓았을 때 95번째 백분위)는 같은 hardware·batch·warmup·concurrency 조건에서 잰다. 36 ms가 한도 40 ms 안이면 두 조건이 모두 1이라 release한다(값은 가정).",
   },
   {
     label: "p95가 한도 초과",
     summary: "47 ms > 40 ms → 1 × 0 = 보류",
     step: 3,
     p95: 47,
-    note: "품질 조건이 그대로 1이어도 p95가 47 ms로 한도를 넘으면 latency 조건이 0이 되어 곱이 0입니다. Candidate recall이 올라도 release하지 않습니다.",
+    note: "품질 조건이 여전히 1이어도 p95가 47 ms로 한도를 넘으면 latency 조건이 0이 되어 곱도 0이다. Candidate recall이 올라도 release하지 않는다.",
   },
 ] as const;
 
@@ -145,8 +145,8 @@ export default function PairedReleaseViz() {
   return (
     <VizFrame
       eyebrow="짝지은 비교와 release 판정"
-      title="seed별 차이를 평균내고, latency 한도까지 통과해야 release합니다"
-      description="가로축은 품질 지표 q, 한 줄이 같은 seed로 돌린 baseline·candidate 한 쌍입니다. seed 수, 점수, latency 한도 40 ms와 측정값은 모두 설명용 가정입니다."
+      title="seed별 차이를 평균한 뒤 latency 한도까지 통과해야 release한다"
+      description="가로축은 품질 지표 q이고, 한 줄이 같은 seed로 돌린 baseline·candidate 한 쌍이다. seed 수, 점수, latency 한도 40 ms와 측정값은 모두 설명을 위한 가정이다."
       documentFlow
     >
       <div

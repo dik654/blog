@@ -9,7 +9,7 @@ export const TURTLE_LINE = `ex:SO-1042_2 a ex:OrderLine ;
 ex:alloc_1 a ex:Allocation ;                 # 수량 40을 담으려고 중간 노드가 생김
     ex:forLine ex:SO-1042_2 ; ex:fromPO ex:PO-7731 ; ex:allocatedQty 40 .`;
 
-export const CYPHER_LINE = `// Kùzu 0.11.3 방언. 노드와 관계 표를 먼저 선언합니다.
+export const CYPHER_LINE = `// Kùzu 0.11.3 방언. 노드와 관계 표를 먼저 선언한다.
 CREATE NODE TABLE OrderLine(id STRING, qty INT64, promiseDate DATE, PRIMARY KEY(id));
 CREATE NODE TABLE PurchaseOrder(id STRING, eta DATE, state STRING, PRIMARY KEY(id));
 CREATE REL TABLE ALLOCATED_FROM(FROM OrderLine TO PurchaseOrder, qty INT64);

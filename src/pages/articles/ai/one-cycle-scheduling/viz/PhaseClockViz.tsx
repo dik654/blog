@@ -13,11 +13,11 @@ const T_DOWN = T - T_UP;
 const ACCUM = [4, 8] as const;
 
 const SCENES = [
-  { t: 150, label: "Rise 한가운데", summary: "r↑ = 150 / 300 = 0.5", note: "Rise phase는 floor(0.3×1000)=300 updates입니다. t=150은 그 절반이므로 r↑=0.5이고, initial→max 보간의 중간에 있습니다." },
-  { t: 300, label: "두 phase의 경계", summary: "r↑ = 1 · r↓ = 0", note: "t=300에서 rise local clock이 끝(1)에 닿고 decay local clock이 0에서 시작합니다. 개요의 두 번째 질문처럼 300번째 갱신 부근이 maximum LR 지점입니다." },
-  { t: 650, label: "Decay 한가운데", summary: "r↓ = (650 − 300) / 700 = 0.5", note: "Decay는 rise offset 300을 뺀 local step을 남은 길이 700으로 나눕니다. t=650은 전체로는 65% 지점이지만 decay 안에서는 정확히 절반입니다." },
-  { t: 1000, label: "Budget 끝", summary: "r↓ = 700 / 700 = 1", note: "T=1000에서 r↓=1이 되어 max→final 보간이 끝납니다. Run 시작 전에 T를 알아야 이 분모 700을 정할 수 있습니다." },
-  { t: 300, label: "Micro-batch 수가 달라도", summary: "둘 다 t = 300 updates", note: "update 하나에 micro-batch 4개를 모으든 8개를 모으든(가정) 300번째 optimizer 갱신이면 같은 경계입니다. Micro-batch 수 1,200과 2,400으로 위치를 세면 같은 지점이 다른 곳처럼 보입니다." },
+  { t: 150, label: "Rise 한가운데", summary: "r↑ = 150 / 300 = 0.5", note: "Rise phase는 floor(0.3×1000)=300 updates다. t=150은 그 절반이므로 r↑=0.5이고, initial→max 보간의 중간에 있다." },
+  { t: 300, label: "두 phase의 경계", summary: "r↑ = 1 · r↓ = 0", note: "t=300에서 rise local clock이 끝(1)에 닿고 decay local clock이 0에서 시작한다. 개요의 두 번째 질문처럼 300번째 갱신 부근이 maximum LR 지점이다." },
+  { t: 650, label: "Decay 한가운데", summary: "r↓ = (650 − 300) / 700 = 0.5", note: "Decay는 rise offset 300을 뺀 local step을 남은 길이 700으로 나눈다. t=650은 전체로는 65% 지점이지만 decay 안에서는 정확히 절반이다." },
+  { t: 1000, label: "Budget 끝", summary: "r↓ = 700 / 700 = 1", note: "T=1000에서 r↓=1이 되면 max→final 보간이 끝난다. 이 분모 700을 정하려면 run을 시작하기 전에 T를 알아야 한다." },
+  { t: 300, label: "Micro-batch 수가 달라도", summary: "둘 다 t = 300 updates", note: "update 하나에 micro-batch를 4개 모으든 8개 모으든(가정) 300번째 optimizer 갱신이면 같은 경계다. Micro-batch 수 1,200과 2,400으로 위치를 세면 같은 지점이 다른 곳처럼 보인다." },
 ] as const;
 
 const fmt = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2));
@@ -41,8 +41,8 @@ export default function PhaseClockViz() {
   return (
     <SceneShell
       eyebrow="Phase local clock"
-      title="1,000 updates를 300과 700으로 나누고 각 구간 안에서 다시 0→1로 셉니다"
-      description="막대 전체가 optimizer update budget T=1000이고 p=.3입니다. 아래 두 막대는 rise·decay 각각의 local progress입니다."
+      title="1,000 updates를 300과 700으로 나누고 각 구간 안에서 다시 0→1로 센다"
+      description="막대 전체가 optimizer update budget T=1000이고 p=.3이다. 아래 두 막대는 rise·decay 각각의 local progress다."
       ariaLabel="T 1000, p 0.3인 OneCycle에서 update 위치에 따른 rise와 decay local progress"
       scenes={SCENES}
       render={(active) => {

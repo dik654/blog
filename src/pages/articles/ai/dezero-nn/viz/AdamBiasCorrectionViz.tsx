@@ -17,28 +17,28 @@ const SCENES: { label: string; summary: string; show: number; corrected: boolean
     summary: "m₁ = 0.1×0.5 = 0.05",
     show: 1,
     corrected: false,
-    note: "m₀=0에서 시작하면 첫 step의 m은 gradient 0.5의 10%인 0.05입니다. 실제 gradient가 작아서가 아니라 0이라는 시작값이 평균에 섞였기 때문입니다.",
+    note: "m₀=0에서 시작하면 첫 step의 m은 gradient 0.5의 10%인 0.05다. 실제 gradient가 작아서가 아니라 0이라는 시작값이 평균에 섞였기 때문이다.",
   },
   {
     label: "t=3: 아직 절반에 못 미침",
     summary: "m₃ = 0.1355",
     show: 3,
     corrected: false,
-    note: "같은 gradient가 세 번 들어와도 m은 0.05 → 0.095 → 0.1355로 천천히 올라갑니다.",
+    note: "같은 gradient가 세 번 들어와도 m은 0.05 → 0.095 → 0.1355로 천천히 오른다.",
   },
   {
     label: "t=10: 여전히 0.5 아래",
     summary: "m₁₀ ≈ 0.3257",
     show: 10,
     corrected: false,
-    note: "열 번째 step에서도 m은 0.5×(1−0.9¹⁰) ≈ 0.3257입니다. gradient가 일정한 이 가정에서는 모자란 비율이 정확히 0.9ᵗ라서 미리 계산할 수 있습니다.",
+    note: "열 번째 step에서도 m은 0.5×(1−0.9¹⁰) ≈ 0.3257이다. gradient가 일정하다는 이 가정에서는 모자라는 비율이 정확히 0.9ᵗ라서 미리 계산할 수 있다.",
   },
   {
     label: "bias correction",
     summary: "m̂ = m ÷ (1−0.9ᵗ) = 0.5",
     show: 10,
     corrected: true,
-    note: "각 step의 m을 1−0.9ᵗ로 나누면 모든 step에서 0.5가 됩니다. 제곱 gradient의 이동평균 v도 0에서 시작하므로 같은 방식으로 보정합니다.",
+    note: "step마다 m을 1−0.9ᵗ로 나누면 어느 step에서나 0.5가 된다. 제곱 gradient의 이동평균 v도 0에서 시작하므로 같은 방식으로 보정한다.",
   },
 ];
 
@@ -93,8 +93,8 @@ export default function AdamBiasCorrectionViz() {
   return (
     <SceneShell
       eyebrow="Adam 초기 편향"
-      title="0에서 시작한 이동평균은 처음 몇 step 동안 작게 나옵니다"
-      description="1차 moment m은 gradient의 지수이동평균 m_t = β·m_(t−1) + (1−β)·g_t입니다. β=0.9와 매 step 같은 gradient 0.5는 그림을 위한 가정입니다."
+      title="0에서 시작한 이동평균은 처음 몇 step 동안 작게 나온다"
+      description="1차 moment m은 gradient의 지수이동평균 m_t = β·m_(t−1) + (1−β)·g_t다. β=0.9와 매 step 같은 gradient 0.5는 그림을 위한 가정이다."
       ariaLabel="Adam 1차 moment가 0에서 시작해 작게 추정되고 bias correction으로 0.5가 되는 네 장면"
       scenes={SCENES}
       render={(scene) => <Chart show={SCENES[scene].show} corrected={SCENES[scene].corrected} />}

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MAP_FORK_SHORT, MAP_MATERIALS_SHORT } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,15 +13,16 @@ export default function Fork() {
     <>
       <section id="fork" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 결핍마다 갈리는 수단, 사다리가 아니다</h2>
+        <ShortExplainer spec={MAP_FORK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            수단을 비용 순으로 세우면 프롬프트, 검색, LoRA, 전체 미세조정, 계속 사전학습, 증류, 처음부터 작은 모델 학습이 됩니다. 이 줄을 사다리로 읽어 "검색으로 안 되면 LoRA"라고 올라가기 쉽지만 수단마다 고치는 대상이 달라서 틀린 읽기입니다.
+            수단을 비용 순으로 세우면 프롬프트, 검색, LoRA, 전체 미세조정, 계속 사전학습, 증류, 처음부터 작은 모델 학습이 된다. 이 줄을 사다리로 읽어 "검색으로 안 되면 LoRA"처럼 올라가기 쉬운데, 수단마다 고치는 대상이 다르므로 틀린 읽기다.
           </p>
           <p className="leading-7">
-            한 비교 실험은 7B급 공개 모델에 새 지식을 넣을 때 문서를 이어 읽히는 비지도 미세조정보다 검색을 붙이는 쪽이 기존 지식과 완전히 새로운 지식 모두에서 일관되게 앞섰다고 보고합니다(저자 평가, 지식 문답 과제 조건).
+            한 비교 실험은 7B급 공개 모델에 새 지식을 넣을 때 문서를 이어 읽히는 비지도 미세조정보다 검색을 붙이는 쪽이 기존 지식과 완전히 새로운 지식 모두에서 일관되게 앞섰다고 보고한다(저자 평가, 지식 문답 과제 조건).
           </p>
           <p className="leading-7">
-            반대 방향의 증거도 있습니다. 감성·입장·감정 분류 네 과제에서 사람이 라벨을 붙인 데이터로 미세조정한 작은 BERT류 모델이, 예시 없이 지시문만 받은 대형 생성 모델보다 시험한 모든 경우에 높았다는 비교입니다(저자 평가, 영어·독일어 텍스트 분류). 지식은 문서로 주고 능력은 라벨 붙은 글로 가르친다는 뜻이니, 어느 쪽이 모자란지 모르면 처방도 정할 수 없습니다.
+            반대 방향의 증거도 있다. 감성·입장·감정 분류 네 과제를 견준 비교에서는 사람이 라벨을 붙인 데이터로 미세조정한 작은 BERT류 모델이, 예시 없이 지시문만 받은 대형 생성 모델보다 시험한 모든 경우에 높았다(저자 평가, 영어·독일어 텍스트 분류). 지식은 문서로 주고 능력은 라벨 붙은 글로 가르친다는 뜻이라, 어느 쪽이 모자란지 모르면 처방도 정할 수 없다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -62,16 +65,17 @@ export default function Fork() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            표의 마지막 열은 먼저 쓰는 수단을 써 보고 기준선과 비교한 뒤에야 의미가 생깁니다. 프롬프트만으로 재 둔 점수가 없으면 "안 될 때"가 언제인지 알 수 없기 때문입니다. 후보를 어떻게 가려내는지는 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>가 진단 쪽에서 다룹니다.
+            표의 마지막 열은 먼저 쓰는 수단을 써 보고 기준선과 비교한 뒤에야 의미가 생긴다. 프롬프트만으로 재 둔 점수가 없으면 "안 될 때"가 언제인지 알 길이 없기 때문이다. 후보를 어떻게 가려내는지는 <Link to="/cs/ai/domain-finetuning">도메인 적응 지도</Link>가 진단 쪽에서 다룬다.
           </p>
         </div>
       </section>
 
       <section id="materials" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 수단이 정하는 것은 자료 한 줄의 모양</h2>
+        <ShortExplainer spec={MAP_MATERIALS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            수단을 골랐으면 다음에 물을 것은 몇 건이냐보다 한 건이 어떤 모양이냐입니다. 같은 도서관 규정에서 출발해도 네 수단이 요구하는 파일 한 줄이 전혀 다릅니다. 아래는 모두 직접 만든 가상 줄입니다.
+            수단을 골랐다면 다음 물음은 몇 건이 필요한가보다 한 건이 어떤 모양인가다. 같은 도서관 규정에서 출발해도 네 수단이 요구하는 파일 한 줄은 전혀 다르다. 아래는 모두 직접 만든 가상 줄이다.
           </p>
         </div>
         <pre className={PRE}>
@@ -92,13 +96,13 @@ export default function Fork() {
         </pre>
         <div className={PROSE}>
           <p className="leading-7">
-            같은 사실에서 나온 줄인데도 모양이 다섯 개나 됩니다. 검색용 조각에는 정답 없이 출처만 있고, 대화 한 건에는 형식의 정답인 대괄호 표기가 들어 있고, 분류 한 줄에는 라벨이, 증류 한 줄에는 사람이 아니라 큰 모델이 단 답이 들어 있습니다. 그래서 수단을 바꾸면 모아 둔 자료를 못 쓰게 됩니다. 조각 모음으로는 대화 학습이 안 되고 대화 파일에는 라벨이 없어 분류기를 못 만드니까요.
+            같은 사실에서 나온 줄인데도 모양이 다섯 가지나 된다. 검색용 조각에는 정답 없이 출처만 있고, 대화 한 건에는 형식의 정답인 대괄호 표기가 들어 있으며, 분류 한 줄에는 라벨이, 증류 한 줄에는 사람이 아니라 큰 모델이 단 답이 담긴다. 그래서 수단을 바꾸면 모아 둔 자료를 못 쓰게 된다. 조각 모음으로는 대화 학습이 안 되고, 대화 파일에는 라벨이 없어 분류기를 만들 수 없기 때문이다.
           </p>
           <p className="leading-7">
-            자료를 어디서 얼마나 모으는지는 <Link to="/cs/ai/finetuning-data-sourcing">학습 자료 모으기 ①</Link>이, 큰 모델로 만드는 길은 <Link to="/cs/ai/synthetic-training-data-recipes">②</Link>가 받습니다.
+            자료를 어디서 얼마나 모으는지는 <Link to="/cs/ai/finetuning-data-sourcing">학습 자료 모으기 ①</Link>이, 큰 모델로 만드는 길은 <Link to="/cs/ai/synthetic-training-data-recipes">②</Link>가 받는다.
           </p>
           <p className="leading-7">
-            모양이 하나 더 있는데, 이것은 수단이 아니라 기반 모델이 정합니다. 한 줄을 모델에 넣을 때는 모델마다 정해진 채팅 템플릿으로 감싸야 하고 손실을 어디에 걸지도 정해야 하기 때문입니다. 그래서 <Link to="/cs/ai/base-model-selection">기반 모델 고르기</Link>에서 모델의 템플릿을 확인한 뒤 <Link to="/cs/ai/chat-format-and-loss-masking">④</Link>에서 만듭니다.
+            모양을 정하는 것이 하나 더 있는데, 수단이 아니라 기반 모델이다. 한 줄을 모델에 넣을 때는 모델마다 정해진 채팅 템플릿으로 감싸야 하고 손실을 어디에 걸지도 정해야 한다. 그래서 <Link to="/cs/ai/base-model-selection">기반 모델 고르기</Link>에서 모델의 템플릿을 확인한 뒤 <Link to="/cs/ai/chat-format-and-loss-masking">④</Link>에서 만든다.
           </p>
         </div>
       </section>

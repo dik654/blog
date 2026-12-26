@@ -11,12 +11,12 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 export const FP4_BLOCK_SIZE_SHORT: ShortExplainerSpec = {
   id: "fp4-neighbor-outlier",
   tag: "4비트 부동소수 · 블록 크기",
-  question: "블록이 크면 이웃의 큰 값 하나가 왜 문제일까?",
+  question: "큰 이웃 하나가 왜 문제?",
   scenes: [
     {
       label: "이웃",
-      title: "같은 블록에 큰 값 3.0이 들어 있습니다",
-      subtitle: "배율은 블록 안 최댓값이 정합니다",
+      title: "같은 블록에 큰 값 3.0이 들어 있다",
+      subtitle: "배율은 블록 안 최댓값이 정한다",
       diagram: {
         nodes: [
           { id: "mine", label: "내 값 4개", role: "최댓값 0.30", x: C[0], y: R[0], tone: "store" },
@@ -26,14 +26,14 @@ export const FP4_BLOCK_SIZE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "한 블록이면 배율 3.0 ÷ 6 = 0.5", tone: "warn", anchor: "middle" }],
         highlight: ["nb"],
       },
-      takeaway: "이웃의 **이상치**가 배율을 0.5로 끌어올립니다",
-      narration: "내 값 4개와 이웃의 3.0이 한 블록이면 최댓값 3.0이 배율을 정해 0.5가 됩니다. 내 값의 최댓값은 0.30뿐인데도 배율은 이웃 때문에 커집니다.",
+      takeaway: "이웃의 **이상치**가 배율을 0.5로 끌어올린다",
+      narration: "내 값 4개와 이웃의 3.0이 한 블록이면 최댓값 3.0이 배율을 0.5로 정한다. 내 값의 최댓값은 0.30뿐인데도 배율은 이웃 때문에 커진다.",
       mentions: ["이상치", "내 값 4개"],
     },
     {
       label: "눈금",
-      title: "작은 값이 눈금 사이로 떨어집니다",
-      subtitle: "눈금 최소 간격이 0.5입니다",
+      title: "작은 값이 눈금 사이로 떨어진다",
+      subtitle: "눈금 최소 간격이 0.5다",
       diagram: {
         nodes: [
           { id: "mine", label: "내 값 4개", role: "최댓값 0.30", x: C[0], y: R[0], tone: "muted" },
@@ -46,13 +46,13 @@ export const FP4_BLOCK_SIZE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["mine"],
       },
-      takeaway: "나눈 값이 **눈금 사이**라 세 값이 0으로 갑니다",
-      narration: "0.5로 나누면 0.04, 0.22, −0.6, 0.14입니다. 눈금은 0과 0.5 사이가 비어 있어서 0.04, 0.22, 0.14가 0으로 반올림됩니다.",
+      takeaway: "나눈 값이 **눈금 사이**라 세 값이 0으로 간다",
+      narration: "0.5로 나누면 0.04, 0.22, −0.6, 0.14가 된다. 눈금은 0과 0.5 사이가 비어 있어 0.04, 0.22, 0.14는 0으로 반올림된다.",
       mentions: ["눈금 사이", "0.5"],
     },
     {
       label: "복원",
-      title: "복원하면 세 값이 지워져 있습니다",
+      title: "복원하면 세 값이 지워져 있다",
       subtitle: "오차 제곱합 약 133배",
       diagram: {
         nodes: [
@@ -66,14 +66,14 @@ export const FP4_BLOCK_SIZE_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["mine"],
       },
-      takeaway: "오차 제곱합이 자기 블록의 **약 133배**입니다",
-      narration: "복원 값은 0, 0, −0.25, 0이고 오차는 0.02, 0.11, 0.05, 0.07입니다. 자기 블록에서 배율 0.05를 쓸 때의 오차 제곱합보다 약 133배 큽니다.",
+      takeaway: "오차 제곱합이 자기 블록의 **약 133배**다",
+      narration: "복원 값은 0, 0, −0.25, 0이고 오차는 0.02, 0.11, 0.05, 0.07이다. 자기 블록에서 배율 0.05를 쓸 때의 오차 제곱합보다 약 133배 크다.",
       mentions: ["약 133배", "복원"],
     },
     {
       label: "분리",
-      title: "블록을 작게 나누면 이웃이 갈라집니다",
-      subtitle: "이상치는 자기 블록만 망칩니다",
+      title: "블록을 작게 나누면 이웃이 갈라진다",
+      subtitle: "이상치는 자기 블록만 망친다",
       diagram: {
         nodes: [
           { id: "mine", label: "내 값 4개", role: "배율 0.05", x: C[0], y: R[0], tone: "accent" },
@@ -83,8 +83,8 @@ export const FP4_BLOCK_SIZE_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[1] + 24, text: "이상치는 자기 블록만 거칠게", tone: "accent", anchor: "middle" }, { x: 144, y: R[2] + 24, text: "배율이 늘어난 만큼 비트가 듦", tone: "muted", anchor: "middle" }],
         highlight: ["mine"],
       },
-      takeaway: "작은 블록은 **이상치**의 피해를 자기 블록에 가둡니다",
-      narration: "내 값 네 개가 따로 배율 0.05를 갖고 이웃은 0.5를 쓰면 이상치가 이웃만 거칠게 만듭니다. 대신 블록이 작을수록 배율을 더 자주 저장해야 합니다.",
+      takeaway: "작은 블록은 **이상치**의 피해를 자기 블록에 가둔다",
+      narration: "내 값 네 개가 따로 배율 0.05를 갖고 이웃이 0.5를 쓰면, 이상치는 이웃만 거칠게 만든다. 대신 블록이 작을수록 배율을 더 자주 저장해야 한다.",
       mentions: ["이상치", "배율 0.05"],
     },
   ],

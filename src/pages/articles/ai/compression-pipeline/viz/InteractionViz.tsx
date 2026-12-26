@@ -15,17 +15,17 @@ const SCENES = [
   {
     label: "단독 gain",
     summary: "A +30 · B +20",
-    note: "gain은 같은 workload에서 baseline보다 throughput이 얼마나 늘었는지입니다. A만 적용하면 100→130으로 +30, B만 적용하면 100→120으로 +20입니다.",
+    note: "gain은 같은 workload에서 baseline보다 throughput이 얼마나 늘었는지다. A만 걸면 100→130으로 +30, B만 걸면 100→120으로 +20이다.",
   },
   {
     label: "단독 효과의 합이라면",
     summary: "100 + 30 + 20 = 150",
-    note: "두 gain이 서로 간섭하지 않는다면(additive) A+B는 baseline에 두 gain을 그대로 쌓은 150이어야 합니다. 이 막대는 측정값이 아니라 비교 기준선입니다.",
+    note: "두 gain이 서로 간섭하지 않는다면(additive) A+B는 baseline에 두 gain을 그대로 쌓은 150이어야 한다. 이 막대는 측정값이 아니라 비교 기준선이다.",
   },
   {
     label: "실제 결합 측정",
     summary: `145 − 150 = ${INTERACTION}`,
-    note: "A+B를 같은 조건에서 측정하니 145입니다. baseline보다 빨라졌지만 합으로 기대한 150보다 5 적습니다. 0이면 additive, 양수면 synergy, 이 예처럼 음수면 서로의 이득을 깎은 interaction입니다.",
+    note: "A+B를 같은 조건에서 재면 145다. baseline보다는 빨라졌지만 합으로 기대한 150보다 5 적다. 0이면 additive, 양수면 synergy, 이 예처럼 음수면 서로의 이득을 깎는 interaction이다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function InteractionViz() {
   return (
     <PipelineSceneShell
       eyebrow="결합 효과 · 설명용 throughput"
-      title="결합 후보가 단독 gain의 합보다 덜 얻었는지 막대로 비교합니다"
-      description="막대 길이는 throughput이고, 회색 부분은 baseline 100, 진한 부분은 baseline 위로 얻은 gain입니다. 숫자는 아래 식의 설명용 예시입니다."
+      title="결합 후보가 단독 gain의 합보다 덜 얻었는지 막대로 비교한다"
+      description="막대 길이는 throughput이고, 회색은 baseline 100, 진한 부분은 baseline 위에 얹힌 gain이다. 숫자는 아래 식의 설명용 예시다."
       ariaLabel="baseline 100, A 130, B 120, 합 기대 150, 실제 A+B 145로 interaction -5 계산"
       scenes={SCENES}
       render={(active) => (

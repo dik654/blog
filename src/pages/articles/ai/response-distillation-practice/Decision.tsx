@@ -26,7 +26,7 @@ export default function Decision() {
             법률 조언이 아니라 읽을 자리를 짚는 절입니다. 교사의 답에 붙는 조건은 교사를 API로 부를 때는 그 서비스의 약관이고 공개 가중치 모델을 내려받아 돌릴 때는 그 모델의 라이선스인데, 만든 학생을 남에게 제공하는지에 따라 같은 문장도 다르게 읽히므로 그 계획도 같이 적어 둡니다.
           </p>
           <p className="leading-7">
-            약관 문장의 원문 대조는 앞선 두 글에서 이미 했습니다. 세 서비스 약관에서 경쟁 모델 금지 문장이 겨냥하는 대상이 다르다는 점은 <Link to="/cs/ai/synthetic-training-data-recipes#terms">합성 자료 글의 약관 절</Link>에, 다섯 공개 모델 라이선스가 출력으로 학습한 모델을 어떻게 다루는지는 <Link to="/cs/ai/model-and-data-licensing#model-output">이용 조건 글</Link>에 있고, 여기서 다시 옮기지 않습니다.
+            약관 문장의 원문 대조는 앞선 두 글에서 이미 했습니다. 세 서비스 약관에서 경쟁 모델 금지 문장이 겨냥하는 대상이 다르다는 점은 <Link to="/cs/ai/synthetic-training-data-recipes#output-terms">합성 자료 글의 약관 절</Link>에, 다섯 공개 모델 라이선스가 출력으로 학습한 모델을 어떻게 다루는지는 <Link to="/cs/ai/model-and-data-licensing#model-output">이용 조건 글</Link>에 있고, 여기서 다시 옮기지 않습니다.
           </p>
           <p className="leading-7">
             이번에 새로 연 것은 SDXL의 CreativeML Open RAIL++-M 라이선스(2023-07-26) 하나인데, 파생 모델의 정의에 증류가 직접 들어 있습니다. 가중치나 활성값이나 출력의 패턴을 다른 모델에 옮겨 비슷하게 동작하게 만든 모델이 파생이고, 예로 중간 표현을 쓰는 증류 방법과 그 모델이 만든 합성 자료로 다른 모델을 학습하는 방법이 나옵니다(2026-12-25 원문 확인).

@@ -2,7 +2,7 @@ import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #logging의 "Batch metric의 평균이 dataset metric과 같지는 않습니다".
+ * 본문 대응: #logging의 "Batch metric의 평균이 dataset metric과 같지는 않다".
  * batch 1: 64개 중 32개 맞음(0.5), batch 2: 5개 중 5개 맞음(1.0).
  * 단순 평균 (0.5+1.0)/2 = 0.75, 합산 (32+5)/(64+5) = 37/69 ≈ 0.536.
  * 칸 하나 = sample 하나.
@@ -20,17 +20,17 @@ const SCENES = [
   {
     label: "batch 두 개의 accuracy",
     summary: "0.5 · 1.0",
-    note: "크기 64인 batch는 32개를 맞혀 accuracy 0.5, 마지막 크기 5인 batch는 5개를 모두 맞혀 1.0입니다. 칸 하나가 sample 하나입니다.",
+    note: "크기 64인 batch는 32개를 맞혀 accuracy 0.5, 마지막 크기 5인 batch는 5개를 모두 맞혀 1.0이다. 칸 하나가 sample 하나다.",
   },
   {
     label: "batch accuracy를 단순 평균",
     summary: "(0.5 + 1.0) ÷ 2 = 0.75",
-    note: "두 batch에 같은 weight ½이 실립니다. sample 5개짜리 batch가 64개짜리 batch와 같은 힘으로 평균을 끌어당깁니다.",
+    note: "두 batch에 같은 weight ½이 실린다. Sample 5개짜리 batch가 64개짜리 batch와 같은 힘으로 평균을 끌어당긴다.",
   },
   {
     label: "분자와 분모를 따로 누적",
     summary: "(32 + 5) ÷ (64 + 5) ≈ 0.536",
-    note: "맞힌 수 32+5=37과 sample 수 64+5=69를 먼저 더하고 마지막에 한 번만 나눕니다. 이제 sample 하나하나가 같은 weight를 받습니다. Distributed run이라면 이 두 값을 먼저 all-reduce한 뒤 나눕니다.",
+    note: "맞힌 수 32+5=37과 sample 수 64+5=69를 먼저 더하고 마지막에 한 번만 나눈다. 이제 sample 하나하나가 같은 weight를 받는다. Distributed run이라면 이 두 값을 먼저 all-reduce한 뒤 나눈다.",
   },
 ] as const;
 
@@ -121,7 +121,7 @@ function Figure({ sceneIndex }: { sceneIndex: number }) {
           </span>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          {pooled ? "전체 accuracy 37 / 69 ≈ 0.536 · 단순 평균 0.75와 다름" : naive ? "두 batch 값을 그대로 평균한 0.75" : "아직 두 batch를 합치지 않았습니다"}
+          {pooled ? "전체 accuracy 37 / 69 ≈ 0.536 · 단순 평균 0.75와 다름" : naive ? "두 batch 값을 그대로 평균한 0.75" : "아직 두 batch를 합치지 않았다"}
         </p>
       </div>
     </div>
@@ -132,8 +132,8 @@ export default function MetricPoolingViz() {
   return (
     <SceneShell
       eyebrow="Metric 집계"
-      title="Batch마다 나눈 뒤 평균하면 작은 batch가 과하게 실립니다"
-      description="본문의 예를 그대로 씁니다. 칸 하나가 sample 하나이고 채운 칸이 맞힌 sample입니다."
+      title="Batch마다 나눈 뒤 평균하면 작은 batch가 과하게 실린다"
+      description="본문의 예를 그대로 쓴다. 칸 하나가 sample 하나이고 채운 칸은 맞힌 sample이다."
       ariaLabel="64개 batch와 5개 batch의 accuracy를 단순 평균한 값과 분자 분모를 합산한 값 비교"
       scenes={SCENES}
       render={(active) => (

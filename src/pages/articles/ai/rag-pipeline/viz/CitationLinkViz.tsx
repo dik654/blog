@@ -20,17 +20,17 @@ const VALID_CITES = ALL_CITES.filter((cite) => cite.valid).length;
 const SUPPORTED = CLAIMS.filter((claim) => claim.cites.some((cite) => cite.valid)).length;
 
 const SCENES = [
-  { label: "주장 6개 · 인용 5개", summary: `주장 ${CLAIMS.length} · 인용 ${ALL_CITES.length}`, note: "답변을 더 쪼갤 수 없는 단위 주장(atomic claim)으로 나눕니다. 외부 근거가 필요한 주장 6개에 인용 5개가 붙었습니다. 어느 주장에 붙었는지는 설명용입니다(가정)." },
-  { label: "precision은 인용을 셉니다", summary: `${VALID_CITES} / ${ALL_CITES.length} = ${VALID_CITES / ALL_CITES.length}`, note: "붙인 인용 5개 중 4개가 실제로 그 주장을 지지합니다. 분모가 붙인 인용이므로 인용이 하나도 없는 u5·u6은 이 값에 나타나지 않습니다." },
-  { label: "recall은 주장을 셉니다", summary: `${SUPPORTED} / ${CLAIMS.length} = ${SUPPORTED / CLAIMS.length}`, note: "올바른 인용이 하나 이상 붙은 주장은 u1·u2·u3 셋입니다. u1의 맞는 인용 둘은 주장 하나로 셉니다. 인용은 대체로 맞지만 근거가 필요한 주장의 절반에 올바른 인용이 없습니다." },
+  { label: "주장 6개 · 인용 5개", summary: `주장 ${CLAIMS.length} · 인용 ${ALL_CITES.length}`, note: "답을 더 쪼갤 수 없는 주장(atomic claim)으로 나눈다. 외부 근거가 필요한 주장 6개에 인용 5개가 붙었는데, 어느 주장에 붙었는지는 설명용이다(가정)." },
+  { label: "precision이 세는 것은 인용", summary: `${VALID_CITES} / ${ALL_CITES.length} = ${VALID_CITES / ALL_CITES.length}`, note: "붙인 인용 5개 가운데 4개가 실제로 그 주장을 지지한다. 분모가 붙인 인용이라서, 인용이 하나도 없는 u5·u6은 이 값에 나타나지 않는다." },
+  { label: "recall이 세는 것은 주장", summary: `${SUPPORTED} / ${CLAIMS.length} = ${SUPPORTED / CLAIMS.length}`, note: "올바른 인용이 하나 이상 붙은 주장은 u1·u2·u3 셋이고, u1의 맞는 인용 둘은 주장 하나로 센다. 인용은 대체로 맞는데 근거가 필요한 주장의 절반에는 올바른 인용이 없다." },
 ] as const;
 
 export default function CitationLinkViz() {
   return (
     <SceneShell
       eyebrow="Citation precision · recall"
-      title="같은 답에서 인용을 세면 0.8, 주장을 세면 0.5입니다"
-      description="행 하나가 근거가 필요한 주장이고 오른쪽 칩이 그 주장에 붙은 인용입니다. ✓는 주장을 지지하는 인용, ✕는 지지하지 않는 인용입니다. 개수는 본문의 예를 씁니다."
+      title="같은 답인데 인용을 세면 0.8, 주장을 세면 0.5"
+      description="행 하나가 근거가 필요한 주장이고 오른쪽 칩은 그 주장에 붙은 인용이다. ✓는 주장을 지지하는 인용, ✕는 지지하지 않는 인용이다. 개수는 본문의 예를 쓴다."
       ariaLabel="주장 여섯 개와 인용 다섯 개로 citation precision과 recall을 따로 세는 세 장면"
       scenes={SCENES}
       render={(active) => (

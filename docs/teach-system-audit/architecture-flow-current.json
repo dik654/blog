@@ -1538,7 +1538,7 @@
     {
       "route": "ai/cross-validation",
       "publicPath": "cs/ai/cross-validation",
-      "title": "교차검증: 배포 질문을 먼저 정하는 법",
+      "title": "교차검증: 배포 질문부터 정하는 법",
       "sourcePath": "src/pages/articles/ai/cross-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -2386,7 +2386,7 @@
     {
       "route": "ai/fold-local-validation",
       "publicPath": "cs/ai/fold-local-validation",
-      "title": "Fold-local validation: 전처리가 시험을 보지 못하게 하기",
+      "title": "Fold-local validation: 전처리가 시험을 못 보게 하기",
       "sourcePath": "src/pages/articles/ai/fold-local-validation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

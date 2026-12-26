@@ -33,22 +33,22 @@ const SCENES = [
   {
     label: "Recall@10: 4개 중 3개",
     summary: "3 / 4 = .75",
-    note: "Relevant 문서 4개 중 3개가 top-10 안에, 1개(grade 1)가 밖에 있습니다. Recall은 몇 위에 있든 들어왔는지만 세므로 .75입니다.",
+    note: "relevant 문서 4개 가운데 3개는 top-10 안에 있고 1개(grade 1)는 밖에 있다. Recall은 몇 위든 들어왔는지만 세므로 .75다.",
   },
   {
     label: "IDCG: 같은 label의 최선 순서",
     summary: `IDCG ≈ ${f2(IDCG)}`,
-    note: "Top-10 밖으로 빠진 문서까지 포함한 네 label을 grade 순으로 1~4위에 놓았을 때의 DCG입니다. 이 값이 NDCG의 분모입니다.",
+    note: "top-10 밖으로 빠진 문서까지 넣어 label 네 개를 grade 순으로 1~4위에 놓았을 때의 DCG다. 이 값이 NDCG의 분모가 된다.",
   },
   {
     label: "Grade 3 문서가 1위",
     summary: `${f2(dcg(TOP_FIRST))} / ${f2(IDCG)} ≈ ${fr(dcg(TOP_FIRST) / IDCG)}`,
-    note: "가장 중요한 문서의 gain 7이 할인 없이(×1) 들어갑니다. 놓친 grade 1 문서와 5위로 밀린 grade 1 문서 몫만 이상값보다 모자랍니다.",
+    note: "가장 중요한 문서의 gain 7은 할인 없이(×1) 들어간다. 놓친 grade 1 문서와 5위로 밀린 grade 1 문서 몫만큼만 이상값에 못 미친다.",
   },
   {
     label: "Grade 3 문서가 10위",
     summary: `${f2(dcg(TOP_LAST))} / ${f2(IDCG)} ≈ ${fr(dcg(TOP_LAST) / IDCG)}`,
-    note: `세 문서는 그대로라 Recall@10은 여전히 .75입니다. Gain 7에 10위 할인 ${fr(discount(10))}이 곱해져 ${f2(7 * discount(10))}만 남고, NDCG가 절반 아래로 내려갑니다.`,
+    note: `문서 셋은 그대로라 Recall@10은 여전히 .75다. 그런데 gain 7에 10위 할인 ${fr(discount(10))}이 곱해져 ${f2(7 * discount(10))}만 남고, NDCG는 절반 아래로 떨어진다.`,
   },
 ] as const;
 
@@ -111,8 +111,8 @@ export default function NdcgRankDiscountViz() {
   return (
     <SceneShell
       eyebrow="Recall · NDCG"
-      title="같은 세 문서를 찾아도 순서가 바뀌면 NDCG가 달라집니다"
-      description="Grade는 문서가 얼마나 좋은 답인지 매긴 relevance 등급입니다. Gain은 2^grade − 1(grade 3→7, 2→3, 1→1), 할인은 1/log₂(순위+1)이고, 기여 = gain × 할인을 더한 값이 DCG입니다. 네 문서의 grade와 grade 2·1 문서의 순위는 가정입니다."
+      title="같은 문서 셋을 찾고도 순서에 따라 달라지는 NDCG"
+      description="grade는 문서가 얼마나 좋은 답인지 매긴 relevance 등급이다. gain은 2^grade − 1(grade 3→7, 2→3, 1→1), 할인은 1/log₂(순위+1)이고, 기여 = gain × 할인을 모두 더한 값이 DCG다. 문서 네 개의 grade와 grade 2·1 문서의 순위는 가정이다."
       ariaLabel="top-10 순위표에서 Recall@10, IDCG, grade 3 문서가 1위와 10위일 때의 NDCG 계산"
       scenes={SCENES}
       render={(active) => (

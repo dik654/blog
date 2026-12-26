@@ -4,25 +4,25 @@ const branches = [
   {
     key: "regression",
     label: "회귀 평가",
-    detail: "수치 오차에 붙일 비용을 정합니다.",
+    detail: "수치 오차에 붙일 비용을 정한다.",
     href: "/cs/ai/regression-metrics#overview",
   },
   {
     key: "classification",
     label: "분류 평가",
-    detail: "순위와 확률, 행동 기준을 나눕니다.",
+    detail: "순위와 확률, 행동 기준을 나눈다.",
     href: "/cs/ai/classification-metrics#overview",
   },
   {
     key: "ranking",
     label: "검색·추천 평가",
-    detail: "목록의 순서와 질의를 함께 평가합니다.",
+    detail: "목록의 순서와 질의를 함께 평가한다.",
     href: "/cs/ai/ranking-metrics#overview",
   },
   {
     key: "selection",
     label: "출시 선택",
-    detail: "후보·행동 기준·승인 규칙을 고정합니다.",
+    detail: "후보·행동 기준·승인 규칙을 고정한다.",
     href: "/cs/ai/metric-selection-protocol#overview",
   },
 ] as const;
@@ -31,14 +31,14 @@ const branchGroups = [
   {
     key: "output",
     label: "출력별 평가",
-    detail: "예측 결과의 형태에 맞춰 오차와 순서를 측정합니다.",
+    detail: "예측 결과의 형태에 맞춰 오차와 순서를 측정한다.",
     anchor: "output-evaluation",
     branchKeys: ["regression", "classification", "ranking"],
   },
   {
     key: "release",
     label: "출시 결정",
-    detail: "여러 측정값으로 출시할 정책 하나를 고정하고 승인합니다.",
+    detail: "여러 측정값으로 출시할 정책 하나를 고정하고 승인한다.",
     anchor: "release-decision",
     branchKeys: ["selection"],
   },
@@ -58,28 +58,28 @@ const locatorCopy: Record<
 > = {
   regression: {
     currentLabel: "회귀 평가",
-    question: "같은 네 수치가 MAE와 RMSE에서 왜 다른 최적 예측을 고릅니까?",
+    question: "같은 네 수치가 MAE와 RMSE에서 왜 다른 최적 예측을 고를까?",
     ariaLabel: "평가 계약 아래 회귀 지표의 위치",
     track: "개념",
     groupKey: "output",
   },
   classification: {
     currentLabel: "분류 평가",
-    question: "한 점수를 순위·확률·행동의 서로 다른 평가로 어떻게 나눕니까?",
+    question: "한 점수를 순위·확률·행동의 서로 다른 평가로 어떻게 나눌까?",
     ariaLabel: "평가 계약 아래 분류 지표의 위치",
     track: "개념",
     groupKey: "output",
   },
   ranking: {
     currentLabel: "검색·추천 평가",
-    question: "검색 결과의 판정과 순서를 어떻게 사용자 집단의 평가로 연결합니까?",
+    question: "검색 결과의 판정과 순서를 어떻게 사용자 집단의 평가로 연결할까?",
     ariaLabel: "평가 계약 아래 검색·추천 지표의 위치",
     track: "개념",
     groupKey: "output",
   },
   selection: {
     currentLabel: "출시 선택",
-    question: "학습한 후보 가운데 어떤 하나를 어떤 근거로 출시합니까?",
+    question: "학습한 후보 가운데 어떤 하나를 어떤 근거로 출시할까?",
     ariaLabel: "평가 계약 아래 출시 선택의 위치",
     track: "실무",
     groupKey: "release",
@@ -215,9 +215,9 @@ export function RegressionMetricReturn() {
     >
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        회귀 지표는 같은 오차를 다른 비용으로 바꿉니다. MAE는 중앙값을,
+        회귀 지표는 같은 오차를 다른 비용으로 바꾼다. MAE는 중앙값을,
         제곱 오차는 평균을 고르므로 지표를 정한다는 것은 어떤 예측을 좋은
-        결정으로 볼지도 정하는 일입니다.
+        결정으로 볼지도 정하는 일이다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link
@@ -247,8 +247,8 @@ export function RankingMetricReturn() {
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
         검색·추천 평가는 질의 하나의 목록을 먼저 채점하고, 그 점수를 어떤 질의
-        집단으로 합칠지 정합니다. 순위 공식만 고르는 것으로 끝나지 않고 판정 범위와
-        집계 가중치까지 고정해야 같은 시스템을 비교할 수 있습니다.
+        집단으로 합칠지 정한다. 순위 공식만 고르는 것으로 끝나지 않고 판정 범위와
+        집계 가중치까지 고정해야 같은 시스템을 비교할 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link
@@ -278,9 +278,9 @@ export function MetricSelectionReturn() {
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
         학습 손실은 가중치를 만들고, 검증 자료는 학습 산출물·행동 기준·실행
-        설정을 묶은 정책을 측정하고 고릅니다. 선택 기준을 통과한 정책을 먼저
+        설정을 묶은 정책을 측정하고 고른다. 선택 기준을 통과한 정책을 먼저
         고정한 뒤, 독립 최종 자료는 그 정책을 승인하거나 거절할 뿐 값을 다시
-        바꾸지 않습니다.
+        바꾸지 않는다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link

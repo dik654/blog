@@ -34,7 +34,7 @@ export default function WhenDLWinsViz() {
       <figcaption>
         <p className="text-xs font-bold text-primary">선택 근거</p>
         <p className="mt-2 text-lg font-semibold">
-          행 수만 보지 않고 표현을 배울 기회와 운영 비용으로 후보를 정합니다
+          행 수만 보지 않고, 표현을 배울 기회와 운영 비용을 보고 후보를 정한다
         </p>
       </figcaption>
       <div className="mt-6 min-w-0 overflow-x-auto rounded-lg border border-border/70">
@@ -59,8 +59,7 @@ export default function WhenDLWinsViz() {
         </div>
       </div>
       <p className="mt-5 border-t border-border/70 pt-4 text-sm leading-6 text-muted-foreground">
-        비교 조건은 entity·time split, feature artifact, tuning budget,
-        hardware, metric, 최종 test 공개 시점까지 고정합니다.
+        비교 조건에는 entity·time split, feature artifact, tuning budget, hardware, metric, 최종 test를 여는 시점까지 고정해 넣는다.
       </p>
     </figure>
   );

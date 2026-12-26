@@ -575,7 +575,7 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
       label: "Gradient Boosting baseline",
       href: "/cs/ai/gradient-boosting",
       reason:
-        "테이블 딥러닝의 가치는 같은 split과 예산의 GBM 기준선 위에서 비교해야 합니다.",
+        "테이블 딥러닝의 가치는 같은 split과 예산의 GBM 기준선 위에서 비교해야 한다.",
     },
   ],
   "ai/ecod": [

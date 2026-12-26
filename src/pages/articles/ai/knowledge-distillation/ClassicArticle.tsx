@@ -8,6 +8,8 @@ import GapRecoveryViz from "./viz/GapRecoveryViz";
 import KlDirectionViz from "./viz/KlDirectionViz";
 import FeatureBridgeViz from "./viz/FeatureBridgeViz";
 import ScopeTaxonomy from "./ScopeTaxonomy";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { KD_LOSS, KD_RELEASE, KD_REVIEW } from "./viz/classic-sections.shorts";
 import DistillationPathLocator, {
   DistillationMapReturn,
 } from "./DistillationPathLocator";
@@ -16,54 +18,50 @@ export default function ClassicDistillationArticle() {
   return (
     <article>
       <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
-        <DistillationPathLocator current="signal-interface" />
         <header>
           <p className="text-sm font-semibold text-primary">
-            먼저 무엇을 전달할지 정합니다
+            무엇을 전달할지부터 정한다
           </p>
           <h2 className="mt-2 text-3xl font-bold">
-            증류는 teacher의 신호를 student의 학습 목표로 바꿉니다
+            증류는 teacher의 신호를 student의 학습 목표로 바꾸는 일이다
           </h2>
         </header>
         <DistillationLearningFlowViz mode="classic" />
         <p className="text-lg leading-8">
-          Teacher는 class logit이나 hidden feature를 관측하게 해 줍니다.
-          Student는 그 신호를 그대로 담을 수 없으므로 공유 class 순서,
-          temperature, layer·position 대응과 projection을 먼저 고정합니다.
-          Distillation loss가 작아져도 정답 성능이 좋아졌다는 뜻은 아니므로 hard
-          label과 독립 test를 남깁니다.
+          Teacher를 통해서는 class logit이나 hidden feature를 관측할 수 있다. 다만 student가 그 신호를 그대로 담을 수는 없어서 공유 class 순서, temperature, layer·position 대응과 projection부터 정해 둔다. Distillation loss가 작아졌다고 정답 성능이 좋아진 것은 아니므로 hard label과 독립 test는 끝까지 남긴다.
         </p>
         <TermBreakdown
           title="Teacher model · student model · knowledge distillation이 가리키는 관계"
-          description="이 글이 반복해 쓰는 세 역할의 정의입니다."
+          description="이 글에서 거듭 쓰는 세 역할의 뜻이다."
           items={[
             {
               term: "Teacher model",
               description:
-                "이미 학습이 끝나 고정된 채로만 참조하는 모델입니다. Gradient를 받지 않고 student가 맞춰야 할 target만 만듭니다.",
-              example: "(가정) 24층·1024차원 대형 classifier가 teacher 역할을 맡습니다.",
+                "이미 학습을 마쳐 고정해 두고 참조만 하는 모델이다. Gradient를 받지 않고 student가 맞춰야 할 target만 만든다.",
+              example: "(가정) 24층·1024차원의 대형 classifier가 teacher를 맡는다.",
               boundary:
-                "Teacher가 크거나 유명하다는 사실이 student 품질을 보장하지 않고, teacher 자신의 오류도 그대로 target에 남습니다.",
+                "Teacher가 크거나 유명하다고 student 품질이 보장되지는 않으며, teacher의 오류도 target에 그대로 남는다.",
             },
             {
               term: "Student model",
               description:
-                "실제로 backprop되어 갱신되는, 대개 더 작고 배포 비용이 싼 모델입니다.",
-              example: "(가정) 12층·384차원 모델이 teacher의 판단을 student target으로 학습합니다.",
+                "실제로 backprop을 받아 갱신되는 모델로, 대개 더 작고 배포 비용이 싸다.",
+              example: "(가정) 12층·384차원 모델이 teacher의 판단을 student target으로 삼아 배운다.",
               boundary:
-                "Student capacity가 너무 작으면 teacher signal을 아무리 잘 만들어도 담아낼 곳이 없습니다.",
+                "Student capacity가 너무 작으면 teacher signal을 아무리 잘 만들어도 담아낼 곳이 없다.",
             },
             {
               term: "Knowledge distillation",
               description:
-                "Teacher가 관측하게 해 준 신호(logit·feature·sequence)를 student가 재현하도록 학습시키는 전체 절차의 이름입니다.",
+                "Teacher가 보여 준 신호(logit·feature·sequence)를 student가 재현하도록 학습시키는 절차 전체를 말한다.",
               example:
-                "이 글은 logit·feature 신호를 다루고, sequence 신호는 별도 글로 넘어갑니다.",
+                "이 글에서는 logit·feature 신호를 다루고, sequence 신호는 별도 글에서 이어 간다.",
               boundary:
-                "Distillation loss 하나만으로는 완결되지 않고 hard label과 독립 test로 최종 승인합니다.",
+                "Distillation loss만으로는 끝나지 않는다. 마지막 승인은 hard label과 독립 test가 한다.",
             },
           ]}
         />
+        <DistillationPathLocator current="signal-interface" />
         <ContentBoundary article="knowledge-distillation" />
       </section>
       <section id="soft-target" className="mb-16 scroll-mt-20 space-y-6">
@@ -76,17 +74,13 @@ export default function ClassicDistillationArticle() {
         </header>
         <TemperatureOddsViz />
         <p>
-          Logit은 softmax 전 class score입니다. 큰 score 하나가 probability를
-          독점하면 non-target class 관계가 보이지 않습니다. 모든 logit 차이를
-          같은 양수 T로 나누면 class odds가 완만해져 teacher가 여우와 고양이를
-          자동차보다 비슷하게 본 정보가 남습니다.
+          Logit은 softmax를 거치기 전의 class score다. 큰 score 하나가 probability를 독차지하면 정답이 아닌 class들의 관계는 보이지 않는다. 모든 logit 차이를 같은 양수 T로 나누면 class odds가 완만해지고, teacher가 여우와 고양이를 자동차보다 비슷하게 봤다는 정보가 살아남는다.
         </p>
         <ExplainedFormula
           question="Temperature가 두 class의 teacher odds를 어떻게 바꾸는가?"
           idea={
             <>
-              Logit을 T로 나눈 뒤 지수화하고 합으로 정규화합니다. 공통 분모를
-              약분하면 두 class의 차이만 T로 나뉜 odds가 남습니다.
+              Logit을 T로 나눠 지수화한 뒤 합으로 정규화한다. 공통 분모를 약분하면 두 class의 차이만 T로 나뉘어 odds에 남는다.
             </>
           }
           formula={String.raw`q_i^{(T)}=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}},\qquad \frac{q_i^{(T)}}{q_k^{(T)}}=e^{(z_i-z_k)/T}`}
@@ -123,71 +117,62 @@ export default function ClassicDistillationArticle() {
             {
               symbol: "z_i",
               name: "teacher logit",
-              description: "Class i의 softmax 전 score입니다.",
+              description: "Class i가 softmax를 거치기 전에 받은 score다.",
             },
             {
               symbol: "T",
               name: "temperature",
-              description: "양수이며 class odds의 sharpness를 조절합니다.",
+              description: "양수이며 class odds가 얼마나 뾰족한지를 조절한다.",
             },
             {
               symbol: "w_i",
               name: "positive weight",
-              description: "Exponentiation을 마친 class weight입니다.",
+              description: "지수화를 마친 class weight다.",
             },
             {
               symbol: "q_i^{(T)}",
               name: "soft target",
-              description: "Temperature를 적용한 teacher probability입니다.",
+              description: "Temperature를 적용한 teacher probability다.",
             },
           ]}
           assumptions={[
-            "Teacher와 student가 같은 class 집합·순서를 공유합니다.",
-            "T>0이며 training·artifact convention을 함께 기록합니다.",
-            "Teacher 오류와 calibration은 별도 held-out slice에서 평가합니다.",
+            "Teacher와 student는 같은 class 집합과 순서를 쓴다.",
+            "T>0이며, training과 artifact의 convention을 함께 적어 둔다.",
+            "Teacher의 오류와 calibration은 held-out slice를 따로 두어 평가한다.",
           ]}
-          interpretation="Logit 차이가 4이면 T=1의 odds는 e⁴≈54.6, T=2에서는 e²≈7.4입니다. 순서는 같지만 작은 class에도 더 큰 신호가 남습니다."
+          interpretation="Logit 차이가 4면 T=1에서 odds는 e⁴≈54.6이고 T=2에서는 e²≈7.4다. 순서는 그대로인데 작은 class에도 더 큰 신호가 남는다."
         />
         <p>
           Temperature가 실제로 얼마나 부드러워지는지는{" "}
           <a className="text-primary hover:underline" href="#paper-hinton-kd">
             Hinton et al.(2015)
           </a>{" "}
-          원 논문의 MNIST 실험이 보여줍니다. Dropout을 쓴 큰 net은 test error
-          67개, 정규화 없는 작은 net은 146개를 냈습니다. 같은 작은 net에 다른
-          정규화 없이 T=20 soft target을 맞추는 과제만 정답 label 학습에 더하자
-          오류가 74개로 줄었습니다.
+          원 논문의 MNIST 실험이 이를 보여 준다. Dropout을 쓴 큰 net은 test error가 67개, 정규화 없는 작은 net은 146개였다. 같은 작은 net에 다른 정규화는 두지 않고 T=20 soft target을 맞추는 과제만 정답 label 학습에 얹었더니 오류가 74개로 줄었다.
         </p>
         <p>
-          Baseline 146개보다 훨씬 적은 74개까지 내려간 셈이라, class 순서만
-          유지한 채 완만해진 확률에도 teacher가 학습한 class 간 관계가 담겨
-          있다는 뜻입니다.
+          Baseline 146개보다 훨씬 적은 74개까지 내려간 셈이다. class 순서만 지킨 채 완만해진 확률 속에도 teacher가 익힌 class 사이 관계가 담겨 있다는 뜻이다.
         </p>
         <GapRecoveryViz />
         <p>
-          음성 인식 실험에서도 같은 패턴이 나옵니다. Baseline 단일 모델은 test frame accuracy 58.9%·WER 10.9%였고 model 10개 ensemble은
-          61.1%·10.7%까지 좋아졌습니다. 그 ensemble의 soft target으로 distillation한 단일 모델은 60.8%·10.7%를 냈습니다. ensemble이 만든
-          개선분의 80% 이상을 student 하나가 그대로 가져갔습니다.
+          음성 인식 실험에서도 같은 모양이 나타난다. Baseline 단일 모델은 test frame accuracy 58.9%·WER 10.9%였는데 model 10개를 묶은 ensemble은 61.1%·10.7%까지 올라갔다. 이 ensemble의 soft target으로 distillation한 단일 모델이 60.8%·10.7%를 냈으니, ensemble이 만든 개선분의 80% 이상을 student 하나가 고스란히 가져간 것이다.
         </p>
       </section>
       <section id="hard-soft-loss" className="mb-16 scroll-mt-20 space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">02 · two anchors</p>
           <h2 className="mt-2 text-2xl font-bold">
-            Hard label과 soft target은 서로 다른 기준을 잡습니다
+            hard label과 soft target은 서로 다른 기준이 된다
           </h2>
         </header>
+        <ShortExplainer spec={KD_LOSS} />
         <p>
-          Teacher가 틀릴 수 있으므로 soft target만 모방하지 않습니다. Dataset label cross-entropy와 teacher-to-student forward
-          KL을 α로 섞고 큰 T에서 약해지는 soft gradient를 T²로 보정합니다.
+          Teacher도 틀릴 수 있으니 soft target만 따라 하지는 않는다. Dataset label의 cross-entropy와 teacher에서 student로 향하는 forward KL을 α로 섞고, 큰 T에서 약해지는 soft gradient는 T²로 보정한다.
         </p>
         <ExplainedFormula
           question="Hard와 soft loss를 왜 함께 더하는가?"
           idea={
             <>
-              Hard term은 ground truth를 잃지 않게 하고 soft term은 teacher가
-              배분한 non-target 관계를 전달합니다. α는 두 목표 사이의 실험
-              가능한 trade-off입니다.
+              Hard term은 ground truth를 놓치지 않게 붙들고, soft term은 teacher가 정답 아닌 class에 나눠 준 관계를 전한다. α는 두 목표 사이에서 실험으로 정하는 trade-off다.
             </>
           }
           formula={String.raw`\mathcal L=(1-\alpha)\operatorname{CE}(y,p_s)+\alpha T^2D_{\rm KL}(q_t^{(T)}\Vert p_s^{(T)})`}
@@ -219,43 +204,41 @@ export default function ClassicDistillationArticle() {
             {
               symbol: "y",
               name: "hard label",
-              description: "Dataset ground truth입니다.",
+              description: "Dataset의 ground truth다.",
             },
             {
               symbol: "p_s",
               name: "student distribution",
-              description: "Student가 낸 class probability입니다.",
+              description: "Student가 낸 class probability다.",
             },
             {
               symbol: "q_t",
               name: "teacher distribution",
-              description: "고정된 soft target입니다.",
+              description: "고정해 둔 soft target이다.",
             },
             {
               symbol: String.raw`\alpha`,
               name: "distillation weight",
-              description: "Hard와 soft target 사이의 비중입니다.",
+              description: "Hard와 soft target 사이의 비중이다.",
             },
             {
               symbol: "T^2",
               name: "gradient scale compensation",
-              description: "큰 T의 약한 gradient를 보정하는 고전 recipe입니다.",
+              description: "큰 T에서 약해진 gradient를 보정하는 고전 recipe다.",
             },
           ]}
           assumptions={[
-            "Forward KL의 input·target 순서와 reduction을 고정합니다.",
-            "Teacher는 stop-gradient target입니다.",
-            "α·T는 validation에서 함께 선택합니다.",
+            "Forward KL의 input·target 순서와 reduction을 고정한다.",
+            "Teacher는 gradient를 멈춘 target이다.",
+            "α와 T는 validation에서 함께 고른다.",
           ]}
-          interpretation="α=0이면 supervised baseline, α=1이면 teacher-only imitation입니다. 둘 사이의 개선은 agreement가 아니라 독립 test quality로 승인합니다."
+          interpretation="α=0이면 supervised baseline이고 α=1이면 teacher만 흉내 낸다. 그 사이에서 얻은 개선은 agreement가 아니라 독립 test quality로 승인한다."
         />
         <ExplainedFormula
           question="Soft loss에 T²를 곱하는 근거는 무엇인가?"
           idea={
             <>
-              Temperature softmax의 정확한 logit gradient에는 1/T가 한 번
-              들어갑니다. 큰 T에서 teacher와 student probability 차이도 대략
-              1/T로 줄어 전체 gradient가 약 1/T² 규모가 됩니다.
+              Temperature softmax의 정확한 logit gradient에는 1/T가 한 번 들어간다. T가 크면 teacher와 student의 probability 차이도 대략 1/T로 줄기 때문에 전체 gradient는 약 1/T² 규모가 된다.
             </>
           }
           formula={String.raw`\frac{\partial L_t}{\partial z_{s,k}}=\frac{p_{s,k}^{(T)}-q_{t,k}^{(T)}}{T}=O\!\left(\frac1{T^2}\right)`}
@@ -299,36 +282,36 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             {
               symbol: String.raw`z_{s,k}`,
               name: "student logit",
-              description: "Class k의 softmax 전 student score입니다.",
+              description: "Class k가 softmax를 거치기 전에 받은 student score다.",
             },
             {
               symbol: String.raw`p_{s,k}^{(T)}`,
               name: "student soft probability",
-              description: "Temperature T를 적용한 student probability입니다.",
+              description: "Temperature T를 적용한 student probability다.",
             },
             {
               symbol: String.raw`q_{t,k}^{(T)}`,
               name: "teacher soft target",
-              description: "같은 T를 적용한 teacher probability입니다.",
+              description: "같은 T를 적용한 teacher probability다.",
             },
             {
               symbol: String.raw`O(1/T^2)`,
               name: "large-T gradient scale",
-              description: "정확한 등식이 아니라 큰 T에서의 근사 규모입니다.",
+              description: "정확한 등식이 아니라 T가 클 때의 근사 규모다.",
             },
           ]}
           assumptions={[
-            "Teacher와 student logit을 class 방향으로 center합니다.",
-            "Centered logit 크기가 T보다 작아 1차 전개가 유효한 큰-T 구간을 가정합니다.",
-            "T²는 scale 보정이며 최적 α나 수렴을 보장하지 않습니다.",
+            "Teacher와 student의 logit을 class 방향으로 center한다.",
+            "Centered logit이 T보다 작아 1차 전개가 통하는 큰 T 구간을 가정한다.",
+            "T²는 scale 보정일 뿐 최적 α나 수렴까지 보장하지 않는다.",
           ]}
-          interpretation="T가 1에 가깝거나 logit 차이가 T보다 크면 1/T² 근사가 정확하지 않습니다. 그래서 T²는 고전적인 scale 보정이지 모든 설정의 최적값을 정하는 법칙이 아닙니다."
+          interpretation="T가 1에 가깝거나 logit 차이가 T보다 크면 1/T² 근사는 정확하지 않다. 그러니 T²는 고전적인 scale 보정이지 모든 설정의 최적값을 정하는 법칙이 아니다."
         />
         <div className="not-prose grid gap-px border border-border bg-border sm:grid-cols-2">
           <section className="bg-background p-4">
             <p className="text-xs font-bold text-primary">Forward KL · qₜ ∥ pₛ</p>
             <p className="mt-2 break-keep text-sm leading-6">
-              Teacher가 확률을 둔 class를 student가 빠뜨렸는지 teacher expectation으로 봅니다.
+              Teacher가 확률을 둔 class를 student가 빠뜨렸는지 teacher의 기댓값으로 본다.
             </p>
             <p className="mt-2 font-mono text-xs text-muted-foreground">
               (가정) q=(.5,.5), p=(.99,.01) → 약 1.61
@@ -337,7 +320,7 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
           <section className="bg-background p-4">
             <p className="text-xs font-bold text-primary">Reverse KL · pₛ ∥ qₜ</p>
             <p className="mt-2 break-keep text-sm leading-6">
-              Student가 확률을 둔 class를 teacher가 허용하는지 student expectation으로 봅니다.
+              Student가 확률을 둔 class를 teacher도 허용하는지 student의 기댓값으로 본다.
             </p>
             <p className="mt-2 font-mono text-xs text-muted-foreground">
               (가정) q=(.5,.5), p=(.99,.01) → 약 0.64
@@ -346,9 +329,7 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
         </div>
         <KlDirectionViz />
         <p>
-          두 값은 같은 분포를 비교해도 다릅니다. 고전 식의 forward KL은 teacher가
-          중요하게 본 class를 student가 놓치는 일을 크게 벌주며, reverse KL로 순서를
-          바꾸면 다른 학습 목표가 됩니다.
+          분포가 같아도 두 값은 다르다. 고전 식의 forward KL은 teacher가 중요하게 본 class를 student가 놓치면 크게 벌주는데, 순서를 뒤집어 reverse KL을 쓰면 학습 목표 자체가 달라진다.
         </p>
         <div id="paper-hinton-kd">
           <CitationBlock
@@ -358,24 +339,19 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             href="https://arxiv.org/abs/1503.02531"
           >
             <p>
-              <strong>문제:</strong> 비싼 ensemble behavior를 작은 model로
-              옮깁니다.
+              <strong>문제:</strong> 비싼 ensemble의 behavior를 작은 model로 옮긴다.
             </p>
             <p>
-              <strong>기여:</strong> Temperature soft target과 hard target의
-              결합을 제안합니다.
+              <strong>기여:</strong> Temperature soft target과 hard target을 함께 쓰는 방법을 제안한다.
             </p>
             <p>
-              <strong>전제:</strong> 공유 class interface와 논문의 model·dataset
-              조건입니다.
+              <strong>전제:</strong> Class interface를 공유하며, model과 dataset은 논문의 조건을 따른다.
             </p>
             <p>
-              <strong>근거 범위:</strong> MNIST·speech·specialist ensemble
-              실험입니다.
+              <strong>근거 범위:</strong> MNIST·speech·specialist ensemble 실험이다.
             </p>
             <p>
-              <strong>말하지 않는 것:</strong> 모든 작은 student가 teacher
-              quality를 보존한다는 뜻은 아닙니다.
+              <strong>말하지 않는 것:</strong> 작은 student라면 누구든 teacher quality를 지킨다는 뜻은 아니다.
             </p>
           </CitationBlock>
         </div>
@@ -386,22 +362,18 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             03 · hidden bridge
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            Feature를 비교하려면 좌표부터 맞춰야 합니다
+            feature를 비교하려면 좌표부터 맞춰야 한다
           </h2>
         </header>
         <FeatureBridgeViz />
         <p>
-          (가정) Teacher 24층·1024 channel과 student 12층·384 channel은 좌표계가
-          다릅니다. 어느 layer와 token을 대응할지 정하고 student feature를
-          teacher dimension으로 보내는 projection을 둡니다. Shape가 같아져도
-          의미가 같다는 보장은 없습니다.
+          (가정) Teacher는 24층·1024 channel이고 student는 12층·384 channel이어서 좌표계가 다르다. 그래서 어느 layer와 token끼리 짝지을지 정한 다음, student feature를 teacher dimension으로 보내는 projection을 두어야 한다. Shape가 같아진다고 뜻까지 같아지는 것은 아니다.
         </p>
         <ExplainedFormula
           question="서로 다른 hidden shape를 어떤 bridge로 비교하는가?"
           idea={
             <>
-              Student hidden을 trainable projection으로 teacher channel에 맞추고
-              aligned position의 차이를 평균합니다.
+              Student hidden을 학습 가능한 projection으로 teacher channel에 맞춘 뒤, 짝지은 position의 차이를 평균한다.
             </>
           }
           formula={String.raw`L_{\rm feat}=\frac1{BLC_t}\left\|H_t^{(\ell_t)}-r_\phi(H_s^{(\ell_s)})\right\|_F^2`}
@@ -433,30 +405,30 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             {
               symbol: "H_t,H_s",
               name: "teacher and student features",
-              description: "선택한 layer의 hidden tensors입니다.",
+              description: "선택한 layer의 hidden tensor다.",
             },
             {
               symbol: String.raw`r_\phi`,
               name: "feature projection",
-              description: "Student shape를 teacher shape에 맞춥니다.",
+              description: "Student shape를 teacher shape에 맞춘다.",
             },
             {
               symbol: String.raw`\ell_t,\ell_s`,
               name: "layer pair",
-              description: "대응한다고 선언한 두 layer입니다.",
+              description: "서로 대응한다고 선언한 두 layer다.",
             },
             {
               symbol: "B,L,C_t",
               name: "normalization axes",
-              description: "Batch·aligned positions·teacher channels입니다.",
+              description: "Batch, aligned position, teacher channel이다.",
             },
           ]}
           assumptions={[
-            "Example와 token/spatial position이 정렬됩니다.",
-            "Padding은 mask로 제외합니다.",
-            "Projection이 export graph에 남는지 명시합니다.",
+            "Example과 token/spatial position이 정렬돼 있다.",
+            "Padding은 mask로 뺀다.",
+            "Projection을 export graph에 남기는지 밝혀 둔다.",
           ]}
-          interpretation="384→1024 projection은 뺄셈을 가능하게 할 뿐 semantic alignment를 증명하지 않습니다. Output metric과 ablation을 함께 봅니다."
+          interpretation="384→1024 projection은 뺄셈을 가능하게 할 뿐 semantic alignment를 증명하지는 않는다. Output metric과 ablation을 함께 봐야 한다."
         />
         <div id="paper-fitnets">
           <CitationBlock
@@ -466,23 +438,19 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             href="https://arxiv.org/abs/1412.6550"
           >
             <p>
-              <strong>문제:</strong> 얇은 student의 intermediate optimization을
-              돕습니다.
+              <strong>문제:</strong> 얇은 student의 중간 단계 optimization을 돕는다.
             </p>
             <p>
-              <strong>기여:</strong> Hint layer와 regressor를 둔 feature
-              distillation을 제안합니다.
+              <strong>기여:</strong> Hint layer와 regressor를 두는 feature distillation을 제안한다.
             </p>
             <p>
-              <strong>전제:</strong> 논문의 CNN·hint mapping·두 단계
-              training입니다.
+              <strong>전제:</strong> 논문의 CNN, hint mapping, 두 단계 training이다.
             </p>
             <p>
-              <strong>근거 범위:</strong> CIFAR·SVHN 계열 실험입니다.
+              <strong>근거 범위:</strong> CIFAR·SVHN 계열 실험이다.
             </p>
             <p>
-              <strong>말하지 않는 것:</strong> 임의 layer raw MSE가 항상
-              유리하다는 뜻은 아닙니다.
+              <strong>말하지 않는 것:</strong> 아무 layer나 골라 raw MSE를 걸어도 늘 유리하다는 뜻은 아니다.
             </p>
           </CitationBlock>
         </div>
@@ -494,32 +462,31 @@ T^2\frac{\partial L_t}{\partial z_{s,k}}&=\underbrace{O(1)}_{\text{hard loss와 
             05 · release gate
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            승인은 student 단독 결과로 판단합니다
+            승인은 student 혼자 낸 결과로 한다
           </h2>
         </header>
+        <ShortExplainer spec={KD_RELEASE} />
         <p>
-          같은 base·data·seed에서 hard-label baseline과 비교하고 teacher
-          agreement, independent test quality, calibration, worst slice와 실제
-          student-only runtime을 별도 열로 남깁니다. Teacher가 text만 제공하는
-          경우는{" "}
+          Base·data·seed를 같게 두고 hard-label baseline과 비교하면서 teacher agreement, 독립 test quality, calibration, worst slice, student만 돌린 실제 runtime을 각각 다른 열에 남긴다. Teacher가 text만 내주는 경우라면{" "}
           <a
             className="text-primary hover:underline"
             href="/cs/ai/sequence-distillation"
           >
             sequence distillation
           </a>
-          로 넘어갑니다.
+          쪽으로 넘어간다.
         </p>
       </section>
       <section id="review" className="mb-16 scroll-mt-20 space-y-5">
         <header>
           <p className="text-sm font-semibold text-primary">확인</p>
-          <h2 className="mt-2 text-2xl font-bold">같은 사례를 다시 계산해 봅니다</h2>
+          <h2 className="mt-2 text-2xl font-bold">같은 사례를 다시 계산해 본다</h2>
         </header>
+        <ShortExplainer spec={KD_REVIEW} />
         <ol className="list-decimal space-y-3 pl-6 leading-7">
-          <li>Teacher logit 차이가 4일 때 T=2를 적용하면 두 class의 odds는 왜 약 7.4가 됩니까? (답: 01절)</li>
-          <li>T²를 곱하는 이유를 정확한 등식이 아니라 큰-T 근사라고 불러야 하는 이유는 무엇입니까? (답: 02절)</li>
-          <li>384차원 student feature를 1024차원 teacher feature에서 바로 뺄 수 없고, projection 뒤에도 품질 검사가 필요한 이유는 무엇입니까? (답: 03절)</li>
+          <li>Teacher logit 차이가 4일 때 T=2를 적용하면 두 class의 odds가 약 7.4가 되는 까닭은 무엇일까? (답: 01절)</li>
+          <li>T²를 곱하는 이유를 정확한 등식이 아니라 큰 T 근사라고 불러야 하는 까닭은 무엇일까? (답: 02절)</li>
+          <li>384차원 student feature를 1024차원 teacher feature에서 바로 뺄 수 없는 까닭, 그리고 projection을 거친 뒤에도 품질 검사가 필요한 까닭은 무엇일까? (답: 03절)</li>
         </ol>
       </section>
       <DistillationMapReturn current="signal-interface" />

@@ -12,9 +12,9 @@ const CUSTOMERS = ["고객 1", "고객 2", "고객 3", "고객 4"] as const;
 
 const SCENES = [
   {
-    label: "한 고객이 여러 행입니다",
+    label: "한 고객이 여러 행에 걸친다",
     summary: "4명 × 3건 = 12행",
-    note: "한 행은 주문 한 건입니다. 같은 고객이 주문을 반복하면 그 고객의 정보가 여러 행에 나뉘어 들어갑니다.",
+    note: "한 행은 주문 한 건이다. 같은 고객이 주문을 거듭하면 그 고객의 정보가 여러 행에 나뉘어 들어간다.",
     grid: [
       ["none", "none", "none"],
       ["none", "none", "none"],
@@ -26,7 +26,7 @@ const SCENES = [
   {
     label: "행 단위로 무작위 split",
     summary: "validation 고객 3명 모두 train에도 있음",
-    note: "행을 무작위로 고르면 validation 주문의 고객이 train에도 들어갑니다. 모델은 그 고객의 다른 주문을 이미 본 상태로 평가받습니다.",
+    note: "행을 무작위로 고르면 validation 주문의 고객이 train에도 들어간다. 모델은 그 고객의 다른 주문을 이미 본 상태로 평가받는 셈이다.",
     grid: [
       ["train", "train", "valid"],
       ["train", "valid", "train"],
@@ -38,7 +38,7 @@ const SCENES = [
   {
     label: "고객 단위로 split",
     summary: "겹치는 고객 0명",
-    note: "고객을 경계로 묶어 한 고객의 주문 전체를 같은 쪽에 둡니다. validation 고객은 train에서 한 번도 보지 않은 고객이 됩니다.",
+    note: "고객을 경계로 묶어 한 고객의 주문 전체를 같은 쪽에 둔다. 그러면 validation 고객은 train에서 한 번도 본 적 없는 고객이 된다.",
     grid: [
       ["train", "train", "train"],
       ["train", "train", "train"],
@@ -61,8 +61,8 @@ export default function GroupSplitViz() {
   return (
     <SceneShell
       eyebrow="split 경계"
-      title="행을 섞으면 같은 고객이 train과 validation 양쪽에 들어갑니다"
-      description="칸 하나가 주문 한 건이고 한 줄이 한 고객입니다. 고객 4명·주문 3건씩은 1,000건 사례를 줄인 설명용 배치입니다(가정)."
+      title="행을 섞으면 같은 고객이 train과 validation 양쪽에 들어간다"
+      description="칸 하나가 주문 한 건, 한 줄이 한 고객이다. 고객 4명에 주문 3건씩은 1,000건 사례를 줄인 설명용 배치다(가정)."
       ariaLabel="무작위 행 split과 고객 단위 split에서 validation 고객이 train과 겹치는지 비교"
       scenes={SCENES}
       render={(active) => {

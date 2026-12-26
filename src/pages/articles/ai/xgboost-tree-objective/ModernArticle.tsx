@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { XG_GAIN, XG_OPTIONS } from "./viz/section-flows.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -14,43 +16,40 @@ export default function XGBoostTreeObjectiveArticle() {
   return (
     <article id="overview" className="space-y-16">
       <TabularModelFamilyLocator current="xgboost" />
-      <section data-teach-level="0" className="space-y-6">
+      <section id="leaf-objective" data-teach-level="0" className="space-y-6">
         <LessonHeader
           number="00"
           eyebrow="한 leaf의 local objective"
           title="XGBoost는 gradient 합 G와 curvature 합 H로 leaf update를 계산한다"
         >
-          한 row씩 보지 말고 leaf 안의 first·second derivative를 합칩니다.
-          Regularization λ는 작은 H에서 leaf weight가 과도해지는 것을 누릅니다.
+          Row를 하나씩 보지 않고 leaf 안의 first·second derivative를 합친다. Regularization λ는 H가 작을 때 leaf weight가 지나치게 커지는 것을 눌러 준다.
         </LessonHeader>
         <XGBoostGainViz />
         <p className="font-semibold">
-          그림을 보기 전에 세 가지를 예측해 보세요.
+          그림을 보기 전에 세 가지를 먼저 예측해 보자.
         </p>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>G=−6, H=2, λ=1이면 최적 leaf update는 −G/(H+λ)=2일까요?</li>
-          <li>같은 G와 H에서 λ를 키우면 update의 절댓값은 작아질까요?</li>
+          <li>G=−6, H=2, λ=1이면 최적 leaf update는 −G/(H+λ)=2일까?</li>
+          <li>같은 G와 H에서 λ를 키우면 update의 절댓값은 작아질까?</li>
           <li>
-            Split의 local training gain이 양수이면 validation 성능도 반드시
-            좋아질까요?
+            Split의 local training gain이 양수면 validation 성능도 반드시 좋아질까?
           </li>
         </ol>
         <p>
-          답은 <strong>예, 예, 아니요</strong>입니다. 현재 score 주변의 2차
-          근사와 보이지 않은 자료의 성능을 구분합니다.
+          답은 <strong>예, 예, 아니요</strong>. 현재 score 주변의 2차 근사와 아직 보지 않은 자료에서의 성능은 다른 문제다.
         </p>
         <ContentBoundary article="xgboost-tree-objective" />
         <TermLesson
           name="XGBoost second-order leaf objective"
-          oneLine="현재 round loss를 score 주변에서 2차 근사하고 leaf별 G·H 합과 L2 penalty로 최적 constant update를 구합니다."
+          oneLine="이번 round의 loss를 현재 score 주변에서 2차로 근사한 다음, leaf마다 G·H 합과 L2 penalty로 가장 좋은 constant update를 구한다."
           shape="G=Σgᵢ · H=Σhᵢ · w*=−G/(H+λ)"
-          example="G=−6,H=2,λ=1이면 leaf update는 2입니다."
-          boundary="현재 score 주변의 local quadratic approximation이며 validation improvement를 자동 보장하지 않습니다."
+          example="G=−6,H=2,λ=1이면 leaf update는 2다."
+          boundary="현재 score 주변의 local quadratic approximation일 뿐이라 validation improvement까지 저절로 보장되지는 않는다."
         />
         <LeafWeightCurveViz />
         <ExplainedFormula
-          question="왜 leaf weight는 −G를 H+λ로 나눌까요?"
-          idea="G의 반대 부호가 loss 감소 방향이고, curvature H와 penalty λ가 그 방향으로 얼마나 멀리 움직일지 제한합니다."
+          question="Leaf weight는 왜 −G를 H+λ로 나눌까?"
+          idea="G의 반대 부호가 loss를 줄이는 방향이고, 그 방향으로 얼마나 멀리 갈지는 curvature H와 penalty λ가 제한한다."
           formula={String.raw`w^*=-\frac{G}{H+\lambda}`}
           annotatedFormula={String.raw`\begin{aligned}G&=\underbrace{\sum_{i\in I}g_i}_{\text{leaf의 1차 방향을 합산}}\\H&=\underbrace{\sum_{i\in I}h_i}_{\text{leaf의 curvature를 합산}}\\D&=\underbrace{H+\lambda}_{\text{curvature에 penalty를 더함}}\\w^*&=\underbrace{-G/D}_{\substack{\text{감소 방향을 안정화한 크기로}\text{leaf update 결정}}}\end{aligned}`}
           operations={[
@@ -80,19 +79,19 @@ export default function XGBoostTreeObjectiveArticle() {
             {
               symbol: String.raw`G,H`,
               name: "Gradient·Hessian sums",
-              description: "현재 leaf rows의 first·second derivative 합입니다.",
+              description: "현재 leaf rows의 first·second derivative 합.",
             },
             {
               symbol: String.raw`\lambda`,
               name: "Leaf L2 penalty",
-              description: "Leaf weight 크기를 제한하는 regularization입니다.",
+              description: "Leaf weight의 크기를 제한하는 regularization.",
             },
           ]}
           assumptions={[
-            "Second derivative가 정의되고 local quadratic approximation을 사용합니다.",
-            "한 scalar output leaf를 설명합니다.",
+            "Second derivative가 정의되며 local quadratic approximation을 쓴다.",
+            "출력이 scalar 하나인 leaf를 다룬다.",
           ]}
-          interpretation="G=−6,H=2,λ=1이면 −(−6)/3=2입니다. λ가 커지면 같은 G에서도 update가 작아집니다."
+          interpretation="G=−6,H=2,λ=1이면 −(−6)/3=2다. λ가 커지면 G가 같아도 update는 작아진다."
         />
       </section>
       <section id="split-gain" data-teach-level="1" className="space-y-6">
@@ -101,19 +100,19 @@ export default function XGBoostTreeObjectiveArticle() {
           eyebrow="Parent와 두 child 비교"
           title="Split gain은 child score 합에서 parent score와 split cost를 뺀 값이다"
         >
-          Candidate threshold가 rows를 두 집합으로 나누면 각 집합의 최적 leaf
-          score를 계산해 split 전 장부와 비교합니다.
+          Candidate threshold가 rows를 두 집합으로 나누면, 집합마다 최적 leaf score를 계산해 split 전 장부와 견준다.
         </LessonHeader>
+        <ShortExplainer spec={XG_GAIN} />
         <TermLesson
           name="XGBoost second-order split gain"
-          oneLine="Left·right child의 regularized local score 합이 parent 하나의 score보다 얼마나 좋아지는지 계산하는 split criterion입니다."
+          oneLine="Left·right child의 regularized local score를 더한 값이 parent 하나의 score보다 얼마나 나은지 재는 split criterion이다."
           shape="½[GL²/(HL+λ)+GR²/(HR+λ)−G²/(H+λ)]−γ"
-          example="Gain이 0보다 클 때만 local objective에서 split cost γ를 갚고도 이득입니다."
-          boundary="Positive training gain은 unseen data의 이득이 아니며 min-child·depth·sampling과 함께 제한합니다."
+          example="Gain이 0보다 커야 local objective에서 split cost γ를 갚고도 남는다."
+          boundary="Training gain이 양수라고 unseen data에서도 이득인 것은 아니어서 min-child·depth·sampling으로 함께 제한한다."
         />
         <ExplainedFormula
-          question="왜 child 두 항을 더하고 parent 항과 γ를 뺄까요?"
-          idea="Split 뒤 얻을 수 있는 두 최적 leaf score에서 split 전 하나의 leaf score를 빼야 순수 개선량만 남습니다. γ는 leaf 하나를 더 만든 구조 비용입니다."
+          question="Child 두 항은 더하면서 parent 항과 γ는 왜 뺄까?"
+          idea="Split 뒤에 얻을 수 있는 두 leaf의 최적 score에서 split 전 leaf 하나의 score를 빼야 순수한 개선분만 남는다. γ는 leaf를 하나 더 만드는 데 드는 구조 비용이다."
           formula={String.raw`\operatorname{Gain}=\frac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right]-\gamma`}
           annotatedFormula={String.raw`\begin{aligned}S_L&=\underbrace{G_L^2/(H_L+\lambda)}_{\text{left child 최적 score}}\\S_R&=\underbrace{G_R^2/(H_R+\lambda)}_{\text{right child 최적 score}}\\S_P&=\underbrace{(G_L+G_R)^2/(H_L+H_R+\lambda)}_{\text{split 전 parent score}}\\\operatorname{Gain}&=\underbrace{\tfrac12(S_L+S_R-S_P)-\gamma}_{\substack{\text{child 개선에서 parent와}\text{split cost를 제거}}}\end{aligned}`}
           operations={[
@@ -143,20 +142,20 @@ export default function XGBoostTreeObjectiveArticle() {
             {
               symbol: String.raw`\gamma`,
               name: "Split penalty",
-              description: "Leaf 수가 하나 늘어나는 구조 복잡도 비용입니다.",
+              description: "Leaf 수가 하나 늘 때 치르는 구조 복잡도 비용.",
             },
             {
               symbol: String.raw`G_L,H_L,G_R,H_R`,
               name: "Child statistics",
               description:
-                "Candidate threshold 양쪽 row의 derivative 합입니다.",
+                "Candidate threshold 양쪽 row의 derivative 합.",
             },
           ]}
           assumptions={[
-            "Parent G·H는 두 child 합과 같습니다.",
-            "Missing direction과 sampling은 별도 builder contract입니다.",
+            "Parent G·H는 두 child의 합과 같다.",
+            "Missing direction과 sampling은 builder가 따로 정하는 계약이다.",
           ]}
-          interpretation="Gain≤0이면 local training objective에서도 split cost를 갚지 못하므로 후보를 버립니다."
+          interpretation="Gain≤0이면 local training objective에서도 split cost를 갚지 못하니 그 후보는 버린다."
         />
       </section>
       <section id="histogram" data-teach-level="2" className="space-y-6">
@@ -165,16 +164,15 @@ export default function XGBoostTreeObjectiveArticle() {
           eyebrow="Threshold 후보 줄이기"
           title="Histogram builder는 raw value를 bin별 G·H 장부로 접는다"
         >
-          고유값마다 threshold를 시험하지 않고 가까운 값을 같은 bin에 넣어 누적
-          통계를 prefix scan합니다.
+          고유값마다 threshold를 시험하는 대신, 가까운 값을 같은 bin에 모아 누적 통계를 prefix scan한다.
         </LessonHeader>
         <HistogramGainScanViz />
         <TermLesson
           name="Histogram split approximation"
-          oneLine="연속 feature 값을 유한 bin으로 묶고 bin별 derivative statistics를 누적해 threshold 수와 row scan 비용을 줄이는 builder입니다."
+          oneLine="연속 feature 값을 유한한 bin으로 묶고 bin별 derivative statistics를 누적해 threshold 수와 row scan 비용을 줄이는 builder다."
           shape="raw values → quantile bins → per-bin (Σg,Σh) → prefix gain scan"
-          example="10만 개 고유 나이를 256 bins로 줄이면 candidate와 statistics storage가 크게 줄어듭니다."
-          boundary="Bin 수가 작으면 threshold 해상도가 줄고 version·device별 builder·determinism이 다를 수 있습니다."
+          example="고유한 나이 10만 개를 256 bins로 줄이면 candidate와 statistics storage가 크게 줄어든다."
+          boundary="Bin이 적으면 threshold 해상도가 떨어지고, builder와 determinism은 version·device마다 다를 수 있다."
         />
       </section>
       <section id="evidence" data-teach-level="3" className="space-y-6">
@@ -183,9 +181,9 @@ export default function XGBoostTreeObjectiveArticle() {
           eyebrow="Objective와 system 경계"
           title="max_depth는 capacity, max_bin은 후보 해상도, device는 실행 경로다"
         >
-          같은 숫자형 option이라도 model function과 search approximation과
-          hardware path를 섞지 않습니다.
+          같은 숫자형 option처럼 보여도 model function, search approximation, hardware path는 섞지 않는다.
         </LessonHeader>
+        <ShortExplainer spec={XG_OPTIONS} />
         <div id="paper-xgboost" className="scroll-mt-24">
           <CitationBlock
             source="XGBoost"
@@ -203,14 +201,14 @@ export default function XGBoostTreeObjectiveArticle() {
         </div>
         <ConceptLadderViz
           title="XGBoost split 장부"
-          description="Leaf score를 만든 뒤 parent와 child를 비교하고 histogram으로 후보를 줄입니다."
+          description="Leaf score를 만든 다음 parent와 child를 비교하고, histogram으로 후보를 줄인다."
           steps={[
-            { label: "Derivatives", detail: "Row별 g·h를 계산합니다." },
-            { label: "Leaf", detail: "G·H 합으로 constant update를 구합니다." },
-            { label: "Gain", detail: "Children−parent−penalty를 계산합니다." },
+            { label: "Derivatives", detail: "Row마다 g·h를 계산한다." },
+            { label: "Leaf", detail: "G·H 합으로 constant update를 구한다." },
+            { label: "Gain", detail: "Children−parent−penalty를 계산한다." },
             {
               label: "Bins",
-              detail: "Threshold 후보를 histogram으로 줄입니다.",
+              detail: "Threshold 후보를 histogram으로 줄인다.",
             },
           ]}
         />

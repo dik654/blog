@@ -8,7 +8,7 @@ export default function HypothesisViz() {
   return (
     <div data-viz data-viz-canvas className="min-w-0 rounded-lg border border-border/70 bg-background p-4 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">From chart to experiment</p>
-      <h3 className="mt-1 text-lg font-semibold text-foreground">차트의 인상을 검증 가능한 질문으로 바꿉니다</h3>
+      <h3 className="mt-1 text-lg font-semibold text-foreground">차트의 인상을 검증 가능한 질문으로 바꾼다</h3>
       <div className="mt-5 grid gap-3 lg:grid-cols-4">
         {flow.map(([title, body], index) => (
           <article key={title} className="min-w-0 rounded-lg border border-border/70 p-4">
@@ -21,7 +21,7 @@ export default function HypothesisViz() {
         ))}
       </div>
       <p className="mt-4 border-l border-border pl-4 text-sm text-muted-foreground">
-        data version · slice · 집계 코드 · metric을 함께 남겨야 다음 실험에서 같은 가설을 재현할 수 있습니다.
+        data version · slice · 집계 코드 · metric을 함께 남겨야 다음 실험에서 같은 가설을 재현할 수 있다.
       </p>
     </div>
   );

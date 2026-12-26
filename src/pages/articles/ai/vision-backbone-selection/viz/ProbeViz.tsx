@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: MeasureFirst.tsx — 조건을 맞춘 실측과 맞추지 않은 실측의 차이 */
 const SCENES = ["조건이 다른 비교", "조건을 맞춘 비교", "세 숫자 확보", "감점 반영"] as const;
 const NOTES = [
-  "해상도와 풀링이 다르면 백본 차이가 아니라 설정 차이를 재게 됩니다.",
-  "전처리·풀링·정규화를 같게 두면 그제야 표현 자체가 비교됩니다.",
-  "상품 recall과 촬영 변형 민감도, 목표 장비의 지연과 메모리를 후보마다 얻습니다.",
-  "사전에 정한 감점 규칙을 적용하면 최고 recall과 최종 선택이 다를 수 있습니다.",
+  "해상도와 풀링이 다르면 백본 차이가 아니라 설정 차이를 재게 된다.",
+  "전처리·풀링·정규화를 같게 두어야 비로소 표현 자체를 비교한다.",
+  "후보마다 상품 recall과 촬영 변형 민감도, 목표 장비의 지연과 메모리를 얻는다.",
+  "미리 정한 감점 규칙을 적용하면 recall이 가장 높은 후보와 최종 선택이 다를 수 있다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "잘못된 비교", detail: "해상도·풀링이 서로 다름" },
@@ -35,9 +35,9 @@ export default function ProbeViz() {
   return (
     <VizFrame documentFlow
       eyebrow="최소 실측"
-      title="조건을 맞추지 않으면 설정을 비교하게 됩니다"
-      description="후보 두 개를 같은 데이터로 재는 과정을 단계별로 봅니다."
-      note="숫자는 절차를 보여 주기 위한 예시이며 특정 모델의 측정값이 아닙니다."
+      title="조건을 맞추지 않으면 설정을 비교하게 된다"
+      description="후보 둘을 같은 데이터로 재는 과정을 단계마다 본다."
+      note="숫자는 절차를 보이기 위한 예시이며 특정 모델의 측정값이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -94,12 +94,12 @@ export default function ProbeViz() {
             })}
             {step === 3 && (
               <text x={20} y={186} fontSize={9} fontWeight={700} fill={OK}>
-                감점을 반영하면 성능이 낮던 후보가 앞설 수 있습니다
+                감점을 반영하면 성능이 낮던 후보가 앞설 수 있다
               </text>
             )}
             {step === 1 && (
               <text x={20} y={186} fontSize={9} fill={OK}>
-                조건을 맞추자 두 후보의 격차가 줄었습니다
+                조건을 맞추니 두 후보의 격차가 줄었다
               </text>
             )}
           </svg>

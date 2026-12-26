@@ -27,19 +27,19 @@ const fmt = (value: number, digits = 2) => value.toFixed(digits);
 
 const SCENES = [
   {
-    label: "Outlier가 없으면 눈금이 촘촘합니다",
+    label: "outlier가 없으면 눈금이 촘촘하다",
     summary: `range ±${fmt(R_CLEAN, 1)} · 간격 ${fmt(R_CLEAN / HALF, 3)}`,
-    note: `보통 channel 7개 중 가장 큰 크기가 0.9이므로 range가 ±0.9가 되고, 눈금 17개가 그 안에 촘촘히 놓입니다. 각 값은 가장 가까운 눈금으로 반올림되며 가장 큰 rounding error도 ${fmt(ERR_CLEAN, 3)} 정도입니다. 값과 눈금 수는 설명용 가정입니다.`,
+    note: `보통 channel 7개 가운데 가장 큰 크기가 0.9라 range는 ±0.9가 되고, 눈금 17개가 그 안에 촘촘히 놓인다. 각 값은 가장 가까운 눈금으로 반올림되며 가장 큰 rounding error도 ${fmt(ERR_CLEAN, 3)} 정도에 그친다. 값과 눈금 수는 설명용 가정이다.`,
   },
   {
-    label: "Channel 하나가 16이면 range가 그 값을 따라갑니다",
+    label: "channel 하나가 16이면 range가 따라간다",
     summary: `range ±${OUTLIER} · 간격 ${fmt(R_OUT / HALF, 0)}`,
-    note: "같은 tensor에 16짜리 outlier channel(가정)이 하나 들어오면 min/max가 그 channel로 정해집니다. 눈금 수는 그대로 17개라 간격이 2로 벌어지고, 나머지 7개 channel은 모두 가운데 한 칸 안에 몰립니다.",
+    note: "같은 tensor에 16짜리 outlier channel(가정)이 하나 들어오면 min/max가 그 channel에 맞춰진다. 눈금 수는 17개 그대로라 간격이 2로 벌어지고, 나머지 7개 channel은 모두 가운데 한 칸 안에 몰린다.",
   },
   {
-    label: "나머지 channel은 모두 0으로 반올림됩니다",
+    label: "나머지 channel은 모두 0이 된다",
     summary: `최대 rounding error ${fmt(ERR_CLEAN, 3)} → ${fmt(ERR_OUT, 1)}`,
-    note: "간격이 2이면 크기가 1보다 작은 값은 모두 0으로 반올림됩니다. 보통 channel이 가진 정보가 사라지고, rounding error는 값 자체 크기만큼 커집니다. Outlier handling은 이 난이도를 다른 곳으로 옮기는 방법들입니다.",
+    note: "간격이 2이면 크기가 1보다 작은 값은 모두 0으로 반올림된다. 보통 channel에 담긴 정보가 사라지고 rounding error는 값의 크기만큼 커진다. Outlier handling은 이 난이도를 다른 곳으로 옮기는 방법들이다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function PtqOutlierRangeViz() {
   return (
     <SceneShell
       eyebrow="Outlier activation"
-      title="큰 channel 하나가 모든 channel의 눈금 간격을 정합니다"
-      description="가로줄은 한 tensor의 range(0을 가운데 둔 대칭 range, 가정)이고 세로 눈금 17개가 표현 가능한 값입니다(가정). 파란 점은 보통 channel 7개, 빨간 점은 outlier channel, 주황 점은 반올림된 값입니다. 모든 값은 설명용 가정입니다."
+      title="큰 channel 하나가 모든 channel의 눈금 간격을 정한다"
+      description="가로줄은 한 tensor의 range(0을 가운데 둔 대칭 range, 가정)이고 세로 눈금 17개가 표현할 수 있는 값이다(가정). 파란 점은 보통 channel 7개, 빨간 점은 outlier channel, 주황 점은 반올림한 값이다. 모든 값은 설명용 가정이다."
       ariaLabel="outlier channel이 tensor range를 넓혀 나머지 channel의 rounding error를 키우는 과정"
       scenes={SCENES}
       render={(active) => {

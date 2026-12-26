@@ -24,10 +24,10 @@ export default function VisionTransformerLocator() {
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            224×224×3 이미지는 어떻게 길이 197의 Transformer 입력이 됩니까?
+            224×224×3 이미지는 어떻게 길이 197의 Transformer 입력이 될까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
-            같은 이미지를 patch로 나누고, token으로 투영하고, 위치를 붙이는 한 경로를 실제 shape와 코드로 추적합니다.
+            같은 이미지를 patch로 나누고 token으로 투영한 뒤 위치를 붙이는 한 경로를, 실제 shape와 코드로 따라간다.
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -70,10 +70,10 @@ export function VisionTransformerMapReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 이미지 표현 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        ViT가 보는 기본 단위는 pixel 한 칸이 아니라 projection과 위치 정보가 붙은 patch token입니다.
+        ViT가 보는 기본 단위는 pixel 한 칸이 아니라 projection과 위치 정보를 붙인 patch token이다.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-6 text-muted-foreground">
-        Patch 크기나 입력 해상도를 바꾸면 token 수와 attention 비용, position grid 계약이 함께 바뀝니다.
+        Patch 크기나 입력 해상도를 바꾸면 token 수, attention 비용, position grid 계약이 함께 바뀐다.
       </p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
         <Link to="/cs/ai/image-backbone-scaling#resolution-cost" className="min-h-11 border-b border-border py-3 hover:border-primary hover:text-primary">

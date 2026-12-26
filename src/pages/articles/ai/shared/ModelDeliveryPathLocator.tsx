@@ -4,31 +4,31 @@ const STEPS = [
   {
     key: "tracking",
     label: "실행 근거",
-    detail: "입력·실행·산출물이 어떻게 이어졌는지 남깁니다.",
+    detail: "입력·실행·산출물이 어떻게 이어졌는지 남긴다.",
     href: "/cs/ai/experiment-tracking#overview",
   },
   {
     key: "curve",
     label: "진행 비교",
-    detail: "서로 다른 실행을 같은 처리량 좌표에서 비교합니다.",
+    detail: "서로 다른 실행을 같은 처리량 좌표에서 비교한다.",
     href: "/cs/ai/learning-curve-tracking#overview",
   },
   {
     key: "selection",
     label: "출시 선택",
-    detail: "검증 기준을 통과한 정책 하나를 고정합니다.",
+    detail: "검증 기준을 통과한 정책 하나를 고정한다.",
     href: "/cs/ai/metric-selection-protocol#overview",
   },
   {
     key: "registry",
     label: "등록·배포",
-    detail: "선택한 모델 바이트와 실제 배포를 대조합니다.",
+    detail: "선택한 모델 바이트와 실제 배포를 대조한다.",
     href: "/cs/ai/model-artifact-registry#overview",
   },
   {
     key: "reproduction",
     label: "재현 검증",
-    detail: "빈 환경에서 같은 실행 계약을 다시 검사합니다.",
+    detail: "빈 환경에서 같은 실행 계약을 다시 검사한다.",
     href: "/cs/ai/reproducible-ml-execution#overview",
   },
 ] as const;
@@ -36,11 +36,11 @@ const STEPS = [
 export type ModelDeliveryStep = (typeof STEPS)[number]["key"];
 
 const QUESTIONS: Record<ModelDeliveryStep, string> = {
-  tracking: "결과 하나에서 그것을 만든 입력과 실행까지 되짚을 수 있습니까?",
-  curve: "두 학습 실행을 같은 자원량에서 비교하고 있습니까?",
-  selection: "어떤 후보를 어떤 사전 기준으로 출시하기로 정했습니까?",
-  registry: "승인한 모델 바이트와 지금 요청을 처리하는 모델이 정말 같습니까?",
-  reproduction: "숨은 로컬 상태 없이 같은 실행 계약을 다시 검증할 수 있습니까?",
+  tracking: "결과 하나에서 그것을 만든 입력과 실행까지 되짚을 수 있을까?",
+  curve: "두 학습 실행을 같은 자원량에서 비교하고 있을까?",
+  selection: "어떤 후보를 어떤 사전 기준으로 출시하기로 정했을까?",
+  registry: "승인한 모델 바이트와 지금 요청을 처리하는 모델이 정말 같을까?",
+  reproduction: "숨은 로컬 상태 없이 같은 실행 계약을 다시 검증할 수 있을까?",
 };
 
 const TRACKS: Record<ModelDeliveryStep, "개념" | "실무"> = {
@@ -58,27 +58,27 @@ const PARENTS: Record<
   tracking: {
     label: "인공지능 전체 지도",
     href: "/cs/ai",
-    description: "학습·평가·선택·배포로 이어지는 모델 전달 경로에서 실행 근거의 위치를 확인합니다.",
+    description: "학습·평가·선택·배포로 이어지는 모델 전달 경로에서 실행 근거의 위치를 확인한다.",
   },
   curve: {
     label: "실험 추적 · 산출물 근거",
     href: "/cs/ai/experiment-tracking#provenance-receipt",
-    description: "같은 입력과 실행 근거를 가진 실험만 진행 곡선에서 비교합니다.",
+    description: "같은 입력과 실행 근거를 가진 실험만 진행 곡선에서 비교한다.",
   },
   selection: {
     label: "실험 추적 · 산출물 근거",
     href: "/cs/ai/experiment-tracking#provenance-receipt",
-    description: "후보의 실행 근거와 비교 좌표를 확인한 뒤 출시 기준을 적용합니다.",
+    description: "후보의 실행 근거와 비교 좌표를 확인한 뒤 출시 기준을 적용한다.",
   },
   registry: {
     label: "실험 추적 · 산출물 근거",
     href: "/cs/ai/experiment-tracking#provenance-receipt",
-    description: "어떤 실행이 어떤 파일을 만들었는지 확인한 다음, 그 파일이 승인과 배포에서 어떻게 고정되는지 추적합니다.",
+    description: "어떤 실행이 어떤 파일을 만들었는지 확인한 다음, 그 파일이 승인과 배포에서 어떻게 고정되는지 추적한다.",
   },
   reproduction: {
     label: "모델 등록·배포 · 저장 무결성",
     href: "/cs/ai/model-artifact-registry#store-integrity",
-    description: "승인한 v21의 모델 파일·container·설정 증명을 입력으로 받아, 숨은 로컬 상태 없이 다시 실행합니다.",
+    description: "승인한 v21의 모델 파일·container·설정 증명을 입력으로 받아, 숨은 로컬 상태 없이 다시 실행한다.",
   },
 };
 
@@ -179,9 +179,9 @@ export function ModelArtifactRegistryReturn() {
     >
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        레지스트리는 별명 하나를 저장하는 목록이 아닙니다. 실행 기록의 모델 바이트를
+        레지스트리는 별명 하나를 저장하는 목록이 아니다. 실행 기록의 모델 바이트를
         변경 불가능한 버전과 digest로 고정하고, 승인 기록·배포 명세·실행 중인 endpoint의
-        증명을 같은 identity로 대조해야 모델 전달 경로가 이어집니다.
+        증명을 같은 identity로 대조해야 모델 전달 경로가 이어진다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link
@@ -214,9 +214,9 @@ export function ReproducibleMlExecutionReturn() {
     >
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        같은 seed는 재현의 출발점일 뿐입니다. 결과를 같다고 볼 기준, 변경 불가능한
+        같은 seed는 재현의 출발점일 뿐이다. 결과를 같다고 볼 기준, 변경 불가능한
         입력과 환경, 병렬 난수의 계보, 최초로 달라진 지점을 함께 남겨야 승인한 모델을
-        다른 실행 환경에서도 다시 검증할 수 있습니다.
+        다른 실행 환경에서도 다시 검증할 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link

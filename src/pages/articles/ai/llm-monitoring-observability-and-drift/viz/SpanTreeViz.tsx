@@ -20,11 +20,11 @@ const RECORDS = [
 ] as const;
 
 const SCENES = [
-  { label: "기록은 줄 단위로 남습니다", summary: "같은 trace id · 각자의 parent", note: "모든 span이 같은 trace id를 공유합니다. 각 줄의 parent span id가 부모를 가리키므로 이 기록은 평평한 목록처럼 보여도 tree 정보를 담고 있습니다." },
-  { label: "parent를 따라가면 tree가 됩니다", summary: "request 아래 자식 넷", note: "request span이 루트입니다. 자식 span은 왼쪽부터 관련 파일 검색, 원인 분석 생성, 테스트 실행, 결과 요약 순서입니다." },
-  { label: "agent는 한 층을 더 만듭니다", summary: "generation 5번 · tool 3번", note: "Agent span은 여러 generation·tool 호출을 묶는 상위 루프입니다. 코드 수정 agent가 generation 5번과 tool 3번을 반복하면 그 호출들이 agent span의 자식이 됩니다." },
-  { label: "시간을 얹으면 원인이 좁혀집니다", summary: "전체 8초 중 테스트 5초", note: "“전체가 8초 걸렸다”가 “테스트 실행에 5초를 썼다”로 바뀝니다. 나머지 3초의 내역은 본문이 나누지 않아 한 덩어리로 두었습니다." },
-  { label: "병렬이면 합과 달라집니다", summary: "합 780ms · root 480ms (가정)", note: "글 첫머리의 1,680ms는 네 span이 차례로 이어져 합과 같았습니다. 두 tool span이 동시에 시작한다고 가정하면 겹친 300ms를 뺀 wall time(실제 경과 시간)이 root span의 시간입니다." },
+  { label: "기록은 줄 단위로 남는다", summary: "같은 trace id · 각자의 parent", note: "모든 span이 같은 trace id를 함께 쓰고, 줄마다 parent span id가 부모를 가리키므로 납작한 목록처럼 보여도 tree 정보가 담겨 있다." },
+  { label: "parent를 따라가면 tree가 된다", summary: "request 아래 자식 넷", note: "request span이 루트다. 자식 span은 왼쪽부터 관련 파일 검색, 원인 분석 생성, 테스트 실행, 결과 요약 순서다." },
+  { label: "agent는 층을 하나 더 만든다", summary: "generation 5번 · tool 3번", note: "Agent span은 여러 generation·tool 호출을 묶는 상위 루프다. 코드 수정 agent가 generation 5번과 tool 3번을 되풀이하면 그 호출들이 agent span의 자식이 된다." },
+  { label: "시간을 얹으면 원인이 좁혀진다", summary: "전체 8초 중 테스트 5초", note: "“전체가 8초 걸렸다”가 “테스트 실행에 5초를 썼다”로 바뀐다. 나머지 3초의 내역은 본문이 나누지 않아 한 덩어리로 두었다." },
+  { label: "병렬이면 합과 달라진다", summary: "합 780ms · root 480ms (가정)", note: "글 첫머리의 1,680ms는 네 span이 차례로 이어져 합과 같았다. tool span 둘이 동시에 시작한다고 가정하면 겹친 300ms를 뺀 wall time(실제 경과 시간)이 root span의 시간이 된다." },
 ] as const;
 
 function Node({ x, y, w, label, strong = false }: { x: number; y: number; w: number; label: string; strong?: boolean }) {
@@ -142,8 +142,8 @@ export default function SpanTreeViz() {
   return (
     <SceneShell
       eyebrow="버그 찾기 요청 하나"
-      title="평평해 보이는 span 기록이 parent id로 tree가 되고, 그 위에 시간이 얹힙니다"
-      description="“이 코드의 버그를 찾아줘”를 따라갑니다. trace id t1은 설명용 이름입니다."
+      title="납작해 보이는 span 기록이 parent id로 tree가 되고 그 위에 시간이 얹힌다"
+      description="“이 코드의 버그를 찾아줘”를 따라간다. trace id t1은 설명용 이름이다."
       ariaLabel="span 기록에서 parent span id로 tree를 만들고 시간을 얹는 과정"
       scenes={SCENES}
       render={(active) => (

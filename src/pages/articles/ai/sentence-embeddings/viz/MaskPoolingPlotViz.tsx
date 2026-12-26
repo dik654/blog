@@ -26,11 +26,11 @@ const Z_ALL = unit(ALL_MEAN);
 const f2 = (n: number) => n.toFixed(2);
 
 const SCENES = [
-  { label: "State 세 개와 mask", summary: "mask = 1, 1, 0", note: "점 하나가 token 하나의 2차원 state입니다. 오른쪽 위 (9,9)는 실제 단어가 아니라 batch 길이를 맞추려고 넣은 PAD 칸이라 mask가 0입니다." },
-  { label: "Mask를 곱해 더하기", summary: `(1,1)+(3,1) = (${SUM[0]},${SUM[1]}) · n = ${N}`, note: "PAD state에는 0이 곱해져 합에서 사라집니다. 나눌 수 n도 mask의 합이므로 3이 아니라 2입니다." },
-  { label: "Valid token 평균", summary: `(${SUM[0]},${SUM[1]}) ÷ ${N} = (${MEAN[0]},${MEAN[1]})`, note: "평균 (2,1)은 실제 token 두 점의 한가운데에 놓입니다. PAD는 위치에 아무 영향도 주지 않았습니다." },
-  { label: "PAD를 빼지 않으면", summary: `(${ALL_SUM[0]},${ALL_SUM[1]}) ÷ 3 ≈ (${f2(ALL_MEAN[0])}, ${f2(ALL_MEAN[1])})`, note: "같은 문장인데 평균점이 PAD 쪽으로 끌려가 방향까지 바뀝니다. PAD 칸이 몇 개 붙는지는 batch에서 가장 긴 문장이 정하므로, padding을 넣으면 같은 문장이 batch에 따라 다른 vector가 됩니다." },
-  { label: "길이를 1로 맞추기", summary: `(2,1) ÷ √5 ≈ (${f2(Z[0])}, ${f2(Z[1])})`, note: "(2,1)의 길이 √5 ≈ 2.24로 나누면 사분원 위의 점 z가 됩니다. 회색 점선은 PAD를 넣었을 때의 방향 ≈ (0.76, 0.65)이라 정규화해도 z와 다릅니다." },
+  { label: "State 세 개와 mask", summary: "mask = 1, 1, 0", note: "점 하나가 token 하나의 2차원 state다. 오른쪽 위 (9,9)는 실제 단어가 아니라 batch 길이를 맞추려고 넣은 PAD 칸이어서 mask가 0이다." },
+  { label: "Mask를 곱해 더하기", summary: `(1,1)+(3,1) = (${SUM[0]},${SUM[1]}) · n = ${N}`, note: "PAD state에는 0이 곱해지므로 합에서 사라진다. 나누는 수 n도 mask의 합이라 3이 아니라 2다." },
+  { label: "Valid token 평균", summary: `(${SUM[0]},${SUM[1]}) ÷ ${N} = (${MEAN[0]},${MEAN[1]})`, note: "평균 (2,1)은 실제 token 두 점의 한가운데에 놓인다. PAD는 위치에 아무 영향도 주지 않았다." },
+  { label: "PAD를 빼지 않으면", summary: `(${ALL_SUM[0]},${ALL_SUM[1]}) ÷ 3 ≈ (${f2(ALL_MEAN[0])}, ${f2(ALL_MEAN[1])})`, note: "같은 문장인데 평균점이 PAD 쪽으로 끌려가면서 방향까지 바뀐다. PAD 칸이 몇 개 붙을지는 batch에서 가장 긴 문장이 정하니, padding을 넣고 평균하면 같은 문장도 batch에 따라 다른 vector가 되고 만다." },
+  { label: "길이를 1로 맞추기", summary: `(2,1) ÷ √5 ≈ (${f2(Z[0])}, ${f2(Z[1])})`, note: "(2,1)을 길이 √5 ≈ 2.24로 나누면 사분원 위의 점 z가 된다. 회색 점선은 PAD를 넣었을 때의 방향 ≈ (0.76, 0.65)인데, 정규화를 해도 z와는 다르다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -55,7 +55,7 @@ export default function MaskPoolingPlotViz() {
     <EmbeddingSceneShell
       eyebrow="Mask pooling 계산"
       title="PAD를 빼고 평균한 점과 넣고 평균한 점"
-      description="왼쪽은 아래 수식의 해석에 나오는 2차원 state 세 개를 평면에 찍은 것입니다. 실제 hidden state는 훨씬 많은 차원을 갖지만 계산 순서는 같습니다. 마지막 장면의 오른쪽은 길이 1인 점이 놓이는 사분원입니다."
+      description="왼쪽은 아래 수식 해석에 나오는 2차원 state 세 개를 평면에 찍은 것이다. 실제 hidden state는 차원이 훨씬 많지만 계산 순서는 같다. 마지막 장면의 오른쪽은 길이 1인 점이 놓이는 사분원이다."
       ariaLabel="state 세 개에서 mask pooling과 정규화로 sentence vector를 만드는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

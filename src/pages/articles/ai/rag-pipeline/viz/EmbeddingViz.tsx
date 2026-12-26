@@ -8,7 +8,7 @@ export default function EmbeddingViz() {
     <figure data-viz className="rounded-xl border border-border bg-background p-4 sm:p-5">
       <figcaption>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Index manifest</p>
-        <p className="mt-1 font-semibold">Alias는 vector 파일이 아니라 재현 가능한 tuple을 가리킵니다</p>
+        <p className="mt-1 font-semibold">alias가 가리키는 것은 vector 파일이 아니라 재현 가능한 tuple</p>
       </figcaption>
       <div className="mt-5 overflow-hidden rounded-lg border border-border">
         <div className="grid grid-cols-2 border-b border-border bg-muted/30 px-3 py-2 text-xs font-semibold text-muted-foreground sm:grid-cols-[9rem_1fr]">
@@ -22,7 +22,7 @@ export default function EmbeddingViz() {
           ))}
         </div>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">어느 한 행이라도 바뀌면 shadow build → retrieval 평가 → alias 전환 → rollback 보존 순서로 새 version을 배포합니다.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">어느 한 행이라도 바뀌면 shadow build, retrieval 평가, alias 전환, rollback 보존 순서로 새 version을 배포한다.</p>
     </figure>
   );
 }

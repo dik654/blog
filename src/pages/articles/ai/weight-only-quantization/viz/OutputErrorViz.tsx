@@ -15,19 +15,19 @@ const SCENES = [
     label: "두 input channel",
     summary: "x₁ = 10, x₂ = 1",
     channel: -1,
-    note: "Calibration activation X는 layer에 실제로 들어온 입력입니다. 여기서는 입력 행 하나에 channel 두 개만 두고, 첫 channel 값이 둘째의 10배라고 하겠습니다(가정). 입력 행이 하나면 channel norm은 그 값의 크기와 같습니다.",
+    note: "Calibration activation X는 layer에 실제로 들어온 입력이다. 여기서는 입력 행 하나에 channel 두 개만 두고 첫 channel 값이 둘째의 10배라고 하자(가정). 입력 행이 하나면 channel norm은 그 값의 크기와 같다.",
   },
   {
     label: "오차가 channel 2 weight에",
     summary: "1 × 0.04 = 0.04",
     channel: 1,
-    note: "Channel 2에 곱해지는 weight가 0.04만큼 틀렸습니다. Output은 입력 × weight의 합이므로 output 오차는 1 × 0.04 = 0.04입니다.",
+    note: "Channel 2에 곱해지는 weight가 0.04만큼 틀렸다. Output은 입력 × weight의 합이라 output 오차는 1 × 0.04 = 0.04다.",
   },
   {
     label: "같은 오차가 channel 1 weight에",
     summary: "10 × 0.04 = 0.4",
     channel: 0,
-    note: "Weight 차이는 똑같이 0.04인데 output 오차는 10 × 0.04 = 0.4로 10배입니다. 제곱해서 비교하는 ‖XE‖²에서는 0.16 대 0.0016으로 100배 차이가 나므로, weight 차이만 보는 ‖W−Ŵ‖는 두 경우를 같게 보고 output 기준은 다르게 봅니다.",
+    note: "Weight 차이는 똑같이 0.04인데 output 오차는 10 × 0.04 = 0.4로 10배다. 제곱해서 비교하는 ‖XE‖²에서는 0.16 대 0.0016으로 100배 차이가 난다. weight 차이만 보는 ‖W−Ŵ‖는 두 경우를 같다고 보지만 output 기준은 다르게 본다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function OutputErrorViz() {
   return (
     <SceneShell
       eyebrow="같은 weight 오차"
-      title="큰 입력 channel의 오차가 output에 더 크게 나옵니다"
-      description="위 칸은 두 input channel의 calibration 입력값, 아래 막대는 weight 차이와 그것이 output에 만든 차이입니다. 막대 전체 폭은 0.4입니다. 숫자는 본문의 ‘첫 channel 10배’를 그리려고 고른 예시입니다(가정)."
+      title="큰 입력 channel의 오차는 output에 더 크게 나온다"
+      description="위 칸은 두 input channel의 calibration 입력값이고, 아래 막대는 weight 차이와 그것이 output에 만든 차이다. 막대 전체 폭은 0.4이며, 숫자는 본문의 ‘첫 channel 10배’를 그리려고 고른 예시다(가정)."
       ariaLabel="같은 weight 오차 0.04가 입력 1인 channel에서는 output 오차 0.04, 입력 10인 channel에서는 0.4가 됨"
       scenes={SCENES}
       render={(active) => {

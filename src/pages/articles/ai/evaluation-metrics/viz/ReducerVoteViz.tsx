@@ -32,7 +32,7 @@ const SCENES: readonly {
     mode: "row",
     showUnit: false,
     result: null,
-    note: "칸 하나가 영상 한 장, 즉 관측 행 하나입니다. 본문 예처럼 A의 100행은 loss 1, B와 C의 한 행은 loss 0입니다. 판단을 받는 환자는 세 명뿐입니다.",
+    note: "칸 하나가 영상 한 장, 곧 관측 행 하나다. 본문 예처럼 A의 100행은 loss 1, B와 C의 한 행은 loss 0이다. 판단을 받는 환자는 세 명뿐이다.",
   },
   {
     label: "행을 바로 평균하면",
@@ -40,7 +40,7 @@ const SCENES: readonly {
     mode: "row",
     showUnit: false,
     result: ROW_MEAN,
-    note: "행마다 한 표를 주면 102표 가운데 100표가 환자 A의 것입니다. 결과 .98은 사실상 환자 A 한 명의 점수이고, B와 C의 결과는 거의 보이지 않습니다.",
+    note: "행마다 한 표를 주면 102표 가운데 100표가 환자 A의 것이다. 결과 .98은 사실상 환자 A 한 명의 점수라서 B와 C의 결과는 거의 보이지 않는다.",
   },
   {
     label: "환자 안에서 먼저 줄이기",
@@ -48,7 +48,7 @@ const SCENES: readonly {
     mode: "patient",
     showUnit: true,
     result: null,
-    note: "Reducer의 첫 단계는 같은 환자에 속한 행을 그 환자의 값 하나로 묶는 것입니다. A의 100행은 모두 1이라 m_A = 1, B와 C는 각각 0입니다. 이제 표는 환자 수만큼, 세 표입니다.",
+    note: "Reducer의 첫 단계는 같은 환자에 속한 행을 그 환자의 값 하나로 묶는 일이다. A의 100행은 모두 1이라 m_A = 1, B와 C는 각각 0이다. 이제 표는 환자 수만큼, 세 표다.",
   },
   {
     label: "환자 세 명을 평균",
@@ -56,7 +56,7 @@ const SCENES: readonly {
     mode: "patient",
     showUnit: true,
     result: PATIENT_MEAN,
-    note: "환자마다 한 표씩 주면 결과는 .33입니다. 같은 loss 102개에서 집계 순서만 바꿨는데 .98과 .33으로 갈립니다. 환자별 결정을 평가하려면 이 순서를 따릅니다.",
+    note: "환자마다 한 표씩 주면 결과는 .33이다. 같은 loss 102개인데 집계 순서만 바꾸니 .98과 .33으로 갈린다. 환자별 결정을 평가하려면 이 순서를 따른다.",
   },
 ];
 
@@ -171,7 +171,7 @@ export default function ReducerVoteViz() {
     <VizFrame
       eyebrow="Reducer 순서"
       title="같은 loss 102개, 집계 순서만 바꾸면 .98과 .33"
-      description="Loss는 관측 하나에 매긴 오차 값입니다. 칠한 칸은 loss 1, 빈 칸은 loss 0이며 숫자는 본문 예를 그대로 씁니다. 결과 막대는 0에서 1까지입니다."
+      description="Loss는 관측 하나에 매긴 오차 값이다. 칠한 칸은 loss 1, 빈 칸은 loss 0이며 숫자는 본문 예를 그대로 쓴다. 결과 막대는 0에서 1까지다."
     >
       <div
         id={scenes.playbackId}

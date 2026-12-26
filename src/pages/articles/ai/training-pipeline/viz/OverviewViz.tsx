@@ -9,10 +9,10 @@ const labels = [
 ] as const;
 
 const notes = [
-  "Snapshot train-v7에서 sampler가 고른 sample 41·08를 transform과 collate에 통과시켜 micro-batch 1을 만듭니다.",
-  "Micro-batch 두 개의 loss를 2로 나눠 backward합니다. 이 구간에는 gradient만 쌓이고 optimizer update 번호는 아직 120입니다.",
-  "두 번째 backward 뒤 optimizer와 scheduler가 한 번 움직입니다. model, optimizer moment, update clock이 함께 121로 바뀝니다.",
-  "Update 121에서 저장한 RNG와 sampler cursor를 새 process가 읽습니다. 다음 sample 55와 learning rate가 연속 실행과 같아야 복원에 성공합니다.",
+  "Snapshot train-v7에서 sampler가 고른 sample 41·08을 transform과 collate에 통과시켜 micro-batch 1을 만든다.",
+  "Micro-batch 두 개의 loss를 2로 나눠 backward한다. 이 구간에는 gradient만 쌓이고 optimizer update 번호는 아직 120이다.",
+  "두 번째 backward 뒤 optimizer와 scheduler가 한 번 움직인다. Model, optimizer moment, update clock이 함께 121로 바뀐다.",
+  "Update 121에서 저장한 RNG와 sampler cursor를 새 process가 읽는다. 다음 sample 55와 learning rate가 연속 실행과 같아야 복원에 성공한다.",
 ] as const;
 
 const stages = [
@@ -27,8 +27,8 @@ export default function OverviewViz() {
 
   return (
     <StoryShell
-      title="sample 네 개가 update 하나가 되고, 저장 뒤 같은 다음 sample로 이어지는지 추적합니다"
-      subtitle="train-v7의 update 120→121 한 건을 따라가며 batch iteration과 optimizer update를 구분합니다."
+      title="sample 네 개가 update 하나가 되고, 저장 뒤 같은 다음 sample로 이어지는지 따라간다"
+      subtitle="train-v7의 update 120→121 한 건을 따라가며 batch iteration과 optimizer update를 구분한다."
       labels={labels}
       sceneId="training-run-state-trace"
       staticNotes={notes}

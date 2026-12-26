@@ -21,22 +21,22 @@ const SCENES = [
   {
     label: "OOF score 네 개",
     summary: "0.10 · 0.40 · 0.40 · 0.90",
-    note: "한 모델이 OOF 행 네 개에 낸 score입니다. 0.40이 두 번 나와 같은 값(tie)이 있습니다. 이 score 자체의 범위는 모델마다 다를 수 있습니다.",
+    note: "한 모델이 OOF 행 네 개에 낸 score다. 0.40이 두 번 나와 같은 값(tie)이 있다. 이 score의 범위 자체는 모델마다 다를 수 있다.",
   },
   {
-    label: "0.40 이하를 셉니다",
+    label: "0.40 이하를 센다",
     summary: "3개 / 4개 = .75",
-    note: "‘현재 값 이하’ 규칙이면 0.40보다 작거나 같은 값은 0.10과 두 개의 0.40, 모두 3개입니다. 전체 4개로 나누면 0.40의 rank는 3/4 = .75입니다.",
+    note: "‘현재 값 이하’ 규칙이면 0.40보다 작거나 같은 값은 0.10과 0.40 두 개까지 모두 3개다. 전체 4개로 나누면 0.40의 rank는 3/4 = .75다.",
   },
   {
     label: "모든 값을 0–1 순서로",
     summary: ".25 · .75 · .75 · 1.00",
-    note: "같은 규칙으로 0.10은 1/4 = .25, 0.90은 4/4 = 1.00입니다. 두 0.40은 tie라 같은 .75를 받습니다. tie를 어떻게 셀지 바꾸면 이 값도 바뀌므로 규칙을 미리 고정합니다.",
+    note: "같은 규칙으로 0.10은 1/4 = .25, 0.90은 4/4 = 1.00이다. 두 0.40은 tie라서 똑같이 .75를 받는다. tie를 세는 법을 바꾸면 이 값도 바뀌니 규칙을 미리 고정한다.",
   },
   {
-    label: "거리 정보가 사라집니다",
+    label: "거리 정보가 사라진다",
     summary: "간격 0.30·0.50 → .50·.25",
-    note: "score에서는 0.40→0.90 간격(0.50)이 0.10→0.40 간격(0.30)보다 넓었지만, rank에서는 .75→1.00이 .25로 더 좁아졌습니다. 순서는 남고 값 사이의 거리와 probability 의미는 남지 않습니다.",
+    note: "score에서는 0.40→0.90 간격(0.50)이 0.10→0.40 간격(0.30)보다 넓었는데, rank에서는 .75→1.00이 .25로 더 좁아졌다. 순서는 남지만 값 사이의 거리와 probability 의미는 남지 않는다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function PercentileRankViz() {
   return (
     <SceneShell
       eyebrow="Percentile rank"
-      title="score를 ‘이하인 값의 비율’로 바꾸면 순서만 남습니다"
-      description="위 줄은 한 모델의 OOF score, 아래 줄은 같은 값을 0–1 percentile rank(이 값 이하인 OOF 값의 비율)로 옮긴 위치입니다. 네 score는 글의 해석 예시 그대로입니다."
+      title="score를 ‘이하인 값의 비율’로 바꾸면 순서만 남는다"
+      description="위 줄은 한 모델의 OOF score, 아래 줄은 같은 값을 0–1 percentile rank(이 값 이하인 OOF 값의 비율)로 옮긴 위치다. 네 score는 글의 해석 예시 그대로다."
       ariaLabel="OOF score 0.10, 0.40, 0.40, 0.90을 percentile rank로 바꾸는 과정"
       scenes={SCENES}
       render={(active) => {

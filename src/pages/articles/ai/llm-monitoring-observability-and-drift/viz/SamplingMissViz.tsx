@@ -26,17 +26,17 @@ const CURVE = Array.from({ length: 51 }, (_, i) => `${px(i / 50).toFixed(1)},${p
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
 
 const SCENES = [
-  { label: "실패는 2건쯤 일어납니다", summary: "2,000 × 0.1% = 2건", note: "칸 하나가 요청 하나입니다. 실패율 0.1%면 2,000건 중 평균 2건이 실패합니다. 원으로 두른 빨간 칸의 자리는 한 번의 예(가정)입니다." },
-  { label: "표본은 100건만 남습니다", summary: "2,000 × 5% = 100건", note: "Sampling rate 5%면 파란 칸만 전체 span이 남습니다. 이 예에서는 빨간 칸이 파란 칸과 겹치지 않았습니다. 겹칠 기대값은 2 × 5% = 0.1건입니다." },
-  { label: "놓칠 확률을 r로 읽습니다", summary: `r = 5% → 약 ${pct(miss(R))}`, note: `한 요청이 실패이면서 표본에 걸릴 확률은 0.1% × 5%이고, 2,000번 모두 비껴갈 확률이 약 90%입니다. r = 100%에서 남는 ${pct(miss(1))}는 표본이 아니라 실패 자체가 2,000건 안에 일어나지 않을 확률입니다.` },
+  { label: "실패는 2건쯤 난다", summary: "2,000 × 0.1% = 2건", note: "칸 하나가 요청 하나다. 실패율 0.1%면 2,000건에 평균 2건이 실패한다. 원으로 두른 빨간 칸의 자리는 한 번의 예(가정)다." },
+  { label: "표본은 100건만 남는다", summary: "2,000 × 5% = 100건", note: "Sampling rate 5%면 파란 칸만 전체 span이 남는다. 이 예에서는 빨간 칸이 파란 칸과 겹치지 않았다. 겹칠 기대값은 2 × 5% = 0.1건이다." },
+  { label: "놓칠 확률을 r로 읽는다", summary: `r = 5% → 약 ${pct(miss(R))}`, note: `한 요청이 실패이면서 표본에 걸릴 확률은 0.1% × 5%이고, 2,000번 모두 비껴갈 확률은 약 90%다. r = 100%에서 남는 ${pct(miss(1))}는 표본 탓이 아니라 2,000건 안에 실패 자체가 일어나지 않을 확률이다.` },
 ] as const;
 
 export default function SamplingMissViz() {
   return (
     <SceneShell
       eyebrow="드문 실패 놓치기"
-      title="요청 2,000건에서 드문 실패와 5% 표본은 대부분 비껴갑니다"
-      description="실패율 p 0.1%, sampling rate r 5%, 요청 N 2,000건은 본문 놓침 확률 식의 예이고, 각 요청의 실패와 표본 선택이 독립이라고 가정합니다."
+      title="요청 2,000건에서 드문 실패와 5% 표본은 대개 비껴간다"
+      description="실패율 p 0.1%, sampling rate r 5%, 요청 N 2,000건은 본문의 놓침 확률 식에 쓴 예이며, 요청마다 실패와 표본 선택이 독립이라고 가정한다."
       ariaLabel="2,000개 요청 칸에서 실패 칸과 표본 칸이 겹칠 확률, 그리고 sampling rate에 따른 놓침 확률 곡선"
       scenes={SCENES}
       render={(active) =>

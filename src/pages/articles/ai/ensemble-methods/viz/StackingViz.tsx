@@ -8,7 +8,7 @@ export default function StackingViz() {
   return (
     <div data-viz className="rounded-xl border border-border/70 bg-card p-4 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Cross-fitted meta matrix · Z</p>
-      <h3 className="mt-1 text-lg font-semibold">각 칸은 그 행을 학습에서 제외한 base model의 prediction입니다</h3>
+      <h3 className="mt-1 text-lg font-semibold">각 칸은 그 행을 학습에서 뺀 base model의 prediction이다</h3>
       <div className="mt-5 overflow-hidden rounded-lg border border-border/60">
         <div className="grid gap-2 border-b border-border/60 bg-muted/25 px-4 py-3 text-xs font-semibold text-muted-foreground sm:grid-cols-[1.25fr_1fr_1fr_1fr] sm:gap-4">
           <span>Row / held-out fold</span><span>Base A</span><span>Base B</span><span>Meta label</span>

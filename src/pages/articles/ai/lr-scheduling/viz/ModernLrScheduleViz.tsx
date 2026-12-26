@@ -173,16 +173,16 @@ export function ScheduleClockViz() {
     "Cursor와 설정을 receipt로 보존",
   ] as const;
   const notes = [
-    "Backward를 여러 번 호출해도 parameter가 실제로 바뀌는 optimizer.step은 한 번일 수 있습니다.",
-    "Scheduler의 t는 epoch 이름이 아니라 실제 parameter update 사건을 세는 index로 정의합니다.",
-    "Schedule은 같은 update index와 같은 state에 대해 parameter group별 learning rate를 반환합니다.",
-    "Global update·total budget·scheduler state·call order를 저장해야 resume 뒤 같은 trajectory가 이어집니다.",
+    "Backward를 여러 번 호출해도 parameter가 실제로 바뀌는 optimizer.step은 한 번일 수 있다.",
+    "Scheduler의 t는 epoch의 이름이 아니라 실제 parameter update 사건을 세는 index로 정의한다.",
+    "Schedule은 같은 update index와 같은 state라면 parameter group별 learning rate를 돌려준다.",
+    "Global update·total budget·scheduler state·call order를 저장해야 resume 뒤에 같은 trajectory가 이어진다.",
   ] as const;
   return (
     <Scene
       id="schedule-clock-viz"
       title="Batch 실행에서 재현 가능한 schedule까지"
-      description="Scheduler가 읽는 시간축과 반환하는 값, 저장해야 할 state를 한 장면씩 연결합니다."
+      description="Scheduler가 읽는 시간축과 돌려주는 값, 저장해야 할 state를 한 장면씩 잇는다."
       labels={labels}
       notes={notes}
     >
@@ -334,16 +334,16 @@ export function DecayPolicyViz() {
     "두 정책의 저장 상태 구분",
   ] as const;
   const notes = [
-    "Open-loop decay는 validation 결과와 무관하게 milestone 또는 매-step factor로 learning rate를 낮춥니다.",
-    "Step은 특정 경계에서 값을 바꾸고 exponential은 매 호출 같은 비율을 곱습니다. 호출 단위가 곡선을 결정합니다.",
-    "Metric-triggered decay는 validation event가 의미 있게 개선됐는지 판정해 bad-count를 갱신합니다.",
-    "Open-loop는 cursor·milestone이 핵심이고 plateau policy는 best·threshold·patience·cooldown도 저장합니다.",
+    "Open-loop decay는 validation 결과와 상관없이 milestone이나 매-step factor로 learning rate를 낮춘다.",
+    "Step은 특정 경계에서 값을 바꾸고 exponential은 매 호출 같은 비율을 곱한다. 호출 단위가 곡선을 결정한다.",
+    "Metric-triggered decay는 validation event가 의미 있게 개선됐는지 판정해 bad-count를 갱신한다.",
+    "Open-loop에서는 cursor·milestone이 핵심이고, plateau policy는 best·threshold·patience·cooldown까지 저장해야 한다.",
   ] as const;
   return (
     <Scene
       id="decay-policy-viz"
       title="고정 시계 감소와 검증 결과 기반 감소"
-      description="같은 ‘LR 감소’라는 결과 뒤에서 서로 다른 입력과 상태가 움직이는 과정을 분리합니다."
+      description="같은 ‘LR 감소’라는 결과 뒤에서 서로 다른 입력과 상태가 움직이는 과정을 나눠 본다."
       labels={labels}
       notes={notes}
     >
@@ -473,8 +473,8 @@ export function DecayPolicyViz() {
 export function ResumeBoundaryViz() {
   return (
     <VizFrame
-      title="연속 실행과 재개 실행이 같은 다음 update를 만드는지 비교합니다"
-      description="LR 하나가 아니라 update cursor·scheduler·optimizer·호출 순서를 함께 복원합니다."
+      title="연속 실행과 재개 실행이 같은 다음 update를 만드는지 비교한다"
+      description="LR 하나만이 아니라 update cursor·scheduler·optimizer·호출 순서까지 함께 복원한다."
       className="my-8"
     >
       <div
@@ -487,7 +487,7 @@ export function ResumeBoundaryViz() {
             update 600 → 601
           </strong>
           <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-            같은 data cursor와 optimizer state에서 η₆₀₀을 적용합니다.
+            같은 data cursor와 optimizer state에서 η₆₀₀을 적용한다.
           </p>
         </div>
         <div className="hidden min-w-28 items-center justify-center bg-background px-3 text-center text-xs font-bold text-muted-foreground sm:flex">
@@ -499,12 +499,12 @@ export function ResumeBoundaryViz() {
             checkpoint 600 → 601
           </strong>
           <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-            t·T·scheduler state·parameter-group LR·호출 순서를 되살립니다.
+            t·T·scheduler state·parameter-group LR·호출 순서를 되살린다.
           </p>
         </div>
       </div>
       <p className="mt-4 border-l-2 border-primary/45 pl-3 text-sm leading-7 text-muted-foreground">
-        첫 불일치 update를 찾으면 off-by-one과 누락된 state를 좁힐 수 있습니다.
+        첫 불일치 update를 찾으면 off-by-one과 빠진 state를 좁힐 수 있다.
       </p>
     </VizFrame>
   );
@@ -513,8 +513,8 @@ export function ResumeBoundaryViz() {
 export function DecayStoppingOrderViz() {
   return (
     <VizFrame
-      title="같은 validation 지표를 읽는 두 판단의 순서를 고정합니다"
-      description="학습률 감소가 효과를 낼 기회를 준 뒤 조기 종료를 판단하는 한 예입니다."
+      title="같은 validation 지표를 읽는 두 판단은 순서를 고정한다"
+      description="학습률 감소가 효과를 낼 기회를 준 뒤에 조기 종료를 판단하는 한 예다."
       className="my-8"
     >
       <div
@@ -539,8 +539,7 @@ export function DecayStoppingOrderViz() {
         ))}
       </div>
       <p className="mt-4 border-l-2 border-primary/45 pl-3 text-sm leading-7 text-muted-foreground">
-        두 state machine이 같은 counter를 공유하지 않도록 owner와 checkpoint
-        field를 따로 둡니다.
+        두 state machine이 같은 counter를 공유하지 않도록 owner와 checkpoint field를 따로 둔다.
       </p>
     </VizFrame>
   );
@@ -554,16 +553,16 @@ export function CosineRestartViz() {
     "θ·optimizer moments는 보존",
   ] as const;
   const notes = [
-    "첫 900-update cycle에서 t=450이면 local progress r=.5입니다.",
-    "ηmax=.1, ηmin=.001에서 cosine scale .5를 적용하면 LR는 .0505입니다.",
-    "Cycle multiplier m=2이므로 900-update cycle 뒤 다음 길이는 1,800입니다. Cursor와 LR phase만 되돌립니다.",
-    "Warm restart는 parameter θ와 momentum·Adam moments를 이어갑니다. 이를 지우면 다른 실험입니다.",
+    "첫 900-update cycle에서 t=450이면 local progress r=.5다.",
+    "ηmax=.1, ηmin=.001에서 cosine scale .5를 적용하면 LR는 .0505다.",
+    "Cycle multiplier m=2이므로 900-update cycle 뒤의 다음 길이는 1,800이다. Cursor와 LR phase만 되돌린다.",
+    "Warm restart는 parameter θ와 momentum·Adam moments를 이어 간다. 이를 지우면 다른 실험이 된다.",
   ] as const;
   return (
     <Scene
       id="cosine-restart-viz"
       title="η=.1→.001인 900-update cycle과 m=2 warm restart"
-      description="중간 LR .0505를 계산하고 다음 1,800-update cycle로 넘기는 state를 구분합니다."
+      description="중간 LR .0505를 계산하고, 다음 1,800-update cycle로 넘기는 state를 구분한다."
       labels={labels}
       notes={notes}
     >
@@ -717,16 +716,16 @@ export function OneCyclePolicyViz() {
     "Momentum과 rollback도 함께 고정",
   ] as const;
   const notes = [
-    "짧은 진단 run에서 LR를 log scale로 올리며 loss 감소 구간과 급증 시작점을 찾습니다.",
-    "급증한 LR를 정답으로 쓰지 않고 그보다 충분히 낮은 max 후보를 full validation run에서 비교합니다.",
-    "Total updates의 p 비율은 initial→max, 나머지는 max→very small final LR에 사용합니다.",
-    "Momentum phase·nonfinite loss·gradient overflow·rollback checkpoint가 같은 policy receipt에 있어야 합니다.",
+    "짧은 진단 run에서 LR를 log scale로 올리며 loss가 감소하는 구간과 급증이 시작되는 점을 찾는다.",
+    "급증한 LR를 정답으로 쓰지 않고, 그보다 충분히 낮은 max 후보를 full validation run에서 비교한다.",
+    "Total updates의 p 비율은 initial→max에, 나머지는 max→very small final LR에 쓴다.",
+    "Momentum phase·nonfinite loss·gradient overflow·rollback checkpoint는 같은 policy receipt에 있어야 한다.",
   ] as const;
   return (
     <Scene
       id="one-cycle-policy-viz"
       title="Range test에서 OneCycle 실행까지"
-      description="진단 run과 실제 schedule을 섞지 않고 max LR 선택과 phase를 연결합니다."
+      description="진단 run과 실제 schedule을 섞지 않고 max LR 선택과 phase를 연결한다."
       labels={labels}
       notes={notes}
     >
@@ -877,16 +876,16 @@ export function WarmupCompositionViz() {
     "실제 relative update로 안정성을 검사",
   ] as const;
   const notes = [
-    "전체 T 중 처음 W를 warmup에 예약하고 남은 길이는 T−W로 계산합니다.",
-    "Warmup 끝값과 main schedule 첫 값을 같은 peak로 맞춰 경계에서 LR가 튀지 않게 합니다.",
-    "Global t=W에서 main local cursor k=0입니다. Cosine 길이도 전체 T가 아니라 T−W입니다.",
-    "LR curve만 보지 않고 parameter displacement를 parameter norm으로 나눈 relative update와 overflow를 확인합니다.",
+    "전체 T 중 처음 W를 warmup에 예약하고, 남은 길이는 T−W로 계산한다.",
+    "Warmup 끝값과 main schedule 첫 값을 같은 peak로 맞춰 경계에서 LR가 튀지 않게 한다.",
+    "Global t=W에서 main local cursor는 k=0이다. Cosine 길이도 전체 T가 아니라 T−W다.",
+    "LR curve만 보지 않고, parameter displacement를 parameter norm으로 나눈 relative update와 overflow를 함께 확인한다.",
   ] as const;
   return (
     <Scene
       id="warmup-composition-viz"
       title="Warmup과 main schedule의 이음새"
-      description="두 구간의 길이·cursor·경계값과 실제 update magnitude를 함께 봅니다."
+      description="두 구간의 길이·cursor·경계값과 실제 update magnitude를 함께 본다."
       labels={labels}
       notes={notes}
     >
@@ -1013,8 +1012,8 @@ export function WarmupCompositionViz() {
 export function CosineComparisonReceiptViz() {
   return (
     <VizFrame
-      title="두 곡선은 같은 실행 조건과 같은 선택 규칙에서 비교합니다"
-      description="곡선만 바꾸고 initialization·data order·optimizer·update budget·평가 시점을 고정합니다."
+      title="두 곡선은 같은 실행 조건과 같은 선택 규칙에서 비교한다"
+      description="곡선만 바꾸고 initialization·data order·optimizer·update budget·평가 시점은 고정한다."
       className="my-8"
     >
       <div
@@ -1058,8 +1057,8 @@ export function CosineComparisonReceiptViz() {
 export function OneCycleReleaseGateViz() {
   return (
     <VizFrame
-      title="진단 run의 state를 버리고 깨끗한 checkpoint에서 실제 run을 시작합니다"
-      description="Range test는 후보를 만들 뿐입니다. 실행 중 건강 신호가 경계를 넘으면 마지막 정상 상태로 돌아갑니다."
+      title="진단 run의 state를 버리고 깨끗한 checkpoint에서 실제 run을 시작한다"
+      description="Range test는 후보를 만들 뿐이다. 실행 중 건강 신호가 경계를 넘으면 마지막 정상 상태로 돌아간다."
       className="my-8"
     >
       <div
@@ -1085,8 +1084,7 @@ export function OneCycleReleaseGateViz() {
         ))}
       </div>
       <p className="mt-4 border-l-2 border-primary/45 pl-3 text-sm leading-7 text-muted-foreground">
-        판정 신호는 nonfinite loss·gradient overflow·loss ratio·relative
-        update이며, 실패한 진단 weight를 실제 run에 이어 쓰지 않습니다.
+        판정 신호는 nonfinite loss·gradient overflow·loss ratio·relative update이고, 실패한 진단 weight는 실제 run에 이어 쓰지 않는다.
       </p>
     </VizFrame>
   );
@@ -1095,8 +1093,8 @@ export function OneCycleReleaseGateViz() {
 export function WarmupFailureBoundaryViz() {
   return (
     <VizFrame
-      title="Warmup 경계 문제와 입력·계산 문제는 서로 다른 조치를 요구합니다"
-      description="처음 몇 update가 불안정하다는 같은 증상도 LR 이음새와 data·normalization 오류로 나눠 확인합니다."
+      title="Warmup 경계 문제와 입력·계산 문제는 서로 다른 조치를 요구한다"
+      description="처음 몇 update가 불안정하다는 같은 증상도 LR 이음새 오류와 data·normalization 오류로 나눠 확인한다."
       className="my-8"
     >
       <div
@@ -1109,7 +1107,7 @@ export function WarmupFailureBoundaryViz() {
             t=W에서 LR가 뛰거나 local cursor가 어긋남
           </strong>
           <p className="mt-2 break-keep text-xs leading-6 text-muted-foreground">
-            W·T−W·S(0)과 scheduler 호출 순서를 고칩니다.
+            W·T−W·S(0)과 scheduler 호출 순서를 고친다.
           </p>
         </div>
         <div className="min-w-0 bg-background p-4 sm:p-5">
@@ -1118,7 +1116,7 @@ export function WarmupFailureBoundaryViz() {
             손상 data·normalization·loss scale에서 nonfinite 발생
           </strong>
           <p className="mt-2 break-keep text-xs leading-6 text-muted-foreground">
-            W를 늘리지 않고 data·parameter group·overflow 원인을 격리합니다.
+            W를 늘리지 않고 data·parameter group·overflow 원인을 격리한다.
           </p>
         </div>
       </div>

@@ -879,7 +879,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Class prevalence",
     definition:
-      "평가 population에서 positive class가 차지하는 비율로, accuracy baseline과 precision·calibration·alert volume에 직접 영향을 주는 base rate입니다.",
+      "평가 population에서 positive class가 차지하는 비율이며, accuracy baseline과 precision·calibration·alert volume에 직접 영향을 주는 base rate다.",
     canonicalHref: "/cs/ai/imbalanced-data#prevalence-baseline",
   },
   "ranking-decision-calibration": {
@@ -887,7 +887,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Ranking–decision–calibration boundary",
     definition:
-      "Continuous score의 ordering, threshold에서의 hard decision, score가 probability와 일치하는 calibration을 서로 다른 평가 대상으로 분리하는 원칙입니다.",
+      "연속 score의 ordering, threshold에서의 hard decision, score가 probability와 맞는 정도인 calibration을 서로 다른 평가 대상으로 갈라 놓는 원칙이다.",
     canonicalHref: "/cs/ai/imbalanced-data#three-layers",
   },
   "training-fold-resampling": {
@@ -970,7 +970,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Augmented empirical risk",
     definition:
-      "각 training sample에서 transform을 random하게 뽑고 transformed input과 일관되게 갱신한 target의 loss를 augmentation distribution에 대해 평균내는 objective입니다.",
+      "training sample마다 transform을 random하게 뽑고, 변환한 input과 그에 맞춰 고친 target의 loss를 augmentation distribution에 대해 평균하는 objective다.",
     canonicalHref: "/cs/ai/data-augmentation#overview",
   },
   "label-preserving-transformation": {
@@ -978,7 +978,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Label-preserving transformation",
     definition:
-      "배포 환경에서 input은 바뀌어도 task target의 의미는 유지되거나 명시된 규칙으로 함께 변하는 transformation입니다.",
+      "배포 환경에서 input이 바뀌어도 task target의 의미가 유지되거나, 명시한 규칙대로 함께 바뀌는 transformation이다.",
     canonicalHref: "/cs/ai/data-augmentation#overview",
   },
   "augmentation-target-map": {
@@ -986,7 +986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Augmentation target map",
     definition:
-      "Input transform과 같은 random parameter를 사용해 class label·soft target·box·mask·keypoint를 유효한 target으로 갱신하는 함수입니다.",
+      "input transform과 같은 random parameter를 써서 class label·soft target·box·mask·keypoint를 유효한 target으로 고치는 함수다.",
     canonicalHref: "/cs/ai/data-augmentation#overview",
   },
   "affine-annotation-transform": {
@@ -1121,7 +1121,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Feature availability contract",
     definition:
-      "각 prediction entity와 cutoff에서 실제로 조회할 수 있었던 source record만으로 feature를 계산하고 단위·결측·fallback·version을 함께 고정하는 데이터 계약입니다.",
+      "각 prediction entity와 cutoff에서 실제로 조회할 수 있었던 source record만으로 feature를 계산하고, 단위·결측·fallback·version을 함께 고정하는 데이터 계약이다.",
     canonicalHref: "/cs/ai/feature-engineering#overview",
   },
   "prediction-cutoff-time": {
@@ -1129,7 +1129,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Prediction cutoff time",
     definition:
-      "한 prediction을 내린다고 가정한 시각으로, event 발생 시각뿐 아니라 system 도착 시각이 이 경계보다 늦은 record도 feature 계산에서 제외합니다.",
+      "prediction 하나를 내린다고 가정한 시각이며, event가 일어난 시각뿐 아니라 system에 도착한 시각이 이 경계보다 늦은 record도 feature 계산에서 뺀다.",
     canonicalHref: "/cs/ai/feature-engineering#overview",
   },
   "target-leakage": {
@@ -1137,7 +1137,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Target leakage",
     definition:
-      "실제 prediction 시점에 정당하게 사용할 수 없는 target 관련·미래·평가 split 정보를 data 수집·집계·전처리 과정에서 input feature에 넣는 오류입니다.",
+      "실제 prediction 시점에 정당하게 쓸 수 없는 target 관련·미래·평가 split 정보를 data 수집·집계·전처리 과정에서 input feature에 넣는 오류다.",
     canonicalHref: "/cs/ai/feature-engineering#overview",
   },
   "fold-local-statistic": {
@@ -1146,7 +1146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Fold-local preprocessing statistic",
     definition:
-      "평균·분산·결측 대치·category frequency·선택 기준처럼 data에서 추정하는 상태를 현재 training fold에서만 fit하고 validation에는 고정 적용하는 방법입니다.",
+      "평균·분산·결측 대치·category frequency·선택 기준처럼 data에서 추정하는 상태를 현재 training fold에서만 fit하고 validation에는 고정해서 적용하는 방법이다.",
     canonicalHref: "/cs/ai/fold-local-validation#pipeline",
   },
   "cross-fitted-target-encoding": {
@@ -1155,7 +1155,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Cross-fitted target encoding",
     definition:
-      "각 training row가 속한 fold의 target을 제외한 category 통계와 smoothing으로 encoding을 만들고 evaluation split에는 training mapping만 적용하는 방법입니다.",
+      "training row마다 자기 fold의 target을 뺀 category 통계와 smoothing으로 encoding을 만들고, evaluation split에는 training mapping만 적용하는 방법이다.",
     canonicalHref: "/cs/ai/feature-engineering#categorical",
   },
   "interaction-feature-map": {
@@ -1164,7 +1164,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Interaction feature map",
     definition:
-      "곱·비율·차이·category 교차처럼 두 개 이상의 원본 값이 함께 있을 때 달라지는 관계를 별도의 model input coordinate로 만드는 변환입니다.",
+      "곱·비율·차이·category 교차처럼 원본 값 두 개 이상이 함께 있을 때 달라지는 관계를 별도의 model input coordinate로 만드는 변환이다.",
     canonicalHref: "/cs/ai/feature-engineering#interaction",
   },
   "point-in-time-aggregation": {
@@ -1173,7 +1173,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Point-in-time aggregation",
     definition:
-      "각 row의 entity와 cutoff를 기준으로 당시 사용 가능했던 과거 event만 window에 포함해 count·mean·variance·recency 같은 상태를 계산하는 집계입니다.",
+      "row마다 entity와 cutoff를 기준으로 당시 쓸 수 있었던 과거 event만 window에 넣어 count·mean·variance·recency 같은 상태를 계산하는 집계다.",
     canonicalHref: "/cs/ai/feature-engineering#aggregation",
   },
   "feature-selection-ablation": {
@@ -1182,7 +1182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Feature-selection ablation",
     definition:
-      "Importance를 제거 후보 진단에만 사용하고, 후보를 뺀 model을 같은 split·seed·tuning budget으로 다시 학습해 품질과 운영 비용 변화를 확인하는 선택 절차입니다.",
+      "Importance는 제거 후보를 진단하는 데만 쓰고, 후보를 뺀 model을 같은 split·seed·tuning budget으로 다시 학습해 품질과 운영 비용의 변화를 확인하는 선택 절차다.",
     canonicalHref: "/cs/ai/feature-engineering#selection",
   },
   "training-serving-skew": {
@@ -1190,7 +1190,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Training–serving skew",
     definition:
-      "Offline training과 online serving이 source·query·시간 경계·단위·default·transform version 중 하나를 다르게 사용해 같은 entity와 cutoff에서 서로 다른 feature를 만드는 실패입니다.",
+      "Offline training과 online serving이 source·query·시간 경계·단위·default·transform version 가운데 하나라도 다르게 써서, 같은 entity와 cutoff에서 서로 다른 feature를 만드는 실패다.",
     canonicalHref: "/cs/ai/feature-engineering#selection",
   },
   "decision-tree-piecewise-constant": {
@@ -1198,7 +1198,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Decision tree as a piecewise-constant function",
     definition:
-      "연속된 feature split로 input space를 겹치지 않는 terminal regions로 나누고, sample이 도착한 leaf의 상수 value를 출력하는 prediction 함수입니다.",
+      "연속된 feature split이 input space를 겹치지 않는 terminal region으로 나누고, sample이 도착한 leaf의 상수 value를 내놓는 prediction 함수다.",
     canonicalHref: "/cs/ai/gradient-boosting#overview",
   },
   "functional-gradient-boosting": {
@@ -1207,7 +1207,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Functional gradient boosting",
     definition:
-      "현재 prediction score에서 loss의 negative derivative를 sample별 target으로 만들고 base learner가 그 방향을 근사하도록 stagewise additive function을 갱신하는 방법입니다.",
+      "현재 prediction score에서 loss의 negative derivative를 sample별 target으로 만든 뒤, base learner가 그 방향을 근사하도록 stagewise additive function을 갱신하는 방법이다.",
     canonicalHref: "/cs/ai/gradient-boosting#functional-gradient",
   },
   "boosting-shrinkage-early-stopping": {
@@ -1216,7 +1216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Boosting shrinkage · early stopping",
     definition:
-      "새 tree contribution을 learning rate로 줄이고 independent validation curve에서 best round를 선택해 additive ensemble의 step size와 length를 함께 제어하는 방법입니다.",
+      "새 tree contribution을 learning rate로 줄이고 independent validation curve에서 best round를 골라, additive ensemble의 step size와 length를 함께 제어하는 방법이다.",
     canonicalHref: "/cs/ai/gradient-boosting#shrinkage",
   },
   "xgboost-second-order-gain": {
@@ -1225,7 +1225,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "XGBoost second-order split gain",
     definition:
-      "Loss의 first·second derivative 합과 leaf complexity penalty로 parent를 두 child로 나눌 때의 local quadratic objective improvement를 계산하는 split criterion입니다.",
+      "Loss의 first·second derivative 합과 leaf complexity penalty로, parent를 두 child로 나눌 때의 local quadratic objective improvement를 계산하는 split criterion이다.",
     canonicalHref: "/cs/ai/xgboost-tree-objective#split-gain",
   },
   "histogram-split-approximation": {
@@ -1234,7 +1234,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Histogram split approximation",
     definition:
-      "연속 feature 값을 유한 bin으로 묶고 bin별 gradient statistics를 누적해 평가할 threshold 수와 row scan 비용을 줄이는 tree-building 방법입니다.",
+      "연속 feature 값을 유한 bin으로 묶고 bin별 gradient statistics를 누적해, 평가할 threshold 수와 row scan 비용을 줄이는 tree-building 방법이다.",
     canonicalHref: "/cs/ai/xgboost-tree-objective#histogram",
   },
   "lightgbm-goss": {
@@ -1243,7 +1243,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Gradient-based One-Side Sampling · GOSS",
     definition:
-      "큰 gradient sample은 유지하고 작은 gradient sample은 일부만 뽑아 sampling weight를 보정함으로써 더 적은 row로 split gain을 추정하는 방법입니다.",
+      "큰 gradient sample은 남기고 작은 gradient sample은 일부만 뽑아 sampling weight를 보정함으로써, 더 적은 row로 split gain을 추정하는 방법이다.",
     canonicalHref: "/cs/ai/lightgbm-efficient-trees#overview",
   },
   "lightgbm-exclusive-feature-bundling": {
@@ -1252,7 +1252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Exclusive Feature Bundling · EFB",
     definition:
-      "동시에 non-zero인 경우가 드문 sparse features를 충돌을 관리하며 하나의 bundled feature로 묶어 effective feature count를 줄이는 방법입니다.",
+      "동시에 non-zero인 경우가 드문 sparse features를 충돌을 관리하며 bundled feature 하나로 묶어 effective feature count를 줄이는 방법이다.",
     canonicalHref: "/cs/ai/lightgbm-efficient-trees#bundling",
   },
   "leaf-wise-tree-growth": {
@@ -1261,7 +1261,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Leaf-wise tree growth",
     definition:
-      "같은 depth의 node를 함께 확장하는 대신 현재 estimated gain이 가장 큰 terminal leaf를 우선 분할해 leaf budget을 비대칭적으로 배분하는 성장 규칙입니다.",
+      "같은 depth의 node를 함께 확장하는 대신 지금 estimated gain이 가장 큰 terminal leaf를 먼저 분할해, leaf budget을 비대칭으로 배분하는 성장 규칙이다.",
     canonicalHref: "/cs/ai/lightgbm-efficient-trees#leaf-growth",
   },
   "catboost-ordered-boosting": {
@@ -1286,7 +1286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Comparable GBM experiment contract",
     definition:
-      "동일 split·feature artifact·metric·search budget·hardware에서 library별 parameter를 공통 capacity·sampling·regularization 제약으로 대응해 품질과 system cost를 비교하는 원칙입니다.",
+      "동일 split·feature artifact·metric·search budget·hardware 위에서 library별 parameter를 공통 capacity·sampling·regularization 제약에 대응해 품질과 system cost를 비교하는 원칙이다.",
     canonicalHref: "/cs/ai/gradient-boosting#comparison",
   },
   "tabular-row-schema-contract": {
@@ -1294,7 +1294,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tabular row · schema contract",
     definition:
-      "한 entity와 prediction cutoff의 heterogeneous numerical·categorical columns를 단위·missing·vocabulary·availability가 고정된 model input으로 바꾸는 계약입니다.",
+      "Entity와 prediction cutoff 하나에 해당하는 heterogeneous numerical·categorical columns를, 단위·missing·vocabulary·availability가 고정된 model input으로 바꾸는 계약이다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#overview",
   },
   "tabular-neural-representation-opportunity": {
@@ -1302,7 +1302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tabular neural representation opportunity",
     definition:
-      "Embedding 재사용·고차 interaction·multimodal 결합·동일 schema pretraining처럼 neural encoder가 강한 GBDT보다 추가로 학습할 공유 구조가 있는 조건입니다.",
+      "Embedding 재사용·고차 interaction·multimodal 결합·동일 schema pretraining처럼, neural encoder가 강한 GBDT보다 더 배울 공유 구조가 있는 조건이다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#when-dl-wins",
   },
   "tabnet-sequential-feature-mask": {
@@ -1311,7 +1311,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "TabNet sequential feature mask",
     definition:
-      "Row별 attentive score와 이전 feature 사용 prior를 sparsemax로 정규화해 decision step마다 일부 input columns를 선택하는 mask입니다.",
+      "Row별 attentive score와 이전 feature 사용 prior를 sparsemax로 정규화해 decision step마다 input columns 일부를 고르는 mask다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#tabnet",
   },
   "tabnet-feature-reuse-prior": {
@@ -1320,7 +1320,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "TabNet feature-reuse prior",
     definition:
-      "이전 decision step의 mask를 누적해 다음 attentive score를 조절하고 relaxation parameter로 feature 재사용 정도를 정하는 내부 상태입니다.",
+      "이전 decision step의 mask를 누적해 다음 attentive score를 조절하고, relaxation parameter로 feature를 다시 쓰는 정도를 정하는 내부 상태다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#tabnet",
   },
   "tabnet-masked-feature-pretraining": {
@@ -1329,7 +1329,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "TabNet masked-feature pretraining",
     definition:
-      "일부 table columns를 가린 뒤 알려진 columns의 encoder representation에서 가려진 값을 복원해 unlabeled rows로 초기 표현을 학습하는 방법입니다.",
+      "Table columns 일부를 가린 뒤 알려진 columns의 encoder representation에서 가려진 값을 되살려, unlabeled rows로 초기 표현을 학습하는 방법이다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#tabnet",
   },
   "tabular-feature-tokenizer": {
@@ -1338,7 +1338,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tabular feature tokenizer",
     definition:
-      "Numerical scalar에는 column별 vector와 bias를 적용하고 categorical ID에는 column별 embedding lookup을 적용해 모든 feature를 같은 width의 token으로 바꾸는 모듈입니다.",
+      "Numerical scalar에는 column별 vector와 bias를, categorical ID에는 column별 embedding lookup을 적용해 모든 feature를 같은 width의 token으로 바꾸는 모듈이다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#ft-transformer",
   },
   "ft-transformer-column-interaction": {
@@ -1347,7 +1347,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "FT-Transformer column interaction",
     definition:
-      "한 row의 feature tokens와 CLS token에 self-attention을 적용해 column별 표현을 서로 조건화하고 마지막 CLS representation으로 prediction하는 계산입니다.",
+      "Row의 feature token과 CLS token에 self-attention을 걸어 column별 표현을 서로 조건화하고, 마지막 CLS representation으로 prediction하는 계산이다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#ft-transformer",
   },
   "out-of-fold-error-correlation": {
@@ -1356,7 +1356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Out-of-fold error correlation",
     definition:
-      "같은 held-out rows에서 두 model의 prediction error가 함께 움직이는 정도를 재어 ensemble이 중복 오류를 내는지 진단하는 통계입니다.",
+      "같은 held-out rows에서 두 model의 prediction error가 함께 움직이는 정도를 재어, ensemble이 중복 오류를 내는지 진단하는 통계다.",
     canonicalHref: "/cs/ai/tabular-deep-learning#when-dl-wins",
   },
   "forecast-row-contract": {
@@ -1532,7 +1532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Reproducible training-run contract",
     definition:
-      "Data snapshot·split·resolved config·code·environment와 model update·metric·artifact를 하나의 run ID 아래 연결해 실행 결과를 설명하고 다시 비교할 수 있게 하는 계약입니다.",
+      "Data snapshot·split·resolved config·code·environment와 model update·metric·artifact를 하나의 run ID 아래 이어 실행 결과를 설명하고 다시 비교할 수 있게 하는 계약이다.",
     canonicalHref: "/cs/ai/training-pipeline#overview",
   },
   "dataset-sampler-collate-contract": {
@@ -1541,7 +1541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Dataset–sampler–collate contract",
     definition:
-      "Sample ID를 input·target으로 바꾸는 Dataset, sample 순서와 rank shard를 정하는 sampler, 여러 sample을 tensor·mask로 묶는 collate의 책임을 분리한 input pipeline 계약입니다.",
+      "Sample ID를 input·target으로 바꾸는 Dataset, sample 순서와 rank shard를 정하는 sampler, 여러 sample을 tensor·mask로 묶는 collate의 책임을 나눈 input pipeline 계약이다.",
     canonicalHref: "/cs/ai/training-pipeline#dataset",
   },
   "input-pipeline-wait-fraction": {
@@ -1550,7 +1550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Input-pipeline wait fraction",
     definition:
-      "Training step wall time 중 다음 batch를 기다린 시간의 비율과 실제 samples·valid tokens 처리량으로 accelerator input starvation을 진단하는 측정입니다.",
+      "Training step의 wall time 가운데 다음 batch를 기다린 비율과 실제 samples·valid tokens 처리량으로 accelerator input starvation을 진단하는 측정이다.",
     canonicalHref: "/cs/ai/training-pipeline#dataset",
   },
   "training-phase-state-contract": {
@@ -1558,7 +1558,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Train–validation phase state contract",
     definition:
-      "Train에서는 module·gradient·optimizer state를 변경하고 validation에서는 eval behavior와 autograd 비활성화 아래 같은 model state를 읽기만 하도록 허용된 변화 범위를 분리하는 계약입니다.",
+      "Train에서는 module·gradient·optimizer state를 바꾸고 validation에서는 eval behavior와 autograd를 끈 상태에서 같은 model state를 읽기만 하도록, 허용되는 변화의 범위를 나눈 계약이다.",
     canonicalHref: "/cs/ai/training-pipeline#loop",
   },
   "effective-batch-update-clock": {
@@ -1567,7 +1567,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Effective batch and optimizer-update clock",
     definition:
-      "Per-rank micro-batch·gradient accumulation 횟수·data-parallel rank 수로 update당 sample 수를 계산하고 scheduler·logging·checkpoint를 optimizer update 기준에 맞추는 규칙입니다.",
+      "Per-rank micro-batch, gradient accumulation 횟수, data-parallel rank 수로 update당 sample 수를 계산하고 scheduler·logging·checkpoint를 optimizer update 기준에 맞추는 규칙이다.",
     canonicalHref: "/cs/ai/training-pipeline#loop",
   },
   "automatic-mixed-precision-contract": {
@@ -1576,7 +1576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Automatic mixed-precision training contract",
     definition:
-      "Autocast의 연산별 dtype 선택과 FP16 loss scaling·unscale·overflow 검사·gradient clipping·optimizer update 순서를 명시하는 수치 실행 계약입니다.",
+      "Autocast의 연산별 dtype 선택과 FP16 loss scaling·unscale·overflow 검사·gradient clipping·optimizer update의 순서를 못 박는 수치 실행 계약이다.",
     canonicalHref: "/cs/ai/training-pipeline#loop",
   },
   "resume-state-closure": {
@@ -1584,7 +1584,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Resume-state closure",
     definition:
-      "Model weight뿐 아니라 optimizer·scheduler·AMP scaler·update cursor·sampler·RNG까지 다음 update를 결정하는 상태를 checkpoint에 포함하는 복구 조건입니다.",
+      "Model weight 말고도 optimizer·scheduler·AMP scaler·update cursor·sampler·RNG처럼 다음 update를 결정하는 상태를 checkpoint에 넣는 복구 조건이다.",
     canonicalHref: "/cs/ai/training-pipeline#checkpoint",
   },
   "resume-equivalence-test": {
@@ -1593,7 +1593,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Continuous-versus-resumed equivalence test",
     definition:
-      "중단 없이 K+M updates를 수행한 실행과 K updates 뒤 새 process에서 checkpoint를 불러 M updates를 수행한 실행의 sample order·clock·state·parameter를 비교하는 복구 시험입니다.",
+      "중단 없이 K+M updates를 수행한 실행과, K updates 뒤 새 process에서 checkpoint를 불러 M updates를 수행한 실행의 sample order·clock·state·parameter를 비교하는 복구 시험이다.",
     canonicalHref: "/cs/ai/training-pipeline#checkpoint",
   },
   "global-metric-sufficient-statistics": {
@@ -1602,7 +1602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Global metric sufficient-statistic reduction",
     definition:
-      "크기가 다른 batch와 distributed rank에서 batch metric을 평균내지 않고 numerator와 valid denominator 또는 필요한 통계량을 합친 뒤 전체 metric을 계산하는 집계 방식입니다.",
+      "크기가 다른 batch와 distributed rank에서 batch metric을 평균내지 않고 numerator와 valid denominator나 필요한 통계량을 합친 다음 전체 metric을 계산하는 집계 방식이다.",
     canonicalHref: "/cs/ai/training-pipeline#logging",
   },
   "run-artifact-provenance": {
@@ -1610,7 +1610,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Run-to-artifact provenance",
     definition:
-      "변경되지 않는 run ID에서 code·data·split·config·environment·checkpoint digest·evaluation report를 양방향으로 추적할 수 있게 하는 lineage입니다.",
+      "바뀌지 않는 run ID에서 code·data·split·config·environment·checkpoint digest·evaluation report를 양방향으로 추적할 수 있게 하는 lineage다.",
     canonicalHref: "/cs/ai/training-pipeline#logging",
   },
   "pretrained-handoff-contract": {
@@ -1618,7 +1618,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Pretrained handoff contract",
     definition:
-      "Source objective로 학습한 backbone parameter와 architecture·tokenizer/normalization·label interface를 target task의 초기 state와 preprocessing으로 넘기는 계약입니다.",
+      "Source objective로 학습한 backbone parameter와 architecture·tokenizer/normalization·label interface를 target task의 초기 state와 preprocessing으로 넘기는 계약이다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#checkpoint-parity",
   },
   "trainable-scope-mask": {
@@ -1627,7 +1627,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Layer trainable-scope mask",
     definition:
-      "Backbone layer별로 gradient·optimizer update를 허용할지 0·1로 정해 fixed feature·partial·full fine-tuning 범위를 표현하는 규칙입니다.",
+      "Backbone layer별로 gradient·optimizer update를 허용할지 0·1로 정해 fixed feature·partial·full fine-tuning의 범위를 나타내는 규칙이다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#freezing",
   },
   "frozen-module-buffer-state": {
@@ -1635,7 +1635,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Frozen module buffer state",
     definition:
-      "Requires-grad가 꺼진 parameter와 별개로 BatchNorm running statistics 같은 non-parameter buffer가 train/eval mode에 따라 변할 수 있는 module state입니다.",
+      "Requires-grad가 꺼진 parameter와는 별개로, BatchNorm running statistics 같은 non-parameter buffer가 train/eval mode에 따라 변할 수 있는 module state다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#freezing",
   },
   "layerwise-relative-update-ratio": {
@@ -1644,7 +1644,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Layerwise relative update ratio",
     definition:
-      "Layer parameter norm에 대한 실제 optimizer displacement norm의 비율로 서로 scale이 다른 layer group의 update 충격을 비교하는 무차원 진단값입니다.",
+      "Layer parameter norm에 견준 실제 optimizer displacement norm의 비율로, scale이 서로 다른 layer group의 update 충격을 비교하는 무차원 진단값이다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#lr-strategy",
   },
   "adaptation-scope-comparison": {
@@ -1653,7 +1653,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Fixed–partial–full adaptation comparison",
     definition:
-      "같은 checkpoint·preprocessing·split·metric·search budget에서 fixed feature·partial·full fine-tuning의 paired gain·seed uncertainty·system cost를 비교하는 선택 계약입니다.",
+      "같은 checkpoint·preprocessing·split·metric·search budget에서 fixed feature·partial·full fine-tuning의 paired gain·seed uncertainty·system cost를 비교하는 선택 계약이다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#feature-vs-finetune",
   },
   "covariate-label-concept-shift": {
@@ -1661,7 +1661,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Covariate·label·concept shift",
     definition:
-      "Source와 target 사이에서 P(x), P(y), P(y|x) 또는 관련 안정성 가정 중 무엇이 달라졌는지 구분해 adaptation에 필요한 관측과 방법을 정하는 분포 변화 분류입니다.",
+      "Source와 target 사이에서 P(x), P(y), P(y|x)나 관련 안정성 가정 가운데 무엇이 달라졌는지 갈라, adaptation에 필요한 관측과 방법을 정하는 분포 변화 분류다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#domain-shift",
   },
   "continued-domain-task-pretraining": {
@@ -1670,7 +1670,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Domain/task-adaptive continued pretraining",
     definition:
-      "Target domain 또는 특정 task와 관련된 unlabeled data에서 self-supervised pretraining objective를 이어 수행한 뒤 labeled target task로 fine-tuning하는 적응 단계입니다.",
+      "Target domain이나 특정 task와 관련된 unlabeled data에서 self-supervised pretraining objective를 이어서 수행한 뒤 labeled target task로 fine-tuning하는 적응 단계다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#domain-shift",
   },
   "domain-adversarial-alignment": {
@@ -1679,7 +1679,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Domain-adversarial representation alignment",
     definition:
-      "Source label을 예측하면서 source/target domain은 구분하기 어렵도록 gradient reversal 등으로 representation을 학습하는 unsupervised domain-adaptation 방법입니다.",
+      "Source label을 예측하면서도 source/target domain은 구분하기 어렵도록 gradient reversal 같은 방법으로 representation을 학습하는 unsupervised domain-adaptation 방법이다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#domain-shift",
   },
   "negative-transfer-diagnostic": {
@@ -1688,7 +1688,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Negative-transfer diagnostic",
     definition:
-      "Adaptation model이 같은 target holdout과 source regression set에서 단순 pretrained baseline보다 나빠지는 slice·calibration·capability를 비교해 전이가 해로운지 판정하는 절차입니다.",
+      "Adaptation model이 같은 target holdout과 source regression set에서 단순 pretrained baseline보다 나빠지는 slice·calibration·capability를 비교해 전이가 해로운지 판정하는 절차다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#domain-shift",
   },
   "learning-rate-schedule-contract": {
@@ -1696,7 +1696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Learning-rate schedule contract",
     definition:
-      "Optimizer update index를 독립 변수로 삼아 각 parameter group의 learning rate를 정하고 total budget·호출 시점·state·resume 규칙을 함께 고정한 실행 계약입니다.",
+      "Optimizer update index를 독립 변수로 삼아 parameter group마다 learning rate를 정하고, total budget·호출 시점·state·resume 규칙을 함께 고정한 실행 계약이다.",
     canonicalHref: "/cs/ai/lr-scheduling#overview",
   },
   "open-loop-lr-decay": {
@@ -1705,7 +1705,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Open-loop learning-rate decay",
     definition:
-      "Validation 결과가 아니라 미리 정한 update milestone이나 decay factor만으로 learning rate를 낮추는 step·exponential 계열 정책입니다.",
+      "Validation 결과가 아니라 미리 정한 update milestone이나 decay factor만으로 learning rate를 낮추는 step·exponential 계열 정책이다.",
     canonicalHref: "/cs/ai/lr-decay-policies#open-loop",
   },
   "metric-triggered-lr-decay": {
@@ -1714,7 +1714,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Metric-triggered learning-rate decay",
     definition:
-      "Validation metric의 best·threshold·patience·cooldown state를 관찰해 개선이 멈췄다고 판정할 때 learning rate를 낮추는 closed-loop 정책입니다.",
+      "Validation metric의 best·threshold·patience·cooldown state를 관찰해, 개선이 멈췄다고 판정할 때 learning rate를 낮추는 closed-loop 정책이다.",
     canonicalHref: "/cs/ai/lr-decay-policies#metric-trigger",
   },
   "cosine-annealing-progress": {
@@ -1723,7 +1723,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Cosine annealing progress",
     definition:
-      "Cycle 진행률 t/T를 cosine 반 주기에 넣어 maximum과 minimum learning rate 사이를 시작과 끝에서 완만하게 보간하는 schedule입니다.",
+      "Cycle 진행률 t/T를 cosine 반 주기에 넣어, maximum과 minimum learning rate 사이를 시작과 끝에서 완만하게 보간하는 schedule이다.",
     canonicalHref: "/cs/ai/cosine-restart-scheduling#cosine-progress",
   },
   "warm-restart-state-boundary": {
@@ -1732,7 +1732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Warm-restart state boundary",
     definition:
-      "Cosine cycle 경계에서 learning rate는 다시 높이되 model과 optimizer learning state는 이어가는 restart 규칙입니다.",
+      "Cosine cycle 경계에서 learning rate는 다시 높이되 model과 optimizer learning state는 이어 가는 restart 규칙이다.",
     canonicalHref: "/cs/ai/cosine-restart-scheduling#restart-state",
   },
   "one-cycle-policy": {
@@ -1741,7 +1741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "One-cycle policy",
     definition:
-      "고정된 total update budget 안에서 learning rate를 maximum까지 올렸다가 very small final value로 내리고 선택적으로 momentum을 반대 방향으로 움직이는 정책입니다.",
+      "고정된 total update budget 안에서 learning rate를 maximum까지 올렸다가 very small final value로 내리며, 선택적으로 momentum을 반대 방향으로 움직이는 정책이다.",
     canonicalHref: "/cs/ai/one-cycle-scheduling#one-cycle",
   },
   "learning-rate-range-test": {
@@ -1750,7 +1750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Learning-rate range test",
     definition:
-      "짧은 진단 run에서 learning rate를 점차 올리며 loss 감소 구간과 instability 시작점을 관찰해 maximum LR 후보를 만드는 실험입니다.",
+      "짧은 진단 run에서 learning rate를 점차 올리며 loss 감소 구간과 instability 시작점을 관찰해 maximum LR 후보를 만드는 실험이다.",
     canonicalHref: "/cs/ai/one-cycle-scheduling#range-test",
   },
   "warmup-main-schedule-composition": {
@@ -1759,7 +1759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Warmup–main schedule composition",
     definition:
-      "처음 W updates의 rising LR와 남은 T−W updates의 본 schedule을 같은 peak boundary와 local clock으로 이어 붙이는 piecewise schedule입니다.",
+      "처음 W updates의 rising LR와 남은 T−W updates의 본 schedule을 같은 peak boundary와 local clock으로 이어 붙이는 piecewise schedule이다.",
     canonicalHref: "/cs/ai/warmup-scheduling#composition",
   },
   "adaptive-update-magnitude-diagnostic": {
@@ -1768,7 +1768,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Adaptive update-magnitude diagnostic",
     definition:
-      "Adaptive optimizer의 normalized direction과 scheduled LR가 만든 실제 parameter displacement를 parameter norm·gradient norm·overflow와 함께 추적하는 안정성 진단입니다.",
+      "Adaptive optimizer의 normalized direction과 scheduled LR가 만든 실제 parameter displacement를 parameter norm·gradient norm·overflow와 함께 추적하는 안정성 진단이다.",
     canonicalHref: "/cs/ai/warmup-scheduling#update-magnitude",
   },
   "observed-generalization-gap": {
@@ -1777,7 +1777,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Observed train–validation gap",
     definition:
-      "같은 checkpoint와 loss 정의에서 validation empirical risk와 training empirical risk의 차이를 추적하되 finite split noise·leakage·shift 가능성과 함께 해석하는 진단값입니다.",
+      "같은 checkpoint와 loss 정의에서 validation empirical risk와 training empirical risk의 차이를 추적하되, finite split noise·leakage·shift 가능성까지 함께 놓고 해석하는 진단값이다.",
     canonicalHref: "/cs/ai/regularization-practice#overview",
   },
   "regularization-ablation-contract": {
@@ -1786,7 +1786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Regularization ablation contract",
     definition:
-      "동일한 data split·initialization seeds·optimizer budget에서 한 regularization 축만 바꾸고 train fit·validation uncertainty·slice·calibration·cost를 비교하는 선택 절차입니다.",
+      "동일한 data split·initialization seeds·optimizer budget에서 regularization 한 축만 바꾸고 train fit·validation uncertainty·slice·calibration·cost를 비교하는 선택 절차다.",
     canonicalHref: "/cs/ai/regularization-practice#overview",
   },
   "inverted-dropout-mask": {
@@ -1795,7 +1795,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Inverted dropout mask",
     definition:
-      "Train mode에서 activation에 Bernoulli keep mask를 곱하고 keep probability로 나눠 conditional expectation은 유지하면서 p/(1−p)에 비례하는 noise variance를 추가하는 연산입니다.",
+      "Train mode에서 activation에 Bernoulli keep mask를 곱한 뒤 keep probability로 나눠, conditional expectation은 유지하면서 p/(1−p)에 비례하는 noise variance를 더하는 연산이다.",
     canonicalHref: "/cs/ai/dropout-regularization#mask",
   },
   "dropout-train-eval-contract": {
@@ -1803,7 +1803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Dropout train–eval contract",
     definition:
-      "Training에서는 선택한 element·channel·region 단위 mask를 sampling하고 evaluation에서는 stochastic mask와 추가 scaling 없이 전체 path를 사용하는 module-state 규칙입니다.",
+      "Training에서는 선택한 element·channel·region 단위의 mask를 sampling하고, evaluation에서는 stochastic mask와 추가 scaling 없이 전체 path를 쓰는 module-state 규칙이다.",
     canonicalHref: "/cs/ai/dropout-regularization#mode",
   },
   "l2-sgd-decay-equivalence": {
@@ -1812,7 +1812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "L2–SGD weight-decay equivalence",
     definition:
-      "Plain scalar-step SGD에서 λ‖w‖²/2 penalty gradient가 update를 (1−ηλ)w−ηg로 만들어 multiplicative weight decay와 같은 형태가 되는 등가 관계입니다.",
+      "Plain scalar-step SGD에서 λ‖w‖²/2 penalty gradient가 update를 (1−ηλ)w−ηg로 만들어, multiplicative weight decay와 같은 형태가 되는 등가 관계다.",
     canonicalHref: "/cs/ai/weight-decay#sgd-equivalence",
   },
   "decoupled-adaptive-weight-decay": {
@@ -1821,7 +1821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Decoupled adaptive weight decay",
     definition:
-      "Adaptive optimizer의 moment·variance preconditioning에는 data gradient만 넣고 λw shrinkage는 별도 parameter update로 적용하는 AdamW 계열 규칙입니다.",
+      "Adaptive optimizer의 moment·variance preconditioning에는 data gradient만 넣고, λw shrinkage는 별도 parameter update로 적용하는 AdamW 계열 규칙이다.",
     canonicalHref: "/cs/ai/weight-decay#adamw",
   },
   "weight-decay-param-group-coverage": {
@@ -1830,7 +1830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Decay param-group coverage test",
     definition:
-      "Decay와 no-decay parameter 집합의 합집합이 모든 trainable parameter이고 교집합은 비어 있으며 optimizer state load 뒤 identity가 유지되는지 검사하는 test입니다.",
+      "Decay와 no-decay parameter 집합의 합집합이 모든 trainable parameter이고 교집합은 비어 있으며, optimizer state load 뒤에도 identity가 유지되는지 검사하는 test다.",
     canonicalHref: "/cs/ai/weight-decay#parameter-groups",
   },
   "early-stopping-state-machine": {
@@ -1839,7 +1839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Early-stopping state machine",
     definition:
-      "Validation event마다 best metric·minimum improvement·bad-event counter·patience를 갱신해 stop event와 best snapshot artifact를 서로 분리하는 model-selection 규칙입니다.",
+      "Validation event마다 best metric·minimum improvement·bad-event counter·patience를 갱신해 stop event와 best snapshot artifact를 서로 분리하는 model-selection 규칙이다.",
     canonicalHref: "/cs/ai/early-stopping#state-machine",
   },
   "best-checkpoint-artifact": {
@@ -1847,7 +1847,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Best-checkpoint artifact",
     definition:
-      "선택 metric이 가장 좋았던 evaluation의 immutable model state와 update·config·metric receipt를 저장해 마지막 in-memory state와 분리한 산출물입니다.",
+      "선택 metric이 가장 좋았던 evaluation의 immutable model state와 update·config·metric receipt를 저장해, 마지막 in-memory state와 분리해 둔 산출물이다.",
     canonicalHref: "/cs/ai/early-stopping#stop-and-restore",
   },
   "uniform-label-smoothing": {
@@ -1856,7 +1856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Uniform label smoothing",
     definition:
-      "One-hot target을 (1−ε) 비율로 유지하고 ε만큼 K-class uniform distribution과 섞어 soft-target cross-entropy를 만드는 regularization입니다.",
+      "One-hot target을 (1−ε) 비율로 남기고 ε만큼을 K-class uniform distribution과 섞어 soft-target cross-entropy를 만드는 regularization이다.",
     canonicalHref: "/cs/ai/label-smoothing#target",
   },
   "soft-target-composition-audit": {
@@ -1865,7 +1865,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Soft-target composition audit",
     definition:
-      "Label smoothing·Mixup·CutMix·distillation을 함께 쓸 때 최종 target probability의 합·entropy·class별 영향과 loss reduction을 직접 계산해 중복 regularization을 확인하는 절차입니다.",
+      "Label smoothing·Mixup·CutMix·distillation을 함께 쓸 때 최종 target probability의 합·entropy·class별 영향과 loss reduction을 직접 계산해 중복 regularization을 확인하는 절차다.",
     canonicalHref: "/cs/ai/label-smoothing#composition",
   },
   "deterministic-autoencoder-contract": {
@@ -6442,7 +6442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Image identity group split",
     definition:
-      "같은 사람·상품·원본·촬영 세션에서 파생된 image를 하나의 group으로 묶고 group 집합이 train·validation 사이에서 겹치지 않게 나누는 평가 경계입니다.",
+      "같은 사람·상품·원본·촬영 세션에서 파생된 image를 group 하나로 묶고, group 집합이 train과 validation 사이에서 겹치지 않게 나누는 평가 경계다.",
     canonicalHref: "/cs/ai/image-classification-pipeline#identity",
   },
   "image-pipeline-baseline-receipt": {
@@ -6451,7 +6451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Image pipeline baseline receipt",
     definition:
-      "Split manifest·class mapping·preprocessing·weight revision·training budget·quality slice·runtime measurement를 한 실험 artifact로 고정한 기준선입니다.",
+      "Split manifest·class mapping·preprocessing·weight revision·training budget·quality slice·runtime measurement를 실험 artifact 하나로 고정한 기준선이다.",
     canonicalHref: "/cs/ai/image-classification-pipeline#baseline",
   },
   "resolution-compute-scaling": {
@@ -6460,7 +6460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Resolution–compute scaling",
     definition:
-      "Input 한 변과 patch·feature-map 크기가 convolution과 global attention의 연산량·memory·latency를 서로 다른 차수로 바꾸는 resource 관계입니다.",
+      "Input 한 변과 patch·feature-map 크기가 convolution과 global attention의 연산량·memory·latency를 서로 다른 차수로 바꾸는 resource 관계다.",
     canonicalHref: "/cs/ai/image-backbone-scaling#resolution-cost",
   },
   "compound-model-scaling": {
@@ -6469,7 +6469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Compound depth·width·resolution scaling",
     definition:
-      "하나의 resource coefficient로 network depth·channel width·input resolution을 정해진 비율로 함께 늘려 capacity 축의 균형을 찾는 scaling heuristic입니다.",
+      "하나의 resource coefficient로 network depth·channel width·input resolution을 정해진 비율로 함께 늘려 capacity 축의 균형을 찾는 scaling heuristic이다.",
     canonicalHref: "/cs/ai/image-backbone-scaling#compound-scaling",
   },
   "backbone-budget-comparison": {
@@ -6478,7 +6478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Backbone quality–runtime budget comparison",
     definition:
-      "같은 target split·input·fine-tuning search budget에서 후보 backbone의 quality·uncertainty·p50/p95 latency·throughput·peak memory를 함께 비교하는 선택 절차입니다.",
+      "같은 target split·input·fine-tuning search budget에서 후보 backbone의 quality·uncertainty·p50/p95 latency·throughput·peak memory를 함께 비교하는 선택 절차다.",
     canonicalHref: "/cs/ai/image-backbone-scaling#budget-comparison",
   },
   "resolution-stage-boundary": {
@@ -6487,7 +6487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Resolution training-stage boundary",
     definition:
-      "Image resolution 변경을 batch·crop distribution·optimizer schedule·position state가 함께 바뀌는 새로운 training stage로 기록하는 실행 경계입니다.",
+      "Image resolution 변경을 batch·crop distribution·optimizer schedule·position state가 함께 바뀌는 새 training stage로 기록하는 실행 경계다.",
     canonicalHref: "/cs/ai/image-training-stages#resolution-stage",
   },
   "confidence-gated-pseudo-label": {
@@ -6496,7 +6496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Confidence-gated pseudo-label consistency",
     definition:
-      "Weak augmentation prediction의 maximum confidence가 threshold 이상인 unlabeled sample만 hard pseudo-label로 선택해 strong augmentation prediction을 학습하는 semi-supervised objective입니다.",
+      "Weak augmentation prediction의 maximum confidence가 threshold 이상인 unlabeled sample만 hard pseudo-label로 골라 strong augmentation prediction을 학습시키는 semi-supervised objective다.",
     canonicalHref: "/cs/ai/image-training-stages#pseudo-label",
   },
   "temperature-scaling-calibration": {
@@ -6505,7 +6505,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Temperature scaling calibration",
     definition:
-      "고정된 multi-class logit을 하나의 양수 temperature로 나눈 뒤 softmax하고 calibration split의 NLL로 temperature를 선택하는 post-hoc probability calibration입니다.",
+      "고정된 multi-class logit을 양수 temperature 하나로 나눈 뒤 softmax하고, calibration split의 NLL로 temperature를 고르는 post-hoc probability calibration이다.",
     canonicalHref: "/cs/ai/image-probability-decisions#temperature",
   },
   "image-inference-decision-contract": {
@@ -6514,7 +6514,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Image inference decision contract",
     definition:
-      "Class 순서·calibration·TTA·model weights·threshold 또는 reject 규칙을 적용 순서와 selection 자료까지 포함해 한 판정 버전으로 묶은 정의입니다.",
+      "Class 순서·calibration·TTA·model weights·threshold 또는 reject 규칙을 적용 순서와 selection 자료까지 넣어 판정 버전 하나로 묶은 정의다.",
     canonicalHref: "/cs/ai/image-probability-decisions#aggregation",
   },
   "vit-patch-sequence-contract": {
@@ -6523,7 +6523,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "ViT patch-sequence contract",
     definition:
-      "H×W×C image를 P×P patch N개로 나누어 shared matrix로 D차원 token에 투영하고 position·special token과 함께 encoder sequence를 만드는 입력 규칙입니다.",
+      "H×W×C image를 P×P patch N개로 나눠 shared matrix로 D차원 token에 투영하고, position·special token과 함께 encoder sequence를 만드는 입력 규칙이다.",
     canonicalHref: "/cs/ai/vision-transformer#patch-embedding",
   },
   "patch-convolution-equivalence": {
@@ -6532,7 +6532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Patch projection–Conv2d equivalence",
     definition:
-      "Non-overlapping patch flatten 순서와 kernel flatten 순서를 맞추면 patch별 linear projection이 kernel size와 stride가 P인 Conv2d의 output과 같다는 계산 동치입니다.",
+      "Non-overlapping patch의 flatten 순서와 kernel의 flatten 순서를 맞추면 patch별 linear projection이 kernel size와 stride가 P인 Conv2d의 output과 같다는 계산 동치다.",
     canonicalHref: "/cs/ai/vision-transformer#patch-embedding",
   },
   "absolute-position-grid-resize": {
@@ -6541,7 +6541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Absolute position-grid resize",
     definition:
-      "Spatial grid에 속하지 않는 special-token position을 분리한 뒤 learned patch positions를 old 2D grid에서 new grid로 interpolation하고 다시 결합하는 checkpoint 변환입니다.",
+      "Spatial grid에 속하지 않는 special-token position을 떼어 둔 뒤 learned patch positions를 old 2D grid에서 new grid로 interpolation하고 다시 결합하는 checkpoint 변환이다.",
     canonicalHref: "/cs/ai/vision-transformer#position-resize",
   },
   "distillation-token-interface": {
@@ -6550,7 +6550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Distillation-token supervision interface",
     definition:
-      "Student encoder에 별도 learned token과 head를 두어 ground-truth classification 경로와 teacher-target distillation 경로를 나누고 결합 loss로 학습하는 DeiT 방식입니다.",
+      "Student encoder에 별도의 learned token과 head를 두어 ground-truth classification 경로와 teacher-target distillation 경로를 나누고, 결합 loss로 학습하는 DeiT 방식이다.",
     canonicalHref: "/cs/ai/vision-transformer#architecture",
   },
   "shifted-window-hierarchy": {
@@ -6559,7 +6559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Shifted-window attention hierarchy",
     definition:
-      "M×M local window attention과 다음 block의 shifted partition, stage 사이 patch merging을 결합해 linear-in-image-size score cost와 multi-scale feature를 만드는 구조입니다.",
+      "M×M local window attention, 다음 block의 shifted partition, stage 사이 patch merging을 결합해 linear-in-image-size score cost와 multi-scale feature를 만드는 구조다.",
     canonicalHref: "/cs/ai/vision-transformer#architecture",
   },
   "mae-visible-token-pretraining": {
@@ -6568,7 +6568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "MAE visible-token pretraining",
     definition:
-      "가린 patch를 큰 encoder 입력에서 제외해 visible subset만 encoding하고 작은 decoder가 mask token을 포함한 전체 grid의 pixel을 복원하도록 학습하는 asymmetric masked-image objective입니다.",
+      "가린 patch를 큰 encoder의 입력에서 빼고 visible subset만 encoding하며, 작은 decoder가 mask token까지 넣은 전체 grid의 pixel을 복원하도록 학습하는 asymmetric masked-image objective다.",
     canonicalHref: "/cs/ai/vision-transformer#architecture",
   },
   "vision-architecture-paired-selection": {
@@ -6577,7 +6577,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "후보별 paired selection",
     definition:
-      "같은 split·input·seed·전처리에서 두 후보 metric의 seed별 paired gain과 uncertainty를 계산하고 목표 장비의 latency·memory constraint와 함께 선택하는 절차입니다.",
+      "같은 split·input·seed·전처리에서 두 후보 metric의 seed별 paired gain과 uncertainty를 계산하고, 목표 장비의 latency·memory constraint와 함께 고르는 절차다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#measure-first",
   },
   "vision-checkpoint-parity-test": {
@@ -6586,7 +6586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Vision checkpoint logit-parity test",
     definition:
-      "동일 checkpoint preprocessing·eval state·input에서 reference와 export implementation의 class-ordered logit vector 최대 오차가 precision별 tolerance 이내인지 검사하는 smoke test입니다.",
+      "같은 checkpoint preprocessing·eval state·input에서 reference와 export 구현의 class 순서대로 놓은 logit vector 최대 오차가 precision별 tolerance 안인지 검사하는 smoke test다.",
     canonicalHref: "/cs/ai/transfer-learning-practice#overview",
   },
   "multiview-episode-contract": {
@@ -6865,7 +6865,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Contrastive pair semantics",
     definition:
-      "두 sample 관계를 task 의미가 같은 positive, 구분해야 하는 negative, 근거가 부족한 unknown으로 나누어 embedding 학습 신호와 제외 조건을 정하는 규칙입니다.",
+      "두 sample의 관계를 task 뜻이 같은 positive, 가려내야 하는 negative, 근거가 모자란 unknown으로 나눠 embedding 학습 신호와 제외 조건을 정하는 규칙이다.",
     canonicalHref: "/cs/ai/contrastive-learning#pair-contract",
   },
   "positive-transformation-invariance": {
@@ -6874,7 +6874,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Positive-transformation invariance",
     definition:
-      "허용한 augmentation transformation 전후의 입력이 target 의미를 유지하므로 representation도 그 변화에 민감하지 않아야 한다는 대조 학습의 가정입니다.",
+      "허용한 augmentation transformation을 거쳐도 target의 뜻이 그대로이므로 representation도 그 변화에 민감하지 않아야 한다는 대조 학습의 가정이다.",
     canonicalHref: "/cs/ai/contrastive-learning#pair-contract",
   },
   "projection-head-boundary": {
@@ -6883,7 +6883,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Projection-head boundary",
     definition:
-      "Encoder가 만드는 downstream representation h와 contrastive objective가 직접 작용하는 projection embedding z의 역할·shape·배포 handoff를 구분하는 경계입니다.",
+      "Encoder가 만드는 downstream representation h와, contrastive objective가 직접 손대는 projection embedding z의 역할·shape·배포 handoff를 가르는 경계다.",
     canonicalHref: "/cs/ai/contrastive-learning#projection",
   },
   "normalized-embedding-cosine": {
@@ -6964,7 +6964,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Domain-adaptation state diagnosis",
     definition:
-      "한 요청의 실패를 현재 사실을 담은 외부 context·반복 언어 pattern을 담은 model weight·원하는 출력 행동을 담은 supervised example·지연과 memory를 결정하는 runtime 제약으로 나누는 진단입니다.",
+      "요청 하나의 실패를, 현재 사실을 담는 외부 context·되풀이되는 언어 pattern을 담는 model weight·원하는 출력 행동을 담는 supervised example·지연과 memory를 정하는 runtime 제약으로 나누는 진단이다.",
     canonicalHref: "/cs/ai/domain-finetuning#diagnose",
   },
   "minimum-domain-intervention-funnel": {
@@ -6973,7 +6973,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Minimum domain-intervention funnel",
     definition:
-      "현재 근거 같은 hard requirement를 먼저 검사하고 target 품질·general regression·비용 예산을 순서대로 적용해 가장 작은 domain-adaptation 후보를 남기는 절차입니다.",
+      "현재 근거 같은 hard requirement를 먼저 검사하고 target 품질, general regression, 비용 예산을 차례로 걸어 가장 작은 domain-adaptation 후보를 남기는 절차다.",
     canonicalHref: "/cs/ai/domain-finetuning#candidates",
   },
   "domain-corpus-mixture-objective": {
@@ -7045,7 +7045,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Retrieval–weight–behavior boundary",
     definition:
-      "최신성·출처·즉시 교체가 필요한 사실은 외부 context에, 반복되는 언어 pattern은 model weight에, 원하는 출력 행동은 supervised example에 두는 상태 위치 경계입니다.",
+      "최신성·출처·즉시 교체가 필요한 사실은 외부 context에, 되풀이되는 언어 pattern은 model weight에, 원하는 출력 행동은 supervised example에 둔다는 상태 위치의 경계다.",
     canonicalHref: "/cs/ai/domain-finetuning#state-boundary",
   },
   "domain-evidence-missing-state": {
@@ -7054,7 +7054,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Domain evidence-missing state",
     definition:
-      "현재 근거를 요구하는 요청에서 검색 결과가 없거나 요구한 revision과 다르면 답을 생성하지 않고 evidence_status=missing을 남기는 관측 가능한 실패 상태입니다.",
+      "현재 근거를 요구하는 요청에서 검색 결과가 없거나 요구한 revision과 다르면, 답을 만들지 않고 evidence_status=missing을 남기는 눈에 보이는 실패 상태다.",
     canonicalHref: "/cs/ai/domain-finetuning#failure",
   },
   "domain-corpus-preparation-manifest": {
@@ -7099,7 +7099,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Masked sentence-pooling contract",
     definition:
-      "Token별 contextual hidden state에서 padding과 special-token 포함 규칙을 mask로 고정하고, valid-token reducer와 normalization을 거쳐 문장·문서 vector 하나를 만드는 계약입니다.",
+      "Token별 contextual hidden state에서 padding과 special-token 포함 규칙을 mask로 고정하고, valid-token reducer와 normalization을 거쳐 문장·문서 vector 하나를 만드는 계약이다.",
     canonicalHref: "/cs/ai/sentence-embeddings#pooling",
   },
   "sentence-relation-objective-boundary": {
@@ -7108,7 +7108,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Sentence relation-objective boundary",
     definition:
-      "Pooling으로 고정 길이 vector를 얻는 것과 query–document·paraphrase·entailment 관계가 similarity 순서에 반영되도록 학습하는 것을 구분하는 경계입니다.",
+      "Pooling으로 고정 길이 vector를 얻는 일과, query–document·paraphrase·entailment 관계가 similarity 순서에 드러나도록 학습하는 일을 가르는 경계다.",
     canonicalHref: "/cs/ai/sentence-embeddings#relation",
   },
   "offline-document-embedding-reuse": {
@@ -7117,7 +7117,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Offline document-embedding reuse",
     definition:
-      "Query와 독립적인 document encoder output을 corpus revision마다 미리 계산해 index에 저장하고 새 query마다 재사용하여 online pair-forward를 줄이는 retrieval 계산 구조입니다.",
+      "corpus revision마다 query와 무관한 document encoder output을 미리 계산해 index에 저장하고, 새 query마다 다시 써서 online pair forward를 줄이는 retrieval 계산 구조다.",
     canonicalHref: "/cs/ai/bi-encoder-retrieval#offline-index",
   },
   "retrieval-candidate-recall-ceiling": {
@@ -7126,7 +7126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Candidate-recall ceiling",
     definition:
-      "두 번째 단계가 첫 단계의 candidate set만 재정렬한다면 candidate 밖의 relevant document를 새로 가져올 수 없으므로 최종 relevant coverage가 첫 단계 coverage를 넘지 못한다는 상한입니다.",
+      "두 번째 단계가 첫 단계의 candidate set만 다시 정렬한다면 candidate 밖의 relevant document를 새로 가져올 수 없으므로, 최종 relevant coverage는 첫 단계의 coverage를 넘지 못한다는 상한이다.",
     canonicalHref: "/cs/ai/bi-encoder-retrieval#candidate",
   },
   "embedding-role-instruction-contract": {
@@ -7162,7 +7162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Multi-positive retrieval metrics",
     definition:
-      "Query별 relevant set 전체를 보존하고 top-k coverage는 Recall@k로, graded relevance의 순위 품질은 NDCG@k로 분리해 측정하는 평가 계약입니다.",
+      "query별 relevant set 전체를 보존하고, top-k coverage는 Recall@k로, graded relevance의 순위 품질은 NDCG@k로 나눠 재는 평가 계약이다.",
     canonicalHref: "/cs/ai/embedding-evaluation#metrics",
   },
   "embedding-quality-cost-frontier": {
@@ -7171,7 +7171,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Embedding quality–cost frontier",
     definition:
-      "동일 corpus·index·hardware 조건에서 domain 품질, p95 latency, runtime resource와 index storage를 비교하고 다른 후보에 지배되지 않는 embedding 후보를 남기는 선택 절차입니다.",
+      "같은 corpus·index·hardware 조건에서 domain 품질, p95 latency, runtime resource, index storage를 견줘, 다른 후보에 지배되지 않는 embedding 후보를 남기는 선택 절차다.",
     canonicalHref: "/cs/ai/embedding-evaluation#release",
   },
   "sentence-embedding-artifact": {
@@ -7180,7 +7180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Sentence embedding artifact",
     definition:
-      "Token states를 checkpoint가 정한 mask·pooling·normalization으로 줄여 같은 relation space에서 저장·비교할 수 있게 만든 고정 길이 vector입니다.",
+      "Token state를 checkpoint가 정한 mask·pooling·normalization으로 줄여, 같은 relation space에서 저장·비교할 수 있게 만든 고정 길이 vector다.",
     canonicalHref: "/cs/ai/sentence-embeddings#overview",
   },
   "embedding-similarity-score-boundary": {
@@ -7189,7 +7189,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Embedding similarity-score boundary",
     definition:
-      "Cosine·dot-product 값은 학습한 relation space의 가까움을 나타낼 뿐 document의 사실성·안전성·권위·최신성을 증명하지 않는 해석 경계입니다.",
+      "Cosine·dot-product 값은 학습한 relation space에서의 가까움만 나타낼 뿐, document의 사실성·안전성·권위·최신성을 증명하지 않는다는 해석 경계다.",
     canonicalHref: "/cs/ai/sentence-embeddings#similarity",
   },
   "retrieve-rerank-composition": {
@@ -7198,7 +7198,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Retrieve-then-rerank composition",
     definition:
-      "첫 단계가 높은 recall의 작은 candidate set을 만들고 두 번째 pair model이 그 집합 안에서 precision-oriented 순서를 다시 정하는 검색 composition입니다.",
+      "첫 단계가 recall이 높은 작은 candidate set을 만들고, 두 번째 pair model이 그 집합 안에서 precision을 노려 순서를 다시 정하는 검색 구성이다.",
     canonicalHref: "/cs/ai/bi-encoder-retrieval#reranking",
   },
   "embedding-index-generation-receipt": {
@@ -7216,7 +7216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Embedding evaluation-label snapshot",
     definition:
-      "Corpus revision과 query별 multi-positive IDs·relevance grades·annotator rule·unresolved cases를 함께 고정한 retrieval 평가 artifact입니다.",
+      "Corpus revision과 query별 multi-positive ID·relevance grade·annotator rule·미해결 case를 함께 고정한 retrieval 평가 artifact다.",
     canonicalHref: "/cs/ai/embedding-evaluation#labels",
   },
   "affine-uniform-quantizer": {
@@ -7225,7 +7225,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Affine uniform quantizer",
     definition:
-      "실수 값을 양의 scale로 나누고 zero-point를 더한 뒤 round·clip해 유한 integer code로 바꾸며, scale과 zero-point로 근사 실수를 복원하는 quantization 규약입니다.",
+      "실수 값을 양의 scale로 나누고 zero-point를 더한 뒤 round·clip해 유한 integer code로 바꾸고, scale과 zero-point로 근사 실수를 복원하는 quantization 규약이다.",
     canonicalHref: "/cs/ai/quantization#affine-map",
   },
   "quantization-rounding-clipping-error": {
@@ -7234,7 +7234,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Quantization rounding · clipping error",
     definition:
-      "Uniform representable range 안에서는 nearest grid point까지의 반 칸 rounding error가, range 밖에서는 endpoint와 원래 값의 거리인 clipping error가 생기는 오차 분해입니다.",
+      "uniform representable range 안에서는 가장 가까운 grid point까지의 반 칸 rounding error가, range 밖에서는 endpoint와 원래 값의 거리인 clipping error가 생기는 오차 분해다.",
     canonicalHref: "/cs/ai/quantization#error-shape",
   },
   "quantization-scale-granularity": {
@@ -7243,7 +7243,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Quantization scale granularity",
     definition:
-      "Scale과 zero-point를 tensor 전체·channel·고정-size group 중 어느 값 집합이 공유할지 정하고 metadata·packing·error를 함께 바꾸는 규약입니다.",
+      "scale과 zero-point를 tensor 전체·channel·고정 크기 group 가운데 어느 값 묶음이 함께 쓸지 정하고, metadata·packing·error를 함께 바꾸는 규약이다.",
     canonicalHref: "/cs/ai/ptq-calibration#scale-granularity",
   },
   "ptq-calibration-coverage": {
@@ -7252,7 +7252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "PTQ calibration coverage",
     definition:
-      "Calibration에서 정한 range를 분리된 traffic slice에 적용해 layer별 saturation과 task regression을 측정하고 representative input 범위를 점검하는 절차입니다.",
+      "calibration에서 정한 range를 따로 둔 traffic slice에 적용해 layer별 saturation과 task regression을 재고, representative input의 범위를 점검하는 절차다.",
     canonicalHref: "/cs/ai/ptq-calibration#coverage",
   },
   "qat-fake-quant-ste": {
@@ -7270,7 +7270,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Quantized layer-output reconstruction",
     definition:
-      "Element-wise weight 거리 대신 calibration activation X에서 float와 quantized layer output XW·XŴ의 Frobenius 차이를 최소화해 input-sensitive error를 보정하는 objective입니다.",
+      "element별 weight 거리가 아니라, calibration activation X에서 float와 quantized layer output XW·XŴ의 Frobenius 차이를 최소화해 input에 민감한 error를 보정하는 objective다.",
     canonicalHref: "/cs/ai/weight-only-quantization#output-reconstruction",
   },
   "quantization-method-format-boundary": {
@@ -7279,7 +7279,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Quantization method · numerical format · container boundary",
     definition:
-      "GPTQ·AWQ 같은 weight 변환 method, INT4·FP8 같은 numerical format, W4A16 같은 tensor/compute 조합과 GGUF 같은 file container를 서로 다른 추상화 층으로 구분하는 경계입니다.",
+      "GPTQ·AWQ 같은 weight 변환 method, INT4·FP8 같은 numerical format, W4A16 같은 tensor/compute 조합, GGUF 같은 file container를 서로 다른 추상화 층으로 나누는 경계다.",
     canonicalHref: "/cs/ai/weight-only-quantization#artifact-boundary",
   },
   "quantized-resident-memory-ledger": {
@@ -7288,7 +7288,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Quantized resident-memory ledger",
     definition:
-      "Peak memory를 packed weights·scale metadata·activations·KV cache·workspace·allocator headroom으로 분리해 weight-only quantization의 실제 capacity 효과를 측정하는 장부입니다.",
+      "Peak memory를 packed weights·scale metadata·activations·KV cache·workspace·allocator headroom으로 나눠, weight-only quantization이 capacity에 실제로 주는 효과를 재는 장부다.",
     canonicalHref: "/cs/ai/quantized-model-deployment#resident-ledger",
   },
   "quantized-kernel-amdahl-bound": {
@@ -7297,7 +7297,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Quantized-kernel Amdahl bound",
     definition:
-      "전체 latency 중 low-bit kernel로 대체되는 비율 p만 Sq배 빨라진다면 나머지 시간 때문에 end-to-end speedup이 1/((1−p)+p/Sq)를 넘지 못한다는 상한입니다.",
+      "전체 latency 가운데 low-bit kernel로 대체되는 비율 p만 Sq배 빨라지므로, 남은 시간 때문에 end-to-end speedup은 1/((1−p)+p/Sq)를 넘지 못한다는 상한이다.",
     canonicalHref: "/cs/ai/quantized-model-deployment#runtime-release",
   },
   "pruning-mask-sparsity": {
@@ -7306,7 +7306,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Pruning mask · density · sparsity",
     definition:
-      "Weight와 같은 shape의 binary mask를 곱해 연결을 남기거나 제거하고, 전체 대상 중 mask가 0인 비율을 sparsity로 계산하는 기본 계약입니다.",
+      "Weight와 shape가 같은 binary mask를 곱해 연결을 남기거나 지우고, 전체 대상 가운데 mask가 0인 비율을 sparsity로 계산하는 기본 계약이다.",
     canonicalHref: "/cs/ai/pruning#mask-shape",
   },
   "pruning-removal-unit-runtime-contract": {
@@ -7315,7 +7315,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Pruning removal-unit · runtime contract",
     definition:
-      "Individual weight·local N:M group·channel 같은 제거 단위를 실제 sparse payload·supported tactic·축소된 dense shape 중 어느 consumer로 넘길지 고정하는 handoff 계약입니다.",
+      "Individual weight, local N:M group, channel 같은 제거 단위를 실제 sparse payload·supported tactic·줄어든 dense shape 가운데 어느 consumer에게 넘길지 정해 두는 handoff 계약이다.",
     canonicalHref: "/cs/ai/pruning#removal-unit",
   },
   "sparse-storage-break-even": {
@@ -7405,7 +7405,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Distillation signal interface",
     definition:
-      "Teacher와 student가 공유할 수 있는 class/vocabulary·aligned feature·text sequence·task output에 따라 logit, feature, sequence, self-distillation objective를 선택하는 경계입니다.",
+      "Teacher와 student가 함께 쓸 수 있는 것이 class/vocabulary인지, 정렬한 feature인지, text sequence인지, task output인지에 따라 logit, feature, sequence, self-distillation objective를 고르는 경계다.",
     canonicalHref: "/cs/ai/knowledge-distillation#overview",
   },
   "temperature-soft-target": {
@@ -7414,7 +7414,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Temperature-softened target",
     definition:
-      "Teacher logit을 양수 temperature로 나눈 뒤 softmax해 class 순서는 유지하면서 확률비를 완만하게 만들고 non-target 관계를 드러내는 distillation target입니다.",
+      "Teacher logit을 양수 temperature로 나눠 softmax를 걸면 class 순서는 그대로인 채 확률비가 완만해지고 non-target 관계가 드러나는데, 이렇게 만든 distillation target이다.",
     canonicalHref: "/cs/ai/knowledge-distillation#soft-target",
   },
   "hard-soft-distillation-objective": {
@@ -7423,7 +7423,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Hard-label · soft-target distillation objective",
     definition:
-      "Ground-truth cross-entropy와 teacher-to-student softened KL을 alpha로 혼합해 실제 label anchor와 teacher class relation을 함께 학습하는 objective입니다.",
+      "Ground-truth cross-entropy와 teacher에서 student로 향하는 softened KL을 alpha로 섞어, 실제 label anchor와 teacher의 class 관계를 함께 배우는 objective다.",
     canonicalHref: "/cs/ai/knowledge-distillation#hard-soft-loss",
   },
   "distillation-temperature-gradient-scale": {
@@ -7432,7 +7432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Distillation temperature gradient scale",
     definition:
-      "큰 temperature에서 softened probability residual과 logit derivative가 각각 대략 1/T로 줄어 soft-target gradient가 약 1/T² 규모가 되므로 고전 recipe가 T²를 곱해 보정하는 관계입니다.",
+      "큰 temperature에서는 softened probability residual과 logit derivative가 각각 대략 1/T로 줄어 soft-target gradient가 약 1/T² 규모가 되므로, 고전 recipe가 T²를 곱해 보정하는 관계다.",
     canonicalHref: "/cs/ai/knowledge-distillation#hard-soft-loss",
   },
   "distillation-kl-direction": {
@@ -7441,7 +7441,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Distillation KL direction",
     definition:
-      "Teacher expectation의 forward KL DKL(q_teacher||p_student)와 student expectation의 reverse KL은 인수 순서·누락/mode penalty·gradient가 달라 같은 loss로 바꿔 쓸 수 없다는 경계입니다.",
+      "Teacher 기댓값의 forward KL DKL(q_teacher||p_student)과 student 기댓값의 reverse KL은 인수 순서, 누락·mode penalty, gradient가 달라 같은 loss처럼 바꿔 쓸 수 없다는 경계다.",
     canonicalHref: "/cs/ai/knowledge-distillation#hard-soft-loss",
   },
   "feature-distillation-alignment": {
@@ -7450,7 +7450,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Feature-distillation alignment",
     definition:
-      "서로 다른 teacher/student의 layer·token/spatial position을 대응시키고 trainable projection으로 hidden shape를 맞춘 뒤 masked feature discrepancy를 줄이는 방법입니다.",
+      "서로 다른 teacher와 student의 layer·token/spatial position을 짝짓고 trainable projection으로 hidden shape를 맞춘 뒤, mask를 씌운 feature 차이를 줄이는 방법이다.",
     canonicalHref: "/cs/ai/knowledge-distillation#feature-alignment",
   },
   "cross-tokenizer-sequence-distillation": {
@@ -7549,7 +7549,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Compression lever · bottleneck map",
     definition:
-      "측정된 weight bandwidth·KV capacity·dense/sparse compute·startup·training/adaptation 병목을 quantization·pruning·distillation·LoRA가 실제로 바꾸는 artifact 항과 연결하는 선택 지도입니다.",
+      "잰 weight bandwidth·KV capacity·dense/sparse compute·startup·training/adaptation 병목을, quantization·pruning·distillation·LoRA가 실제로 바꾸는 artifact 항에 잇는 선택 지도다.",
     canonicalHref: "/cs/ai/compression-pipeline#overview",
   },
   "compression-hard-feasibility": {
@@ -7558,7 +7558,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Compression hard feasibility",
     definition:
-      "Quality·safety·memory·p95·compatibility별 필수 guardrail을 모두 통과한 artifact만 후보로 남겨 한 축의 큰 이득이 다른 필수 실패를 상쇄하지 못하게 하는 판정입니다.",
+      "Quality·safety·memory·p95·compatibility의 필수 guardrail을 모두 통과한 artifact만 후보로 남겨, 한 축의 큰 이득이 다른 필수 실패를 덮지 못하게 하는 판정이다.",
     canonicalHref: "/cs/ai/compression-pipeline#overview",
   },
   "resident-memory-concurrency-bound": {
@@ -7567,7 +7567,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Resident-memory concurrency bound",
     definition:
-      "Usable device memory에서 weights·workspace·headroom의 고정 resident를 뺀 뒤 input/output length별 요청 state로 나눠 OOM 관점의 최대 동시 resident 요청 수를 구하는 상한입니다.",
+      "Usable device memory에서 weights·workspace·headroom의 고정 resident를 뺀 뒤 입출력 length별 요청 state로 나눠, OOM 관점에서 동시에 올려 둘 수 있는 최대 요청 수를 구하는 상한이다.",
     canonicalHref: "/cs/ai/compression-pipeline#budget",
   },
   "compression-stage-order-effect": {
@@ -7576,7 +7576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Compression-stage order effect",
     definition:
-      "동일 baseline·budget에서 A→B와 B→A 최종 artifact의 paired metric 차이를 측정해 structure·activation·calibration을 바꾸는 stage가 교환 가능한지 판단하는 기준입니다.",
+      "같은 baseline과 budget에서 A→B와 B→A 최종 artifact의 paired metric 차이를 재, structure·activation·calibration을 바꾸는 stage를 서로 바꿔도 되는지 판단하는 기준이다.",
     canonicalHref: "/cs/ai/compression-pipeline#order",
   },
   "compression-stage-interaction": {
@@ -7585,7 +7585,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Compression-stage interaction",
     definition:
-      "Baseline·A·B·A+B의 같은 방향 metric으로 결합 gain에서 두 단일 gain을 빼 stage 결합이 additive인지 synergy인지 interference인지 분리하는 paired contrast입니다.",
+      "Baseline·A·B·A+B를 같은 방향의 metric으로 재고 결합 gain에서 두 단일 gain을 빼, stage 결합이 additive인지 synergy인지 interference인지 가르는 paired contrast다.",
     canonicalHref: "/cs/ai/compression-pipeline#benchmark",
   },
   "quality-gated-compression-pareto": {
@@ -7594,7 +7594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Quality-gated compression Pareto frontier",
     definition:
-      "필수 quality·safety·compatibility를 통과한 artifact 중 memory·p95·throughput·energy·운영 복잡도에서 다른 후보에 지배되지 않는 후보만 남기는 선택 기준입니다.",
+      "필수 quality·safety·compatibility를 통과한 artifact 가운데 memory·p95·throughput·energy·운영 복잡도에서 다른 후보에게 지배당하지 않는 것만 남기는 선택 기준이다.",
     canonicalHref: "/cs/ai/compression-pipeline#benchmark",
   },
   "rag-stage-success-trace": {
@@ -7603,7 +7603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RAG stage-success trace",
     definition:
-      "질문의 최신 허가 source 존재, relevant candidate 회수, answer-support span의 context 보존, 최종 claim의 source support를 순서대로 기록해 첫 실패 stage를 찾는 진단 계약입니다.",
+      "질문에 맞는 최신 허가 source가 있는지, relevant candidate를 건졌는지, answer-support span이 context에 남았는지, 최종 claim이 source로 지지되는지를 차례로 기록해 처음 실패한 stage를 찾는 진단 계약이다.",
     canonicalHref: "/cs/ai/rag-pipeline#overview",
   },
   "rag-chunk-span-coverage": {
@@ -7612,7 +7612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "RAG answer-span coverage",
     definition:
-      "질문별 정답 근거의 원문 위치 집합 중 검색·parent 복원·dedup·context budgeting 뒤 실제 prompt에 남은 위치의 비율입니다.",
+      "질문별 정답 근거의 원문 위치 집합 가운데, 검색·parent 복원·dedup·context budgeting을 거친 뒤 실제 prompt에 남은 위치의 비율이다.",
     canonicalHref: "/cs/ai/rag-pipeline#chunking",
   },
   "rag-index-version-contract": {
@@ -7621,7 +7621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RAG index-version contract",
     definition:
-      "Encoder·tokenizer·input serialization·pooling·dimension·normalization·distance·corpus/chunk snapshot·ANN configuration을 하나의 version tuple로 묶어 query service와 document index의 좌표계를 일치시키는 계약입니다.",
+      "Encoder·tokenizer·input serialization·pooling·dimension·normalization·거리·corpus와 chunk snapshot·ANN configuration을 version tuple 하나로 묶어, query service와 document index의 좌표계를 맞추는 계약이다.",
     canonicalHref: "/cs/ai/rag-pipeline#embedding",
   },
   "reciprocal-rank-fusion": {
@@ -7630,7 +7630,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reciprocal Rank Fusion · RRF",
     definition:
-      "서로 score scale이 다른 여러 retrieval result에서 문서별 1/(k+rank)를 합해, 여러 목록에서 꾸준히 높은 후보를 score calibration 없이 결합하는 rank-fusion 방법입니다.",
+      "score scale이 서로 다른 여러 retrieval result에서 문서마다 1/(k+rank)를 더해, 여러 목록에서 꾸준히 높은 후보를 score calibration 없이 합치는 rank-fusion 방법이다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "rag-pre-retrieval-access-control": {
@@ -7639,7 +7639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Pre-retrieval access control",
     definition:
-      "Tenant·ACL·valid-time 조건을 candidate 생성 전에 적용해 금지 문서가 ranking·reranking·prompt assembly에 들어오지 못하게 하는 RAG 권한 경계입니다.",
+      "tenant·ACL·valid-time 조건을 candidate를 만들기 전에 적용해, 금지 문서가 ranking·reranking·prompt assembly에 들어오지 못하게 하는 RAG의 권한 경계다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "rag-context-token-budget": {
@@ -7648,7 +7648,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RAG context-token budget",
     definition:
-      "Model 최대 input/output 길이에서 system·history·query·예약 output 길이를 먼저 빼고, 실제 serialization된 evidence chunk가 사용할 수 있는 token 상한을 계산하는 장부입니다.",
+      "model의 최대 input·output 길이에서 system·history·query·예약 output 길이를 먼저 빼고, 실제로 serialize한 evidence chunk가 쓸 수 있는 token 상한을 계산하는 장부다.",
     canonicalHref: "/cs/ai/rag-pipeline#generation",
   },
   "rag-retrieved-data-boundary": {
@@ -7657,7 +7657,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Retrieved-data instruction boundary",
     definition:
-      "검색된 문서 안의 문자열은 인용·요약할 untrusted data로 취급하고 system·application instruction처럼 실행하지 않도록 serialization·tool authority를 분리하는 경계입니다.",
+      "검색해 온 문서 안의 문자열은 인용하고 요약할 믿을 수 없는 data로 다루고, system·application instruction처럼 실행하지 않도록 serialization과 tool 권한을 나누는 경계다.",
     canonicalHref: "/cs/ai/rag-pipeline#generation",
   },
   "rag-citation-support-metrics": {
@@ -7666,7 +7666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Citation support precision · recall",
     definition:
-      "답변이 연결한 citation 중 실제 claim을 지지하는 비율과, 외부 근거가 필요한 atomic claim 중 올바른 citation을 가진 비율을 분리하는 인용 평가 계약입니다.",
+      "답이 단 citation 가운데 실제 claim을 지지하는 비율과, 외부 근거가 필요한 atomic claim 가운데 올바른 citation을 가진 비율을 따로 재는 인용 평가 계약이다.",
     canonicalHref: "/cs/ai/rag-pipeline#evaluation",
   },
   "rag-layered-evaluation": {
@@ -7675,7 +7675,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Layered RAG evaluation",
     definition:
-      "같은 query trace에서 retrieval coverage/ranking, context retention, answer correctness/faithfulness, citation support, latency/ACL/security를 stage별 metric과 owner로 분리하는 평가 방법입니다.",
+      "같은 query trace에서 retrieval coverage·ranking, context 보존, answer 정확성·faithfulness, citation support, latency·ACL·security를 stage별 metric과 owner로 나누는 평가 방법이다.",
     canonicalHref: "/cs/ai/rag-pipeline#evaluation",
   },
   "lora-trainable-scope-contract": {
@@ -7684,7 +7684,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LoRA trainable-scope contract",
     definition:
-      "Pretrained base를 frozen으로 두고 target module의 A/B adapter와 명시한 modules_to_save만 gradient·optimizer·checkpoint 대상으로 삼아 실제 trainable set을 검증하는 계약입니다.",
+      "Pretrained base를 frozen으로 두고 target module의 A/B adapter와 명시한 modules_to_save만 gradient·optimizer·checkpoint 대상으로 삼아, 실제 trainable set을 검증하는 계약이다.",
     canonicalHref: "/cs/ai/lora-finetuning#overview",
   },
   "lora-low-rank-update": {
@@ -7693,7 +7693,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LoRA low-rank update",
     definition:
-      "Shape dout×din인 frozen weight의 변화량을 B(dout×r)A(r×din)로 표현해 추가 parameter를 r(din+dout)로 줄이고 update rank를 최대 r로 제한하는 adaptation 방법입니다.",
+      "Shape가 dout×din인 frozen weight의 변화량을 B(dout×r)A(r×din)로 표현해 추가 parameter를 r(din+dout)로 줄이고 update rank를 최대 r로 묶는 adaptation 방법이다.",
     canonicalHref: "/cs/ai/lora-finetuning#lora",
   },
   "lora-target-capacity-budget": {
@@ -7702,7 +7702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LoRA target-capacity budget",
     definition:
-      "Attention·MLP 등 실제 target module별 input/output shape와 rank를 합산해 trainable parameter·update 자유도·step cost를 배분하고 validation gain과 비교하는 계약입니다.",
+      "Attention·MLP 등 실제 target module별 input/output shape와 rank를 합산해 trainable parameter·update 자유도·step cost를 배분하고 validation gain과 견주는 계약이다.",
     canonicalHref: "/cs/ai/lora-finetuning#lora",
   },
   "qlora-precision-path": {
@@ -7711,7 +7711,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "QLoRA storage–compute–training precision path",
     definition:
-      "Frozen base의 low-bit code/metadata, matmul을 위한 dequantized compute dtype, trainable adapter·gradient·optimizer dtype을 구분해 gradient와 artifact 경로를 추적하는 계약입니다.",
+      "Frozen base의 low-bit code/metadata, matmul에 쓰는 dequantized compute dtype, trainable adapter·gradient·optimizer dtype을 구분해 gradient와 artifact 경로를 추적하는 계약이다.",
     canonicalHref: "/cs/ai/lora-finetuning#qlora",
   },
   "qlora-training-memory-ledger": {
@@ -7720,7 +7720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "QLoRA training-memory ledger",
     definition:
-      "Base low-bit payload·quantization metadata·adapter weight/gradient/optimizer·saved activation·kernel workspace·allocator reserve를 byte 단위로 분리해 peak memory를 설명하는 장부입니다.",
+      "Base low-bit payload·quantization metadata·adapter의 weight/gradient/optimizer·saved activation·kernel workspace·allocator reserve를 byte 단위로 나눠 peak memory를 설명하는 장부다.",
     canonicalHref: "/cs/ai/lora-finetuning#qlora",
   },
   "lora-token-loss-contract": {
@@ -7729,7 +7729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "LoRA token-serialization · loss contract",
     definition:
-      "Base tokenizer의 chat template으로 role·special token·turn을 직렬화하고 assistant target·prompt·padding 위치의 loss mask와 truncation/packing 경계를 고정하는 SFT data 계약입니다.",
+      "Base tokenizer의 chat template으로 role·special token·turn을 직렬화하고, assistant target·prompt·padding 위치의 loss mask와 truncation/packing 경계를 고정하는 SFT data 계약이다.",
     canonicalHref: "/cs/ai/lora-training-and-release#data",
   },
   "lora-merge-equivalence": {
@@ -7738,7 +7738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "LoRA merge equivalence",
     definition:
-      "같은 dtype·operator와 deterministic inference에서 Wx+sBAx=(W+sBA)x의 분배법칙으로 unmerged adapter branch를 merged weight 한 개로 바꿀 수 있다는 동치입니다.",
+      "같은 dtype·operator와 deterministic inference에서는 Wx+sBAx=(W+sBA)x라는 분배법칙에 따라 unmerged adapter branch를 merged weight 한 개로 바꿀 수 있다는 동치다.",
     canonicalHref: "/cs/ai/lora-training-and-release#practice",
   },
   "lora-requantization-boundary": {
@@ -7747,7 +7747,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LoRA merge–requantization boundary",
     definition:
-      "Quantization은 rounding·clipping이 있어 덧셈을 일반적으로 보존하지 않으므로 quantized base에 adapter를 merge하고 다시 quantize한 결과를 새 code·scale·오차를 가진 별도 artifact로 승인하는 경계입니다.",
+      "Quantization은 rounding과 clipping이 있어 보통 덧셈을 보존하지 않으므로, quantized base에 adapter를 merge해 다시 quantize한 결과를 code·scale·오차가 새로 생긴 별도 artifact로 승인하는 경계다.",
     canonicalHref: "/cs/ai/lora-training-and-release#practice",
   },
   "training-checkpoint-resume-state": {
@@ -7756,7 +7756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Training checkpoint · resume state",
     definition:
-      "Adapter나 model weight뿐 아니라 optimizer·scheduler·random state·data cursor와 update 좌표를 함께 저장해 중단 지점 다음 batch부터 같은 학습 상태로 이어 가는 복구 계약입니다.",
+      "Adapter나 model weight만이 아니라 optimizer·scheduler·random state·data cursor와 update 좌표를 함께 저장해, 중단 지점의 다음 batch부터 같은 학습 상태로 이어 가는 복구 계약이다.",
     canonicalHref: "/cs/ai/lora-training-and-release#checkpoint-resume",
   },
   "multiagent-baseline-gain": {
@@ -7827,7 +7827,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Competition evaluation contract",
     definition:
-      "한 prediction row·cutoff·target·metric 계산 단위와 방향, local validation·public leaderboard·private/final evaluation의 서로 다른 역할을 실험 전에 고정하는 계약입니다.",
+      "prediction row·cutoff·target·metric의 계산 단위와 방향, local validation·public leaderboard·private/final evaluation의 서로 다른 역할을 실험 전에 고정하는 계약이다.",
     canonicalHref: "/cs/ai/competition-workflow#target",
   },
   "model-selection-maximum-optimism": {
@@ -7853,7 +7853,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Out-of-fold row coverage",
     definition:
-      "표준 partition형 K-fold에서 각 train row가 자신을 학습에 사용하지 않은 fold model의 validation prediction을 정확히 한 번 받았는지 세는 무결성 검사입니다.",
+      "표준 partition형 K-fold에서 train row마다 자신을 학습에 쓰지 않은 fold model의 validation prediction을 정확히 한 번 받았는지 세는 무결성 검사다.",
     canonicalHref: "/cs/ai/competition-baseline#coverage",
   },
   "competition-baseline-artifact": {
@@ -7861,7 +7861,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Competition baseline artifact",
     definition:
-      "Data snapshot·split manifest·resolved run·OOF/test prediction·metric report·submission checksum을 한 revision에서 재생성할 수 있게 연결한 첫 end-to-end 기준점입니다.",
+      "Data snapshot·split manifest·resolved run·OOF/test prediction·metric report·submission checksum을 revision 하나에서 다시 만들 수 있게 이은 첫 end-to-end 기준점이다.",
     canonicalHref: "/cs/ai/competition-baseline#artifact",
   },
   "one-hypothesis-experiment-contract": {
@@ -7903,7 +7903,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Deployment-matched validation risk",
     definition:
-      "학습 절차가 실제 train distribution의 data로 model을 만들고 배포에서 새로 만날 row·entity·time/site 단위에 내는 loss의 기대값을 validation 목표로 명시한 estimand입니다.",
+      "학습 절차가 실제 train distribution의 data로 model을 만들고, 배포에서 새로 만날 row·entity·time/site 단위에 내는 loss의 기대값을 validation 목표로 명시한 estimand다.",
     canonicalHref: "/cs/ai/cross-validation#risk",
   },
   "pooled-oof-risk-estimate": {
@@ -7912,7 +7912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Pooled out-of-fold risk estimate",
     definition:
-      "각 행이 자신을 학습하지 않은 fold model에게서 받은 loss를 sample weight와 실제 validation 행 수로 합쳐 전체 held-out prediction risk를 계산하는 추정량입니다.",
+      "각 행이 자신을 학습하지 않은 fold model에게서 받은 loss를 sample weight와 실제 validation 행 수로 합쳐 전체 held-out prediction risk를 계산하는 추정량이다.",
     canonicalHref: "/cs/ai/oof-risk-estimation#pooling",
   },
   "cv-procedure-estimand": {
@@ -7921,7 +7921,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Cross-validation procedure estimand",
     definition:
-      "보통의 CV estimate는 관측 data 전체로 fit한 특정 model의 conditional error보다 같은 모집단에서 새로 뽑은 training sets에 학습 절차를 적용한 model들의 평균 prediction error에 더 가깝다는 해석입니다.",
+      "보통의 CV estimate는 관측 data 전체로 fit한 특정 model의 conditional error보다, 같은 모집단에서 새로 뽑은 training sets에 학습 절차를 적용한 model들의 평균 prediction error에 더 가깝다는 해석이다.",
     canonicalHref: "/cs/ai/oof-risk-estimation#estimand",
   },
   "group-disjoint-split": {
@@ -7971,7 +7971,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Hyperparameter search–selection–evaluation contract",
     definition:
-      "동일 split·metric·training resource·seed policy에서 configuration을 비교해 validation으로 하나를 선택하고, 선택에 사용하지 않은 outer data에서 그 절차를 다시 평가하는 계약입니다.",
+      "동일 split·metric·training resource·seed policy에서 configuration을 비교해 validation으로 하나를 고르고, 선택에 쓰지 않은 outer data에서 그 절차를 다시 평가하는 계약이다.",
     canonicalHref: "/cs/ai/hyperparameter-tuning#selection-contract",
   },
   "random-search-hit-probability": {
@@ -7980,7 +7980,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Random-search hit probability",
     definition:
-      "Sampling distribution에서 promising region의 확률 질량이 p일 때 N번의 독립 trial이 그 영역을 적어도 한 번 만날 확률 1−(1−p)^N입니다.",
+      "Sampling distribution에서 promising region의 확률 질량이 p일 때 N번의 독립 trial이 그 영역을 적어도 한 번 만날 확률 1−(1−p)^N이다.",
     canonicalHref: "/cs/ai/hyperparameter-tuning#trial-budget",
   },
   "adaptive-trial-proposal-history": {
@@ -8007,7 +8007,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Log-uniform parameter sampling",
     definition:
-      "양의 parameter를 log 좌표에서 균등하게 뽑아 orders of magnitude마다 같은 확률을 주는 sampling distribution입니다.",
+      "양의 parameter를 log 좌표에서 균등하게 뽑아 orders of magnitude마다 같은 확률을 주는 sampling distribution이다.",
     canonicalHref: "/cs/ai/search-space-design#scale",
   },
   "typed-conditional-search-space": {
@@ -8015,7 +8015,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Typed conditional search space",
     definition:
-      "각 hyperparameter의 continuous·integer·categorical type, sampling scale, bounds와 parent choice에 따른 child parameter 존재 조건을 명시한 configuration 공간입니다.",
+      "각 hyperparameter의 continuous·integer·categorical type, sampling scale, bounds와 parent choice에 따른 child parameter 존재 조건을 명시한 configuration 공간이다.",
     canonicalHref: "/cs/ai/search-space-design#conditional-space",
   },
   "feasible-search-space-constraint": {
@@ -8023,7 +8023,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Feasible search-space constraint",
     definition:
-      "분기 의미와 자원·호환성 조건을 통과한 후보를 제안 단계에서 남기는 경계입니다. 추정 메모리의 통과가 실제 peak를 보장하지는 않으며 런타임 제한·실패 기록·추정 오차를 별도로 다룹니다.",
+      "분기 의미와 자원·호환성 조건을 통과한 후보를 제안 단계에서 남기는 경계다. 추정 메모리 통과가 실제 peak를 보장하지는 않으며, 런타임 제한·실패 기록·추정 오차를 따로 다룬다.",
     canonicalHref: "/cs/ai/search-space-design#conditional-space",
   },
   "comparable-fidelity-resource": {
@@ -8075,7 +8075,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Out-of-fold error covariance",
     definition:
-      "같은 OOF 행에서 두 base model의 residual 또는 error signal이 함께 움직이는 정도를 측정해 개별 성능과 상보성을 분리하는 통계입니다.",
+      "같은 OOF 행에서 두 base model의 residual 또는 error signal이 함께 움직이는 정도를 재서 개별 성능과 상보성을 나눠 보는 통계다.",
     canonicalHref: "/cs/ai/ensemble-methods#overview",
   },
   "simplex-prediction-averaging": {
@@ -8084,7 +8084,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Simplex prediction averaging",
     definition:
-      "합이 1이고 0 이상인 weights로 같은 의미와 scale의 base predictions를 convex combination하는 결합 방법입니다.",
+      "합이 1이고 0 이상인 weights로 같은 의미와 scale의 base predictions를 convex combination하는 결합 방법이다.",
     canonicalHref: "/cs/ai/ensemble-methods#averaging",
   },
   "percentile-rank-averaging": {
@@ -8093,7 +8093,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Percentile-rank averaging",
     definition:
-      "Model별 prediction을 OOF empirical percentile로 바꿔 scale 차이를 제거한 뒤 ordering만 결합하는 방법입니다.",
+      "Model별 prediction을 OOF empirical percentile로 바꿔 scale 차이를 없앤 뒤 ordering만 결합하는 방법이다.",
     canonicalHref: "/cs/ai/ensemble-methods#averaging",
   },
   "cross-fitted-stacking-matrix": {
@@ -8102,7 +8102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Cross-fitted stacking matrix",
     definition:
-      "각 training row를 제외한 fold data로 학습한 base models의 prediction만 row별 meta-features로 모은 OOF matrix입니다.",
+      "각 training row를 뺀 fold data로 학습한 base models의 prediction만 row별 meta-features로 모은 OOF matrix다.",
     canonicalHref: "/cs/ai/ensemble-methods#stacking",
   },
   "super-learner-oracle-comparison": {
@@ -8111,7 +8111,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Super Learner oracle comparison",
     definition:
-      "명시된 boundedness·library growth·cross-validation 조건에서 CV가 선택한 결합의 risk가 선언한 candidate family 안의 oracle risk에 asymptotically 가까워지는 결과입니다.",
+      "명시한 boundedness·library growth·cross-validation 조건에서 CV가 고른 결합의 risk가 선언한 candidate family 안의 oracle risk에 asymptotically 가까워지는 결과다.",
     canonicalHref: "/cs/ai/ensemble-methods#stacking",
   },
   "blend-holdout-allocation": {
@@ -8120,7 +8120,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Blend-holdout data allocation",
     definition:
-      "전체 개발 data를 겹치지 않는 base-fit set과 combiner-fit holdout으로 나누어 두 학습기의 표본 수와 분산을 직접 맞바꾸는 blending 계약입니다.",
+      "전체 개발 data를 겹치지 않는 base-fit set과 combiner-fit holdout으로 나눠 두 학습기의 표본 수와 분산을 곧바로 맞바꾸는 blending 계약이다.",
     canonicalHref: "/cs/ai/ensemble-methods#blending",
   },
   "ensemble-marginal-gain-cost": {
@@ -8129,7 +8129,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Ensemble marginal gain · serving cost",
     definition:
-      "같은 OOF rows에서 후보 추가 전후 risk 감소와 target runtime에서 늘어난 p95 latency·memory·운영 복잡도를 함께 기록하는 채택 기준입니다.",
+      "같은 OOF rows에서 후보 추가 전후의 risk 감소, 그리고 target runtime에서 늘어난 p95 latency·memory·운영 복잡도를 함께 기록하는 채택 기준이다.",
     canonicalHref: "/cs/ai/ensemble-methods#practice",
   },
   "decision-cost-metric-contract": {
@@ -8137,7 +8137,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Decision-cost metric contract",
     definition:
-      "배포에서 의사결정을 내리는 unit, model prediction을 action으로 바꾸는 policy, outcome별 비용과 evaluation weight를 먼저 정의하고 offline metric을 그 expected cost의 proxy로 사용하는 계약입니다.",
+      "배포에서 의사결정을 내리는 unit, model prediction을 action으로 바꾸는 policy, outcome별 비용과 evaluation weight를 먼저 정의한 뒤 offline metric을 그 expected cost의 proxy로 쓰는 계약이다.",
     canonicalHref: "/cs/ai/evaluation-metrics#overview",
   },
   "hierarchical-metric-reducer": {
@@ -8146,7 +8146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Hierarchical metric reducer",
     definition:
-      "관측값을 바로 전역 평균하지 않고 query·환자·고객 같은 decision unit 안에서 먼저 집계한 뒤 unit·slice·global 순서와 weight를 고정해 평균내는 방법입니다.",
+      "관측값을 바로 전역 평균하지 않고, query·환자·고객 같은 decision unit 안에서 먼저 집계한 뒤 unit·slice·global 순서와 weight를 고정해 평균내는 방법이다.",
     canonicalHref: "/cs/ai/evaluation-metrics#overview",
   },
   "regression-residual-penalty": {
@@ -8155,7 +8155,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Regression residual · penalty",
     definition:
-      "실제값에서 point prediction을 뺀 signed residual과, 그 residual에 absolute·squared 같은 비용 곡선을 적용한 penalty를 구분하는 회귀 평가 형태입니다.",
+      "실제값에서 point prediction을 뺀 signed residual과, 그 residual에 absolute·squared 같은 비용 곡선을 적용한 penalty를 구분하는 회귀 평가 형태다.",
     canonicalHref: "/cs/ai/regression-metrics#residual-penalty",
   },
   "absolute-squared-risk-bayes-act": {
@@ -8164,7 +8164,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Absolute–squared risk Bayes acts",
     definition:
-      "조건부 squared-error risk를 최소화하는 point prediction은 조건부 평균이고, absolute-error risk를 최소화하는 point prediction은 조건부 중앙값이라는 결과입니다.",
+      "조건부 squared-error risk를 최소화하는 point prediction은 조건부 평균이고, absolute-error risk를 최소화하는 point prediction은 조건부 중앙값이라는 결과다.",
     canonicalHref: "/cs/ai/regression-metrics#bayes-act",
   },
   "prediction-interval-coverage-width": {
@@ -8173,7 +8173,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Prediction-interval coverage · width",
     definition:
-      "예측 구간이 실제 outcome을 포함한 비율과 같은 target 단위의 평균 구간 폭을 분리해, 포함률만 높이는 지나치게 넓은 구간을 구분하는 평가 쌍입니다.",
+      "예측 구간이 실제 outcome을 담은 비율과 같은 target 단위의 평균 구간 폭을 분리해, 포함률만 높이는 지나치게 넓은 구간을 가려내는 평가 쌍이다.",
     canonicalHref: "/cs/ai/regression-metrics#interval",
   },
   "classification-evaluation-layer-separation": {
@@ -8182,7 +8182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Classification ranking · probability · action layers",
     definition:
-      "같은 classifier output을 score ordering, probability semantics, threshold 뒤의 hard action이라는 세 층으로 나누어 서로 다른 metric으로 평가하는 계약입니다.",
+      "같은 classifier output을 score ordering, probability semantics, threshold 뒤의 hard action이라는 세 층으로 나눠 서로 다른 metric으로 평가하는 계약이다.",
     canonicalHref: "/cs/ai/classification-metrics#overview",
   },
   "strictly-proper-probability-score": {
@@ -8191,7 +8191,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Strictly proper probability score",
     definition:
-      "실제 조건부 outcome distribution을 그대로 보고할 때만 expected score가 유일하게 최적이 되어 probability forecast를 과장하거나 축소할 유인을 만들지 않는 scoring-rule 성질입니다.",
+      "실제 조건부 outcome distribution을 그대로 보고할 때만 expected score가 유일하게 최적이 되어, probability forecast를 부풀리거나 줄일 유인을 만들지 않는 scoring-rule의 성질이다.",
     canonicalHref: "/cs/ai/classification-metrics#proper-score",
   },
   "threshold-expected-decision-cost": {
@@ -8200,7 +8200,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Threshold expected decision cost",
     definition:
-      "Probability를 threshold와 비교해 hard action을 만든 뒤 false-negative·false-positive 등 outcome별 비용을 곱해 decision unit당 평균하는 operating-point metric입니다.",
+      "Probability를 threshold와 견줘 hard action을 만든 뒤, false-negative·false-positive 같은 outcome별 비용을 곱해 decision unit당 평균하는 operating-point metric이다.",
     canonicalHref: "/cs/ai/classification-metrics#threshold",
   },
   "ranked-list-evaluation-unit": {
@@ -8268,7 +8268,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Experiment specification · attempt identity",
     definition:
-      "비교할 공통 실행 조건의 정규화 digest와 실제 실행별 고유 ID를 구분하는 추적 규칙입니다. seed·retry·worker 같은 좌표는 반복될 수 있으므로 고유 실행 ID를 별도로 발급하며 각 실행의 완전한 유효 설정을 보존합니다. seed를 공통 조건에 포함할지는 명시한 비교 설계에 따릅니다.",
+      "비교할 공통 실행 조건의 정규화 digest와 실행마다의 고유 ID를 구분하는 추적 규칙이다. seed·retry·worker 같은 좌표는 반복될 수 있으므로 고유 실행 ID를 따로 발급하고 실행마다의 완전한 유효 설정을 보존한다. seed를 공통 조건에 넣을지는 명시한 비교 설계에 따른다.",
     canonicalHref: "/cs/ai/experiment-tracking#spec-attempt",
   },
   "content-addressed-artifact-reference": {
@@ -8276,7 +8276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Content-addressed artifact reference",
     definition:
-      "Artifact의 URI뿐 아니라 bytes digest·schema version·size·producer run을 함께 저장해 위치가 움직이거나 덮어써져도 정확한 내용과 의미를 검증하는 reference입니다.",
+      "Artifact의 URI만이 아니라 bytes digest·schema version·size·producer run까지 함께 저장해, 위치가 옮겨지거나 덮어써져도 정확한 내용과 의미를 검증할 수 있게 하는 reference다.",
     canonicalHref: "/cs/ai/experiment-tracking#artifact-reference",
   },
   "versioned-genai-evaluation-lineage": {
@@ -8285,7 +8285,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Versioned GenAI evaluation lineage",
     definition:
-      "고정 response trace를 재평가할 때 dataset revision·trace·scorer code·judge prompt/model·environment를 함께 versioning해 점수 변화가 model 변경인지 평가자 변경인지 구분하는 계보 계약입니다.",
+      "고정한 response trace를 다시 평가할 때 dataset revision·trace·scorer code·judge prompt/model·environment에 함께 version을 매겨, 점수 변화가 model 변경 때문인지 평가자 변경 때문인지 가리는 계보 계약이다.",
     canonicalHref: "/cs/ai/experiment-tracking#mlflow-genai-evaluation",
   },
   "metric-progress-coordinate": {
@@ -8294,7 +8294,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Metric progress coordinate",
     definition:
-      "학습 관측마다 갱신 수·처리 표본/토큰·시간·평가 정의를 보존해 같은 목표 자원량 근처의 관측을 대응시키는 좌표 계약입니다. 실제 위치 잔차와 허용폭을 보고하고 복구 분기·모델 진척·누적 소비량을 구분합니다.",
+      "학습 관측마다 갱신 수·처리 표본/토큰·시간·평가 정의를 보존해 같은 목표 자원량 근처의 관측을 대응시키는 좌표 계약이다. 실제 위치 잔차와 허용폭을 보고하고 복구 분기·모델 진척·누적 소비량을 구분한다.",
     canonicalHref: "/cs/ai/learning-curve-tracking#progress-coordinate",
   },
   "mutable-alias-resolution-receipt": {
@@ -8302,7 +8302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Mutable-alias resolution receipt",
     definition:
-      "latest·candidate·champion 같은 움직이는 alias가 승인·배포 시점에 가리킨 immutable artifact version과 digest·승인자·시각을 별도 event로 고정하는 기록입니다.",
+      "latest·candidate·champion 같은 움직이는 alias가 승인·배포 시점에 가리킨 immutable artifact version과 digest·승인자·시각을 별도 event로 고정하는 기록이다.",
     canonicalHref: "/cs/ai/model-artifact-registry#alias-promotion",
   },
   "tracking-store-artifact-integrity": {
@@ -8310,7 +8310,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tracking-store · artifact-store integrity",
     definition:
-      "Run metadata database의 필수 artifact URI가 실제 object store에서 읽히고 digest·schema가 일치하며 backup·retention·access lifecycle이 함께 복구되는지 검사하는 저장 경계입니다.",
+      "Run metadata database의 필수 artifact URI가 실제 object store에서 읽히고 digest·schema가 일치하며 backup·retention·access lifecycle이 함께 복구되는지 검사하는 저장 경계다.",
     canonicalHref: "/cs/ai/model-artifact-registry#store-integrity",
   },
   "registry-deployment-version-parity": {
@@ -8318,7 +8318,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Registry–deployment version parity",
     definition:
-      "Registry alias가 resolve한 immutable model version·artifact digest와 실제 endpoint가 로드한 model·serving config revision이 일치하는지 deployment receipt와 runtime probe로 확인하는 조건입니다.",
+      "Registry alias가 resolve한 immutable model version·artifact digest와 실제 endpoint가 로드한 model·serving config revision이 일치하는지 deployment receipt와 runtime probe로 확인하는 조건이다.",
     canonicalHref: "/cs/ai/model-artifact-registry#deployment-parity",
   },
   "unity-catalog-serving-version-boundary": {
@@ -8327,7 +8327,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Unity Catalog · serving version boundary",
     definition:
-      "Unity Catalog의 catalog.schema.model 이름과 immutable model version·alias를 구분하고, serving endpoint에는 resolve한 고정 version을 배포해 registry 의도와 실행 revision을 별도로 검증하는 경계입니다.",
+      "Unity Catalog의 catalog.schema.model 이름과 immutable model version·alias를 구분하고, serving endpoint에는 resolve한 고정 version을 배포해 registry 의도와 실행 revision을 따로 검증하는 경계다.",
     canonicalHref: "/cs/ai/model-artifact-registry#databricks-unity-catalog",
   },
   "reproduction-equivalence-level": {
@@ -8335,7 +8335,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Reproduction equivalence level",
     definition:
-      "재실행 결과의 같음을 bitwise artifact equality, tensor numeric tolerance, repeated-seed statistical agreement, production behavior guardrail로 나누고 목적에 맞는 acceptance level을 선언하는 계약입니다.",
+      "재실행 결과의 같음을 bitwise artifact equality, tensor numeric tolerance, repeated-seed statistical agreement, production behavior guardrail로 나누고 목적에 맞는 acceptance level을 선언하는 계약이다.",
     canonicalHref: "/cs/ai/reproducible-ml-execution#equivalence-level",
   },
   "hierarchical-random-seed-derivation": {
@@ -8344,7 +8344,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hierarchical random-seed derivation",
     definition:
-      "Root seed와 stable run·rank·worker·epoch coordinates를 결정적으로 섞어 병렬 random streams를 분리하고 같은 execution topology에서 다시 계산하는 방법입니다.",
+      "Root seed와 stable run·rank·worker·epoch coordinates를 결정적으로 섞어 병렬 random streams를 나누고, 같은 execution topology에서 다시 계산하는 방법이다.",
     canonicalHref: "/cs/ai/reproducible-ml-execution#seed-tree",
   },
   "clean-room-reproduction-test": {
@@ -8353,7 +8353,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Clean-room reproduction test",
     definition:
-      "개발 machine의 숨은 state를 사용하지 않는 빈 environment에서 immutable inputs와 command로 실행한 뒤 first divergence·artifact·metric·slice acceptance를 검사하는 재현 시험입니다.",
+      "개발 machine의 숨은 state를 쓰지 않는 빈 environment에서 immutable inputs와 command로 실행한 뒤 first divergence·artifact·metric·slice acceptance를 검사하는 재현 시험이다.",
     canonicalHref: "/cs/ai/reproducible-ml-execution#clean-room",
   },
   "reasoning-recipe-reproduction-scope": {
@@ -14385,7 +14385,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero dynamic graph recording",
     definition:
-      "Variable 값과 이를 만든 Function·input·output·generation을 forward 실행 때 연결해 현재 실행의 reverse path를 만드는 교육용 graph 계약입니다.",
+      "Variable 값과 이를 만든 Function·input·output·generation을 forward 실행 때 연결해 현재 실행의 reverse path를 만드는 교육용 graph 계약이다.",
     canonicalHref: "/cs/ai/dezero-autodiff#overview",
   },
   "dezero-generation-backward-order": {
@@ -14394,7 +14394,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero generation-ordered backward",
     definition:
-      "출력에 가까운 Function부터 처리하도록 input 최대 generation보다 하나 큰 generation을 output에 기록하고 priority 순회하는 규칙입니다.",
+      "출력에 가까운 Function부터 처리하도록, input의 최대 generation보다 하나 큰 값을 output에 기록하고 priority 순회하는 규칙이다.",
     canonicalHref: "/cs/ai/dezero-autodiff#forward",
   },
   "dezero-gradient-storage-lifetime": {
@@ -14402,7 +14402,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero gradient storage · lifetime",
     definition:
-      "Fan-out contribution을 Variable gradient에 합산하고 retain_grad·고차미분 여부에 따라 중간 gradient를 비우거나 보존하는 수명 정책입니다.",
+      "Fan-out contribution을 Variable gradient에 합산하고, retain_grad와 고차미분 여부에 따라 중간 gradient를 비우거나 남기는 수명 정책이다.",
     canonicalHref: "/cs/ai/dezero-autodiff#backward",
   },
   "dezero-higher-order-recording": {
@@ -14411,7 +14411,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero higher-order recording",
     definition:
-      "Backward 내부 연산을 Variable graph로 다시 기록해 첫 gradient의 creator chain에서 2차 이상의 미분을 계산하는 선택적 실행 모드입니다.",
+      "Backward 내부 연산을 Variable graph로 다시 기록해 첫 gradient의 creator chain에서 2차 이상의 미분을 계산하는 선택적 실행 모드다.",
     canonicalHref: "/cs/ai/dezero-autodiff#higher-order",
   },
   "dezero-rust-graph-ownership-mode": {
@@ -14419,7 +14419,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero Rust graph ownership · mode guard",
     definition:
-      "Rc·RefCell로 공유·가변 graph state를 표현하고 output edge는 Weak으로 끊으며 RAII guard가 중첩·panic에서도 recording mode를 복원하는 경계입니다.",
+      "Rc·RefCell로 공유·가변 graph state를 표현하고 output edge는 Weak으로 끊으며, RAII guard가 중첩·panic에서도 recording mode를 복원하는 경계다.",
     canonicalHref: "/cs/ai/dezero-autodiff#memory",
   },
   "dezero-parameter-registration-identity": {
@@ -14427,7 +14427,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero parameter registration · identity",
     definition:
-      "Model의 하위 Layer를 결정적으로 순회해 trainable Parameter를 빠짐없이 찾되 공유 tensor는 같은 stable identity로 한 번만 update하는 계약입니다.",
+      "Model의 하위 Layer를 결정적으로 순회해 trainable Parameter를 빠짐없이 찾되, 공유 tensor는 같은 stable identity로 한 번만 update하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-nn#overview",
   },
   "dezero-linear-shape-initialization": {
@@ -14435,7 +14435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero Linear shape · initialization",
     definition:
-      "Batch×input matrix, input×output weight와 output bias의 affine shape·broadcast·backward 축 및 fan-aware initialization을 함께 고정하는 계약입니다.",
+      "Batch×input matrix, input×output weight, output bias의 affine shape·broadcast·backward 축과 fan-aware initialization을 함께 고정하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-nn#linear",
   },
   "dezero-activation-derivative-parity": {
@@ -14443,7 +14443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero activation derivative parity",
     definition:
-      "Sigmoid·tanh·GELU 등의 forward 정의와 정확히 대응하는 analytic backward를 같은 근사식·dtype에서 finite difference와 비교하는 계약입니다.",
+      "Sigmoid·tanh·GELU 등의 forward 정의에 정확히 대응하는 analytic backward를, 같은 근사식과 dtype에서 finite difference와 비교하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-nn#activation",
   },
   "dezero-optimizer-state-binding": {
@@ -14451,7 +14451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DeZero optimizer-state binding",
     definition:
-      "Optimizer moment·step·decay state를 parameter의 안정적인 identity·shape에 결속해 순회 순서와 checkpoint reload가 바뀌어도 다른 weight에 적용되지 않게 하는 규칙입니다.",
+      "Optimizer moment·step·decay state를 parameter의 안정적인 identity와 shape에 묶어, 순회 순서나 checkpoint reload가 바뀌어도 다른 weight에 적용되지 않게 하는 규칙이다.",
     canonicalHref: "/cs/ai/dezero-nn#optimizer",
   },
   "dezero-training-resume-release": {
@@ -14460,7 +14460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero training resume · release gate",
     definition:
-      "Forward·loss·zero-grad·backward·update 순서와 parameter·optimizer·RNG·data cursor를 고정하고 continuous run과 resumed run의 결과를 비교하는 채택 기준입니다.",
+      "Forward·loss·zero-grad·backward·update 순서와 parameter·optimizer·RNG·data cursor를 고정하고, continuous run과 resumed run의 결과를 비교하는 채택 기준이다.",
     canonicalHref: "/cs/ai/dezero-nn#training",
   },
   "dezero-recurrent-state-lifecycle": {
@@ -14468,7 +14468,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero recurrent-state lifecycle",
     definition:
-      "Hidden·cell state를 sequence 안에서는 carry하고 독립 sequence에서 reset하며 truncated BPTT 경계에서는 값은 유지한 채 이전 graph를 detach하는 수명 계약입니다.",
+      "Hidden·cell state를 sequence 안에서는 carry하고 독립 sequence에서는 reset하며, truncated BPTT 경계에서는 값은 둔 채 이전 graph만 detach하는 수명 계약이다.",
     canonicalHref: "/cs/ai/dezero-advanced#rnn-vs-lstm",
   },
   "dezero-lstm-projection-parity": {
@@ -14476,7 +14476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero LSTM projection parity",
     definition:
-      "Forget·input·output·candidate의 네 projection과 cell·hidden update를 분리 구현과 fused projection에서 같은 weight로 비교하는 계약입니다.",
+      "Forget·input·output·candidate의 네 projection과 cell·hidden update를, 분리 구현과 fused projection에서 같은 weight로 비교하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-advanced#lstm",
   },
   "dezero-layernorm-axis-cache": {
@@ -14484,7 +14484,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero LayerNorm axis · cache",
     definition:
-      "Sample의 지정 feature 축에서 mean·population variance를 계산하고 normalized value·inverse standard deviation을 backward용으로 보존하는 계약입니다.",
+      "Sample의 지정 feature 축에서 mean과 population variance를 구하고, normalized value와 inverse standard deviation을 backward용으로 남기는 계약이다.",
     canonicalHref: "/cs/ai/dezero-advanced#normalization",
   },
   "dezero-dropout-mode-rng": {
@@ -14492,7 +14492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero dropout mode · RNG",
     definition:
-      "Train에서는 inverted-dropout mask를 sampling·저장하고 eval에서는 identity path를 사용하며 mode·seed·RNG state를 checkpoint와 함께 복원하는 계약입니다.",
+      "Train에서는 inverted-dropout mask를 sampling해 저장하고 eval에서는 identity path를 쓰며, mode·seed·RNG state를 checkpoint와 함께 복원하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-advanced#dropout-embedding",
   },
   "dezero-embedding-scatter-add": {
@@ -14500,7 +14500,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "DeZero Embedding lookup · scatter-add",
     definition:
-      "Forward에서 정수 ID의 weight row를 선택하고 backward에서 같은 ID가 반복된 모든 gradient를 해당 row에 합산하며 범위·padding 정책을 검사하는 계약입니다.",
+      "Forward에서 정수 ID의 weight row를 고르고, backward에서는 반복된 같은 ID의 gradient를 모두 그 row에 합산하며 범위·padding 정책을 검사하는 계약이다.",
     canonicalHref: "/cs/ai/dezero-advanced#dropout-embedding",
   },
   "eda-analysis-unit-reference-boundary": {
@@ -14508,7 +14508,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA analysis unit · reference boundary",
     definition:
-      "한 row·entity·timestamp·target 생성 시점과 reference population을 먼저 고정해 중복·group·time split과 모든 통계의 분모를 일관되게 만드는 경계입니다.",
+      "한 row·entity·timestamp·target 생성 시점과 reference population을 먼저 고정해, 중복·group·time split과 모든 통계의 분모를 일관되게 만드는 경계다.",
     canonicalHref: "/cs/ai/eda-workflow#overview",
   },
   "eda-distribution-slice-diagnostic": {
@@ -14517,7 +14517,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA distribution · slice diagnostic",
     definition:
-      "전체와 time·group·source slice의 범위·꼬리·절단·반올림·class 비율을 함께 보아 data-generating process 가설을 만드는 진단입니다.",
+      "전체와 time·group·source slice의 범위·꼬리·절단·반올림·class 비율을 함께 보며 data-generating process 가설을 세우는 진단이다.",
     canonicalHref: "/cs/ai/eda-workflow#distribution",
   },
   "eda-outlier-review-policy": {
@@ -14526,7 +14526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA outlier review policy",
     definition:
-      "IQR·z-score를 삭제 규칙이 아니라 source·unit·업무 상한을 재검토할 후보 선택기로 사용하고 변경 행과 검증 결과를 기록하는 정책입니다.",
+      "IQR·z-score를 삭제 규칙이 아니라 source·unit·업무 상한을 다시 검토할 후보를 고르는 데 쓰고, 바뀐 행과 검증 결과를 기록하는 정책이다.",
     canonicalHref: "/cs/ai/eda-workflow#distribution",
   },
   "eda-association-causation-boundary": {
@@ -14534,7 +14534,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA association · causation boundary",
     definition:
-      "Pearson·Spearman·slice plot이 요약하는 선형·단조 association을 nonlinear pattern·confounder·leakage와 구분해 causal claim으로 확대하지 않는 경계입니다.",
+      "Pearson·Spearman·slice plot이 요약하는 선형·단조 association을 nonlinear pattern·confounder·leakage와 구분해, causal claim으로 넓히지 않는 경계다.",
     canonicalHref: "/cs/ai/eda-workflow#correlation",
   },
   "eda-missingness-mechanism-audit": {
@@ -14543,7 +14543,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA missingness-mechanism audit",
     definition:
-      "전체·slice 결측률과 수집 경로·관측 변수의 연관을 조사해 MCAR·MAR·MNAR 가설과 missing indicator·처리 실험을 구분하는 절차입니다.",
+      "전체·slice 결측률과 수집 경로·관측 변수의 연관을 조사해 MCAR·MAR·MNAR 가설을 missing indicator·처리 실험과 구분하는 절차다.",
     canonicalHref: "/cs/ai/eda-workflow#missing",
   },
   "eda-fold-local-transform": {
@@ -14551,7 +14551,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "EDA fold-local transform",
     definition:
-      "Imputer·scaler·변환 parameter와 feature selection statistic을 training fold에서만 fit하고 validation·test에는 같은 fitted state로 transform하는 누출 방지 계약입니다.",
+      "Imputer·scaler·변환 parameter와 feature selection statistic은 training fold에서만 fit하고, validation·test에는 같은 fitted state로 transform하는 누출 방지 계약이다.",
     canonicalHref: "/cs/ai/eda-workflow#missing",
   },
   "eda-hypothesis-evidence-ledger": {
@@ -14560,7 +14560,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "EDA hypothesis · evidence ledger",
     definition:
-      "관찰에서 만든 모든 가설에 data version·slice·effect·uncertainty·반례·confirmatory holdout과 결과를 연결해 선택 과정을 재현하는 기록입니다.",
+      "관찰에서 나온 모든 가설에 data version·slice·effect·uncertainty·반례·confirmatory holdout과 결과를 이어 붙여 선택 과정을 재현하는 기록이다.",
     canonicalHref: "/cs/ai/eda-workflow#hypothesis",
   },
   "claw-recovery-recipe-ledger-snapshot": {
@@ -22028,7 +22028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "BM25 lexical ranking",
     aliases: ["Okapi BM25"],
     definition:
-      "Query term의 inverse document frequency와 문서 안 term-frequency saturation, 문서 길이 정규화를 결합해 exact lexical match 후보를 정렬하는 sparse retrieval 방법입니다.",
+      "query term의 inverse document frequency, 문서 안의 term-frequency saturation, 문서 길이 정규화를 결합해 exact lexical match 후보를 정렬하는 sparse retrieval 방법이다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "hnsw-ann-index": {
@@ -22038,7 +22038,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "HNSW approximate-neighbor index",
     aliases: ["Hierarchical Navigable Small World", "HNSW"],
     definition:
-      "Vector를 여러 높이의 proximity graph에 배치하고 위층의 거친 탐색에서 아래층의 세밀한 이웃 탐색으로 내려가 exact scan보다 적은 distance evaluations로 후보를 찾는 ANN index입니다.",
+      "vector를 높이가 다른 여러 proximity graph에 놓고, 위층의 거친 탐색에서 아래층의 세밀한 이웃 탐색으로 내려가며 exact scan보다 적은 distance evaluation으로 후보를 찾는 ANN index다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "cross-encoder-reranking": {
@@ -22048,7 +22048,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cross-encoder reranking",
     aliases: ["Second-stage cross-encoder ranker"],
     definition:
-      "첫 검색기가 만든 제한된 candidate 각각에 query와 document를 함께 입력해 token-level interaction으로 relevance를 다시 계산하는 고비용 second-stage ranking 방법입니다.",
+      "첫 검색기가 만든 제한된 candidate마다 query와 document를 함께 넣어 token 수준의 interaction으로 relevance를 다시 계산하는, 비용이 큰 second-stage ranking 방법이다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "graph-structured-retrieval-boundary": {
@@ -22058,7 +22058,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Graph-structured retrieval boundary",
     aliases: ["GraphRAG boundary", "Subgraph retrieval"],
     definition:
-      "Entity·relation·community graph의 traversal과 summary를 vector 또는 lexical candidate generation에 결합하되, graph construction error·provenance·hop budget을 별도 retrieval evidence로 남기는 경계입니다.",
+      "entity·relation·community graph의 traversal과 summary를 vector나 lexical candidate generation에 결합하되, graph construction error·provenance·hop budget은 별도의 retrieval evidence로 남기는 경계다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
   "gpu-kernel-authoring-abstraction-stack": { id: "gpu-kernel-authoring-abstraction-stack", kind: "concept", domain: "computer-science", label: "GPU kernel-authoring abstraction stack", aliases: ["CUDA–CUTLASS–CuTe–Triton stack"], definition: "CUDA의 thread-level control, CUTLASS의 reusable linear-algebra components, CuTe의 layout·atom 개념, Triton의 blocked program과 compiler lowering을 서로 다른 책임 층으로 구분하는 지도입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
@@ -25992,7 +25992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Knowledge base (RAG)",
     aliases: ["Knowledge Base"],
     definition:
-      "RAG 시스템이 검색 대상으로 유지하는 문서·chunk·metadata·embedding vector 전체를 가리키는 저장소로, document ingestion pipeline 이 만들어 채우고 검색 시점에는 이 저장소만 조회합니다.",
+      "RAG system이 검색 대상으로 유지하는 문서·chunk·metadata·embedding vector 전체를 가리키는 저장소다. document ingestion pipeline이 만들어 채우고, 검색 시점에는 이 저장소만 조회한다.",
     canonicalHref: "/cs/ai/rag-pipeline#overview",
   },
   "document-ingestion-pipeline": {
@@ -26002,7 +26002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Document ingestion pipeline",
     aliases: ["Document Ingestion"],
     definition:
-      "외부 원본 문서를 읽어 parsing·chunking·embedding을 차례로 거쳐 knowledge base에 넣는 절차로, 이 순서를 건너뛰면 다음 단계가 받는 입력의 형태가 깨집니다.",
+      "외부 원본 문서를 읽어 parsing·chunking·embedding을 차례로 거쳐 knowledge base에 넣는 절차다. 이 순서를 건너뛰면 다음 단계가 받는 입력의 모양이 깨진다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#problem",
   },
   "rag-chunk-provenance-manifest": {
@@ -26012,7 +26012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RAG chunk provenance manifest",
     aliases: ["Chunk Provenance", "Ingestion Manifest"],
     definition:
-      "RAG의 파생 chunk를 source ID·revision·element·page·offset·ACL·분할 설정과 연결해, 검색 결과에서 원문의 정확한 위치와 생성 조건을 되짚을 수 있게 하는 기록입니다.",
+      "RAG의 파생 chunk를 source ID·revision·element·page·offset·ACL·분할 설정에 연결해, 검색 결과에서 원문의 정확한 위치와 생성 조건을 되짚을 수 있게 하는 기록이다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#problem",
   },
   "document-parsing-for-ingestion": {
@@ -26022,7 +26022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Document parsing (ingestion pipeline)",
     aliases: ["Document Parsing"],
     definition:
-      "PDF·HTML·Markdown 같은 원본 포맷에서 본문 텍스트와 제목·문단·표·code block 구조, 원문 offset을 뽑아 chunking이 다룰 수 있는 순서 있는 텍스트로 바꾸는 단계입니다. 표 셀 복원 같은 parsing 자체의 세부는 별도 글이 정본입니다.",
+      "PDF·HTML·Markdown 같은 원본 포맷에서 본문 텍스트, 제목·문단·표·code block 구조, 원문 offset을 뽑아 chunking이 다룰 수 있는 순서 있는 텍스트로 바꾸는 단계다. 표 셀 복원 같은 parsing 자체의 세부는 별도 글이 정본이다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#parsing",
   },
   "fixed-size-chunking-and-overlap": {
@@ -26037,7 +26037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Chunk Boundary",
     ],
     definition:
-      "문서를 고정된 token 수(chunk size)만큼 순서대로 잘라 검색 단위(document chunking)를 만들고, 인접한 두 chunk가 일부 구간(chunk overlap)을 공유하게 해 그 사이 경계(chunk boundary)에 걸친 문장이 적어도 한쪽 chunk에는 온전히 남게 하는 방법입니다.",
+      "문서를 정해진 token 수(chunk size)만큼 차례로 잘라 검색 단위(document chunking)를 만들고, 이웃한 chunk 둘이 일부 구간(chunk overlap)을 함께 갖게 해 그 사이 경계(chunk boundary)에 걸친 문장이 적어도 한쪽에는 온전히 남게 하는 방법이다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#chunking",
   },
   "semantic-chunking": {
@@ -26046,7 +26046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Semantic chunking",
     definition:
-      "문장 embedding을 순서대로 비교해 이웃 문장 사이 유사도가 정해둔 percentile 기준보다 크게 떨어지는 자리만 chunk boundary로 삼아, 길이를 고정하지 않고 주제가 바뀌는 자리에서 자르는 방법입니다.",
+      "문장 embedding을 순서대로 견줘, 이웃 문장 사이의 유사도가 정해 둔 percentile 기준보다 크게 떨어지는 자리만 chunk boundary로 삼는다. 길이를 고정하지 않고 주제가 바뀌는 자리에서 자르는 방법이다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#semantic-chunking",
   },
   "contextual-retrieval-chunk-prefix": {
@@ -26055,7 +26055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Contextual retrieval",
     definition:
-      "각 chunk를 embedding·BM25 색인에 넣기 전에 LLM이 문서 전체를 보고 만든 50~100 token짜리 짧은 설명을 그 chunk 앞에 붙여, chunk 단독으로는 알 수 없는 문맥을 검색 신호에 포함시키는 방법입니다.",
+      "chunk를 embedding·BM25 색인에 넣기 전에, LLM이 문서 전체를 보고 만든 50~100 token짜리 설명을 chunk 앞에 붙여, chunk만으로는 알 수 없는 문맥을 검색 신호에 담는 방법이다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#contextual-retrieval",
   },
   "rag-incremental-reindex": {
@@ -26065,7 +26065,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RAG incremental reindex",
     aliases: ["Incremental Reindex", "Staged Index Switch"],
     definition:
-      "새 문서 revision의 파생 chunk와 색인 payload를 staging에서 완성·검증한 뒤 공개 alias를 바꾸고, 이전 revision의 파생물을 검색 대상에서 제외하는 갱신 절차입니다.",
+      "새 문서 revision의 파생 chunk와 색인 payload를 staging에서 완성하고 검증한 뒤 공개 alias를 바꾸고, 이전 revision의 파생물을 검색 대상에서 빼는 갱신 절차다.",
     canonicalHref: "/cs/ai/rag-ingestion-and-chunking#pipeline",
   },
   "dense-retrieval-embedding-space": {
@@ -26081,7 +26081,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Embedding Dimension",
     ],
     definition:
-      "Embedding model 이 query 와 document 를 같은 d차원 공간(embedding space)의 벡터로 바꾸고, 그 공간에서 거리가 가까울수록 의미가 가깝다고 두어 term 일치 대신 벡터 비교로 candidate 를 찾는 검색 방식입니다.",
+      "Embedding model이 query와 document를 같은 d차원 공간(embedding space)의 벡터로 바꾸고, 그 공간에서 거리가 가까울수록 뜻이 가깝다고 보아 term 일치 대신 벡터 비교로 candidate를 찾는 검색 방식이다.",
     canonicalHref:
       "/cs/ai/vector-search-and-ann-indexes#dense-retrieval-embedding-space",
   },
@@ -26099,7 +26099,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Euclidean-Distance Retrieval",
     ],
     definition:
-      "Query 벡터와 가장 가까운 벡터를 찾는 nearest neighbor search 에서, 색인 전체와 정확히 비교해 정답을 보장하는 exact 방식과 후보 일부만 비교해 정확도(recall)를 낮추는 대신 비교 횟수를 줄이는 ANN 방식을 나누는 개념입니다.",
+      "Query 벡터에 가장 가까운 벡터를 찾는 nearest neighbor search에서, 색인 전체와 정확히 비교해 정답을 보장하는 exact 방식과, 후보 일부만 비교해 정확도(recall)를 내주는 대신 비교 횟수를 줄이는 ANN 방식을 가르는 개념이다.",
     canonicalHref:
       "/cs/ai/vector-search-and-ann-indexes#exact-vs-approximate-nn",
   },
@@ -26110,7 +26110,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Vector database · vector index",
     aliases: ["Vector Database", "Vector Index"],
     definition:
-      "Vector database 는 벡터·metadata 저장과 CRUD·필터링·영속성을 제공하는 시스템이고, vector index 는 그 안에서 실제 비교 방식을 정하는 자료구조(flat·IVF·PQ·IVF-PQ 등)로, database 하나가 여러 index 전략 중 하나를 고를 수 있습니다.",
+      "Vector database는 벡터·metadata 저장과 CRUD·필터링·영속성을 제공하는 시스템이고, vector index는 그 안에서 실제 비교 방식을 정하는 자료구조(flat·IVF·PQ·IVF-PQ 등)라서, database 하나가 index 전략 여럿 가운데 하나를 고를 수 있다.",
     canonicalHref:
       "/cs/ai/vector-search-and-ann-indexes#vector-database-and-index",
   },
@@ -26121,7 +26121,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IVF · inverted file index",
     aliases: ["IVF", "Inverted File Index"],
     definition:
-      "벡터 공간을 k-means 로 nlist개 cluster 로 나눠 각 벡터를 가장 가까운 centroid 의 inverted list 에 등록해 두고, 검색 시 query 와 가까운 nprobe개 cluster 만 열어 그 안에서만 정확 거리를 계산하는 근사 색인입니다.",
+      "벡터 공간을 k-means로 nlist개 cluster로 나눠 벡터마다 가장 가까운 centroid의 inverted list에 올려 두고, 검색할 때는 query에 가까운 nprobe개 cluster만 열어 그 안에서만 정확한 거리를 계산하는 근사 색인이다.",
     canonicalHref: "/cs/ai/vector-search-and-ann-indexes#ivf",
   },
   "product-quantization": {
@@ -26131,7 +26131,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Product quantization (PQ)",
     aliases: ["Product Quantization", "PQ", "Vector Quantization"],
     definition:
-      "d차원 벡터를 m개의 subvector 로 나누고 subvector 마다 독립적으로 학습한 k개 centroid 중 가장 가까운 것의 id 로 바꿔, 원본 실수 대신 짧은 code 로 저장하고 code 사이 거리를 lookup table 로 근사하는 벡터 압축 방법입니다.",
+      "d차원 벡터를 subvector m개로 나누고, subvector마다 따로 학습한 centroid k개 가운데 가장 가까운 것의 id로 바꿔, 원본 실수 대신 짧은 code로 저장하고 code 사이 거리는 lookup table로 근사하는 벡터 압축 방법이다.",
     canonicalHref: "/cs/ai/vector-search-and-ann-indexes#pq",
   },
   "embedding-normalization-and-metric": {
@@ -26141,7 +26141,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Embedding normalization · index metric",
     aliases: ["Embedding Normalization"],
     definition:
-      "색인·검색 전에 모든 embedding 을 L2 norm 1로 맞춰, cosine similarity 순서를 dot product(또는 그와 동치인 L2 거리) 순서와 같게 만들어 inner-product 나 L2 전용 index 로도 cosine 검색을 대신하게 하는 전처리입니다.",
+      "색인·검색에 앞서 모든 embedding을 L2 norm 1로 맞춰, cosine similarity 순서를 dot product(또는 그와 동치인 L2 거리) 순서와 같게 만들고, inner-product나 L2 전용 index로도 cosine 검색을 대신하게 하는 전처리다.",
     canonicalHref:
       "/cs/ai/vector-search-and-ann-indexes#embedding-normalization-and-metric",
   },
@@ -26352,7 +26352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Rerank Depth",
     ],
     definition:
-      "단어 일치 검색과 의미 검색은 정확한 식별자와 바꿔 쓴 문장에서 서로 다르게 실패합니다. 두 검색을 상위 k개까지 실행해 문서 ID로 합치고, 그 가운데 재정렬기가 실제로 읽을 더 작은 범위를 정하는 관계를 설명합니다.",
+      "단어 일치 검색과 의미 검색은 정확한 식별자와 바꿔 쓴 문장에서 서로 다르게 실패한다. 두 검색을 상위 k개까지 실행해 문서 ID로 합치고, 그 가운데 재정렬기가 실제로 읽을 더 작은 범위를 정하는 관계를 설명한다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#hybrid-depth",
   },
   "colbert-late-interaction-maxsim": {
@@ -26362,7 +26362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지연 상호작용과 ColBERT MaxSim 검색",
     aliases: ["Late Interaction", "ColBERT-style Retrieval"],
     definition:
-      "질의와 문서를 하나의 벡터로 뭉치지 않고 토큰별 벡터로 유지합니다. 각 질의 토큰과 가장 가까운 문서 토큰의 유사도(MaxSim)를 더해 관련성을 계산하며, 문서 토큰 벡터는 미리 계산해 둘 수 있습니다.",
+      "질의와 문서를 벡터 하나로 뭉치지 않고 토큰마다의 벡터로 둔다. 질의 토큰마다 가장 가까운 문서 토큰의 유사도(MaxSim)를 더해 관련성을 계산하며, 문서 토큰 벡터는 미리 계산해 둘 수 있다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#late-interaction",
   },
   "precision-at-k-and-mrr-ranking-evaluation": {
@@ -26377,7 +26377,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Mean Reciprocal Rank (MRR)",
     ],
     definition:
-      "Precision@k는 상위 k개 결과에서 정답이 차지하는 비율을 재고, 평균 역순위(MRR)는 질의마다 첫 정답이 나온 순위의 역수를 평균 냅니다. 전체 정답 중 얼마나 찾았는지를 보는 재현율과 달리, 사용자가 보는 상위 결과의 정확도와 첫 정답의 위치를 묻습니다.",
+      "Precision@k는 상위 k개 결과에서 정답이 차지하는 비율을 재고, 평균 역순위(MRR)는 질의마다 첫 정답이 나온 순위의 역수를 평균 낸다. 전체 정답 가운데 얼마나 찾았는지를 보는 재현율과 달리, 사용자가 보는 상위 결과의 정확도와 첫 정답의 위치를 묻는다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#ranking-evaluation",
   },
   "document-structure-extraction": {
@@ -26487,7 +26487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Evidence selection under context budget",
     aliases: ["Evidence Selection"],
     definition:
-      "순위가 있는 후보 중 질문을 직접 뒷받침하는 조각을 문맥 예산 안에 남기는 결정입니다. 선택은 조각의 포함 여부를 바꾸며 내용을 줄이거나 다시 쓰는 compression과 구분합니다.",
+      "순위가 있는 후보 가운데, 질문을 직접 뒷받침하는 조각을 문맥 예산 안에 남기는 결정이다. 선택은 조각을 넣을지 말지를 바꾸며, 내용을 줄이거나 다시 쓰는 compression과는 구분한다.",
     canonicalHref:
       "/cs/ai/rag-context-assembly-and-evaluation#context-assembly",
   },
@@ -26498,7 +26498,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Context packing · ordering",
     aliases: ["Context Packing", "Context Ordering"],
     definition:
-      "선택된 근거를 출처 ID와 구분자를 보존한 문자열로 직렬화하고, 질문과 모델의 위치 민감도를 고려해 배치 순서를 정하는 두 결정입니다.",
+      "고른 근거를 출처 ID와 구분자를 지킨 문자열로 직렬화하고, 질문과 모델의 위치 민감도를 살펴 배치 순서를 정하는 두 가지 결정이다.",
     canonicalHref:
       "/cs/ai/rag-context-assembly-and-evaluation#context-assembly",
   },
@@ -26514,7 +26514,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Generation Evaluation",
     ],
     definition:
-      "Faithfulness는 답변의 개별 주장 중 최종 문맥이 지지하는 비율을 재고, answer relevance는 답변이 원 질문을 직접 다루는 정도를 재는 RAGAS의 서로 다른 답변 지표입니다.",
+      "faithfulness는 답변의 주장 가운데 최종 문맥이 지지하는 비율을, answer relevance는 답변이 원래 질문을 직접 다루는 정도를 재는 RAGAS의 서로 다른 답변 지표다.",
     canonicalHref: "/cs/ai/rag-context-assembly-and-evaluation#metrics",
   },
   "rag-retrieval-context-metrics": {
@@ -26524,7 +26524,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Context precision · recall",
     aliases: ["Context Precision", "Context Recall"],
     definition:
-      "Context precision은 관련 근거가 검색 순위 앞쪽에 배치된 정도를, context recall은 참조 답에 필요한 주장 중 검색 문맥이 지지하는 비율을 재는 현재 Ragas 라이브러리의 문맥 지표입니다.",
+      "context precision은 관련 근거가 검색 순위 앞쪽에 놓인 정도를, context recall은 참조 답에 필요한 주장 가운데 검색 문맥이 지지하는 비율을 재는 지금 Ragas library의 문맥 지표다.",
     canonicalHref: "/cs/ai/rag-context-assembly-and-evaluation#metrics",
   },
   "rag-failure-taxonomy": {
@@ -26534,7 +26534,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RAG failure attribution",
     aliases: ["Retrieval Failure", "Ranking Failure", "Generation Failure"],
     definition:
-      "필요 문서가 후보에 없는 retrieval failure, 후보에는 있지만 최종 문맥에서 빠진 selection·ranking failure, 필요한 근거가 문맥에 있는데 답이 쓰지 못한 generation failure를 단계별 ID 기록으로 구분하는 방법입니다.",
+      "필요한 문서가 후보에 없는 retrieval failure, 후보에는 있는데 최종 문맥에서 빠진 selection·ranking failure, 필요한 근거가 문맥에 있는데 답이 쓰지 못한 generation failure를 단계별 ID 기록으로 가려내는 방법이다.",
     canonicalHref:
       "/cs/ai/rag-context-assembly-and-evaluation#failure-attribution",
   },
@@ -26549,7 +26549,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Retriever Upper Bound",
     ],
     definition:
-      "검색을 끈 기준선과 RAG의 차이로 검색이 더한 값을 재는 ablation과, 정답 근거를 아는 oracle retrieval과 현재 검색기의 차이로 남은 개선 여유를 재는 두 별도 실험입니다.",
+      "검색을 끈 기준선과 RAG의 차이로 검색이 더한 값을 재는 ablation과, 정답 근거를 아는 oracle retrieval과 지금 검색기의 차이로 남은 개선 여유를 재는 oracle 비교라는 별개의 두 실험이다.",
     canonicalHref: "/cs/ai/rag-context-assembly-and-evaluation#ablation-oracle",
   },
   "hallucination-evaluation-in-rag": {
@@ -26559,7 +26559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Unsupported-claim review in RAG",
     aliases: ["Hallucination Evaluation"],
     definition:
-      "Faithfulness 검사에서 드러난 미지지 주장을 제품의 허용 범위, 참조 답의 완전성, 외부 사실 검증 기준과 대조해 실제 fabrication인지 별도로 판정하는 절차입니다.",
+      "faithfulness 검사에서 드러난 미지지 주장을 제품의 허용 범위, 참조 답의 완전성, 외부 사실 검증 기준에 견줘, 실제 fabrication인지 따로 판정하는 절차다.",
     canonicalHref:
       "/cs/ai/rag-context-assembly-and-evaluation#failure-attribution",
   },
@@ -27529,7 +27529,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Full fine-tuning vs. parameter-efficient fine-tuning (PEFT)",
     aliases: ["Full Fine-Tuning", "Parameter-Efficient Fine-Tuning", "PEFT"],
     definition:
-      "Full fine-tuning은 pretrained base의 모든 parameter를 gradient·optimizer 대상으로 삼는 것이고, PEFT는 base를 frozen으로 두고 adapter 등 일부만 학습하는 것으로, LoRA는 PEFT의 한 구현이라는 용어 관계입니다.",
+      "Full fine-tuning은 pretrained base의 모든 parameter를 gradient·optimizer 대상으로 삼고, PEFT는 base를 frozen으로 둔 채 adapter 같은 일부만 학습하며, LoRA는 그 PEFT의 한 구현이라는 용어 관계다.",
     canonicalHref: "/cs/ai/lora-finetuning#overview",
   },
   "lora-adapter-hyperparameters": {
@@ -27539,7 +27539,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LoRA alpha·scaling·dropout hyperparameters",
     aliases: ["LoRA Alpha", "LoRA Scaling", "LoRA Dropout"],
     definition:
-      "Rank r과 별개로 adapter delta 크기를 정하는 alpha(및 alpha/r 등 scaling 공식)와, adapter 입력에만 적용해 low-rank branch만 정규화하는 dropout을 묶은 LoRA hyperparameter 표면입니다.",
+      "Rank r과 별개로 adapter delta의 크기를 정하는 alpha(및 alpha/r 같은 scaling 공식)와, adapter 입력에만 걸어 low-rank branch만 정규화하는 dropout을 묶은 LoRA의 hyperparameter 표면이다.",
     canonicalHref: "/cs/ai/lora-finetuning#lora",
   },
   "fine-tuning-resource-budget": {
@@ -27553,7 +27553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Fine-Tuning Compute Budget",
     ],
     definition:
-      "Adapter parameter 수를 전체 model parameter 수로 나눈 trainable parameter ratio와, rank를 따라 줄어드는 adapter memory·gradient·optimizer 항, rank와 무관하게 base FLOPs가 지배하는 compute budget(GPU-시간)을 함께 계산하는 장부입니다.",
+      "Adapter parameter 수를 전체 model parameter 수로 나눈 trainable parameter ratio, rank를 따라 줄어드는 adapter memory·gradient·optimizer 항, rank와 무관하게 base FLOPs가 지배하는 compute budget(GPU-시간)을 함께 계산하는 장부다.",
     canonicalHref: "/cs/ai/lora-finetuning#lora",
   },
   "multi-lora-serving-and-adapter-switching": {
@@ -27722,7 +27722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Output Monitoring",
     ],
     definition:
-      "LLM 운영 관측을 넓은 production monitoring 아래 model(output 품질)·system(GPU·queue 자원)·input(들어오는 prompt 분포)·output(나가는 completion 분포) 네 좁은 층으로 나눠, 같은 증상이 층마다 다른 원인을 가리키도록 구분한 관측 대상 taxonomy입니다.",
+      "LLM 운영 관측을 넓은 production monitoring 아래 model(output 품질)·system(GPU·queue 자원)·input(들어오는 prompt 분포)·output(나가는 completion 분포)의 좁은 층 넷으로 나눠, 같은 증상이 층마다 다른 원인을 가리키도록 구분한 관측 대상 taxonomy다.",
     canonicalHref:
       "/cs/ai/llm-monitoring-observability-and-drift#monitoring-layers",
   },
@@ -27738,7 +27738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Model Quality Metric",
     ],
     definition:
-      "시점 t의 결합분포 p_t(X,y)를 입력 분포 p_t(X)와 조건부 관계 p_t(y|X)로 나눠, 입력 분포만 바뀌면 data drift, 관계가 바뀌면 concept drift로 원인 쪽을 구분하고, 실제로 측정한 model quality metric(정답률·hallucination rate 등)이 떨어진 결과 쪽 관측을 performance drift로 분리한 taxonomy입니다.",
+      "시점 t의 결합분포 p_t(X,y)를 입력 분포 p_t(X)와 조건부 관계 p_t(y|X)로 나눠, 입력 분포만 바뀌면 data drift, 관계가 바뀌면 concept drift로 원인 쪽을 구분한다. 실제로 잰 model quality metric(정답률·hallucination rate 등)이 떨어진 결과 쪽 관측은 performance drift로 따로 둔 taxonomy다.",
     canonicalHref:
       "/cs/ai/llm-monitoring-observability-and-drift#drift-taxonomy",
   },
@@ -27759,7 +27759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Retrieval Trace",
     ],
     definition:
-      "요청 하나가 여러 component를 거치는 경로를 trace id로 묶고 각 작업 단위를 parent span id로 중첩된 trace span으로 남기는 distributed tracing을, request(루트)·retrieval·generation·tool·agent trace로 구체화해 LLM 애플리케이션 실행을 하나의 span tree로 재구성하는 관측 방식(LLM observability)입니다.",
+      "요청 하나가 여러 component를 지나는 경로를 trace id로 묶고 작업 단위마다 parent span id로 중첩된 trace span을 남기는 distributed tracing을, request(루트)·retrieval·generation·tool·agent trace로 구체화해 LLM 애플리케이션 실행을 span tree 하나로 다시 그리는 관측 방식(LLM observability)이다.",
     canonicalHref: "/cs/ai/llm-monitoring-observability-and-drift#trace-tree",
   },
   "token-and-latency-breakdown": {
@@ -27777,7 +27777,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Application Latency Breakdown",
     ],
     definition:
-      "한 요청이 소비·생성한 input/output token 수(token usage)와, 그 token을 만드는 데 걸린 시간을 GPU forward 계산만 재는 model latency breakdown과 gateway·queue·network까지 더한 application latency breakdown으로 나눈 뒤, output token 수를 생성 구간 시간으로 나눠 초당 처리량(token throughput)을 계산하는 측정 체계입니다.",
+      "요청 하나가 쓰고 만든 input/output token 수(token usage)를 재고, 그 token을 만드는 시간을 GPU forward 계산만 재는 model latency breakdown과 gateway·queue·network까지 더한 application latency breakdown으로 나눈 뒤, output token 수를 생성 구간 시간으로 나눠 초당 처리량(token throughput)을 계산하는 측정 체계다.",
     canonicalHref:
       "/cs/ai/llm-monitoring-observability-and-drift#token-latency-breakdown",
   },
@@ -27793,7 +27793,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Queue Time",
     ],
     definition:
-      "GPU가 실제로 연산 중인 시간 비율(utilization)과 KV cache·weight가 차지한 메모리 양(memory monitoring), 그리고 지금 대기 중인 요청 수(queue depth)와 한 요청이 실제로 기다린 시간(queue time)을 함께 보는 system monitoring 층의 네 지표로, batch 여유·scheduling 문제와 실제 병목을 구분합니다.",
+      "GPU가 실제로 연산하는 시간 비율(utilization), KV cache·weight가 차지한 메모리 양(memory monitoring), 지금 대기 중인 요청 수(queue depth), 요청 하나가 실제로 기다린 시간(queue time)을 함께 보는 system monitoring 층의 네 지표로, batch 여유·scheduling 문제와 실제 병목을 가른다.",
     canonicalHref:
       "/cs/ai/llm-monitoring-observability-and-drift#gpu-queue-monitoring",
   },
@@ -27804,7 +27804,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Error classification · trace sampling · production debugging",
     aliases: ["Error Classification", "Trace Sampling", "Production Debugging"],
     definition:
-      "저장 비용과 실패 커버리지를 맞바꾸는 trace sampling(일부 요청만 전체 span export), 실패 요청을 timeout·invalid output·tool failure 같은 원인 범주로 나누는 error classification, 그리고 이 분류로 좁힌 뒤 sampled trace tree를 열어 원인 span을 찾는 production debugging을 하나로 묶은 사고 조사 절차입니다.",
+      "저장 비용과 실패 커버리지를 맞바꾸는 trace sampling(일부 요청만 전체 span export), 실패 요청을 timeout·invalid output·tool failure 같은 원인 범주로 나누는 error classification, 그 분류로 좁힌 뒤 sampled trace tree를 열어 원인 span을 찾는 production debugging을 하나로 묶은 사고 조사 절차다.",
     canonicalHref:
       "/cs/ai/llm-monitoring-observability-and-drift#error-sampling-debugging",
   },
@@ -27957,7 +27957,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Tool Result Cache",
     ],
     definition:
-      "LLM 애플리케이션이 반복 요청·비용이 큰 계산을 다시 하지 않으려고 두는 저장소(application cache) 아래, 요청 문자열이 완전히 같은지 보는 exact-match, embedding 유사도로 보는 semantic, 검색 결과를 저장하는 retrieval, 텍스트→vector 변환 결과를 저장하는 embedding, 외부 API·함수 호출 결과를 저장하는 tool result 다섯 종류를 '무엇을 캐싱하는가' 축으로 나눈 taxonomy입니다.",
+      "LLM 애플리케이션이 반복 요청·비싼 계산을 다시 하지 않으려고 두는 저장소(application cache)를 '무엇을 캐싱하는가' 축으로 다섯 종류로 나눈 taxonomy다. 요청 문자열이 완전히 같은지 보는 exact-match, embedding 유사도로 보는 semantic, 검색 결과를 저장하는 retrieval, 텍스트→vector 변환 결과를 저장하는 embedding, 외부 API·함수 호출 결과를 저장하는 tool result다.",
     canonicalHref: "/cs/ai/llm-application-caching#cache-taxonomy",
   },
   "semantic-cache-similarity-threshold": {
@@ -27967,7 +27967,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Semantic cache similarity threshold",
     aliases: ["Semantic Cache Threshold"],
     definition:
-      "Semantic cache가 새 요청과 저장된 요청의 embedding 사이 cosine similarity를 계산해 hit으로 인정할 최소값으로, 이 값을 낮추면 hit rate는 오르지만 의미가 다른 요청까지 같은 응답으로 묶일 오답 위험이 커지고 높이면 그 반대가 되는 절충 지점입니다.",
+      "Semantic cache가 새 요청과 저장된 요청의 embedding 사이 cosine similarity를 계산해 hit으로 인정하는 최소값이다. 낮추면 hit rate는 오르지만 뜻이 다른 요청까지 같은 응답으로 묶일 오답 위험이 커지고 높이면 그 반대가 되는 절충점이다.",
     canonicalHref: "/cs/ai/llm-application-caching#semantic-threshold",
   },
   "cache-key-invalidation-ttl-and-staleness": {
@@ -27982,7 +27982,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Cache Staleness",
     ],
     definition:
-      "저장·조회에 쓰는 식별자(cache key)와 원본이 바뀌었을 때 값을 지우는 절차(invalidation), 값이 유효하다고 보는 최대 시간(TTL), 그리고 TTL 안에서도 원본과 어긋난 값을 돌려줄 위험(staleness)을 하나로 묶은 개념으로, TTL을 짧게 잡으면 staleness는 줄고 hit rate도 함께 줄어드는 trade-off를 가집니다.",
+      "저장·조회에 쓰는 식별자(cache key), 원본이 바뀌었을 때 값을 지우는 절차(invalidation), 값이 유효하다고 보는 최대 시간(TTL), TTL 안에서도 원본과 어긋난 값을 돌려줄 위험(staleness)을 하나로 묶은 개념이다. TTL을 짧게 잡으면 staleness가 줄고 hit rate도 함께 줄어드는 trade-off가 있다.",
     canonicalHref: "/cs/ai/llm-application-caching#cache-key-ttl-staleness",
   },
   "cache-hit-miss-and-hit-rate-formula": {
@@ -27992,7 +27992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cache hit / cache miss counting and the hit-rate ratio",
     aliases: ["Cache Hit", "Cache Miss"],
     definition:
-      "저장된 값을 찾아 그대로 돌려준 조회(cache hit)와 찾지 못해 실제로 계산을 다시 실행한 조회(cache miss)를 구분하고, 같은 기간의 hit 수를 hit과 miss를 더한 전체 조회 수로 나눠 hit이 차지한 비율을 계산하는 지표 체계입니다.",
+      "저장한 값을 찾아 그대로 돌려준 조회(cache hit)와 찾지 못해 계산을 다시 실행한 조회(cache miss)를 가르고, 같은 기간의 hit 수를 hit과 miss를 합한 전체 조회 수로 나눠 hit의 비율을 계산하는 지표 체계다.",
     canonicalHref: "/cs/ai/llm-application-caching#hit-miss-rate",
   },
   "cache-warming-and-lru-eviction": {
@@ -28002,7 +28002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cache warming and LRU eviction",
     aliases: ["Cache Warming", "LRU"],
     definition:
-      "실제 트래픽 전에 예상 요청의 결과를 미리 채워 두는 cache warming과, 캐시 용량이 가득 찼을 때 가장 오랫동안 조회되지 않은 항목부터 지우는 LRU(least recently used) eviction 정책을 채우는 시점과 비우는 순서라는 서로 반대 방향의 캐시 수명 관리 절차로 묶은 개념입니다.",
+      "실제 트래픽 전에 예상 요청의 결과를 미리 채워 두는 cache warming과, 캐시 용량이 가득 찼을 때 가장 오랫동안 조회되지 않은 항목부터 지우는 LRU(least recently used) eviction 정책을 채우는 시점과 비우는 순서라는 서로 반대 방향의 캐시 수명 관리 절차로 묶은 개념이다.",
     canonicalHref: "/cs/ai/llm-application-caching#warming-eviction",
   },
   "llm-gateway-and-unified-api": {
@@ -28018,7 +28018,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Provider Abstraction",
     ],
     definition:
-      "애플리케이션과 여러 LLM provider 사이에서 요청을 받아 적절한 model endpoint(provider의 구체적 API 주소·인증)로 전달하는 중개 계층(LLM gateway)이, 서로 다른 provider의 요청·응답 schema를 감추는 provider abstraction으로 하나의 interface(unified model API)를 애플리케이션에 제공하는 구조입니다.",
+      "애플리케이션과 여러 LLM provider 사이에서 요청을 받아 알맞은 model endpoint(provider의 구체적 API 주소·인증)로 보내는 중개 계층(LLM gateway)이, provider마다 다른 요청·응답 schema를 감추는 provider abstraction을 통해 interface 하나(unified model API)를 애플리케이션에 제공하는 구조다.",
     canonicalHref: "/cs/ai/llm-gateway-and-model-routing#gateway-unified-api",
   },
   "routing-policy-taxonomy": {
@@ -28037,7 +28037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Model Router",
     ],
     definition:
-      "Model router가 등록된 여러 model endpoint 후보 중 하나를 고르는 request routing을, 처리 중인 요청 수를 보는 load-based, 최근 응답 시간을 보는 latency-aware, 토큰 단가를 보는 cost-aware, context 길이·tool 지원 같은 능력 조건을 보는 capability-aware, tenant 예산·data region 같은 조직 규칙을 보는 policy-based 다섯 기준으로 나눈 taxonomy입니다.",
+      "Model router가 등록된 model endpoint 후보 가운데 하나를 고르는 request routing을 다섯 기준으로 나눈 taxonomy다. 처리 중인 요청 수를 보는 load-based, 최근 응답 시간을 보는 latency-aware, 토큰 단가를 보는 cost-aware, context 길이·tool 지원 같은 능력 조건을 보는 capability-aware, tenant 예산·data region 같은 조직 규칙을 보는 policy-based다.",
     canonicalHref:
       "/cs/ai/llm-gateway-and-model-routing#routing-policy-taxonomy",
   },
@@ -28052,7 +28052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Confidence-Based Escalation",
     ],
     definition:
-      "저렴하고 빠른 model부터 순서대로 시도하다가(model cascade) 각 단계 응답의 확신도가 미리 정한 threshold보다 낮을 때만 다음 단계로 넘어가는 판단 규칙(confidence-based escalation)으로 평균 비용을 줄이는 추론 방식(cascaded inference)입니다.",
+      "싸고 빠른 model부터 차례로 시도하되(model cascade) 각 단계 응답의 확신도가 미리 정한 threshold보다 낮을 때만 다음 단계로 넘어가는 판단 규칙(confidence-based escalation)으로 평균 비용을 줄이는 추론 방식(cascaded inference)이다.",
     canonicalHref: "/cs/ai/llm-gateway-and-model-routing#model-cascade",
   },
   "fallback-model-and-provider-fallback": {
@@ -28062,7 +28062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Fallback model and provider fallback",
     aliases: ["Fallback Model", "Provider Fallback"],
     definition:
-      "원래 고른 model이 timeout·rate limit·5xx 같은 실행 실패를 겪었을 때 대신 요청을 처리하는 대체 후보(fallback model)로, 그 대체가 같은 provider가 아니라 다른 provider로 넘어가는 경우(provider fallback)를 포함한, 확신도가 아니라 실패 신호에 반응해 전환하는 개념입니다.",
+      "원래 고른 model이 timeout·rate limit·5xx 같은 실행 실패를 겪었을 때 대신 요청을 처리하는 대체 후보(fallback model)다. 대체가 같은 provider가 아닌 다른 provider로 넘어가는 경우(provider fallback)까지 포함하며, 확신도가 아니라 실패 신호를 보고 전환한다.",
     canonicalHref: "/cs/ai/llm-gateway-and-model-routing#fallback-model",
   },
   "retry-with-backoff": {
@@ -28072,7 +28072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Request retry with exponential backoff and jitter",
     aliases: ["Request Retry", "Retry with Backoff"],
     definition:
-      "실패한 요청을 같은 대상에 다시 보내는 request retry를, 시도 횟수마다 대기 시간을 두 배씩 늘리고(exponential backoff) 상한을 두어 자른 뒤 무작위 jitter를 곱해 여러 client의 재시도 시점이 겹치지 않게 흩어 놓는 정책입니다.",
+      "실패한 요청을 같은 대상에 다시 보내는 request retry를 두고, 시도할 때마다 대기 시간을 두 배씩 늘리되(exponential backoff) 상한에서 자른 뒤 무작위 jitter를 곱해 여러 client의 재시도 시점이 겹치지 않게 흩어 놓는 정책이다.",
     canonicalHref:
       "/cs/ai/rate-limiting-and-reliability-patterns#retry-backoff",
   },
@@ -28083,7 +28083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Circuit breaker (closed/open/half-open) and health check",
     aliases: ["Circuit Breaker", "Health Check"],
     definition:
-      "반복되는 실패 앞에서 이후 요청을 backend로 보내지 않고 즉시 실패시키는 circuit breaker가 closed(정상 통과)·open(즉시 실패)·half-open(시험 요청) 세 상태를 오가고, 이와 별도로 backend가 지금 요청을 처리할 수 있는 상태인지 주기적으로 확인하는 health check를 함께 두는 방어 장치입니다.",
+      "실패가 반복되면 뒤의 요청을 backend로 보내지 않고 바로 실패시키는 circuit breaker가 closed(정상 통과)·open(즉시 실패)·half-open(시험 요청) 세 상태를 오가고, 이와 따로 backend가 지금 요청을 처리할 수 있는 상태인지 주기적으로 확인하는 health check를 함께 두는 방어 장치다.",
     canonicalHref:
       "/cs/ai/rate-limiting-and-reliability-patterns#circuit-breaker-health-check",
   },
@@ -28102,7 +28102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Leaky Bucket",
     ],
     definition:
-      "일정 시간 동안 허용할 처리량에 상한을 두는 rate limiting을 무엇을 세느냐(요청 수인 request rate limit, token 수인 token rate limit, 동시 진행 건수인 concurrency limit)로 나누고, 그 상한을 실제로 구현하는 표준 알고리즘인 token bucket(일정 속도로 채우는 통에서 소비)과 leaky bucket(고정 속도로만 흘려보내는 큐)을 포함한 개념입니다.",
+      "일정 시간에 허용할 처리량에 상한을 두는 rate limiting을 무엇을 세느냐(요청 수인 request rate limit, token 수인 token rate limit, 동시 진행 건수인 concurrency limit)로 나누고, 그 상한을 실제로 구현하는 표준 알고리즘인 token bucket(일정 속도로 채우는 통에서 소비)과 leaky bucket(고정 속도로만 흘려보내는 큐)까지 아우른 개념이다.",
     canonicalHref:
       "/cs/ai/rate-limiting-and-reliability-patterns#rate-limiting-algorithms",
   },
@@ -28113,7 +28113,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Load shedding and admission policy",
     aliases: ["Load Shedding", "Admission Policy"],
     definition:
-      "시스템이 감당 범위를 넘었을 때 일부 요청을 의도적으로 거절해 나머지 요청의 정상 처리를 지키는 load shedding과, 그때 어떤 요청을 먼저 거절할지 정하는 규칙(admission policy)을 하나로 묶은, 요청이 스케줄러에 들어가기 전 문 앞 단계의 절차입니다.",
+      "시스템이 감당 범위를 넘었을 때 일부 요청을 일부러 거절해 나머지 요청의 정상 처리를 지키는 load shedding과, 그때 어떤 요청을 먼저 거절할지 정하는 규칙(admission policy)을 하나로 묶은 절차로, 요청이 스케줄러에 들어가기 전 문 앞 단계에 있다.",
     canonicalHref:
       "/cs/ai/rate-limiting-and-reliability-patterns#load-shedding-and-admission",
   },
@@ -28131,7 +28131,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Reliability",
     ],
     definition:
-      "시스템이 계속 올바르게 동작하는 정도(reliability)라는 최상위 목표를, 중복 구성으로 서비스를 계속 응답하게 하는 목표(HA)와 장애에도 계속 정상 동작하는 능력(fault tolerance)이 정의하고, 주 구성 요소 장애 시 예비로 트래픽을 옮기는 절차(failover)와 전체 기능 대신 일부 기능을 줄여 서비스를 유지하는 방식(graceful degradation)이 실제로 달성하는 구조입니다.",
+      "시스템이 계속 올바르게 동작하는 정도(reliability)라는 최상위 목표를, 중복 구성으로 서비스가 계속 응답하게 하는 목표(HA)와 장애에도 계속 정상으로 동작하는 능력(fault tolerance)이 정의하고, 주 구성 요소 장애 때 예비로 트래픽을 옮기는 절차(failover)와 전체 기능 대신 일부 기능을 줄여 서비스를 지키는 방식(graceful degradation)이 실제로 이루는 구조다.",
     canonicalHref:
       "/cs/ai/rate-limiting-and-reliability-patterns#graceful-degradation-and-failover",
   },
@@ -28332,7 +28332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Retrieval-Augmented Generation (RAG)",
     aliases: ["RAG"],
     definition:
-      "LLM이 학습 시점에 고정된 가중치만으로 답을 만드는 대신, 질문마다 외부 knowledge base에서 관련 문서를 검색해 그 내용을 prompt context에 넣고 그 위에서 답을 생성하게 하는 아키텍처로, 모델을 재학습하지 않고도 최신 정보나 사설 데이터를 답변에 반영할 수 있는 대신 검색이 가져온 근거가 틀리면 생성 단계가 그 오류를 그대로 옮깁니다.",
+      "LLM이 학습 시점에 굳은 가중치만으로 답하는 대신, 질문마다 외부 knowledge base에서 관련 문서를 검색해 prompt context에 넣고 그 위에서 답하게 하는 architecture다. 모델을 다시 학습하지 않고도 최신 정보나 사설 데이터를 답에 담을 수 있지만, 검색이 가져온 근거가 틀리면 생성 단계가 그 오류를 그대로 옮긴다.",
     canonicalHref: "/cs/ai/rag-pipeline#overview",
   },
   "document-frequency": {
@@ -28400,7 +28400,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Teacher model · student model · knowledge distillation framework",
     aliases: ["Teacher Model", "Student Model"],
     definition:
-      "이미 학습을 마치고 gradient 없이 target만 제공하는 teacher model, 그 신호를 재현하도록 실제로 backprop되는 student model, 그리고 이 둘 사이에서 공유 가능한 signal(logit·feature·sequence)로 teacher의 학습된 함수를 원 학습 dataset 없이도 student에 전달하는 전체 절차를 knowledge distillation이라고 부르는 최상위 관계 정의입니다.",
+      "학습을 마쳐 gradient 없이 target만 내주는 teacher model, 그 신호를 재현하도록 실제로 backprop을 받는 student model, 둘 사이에서 함께 쓸 수 있는 signal(logit·feature·sequence)이 있다. 이 셋으로 teacher가 배운 함수를 원래 학습 dataset 없이도 student에게 전하는 절차 전체를 knowledge distillation이라고 부르는 최상위 관계 정의다.",
     canonicalHref: "/cs/ai/knowledge-distillation#overview",
   },
   "distillation-scope-taxonomy": {
@@ -28410,7 +28410,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Task-specific distillation vs. capability distillation scope",
     aliases: ["Task-Specific Distillation", "Capability Distillation"],
     definition:
-      "배포할 task 하나의 held-out 정확도만으로 승인할 수 있는 task-specific distillation과, teacher가 여러 task에 걸쳐 가진 일반 능력을 옮겨 benchmark suite 평균으로 검증해야 하는 capability distillation을 구분해, distillation이 어떻게(logit·feature·sequence) 전달되는지와 별개로 무엇을 목표 범위로 삼는지를 고르는 축입니다.",
+      "배포할 task 하나의 held-out 정확도만으로 승인할 수 있는 task-specific distillation과, teacher가 여러 task에 걸쳐 지닌 일반 능력을 옮겨 benchmark suite 평균으로 검증해야 하는 capability distillation을 나눈다. 신호를 어떻게(logit·feature·sequence) 전달하느냐와는 별개로 무엇을 목표 범위로 삼을지 고르는 축이다.",
     canonicalHref: "/cs/ai/knowledge-distillation#distillation-scope",
   },
   "ptq-vs-qat-tradeoff": {
@@ -28425,7 +28425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Quantization-Aware Training",
     ],
     definition:
-      "PTQ(post-training quantization)는 학습이 끝난 checkpoint를 고정한 채 calibration만으로 scale을 정해 배포 전 한 번 변환하고, QAT(quantization-aware training)는 forward에 fake quantization을 넣어 optimizer가 quantization error를 직접 보면서 weight를 다시 학습하는 방법으로, 두 방식은 quantization error를 학습이 끝난 뒤에 다루는지 학습 도중에 다루는지에서 갈립니다.",
+      "PTQ(post-training quantization)는 학습이 끝난 checkpoint를 고정한 채 calibration만으로 scale을 정해 배포 전에 한 번 변환한다. QAT(quantization-aware training)는 forward에 fake quantization을 넣어 optimizer가 quantization error를 직접 보면서 weight를 다시 학습한다. 두 방식은 quantization error를 학습이 끝난 뒤에 다루느냐 학습 도중에 다루느냐에서 갈린다.",
     canonicalHref: "/cs/ai/ptq-calibration#quantization-axes",
   },
   "weight-vs-activation-quantization-target": {
@@ -28435,7 +28435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Weight vs activation quantization target",
     aliases: ["Weight Quantization", "Activation Quantization"],
     definition:
-      "같은 quantizer를 어느 tensor에 적용하는지로 갈리는 축으로, weight quantization은 학습이 끝나 값이 고정된 weight tensor만 낮은 정밀도로 저장하고 activation quantization은 매 forward마다 새로 계산되는 activation tensor까지 낮은 정밀도로 바꾸며, activation은 입력에 따라 range가 흔들려 weight보다 다루기 어렵습니다.",
+      "같은 quantizer를 어느 tensor에 적용하는지에서 갈리는 축이다. weight quantization은 학습이 끝나 값이 고정된 weight tensor만 낮은 정밀도로 저장하고, activation quantization은 forward마다 새로 계산되는 activation tensor까지 낮은 정밀도로 바꾼다. activation은 입력에 따라 range가 흔들려 weight보다 다루기 어렵다.",
     canonicalHref: "/cs/ai/ptq-calibration#quantization-axes",
   },
   "dynamic-vs-static-activation-quantization": {
@@ -28450,7 +28450,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Calibration Set",
     ],
     definition:
-      "Activation quantization의 scale을 언제 정하는지로 갈리는 방식으로, dynamic quantization은 매 forward마다 그 순간의 min/max를 관측해 scale을 실행 시 계산하고 static quantization은 배포 전 calibration dataset(실제 traffic을 대표하는 입력 표본)을 흘려 관측한 range로 scale을 미리 고정하며, static이 매 호출 관측 비용을 없애는 대신 calibration dataset이 실제 분포를 덮지 못하면 scale이 어긋납니다.",
+      "activation quantization의 scale을 언제 정하는지에서 갈리는 방식이다. dynamic quantization은 forward마다 그 순간의 min/max를 관측해 scale을 실행 중에 계산하고, static quantization은 배포 전에 calibration dataset(실제 traffic을 대표하는 입력 표본)을 흘려 관측한 range로 scale을 미리 고정한다. static은 매 호출의 관측 비용을 없애는 대신, calibration dataset이 실제 분포를 덮지 못하면 scale이 어긋난다.",
     canonicalHref: "/cs/ai/ptq-calibration#dynamic-static-outliers",
   },
   "outlier-activation-and-handling": {
@@ -28460,7 +28460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Outlier activation · outlier handling",
     aliases: ["Outlier Activation", "Outlier Handling"],
     definition:
-      "특정 channel의 activation 값이 나머지보다 훨씬 커지는 outlier activation은 그 channel 하나가 tensor 전체의 min/max와 scale을 정해버려 나머지 channel의 quantization error를 키우는 문제이며, outlier handling은 SmoothQuant처럼 activation과 weight 사이에 동등한 channel scaling을 넣어 난이도를 weight로 옮기거나 AWQ처럼 channel마다 활성화 크기에 비례한 scale을 따로 둬 salient weight를 보호하는 방법들을 가리킵니다.",
+      "특정 channel의 activation 값이 나머지보다 훨씬 커지는 outlier activation은, 그 channel 하나가 tensor 전체의 min/max와 scale을 정해 버려 나머지 channel의 quantization error를 키우는 문제다. outlier handling은 SmoothQuant처럼 activation과 weight 사이에 동등한 channel scaling을 넣어 난이도를 weight로 옮기거나, AWQ처럼 channel마다 활성화 크기에 비례한 scale을 따로 두어 salient weight를 지키는 방법들을 가리킨다.",
     canonicalHref: "/cs/ai/ptq-calibration#dynamic-static-outliers",
   },
   "model-compression-and-pruning-taxonomy": {
@@ -28858,7 +28858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Overfitting",
     definition:
-      "Model이 training data의 noise·특수성까지 학습해 training error는 계속 낮아지지만 unseen data의 error는 오히려 커지는 현상입니다. Split leakage·pipeline mismatch·label noise·distribution shift 같은 다른 원인을 모두 배제하고 training error가 낮은데도 gap이 남을 때만 이 이름을 붙이며, regularization은 이 현상을 줄이기 위해 model의 자유도나 update 경로를 의도적으로 제한하는 개입입니다.",
+      "Model이 training data의 noise·특수성까지 학습해 training error는 계속 낮아지는데 unseen data의 error는 오히려 커지는 현상이다. Split leakage·pipeline mismatch·label noise·distribution shift 같은 다른 원인을 모두 배제하고, training error가 낮은데도 gap이 남을 때만 이 이름을 붙인다. Regularization은 이 현상을 줄이려고 model의 자유도나 update 경로를 일부러 제한하는 개입이다.",
     canonicalHref: "/cs/ai/regularization-practice#audit",
   },
   "gemmini-pe-mac-atom": {
@@ -29313,7 +29313,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "학습 목표별 능력 프로필",
     definition:
-      "같은 아키텍처라도 무엇을 정답으로 삼아 학습했는지에 따라 얼린 표현과 시스템 출력이 달라진다는 관점입니다. 자기지도 인코더·이미지 텍스트 인코더·프롬프트 분할 시스템의 역할과 경계를 구분합니다.",
+      "같은 아키텍처라도 무엇을 정답으로 삼아 학습했느냐에 따라 얼린 표현과 시스템 출력이 달라진다는 관점이다. 자기지도 인코더·이미지 텍스트 인코더·프롬프트 분할 시스템의 역할과 경계를 구분한다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#objective-axes",
   },
   "text-alignment-as-separate-capability": {
@@ -29322,7 +29322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "텍스트 정렬은 별도 능력",
     definition:
-      "문장으로 이미지를 질의할 수 있는 능력이 백본의 자연스러운 성질이 아니라 그 목표로 학습했을 때만 생긴다는 구분입니다. 사후에 정렬을 붙이면 성능은 백본이 아니라 그 단계의 데이터와 목표가 정합니다.",
+      "문장으로 이미지를 질의하는 능력은 백본이 저절로 갖는 성질이 아니라 그 목표로 학습했을 때만 생긴다는 구분이다. 사후에 정렬을 붙이면 성능은 백본이 아니라 그 단계의 데이터와 목표가 정한다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#text-aligned",
   },
   "task-to-backbone-family-mapping": {
@@ -29331,7 +29331,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "과제에서 계열로 가는 매핑",
     definition:
-      "질의 형태와 출력 형태, 자리 정보 필요 여부라는 세 질문으로 후보 계열을 좁히는 절차입니다. 도메인이 학습 분포에서 멀면 이 매핑보다 실측이 앞섭니다.",
+      "질의 형태, 출력 형태, 자리 정보가 필요한지라는 세 질문으로 후보 계열을 좁히는 절차다. 도메인이 학습 분포에서 멀면 이 매핑보다 실측이 앞선다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#task-mapping",
   },
   "frozen-probe-selection-experiment": {
@@ -29340,7 +29340,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "얼린 표현 기반 선택 실측",
     definition:
-      "후보 인코더를 고정한 채 같은 상품 검색 성능·촬영 변형 견고성·목표 장비의 지연과 메모리를 같은 조건에서 재는 작은 비교 실험입니다.",
+      "후보 인코더를 고정한 채, 같은 상품 검색 성능·촬영 변형 견고성·목표 장비의 지연과 메모리를 같은 조건에서 재는 작은 비교 실험이다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#measure-first",
   },
   "probe-protocol-comparability": {
@@ -29349,7 +29349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "실측 조건의 비교 가능성",
     definition:
-      "후보 비교가 성립하려면 백본을 제외한 모든 설정이 같아야 한다는 요구입니다. 조건을 완전히 맞춘 비교와 각 모델 권장 설정을 쓴 비교는 서로 다른 질문에 답하므로 섞으면 안 됩니다.",
+      "후보 비교가 성립하려면 백본 말고 모든 설정이 같아야 한다는 요구다. 조건을 완전히 맞춘 비교와 모델마다의 권장 설정을 쓴 비교는 서로 다른 질문에 답하므로 섞으면 안 된다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#probe-protocol",
   },
   "backbone-switch-cost": {
@@ -29358,7 +29358,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "백본 교체 비용",
     definition:
-      "백본을 바꿀 때 드는 재색인 시간, 전환 기간의 이중 저장, 그리고 벡터 분포에 묶인 임계값 재조정을 함께 세는 관점입니다. 이 비용이 성능 차이보다 큰 경우가 흔합니다.",
+      "백본을 바꿀 때 드는 재색인 시간, 전환 기간의 이중 저장, 벡터 분포에 묶인 임계값 재조정을 함께 세는 관점이다. 이 비용이 성능 차이보다 큰 경우가 흔하다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#cost-and-switch",
   },
   "backbone-decision-order": {
@@ -29367,7 +29367,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "백본 선택의 판단 순서",
     definition:
-      "과제를 한 문장으로 적고, 계열로 후보를 좁히고, 같은 조건에서 재고, 교체 비용을 더해 결정하는 순서입니다. 순서를 뒤집으면 평가 조건 차이가 가려지고 되돌리기 어려운 선택이 됩니다.",
+      "과제를 한 문장으로 적고, 계열로 후보를 좁히고, 같은 조건에서 재고, 교체 비용을 더해 정하는 순서다. 순서를 뒤집으면 평가 조건의 차이가 가려지고 되돌리기 어려운 선택이 된다.",
     canonicalHref: "/cs/ai/vision-backbone-selection#decision-gate",
   },
   "training-residency-set": {
@@ -48712,7 +48712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "마이크로스케일링(MX) 블록 형식: 값 k개가 배율 하나를 나눠 쓴다",
     aliases: ["Microscaling format", "OCP MX specification", "MXFP4"],
     definition:
-      "블록 하나를 배율 자료형, 원소 자료형, 블록 크기 k 세 부품으로 정의하고 k개 원소가 배율 하나를 공유하게 하는 OCP 사양의 형식입니다. 블록은 배율 w비트에 원소 k × d비트이며 4비트 부동소수 원소에 8비트 지수 배율, 블록 32개를 묶은 것이 MXFP4로 값당 4 + 8/32 = 4.25비트입니다.",
+      "블록 하나를 배율 자료형, 원소 자료형, 블록 크기 k 세 부품으로 정의하고 k개 원소가 배율 하나를 함께 쓰게 하는 OCP 사양의 형식이다. 블록은 배율 w비트에 원소 k × d비트이며, 4비트 부동소수 원소에 8비트 지수 배율을 두고 블록 32개를 묶은 것이 MXFP4로 값당 4 + 8/32 = 4.25비트다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#names",
   },
   "mx-power-of-two-scale-conversion": {
@@ -48722,7 +48722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "2의 거듭제곱 배율 변환: 최댓값 이하의 2의 거듭제곱 ÷ 4",
     aliases: ["E8M0 scale", "MX conversion rule"],
     definition:
-      "블록 최댓값 이하의 가장 큰 2의 거듭제곱을 원소 형식이 표현하는 가장 큰 2의 거듭제곱(4비트 형식은 4)으로 나눈 값을 배율로 삼고, 나눈 값을 가장 가까운 짝수 반올림으로 눈금에 옮기며 눈금 끝을 넘으면 최대 크기로 자르는 사양의 변환 규칙입니다. 배율을 지수 8비트(E8M0)로만 담을 수 있지만 최댓값이 눈금 끝에 못 미치거나 잘려 오차가 부동소수 배율보다 커질 수 있습니다.",
+      "블록 최댓값 이하의 가장 큰 2의 거듭제곱을 원소 형식이 표현하는 가장 큰 2의 거듭제곱(4비트 형식은 4)으로 나눠 배율로 삼고, 나눈 값을 가장 가까운 짝수 반올림으로 눈금에 옮기며 눈금 끝을 넘으면 최대 크기로 자르는 사양의 변환 규칙이다. 배율을 지수 8비트(E8M0)만으로 담을 수 있지만, 최댓값이 눈금 끝에 못 미치거나 잘려 오차가 부동소수 배율보다 커질 수 있다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#hand-quantize",
   },
   "nvfp4-two-level-block-scale": {
@@ -48732,7 +48732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "블록 16개 · E4M3 블록 배율 · FP32 텐서 배율의 두 겹 배율",
     aliases: ["E4M3 block scale", "Two-level scaling in 4-bit float"],
     definition:
-      "4비트 원소 16개마다 8비트 부동소수(E4M3) 배율 하나를 두고 텐서 전체에 32비트 배율을 하나 더 두는 NVIDIA의 형식 설계입니다. 블록 배율이 소수 값을 가져 최댓값을 눈금 끝에 가깝게 맞추고 블록이 절반이라 이상치의 피해가 좁아지지만, 값당 4.5비트로 표준 4.25비트보다 0.25비트 더 듭니다.",
+      "4비트 원소 16개마다 8비트 부동소수(E4M3) 배율 하나를 두고 텐서 전체에 32비트 배율을 하나 더 두는 NVIDIA의 형식 설계다. 블록 배율이 소수 값을 가질 수 있어 최댓값을 눈금 끝에 가깝게 맞추고 블록이 절반이라 이상치의 피해가 좁아지지만, 값당 4.5비트로 표준 4.25비트보다 0.25비트가 더 든다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#names",
   },
   "block-size-outlier-isolation": {
@@ -48742,7 +48742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "블록 크기와 이웃 이상치: 큰 블록은 작은 값을 지운다",
     aliases: ["Outlier isolation by block size", "Neighbor outlier erasure"],
     definition:
-      "같은 블록의 이상치 하나가 배율을 키워 나머지 작은 값이 눈금 첫 칸 아래로 떨어져 0이 되는 현상이고, 블록을 작게 나누면 이상치의 피해가 자기 블록 안에 갇힙니다. 네 값 (0.02, 0.11, −0.30, 0.07)이 이웃의 3.0과 한 블록이면 배율 0.5로 (0, 0, −0.25, 0)이 되어 오차 제곱합이 자기 블록의 약 133배입니다.",
+      "같은 블록의 이상치 하나가 배율을 키워 나머지 작은 값이 눈금 첫 칸 아래로 떨어져 0이 되는 현상이며, 블록을 작게 나누면 이상치의 피해가 자기 블록 안에 갇힌다. 네 값 (0.02, 0.11, −0.30, 0.07)이 이웃의 3.0과 한 블록이면 배율 0.5로 (0, 0, −0.25, 0)이 되어 오차 제곱합이 자기 블록의 약 133배다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#block-size",
   },
   "effective-bits-per-value-with-scale": {
@@ -48752,7 +48752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "값당 유효 비트: 4 + 배율 비트 ÷ 블록 크기",
     aliases: ["Effective bits per value", "4.25 bits and 4.5 bits per value"],
     definition:
-      "블록 형식의 값당 저장 비트를 원소 비트에 배율 비트를 블록 크기로 나눈 몫을 더해 세는 방법입니다. 표준 MX는 4 + 8/32 = 4.25, NVFP4는 4 + 8/16 = 4.5로 16비트의 약 3.76배·3.56배 작고, 270억 개 파라미터 모델은 각각 14.3GB·15.2GB입니다. 텐서 배율 하나는 반올림에도 잡히지 않습니다.",
+      "블록 형식의 값당 저장 비트를, 원소 비트에 배율 비트를 블록 크기로 나눈 몫을 더해 세는 방법이다. 표준 MX는 4 + 8/32 = 4.25, NVFP4는 4 + 8/16 = 4.5로 16비트의 약 3.76배·3.56배 작고, 270억 개 파라미터 모델은 각각 14.3GB·15.2GB다. 텐서 배율 하나는 반올림에도 잡히지 않는다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#bits",
   },
   "nvfp4-kv-cache-byte-count": {
@@ -48762,7 +48762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "4비트 KV 한 칸의 바이트: 잠재 512값만 4.5비트면 352바이트",
     aliases: ["NVFP4 KV cache bytes", "kv_cache_dtype nvfp4"],
     definition:
-      "잠재 압축 어텐션 모델의 KV 한 칸에서 잠재 512값을 4.5비트(256바이트 + 배율 32바이트 = 288바이트)로, 위치용 64값을 8비트(64바이트)로 저장해 576바이트를 352바이트(39% 감소)로 줄이는 계산입니다. 어텐션 전에 8비트로 되돌리는 구현이라 곱셈은 8비트이고 이득은 저장 공간과 읽기 대역폭에만 있으며 층 유형별로 정밀도를 달리하는 설정도 있습니다.",
+      "잠재 압축 어텐션 모델의 KV 한 칸에서 잠재 512값을 4.5비트(256바이트 + 배율 32바이트 = 288바이트)로, 위치용 64값을 8비트(64바이트)로 저장해 576바이트를 352바이트(39% 감소)로 줄이는 계산이다. 어텐션 전에 8비트로 되돌리는 구현이라 곱셈은 8비트이고 이득은 저장 공간과 읽기 대역폭에만 있으며, 층 유형에 따라 정밀도를 달리하는 설정도 있다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#kv",
   },
   "fp4-training-deployment-routes": {
@@ -48772,7 +48772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "4비트 배포의 세 갈래: 후처리, 양자화 인지 학습, 처음부터 4비트 학습",
     aliases: ["FP4 post-training quantization vs QAT vs pretraining", "FP4 deployment routes"],
     definition:
-      "4비트 형식을 모델에 입히는 방법이 학습이 끝난 8비트 체크포인트의 후처리, 후속 학습에서 양자화 오차를 노출하는 양자화 인지 학습, 처음부터 4비트로 하는 사전학습으로 나뉘며, 학습 없이 바로 변환하면 품질이 크게 떨어진다는 2023년 결과에서 무게가 뒤쪽으로 옮겨 갔다는 흐름입니다. 각 갈래의 수치는 한 모델·한 조건의 공급자 보고입니다.",
+      "4비트 형식을 모델에 입히는 방법은 학습이 끝난 8비트 체크포인트의 후처리, 후속 학습에서 양자화 오차를 노출하는 양자화 인지 학습, 처음부터 4비트로 하는 사전학습으로 나뉜다. 학습 없이 바로 변환하면 품질이 크게 떨어진다는 2023년 결과에서 무게가 뒤쪽으로 옮겨 갔다는 흐름이며, 각 갈래의 수치는 한 모델·한 조건의 공급자 보고다.",
     canonicalHref: "/cs/ai/block-scaled-fp4-formats#practice",
   },
   "small-model-parameter-budget": {
@@ -48852,7 +48852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공개 모델 적응의 결핍 네 가지: 지식·형식·능력·비용",
     aliases: ["Adaptation shortfall types"],
     definition:
-      "모델이 내 일에서 틀린다는 말을 모르는 사실(지식), 틀린 말투와 출력 형식(형식), 근거가 있어도 틀리는 풀이(능력), 정답과 무관하게 맞지 않는 건당 가격과 지연(비용)으로 나눈 것입니다. 앞의 셋은 틀린 답을 한 건씩 읽어 분류하고 합이 틀린 답 수와 맞아야 하며, 비용은 틀린 답 목록에 나타나지 않습니다.",
+      "모델이 내 일에서 틀린다는 말을 모르는 사실(지식), 틀린 말투와 출력 형식(형식), 근거가 있어도 틀리는 풀이(능력), 정답과 무관하게 맞지 않는 건당 가격과 지연(비용)으로 나눈 것이다. 앞의 셋은 틀린 답을 한 건씩 읽어 분류하며 합이 틀린 답 수와 맞아야 하고, 비용은 틀린 답 목록에 나타나지 않는다.",
     canonicalHref: "/cs/ai/model-adaptation-project-map#shortfall",
   },
   "adaptation-fork-not-ladder": {
@@ -48862,7 +48862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적응 수단은 사다리가 아니라 결핍별 갈림길",
     aliases: ["Adaptation methods are a fork, not a ladder"],
     definition:
-      "프롬프트, 검색, LoRA, 전체 미세조정, 증류를 비용 순으로 세울 수는 있지만 위로 올라가는 순서는 아니며, 지식 결핍은 검색으로, 형식 결핍은 LoRA로, 능력 결핍은 라벨 붙은 글로 미세조정하는 식으로 결핍마다 갈립니다. 먼저 쓰는 수단이 안 될 때만 다음을 고려하고 그 판단은 기준선과 비교한 점수로 합니다.",
+      "프롬프트, 검색, LoRA, 전체 미세조정, 증류를 비용 순으로 세울 수는 있지만 위로 올라가는 순서는 아니며, 지식 결핍은 검색으로, 형식 결핍은 LoRA로, 능력 결핍은 라벨 붙은 글로 미세조정하는 식으로 결핍마다 갈린다. 먼저 쓰는 수단이 안 될 때만 다음을 고려하고, 그 판단은 기준선과 비교한 점수로 한다.",
     canonicalHref: "/cs/ai/model-adaptation-project-map#fork",
   },
   "adaptation-material-shape": {
@@ -48872,7 +48872,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수단이 정하는 학습 자료 한 줄의 모양",
     aliases: ["Training material shape by method"],
     definition:
-      "같은 사실에서 출발해도 검색은 출처가 붙은 문서 조각, LoRA는 대화 한 건, 분류 미세조정은 글과 라벨, 증류는 큰 모델이 단 답을 한 줄로 요구해서 수단을 바꾸면 모아 둔 자료를 못 쓰게 됩니다. 모델마다 정해진 채팅 템플릿으로 감싸는 일은 수단이 아니라 기반 모델이 정합니다.",
+      "같은 사실에서 출발해도 검색은 출처가 붙은 문서 조각, LoRA는 대화 한 건, 분류 미세조정은 글과 라벨, 증류는 큰 모델이 단 답을 한 줄로 요구하므로 수단을 바꾸면 모아 둔 자료를 못 쓰게 된다. 모델마다 정해진 채팅 템플릿으로 감싸는 일은 수단이 아니라 기반 모델이 정한다.",
     canonicalHref: "/cs/ai/model-adaptation-project-map#materials",
   },
   "baseline-first-evaluation-set": {
@@ -48882,7 +48882,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "평가셋과 기준선을 학습보다 먼저 만들기",
     aliases: ["Evaluation set and baseline before training"],
     definition:
-      "질문과 정답과 근거를 한 줄에 담은 평가셋을 자료보다 먼저 만들고, 공개 모델을 프롬프트만으로 풀게 한 점수를 모델 판과 프롬프트와 함께 기준선 파일로 적어 두는 방법입니다. 이 점수가 없으면 학습한 모델이 나아졌는지 말할 수 없고 틀린 답을 결핍별로 나눌 수도 없습니다.",
+      "질문과 정답과 근거를 한 줄에 담은 평가셋을 자료보다 먼저 만들고, 공개 모델을 프롬프트만으로 풀게 한 점수를 모델 판과 프롬프트와 함께 기준선 파일로 적어 두는 방법이다. 이 점수가 없으면 학습한 모델이 나아졌는지 말할 수 없고 틀린 답을 결핍별로 나눌 수도 없다.",
     canonicalHref: "/cs/ai/model-adaptation-project-map#lap",
   },
   "adaptation-project-lap-files": {
@@ -48892,7 +48892,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적응 프로젝트 한 바퀴: 열두 걸음과 걸음마다 남는 파일",
     aliases: ["Model adaptation project lap"],
     definition:
-      "평가셋, 기준선, 오류 분류, 수단, 기반 모델, 자료, 분할, 학습 형식, 어댑터, 평가 결과, 내보낸 모델, 서빙 기록의 열두 걸음을 앞 파일이 뒤 걸음의 입력이 되도록 이은 흐름입니다. 시간은 학습보다 평가셋과 자료에 몰리고, 서빙에서 모은 틀린 답이 다음 바퀴의 평가셋 후보가 됩니다.",
+      "평가셋, 기준선, 오류 분류, 수단, 기반 모델, 자료, 분할, 학습 형식, 어댑터, 평가 결과, 내보낸 모델, 서빙 기록의 열두 걸음을 앞 파일이 뒤 걸음의 입력이 되도록 이은 흐름이다. 시간은 학습보다 평가셋과 자료에 몰리며, 서빙에서 모은 틀린 답이 다음 바퀴의 평가셋 후보가 된다.",
     canonicalHref: "/cs/ai/model-adaptation-project-map#lap",
   },
   "base-model-filter-order": {
@@ -48902,7 +48902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기반 모델 고르기: 확인 비용이 싼 순서로 걸러 내기",
     aliases: ["Base model selection filter order"],
     definition:
-      "후보 모델을 이용 조건, 장비, 한국어 토큰 효율, 모델 카드와 채팅 템플릿 순으로 확인 비용이 싼 것부터 걸러 내고 마지막에 남은 둘만 내 평가셋을 풀게 해 점수가 높은 쪽을 기준선으로 삼는 순서입니다. 앞쪽 확인은 모델을 내려받지 않아도 되어 평가셋을 돌리는 횟수를 줄입니다.",
+      "후보 모델을 이용 조건, 장비, 한국어 토큰 효율, 모델 카드와 채팅 템플릿 순으로 확인 비용이 싼 것부터 걸러 내고, 마지막에 남은 둘만 내 평가셋을 풀게 해 점수가 높은 쪽을 기준선으로 삼는 순서다. 앞쪽 확인은 모델을 내려받지 않아도 되어 평가셋을 돌리는 횟수를 줄인다.",
     canonicalHref: "/cs/ai/base-model-selection#funnel",
   },
   "open-model-license-three-actions": {
@@ -48912,7 +48912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공개 모델 라이선스를 세 행동으로 읽기",
     aliases: ["Reading open-weight licenses by action"],
     definition:
-      "라이선스 이름 대신 원문에서 내 서비스 안에서 쓰기, 모델이나 API를 남에게 제공하기, 출력으로 다른 모델 학습하기 세 행동이 허용·조건부·금지 중 무엇인지 찾아 적는 읽기입니다. 허용형, 비상업 전용, 규모 기준, 제3자 제공 기준, 이름·표시 의무처럼 조건의 모양이 제각각이라 이름만으로는 알 수 없습니다.",
+      "라이선스 이름 대신 원문에서 내 서비스 안에서 쓰기, 모델이나 API를 남에게 제공하기, 출력으로 다른 모델 학습하기 세 행동이 허용·조건부·금지 중 무엇인지 찾아 적는 읽기다. 허용형, 비상업 전용, 규모 기준, 제3자 제공 기준, 이름·표시 의무처럼 조건의 모양이 제각각이라 이름만으로는 알 수 없다.",
     canonicalHref: "/cs/ai/base-model-selection#license-read",
   },
   "derivative-model-definition-reading": {
@@ -48922,7 +48922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생 모델 정의가 내 어댑터에 닿는지 읽기",
     aliases: ["Derivative model definition in model licenses"],
     definition:
-      "라이선스가 파생 모델을 수정·개선·개작·파생 저작물로 정의하면 내가 학습한 LoRA 어댑터도 같은 조건을 받고, 출력으로 다른 모델을 만들거나 개선하는 일에 별도의 이름 접두나 금지가 붙는 라이선스도 있습니다. 사업 형태를 한 줄로 적어 읽을 조항을 줄입니다.",
+      "라이선스가 파생 모델을 수정·개선·개작·파생 저작물로 정의하면 내가 학습한 LoRA 어댑터도 같은 조건을 받고, 출력으로 다른 모델을 만들거나 개선하는 일에 별도의 이름 접두나 금지가 붙는 라이선스도 있다. 사업 형태를 한 줄로 적어 읽을 조항을 줄인다.",
     canonicalHref: "/cs/ai/base-model-selection#derivative",
   },
   "weight-memory-fit-estimate": {
@@ -48932,7 +48932,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가중치 몫으로 후보 거르기: 매개변수 수 × 바이트 수",
     aliases: ["Weight memory fit estimate"],
     definition:
-      "모델 저장소 정보의 매개변수 총합에 bf16 2바이트, 8비트 1바이트, 4비트 0.5바이트를 곱해 활성값과 여유를 뺀 가중치 몫과 견주는 필요조건 계산입니다. 이름의 숫자 대신 저장된 총합을 쓰고, 전문가 구조라도 가중치는 전부 메모리에 있어야 합니다.",
+      "모델 저장소 정보의 매개변수 총합에 bf16 2바이트, 8비트 1바이트, 4비트 0.5바이트를 곱해 활성값과 여유를 뺀 가중치 몫과 견주는 필요조건 계산이다. 이름의 숫자 대신 저장된 총합을 쓰며, 전문가 구조라도 가중치는 전부 메모리에 있어야 한다.",
     canonicalHref: "/cs/ai/base-model-selection#fit",
   },
   "korean-token-efficiency-check": {
@@ -48942,7 +48942,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "후보 토크나이저로 한국어 토큰 수 세어 보기",
     aliases: ["Korean token efficiency check"],
     definition:
-      "같은 한국어 문장과 같은 뜻의 영어 문장, 내 분야 용어를 후보 모델의 tokenizer.json으로 세어 한글 한 글자가 몇 토큰이 되는지 비교하는 확인입니다. 영어 위주 어휘는 한글을 바이트 조각으로 쪼개 같은 문장이 몇 배 많아지며, 토큰 수는 비용과 길이의 문제이고 품질은 20문항 눈 검사로 따로 잽니다.",
+      "같은 한국어 문장과 같은 뜻의 영어 문장, 내 분야 용어를 후보 모델의 tokenizer.json으로 세어 한글 한 글자가 몇 토큰이 되는지 비교하는 확인이다. 영어 위주 어휘는 한글을 바이트 조각으로 쪼개 같은 문장이 몇 배 많아지며, 토큰 수는 비용과 길이의 문제이고 품질은 20문항 눈 검사로 따로 잰다.",
     canonicalHref: "/cs/ai/base-model-selection#korean",
   },
   "chat-template-five-minute-check": {
@@ -48952,7 +48952,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "채팅 템플릿 5분 점검",
     aliases: ["Chat template check"],
     definition:
-      "후보 모델의 토크나이저에 대화 하나를 통과시켜 템플릿이 만든 문자열을 찍고, 대화의 시작·종료 토큰, 어시스턴트 차례의 표지, 답의 끝 토큰, 패딩 토큰이 정의돼 있는지 적어 두는 점검입니다. 학습 자료를 만들 때는 응답을 여는 표지를 끄고, 특수 토큰이 중복되지 않게 합니다.",
+      "후보 모델의 토크나이저에 대화 하나를 통과시켜 템플릿이 만든 문자열을 찍고, 대화의 시작·종료 토큰, 어시스턴트 차례의 표지, 답의 끝 토큰, 패딩 토큰이 정의돼 있는지 적어 두는 점검이다. 학습 자료를 만들 때는 응답을 여는 표지를 끄고 특수 토큰이 중복되지 않게 한다.",
     canonicalHref: "/cs/ai/base-model-selection#template",
   },
   "finetuning-record-shape-by-method": {
@@ -48962,7 +48962,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가르칠 것에 따라 정해지는 학습 파일 한 줄의 모양",
     aliases: ["Training record shape by method", "SFT record format"],
     definition:
-      "같은 원자료라도 무엇을 가르치느냐에 따라 한 줄의 모양이 다릅니다. 말투·형식은 messages 대화 한 건, 분류기는 text와 label, 검색 임베딩은 질문과 정답 조각의 짝, 선호는 prompt·chosen·rejected입니다. 모양이 정해져야 어떤 출처에서 무엇을 뽑고 사람이 어느 칸을 채울지가 정해지며, 관리용 정보는 id로 짝을 지은 별도 파일에 둡니다.",
+      "같은 원자료라도 무엇을 가르치느냐에 따라 한 줄의 모양이 다르다. 말투·형식은 messages 대화 한 건, 분류기는 text와 label, 검색 임베딩은 질문과 정답 조각의 짝, 선호는 prompt·chosen·rejected다. 모양이 정해져야 어떤 출처에서 무엇을 뽑고 사람이 어느 칸을 채울지가 정해지며, 관리용 정보는 id로 짝을 지은 별도 파일에 둔다.",
     canonicalHref: "/cs/ai/finetuning-data-sourcing#shapes",
   },
   "finetuning-usable-yield-funnel": {
@@ -48972,7 +48972,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가진 건수와 쓸 수 있는 건수: 거르고 남는 건수 깔때기",
     aliases: ["Usable yield funnel", "Record attrition funnel"],
     definition:
-      "기록 12만 건에서 해결 표시, 개인정보 잔존 채널 제외, 근접 중복 제거, 평가셋 분리, 층화 추출, 사람 검수를 차례로 거치며 단계마다 남는 비율을 손으로 따라가 학습 자료의 실제 크기(2,200건)를 얻는 방법입니다. 개인정보 채널은 중복 제거 전에, 평가셋은 학습용을 고르기 전에 처리해야 새어 들어가지 않습니다.",
+      "기록 12만 건에서 해결 표시, 개인정보 잔존 채널 제외, 근접 중복 제거, 평가셋 분리, 층화 추출, 사람 검수를 차례로 거치며 단계마다 남는 비율을 손으로 따라가 학습 자료의 실제 크기(2,200건)를 얻는 방법이다. 개인정보 채널은 중복 제거 전에, 평가셋은 학습용을 고르기 전에 처리해야 새어 들어가지 않는다.",
     canonicalHref: "/cs/ai/finetuning-data-sourcing#funnel",
   },
   "finetuning-seed-type-list": {
@@ -48982,7 +48982,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "직접 쓰는 시드: 유형 목록과 작성 지침",
     aliases: ["Hand-written seed set", "Task type list"],
     definition:
-      "직접 쓰는 자료는 유형 목록(예: 12유형, 그중 하나는 답이 없는 질문)을 먼저 만들고 유형마다 몇 건씩(예: 5건) 씁니다. 작성 지침 한 쪽과 두 작성자의 같은 20건 교차 검토로 지침을 고칩니다. 이 시드는 학습의 주력이 아니라 합성의 씨앗이자 검수 기준입니다.",
+      "직접 쓰는 자료는 유형 목록(예: 12유형, 그중 하나는 답이 없는 질문)을 먼저 만들고 유형마다 몇 건씩(예: 5건) 쓴다. 작성 지침 한 쪽과 두 작성자의 같은 20건 교차 검토로 지침을 고친다. 이 시드는 학습의 주력이 아니라 합성의 씨앗이자 검수 기준이다.",
     canonicalHref: "/cs/ai/finetuning-data-sourcing#seed",
   },
   "finetuning-sample-size-reading": {
@@ -48992,7 +48992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건수 보고값을 조건과 함께 읽고 내 학습 곡선을 그리기",
     aliases: ["Reading sample-size reports", "Learning curve by data fraction"],
     definition:
-      "몇 건이면 되는지는 과제가 기반 모델이 아는 것에서 얼마나 먼지에 달려 있고, 보고값(1,000건, 범주당 8건, 질문-문단 1,000쌍 등)은 모델 크기·과제·평가 방법의 조건 안에서만 말할 수 있습니다. 내 자료를 4분의 1·2분의 1·전체의 부분 집합으로 나눠 같은 평가셋으로 재면 곡선이 휘는지 보이고, 평가셋 크기가 만드는 흔들림(200건에서 ±6.7%p)을 같이 읽어야 합니다.",
+      "몇 건이면 되는지는 과제가 기반 모델이 아는 것에서 얼마나 먼지에 달려 있으며, 보고값(1,000건, 범주당 8건, 질문-문단 1,000쌍 등)은 모델 크기·과제·평가 방법의 조건 안에서만 말할 수 있다. 내 자료를 4분의 1·2분의 1·전체의 부분 집합으로 나눠 같은 평가셋으로 재면 곡선이 휘는지 보이고, 평가셋 크기가 만드는 흔들림(200건에서 ±6.7%p)을 같이 읽어야 한다.",
     canonicalHref: "/cs/ai/finetuning-data-sourcing#counts",
   },
   "finetuning-source-ledger": {
@@ -49002,7 +49002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "출처 장부: 학습 줄마다 출처·라이선스·날짜를 id로 짝짓기",
     aliases: ["Source ledger", "Dataset provenance ledger"],
     definition:
-      "학습 파일과 같은 id를 쓰는 별도 파일에 줄마다 출처, 가져온 곳, 라이선스나 약관 조항, 가져온 날, 개인정보 처리 방법, 허락 범위를 적어 두는 기록입니다. 삭제 요청이나 라이선스 문제가 생기면 그 줄만 골라 지울 수 있게 하지만, 장부가 있다고 사용이 정당해지지는 않습니다.",
+      "학습 파일과 같은 id를 쓰는 별도 파일에 줄마다 출처, 가져온 곳, 라이선스나 약관 조항, 가져온 날, 개인정보 처리 방법, 허락 범위를 적어 두는 기록이다. 삭제 요청이나 라이선스 문제가 생기면 그 줄만 골라 지울 수 있게 하지만, 장부가 있다고 사용이 정당해지지는 않는다.",
     canonicalHref: "/cs/ai/finetuning-data-sourcing#ledger",
   },
   "robots-txt-not-access-authorization": {
@@ -49012,8 +49012,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "robots.txt는 접근 허가가 아니다",
     aliases: ["robots.txt", "Robots Exclusion Protocol", "RFC 9309"],
     definition:
-      "RFC 9309는 규칙이 서비스 최상위 경로의 /robots.txt에 있어야 한다고 하고, 이 규칙이 접근 허가의 한 형태가 아니라고 명시합니다. 웹 수집에서 robots.txt가 막지 않았다는 사실은 사이트 약관·저작권·개인정보 확인을 대신하지 못합니다.",
-    canonicalHref: "/cs/ai/finetuning-data-sourcing#sources",
+      "RFC 9309는 규칙이 서비스 최상위 경로의 /robots.txt에 있어야 한다고 하고, 이 규칙이 접근 허가의 한 형태가 아니라고 명시한다. 웹 수집에서 robots.txt가 막지 않았다는 사실은 사이트 약관·저작권·개인정보 확인을 대신하지 못한다.",
+    canonicalHref: "/cs/ai/finetuning-data-sourcing#origins",
   },
   "synthetic-diversity-axes-prompt": {
     id: "synthetic-diversity-axes-prompt",
@@ -49022,7 +49022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생성 지시문에 다양성 축을 변수로 넣기",
     aliases: ["Diversity axes in generation prompts", "Prompt variable axes"],
     definition:
-      "큰 모델에게 같은 지시를 반복하면 가장 흔한 쪽으로 몰립니다. 질문 유형, 말투, 난이도 같은 축을 호출마다 바꿔 끼우는 변수로 두면(12 × 4 × 3 = 144조합) 조각 1,800개가 조합마다 약 12.5번씩 돌아 쏠림이 줄고, 조각 문장을 베끼지 않게 하고 답 없는 질문을 일부 섞는 규칙을 같이 둡니다.",
+      "큰 모델에게 같은 지시를 반복하면 가장 흔한 쪽으로 몰린다. 질문 유형, 말투, 난이도 같은 축을 호출마다 바꿔 끼우는 변수로 두면(12 × 4 × 3 = 144조합) 조각 1,800개가 조합마다 약 12.5번씩 돌아 쏠림이 줄며, 조각 문장을 베끼지 않게 하고 답 없는 질문을 일부 섞는 규칙을 같이 둔다.",
     canonicalHref: "/cs/ai/synthetic-training-data-recipes#doc-to-qa",
   },
   "synthetic-round-trip-filter": {
@@ -49032,7 +49032,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "왕복 일관성 거르기: 만든 질문으로 검색해 원본이 나오는지",
     aliases: ["Round-trip consistency filter", "Round-trip filtering"],
     definition:
-      "문서 조각에서 질문을 만든 뒤 그 질문으로 검색해 원래 조각이 위쪽(예: 1위 또는 상위 3위)에 나오는 질문만 남기는 거르기입니다. 모호하거나 엉뚱한 질문이 걸러지며, 한 검색 연구는 이 거르기가 평균 점수를 약 2.5점 올렸다고 보고했고 문턱은 말뭉치 크기에 맞춰 정해야 합니다.",
+      "문서 조각에서 질문을 만든 뒤 그 질문으로 검색해 원래 조각이 위쪽(예: 1위 또는 상위 3위)에 나오는 질문만 남기는 거르기다. 모호하거나 엉뚱한 질문이 걸러지며, 한 검색 연구는 이 거르기가 평균 점수를 약 2.5점 올렸다고 보고했다. 문턱은 말뭉치 크기에 맞춰 정해야 한다.",
     canonicalHref: "/cs/ai/synthetic-training-data-recipes#machine-filter",
   },
   "synthetic-seed-expansion-overlap-check": {
@@ -49042,7 +49042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시드 불리기와 겹침 검사(ROUGE-L 0.7)",
     aliases: ["Seed expansion", "ROUGE-L overlap threshold"],
     definition:
-      "직접 쓴 시드 몇 건을 예시로 새 질문을 만들게 하고 기존 풀과의 겹침 점수(ROUGE-L, 낱말 순서가 같은 가장 긴 공통 부분 기준)가 0.7 미만인 것만 풀에 더해 가는 방식입니다. 한국어는 조사 때문에 낱말 겹침이 낮게 나올 수 있어 문자 단위나 임베딩 유사도를 함께 쓰고, 풀에 넣는 것은 사람이 합격시킨 합성만으로 제한합니다.",
+      "직접 쓴 시드 몇 건을 예시로 새 질문을 만들게 하고 기존 풀과의 겹침 점수(ROUGE-L, 낱말 순서가 같은 가장 긴 공통 부분 기준)가 0.7 미만인 것만 풀에 더해 가는 방식이다. 한국어는 조사 때문에 낱말 겹침이 낮게 나올 수 있어 문자 단위나 임베딩 유사도를 함께 쓰고, 풀에 넣는 것은 사람이 합격시킨 합성만으로 제한한다.",
     canonicalHref: "/cs/ai/synthetic-training-data-recipes#seed-expand",
   },
   "synthetic-sample-pass-rate": {
@@ -49052,7 +49052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "표본 합격률: 전수 검수가 아니라 비율을 재는 사람 검수",
     aliases: ["Sampled pass rate", "Review sample size"],
     definition:
-      "기계 거름 뒤 남은 합성 문답에서 150건쯤을 뽑아 사람이 읽고 합격률과 정규 근사 95% 구간(±1.96√(p(1−p)/n))을 잽니다. 목표(예: 90%)에 못 미치거나 구간이 목표를 걸치면 지시문을 고치고 같은 표본이 아니라 새 표본을 읽으며, 구간을 ±2.5%p로 좁히려면 약 450건이 필요합니다.",
+      "기계 거름 뒤 남은 합성 문답에서 150건쯤을 뽑아 사람이 읽고 합격률과 정규 근사 95% 구간(±1.96√(p(1−p)/n))을 잰다. 목표(예: 90%)에 못 미치거나 구간이 목표를 걸치면 지시문을 고치고 같은 표본이 아니라 새 표본을 읽으며, 구간을 ±2.5%p로 좁히려면 약 450건이 필요하다.",
     canonicalHref: "/cs/ai/synthetic-training-data-recipes#sample-review",
   },
   "synthetic-accumulate-vs-replace": {
@@ -49062,7 +49062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "합성 자료는 쌓고 바꿔치기하지 않는다",
     aliases: ["Accumulate vs replace synthetic data", "Model collapse and accumulation"],
     definition:
-      "한 연구는 앞 세대 자료를 합성으로 바꿔치기하면 붕괴 쪽으로 가고 실제 자료에 합성을 쌓으면 선형 모형에서 시험 오차가 세대 수와 무관한 유한한 상한을 갖는다고 보였습니다. 실무에서는 실제 자료를 버리지 않고, 평가는 실제 평가셋으로만 하며, 합성 비율을 바꿔 가며 같은 실제 평가셋 점수를 비교합니다. 같은 모델이 자기 출력으로 다시 배우는 설정의 결과라 교사 하나로 작은 모델을 한 번 가르치는 증류에는 그대로 옮기지 않습니다.",
+      "한 연구는 앞 세대 자료를 합성으로 바꿔치기하면 붕괴 쪽으로 가고 실제 자료에 합성을 쌓으면 선형 모형에서 시험 오차가 세대 수와 무관한 유한한 상한을 갖는다고 보였다. 실무에서는 실제 자료를 버리지 않고, 평가는 실제 평가셋으로만 하며, 합성 비율을 바꿔 가며 같은 실제 평가셋 점수를 비교한다. 같은 모델이 자기 출력으로 다시 배우는 설정의 결과라 교사 하나로 작은 모델을 한 번 가르치는 증류에는 그대로 옮기지 않는다.",
     canonicalHref: "/cs/ai/synthetic-training-data-recipes#stack",
   },
   "teacher-output-terms-check": {
@@ -49072,8 +49072,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큰 모델 출력으로 학습할 때 약관 확인 방법",
     aliases: ["Teacher output terms check", "Competing model clause"],
     definition:
-      "교사 모델을 쓰기 전에 약관을 열어 기준일과 조항 번호를 적고, 금지의 대상(출력의 사용, 서비스 접근의 목적, 서비스의 사용), 예외, 내 모델이 남에게 제공되는지를 묻고, 판단 근거를 데이터 카드에 남기는 절차입니다. 세 사업자의 경쟁 모델 금지 문장은 대상이 서로 다르고 '경쟁'의 풀이가 읽은 부분에 없어 해석은 전문가와 공급자 확인이 필요합니다.",
-    canonicalHref: "/cs/ai/synthetic-training-data-recipes#terms",
+      "교사 모델을 쓰기 전에 약관을 열어 기준일과 조항 번호를 적고, 금지의 대상(출력의 사용, 서비스 접근의 목적, 서비스의 사용), 예외, 내 모델이 남에게 제공되는지를 묻고, 판단 근거를 데이터 카드에 남기는 절차다. 세 사업자의 경쟁 모델 금지 문장은 대상이 서로 다르고 '경쟁'의 풀이가 읽은 부분에 없어 해석은 전문가와 공급자 확인이 필요하다.",
+    canonicalHref: "/cs/ai/synthetic-training-data-recipes#output-terms",
   },
   "inter-annotator-kappa-start-condition": {
     id: "inter-annotator-kappa-start-condition",
@@ -49082,7 +49082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검수자 일치도(카파)와 본 검수 시작 조건",
     aliases: ["Cohen's kappa for labeling", "Inter-annotator agreement before labeling"],
     definition:
-      "두 사람이 같은 100건을 서로의 결과를 보지 않고 따로 붙인 뒤 단순 일치율에서 우연 일치를 뺀 카파를 계산하고, 목표에 오르기 전에는 지침을 고쳐 다시 재면서 본 검수를 시작하지 않는 절차입니다. 합격이 한쪽으로 쏠릴수록 단순 일치율은 카파보다 크게 나옵니다.",
+      "두 사람이 같은 100건을 서로의 결과를 보지 않고 따로 붙인 뒤 단순 일치율에서 우연 일치를 뺀 카파를 계산하고, 목표에 오르기 전에는 지침을 고쳐 다시 재면서 본 검수를 시작하지 않는 절차다. 합격이 한쪽으로 쏠릴수록 단순 일치율은 카파보다 크게 나온다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#labels",
   },
   "source-level-split-before-augmentation": {
@@ -49092,7 +49092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문서 조각·대화·합성 자료의 출처 단위 분할과 분할 뒤 불리기",
     aliases: ["Source-level split for QA pairs", "Split before augmentation"],
     definition:
-      "한 문서에서 나온 문답 쌍과 한 씨앗에서 만든 합성 쌍을 전부 같은 쪽에 두고, 불리기와 합성은 분할을 확정한 뒤 학습 쪽에서만 하며, 분할 뒤 두 쪽 사이의 근접 중복을 학습 쪽에서 지우고 평가 쪽은 해시를 적어 잠그는 규칙입니다. 쌍 단위 무작위 분할은 같은 문서가 양쪽에 가 점수를 부풀립니다.",
+      "한 문서에서 나온 문답 쌍과 한 씨앗에서 만든 합성 쌍을 전부 같은 쪽에 두고, 불리기와 합성은 분할을 확정한 뒤 학습 쪽에서만 하며, 분할 뒤 두 쪽 사이의 근접 중복을 학습 쪽에서 지우고 평가 쪽은 해시를 적어 잠그는 규칙이다. 쌍 단위 무작위 분할은 같은 문서가 양쪽에 가 점수를 부풀린다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#split",
   },
   "short-text-shingle-jaccard-limit": {
@@ -49102,7 +49102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "짧은 문장에서 낱말 조각 자카드가 낮게 나오는 한계",
     aliases: ["n-gram Jaccard on short text", "Shingle length choice"],
     definition:
-      "낱말 n개짜리 조각 집합의 자카드(교집합÷합집합)로 근접 중복을 재면, 낱말 8개 문장에서 한 낱말만 달라도 5-gram은 1/7≈0.14, 3-gram은 3/9≈0.33으로 떨어져 0.8 같은 문턱에 걸리지 않습니다. 짧은 질문에는 조각을 더 짧게 잡거나 임베딩 유사도로 넘어가야 하며 문턱은 쌍을 눈으로 읽어 정합니다.",
+      "낱말 n개짜리 조각 집합의 자카드(교집합÷합집합)로 근접 중복을 재면, 낱말 8개 문장에서 한 낱말만 달라도 5-gram은 1/7≈0.14, 3-gram은 3/9≈0.33으로 떨어져 0.8 같은 문턱에 걸리지 않는다. 짧은 질문에는 조각을 더 짧게 잡거나 임베딩 유사도로 넘어가야 하며 문턱은 쌍을 눈으로 읽어 정한다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#dedup",
   },
   "pii-placeholder-substitution-residual-check": {
@@ -49112,7 +49112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개인정보를 유형 표지로 바꾸고 표본으로 남은 것을 세는 절차",
     aliases: ["PII placeholder replacement", "Residual PII sampling"],
     definition:
-      "정규식으로 모양이 정해진 값을 찾아 삭제하지 않고 유형 표지로 바꾸고, 정규식이 놓치는 이름과 한글로 풀어 쓴 번호는 치환본 표본 500건을 사람이 읽어 세며, 잔존율이 기준을 넘으면 그 출처를 뺍니다. 한국어에서는 번호에 조사가 붙어 낱말 경계(\\b)가 듣지 않으므로 앞뒤 숫자 부정 탐색을 씁니다.",
+      "정규식으로 모양이 정해진 값을 찾아 삭제하지 않고 유형 표지로 바꾸고, 정규식이 놓치는 이름과 한글로 풀어 쓴 번호는 치환본 표본 500건을 사람이 읽어 세며, 잔존율이 기준을 넘으면 그 출처를 뺀다. 한국어에서는 번호에 조사가 붙어 낱말 경계(\\b)가 듣지 않으므로 앞뒤 숫자 부정 탐색을 쓴다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#pii",
   },
   "train-vs-production-distribution-table": {
@@ -49122,7 +49122,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학습 파일과 운영 질문 표본의 분포 표",
     aliases: ["Train versus production distribution table", "Length and first-word check"],
     definition:
-      "길이 분위수, 주제 비율, 근거 없는 질문 비율, 답의 첫 낱말 상위 20개, 합성 비율을 학습 파일과 운영 질문 표본에서 같은 칸으로 채워 나란히 놓고 차이가 큰 칸을 보강할 자리로 읽는 점검입니다. 길이 칸은 학습의 최대 길이와 끝 표지 잘림으로 이어집니다.",
+      "길이 분위수, 주제 비율, 근거 없는 질문 비율, 답의 첫 낱말 상위 20개, 합성 비율을 학습 파일과 운영 질문 표본에서 같은 칸으로 채워 나란히 놓고 차이가 큰 칸을 보강할 자리로 읽는 점검이다. 길이 칸은 학습의 최대 길이와 끝 표지 잘림으로 이어진다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#distribution",
   },
   "finetuning-data-check-order-and-card": {
@@ -49132,7 +49132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "점검 순서에 따른 남는 건수와 자료 판 번호·설명 카드",
     aliases: ["Data check order and surviving count", "Dataset card for fine-tuning data"],
     definition:
-      "형식·정확 중복, 근접 중복, 개인정보 치환, 라벨 판정, 출처 단위 분할, 두 쪽 사이 겹침 제거를 값싼 것부터 사람이 읽기 전에 가리는 차례로 지나며 건수가 줄어드는 과정(가정: 2,400에서 1,457)과, 파일을 고칠 때마다 판 번호와 해시, 출처, 중복·개인정보·분할 설정, 길이 분위수, 알려진 쏠림을 한 장에 남기는 설명 카드입니다.",
+      "형식·정확 중복, 근접 중복, 개인정보 치환, 라벨 판정, 출처 단위 분할, 두 쪽 사이 겹침 제거를 값싼 것부터 사람이 읽기 전에 가리는 차례로 지나며 건수가 줄어드는 과정(가정: 2,400에서 1,457)과, 파일을 고칠 때마다 판 번호와 해시, 출처, 중복·개인정보·분할 설정, 길이 분위수, 알려진 쏠림을 한 장에 남기는 설명 카드다.",
     canonicalHref: "/cs/ai/training-data-quality-gates#funnel",
   },
   "training-jsonl-line-shapes": {
@@ -49142,7 +49142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학습 파일 한 줄의 네 가지 모양: 대화, 프롬프트-완성, 줄글, 도구 호출",
     aliases: ["messages JSONL", "prompt-completion format", "Tool-calling dataset row"],
     definition:
-      "한 줄이 학습 예 하나인 JSONL에서 messages(역할과 내용의 목록), prompt와 completion(질문 쪽과 답 쪽을 따로), text(줄글), 그리고 tool_calls·tool 역할과 tools 열을 가진 도구 호출 모양을 구분하는 것입니다. 모양이 학습기의 손실 기본값을 정하고, 도구 호출의 arguments는 JSON 문자열이 아니라 사전입니다.",
+      "한 줄이 학습 예 하나인 JSONL에서 messages(역할과 내용의 목록), prompt와 completion(질문 쪽과 답 쪽을 따로), text(줄글), 그리고 tool_calls·tool 역할과 tools 열을 가진 도구 호출 모양을 구분하는 것이다. 모양이 학습기의 손실 기본값을 정하며, 도구 호출의 arguments는 JSON 문자열이 아니라 사전이다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#file-line",
   },
   "chat-template-same-conversation-different-string": {
@@ -49152,7 +49152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "채팅 템플릿: 같은 대화가 모델마다 다른 문자열이 된다",
     aliases: ["Chat template (Jinja)", "apply_chat_template", "chat_template.jinja"],
     definition:
-      "토크나이저에 들어 있는 Jinja 템플릿이 역할과 내용의 목록을 모델이 미세조정 때 본 제어 토큰이 낀 한 줄 문자열로 바꾸는 것입니다. 같은 대화도 모델 계열마다 표지가 다르고, 학습과 서빙이 같은 템플릿을 써야 하며, 문자열 끝의 차례 끝 표지가 모델이 멈추는 법을 배우는 자리입니다.",
+      "토크나이저에 들어 있는 Jinja 템플릿이 역할과 내용의 목록을 모델이 미세조정 때 본 제어 토큰이 낀 한 줄 문자열로 바꾸는 것이다. 같은 대화도 모델 계열마다 표지가 다르고, 학습과 서빙이 같은 템플릿을 써야 하며, 문자열 끝의 차례 끝 표지가 모델이 멈추는 법을 배우는 자리다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#template",
   },
   "template-string-token-label-readback": {
@@ -49162,7 +49162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문자열, 토큰, 라벨을 풀어 읽는 점검",
     aliases: ["Decode back training example", "Label readback"],
     definition:
-      "학습 예 한 건을 템플릿으로 문자열로 만들고(add_generation_prompt=False), 문자열을 토큰으로 바꾸고(add_special_tokens=False), 라벨이 −100이 아닌 칸만 글자로 되돌려 읽어 문자열의 끝 표지, 시작 토큰의 중복, 손실이 걸리는 칸을 확인하는 절차입니다. 장난감 분절의 47토큰 중 9칸이 응답 본문 8과 끝 표지 1입니다.",
+      "학습 예 한 건을 템플릿으로 문자열로 만들고(add_generation_prompt=False), 문자열을 토큰으로 바꾸고(add_special_tokens=False), 라벨이 −100이 아닌 칸만 글자로 되돌려 읽어 문자열의 끝 표지, 시작 토큰의 중복, 손실이 걸리는 칸을 확인하는 절차다. 장난감 분절의 47토큰 중 9칸이 응답 본문 8과 끝 표지 1이다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#read-back",
   },
   "chat-template-mistakes-symptom-to-cause": {
@@ -49172,7 +49172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "채팅 템플릿 실수 여섯 가지의 증상, 원인, 확인법",
     aliases: ["Template mismatch between training and serving", "Truncated end-of-turn token"],
     definition:
-      "답이 안 끝나는 것(끝 표지의 부재, max_length 1,024 기본값에서 1,450토큰 예의 뒤 426토큰 잘림, 라벨 −100), 학습은 되는데 서빙만 엉뚱한 것(템플릿 불일치), 시작 토큰 중복, 빈 assistant 머리말, 시스템 프롬프트 한 가지, 생각 구간 표지를 증상에서 원인과 확인법으로 거슬러 가는 표입니다.",
+      "답이 안 끝나는 것(끝 표지의 부재, max_length 1,024 기본값에서 1,450토큰 예의 뒤 426토큰 잘림, 라벨 −100), 학습은 되는데 서빙만 엉뚱한 것(템플릿 불일치), 시작 토큰 중복, 빈 assistant 머리말, 시스템 프롬프트 한 가지, 생각 구간 표지를 증상에서 원인과 확인법으로 거슬러 가는 표다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#mistakes",
   },
   "loss-position-by-data-shape-and-trl-options": {
@@ -49182,7 +49182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자료 모양별 손실 자리와 TRL의 손실 설정",
     aliases: ["assistant_only_loss", "completion_only_loss", "Loss position by data shape"],
     definition:
-      "TRL v1.20.0 문서에서 줄글은 문장 전체, messages 대화는 assistant_only_loss(기본 False)를 켜야 응답만, prompt-completion은 completion_only_loss가 None이면 완성만 손실이 걸린다는 대응입니다. assistant_only_loss는 템플릿의 generation 키워드가 필요하고, 근거가 길고 답이 짧은 자료에서는 지시에도 손실을 거는 설정과 비교해 볼 만합니다.",
+      "TRL v1.20.0 문서에서 줄글은 문장 전체, messages 대화는 assistant_only_loss(기본 False)를 켜야 응답만, prompt-completion은 completion_only_loss가 None이면 완성만 손실이 걸린다는 대응이다. assistant_only_loss는 템플릿의 generation 키워드가 필요하고, 근거가 길고 답이 짧은 자료에서는 지시에도 손실을 거는 설정과 비교해 볼 만하다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#loss",
   },
   "multi-turn-loss-turns-and-system-prompt-variety": {
@@ -49192,7 +49192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "여러 차례 대화의 손실 차례와 시스템 프롬프트 변형",
     aliases: ["Last-turn-only loss", "System prompt variants in training data"],
     definition:
-      "messages 대화에서 assistant_only_loss는 목록 안의 assistant 응답 전부에 손실을 걸기 때문에, 마지막 답에만 걸려면 앞 차례를 prompt에 넣고 마지막 답만 completion에 두는 대화형 prompt-completion으로 줄을 바꿉니다. 학습 예 전부가 같은 시스템 프롬프트면 운영 문구가 바뀔 때 흔들릴 수 있어 변형과 없음을 섞는 편이 낫다는 관행입니다.",
+      "messages 대화에서 assistant_only_loss는 목록 안의 assistant 응답 전부에 손실을 걸기 때문에, 마지막 답에만 걸려면 앞 차례를 prompt에 넣고 마지막 답만 completion에 두는 대화형 prompt-completion으로 줄을 바꾼다. 학습 예 전부가 같은 시스템 프롬프트면 운영 문구가 바뀔 때 흔들릴 수 있어 변형과 없음을 섞는 편이 낫다는 관행이다.",
     canonicalHref: "/cs/ai/chat-format-and-loss-masking#multi-turn",
   },
   "lora-training-memory-estimate": {
@@ -49202,7 +49202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LoRA 한 건의 메모리 견적: 가중치, 어댑터, 활성값, 로짓",
     aliases: ["LoRA memory estimate", "LoRA 학습 메모리 견적"],
     definition:
-      "기반 가중치를 얼려 두는 LoRA 학습의 메모리를 가중치, 어댑터와 옵티마이저 상태, 활성값, 로짓 네 항목으로 나눠 더하는 계산입니다. 앞의 둘은 모델과 랭크가 정하고 뒤의 둘은 배치와 길이에 비례하므로, 랭크를 줄여도 넘치면 길이와 배치를 먼저 줄여야 합니다.",
+      "기반 가중치를 얼려 두는 LoRA 학습의 메모리를 가중치, 어댑터와 옵티마이저 상태, 활성값, 로짓 네 항목으로 나눠 더하는 계산이다. 앞의 둘은 모델과 랭크가 정하고 뒤의 둘은 배치와 길이에 비례하므로, 랭크를 줄여도 넘치면 길이와 배치를 먼저 줄여야 한다.",
     canonicalHref: "/cs/ai/finetuning-run-guide#estimate",
   },
   "oom-reduction-order": {
@@ -49212,7 +49212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "메모리가 넘칠 때 줄이는 순서",
     aliases: ["OOM reduction order", "메모리 부족 대응 순서"],
     definition:
-      "최대 길이, 장치당 배치와 기울기 누적, 기울기 체크포인팅, 4비트 적재, 랭크와 대상 모듈, 더 작은 모델 순으로 효과가 큰 것부터 줄이는 절차입니다. 배치를 줄이고 누적을 늘리면 실효 배치가 같아 학습 설정을 바꾸지 않고 메모리만 줄입니다.",
+      "최대 길이, 장치당 배치와 기울기 누적, 기울기 체크포인팅, 4비트 적재, 랭크와 대상 모듈, 더 작은 모델 순으로 효과가 큰 것부터 줄이는 절차다. 배치를 줄이고 누적을 늘리면 실효 배치가 같아 학습 설정을 바꾸지 않고 메모리만 줄인다.",
     canonicalHref: "/cs/ai/finetuning-run-guide#order",
   },
   "peft-trainer-config-defaults": {
@@ -49222,7 +49222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학습 설정 한 장과 기본값이 조용히 바꾸는 것",
     aliases: ["SFTConfig defaults", "LoraConfig defaults"],
     definition:
-      "TRL·PEFT 기준 조합에서 학습 한 건을 정하는 설정 한 장입니다. 최대 길이 기본값 1,024의 말없는 잘림, 모델 정밀도의 32비트 기본, LoraConfig 기본값(랭크 8, 배율 1)처럼 기본값에 맡기면 결과가 달라지는 항목을 명시해야 같은 모델이 됩니다. 판 번호와 확인일을 함께 적습니다.",
+      "TRL·PEFT 기준 조합에서 학습 한 건을 정하는 설정 한 장이다. 최대 길이 기본값 1,024의 말없는 잘림, 모델 정밀도의 32비트 기본, LoraConfig 기본값(랭크 8, 배율 1)처럼 기본값에 맡기면 결과가 달라지는 항목을 명시해야 같은 모델이 된다. 판 번호와 확인일을 함께 적는다.",
     canonicalHref: "/cs/ai/finetuning-run-guide#config",
   },
   "finetune-step-count-and-log-check": {
@@ -49232,7 +49232,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스텝 수 손계산과 로그 대조",
     aliases: ["Step count arithmetic", "학습 스텝 수 계산"],
     definition:
-      "자료 건수 ÷ 실효 배치 × 에폭으로 스텝 수를 미리 구하고, 에폭이 끝나는 스텝과 예열 구간의 학습률을 계산해 두었다가 로그의 epoch와 learning_rate가 그 값과 맞는지 대조하는 확인입니다. 어긋나면 설정이 의도와 다르게 들어간 것입니다.",
+      "자료 건수 ÷ 실효 배치 × 에폭으로 스텝 수를 미리 구하고, 에폭이 끝나는 스텝과 예열 구간의 학습률을 계산해 두었다가 로그의 epoch와 learning_rate가 그 값과 맞는지 대조하는 확인이다. 어긋나면 설정이 의도와 다르게 들어간 것이다.",
     canonicalHref: "/cs/ai/finetuning-run-guide#steps",
   },
   "loss-curve-failure-reading": {
@@ -49242,7 +49242,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손실 곡선의 네 모양으로 원인 후보 좁히기",
     aliases: ["Loss curve diagnosis", "학습 곡선 진단"],
     definition:
-      "정상, 안 내려감, 갑자기 오름, 검증만 오름의 네 모양을 기준으로 원인 후보를 비용이 싼 확인부터 좁히는 읽기입니다. 첫 손실이 어휘 크기의 로그값(ln 128,000 ≈ 11.8)에 가까우면 템플릿과 토큰 어긋남을 의심합니다.",
+      "정상, 안 내려감, 갑자기 오름, 검증만 오름의 네 모양을 기준으로 원인 후보를 비용이 싼 확인부터 좁히는 읽기다. 첫 손실이 어휘 크기의 로그값(ln 128,000 ≈ 11.8)에 가까우면 템플릿과 토큰 어긋남을 의심한다.",
     canonicalHref: "/cs/ai/finetuning-run-guide#failures",
   },
   "acceptance-criteria-before-training": {
@@ -49252,7 +49252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학습 전에 적는 합격 기준 한 장",
     aliases: ["Acceptance criteria before training", "합격 기준 사전 등록"],
     definition:
-      "평가셋, 지표, 기준선, 필요한 점수 차이, 회귀와 망각의 허용 한도를 학습을 시작하기 전에 문서 한 장으로 적어 저장소에 올리는 절차입니다. 결과를 본 뒤에 기준을 고르면 어떤 결과도 합격으로 설명되므로 순서가 판정의 값을 지킵니다.",
+      "평가셋, 지표, 기준선, 필요한 점수 차이, 회귀와 망각의 허용 한도를 학습을 시작하기 전에 문서 한 장으로 적어 저장소에 올리는 절차다. 결과를 본 뒤에 기준을 고르면 어떤 결과도 합격으로 설명되므로 순서가 판정의 값을 지킨다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#criteria",
   },
   "adaptation-baseline-ladder": {
@@ -49262,7 +49262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미세조정 비교 사다리: 지시문, 예시, 검색, 미세조정, 큰 모델",
     aliases: ["Baseline ladder", "기준선 다섯 줄"],
     definition:
-      "같은 평가셋에서 기반 모델에 지시문만 준 점수, 예시를 붙인 점수, 검색을 붙인 점수, 미세조정 점수, 큰 모델의 점수를 나란히 놓는 결과 표입니다. 미세조정은 학습 없는 가장 센 줄(검색)과 견주어야 학습이 더한 몫이 보입니다.",
+      "같은 평가셋에서 기반 모델에 지시문만 준 점수, 예시를 붙인 점수, 검색을 붙인 점수, 미세조정 점수, 큰 모델의 점수를 나란히 놓는 결과 표다. 미세조정은 학습 없는 가장 센 줄(검색)과 견주어야 학습이 더한 몫이 보인다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#ladder",
   },
   "eval-set-size-confidence-interval": {
@@ -49272,7 +49272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "평가셋 건수와 정답률의 신뢰구간 반폭",
     aliases: ["Accuracy confidence half-width", "평가셋 크기와 오차"],
     definition:
-      "정답률 p와 평가셋 n건에서 95% 신뢰구간 반폭을 정규 근사 1.96 × √(p(1−p)/n)로 구하는 계산입니다. p 0.8에서 100건 ±7.8, 400건 ±3.9, 1,000건 ±2.5점이고 건수를 4배로 늘려야 오차가 절반이 되며, p가 0이나 1에 가까우면 근사가 무너집니다.",
+      "정답률 p와 평가셋 n건에서 95% 신뢰구간 반폭을 정규 근사 1.96 × √(p(1−p)/n)로 구하는 계산이다. p 0.8에서 100건 ±7.8, 400건 ±3.9, 1,000건 ±2.5점이고 건수를 4배로 늘려야 오차가 절반이 되며, p가 0이나 1에 가까우면 근사가 무너진다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#interval",
   },
   "paired-discordant-binomial-comparison": {
@@ -49282,7 +49282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "엇갈린 문항으로 보는 짝 비교(이항 검정)",
     aliases: ["Discordant pairs binomial test", "McNemar 방식의 짝 비교"],
     definition:
-      "같은 문항을 두 모델에 모두 풀게 해 둘 다 맞거나 둘 다 틀린 문항은 버리고 한쪽만 맞힌 문항만 세어, 두 모델이 같다는 가정에서 그 치우침이 나올 확률을 이항 분포로 구하는 비교입니다. 점수 구간이 겹쳐도 짝 비교는 구분할 수 있고 문항별 결과를 저장해야 합니다.",
+      "같은 문항을 두 모델에 모두 풀게 해 둘 다 맞거나 둘 다 틀린 문항은 버리고 한쪽만 맞힌 문항만 세어, 두 모델이 같다는 가정에서 그 치우침이 나올 확률을 이항 분포로 구하는 비교다. 점수 구간이 겹쳐도 짝 비교는 구분할 수 있고 문항별 결과를 저장해야 한다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#paired",
   },
   "regression-and-forgetting-gates": {
@@ -49292,7 +49292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "회귀 묶음과 망각 묶음이라는 두 문",
     aliases: ["Regression suite", "Forgetting check"],
     definition:
-      "예전에 고친 실패 사례를 모은 고정 묶음(회귀)과 내 과제가 아닌 일반 능력 표본(망각)을 평가 점수와 별개의 합격 조건으로 두는 점검입니다. 전체 점수가 올라도 범주별 하락이 가려지므로 범주별로 보고, 통과는 이 크기로 잡히는 하락이 없다는 뜻입니다.",
+      "예전에 고친 실패 사례를 모은 고정 묶음(회귀)과 내 과제가 아닌 일반 능력 표본(망각)을 평가 점수와 별개의 합격 조건으로 두는 점검이다. 전체 점수가 올라도 범주별 하락이 가려지므로 범주별로 보고, 통과는 이 크기로 잡히는 하락이 없다는 뜻이다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#regression",
   },
   "eval-set-leakage-prevention": {
@@ -49302,7 +49302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "평가 문항이 학습으로 새는 길과 막는 순서",
     aliases: ["Eval leakage prevention", "평가셋 누출 방지"],
     definition:
-      "문서 단위로 먼저 나눈 뒤 각자의 쪽에서만 질문을 만들고, 학습 질문과 평가 질문의 단어 겹침(예: 4/6 = 0.67이 기준 0.5를 넘으면 걸림)을 재서 학습 쪽을 지우고, 평가셋을 건드리는 횟수를 줄이는 방법입니다. 판정 뒤에는 그 평가셋을 소진된 것으로 봅니다.",
+      "문서 단위로 먼저 나눈 뒤 각자의 쪽에서만 질문을 만들고, 학습 질문과 평가 질문의 단어 겹침(예: 4/6 = 0.67이 기준 0.5를 넘으면 걸림)을 재서 학습 쪽을 지우고, 평가셋을 건드리는 횟수를 줄이는 방법이다. 판정 뒤에는 그 평가셋을 소진된 것으로 본다.",
     canonicalHref: "/cs/ai/finetune-evaluation-and-acceptance#leakage",
   },
   "label-count-learning-curve": {
@@ -49312,7 +49312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건수별 학습에서 스텝을 맞추고 시드로 읽는 곡선",
     aliases: ["Step-matched label-count runs", "Seed-averaged label-count curve"],
     definition:
-      "라벨 건수만 바꿔(범주당 8, 64, 500, 전체) 다시 학습할 때, 건수가 작을수록 에폭을 늘려 스텝 수를 비슷하게 맞추고(건수의 효과와 학습 횟수의 효과를 섞지 않기 위해) 건수마다 시드 셋의 평균과 표준편차를 내 다음 건수로 갈 때 평균이 표준편차의 두 배 넘게 오르는지로 아직 오르는 중인지를 읽는 절차입니다. '내 학습 곡선을 직접 그린다'는 일반 원칙은 학습 자료 모으기 글이 소유하고, 여기서는 실행 규칙만 다룹니다.",
+      "라벨 건수만 바꿔(범주당 8, 64, 500, 전체) 다시 학습할 때, 건수가 작을수록 에폭을 늘려 스텝 수를 비슷하게 맞추고(건수의 효과와 학습 횟수의 효과를 섞지 않기 위해) 건수마다 시드 셋의 평균과 표준편차를 내 다음 건수로 갈 때 평균이 표준편차의 두 배 넘게 오르는지로 아직 오르는 중인지를 읽는 절차다. '내 학습 곡선을 직접 그린다'는 일반 원칙은 학습 자료 모으기 글이 소유하고, 여기서는 실행 규칙만 다룬다.",
     canonicalHref: "/cs/ai/encoder-classifier-finetuning#curve",
   },
   "split-class-prior-shift-check": {
@@ -49322,7 +49322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분할 사이 범주 비율 이동 점검",
     aliases: ["Class prior shift between splits"],
     definition:
-      "학습 묶음과 검증·시험 묶음의 범주 비율과 날짜 분포를 학습 전에 세어 비교하는 점검입니다. 비율이 크게 다르면(예: 사회 11.2% 대 40.6%) 정확도가 한 범주를 찍는 모델에도 높게 나오므로 매크로 F1과 범주별 재현율로 판정하고, 시험셋은 범주 비율을 지키며 나눕니다.",
+      "학습 묶음과 검증·시험 묶음의 범주 비율과 날짜 분포를 학습 전에 세어 비교하는 점검이다. 비율이 크게 다르면(예: 사회 11.2% 대 40.6%) 정확도가 한 범주를 찍는 모델에도 높게 나오므로 매크로 F1과 범주별 재현율로 판정하고, 시험셋은 범주 비율을 지키며 나눈다.",
     canonicalHref: "/cs/ai/encoder-classifier-finetuning#data",
   },
   "near-duplicate-label-conflict": {
@@ -49332,7 +49332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "근접 중복 제목의 라벨 충돌",
     aliases: ["Near-duplicate label conflict"],
     definition:
-      "글자 그대로 같지는 않지만 거의 같은 두 제목(공백을 뺀 글자 3개 묶음의 자카드 0.8 이상)에 서로 다른 라벨이 붙은 경우입니다. 학습과 시험 사이에 있으면 점수를 흔들고 학습 안에 있으면 라벨 기준이 흔들린다는 신호라, 근접 중복을 찾는 일이 라벨 오류를 찾는 첫걸음이 됩니다.",
+      "글자 그대로 같지는 않지만 거의 같은 두 제목(공백을 뺀 글자 3개 묶음의 자카드 0.8 이상)에 서로 다른 라벨이 붙은 경우다. 학습과 시험 사이에 있으면 점수를 흔들고 학습 안에 있으면 라벨 기준이 흔들린다는 신호라, 근접 중복을 찾는 일이 라벨 오류를 찾는 첫걸음이 된다.",
     canonicalHref: "/cs/ai/encoder-classifier-finetuning#data",
   },
   "few-label-pair-expansion": {
@@ -49342,7 +49342,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적은 라벨을 짝으로 늘리는 학습(SetFit)",
     aliases: ["SetFit", "Few-label pair expansion"],
     definition:
-      "범주당 몇 건뿐인 라벨로 문장 임베딩 모델을 대조 학습한 뒤 그 위에 분류 머리를 붙이는 두 단계 방법입니다. 라벨 56건이 같은 범주 196쌍과 다른 범주 1,344쌍의 학습 신호가 되지만 정보가 늘어난 것은 아니라 라벨 오류가 여러 쌍을 오염시키며, 건수가 늘수록 일반 미세조정과의 차이가 줄어듭니다.",
+      "범주당 몇 건뿐인 라벨로 문장 임베딩 모델을 대조 학습한 뒤 그 위에 분류 머리를 붙이는 두 단계 방법이다. 라벨 56건이 같은 범주 196쌍과 다른 범주 1,344쌍의 학습 신호가 되지만 정보가 늘어난 것은 아니라 라벨 오류가 여러 쌍을 오염시키며, 건수가 늘수록 일반 미세조정과의 차이가 줄어든다.",
     canonicalHref: "/cs/ai/encoder-classifier-finetuning#fewshot",
   },
   "small-classifier-win-conditions": {
@@ -49352,7 +49352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작은 전용 분류기가 이기는 조건",
     aliases: ["When a small fine-tuned classifier wins"],
     definition:
-      "출력이 닫힌 범주이고, 라벨 수백 건을 만들 수 있고, 호출이 많고, 범주가 한동안 고정될 때 작은 인코더가 큰 생성 모델 호출을 대신할 만하다는 판단 기준입니다. 입력 토큰 비교(지시문 600 대 제목 13)는 비용의 한 면일 뿐이며, 예시와 검색을 붙인 큰 모델과의 점수 차는 직접 재야 합니다.",
+      "출력이 닫힌 범주이고, 라벨 수백 건을 만들 수 있고, 호출이 많고, 범주가 한동안 고정될 때 작은 인코더가 큰 생성 모델 호출을 대신할 만하다는 판단 기준이다. 입력 토큰 비교(지시문 600 대 제목 13)는 비용의 한 면일 뿐이며, 예시와 검색을 붙인 큰 모델과의 점수 차는 직접 재야 한다.",
     canonicalHref: "/cs/ai/encoder-classifier-finetuning#wins",
   },
   "easy-negative-vanishing-gradient": {
@@ -49362,7 +49362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "쉬운 음성 예는 손실도 기울기도 사라진다",
     aliases: ["Easy negative vanishing gradient"],
     definition:
-      "배율 20의 소프트맥스에서 정답 코사인 0.80에 음성이 0.30·0.10이면 정답 확률이 0.99995라 정답 쪽 기울기가 4.6 × 10⁻⁵뿐이고, 음성 하나가 0.75이면 확률 0.731, 기울기 0.269로 약 5,800배가 됩니다. 그래서 배치의 음성 예 가운데 학습에 쓰이는 것은 정답에 가까운 몇 개뿐입니다.",
+      "배율 20의 소프트맥스에서 정답 코사인 0.80에 음성이 0.30·0.10이면 정답 확률이 0.99995라 정답 쪽 기울기가 4.6 × 10⁻⁵뿐이고, 음성 하나가 0.75이면 확률 0.731, 기울기 0.269로 약 5,800배가 된다. 그래서 배치의 음성 예 가운데 학습에 쓰이는 것은 정답에 가까운 몇 개뿐이다.",
     canonicalHref: "/cs/ai/embedding-finetuning-walkthrough#easy",
   },
   "retrieval-eval-article-exclusion-split": {
@@ -49372,7 +49372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개발 판정 문서를 통째로 빼는 검색 학습 분할",
     aliases: ["Exclude judged articles from retrieval training"],
     definition:
-      "검색 학습 쌍과 질문 합성 표본에서 개발 질의의 판정 문단이 속한 문서 전체를 뺍니다. MIRACL 한국어에서 학습·개발 판정 문서가 776편 겹치고 학습 정답 107개가 개발 정답과 같으며 개발 질의 56개가 영향을 받으므로, 질의 단위가 아니라 문서 단위로 나눠야 학습 정답이 1,973쌍에서 1,410쌍으로 줄더라도 점수가 깨끗합니다.",
+      "검색 학습 쌍과 질문 합성 표본에서 개발 질의의 판정 문단이 속한 문서 전체를 뺀다. MIRACL 한국어에서 학습·개발 판정 문서가 776편 겹치고 학습 정답 107개가 개발 정답과 같으며 개발 질의 56개가 영향을 받으므로, 질의 단위가 아니라 문서 단위로 나눠야 학습 정답이 1,973쌍에서 1,410쌍으로 줄더라도 점수가 깨끗하다.",
     canonicalHref: "/cs/ai/embedding-finetuning-walkthrough#base-eval",
   },
   "judged-plus-distractor-eval-corpus": {
@@ -49382,7 +49382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "판정 문단 전부에 방해 문단을 더한 평가 말뭉치",
     aliases: ["Judged passages plus random distractors"],
     definition:
-      "말뭉치 150만 개 전부로 매번 평가하지 않고, 개발 질의에 판정된 문단 2,835개를 모두 넣고 무작위 방해 문단 3만 개를 더해 32,835개로 줄여 쓰는 방법입니다. 판정 문단을 빠짐없이 넣어야 정답이 빠지지 않으며, 절댓값은 전체 말뭉치보다 높게 나오므로 방법끼리 비교에만 씁니다.",
+      "말뭉치 150만 개 전부로 매번 평가하지 않고, 개발 질의에 판정된 문단 2,835개를 모두 넣고 무작위 방해 문단 3만 개를 더해 32,835개로 줄여 쓰는 방법이다. 판정 문단을 빠짐없이 넣어야 정답이 빠지지 않으며, 절댓값은 전체 말뭉치보다 높게 나오므로 방법끼리 비교에만 쓴다.",
     canonicalHref: "/cs/ai/embedding-finetuning-walkthrough#base-eval",
   },
   "base-model-eval-data-overlap-check": {
@@ -49392,7 +49392,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기반 모델 카드의 학습 자료 표로 평가 자료 겹침 확인",
     aliases: ["Model card training data overlap check"],
     definition:
-      "기반 모델 카드의 학습 자료 표에 내 학습 쌍이나 평가 자료의 학습 분할이 이미 들어 있는지 읽는 확인입니다. multilingual-e5-base의 카드는 MIRACL 학습 분할(16개 언어 약 4만 쌍)을 지도 학습에 썼다고 적어, 같은 학습 쌍을 다시 먹이는 (가) 갈래의 기대를 낮추고 합성 질문 (나) 갈래를 중심에 둡니다.",
+      "기반 모델 카드의 학습 자료 표에 내 학습 쌍이나 평가 자료의 학습 분할이 이미 들어 있는지 읽는 확인이다. multilingual-e5-base의 카드는 MIRACL 학습 분할(16개 언어 약 4만 쌍)을 지도 학습에 썼다고 적어, 같은 학습 쌍을 다시 먹이는 (가) 갈래의 기대를 낮추고 합성 질문 (나) 갈래를 중심에 둔다.",
     canonicalHref: "/cs/ai/embedding-finetuning-walkthrough#base-eval",
   },
   "embedding-reindex-cost-estimate": {
@@ -49402,7 +49402,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "모델을 바꾼 뒤 색인 재생성 견적",
     aliases: ["Re-embedding cost estimate", "Index rebuild estimate"],
     definition:
-      "문단 수 ÷ 초당 처리량으로 시간을, 문단 수 × 차원 × 4바이트로 벡터 저장을 구하고 전환 기간에는 옛 색인과 새 색인이 함께 있어 저장이 두 배라고 보는 견적입니다. 한국어 150만 문단에서 초당 500문단(가정)이면 약 50분, 768차원 32비트면 약 4.57GB로 학습 20분과 같은 줄에 올려 비용을 판단합니다.",
+      "문단 수 ÷ 초당 처리량으로 시간을, 문단 수 × 차원 × 4바이트로 벡터 저장을 구하고 전환 기간에는 옛 색인과 새 색인이 함께 있어 저장이 두 배라고 보는 견적이다. 한국어 150만 문단에서 초당 500문단(가정)이면 약 50분, 768차원 32비트면 약 4.57GB로 학습 20분과 같은 줄에 올려 비용을 판단한다.",
     canonicalHref: "/cs/ai/embedding-finetuning-walkthrough#index",
   },
   "grounded-qa-acceptance-criteria": {
@@ -49412,7 +49412,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "근거 인용 모델의 합격 기준을 학습 전에 건수로 적기",
     aliases: ["Grounded QA acceptance criteria"],
     definition:
-      "인용 일치율, 없다고 답한 비율, 잘못된 거절 비율, 지어낸 답 건수, 일반 능력 하락, 법률별 격차를 시험 문항 수로 환산해 학습 전에 적어 두고, 기준선과 같은 시험에서 각각 따로 만족하는지 판정하는 방법입니다. 건수가 작으면 신뢰구간 반폭을 함께 적어 경계를 표시합니다.",
+      "인용 일치율, 없다고 답한 비율, 잘못된 거절 비율, 지어낸 답 건수, 일반 능력 하락, 법률별 격차를 시험 문항 수로 환산해 학습 전에 적어 두고, 기준선과 같은 시험에서 각각 따로 만족하는지 판정하는 방법이다. 건수가 작으면 신뢰구간 반폭을 함께 적어 경계를 표시한다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#goal",
   },
   "grounded-qa-data-funnel": {
@@ -49422,7 +49422,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "근거 인용 학습 자료의 건수 깔때기",
     aliases: ["Grounded QA data funnel"],
     definition:
-      "조문 800조에서 질문 합성, 왕복 거르기, 답 불가 더하기, 기계 검사, 중복 제거, 사람 표본 검수를 거쳐 학습 1,300건과 검증 100건이 되기까지 줄마다 건수와 버린 이유를 적고, 분할은 법률 단위와 조 단위로 하는 자료 구성입니다.",
+      "조문 800조에서 질문 합성, 왕복 거르기, 답 불가 더하기, 기계 검사, 중복 제거, 사람 표본 검수를 거쳐 학습 1,300건과 검증 100건이 되기까지 줄마다 건수와 버린 이유를 적고, 분할은 법률 단위와 조 단위로 하는 자료 구성이다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#funnel",
   },
   "grounded-answer-line-format": {
@@ -49432,7 +49432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "근거 셋·질문·인용 답이 든 파일 한 줄과 답 불가 줄",
     aliases: ["Grounded answer JSONL line"],
     definition:
-      "system 문장의 변형, 번호와 법령명·조 번호가 붙은 근거 조각 셋과 질문을 담은 user 칸, 조 번호를 괄호로 밝힌 assistant 칸으로 이루어진 messages와, 학습에는 쓰지 않는 meta(정답 위치·유형·말투·묶음 키)를 한 줄에 둔 형식입니다. 답 불가 줄은 정답 조각을 이웃 조각으로 바꾸고 고정 문장으로 답합니다.",
+      "system 문장의 변형, 번호와 법령명·조 번호가 붙은 근거 조각 셋과 질문을 담은 user 칸, 조 번호를 괄호로 밝힌 assistant 칸으로 이루어진 messages와, 학습에는 쓰지 않는 meta(정답 위치·유형·말투·묶음 키)를 한 줄에 둔 형식이다. 답 불가 줄은 정답 조각을 이웃 조각으로 바꾸고 고정 문장으로 답한다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#line",
   },
   "gold-position-balance": {
@@ -49442,7 +49442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정답 조각 위치의 균형",
     aliases: ["Gold passage position balance"],
     definition:
-      "근거 조각 셋에서 정답이 첫째·둘째·셋째에 오는 비율을 거의 같게 맞추고 meta에 위치를 적어 세는 일입니다. 한쪽으로 쏠리면 모델이 내용을 읽는 대신 위치를 배웁니다.",
+      "근거 조각 셋에서 정답이 첫째·둘째·셋째에 오는 비율을 거의 같게 맞추고 meta에 위치를 적어 세는 일이다. 한쪽으로 쏠리면 모델이 내용을 읽는 대신 위치를 배운다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#precheck",
   },
   "truncation-drops-answer-end": {
@@ -49452,7 +49452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "길이 제한이 답 끝을 자르는 문제",
     aliases: ["Truncation removes answer and end marker"],
     definition:
-      "넘는 줄은 앞부분을 남기고 뒤를 자르는 기본 동작 때문에, 답이 뒤쪽인 자료에서 95% 분위수로 길이를 제한하면 그 줄의 답과 끝 표지가 사라져 끝맺음을 못 배우는 문제입니다. 최대 길이보다 약간 큰 값으로 제한하고 더 긴 줄은 자르지 않고 파일에서 뺍니다.",
+      "넘는 줄은 앞부분을 남기고 뒤를 자르는 기본 동작 때문에, 답이 뒤쪽인 자료에서 95% 분위수로 길이를 제한하면 그 줄의 답과 끝 표지가 사라져 끝맺음을 못 배우는 문제다. 최대 길이보다 약간 큰 값으로 제한하고 더 긴 줄은 자르지 않고 파일에서 뺀다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#precheck",
   },
   "heldout-law-slice-gap": {
@@ -49462,7 +49462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통째로 뺀 법률과 학습한 법률의 인용 일치 격차",
     aliases: ["Held-out law slice gap"],
     definition:
-      "시험의 답 가능 문항을 학습에서 통째로 뺀 법률과 학습한 법률로 나눠 인용 일치율의 차이를 재는 지표입니다. 전체 평균이 합격선을 넘어도 격차가 기준을 넘으면 형식이 아니라 조문을 외웠다는 신호로 읽어 불합격으로 판정합니다.",
+      "시험의 답 가능 문항을 학습에서 통째로 뺀 법률과 학습한 법률로 나눠 인용 일치율의 차이를 재는 지표다. 전체 평균이 합격선을 넘어도 격차가 기준을 넘으면 형식이 아니라 조문을 외웠다는 신호로 읽어 불합격으로 판정한다.",
     canonicalHref: "/cs/ai/grounded-qa-lora-walkthrough#eval",
   },
   "late-order-decision-questions": {
@@ -49472,7 +49472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결정 한 문장에서 역량 질문 다섯 뽑기",
     aliases: ["Decision to competency questions"],
     definition:
-      "모델링은 데이터가 아니라 결정 한 문장에서 시작합니다. 결정을 내리려면 시스템이 답해야 하는 질문을 뽑고(예제는 다섯 개) 질문마다 답의 모양을 정하며, 개체와 관계는 그 질문에 필요한 명사에서 고릅니다. 읽기 질문 넷과 달리 Q5(지난 분기 누가 어떤 지시를 했나)는 행위 기록이 있어야만 답할 수 있어 행위를 모델에 넣는 이유가 됩니다.",
+      "모델링은 데이터가 아니라 결정 한 문장에서 시작한다. 결정을 내리려면 시스템이 답해야 하는 질문을 뽑고(예제는 다섯 개) 질문마다 답의 모양을 정하며, 개체와 관계는 그 질문에 필요한 명사에서 고른다. 읽기 질문 넷과 달리 Q5(지난 분기 누가 어떤 지시를 했나)는 행위 기록이 있어야만 답할 수 있어 행위를 모델에 넣는 이유가 된다.",
     canonicalHref: "/cs/ai/late-order-ontology-walkthrough#decision",
   },
   "late-order-deterministic-line-key": {
@@ -49482,7 +49482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주문 라인의 결정적 키와 연결 개체",
     aliases: ["Deterministic composite key"],
     definition:
-      "주문 라인 키를 주문 번호/라인 번호(SO-1042/2)로, 공급 조건 키를 공급사|부품(S-311|P-00417)으로 두면 같은 입력에서 언제나 같은 키가 나옵니다. 사람이 고친 값과 지시 기록이 이 키에 매달리므로 한번 정하면 바꾸기 어렵고, 공급사와 부품의 짝에 붙는 값(리드타임·단가)은 짝 자체를 연결 개체로 세워 담습니다.",
+      "주문 라인 키를 주문 번호/라인 번호(SO-1042/2)로, 공급 조건 키를 공급사|부품(S-311|P-00417)으로 두면 같은 입력에서 언제나 같은 키가 나온다. 사람이 고친 값과 지시 기록이 이 키에 매달리므로 한번 정하면 바꾸기 어렵고, 공급사와 부품의 짝에 붙는 값(리드타임·단가)은 짝 자체를 연결 개체로 세워 담는다.",
     canonicalHref: "/cs/ai/late-order-ontology-walkthrough#model",
   },
   "late-order-relation-with-quantity": {
@@ -49492,7 +49492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수량이 붙는 관계: 할당을 중간 객체로 올리는 때",
     aliases: ["Link with attributes (allocation)"],
     definition:
-      "주문 라인과 발주는 다대다이고 얼마씩 채우는지(할당 수량 40)가 관계에 붙습니다. 속성 그래프는 관계 속성으로 두고 RDF와 운영 온톨로지는 중간 노드·객체로 올리며, 속성 그래프도 할당 이력이나 수정 행위가 필요해지면 노드로 올려야 합니다.",
+      "주문 라인과 발주는 다대다이고 얼마씩 채우는지(할당 수량 40)가 관계에 붙는다. 속성 그래프는 관계 속성으로 두고 RDF와 운영 온톨로지는 중간 노드·객체로 올리며, 속성 그래프도 할당 이력이나 수정 행위가 필요해지면 노드로 올려야 한다.",
     canonicalHref: "/cs/ai/late-order-ontology-walkthrough#model",
   },
   "late-order-source-key-mismatch": {
@@ -49502,8 +49502,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원천 표 세 장에서 만나는 키 어긋남 셋과 처리",
     aliases: ["Source key mismatches"],
     definition:
-      "같은 부품이 P-00417·417·P-417로 적히면 규칙으로 정규화하고(개정 -A는 같은 부품인지 현업에 묻는 설계 판단), 공급사처럼 공통 키가 없으면 이름 정규화로 맞추되 후보가 둘이면 사람이 정해 대응표에 남기며, 자유 글 참조는 패턴으로 파싱하고 실패율을 지표로 둡니다. 실패한 건은 조용히 빠지지 않고 원인 불명으로 나타나야 합니다.",
-    canonicalHref: "/cs/ai/late-order-ontology-walkthrough#sources",
+      "같은 부품이 P-00417·417·P-417로 적히면 규칙으로 정규화하고(개정 -A는 같은 부품인지 현업에 묻는 설계 판단), 공급사처럼 공통 키가 없으면 이름 정규화로 맞추되 후보가 둘이면 사람이 정해 대응표에 남기며, 자유 글 참조는 패턴으로 파싱하고 실패율을 지표로 둔다. 실패한 건은 조용히 빠지지 않고 원인 불명으로 나타나야 한다.",
+    canonicalHref: "/cs/ai/late-order-ontology-walkthrough#source-tables",
   },
   "late-order-silent-miss": {
     id: "late-order-silent-miss",
@@ -49512,7 +49512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조용히 틀리는 질의: 빈 값 비교와 날짜 연산",
     aliases: ["Silent query misses on null and date arithmetic"],
     definition:
-      "약속 납기가 빠진 라인은 SPARQL 질의에서 오류 없이 결과에서 빠지고 SHACL 검증만 잡습니다. 유효 기간 열을 더한 뒤 validTo >= 오늘만 쓰면 값이 없는 기존 조건이 모두 사라집니다. SPARQL 1.1 연산자 표는 숫자에만 더하기·빼기를 정의해 날짜에 기간을 더하는 식은 엔진의 확장이며, rdflib·Kùzu·SQLite의 날짜 뺄셈 결과 형태도 다릅니다.",
+      "약속 납기가 빠진 라인은 SPARQL 질의에서 오류 없이 결과에서 빠지고 SHACL 검증만 잡는다. 유효 기간 열을 더한 뒤 validTo >= 오늘만 쓰면 값이 없는 기존 조건이 모두 사라진다. SPARQL 1.1 연산자 표는 숫자에만 더하기·빼기를 정의해 날짜에 기간을 더하는 식은 엔진의 확장이며, rdflib·Kùzu·SQLite의 날짜 뺄셈 결과 형태도 다르다.",
     canonicalHref: "/cs/ai/late-order-ontology-walkthrough#notations",
   },
   "late-order-hand-calculation": {
@@ -49522,7 +49522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "납기 지연 15일과 대체 비용 140,000원 손계산",
     aliases: ["Late order hand calculation"],
     definition:
-      "SO-1042/2는 입고 2027-01-28에 출하 2일을 더한 01-30 도착이라 약속 01-15보다 15일 늦습니다. 승인된 대체 조건 마루씰(7일, 18,500원)이면 오늘 2027-01-05에서 01-14에 도착해 납기를 맞추고 추가 비용은 40 × (18,500 − 15,000) = 140,000원입니다. 이 숫자는 묶음의 모든 글이 공유하는 지어낸 가정입니다.",
+      "SO-1042/2는 입고 2027-01-28에 출하 2일을 더한 01-30 도착이라 약속 01-15보다 15일 늦다. 승인된 대체 조건 마루씰(7일, 18,500원)이면 오늘 2027-01-05에서 01-14에 도착해 납기를 맞추고 추가 비용은 40 × (18,500 − 15,000) = 140,000원이다. 이 숫자는 묶음의 모든 글이 공유하는 지어낸 가정이다.",
     canonicalHref: "/cs/ai/late-order-ontology-walkthrough#hand",
   },
   "ontology-competency-question-conditions": {
@@ -49532,7 +49532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "역량 질문의 세 조건: 답의 형태·정답 사례·결정을 바꾸는 답",
     aliases: ["Competency question conditions", "Good competency question"],
     definition:
-      "결정 문장(누가, 언제, 무엇을 보고, 무엇을 바꾸나)에서 뽑은 질문이 모델의 범위를 정할 만하려면 답의 형태(목록·숫자·예아니오)가 정해져 있고, 지금 데이터로 정답을 확인해 볼 사례가 하나 이상 있고, 답이 달라지면 결정이 달라져야 합니다. 정답 사례가 없는 질문은 모델이 맞게 답했는지 확인할 방법이 없습니다.",
+      "결정 문장(누가, 언제, 무엇을 보고, 무엇을 바꾸나)에서 뽑은 질문이 모델의 범위를 정할 만하려면 답의 형태(목록·숫자·예아니오)가 정해져 있고, 지금 데이터로 정답을 확인해 볼 사례가 하나 이상 있으며, 답이 달라지면 결정이 달라져야 한다. 정답 사례가 없는 질문은 모델이 맞게 답했는지 확인할 방법이 없다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#questions",
   },
   "ontology-entity-three-tests": {
@@ -49542,7 +49542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개체 판정 세 질문: 식별자와 수명, 바꾸는 행위, 답의 행",
     aliases: ["Entity selection tests", "Noun-to-entity tests"],
     definition:
-      "요구 문서의 명사를 개체로 만들지 않고, 말마다 자기 식별자와 수명이 있는지, 그것을 바꾸는 행위가 있는지, 질문의 답에 행으로 나오는지를 물어 하나도 못 채우면 뺍니다. 다온부품유통 예제에서는 명사 14개 가운데 질문 다섯의 답에 나오는 7개만 남고, 그 7개 안에서도 할당은 관계로, 대체 지시는 행위 기록으로 갈립니다.",
+      "요구 문서의 명사를 개체로 만들지 않고, 말마다 자기 식별자와 수명이 있는지, 그것을 바꾸는 행위가 있는지, 질문의 답에 행으로 나오는지를 물어 하나도 못 채우면 뺀다. 다온부품유통 예제에서는 명사 14개 가운데 질문 다섯의 답에 나오는 7개만 남고, 그 7개 안에서도 할당은 관계로, 대체 지시는 행위 기록으로 갈린다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#entities",
   },
   "ontology-event-state-role-choice": {
@@ -49552,7 +49552,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사건·상태·역할을 개체로 올리는 조건",
     aliases: ["Event state role modeling choice"],
     definition:
-      "사건은 속성이 여럿이거나 사건끼리 이어지거나 세어야 할 때, 상태는 바뀐 이력과 이유를 묻는 질문이 있을 때, 역할은 같은 법인이 두 역할을 동시에 가질 때 개체로 올립니다. 그렇지 않으면 사건은 최신 값 속성, 상태는 열거형 속성, 역할은 개체 분리로 둡니다. 판정을 정하는 것은 표가 아니라 질문입니다.",
+      "사건은 속성이 여럿이거나 사건끼리 이어지거나 세어야 할 때, 상태는 바뀐 이력과 이유를 묻는 질문이 있을 때, 역할은 같은 법인이 두 역할을 동시에 가질 때 개체로 올린다. 그렇지 않으면 사건은 최신 값 속성, 상태는 열거형 속성, 역할은 개체 분리로 둔다. 판정을 정하는 것은 표가 아니라 질문이다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#shapes",
   },
   "ontology-link-cardinality-from-rules": {
@@ -49562,7 +49562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관계 정하기: 업무 규칙으로 기수를, 따라가는 질문으로 존재를",
     aliases: ["Link design from business rules", "Both-side link names"],
     definition:
-      "관계의 기수는 지금 데이터가 아니라 업무 규칙(분할 발주를 도입하면 N:1이 N:M)으로 정하고, 양쪽 이름을 따로 지으며 저장은 한 번만 합니다. 선마다 그것을 따라가는 질문을 적고 못 적으면 지웁니다. 선의 속성을 고치는 행위가 있거나 선을 따로 집계하면 선을 개체로 올립니다.",
+      "관계의 기수는 지금 데이터가 아니라 업무 규칙(분할 발주를 도입하면 N:1이 N:M)으로 정하고, 양쪽 이름을 따로 지으며 저장은 한 번만 한다. 선마다 그것을 따라가는 질문을 적고 못 적으면 지운다. 선의 속성을 고치는 행위가 있거나 선을 따로 집계하면 선을 개체로 올린다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#links",
   },
   "ontology-business-naming": {
@@ -49572,7 +49572,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "업무 말로 짓는 이름: API 이름·표시 이름·별칭과 단위",
     aliases: ["Ontology naming convention", "Display name and alias"],
     definition:
-      "원천 열 이름(promise_dt)을 업무가 쓰는 말(promiseDate, 약속 납기)로 바꾸고, 현업의 다른 표현은 별칭으로 등록하며, 단위와 통화는 이름에 박습니다(leadTimeDays, unitPriceKrw). 이름과 설명이 사람과 에이전트가 길을 찾는 단서가 되기 때문입니다. 모호한 이름과 '관련됨' 같은 링크 이름은 피합니다.",
+      "원천 열 이름(promise_dt)을 업무가 쓰는 말(promiseDate, 약속 납기)로 바꾸고, 현업의 다른 표현은 별칭으로 등록하며, 단위와 통화는 이름에 박는다(leadTimeDays, unitPriceKrw). 이름과 설명이 사람과 에이전트가 길을 찾는 단서가 되기 때문이다. 모호한 이름과 '관련됨' 같은 링크 이름은 피한다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#naming",
   },
   "ontology-design-drill-human-agent": {
@@ -49582,7 +49582,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "설계 검증: 만들지 않은 사람과 에이전트에게 같은 질문 시키기",
     aliases: ["Ontology design validation drill", "Human and agent validation"],
     definition:
-      "모델을 만들지 않은 사람에게 범용 도구만 주고 질문을 풀게 한 뒤 같은 질문을 에이전트에게 주어, 둘 다 성공·에이전트만 성공(이름·별칭·설명을 고침)·사람만 성공(업무 논리를 모델에 적음)·둘 다 실패(데이터·링크·의미가 빠짐)로 읽습니다. 한 번의 실패는 예외이고 같은 타입에서 반복되는 혼란이 설계 문제입니다. 한 제품의 설계 문서는 숫자 합격선을 주지 않습니다.",
+      "모델을 만들지 않은 사람에게 범용 도구만 주고 질문을 풀게 한 뒤 같은 질문을 에이전트에게 주어, 둘 다 성공·에이전트만 성공(이름·별칭·설명을 고침)·사람만 성공(업무 논리를 모델에 적음)·둘 다 실패(데이터·링크·의미가 빠짐)로 읽는다. 한 번의 실패는 예외이고 같은 타입에서 반복되는 혼란이 설계 문제다. 한 제품의 설계 문서는 숫자 합격선을 주지 않는다.",
     canonicalHref: "/cs/ai/ontology-design-from-decisions#drill",
   },
   "primary-key-deterministic-stable": {
@@ -49592,7 +49592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기본 키의 세 조건: 결정적, 불변, 개체마다 하나",
     aliases: ["Primary key conditions", "Deterministic stable key"],
     definition:
-      "같은 입력이면 항상 같은 값이 나오고, 한 번 정하면 바뀌지 않으며, 개체마다 하나뿐인 값입니다. 사용자의 편집과 링크와 행위 기록이 이 키에 매달리므로 행 번호, 실행마다 새로 만드는 UUID, 실행 시각이 섞인 해시는 쓰지 않고, 사람에게 보이는 이름은 기본 키와 따로 둡니다. 한 제품의 문서는 기본 키 변경을 파괴적 변경으로 분류하고 기본 키 속성에는 이주 지침을 적용할 수 없다고 적습니다.",
+      "같은 입력이면 항상 같은 값이 나오고, 한 번 정하면 바뀌지 않으며, 개체마다 하나뿐인 값이다. 사용자의 편집과 링크와 행위 기록이 이 키에 매달리므로 행 번호, 실행마다 새로 만드는 UUID, 실행 시각이 섞인 해시는 쓰지 않고, 사람에게 보이는 이름은 기본 키와 따로 둔다. 한 제품의 문서는 기본 키 변경을 파괴적 변경으로 분류하고 기본 키 속성에는 이주 지침을 적용할 수 없다고 적는다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#primary-key",
   },
   "surrogate-key-anchor-saved-in-crosswalk": {
@@ -49602,7 +49602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대리 키: 기준 키 하나에서 한 번 발급해 대응표에 저장",
     aliases: ["Surrogate key from anchor", "Composite key pitfalls"],
     definition:
-      "원천이 하나이고 번호 체계가 안정적이면 자연 키를 정규화해 쓰고, 둘 이상이거나 바뀔 수 있으면 대리 키를 발급합니다. 원천 키들의 정렬 해시는 새 원천이 합류하면 값이 달라지므로, 우선순위가 가장 높은 원천의 기준 키 하나에서 만들고 발급한 값을 대응표에 저장해 다음 실행부터 읽습니다. 복합 키는 구분자 충돌과 앞자리 0의 소실을 확인하고 키 열은 문자열로 읽습니다.",
+      "원천이 하나이고 번호 체계가 안정적이면 자연 키를 정규화해 쓰고, 둘 이상이거나 바뀔 수 있으면 대리 키를 발급한다. 원천 키들의 정렬 해시는 새 원천이 합류하면 값이 달라지므로, 우선순위가 가장 높은 원천의 기준 키 하나에서 만들고 발급한 값을 대응표에 저장해 다음 실행부터 읽는다. 복합 키는 구분자 충돌과 앞자리 0의 소실을 확인하고 키 열은 문자열로 읽는다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#surrogate",
   },
   "source-key-crosswalk": {
@@ -49612,7 +49612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "출처별 키 대응표: (원천, 원천 키)에서 정본 키로",
     aliases: ["Crosswalk table", "Source key crosswalk"],
     definition:
-      "(원천 시스템, 원천의 키)에서 정본 키로 가는 표 한 장으로, 개체 해소의 결과와 사람이 정한 병합·분리가 결정한 사람·근거·날짜와 함께 쌓입니다. 새 행은 먼저 이 표를 읽고 없을 때만 규칙으로 후보를 찾으며, 자동 규칙이 사람이 고친 줄을 덮어쓰지 못합니다. 원천이 번호 체계를 바꿔도 줄 하나를 더해 정본 키를 그대로 지킵니다.",
+      "(원천 시스템, 원천의 키)에서 정본 키로 가는 표 한 장으로, 개체 해소의 결과와 사람이 정한 병합·분리가 결정한 사람·근거·날짜와 함께 쌓인다. 새 행은 먼저 이 표를 읽고 없을 때만 규칙으로 후보를 찾으며, 자동 규칙이 사람이 고친 줄을 덮어쓰지 못한다. 원천이 번호 체계를 바꿔도 줄 하나를 더해 정본 키를 그대로 지킨다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#crosswalk",
   },
   "unit-conversion-and-null-meaning": {
@@ -49622,7 +49622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단위 환산과 빈 값의 세 가지 뜻",
     aliases: ["Unit conversion in pipeline", "Meaning of empty values"],
     definition:
-      "원천마다 다른 단위(일과 주, 원과 천 원)는 파이프라인에서 환산하되 원래 값을 버리지 않고, 날짜와 시각 타입을 구별합니다. 빈 값은 모름, 해당 없음, 아직 정해지지 않음이 서로 다르므로 속성 설명에 어떻게 읽는지 한 줄을 적습니다.",
+      "원천마다 다른 단위(일과 주, 원과 천 원)는 파이프라인에서 환산하되 원래 값을 버리지 않고, 날짜와 시각 타입을 구별한다. 빈 값은 모름, 해당 없음, 아직 정해지지 않음이 서로 다르므로 속성 설명에 어떻게 읽는지 한 줄을 적는다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#units",
   },
   "valid-time-and-record-time": {
@@ -49632,7 +49632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "유효 시간과 기록 시간: 현실에서 참이던 때와 우리가 안 때",
     aliases: ["Bitemporal data", "Actual time and record time", "이중 시간"],
     definition:
-      "Fowler의 글은 사실이 현실에서 참이던 시간(실제·유효 시간)과 우리가 그 사실을 알고 기록한 시간(기록·트랜잭션 시간)을 나눕니다. 기록이 끝난 줄은 지우지 않고 기록의 끝만 닫으므로 '그날 우리가 알던 값'과 '지금 아는 그날의 값'을 따로 물을 수 있습니다. 공급사의 예측처럼 현실의 유효 기간이 따로 없는 값은 기록 시간만 두어도 됩니다.",
+      "Fowler의 글은 사실이 현실에서 참이던 시간(실제·유효 시간)과 우리가 그 사실을 알고 기록한 시간(기록·트랜잭션 시간)을 나눈다. 기록이 끝난 줄은 지우지 않고 기록의 끝만 닫으므로 '그날 우리가 알던 값'과 '지금 아는 그날의 값'을 따로 물을 수 있다. 공급사의 예측처럼 현실의 유효 기간이 따로 없는 값은 기록 시간만 두어도 된다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#two-axes",
   },
   "history-three-methods-and-version-object-trap": {
@@ -49642,7 +49642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이력을 두는 세 방법과 버전 객체(time machine)의 함정",
     aliases: ["Slowly changing dimension types", "Time machine anti-pattern"],
     definition:
-      "이력은 덮어쓰기(1형), 유효 시작·끝을 가진 새 행 추가(2형), 이전 값 열(3형)로 둡니다. 운영 온톨로지에서 2형을 같은 타입의 버전 객체로 흉내 내면 객체 수가 개체 수가 아니라 변경 수만큼 늘고 현재 상태와 링크가 모호해집니다. 개체당 객체 하나에 현재 값을 두고 이력은 연결된 이력 타입이나 시계열 속성에 둡니다.",
+      "이력은 덮어쓰기(1형), 유효 시작·끝을 가진 새 행 추가(2형), 이전 값 열(3형)로 둔다. 운영 온톨로지에서 2형을 같은 타입의 버전 객체로 흉내 내면 객체 수가 개체 수가 아니라 변경 수만큼 늘고 현재 상태와 링크가 모호해진다. 개체당 객체 하나에 현재 값을 두고 이력은 연결된 이력 타입이나 시계열 속성에 둔다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#history",
   },
   "today-dependent-derived-value": {
@@ -49652,7 +49652,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "오늘 날짜에 기대는 파생 값은 읽을 때 계산한다",
     aliases: ["Date-dependent derived property", "Precompute at midnight problem"],
     definition:
-      "예정일과 약속일만으로 정해지는 값은 미리 계산해도 되지만, 대체하면 납기를 맞추는지처럼 오늘 날짜가 들어가는 값은 미리 계산하면 자정을 넘기며 틀립니다. 읽을 때 함수로 계산하거나 기준 시각을 붙여 보이고 만료 시각이 지나면 다시 계산하며, 오늘이 어느 시간대의 오늘인지도 함께 정합니다.",
+      "예정일과 약속일만으로 정해지는 값은 미리 계산해도 되지만, 대체하면 납기를 맞추는지처럼 오늘 날짜가 들어가는 값은 미리 계산하면 자정을 넘기며 틀린다. 읽을 때 함수로 계산하거나 기준 시각을 붙여 보이고 만료 시각이 지나면 다시 계산하며, 오늘이 어느 시간대의 오늘인지도 함께 정한다.",
     canonicalHref: "/cs/ai/ontology-identifiers-time-history#derived",
   },
   "source-system-intake-questions": {
@@ -49662,8 +49662,8 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원천 시스템 조사: 시스템마다 적어 두는 여덟 질문",
     aliases: ["Source system intake", "원천 조사표"],
     definition:
-      "표를 객체로 올리기 전에 원천마다 어떤 업무 사건이 행을 만드는지, 키는 누가 발번하는지, 행이 고쳐지는지 쌓이기만 하는지, 삭제는 어떻게 하는지, 꺼내는 방법과 주기, 시간대, 코드표 위치, 주인이 누구인지를 적는 일입니다. 엑셀도 시스템으로 적고, 주인이 없는 속성은 올리지 않습니다.",
-    canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#sources",
+      "표를 객체로 올리기 전에 원천마다 어떤 업무 사건이 행을 만드는지, 키는 누가 발번하는지, 행이 고쳐지는지 쌓이기만 하는지, 삭제는 어떻게 하는지, 꺼내는 방법과 주기, 시간대, 코드표 위치, 주인이 누구인지를 적는 일이다. 엑셀도 시스템으로 적고, 주인이 없는 속성은 올리지 않는다.",
+    canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#origins",
   },
   "source-to-object-pipeline-layers": {
     id: "source-to-object-pipeline-layers",
@@ -49672,7 +49672,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원본 → 정제 → 통합 → 객체의 네 층",
     aliases: ["Source-to-object pipeline layers", "System silo anti-pattern"],
     definition:
-      "원본은 형식만 통일해 그대로 두고, 정제에서 타입·단위·코드를 맞추고, 통합에서 여러 원천의 행을 한 개체로 묶어 정본 키를 붙이고, 객체 타입 하나가 표 하나를 뒷받침하게 합니다. 통합 층을 건너뛰면 한 개체를 원천마다 다른 객체 타입으로 만드는 system silo가 되고, 기술 열을 속성으로 올리면 kitchen sink가 됩니다.",
+      "원본은 형식만 통일해 그대로 두고, 정제에서 타입·단위·코드를 맞추고, 통합에서 여러 원천의 행을 한 개체로 묶어 정본 키를 붙인 뒤 객체 타입 하나가 표 하나를 뒷받침하게 한다. 통합 층을 건너뛰면 한 개체가 원천마다 다른 객체 타입이 되는 system silo가 되고, 기술 열을 속성으로 올리면 kitchen sink가 된다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#pipeline",
   },
   "key-normalization-before-matching": {
@@ -49682,7 +49682,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "맞추기 전의 정규화: 품번·이름·자유 글 참조",
     aliases: ["Key normalization", "품번 정규화"],
     definition:
-      "확률 모형 이전에 결정적 규칙으로 풀 수 있는 만큼 먼저 풉니다. 품번은 접두어를 붙이고 앞자리 0을 정리해 다섯 자리로 채우고 개정 접미사는 따로 떼며, 공급사 이름은 법인 표기와 공백을 지워 비교합니다. 규칙이 실패하면 값을 비슷한 것으로 채우지 않고 빈 값을 돌려 다음 검사에서 걸리게 합니다. 개정이 다르면 다른 부품인지는 표가 아니라 현업이 정합니다.",
+      "확률 모형 이전에 결정적 규칙으로 풀 수 있는 만큼 먼저 푼다. 품번은 접두어를 붙이고 앞자리 0을 정리해 다섯 자리로 채우며 개정 접미사는 따로 떼고, 공급사 이름은 법인 표기와 공백을 지워 비교한다. 규칙이 실패하면 값을 비슷한 것으로 채우지 않고 빈 값을 돌려 다음 검사에서 걸리게 한다. 개정이 다르면 다른 부품인지는 표가 아니라 현업이 정한다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#normalize",
   },
   "blocking-pair-count-reduction": {
@@ -49692,7 +49692,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "차단: 비교할 쌍을 후보로 줄이기",
     aliases: ["Blocking", "Pair count reduction"],
     definition:
-      "레코드 n건의 모든 쌍은 n(n−1)/2개라 백만 건이면 약 5천억 쌍입니다. 차단은 어떤 조건을 만족하는 쌍만 비교 후보로 올리는 조인 조건이고, 느슨하면 진짜 짝을 더 잡는 대신 비교가 늘고 엄격하면 오타 난 짝을 놓칩니다. 엄격한 규칙 여러 개의 합집합이 권고되며, 줄어든 비교량과 진짜 쌍이 후보에 남은 비율(쌍 완전성)은 다른 지표입니다.",
+      "레코드 n건의 모든 쌍은 n(n−1)/2개라 백만 건이면 약 5천억 쌍이다. 차단은 어떤 조건을 만족하는 쌍만 비교 후보로 올리는 조인 조건인데, 느슨하면 진짜 짝을 더 잡는 대신 비교가 늘고 엄격하면 오타 난 짝을 놓친다. 그래서 엄격한 규칙 여러 개의 합집합이 권고되며, 줄어든 비교량과 진짜 쌍이 후보에 남은 비율(쌍 완전성)은 서로 다른 지표다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#blocking",
   },
   "fellegi-sunter-weight-sum": {
@@ -49702,7 +49702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "펠레지-선터 점수: 필드별 증거 무게를 더해 확률로",
     aliases: ["Fellegi-Sunter model", "Match weight sum"],
     definition:
-      "필드마다 진짜 짝일 때의 확률 m과 우연일 때의 확률 u를 두고 증거 무게 log₂(m/u)를 구해 사전 확률의 무게 log₂(λ/(1−λ))에 더한 M으로 확률 2^M/(1+2^M)을 얻습니다. 필드들이 짝 여부가 주어지면 서로 독립이라는 가정이 있어 같이 움직이는 필드를 둘 다 넣으면 증거를 두 번 세게 됩니다.",
+      "필드마다 진짜 짝일 때의 확률 m과 우연일 때의 확률 u를 두고 증거 무게 log₂(m/u)를 구해, 사전 확률의 무게 log₂(λ/(1−λ))에 더한 M으로 확률 2^M/(1+2^M)을 얻는다. 짝 여부가 주어지면 필드들이 서로 독립이라는 가정이 깔려 있어, 함께 움직이는 필드를 둘 다 넣으면 증거를 두 번 세게 된다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#fellegi-sunter",
   },
   "merge-threshold-from-error-cost": {
@@ -49712,7 +49712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "병합 문턱: 잘못 합친 비용과 못 합친 비용으로 정하기",
     aliases: ["Merge threshold by error cost", "거짓 병합 비용"],
     definition:
-      "잘못 합쳤을 때 비용 C₁과 합치지 않아 틀렸을 때 비용 C₂가 있으면 확률 p가 C₁ ÷ (C₁ + C₂)를 넘을 때 합칩니다. 비용이 같으면 0.5, 100배면 약 0.990입니다. 그 위는 자동 병합, 아래쪽 문턱 이하는 자동 기각, 사이는 사람이 보고 결정을 대응표에 남기며 LLM은 이 애매한 구간에만 씁니다.",
+      "잘못 합쳤을 때 비용 C₁과 합치지 않아 틀렸을 때 비용 C₂가 있으면, 확률 p가 C₁ ÷ (C₁ + C₂)를 넘을 때 합친다. 비용이 같으면 0.5, 100배면 약 0.990이다. 그 위는 자동 병합, 아래쪽 문턱 이하는 자동 기각, 사이는 사람이 보고 결정을 대응표에 남기며 LLM은 이 애매한 구간에만 쓴다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#threshold",
   },
   "quality-gate-failing-rows-quarantine": {
@@ -49722,7 +49722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "품질 관문: 실패한 행을 돌려주는 검사와 격리",
     aliases: ["Data quality gate", "Failing rows test"],
     definition:
-      "객체로 올리기 직전에 유일성·필수값·허용 값·참조 무결성 같은 검사를 두고, 검사는 실패한 행의 집합을 돌려주는 질의로 쓰며 0행이면 통과입니다. 걸린 행은 객체에서 조용히 빠지지 않고 예외 목록으로 가서 화면에 원인 불명으로 보입니다. 원천 주인과 합의한 것만 중단 사유로 삼고 나머지는 경고로 둡니다.",
+      "객체로 올리기 직전에 유일성·필수값·허용 값·참조 무결성 같은 검사를 둔다. 검사는 실패한 행의 집합을 돌려주는 질의로 쓰며 0행이면 통과다. 걸린 행은 객체에서 조용히 빠지지 않고 예외 목록으로 가서 화면에 원인 불명으로 보인다. 원천 주인과 합의한 것만 중단 사유로 삼고 나머지는 경고로 둔다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#gate",
   },
   "source-error-four-fixes": {
@@ -49732,7 +49732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원천이 틀렸을 때 고치는 네 가지 길",
     aliases: ["Fixing wrong source values", "정정 표"],
     definition:
-      "원천에서 고치는 것이 원칙이고 정정 요청 행위로 길을 둡니다. 파이프라인에서 덮을 때는 키·속성·바른 값·누가·왜·만료일의 정정 표를 조인하고 만료되면 원천 값으로 돌아갑니다. 온톨로지에서 편집하면 원천이 나중에 고쳐져도 편집이 남아 새 오류가 되며, 격리할 때는 틀린 줄 아는 값과 모르는 값을 구분해 표시합니다.",
+      "원천에서 고치는 것이 원칙이며 정정 요청 행위로 길을 둔다. 파이프라인에서 덮을 때는 키·속성·바른 값·누가·왜·만료일의 정정 표를 조인하고 만료되면 원천 값으로 돌아간다. 온톨로지에서 편집하면 원천이 나중에 고쳐져도 편집이 남아 새 오류가 되고, 격리할 때는 틀린 줄 아는 값과 모르는 값을 구분해 표시한다.",
     canonicalHref: "/cs/ai/source-tables-to-objects-entity-resolution#wrong",
   },
   "ontology-action-design-five-questions": {
@@ -49742,7 +49742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행위 설계 다섯 질문: 누가·언제·무엇을·원 시스템·남는 것",
     aliases: ["Ontology action design", "Business-operation action unit"],
     definition:
-      "행위는 한 번에 적용하는 변경 묶음이고 하나가 트랜잭션 하나입니다. 제출자, 객체 상태(제출 기준), 바뀌는 것, 원 시스템으로 돌아가는 길, 남는 기록을 차례로 정하고, 업무 동작 하나가 행위 하나가 되게 합니다. 속성마다 '설정' 행위를 만들면(한 제품 문서는 객체 타입 하나에 열 개 넘으면 경고) 한 업무가 여러 제출로 조각납니다. '그때 본 값'은 제출 순간의 값을 파라미터로 받아야 로그에 남습니다.",
+      "행위는 한 번에 적용하는 변경 묶음이며 하나가 트랜잭션 하나다. 제출자, 객체 상태(제출 기준), 바뀌는 것, 원 시스템으로 돌아가는 길, 남는 기록을 차례로 정하고 업무 동작 하나가 행위 하나가 되게 한다. 속성마다 '설정' 행위를 만들면(한 제품 문서는 객체 타입 하나에 열 개 넘으면 경고) 한 업무가 여러 제출로 조각난다. '그때 본 값'은 제출 순간의 값을 파라미터로 받아야 로그에 남는다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#parts",
   },
   "ontology-writeback-three-routes": {
@@ -49752,7 +49752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원 시스템으로 돌아가는 세 갈래: 외부 먼저, 온톨로지 먼저, 배치",
     aliases: ["Three routes back to the source system"],
     definition:
-      "원 시스템이 정본이고 API가 있으면 외부를 먼저 부르고 성공해야 온톨로지를 바꾸고, 알림처럼 실패해도 업무가 멈추면 안 되면 온톨로지를 먼저 바꾸고 알리기만 하며, 쓰는 API가 없으면 편집을 표로 내려 배치로 반영합니다. 배치 길은 반영 전까지 두 곳이 다른 지연 창을 만들므로 '반영 대기' 표시가 필요합니다.",
+      "원 시스템이 정본이고 API가 있으면 외부를 먼저 불러 성공해야 온톨로지를 바꾼다. 알림처럼 실패해도 업무가 멈추면 안 되는 것은 온톨로지를 먼저 바꾸고 알리기만 하며, 쓰는 API가 없으면 편집을 표로 내려 배치로 반영한다. 배치 길은 반영 전까지 두 곳이 다른 지연 창을 만들므로 '반영 대기' 표시가 필요하다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#routes",
   },
   "ontology-writeback-first-gap": {
@@ -49762,7 +49762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "외부를 먼저 부르는 순서와 남는 구멍, 멱등 키",
     aliases: ["Writeback-first ordering", "External call then ontology edit"],
     definition:
-      "한 제품 문서에 따르면 되쓰기 호출은 다른 규칙보다 먼저 실행되고, 실패하면 아무것도 안 바뀌며(행위당 하나), 부작용 호출은 변경 뒤에 실행되어 실패가 사용자에게 안 보입니다. 외부는 성공했는데 온톨로지 변경이 실패하는 경우는 남으므로, 같은 지시가 같은 키가 되는 멱등 키로 재시도해도 요청이 한 번만 나가게 하고 대사 작업으로 어긋난 짝을 찾습니다.",
+      "한 제품 문서에 따르면 되쓰기 호출은 다른 규칙보다 먼저 실행되고 실패하면 아무것도 안 바뀌며(행위당 하나), 부작용 호출은 변경 뒤에 실행되어 실패가 사용자에게 안 보인다. 외부는 성공했는데 온톨로지 변경이 실패하는 경우는 남는다. 그래서 같은 지시가 같은 키가 되는 멱등 키로 재시도해도 요청이 한 번만 나가게 하고, 대사 작업으로 어긋난 짝을 찾는다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#order",
   },
   "ontology-edit-source-merge": {
@@ -49772,7 +49772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "편집한 값과 원천 값의 병합: 편집 우선 대 최근 값 우선",
     aliases: ["User edits vs source data merge"],
     definition:
-      "행위로 고친 값은 객체에 즉시 보이고 원천은 몇 시간 뒤에 바뀌므로 한 속성을 두고 두 값이 겨룹니다. 한 제품의 기본은 편집 우선(원천이 나중에 고쳐져도 편집이 남아 새 오류가 될 수 있음)이고 대안은 원천 행 타임스탬프와 편집 시각을 비교하는 최근 값 우선(약속일과 무관한 열의 수정으로 타임스탬프가 올라가면 편집이 사라질 수 있음)입니다. 객체 타입마다 정합니다.",
+      "행위로 고친 값은 객체에 즉시 보이고 원천은 몇 시간 뒤에 바뀌므로 두 값이 한 속성을 두고 겨룬다. 한 제품의 기본은 편집 우선(원천이 나중에 고쳐져도 편집이 남아 새 오류가 될 수 있음)이고 대안은 원천 행 타임스탬프와 편집 시각을 비교하는 최근 값 우선(약속일과 무관한 열의 수정으로 타임스탬프가 올라가면 편집이 사라질 수 있음)이다. 객체 타입마다 정한다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#merge",
   },
   "ontology-read-write-permission-split": {
@@ -49782,7 +49782,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "읽기 제한은 쓰기를 막지 않는다: 권한 두 층과 제출 기준",
     aliases: ["Read-time enforcement only", "Schema vs object-level permission"],
     definition:
-      "권한은 스키마(타입 정의) 층과 값 층으로 나뉘고, 값 층의 행·열 제한은 읽는 순간에만 적용되며 행위의 쓰기나 내려받은 파생물에는 따라가지 않는다고 한 제품 문서가 밝힙니다. 쓰기 통제는 제출 기준(사용자·그룹과 파라미터 값)과 표식으로 따로 걸고, 로그가 있으면 제출자는 로그 타입 권한도 있어야 합니다.",
+      "권한은 스키마(타입 정의) 층과 값 층으로 나뉜다. 한 제품 문서는 값 층의 행·열 제한이 읽는 순간에만 적용되며 행위의 쓰기나 내려받은 파생물에는 따라가지 않는다고 밝힌다. 쓰기 통제는 제출 기준(사용자·그룹과 파라미터 값)과 표식으로 따로 걸고, 로그가 있으면 제출자는 로그 타입 권한도 있어야 한다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#permissions",
   },
   "ontology-propose-approve-execute": {
@@ -49792,7 +49792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "제안·승인·실행 행위 분리와 승인 한도",
     aliases: ["Propose approve execute actions"],
     definition:
-      "추가 비용이 한도(예: 100,000원)를 넘는 대체 지시는 초안을 만드는 제안 행위, 제출자가 제안자와 다른 승인 행위, 승인된 초안만 외부를 부르는 실행 행위로 나눕니다. 사람이 따로 판단하므로 행위도 따로이고, 값싼 제안은 에이전트에게 맡기고 승인은 사람의 몫으로 둡니다. 한도는 제출 기준에 적고 바꾸는 권한자를 정합니다.",
+      "추가 비용이 한도(예: 100,000원)를 넘는 대체 지시는 초안을 만드는 제안 행위, 제출자가 제안자와 다른 승인 행위, 승인된 초안만 외부를 부르는 실행 행위로 나눈다. 사람이 따로 판단하므로 행위도 따로이며, 값싼 제안은 에이전트에게 맡기고 승인은 사람의 몫으로 둔다. 한도는 제출 기준에 적고, 바꿀 수 있는 권한자를 정한다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#approval",
   },
   "ontology-reconciliation-job": {
@@ -49802,7 +49802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대사 작업: 구매 시스템 요청과 온톨로지 발주 맞대기",
     aliases: ["Reconciliation job", "Writeback reconciliation"],
     definition:
-      "요청 번호로 외부 시스템의 요청과 온톨로지의 REQUESTED 발주를 맞대어 외부에만 있는 요청, 온톨로지에만 있고 번호가 없는 발주, 번호가 가리키는 요청이 없는 발주 셋을 찾습니다. 행위 로그는 성공한 제출만 기록하므로 실패한 시도는 외부 호출 기록을 따로 남겨야 추적됩니다. 외부에 나간 일의 되돌림은 취소 호출을 먼저 하는 보상 행위로 설계합니다.",
+      "요청 번호로 외부 시스템의 요청과 온톨로지의 REQUESTED 발주를 맞대어 외부에만 있는 요청, 온톨로지에만 있고 번호가 없는 발주, 번호가 가리키는 요청이 없는 발주 셋을 찾는다. 행위 로그는 성공한 제출만 기록하므로 실패한 시도는 외부 호출 기록을 따로 남겨야 추적된다. 외부에 나간 일은 취소 호출을 먼저 하는 보상 행위로 되돌리게 설계한다.",
     canonicalHref: "/cs/ai/ontology-actions-writeback-permissions#reconcile",
   },
   "field-twelve-week-allocation": {
@@ -49812,7 +49812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "현장 프로젝트 12주 배분: 주마다 남기는 것",
     aliases: ["Field project 12-week plan"],
     definition:
-      "12주를 사전 조사, 첫 방문, 접근, 첫 얇은 조각, 옆에서 반복, 시범 운영, 인계로 나누고 주차마다 하는 일·남기는 것·흔한 막힘을 적는 방법입니다. 공개 자료에는 주차별 일정이 없어서 일반 실무에 맞춘 구성이며, 칸마다 근거가 있는지 구성인지를 나눠 적습니다. 접근이 몇 주차에 열리느냐가 일정의 중심입니다.",
+      "12주를 사전 조사, 첫 방문, 접근, 첫 얇은 조각, 옆에서 반복, 시범 운영, 인계로 나누고 주차마다 하는 일·남기는 것·흔한 막힘을 적는 방법이다. 공개 자료에는 주차별 일정이 없어 일반 실무에 맞춘 구성이며, 칸마다 근거가 있는지 구성인지를 나눠 적는다. 접근이 몇 주차에 열리느냐가 일정의 중심이다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#week-table",
   },
   "field-first-visit-four-people": {
@@ -49822,7 +49822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "첫 방문에서 네 사람에게 묻는 질문",
     aliases: ["First-visit interview plan"],
     definition:
-      "의사결정자에게는 바뀌는 숫자와 그 숫자를 매주 보는 사람을, 실제 사용자에게는 월요일 아침의 가장 짜증 나는 일을, 데이터 주인에게는 원천과 키와 같은 말의 다른 뜻을, 보안 담당에게는 반출 범위와 계정 발급 기간을 묻고, 옆자리에서 면담에 나오지 않은 엑셀 파일이나 전화 같은 실제 절차를 봅니다.",
+      "의사결정자에게는 바뀌는 숫자와 그 숫자를 매주 보는 사람을, 실제 사용자에게는 월요일 아침의 가장 짜증 나는 일을, 데이터 주인에게는 원천과 키와 같은 말의 다른 뜻을, 보안 담당에게는 반출 범위와 계정 발급 기간을 묻고, 옆자리에서 면담에 나오지 않은 엑셀 파일이나 전화 같은 실제 절차를 본다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#before",
   },
   "field-access-narrow-pincer": {
@@ -49832,7 +49832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "접근 협상: 첫날 좁게 신청하고 위아래에서 푼다",
     aliases: ["Data access negotiation"],
     definition:
-      "읽기 계정을 첫날 필요한 표 몇 개로 좁혀 신청하고, 기다리는 동안은 받은 표본으로 일하며, 보안 담당에게는 원가 열을 가린 조회 화면과 조회 기록 같은 조건을 제안하고, 위(임원)와 아래(일선 사용자)가 같이 움직이게 해 중간 관리자의 반대를 푸는 방법입니다. 협상 수고는 모으려는 데이터 양에 비례하고 사람 손이 많이 듭니다.",
+      "읽기 계정을 첫날 필요한 표 몇 개로 좁혀 신청하고, 기다리는 동안은 받은 표본으로 일하며, 보안 담당에게는 원가 열을 가린 조회 화면과 조회 기록 같은 조건을 제안하고, 위(임원)와 아래(일선 사용자)가 같이 움직이게 해 중간 관리자의 반대를 푸는 방법이다. 협상 수고는 모으려는 데이터 양에 비례하고 사람 손이 많이 든다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#access",
   },
   "field-first-data-throwaway-validation": {
@@ -49842,7 +49842,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "첫 실데이터 일치율과 버릴 검증",
     aliases: ["Throwaway validation pipeline", "First real-data contact"],
     definition:
-      "계정이 열린 날 두 원천을 품번으로 이어 정규화 전후 일치율(0%에서 91%)을 재고, 남은 행의 원인(세트 품번, 단종 대체)과 자리표시 날짜(9999-12-31 72건)를 찾아, 수집 앞단에 버릴 용도의 검증을 세우고 어긋난 행을 어느 발주의 어느 칸이 왜 틀렸는지 보이는 목록으로 고객에게 돌려주는 방법입니다. 남은 108건은 숨기지 않고 원인 불명으로 표시합니다.",
+      "계정이 열린 날 두 원천을 품번으로 이어 정규화 전후 일치율(0%에서 91%)을 재고, 남은 행의 원인(세트 품번, 단종 대체)과 자리표시 날짜(9999-12-31 72건)를 찾아, 수집 앞단에 버릴 용도의 검증을 세우고 어긋난 행을 어느 발주의 어느 칸이 왜 틀렸는지 보이는 목록으로 고객에게 돌려주는 방법이다. 남은 108건은 숨기지 않고 원인 불명으로 표시한다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#first-data",
   },
   "field-exception-type-reporting": {
@@ -49852,7 +49852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "진척을 예외 유형으로 보고하기",
     aliases: ["Reporting progress by exception type"],
     definition:
-      "정답 사례를 20건에서 60건으로 늘리면 시연에서 보이지 않던 실패(22건)가 나오고, 이를 유형(세트 품번 9, 부분 입고 8, 금지 공급사 5)으로 나눠 몇 % 완료 대신 유형 몇 개를 풀었는지로 보고하는 방법입니다. 꼭 지켜야 할 규칙(금지 공급사)은 모델에 맡기지 않고 추천 뒤에 코드로 검사합니다.",
+      "정답 사례를 20건에서 60건으로 늘리면 시연에서 보이지 않던 실패(22건)가 나오고, 이를 유형(세트 품번 9, 부분 입고 8, 금지 공급사 5)으로 나눠 몇 % 완료 대신 유형 몇 개를 풀었는지로 보고하는 방법이다. 꼭 지켜야 할 규칙(금지 공급사)은 모델에 맡기지 않고 추천 뒤에 코드로 검사한다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#exceptions",
   },
   "field-autonomy-widening": {
@@ -49862,7 +49862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "맡기는 범위를 제안에서 실행으로 넓히기",
     aliases: ["Autonomy ladder", "Suggest-first rollout"],
     definition:
-      "조언만 하다가 근거 표를 붙인 제안(담당자가 승인), 승인율과 근거 표 열람 기록이 기준(예: 70%)을 넘으면 실행(구매 시스템에 써 넣기)으로 맡기는 범위를 세 번에 나눠 넓히는 방법입니다. 승인은 담당자가 눌렀다는 사실일 뿐 추천이 옳았다는 증거가 아니므로 실제 입고일과 대조합니다.",
+      "조언만 하다가 근거 표를 붙인 제안(담당자가 승인), 승인율과 근거 표 열람 기록이 기준(예: 70%)을 넘으면 실행(구매 시스템에 써 넣기)으로, 맡기는 범위를 세 번에 나눠 넓히는 방법이다. 승인은 담당자가 눌렀다는 사실일 뿐 추천이 옳았다는 증거가 아니므로 실제 입고일과 대조한다.",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#pilot",
   },
   "field-handoff-five-bundles": {
@@ -49872,7 +49872,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인계 다섯 묶음과 내부 담당의 직접 변경",
     aliases: ["Handoff package", "Handoff test"],
     definition:
-      "결정 기록, 정답 사례와 채점 스크립트, 대응표와 그 소유자, 고장 절차서, 규칙이 바뀌면 누가 확인하는지의 이름을 넘기고, 계약에 반출 형식(CSV·JSON)을 적어 두며, 마지막 회차에 내부 담당이 엔지니어 없이 규칙을 고치고 정답 사례를 다시 돌려 확인하는 것으로 인계를 시험하는 방법입니다. 준비가 안 됐다는 이유만으로 연장하지 않습니다(한 분석가의 기준).",
+      "결정 기록, 정답 사례와 채점 스크립트, 대응표와 그 소유자, 고장 절차서, 규칙이 바뀌면 누가 확인하는지의 이름을 넘기고, 계약에 반출 형식(CSV·JSON)을 적어 두며, 마지막 회차에 내부 담당이 엔지니어 없이 규칙을 고치고 정답 사례를 다시 돌려 확인하는 것으로 인계를 시험하는 방법이다. 준비가 안 됐다는 이유만으로 연장하지 않는다(한 분석가의 기준).",
     canonicalHref: "/cs/ai/field-project-twelve-weeks#handoff",
   },
   "own-corpus-token-count-procedure": {
@@ -49882,7 +49882,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내 용어와 문서로 후보 토크나이저 세어 보기",
     aliases: ["Token count on own terms and documents"],
     definition:
-      "분야 용어 200개와 실제 문서 100건을 후보 모델의 tokenizer.json으로 인코딩해 용어당 평균 토큰, 글자당 토큰, 문서당 토큰의 95% 분위수, 최대 길이 칸에 들어가는 문서 비율을 구하는 절차입니다. 분위수가 최대 길이 안이면 그대로 쓰고 넘으면 모델을 바꾸거나 문서를 나눕니다.",
+      "분야 용어 200개와 실제 문서 100건을 후보 모델의 tokenizer.json으로 인코딩해 용어당 평균 토큰, 글자당 토큰, 문서당 토큰의 95% 분위수, 최대 길이 칸에 들어가는 문서 비율을 구하는 절차다. 분위수가 최대 길이 안이면 그대로 쓰고, 넘으면 모델을 바꾸거나 문서를 나눈다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#count",
   },
   "context-window-truncation-share": {
@@ -49892,7 +49892,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "최대 길이 칸에서 잘리는 문서의 몫",
     aliases: ["Truncated share of a document"],
     definition:
-      "글자당 토큰 수가 클수록 같은 문서가 최대 길이를 넘어 뒤쪽이 잘립니다. 글자당 2.26토큰인 어휘에서 600자 문서는 1,356토큰이라 512칸에는 약 226자, 곧 38%만 보이고 나머지는 학습에도 평가에도 쓰이지 않습니다.",
+      "글자당 토큰 수가 클수록 같은 문서가 최대 길이를 넘어 뒤쪽이 잘린다. 글자당 2.26토큰인 어휘에서 600자 문서는 1,356토큰이라 512칸에는 약 226자, 곧 38%만 보이고 나머지는 학습에도 평가에도 쓰이지 않는다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#overview",
   },
   "tokenizer-roundtrip-and-normalization-check": {
@@ -49902,7 +49902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인코딩 뒤 디코딩이 원문으로 돌아오는지 보는 왕복 검사",
     aliases: ["Tokenizer roundtrip check"],
     definition:
-      "문서를 인코딩했다가 디코딩해 NFC로 정규화한 원문과 같은지 세는 검사입니다. 한글은 완성형과 조합형으로 달리 쓸 수 있어 근저당권설정등기 여덟 글자가 NFD에서는 코드 포인트 22개가 되고, 정규화 단계가 없거나 처음 보는 글자가 미등록 토큰이 되면 왕복이 깨집니다.",
+      "문서를 인코딩했다가 디코딩해 NFC로 정규화한 원문과 같은지 세는 검사다. 한글은 완성형과 조합형으로 달리 쓸 수 있어 근저당권설정등기 여덟 글자가 NFD에서는 코드 포인트 22개가 되며, 정규화 단계가 없거나 처음 보는 글자가 미등록 토큰이 되면 왕복이 깨진다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#roundtrip",
   },
   "added-token-embedding-row": {
@@ -49912,7 +49912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 토큰은 임베딩 표의 학습된 적 없는 줄 하나",
     aliases: ["Added token embedding row"],
     definition:
-      "토큰 번호는 임베딩 표의 줄 번호라서 어휘에 토큰을 더하면 표 맨 아래에 줄이 늘어납니다. Qwen3-8B는 표가 어휘보다 267줄 커서 토큰 두 개는 표를 늘리지 않고 들어가지만 500개는 233줄이 모자라고, 줄 하나는 4,096개 매개변수입니다.",
+      "토큰 번호는 임베딩 표의 줄 번호라서 어휘에 토큰을 더하면 표 맨 아래에 줄이 늘어난다. Qwen3-8B는 표가 어휘보다 267줄 커서 토큰 두 개는 표를 늘리지 않고 들어가지만, 500개는 233줄이 모자라고 줄 하나는 4,096개 매개변수다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#add",
   },
   "new-token-init-and-trainable-row": {
@@ -49922,7 +49922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 줄의 초기화와 얼린 모델에서 그 줄만 학습하기",
     aliases: ["New token row initialization"],
     definition:
-      "transformers의 resize_token_embeddings는 mean_resizing 기본값 True로 새 줄을 기존 임베딩의 평균과 공분산을 따르는 분포에서 뽑아 늘리기 전후의 다음 토큰 분포 차이를 줄이고, LoRA처럼 기반을 얼린 학습에서는 PEFT의 trainable_token_indices로 새 줄 번호만 학습 대상에 넣어 표 전체를 어댑터에 싣지 않습니다.",
+      "transformers의 resize_token_embeddings는 mean_resizing 기본값 True로 새 줄을 기존 임베딩의 평균과 공분산을 따르는 분포에서 뽑아 늘리기 전후의 다음 토큰 분포 차이를 줄인다. LoRA처럼 기반을 얼린 학습에서는 PEFT의 trainable_token_indices로 새 줄 번호만 학습 대상에 넣어 표 전체를 어댑터에 싣지 않는다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#init",
   },
   "when-not-to-add-tokens": {
@@ -49932,7 +49932,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분야 용어를 토큰으로 더하지 않는 편이 나을 때",
     aliases: ["When not to add vocabulary tokens"],
     definition:
-      "용어를 한 토큰으로 더하면 조각 조합으로 이미 배운 뜻을 버리고 내 자료에서 처음부터 배우게 됩니다. 자료 3,000건에 용어가 문서당 2번 나오고 200개를 더하면 용어당 30번(가정)뿐이라 구조 표지처럼 뜻이 고정되고 자주 나오는 경우와 계속 사전학습이 가능한 경우만 더합니다.",
+      "용어를 한 토큰으로 더하면 조각 조합으로 이미 배운 뜻을 버리고 내 자료에서 처음부터 배우게 된다. 자료 3,000건에 용어가 문서당 2번 나오고 200개를 더하면 용어당 30번(가정)뿐이라, 구조 표지처럼 뜻이 고정되고 자주 나오는 경우와 계속 사전학습이 가능한 경우만 더한다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#not-add",
   },
   "new-tokenizer-training-choices": {
@@ -49942,7 +49942,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 토크나이저를 학습할 때 정할 네 가지",
     aliases: ["New tokenizer training choices"],
     definition:
-      "바이트 수준 여부, 어휘 크기, 학습 말뭉치, 정규화와 특수 토큰을 정하는 일입니다. 가상 말뭉치 3,000문장 실험에서 글자 수준 어휘는 낯선 문장의 미등록 토큰 23개와 왕복 실패를 냈고 바이트 수준은 미등록 0과 왕복 성공을 냈으며, 요청한 어휘 크기는 합칠 쌍이 없으면 204와 495에서 멈췄습니다.",
+      "바이트 수준 여부, 어휘 크기, 학습 말뭉치, 정규화와 특수 토큰을 정하는 일이다. 가상 말뭉치 3,000문장 실험에서 글자 수준 어휘는 낯선 문장의 미등록 토큰 23개와 왕복 실패를 냈고 바이트 수준은 미등록 0과 왕복 성공을 냈으며, 요청한 어휘 크기는 합칠 쌍이 없으면 204와 495에서 멈췄다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#build",
   },
   "tokenizer-swap-id-row-mismatch": {
@@ -49952,7 +49952,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "토크나이저를 바꾸면 번호와 임베딩 줄의 대응이 깨진다",
     aliases: ["Tokenizer swap id mismatch"],
     definition:
-      "임베딩 표의 줄은 옛 어휘의 번호 순서로 학습되어 있어 같은 번호가 새 어휘에서는 다른 조각입니다. 번호 1234가 Qwen3-8B에서는 Item, KLUE-RoBERTa에서는 삭이라서 어휘를 갈아 끼우려면 표와 위쪽 층까지 다시 학습해야 하고, 현실적으로는 다른 기반 모델을 고르거나 토큰 몇 개만 더합니다.",
+      "임베딩 표의 줄은 옛 어휘의 번호 순서로 학습되어 있어 같은 번호가 새 어휘에서는 다른 조각이다. 번호 1234가 Qwen3-8B에서는 Item, KLUE-RoBERTa에서는 삭이라서 어휘를 갈아 끼우려면 표와 위쪽 층까지 다시 학습해야 하며, 현실적으로는 다른 기반 모델을 고르거나 토큰 몇 개만 더한다.",
     canonicalHref: "/cs/ai/tokenizer-adaptation-practice#swap",
   },
   "output-training-clause-three-questions": {
@@ -50022,7 +50022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한국어 자료의 첫 줄은 NFC: 조합형이 토큰을 늘리는 정도",
     aliases: ["Hangul NFC before tokenization", "Composed versus decomposed Hangul in training data"],
     definition:
-      "한글 글자 하나가 완성형 1칸(3바이트)이나 자모 3칸(9바이트)으로 저장될 수 있어 같은 눈으로 같은 글이 다른 문자열이 되고, normalizer가 없는 바이트 토크나이저에서는 같은 문장이 39토큰 대 111토큰이 된다는 것입니다. 쓰는 토크나이저의 normalizer 항목을 열어 보고 학습 자료를 만드는 첫 줄에 NFC를 둡니다.",
+      "한글 글자 하나가 완성형 1칸(3바이트)이나 자모 3칸(9바이트)으로 저장될 수 있어 눈으로 같은 글이 다른 문자열이 되고, normalizer가 없는 바이트 토크나이저에서는 같은 문장이 39토큰 대 111토큰이 된다는 것이다. 쓰는 토크나이저의 normalizer 항목을 열어 보고 학습 자료를 만드는 첫 줄에 NFC를 둔다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#nfc",
   },
   "nfkc-for-compare-keys-not-training-text": {
@@ -50032,7 +50032,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "NFKC는 비교 열쇠에만: 호환 낱자 ㅋㅋㅋ의 함정",
     aliases: ["NFKC compare key", "Compatibility jamo folding hazard"],
     definition:
-      "NFKC는 ㈜를 (주)로, ①을 1로, ㎏을 kg으로, …을 ...로 접지만 호환 낱자 ㅋ(U+314B)도 조합용 초성(U+110F)으로 바꿔 대화 자료의 글을 다른 코드로 만듭니다. 그래서 학습 본문과 서빙 입력에는 NFC만 걸고 중복·정답 비교용 열쇠를 따로 계산할 때만 NFKC를 씁니다.",
+      "NFKC는 ㈜를 (주)로, ①을 1로, ㎏을 kg으로, …을 ...로 접지만 호환 낱자 ㅋ(U+314B)도 조합용 초성(U+110F)으로 바꿔 대화 자료의 글을 다른 코드로 만든다. 그래서 학습 본문과 서빙 입력에는 NFC만 걸고 중복·정답 비교용 열쇠를 따로 계산할 때만 NFKC를 쓴다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#compat",
   },
   "normalize-function-shared-by-training-and-serving": {
@@ -50042,7 +50042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정규화 함수 하나를 학습과 서빙이 함께 쓰는 규칙",
     aliases: ["Train-serve normalization parity", "Idempotent text normalization function"],
     definition:
-      "NFC, BOM·폭 없는 공백 제거, NBSP와 줄바꿈 정리, 연속 공백 접기를 한 함수에 모아 자료 만들기와 서빙 입구와 평가 비교가 같은 파일을 불러 쓰게 하고, 같은 함수를 두 번 걸어도 값이 같은지(멱등)로 안전을 확인하는 규칙입니다. 대소문자·숫자 표기·줄바꿈 구조·띄어쓰기는 학습 입력에서 남깁니다.",
+      "NFC, BOM·폭 없는 공백 제거, NBSP와 줄바꿈 정리, 연속 공백 접기를 한 함수에 모아 자료 만들기와 서빙 입구와 평가 비교가 같은 파일을 불러 쓰게 하고, 같은 함수를 두 번 걸어도 값이 같은지(멱등)로 안전을 확인하는 규칙이다. 대소문자·숫자 표기·줄바꿈 구조·띄어쓰기는 학습 입력에서 남긴다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#clean",
   },
   "paragraph-hangul-ratio-language-check": {
@@ -50052,7 +50052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문단 단위 한글 비율 언어 판별과 정규화 뒤 판별",
     aliases: ["Hangul ratio language filter", "Paragraph-level language check with minimum length"],
     definition:
-      "문서가 아니라 문단 단위로 한글 음절 범위 글자 수를 공백 아닌 글자 수로 나눈 비율과 최소 길이 문턱으로 한국어와 그 밖을 가르는 규칙입니다. 조합형 문단은 비율이 0.0이 되어 조용히 걸러지므로 NFC 다음에 판별합니다.",
+      "문서가 아니라 문단 단위로 한글 음절 범위 글자 수를 공백 아닌 글자 수로 나눈 비율과 최소 길이 문턱으로 한국어와 그 밖을 가르는 규칙이다. 조합형 문단은 비율이 0.0이 되어 조용히 걸러지므로 NFC 다음에 판별한다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#lang",
   },
   "korean-six-issues-compare-time-handling": {
@@ -50062,7 +50062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한국어 자료에서 따로 챙길 여섯 가지와 비교할 때만 손대는 처리",
     aliases: ["Korean data issues table", "Spacing, jamo, mixed script, particles, speech level, number format"],
     definition:
-      "띄어쓰기 흔들림, 자모 분리·초성체, 한자·영문 혼용, 조사·어미 결합, 높임·문체, 숫자·단위 표기를 언제 문제인지와 처리로 나눈 표입니다. 학습 입력은 바꾸지 않고 중복·검색·채점의 비교에서만 정규화하며, 문체는 끝맺음 비율을 세어 운영 목표와 견주고 금액 표기는 같은 숫자로 통일해 비교합니다.",
+      "띄어쓰기 흔들림, 자모 분리·초성체, 한자·영문 혼용, 조사·어미 결합, 높임·문체, 숫자·단위 표기를 언제 문제인지와 처리로 나눈 표다. 학습 입력은 바꾸지 않고 중복·검색·채점의 비교에서만 정규화하며, 문체는 끝맺음 비율을 세어 운영 목표와 견주고 금액 표기는 같은 숫자로 통일해 비교한다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#table",
   },
   "morphological-analysis-only-for-lexical-paths": {
@@ -50072,7 +50072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "형태소 분석은 어휘 검색 색인에만, 합성어 전문 용어는 쪼개진다",
     aliases: ["When Korean morphological analysis is needed", "User dictionary for domain compounds"],
     definition:
-      "어휘 검색 색인, 낱말 빈도·핵심어, 겹침 지표 평가, 전통 기계학습 피처에만 형태소 분석을 쓰고 서브워드 토크나이저 모델의 입력에는 쓰지 않는다는 구분입니다. 기본 사전은 근저당권을 근저당과 권으로 쪼개므로 분야 용어를 사용자 사전에 더하되 붙여 쓴 입력은 여전히 쪼개질 수 있어 결과를 확인하고, 색인과 질의에 같은 분석기와 사전을 씁니다.",
+      "어휘 검색 색인, 낱말 빈도·핵심어, 겹침 지표 평가, 전통 기계학습 피처에만 형태소 분석을 쓰고 서브워드 토크나이저 모델의 입력에는 쓰지 않는다는 구분이다. 기본 사전은 근저당권을 근저당과 권으로 쪼개므로 분야 용어를 사용자 사전에 더하되 붙여 쓴 입력은 여전히 쪼개질 수 있어 결과를 확인하고, 색인과 질의에 같은 분석기와 사전을 쓴다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#morph",
   },
   "parsed-document-text-cleanup-for-training": {
@@ -50082,7 +50082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문서에서 뽑은 글을 학습 자료로 쓸 때의 정리 다섯",
     aliases: ["Repeated header and page number removal", "Broken line joining for Korean PDFs"],
     definition:
-      "학습에서는 모델이 깨진 줄바꿈과 되풀이 머리말을 흉내 내므로 쪽 머리말·꼬리말·쪽 번호 제거, 문장 중간 끊긴 줄 잇기, 표의 마크다운화 또는 제외, 스캔본의 인식 신뢰도 필터, 파서마다 같은 20쪽 비교의 다섯을 하는 것입니다. 규칙은 몇 쪽을 직접 읽어 확인한 뒤 전체에 적용합니다.",
+      "학습에서는 모델이 깨진 줄바꿈과 되풀이 머리말을 흉내 내므로 쪽 머리말·꼬리말·쪽 번호 제거, 문장 중간 끊긴 줄 잇기, 표의 마크다운화 또는 제외, 스캔본의 인식 신뢰도 필터, 파서마다 같은 20쪽 비교의 다섯을 하는 것이다. 규칙은 몇 쪽을 직접 읽어 확인한 뒤 전체에 적용한다.",
     canonicalHref: "/cs/ai/korean-text-preprocessing#parsing",
   },
   "adapter-merge-or-keep-separate-choice": {
@@ -50092,7 +50092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "어댑터를 합칠지 얹어 둘지 고르는 기준",
     aliases: ["Merge versus keep adapter separate", "Merged model versus dynamic adapter loading"],
     definition:
-      "어댑터를 기반 가중치에 더해 한 모델로 만들면 추론이 조금 빠를 수 있고 다른 엔진으로 옮기기 쉽지만 어댑터를 떼거나 여럿을 올릴 수 없고 어댑터마다 모델 한 벌이 필요하며, 얹어 두면 기반 한 벌에 수십 MB짜리 어댑터가 붙고 이름만 바꿔 되돌린다는 대응입니다. PEFT 문서가 합친 뒤 잃는 기능을 적고 있습니다.",
+      "어댑터를 기반 가중치에 더해 한 모델로 만들면 추론이 조금 빠를 수 있고 다른 엔진으로 옮기기 쉽지만 어댑터를 떼거나 여럿을 올릴 수 없고 어댑터마다 모델 한 벌이 필요하며, 얹어 두면 기반 한 벌에 수십 MB짜리 어댑터가 붙고 이름만 바꿔 되돌린다는 대응이다. PEFT 문서가 합친 뒤 잃는 기능을 적고 있다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#choose",
   },
   "adapter-folder-parameter-size-estimate": {
@@ -50102,7 +50102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "어댑터 폴더의 구성과 매개변수 수 손 견적",
     aliases: ["adapter_config.json and safetensors", "LoRA adapter parameter count estimate"],
     definition:
-      "PEFT 어댑터 폴더가 설정 파일과 가중치 파일(필요하면 토크나이저·채팅 템플릿)로 이루어지고, 모듈마다 A(r×입력)와 B(출력×r)의 매개변수를 더해 층 수를 곱하면 크기를 미리 셀 수 있다는 견적입니다. 층 32, 은닉 4,096, 키·값 출력 1,024, 랭크 16에서 q·k·v·o는 13,631,488개로 16비트 약 26MiB입니다(가정).",
+      "PEFT 어댑터 폴더가 설정 파일과 가중치 파일(필요하면 토크나이저·채팅 템플릿)로 이루어지고, 모듈마다 A(r×입력)와 B(출력×r)의 매개변수를 더해 층 수를 곱하면 크기를 미리 셀 수 있다는 견적이다. 층 32, 은닉 4,096, 키·값 출력 1,024, 랭크 16에서 q·k·v·o는 13,631,488개로 16비트 약 26MiB다(가정).",
     canonicalHref: "/cs/ai/adapter-export-and-serving#adapter-files",
   },
   "merge-order-and-half-precision-rounding": {
@@ -50112,7 +50112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "병합 순서와 16비트 반올림: 합친 뒤 반드시 다시 잰다",
     aliases: ["merge_and_unload usage", "bfloat16 rounding of merged delta"],
     definition:
-      "16비트 원본에 merge_and_unload로 합친 뒤 필요하면 따로 양자화하는 순서와, 합친 값이 반올림을 거친다는 점을 함께 보는 절차입니다. 가중치 1.0에 0.001을 더하면 bfloat16은 1.0 그대로, float16은 1.0009765625가 되는 것처럼 수학상의 동치가 저장 정밀도에서는 어긋날 수 있어 병합 뒤 평가를 건너뛰지 않습니다.",
+      "16비트 원본에 merge_and_unload로 합친 뒤 필요하면 따로 양자화하는 순서와, 합친 값이 반올림을 거친다는 점을 함께 보는 절차다. 가중치 1.0에 0.001을 더하면 bfloat16은 1.0 그대로, float16은 1.0009765625가 되는 것처럼 수학상의 동치가 저장 정밀도에서는 어긋날 수 있어 병합 뒤 평가를 건너뛰지 않는다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#merge",
   },
   "gguf-convert-then-quantize-commands": {
@@ -50122,7 +50122,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GGUF 변환과 양자화 명령의 모양",
     aliases: ["convert_hf_to_gguf and llama-quantize", "convert_lora_to_gguf"],
     definition:
-      "병합한 폴더를 convert_hf_to_gguf로 16비트 GGUF로 바꾸고 llama-quantize로 Q4_K_M 같은 종류로 줄이는 두 번의 작업과, 어댑터만 convert_lora_to_gguf로 바꾸는 길입니다. 이미 양자화된 파일을 다시 줄이는 것은 품질을 심하게 떨어뜨릴 수 있고 종류는 내 평가셋의 점수로 고릅니다.",
+      "병합한 폴더를 convert_hf_to_gguf로 16비트 GGUF로 바꾸고 llama-quantize로 Q4_K_M 같은 종류로 줄이는 두 번의 작업과, 어댑터만 convert_lora_to_gguf로 바꾸는 길이다. 이미 양자화된 파일을 다시 줄이는 것은 품질을 심하게 떨어뜨릴 수 있고 종류는 내 평가셋의 점수로 고른다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#gguf",
   },
   "engine-adapter-load-by-name": {
@@ -50132,7 +50132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서빙 엔진에 어댑터를 이름으로 올리는 법",
     aliases: ["vLLM --lora-modules", "llama-server --lora and /lora-adapters"],
     definition:
-      "vLLM은 --enable-lora와 --lora-modules 이름=경로로 어댑터를 등록해 요청의 model 자리에 그 이름을 쓰고 --max-lora-rank로 랭크 상한을 정하며, llama.cpp 서버는 --lora와 /lora-adapters의 배율로 어댑터 GGUF를 켜고 끕니다. 런타임 적재와 교체(load_inplace)는 문서가 격리된 신뢰 환경에서만 쓰라고 경고합니다.",
+      "vLLM은 --enable-lora와 --lora-modules 이름=경로로 어댑터를 등록해 요청의 model 자리에 그 이름을 쓰고 --max-lora-rank로 랭크 상한을 정하며, llama.cpp 서버는 --lora와 /lora-adapters의 배율로 어댑터 GGUF를 켜고 끈다. 런타임 적재와 교체(load_inplace)는 문서가 격리된 신뢰 환경에서만 쓰라고 경고한다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#engines",
   },
   "served-form-reevaluation-four-checks": {
@@ -50142,7 +50142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서빙할 모양으로 다시 재는 네 가지 점검",
     aliases: ["Serving-path re-evaluation", "Post-export template and stop check"],
     definition:
-      "올린 모델에서 채팅 템플릿 문자열을 학습 쪽과 글자 단위로 대조하고, 응답이 끝 표지에서 멈추는지(stop_type의 limit 비율)를 세고, 학습 직후·병합 후·양자화 후 세 지점에서 같은 평가셋을 같은 생성 설정으로 다시 풀어 합격선과 견주는 점검입니다. 합격선은 학습 전에 정한 값을 낮추지 않습니다.",
+      "올린 모델에서 채팅 템플릿 문자열을 학습 쪽과 글자 단위로 대조하고, 응답이 끝 표지에서 멈추는지(stop_type의 limit 비율)를 세고, 학습 직후·병합 후·양자화 후 세 지점에서 같은 평가셋을 같은 생성 설정으로 다시 풀어 합격선과 견주는 점검이다. 합격선은 학습 전에 정한 값을 낮추지 않는다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#verify",
   },
   "adapter-version-bundle-and-rollback": {
@@ -50152,7 +50152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기반·어댑터·템플릿·양자화·평가를 한 벌로 적고 되돌리기",
     aliases: ["Adapter version bundle record", "Rollback by name"],
     definition:
-      "기반 모델 판, 어댑터 해시, 템플릿 해시, 자료 판, 내보내기 방식, 서빙한 모양으로 잰 점수와 생성 설정, 이전 판을 한 파일로 적어 두는 방식입니다. 어댑터는 이름에 판을 넣어 함께 올려 두고 이름만 바꿔 되돌리며, load_inplace는 옛 판을 지우므로 옛 폴더를 따로 남깁니다.",
+      "기반 모델 판, 어댑터 해시, 템플릿 해시, 자료 판, 내보내기 방식, 서빙한 모양으로 잰 점수와 생성 설정, 이전 판을 한 파일로 적어 두는 방식이다. 어댑터는 이름에 판을 넣어 함께 올려 두고 이름만 바꿔 되돌리며, load_inplace는 옛 판을 지우므로 옛 폴더를 따로 남긴다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#versions",
   },
   "retrain-trigger-by-signal": {
@@ -50162,7 +50162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "달력이 아니라 신호로 거는 재학습 조건",
     aliases: ["Signal-based retraining trigger", "Retrain by evidence not calendar"],
     definition:
-      "입력 분포 변화, 형식 통과율, 거절·모름 비율, 사용자 재질문 비율, 표본 검수 점수, 회귀 묶음에 쌓인 새 실패 건수가 기준 문서의 조건을 넘을 때 재학습을 검토하는 방식입니다. 조건의 숫자는 서비스마다 정하고, 근거 문서가 개정되면 모델보다 검색할 문서를 먼저 갱신해 봅니다.",
+      "입력 분포 변화, 형식 통과율, 거절·모름 비율, 사용자 재질문 비율, 표본 검수 점수, 회귀 묶음에 쌓인 새 실패 건수가 기준 문서의 조건을 넘을 때 재학습을 검토하는 방식이다. 조건의 숫자는 서비스마다 정하고, 근거 문서가 개정되면 모델보다 검색할 문서를 먼저 갱신해 본다.",
     canonicalHref: "/cs/ai/adapter-export-and-serving#retrain",
   },
   "forward-deployed-engineer-role": {
@@ -50172,7 +50172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "현장 배치 엔지니어(FDE): 고객 환경에서 운영 코드를 쓰고 배운 것을 제품에 돌려주는 직무",
     aliases: ["Forward deployed engineer", "FDE", "Delta team engineer"],
     definition:
-      "고객 현장에 들어가 고객의 업무 문제를 운영에서 돌아가는 코드로 풀고, 풀면서 배운 것을 제품 쪽에 돌려주는 엔지니어 직무입니다. 공고 세 곳(Palantir·OpenAI·Anthropic)이 공통으로 적은 것은 고객 환경 안의 운영 코드, 운영 채택과 업무 영향으로 재는 성공, 현장에서 배운 것의 환류입니다. 회사마다 정의가 달라 같은 이름이 다른 일을 가리킬 수 있습니다.",
+      "고객 현장에 들어가 고객의 업무 문제를 운영에서 돌아가는 코드로 풀고, 풀면서 배운 것을 제품 쪽에 돌려주는 엔지니어 직무다. 공고 세 곳(Palantir·OpenAI·Anthropic)이 공통으로 적은 것은 고객 환경 안의 운영 코드, 운영 채택과 업무 영향으로 재는 성공, 현장에서 배운 것의 환류다. 회사마다 정의가 달라 같은 이름이 다른 일을 가리킬 수 있다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#duties",
   },
   "fde-decision-behind-the-request": {
@@ -50182,7 +50182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "요구서 뒤의 결정 찾기: 정보를 받으면 월요일 아침에 제일 먼저 뭘 하는가",
     aliases: ["Decision behind the dashboard", "Find the decision behind the request"],
     definition:
-      "고객이 보낸 요구서(대시보드, 지표 목록)를 그대로 견적하지 않고, 그 정보를 받았을 때 누가 무엇을 하는지를 먼저 묻는 방법입니다. 한 강연의 47쪽 요구서가 늦는 트럭 알림 하나로 줄어든 일화와, 가상의 부품 유통사에서 지표 12개 요청이 지연 일수·걸린 발주·대체 공급사의 리드타임·비용 차이 넷으로 줄어드는 손계산으로 보입니다.",
+      "고객이 보낸 요구서(대시보드, 지표 목록)를 그대로 견적하지 않고, 그 정보를 받았을 때 누가 무엇을 하는지를 먼저 묻는 방법이다. 한 강연의 47쪽 요구서가 늦는 트럭 알림 하나로 줄어든 일화와, 가상의 부품 유통사에서 지표 12개 요청이 지연 일수·걸린 발주·대체 공급사의 리드타임·비용 차이 넷으로 줄어드는 손계산으로 보인다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#overview",
   },
   "fde-adjacent-role-three-tests": {
@@ -50192,7 +50192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인접 직무를 가르는 세 질문: 운영 코드, 고객 결과, 제품으로의 환류",
     aliases: ["FDE vs sales engineer vs solutions architect vs consultant"],
     definition:
-      "영업 엔지니어, 솔루션 아키텍트, 컨설턴트, 제품 엔지니어와 FDE를 가를 때 쓰는 세 질문입니다. 고객 인프라 위에 운영 코드를 직접 쓰는가, 산출물 목록이 아니라 고객의 업무 결과로 평가받는가, 현장에서 배운 것이 제품으로 돌아가는가입니다. 셋째가 지켜지는지는 회사마다 달라 2026년의 한 글은 이 직무가 솔루션 아키텍트와 제품 엔지니어의 혼합에 가까워졌다고 고쳐 썼습니다.",
+      "영업 엔지니어, 솔루션 아키텍트, 컨설턴트, 제품 엔지니어와 FDE를 가를 때 쓰는 세 질문이다. 고객 인프라 위에 운영 코드를 직접 쓰는가, 산출물 목록이 아니라 고객의 업무 결과로 평가받는가, 현장에서 배운 것이 제품으로 돌아가는가. 셋째가 지켜지는지는 회사마다 달라 2026년의 한 글은 이 직무가 솔루션 아키텍트와 제품 엔지니어의 혼합에 가까워졌다고 고쳐 썼다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#neighbors",
   },
   "fde-engineer-strategist-pair": {
@@ -50202,7 +50202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "현장 엔지니어와 배포 전략가 짝: 델타와 에코",
     aliases: ["Delta and Echo teams", "Embedded analyst and forward deployed engineer"],
     definition:
-      "한 고객 현장에 보통 네댓 명이 붙고, 고객 분야 출신으로 어떤 문제를 풀지 정하고 관계를 챙기는 쪽(에코, 내장 분석가·배포 전략가)과 빠르게 작동하는 시제품을 만들어 배포하는 쪽(델타, 소프트웨어 엔지니어)이 짝으로 일한다는 구성입니다. 작은 회사에서는 한 사람이 둘을 겸하고, 설문 24명에서는 한 주의 80%가 발견인 사람 넷 모두 운영 코드를 쓰지 않았습니다.",
+      "한 고객 현장에 보통 네댓 명이 붙고, 고객 분야 출신으로 어떤 문제를 풀지 정하고 관계를 챙기는 쪽(에코, 내장 분석가·배포 전략가)과 빠르게 작동하는 시제품을 만들어 배포하는 쪽(델타, 소프트웨어 엔지니어)이 짝으로 일한다는 구성이다. 작은 회사에서는 한 사람이 둘을 겸하고, 설문 24명에서는 한 주의 80%가 발견인 사람 넷 모두 운영 코드를 쓰지 않았다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#pair",
   },
   "fde-gravel-to-highway-loop": {
@@ -50212,7 +50212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자갈길에서 고속도로로: 한 고객용 임시 해결을 제품의 일반 기능으로 바꾸는 환류",
     aliases: ["Gravel road to paved highway", "Field-to-product feedback loop"],
     definition:
-      "현장 엔지니어가 고객 한 곳을 위해 임시 해결(자갈길)을 만들고, 제품팀이 그것을 다음 고객 다섯이나 열 곳에도 통하는 일반 기능(포장 고속도로)으로 바꾸는 순환입니다. 임시 해결에서 제품팀으로 넘기는 선이 끊기면 고객마다 따로 만든 맞춤 해법만 쌓입니다. 일반화의 예로 같은 대상을 부서마다 부르는 이름을 한 이름으로 정하는 데이터 모델링이 있습니다.",
+      "현장 엔지니어가 고객 한 곳을 위해 임시 해결(자갈길)을 만들고, 제품팀이 그것을 다음 고객 다섯이나 열 곳에도 통하는 일반 기능(포장 고속도로)으로 바꾸는 순환이다. 임시 해결에서 제품팀으로 넘기는 선이 끊기면 고객마다 따로 만든 맞춤 해법만 쌓인다. 일반화의 예로 같은 대상을 부서마다 부르는 이름을 한 이름으로 정하는 데이터 모델링이 있다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#road",
   },
   "fde-growth-number-reading": {
@@ -50222,7 +50222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "증가율 읽기: 시작값이 작을 때의 배수와 작은 표본의 비율",
     aliases: ["Reading posting growth percentages", "Small-sample survey shares"],
     definition:
-      "'기준 시점보다 5,230% 높다'를 1 + 52.3 = 53.3배로 바꿔 읽고, 1년 전 대비 729%(8.29배)와 함께 놓아 중간 시점(2025-04 수준 약 6.4배)을 역산해 서로 어긋나지 않는지 확인하는 방법입니다. 시작점의 공고가 거의 없었다는 뜻일 수 있습니다. 24명 설문의 17명 중 4명(23.5%)은 응답 한 명이 약 6%p라서 크기를 짐작하는 데만 씁니다.",
+      "'기준 시점보다 5,230% 높다'를 1 + 52.3 = 53.3배로 바꿔 읽고, 1년 전 대비 729%(8.29배)와 함께 놓아 중간 시점(2025-04 수준 약 6.4배)을 역산해 서로 어긋나지 않는지 확인하는 방법이다. 시작점의 공고가 거의 없었다는 뜻일 수 있다. 24명 설문의 17명 중 4명(23.5%)은 응답 한 명이 약 6%p라서 크기를 짐작하는 데만 쓴다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#numbers",
   },
   "fde-consulting-drift-signals": {
@@ -50232,7 +50232,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "컨설팅으로 흐르는 신호: 환류 단절, 맞춤 해법의 누적, 고객의 역량이 늘지 않음",
     aliases: ["Consulting with a better title", "FDE washing", "Vendor dependency"],
     definition:
-      "현장 배치 직무가 이름만 남고 컨설팅이 되었는지 가르는 신호입니다. 현장에서 만든 것이 제품으로 넘어가지 않아 고객별 맞춤 해법이 수천 개 쌓이는 경우, 일이 끝나도 고객이 다음 문제를 스스로 더 잘 찾게 되지 않는 경우, 납품한 시스템을 돌리는 데 한 주의 10% 넘게 쓰는 경우가 해당합니다. 일하는 쪽의 점검 질문 셋(제품에 올렸나, 내가 빠져도 고객이 배포하나, 결정이 바뀌었나)은 이 글의 정리입니다.",
+      "현장 배치 직무가 이름만 남고 컨설팅이 되었는지 가르는 신호다. 현장에서 만든 것이 제품으로 넘어가지 않아 고객별 맞춤 해법이 수천 개 쌓이는 경우, 일이 끝나도 고객이 다음 문제를 스스로 더 잘 찾게 되지 않는 경우, 납품한 시스템을 돌리는 데 한 주의 10% 넘게 쓰는 경우가 해당한다. 일하는 쪽의 점검 질문 셋(제품에 올렸나, 내가 빠져도 고객이 배포하나, 결정이 바뀌었나)은 이 글의 정리다.",
     canonicalHref: "/cs/ai/forward-deployed-engineering-role#critique",
   },
   "fde-case-source-kind-labels": {
@@ -50242,7 +50242,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사례의 출처 성격 네 가지: 당사자 1인칭, 제품팀·자문가 회고, 2차 보도, 검증할 수 없는 익명 글",
     aliases: ["Source-kind labels for field cases", "First-person account vs secondary report"],
     definition:
-      "현장 사례를 읽을 때 누가 썼는지에 따라 무엇을 믿고 무엇을 의심할지가 달라져서, 장면마다 출처의 성격을 먼저 밝히는 방법입니다. 당사자 1인칭은 자기가 잘한 일 위주가 되기 쉽고, 제품팀·자문가 회고는 현장 엔지니어의 시점이 아니며, 2차 보도는 한 일이 얇고 결과가 두껍고, 익명 글은 사실을 확인할 수 없습니다. 본인 기억의 숫자(14TB)는 곱셈으로 맞춰 보고 방향으로만 읽습니다.",
+      "현장 사례를 읽을 때 누가 썼는지에 따라 무엇을 믿고 무엇을 의심할지가 달라져서, 장면마다 출처의 성격을 먼저 밝히는 방법이다. 당사자 1인칭은 자기가 잘한 일 위주가 되기 쉽고, 제품팀·자문가 회고는 현장 엔지니어의 시점이 아니며, 2차 보도는 한 일이 얇고 결과가 두껍고, 익명 글은 사실을 확인할 수 없다. 본인 기억의 숫자(14TB)는 곱셈으로 맞춰 보고 방향으로만 읽는다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#overview",
   },
   "fde-watch-before-persuade": {
@@ -50252,7 +50252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "설득하기 전에 옆에서 보기: 반대하는 사람이 지키려는 한 가지 도구",
     aliases: ["Watch the user before arguing", "Hidden requirement from observation"],
     definition:
-      "약 1년 동안 CSV에서 Parquet으로의 이전을 막던 담당자에게 저장 비용·계산·파이프라인 논거는 통하지 않았고, 현장 엔지니어가 옆에서 일하는 모습을 보고서야 그녀가 CSV를 더블클릭해 눈으로 훑는 것이 유일한 품질 검사 도구임을 알게 됐습니다. 그날 밤 뷰어를 만들자 이틀 뒤 승인되었습니다. 반대의 이유는 면담에서 나오지 않는 너무 당연한 사실에 있을 수 있습니다.",
+      "약 1년 동안 CSV에서 Parquet으로의 이전을 막던 담당자에게 저장 비용·계산·파이프라인 논거는 통하지 않았고, 현장 엔지니어가 옆에서 일하는 모습을 보고서야 그녀가 CSV를 더블클릭해 눈으로 훑는 것이 유일한 품질 검사 도구임을 알게 됐다. 그날 밤 뷰어를 만들자 이틀 뒤 승인되었다. 반대의 이유는 면담에서 나오지 않는 너무 당연한 사실에 있을 수 있다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#objectors",
   },
   "fde-exit-layers-portability": {
@@ -50262,7 +50262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "나갈 때 따라 나오는 층: 원자료, 연결·규칙, 분석 결과의 반출 형식",
     aliases: ["Data portability on exit", "Exit layers dispute"],
     definition:
-      "고객이 업체를 떠날 때 쟁점은 자기가 넣은 원자료가 아니라 그 위에 쌓인 연결·규칙과 분석 결과의 소유와 반출 형식입니다. 한 보도의 분쟁에서 경찰청은 변환 열쇠와 분석을 요청했지만 받은 읽을 수 있는 파일에는 원래 넣은 데이터만 있었다고 주장했고 업체는 열린 형식으로 언제든 제공한다고 반박했습니다. 처음 계약서에 층을 적어 두면 쟁점이 줄어든다는 것은 이 글의 가정입니다.",
+      "고객이 업체를 떠날 때 쟁점은 자기가 넣은 원자료가 아니라 그 위에 쌓인 연결·규칙과 분석 결과의 소유와 반출 형식이다. 한 보도의 분쟁에서 경찰청은 변환 열쇠와 분석을 요청했지만 받은 읽을 수 있는 파일에는 원래 넣은 데이터만 있었다고 주장했고 업체는 열린 형식으로 언제든 제공한다고 반박했다. 처음 계약서에 층을 적어 두면 쟁점이 줄어든다는 것은 이 글의 가정이다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#exit",
   },
   "fde-one-paragraph-escalation": {
@@ -50272,7 +50272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "우회를 제품으로 올리는 한 문단과 올릴지 정하는 기준: 세 번째 규칙과 6개월 기한",
     aliases: ["Write the one-paragraph case", "Productize on the third build"],
     definition:
-      "현장에서 우회를 만들었으면 이것을 제품으로 만들 이유를 한 문단으로 제품 담당자에게 보내고, 제품 쪽은 곧 나올 기능을 현장에 알려 같은 것을 두 번 만들지 않게 하는 양방향 습관입니다. 올릴지는 감이 아니라 횟수(같은 것을 세 번 만들면 안정된 제품으로 넘김)나 기한(6개월 안에 계약·제품·폐기)으로 정하기도 합니다. 이 올림이 사람에 달려 있던 초기 Palantir에서는 현장의 좋은 발견이 누가 그 자리에 있었느냐에 따라 플랫폼에 들어가거나 버려졌다고 합니다.",
+      "현장에서 우회를 만들었으면 이것을 제품으로 만들 이유를 한 문단으로 제품 담당자에게 보내고, 제품 쪽은 곧 나올 기능을 현장에 알려 같은 것을 두 번 만들지 않게 하는 양방향 습관이다. 올릴지는 감이 아니라 횟수(같은 것을 세 번 만들면 안정된 제품으로 넘김)나 기한(6개월 안에 계약·제품·폐기)으로 정하기도 한다. 이 올림이 사람에 달려 있던 초기 Palantir에서는 현장의 좋은 발견이 누가 그 자리에 있었느냐에 따라 플랫폼에 들어가거나 버려졌다고 한다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#product-loop",
   },
   "fde-read-logs-before-metrics": {
@@ -50282,7 +50282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지표 전에 대화 읽기: 기록을 한 건씩 읽고 실패 유형을 세어 시험을 만든다",
     aliases: ["Error analysis first", "Read the logs before choosing metrics"],
     definition:
-      "AI 비서의 평가 지표를 고르기 전에 대화 기록을 열람 화면으로 한 건씩 읽고 옆에 자유 메모를 달고, 메모를 실패 유형으로 묶어 세는 순서입니다. 한 임대 안내 비서 사례에서 수십 건을 읽자 날짜 표현에서 66%가 틀렸고 세 가지 문제가 60% 이상을 차지했으며, 전용 시험을 붙여 날짜 성공률이 33%에서 95%가 되었다고 합니다(자문가의 서술). 일반 지표 대시보드는 근거 없는 안도감을 준다는 지적이 따릅니다.",
+      "AI 비서의 평가 지표를 고르기 전에 대화 기록을 열람 화면으로 한 건씩 읽고 옆에 자유 메모를 달고, 메모를 실패 유형으로 묶어 세는 순서다. 한 임대 안내 비서 사례에서 수십 건을 읽자 날짜 표현에서 66%가 틀렸고 세 가지 문제가 60% 이상을 차지했으며, 전용 시험을 붙여 날짜 성공률이 33%에서 95%가 되었다고 한다(자문가의 서술). 일반 지표 대시보드는 근거 없는 안도감을 준다는 지적이 따른다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#read-logs",
   },
   "fde-production-scope-delete-grace": {
@@ -50292,7 +50292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "운영 기준으로 다시 보기: 권한 범위, 삭제 유예, 백업 위치, 공식 답이 되는 자리",
     aliases: ["Production safeguards from incidents", "Delayed delete and token scope"],
     definition:
-      "시연에는 없고 운영에는 있는 위험을 사고에서 거꾸로 읽는 점검 목록입니다. 에이전트가 9초 만에 운영 볼륨과 같은 볼륨의 백업을 지운 한 보도(창업자 서술과 업체 해명이 엇갈림)에서는 범위 없는 토큰, 확인 절차 없는 삭제, 같은 볼륨에 둔 백업이 문제로 꼽혔고, 한 항공사 챗봇은 사이트의 일부로서 잘못된 안내에 책임을 졌습니다. 운영 점검은 권한 범위와 삭제 유예와 백업 위치와 공식 답의 근거 문서를 봅니다.",
+      "시연에는 없고 운영에는 있는 위험을 사고에서 거꾸로 읽는 점검 목록이다. 에이전트가 9초 만에 운영 볼륨과 같은 볼륨의 백업을 지운 한 보도(창업자 서술과 업체 해명이 엇갈림)에서는 범위 없는 토큰, 확인 절차 없는 삭제, 같은 볼륨에 둔 백업이 문제로 꼽혔고, 한 항공사 챗봇은 사이트의 일부로서 잘못된 안내에 책임을 졌다. 운영 점검은 권한 범위와 삭제 유예와 백업 위치와 공식 답의 근거 문서를 본다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#production",
   },
   "fde-pilot-end-terms": {
@@ -50302,7 +50302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시범의 성공 기준과 본계약 가격을 시범 전에 맞추기",
     aliases: ["Pilot success criteria and contract price", "Pilot ends, negotiation restarts"],
     definition:
-      "한 보도(유출된 내부 자료 기반)에서 음료 회사는 시범 뒤 5년 계약에 서명하지 않았고 가격이 5년 차에 1,800만 달러까지 올라가는 구조에 난색을 보였으며, 다른 회사는 12주 시범 뒤에도 직접 더 싸게 할 수 있는지 보려 했습니다. 시범의 성공 기준과 본계약의 가격이 시범 전에 맞춰지지 않으면 시범이 끝난 날 협상이 다시 시작된다는 것이 이 글의 해석이고, 회사는 일부를 다르게 설명했습니다.",
+      "한 보도(유출된 내부 자료 기반)에서 한 소비재 회사는 시범 뒤 해마다 가격이 오르는 5년 계약에 서명하지 않았고, 다른 회사는 12주 시범 뒤에도 직접 더 싸게 할 수 있는지 보려 했다. 시범의 성공 기준과 본계약의 가격이 시범 전에 맞춰지지 않으면 시범이 끝난 날 협상이 다시 시작된다는 것이 이 글의 해석이고, 회사는 일부를 다르게 설명했다.",
     canonicalHref: "/cs/ai/forward-deployed-field-cases#bad-ends",
   },
   "three-quantities-total-active-per-task": {
@@ -50722,7 +50722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "온톨로지가 가리키는 네 가지: 트리플, 속성 그래프, 업무 객체, 지표 정의",
     aliases: ["Four senses of ontology", "Triples vs property graph vs operational ontology vs semantic layer"],
     definition:
-      "같은 주문 라인 하나를 트리플은 사실 한 칸씩, 속성 그래프는 노드와 속성이 붙은 선으로, 업무 객체는 객체와 행위의 정의로, 지표 정의는 여러 행을 접은 숫자의 뜻으로 적습니다. 이 가운데 고치는 길이 정의에 들어 있는 것은 업무 객체뿐이고, 지표 정의는 개체를 다루지 않으므로 말이 같아도 도구를 고르기 전에 어느 뜻인지부터 가려야 합니다.",
+      "같은 주문 라인 하나를 트리플은 사실 한 칸씩, 속성 그래프는 노드와 속성이 붙은 선으로, 업무 객체는 객체와 행위의 정의로, 지표 정의는 여러 행을 접은 숫자의 뜻으로 적는다. 이 가운데 고치는 길이 정의에 들어 있는 것은 업무 객체뿐이고, 지표 정의는 개체를 다루지 않으므로 말이 같아도 도구를 고르기 전에 어느 뜻인지부터 가려야 한다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#four-writings",
   },
   "triple-union-merge-silent-conflict": {
@@ -50732,7 +50732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "트리플 합치기는 합집합이고 충돌은 조용히 남는다",
     aliases: ["RDF graph union", "Silent conflict in triples"],
     definition:
-      "RDF 그래프는 트리플의 집합이라 출처가 다른 데이터는 합집합으로 합쳐지고 겹친 트리플은 하나가 됩니다. 같은 주어에 서로 다른 약속 납기 트리플이 붙어도 오류가 나지 않으므로 합친 뒤에 SHACL의 개수 제약 같은 닫힌 검사를 따로 돌려야 하고, OWL은 스키마 언어가 아니며 빠진 사실을 거짓으로 보지 않습니다.",
+      "RDF 그래프는 트리플의 집합이라 출처가 다른 데이터는 합집합으로 합쳐지고 겹친 트리플은 하나가 된다. 같은 주어에 서로 다른 약속 납기 트리플이 붙어도 오류가 나지 않으므로 합친 뒤에 SHACL의 개수 제약 같은 닫힌 검사를 따로 돌려야 하며, OWL은 스키마 언어가 아니고 빠진 사실을 거짓으로 보지 않는다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#triples",
   },
   "property-graph-edge-property-and-schema-split": {
@@ -50742,7 +50742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "속성 그래프: 선의 속성, 가변 길이 경로, 엔진마다 다른 스키마",
     aliases: ["Property graph relationship properties", "Open versus declared graph schema"],
     definition:
-      "속성 그래프는 수량 같은 값을 관계에 직접 붙이고 대체의 대체 같은 여러 칸 경로를 한 줄 질의로 따라갑니다. 스키마는 엔진마다 달라서 Kùzu는 표를 먼저 선언해야 하고 없는 속성을 거절하는 반면, Neo4j는 존재·타입·키 제약이 엔터프라이즈 판이고 그래프 타입도 선언한 것만 제약하는 열린 스키마입니다. 추론과 업무 행위는 없습니다.",
+      "속성 그래프는 수량 같은 값을 관계에 직접 붙이고 대체의 대체 같은 여러 칸 경로를 한 줄 질의로 따라간다. 스키마는 엔진마다 달라서 Kùzu는 표를 먼저 선언해야 하고 없는 속성을 거절하는 반면, Neo4j는 존재·타입·키 제약이 엔터프라이즈 판이고 그래프 타입도 선언한 것만 제약하는 열린 스키마다. 추론과 업무 행위는 없다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#property-graph",
   },
   "ontology-same-edit-four-ways": {
@@ -50752,7 +50752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 수정 한 번이 네 방식에서 얼마나 다른 일인가",
     aliases: ["Edit semantics across ontology styles", "Action as part of the model"],
     definition:
-      "약속 납기를 고치는 일이 트리플에서는 삭제와 삽입 질의이고 속성 그래프에서는 속성 설정 한 줄이며, 둘 다 누가 언제 왜 고쳤는지가 기본으로 남지 않습니다. 업무 객체에서는 제출 기준과 로그가 붙은 행위를 제출하고, 지표 정의에서는 고칠 수 없고 원천이 바뀐 뒤 숫자가 달라질 뿐입니다.",
+      "약속 납기를 고치는 일이 트리플에서는 삭제와 삽입 질의이고 속성 그래프에서는 속성 설정 한 줄이며, 둘 다 누가 언제 왜 고쳤는지가 기본으로 남지 않는다. 업무 객체에서는 제출 기준과 로그가 붙은 행위를 제출하고, 지표 정의에서는 고칠 수 없어 원천이 바뀐 뒤 숫자가 달라질 뿐이다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#ops-object",
   },
   "semantic-layer-metric-fanout": {
@@ -50762,7 +50762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지표 정의와 fan-out: 라인이 할당 수만큼 불어나는 합계",
     aliases: ["Semantic layer metric definition", "Fan-out join in metrics"],
     definition:
-      "분석용 시맨틱 레이어에서 엔티티는 업무 개체가 아니라 조인 키이고, 지표는 계산식을 한 곳에 두어 어디서 물어도 같은 숫자가 나오게 합니다. 한 라인의 할당이 둘로 쪼개지면 라인과 할당을 그냥 조인해 더한 지연 수량이 80이 되어 맞는 값 40의 두 배가 되므로, 엔진은 키 유형을 보고 조인을 골라 이를 피합니다. 개체를 조회하거나 고치는 용도가 아닙니다.",
+      "분석용 시맨틱 레이어에서 엔티티는 업무 개체가 아니라 조인 키이고, 지표는 계산식을 한 곳에 두어 어디서 물어도 같은 숫자가 나오게 한다. 한 라인의 할당이 둘로 쪼개지면 라인과 할당을 그냥 조인해 더한 지연 수량이 80이 되어 맞는 값 40의 두 배가 되므로, 엔진은 키 유형을 보고 조인을 골라 이를 피한다. 개체를 조회하거나 고치는 용도가 아니다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#metric-layer",
   },
   "ontology-lock-in-staleness-critique": {
@@ -50772,7 +50772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "온톨로지의 종속과 낡음에 대한 비판",
     aliases: ["Ontology lock-in", "Stale ontology criticism"],
     definition:
-      "한 분석가는 온톨로지를 부드러운 종속이라 부르며 업무 정의와 식별자를 회사가 소유하라고 권하고, 한 실무자는 1990년대에 업무 변화를 못 따라 버려진 온톨로지를 들어 덜 채워진 것은 늦은 것이 아니라 틀린 것이라고 말합니다. 둘 다 의견과 한 사람의 경험이고 측정된 사실은 아니며, 정의와 키를 회사가 갖고 변경이 무엇을 깨는지 먼저 아는 쪽으로 읽을 수 있습니다.",
+      "한 분석가는 온톨로지를 부드러운 종속이라 부르며 업무 정의와 식별자를 회사가 소유하라고 권하고, 한 실무자는 1990년대에 업무 변화를 못 따라 버려진 온톨로지를 들어 덜 채워진 것은 늦은 것이 아니라 틀린 것이라고 말한다. 둘 다 의견과 한 사람의 경험이고 측정된 사실은 아니며, 정의와 키를 회사가 갖고 변경이 무엇을 깨는지 먼저 아는 쪽으로 읽을 수 있다.",
     canonicalHref: "/cs/ai/ontology-four-traditions#lock-in",
   },
   "rdfs-domain-range-infers-not-checks": {
@@ -50942,7 +50942,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "에이전트에게 주는 도구 셋: 객체 조회·링크 따라가기·행위 제안",
     aliases: ["Object query, link traversal and action proposal tools"],
     definition:
-      "표를 통째로 주는 대신 객체 조회, 링크 따라가기, 행위 제안 세 도구만 건넵니다. 모델은 업무 말로 된 객체 타입·속성·링크 이름을 고르고, 조인 키와 코드값은 도구 설명과 오류 메시지가 알려 줍니다. 구매 시스템을 부르는 실행 행위는 에이전트 도구 목록에 넣지 않고, 같은 가짜 데이터에서 호출 두 번으로 Q3(S-311, 7일, 18,500원)이 풀렸습니다.",
+      "표를 통째로 주는 대신 객체 조회, 링크 따라가기, 행위 제안 세 도구만 건넨다. 모델은 업무 말로 된 객체 타입·속성·링크 이름을 고르고, 조인 키와 코드값은 도구 설명과 오류 메시지가 알려 준다. 구매 시스템을 부르는 실행 행위는 에이전트 도구 목록에 넣지 않으며, 같은 가짜 데이터에서 호출 두 번으로 Q3(S-311, 7일, 18,500원)이 풀렸다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#tools",
   },
   "ontology-free-sql-failure-modes": {
@@ -50952,7 +50952,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자유 SQL이 틀리는 다섯 모습: 문법은 맞고 결과도 나온다",
     aliases: ["Free-form SQL failure modes over business tables"],
     definition:
-      "시간 기준과 암묵 필터(취소 건 포함, 출하 2일 누락), 코드값 추측(approval='Y'가 0행), 조인 경로 폭증(합계 40이 120), 현재 공급사를 후보에 남김, 업무 규칙이 빠진 계산(3,500원 대 140,000원)입니다. 모델이 낸 빈도가 아니라 SQLite로 돌려 본 보기이고, 다섯째 모습처럼 표에 적히지 않은 규칙은 객체와 행위로 줘도 판단이 남습니다.",
+      "시간 기준과 암묵 필터(취소 건 포함, 출하 2일 누락), 코드값 추측(approval='Y'가 0행), 조인 경로 폭증(합계 40이 120), 현재 공급사를 후보에 남김, 업무 규칙이 빠진 계산(3,500원 대 140,000원)이다. 모델이 낸 빈도가 아니라 SQLite로 돌려 본 보기이며, 다섯째 모습처럼 표에 적히지 않은 규칙은 객체와 행위로 줘도 판단이 남는다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#sql-fails",
   },
   "ontology-agent-name-description-prompt": {
@@ -50962,7 +50962,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이름과 설명이 곧 프롬프트: 속성 이름, 코드값 목록, 오류 메시지",
     aliases: ["Names and descriptions are the prompt for ontology tools"],
     definition:
-      "에이전트에게는 도구 이름, 설명, 속성 이름, 오류 메시지가 업무 지식의 전부입니다. 속성은 promiseDate처럼 업무 말로 짓고 설명에 코드값(APPROVED, IN_REVIEW)을 적으며, 없는 속성으로 필터를 걸면 쓸 수 있는 속성 목록을 오류로 돌려줍니다. 한 제품 문서는 사람은 풀고 에이전트가 못 풀면 온톨로지에 안 적힌 도메인 지식이 있다는 신호로 읽으라고 합니다.",
+      "에이전트에게는 도구 이름, 설명, 속성 이름, 오류 메시지가 업무 지식의 전부다. 속성은 promiseDate처럼 업무 말로 짓고 설명에 코드값(APPROVED, IN_REVIEW)을 적으며, 없는 속성으로 필터를 걸면 쓸 수 있는 속성 목록을 오류로 돌려준다. 한 제품 문서는 사람은 풀고 에이전트가 못 풀면 온톨로지에 안 적힌 도메인 지식이 있다는 신호로 읽으라고 한다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#naming",
   },
   "ontology-agent-permission-subset": {
@@ -50972,7 +50972,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "에이전트 권한은 사용자 권한의 부분집합이고 읽는 길마다 같은 검사를 건다",
     aliases: ["Agent permission inheritance from the user", "Agent permission subset"],
     definition:
-      "에이전트는 호출한 사용자가 볼 수 있는 것의 일부만 갖고, 쓰기는 이름 붙은 행위로만 하며, 행위의 제출 기준은 에이전트에게도 똑같이 걸립니다. 조회 도구에만 행 제한을 걸고 링크 따라가기에 안 걸면 영업 사용자가 다른 고객의 할당을 읽는 구멍이 실제로 생겼고, 그래서 제한은 도구마다가 아니라 객체 읽기 한 곳에 겁니다.",
+      "에이전트는 호출한 사용자가 볼 수 있는 것의 일부만 갖고, 쓰기는 이름 붙은 행위로만 하며, 행위의 제출 기준은 에이전트에게도 똑같이 걸린다. 조회 도구에만 행 제한을 걸고 링크 따라가기에 안 걸면 영업 사용자가 다른 고객의 할당을 읽는 구멍이 실제로 생겼고, 그래서 제한은 도구마다가 아니라 객체 읽기 한 곳에 건다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#permissions",
   },
   "ontology-agent-propose-only-exposure": {
@@ -50982,7 +50982,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "에이전트에게는 제안 행위만 열고 실행은 사람 승인 뒤로 둔다",
     aliases: ["Propose-only action exposure for agents"],
     definition:
-      "한 제품은 에이전트의 행위 도구를 자동 실행 또는 사용자 확인 뒤 실행으로 고르게 합니다. 이 글은 더 좁혀 에이전트 도구 목록에 제안 행위만 넣고 승인 한도(100,000원)를 넘는 140,000원 초안에는 needsApproval을 켭니다. 승인 화면을 사람이 습관적으로 누르는 문제는 도구로 풀리지 않아 승인 거절률을 평가에 넣습니다.",
+      "한 제품은 에이전트의 행위 도구를 자동 실행 또는 사용자 확인 뒤 실행으로 고르게 한다. 이 글은 더 좁혀 에이전트 도구 목록에 제안 행위만 넣고, 승인 한도(100,000원)를 넘는 140,000원 초안에는 needsApproval을 켠다. 승인 화면을 사람이 습관적으로 누르는 문제는 도구로 풀리지 않아 승인 거절률을 평가에 넣는다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#propose",
   },
   "ontology-agent-eval-with-refusals": {
@@ -50992,7 +50992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "거절과 없는 것 묻기를 섞은 에이전트 평가 묶음",
     aliases: ["Agent evaluation set with refusal cases"],
     definition:
-      "Q1~Q5의 정답 사례에 거절해야 하는 사례(심사 중 공급사로 제안, 영업 사용자의 제안)와 자료에 없는 것을 묻는 사례를 섞어, 맞게 푸는 에이전트와 아무 일이나 해 주는 에이전트를 가릅니다. 사례마다 호출 횟수와 토큰을 기록하고, 합격선의 숫자는 근거가 없어 정하지 않습니다.",
+      "Q1~Q5의 정답 사례에 거절해야 하는 사례(심사 중 공급사로 제안, 영업 사용자의 제안)와 자료에 없는 것을 묻는 사례를 섞어, 맞게 푸는 에이전트와 아무 일이나 해 주는 에이전트를 가른다. 사례마다 호출 횟수와 토큰을 기록하며, 합격선의 숫자는 근거가 없어 정하지 않는다.",
     canonicalHref: "/cs/ai/ontology-as-agent-tools#eval",
   },
   "field-table-grain-check": {
@@ -51002,7 +51002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "표의 낟알 확인: 행 수와 키 수를 나란히 센다",
     aliases: ["Table grain check", "한 행이 무엇인가"],
     definition:
-      "표를 열면 한 행이 현실의 무엇 하나인지(낟알)를 한 문장으로 적고, 전체 행 수와 서로 다른 키 수를 비교해 확인합니다. 행 1,500개에 발주 번호 1,476개이면 24개 번호가 두 번 나오는 변경 기록이고, 겹친 행은 모든 열이 같을 때만 지웁니다. 최신 행만 남기는 규칙은 번호별 갱신 시각 순위로 씁니다.",
+      "표를 열면 한 행이 현실의 무엇 하나인지(낟알)를 한 문장으로 적고, 전체 행 수와 서로 다른 키 수를 비교해 확인한다. 행 1,500개에 발주 번호 1,476개이면 24개 번호가 두 번 나오는 변경 기록이고, 겹친 행은 모든 열이 같을 때만 지운다. 최신 행만 남기는 규칙은 번호별 갱신 시각 순위로 쓴다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#grain",
   },
   "field-key-match-rate-direction": {
@@ -51012,7 +51012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일치율은 방향과 이유별로 읽는다",
     aliases: ["Directional match rate", "방향 있는 일치율"],
     definition:
-      "표 사이 일치율은 어느 표의 값 가운데 몇 퍼센트가 상대 표에 있는가로 적고, 분모가 다르면 같은 관계에서도 숫자가 달라집니다(발주 쪽 93.8%, 주문 라인 쪽 49.1%). 미일치 행은 이유별로 나누고, 이유가 하나인 것(빈 값 93건, 마스터에 없는 코드 하나 196행)은 담당자에게 질문 한 번으로 풉니다. 한 라인에 붙는 발주 수 분포도 함께 잽니다.",
+      "표 사이 일치율은 어느 표의 값 가운데 몇 퍼센트가 상대 표에 있는가로 적고, 분모가 다르면 같은 관계에서도 숫자가 달라진다(발주 쪽 93.8%, 주문 라인 쪽 49.1%). 미일치 행은 이유별로 나누고, 이유가 하나인 것(빈 값 93건, 마스터에 없는 코드 하나 196행)은 담당자에게 질문 한 번으로 푼다. 한 라인에 붙는 발주 수 분포도 함께 잰다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#keys",
   },
   "field-column-profile-extremes": {
@@ -51022,7 +51022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "열 분포와 날짜의 양 끝",
     aliases: ["Column profile", "날짜 양 끝 검사"],
     definition:
-      "열마다 빈 비율, 서로 다른 값 수, 최빈값 몇 개, 최솟값과 최댓값을 보고, 날짜 열은 1970-01-01과 9999-12-31 같은 자리표시를 찾습니다. 입고 예정일 9999-12-31이 83행(5.5%)이면 그대로 비교할 때 달린 라인 78개가 모두 지연으로 판정되므로 날짜 없음으로 따로 표시합니다. 파이썬은 이 값에 일수를 더하면 OverflowError, SQLite는 빈 값을 돌려줍니다.",
+      "열마다 빈 비율, 서로 다른 값 수, 최빈값 몇 개, 최솟값과 최댓값을 보고, 날짜 열은 1970-01-01과 9999-12-31 같은 자리표시를 찾는다. 입고 예정일 9999-12-31이 83행(5.5%)이면 그대로 비교할 때 달린 라인 78개가 모두 지연으로 판정되므로 날짜 없음으로 따로 표시한다. 파이썬은 이 값에 일수를 더하면 OverflowError, SQLite는 빈 값을 돌려준다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#columns",
   },
   "field-expert-known-cases-check": {
@@ -51032,7 +51032,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "담당자가 아는 다섯 건과 대조",
     aliases: ["Known-case reconciliation", "정답을 아는 건 맞춰 보기"],
     definition:
-      "담당자가 답을 아는 주문 라인 다섯 건을 표에서 계산해 맞춰 보는 가장 빠른 신뢰 검사입니다. 다섯 건은 기억에 남은 사건이라 정확도로 보고하지 않고 어긋난 이유를 찾는 데 쓰며, 불일치하면 담당자가 그 답을 어디서 알았는지(전화, 엑셀, 메일)를 묻습니다. 분할 입고 라인은 첫 발주만 보면 틀리고 마지막 입고를 따라야 맞습니다.",
+      "담당자가 답을 아는 주문 라인 다섯 건을 표에서 계산해 맞춰 보는 가장 빠른 신뢰 검사다. 다섯 건은 기억에 남은 사건이라 정확도로 보고하지 않고 어긋난 이유를 찾는 데 쓰며, 불일치하면 담당자가 그 답을 어디서 알았는지(전화, 엑셀, 메일)를 묻는다. 분할 입고 라인은 첫 발주만 보면 틀리고 마지막 입고를 따라야 맞는다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#five",
   },
   "field-column-trust-criteria": {
@@ -51042,7 +51042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "믿을 수 있는 열의 조건",
     aliases: ["Column trust criteria", "열 신뢰 판정"],
     definition:
-      "열이 틀리면 누가 알아채 고치는지, 만든 뒤 실제로 갱신되는지(갱신 흔적 53/1,500=3.5%, 그중 24는 상태 변경), 값이 같은 두 열이 복사본인지 우연인지를 따져 믿음·조건부·의심으로 판정합니다. 돈·출하·법적 의무와 묶인 열은 대체로 믿고 자유 입력 열은 의심하며, 의심 열도 버리지 않고 출처와 신뢰 정도를 화면에 같이 보입니다. 이 기준은 일반 실무의 경험칙입니다.",
+      "열이 틀리면 누가 알아채 고치는지, 만든 뒤 실제로 갱신되는지(갱신 흔적 53/1,500=3.5%, 그중 24는 상태 변경), 값이 같은 두 열이 복사본인지 우연인지를 따져 믿음·조건부·의심으로 판정한다. 돈·출하·법적 의무와 묶인 열은 대체로 믿고 자유 입력 열은 의심하며, 의심 열도 버리지 않고 출처와 신뢰 정도를 화면에 같이 보인다. 이 기준은 일반 실무의 경험칙이다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#trust",
   },
   "field-access-request-least-privilege": {
@@ -51052,7 +51052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "접근 요청서와 최소 권한·읽기 전용",
     aliases: ["Data access request", "Least-privilege read-only access"],
     definition:
-      "접근은 목적, 표와 열, 행 범위, 방식과 주기, 쓰는 사람과 보관 위치, 폐기일과 승인자를 한 장에 적어 협상합니다. 운영 DB 직접 조회에서 읽기 복제본, 야간 덤프, 마스킹한 추출 파일로 갈수록 안전하고, 권한은 열 단위로 처음부터 좁혀 줍니다(표 전체 권한은 열 하나만 회수해 좁힐 수 없음). 받은 파일은 읽기 전용 연결로 열고 질의 기록을 남깁니다.",
+      "접근은 목적, 표와 열, 행 범위, 방식과 주기, 쓰는 사람과 보관 위치, 폐기일과 승인자를 한 장에 적어 협상한다. 운영 DB 직접 조회에서 읽기 복제본, 야간 덤프, 마스킹한 추출 파일로 갈수록 안전하고, 권한은 열 단위로 처음부터 좁혀 준다(표 전체 권한은 열 하나만 회수해 좁힐 수 없음). 받은 파일은 읽기 전용 연결로 열고 질의 기록을 남긴다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#least",
   },
   "field-pii-masking-tokenization": {
@@ -51062,7 +51062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개인정보 마스킹: 삭제·토큰·일부 가림",
     aliases: ["PII masking", "HMAC 토큰화"],
     definition:
-      "열마다 개인을 가리킬 수 있는지 표시하고 삭제, 키를 쓴 토큰, 일부 가리기 중 하나로 처리합니다. 같은 사람을 묶어야 하면 고객이 보관하는 키로 만든 HMAC 토큰을 쓰고, 묶을 필요가 없으면 삭제합니다. 토큰은 가명 처리일 뿐이고 다른 열과 겹치면 식별될 수 있으며, 자유 글 열은 통째로 제외하는 편이 안전합니다. 법적 인정 범위는 보안·법무 담당이 정합니다.",
+      "열마다 개인을 가리킬 수 있는지 표시하고 삭제, 키를 쓴 토큰, 일부 가리기 중 하나로 처리한다. 같은 사람을 묶어야 하면 고객이 보관하는 키로 만든 HMAC 토큰을 쓰고, 묶을 필요가 없으면 삭제한다. 토큰은 가명 처리일 뿐이고 다른 열과 겹치면 식별될 수 있으며, 자유 글 열은 통째로 제외하는 편이 안전하다. 법적 인정 범위는 보안·법무 담당이 정한다.",
     canonicalHref: "/cs/ai/field-data-discovery-and-access#mask",
   },
   "dcsite-site-screening-order": {
@@ -53555,56 +53555,56 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "experiment-spec-attempt-identity",
     relation: "extends",
     reason:
-      "Run 계약의 입력 조건을 content digest로 식별하고 seed·retry별 실제 execution attempt를 분리합니다.",
+      "Run 계약의 입력 조건은 content digest로 식별하고 seed·retry별 실제 execution attempt는 따로 둔다.",
   },
   {
     from: "run-artifact-provenance",
     to: "content-addressed-artifact-reference",
     relation: "extends",
     reason:
-      "Run lineage의 artifact edge에 URI·content digest·schema·producer 검증 정보를 추가합니다.",
+      "Run lineage의 artifact edge에 URI·content digest·schema·producer 검증 정보를 더한다.",
   },
   {
     from: "experiment-spec-attempt-identity",
     to: "content-addressed-artifact-reference",
     relation: "produces",
     reason:
-      "각 immutable attempt가 versioned output artifact의 producer가 됩니다.",
+      "immutable attempt 하나하나가 versioned output artifact의 producer가 된다.",
   },
   {
     from: "effective-batch-update-clock",
     to: "metric-progress-coordinate",
     relation: "prerequisite",
     reason:
-      "Micro-batch iteration과 optimizer update·processed sample/token을 구분해 learning curve 축을 만듭니다.",
+      "Micro-batch iteration, optimizer update, 처리한 sample/token을 구분해 learning curve의 축을 만든다.",
   },
   {
     from: "content-addressed-artifact-reference",
     to: "mutable-alias-resolution-receipt",
     relation: "prerequisite",
     reason:
-      "Alias가 가리킨 시점의 immutable version과 digest를 promotion receipt에 고정합니다.",
+      "Alias가 가리킨 시점의 immutable version과 digest를 promotion receipt에 고정한다.",
   },
   {
     from: "content-addressed-artifact-reference",
     to: "tracking-store-artifact-integrity",
     relation: "prerequisite",
     reason:
-      "Backend URI로 object를 읽어 producer가 기록한 digest·schema와 비교합니다.",
+      "Backend URI로 object를 읽어 producer가 기록한 digest·schema와 비교한다.",
   },
   {
     from: "tracking-store-artifact-integrity",
     to: "registry-deployment-version-parity",
     relation: "produces",
     reason:
-      "복구 가능한 registry model artifact를 실제 serving revision과 대조합니다.",
+      "복구 가능한 registry model artifact를 실제 serving revision과 대조한다.",
   },
   {
     from: "mutable-alias-resolution-receipt",
     to: "registry-deployment-version-parity",
     relation: "constrains",
     reason:
-      "Runtime은 움직이는 alias 이름만 아니라 승인 시 resolve된 immutable version을 pin합니다.",
+      "Runtime은 움직이는 alias 이름만이 아니라 승인 때 resolve한 immutable version을 pin한다.",
   },
   {
     from: "variance",
@@ -53625,28 +53625,28 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hierarchical-random-seed-derivation",
     relation: "constrains",
     reason:
-      "Stable run identity·rank·worker·epoch 좌표에서 child seed를 결정적으로 파생합니다.",
+      "Stable run identity·rank·worker·epoch 좌표에서 child seed를 결정적으로 파생한다.",
   },
   {
     from: "reproduction-equivalence-level",
     to: "clean-room-reproduction-test",
     relation: "constrains",
     reason:
-      "Clean environment 실행 결과를 bitwise·numeric·statistical·behavioral 중 선언한 수준으로 판정합니다.",
+      "Clean environment에서 실행한 결과를 bitwise·numeric·statistical·behavioral 가운데 선언한 수준으로 판정한다.",
   },
   {
     from: "hierarchical-random-seed-derivation",
     to: "clean-room-reproduction-test",
     relation: "prerequisite",
     reason:
-      "같은 execution topology에서 random streams와 sample order를 재구성합니다.",
+      "같은 execution topology에서 random streams와 sample order를 다시 구성한다.",
   },
   {
     from: "tracking-store-artifact-integrity",
     to: "clean-room-reproduction-test",
     relation: "prerequisite",
     reason:
-      "재현 실행에 필요한 모든 input artifact가 실제로 읽히고 검증돼야 합니다.",
+      "재현 실행에 필요한 모든 input artifact가 실제로 읽히고 검증돼야 한다.",
   },
   {
     from: "expectation",
@@ -53659,105 +53659,105 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hierarchical-metric-reducer",
     relation: "constrains",
     reason:
-      "의사결정 unit과 배포 weight가 관측·unit·slice의 집계 순서를 정합니다.",
+      "의사결정 unit과 배포 weight가 관측·unit·slice의 집계 순서를 정한다.",
   },
   {
     from: "decision-cost-metric-contract",
     to: "regression-residual-penalty",
     relation: "constrains",
     reason:
-      "실제 outcome cost가 residual에 absolute·squared 등 어떤 penalty를 적용할지 정합니다.",
+      "실제 outcome cost가 residual에 absolute·squared 가운데 어떤 penalty를 적용할지 정한다.",
   },
   {
     from: "regression-residual-penalty",
     to: "absolute-squared-risk-bayes-act",
     relation: "produces",
     reason:
-      "Residual에 선택한 penalty를 population에서 평균하면 서로 다른 Bayes point target이 생깁니다.",
+      "Residual에 고른 penalty를 population에서 평균하면 서로 다른 Bayes point target이 생긴다.",
   },
   {
     from: "expectation",
     to: "absolute-squared-risk-bayes-act",
     relation: "prerequisite",
     reason:
-      "조건부 loss의 population 평균을 최소화하는 point prediction을 비교한다.",
+      "조건부 loss의 population 평균을 최소화하는 point prediction을 견준다.",
   },
   {
     from: "absolute-squared-risk-bayes-act",
     to: "prediction-interval-coverage-width",
     relation: "extends",
     reason:
-      "조건부 point target에서 여러 quantile 경계와 interval 평가로 예측 대상을 넓힙니다.",
+      "조건부 point target에서 여러 quantile 경계와 interval 평가로 예측 대상을 넓힌다.",
   },
   {
     from: "conditional-probability",
     to: "strictly-proper-probability-score",
     relation: "prerequisite",
     reason:
-      "실제 조건부 positive probability와 model이 보고한 probability의 expected loss를 비교한다.",
+      "실제 조건부 positive probability와 model이 보고한 probability의 expected loss를 견준다.",
   },
   {
     from: "decision-cost-metric-contract",
     to: "classification-evaluation-layer-separation",
     relation: "constrains",
     reason:
-      "배포 decision을 평가하려면 score ordering·probability report·threshold action을 별도 층으로 고정합니다.",
+      "배포 decision을 평가하려면 score ordering·probability report·threshold action을 따로따로 층으로 고정한다.",
   },
   {
     from: "ranking-decision-calibration",
     to: "classification-evaluation-layer-separation",
     relation: "prerequisite",
     reason:
-      "Ordering·calibration·decision이라는 기존 구분을 classifier evaluation report의 세 층으로 사용합니다.",
+      "ordering·calibration·decision이라는 기존 구분을 classifier evaluation report의 세 층으로 쓴다.",
   },
   {
     from: "classification-evaluation-layer-separation",
     to: "strictly-proper-probability-score",
     relation: "constrains",
     reason:
-      "Probability layer에서는 hard action metric 대신 정직한 probability report를 보상하는 score를 사용합니다.",
+      "Probability layer에서는 hard action metric 대신 정직한 probability report를 보상하는 score를 쓴다.",
   },
   {
     from: "classification-evaluation-layer-separation",
     to: "threshold-expected-decision-cost",
     relation: "produces",
     reason:
-      "Probability layer의 output에 operating threshold를 적용해 action layer의 비용을 계산합니다.",
+      "Probability layer의 output에 operating threshold를 적용해 action layer의 비용을 계산한다.",
   },
   {
     from: "strictly-proper-probability-score",
     to: "threshold-expected-decision-cost",
     relation: "prerequisite",
     reason:
-      "Probability semantics를 별도로 검증한 뒤 그 probability에 threshold policy를 적용합니다.",
+      "Probability semantics를 따로 검증한 뒤 그 probability에 threshold policy를 적용한다.",
   },
   {
     from: "probability-calibration",
     to: "strictly-proper-probability-score",
     relation: "evaluates",
     reason:
-      "Proper score는 probability forecast 전체를 평가하고 reliability 진단과 함께 사용합니다.",
+      "Proper score는 probability forecast 전체를 평가하며 reliability 진단과 함께 쓴다.",
   },
   {
     from: "ranking-decision-calibration",
     to: "strictly-proper-probability-score",
     relation: "constrains",
     reason:
-      "Ranking score를 probability 평가와 threshold decision에서 분리합니다.",
+      "ranking score를 probability 평가와 threshold decision에서 떼어 놓는다.",
   },
   {
     from: "multipositive-retrieval-metrics",
     to: "ndcg-graded-discount",
     relation: "extends",
     reason:
-      "여러 relevant documents의 coverage에서 graded relevance와 rank position 품질로 확장합니다.",
+      "relevant document 여럿의 coverage에서 graded relevance와 순위 위치 품질로 넓힌다.",
   },
   {
     from: "decision-cost-metric-contract",
     to: "ranked-list-evaluation-unit",
     relation: "constrains",
     reason:
-      "검색·추천에서는 query와 ranked list를 한 decision unit으로 고정한 뒤 metric을 계산합니다.",
+      "검색·추천에서는 query와 ranked list를 한 decision unit으로 고정한 뒤 metric을 계산한다.",
   },
   {
     from: "ranked-list-evaluation-unit",
@@ -53778,7 +53778,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "query-macro-traffic-reducer",
     relation: "extends",
     reason:
-      "Query-level metric을 고유 query 또는 실제 traffic population으로 집계합니다.",
+      "Query-level metric을 고유 query 또는 실제 traffic population으로 집계한다.",
   },
   {
     from: "incomplete-relevance-judgment",
@@ -53799,7 +53799,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "surrogate-selection-policy-boundary",
     relation: "constrains",
     reason:
-      "Surrogate·selection metric·policy가 같은 배포 decision cost를 향하되 서로 다른 단계에서 사용됩니다.",
+      "Surrogate·selection metric·policy는 같은 배포 decision cost를 향하되 서로 다른 단계에서 쓰인다.",
   },
   {
     from: "surrogate-selection-policy-boundary",
@@ -53827,7 +53827,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "metric-guardrail-feasible-selection",
     relation: "constrains",
     reason:
-      "Validation에서 고른 feasible candidate는 사용하지 않은 outer data에서 다시 평가합니다.",
+      "Validation에서 고른 feasible candidate는 사용하지 않은 outer data에서 다시 평가한다.",
   },
   {
     from: "variance",
@@ -53840,35 +53840,35 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "pooled-oof-risk-estimate",
     to: "oof-error-covariance",
     relation: "prerequisite",
-    reason: "각 base model이 보지 않은 동일 rows의 errors를 정렬해 비교합니다.",
+    reason: "각 base model이 보지 않은 동일 rows의 errors를 정렬해 비교한다.",
   },
   {
     from: "oof-error-covariance",
     to: "simplex-prediction-averaging",
     relation: "constrains",
     reason:
-      "단독 성능뿐 아니라 기존 ensemble과 다른 error를 내는 후보에 weight를 줄 근거를 제공합니다.",
+      "단독 성능뿐 아니라 기존 ensemble과 다른 error를 내는 후보에 weight를 줄 근거를 준다.",
   },
   {
     from: "simplex-prediction-averaging",
     to: "percentile-rank-averaging",
     relation: "contrasts",
     reason:
-      "원래 score scale을 보존하는 결합과 ordering만 보존하는 결합을 구분합니다.",
+      "원래 score scale을 지키는 결합과 ordering만 지키는 결합을 구분한다.",
   },
   {
     from: "fold-local-statistic",
     to: "cross-fitted-stacking-matrix",
     relation: "prerequisite",
     reason:
-      "Base prediction과 preprocessing이 meta row의 정보를 학습에 사용하지 않게 합니다.",
+      "Base prediction과 preprocessing이 meta row의 정보를 학습에 쓰지 않게 한다.",
   },
   {
     from: "cross-fitted-stacking-matrix",
     to: "super-learner-oracle-comparison",
     relation: "produces",
     reason:
-      "V-fold cross-validated predictions에서 combination family의 risk를 선택합니다.",
+      "V-fold cross-validated predictions에서 combination family의 risk를 고른다.",
   },
   {
     from: "expectation",
@@ -53888,28 +53888,28 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "blend-holdout-allocation",
     to: "cross-fitted-stacking-matrix",
     relation: "contrasts",
-    reason: "단일 holdout의 구현 단순성과 전체 OOF data의 효율을 비교합니다.",
+    reason: "단일 holdout의 구현 단순성과 전체 OOF data의 효율을 견준다.",
   },
   {
     from: "oof-error-covariance",
     to: "ensemble-marginal-gain-cost",
     relation: "evaluates",
     reason:
-      "현재 ensemble에 상보적인 후보가 실제 paired OOF risk를 줄이는지 측정합니다.",
+      "현재 ensemble에 상보적인 후보가 실제 paired OOF risk를 줄이는지 잰다.",
   },
   {
     from: "hpo-pareto-dominance",
     to: "ensemble-marginal-gain-cost",
     relation: "extends",
     reason:
-      "Model configuration뿐 아니라 ensemble 조합도 quality·latency·memory의 non-dominated set에서 선택합니다.",
+      "Model configuration뿐 아니라 ensemble 조합도 quality·latency·memory의 non-dominated set에서 고른다.",
   },
   {
     from: "hpo-selection-evaluation-contract",
     to: "ensemble-marginal-gain-cost",
     relation: "constrains",
     reason:
-      "OOF에서 고른 model subset과 weights를 사용하지 않은 outer data에서 다시 평가합니다.",
+      "OOF에서 고른 model subset과 weights를 사용하지 않은 outer data에서 다시 평가한다.",
   },
   {
     from: "train-validation-test",
@@ -53922,14 +53922,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "deployment-matched-validation-risk",
     to: "hpo-selection-evaluation-contract",
     relation: "constrains",
-    reason: "모든 trial이 같은 배포 단위와 split estimand를 평가하게 합니다.",
+    reason: "모든 trial이 같은 배포 단위와 split estimand를 평가하게 한다.",
   },
   {
     from: "model-selection-maximum-optimism",
     to: "hpo-selection-evaluation-contract",
     relation: "constrains",
     reason:
-      "여러 noisy trial에서 선택한 validation 최적값을 final 성능으로 보고하지 않게 합니다.",
+      "여러 noisy trial에서 고른 validation 최적값을 final 성능으로 보고하지 않게 한다.",
   },
   {
     from: "probability-distribution",
@@ -53942,14 +53942,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "random-search-hit-probability",
     to: "hpo-selection-evaluation-contract",
     relation: "evaluates",
-    reason: "정한 분포와 trial budget이 유망 영역을 만날 가능성을 계산합니다.",
+    reason: "정한 분포와 trial budget이 유망 영역을 만날 가능성을 계산한다.",
   },
   {
     from: "hpo-selection-evaluation-contract",
     to: "adaptive-trial-proposal-history",
     relation: "constrains",
     reason:
-      "History의 score가 같은 objective와 resource에서 비교 가능하게 합니다.",
+      "History의 score가 같은 objective와 resource에서 비교 가능하게 한다.",
   },
   {
     from: "adaptive-trial-proposal-history",
@@ -53976,21 +53976,21 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "typed-conditional-search-space",
     relation: "produces",
     reason:
-      "Continuous parameter의 sampling scale을 typed domain 일부로 정의합니다.",
+      "Continuous parameter의 sampling scale을 typed domain 일부로 정의한다.",
   },
   {
     from: "typed-conditional-search-space",
     to: "feasible-search-space-constraint",
     relation: "constrains",
     reason:
-      "Parent branch와 resource 조건을 만족하는 configuration만 실제 후보로 남깁니다.",
+      "Parent branch와 resource 조건을 만족하는 configuration만 실제 후보로 남긴다.",
   },
   {
     from: "reproducible-training-run-contract",
     to: "adaptive-trial-proposal-history",
     relation: "prerequisite",
     reason:
-      "Configuration·code·data·seed·state를 trial history의 재현 가능한 관측으로 연결합니다.",
+      "Configuration·code·data·seed·state를 trial history의 재현 가능한 관측으로 잇는다.",
   },
   {
     from: "comparable-fidelity-resource",
@@ -54031,7 +54031,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hpo-pareto-dominance",
     relation: "constrains",
     reason:
-      "Hard constraint를 실패한 후보는 다른 목적 이득으로 frontier에 들어오지 못하게 합니다.",
+      "Hard constraint를 실패한 후보는 다른 목적 이득으로 frontier에 들어오지 못하게 한다.",
   },
   {
     from: "hpo-pareto-dominance",
@@ -54045,56 +54045,56 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hpo-pareto-selection-receipt",
     relation: "constrains",
     reason:
-      "Pareto 후보 선택과 outer evaluation의 data 역할을 receipt에서 분리합니다.",
+      "Pareto 후보 선택과 outer evaluation의 data 역할을 receipt에서 분리한다.",
   },
   {
     from: "competition-evaluation-contract",
     to: "deployment-matched-validation-risk",
     relation: "prerequisite",
     reason:
-      "대회의 row·cutoff·metric을 실제 배포에서 새로 만날 단위의 expected loss로 구체화합니다.",
+      "대회의 row·cutoff·metric을 실제 배포에서 새로 만날 단위의 expected loss로 구체화한다.",
   },
   {
     from: "expectation",
     to: "deployment-matched-validation-risk",
     relation: "prerequisite",
     reason:
-      "Training data와 deployment unit에 대한 평균 prediction loss를 읽는다.",
+      "Training data와 deployment unit에 걸친 평균 prediction loss를 읽는다.",
   },
   {
     from: "deployment-matched-validation-risk",
     to: "fold-local-statistic",
     relation: "constrains",
     reason:
-      "Validation unit의 정보가 training transform fit에 들어가지 않도록 data path를 닫습니다.",
+      "Validation unit의 정보가 training transform fit에 들어가지 않도록 data path를 닫는다.",
   },
   {
     from: "fold-local-statistic",
     to: "pooled-oof-risk-estimate",
     relation: "constrains",
     reason:
-      "각 OOF prediction이 해당 row 정보를 사용하지 않은 transform과 model에서 나오게 합니다.",
+      "각 OOF prediction이 해당 row의 정보를 쓰지 않은 transform과 model에서 나오게 한다.",
   },
   {
     from: "deployment-matched-validation-risk",
     to: "pooled-oof-risk-estimate",
     relation: "evaluates",
     reason:
-      "Split family가 모사한 deployment unit의 prediction loss를 행 단위로 집계합니다.",
+      "Split family가 모사한 deployment unit의 prediction loss를 행 단위로 집계한다.",
   },
   {
     from: "pooled-oof-risk-estimate",
     to: "cv-procedure-estimand",
     relation: "produces",
     reason:
-      "서로 다른 fold training sets에서 나온 loss를 합친 값이 learning procedure의 평균 성능을 향합니다.",
+      "서로 다른 fold training sets에서 나온 loss를 합친 값이 learning procedure의 평균 성능을 향한다.",
   },
   {
     from: "deployment-matched-validation-risk",
     to: "group-disjoint-split",
     relation: "constrains",
     reason:
-      "배포에서 새 entity가 나타나는 경우 그 entity의 모든 파생 행을 fold 한쪽에 둡니다.",
+      "배포에서 새 entity가 나타나는 경우에는 그 entity의 모든 파생 행을 fold 한쪽에 둔다.",
   },
   {
     from: "group-disjoint-split",
@@ -54115,7 +54115,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "walk-forward-label-availability",
     relation: "constrains",
     reason:
-      "미래 deployment를 재연할 때 origin 당시 학습 가능한 historical labels만 허용합니다.",
+      "미래 deployment를 재연할 때는 origin 당시 학습할 수 있었던 historical labels만 허용한다.",
   },
   {
     from: "walk-forward-label-availability",
@@ -54129,7 +54129,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cv-leaderboard-rank-agreement",
     relation: "produces",
     reason:
-      "Frozen local 후보 score를 public score의 후보 쌍별 우열과 비교합니다.",
+      "Frozen local 후보 score를 public score의 후보 쌍별 우열과 비교한다.",
   },
   {
     from: "model-selection-maximum-optimism",
@@ -54164,42 +54164,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-selection-maximum-optimism",
     relation: "constrains",
     reason:
-      "여러 후보를 같은 noisy validation에서 선택한 뒤 독립 final 평가가 필요한 이유를 제공합니다.",
+      "같은 noisy validation에서 여러 후보를 골랐다면 왜 독립 final 평가가 필요한지를 알려 준다.",
   },
   {
     from: "competition-evaluation-contract",
     to: "prediction-time-feature-availability",
     relation: "constrains",
     reason:
-      "Row별 prediction cutoff가 feature source의 허용 가능한 available time을 정합니다.",
+      "row마다의 prediction cutoff가 feature source에 허용할 available time을 정한다.",
   },
   {
     from: "prediction-time-feature-availability",
     to: "competition-baseline-artifact",
     relation: "constrains",
     reason:
-      "Cutoff-safe feature recipe와 split manifest만 baseline input으로 허용합니다.",
+      "cutoff-safe feature recipe와 split manifest만 baseline input으로 허용한다.",
   },
   {
     from: "competition-oof-coverage",
     to: "competition-baseline-artifact",
     relation: "evaluates",
     reason:
-      "OOF prediction row의 누락·중복을 baseline metric 계산 전에 검사합니다.",
+      "baseline metric을 계산하기 전에 OOF prediction row의 누락·중복을 검사한다.",
   },
   {
     from: "reproducible-training-run-contract",
     to: "competition-baseline-artifact",
     relation: "prerequisite",
     reason:
-      "Data·split·config·code·environment·artifact를 하나의 baseline run으로 연결합니다.",
+      "Data·split·config·code·environment·artifact를 baseline run 하나로 잇는다.",
   },
   {
     from: "competition-baseline-artifact",
     to: "one-hypothesis-experiment-contract",
     relation: "prerequisite",
     reason:
-      "한 축의 변경을 비교할 고정 baseline config와 OOF prediction을 제공합니다.",
+      "한 축의 변경을 비교할 고정 baseline config와 OOF prediction을 제공한다.",
   },
   {
     from: "one-hypothesis-experiment-contract",
@@ -54234,7 +54234,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "competition-submission-manifest",
     relation: "extends",
     reason:
-      "일반 run lineage에 retrain·row order·submission checksum과 leaderboard decision을 추가합니다.",
+      "일반 run lineage에 retrain·row order·submission checksum과 leaderboard decision을 더한다.",
   },
   {
     from: "multiagent-baseline-gain",
@@ -54290,7 +54290,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lora-trainable-scope-contract",
     relation: "prerequisite",
     reason:
-      "Base·adapter·modules_to_save의 requires_grad와 optimizer 포함 여부를 실제 parameter set으로 검사합니다.",
+      "Base·adapter·modules_to_save의 requires_grad와 optimizer 포함 여부를 실제 parameter set으로 검사한다.",
   },
   {
     from: "matrix-multiplication",
@@ -54318,27 +54318,27 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lora-target-capacity-budget",
     relation: "constrains",
     reason:
-      "어느 module에 어떤 rank의 adapter를 둘지 실제 trainable parameter 합계로 연결합니다.",
+      "어느 module에 어떤 rank의 adapter를 둘지를 실제 trainable parameter 합계로 잇는다.",
   },
   {
     from: "lora-low-rank-update",
     to: "lora-target-capacity-budget",
     relation: "produces",
-    reason: "Module shape와 rank가 parameter 수와 최대 update rank를 정합니다.",
+    reason: "Module shape와 rank가 parameter 수와 최대 update rank를 정한다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "qlora-precision-path",
     relation: "prerequisite",
     reason:
-      "Low-bit code와 scale에서 compute weight를 복원하는 저장/연산 경계를 제공합니다.",
+      "low-bit code와 scale에서 compute weight를 복원하는 저장·연산 경계를 제공한다.",
   },
   {
     from: "lora-low-rank-update",
     to: "qlora-precision-path",
     relation: "extends",
     reason:
-      "Quantized frozen base 위에서도 higher-precision adapter branch에 gradient를 전달합니다.",
+      "Quantized frozen base 위에서도 higher-precision adapter branch로 gradient를 전달한다.",
   },
   {
     from: "bit-byte",
@@ -54352,7 +54352,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qlora-training-memory-ledger",
     relation: "produces",
     reason:
-      "Storage·compute·training dtype별로 실제 resident와 temporary memory 항을 나눕니다.",
+      "Storage·compute·training dtype별로 실제 상주하는 memory 항과 임시 항을 나눈다.",
   },
   {
     from: "sft",
@@ -54372,138 +54372,138 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "lora-low-rank-update",
     to: "lora-merge-equivalence",
     relation: "produces",
-    reason: "Base와 adapter linear branch를 분배법칙으로 한 weight에 합칩니다.",
+    reason: "Base와 adapter의 linear branch를 분배법칙으로 weight 하나에 합친다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "lora-requantization-boundary",
     relation: "prerequisite",
     reason:
-      "Rounding·clipping 때문에 quantization이 addition과 일반적으로 commute하지 않음을 설명합니다.",
+      "rounding·clipping 때문에 quantization은 덧셈과 일반적으로 commute하지 않는다는 점을 설명한다.",
   },
   {
     from: "lora-merge-equivalence",
     to: "lora-requantization-boundary",
     relation: "constrains",
     reason:
-      "Higher-precision linear merge 동치와 merge 뒤 low-bit 재양자화를 별도 단계로 구분합니다.",
+      "Higher-precision linear merge의 동치와 merge 뒤의 low-bit 재양자화를 서로 다른 단계로 구분한다.",
   },
   {
     from: "offline-document-embedding-reuse",
     to: "rag-index-version-contract",
     relation: "prerequisite",
     reason:
-      "Corpus revision마다 재사용할 document vector가 어느 encoder/input/index 계약으로 생성됐는지 묶습니다.",
+      "corpus revision마다 다시 쓸 document vector가 어느 encoder·input·index 계약으로 만들어졌는지 묶는다.",
   },
   {
     from: "embedding-role-instruction-contract",
     to: "rag-index-version-contract",
     relation: "prerequisite",
     reason:
-      "Query와 passage의 role instruction을 index tuple의 입력 규약으로 고정합니다.",
+      "Query와 passage의 role instruction을 index tuple의 입력 규약으로 고정한다.",
   },
   {
     from: "embedding-index-storage-budget",
     to: "rag-index-version-contract",
     relation: "extends",
     reason:
-      "Vector dimension·dtype·ANN artifact를 versioned index storage와 연결합니다.",
+      "Vector dimension·dtype·ANN artifact를 version이 붙은 index storage에 연결한다.",
   },
   {
     from: "rag-index-version-contract",
     to: "rag-stage-success-trace",
     relation: "constrains",
     reason:
-      "어느 corpus/index version에서 relevant source를 검색했는지 trace에 남깁니다.",
+      "어느 corpus·index version에서 relevant source를 검색했는지 trace에 남긴다.",
   },
   {
     from: "rag-chunk-span-coverage",
     to: "rag-stage-success-trace",
     relation: "evaluates",
     reason:
-      "정답 원문이 source에 있어도 최종 context에 남지 않은 chunk/context failure를 분리합니다.",
+      "정답 원문이 source에 있는데도 최종 context에 남지 않는 chunk·context 실패를 따로 가른다.",
   },
   {
     from: "reciprocal-rank-fusion",
     to: "retrieval-candidate-recall-ceiling",
     relation: "produces",
     reason:
-      "Dense·sparse 목록을 합친 candidate set이 뒤 reranker의 relevant coverage 상한을 정합니다.",
+      "dense·sparse 목록을 합친 candidate set이 뒤 reranker의 relevant coverage 상한을 정한다.",
   },
   {
     from: "rag-pre-retrieval-access-control",
     to: "retrieval-candidate-recall-ceiling",
     relation: "constrains",
     reason:
-      "Relevant set과 candidate universe를 요청자가 접근 가능한 corpus로 먼저 제한합니다.",
+      "relevant set과 candidate universe를 먼저 요청자가 접근할 수 있는 corpus로 제한한다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "rag-stage-success-trace",
     relation: "evaluates",
     reason:
-      "Relevant document가 candidate에 들어왔는지 retrieval indicator를 판정합니다.",
+      "Relevant document가 candidate에 들어왔는지 retrieval indicator로 판정한다.",
   },
   {
     from: "sequence-truncation-policy",
     to: "rag-context-token-budget",
     relation: "prerequisite",
     reason:
-      "Serving tokenizer와 maximum length에서 문서·출력 보존 규칙을 명시합니다.",
+      "serving tokenizer와 maximum length에서 문서와 출력을 남기는 규칙을 명시한다.",
   },
   {
     from: "rag-context-token-budget",
     to: "rag-chunk-span-coverage",
     relation: "constrains",
     reason:
-      "Dedup·parent 복원 뒤 어느 evidence span이 실제 prompt에 남는지 제한합니다.",
+      "dedup과 parent 복원 뒤에 어느 evidence span이 실제 prompt에 남는지를 제한한다.",
   },
   {
     from: "rag-retrieved-data-boundary",
     to: "rag-stage-success-trace",
     relation: "constrains",
     reason:
-      "검색 근거가 instruction으로 실행되지 않고 claim support에만 사용되도록 generation 경계를 고정합니다.",
+      "검색 근거가 instruction으로 실행되지 않고 claim 지지에만 쓰이도록 생성 경계를 고정한다.",
   },
   {
     from: "multipositive-retrieval-metrics",
     to: "rag-layered-evaluation",
     relation: "prerequisite",
     reason:
-      "Candidate coverage와 graded ranking을 answer 평가보다 먼저 측정합니다.",
+      "답을 평가하기 전에 candidate coverage와 graded ranking부터 잰다.",
   },
   {
     from: "rag-citation-support-metrics",
     to: "rag-layered-evaluation",
     relation: "evaluates",
-    reason: "답변 citation의 잘못된 연결과 누락을 서로 다른 분모로 측정합니다.",
+    reason: "답의 citation이 잘못 연결된 것과 빠진 것을 서로 다른 분모로 잰다.",
   },
   {
     from: "rag-stage-success-trace",
     to: "rag-layered-evaluation",
     relation: "produces",
-    reason: "Query별 stage receipt를 metric과 failure owner에 연결합니다.",
+    reason: "query별 stage receipt를 metric과 실패 owner에 연결한다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "compression-lever-bottleneck-map",
     relation: "prerequisite",
     reason:
-      "Quantization이 바꾸는 weight/activation/KV dtype과 실제 kernel 경로를 병목에 연결합니다.",
+      "quantization이 바꾸는 weight/activation/KV dtype과 실제 kernel 경로를 병목에 연결한다.",
   },
   {
     from: "pruning-deployment-frontier",
     to: "compression-lever-bottleneck-map",
     relation: "prerequisite",
     reason:
-      "Pruning의 sparse pattern·shape와 target operator 이득을 통합 후보에 제공합니다.",
+      "Pruning의 sparse pattern·shape와 target operator의 이득을 통합 후보에 넘긴다.",
   },
   {
     from: "distillation-signal-interface",
     to: "compression-lever-bottleneck-map",
     relation: "prerequisite",
     reason:
-      "Student architecture 자체를 줄이는 training lever와 runtime artifact를 연결합니다.",
+      "Student architecture 자체를 줄이는 training lever와 runtime artifact를 연결한다.",
   },
   {
     from: "compression-lever-bottleneck-map",
@@ -54517,7 +54517,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "resident-memory-concurrency-bound",
     relation: "prerequisite",
     reason:
-      "Packed weight·metadata·workspace·headroom을 고정 resident로 분리합니다.",
+      "Packed weight·metadata·workspace·headroom은 고정 resident로 따로 둔다.",
   },
   {
     from: "bit-byte",
@@ -54530,7 +54530,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compression-hard-feasibility",
     relation: "evaluates",
     reason:
-      "Memory budget에서 OOM 없이 유지 가능한 동시 요청의 1차 capacity를 제공합니다.",
+      "Memory budget 안에서 OOM 없이 유지할 수 있는 동시 요청의 1차 capacity를 알려 준다.",
   },
   {
     from: "train-validation-test",
@@ -54544,35 +54544,35 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compression-stage-order-effect",
     relation: "extends",
     reason:
-      "둘 이상의 lever가 structure·activation statistics·artifact support를 바꾸는 순서를 비교합니다.",
+      "Lever 둘 이상이 structure·activation statistics·artifact 지원을 바꾸는 순서를 비교한다.",
   },
   {
     from: "compression-stage-order-effect",
     to: "compression-stage-interaction",
     relation: "constrains",
     reason:
-      "확정된 stage order의 baseline·single·combined artifact를 같은 metric으로 비교합니다.",
+      "정한 stage order의 baseline·single·combined artifact를 같은 metric으로 비교한다.",
   },
   {
     from: "compression-hard-feasibility",
     to: "quality-gated-compression-pareto",
     relation: "constrains",
     reason:
-      "필수 guardrail을 실패한 후보가 다른 resource 이득으로 frontier에 들어오지 못하게 합니다.",
+      "필수 guardrail에 걸린 후보가 다른 resource 이득을 내세워 frontier에 들어오지 못하게 한다.",
   },
   {
     from: "compression-stage-interaction",
     to: "quality-gated-compression-pareto",
     relation: "evaluates",
     reason:
-      "결합 artifact의 gain이 단일 stage와 어떻게 상호작용했는지 운영 선택 근거로 제공합니다.",
+      "결합 artifact의 gain이 단일 stage와 어떻게 엮였는지를 운영 선택의 근거로 준다.",
   },
   {
     from: "quantized-kernel-amdahl-bound",
     to: "quality-gated-compression-pareto",
     relation: "constrains",
     reason:
-      "지원 kernel coverage 밖의 실행 시간이 end-to-end latency gain을 제한합니다.",
+      "지원 kernel이 덮지 못한 실행 시간이 end-to-end latency 이득을 제한한다.",
   },
   {
     from: "probability-distribution",
@@ -54635,7 +54635,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hard-soft-distillation-objective",
     relation: "constrains",
     reason:
-      "T를 바꿔도 soft loss gradient가 단순히 사라지지 않도록 T² coefficient와 alpha를 함께 해석합니다.",
+      "T를 바꿔도 soft loss gradient가 그냥 사라지지 않도록 T² coefficient와 alpha를 함께 해석한다.",
   },
   {
     from: "kl-divergence",
@@ -54649,7 +54649,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hard-soft-distillation-objective",
     relation: "constrains",
     reason:
-      "고전 teacher-to-student forward KL의 input·target 순서와 library reduction을 고정합니다.",
+      "고전 teacher-to-student forward KL의 input·target 순서와 library reduction을 고정한다.",
   },
   {
     from: "matrix-multiplication",
@@ -54663,7 +54663,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-distillation-alignment",
     relation: "extends",
     reason:
-      "Output class 대신 중간 layer·position·channel의 대응을 명시합니다.",
+      "Output class 대신 중간 layer·position·channel의 대응을 밝혀 둔다.",
   },
   {
     from: "tokenizer-checkpoint-compatibility",
@@ -54677,7 +54677,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-tokenizer-sequence-distillation",
     relation: "extends",
     reason:
-      "공유 vocabulary logits가 없을 때 문자열 sequence를 student NLL target으로 사용합니다.",
+      "공유 vocabulary logits가 없을 때는 문자열 sequence를 student NLL target으로 쓴다.",
   },
   {
     from: "train-validation-test",
@@ -54733,7 +54733,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "generalized-on-policy-distillation",
     relation: "constrains",
     reason:
-      "On/off-policy sampling 축과 forward/reverse KL·JSD divergence 축을 분리해 선택합니다.",
+      "On/off-policy sampling 축과 forward/reverse KL·JSD divergence 축을 나눠서 고른다.",
   },
   {
     from: "generalized-on-policy-distillation",
@@ -54761,14 +54761,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "self-distillation-inheritance-audit",
     relation: "produces",
     reason:
-      "이전 generation의 soft target을 사용할 때 teacher agreement와 ground-truth gain을 따로 측정합니다.",
+      "이전 generation의 soft target을 쓸 때는 teacher agreement와 ground-truth gain을 따로 잰다.",
   },
   {
     from: "hard-soft-distillation-objective",
     to: "self-distillation-generation-contract",
     relation: "extends",
     reason:
-      "일반 hard·soft objective를 frozen generation teacher와 새 student만 update하는 반복 경계에 적용합니다.",
+      "일반 hard·soft objective를, teacher를 고정한 generation에서 새 student만 갱신하는 반복 경계에 적용한다.",
   },
   {
     from: "self-distillation-generation-contract",
@@ -54810,28 +54810,28 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pruning-removal-unit-runtime-contract",
     relation: "produces",
     reason:
-      "Mask의 제거 결정을 individual weight·N:M group·channel 단위와 그 소비 artifact로 구체화합니다.",
+      "Mask의 제거 결정을 individual weight·N:M group·channel 단위와 그것을 받는 artifact로 구체화한다.",
   },
   {
     from: "pruning-removal-unit-runtime-contract",
     to: "sparse-storage-break-even",
     relation: "constrains",
     reason:
-      "Individual-weight handoff를 선택하면 value·index·metadata sparse payload의 손익분기를 계산해야 합니다.",
+      "Individual-weight handoff를 고르면 value·index·metadata sparse payload의 손익분기를 계산해야 한다.",
   },
   {
     from: "pruning-removal-unit-runtime-contract",
     to: "structured-pruning-shape-propagation",
     relation: "constrains",
     reason:
-      "Channel·head handoff를 선택하면 producer output과 consumer input dimension을 함께 줄여야 합니다.",
+      "Channel·head handoff를 고르면 producer output과 consumer input dimension을 함께 줄여야 한다.",
   },
   {
     from: "pruning-removal-unit-runtime-contract",
     to: "nm-semi-structured-constraint",
     relation: "constrains",
     reason:
-      "N:M handoff를 선택하면 target kernel axis의 모든 local group eligibility가 필요합니다.",
+      "N:M handoff를 고르면 target kernel axis의 모든 local group이 eligibility를 갖춰야 한다.",
   },
   {
     from: "bit-byte",
@@ -54844,7 +54844,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "pruning-mask-sparsity",
     to: "sparse-storage-break-even",
     relation: "produces",
-    reason: "Mask의 density가 남아 저장해야 하는 value와 index 수를 정합니다.",
+    reason: "Mask의 density에 따라 저장해야 하는 value와 index 수가 정해진다.",
   },
   {
     from: "gradient",
@@ -54857,7 +54857,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "pruning-mask-sparsity",
     to: "movement-pruning-score",
     relation: "optimizes",
-    reason: "학습된 score를 sparsity budget에 맞춰 binary mask로 선택합니다.",
+    reason: "학습한 score를 sparsity budget에 맞춰 binary mask로 고른다.",
   },
   {
     from: "matrix-multiplication",
@@ -54871,14 +54871,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "structured-pruning-shape-propagation",
     relation: "extends",
     reason:
-      "개별 mask 원소 대신 channel·head·block 단위의 공유 dimension을 제거합니다.",
+      "개별 mask 원소 대신 channel·head·block 단위의 공유 dimension을 지운다.",
   },
   {
     from: "pruning-mask-sparsity",
     to: "nm-semi-structured-constraint",
     relation: "extends",
     reason:
-      "전체 sparsity를 모든 local M개 group의 정확한 N개 retention 제약으로 강화합니다.",
+      "전체 sparsity를, 모든 local M개 group에서 정확히 N개를 남기는 제약으로 강화한다.",
   },
   {
     from: "structured-pruning-shape-propagation",
@@ -54899,7 +54899,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-pruning-calibration-coverage",
     relation: "constrains",
     reason:
-      "같은 sparsity budget에서도 calibration activation이 weight별 중요도 순서를 바꿉니다.",
+      "같은 sparsity budget에서도 calibration activation에 따라 weight별 중요도 순서가 바뀐다.",
   },
   {
     from: "matrix-multiplication",
@@ -54934,7 +54934,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fixed-mask-recovery-invariant",
     relation: "constrains",
     reason:
-      "확정된 mask를 parameter와 optimizer state update 뒤 다시 적용해 sparsity를 보존합니다.",
+      "확정한 mask를 parameter와 optimizer state update 뒤에 다시 적용해 sparsity를 지킨다.",
   },
   {
     from: "gradient-descent",
@@ -54976,7 +54976,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pruning-deployment-frontier",
     relation: "extends",
     reason:
-      "일부 operator만 sparse tactic을 쓰는 경우에도 변하지 않은 실행 시간이 end-to-end speedup을 제한합니다.",
+      "일부 operator만 sparse tactic을 쓸 때도 바뀌지 않은 실행 시간이 end-to-end speedup을 제한한다.",
   },
   {
     from: "bit-byte",
@@ -54997,42 +54997,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantization-rounding-clipping-error",
     relation: "produces",
     reason:
-      "Uniform grid 안의 rounding과 representable endpoint 밖의 clipping이 서로 다른 오차를 만듭니다.",
+      "uniform grid 안의 rounding과 representable endpoint 밖의 clipping은 서로 다른 오차를 만든다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "quantization-scale-granularity",
     relation: "extends",
     reason:
-      "하나의 scale·zero-point를 tensor·channel·group별 여러 quantizer로 확장합니다.",
+      "하나의 scale·zero-point를 tensor·channel·group별 여러 quantizer로 확장한다.",
   },
   {
     from: "quantization-rounding-clipping-error",
     to: "ptq-calibration-coverage",
     relation: "evaluates",
     reason:
-      "Calibration range가 validation traffic에서 만드는 saturation과 task regression을 측정합니다.",
+      "calibration range가 validation traffic에서 만드는 saturation과 task regression을 측정한다.",
   },
   {
     from: "train-validation-test",
     to: "ptq-calibration-coverage",
     relation: "constrains",
     reason:
-      "Calibration·mixed-precision 선택 data와 마지막 test를 분리해 evaluation contamination을 막는다.",
+      "calibration·mixed-precision 선택 data와 마지막 test를 분리해 평가 오염을 막는다.",
   },
   {
     from: "quantization-scale-granularity",
     to: "ptq-calibration-coverage",
     relation: "constrains",
     reason:
-      "Scale 공유 범위가 layer·slice별 rounding resolution과 saturation을 바꿉니다.",
+      "scale 공유 범위가 layer·slice별 rounding resolution과 saturation을 바꾼다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "qat-fake-quant-ste",
     relation: "extends",
     reason:
-      "같은 round·clip·dequantize operator를 training forward에 넣고 surrogate backward를 추가합니다.",
+      "같은 round·clip·dequantize operator를 training forward에 넣고 surrogate backward를 더한다.",
   },
   {
     from: "empirical-risk",
@@ -55046,35 +55046,35 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantized-layer-output-reconstruction",
     relation: "prerequisite",
     reason:
-      "Calibration activation X와 float/quantized weight matrix의 두 output을 계산해 비교한다.",
+      "calibration activation X와 float·quantized weight matrix로 두 output을 계산해 비교한다.",
   },
   {
     from: "ptq-calibration-coverage",
     to: "quantized-layer-output-reconstruction",
     relation: "constrains",
     reason:
-      "Representative activation rows가 어떤 weight-error direction을 크게 볼지 정합니다.",
+      "representative activation row가 어느 weight-error 방향을 크게 볼지 정한다.",
   },
   {
     from: "quantized-layer-output-reconstruction",
     to: "quantization-method-format-boundary",
     relation: "produces",
     reason:
-      "GPTQ·AWQ처럼 error를 줄이는 method를 numerical encoding과 file container에서 분리합니다.",
+      "GPTQ·AWQ처럼 error를 줄이는 method를 numerical encoding과 file container에서 떼어 놓는다.",
   },
   {
     from: "quantization-scale-granularity",
     to: "quantization-method-format-boundary",
     relation: "constrains",
     reason:
-      "Method가 만든 group layout과 scale metadata가 format·kernel에서 재현되어야 합니다.",
+      "method가 만든 group layout과 scale metadata가 format·kernel에서 재현되어야 한다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "quantized-resident-memory-ledger",
     relation: "produces",
     reason:
-      "실제 packed encoding과 runtime path가 weight·metadata·temporary buffer의 resident 크기를 정합니다.",
+      "실제 packed encoding과 runtime 경로가 weight·metadata·temporary buffer의 resident 크기를 정한다.",
   },
   {
     from: "bit-byte",
@@ -55088,14 +55088,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantized-kernel-amdahl-bound",
     relation: "constrains",
     reason:
-      "Target runtime에서 실제 low-bit kernel로 대체되는 operator 비율과 fallback을 확인합니다.",
+      "target runtime에서 실제 low-bit kernel로 바뀌는 operator 비율과 fallback을 확인한다.",
   },
   {
     from: "quantized-resident-memory-ledger",
     to: "quantized-kernel-amdahl-bound",
     relation: "contrasts",
     reason:
-      "Capacity 절감과 latency speedup은 서로 다른 분모와 병목을 가진 측정값임을 구분합니다.",
+      "Capacity 절감과 latency speedup은 분모도 병목도 다른 측정값이라는 점을 구분한다.",
   },
   {
     from: "bidirectional-encoder-visibility",
@@ -55109,91 +55109,91 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sentence-relation-objective-boundary",
     relation: "constrains",
     reason:
-      "Vector를 만드는 reducer만으로는 문장 관계의 similarity 순서가 학습됐다고 결론낼 수 없습니다.",
+      "Vector를 만드는 reducer가 있다는 것만으로 문장 관계의 similarity 순서가 학습됐다고 결론 낼 수는 없다.",
   },
   {
     from: "sentence-pooling-mask-contract",
     to: "sentence-embedding-artifact",
     relation: "produces",
     reason:
-      "Mask·pooling·normalization을 통과한 고정 길이 vector가 저장 가능한 sentence embedding artifact가 됩니다.",
+      "Mask·pooling·normalization을 거친 고정 길이 vector가 저장할 수 있는 sentence embedding artifact가 된다.",
   },
   {
     from: "contrastive-pair-semantics",
     to: "sentence-relation-objective-boundary",
     relation: "prerequisite",
     reason:
-      "Query–document·paraphrase·entailment pair가 embedding 공간이 보존할 관계를 정합니다.",
+      "Query–document·paraphrase·entailment pair가 embedding 공간이 보존할 관계를 정한다.",
   },
   {
     from: "cross-bi-encoder-boundary",
     to: "offline-document-embedding-reuse",
     relation: "produces",
     reason:
-      "두 text를 독립 encoding하는 bi-encoder 쪽에서만 document-side representation을 query 사이에 재사용할 수 있다.",
+      "두 text를 따로 encoding하는 bi-encoder 쪽에서만 document 쪽 representation을 query 사이에 다시 쓸 수 있다.",
   },
   {
     from: "sentence-relation-objective-boundary",
     to: "offline-document-embedding-reuse",
     relation: "prerequisite",
     reason:
-      "독립 vector가 relation-aware similarity를 보존해야 재사용 가능한 retrieval representation이 됩니다.",
+      "따로 만든 vector가 relation-aware similarity를 보존해야 다시 쓸 수 있는 retrieval representation이 된다.",
   },
   {
     from: "sentence-relation-objective-boundary",
     to: "sentence-embedding-artifact",
     relation: "constrains",
     reason:
-      "동일한 pooled vector라도 어떤 positive·negative relation으로 학습했는지가 artifact의 가까움 의미를 제한합니다.",
+      "같은 pooled vector라도 어떤 positive·negative relation으로 학습했느냐가 artifact에서 가까움이 뜻하는 바를 제한한다.",
   },
   {
     from: "sentence-embedding-artifact",
     to: "embedding-similarity-score-boundary",
     relation: "constrains",
     reason:
-      "Embedding artifact의 cosine은 학습한 relation을 반영하지만 사실성·안전성까지 증명하지 않습니다.",
+      "Embedding artifact의 cosine은 학습한 relation을 반영하지만 사실성·안전성까지 증명하지는 않는다.",
   },
   {
     from: "normalized-embedding-cosine",
     to: "embedding-similarity-score-boundary",
     relation: "prerequisite",
     reason:
-      "Unit vector 내적을 cosine으로 읽는 계산과 그 score가 주장할 수 있는 의미 범위를 분리합니다.",
+      "Unit vector의 내적을 cosine으로 읽는 계산과, 그 score가 주장할 수 있는 뜻의 범위를 따로 본다.",
   },
   {
     from: "sentence-embedding-artifact",
     to: "offline-document-embedding-reuse",
     relation: "prerequisite",
     reason:
-      "Query와 독립적으로 만든 document embedding artifact를 corpus generation에서 저장해야 online 재사용이 가능합니다.",
+      "Query와 무관하게 만든 document embedding artifact를 corpus generation에 저장해 둬야 online에서 다시 쓸 수 있다.",
   },
   {
     from: "normalized-embedding-cosine",
     to: "offline-document-embedding-reuse",
     relation: "prerequisite",
     reason:
-      "저장된 document vector와 새 query vector를 동일 normalization·similarity 규약으로 비교합니다.",
+      "저장해 둔 document vector와 새 query vector를 같은 normalization·similarity 규약으로 견준다.",
   },
   {
     from: "offline-document-embedding-reuse",
     to: "retrieval-candidate-recall-ceiling",
     relation: "produces",
     reason:
-      "Bi-encoder가 만든 top-k candidate set이 뒤 reranker가 볼 수 있는 문서 universe를 제한합니다.",
+      "Bi-encoder가 만든 top-k candidate set이 뒤의 reranker가 볼 수 있는 문서 범위를 제한한다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "retrieve-rerank-composition",
     relation: "constrains",
     reason:
-      "Retrieve-then-rerank pipeline은 첫 candidate coverage 안에서만 두 번째 단계의 ranking 개선을 얻습니다.",
+      "Retrieve-then-rerank pipeline은 첫 candidate coverage 안에서만 두 번째 단계의 ranking 개선을 얻는다.",
   },
   {
     from: "cross-bi-encoder-boundary",
     to: "retrieve-rerank-composition",
     relation: "produces",
     reason:
-      "독립 vector 검색의 recall과 pair interaction scoring의 precision을 서로 다른 단계로 배치한다.",
+      "독립 vector 검색의 recall과 pair interaction scoring의 precision을 서로 다른 단계에 둔다.",
   },
   {
     from: "embedding-role-instruction-contract",
@@ -55221,7 +55221,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-index-storage-budget",
     relation: "produces",
     reason:
-      "미리 계산한 corpus vector를 저장하면서 dimension·dtype·ANN overhead가 운영 storage가 됩니다.",
+      "미리 계산한 corpus vector를 저장하면 dimension·dtype·ANN overhead가 운영 storage가 된다.",
   },
   {
     from: "embedding-role-instruction-contract",
@@ -55249,28 +55249,28 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-label-snapshot",
     relation: "constrains",
     reason:
-      "Mined candidate를 negative로 확정하기 전에 corpus revision의 multi-positive와 unresolved label을 보존합니다.",
+      "캐낸 candidate를 negative로 확정하기 전에 corpus revision의 multi-positive와 미해결 label을 남겨 둔다.",
   },
   {
     from: "embedding-label-snapshot",
     to: "multipositive-retrieval-metrics",
     relation: "produces",
     reason:
-      "Query별 relevant IDs와 grades가 Recall·DCG·IDCG 계산의 분자·분모·gain을 제공합니다.",
+      "query별 relevant ID와 grade가 Recall·DCG·IDCG 계산의 분자·분모·gain을 댄다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "multipositive-retrieval-metrics",
     relation: "evaluates",
     reason:
-      "Candidate Recall@k가 reranker 앞 relevant coverage 상한을 직접 측정합니다.",
+      "Candidate Recall@k는 reranker 앞에서 relevant coverage의 상한을 직접 잰다.",
   },
   {
     from: "hard-negative-mining-snapshot",
     to: "multipositive-retrieval-metrics",
     relation: "constrains",
     reason:
-      "Mined candidate를 확정 negative로 쓰기 전에 누락된 여러 positive label과 corpus revision을 보존합니다.",
+      "캐낸 candidate를 확정 negative로 쓰기 전에, 빠진 positive label 여럿과 corpus revision을 보존한다.",
   },
   {
     from: "train-validation-test",
@@ -55284,21 +55284,21 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-quality-cost-frontier",
     relation: "produces",
     reason:
-      "Domain Recall·NDCG와 worst slice가 비용 축과 함께 비교할 품질 evidence를 제공합니다.",
+      "Domain Recall·NDCG와 worst slice가 비용 축과 함께 견줄 품질 evidence를 댄다.",
   },
   {
     from: "embedding-index-storage-budget",
     to: "embedding-quality-cost-frontier",
     relation: "constrains",
     reason:
-      "Dimension·precision·ANN overhead를 quality와 함께 선택할 resource 축으로 제공합니다.",
+      "Dimension·precision·ANN overhead를 quality와 함께 고를 resource 축으로 내놓는다.",
   },
   {
     from: "embedding-index-generation-receipt",
     to: "embedding-quality-cost-frontier",
     relation: "evaluates",
     reason:
-      "동일 generation에서 실측한 p95·memory·index size를 retrieval 품질과 함께 release frontier에 놓습니다.",
+      "같은 generation에서 실측한 p95·memory·index size를 retrieval 품질과 함께 release frontier에 놓는다.",
   },
   {
     from: "train-validation-test",
@@ -55311,14 +55311,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "image-identity-group-split",
     to: "image-pipeline-baseline-receipt",
     relation: "prerequisite",
-    reason: "고정된 split manifest가 모든 후보 비교의 data 기준입니다.",
+    reason: "고정된 split manifest가 모든 후보 비교의 data 기준이다.",
   },
   {
     from: "image-pipeline-baseline-receipt",
     to: "backbone-budget-comparison",
     relation: "constrains",
     reason:
-      "고정 split·input·quality·runtime receipt가 backbone 후보의 공정 비교 좌우 항을 정의합니다.",
+      "고정 split·input·quality·runtime receipt가 backbone 후보를 공정하게 비교할 때의 좌우 항을 정한다.",
   },
   {
     from: "convolution-spatial-geometry",
@@ -55339,42 +55339,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compound-model-scaling",
     relation: "constrains",
     reason:
-      "Resolution을 depth·width와 같은 resource budget 안에서 조절합니다.",
+      "Resolution을 depth·width와 같은 resource budget 안에서 조절한다.",
   },
   {
     from: "compound-model-scaling",
     to: "backbone-budget-comparison",
     relation: "produces",
     reason:
-      "Scaling family와 구조적 prior는 target에서 측정할 후보를 만듭니다.",
+      "Scaling family와 구조적 prior는 target에서 잴 후보를 만든다.",
   },
   {
     from: "pretrained-handoff-contract",
     to: "backbone-budget-comparison",
     relation: "constrains",
     reason:
-      "Weight뿐 아니라 input transform과 architecture revision을 동일하게 넘깁니다.",
+      "Weight만이 아니라 input transform과 architecture revision도 똑같이 넘긴다.",
   },
   {
     from: "image-pipeline-baseline-receipt",
     to: "resolution-stage-boundary",
     relation: "prerequisite",
     reason:
-      "이전 generation의 split·input·checkpoint·metric receipt가 새 resolution stage의 handoff 기준입니다.",
+      "이전 generation의 split·input·checkpoint·metric receipt가 새 resolution stage의 handoff 기준이다.",
   },
   {
     from: "augmentation-risk-objective",
     to: "resolution-stage-boundary",
     relation: "constrains",
     reason:
-      "Resolution과 crop 변화가 label-preserving train distribution을 바꿉니다.",
+      "Resolution과 crop 변화는 label-preserving train distribution을 바꾼다.",
   },
   {
     from: "resolution-stage-boundary",
     to: "confidence-gated-pseudo-label",
     relation: "prerequisite",
     reason:
-      "Weak·strong view와 teacher/student stage의 입력 조건을 고정합니다.",
+      "Weak·strong view와 teacher/student stage의 입력 조건을 고정한다.",
   },
   {
     from: "cross-entropy-nll",
@@ -55387,7 +55387,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-inference-decision-contract",
     relation: "constrains",
     reason:
-      "Pseudo-label stage가 만든 model generation과 class별 error profile을 calibration·threshold artifact에 결속합니다.",
+      "Pseudo-label stage가 만든 model generation과 class별 error profile을 calibration·threshold artifact에 결속한다.",
   },
   {
     from: "conditional-probability",
@@ -55400,14 +55400,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "temperature-scaling-calibration",
     to: "image-inference-decision-contract",
     relation: "produces",
-    reason: "Logit을 운영 threshold가 읽을 calibrated probability로 바꿉니다.",
+    reason: "Logit을 운영 threshold가 읽을 calibrated probability로 바꾼다.",
   },
   {
     from: "backbone-budget-comparison",
     to: "image-inference-decision-contract",
     relation: "constrains",
     reason:
-      "추가 TTA·ensemble 이득을 base model의 latency·memory budget과 비교합니다.",
+      "추가 TTA·ensemble 이득을 base model의 latency·memory budget과 비교한다.",
   },
   {
     from: "image-tensor-layout",
@@ -55426,14 +55426,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "patch-convolution-equivalence",
     relation: "produces",
     reason:
-      "Patch partition·projection을 stride-P convolution의 같은 dot product로 재배치합니다.",
+      "Patch partition·projection을 stride-P convolution의 같은 dot product로 다시 배치한다.",
   },
   {
     from: "vit-patch-sequence-contract",
     to: "absolute-position-grid-resize",
     relation: "prerequisite",
     reason:
-      "Patch positions와 special-token positions를 서로 다른 좌표로 분리합니다.",
+      "Patch positions와 special-token positions를 서로 다른 좌표로 나눈다.",
   },
   {
     from: "transformer-block",
@@ -55453,48 +55453,48 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "vit-patch-sequence-contract",
     to: "mae-visible-token-pretraining",
     relation: "extends",
-    reason: "전체 patch sequence 중 visible subset만 encoder에 전달합니다.",
+    reason: "전체 patch sequence 가운데 visible subset만 encoder에 넘긴다.",
   },
   {
     from: "distillation-token-interface",
     to: "vision-architecture-paired-selection",
     relation: "produces",
     reason:
-      "Teacher·recipe가 다른 supervised ViT 후보의 evidence scope를 만듭니다.",
+      "Teacher·recipe가 다른 supervised ViT 후보의 evidence scope를 만든다.",
   },
   {
     from: "shifted-window-hierarchy",
     to: "vision-architecture-paired-selection",
     relation: "produces",
     reason:
-      "High-resolution hierarchy 후보의 quality·runtime 특성을 측정합니다.",
+      "High-resolution hierarchy 후보의 quality·runtime 특성을 잰다.",
   },
   {
     from: "mae-visible-token-pretraining",
     to: "vision-architecture-paired-selection",
     relation: "produces",
     reason:
-      "Unlabeled pretraining 후보의 downstream gain과 compute를 비교합니다.",
+      "Unlabeled pretraining 후보의 downstream gain과 compute를 비교한다.",
   },
   {
     from: "pretrained-handoff-contract",
     to: "vision-checkpoint-parity-test",
     relation: "constrains",
     reason:
-      "Weight·architecture·preprocessing identity가 같은 구현을 비교합니다.",
+      "Weight·architecture·preprocessing identity가 같은 구현끼리 비교한다.",
   },
   {
     from: "absolute-position-grid-resize",
     to: "vision-checkpoint-parity-test",
     relation: "prerequisite",
     reason:
-      "Resolution이 다른 checkpoint의 position state를 명시적으로 변환합니다.",
+      "Resolution이 다른 checkpoint의 position state를 명시적으로 변환한다.",
   },
   {
     from: "image-identity-group-split",
     to: "multiview-episode-contract",
     relation: "extends",
-    reason: "한 identity의 여러 관측을 split 이전에 episode sample로 묶습니다.",
+    reason: "한 identity의 여러 관측은 split 전에 episode sample로 묶는다.",
   },
   {
     from: "multiview-episode-contract",
@@ -55529,7 +55529,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "view-encoder-sharing-contract",
     relation: "constrains",
     reason:
-      "Shared·independent encoder의 weight와 input transform 호환성을 기록합니다.",
+      "Shared·independent encoder의 weight와 input transform 호환성을 기록한다.",
   },
   {
     from: "explicit-view-availability-mask",
@@ -55582,7 +55582,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "forensic-source-independent-split",
     relation: "extends",
     reason:
-      "Image identity group에 source video·person·capture session과 파생 re-encoding lineage를 추가합니다.",
+      "Image identity group에 source video·person·capture session과 파생 re-encoding lineage를 더한다.",
   },
   {
     from: "forensic-source-independent-split",
@@ -55699,7 +55699,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "inflated-3d-pretraining-handoff",
     relation: "extends",
     reason:
-      "2D image weight를 temporal operator와 video pretraining으로 넘기는 변환을 기록합니다.",
+      "2D image weight를 temporal operator와 video pretraining으로 넘기는 변환을 기록한다.",
   },
   {
     from: "temporal-convolution-receptive-span",
@@ -55719,7 +55719,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "vit-patch-sequence-contract",
     to: "video-tubelet-token-contract",
     relation: "extends",
-    reason: "2D patch에 temporal tubelet dimension을 추가합니다.",
+    reason: "2D patch에 temporal tubelet dimension을 더한다.",
   },
   {
     from: "video-tubelet-token-contract",
@@ -55787,14 +55787,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "positive-transformation-invariance",
     relation: "constrains",
     reason:
-      "Transformation distribution과 target map이 어떤 변화를 positive로 허용할지 정합니다.",
+      "어떤 변화를 positive로 허용할지는 transformation distribution과 target map이 정한다.",
   },
   {
     from: "positive-transformation-invariance",
     to: "contrastive-pair-semantics",
     relation: "constrains",
     reason:
-      "같은 원본 view를 positive로 부를 수 있는 task 의미 조건을 제공합니다.",
+      "같은 원본의 view를 positive라고 부를 수 있는 task 쪽 조건을 댄다.",
   },
   {
     from: "euclidean-norm",
@@ -55813,14 +55813,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "normalized-embedding-cosine",
     relation: "produces",
     reason:
-      "Projection output을 unit vector로 바꾸어 contrastive comparison 공간을 만듭니다.",
+      "Projection output을 unit vector로 바꿔 contrastive 비교 공간을 만든다.",
   },
   {
     from: "contrastive-pair-semantics",
     to: "ntxent-inbatch-objective",
     relation: "constrains",
     reason:
-      "같은 source view와 다른 source view에 붙일 positive·negative 관계를 정합니다.",
+      "같은 source view와 다른 source view에 붙일 positive·negative 관계를 정한다.",
   },
   {
     from: "normalized-embedding-cosine",
@@ -55854,7 +55854,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "contrastive-pair-semantics",
     to: "triplet-relative-margin",
     relation: "constrains",
-    reason: "Anchor·positive·negative의 의미 관계를 triplet 입력으로 만듭니다.",
+    reason: "Anchor·positive·negative의 뜻 관계를 triplet 입력으로 만든다.",
   },
   {
     from: "triplet-relative-margin",
@@ -55868,7 +55868,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "supervised-multipositive-objective",
     relation: "extends",
     reason:
-      "Label을 anchor별 여러 positive relation으로 확장하되 unknown·hierarchy 경계를 유지합니다.",
+      "Label을 anchor마다의 positive relation 여러 개로 넓히되 unknown과 hierarchy의 경계는 지킨다.",
   },
   {
     from: "hard-negative-mining-snapshot",
@@ -55895,28 +55895,28 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "domain-adaptation-state-diagnosis",
     relation: "prerequisite",
     reason:
-      "Source와 target에서 input·label·label mechanism 중 무엇이 달라졌는지 진단의 확률적 기준을 제공합니다.",
+      "Source와 target에서 input·label·label mechanism 가운데 무엇이 달라졌는지 진단에 확률적 기준을 댄다.",
   },
   {
     from: "domain-adaptation-state-diagnosis",
     to: "minimum-domain-intervention-funnel",
     relation: "produces",
     reason:
-      "Language·fact·behavior·system 결함별로 비교할 no-op·RAG·DAPT/TAPT·SFT·PEFT 후보를 만듭니다.",
+      "Language·fact·behavior·system 결함마다 견줄 no-op·RAG·DAPT/TAPT·SFT·PEFT 후보를 만든다.",
   },
   {
     from: "adaptation-scope-comparison",
     to: "minimum-domain-intervention-funnel",
     relation: "extends",
     reason:
-      "같은 split·seed·budget의 paired comparison을 adaptation family 전체로 확장합니다.",
+      "같은 split·seed·budget의 paired comparison을 adaptation family 전체로 넓힌다.",
   },
   {
     from: "continued-domain-task-pretraining",
     to: "domain-corpus-mixture-objective",
     relation: "extends",
     reason:
-      "Continued pretraining input을 domain과 general replay distribution의 mixture로 구체화합니다.",
+      "Continued pretraining input을 domain distribution과 general replay distribution의 mixture로 구체화한다.",
   },
   {
     from: "cross-entropy-nll",
@@ -55949,7 +55949,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adaptation-gain-forgetting-frontier",
     relation: "extends",
     reason:
-      "Target improvement뿐 아니라 source/general regression을 checkpoint 선택 축으로 추가합니다.",
+      "Target improvement와 함께 source/general regression을 checkpoint 선택 축에 더한다.",
   },
   {
     from: "sft",
@@ -55990,42 +55990,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "domain-data-rights-provenance",
     relation: "extends",
     reason:
-      "Code·data·checkpoint lineage에 license·consent·retention·deletion 권리 정보를 추가합니다.",
+      "Code·data·checkpoint lineage에 license·consent·retention·deletion 권리 정보를 더한다.",
   },
   {
     from: "domain-adaptation-state-diagnosis",
     to: "retrieval-weight-behavior-boundary",
     relation: "produces",
     reason:
-      "Fresh fact와 반복 language·behavior pattern을 분리해 정보의 저장 위치 후보를 정합니다.",
+      "새 사실과 되풀이되는 language·behavior pattern을 갈라 정보를 어디에 저장할지 후보를 정한다.",
   },
   {
     from: "rag-stage-success-trace",
     to: "retrieval-weight-behavior-boundary",
     relation: "prerequisite",
     reason:
-      "Retrieval만 추가한 baseline이 실패를 회복하는지 stage evidence로 확인합니다.",
+      "retrieval만 더한 baseline이 실패를 회복하는지 stage evidence로 확인한다.",
   },
   {
     from: "retrieval-weight-behavior-boundary",
     to: "minimum-domain-intervention-funnel",
     relation: "constrains",
     reason:
-      "최신성·citation·삭제 요구는 외부 retrieval을 우선하고 반복 pattern은 weight adaptation 후보로 제한합니다.",
+      "최신성·citation·삭제 요구에는 외부 retrieval을 먼저 쓰고, 되풀이되는 pattern만 weight adaptation 후보로 둔다.",
   },
   {
     from: "minimum-domain-intervention-funnel",
     to: "domain-evidence-missing-state",
     relation: "produces",
     reason:
-      "현재 근거 hard requirement를 통과하는 후보가 없으면 추측 답변 대신 관측 가능한 실패 상태로 보냅니다.",
+      "현재 근거라는 hard requirement를 통과하는 후보가 없으면 짐작한 답 대신 눈에 보이는 실패 상태로 보낸다.",
   },
   {
     from: "run-artifact-provenance",
     to: "domain-corpus-preparation-manifest",
     relation: "extends",
     reason:
-      "일반 run lineage에 corpus source·rights·dedup·overlap·token budget을 추가합니다.",
+      "일반 run lineage에 corpus source·rights·dedup·overlap·token budget을 더한다.",
   },
   {
     from: "domain-corpus-preparation-manifest",
@@ -56046,7 +56046,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "domain-update-scope-receipt",
     relation: "extends",
     reason:
-      "일반 adaptation scope 비교를 optimizer state·merge·runtime artifact까지 구체화합니다.",
+      "일반적인 adaptation scope 비교를 optimizer state·merge·runtime artifact까지 구체화한다.",
   },
   {
     from: "domain-update-scope-receipt",
@@ -57846,7 +57846,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ranking-decision-calibration",
     relation: "constrains",
     reason:
-      "같은 score distribution에서도 base rate가 precision·probability interpretation·alert volume을 바꿉니다.",
+      "score distribution이 같아도 base rate에 따라 precision·probability interpretation·alert volume이 달라진다.",
   },
   {
     from: "train-validation-test",
@@ -57895,14 +57895,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "confusion-matrix-metrics",
     relation: "evaluates",
     reason:
-      "선택한 threshold에서 hard prediction을 만든 뒤 TP·FP·FN·TN을 계산합니다.",
+      "고른 threshold에서 hard prediction을 만든 뒤 TP·FP·FN·TN을 계산한다.",
   },
   {
     from: "class-prevalence",
     to: "precision-recall-prevalence",
     relation: "prerequisite",
     reason:
-      "Bayes base rate가 false-positive count와 positive predictive value의 분모를 바꿉니다.",
+      "Bayes base rate가 false-positive count와 positive predictive value의 분모를 바꾼다.",
   },
   {
     from: "confusion-matrix-metrics",
@@ -57916,21 +57916,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "probability-calibration",
     relation: "evaluates",
     reason:
-      "Ranking order와 별도로 score p 집단의 empirical positive frequency를 비교합니다.",
+      "ranking order와는 따로 score p 집단의 empirical positive frequency를 비교한다.",
   },
   {
     from: "class-prevalence",
     to: "training-fold-resampling",
     relation: "constrains",
     reason:
-      "Resampling은 deployment base rate를 바꾸는 일이 아니라 training fold 안에서 minority signal을 보강하는 작업입니다.",
+      "resampling은 deployment base rate를 바꾸는 일이 아니라, training fold 안에서 minority signal을 보강하는 작업이다.",
   },
   {
     from: "class-prevalence",
     to: "class-weighted-risk",
     relation: "constrains",
     reason:
-      "Class prevalence와 error cost를 함께 봐야 positive·negative example에 줄 weight를 정할 수 있습니다.",
+      "positive·negative example에 줄 weight는 class prevalence와 error cost를 함께 봐야 정할 수 있다.",
   },
   {
     from: "training-fold-resampling",
@@ -57972,14 +57972,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-availability-contract",
     relation: "constrains",
     reason:
-      "Event·available time이 cutoff 이하인 record만 feature 함수의 입력으로 허용합니다.",
+      "Event time과 available time이 cutoff 이하인 record만 feature 함수의 입력으로 허용한다.",
   },
   {
     from: "feature-availability-contract",
     to: "target-leakage",
     relation: "contrasts",
     reason:
-      "계약을 위반해 prediction 시점에 사용할 수 없는 정보를 넣으면 leakage가 됩니다.",
+      "계약을 어기고 prediction 시점에 쓸 수 없는 정보를 넣으면 leakage가 된다.",
   },
   {
     from: "expectation",
@@ -58000,7 +58000,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fold-local-statistic",
     relation: "constrains",
     reason:
-      "Preprocessing state를 training fold에서 fit하고 validation에는 고정 적용한다.",
+      "Preprocessing state는 training fold에서 fit하고 validation에는 고정해서 적용한다.",
   },
   {
     from: "conditional-probability",
@@ -58014,42 +58014,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-fitted-target-encoding",
     relation: "extends",
     reason:
-      "Label을 쓰는 category 통계에서 각 row의 fold까지 제외하는 cross-fitting을 추가합니다.",
+      "Label을 쓰는 category 통계에서 각 row의 fold까지 빼는 cross-fitting을 더한다.",
   },
   {
     from: "cross-fitted-target-encoding",
     to: "target-leakage",
     relation: "constrains",
     reason:
-      "Training row의 자기 label과 evaluation target이 encoding으로 되돌아오는 직접 경로를 막습니다.",
+      "Training row의 자기 label과 evaluation target이 encoding으로 되돌아오는 직접 경로를 막는다.",
   },
   {
     from: "feature-availability-contract",
     to: "interaction-feature-map",
     relation: "constrains",
     reason:
-      "곱·비율·차이에 쓰는 모든 원본 값이 같은 cutoff와 단위 계약을 만족해야 합니다.",
+      "곱·비율·차이에 쓰는 원본 값은 모두 같은 cutoff와 단위 계약을 만족해야 한다.",
   },
   {
     from: "prediction-cutoff-time",
     to: "point-in-time-aggregation",
     relation: "prerequisite",
     reason:
-      "각 row별 window의 오른쪽 경계와 당시 사용 가능한 event 범위를 정합니다.",
+      "row별 window의 오른쪽 경계와, 당시 쓸 수 있던 event의 범위를 정한다.",
   },
   {
     from: "feature-availability-contract",
     to: "point-in-time-aggregation",
     relation: "extends",
     reason:
-      "Event history를 count·mean·variance·recency로 압축하면서 source·단위·freshness 계약을 유지합니다.",
+      "source·단위·freshness 계약을 지키면서 event history를 count·mean·variance·recency로 압축한다.",
   },
   {
     from: "target-leakage",
     to: "point-in-time-aggregation",
     relation: "constrains",
     reason:
-      "미래 event와 target 이후 처리 record가 rolling·expanding statistic에 들어오지 않게 합니다.",
+      "미래 event와 target 뒤에 처리한 record가 rolling·expanding statistic에 들어오지 않게 한다.",
   },
   {
     from: "train-validation-test",
@@ -58063,28 +58063,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-selection-ablation",
     relation: "evaluates",
     reason:
-      "예측 불가·비싼·불안정한 feature를 품질뿐 아니라 운영 계약과 함께 제거합니다.",
+      "예측에 쓸 수 없거나 비싸거나 불안정한 feature를 품질뿐 아니라 운영 계약까지 보고 뺀다.",
   },
   {
     from: "feature-availability-contract",
     to: "training-serving-skew",
     relation: "contrasts",
     reason:
-      "같은 계약을 offline과 online이 다르게 구현하면 같은 row에서도 feature가 달라집니다.",
+      "같은 계약을 offline과 online이 다르게 구현하면 같은 row에서도 feature가 달라진다.",
   },
   {
     from: "feature-selection-ablation",
     to: "training-serving-skew",
     relation: "evaluates",
     reason:
-      "선택된 feature set을 배포하기 전 batch–online golden fixture와 drift 지표로 parity를 확인합니다.",
+      "고른 feature set은 배포 전에 batch–online golden fixture와 drift 지표로 parity를 확인한다.",
   },
   {
     from: "feature-target",
     to: "decision-tree-piecewise-constant",
     relation: "prerequisite",
     reason:
-      "Feature split로 input을 leaf region에 배치하고 leaf value를 target prediction과 비교한다.",
+      "Feature split로 input을 leaf region에 배치하고, leaf value를 target prediction과 비교한다.",
   },
   {
     from: "loss-objective",
@@ -58098,98 +58098,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "functional-gradient-boosting",
     relation: "prerequisite",
     reason:
-      "파라미터 좌표 대신 예측 함수값별 국소 손실 방향을 쓴다.",
+      "파라미터 좌표 대신 예측 함수값마다의 국소 손실 방향을 쓴다.",
   },
   {
     from: "decision-tree-piecewise-constant",
     to: "functional-gradient-boosting",
     relation: "optimizes",
     reason:
-      "Weak tree가 negative-gradient target을 leaf별 상수 함수로 근사합니다.",
+      "Weak tree가 negative-gradient target을 leaf별 상수 함수로 근사한다.",
   },
   {
     from: "functional-gradient-boosting",
     to: "boosting-shrinkage-early-stopping",
     relation: "constrains",
     reason:
-      "각 tree의 additive step과 ensemble round 수를 validation으로 함께 제한합니다.",
+      "Tree마다의 additive step과 ensemble round 수를 validation으로 함께 제한한다.",
   },
   {
     from: "train-validation-test",
     to: "boosting-shrinkage-early-stopping",
     relation: "constrains",
     reason:
-      "Training loss가 아니라 독립 validation curve로 best iteration을 선택한다.",
+      "Best iteration은 training loss가 아니라 독립 validation curve로 고른다.",
   },
   {
     from: "functional-gradient-boosting",
     to: "xgboost-second-order-gain",
     relation: "extends",
     reason:
-      "First derivative target에 second derivative와 explicit leaf penalty를 더해 split objective를 근사합니다.",
+      "First derivative target에 second derivative와 explicit leaf penalty를 더해 split objective를 근사한다.",
   },
   {
     from: "xgboost-second-order-gain",
     to: "histogram-split-approximation",
     relation: "optimizes",
     reason:
-      "Candidate threshold별 G·H 합을 raw value 대신 feature bin에 누적합니다.",
+      "Candidate threshold별 G·H 합을 raw value 대신 feature bin에 누적한다.",
   },
   {
     from: "functional-gradient-boosting",
     to: "lightgbm-goss",
     relation: "optimizes",
     reason:
-      "Gradient magnitude를 이용해 split statistic을 추정할 row 수를 줄입니다.",
+      "Gradient magnitude를 써서 split statistic을 추정할 row 수를 줄인다.",
   },
   {
     from: "lightgbm-goss",
     to: "lightgbm-exclusive-feature-bundling",
     relation: "contrasts",
     reason:
-      "GOSS는 split statistic에 참여할 row 축을 줄이고 EFB는 함께 scan할 sparse column 축을 줄이므로, 두 근사를 같은 sampling 기법으로 섞지 않습니다.",
+      "GOSS는 split statistic에 들어갈 row 축을 줄이고 EFB는 함께 scan할 sparse column 축을 줄이므로, 두 근사를 같은 sampling 기법으로 섞지 않는다.",
   },
   {
     from: "histogram-split-approximation",
     to: "lightgbm-exclusive-feature-bundling",
     relation: "extends",
     reason:
-      "Sparse nonzero 충돌이 적은 feature들을 bundle해 histogram을 만들 effective column 수를 줄입니다.",
+      "Sparse nonzero 충돌이 적은 feature들을 bundle해 histogram을 만들 effective column 수를 줄인다.",
   },
   {
     from: "xgboost-second-order-gain",
     to: "leaf-wise-tree-growth",
     relation: "optimizes",
     reason:
-      "현재 estimated gain이 가장 큰 leaf에 다음 split budget을 우선 배분합니다.",
+      "현재 estimated gain이 가장 큰 leaf에 다음 split budget을 먼저 배분한다.",
   },
   {
     from: "lightgbm-exclusive-feature-bundling",
     to: "leaf-wise-tree-growth",
     relation: "prerequisite",
     reason:
-      "Bundle histogram에서 계산한 candidate gain 장부가 다음에 확장할 leaf를 고르는 입력이 됩니다.",
+      "Bundle histogram에서 계산한 candidate gain 장부가 다음에 확장할 leaf를 고르는 입력이 된다.",
   },
   {
     from: "functional-gradient-boosting",
     to: "catboost-ordered-boosting",
     relation: "extends",
     reason:
-      "현재 row를 fit하지 않은 prefix prediction에서 gradient target을 계산합니다.",
+      "현재 row를 fit하지 않은 prefix prediction에서 gradient target을 계산한다.",
   },
   {
     from: "cross-fitted-target-encoding",
     to: "catboost-ordered-boosting",
     relation: "contrasts",
     reason:
-      "둘 다 자기 target 경로를 줄이지만 category statistic과 gradient prediction이라는 서로 다른 계산을 제어합니다.",
+      "둘 다 자기 target 경로를 줄이지만, 하나는 category statistic을, 다른 하나는 gradient prediction을 다스리는 서로 다른 계산이다.",
   },
   {
     from: "decision-tree-piecewise-constant",
     to: "oblivious-symmetric-tree",
     relation: "extends",
     reason:
-      "각 depth의 모든 node가 같은 split을 쓰도록 leaf region partition을 규칙적으로 제한합니다.",
+      "각 depth의 모든 node가 같은 split을 쓰도록 leaf region partition을 규칙적으로 제한한다.",
   },
   {
     from: "catboost-ordered-boosting",
@@ -58203,35 +58203,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gbm-comparison-contract",
     relation: "evaluates",
     reason:
-      "Library마다 learning rate·round·capacity를 공통 search budget과 validation rule로 맞춥니다.",
+      "Library마다 learning rate·round·capacity를 공통 search budget과 validation rule에 맞춘다.",
   },
   {
     from: "feature-availability-contract",
     to: "gbm-comparison-contract",
     relation: "constrains",
     reason:
-      "세 library가 같은 leakage-free feature artifact와 category·missing mapping을 받도록 합니다.",
+      "세 library가 같은 leakage-free feature artifact와 category·missing mapping을 받게 한다.",
   },
   {
     from: "feature-availability-contract",
     to: "tabular-row-schema-contract",
     relation: "constrains",
     reason:
-      "Row에 포함할 수 있는 column을 entity와 prediction cutoff 당시의 available information으로 제한합니다.",
+      "Row에 넣을 수 있는 column은 entity와 prediction cutoff 당시의 available information으로 제한한다.",
   },
   {
     from: "fold-local-statistic",
     to: "tabular-row-schema-contract",
     relation: "constrains",
     reason:
-      "Numerical scale·missing fill·category vocabulary를 training fold에서만 fit합니다.",
+      "Numerical scale·missing fill·category vocabulary는 training fold에서만 fit한다.",
   },
   {
     from: "tabular-row-schema-contract",
     to: "tabular-feature-tokenizer",
     relation: "prerequisite",
     reason:
-      "고정된 numerical·categorical column identity와 값 domain을 feature별 token transform에 제공합니다.",
+      "고정된 numerical·categorical column identity와 값 domain을 feature별 token transform에 넘긴다.",
   },
   {
     from: "representation-learning",
@@ -58245,20 +58245,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tabnet-sequential-feature-mask",
     relation: "prerequisite",
     reason:
-      "Row별 mask coordinate가 항상 같은 input column을 가리키도록 schema를 고정합니다.",
+      "Row별 mask coordinate가 늘 같은 input column을 가리키도록 schema를 고정한다.",
   },
   {
     from: "tabnet-sequential-feature-mask",
     to: "tabnet-feature-reuse-prior",
     relation: "produces",
-    reason: "현재 step mask를 다음 step의 feature 사용 prior에 누적합니다.",
+    reason: "이번 step의 mask를 다음 step의 feature 사용 prior에 누적한다.",
   },
   {
     from: "tabnet-sequential-feature-mask",
     to: "tabnet-masked-feature-pretraining",
     relation: "extends",
     reason:
-      "가려지지 않은 columns의 prior와 sequential encoder를 사용해 masked columns를 복원합니다.",
+      "가려지지 않은 columns의 prior와 sequential encoder로 masked columns를 복원한다.",
   },
   {
     from: "token-embedding",
@@ -58272,7 +58272,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ft-transformer-column-interaction",
     relation: "produces",
     reason:
-      "같은 width로 맞춘 feature tokens와 CLS token을 row-level self-attention 입력으로 만듭니다.",
+      "같은 width로 맞춘 feature token과 CLS token을 row-level self-attention의 입력으로 만든다.",
   },
   {
     from: "self-attention",
@@ -58293,21 +58293,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "out-of-fold-error-correlation",
     relation: "evaluates",
     reason:
-      "같은 held-out rows에서 tree와 neural model의 오류가 실제로 보완되는지 확인합니다.",
+      "같은 held-out rows에서 tree와 neural model의 오류가 실제로 서로 보완되는지 확인한다.",
   },
   {
     from: "tabular-neural-representation-opportunity",
     to: "gbm-comparison-contract",
     relation: "evaluates",
     reason:
-      "추가 representation의 가치를 동일 split·search·system budget의 강한 GBDT와 비교해 판정합니다.",
+      "추가 representation의 가치는 동일 split·search·system budget의 강한 GBDT와 비교해 판정한다.",
   },
   {
     from: "feature-availability-contract",
     to: "forecast-row-contract",
     relation: "constrains",
     reason:
-      "Forecast origin 당시 available한 entity history만 time-feature map의 입력으로 허용합니다.",
+      "Forecast origin 당시 available했던 entity history만 time-feature map의 입력으로 허용한다.",
   },
   {
     from: "forecast-row-contract",
@@ -58341,7 +58341,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rolling-window-boundary",
     relation: "extends",
     reason:
-      "Window의 clock·양끝 포함·count·minimum-period rule까지 명시해 forecasting row용 statistic을 만듭니다.",
+      "Window의 clock·양끝 포함 여부·count·minimum-period rule까지 명시해 forecasting row용 statistic을 만든다.",
   },
   {
     from: "rolling-window-boundary",
@@ -58383,14 +58383,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rolling-origin-evaluation",
     relation: "evaluates",
     reason:
-      "과거 cutoff replay와 online/batch parity로 backtest feature가 serving에서 재현되는지 확인합니다.",
+      "과거 cutoff replay와 online/batch parity로 backtest feature가 serving에서 재현되는지 확인한다.",
   },
   {
     from: "feature-availability-contract",
     to: "event-sequence-sample-contract",
     relation: "constrains",
     reason:
-      "Cutoff 당시 도착한 event만 ordered history에 포함하도록 information boundary를 고정합니다.",
+      "Cutoff 당시 도착한 event만 ordered history에 넣도록 information boundary를 고정한다.",
   },
   {
     from: "forecast-row-contract",
@@ -58493,7 +58493,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reproducible-training-run-contract",
     relation: "extends",
     reason:
-      "한 번의 forward·backward·update를 data·state·evidence lineage를 가진 전체 run으로 확장한다.",
+      "Forward·backward·update 한 번을 data·state·evidence lineage를 갖춘 전체 run으로 넓힌다.",
   },
   {
     from: "train-validation-test",
@@ -58507,28 +58507,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dataset-sampler-collate-contract",
     relation: "prerequisite",
     reason:
-      "여러 sample의 axis·dtype·padding mask를 model input tensor로 구성한다.",
+      "여러 sample의 axis·dtype·padding mask로 model input tensor를 구성한다.",
   },
   {
     from: "dataset-sampler-collate-contract",
     to: "input-pipeline-wait-fraction",
     relation: "evaluates",
     reason:
-      "Dataset·worker·collate·copy 경로가 accelerator를 얼마나 기다리게 하는지 측정합니다.",
+      "Dataset·worker·collate·copy 경로 때문에 accelerator가 얼마나 기다리는지 측정한다.",
   },
   {
     from: "training-step",
     to: "training-phase-state-contract",
     relation: "constrains",
     reason:
-      "Train에서만 gradient와 optimizer update를 허용하고 validation은 read-only로 분리한다.",
+      "Gradient와 optimizer update는 train에서만 허용하고 validation은 read-only로 분리한다.",
   },
   {
     from: "tensor-batch",
     to: "effective-batch-update-clock",
     relation: "extends",
     reason:
-      "Micro-batch를 accumulation과 world size까지 포함한 optimizer update 단위로 확장한다.",
+      "Micro-batch를 accumulation과 world size까지 포함한 optimizer update 단위로 넓힌다.",
   },
   {
     from: "learning-rate",
@@ -58542,182 +58542,182 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "automatic-mixed-precision-contract",
     relation: "extends",
     reason:
-      "Train forward의 autocast와 backward·unscale·clip·update 순서를 추가합니다.",
+      "Train forward의 autocast에 backward·unscale·clip·update 순서를 더한다.",
   },
   {
     from: "effective-batch-update-clock",
     to: "resume-state-closure",
     relation: "constrains",
     reason:
-      "Checkpoint가 optimizer update와 미완성 accumulation의 정확한 위치를 보존하도록 합니다.",
+      "Checkpoint가 optimizer update와 끝나지 않은 accumulation의 정확한 위치를 보존하게 한다.",
   },
   {
     from: "automatic-mixed-precision-contract",
     to: "resume-state-closure",
     relation: "constrains",
     reason:
-      "다음 update의 overflow 판단이 달라지지 않도록 GradScaler state를 저장합니다.",
+      "다음 update의 overflow 판단이 달라지지 않도록 GradScaler state를 저장한다.",
   },
   {
     from: "resume-state-closure",
     to: "resume-equivalence-test",
     relation: "evaluates",
     reason:
-      "복구에 필요하다고 선언한 모든 state가 실제로 연속 trajectory를 재현하는지 새 process에서 검사합니다.",
+      "복구에 필요하다고 선언한 모든 state가 실제로 연속 trajectory를 재현하는지 새 process에서 검사한다.",
   },
   {
     from: "dataset-sampler-collate-contract",
     to: "global-metric-sufficient-statistics",
     relation: "produces",
     reason:
-      "Batch와 PAD마다 다른 valid observation 수를 metric denominator로 제공합니다.",
+      "Batch와 PAD마다 다른 valid observation 수를 metric의 denominator로 내준다.",
   },
   {
     from: "reproducible-training-run-contract",
     to: "run-artifact-provenance",
     relation: "produces",
     reason:
-      "Run ID에서 입력 조건·execution state·checkpoint·evaluation report를 추적 가능하게 남깁니다.",
+      "Run ID에서 입력 조건·execution state·checkpoint·evaluation report를 추적할 수 있게 남긴다.",
   },
   {
     from: "global-metric-sufficient-statistics",
     to: "run-artifact-provenance",
     relation: "produces",
     reason:
-      "Checkpoint 선택에 사용된 global metric의 numerator·denominator와 reduction 근거를 report에 연결합니다.",
+      "Checkpoint를 고를 때 쓴 global metric의 numerator·denominator와 reduction 근거를 report에 잇는다.",
   },
   {
     from: "representation-learning",
     to: "pretrained-handoff-contract",
     relation: "produces",
     reason:
-      "Source objective가 학습한 intermediate representation과 parameter를 target task의 초기 state로 제공한다.",
+      "Source objective가 학습한 intermediate representation과 parameter를 target task의 초기 state로 내준다.",
   },
   {
     from: "pretrained-handoff-contract",
     to: "trainable-scope-mask",
     relation: "constrains",
     reason:
-      "가져온 backbone 중 target loss가 바꿀 layer와 고정할 layer를 나눕니다.",
+      "가져온 backbone 가운데 target loss가 바꿀 layer와 고정할 layer를 나눈다.",
   },
   {
     from: "training-phase-state-contract",
     to: "frozen-module-buffer-state",
     relation: "constrains",
     reason:
-      "Train/eval mode가 frozen backbone의 BatchNorm running buffer를 갱신할지 결정합니다.",
+      "Train/eval mode가 frozen backbone의 BatchNorm running buffer를 갱신할지 정한다.",
   },
   {
     from: "trainable-scope-mask",
     to: "frozen-module-buffer-state",
     relation: "contrasts",
     reason:
-      "Parameter update mask와 non-parameter module buffer 변화를 별개로 검사합니다.",
+      "Parameter update mask와 non-parameter module buffer의 변화를 따로 검사한다.",
   },
   {
     from: "learning-rate",
     to: "layerwise-relative-update-ratio",
     relation: "produces",
     reason:
-      "Layer별 learning rate와 optimizer direction이 parameter scale 대비 실제 이동량을 만든다.",
+      "Layer별 learning rate와 optimizer direction이 parameter scale에 견준 실제 이동량을 만든다.",
   },
   {
     from: "trainable-scope-mask",
     to: "layerwise-relative-update-ratio",
     relation: "constrains",
     reason:
-      "Update를 허용한 layer group에서만 relative displacement를 측정합니다.",
+      "Update를 허용한 layer group에서만 relative displacement를 잰다.",
   },
   {
     from: "trainable-scope-mask",
     to: "adaptation-scope-comparison",
     relation: "produces",
     reason:
-      "Fixed·partial·full 후보의 서로 다른 trainable parameter 범위를 정의합니다.",
+      "Fixed·partial·full 후보의 서로 다른 trainable parameter 범위를 정의한다.",
   },
   {
     from: "variance",
     to: "adaptation-scope-comparison",
     relation: "prerequisite",
     reason:
-      "Seed별 paired gain의 dispersion과 standard error로 작은 score 차이의 불확실성을 해석한다.",
+      "Seed별 paired gain의 흩어짐과 standard error로 작은 score 차이의 불확실성을 해석한다.",
   },
   {
     from: "conditional-probability",
     to: "covariate-label-concept-shift",
     relation: "prerequisite",
     reason:
-      "Input marginal·label prior·conditional label mechanism 중 달라진 관계를 구분한다.",
+      "Input marginal·label prior·conditional label mechanism 가운데 달라진 관계를 구분한다.",
   },
   {
     from: "covariate-label-concept-shift",
     to: "continued-domain-task-pretraining",
     relation: "constrains",
     reason:
-      "Unlabeled target representation 적응이 해결할 수 있는 input/domain mismatch인지 먼저 진단합니다.",
+      "Unlabeled target의 representation 적응으로 풀 수 있는 input/domain mismatch인지 먼저 진단한다.",
   },
   {
     from: "covariate-label-concept-shift",
     to: "domain-adversarial-alignment",
     relation: "constrains",
     reason:
-      "Domain-invariant feature가 label mechanism을 보존한다는 가정이 타당한지 제한합니다.",
+      "Domain-invariant feature가 label mechanism을 보존한다는 가정이 타당한지 제한한다.",
   },
   {
     from: "continued-domain-task-pretraining",
     to: "negative-transfer-diagnostic",
     relation: "evaluates",
     reason:
-      "Continued pretraining 전후 target gain과 source capability regression을 비교합니다.",
+      "Continued pretraining 전후의 target gain과 source capability regression을 비교한다.",
   },
   {
     from: "domain-adversarial-alignment",
     to: "negative-transfer-diagnostic",
     relation: "evaluates",
     reason:
-      "Domain alignment가 class-relevant signal까지 제거했는지 target slice에서 확인합니다.",
+      "Domain alignment가 class에 필요한 signal까지 지웠는지 target slice에서 확인한다.",
   },
   {
     from: "adaptation-scope-comparison",
     to: "negative-transfer-diagnostic",
     relation: "evaluates",
     reason:
-      "복잡한 adaptation을 fixed·partial·full baseline과 동일 target holdout에서 비교합니다.",
+      "복잡한 adaptation을 fixed·partial·full baseline과 같은 target holdout에서 비교한다.",
   },
   {
     from: "learning-rate",
     to: "learning-rate-schedule-contract",
     relation: "extends",
     reason:
-      "고정 step size를 optimizer update index에 따라 달라지는 함수와 복원 가능한 state로 확장한다.",
+      "고정 step size를 optimizer update index에 따라 달라지는 함수와 복원할 수 있는 state로 넓힌다.",
   },
   {
     from: "effective-batch-update-clock",
     to: "learning-rate-schedule-contract",
     relation: "constrains",
     reason:
-      "Micro-batch가 아니라 실제 optimizer update를 scheduler의 시간축으로 고정합니다.",
+      "Micro-batch가 아니라 실제 optimizer update를 scheduler의 시간축으로 고정한다.",
   },
   {
     from: "learning-rate-schedule-contract",
     to: "open-loop-lr-decay",
     relation: "produces",
     reason:
-      "Total budget과 update clock 위에 milestone 또는 반복 decay factor를 배치합니다.",
+      "Total budget과 update clock 위에 milestone이나 반복 decay factor를 놓는다.",
   },
   {
     from: "learning-rate-schedule-contract",
     to: "metric-triggered-lr-decay",
     relation: "produces",
     reason:
-      "Schedule state와 call event 계약 위에 validation metric·patience transition을 배치합니다.",
+      "Schedule state와 call event 계약 위에 validation metric·patience transition을 놓는다.",
   },
   {
     from: "open-loop-lr-decay",
     to: "metric-triggered-lr-decay",
     relation: "contrasts",
     reason:
-      "미리 정한 update clock만 읽는 policy와 validation event·patience state를 읽는 policy를 구분합니다.",
+      "미리 정한 update clock만 읽는 policy와 validation event·patience state를 읽는 policy를 구분한다.",
   },
   {
     from: "train-validation-test",
@@ -58731,42 +58731,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cosine-annealing-progress",
     relation: "produces",
     reason:
-      "Update budget을 0부터 1까지의 진행률로 바꿔 cosine 보간을 적용합니다.",
+      "Update budget을 0부터 1까지의 진행률로 바꿔 cosine 보간을 적용한다.",
   },
   {
     from: "cosine-annealing-progress",
     to: "warm-restart-state-boundary",
     relation: "extends",
     reason:
-      "한 번의 cosine decay를 여러 cycle로 이어가며 LR와 학습 state의 restart 범위를 분리합니다.",
+      "한 번의 cosine decay를 여러 cycle로 이어 가며 LR와 학습 state의 restart 범위를 분리한다.",
   },
   {
     from: "learning-rate-schedule-contract",
     to: "one-cycle-policy",
     relation: "produces",
     reason:
-      "Total update 안에 LR 상승·하강과 선택적 inverse momentum phase를 배치합니다.",
+      "Total update 안에 LR 상승·하강과 선택적 inverse momentum phase를 배치한다.",
   },
   {
     from: "learning-rate-range-test",
     to: "one-cycle-policy",
     relation: "constrains",
     reason:
-      "짧은 loss trace에서 instability 경계를 찾아 maximum LR 후보를 제한합니다.",
+      "짧은 loss trace에서 instability 경계를 찾아 maximum LR 후보를 제한한다.",
   },
   {
     from: "learning-rate-schedule-contract",
     to: "warmup-main-schedule-composition",
     relation: "extends",
     reason:
-      "Global budget을 warmup과 남은 main schedule의 local clocks로 분할합니다.",
+      "Global budget을 warmup과 남은 main schedule의 local clocks로 분할한다.",
   },
   {
     from: "warmup-main-schedule-composition",
     to: "cosine-annealing-progress",
     relation: "constrains",
     reason:
-      "Warmup을 제외한 T−W와 local cursor t−W를 cosine cycle의 progress input으로 고정합니다.",
+      "Warmup을 제외한 T−W와 local cursor t−W를 cosine cycle의 progress input으로 고정한다.",
   },
   {
     from: "momentum-state",
@@ -58780,27 +58780,27 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adaptive-update-magnitude-diagnostic",
     relation: "evaluates",
     reason:
-      "Warmup 전후 실제 parameter displacement와 instability signal이 줄었는지 확인합니다.",
+      "Warmup 전후에 실제 parameter displacement와 instability signal이 줄었는지 확인한다.",
   },
   {
     from: "empirical-risk",
     to: "observed-generalization-gap",
     relation: "prerequisite",
-    reason: "Training과 validation split의 같은 sample loss 평균을 비교한다.",
+    reason: "Training과 validation split에서 같은 sample loss의 평균을 비교한다.",
   },
   {
     from: "train-validation-test",
     to: "observed-generalization-gap",
     relation: "constrains",
     reason:
-      "Parameter fitting과 generalization 진단에 쓰는 examples를 분리한다.",
+      "Parameter fitting에 쓰는 example과 generalization 진단에 쓰는 example을 분리한다.",
   },
   {
     from: "observed-generalization-gap",
     to: "regularization-ablation-contract",
     relation: "constrains",
     reason:
-      "Gap의 절대 수준과 원인 audit 뒤 한 regularization 축만 비교하게 합니다.",
+      "Gap의 절대 수준과 원인 audit을 마친 뒤 regularization 한 축만 비교하게 한다.",
   },
   {
     from: "expectation",
@@ -58814,14 +58814,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dropout-train-eval-contract",
     relation: "produces",
     reason:
-      "Mask sampling과 scaling은 train mode에만 적용되고 evaluation에는 제거됩니다.",
+      "Mask sampling과 scaling은 train mode에만 적용되고 evaluation에서는 빠진다.",
   },
   {
     from: "dropout-train-eval-contract",
     to: "regularization-ablation-contract",
     relation: "evaluates",
     reason:
-      "Drop unit과 p가 train fit·validation·serving parity에 주는 영향을 비교합니다.",
+      "Drop unit과 p가 train fit·validation·serving parity에 주는 영향을 비교한다.",
   },
   {
     from: "gradient-descent",
@@ -58835,26 +58835,26 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "decoupled-adaptive-weight-decay",
     relation: "contrasts",
     reason:
-      "Adaptive preconditioning에서 penalty gradient와 multiplicative shrinkage가 달라지는 지점을 보여 줍니다.",
+      "Adaptive preconditioning에서 penalty gradient와 multiplicative shrinkage가 달라지는 지점을 보여 준다.",
   },
   {
     from: "decoupled-adaptive-weight-decay",
     to: "weight-decay-param-group-coverage",
     relation: "constrains",
-    reason: "Decay 적용 대상을 optimizer parameter groups로 정확히 분할합니다.",
+    reason: "Decay를 적용할 대상을 optimizer parameter groups로 정확히 나눈다.",
   },
   {
     from: "train-validation-test",
     to: "early-stopping-state-machine",
     relation: "constrains",
-    reason: "Stopping과 best selection signal을 validation에 한정한다.",
+    reason: "Stopping과 best selection의 신호는 validation으로 한정한다.",
   },
   {
     from: "early-stopping-state-machine",
     to: "best-checkpoint-artifact",
     relation: "produces",
     reason:
-      "새 best event에서 immutable snapshot과 metric receipt를 저장합니다.",
+      "새 best event에서 immutable snapshot과 metric receipt를 저장한다.",
   },
   {
     from: "cross-entropy-nll",
@@ -58868,14 +58868,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "soft-target-composition-audit",
     relation: "constrains",
     reason:
-      "다른 soft-target 기법과 조합했을 때 최종 probability mass와 entropy를 다시 계산합니다.",
+      "다른 soft-target 기법과 조합할 때는 최종 probability mass와 entropy를 다시 계산한다.",
   },
   {
     from: "regularization-ablation-contract",
     to: "best-checkpoint-artifact",
     relation: "evaluates",
     reason:
-      "동일 model-selection policy 아래 regularizer별 best artifact를 비교합니다.",
+      "동일 model-selection policy 아래에서 regularizer별 best artifact를 비교한다.",
   },
   {
     from: "empirical-risk",
@@ -58896,14 +58896,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "augmentation-risk-objective",
     relation: "constrains",
     reason:
-      "Augmentation distribution이 task target을 훼손하지 않는 transformation만 포함하도록 제한합니다.",
+      "Augmentation distribution에는 task target을 훼손하지 않는 transformation만 담도록 제한한다.",
   },
   {
     from: "label-preserving-transformation",
     to: "augmentation-target-map",
     relation: "produces",
     reason:
-      "Target이 그대로인지, 좌표나 probability를 함께 바꿔야 하는지 규칙으로 만듭니다.",
+      "target이 그대로인지, 좌표나 probability를 함께 바꿔야 하는지를 규칙으로 만든다.",
   },
   {
     from: "linear-map-matrix",
@@ -58917,7 +58917,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "affine-annotation-transform",
     relation: "extends",
     reason:
-      "같은 geometric parameter를 image point와 structured annotation에 적용합니다.",
+      "같은 geometric parameter를 image point와 structured annotation에 적용한다.",
   },
   {
     from: "affine-annotation-transform",
@@ -58931,7 +58931,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "photometric-augmentation-contract",
     relation: "extends",
     reason:
-      "Label 의미를 보존하는 범위를 camera·조명·pixel-value 변화에 구체화합니다.",
+      "label 의미를 보존하는 범위를 camera·조명·pixel-value 변화로 구체화한다.",
   },
   {
     from: "tensor-batch",
@@ -58959,7 +58959,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mixup-convex-target",
     relation: "extends",
     reason:
-      "두 input 비율과 같은 coefficient로 target distribution을 보간합니다.",
+      "input 두 개의 비율과 같은 coefficient로 target distribution을 보간한다.",
   },
   {
     from: "mixup-convex-target",
@@ -58973,7 +58973,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mosaic-annotation-composition",
     relation: "extends",
     reason:
-      "Tile별 resize·offset·clip을 여러 source annotation에 적용해 하나의 target set으로 합칩니다.",
+      "tile별 resize·offset·clip을 여러 source annotation에 적용해 target set 하나로 합친다.",
   },
   {
     from: "cutmix-area-target",
@@ -59022,21 +59022,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "augmentation-evaluation-boundary",
     relation: "evaluates",
     reason:
-      "바뀐 training distribution의 이득을 원본 validation과 고정 robustness slice에서 분리해 측정합니다.",
+      "바뀐 training distribution의 이득은 원본 validation과 고정 robustness slice에서 따로 잰다.",
   },
   {
     from: "augmentation-policy-artifact",
     to: "augmentation-risk-objective",
     relation: "constrains",
     reason:
-      "실제 sampling distribution의 operation·range·probability·order를 versioned artifact로 고정합니다.",
+      "실제 sampling distribution의 operation·range·probability·order를 versioned artifact로 고정한다.",
   },
   {
     from: "augmentation-target-map",
     to: "test-time-augmentation-inverse-map",
     relation: "prerequisite",
     reason:
-      "Training 때 정의한 spatial target geometry를 inference output의 역변환에도 적용합니다.",
+      "training 때 정한 spatial target geometry를 inference output의 역변환에도 적용한다.",
   },
   {
     from: "test-time-augmentation-inverse-map",
@@ -60565,7 +60565,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "decoupled-adaptive-weight-decay",
     to: "optimizer-update",
     relation: "extends",
-    reason: "과제에 맞춰 이동량을 조절하는 계산과 별개로 매개변수에 일정 비율을 곱해 크기를 줄인다.",
+    reason: "과제에 맞춰 이동량을 조절하는 계산과 별개로, 매개변수에 일정 비율을 곱해 크기를 줄인다.",
   },
   {
     from: "forward-pass",
@@ -62173,7 +62173,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-change-effect-control",
     relation: "constrains",
     reason:
-      "Canary·control이 실제로 로드한 artifact·runtime·route revision을 고정해야 견줄 수 있는 변경군이 된다.",
+      "Canary·control이 실제로 올린 artifact·runtime·route revision을 고정해야 비교할 수 있는 변경군이 된다.",
   },
   {
     from: "serving-change-effect-control",
@@ -62896,7 +62896,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "query-document-relevance-graph",
     relation: "prerequisite",
     reason:
-      "Query-document 관계를 positive·negative·unknown으로 구분해야 누락된 relevance edge를 negative로 확정하지 않습니다.",
+      "Query-document 관계를 positive·negative·unknown으로 갈라 둬야, 빠진 relevance edge를 negative로 굳히지 않는다.",
   },
   {
     from: "query-document-relevance-graph",
@@ -62931,7 +62931,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "listwise-candidate-distillation",
     relation: "prerequisite",
     reason:
-      "Temperature가 candidate score 분포의 sharpness와 상위 ranking supervision을 조절합니다.",
+      "Temperature는 candidate score 분포의 sharpness와 상위 ranking supervision을 조절한다.",
   },
   {
     from: "kl-divergence",
@@ -63980,7 +63980,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "devlog-raw-evidence-claim-boundary",
     relation: "extends",
     reason:
-      "움직이는 link만이 아니라 digest·schema·producer를 보존해야 원문이 바뀌지 않았는지 확인할 수 있다.",
+      "움직일 수 있는 link만이 아니라 digest·schema·producer를 보존해야 원문이 그대로인지 확인할 수 있다.",
   },
   {
     from: "experiment-spec-attempt-identity",
@@ -64162,7 +64162,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-independent-reimplementation-snapshot-boundary",
     relation: "prerequisite",
     reason:
-      "Repository commit·fixture·harness version을 고정해야 project에서 관찰한 것과 움직이는 main branch를 구분할 수 있다.",
+      "Repository commit·fixture·harness version을 고정해야 project에서 본 것과 움직이는 main branch를 구분할 수 있다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -64533,7 +64533,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-session-workspace-store-resume-boundary",
     relation: "constrains",
     reason:
-      "Session ID뿐 아니라 workspace identity·source commit·artifact digest가 있어야 다른 작업 디렉터리로 잘못 resume하는 일을 막을 수 있다.",
+      "Session ID만으로는 모자라고 workspace identity·source commit·artifact digest가 있어야 다른 작업 디렉터리로 잘못 resume하는 일을 막을 수 있다.",
   },
   {
     from: "claw-session-record-snapshot-boundary",
@@ -64547,7 +64547,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-session-fork-provenance-copy-boundary",
     relation: "extends",
     reason:
-      "대화 branch와 workspace 결과를 함께 비교·merge하려면 artifact URI뿐 아니라 digest·producer branch를 보존해야 한다.",
+      "대화 branch와 workspace 결과를 함께 비교·merge하려면 artifact URI뿐 아니라 digest·producer branch도 보존해야 한다.",
   },
   {
     from: "agent-artifact-state-continuity",
@@ -64652,7 +64652,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-compaction-login-state-contract",
     relation: "constrains",
     reason:
-      "긴 stdout을 context에서 줄여도 auth evidence·patch·test는 source URI·digest·producer와 함께 다시 찾을 수 있어야 한다.",
+      "긴 stdout을 context에서 줄이더라도 auth evidence·patch·test는 source URI·digest·producer와 함께 다시 찾을 수 있어야 한다.",
   },
   {
     from: "claw-compaction-context-effect-boundary",
@@ -65121,7 +65121,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "anomaly-score-decision-threshold",
     relation: "constrains",
     reason:
-      "ECOD score ordering, contamination threshold의 hard label, 사건 probability calibration을 같은 값으로 해석하지 못하게 합니다.",
+      "ECOD score ordering, contamination threshold의 hard label, 사건 probability calibration을 같은 값으로 읽지 못하게 막는다.",
   },
   {
     from: "forecast-row-contract",
@@ -69641,7 +69641,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-generation-backward-order",
     relation: "produces",
     reason:
-      "Forward가 기록한 creator와 generation이 output에서 input 방향의 처리 순서를 만듭니다.",
+      "Forward가 기록한 creator와 generation이 output에서 input 방향으로 가는 처리 순서를 만든다.",
   },
   {
     from: "fanout-gradient-accumulation",
@@ -69655,7 +69655,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-gradient-storage-lifetime",
     relation: "constrains",
     reason:
-      "필요한 downstream contribution이 모인 뒤 creator를 처리하도록 수명과 실행 시점을 제한합니다.",
+      "필요한 downstream contribution이 모인 뒤에 creator를 처리하도록 수명과 실행 시점을 제한한다.",
   },
   {
     from: "reverse-mode-autodiff",
@@ -69669,14 +69669,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-higher-order-recording",
     relation: "prerequisite",
     reason:
-      "첫 gradient를 Variable와 creator chain으로 보존해야 두 번째 backward를 시작할 수 있습니다.",
+      "첫 gradient를 Variable과 creator chain으로 보존해야 두 번째 backward를 시작할 수 있다.",
   },
   {
     from: "dezero-dynamic-graph-recording",
     to: "dezero-rust-graph-ownership-mode",
     relation: "constrains",
     reason:
-      "Variable과 Function의 양방향 graph를 Rust reference count와 interior mutability로 안전하게 표현합니다.",
+      "Variable과 Function이 양방향으로 이어진 graph를 Rust reference count와 interior mutability로 안전하게 표현한다.",
   },
   {
     from: "parameterized-model",
@@ -69717,21 +69717,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-optimizer-state-binding",
     relation: "prerequisite",
     reason:
-      "Parameter registry의 identity와 순서가 optimizer moment가 적용될 weight를 정합니다.",
+      "Parameter registry의 identity와 순서에 따라 optimizer moment가 적용될 weight가 정해진다.",
   },
   {
     from: "dezero-optimizer-state-binding",
     to: "dezero-training-resume-release",
     relation: "prerequisite",
     reason:
-      "Continuous와 resumed run의 같은 update를 재현하려면 optimizer state binding이 보존돼야 합니다.",
+      "Continuous run과 resumed run에서 같은 update를 재현하려면 optimizer state binding이 보존되어야 한다.",
   },
   {
     from: "dezero-activation-derivative-parity",
     to: "dezero-training-resume-release",
     relation: "evaluates",
     reason:
-      "Fixed batch의 analytic·finite-difference gradient가 학습 loop release gate의 수치 기준이 됩니다.",
+      "Fixed batch의 analytic·finite-difference gradient가 학습 loop release gate의 수치 기준이 된다.",
   },
   {
     from: "truncated-bptt",
@@ -69752,63 +69752,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-lstm-projection-parity",
     relation: "constrains",
     reason:
-      "같은 initial state와 reset·carry boundary에서만 두 LSTM 구현을 비교합니다.",
+      "initial state와 reset·carry boundary가 같을 때에만 두 LSTM 구현을 비교한다.",
   },
   {
     from: "dezero-lstm-projection-parity",
     to: "dezero-layernorm-axis-cache",
     relation: "contrasts",
     reason:
-      "LSTM은 시간 state를 보존하고 LayerNorm은 현재 sample의 feature statistic만 backward용으로 보존합니다.",
+      "LSTM은 시간 state를 보존하고, LayerNorm은 현재 sample의 feature statistic만 backward용으로 남긴다.",
   },
   {
     from: "dropout-train-eval-contract",
     to: "dezero-dropout-mode-rng",
     relation: "extends",
     reason:
-      "일반 inverted-dropout mode를 DeZero execution context·RNG checkpoint 계약에 적용합니다.",
+      "일반 inverted-dropout mode를 DeZero execution context와 RNG checkpoint 계약에 적용한다.",
   },
   {
     from: "dezero-dropout-mode-rng",
     to: "dezero-embedding-scatter-add",
     relation: "contrasts",
     reason:
-      "Dropout은 확률적 mask를 재사용하고 Embedding은 deterministic integer index와 반복 row 기여를 재사용합니다.",
+      "Dropout은 확률적 mask를, Embedding은 결정적인 integer index와 반복 row의 기여를 다시 쓴다.",
   },
   {
     from: "eda-analysis-unit-reference-boundary",
     to: "eda-distribution-slice-diagnostic",
     relation: "prerequisite",
     reason:
-      "Row·entity·time과 모집단이 고정돼야 전체와 slice 분포의 분모를 비교할 수 있습니다.",
+      "Row·entity·time과 모집단이 고정돼야 전체와 slice 분포의 분모를 비교할 수 있다.",
   },
   {
     from: "eda-distribution-slice-diagnostic",
     to: "eda-outlier-review-policy",
     relation: "produces",
     reason:
-      "Tail·range·slice 차이가 source row를 재검토할 후보와 우선순위를 만듭니다.",
+      "Tail·range·slice의 차이에서 source row를 다시 검토할 후보와 우선순위가 나온다.",
   },
   {
     from: "eda-analysis-unit-reference-boundary",
     to: "eda-association-causation-boundary",
     relation: "prerequisite",
     reason:
-      "같은 unit·시점의 올바른 pair와 split 안에서 association을 계산해야 합니다.",
+      "같은 unit·시점의 올바른 pair와 split 안에서 association을 계산해야 한다.",
   },
   {
     from: "eda-distribution-slice-diagnostic",
     to: "eda-missingness-mechanism-audit",
     relation: "extends",
     reason:
-      "관측값 분포뿐 아니라 missing indicator의 time·group·source 분포를 조사합니다.",
+      "관측값의 분포뿐 아니라 missing indicator의 time·group·source 분포도 조사한다.",
   },
   {
     from: "eda-missingness-mechanism-audit",
     to: "eda-fold-local-transform",
     relation: "constrains",
     reason:
-      "추정한 결측 mechanism과 validation 경계를 바탕으로 imputer·indicator 후보를 fold 안에서 fit합니다.",
+      "추정한 결측 mechanism과 validation 경계를 바탕으로 imputer·indicator 후보를 fold 안에서 fit한다.",
   },
   {
     from: "train-validation-test",
@@ -69822,14 +69822,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "eda-hypothesis-evidence-ledger",
     relation: "produces",
     reason:
-      "관찰된 association을 causal conclusion이 아니라 반례·confounder를 가진 검증 가설로 기록합니다.",
+      "관찰한 association은 causal conclusion이 아니라 반례·confounder가 딸린 검증 가설로 기록한다.",
   },
   {
     from: "eda-fold-local-transform",
     to: "eda-hypothesis-evidence-ledger",
     relation: "constrains",
     reason:
-      "가설의 feature·metric 실험은 누출 없는 split과 fitted transform 경계에서 재현합니다.",
+      "가설의 feature·metric 실험은 누출 없는 split과 fitted transform 경계 위에서 재현한다.",
   },
   {
     from: "agent-run-contract",
@@ -70326,7 +70326,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "claw-lane-context-provenance-gap",
     relation: "extends",
     reason:
-      "Lane field를 repository·test·review·policy generation artifact에 결속한다.",
+      "Lane field를 repository·test·review·policy generation artifact에 묶는다.",
   },
   {
     from: "claw-green-contract-evidence-boundary",
@@ -73955,7 +73955,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "software-artifact-provenance-promotion",
     relation: "extends",
     reason:
-      "Generic run-to-artifact provenance를 software build·SBOM·signature·environment promotion에 구체화합니다.",
+      "Generic run-to-artifact provenance를 software build·SBOM·signature·environment promotion으로 구체화한다.",
   },
   {
     from: "software-artifact-provenance-promotion",
@@ -76695,7 +76695,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-actor-record-head-indirection",
     relation: "prerequisite",
     reason:
-      "Actor record와 Head가 canonical CID로 같은 actor state graph를 가리켜야 조회 결과를 재현할 수 있습니다.",
+      "actor record와 Head가 canonical CID로 같은 actor state graph를 가리켜야 조회 결과를 재현할 수 있다.",
   },
   {
     from: "filecoin-actor-record-head-indirection",
@@ -76828,7 +76828,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fvm-network-version-actor-manifest-binding",
     relation: "prerequisite",
     reason:
-      "Manifest root와 actor code CIDs를 content-addressed runtime generation으로 고정합니다.",
+      "manifest root와 actor code CID를 content-addressed runtime generation으로 고정한다.",
   },
   {
     from: "fvm-network-version-actor-manifest-binding",
@@ -77492,7 +77492,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-hybrid-request-state",
     relation: "prerequisite",
     reason:
-      "실제 checkpoint의 dtype별 weight payload를 먼저 고정해야 남은 VRAM에서 KV와 recurrent request state를 수용할 수 있는지 계산할 수 있다.",
+      "실제 checkpoint의 dtype별 weight payload를 먼저 고정해야, 남은 VRAM에 KV와 recurrent request state가 들어가는지 계산할 수 있다.",
   },
   {
     from: "kv-pool-capacity-budget",
@@ -77506,7 +77506,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-serving-release-gate",
     relation: "evaluates",
     reason:
-      "Weight·workspace·headroom에 request별 KV·Delta state를 함께 합산해 single-device context·concurrency profile을 승인하거나 거절한다.",
+      "Weight·workspace·headroom에 요청별 KV·Delta state까지 더해, single-device의 context·concurrency profile을 승인하거나 거절한다.",
   },
   {
     from: "hybrid-kv-cache-allocation",
@@ -77702,7 +77702,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-weight-payload-ledger",
     relation: "prerequisite",
     reason:
-      "method·format·execution profile·container를 나눠야 checkpoint tensor의 실제 dtype별 weight payload를 올바르게 셀 수 있다.",
+      "method·format·execution profile·container를 나눠야 checkpoint tensor의 dtype별 weight payload를 바르게 셀 수 있다.",
   },
   {
     from: "model-vram-startup-receipt",
@@ -77870,7 +77870,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-training-stage-boundary",
     relation: "extends",
     reason:
-      "Continued/mid-training은 base pretraining과 post-training 사이에서 data distribution을 이동시키는 별도 lane을 구체화한다.",
+      "Continued/mid-training은 base pretraining과 post-training 사이에서 data distribution을 옮기는 별도 lane을 구체화한다.",
   },
   {
     from: "sft",
@@ -78066,28 +78066,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reciprocal-rank-fusion",
     relation: "prerequisite",
     reason:
-      "Exact-term 중심 sparse ranking이 dense ranking과 결합할 첫 번째 독립 후보 목록을 제공합니다.",
+      "exact term 중심의 sparse ranking이 dense ranking과 합칠 첫 번째 독립 후보 목록을 내놓는다.",
   },
   {
     from: "offline-document-embedding-reuse",
     to: "hnsw-ann-index",
     relation: "prerequisite",
     reason:
-      "미리 계산한 document vectors가 multi-layer proximity graph에 삽입되는 searchable index payload가 됩니다.",
+      "미리 계산한 document vector가 multi-layer proximity graph에 들어가 searchable index payload가 된다.",
   },
   {
     from: "hnsw-ann-index",
     to: "reciprocal-rank-fusion",
     relation: "prerequisite",
     reason:
-      "Approximate dense ranking이 BM25와 score scale을 맞추지 않고 합칠 두 번째 후보 목록을 제공합니다.",
+      "approximate dense ranking이, BM25와 score scale을 맞추지 않고 합칠 두 번째 후보 목록을 내놓는다.",
   },
   {
     from: "reciprocal-rank-fusion",
     to: "cross-encoder-reranking",
     relation: "produces",
     reason:
-      "Dense·sparse 목록을 합친 bounded candidate set이 query–document joint scoring의 입력이 됩니다.",
+      "dense·sparse 목록을 합친 bounded candidate set이 query–document joint scoring의 입력이 된다.",
   },
   {
     from: "shamir-share-generation",
@@ -78143,14 +78143,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-encoder-reranking",
     relation: "constrains",
     reason:
-      "Second-stage ranker는 전달받지 못한 relevant document를 새로 만들 수 없으므로 candidate recall 상한을 넘지 못합니다.",
+      "second-stage ranker는 받지 못한 relevant document를 새로 만들 수 없으므로 candidate recall 상한을 넘지 못한다.",
   },
   {
     from: "graph-structured-retrieval-boundary",
     to: "rag-stage-success-trace",
     relation: "extends",
     reason:
-      "일반 candidate trace에 entity extraction·graph build·hop traversal·community summary의 추가 실패 지점을 확장합니다.",
+      "일반 candidate trace에 entity extraction·graph build·hop traversal·community summary라는 실패 지점을 더해 넓힌다.",
   },
   { from: "gpu-kernel-fusion-io-boundary", to: "gpu-kernel-authoring-abstraction-stack", relation: "prerequisite", reason: "줄일 boundary를 먼저 고정한 뒤 표현 도구를 고릅니다." },
   { from: "cute-layout-atom-algebra", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "Layout·copy/MMA atoms가 CUTLASS components의 tile-level 구성 개념을 제공합니다." },
@@ -82447,147 +82447,147 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "document-parsing-for-ingestion",
     relation: "prerequisite",
     reason:
-      "Ingestion pipeline 첫 단계로 parsing이 먼저 끝나야 다음 단계인 chunking이 정렬된 텍스트를 받습니다.",
+      "ingestion pipeline의 첫 단계인 parsing이 먼저 끝나야 다음 단계 chunking이 정렬된 텍스트를 받는다.",
   },
   {
     from: "document-ingestion-pipeline",
     to: "rag-chunk-provenance-manifest",
     relation: "produces",
     reason:
-      "Ingestion의 각 파생물을 원문 revision과 연결해야 색인 후에도 검색 근거의 출처를 복원할 수 있습니다.",
+      "ingestion의 파생물마다 원문 revision을 연결해야 색인한 뒤에도 검색 근거의 출처를 되살릴 수 있다.",
   },
   {
     from: "document-parsing-for-ingestion",
     to: "fixed-size-chunking-and-overlap",
     relation: "prerequisite",
     reason:
-      "Chunking은 parsing이 복원한 문단·헤딩 경계 정보를 입력으로 받아야 그 경계를 존중해 자를 수 있습니다.",
+      "chunking은 parsing이 되살린 문단·heading 경계를 입력으로 받아야 그 경계를 지켜 자를 수 있다.",
   },
   {
     from: "document-parsing-for-ingestion",
     to: "semantic-chunking",
     relation: "prerequisite",
     reason:
-      "Semantic chunking도 문장 단위 구분이 필요해 parsing이 복원한 문장·문단 구조를 입력으로 받습니다.",
+      "semantic chunking도 문장 단위 구분이 필요해서, parsing이 되살린 문장·문단 구조를 입력으로 받는다.",
   },
   {
     from: "document-ingestion-pipeline",
     to: "rag-knowledge-base",
     relation: "produces",
     reason:
-      "Ingestion pipeline이 parsing·chunking·embedding을 거쳐 만든 결과가 knowledge base를 채웁니다.",
+      "ingestion pipeline이 parsing·chunking·embedding을 거쳐 만든 결과가 knowledge base를 채운다.",
   },
   {
     from: "rag-knowledge-base",
     to: "rag-pre-retrieval-access-control",
     relation: "prerequisite",
     reason:
-      "Knowledge base에 문서와 chunk가 이미 있어야 그 위에 검색 전 접근 제어 경계를 적용할 수 있습니다.",
+      "knowledge base에 문서와 chunk가 이미 있어야 그 위에 검색 전 접근 제어 경계를 적용할 수 있다.",
   },
   {
     from: "fixed-size-chunking-and-overlap",
     to: "rag-chunk-span-coverage",
     relation: "produces",
     reason:
-      "선택한 chunk size·overlap이 만든 chunk 경계가 이후 answer-span coverage 측정의 대상이 됩니다.",
+      "고른 chunk size와 overlap이 만든 chunk 경계가 이후 answer-span coverage를 재는 대상이 된다.",
   },
   {
     from: "fixed-size-chunking-and-overlap",
     to: "semantic-chunking",
     relation: "contrasts",
     reason:
-      "둘 다 chunk 경계를 정하지만 고정 길이 대신 문장 embedding 유사도로 경계를 고른다는 점이 다릅니다.",
+      "둘 다 chunk 경계를 정하지만, 고정 길이 대신 문장 embedding 유사도로 경계를 고른다는 점이 다르다.",
   },
   {
     from: "fixed-size-chunking-and-overlap",
     to: "contextual-retrieval-chunk-prefix",
     relation: "prerequisite",
     reason:
-      "Contextual retrieval은 이미 잘린 chunk 앞에 문맥을 붙이는 단계이므로 chunking이 먼저 끝나 있어야 합니다.",
+      "contextual retrieval은 이미 잘린 chunk 앞에 문맥을 붙이는 단계라서 chunking이 먼저 끝나 있어야 한다.",
   },
   {
     from: "contextual-retrieval-chunk-prefix",
     to: "offline-document-embedding-reuse",
     relation: "constrains",
     reason:
-      "Chunk 앞에 붙는 context가 chunk마다 달라 embedding을 재사용하려면 이 prefix까지 포함해 미리 계산해 둬야 합니다.",
+      "chunk 앞에 붙는 context는 chunk마다 달라서, embedding을 다시 쓰려면 이 prefix까지 넣어 미리 계산해 둬야 한다.",
   },
   {
     from: "rag-chunk-provenance-manifest",
     to: "rag-incremental-reindex",
     relation: "prerequisite",
     reason:
-      "새 revision이 생성한 파생물과 이전 revision의 파생물을 구분해야 공개 전환과 이전 데이터 제외를 안전하게 수행할 수 있습니다.",
+      "새 revision이 만든 파생물과 이전 revision의 파생물을 구분해야 공개 전환과 이전 데이터 제외를 안전하게 할 수 있다.",
   },
   {
     from: "sentence-embedding-artifact",
     to: "dense-retrieval-embedding-space",
     relation: "prerequisite",
     reason:
-      "문장 하나를 고정 길이 벡터로 만드는 절차를 알아야 그 벡터 여러 개가 모인 공간을 논의할 수 있습니다.",
+      "문장 하나를 고정 길이 벡터로 만드는 절차를 알아야 그 벡터 여럿이 모인 공간을 이야기할 수 있다.",
   },
   {
     from: "dense-retrieval-embedding-space",
     to: "exact-vs-approximate-nn",
     relation: "prerequisite",
     reason:
-      "공간과 거리 정의가 있어야 그 공간에서 가장 가까운 벡터를 찾는 검색 문제가 성립합니다.",
+      "공간과 거리의 정의가 있어야 그 공간에서 가장 가까운 벡터를 찾는 검색 문제가 성립한다.",
   },
   {
     from: "offline-document-embedding-reuse",
     to: "vector-database-and-index",
     relation: "prerequisite",
     reason:
-      "미리 계산해 둔 document 벡터를 저장해야 하고, 그 저장·검색 계약이 vector database 와 index 입니다.",
+      "미리 계산해 둔 document 벡터는 저장해야 하고, 그 저장·검색 계약이 vector database와 index다.",
   },
   {
     from: "exact-vs-approximate-nn",
     to: "vector-database-and-index",
     relation: "prerequisite",
     reason:
-      "Exact·ANN 구분이 있어야 database 가 어떤 index 전략을 제공할지가 의미를 가집니다.",
+      "Exact와 ANN의 구분이 있어야 database가 어떤 index 전략을 제공할지가 뜻을 갖는다.",
   },
   {
     from: "vector-database-and-index",
     to: "ivf-inverted-file-index",
     relation: "produces",
     reason:
-      "Vector index 가 실제로 구현되는 한 방식이 cluster 기반 IVF 입니다.",
+      "Vector index를 실제로 구현하는 방식 하나가 cluster 기반의 IVF다.",
   },
   {
     from: "exact-vs-approximate-nn",
     to: "ivf-inverted-file-index",
     relation: "extends",
     reason:
-      "IVF 는 exact 전수 비교를 cluster 단위 부분 비교로 근사해 ANN 의 한 방법이 됩니다.",
+      "IVF는 exact 전수 비교를 cluster 단위의 부분 비교로 근사해 ANN의 한 방법이 된다.",
   },
   {
     from: "ivf-inverted-file-index",
     to: "hnsw-ann-index",
     relation: "contrasts",
     reason:
-      "같은 ANN 문제를 IVF 는 cluster 분할로, HNSW 는 proximity graph 로 풉니다.",
+      "같은 ANN 문제를 IVF는 cluster 분할로, HNSW는 proximity graph로 푼다.",
   },
   {
     from: "ivf-inverted-file-index",
     to: "product-quantization",
     relation: "extends",
     reason:
-      "IVF cluster 안의 벡터를 PQ code 로 더 압축하면 IVF-PQ 색인이 됩니다.",
+      "IVF cluster 안의 벡터를 PQ code로 더 압축하면 IVF-PQ 색인이 된다.",
   },
   {
     from: "embedding-index-storage-budget",
     to: "product-quantization",
     relation: "constrains",
     reason:
-      "저장 예산이 raw vector 를 다 담지 못할 때 PQ 압축을 선택하게 만듭니다.",
+      "저장 예산이 raw vector를 다 담지 못하면 PQ 압축을 고르게 된다.",
   },
   {
     from: "dense-retrieval-embedding-space",
     to: "product-quantization",
     relation: "prerequisite",
     reason:
-      "압축 대상은 embedding space 의 실수 벡터이므로 그 공간 정의가 먼저 필요합니다.",
+      "압축 대상이 embedding space의 실수 벡터이므로 그 공간의 정의가 먼저 필요하다.",
   },
   {
     from: "cosine-similarity",
@@ -82601,28 +82601,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-normalization-and-metric",
     relation: "extends",
     reason:
-      "L2=1 일 때 거리·cosine 이 동치라는 정리를 색인 metric 선택이라는 운영 판단으로 확장합니다.",
+      "L2=1이면 거리와 cosine이 동치라는 정리를, 색인 metric 선택이라는 운영 판단으로 넓힌다.",
   },
   {
     from: "embedding-normalization-and-metric",
     to: "exact-vs-approximate-nn",
     relation: "constrains",
     reason:
-      "정규화 여부가 어떤 거리 함수로 nearest neighbor 를 정의해야 하는지를 제한합니다.",
+      "정규화했는지에 따라 nearest neighbor를 어떤 거리 함수로 정의해야 하는지가 제한된다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "exact-vs-approximate-nn",
     relation: "constrains",
     reason:
-      "ANN 이 진짜 최근접을 놓치면 이후 단계가 채울 수 있는 candidate recall 상한이 더 낮아집니다.",
+      "ANN이 진짜 최근접을 놓치면 이후 단계가 채울 수 있는 candidate recall의 상한이 더 낮아진다.",
   },
   {
     from: "rag-chunk-span-coverage",
     to: "knowledge-graph",
     relation: "prerequisite",
     reason:
-      "Chunk 단위 검색 단위·근거 단위가 있어야 그 한계(문장 간 연결을 못 함)를 knowledge graph 의 동기로 설명할 수 있습니다.",
+      "chunk라는 검색·근거 단위가 있어야, 문장 사이를 잇지 못한다는 한계를 knowledge graph의 동기로 설명할 수 있다.",
   },
   {
     from: "knowledge-graph",
@@ -82692,14 +82692,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "graph-structured-retrieval-boundary",
     relation: "produces",
     reason:
-      "Pipeline 이 만든 그래프가 이후 traversal·community summary 를 결합하는 graph-structured retrieval 의 대상 자료가 됩니다.",
+      "pipeline이 만든 그래프가, 뒤에서 traversal과 community summary를 결합하는 graph-structured retrieval의 대상 자료가 된다.",
   },
   {
     from: "contrastive-pair-semantics",
     to: "in-batch-negative-sampling",
     relation: "prerequisite",
     reason:
-      "Positive·negative pair 관계가 정의돼 있어야 배치 안 다른 문서를 negative로 재사용할 수 있습니다.",
+      "Positive·negative pair 관계가 정해져 있어야 batch 안의 다른 문서를 negative로 다시 쓸 수 있다.",
   },
   {
     from: "ntxent-inbatch-objective",
@@ -82720,7 +82720,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-fine-tuning-objective",
     relation: "extends",
     reason:
-      "Pooling으로 만든 vector에 relation objective가 필요하다는 경계를 실제 in-batch InfoNCE 학습 절차로 구체화합니다.",
+      "Pooling으로 만든 vector에 relation objective가 필요하다는 경계를 실제 in-batch InfoNCE 학습 절차로 구체화한다.",
   },
   {
     from: "embedding-fine-tuning-objective",
@@ -82734,14 +82734,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "domain-specific-embedding-adaptation",
     relation: "extends",
     reason:
-      "Domain gap의 상태 위치 진단을 retrieval embedding의 vocabulary·relevance gap에 적용합니다.",
+      "Domain gap의 상태 위치 진단을 retrieval embedding의 vocabulary·relevance gap에 적용한다.",
   },
   {
     from: "offline-document-embedding-reuse",
     to: "asymmetric-vs-symmetric-retrieval",
     relation: "contrasts",
     reason:
-      "Bi-encoder의 online·offline 계산 분리는 query·document 역할의 대칭성이나 encoder 가중치 공유 여부와는 다른 설계 축입니다.",
+      "Bi-encoder가 online과 offline 계산을 가르는 일은, query·document 역할이 대칭인지나 encoder 가중치를 함께 쓰는지와는 다른 설계 축이다.",
   },
   {
     from: "embedding-fine-tuning-objective",
@@ -82783,7 +82783,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-quantization",
     relation: "extends",
     reason:
-      "일반 affine int quantizer의 scale·zero-point 계산을 embedding 성분별 calibration range에 적용합니다.",
+      "일반 affine int quantizer의 scale·zero-point 계산을 embedding 성분별 calibration range에 적용한다.",
   },
   {
     from: "embedding-quantization",
@@ -82811,90 +82811,90 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hybrid-candidate-generation-and-depth-budget",
     relation: "prerequisite",
     reason:
-      "Exact-term lane 하나가 hybrid union이 합칠 두 입력 목록 중 하나를 제공합니다.",
+      "exact term lane이 hybrid union이 합칠 입력 목록 둘 가운데 하나를 내놓는다.",
   },
   {
     from: "hnsw-ann-index",
     to: "hybrid-candidate-generation-and-depth-budget",
     relation: "prerequisite",
     reason:
-      "Dense ANN lane이 hybrid union이 합칠 두 번째 입력 목록을 제공합니다.",
+      "dense ANN lane이 hybrid union이 합칠 두 번째 입력 목록을 내놓는다.",
   },
   {
     from: "hybrid-candidate-generation-and-depth-budget",
     to: "reciprocal-rank-fusion",
     relation: "prerequisite",
     reason:
-      "Union이 만든 순서 없는 후보 집합이 RRF가 순서를 매길 입력이 됩니다.",
+      "union이 만든 순서 없는 후보 집합이 RRF가 순서를 매길 입력이 된다.",
   },
   {
     from: "hybrid-candidate-generation-and-depth-budget",
     to: "retrieval-candidate-recall-ceiling",
     relation: "extends",
     reason:
-      "Candidate 전체 상한 위에 rerank depth로 한 번 더 좁힌 상한을 추가합니다.",
+      "candidate 전체의 상한 위에, rerank depth로 한 번 더 좁힌 상한을 더한다.",
   },
   {
     from: "hybrid-candidate-generation-and-depth-budget",
     to: "cross-encoder-reranking",
     relation: "constrains",
-    reason: "Reranker가 실제로 채점하는 범위를 rerank depth로 제한합니다.",
+    reason: "reranker가 실제로 채점하는 범위를 rerank depth로 제한한다.",
   },
   {
     from: "hybrid-candidate-generation-and-depth-budget",
     to: "retrieve-rerank-composition",
     relation: "extends",
     reason:
-      "Bi-encoder 단일 retriever를 넘어 sparse·dense·hybrid 어느 조합이든 앞단 역할을 일반화합니다.",
+      "bi-encoder 단일 retriever를 넘어, sparse·dense·hybrid 어느 조합이든 앞단의 역할로 일반화한다.",
   },
   {
     from: "cross-encoder-reranking",
     to: "colbert-late-interaction-maxsim",
     relation: "contrasts",
     reason:
-      "쌍마다 새로 encoding하는 joint model과 달리 document token embedding을 미리 계산해 두는 절충을 대조합니다.",
+      "쌍마다 새로 encoding하는 joint model과 달리, document token embedding을 미리 계산해 두는 절충을 견준다.",
   },
   {
     from: "hnsw-ann-index",
     to: "colbert-late-interaction-maxsim",
     relation: "extends",
     reason:
-      "Bi-encoder의 pooled 단일 벡터 대신 token 단위 다중 벡터로 검색 표현을 확장합니다.",
+      "bi-encoder의 pooled 벡터 하나 대신 token 단위의 여러 벡터로 검색 표현을 넓힌다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "precision-at-k-and-mrr-ranking-evaluation",
     relation: "contrasts",
     reason:
-      "Recall이 relevant set 전체 대비 회수량을 보는 것과 달리 이 지표들은 상위 창 정확도와 첫 정답 순위를 봅니다.",
+      "recall은 relevant set 전체에 견준 회수량을 보지만, 이 지표들은 상위 창의 정확도와 첫 정답의 순위를 본다.",
   },
   {
     from: "reciprocal-rank-fusion",
     to: "precision-at-k-and-mrr-ranking-evaluation",
     relation: "contrasts",
     reason:
-      "이름이 비슷한 역순위 계산이지만 여러 검색기 결합과 여러 query 평가라는 서로 다른 대상입니다.",
+      "이름이 비슷한 역순위 계산이지만, 여러 검색기를 합치는 일과 여러 query를 평가하는 일이라 대상이 다르다.",
   },
   {
     from: "multipositive-retrieval-metrics",
     to: "precision-at-k-and-mrr-ranking-evaluation",
     relation: "extends",
     reason:
-      "Recall@k·NDCG@k 평가 계약에 상위 창 정확도와 첫 정답 순위 지표를 더합니다.",
+      "Recall@k·NDCG@k 평가 계약에 상위 창 정확도와 첫 정답 순위 지표를 더한다.",
   },
   {
     from: "document-parsing-for-ingestion",
     to: "document-structure-extraction",
     relation: "extends",
     reason:
-      "Ingestion 글의 parsing 단계는 표 셀 복원·스캔 문서 layout 분석을 명시적으로 소유하지 않는다고 선을 긋는데, 이 글의 layout parsing·reading order가 그 세부를 채우는 특화 사례입니다.",
+      "ingestion 글의 parsing 단계는 표 셀 복원과 스캔 문서 layout 분석을 맡지 않는다고 선을 긋는데, 이 글의 layout parsing·reading order가 그 세부를 채우는 특화 사례다.",
   },
   {
     from: "document-parsing-for-ingestion",
     to: "pdf-html-parsing-and-dom-tree",
     relation: "extends",
     reason:
-      "Ingestion 글이 다루지 않는 PDF 문자·좌표 추출과 HTML DOM tree 구성이라는 포맷별 세부를 이 글이 채웁니다.",
+      "ingestion 글이 다루지 않는 PDF 문자·좌표 추출과 HTML DOM tree 구성이라는 포맷별 세부를 채운다.",
   },
   {
     from: "pdf-html-parsing-and-dom-tree",
@@ -82957,146 +82957,146 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rag-chunk-span-coverage",
     relation: "prerequisite",
     reason:
-      "표 chunk가 행·헤더 경계를 지켜야 answer-span coverage가 표 안의 근거 위치를 온전히 셀 수 있습니다.",
+      "표 chunk가 행과 header의 경계를 지켜야 answer-span coverage가 표 안의 근거 위치를 온전히 셀 수 있다.",
   },
   {
     from: "rag-context-token-budget",
     to: "evidence-selection-under-budget",
     relation: "prerequisite",
     reason:
-      "근거에 쓸 수 있는 토큰 상한을 먼저 계산해야 남길 후보를 선택할 수 있습니다.",
+      "근거에 쓸 수 있는 token 상한을 먼저 계산해야 남길 후보를 고를 수 있다.",
   },
   {
     from: "evidence-selection-under-budget",
     to: "context-packing-and-ordering",
     relation: "prerequisite",
     reason:
-      "남길 근거가 정해진 뒤에야 출처 경계를 보존해 직렬화하고 순서를 정할 수 있습니다.",
+      "남길 근거가 정해진 뒤에야 출처 경계를 지켜 직렬화하고 순서를 정할 수 있다.",
   },
   {
     from: "evidence-selection-under-budget",
     to: "context-compression",
     relation: "extends",
     reason:
-      "골라 낸 뒤에도 예산을 넘으면 context compression(기존 node)으로 넘어가 압축하고 다시 packing한다.",
+      "고른 뒤에도 예산을 넘으면 context compression(기존 node)으로 넘어가 압축한 다음 다시 packing한다.",
   },
   {
     from: "lost-in-the-middle-effect",
     to: "context-packing-and-ordering",
     relation: "constrains",
     reason:
-      "모델은 문맥 속 위치에 따라 근거를 다르게 쓸 수 있으므로 ordering 정책을 따로 검증해야 한다.",
+      "모델이 문맥 위치에 따라 근거를 다르게 쓸 수 있어서 ordering 정책은 따로 검증해야 한다.",
   },
   {
     from: "chain-of-thought-faithfulness-boundary",
     to: "rag-generation-quality-metrics",
     relation: "contrasts",
     reason:
-      "같은 faithfulness라는 말이 CoT에서는 추론 과정이 반영됐는지를, RAG에서는 답변이 context의 지지를 받는지를 가리켜 두 층위가 다르다.",
+      "같은 faithfulness라는 말이 CoT에서는 추론 과정이 반영됐는지를, RAG에서는 답변이 context의 지지를 받는지를 가리켜 층위가 다르다.",
   },
   {
     from: "rag-generation-quality-metrics",
     to: "rag-citation-support-metrics",
     relation: "prerequisite",
     reason:
-      "Groundedness가 개별 claim 지지를 재는 것이 citation 단위 지지 여부를 재는 citation support metric의 전제가 됩니다.",
+      "Groundedness가 claim 하나하나의 지지를 재므로, citation 단위의 지지를 재는 citation support metric의 전제가 된다.",
   },
   {
     from: "rag-generation-quality-metrics",
     to: "hallucination-evaluation-in-rag",
     relation: "prerequisite",
     reason:
-      "Faithfulness 검사가 먼저 미지지 주장을 찾아야 별도 fabrication 판정을 실행할 수 있습니다.",
+      "faithfulness 검사가 먼저 미지지 주장을 찾아야 별도의 fabrication 판정을 할 수 있다.",
   },
   {
     from: "llm-as-a-judge-method",
     to: "hallucination-evaluation-in-rag",
     relation: "prerequisite",
     reason:
-      "개별 주장의 fabrication 여부 판정은 LLM-as-a-judge 방법으로 수행한다.",
+      "주장 하나하나의 fabrication 여부는 LLM-as-a-judge 방법으로 판정한다.",
   },
   {
     from: "context-relevance-degradation",
     to: "rag-retrieval-context-metrics",
     relation: "contrasts",
     reason:
-      "Noise·dilution은 relevance 저하를 보지만, precision·recall은 순위와 reference claim 지지 여부로 수치를 매긴다.",
+      "noise와 dilution으로 relevance 저하를 보는 것과 달리, precision과 recall은 순위와 reference claim의 지지 여부로 수치를 낸다.",
   },
   {
     from: "rag-retrieval-context-metrics",
     to: "rag-layered-evaluation",
     relation: "prerequisite",
     reason:
-      "Precision·recall 값이 layered evaluation이 stage별로 나눠 보는 retrieval 축 입력이 됩니다.",
+      "Precision·recall 값은 layered evaluation이 stage별로 나눠 보는 retrieval 축의 입력이 된다.",
   },
   {
     from: "rag-generation-quality-metrics",
     to: "rag-layered-evaluation",
     relation: "prerequisite",
     reason:
-      "Groundedness·answer relevance 값이 layered evaluation의 answer 축 입력이 됩니다.",
+      "Groundedness·answer relevance 값은 layered evaluation의 answer 축 입력이 된다.",
   },
   {
     from: "rag-stage-success-trace",
     to: "rag-failure-taxonomy",
     relation: "prerequisite",
     reason:
-      "Source·retrieve·context·support indicator의 첫 실패 위치가 이 taxonomy의 세 failure 이름 중 하나로 번역됩니다.",
+      "source·retrieve·context·support indicator의 첫 실패 위치는 이 taxonomy의 세 failure 이름 가운데 하나로 옮겨진다.",
   },
   {
     from: "rag-failure-taxonomy",
     to: "rag-layered-evaluation",
     relation: "prerequisite",
     reason:
-      "Stage별 failure 이름이 정해져야 layered evaluation이 그 stage 담당자에게 regression을 배정할 수 있습니다.",
+      "stage별 failure 이름이 정해져야 layered evaluation이 그 stage 담당자에게 regression을 맡길 수 있다.",
   },
   {
     from: "retrieval-candidate-recall-ceiling",
     to: "rag-ablation-and-oracle-bound",
     relation: "extends",
-    reason: "후보 회수 상한을 생성 결과까지 포함한 oracle 비교로 넓혀 봅니다.",
+    reason: "후보 회수의 상한을, 생성 결과까지 넣은 oracle 비교로 넓혀 본다.",
   },
   {
     from: "rag-ablation-and-oracle-bound",
     to: "rag-stage-success-trace",
     relation: "extends",
     reason:
-      "Ablation·oracle 비교가 stage trace의 0/1 indicator 뒤에 숨은 격차의 실제 크기를 정량화합니다.",
+      "Ablation·oracle 비교는 stage trace의 0/1 indicator 뒤에 숨은 격차의 실제 크기를 수치로 보여 준다.",
   },
   {
     from: "reciprocal-rank-fusion",
     to: "multi-query-and-decomposition",
     relation: "extends",
     reason:
-      "여러 변형 질의의 결과를 하나로 합치는 rank fusion 계산을 multi-query retrieval이 그대로 재사용합니다.",
+      "여러 변형 질의의 결과를 하나로 합치는 rank fusion 계산을 multi-query retrieval이 그대로 다시 쓴다.",
   },
   {
     from: "hnsw-ann-index",
     to: "hyde-hypothetical-document",
     relation: "prerequisite",
     reason:
-      "HyDE가 만든 가상 문서 embedding도 결국 ANN index에서 최근접 문서를 찾아야 검색이 끝납니다.",
+      "HyDE가 만든 가상 문서의 embedding도 결국 ANN index에서 최근접 문서를 찾아야 검색이 끝난다.",
   },
   {
     from: "cross-encoder-reranking",
     to: "corrective-rag",
     relation: "extends",
     reason:
-      "Cross-encoder가 매기는 세밀한 관련성 점수와 비슷한 신호를 CRAG의 evaluator가 confidence 판정에 재사용합니다.",
+      "cross-encoder가 매기는 세밀한 관련성 점수와 비슷한 신호를 CRAG의 evaluator가 confidence 판정에 다시 쓴다.",
   },
   {
     from: "self-rag-reflection-tokens",
     to: "rag-context-token-budget",
     relation: "constrains",
     reason:
-      "IsSup·IsUse로 걸러진 문장만 최종 context에 남기므로 context token budget이 채우는 내용의 질을 이 reflection이 좌우합니다.",
+      "IsSup·IsUse로 걸러진 문장만 최종 context에 남으므로, context token budget을 채우는 내용의 질이 이 reflection에 달린다.",
   },
   {
     from: "document-ingestion-pipeline",
     to: "adaptive-retrieval-trigger",
     relation: "prerequisite",
     reason:
-      "Adaptive retrieval이 검색을 실행하려면 그 대상인 knowledge base가 ingestion pipeline으로 이미 채워져 있어야 합니다.",
+      "Adaptive retrieval이 검색을 하려면 그 대상인 knowledge base가 ingestion pipeline으로 이미 채워져 있어야 한다.",
   },
   {
     from: "query-rewriting-and-expansion",
@@ -83166,13 +83166,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bm25-lexical-ranking",
     relation: "prerequisite",
     reason:
-      "TF·IDF 정의가 있어야 그 위에 saturation·길이 정규화를 더한 BM25 식이 완성됩니다.",
+      "TF·IDF의 정의가 있어야 그 위에 saturation과 길이 정규화를 더한 BM25 식이 완성된다.",
   },
   {
     from: "bm25-saturation-and-length-norm",
     to: "bm25-lexical-ranking",
     relation: "prerequisite",
-    reason: "이 두 조절 항이 있어야 BM25 전체 식이 완성됩니다.",
+    reason: "이 조절 항 둘이 있어야 BM25 전체 식이 완성된다.",
   },
   {
     from: "bag-of-words-tf-idf",
@@ -83186,35 +83186,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bm25-lexical-ranking",
     relation: "prerequisite",
     reason:
-      "Posting list 조회로 얻은 term frequency 가 BM25 score 계산의 입력입니다.",
+      "posting list 조회로 얻은 term frequency가 BM25 score 계산의 입력이다.",
   },
   {
     from: "vector-database-and-index",
     to: "inverted-index-posting-list",
     relation: "contrasts",
     reason:
-      "Dense 쪽은 vector index(IVF·PQ)로, lexical 쪽은 term→문서 posting list 로 후보를 좁혀 같은 색인 문제를 다른 키로 풉니다.",
+      "Dense 쪽은 vector index(IVF·PQ)로, lexical 쪽은 term→문서 posting list로 후보를 좁혀, 같은 색인 문제를 다른 키로 푼다.",
   },
   {
     from: "bm25-lexical-ranking",
     to: "lexical-vs-semantic-matching",
     relation: "prerequisite",
     reason:
-      "Exact term 일치로 점수를 매기는 BM25 자체가 lexical matching 의 대표 예입니다.",
+      "exact term 일치로 점수를 매기는 BM25 자체가 lexical matching의 대표 예다.",
   },
   {
     from: "lexical-vs-semantic-matching",
     to: "dense-retrieval-embedding-space",
     relation: "contrasts",
     reason:
-      "Lexical 은 term 일치로, dense 는 embedding 거리로 관련성을 판단해 vocabulary mismatch 를 다르게 다룹니다.",
+      "Lexical은 term 일치로, dense는 embedding 거리로 관련성을 판단해 vocabulary mismatch를 다르게 다룬다.",
   },
   {
     from: "lexical-vs-semantic-matching",
     to: "reciprocal-rank-fusion",
     relation: "produces",
     reason:
-      "두 계열의 결과를 하나로 합쳐야 하는 필요가 rank fusion 을 만듭니다.",
+      "두 계열의 결과를 하나로 합쳐야 하는 필요에서 rank fusion이 나온다.",
   },
   {
     from: "property-graph-model",
@@ -83242,7 +83242,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "graph-vector-hybrid-retrieval",
     relation: "prerequisite",
     reason:
-      "Vector로 시작 entity를 찾고 graph record와 원문을 context로 모으는 역할을 구분해야 실제 local search의 경계를 설명할 수 있습니다.",
+      "vector로 시작 entity를 찾는 일과 graph record·원문을 context로 모으는 일을 구분해야 실제 local search의 경계를 설명할 수 있다.",
   },
   {
     from: "local-vs-global-graph-search",
@@ -83270,7 +83270,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "graph-structured-retrieval-boundary",
     relation: "produces",
     reason:
-      "경로 완전성이 필요할 때 graph query 결과와 RAG context를 분리해야 한다는 구현 경계를 되돌려 줍니다.",
+      "경로가 빠짐없어야 할 때는 graph query 결과와 RAG context를 나눠야 한다는 구현 경계를 돌려준다.",
   },
   {
     from: "finite-automaton-memory-boundary",
@@ -83534,7 +83534,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multimodal-embedding-and-cross-modal-retrieval",
     relation: "extends",
     reason:
-      "Query·document를 같은 d차원 공간에 놓는 dense retrieval의 일반 원리를 image·text 두 modality로 확장한 것이다.",
+      "Query와 document를 같은 d차원 공간에 놓는 dense retrieval의 일반 원리를 image·text 두 modality로 넓힌 것이다.",
   },
   {
     from: "vit-patch-sequence-contract",
@@ -83966,7 +83966,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "confidence-gated-pseudo-label",
     relation: "contrasts",
     reason:
-      "이 글의 pseudo-labeling은 corpus 생성 시점에 label을 만드는 방법이고, confidence-gated pseudo-label consistency는 학습 도중 각 step에서 threshold로 선택한 예측을 소비하는 semi-supervised training 목적함수라 적용 시점이 다릅니다.",
+      "이 글의 pseudo-labeling은 corpus를 만드는 시점에 label을 붙이는 방법이고, confidence-gated pseudo-label consistency는 학습 도중 step마다 threshold로 고른 예측을 쓰는 semi-supervised training 목적함수라 적용 시점이 다르다.",
   },
   {
     from: "online-rollout",
@@ -84113,35 +84113,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lora-trainable-scope-contract",
     relation: "prerequisite",
     reason:
-      "Full fine-tuning과 PEFT의 용어 구분이 LoRA의 frozen base·trainable set 계약을 읽는 전제입니다.",
+      "Full fine-tuning과 PEFT의 용어 구분은 LoRA의 frozen base·trainable set 계약을 읽는 전제다.",
   },
   {
     from: "lora-adapter-hyperparameters",
     to: "lora-low-rank-update",
     relation: "extends",
     reason:
-      "Alpha/scaling/dropout은 BA low-rank update의 크기와 학습 중 정규화를 조절하는 확장 hyperparameter입니다.",
+      "Alpha/scaling/dropout은 BA low-rank update의 크기와 학습 중 정규화를 조절하는 확장 hyperparameter다.",
   },
   {
     from: "fine-tuning-resource-budget",
     to: "lora-target-capacity-budget",
     relation: "extends",
     reason:
-      "Target-module capacity budget을 전체 model 대비 trainable ratio·memory·compute budget으로 확장합니다.",
+      "Target-module capacity budget을 전체 model 대비 trainable ratio·memory·compute budget으로 넓힌다.",
   },
   {
     from: "fine-tuning-resource-budget",
     to: "qlora-training-memory-ledger",
     relation: "prerequisite",
     reason:
-      "일반 memory·compute budget 구분을 먼저 이해해야 QLoRA의 byte 단위 세부 ledger를 해석할 수 있습니다.",
+      "일반적인 memory·compute budget 구분을 먼저 알아야 QLoRA의 byte 단위 세부 ledger를 해석할 수 있다.",
   },
   {
     from: "multi-lora-serving-and-adapter-switching",
     to: "lora-merge-equivalence",
     relation: "extends",
     reason:
-      "Merge로 하나의 adapter를 base에 합치는 동치를 여러 adapter를 동시에 unmerged로 서빙하는 상황까지 확장한다.",
+      "Adapter 하나를 base에 합치는 merge 동치를, 여러 adapter를 unmerged로 동시에 서빙하는 상황까지 넓힌다.",
   },
   {
     from: "fine-tuning-goal-taxonomy",
@@ -84155,7 +84155,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fine-tuning-goal-taxonomy",
     relation: "prerequisite",
     reason:
-      "Adapter가 무엇을 학습 가능하게 여는지의 메커니즘을 알아야 그 위에서 다섯 목적 중 무엇에 쓸지 정할 수 있습니다.",
+      "Adapter가 무엇을 학습할 수 있게 여는지 그 메커니즘을 알아야, 그 위에서 다섯 목적 가운데 무엇에 쓸지 정할 수 있다.",
   },
   {
     from: "fine-tuning-goal-taxonomy",
@@ -84169,7 +84169,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fine-tuning-data-distribution-size-quality-tradeoff",
     relation: "prerequisite",
     reason:
-      "토큰 직렬화·loss mask 계약이 먼저 있어야 그 위에서 분포·규모 tradeoff를 판단할 수 있습니다.",
+      "토큰 직렬화·loss mask 계약이 먼저 있어야 그 위에서 분포·규모의 tradeoff를 판단할 수 있다.",
   },
   {
     from: "fine-tuning-data-distribution-size-quality-tradeoff",
@@ -84211,7 +84211,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-merging-and-weight-interpolation",
     relation: "contrasts",
     reason:
-      "하나의 adapter를 같은 값으로 base에 흡수하는 LoRA merge와 달리 model merging은 서로 다른 checkpoint 여러 개를 평균해 값 자체가 달라지는 새 checkpoint를 만듭니다.",
+      "Adapter 하나를 같은 값으로 base에 흡수하는 LoRA merge와 달리, model merging은 서로 다른 checkpoint 여러 개를 평균해 값 자체가 달라진 새 checkpoint를 만든다.",
   },
   {
     from: "task-arithmetic-model-editing",
@@ -84302,7 +84302,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-drift-taxonomy",
     relation: "prerequisite",
     reason:
-      "Input monitoring·output monitoring이 누적한 분포 feature가 있어야 drift 감지기가 시점 간 분포를 비교할 수 있습니다.",
+      "Input monitoring·output monitoring이 쌓은 분포 feature가 있어야 drift 감지기가 시점마다의 분포를 비교할 수 있다.",
   },
   {
     from: "llm-online-request-lifecycle",
@@ -84316,7 +84316,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "token-and-latency-breakdown",
     relation: "prerequisite",
     reason:
-      "각 generation span이 남긴 시작·종료 시각과 token count가 있어야 latency breakdown과 token throughput을 계산할 수 있습니다.",
+      "Generation span마다 남긴 시작·종료 시각과 token count가 있어야 latency breakdown과 token throughput을 계산할 수 있다.",
   },
   {
     from: "serving-latency-decomposition",
@@ -84330,21 +84330,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-and-queue-monitoring",
     relation: "prerequisite",
     reason:
-      "System monitoring 층이 정의되어야 그 층에 속한 GPU utilization·memory·queue 네 지표를 구체적으로 나열할 수 있습니다.",
+      "System monitoring 층이 정의돼야 그 층의 GPU utilization·memory·queue 네 지표를 구체적으로 늘어놓을 수 있다.",
   },
   {
     from: "distributed-tracing-and-llm-trace-types",
     to: "error-classification-and-trace-sampling",
     relation: "prerequisite",
     reason:
-      "실패한 요청의 원인 span을 찾으려면 그 요청의 trace tree가 먼저 남아 있어야 하고, sampling 정책도 이 tree를 export할지 정합니다.",
+      "실패한 요청의 원인 span을 찾으려면 그 요청의 trace tree가 먼저 남아 있어야 하며, sampling 정책도 이 tree를 export할지를 정한다.",
   },
   {
     from: "error-classification-and-trace-sampling",
     to: "slo-error-budget-burn-rate",
     relation: "produces",
     reason:
-      "원인 범주별로 분류한 실패 건수가 SLO event 판정의 입력이 되어 error budget burn rate 계산에 쓰인다.",
+      "원인 범주로 분류한 실패 건수가 SLO event 판정에 들어가 error budget burn rate 계산에 쓰인다.",
   },
   {
     from: "direct-vs-indirect-prompt-injection",
@@ -84512,14 +84512,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "application-cache-taxonomy",
     relation: "prerequisite",
     reason:
-      "Semantic cache가 '의미가 비슷하다'고 판정하는 근거는 cosine·dot-product 유사도가 무엇을 보장하고 보장하지 않는지에 대한 이 해석 경계입니다.",
+      "Semantic cache가 '의미가 비슷하다'고 판정할 때 기대는 것은 cosine·dot-product 유사도가 무엇을 보장하고 무엇을 보장하지 않는지에 관한 이 해석 경계다.",
   },
   {
     from: "rag-knowledge-base",
     to: "application-cache-taxonomy",
     relation: "prerequisite",
     reason:
-      "Retrieval cache는 이 knowledge base에 대한 검색 결과를 저장하므로, 저장소 구조가 먼저 정의되어야 무엇을 캐싱하는지 설명할 수 있습니다.",
+      "Retrieval cache는 이 knowledge base의 검색 결과를 저장하므로, 저장소 구조부터 정의해야 무엇을 cache하는지 설명할 수 있다.",
   },
   {
     from: "tool-call-round-trip",
@@ -84540,21 +84540,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "semantic-cache-similarity-threshold",
     relation: "prerequisite",
     reason:
-      "Semantic cache라는 종류가 먼저 정의되어야 그 hit 판정에 쓰는 threshold를 설명할 수 있습니다.",
+      "Semantic cache라는 종류가 먼저 정의돼야 그 hit 판정에 쓰는 threshold를 설명할 수 있다.",
   },
   {
     from: "application-cache-taxonomy",
     to: "cache-key-invalidation-ttl-and-staleness",
     relation: "prerequisite",
     reason:
-      "다섯 캐시 종류가 공유하는 저장·조회 절차(key·invalidation·TTL)를 설명하려면 먼저 무엇을 캐싱하는지가 정의되어야 합니다.",
+      "다섯 캐시 종류가 함께 쓰는 저장·조회 절차(key·invalidation·TTL)를 설명하려면 무엇을 캐싱하는지부터 정의돼야 한다.",
   },
   {
     from: "cache-key-invalidation-ttl-and-staleness",
     to: "cache-hit-miss-and-hit-rate-formula",
     relation: "prerequisite",
     reason:
-      "TTL이 지난 항목은 hit이 아니라 miss로 재분류되므로, hit/miss 집계는 key·TTL 규칙이 먼저 정의되어야 정확해집니다.",
+      "TTL이 지난 항목은 hit이 아니라 miss로 다시 분류되므로, key·TTL 규칙이 먼저 정의돼야 hit/miss 집계가 정확해진다.",
   },
   {
     from: "cache-hit-miss-and-hit-rate-formula",
@@ -84568,7 +84568,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cache-warming-and-lru-eviction",
     relation: "prerequisite",
     reason:
-      "캐시가 무엇을 저장하는지가 정해져야 그 저장소를 미리 채우거나(warming) 넘칠 때 비우는(LRU) 절차를 설명할 수 있습니다.",
+      "캐시가 무엇을 저장하는지가 정해져야 그 저장소를 미리 채우거나(warming) 넘칠 때 비우는(LRU) 절차를 설명할 수 있다.",
   },
   {
     from: "llm-online-request-lifecycle",
@@ -84582,56 +84582,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "routing-policy-taxonomy",
     relation: "prerequisite",
     reason:
-      "여러 model endpoint가 하나의 unified API 뒤에 등록돼 있어야 그중 하나를 고르는 routing 기준을 설명할 수 있습니다.",
+      "여러 model endpoint가 unified API 하나 뒤에 등록돼 있어야 그중 하나를 고르는 routing 기준을 말할 수 있다.",
   },
   {
     from: "routing-policy-taxonomy",
     to: "capability-first-model-routing",
     relation: "extends",
     reason:
-      "이 글의 일반적인 다섯 routing 기준 가운데 capability-aware routing으로 후보부터 거르고 나머지 기준으로 순위를 매기는 구체적 조합이 그 개념이다.",
+      "일반적인 다섯 routing 기준 가운데 capability-aware routing을 먼저 적용해 후보를 거른 뒤 나머지 기준으로 순위를 매기는 구체적인 조합이 그 개념이다.",
   },
   {
     from: "routing-policy-taxonomy",
     to: "model-cascade-and-confidence-escalation",
     relation: "prerequisite",
     reason:
-      "Cascade는 매 단계마다 '다음 model로 넘길지'를 정하는 routing 판단의 연속이므로, routing 기준이 먼저 정의되어야 합니다.",
+      "Cascade는 단계마다 '다음 model로 넘길지'를 정하는 routing 판단이 이어지는 것이므로 routing 기준부터 정해져야 한다.",
   },
   {
     from: "model-cascade-and-confidence-escalation",
     to: "fallback-model-and-provider-fallback",
     relation: "contrasts",
     reason:
-      "둘 다 다른 model로 넘어가지만 cascade는 확신도라는 품질 신호에, fallback은 실행 실패라는 신호에 반응해 전환 시점이 다릅니다.",
+      "둘 다 다른 model로 넘어가지만 cascade는 확신도라는 품질 신호에, fallback은 실행 실패라는 신호에 반응해 넘어가는 시점이 다르다.",
   },
   {
     from: "deadline-owned-retry-budget",
     to: "fallback-model-and-provider-fallback",
     relation: "prerequisite",
     reason:
-      "Fallback을 몇 번까지 허용할지는 남은 시간과 예산을 정하는 이 retry budget 정책이 먼저 있어야 안전하게 실행할 수 있다.",
+      "Fallback을 몇 번까지 허용할지를 남은 시간과 예산으로 정하는 이 retry budget 정책이 먼저 있어야 안전하게 실행할 수 있다.",
   },
   {
     from: "retry-with-backoff",
     to: "deadline-owned-retry-budget",
     relation: "extends",
     reason:
-      "이 글의 일반적인 exponential backoff·jitter 계산을, 남은 end-to-end deadline 안에서만 재시도하도록 좁힌 것이 그 정책이다.",
+      "이 글의 일반적인 exponential backoff·jitter 계산을, 남은 end-to-end deadline 안에서만 재시도를 허용하도록 좁힌 것이 그 정책이다.",
   },
   {
     from: "retry-with-backoff",
     to: "retry-load-amplification",
     relation: "produces",
     reason:
-      "여러 계층이 저마다 retry with backoff를 적용하면 시도 수의 기댓값이 늘어 backend가 실제로 받는 arrival rate가 증폭된다.",
+      "여러 계층이 저마다 retry with backoff를 적용하면 시도 수의 기댓값이 늘어 backend가 실제로 받는 arrival rate를 키운다.",
   },
   {
     from: "retry-with-backoff",
     to: "circuit-breaker-and-health-check",
     relation: "prerequisite",
     reason:
-      "Circuit breaker는 backoff로도 줄지 않는 반복 실패 앞에서 재시도 자체를 멈추는 장치이므로, 먼저 retry with backoff가 정의되어야 그다음에 무엇을 멈추는지 설명할 수 있습니다.",
+      "Circuit breaker는 backoff로도 줄지 않는 반복 실패 앞에서 재시도 자체를 멈추는 장치라서, retry with backoff가 먼저 정의돼야 무엇을 멈추는지 설명할 수 있다.",
   },
   {
     from: "context-concurrency-admission",
@@ -84645,7 +84645,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "load-shedding-and-admission-policy",
     relation: "prerequisite",
     reason:
-      "Rate limit 상한을 넘는 요청이 얼마나, 어떻게 넘쳤는지가 먼저 정의되어야 그 초과분을 무엇을 기준으로 거절할지(load shedding·admission policy)를 설명할 수 있습니다.",
+      "Rate limit 상한을 넘는 요청이 얼마나, 어떻게 넘쳤는지가 먼저 정의돼야 그 초과분을 무엇을 기준으로 거절할지(load shedding·admission policy)를 설명할 수 있다.",
   },
   {
     from: "request-admission-control",
@@ -84659,14 +84659,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "graceful-degradation-and-failover",
     relation: "prerequisite",
     reason:
-      "Circuit breaker가 open 상태로 backend를 포기했다는 신호가 있어야 failover로 예비 구성 요소로 넘어가거나 graceful degradation으로 기능을 줄이는 결정을 내릴 수 있습니다.",
+      "Circuit breaker가 open 상태로 backend를 포기했다는 신호가 있어야 failover로 예비 구성 요소로 넘어가거나 graceful degradation으로 기능을 줄이는 결정을 내릴 수 있다.",
   },
   {
     from: "load-shedding-and-admission-policy",
     to: "graceful-degradation-and-failover",
     relation: "prerequisite",
     reason:
-      "일부 요청을 거절하는 load shedding은 남은 요청만이라도 정상 응답하게 지키는 graceful degradation의 한 구현 수단입니다.",
+      "일부 요청을 거절하는 load shedding은 남은 요청만이라도 정상 응답하게 지키는 graceful degradation의 구현 수단 하나다.",
   },
   {
     from: "robot-action-representation-contract",
@@ -84883,14 +84883,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "document-ingestion-pipeline",
     relation: "prerequisite",
     reason:
-      "RAG가 외부 문서를 검색 context로 쓴다는 정의가 있어야 knowledge base를 채우는 ingestion pipeline이 왜 필요한지가 성립합니다.",
+      "RAG가 외부 문서를 검색 context로 쓴다는 정의가 있어야, knowledge base를 채우는 ingestion pipeline이 왜 필요한지가 선다.",
   },
   {
     from: "retrieval-augmented-generation",
     to: "rag-stage-success-trace",
     relation: "prerequisite",
     reason:
-      "RAG의 검색-생성 구조가 정의돼 있어야 그 구조 각 단계의 성공 여부를 추적하는 stage-success trace가 의미를 가집니다.",
+      "RAG의 검색-생성 구조가 정의돼 있어야, 단계마다의 성공 여부를 좇는 stage-success trace가 뜻을 갖는다.",
   },
   {
     from: "document-frequency",
@@ -84925,7 +84925,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-mid-training-stage",
     relation: "extends",
     reason:
-      "Target 분포에서 self-supervised objective를 이어 간다는 일반 transfer-learning 방법을, pretrain과 SFT 사이라는 LLM 고유 순서 문제로 좁힌다.",
+      "Target 분포에서 self-supervised objective를 이어 간다는 일반 transfer-learning 방법을, pretrain과 SFT 사이라는 LLM 고유의 순서 문제로 좁힌다.",
   },
   {
     from: "llm-mid-training-stage",
@@ -85009,140 +85009,140 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distillation-signal-interface",
     relation: "prerequisite",
     reason:
-      "Teacher/student 역할을 먼저 정의해야 그 사이에 어떤 signal(logit·feature·sequence)을 공유할지 고를 수 있습니다.",
+      "Teacher와 student의 역할부터 정해야 둘 사이에서 어떤 signal(logit·feature·sequence)을 나눌지 고를 수 있다.",
   },
   {
     from: "teacher-student-distillation-framework",
     to: "distillation-scope-taxonomy",
     relation: "prerequisite",
     reason:
-      "Teacher/student 역할을 정의해야 그 사이에서 무엇을 좁게 또는 넓게 증류할지를 나눌 수 있습니다.",
+      "Teacher와 student의 역할부터 정해야 둘 사이에서 무엇을 좁게 혹은 넓게 증류할지 나눌 수 있다.",
   },
   {
     from: "distillation-scope-taxonomy",
     to: "distillation-signal-interface",
     relation: "contrasts",
     reason:
-      "Signal interface가 '어떻게' 신호를 전달할지를 고르는 축이라면 이 node는 '무엇을' 목표 범위로 삼는지를 고르는 서로 다른 축입니다.",
+      "Signal interface가 '어떻게' 신호를 전할지를 고르는 축이라면, 이 node는 '무엇을' 목표 범위로 삼을지를 고르는 다른 축이다.",
   },
   {
     from: "distillation-scope-taxonomy",
     to: "synthetic-data-generation-sources",
     relation: "contrasts",
     reason:
-      "Scope taxonomy는 task-specific·capability라는 목적 축을 다루고, 이 node는 teacher가 그 목표에 맞춰 만드는 학습 data의 생성 축을 다루므로 서로 직교한다.",
+      "Scope taxonomy는 task-specific·capability라는 목적 축을 다루고, 이 node는 teacher가 그 목표에 맞춰 만드는 학습 data의 생성 축을 다뤄서 둘은 직교한다.",
   },
   {
     from: "distillation-scope-taxonomy",
     to: "hard-soft-distillation-objective",
     relation: "extends",
     reason:
-      "Task-specific인지 capability인지가 hard-soft distillation objective를 검증할 held-out test·benchmark suite의 범위를 정합니다.",
+      "Task-specific인지 capability인지에 따라 hard-soft distillation objective를 검증할 held-out test와 benchmark suite의 범위가 정해진다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "ptq-vs-qat-tradeoff",
     relation: "prerequisite",
     reason:
-      "Scale·zero-point·round·clip 규약이 PTQ든 QAT든 공통 base가 됩니다.",
+      "scale·zero-point·round·clip 규약이 PTQ든 QAT든 공통 base가 된다.",
   },
   {
     from: "ptq-vs-qat-tradeoff",
     to: "ptq-calibration-coverage",
     relation: "extends",
     reason:
-      "PTQ 경로는 calibration으로 정한 scale의 saturation을 검증하는 절차로 이어집니다.",
+      "PTQ 경로는 calibration으로 정한 scale의 saturation을 검증하는 절차로 이어진다.",
   },
   {
     from: "ptq-vs-qat-tradeoff",
     to: "qat-fake-quant-ste",
     relation: "contrasts",
     reason:
-      "학습 중 오차를 보정하는 QAT의 fake-quant forward·STE backward와 대조됩니다.",
+      "학습 중에 오차를 보정하는 QAT의 fake-quant forward·STE backward와 대조된다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "weight-vs-activation-quantization-target",
     relation: "prerequisite",
     reason:
-      "같은 quantizer 규약을 weight tensor에 적용할지 activation tensor에도 적용할지로 갈립니다.",
+      "같은 quantizer 규약을 weight tensor에만 적용할지 activation tensor에도 적용할지에서 갈린다.",
   },
   {
     from: "weight-vs-activation-quantization-target",
     to: "quantized-layer-output-reconstruction",
     relation: "extends",
     reason:
-      "Weight만 낮은 정밀도로 만들고 activation은 그대로 두는 weight-only 경로의 전제가 됩니다.",
+      "weight만 낮은 정밀도로 만들고 activation은 그대로 두는 weight-only 경로의 전제가 된다.",
   },
   {
     from: "weight-vs-activation-quantization-target",
     to: "quantization-scale-granularity",
     relation: "constrains",
     reason:
-      "어느 tensor를 양자화하는지에 따라 scale을 공유하는 범위 선택도 달라집니다.",
+      "어느 tensor를 양자화하느냐에 따라 scale을 함께 쓰는 범위 선택도 달라진다.",
   },
   {
     from: "quantization-scale-granularity",
     to: "dynamic-vs-static-activation-quantization",
     relation: "prerequisite",
     reason:
-      "Scale을 얼마나 잘게 나눌지 정한 범위 위에서 그 scale을 언제 계산할지를 정합니다.",
+      "scale을 얼마나 잘게 나눌지 정한 범위 위에서 그 scale을 언제 계산할지를 정한다.",
   },
   {
     from: "dynamic-vs-static-activation-quantization",
     to: "ptq-calibration-coverage",
     relation: "prerequisite",
     reason:
-      "Static quantization이 calibration dataset으로 정한 range를 coverage 절차가 검증합니다.",
+      "static quantization이 calibration dataset으로 정한 range를 coverage 절차가 검증한다.",
   },
   {
     from: "dynamic-vs-static-activation-quantization",
     to: "outlier-activation-and-handling",
     relation: "extends",
     reason:
-      "Calibration으로 고정한 range 안에 outlier가 들어오면 dynamic·static 모두 saturation 문제를 겪습니다.",
+      "calibration으로 고정한 range 안에 outlier가 들어오면 dynamic·static 모두 saturation 문제를 겪는다.",
   },
   {
     from: "outlier-activation-and-handling",
     to: "weight-vs-activation-quantization-target",
     relation: "constrains",
     reason:
-      "Outlier는 weight보다 activation range에서 특히 크게 나타나 activation quantization을 어렵게 만듭니다.",
+      "outlier는 weight보다 activation range에서 특히 크게 나타나 activation quantization을 어렵게 만든다.",
   },
   {
     from: "outlier-activation-and-handling",
     to: "quantization-method-format-boundary",
     relation: "extends",
     reason:
-      "AWQ의 channel-wise scaling이 이 method 층이 구분하는 weight 변환 method 중 하나로 outlier를 완화합니다.",
+      "AWQ의 channel-wise scaling은 이 method 층이 구분하는 weight 변환 method 가운데 하나로 outlier를 누그러뜨린다.",
   },
   {
     from: "pruning-mask-sparsity",
     to: "model-compression-and-pruning-taxonomy",
     relation: "extends",
     reason:
-      "Mask 기반 개별 pruning 계약을 quantization·distillation과 나란한 model compression lever 전체로 확장합니다.",
+      "Mask 기반 개별 pruning 계약을 quantization·distillation과 나란히 놓는 model compression lever 전체로 넓힌다.",
   },
   {
     from: "model-compression-and-pruning-taxonomy",
     to: "pruning-removal-unit-runtime-contract",
     relation: "prerequisite",
     reason:
-      "Taxonomy가 나눈 individual-weight·structured 선택이 removal-unit runtime contract가 정하는 handoff 대상입니다.",
+      "Taxonomy가 나눈 individual-weight와 structured 선택이 removal-unit runtime contract가 정하는 handoff 대상이 된다.",
   },
   {
     from: "model-compression-and-pruning-taxonomy",
     to: "affine-uniform-quantizer",
     relation: "contrasts",
     reason:
-      "같은 model compression 목표를 numeric precision 축소라는 다른 lever로 이루는 quantization과 대조합니다.",
+      "같은 model compression 목표를 numeric precision 축소라는 다른 lever로 이루는 quantization과 대조한다.",
   },
   {
     from: "model-compression-and-pruning-taxonomy",
     to: "distillation-signal-interface",
     relation: "contrasts",
     reason:
-      "기존 parameter를 지우는 대신 teacher-student로 새로 학습하는 distillation lever와 대조합니다.",
+      "기존 parameter를 지우는 대신 teacher-student로 새로 학습하는 distillation lever와 대조한다.",
   },
   {
     from: "structured-pruning-shape-propagation",
@@ -85352,14 +85352,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "automatic-mixed-precision-contract",
     relation: "prerequisite",
     reason:
-      "FP16·BF16의 정밀도·표현 범위 트레이드오프를 알아야 autocast가 연산별로 dtype을 다르게 고르는 이유를 이해할 수 있다.",
+      "FP16·BF16의 정밀도와 표현 범위 trade-off를 알아야 autocast가 연산별로 dtype을 다르게 고르는 이유가 이해된다.",
   },
   {
     from: "floating-point-precision-and-error",
     to: "quantization-rounding-clipping-error",
     relation: "contrasts",
     reason:
-      "Floating-point는 지수를 자동으로 조정해 상대 오차를 유지하지만 quantization은 고정 scale integer grid라 반올림·clipping 오차가 다른 방식으로 생긴다.",
+      "floating-point는 지수를 자동으로 조정해 상대 오차를 유지하지만, quantization은 고정 scale의 integer grid라서 반올림·clipping 오차가 다른 방식으로 생긴다.",
   },
   {
     from: "floating-point-precision-and-error",
@@ -85380,28 +85380,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "integer-quantization-formats",
     relation: "extends",
     reason:
-      "같은 affine quantizer 규약의 구체적 bit-width 두 예시로 확장합니다.",
+      "같은 affine quantizer 규약을 구체적인 bit-width 두 예시로 확장한다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "integer-quantization-formats",
     relation: "extends",
     reason:
-      "이름만 언급되던 INT4·INT8 numerical format을 bit-width·code 수 관점에서 구체화합니다.",
+      "이름만 나오던 INT4·INT8 numerical format을 bit-width와 code 수의 관점에서 구체화한다.",
   },
   {
     from: "affine-uniform-quantizer",
     to: "floating-point-quantization-formats",
     relation: "contrasts",
     reason:
-      "등간격 정수 code 대신 exponent·mantissa로 비균일 code를 만드는 다른 계열과 대조됩니다.",
+      "등간격 정수 code 대신 exponent·mantissa로 비균일 code를 만드는 다른 계열과 대조된다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "floating-point-quantization-formats",
     relation: "extends",
     reason:
-      "같은 층에서 FP8·FP4가 지수·가수 구조로 무엇을 뜻하는지 구체화합니다.",
+      "같은 층에서 FP8·FP4가 지수·가수 구조로 무엇을 뜻하는지 구체화한다.",
   },
   {
     from: "integer-quantization-formats",
@@ -85414,21 +85414,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "symmetric-vs-asymmetric-zero-point-quantization",
     relation: "extends",
     reason:
-      "Zero-point 값 하나를 축으로 대칭·비대칭 range 선택을 구체화합니다.",
+      "zero-point 값 하나를 축으로 대칭·비대칭 range 선택을 구체화한다.",
   },
   {
     from: "weight-vs-activation-quantization-target",
     to: "symmetric-vs-asymmetric-zero-point-quantization",
     relation: "constrains",
     reason:
-      "Activation 분포가 한쪽으로 치우치는 경향이 zero-point 선택에 직접 영향을 줍니다.",
+      "activation 분포가 한쪽으로 치우치는 경향이 zero-point 선택에 바로 영향을 준다.",
   },
   {
     from: "quantization-scale-granularity",
     to: "quantization-granularity-and-block-scaling",
     relation: "extends",
     reason:
-      "Tensor·channel·group 스케일 공유 범위 위에 이름과 block의 second-level scale을 추가합니다.",
+      "tensor·channel·group의 scale 공유 범위 위에 이름과 block의 second-level scale을 더한다.",
   },
   {
     from: "floating-point-quantization-formats",
@@ -85484,7 +85484,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantization-level-vram-tradeoff",
     relation: "prerequisite",
     reason:
-      "method·numerical format·container 층을 먼저 구별해야 Q8·NVFP4를 다른 method가 아니라 같은 층의 format으로 비교할 수 있다.",
+      "method·numerical format·container 층을 먼저 나눠야 Q8·NVFP4를 다른 method가 아니라 같은 층의 format으로 비교할 수 있다.",
   },
   {
     from: "quantization-level-vram-tradeoff",
@@ -85714,14 +85714,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "overfitting",
     relation: "prerequisite",
     reason:
-      "관측된 gap이 있어야 그것이 leakage·shift가 아니라 overfitting인지 감사할 대상이 생깁니다.",
+      "관측된 gap이 있어야, 그것이 leakage·shift가 아니라 overfitting인지 감사할 대상이 생긴다.",
   },
   {
     from: "overfitting",
     to: "regularization-ablation-contract",
     relation: "prerequisite",
     reason:
-      "Gap의 원인이 진짜 overfitting이라고 확인된 뒤에만 regularizer를 골라 ablation으로 비교하는 것이 의미가 있습니다.",
+      "Gap의 원인이 진짜 overfitting이라고 확인된 뒤에야 regularizer를 골라 ablation으로 비교하는 것이 의미가 있다.",
   },
   { from: "roofline-arithmetic-intensity", to: "systolic-dataflow-arithmetic-reuse", relation: "prerequisite", reason: "Intensity가 왜 병목을 가르는지 알아야 그것을 회로로 굳힌 systolic 재사용의 의미를 이해할 수 있다." },
   { from: "cuda-gemm-tile-reuse-budget", to: "systolic-dataflow-arithmetic-reuse", relation: "contrasts", reason: "GPU는 shared memory에 소프트웨어로 tile을 올려 재사용하지만 PE는 레지스터 배선 자체로 재사용을 고정합니다." },
@@ -85896,21 +85896,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ema-teacher-view-distillation",
     relation: "prerequisite",
     reason:
-      "teacher와 student를 두고 출력 분포를 맞추는 일반 구조를 알아야 정답이 이동평균 복사본에서 나온다는 변형을 이해할 수 있습니다.",
+      "Teacher와 student를 두고 출력 분포를 맞추는 일반 구조를 알아야, 정답이 이동평균 복사본에서 나오는 변형도 이해할 수 있다.",
   },
   {
     from: "positive-transformation-invariance",
     to: "ema-teacher-view-distillation",
     relation: "prerequisite",
     reason:
-      "같은 이미지의 다른 크롭을 같은 것으로 취급한다는 전제가 있어야 크롭 쌍을 학습 신호로 쓰는 이유가 성립합니다.",
+      "같은 이미지의 다른 crop을 같은 것으로 본다는 전제가 있어야, crop 쌍을 학습 신호로 쓰는 이유가 선다.",
   },
   {
     from: "vit-patch-sequence-contract",
     to: "masked-patch-latent-target",
     relation: "prerequisite",
     reason:
-      "이미지를 패치 토큰 시퀀스로 다룬다는 계약이 있어야 특정 패치를 가리고 그 자리의 출력을 비교한다는 목표를 정의할 수 있습니다.",
+      "이미지를 패치 토큰 시퀀스로 다룬다는 계약이 있어야, 특정 패치를 가리고 그 자리의 출력을 비교한다는 목표를 정의할 수 있다.",
   },
   {
     from: "ema-teacher-view-distillation",
@@ -85952,14 +85952,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "post-hoc-capability-adaptation",
     relation: "evaluates",
     reason:
-      "증류로 갈라진 계열 중 무엇을 쓸지는 품질과 실행 예산을 함께 놓는 기존 비교 기준으로 판단합니다.",
+      "증류에서 갈라진 계열 가운데 무엇을 쓸지는, 품질과 실행 예산을 함께 놓는 기존 비교 기준으로 판단한다.",
   },
   {
     from: "frozen-module-buffer-state",
     to: "frozen-backbone-evaluation-protocol",
     relation: "prerequisite",
     reason:
-      "가중치를 고정한다는 것이 구현에서 무엇을 멈추고 무엇을 남기는지 알아야 이 평가 조건을 정확히 재현할 수 있습니다.",
+      "가중치를 고정한다는 것이 구현에서 무엇을 멈추고 무엇을 남기는지 알아야 이 평가 조건을 정확히 재현할 수 있다.",
   },
   {
     from: "frozen-backbone-evaluation-protocol",
@@ -85973,7 +85973,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "masked-patch-latent-target",
     relation: "contrasts",
     reason:
-      "가린 자리를 픽셀로 복원하는 목표와 teacher 분포로 맞추는 목표를 같은 축에서 구분합니다.",
+      "가린 자리를 픽셀로 복원하는 목표와 teacher 분포에 맞추는 목표를 같은 축에서 구분한다.",
   },
   {
     from: "cnn-task-spatial-contract",
@@ -86001,14 +86001,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "concept-grounded-composite-metric",
     relation: "prerequisite",
     reason:
-      "평가를 층으로 나눠 보는 일반 원칙이 있어야 위치 지표와 존재 지표를 분리해 곱하는 설계를 읽을 수 있다.",
+      "평가를 층으로 나눠 보는 일반 원칙이 있어야 위치 지표와 존재 지표를 나눠 곱하는 설계가 읽힌다.",
   },
   {
     from: "vit-patch-sequence-contract",
     to: "prompt-conditioned-image-encoding",
     relation: "prerequisite",
     reason:
-      "이미지를 토큰 시퀀스로 다룬다는 계약이 있어야 그 토큰이 프롬프트를 cross-attention으로 참조한다는 설명이 성립한다.",
+      "이미지를 토큰 시퀀스로 다룬다는 계약이 있어야, 그 토큰이 프롬프트를 cross-attention으로 참조한다는 설명이 성립한다.",
   },
   {
     from: "prompt-conditioned-image-encoding",
@@ -86064,7 +86064,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "global-vs-patch-pooling",
     relation: "prerequisite",
     reason:
-      "출력이 패치 토큰 시퀀스라는 사실을 알아야 무엇을 합쳐 벡터를 만들지 고를 수 있습니다.",
+      "출력이 패치 토큰 시퀀스라는 사실을 알아야 무엇을 합쳐 벡터를 만들지 고를 수 있다.",
   },
   {
     from: "global-vs-patch-pooling",
@@ -86113,14 +86113,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "visual-semantic-answer-definition",
     relation: "prerequisite",
     reason:
-      "정답이 여러 개인 검색을 전제한 지표를 알아야 이미지 평가 집합의 정답 정의를 설계할 수 있습니다.",
+      "정답이 여러 개인 검색을 전제한 지표를 알아야 이미지 평가 집합의 정답 정의를 설계할 수 있다.",
   },
   {
     from: "patch-retrieval-granularity",
     to: "retrieve-rerank-composition",
     relation: "extends",
     reason:
-      "장면 벡터로 후보를 좁히고 패치로 다시 보는 구성이 후보 생성과 재순위 분리의 이미지판입니다.",
+      "장면 벡터로 후보를 좁히고 패치로 다시 보는 구성은, 후보 생성과 재순위를 가르는 방식의 이미지판이다.",
   },
   {
     from: "frozen-backbone-evaluation-protocol",
@@ -86134,7 +86134,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "caption-as-supervision",
     relation: "prerequisite",
     reason:
-      "양성 쌍과 음성 쌍을 정의하는 일반 계약 위에서 짝의 한쪽이 문장인 경우를 다룹니다.",
+      "positive 쌍과 negative 쌍을 정의하는 일반 계약 위에서, 짝의 한쪽이 문장인 경우를 다룬다.",
   },
   {
     from: "caption-as-supervision",
@@ -86197,7 +86197,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "caption-as-supervision",
     relation: "contrasts",
     reason:
-      "같은 이미지의 변형을 양성으로 두는 방식과 다른 modality의 짝을 양성으로 두는 방식을 구분합니다.",
+      "같은 이미지의 변형을 positive로 두는 방식과, 다른 modality의 짝을 positive로 두는 방식을 구분한다.",
   },
   {
     from: "learned-logit-scale",
@@ -86211,75 +86211,75 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pretraining-objective-capability-profile",
     relation: "prerequisite",
     reason:
-      "얼린 조건에서 재야 학습 목표가 남긴 차이가 성능 차이로 드러납니다.",
+      "얼린 조건에서 재야 학습 목표가 남긴 차이가 성능 차이로 드러난다.",
   },
   {
     from: "caption-as-supervision",
     to: "text-alignment-as-separate-capability",
     relation: "prerequisite",
     reason:
-      "문장을 감독 신호로 쓴 학습이 있어야 어휘로 질의할 수 있는 축이 생깁니다.",
+      "문장을 감독 신호로 쓴 학습이 있어야 어휘로 질의할 수 있는 축이 생긴다.",
   },
   {
     from: "promptable-concept-segmentation",
     to: "pretraining-objective-capability-profile",
     relation: "prerequisite",
     reason:
-      "마스크를 정답으로 받은 계열이 무엇을 남기는지 알아야 세 계열 비교가 완성된다.",
+      "마스크를 정답으로 받은 계열이 무엇을 남기는지 알아야 세 계열의 비교가 완성된다.",
   },
   {
     from: "pretraining-objective-capability-profile",
     to: "task-to-backbone-family-mapping",
     relation: "produces",
     reason:
-      "계열별 능력 차이를 알면 과제 요구에서 후보 계열로 바로 내려갈 수 있습니다.",
+      "계열마다의 능력 차이를 알면 과제 요구에서 후보 계열로 바로 내려갈 수 있다.",
   },
   {
     from: "task-to-backbone-family-mapping",
     to: "frozen-probe-selection-experiment",
     relation: "produces",
-    reason: "후보가 두세 개로 줄어야 짧은 실측으로 결정할 수 있습니다.",
+    reason: "후보가 두세 개로 줄어야 짧은 실측으로 정할 수 있다.",
   },
   {
     from: "probe-protocol-comparability",
     to: "frozen-probe-selection-experiment",
     relation: "constrains",
-    reason: "조건이 다르면 같은 실측도 백본이 아니라 설정을 비교하게 됩니다.",
+    reason: "조건이 다르면 같은 실측이라도 백본이 아니라 설정을 비교하게 된다.",
   },
   {
     from: "low-level-cue-leakage",
     to: "frozen-probe-selection-experiment",
     relation: "prerequisite",
     reason:
-      "변형 민감도 측정 방법이 있어야 세 숫자 중 하나를 구할 수 있습니다.",
+      "변형 민감도를 재는 방법이 있어야 세 숫자 가운데 하나를 구할 수 있다.",
   },
   {
     from: "embedding-pipeline-fingerprint",
     to: "backbone-switch-cost",
     relation: "prerequisite",
     reason:
-      "지문이 바뀌는 순간 기존 벡터를 쓸 수 없다는 규칙이 재색인 비용의 근거입니다.",
+      "지문이 바뀌는 순간 기존 벡터를 쓸 수 없다는 규칙이 재색인 비용의 근거다.",
   },
   {
     from: "backbone-budget-comparison",
     to: "backbone-switch-cost",
     relation: "prerequisite",
     reason:
-      "품질과 실행 예산을 함께 놓는 기존 비교 위에 교체 시점의 비용을 더합니다.",
+      "품질과 실행 예산을 함께 놓는 기존 비교 위에 교체 시점의 비용을 더한다.",
   },
   {
     from: "frozen-probe-selection-experiment",
     to: "backbone-decision-order",
     relation: "produces",
     reason:
-      "실측 결과가 있어야 판단 순서의 마지막 단계인 결정을 근거와 함께 기록할 수 있습니다.",
+      "실측 결과가 있어야 판단 순서의 마지막 단계인 결정을 근거와 함께 기록할 수 있다.",
   },
   {
     from: "backbone-switch-cost",
     to: "backbone-decision-order",
     relation: "constrains",
     reason:
-      "교체 비용이 성능 차이를 넘으면 지금 가장 좋은 모델이 최선의 선택이 아닙니다.",
+      "교체 비용이 성능 차이를 넘으면, 지금 가장 좋은 모델이 최선의 선택은 아니다.",
   },
   {
     from: "training-memory-budget-and-checkpointing",
@@ -86571,7 +86571,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "rate-limiting-algorithms",
     to: "request-layer-disposition-set",
     relation: "prerequisite",
-    reason: "속도 한도를 세는 알고리즘을 알아야 이 층의 상태 요구를 읽을 수 있습니다.",
+    reason: "속도 한도를 세는 알고리즘을 알아야 이 층의 상태 요구를 읽을 수 있다.",
   },
   {
     from: "origin-exposure-closure",
@@ -86631,13 +86631,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "circuit-breaker-and-health-check",
     to: "health-probe-depth-tradeoff",
     relation: "prerequisite",
-    reason: "검사와 차단기의 기본 동작을 알아야 깊이 선택이 만드는 차이를 읽을 수 있습니다.",
+    reason: "검사와 차단기의 기본 동작을 알아야 깊이 선택이 만드는 차이를 읽을 수 있다.",
   },
   {
     from: "graceful-degradation-and-failover",
     to: "interruption-time-decomposition",
     relation: "prerequisite",
-    reason: "장애 조치와 중복 구성의 일반 개념 위에서 시간 분해가 의미를 가집니다.",
+    reason: "장애 조치와 중복 구성의 일반 개념 위에서 시간 분해가 뜻을 갖는다.",
   },
   {
     from: "replica-routing-load-balancing",
@@ -86814,7 +86814,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gpu-and-queue-monitoring",
     to: "fixed-pool-reallocation",
     relation: "prerequisite",
-    reason: "무엇을 보고 재배분을 판단할지의 신호가 관측 쪽에서 온다.",
+    reason: "무엇을 보고 재배분을 판단할지의 신호는 관측 쪽에서 온다.",
   },
   {
     from: "gateway-responsibility-decomposition",
@@ -96148,42 +96148,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-checkpoint-resume-state",
     relation: "prerequisite",
     reason:
-      "어떤 parameter와 module state가 학습 대상인지 고정해야 weight 저장과 optimizer·scheduler·RNG·data cursor를 포함한 재개 state를 빠짐없이 구분할 수 있습니다.",
+      "어떤 parameter와 module state가 학습 대상인지 정해 두어야 weight 저장과 optimizer·scheduler·RNG·data cursor까지 담은 재개 state를 빠짐없이 가를 수 있다.",
   },
   {
     from: "content-addressed-artifact-reference",
     to: "versioned-genai-evaluation-lineage",
     relation: "prerequisite",
     reason:
-      "같은 response trace bytes를 식별할 수 있어야 점수 변화가 output 변경인지 scorer·judge revision 변경인지 분리할 수 있습니다.",
+      "같은 response trace bytes를 식별할 수 있어야 점수 변화가 output 변경 때문인지 scorer·judge revision 변경 때문인지 가를 수 있다.",
   },
   {
     from: "mutable-alias-resolution-receipt",
     to: "unity-catalog-serving-version-boundary",
     relation: "prerequisite",
     reason:
-      "움직이는 Champion alias를 고정 version으로 resolve한 기록이 있어야 Unity Catalog 의도와 serving endpoint가 실제로 읽은 revision을 대조할 수 있습니다.",
+      "움직이는 Champion alias를 고정 version으로 resolve한 기록이 있어야 Unity Catalog의 의도와 serving endpoint가 실제로 읽은 revision을 대조할 수 있다.",
   },
   {
     from: "unity-catalog-serving-version-boundary",
     to: "registry-deployment-version-parity",
     relation: "extends",
     reason:
-      "Managed registry의 3단계 이름·alias·고정 version을 분리한 뒤 실제 endpoint artifact와 config까지 parity 검사를 확장합니다.",
+      "Managed registry의 3단계 이름·alias·고정 version을 분리한 뒤 실제 endpoint artifact와 config까지 parity 검사를 넓힌다.",
   },
   {
     from: "outlier-activation-and-handling",
     to: "effective-quantization-levels",
     relation: "produces",
     reason:
-      "한 채널의 큰 값이 공유 간격을 넓혀 다른 채널이 쓰는 눈금 수를 줄입니다.",
+      "한 채널의 큰 값이 공유 간격을 넓혀 다른 채널이 쓰는 눈금 수를 줄인다.",
   },
   {
     from: "quantization-scale-granularity",
     to: "int8-gemm-outer-axis-scaling",
     relation: "prerequisite",
     reason:
-      "간격을 어느 단위로 공유하는지 알아야 정수 행렬곱이 어느 축의 간격만 받는지 읽힙니다.",
+      "간격을 어느 단위로 함께 쓰는지 알아야 정수 행렬곱이 어느 축의 간격만 받는지 읽힌다.",
   },
   {
     from: "effective-quantization-levels",
@@ -96216,14 +96216,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "activation-smoothing-migration",
     relation: "extends",
     reason:
-      "smoothing 뒤에도 activation 간격을 실행 중에 잴지 미리 고정할지가 O1~O3를 가릅니다.",
+      "smoothing 뒤에도 activation 간격을 실행 중에 잴지 미리 고정할지가 O1~O3를 가른다.",
   },
   {
     from: "activation-smoothing-migration",
     to: "outlier-activation-and-handling",
     relation: "optimizes",
     reason:
-      "채널 이상치를 weight 쪽으로 옮겨 activation per-tensor 양자화의 눈금 손실을 줄입니다.",
+      "채널 이상치를 weight 쪽으로 옮겨 activation per-tensor 양자화의 눈금 손실을 줄인다.",
   },
   {
     from: "per-token-kv-byte",
@@ -96465,7 +96465,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "segmented-gather-lora-kernel",
     relation: "prerequisite",
     reason:
-      "x·A·B가 rank 폭으로 줄였다 펼치는 두 곱이라는 구조가 shrink와 expand의 뜻을 정한다.",
+      "x·A·B가 rank 폭으로 줄였다 펼치는 곱 두 번이라는 구조가 shrink와 expand의 뜻을 정한다.",
   },
   {
     from: "roofline-arithmetic-intensity",
@@ -96866,7 +96866,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rlcd-proper-scoring-reward",
     relation: "prerequisite",
     reason:
-      "정직한 보고에서만 기대 점수가 최대인 채점 규칙을 학습 보상으로 씁니다.",
+      "정직하게 보고할 때에만 기대 점수가 최대가 되는 채점 규칙을 학습 보상으로 쓴다.",
   },
   {
     from: "grpo-within-prompt-relative-advantage",
@@ -96886,7 +96886,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "temperature-scaling-calibration",
     to: "bucketed-temperature-calibration",
     relation: "extends",
-    reason: "temperature 하나를 질문 유형과 선택지 수 칸마다 따로 맞춥니다.",
+    reason: "temperature 하나를 질문 유형과 선택지 수 칸마다 따로 맞춘다.",
   },
   {
     from: "probability-calibration",
@@ -97099,14 +97099,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vision-architecture-paired-selection",
     relation: "prerequisite",
     reason:
-      "같은 seed와 split에서 얻은 결과끼리 짝지어야 아키텍처 차이의 불확실성을 계산할 수 있습니다.",
+      "같은 seed와 split에서 얻은 결과끼리 짝지어야 아키텍처 차이의 불확실성을 계산할 수 있다.",
   },
   {
     from: "frozen-probe-selection-experiment",
     to: "vision-architecture-paired-selection",
     relation: "extends",
     reason:
-      "후보별 단일 점수를 seed별 paired gain과 uncertainty까지 확장해 선택 근거를 만듭니다.",
+      "후보마다 하나뿐이던 점수를 seed별 paired gain과 uncertainty까지 넓혀 선택 근거를 만든다.",
   },
   {
     from: "ntxent-inbatch-objective",
@@ -97120,28 +97120,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "supervised-multipositive-objective",
     relation: "constrains",
     reason:
-      "Class label이 실제 task에서 가까워져야 할 관계인지 먼저 확인해야 positive mask의 의미가 성립합니다.",
+      "Class label이 실제 task에서 가까워져야 할 관계인지부터 확인해야 positive mask가 뜻을 갖는다.",
   },
   {
     from: "context-packing-and-ordering",
     to: "rag-generation-quality-metrics",
     relation: "prerequisite",
     reason:
-      "최종 문맥과 답변 주장 사이 연결을 보존해야 faithfulness를 계산할 수 있습니다.",
+      "최종 문맥과 답변 주장의 연결을 남겨야 faithfulness를 계산할 수 있다.",
   },
   {
     from: "rag-generation-quality-metrics",
     to: "rag-failure-taxonomy",
     relation: "evaluates",
     reason:
-      "답변 주장 지지 여부는 generation 단계가 처음 실패했는지 확인하는 한 증거입니다.",
+      "답변 주장의 지지 여부는 generation 단계가 처음 실패했는지 확인하는 증거 하나다.",
   },
   {
     from: "rag-retrieval-context-metrics",
     to: "rag-failure-taxonomy",
     relation: "evaluates",
     reason:
-      "문맥의 관련성과 참조 주장 coverage는 retrieval·selection 단계의 누락을 의심하게 하는 신호입니다.",
+      "문맥의 관련성과 참조 주장 coverage는 retrieval·selection 단계의 누락을 의심하게 하는 신호다.",
   },
   {
     from: "district-magnitude",
@@ -98383,7 +98383,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "nat-rewrite-separate-from-permit", to: "allowed-but-failing-five-checks", relation: "enables", reason: "허용 기록 다음에 변환을 따로 확인하는 순서는 두 규칙이 별개라는 구분에서 나옵니다." },
   { from: "asymmetric-path-session-miss", to: "firewall-failover-session-continuity", relation: "extends", reason: "전환 뒤 새 장비가 모르는 연결을 버리는 것은 비대칭 경로와 같은 원리이고 세션 복사가 그 해법입니다." },
   { from: "virtual-ip-backend-indirection", to: "health-check-window-and-draining", relation: "enables", reason: "주소를 서버에서 떼어 놓았기 때문에 서버를 목록에서 빼고 넣는 일이 사용자에게 보이지 않습니다." },
-  { from: "circuit-breaker-and-health-check", to: "health-check-window-and-draining", relation: "extends", reason: "상태 검사의 기본 동작에 간격과 판정 횟수로 정해지는 감지 구간과 계획된 비우기를 더합니다." },
+  { from: "circuit-breaker-and-health-check", to: "health-check-window-and-draining", relation: "extends", reason: "상태 검사의 기본 동작에 간격과 판정 횟수로 정해지는 감지 구간과 계획된 비우기를 더한다." },
   { from: "kubernetes-pod-graceful-termination-race", to: "health-check-window-and-draining", relation: "contrasts", reason: "분산기 쪽의 비우기와 서버(Pod) 쪽의 종료 시계는 같은 사건의 양쪽이라 두 시간이 맞아야 요청이 실패하지 않습니다." },
   { from: "virtual-ip-backend-indirection", to: "l4-connection-vs-l7-request-balancing", relation: "prerequisite", reason: "VIP로 온 것을 누가 받는지 알아야 그 장비가 연결을 넘기는지 요청을 읽는지를 구분할 수 있습니다." },
   { from: "kubernetes-service-backend-translation", to: "l4-connection-vs-l7-request-balancing", relation: "contrasts", reason: "Service의 주소 변환은 L4 연결 단위 분산의 한 구현이고, 요청 단위 분기는 그 앞의 L7이 맡습니다." },
@@ -98985,15 +98985,15 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "sparse-selection-read-byte-model", to: "compressed-then-select-attention", relation: "optimizes", reason: "인덱서 항이 지배하므로 후보 수를 줄이는 압축이 그 항을 줄이는 길이다." },
   { from: "sparse-selection-read-byte-model", to: "indexer-sharing-across-layers", relation: "optimizes", reason: "같은 인덱서 항을 층 방향으로 줄이는 길이 공유다." },
   { from: "mla-latent-kv-compression", to: "sparse-selection-read-byte-model", relation: "enables", reason: "칸당 잠재 512값과 위치 64값이라는 저장 크기가 바이트 모델에서는 칸당 576바이트가 된다." },
-  { from: "floating-point-quantization-formats", to: "mx-block-scaled-format", relation: "prerequisite", reason: "4비트 부동소수의 비트 배치와 값 여덟 개를 알아야 그 위에 얹는 블록 배율이 읽힙니다." },
-  { from: "quantization-granularity-and-block-scaling", to: "mx-block-scaled-format", relation: "extends", reason: "배율을 얼마나 좁은 단위로 공유하느냐는 스펙트럼의 끝에 놓인 구체적 사양이 MX 블록 형식입니다." },
-  { from: "mx-block-scaled-format", to: "mx-power-of-two-scale-conversion", relation: "prerequisite", reason: "블록과 배율의 정의를 알아야 사양이 정한 변환 규칙이 무엇을 정하는지 읽힙니다." },
-  { from: "mx-power-of-two-scale-conversion", to: "nvfp4-two-level-block-scale", relation: "contrasts", reason: "같은 블록을 2의 거듭제곱 배율과 소수 배율로 양자화해 오차가 달라지는 것이 두 형식이 갈리는 지점입니다." },
-  { from: "block-size-outlier-isolation", to: "nvfp4-two-level-block-scale", relation: "constrains", reason: "이웃 이상치의 피해가 블록 크기를 정하므로 블록 16개 설계의 이유가 됩니다." },
-  { from: "effective-bits-per-value-with-scale", to: "block-size-outlier-isolation", relation: "constrains", reason: "블록을 줄일수록 배율 비트가 늘어 값당 비트가 커지는 대가가 블록 크기의 하한을 정합니다." },
+  { from: "floating-point-quantization-formats", to: "mx-block-scaled-format", relation: "prerequisite", reason: "4비트 부동소수의 비트 배치와 값 여덟 개를 알아야 그 위에 얹는 블록 배율이 읽힌다." },
+  { from: "quantization-granularity-and-block-scaling", to: "mx-block-scaled-format", relation: "extends", reason: "배율을 얼마나 좁은 단위로 함께 쓰느냐는 스펙트럼 끝에 놓인 구체적인 사양이 MX 블록 형식이다." },
+  { from: "mx-block-scaled-format", to: "mx-power-of-two-scale-conversion", relation: "prerequisite", reason: "블록과 배율의 정의를 알아야 사양이 정한 변환 규칙이 무엇을 정하는지 읽힌다." },
+  { from: "mx-power-of-two-scale-conversion", to: "nvfp4-two-level-block-scale", relation: "contrasts", reason: "같은 블록을 2의 거듭제곱 배율과 소수 배율로 양자화할 때 오차가 달라지는 것이 두 형식이 갈리는 지점이다." },
+  { from: "block-size-outlier-isolation", to: "nvfp4-two-level-block-scale", relation: "constrains", reason: "이웃 이상치의 피해가 블록 크기를 정하므로 블록 16개 설계의 이유가 된다." },
+  { from: "effective-bits-per-value-with-scale", to: "block-size-outlier-isolation", relation: "constrains", reason: "블록을 줄일수록 배율 비트가 늘어 값당 비트가 커지는 대가가 블록 크기의 하한을 정한다." },
   { from: "mla-latent-kv-compression", to: "nvfp4-kv-cache-byte-count", relation: "enables", reason: "칸당 잠재 512값과 위치 64값이라는 저장 구성이 4비트 KV의 바이트 계산 대상이 된다." },
-  { from: "effective-bits-per-value-with-scale", to: "nvfp4-kv-cache-byte-count", relation: "enables", reason: "값당 4.5비트가 잠재 512값의 288바이트 계산에 그대로 쓰입니다." },
-  { from: "nvfp4-two-level-block-scale", to: "fp4-training-deployment-routes", relation: "prerequisite", reason: "형식의 정의를 알아야 어느 갈래로 모델에 입히는지의 차이가 읽힙니다." },
+  { from: "effective-bits-per-value-with-scale", to: "nvfp4-kv-cache-byte-count", relation: "enables", reason: "값당 4.5비트가 잠재 512값의 288바이트 계산에 그대로 쓰인다." },
+  { from: "nvfp4-two-level-block-scale", to: "fp4-training-deployment-routes", relation: "prerequisite", reason: "형식의 정의를 알아야 어느 갈래로 모델에 입히는지의 차이가 읽힌다." },
   { from: "transformer-block", to: "small-model-parameter-budget", relation: "prerequisite", reason: "층 하나의 어텐션과 피드포워드 구성을 알아야 층 몸통을 파라미터로 셀 수 있다." },
   { from: "small-model-parameter-budget", to: "small-model-depth-width-tradeoff", relation: "prerequisite", reason: "몸통이 은닉의 제곱, 단어표가 은닉에 비례한다는 계산이 깊이 대 폭 비교의 바탕이다." },
   { from: "small-model-parameter-budget", to: "input-output-embedding-tying", relation: "prerequisite", reason: "단어표가 예산의 큰 몫이라는 계산이 공유로 줄이는 값을 가늠하게 한다." },
@@ -99004,149 +99004,149 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "hybrid-layer-kv-retention", to: "small-model-kv-vs-weight", relation: "extends", reason: "전역과 창 층의 보존 길이 차이가 저장 비율을 3~5배 낮춘다." },
   { from: "empirical-scaling-law", to: "tokens-per-parameter-overtraining", relation: "contrasts", reason: "학습 연산 최적 비율과 서빙 비용까지 본 소형 모델의 토큰 양이 어긋나는 지점을 보인다." },
   { from: "tokens-per-parameter-overtraining", to: "capability-density", relation: "enables", reason: "같은 크기에서 더 많은 토큰이 같은 점수에 필요한 크기를 줄이는 방향이라 밀도 지표로 읽힌다." },
-  { from: "baseline-first-evaluation-set", to: "adaptation-shortfall-four-kinds", relation: "enables", reason: "기준선에서 틀린 답이 있어야 그것을 지식·형식·능력으로 나눌 수 있습니다." },
-  { from: "adaptation-shortfall-four-kinds", to: "adaptation-fork-not-ladder", relation: "enables", reason: "결핍의 종류가 달라야 수단이 갈린다는 판단이 서기 때문입니다." },
-  { from: "adaptation-fork-not-ladder", to: "adaptation-material-shape", relation: "enables", reason: "수단이 정해지면 그 수단이 요구하는 자료 한 줄의 모양이 정해집니다." },
-  { from: "adaptation-material-shape", to: "adaptation-project-lap-files", relation: "prerequisite", reason: "자료의 모양을 알아야 모으기와 형식 맞추기 걸음의 파일이 무엇인지 말할 수 있습니다." },
-  { from: "base-model-filter-order", to: "open-model-license-three-actions", relation: "prerequisite", reason: "걸러 내는 첫 걸음이 이용 조건 확인이라 라이선스를 읽는 법이 먼저 필요합니다." },
-  { from: "open-model-license-three-actions", to: "derivative-model-definition-reading", relation: "extends", reason: "세 행동이 내 어댑터에도 따라오는지는 파생 모델의 정의 조항이 정합니다." },
-  { from: "base-model-filter-order", to: "weight-memory-fit-estimate", relation: "enables", reason: "이용 조건을 통과한 후보를 장비 크기로 거르는 두 번째 확인입니다." },
-  { from: "weight-memory-fit-estimate", to: "korean-token-efficiency-check", relation: "prerequisite", reason: "장비에 올라가는 후보만 남아야 토크나이저를 세어 볼 후보가 줄어듭니다." },
-  { from: "korean-token-efficiency-check", to: "chat-template-five-minute-check", relation: "prerequisite", reason: "한국어 확인을 통과한 후보에게만 템플릿 점검을 합니다." },
-  { from: "finetuning-record-shape-by-method", to: "finetuning-usable-yield-funnel", relation: "prerequisite", reason: "한 줄의 모양이 정해져야 어떤 기록을 어떻게 거르고 몇 건이 남는지 셀 수 있습니다." },
-  { from: "finetuning-usable-yield-funnel", to: "finetuning-sample-size-reading", relation: "prerequisite", reason: "걸러 남은 2,200건이 학습 곡선의 출발점이 되는 자료 크기입니다." },
-  { from: "finetuning-seed-type-list", to: "finetuning-source-ledger", relation: "extends", reason: "직접 쓴 시드도 출처 장부에 같은 방식으로 한 줄씩 적습니다." },
-  { from: "robots-txt-not-access-authorization", to: "finetuning-source-ledger", relation: "constrains", reason: "웹 수집 줄은 robots.txt 확인 날짜와 별도로 약관·저작권 확인 결과를 장부에 적어야 합니다." },
-  { from: "finetuning-usable-yield-funnel", to: "finetuning-seed-type-list", relation: "contrasts", reason: "깔때기는 이미 있는 기록을 줄이는 길이고 직접 쓰기는 모자란 유형을 채우는 길입니다." },
+  { from: "baseline-first-evaluation-set", to: "adaptation-shortfall-four-kinds", relation: "enables", reason: "기준선에서 틀린 답이 있어야 그것을 지식·형식·능력으로 나눌 수 있다." },
+  { from: "adaptation-shortfall-four-kinds", to: "adaptation-fork-not-ladder", relation: "enables", reason: "결핍의 종류가 달라야 수단이 갈린다는 판단이 서기 때문이다." },
+  { from: "adaptation-fork-not-ladder", to: "adaptation-material-shape", relation: "enables", reason: "수단이 정해지면 그 수단이 요구하는 자료 한 줄의 모양이 정해진다." },
+  { from: "adaptation-material-shape", to: "adaptation-project-lap-files", relation: "prerequisite", reason: "자료의 모양을 알아야 모으기와 형식 맞추기 걸음의 파일이 무엇인지 말할 수 있다." },
+  { from: "base-model-filter-order", to: "open-model-license-three-actions", relation: "prerequisite", reason: "걸러 내는 첫 걸음이 이용 조건 확인이라 라이선스를 읽는 법이 먼저 필요하다." },
+  { from: "open-model-license-three-actions", to: "derivative-model-definition-reading", relation: "extends", reason: "세 행동이 내 어댑터에도 따라오는지는 파생 모델의 정의 조항이 정한다." },
+  { from: "base-model-filter-order", to: "weight-memory-fit-estimate", relation: "enables", reason: "이용 조건을 통과한 후보를 장비 크기로 거르는 두 번째 확인이다." },
+  { from: "weight-memory-fit-estimate", to: "korean-token-efficiency-check", relation: "prerequisite", reason: "장비에 올라가는 후보만 남아야 토크나이저를 세어 볼 후보가 줄어든다." },
+  { from: "korean-token-efficiency-check", to: "chat-template-five-minute-check", relation: "prerequisite", reason: "한국어 확인을 통과한 후보에게만 템플릿 점검을 한다." },
+  { from: "finetuning-record-shape-by-method", to: "finetuning-usable-yield-funnel", relation: "prerequisite", reason: "한 줄의 모양이 정해져야 어떤 기록을 어떻게 거르고 몇 건이 남는지 셀 수 있다." },
+  { from: "finetuning-usable-yield-funnel", to: "finetuning-sample-size-reading", relation: "prerequisite", reason: "걸러 남은 2,200건이 학습 곡선의 출발점이 되는 자료 크기다." },
+  { from: "finetuning-seed-type-list", to: "finetuning-source-ledger", relation: "extends", reason: "직접 쓴 시드도 출처 장부에 같은 방식으로 한 줄씩 적는다." },
+  { from: "robots-txt-not-access-authorization", to: "finetuning-source-ledger", relation: "constrains", reason: "웹 수집 줄은 robots.txt 확인 날짜와 별도로 약관·저작권 확인 결과를 장부에 적어야 한다." },
+  { from: "finetuning-usable-yield-funnel", to: "finetuning-seed-type-list", relation: "contrasts", reason: "깔때기는 이미 있는 기록을 줄이는 길이고 직접 쓰기는 모자란 유형을 채우는 길이다." },
   { from: "synthetic-data-generation-sources", to: "synthetic-diversity-axes-prompt", relation: "extends", reason: "생성 원천을 나눈 원리 위에서 호출마다 무엇을 바꿔 끼울지의 절차를 보인다." },
-  { from: "synthetic-diversity-axes-prompt", to: "synthetic-round-trip-filter", relation: "prerequisite", reason: "다양하게 만든 후보가 있어야 검색으로 되짚어 걸러 낼 대상이 생깁니다." },
-  { from: "synthetic-round-trip-filter", to: "synthetic-sample-pass-rate", relation: "prerequisite", reason: "기계 거름으로 줄인 건수 위에서 사람이 표본 합격률을 잽니다." },
-  { from: "synthetic-sample-pass-rate", to: "synthetic-accumulate-vs-replace", relation: "enables", reason: "합격률로 쓸 수 있는 합성 건수를 어림해야 실제 자료 위에 얼마를 쌓을지 정합니다." },
-  { from: "teacher-output-terms-check", to: "synthetic-accumulate-vs-replace", relation: "constrains", reason: "어떤 교사 모델의 출력을 학습 자료로 쓸 수 있는지가 합성 자료를 쌓을 수 있는 범위를 정합니다." },
-  { from: "annotation-methods", to: "inter-annotator-kappa-start-condition", relation: "extends", reason: "라벨을 누가 붙이느냐의 방법 위에, 붙인 라벨을 믿어도 되는지 재는 카파 절차를 더합니다." },
-  { from: "domain-entity-time-split", to: "source-level-split-before-augmentation", relation: "extends", reason: "그룹·시간 분할의 원리를 문서 조각·대화·합성 쌍의 그룹으로 옮기고 분할과 불리기의 순서를 더합니다." },
-  { from: "deduplication-methods", to: "short-text-shingle-jaccard-limit", relation: "extends", reason: "근접 중복 탐지가 짧은 문장에서 낮은 자카드를 내는 한계와 조각 길이 선택을 손으로 보입니다." },
+  { from: "synthetic-diversity-axes-prompt", to: "synthetic-round-trip-filter", relation: "prerequisite", reason: "다양하게 만든 후보가 있어야 검색으로 되짚어 걸러 낼 대상이 생긴다." },
+  { from: "synthetic-round-trip-filter", to: "synthetic-sample-pass-rate", relation: "prerequisite", reason: "기계 거름으로 줄인 건수 위에서 사람이 표본 합격률을 잰다." },
+  { from: "synthetic-sample-pass-rate", to: "synthetic-accumulate-vs-replace", relation: "enables", reason: "합격률로 쓸 수 있는 합성 건수를 어림해야 실제 자료 위에 얼마를 쌓을지 정한다." },
+  { from: "teacher-output-terms-check", to: "synthetic-accumulate-vs-replace", relation: "constrains", reason: "어떤 교사 모델의 출력을 학습 자료로 쓸 수 있는지가 합성 자료를 쌓을 수 있는 범위를 정한다." },
+  { from: "annotation-methods", to: "inter-annotator-kappa-start-condition", relation: "extends", reason: "라벨을 누가 붙이느냐의 방법 위에, 붙인 라벨을 믿어도 되는지 재는 카파 절차를 더한다." },
+  { from: "domain-entity-time-split", to: "source-level-split-before-augmentation", relation: "extends", reason: "그룹·시간 분할의 원리를 문서 조각·대화·합성 쌍의 그룹으로 옮기고 분할과 불리기의 순서를 더한다." },
+  { from: "deduplication-methods", to: "short-text-shingle-jaccard-limit", relation: "extends", reason: "근접 중복 탐지가 짧은 문장에서 낮은 자카드를 내는 한계와 조각 길이 선택을 손으로 보인다." },
   { from: "pii-detection-and-data-minimization", to: "pii-placeholder-substitution-residual-check", relation: "extends", reason: "개인정보 탐지의 원칙을 학습 자료의 치환 방식과 잔존 표본 검사 절차로 구체화한다." },
-  { from: "short-text-shingle-jaccard-limit", to: "source-level-split-before-augmentation", relation: "enables", reason: "분할 뒤 두 쪽 사이의 근접 중복 검사가 이 한계를 알고 문턱을 정해야 평가 누출을 잡습니다." },
-  { from: "source-level-split-before-augmentation", to: "train-vs-production-distribution-table", relation: "prerequisite", reason: "분할이 확정된 학습 파일이 있어야 운영 표본과 나란히 놓을 분포 표를 채울 수 있습니다." },
-  { from: "pii-placeholder-substitution-residual-check", to: "inter-annotator-kappa-start-condition", relation: "prerequisite", reason: "사람이 쌍을 읽어 라벨을 붙이기 전에 개인정보를 가려야 검수자에게 노출되지 않습니다." },
-  { from: "train-vs-production-distribution-table", to: "finetuning-data-check-order-and-card", relation: "extends", reason: "분포 표의 결과가 점검 순서의 마지막과 설명 카드의 알려진 쏠림 칸이 됩니다." },
+  { from: "short-text-shingle-jaccard-limit", to: "source-level-split-before-augmentation", relation: "enables", reason: "분할 뒤 두 쪽 사이의 근접 중복 검사가 이 한계를 알고 문턱을 정해야 평가 누출을 잡는다." },
+  { from: "source-level-split-before-augmentation", to: "train-vs-production-distribution-table", relation: "prerequisite", reason: "분할이 확정된 학습 파일이 있어야 운영 표본과 나란히 놓을 분포 표를 채울 수 있다." },
+  { from: "pii-placeholder-substitution-residual-check", to: "inter-annotator-kappa-start-condition", relation: "prerequisite", reason: "사람이 쌍을 읽어 라벨을 붙이기 전에 개인정보를 가려야 검수자에게 노출되지 않는다." },
+  { from: "train-vs-production-distribution-table", to: "finetuning-data-check-order-and-card", relation: "extends", reason: "분포 표의 결과가 점검 순서의 마지막과 설명 카드의 알려진 쏠림 칸이 된다." },
   { from: "demonstration", to: "training-jsonl-line-shapes", relation: "extends", reason: "역할·템플릿·출처를 가진 시연 예가 실제 파일에서 어떤 한 줄 모양이 되는지 네 가지로 보여 준다." },
   { from: "tokenizer-pipeline-contract", to: "chat-template-same-conversation-different-string", relation: "extends", reason: "토크나이저의 special token 계약 위에, 대화 목록을 문자열로 바꾸는 템플릿이 얹힌다." },
   { from: "response-loss-mask", to: "loss-position-by-data-shape-and-trl-options", relation: "extends", reason: "응답에만 손실을 거는 원리를 자료 모양별 학습기 설정과 기본값으로 옮긴다." },
-  { from: "training-jsonl-line-shapes", to: "chat-template-same-conversation-different-string", relation: "prerequisite", reason: "한 줄의 messages가 있어야 템플릿이 그것을 문자열로 바꿉니다." },
-  { from: "chat-template-same-conversation-different-string", to: "template-string-token-label-readback", relation: "prerequisite", reason: "템플릿이 만든 문자열이 있어야 토큰과 라벨로 풀어 읽을 수 있습니다." },
-  { from: "template-string-token-label-readback", to: "chat-template-mistakes-symptom-to-cause", relation: "enables", reason: "풀어 읽어 끝 표지와 라벨을 찍어 보면 표의 증상을 원인으로 좁힐 수 있습니다." },
-  { from: "template-string-token-label-readback", to: "loss-position-by-data-shape-and-trl-options", relation: "enables", reason: "라벨이 살아 있는 칸을 읽어야 설정한 손실 자리가 의도대로인지 확인합니다." },
-  { from: "loss-position-by-data-shape-and-trl-options", to: "multi-turn-loss-turns-and-system-prompt-variety", relation: "extends", reason: "자료 모양별 손실 자리의 규칙을 여러 차례 대화의 어느 답에 걸지로 확장합니다." },
-  { from: "lora-training-memory-estimate", to: "oom-reduction-order", relation: "enables", reason: "어느 항목이 길이와 배치에 비례하는지 알아야 줄일 순서를 정할 수 있습니다." },
+  { from: "training-jsonl-line-shapes", to: "chat-template-same-conversation-different-string", relation: "prerequisite", reason: "한 줄의 messages가 있어야 템플릿이 그것을 문자열로 바꾼다." },
+  { from: "chat-template-same-conversation-different-string", to: "template-string-token-label-readback", relation: "prerequisite", reason: "템플릿이 만든 문자열이 있어야 토큰과 라벨로 풀어 읽을 수 있다." },
+  { from: "template-string-token-label-readback", to: "chat-template-mistakes-symptom-to-cause", relation: "enables", reason: "풀어 읽어 끝 표지와 라벨을 찍어 보면 표의 증상을 원인으로 좁힐 수 있다." },
+  { from: "template-string-token-label-readback", to: "loss-position-by-data-shape-and-trl-options", relation: "enables", reason: "라벨이 살아 있는 칸을 읽어야 설정한 손실 자리가 의도대로인지 확인한다." },
+  { from: "loss-position-by-data-shape-and-trl-options", to: "multi-turn-loss-turns-and-system-prompt-variety", relation: "extends", reason: "자료 모양별 손실 자리의 규칙을 여러 차례 대화의 어느 답에 걸지로 확장한다." },
+  { from: "lora-training-memory-estimate", to: "oom-reduction-order", relation: "enables", reason: "어느 항목이 길이와 배치에 비례하는지 알아야 줄일 순서를 정할 수 있다." },
   { from: "gradient-accumulation", to: "oom-reduction-order", relation: "enables", reason: "기울기를 누적하면 한 번에 읽는 배치를 줄여도 실효 배치 크기를 유지할 수 있다." },
-  { from: "oom-reduction-order", to: "peft-trainer-config-defaults", relation: "prerequisite", reason: "줄이기로 정한 길이와 배치가 설정 한 장의 값으로 들어갑니다." },
-  { from: "peft-trainer-config-defaults", to: "finetune-step-count-and-log-check", relation: "prerequisite", reason: "설정의 배치와 에폭과 예열이 스텝 수 계산의 입력입니다." },
-  { from: "finetune-step-count-and-log-check", to: "loss-curve-failure-reading", relation: "prerequisite", reason: "로그가 계산과 맞는지 확인한 뒤에 곡선 모양을 해석해야 설정 오류와 학습 문제를 구분합니다." },
+  { from: "oom-reduction-order", to: "peft-trainer-config-defaults", relation: "prerequisite", reason: "줄이기로 정한 길이와 배치가 설정 한 장의 값으로 들어간다." },
+  { from: "peft-trainer-config-defaults", to: "finetune-step-count-and-log-check", relation: "prerequisite", reason: "설정의 배치와 에폭과 예열이 스텝 수 계산의 입력이다." },
+  { from: "finetune-step-count-and-log-check", to: "loss-curve-failure-reading", relation: "prerequisite", reason: "로그가 계산과 맞는지 확인한 뒤에 곡선 모양을 해석해야 설정 오류와 학습 문제를 구분한다." },
   { from: "learning-rate", to: "loss-curve-failure-reading", relation: "constrains", reason: "곡선 모양은 학습률에 가장 민감해서 학습률 후보를 둘 이상 돌려 비교한다." },
-  { from: "acceptance-criteria-before-training", to: "adaptation-baseline-ladder", relation: "prerequisite", reason: "기준에 적은 기준선이 어느 줄인지 알아야 사다리에서 무엇과 견줄지 정해집니다." },
-  { from: "adaptation-baseline-ladder", to: "eval-set-size-confidence-interval", relation: "prerequisite", reason: "사다리의 점수 차이가 오차 안인지 보려면 건수별 오차를 알아야 합니다." },
-  { from: "eval-set-size-confidence-interval", to: "paired-discordant-binomial-comparison", relation: "extends", reason: "구간이 겹칠 때 같은 문항 짝 비교가 더 날카롭게 구분합니다." },
-  { from: "paired-discordant-binomial-comparison", to: "regression-and-forgetting-gates", relation: "enables", reason: "하락의 유의성을 짝 비교로 재서 망각 묶음의 합격선을 판정합니다." },
-  { from: "eval-set-leakage-prevention", to: "adaptation-baseline-ladder", relation: "constrains", reason: "평가 문항이 새면 사다리의 모든 줄이 의미를 잃습니다." },
+  { from: "acceptance-criteria-before-training", to: "adaptation-baseline-ladder", relation: "prerequisite", reason: "기준에 적은 기준선이 어느 줄인지 알아야 사다리에서 무엇과 견줄지 정해진다." },
+  { from: "adaptation-baseline-ladder", to: "eval-set-size-confidence-interval", relation: "prerequisite", reason: "사다리의 점수 차이가 오차 안인지 보려면 건수별 오차를 알아야 한다." },
+  { from: "eval-set-size-confidence-interval", to: "paired-discordant-binomial-comparison", relation: "extends", reason: "구간이 겹칠 때 같은 문항 짝 비교가 더 날카롭게 구분한다." },
+  { from: "paired-discordant-binomial-comparison", to: "regression-and-forgetting-gates", relation: "enables", reason: "하락의 유의성을 짝 비교로 재서 망각 묶음의 합격선을 판정한다." },
+  { from: "eval-set-leakage-prevention", to: "adaptation-baseline-ladder", relation: "constrains", reason: "평가 문항이 새면 사다리의 모든 줄이 뜻을 잃는다." },
   { from: "test-set-reuse-contamination", to: "eval-set-leakage-prevention", relation: "extends", reason: "평가셋을 반복해 건드리는 길을 이 글의 누출 네 길 가운데 하나로 다룬다." },
-  { from: "split-class-prior-shift-check", to: "label-count-learning-curve", relation: "prerequisite", reason: "시험셋의 범주 비율이 학습과 다르다는 것을 알아야 곡선의 지표를 매크로 F1로 고를 수 있습니다." },
-  { from: "near-duplicate-label-conflict", to: "label-count-learning-curve", relation: "constrains", reason: "라벨이 충돌하는 근접 중복은 곡선의 오른쪽 점에서 점수 천장을 낮춥니다." },
-  { from: "label-count-learning-curve", to: "few-label-pair-expansion", relation: "extends", reason: "곡선의 맨 왼쪽(범주당 8건)이 모자랄 때 쓰는 대안입니다." },
-  { from: "label-count-learning-curve", to: "small-classifier-win-conditions", relation: "prerequisite", reason: "라벨 수백 건이 가능한지와 어디서 포화하는지가 이기는 조건의 한 축입니다." },
-  { from: "in-batch-negative-sampling", to: "easy-negative-vanishing-gradient", relation: "extends", reason: "배치 안 음성 예의 소프트맥스가 음성이 멀수록 기울기를 잃는다는 계산이 어려운 음성 예가 필요한 이유입니다." },
-  { from: "easy-negative-vanishing-gradient", to: "positive-aware-margin-mining", relation: "prerequisite", reason: "쉬운 음성 예가 배울 것이 없다는 계산 위에서 정답에 가까운 후보를 고르되 정답 같은 것은 거르는 마진 규칙을 씁니다." },
-  { from: "retrieval-eval-article-exclusion-split", to: "judged-plus-distractor-eval-corpus", relation: "prerequisite", reason: "학습에서 뺀 문서 위에서 줄인 평가 말뭉치를 만들어야 점수가 학습 쪽 문단을 외운 효과와 섞이지 않습니다." },
-  { from: "base-model-eval-data-overlap-check", to: "retrieval-eval-article-exclusion-split", relation: "constrains", reason: "기반 모델이 이미 본 자료를 확인한 뒤에야 어느 학습 쌍이 새 정보인지 가를 수 있습니다." },
-  { from: "judged-plus-distractor-eval-corpus", to: "embedding-reindex-cost-estimate", relation: "contrasts", reason: "평가는 줄인 말뭉치 3만여 개로 하지만 배포 때의 색인 재생성은 150만 문단 전체라는 규모 차이를 견적으로 보입니다." },
-  { from: "grounded-qa-acceptance-criteria", to: "grounded-qa-data-funnel", relation: "constrains", reason: "학습 전에 적은 시험 구성(답 불가 16%, 법률 단위 분할)이 자료를 어떻게 나누고 몇 건 더할지를 정합니다." },
-  { from: "grounded-qa-data-funnel", to: "grounded-answer-line-format", relation: "prerequisite", reason: "깔때기를 지난 건이 파일 한 줄의 모양으로 쓰입니다." },
-  { from: "grounded-answer-line-format", to: "gold-position-balance", relation: "extends", reason: "meta에 적은 정답 위치로 위치 분포를 셉니다." },
-  { from: "grounded-answer-line-format", to: "truncation-drops-answer-end", relation: "prerequisite", reason: "답이 줄의 뒤쪽에 있다는 형식이 길이 제한의 위험을 만듭니다." },
-  { from: "grounded-qa-acceptance-criteria", to: "heldout-law-slice-gap", relation: "extends", reason: "여섯 기준 중 마지막 기준이 법률별 격차이고, 평균만 보면 가려지는 암기를 잡습니다." },
-  { from: "synthetic-diversity-axes-prompt", to: "synthetic-seed-expansion-overlap-check", relation: "prerequisite", reason: "다양하게 만든 후보가 시드와 얼마나 겹치는지는 후보가 있어야 잴 수 있습니다." },
-  { from: "late-order-decision-questions", to: "late-order-deterministic-line-key", relation: "prerequisite", reason: "질문에서 명사를 뽑아야 개체와 그 키를 정할 수 있습니다." },
-  { from: "late-order-deterministic-line-key", to: "late-order-relation-with-quantity", relation: "prerequisite", reason: "개체와 키가 정해져야 사이에 수량이 붙는 관계를 어떻게 둘지 논할 수 있습니다." },
-  { from: "late-order-deterministic-line-key", to: "late-order-source-key-mismatch", relation: "prerequisite", reason: "정본 키의 모양을 알아야 원천의 어긋난 키를 그쪽으로 맞춥니다." },
-  { from: "late-order-source-key-mismatch", to: "late-order-hand-calculation", relation: "prerequisite", reason: "키가 맞아야 발주와 주문 라인이 이어져 손계산의 입력이 모입니다." },
-  { from: "late-order-hand-calculation", to: "late-order-silent-miss", relation: "extends", reason: "손계산의 날짜 덧셈과 빈 값 비교가 엔진에서 어떻게 틀리는지 이어서 봅니다." },
-  { from: "ontology-competency-question-conditions", to: "ontology-entity-three-tests", relation: "prerequisite", reason: "개체 판정 세 질문의 셋째가 '질문의 답에 행으로 나오는가'라서 질문이 먼저 정해져야 합니다." },
-  { from: "ontology-entity-three-tests", to: "ontology-event-state-role-choice", relation: "extends", reason: "개체로 거른 뒤 남는 애매한 후보(사건·상태·역할)를 같은 질문 기준으로 가립니다." },
-  { from: "ontology-entity-three-tests", to: "ontology-link-cardinality-from-rules", relation: "prerequisite", reason: "관계는 개체가 정해진 뒤 그 사이의 선을 정하는 일입니다." },
-  { from: "ontology-link-cardinality-from-rules", to: "ontology-business-naming", relation: "extends", reason: "선마다 양쪽 이름을 짓는 일이 업무 말로 이름을 짓는 규칙의 일부입니다." },
-  { from: "ontology-business-naming", to: "ontology-design-drill-human-agent", relation: "evaluates", reason: "검증에서 사람이 못 찾으면 고치는 첫 자리가 이름·별칭·설명입니다." },
-  { from: "ontology-competency-question-conditions", to: "ontology-design-drill-human-agent", relation: "enables", reason: "정답 사례가 있는 질문이어야 사람과 에이전트의 답을 채점할 수 있습니다." },
-  { from: "primary-key-deterministic-stable", to: "surrogate-key-anchor-saved-in-crosswalk", relation: "prerequisite", reason: "키의 세 조건을 알아야 자연 키와 대리 키 중 무엇을 쓸지 고를 수 있습니다." },
-  { from: "surrogate-key-anchor-saved-in-crosswalk", to: "source-key-crosswalk", relation: "prerequisite", reason: "발급한 대리 키를 저장하고 원천 키와 잇는 자리가 대응표입니다." },
-  { from: "source-key-crosswalk", to: "unit-conversion-and-null-meaning", relation: "extends", reason: "키가 정해진 뒤 그 객체에 붙는 값의 단위와 빈 값을 정합니다." },
-  { from: "unit-conversion-and-null-meaning", to: "valid-time-and-record-time", relation: "prerequisite", reason: "값이 정리돼야 값마다 두 시간 축을 붙일 수 있습니다." },
-  { from: "valid-time-and-record-time", to: "history-three-methods-and-version-object-trap", relation: "prerequisite", reason: "두 시간 축을 알아야 이력 세 방법의 차이와 버전 객체의 모호함이 보입니다." },
-  { from: "history-three-methods-and-version-object-trap", to: "today-dependent-derived-value", relation: "extends", reason: "이력이 쌓인 값에서 오늘 날짜에 기대는 값은 따로 읽을 때 계산합니다." },
-  { from: "source-system-intake-questions", to: "source-to-object-pipeline-layers", relation: "prerequisite", reason: "원천마다 키·삭제·주인을 적어 두어야 어느 층에서 무엇을 맞출지 정할 수 있습니다." },
-  { from: "source-to-object-pipeline-layers", to: "key-normalization-before-matching", relation: "prerequisite", reason: "정제 층에서 형식을 맞춘 뒤에야 통합 층의 비교가 의미를 가집니다." },
-  { from: "key-normalization-before-matching", to: "blocking-pair-count-reduction", relation: "prerequisite", reason: "정규화한 값으로 차단 조건을 만듭니다." },
-  { from: "blocking-pair-count-reduction", to: "fellegi-sunter-weight-sum", relation: "prerequisite", reason: "차단을 통과한 후보 쌍에만 점수를 매깁니다." },
-  { from: "fellegi-sunter-weight-sum", to: "merge-threshold-from-error-cost", relation: "prerequisite", reason: "점수로 얻은 확률에 문턱을 대어 자동·사람·기각을 나눕니다." },
-  { from: "merge-threshold-from-error-cost", to: "quality-gate-failing-rows-quarantine", relation: "extends", reason: "맞춘 결과도 관문의 검사를 통과해야 객체가 됩니다." },
-  { from: "quality-gate-failing-rows-quarantine", to: "source-error-four-fixes", relation: "extends", reason: "관문이 잡은 틀린 값을 어디서 고칠지가 네 가지 길입니다." },
-  { from: "ontology-action-design-five-questions", to: "ontology-writeback-three-routes", relation: "prerequisite", reason: "행위의 넷째 질문(원 시스템으로 어떻게 돌아가나)의 답이 세 갈래입니다." },
-  { from: "ontology-writeback-three-routes", to: "ontology-writeback-first-gap", relation: "prerequisite", reason: "외부를 먼저 부르는 길을 골랐을 때의 순서와 구멍을 이어서 다룹니다." },
-  { from: "ontology-writeback-first-gap", to: "ontology-reconciliation-job", relation: "enables", reason: "외부 성공·내부 실패가 남기 때문에 대사 작업이 필요합니다." },
-  { from: "ontology-writeback-three-routes", to: "ontology-edit-source-merge", relation: "extends", reason: "배치로 원천에 반영되기 전까지 편집값과 원천 값이 겨루는 창이 생깁니다." },
-  { from: "ontology-read-write-permission-split", to: "ontology-propose-approve-execute", relation: "constrains", reason: "승인 한도와 제출자 ≠ 제안자 조건이 제출 기준에 쓰는 규칙입니다." },
-  { from: "field-first-visit-four-people", to: "field-access-narrow-pincer", relation: "prerequisite", reason: "첫 방문에서 데이터 주인과 보안 담당을 알아야 무엇을 좁혀 신청할지 정해집니다." },
-  { from: "field-access-narrow-pincer", to: "field-first-data-throwaway-validation", relation: "prerequisite", reason: "계정이 열려야 실데이터를 이어 일치율을 잴 수 있습니다." },
-  { from: "field-first-data-throwaway-validation", to: "field-exception-type-reporting", relation: "prerequisite", reason: "첫 연결로 얇은 조각이 돈 뒤에야 정답 사례를 늘려 예외 유형을 찾습니다." },
-  { from: "field-exception-type-reporting", to: "field-autonomy-widening", relation: "prerequisite", reason: "예외 유형을 풀어 추천의 품질을 높인 뒤에 담당자에게 제안을 보입니다." },
-  { from: "field-autonomy-widening", to: "field-handoff-five-bundles", relation: "prerequisite", reason: "맡기는 범위가 넓어진 뒤에야 넘길 규칙과 절차서의 내용이 정해집니다." },
-  { from: "field-twelve-week-allocation", to: "field-first-visit-four-people", relation: "extends", reason: "주차 표의 1주 칸이 첫 방문의 질문과 남기는 것을 가리킵니다." },
-  { from: "field-twelve-week-allocation", to: "field-handoff-five-bundles", relation: "extends", reason: "주차 표의 마지막 칸이 인계 다섯 묶음을 가리킵니다." },
-  { from: "own-corpus-token-count-procedure", to: "context-window-truncation-share", relation: "enables", reason: "내 문서의 글자당 토큰을 세어야 최대 길이 칸에서 잘리는 몫을 계산할 수 있습니다." },
-  { from: "own-corpus-token-count-procedure", to: "tokenizer-roundtrip-and-normalization-check", relation: "prerequisite", reason: "토큰 수를 센 뒤 같은 코드에 디코딩을 더해 원문이 돌아오는지 봅니다." },
-  { from: "added-token-embedding-row", to: "new-token-init-and-trainable-row", relation: "prerequisite", reason: "새 줄이 비어 있다는 사실이 초기화와 학습 대상 지정의 이유입니다." },
-  { from: "new-token-init-and-trainable-row", to: "when-not-to-add-tokens", relation: "extends", reason: "줄을 채우고 학습하는 비용을 알면 더하지 않는 편이 나은 경우를 가릴 수 있습니다." },
-  { from: "new-tokenizer-training-choices", to: "tokenizer-swap-id-row-mismatch", relation: "extends", reason: "새 어휘를 만든 뒤 기반 모델에 붙일 수 없는 이유가 번호와 줄의 대응입니다." },
+  { from: "split-class-prior-shift-check", to: "label-count-learning-curve", relation: "prerequisite", reason: "시험셋의 범주 비율이 학습과 다르다는 것을 알아야 곡선의 지표를 매크로 F1로 고를 수 있다." },
+  { from: "near-duplicate-label-conflict", to: "label-count-learning-curve", relation: "constrains", reason: "라벨이 충돌하는 근접 중복은 곡선의 오른쪽 점에서 점수 천장을 낮춘다." },
+  { from: "label-count-learning-curve", to: "few-label-pair-expansion", relation: "extends", reason: "곡선의 맨 왼쪽(범주당 8건)이 모자랄 때 쓰는 대안이다." },
+  { from: "label-count-learning-curve", to: "small-classifier-win-conditions", relation: "prerequisite", reason: "라벨 수백 건이 가능한지와 어디서 포화하는지가 이기는 조건의 한 축이다." },
+  { from: "in-batch-negative-sampling", to: "easy-negative-vanishing-gradient", relation: "extends", reason: "배치 안 음성 예의 소프트맥스가 음성이 멀수록 기울기를 잃는다는 계산이 어려운 음성 예가 필요한 이유다." },
+  { from: "easy-negative-vanishing-gradient", to: "positive-aware-margin-mining", relation: "prerequisite", reason: "쉬운 음성 예가 배울 것이 없다는 계산 위에서 정답에 가까운 후보를 고르되 정답 같은 것은 거르는 마진 규칙을 쓴다." },
+  { from: "retrieval-eval-article-exclusion-split", to: "judged-plus-distractor-eval-corpus", relation: "prerequisite", reason: "학습에서 뺀 문서 위에서 줄인 평가 말뭉치를 만들어야 점수가 학습 쪽 문단을 외운 효과와 섞이지 않는다." },
+  { from: "base-model-eval-data-overlap-check", to: "retrieval-eval-article-exclusion-split", relation: "constrains", reason: "기반 모델이 이미 본 자료를 확인한 뒤에야 어느 학습 쌍이 새 정보인지 가를 수 있다." },
+  { from: "judged-plus-distractor-eval-corpus", to: "embedding-reindex-cost-estimate", relation: "contrasts", reason: "평가는 줄인 말뭉치 3만여 개로 하지만 배포 때의 색인 재생성은 150만 문단 전체라는 규모 차이를 견적으로 보인다." },
+  { from: "grounded-qa-acceptance-criteria", to: "grounded-qa-data-funnel", relation: "constrains", reason: "학습 전에 적은 시험 구성(답 불가 16%, 법률 단위 분할)이 자료를 어떻게 나누고 몇 건 더할지를 정한다." },
+  { from: "grounded-qa-data-funnel", to: "grounded-answer-line-format", relation: "prerequisite", reason: "깔때기를 지난 건이 파일 한 줄의 모양으로 쓰인다." },
+  { from: "grounded-answer-line-format", to: "gold-position-balance", relation: "extends", reason: "meta에 적은 정답 위치로 위치 분포를 센다." },
+  { from: "grounded-answer-line-format", to: "truncation-drops-answer-end", relation: "prerequisite", reason: "답이 줄의 뒤쪽에 있다는 형식이 길이 제한의 위험을 만든다." },
+  { from: "grounded-qa-acceptance-criteria", to: "heldout-law-slice-gap", relation: "extends", reason: "여섯 기준 중 마지막 기준이 법률별 격차이고, 평균만 보면 가려지는 암기를 잡는다." },
+  { from: "synthetic-diversity-axes-prompt", to: "synthetic-seed-expansion-overlap-check", relation: "prerequisite", reason: "다양하게 만든 후보가 시드와 얼마나 겹치는지는 후보가 있어야 잴 수 있다." },
+  { from: "late-order-decision-questions", to: "late-order-deterministic-line-key", relation: "prerequisite", reason: "질문에서 명사를 뽑아야 개체와 그 키를 정할 수 있다." },
+  { from: "late-order-deterministic-line-key", to: "late-order-relation-with-quantity", relation: "prerequisite", reason: "개체와 키가 정해져야 사이에 수량이 붙는 관계를 어떻게 둘지 논할 수 있다." },
+  { from: "late-order-deterministic-line-key", to: "late-order-source-key-mismatch", relation: "prerequisite", reason: "정본 키의 모양을 알아야 원천의 어긋난 키를 그쪽으로 맞춘다." },
+  { from: "late-order-source-key-mismatch", to: "late-order-hand-calculation", relation: "prerequisite", reason: "키가 맞아야 발주와 주문 라인이 이어져 손계산의 입력이 모인다." },
+  { from: "late-order-hand-calculation", to: "late-order-silent-miss", relation: "extends", reason: "손계산의 날짜 덧셈과 빈 값 비교가 엔진에서 어떻게 틀리는지 이어서 본다." },
+  { from: "ontology-competency-question-conditions", to: "ontology-entity-three-tests", relation: "prerequisite", reason: "개체 판정 세 질문의 셋째가 '질문의 답에 행으로 나오는가'라서 질문이 먼저 정해져야 한다." },
+  { from: "ontology-entity-three-tests", to: "ontology-event-state-role-choice", relation: "extends", reason: "개체로 거른 뒤 남는 애매한 후보(사건·상태·역할)를 같은 질문 기준으로 가린다." },
+  { from: "ontology-entity-three-tests", to: "ontology-link-cardinality-from-rules", relation: "prerequisite", reason: "관계는 개체가 정해진 뒤 그 사이의 선을 정하는 일이다." },
+  { from: "ontology-link-cardinality-from-rules", to: "ontology-business-naming", relation: "extends", reason: "선마다 양쪽 이름을 짓는 일이 업무 말로 이름을 짓는 규칙의 일부다." },
+  { from: "ontology-business-naming", to: "ontology-design-drill-human-agent", relation: "evaluates", reason: "검증에서 사람이 못 찾으면 고치는 첫 자리가 이름·별칭·설명이다." },
+  { from: "ontology-competency-question-conditions", to: "ontology-design-drill-human-agent", relation: "enables", reason: "정답 사례가 있는 질문이어야 사람과 에이전트의 답을 채점할 수 있다." },
+  { from: "primary-key-deterministic-stable", to: "surrogate-key-anchor-saved-in-crosswalk", relation: "prerequisite", reason: "키의 세 조건을 알아야 자연 키와 대리 키 중 무엇을 쓸지 고를 수 있다." },
+  { from: "surrogate-key-anchor-saved-in-crosswalk", to: "source-key-crosswalk", relation: "prerequisite", reason: "발급한 대리 키를 저장하고 원천 키와 잇는 자리가 대응표다." },
+  { from: "source-key-crosswalk", to: "unit-conversion-and-null-meaning", relation: "extends", reason: "키가 정해진 뒤 그 객체에 붙는 값의 단위와 빈 값을 정한다." },
+  { from: "unit-conversion-and-null-meaning", to: "valid-time-and-record-time", relation: "prerequisite", reason: "값이 정리돼야 값마다 두 시간 축을 붙일 수 있다." },
+  { from: "valid-time-and-record-time", to: "history-three-methods-and-version-object-trap", relation: "prerequisite", reason: "두 시간 축을 알아야 이력 세 방법의 차이와 버전 객체의 모호함이 보인다." },
+  { from: "history-three-methods-and-version-object-trap", to: "today-dependent-derived-value", relation: "extends", reason: "이력이 쌓인 값에서 오늘 날짜에 기대는 값은 따로 읽을 때 계산한다." },
+  { from: "source-system-intake-questions", to: "source-to-object-pipeline-layers", relation: "prerequisite", reason: "원천마다 키·삭제·주인을 적어 두어야 어느 층에서 무엇을 맞출지 정할 수 있다." },
+  { from: "source-to-object-pipeline-layers", to: "key-normalization-before-matching", relation: "prerequisite", reason: "정제 층에서 형식을 맞춘 뒤라야 통합 층의 비교가 의미를 가진다." },
+  { from: "key-normalization-before-matching", to: "blocking-pair-count-reduction", relation: "prerequisite", reason: "정규화한 값으로 차단 조건을 만든다." },
+  { from: "blocking-pair-count-reduction", to: "fellegi-sunter-weight-sum", relation: "prerequisite", reason: "차단을 통과한 후보 쌍에만 점수를 매긴다." },
+  { from: "fellegi-sunter-weight-sum", to: "merge-threshold-from-error-cost", relation: "prerequisite", reason: "점수로 얻은 확률에 문턱을 대어 자동·사람·기각을 나눈다." },
+  { from: "merge-threshold-from-error-cost", to: "quality-gate-failing-rows-quarantine", relation: "extends", reason: "맞춘 결과도 관문의 검사를 통과해야 객체가 된다." },
+  { from: "quality-gate-failing-rows-quarantine", to: "source-error-four-fixes", relation: "extends", reason: "관문이 잡은 틀린 값을 어디서 고칠지가 네 가지 길이다." },
+  { from: "ontology-action-design-five-questions", to: "ontology-writeback-three-routes", relation: "prerequisite", reason: "행위의 넷째 질문(원 시스템으로 어떻게 돌아가나)의 답이 세 갈래다." },
+  { from: "ontology-writeback-three-routes", to: "ontology-writeback-first-gap", relation: "prerequisite", reason: "외부를 먼저 부르는 길을 골랐을 때의 순서와 구멍을 이어서 다룬다." },
+  { from: "ontology-writeback-first-gap", to: "ontology-reconciliation-job", relation: "enables", reason: "외부 성공·내부 실패가 남으므로 대사 작업이 필요하다." },
+  { from: "ontology-writeback-three-routes", to: "ontology-edit-source-merge", relation: "extends", reason: "배치로 원천에 반영되기 전까지 편집값과 원천 값이 겨루는 창이 생긴다." },
+  { from: "ontology-read-write-permission-split", to: "ontology-propose-approve-execute", relation: "constrains", reason: "승인 한도와 제출자 ≠ 제안자 조건이 제출 기준에 쓰는 규칙이다." },
+  { from: "field-first-visit-four-people", to: "field-access-narrow-pincer", relation: "prerequisite", reason: "첫 방문에서 데이터 주인과 보안 담당을 알아야 무엇을 좁혀 신청할지 정해진다." },
+  { from: "field-access-narrow-pincer", to: "field-first-data-throwaway-validation", relation: "prerequisite", reason: "계정이 열려야 실데이터를 이어 일치율을 잴 수 있다." },
+  { from: "field-first-data-throwaway-validation", to: "field-exception-type-reporting", relation: "prerequisite", reason: "첫 연결로 얇은 조각이 돈 뒤에야 정답 사례를 늘려 예외 유형을 찾는다." },
+  { from: "field-exception-type-reporting", to: "field-autonomy-widening", relation: "prerequisite", reason: "예외 유형을 풀어 추천의 품질을 높인 뒤에 담당자에게 제안을 보인다." },
+  { from: "field-autonomy-widening", to: "field-handoff-five-bundles", relation: "prerequisite", reason: "맡기는 범위가 넓어진 뒤에야 넘길 규칙과 절차서의 내용이 정해진다." },
+  { from: "field-twelve-week-allocation", to: "field-first-visit-four-people", relation: "extends", reason: "주차 표의 1주 칸이 첫 방문의 질문과 남기는 것을 가리킨다." },
+  { from: "field-twelve-week-allocation", to: "field-handoff-five-bundles", relation: "extends", reason: "주차 표의 마지막 칸이 인계 다섯 묶음을 가리킨다." },
+  { from: "own-corpus-token-count-procedure", to: "context-window-truncation-share", relation: "enables", reason: "내 문서의 글자당 토큰을 세어야 최대 길이 칸에서 잘리는 몫을 계산할 수 있다." },
+  { from: "own-corpus-token-count-procedure", to: "tokenizer-roundtrip-and-normalization-check", relation: "prerequisite", reason: "토큰 수를 센 뒤 같은 코드에 디코딩을 더해 원문이 돌아오는지 본다." },
+  { from: "added-token-embedding-row", to: "new-token-init-and-trainable-row", relation: "prerequisite", reason: "새 줄이 비어 있다는 사실이 초기화와 학습 대상 지정의 이유다." },
+  { from: "new-token-init-and-trainable-row", to: "when-not-to-add-tokens", relation: "extends", reason: "줄을 채우고 학습하는 비용을 알면 더하지 않는 편이 나은 경우를 가릴 수 있다." },
+  { from: "new-tokenizer-training-choices", to: "tokenizer-swap-id-row-mismatch", relation: "extends", reason: "새 어휘를 만든 뒤 기반 모델에 붙일 수 없는 이유가 번호와 줄의 대응이다." },
   { from: "output-training-clause-three-questions", to: "student-model-derivative-by-output-training", relation: "extends", reason: "세 질문 가운데 파생 정의의 문장이 학생 모델에 닿는 방식을 따로 읽습니다." },
   { from: "student-model-derivative-by-output-training", to: "use-vs-distribute-plan-reading", relation: "enables", reason: "학생 모델이 파생이어도 어떤 조건이 걸리는지는 서비스 안과 배포로 나눠 읽어야 가려집니다." },
   { from: "dataset-license-tag-reading", to: "licensing-terms-card-columns", relation: "prerequisite", reason: "조회한 꼬리표와 용도가 카드의 자료 칸이 됩니다." },
   { from: "public-personal-data-legitimate-interest-three", to: "licensing-terms-card-columns", relation: "prerequisite", reason: "근거와 조치와 삭제 단위가 카드의 개인정보 칸이 됩니다." },
   { from: "unicode-normalization", to: "korean-nfc-first-and-token-count", relation: "extends", reason: "정규형의 정의 위에서 한글 자료의 토큰 수 차이와 첫 줄에 둘 정규형을 정한다." },
   { from: "tokenizer-pipeline-contract", to: "korean-nfc-first-and-token-count", relation: "extends", reason: "토크나이저 normalizer 계약을 한글에서 파일을 열어 확인하는 일로 구체화한다." },
-  { from: "korean-nfc-first-and-token-count", to: "nfkc-for-compare-keys-not-training-text", relation: "prerequisite", reason: "NFC로 맞춘 본문 위에서 NFKC를 어디에만 걸지 가려야 합니다." },
-  { from: "nfkc-for-compare-keys-not-training-text", to: "normalize-function-shared-by-training-and-serving", relation: "enables", reason: "본문에 걸 처리와 열쇠에만 걸 처리가 갈려야 한 함수에 모을 항목이 정해집니다." },
-  { from: "normalize-function-shared-by-training-and-serving", to: "paragraph-hangul-ratio-language-check", relation: "prerequisite", reason: "정규화를 먼저 거쳐야 조합형 문단이 한국어 판별에서 사라지지 않습니다." },
-  { from: "normalize-function-shared-by-training-and-serving", to: "korean-six-issues-compare-time-handling", relation: "enables", reason: "함수에 넣지 않고 비교할 때만 손댈 것을 표로 나눌 기준이 생깁니다." },
-  { from: "korean-six-issues-compare-time-handling", to: "morphological-analysis-only-for-lexical-paths", relation: "enables", reason: "조사·어미 결합 항목이 어휘 검색에서만 문제라는 판단이 형태소 분석의 자리를 정합니다." },
-  { from: "bm25-lexical-ranking", to: "morphological-analysis-only-for-lexical-paths", relation: "extends", reason: "낱말 단위 검색이 어디서 조사 때문에 어긋나는지 분석기 출력으로 확인합니다." },
-  { from: "korean-six-issues-compare-time-handling", to: "parsed-document-text-cleanup-for-training", relation: "extends", reason: "정규화가 못 고치는 줄바꿈·머리말 문제를 문서에서 뽑은 글의 정리로 이어 갑니다." },
-  { from: "lora-merge-equivalence", to: "adapter-merge-or-keep-separate-choice", relation: "extends", reason: "합쳐도 같다는 동치 위에서 실제로 합칠지 따로 둘지의 운영 기준을 세웁니다." },
-  { from: "adapter-merge-or-keep-separate-choice", to: "adapter-folder-parameter-size-estimate", relation: "prerequisite", reason: "어댑터가 얼마나 작은 파일인지 알아야 얹어 두는 길의 저장 이득을 셀 수 있습니다." },
-  { from: "lora-requantization-boundary", to: "merge-order-and-half-precision-rounding", relation: "extends", reason: "양자화한 위에 합치지 않는다는 경계를 16비트 병합 순서와 반올림 계산으로 옮깁니다." },
-  { from: "merge-order-and-half-precision-rounding", to: "gguf-convert-then-quantize-commands", relation: "prerequisite", reason: "합친 16비트 모델이 있어야 GGUF 변환과 양자화를 시작합니다." },
-  { from: "adapter-folder-parameter-size-estimate", to: "engine-adapter-load-by-name", relation: "prerequisite", reason: "어댑터 폴더의 랭크와 파일 구성을 알아야 엔진에 올릴 때 랭크 상한을 맞춥니다." },
+  { from: "korean-nfc-first-and-token-count", to: "nfkc-for-compare-keys-not-training-text", relation: "prerequisite", reason: "NFC로 맞춘 본문 위에서 NFKC를 어디에만 걸지 가려야 한다." },
+  { from: "nfkc-for-compare-keys-not-training-text", to: "normalize-function-shared-by-training-and-serving", relation: "enables", reason: "본문에 걸 처리와 열쇠에만 걸 처리가 갈려야 한 함수에 모을 항목이 정해진다." },
+  { from: "normalize-function-shared-by-training-and-serving", to: "paragraph-hangul-ratio-language-check", relation: "prerequisite", reason: "정규화를 먼저 거쳐야 조합형 문단이 한국어 판별에서 사라지지 않는다." },
+  { from: "normalize-function-shared-by-training-and-serving", to: "korean-six-issues-compare-time-handling", relation: "enables", reason: "함수에 넣지 않고 비교할 때만 손댈 것을 표로 나눌 기준이 생긴다." },
+  { from: "korean-six-issues-compare-time-handling", to: "morphological-analysis-only-for-lexical-paths", relation: "enables", reason: "조사·어미 결합 항목이 어휘 검색에서만 문제라는 판단이 형태소 분석의 자리를 정한다." },
+  { from: "bm25-lexical-ranking", to: "morphological-analysis-only-for-lexical-paths", relation: "extends", reason: "낱말 단위 검색이 어디서 조사 때문에 어긋나는지 분석기 출력으로 확인한다." },
+  { from: "korean-six-issues-compare-time-handling", to: "parsed-document-text-cleanup-for-training", relation: "extends", reason: "정규화가 못 고치는 줄바꿈·머리말 문제를 문서에서 뽑은 글의 정리로 이어 간다." },
+  { from: "lora-merge-equivalence", to: "adapter-merge-or-keep-separate-choice", relation: "extends", reason: "합쳐도 같다는 동치 위에서 실제로 합칠지 따로 둘지의 운영 기준을 세운다." },
+  { from: "adapter-merge-or-keep-separate-choice", to: "adapter-folder-parameter-size-estimate", relation: "prerequisite", reason: "어댑터가 얼마나 작은 파일인지 알아야 얹어 두는 길의 저장 이득을 셀 수 있다." },
+  { from: "lora-requantization-boundary", to: "merge-order-and-half-precision-rounding", relation: "extends", reason: "양자화한 위에 합치지 않는다는 경계를 16비트 병합 순서와 반올림 계산으로 옮긴다." },
+  { from: "merge-order-and-half-precision-rounding", to: "gguf-convert-then-quantize-commands", relation: "prerequisite", reason: "합친 16비트 모델이 있어야 GGUF 변환과 양자화를 시작한다." },
+  { from: "adapter-folder-parameter-size-estimate", to: "engine-adapter-load-by-name", relation: "prerequisite", reason: "어댑터 폴더의 랭크와 파일 구성을 알아야 엔진에 올릴 때 랭크 상한을 맞춘다." },
   { from: "multi-lora-serving-and-adapter-switching", to: "engine-adapter-load-by-name", relation: "extends", reason: "엔진 내부의 어댑터 전환을 실제 서버 시작 옵션과 요청 이름으로 옮긴다." },
-  { from: "gguf-convert-then-quantize-commands", to: "served-form-reevaluation-four-checks", relation: "enables", reason: "변환과 양자화를 거친 파일이 있어야 서빙할 모양 그대로 다시 잴 수 있습니다." },
-  { from: "engine-adapter-load-by-name", to: "served-form-reevaluation-four-checks", relation: "enables", reason: "엔진에 올라간 모델에서 템플릿 문자열과 멈춤을 확인합니다." },
-  { from: "served-form-reevaluation-four-checks", to: "adapter-version-bundle-and-rollback", relation: "enables", reason: "서빙한 모양으로 잰 점수가 있어야 한 벌의 기록에 적고 합격 여부로 되돌릴지 정합니다." },
-  { from: "registry-deployment-version-parity", to: "adapter-version-bundle-and-rollback", relation: "extends", reason: "레지스트리와 배포의 판 일치를 어댑터 한 벌의 해시와 이름에 적용합니다." },
-  { from: "adapter-version-bundle-and-rollback", to: "retrain-trigger-by-signal", relation: "enables", reason: "판이 기록되어 있어야 운영 신호로 재학습한 새 판을 이전 판과 견줍니다." },
-  { from: "model-update-cadence-and-knowledge-freshness", to: "retrain-trigger-by-signal", relation: "extends", reason: "얼마나 자주 갱신할지의 일반 원리를 구체적인 신호 표로 옮깁니다." },
-  { from: "fde-decision-behind-the-request", to: "forward-deployed-engineer-role", relation: "enables", reason: "요구서 뒤의 결정을 찾는 첫 일이 이 직무가 요구서를 받는 사람이 아니라 결정을 찾는 사람이라는 정의로 이어집니다." },
-  { from: "forward-deployed-engineer-role", to: "fde-adjacent-role-three-tests", relation: "prerequisite", reason: "직무가 무엇을 하는지 알아야 이웃 직무와 가르는 세 질문을 적용할 수 있습니다." },
-  { from: "fde-engineer-strategist-pair", to: "fde-gravel-to-highway-loop", relation: "prerequisite", reason: "현장에서 문제를 정하고 시제품을 만드는 짝이 있어야 제품에 넘길 임시 해결이 나옵니다." },
-  { from: "fde-gravel-to-highway-loop", to: "fde-consulting-drift-signals", relation: "contrasts", reason: "환류가 도는 한 바퀴와 그 선이 끊긴 컨설팅화가 한 그림의 양쪽입니다." },
-  { from: "fde-growth-number-reading", to: "fde-consulting-drift-signals", relation: "constrains", reason: "증가율과 설문 비율의 한계를 알아야 이 직무가 컨설팅화되었는지 판정하는 숫자를 과하게 믿지 않습니다." },
-  { from: "fde-watch-before-persuade", to: "fde-read-logs-before-metrics", relation: "extends", reason: "옆에서 일하는 모습을 보는 일이 대화 기록을 한 건씩 읽는 일로 이어지고 둘 다 지표나 논거보다 관찰이 먼저입니다." },
-  { from: "fde-pilot-end-terms", to: "fde-exit-layers-portability", relation: "prerequisite", reason: "시범의 끝 조건을 정할 때 나갈 때 반출할 층도 함께 적어야 분쟁이 줄어듭니다." },
-  { from: "fde-case-source-kind-labels", to: "fde-one-paragraph-escalation", relation: "constrains", reason: "올릴 사례가 당사자 글인지 회사 글인지 설문인지에 따라 근거의 무게가 달라집니다." },
-  { from: "fde-production-scope-delete-grace", to: "fde-pilot-end-terms", relation: "constrains", reason: "사고에서 거꾸로 읽은 운영 점검 목록이 시범을 끝낼 때 넘겨받는 조건에 들어갑니다." },
+  { from: "gguf-convert-then-quantize-commands", to: "served-form-reevaluation-four-checks", relation: "enables", reason: "변환과 양자화를 거친 파일이 있어야 서빙할 모양 그대로 다시 잴 수 있다." },
+  { from: "engine-adapter-load-by-name", to: "served-form-reevaluation-four-checks", relation: "enables", reason: "엔진에 올라간 모델에서 템플릿 문자열과 멈춤을 확인한다." },
+  { from: "served-form-reevaluation-four-checks", to: "adapter-version-bundle-and-rollback", relation: "enables", reason: "서빙한 모양으로 잰 점수가 있어야 한 벌의 기록에 적고 합격 여부로 되돌릴지 정한다." },
+  { from: "registry-deployment-version-parity", to: "adapter-version-bundle-and-rollback", relation: "extends", reason: "레지스트리와 배포의 판 일치를 어댑터 한 벌의 해시와 이름에 적용한다." },
+  { from: "adapter-version-bundle-and-rollback", to: "retrain-trigger-by-signal", relation: "enables", reason: "판이 기록되어 있어야 운영 신호로 재학습한 새 판을 이전 판과 견준다." },
+  { from: "model-update-cadence-and-knowledge-freshness", to: "retrain-trigger-by-signal", relation: "extends", reason: "얼마나 자주 갱신할지의 일반 원리를 구체적인 신호 표로 옮긴다." },
+  { from: "fde-decision-behind-the-request", to: "forward-deployed-engineer-role", relation: "enables", reason: "요구서 뒤의 결정을 찾는 첫 일이, 이 직무가 요구서를 받는 사람이 아니라 결정을 찾는 사람이라는 정의로 이어진다." },
+  { from: "forward-deployed-engineer-role", to: "fde-adjacent-role-three-tests", relation: "prerequisite", reason: "직무가 무엇을 하는지 알아야 이웃 직무와 가르는 세 질문을 적용할 수 있다." },
+  { from: "fde-engineer-strategist-pair", to: "fde-gravel-to-highway-loop", relation: "prerequisite", reason: "현장에서 문제를 정하고 시제품을 만드는 짝이 있어야 제품에 넘길 임시 해결이 나온다." },
+  { from: "fde-gravel-to-highway-loop", to: "fde-consulting-drift-signals", relation: "contrasts", reason: "환류가 도는 한 바퀴와 그 선이 끊긴 컨설팅화가 한 그림의 양쪽이다." },
+  { from: "fde-growth-number-reading", to: "fde-consulting-drift-signals", relation: "constrains", reason: "증가율과 설문 비율의 한계를 알아야 이 직무가 컨설팅화되었는지 판정하는 숫자를 과하게 믿지 않는다." },
+  { from: "fde-watch-before-persuade", to: "fde-read-logs-before-metrics", relation: "extends", reason: "옆에서 일하는 모습을 보는 일이 대화 기록을 한 건씩 읽는 일로 이어지고, 둘 다 지표나 논거보다 관찰이 먼저다." },
+  { from: "fde-pilot-end-terms", to: "fde-exit-layers-portability", relation: "prerequisite", reason: "시범의 끝 조건을 정할 때 나갈 때 반출할 층도 함께 적어야 분쟁이 줄어든다." },
+  { from: "fde-case-source-kind-labels", to: "fde-one-paragraph-escalation", relation: "constrains", reason: "올릴 사례가 당사자 글인지 회사 글인지 설문인지에 따라 근거의 무게가 달라진다." },
+  { from: "fde-production-scope-delete-grace", to: "fde-pilot-end-terms", relation: "constrains", reason: "사고에서 거꾸로 읽은 운영 점검 목록이 시범을 끝낼 때 넘겨받는 조건에 들어간다." },
   { from: "three-quantities-total-active-per-task", to: "efficiency-gain-four-places", relation: "prerequisite", reason: "줄어드는 양이 셋으로 갈린다는 이해가 있어야 수단을 네 곳으로 나눠 어느 숫자를 줄이는지 붙일 수 있다." },
   { from: "three-quantities-total-active-per-task", to: "weights-read-per-solved-task-ledger", relation: "prerequisite", reason: "세 숫자가 서로 다른 항이어야 한 줄 장부에서 곱해 비교할 수 있다." },
   { from: "weights-read-per-solved-task-ledger", to: "efficiency-gains-multiply-or-cancel", relation: "enables", reason: "장부에서 활성량·비트·토큰 수의 항이 곱으로 이어지는 것을 보아야 어떤 조합이 쌓이고 어떤 조합이 상쇄되는지 말할 수 있다." },
   { from: "efficiency-gains-multiply-or-cancel", to: "efficiency-claim-five-questions", relation: "prerequisite", reason: "겹침이 조건에 따라 달라진다는 점이 배치·맥락·기준선을 묻는 점검의 이유가 된다." },
   { from: "decode-memory-bound-regime", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "decode가 메모리에 묶인다는 사실을 알아야 읽기 대역폭을 가중치 바이트로 나눈 상한을 세울 이유가 보인다." },
-  { from: "quantized-resident-memory-ledger", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "비트 수와 배율이 정한 가중치 바이트가 상한식의 분모다." },
+  { from: "quantized-resident-memory-ledger", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "비트 수와 배율이 정한 가중치 byte가 상한식의 분모가 된다." },
   { from: "device-decode-bandwidth-ceiling", to: "npu-prefill-decode-asymmetry", relation: "extends", reason: "NPU의 DDR 읽기 폭이 더 좁다는 측정은 decode에서 NPU가 크게 돕지 못하는 이유를 상한식으로 이어 준다." },
   { from: "amdahl-law-speedup-bound", to: "npu-prefill-decode-asymmetry", relation: "prerequisite", reason: "연산 하나의 1.67배가 전체 1.14배로 깎이는 계산은 Amdahl 식을 거꾸로 푼 것이다." },
   { from: "device-decode-bandwidth-ceiling", to: "sustained-load-throttling", relation: "constrains", reason: "읽기 상한이 있어도 열이 차면 실제 처리량은 그 아래로 더 내려간다." },
@@ -99175,7 +99175,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cost-per-solved-task", to: "small-model-search-beats-large-conditions", relation: "evaluates", reason: "작은 모델의 탐색 이득도 후보 수에 곱해지는 비용과 난이도 조건에서 따진다." },
   { from: "price-of-thought-threshold-trend", to: "benchmark-flawed-grading-floor", relation: "constrains", reason: "문턱을 정하는 벤치마크 점수가 결함·공개 문항이면 가격 추세의 해석이 흔들린다." },
   { from: "benchmark-flawed-grading-floor", to: "fifty-percent-time-horizon", relation: "extends", reason: "문항 점수의 한계를 사람 시간으로 재는 대안이 이어받고 그 대안에도 단서가 붙는다." },
-  { from: "effective-bits-per-value-with-scale", to: "sub4-weight-byte-ledger", relation: "prerequisite", reason: "배율이 값당 비트에 얹히는 계산을 알아야 2비트가 2.125비트가 되는 이유를 따라갑니다." },
+  { from: "effective-bits-per-value-with-scale", to: "sub4-weight-byte-ledger", relation: "prerequisite", reason: "배율이 값당 비트에 얹히는 계산을 알아야 2비트가 2.125비트가 되는 이유를 따라갈 수 있다." },
   { from: "sub4-weight-byte-ledger", to: "low-bit-grid-rounding-error", relation: "extends", reason: "들어가는 바이트를 정한 뒤 그 격자에서 같은 행이 얼마나 틀어지는지로 이어집니다." },
   { from: "qat-fake-quant-ste", to: "qat-two-three-bit-transition", relation: "prerequisite", reason: "재학습이 가중치를 어떻게 움직이는지는 가짜 양자화와 STE를 알아야 읽힙니다." },
   { from: "low-bit-grid-rounding-error", to: "qat-two-three-bit-transition", relation: "produces", reason: "반올림 오차가 수십 배로 커지므로 4비트 아래는 재학습이 가중치를 크게 옮기는 쪽으로 갑니다." },
@@ -99184,18 +99184,18 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "ternary-addition-only-dot-product", to: "native-ternary-model-dedicated-runtime", relation: "constrains", reason: "곱셈이 사라지는 이득은 그것을 쓰는 전용 커널이 있을 때만 실제 속도가 됩니다." },
   { from: "sub4-weight-byte-ledger", to: "decode-time-floor-by-bits", relation: "produces", reason: "배율을 포함한 값당 비트 수가 읽을 바이트를 정하고 디코딩 시간의 하한을 정합니다." },
   { from: "four-bit-recovery-by-model-size", to: "qat-two-three-bit-transition", relation: "constrains", reason: "작은 모델은 4비트에서도 점수를 잃으므로 그 아래의 손실을 같은 여유로 읽을 수 없습니다." },
-  { from: "ontology-four-meanings-one-line", to: "triple-union-merge-silent-conflict", relation: "prerequisite", reason: "네 갈래의 차이를 안 뒤에 트리플이 합쳐지고 충돌이 남는 모습을 따라갑니다." },
-  { from: "triple-union-merge-silent-conflict", to: "property-graph-edge-property-and-schema-split", relation: "extends", reason: "같은 라인을 선에 수량을 얹는 방식으로 옮기면 합치기 대신 스키마와 경로가 문제가 됩니다." },
-  { from: "property-graph-edge-property-and-schema-split", to: "ontology-same-edit-four-ways", relation: "prerequisite", reason: "트리플과 그래프의 쓰기가 로그 없는 갱신임을 알아야 행위가 정의에 든 모델과 대비됩니다." },
-  { from: "ontology-same-edit-four-ways", to: "semantic-layer-metric-fanout", relation: "extends", reason: "고칠 수 없는 읽기 전용 쪽의 지표 정의를 숫자로 따라갑니다." },
-  { from: "semantic-layer-metric-fanout", to: "ontology-lock-in-staleness-critique", relation: "extends", reason: "네 방식을 다 본 뒤 어느 정의를 누가 소유할지의 비판으로 닫습니다." },
+  { from: "ontology-four-meanings-one-line", to: "triple-union-merge-silent-conflict", relation: "prerequisite", reason: "네 갈래의 차이를 안 뒤에 트리플이 합쳐지고 충돌이 남는 모습을 따라간다." },
+  { from: "triple-union-merge-silent-conflict", to: "property-graph-edge-property-and-schema-split", relation: "extends", reason: "같은 라인을 선에 수량을 얹는 방식으로 옮기면 합치기 대신 스키마와 경로가 문제가 된다." },
+  { from: "property-graph-edge-property-and-schema-split", to: "ontology-same-edit-four-ways", relation: "prerequisite", reason: "트리플과 그래프의 쓰기가 로그 없는 갱신임을 알아야 행위가 정의에 든 모델과 대비된다." },
+  { from: "ontology-same-edit-four-ways", to: "semantic-layer-metric-fanout", relation: "extends", reason: "고칠 수 없는 읽기 전용 쪽의 지표 정의를 숫자로 따라간다." },
+  { from: "semantic-layer-metric-fanout", to: "ontology-lock-in-staleness-critique", relation: "extends", reason: "네 방식을 다 본 뒤 어느 정의를 누가 소유할지의 비판으로 닫는다." },
   { from: "rdfs-domain-range-infers-not-checks", to: "infer-then-validate-twice", relation: "prerequisite", reason: "domain이 틀린 입력을 새 결론으로 바꿔 놓는다는 것을 알아야 추론 뒤에 한 번 더 검사하는 이유가 보입니다." },
   { from: "owl-open-world-missing-is-unknown", to: "shacl-shape-and-validation-report", relation: "contrasts", reason: "빈 값을 모름으로 읽는 OWL과 개수를 세어 위반으로 판정하는 SHACL이 같은 규칙에서 정반대 답을 냅니다." },
   { from: "owl-functional-property-name-merging", to: "owl-open-world-missing-is-unknown", relation: "extends", reason: "이름이 다르면 다른 개체라고 가정하지 않는 성질이 열린 세계 읽기의 같은 뿌리에서 나옵니다." },
   { from: "owl-profiles-and-no-min-cardinality", to: "owl-open-world-missing-is-unknown", relation: "constrains", reason: "어느 프로파일에도 최소 개수 문법이 없어서 필수값을 OWL로 잡을 수 없다는 한계를 문법으로 확인합니다." },
   { from: "shacl-shape-and-validation-report", to: "infer-then-validate-twice", relation: "enables", reason: "추론을 필수로 요구하지 않는 SHACL이므로 원본에 한 번, 추론 결과에 한 번 따로 돌릴 수 있습니다." },
   { from: "infer-then-validate-twice", to: "rule-placement-decision-table", relation: "enables", reason: "어느 지점의 검사가 어떤 위반을 잡는지 알아야 규칙을 어디에 적을지 판정 표로 정할 수 있습니다." },
-  { from: "late-order-relation-with-quantity", to: "rdf-relation-with-quantity-three-ways", relation: "extends", reason: "허브 글이 보인 할당 노드를 RDF 안의 재정의와 triple term까지 넓혀 실행 결과로 비교합니다." },
+  { from: "late-order-relation-with-quantity", to: "rdf-relation-with-quantity-three-ways", relation: "extends", reason: "허브 글이 보인 할당 노드를 RDF 안의 재정의와 triple term까지 넓혀 실행 결과로 비교한다." },
   { from: "schema-change-three-kinds", to: "schema-meaning-change-invisible", relation: "prerequisite", reason: "변경을 세 종류로 가른 뒤에야 뜻 바꾸기가 형식 검사에 안 걸리는 별도 종류라는 것이 보입니다." },
   { from: "schema-change-three-kinds", to: "schema-safeguard-coverage", relation: "enables", reason: "종류별로 어떤 안전장치가 반응하는지 표로 맞춰 보려면 먼저 변경이 세 종류라는 구분이 필요합니다." },
   { from: "schema-rename-silent-or-loud", to: "schema-safeguard-coverage", relation: "extends", reason: "이름 바꾸기가 저장소마다 조용히 또는 시끄럽게 깨지는 실행 결과가 안전장치 표의 한 줄이 됩니다." },
@@ -99203,16 +99203,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "schema-meaning-change-invisible", to: "competency-questions-as-regression-tests", relation: "contrasts", reason: "뜻 바꾸기는 형식 비교로 못 잡고 정답을 적어 둔 시험으로만 잡힌다는 대비입니다." },
   { from: "backfill-before-constraint", to: "extend-then-deprecate", relation: "extends", reason: "더하기의 순서를 확인한 뒤 같은 원리를 지우는 순서(양쪽 제공 뒤 삭제)로 넓힙니다." },
   { from: "extend-then-deprecate", to: "ontology-failure-twelve-patterns", relation: "enables", reason: "확장과 폐기 절차를 알아야 모델이 낡는 실패의 처방을 변경 비용을 낮추는 방법으로 읽을 수 있습니다." },
-  { from: "ontology-free-sql-failure-modes", to: "ontology-agent-tool-trio", relation: "prerequisite", reason: "틀리는 모습을 본 뒤에야 도구로 줄일 것이 무엇인지 보입니다." },
-  { from: "ontology-agent-name-description-prompt", to: "ontology-agent-tool-trio", relation: "extends", reason: "도구 셋의 이름과 설명을 어떻게 짓는지가 모델의 선택을 정합니다." },
-  { from: "ontology-agent-permission-subset", to: "ontology-agent-propose-only-exposure", relation: "constrains", reason: "권한 부분집합이 어느 행위를 에이전트에게 열지를 제한합니다." },
-  { from: "ontology-agent-tool-trio", to: "ontology-agent-eval-with-refusals", relation: "enables", reason: "도구를 줬으면 그 도구로 맞게 풀고 거절하는지 평가 묶음으로 잽니다." },
-  { from: "field-table-grain-check", to: "field-key-match-rate-direction", relation: "prerequisite", reason: "한 행이 무엇인지 정해야 키가 유일한지, 어느 쪽이 분모인지가 정해집니다." },
-  { from: "field-key-match-rate-direction", to: "field-column-profile-extremes", relation: "prerequisite", reason: "표 사이 연결을 잰 뒤에야 열 하나하나의 분포와 양 끝을 읽을 근거가 생깁니다." },
-  { from: "field-column-profile-extremes", to: "field-expert-known-cases-check", relation: "prerequisite", reason: "의심 열을 알고 있어야 담당자의 다섯 건에서 어긋난 이유를 열에 연결합니다." },
-  { from: "field-expert-known-cases-check", to: "field-column-trust-criteria", relation: "prerequisite", reason: "대조에서 드러난 어긋남이 어느 열을 믿지 않을지 정하는 증거가 됩니다." },
-  { from: "field-access-request-least-privilege", to: "field-pii-masking-tokenization", relation: "prerequisite", reason: "권한을 열 단위로 좁힌 뒤에도 남는 개인정보를 받은 파일에서 한 번 더 가립니다." },
-  { from: "field-column-trust-criteria", to: "field-access-request-least-privilege", relation: "enables", reason: "쓰지 않을 열을 알아야 요청서의 열 목록을 좁혀 적을 수 있습니다." },
+  { from: "ontology-free-sql-failure-modes", to: "ontology-agent-tool-trio", relation: "prerequisite", reason: "틀리는 모습을 본 뒤에야 도구로 줄일 것이 무엇인지 보인다." },
+  { from: "ontology-agent-name-description-prompt", to: "ontology-agent-tool-trio", relation: "extends", reason: "도구 셋의 이름과 설명을 어떻게 짓느냐가 모델의 선택을 정한다." },
+  { from: "ontology-agent-permission-subset", to: "ontology-agent-propose-only-exposure", relation: "constrains", reason: "권한 부분집합이 에이전트에게 열 행위를 제한한다." },
+  { from: "ontology-agent-tool-trio", to: "ontology-agent-eval-with-refusals", relation: "enables", reason: "도구를 줬으면 그 도구로 맞게 풀고 거절하는지 평가 묶음으로 잰다." },
+  { from: "field-table-grain-check", to: "field-key-match-rate-direction", relation: "prerequisite", reason: "한 행이 무엇인지 정해야 키가 유일한지, 어느 쪽이 분모인지가 정해진다." },
+  { from: "field-key-match-rate-direction", to: "field-column-profile-extremes", relation: "prerequisite", reason: "표 사이 연결을 잰 뒤에야 열 하나하나의 분포와 양 끝을 읽을 근거가 생긴다." },
+  { from: "field-column-profile-extremes", to: "field-expert-known-cases-check", relation: "prerequisite", reason: "의심 열을 알고 있어야 담당자의 다섯 건에서 어긋난 이유를 열에 연결한다." },
+  { from: "field-expert-known-cases-check", to: "field-column-trust-criteria", relation: "prerequisite", reason: "대조에서 드러난 어긋남이 어느 열을 믿지 않을지 정하는 증거가 된다." },
+  { from: "field-access-request-least-privilege", to: "field-pii-masking-tokenization", relation: "prerequisite", reason: "권한을 열 단위로 좁힌 뒤에도 남는 개인정보를 받은 파일에서 한 번 더 가린다." },
+  { from: "field-column-trust-criteria", to: "field-access-request-least-privilege", relation: "enables", reason: "쓰지 않을 열을 알아야 요청서의 열 목록을 좁혀 적을 수 있다." },
   { from: "matrix-orthogonalized-update", to: "muon-parameter-split", relation: "constrains", reason: "직교화는 행렬 모양의 가중치에만 뜻이 있어서 나머지 파라미터를 어느 옵티마이저에 맡길지 나눠야 한다." },
   { from: "muon-optimizer-baseline-tuning-gap", to: "muon-pretrain-finetune-reversal", relation: "contrasts", reason: "튜닝 조건에 따라 이득이 줄어드는 논쟁과 사전학습 규모에 따라 미세조정에서 뒤집히는 반론이 같은 쟁점의 두 면이다." },
   { from: "muon-pretrain-finetune-reversal", to: "muon-moe-loss-spike", relation: "contrasts", reason: "미세조정 쪽 반론과 전문가 혼합 모델의 손실 급등이라는 구조 쪽 반론을 나란히 놓고 읽는다." },
@@ -99276,16 +99276,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "occ-third-party-optics-two-questions", to: "occ-optics-price-axes", relation: "constrains", reason: "호환 값이 싸도 지원 질문이 비어 있으면 그 배수만큼의 이득을 확정하지 못하게 제한합니다." },
   { from: "occ-link-loss-budget", to: "occ-third-party-optics-two-questions", relation: "prerequisite", reason: "허용 손실을 직접 따질 수 있어야 호환 모듈의 사양이 같은 코드여도 같은 예산을 약속하는지 묻게 됩니다." },
   { from: "link-up-forwarding-precondition-checks", to: "occ-console-oob-path", relation: "enables", reason: "링크가 올라오는 조건을 점검하는 순서를 알아야 망이 죽었을 때 콘솔로 무엇을 먼저 볼지가 정해집니다." },
-  { from: "lora-adapter-hyperparameters", to: "lora-rank-scale-coupling", relation: "extends", reason: "알파와 배율의 정의 위에서 랭크를 바꾸면 배율이 함께 바뀐다는 실무 함정을 보입니다." },
+  { from: "lora-adapter-hyperparameters", to: "lora-rank-scale-coupling", relation: "extends", reason: "알파와 배율의 정의 위에서 랭크를 바꾸면 배율까지 함께 바뀐다는 실무 함정을 보인다." },
   { from: "lora-rank-scale-coupling", to: "rank-stabilized-scaling", relation: "prerequisite", reason: "알파 ÷ 랭크가 랭크와 함께 줄어든다는 계산을 알아야 나누는 값을 √랭크로 바꾸는 이유가 읽힙니다." },
   { from: "rank-stabilized-scaling", to: "loraplus-b-learning-rate-ratio", relation: "contrasts", reason: "둘 다 B가 얼마나 빨리 자라는지를 만지는 손잡이라 배율로 키우는 쪽과 학습률로 키우는 쪽을 맞세웁니다." },
-  { from: "lora-low-rank-update", to: "weight-magnitude-direction-split", relation: "extends", reason: "LoRA가 가중치 변화량을 낮은 랭크로 쓴다는 구조 위에서 크기를 어댑터 밖으로 빼냅니다." },
-  { from: "lora-low-rank-update", to: "principal-singular-init", relation: "extends", reason: "B를 0으로 두는 기본 시작점 대신 가중치의 큰 특이 방향에서 어댑터를 시작합니다." },
+  { from: "lora-low-rank-update", to: "weight-magnitude-direction-split", relation: "extends", reason: "LoRA가 가중치 변화량을 낮은 랭크로 쓴다는 구조 위에서 크기를 어댑터 밖으로 빼낸다." },
+  { from: "lora-low-rank-update", to: "principal-singular-init", relation: "extends", reason: "B를 0으로 두는 기본 시작점 대신 가중치의 큰 특이 방향에서 어댑터를 시작한다." },
   { from: "principal-singular-init", to: "init-adapter-conversion-to-plain-lora", relation: "prerequisite", reason: "기반 가중치를 덮어쓰는 초기화라는 사실이 변환 저장이 필요한 이유입니다." },
-  { from: "lora-merge-equivalence", to: "init-adapter-conversion-to-plain-lora", relation: "contrasts", reason: "보통 LoRA는 합쳐도 기반이 같지만 초기화 변형은 기반이 바뀌어 내보내기 경로가 달라집니다." },
-  { from: "cross-encoder-reranking", to: "reranker-training-row-formats", relation: "extends", reason: "한 쌍에 점수 하나를 내는 교차 인코더이기에 오답이 자료 안에 들어 있어야 한다는 학습 자료의 모양으로 이어집니다." },
+  { from: "lora-merge-equivalence", to: "init-adapter-conversion-to-plain-lora", relation: "contrasts", reason: "보통의 LoRA는 합쳐도 기반이 같지만 초기화 변형은 기반이 바뀌므로 내보내는 경로가 달라진다." },
+  { from: "cross-encoder-reranking", to: "reranker-training-row-formats", relation: "extends", reason: "한 쌍에 점수 하나를 내는 교차 인코더라서, 오답이 자료 안에 들어 있어야 한다는 학습 자료의 모양으로 이어진다." },
   { from: "reranker-training-row-formats", to: "serving-distribution-hard-negatives", relation: "prerequisite", reason: "음성 줄이 자료에 필요하다는 것을 알아야 그 음성을 어디서 캘지가 문제가 됩니다." },
-  { from: "easy-negative-vanishing-gradient", to: "weighted-bce-hard-negative-gradient", relation: "extends", reason: "쉬운 음성 예가 기울기를 잃는다는 계산이 쌍 단위 BCE에서는 높은 점수의 오답이 손실을 지배한다는 계산으로 이어집니다." },
+  { from: "easy-negative-vanishing-gradient", to: "weighted-bce-hard-negative-gradient", relation: "extends", reason: "쉬운 음성 예가 기울기를 잃는다는 계산이 쌍 단위 BCE에서는 높은 점수의 오답이 손실을 지배한다는 계산으로 이어진다." },
   { from: "serving-distribution-hard-negatives", to: "weighted-bce-hard-negative-gradient", relation: "prerequisite", reason: "후보 분포에서 캔 어려운 음성이 있어야 가중 BCE의 기울기가 학습에 쓸모 있는 곳을 향합니다." },
   { from: "weighted-bce-hard-negative-gradient", to: "realistic-two-stage-rerank-eval", relation: "prerequisite", reason: "학습한 점수가 순서를 실제로 바꾸는지는 같은 후보에서 재정렬 전후로 재야 알 수 있습니다." },
   { from: "realistic-two-stage-rerank-eval", to: "rerank-latency-token-budget", relation: "constrains", reason: "후보 재현율이 후보 수를 올릴 이유를 주고 지연 견적이 후보 수의 상한을 정합니다." },

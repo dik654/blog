@@ -7,10 +7,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const LABELS = ["점수 읽기", "온도 선택", "확률 결합", "행동 결정"] as const;
 
 const NOTES = [
-  "pred-184의 logit은 (4, 2, 0)입니다. 신발 점수가 가장 크지만 아직 보정된 확률이나 업무 행동은 아닙니다.",
-  "설명용 보정 집합에서 NLL을 비교해 T=1.5를 고릅니다. pred-184의 class 순서는 유지되고 신발 확률은 .750이 됩니다.",
-  "같은 class 순서와 보정 정의를 가진 TTA·model 출력만 결합합니다. 최종 신발 확률은 .694입니다.",
-  "신발 자동 분류 기준 .700에 미치지 못하므로 top class는 신발이어도 자동 분류하지 않고 검토 대기로 보냅니다.",
+  "pred-184의 logit은 (4, 2, 0)이다. 신발 점수가 가장 크지만 아직 보정한 확률도 업무 행동도 아니다.",
+  "설명용 보정 집합에서 NLL을 비교해 T=1.5를 고른다. pred-184의 class 순서는 그대로이고 신발 확률은 .750이 된다.",
+  "class 순서와 보정 정의가 같은 TTA·model 출력끼리만 결합한다. 최종 신발 확률은 .694다.",
+  "신발 자동 분류 기준 .700에 못 미치므로, top class가 신발이어도 자동 분류하지 않고 검토 대기로 보낸다.",
 ] as const;
 
 const STATIC_STEPS = [
@@ -41,8 +41,8 @@ function TracePlayer({ children }: { children: (active: number) => ReactNode }) 
   return (
     <VizFrame documentFlow
       eyebrow="예측 하나 추적"
-      title="점수가 같아도 보정·결합·기준을 거치면 행동은 달라집니다"
-      description="pred-184가 raw score에서 검토 대기 상태로 바뀌는 네 결정을 차례로 확인합니다."
+      title="점수가 같아도 보정·결합·기준을 거치면 행동이 달라진다"
+      description="pred-184가 raw score에서 검토 대기 상태로 바뀌기까지의 네 결정을 차례로 확인한다."
       className="my-8 sm:!block sm:!h-auto sm:!max-h-none sm:!overflow-visible"
       canvasClassName="sm:!h-auto sm:!max-h-none sm:!flex-none sm:!overflow-visible"
     >
@@ -169,7 +169,7 @@ function TemperatureState() {
         <code className="mt-2 block break-words text-xs leading-6">(4, 2, 0) ÷ 1.5</code>
         <code className="block break-words text-xs leading-6">→ (.750, .198, .052)</code>
         <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-          class 순서는 그대로이고 확률 분포만 덜 뾰족해집니다.
+          class 순서는 그대로이고 확률 분포만 덜 뾰족해진다.
         </p>
       </div>
     </div>
@@ -200,7 +200,7 @@ function AggregationState() {
         </code>
         <strong className="mt-1 block font-mono text-lg text-primary">= .694</strong>
         <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-          두 model은 같은 class 순서와 보정 정의를 사용합니다.
+          두 model은 class 순서와 보정 정의가 같다.
         </p>
       </div>
     </div>
@@ -232,7 +232,7 @@ function ActionState() {
         <strong className="mt-2 block break-keep text-base">검토 대기</strong>
         <code className="mt-2 block text-xs">.694 &lt; .700</code>
         <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">
-          예측 class와 자동 처리 여부는 서로 다른 결과입니다.
+          예측 class와 자동 처리 여부는 서로 다른 결과다.
         </p>
       </div>
     </div>
@@ -295,8 +295,8 @@ export function DecisionDefinitionViz() {
   return (
     <VizFrame
       eyebrow="판정 정의"
-      title="재현하려면 model weight가 아니라 변환 순서 전체가 필요합니다"
-      description="어느 필드가 바뀌어도 같은 logit이 다른 행동으로 이어질 수 있으므로 한 판정 버전으로 묶습니다."
+      title="재현하려면 model weight만이 아니라 변환 순서 전체가 있어야 한다"
+      description="어느 필드 하나만 바뀌어도 같은 logit이 다른 행동으로 이어질 수 있어서 판정 버전 하나로 묶는다."
       className="my-8"
     >
       <div
@@ -315,7 +315,7 @@ export function DecisionDefinitionViz() {
         ))}
       </div>
       <p className="mt-4 border-l-2 border-primary pl-3 text-xs leading-5 text-muted-foreground">
-        이 글은 판정 정의가 어떻게 계산되는지만 다룹니다. 환경별 배포·감시·rollback은 실무 트랙의 별도 결정입니다.
+        이 글은 판정 정의가 계산되는 방식만 다룬다. 환경별 배포·감시·rollback은 실무 트랙에서 따로 결정한다.
       </p>
     </VizFrame>
   );

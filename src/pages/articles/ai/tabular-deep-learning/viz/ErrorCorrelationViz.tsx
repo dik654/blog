@@ -32,9 +32,9 @@ const SINGLE_RMSE = rmse(ERR_A);
 const f2 = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2));
 
 const NOTES = [
-  "B가 A와 거의 같은 row에서 같은 부호로 틀립니다. 두 예측을 평균해도 오차가 거의 그대로 남아, 모델을 둘 운영하면서 얻는 것이 작습니다.",
-  "한쪽이 크게 틀린 row에서 다른 쪽은 덜 틀리거나 반대로 틀리기도 해 평균 오차가 일부 상쇄됩니다.",
-  "부호가 반대라 평균이 0 근처로 모입니다. 낮은 상관은 후보 신호일 뿐이며, 실제 blend gain과 latency·memory·monitoring 비용은 따로 측정합니다.",
+  "B는 A와 거의 같은 row에서 같은 부호로 틀린다. 두 예측을 평균해도 오차가 거의 그대로 남아, 모델을 둘 돌려서 얻는 것이 적다.",
+  "한쪽이 크게 틀린 row에서 다른 쪽은 덜 틀리거나 반대로 틀리기도 해서 평균 오차가 일부 상쇄된다.",
+  "부호가 반대라 평균은 0 근처로 모인다. 낮은 상관은 후보 신호일 뿐이므로 실제 blend gain과 latency·memory·monitoring 비용은 따로 잰다.",
 ] as const;
 
 const SCENES = RESULTS.map((r, i) => ({
@@ -63,8 +63,8 @@ export default function ErrorCorrelationViz() {
   return (
     <SceneShell
       eyebrow="오차 상관과 평균"
-      title="두 모델이 같은 row에서 함께 틀리면 평균을 내도 오차가 남습니다"
-      description={`validation row 6개의 오차(정답 − 예측)는 설명용 가정입니다. A와 B는 같은 오차 값을 쓰므로 각자의 RMSE(오차 제곱 평균의 제곱근)는 모두 ${SINGLE_RMSE.toFixed(2)}이고, 장면마다 B가 어느 row에서 틀리는지만 바뀝니다. 파란 막대는 두 예측의 단순 평균이 남긴 오차이고, ρ는 두 오차 벡터의 상관계수(−1~1, 1에 가까울수록 같은 row에서 같은 방향으로 틀림)입니다.`}
+      title="두 모델이 같은 row에서 함께 틀리면 평균을 내도 오차가 남는다"
+      description={`validation row 6개의 오차(정답 − 예측)는 설명을 위한 가정이다. A와 B는 같은 오차 값을 쓰기 때문에 각자의 RMSE(오차 제곱 평균의 제곱근)는 모두 ${SINGLE_RMSE.toFixed(2)}이고, 장면마다 B가 어느 row에서 틀리는지만 바뀐다. 파란 막대는 두 예측을 단순 평균하고 남은 오차이며, ρ는 두 오차 벡터의 상관계수(−1~1, 1에 가까울수록 같은 row에서 같은 방향으로 틀림)다.`}
       ariaLabel="두 모델의 row별 오차 상관에 따라 단순 평균 오차가 달라지는 세 경우"
       scenes={SCENES}
       render={(active) => {

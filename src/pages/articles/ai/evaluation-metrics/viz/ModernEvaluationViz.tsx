@@ -166,17 +166,17 @@ export function MetricContractViz() {
     "Unit에서 slice와 global로 집계하기",
   ] as const;
   const notes = [
-    "0.73은 prediction이고 threshold를 지나 review queue로 들어가야 action이 됩니다.",
-    "False negative와 false positive의 결과가 다르면 단순 accuracy가 실제 목표를 대신하지 못합니다.",
-    "영상 1,000장을 가진 환자가 환자 한 명보다 1,000배 큰 표를 갖지 않게 먼저 환자별로 줄입니다.",
-    "Unit 평균 뒤 지역·언어 slice를 만들고, 마지막에 배포 비중 또는 안전 정책으로 결합합니다.",
+    "0.73은 prediction이고, threshold를 지나 review queue로 들어가야 action이 된다.",
+    "False negative와 false positive의 결과가 다르면 단순 accuracy는 실제 목표를 대신하지 못한다.",
+    "영상 1,000장을 가진 환자가 환자 한 명보다 1,000배 큰 표를 갖지 않도록 환자별로 먼저 줄인다.",
+    "Unit 평균 뒤에 지역·언어 slice를 만들고, 마지막에 배포 비중이나 안전 정책으로 결합한다.",
   ] as const;
   return (
     <Scene
       id="metric-contract-viz"
       eyebrow="Decision to metric"
       title="Prediction 한 건이 최종 metric이 되는 네 단계"
-      description="Score→action→cost→unit/slice reducer를 차례로 펼쳐 봅니다."
+      description="Score→action→cost→unit/slice reducer 순서로 펼쳐 본다."
       labels={labels}
       notes={notes}
     >
@@ -477,10 +477,10 @@ export function ClassificationMetricViz() {
     "세 결과를 한 report에 나란히 두기",
   ] as const;
   const notes = [
-    "AUC는 score의 순서를 평가하며 .8이라는 수치가 실제 80%인지 답하지 않습니다.",
-    "Calibration은 비슷한 probability를 받은 사례들의 empirical frequency를 비교합니다.",
-    "Threshold는 오류 비용과 처리 용량을 반영해 hard action을 만듭니다.",
-    "Ranking·probability·decision metric은 서로 대체하지 않고 같은 model의 다른 성질을 보고합니다.",
+    "AUC는 score의 순서를 평가할 뿐이라 .8이라는 수치가 실제 80%인지는 답하지 않는다.",
+    "Calibration은 비슷한 probability를 받은 사례들의 empirical frequency를 견준다.",
+    "Threshold는 오류 비용과 처리 용량을 반영해 hard action을 만든다.",
+    "Ranking·probability·decision metric은 서로를 대신하지 않고, 같은 model의 다른 성질을 보고한다.",
   ] as const;
   const dots = [
     { x: 72, positive: false },
@@ -496,7 +496,7 @@ export function ClassificationMetricViz() {
       id="classification-metric-viz"
       eyebrow="Score to action"
       title="분류 score를 세 층으로 나눠 평가하기"
-      description="Ranking, probability와 threshold action이 답하는 질문을 분리합니다."
+      description="Ranking, probability, threshold action이 답하는 질문은 서로 다르다."
       labels={labels}
       notes={notes}
     >

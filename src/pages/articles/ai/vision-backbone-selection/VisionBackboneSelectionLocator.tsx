@@ -41,11 +41,10 @@ export default function VisionBackboneSelectionLocator() {
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">실무</span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            사용자가 올린 사진으로 같은 상품을 찾으려면 어떤 표현을 고르고, 무엇을 직접 재야 합니까?
+            사용자가 올린 사진으로 같은 상품을 찾으려면 어떤 표현을 고르고, 무엇을 직접 재야 할까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
-            입력과 출력에서 출발해 후보의 학습 신호를 확인하고, 같은 조건의 작은 실측과 재색인 비용까지 한 요청으로
-            추적합니다.
+            입력과 출력에서 출발해 후보의 학습 신호를 확인한 다음, 같은 조건의 작은 실측과 재색인 비용까지 요청 하나로 따라간다.
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -88,11 +87,10 @@ export function VisionBackboneSelectionMapReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 이미지 백본 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        백본의 크기와 공개 점수만으로는 서비스 적합성을 결정할 수 없습니다.
+        백본의 크기와 공개 점수만 보고 서비스 적합성을 정할 수는 없다.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-6 text-muted-foreground">
-        입력·출력 계약이 후보 종류를 줄이고, 같은 데이터와 전처리로 얻은 실측이 후보를 가릅니다. 마지막 결정에는
-        지연과 메모리뿐 아니라 기존 벡터를 다시 계산하고 임계값을 조정하는 비용도 들어갑니다.
+        입력·출력 계약이 후보의 종류를 줄이고, 같은 데이터와 전처리로 얻은 실측이 후보를 가른다. 마지막 결정에는 지연과 메모리만이 아니라 기존 벡터를 다시 계산하고 임계값을 조정하는 비용도 들어간다.
       </p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
         <Link to="/cs/ai/image-backbone-scaling#budget-comparison" className="min-h-11 border-b border-border py-3 hover:border-primary hover:text-primary">

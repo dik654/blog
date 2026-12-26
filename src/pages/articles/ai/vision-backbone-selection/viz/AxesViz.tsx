@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: Overview.tsx — 한 요청이 후보와 배포 조건을 차례로 줄인다 */
 const SCENES = ["요청 계약", "학습 신호", "같은 조건 실측", "배포 결정"] as const;
 const NOTES = [
-  "입력은 상품 사진, 출력은 같은 상품 ID의 순위입니다. 문장 검색과 픽셀 마스크는 이번 요청에 없습니다.",
-  "자기지도와 이미지·텍스트 정렬 인코더는 남고, 마스크를 직접 내는 분할 시스템은 출력 종류가 달라 빠집니다.",
-  "같은 상품의 촬영 변형, 다른 상품, 같은 전처리와 목표 장비를 고정해 후보 두 개를 비교합니다.",
-  "과제 성능과 지연·메모리, 기존 벡터의 재색인 비용까지 통과한 후보를 선택하고 근거를 남깁니다.",
+  "입력은 상품 사진, 출력은 같은 상품 ID의 순위다. 문장 검색과 픽셀 마스크는 이번 요청에 없다.",
+  "자기지도와 이미지·텍스트 정렬 인코더는 남고, 마스크를 직접 내는 분할 시스템은 출력 종류가 달라 빠진다.",
+  "같은 상품의 촬영 변형, 다른 상품, 같은 전처리와 목표 장비를 고정해 후보 둘을 비교한다.",
+  "과제 성능과 지연·메모리, 기존 벡터의 재색인 비용까지 통과한 후보를 고르고 근거를 남긴다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "상품 사진 → 상품 순위", detail: "입력과 출력부터 고정" },
@@ -29,9 +29,9 @@ export default function AxesViz() {
   return (
     <VizFrame documentFlow
       eyebrow="선택 전체 경로"
-      title="요청 한 건이 후보와 비용을 차례로 좁힙니다"
-      description="재생하거나 장면을 골라 상품 사진 요청이 기술 선택으로 바뀌는 순서를 따라갑니다."
-      note="이 흐름은 선택 절차이며 특정 모델의 우위를 주장하지 않습니다."
+      title="요청 한 건이 후보와 비용을 차례로 좁혀 간다"
+      description="재생하거나 장면을 골라, 상품 사진 요청이 기술 선택으로 바뀌는 순서를 따라간다."
+      note="이 흐름은 선택 절차일 뿐 특정 모델의 우위를 주장하지 않는다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -67,7 +67,7 @@ export default function AxesViz() {
                 {index < 3 && <line x1={item.x + item.w} y1={97} x2={item.x + item.w + 14} y2={97} stroke={MUTED} strokeWidth={1} markerEnd="url(#selection-path-arrow)" />}
               </g>
             ))}
-            <text x={12} y={32} fontSize={9} fill={MUTED}>같은 요청을 끝까지 유지해야 비교 기준이 바뀌지 않습니다</text>
+            <text x={12} y={32} fontSize={9} fill={MUTED}>같은 요청을 끝까지 붙들어야 비교 기준이 바뀌지 않는다</text>
             <text x={12} y={172} fontSize={9} fontWeight={700} fill={step === 3 ? SECONDARY : MUTED}>
               {step === 3 ? "선택 결과와 뒤집힐 조건을 함께 기록" : "현재 단계가 다음 단계의 입력을 확정"}
             </text>

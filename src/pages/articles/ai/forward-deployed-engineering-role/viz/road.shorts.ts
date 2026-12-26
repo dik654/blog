@@ -16,13 +16,13 @@ const CUSTOMER_C: ShortNode = { id: "custC", label: "고객 C", role: "새 고�
 
 export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
   id: "fde-gravel-to-highway",
-  tag: "현장 배치 엔지니어 · 환류",
-  question: "현장에서 푼 문제는 어떻게 제품이 될까?",
+  tag: "6절 · 환류",
+  question: "푼 문제가 제품이 될까?",
   scenes: [
     {
       label: "현장",
-      title: "고객 옆자리로 갑니다",
-      subtitle: "막힌 일이 있는 곳에 직접 앉습니다",
+      title: "고객 옆자리로 간다",
+      subtitle: "막힌 일이 있는 곳에 직접 앉는다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD],
         edges: [{ from: "field", to: "custA" }],
@@ -33,14 +33,14 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["custA", "field"],
       },
-      takeaway: "먼저 고객이 막힌 **현장**으로 갑니다",
-      narration: "현장 엔지니어는 본사에서 요구서를 받아 만드는 대신 고객 A가 막혀 있는 곳으로 찾아가 옆에 앉습니다.",
+      takeaway: "먼저 고객이 막힌 **현장**으로 간다",
+      narration: "현장 엔지니어는 본사에서 요구서를 받아 만드는 대신 고객 A가 막혀 있는 곳으로 찾아가 옆에 앉는다.",
       mentions: ["현장 엔지니어", "고객 A"],
     },
     {
       label: "자갈길",
-      title: "그 고객만을 위한 길을 냅니다",
-      subtitle: "고객 A에게 맞춘 임시 해결입니다",
+      title: "그 고객만을 위한 길을 낸다",
+      subtitle: "고객 A에게 맞춘 임시 해결이다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD, PATCH()],
         edges: [
@@ -50,14 +50,14 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "field", to: "patch", kind: "payload" }],
         highlight: ["patch"],
       },
-      takeaway: "고객 A만 쓰는 **임시 해결**이 먼저 나옵니다",
-      narration: "빨리 쓸 수 있게 고객 A의 사정에 딱 맞춘 해결을 만듭니다. 거칠어도 오늘 일이 풀리는 것이 우선이라 자갈길에 가깝습니다.",
+      takeaway: "고객 A만 쓰는 **임시 해결**이 먼저 나온다",
+      narration: "빨리 쓸 수 있게 고객 A의 사정에 딱 맞춘 해결을 만든다. 오늘 일이 풀리는 것이 우선이라 거칠어도 괜찮은데, 그래서 자갈길에 가깝다.",
       mentions: ["임시 해결", "고객 A"],
     },
     {
       label: "제품팀",
-      title: "만든 것을 제품팀에 넘깁니다",
-      subtitle: "무엇이 풀렸는지와 왜 풀렸는지를 함께 보냅니다",
+      title: "만든 것을 제품팀에 넘긴다",
+      subtitle: "무엇이 풀렸는지와 왜 풀렸는지를 함께 보낸다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD, PATCH(), PRODUCT],
         edges: [
@@ -68,14 +68,14 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "patch", to: "product", kind: "payload" }],
         highlight: ["product"],
       },
-      takeaway: "배운 것을 **제품팀**에 돌려보냅니다",
-      narration: "임시 해결이 한 번 풀렸다고 끝내지 않고 제품팀에 넘깁니다. 이 넘김이 있어야 현장 일이 제품의 재료가 됩니다.",
+      takeaway: "배운 것을 **제품팀**에 돌려보낸다",
+      narration: "임시 해결이 한 번 풀렸다고 끝내지 않고 제품팀에 넘긴다. 이 넘김이 있어야 현장 일이 제품의 재료가 된다.",
       mentions: ["제품팀", "넘김"],
     },
     {
       label: "고속도로",
-      title: "제품팀이 일반 기능으로 바꿉니다",
-      subtitle: "다음 고객 다섯, 열 곳에도 쓰일 모양입니다",
+      title: "제품팀이 일반 기능으로 바꾼다",
+      subtitle: "다음 고객 다섯, 열 곳에도 쓰일 모양이다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD, PATCH(), PRODUCT, GENERAL],
         edges: [
@@ -87,14 +87,14 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "product", to: "general", kind: "payload" }],
         highlight: ["general"],
       },
-      takeaway: "고객 이름을 뺀 **일반 기능**으로 만듭니다",
-      narration: "제품팀은 고객 A의 사정에서 고객 이름을 뺀 부분만 골라 여러 고객이 쓸 일반 기능으로 만듭니다. 자갈길이 포장된 길이 되는 순서입니다.",
+      takeaway: "고객 이름을 뺀 **일반 기능**으로 만든다",
+      narration: "제품팀은 고객 A의 사정에서 고객 이름을 뺀 부분만 골라 여러 고객이 쓸 일반 기능으로 만든다. 자갈길이 포장길이 되는 순서다.",
       mentions: ["일반 기능", "제품팀"],
     },
     {
       label: "다른 고객",
-      title: "새 고객은 그 길에서 출발합니다",
-      subtitle: "처음부터 길을 내지 않아도 됩니다",
+      title: "새 고객은 그 길에서 출발한다",
+      subtitle: "처음부터 길을 내지 않아도 된다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD, PATCH(), PRODUCT, GENERAL, CUSTOMER_B, CUSTOMER_C],
         edges: [
@@ -111,14 +111,14 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["custB", "custC"],
       },
-      takeaway: "고객 B와 C는 **처음부터** 만들지 않습니다",
-      narration: "고객 B와 고객 C는 일반 기능에서 시작하므로 현장 엔지니어는 그 고객에게만 남는 차이를 채우면 됩니다. 이렇게 한 바퀴가 돌아야 직무가 제품 쪽으로 이어집니다.",
+      takeaway: "고객 B와 C는 **처음부터** 만들지 않는다",
+      narration: "고객 B와 고객 C는 일반 기능에서 시작하므로 현장 엔지니어는 그 고객에게만 남는 차이를 채우면 된다. 이렇게 한 바퀴가 돌아야 직무가 제품 쪽으로 이어진다.",
       mentions: ["고객 B", "고객 C"],
     },
     {
       label: "끊기면",
-      title: "넘기는 선이 끊기면 길이 쌓이기만 합니다",
-      subtitle: "고객마다 따로 만든 임시 해결이 남습니다",
+      title: "넘기는 선이 끊기면 길이 쌓이기만 한다",
+      subtitle: "고객마다 따로 만든 임시 해결이 남는다",
       diagram: {
         nodes: [CUSTOMER_A, FIELD, PATCH(true), PRODUCT, GENERAL, CUSTOMER_B, CUSTOMER_C],
         edges: [
@@ -131,8 +131,8 @@ export const FDE_GRAVEL_HIGHWAY_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["patch"],
       },
-      takeaway: "선이 끊기면 **컨설팅**과 다를 게 없습니다",
-      narration: "임시 해결이 제품팀에 넘어가지 않고 선이 끊김 상태로 남으면 고객마다 따로 만든 길만 늘고 그 유지는 계속 현장이 맡습니다. 직무를 가르는 기준이 이 선입니다.",
+      takeaway: "선이 끊기면 **컨설팅**과 다를 게 없다",
+      narration: "임시 해결이 제품팀에 넘어가지 않고 선이 끊김 상태로 남으면 고객마다 따로 만든 길만 늘고 그 유지는 계속 현장이 맡는다. 직무를 가르는 기준이 바로 이 선이다.",
       mentions: ["끊김", "임시 해결"],
       textOnly: ["컨설팅"], // 상자로 그리지 않고 글로만 부르는 말: 그림은 끊긴 선만 보인다.
     },

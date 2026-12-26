@@ -36,21 +36,21 @@ const SCENES = [
     summary: "4 + 0.2×2.4 = 4.48 · 잔차 3 → 2.52",
     shown: 1,
     rounds: 1,
-    note: "0절의 집입니다. 잔차 3에 대해 tree가 2.4를 내고, 0.2를 곱한 0.48만 더합니다. 남은 잔차는 7−4.48=2.52입니다.",
+    note: "0절의 집이다. 잔차 3에 대해 tree가 2.4를 내면 0.2를 곱한 0.48만 더한다. 남은 잔차는 7−4.48=2.52다.",
   },
   {
     label: "η=0.05 첫 round",
     summary: "4 + 0.05×2.4 = 4.12 · 잔차 3 → 2.88",
     shown: 2,
     rounds: 1,
-    note: "같은 tree 2.4에 0.05를 곱하면 0.12만 더해집니다. 0.48의 1/4이라 남은 잔차가 2.88로 더 큽니다.",
+    note: "같은 tree 2.4에 0.05를 곱하면 더해지는 것은 0.12뿐이다. 0.48의 1/4이라 잔차가 2.88로 더 크게 남는다.",
   },
   {
     label: "round를 이어 가면",
     summary: `잔차 1 아래까지 ${CROSS[0]} round vs ${CROSS[1]} round (가정)`,
     shown: 2,
     rounds: ROUNDS,
-    note: "매 round tree가 잔차의 80%(첫 round의 2.4/3)를 맞힌다고 가정하면 잔차는 round마다 0.84배, 0.96배가 됩니다. 실제 비율은 round마다 다르고, 멈출 round는 validation curve가 고릅니다.",
+    note: "Round마다 tree가 잔차의 80%(첫 round의 2.4/3)를 맞힌다고 가정하면 잔차는 round마다 0.84배, 0.96배가 된다. 실제 비율은 round마다 다르며, 멈출 round는 validation curve가 고른다.",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ export default function ShrinkageRoundsViz() {
   return (
     <SceneShell
       eyebrow="Shrinkage와 round 수"
-      title="같은 tree라도 η가 작으면 한 round에 덜 움직입니다"
-      description="세로축은 한 집의 남은 잔차(목표 7 − 현재 score, 억), 가로축은 더한 tree 수(round)입니다. 첫 round는 0절의 숫자이고, 둘째 round부터의 모양과 잔차 1 기준선은 그림을 위한 가정입니다."
+      title="같은 tree라도 η가 작으면 한 round에 덜 움직인다"
+      description="세로축은 한 집의 남은 잔차(목표 7 − 현재 score, 억), 가로축은 더한 tree 수(round)다. 첫 round는 0절의 숫자를 쓰고, 둘째 round부터의 모양과 잔차 1 기준선은 그림을 위한 가정이다."
       ariaLabel="학습률 0.2와 0.05에서 round마다 줄어드는 잔차 비교"
       scenes={SCENES}
       render={(active) => {

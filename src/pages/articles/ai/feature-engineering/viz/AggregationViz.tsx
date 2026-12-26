@@ -11,7 +11,7 @@ export default function AggregationViz() {
     <figure data-viz="point-in-time-aggregation" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Point-in-time aggregation</p>
-        <p className="mt-2 text-lg font-semibold">각 prediction row는 서로 다른 과거 window를 가집니다</p>
+        <p className="mt-2 text-lg font-semibold">prediction row마다 서로 다른 과거 window를 가진다</p>
       </figcaption>
 
       <div className="mt-6 min-w-0">
@@ -37,7 +37,7 @@ export default function AggregationViz() {
         <div><p className="text-xs text-muted-foreground">mean_amount₃₀d</p><p className="mt-1 text-xl font-semibold">40k</p></div>
         <div><p className="text-xs text-muted-foreground">days_since_last</p><p className="mt-1 text-xl font-semibold">2</p></div>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">D+1 event와 D−36 event는 서로 다른 이유로 제외됩니다. 하나는 미래이고, 다른 하나는 window 밖입니다.</p>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">D+1 event와 D−36 event는 빠지는 이유가 서로 다르다. 앞의 것은 미래이고 뒤의 것은 window 밖이다.</p>
     </figure>
   );
 }

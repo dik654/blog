@@ -12,7 +12,7 @@ export default function InteractionViz() {
     <figure data-viz="interaction-feature-mechanics" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Interaction mechanics</p>
-        <p className="mt-2 text-lg font-semibold">원본 두 축에서 업무상 의미가 있는 새 축을 만듭니다</p>
+        <p className="mt-2 text-lg font-semibold">원본 두 축에서 업무상 뜻이 있는 새 축을 만든다</p>
       </figcaption>
 
       <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -27,7 +27,7 @@ export default function InteractionViz() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-5 text-muted-foreground">w₁₂가 0이 아니면 x₂의 조건에 따라 x₁의 기울기가 달라집니다.</p>
+          <p className="mt-5 text-xs leading-5 text-muted-foreground">w₁₂가 0이 아니면 x₂의 조건에 따라 x₁의 기울기가 달라진다.</p>
         </div>
 
         <div className="min-w-0 divide-y divide-border/60 border-y border-border/70">

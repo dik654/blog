@@ -11,7 +11,7 @@ export default function LoopViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-purple-700 dark:text-purple-300">Phase contract</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">Train은 state를 바꾸고 validation은 같은 state를 읽기만 합니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">Train은 state를 바꾸고 validation은 같은 state를 읽기만 한다</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="grid grid-cols-[6.5rem_minmax(0,1fr)_minmax(0,1fr)] border-y border-border text-sm sm:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)]">
@@ -26,7 +26,7 @@ export default function LoopViz() {
         </div>
         <div className="mt-5 border-l border-purple-500 pl-4 text-sm">
           <p className="font-semibold">Micro-batch 1 … A</p>
-          <p className="mt-1 text-muted-foreground">Backward를 A번 수행해도 optimizer·scheduler clock은 update 한 번만 진행합니다.</p>
+          <p className="mt-1 text-muted-foreground">Backward를 A번 해도 optimizer·scheduler clock은 update 한 번만 간다.</p>
         </div>
       </div>
     </figure>

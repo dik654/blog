@@ -41,7 +41,7 @@ export default function PassIntervalViz() {
           </g>
         ))}
       </svg>
-      <p className="mt-1 text-sm leading-6 text-muted-foreground">점은 표본 합격률이고 가로선은 95% 구간입니다. 첫 라운드는 점이 90% 아래에 있고, 둘째 라운드는 점이 위에 있어도 구간의 아래쪽이 90% 아래라서 150건으로는 목표를 넘었다고 단정하기 어렵습니다.</p>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">점은 표본 합격률이고 가로선은 95% 구간이다. 첫 라운드는 점이 90% 아래에 있고, 둘째 라운드는 점이 위에 있어도 구간의 아래쪽이 90% 아래라 150건으로는 목표를 넘었다고 단정하기 어렵다.</p>
     </figure>
   );
 }

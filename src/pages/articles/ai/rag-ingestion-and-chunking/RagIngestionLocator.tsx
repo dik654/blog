@@ -35,8 +35,7 @@ export function RagIngestionLocator() {
             개념 · 검색 단위
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            환불 규정 v17 한 건이 들어왔을 때, 어떤 기록을 남겨야 답변의
-            chunk를 원문까지 다시 찾을 수 있을까요?
+            환불 규정 v17 한 건이 들어왔을 때, 무슨 기록을 남겨야 답의 chunk를 원문까지 다시 찾을 수 있을까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -44,8 +43,7 @@ export function RagIngestionLocator() {
             이 글이 넘기는 경계
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            완성된 chunk payload를 넘긴 뒤의 embedding·후보 검색·답변 조립은
-            다음 글들이 맡습니다.
+            완성한 chunk payload를 넘긴 뒤의 embedding, 후보 검색, 답 조립은 다음 글들이 맡는다.
           </p>
         </div>
       </div>
@@ -82,9 +80,7 @@ export function RagIngestionReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        검색 단위는 글자 묶음만으로 끝나지 않습니다. 원문 revision·위치·권한,
-        분할 설정, 선택적 문맥 prefix가 함께 기록된 chunk manifest여야 갱신과
-        삭제, 답변 인용을 같은 원문까지 추적할 수 있습니다.
+        검색 단위는 글자 묶음으로 끝나지 않는다. 원문 revision·위치·권한, 분할 설정, 필요하면 붙이는 문맥 prefix까지 chunk manifest에 함께 적혀 있어야 갱신·삭제·답의 인용을 같은 원문까지 따라갈 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

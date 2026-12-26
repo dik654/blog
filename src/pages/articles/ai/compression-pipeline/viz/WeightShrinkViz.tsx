@@ -15,19 +15,19 @@ const SCENES = [
     label: "weight 12GB",
     summary: "24 − 16 = 8GB → 요청 8개",
     weights: 12,
-    note: "고정분은 weight 12GB, workspace 2GB, headroom 2GB를 더한 16GB입니다. 남는 8GB를 요청 하나의 state 1GB로 나누면 OOM 기준 상한은 8입니다.",
+    note: "고정분은 weight 12GB, workspace 2GB, headroom 2GB를 더한 16GB다. 남는 8GB를 요청 하나의 state 1GB로 나누면 OOM 기준 상한은 8이다.",
   },
   {
     label: "weight를 6GB로 줄이면",
     summary: "24 − 10 = 14GB → 요청 14개",
     weights: 6,
-    note: "workspace와 headroom은 그대로 2GB씩이라 고정분은 10GB가 됩니다. 비워진 6GB가 요청 칸 6개로 바뀌어 상한은 8에서 14로 올라갑니다.",
+    note: "workspace와 headroom은 2GB씩 그대로여서 고정분은 10GB가 된다. 비워진 6GB가 요청 칸 6개로 바뀌어 상한은 8에서 14로 올라간다.",
   },
   {
     label: "요청 한 칸의 크기는 그대로",
     summary: "요청당 1GB · 늘어난 칸 6개",
     weights: 6,
-    note: "weight 양자화는 고정분만 줄이고 요청마다 붙는 KV·activation state는 1GB로 두었습니다. 그래서 늘어나는 것은 비워진 GB 수만큼의 칸뿐입니다. 14는 memory 상한이며 p95를 지키는지는 별도 load test로 확인합니다.",
+    note: "weight 양자화는 고정분만 줄이며, 요청마다 붙는 KV·activation state는 1GB로 두었다. 그래서 늘어나는 것은 비워진 GB 수만큼의 칸뿐이다. 14는 memory 상한이며 p95를 지키는지는 별도 load test로 확인한다.",
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function WeightShrinkViz() {
   return (
     <PipelineSceneShell
       eyebrow="메모리 예산 · 설명용 24GB device"
-      title="weight를 줄이면 고정분이 줄고, 비워진 만큼만 요청 칸이 늘어납니다"
-      description="칸 하나가 1GB입니다. 회색은 요청 수와 무관한 고정분(weight·workspace·headroom), 파란 칸은 요청 하나의 state(KV cache·activation 등) 1GB입니다. 숫자는 아래 식의 설명용 예시입니다."
+      title="weight를 줄이면 고정분이 줄고, 비워진 만큼만 요청 칸이 늘어난다"
+      description="칸 하나가 1GB다. 회색은 요청 수와 무관한 고정분(weight·workspace·headroom), 파란 칸은 요청 하나의 state(KV cache·activation 등) 1GB다. 숫자는 아래 식의 설명용 예시다."
       ariaLabel="24GB device에서 weight 12GB와 6GB일 때 동시 요청 상한 8과 14 비교"
       scenes={SCENES}
       render={(active) => {

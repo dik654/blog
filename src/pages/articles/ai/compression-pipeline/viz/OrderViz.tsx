@@ -17,7 +17,7 @@ export default function OrderViz() {
           Artifact chain
         </p>
         <h3 className="mt-1 text-base font-semibold">
-          구조가 바뀌면 activation 통계와 engine을 다시 만듭니다
+          구조가 바뀌면 activation 통계와 engine을 다시 만든다
         </h3>
       </figcaption>
       <div>

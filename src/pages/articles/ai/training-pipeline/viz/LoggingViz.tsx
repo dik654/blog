@@ -10,7 +10,7 @@ export default function LoggingViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-700 dark:text-rose-300">Run index</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">한 metric에서 계산 원인과 생성 artifact까지 역추적합니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">한 metric에서 계산 원인과 생성 artifact까지 역추적</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="divide-y divide-border border-y border-border">
@@ -24,7 +24,7 @@ export default function LoggingViz() {
         </div>
         <div className="mt-5 border-l border-rose-500 pl-4 text-sm">
           <p className="font-semibold">run ID → resolved config → checkpoint digest → evaluation report</p>
-          <p className="mt-1 text-muted-foreground">사람이 읽는 별칭과 바뀌지 않는 ID를 함께 사용합니다.</p>
+          <p className="mt-1 text-muted-foreground">사람이 읽는 별칭과 바뀌지 않는 ID를 함께 쓴다.</p>
         </div>
       </div>
     </figure>

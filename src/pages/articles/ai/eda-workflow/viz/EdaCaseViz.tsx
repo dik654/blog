@@ -11,8 +11,8 @@ export default function EdaCaseViz() {
   return (
     <VizFrame
       eyebrow="1,000-delivery case"
-      title="전체 10%가 특정 장비에서는 40%입니다"
-      description="같은 배송 데이터도 unit·전체 집계·slice·split boundary를 함께 봐야 결측 구조가 드러납니다."
+      title="전체 10%가 특정 장비에서는 40%다"
+      description="같은 배송 데이터라도 unit·전체 집계·slice·split boundary를 함께 봐야 결측 구조가 드러난다."
     >
       <div data-viz data-viz-canvas className="grid min-w-0 gap-3 sm:grid-cols-2">
         {stages.map(([title, value, detail], index) => (
@@ -27,7 +27,7 @@ export default function EdaCaseViz() {
         ))}
       </div>
       <p className="mt-4 border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground">
-        10%를 그대로 대체 규칙으로 쓰지 않습니다. 장비별 40%가 생긴 수집 경로와 target 시점을 먼저 확인합니다.
+        10%를 그대로 대체 규칙으로 쓰지 않는다. 장비별 40%가 생긴 수집 경로와 target 시점부터 확인한다.
       </p>
     </VizFrame>
   );

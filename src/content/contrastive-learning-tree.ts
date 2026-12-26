@@ -33,9 +33,9 @@ export const CONTRASTIVE_LEARNING_NODES: readonly ContrastiveLearningNode[] = [
     parentHref: "/cs/ai?sub=ai-practical-embedding",
     parentLabel: "도메인 임베딩",
     question:
-      "두 입력을 가깝게 또는 멀게 만들기 전에, 어떤 근거로 positive·negative·unknown 관계를 정해야 할까요?",
+      "두 입력을 가깝게 또는 멀게 만들기 전에, 어떤 근거로 positive·negative·unknown 관계를 정해야 할까?",
     closure:
-      "대조 학습은 loss 이름보다 pair의 업무상 의미에서 시작합니다. 관계 근거와 변환 버전을 기록하고, 재사용할 encoder 표현 h와 학습용 projection z를 구분해야 다음 objective를 고를 수 있습니다.",
+      "대조 학습은 loss 이름보다 pair의 업무상 의미에서 시작한다. 관계 근거와 변환 버전을 기록하고, 재사용할 encoder 표현 h와 학습용 projection z를 구분해야 다음 objective를 고를 수 있다.",
   },
   {
     id: "simclr",
@@ -46,9 +46,9 @@ export const CONTRASTIVE_LEARNING_NODES: readonly ContrastiveLearningNode[] = [
     parentHref: "/cs/ai/contrastive-learning#return-map",
     parentLabel: "Pair 의미 · 다음 objective",
     question:
-      "N개 원본에서 만든 2N개 view가 어떻게 각 anchor의 분류 문제로 바뀔까요?",
+      "N개 원본에서 만든 2N개 view가 어떻게 각 anchor의 분류 문제로 바뀔까?",
     closure:
-      "같은 원본의 다른 view 하나를 positive로 두고 anchor 자신을 뺀 후보에 softmax를 적용하면 NT-Xent가 됩니다. Temperature와 hidden positive는 별도로 점검해야 합니다.",
+      "같은 원본의 다른 view 하나를 positive로 두고 anchor 자신을 뺀 후보에 softmax를 적용하면 NT-Xent가 된다. Temperature와 hidden positive는 별도로 점검해야 한다.",
   },
   {
     id: "triplet",
@@ -59,9 +59,9 @@ export const CONTRASTIVE_LEARNING_NODES: readonly ContrastiveLearningNode[] = [
     parentHref: "/cs/ai/contrastive-learning#return-map",
     parentLabel: "Pair 의미 · 상대 거리",
     question:
-      "Anchor·positive·negative의 상대 거리와 margin은 언제 loss를 남길까요?",
+      "Anchor·positive·negative의 상대 거리와 margin은 언제 loss를 남길까?",
     closure:
-      "Triplet loss는 positive와 negative의 절대 거리가 아니라 anchor 기준의 상대 순서를 학습합니다. Miner가 고른 후보와 index 버전을 함께 남겨야 결과를 재현할 수 있습니다.",
+      "Triplet loss는 positive와 negative의 절대 거리가 아니라 anchor 기준의 상대 순서를 학습한다. Miner가 고른 후보와 index 버전을 함께 남겨야 결과를 재현할 수 있다.",
   },
   {
     id: "supervised",
@@ -72,9 +72,9 @@ export const CONTRASTIVE_LEARNING_NODES: readonly ContrastiveLearningNode[] = [
     parentHref: "/cs/ai/contrastive-learning#return-map",
     parentLabel: "Pair 의미 · 여러 positive",
     question:
-      "Class label 하나를 anchor마다 여러 positive가 있는 학습 신호로 어떻게 바꿀까요?",
+      "Class label 하나를 anchor마다 여러 positive가 있는 학습 신호로 어떻게 바꿀까?",
     closure:
-      "같은 label의 다른 sample을 P(i)로 모으고 각 positive의 log probability를 평균합니다. 논문의 two-view 구성에서는 paired view가 남고, one-view 변형에서는 빈 positive 집합을 따로 처리해야 합니다.",
+      "같은 label의 다른 sample을 P(i)로 모으고 각 positive의 log probability를 평균한다. 논문의 two-view 구성에서는 paired view가 남고, one-view 변형에서는 빈 positive 집합을 따로 처리해야 한다.",
   },
   {
     id: "evaluation",
@@ -85,9 +85,9 @@ export const CONTRASTIVE_LEARNING_NODES: readonly ContrastiveLearningNode[] = [
     parentHref: "/cs/ai/contrastive-learning#return-map",
     parentLabel: "대조 학습 · Pair 의미",
     question:
-      "새 encoder·miner·pair policy를 운영 환경에 반영해도 된다는 근거를 어떻게 남길까요?",
+      "새 encoder·miner·pair policy를 운영 환경에 반영해도 된다는 근거를 어떻게 남길까?",
     closure:
-      "후보 snapshot을 고정하고 위험 구간별 pair audit과 같은 split·seed의 downstream 차이를 함께 봐야 출시 근거가 됩니다. 평가 계약이 깨지면 영향을 받은 receipt를 폐기하고 이전 revision을 유지합니다.",
+      "후보 snapshot을 고정하고 위험 구간별 pair audit과 같은 split·seed의 downstream 차이를 함께 봐야 출시 근거가 된다. 평가 계약이 깨지면 영향을 받은 receipt를 폐기하고 이전 revision을 유지한다.",
     conceptAnchors: [
       {
         label: "Pair 관계의 업무상 의미",
@@ -113,7 +113,7 @@ export function getContrastiveLearningNode(id: ContrastiveLearningNodeId) {
   const node = CONTRASTIVE_LEARNING_NODES.find(
     (candidate) => candidate.id === id,
   );
-  if (!node) throw new Error(`대조 학습 노드를 찾을 수 없습니다: ${id}`);
+  if (!node) throw new Error(`대조 학습 노드를 찾을 수 없다: ${id}`);
   return node;
 }
 

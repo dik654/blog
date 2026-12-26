@@ -31,9 +31,9 @@ export const DISTILLATION_LEARNING_NODES: readonly DistillationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai?sub=ai-practical-compression",
     parentLabel: "모델 경량화",
-    question: "Teacher가 아는 것을 student가 학습할 수 있는 신호로 어떻게 바꿀까요?",
+    question: "Teacher가 아는 것을 student가 배울 수 있는 신호로 어떻게 바꿀까?",
     closure:
-      "Teacher와 student가 같은 class나 대응 가능한 feature를 공유하면 soft target과 feature bridge로 신호를 전달할 수 있지만, 최종 판단은 student 단독 평가로 해야 합니다.",
+      "Teacher와 student가 같은 class나 대응할 수 있는 feature를 나눠 가지면 soft target과 feature bridge로 신호를 전달할 수 있다. 그래도 마지막 판단은 student 단독 평가로 해야 한다.",
   },
   {
     id: "sequence",

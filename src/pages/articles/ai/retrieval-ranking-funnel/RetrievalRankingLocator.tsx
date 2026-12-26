@@ -35,8 +35,7 @@ export function RetrievalRankingLocator() {
             개념 · 후보 좁히기
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            한 질의가 들어왔을 때, 정답 후보는 어느 단계에서 사라질 수 있고
-            뒤의 재정렬기는 왜 그 누락을 복구하지 못할까요?
+            질의 하나가 들어왔을 때 정답 후보는 어느 단계에서 사라질 수 있을까? 그리고 뒤의 재정렬기는 왜 그 누락을 복구하지 못할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -44,8 +43,7 @@ export function RetrievalRankingLocator() {
             이 글이 넘기는 경계
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            최종 순위와 근거 ID를 넘긴 뒤의 문맥 조립과 답변 생성은 다음
-            글들이 맡습니다.
+            최종 순위와 근거 ID를 넘긴 뒤의 문맥 조립과 답변 생성은 다음 글들이 맡는다.
           </p>
         </div>
       </div>
@@ -82,9 +80,7 @@ export function RetrievalRankingReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        검색 결과는 단순한 문서 목록이 아닙니다. 요청자에게 허용된 검색 범위,
-        검색기별 후보와 순위, 융합 설정, 재정렬 범위, 최종 근거 ID를 함께 남긴
-        기록이어야 누락과 오답의 첫 원인을 찾을 수 있습니다.
+        검색 결과는 문서 목록에 그치지 않는다. 요청자에게 허용된 검색 범위, 검색기별 후보와 순위, 융합 설정, 재정렬 범위, 최종 근거 ID를 함께 남긴 기록이어야 누락과 오답의 첫 원인을 찾을 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

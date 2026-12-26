@@ -8,33 +8,33 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = [
   {
     short: "원문",
-    title: "환불 규정 v17과 읽기 권한을 함께 등록합니다.",
-    note: "원문 내용뿐 아니라 revision·유효 시점·ACL이 파생 데이터의 출발점입니다.",
+    title: "환불 규정 v17과 읽기 권한을 함께 등록한다.",
+    note: "원문 내용만이 아니라 revision·유효 시점·ACL이 파생 데이터의 출발점이다.",
   },
   {
     short: "색인",
-    title: "원문 위치를 보존한 chunk로 새 색인을 만듭니다.",
-    note: "chunk c-8f31은 policy-v17의 §4.2와 원문 1180–1540 위치를 가리킵니다.",
+    title: "원문 위치를 보존한 chunk로 새 색인을 만든다.",
+    note: "chunk c-8f31은 policy-v17의 §4.2와 원문 1180–1540 위치를 가리킨다.",
   },
   {
     short: "전환",
-    title: "검증된 manifest로 active alias를 전환합니다.",
-    note: "Query encoder와 document index가 같은 checkpoint·전처리·거리 규약을 사용해야 합니다.",
+    title: "검증한 manifest로 active alias를 옮긴다.",
+    note: "Query encoder와 document index는 같은 checkpoint·전처리·거리 규약을 써야 한다.",
   },
   {
     short: "질문",
-    title: "사용자·권한·시점을 포함한 질문을 받습니다.",
-    note: "질문 문자열만 보내지 않고 user u-42·employee 권한·요청 시각을 검색 경계에 전달합니다.",
+    title: "사용자·권한·시점이 담긴 질문을 받는다.",
+    note: "질문 문자열만 보내지 않고 user u-42, employee 권한, 요청 시각을 검색 경계에 넘긴다.",
   },
   {
     short: "문맥",
-    title: "허가된 후보에서 근거를 골라 문맥에 남깁니다.",
-    note: "c-8f31을 검색하고 중복을 제거한 뒤 4,992 token 문서 예산 안에 보존합니다.",
+    title: "허가된 후보에서 근거를 골라 문맥에 남긴다.",
+    note: "c-8f31을 검색해 중복을 없앤 뒤 4,992 token 문서 예산 안에 남긴다.",
   },
   {
     short: "답변",
-    title: "답변의 주장과 원문 revision을 다시 연결합니다.",
-    note: "claim c2 → chunk c-8f31 → policy-v17 §4.2가 이어져야 지원 여부와 삭제·갱신 영향을 확인할 수 있습니다.",
+    title: "답의 주장과 원문 revision을 다시 잇는다.",
+    note: "claim c2 → chunk c-8f31 → policy-v17 §4.2가 이어져야 지원 여부와 삭제·갱신의 영향을 확인할 수 있다.",
   },
 ] as const;
 
@@ -166,8 +166,8 @@ export default function RagPipelineFlowViz() {
   return (
     <VizFrame
       eyebrow="전체 지도 · 설명용 한 요청"
-      title="원문 갱신 경로와 사용자 질문 경로가 active index에서 만납니다"
-      description="두 경로와 상태 소유자를 고정해 두고, 한 환불 규정이 색인된 뒤 답변의 주장으로 연결되는 상태만 바꿉니다."
+      title="원문 갱신 경로와 사용자 질문 경로는 active index에서 만난다"
+      description="두 경로와 상태 소유자는 고정해 두고, 환불 규정 하나가 색인된 뒤 답의 주장으로 이어지는 상태만 바꾼다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

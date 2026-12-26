@@ -19,22 +19,22 @@ const SCENES = [
   {
     label: "rank 하나의 누적",
     summary: `${MICRO} × ${ACCUM} = ${MICRO * ACCUM} sample`,
-    note: "micro-batch는 한 번의 forward/backward가 읽는 묶음입니다. rank 하나가 16 sample씩 네 번 gradient를 모으는 동안 parameter는 바뀌지 않습니다.",
+    note: "micro-batch는 forward/backward 한 번이 읽는 묶음이다. rank 하나가 16 sample씩 네 번 gradient를 모으는 동안 parameter는 바뀌지 않는다.",
   },
   {
     label: "여덟 rank가 모이면 update 1회",
     summary: `${MICRO * ACCUM} × ${RANKS} = ${PER_UPDATE} sample`,
-    note: "rank 8개가 64 sample씩 모은 뒤 optimizer.step이 한 번 실행됩니다. 이 update 1회가 소비한 512가 effective batch입니다.",
+    note: "rank 8개가 64 sample씩 모으고 나면 optimizer.step이 한 번 실행된다. 이 update 1회가 소비한 512가 effective batch다.",
   },
   {
     label: "한 epoch은 update 100칸",
     summary: `${DATASET.toLocaleString("en-US")} ÷ ${PER_UPDATE} = ${PER_EPOCH}`,
-    note: "아래 띠의 칸 하나가 update 1회입니다. 51,200은 512로 나누어떨어져 ceil을 해도 한 epoch은 100칸입니다.",
+    note: "아래 띠의 칸 하나가 update 1회다. 51,200은 512로 나누어떨어지므로 ceil을 해도 한 epoch은 100칸이다.",
   },
   {
     label: "열 epoch이 total budget",
     summary: `${EPOCHS} × ${PER_EPOCH} = T=${TOTAL.toLocaleString("en-US")}`,
-    note: "열 줄의 칸을 모두 세면 1,000입니다. scheduler의 t는 이 칸을 셉니다. batch 구성이 바뀌면 같은 10 epoch이라도 다시 계산합니다.",
+    note: "열 줄의 칸을 모두 세면 1,000이고 scheduler의 t는 이 칸을 센다. batch 구성이 바뀌면 같은 10 epoch이라도 다시 계산한다.",
   },
 ] as const;
 
@@ -53,7 +53,7 @@ export default function UpdateBudgetViz() {
     <SceneShell
       eyebrow="update budget"
       title="sample 16개가 update 1,000회로 바뀌는 곱셈"
-      description="위 격자의 칸 하나는 micro-batch 16 sample, 아래 띠의 칸 하나는 optimizer update 1회입니다. 숫자는 모두 본문의 16·4·8·51,200·10 epoch에서 계산했습니다."
+      description="위 격자의 칸 하나는 micro-batch 16 sample, 아래 띠의 칸 하나는 optimizer update 1회다. 숫자는 모두 본문의 16·4·8·51,200·10 epoch에서 계산했다."
       ariaLabel="micro-batch, 누적, rank를 곱해 update당 sample을 구하고 epoch과 total budget으로 넓혀 가는 계산"
       scenes={SCENES}
       render={(active) => (

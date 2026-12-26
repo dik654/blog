@@ -6,10 +6,10 @@ import MobileStageFlow from "./MobileStageFlow";
 /** 본문 대응: TaskMapping.tsx — 질의·출력·자리 정보로 후보를 좁히는 분기 */
 const SCENES = ["질의가 무엇인가", "출력이 무엇인가", "자리 정보가 필요한가", "후보 축소"] as const;
 const NOTES = [
-  "이번 요청은 상품 사진을 입력으로 받습니다. 문장 질의에 필요한 텍스트 정렬은 필수 조건이 아닙니다.",
-  "출력은 같은 상품 ID의 순위입니다. 마스크를 직접 내는 분할 시스템은 여기서 빠집니다.",
-  "상품 안의 픽셀별 답은 필요하지 않습니다. 이미지 전체 벡터를 내는 인코더 두 종류가 남습니다.",
-  "자기지도와 이미지·텍스트 정렬 인코더를 같은 데이터로 잽니다. 이 분기는 후보 축소이지 최종 우열이 아닙니다.",
+  "이번 요청은 상품 사진을 입력으로 받는다. 문장 질의에 필요한 텍스트 정렬은 필수 조건이 아니다.",
+  "출력은 같은 상품 ID의 순위다. 마스크를 직접 내는 분할 시스템은 여기서 빠진다.",
+  "상품 안의 픽셀별 답은 필요 없다. 이미지 전체 벡터를 내는 인코더 두 종류가 남는다.",
+  "자기지도와 이미지·텍스트 정렬 인코더를 같은 데이터로 잰다. 이 분기는 후보를 줄일 뿐 최종 우열이 아니다.",
 ] as const;
 const MOBILE_STAGES = [
   { title: "입력 · 상품 사진", detail: "문장 질의 없음" },
@@ -29,9 +29,9 @@ export default function MappingViz() {
   return (
     <VizFrame documentFlow
       eyebrow="후보 좁히기"
-      title="세 질문이면 계열이 정해집니다"
-      description="과제를 좁히는 순서를 분기로 그렸습니다."
-      note="도메인이 학습 분포에서 멀면 이 분기보다 실측이 앞섭니다."
+      title="질문 셋이면 계열이 정해진다"
+      description="과제를 좁혀 가는 순서를 분기로 그렸다."
+      note="도메인이 학습 분포에서 멀면 이 분기보다 실측이 앞선다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -100,7 +100,7 @@ export default function MappingViz() {
               </g>
             )}
             <text x={16} y={178} fontSize={9} fill={MUTED}>
-              {step >= 3 ? "같은 칸이라도 도메인이 멀면 실측이 우선입니다" : "과제를 좁히면 분기가 자동으로 정해집니다"}
+              {step >= 3 ? "같은 칸이라도 도메인이 멀면 실측이 먼저다" : "과제를 좁히면 분기가 저절로 정해진다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

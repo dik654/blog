@@ -46,7 +46,7 @@ export default function RagOwnershipViz() {
           State ownership
         </p>
         <p className="mt-1 font-semibold">
-          각 상태의 원장·작성자·독자·복구 경로를 한 곳씩 정합니다
+          상태마다 원장·작성자·독자·복구 경로를 한 곳씩
         </p>
       </figcaption>
       <div className="mt-4 grid border-y border-border sm:hidden">

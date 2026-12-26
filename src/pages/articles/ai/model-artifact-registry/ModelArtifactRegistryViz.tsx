@@ -10,28 +10,28 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "기록",
-    title: "run-27의 모델 파일을 고정 버전 v21로 등록합니다",
-    note: "설명용 가정입니다. Backend DB에는 실행 ID·모델 버전·파일 위치를 기록하고, artifact store에는 가중치·tokenizer·입력 명세·검증 자료의 실제 바이트를 둡니다.",
+    title: "run-27의 모델 파일을 고정 버전 v21로 등록한다",
+    note: "설명용 가정이다. backend DB에는 실행 ID·모델 버전·파일 위치를 기록하고, artifact store에는 가중치·tokenizer·입력 명세·검증 자료의 실제 바이트를 둔다.",
   },
   {
     code: "검사",
-    title: "DB 행이 아니라 필수 파일 전체의 존재와 digest를 검사합니다",
-    note: "v21의 필수 파일 네 개가 모두 존재하고 읽을 수 있으며, 기록된 digest와 schema가 맞아야 다시 실행할 수 있습니다.",
+    title: "DB 행만이 아니라 필수 파일 전체가 있는지와 digest를 검사한다",
+    note: "v21의 필수 파일 네 개가 모두 있고 읽을 수 있으며, 적어 둔 digest와 schema가 맞아야 다시 실행할 수 있다.",
   },
   {
     code: "승인",
-    title: "Champion 별명이 가리킨 v21을 승인 기록에 고정합니다",
-    note: "Champion은 나중에 이동할 수 있습니다. 승인 시각의 v21, bundle digest, 정책 revision, 승인자와 시각을 promotion-84에 함께 기록합니다.",
+    title: "Champion 별명이 가리킨 v21을 승인 기록에 고정한다",
+    note: "Champion은 나중에 옮겨 갈 수 있다. 승인 시각의 v21, bundle digest, 정책 revision, 승인자와 시각을 promotion-84에 함께 적는다.",
   },
   {
     code: "배포",
-    title: "배포 명세에는 Champion이 아니라 고정한 v21을 넣습니다",
-    note: "기존 v17 Pod와 새 v21 Pod가 잠시 공존할 수 있지만, 새 Pod는 모델 버전과 모델 파일·container·설정 digest를 보고해야 합니다.",
+    title: "배포 명세에는 Champion이 아니라 고정한 v21을 넣는다",
+    note: "기존 v17 Pod와 새 v21 Pod가 잠시 함께 돌 수 있지만, 새 Pod는 모델 버전과 모델 파일·container·설정 digest를 보고해야 한다.",
   },
   {
     code: "대조",
-    title: "READY와 별개로 endpoint의 v21 실행을 확인합니다",
-    note: "endpoint가 READY여도 loaded_version=v17이면 실패입니다. promotion-84와 실행 보고값이 모두 맞은 v21에만 트래픽을 늘립니다.",
+    title: "READY와 별개로 endpoint가 v21을 실행하는지 확인한다",
+    note: "endpoint가 READY여도 loaded_version=v17이면 실패다. promotion-84와 실행 보고값이 모두 맞은 v21에만 트래픽을 늘린다.",
   },
 ] as const;
 
@@ -151,8 +151,7 @@ function SceneBody({ active }: { active: number }) {
           </div>
         </div>
         <p className="mt-3 break-keep text-xs font-bold leading-5 text-primary">
-          DB와 파일 저장소 중 하나만 복구되면 v21은 다시 실행할 수 없습니다.
-        </p>
+          DB와 파일 저장소 가운데 하나만 복구되면 v21은 다시 실행할 수 없다.</p>
       </div>
     );
   }
@@ -236,8 +235,7 @@ function SceneBody({ active }: { active: number }) {
           </div>
         </div>
         <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground sm:mt-3">
-          Canary 동안 v17과 v21이 함께 실행될 수 있습니다. 각 버전과 트래픽 비율을 배포 기록에 남깁니다.
-        </p>
+          canary 동안 v17과 v21이 함께 돌 수 있다. 각 버전과 트래픽 비율을 배포 기록에 남긴다.</p>
       </div>
     );
   }
@@ -320,7 +318,7 @@ export default function ModelArtifactRegistryViz() {
     <VizFrame
       eyebrow="모델 한 버전"
       title="한 모델이 등록되어 고객 요청을 처리하기까지"
-      description="한 번의 학습 실행이 모델 파일을 만들었습니다. 이 글에서는 그 실행을 run-27, 등록한 고정 버전을 v21이라고 부릅니다. 이름과 digest는 설명용 가정입니다."
+      description="한 번의 학습 실행이 모델 파일을 만들었다. 그 실행을 run-27, 등록한 고정 버전을 v21이라고 부른다. 이름과 digest는 설명용 가정이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

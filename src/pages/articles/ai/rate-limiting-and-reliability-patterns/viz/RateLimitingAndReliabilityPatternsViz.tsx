@@ -17,10 +17,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "평소 상태인 closed에서는 모든 요청을 backend로 그대로 통과시키고 실패율을 계속 관측합니다.",
-  "실패율이 임계값(예: 50%)을 넘으면 open으로 전환합니다. 이후 도착하는 요청은 backend를 부르지 않고 즉시 실패를 반환합니다.",
-  "Open 상태로 일정 시간(cooldown)이 지나면 half-open으로 바뀌어 시험 요청 딱 1건만 backend에 통과시켜 봅니다.",
-  "시험 요청이 성공하면 closed로 복귀해 다시 모든 요청을 통과시키고, 실패하면 다시 open으로 돌아가 cooldown부터 반복합니다.",
+  "평소 상태인 closed에서는 모든 요청을 backend로 그대로 통과시키며 실패율을 계속 지켜본다.",
+  "실패율이 임계값(예: 50%)을 넘으면 open으로 바꾼다. 그 뒤에 오는 요청은 backend를 부르지 않고 바로 실패를 돌려준다.",
+  "Open으로 일정 시간(cooldown)이 지나면 half-open이 되어 시험 요청 딱 1건만 backend에 통과시켜 본다.",
+  "시험 요청이 성공하면 closed로 돌아가 다시 모든 요청을 통과시키고, 실패하면 open으로 되돌아가 cooldown부터 되풀이한다.",
 ] as const;
 
 type BreakerState = "closed" | "open" | "half-open";
@@ -88,9 +88,9 @@ export default function RateLimitingAndReliabilityPatternsViz() {
   return (
     <VizFrame
       eyebrow="Circuit breaker 상태 전이"
-      title="Circuit breaker는 closed·open·half-open 세 상태를 오갑니다"
-      description="같은 3개 상태 박스가 각 장면에서 강조가 옮겨 가며, 그 상태에서 요청이 실제로 어떻게 처리되는지 아래 줄이 함께 바뀝니다."
-      note="실패율 50%·cooldown 같은 값은 절차를 보여 주기 위한 예시이며 특정 배포의 실측값이 아닙니다."
+      title="Circuit breaker는 closed·open·half-open 세 상태를 오간다"
+      description="상태 박스 셋은 그대로 두고 장면마다 강조가 옮겨 가며, 그 상태에서 요청이 실제로 어떻게 처리되는지 아래 줄이 함께 바뀐다."
+      note="실패율 50%·cooldown 같은 값은 절차를 보이기 위한 예시이며 특정 배포의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

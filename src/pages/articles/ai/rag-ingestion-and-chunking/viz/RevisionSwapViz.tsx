@@ -39,7 +39,7 @@ const SCENES: readonly Scene[] = [
       { t: T_START, text: "v16 삭제·v17 처리 시작" },
       { t: T_READY, text: "v17 준비" },
     ],
-    note: "v17 처리를 시작하면서 v16 chunk를 지우면, 새 chunk가 준비될 때까지 환불 규정을 묻는 질문이 이 규정의 chunk를 하나도 찾지 못하는 검색 공백이 생깁니다.",
+    note: "v17 처리를 시작하면서 v16 chunk를 지우면, 새 chunk가 준비될 때까지 환불 규정을 묻는 질문이 이 규정의 chunk를 하나도 찾지 못하는 검색 공백이 생긴다.",
   },
   {
     label: "새 chunk만 추가하면",
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
       { t: T_START, text: "v17 처리 시작" },
       { t: T_READY, text: "v17 추가" },
     ],
-    note: "지우지 않고 추가만 하면 공백은 없지만, v17이 들어온 뒤부터 v16과 v17이 함께 검색됩니다. v16에서 파생된 chunk는 더 이상 검색되면 안 된다는 처음의 요구가 깨집니다.",
+    note: "지우지 않고 더하기만 하면 공백은 없지만, v17이 들어온 뒤부터 v16과 v17이 함께 검색된다. v16에서 파생된 chunk는 더는 검색되면 안 된다는 처음의 요구가 깨진다.",
   },
   {
     label: "검증 뒤 alias를 바꾸면",
@@ -62,7 +62,7 @@ const SCENES: readonly Scene[] = [
       { t: T_START, text: "staging에 v17 처리" },
       { t: T_READY, text: "manifest 검증 → alias 교체 → v16 제외" },
     ],
-    note: "v17은 staging index에서 만들고 manifest를 검증합니다. 그동안 질문은 계속 v16을 찾습니다. 검증이 끝나면 active alias를 index-v42로 바꾸고 이전 revision을 검색에서 뺍니다.",
+    note: "v17은 staging index에서 만들어 manifest를 검증한다. 그동안 질문은 계속 v16을 찾는다. 검증이 끝나면 active alias를 index-v42로 바꾸고 이전 revision을 검색에서 뺀다.",
   },
 ];
 
@@ -72,9 +72,9 @@ export default function RevisionSwapViz() {
   return (
     <SceneShell
       eyebrow="증분 반영 순서"
-      title="지우는 순서에 따라 공백이나 중복이 생깁니다"
-      description="가로는 시간 순서, 두 줄은 각 revision의 chunk가 검색되는 기간입니다. 빨간 구간은 검색 공백, 주황 구간은 두 revision이 함께 검색되는 기간입니다."
-      note="가로축은 사건의 순서만 나타내며 간격은 임의입니다. v16·v17·index-v42는 본문의 설명용 사례입니다."
+      title="지우는 순서에 따라 공백이나 중복이 생긴다"
+      description="가로는 시간 순서이고 두 줄은 revision마다 chunk가 검색되는 기간이다. 빨간 구간은 검색 공백, 주황 구간은 두 revision이 함께 검색되는 기간이다."
+      note="가로축은 사건의 순서만 나타내며 간격은 임의다. v16·v17·index-v42는 본문의 설명용 사례다."
       ariaLabel="revision 교체 순서별 검색 가능 기간"
       scenes={SCENES}
       render={(active) => {

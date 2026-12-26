@@ -160,13 +160,13 @@ export const ValidationRiskViz = () => (
   <ValidationSceneViz
     id="validation-risk-modern"
     eyebrow="Question before split"
-    title="배포에서 새로 만날 물체가 split의 모양을 결정합니다"
-    description="Row를 먼저 섞지 않고 배포 질문→독립 단위→loss→split 순서로 이동합니다."
+    title="배포에서 새로 만날 것이 split의 모양을 정한다"
+    description="Row를 섞기 전에 배포 질문→독립 단위→loss→split 순서로 간다."
     scenes={[
-      { label: "Deploy", title: "먼저 배포에서 무엇을 새로 만나는지 묻습니다", note: "새 row, 새 환자, 다음 달, 새 site의 다음 달은 서로 다른 prediction question입니다.", items: [{ label: "deploy", note: "question", shape: "target", accent: true }, { label: "unit", note: "what is new", shape: "group" }] },
-      { label: "Unit", title: "Loss를 평균낼 독립에 가까운 단위를 고정합니다", note: "한 환자의 patch 5,000개는 새 환자 5,000명을 뜻하지 않습니다.", items: [{ label: "rows", note: "many records", shape: "rows" }, { label: "entity", note: "one cause", shape: "group", accent: true }] },
-      { label: "Risk", title: "그 단위에서 model이 낼 loss의 기대값을 목표로 둡니다", note: "Validation score는 숫자 하나가 아니라 어느 배포 분포의 어떤 loss인지까지 포함한 estimand입니다.", items: [{ label: "model", note: "procedure", shape: "model" }, { label: "loss", note: "new unit", shape: "target", accent: true }] },
-      { label: "Split", title: "마지막에 질문을 흉내 내는 split family를 고릅니다", note: "새 row는 K-fold, 새 entity는 group, 미래는 walk-forward, 새 site의 미래는 group×time이 출발점입니다.", items: [{ label: "question", note: "fixed", shape: "target" }, { label: "split", note: "matched", shape: "split", accent: true }] },
+      { label: "Deploy", title: "배포에서 무엇을 새로 만나는지부터 묻는다", note: "새 row, 새 환자, 다음 달, 새 site의 다음 달은 저마다 다른 prediction question이다.", items: [{ label: "deploy", note: "question", shape: "target", accent: true }, { label: "unit", note: "what is new", shape: "group" }] },
+      { label: "Unit", title: "Loss를 평균낼, 독립에 가까운 단위를 고정한다", note: "한 환자의 patch 5,000개가 새 환자 5,000명을 뜻하지는 않는다.", items: [{ label: "rows", note: "many records", shape: "rows" }, { label: "entity", note: "one cause", shape: "group", accent: true }] },
+      { label: "Risk", title: "그 단위에서 model이 낼 loss의 기대값이 목표다", note: "Validation score는 숫자 하나에 그치지 않는다. 어느 배포 분포의 어떤 loss인지까지 담은 estimand다.", items: [{ label: "model", note: "procedure", shape: "model" }, { label: "loss", note: "new unit", shape: "target", accent: true }] },
+      { label: "Split", title: "질문을 흉내 내는 split family는 마지막에 고른다", note: "새 row는 K-fold, 새 entity는 group, 미래는 walk-forward, 새 site의 미래는 group×time이 출발점이다.", items: [{ label: "question", note: "fixed", shape: "target" }, { label: "split", note: "matched", shape: "split", accent: true }] },
     ]}
   />
 );
@@ -175,13 +175,13 @@ export const FoldLocalViz = () => (
   <ValidationSceneViz
     id="fold-local-modern"
     eyebrow="Information boundary"
-    title="Validation row는 transform을 fit할 때도 보이지 않아야 합니다"
-    description="Fold manifest→train fit→validation transform→선택 뒤 full refit을 분리합니다."
+    title="Validation row는 transform을 fit할 때도 보이면 안 된다"
+    description="Fold manifest→train fit→validation transform→선택 뒤 full refit을 따로 둔다."
     scenes={[
-      { label: "Assign", title: "행마다 fold ID를 먼저 고정합니다", note: "Fold assignment가 바뀌면 preprocessing state와 prediction provenance도 함께 바뀝니다.", items: [{ label: "rows", note: "row IDs", shape: "rows" }, { label: "fold", note: "manifest", shape: "split", accent: true }] },
-      { label: "Fit", title: "Scaler·imputer·vocabulary는 train fold에서만 배웁니다", note: "Validation 평균이나 category frequency가 fitted state에 들어오면 label을 보지 않았어도 누출입니다.", items: [{ label: "train", note: "fit data", shape: "rows", accent: true }, { label: "state", note: "mean·vocab", shape: "model" }] },
-      { label: "Apply", title: "Validation에는 저장된 state로 transform만 적용합니다", note: "Unknown category와 missing fallback도 이 단계에서 고정된 규칙으로 처리합니다.", items: [{ label: "state", note: "frozen", shape: "model" }, { label: "valid", note: "transform", shape: "rows", accent: true }] },
-      { label: "Refit", title: "선택이 끝난 뒤에만 전체 training data로 다시 fit합니다", note: "Full-data refit은 final holdout을 여전히 보지 않는다는 조건 아래 deployment artifact를 만듭니다.", items: [{ label: "select", note: "frozen", shape: "target" }, { label: "all train", note: "refit", shape: "model", accent: true }] },
+      { label: "Assign", title: "행마다 fold ID부터 고정한다", note: "Fold assignment가 바뀌면 preprocessing state와 prediction provenance도 함께 바뀐다.", items: [{ label: "rows", note: "row IDs", shape: "rows" }, { label: "fold", note: "manifest", shape: "split", accent: true }] },
+      { label: "Fit", title: "Scaler·imputer·vocabulary는 train fold에서만 배운다", note: "label을 보지 않았더라도 Validation 평균이나 category frequency가 fitted state에 들어오면 누출이다.", items: [{ label: "train", note: "fit data", shape: "rows", accent: true }, { label: "state", note: "mean·vocab", shape: "model" }] },
+      { label: "Apply", title: "Validation에는 저장해 둔 state로 transform만 한다", note: "Unknown category와 missing fallback도 이 단계에서 고정한 규칙대로 처리한다.", items: [{ label: "state", note: "frozen", shape: "model" }, { label: "valid", note: "transform", shape: "rows", accent: true }] },
+      { label: "Refit", title: "전체 training data의 재fit은 선택이 끝난 뒤에만", note: "Full-data refit은 final holdout을 여전히 보지 않는다는 조건에서 deployment artifact를 만든다.", items: [{ label: "select", note: "frozen", shape: "target" }, { label: "all train", note: "refit", shape: "model", accent: true }] },
     ]}
   />
 );
@@ -190,13 +190,13 @@ export const OofRiskViz = () => (
   <ValidationSceneViz
     id="oof-risk-modern"
     eyebrow="Unseen prediction"
-    title="각 행은 자신을 학습하지 않은 model에게서 prediction 하나를 받습니다"
-    description="Fold prediction→row 위치 복원→pooled loss→procedure 해석 순서입니다."
+    title="행마다 자신을 안 배운 model의 prediction이 하나씩"
+    description="Fold prediction→row 위치 복원→pooled loss→procedure 해석 순서다."
     scenes={[
-      { label: "Hold", title: "한 fold를 잠시 validation으로 빼 둡니다", note: "그 fold의 행은 model과 fitted transform을 만드는 데 참여하지 않습니다.", items: [{ label: "folds", note: "K parts", shape: "split" }, { label: "held", note: "unseen", shape: "rows", accent: true }] },
-      { label: "Predict", title: "나머지 fold로 fit해 held-out 행만 예측합니다", note: "이 과정을 모든 fold에 반복하면 모든 training row에 정확히 한 OOF prediction이 생깁니다.", items: [{ label: "train", note: "K−1 folds", shape: "rows" }, { label: "model", note: "fit", shape: "model" }, { label: "OOF", note: "held rows", shape: "target", accent: true }] },
-      { label: "Pool", title: "Fold 평균이 아니라 원래 행과 weight로 다시 모읍니다", note: "20행 loss .2와 80행 loss .4는 equal-fold .3이 아니라 pooled-row .36입니다.", items: [{ label: "OOF", note: "row order", shape: "rows" }, { label: "risk", note: "weighted", shape: "score", accent: true }] },
-      { label: "Interpret", title: "점수는 특정 full-data model보다 procedure에 가깝습니다", note: "Fold마다 training subset과 fitted model이 다르므로 CV가 무엇을 추정하는지 별도로 명시합니다.", items: [{ label: "fold models", note: "resampled", shape: "model" }, { label: "procedure", note: "average risk", shape: "target", accent: true }] },
+      { label: "Hold", title: "한 fold를 잠시 validation으로 빼 둔다", note: "그 fold의 행은 model과 fitted transform을 만드는 데 끼지 않는다.", items: [{ label: "folds", note: "K parts", shape: "split" }, { label: "held", note: "unseen", shape: "rows", accent: true }] },
+      { label: "Predict", title: "나머지 fold로 fit해 held-out 행만 예측한다", note: "모든 fold에서 이렇게 하면 training row마다 OOF prediction이 정확히 하나씩 생긴다.", items: [{ label: "train", note: "K−1 folds", shape: "rows" }, { label: "model", note: "fit", shape: "model" }, { label: "OOF", note: "held rows", shape: "target", accent: true }] },
+      { label: "Pool", title: "Fold 평균 대신 원래 행과 weight로 다시 모은다", note: "20행 loss .2와 80행 loss .4를 모으면 equal-fold .3이 아니라 pooled-row .36이다.", items: [{ label: "OOF", note: "row order", shape: "rows" }, { label: "risk", note: "weighted", shape: "score", accent: true }] },
+      { label: "Interpret", title: "점수는 특정 full-data model보다 procedure에 가깝다", note: "Fold마다 training subset과 fitted model이 다르니 CV가 무엇을 추정하는지 따로 명시한다.", items: [{ label: "fold models", note: "resampled", shape: "model" }, { label: "procedure", note: "average risk", shape: "target", accent: true }] },
     ]}
   />
 );

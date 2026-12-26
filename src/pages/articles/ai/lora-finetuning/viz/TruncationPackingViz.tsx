@@ -26,25 +26,25 @@ const SCENES = [
   {
     label: "앞부분을 자르면",
     summary: "16 → 12 · 답변 6개 그대로",
-    note: "길이 상한 12보다 4개 긴 example입니다(가정). 앞에서 4개를 자르면 오래된 대화 일부만 빠지고 최신 요청과 답변 6개가 남습니다. 채점할 답변 token은 그대로지만, 잘린 앞부분의 맥락은 모델이 보지 못합니다.",
+    note: "길이 상한 12보다 4개 긴 example이다(가정). 앞에서 4개를 자르면 오래된 대화 일부만 빠지고 최신 요청과 답변 6개는 남는다. 채점할 답변 token은 그대로지만 모델은 잘려 나간 앞부분의 맥락을 보지 못한다.",
     mode: "front",
   },
   {
     label: "뒷부분을 자르면",
     summary: "16 → 12 · 답변 6개 중 2개만 남음",
-    note: "같은 example을 뒤에서 자르면 앞부분은 모두 남지만 답변이 4개 잘려 mask=1인 token이 2개로 줄어듭니다. 답변이 통째로 잘리면 mask가 모두 0인 example이 됩니다. 어느 쪽을 남길지는 규칙으로 정해 두어야 합니다.",
+    note: "같은 example을 뒤에서 자르면 앞부분은 다 남지만 답변 4개가 잘려 mask=1인 token이 2개로 줄어든다. 답변이 통째로 잘리면 mask가 전부 0인 example이 된다. 어느 쪽을 남길지는 규칙으로 정해 두어야 한다.",
     mode: "back",
   },
   {
     label: "Packing · 경계 없음",
     summary: "B의 7개 token이 A를 참고하는 칸 35개",
-    note: "짧은 example A(5 token)와 B(7 token)를 한 sequence 12칸에 이어 붙인 것이 packing입니다(가정). 아래 격자의 행은 지금 계산하는 token, 열은 그 token이 참고할 수 있는 앞쪽 token입니다. 경계를 두지 않으면 B의 token이 관계없는 A까지 참고합니다(빨간 칸).",
+    note: "짧은 example A(5 token)와 B(7 token)를 12칸짜리 sequence 하나에 이어 붙인 것이 packing이다(가정). 아래 격자에서 행은 지금 계산하는 token, 열은 그 token이 참고할 수 있는 앞쪽 token이다. 경계를 두지 않으면 B의 token이 상관없는 A까지 참고한다(빨간 칸).",
     mode: "mixed",
   },
   {
     label: "Packing · 경계 있음",
     summary: "A는 A끼리, B는 B끼리만",
-    note: "Example 경계에서 attention을 끊으면 격자가 두 블록으로 나뉘어 B는 자기 token만 참고합니다. 채점도 A의 답변 3개, B의 답변 4개가 각자 위치에서만 이루어지는지 함께 확인합니다.",
+    note: "Example 경계에서 attention을 끊으면 격자가 두 블록으로 갈라져 B는 자기 token만 참고한다. 채점 역시 A의 답변 3개, B의 답변 4개가 각자 위치에서만 이루어지는지 함께 확인한다.",
     mode: "split",
   },
 ] as const;
@@ -82,7 +82,7 @@ export default function TruncationPackingViz() {
     <SceneShell
       eyebrow="Truncation · Packing"
       title="12칸에 무엇을 남기고, 이어 붙인 example을 어떻게 떼어 둘까"
-      description="칸 하나가 token 하나이고 파란 칸은 mask=1인 답변 token입니다. 파란 테두리는 sequence 길이 상한 12칸입니다. 길이와 example 구성은 설명용 가정입니다."
+      description="칸 하나가 token 하나이고 파란 칸은 mask=1인 답변 token이다. 파란 테두리는 sequence 길이 상한 12칸이며, 길이와 example 구성은 설명용 가정이다."
       ariaLabel="길이 상한을 넘는 example의 앞자르기와 뒷자르기, packing에서 attention 경계 유무 비교"
       scenes={SCENES}
       render={(active) => {

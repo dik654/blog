@@ -927,4 +927,283 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "vllm-spec-decode": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "causal-stop" }, { target: "why-components" }, { target: "names" }, { target: "request-trace" }, { target: "distribution-proof" }, { target: "state-commit" }, { target: "acceptance-tail" }, { target: "serving-break-even" }, { target: "boundary" }],
   },
+  "classification-metrics": {
+    scenes: [{ target: "overview" }, { target: "proper-score" }, { target: "threshold" }, { target: "report" }],
+  },
+  "competition-baseline": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-baseline" }, { target: "why-coverage" }, { target: "baseline-terms" }, { target: "coverage" }, { target: "baseline-source" }, { target: "boundary" }],
+  },
+  "competition-workflow": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-contract" }, { target: "why-complete" }, { target: "evaluation-terms" }, { target: "target" }, { target: "source-availability" }, { target: "metric" }, { target: "roles" }, { target: "boundary" }],
+  },
+  "cosine-restart-scheduling": {
+    scenes: [{ target: "overview" }, { target: "cosine-progress" }, { target: "restart-state" }, { target: "comparison-boundary" }],
+  },
+  "cross-validation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-evaluation" }, { target: "why-unit" }, { target: "validation-terms" }, { target: "risk" }, { target: "paper-cv-foundation" }, { target: "split-family" }, { target: "boundary" }],
+  },
+  "data-augmentation": {
+    scenes: [{ target: "overview" }, { target: "target-map" }, { target: "objective" }, { target: "boundary" }],
+  },
+  "dropout-regularization": {
+    scenes: [{ target: "overview" }, { target: "mask" }, { target: "mode" }, { target: "boundary" }],
+  },
+  "early-stopping": {
+    scenes: [{ target: "overview" }, { target: "state-machine" }, { target: "stop-and-restore" }, { target: "artifact" }],
+  },
+  "eda-workflow": {
+    scenes: [{ target: "overview" }, { target: "distribution" }, { target: "correlation" }, { target: "missing" }, { target: "hypothesis" }],
+  },
+  "ensemble-methods": {
+    scenes: [{ target: "overview" }, { target: "averaging" }, { target: "stacking" }, { target: "blending" }, { target: "practice" }],
+  },
+  "evaluation-metrics": {
+    scenes: [{ target: "overview" }, { target: "action-cost" }, { target: "reducer" }, { target: "map" }],
+  },
+  "experiment-tracking": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-provenance" }, { target: "why-identity" }, { target: "tracking-terms" }, { target: "spec-attempt" }, { target: "artifact-reference" }, { target: "paper-mlflow-lifecycle" }, { target: "provenance-receipt" }, { target: "boundary" }],
+  },
+  "feature-engineering": {
+    scenes: [{ target: "overview" }, { target: "numeric" }, { target: "categorical" }, { target: "interaction" }, { target: "aggregation" }, { target: "selection" }],
+  },
+  "fold-local-validation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-state" }, { target: "why-fit" }, { target: "fold-terms" }, { target: "pipeline" }, { target: "paper-fold-local" }, { target: "manifest" }, { target: "boundary" }],
+  },
+  "hyperparameter-tuning": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-study" }, { target: "why-contract" }, { target: "tuning-terms" }, { target: "selection-contract" }, { target: "trial-budget" }, { target: "paper-random-search" }, { target: "outer-evaluation" }, { target: "boundary" }],
+  },
+  "imbalanced-data": {
+    scenes: [{ target: "overview" }, { target: "prevalence-baseline" }, { target: "three-layers" }],
+  },
+  "label-smoothing": {
+    scenes: [{ target: "problem" }, { target: "target" }, { target: "loss" }, { target: "composition" }],
+  },
+  "learning-curve-tracking": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-observation" }, { target: "why-axes" }, { target: "curve-terms" }, { target: "progress-coordinate" }, { target: "comparison-boundary" }, { target: "standard-wandb-tracking" }, { target: "logging-receipt" }, { target: "boundary" }],
+  },
+  "lr-decay-policies": {
+    scenes: [{ target: "overview" }, { target: "open-loop" }, { target: "metric-trigger" }, { target: "selection-boundary" }],
+  },
+  "lr-scheduling": {
+    scenes: [{ target: "overview" }, { target: "update-clock" }, { target: "schedule-function" }, { target: "resume-boundary" }],
+  },
+  "model-artifact-registry": {
+    scenes: [{ target: "overview" }, { target: "store-integrity" }, { target: "alias-promotion" }, { target: "deployment-parity" }, { target: "failure-paths" }],
+  },
+  "one-cycle-scheduling": {
+    scenes: [{ target: "overview" }, { target: "range-test" }, { target: "one-cycle" }, { target: "release-boundary" }],
+  },
+  "oof-risk-estimation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-oof" }, { target: "why-weight" }, { target: "oof-terms" }, { target: "pooling" }, { target: "paper-cv-estimand" }, { target: "estimand" }, { target: "boundary" }],
+  },
+  "regression-metrics": {
+    scenes: [{ target: "overview" }, { target: "residual-penalty" }, { target: "bayes-act" }, { target: "interval" }],
+  },
+  "regularization-practice": {
+    scenes: [{ target: "overview" }, { target: "gap" }, { target: "audit" }, { target: "ablation" }],
+  },
+  "reproducible-ml-execution": {
+    scenes: [{ target: "overview" }, { target: "equivalence-level" }, { target: "seed-tree" }, { target: "clean-room" }],
+  },
+  "search-space-design": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-space" }, { target: "why-scale" }, { target: "space-terms" }, { target: "scale" }, { target: "conditional-space" }, { target: "paper-optuna-space" }, { target: "versioning" }, { target: "boundary" }],
+  },
+  "training-pipeline": {
+    scenes: [{ target: "overview" }, { target: "dataset" }, { target: "loop" }, { target: "checkpoint" }, { target: "logging" }],
+  },
+  "transfer-learning-practice": {
+    scenes: [{ target: "overview" }, { target: "freezing" }, { target: "lr-strategy" }, { target: "feature-vs-finetune" }, { target: "domain-shift" }],
+  },
+  "warmup-scheduling": {
+    scenes: [{ target: "overview" }, { target: "composition" }, { target: "update-magnitude" }, { target: "failure-boundary" }],
+  },
+  "weight-decay": {
+    scenes: [{ target: "overview" }, { target: "sgd-equivalence" }, { target: "adamw" }, { target: "parameter-groups" }],
+  },
+  "bi-encoder-retrieval": {
+    scenes: [{ target: "overview" }, { target: "offline-index" }, { target: "candidate" }, { target: "reranking" }],
+  },
+  "contrastive-learning": {
+    scenes: [{ target: "overview" }, { target: "pair-contract" }, { target: "projection" }, { target: "release" }, { target: "return-map" }],
+  },
+  "domain-finetuning": {
+    scenes: [{ target: "overview" }, { target: "diagnose" }, { target: "state-boundary" }, { target: "candidates" }, { target: "failure" }, { target: "branches" }, { target: "evidence" }, { target: "review" }],
+  },
+  "embedding-evaluation": {
+    scenes: [{ target: "overview" }, { target: "labels" }, { target: "metrics" }, { target: "release" }],
+  },
+  "gradient-boosting": {
+    scenes: [{ target: "overview" }, { target: "functional-gradient" }, { target: "shrinkage" }, { target: "comparison" }],
+  },
+  "image-backbone-scaling": {
+    scenes: [{ target: "overview" }, { target: "resolution-cost" }, { target: "compound-scaling" }, { target: "budget-comparison" }],
+  },
+  "image-classification-pipeline": {
+    scenes: [{ target: "overview" }, { target: "identity" }, { target: "baseline" }, { target: "release" }],
+  },
+  "image-probability-decisions": {
+    scenes: [{ target: "overview" }, { target: "temperature" }, { target: "aggregation" }, { target: "action" }, { target: "evidence-boundary" }, { target: "self-check" }],
+  },
+  "image-training-stages": {
+    scenes: [{ target: "overview" }, { target: "resolution-stage" }, { target: "pseudo-label" }, { target: "release" }],
+  },
+  "lightgbm-efficient-trees": {
+    scenes: [{ target: "problem" }, { target: "bundling" }, { target: "leaf-growth" }, { target: "evidence" }],
+  },
+  "llm-application-caching": {
+    scenes: [{ target: "problem" }, { target: "cache-taxonomy" }, { target: "semantic-threshold" }, { target: "cache-key-ttl-staleness" }, { target: "hit-miss-rate" }, { target: "warming-eviction" }],
+  },
+  "llm-gateway-and-model-routing": {
+    scenes: [{ target: "problem" }, { target: "gateway-unified-api" }, { target: "routing-policy-taxonomy" }, { target: "model-cascade" }, { target: "fallback-model" }],
+  },
+  "llm-monitoring-observability-and-drift": {
+    scenes: [{ target: "problem" }, { target: "monitoring-layers" }, { target: "drift-taxonomy" }, { target: "trace-tree" }, { target: "token-latency-breakdown" }, { target: "gpu-queue-monitoring" }, { target: "error-sampling-debugging" }],
+  },
+  "lora-finetuning": {
+    scenes: [{ target: "overview" }, { target: "lora" }, { target: "qlora" }],
+  },
+  "lora-training-and-release": {
+    scenes: [{ target: "overview" }, { target: "data" }, { target: "practice" }],
+  },
+  "rag-context-assembly-and-evaluation": {
+    scenes: [{ target: "problem" }, { target: "context-assembly" }, { target: "metrics" }, { target: "failure-attribution" }, { target: "ablation-oracle" }, { target: "official-basis" }],
+  },
+  "rag-ingestion-and-chunking": {
+    scenes: [{ target: "problem" }, { target: "parsing" }, { target: "chunking" }, { target: "semantic-chunking" }, { target: "contextual-retrieval" }, { target: "pipeline" }, { target: "official-basis" }],
+  },
+  "rag-pipeline": {
+    scenes: [{ target: "overview" }, { target: "chunking" }, { target: "embedding" }, { target: "retrieval" }, { target: "generation" }, { target: "evaluation" }],
+  },
+  "rate-limiting-and-reliability-patterns": {
+    scenes: [{ target: "problem" }, { target: "retry-backoff" }, { target: "circuit-breaker-health-check" }, { target: "rate-limiting-algorithms" }, { target: "token-reservation" }, { target: "load-shedding-and-admission" }, { target: "graceful-degradation-and-failover" }],
+  },
+  "retrieval-ranking-funnel": {
+    scenes: [{ target: "retrieval" }, { target: "hybrid-depth" }, { target: "late-interaction" }, { target: "ranking-evaluation" }],
+  },
+  "sentence-embeddings": {
+    scenes: [{ target: "overview" }, { target: "pooling" }, { target: "relation" }, { target: "similarity" }],
+  },
+  "tabular-deep-learning": {
+    scenes: [{ target: "overview" }, { target: "tabnet" }, { target: "ft-transformer" }, { target: "when-dl-wins" }],
+  },
+  "vector-search-and-ann-indexes": {
+    scenes: [{ target: "overview" }, { target: "problem" }, { target: "dense-retrieval-embedding-space" }, { target: "exact-vs-approximate-nn" }, { target: "vector-database-and-index" }, { target: "embedding-normalization-and-metric" }, { target: "evidence" }, { target: "failure-boundary" }],
+  },
+  "vision-backbone-selection": {
+    scenes: [{ target: "overview" }, { target: "objective-axes" }, { target: "task-mapping" }, { target: "measure-first" }, { target: "cost-and-switch" }, { target: "decision-gate" }],
+  },
+  "vision-transformer": {
+    scenes: [{ target: "overview" }, { target: "patch-embedding" }, { target: "architecture" }, { target: "boundary" }],
+  },
+  "xgboost-tree-objective": {
+    scenes: [{ target: "leaf-objective" }, { target: "split-gain" }, { target: "histogram" }, { target: "evidence" }],
+  },
+  "adapter-export-and-serving": {
+    scenes: [{ target: "overview" }, { target: "choose" }, { target: "adapter-files" }, { target: "merge" }, { target: "gguf" }, { target: "engines" }, { target: "verify" }, { target: "versions" }, { target: "retrain" }],
+  },
+  "base-model-selection": {
+    scenes: [{ target: "overview" }, { target: "funnel" }, { target: "license-read" }, { target: "derivative" }, { target: "fit" }, { target: "korean" }, { target: "model-card" }, { target: "template" }, { target: "final-compare" }, { target: "sources-check" }],
+  },
+  "chat-format-and-loss-masking": {
+    scenes: [{ target: "overview" }, { target: "file-line" }, { target: "template" }, { target: "read-back" }, { target: "mistakes" }, { target: "loss" }, { target: "multi-turn" }, { target: "checklist" }, { target: "sources-check" }],
+  },
+  "embedding-finetuning-walkthrough": {
+    scenes: [{ target: "overview" }, { target: "base-eval" }, { target: "synth" }, { target: "split" }, { target: "easy" }, { target: "mine" }, { target: "train" }, { target: "judge" }, { target: "index" }],
+  },
+  "encoder-classifier-finetuning": {
+    scenes: [{ target: "overview" }, { target: "data" }, { target: "baseline" }, { target: "encoder" }, { target: "run" }, { target: "curve" }, { target: "fewshot" }, { target: "judge" }, { target: "wins" }],
+  },
+  "finetune-evaluation-and-acceptance": {
+    scenes: [{ target: "overview" }, { target: "criteria" }, { target: "ladder" }, { target: "interval" }, { target: "paired" }, { target: "regression" }, { target: "forgetting" }, { target: "leakage" }, { target: "judge" }, { target: "serving" }],
+  },
+  "finetuning-data-sourcing": {
+    scenes: [{ target: "overview" }, { target: "shapes" }, { target: "funnel" }, { target: "origins" }, { target: "seed" }, { target: "ledger" }, { target: "counts" }, { target: "curve" }, { target: "sources-check" }],
+  },
+  "finetuning-run-guide": {
+    scenes: [{ target: "overview" }, { target: "estimate" }, { target: "order" }, { target: "tools" }, { target: "config" }, { target: "start-values" }, { target: "steps" }, { target: "log" }, { target: "failures" }],
+  },
+  "grounded-qa-lora-walkthrough": {
+    scenes: [{ target: "overview" }, { target: "goal" }, { target: "funnel" }, { target: "line" }, { target: "precheck" }, { target: "run" }, { target: "eval" }, { target: "read" }],
+  },
+  "korean-text-preprocessing": {
+    scenes: [{ target: "overview" }, { target: "nfc" }, { target: "compat" }, { target: "clean" }, { target: "serving" }, { target: "lang" }, { target: "table" }, { target: "morph" }, { target: "parsing" }, { target: "sources-check" }],
+  },
+  "late-order-ontology-walkthrough": {
+    scenes: [{ target: "overview" }, { target: "decision" }, { target: "model" }, { target: "source-tables" }, { target: "hand" }, { target: "actions" }, { target: "notations" }, { target: "change" }, { target: "left-out" }, { target: "sources-check" }],
+  },
+  "model-adaptation-project-map": {
+    scenes: [{ target: "overview" }, { target: "shortfall" }, { target: "fork" }, { target: "materials" }, { target: "lap" }, { target: "time" }, { target: "map" }, { target: "sources-check" }],
+  },
+  "ontology-actions-writeback-permissions": {
+    scenes: [{ target: "overview" }, { target: "parts" }, { target: "unit" }, { target: "routes" }, { target: "order" }, { target: "merge" }, { target: "permissions" }, { target: "approval" }, { target: "reconcile" }, { target: "sources-check" }],
+  },
+  "ontology-as-agent-tools": {
+    scenes: [{ target: "overview" }, { target: "sql-fails" }, { target: "tools" }, { target: "naming" }, { target: "permissions" }, { target: "propose" }, { target: "mcp" }, { target: "numbers" }, { target: "eval" }, { target: "sources-check" }],
+  },
+  "ontology-design-from-decisions": {
+    scenes: [{ target: "overview" }, { target: "decision" }, { target: "questions" }, { target: "entities" }, { target: "shapes" }, { target: "links" }, { target: "naming" }, { target: "drill" }, { target: "sources-check" }],
+  },
+  "ontology-four-traditions": {
+    scenes: [{ target: "overview" }, { target: "four-writings" }, { target: "triples" }, { target: "property-graph" }, { target: "ops-object" }, { target: "metric-layer" }, { target: "compare" }, { target: "lock-in" }, { target: "sources-check" }],
+  },
+  "ontology-identifiers-time-history": {
+    scenes: [{ target: "overview" }, { target: "primary-key" }, { target: "surrogate" }, { target: "crosswalk" }, { target: "units" }, { target: "two-axes" }, { target: "history" }, { target: "derived" }, { target: "key-change" }, { target: "sources-check" }],
+  },
+  "source-tables-to-objects-entity-resolution": {
+    scenes: [{ target: "overview" }, { target: "origins" }, { target: "pipeline" }, { target: "normalize" }, { target: "blocking" }, { target: "fellegi-sunter" }, { target: "cluster" }, { target: "threshold" }, { target: "llm" }, { target: "gate" }, { target: "incremental" }, { target: "wrong" }, { target: "sources-check" }],
+  },
+  "synthetic-training-data-recipes": {
+    scenes: [{ target: "overview" }, { target: "routes" }, { target: "doc-to-qa" }, { target: "seed-expand" }, { target: "machine-filter" }, { target: "sample-review" }, { target: "stack" }, { target: "output-terms" }, { target: "record" }, { target: "sources-check" }],
+  },
+  "tokenizer-adaptation-practice": {
+    scenes: [{ target: "overview" }, { target: "count" }, { target: "read" }, { target: "roundtrip" }, { target: "add" }, { target: "init" }, { target: "not-add" }, { target: "build" }, { target: "swap" }, { target: "versions" }, { target: "sources-check" }],
+  },
+  "training-data-quality-gates": {
+    scenes: [{ target: "overview" }, { target: "labels" }, { target: "split" }, { target: "dedup" }, { target: "pii" }, { target: "distribution" }, { target: "funnel" }, { target: "data-card" }, { target: "sources-check" }],
+  },
+  "block-scaled-fp4-formats": {
+    scenes: [{ target: "overview" }, { target: "why-scale" }, { target: "hand-quantize" }, { target: "bits" }, { target: "names" }, { target: "block-size" }, { target: "kv" }, { target: "practice" }, { target: "hardware" }, { target: "limits" }],
+  },
+  "compression-pipeline": {
+    scenes: [{ target: "overview" }, { target: "budget" }, { target: "order" }, { target: "benchmark" }],
+  },
+  "dezero-advanced": {
+    scenes: [{ target: "overview" }, { target: "rnn-vs-lstm" }, { target: "lstm" }, { target: "normalization" }, { target: "dropout-embedding" }],
+  },
+  "dezero-autodiff": {
+    scenes: [{ target: "overview" }, { target: "forward" }, { target: "backward" }, { target: "higher-order" }, { target: "memory" }],
+  },
+  "dezero-nn": {
+    scenes: [{ target: "overview" }, { target: "linear" }, { target: "activation" }, { target: "optimizer" }, { target: "training" }],
+  },
+  "field-data-discovery-and-access": {
+    scenes: [{ target: "overview" }, { target: "grain" }, { target: "keys" }, { target: "columns" }, { target: "five" }, { target: "trust" }, { target: "access" }, { target: "least" }, { target: "mask" }, { target: "limits" }, { target: "sources-check" }],
+  },
+  "field-project-twelve-weeks": {
+    scenes: [{ target: "overview" }, { target: "before" }, { target: "access" }, { target: "first-data" }, { target: "exceptions" }, { target: "pilot" }, { target: "permissions" }, { target: "scope" }, { target: "handoff" }, { target: "week-table" }, { target: "disagreements" }, { target: "critique" }, { target: "sources-check" }],
+  },
+  "forward-deployed-engineering-role": {
+    scenes: [{ target: "overview" }, { target: "origin" }, { target: "duties" }, { target: "neighbors" }, { target: "pair" }, { target: "road" }, { target: "why-now" }, { target: "numbers" }, { target: "critique" }, { target: "sources-check" }],
+  },
+  "forward-deployed-field-cases": {
+    scenes: [{ target: "overview" }, { target: "requests" }, { target: "access" }, { target: "real-data" }, { target: "objectors" }, { target: "eighty-percent" }, { target: "read-logs" }, { target: "production" }, { target: "product-loop" }, { target: "bad-ends" }, { target: "exit" }, { target: "week" }, { target: "patterns" }, { target: "sources-check" }],
+  },
+  "knowledge-distillation": {
+    scenes: [{ target: "overview" }, { target: "soft-target" }, { target: "hard-soft-loss" }, { target: "feature-alignment" }, { target: "distillation-scope" }, { target: "release-gate" }, { target: "review" }],
+  },
+  "pruning": {
+    scenes: [{ target: "overview" }, { target: "mask-shape" }, { target: "removal-unit" }, { target: "handoff" }],
+  },
+  "ptq-calibration": {
+    scenes: [{ target: "overview" }, { target: "quantization-axes" }, { target: "scale-granularity" }, { target: "dynamic-static-outliers" }, { target: "coverage" }, { target: "release" }],
+  },
+  "quantization": {
+    scenes: [{ target: "overview" }, { target: "affine-map" }, { target: "error-shape" }, { target: "format-boundary" }],
+  },
+  "quantized-model-deployment": {
+    scenes: [{ target: "overview" }, { target: "weight-budget" }, { target: "resident-ledger" }, { target: "runtime-release" }],
+  },
+  "weight-only-quantization": {
+    scenes: [{ target: "overview" }, { target: "output-reconstruction" }, { target: "gptq-awq" }, { target: "artifact-boundary" }],
+  },
 };

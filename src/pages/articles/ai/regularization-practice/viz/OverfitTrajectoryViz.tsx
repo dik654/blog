@@ -23,17 +23,17 @@ const gapArea = (() => {
 })();
 
 const SCENES = [
-  { label: "Train loss", summary: "checkpoint마다 계속 감소", note: "학습이 진행될수록 train data에서의 평균 loss는 계속 내려갑니다. 이것만으로는 좋은지 나쁜지 알 수 없습니다." },
-  { label: "Validation loss", summary: "어느 시점부터 다시 증가", note: "학습에 쓰지 않은 validation data의 loss는 처음엔 같이 내려가다가, 어느 checkpoint부터 오히려 올라갑니다." },
-  { label: "Gap이 계속 벌어짐", summary: "→ overfitting 패턴", note: "Train loss는 낮은 채 두 곡선 사이(빨간 영역)만 계속 넓어집니다. 다만 leakage·pipeline mismatch·label noise·distribution shift 네 원인을 먼저 배제한 뒤에만 이 모양을 overfitting이라 부릅니다." },
+  { label: "Train loss", summary: "checkpoint마다 계속 감소", note: "학습이 진행될수록 train data의 평균 loss는 계속 내려간다. 이것만으로는 좋은지 나쁜지 알 수 없다." },
+  { label: "Validation loss", summary: "어느 시점부터 다시 증가", note: "학습에 쓰지 않은 validation data의 loss는 처음에는 같이 내려가다가 어느 checkpoint부터 오히려 올라간다." },
+  { label: "Gap이 계속 벌어짐", summary: "→ overfitting 패턴", note: "Train loss는 낮은 채 두 곡선 사이(빨간 영역)만 계속 넓어진다. 다만 leakage·pipeline mismatch·label noise·distribution shift 네 원인을 먼저 배제한 뒤에야 이 모양을 overfitting이라 부른다." },
 ] as const;
 
 export default function OverfitTrajectoryViz() {
   return (
     <SceneShell
       eyebrow="Checkpoint를 따라 본 두 loss"
-      title="Train은 계속 내려가는데 validation만 돌아서면 gap이 벌어집니다"
-      description="가로축은 학습 checkpoint 순서, 세로축은 평균 loss(아래가 낮음)입니다. 곡선 모양은 방향만 보이려는 가정이며 눈금 값은 없습니다."
+      title="Train은 계속 내려가는데 validation만 돌아서면 gap이 벌어진다"
+      description="가로축은 학습 checkpoint 순서, 세로축은 평균 loss(아래가 낮음)다. 곡선 모양은 방향만 보이려는 가정이며 눈금 값은 없다."
       ariaLabel="checkpoint를 따라 train loss는 줄고 validation loss는 다시 늘어 gap이 커지는 모양"
       scenes={SCENES}
       render={(active) => (

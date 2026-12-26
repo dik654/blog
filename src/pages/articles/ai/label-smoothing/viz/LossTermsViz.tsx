@@ -16,19 +16,19 @@ const SCENES = [
   {
     label: "Class별 −log p",
     summary: "p=(.05,.85,.05,.05) (가정)",
-    note: "Model이 softmax 뒤 정답 c₂에 .85, 나머지에 .05씩 준다고 가정합니다. −log p는 그 class를 낮게 볼수록 커집니다. 아직 target으로 가중하기 전입니다.",
+    note: "Model이 softmax 뒤 정답 c₂에 .85, 나머지에 .05씩 준다고 가정한다. −log p는 그 class를 낮게 볼수록 커진다. 아직 target으로 가중하기 전이다.",
     weights: null,
   },
   {
     label: "One-hot target으로 가중",
     summary: "L = 1×.163 ≈ .163",
-    note: "Target (0,1,0,0)이면 c₂ 항만 남고 나머지 세 class의 항은 0을 곱해 사라집니다.",
+    note: "Target (0,1,0,0)이면 c₂ 항만 남고, 나머지 세 class의 항은 0이 곱해져 사라진다.",
     weights: ONE_HOT,
   },
   {
     label: "Smoothed target으로 가중",
     summary: "L ≈ .150 + 3×.075 ≈ .375",
-    note: "Target (.025,.925,.025,.025)이면 정답이 아닌 세 class의 항도 .025만큼 loss에 들어옵니다. 본문대로 이것이 calibration 개선을 자동 보장하지는 않습니다.",
+    note: "Target (.025,.925,.025,.025)이면 정답이 아닌 세 class의 항도 .025만큼 loss에 들어온다. 본문에서 말했듯 이것이 calibration 개선을 자동으로 보장하지는 않는다.",
     weights: SMOOTHED,
   },
 ] as const;
@@ -45,8 +45,8 @@ export default function LossTermsViz() {
   return (
     <SceneShell
       eyebrow="Soft-target cross-entropy"
-      title="Target 질량이 어느 class의 −log p를 loss에 넣는지 정합니다"
-      description="회색 막대는 class별 −log p(자연로그), 파란 막대는 거기에 target 질량을 곱한 항입니다. Loss는 파란 항의 합입니다. Model probability p는 설명용 가정입니다."
+      title="Target 질량이 어느 class의 −log p를 loss에 넣는지 정한다"
+      description="회색 막대는 class별 −log p(자연로그), 파란 막대는 거기에 target 질량을 곱한 항이다. Loss는 파란 항의 합이며, model probability p는 설명용 가정이다."
       ariaLabel="One-hot과 smoothed target에서 class별 cross-entropy 항 비교"
       scenes={SCENES}
       render={(active) => {

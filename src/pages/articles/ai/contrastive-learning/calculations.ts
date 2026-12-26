@@ -6,7 +6,7 @@ export function l2Norm2d(vector: Vector2) {
 
 export function normalize2d(vector: Vector2): Vector2 {
   const norm = l2Norm2d(vector);
-  if (norm === 0) throw new Error("영벡터는 방향을 정규화할 수 없습니다.");
+  if (norm === 0) throw new Error("영벡터는 방향을 정규화할 수 없다.");
   return [vector[0] / norm, vector[1] / norm];
 }
 

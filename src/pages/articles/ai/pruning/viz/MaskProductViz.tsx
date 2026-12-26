@@ -15,10 +15,10 @@ const ZERO_SLOTS = N - K;
 const fmt = (value: number) => (value === 0 ? "0" : `${value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}`);
 
 const SCENES = [
-  { label: "대상 weight 10개", summary: `N = ${N}`, note: "Pruning 분모에 넣을 대상 자리를 먼저 고정합니다. 여기서는 weight 10개이며 값은 설명용 가정입니다." },
-  { label: "같은 shape의 mask", summary: `‖M‖₀ = ${K}`, note: "Mask M은 W와 자리 수가 같은 0/1 표시입니다. 1은 남길 연결, 0은 제거할 연결이고, 1을 세면 남은 수 K = 4입니다. 어느 자리를 남길지 고르는 방법은 이 글의 범위 밖이라 임의로 정했습니다(가정)." },
-  { label: "자리별로 곱하기", summary: `ρ = ${K}/${N} = ${RHO.toFixed(1)} · s = 1 − ${RHO.toFixed(1)} = ${(1 - RHO).toFixed(1)}`, note: "M ⊙ W는 같은 자리끼리만 곱합니다. Mask가 0인 여섯 자리는 0이 되고, 1인 네 자리는 원래 값을 유지합니다. 남긴 비율이 density ρ, 나머지가 sparsity s입니다." },
-  { label: "Dense로 실행하면", summary: `곱셈 ${N}번 그대로 · 0 곱셈 ${ZERO_SLOTS}번`, note: "W′를 dense format과 dense GEMM으로 실행하면 계산 shape는 그대로입니다. 0이 된 여섯 자리도 입력과 곱해지므로, sparsity 0.6이 곧 계산 60% 감소를 뜻하지는 않습니다." },
+  { label: "대상 weight 10개", summary: `N = ${N}`, note: "Pruning 분모에 넣을 대상 자리부터 정한다. 여기서는 weight 10개이고, 값은 설명용 가정이다." },
+  { label: "같은 shape의 mask", summary: `‖M‖₀ = ${K}`, note: "Mask M은 W와 자리 수가 같은 0/1 표시다. 1은 남길 연결, 0은 지울 연결이며 1을 세면 남은 수 K = 4다. 어느 자리를 남길지 고르는 방법은 이 글의 범위 밖이라 임의로 정했다(가정)." },
+  { label: "자리별로 곱하기", summary: `ρ = ${K}/${N} = ${RHO.toFixed(1)} · s = 1 − ${RHO.toFixed(1)} = ${(1 - RHO).toFixed(1)}`, note: "M ⊙ W는 같은 자리끼리만 곱한다. Mask가 0인 여섯 자리는 0이 되고 1인 네 자리는 원래 값이 남는다. 남긴 비율이 density ρ, 나머지가 sparsity s다." },
+  { label: "Dense로 실행하면", summary: `곱셈 ${N}번 그대로 · 0 곱셈 ${ZERO_SLOTS}번`, note: "W′를 dense format과 dense GEMM으로 돌리면 계산 shape는 그대로다. 0이 된 여섯 자리도 입력과 곱해지니, sparsity 0.6이 곧 계산 60% 감소라는 뜻은 아니다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -65,7 +65,7 @@ function Picture({ active }: { active: number }) {
       <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-2 pt-1 text-xs">
         <span />
         <p className={active >= 3 ? "font-semibold" : "text-muted-foreground/40"}>
-          dense GEMM은 칸 {N}개를 모두 곱합니다. 남긴 {K}칸만 계산하려면 그에 맞는 저장 형식과 kernel이 필요합니다.
+          dense GEMM은 칸 {N}개를 모두 곱한다. 남긴 {K}칸만 계산하려면 거기에 맞는 저장 형식과 kernel이 있어야 한다.
         </p>
       </div>
     </div>
@@ -76,8 +76,8 @@ export default function MaskProductViz() {
   return (
     <PruningSceneShell
       eyebrow="W′ = M ⊙ W"
-      title="Mask를 자리별로 곱하면 4칸이 남고, dense 실행은 여전히 10칸을 계산합니다"
-      description="칸 하나가 weight 하나입니다. 파란 칸은 남긴 연결, 점선 칸은 제거한 연결이고, w는 그 칸의 남은 weight, x는 이 weight들과 곱해질 입력입니다. 값과 남길 자리는 설명용 가정입니다."
+      title="Mask를 자리마다 곱하면 4칸이 남지만 dense 실행은 여전히 10칸을 계산한다"
+      description="칸 하나가 weight 하나다. 파란 칸은 남긴 연결, 점선 칸은 지운 연결이고, w는 그 칸의 남은 weight, x는 이 weight들과 곱해질 입력이다. 값과 남길 자리는 설명용 가정이다."
       ariaLabel="weight 10개에 mask를 곱해 density 0.4, sparsity 0.6을 얻고 dense 실행은 10칸을 계산하는 과정"
       scenes={SCENES}
       render={(active) => <Picture active={active} />}

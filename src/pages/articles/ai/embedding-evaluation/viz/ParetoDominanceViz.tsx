@@ -42,17 +42,17 @@ const SCENES = [
   {
     label: "세 후보를 세 축에 놓기",
     summary: "오른쪽 끝이 더 좋은 쪽",
-    note: "세 축 모두 오른쪽이 좋은 방향이 되게 그렸습니다. NDCG는 높을수록, p95 latency와 memory는 낮을수록 오른쪽입니다. 세 후보 모두 필수 slice를 통과했다고 둡니다(가정).",
+    note: "세 축 모두 오른쪽이 좋은 방향이 되도록 그렸다. NDCG는 높을수록, p95 latency와 memory는 낮을수록 오른쪽이다. 후보 셋은 모두 필수 slice를 통과했다고 둔다(가정).",
   },
   {
     label: "A와 B 비교",
     summary: "A가 B를 지배 → B 제거",
-    note: "A는 NDCG .62 ≥ .61, p95 8ms ≤ 10ms, memory 20GB ≤ 25GB로 어느 축에서도 B보다 나쁘지 않고, 적어도 한 축(여기서는 세 축 모두)에서 낫습니다. B를 고를 이유가 없습니다.",
+    note: "A는 NDCG .62 ≥ .61, p95 8ms ≤ 10ms, memory 20GB ≤ 25GB여서 어느 축에서도 B에 뒤지지 않고, 적어도 한 축(여기서는 세 축 모두)에서 앞선다. B를 고를 까닭이 없다.",
   },
   {
     label: "A와 C 비교",
     summary: "서로 지배하지 못함 → 둘 다 남음",
-    note: "C는 NDCG .64와 memory 18GB에서 A보다 낫지만 p95가 14ms로 A의 8ms보다 느립니다. 한 축이라도 나쁘면 지배가 성립하지 않으므로 A와 C는 서로 다른 trade-off로 남습니다.",
+    note: "C는 NDCG .64와 memory 18GB에서 A를 앞서지만 p95는 14ms로 A의 8ms보다 느리다. 한 축이라도 뒤지면 지배가 성립하지 않으므로 A와 C는 서로 다른 trade-off로 남는다.",
   },
 ] as const;
 
@@ -116,8 +116,8 @@ export default function ParetoDominanceViz() {
   return (
     <SceneShell
       eyebrow="Pareto dominance"
-      title="한 축이라도 나쁘면 지배하지 못합니다"
-      description="본문 예시의 세 후보를 품질(NDCG)과 두 비용(p95 latency·memory) 축에 놓았습니다. 지배는 모든 축에서 나쁘지 않고 한 축 이상 나은 관계입니다."
+      title="한 축이라도 뒤지면 지배가 아니다"
+      description="본문 예시의 후보 셋을 품질(NDCG)과 두 비용(p95 latency·memory) 축에 놓았다. 지배는 모든 축에서 뒤지지 않고 한 축 이상에서 앞서는 관계다."
       ariaLabel="A, B, C 세 후보의 NDCG, p95 latency, memory를 축별로 비교해 Pareto 지배를 판정"
       scenes={SCENES}
       render={(active) => (

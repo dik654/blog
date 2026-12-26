@@ -10,10 +10,10 @@ const REL = 0.001;
 const SPAN = 0.2;
 
 const SCENES = [
-  { label: "실제 차이부터 잽니다", summary: "|100.00 − 100.08| = 0.08", center: 100, rerun: 100.08, absOn: false, relOn: false, note: "같은 위치의 기준값과 재실행값 사이 거리입니다. 방향은 보지 않으므로 경계도 기준값 양쪽으로 같은 폭을 둡니다." },
-  { label: "고정 허용량 0.01을 둡니다", summary: "경계 ±0.01", center: 100, rerun: 100.08, absOn: true, relOn: false, note: "절대 허용 오차는 기준값의 크기와 상관없이 같은 폭입니다. 0.01만으로는 이 원소의 차이 0.08을 덮지 못합니다." },
-  { label: "값의 크기에 비례한 몫을 더합니다", summary: "0.01 + 0.10 = 0.11 ≥ 0.08", center: 100, rerun: 100.08, absOn: true, relOn: true, note: "상대 허용 오차 0.001에 기준값 100.00을 곱한 0.10을 더해 경계는 0.11입니다. 0.08이 그 안에 있으므로 이 원소는 통과합니다. 전체 tensor는 모든 원소와 중요 slice를 따로 검사합니다." },
-  { label: "기준값이 0 근처인 원소라면", summary: "0.01 + 0.001 × 0 = 0.01", center: 0, rerun: null, absOn: true, relOn: true, note: "같은 식에 기준값 0.00(가정)을 넣으면 비례하는 몫은 0이 됩니다. 이때도 고정 허용량 0.01이 남아 경계가 0으로 사라지지 않습니다." },
+  { label: "실제 차이부터 잰다", summary: "|100.00 − 100.08| = 0.08", center: 100, rerun: 100.08, absOn: false, relOn: false, note: "같은 위치의 기준값과 재실행값 사이의 거리다. 방향은 보지 않으므로 경계도 기준값 양쪽에 같은 폭으로 둔다." },
+  { label: "고정 허용량 0.01을 둔다", summary: "경계 ±0.01", center: 100, rerun: 100.08, absOn: true, relOn: false, note: "절대 허용 오차는 기준값의 크기와 상관없이 폭이 같다. 0.01만으로는 이 원소의 차이 0.08을 덮지 못한다." },
+  { label: "값의 크기에 비례한 몫을 더한다", summary: "0.01 + 0.10 = 0.11 ≥ 0.08", center: 100, rerun: 100.08, absOn: true, relOn: true, note: "상대 허용 오차 0.001에 기준값 100.00을 곱한 0.10을 더하면 경계는 0.11이다. 0.08이 그 안에 있으므로 이 원소는 통과한다. 전체 tensor는 모든 원소와 중요 slice를 따로 검사한다." },
+  { label: "기준값이 0 근처인 원소라면", summary: "0.01 + 0.001 × 0 = 0.01", center: 0, rerun: null, absOn: true, relOn: true, note: "같은 식에 기준값 0.00(가정)을 넣으면 비례하는 몫은 0이 된다. 그래도 고정 허용량 0.01이 남아 경계가 0으로 사라지지는 않는다." },
 ] as const;
 
 const W = 360;
@@ -28,8 +28,8 @@ export default function ToleranceBandViz() {
   return (
     <SceneShell
       eyebrow="허용 경계 만들기"
-      title="고정 허용량과 비례 허용량을 더해 경계를 만듭니다"
-      description="가로선은 한 tensor 원소의 값이고 가운데 눈금이 기준값입니다. 색 띠가 통과로 인정하는 범위입니다. 100.00·100.08과 허용 오차 0.01·0.001은 본문의 가정입니다."
+      title="고정 허용량과 비례 허용량을 더해 경계를 만든다"
+      description="가로선은 한 tensor 원소의 값이고 가운데 눈금이 기준값이다. 색 띠가 통과로 인정하는 범위다. 100.00·100.08과 허용 오차 0.01·0.001은 본문의 가정이다."
       ariaLabel="기준값 주변에 절대 허용 오차와 상대 허용 오차를 더한 통과 범위를 그리고 재실행값이 그 안에 드는지 보는 수직선"
       scenes={SCENES}
       render={(active) => {

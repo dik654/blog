@@ -34,21 +34,21 @@ const SCENES = [
     summary: "local r = 450/900 = .5",
     at: 450,
     cells: ["450", "450 / T₀=900", ".5", ".0505", "450/2,700 ≈ .167"],
-    note: "첫 cycle에서는 global t와 local t가 같고 r=.5라 η=.0505입니다. global t÷2,700(가정)은 .167로 r과 다릅니다.",
+    note: "첫 cycle에서는 global t와 local t가 같고 r=.5라 η=.0505다. global t÷2,700(가정)은 .167이어서 r과 다르다.",
   },
   {
     label: "global 900 = 경계",
     summary: "t₀=T₀ ⇒ t₁=0, T₁=2×900",
     at: 900,
     cells: ["900", "900→0 (T₁=1,800)", "1 → 0", ".001 → .1", "900/2,700 ≈ .333"],
-    note: "local cursor가 T₀=900에 닿으면 0으로 돌아가고 다음 길이는 m=2를 곱한 1,800입니다. global t는 계속 셉니다.",
+    note: "local cursor가 T₀=900에 닿으면 0으로 돌아가고 다음 길이는 m=2를 곱한 1,800이 된다. global t는 계속 센다.",
   },
   {
     label: "global 1,800 = cycle 1의 중간",
     summary: "local r = 900/1,800 = .5",
     at: 1800,
     cells: ["1,800", "900 / T₁=1,800", ".5", ".0505", "1,800/2,700 ≈ .667"],
-    note: "global 1,800은 cycle 1의 local t=900입니다. r=.5라 η는 다시 .0505입니다. cosine에 들어가는 값은 global 비율 .667이 아니라 local r입니다.",
+    note: "global 1,800은 cycle 1의 local t=900이다. r=.5라 η는 다시 .0505다. cosine에 들어가는 값은 global 비율 .667이 아니라 local r이다.",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ export default function GlobalLocalClockViz() {
   return (
     <SceneShell
       eyebrow="두 개의 시계"
-      title="global update는 계속 세고, cycle cursor만 0으로 돌아갑니다"
-      description="곡선은 본문의 ηmax=.1·ηmin=.001·T₀=900·m=2로 그린 LR입니다. 가로축은 global update이며 run이 두 cycle(2,700 update)에서 끝난다고 가정했습니다."
+      title="global update는 계속 세고, cycle cursor만 0으로 돌아간다"
+      description="곡선은 본문의 ηmax=.1·ηmin=.001·T₀=900·m=2로 그린 LR다. 가로축은 global update이고, run은 두 cycle(2,700 update)에서 끝난다고 가정했다."
       ariaLabel="warm restart에서 global update와 cycle-local cursor가 어떻게 다르게 움직이는지"
       scenes={SCENES}
       render={(active) => {

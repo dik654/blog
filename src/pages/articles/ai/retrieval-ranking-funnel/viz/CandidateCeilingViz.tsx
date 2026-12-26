@@ -8,9 +8,9 @@ const BEFORE = ["x", "A", "x", "x", "B", "x"] as const;
 const AFTER = ["A", "B", "x", "x", "x", "x"] as const;
 
 const SCENES = [
-  { label: "후보에 정답 2개만 들어옴", summary: "정답 3개 중 2개", note: "정답 문서 A·B·C 가운데 C는 첫 검색에서 빠졌습니다. 후보 안의 x는 정답이 아닌 문서입니다." },
-  { label: "재정렬은 순서만 바꿈", summary: "A·B가 앞으로", note: "재정렬기는 받은 후보의 순서를 바꿉니다. 후보 밖의 C를 새로 찾아오지는 못합니다." },
-  { label: "최종 결과의 상한", summary: "최대 2개", note: "최종 결과는 후보의 일부이므로 재정렬이 완벽해도 정답을 2개까지만 남깁니다. 그래서 후보 단계의 재현율(찾아야 할 정답 가운데 후보에 들어온 비율)과 재정렬 품질을 따로 봅니다." },
+  { label: "후보에 정답 2개만 들어옴", summary: "정답 3개 중 2개", note: "정답 문서 A·B·C 가운데 C는 첫 검색에서 빠졌다. 후보 안의 x는 정답이 아닌 문서다." },
+  { label: "재정렬은 순서만 바꿈", summary: "A·B가 앞으로", note: "재정렬기는 받은 후보의 순서를 바꾼다. 후보 밖의 C를 새로 찾아오지는 못한다." },
+  { label: "최종 결과의 상한", summary: "최대 2개", note: "최종 결과는 후보의 일부라서, 재정렬이 완벽해도 정답을 2개까지만 남긴다. 그래서 후보 단계의 재현율(찾아야 할 정답 가운데 후보에 들어온 비율)과 재정렬 품질을 따로 본다." },
 ] as const;
 
 function Chip({ name }: { name: string }) {
@@ -26,8 +26,8 @@ export default function CandidateCeilingViz() {
   return (
     <SceneShell
       eyebrow="후보 상한"
-      title="후보에 없는 정답은 뒤 단계로 갈 길이 없습니다"
-      description="Rq는 질문에 답을 뒷받침하는 정답 문서 전체, Cq는 재정렬기에 넘어간 후보, Oq는 그 안에서 고른 최종 결과입니다. 후보 6개와 최종 3개는 가정입니다."
+      title="후보에 없는 정답은 뒤 단계로 갈 길이 없다"
+      description="Rq는 질문의 답을 뒷받침하는 정답 문서 전체, Cq는 재정렬기에 넘어간 후보, Oq는 그 안에서 고른 최종 결과다. 후보 6개와 최종 3개는 가정이다."
       ariaLabel="정답 세 개 중 후보에 두 개만 들어왔을 때 최종 결과의 상한"
       scenes={SCENES}
       render={(active) => (

@@ -33,21 +33,21 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "①", summary: "0.52", note: "기반 모델에 지시문만 준 점수입니다. 같은 평가셋 200문항이 모든 줄의 공통 잣대입니다.", rows: 1, n: 200 },
-  { label: "②", summary: "0.61", note: "예시를 몇 개 붙이면 올라갑니다. 학습 없이 얻은 이득이라 학습의 이득으로 세면 안 됩니다.", rows: 2, n: 200 },
-  { label: "③", summary: "0.74", note: "검색으로 근거를 붙이면 더 오릅니다. 미세조정이 이겨야 할 진짜 기준선은 여기입니다.", rows: 3, n: 200 },
-  { label: "④", summary: "0.78", note: "미세조정은 ③보다 4점 높지만 두 오차 막대가 크게 겹칩니다. 점수 한 줄로는 이득이라고 말할 수 없습니다.", rows: 4, n: 200, overlap: true },
-  { label: "⑤", summary: "0.80", note: "큰 상용 모델이 있다면 상한을 보여 줍니다. 작은 모델이 거기에 얼마나 다가갔는지가 학습의 값입니다.", rows: 5, n: 200, overlap: true },
-  { label: "1,000문항", summary: "±2.5~3.1", note: "같은 점수에 평가셋이 1,000문항이면 오차 막대가 절반 아래로 줄어 ③과 ④의 겹침이 거의 사라집니다. 건수가 판정을 정합니다.", rows: 5, n: 1000, overlap: true },
+  { label: "①", summary: "0.52", note: "기반 모델에 지시문만 준 점수다. 같은 평가셋 200문항이 모든 줄의 공통 잣대다.", rows: 1, n: 200 },
+  { label: "②", summary: "0.61", note: "예시를 몇 개 붙이면 올라간다. 학습 없이 얻은 이득이라 학습의 이득으로 세면 안 된다.", rows: 2, n: 200 },
+  { label: "③", summary: "0.74", note: "검색으로 근거를 붙이면 더 오른다. 미세조정이 이겨야 할 진짜 기준선은 여기다.", rows: 3, n: 200 },
+  { label: "④", summary: "0.78", note: "미세조정은 ③보다 4점 높지만 두 오차 막대가 크게 겹친다. 점수 한 줄로는 이득이라고 말할 수 없다.", rows: 4, n: 200, overlap: true },
+  { label: "⑤", summary: "0.80", note: "큰 상용 모델이 있다면 상한이 보인다. 작은 모델이 거기에 얼마나 다가갔는지가 학습의 값이다.", rows: 5, n: 200, overlap: true },
+  { label: "1,000문항", summary: "±2.5~3.1", note: "같은 점수에 평가셋이 1,000문항이면 오차 막대가 절반 아래로 줄어 ③과 ④의 겹침이 거의 사라진다. 건수가 판정을 정하는 셈이다.", rows: 5, n: 1000, overlap: true },
 ];
 
 export default function IntervalViz() {
   return (
     <SceneShell
       eyebrow="비교 사다리"
-      title="미세조정 점수는 기준선과 오차 막대와 함께 봅니다"
-      description="가로는 정답률(%), 점은 점수, 가로 선은 95% 신뢰구간입니다. 점수는 설명용 가정입니다."
-      note="가정 값이며 실제 평가 결과가 아닙니다."
+      title="미세조정 점수는 기준선, 오차 막대와 함께 본다"
+      description="가로축은 정답률(%), 점은 점수, 가로선은 95% 신뢰구간이다. 점수는 설명용 가정이다."
+      note="가정 값이며 실제 평가 결과가 아니다."
       ariaLabel="비교 사다리 장면 선택"
       scenes={SCENES}
       render={(active) => {

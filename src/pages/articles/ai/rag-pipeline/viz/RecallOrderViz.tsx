@@ -21,17 +21,17 @@ const BOTTOM: Placement = [
 ];
 
 const SCENES = [
-  { label: "정답 문서 4개", summary: `|R_q| = ${RELEVANT.length}`, note: "한 질문을 뒷받침하는 정답 문서 R1~R4를 모두 표시합니다. gold 하나만 두면 다른 정답 문서를 찾아와도 false negative(정답인데 오답으로 센 것)로 잘못 셀 수 있습니다.", placement: [] as Placement },
-  { label: "정답이 위에 몰린 배치", summary: `${TOP.length} / ${RELEVANT.length} = ${TOP.length / RELEVANT.length}`, note: "Recall@10은 검색기가 돌려준 상위 10개 안에 정답이 몇 개 들어왔는지를 전체 정답 수로 나눈 값입니다. 1·2·3위에 정답 셋이 있고 R4는 10위 밖이므로 3/4 = 0.75입니다(순위는 가정).", placement: TOP },
-  { label: "정답이 아래에 몰린 배치", summary: `${BOTTOM.length} / ${RELEVANT.length} = ${BOTTOM.length / RELEVANT.length}`, note: "같은 정답 셋이 8·9·10위로 내려가도 상위 10개 안에 든 개수는 3이므로 Recall@10은 그대로 0.75입니다. 높은 순위에 정답을 놓았는지는 NDCG@k로 따로 봅니다.", placement: BOTTOM },
+  { label: "정답 문서 4개", summary: `|R_q| = ${RELEVANT.length}`, note: "질문 하나를 뒷받침하는 정답 문서 R1~R4를 모두 표시한다. gold 하나만 두면 다른 정답 문서를 찾아와도 false negative(정답인데 오답으로 센 것)로 잘못 셀 수 있다.", placement: [] as Placement },
+  { label: "정답이 위에 몰린 배치", summary: `${TOP.length} / ${RELEVANT.length} = ${TOP.length / RELEVANT.length}`, note: "Recall@10은 검색기가 돌려준 상위 10개 안에 든 정답 수를 전체 정답 수로 나눈 값이다. 1·2·3위에 정답 셋이 있고 R4는 10위 밖이므로 3/4 = 0.75다(순위는 가정).", placement: TOP },
+  { label: "정답이 아래에 몰린 배치", summary: `${BOTTOM.length} / ${RELEVANT.length} = ${BOTTOM.length / RELEVANT.length}`, note: "같은 정답 셋이 8·9·10위로 내려가도 상위 10개 안의 개수는 3이라 Recall@10은 그대로 0.75다. 정답을 높은 순위에 놓았는지는 NDCG@k로 따로 본다.", placement: BOTTOM },
 ] as const;
 
 export default function RecallOrderViz() {
   return (
     <SceneShell
       eyebrow="Recall@k"
-      title="정답이 위에 있든 아래에 있든 Recall@10은 같습니다"
-      description="칸 하나가 검색 결과의 한 순위입니다. 색칠된 칸이 정답 문서이고, 오른쪽 칸은 10위 밖입니다. 정답 4개·top-10 안 3개는 본문의 예이고 순위 배치는 설명용입니다(가정)."
+      title="정답이 위에 있든 아래에 있든 Recall@10은 같다"
+      description="칸 하나가 검색 결과의 순위 하나다. 색칠한 칸이 정답 문서이고 오른쪽 칸은 10위 밖이다. 정답 4개, top-10 안 3개는 본문의 예이고 순위 배치는 설명용이다(가정)."
       ariaLabel="정답 문서 네 개가 top-10 안 다른 순위에 놓여도 Recall@10이 0.75로 같은 세 장면"
       scenes={SCENES}
       render={(active) => {

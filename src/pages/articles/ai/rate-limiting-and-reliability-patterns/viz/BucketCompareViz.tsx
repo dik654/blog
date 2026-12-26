@@ -10,11 +10,11 @@ const W = 360;
 const H = 170;
 
 const SCENES = [
-  { label: "Token bucket · 가득 찬 통", summary: "남은 token 30 / 30", kind: "token", filled: 30, arrive: "0건", out: "0건", outHint: "도착 없음", drop: "", note: "칸 하나가 token 하나입니다. 통은 초당 10개씩 채워지고 30개에서 멈춥니다. 요청이 없는 동안 통이 차 있는 상태로 기다립니다." },
-  { label: "Token bucket · 30건이 몰림", summary: "30건 즉시 통과 → 남은 token 0", kind: "token", filled: 0, arrive: "30건", out: "30건", outHint: "한꺼번에", drop: "", note: "통이 가득 차 있으면 순간적으로 30건까지 그대로 통과합니다. 평소 속도는 초당 10개인데 이 순간만 그 이상을 허용하는 것이 burst입니다." },
-  { label: "Token bucket · 1초 뒤", summary: "+10개 → 10건 통과, 5건 막힘", kind: "token", filled: 0, arrive: "15건 (가정)", out: "10건", outHint: "채워진 만큼", drop: "막힘 5건", note: "1초 동안 10개가 채워졌으므로 15건이 와도 10건만 통과합니다. 통이 다시 비어 나머지 5건은 막힙니다. 몰림이 이어지면 초당 10건으로 돌아옵니다." },
-  { label: "Leaky bucket · 8건이 몰림", summary: "5건 큐 대기, 3건 넘침", kind: "leaky", filled: 5, arrive: "8건 (가정)", out: "초당 1건", outHint: "고정 속도", drop: "넘침 3건", note: "이번에는 칸 하나가 큐에서 기다리는 요청 하나입니다. 큐에 5건까지 담고, 넘친 3건은 오류로 끝납니다." },
-  { label: "Leaky bucket · 3초 뒤", summary: "3건 처리, 큐에 2건", kind: "leaky", filled: 2, arrive: "0건", out: "3건", outHint: "초당 1건씩", drop: "", note: "얼마나 몰렸든 초당 1건으로만 나갑니다. Token bucket이 쌓아 둔 만큼 한꺼번에 통과시킨 것과 달리, leaky bucket은 몰림을 대기 시간으로 바꿉니다." },
+  { label: "Token bucket · 가득 찬 통", summary: "남은 token 30 / 30", kind: "token", filled: 30, arrive: "0건", out: "0건", outHint: "도착 없음", drop: "", note: "칸 하나가 token 하나다. 통은 초당 10개씩 채워지고 30개에서 멈춘다. 요청이 없는 동안에는 찬 채로 기다린다." },
+  { label: "Token bucket · 30건이 몰림", summary: "30건 즉시 통과 → 남은 token 0", kind: "token", filled: 0, arrive: "30건", out: "30건", outHint: "한꺼번에", drop: "", note: "통이 가득 차 있으면 순간적으로 30건까지 그대로 통과한다. 평소 속도는 초당 10개인데 이 순간만 그 이상을 받아 주는 것이 burst다." },
+  { label: "Token bucket · 1초 뒤", summary: "+10개 → 10건 통과, 5건 막힘", kind: "token", filled: 0, arrive: "15건 (가정)", out: "10건", outHint: "채워진 만큼", drop: "막힘 5건", note: "1초 동안 10개가 채워졌으니 15건이 와도 10건만 통과한다. 통이 다시 비어 나머지 5건은 막힌다. 몰림이 이어지면 초당 10건으로 돌아온다." },
+  { label: "Leaky bucket · 8건이 몰림", summary: "5건 큐 대기, 3건 넘침", kind: "leaky", filled: 5, arrive: "8건 (가정)", out: "초당 1건", outHint: "고정 속도", drop: "넘침 3건", note: "이번에는 칸 하나가 큐에서 기다리는 요청 하나다. 큐에는 5건까지 담고, 넘친 3건은 오류로 끝난다." },
+  { label: "Leaky bucket · 3초 뒤", summary: "3건 처리, 큐에 2건", kind: "leaky", filled: 2, arrive: "0건", out: "3건", outHint: "초당 1건씩", drop: "", note: "아무리 몰려도 초당 1건으로만 나간다. Token bucket이 쌓아 둔 만큼 한꺼번에 통과시키는 것과 달리, leaky bucket은 몰림을 대기 시간으로 바꾼다." },
 ] as const;
 
 function Arrow({ x1, x2, y }: { x1: number; x2: number; y: number }) {
@@ -30,8 +30,8 @@ export default function BucketCompareViz() {
   return (
     <SceneShell
       eyebrow="두 가지 통"
-      title="몰린 요청을 token bucket은 통과시키고 leaky bucket은 줄 세웁니다"
-      description="Token bucket은 일정 속도로 token을 채우는 통에서 요청마다 token을 꺼내 쓰고, leaky bucket은 요청을 큐에 담아 고정된 속도로 흘려보냅니다. 값은 글의 예시이고 요청 1건이 token 1개를 쓴다고 둡니다(가정). 두 통의 값이 달라 처리량을 맞비교하는 그림은 아닙니다."
+      title="몰린 요청을 token bucket은 통과시키고 leaky bucket은 줄 세운다"
+      description="Token bucket은 일정 속도로 token을 채우는 통에서 요청마다 token을 꺼내 쓰고, leaky bucket은 요청을 큐에 담아 정한 속도로 흘려보낸다. 값은 글의 예시이며 요청 1건이 token 1개를 쓴다고 둔다(가정). 두 통의 값이 달라 처리량을 맞비교하는 그림은 아니다."
       ariaLabel="token bucket과 leaky bucket이 몰린 요청을 처리하는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -11,8 +11,8 @@ export default function CheckpointParityViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Checkpoint parity"
-      title="같은 입력을 두 구현에 넣고 모든 class logit을 비교합니다"
-      description="Weight를 읽었다는 메시지가 아니라 입력 계약부터 출력 vector까지 같은지 확인합니다."
+      title="같은 입력을 두 구현에 넣고 모든 class logit을 비교한다"
+      description="Weight를 읽었다는 메시지로 끝내지 않고 입력 계약부터 출력 vector까지 같은지 확인한다."
       className="my-8 !h-auto !max-h-none"
       canvasClassName="!h-auto !max-h-none !flex-none"
     >
@@ -33,8 +33,7 @@ export default function CheckpointParityViz() {
         ))}
       </ol>
       <p className="mt-5 border-l-2 border-primary/50 pl-3 text-sm leading-6 text-muted-foreground">
-        통과 기록에는 checkpoint revision, preprocessing digest, class map,
-        dtype, ε와 실제 maximum error를 함께 남깁니다.
+        통과 기록에는 checkpoint revision, preprocessing digest, class map, dtype, ε와 실제 maximum error를 함께 남긴다.
       </p>
     </VizFrame>
   );

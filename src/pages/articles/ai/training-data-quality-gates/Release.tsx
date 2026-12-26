@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { DQ_CARD_SHORT, DQ_CHECK_SHORT } from "./viz/heads.shorts";
 import { Link } from "react-router-dom";
 import FunnelBars from "./viz/FunnelBars";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -18,12 +20,12 @@ export default function Release() {
     <>
       <section id="funnel" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 점검은 어떤 차례로 지날까</h2>
+        <FunnelBars />
         <div className={PROSE}>
           <p className="leading-7">
-            다섯 점검을 하나의 순서로 놓으면 2,400쌍이 어디서 얼마나 줄어드는지 보입니다. 아래 숫자는 설명용 가정이고, 줄어드는 건수는 자료마다 다르니 이 순서가 자기 자료에 맞는지는 같은 표를 직접 채워 봐야 압니다.
+            다섯 점검을 하나의 순서로 놓으면 2,400쌍이 어디서 얼마나 줄어드는지 보인다. 아래 숫자는 설명용 가정이고 줄어드는 건수는 자료마다 다르니, 이 순서가 자기 자료에 맞는지는 같은 표를 직접 채워 봐야 안다.
           </p>
         </div>
-        <FunnelBars />
         <div className="my-6 overflow-x-auto">
           <table className="w-full min-w-[38rem] border-collapse text-base">
             <thead>
@@ -69,19 +71,20 @@ export default function Release() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            표의 계산도 손으로 확인해 봅니다. 2,400 − 60 − 90 − 210 − 40 − 150 = 1,850이고, 이것을 문서 단위로 80·10·10퍼센트로 나누면 1,480, 185, 185가 되며, 두 쪽 사이에서 겹친 23쌍을 학습 쪽에서 지우면 1,457이 남습니다.
+            표의 계산도 손으로 확인해 보자. 2,400 − 60 − 90 − 210 − 40 − 150 = 1,850이고, 이것을 문서 단위로 80·10·10퍼센트로 나누면 1,480, 185, 185가 되며, 두 쪽 사이에서 겹친 23쌍을 학습 쪽에서 지우면 1,457이 남는다.
           </p>
           <p className="leading-7">
-            모았다는 2,400과 쓸 수 있는 1,457은 이렇게 다른 숫자입니다. 몇 건이면 효과가 보이는지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>이 다루는데, 점검이 건수를 40퍼센트 가까이 줄일 수 있다는 점은 그때 목표 건수를 잡으면서 미리 넣어 둬야 합니다.
+            모았다는 2,400과 쓸 수 있는 1,457은 이렇게 다른 숫자다. 몇 건이면 효과가 보이는지는 <Link to="/cs/ai/finetuning-data-sourcing">자료 모으기 ①</Link>이 다루는데, 점검이 건수를 40퍼센트 가까이 줄일 수 있다는 점은 그때 목표 건수를 잡으면서 미리 넣어 둬야 한다.
           </p>
         </div>
       </section>
 
       <section id="data-card" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 판 번호와 설명 카드</h2>
+        <ShortExplainer spec={DQ_CARD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            학습 결과를 다시 만들려면 어떤 파일로 학습했는지가 한 장에 적혀 있어야 합니다. 그래서 자료 파일을 고칠 때마다 새 판 번호와 내용 해시를 남기고, 학습 실행 기록에는 자료 판, 분할 해시, 템플릿 판을 함께 적어 둡니다(아래 서식은 표준이 아니라 직접 정해 본 예입니다).
+            학습 결과를 다시 만들려면 어떤 파일로 학습했는지가 한 장에 적혀 있어야 한다. 그래서 자료 파일을 고칠 때마다 새 판 번호와 내용 해시를 남기고, 학습 실행 기록에는 자료 판, 분할 해시, 템플릿 판을 함께 적어 둔다(아래 서식은 표준이 아니라 직접 정해 본 예다).
           </p>
         </div>
         <pre className={PRE}>{`name: notice-qa
@@ -99,19 +102,20 @@ length_tokens: {p50: 310, p95: 720, max: 1450, tokenizer: "(학습할 모델의 
 known_gaps: ["근거 없는 질문이 1퍼센트뿐", "답의 41퍼센트가 같은 말로 시작"]`}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            사람이 읽는 설명 카드에는 위 표에 더해 무엇을 위해 만든 자료인지, 쓰면 안 되는 용도, 알려진 쏠림을 적습니다. 마지막 칸이 비어 있으면 쏠림을 점검하지 않았다는 뜻으로 읽힙니다.
+            사람이 읽는 설명 카드에는 위 표에 더해 무엇을 위해 만든 자료인지, 쓰면 안 되는 용도, 알려진 쏠림을 적는다. 마지막 칸이 비어 있으면 쏠림을 점검하지 않았다는 뜻으로 읽힌다.
           </p>
           <p className="leading-7">
-            실행 기록 쪽의 일은 <Link to="/cs/ai/lora-training-and-release">LoRA 학습·배포</Link>와 실험 기록 글이 맡고, 이 카드는 그 기록이 가리킬 자료 쪽의 한 장입니다.
+            실행 기록 쪽의 일은 <Link to="/cs/ai/lora-training-and-release">LoRA 학습·배포</Link>와 실험 기록 글이 맡고, 이 카드는 그 기록이 가리킬 자료 쪽의 한 장이다.
           </p>
         </div>
       </section>
 
-      <section id="sources" data-teach-level="6" className="scroll-mt-20">
+      <section id="sources-check" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={DQ_CHECK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            도구와 연구에 대한 문장은 아래를 2026-12-25에 직접 열어 확인한 것입니다. 문답 2,400쌍, 줄어드는 건수, 94와 71, 분포 표의 비율은 설명을 위한 가정이라 측정값이 아니고, 정규식 출력과 해시 비교와 자카드·카파 계산은 가상 입력으로 직접 계산한 값입니다.
+            도구와 연구에 대한 문장은 아래를 2026-12-25에 직접 열어 확인한 것이다. 문답 2,400쌍, 줄어드는 건수, 94와 71, 분포 표의 비율은 설명을 위한 가정이라 측정값이 아니고, 정규식 출력과 해시 비교와 자카드·카파 계산은 가상 입력으로 직접 계산한 값이다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -124,41 +128,41 @@ known_gaps: ["근거 없는 질문이 1퍼센트뿐", "답의 41퍼센트가 같
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            못 확인한 것도 남았습니다. 카파의 해석 구간은 관행이라 출처를 열지 못했고, Presidio의 한국어 인식기 지원과 한국어 개체명 모델의 현재 판은 조사하지 않았으며, 개인정보·가명처리·학습 목적 복제에 관한 법령과 안내서 원문도 열지 못했고, 이 글은 법률 조언이 아닙니다.
+            못 확인한 것도 남았다. 카파의 해석 구간은 관행이라 출처를 열지 못했고, Presidio의 한국어 인식기 지원과 한국어 개체명 모델의 현재 판은 조사하지 않았다. 개인정보·가명처리·학습 목적 복제에 관한 법령과 안내서 원문도 열지 못했으며, 여기 적은 내용은 법률 조언이 아니다.
           </p>
           <p className="leading-7">
-            중복 제거 연구는 초록만 열었고 자료별 중복 비율 표는 이번에 다시 열지 않아 쓰지 않았습니다. 자카드 문턱 0.8과 0.5도 그 연구나 문서의 권고가 아니라 설명용 값이라서, 자기 자료에서 쌍을 눈으로 읽어 정해야 합니다.
+            중복 제거 연구는 초록만 열었고 자료별 중복 비율 표는 이번에 다시 열지 않아 쓰지 않았다. 자카드 문턱 0.8과 0.5도 그 연구나 문서의 권고가 아니라 설명용 값이므로, 자기 자료에서 쌍을 눈으로 읽어 정해야 한다.
           </p>
         </div>
         <ProgressiveDetail
           title="이 글이 다루지 않은 것"
-          preview="한국어 글의 정규화와 형태소 판단, 토큰 길이 계산, 합성 자료의 거르기는 다른 글의 몫입니다."
+          preview="한국어 글의 정규화와 형태소 판단, 토큰 길이 계산, 합성 자료의 거르기는 다른 글의 몫이다."
         >
           <div className={PROSE}>
             <p className="leading-7">
-              한국어 전처리와 토크나이저 쪽은 이 묶음의 뒤쪽 글이 다루고, 합성 자료를 만들고 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에 있습니다. 평가셋을 만드는 법은 <Link to="/cs/ai/evaluation-datasets-and-pipelines">평가 데이터셋과 파이프라인</Link>이 먼저 다룹니다.
+              한국어 전처리와 토크나이저 쪽은 이 묶음의 뒤쪽 글이 다루고, 합성 자료를 만들고 거르는 법은 <Link to="/cs/ai/synthetic-training-data-recipes">자료 모으기 ②</Link>에 있다. 평가셋을 만드는 법은 <Link to="/cs/ai/evaluation-datasets-and-pipelines">평가 데이터셋과 파이프라인</Link>이 먼저 다룬다.
             </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 조건을 바꾸면 결과를 예측해 보자</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            두 검수자가 100건 중 80건에서 일치했고 합격 비율이 각각 70퍼센트, 60퍼센트라면 카파는 얼마일까요? (답: (0.80 − 0.54) ÷ 0.46 ≈ 0.57, 2절)
+            두 검수자가 100건 중 80건에서 일치했고 합격 비율이 각각 70퍼센트, 60퍼센트라면 카파는 얼마일까? (답: (0.80 − 0.54) ÷ 0.46 ≈ 0.57, 2절)
           </p>
           <p className="leading-7">
-            낱말이 10개인 두 문장에서 가운데 낱말 하나만 달라 3-gram 조각을 쓰면 자카드는 얼마일까요? (답: 조각이 8개씩이고 같은 것이 5개라 5 ÷ 11 ≈ 0.45, 4절)
+            낱말이 10개인 두 문장에서 가운데 낱말 하나만 달라 3-gram 조각을 쓰면 자카드는 얼마일까? (답: 조각이 8개씩이고 같은 것이 5개라 5 ÷ 11 ≈ 0.45, 4절)
           </p>
           <p className="leading-7">
-            불리기를 분할보다 먼저 하면 무엇이 새게 될까요? (답: 평가에 쓸 쌍을 바꿔 쓴 것이 학습에 들어가 점수가 부풀려집니다, 3절)
+            불리기를 분할보다 먼저 하면 무엇이 새게 될까? (답: 평가에 쓸 쌍을 바꿔 쓴 것이 학습에 들어가 점수가 부풀려진다, 3절)
           </p>
           <p className="leading-7">
-            개인정보를 지우지 않고 유형 표지로 바꾸는 이유는 무엇일까요? (답: 지우면 문장이 깨진 채 학습되고, 표지는 구조와 같은 사람이라는 관계를 남깁니다, 5절)
+            개인정보를 지우지 않고 유형 표지로 바꾸는 이유는 무엇일까? (답: 지우면 문장이 깨진 채 학습되고, 표지는 구조와 같은 사람이라는 관계를 남긴다, 5절)
           </p>
           <p className="leading-7">
-            학습의 최대 길이를 학습 파일의 95퍼센트 값에 맞추면 운영에서 무엇이 생길까요? (답: 더 긴 입력이 잘리고 응답의 끝 표지가 사라질 수 있습니다, 6절)
+            학습의 최대 길이를 학습 파일의 95퍼센트 값에 맞추면 운영에서 무엇이 생길까? (답: 더 긴 입력이 잘리고 응답의 끝 표지가 사라질 수 있다, 6절)
           </p>
         </div>
       </section>

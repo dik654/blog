@@ -25,7 +25,7 @@ const SCENES = [
       ["overflow 검사", "", "off"],
       ["optimizer step", "", "off"],
     ],
-    note: "실제 gradient norm을 0.5로 가정합니다. Loss를 s배 하고 backward하면 gradient도 정확히 s배가 되어 512가 됩니다. FP16에서 0으로 사라질 작은 값을 표현 범위 안으로 올리려는 단계입니다.",
+    note: "실제 gradient norm을 0.5로 가정한다. Loss를 s배 해 backward하면 gradient도 정확히 s배인 512가 된다. FP16에서 0으로 사라질 작은 값을 표현 범위 안으로 올리는 단계다.",
   },
   {
     label: "s로 나눈 뒤 clip",
@@ -38,7 +38,7 @@ const SCENES = [
       ["overflow 검사", "", "off"],
       ["optimizer step", "", "off"],
     ],
-    note: "Optimizer가 쓰기 전에 s로 나누면 원래 gradient 0.5가 돌아옵니다. Clip은 이 복원된 값에 threshold 1.0을 적용하므로 threshold가 의도한 의미를 유지합니다.",
+    note: "Optimizer가 쓰기 전에 s로 나누면 원래 gradient 0.5가 돌아온다. Clip은 이 복원된 값에 threshold 1.0을 적용하므로 threshold의 뜻이 의도대로 유지된다.",
   },
   {
     label: "Overflow가 없으면 update",
@@ -51,7 +51,7 @@ const SCENES = [
       ["overflow 검사", "Inf·NaN 없음", "on"],
       ["optimizer step", "gradient 0.5로 update", "on"],
     ],
-    note: "Inf나 NaN이 없으면 optimizer가 복원된 gradient로 update합니다. s배 했다가 다시 s로 나눴으므로 learning rate는 바꾸지 않습니다.",
+    note: "Inf나 NaN이 없으면 optimizer가 복원된 gradient로 update한다. s배 했다가 다시 s로 나눴으니 learning rate는 바뀌지 않는다.",
   },
   {
     label: "Overflow가 생긴 batch",
@@ -64,7 +64,7 @@ const SCENES = [
       ["overflow 검사", "Inf 발견", "bad"],
       ["optimizer step", "update 건너뜀 · s를 줄일 수 있음", "skip"],
     ],
-    note: "Scaled gradient가 overflow해 Inf가 되었다고 가정합니다. 이때는 update를 건너뛰고 scale s를 줄일 수 있습니다.",
+    note: "Scaled gradient가 overflow해 Inf가 되었다고 가정하면, 이때는 update를 건너뛰고 scale s를 줄일 수 있다.",
   },
   {
     label: "잘못된 순서: 나누기 전에 clip",
@@ -77,7 +77,7 @@ const SCENES = [
       ["overflow 검사", "Inf·NaN 없음", "on"],
       ["optimizer step", "gradient ≈ 0.00098로 update", "bad"],
     ],
-    note: "Scaled 값 512에 threshold 1.0을 적용하면 clip이 걸립니다. 나중에 1024로 나누면 gradient는 0.5가 아니라 약 0.00098입니다. Threshold의 실제 의미가 s에 따라 바뀌어 training dynamics가 의도와 달라집니다.",
+    note: "Scaled 값 512에 threshold 1.0을 적용하면 clip이 걸린다. 나중에 1024로 나눠 봐야 gradient는 0.5가 아니라 약 0.00098이다. Threshold의 실제 뜻이 s에 따라 바뀌어 training dynamics가 의도와 달라진다.",
   },
 ] as const satisfies readonly { label: string; summary: string; rows: readonly Row[]; note: string }[];
 
@@ -116,8 +116,8 @@ export default function AmpClipOrderViz() {
   return (
     <SceneShell
       eyebrow="Loss scaling 순서"
-      title="s로 나눈 뒤 clip해야 threshold가 실제 gradient를 봅니다"
-      description="Clip은 gradient norm ‖g‖이 threshold를 넘으면 norm이 threshold가 되도록 gradient 전체를 줄이는 단계입니다. 수치는 모두 설명용 가정입니다:실제 gradient norm 0.5, loss scale s = 1024, clip threshold 1.0. 실제 s는 동적으로 바뀝니다."
+      title="s로 나눈 뒤 clip해야 threshold가 실제 gradient를 본다"
+      description="Clip은 gradient norm ‖g‖이 threshold를 넘으면 norm이 threshold가 되도록 gradient 전체를 줄이는 단계다. 수치는 모두 설명용 가정으로, 실제 gradient norm 0.5, loss scale s = 1024, clip threshold 1.0이다. 실제 s는 동적으로 바뀐다."
       ariaLabel="AMP loss scaling에서 backward, unscale, clip, overflow 검사, optimizer step의 순서와 잘못된 순서 비교"
       scenes={SCENES}
       render={(active) => (

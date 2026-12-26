@@ -24,31 +24,31 @@ const SCENES: { label: string; summary: string; note: string; parts: Part[] }[] 
   {
     label: "행 하나가 weight를 통과",
     summary: "(4×2)·(2×3) = 4×3",
-    note: "X의 각 행(sample 하나, 길이 2)이 W의 2×3과 곱해져 길이 3 행이 됩니다. 4개 sample이 같은 W를 쓰므로 결과는 4×3입니다.",
+    note: "X의 각 행(sample 하나, 길이 2)이 W의 2×3과 곱해져 길이 3 행이 된다. sample 4개가 같은 W를 쓰니 결과는 4×3이다.",
     parts: [{ name: "X", rows: 4, cols: 2, hlRow: 0 }, "×", { name: "W", rows: 2, cols: 3, hlAll: true }, "=", { name: "XW", rows: 4, cols: 3, hlRow: 0 }],
   },
   {
     label: "bias는 4행 모두에 더함",
     summary: "b 3개 → 4행에 broadcast",
-    note: "b는 길이 3 하나뿐입니다. 점선 행은 같은 b를 다른 sample에 다시 쓰는 것이며 sample마다 새 parameter가 생기지 않습니다. 그래서 parameter는 6+3=9개입니다.",
+    note: "b는 길이 3짜리 하나뿐이다. 점선 행은 같은 b를 다른 sample에 다시 쓰는 것이라 sample마다 새 parameter가 생기지 않는다. 그래서 parameter는 6+3=9개다.",
     parts: [{ name: "XW", rows: 4, cols: 3 }, "+", { name: "b", rows: 4, cols: 3, hlRow: 0, ghostRows: true }, "=", { name: "Y", rows: 4, cols: 3, hlAll: true }],
   },
   {
     label: "입력 쪽 gradient",
     summary: "dX = gy·Wᵀ → 4×2",
-    note: "출력 gradient gy(4×3)에 Wᵀ(3×2)를 곱하면 4×2가 되어 X와 같은 shape이 됩니다.",
+    note: "출력 gradient gy(4×3)에 Wᵀ(3×2)를 곱하면 4×2가 되어 X와 shape가 같아진다.",
     parts: [{ name: "gy", rows: 4, cols: 3 }, "×", { name: "Wᵀ", rows: 3, cols: 2 }, "=", { name: "dX", rows: 4, cols: 2, hlAll: true }],
   },
   {
     label: "weight 쪽 gradient",
     summary: "dW = Xᵀ·gy → 2×3",
-    note: "Xᵀ(2×4)와 gy(4×3)를 곱하면 가운데 4가 사라지며 4개 sample의 몫이 행렬곱 안에서 합쳐집니다. 결과 2×3은 W와 같은 shape입니다.",
+    note: "Xᵀ(2×4)와 gy(4×3)를 곱하면 가운데 4가 사라지면서 sample 4개의 몫이 행렬곱 안에서 합쳐진다. 결과 2×3은 W와 같은 shape다.",
     parts: [{ name: "Xᵀ", rows: 2, cols: 4 }, "×", { name: "gy", rows: 4, cols: 3 }, "=", { name: "dW", rows: 2, cols: 3, hlAll: true }],
   },
   {
     label: "bias gradient는 배치 축 합",
     summary: "db = gy의 4행 합 → 길이 3",
-    note: "forward에서 b를 4행에 나눠 썼으므로 backward에서는 gy의 4행을 열마다 더해 길이 3으로 되돌립니다. 이 합산을 빠뜨리면 db가 4×3으로 남습니다.",
+    note: "forward에서 b를 4행에 나눠 썼으니 backward에서는 gy의 4행을 열마다 더해 길이 3으로 되돌린다. 이 합산을 빠뜨리면 db가 4×3으로 남는다.",
     parts: [{ name: "gy", rows: 4, cols: 3, colSum: true }, "→", { name: "db", rows: 1, cols: 3, hlAll: true }],
   },
 ];
@@ -126,8 +126,8 @@ export default function LinearShapeGridViz() {
   return (
     <SceneShell
       eyebrow="shape 칸 세기"
-      title="forward 두 단계와 backward 세 결과를 칸으로 셉니다"
-      description="칸 하나가 숫자 하나입니다. 글의 고정 예제 X 4×2, W 2×3, b 길이 3을 그대로 씁니다. gy는 출력 Y와 같은 4×3 shape의 출력 gradient입니다."
+      title="forward 두 단계와 backward 결과 셋을 칸으로 센다"
+      description="칸 하나가 숫자 하나다. 글의 고정 예제 X 4×2, W 2×3, b 길이 3을 그대로 쓴다. gy는 출력 Y와 같은 4×3 shape의 출력 gradient다."
       ariaLabel="Linear layer의 forward와 backward에서 행렬 shape가 맞물리는 다섯 장면"
       scenes={SCENES}
       render={(scene) => <Equation parts={SCENES[scene].parts} />}

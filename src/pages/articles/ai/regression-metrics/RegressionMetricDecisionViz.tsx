@@ -9,23 +9,23 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "기록",
-    title: "배송 지연 네 건을 같은 평가 단위로 놓습니다",
-    note: "설명용 가정입니다. 같은 조건의 배송 네 건이 각각 0분, 0분, 0분, 100분 늦었습니다. 실제 서비스 측정값이 아닙니다.",
+    title: "배송 지연 네 건을 같은 평가 단위로 놓는다",
+    note: "설명용 가정이다. 조건이 같은 배송 네 건이 각각 0분, 0분, 0분, 100분 늦었다. 실제 서비스의 측정값은 아니다.",
   },
   {
     code: "비용",
-    title: "예측값 0분과 25분에 붙는 오차 비용을 비교합니다",
-    note: "0분은 MAE가 25로 더 작고, 25분은 RMSE가 약 43.30으로 더 작습니다. 같은 기록이어도 큰 오차를 얼마나 강하게 벌점 주는지에 따라 승자가 바뀝니다.",
+    title: "예측값 0분과 25분에 붙는 오차 비용을 견준다",
+    note: "MAE는 0분이 25로 더 작고, RMSE는 25분이 약 43.30으로 더 작다. 기록이 같아도 큰 오차에 벌점을 얼마나 세게 주느냐에 따라 승자가 바뀐다.",
   },
   {
     code: "목표",
-    title: "MAE는 중앙값 0분을, 제곱 오차는 평균 25분을 고릅니다",
-    note: "지표는 보고서의 숫자만 바꾸지 않습니다. 같은 비용을 학습에 쓰면 모델이 가까워지려는 중심값도 함께 달라집니다.",
+    title: "MAE는 중앙값 0분을, 제곱 오차는 평균 25분을 고른다",
+    note: "지표는 보고서의 숫자만 바꾸는 것이 아니다. 같은 비용을 학습에 쓰면 모델이 가까워지려는 중심값도 함께 달라진다.",
   },
   {
     code: "구간",
-    title: "포함률을 먼저 지키고 그 안에서 더 좁은 구간을 찾습니다",
-    note: "폭 30분은 75%, 폭 100분은 100%입니다. 네 건은 90% 보장을 증명하지 못합니다.",
+    title: "포함률을 먼저 지키고 그 안에서 더 좁은 구간을 찾는다",
+    note: "폭 30분은 75%, 폭 100분은 100%다. 네 건으로는 90% 보장을 증명하지 못한다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function RegressionMetricDecisionViz() {
   return (
     <VizFrame
       eyebrow="한 사례 추적"
-      title="같은 배송 기록에서 MAE와 RMSE가 다른 예측을 고릅니다"
-      description="배송 지연 네 건을 기록, 비용, 목표 중심값, 예측 구간의 네 장면으로 추적합니다. 모든 수치는 계산을 설명하기 위한 가정입니다."
+      title="같은 배송 기록인데 MAE와 RMSE가 다른 예측을 고른다"
+      description="배송 지연 네 건을 기록, 비용, 목표 중심값, 예측 구간의 네 장면으로 따라간다. 수치는 모두 계산을 설명하려고 가정한 것이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >
@@ -100,7 +100,7 @@ export default function RegressionMetricDecisionViz() {
                 ))}
               </div>
               <p className="mt-4 break-keep text-xs leading-5 text-muted-foreground">
-                평가 단위마다 같은 가중치를 둡니다.
+                평가 단위마다 같은 가중치를 둔다.
               </p>
             </Panel>
 
@@ -117,7 +117,7 @@ export default function RegressionMetricDecisionViz() {
                 </div>
               </div>
               <p className="mt-4 break-keep text-xs font-bold leading-5 text-primary">
-                MAE와 RMSE의 선택이 갈립니다.
+                MAE와 RMSE의 선택이 갈린다.
               </p>
             </Panel>
 
@@ -152,7 +152,7 @@ export default function RegressionMetricDecisionViz() {
                 </div>
               </div>
               <p className="mt-4 break-keep text-xs leading-5 text-muted-foreground">
-                목표 포함률을 통과한 후보끼리 폭을 비교합니다.
+                목표 포함률을 통과한 후보끼리 폭을 견준다.
               </p>
             </Panel>
           </div>

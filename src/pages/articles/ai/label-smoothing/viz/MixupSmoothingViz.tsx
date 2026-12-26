@@ -21,25 +21,25 @@ const SCENES = [
   {
     label: "섞기 전 두 target",
     summary: "y_a=(1,0,0,0) · y_b=(0,1,0,0)",
-    note: "Mixup에 참여한 두 sample의 one-hot target입니다. c₁이 y_a, c₂가 y_b의 정답 class입니다. 아직 섞기 전이라 두 target을 한 그림에 따로 놓았고, 각각의 합이 1입니다.",
+    note: "Mixup에 참여한 두 sample의 one-hot target이다. c₁이 y_a, c₂가 y_b의 정답 class다. 아직 섞기 전이라 두 target을 한 그림에 따로 놓았고, 각각의 합은 1이다.",
     rows: [{ a: 1, b: 0, u: 0 }, { a: 0, b: 1, u: 0 }, zero, zero],
   },
   {
     label: "λ=.7로 섞기",
     summary: ".7·y_a + .3·y_b = (.7,.3,0,0)",
-    note: "입력을 섞은 비율과 같은 λ=.7, 1−λ=.3으로 두 target을 섞습니다. 이 단계에서 이미 정답 질량이 두 class에 나뉜 soft target입니다.",
+    note: "입력을 섞은 비율과 같은 λ=.7, 1−λ=.3으로 두 target을 섞는다. 이 단계에서 이미 정답 질량이 두 class에 나뉜 soft target이 된다.",
     rows: [{ a: LAMBDA, b: 0, u: 0 }, { a: 0, b: 1 - LAMBDA, u: 0 }, zero, zero],
   },
   {
     label: "(1−ε)=.9만 남기기",
     summary: "(.63,.27,0,0) · 떼어낸 질량 .1",
-    note: "섞인 target 전체에 .9를 곱합니다. c₁에서 .07, c₂에서 .03, 합해서 ε=.1만큼이 빠지고 남은 합은 .9입니다.",
+    note: "섞인 target 전체에 .9를 곱한다. c₁에서 .07, c₂에서 .03, 합해서 ε=.1만큼이 빠지고 남은 합은 .9다.",
     rows: [{ a: (1 - EPS) * LAMBDA, b: 0, u: 0 }, { a: 0, b: (1 - EPS) * (1 - LAMBDA), u: 0 }, zero, zero],
   },
   {
     label: "ε/K=.025씩 더하기",
     summary: "(.655,.295,.025,.025) · 합 1",
-    note: "떼어낸 .1을 네 class에 .025씩 나눠 더합니다. c₁은 .63+.025=.655, c₂는 .27+.025=.295가 되고, mixup에 없던 c₃·c₄도 .025를 받습니다.",
+    note: "떼어낸 .1을 네 class에 .025씩 나눠 더한다. c₁은 .63+.025=.655, c₂는 .27+.025=.295가 되고, mixup에 없던 c₃·c₄도 .025를 받는다.",
     rows: [
       { a: (1 - EPS) * LAMBDA, b: 0, u: SHARE },
       { a: 0, b: (1 - EPS) * (1 - LAMBDA), u: SHARE },
@@ -60,8 +60,8 @@ export default function MixupSmoothingViz() {
   return (
     <SceneShell
       eyebrow="Mixup 뒤 smoothing"
-      title="두 target을 섞은 뒤 .9만 남기고 .025씩 나눕니다"
-      description="막대 하나가 한 class의 target probability입니다(눈금 0–1). λ는 mixup coefficient로, 두 sample과 두 target을 섞는 같은 비율입니다. 본문 예시 K=4, λ=.7, ε=.1을 그대로 씁니다."
+      title="두 target을 섞은 뒤 .9만 남기고 .025씩 나눈다"
+      description="막대 하나가 한 class의 target probability다(눈금 0–1). λ는 mixup coefficient로, 두 sample과 두 target을 섞는 같은 비율이다. 본문 예시의 K=4, λ=.7, ε=.1을 그대로 쓴다."
       ariaLabel="Mixup으로 섞은 target에 label smoothing을 적용해 최종 target이 되는 네 단계"
       scenes={SCENES}
       render={(active) => {

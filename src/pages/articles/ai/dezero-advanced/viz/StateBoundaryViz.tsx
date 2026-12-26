@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #rnn-vs-lstm "파라미터 수보다 상태 수명부터 정합니다" + #overview 고정 예제.
+ * 본문 대응: #rnn-vs-lstm "파라미터 수보다 상태 수명이 먼저" + #overview 고정 예제.
  * 긴 sample A를 chunk 1·chunk 2로 나눠 학습하고 그 뒤 독립 sample B가 시작된다.
  * 값(h, c)은 chunk 경계를 넘고 graph는 detach로 끊긴다. 독립 sample 경계에서는 h, c 모두 0으로 reset.
  * 각 chunk 3시점·sample B 3시점은 설명용 가정이다.
@@ -22,22 +22,22 @@ const SCENES = [
   {
     label: "chunk 1 학습",
     summary: "graph = A1~A3",
-    note: "긴 sample A를 구간(chunk)으로 잘라 학습합니다. 이 방식을 truncated BPTT라고 부릅니다. 첫 chunk는 0 상태에서 시작해 A1~A3의 계산 graph를 만들고, backward는 이 세 시점 안에서만 흐릅니다.",
+    note: "긴 sample A를 구간(chunk)으로 잘라 학습한다. 이 방식이 truncated BPTT다. 첫 chunk는 0 상태에서 시작해 A1~A3의 계산 graph를 만들고, backward는 이 세 시점 안에서만 흐른다.",
   },
   {
     label: "chunk 경계",
     summary: "값은 넘기고 graph는 끊기",
-    note: "A3의 마지막 hidden·cell state 값은 A4의 시작 상태로 넘깁니다(carry). 하지만 그 값을 만든 A1~A3의 graph와는 detach로 연결을 끊습니다. 그래서 chunk 2의 backward는 A4~A6에서 멈추고, 보존할 graph도 세 시점 분량에 머뭅니다.",
+    note: "A3의 마지막 hidden·cell state 값은 A4의 시작 상태로 넘긴다(carry). 대신 그 값을 만든 A1~A3의 graph와는 detach로 연결을 끊는다. 그래서 chunk 2의 backward는 A4~A6에서 멈추고, 보존하는 graph도 세 시점 분량에 머문다.",
   },
   {
     label: "새 sample",
     summary: "h, c → 0",
-    note: "B는 A와 독립된 sample입니다. A6의 상태 값을 넘기면 서로 무관한 sample이 이어진 것처럼 계산되므로 hidden·cell state를 모두 0으로 reset합니다. 값과 graph가 둘 다 끊깁니다.",
+    note: "B는 A와 독립된 sample이다. A6의 상태 값을 넘기면 상관없는 sample이 이어진 것처럼 계산되니 hidden·cell state를 모두 0으로 reset한다. 값과 graph가 둘 다 끊긴다.",
   },
   {
     label: "detach 생략",
     summary: "graph = A1~A6, 계속 증가",
-    note: "Chunk 경계에서 값만 넘기고 detach를 빠뜨리면 chunk 2의 graph가 chunk 1의 graph에 계속 매달립니다. Chunk를 지날수록 보존하는 이력이 길어져 메모리가 계속 늘어납니다.",
+    note: "Chunk 경계에서 값만 넘기고 detach를 빠뜨리면 chunk 2의 graph가 chunk 1의 graph에 계속 매달린다. Chunk를 지날수록 남는 이력이 길어져 메모리가 계속 늘어난다.",
   },
 ] as const;
 
@@ -55,8 +55,8 @@ export default function StateBoundaryViz() {
   return (
     <SceneShell
       eyebrow="상태 수명"
-      title="chunk 경계는 값을 넘기고, sample 경계는 값을 지웁니다"
-      description="칸 하나가 한 시점입니다. 위 줄의 연결선은 다음 시점으로 넘어가는 hidden·cell state 값, 아래 띠는 backward가 지나갈 수 있는 계산 graph입니다. Chunk 길이 3은 설명용 가정입니다."
+      title="chunk 경계는 값을 넘기고, sample 경계는 값을 지운다"
+      description="칸 하나가 한 시점이다. 위 줄의 연결선은 다음 시점으로 넘어가는 hidden·cell state 값, 아래 띠는 backward가 지나갈 수 있는 계산 graph다. Chunk 길이 3은 설명용 가정이다."
       ariaLabel="truncated BPTT에서 chunk 경계의 carry와 detach, sample 경계의 reset, detach 생략 시 graph 증가"
       scenes={SCENES}
       render={(active) => {

@@ -35,7 +35,7 @@ export default function MemoryFitViz() {
           );
         })}
       </ul>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">점선은 24GB 카드에서 활성값·옵티마이저·여유 8GB를 뺀 가중치 몫 16GB입니다. 가중치만 센 값이라 실제 학습 메모리는 이보다 더 듭니다.</p>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">점선은 24GB 카드에서 활성값·옵티마이저·여유 8GB를 뺀 가중치 몫 16GB다. 가중치만 센 값이라 실제 학습 메모리는 이보다 더 든다.</p>
     </figure>
   );
 }

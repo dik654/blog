@@ -17,18 +17,18 @@ const ROWS = [
 const SCENES = [
   {
     label: "기준선: 끊지 않은 실행",
-    summary: "update t는 ηₜ를 씁니다",
-    note: "끊지 않은 실행에서 update t마다 schedule이 ηₜ를 반환합니다. 이 줄이 맞대어 볼 기준 trace입니다.",
+    summary: "update t는 ηₜ를 쓴다",
+    note: "끊지 않은 실행에서는 update t마다 schedule이 ηₜ를 반환한다. 이 줄이 맞대어 볼 기준 trace다.",
   },
   {
     label: "state를 모두 되살린 재개",
     summary: "모든 칸이 일치",
-    note: "본문이 나열한 state를 checkpoint에서 모두 되살리면 재개 후 첫 update도 기준선과 같은 η₆₀₀을 씁니다.",
+    note: "본문이 나열한 state를 checkpoint에서 모두 되살리면, 재개 후 첫 update도 기준선과 같은 η₆₀₀을 쓴다.",
   },
   {
     label: "한 칸 밀린 재개",
     summary: "첫 불일치: update 600",
-    note: "cursor가 한 칸 앞서 복원됐다고 가정하면 update 600부터 η₆₀₁을 씁니다. 재개 전 칸은 같으므로 index끼리 맞대야 첫 불일치가 보입니다.",
+    note: "cursor가 한 칸 앞선 채 복원됐다고 가정하면 update 600부터 η₆₀₁을 쓴다. 재개 전 칸은 같으므로 index끼리 맞대야 첫 불일치가 보인다.",
   },
 ] as const;
 
@@ -36,8 +36,8 @@ export default function ResumeTraceViz() {
   return (
     <SceneShell
       eyebrow="off-by-one 찾기"
-      title="같은 update index끼리 LR trace를 맞대어 봅니다"
-      description="칸 하나가 update 하나이고, 칸 안의 글자는 그 update가 쓴 learning rate의 index입니다. 굵은 세로선은 600회를 마친 checkpoint에서 재개한 지점이고(index를 0부터 센다고 가정해 재개 후 첫 update가 t=600), 빨간 칸은 기준선과 다른 index입니다."
+      title="같은 update index끼리 LR trace를 맞대어 보기"
+      description="칸 하나가 update 하나이고, 칸 안의 글자는 그 update가 쓴 learning rate의 index다. 굵은 세로선은 600회를 마친 checkpoint에서 재개한 지점이고(index를 0부터 센다고 가정해 재개 후 첫 update가 t=600), 빨간 칸은 기준선과 다른 index다."
       ariaLabel="연속 실행과 재개 실행의 update별 learning rate index 비교"
       scenes={SCENES}
       render={(active) => (

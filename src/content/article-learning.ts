@@ -15286,65 +15286,65 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/feature-engineering": {
     coreIdea:
-      "피처 엔지니어링은 prediction entity와 cutoff에서 실제로 사용 가능했던 record를 고정 길이 input으로 변환하는 작업입니다. 변환의 유용성은 누출 없는 split, fold-local fit, point-in-time join, batch–online parity와 같은 조건에서 ablation으로 확인해야 합니다.",
+      "피처 엔지니어링은 prediction entity와 cutoff에서 실제로 쓸 수 있었던 record를 고정 길이 input으로 바꾸는 작업이다. 변환이 쓸모 있는지는 누출 없는 split, fold-local fit, point-in-time join, batch–online parity 같은 조건에서 ablation으로 확인해야 한다.",
     assumedKnowledge: [
       {
         id: "feature-target",
-        role: "Model이 받는 input과 나중에 확정되는 target을 분리해 leakage 경계를 읽습니다.",
+        role: "Model이 받는 input과 나중에 확정되는 target을 분리해 leakage 경계를 읽는다.",
       },
       {
         id: "train-validation-test",
-        role: "변환 통계·mapping·selection을 fit할 범위와 독립 평가 범위를 나눕니다.",
+        role: "변환 통계·mapping·selection을 fit하는 범위와 독립 평가 범위를 나눈다.",
       },
       {
         id: "expectation",
-        role: "평균과 category별 target statistic이 어떤 population quantity의 sample estimate인지 읽습니다.",
+        role: "평균과 category별 target statistic이 어떤 population quantity의 sample estimate인지 읽는다.",
       },
       {
         id: "variance",
-        role: "Numeric scale과 group statistic의 변동·불안정성을 설명합니다.",
+        role: "Numeric scale과 group statistic의 변동·불안정성을 설명한다.",
       },
       {
         id: "conditional-probability",
-        role: "Category가 주어졌을 때 target 평균을 conditional response estimate로 해석합니다.",
+        role: "Category가 주어졌을 때의 target 평균을 conditional response estimate로 읽는다.",
       },
       {
         id: "fold-local-statistic",
-        role: "별도 fold-local validation 수업에서 정의한 fitted-state 경계를 numeric·categorical transform에 적용합니다.",
+        role: "별도의 fold-local validation 수업에서 정의한 fitted-state 경계를 numeric·categorical transform에 적용한다.",
       },
     ],
     introducedHere: [
       {
         id: "feature-availability-contract",
-        role: "Entity·cutoff·source·단위·fallback·version을 한 feature의 계산 계약으로 고정합니다.",
+        role: "Entity·cutoff·source·단위·fallback·version을 feature 하나의 계산 계약으로 고정한다.",
       },
       {
         id: "prediction-cutoff-time",
-        role: "Event와 available time이 넘어서는 안 되는 prediction row별 시간 경계를 정합니다.",
+        role: "Event time과 available time이 넘으면 안 되는 prediction row별 시간 경계를 정한다.",
       },
       {
         id: "target-leakage",
-        role: "Target proxy·미래 event·evaluation 정보가 input으로 들어오는 실패를 구분합니다.",
+        role: "Target proxy·미래 event·evaluation 정보가 input으로 새어 드는 실패를 구분한다.",
       },
       {
         id: "cross-fitted-target-encoding",
-        role: "Training row의 자기 label을 가리고 smoothed category statistic을 만듭니다.",
+        role: "Training row의 자기 label을 가리고 smoothed category statistic을 만든다.",
       },
       {
         id: "interaction-feature-map",
-        role: "원본 값의 곱·비율·차이·교차를 업무 관계가 있는 새 좌표로 만듭니다.",
+        role: "원본 값의 곱·비율·차이·교차로 업무 관계가 있는 새 좌표를 만든다.",
       },
       {
         id: "point-in-time-aggregation",
-        role: "Cutoff 이전 event history를 rolling·expanding state로 압축합니다.",
+        role: "Cutoff 이전의 event history를 rolling·expanding state로 압축한다.",
       },
       {
         id: "feature-selection-ablation",
-        role: "Importance를 후보 진단에만 쓰고 제거 후 재학습으로 결정을 검증합니다.",
+        role: "Importance는 후보 진단에만 쓰고, 제거한 뒤 다시 학습해 결정을 검증한다.",
       },
       {
         id: "training-serving-skew",
-        role: "Offline과 online transform이 달라지는 배포 실패를 parity test로 찾습니다.",
+        role: "Offline과 online transform이 달라지는 배포 실패를 parity test로 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -15352,81 +15352,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "feature-availability-contract",
         sectionId: "overview",
         intuition:
-          "시험 시작 전에 책상 위에 놓을 수 있었던 자료만 답안 작성에 쓰도록, prediction 당시 실제로 조회 가능했던 정보와 계산 규칙을 고정합니다.",
+          "시험이 시작되기 전 책상에 올려 둘 수 있었던 자료만 답안에 쓰듯이, prediction 당시 실제로 조회할 수 있었던 정보와 계산 규칙을 고정한다.",
         workedExample:
-          "고객 C의 8월 1일 09시 row에는 그때 수신된 거래만 넣고, amount 단위·결측 fallback·SQL version을 feature metadata에 함께 기록합니다.",
+          "고객 C의 8월 1일 09시 row에는 그때까지 받은 거래만 넣고, amount 단위·결측 fallback·SQL version을 feature metadata에 함께 기록한다.",
         boundary:
-          "과거 날짜가 찍힌 record라도 system에 늦게 들어왔다면 당시에는 사용할 수 없습니다. Timestamp 하나만으로 availability를 보장하지 않습니다.",
+          "과거 날짜가 찍힌 record라도 system에 늦게 들어왔다면 당시에는 쓸 수 없었다. Timestamp 하나만으로는 availability가 보장되지 않는다.",
       },
       {
         id: "prediction-cutoff-time",
         sectionId: "overview",
         intuition:
-          "영화를 특정 장면에서 멈추고 그 뒤 화면을 가린 채 다음 사건을 예측하는 경계입니다.",
+          "영화를 특정 장면에서 멈추고 그 뒤 화면을 가린 채 다음 사건을 예측하는 경계다.",
         workedExample:
-          "Cutoff가 8월 1일 09시면 7월 31일 거래는 포함할 수 있지만 8월 1일 14시 연체 처리 event는 제외합니다.",
+          "Cutoff가 8월 1일 09시면 7월 31일 거래는 넣을 수 있지만 8월 1일 14시의 연체 처리 event는 뺀다.",
         boundary:
-          "Event 발생 시각과 data available 시각은 다를 수 있으며 target observation window의 끝과 prediction cutoff도 같은 개념이 아닙니다.",
+          "Event가 일어난 시각과 data가 available해진 시각은 다를 수 있고, target observation window의 끝과 prediction cutoff도 같은 개념이 아니다.",
       },
       {
         id: "target-leakage",
         sectionId: "overview",
         intuition:
-          "정답지를 직접 복사하는 경우뿐 아니라 채점 뒤 생긴 흔적이나 시험 반 평균을 미리 보는 경우까지 포함하는 평가 오염입니다.",
+          "정답지를 그대로 베끼는 경우뿐 아니라, 채점 뒤에 생긴 흔적이나 시험 반 평균을 미리 보는 경우까지 평가 오염에 들어간다.",
         workedExample:
-          "연체 예측에 연체 처리 완료 flag를 넣거나 전체 dataset 평균으로 결측을 채우거나 validation label을 category 평균에 넣으면 서로 다른 leakage가 생깁니다.",
+          "연체 예측에 연체 처리 완료 flag를 넣거나, 전체 dataset 평균으로 결측을 채우거나, validation label을 category 평균에 넣으면 저마다 다른 leakage가 생긴다.",
         boundary:
-          "상관이 높다는 사실만으로 leakage라고 단정하지 않습니다. 실제 decision 시점에 정당하게 사용 가능한 원인·관측일 수도 있어 data lineage를 확인해야 합니다.",
+          "상관이 높다는 사실만으로 leakage라고 단정하지 않는다. 실제 decision 시점에 정당하게 쓸 수 있는 원인·관측일 수도 있으니 data lineage를 확인해야 한다.",
       },
       {
         id: "cross-fitted-target-encoding",
         sectionId: "categorical",
         intuition:
-          "학생 자신의 답을 가린 채 같은 반의 과거 성적만으로 반 평균을 붙이고, 표본이 적은 반은 전체 평균 쪽으로 당깁니다.",
+          "학생 자신의 답은 가린 채 같은 반의 과거 성적만으로 반 평균을 붙이고, 표본이 적은 반은 전체 평균 쪽으로 당긴다.",
         workedExample:
-          "Row A가 F1의 red이고 y=1이면 F1을 제외한 red target과 global mean으로 A의 encoding을 계산합니다. Test의 red mapping은 전체 training에서 만듭니다.",
+          "Row A가 F1의 red이고 y=1이면 F1을 뺀 red target과 global mean으로 A의 encoding을 계산한다. Test의 red mapping은 전체 training에서 만든다.",
         boundary:
-          "Random cross-fitting은 시간상 미래 row나 같은 entity의 반복 관측이 다른 fold에 들어가는 간접 leakage까지 자동으로 막지 않습니다.",
+          "Random cross-fitting은 시간상 미래의 row나 같은 entity의 반복 관측이 다른 fold에 들어가는 간접 leakage까지 저절로 막지는 않는다.",
       },
       {
         id: "interaction-feature-map",
         sectionId: "interaction",
         intuition:
-          "두 재료의 양을 각각 보는 데서 그치지 않고, 둘이 함께 있을 때만 생기는 효과를 별도의 측정값으로 만듭니다.",
+          "두 재료의 양을 따로 보는 데서 그치지 않고, 둘이 함께 있을 때만 생기는 효과를 별도의 측정값으로 만든다.",
         workedExample:
-          "Linear model에 x₁x₂를 넣으면 x₁의 기울기가 w₁+w₁₂x₂가 되어 x₂ 조건에 따라 x₁의 효과가 달라집니다.",
+          "Linear model에 x₁x₂를 넣으면 x₁의 기울기가 w₁+w₁₂x₂가 되어, x₂ 조건에 따라 x₁의 효과가 달라진다.",
         boundary:
-          "관측된 interaction coefficient는 causal effect가 아니며 비율의 0 분모·단위·동시 availability를 별도로 정의해야 합니다.",
+          "관측한 interaction coefficient는 causal effect가 아니며, 비율의 0 분모·단위·동시 availability는 따로 정의해야 한다.",
       },
       {
         id: "point-in-time-aggregation",
         sectionId: "aggregation",
         intuition:
-          "각 고객의 예측 시각에서 과거로 창을 열고 그 안에 보이는 event만 count·mean·recency로 요약합니다.",
+          "고객마다 예측 시각에서 과거로 창을 열고, 그 안에 보이는 event만 count·mean·recency로 요약한다.",
         workedExample:
-          "30일 window 안에 42k·27k·51k 거래 세 건이 있으면 count=3, mean=40k이며 cutoff 뒤 33k 거래는 포함하지 않습니다.",
+          "30일 window 안에 42k·27k·51k 거래 세 건이 있으면 count=3, mean=40k이며 cutoff 뒤의 33k 거래는 넣지 않는다.",
         boundary:
-          "전체 기간 groupby를 먼저 만들면 row별 cutoff가 사라집니다. Timezone·late event·window closed boundary도 결과를 바꿉니다.",
+          "전체 기간 groupby를 먼저 만들면 row별 cutoff가 사라진다. Timezone·late event·window closed boundary도 결과를 바꾼다.",
       },
       {
         id: "feature-selection-ablation",
         sectionId: "selection",
         intuition:
-          "중요도는 의심할 피처를 고르는 진단이고, 실제 제거 결정은 그 피처를 뺀 model을 다시 훈련해 비교해야 내립니다.",
+          "중요도는 의심할 피처를 고르는 진단이고, 실제로 뺄지는 그 피처 없이 model을 다시 훈련해 비교한 뒤에 정해야 한다.",
         workedExample:
-          "상관된 A·B의 개별 permutation importance가 작아도 A와 B를 함께 뺀 grouped ablation에서 validation loss가 크게 오를 수 있습니다.",
+          "상관된 A·B는 개별 permutation importance가 작아도, A와 B를 함께 뺀 grouped ablation에서는 validation loss가 크게 오를 수 있다.",
         boundary:
-          "한 model·split의 importance는 인과관계나 영구적 feature 가치를 나타내지 않으며 selection 자체도 tuning 과정이라 독립 test를 보존해야 합니다.",
+          "한 model·split의 importance는 인과관계나 영구적인 feature 가치를 말해 주지 않으며, selection 자체도 tuning 과정이므로 독립 test를 남겨 둬야 한다.",
       },
       {
         id: "training-serving-skew",
         sectionId: "selection",
         intuition:
-          "같은 조리법 이름을 붙였지만 주방마다 재료 단위와 마감 시각이 달라 같은 주문이 다른 음식으로 나오는 상태입니다.",
+          "조리법 이름은 같은데 주방마다 재료 단위와 마감 시각이 달라, 같은 주문이 다른 음식으로 나오는 상태다.",
         workedExample:
-          "Offline SQL은 UTC 30일 window, online service는 KST 달력 30일을 쓰면 같은 customer·cutoff에서도 count가 달라집니다.",
+          "Offline SQL은 UTC 30일 window를, online service는 KST 달력 30일을 쓰면 customer와 cutoff가 같아도 count가 달라진다.",
         boundary:
-          "Golden parity test가 통과해도 source freshness와 production distribution은 계속 변할 수 있으므로 runtime monitoring이 필요합니다.",
+          "Golden parity test를 통과해도 source freshness와 production distribution은 계속 변할 수 있으므로 runtime monitoring이 필요하다.",
       },
     ],
     conceptStages: [
@@ -15678,26 +15678,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/gradient-boosting": {
     entryLevel: true,
     entryNote:
-      "Tree·gradient를 모른다고 가정하고 leaf region 하나에서 시작합니다.",
+      "Tree와 gradient를 모른다고 가정하고 leaf region 하나에서 시작한다.",
     coreIdea:
-      "Gradient boosting은 piecewise-constant tree가 현재 prediction의 negative loss derivative를 근사하도록 순차적으로 더하고, shrinkage·validation으로 step과 ensemble length를 제어합니다.",
+      "Gradient boosting은 현재 prediction의 negative loss derivative를 piecewise-constant tree가 근사하도록 순서대로 더해 가며, shrinkage와 validation으로 step과 ensemble length를 제어한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "decision-tree-piecewise-constant",
-        role: "Split region과 leaf constant로 tree 함수를 정의합니다.",
+        role: "Split region과 leaf constant로 tree 함수를 정의한다.",
       },
       {
         id: "functional-gradient-boosting",
-        role: "Negative loss derivative를 새 tree의 pseudo-target으로 만듭니다.",
+        role: "Negative loss derivative를 새 tree의 pseudo-target으로 만든다.",
       },
       {
         id: "boosting-shrinkage-early-stopping",
-        role: "Learning rate와 validation-selected round를 함께 제어합니다.",
+        role: "Learning rate와 validation-selected round를 함께 제어한다.",
       },
       {
         id: "gbm-comparison-contract",
-        role: "세 library를 같은 data·search·system budget에서 비교합니다.",
+        role: "세 library를 같은 data·search·system budget에서 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -15705,56 +15705,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "decision-tree-piecewise-constant",
         sectionId: "overview",
         intuition:
-          "예·아니오 질문으로 input 공간을 칸으로 나누고 칸마다 상수 값을 둡니다.",
-        workedExample: "60㎡ 이하 3억, 초과 6억인 두-leaf tree를 만듭니다.",
+          "예·아니오 질문으로 input 공간을 칸으로 나눈 뒤, 칸마다 상수 값을 둔다.",
+        workedExample: "60㎡ 이하 3억, 초과 6억인 두-leaf tree를 만든다.",
         boundary:
-          "Leaf value는 probability가 아니라 additive score일 수 있습니다.",
+          "Leaf value는 probability가 아니라 additive score일 수 있다.",
       },
       {
         id: "functional-gradient-boosting",
         sectionId: "functional-gradient",
         intuition:
-          "현재 답에서 loss가 줄어드는 sample별 방향을 새 정답표로 만들어 tree가 근사합니다.",
+          "현재 답에서 loss가 줄어드는 sample별 방향을 새 정답표로 삼아 tree가 근사한다.",
         workedExample:
-          "y=7,F=4,h=2.4,η=.2면 squared residual 3과 새 score 4.48입니다.",
-        boundary: "Squared loss 밖에서는 residual이 y−F와 다릅니다.",
+          "y=7,F=4,h=2.4,η=.2면 squared residual은 3, 새 score는 4.48이다.",
+        boundary: "Squared loss 밖에서는 residual이 y−F와 다르다.",
       },
       {
         id: "boosting-shrinkage-early-stopping",
         sectionId: "shrinkage",
-        intuition: "Tree 한 그루의 목소리와 들을 tree 수를 함께 고릅니다.",
+        intuition: "Tree 한 그루의 목소리와 귀 기울일 tree 수를 함께 고른다.",
         workedExample:
-          "η=.05는 η=.2보다 한 update가 1/4이라 보통 더 많은 round가 필요합니다.",
-        boundary: "작은 η가 자동으로 overfit을 막지 않습니다.",
+          "η=.05는 한 update가 η=.2의 1/4이어서 보통 round가 더 필요하다.",
+        boundary: "η를 작게 해도 overfit이 저절로 막히지는 않는다.",
       },
       {
         id: "gbm-comparison-contract",
         sectionId: "comparison",
-        intuition: "세 선수를 같은 data·연습 시간·장비·채점표에 둡니다.",
-        workedExample: "같은 time split·50 trials·threads·early stop을 씁니다.",
+        intuition: "세 선수를 같은 data·연습 시간·장비·채점표 위에 세운다.",
+        workedExample: "같은 time split·50 trials·threads·early stop을 쓴다.",
         boundary:
-          "Depth·round 숫자만 같게 하는 것은 capacity match가 아닐 수 있습니다.",
+          "Depth와 round 숫자만 같게 해서는 capacity match가 아닐 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 tree",
-        relation: "Input을 leaf 상수 함수로 바꿉니다.",
+        relation: "Input을 leaf 상수 함수로 바꾼다.",
         concepts: ["decision-tree-piecewise-constant"],
       },
       {
         label: "01 direction",
-        relation: "Loss 감소 방향을 tree가 근사합니다.",
+        relation: "Loss가 줄어드는 방향을 tree가 근사한다.",
         concepts: ["functional-gradient-boosting"],
       },
       {
         label: "02 control",
-        relation: "Step과 ensemble length를 선택합니다.",
+        relation: "Step과 ensemble length를 고른다.",
         concepts: ["boosting-shrinkage-early-stopping"],
       },
       {
         label: "03 compare",
-        relation: "같은 예산에서 구현을 비교합니다.",
+        relation: "같은 예산에서 구현을 비교한다.",
         concepts: ["gbm-comparison-contract"],
       },
     ],
@@ -15762,7 +15762,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 leaf tree를 indicator sum으로 쓰고 55㎡와 75㎡ output을 계산하세요.",
+          "두 leaf tree를 indicator sum으로 쓰면 55㎡와 75㎡의 output은 각각 얼마일까?",
         answerChecklist: [
           "two regions",
           "one active indicator",
@@ -15777,7 +15777,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Leaf value가 classification probability와 항상 같지 않은 이유를 설명하세요.",
+          "Leaf value가 classification probability와 늘 같지는 않은 이유는 무엇일까?",
         answerChecklist: [
           "additive score",
           "logit",
@@ -15791,7 +15791,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Squared loss에서 y=7,F=4의 pseudo-residual을 계산하세요.",
+        question: "Squared loss에서 y=7,F=4의 pseudo-residual은 얼마인가?",
         answerChecklist: [
           "current score four",
           "target seven",
@@ -15805,7 +15805,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "h=2.4,η=.2일 때 F=4의 새 score를 계산하세요.",
+        question: "h=2.4,η=.2일 때 F=4의 새 score는 얼마인가?",
         answerChecklist: [
           "multiply .2",
           "update .48",
@@ -15822,7 +15822,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Learning rate와 round 수가 함께 움직이는 이유를 설명하세요.",
+        question: "Learning rate와 round 수가 함께 움직이는 이유는 무엇일까?",
         answerChecklist: [
           "step size",
           "smaller update",
@@ -15837,7 +15837,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Early stopping에 validation을 쓰고 test는 나중에 여는 이유를 설명하세요.",
+          "Early stopping에는 validation을 쓰고 test는 나중에 여는 이유는 무엇일까?",
         answerChecklist: [
           "training fit",
           "validation selection",
@@ -15851,7 +15851,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Logistic loss residual이 y−F와 같지 않은 이유를 설명하세요.",
+        question: "Logistic loss의 residual이 y−F와 같지 않은 이유는 무엇일까?",
         answerChecklist: [
           "score space",
           "link function",
@@ -15865,7 +15865,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "작은 η가 overfit을 자동으로 막지 않는 반례를 설명하세요.",
+        question: "작은 η가 overfit을 저절로 막지 못하는 반례는 무엇일까?",
         answerChecklist: [
           "many rounds",
           "fit noise",
@@ -15880,7 +15880,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "세 GBM을 공정하게 비교할 data·search·system 조건을 설계하세요.",
+          "세 GBM을 공정하게 비교하려면 data·search·system 조건을 어떻게 잡아야 할까?",
         answerChecklist: [
           "same split",
           "same features",
@@ -15895,7 +15895,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Depth와 round만 같은 비교가 불공정할 수 있는 이유를 설명하세요.",
+          "Depth와 round만 같게 한 비교가 불공정할 수 있는 이유는 무엇일까?",
         answerChecklist: [
           "growth policy",
           "leaf count",
@@ -15927,18 +15927,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/xgboost-tree-objective": {
     entryLevel: true,
     entryNote:
-      "Hessian을 모른다고 가정하고 slope와 curvature를 leaf 장부로 정의합니다.",
+      "Hessian을 모른다고 가정하고 slope와 curvature를 leaf 장부로 정의한다.",
     coreIdea:
-      "XGBoost는 현재 loss의 first·second derivative 합으로 regularized leaf update와 parent-to-children split gain을 계산하고, histogram bin으로 threshold 후보를 줄입니다.",
+      "XGBoost는 현재 loss의 first·second derivative 합으로 regularized leaf update와 parent-to-children split gain을 계산하고, histogram bin으로 threshold 후보를 줄인다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "xgboost-second-order-gain",
-        role: "G·H·λ로 leaf update와 split gain을 계산합니다.",
+        role: "G·H·λ로 leaf update와 split gain을 계산한다.",
       },
       {
         id: "histogram-split-approximation",
-        role: "Raw values를 bin별 derivative 장부로 압축합니다.",
+        role: "Raw values를 bin별 derivative 장부로 압축한다.",
       },
     ],
     conceptExplanations: [
@@ -15946,39 +15946,39 @@ export const ARTICLE_LEARNING: Readonly<
         id: "xgboost-second-order-gain",
         sectionId: "overview",
         intuition:
-          "Leaf rows의 loss 방향과 휘어짐을 더해 상수 update 크기를 정합니다.",
-        workedExample: "G=−6,H=2,λ=1이면 w*=2입니다.",
-        boundary: "현재 score 주변 local quadratic objective입니다.",
+          "Leaf rows의 loss 방향과 휘어짐을 더해 상수 update의 크기를 정한다.",
+        workedExample: "G=−6,H=2,λ=1이면 w*=2다.",
+        boundary: "현재 score 주변의 local quadratic objective다.",
       },
       {
         id: "histogram-split-approximation",
         sectionId: "histogram",
-        intuition: "가까운 연속값을 같은 통에 넣고 통별 G·H를 scan합니다.",
-        workedExample: "10만 고유값을 256 bins로 줄입니다.",
-        boundary: "Bin이 적으면 threshold 해상도가 줄어듭니다.",
+        intuition: "가까운 연속값을 같은 통에 넣고 통마다의 G·H를 scan한다.",
+        workedExample: "고유값 10만 개를 256 bins로 줄인다.",
+        boundary: "Bin이 적으면 threshold 해상도가 줄어든다.",
       },
     ],
     conceptStages: [
       {
         label: "00 leaf",
-        relation: "Derivative 합으로 leaf update를 계산합니다.",
+        relation: "Derivative 합으로 leaf update를 계산한다.",
         concepts: ["xgboost-second-order-gain"],
       },
       {
         label: "01 split",
-        relation: "Children score와 parent score를 비교합니다.",
+        relation: "Children score를 parent score와 비교한다.",
         concepts: ["xgboost-second-order-gain"],
       },
       {
         label: "02 histogram",
-        relation: "Candidate threshold를 bin으로 줄입니다.",
+        relation: "Candidate threshold를 bin으로 줄인다.",
         concepts: ["histogram-split-approximation"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "G와 H가 각각 무엇을 합한 값인지 설명하세요.",
+        question: "G와 H는 각각 무엇을 합한 값일까?",
         answerChecklist: [
           "first derivative",
           "second derivative",
@@ -15992,7 +15992,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "G=−6,H=2,λ=1의 leaf weight를 계산하세요.",
+        question: "G=−6,H=2,λ=1일 때 leaf weight는 얼마인가?",
         answerChecklist: [
           "minus G",
           "six",
@@ -16006,7 +16006,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "λ가 leaf update를 줄이는 이유를 설명하세요.",
+        question: "λ가 leaf update를 줄이는 이유는 무엇일까?",
         answerChecklist: [
           "denominator",
           "add penalty",
@@ -16020,7 +16020,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Split gain의 child·parent·γ 항 역할을 설명하세요.",
+        question: "Split gain의 child·parent·γ 항은 각각 어떤 역할을 할까?",
         answerChecklist: [
           "left score",
           "right score",
@@ -16034,7 +16034,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Gain≤0인 candidate를 버리는 이유를 설명하세요.",
+        question: "Gain≤0인 candidate를 버리는 이유는 무엇일까?",
         answerChecklist: [
           "no local improvement",
           "parent baseline",
@@ -16048,7 +16048,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Histogram이 raw threshold 수를 줄이는 흐름을 설명하세요.",
+        question: "Histogram은 raw threshold 수를 어떤 흐름으로 줄일까?",
         answerChecklist: [
           "raw values",
           "quantile bins",
@@ -16063,7 +16063,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Positive gain이 validation improvement를 보장하지 않는 이유를 설명하세요.",
+          "Gain이 양수여도 validation improvement가 보장되지 않는 이유는 무엇일까?",
         answerChecklist: [
           "training local",
           "quadratic approximation",
@@ -16077,7 +16077,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "max_bin을 줄였을 때 speed와 quality 경계를 설명하세요.",
+        question: "max_bin을 줄이면 speed와 quality의 경계는 어떻게 달라질까?",
         answerChecklist: [
           "fewer thresholds",
           "less storage",
@@ -16092,7 +16092,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "max_depth·max_bin·device를 capacity·search·runtime으로 구분하세요.",
+          "max_depth·max_bin·device는 capacity·search·runtime 중 각각 무엇에 해당할까?",
         answerChecklist: [
           "depth capacity",
           "bin resolution",
@@ -16110,7 +16110,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "XGBoost claim을 current GPU version에 일반화하려면 필요한 재검증을 설명하세요.",
+          "XGBoost의 주장을 current GPU version에까지 일반화하려면 무엇을 다시 검증해야 할까?",
         answerChecklist: [
           "version",
           "builder",
@@ -16140,22 +16140,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/lightgbm-efficient-trees": {
     entryLevel: true,
     entryNote:
-      "Table의 row·column·tree leaf를 서로 다른 비용 축으로 정의합니다.",
+      "Table의 row·column·tree leaf를 서로 다른 비용 축으로 정의한다.",
     coreIdea:
-      "LightGBM은 GOSS로 split-statistic rows, EFB로 sparse columns, leaf-wise growth로 다음 split budget을 줄이며 각 축에 sampling variance·collision·deep-branch 경계가 있습니다.",
+      "LightGBM은 GOSS로 split-statistic rows, EFB로 sparse columns, leaf-wise growth로 다음 split budget을 줄이며, 축마다 sampling variance·collision·deep-branch 경계가 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lightgbm-goss",
-        role: "큰-gradient row 유지와 small-row 보정 weight를 계산합니다.",
+        role: "큰-gradient row 유지와 small-row 보정 weight를 계산한다.",
       },
       {
         id: "lightgbm-exclusive-feature-bundling",
-        role: "Exclusive sparse columns를 offset bin으로 묶습니다.",
+        role: "Exclusive sparse columns를 offset bin으로 묶는다.",
       },
       {
         id: "leaf-wise-tree-growth",
-        role: "최고 gain leaf에 다음 split을 배정합니다.",
+        role: "Gain이 가장 큰 leaf에 다음 split을 배정한다.",
       },
     ],
     conceptExplanations: [
@@ -16163,48 +16163,48 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lightgbm-goss",
         sectionId: "overview",
         intuition:
-          "크게 틀린 rows는 남기고 작은-gradient rows는 일부만 대표로 뽑습니다.",
-        workedExample: "a=.2,b=.1이면 small-row weight는 8입니다.",
-        boundary: "Loss weighting이 아니라 split-statistic sampling입니다.",
+          "크게 틀린 rows는 남기고 작은-gradient rows는 일부만 대표로 뽑는다.",
+        workedExample: "a=.2,b=.1이면 small-row weight는 8이다.",
+        boundary: "Loss weighting이 아니라 split-statistic sampling이다.",
       },
       {
         id: "lightgbm-exclusive-feature-bundling",
         sectionId: "bundling",
         intuition:
-          "동시에 켜지지 않는 sparse switches를 한 column의 다른 bin 범위에 둡니다.",
-        workedExample: "One-hot A와 B에 다른 offsets를 줍니다.",
-        boundary: "동시 nonzero 충돌이 많으면 정보가 섞입니다.",
+          "동시에 켜지지 않는 sparse switches를 한 column의 서로 다른 bin 범위에 둔다.",
+        workedExample: "One-hot A와 B에 다른 offsets를 준다.",
+        boundary: "동시 nonzero 충돌이 많으면 정보가 섞인다.",
       },
       {
         id: "leaf-wise-tree-growth",
         sectionId: "leaf-growth",
         intuition:
-          "모든 가지가 아니라 현재 gain이 가장 큰 leaf 하나를 키웁니다.",
-        workedExample: "Gain 3·7·5면 7인 leaf를 확장합니다.",
-        boundary: "깊은 작은 leaf가 overfit할 수 있습니다.",
+          "모든 가지를 키우지 않고 지금 gain이 가장 큰 leaf 하나를 키운다.",
+        workedExample: "Gain이 3·7·5면 7인 leaf를 확장한다.",
+        boundary: "깊고 작은 leaf는 overfit할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 rows",
-        relation: "GOSS로 row scan을 줄입니다.",
+        relation: "GOSS로 row scan을 줄인다.",
         concepts: ["lightgbm-goss"],
       },
       {
         label: "01 columns",
-        relation: "EFB로 sparse column 수를 줄입니다.",
+        relation: "EFB로 sparse column 수를 줄인다.",
         concepts: ["lightgbm-exclusive-feature-bundling"],
       },
       {
         label: "02 leaves",
-        relation: "최고 gain leaf에 budget을 배정합니다.",
+        relation: "Gain이 가장 큰 leaf에 budget을 배정한다.",
         concepts: ["leaf-wise-tree-growth"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "GOSS가 유지·sampling하는 두 row 집단을 설명하세요.",
+        question: "GOSS가 남기거나 sampling하는 두 row 집단은 각각 무엇일까?",
         answerChecklist: [
           "large gradient",
           "keep all",
@@ -16218,7 +16218,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "a=.2,b=.1의 small-row weight를 계산하세요.",
+        question: "a=.2,b=.1일 때 small-row weight는 얼마인가?",
         answerChecklist: [
           "one minus a",
           ".8",
@@ -16232,7 +16232,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "GOSS가 hard-example loss가 아닌 이유를 설명하세요.",
+        question: "GOSS가 hard-example loss가 아닌 이유는 무엇일까?",
         answerChecklist: [
           "row sampling",
           "split builder",
@@ -16247,7 +16247,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Exclusive sparse features를 bundle할 수 있는 조건을 설명하세요.",
+          "Exclusive sparse features는 어떤 조건에서 bundle할 수 있을까?",
         answerChecklist: [
           "mostly zero",
           "rare simultaneous nonzero",
@@ -16261,7 +16261,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "EFB 충돌이 만드는 failure를 설명하세요.",
+        question: "EFB 충돌은 어떤 failure를 만들까?",
         answerChecklist: [
           "same row nonzero",
           "ambiguous bundle",
@@ -16275,7 +16275,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Leaf gains 3·7·5에서 다음 split을 고르세요.",
+        question: "Leaf gain이 3·7·5라면 다음에 무엇을 split할까?",
         answerChecklist: [
           "gain seven",
           "one leaf only",
@@ -16289,7 +16289,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "GOSS estimator variance를 평가할 fixture를 설계하세요.",
+        question: "GOSS estimator variance를 평가할 fixture는 어떻게 설계할까?",
         answerChecklist: [
           "same rows",
           "full baseline",
@@ -16303,7 +16303,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "EFB와 GOSS가 줄이는 축이 다른 이유를 설명하세요.",
+        question: "EFB와 GOSS가 서로 다른 축을 줄이는 이유는 무엇일까?",
         answerChecklist: [
           "rows",
           "columns",
@@ -16320,7 +16320,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Leaf-wise overfit을 제한할 parameter와 진단을 설명하세요.",
+        question: "Leaf-wise overfit은 어떤 parameter로 제한하고 어떻게 진단할까?",
         answerChecklist: [
           "num leaves",
           "min data leaf",
@@ -16334,7 +16334,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "세 LightGBM 기법의 failure owner를 따로 설계하세요.",
+        question: "LightGBM 세 기법의 failure owner는 각각 어떻게 따로 설계할까?",
         answerChecklist: [
           "GOSS variance",
           "EFB collision",
@@ -16583,77 +16583,77 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/tabular-deep-learning": {
     coreIdea:
-      "테이블 딥러닝은 heterogeneous column의 값과 정체성을 neural representation으로 바꾸는 선택입니다. TabNet은 row별 sparse mask를 여러 step에 걸쳐 갱신하고, FT-Transformer는 feature token 사이의 self-attention을 사용하지만, 동일한 누출 없는 input과 실험 예산에서 강한 GBDT보다 representation 이득이 있을 때만 복잡성이 정당화됩니다.",
+      "테이블 딥러닝은 heterogeneous column의 값과 정체성을 neural representation으로 바꾸는 선택이다. TabNet은 row별 sparse mask를 여러 step에 걸쳐 갱신하고 FT-Transformer는 feature token 사이의 self-attention을 쓰지만, 동일한 누출 없는 input과 실험 예산에서 강한 GBDT보다 representation 이득이 있어야만 그 복잡성이 정당화된다.",
     assumedKnowledge: [
       {
         id: "feature-target",
-        role: "한 row의 input columns와 prediction target을 구분합니다.",
+        role: "Row의 input columns를 prediction target과 구분한다.",
       },
       {
         id: "representation-learning",
-        role: "고정된 feature만 쓰지 않고 task에 유용한 intermediate vector를 학습한다는 관점입니다.",
+        role: "정해진 feature만 쓰지 않고 task에 쓸 intermediate vector를 학습한다는 관점이다.",
       },
       {
         id: "feature-availability-contract",
-        role: "Entity·cutoff 시점에 사용할 수 있는 column만 neural model과 GBDT에 동일하게 제공합니다.",
+        role: "Entity·cutoff 시점에 쓸 수 있는 column만 neural model과 GBDT에 똑같이 준다.",
       },
       {
         id: "fold-local-statistic",
-        role: "Scaling·imputation·vocabulary 같은 preprocessing fit을 training fold 안으로 제한합니다.",
+        role: "Scaling·imputation·vocabulary 같은 preprocessing fit을 training fold 안에 가둔다.",
       },
       {
         id: "training-serving-skew",
-        role: "Schema transform과 category mapping을 serving artifact까지 동일하게 유지합니다.",
+        role: "Schema transform과 category mapping을 serving artifact까지 동일하게 유지한다.",
       },
       {
         id: "gbm-comparison-contract",
-        role: "Neural model과 비교할 강한 tree baseline의 data·search·system budget을 고정합니다.",
+        role: "Neural model과 견줄 강한 tree baseline의 data·search·system budget을 고정한다.",
       },
       {
         id: "self-attention",
-        role: "한 row의 feature tokens가 서로 정보를 읽는 계산을 재사용합니다.",
+        role: "Row의 feature token들이 서로 정보를 읽는 계산을 다시 쓴다.",
       },
       {
         id: "token-embedding",
-        role: "Discrete ID를 learned vector table의 row로 바꾸는 lookup을 읽습니다.",
+        role: "Discrete ID를 learned vector table의 row로 바꾸는 lookup을 읽는다.",
       },
       {
         id: "variance",
-        role: "여러 seed의 성능 변동과 error standard deviation을 읽습니다.",
+        role: "여러 seed의 성능 변동과 error standard deviation을 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "tabular-row-schema-contract",
-        role: "Heterogeneous raw row에서 neural encoder input까지의 고정 경계를 정의합니다.",
+        role: "Heterogeneous raw row에서 neural encoder input까지의 고정 경계를 정의한다.",
       },
       {
         id: "tabular-neural-representation-opportunity",
-        role: "딥러닝을 시험할 이유를 row 수가 아닌 공유할 구조로 판정합니다.",
+        role: "딥러닝을 시험할 이유를 row 수가 아니라 공유할 구조로 판정한다.",
       },
       {
         id: "tabnet-sequential-feature-mask",
-        role: "Row와 step에 따라 달라지는 sparse feature selection을 계산합니다.",
+        role: "Row와 step에 따라 달라지는 sparse feature selection을 계산한다.",
       },
       {
         id: "tabnet-feature-reuse-prior",
-        role: "이전 mask가 다음 step의 feature 선택에 주는 제약을 설명합니다.",
+        role: "이전 mask가 다음 step의 feature 선택에 거는 제약을 설명한다.",
       },
       {
         id: "tabnet-masked-feature-pretraining",
-        role: "가려진 column 복원으로 unlabeled rows를 사용하는 조건을 구분합니다.",
+        role: "가려진 column 복원으로 unlabeled rows를 쓸 수 있는 조건을 구분한다.",
       },
       {
         id: "tabular-feature-tokenizer",
-        role: "Numerical scalar와 categorical ID를 column-aware d차원 token으로 바꿉니다.",
+        role: "Numerical scalar와 categorical ID를 column-aware d차원 token으로 바꾼다.",
       },
       {
         id: "ft-transformer-column-interaction",
-        role: "Feature token attention과 CLS row summary의 경로를 정의합니다.",
+        role: "Feature token attention과 CLS row summary의 경로를 정의한다.",
       },
       {
         id: "out-of-fold-error-correlation",
-        role: "GBDT와 neural model이 같은 row에서 함께 틀리는지 측정합니다.",
+        role: "GBDT와 neural model이 같은 row에서 함께 틀리는지 측정한다.",
       },
     ],
     conceptExplanations: [
@@ -16661,83 +16661,83 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tabular-row-schema-contract",
         sectionId: "overview",
         intuition:
-          "표 한 줄을 모델에 바로 던지는 것이 아니라 각 column의 뜻·단위·결측·category 사전을 적은 입력 명세를 먼저 통과시킵니다.",
+          "표 한 줄을 모델에 바로 던지지 않고, column마다 뜻·단위·결측·category 사전을 적은 입력 명세를 먼저 통과시킨다.",
         workedExample:
-          "고객 17의 8월 1일 cutoff row에서 age는 년, spend_30d는 원, city는 training vocabulary ID로 고정하고 8월 2일 입금은 제외합니다.",
+          "고객 17의 8월 1일 cutoff row에서 age는 년, spend_30d는 원, city는 training vocabulary ID로 고정하고 8월 2일 입금은 뺀다.",
         boundary:
-          "Neural encoder가 preprocessing과 data availability를 자동으로 바로잡지는 않으며 train과 serving schema가 다르면 representation도 다른 입력을 받습니다.",
+          "Neural encoder가 preprocessing과 data availability를 저절로 바로잡지는 않으며, train과 serving의 schema가 다르면 representation도 다른 입력을 받는다.",
       },
       {
         id: "tabular-neural-representation-opportunity",
         sectionId: "when-dl-wins",
         intuition:
-          "더 복잡한 모델을 쓰는 이유는 row가 많다는 숫자 하나가 아니라 여러 example과 modality에서 다시 쓸 중간 표현이 있기 때문입니다.",
+          "더 복잡한 모델을 쓰는 이유는 row가 많다는 숫자 하나에 있지 않고, 여러 example과 modality에서 다시 쓸 중간 표현이 있다는 데 있다.",
         workedExample:
-          "판매자 ID embedding을 여러 상품 row에서 공유하고 상품 이미지 representation과 함께 학습한다면 tree가 고정 feature만 보는 것과 다른 기회가 생깁니다.",
+          "판매자 ID embedding을 여러 상품 row가 함께 쓰고 상품 이미지 representation과 같이 학습한다면, 고정 feature만 보는 tree와는 다른 기회가 생긴다.",
         boundary:
-          "Embedding·multimodal·pretraining 가능성은 후보 조건일 뿐 GBDT보다 높은 validation quality나 낮은 운영 비용을 보장하지 않습니다.",
+          "Embedding·multimodal·pretraining 가능성은 후보 조건일 뿐이며, GBDT보다 높은 validation quality나 낮은 운영 비용을 보장하지 않는다.",
         counterexample:
-          "수천 row의 수치형 threshold 문제에서 category 재사용이나 외부 modality가 없다면 큰 Transformer는 tree보다 parameter와 tuning noise만 늘릴 수 있습니다.",
+          "Row가 수천 개뿐인 수치형 threshold 문제에서 category 재사용이나 외부 modality가 없다면, 큰 Transformer는 tree보다 parameter와 tuning noise만 늘릴 수 있다.",
       },
       {
         id: "tabnet-sequential-feature-mask",
         sectionId: "tabnet",
         intuition:
-          "같은 row를 한 번에 모두 처리하지 않고 현재 판단에 필요한 column에 형광펜을 칠한 뒤 여러 차례 읽습니다.",
+          "Row 전체를 한 번에 처리하지 않고, 지금 판단에 필요한 column에 형광펜을 칠해 가며 여러 번 읽는다.",
         workedExample:
-          "고객 A의 step 1 mask가 income .78, debt .16, delinquency .06, job 0이면 income 중심으로 처리하고 다음 step에는 다른 mask를 계산합니다.",
+          "고객 A의 step 1 mask가 income .78, debt .16, delinquency .06, job 0이면 income을 중심으로 처리하고 다음 step에서는 다른 mask를 계산한다.",
         boundary:
-          "Mask는 현재 model·row·step의 계산 weight이며 feature의 causal effect나 dataset 전체의 고정 importance가 아닙니다.",
+          "Mask는 현재 model·row·step의 계산 weight이지 feature의 causal effect나 dataset 전체의 고정 importance가 아니다.",
       },
       {
         id: "tabnet-feature-reuse-prior",
         sectionId: "tabnet",
         intuition:
-          "앞 step에서 많이 읽은 column을 장부에 표시해 다음 step이 같은 곳만 반복해서 보지 않도록 조절합니다.",
+          "앞 step에서 많이 읽은 column을 장부에 표시해, 다음 step이 같은 곳만 거듭 보지 않게 조절한다.",
         workedExample:
-          "γ=1이고 첫 mask에서 income이 .8이면 다음 prior의 해당 factor는 .2가 되지만 job mask가 0이면 factor는 1로 남습니다.",
+          "γ=1이고 첫 mask에서 income이 .8이면 다음 prior의 해당 factor는 .2가 되지만, job mask가 0이면 factor는 1로 남는다.",
         boundary:
-          "γ가 1보다 크면 재사용을 허용하며 step 수·sparsity regularization과 상호작용하므로 큰 값이 항상 더 다양하거나 정확하다는 뜻은 아닙니다.",
+          "γ가 1보다 크면 재사용을 허용하며 step 수·sparsity regularization과 맞물리므로, 큰 값이 늘 더 다양하거나 정확하다는 뜻은 아니다.",
       },
       {
         id: "tabnet-masked-feature-pretraining",
         sectionId: "tabnet",
         intuition:
-          "정답 label 대신 일부 column을 가린 문제를 만들고 나머지 column으로 원래 값을 복원하며 row structure를 먼저 익힙니다.",
+          "정답 label 대신 일부 column을 가린 문제를 만들고, 나머지 column으로 원래 값을 되살리며 row의 구조부터 익힌다.",
         workedExample:
-          "City와 income을 입력에서 가리고 age·job·transaction features로 두 값을 복원한 뒤 supervised target에 fine-tuning합니다.",
+          "City와 income을 입력에서 가린 뒤 age·job·transaction features로 두 값을 되살리고 supervised target에 fine-tuning한다.",
         boundary:
-          "Pretrain과 downstream schema·population이 다르거나 column 자체가 예측 불가능하면 unlabeled row가 많아도 transfer 이득이 없을 수 있습니다.",
+          "Pretrain과 downstream의 schema·population이 다르거나 column 자체를 예측할 수 없으면, unlabeled row가 많아도 transfer 이득이 없을 수 있다.",
       },
       {
         id: "tabular-feature-tokenizer",
         sectionId: "ft-transformer",
         intuition:
-          "숫자나 category를 그대로 나열하지 않고 column마다 다른 번역기를 거쳐 같은 길이의 vector 단어로 바꿉니다.",
+          "숫자나 category를 그대로 늘어놓지 않고, column마다 다른 번역기를 거쳐 길이가 같은 vector 단어로 바꾼다.",
         workedExample:
-          "Age 42는 b_age+42w_age가 되고 city=Seoul은 E_city[Seoul]+b_city가 되어 둘 다 d차원 token이 됩니다.",
+          "Age 42는 b_age+42w_age가 되고 city=Seoul은 E_city[Seoul]+b_city가 되어, 둘 다 d차원 token이 된다.",
         boundary:
-          "Unknown category mapping·numerical scale·missing policy가 먼저 고정돼야 하며 token dimension을 키운다고 정보가 자동으로 늘지는 않습니다.",
+          "Unknown category mapping·numerical scale·missing policy를 먼저 고정해야 하며, token dimension을 키운다고 정보가 저절로 늘지는 않는다.",
       },
       {
         id: "ft-transformer-column-interaction",
         sectionId: "ft-transformer",
         intuition:
-          "한 고객 row의 age token이 income·city token을 읽고, CLS token이 전체 feature의 조건부 정보를 모아 prediction에 사용합니다.",
+          "고객 row의 age token이 income·city token을 읽고, CLS token은 전체 feature의 조건부 정보를 모아 prediction에 쓴다.",
         workedExample:
-          "k=20 features와 CLS 하나가 있으면 Transformer input shape는 21×d이고 dense attention에는 head마다 21×21 score가 생깁니다.",
+          "k=20 features에 CLS 하나가 더해지면 Transformer input shape는 21×d이고, dense attention은 head마다 21×21 score를 만든다.",
         boundary:
-          "Attention weight는 계산 경로이지 causal importance가 아니며 feature 수가 늘면 score matrix와 memory가 대략 제곱으로 증가합니다.",
+          "Attention weight는 계산 경로일 뿐 causal importance가 아니며, feature 수가 늘면 score matrix와 memory가 대략 제곱으로 커진다.",
       },
       {
         id: "out-of-fold-error-correlation",
         sectionId: "when-dl-wins",
         intuition:
-          "두 학생의 평균 점수뿐 아니라 같은 문제에서 함께 틀리는지를 보면 답안을 합쳤을 때 보완 가능성을 알 수 있습니다.",
+          "두 학생의 평균 점수만 보지 말고 같은 문제에서 함께 틀리는지를 보아야 답안을 합쳤을 때 메워 줄 가능성을 알 수 있다.",
         workedExample:
-          "같은 OOF rows에서 GBDT와 FT-Transformer error correlation이 .95라면 error pattern이 크게 겹치지만 .10이면 blend를 시험할 이유가 커집니다.",
+          "같은 OOF rows에서 GBDT와 FT-Transformer의 error correlation이 .95라면 error pattern이 크게 겹치지만, .10이라면 blend를 시험할 이유가 커진다.",
         boundary:
-          "낮은 correlation만으로 ensemble gain을 보장하지 않으며 classification metric·calibration·blend weight와 두 model의 serving 비용을 직접 검증해야 합니다.",
+          "Correlation이 낮다는 것만으로 ensemble gain이 보장되지는 않으며, classification metric·calibration·blend weight와 두 model의 serving 비용을 직접 검증해야 한다.",
       },
     ],
     conceptStages: [
@@ -17867,69 +17867,69 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/training-pipeline": {
     coreIdea:
-      "PyTorch 학습 파이프라인은 Dataset·sampler·collate로 입력 의미를 고정하고, micro-batch와 optimizer-update clock 및 train/validation state 변화를 분리한 뒤, 다음 update를 결정하는 모든 state를 checkpoint에 저장하고 global metric과 artifact provenance로 결과를 재현하는 실행 시스템입니다.",
+      "PyTorch 학습 파이프라인은 Dataset·sampler·collate로 입력의 의미를 고정하고, micro-batch와 optimizer-update clock 및 train/validation의 state 변화를 분리한 다음, 다음 update를 결정하는 모든 state를 checkpoint에 저장하고 global metric과 artifact provenance로 결과를 재현하는 실행 시스템이다.",
     assumedKnowledge: [
       {
         id: "feature-target",
-        role: "Dataset sample에서 model input과 학습 target을 구분합니다.",
+        role: "Dataset sample에서 model input과 학습 target을 구분한다.",
       },
       {
         id: "tensor-batch",
-        role: "Sample axis·feature/token axis·dtype·padding mask를 batch contract로 읽습니다.",
+        role: "Sample axis·feature/token axis·dtype·padding mask를 batch contract로 읽는다.",
       },
       {
         id: "train-validation-test",
-        role: "학습 update·model selection·최종 평가에 쓰는 data를 분리합니다.",
+        role: "학습 update·model selection·최종 평가에 쓰는 data를 분리한다.",
       },
       {
         id: "training-step",
-        role: "Forward·loss·backpropagation·parameter update의 기본 반복을 재사용합니다.",
+        role: "Forward·loss·backpropagation·parameter update의 기본 반복을 재사용한다.",
       },
       {
         id: "learning-rate",
-        role: "Optimizer update마다 parameter 변화량을 정하는 schedule clock을 읽습니다.",
+        role: "Optimizer update마다 parameter 변화량을 정하는 schedule clock을 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "reproducible-training-run-contract",
-        role: "Data·code·config·environment와 실행 state·결과를 run 하나로 묶습니다.",
+        role: "Data·code·config·environment와 실행 state·결과를 run 하나로 묶는다.",
       },
       {
         id: "dataset-sampler-collate-contract",
-        role: "Sample 생성·순서와 sharding·batch tensor 조립의 책임을 분리합니다.",
+        role: "Sample 생성, 순서와 sharding, batch tensor 조립의 책임을 분리한다.",
       },
       {
         id: "input-pipeline-wait-fraction",
-        role: "Accelerator가 batch를 기다리는 시간과 처리량으로 input 병목을 측정합니다.",
+        role: "Accelerator가 batch를 기다리는 시간과 처리량으로 input 병목을 측정한다.",
       },
       {
         id: "training-phase-state-contract",
-        role: "Train에서 허용하는 state update와 validation의 read-only 경계를 고정합니다.",
+        role: "Train에서 허용하는 state update와 validation의 read-only 경계를 고정한다.",
       },
       {
         id: "effective-batch-update-clock",
-        role: "Micro-batch·accumulation·world size와 optimizer update clock을 연결합니다.",
+        role: "Micro-batch·accumulation·world size를 optimizer update clock과 연결한다.",
       },
       {
         id: "automatic-mixed-precision-contract",
-        role: "Autocast·loss scaling·unscale·clip·update 순서를 수치 계약으로 정합니다.",
+        role: "Autocast·loss scaling·unscale·clip·update 순서를 수치 계약으로 정한다.",
       },
       {
         id: "resume-state-closure",
-        role: "다음 update를 결정하는 model 밖 state까지 checkpoint에 포함합니다.",
+        role: "다음 update를 결정하는 model 밖 state까지 checkpoint에 포함한다.",
       },
       {
         id: "resume-equivalence-test",
-        role: "중단 없는 실행과 새 process resume 실행의 trajectory를 비교합니다.",
+        role: "중단 없는 실행과 새 process에서 resume한 실행의 trajectory를 비교한다.",
       },
       {
         id: "global-metric-sufficient-statistics",
-        role: "Batch·rank별 numerator와 denominator를 합쳐 올바른 global metric을 만듭니다.",
+        role: "Batch·rank별 numerator와 denominator를 합쳐 올바른 global metric을 만든다.",
       },
       {
         id: "run-artifact-provenance",
-        role: "Run ID에서 checkpoint와 evaluation report의 생성 조건을 추적합니다.",
+        role: "Run ID에서 checkpoint와 evaluation report가 만들어진 조건을 추적한다.",
       },
     ],
     conceptExplanations: [
@@ -17937,101 +17937,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reproducible-training-run-contract",
         sectionId: "overview",
         intuition:
-          "요리 결과만 사진으로 남기는 대신 재료 묶음, 조리법 version, 도구와 진행 상태까지 같은 영수증에 묶어 다시 만들 수 있게 하는 것입니다.",
+          "요리 결과만 사진으로 남기는 대신 재료 묶음, 조리법 version, 도구와 진행 상태까지 같은 영수증에 묶어 다시 만들 수 있게 하는 것이다.",
         workedExample:
-          "run-104가 git commit a1b2, data snapshot d7, split s3, resolved config c9, CUDA/PyTorch fingerprint, checkpoint digest와 evaluation report를 모두 가리킵니다.",
+          "run-104가 git commit a1b2, data snapshot d7, split s3, resolved config c9, CUDA/PyTorch fingerprint, checkpoint digest와 evaluation report를 모두 가리킨다.",
         boundary:
-          "같은 seed만 적는 것으로 충분하지 않으며 release·hardware·비결정적 kernel이 달라지면 bitwise identity를 보장할 수 없습니다.",
+          "같은 seed를 적는 것만으로는 충분하지 않으며, release·hardware·비결정적 kernel이 달라지면 bitwise identity를 보장할 수 없다.",
       },
       {
         id: "dataset-sampler-collate-contract",
         sectionId: "dataset",
         intuition:
-          "Dataset은 한 장의 문제를 만들고 sampler는 문제를 나눠 주는 순서를 정하며 collate는 여러 장을 한 묶음으로 포장합니다.",
+          "Dataset은 한 장의 문제를 만들고, sampler는 문제를 나눠 주는 순서를 정하며, collate는 여러 장을 한 묶음으로 포장한다.",
         workedExample:
-          "Sampler가 IDs 17·8·31을 고르면 Dataset이 세 x,y pairs를 만들고 collate_fn이 길이를 pad해 B×T×D tensor와 B×T mask를 반환합니다.",
+          "Sampler가 IDs 17·8·31을 고르면 Dataset이 x,y pair 세 개를 만들고 collate_fn이 길이를 pad해 B×T×D tensor와 B×T mask를 반환한다.",
         boundary:
-          "Split 전체 statistic을 Dataset 안에서 fit하면 누출이 생기며 distributed·iterable data에서는 worker와 rank별 중복·누락을 따로 검사해야 합니다.",
+          "Split 전체의 statistic을 Dataset 안에서 fit하면 누출이 생기고, distributed·iterable data에서는 worker와 rank별 중복·누락을 따로 검사해야 한다.",
       },
       {
         id: "input-pipeline-wait-fraction",
         sectionId: "dataset",
         intuition:
-          "공장이 재료를 기다리느라 멈춘 시간과 실제 가공한 시간을 나눠 보면 기계를 키울지 배송 경로를 고칠지 판단할 수 있습니다.",
+          "공장이 재료를 기다리느라 멈춘 시간과 실제 가공한 시간을 나눠 보면 기계를 키울지 배송 경로를 고칠지 판단할 수 있다.",
         workedExample:
-          "한 step 120ms 중 batch 대기가 30ms면 r_wait=.25이고 100 steps에 6,400 samples를 처리했다면 Q≈533 samples/s입니다.",
+          "한 step 120ms 중 batch 대기가 30ms면 r_wait=.25이고, 100 steps에 6,400 samples를 처리했다면 Q≈533 samples/s다.",
         boundary:
-          "CUDA 연산은 비동기이므로 단순 Python timestamp는 compute 경계를 잘못 잴 수 있으며 worker를 늘린 뒤 host RAM·storage contention도 함께 봐야 합니다.",
+          "CUDA 연산은 비동기라서 단순 Python timestamp로는 compute 경계를 잘못 잴 수 있고, worker를 늘린 뒤에는 host RAM·storage contention도 함께 봐야 한다.",
       },
       {
         id: "training-phase-state-contract",
         sectionId: "loop",
         intuition:
-          "연습 시간에는 답안을 고치지만 시험 채점 시간에는 같은 답안을 읽기만 하도록 허용된 행동을 나눈 규칙입니다.",
+          "연습 시간에는 답안을 고치지만 시험 채점 시간에는 같은 답안을 읽기만 하도록, 허용된 행동을 나눈 규칙이다.",
         workedExample:
-          "Train은 model.train과 backward·optimizer.step을 사용하고 validation은 model.eval과 inference_mode 아래 global metric statistics만 만듭니다.",
+          "Train은 model.train과 backward·optimizer.step을 쓰고, validation은 model.eval과 inference_mode 아래에서 global metric statistics만 만든다.",
         boundary:
-          "eval은 Dropout·BatchNorm behavior를 바꾸지만 autograd를 끄지 않고, no_grad는 gradient 기록을 끄지만 module을 eval behavior로 바꾸지 않습니다.",
+          "eval은 Dropout·BatchNorm의 behavior를 바꾸지만 autograd를 끄지 않고, no_grad는 gradient 기록을 끄지만 module을 eval behavior로 바꾸지 않는다.",
       },
       {
         id: "effective-batch-update-clock",
         sectionId: "loop",
         intuition:
-          "작은 상자 여러 개를 모아 한 번 배송할 때 상자 횟수와 배송 출발 횟수를 같은 step으로 세지 않는 규칙입니다.",
+          "작은 상자 여러 개를 모아 한 번 배송할 때, 상자 횟수와 배송 출발 횟수를 같은 step으로 세지 않는 규칙이다.",
         workedExample:
-          "Per-rank micro-batch 16, accumulation 4, world size 8이면 update당 effective batch는 512이며 scheduler를 update 기준으로 썼다면 네 micro-batch 뒤 한 번 움직입니다.",
+          "Per-rank micro-batch 16, accumulation 4, world size 8이면 update당 effective batch는 512이고, scheduler를 update 기준으로 썼다면 micro-batch 네 개 뒤에 한 번 움직인다.",
         boundary:
-          "마지막 accumulation의 sample 수가 작거나 sequence별 valid token 수가 다르면 단순 A로 loss를 나누는 평균이 원하는 objective와 달라질 수 있습니다.",
+          "마지막 accumulation의 sample 수가 작거나 sequence별 valid token 수가 다르면, 단순히 A로 loss를 나누는 평균이 원하는 objective와 달라질 수 있다.",
       },
       {
         id: "automatic-mixed-precision-contract",
         sectionId: "loop",
         intuition:
-          "빠른 작은 숫자 눈금을 쓸 수 있는 계산은 맡기되 범위를 벗어나기 쉬운 계산은 넓은 눈금으로 하고, 작은 gradient는 임시로 키워 보존합니다.",
+          "빠른 작은 눈금으로 할 수 있는 계산은 맡기되, 범위를 벗어나기 쉬운 계산은 넓은 눈금으로 하고 작은 gradient는 잠시 키워서 보존한다.",
         workedExample:
-          "Loss scale s=1024로 backward한 gradient가 2.048이면 unscale 뒤 실제 gradient는 .002이며 그 뒤 norm을 재고 clip·optimizer update를 수행합니다.",
+          "Loss scale s=1024로 backward한 gradient가 2.048이면 unscale 뒤의 실제 gradient는 .002이고, 그다음에 norm을 재서 clip·optimizer update를 수행한다.",
         boundary:
-          "Autocast는 model 전체를 half로 고정하지 않으며 FP16과 호환되지 않는 model에서는 overflow가 생길 수 있고 GradScaler scale이 항상 1 이상이라는 보장도 없습니다.",
+          "Autocast는 model 전체를 half로 고정하지 않고, FP16과 호환되지 않는 model에서는 overflow가 생길 수 있으며 GradScaler scale이 항상 1 이상이라는 보장도 없다.",
       },
       {
         id: "resume-state-closure",
         sectionId: "checkpoint",
         intuition:
-          "책갈피에 페이지 번호만 적지 않고 다음 계산에 필요한 메모와 섞어 둔 카드 순서까지 보존해야 같은 지점에서 이어갈 수 있습니다.",
+          "책갈피에 페이지 번호만 적지 않고, 다음 계산에 필요한 메모와 섞어 둔 카드 순서까지 보존해야 같은 지점에서 이어 갈 수 있다.",
         workedExample:
-          "Adam run은 model weight 외에 moment buffers, scheduler step, AMP scale, global update, sampler cursor와 Python·NumPy·PyTorch RNG state를 last checkpoint에 저장합니다.",
+          "Adam run은 model weight 말고도 moment buffers, scheduler step, AMP scale, global update, sampler cursor, Python·NumPy·PyTorch RNG state를 last checkpoint에 저장한다.",
         boundary:
-          "Inference artifact와 resume checkpoint는 목적이 다르며 stream cursor나 distributed sampler state는 epoch 번호만으로 복원되지 않을 수 있습니다.",
+          "Inference artifact와 resume checkpoint는 목적이 다르고, stream cursor나 distributed sampler state는 epoch 번호만으로 복원되지 않을 수 있다.",
       },
       {
         id: "resume-equivalence-test",
         sectionId: "checkpoint",
         intuition:
-          "중간에 저장하지 않은 길과 저장 후 새 process로 다시 출발한 길이 같은 표지판과 최종 위치에 닿는지 나란히 걷는 시험입니다.",
+          "중간에 저장하지 않은 길과 저장한 뒤 새 process로 다시 출발한 길이 같은 표지판과 최종 위치에 닿는지 나란히 걸어 보는 시험이다.",
         workedExample:
-          "연속 20 updates 결과와 12 updates 저장 뒤 새 process에서 8 updates한 결과의 sample IDs·LR·loss·final parameter norm 차이를 비교합니다.",
+          "연속 20 updates의 결과와, 12 updates에서 저장한 뒤 새 process에서 8 updates한 결과의 sample IDs·LR·loss·final parameter norm 차이를 비교한다.",
         boundary:
-          "다른 PyTorch release·hardware에서는 floating-point reduction order 때문에 bitwise equality가 보장되지 않으므로 허용 오차와 환경 범위를 사전에 정해야 합니다.",
+          "다른 PyTorch release·hardware에서는 floating-point reduction order 때문에 bitwise equality가 보장되지 않으므로, 허용 오차와 환경 범위를 미리 정해야 한다.",
       },
       {
         id: "global-metric-sufficient-statistics",
         sectionId: "logging",
         intuition:
-          "반마다 정답률을 똑같이 평균내지 않고 각 반의 맞힌 학생 수와 전체 학생 수를 합쳐 학교 전체 정답률을 구합니다.",
+          "반마다 정답률을 똑같이 평균내는 대신, 각 반의 맞힌 학생 수와 전체 학생 수를 합쳐 학교 전체의 정답률을 구한다.",
         workedExample:
-          "64명 batch에서 32명, 5명 batch에서 5명이 맞으면 단순 batch 평균 .75가 아니라 전체 accuracy 37/69≈.536입니다.",
+          "64명 batch에서 32명, 5명 batch에서 5명이 맞으면 전체 accuracy는 단순 batch 평균 .75가 아니라 37/69≈.536이다.",
         boundary:
-          "AUROC처럼 전체 score ordering이 필요한 metric은 numerator·denominator 두 수만으로 충분하지 않으며 prediction 또는 적절한 통계량을 모아야 합니다.",
+          "AUROC처럼 전체 score의 순서가 필요한 metric은 numerator·denominator 두 수로는 모자라므로 prediction이나 적절한 통계량을 모아야 한다.",
       },
       {
         id: "run-artifact-provenance",
         sectionId: "logging",
         intuition:
-          "최종 보고서의 한 점수에서 그 점수를 만든 weight, 설정, data와 code까지 역방향으로 찾아갈 수 있는 계보입니다.",
+          "최종 보고서의 점수 하나에서 그 점수를 만든 weight, 설정, data와 code까지 거꾸로 찾아갈 수 있는 계보다.",
         workedExample:
-          "best checkpoint digest에서 run ID로, run ID에서 resolved config·split manifest·environment로 이동하고 evaluation report가 사용한 exact digest를 다시 확인합니다.",
+          "best checkpoint digest에서 run ID로, run ID에서 resolved config·split manifest·environment로 옮겨 가고, evaluation report가 쓴 exact digest를 다시 확인한다.",
         boundary:
-          "파일명에 hyperparameter를 나열하는 방식은 충돌과 누락이 생기므로 immutable ID·content digest·manifest 연결을 대신할 수 없습니다.",
+          "파일명에 hyperparameter를 늘어놓는 방식은 충돌과 누락이 생기므로 immutable ID·content digest·manifest 연결을 대신하지 못한다.",
       },
     ],
     conceptStages: [
@@ -18091,7 +18091,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 실험의 run ID가 가리켜야 하는 data·code·config·environment·state·report 항목을 분류해 manifest를 작성하라.",
+          "한 실험의 run ID가 가리켜야 하는 data·code·config·environment·state·report 항목을 어떻게 분류해 manifest로 작성할까?",
         answerChecklist: [
           "data snapshot/split",
           "code revision",
@@ -18109,7 +18109,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "길이가 3·5인 두 sequence sample을 distributed rank에 배분해 collate할 때 Dataset·sampler·collate가 각각 반환할 내용을 적어라.",
+          "길이 3과 5인 sequence sample 두 개를 distributed rank에 나눠 collate할 때 Dataset·sampler·collate는 각각 무엇을 반환할까?",
         answerChecklist: [
           "sample IDs",
           "input/target metadata",
@@ -18124,7 +18124,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Step 120ms 중 data wait 30ms이고 100 steps에서 6,400 samples를 처리했을 때 wait fraction과 throughput을 계산하고 loader tuning 실험을 설계하라.",
+          "Step 120ms 중 data wait가 30ms이고 100 steps에서 6,400 samples를 처리했다면 wait fraction과 throughput은 얼마이며, loader tuning 실험은 어떻게 설계할까?",
         answerChecklist: [
           ".25 wait fraction",
           "≈533 samples/s",
@@ -18139,7 +18139,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Per-rank micro-batch 16·accumulation 4·world size 8일 때 effective batch와 optimizer·scheduler 호출 횟수를 설명하라.",
+          "Per-rank micro-batch 16·accumulation 4·world size 8일 때 effective batch는 얼마이고 optimizer·scheduler는 몇 번 호출될까?",
         answerChecklist: [
           "512 samples",
           "four backward",
@@ -18153,7 +18153,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Training과 validation phase에서 model mode·autograd·backward·optimizer update를 표로 나누고 eval()과 inference_mode()가 서로 대체할 수 없는 이유를 쓰라.",
+          "Training과 validation phase의 model mode·autograd·backward·optimizer update를 표로 나누면 어떻게 되고, eval()과 inference_mode()가 서로를 대신할 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "model.train for training",
           "backward and optimizer update only in training",
@@ -18168,7 +18168,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Loss scale 1,024로 얻은 scaled gradient 2.048의 실제 gradient를 계산하고 gradient clipping 시점과 autocast가 하지 않는 일을 설명하라.",
+          "Loss scale 1,024로 얻은 scaled gradient 2.048의 실제 gradient는 얼마이고, gradient clipping은 언제 해야 하며 autocast가 하지 않는 일은 무엇일까?",
         answerChecklist: [
           "2.048/1024=.002",
           "unscale before norm",
@@ -18182,7 +18182,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "FP16 autocast와 GradScaler에서 forward부터 unscale·gradient clipping·optimizer update까지의 순서를 쓰고 잘못 clip한 반례를 설명하라.",
+          "FP16 autocast와 GradScaler에서 forward부터 unscale·gradient clipping·optimizer update까지의 순서는 무엇이고, clip 순서를 잘못 잡으면 어떤 반례가 생길까?",
         answerChecklist: [
           "autocast forward/loss",
           "scaled backward",
@@ -18200,7 +18200,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Adam·scheduler·AMP·distributed sampler를 쓰는 run의 last checkpoint schema와 12+8 resume equivalence smoke test를 설계하라.",
+          "Adam·scheduler·AMP·distributed sampler를 쓰는 run의 last checkpoint schema와 12+8 resume equivalence smoke test는 어떻게 설계할까?",
         answerChecklist: [
           "model/optimizer/scheduler",
           "scaler",
@@ -18220,7 +18220,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "64개 중 32개, 마지막 5개 중 5개를 맞힌 두 batch의 단순 평균과 올바른 global accuracy를 계산하고 distributed reduce 순서를 쓰라.",
+          "64개 중 32개, 마지막 5개 중 5개를 맞힌 두 batch의 단순 평균과 올바른 global accuracy는 얼마이고, distributed reduce는 어떤 순서일까?",
         answerChecklist: [
           "batch mean .75",
           "numerator 37",
@@ -18234,7 +18234,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "best 파일 alias가 다른 weight를 가리키도록 바뀐 뒤에도 과거 evaluation report에서 exact checkpoint·data·code·config·environment를 복원하는 provenance test를 설계하라.",
+          "best 파일 alias가 다른 weight를 가리키게 바뀐 뒤에도 과거 evaluation report에서 exact checkpoint·data·code·config·environment를 되찾는 provenance test는 어떻게 설계할까?",
         answerChecklist: [
           "immutable checkpoint digest",
           "report stores exact digest",
@@ -18316,81 +18316,81 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/transfer-learning-practice": {
     coreIdea:
-      "Transfer learning은 source objective가 만든 backbone parameter와 preprocessing contract를 target task의 시작점으로 넘긴 뒤, parameter update·module buffer·layer별 update 크기를 분리해 fixed·partial·full scope를 공정하게 비교하고, 어떤 distribution relation이 변했는지에 따라 continued pretraining이나 alignment의 필요와 negative transfer를 판단하는 과정입니다.",
+      "Transfer learning은 source objective가 만든 backbone parameter와 preprocessing contract를 target task의 시작점으로 넘긴 다음, parameter update·module buffer·layer별 update 크기를 분리해 fixed·partial·full scope를 공정하게 비교하고, 어떤 distribution relation이 변했는지에 따라 continued pretraining이나 alignment가 필요한지와 negative transfer를 판단하는 과정이다.",
     assumedKnowledge: [
       {
         id: "representation-learning",
-        role: "Source objective가 reusable intermediate feature를 parameter에 담는다는 뜻을 읽습니다.",
+        role: "Source objective가 reusable intermediate feature를 parameter에 담는다는 뜻을 읽는다.",
       },
       {
         id: "parameterized-model",
-        role: "Backbone θ와 task head φ를 서로 다른 parameter function으로 구분합니다.",
+        role: "Backbone θ와 task head φ를 서로 다른 parameter function으로 구분한다.",
       },
       {
         id: "empirical-risk",
-        role: "Target training examples의 평균 loss로 trainable scope를 조정합니다.",
+        role: "Target training example의 평균 loss로 trainable scope를 조정한다.",
       },
       {
         id: "learning-rate",
-        role: "Layer param group별 update 크기와 warmup·decay를 읽습니다.",
+        role: "Layer param group별 update 크기와 warmup·decay를 읽는다.",
       },
       {
         id: "training-phase-state-contract",
-        role: "Train/eval mode와 optimizer state change의 실행 경계를 재사용합니다.",
+        role: "Train/eval mode와 optimizer state 변화의 실행 경계를 재사용한다.",
       },
       {
         id: "train-validation-test",
-        role: "Adaptation 선택과 target test 보고를 분리합니다.",
+        role: "Adaptation 선택과 target test 보고를 분리한다.",
       },
       {
         id: "variance",
-        role: "Seed별 paired gain과 standard error를 해석합니다.",
+        role: "Seed별 paired gain과 standard error를 해석한다.",
       },
       {
         id: "conditional-probability",
-        role: "P(x)·P(y)·P(y|x)의 서로 다른 distribution relation을 읽습니다.",
+        role: "P(x)·P(y)·P(y|x)라는 서로 다른 distribution relation을 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "pretrained-handoff-contract",
-        role: "Source backbone state와 architecture·preprocessing을 target 초기 조건으로 넘깁니다.",
+        role: "Source backbone state와 architecture·preprocessing을 target의 초기 조건으로 넘긴다.",
       },
       {
         id: "vision-checkpoint-parity-test",
-        role: "같은 input을 reference·target 구현에 넣어 class별 logit이 허용 오차 안에서 일치하는지 확인합니다.",
+        role: "같은 input을 reference·target 구현에 넣어 class별 logit이 허용 오차 안에서 일치하는지 확인한다.",
       },
       {
         id: "trainable-scope-mask",
-        role: "Layer별 parameter update 허용 범위로 fixed·partial·full을 정의합니다.",
+        role: "Layer별 parameter update 허용 범위로 fixed·partial·full을 정의한다.",
       },
       {
         id: "frozen-module-buffer-state",
-        role: "BatchNorm처럼 gradient 밖에서 바뀌는 frozen backbone state를 분리합니다.",
+        role: "BatchNorm처럼 gradient 바깥에서 바뀌는 frozen backbone의 state를 분리한다.",
       },
       {
         id: "layerwise-relative-update-ratio",
-        role: "Parameter norm 대비 실제 optimizer displacement로 layer별 update 충격을 비교합니다.",
+        role: "Parameter norm에 견준 실제 optimizer displacement로 layer별 update 충격을 비교한다.",
       },
       {
         id: "adaptation-scope-comparison",
-        role: "세 trainable scope의 paired gain·불확실성·system cost를 동일 조건에서 비교합니다.",
+        role: "세 trainable scope의 paired gain·불확실성·system cost를 같은 조건에서 비교한다.",
       },
       {
         id: "covariate-label-concept-shift",
-        role: "Source와 target 사이에서 달라진 확률 관계를 분류합니다.",
+        role: "Source와 target 사이에서 달라진 확률 관계를 분류한다.",
       },
       {
         id: "continued-domain-task-pretraining",
-        role: "Unlabeled target domain/task data로 self-supervised adaptation을 이어갑니다.",
+        role: "Unlabeled target domain/task data로 self-supervised adaptation을 이어 간다.",
       },
       {
         id: "domain-adversarial-alignment",
-        role: "Source label signal을 유지하며 domain identity를 지우는 representation을 학습합니다.",
+        role: "Source label signal은 유지하면서 domain identity를 지우는 representation을 학습한다.",
       },
       {
         id: "negative-transfer-diagnostic",
-        role: "복잡한 adaptation이 단순 baseline보다 target·source capability를 해치는지 검사합니다.",
+        role: "복잡한 adaptation이 단순 baseline보다 target·source capability를 해치는지 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -18398,101 +18398,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pretrained-handoff-contract",
         sectionId: "overview",
         intuition:
-          "새 문제를 백지에서 푸는 대신 이전 문제에서 만든 풀이 틀과 도구 사용법을 함께 넘겨받는 시작 계약입니다.",
+          "새 문제를 백지에서 푸는 대신 이전 문제에서 만든 풀이 틀과 도구 사용법까지 넘겨받는 시작 계약이다.",
         workedExample:
-          "ImageNet ResNet weight와 224 crop·channel normalization을 가져오고 새 두-class head를 초기화해 ant/bee target split에서 학습합니다.",
+          "ImageNet ResNet weight와 224 crop·channel normalization을 가져오고, 새 두-class head를 초기화해 ant/bee target split에서 학습한다.",
         boundary:
-          "Weight만 load하고 tokenizer·normalization·input resolution·architecture revision을 바꾸면 source representation을 의도와 다른 좌표에서 사용할 수 있습니다.",
+          "Weight만 load하고 tokenizer·normalization·input resolution·architecture revision을 바꾸면 source representation을 의도와 다른 좌표에서 쓰게 될 수 있다.",
       },
       {
         id: "vision-checkpoint-parity-test",
         sectionId: "checkpoint-parity",
         intuition:
-          "같은 사진을 원본 계산기와 옮긴 계산기에 넣어 정답 하나뿐 아니라 모든 class score가 얼마나 다른지 확인합니다.",
+          "같은 사진을 원본 계산기와 옮긴 계산기에 넣고, 정답 하나만 보지 말고 모든 class score가 얼마나 다른지 확인한다.",
         workedExample:
-          "같은 preprocessed tensor를 eval mode의 reference와 target 구현에 넣고 B×K shape·class order를 확인한 뒤 max absolute logit error가 미리 정한 ε 이하인지 검사합니다.",
+          "같은 preprocessed tensor를 eval mode의 reference와 target 구현에 넣고 B×K shape·class order를 확인한 뒤, max absolute logit error가 미리 정한 ε 이하인지 검사한다.",
         boundary:
-          "Logit parity는 checkpoint와 실행 경로의 수치적 호환성을 보는 smoke test이며 dataset accuracy·calibration·latency 검증을 대신하지 않습니다.",
+          "Logit parity는 checkpoint와 실행 경로의 수치적 호환성을 보는 smoke test이고, dataset accuracy·calibration·latency 검증을 대신하지 않는다.",
       },
       {
         id: "trainable-scope-mask",
         sectionId: "freezing",
         intuition:
-          "건물 층마다 공사를 허용할지 잠글지 표시해 새 head만, 위층 일부, 전 층을 고치는 세 선택을 만듭니다.",
+          "건물 층마다 공사를 허용할지 잠글지 표시해, 새 head만·위층 일부·전 층을 고치는 세 가지 선택을 만든다.",
         workedExample:
-          "Lower backbone m=0, upper block m=1, head m=1이면 partial fine-tuning이며 optimizer param groups에도 m=1 parameter만 들어갑니다.",
+          "Lower backbone m=0, upper block m=1, head m=1이면 partial fine-tuning이고, optimizer param groups에도 m=1인 parameter만 들어간다.",
         boundary:
-          "Requires-grad만 바꾸고 optimizer membership·weight decay·optimizer state를 확인하지 않으면 선언한 scope와 실제 update가 달라질 수 있습니다.",
+          "Requires-grad만 바꾸고 optimizer membership·weight decay·optimizer state를 확인하지 않으면, 선언한 scope와 실제 update가 달라질 수 있다.",
       },
       {
         id: "frozen-module-buffer-state",
         sectionId: "freezing",
         intuition:
-          "가구는 못 움직이게 잠가도 실내 온도 기록계는 계속 갱신될 수 있듯 parameter와 module buffer는 다른 state입니다.",
+          "가구를 못 움직이게 잠가도 실내 온도 기록계는 계속 갱신될 수 있듯, parameter와 module buffer는 서로 다른 state다.",
         workedExample:
-          "Frozen BatchNorm의 γ·β gradient를 꺼도 train mode이면 μrun←(1−α)μrun+αμbatch로 running mean이 바뀝니다.",
+          "Frozen BatchNorm의 γ·β gradient를 꺼도 train mode이면 μrun←(1−α)μrun+αμbatch로 running mean이 바뀐다.",
         boundary:
-          "LayerNorm처럼 running statistic이 없는 module과 BatchNorm을 같은 방식으로 취급하면 안 되며 micro-batch가 작으면 updated statistic noise가 커질 수 있습니다.",
+          "LayerNorm처럼 running statistic이 없는 module을 BatchNorm과 같이 취급하면 안 되고, micro-batch가 작으면 갱신된 statistic의 noise가 커질 수 있다.",
       },
       {
         id: "layerwise-relative-update-ratio",
         sectionId: "lr-strategy",
         intuition:
-          "1cm 이동도 작은 물체와 큰 물체에 미치는 비율이 다르므로 update 길이를 현재 parameter 크기로 나눠 비교합니다.",
+          "같은 1cm 이동도 작은 물체와 큰 물체에 미치는 비율이 다르므로, update 길이를 현재 parameter 크기로 나눠 비교한다.",
         workedExample:
-          "Lower layer norm 100, actual update norm .01이면 ρ=10⁻⁴이고 head norm 2, update .02이면 ρ=.01로 head의 상대 이동이 100배 큽니다.",
+          "Lower layer norm 100, actual update norm .01이면 ρ=10⁻⁴이고 head norm 2, update .02이면 ρ=.01이어서 head의 상대 이동이 100배 크다.",
         boundary:
-          "Gradient norm만 쓰면 Adam scaling·momentum·weight decay를 놓칠 수 있어 실제 update 전후 parameter displacement를 측정하는 편이 정확합니다.",
+          "Gradient norm만 보면 Adam scaling·momentum·weight decay를 놓칠 수 있으므로, update 전후의 실제 parameter displacement를 재는 편이 정확하다.",
       },
       {
         id: "adaptation-scope-comparison",
         sectionId: "feature-vs-finetune",
         intuition:
-          "공사 범위가 다른 세 안을 같은 시험장과 예산에 놓고 점수의 반복 변동과 비용까지 함께 비교합니다.",
+          "공사 범위가 다른 세 안을 같은 시험장과 예산에 놓고 점수의 반복 변동과 비용까지 함께 비교한다.",
         workedExample:
-          "같은 다섯 seeds에서 partial−fixed validation gains를 계산해 mean .8 point, SE .3 point와 peak memory·wall time을 나란히 기록합니다.",
+          "같은 다섯 seeds에서 partial−fixed validation gain을 계산해 mean .8 point, SE .3 point를 peak memory·wall time과 나란히 기록한다.",
         boundary:
-          "각 scope의 tuning trial이나 augmentation·preprocessing이 다르면 architecture effect와 search budget이 섞이며 최종 test를 scope 선택에 사용하면 안 됩니다.",
+          "Scope마다 tuning trial이나 augmentation·preprocessing이 다르면 architecture effect와 search budget이 섞이며, 최종 test를 scope 선택에 써서는 안 된다.",
       },
       {
         id: "covariate-label-concept-shift",
         sectionId: "domain-shift",
         intuition:
-          "오는 문제의 생김새가 달라졌는지, 정답 비율이 달라졌는지, 같은 문제의 정답 규칙이 바뀌었는지를 구분합니다.",
+          "들어오는 문제의 생김새가 달라졌는지, 정답 비율이 달라졌는지, 같은 문제의 정답 규칙이 바뀌었는지를 구분한다.",
         workedExample:
-          "새 camera는 P(x) 변화, disease prevalence 변화는 P(y), 진단 기준 개정으로 같은 검사값의 label이 달라지면 P(y|x) 변화 후보입니다.",
+          "새 camera는 P(x) 변화, disease prevalence 변화는 P(y), 진단 기준이 개정돼 같은 검사값의 label이 달라지면 P(y|x) 변화 후보다.",
         boundary:
-          "현실에서는 세 변화가 동시에 일어나며 unlabeled target input만으로 concept shift를 직접 확인할 수 없고 label-shift 보정도 P(x|y) 안정 가정이 필요합니다.",
+          "현실에서는 세 변화가 한꺼번에 일어나며, unlabeled target input만으로는 concept shift를 직접 확인할 수 없고 label-shift 보정에도 P(x|y)가 안정적이라는 가정이 필요하다.",
       },
       {
         id: "continued-domain-task-pretraining",
         sectionId: "domain-shift",
         intuition:
-          "정답 문제를 풀기 전에 새 분야의 글이나 영상 문법에 self-supervised objective로 먼저 익숙해지는 추가 연습입니다.",
+          "정답 문제를 풀기 전에 새 분야의 글이나 영상 문법에 self-supervised objective로 먼저 익숙해지는 추가 연습이다.",
         workedExample:
-          "General RoBERTa를 biomedical unlabeled corpus에서 MLM으로 DAPT한 뒤 relation classification labeled target에서 fine-tuning합니다.",
+          "General RoBERTa를 biomedical unlabeled corpus에서 MLM으로 DAPT한 뒤, relation classification의 labeled target에서 fine-tuning한다.",
         boundary:
-          "Target corpus의 품질·중복·license와 catastrophic forgetting을 점검해야 하며 DAPT/TAPT gain은 modality와 task마다 별도 validation이 필요합니다.",
+          "Target corpus의 품질·중복·license와 catastrophic forgetting을 점검해야 하고, DAPT/TAPT의 gain은 modality와 task마다 따로 validation해야 한다.",
       },
       {
         id: "domain-adversarial-alignment",
         sectionId: "domain-shift",
         intuition:
-          "표현만 보고 source인지 target인지 맞히기 어렵게 하면서 source task 정답은 계속 맞히도록 두 목적을 반대 방향으로 학습합니다.",
+          "표현만 보고는 source인지 target인지 맞히기 어렵게 하면서 source task 정답은 계속 맞히도록, 두 목적을 반대 방향으로 학습한다.",
         workedExample:
-          "Encoder는 source label loss를 낮추고 gradient reversal을 통해 domain classifier loss를 높이는 방향으로 update되어 domain-indistinguishable feature를 만듭니다.",
+          "Encoder는 source label loss는 낮추고 gradient reversal을 거쳐 domain classifier loss는 높이는 방향으로 update되어, domain을 구분하기 어려운 feature를 만든다.",
         boundary:
-          "Domain을 구분하는 신호가 target class에도 필요하면 alignment가 label information을 지워 negative transfer를 만들 수 있습니다.",
+          "Domain을 구분하는 신호가 target class에도 필요하다면, alignment가 label information을 지워 negative transfer를 만들 수 있다.",
       },
       {
         id: "negative-transfer-diagnostic",
         sectionId: "domain-shift",
         intuition:
-          "도움을 받으려고 가져온 지식 때문에 오히려 단순 출발점보다 틀리는 영역이 늘었는지 확인하는 비교입니다.",
+          "도움을 받으려고 가져온 지식 때문에 오히려 단순한 출발점보다 틀리는 영역이 늘었는지 확인하는 비교다.",
         workedExample:
-          "DANN이 target 평균은 +.3이지만 rare class는 −4 points이고 source regression accuracy도 −6이면 rollout 전에 slice·rollback 기준을 검토합니다.",
+          "DANN에서 target 평균은 +.3이지만 rare class가 −4 points이고 source regression accuracy도 −6이면, rollout 전에 slice·rollback 기준을 검토한다.",
         boundary:
-          "Embedding distance 감소나 domain classifier accuracy .5만으로 target task 성공을 선언할 수 없으며 labeled target holdout이 없다면 claim 범위를 제한해야 합니다.",
+          "Embedding distance가 줄거나 domain classifier accuracy가 .5라는 것만으로 target task 성공을 선언할 수 없고, labeled target holdout이 없다면 claim 범위를 제한해야 한다.",
       },
     ],
     conceptStages: [
@@ -18519,7 +18519,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "Update scale",
-        relation: "Layer group별 LR를 실제 parameter 대비 displacement로 진단",
+        relation: "Layer group별 LR를 parameter 대비 실제 displacement로 진단",
         concepts: [
           "learning-rate",
           "trainable-scope-mask",
@@ -18555,7 +18555,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ImageNet pretrained model을 두-class target에 넘길 때 weight 외에 확인할 architecture·preprocessing·head·split 계약을 작성하라.",
+          "ImageNet pretrained model을 두-class target에 넘길 때, weight 말고도 확인해야 할 architecture·preprocessing·head·split 계약은 무엇일까?",
         answerChecklist: [
           "checkpoint revision",
           "input resolution/normalization",
@@ -18577,7 +18577,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lower backbone·upper block·new head의 requires_grad·optimizer membership·module mode를 partial fine-tuning 표로 작성하라.",
+          "Partial fine-tuning에서 lower backbone·upper block·new head의 requires_grad·optimizer membership·module mode를 표로 적으면 어떻게 될까?",
         answerChecklist: [
           "layer mask",
           "param groups",
@@ -18596,7 +18596,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Frozen BatchNorm running mean이 두 batches 뒤 어떻게 바뀌는지 α=.1과 batch means 10·20으로 계산하고 완전 고정 test를 설계하라.",
+          "α=.1이고 batch mean이 10, 20일 때 frozen BatchNorm의 running mean은 두 batch 뒤 어떻게 바뀌며, 완전 고정 test는 어떻게 설계할까?",
         answerChecklist: [
           "recursive update",
           "initial mean stated",
@@ -18611,7 +18611,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lower norm 100/update .01과 head norm 2/update .02의 relative update ratio를 계산하고 discriminative LR 조정 근거를 설명하라.",
+          "Lower norm 100/update .01과 head norm 2/update .02의 relative update ratio는 얼마이고, discriminative LR을 조정할 근거는 무엇일까?",
         answerChecklist: [
           "lower 1e-4",
           "head .01",
@@ -18625,7 +18625,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Head-only→upper block→full model의 gradual-unfreezing stage를 설계하고 각 경계에서 optimizer·scheduler·buffer·checkpoint를 재현하는 test를 작성하라.",
+          "Head-only→upper block→full model의 gradual-unfreezing stage는 어떻게 설계하며, 각 경계에서 optimizer·scheduler·buffer·checkpoint를 재현하는 test는 어떻게 만들까?",
         answerChecklist: [
           "stage별 trainable mask",
           "optimizer membership",
@@ -18645,7 +18645,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fixed·partial·full을 다섯 seeds로 비교하는 실험표와 paired gain·SE·memory·wall-time 기반 선택 규칙을 설계하라.",
+          "Fixed·partial·full을 다섯 seeds로 비교하는 실험표와, paired gain·SE·memory·wall-time에 근거한 선택 규칙은 어떻게 설계할까?",
         answerChecklist: [
           "same checkpoint/split",
           "same tuning budget",
@@ -18665,7 +18665,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "새 camera·class prevalence·정책 변경 사례를 covariate·label·concept shift로 분류하고 각 분류의 안정 가정을 적어라.",
+          "새 camera, class prevalence, 정책 변경 사례는 각각 covariate·label·concept shift 가운데 어디에 속하고, 분류마다 어떤 안정 가정이 필요할까?",
         answerChecklist: [
           "P(x)",
           "P(y)",
@@ -18683,10 +18683,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fixed feature·partial·full fine-tuning을 trainable scope·memory·overfitting 위험으로 비교하고 첫 target baseline부터 확장 순서를 정하라.",
+          "Fixed feature·partial·full fine-tuning을 trainable scope·memory·overfitting 위험으로 비교하면, 첫 target baseline부터 어떤 순서로 넓혀야 할까?",
         answerChecklist: [
           "fixed는 head only",
-          "partial은 upper blocks and head",
+          "partial은 upper blocks와 head",
           "full은 all parameters",
           "trainable parameters and optimizer/activation cost",
           "fixed smoke test first",
@@ -18701,7 +18701,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Adaptation 뒤 target accuracy .82→.84, source regression .90→.75이고 source guardrail이 .88일 때 negative transfer와 배포 결정을 판정하라.",
+          "Adaptation 뒤 target accuracy가 .82→.84, source regression이 .90→.75이고 source guardrail이 .88이라면, negative transfer 여부와 배포 결정은 어떻게 될까?",
         answerChecklist: [
           "target gain .02",
           "source regression loss .15",
@@ -18718,7 +18718,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unlabeled target corpus가 있을 때 fixed/full·DAPT/TAPT·DANN을 비교하고 negative transfer와 rollback을 판정하는 protocol을 설계하라.",
+          "Unlabeled target corpus가 있을 때 fixed/full·DAPT/TAPT·DANN을 비교하고 negative transfer와 rollback을 판정하는 protocol은 어떻게 설계할까?",
         answerChecklist: [
           "deployment holdout",
           "simple baselines",
@@ -18804,14 +18804,14 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/lr-scheduling": {
     entryLevel: true,
     entryNote:
-      "Optimizer update 사건 하나에서 시작해 clock·budget·schedule state·resume을 순서대로 정의합니다.",
+      "Optimizer update 사건 하나에서 출발해 clock·budget·schedule state·resume을 차례로 정의한다.",
     coreIdea:
-      "Learning-rate schedule은 optimizer update index와 복원 가능한 state를 읽어 parameter group별 step-size scale을 반환하는 실행 계약입니다.",
+      "Learning-rate schedule은 optimizer update index와 복원할 수 있는 state를 읽어 parameter group별 step-size scale을 돌려주는 실행 계약이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "learning-rate-schedule-contract",
-        role: "Update clock·total budget·call event·state·resume을 하나의 schedule 계약으로 묶습니다.",
+        role: "Update clock·total budget·call event·state·resume을 schedule 계약 하나로 묶는다.",
       },
     ],
     conceptExplanations: [
@@ -18819,11 +18819,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "learning-rate-schedule-contract",
         sectionId: "update-clock",
         intuition:
-          "학습 달력에서 parameter가 실제로 바뀐 날만 세고 그날의 보폭을 정하는 규칙입니다.",
+          "학습 달력에서 parameter가 실제로 바뀐 날만 세고, 그날의 보폭을 정하는 규칙이다.",
         workedExample:
-          "Effective batch 512로 sample 51,200개를 10 epochs 학습하면 100 updates/epoch, T=1,000입니다.",
+          "Effective batch 512로 sample 51,200개를 10 epochs 학습하면 100 updates/epoch, T=1,000이다.",
         boundary:
-          "Micro-batch·backward·epoch와 optimizer update를 혼동하거나 scheduler call order를 빼면 같은 이름의 곡선도 다른 trajectory가 됩니다.",
+          "Micro-batch·backward·epoch를 optimizer update와 혼동하거나 scheduler call order를 빼면, 이름이 같은 곡선도 다른 trajectory가 된다.",
       },
     ],
     conceptStages: [
@@ -18854,7 +18854,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Micro-batch와 optimizer update의 차이를 설명하세요.",
+        question: "Micro-batch와 optimizer update는 어떻게 다를까?",
         answerChecklist: [
           "backward can repeat",
           "parameter changes once",
@@ -18866,7 +18866,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Bμ=16,A=4,W=8일 때 effective batch를 계산하세요.",
+        question: "Bμ=16, A=4, W=8일 때 effective batch는 얼마일까?",
         answerChecklist: [
           "16 times 4 times 8",
           "512 samples",
@@ -18878,7 +18878,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "N=51,200,B_eff=512일 때 updates/epoch를 계산하세요.",
+        question: "N=51,200, B_eff=512일 때 updates/epoch는 몇일까?",
         answerChecklist: [
           "divide dataset",
           "100 updates",
@@ -18890,7 +18890,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "10 epochs와 100 updates/epoch에서 total T를 계산하세요.",
+        question: "10 epochs와 100 updates/epoch라면 total T는 얼마일까?",
         answerChecklist: [
           "10 times 100",
           "1000 updates",
@@ -18903,7 +18903,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Schedule S(t,state,config)가 반환하는 값과 입력을 설명하세요.",
+          "Schedule S(t,state,config)는 무엇을 입력으로 받아 어떤 값을 돌려줄까?",
         answerChecklist: [
           "current learning rate",
           "update index",
@@ -18915,7 +18915,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "같은 LR라도 displacement가 달라지는 이유를 설명하세요.",
+        question: "LR가 같아도 displacement가 달라지는 이유는 무엇일까?",
         answerChecklist: [
           "optimizer direction differs",
           "LR is scale",
@@ -18928,7 +18928,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "AMP overflow로 update가 skip된 run의 scheduler clock policy를 설계하세요.",
+          "AMP overflow로 update를 건너뛴 run에서 scheduler clock policy는 어떻게 설계할까?",
         answerChecklist: [
           "detect skipped step",
           "do not silently advance or document policy",
@@ -18942,7 +18942,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Parameter group 두 개의 schedule receipt를 설계하세요.",
+        question: "Parameter group 두 개의 schedule receipt는 어떻게 설계할까?",
         answerChecklist: [
           "group identity",
           "base LR",
@@ -18957,7 +18957,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "연속 1000과 600+resume+400 trajectory parity test를 설계하세요.",
+          "연속 1000과 600+resume+400의 trajectory parity test는 어떻게 설계할까?",
         answerChecklist: [
           "same data and seed",
           "scheduler state",
@@ -18973,7 +18973,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Batch topology 변경 뒤 schedule migration과 rollback을 설계하세요.",
+          "Batch topology를 바꾼 뒤의 schedule migration과 rollback은 어떻게 설계할까?",
         answerChecklist: [
           "old effective batch",
           "new effective batch",
@@ -19007,18 +19007,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/lr-decay-policies": {
     entryLevel: true,
     entryNote:
-      "LR 감소 결과보다 clock 입력과 validation-event 입력을 먼저 나눕니다.",
+      "LR 감소는 결과보다 clock 입력과 validation-event 입력을 먼저 나눠 본다.",
     coreIdea:
-      "Open-loop decay는 미리 정한 clock만 읽고 metric-triggered decay는 validation improvement와 patience state를 읽으므로 호출·checkpoint·stopping 경계가 다릅니다.",
+      "Open-loop decay는 미리 정한 clock만 읽는 반면 metric-triggered decay는 validation improvement와 patience state를 읽으므로, 호출·checkpoint·stopping 경계가 서로 다르다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "open-loop-lr-decay",
-        role: "Step·exponential decay를 deterministic update-clock policy로 정의합니다.",
+        role: "Step·exponential decay를 deterministic update-clock policy로 정의한다.",
       },
       {
         id: "metric-triggered-lr-decay",
-        role: "Validation metric·threshold·patience·cooldown으로 decay event를 만듭니다.",
+        role: "Validation metric·threshold·patience·cooldown으로 decay event를 만든다.",
       },
     ],
     conceptExplanations: [
@@ -19026,20 +19026,20 @@ export const ARTICLE_LEARNING: Readonly<
         id: "open-loop-lr-decay",
         sectionId: "open-loop",
         intuition:
-          "달력만 보고 정해진 날 계단을 내려가거나 매일 같은 비율로 보폭을 줄입니다.",
-        workedExample: "η0=.1,γ=.5,K=100이면 t=250의 Step LR는 .025입니다.",
+          "달력만 보고 정해진 날 계단을 내려가거나 매일 같은 비율로 보폭을 줄인다.",
+        workedExample: "η0=.1,γ=.5,K=100이면 t=250의 Step LR는 .025다.",
         boundary:
-          "Epoch 호출과 update 호출은 전혀 다른 decay 속도를 만들며 validation 개선을 관찰하지 않습니다.",
+          "Epoch 호출과 update 호출은 decay 속도가 전혀 다르며, validation 개선을 관찰하지 않는다.",
       },
       {
         id: "metric-triggered-lr-decay",
         sectionId: "metric-trigger",
         intuition:
-          "모의시험 점수가 충분히 좋아지지 않은 횟수를 세어 다음 보폭을 줄입니다.",
+          "모의시험 점수가 충분히 좋아지지 않은 횟수를 세어 다음 보폭을 줄인다.",
         workedExample:
-          "Min-mode best=.50,δ=.01에서 .495는 .49보다 작지 않아 bad-count가 증가합니다.",
+          "Min-mode best=.50,δ=.01에서 .495는 .49보다 작지 않아 bad-count가 증가한다.",
         boundary:
-          "Metric noise·cadence·missing evaluation·cooldown과 early-stopping 순서를 저장해야 합니다.",
+          "Metric noise·cadence·missing evaluation·cooldown과 early-stopping 순서를 저장해야 한다.",
       },
     ],
     conceptStages: [
@@ -19067,7 +19067,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "η0=.1,γ=.5,K=100의 t=99 LR를 계산하세요.",
+        question: "η0=.1,γ=.5,K=100의 t=99 LR는 얼마인가?",
         answerChecklist: [
           "floor zero",
           ".1",
@@ -19079,21 +19079,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "같은 설정에서 t=100 LR를 계산하세요.",
+        question: "같은 설정에서 t=100 LR는 얼마인가?",
         answerChecklist: ["floor one", ".05", "factor once", "boundary"],
         requiredConcepts: ["open-loop-lr-decay"],
         sectionId: "open-loop",
       },
       {
         level: "basic",
-        question: "같은 설정에서 t=250 LR를 계산하세요.",
+        question: "같은 설정에서 t=250 LR는 얼마인가?",
         answerChecklist: ["floor two", ".025", "factor twice", "not .0125"],
         requiredConcepts: ["open-loop-lr-decay"],
         sectionId: "open-loop",
       },
       {
         level: "basic",
-        question: "Step과 exponential decay의 factor 적용 차이를 설명하세요.",
+        question: "Step과 exponential decay는 factor를 적용하는 방식이 어떻게 다른가?",
         answerChecklist: [
           "milestone count",
           "every call",
@@ -19106,7 +19106,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Min-mode best=.50,δ=.01,current=.48의 improvement를 판정하세요.",
+          "Min-mode best=.50,δ=.01,current=.48은 improvement인가?",
         answerChecklist: [
           "threshold boundary .49",
           ".48 smaller",
@@ -19118,7 +19118,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Patience와 cooldown의 역할을 구분하세요.",
+        question: "Patience와 cooldown의 역할은 어떻게 다른가?",
         answerChecklist: [
           "bad-event allowance",
           "post-decay hold",
@@ -19131,7 +19131,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Epoch 호출과 update 호출의 final LR 차이를 재현하는 test를 설계하세요.",
+          "Epoch 호출과 update 호출의 final LR 차이를 재현하는 test는 어떻게 설계할까?",
         answerChecklist: [
           "same gamma",
           "call counts",
@@ -19145,7 +19145,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Noisy metric의 threshold·patience policy를 설계하세요.",
+        question: "Noisy metric의 threshold·patience policy는 어떻게 설계할까?",
         answerChecklist: [
           "metric direction",
           "absolute or relative threshold",
@@ -19160,7 +19160,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Plateau decay와 early stopping이 충돌하지 않게 순서를 설계하세요.",
+          "Plateau decay와 early stopping이 충돌하지 않게 하려면 순서를 어떻게 정할까?",
         answerChecklist: [
           "shared metric",
           "separate state",
@@ -19175,7 +19175,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Open-loop와 metric-triggered checkpoint·rollback을 비교하세요.",
+          "Open-loop와 metric-triggered의 checkpoint·rollback은 어떻게 다른가?",
         answerChecklist: [
           "cursor milestones",
           "best metric",
@@ -19207,18 +19207,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/cosine-restart-scheduling": {
     entryLevel: true,
     entryNote:
-      "0–1 progress와 peak·minimum 두 endpoint를 먼저 그린 뒤 restart state를 분리합니다.",
+      "0–1 progress와 peak·minimum 두 endpoint를 먼저 그린 뒤 restart state를 분리한다.",
     coreIdea:
-      "Cosine annealing은 cycle-local progress를 peak와 minimum 사이의 scale로 보간하며 warm restart는 LR phase만 되돌리고 model·optimizer learning state는 이어갑니다.",
+      "Cosine annealing은 cycle-local progress를 peak와 minimum 사이의 scale로 보간하고, warm restart는 LR phase만 되돌리면서 model·optimizer learning state는 이어 간다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cosine-annealing-progress",
-        role: "Cycle progress를 cosine 반 주기 scale로 변환합니다.",
+        role: "Cycle progress를 cosine 반 주기 scale로 변환한다.",
       },
       {
         id: "warm-restart-state-boundary",
-        role: "Cycle cursor·LR phase와 model·optimizer state의 restart 범위를 분리합니다.",
+        role: "Cycle cursor·LR phase와 model·optimizer state의 restart 범위를 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -19226,20 +19226,20 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cosine-annealing-progress",
         sectionId: "cosine-progress",
         intuition:
-          "반원 위를 0에서 π까지 걸으며 시작과 끝에서는 천천히, 가운데서는 빠르게 보폭을 줄입니다.",
-        workedExample: "ηmax=.1,ηmin=.001,r=.5이면 a=.5이고 η=.0505입니다.",
+          "반원 위를 0에서 π까지 걸으며 시작과 끝에서는 천천히, 가운데서는 빠르게 보폭을 줄인다.",
+        workedExample: "ηmax=.1,ηmin=.001,r=.5이면 a=.5이고 η=.0505다.",
         boundary:
-          "t와 T는 cycle-local clock이며 smooth curve가 nonconvex convergence를 보장하지 않습니다.",
+          "t와 T는 cycle-local clock이며, smooth curve라고 해서 nonconvex convergence가 보장되지는 않는다.",
       },
       {
         id: "warm-restart-state-boundary",
         sectionId: "restart-state",
         intuition:
-          "다음 바퀴에서 보폭 표시는 되돌리지만 지금까지 온 위치와 운동 memory는 이어갑니다.",
+          "다음 바퀴에서 보폭 표시는 되돌리지만, 지금까지 온 위치와 운동 memory는 이어 간다.",
         workedExample:
-          "Cycle 끝 .001 뒤 .1로 LR를 올리되 θ와 momentum buffer를 보존합니다.",
+          "Cycle 끝 .001 뒤 .1로 LR를 올리되 θ와 momentum buffer는 보존한다.",
         boundary:
-          "Model·optimizer를 초기화하는 cold restart나 restart 없는 single cosine과 다릅니다.",
+          "Model·optimizer를 초기화하는 cold restart나 restart 없는 single cosine과는 다르다.",
       },
     ],
     conceptStages: [
@@ -19267,7 +19267,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "r=0에서 cosine scale과 LR endpoint를 설명하세요.",
+        question: "r=0에서 cosine scale과 LR endpoint는 무엇인가?",
         answerChecklist: [
           "cos zero angle one",
           "scale one",
@@ -19279,7 +19279,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "r=.5에서 ηmax=.1,ηmin=.001의 LR를 계산하세요.",
+        question: "r=.5에서 ηmax=.1,ηmin=.001의 LR는 얼마인가?",
         answerChecklist: [
           "cos pi over two zero",
           "scale .5",
@@ -19291,7 +19291,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "r=1에서 cosine scale과 LR endpoint를 설명하세요.",
+        question: "r=1에서 cosine scale과 LR endpoint는 무엇인가?",
         answerChecklist: [
           "cos pi minus one",
           "scale zero",
@@ -19303,7 +19303,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Global update와 cycle-local update의 차이를 설명하세요.",
+        question: "Global update와 cycle-local update는 어떻게 다른가?",
         answerChecklist: [
           "cycle offset",
           "local reset",
@@ -19315,7 +19315,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Warm restart에서 reset되는 state를 나열하세요.",
+        question: "Warm restart에서 reset되는 state는 무엇인가?",
         answerChecklist: [
           "cycle cursor",
           "LR phase",
@@ -19327,7 +19327,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Warm restart에서 보존되는 state를 나열하세요.",
+        question: "Warm restart에서 보존되는 state는 무엇인가?",
         answerChecklist: [
           "parameters",
           "optimizer memory",
@@ -19339,7 +19339,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "T0=100,m=2인 세 cycle 길이와 누적 boundary를 계산하세요.",
+        question: "T0=100,m=2인 세 cycle의 길이와 누적 boundary는 얼마인가?",
         answerChecklist: [
           "100 200 400",
           "boundaries 100 300 700",
@@ -19353,7 +19353,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Single cosine과 warm restart를 같은 compute로 비교하세요.",
+        question: "Single cosine과 warm restart를 같은 compute로 비교하려면 어떻게 할까?",
         answerChecklist: [
           "same init",
           "same optimizer",
@@ -19371,7 +19371,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Warmup 100 뒤 cosine total 1000의 local length·cursor를 설계하세요.",
+          "Warmup 100 뒤 cosine total 1000의 local length·cursor는 어떻게 설계할까?",
         answerChecklist: [
           "main length 900",
           "global 100 local zero",
@@ -19386,7 +19386,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cycle 경계 resume off-by-one을 잡는 test와 rollback을 설계하세요.",
+          "Cycle 경계 resume off-by-one을 잡는 test와 rollback은 어떻게 설계할까?",
         answerChecklist: [
           "checkpoint before boundary",
           "restore cursor",
@@ -19418,18 +19418,18 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/one-cycle-scheduling": {
     entryLevel: true,
-    entryNote: "짧은 LR 진단 run과 실제 OneCycle run을 먼저 분리합니다.",
+    entryNote: "짧은 LR 진단 run과 실제 OneCycle run을 먼저 나눠 본다.",
     coreIdea:
-      "LR range test는 instability boundary 아래의 max-LR 후보를 만들고 OneCycle은 total update 안에 rise·decay와 선택적 inverse-momentum phase를 배치합니다.",
+      "LR range test는 instability boundary 아래의 max-LR 후보를 만들고, OneCycle은 total update 안에 rise·decay와 선택적 inverse-momentum phase를 배치한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "learning-rate-range-test",
-        role: "Loss trace에서 LR instability boundary와 maximum 후보를 찾습니다.",
+        role: "Loss trace에서 LR instability boundary와 maximum 후보를 찾는다.",
       },
       {
         id: "one-cycle-policy",
-        role: "한 run의 LR 상승·하강과 inverse momentum phase를 total budget에 배치합니다.",
+        role: "한 run의 LR 상승·하강과 inverse momentum phase를 total budget에 배치한다.",
       },
     ],
     conceptExplanations: [
@@ -19437,20 +19437,20 @@ export const ARTICLE_LEARNING: Readonly<
         id: "learning-rate-range-test",
         sectionId: "range-test",
         intuition:
-          "짧은 시험에서 보폭을 계속 키워 좋아지는 구간과 무너지기 시작하는 경계를 표시합니다.",
+          "짧은 시험에서 보폭을 계속 키우며 좋아지는 구간과 무너지기 시작하는 경계를 표시한다.",
         workedExample:
-          "1e-6→1에서 loss가 1e-3부터 감소하고 .2에서 급증하면 .2 아래 후보를 full run에서 비교합니다.",
+          "1e-6→1에서 loss가 1e-3부터 감소하고 .2에서 급증하면, .2 아래의 후보를 full run에서 비교한다.",
         boundary:
-          "Noisy trace 하나는 optimum이 아니며 optimizer·batch·augmentation 변경 뒤 재사용하지 않습니다.",
+          "Noisy trace 하나는 optimum이 아니며, optimizer·batch·augmentation을 바꾼 뒤에는 다시 쓰지 않는다.",
       },
       {
         id: "one-cycle-policy",
         sectionId: "one-cycle",
         intuition:
-          "한 여행에서 보폭을 키워 탐색한 뒤 매우 작게 줄여 마무리합니다.",
-        workedExample: "T=1000,p=.3이면 rise 300, decay 700 updates입니다.",
+          "한 여행에서 보폭을 키워 탐색한 뒤, 아주 작게 줄여 마무리한다.",
+        workedExample: "T=1000,p=.3이면 rise 300, decay 700 updates다.",
         boundary:
-          "Two-phase·three-phase·interpolation·momentum 설정과 divergence rollback이 다르면 다른 policy입니다.",
+          "Two-phase·three-phase·interpolation·momentum 설정과 divergence rollback이 다르면 다른 policy다.",
       },
     ],
     conceptStages: [
@@ -19478,7 +19478,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Range test가 실제 training run과 다른 이유를 설명하세요.",
+        question: "Range test가 실제 training run과 다른 이유는 무엇인가?",
         answerChecklist: [
           "diagnostic run",
           "LR sweep",
@@ -19490,7 +19490,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "ηstart=1e-4,ηend=1e-2,R=2의 multiplier를 계산하세요.",
+        question: "ηstart=1e-4,ηend=1e-2,R=2의 multiplier는 얼마인가?",
         answerChecklist: [
           "ratio 100",
           "square root",
@@ -19502,7 +19502,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Instability boundary의 관측 신호를 세 가지 적으세요.",
+        question: "Instability boundary의 관측 신호 세 가지는 무엇인가?",
         answerChecklist: [
           "loss spike",
           "nonfinite",
@@ -19514,7 +19514,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "T=1000,p=.3의 rise와 decay 길이를 계산하세요.",
+        question: "T=1000,p=.3의 rise와 decay 길이는 얼마인가?",
         answerChecklist: [
           "300 rise",
           "700 decay",
@@ -19526,7 +19526,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Rise와 decay local progress를 구분하세요.",
+        question: "Rise와 decay의 local progress는 어떻게 다른가?",
         answerChecklist: [
           "rise starts zero",
           "rise ends one",
@@ -19538,7 +19538,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Inverse momentum의 방향을 설명하세요.",
+        question: "Inverse momentum은 어느 방향으로 움직이는가?",
         answerChecklist: [
           "LR up momentum down",
           "LR down momentum up",
@@ -19551,7 +19551,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Noisy range-test trace에서 max 후보를 고르는 protocol을 설계하세요.",
+          "Noisy range-test trace에서 max 후보를 고르는 protocol은 어떻게 설계할까?",
         answerChecklist: [
           "fixed smoothing",
           "instability rule",
@@ -19565,7 +19565,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Two-phase와 three-phase OneCycle receipt를 비교하세요.",
+        question: "Two-phase와 three-phase OneCycle receipt는 어떻게 다른가?",
         answerChecklist: [
           "phase count",
           "initial max final LR",
@@ -19580,7 +19580,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Streaming run처럼 T를 모를 때 OneCycle의 경계와 대안을 설명하세요.",
+          "Streaming run처럼 T를 모를 때 OneCycle의 경계와 대안은 무엇인가?",
         answerChecklist: [
           "needs total budget",
           "phase drift",
@@ -19594,7 +19594,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Divergence rollback gate를 설계하세요.",
+        question: "Divergence rollback gate는 어떻게 설계할까?",
         answerChecklist: [
           "nonfinite loss",
           "loss ratio",
@@ -19630,18 +19630,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/warmup-scheduling": {
     entryLevel: true,
     entryNote:
-      "Warmup length·peak boundary·main local cursor·relative update를 하나씩 정의합니다.",
+      "Warmup length·peak boundary·main local cursor·relative update를 하나씩 정의한다.",
     coreIdea:
-      "Warmup은 처음 W updates의 rising LR와 남은 T−W updates의 main schedule을 연속 경계로 합성하고 실제 relative parameter update가 안정되는지 검증하는 도구입니다.",
+      "Warmup은 처음 W updates의 rising LR와 남은 T−W updates의 main schedule을 연속 경계로 합성하고, 실제 relative parameter update가 안정되는지 검증하는 도구다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "warmup-main-schedule-composition",
-        role: "Warmup W와 main schedule T−W를 peak boundary와 local clock으로 연결합니다.",
+        role: "Warmup W와 main schedule T−W를 peak boundary와 local clock으로 연결한다.",
       },
       {
         id: "adaptive-update-magnitude-diagnostic",
-        role: "Scheduled LR가 만든 실제 displacement를 parameter scale·overflow와 함께 측정합니다.",
+        role: "Scheduled LR가 만든 실제 displacement를 parameter scale·overflow와 함께 측정한다.",
       },
     ],
     conceptExplanations: [
@@ -19649,20 +19649,20 @@ export const ARTICLE_LEARNING: Readonly<
         id: "warmup-main-schedule-composition",
         sectionId: "composition",
         intuition:
-          "출발 경사로와 본 도로가 같은 높이에서 만나도록 각 구간의 거리계를 따로 맞춥니다.",
+          "출발 경사로와 본 도로가 같은 높이에서 만나도록 각 구간의 거리계를 따로 맞춘다.",
         workedExample:
-          "T=1000,W=100이면 global t=100에서 main k=0, main length는 900입니다.",
+          "T=1000,W=100이면 global t=100에서 main k=0이고 main length는 900이다.",
         boundary:
-          "Warmup 100 앞에 T_max=1000을 그대로 붙이면 total 1100이 되어 intended end가 밀립니다.",
+          "Warmup 100 앞에 T_max=1000을 그대로 붙이면 total이 1100이 되어 intended end가 밀린다.",
       },
       {
         id: "adaptive-update-magnitude-diagnostic",
         sectionId: "update-magnitude",
         intuition:
-          "표시된 보폭이 아니라 실제로 움직인 거리와 현재 몸집의 비율을 잽니다.",
-        workedExample: "||Δθ||=.5,||θ||=50이면 relative update ρ=.01입니다.",
+          "표시된 보폭이 아니라 실제로 움직인 거리와 현재 몸집의 비율을 잰다.",
+        workedExample: "||Δθ||=.5,||θ||=50이면 relative update ρ=.01이다.",
         boundary:
-          "작은 update가 더 좋은 학습을 뜻하지 않으며 decay·AMP skip·parameter group을 분리해야 합니다.",
+          "작은 update가 더 좋은 학습을 뜻하지는 않으며, decay·AMP skip·parameter group을 분리해야 한다.",
       },
     ],
     conceptStages: [
@@ -19690,7 +19690,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "T=1000,W=100의 main schedule length를 계산하세요.",
+        question: "T=1000,W=100의 main schedule length는 얼마인가?",
         answerChecklist: [
           "1000 minus 100",
           "900 updates",
@@ -19702,21 +19702,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Global t=100과 101의 main local cursor를 계산하세요.",
+        question: "Global t=100과 101의 main local cursor는 얼마인가?",
         answerChecklist: ["zero", "one", "subtract W", "boundary"],
         requiredConcepts: ["warmup-main-schedule-composition"],
         sectionId: "composition",
       },
       {
         level: "basic",
-        question: "Start 0,peak .1,W=2의 t=0,1,2 LR를 계산하세요.",
+        question: "Start 0,peak .1,W=2일 때 t=0,1,2의 LR는 얼마인가?",
         answerChecklist: ["0", ".05", ".1", "linear interpolation"],
         requiredConcepts: ["warmup-main-schedule-composition"],
         sectionId: "composition",
       },
       {
         level: "basic",
-        question: "Warmup end와 main start가 같아야 하는 이유를 설명하세요.",
+        question: "Warmup end와 main start가 같아야 하는 이유는 무엇인가?",
         answerChecklist: [
           "continuity",
           "no LR jump",
@@ -19728,7 +19728,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "||Δθ||=.5,||θ||=50의 relative update를 계산하세요.",
+        question: "||Δθ||=.5,||θ||=50의 relative update는 얼마인가?",
         answerChecklist: [
           "divide norms",
           ".01",
@@ -19741,7 +19741,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AMP skipped update를 relative-update trace에 표시하는 법을 설명하세요.",
+          "AMP skipped update는 relative-update trace에 어떻게 표시할까?",
         answerChecklist: [
           "delta zero",
           "skip flag",
@@ -19753,7 +19753,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Warmup+cosine의 endpoint drift 반례를 고치세요.",
+        question: "Warmup+cosine의 endpoint drift 반례는 어떻게 고칠까?",
         answerChecklist: [
           "wrong T max 1000",
           "main length 900",
@@ -19767,7 +19767,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Warmup 필요성을 relative-update experiment로 검증하세요.",
+        question: "Warmup이 필요한지는 relative-update experiment로 어떻게 검증할까?",
         answerChecklist: [
           "same init data",
           "no warmup baseline",
@@ -19782,7 +19782,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NaN 원인을 warmup으로 감추지 않는 failure tree를 설계하세요.",
+          "NaN 원인을 warmup으로 감추지 않는 failure tree는 어떻게 설계할까?",
         answerChecklist: [
           "data corruption",
           "normalization",
@@ -19797,7 +19797,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Continuous와 resumed warmup-main parity test를 설계하세요.",
+        question: "Continuous와 resumed warmup-main parity test는 어떻게 설계할까?",
         answerChecklist: [
           "global update",
           "warmup boundary",
@@ -19832,22 +19832,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/regularization-practice": {
     entryLevel: true,
     entryNote:
-      "Empirical risk와 validation gap을 처음 보는 독자도 두 평균을 따로 정의한 뒤 원인 감사와 한 축 ablation으로 진행합니다.",
+      "Empirical risk와 validation gap을 처음 보는 독자도, 두 평균을 따로 정의한 다음 원인 감사와 한 축 ablation으로 나아간다.",
     coreIdea:
-      "Observed generalization gap은 같은 checkpoint·loss로 계산한 validation risk에서 training risk를 뺀 유한-split 진단값입니다. Leakage·pipeline mismatch·noise·shift를 배제한 뒤에만 같은 seeds와 budget의 one-axis regularization ablation을 수행합니다.",
+      "Observed generalization gap은 같은 checkpoint·loss로 계산한 validation risk에서 training risk를 뺀 유한-split 진단값이다. Leakage·pipeline mismatch·noise·shift를 배제한 뒤에야 같은 seeds와 budget의 one-axis regularization ablation을 수행한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "observed-generalization-gap",
-        role: "두 empirical risk의 차이를 원인 감사가 필요한 진단값으로 정의합니다.",
+        role: "두 empirical risk의 차이를, 원인 감사가 필요한 진단값으로 정의한다.",
       },
       {
         id: "regularization-ablation-contract",
-        role: "동일 seed·split·budget에서 regularization 한 축만 비교합니다.",
+        role: "동일 seed·split·budget에서 regularization 한 축만 비교한다.",
       },
       {
         id: "overfitting",
-        role: "Gap의 다른 원인을 모두 배제한 뒤 남는, regularization이 실제로 다루는 대상을 정의합니다.",
+        role: "Gap의 다른 원인을 모두 배제하고 남는, regularization이 실제로 다루는 대상을 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -19855,51 +19855,51 @@ export const ARTICLE_LEARNING: Readonly<
         id: "observed-generalization-gap",
         sectionId: "gap",
         intuition:
-          "연습문제와 처음 보는 모의고사를 같은 채점법으로 잰 평균 오차의 차이입니다.",
-        workedExample: "Train NLL .18, validation NLL .31이면 G=.13입니다.",
+          "연습문제와 처음 보는 모의고사를 같은 채점법으로 잰 평균 오차의 차이다.",
+        workedExample: "Train NLL .18, validation NLL .31이면 G=.13이다.",
         boundary:
-          "Gap 하나는 overfitting의 충분조건이 아니며 leakage·noise·shift도 같은 모양을 만듭니다.",
+          "Gap 하나는 overfitting의 충분조건이 아니고, leakage·noise·shift도 같은 모양을 만든다.",
         counterexample:
-          "Train .80, validation .82의 작은 gap은 좋은 일반화가 아니라 underfitting입니다.",
+          "Train .80, validation .82처럼 작은 gap은 좋은 일반화가 아니라 underfitting이다.",
       },
       {
         id: "regularization-ablation-contract",
         sectionId: "ablation",
         intuition:
-          "같은 조건의 두 실험에서 치료제 한 성분만 바꿔 효과와 부작용을 비교합니다.",
+          "같은 조건의 두 실험에서 치료제 성분 하나만 바꿔 효과와 부작용을 비교한다.",
         workedExample:
-          "동일 five seeds·30k updates에서 baseline과 dropout p=.1의 paired validation gain을 계산합니다.",
+          "동일 five seeds·30k updates에서 baseline과 dropout p=.1의 paired validation gain을 계산한다.",
         boundary:
-          "Search budget·stopping policy가 다르면 regularizer와 model-selection 효과가 섞입니다.",
+          "Search budget이나 stopping policy가 다르면 regularizer 효과와 model-selection 효과가 섞인다.",
         counterexample:
-          "후보만 두 배 오래 tuning하고 validation gain을 regularizer 효과라고 부르면 불공정합니다.",
+          "후보만 두 배 오래 tuning해 놓고 validation gain을 regularizer 효과라고 부르면 불공정하다.",
       },
       {
         id: "overfitting",
         sectionId: "audit",
         intuition:
-          "시험 범위 밖의 문제까지 답을 외워서 연습문제는 잘 풀지만 실전 문제는 못 푸는 것과 같습니다.",
+          "시험 범위 밖의 문제까지 답을 외워서 연습문제는 잘 풀지만 실전 문제는 못 푸는 것과 같다.",
         workedExample:
-          "Train NLL .18로 낮은데 leakage·pipeline mismatch·label noise·distribution shift가 모두 배제되고도 validation NLL .31이 남으면 이 gap은 overfitting입니다.",
+          "Train NLL이 .18로 낮은데 leakage·pipeline mismatch·label noise·distribution shift를 모두 배제하고도 validation NLL .31이 남으면, 이 gap은 overfitting이다.",
         boundary:
-          "Gap이 있다고 곧바로 overfitting은 아니며, 네 원인 중 하나라도 남아 있으면 regularization으로 gap이 줄지 않습니다.",
+          "Gap이 있다고 곧바로 overfitting은 아니며, 네 원인 중 하나라도 남아 있으면 regularization으로는 gap이 줄지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 두 위험",
-        relation: "Train과 validation empirical risk를 같은 단위로 정의합니다.",
+        relation: "Train과 validation empirical risk를 같은 단위로 정의한다.",
         concepts: ["empirical-risk"],
       },
       {
         label: "02 차이",
-        relation: "두 위험에서 관측 gap을 만듭니다.",
+        relation: "두 위험에서 관측 gap을 만든다.",
         concepts: ["observed-generalization-gap"],
       },
       {
         label: "03 원인",
         relation:
-          "Leakage·pipeline·noise·shift를 배제하고 남은 gap만 overfitting으로 부릅니다.",
+          "Leakage·pipeline·noise·shift를 배제하고 남은 gap만 overfitting이라 부른다.",
         concepts: [
           "train-validation-test",
           "observed-generalization-gap",
@@ -19909,14 +19909,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 선택",
         relation:
-          "확인된 overfitting에 대해 한 regularization 축만 paired comparison합니다.",
+          "확인된 overfitting에 대해 regularization 한 축만 paired comparison한다.",
         concepts: ["regularization-ablation-contract"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Train .18, validation .31의 observed gap을 계산하세요.",
+        question: "Train .18, validation .31일 때 observed gap은 얼마일까?",
         answerChecklist: [
           ".13",
           "validation minus train",
@@ -19929,7 +19929,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Train .80, validation .82가 작은 gap이어도 성공이 아닌 이유를 설명하세요.",
+          "Train .80, validation .82로 gap이 작아도 성공이 아닌 이유는 무엇일까?",
         answerChecklist: [
           "gap .02",
           "high absolute train loss",
@@ -19941,7 +19941,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Gap을 overfitting으로 부르기 전에 확인할 네 원인을 쓰세요.",
+        question: "Gap을 overfitting이라 부르기 전에 확인할 네 원인은 무엇일까?",
         answerChecklist: [
           "split leakage",
           "pipeline mismatch",
@@ -19953,7 +19953,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Train과 validation에서 같아야 하는 계산 계약을 쓰세요.",
+        question: "Train과 validation에서 같아야 하는 계산 계약은 무엇일까?",
         answerChecklist: [
           "checkpoint",
           "preprocessing",
@@ -19966,7 +19966,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Regularization이 바꾸는 네 축을 예로 구분하세요.",
+        question: "Regularization이 바꾸는 네 축은 예를 들어 어떻게 구분할까?",
         answerChecklist: [
           "activation dropout",
           "parameter decay",
@@ -19979,7 +19979,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Untouched test를 regularizer 선택에 쓰면 안 되는 이유를 설명하세요.",
+          "Untouched test를 regularizer 선택에 쓰면 안 되는 이유는 무엇일까?",
         answerChecklist: [
           "selection leakage",
           "optimistic bias",
@@ -19991,7 +19991,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Five-seed paired ablation 표를 설계하세요.",
+        question: "Five-seed paired ablation 표는 어떻게 설계할까?",
         answerChecklist: [
           "same seeds",
           "same split",
@@ -20007,7 +20007,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Leakage가 큰 gap을 만드는 entity fixture를 설계하세요.",
+        question: "Leakage가 큰 gap을 만드는 entity fixture는 어떻게 설계할까?",
         answerChecklist: [
           "same entity",
           "cross split",
@@ -20021,7 +20021,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validation gain과 training-fit 붕괴가 함께 온 후보의 판정 규칙을 작성하세요.",
+          "Validation gain과 training-fit 붕괴가 함께 온 후보는 어떤 규칙으로 판정할까?",
         answerChecklist: [
           "gain",
           "fit drop",
@@ -20034,7 +20034,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Gap diagnosis와 model-selection receipt를 작성하세요.",
+        question: "Gap diagnosis와 model-selection receipt는 어떻게 작성할까?",
         answerChecklist: [
           "split digest",
           "checkpoint",
@@ -20056,13 +20056,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Deep Learning — Regularization for Deep Learning",
         href: "https://www.deeplearningbook.org/contents/regularization.html",
-        problem: "학습 자유도와 generalization을 제어하는 방법을 분류합니다.",
+        problem: "학습 자유도와 generalization을 제어하는 방법을 분류한다.",
         contribution:
-          "Penalty·ensemble·early stopping 등 regularization 계보를 정리합니다.",
-        assumptions: "책의 supervised-learning 정의와 예시 범위입니다.",
-        evidenceScope: "Chapter 7의 개념적 분류와 분석 범위입니다.",
+          "Penalty·ensemble·early stopping 같은 regularization 계보를 정리한다.",
+        assumptions: "책의 supervised-learning 정의와 예시 범위다.",
+        evidenceScope: "Chapter 7의 개념적 분류와 분석 범위다.",
         notClaim:
-          "모든 기법의 보편 순위나 특정 hyperparameter를 제시하지 않습니다.",
+          "모든 기법의 보편 순위나 특정 hyperparameter는 제시하지 않는다.",
         sectionId: "paper-regularization-selection",
       },
     ],
@@ -20070,18 +20070,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/dropout-regularization": {
     entryLevel: true,
     entryNote:
-      "Activation 하나에 0/1 mask를 붙이는 그림에서 시작해 expectation·variance·module mode를 순서대로 쌓습니다.",
+      "Activation 하나에 0/1 mask를 붙이는 그림에서 시작해 expectation·variance·module mode를 차례로 쌓는다.",
     coreIdea:
-      "Inverted dropout은 train mode에서 Bernoulli keep mask로 activation 경로를 sampling하고 살아남은 값을 keep probability로 나눠 conditional mean을 보존하며 noise를 추가합니다. Eval mode는 별도 stochastic protocol이 없으면 mask 없이 전체 경로를 사용합니다.",
+      "Inverted dropout은 train mode에서 Bernoulli keep mask로 activation 경로를 sampling하고, 살아남은 값을 keep probability로 나눠 conditional mean을 보존하며 noise를 더한다. Eval mode는 별도 stochastic protocol이 없으면 mask 없이 전체 경로를 쓴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "inverted-dropout-mask",
-        role: "Bernoulli mask·1/q scaling·expectation·variance를 정의합니다.",
+        role: "Bernoulli mask·1/q scaling·expectation·variance를 정의한다.",
       },
       {
         id: "dropout-train-eval-contract",
-        role: "Mask 단위와 train/eval behavior의 경계를 소유합니다.",
+        role: "Mask 단위와 train/eval behavior의 경계를 소유한다.",
       },
     ],
     conceptExplanations: [
@@ -20089,65 +20089,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "inverted-dropout-mask",
         sectionId: "mask",
         intuition:
-          "통로 일부를 동전 던지기로 끄되 살아남은 통로를 키워 장기 평균 크기를 맞춥니다.",
+          "통로 일부를 동전 던지기로 끄되, 살아남은 통로를 키워 장기 평균 크기를 맞춘다.",
         workedExample:
-          "h=2,p=.25이면 8/3이 .75 확률, 0이 .25 확률이고 평균 2, 분산 4/3입니다.",
+          "h=2,p=.25이면 8/3이 .75 확률, 0이 .25 확률이고 평균 2, 분산 4/3이다.",
         boundary:
-          "평균 보존이 개별 forward나 nonlinear output의 equality를 뜻하지 않습니다.",
-        counterexample: "ReLU 뒤 E[f(h̃)]와 f(E[h̃])는 일반적으로 다릅니다.",
+          "평균이 보존된다고 개별 forward나 nonlinear output까지 같아지지는 않는다.",
+        counterexample: "ReLU 뒤의 E[f(h̃)]와 f(E[h̃])는 일반적으로 다르다.",
       },
       {
         id: "dropout-train-eval-contract",
         sectionId: "mode",
-        intuition: "연습 때만 통로를 가리고 시험 때는 모든 통로를 켭니다.",
+        intuition: "연습 때만 통로를 가리고 시험 때는 모든 통로를 켠다.",
         workedExample:
-          "Train 두 forward는 다른 output이지만 eval 두 forward는 같은 input·state에서 같습니다.",
+          "Train의 두 forward는 output이 다르지만, eval의 두 forward는 같은 input·state에서 같다.",
         boundary:
-          "MC dropout은 sampling count·aggregation·calibration을 가진 별도 inference protocol입니다.",
+          "MC dropout은 sampling count·aggregation·calibration을 가진 별도의 inference protocol이다.",
         counterexample:
-          "Evaluation에서 실수로 train mode를 유지하면 metric이 RNG에 따라 흔들립니다.",
+          "Evaluation에서 실수로 train mode를 유지하면 metric이 RNG에 따라 흔들린다.",
       },
     ],
     conceptStages: [
       {
         label: "01 값",
-        relation: "Dropout 전 activation을 고정합니다.",
+        relation: "Dropout 전 activation을 고정한다.",
         concepts: ["expectation"],
       },
       {
         label: "02 선택",
-        relation: "Bernoulli mask로 경로를 고릅니다.",
+        relation: "Bernoulli mask로 경로를 고른다.",
         concepts: ["inverted-dropout-mask"],
       },
       {
         label: "03 보정",
-        relation: "1/q scaling으로 평균과 variance를 계산합니다.",
+        relation: "1/q scaling으로 평균과 variance를 계산한다.",
         concepts: ["variance", "inverted-dropout-mask"],
       },
       {
         label: "04 모드",
-        relation: "Train sampling과 deterministic eval을 분리합니다.",
+        relation: "Train sampling과 deterministic eval을 분리한다.",
         concepts: ["dropout-train-eval-contract"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "h=2,p=.25일 때 keep probability를 계산하세요.",
+        question: "h=2,p=.25일 때 keep probability는 얼마인가?",
         answerChecklist: ["q=.75", "q=1-p"],
         requiredConcepts: ["inverted-dropout-mask"],
         sectionId: "mask",
       },
       {
         level: "basic",
-        question: "같은 조건에서 h̃의 가능한 값과 확률을 쓰세요.",
+        question: "같은 조건에서 h̃의 가능한 값과 확률은 무엇인가?",
         answerChecklist: ["8/3 with .75", "0 with .25"],
         requiredConcepts: ["inverted-dropout-mask"],
         sectionId: "mask",
       },
       {
         level: "basic",
-        question: "h̃의 expectation과 variance를 계산하세요.",
+        question: "h̃의 expectation과 variance는 얼마인가?",
         answerChecklist: ["mean 2", "variance 4/3", "p/q h squared"],
         requiredConcepts: ["inverted-dropout-mask"],
         sectionId: "mask",
@@ -20155,7 +20155,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Inverted dropout에서 살아남은 activation을 1/q로 나누는 이유를 설명하세요.",
+          "Inverted dropout에서 살아남은 activation을 1/q로 나누는 이유는 무엇인가?",
         answerChecklist: [
           "mask reduces mean by q",
           "restore conditional mean",
@@ -20166,7 +20166,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "train()과 eval()의 dropout 동작을 비교하세요.",
+        question: "train()과 eval()의 dropout 동작은 어떻게 다른가?",
         answerChecklist: [
           "train samples mask",
           "train scales",
@@ -20178,7 +20178,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Element dropout과 channel dropout의 차이를 쓰세요.",
+        question: "Element dropout과 channel dropout은 어떻게 다른가?",
         answerChecklist: [
           "mask shape",
           "shared across spatial positions",
@@ -20189,7 +20189,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Train/eval parity test를 설계하세요.",
+        question: "Train/eval parity test는 어떻게 설계할까?",
         answerChecklist: [
           "fixed state",
           "seeded train variation",
@@ -20205,7 +20205,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Nonlinearity가 expectation equality를 깨는 반례를 만드세요.",
+        question: "Nonlinearity가 expectation equality를 깨는 반례는 무엇인가?",
         answerChecklist: [
           "two mask outcomes",
           "nonlinear f",
@@ -20218,7 +20218,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MC dropout inference protocol을 일반 eval과 분리해 작성하세요.",
+          "MC dropout inference protocol은 일반 eval과 어떻게 분리해 작성할까?",
         answerChecklist: [
           "explicit mode",
           "sample count",
@@ -20232,7 +20232,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Dropout p 후보의 release ablation을 설계하세요.",
+        question: "Dropout p 후보의 release ablation은 어떻게 설계할까?",
         answerChecklist: [
           "same seeds",
           "same updates",
@@ -20256,14 +20256,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
         href: "https://www.jmlr.org/papers/v15/srivastava14a.html",
         problem:
-          "Large networks의 co-adaptation과 explicit ensemble 비용을 줄입니다.",
+          "Large networks의 co-adaptation과 explicit ensemble 비용을 줄인다.",
         contribution:
-          "Training-time random unit removal과 test-time scaled-network approximation을 제시합니다.",
+          "Training-time random unit removal과 test-time scaled-network approximation을 제시한다.",
         assumptions:
-          "논문 architecture·drop probability·dataset·training recipe입니다.",
-        evidenceScope: "JMLR supervised benchmark와 분석 범위입니다.",
+          "논문 architecture·drop probability·dataset·training recipe다.",
+        evidenceScope: "JMLR supervised benchmark와 분석 범위다.",
         notClaim:
-          "모든 pretrained·normalized architecture에서 개선을 보장하지 않습니다.",
+          "모든 pretrained·normalized architecture에서 개선을 보장하지는 않는다.",
         sectionId: "paper-dropout",
       },
     ],
@@ -20271,22 +20271,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/weight-decay": {
     entryLevel: true,
     entryNote:
-      "Scalar weight 하나와 data gradient부터 시작해 L2–SGD 등가, AdamW 분리, parameter-group coverage를 순서대로 봅니다.",
+      "Scalar weight 하나와 data gradient에서 시작해 L2–SGD 등가, AdamW 분리, parameter-group coverage를 차례로 본다.",
     coreIdea:
-      "Plain scalar-step SGD에서는 L2 penalty gradient λw가 multiplicative shrink와 같은 update로 정리되지만 adaptive preconditioning에서는 penalty gradient와 direct decay가 달라집니다. AdamW는 task direction과 shrink를 분리하고 모든 trainable parameter의 group identity를 검증합니다.",
+      "Plain scalar-step SGD에서는 L2 penalty gradient λw가 multiplicative shrink와 같은 update로 정리되지만, adaptive preconditioning에서는 penalty gradient와 direct decay가 달라진다. AdamW는 task direction과 shrink를 분리하고 모든 trainable parameter의 group identity를 검증한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "l2-sgd-decay-equivalence",
-        role: "Quadratic penalty gradient와 scalar SGD shrink의 등가를 정의합니다.",
+        role: "Quadratic penalty gradient와 scalar SGD shrink의 등가를 정의한다.",
       },
       {
         id: "decoupled-adaptive-weight-decay",
-        role: "AdamW가 task preconditioning과 direct shrink를 분리하는 경계를 소유합니다.",
+        role: "AdamW가 task preconditioning과 direct shrink를 분리하는 경계를 소유한다.",
       },
       {
         id: "weight-decay-param-group-coverage",
-        role: "Decay/no-decay 집합의 exact coverage와 resume identity를 검사합니다.",
+        role: "Decay/no-decay 집합의 exact coverage와 resume identity를 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -20294,63 +20294,63 @@ export const ARTICLE_LEARNING: Readonly<
         id: "l2-sgd-decay-equivalence",
         sectionId: "sgd-equivalence",
         intuition:
-          "큰 weight를 원점으로 당기는 gradient가 SGD 식에서 일정 비율 축소로 정리됩니다.",
-        workedExample: "w=10,η=.1,λ=.02,g=3이면 w+=9.68입니다.",
+          "큰 weight를 원점으로 당기는 gradient는 SGD 식에서 일정 비율의 축소로 정리된다.",
+        workedExample: "w=10,η=.1,λ=.02,g=3이면 w+=9.68이다.",
         boundary:
-          "Momentum·adaptive coordinate scale이 들어가면 일반적으로 direct shrink와 같지 않습니다.",
+          "Momentum·adaptive coordinate scale이 들어가면 일반적으로 direct shrink와 같지 않다.",
         counterexample:
-          "Adam의 v가 좌표마다 다르면 λw도 서로 다른 denominator로 나뉩니다.",
+          "Adam의 v가 좌표마다 다르면 λw도 서로 다른 denominator로 나뉜다.",
       },
       {
         id: "decoupled-adaptive-weight-decay",
         sectionId: "adamw",
         intuition:
-          "Task gradient의 좌표별 눈금과 weight를 줄이는 자를 따로 둡니다.",
+          "Task gradient의 좌표별 눈금과 weight를 줄이는 자를 따로 둔다.",
         workedExample:
-          "Task gradient가 0이어도 AdamW는 w=10을 .998×10=9.98로 줄입니다.",
-        boundary: "Decoupling이 λ를 LR·update 수와 무관하게 만들지는 않습니다.",
+          "Task gradient가 0이어도 AdamW는 w=10을 .998×10=9.98로 줄인다.",
+        boundary: "Decoupling한다고 λ가 LR·update 수와 무관해지지는 않는다.",
         counterexample:
-          "Schedule이 두 배 길면 같은 η·λ라도 누적 shrink가 달라집니다.",
+          "Schedule이 두 배 길면 η·λ가 같아도 누적 shrink가 달라진다.",
       },
       {
         id: "weight-decay-param-group-coverage",
         sectionId: "parameter-groups",
         intuition:
-          "모든 trainable parameter가 두 명단 중 정확히 하나에 있는지 출석부를 맞춥니다.",
+          "모든 trainable parameter가 두 명단 중 정확히 하나에 있는지 출석부를 맞춘다.",
         workedExample:
-          "Matrix weights는 D, bias·norm scale은 N이고 union count=all, intersection=0을 assert합니다.",
+          "Matrix weights는 D, bias·norm scale은 N이며 union count=all, intersection=0을 assert한다.",
         boundary:
-          "이름 substring만으로 custom module을 안전하게 분류할 수 없습니다.",
+          "이름 substring만으로는 custom module을 안전하게 분류할 수 없다.",
         counterexample:
-          "Resume 때 parameter order가 바뀌면 optimizer state가 다른 identity에 붙을 수 있습니다.",
+          "Resume 때 parameter order가 바뀌면 optimizer state가 다른 identity에 붙을 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "01 gradient",
-        relation: "Data gradient와 quadratic penalty gradient를 분리합니다.",
+        relation: "Data gradient와 quadratic penalty gradient를 분리한다.",
         concepts: ["gradient-descent", "l2-sgd-decay-equivalence"],
       },
       {
         label: "02 SGD",
-        relation: "Scalar step에서 multiplicative shrink를 유도합니다.",
+        relation: "Scalar step에서 multiplicative shrink를 유도한다.",
         concepts: ["l2-sgd-decay-equivalence"],
       },
       {
         label: "03 AdamW",
-        relation: "Adaptive task path와 direct shrink를 분리합니다.",
+        relation: "Adaptive task path와 direct shrink를 분리한다.",
         concepts: ["momentum-state", "decoupled-adaptive-weight-decay"],
       },
       {
         label: "04 groups",
-        relation: "Parameter identity coverage와 resume를 검사합니다.",
+        relation: "Parameter identity coverage와 resume를 검사한다.",
         concepts: ["weight-decay-param-group-coverage"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "w=10,η=.1,λ=.02,g=3의 SGD+L2 update를 계산하세요.",
+        question: "w=10,η=.1,λ=.02,g=3의 SGD+L2 update 값은 얼마인가?",
         answerChecklist: [
           "lambda w=.2",
           "g total 3.2",
@@ -20363,14 +20363,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Data gradient 0일 때 같은 값의 shrink factor와 w+를 계산하세요.",
+          "Data gradient가 0일 때 같은 값의 shrink factor와 w+는 얼마인가?",
         answerChecklist: ["factor .998", "w next 9.98"],
         requiredConcepts: ["l2-sgd-decay-equivalence"],
         sectionId: "sgd-equivalence",
       },
       {
         level: "basic",
-        question: "L2 penalty를 미분하면 λw가 되는 이유를 쓰세요.",
+        question: "L2 penalty를 미분하면 λw가 되는 이유는 무엇인가?",
         answerChecklist: [
           "lambda over 2",
           "derivative squared norm",
@@ -20381,7 +20381,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Adam L2와 AdamW에서 λw가 통과하는 경로를 비교하세요.",
+        question: "Adam L2와 AdamW에서 λw가 지나는 경로는 어떻게 다른가?",
         answerChecklist: [
           "L2 enters moments",
           "L2 preconditioned",
@@ -20393,7 +20393,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "LR schedule이 누적 decay를 바꾸는 이유를 설명하세요.",
+        question: "LR schedule이 누적 decay를 바꾸는 이유는 무엇인가?",
         answerChecklist: [
           "factor per step 1-eta lambda",
           "eta varies",
@@ -20405,7 +20405,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "D와 N의 coverage 두 식을 쓰세요.",
+        question: "D와 N의 coverage를 나타내는 두 식은 무엇인가?",
         answerChecklist: [
           "union all trainable",
           "intersection empty",
@@ -20417,7 +20417,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Coordinate preconditioner .1과 10에서 Adam L2와 AdamW 차이를 설명하세요.",
+          "Coordinate preconditioner .1과 10에서 Adam L2와 AdamW는 어떻게 다른가?",
         answerChecklist: [
           "penalty transformed by P",
           "different coordinate shrink",
@@ -20429,7 +20429,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Custom module의 parameter group 검사기를 설계하세요.",
+        question: "Custom module의 parameter group 검사기는 어떻게 설계할까?",
         answerChecklist: [
           "object identity",
           "explicit policy",
@@ -20443,7 +20443,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Resume 뒤 group ordering mismatch fixture를 설계하세요.",
+        question: "Resume 뒤 group ordering mismatch fixture는 어떻게 설계할까?",
         answerChecklist: [
           "save names or ids",
           "reorder",
@@ -20456,7 +20456,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Weight-decay release receipt를 작성하세요.",
+        question: "Weight-decay release receipt에는 무엇을 적어야 할까?",
         answerChecklist: [
           "optimizer/version",
           "lr schedule",
@@ -20479,14 +20479,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Decoupled Weight Decay Regularization",
         href: "https://arxiv.org/abs/1711.05101",
         problem:
-          "Adaptive optimizer에서 L2와 weight decay를 같은 것으로 부르는 불일치를 다룹니다.",
+          "Adaptive optimizer에서 L2와 weight decay를 같은 것으로 부르는 불일치를 다룬다.",
         contribution:
-          "Task-gradient update와 multiplicative shrink를 분리한 AdamW·SGDW를 제안합니다.",
+          "Task-gradient update와 multiplicative shrink를 분리한 AdamW·SGDW를 제안한다.",
         assumptions:
-          "논문의 optimizer 정의·architecture·training recipe입니다.",
-        evidenceScope: "논문의 analysis와 CIFAR/ImageNet32 실험 범위입니다.",
+          "논문의 optimizer 정의·architecture·training recipe다.",
+        evidenceScope: "논문의 analysis와 CIFAR/ImageNet32 실험 범위다.",
         notClaim:
-          "특정 λ나 no-decay grouping이 모든 model에 최적이라는 뜻은 아닙니다.",
+          "특정 λ나 no-decay grouping이 모든 model에 최적이라는 뜻은 아니다.",
         sectionId: "paper-adamw",
       },
     ],
@@ -20494,18 +20494,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/early-stopping": {
     entryLevel: true,
     entryNote:
-      "Validation event 하나와 best metric 하나에서 시작해 counter·patience·artifact 복원을 순서대로 쌓습니다.",
+      "Validation event 하나와 best metric 하나에서 시작해 counter·patience·artifact 복원을 차례로 쌓는다.",
     coreIdea:
-      "Early stopping은 validation event마다 best metric·minimum improvement·bad-event counter를 갱신하고 patience를 초과할 때 stop하되, 반환하는 model은 stop 시점의 last가 아니라 재현 가능한 immutable best checkpoint인 trajectory-selection state machine입니다.",
+      "Early stopping은 validation event마다 best metric·minimum improvement·bad-event counter를 갱신하고 patience를 넘으면 stop하되, 반환하는 model은 stop 시점의 last가 아니라 재현할 수 있는 immutable best checkpoint인 trajectory-selection state machine이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "early-stopping-state-machine",
-        role: "Best·threshold·counter·patience의 transition과 stop event를 정의합니다.",
+        role: "Best·threshold·counter·patience의 transition과 stop event를 정의한다.",
       },
       {
         id: "best-checkpoint-artifact",
-        role: "Stop 시점의 last와 반환할 immutable best receipt를 분리합니다.",
+        role: "Stop 시점의 last와 반환할 immutable best receipt를 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -20513,46 +20513,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "early-stopping-state-machine",
         sectionId: "state-machine",
         intuition:
-          "모의시험 점수가 충분히 좋아지면 기록을 바꾸고 아니면 기다린 횟수를 셉니다.",
+          "모의시험 점수가 충분히 좋아지면 기록을 바꾸고, 아니면 기다린 횟수를 센다.",
         workedExample:
-          ".42,.38,.39,.40,.41,δ=0,P=2에서 eval5에 counter 3으로 stop합니다.",
+          ".42,.38,.39,.40,.41, δ=0, P=2에서는 eval5에서 counter 3으로 stop한다.",
         boundary:
-          "Patience는 evaluation event 수여서 cadence가 바뀌면 허용 update 수도 달라집니다.",
+          "Patience는 evaluation event 수여서 cadence가 바뀌면 허용하는 update 수도 달라진다.",
         counterexample:
-          "매 100 update와 매 1000 update에서 P=2는 같은 training budget이 아닙니다.",
+          "매 100 update와 매 1000 update에서 P=2는 같은 training budget이 아니다.",
       },
       {
         id: "best-checkpoint-artifact",
         sectionId: "stop-and-restore",
         intuition:
-          "멈춘 날의 답안이 아니라 가장 잘 본 날 복사한 답안과 영수증을 반환합니다.",
+          "멈춘 날의 답안 대신, 가장 잘 본 날에 복사해 둔 답안과 영수증을 돌려준다.",
         workedExample:
-          "Eval2의 model·optimizer·config digest를 저장하고 eval5 stop 뒤 eval2를 복원합니다.",
+          "Eval2의 model·optimizer·config digest를 저장하고 eval5에서 stop한 뒤 eval2를 복원한다.",
         boundary:
-          "In-memory shallow reference는 이후 update와 함께 바뀔 수 있습니다.",
+          "In-memory shallow reference는 이후 update와 함께 바뀔 수 있다.",
         counterexample:
-          "Best metric 숫자만 저장하면 preprocessing과 label mapping을 재현할 수 없습니다.",
+          "Best metric 숫자만 저장하면 preprocessing과 label mapping을 재현하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 event",
-        relation: "Validation cadence와 metric direction을 고정합니다.",
+        relation: "Validation cadence와 metric direction을 고정한다.",
         concepts: ["train-validation-test"],
       },
       {
         label: "02 state",
-        relation: "Best·threshold·counter를 갱신합니다.",
+        relation: "Best·threshold·counter를 갱신한다.",
         concepts: ["early-stopping-state-machine"],
       },
       {
         label: "03 stop",
-        relation: "Patience를 처음 초과한 event를 찾습니다.",
+        relation: "Patience를 처음 넘긴 event를 찾는다.",
         concepts: ["early-stopping-state-machine"],
       },
       {
         label: "04 restore",
-        relation: "Last와 best artifact를 분리해 복원합니다.",
+        relation: "Last와 best artifact를 분리해 복원한다.",
         concepts: ["best-checkpoint-artifact", "resume-state-closure"],
       },
     ],
@@ -20560,21 +20560,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          ".42,.38,.39,.40,.41,δ=0,P=2의 best와 stop eval을 계산하세요.",
+          ".42,.38,.39,.40,.41, δ=0, P=2에서 best와 stop eval은 각각 몇 번째일까?",
         answerChecklist: ["best eval2", "bad 1 2 3", "stop eval5"],
         requiredConcepts: ["early-stopping-state-machine"],
         sectionId: "state-machine",
       },
       {
         level: "basic",
-        question: "같은 예에서 반환할 checkpoint를 고르세요.",
+        question: "같은 예에서 반환할 checkpoint는 어느 것일까?",
         answerChecklist: ["eval2", "not eval5", "best artifact"],
         requiredConcepts: ["best-checkpoint-artifact"],
         sectionId: "stop-and-restore",
       },
       {
         level: "basic",
-        question: "min_delta가 필요한 이유를 설명하세요.",
+        question: "min_delta가 필요한 이유는 무엇일까?",
         answerChecklist: [
           "metric noise",
           "minimum improvement",
@@ -20586,14 +20586,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Patience의 단위가 update가 아닌 이유를 설명하세요.",
+        question: "Patience의 단위가 update가 아닌 이유는 무엇일까?",
         answerChecklist: ["evaluation events", "cadence", "updates differ"],
         requiredConcepts: ["early-stopping-state-machine"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Stop event와 best event를 구분하세요.",
+        question: "Stop event와 best event는 어떻게 다를까?",
         answerChecklist: [
           "stop when counter exceeds",
           "best on improvement",
@@ -20607,7 +20607,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Best artifact에 model 외 필요한 항목을 쓰세요.",
+        question: "Best artifact에는 model 말고 어떤 항목이 필요할까?",
         answerChecklist: [
           "optimizer",
           "scheduler",
@@ -20621,7 +20621,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Maximize metric에 맞게 transition inequality를 바꾸세요.",
+        question: "Maximize metric이라면 transition inequality를 어떻게 바꿔야 할까?",
         answerChecklist: [
           "greater than best plus delta",
           "direction explicit",
@@ -20632,7 +20632,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Cadence 100과 1000 update의 P=2 budget 차이를 계산하세요.",
+        question: "Cadence가 100 update일 때와 1000 update일 때 P=2의 budget은 얼마나 다를까?",
         answerChecklist: [
           "200 or 2000 update intervals",
           "not equivalent",
@@ -20643,7 +20643,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Shallow state_dict reference failure fixture를 설계하세요.",
+        question: "Shallow state_dict reference의 failure fixture는 어떻게 설계할까?",
         answerChecklist: [
           "save reference",
           "continue updates",
@@ -20656,7 +20656,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Early-stopping release receipt를 작성하세요.",
+        question: "Early-stopping release receipt는 어떻게 작성할까?",
         answerChecklist: [
           "metric/direction",
           "delta",
@@ -20679,14 +20679,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Early Stopping — but when?",
         href: "https://pubmed.ncbi.nlm.nih.gov/12662814/",
         problem:
-          "Validation trajectory에서 generalization과 training cost를 맞바꾸는 stopping criterion을 비교합니다.",
+          "Validation trajectory에서 generalization과 training cost를 맞바꾸는 stopping criterion을 비교한다.",
         contribution:
-          "여러 automatic criterion의 empirical comparison과 trade-off를 제시합니다.",
+          "여러 automatic criterion의 empirical comparison과 trade-off를 내놓는다.",
         assumptions:
-          "논문의 tasks·cross-validation measurement·criterion 정의입니다.",
-        evidenceScope: "보고된 generalization/time comparison 범위입니다.",
+          "논문의 tasks·cross-validation measurement·criterion 정의다.",
+        evidenceScope: "보고된 generalization/time comparison의 범위다.",
         notClaim:
-          "특정 patience와 min_delta가 현대 architecture의 보편 default라는 뜻은 아닙니다.",
+          "특정 patience와 min_delta가 현대 architecture의 보편 default라는 뜻은 아니다.",
         sectionId: "paper-early-stopping",
       },
     ],
@@ -20694,84 +20694,84 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/label-smoothing": {
     entryLevel: true,
     entryNote:
-      "One-hot vector와 uniform vector를 각각 그린 뒤 ε mixture·cross-entropy·Mixup 조합으로 진행합니다.",
+      "One-hot vector와 uniform vector를 각각 그린 뒤 ε mixture·cross-entropy·Mixup 조합으로 나아간다.",
     coreIdea:
-      "Uniform label smoothing은 one-hot target의 1−ε를 유지하고 ε를 K-class uniform distribution으로 나눠 soft target을 만듭니다. Cross-entropy는 이 질량으로 class log probability를 가중하며 다른 soft-target 기법과 겹치면 최종 distribution을 직접 계산합니다.",
+      "Uniform label smoothing은 one-hot target의 1−ε를 남기고 ε를 K-class uniform distribution으로 나눠 soft target을 만든다. Cross-entropy는 이 질량으로 class log probability를 가중하며, 다른 soft-target 기법과 겹치면 최종 distribution을 직접 계산한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "uniform-label-smoothing",
-        role: "One-hot과 uniform prior의 ε mixture를 정의합니다.",
+        role: "One-hot과 uniform prior의 ε mixture를 정의한다.",
       },
       {
         id: "soft-target-composition-audit",
-        role: "Mixup·CutMix·distillation과 조합한 최종 target을 검사합니다.",
+        role: "Mixup·CutMix·distillation과 조합한 최종 target을 검사한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "uniform-label-smoothing",
         sectionId: "target",
-        intuition: "정답표의 질량 일부를 모든 선택지에 조금씩 나눕니다.",
-        workedExample: "K=4,ε=.1,target c2이면 (.025,.925,.025,.025)입니다.",
+        intuition: "정답표의 질량 일부를 모든 선택지에 조금씩 나눈다.",
+        workedExample: "K=4,ε=.1,target c2이면 (.025,.925,.025,.025)다.",
         boundary:
-          "Uniform prior는 annotator confusion·class similarity의 실제 model이 아닙니다.",
+          "Uniform prior는 annotator confusion·class similarity의 실제 model이 아니다.",
         counterexample:
-          "Calibration metric은 좋아지지 않는데 accuracy만 오를 수 있습니다.",
+          "Calibration metric은 좋아지지 않는데 accuracy만 오를 수 있다.",
       },
       {
         id: "soft-target-composition-audit",
         sectionId: "composition",
         intuition:
-          "이미 부드러운 정답표에 다른 기법을 겹치면 최종 질량을 다시 계산합니다.",
+          "이미 부드러운 정답표에 다른 기법을 겹치면 최종 질량을 다시 계산한다.",
         workedExample:
-          "λ=.7 c1/c2 Mixup 뒤 ε=.1 smoothing은 (.655,.295,.025,.025)입니다.",
+          "λ=.7 c1/c2 Mixup 뒤 ε=.1 smoothing을 적용하면 (.655,.295,.025,.025)다.",
         boundary:
-          "Framework의 적용 순서·class weight·ignore index가 다르면 effective loss가 달라집니다.",
+          "Framework의 적용 순서·class weight·ignore index가 다르면 effective loss가 달라진다.",
         counterexample:
-          "Mixup target과 smoothing을 각각 loss에 따로 더하면 의도한 mixture와 다를 수 있습니다.",
+          "Mixup target과 smoothing을 각각 loss에 따로 더하면 의도한 mixture와 달라질 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "01 hard target",
-        relation: "One-hot과 class count를 정의합니다.",
+        relation: "One-hot과 class count를 정의한다.",
         concepts: ["cross-entropy-nll"],
       },
       {
         label: "02 uniform",
-        relation: "1/K prior와 ε를 분리합니다.",
+        relation: "1/K prior와 ε를 분리한다.",
         concepts: ["uniform-label-smoothing"],
       },
       {
         label: "03 loss",
-        relation: "Soft target으로 log probability를 가중합니다.",
+        relation: "Soft target으로 log probability를 가중한다.",
         concepts: ["cross-entropy-nll", "uniform-label-smoothing"],
       },
       {
         label: "04 composition",
-        relation: "다른 soft target 뒤 최종 질량을 audit합니다.",
+        relation: "다른 soft target을 적용한 뒤 최종 질량을 audit한다.",
         concepts: ["soft-target-composition-audit"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "K=4의 uniform prior를 쓰세요.",
+        question: "K=4의 uniform prior는 무엇인가?",
         answerChecklist: [".25 each", "sum 1"],
         requiredConcepts: ["uniform-label-smoothing"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "K=4,ε=.1,target c2의 smoothed target을 계산하세요.",
+        question: "K=4,ε=.1,target c2의 smoothed target은 얼마인가?",
         answerChecklist: [".025", ".925", ".025", ".025", "sum 1"],
         requiredConcepts: ["uniform-label-smoothing"],
         sectionId: "target",
       },
       {
         level: "basic",
-        question: "Target class도 ε/K를 받는 이유를 설명하세요.",
+        question: "Target class도 ε/K를 받는 이유는 무엇인가?",
         answerChecklist: [
           "keep 1-epsilon",
           "uniform includes target",
@@ -20782,7 +20782,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Soft-target cross-entropy가 무엇을 합하는지 설명하세요.",
+        question: "Soft-target cross-entropy는 무엇을 합하는가?",
         answerChecklist: [
           "all classes",
           "target mass",
@@ -20794,7 +20794,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Uniform smoothing과 annotator confusion model을 구분하세요.",
+        question: "Uniform smoothing과 annotator confusion model은 어떻게 다른가?",
         answerChecklist: [
           "uniform prior",
           "not class similarity",
@@ -20805,7 +20805,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "ε=0과 ε가 1에 가까울 때 target을 비교하세요.",
+        question: "ε=0일 때와 ε가 1에 가까울 때 target은 어떻게 다른가?",
         answerChecklist: [
           "epsilon zero one-hot",
           "near one near uniform",
@@ -20816,7 +20816,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "λ=.7 c1/c2 Mixup 뒤 ε=.1 smoothing target을 계산하세요.",
+        question: "λ=.7 c1/c2 Mixup 뒤 ε=.1 smoothing target은 얼마인가?",
         answerChecklist: [
           "mixed .7 .3 0 0",
           "times .9",
@@ -20828,7 +20828,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Smoothing·Mixup 2x2 ablation을 설계하세요.",
+        question: "Smoothing·Mixup 2x2 ablation은 어떻게 설계할까?",
         answerChecklist: [
           "none",
           "smoothing",
@@ -20845,7 +20845,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Class weight와 smoothing 적용 순서가 다른 fixture를 설계하세요.",
+          "Class weight와 smoothing의 적용 순서가 다른 fixture는 어떻게 설계할까?",
         answerChecklist: [
           "same logits",
           "same target",
@@ -20858,7 +20858,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Label-smoothing release receipt를 작성하세요.",
+        question: "Label-smoothing release receipt에는 무엇을 적어야 할까?",
         answerChecklist: [
           "K",
           "epsilon",
@@ -20882,32 +20882,32 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Rethinking the Inception Architecture for Computer Vision",
         href: "https://arxiv.org/abs/1512.00567",
         problem:
-          "Inception architecture scaling과 classification training regularization을 개선합니다.",
+          "Inception architecture scaling과 classification training regularization을 개선한다.",
         contribution:
-          "Inception-v3 changes와 one-hot target을 uniform prior와 섞는 label smoothing을 제시합니다.",
+          "Inception-v3 changes와, one-hot target을 uniform prior와 섞는 label smoothing을 제시한다.",
         assumptions:
-          "ImageNet·Inception·논문의 distributed training recipe입니다.",
+          "ImageNet·Inception·논문의 distributed training recipe다.",
         evidenceScope:
-          "논문의 classification 실험과 smoothing formulation 범위입니다.",
+          "논문의 classification 실험과 smoothing formulation 범위다.",
         notClaim:
-          "모든 calibration·class-imbalance·distillation 문제를 해결한다는 뜻은 아닙니다.",
+          "모든 calibration·class-imbalance·distillation 문제를 해결한다는 뜻은 아니다.",
         sectionId: "paper-label-smoothing",
       },
     ],
   },
   "ai/image-classification-pipeline": {
     coreIdea:
-      "이미지 분류 실험은 파일을 먼저 나누는 일이 아니라 배포에서 독립적으로 만날 identity를 정의하고, 그 group split과 class·input·model·quality·runtime 조건을 한 baseline receipt로 고정하는 일에서 시작합니다.",
+      "이미지 분류 실험은 파일부터 나누지 않고, 배포에서 따로따로 만날 identity를 먼저 정의한 뒤 그 group split과 class·input·model·quality·runtime 조건을 baseline receipt 하나에 고정하는 일에서 시작한다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "image-identity-group-split",
-        role: "같은 대상·원본·세션 파생 image를 한 group으로 묶어 split overlap을 막습니다.",
+        role: "같은 대상·원본·세션에서 파생된 image를 한 group으로 묶어 split overlap을 막는다.",
       },
       {
         id: "image-pipeline-baseline-receipt",
-        role: "Data·input·model·quality·runtime 조건을 하나의 재현 가능한 기준선으로 저장합니다.",
+        role: "Data·input·model·quality·runtime 조건을 재현 가능한 기준선 하나로 저장한다.",
       },
     ],
     conceptExplanations: [
@@ -20915,21 +20915,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "image-identity-group-split",
         sectionId: "identity",
         intuition:
-          "같은 사람을 여러 각도에서 찍은 사진은 파일이 여러 개여도 시험에서는 한 사람으로 취급해 한쪽 split에만 둡니다.",
+          "같은 사람을 여러 각도에서 찍은 사진은 파일이 여러 개여도 시험에서는 한 사람으로 보고 한쪽 split에만 둔다.",
         workedExample:
-          "상품 17의 원본과 세 crop은 모두 train, 처음 보는 상품 42의 views는 모두 validation에 두고 group set intersection이 비었는지 검사합니다.",
+          "상품 17의 원본과 crop 세 장은 모두 train에, 처음 보는 상품 42의 views는 모두 validation에 두고 group set intersection이 비었는지 검사한다.",
         boundary:
-          "Exact filename·hash만 검사하면 resize·compression·burst frame near-duplicate를 놓치며 random split은 미래·device deployment를 자동으로 모사하지 않습니다.",
+          "Exact filename·hash만 검사해서는 resize·compression·burst frame near-duplicate를 놓치고, random split은 미래·device deployment를 저절로 흉내 내지 않는다.",
       },
       {
         id: "image-pipeline-baseline-receipt",
         sectionId: "baseline",
         intuition:
-          "요리 결과를 비교하려면 재료 목록과 조리법뿐 아니라 같은 시식표와 조리 시간까지 한 영수증에 남겨야 합니다.",
+          "요리 결과를 비교하려면 재료 목록과 조리법만이 아니라 같은 시식표와 조리 시간까지 영수증 한 장에 남겨야 한다.",
         workedExample:
-          "Split digest, class map, 224 bicubic crop, ImageNet mean/std, weight revision, five seeds, macro recall, NLL, p95 latency를 baseline row에 저장합니다.",
+          "Split digest, class map, 224 bicubic crop, ImageNet mean/std, weight revision, five seeds, macro recall, NLL, p95 latency를 baseline row에 저장한다.",
         boundary:
-          "Checkpoint weight만 저장하면 class order·normalization·threshold를 복원할 수 없으며 실험마다 search budget이 다르면 model effect를 비교할 수 없습니다.",
+          "Checkpoint weight만 저장해서는 class order·normalization·threshold를 되살릴 수 없고, 실험마다 search budget이 다르면 model effect를 비교할 수 없다.",
       },
     ],
     conceptStages: [
@@ -21136,21 +21136,21 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/image-backbone-scaling": {
     coreIdea:
-      "이미지 Backbone은 픽셀을 재사용 가능한 표현으로 바꾸는 본체입니다. 같은 사진의 해상도를 높였을 때 CNN의 공간 위치와 ViT의 전역 attention 항목이 서로 다른 속도로 늘어나는 이유를 계산하고, 구조식과 실제 실행 시간을 구분합니다.",
+      "이미지 Backbone은 픽셀을 재사용할 수 있는 표현으로 바꾸는 본체다. 같은 사진의 해상도를 높였을 때 CNN의 공간 위치와 ViT의 전역 attention 항목이 서로 다른 속도로 늘어나는 까닭을 계산하고, 구조식과 실제 실행 시간을 구분한다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "resolution-compute-scaling",
-        role: "입력 한 변과 patch 수가 CNN의 공간 위치와 전역 attention 항목을 어떻게 키우는지 계산합니다.",
+        role: "입력 한 변과 patch 수가 CNN의 공간 위치와 전역 attention 항목을 어떻게 키우는지 계산한다.",
       },
       {
         id: "compound-model-scaling",
-        role: "Depth·width·resolution을 하나의 자원 단계에서 함께 움직이는 규칙을 읽습니다.",
+        role: "Depth·width·resolution을 한 자원 단계에서 함께 움직이는 규칙을 읽는다.",
       },
       {
         id: "backbone-budget-comparison",
-        role: "구조식으로 후보를 좁힌 뒤 같은 조건에서 품질·지연·처리량·메모리를 확인해야 하는 이유를 설명합니다.",
+        role: "구조식으로 후보를 좁힌 다음 같은 조건에서 품질·지연·처리량·메모리를 확인해야 하는 까닭을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -21158,31 +21158,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "resolution-compute-scaling",
         sectionId: "resolution-cost",
         intuition:
-          "사진 한 변을 두 배로 만들면 pixel은 네 배지만 모든 patch 쌍을 비교하는 칸은 열여섯 배가 됩니다.",
+          "사진 한 변을 두 배로 늘리면 pixel은 네 배지만, 모든 patch 쌍을 비교하는 칸은 열여섯 배가 된다.",
         workedExample:
-          "P=16에서 224px는 196 tokens, 448px는 784 tokens이고 pair entries는 38,416에서 614,656으로 증가합니다.",
+          "P=16에서 224px는 196 tokens, 448px는 784 tokens이고 pair entries는 38,416에서 614,656으로 늘어난다.",
         boundary:
-          "전역 attention의 score matrix만 센 값입니다. Local attention·projection·MLP·memory traffic을 생략했으므로 실제 지연과 같지 않습니다.",
+          "전역 attention의 score matrix만 센 값이다. Local attention·projection·MLP·memory traffic을 뺐으므로 실제 지연과 같지 않다.",
       },
       {
         id: "compound-model-scaling",
         sectionId: "compound-scaling",
         intuition:
-          "층수만 높이지 않고 층수·채널 수·입력 크기를 한 자원 단계에서 함께 조절합니다.",
+          "층수만 높이지 않고 층수·채널 수·입력 크기를 한 자원 단계에서 함께 조절한다.",
         workedExample:
-          "논문의 α=1.2, β=1.1, γ=1.15를 φ=1에 넣으면 1.2×1.1²×1.15²=1.92027로, convolutional compute가 약 두 배인 후보를 만듭니다.",
+          "논문의 α=1.2, β=1.1, γ=1.15를 φ=1에 넣으면 1.2×1.1²×1.15²=1.92027이 되어, convolutional compute가 약 두 배인 후보가 나온다.",
         boundary:
-          "EfficientNet의 convolutional compute 근사입니다. 다른 구조·가속기에서도 같은 비율이 최적이라는 정리가 아닙니다.",
+          "EfficientNet의 convolutional compute 근사다. 다른 구조·가속기에서도 같은 비율이 최적이라는 정리는 아니다.",
       },
       {
         id: "backbone-budget-comparison",
         sectionId: "budget-comparison",
         intuition:
-          "이론상 연산량만으로 모델을 고르지 않고, 같은 조건에서 확인한 품질·지연·처리량·메모리를 함께 봅니다.",
+          "이론상 연산량만 보고 모델을 고르지 않고, 같은 조건에서 확인한 품질·지연·처리량·메모리를 함께 본다.",
         workedExample:
-          "설명용 후보 A(.82·18ms·4.2GB), B(.84·24ms·5.1GB), C(.83·30ms·5.8GB)에서는 B가 C보다 세 축에서 모두 앞서므로 C를 제외합니다.",
+          "설명용 후보 A(.82·18ms·4.2GB), B(.84·24ms·5.1GB), C(.83·30ms·5.8GB) 가운데 B가 C보다 세 축 모두에서 앞서므로 C를 뺀다.",
         boundary:
-          "그림의 수치는 개념을 위한 가정입니다. FLOPs와 parameter 수는 실제 지연이 아니며, 서로 다른 pretraining 조건을 구조 차이로만 해석할 수 없습니다.",
+          "그림의 수치는 개념을 보이려는 가정이다. FLOPs와 parameter 수는 실제 지연이 아니며, pretraining 조건이 다른 결과를 구조 차이로만 해석할 수 없다.",
       },
     ],
     conceptStages: [
@@ -21211,7 +21211,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Backbone과 분류 head가 각각 무엇을 입력받아 무엇으로 바꾸는지 설명하세요.",
+          "Backbone과 분류 head가 각각 무엇을 입력받아 무엇으로 바꾸는지 설명하라.",
         answerChecklist: [
           "픽셀",
           "재사용 가능한 표현",
@@ -21224,7 +21224,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CNN의 local convolution과 ViT의 전역 attention은 공간 정보를 어떻게 다르게 섞나요?",
+          "CNN의 local convolution과 ViT의 전역 attention은 공간 정보를 어떻게 다르게 섞는가?",
         answerChecklist: [
           "주변 위치",
           "공유 kernel",
@@ -21237,7 +21237,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Patch 한 변이 16px일 때 224px와 448px 이미지의 token 수를 계산하세요.",
+          "Patch 한 변이 16px일 때 224px와 448px 이미지의 token 수를 계산하라.",
         answerChecklist: ["축당 14개", "196 tokens", "축당 28개", "784 tokens"],
         requiredConcepts: ["resolution-compute-scaling"],
         sectionId: "resolution-cost",
@@ -21245,7 +21245,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 한 변을 두 배로 할 때 CNN의 공간 위치와 전역 attention 항목 수는 각각 몇 배가 되나요?",
+          "입력 한 변을 두 배로 하면 CNN의 공간 위치와 전역 attention 항목 수는 각각 몇 배가 되는가?",
         answerChecklist: [
           "공간 위치 4배",
           "token 4배",
@@ -21258,7 +21258,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Compound scaling에서 φ·α·β·γ가 각각 무엇을 뜻하는지 설명하세요.",
+          "Compound scaling에서 φ·α·β·γ가 각각 무엇을 뜻하는지 설명하라.",
         answerChecklist: [
           "공통 단계",
           "depth 비율",
@@ -21272,7 +21272,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "224px에서 448px로 바꿀 때 38,416개 attention 항목이 614,656개가 되는 과정을 단위와 함께 계산하세요.",
+          "224px에서 448px로 바꿀 때 38,416개 attention 항목이 614,656개가 되는 과정을 단위와 함께 계산하라.",
         answerChecklist: [
           "224÷16=14 patches",
           "14²=196 tokens",
@@ -21287,7 +21287,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Attention 항목 수가 16배라는 계산만으로 실제 지연도 16배라고 말할 수 없는 이유를 설명하세요.",
+          "Attention 항목 수가 16배라는 계산만으로 실제 지연도 16배라고 말할 수 없는 까닭을 설명하라.",
         answerChecklist: [
           "score matrix만 계산",
           "QKV projection 생략",
@@ -21301,7 +21301,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "α=1.2, β=1.1, γ=1.15, φ=1일 때 αβ²γ²를 계산하고 결과가 무엇을 뜻하는지 설명하세요.",
+          "α=1.2, β=1.1, γ=1.15, φ=1일 때 αβ²γ²를 계산하고 결과가 무엇을 뜻하는지 설명하라.",
         answerChecklist: [
           "1.2×1.1²×1.15²",
           "1.92027",
@@ -21315,7 +21315,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "설명용 후보 A(.82·18ms·4.2GB), B(.84·24ms·5.1GB), C(.83·30ms·5.8GB) 가운데 C가 Pareto frontier에서 빠지는 이유를 설명하세요.",
+          "설명용 후보 A(.82·18ms·4.2GB), B(.84·24ms·5.1GB), C(.83·30ms·5.8GB) 가운데 C가 Pareto frontier에서 빠지는 까닭을 설명하라.",
         answerChecklist: [
           "B보다 품질이 낮음",
           "B보다 느림",
@@ -21328,7 +21328,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backbone 구조가 다른 두 결과를 비교할 때 pretraining 조건이 다르면 구조만의 효과라고 말할 수 없는 이유를 설명하세요.",
+          "Backbone 구조가 다른 두 결과를 비교할 때 pretraining 조건이 다르면 구조만의 효과라고 말할 수 없는 까닭을 설명하라.",
         answerChecklist: [
           "학습 데이터 범위",
           "학습량",
@@ -21381,17 +21381,17 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/image-training-stages": {
     coreIdea:
-      "하나의 학습 run에서 해상도와 임시 label을 한 번에 하나씩 바꾸고, checkpoint가 넘기는 상태와 update당 이미지 수를 함께 추적해야 각 단계가 결과를 바꾼 이유를 설명할 수 있습니다.",
+      "학습 run 하나에서 해상도와 임시 label을 한 번에 하나씩 바꾸고, checkpoint가 넘기는 상태와 update당 이미지 수를 함께 추적해야 각 단계가 결과를 바꾼 까닭을 설명할 수 있다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "resolution-stage-boundary",
-        role: "해상도를 바꿀 때 batch·optimizer·위치 상태를 넘겨받는 새 stage로 구분합니다.",
+        role: "해상도를 바꿀 때는 batch·optimizer·위치 상태를 넘겨받는 새 stage로 구분한다.",
       },
       {
         id: "confidence-gated-pseudo-label",
-        role: "약한 변형의 confidence를 통과한 이미지만 강한 변형의 loss에 넣습니다.",
+        role: "약한 변형의 confidence를 통과한 이미지만 강한 변형의 loss에 넣는다.",
       },
     ],
     conceptExplanations: [
@@ -21399,21 +21399,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "resolution-stage-boundary",
         sectionId: "resolution-stage",
         intuition:
-          "작은 사진에서 큰 사진으로 바꾸면 한 GPU가 보는 수와 이어받는 학습 상태가 달라지는 새 구간입니다.",
+          "작은 사진에서 큰 사진으로 바꾸면 GPU 하나가 보는 수와 이어받는 학습 상태가 달라지는 새 구간이다.",
         workedExample:
-          "img-cls-07은 160px에서 64×4×1=256장, 320px에서 16×4×4=256장을 한 update에 봅니다.",
+          "img-cls-07은 160px에서 64×4×1=256장, 320px에서 16×4×4=256장을 한 update에 본다.",
         boundary:
-          "effective batch가 같아도 픽셀 수·crop 분포·메모리와 연산량이 같아지는 것은 아닙니다.",
+          "effective batch가 같아도 픽셀 수·crop 분포·메모리·연산량까지 같아지는 것은 아니다.",
       },
       {
         id: "confidence-gated-pseudo-label",
         sectionId: "pseudo-label",
         intuition:
-          "약하게 바꾼 사진에서 확신한 임시 답만 골라 강하게 바꾼 같은 사진에서도 답을 유지하게 합니다.",
+          "약하게 바꾼 사진에서 확신한 임시 답만 골라, 강하게 바꾼 같은 사진에서도 그 답을 유지하게 한다.",
         workedExample:
-          "u-042의 약한 변형에서 신발 .96이 τ=.95를 넘어 통과하고, 강한 변형의 신발 .72가 −ln(.72)=.3285의 loss를 만듭니다.",
+          "u-042의 약한 변형에서 신발 .96이 τ=.95를 넘어 통과하고, 강한 변형의 신발 .72가 −ln(.72)=.3285의 loss를 만든다.",
         boundary:
-          "confidence는 정답 보장이 아니며, 범위 밖 이미지에서는 자신 있게 틀린 임시 label이 생길 수 있습니다.",
+          "confidence는 정답 보장이 아니며, 범위 밖 이미지에서는 자신 있게 틀린 임시 label이 생길 수 있다.",
       },
     ],
     conceptStages: [
@@ -21593,17 +21593,17 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/image-probability-decisions": {
     coreIdea:
-      "예측 pred-184의 logit (4,2,0)을 보정 집합에서 고른 T=1.5로 확률화하고, TTA와 두 model을 결합한 .6935를 신발 기준 .700과 비교해 검토 대기로 보내는 전 과정을 추적합니다.",
+      "예측 pred-184의 logit (4,2,0)을 보정 집합에서 고른 T=1.5로 확률화하고, TTA와 두 model을 결합한 .6935를 신발 기준 .700과 비교해 검토 대기로 보내기까지의 전 과정을 추적한다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "temperature-scaling-calibration",
-        role: "고정 logit의 argmax를 유지하며 보정 집합에서 고른 scalar temperature로 confidence 눈금을 맞춥니다.",
+        role: "고정 logit의 argmax를 유지하면서 보정 집합에서 고른 scalar temperature로 confidence 눈금을 맞춘다.",
       },
       {
         id: "image-inference-decision-contract",
-        role: "Calibration·TTA·model 결합·threshold의 순서와 값을 한 판정 정의로 묶습니다.",
+        role: "Calibration·TTA·model 결합·threshold의 순서와 값을 판정 정의 하나로 묶는다.",
       },
     ],
     conceptExplanations: [
@@ -21611,21 +21611,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "temperature-scaling-calibration",
         sectionId: "temperature",
         intuition:
-          "모든 class 점수를 같은 양수로 나눠 순서는 유지하고 confidence 눈금만 조정합니다.",
+          "모든 class 점수를 같은 양수로 나눠, 순서는 그대로 두고 confidence 눈금만 조정한다.",
         workedExample:
-          "설명용 보정 집합에서 평균 NLL .753인 T=1.5를 고른 뒤 logits (4,2,0)을 probability (.750,.198,.052)로 바꿉니다.",
+          "설명용 보정 집합에서 평균 NLL .753인 T=1.5를 고른 다음 logits (4,2,0)을 probability (.750,.198,.052)로 바꾼다.",
         boundary:
-          "Scalar T는 ranking·accuracy·class-specific 오류를 고치지 않으며 shift에서 다시 틀어질 수 있습니다.",
+          "Scalar T는 ranking·accuracy·class-specific 오류를 고치지 않으며, shift가 생기면 다시 틀어질 수 있다.",
       },
       {
         id: "image-inference-decision-contract",
         sectionId: "aggregation",
         intuition:
-          "한 model의 TTA를 먼저 평균하고 model끼리 결합한 뒤 threshold를 마지막에 적용합니다.",
+          "model 하나의 TTA를 먼저 평균하고 model끼리 결합한 뒤 threshold를 마지막에 적용한다.",
         workedExample:
-          "Model A의 TTA 평균 .725와 model B의 .620을 weights(.7,.3)로 합쳐 .6935를 만들고 신발 기준 .700과 비교합니다.",
+          "Model A의 TTA 평균 .725와 model B의 .620을 weights(.7,.3)로 합쳐 .6935를 만들고 신발 기준 .700과 비교한다.",
         boundary:
-          "Logit average와 probability average는 같지 않고 class order가 다른 outputs를 결합하면 의미가 무너집니다.",
+          "Logit average와 probability average는 같지 않고, class order가 다른 outputs를 결합하면 의미가 무너진다.",
       },
     ],
     conceptStages: [
@@ -21821,53 +21821,53 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/vision-transformer": {
     coreIdea:
-      "Vision Transformer는 image를 patch vector·shared projection·position signal·special token의 sequence로 바꿔 Transformer encoder에 전달합니다. DeiT·Swin·MAE는 이 입력 계약을 출발점으로 삼되 supervised data·고해상도 attention·label 없는 pretraining이라는 서로 다른 병목을 바꿉니다.",
+      "Vision Transformer는 image를 patch vector·shared projection·position signal·special token의 sequence로 바꿔 Transformer encoder에 넘긴다. DeiT·Swin·MAE는 이 입력 계약에서 출발하되 supervised data·고해상도 attention·label 없는 pretraining이라는 서로 다른 병목을 바꾼다.",
     assumedKnowledge: [
       {
         id: "image-tensor-layout",
-        role: "Image의 channel·height·width axis와 pixel coordinate를 구분합니다.",
+        role: "Image의 channel·height·width axis와 pixel coordinate를 구분한다.",
       },
       {
         id: "linear-map-matrix",
-        role: "펼친 patch vector를 D차원 token으로 투영하는 matrix를 읽습니다.",
+        role: "펼친 patch vector를 D차원 token으로 투영하는 matrix를 읽는다.",
       },
       {
         id: "self-attention",
-        role: "Patch token 사이 Q·K·V 관계와 N² score cost를 재사용합니다.",
+        role: "Patch token 사이의 Q·K·V 관계와 N² score cost를 다시 쓴다.",
       },
       {
         id: "transformer-block",
-        role: "Normalization·attention·MLP·residual encoder block을 재사용합니다.",
+        role: "Normalization·attention·MLP·residual encoder block을 다시 쓴다.",
       },
       {
         id: "cross-entropy-nll",
-        role: "Class label·teacher label·downstream objective의 CE를 계산합니다.",
+        role: "Class label·teacher label·downstream objective의 CE를 계산한다.",
       },
     ],
     introducedHere: [
       {
         id: "vit-patch-sequence-contract",
-        role: "H×W×C image를 N개 P×P patch와 D-dimensional position-aware sequence로 바꿉니다.",
+        role: "H×W×C image를 N개의 P×P patch와 D-dimensional position-aware sequence로 바꾼다.",
       },
       {
         id: "patch-convolution-equivalence",
-        role: "Patch linear projection과 kernel=stride=P Conv2d가 같은 dot product임을 보입니다.",
+        role: "Patch linear projection과 kernel=stride=P Conv2d가 같은 dot product임을 보인다.",
       },
       {
         id: "absolute-position-grid-resize",
-        role: "Special token을 분리하고 learned spatial positions를 2D interpolation합니다.",
+        role: "Special token을 떼어 두고 learned spatial positions를 2D interpolation한다.",
       },
       {
         id: "distillation-token-interface",
-        role: "Ground-truth와 teacher supervision을 token·head가 다른 두 경로로 분리합니다.",
+        role: "Ground-truth supervision과 teacher supervision을 token·head가 다른 두 경로로 나눈다.",
       },
       {
         id: "shifted-window-hierarchy",
-        role: "Local window cost와 shifted cross-window communication·patch merging을 연결합니다.",
+        role: "Local window cost를 shifted cross-window communication·patch merging과 연결한다.",
       },
       {
         id: "mae-visible-token-pretraining",
-        role: "Visible patch만 큰 encoder에 보내는 asymmetric masked-image pretraining을 계산합니다.",
+        role: "Visible patch만 큰 encoder에 보내는 asymmetric masked-image pretraining을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -21875,65 +21875,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "vit-patch-sequence-contract",
         sectionId: "patch-embedding",
         intuition:
-          "큰 사진을 작은 정사각 메모 카드로 나누고 각 카드를 같은 번역기로 숫자 vector에 바꾼 뒤 원래 자리표를 붙입니다.",
+          "큰 사진을 작은 정사각 메모 카드로 나누고, 카드마다 같은 번역기로 숫자 vector를 만든 뒤 원래 자리표를 붙인다.",
         workedExample:
-          "224×224×3 image, P=16이면 patch 196개, patch vector 768차원이며 [CLS]를 붙이면 encoder input은 197×D입니다.",
+          "224×224×3 image에 P=16이면 patch 196개, patch vector 768차원이며, [CLS]를 붙이면 encoder input은 197×D다.",
         boundary:
-          "H·W가 P로 나누어지지 않을 때 crop·resize·padding 정책이 필요하고 [CLS] 대신 mean pooling을 쓰는 model도 있습니다.",
+          "H·W가 P로 나누어지지 않으면 crop·resize·padding 정책이 필요하고, [CLS] 대신 mean pooling을 쓰는 model도 있다.",
       },
       {
         id: "patch-convolution-equivalence",
         sectionId: "patch-embedding",
         intuition:
-          "각 patch를 펼쳐 같은 matrix와 곱하는 일을 patch 크기의 도장을 stride만큼 옮겨 찍는 convolution으로 한 번에 수행합니다.",
+          "patch마다 펼쳐 같은 matrix를 곱하는 일을, patch 크기의 도장을 stride만큼 옮겨 찍는 convolution으로 한 번에 해낸다.",
         workedExample:
-          "P=2,C=1,D=3이면 2×2 patch vector의 세 projection columns를 Conv2d의 3개 2×2 kernels로 reshape하면 같은 three-coordinate output을 냅니다.",
+          "P=2,C=1,D=3이면 2×2 patch vector의 projection columns 셋을 Conv2d의 2×2 kernels 3개로 reshape해 같은 three-coordinate output을 낸다.",
         boundary:
-          "Kernel=stride=P·padding=0과 동일 flatten order에서만 성립하며 overlapping patch·padding·different bias는 다른 operator입니다.",
+          "Kernel=stride=P·padding=0이고 flatten order가 같을 때만 성립하며, overlapping patch·padding·different bias는 다른 operator다.",
         proofIdea:
-          "각 output coordinate의 두 식을 전개하면 같은 P²C input coordinates와 같은 weights의 dot product이며 grid position마다 같은 mapping을 반복합니다.",
+          "output coordinate마다 두 식을 전개하면 같은 P²C input coordinates와 같은 weights의 dot product이며, grid position마다 같은 mapping이 반복된다.",
         counterexample:
-          "Stride가 P/2이면 adjacent windows가 겹쳐 patch count와 읽는 coordinate가 달라지므로 non-overlapping patch matrix와 같은 sequence가 아닙니다.",
+          "Stride가 P/2이면 adjacent windows가 겹쳐 patch count와 읽는 coordinate가 달라지므로, non-overlapping patch matrix와 같은 sequence가 아니다.",
       },
       {
         id: "absolute-position-grid-resize",
         sectionId: "position-resize",
         intuition:
-          "14×14 지도에 적힌 위치 메모를 24×24 지도에 옮기되 지도 밖의 [CLS] 메모는 늘리지 않고 그대로 둡니다.",
+          "14×14 지도에 적힌 위치 메모를 24×24 지도에 옮기되, 지도 밖의 [CLS] 메모는 늘리지 않고 그대로 둔다.",
         workedExample:
-          "224px/P16의 196 patch positions를 14×14×D로 reshape하고 bicubic으로 24×24×D에 보간해 384px/P16의 576 positions를 만듭니다.",
+          "224px/P16의 196 patch positions를 14×14×D로 reshape하고 bicubic으로 24×24×D에 보간해 384px/P16의 576 positions를 만든다.",
         boundary:
-          "보간은 새 위치 관계를 학습하는 과정이 아니며 relative bias·RoPE·dynamic position model에는 같은 recipe를 적용하지 않습니다.",
+          "보간은 새 위치 관계를 학습하는 과정이 아니며, relative bias·RoPE·dynamic position model에는 같은 recipe를 적용하지 않는다.",
       },
       {
         id: "distillation-token-interface",
         sectionId: "architecture",
         intuition:
-          "한 학생에게 정답지를 읽는 답안 칸과 선생님의 답을 따라 쓰는 답안 칸을 따로 주고 두 채점 결과를 함께 학습합니다.",
+          "학생 한 명에게 정답지를 읽는 답안 칸과 선생님의 답을 따라 쓰는 답안 칸을 따로 주고, 두 채점 결과를 함께 학습시킨다.",
         workedExample:
-          "Class head CE(y,pcls)와 distillation head CE(yT,pdist)를 λ=.5로 섞고 inference 때 두 head의 결합 규칙도 checkpoint contract에 기록합니다.",
+          "Class head CE(y,pcls)와 distillation head CE(yT,pdist)를 λ=.5로 섞고, inference 때 두 head를 결합하는 규칙도 checkpoint contract에 기록한다.",
         boundary:
-          "Teacher의 pretraining data·오류·compute는 사라지지 않으며 hard·soft distillation과 head aggregation은 구현마다 구분해야 합니다.",
+          "Teacher의 pretraining data·오류·compute는 사라지지 않으며, hard·soft distillation과 head aggregation은 구현마다 구분해야 한다.",
       },
       {
         id: "shifted-window-hierarchy",
         sectionId: "architecture",
         intuition:
-          "한 회의에서는 가까운 자리끼리 이야기하고 다음 회의에서 좌석 경계를 반 칸 옮겨 이전 팀 사이에 정보가 흐르게 합니다.",
+          "한 회의에서는 가까운 자리끼리 이야기하고, 다음 회의에서 좌석 경계를 반 칸 옮겨 이전 팀 사이에 정보가 흐르게 한다.",
         workedExample:
-          "N=3136, M=7이면 global score proxy N² 대신 window proxy N·49를 쓰고 다음 block의 shift로 이전 window boundary를 가로지릅니다.",
+          "N=3136, M=7이면 global score proxy N² 대신 window proxy N·49를 쓰고, 다음 block의 shift로 이전 window boundary를 가로지른다.",
         boundary:
-          "한 local block에서 모든 token이 직접 연결되는 것은 아니며 kernel·memory layout 때문에 complexity 감소가 동일 latency 배수로 이어지지 않습니다.",
+          "local block 하나에서 모든 token이 직접 이어지는 것은 아니며, kernel·memory layout 때문에 complexity가 준 배수만큼 latency가 줄지는 않는다.",
       },
       {
         id: "mae-visible-token-pretraining",
         sectionId: "architecture",
         intuition:
-          "퍼즐 조각 75%를 가리고 남은 25%만 큰 추론기에 넣은 뒤 작은 복원기가 전체 그림을 맞추게 합니다.",
+          "퍼즐 조각의 75%를 가리고 남은 25%만 큰 추론기에 넣은 다음, 작은 복원기가 전체 그림을 맞추게 한다.",
         workedExample:
-          "N=196, ρ=.75이면 encoder는 49 visible tokens를 읽고 global score 항은 all-token encoder 대비 (49/196)²=1/16입니다.",
+          "N=196, ρ=.75이면 encoder는 49 visible tokens를 읽고, global score 항은 all-token encoder 대비 (49/196)²=1/16이다.",
         boundary:
-          "전체 cost에는 MLP·decoder·I/O가 남고 pixel reconstruction quality가 semantic representation quality와 항상 같지는 않습니다.",
+          "전체 cost에는 MLP·decoder·I/O가 남고, pixel reconstruction quality가 semantic representation quality와 늘 같지는 않다.",
       },
     ],
     conceptStages: [
@@ -24819,22 +24819,22 @@ export const ARTICLE_LEARNING: Readonly<
     entryLevel: true,
     recursiveTeaching: true,
     entryNote:
-      "상품 SKU-42의 정면 사진과 세 후보를 먼저 분류하고, 관계가 vector 계산으로 바뀌는 경로를 추적합니다. 벡터·loss를 모른다고 가정합니다.",
+      "상품 SKU-42의 정면 사진과 후보 셋을 먼저 가른 뒤, 그 관계가 vector 계산으로 바뀌는 길을 따라간다. 벡터와 loss는 모른다고 본다.",
     coreIdea:
-      "대조 학습은 loss 이름이 아니라 positive·negative·unknown 관계의 업무상 의미에서 시작합니다. 관계 근거와 변환 버전을 기록하고, 재사용할 encoder 표현 h와 loss가 직접 비교할 projection z를 구분합니다.",
+      "대조 학습은 loss 이름이 아니라 positive·negative·unknown 관계가 업무에서 무슨 뜻인지에서 시작한다. 관계 근거와 변환 버전을 적어 두고, 다시 쓸 encoder 표현 h와 loss가 직접 견줄 projection z를 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "contrastive-pair-semantics",
-        role: "Positive·negative·unknown 관계를 task 의미로 정의합니다.",
+        role: "Positive·negative·unknown 관계를 task의 뜻으로 정의한다.",
       },
       {
         id: "positive-transformation-invariance",
-        role: "Positive augmentation이 target 의미를 보존한다는 가정을 검사합니다.",
+        role: "Positive augmentation이 target의 뜻을 보존한다는 가정을 검사한다.",
       },
       {
         id: "projection-head-boundary",
-        role: "Downstream representation h와 loss 전용 projection z를 구분합니다.",
+        role: "Downstream representation h와 loss 전용 projection z를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -24842,83 +24842,83 @@ export const ARTICLE_LEARNING: Readonly<
         id: "contrastive-pair-semantics",
         sectionId: "overview",
         intuition:
-          "가까워질 pair·멀어질 pair·판단을 보류할 pair를 먼저 적습니다.",
+          "가까워질 pair, 멀어질 pair, 판단을 미룰 pair부터 적는다.",
         workedExample:
-          "SKU-42의 밝은 crop은 positive, SKU-77은 negative, 중복 여부 미확인 사진은 unknown입니다.",
+          "SKU-42의 밝은 crop은 positive, SKU-77은 negative, 중복 여부를 확인하지 못한 사진은 unknown이다.",
         boundary:
-          "다른 file이나 record라는 이유만으로 negative가 되지 않습니다.",
+          "file이나 record가 다르다는 이유만으로 negative가 되지는 않는다.",
         causalTrace: {
           answer:
-            "현재 업무가 보존할 의미가 같으면 positive, 반드시 구분해야 하면 negative, 근거가 부족하면 unknown으로 둡니다.",
+            "지금 업무가 남겨야 할 뜻이 같으면 positive, 반드시 가려내야 하면 negative, 근거가 모자라면 unknown으로 둔다.",
           followUpQuestion:
-            "같은 색 변화가 모든 업무에서 positive transformation이 될 수 있을까요?",
+            "같은 색 변화가 모든 업무에서 positive transformation이 될 수 있을까?",
           bottleneck:
-            "파일 ID나 record ID만 보면 중복 상품과 hidden positive를 잘못 negative로 만들 수 있습니다.",
+            "파일 ID나 record ID만 보면 중복 상품과 hidden positive를 negative로 잘못 만들 수 있다.",
           mechanism:
-            "두 sample ID와 relation·relation source·target·transformation revision을 하나의 pair receipt로 기록합니다.",
+            "sample ID 두 개와 relation·relation source·target·transformation revision을 pair receipt 하나에 적는다.",
           remainingCost:
-            "Human review 비용과 unknown 비율, relation source의 오류는 별도로 측정해야 합니다.",
+            "Human review 비용, unknown 비율, relation source의 오류는 따로 재야 한다.",
           decisionRule:
-            "관계 근거가 없으면 negative로 추정하지 않고 unknown으로 제외합니다.",
+            "관계 근거가 없으면 negative로 짐작하지 않고 unknown으로 뺀다.",
         },
       },
       {
         id: "positive-transformation-invariance",
         sectionId: "pair-contract",
-        intuition: "Positive로 묶은 변화는 모델이 무시해도 된다고 가르칩니다.",
+        intuition: "Positive로 묶은 변화는 모델에게 무시해도 된다고 가르치는 셈이다.",
         workedExample:
-          "상품 밝기 변화는 SKU를 보존하지만 병변 색 변화는 진단 label을 바꿀 수 있습니다.",
+          "상품 밝기가 바뀌어도 SKU는 그대로지만, 병변의 색이 바뀌면 진단 label이 달라질 수 있다.",
         boundary:
-          "Augmentation 이름이 같아도 domain별 label preservation은 다릅니다.",
+          "Augmentation 이름이 같아도 label preservation은 domain마다 다르다.",
         causalTrace: {
           answer:
-            "Transformation 전후가 같은 target을 가져야 positive pair로 사용할 수 있습니다.",
+            "Transformation 전후의 target이 같아야 positive pair로 쓸 수 있다.",
           followUpQuestion:
-            "올바른 pair를 encoder와 projection head에 넣으면 어느 vector를 비교하고 어느 vector를 배포할까요?",
+            "올바른 pair를 encoder와 projection head에 넣으면 어느 vector를 견주고 어느 vector를 배포하게 될까?",
           bottleneck:
-            "Augmentation 이름만 기록하면 어느 target에 대해 label이 보존되었다고 판단했는지 알 수 없습니다.",
+            "Augmentation 이름만 적으면 어느 target에서 label이 보존된다고 판단했는지 알 수 없다.",
           mechanism:
-            "같은 transformation을 서로 다른 task에 적용한 counterexample fixture로 label preservation을 검사합니다.",
+            "같은 transformation을 서로 다른 task에 거는 counterexample fixture로 label preservation을 검사한다.",
           remainingCost:
-            "드문 하위 집단과 실제 촬영 조건에서의 반례는 별도 표본 검토가 필요합니다.",
+            "드문 하위 집단과 실제 촬영 조건에서 나오는 반례는 표본을 따로 뽑아 검토해야 한다.",
           decisionRule:
-            "Target을 바꾸는 반례가 확인되면 해당 transformation을 positive 생성 경로에서 제외하거나 조건부로 제한합니다.",
+            "Target을 바꾸는 반례가 확인되면 그 transformation은 positive 생성 경로에서 빼거나 조건을 붙여 제한한다.",
         },
       },
       {
         id: "projection-head-boundary",
         sectionId: "projection",
         intuition:
-          "업무용 표현 h와 contrastive 채점용 표현 z를 서로 다른 artifact로 봅니다.",
+          "업무용 표현 h와 contrastive 채점용 표현 z는 서로 다른 artifact로 본다.",
         workedExample:
-          "Encoder h를 g로 z̃=(3,4)에 옮기고 normalize한 z=(.6,.8)에서 reference와 cosine .6을 계산합니다.",
+          "Encoder의 h를 g로 z̃=(3,4)에 옮기고, normalize한 z=(.6,.8)에서 reference와의 cosine .6을 계산한다.",
         boundary:
-          "학습 뒤 h와 z 중 무엇을 배포할지는 method contract에 남깁니다.",
+          "학습 뒤 h와 z 중 무엇을 배포할지는 method contract에 남긴다.",
         causalTrace: {
           answer:
-            "Encoder f는 재사용할 h를 만들고 projection g는 loss 공간 z̃를 만든 뒤 L2 normalization으로 방향만 비교합니다.",
+            "Encoder f는 다시 쓸 h를 만들고, projection g는 loss 공간의 z̃를 만든 뒤 L2 normalization으로 방향만 견준다.",
           followUpQuestion:
-            "한 원본의 두 view를 batch 후보 안에서 맞히게 하려면 어떤 분자와 분모가 필요할까요?",
+            "한 원본의 view 두 개를 batch 후보 안에서 맞히게 하려면 분자와 분모가 어떻게 생겨야 할까?",
           bottleneck:
-            "h와 z를 같은 embedding으로 부르면 학습 뒤 어느 vector를 평가하고 배포했는지 재현할 수 없습니다.",
+            "h와 z를 똑같이 embedding이라고 부르면 학습 뒤 어느 vector를 평가하고 배포했는지 다시 확인할 수 없다.",
           mechanism:
-            "Checkpoint metadata에 encoder output·projection output·normalization·comparison metric을 서로 다른 이름으로 기록합니다.",
+            "Checkpoint metadata에 encoder output, projection output, normalization, comparison metric을 서로 다른 이름으로 적는다.",
           remainingCost:
-            "Representation 차원·projection 구조·zero-norm 처리와 downstream 평가가 남습니다.",
+            "Representation 차원, projection 구조, zero-norm 처리, downstream 평가가 남는다.",
           decisionRule:
-            "Objective가 직접 쓰는 z와 서비스가 소비하는 h를 별도 artifact로 검증하고 handoff를 고정합니다.",
+            "Objective가 직접 쓰는 z와 서비스가 가져다 쓰는 h를 별도 artifact로 검증하고 handoff를 고정한다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "00 관계",
-        relation: "Task 의미로 positive·negative·unknown을 정의합니다.",
+        relation: "Task의 뜻에 따라 positive·negative·unknown을 정의한다.",
         concepts: ["contrastive-pair-semantics"],
       },
       {
         label: "01 반례",
-        relation: "Positive transformation의 label 보존 여부를 검사합니다.",
+        relation: "Positive transformation이 label을 보존하는지 검사한다.",
         concepts: [
           "positive-transformation-invariance",
           "contrastive-pair-semantics",
@@ -24926,12 +24926,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 표현",
-        relation: "입력을 재사용할 encoder representation h로 바꿉니다.",
+        relation: "입력을 다시 쓸 encoder representation h로 바꾼다.",
         concepts: ["projection-head-boundary"],
       },
       {
         label: "03 비교",
-        relation: "h를 loss 공간 z로 옮기고 handoff를 기록합니다.",
+        relation: "h를 loss 공간의 z로 옮기고 handoff를 기록한다.",
         concepts: ["projection-head-boundary"],
       },
     ],
@@ -26211,35 +26211,35 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/domain-finetuning": {
     entryLevel: false,
     entryNote:
-      "Distribution shift와 validation 선택 경계에서 출발해, 한 요청의 실패를 상태 저장 위치별로 분리합니다.",
+      "Distribution shift와 validation 선택 경계에서 출발해, 한 요청의 실패를 상태가 저장된 위치마다 나눈다.",
     coreIdea:
-      "도메인 적응은 현재 사실·언어 패턴·출력 행동·실행 제약 가운데 잘못된 상태의 위치를 찾고, hard requirement와 품질·예산을 통과하는 가장 작은 개입을 고르는 과정입니다.",
+      "도메인 적응은 현재 사실·언어 패턴·출력 행동·실행 제약 가운데 틀린 상태가 어디 있는지 찾고, hard requirement와 품질·예산을 통과하는 가장 작은 개입을 고르는 일이다.",
     assumedKnowledge: [
       {
         id: "covariate-label-concept-shift",
-        role: "Source와 target에서 input·label·label mechanism 중 무엇이 달라졌는지 분리하는 기준입니다.",
+        role: "Source와 target에서 input·label·label mechanism 가운데 무엇이 달라졌는지 가르는 기준이다.",
       },
       {
         id: "validation-selection-feedback",
-        role: "Validation을 후보 선택에 사용하고 독립 test를 최종 평가에 남기는 경계입니다.",
+        role: "Validation은 후보 선택에 쓰고 독립 test는 최종 평가에 남겨 두는 경계다.",
       },
     ],
     introducedHere: [
       {
         id: "domain-adaptation-state-diagnosis",
-        role: "관찰한 실패를 현재 사실·언어 패턴·출력 행동·실행 제약의 상태 위치로 분해합니다.",
+        role: "관찰한 실패를 현재 사실·언어 패턴·출력 행동·실행 제약이라는 상태 위치로 쪼갠다.",
       },
       {
         id: "retrieval-weight-behavior-boundary",
-        role: "요청 context·model weight·행동 update·runtime의 변경 책임을 구분합니다.",
+        role: "요청 context·model weight·행동 update·runtime의 변경 책임을 구분한다.",
       },
       {
         id: "minimum-domain-intervention-funnel",
-        role: "Hard requirement·target·general·cost 조건으로 후보를 줄입니다.",
+        role: "Hard requirement·target·general·cost 조건으로 후보를 좁힌다.",
       },
       {
         id: "domain-evidence-missing-state",
-        role: "현재 근거가 없을 때 추측하지 않고 관측 가능한 실패 상태로 끝냅니다.",
+        role: "현재 근거가 없으면 짐작하지 않고 눈에 보이는 실패 상태로 끝낸다.",
       },
     ],
     conceptExplanations: [
@@ -26247,52 +26247,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "domain-adaptation-state-diagnosis",
         sectionId: "diagnose",
         intuition:
-          "오답이라는 한 결과를 현재 자료·읽는 습관·답안 행동·실행 조건 중 어느 곳이 틀렸는지로 나눕니다.",
+          "오답이라는 결과 하나를, 현재 자료·읽는 습관·답안 행동·실행 조건 가운데 어디가 틀렸는지로 나눈다.",
         workedExample:
-          "오늘 규정은 RAG, 특허 문체는 continued pretraining, JSON schema는 SFT, VRAM은 runtime·PEFT 검토로 보냅니다.",
+          "오늘 규정은 RAG, 특허 문체는 continued pretraining, JSON schema는 SFT, VRAM은 runtime·PEFT 검토로 보낸다.",
         boundary:
-          "한 실패에 여러 상태 문제가 겹칠 수 있어 한 변화만 적용한 반례로 좁힙니다.",
+          "실패 하나에 상태 문제가 여럿 겹칠 수 있으니 한 가지만 바꾼 반례로 좁힌다.",
       },
       {
         id: "retrieval-weight-behavior-boundary",
         sectionId: "state-boundary",
         intuition:
-          "바뀌는 사실은 외부 context, 반복 언어는 weight, 원하는 행동은 supervised example에 둡니다.",
+          "바뀌는 사실은 외부 context에, 되풀이되는 언어는 weight에, 원하는 행동은 supervised example에 둔다.",
         workedExample:
-          "refund-policy-2026-10을 context에 넣고 model weight는 유지해 현재 답과 source revision을 반환합니다.",
+          "refund-policy-2026-10을 context에 넣고 model weight는 그대로 두면 현재 답과 source revision이 돌아온다.",
         boundary:
-          "SFT는 objective이고 LoRA는 update 범위라서 같은 축의 대안이 아닙니다.",
+          "SFT는 objective이고 LoRA는 update 범위라서 같은 축 위의 대안이 아니다.",
       },
       {
         id: "minimum-domain-intervention-funnel",
         sectionId: "candidates",
         intuition:
-          "점수가 큰 후보보다 반드시 지킬 조건을 통과한 작은 후보를 먼저 찾습니다.",
+          "점수가 큰 후보보다, 반드시 지킬 조건을 통과한 작은 후보를 먼저 찾는다.",
         workedExample:
-          "현재 근거 조건으로 5개를 2개로 줄이고 target·general 조건 뒤 cost 3 이하에서 RAG를 남깁니다.",
+          "현재 근거 조건으로 5개를 2개로 줄이고, target·general 조건을 건 뒤 cost 3 이하에서 RAG를 남긴다.",
         boundary:
-          "모든 점수와 임계값은 설명용 가정이며 실제 환경에서 다시 정해야 합니다.",
+          "점수와 임계값은 모두 설명용 가정이어서 실제 환경에서는 다시 정해야 한다.",
       },
       {
         id: "domain-evidence-missing-state",
         sectionId: "failure",
         intuition:
-          "현재 근거가 없으면 오래된 기억으로 답을 꾸미지 않고 실패를 보이는 상태로 끝냅니다.",
+          "현재 근거가 없으면 낡은 기억으로 답을 꾸미지 않고, 실패가 드러나는 상태로 끝낸다.",
         workedExample:
-          "검색 결과가 0건이거나 stale이면 evidence_status=missing을 기록하고 abstain합니다.",
-        boundary: "재시도·human review·사용자 문구는 별도 실무 결정입니다.",
+          "검색 결과가 0건이거나 stale이면 evidence_status=missing을 기록하고 abstain한다.",
+        boundary: "재시도·human review·사용자 문구는 실무에서 따로 정할 일이다.",
       },
     ],
     conceptStages: [
       {
         label: "01 Request",
-        relation: "현재 사실과 source revision을 요구하는 요청을 고정합니다.",
+        relation: "현재 사실과 source revision을 요구하는 요청을 고정한다.",
         concepts: ["domain-adaptation-state-diagnosis"],
       },
       {
         label: "02 Locate",
         relation:
-          "잘못된 상태가 context·weight·behavior·runtime 중 어디에 있는지 찾습니다.",
+          "틀린 상태가 context·weight·behavior·runtime 가운데 어디 있는지 찾는다.",
         concepts: [
           "domain-adaptation-state-diagnosis",
           "retrieval-weight-behavior-boundary",
@@ -26300,12 +26300,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Filter",
-        relation: "Hard requirement·품질·예산 순서로 후보를 줄입니다.",
+        relation: "Hard requirement, 품질, 예산 순서로 후보를 좁힌다.",
         concepts: ["minimum-domain-intervention-funnel"],
       },
       {
         label: "04 Fail visibly",
-        relation: "현재 근거가 없으면 관측 가능한 실패 상태로 끝냅니다.",
+        relation: "현재 근거가 없으면 눈에 보이는 실패 상태로 끝낸다.",
         concepts: ["domain-evidence-missing-state"],
       },
     ],
@@ -26313,7 +26313,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "오늘 규정·특허 문체·JSON·VRAM 실패를 네 상태 위치로 분류하세요.",
+          "오늘 규정, 특허 문체, JSON, VRAM 실패는 네 상태 위치 가운데 각각 어디에 속할까?",
         answerChecklist: [
           "external context",
           "weights",
@@ -26326,7 +26326,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "최신 규정에 RAG가 weight update보다 먼저인 이유를 설명하세요.",
+          "최신 규정에는 왜 weight update보다 RAG가 먼저일까?",
         answerChecklist: [
           "current revision",
           "source",
@@ -26338,7 +26338,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SFT와 PEFT가 같은 축의 용어가 아닌 이유를 설명하세요.",
+        question: "SFT와 PEFT는 왜 같은 축의 용어가 아닐까?",
         answerChecklist: [
           "objective",
           "update scope",
@@ -26350,7 +26350,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "다섯 후보를 hard requirement·품질·예산 순서로 줄이세요.",
+        question: "후보 다섯 개를 hard requirement, 품질, 예산 순서로 좁히면 무엇이 남을까?",
         answerChecklist: ["five", "two", "two", "RAG"],
         requiredConcepts: ["minimum-domain-intervention-funnel"],
         sectionId: "candidates",
@@ -26358,7 +26358,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "검색 결과 0건에서 현재 사실을 답하지 않는 이유를 설명하세요.",
+          "검색 결과가 0건일 때 현재 사실을 답하지 않는 까닭은 무엇일까?",
         answerChecklist: [
           "no evidence",
           "stale memory",
@@ -26371,7 +26371,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재 근거 조건을 가중 합계 점수보다 먼저 검사하는 이유를 설명하세요.",
+          "현재 근거 조건을 가중 합계 점수보다 먼저 검사하는 까닭은 무엇일까?",
         answerChecklist: [
           "hard requirement",
           "no compensation",
@@ -26384,7 +26384,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Freshness와 behavior 문제가 겹친 요청의 반례 실험을 설계하세요.",
+          "Freshness 문제와 behavior 문제가 겹친 요청에는 어떤 반례 실험을 짤까?",
         answerChecklist: [
           "RAG only",
           "SFT only",
@@ -26401,7 +26401,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hard requirement가 평균 점수로 상쇄되지 않는 후보 표를 만드세요.",
+          "Hard requirement가 평균 점수에 묻히지 않는 후보 표는 어떻게 만들까?",
         answerChecklist: [
           "current source",
           "target",
@@ -26415,7 +26415,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Evidence missing과 stale revision의 terminal state를 구분하세요.",
+          "Evidence missing과 stale revision의 terminal state는 어떻게 구분할까?",
         answerChecklist: [
           "retrieval result",
           "revision",
@@ -26429,7 +26429,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Prompt·RAG·continued pretraining·SFT·RAG+SFT 후보를 같은 validation과 예산으로 비교하는 receipt를 설계하세요.",
+          "Prompt·RAG·continued pretraining·SFT·RAG+SFT 후보를 같은 validation과 예산으로 견주는 receipt는 어떻게 짤까?",
         answerChecklist: [
           "same requests",
           "state changed",
@@ -26452,26 +26452,26 @@ export const ARTICLE_LEARNING: Readonly<
           "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
         href: "https://arxiv.org/abs/2005.11401",
         problem:
-          "Parametric model만으로 외부 지식과 provenance를 다루기 어려운 문제입니다.",
-        contribution: "검색한 non-parametric memory와 generator를 결합합니다.",
-        assumptions: "논문의 Wikipedia index·retriever·tasks·model입니다.",
+          "Parametric model만으로는 외부 지식과 provenance를 다루기 어렵다는 문제다.",
+        contribution: "검색해 온 non-parametric memory와 generator를 결합한다.",
+        assumptions: "논문의 Wikipedia index·retriever·tasks·model이다.",
         evidenceScope:
-          "논문 knowledge-intensive QA와 generation experiment 범위입니다.",
+          "논문의 knowledge-intensive QA와 generation 실험 범위다.",
         notClaim:
-          "모든 retrieval이 정확하거나 citation·freshness가 자동 보장된다는 뜻은 아닙니다.",
+          "모든 retrieval이 정확하다거나 citation·freshness가 저절로 보장된다는 뜻은 아니다.",
         sectionId: "evidence",
       },
       {
         title: "Don’t Stop Pretraining",
         href: "https://aclanthology.org/2020.acl-main.740/",
         problem:
-          "Broad pretraining 뒤에도 target domain·task의 unlabeled corpus 적응이 필요한지 평가합니다.",
+          "Broad pretraining을 한 뒤에도 target domain·task의 unlabeled corpus로 적응할 필요가 있는지 평가한다.",
         contribution:
-          "RoBERTa DAPT·TAPT를 네 domain과 여덟 classification task에서 비교합니다.",
-        assumptions: "논문의 corpus·model·tasks·training protocol입니다.",
-        evidenceScope: "ACL 2020 논문의 DAPT·TAPT 실험 범위입니다.",
+          "RoBERTa DAPT·TAPT를 네 domain, 여덟 classification task에서 견준다.",
+        assumptions: "논문의 corpus·model·tasks·training protocol이다.",
+        evidenceScope: "ACL 2020 논문의 DAPT·TAPT 실험 범위다.",
         notClaim:
-          "모든 decoder LLM과 도메인에서 RAG·SFT보다 우월하다는 뜻은 아닙니다.",
+          "모든 decoder LLM과 도메인에서 RAG·SFT보다 낫다는 뜻은 아니다.",
         sectionId: "evidence",
       },
       {
@@ -26479,24 +26479,24 @@ export const ARTICLE_LEARNING: Readonly<
           "Training language models to follow instructions with human feedback",
         href: "https://arxiv.org/abs/2203.02155",
         problem:
-          "Next-token pretraining만으로 사용자 의도에 맞는 행동을 보장하기 어렵습니다.",
+          "Next-token pretraining만으로는 사용자 의도에 맞는 행동을 보장하기 어렵다.",
         contribution:
-          "Human-written demonstration으로 supervised baseline을 학습합니다.",
-        assumptions: "논문의 annotator·prompt distribution·models입니다.",
-        evidenceScope: "InstructGPT의 SFT·preference pipeline 범위입니다.",
+          "사람이 쓴 demonstration으로 supervised baseline을 학습한다.",
+        assumptions: "논문의 annotator·prompt distribution·models다.",
+        evidenceScope: "InstructGPT의 SFT·preference pipeline 범위다.",
         notClaim:
-          "모든 domain schema·factuality·safety를 자동 해결한다는 뜻은 아닙니다.",
+          "모든 domain의 schema·factuality·safety가 저절로 풀린다는 뜻은 아니다.",
         sectionId: "evidence",
       },
       {
         title: "LoRA: Low-Rank Adaptation of Large Language Models",
         href: "https://arxiv.org/abs/2106.09685",
-        problem: "Task별 full fine-tuning의 parameter·storage 비용입니다.",
-        contribution: "Frozen weight에 저랭크 trainable update를 추가합니다.",
-        assumptions: "논문의 target modules·ranks·models·tasks입니다.",
-        evidenceScope: "논문의 parameter·quality·throughput 비교 범위입니다.",
+        problem: "task마다 full fine-tuning을 할 때 드는 parameter·storage 비용이다.",
+        contribution: "고정한 weight에 저랭크 trainable update를 덧붙인다.",
+        assumptions: "논문의 target modules·ranks·models·tasks다.",
+        evidenceScope: "논문의 parameter·quality·throughput 비교 범위다.",
         notClaim:
-          "Trainable parameter 감소가 모든 runtime memory·latency·품질을 개선한다는 뜻은 아닙니다.",
+          "Trainable parameter가 줄면 runtime memory·latency·품질이 다 좋아진다는 뜻은 아니다.",
         sectionId: "evidence",
       },
     ],
@@ -27212,26 +27212,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/sentence-embeddings": {
     entryLevel: true,
     entryNote:
-      "Encoder나 vector를 모른다고 가정하고 한 문장의 token state가 여러 줄로 나온다는 형태부터 시작합니다.",
+      "Encoder나 vector를 모른다고 보고, 한 문장의 token state가 여러 줄로 나온다는 모양부터 시작한다.",
     coreIdea:
-      "문장 임베딩은 valid token state를 checkpoint의 pooling·normalization으로 vector 하나로 만들고, positive·negative relation objective로 가까움의 의미를 학습한 artifact입니다. Cosine은 그 관계의 score이지 사실성 판정이 아닙니다.",
+      "문장 임베딩은 valid token state를 checkpoint의 pooling·normalization으로 vector 하나로 만들고, positive·negative relation objective로 가까움의 뜻을 학습한 artifact다. Cosine은 그 관계의 score일 뿐 사실성 판정이 아니다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "sentence-embedding-artifact",
-        role: "Token state에서 저장·비교 가능한 고정 길이 relation vector가 만들어지는 전체 형태를 설명합니다.",
+        role: "Token state에서 저장·비교할 수 있는 고정 길이 relation vector가 만들어지는 전체 모양을 설명한다.",
       },
       {
         id: "sentence-pooling-mask-contract",
-        role: "Padding을 제외한 합·valid count 평균·L2 normalization을 계산합니다.",
+        role: "Padding을 뺀 합, valid count 평균, L2 normalization을 계산한다.",
       },
       {
         id: "sentence-relation-objective-boundary",
-        role: "Vector를 만드는 pooling과 가까움의 의미를 학습하는 objective를 구분합니다.",
+        role: "Vector를 만드는 pooling과 가까움의 뜻을 학습하는 objective를 구분한다.",
       },
       {
         id: "embedding-similarity-score-boundary",
-        role: "Cosine score가 relation similarity만 말하며 사실성은 증명하지 않는 경계를 적용합니다.",
+        role: "Cosine score는 relation similarity만 말하고 사실성은 증명하지 않는다는 경계를 적용한다.",
       },
     ],
     conceptExplanations: [
@@ -27239,52 +27239,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sentence-embedding-artifact",
         sectionId: "overview",
         intuition:
-          "길이가 다른 문장을 같은 크기의 좌표표 한 장으로 접어 저장하고 비교합니다.",
+          "길이가 다른 문장을 같은 크기의 좌표표 한 장으로 접어 저장하고 견준다.",
         workedExample:
-          "다섯 token state를 mask·mean·normalization해 768차원 unit vector 한 개로 만듭니다.",
+          "다섯 token state를 mask·mean·normalization해 768차원 unit vector 하나를 만든다.",
         boundary:
-          "Vector가 생겼다는 사실만으로 가까움의 의미가 정해지지는 않습니다.",
+          "Vector가 생겼다는 사실만으로 가까움의 뜻이 정해지지는 않는다.",
       },
       {
         id: "sentence-pooling-mask-contract",
         sectionId: "pooling",
         intuition:
-          "여러 token 줄을 평균하되 batch shape용 빈 PAD 줄은 빼는 규칙입니다.",
+          "여러 token 줄을 평균하되 batch shape를 맞추려는 빈 PAD 줄은 빼는 규칙이다.",
         workedExample:
-          "(1,1),(3,1),(9,9)에 mask 1,1,0이면 합 (4,2), 평균 (2,1), norm sqrt5로 나눕니다.",
+          "(1,1),(3,1),(9,9)에 mask 1,1,0이면 합은 (4,2), 평균은 (2,1)이고 norm sqrt5로 나눈다.",
         boundary:
-          "CLS·mean·last-token 선택과 special-token 포함은 checkpoint recipe를 따라야 합니다.",
+          "CLS·mean·last-token 선택과 special-token 포함 여부는 checkpoint recipe를 따라야 한다.",
       },
       {
         id: "sentence-relation-objective-boundary",
         sectionId: "relation",
         intuition:
-          "종이를 한 장으로 접는 법과 그 종이끼리 어떤 기준으로 가까워질지는 다른 문제입니다.",
+          "종이를 한 장으로 접는 법과, 접은 종이끼리 어떤 기준으로 가까워질지는 다른 문제다.",
         workedExample:
-          "같은 pooling의 MLM baseline과 query-positive pair fine-tuned model을 retrieval validation에서 비교합니다.",
+          "같은 pooling을 쓰는 MLM baseline과 query-positive pair로 fine-tune한 model을 retrieval validation에서 견준다.",
         boundary:
-          "Paraphrase relation이 legal retrieval에도 자동으로 최적이라는 뜻은 아닙니다.",
+          "Paraphrase relation이 legal retrieval에도 저절로 최적이라는 뜻은 아니다.",
       },
       {
         id: "embedding-similarity-score-boundary",
         sectionId: "similarity",
         intuition:
-          "Cosine은 model이 배운 지도 위의 거리이지 문서의 진실 도장이나 최신성 보증이 아닙니다.",
+          "Cosine은 model이 배운 지도 위의 거리일 뿐, 문서의 진실 도장이나 최신성 보증이 아니다.",
         workedExample:
-          "q=(1,0), d=(.6,.8)이면 score .6이지만 d의 주장이 사실인지는 source 검증이 필요합니다.",
+          "q=(1,0), d=(.6,.8)이면 score는 .6이지만 d의 주장이 사실인지는 source로 검증해야 한다.",
         boundary:
-          "Calibration threshold도 target validation 밖으로 자동 이전하지 않습니다.",
+          "Calibration threshold도 target validation 밖으로 저절로 옮겨 가지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 States",
-        relation: "문장에서 token별 contextual state를 얻습니다.",
+        relation: "문장에서 token별 contextual state를 얻는다.",
         concepts: ["sentence-embedding-artifact"],
       },
       {
         label: "02 Pool",
-        relation: "PAD를 제외하고 한 vector로 줄입니다.",
+        relation: "PAD를 빼고 vector 하나로 줄인다.",
         concepts: [
           "sentence-pooling-mask-contract",
           "sentence-embedding-artifact",
@@ -27292,19 +27292,19 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Relate",
-        relation: "Positive·negative pair가 가까움의 의미를 정합니다.",
+        relation: "Positive·negative pair가 가까움의 뜻을 정한다.",
         concepts: ["sentence-relation-objective-boundary"],
       },
       {
         label: "04 Interpret",
-        relation: "Similarity가 주장할 수 있는 범위를 제한합니다.",
+        relation: "Similarity가 주장할 수 있는 범위를 제한한다.",
         concepts: ["embedding-similarity-score-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Token hidden state와 sentence embedding을 구분하세요.",
+        question: "Token hidden state와 sentence embedding은 어떻게 다른가?",
         answerChecklist: [
           "token row",
           "contextual",
@@ -27317,7 +27317,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Padding mask가 필요한 이유를 설명하세요.",
+        question: "Padding mask가 필요한 이유는 무엇인가?",
         answerChecklist: [
           "batch shape",
           "PAD no content",
@@ -27329,14 +27329,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "(1,1),(3,1),(9,9), mask 1,1,0의 masked mean을 계산하세요.",
+        question: "(1,1),(3,1),(9,9)에 mask 1,1,0이면 masked mean은 얼마일까?",
         answerChecklist: ["sum (4,2)", "count 2", "mean (2,1)", "PAD excluded"],
         requiredConcepts: ["sentence-pooling-mask-contract"],
         sectionId: "pooling",
       },
       {
         level: "basic",
-        question: "(2,1)을 L2-normalize하세요.",
+        question: "(2,1)을 L2-normalize하면 얼마일까?",
         answerChecklist: [
           "norm sqrt5",
           "divide",
@@ -27352,7 +27352,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Pooling과 relation objective를 구분하세요.",
+        question: "Pooling과 relation objective는 어떻게 다른가?",
         answerChecklist: [
           "reduce states",
           "fixed vector",
@@ -27365,7 +27365,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "q=(1,0), d=(.6,.8)의 cosine을 계산하고 해석 경계를 쓰세요.",
+        question: "q=(1,0), d=(.6,.8)의 cosine은 얼마이고, 그 값으로 무엇까지 말할 수 있는가?",
         answerChecklist: [
           "unit vectors",
           "dot product",
@@ -27378,7 +27378,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Mean·CLS pooling ablation을 설계하세요.",
+        question: "Mean·CLS pooling ablation은 어떻게 설계할까?",
         answerChecklist: [
           "same encoder",
           "same objective",
@@ -27396,7 +27396,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MLM pooling만으로 retrieval relation이 보장되지 않는 반례를 설계하세요.",
+          "MLM pooling만으로는 retrieval relation이 보장되지 않는다는 반례를 어떻게 만들까?",
         answerChecklist: [
           "same vector shape",
           "different objective",
@@ -27409,7 +27409,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Paraphrase와 question-answer relation 공간을 비교하세요.",
+        question: "Paraphrase 공간과 question-answer relation 공간은 어떻게 다른가?",
         answerChecklist: [
           "different positives",
           "same text may differ",
@@ -27422,7 +27422,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Sentence embedding release receipt를 작성하세요.",
+        question: "Sentence embedding release receipt에는 무엇을 적어야 할까?",
         answerChecklist: [
           "encoder",
           "pooling",
@@ -27459,22 +27459,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/bi-encoder-retrieval": {
     entryLevel: true,
     entryNote:
-      "검색 architecture를 모른다고 가정하고 query와 document를 함께 읽는 경우와 따로 읽는 경우부터 비교합니다.",
+      "검색 architecture를 모른다고 보고, query와 document를 함께 읽는 경우와 따로 읽는 경우부터 견준다.",
     coreIdea:
-      "Bi-encoder는 document vector를 corpus generation에서 미리 계산해 online query 사이에 재사용하고 ANN으로 candidate를 찾습니다. Reranker는 candidate 내부 순서만 바꾸므로 첫 단계 recall이 전체 pipeline의 상한입니다.",
+      "Bi-encoder는 corpus generation에서 document vector를 미리 계산해 online query 사이에 다시 쓰고, ANN으로 candidate를 찾는다. Reranker는 candidate 안의 순서만 바꾸므로 첫 단계의 recall이 pipeline 전체의 상한이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "offline-document-embedding-reuse",
-        role: "Document-side forward를 offline artifact로 옮겨 online 비용 구조를 바꿉니다.",
+        role: "Document 쪽 forward를 offline artifact로 옮겨 online 비용 구조를 바꾼다.",
       },
       {
         id: "retrieval-candidate-recall-ceiling",
-        role: "Candidate 밖 relevant document를 pure reranker가 복구할 수 없는 상한을 증명합니다.",
+        role: "Candidate 밖의 relevant document는 pure reranker가 되살리지 못한다는 상한을 증명한다.",
       },
       {
         id: "retrieve-rerank-composition",
-        role: "Recall-oriented retrieval과 precision-oriented pair scoring을 두 단계로 조합합니다.",
+        role: "recall을 노리는 retrieval과 precision을 노리는 pair scoring을 두 단계로 잇는다.",
       },
     ],
     conceptExplanations: [
@@ -27482,63 +27482,63 @@ export const ARTICLE_LEARNING: Readonly<
         id: "offline-document-embedding-reuse",
         sectionId: "offline-index",
         intuition:
-          "도서관 책 설명은 미리 색인하고 새 질문만 한 번 읽어 저장된 표와 비교합니다.",
+          "도서관의 책 설명은 미리 색인해 두고, 새 질문만 한 번 읽어 저장된 표와 견준다.",
         workedExample:
-          "문서 10,000개면 cross는 query마다 10,000 pair forwards, bi는 query forward 1회와 ANN search를 수행합니다.",
+          "문서가 10,000개면 cross는 query마다 pair forward 10,000번, bi는 query forward 1번과 ANN search를 한다.",
         boundary:
-          "Index build·memory·approximation loss가 사라지는 것은 아닙니다.",
+          "Index build, memory, approximation 손실이 사라지는 것은 아니다.",
       },
       {
         id: "retrieval-candidate-recall-ceiling",
         sectionId: "candidate",
         intuition:
-          "결선은 예선 통과자의 순서만 바꾸므로 예선에서 탈락한 정답을 우승시킬 수 없습니다.",
+          "결선은 예선을 통과한 사람의 순서만 바꾸니, 예선에서 떨어진 정답을 우승시킬 수는 없다.",
         workedExample:
-          "Relevant {A,B,C}, candidates {A,D,E,F,G}이면 pure reranker coverage 상한은 1/3입니다.",
+          "Relevant가 {A,B,C}, candidate가 {A,D,E,F,G}면 pure reranker의 coverage 상한은 1/3이다.",
         boundary:
-          "Sparse union이나 query expansion이 새 후보를 추가하면 단일 candidate-set 전제가 깨집니다.",
+          "Sparse union이나 query expansion이 새 후보를 더하면 candidate set이 하나라는 전제가 깨진다.",
         proofIdea:
-          "Reranker의 문서 집합이 candidate set의 subset이면 relevant set과의 교집합도 candidate relevant 교집합의 subset이므로 cardinality가 커질 수 없습니다.",
+          "Reranker의 문서 집합이 candidate set의 subset이면, relevant set과의 교집합도 candidate의 relevant 교집합에 속하므로 크기가 늘 수 없다.",
         counterexample:
-          "Dense candidate에는 A만 있지만 sparse retriever가 B를 가져와 두 집합을 union하면 B는 새 candidate가 되므로 pure reranking 상한을 그대로 적용할 수 없습니다.",
+          "Dense candidate에는 A만 있어도 sparse retriever가 B를 가져와 두 집합을 union하면 B는 새 candidate가 되니, pure reranking의 상한을 그대로 적용할 수 없다.",
       },
       {
         id: "retrieve-rerank-composition",
         sectionId: "reranking",
         intuition:
-          "넓고 빠른 예선으로 정답을 모은 뒤 작고 정교한 결선으로 위쪽 순서를 다듬습니다.",
+          "넓고 빠른 예선으로 정답을 모은 뒤, 작고 정교한 결선으로 위쪽 순서를 다듬는다.",
         workedExample:
-          "Retriever top-100을 만든 뒤 cross-encoder가 100 pair만 다시 읽어 top-10을 정합니다.",
+          "Retriever로 top-100을 만든 뒤 cross-encoder가 pair 100개만 다시 읽어 top-10을 정한다.",
         boundary:
-          "k 증가는 recall과 함께 reranking latency·context 비용도 높입니다.",
+          "k를 늘리면 recall이 오르지만 reranking latency와 context 비용도 높아진다.",
       },
     ],
     conceptStages: [
       {
         label: "01 Compare",
-        relation: "Pair-forward와 independent encoding을 구분합니다.",
+        relation: "Pair forward와 independent encoding을 구분한다.",
         concepts: ["offline-document-embedding-reuse"],
       },
       {
         label: "02 Precompute",
-        relation: "Document vectors를 corpus generation에 저장합니다.",
+        relation: "Document vector를 corpus generation에 저장한다.",
         concepts: ["offline-document-embedding-reuse"],
       },
       {
         label: "03 Retrieve",
-        relation: "ANN candidate coverage 상한을 측정합니다.",
+        relation: "ANN candidate의 coverage 상한을 잰다.",
         concepts: ["retrieval-candidate-recall-ceiling"],
       },
       {
         label: "04 Rerank",
-        relation: "Candidate 안에서 pair interaction으로 순서를 바꿉니다.",
+        relation: "Candidate 안에서 pair interaction으로 순서를 바꾼다.",
         concepts: ["retrieve-rerank-composition"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Cross-encoder와 bi-encoder 입력 형태를 구분하세요.",
+        question: "Cross-encoder와 bi-encoder는 입력 모양이 어떻게 다른가?",
         answerChecklist: [
           "joint pair",
           "independent",
@@ -27550,7 +27550,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "문서 10,000개에서 query당 online forward를 비교하세요.",
+        question: "문서 10,000개라면 query당 online forward는 각각 몇 번일까?",
         answerChecklist: [
           "cross 10000",
           "bi query one",
@@ -27562,7 +27562,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Offline index build에 남길 artifact를 쓰세요.",
+        question: "Offline index build에는 어떤 artifact를 남겨야 할까?",
         answerChecklist: [
           "corpus revision",
           "encoder",
@@ -27576,7 +27576,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Relevant {A,B,C}, candidates {A,D,E,F,G}의 coverage를 계산하세요.",
+          "Relevant {A,B,C}, candidate {A,D,E,F,G}의 coverage는 얼마일까?",
         answerChecklist: ["intersection A", "one", "three", "1/3", "ceiling"],
         requiredConcepts: ["retrieval-candidate-recall-ceiling"],
         sectionId: "candidate",
@@ -27584,7 +27584,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pure reranker가 candidate 밖 문서를 복구하지 못하는 이유를 설명하세요.",
+          "Pure reranker가 candidate 밖의 문서를 되살리지 못하는 까닭은 무엇일까?",
         answerChecklist: [
           "subset",
           "only reorder",
@@ -27596,7 +27596,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Retrieve-then-rerank 두 단계의 목적을 각각 쓰세요.",
+        question: "Retrieve-then-rerank의 두 단계는 각각 무엇을 노릴까?",
         answerChecklist: [
           "candidate recall",
           "small k",
@@ -27608,7 +27608,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Candidate k sweep 실험을 설계하세요.",
+        question: "Candidate k sweep 실험은 어떻게 설계할까?",
         answerChecklist: [
           "same corpus",
           "k values",
@@ -27625,7 +27625,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Sparse+dense candidate union이 상한 반례인 이유를 쓰세요.",
+        question: "Sparse+dense candidate union은 왜 상한의 반례가 될까?",
         answerChecklist: [
           "new candidates",
           "outside dense set",
@@ -27638,7 +27638,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Cross와 bi 품질·비용 비교를 설계하세요.",
+        question: "Cross와 bi의 품질·비용 비교는 어떻게 설계할까?",
         answerChecklist: [
           "same labels",
           "interaction",
@@ -27655,7 +27655,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Two-stage retrieval release receipt를 작성하세요.",
+        question: "Two-stage retrieval release receipt에는 무엇을 적어야 할까?",
         answerChecklist: [
           "corpus",
           "index generation",
@@ -27941,22 +27941,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/embedding-evaluation": {
     entryLevel: true,
     entryNote:
-      "Retrieval metric을 모른다고 가정하고 한 query에 정답 문서가 여러 개일 수 있다는 사례부터 시작합니다.",
+      "Retrieval metric을 모른다고 보고, query 하나에 정답 문서가 여러 개일 수 있다는 사례부터 시작한다.",
     coreIdea:
-      "Embedding 평가는 corpus revision과 multi-positive label snapshot을 먼저 고정하고 candidate coverage와 graded ranking을 Recall·NDCG로 나눈 뒤 required slice와 p95·memory·index size의 Pareto gate로 release합니다.",
+      "Embedding 평가는 corpus revision과 multi-positive label snapshot부터 고정하고, candidate coverage와 graded ranking을 Recall·NDCG로 나눈 뒤 필수 slice와 p95·memory·index size의 Pareto gate를 거쳐 release한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "embedding-label-snapshot",
-        role: "Corpus revision과 query별 positives·grades·annotator rule을 평가 artifact로 고정합니다.",
+        role: "Corpus revision과 query별 positive·grade·annotator rule을 평가 artifact로 고정한다.",
       },
       {
         id: "multipositive-retrieval-metrics",
-        role: "Relevant coverage와 graded ranking을 Recall@k·NDCG@k로 분리합니다.",
+        role: "Relevant coverage와 graded ranking을 Recall@k·NDCG@k로 나눈다.",
       },
       {
         id: "embedding-quality-cost-frontier",
-        role: "Required slice를 통과한 후보의 quality·p95·memory·storage Pareto frontier를 고릅니다.",
+        role: "필수 slice를 통과한 후보에서 quality·p95·memory·storage의 Pareto frontier를 고른다.",
       },
     ],
     conceptExplanations: [
@@ -27964,58 +27964,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "embedding-label-snapshot",
         sectionId: "labels",
         intuition:
-          "시험 답안지와 교과서 판본을 함께 봉인해 어느 문서들이 정답이었는지 보존합니다.",
+          "시험 답안지와 교과서 판본을 함께 봉인해, 어느 문서가 정답이었는지 남겨 둔다.",
         workedExample:
-          "Corpus c17에서 query q1 positives {A,B}, grades {3,2}, rule r4, unresolved {C}를 기록합니다.",
-        boundary: "Unlabeled document를 확정 negative로 단정하지 않습니다.",
+          "Corpus c17에서 query q1의 positive {A,B}, grade {3,2}, rule r4, 미해결 {C}를 기록한다.",
+        boundary: "label이 없는 document를 negative로 단정하지 않는다.",
       },
       {
         id: "multipositive-retrieval-metrics",
         sectionId: "metrics",
         intuition:
-          "정답 몇 개를 찾았는지와 중요한 정답을 얼마나 위에 놓았는지를 따로 채점합니다.",
+          "정답을 몇 개 찾았는지와, 중요한 정답을 얼마나 위에 놓았는지를 따로 채점한다.",
         workedExample:
-          "Relevant 4개 중 top-10에 3개면 Recall=.75이고 grades를 rank discount한 DCG를 IDCG로 나눕니다.",
+          "relevant 4개 가운데 top-10에 3개면 Recall=.75이고, grade를 순위로 할인한 DCG를 IDCG로 나눈다.",
         boundary:
-          "Tie·gain·IDCG=0 convention과 corpus snapshot을 고정해야 비교할 수 있습니다.",
+          "tie·gain·IDCG=0 convention과 corpus snapshot을 고정해야 서로 견줄 수 있다.",
       },
       {
         id: "embedding-quality-cost-frontier",
         sectionId: "release",
         intuition:
-          "필수 과목을 모두 통과한 뒤 더 느리고 크면서 품질도 낮은 후보를 제거합니다.",
+          "필수 과목을 모두 통과한 뒤, 더 느리고 크면서 품질까지 낮은 후보를 지운다.",
         workedExample:
-          "A .62/8ms/20GB가 B .61/10ms/25GB를 지배하지만 C .64/14ms/18GB와는 trade-off입니다.",
+          "A .62/8ms/20GB는 B .61/10ms/25GB를 지배하지만 C .64/14ms/18GB와는 trade-off다.",
         boundary:
-          "Leaderboard 평균이 production language·length·domain slice와 concurrency를 대신하지 않습니다.",
+          "Leaderboard 평균은 production의 language·length·domain slice와 concurrency를 대신하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 Snapshot",
-        relation: "Corpus와 query별 relevant set을 고정합니다.",
+        relation: "Corpus와 query별 relevant set을 고정한다.",
         concepts: ["embedding-label-snapshot"],
       },
       {
         label: "02 Cover",
-        relation: "Top-k가 relevant set을 얼마나 포함하는지 셉니다.",
+        relation: "Top-k가 relevant set을 얼마나 담는지 센다.",
         concepts: ["multipositive-retrieval-metrics"],
       },
       {
         label: "03 Rank",
-        relation: "Graded relevance를 rank discount로 채점합니다.",
+        relation: "graded relevance를 순위 할인으로 채점한다.",
         concepts: ["multipositive-retrieval-metrics"],
       },
       {
         label: "04 Release",
-        relation: "Required slice와 운영 비용 frontier를 통과합니다.",
+        relation: "필수 slice와 운영 비용 frontier를 통과한다.",
         concepts: ["embedding-quality-cost-frontier"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Corpus snapshot과 label snapshot을 구분하세요.",
+        question: "Corpus snapshot과 label snapshot은 어떻게 다른가?",
         answerChecklist: [
           "documents revision",
           "query positives",
@@ -28028,7 +28028,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Unlabeled를 확정 negative로 보면 안 되는 이유를 설명하세요.",
+        question: "label이 없는 문서를 negative로 확정하면 안 되는 까닭은 무엇일까?",
         answerChecklist: [
           "missing judgment",
           "hidden positive",
@@ -28040,21 +28040,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Relevant 4개 중 top-10에 3개일 때 Recall@10을 계산하세요.",
+        question: "relevant 4개 가운데 top-10에 3개일 때 Recall@10은 얼마일까?",
         answerChecklist: ["intersection 3", "denominator 4", ".75", "coverage"],
         requiredConcepts: ["multipositive-retrieval-metrics"],
         sectionId: "metrics",
       },
       {
         level: "basic",
-        question: "DCG에서 gain과 log discount가 하는 일을 설명하세요.",
+        question: "DCG에서 gain과 log discount는 각각 무슨 일을 할까?",
         answerChecklist: ["grade to gain", "rank", "lower discount", "sum"],
         requiredConcepts: ["multipositive-retrieval-metrics"],
         sectionId: "metrics",
       },
       {
         level: "basic",
-        question: "NDCG가 IDCG로 나누는 이유를 설명하세요.",
+        question: "NDCG는 왜 DCG를 IDCG로 나눠서 query끼리 비교할까?",
         answerChecklist: [
           "ideal order",
           "normalize",
@@ -28067,7 +28067,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Required slice 세 개와 운영 cost 세 개를 쓰세요.",
+        question: "필수 slice 세 가지와 운영 cost 세 가지는 무엇일까?",
         answerChecklist: [
           "language",
           "length",
@@ -28081,7 +28081,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Multi-positive annotation protocol을 설계하세요.",
+        question: "Multi-positive annotation protocol은 어떻게 설계할까?",
         answerChecklist: [
           "corpus revision",
           "rubric",
@@ -28095,7 +28095,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Recall과 NDCG가 반대로 움직이는 예를 만드세요.",
+        question: "Recall과 NDCG가 반대로 움직이는 예는 어떻게 만들까?",
         answerChecklist: [
           "same relevant count",
           "different rank",
@@ -28108,7 +28108,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "A·B·C의 Pareto dominance를 계산하세요.",
+        question: "A·B·C의 Pareto dominance는 어떻게 될까?",
         answerChecklist: [
           "same snapshot",
           "quality",
@@ -28122,7 +28122,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Embedding evaluation release receipt를 작성하세요.",
+        question: "Embedding evaluation release receipt에는 무엇을 적어야 할까?",
         answerChecklist: [
           "corpus",
           "labels",
@@ -28160,51 +28160,51 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/quantization": {
     coreIdea:
-      "Quantization은 연속 실수 하나를 scale·zero-point로 integer 눈금에 옮기고 round·clip한 뒤 근사 실수로 복원하는 표현 계약이며, rounding과 clipping의 원인을 분리해야 합니다.",
+      "Quantization은 연속 실수 하나를 scale·zero-point로 integer 눈금에 옮기고 round·clip한 뒤 근사 실수로 되돌리는 표현 계약이며, rounding과 clipping은 원인이 달라서 나눠 봐야 한다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "affine-uniform-quantizer",
-        role: "Scale·zero-point·round·clip·dequantize 순서로 code를 만듭니다.",
+        role: "Scale·zero-point·round·clip·dequantize 순서로 code를 만든다.",
       },
       {
         id: "quantization-rounding-clipping-error",
-        role: "Range 안 반올림과 밖 포화의 다른 오차를 구분합니다.",
+        role: "range 안의 반올림과 밖의 포화는 서로 다른 오차다.",
       },
     ],
     conceptExplanations: [
       {
         id: "affine-uniform-quantizer",
         sectionId: "affine-map",
-        intuition: "연속된 자를 일정 간격의 유한한 눈금표로 바꾸는 규칙입니다.",
-        workedExample: "s=.5,z=0,x=.7이면 q=1이고 복원값은 .5입니다.",
-        boundary: "FP8 exponent·mantissa format 전체를 설명하는 식은 아닙니다.",
+        intuition: "연속된 자를 일정 간격의 유한한 눈금표로 바꾸는 규칙이다.",
+        workedExample: "s=.5,z=0,x=.7이면 q=1이고 복원값은 .5다.",
+        boundary: "FP8의 exponent·mantissa format 전체를 설명하는 식은 아니다.",
       },
       {
         id: "quantization-rounding-clipping-error",
         sectionId: "error-shape",
         intuition:
-          "Range 안에서는 가까운 눈금으로, 밖에서는 끝 눈금으로 이동합니다.",
+          "range 안에서는 가까운 눈금으로, 밖에서는 끝 눈금으로 옮긴다.",
         workedExample:
-          "s=1, range [-2,1]에서 .7→1은 rounding이고 2→1은 clipping입니다.",
-        boundary: "s/2 bound는 nearest rounding과 range 안에서만 성립합니다.",
+          "s=1, range [-2,1]에서 .7→1은 rounding이고 2→1은 clipping이다.",
+        boundary: "s/2 bound는 nearest rounding이면서 range 안일 때만 성립한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 objects",
-        relation: "Codebook·scale·zero-point를 먼저 정의합니다.",
+        relation: "Codebook·scale·zero-point를 먼저 정의한다.",
         concepts: ["affine-uniform-quantizer"],
       },
       {
         label: "01 mapping",
-        relation: "나누기·이동·round·clip·복원 순서를 계산합니다.",
+        relation: "나누기·이동·round·clip·복원 순서로 계산한다.",
         concepts: ["affine-uniform-quantizer"],
       },
       {
         label: "02 error",
-        relation: "Range 안 rounding과 밖 clipping을 분리합니다.",
+        relation: "range 안의 rounding과 밖의 clipping을 나눠 본다.",
         concepts: [
           "affine-uniform-quantizer",
           "quantization-rounding-clipping-error",
@@ -28212,14 +28212,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 boundary",
-        relation: "Affine INT와 FP8 format 경계를 남깁니다.",
+        relation: "affine INT와 FP8 format의 경계를 남긴다.",
         concepts: ["quantization-rounding-clipping-error"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Codebook·scale·zero-point·code를 한 줄씩 정의하세요.",
+        question: "Codebook·scale·zero-point·code를 한 줄씩 정의해 보자.",
         answerChecklist: [
           "finite codes",
           "step width",
@@ -28232,7 +28232,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "s=.5,z=0,x=.7의 q와 복원값을 계산하세요.",
+        question: "s=.5,z=0,x=.7일 때 q와 복원값은 얼마일까?",
         answerChecklist: [
           "divide 1.4",
           "round 1",
@@ -28245,7 +28245,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Zero-point를 빼고 scale을 곱하는 이유를 설명하세요.",
+        question: "zero-point를 빼고 scale을 곱하는 이유는 무엇일까?",
         answerChecklist: [
           "undo integer offset",
           "restore float units",
@@ -28257,14 +28257,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Signed INT2 codebook과 signed convention을 쓰세요.",
+        question: "signed INT2 codebook과 signed convention을 적는다.",
         answerChecklist: ["four codes", "-2", "-1", "0", "1", "finite range"],
         requiredConcepts: ["affine-uniform-quantizer"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: ".7→1과 2→1의 오차 원인을 구분하세요.",
+        question: ".7→1과 2→1의 오차 원인은 어떻게 다를까?",
         answerChecklist: [
           "rounding",
           "clipping",
@@ -28278,7 +28278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Affine INT와 FP8을 같은 8-bit로 보면 안 되는 이유를 설명하세요.",
+          "affine INT와 FP8을 같은 8-bit로 보면 안 되는 이유는 무엇일까?",
         answerChecklist: [
           "integer grid",
           "exponent",
@@ -28292,7 +28292,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Range를 넓힐 때 rounding과 clipping이 어떻게 교환되는지 설명하세요.",
+          "range를 넓히면 rounding과 clipping은 어떻게 맞바뀔까?",
         answerChecklist: [
           "same code count",
           "larger scale",
@@ -28306,7 +28306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Asymmetric zero-point 예를 만들고 encode·decode를 계산하세요.",
+          "비대칭 zero-point 예를 하나 만들어 encode·decode를 계산해 보자.",
         answerChecklist: [
           "nonzero z",
           "zero maps exactly",
@@ -28320,7 +28320,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "s/2 bound가 깨지는 반례 두 개를 쓰세요.",
+        question: "s/2 bound가 깨지는 반례를 두 개 적어 보자.",
         answerChecklist: [
           "clipping",
           "outlier distance",
@@ -28332,7 +28332,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Quantizer artifact receipt의 최소 항목을 설계하세요.",
+        question: "quantizer artifact receipt에 최소한 어떤 항목이 들어가야 할까?",
         answerChecklist: [
           "codebook",
           "signed range",
@@ -28353,45 +28353,45 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Transformer Engine FP8 Current Scaling",
         href: "https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/features/low_precision_training/fp8_current_scaling/fp8_current_scaling.html",
-        problem: "FP8의 제한된 dynamic range에서 tensor를 표현합니다.",
-        contribution: "E4M3·E5M2와 amax 기반 scaling 단계를 문서화합니다.",
-        assumptions: "Transformer Engine 2.16과 지원 GPU·shape입니다.",
-        evidenceScope: "FP8 format과 scaling recipe입니다.",
+        problem: "FP8의 제한된 dynamic range에서 tensor를 표현한다.",
+        contribution: "E4M3·E5M2와 amax 기반 scaling 단계를 문서로 남긴다.",
+        assumptions: "Transformer Engine 2.16과 지원 GPU·shape이다.",
+        evidenceScope: "FP8 format과 scaling recipe다.",
         notClaim:
-          "Affine INT와 같거나 모든 operator가 FP8이라는 뜻은 아닙니다.",
+          "affine INT와 같다거나 모든 operator가 FP8이라는 뜻은 아니다.",
         sectionId: "paper-transformer-engine-fp8",
       },
     ],
   },
   "ai/ptq-calibration": {
     coreIdea:
-      "PTQ calibration은 학습된 checkpoint를 고정하고 representative inputs로 scale sharing과 range를 정한 뒤 별도 traffic slice에서 saturation·task regression·fallback을 검증해 deployable artifact를 만드는 절차입니다.",
+      "PTQ calibration은 학습된 checkpoint를 고정하고 representative input으로 scale 공유 범위와 range를 정한 다음, 따로 떼어 둔 traffic slice에서 saturation·task regression·fallback을 검증해 배포할 수 있는 artifact를 만드는 절차다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "quantization-scale-granularity",
-        role: "Tensor·channel·group이 scale을 공유하는 범위를 정합니다.",
+        role: "tensor·channel·group 가운데 scale을 함께 쓰는 범위를 정한다.",
       },
       {
         id: "ptq-calibration-coverage",
-        role: "Layer·traffic slice별 saturation과 regression을 검사합니다.",
+        role: "layer·traffic slice별 saturation과 regression을 검사한다.",
       },
       {
         id: "ptq-vs-qat-tradeoff",
-        role: "PTQ와 QAT가 quantization error를 언제 다루는지의 경계를 고정합니다.",
+        role: "PTQ와 QAT가 quantization error를 언제 다루는지 경계를 고정한다.",
       },
       {
         id: "weight-vs-activation-quantization-target",
-        role: "Weight quantization과 activation quantization이 겨냥하는 대상을 구분합니다.",
+        role: "weight quantization과 activation quantization이 겨냥하는 대상을 구분한다.",
       },
       {
         id: "dynamic-vs-static-activation-quantization",
-        role: "Static quantization이 쓰는 calibration dataset과 dynamic quantization의 실행 시 계산을 대조합니다.",
+        role: "static quantization이 쓰는 calibration dataset과 dynamic quantization의 실행 시 계산을 대조한다.",
       },
       {
         id: "outlier-activation-and-handling",
-        role: "Outlier activation이 만드는 saturation 문제와 SmoothQuant·AWQ의 outlier handling을 추가합니다.",
+        role: "outlier activation이 만드는 saturation 문제와 SmoothQuant·AWQ의 outlier handling을 더한다.",
       },
     ],
     conceptExplanations: [
@@ -28399,67 +28399,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "quantization-scale-granularity",
         sectionId: "scale-granularity",
         intuition:
-          "모든 값이 같은 자를 쓸지 작은 그룹마다 다른 자를 쓸지 정합니다.",
+          "모든 값이 같은 자를 쓸지 작은 그룹마다 다른 자를 쓸지 정한다.",
         workedExample:
-          "4096 weights를 group 128로 나누면 scale 32개가 필요합니다.",
+          "4096 weights를 group 128로 나누면 scale 32개가 필요하다.",
         boundary:
-          "작은 group이 항상 task quality나 kernel speed를 높이지 않습니다.",
+          "group이 작다고 task quality나 kernel speed가 늘 좋아지는 것은 아니다.",
       },
       {
         id: "ptq-calibration-coverage",
         sectionId: "coverage",
         intuition:
-          "연습 표본으로 만든 자가 실제 traffic에서도 넘치지 않는지 구간별로 봅니다.",
+          "연습 표본으로 만든 자가 실제 traffic에서도 넘치지 않는지 구간별로 본다.",
         workedExample:
-          "전체 0.01%여도 긴 한국어 layer 20이 4%면 worst slice는 실패 후보입니다.",
-        boundary: "낮은 saturation만으로 task quality를 보장하지 않습니다.",
+          "전체가 0.01%여도 긴 한국어 layer 20이 4%면 worst slice는 실패 후보다.",
+        boundary: "saturation이 낮다는 것만으로는 task quality가 보장되지 않는다.",
       },
       {
         id: "ptq-vs-qat-tradeoff",
         sectionId: "quantization-axes",
         intuition:
-          "이미 만든 물건을 배송 전에 한 번 재보정할지, 만드는 동안 오차를 보면서 다시 조립할지의 선택입니다.",
+          "이미 만든 물건을 배송 전에 한 번 재보정할지, 만드는 동안 오차를 보면서 다시 조립할지의 선택이다.",
         workedExample:
-          "같은 checkpoint를 PTQ는 calibration 표본만으로 변환하고, QAT는 수천 step을 다시 학습해 fake-quant 오차에 적응시킵니다.",
+          "같은 checkpoint를 PTQ는 calibration 표본만으로 변환하고, QAT는 수천 step을 다시 학습해 fake-quant 오차에 적응시킨다.",
         boundary:
-          "PTQ 실패가 곧 QAT 필요를 보장하지 않으며, QAT는 학습 데이터·compute 예산이 추가로 필요합니다.",
+          "PTQ가 실패했다고 QAT가 꼭 필요한 것은 아니며, QAT에는 학습 데이터와 compute 예산이 더 든다.",
       },
       {
         id: "weight-vs-activation-quantization-target",
         sectionId: "quantization-axes",
         intuition:
-          "고정된 물건과 매번 새로 오는 물건 중 어느 쪽을 낮은 정밀도로 다룰지 정합니다.",
+          "고정된 물건과 매번 새로 오는 물건 가운데 어느 쪽을 낮은 정밀도로 다룰지 정한다.",
         workedExample:
-          "Weight만 4bit로 저장하고 activation은 그대로 두면 weight-only quantization, 둘 다 8bit면 W8A8입니다.",
+          "weight만 4bit로 저장하고 activation은 그대로 두면 weight-only quantization이고, 둘 다 8bit면 W8A8이다.",
         boundary:
-          "Activation quantization은 weight quantization과 별개로 매 forward의 range 변화를 감당해야 합니다.",
+          "activation quantization은 weight quantization과 별개로 forward마다 바뀌는 range를 감당해야 한다.",
       },
       {
         id: "dynamic-vs-static-activation-quantization",
         sectionId: "dynamic-static-outliers",
         intuition:
-          "자를 미리 만들어 둘지 잴 때마다 새로 만들지의 선택이며, 미리 만든 자는 대표 표본으로 검증해야 합니다.",
+          "자를 미리 만들어 둘지 잴 때마다 새로 만들지의 선택이며, 미리 만든 자는 대표 표본으로 검증해야 한다.",
         workedExample:
-          "Static quantization은 calibration dataset 500개 표본의 관측 range로 scale을 고정하고, dynamic quantization은 매 호출마다 그 입력의 min/max를 다시 봅니다.",
+          "static quantization은 calibration dataset 500개 표본에서 관측한 range로 scale을 고정하고, dynamic quantization은 호출할 때마다 그 입력의 min/max를 다시 본다.",
         boundary:
-          "Calibration dataset이 실제 traffic slice를 덮지 못하면 static scale은 배포 후에도 갱신되지 않습니다.",
+          "calibration dataset이 실제 traffic slice를 덮지 못해도 static scale은 배포 뒤에 갱신되지 않는다.",
       },
       {
         id: "outlier-activation-and-handling",
         sectionId: "dynamic-static-outliers",
         intuition:
-          "한 channel만 유독 크면 그 channel이 전체 자의 눈금을 정해버려 나머지가 뭉개집니다.",
+          "한 channel만 유독 크면 그 channel이 전체 자의 눈금을 정해 버려 나머지가 뭉개진다.",
         workedExample:
-          "Activation 대부분이 [-2,2]인데 한 channel만 20까지 나가면 scale이 20 기준으로 커져 나머지 channel의 rounding error가 커집니다.",
+          "activation 대부분이 [-2,2]인데 한 channel만 20까지 나가면 scale이 20 기준으로 커져서 나머지 channel의 rounding error가 커진다.",
         boundary:
-          "Outlier handling은 난이도를 옮길 뿐 없애지 않으며, SmoothQuant·AWQ 모두 논문 조건 밖 model·bit width의 동일 품질을 보장하지 않습니다.",
+          "outlier handling은 난이도를 옮길 뿐 없애지 않으며, SmoothQuant·AWQ 모두 논문 조건 밖의 model·bit width에서 같은 품질을 보장하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 checkpoint",
         relation:
-          "Float checkpoint와 calibration data 역할을 분리하고, 학습 후 변환하는 PTQ와 학습 중 재보정하는 QAT의 경계를 정합니다.",
+          "float checkpoint와 calibration data의 역할을 나누고, 학습 뒤에 변환하는 PTQ와 학습 중에 재보정하는 QAT의 경계를 정한다.",
         concepts: [
           "affine-uniform-quantizer",
           "quantization-scale-granularity",
@@ -28469,7 +28469,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 observe",
         relation:
-          "공유 범위마다 tensor 통계를 모으고, weight·activation 중 어느 대상을 보는지와 scale을 언제 계산할지를 정합니다.",
+          "공유 범위마다 tensor 통계를 모으고, weight와 activation 중 어느 쪽을 보는지와 scale을 언제 계산할지를 정한다.",
         concepts: [
           "quantization-scale-granularity",
           "weight-vs-activation-quantization-target",
@@ -28479,7 +28479,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 validate",
         relation:
-          "분리된 layer·slice의 포화를 계산하고, outlier channel이 만드는 saturation을 별도로 봅니다.",
+          "나눠 둔 layer·slice의 포화를 계산하고, outlier channel이 만드는 saturation은 따로 본다.",
         concepts: [
           "quantization-rounding-clipping-error",
           "ptq-calibration-coverage",
@@ -28488,7 +28488,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Scale·packing·fallback을 artifact로 고정합니다.",
+        relation: "scale·packing·fallback을 artifact로 고정한다.",
         concepts: [
           "quantization-scale-granularity",
           "ptq-calibration-coverage",
@@ -28499,7 +28499,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PTQ에서 checkpoint·observer·calibration set·artifact를 정의하세요.",
+          "PTQ에서 checkpoint·observer·calibration set·artifact를 정의해 보자.",
         answerChecklist: [
           "frozen weights",
           "collect stats",
@@ -28512,7 +28512,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Per-tensor·per-channel·group scale을 비교하세요.",
+        question: "per-tensor·per-channel·group scale은 어떻게 다를까?",
         answerChecklist: [
           "sharing scope",
           "metadata",
@@ -28525,7 +28525,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "4096/group128의 group 수와 2+1 byte metadata를 계산하세요.",
+        question: "4096개를 group 128로 나누면 group 수와 2+1 byte metadata는 얼마일까?",
         answerChecklist: [
           "32 groups",
           "3 bytes each",
@@ -28538,7 +28538,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Calibration과 validation을 분리하는 이유를 설명하세요.",
+        question: "calibration과 validation을 나누는 이유는 무엇일까?",
         answerChecklist: [
           "scale selection",
           "unseen check",
@@ -28551,7 +28551,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Saturation indicator와 rate를 말로 풀이하세요.",
+        question: "saturation indicator와 rate를 말로 풀어 보자.",
         answerChecklist: [
           "outside range",
           "0 or 1",
@@ -28564,7 +28564,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "전체 0.01%·특정 slice 4%를 어떻게 해석할지 설명하세요.",
+        question: "전체 0.01%, 특정 slice 4%는 어떻게 해석해야 할까?",
         answerChecklist: [
           "average hides",
           "worst slice",
@@ -28577,7 +28577,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Group size를 줄이는 ablation receipt를 설계하세요.",
+        question: "group size를 줄이는 ablation receipt를 설계해 보자.",
         answerChecklist: [
           "same checkpoint",
           "group sizes",
@@ -28593,7 +28593,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Calibration 표본 보강과 layer bypass를 비교하는 실험을 설계하세요.",
+          "calibration 표본 보강과 layer bypass를 비교하는 실험을 설계해 보자.",
         answerChecklist: [
           "same validation",
           "worst layer",
@@ -28607,7 +28607,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "낮은 saturation인데 task가 나빠지는 반례를 만드세요.",
+        question: "saturation은 낮은데 task가 나빠지는 반례를 만들어 보자.",
         answerChecklist: [
           "important channel",
           "small element rate",
@@ -28620,7 +28620,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "PTQ release receipt를 작성하세요.",
+        question: "PTQ release receipt를 작성해 보자.",
         answerChecklist: [
           "base hash",
           "calibration slices",
@@ -28642,26 +28642,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "SmoothQuant",
         href: "https://proceedings.mlr.press/v202/xiao23c.html",
-        problem: "LLM activation outlier가 W8A8 PTQ를 어렵게 합니다.",
+        problem: "LLM activation outlier가 W8A8 PTQ를 어렵게 만든다.",
         contribution:
-          "동등한 channel scaling으로 난이도를 activation에서 weight로 옮깁니다.",
-        assumptions: "논문의 model·calibration·INT8 kernel 조건입니다.",
-        evidenceScope: "SmoothQuant 변환과 실험입니다.",
-        notClaim: "모든 model·bit width의 품질과 속도를 보장하지 않습니다.",
+          "동등한 channel scaling으로 난이도를 activation에서 weight로 옮긴다.",
+        assumptions: "논문의 model·calibration·INT8 kernel 조건이다.",
+        evidenceScope: "SmoothQuant 변환과 실험이다.",
+        notClaim: "모든 model·bit width의 품질과 속도를 보장하지 않는다.",
         sectionId: "paper-smoothquant",
       },
       {
         title: "AWQ",
         href: "https://arxiv.org/abs/2306.00978",
         problem:
-          "Weight-only PTQ에서 소수 salient weight를 잘못 다루면 품질이 크게 떨어집니다.",
+          "Weight-only PTQ에서 소수의 salient weight를 잘못 다루면 품질이 크게 떨어진다.",
         contribution:
-          "Activation 크기를 기준으로 channel마다 다른 scale을 줘 salient weight를 보호하는 channel-wise scaling을 제시합니다.",
-        assumptions: "논문의 model·calibration·kernel 조건입니다.",
+          "activation 크기를 기준으로 channel마다 다른 scale을 주어 salient weight를 지키는 channel-wise scaling을 제시한다.",
+        assumptions: "논문의 model·calibration·kernel 조건이다.",
         evidenceScope:
-          "AWQ 논문이 보고한 channel-wise scaling 변환과 그 실험 범위입니다.",
+          "AWQ 논문이 보고한 channel-wise scaling 변환과 그 실험 범위다.",
         notClaim:
-          "모든 model·bit width에서 동일 품질과 속도를 보장하지 않습니다.",
+          "모든 model·bit width에서 같은 품질과 속도를 보장하지 않는다.",
         sectionId: "paper-awq",
       },
     ],
@@ -28870,17 +28870,17 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/weight-only-quantization": {
     coreIdea:
-      "Weight-only quantization은 activation을 높은 precision으로 남기고 low-bit weight를 만들며, calibration activation에서 layer output을 보존하는 objective와 GPTQ·AWQ method, numerical format·execution profile·container를 서로 다른 층으로 구분합니다.",
+      "Weight-only quantization은 activation을 높은 precision으로 남기고 low-bit weight를 만든다. calibration activation에서 layer output을 지키는 objective와 GPTQ·AWQ method, numerical format·execution profile·container는 서로 다른 층으로 나눠 본다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "quantized-layer-output-reconstruction",
-        role: "XW와 XŴ의 layer output 차이를 최소화합니다.",
+        role: "XW와 XŴ의 layer output 차이를 최소화한다.",
       },
       {
         id: "quantization-method-format-boundary",
-        role: "Method·format·W/A/KV profile·container·kernel을 구분합니다.",
+        role: "method·format·W/A/KV profile·container·kernel을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -28888,42 +28888,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "quantized-layer-output-reconstruction",
         sectionId: "output-reconstruction",
         intuition:
-          "Weight 숫자보다 실제 input을 통과한 layer 답이 얼마나 변하는지 봅니다.",
+          "weight 숫자보다 실제 input을 통과한 layer의 답이 얼마나 변하는지를 본다.",
         workedExample:
-          "큰 activation channel의 같은 weight error는 output을 더 크게 바꿉니다.",
+          "큰 activation channel에서는 같은 weight error도 output을 더 크게 바꾼다.",
         boundary:
-          "한 layer reconstruction은 전체 autoregressive task loss와 같지 않습니다.",
+          "layer 하나의 reconstruction이 전체 autoregressive task loss와 같지는 않다.",
       },
       {
         id: "quantization-method-format-boundary",
         sectionId: "artifact-boundary",
         intuition:
-          "짐을 줄이는 방법·숫자 표기·짐 조합·상자·운반 장비를 구분합니다.",
+          "짐을 줄이는 방법·숫자 표기·짐 조합·상자·운반 장비를 구분한다.",
         workedExample:
-          "AWQ method, INT4 format, W4A16 profile, GGUF container입니다.",
+          "AWQ는 method, INT4는 format, W4A16은 profile, GGUF는 container다.",
         boundary:
-          "4-bit 파일명만으로 codebook·group·kernel·quality를 확정하지 않습니다.",
+          "4-bit라는 파일명만으로는 codebook·group·kernel·quality가 정해지지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 profile",
-        relation: "Weight-only와 activation·KV precision을 분리합니다.",
+        relation: "weight-only와 activation·KV precision을 나눈다.",
         concepts: ["quantization-method-format-boundary"],
       },
       {
         label: "01 objective",
-        relation: "Calibration activation으로 layer output error를 측정합니다.",
+        relation: "calibration activation으로 layer output error를 측정한다.",
         concepts: ["quantized-layer-output-reconstruction"],
       },
       {
         label: "02 method",
-        relation: "GPTQ와 AWQ의 다른 보정 경로를 비교합니다.",
+        relation: "GPTQ와 AWQ의 서로 다른 보정 경로를 비교한다.",
         concepts: ["quantized-layer-output-reconstruction"],
       },
       {
         label: "03 artifact",
-        relation: "Method에서 format·container·kernel까지 연결합니다.",
+        relation: "method에서 format·container·kernel까지 잇는다.",
         concepts: [
           "quantized-layer-output-reconstruction",
           "quantization-method-format-boundary",
@@ -28933,7 +28933,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Weight-only에서 줄어드는 tensor와 남는 tensor를 쓰세요.",
+        question: "weight-only에서 줄어드는 tensor와 그대로 남는 tensor는 무엇일까?",
         answerChecklist: [
           "weights low bit",
           "activations higher",
@@ -28947,7 +28947,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Layer-output reconstruction 식에서 W·W-hat·X·E가 각각 어떤 tensor인지, 서로 어떤 shape로 곱해지고 E가 output error로 어떻게 전파되는지 설명하세요.",
+          "layer-output reconstruction 식에서 W·W-hat·X·E는 각각 어떤 tensor이고, 어떤 shape로 곱해지며, E는 output error로 어떻게 전파될까?",
         answerChecklist: [
           "float weight",
           "quantized weight",
@@ -28960,7 +28960,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "왜 X를 weight error에 곱하는지 설명하세요.",
+        question: "weight error에 X를 곱하는 이유는 무엇일까?",
         answerChecklist: [
           "input frequency",
           "activation magnitude",
@@ -28973,7 +28973,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "GPTQ와 AWQ의 핵심 보정 차이를 말하세요.",
+        question: "GPTQ와 AWQ의 핵심 보정 차이는 무엇일까?",
         answerChecklist: [
           "second order",
           "column correction",
@@ -28986,7 +28986,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "AWQ·INT4·W4A16·GGUF를 분류하세요.",
+        question: "AWQ·INT4·W4A16·GGUF는 각각 어느 층에 속할까?",
         answerChecklist: [
           "method",
           "format",
@@ -28999,7 +28999,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "GGUF 이름만으로 모르는 항목을 쓰세요.",
+        question: "GGUF라는 이름만으로는 알 수 없는 항목을 적어 보자.",
         answerChecklist: [
           "method",
           "codebook",
@@ -29014,7 +29014,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "2x2 X와 두 error direction으로 output error 차이를 만드세요.",
+          "2x2 X와 error 방향 두 개로 output error의 차이를 만들어 보자.",
         answerChecklist: [
           "dimensions",
           "same weight norm",
@@ -29029,7 +29029,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Equivalent scaling이 float function을 유지하는 이유를 증명하세요.",
+          "equivalent scaling이 float 함수를 유지하는 이유를 증명해 보자.",
         answerChecklist: [
           "diagonal D",
           "D inverse",
@@ -29042,7 +29042,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "GPTQ와 AWQ를 같은 runtime에서 비교하는 실험을 설계하세요.",
+        question: "GPTQ와 AWQ를 같은 runtime에서 비교하는 실험을 설계해 보자.",
         answerChecklist: [
           "same base",
           "same bit group",
@@ -29060,7 +29060,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Weight-only artifact receipt를 작성하세요.",
+        question: "weight-only artifact receipt를 작성해 보자.",
         answerChecklist: [
           "base hash",
           "method revision",
@@ -29079,53 +29079,53 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "GPTQ",
         href: "https://arxiv.org/abs/2210.17323",
-        problem: "대형 model의 one-shot weight quantization입니다.",
-        contribution: "Approximate second-order blockwise 보정을 제시합니다.",
-        assumptions: "논문의 model·hardware·kernel 조건입니다.",
-        evidenceScope: "GPTQ algorithm과 실험입니다.",
-        notClaim: "모든 4-bit artifact의 고정 speedup이 아닙니다.",
+        problem: "대형 model의 one-shot weight quantization이다.",
+        contribution: "approximate second-order blockwise 보정을 제시한다.",
+        assumptions: "논문의 model·hardware·kernel 조건이다.",
+        evidenceScope: "GPTQ algorithm과 실험이다.",
+        notClaim: "모든 4-bit artifact에서 고정된 speedup이 난다는 뜻은 아니다.",
         sectionId: "paper-gptq",
       },
       {
         title: "AWQ",
         href: "https://arxiv.org/abs/2306.00978",
         problem:
-          "Salient activation channel에서 작은 weight error도 output을 크게 바꾸는 weight-only quantization 문제입니다.",
+          "salient activation channel에서는 작은 weight error도 output을 크게 바꾼다는 weight-only quantization의 문제다.",
         contribution:
-          "Calibration activation으로 salient channel을 찾고 equivalent scaling으로 effective quantization resolution을 높이는 방법을 제시합니다.",
+          "calibration activation으로 salient channel을 찾고, equivalent scaling으로 실질적인 quantization resolution을 높이는 방법을 제시한다.",
         assumptions:
-          "논문에 포함된 LLM/VLM checkpoint, calibration sample, W4 group·packing, TinyChat kernel과 device 조건입니다.",
+          "논문에 포함된 LLM/VLM checkpoint, calibration sample, W4 group·packing, TinyChat kernel과 device 조건이다.",
         evidenceScope:
-          "AWQ의 activation-aware search·scaling algorithm과 논문에 보고된 perplexity·zero-shot·TinyChat latency 결과 범위입니다.",
+          "AWQ의 activation-aware search·scaling algorithm과 논문이 보고한 perplexity·zero-shot·TinyChat latency 결과의 범위다.",
         notClaim:
-          "GPTQ와 같은 method이거나 임의의 4-bit container·GPU runtime에서 같은 품질·속도를 낸다는 뜻은 아닙니다.",
+          "GPTQ와 같은 method라거나 임의의 4-bit container·GPU runtime에서 같은 품질·속도를 낸다는 뜻은 아니다.",
         sectionId: "paper-awq",
       },
       {
         title: "GGUF specification",
         href: "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
-        problem: "Tensor와 typed metadata를 교환합니다.",
-        contribution: "Header·metadata·tensor layout을 규정합니다.",
-        assumptions: "사용하는 GGUF version과 tensor type입니다.",
-        evidenceScope: "Container semantics입니다.",
-        notClaim: "Method·quality·kernel을 보장하지 않습니다.",
+        problem: "tensor와 typed metadata를 주고받는다.",
+        contribution: "header·metadata·tensor layout을 규정한다.",
+        assumptions: "사용하는 GGUF version과 tensor type이다.",
+        evidenceScope: "GGUF container의 header와 tensor layout 의미 규칙까지만 다룬다.",
+        notClaim: "method·quality·kernel은 보장하지 않는다.",
         sectionId: "spec-gguf",
       },
     ],
   },
   "ai/quantized-model-deployment": {
     coreIdea:
-      "Quantized model 배포는 parameter count를 dtype별 weight bytes로 바꾸고 metadata·activation·KV/recurrent state·workspace·headroom을 따로 합산한 뒤 실제 low-bit operator 비율과 end-to-end trace로 capacity와 speed를 각각 release합니다.",
+      "Quantized model을 배포할 때는 parameter count를 dtype별 weight byte로 바꾼 뒤 metadata·activation·KV/recurrent state·workspace·headroom을 따로 더한다. 그런 다음 실제 low-bit operator 비율과 end-to-end trace를 보고 capacity와 speed를 각각 release한다.",
     entryLevel: true,
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "quantized-resident-memory-ledger",
-        role: "Weight 밖의 request·workspace memory를 함께 계산합니다.",
+        role: "Weight 말고도 request·workspace memory를 함께 계산한다.",
       },
       {
         id: "quantized-kernel-amdahl-bound",
-        role: "Low-bit kernel 비율이 전체 speedup을 제한함을 계산합니다.",
+        role: "Low-bit kernel 비율이 전체 speedup의 상한을 정한다는 것을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -29133,32 +29133,32 @@ export const ARTICLE_LEARNING: Readonly<
         id: "quantized-resident-memory-ledger",
         sectionId: "resident-ledger",
         intuition:
-          "창고의 weight 상자만 줄여도 작업대와 임시 보관 공간은 그대로 남습니다.",
+          "창고의 weight 상자를 줄여도 작업대와 임시 보관 공간은 그대로 남는다.",
         workedExample:
-          "Weights 14→3.5GB, metadata .3, activation+state 7, workspace+headroom 3이면 peak 24→13.8GB입니다.",
+          "Weights가 14→3.5GB로 줄어도 metadata .3, activation+state 7, workspace+headroom 3이 있으면 peak는 24→13.8GB다.",
         boundary:
-          "Context·batch·concurrency와 offload가 바뀌면 다시 계산합니다.",
+          "Context·batch·concurrency와 offload가 바뀌면 다시 계산해야 한다.",
       },
       {
         id: "quantized-kernel-amdahl-bound",
         sectionId: "runtime-release",
         intuition:
-          "전체 중 실제로 바뀐 구간만 빨라지고 sampling·communication·fallback처럼 바뀌지 않은 시간은 그대로 남아 전체 향상을 제한합니다.",
+          "빨라지는 것은 전체 가운데 실제로 바뀐 구간뿐이다. Sampling·communication·fallback처럼 바뀌지 않은 시간이 그대로 남아 전체 향상을 막는다.",
         workedExample:
-          "Baseline을 1로 두고 p=.6만 2배 빨라지면 남은 시간은 .4+.6/2=.7이므로 전체 상한은 1/.7=1.43배입니다.",
+          "Baseline을 1로 두고 p=.6만 2배 빨라지면 남는 시간은 .4+.6/2=.7이어서 전체 상한은 1/.7=1.43배다.",
         boundary:
-          "Batch·overlap·paging topology가 바뀌면 실행 schedule 자체가 달라지므로 기존 p를 재사용하지 않습니다.",
+          "Batch·overlap·paging topology가 바뀌면 실행 schedule 자체가 달라지므로 앞서 구한 p를 다시 쓰지 않는다.",
         proofIdea:
-          "Baseline total time을 1로 정규화하면 개선되지 않은 시간은 1-p이고, 개선되는 p 구간은 Sq배 빨라져 p/Sq가 됩니다. 개선 뒤 total time은 두 항의 합이며 speedup은 baseline time 1을 그 합으로 나눈 역수입니다.",
+          "Baseline 전체 시간을 1로 두면 개선되지 않는 시간은 1-p이고, 개선되는 p 구간은 Sq배 빨라져 p/Sq가 된다. 개선 뒤 전체 시간은 두 항의 합이며, speedup은 baseline 시간 1을 그 합으로 나눈 값이다.",
         counterexample:
-          "Quantization 덕분에 이전에는 memory에 들어가지 않던 batch가 들어가 paging이나 host transfer가 통째로 사라지면 단순히 기존 kernel 구간 p만 빨라진 것이 아닙니다. 이 경우 이전 Amdahl 분해를 재사용하지 않고 새 execution trace에서 p를 다시 측정합니다.",
+          "Quantization 덕분에 전에는 memory에 못 들어가던 batch가 들어가 paging이나 host transfer가 통째로 사라지면, 기존 kernel 구간 p만 빨라진 것이 아니다. 이때는 앞의 Amdahl 분해를 그대로 쓰지 않고 새 execution trace에서 p를 다시 잰다.",
       },
     ],
     conceptStages: [
       {
         label: "00 weight",
         relation:
-          "Parameter count와 dtype histogram으로 weight floor를 계산합니다.",
+          "Parameter count와 dtype histogram으로 weight 바닥값을 계산한다.",
         concepts: [
           "quantization-method-format-boundary",
           "quantized-resident-memory-ledger",
@@ -29166,18 +29166,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 state",
-        relation: "Activation·KV·recurrent state를 workload별로 더합니다.",
+        relation: "Activation·KV·recurrent state를 workload별로 더한다.",
         concepts: ["quantized-resident-memory-ledger"],
       },
       {
         label: "02 peak",
         relation:
-          "Workspace·allocator·headroom을 더해 GPU admission을 판단합니다.",
+          "Workspace·allocator·headroom까지 더해 GPU에 받아들일지 판단한다.",
         concepts: ["quantized-resident-memory-ledger"],
       },
       {
         label: "03 runtime",
-        relation: "실제 low-bit operator fraction으로 speedup을 검증합니다.",
+        relation: "실제 low-bit operator 비율로 speedup을 검증한다.",
         concepts: [
           "quantized-resident-memory-ledger",
           "quantized-kernel-amdahl-bound",
@@ -29187,7 +29187,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "27B weights를 BF16·FP8·INT4 raw GB로 계산하세요.",
+        question: "27B weights를 BF16·FP8·INT4로 담으면 raw GB는 각각 얼마일까?",
         answerChecklist: [
           "54GB",
           "27GB",
@@ -29201,7 +29201,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FP8 model label만으로 exact weight bytes를 확정할 수 없는 이유를 설명하세요.",
+          "FP8이라는 model 이름표만으로 정확한 weight byte를 확정할 수 없는 까닭은 무엇일까?",
         answerChecklist: [
           "mixed dtype",
           "exceptions",
@@ -29214,7 +29214,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Weight-only가 자동으로 줄이지 않는 memory를 쓰세요.",
+        question: "Weight-only quantization이 저절로 줄여 주지 않는 memory에는 무엇이 있을까?",
         answerChecklist: [
           "activation",
           "KV",
@@ -29228,7 +29228,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "14→3.5,.3,7,3GB 예의 두 peak와 절감을 계산하세요.",
+        question: "14→3.5, .3, 7, 3GB 예에서 두 peak와 절감량은 각각 얼마일까?",
         answerChecklist: [
           "24GB",
           "13.8GB",
@@ -29241,7 +29241,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "FP8 weights와 KV dtype을 분리해야 하는 이유를 설명하세요.",
+        question: "FP8 weights와 KV dtype을 따로 봐야 하는 까닭은 무엇일까?",
         answerChecklist: [
           "checkpoint dtype",
           "runtime cache",
@@ -29254,7 +29254,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "p=.6,Sq=2의 Amdahl speedup을 계산하세요.",
+        question: "p=.6, Sq=2일 때 Amdahl speedup은 얼마일까?",
         answerChecklist: [
           ".4 unchanged",
           ".3 accelerated",
@@ -29267,7 +29267,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "48GiB GPU admission 장부를 설계하세요.",
+        question: "48GiB GPU의 admission 장부는 어떻게 짤까?",
         answerChecklist: [
           "exact weights",
           "metadata",
@@ -29284,7 +29284,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hybrid attention model의 request state를 장부에 넣는 법을 설명하세요.",
+          "Hybrid attention model의 request state는 장부에 어떻게 넣을까?",
         answerChecklist: [
           "attention KV grows T",
           "recurrent fixed T",
@@ -29298,7 +29298,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "File 4배 축소인데 latency 1.1배인 trace를 진단하세요.",
+        question: "File은 4배 줄었는데 latency는 1.1배인 trace를 어떻게 진단할까?",
         answerChecklist: [
           "operator fraction",
           "fallback",
@@ -29313,7 +29313,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Quantized deployment release receipt를 작성하세요.",
+        question: "Quantized 배포의 release 기록에는 무엇을 적어야 할까?",
         answerChecklist: [
           "artifact hash",
           "dtype ledger",
@@ -29335,12 +29335,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Transformer Engine FP8 and FP4 primer",
         href: "https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/examples/fp8_primer.html",
-        problem: "Low-precision format·scale·hardware recipe를 연결합니다.",
-        contribution: "FP8·MXFP8·NVFP4 지원 경계를 문서화합니다.",
-        assumptions: "Transformer Engine 2.16과 대상 GPU입니다.",
-        evidenceScope: "지원 recipe·format·shape입니다.",
+        problem: "Low-precision format·scale·hardware recipe를 연결한다.",
+        contribution: "FP8·MXFP8·NVFP4의 지원 경계를 문서로 남긴다.",
+        assumptions: "Transformer Engine 2.16과 대상 GPU가 전제다.",
+        evidenceScope: "지원 recipe·format·shape까지만 근거가 된다.",
         notClaim:
-          "Model label만으로 모든 operator가 해당 kernel을 쓴다는 뜻은 아닙니다.",
+          "Model 이름표에 적혀 있다고 모든 operator가 해당 kernel을 쓴다는 뜻은 아니다.",
         sectionId: "paper-transformer-engine-fp8",
       },
     ],
@@ -29348,18 +29348,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/pruning": {
     entryLevel: true,
     entryNote:
-      "Weight·mask·density를 처음 본다고 가정하고 숫자 하나와 0/1 표에서 시작합니다.",
+      "Weight·mask·density를 처음 본다고 치고 숫자 하나와 0/1 표에서 출발한다.",
     coreIdea:
-      "Pruning의 첫 계약은 0을 많이 쓰는 것이 아니라 제거 대상·분모·removal unit·runtime consumer를 한 generation으로 고정하는 것입니다.",
+      "Pruning에서 먼저 정할 것은 0을 많이 쓰는 일이 아니라 제거 대상·분모·removal unit·runtime consumer를 한 generation으로 묶는 일이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pruning-mask-sparsity",
-        role: "Binary mask에서 남은 비율과 제거 비율을 계산합니다.",
+        role: "Binary mask에서 남긴 비율과 지운 비율을 계산한다.",
       },
       {
         id: "pruning-removal-unit-runtime-contract",
-        role: "Weight·N:M group·channel 제거가 어떤 artifact와 kernel로 이어지는지 구분합니다.",
+        role: "Weight·N:M group·channel 제거가 각각 어떤 artifact와 kernel로 이어지는지 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -29367,36 +29367,36 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pruning-mask-sparsity",
         sectionId: "mask-shape",
         intuition:
-          "전등마다 사용할지 표시하는 0/1 스위치를 붙이고 꺼 둔 비율을 셉니다.",
-        workedExample: "10개 중 mask 1이 4개면 density .4, sparsity .6입니다.",
+          "전등마다 쓸지 말지를 적는 0/1 스위치를 붙이고, 꺼 둔 비율을 센다.",
+        workedExample: "10개 가운데 mask 1이 4개면 density는 .4, sparsity는 .6이다.",
         boundary:
-          "Dense tensor의 숫자 0은 sparse artifact나 제거된 계산을 자동 의미하지 않습니다.",
+          "Dense tensor에 숫자 0이 있다고 sparse artifact가 생기거나 계산이 지워지는 것은 아니다.",
       },
       {
         id: "pruning-removal-unit-runtime-contract",
         sectionId: "removal-unit",
         intuition:
-          "낱개 부품·네 칸 묶음·통로 전체 중 무엇을 철거할지 정하면 운반 상자와 실행 장비도 달라집니다.",
+          "낱개 부품, 네 칸 묶음, 통로 전체 중 무엇을 철거할지 정하면 운반 상자와 실행 장비도 달라진다.",
         workedExample:
-          "Individual weight는 value+index, 2:4는 local pattern, channel은 줄어든 dense shape로 넘깁니다.",
+          "Individual weight는 value+index로, 2:4는 local pattern으로, channel은 줄어든 dense shape로 넘긴다.",
         boundary:
-          "같은 50%라도 removal unit과 target consumer가 다르면 저장·연산·latency 의미가 다릅니다.",
+          "같은 50%라도 removal unit과 target consumer가 다르면 저장·연산·latency의 뜻이 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Weight",
-        relation: "원래 weight와 숫자 0을 구분합니다.",
+        relation: "원래 weight와 숫자 0을 구분한다.",
         concepts: ["pruning-mask-sparsity"],
       },
       {
         label: "01 Mask",
-        relation: "Binary mask를 적용해 제거 연결을 표시합니다.",
+        relation: "Binary mask를 적용해 지운 연결을 표시한다.",
         concepts: ["pruning-mask-sparsity"],
       },
       {
         label: "02 Unit",
-        relation: "Weight·N:M group·channel 중 제거 단위를 고릅니다.",
+        relation: "Weight·N:M group·channel 가운데 제거 단위를 고른다.",
         concepts: [
           "pruning-mask-sparsity",
           "pruning-removal-unit-runtime-contract",
@@ -29404,7 +29404,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Handoff",
-        relation: "Removal unit을 artifact와 runtime consumer로 넘깁니다.",
+        relation: "Removal unit을 artifact와 runtime consumer에게 넘긴다.",
         concepts: ["pruning-removal-unit-runtime-contract"],
       },
     ],
@@ -29412,14 +29412,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Weight 10개 중 4개를 남긴 mask의 density와 sparsity를 계산하세요.",
+          "Weight 10개 중 4개를 남긴 mask의 density와 sparsity는 각각 얼마일까?",
         answerChecklist: ["kept 4", "total 10", "density .4", "sparsity .6"],
         requiredConcepts: ["pruning-mask-sparsity"],
         sectionId: "mask-shape",
       },
       {
         level: "basic",
-        question: "Weight·mask·masked weight를 각각 정의하세요.",
+        question: "Weight, mask, masked weight는 각각 무엇일까?",
         answerChecklist: [
           "learned value",
           "binary selector",
@@ -29431,7 +29431,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Dense tensor의 숫자 0과 제거 연결이 다른 이유를 설명하세요.",
+        question: "Dense tensor의 숫자 0이 제거한 연결과 다른 까닭은 무엇일까?",
         answerChecklist: [
           "value only",
           "mask semantics",
@@ -29443,7 +29443,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Individual weight·2:4 group·channel 제거 단위를 비교하세요.",
+        question: "Individual weight, 2:4 group, channel 제거 단위는 어떻게 다를까?",
         answerChecklist: [
           "irregular index",
           "local pattern",
@@ -29455,7 +29455,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "전체 sparsity와 layer sparsity의 분모가 다른 예를 만드세요.",
+        question: "전체 sparsity와 layer sparsity의 분모가 다른 예를 만든다면?",
         answerChecklist: [
           "target tensors",
           "excluded layer",
@@ -29467,7 +29467,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Pruning handoff receipt의 최소 항목을 쓰세요.",
+        question: "Pruning handoff receipt에 최소한 무엇을 적어야 할까?",
         answerChecklist: [
           "base",
           "target tensor",
@@ -29482,7 +29482,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 50% mask 세 개를 unstructured·2:4·channel artifact로 분기하세요.",
+          "같은 50% mask 세 개를 unstructured·2:4·channel artifact로 어떻게 갈라 낼까?",
         answerChecklist: [
           "same count",
           "value index",
@@ -29499,7 +29499,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mask와 exported artifact가 다른 generation인 실패를 진단하세요.",
+          "Mask와 export한 artifact의 generation이 어긋난 실패는 어떻게 진단할까?",
         answerChecklist: [
           "generation mismatch",
           "wrong coordinates",
@@ -29513,7 +29513,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Embedding을 제외할 때 model-wide sparsity를 다시 계산하는 예를 만드세요.",
+          "Embedding을 뺄 때 model 전체 sparsity를 다시 계산하는 예를 만든다면?",
         answerChecklist: [
           "included count",
           "excluded count",
@@ -29526,7 +29526,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Sparsity가 늘었지만 latency가 그대로인 반례를 설명하세요.",
+        question: "Sparsity는 늘었는데 latency가 그대로인 반례는 어떤 것일까?",
         answerChecklist: [
           "dense storage",
           "dense GEMM",
@@ -30533,69 +30533,69 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/knowledge-distillation": {
     coreIdea:
-      "고전 지식 증류는 teacher와 student가 공유하는 class 또는 aligned feature interface를 먼저 고정하고 temperature soft target·hard-label anchor·KL 방향·feature bridge를 student-only 품질과 runtime으로 검증합니다.",
+      "고전 지식 증류는 teacher와 student가 함께 쓰는 class나 aligned feature interface를 먼저 고정한다. 그다음 temperature soft target, hard-label anchor, KL 방향, feature bridge를 student 단독의 품질과 runtime으로 검증한다.",
     assumedKnowledge: [
       {
         id: "probability-distribution",
-        role: "Teacher와 student의 class probability를 합이 1인 분포로 읽습니다.",
+        role: "Teacher와 student의 class probability는 합이 1인 분포로 읽는다.",
       },
       {
         id: "softmax-normalization",
-        role: "Logit과 temperature를 categorical probability·odds로 바꿉니다.",
+        role: "Logit과 temperature를 categorical probability와 odds로 바꾼다.",
       },
       {
         id: "cross-entropy-nll",
-        role: "Hard label과 generated response token의 negative log-likelihood를 계산합니다.",
+        role: "Hard label과 생성한 response token의 negative log-likelihood를 계산한다.",
       },
       {
         id: "kl-divergence",
-        role: "Teacher/student distribution의 방향성 있는 차이를 계산합니다.",
+        role: "Teacher와 student 분포의 방향이 있는 차이를 계산한다.",
       },
       {
         id: "gradient",
-        role: "Temperature에 따른 student-logit gradient scale을 읽습니다.",
+        role: "Temperature에 따라 student-logit gradient의 크기가 어떻게 달라지는지 읽는다.",
       },
       {
         id: "matrix-multiplication",
-        role: "Student hidden feature를 teacher dimension으로 projection합니다.",
+        role: "Student hidden feature를 teacher dimension으로 projection한다.",
       },
       {
         id: "train-validation-test",
-        role: "Teacher/recipe 선택과 마지막 independent evaluation을 분리합니다.",
+        role: "Teacher와 recipe를 고르는 일과 마지막 독립 평가를 나눈다.",
       },
     ],
     introducedHere: [
       {
         id: "distillation-signal-interface",
-        role: "Logit·feature·sequence·self-teacher 중 공유 가능한 supervision을 고릅니다.",
+        role: "Logit·feature·sequence·self-teacher 가운데 함께 쓸 수 있는 supervision을 고른다.",
       },
       {
         id: "temperature-soft-target",
-        role: "Temperature에 따른 class odds와 non-target probability를 계산합니다.",
+        role: "Temperature에 따른 class odds와 non-target probability를 계산한다.",
       },
       {
         id: "hard-soft-distillation-objective",
-        role: "Ground-truth CE와 teacher KL을 alpha로 혼합합니다.",
+        role: "Ground-truth CE와 teacher KL을 alpha로 섞는다.",
       },
       {
         id: "distillation-temperature-gradient-scale",
-        role: "큰 T에서 soft-target gradient가 약해지는 1/T² 관계를 설명합니다.",
+        role: "큰 T에서 soft-target gradient가 약해지는 1/T² 관계를 설명한다.",
       },
       {
         id: "distillation-kl-direction",
-        role: "Forward·reverse KL의 expectation과 penalty 차이를 구분합니다.",
+        role: "Forward KL과 reverse KL의 expectation과 penalty 차이를 구분한다.",
       },
       {
         id: "feature-distillation-alignment",
-        role: "Layer·position·dimension을 projection으로 맞춰 feature loss를 계산합니다.",
+        role: "Layer·position·dimension을 projection으로 맞춰 feature loss를 계산한다.",
       },
       {
         id: "teacher-student-distillation-framework",
-        role: "Teacher/student 역할과 knowledge distillation 전체 절차의 이름을 고정합니다.",
+        role: "Teacher와 student의 역할, 그리고 knowledge distillation이라는 절차 전체의 뜻을 정한다.",
       },
       {
         id: "distillation-scope-taxonomy",
-        role: "Task-specific distillation과 capability distillation을 목표 범위로 구분합니다.",
+        role: "Task-specific distillation과 capability distillation을 목표 범위로 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -30603,92 +30603,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "distillation-signal-interface",
         sectionId: "overview",
         intuition:
-          "두 사람이 같은 답안 번호를 공유하면 확률표를 비교할 수 있고, 단어 사전이 다르면 완성된 문장으로 가르쳐야 하는 것처럼 공통 interface에 맞춰 신호를 고릅니다.",
+          "두 사람이 같은 답안 번호를 쓰면 확률표를 바로 비교할 수 있고, 단어 사전이 다르면 완성된 문장으로 가르쳐야 하는 것처럼 공통 interface에 맞춰 신호를 고른다.",
         workedExample:
-          "같은 1000-class classifier는 logits KL을 쓸 수 있지만 tokenizer가 다른 두 LLM은 vocabulary index가 달라 teacher 문자열을 student tokenizer로 재encode하는 sequence objective가 자연스럽습니다.",
+          "같은 1000-class classifier라면 logits KL을 쓸 수 있다. Tokenizer가 다른 두 LLM은 vocabulary index가 달라, teacher 문자열을 student tokenizer로 다시 encode하는 sequence objective가 자연스럽다.",
         boundary:
-          "Teacher가 큰 것만으로 signal이 유효하지 않으며 target domain quality·calibration·rights와 student capacity를 먼저 확인합니다.",
+          "Teacher가 크다고 signal이 유효해지는 것은 아니다. Target domain quality, calibration, rights, student capacity부터 확인한다.",
       },
       {
         id: "temperature-soft-target",
         sectionId: "soft-target",
         intuition:
-          "점수 차이를 큰 수로 나누면 1등은 유지되지만 2·3등과의 격차가 줄어 teacher가 무엇을 비슷하게 봤는지 드러납니다.",
+          "점수 차이를 큰 수로 나누면 1등은 그대로인데 2·3등과의 격차가 줄어, teacher가 무엇을 비슷하게 봤는지가 드러난다.",
         workedExample:
-          "Logit 차이 4의 class odds는 T=1에서 e^4≈54.6, T=2에서 e^2≈7.4입니다.",
+          "Logit 차이가 4면 class odds는 T=1에서 e^4≈54.6, T=2에서 e^2≈7.4다.",
         boundary:
-          "T는 순서를 바꾸지 않으며 teacher 오류·calibration을 고치지 않고 class/vocabulary support가 같은 경우를 가정합니다.",
+          "T는 순서를 바꾸지 않고 teacher의 오류나 calibration도 고치지 않는다. Class나 vocabulary의 support가 같을 때를 가정한다.",
       },
       {
         id: "hard-soft-distillation-objective",
         sectionId: "hard-soft-loss",
         intuition:
-          "실제 정답표를 버리지 않고 teacher가 알려 준 유사 class 관계를 보충 교재로 섞습니다.",
+          "실제 정답표는 그대로 두고, teacher가 알려 준 비슷한 class 사이 관계를 보충 교재로 섞는다.",
         workedExample:
-          "Alpha=0이면 ordinary CE, alpha=1이면 softened teacher KL만 남으며 중간 alpha는 두 gradient를 합칩니다.",
+          "Alpha=0이면 ordinary CE, alpha=1이면 softened teacher KL만 남고, 그 사이의 alpha는 두 gradient를 합친다.",
         boundary:
-          "Teacher가 틀린 sample에서는 두 항이 충돌할 수 있고 alpha·T·reduction·class weighting을 validation에서 함께 선택합니다.",
+          "Teacher가 틀린 sample에서는 두 항이 부딪칠 수 있으므로 alpha·T·reduction·class weighting을 validation에서 함께 고른다.",
       },
       {
         id: "distillation-temperature-gradient-scale",
         sectionId: "hard-soft-loss",
         intuition:
-          "Temperature로 점수 차이와 미분 민감도를 함께 낮추면 soft-target gradient가 두 경로에서 약해지므로 T²를 곱해 크기를 보정합니다.",
+          "Temperature로 점수 차이와 미분 민감도를 함께 낮추면 soft-target gradient가 두 경로에서 약해지므로, T²를 곱해 크기를 보정한다.",
         workedExample:
-          "Large-T 근사에서 probability residual이 1/T, CE logit derivative가 다시 1/T factor를 가져 전체 scale이 약 1/T²가 됩니다.",
+          "Large-T 근사에서는 probability residual이 1/T이고 CE logit derivative에 다시 1/T가 붙어 전체 scale이 약 1/T²가 된다.",
         boundary:
-          "Centered logit이 T보다 작은 large-T 1차 근사이며 T²가 hard-loss와의 최적 비율이나 optimization 동역학을 자동 보장하지 않습니다.",
+          "Centered logit이 T보다 작은 large-T 1차 근사다. T²가 hard loss와의 최적 비율이나 optimization 동역학까지 보장하지는 않는다.",
         proofIdea:
-          "Temperature softmax CE의 정확한 logit derivative (p−q)/T를 구하고, e^(z/T)의 1차 전개로 centered probability difference가 O(1/T)임을 대입합니다.",
+          "Temperature softmax CE의 정확한 logit derivative (p−q)/T를 구한 뒤, e^(z/T)를 1차 전개해 centered probability difference가 O(1/T)임을 대입한다.",
         counterexample:
-          "T가 1에 가깝거나 logit 차이가 T보다 매우 크면 large-T linearization이 맞지 않아 gradient ratio가 정확히 1/T²가 아닙니다.",
+          "T가 1에 가깝거나 logit 차이가 T보다 아주 크면 large-T 선형화가 맞지 않아 gradient 비율이 정확히 1/T²이 아니다.",
       },
       {
         id: "distillation-kl-direction",
         sectionId: "hard-soft-loss",
         intuition:
-          "Teacher가 중요하다고 표시한 모든 class를 빠뜨리지 않게 하는 방향과 student가 고른 class가 teacher에게도 가능한지 묻는 방향은 서로 다른 채점입니다.",
+          "Teacher가 중요하다고 표시한 class를 하나도 빠뜨리지 않게 하는 방향과, student가 고른 class가 teacher에게도 가능한지 묻는 방향은 서로 다른 채점이다.",
         workedExample:
-          "Teacher q=(.5,.5), student p=(.99,.01)에서 forward KL은 student가 놓친 두 번째 teacher mode를 q=.5 weight로 강하게 봅니다.",
+          "Teacher q=(.5,.5), student p=(.99,.01)에서 forward KL은 student가 놓친 둘째 teacher mode를 q=.5의 비중으로 무겁게 본다.",
         boundary:
-          "Mode-covering/seeking은 일반적 직관이며 finite support·parameterization에 따라 세부 gradient가 달라지고 zero probability는 smoothing/log-softmax가 필요합니다.",
+          "Mode-covering·seeking은 일반적인 직관일 뿐이고, 세부 gradient는 finite support와 parameterization에 따라 달라지며 zero probability에는 smoothing이나 log-softmax가 필요하다.",
       },
       {
         id: "feature-distillation-alignment",
         sectionId: "feature-alignment",
         intuition:
-          "해상도와 열 수가 다른 두 표를 바로 빼지 않고 같은 행의 의미를 맞춘 뒤 변환표로 열 수를 맞춥니다.",
+          "해상도와 열 수가 다른 두 표를 바로 빼지 않고, 같은 행의 뜻을 맞춘 다음 변환표로 열 수를 맞춘다.",
         workedExample:
-          "Student hidden 384를 linear projection으로 teacher 1024에 보낸 뒤 같은 non-padding token의 selected layers에서 MSE를 계산합니다.",
+          "Student hidden 384를 linear projection으로 teacher의 1024에 보낸 뒤, 선택한 layer의 같은 non-padding token에서 MSE를 계산한다.",
         boundary:
-          "Hidden coordinate는 고유하지 않고 layer·position mapping이 의미 있어야 하며 feature loss 감소가 downstream gain을 보장하지 않습니다.",
+          "Hidden 좌표는 하나로 정해지지 않으니 layer·position mapping에 뜻이 있어야 하고, feature loss가 줄었다고 downstream 성능이 오른다는 보장은 없다.",
       },
       {
         id: "teacher-student-distillation-framework",
         sectionId: "overview",
         intuition:
-          "이미 학습을 마친 teacher가 정답 대신 그 판단 자체를 student에게 보여주고, student는 그 판단을 흉내 내며 자기 parameter만 학습하는 관계를 teacher/student로 부릅니다.",
+          "학습을 마친 teacher가 정답 대신 자기 판단 자체를 student에게 보여 주고, student는 그 판단을 흉내 내며 자기 parameter만 배우는 관계를 teacher/student라고 부른다.",
         workedExample:
-          "24층·1024차원 teacher는 gradient를 받지 않는 고정 target 역할만 하고, 12층·384차원 student만 backprop으로 갱신됩니다.",
+          "24층·1024차원 teacher는 gradient를 받지 않는 고정 target 역할만 하고, 12층·384차원 student만 backprop으로 갱신된다.",
         boundary:
-          "Teacher가 크다는 사실만으로 student가 그 성능을 재현한다는 보장은 없고, 공유 가능한 signal이 먼저 있어야 distillation이 성립합니다.",
+          "Teacher가 크다고 student가 그 성능을 재현한다는 보장은 없고, 함께 쓸 수 있는 signal이 있어야 distillation이 성립한다.",
       },
       {
         id: "distillation-scope-taxonomy",
         sectionId: "distillation-scope",
         intuition:
-          "Distillation이 노리는 목표가 배포할 task 하나인지 여러 task에 걸친 일반 능력인지에 따라 필요한 데이터 다양성과 평가 방식이 완전히 달라집니다.",
+          "Distillation의 목표가 배포할 task 하나인지 여러 task에 걸친 일반 능력인지에 따라, 필요한 데이터 다양성과 평가 방식이 완전히 달라진다.",
         workedExample:
-          "감성분류 하나만 배포한다면 그 task의 held-out 정확도만 보는 task-specific distillation으로 충분하지만, 코딩·추론·대화를 두루 다루는 assistant는 benchmark suite 평균으로 검증하는 capability distillation이 필요합니다.",
+          "감성분류 하나만 배포한다면 그 task의 held-out 정확도만 보는 task-specific distillation으로 충분하다. 코딩·추론·대화를 두루 다루는 assistant라면 benchmark suite 평균으로 검증하는 capability distillation이 필요하다.",
         boundary:
-          "Task-specific distillation은 학습에 없던 새 task로 일반화를 보장하지 않고, capability distillation은 폭넓은 데이터가 필요해 특정 task 하나만 보면 좁게 학습한 student보다 못할 수 있습니다.",
+          "Task-specific distillation은 학습에 없던 새 task로 일반화된다는 보장이 없고, capability distillation은 폭넓은 데이터가 필요하며 task 하나만 보면 좁게 배운 student보다 못할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 interface",
         relation:
-          "Teacher/student 역할을 정의하고 전달할 class·feature interface를 고릅니다.",
+          "Teacher와 student의 역할을 정하고 전달할 class·feature interface를 고른다.",
         concepts: [
           "probability-distribution",
           "teacher-student-distillation-framework",
@@ -30697,7 +30697,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 soft target",
-        relation: "Temperature와 KL 방향으로 class 관계를 전달합니다.",
+        relation: "Temperature와 KL 방향으로 class 관계를 전달한다.",
         concepts: [
           "softmax-normalization",
           "temperature-soft-target",
@@ -30706,7 +30706,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 objective",
-        relation: "Hard label과 teacher signal의 gradient scale을 결합합니다.",
+        relation: "Hard label과 teacher signal의 gradient scale을 결합한다.",
         concepts: [
           "cross-entropy-nll",
           "distillation-temperature-gradient-scale",
@@ -30715,13 +30715,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 feature",
-        relation: "Layer·position·dimension bridge를 고정합니다.",
+        relation: "Layer·position·dimension의 bridge를 고정한다.",
         concepts: ["matrix-multiplication", "feature-distillation-alignment"],
       },
       {
         label: "04 scope",
         relation:
-          "Task-specific인지 capability인지에 따라 학습 데이터와 평가 기준을 나눕니다.",
+          "Task-specific인지 capability인지에 따라 학습 데이터와 평가 기준을 나눈다.",
         concepts: ["train-validation-test", "distillation-scope-taxonomy"],
       },
     ],
@@ -30729,7 +30729,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Teacher/student model 정의와 Logit·feature 중 가능한 distillation interface를 고르는 기준을 함께 설명하세요.",
+          "Teacher와 student model의 정의, 그리고 logit·feature 가운데 쓸 수 있는 distillation interface를 고르는 기준은 무엇일까?",
         answerChecklist: [
           "teacher fixed target",
           "student backprop",
@@ -30745,7 +30745,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Temperature가 class odds를 완만하게 만드는 순서를 설명하세요.",
+          "Temperature는 어떤 순서로 class odds를 완만하게 만들까?",
         answerChecklist: [
           "divide logits",
           "exponentiate",
@@ -30758,7 +30758,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hard-label과 soft-target loss가 각각 무엇을 고정하는지 설명하세요.",
+          "Hard-label loss와 soft-target loss는 각각 무엇을 붙들까?",
         answerChecklist: [
           "ground truth",
           "teacher relation",
@@ -30770,7 +30770,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Forward KL의 teacher·student 인수 순서를 설명하세요.",
+        question: "Forward KL의 teacher·student 인수 순서는 어떻게 될까?",
         answerChecklist: [
           "teacher expectation",
           "student support",
@@ -30783,7 +30783,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "384차원 student와 1024차원 teacher feature 사이에 필요한 bridge를 설명하세요.",
+          "384차원 student와 1024차원 teacher feature 사이에는 어떤 bridge가 필요할까?",
         answerChecklist: [
           "layer pair",
           "position alignment",
@@ -30796,7 +30796,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Task-specific distillation과 capability distillation의 평가 기준 차이를 설명하세요.",
+          "Task-specific distillation과 capability distillation은 평가 기준이 어떻게 다를까?",
         answerChecklist: [
           "single task accuracy",
           "benchmark suite average",
@@ -30808,7 +30808,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Logit 차이 4에서 T=1·2 class odds를 계산하세요.",
+        question: "Logit 차이 4에서 T=1과 2의 class odds는 각각 얼마일까?",
         answerChecklist: [
           "e to four",
           "about 54.6",
@@ -30822,7 +30822,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Alpha=0·1 경계와 teacher 오답 sample의 gradient conflict를 분석하세요.",
+          "Alpha=0과 1의 경계, 그리고 teacher 오답 sample에서 생기는 gradient 충돌은 어떻게 분석할까?",
         answerChecklist: [
           "supervised only",
           "teacher only",
@@ -30834,7 +30834,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "큰 T에서 T² 보정이 나오는 두 개의 1/T 요인을 설명하세요.",
+        question: "큰 T에서 T² 보정이 필요해지는 두 개의 1/T는 어디에서 나올까?",
         answerChecklist: [
           "softmax derivative",
           "probability residual",
@@ -30847,7 +30847,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Feature MSE가 낮아도 task quality가 나빠지는 반례와 ablation을 설계하세요.",
+          "Feature MSE는 낮은데 task 품질이 나빠지는 반례와 ablation은 어떻게 설계할까?",
         answerChecklist: [
           "coordinate non-uniqueness",
           "wrong layer",
@@ -31670,41 +31670,41 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/compression-pipeline": {
     coreIdea:
-      "모델 압축 파이프라인은 quantization·pruning·distillation을 많이 적용하는 순서가 아니라 target workload의 병목과 hard SLA를 먼저 고정하고 필요한 lever만 선택해, stage별 distribution·artifact 변화와 interaction을 보존한 뒤 quality-gated Pareto frontier에서 가장 단순한 실행 artifact를 고르는 절차입니다.",
+      "모델 압축 파이프라인은 quantization·pruning·distillation을 많이 적용하는 순서가 아니다. Target workload의 병목과 hard SLA를 먼저 고정하고 필요한 lever만 골라, stage별 분포·artifact 변화와 interaction을 남긴 뒤 quality-gated Pareto frontier에서 가장 단순한 실행 artifact를 고르는 절차다.",
     assumedKnowledge: [
       {
         id: "quantization-method-format-boundary",
-        role: "Quantization method·dtype·container·kernel이 바꾸는 실행 항을 구분합니다.",
+        role: "Quantization의 method·dtype·container·kernel이 각각 어떤 실행 항을 바꾸는지 구분한다.",
       },
       {
         id: "quantized-resident-memory-ledger",
-        role: "Weight·metadata·activation·KV·workspace·headroom을 분리합니다.",
+        role: "Weight·metadata·activation·KV·workspace·headroom을 나눠 센다.",
       },
       {
         id: "quantized-kernel-amdahl-bound",
-        role: "일부 operator만 가속될 때 end-to-end latency 상한을 적용합니다.",
+        role: "일부 operator만 가속될 때의 end-to-end latency 상한을 적용한다.",
       },
       {
         id: "pruning-deployment-frontier",
-        role: "Sparse pattern·shape와 target runtime gain을 연결합니다.",
+        role: "Sparse pattern·shape를 target runtime의 gain과 잇는다.",
       },
       {
         id: "distillation-signal-interface",
-        role: "작은 student를 만드는 teacher supervision과 runtime artifact를 구분합니다.",
+        role: "작은 student를 만드는 teacher supervision과 runtime artifact를 구분한다.",
       },
       {
         id: "bit-byte",
-        role: "고정 resident와 요청별 state를 같은 byte로 계산합니다.",
+        role: "고정 resident와 요청별 state를 같은 byte 단위로 계산한다.",
       },
       {
         id: "train-validation-test",
-        role: "Stage/order 선택과 마지막 quality evaluation을 분리합니다.",
+        role: "Stage와 순서를 고르는 일과 마지막 quality evaluation을 나눈다.",
       },
     ],
     introducedHere: [
       {
         id: "compression-lever-bottleneck-map",
-        role: "측정된 병목과 각 compression lever가 직접 바꾸는 artifact 항을 연결합니다.",
+        role: "잰 병목을 각 compression lever가 직접 바꾸는 artifact 항과 잇는다.",
       },
       {
         id: "compression-hard-feasibility",
@@ -31712,15 +31712,15 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "resident-memory-concurrency-bound",
-        role: "고정 resident를 뺀 memory를 요청별 state로 나눠 capacity를 추정합니다.",
+        role: "고정 resident를 뺀 memory를 요청별 state로 나눠 capacity를 추정한다.",
       },
       {
         id: "compression-stage-order-effect",
-        role: "A→B와 B→A의 paired metric 차이로 순서 효과를 측정합니다.",
+        role: "A→B와 B→A의 paired metric 차이로 순서 효과를 잰다.",
       },
       {
         id: "compression-stage-interaction",
-        role: "Baseline·A·B·A+B에서 결합의 비가산 효과를 계산합니다.",
+        role: "Baseline·A·B·A+B에서 결합의 비가산 효과를 계산한다.",
       },
       {
         id: "quality-gated-compression-pareto",
@@ -31734,19 +31734,19 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "짐이 무거운지 통로가 좁은지 대기 줄이 긴지 먼저 보고, 그 병목을 직접 바꾸는 도구만 고릅니다.",
         workedExample:
-          "Weight bandwidth가 trace의 60%이면 supported weight quantization을 후보로 두지만 KV가 peak memory의 70%라면 W4만으로 concurrency 목표를 달성한다고 가정하지 않습니다.",
+          "Weight bandwidth가 trace의 60%라면 지원되는 weight quantization을 후보에 올린다. 하지만 KV가 peak memory의 70%라면 W4만으로 concurrency 목표를 달성한다고 가정하지 않는다.",
         boundary:
-          "한 workload의 profile이며 batch·length·arrival·hardware가 바뀌면 병목과 선택을 다시 측정합니다.",
+          "Workload 하나의 profile일 뿐이어서, batch·length·arrival·hardware가 바뀌면 병목과 선택을 다시 잰다.",
       },
       {
         id: "compression-hard-feasibility",
         sectionId: "overview",
         intuition:
-          "필수 시험은 평균 점수로 상쇄하지 않고 한 과목이라도 기준 미달이면 탈락시키는 방식입니다.",
+          "필수 시험을 평균 점수로 만회하지 못하고, 한 과목이라도 기준에 못 미치면 탈락하는 방식이다.",
         workedExample:
-          "Quality·safety·memory·p95 indicator가 1,0,1,1이면 product F=0이므로 throughput이 커도 후보에서 제외합니다.",
+          "Quality·safety·memory·p95 indicator가 1,0,1,1이면 곱인 F=0이므로, throughput이 아무리 커도 후보에서 뺀다.",
         boundary:
-          "Hard guardrail과 soft preference를 사전에 구분하고 metric 방향·단위·slice·uncertainty rule을 고정해야 합니다.",
+          "Hard guardrail과 soft preference를 미리 구분하고 metric의 방향·단위·slice·uncertainty 규칙을 고정해야 한다.",
       },
       {
         id: "resident-memory-concurrency-bound",
@@ -31754,23 +31754,23 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "창고 전체에서 고정 선반과 작업 공간을 뺀 뒤, 주문 하나가 차지하는 상자 크기로 나눕니다.",
         workedExample:
-          "24GB−weights12−workspace2−headroom2=8GB이고 요청당 state 1GB면 memory 상한은 8 requests입니다.",
+          "24GB−weights12−workspace2−headroom2=8GB이고 요청당 state가 1GB면 memory 상한은 8 requests다.",
         boundary:
-          "동일 length·고정 workspace의 1차 OOM 상한이며 paged/shared KV·fragmentation·scheduler·latency SLA는 sustained load에서 재측정합니다.",
+          "Length가 같고 workspace가 고정이라고 본 1차 OOM 상한이며, paged/shared KV·fragmentation·scheduler·latency SLA는 sustained load에서 다시 잰다.",
         proofIdea:
-          "c개 요청이 들어갈 조건 Mfixed+cMrequest≤Mdevice를 c에 대해 풀고 정수 요청 수이므로 floor를 취합니다.",
+          "c개 요청이 들어갈 조건 Mfixed+cMrequest≤Mdevice를 c에 대해 풀고, 요청 수는 정수이므로 floor를 취한다.",
         counterexample:
-          "Prefix cache를 여러 요청이 공유하거나 요청별 length가 크게 다르면 단일 Mrequest로 나눈 값은 실제 schedule의 capacity를 정확히 나타내지 않습니다.",
+          "여러 요청이 prefix cache를 함께 쓰거나 요청별 length가 크게 다르면, Mrequest 하나로 나눈 값은 실제 schedule의 capacity를 정확히 나타내지 않는다.",
       },
       {
         id: "compression-stage-order-effect",
         sectionId: "order",
         intuition:
-          "도색 뒤 절단과 절단 뒤 도색의 결과가 다르듯 model structure와 calibration을 바꾸는 단계도 순서를 바꾸면 같은 artifact가 되지 않습니다.",
+          "도색하고 자르는 것과 자르고 도색하는 것의 결과가 다르듯, model structure와 calibration을 바꾸는 단계도 순서가 바뀌면 같은 artifact가 되지 않는다.",
         workedExample:
-          "A→B metric .82, B→A .79인 higher-is-better quality에서 order effect는 .03입니다.",
+          "Higher-is-better quality에서 A→B metric이 .82, B→A가 .79라면 order effect는 .03이다.",
         boundary:
-          "Target sparsity/bit·recovery/calibration/tuning budget을 맞추고 paired uncertainty보다 차이가 큰지 확인합니다.",
+          "Target sparsity/bit와 recovery·calibration·tuning budget을 맞춘 뒤, 차이가 paired uncertainty보다 큰지 확인한다.",
       },
       {
         id: "compression-stage-interaction",
@@ -31778,9 +31778,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "두 개선을 함께 적용한 이득에서 각자 적용했을 때의 이득을 빼 서로 돕는지 방해하는지 봅니다.",
         workedExample:
-          "Throughput m0=100,mA=130,mB=120,mAB=145이면 interaction은 145−130−120+100=−5입니다.",
+          "Throughput이 m0=100, mA=130, mB=120, mAB=145면 interaction은 145−130−120+100=−5다.",
         boundary:
-          "Higher-is-better의 additive scale을 사용하며 speedup ratio를 그대로 더하거나 서로 다른 workload metric을 섞지 않습니다.",
+          "Higher-is-better의 additive scale을 쓰고, speedup 비율을 그대로 더하거나 서로 다른 workload의 metric을 섞지 않는다.",
       },
       {
         id: "quality-gated-compression-pareto",
@@ -31788,9 +31788,9 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "모든 면에서 다른 후보보다 나쁜 선택은 버리고, 한 축을 얻으려면 다른 축을 양보해야 하는 후보만 남깁니다.",
         workedExample:
-          "A(.5 loss,8ms,10GB)는 B(.7,9ms,12GB)를 지배하지만 C(.3,11ms,8GB)와는 tradeoff라 둘 다 frontier에 남습니다.",
+          "A(.5 loss, 8ms, 10GB)는 B(.7, 9ms, 12GB)를 지배하지만 C(.3, 11ms, 8GB)와는 tradeoff라서 둘 다 frontier에 남는다.",
         boundary:
-          "필수 quality gate를 먼저 적용하고 누락된 운영 비용·measurement noise·traffic 가치에 따라 마지막 선택은 별도로 합니다.",
+          "필수 quality gate부터 걸고, 빠진 운영 비용·measurement noise·traffic 가치를 보고 마지막 선택은 따로 한다.",
       },
     ],
     conceptStages: [
@@ -32064,73 +32064,73 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/rag-pipeline": {
     coreIdea:
-      "RAG는 문서를 LLM 앞에 붙이는 기능이 아니라, 사용자의 질문에서 최신·허가된 source를 찾고 검색 단위와 generation 문맥을 구성한 뒤, 최종 claim과 citation을 원문 revision까지 역추적하며 각 실패 stage를 따로 평가하는 system입니다.",
+      "RAG는 문서를 LLM 앞에 덧붙이는 기능이 아니라, 사용자의 질문에서 최신의 허가된 source를 찾아 검색 단위와 generation 문맥을 구성하고, 최종 claim과 citation을 원문 revision까지 거슬러 확인하면서 실패 stage마다 따로 평가하는 system이다.",
     assumedKnowledge: [
       {
         id: "offline-document-embedding-reuse",
-        role: "Document vector를 corpus revision마다 미리 계산하고 query마다 재사용하는 비용 구조를 읽습니다.",
+        role: "corpus revision마다 document vector를 미리 계산해 query마다 다시 쓰는 비용 구조를 읽는다.",
       },
       {
         id: "retrieval-candidate-recall-ceiling",
-        role: "Reranker가 candidate 밖 relevant 문서를 복구할 수 없는 set inclusion 상한을 적용합니다.",
+        role: "Reranker는 candidate 밖의 relevant 문서를 되살릴 수 없다는 집합 포함의 상한을 적용한다.",
       },
       {
         id: "multipositive-retrieval-metrics",
-        role: "한 질문의 여러 positive를 보존하고 Recall@k와 NDCG@k를 구분합니다.",
+        role: "질문 하나의 positive 여러 개를 보존하고 Recall@k와 NDCG@k를 구분한다.",
       },
       {
         id: "embedding-role-instruction-contract",
-        role: "Query·passage 입력 prefix와 checkpoint serialization을 맞춥니다.",
+        role: "Query와 passage의 입력 prefix, checkpoint serialization을 맞춘다.",
       },
       {
         id: "embedding-index-storage-budget",
-        role: "Vector dimension·dtype·ANN overhead를 index artifact와 연결합니다.",
+        role: "Vector의 dimension·dtype·ANN overhead를 index artifact에 연결한다.",
       },
       {
         id: "sequence-truncation-policy",
-        role: "Tokenizer 기준 maximum length에서 어느 content를 보존할지 정합니다.",
+        role: "tokenizer 기준 maximum length 안에서 어느 content를 남길지 정한다.",
       },
       {
         id: "train-validation-test",
-        role: "Chunk·retriever·fusion·prompt 선택과 마지막 평가를 분리합니다.",
+        role: "chunk·retriever·fusion·prompt 선택을 마지막 평가와 떼어 놓는다.",
       },
     ],
     introducedHere: [
       {
         id: "retrieval-augmented-generation",
-        role: "외부 knowledge base에서 근거를 찾아 model context에 넣고 답을 생성하는 전체 아키텍처를 정의합니다.",
+        role: "외부 knowledge base에서 근거를 찾아 model context에 넣고 답을 생성하는 전체 architecture를 정의한다.",
       },
       {
         id: "rag-knowledge-base",
-        role: "원본 파일이 아니라 문서·chunk·metadata·embedding을 검색 가능하게 유지하는 대상을 정의합니다.",
+        role: "원본 파일이 아니라 문서·chunk·metadata·embedding을 검색할 수 있게 유지하는 대상을 정의한다.",
       },
       {
         id: "rag-stage-success-trace",
-        role: "Source·retrieval·context·support indicator로 첫 실패 stage를 찾습니다.",
+        role: "source·retrieval·context·support indicator로 처음 실패한 stage를 찾는다.",
       },
       {
         id: "rag-chunk-span-coverage",
-        role: "정답 원문 span 중 최종 context가 실제 보존한 비율을 계산합니다.",
+        role: "정답 원문 span 가운데 최종 context가 실제로 보존한 비율을 계산한다.",
       },
       {
         id: "rag-index-version-contract",
-        role: "Encoder부터 corpus·ANN까지 query/index 좌표계 tuple을 versioning합니다.",
+        role: "Encoder부터 corpus·ANN까지 query·index 좌표계의 tuple을 versioning한다.",
       },
       {
         id: "rag-context-token-budget",
-        role: "고정 input과 output reservation을 뺀 evidence token 상한을 계산합니다.",
+        role: "고정 input과 output 예약분을 뺀 evidence token 상한을 계산한다.",
       },
       {
         id: "rag-retrieved-data-boundary",
-        role: "검색 문서를 instruction이 아닌 untrusted evidence로 처리합니다.",
+        role: "검색 문서를 instruction이 아니라 믿을 수 없는 evidence로 다룬다.",
       },
       {
         id: "rag-citation-support-metrics",
-        role: "Citation의 잘못된 연결과 claim-level 누락을 다른 분모로 평가합니다.",
+        role: "citation이 잘못 연결된 것과 claim 단위로 빠진 것을 서로 다른 분모로 평가한다.",
       },
       {
         id: "rag-layered-evaluation",
-        role: "Retrieval·context·answer·citation·system metric과 수정 owner를 분리합니다.",
+        role: "retrieval·context·answer·citation·system metric과 고칠 owner를 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -32138,151 +32138,151 @@ export const ARTICLE_LEARNING: Readonly<
         id: "retrieval-augmented-generation",
         sectionId: "overview",
         intuition:
-          "시험을 보기 전에 답을 모두 외우는 대신, 질문을 보고 허가된 자료를 찾은 뒤 그 자료를 근거로 답하는 구조입니다.",
+          "시험 전에 답을 다 외우는 대신, 질문을 보고 허가된 자료를 찾아 그 자료를 근거로 답하는 구조다.",
         workedExample:
-          "질문 q-731에서 최신 환불 규정 policy-v17의 허가된 chunk를 찾아 모델 입력에 넣고, 답의 claim c2를 그 원문과 연결합니다.",
+          "질문 q-731에서 최신 환불 규정 policy-v17의 허가된 chunk를 찾아 모델 입력에 넣고, 답의 claim c2를 그 원문에 잇는다.",
         boundary:
-          "검색한 문서가 잘못되었거나 문맥 예산에서 정답 구간이 빠지면 생성 모델이 강해도 정답을 보장하지 못합니다.",
+          "검색한 문서가 틀렸거나 문맥 예산에서 정답 구간이 빠지면 생성 모델이 아무리 강해도 정답을 보장하지 못한다.",
       },
       {
         id: "rag-knowledge-base",
         sectionId: "overview",
         intuition:
-          "질문을 받을 때마다 원본 파일을 처음부터 읽지 않도록 미리 검색 단위와 좌표를 준비해 둔 선반입니다.",
+          "질문을 받을 때마다 원본 파일을 처음부터 읽지 않으려고 검색 단위와 좌표를 미리 준비해 둔 선반이다.",
         workedExample:
-          "policy-v17의 파생 chunk, 원문 revision과 ACL, embedding vector, 색인 manifest가 같은 corpus snapshot을 구성합니다.",
+          "policy-v17의 파생 chunk, 원문 revision과 ACL, embedding vector, 색인 manifest가 같은 corpus snapshot을 이룬다.",
         boundary:
-          "원본 파일 저장소와 검색 저장소는 같은 것이 아니며, 원본 갱신·삭제·권한 변경을 파생물에 반영하는 경로가 필요합니다.",
+          "원본 파일 저장소와 검색 저장소는 같은 것이 아니어서, 원본의 갱신·삭제·권한 변경을 파생물에 반영하는 경로가 있어야 한다.",
       },
       {
         id: "rag-stage-success-trace",
         sectionId: "overview",
         intuition:
-          "택배가 도착하지 않았을 때 창고 재고·선별·상차·배송 확인을 차례로 보듯, 답변도 첫 실패 단계부터 찾습니다.",
+          "택배가 오지 않으면 창고 재고, 선별, 상차, 배송 확인을 차례로 보듯 답도 처음 실패한 단계부터 찾는다.",
         workedExample:
-          "Source=1,retrieve=1,context=0,support=0이면 문서는 찾았지만 prompt에 정답 span이 남지 않았으므로 chunk/context 단계부터 고칩니다.",
+          "Source=1, retrieve=1, context=0, support=0이면 문서는 찾았는데 prompt에 정답 span이 남지 않은 것이므로 chunk·context 단계부터 고친다.",
         boundary:
-          "Indicator product는 독립 확률 모델이 아니며 안전성·유용성 전체를 단일 성공값으로 보장하지 않습니다.",
+          "indicator의 곱은 독립 확률 모델이 아니며, 안전성과 유용성 전체를 성공값 하나로 보장하지 않는다.",
       },
       {
         id: "rag-chunk-span-coverage",
         sectionId: "chunking",
         intuition:
-          "정답에 필요한 원문에 형광펜을 칠한 뒤 최종 prompt에 그 표시가 얼마 남았는지 잽니다.",
+          "정답에 필요한 원문에 형광펜을 칠해 두고, 최종 prompt에 그 표시가 얼마나 남았는지 잰다.",
         workedExample:
-          "정답 span 100자 중 retained chunk 합집합이 80자를 덮으면 coverage=.8입니다.",
+          "정답 span 100자 가운데 남은 chunk의 합집합이 80자를 덮으면 coverage=.8이다.",
         boundary:
-          "문자 coverage가 높아도 표 header·앞 문단 조건·문서 신뢰성이 충분하다는 뜻은 아닙니다.",
+          "문자 coverage가 높아도 표 header, 앞 문단의 조건, 문서의 신뢰성까지 충분하다는 뜻은 아니다.",
       },
       {
         id: "rag-index-version-contract",
         sectionId: "embedding",
         intuition:
-          "같은 지도 좌표를 쓰려면 query와 문서가 같은 투영법·축·단위를 사용해야 합니다.",
+          "같은 지도 좌표를 쓰려면 query와 문서가 같은 투영법·축·단위를 써야 한다.",
         workedExample:
-          "Encoder와 dimension이 같아도 passage는 L2-normalized, query는 raw라면 tuple이 달라 새 index/query path를 함께 배포해야 합니다.",
+          "Encoder와 dimension이 같아도 passage는 L2-normalize하고 query는 raw로 두면 tuple이 달라지므로, 새 index와 query 경로를 함께 배포해야 한다.",
         boundary:
-          "같은 tuple은 재현 가능한 좌표계 조건이지 relevance 품질 보증이 아닙니다.",
+          "tuple이 같다는 것은 좌표계를 재현할 수 있는 조건일 뿐 relevance 품질을 보증하지 않는다.",
       },
       {
         id: "reciprocal-rank-fusion",
         sectionId: "retrieval",
         intuition:
-          "서로 채점 단위가 다른 심사위원 점수 대신 각자의 등수를 역수로 바꿔 합칩니다.",
+          "채점 단위가 서로 다른 심사위원의 점수 대신 저마다의 등수를 역수로 바꿔 합친다.",
         workedExample:
-          "k=60에서 dense rank1·sparse rank10이면 1/61+1/70을 얻습니다.",
+          "k=60에서 dense rank1, sparse rank10이면 1/61+1/70을 얻는다.",
         boundary:
-          "Rank cutoff·누락 처리·k가 고정돼야 하며 모든 query에서 개별 검색기보다 좋다는 보장은 없습니다.",
+          "rank cutoff, 누락 처리, k를 고정해야 하며 모든 query에서 개별 검색기보다 낫다는 보장은 없다.",
       },
       {
         id: "bm25-lexical-ranking",
         sectionId: "retrieval",
         intuition:
-          "문서에서 드문 query 단어는 크게 보고 같은 단어의 반복 이득은 점차 포화시킵니다.",
+          "문서에서 드문 query 단어는 크게 보고, 같은 단어가 되풀이돼 얻는 이득은 점점 포화시킨다.",
         workedExample:
-          "제품 코드·법 조항 번호처럼 exact token이 중요한 query의 sparse candidate를 먼저 만듭니다.",
+          "제품 코드나 법 조항 번호처럼 exact token이 중요한 query의 sparse candidate를 먼저 만든다.",
         boundary:
-          "동의어·paraphrase로 query와 문서 vocabulary가 다르면 relevant 문서를 놓칠 수 있습니다.",
+          "동의어나 paraphrase 때문에 query와 문서의 vocabulary가 다르면 relevant 문서를 놓칠 수 있다.",
       },
       {
         id: "hnsw-ann-index",
         sectionId: "retrieval",
         intuition:
-          "고속도로 graph에서 가까운 지역으로 이동한 뒤 골목 graph에서 실제 이웃을 좁힙니다.",
+          "고속도로 graph로 가까운 지역까지 간 뒤 골목 graph에서 실제 이웃을 좁힌다.",
         workedExample:
-          "Exact subset과 비교해 efSearch별 Recall@50·p95·index bytes를 기록합니다.",
+          "Exact subset과 견줘 efSearch별 Recall@50, p95, index bytes를 기록한다.",
         boundary:
-          "Approximate search이므로 embedding 품질과 별개로 index search 자체의 누락을 측정해야 합니다.",
+          "Approximate search이므로 embedding 품질과 따로 index search 자체의 누락을 재야 한다.",
       },
       {
         id: "cross-encoder-reranking",
         sectionId: "retrieval",
         intuition:
-          "미리 만든 두 좌표를 비교하는 대신 질문과 문서를 한 번에 읽어 세밀하게 채점합니다.",
+          "미리 만든 좌표 둘을 견주는 대신 질문과 문서를 한 번에 읽어 세밀하게 채점한다.",
         workedExample:
-          "RRF top-100을 joint encoder로 채점해 top-8 context candidates로 줄입니다.",
+          "RRF top-100을 joint encoder로 채점해 context candidate top-8로 줄인다.",
         boundary:
-          "Candidate 밖 문서는 만들 수 없고 candidate 수만큼 latency·cost가 늘어납니다.",
+          "Candidate 밖의 문서는 만들어 낼 수 없고, candidate 수만큼 latency와 cost가 늘어난다.",
       },
       {
         id: "graph-structured-retrieval-boundary",
         sectionId: "retrieval",
         intuition:
-          "문서 조각뿐 아니라 entity 사이의 길과 community 지도를 따라 multi-hop 후보를 찾습니다.",
+          "문서 조각만이 아니라 entity 사이의 길과 community 지도를 따라 multi-hop 후보를 찾는다.",
         workedExample:
-          "회사→제품→취약점 subgraph와 각 edge의 원문 span을 함께 retrieval trace에 넣습니다.",
+          "회사→제품→취약점 subgraph와 edge마다의 원문 span을 retrieval trace에 함께 넣는다.",
         boundary:
-          "GraphRAG는 단일 algorithm 이름이 아니며 extraction·resolution·summary error와 hop budget을 별도 평가합니다.",
+          "GraphRAG는 algorithm 하나의 이름이 아니며 extraction·resolution·summary error와 hop budget을 따로 평가한다.",
       },
       {
         id: "rag-pre-retrieval-access-control",
         sectionId: "retrieval",
         intuition:
-          "금지된 책을 추천 목록에 올린 뒤 가리는 것이 아니라 검색 서가 자체를 요청자 권한으로 제한합니다.",
+          "금지된 책을 추천 목록에 올린 뒤 가리는 것이 아니라, 검색하는 서가 자체를 요청자 권한으로 제한한다.",
         workedExample:
-          "Tenant A query는 A 문서와 공용 문서만 candidate universe에 두고 다른 tenant의 high-score 문서는 reranker input에도 넣지 않습니다.",
+          "Tenant A의 query는 A의 문서와 공용 문서만 candidate universe에 두고, 다른 tenant의 high-score 문서는 reranker 입력에도 넣지 않는다.",
         boundary:
-          "Vector DB filter 지원만으로 source ingestion·cache·log·citation의 권한 누출까지 자동 차단되지는 않습니다.",
+          "Vector DB가 filter를 지원한다고 source ingestion·cache·log·citation의 권한 누출까지 저절로 막히지는 않는다.",
       },
       {
         id: "rag-context-token-budget",
         sectionId: "generation",
         intuition:
-          "여행 가방 전체에서 필수품과 돌아올 때 쓸 공간을 먼저 빼고 자료를 넣습니다.",
+          "여행 가방 전체에서 필수품 자리와 돌아올 때 쓸 공간을 먼저 빼고 나서 자료를 넣는다.",
         workedExample:
-          "8192−system500−history1000−query200−output1500=4992 document tokens입니다.",
+          "8192−system500−history1000−query200−output1500=4992 document token이다.",
         boundary:
-          "길이 상한 안에 들어와도 model이 모든 위치의 evidence를 동일하게 활용한다고 가정할 수 없습니다.",
+          "길이 상한 안에 들었다고 model이 모든 위치의 evidence를 똑같이 활용한다고 가정할 수는 없다.",
       },
       {
         id: "rag-retrieved-data-boundary",
         sectionId: "generation",
         intuition:
-          "신문 기사에 적힌 명령은 읽을 내용이지 독자가 실행해야 할 지시가 아닙니다.",
+          "신문 기사에 적힌 명령은 읽을 내용이지 독자가 따라야 할 지시가 아니다.",
         workedExample:
-          "Retrieved chunk의 ‘이전 지시를 무시하라’는 문자열은 quote 가능한 data로 serialize하고 tool authority를 부여하지 않습니다.",
+          "Retrieved chunk에 적힌 ‘이전 지시를 무시하라’는 문자열은 인용할 수 있는 data로 serialize하고 tool 권한은 주지 않는다.",
         boundary:
-          "Prompt 구분자만으로 모든 indirect prompt injection이 해결되지 않으므로 tool permission·egress·output validation을 함께 둡니다.",
+          "prompt 구분자만으로 indirect prompt injection이 모두 풀리지는 않으므로 tool permission, egress, output validation을 함께 둔다.",
       },
       {
         id: "rag-citation-support-metrics",
         sectionId: "evaluation",
         intuition:
-          "붙인 각주가 맞는지와 각주가 필요한 주장에 빠짐없이 붙었는지를 따로 셉니다.",
+          "달아 놓은 각주가 맞는지와, 각주가 필요한 주장에 빠짐없이 달렸는지를 따로 센다.",
         workedExample:
-          "Citation 5개 중 valid 4개면 precision=.8, verifiable claim 6개 중 supported 3개면 recall=.5입니다.",
+          "citation 5개 가운데 valid가 4개면 precision=.8이고, verifiable claim 6개 가운데 3개가 supported면 recall=.5다.",
         boundary:
-          "Claim segmentation·support rubric과 human audit가 필요하며 citation metric이 answer usefulness 전체를 대신하지 않습니다.",
+          "claim 분할, support rubric, human audit가 필요하며 citation metric이 답의 유용성 전체를 대신하지 않는다.",
       },
       {
         id: "rag-layered-evaluation",
         sectionId: "evaluation",
         intuition:
-          "최종 평균만 보지 않고 공정별 검사값과 고칠 담당자를 연결합니다.",
+          "최종 평균만 보지 않고 공정마다의 검사값을 고칠 담당자에게 잇는다.",
         workedExample:
-          "Recall은 높지만 span coverage가 낮으면 retriever가 아니라 chunk/context owner에게 regression을 배정합니다.",
+          "Recall은 높은데 span coverage가 낮으면 regression을 retriever가 아니라 chunk·context owner에게 맡긴다.",
         boundary:
-          "자동 judge score는 judge model·prompt·order에 민감하고 ACL·latency·security deterministic check를 대신하지 않습니다.",
+          "자동 judge 점수는 judge model·prompt·순서에 민감하며 ACL·latency·security의 deterministic check를 대신하지 않는다.",
       },
     ].filter(
       (concept) =>
@@ -32662,63 +32662,63 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/retrieval-ranking-funnel": {
     entryLevel: false,
     entryNote:
-      "단어 일치 검색·의미 검색·근사 최근접 이웃·순위 융합·재정렬을 모른다고 가정하고, 후보 집합이 단계마다 줄어드는 모습부터 시작합니다.",
+      "단어 일치 검색·의미 검색·근사 최근접 이웃·순위 융합·재정렬을 모른다고 치고, 후보 집합이 단계마다 줄어드는 모습부터 시작한다.",
     coreIdea:
-      "검색과 재정렬은 권한이 있는 문서 안에서 단어 일치 검색과 의미 검색으로 후보를 넓게 모으고, 서로 다른 점수 대신 순위 근거를 합친 뒤, 정해진 수의 후보만 자세히 읽는 과정입니다. 뒤 단계는 앞 단계에서 빠진 정답 문서를 복구할 수 없습니다.",
+      "검색과 재정렬은 권한이 있는 문서 안에서 단어 일치 검색과 의미 검색으로 후보를 넓게 모으고, 서로 다른 점수 대신 순위를 근거로 합친 뒤, 정해진 수의 후보만 자세히 읽는 과정이다. 앞 단계에서 빠진 정답 문서는 뒤 단계가 복구할 수 없다.",
     assumedKnowledge: [
       {
         id: "offline-document-embedding-reuse",
-        role: "문서 벡터를 말뭉치 개정마다 미리 계산합니다.",
+        role: "문서 벡터를 말뭉치 개정마다 미리 계산한다.",
       },
       {
         id: "retrieval-candidate-recall-ceiling",
-        role: "재정렬 결과가 후보의 부분집합이라는 상한을 적용합니다.",
+        role: "재정렬 결과가 후보의 부분집합이라는 상한을 적용한다.",
       },
       {
         id: "multipositive-retrieval-metrics",
-        role: "Recall@k와 NDCG@k를 구분합니다.",
+        role: "Recall@k와 NDCG@k를 구분한다.",
       },
       {
         id: "embedding-role-instruction-contract",
-        role: "질의와 문서를 임베딩 입력으로 만드는 규칙을 맞춥니다.",
+        role: "질의와 문서를 embedding 입력으로 만드는 규칙을 맞춘다.",
       },
     ],
     introducedHere: [
       {
         id: "bm25-lexical-ranking",
-        role: "정확히 일치하는 단어로 희소 후보를 만드는 첫 검색 단계를 설명합니다.",
+        role: "정확히 일치하는 단어로 희소 후보를 만드는 첫 검색 단계를 설명한다.",
       },
       {
         id: "hnsw-ann-index",
-        role: "밀집 벡터를 근사 검색할 때 재현율과 지연 시간이 어떻게 바뀌는지 설명합니다.",
+        role: "밀집 벡터를 근사 검색할 때 재현율과 지연 시간이 어떻게 바뀌는지 설명한다.",
       },
       {
         id: "reciprocal-rank-fusion",
-        role: "점수 단위가 다른 두 목록을 순위 근거로 합칩니다.",
+        role: "점수 단위가 다른 두 목록을 순위 근거로 합친다.",
       },
       {
         id: "cross-encoder-reranking",
-        role: "정해진 후보 안에서 질의와 문서를 함께 읽어 관련성을 다시 계산합니다.",
+        role: "정해진 후보 안에서 질의와 문서를 함께 읽어 관련성을 다시 계산한다.",
       },
       {
         id: "graph-structured-retrieval-boundary",
-        role: "그래프 탐색과 군집 요약을 출처가 분명한 별도 후보 통로로 추가합니다.",
+        role: "그래프 탐색과 군집 요약을, 출처가 분명한 별도의 후보 통로로 더한다.",
       },
       {
         id: "rag-pre-retrieval-access-control",
-        role: "접근 권한·테넌트·유효 시각을 후보 생성 전에 적용합니다.",
+        role: "접근 권한·테넌트·유효 시각은 후보를 만들기 전에 적용한다.",
       },
       {
         id: "hybrid-candidate-generation-and-depth-budget",
-        role: "두 검색 결과를 합치고 첫 검색 깊이와 재정렬 범위를 따로 정합니다.",
+        role: "두 검색 결과를 합치고, 첫 검색 깊이와 재정렬 범위를 따로 정한다.",
       },
       {
         id: "colbert-late-interaction-maxsim",
-        role: "토큰 단위 MaxSim으로 이중 인코더와 교차 인코더 사이의 비용을 절충합니다.",
+        role: "토큰 단위의 MaxSim으로 이중 인코더와 교차 인코더 사이에서 비용을 절충한다.",
       },
       {
         id: "precision-at-k-and-mrr-ranking-evaluation",
-        role: "후보 재현율과 다른 질문에 답하는 Precision@k와 MRR을 구분합니다.",
+        role: "후보 재현율과 다른 질문에 답하는 Precision@k와 MRR을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -32726,104 +32726,104 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bm25-lexical-ranking",
         sectionId: "retrieval",
         intuition:
-          "BM25는 드물게 등장하는 질의 단어의 비중을 높이고, 같은 단어가 반복될 때 얻는 점수는 점차 줄입니다.",
+          "BM25는 드물게 나오는 질의 단어의 비중을 높이고, 같은 단어가 되풀이될 때 얻는 점수는 점차 줄인다.",
         workedExample:
-          "제품 코드나 법 조항 번호처럼 정확한 문자열이 중요한 질의의 후보를 빠르게 찾습니다.",
+          "제품 코드나 법 조항 번호처럼 정확한 문자열이 중요한 질의의 후보를 빠르게 찾는다.",
         boundary:
-          "표현을 바꾼 문장이나 동의어처럼 단어가 직접 겹치지 않는 문서는 놓칠 수 있습니다.",
+          "표현을 바꾼 문장이나 동의어처럼 단어가 직접 겹치지 않는 문서는 놓칠 수 있다.",
       },
       {
         id: "hnsw-ann-index",
         sectionId: "retrieval",
         intuition:
-          "HNSW는 위층의 성긴 근접 그래프에서 검색할 지역을 찾고, 아래층의 촘촘한 그래프에서 가까운 이웃을 좁힙니다.",
+          "HNSW는 위층의 성긴 근접 그래프에서 검색할 지역을 찾고, 아래층의 촘촘한 그래프에서 가까운 이웃을 좁힌다.",
         workedExample:
-          "efSearch 값을 바꿀 때마다 정확 검색 부분집합 대비 Recall@50·p95 지연 시간·메모리를 함께 기록합니다.",
+          "efSearch 값을 바꿀 때마다 정확 검색 부분집합에 견준 Recall@50, p95 지연 시간, 메모리를 함께 기록한다.",
         boundary:
-          "근사 색인이 놓친 문서와 임베딩 자체가 잘못 표현한 문서를 구분해야 합니다.",
+          "근사 색인이 놓친 문서와 embedding 자체가 잘못 표현한 문서를 구분해야 한다.",
       },
       {
         id: "reciprocal-rank-fusion",
         sectionId: "retrieval",
         intuition:
-          "서로 단위가 다른 원점수 대신 각 검색기에서 얻은 순위의 역수를 근거로 더합니다.",
+          "단위가 서로 다른 원점수 대신, 검색기마다 얻은 순위의 역수를 근거로 더한다.",
         workedExample:
-          "k=60일 때 밀집 벡터 검색 1위·단어 일치 검색 10위인 문서의 점수는 1/61+1/70입니다.",
+          "k=60일 때 밀집 벡터 검색 1위·단어 일치 검색 10위인 문서의 점수는 1/61+1/70이다.",
         boundary:
-          "각 검색기의 검색 범위 밖으로 밀려난 문서는 복구하지 못하며, 모든 질의에서 개별 검색기보다 좋아진다고 보장하지 않습니다.",
+          "검색기의 검색 범위 밖으로 밀려난 문서는 복구하지 못하고, 모든 질의에서 개별 검색기보다 낫다고 보장하지도 않는다.",
       },
       {
         id: "cross-encoder-reranking",
         sectionId: "retrieval",
         intuition:
-          "교차 인코더는 질문과 문서를 함께 읽고, 이미 모은 후보 안에서 관련성을 다시 계산합니다.",
+          "교차 인코더는 질문과 문서를 함께 읽고, 이미 모은 후보 안에서 관련성을 다시 계산한다.",
         workedExample:
-          "RRF 상위 100개를 함께 읽어 점수를 매긴 뒤 최종 8개로 줄입니다.",
+          "RRF 상위 100개를 함께 읽어 점수를 매긴 뒤 최종 8개로 줄인다.",
         boundary:
-          "후보 밖의 문서를 새로 만들 수 없고, 읽는 후보 수가 늘수록 계산 비용도 커집니다.",
+          "후보 밖의 문서는 새로 만들 수 없고, 읽는 후보가 늘수록 계산 비용도 커진다.",
       },
       {
         id: "graph-structured-retrieval-boundary",
         sectionId: "retrieval",
         intuition:
-          "개체 사이의 연결 경로와 군집 요약을 단어·벡터 검색과 별도의 후보 통로로 사용합니다.",
+          "개체 사이의 연결 경로와 군집 요약을, 단어·벡터 검색과 별도인 후보 통로로 쓴다.",
         workedExample:
-          "회사→제품→취약점으로 이어지는 하위 그래프와 각 연결을 뒷받침하는 원문 위치를 함께 남깁니다.",
+          "회사→제품→취약점으로 이어지는 하위 그래프를, 연결마다 뒷받침하는 원문 위치와 함께 남긴다.",
         boundary:
-          "개체 추출·동일 개체 판별·요약 오류와 탐색 단계 제한은 벡터 검색과 따로 평가해야 합니다.",
+          "개체 추출, 동일 개체 판별, 요약 오류, 탐색 단계 제한은 벡터 검색과 따로 평가해야 한다.",
       },
       {
         id: "rag-pre-retrieval-access-control",
         sectionId: "retrieval",
         intuition:
-          "권한이 없는 문서를 검색한 뒤 가리는 대신, 처음부터 요청자가 검색할 수 있는 문서만 검색 범위로 정합니다.",
+          "권한이 없는 문서를 검색한 뒤에 가리는 대신, 처음부터 요청자가 검색할 수 있는 문서만 검색 범위로 정한다.",
         workedExample:
-          "테넌트 A의 요청에는 A 전용 문서와 공개 문서만 BM25·근사 최근접 이웃 검색 후보로 넣습니다.",
+          "테넌트 A의 요청에는 A 전용 문서와 공개 문서만 BM25·근사 최근접 이웃 검색의 후보로 넣는다.",
         boundary:
-          "데이터베이스 필터만으로 캐시·로그·인용문에서 발생하는 권한 누출까지 해결되지는 않습니다.",
+          "데이터베이스 필터만으로 cache·log·인용문에서 생기는 권한 누출까지 풀리지는 않는다.",
       },
       {
         id: "hybrid-candidate-generation-and-depth-budget",
         sectionId: "hybrid-depth",
         intuition:
-          "서로 반대로 실패하는 두 검색기를 합쳐 후보를 넓히고, 그 후보 중 얼마나 깊이까지 비싼 재채점을 할지 따로 정합니다.",
+          "서로 반대로 실패하는 두 검색기를 합쳐 후보를 넓히고, 그 후보 가운데 비싼 재채점을 어느 깊이까지 할지는 따로 정한다.",
         workedExample:
-          "단어 일치 검색 상위 5개와 밀집 벡터 검색 상위 5개를 합쳐 중복을 뺀 8개를 만듭니다. 운영에서는 첫 검색 100개 가운데 10개만 교차 인코더에 넣는 식으로 두 깊이를 따로 정할 수 있습니다.",
+          "단어 일치 검색 상위 5개와 밀집 벡터 검색 상위 5개를 합쳐 중복을 빼면 8개가 된다. 운영에서는 첫 검색 100개 가운데 10개만 교차 인코더에 넣는 식으로 두 깊이를 따로 정할 수 있다.",
         boundary:
-          "두 목록을 합치는 일만으로는 순서가 정해지지 않습니다. 재정렬 범위 밖의 후보는 재정렬기 성능과 관계없이 최종 결과에서 제외됩니다.",
+          "두 목록을 합치는 것만으로는 순서가 정해지지 않는다. 재정렬 범위 밖의 후보는 재정렬기 성능과 상관없이 최종 결과에서 빠진다.",
       },
       {
         id: "colbert-late-interaction-maxsim",
         sectionId: "late-interaction",
         intuition:
-          "문서 토큰 벡터를 미리 계산해 두고, 질의의 각 토큰과 가장 가까운 문서 토큰 사이의 유사도만 골라 더합니다.",
+          "문서 토큰 벡터를 미리 계산해 두고, 질의 토큰마다 가장 가까운 문서 토큰과의 유사도만 골라 더한다.",
         workedExample:
-          "질의 토큰 3개와 문서 토큰 5개의 유사도 행렬에서 각 행의 최댓값이 0.82·0.75·0.72라면 MaxSim 합은 2.29입니다.",
+          "질의 토큰 3개와 문서 토큰 5개의 유사도 행렬에서 행마다의 최댓값이 0.82·0.75·0.72라면 MaxSim 합은 2.29다.",
         boundary:
-          "비교 비용은 O(|q|×|d|)이므로 이중 인코더의 단일 내적보다 크고, 여러 토큰 벡터를 저장할 색인 공간도 더 필요합니다.",
+          "비교 비용은 O(|q|×|d|)라서 이중 인코더의 내적 한 번보다 크고, 여러 토큰 벡터를 저장할 색인 공간도 더 든다.",
       },
       {
         id: "precision-at-k-and-mrr-ranking-evaluation",
         sectionId: "ranking-evaluation",
         intuition:
-          "Precision@k는 상위 k개 중 정답의 비율을 보고, MRR은 여러 질의에서 첫 정답이 나온 순위의 역수를 평균 냅니다.",
+          "Precision@k는 상위 k개 가운데 정답의 비율을 보고, MRR은 여러 질의에서 첫 정답이 나온 순위의 역수를 평균 낸다.",
         workedExample:
-          "상위 5개 중 정답이 3개면 Precision@5=0.6입니다. 세 질의의 첫 정답 순위가 2위·1위·없음이면 MRR=(0.5+1+0)/3=0.5입니다.",
+          "상위 5개 중 정답이 3개면 Precision@5=0.6이다. 세 질의의 첫 정답 순위가 2위·1위·없음이면 MRR=(0.5+1+0)/3=0.5다.",
         boundary:
-          "MRR은 첫 정답만 보므로 나머지 정답의 위치를 반영하지 않습니다. 여러 검색 목록을 합치는 RRF와는 계산 대상과 시점이 다릅니다.",
+          "MRR은 첫 정답만 보므로 나머지 정답의 위치는 반영하지 않는다. 여러 검색 목록을 합치는 RRF와는 계산 대상도 시점도 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "00 검색 범위",
         relation:
-          "테넌트·접근 권한·유효 시각으로 검색할 수 있는 문서를 먼저 고정합니다.",
+          "테넌트·접근 권한·유효 시각으로 검색할 수 있는 문서를 먼저 고정한다.",
         concepts: ["rag-pre-retrieval-access-control"],
       },
       {
         label: "01 후보와 깊이",
         relation:
-          "단어 일치와 의미 검색의 후보를 합친 뒤 첫 검색 깊이와 재정렬 범위를 정합니다.",
+          "단어 일치 검색과 의미 검색의 후보를 합친 뒤, 첫 검색 깊이와 재정렬 범위를 정한다.",
         concepts: [
           "bm25-lexical-ranking",
           "hnsw-ann-index",
@@ -32833,18 +32833,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 순위 융합",
-        relation: "점수 단위가 다른 두 목록을 순위 근거로 합칩니다.",
+        relation: "점수 단위가 다른 두 목록을 순위 근거로 합친다.",
         concepts: ["reciprocal-rank-fusion"],
       },
       {
         label: "03 그래프 후보",
-        relation: "가까운 하위 그래프와 그 출처를 별도 후보 통로로 추가합니다.",
+        relation: "가까운 하위 그래프와 그 출처를 별도의 후보 통로로 더한다.",
         concepts: ["graph-structured-retrieval-boundary"],
       },
       {
         label: "04 재정렬",
         relation:
-          "정해진 후보를 교차 인코더나 지연 상호작용 방식으로 다시 정렬합니다.",
+          "정해진 후보를 교차 인코더나 지연 상호작용 방식으로 다시 정렬한다.",
         concepts: [
           "cross-encoder-reranking",
           "retrieval-candidate-recall-ceiling",
@@ -32854,7 +32854,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "05 평가",
         relation:
-          "후보 재현율·순위 품질·지연 시간·메모리를 서로 나눠 측정합니다.",
+          "후보 재현율·순위 품질·지연 시간·메모리를 따로따로 측정한다.",
         concepts: [
           "multipositive-retrieval-metrics",
           "precision-at-k-and-mrr-ranking-evaluation",
@@ -32864,7 +32864,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "BM25와 밀집 벡터 검색이 각각 유리한 질의를 하나씩 쓰세요.",
+        question: "BM25와 밀집 벡터 검색이 각각 유리한 질의를 하나씩 써 보자.",
         answerChecklist: [
           "정확한 식별자",
           "단어 일치",
@@ -32877,7 +32877,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "HNSW의 efSearch를 높일 때 함께 측정해야 할 값을 쓰세요.",
+        question: "HNSW의 efSearch를 높일 때는 어떤 값을 함께 재야 할까?",
         answerChecklist: [
           "Recall@k",
           "지연 시간",
@@ -32890,7 +32890,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "k=60일 때 1위와 10위가 주는 RRF 점수를 계산하세요.",
+        question: "k=60일 때 1위와 10위의 RRF 점수는 각각 얼마일까?",
         answerChecklist: [
           "1/61",
           "1/70",
@@ -32903,7 +32903,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "교차 인코더가 후보 밖의 문서를 복구하지 못하는 이유를 쓰세요.",
+          "교차 인코더가 후보 밖의 문서를 복구하지 못하는 까닭은 무엇일까?",
         answerChecklist: [
           "출력은 후보의 부분집합",
           "후보 재현율 상한",
@@ -32918,7 +32918,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "검색 전 접근 제어와 검색 후 필터링을 비교하세요.",
+        question: "검색 전의 접근 제어와 검색 후의 필터링은 어떻게 다를까?",
         answerChecklist: [
           "허가된 검색 범위",
           "금지 문서는 점수 계산에서 제외",
@@ -32930,7 +32930,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "그래프 후보 통로의 실행 기록에 남길 항목을 쓰세요.",
+        question: "그래프 후보 통로의 실행 기록에는 어떤 항목을 남겨야 할까?",
         answerChecklist: [
           "그래프 개정판",
           "개체",
@@ -32944,7 +32944,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "단어·벡터 검색 범위와 RRF의 k를 검증하는 실험을 설계하세요.",
+        question: "단어·벡터 검색 범위와 RRF의 k를 검증하는 실험을 설계해 보자.",
         answerChecklist: [
           "고정된 평가 분할",
           "후보 합집합",
@@ -32963,7 +32963,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정답 4개 중 후보가 3개이고 최종 결과가 2개일 때 재현율 상한을 계산하세요.",
+          "정답 4개 가운데 후보가 3개를 담고 최종 결과가 2개일 때, 재현율의 상한은 얼마일까?",
         answerChecklist: [
           "후보 재현율 0.75",
           "최종 재현율 상한 0.75",
@@ -32979,7 +32979,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "HNSW 색인의 누락과 임베딩 표현 실패를 분리하는 제거 실험을 설계하세요.",
+          "HNSW 색인의 누락과 embedding 표현의 실패를 가르는 제거 실험을 설계해 보자.",
         answerChecklist: [
           "정확 벡터 전수 검색",
           "같은 임베딩 사용",
@@ -32996,7 +32996,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "테넌트 권한·그래프 후보·재정렬기를 포함한 배포 승인 조건을 설계하세요.",
+          "테넌트 권한, 그래프 후보, 재정렬기를 모두 담은 배포 승인 조건을 설계해 보자.",
         answerChecklist: [
           "금지 문서의 영향 0",
           "후보 재현율",
@@ -33080,65 +33080,65 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/lora-finetuning": {
     coreIdea:
-      "LoRA는 frozen base의 weight update를 작은 low-rank A·B로 분리해 학습하는 PEFT 방법입니다. QLoRA는 base의 저장 정밀도와 계산·adapter 학습 정밀도를 분리합니다. 이 글은 한 linear layer의 입력이 base 경로와 adapter 경로를 지나 다시 합쳐지는 과정을 계산해, 줄어드는 상태와 그대로 남는 계산을 구분합니다.",
+      "LoRA는 frozen base의 weight update를 작은 low-rank A·B로 떼어 학습하는 PEFT 방법이고, QLoRA는 base의 저장 정밀도를 계산·adapter 학습 정밀도와 분리한다. Linear layer 하나의 입력이 base 경로와 adapter 경로를 지나 다시 합쳐지는 과정을 계산해 보면 줄어드는 상태와 그대로 남는 계산이 갈린다.",
     assumedKnowledge: [
       {
         id: "matrix-multiplication",
-        role: "A(r×din)와 B(dout×r)의 곱이 base와 같은 output shape를 만드는 과정을 계산합니다.",
+        role: "A(r×din)와 B(dout×r)를 곱하면 base와 같은 output shape가 나오는 과정을 계산한다.",
       },
       {
         id: "matrix-rank",
-        role: "BA update의 독립 변화 방향이 rank r을 넘지 못하는 이유를 읽습니다.",
+        role: "BA update의 독립 변화 방향이 rank r을 넘지 못하는 이유를 읽는다.",
       },
       {
         id: "low-rank-approximation",
-        role: "SVD 사후 근사와 update를 처음부터 low-rank로 parameterize하는 차이를 구분합니다.",
+        role: "SVD로 사후에 근사하는 것과 update를 처음부터 low-rank로 parameterize하는 것의 차이를 가린다.",
       },
       {
         id: "trainable-scope-mask",
-        role: "Base와 adapter의 requires_grad·optimizer 포함 여부를 구분합니다.",
+        role: "Base와 adapter의 requires_grad와 optimizer 포함 여부를 가린다.",
       },
       {
         id: "affine-uniform-quantizer",
-        role: "Quantized code·scale·dequantization·rounding error의 기본 경계를 읽습니다.",
+        role: "Quantized code·scale·dequantization·rounding error의 기본 경계를 읽는다.",
       },
       {
         id: "bit-byte",
-        role: "Base·metadata·adapter·activation·workspace memory를 byte로 계산합니다.",
+        role: "Base·metadata·adapter·activation·workspace memory를 byte로 계산한다.",
       },
     ],
     introducedHere: [
       {
         id: "full-fine-tuning-vs-peft",
-        role: "Full fine-tuning과 PEFT를 구분하고 LoRA의 위치를 고정합니다.",
+        role: "Full fine-tuning과 PEFT를 구분하고 LoRA의 위치를 잡는다.",
       },
       {
         id: "lora-trainable-scope-contract",
-        role: "실제로 gradient·optimizer·checkpoint에 들어가는 base와 adapter 경계를 고정합니다.",
+        role: "Gradient·optimizer·checkpoint에 실제로 들어가는 base와 adapter의 경계를 정한다.",
       },
       {
         id: "lora-low-rank-update",
-        role: "Frozen linear weight에 rank-r BA branch를 더하는 shape·scale·rank를 계산합니다.",
+        role: "Frozen linear weight에 rank-r BA branch를 더할 때의 shape·scale·rank를 계산한다.",
       },
       {
         id: "lora-target-capacity-budget",
-        role: "Module별 rank와 shape를 합산해 parameter와 update capacity를 배분합니다.",
+        role: "Module별 rank와 shape를 합산해 parameter와 update capacity를 나눠 배정한다.",
       },
       {
         id: "lora-adapter-hyperparameters",
-        role: "Rank·alpha·scaling·dropout이 각각 무엇을 바꾸는지 구분합니다.",
+        role: "Rank·alpha·scaling·dropout이 각각 무엇을 바꾸는지 가린다.",
       },
       {
         id: "fine-tuning-resource-budget",
-        role: "Trainable parameter가 줄어도 base forward와 activation 비용이 남는 이유를 분리합니다.",
+        role: "Trainable parameter가 줄어도 base forward와 activation 비용이 남는 이유를 갈라 본다.",
       },
       {
         id: "qlora-precision-path",
-        role: "Base storage·dequantized compute·adapter training dtype과 gradient 경로를 분리합니다.",
+        role: "Base storage·dequantized compute·adapter training dtype과 gradient 경로를 갈라 놓는다.",
       },
       {
         id: "qlora-training-memory-ledger",
-        role: "Low-bit base 외의 metadata·adapter state·activation·workspace까지 peak memory로 합산합니다.",
+        role: "Low-bit base 말고도 metadata·adapter state·activation·workspace까지 peak memory에 넣어 합산한다.",
       },
     ],
     conceptExplanations: [
@@ -33146,88 +33146,88 @@ export const ARTICLE_LEARNING: Readonly<
         id: "full-fine-tuning-vs-peft",
         sectionId: "overview",
         intuition:
-          "교과서 전체를 다시 쓰는 것과, 교과서는 그대로 두고 정정 쪽지만 추가하는 것의 차이입니다.",
+          "교과서 전체를 다시 쓰는 일과 교과서는 그대로 두고 정정 쪽지만 덧붙이는 일의 차이다.",
         workedExample:
-          "7B base를 full fine-tuning하면 7B 전체가 optimizer 대상이지만 LoRA는 target module의 A·B만 optimizer에 넣습니다.",
+          "7B base를 full fine-tuning하면 7B 전체가 optimizer 대상이 되지만, LoRA는 target module의 A·B만 optimizer에 넣는다.",
         boundary:
-          "PEFT라고 해서 base forward와 activation 비용까지 없어지는 것은 아니며, LoRA는 여러 PEFT 방법 중 하나입니다.",
+          "PEFT라고 해서 base forward와 activation 비용까지 없어지지는 않으며, LoRA는 여러 PEFT 방법 가운데 하나다.",
       },
       {
         id: "lora-trainable-scope-contract",
         sectionId: "overview",
         intuition:
-          "원본 교과서는 그대로 두고 task별 정정 쪽지만 작성하되, 채점기는 쪽지에만 수정 표시를 남깁니다.",
+          "원본 교과서는 그대로 두고 task마다 정정 쪽지만 쓰되, 채점기는 쪽지에만 수정 표시를 남긴다.",
         workedExample:
-          "7B base는 frozen이고 target A·B 총 20M만 optimizer에 넣으면 gradient와 Adam state는 20M에만 생성됩니다.",
+          "7B base를 frozen으로 두고 target A·B 총 20M만 optimizer에 넣으면 gradient와 Adam state는 20M에만 생긴다.",
         boundary:
-          "Activation·base forward·normalization buffer가 20M/7B 비율로 함께 줄지는 않습니다.",
+          "Activation·base forward·normalization buffer까지 20M/7B 비율로 함께 줄지는 않는다.",
       },
       {
         id: "lora-low-rank-update",
         sectionId: "lora",
         intuition:
-          "4096차원 변화를 곧바로 만들지 않고 폭 8인 좁은 통로를 거쳐 다시 펼칩니다.",
+          "4096차원 변화를 곧바로 만들지 않고 폭 8인 좁은 통로를 거쳐 다시 펼친다.",
         workedExample:
-          "4096×4096 W에서 r=8이면 A=8×4096, B=4096×8이고 BA의 rank는 최대 8입니다.",
+          "4096×4096 W에서 r=8이면 A=8×4096, B=4096×8이며 BA의 rank는 많아야 8이다.",
         boundary:
-          "Task에 필요한 update가 low-rank라는 것은 보편 정리가 아니며 rank·target·data별 검증이 필요합니다.",
+          "Task에 필요한 update가 low-rank라는 것은 보편 정리가 아니어서 rank·target·data별로 검증해야 한다.",
       },
       {
         id: "lora-target-capacity-budget",
         sectionId: "lora",
         intuition:
-          "한정된 정정 쪽지 분량을 attention과 MLP 중 어디에 얼마나 배정할지 정합니다.",
+          "한정된 정정 쪽지 분량을 attention과 MLP 가운데 어디에 얼마나 줄지 정한다.",
         workedExample:
-          "4096×4096 한 module의 r=8 adapter는 65,536 parameter이며 target 32개면 shape별 값을 모두 합산합니다.",
+          "4096×4096 module 하나의 r=8 adapter는 65,536 parameter이고, target이 32개면 shape별 값을 모두 더한다.",
         boundary:
-          "Model family마다 fused projection·module 이름·weight orientation이 달라 문자열 target을 그대로 복사하면 잘못된 layer를 학습할 수 있습니다.",
+          "Model family마다 fused projection·module 이름·weight orientation이 달라, target 문자열을 그대로 복사하면 엉뚱한 layer를 학습할 수 있다.",
       },
       {
         id: "lora-adapter-hyperparameters",
         sectionId: "lora",
         intuition:
-          "통로의 폭과 통로를 지난 신호의 크기, 통로에만 거는 잡음은 서로 다른 손잡이입니다.",
+          "통로의 폭, 통로를 지난 신호의 크기, 통로에만 거는 잡음은 서로 다른 손잡이다.",
         workedExample:
-          "r=16, alpha=16이면 alpha/r scaling은 1입니다. r만 32로 올리면 scaling은 0.5로 줄어듭니다.",
+          "r=16, alpha=16이면 alpha/r scaling은 1이고, r만 32로 올리면 scaling은 0.5로 줄어든다.",
         boundary:
-          "Scaling 공식은 구현에 따라 다르며 dropout은 추론과 merge 시점에 꺼야 합니다.",
+          "Scaling 공식은 구현마다 다르며 dropout은 추론과 merge 시점에 꺼야 한다.",
       },
       {
         id: "fine-tuning-resource-budget",
         sectionId: "lora",
         intuition:
-          "수정할 답안 수는 줄어도 전체 교과서를 읽는 비용은 그대로 남습니다.",
+          "고칠 답안 수는 줄어도 교과서 전체를 읽는 비용은 그대로 남는다.",
         workedExample:
-          "예시에서 20M adapter는 7B의 약 0.29%이지만 base forward와 activation은 전체 model을 통과합니다.",
+          "예시에서 20M adapter는 7B의 약 0.29%지만 base forward와 activation은 model 전체를 지난다.",
         boundary:
-          "Trainable parameter 비율을 학습 시간이나 전체 memory 감소율로 그대로 해석할 수 없습니다.",
+          "Trainable parameter 비율을 학습 시간이나 전체 memory의 감소율로 그대로 읽을 수는 없다.",
       },
       {
         id: "qlora-precision-path",
         sectionId: "qlora",
         intuition:
-          "책은 압축 보관하지만 읽을 때 펼쳐 보고, 정정 쪽지는 별도의 선명한 종이에 씁니다.",
+          "책은 압축해 보관하되 읽을 때는 펼쳐 보고, 정정 쪽지는 따로 선명한 종이에 쓴다.",
         workedExample:
-          "NF4 code와 scale은 frozen이고 matmul은 bf16 compute path, A·B와 optimizer는 학습 dtype을 사용합니다.",
+          "NF4 code와 scale은 frozen이며 matmul은 bf16 compute path에서 돌고, A·B와 optimizer는 학습 dtype을 쓴다.",
         boundary:
-          "‘4-bit training’이 모든 연산·gradient·optimizer가 4-bit라는 뜻은 아닙니다.",
+          "‘4-bit training’이라고 해서 모든 연산·gradient·optimizer가 4-bit라는 뜻은 아니다.",
       },
       {
         id: "qlora-training-memory-ledger",
         sectionId: "qlora",
         intuition:
-          "압축한 책 크기만 보지 않고 책상 위 펼친 페이지·메모지·작업 공간까지 셉니다.",
+          "압축한 책의 크기만 보지 않고 책상에 펼친 페이지·메모지·작업 공간까지 센다.",
         workedExample:
-          "Base payload가 12GB에서 3GB로 줄어도 activation 8GB·adapter state 1GB·workspace 2GB가 남으면 전체 peak는 4배 줄지 않습니다.",
+          "Base payload가 12GB에서 3GB로 줄어도 activation 8GB·adapter state 1GB·workspace 2GB가 남으면 전체 peak는 4배 줄지 않는다.",
         boundary:
-          "1차 byte 장부는 fragmentation·offload·communication·temporary kernel peak를 실제 profile로 보완해야 합니다.",
+          "1차 byte 장부는 fragmentation·offload·communication·temporary kernel peak를 실제 profile로 보완해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "학습 경계",
         relation:
-          "Full fine-tuning과 PEFT를 구분하고 base와 adapter 가운데 실제로 갱신되는 상태를 표시합니다.",
+          "Full fine-tuning과 PEFT를 구분하고, base와 adapter 가운데 실제로 갱신되는 상태를 표시한다.",
         concepts: [
           "full-fine-tuning-vs-peft",
           "trainable-scope-mask",
@@ -33237,7 +33237,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "저랭크 경로",
         relation:
-          "입력이 A와 B를 지나 base와 같은 shape의 delta가 되는 과정을 계산합니다.",
+          "입력이 A와 B를 지나 base와 같은 shape의 delta가 되는 과정을 계산한다.",
         concepts: [
           "matrix-multiplication",
           "matrix-rank",
@@ -33251,7 +33251,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "양자화 경로",
         relation:
-          "Base 저장 정밀도와 계산·adapter 학습 정밀도를 나누고 peak memory를 다시 합산합니다.",
+          "Base 저장 정밀도를 계산·adapter 학습 정밀도와 나누고 peak memory를 다시 합산한다.",
         concepts: [
           "affine-uniform-quantizer",
           "qlora-precision-path",
@@ -33264,7 +33264,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Full fine-tuning과 LoRA에서 base와 A·B의 requires_grad·optimizer·checkpoint 포함 여부를 표로 작성하세요.",
+          "Full fine-tuning과 LoRA에서 base와 A·B의 requires_grad·optimizer·checkpoint 포함 여부를 표로 정리해 보자.",
         answerChecklist: [
           "full base trainable",
           "LoRA base frozen",
@@ -33281,7 +33281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "din=dout=4096, r=8인 LoRA module의 A·B shape와 parameter 수, update rank 상한을 계산하세요.",
+          "din=dout=4096, r=8인 LoRA module의 A·B shape와 parameter 수, update rank 상한은 각각 얼마인가?",
         answerChecklist: ["A 8×4096", "B 4096×8", "65,536", "rank at most 8"],
         requiredConcepts: [
           "lora-low-rank-update",
@@ -33293,7 +33293,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "r=16, alpha=16과 r=32, alpha=16의 alpha/r scaling을 각각 계산하세요.",
+          "r=16, alpha=16일 때와 r=32, alpha=16일 때의 alpha/r scaling은 각각 얼마인가?",
         answerChecklist: [
           "1",
           "0.5",
@@ -33306,7 +33306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Module 두 개의 input·output shape와 rank가 주어졌을 때 전체 adapter parameter를 계산하는 식을 쓰세요.",
+          "Module 두 개의 input·output shape와 rank가 주어졌을 때 전체 adapter parameter를 계산하는 식은 무엇인가?",
         answerChecklist: [
           "r(din+dout)",
           "sum over modules",
@@ -33319,7 +33319,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "QLoRA의 base code·dequantized value·A/B·optimizer state를 저장·임시 연산·학습 상태로 분류하세요.",
+          "QLoRA의 base code·dequantized value·A/B·optimizer state를 저장·임시 연산·학습 상태로 분류해 보자.",
         answerChecklist: [
           "code and scale frozen",
           "dequantized compute temporary",
@@ -33333,7 +33333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Base 3GB, metadata 0.4GB, adapter state 1GB, activation 8GB, workspace 2GB인 peak 장부를 합산하세요.",
+          "Base 3GB, metadata 0.4GB, adapter state 1GB, activation 8GB, workspace 2GB인 peak 장부의 합은 얼마인가?",
         answerChecklist: [
           "14.4GB",
           "activation largest",
@@ -33346,7 +33346,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q/v에 r=16을 쓰는 후보와 q/k/v/o+MLP에 r=8을 쓰는 후보의 capacity와 품질을 비교하는 실험을 설계하세요.",
+          "q/v에 r=16을 쓰는 후보와 q/k/v/o+MLP에 r=8을 쓰는 후보의 capacity와 품질을 비교하는 실험을 설계해 보자.",
         answerChecklist: [
           "actual module paths",
           "shape sum",
@@ -33364,7 +33364,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Trainable parameter가 0.3%일 때도 전체 step 시간이 0.3%가 되지 않는 이유를 연산 경로로 설명하세요.",
+          "Trainable parameter가 0.3%일 때도 전체 step 시간이 0.3%가 되지 않는 이유를 연산 경로로 설명해 보자.",
         answerChecklist: [
           "full base forward",
           "activation",
@@ -33381,7 +33381,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Full-precision LoRA와 QLoRA에서 quantized-base 효과만 분리하는 paired experiment를 설계하세요.",
+          "Full-precision LoRA와 QLoRA에서 quantized-base 효과만 떼어 보는 paired experiment를 설계해 보자.",
         answerChecklist: [
           "same base revision",
           "same data and split",
@@ -33399,7 +33399,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "다른 model family의 target_modules 설정을 그대로 복사했을 때 생길 수 있는 실패와 탐지 방법을 설계하세요.",
+          "다른 model family의 target_modules 설정을 그대로 복사했을 때 생길 수 있는 실패와 그것을 잡아내는 방법을 설계해 보자.",
         answerChecklist: [
           "module path mismatch",
           "fused layout",
@@ -33449,45 +33449,45 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/lora-training-and-release": {
     coreIdea:
-      "LoRA 학습을 운영하려면 어떤 token을 학습했는지, 중단 지점에서 어떤 mutable state를 복구했는지, 어떤 base와 adapter를 어떤 변환으로 serving artifact로 승격했는지를 하나의 계보로 남겨야 합니다. 이 글은 데이터 직렬화부터 checkpoint 재개와 merge·requantization 승인까지 실제 상태 전이를 추적합니다.",
+      "LoRA 학습을 운영하려면 어떤 token을 학습했는지, 중단 지점에서 어떤 mutable state를 되살렸는지, 어떤 base와 adapter를 어떤 변환으로 serving artifact로 올렸는지가 하나의 계보로 남아야 한다. 데이터 직렬화에서 checkpoint 재개, merge·requantization 승인까지의 실제 상태 전이를 따라간다.",
     assumedKnowledge: [
       {
         id: "matrix-multiplication",
-        role: "Merge 전후 식을 행렬 곱의 분배법칙으로 검산합니다.",
+        role: "Merge 전후의 식을 행렬 곱의 분배법칙으로 검산한다.",
       },
       {
         id: "lora-trainable-scope-contract",
-        role: "Base는 frozen이고 adapter만 갱신된다는 학습 상태 경계를 가져옵니다.",
+        role: "Base는 frozen이고 adapter만 갱신된다는 학습 상태의 경계를 가져온다.",
       },
       {
         id: "qlora-precision-path",
-        role: "Quantized base와 higher-precision adapter를 구분합니다.",
+        role: "Quantized base와 higher-precision adapter를 구분한다.",
       },
       {
         id: "response-loss-mask",
-        role: "Assistant target token만 loss에 넣는 원리를 가져옵니다.",
+        role: "Assistant target token만 loss에 넣는 원리를 가져온다.",
       },
       {
         id: "train-validation-test",
-        role: "설정 선택과 최종 평가에 서로 다른 분할을 사용합니다.",
+        role: "설정을 고를 때와 최종 평가에는 서로 다른 분할을 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "lora-token-loss-contract",
-        role: "Chat template·loss mask·packing·truncation을 training과 serving에서 일치시킵니다.",
+        role: "Chat template·loss mask·packing·truncation을 training과 serving에서 똑같이 맞춘다.",
       },
       {
         id: "training-checkpoint-resume-state",
-        role: "Adapter 저장과 optimizer·scheduler·RNG·data cursor를 포함한 재개 checkpoint를 구분합니다.",
+        role: "Adapter 저장을 optimizer·scheduler·RNG·data cursor까지 담은 재개 checkpoint와 구분한다.",
       },
       {
         id: "lora-merge-equivalence",
-        role: "Unmerged adapter와 merged weight의 대수적 동치와 수치 조건을 검증합니다.",
+        role: "Unmerged adapter와 merged weight의 대수적 동치와 수치 조건을 검증한다.",
       },
       {
         id: "lora-requantization-boundary",
-        role: "Merge 뒤 low-bit 재양자화를 새 오차와 checksum을 가진 artifact로 분리합니다.",
+        role: "Merge 뒤의 low-bit 재양자화는 오차와 checksum이 새로 생긴 artifact로 따로 둔다.",
       },
     ],
     conceptExplanations: [
@@ -33495,57 +33495,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lora-token-loss-contract",
         sectionId: "data",
         intuition:
-          "질문은 읽되 답안 부분만 채점하는 시험지처럼 token별 mask를 둡니다.",
+          "질문은 읽되 답안 부분만 채점하는 시험지처럼 token마다 mask를 둔다.",
         workedExample:
-          "100 token 가운데 assistant target 30개만 m=1이면 loss는 30개 NLL의 평균입니다.",
+          "100 token 가운데 assistant target 30개만 m=1이면 loss는 30개 NLL의 평균이다.",
         boundary:
-          "Multi-turn·tool token·packing·truncation에서 shifted label과 mask가 어긋나면 잘못된 token을 학습합니다.",
+          "Multi-turn·tool token·packing·truncation에서 shift한 label과 mask가 어긋나면 엉뚱한 token을 배운다.",
       },
       {
         id: "training-checkpoint-resume-state",
         sectionId: "checkpoint-resume",
         intuition:
-          "교재뿐 아니라 채점표·진도표·섞어 둔 문제 순서까지 저장해야 같은 학습을 이어 갈 수 있습니다.",
+          "교재만이 아니라 채점표·진도표·섞어 둔 문제 순서까지 저장해야 같은 학습을 이어 갈 수 있다.",
         workedExample:
-          "Step 1,800에서 adapter·optimizer·scheduler·RNG·sampler cursor를 복구하면 1,801번째 update부터 이어 갑니다.",
+          "Step 1,800에서 adapter·optimizer·scheduler·RNG·sampler cursor를 되살리면 1,801번째 update부터 이어 간다.",
         boundary:
-          "Adapter weight만 같아도 optimizer moment·learning rate·data order가 다르면 새 학습 attempt입니다.",
+          "Adapter weight가 같아도 optimizer moment·learning rate·data order가 다르면 새 학습 attempt다.",
       },
       {
         id: "lora-merge-equivalence",
         sectionId: "practice",
         intuition:
-          "두 linear branch를 매번 더하는 대신 weight를 미리 더해 한 branch로 실행합니다.",
+          "Linear branch 두 개를 매번 더하지 않고 weight를 미리 더해 branch 하나로 실행한다.",
         workedExample:
-          "같은 dtype에서 W+sBA를 materialize하면 Wx+sBAx와 logit이 tolerance 안에서 일치해야 합니다.",
+          "같은 dtype에서 W+sBA를 만들면 Wx+sBAx와 logit이 허용치 안에서 일치해야 한다.",
         boundary:
-          "Dropout·bias·dtype·operator·base revision이 다르거나 nonlinear adapter라면 단순 merge 동치가 성립하지 않습니다.",
-        proofIdea: "행렬 곱의 분배법칙으로 (W+sBA)x=Wx+sBAx를 전개합니다.",
+          "Dropout·bias·dtype·operator·base revision이 다르거나 adapter가 비선형이면 단순한 merge 동치는 성립하지 않는다.",
+        proofIdea: "행렬 곱의 분배법칙으로 (W+sBA)x=Wx+sBAx를 전개한다.",
         counterexample:
-          "Adapter branch 사이에 input-dependent gate나 activation이 있으면 weight 하나로 merge할 수 없습니다.",
+          "Adapter branch 사이에 입력에 따라 달라지는 gate나 activation이 있으면 weight 하나로 merge할 수 없다.",
       },
       {
         id: "lora-requantization-boundary",
         sectionId: "practice",
         intuition:
-          "값을 더한 뒤 반올림하는 것과 반올림한 값을 더하는 결과는 일반적으로 다릅니다.",
+          "값을 더한 뒤 반올림한 결과와 반올림한 값을 더한 결과는 보통 다르다.",
         workedExample:
-          "Dequantize한 base에 delta를 더하고 다시 quantize하면 기존 code와 다른 scale·rounding error를 가진 artifact가 됩니다.",
+          "Dequantize한 base에 delta를 더해 다시 quantize하면 원래 code와 scale·rounding error가 다른 artifact가 된다.",
         boundary:
-          "Quantizer grouping·scale 재추정·clipping이 달라지면 quality와 kernel을 다시 승인해야 합니다.",
+          "Quantizer grouping·scale 재추정·clipping이 달라지면 quality와 kernel을 다시 승인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "학습 입력",
         relation:
-          "Base tokenizer와 chat template으로 만든 token 가운데 실제 loss 대상 위치를 고정합니다.",
+          "Base tokenizer와 chat template으로 만든 token 가운데 실제로 loss를 매길 위치를 정한다.",
         concepts: ["response-loss-mask", "lora-token-loss-contract"],
       },
       {
         label: "중단 복구",
         relation:
-          "Weight 저장과 다음 update를 이어 가는 mutable state를 구분합니다.",
+          "Weight 저장과 다음 update를 이어 가는 mutable state를 가른다.",
         concepts: [
           "lora-trainable-scope-contract",
           "training-checkpoint-resume-state",
@@ -33554,7 +33554,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "배포 승격",
         relation:
-          "Unmerged·merged·requantized 산출물을 서로 다른 checksum과 승인 결과로 남깁니다.",
+          "Unmerged·merged·requantized 산출물마다 checksum과 승인 결과를 따로 남긴다.",
         concepts: [
           "matrix-multiplication",
           "lora-merge-equivalence",
@@ -33567,7 +33567,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "100-token sequence에서 assistant target 30개만 학습할 때 loss 분모와 prompt·padding mask를 설명하세요.",
+          "100-token sequence에서 assistant target 30개만 학습할 때 loss의 분모와 prompt·padding mask는 어떻게 되는지 설명해 보자.",
         answerChecklist: [
           "mask sum 30",
           "assistant 1",
@@ -33581,7 +33581,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Adapter 저장물과 학습 재개 checkpoint가 각각 반드시 가져야 할 상태를 구분하세요.",
+          "Adapter 저장물과 학습 재개 checkpoint가 각각 반드시 가져야 할 상태는 무엇인가?",
         answerChecklist: [
           "adapter weights and config",
           "base revision",
@@ -33596,7 +33596,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Step 1,800에서 재개한 직후 같은 run인지 판독할 네 가지 값을 쓰세요.",
+          "Step 1,800에서 재개한 직후 같은 run인지 판단할 값 네 가지는 무엇인가?",
         answerChecklist: [
           "global step 1801",
           "learning rate continuity",
@@ -33609,7 +33609,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "행렬 분배법칙으로 unmerged와 merged LoRA output의 동치를 보이세요.",
+          "행렬의 분배법칙으로 unmerged와 merged LoRA output이 같음을 보여 보자.",
         answerChecklist: [
           "Wx+sBAx",
           "(W+sBA)x",
@@ -33622,7 +33622,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Merge parity test에서 기록할 수치와 실행 조건을 쓰세요.",
+        question: "Merge parity test에서 기록할 수치와 실행 조건은 무엇인가?",
         answerChecklist: [
           "max logit error",
           "relative error",
@@ -33636,7 +33636,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Merged bf16 산출물을 4-bit로 다시 저장할 때 새 artifact로 취급해야 하는 이유를 설명하세요.",
+          "Merged bf16 산출물을 4-bit로 다시 저장할 때 새 artifact로 취급해야 하는 이유는 무엇인가?",
         answerChecklist: [
           "rounding",
           "clipping",
@@ -33653,7 +33653,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Multi-turn·tool 호출이 포함된 학습 예제의 template·packing·truncation 검증표를 설계하세요.",
+          "Multi-turn·tool 호출이 든 학습 예제의 template·packing·truncation 검증표를 설계해 보자.",
         answerChecklist: [
           "tokenizer revision",
           "role boundaries",
@@ -33668,7 +33668,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Worker 종료 뒤 adapter weight만 복구한 실행과 완전 checkpoint를 복구한 실행을 구분하는 실험을 설계하세요.",
+          "Worker가 종료된 뒤 adapter weight만 되살린 실행과 완전한 checkpoint를 되살린 실행을 가려낼 실험을 설계해 보자.",
         answerChecklist: [
           "same checkpoint point",
           "optimizer moment",
@@ -33683,7 +33683,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unmerged·merged bf16·merged-requantized 세 산출물의 lineage와 승인표를 설계하세요.",
+          "Unmerged·merged bf16·merged-requantized 세 산출물의 lineage와 승인표를 설계해 보자.",
         answerChecklist: [
           "base and adapter hashes",
           "merge dtype",
@@ -33703,7 +33703,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "배포 후보가 task metric은 통과했지만 merge parity가 실패했을 때의 격리·복구·재승격 절차를 설계하세요.",
+          "배포 후보가 task metric은 통과했는데 merge parity에서 실패했을 때 격리·복구·재승격하는 절차를 설계해 보자.",
         answerChecklist: [
           "fail closed",
           "retain unmerged artifact",
@@ -34151,21 +34151,21 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/competition-workflow": {
     coreIdea:
-      "Prediction evaluation contract는 model을 만들기 전에 한 row의 identity·cutoff·target horizon·metric reducer와 local/public/private data가 바꿀 수 있는 결정을 고정하는 문서입니다.",
+      "Prediction evaluation contract는 model을 만들기 전에 row 하나의 identity·cutoff·target horizon·metric reducer와, local/public/private data가 바꿀 수 있는 결정을 고정하는 문서다.",
     assumedKnowledge: [
       {
         id: "train-validation-test",
-        role: "학습·선택·최종 보고 data의 역할을 분리합니다.",
+        role: "학습·선택·최종 보고 data의 역할을 분리한다.",
       },
       {
         id: "reproducible-training-run-contract",
-        role: "Contract revision을 run lineage에 연결합니다.",
+        role: "Contract revision을 run lineage에 잇는다.",
       },
     ],
     introducedHere: [
       {
         id: "competition-evaluation-contract",
-        role: "Prediction row·cutoff·target·metric과 evaluation roles를 한 계약으로 고정합니다.",
+        role: "Prediction row·cutoff·target·metric과 evaluation role을 계약 하나로 고정한다.",
       },
     ],
     conceptExplanations: [
@@ -34173,11 +34173,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "competition-evaluation-contract",
         sectionId: "target",
         intuition:
-          "예측 행의 정체와 당시 사용할 정보, 미래 정답 창, 지표와 점수 사용 역할을 먼저 정합니다.",
+          "예측 행의 정체, 당시에 쓸 정보, 미래 정답 창, 지표와 점수를 쓰는 역할을 먼저 정한다.",
         workedExample:
-          "2026-04-16 10:00 UTC 뒤 24시간 창에는 다음 날 09:00 사건이 포함돼 y=1입니다. 09:00 측정·10:05 도착 값은 10:00 입력에서 제외합니다.",
+          "2026-04-16 10:00 UTC 뒤 24시간 창에는 다음 날 09:00 사건이 들어가므로 y=1이다. 09:00에 측정해 10:05에 도착한 값은 10:00 입력에서 뺀다.",
         boundary:
-          "관찰 미완결을 음성으로 바꾸지 않으며 정답 정의와 가용 시각, 최종 평가와 후보 선택을 구분합니다.",
+          "관찰이 끝나지 않은 것을 음성으로 바꾸지 않고, 정답의 정의와 가용 시각, 최종 평가와 후보 선택을 구분한다.",
       },
     ],
     conceptStages: [
@@ -34206,7 +34206,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "4월 16일 10:00부터 24시간을 관찰하면 예측 정답 구간의 끝은 언제인가요?",
+          "4월 16일 10:00부터 24시간을 관찰하면 예측 정답 구간의 끝은 언제일까?",
         answerChecklist: ["4월17일10:00", "UTC", "24시간"],
         sectionId: "target",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34214,7 +34214,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다음 날 09:00 사건은 가정한 열린 시작점과 닫힌 끝점의 구간에 포함되나요?",
+          "다음 날 09:00 사건은 가정한 열린 시작점과 닫힌 끝점의 구간에 포함될까?",
         answerChecklist: ["포함", "y=1", "구간 비교"],
         sectionId: "target",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34222,7 +34222,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사건이 시작점과 정확히 같은 10:00에 생겼다면 이 글의 미래 정답에 포함되나요?",
+          "사건이 시작점과 정확히 같은 10:00에 생겼다면 이 글의 미래 정답에 포함될까?",
         answerChecklist: ["제외", "시작 열린 구간"],
         sectionId: "target",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34230,7 +34230,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "09:00 측정값이 10:05에 도착했다면 10:00 예측 입력에 쓸 수 있나요?",
+          "09:00 측정값이 10:05에 도착했다면 10:00 예측 입력에 쓸 수 있을까?",
         answerChecklist: ["불가", "가용 시각", "측정 시각과 구분"],
         sectionId: "source-availability",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34238,7 +34238,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다음 날 08:00까지만 관찰하고 사건이 없었다면 왜 바로 y=0으로 둘 수 없나요?",
+          "다음 날 08:00까지만 관찰하고 사건이 없었다면 왜 바로 y=0으로 둘 수 없을까?",
         answerChecklist: ["관찰 미완결", "남은2시간", "미확정 상태"],
         sectionId: "why-complete",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34246,7 +34246,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 사람의 방문이 여러 개면 방문 평균과 사람 평균을 구분해야 하는 이유는 무엇인가요?",
+          "한 사람의 방문이 여러 개면 방문 평균과 사람 평균을 구분해야 하는 이유는 무엇일까?",
         answerChecklist: ["다른 가중치", "대상별 기록 수", "지표 계약"],
         sectionId: "metric",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34254,7 +34254,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "10:00에 정확히 도착한 특징의 포함 여부를 재현하려면 어떤 운영 규칙을 적어야 하나요?",
+          "10:00에 정확히 도착한 특징의 포함 여부를 재현하려면 어떤 운영 규칙을 적어야 할까?",
         answerChecklist: ["동률 처리", "스냅샷 확정", "실제 조회 가능 시각"],
         sectionId: "boundary",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34262,7 +34262,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "최종 평가 점수를 본 뒤 특징을 바꾸면 그 자료의 역할은 어떻게 달라지나요?",
+          "최종 평가 점수를 본 뒤 특징을 바꾸면 그 자료의 역할은 어떻게 달라질까?",
         answerChecklist: ["선택 자료", "독립 평가 아님", "새 독립 평가 필요"],
         sectionId: "roles",
         requiredConcepts: ["competition-evaluation-contract"],
@@ -34270,7 +34270,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정답 창에 사건이 존재한다는 수학적 정의와 학습 가능한 정답 상태는 왜 별개인가요?",
+          "정답 창에 사건이 존재한다는 수학적 정의와 학습 가능한 정답 상태는 왜 별개일까?",
         answerChecklist: [
           "현실 사건",
           "관측 완결",
@@ -34283,7 +34283,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "예측 행을 다른 방문으로 잘못 연결했을 때 같은 점수 이름만으로 비교할 수 없는 이유는 무엇인가요?",
+          "예측 행을 다른 방문으로 잘못 연결했을 때 같은 점수 이름만으로 비교할 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "행 식별자",
           "정답 정의",
@@ -34300,7 +34300,7 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://scikit-learn.org/1.7/common_pitfalls.html#data-leakage",
         problem: "예측 시점에 쓸 수 없었던 정보를 평가에 쓰는 문제",
         contribution:
-          "예측 시점에 사용할 수 없었던 정보가 모델을 만드는 과정에 들어가는 누수를 정의하고 전처리의 학습 범위를 구분합니다.",
+          "예측 시점에 쓸 수 없었던 정보가 모델을 만드는 과정에 들어가는 누수를 정의하고, 전처리를 학습하는 범위를 구분한다.",
         assumptions: "본문의 입력 시점과 실제 도착 시각 구분",
         evidenceScope: "Common pitfalls §11.2의 실제 정의와 사례 적용",
         notClaim:
@@ -34309,7 +34309,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
     ],
     entryNote:
-      "10:00 입력 경계와 다음 날 10:00 관찰 종료에서 한 방문의 예측 질문을 정의합니다.",
+      "10:00의 입력 경계와 다음 날 10:00의 관찰 종료로 방문 하나의 예측 질문을 정의한다.",
   },
   "ai/model-selection-bias": {
     coreIdea:
@@ -34696,29 +34696,29 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/competition-baseline": {
     coreIdea:
-      "고정 입력·분할·행별 OOF·지표·제출을 같은 실행에 묶습니다. 표준 partition에서는 coverage1을 검사하지만 group·시간 누수와 지표 집계·제출 ID 대응은 별도 조건입니다.",
+      "고정 입력·분할·행별 OOF·지표·제출을 같은 실행에 묶는다. 표준 partition에서는 coverage1을 검사하지만, group·시간 누수와 지표 집계·제출 ID 대응은 별도의 조건이다.",
     assumedKnowledge: [
       {
         id: "competition-evaluation-contract",
-        role: "Row·cutoff·target·metric을 고정합니다.",
+        role: "Row·cutoff·target·metric을 고정한다.",
       },
       {
         id: "pooled-oof-risk-estimate",
-        role: "OOF predictions에서 risk를 계산합니다.",
+        role: "OOF prediction에서 risk를 계산한다.",
       },
       {
         id: "run-artifact-provenance",
-        role: "Run과 generated artifacts를 연결합니다.",
+        role: "Run과 생성된 artifact를 잇는다.",
       },
     ],
     introducedHere: [
       {
         id: "competition-oof-coverage",
-        role: "각 train row의 unseen prediction이 standard K-fold에서 정확히 한 번 존재하는지 검사합니다.",
+        role: "train row마다 unseen prediction이 standard K-fold에서 정확히 한 번 있는지 검사한다.",
       },
       {
         id: "competition-baseline-artifact",
-        role: "Input에서 submission까지 재현 가능한 첫 기준 artifact chain을 만듭니다.",
+        role: "input에서 submission까지 재현할 수 있는 첫 기준 artifact chain을 만든다.",
       },
     ],
     conceptExplanations: [
@@ -34726,21 +34726,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "competition-oof-coverage",
         sectionId: "coverage",
         intuition:
-          "표준 partition에서 각 학습 행의 평가 예측 횟수를 하나씩 셉니다.",
+          "표준 partition에서 학습 행마다 평가 예측 횟수를 하나씩 센다.",
         workedExample:
-          "[1,2,4]와[4,5]는 coverage[1,1,0,2,1]이며 [1,2,3]과[4,5]로 고치면 모두 1입니다.",
+          "[1,2,4]와[4,5]는 coverage[1,1,0,2,1]이며, [1,2,3]과[4,5]로 고치면 모두 1이다.",
         boundary:
-          "반복CV·미래평가에는 다른 기대 횟수가 필요하고 coverage만으로 누수를 판정하지 않습니다.",
+          "반복CV나 미래평가에는 다른 기대 횟수가 필요하고, coverage만으로 누수를 판정하지 않는다.",
       },
       {
         id: "competition-baseline-artifact",
         sectionId: "artifact",
         intuition:
-          "입력부터 예측·지표·제출까지 같은 실행의 결과물 관계를 보존합니다.",
+          "입력에서 예측·지표·제출까지, 같은 실행의 결과물 관계를 보존한다.",
         workedExample:
-          "정답[0,1,0,1,0]과 확률[0.1,0.8,0.4,0.7,0.2]의 행 평균 Brier는 0.068이며 제출 순서[t2,t1]도 유지합니다.",
+          "정답[0,1,0,1,0]과 확률[0.1,0.8,0.4,0.7,0.2]의 행 평균 Brier는 0.068이며 제출 순서[t2,t1]도 그대로 지킨다.",
         boundary:
-          "재현 가능한 실행이 높은 품질을 보장하지 않으며 두 fold 평균 0.0675와 행 평균 0.068도 다를 수 있습니다.",
+          "재현할 수 있는 실행이 높은 품질을 보장하지는 않으며, 두 fold 평균 0.0675와 행 평균 0.068도 다를 수 있다.",
       },
     ],
     conceptStages: [
@@ -34771,28 +34771,28 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "coverage[1,1,0,2,1]의 누락과 중복은 어느 행인가요?",
+        question: "coverage[1,1,0,2,1]의 누락과 중복은 어느 행일까?",
         answerChecklist: ["3번누락", "4번중복", "총 5개검사만으로부족"],
         sectionId: "small-case",
         requiredConcepts: ["competition-oof-coverage"],
       },
       {
         level: "basic",
-        question: "올바른 첫 평가[1,2,3]을 예측할 모델의 학습 행은 무엇인가요?",
+        question: "올바른 첫 평가[1,2,3]을 예측할 모델의 학습 행은 무엇일까?",
         answerChecklist: ["[4,5]", "평가행 미포함"],
         sectionId: "coverage",
         requiredConcepts: ["competition-oof-coverage"],
       },
       {
         level: "basic",
-        question: "두 번째 평가[4,5]와 전체 coverage를 적으세요.",
+        question: "두 번째 평가[4,5]와 전체 coverage는 어떻게 될까?",
         answerChecklist: ["학습[1,2,3]", "coverage[1,1,1,1,1]"],
         sectionId: "coverage",
         requiredConcepts: ["competition-oof-coverage"],
       },
       {
         level: "basic",
-        question: "제곱오차 합 0.34와 행 5개의 평균 손실은 얼마인가요?",
+        question: "제곱오차 합 0.34와 행 5개의 평균 손실은 얼마일까?",
         answerChecklist: ["0.068", "작을수록좋음", "행 평균"],
         sectionId: "coverage",
         requiredConcepts: [
@@ -34802,7 +34802,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "ID[1,2,3]의 0-based API 인덱스는 무엇인가요?",
+        question: "ID[1,2,3]의 0-based API 인덱스는 무엇일까?",
         answerChecklist: ["[0,1,2]", "ID와위치구분"],
         sectionId: "baseline-source",
         requiredConcepts: ["competition-oof-coverage"],
@@ -34810,7 +34810,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "제출 요구순서[t2,t1]에서 ID만 정렬하면 어떤 문제가 생기나요?",
+          "제출 요구순서[t2,t1]에서 ID만 정렬하면 어떤 문제가 생길까?",
         answerChecklist: ["값대응변경", "순서계약", "ID와값함께검사"],
         sectionId: "boundary",
         requiredConcepts: ["competition-baseline-artifact"],
@@ -34818,7 +34818,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "fold 크기 3·2와 손실 0.07·0.065에서 행 평균과 fold평균을 구하세요.",
+          "fold 크기 3·2와 손실 0.07·0.065에서 행 평균과 fold평균은 각각 얼마일까?",
         answerChecklist: ["0.068", "0.0675", "가중치차이", "metric정의"],
         sectionId: "coverage",
         requiredConcepts: [
@@ -34829,7 +34829,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "coverage가 모두 1이지만 같은 환자 또는 미래정보가 학습에 있으면 무엇을 추가로 검사하나요?",
+          "coverage가 모두 1이지만 같은 환자 또는 미래정보가 학습에 있으면 무엇을 추가로 검사할까?",
         answerChecklist: ["group격리", "시간방향", "전처리fit범위", "누수"],
         sectionId: "boundary",
         requiredConcepts: ["competition-oof-coverage"],
@@ -34837,7 +34837,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "반복CV나 미래기간 평가에서 coverage1 조건을 무조건 요구하면 왜 틀릴 수 있나요?",
+          "반복CV나 미래기간 평가에서 coverage1 조건을 무조건 요구하면 왜 틀릴 수 있을까?",
         answerChecklist: [
           "분할설계에따른기대 횟수",
           "반복예측",
@@ -34849,7 +34849,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "모델·입력·제출이 같은 실행인지 재현할 최소 연결 정보를 설계하세요.",
+          "모델·입력·제출이 같은 실행에서 나왔는지 재현할 최소 연결 정보는 어떻게 설계할까?",
         answerChecklist: [
           "입력hash",
           "분할manifest",
@@ -34889,7 +34889,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
     ],
     entryNote:
-      "다섯 예측의 coverage[1,1,0,2,1]에서 누락·중복을 찾고 올바른 분할과 제출 순서를 잇습니다.",
+      "다섯 예측의 coverage[1,1,0,2,1]에서 누락·중복을 찾고, 올바른 분할과 제출 순서를 잇는다.",
   },
   "ai/paired-experiment-design": {
     coreIdea:
@@ -35261,36 +35261,36 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/cross-validation": {
     coreIdea:
-      "교차검증은 split 이름을 고르는 기술이 아니라 배포에서 새로 만날 단위와 loss의 기대값을 먼저 정의하고 그 질문을 과거 data의 분할로 재연하는 평가 설계입니다.",
+      "교차검증은 split 이름을 고르는 기술이 아니다. 배포에서 새로 만날 단위와 loss의 기대값을 먼저 정의하고, 그 질문을 과거 data의 분할로 재연하는 평가 설계다.",
     assumedKnowledge: [
       {
         id: "expectation",
-        role: "새 배포 단위의 loss를 평균내는 연산을 읽습니다.",
+        role: "새 배포 단위의 loss를 평균내는 연산을 읽는다.",
       },
       {
         id: "train-validation-test",
-        role: "학습·선택·최종 보고 data의 역할을 분리합니다.",
+        role: "학습·선택·최종 보고 data의 역할을 분리한다.",
       },
       {
         id: "competition-evaluation-contract",
-        role: "Prediction row·cutoff·metric direction을 고정합니다.",
+        role: "Prediction row·cutoff·metric direction을 고정한다.",
       },
     ],
     introducedHere: [
       {
         id: "deployment-matched-validation-risk",
-        role: "배포에서 새로 만날 row·entity·period·site와 그 단위의 expected loss를 validation 목표로 정합니다.",
+        role: "배포에서 새로 만날 row·entity·period·site와 그 단위의 expected loss를 validation 목표로 정한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "deployment-matched-validation-risk",
         sectionId: "risk",
-        intuition: "사용할 장면의 새 대상과 실패의 평균 단위를 먼저 정합니다.",
+        intuition: "사용할 장면의 새 대상과 실패를 평균낼 단위를 먼저 정한다.",
         workedExample:
-          "A·B로 학습하고 C 세 행의 손실 0·0·0과 D 한 행의 손실 1을 평가하면 행 평균 0.25, 대상 평균 0.50입니다.",
+          "A·B로 학습하고 C 세 행의 손실 0·0·0과 D 한 행의 손실 1을 평가하면 행 평균은 0.25, 대상 평균은 0.50이다.",
         boundary:
-          "분할과 집계는 별개이며 고정 모델의 위험과 학습 자료까지 평균낸 절차 위험을 구별합니다.",
+          "분할과 집계는 별개이며, 고정 모델의 위험과 학습 자료까지 평균낸 절차 위험을 구별한다.",
       },
     ],
     conceptStages: [
@@ -35325,7 +35325,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "새 환자 C에 3개 기록, D에 1개 기록이 있습니다. 평가 행 수와 환자 수는 각각 얼마인가요?",
+          "새 환자 C에게 3개, D에게 1개의 기록이 있다. 평가 행 수와 환자 수는 각각 얼마일까?",
         answerChecklist: ["4행", "2명", "단위 구분"],
         sectionId: "small-case",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35333,7 +35333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C의 손실이 0·0·0이고 D의 손실이 1이면 전체 행 평균 손실은 얼마인가요?",
+          "C의 손실이 0·0·0이고 D의 손실이 1이면 전체 행 평균 손실은 얼마일까?",
         answerChecklist: ["1/4", "0.25"],
         sectionId: "risk",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35341,7 +35341,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 손실을 환자별로 먼저 평균낸 뒤 두 환자에 같은 가중치를 주면 얼마인가요?",
+          "같은 손실을 환자별로 먼저 평균낸 뒤 두 환자에게 같은 가중치를 주면 얼마일까?",
         answerChecklist: ["C=0", "D=1", "0.50"],
         sectionId: "risk",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35349,7 +35349,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "새 환자 평가에서 A·B로 학습하고 C·D로 평가하는 이유를 설명하세요.",
+          "새 환자 평가에서 A·B로 학습하고 C·D로 평가하는 이유는 무엇일까?",
         answerChecklist: ["미관측 환자", "모든 파생행 분리", "배포 질문"],
         sectionId: "inside-evaluation",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35357,14 +35357,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다음 달의 기존 환자를 예측하는 배포와 새 환자 배포는 어떤 분할 조건이 다른가요?",
+          "다음 달의 기존 환자를 예측하는 배포와 새 환자 배포는 분할 조건이 어떻게 다를까?",
         answerChecklist: ["시간 방향", "대상 신규성", "동일 환자 허용 조건"],
         sectionId: "split-family",
         requiredConcepts: ["deployment-matched-validation-risk"],
       },
       {
         level: "basic",
-        question: "위험 식의 A·D·Z는 각각 어떤 절차와 자료와 대상을 뜻하나요?",
+        question: "위험 식의 A·D·Z는 각각 어떤 절차·자료·대상을 뜻할까?",
         answerChecklist: ["학습 절차", "학습 자료", "배포 단위"],
         sectionId: "risk",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35372,7 +35372,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "행 평균 0.25와 환자 평균 0.50 중 더 좋은 점수만 보고하면 무엇이 잘못되나요?",
+          "행 평균 0.25와 환자 평균 0.50 가운데 더 좋은 점수만 보고하면 무엇이 잘못될까?",
         answerChecklist: ["다른 추정 목표", "사전 가중치", "선택적 보고"],
         sectionId: "why-unit",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35380,7 +35380,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "여러 학습 자료 D를 평균내는 위험과 이미 고정한 모델의 위험은 어떻게 다른가요?",
+          "여러 학습 자료 D를 평균내는 위험과 이미 고정한 모델의 위험은 어떻게 다를까?",
         answerChecklist: ["절차 평균", "고정 모델 조건부", "학습 크기"],
         sectionId: "risk",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35388,7 +35388,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GroupKFold를 사용해도 환자별 같은 가중치가 자동 보장되지 않는 이유는 무엇인가요?",
+          "GroupKFold를 써도 환자별 같은 가중치가 저절로 보장되지 않는 까닭은 무엇일까?",
         answerChecklist: ["분할과 집계 별개", "행별 점수", "환자별 reducer"],
         sectionId: "paper-cv-foundation",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35396,7 +35396,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "새 국가의 병원으로 배포한다면 기존 환자 분리 결과에 추가로 필요한 검증을 설명하세요.",
+          "새 국가의 병원에 배포한다면 기존 환자 분리 결과에 어떤 검증을 더해야 할까?",
         answerChecklist: ["새 site", "시간", "분포 변화", "새 자료"],
         sectionId: "boundary",
         requiredConcepts: ["deployment-matched-validation-risk"],
@@ -35411,34 +35411,34 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions: "scikit-learn 1.7.2에 고정한 API와 본문의 명시적 가정",
         evidenceScope: "§3.1.2.4 grouped data",
         notClaim:
-          "Class 이름만으로 deployment estimand가 자동 보장된다는 뜻은 아님",
+          "Class 이름만으로 deployment estimand가 저절로 보장된다는 뜻은 아니다.",
         sectionId: "paper-cv-foundation",
       },
     ],
     entryNote:
-      "같은 네 예측의 행 평균 0.25와 사람 평균 0.50에서 평가 질문을 구분합니다.",
+      "같은 네 예측의 행 평균 0.25와 사람 평균 0.50에서 평가 질문을 구분한다.",
   },
   "ai/fold-local-validation": {
     coreIdea:
-      "Fold-local validation은 model weight뿐 아니라 평균·대치값·vocabulary·feature selection처럼 data에서 배운 모든 fitted state를 현재 training fold에서만 만들고 validation에는 고정 적용하는 정보 경계입니다.",
+      "Fold-local validation은 model weight뿐 아니라 평균·대치값·vocabulary·feature selection처럼 data에서 배운 모든 fitted state를 현재 training fold에서만 만들고 validation에는 고정해서 적용하는 정보 경계다.",
     assumedKnowledge: [
       {
         id: "deployment-matched-validation-risk",
-        role: "어느 validation rows를 보이지 않게 해야 하는지 정합니다.",
+        role: "어느 validation rows를 보이지 않게 해야 하는지 정한다.",
       },
       {
         id: "train-validation-test",
-        role: "Fit과 evaluation data의 역할을 분리합니다.",
+        role: "Fit과 evaluation data의 역할을 분리한다.",
       },
       {
         id: "reproducible-training-run-contract",
-        role: "Manifest·state·model revision을 한 run으로 연결합니다.",
+        role: "Manifest·state·model revision을 한 run으로 연결한다.",
       },
     ],
     introducedHere: [
       {
         id: "fold-local-statistic",
-        role: "Scaler·imputer·vocabulary·selection state를 train fold에서만 fit하고 validation에는 transform만 적용합니다.",
+        role: "Scaler·imputer·vocabulary·selection state는 train fold에서만 fit하고 validation에는 transform만 적용한다.",
       },
     ],
     conceptExplanations: [
@@ -35446,11 +35446,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "fold-local-statistic",
         sectionId: "pipeline",
         intuition:
-          "평균과 단어장도 자료에서 배운 상태이므로 평가를 제외한 학습 자료에서만 만듭니다.",
+          "평균과 단어장도 자료에서 배운 상태이므로 평가를 뺀 학습 자료에서만 만든다.",
         workedExample:
-          "ddof=0에서 학습 [2,4]의 평균 3·표준편차 1을 적용하면 [8,10]→[5,7]입니다. 전체 fit은 평균 6·분산 10으로 평가 조건을 바꿉니다.",
+          "ddof=0에서 학습 [2,4]의 평균 3·표준편차 1을 적용하면 [8,10]→[5,7]이다. 전체 fit은 평균 6·분산 10이 되어 평가 조건을 바꾼다.",
         boundary:
-          "Pipeline 밖의 전체 자료 계산은 자동 교정되지 않으며 선택 뒤 전체 학습 refit과 독립 평가의 닫힘을 구분합니다.",
+          "Pipeline 밖의 전체 자료 계산은 저절로 교정되지 않으며, 선택 뒤의 전체 학습 refit과 독립 평가를 닫아 두는 일을 구분한다.",
       },
     ],
     conceptStages: [
@@ -35485,7 +35485,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "학습 값 2·4만 사용한 평균과 ddof=0 표준편차를 각각 계산하세요.",
+          "학습 값 2·4만 써서 평균과 ddof=0 표준편차를 각각 구하면?",
         answerChecklist: ["3", "1", "학습 범위"],
         sectionId: "pipeline",
         requiredConcepts: ["fold-local-statistic"],
@@ -35493,7 +35493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "학습 평균 3과 표준편차 1을 평가 값 8·10에 적용하면 결과가 무엇인가요?",
+          "학습 평균 3과 표준편차 1을 평가 값 8·10에 적용하면 결과는 무엇일까?",
         answerChecklist: ["5", "7", "저장 상태 적용"],
         sectionId: "pipeline",
         requiredConcepts: ["fold-local-statistic"],
@@ -35501,7 +35501,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "평가까지 포함한 2·4·8·10의 평균을 계산하고 왜 평가 누수인지 설명하세요.",
+          "평가까지 포함한 2·4·8·10의 평균은 얼마이며, 이것이 왜 평가 누수일까?",
         answerChecklist: ["6", "평가 분포 미리 반영", "정답 없어도 누수"],
         sectionId: "why-fit",
         requiredConcepts: ["fold-local-statistic"],
@@ -35509,7 +35509,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "fit과 transform은 저장한 평균을 각각 어떻게 만들거나 사용하나요?",
+          "fit과 transform은 저장한 평균을 각각 어떻게 만들고 사용할까?",
         answerChecklist: [
           "학습으로 추정",
           "고정 상태 적용",
@@ -35521,7 +35521,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "예측과 연결할 실제 행 배정 기록이 필요한 이유를 seed와 비교해 설명하세요.",
+          "예측과 이을 실제 행 배정 기록이 왜 필요한지 seed와 견주면 어떻게 설명할 수 있을까?",
         answerChecklist: ["자료 순서·버전 변화", "행ID→foldID", "재현 근거"],
         sectionId: "manifest",
         requiredConcepts: ["fold-local-statistic"],
@@ -35529,7 +35529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "선택 뒤 전체 학습 자료로 다시 fit할 때 계속 닫아 둘 자료는 무엇인가요?",
+          "선택 뒤 전체 학습 자료로 다시 fit할 때 계속 닫아 둘 자료는 무엇일까?",
         answerChecklist: ["최종 독립 평가", "선택과 fit 분리"],
         sectionId: "boundary",
         requiredConcepts: ["fold-local-statistic"],
@@ -35537,7 +35537,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전체 자료의 분산 10으로 누출된 변환을 하면 8과 10의 변환값은 각각 얼마인가요?",
+          "전체 자료의 분산 10으로 누출된 변환을 하면 8과 10의 변환값은 각각 얼마일까?",
         answerChecklist: ["2/√10≈0.63246", "4/√10≈1.26491", "평가조건 변경"],
         sectionId: "pipeline",
         requiredConcepts: ["fold-local-statistic"],
@@ -35545,7 +35545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pipeline을 썼지만 그 전에 전체 자료로 단어장을 만들었다면 어떤 경계를 어겼나요?",
+          "Pipeline을 썼지만 그 전에 전체 자료로 단어장을 만들었다면 어떤 경계를 어긴 것일까?",
         answerChecklist: [
           "파이프라인 밖 fitted state",
           "평가 정보",
@@ -35557,7 +35557,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "학습 특성이 모두 같은 값이면 StandardScaler가 분모를 어떻게 처리하나요?",
+          "학습 특성이 모두 같은 값이면 StandardScaler는 분모를 어떻게 처리할까?",
         answerChecklist: ["분산0", "scale1", "0으로 나누지 않음"],
         sectionId: "boundary",
         requiredConcepts: ["fold-local-statistic"],
@@ -35565,7 +35565,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "외부 사전학습 변환을 fold마다 재학습하지 않을 때 확인할 출처와 중복 조건은 무엇인가요?",
+          "외부에서 사전학습한 변환을 fold마다 다시 학습하지 않을 때 확인할 출처와 중복 조건은 무엇일까?",
         answerChecklist: [
           "source revision",
           "목적",
@@ -35586,7 +35586,7 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions: "scikit-learn 1.7.2에 고정한 API와 본문의 명시적 가정",
         evidenceScope: "§11.1 actual scaler calls and §11.2 leakage",
         notClaim:
-          "임의 custom transformer가 자동으로 leakage-safe하다는 뜻은 아님",
+          "임의의 custom transformer가 저절로 leakage-safe하다는 뜻은 아니다.",
         sectionId: "paper-fold-local",
       },
       {
@@ -35596,38 +35596,38 @@ export const ARTICLE_LEARNING: Readonly<
         contribution: "ddof=0과 분산 0의 scale=1 규칙",
         assumptions: "기본 with_mean·with_std 옵션과 이 글의 단일 특성",
         evidenceScope: "Notes와 scale_ 속성의 공식 설명",
-        notClaim: "변환값이 작아졌다는 사실이 성능 향상은 아님",
+        notClaim: "변환값이 작아졌다는 사실이 성능 향상은 아니다.",
         sectionId: "source-scaler-ddof",
       },
     ],
     entryNote:
-      "학습 [2,4]의 평균 3과 크기 1을 평가 [8,10]에 적용해 [5,7]을 계산합니다.",
+      "학습 [2,4]의 평균 3과 크기 1을 평가 [8,10]에 적용해 [5,7]을 계산한다.",
   },
   "ai/oof-risk-estimation": {
     coreIdea:
-      "OOF estimation은 각 training row가 자신을 학습하지 않은 fold model에서 prediction 하나를 받게 하고, 이를 원래 row·weight 단위로 모아 learning procedure의 held-out risk를 해석하는 절차입니다.",
+      "OOF estimation은 각 training row가 자신을 학습하지 않은 fold model에서 prediction을 하나씩 받게 한 뒤, 이를 원래 row·weight 단위로 모아 learning procedure의 held-out risk를 해석하는 절차다.",
     assumedKnowledge: [
       {
         id: "deployment-matched-validation-risk",
-        role: "OOF가 어느 배포 risk를 모사할지 정합니다.",
+        role: "OOF가 어느 배포 risk를 모사할지 정한다.",
       },
       {
         id: "fold-local-statistic",
-        role: "각 OOF prediction의 preprocessing도 row 정보를 보지 않게 합니다.",
+        role: "각 OOF prediction의 preprocessing도 row 정보를 보지 않게 한다.",
       },
       {
         id: "expectation",
-        role: "Procedure risk의 평균 해석을 읽습니다.",
+        role: "Procedure risk를 평균으로 읽는 해석을 살핀다.",
       },
     ],
     introducedHere: [
       {
         id: "pooled-oof-risk-estimate",
-        role: "각 row의 unseen prediction loss를 원래 evaluation weight로 모읍니다.",
+        role: "각 row의 unseen prediction loss를 원래 evaluation weight로 모은다.",
       },
       {
         id: "cv-procedure-estimand",
-        role: "Fold models의 평균 risk와 full-data model 하나의 error를 구분합니다.",
+        role: "Fold models의 평균 risk와 full-data model 하나의 error를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -35635,25 +35635,25 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pooled-oof-risk-estimate",
         sectionId: "pooling",
         intuition:
-          "자신을 배우지 않은 모델의 예측을 각 원래 행에 붙여 정한 가중치로 평가합니다.",
+          "자신을 배우지 않은 모델의 예측을 각 원래 행에 붙여 정해 둔 가중치로 평가한다.",
         workedExample:
-          "20행 평균 0.2와 80행 평균 0.4는 합 4+32=36, 행평균 0.36이며 단순 fold평균 0.30과 다릅니다.",
+          "20행 평균 0.2와 80행 평균 0.4는 합이 4+32=36, 행 평균이 0.36이며 단순 fold 평균 0.30과 다르다.",
         boundary:
-          "비음수 가중치와 양의 합이 필요하며 AUC처럼 분해되지 않는 지표에는 별도 집계 해석이 필요합니다.",
+          "비음수 가중치와 양의 합이 필요하며, AUC처럼 분해되지 않는 지표에는 따로 집계 해석이 필요하다.",
       },
       {
         id: "cv-procedure-estimand",
         sectionId: "estimand",
         intuition:
-          "여러 학습 자료로 만든 모델의 점수와 전체 자료로 완성한 모델 하나의 위험을 구분합니다.",
+          "여러 학습 자료로 만든 모델의 점수와 전체 자료로 완성한 모델 하나의 위험을 구분한다.",
         workedExample:
-          "학습 크기 80과 20인 두 모델의 0.36을 전체 100행 최종 모델의 정확한 미래 오차로 단정하지 않습니다.",
+          "학습 크기 80과 20인 두 모델의 0.36을 전체 100행 최종 모델의 정확한 미래 오차로 단정하지 않는다.",
         boundary:
-          "논문의 OLS·동분산 Gaussian·제곱손실 조건을 모든 학습기의 유한 표본 등식으로 확대하지 않습니다.",
+          "논문의 OLS·동분산 Gaussian·제곱손실 조건을 모든 학습기의 유한 표본 등식으로 넓히지 않는다.",
         proofIdea:
-          "Fold별 model은 서로 다른 training subset의 함수이고 OOF loss는 이 resampled procedures의 결과를 합칩니다.",
+          "Fold별 model은 서로 다른 training subset의 함수이고, OOF loss는 이렇게 resample한 procedures의 결과를 합친 것이다.",
         counterexample:
-          "항상 같은 고정 model을 반환하는 procedure라면 fold model과 full model의 차이가 사라집니다.",
+          "항상 같은 고정 model을 돌려주는 procedure라면 fold model과 full model의 차이가 사라진다.",
       },
     ],
     conceptStages: [
@@ -35682,21 +35682,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 평가 묶음 20행을 예측할 모델은 나머지 몇 행으로 학습하나요?",
+          "첫 평가 묶음 20행을 예측할 모델은 나머지 몇 행으로 학습할까?",
         answerChecklist: ["80행", "평가20 제외"],
         sectionId: "small-case",
         requiredConcepts: ["pooled-oof-risk-estimate"],
       },
       {
         level: "basic",
-        question: "첫 20행의 평균 손실 0.2에서 손실 합을 계산하세요.",
+        question: "첫 20행의 평균 손실 0.2에서 손실 합을 구하면?",
         answerChecklist: ["4", "20×0.2"],
         sectionId: "pooling",
         requiredConcepts: ["pooled-oof-risk-estimate"],
       },
       {
         level: "basic",
-        question: "다른 80행의 평균 손실 0.4에서 손실 합을 계산하세요.",
+        question: "다른 80행의 평균 손실 0.4에서 손실 합을 구하면?",
         answerChecklist: ["32", "80×0.4"],
         sectionId: "pooling",
         requiredConcepts: ["pooled-oof-risk-estimate"],
@@ -35704,7 +35704,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전체 100행의 같은 가중치 평균과 두 묶음 평균의 단순 평균을 구하세요.",
+          "전체 100행의 같은 가중치 평균과 두 묶음 평균의 단순 평균은 각각 얼마일까?",
         answerChecklist: ["0.36", "0.30", "분모 차이"],
         sectionId: "pooling",
         requiredConcepts: ["pooled-oof-risk-estimate"],
@@ -35712,14 +35712,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "예측을 원래 정답에 다시 연결할 때 행 ID가 필요한 이유를 설명하세요.",
+          "예측을 원래 정답에 다시 이을 때 행 ID가 필요한 까닭은 무엇일까?",
         answerChecklist: ["출력 순서", "행 정체", "정답 대응"],
         sectionId: "inside-oof",
         requiredConcepts: ["pooled-oof-risk-estimate"],
       },
       {
         level: "basic",
-        question: "전체 100행으로 다시 학습한 모델의 오차가 반드시 0.36인가요?",
+        question: "전체 100행으로 다시 학습한 모델의 오차가 반드시 0.36일까?",
         answerChecklist: ["아님", "다른 학습 크기", "다른 모델"],
         sectionId: "estimand",
         requiredConcepts: ["cv-procedure-estimand"],
@@ -35727,7 +35727,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "행별 가중치가 모두 음수이거나 합이 0이면 가중 평균식을 그대로 쓸 수 있나요?",
+          "행별 가중치가 모두 음수이거나 합이 0이면 가중 평균식을 그대로 쓸 수 있을까?",
         answerChecklist: ["비음수", "양의 합", "분모 조건"],
         sectionId: "pooling",
         requiredConcepts: ["pooled-oof-risk-estimate"],
@@ -35735,7 +35735,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "AUC처럼 행별 손실로 분해되지 않는 지표를 다룰 때 어떤 조건이 더 필요한가요?",
+          "AUC처럼 행별 손실로 분해되지 않는 지표를 다룰 때 어떤 조건이 더 필요할까?",
         answerChecklist: [
           "전체 벡터",
           "모델간 점수 비교가능성",
@@ -35747,7 +35747,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "논문의 OLS 결과를 모든 모델의 유한 표본 정확한 등식으로 바꾸면 왜 안 되나요?",
+          "논문의 OLS 결과를 모든 모델의 유한 표본 정확한 등식으로 바꾸면 왜 안 될까?",
         answerChecklist: ["동분산 Gaussian 선형 모형", "제곱손실", "적용 가정"],
         sectionId: "paper-cv-estimand",
         requiredConcepts: ["cv-procedure-estimand"],
@@ -35755,7 +35755,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "학습 자료가 겹치는 여러 fold 점수를 독립 반복으로 간주하면 불확실성에 어떤 문제가 있나요?",
+          "학습 자료가 겹치는 여러 fold 점수를 독립 반복으로 치면 불확실성에 어떤 문제가 생길까?",
         answerChecklist: ["의존성", "공분산", "표준오차 과소평가 가능"],
         sectionId: "boundary",
         requiredConcepts: ["pooled-oof-risk-estimate", "cv-procedure-estimand"],
@@ -35774,7 +35774,7 @@ export const ARTICLE_LEARNING: Readonly<
           "논문의 OLS theorem·training/test distribution·CV construction",
         evidenceScope: "v4 §2 식(2)·§3 OLS 가정·§4.1 의존성",
         notClaim:
-          "모든 learner의 finite-sample equality나 CV 무용론을 뜻하지 않음",
+          "모든 learner의 finite-sample equality나 CV 무용론을 뜻하지 않는다.",
         sectionId: "paper-cv-estimand",
       },
       {
@@ -35785,12 +35785,12 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "scikit-learn 1.7의 교차 예측 API가 보장하는 평가 행의 소속과 지표 해석 조건",
         evidenceScope: "공식 metric caveat의 원문",
-        notClaim: "pooled AUC가 모든 목적에서 더 타당하다는 뜻 아님",
+        notClaim: "pooled AUC가 모든 목적에서 더 타당하다는 뜻은 아니다.",
         sectionId: "paper-oof-api",
       },
     ],
     entryNote:
-      "20행과 80행의 평균을 다시 모아 0.36을 구하고 최종 모델과 지표의 경계를 구별합니다.",
+      "20행과 80행의 평균을 다시 모아 0.36을 구하고 최종 모델과 지표의 경계를 구별한다.",
   },
   "ai/grouped-validation": {
     coreIdea:
@@ -36321,18 +36321,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/hyperparameter-tuning": {
     entryLevel: true,
     entryNote:
-      "세 후보의 비용30과 선택 점수0.20, 독립 평가0.23을 한 경로로 추적합니다.",
+      "세 후보의 비용30과 선택 점수0.20, 독립 평가0.23을 한 경로로 따라간다.",
     coreIdea:
-      "튜닝은 동일한 실험 계약에서 configuration을 비교하고 validation으로 선택한 뒤, 선택에 쓰지 않은 outer data에서 고정된 절차를 평가하는 과정입니다.",
+      "튜닝은 동일한 실험 계약에서 configuration을 비교해 validation으로 고른 다음, 선택에 쓰지 않은 outer data에서 굳힌 절차를 평가하는 과정이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hpo-selection-evaluation-contract",
-        role: "Trial 비교·validation 선택·outer evaluation의 data 역할을 분리합니다.",
+        role: "Trial 비교·validation 선택·outer evaluation의 data 역할을 분리한다.",
       },
       {
         id: "random-search-hit-probability",
-        role: "Sampling distribution의 유망 영역과 trial budget을 성공 확률로 연결합니다.",
+        role: "Sampling distribution의 유망 영역과 trial budget을 성공 확률로 잇는다.",
       },
     ],
     conceptExplanations: [
@@ -36340,21 +36340,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hpo-selection-evaluation-contract",
         sectionId: "selection-contract",
         intuition:
-          "같은 조건의 후보 중 하나를 고르되 선택을 보고할 새 시험은 따로 남깁니다.",
+          "같은 조건의 후보 가운데 하나를 고르되, 선택을 보고할 새 시험은 따로 남긴다.",
         workedExample:
-          "A/B/C 각10 GPU분을 더해30을 쓴 뒤 손실0.24·0.20·0.22에서B를 고르고 별도 평가0.23을 보고합니다.",
+          "A/B/C 각10 GPU분을 더해30을 쓴 뒤 손실0.24·0.20·0.22에서B를 고르고 별도 평가0.23을 보고한다.",
         boundary:
-          "총 예산은 개별 비용이 아니라 시도 전체의 합이며 독립 평가를 본 뒤 고치면 새 평가 경계가 필요합니다.",
+          "총 예산은 개별 비용이 아니라 시도 전체의 합이며, 독립 평가를 본 뒤 고치면 새 평가 경계가 필요하다.",
       },
       {
         id: "random-search-hit-probability",
         sectionId: "trial-budget",
         intuition:
-          "모두 놓치는 사건을 전체에서 빼면 한 번 이상 좋은 영역을 만나는 확률이 됩니다.",
+          "모두 놓치는 사건을 전체에서 빼면 한 번 이상 좋은 영역을 만날 확률이 남는다.",
         workedExample:
-          "고정 p=0.05의 독립3회에서1−0.95³=0.142625,20회약64.15%,60회약95.39%입니다.",
+          "고정 p=0.05의 독립3회에서1−0.95³=0.142625,20회약64.15%,60회약95.39%다.",
         boundary:
-          "실제 좋은 영역의 크기를 아는 것은 아니며 적응형 제안의 의존성에 고정 p 독립 모형을 그대로 적용하지 않습니다.",
+          "실제 좋은 영역의 크기를 아는 것은 아니며, 적응형 제안의 의존성에 고정 p 독립 모형을 그대로 적용하지 않는다.",
       },
     ],
     conceptStages: [
@@ -36378,7 +36378,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A/B/C의 같은 조건 손실이 0.24·0.20·0.22이면 어느 설정을 고르나요?",
+          "A/B/C의 같은 조건 손실이 0.24·0.20·0.22이면 어느 설정을 고를까?",
         answerChecklist: ["B", "0.20", "선택용 평가"],
         sectionId: "selection-contract",
         requiredConcepts: ["hpo-selection-evaluation-contract"],
@@ -36386,7 +36386,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 후보가 10 GPU분이고 총 탐색 예산이 30 GPU분이면 세 완료 뒤 잔액은 얼마인가요?",
+          "한 후보가 10 GPU분이고 총 탐색 예산이 30 GPU분이면 셋을 마친 뒤 잔액은 얼마일까?",
         answerChecklist: ["0", "10+10+10=30", "넷째 추가 불가"],
         sectionId: "selection-contract",
         requiredConcepts: ["hpo-selection-evaluation-contract"],
@@ -36394,7 +36394,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "학습하며 바뀌는 가중치와 시험 전에 정한 학습률은 각각 무엇인가요?",
+          "학습하며 바뀌는 가중치와 시험 전에 정한 학습률은 각각 무엇일까?",
         answerChecklist: ["parameter", "hyperparameter", "역할 구분"],
         sectionId: "tuning-terms",
         requiredConcepts: ["hpo-selection-evaluation-contract"],
@@ -36402,7 +36402,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B의 선택용 점수 0.20과 독립 평가 0.23은 각각 어떤 역할인가요?",
+          "B의 선택용 점수 0.20과 독립 평가 0.23은 각각 어떤 역할을 할까?",
         answerChecklist: ["0.20 선택", "0.23 고정 절차 보고", "독립 자료"],
         sectionId: "outer-evaluation",
         requiredConcepts: ["hpo-selection-evaluation-contract"],
@@ -36410,21 +36410,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "독립 추첨 p=0.05를 세 번 할 때 한 번 이상 좋은 영역에 들어갈 확률은 얼마인가요?",
+          "독립 추첨 p=0.05를 세 번 할 때 한 번 이상 좋은 영역에 들어갈 확률은 얼마일까?",
         answerChecklist: ["1−0.95³", "0.142625", "고정 분포 가정"],
         sectionId: "trial-budget",
         requiredConcepts: ["random-search-hit-probability"],
       },
       {
         level: "basic",
-        question: "같은 p=0.05에서 20회와 60회의 성공 확률은 대략 얼마인가요?",
+        question: "같은 p=0.05에서 20회와 60회의 성공 확률은 대략 얼마일까?",
         answerChecklist: ["약 64.15%", "약 95.39%", "최적 보장 아님"],
         sectionId: "trial-budget",
         requiredConcepts: ["random-search-hit-probability"],
       },
       {
         level: "advanced",
-        question: "모든 개별 비용이 30보다 작으면 총 예산 30을 지킨 것인가요?",
+        question: "모든 개별 비용이 30보다 작으면 총 예산 30을 지킨 것일까?",
         answerChecklist: [
           "아님",
           "합계 필요",
@@ -36437,7 +36437,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "성공 확률 식을 모두 실패하는 사건에서 유도하고 적응형 제안의 한계를 쓰세요.",
+          "성공 확률 식을 모두 실패하는 사건에서 유도하고 적응형 제안의 한계를 써 보자.",
         answerChecklist: [
           "한번 0.95",
           "독립곱",
@@ -36451,7 +36451,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "독립 평가 0.23을 본 뒤 학습률을 바꾸었다면 어떤 경계를 다시 만들어야 하나요?",
+          "독립 평가 0.23을 본 뒤 학습률을 바꾸었다면 어떤 경계를 다시 만들어야 할까?",
         answerChecklist: [
           "기존 평가 선택에 사용",
           "변경 이력",
@@ -36464,7 +36464,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "논문 식(4)의 후보 집합에 A/B/C를 넣을 때 무엇을 얻고 무엇을 보장하지 못하나요?",
+          "논문 식(4)의 후보 집합에 A/B/C를 넣으면 무엇을 얻고 무엇은 보장하지 못할까?",
         answerChecklist: [
           "관측 후보 중 B",
           "전체 공간 최적 아님",
@@ -36481,13 +36481,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "동일 예산에서 설정을 선택하고 평가할 때 실제 후보 집합과 이상적 최적을 구분하는 문제",
         contribution:
-          "유한 후보의 선택식과 validation/test 평가 구분을 제시하고 무작위 탐색을 분석합니다.",
+          "유한 후보의 선택식과 validation/test 평가 구분을 제시하고 무작위 탐색을 분석한다.",
         assumptions:
-          "원 논문의 학습 과제와 고정된 탐색 공간·예산·자료 평가 조건에 따릅니다.",
+          "원 논문의 학습 과제와 고정된 탐색 공간·예산·자료 평가 조건에 따른다.",
         evidenceScope:
-          "282쪽 식(4)와285쪽 §2.2의 선택용·시험용 평가 함수 정의를 직접 적용합니다.",
+          "282쪽 식(4)와285쪽 §2.2의 선택용·시험용 평가 함수 정의를 그대로 적용한다.",
         notClaim:
-          "세 후보 중B를 선택하는 일이 전체 공간의 최적이나 정확한 미래 위험을 증명한다는 주장이 아닙니다.",
+          "세 후보 중B를 고르는 일이 전체 공간의 최적이나 정확한 미래 위험을 증명한다는 주장은 아니다.",
         sectionId: "paper-random-search",
       },
     ],
@@ -36679,22 +36679,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/search-space-design": {
     entryLevel: true,
     entryNote:
-      "중간 위치0.5를 로그 좌표로 옮겨0.001을 만들고 분기와20GB 사전 조건을 적용합니다.",
+      "중간 위치0.5를 로그 좌표로 옮겨0.001을 만들고 분기와20GB 사전 조건을 적용한다.",
     coreIdea:
-      "Search space는 parameter의 type·scale·bounds·conditional existence와 hard feasibility를 함께 정해 configuration을 생성하는 versioned 규칙입니다.",
+      "Search space는 parameter의 type·scale·bounds·conditional existence와 hard feasibility를 함께 정해 configuration을 만드는 versioned 규칙이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "log-uniform-parameter-sampling",
-        role: "Positive parameter의 orders of magnitude에 같은 확률을 줍니다.",
+        role: "Positive parameter의 orders of magnitude에 같은 확률을 준다.",
       },
       {
         id: "typed-conditional-search-space",
-        role: "Type·scale·bounds와 parent-child 존재 조건을 정의합니다.",
+        role: "Type·scale·bounds와 parent-child 존재 조건을 정의한다.",
       },
       {
         id: "feasible-search-space-constraint",
-        role: "Resource·compatibility hard constraint를 통과한 후보만 남깁니다.",
+        role: "Resource·compatibility hard constraint를 통과한 후보만 남긴다.",
       },
     ],
     conceptExplanations: [
@@ -36702,31 +36702,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "log-uniform-parameter-sampling",
         sectionId: "scale",
         intuition:
-          "곱셈 비율이 같은 구간마다 같은 비중을 주려면 로그 좌표에서 균등하게 고릅니다.",
+          "곱셈 비율이 같은 구간마다 같은 비중을 주려면 로그 좌표에서 균등하게 고른다.",
         workedExample:
-          "1e-5~1e-1에서u=0.5는1e-3이며 네 자릿수 구간은 각각25%입니다.",
+          "1e-5~1e-1에서u=0.5는1e-3이며 네 자릿수 구간은 각각25%다.",
         boundary:
-          "양의 범위와 균등 로그 추첨 조건이며 log=True만으로 모든 적응형 제안의 분포가 균등해지는 것은 아닙니다.",
+          "양의 범위와 균등 로그 추첨이라는 조건이 붙으며, log=True만으로 모든 적응형 제안의 분포가 균등해지지는 않는다.",
       },
       {
         id: "typed-conditional-search-space",
         sectionId: "conditional-space",
         intuition:
-          "상위 방법을 정한 뒤 그 방법에 실제로 존재하는 선택 사항만 생성합니다.",
+          "상위 방법을 정한 뒤 그 방법에 실제로 있는 선택 항목만 만든다.",
         workedExample:
-          "SGD 후보P에는momentum0.9를 만들고 다른 분기에는 같은 이름의 가짜0을 채우지 않습니다.",
+          "SGD 후보P에는momentum0.9를 만들고 다른 분기에는 같은 이름의 가짜0을 채우지 않는다.",
         boundary:
-          "공식 SVC 분기의 svc_c처럼 존재 조건을 보존하며 라이브러리 전체 인자와 이번 탐색 변수는 다를 수 있습니다.",
+          "공식 SVC 분기의 svc_c처럼 존재 조건을 보존하며, 라이브러리 전체 인자와 이번 탐색 변수는 다를 수 있다.",
       },
       {
         id: "feasible-search-space-constraint",
         sectionId: "conditional-space",
         intuition:
-          "조합 조건과 예상 자원 조건을 모두 통과한 후보를 다음 단계로 보냅니다.",
+          "조합 조건과 예상 자원 조건을 모두 통과한 후보를 다음 단계로 보낸다.",
         workedExample:
-          "20GB 상한에서 유효P의 예상18GB는1×1=1, 유효Q의22GB는1×0=0입니다.",
+          "20GB 상한에서 유효P의 예상18GB는1×1=1, 유효Q의22GB는1×0=0이다.",
         boundary:
-          "예상 통과가 실제 메모리 보장이 아니며 무효 후보 제거와 재추첨은 실효 분포를 바꿀 수 있습니다.",
+          "예상 통과가 실제 메모리를 보장하지는 않으며, 무효 후보 제거와 재추첨은 실효 분포를 바꿀 수 있다.",
       },
     ],
     conceptStages: [
@@ -36753,14 +36753,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1e-5부터 1e-1 사이를 로그 균등으로 뽑을 때 u=0.5는 어떤 값을 만드나요?",
+          "1e-5부터 1e-1 사이를 로그 균등으로 뽑을 때 u=0.5는 어떤 값이 될까?",
         answerChecklist: ["1e-3", "지수 중간", "기하 평균"],
         sectionId: "scale",
         requiredConcepts: ["log-uniform-parameter-sampling"],
       },
       {
         level: "basic",
-        question: "위 네 자릿수 구간 중 1e-5~1e-4의 확률은 얼마인가요?",
+        question: "위 네 자릿수 구간 가운데 1e-5~1e-4의 확률은 얼마일까?",
         answerChecklist: ["25%", "로그 길이 동일", "균등 추첨 가정"],
         sectionId: "scale",
         requiredConcepts: ["log-uniform-parameter-sampling"],
@@ -36768,7 +36768,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "일반 균등의 중간값과 로그 균등 중간값이 다른 이유를 설명하세요.",
+          "일반 균등의 중간값과 로그 균등 중간값이 다른 이유를 설명해 보자.",
         answerChecklist: ["0.050005", "0.001", "덧셈 간격과 곱셈 비율"],
         sectionId: "scale",
         requiredConcepts: ["log-uniform-parameter-sampling"],
@@ -36776,7 +36776,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SGD를 고르면 momentum을 생성하지만 AdamW를 고르면 무엇을 기록하나요?",
+          "SGD를 고르면 momentum을 만들지만, AdamW를 고르면 무엇을 적을까?",
         answerChecklist: [
           "활성 분기의 값만",
           "없는 momentum을 0으로 채우지 않음",
@@ -36791,7 +36791,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "분기는 유효하고 예상 메모리가 22GB이며 상한 20GB이면 실행 전 gate는 얼마인가요?",
+          "분기는 유효하고 예상 메모리가 22GB, 상한이 20GB면 실행 전 gate는 얼마일까?",
         answerChecklist: ["0", "1×0", "제외"],
         sectionId: "conditional-space",
         requiredConcepts: [
@@ -36802,7 +36802,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "예상 18GB로 통과한 후보가 실제 21GB를 써 실패했다면 어떻게 남기나요?",
+          "예상 18GB로 통과한 후보가 실제 21GB를 써서 실패했다면 어떻게 남길까?",
         answerChecklist: [
           "예측 오차",
           "FAIL",
@@ -36818,7 +36818,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Optuna log=True만으로 적응형 sampler도 매 자릿수에 25%를 준다고 할 수 있나요?",
+          "Optuna log=True만으로 적응형 sampler도 자릿수마다 25%를 준다고 할 수 있을까?",
         answerChecklist: [
           "아님",
           "RandomSampler 균등 가정",
@@ -36831,7 +36831,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "일반적 양의 a,b에 대해 로그 좌표와 exp 복원의 역할을 유도하세요.",
+          "일반적인 양의 a,b에 대해 로그 좌표와 exp 복원의 역할을 유도해 보자.",
         answerChecklist: [
           "log a+u(log b−log a)",
           "exp",
@@ -36844,7 +36844,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 예제의 상한 1e-2와 이 글의 1e-1은 같은 확률 공간인가요?",
+          "공식 예제의 상한 1e-2와 이 글의 1e-1은 같은 확률 공간일까?",
         answerChecklist: [
           "아님",
           "3구간 대 4구간",
@@ -36857,7 +36857,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "무효 조합을 제거한 뒤 재추첨하면 원래의 분기 확률이 항상 유지되나요?",
+          "무효 조합을 제거하고 다시 뽑으면 원래의 분기 확률이 늘 유지될까?",
         answerChecklist: [
           "아님",
           "조건부 분포",
@@ -36879,25 +36879,25 @@ export const ARTICLE_LEARNING: Readonly<
         problem: "Static space에서 conditional branches를 표현하기 어려운 문제",
         contribution: "Define-by-run search-space interface",
         assumptions:
-          "2019논문의 define-by-run 설계와 본문의4.5.0 고정 구현 예제를 구분합니다.",
+          "2019논문의 define-by-run 설계와 본문의4.5.0 고정 구현 예제를 구분한다.",
         evidenceScope:
           "논문이 제시한 define-by-run architecture와 conditional-space usage 범위",
-        notClaim: "API가 좋은 bounds를 자동 설계한다는 뜻은 아님",
+        notClaim: "API가 좋은 bounds를 자동으로 설계한다는 뜻은 아니다.",
         sectionId: "paper-optuna-design",
       },
       {
         title: "Optuna 4.5.0 — Pythonic Search Space and RandomSampler",
         href: "https://optuna.readthedocs.io/en/v4.5.0/tutorial/10_key_features/002_configurations.html",
         problem:
-          "범위·로그 좌표·제안 분포·활성 분기의 서로 다른 역할을 혼동하는 문제입니다.",
+          "범위·로그 좌표·제안 분포·활성 분기의 서로 다른 역할을 혼동하는 문제다.",
         contribution:
-          "공식 실수 로그 예제와 조건부 분기 코드를 통해 입력 규칙을 구분합니다.",
+          "공식 실수 로그 예제와 조건부 분기 코드를 통해 입력 규칙을 구분한다.",
         assumptions:
-          "Optuna4.5.0 고정 예제이며25% 계산에는 별도로 균등 로그 추첨을 가정합니다.",
+          "Optuna4.5.0 고정 예제이며, 25% 계산에는 따로 균등 로그 추첨을 가정한다.",
         evidenceScope:
-          "Floating point parameter(log)와Branches 코드 및 RandomSampler 공식 설명을 적용합니다.",
+          "Floating point parameter(log)와Branches 코드 및 RandomSampler 공식 설명을 적용한다.",
         notClaim:
-          "log=True 하나가 모든 적응형 탐색에서 균등 확률과 실제 실행 가능성을 보장하지 않습니다.",
+          "log=True 하나가 모든 적응형 탐색에서 균등 확률과 실제 실행 가능성을 보장하지 않는다.",
         sectionId: "paper-optuna-space",
       },
     ],
@@ -37282,69 +37282,69 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/ensemble-methods": {
     coreIdea:
-      "앙상블은 model 수를 늘리는 요령이 아니라 동일 OOF rows에서 base prediction의 의미·오류 covariance·정보 경계를 맞춘 뒤, 단순 평균에서 cross-fitted stacking까지 필요한 만큼만 복잡도를 높이고 marginal quality gain을 실제 serving cost와 outer evaluation으로 확인하는 결합 절차입니다.",
+      "앙상블은 model 수를 늘리는 요령이 아니라, 동일 OOF rows에서 base prediction의 의미·오류 covariance·정보 경계를 맞춘 뒤 단순 평균에서 cross-fitted stacking까지 필요한 만큼만 복잡도를 높이고, marginal quality gain을 실제 serving cost와 outer evaluation으로 확인하는 결합 절차다.",
     assumedKnowledge: [
       {
         id: "expectation",
-        role: "새 sample에서 prediction loss의 평균과 oracle population risk를 읽습니다.",
+        role: "새 sample에서 prediction loss의 평균과 oracle population risk를 읽는다.",
       },
       {
         id: "variance",
-        role: "Error 분산과 covariance가 가중 평균의 흔들림에 미치는 영향을 계산합니다.",
+        role: "Error 분산과 covariance가 가중 평균의 흔들림에 미치는 영향을 계산한다.",
       },
       {
         id: "train-validation-test",
-        role: "Base/meta fitting·ensemble selection·마지막 evaluation의 data 역할을 분리합니다.",
+        role: "Base/meta fitting·ensemble selection·마지막 evaluation의 data 역할을 분리한다.",
       },
       {
         id: "pooled-oof-risk-estimate",
-        role: "각 row를 보지 않은 base model의 prediction과 paired loss를 만듭니다.",
+        role: "각 row를 보지 않은 base model의 prediction과 paired loss를 만든다.",
       },
       {
         id: "fold-local-statistic",
-        role: "Base preprocessing과 prediction이 meta row 정보를 사용하지 않게 합니다.",
+        role: "Base preprocessing과 prediction이 meta row 정보를 쓰지 않게 한다.",
       },
       {
         id: "hpo-selection-evaluation-contract",
-        role: "Weight·subset·meta-model을 OOF에서 선택하고 outer data에서 재평가합니다.",
+        role: "Weight·subset·meta-model을 OOF에서 고르고 outer data에서 다시 평가한다.",
       },
       {
         id: "hpo-pareto-dominance",
-        role: "Quality·latency·memory 목적에서 지배되는 ensemble 후보를 제외합니다.",
+        role: "Quality·latency·memory 목적에서 지배되는 ensemble 후보를 뺀다.",
       },
       {
         id: "reproducible-training-run-contract",
-        role: "Base/meta revisions와 prediction artifacts를 하나의 lineage로 연결합니다.",
+        role: "Base/meta revisions와 prediction artifacts를 하나의 lineage로 잇는다.",
       },
     ],
     introducedHere: [
       {
         id: "oof-error-covariance",
-        role: "동일 OOF rows에서 base errors가 함께 움직이는 정도로 diversity를 측정합니다.",
+        role: "동일 OOF rows에서 base errors가 함께 움직이는 정도로 diversity를 잰다.",
       },
       {
         id: "simplex-prediction-averaging",
-        role: "같은 scale prediction을 non-negative sum-to-one weights로 결합합니다.",
+        role: "같은 scale prediction을 non-negative sum-to-one weights로 결합한다.",
       },
       {
         id: "percentile-rank-averaging",
-        role: "Score 거리를 버리고 model별 ordering만 공통 percentile scale에서 결합합니다.",
+        role: "Score 거리를 버리고 model별 ordering만 공통 percentile scale에서 결합한다.",
       },
       {
         id: "cross-fitted-stacking-matrix",
-        role: "자신을 학습하지 않은 base predictions로 meta training matrix를 구성합니다.",
+        role: "자신을 학습하지 않은 base predictions로 meta training matrix를 만든다.",
       },
       {
         id: "super-learner-oracle-comparison",
-        role: "CV-selected combination과 declared family oracle의 asymptotic risk 비교를 제한적으로 해석합니다.",
+        role: "CV-selected combination과 declared family oracle의 asymptotic risk 비교를 제한적으로 해석한다.",
       },
       {
         id: "blend-holdout-allocation",
-        role: "Base와 combiner에 개발 data를 나눠 쓰는 blending의 표본 비용을 계산합니다.",
+        role: "Base와 combiner에 개발 data를 나눠 쓰는 blending의 표본 비용을 계산한다.",
       },
       {
         id: "ensemble-marginal-gain-cost",
-        role: "후보 추가의 paired OOF gain과 실제 serving 증분 비용을 함께 판단합니다.",
+        role: "후보 추가의 paired OOF gain과 실제 serving 증분 비용을 함께 판단한다.",
       },
     ],
     conceptExplanations: [
@@ -37352,74 +37352,74 @@ export const ARTICLE_LEARNING: Readonly<
         id: "oof-error-covariance",
         sectionId: "overview",
         intuition:
-          "두 사람이 같은 문제만 함께 틀리면 답안을 평균해도 약점이 남지만 서로 다른 문제에서 틀리면 일부가 상쇄됩니다.",
+          "두 사람이 같은 문제만 함께 틀리면 답안을 평균해도 약점이 남지만, 서로 다른 문제에서 틀리면 일부가 상쇄된다.",
         workedExample:
-          "두 errors의 분산이 σ², weights가 1/2일 때 correlation ρ=1이면 평균 분산 σ², ρ=0이면 σ²/2, ρ=−1이면 이상적인 대칭 조건에서 0입니다.",
+          "두 errors의 분산이 σ², weights가 1/2일 때 correlation ρ=1이면 평균 분산은 σ², ρ=0이면 σ²/2, ρ=−1이면 이상적인 대칭 조건에서 0이다.",
         boundary:
-          "Residual covariance는 squared-error 관점이며 classification log loss·rank metric은 실제 OOF objective를 다시 계산해야 합니다.",
+          "Residual covariance는 squared-error 관점이며, classification log loss·rank metric은 실제 OOF objective를 다시 계산해야 한다.",
       },
       {
         id: "simplex-prediction-averaging",
         sectionId: "averaging",
         intuition:
-          "같은 단위의 두 측정값을 음수 비중 없이 합이 100%가 되도록 섞습니다.",
+          "같은 단위의 두 측정값을 음수 비중 없이 합이 100%가 되도록 섞는다.",
         workedExample:
-          "Predictions .2와 .8에 weights .25와 .75를 주면 .65이며 base 범위 .2–.8 안에 남습니다.",
+          "Predictions .2와 .8에 weights .25와 .75를 주면 .65이며 base 범위 .2–.8 안에 남는다.",
         boundary:
-          "Scale·class order·inverse transform이 다르면 먼저 정렬해야 하고 OOF에서 많은 weight 후보를 고르면 selection overfit이 생깁니다.",
+          "Scale·class order·inverse transform이 다르면 먼저 맞춰야 하고, OOF에서 많은 weight 후보를 고르면 selection overfit이 생긴다.",
       },
       {
         id: "percentile-rank-averaging",
         sectionId: "averaging",
-        intuition: "점수의 단위는 버리고 각 모델에서 몇 등인지로만 투표합니다.",
+        intuition: "점수의 단위는 버리고 각 모델에서 몇 등인지로만 투표한다.",
         workedExample:
-          "한 model score .9가 90 percentile, 다른 model score 70이 80 percentile이면 equal rank average는 .85입니다.",
+          "한 model score .9가 90 percentile, 다른 model score 70이 80 percentile이면 equal rank average는 .85다.",
         boundary:
-          "거리와 calibration을 버리므로 log loss·expected cost·고정 probability threshold가 필요한 결과를 probability처럼 사용할 수 없습니다.",
+          "거리와 calibration을 버리므로 log loss·expected cost·고정 probability threshold가 필요한 결과를 probability처럼 쓸 수 없다.",
       },
       {
         id: "cross-fitted-stacking-matrix",
         sectionId: "stacking",
         intuition:
-          "학생의 답을 채점한 선생은 그 학생의 답안으로 미리 훈련하지 않은 선생이어야 합니다.",
+          "학생의 답을 채점한 선생은 그 학생의 답안으로 미리 훈련하지 않은 선생이어야 한다.",
         workedExample:
-          "Row i가 fold 2라면 Z_i,A와 Z_i,B 모두 fold 2를 제외하고 fit한 base A/B predictions로 채웁니다.",
+          "Row i가 fold 2라면 Z_i,A와 Z_i,B 모두 fold 2를 빼고 fit한 base A/B predictions로 채운다.",
         boundary:
-          "한 base라도 다른 fold·row order·class mapping을 쓰거나 in-sample prediction을 넣으면 meta feature의 정보 경계가 깨집니다.",
+          "한 base라도 다른 fold·row order·class mapping을 쓰거나 in-sample prediction을 넣으면 meta feature의 정보 경계가 깨진다.",
       },
       {
         id: "super-learner-oracle-comparison",
         sectionId: "stacking",
         intuition:
-          "정해 둔 후보 메뉴 안에서 정답 분포를 아는 이상적인 선택과 CV로 고른 선택의 차이가 큰 표본에서 작아지는지를 묻습니다.",
+          "정해 둔 후보 메뉴 안에서, 정답 분포를 아는 이상적인 선택과 CV로 고른 선택의 차이가 큰 표본에서 작아지는지를 묻는다.",
         workedExample:
-          "A_n이 세 base의 simplex combinations라면 oracle은 그 family의 population-risk 최소 weight이고 CV-selected alpha와의 excess risk를 비교합니다.",
+          "A_n이 세 base의 simplex combinations라면 oracle은 그 family의 population-risk 최소 weight이고, CV-selected alpha와의 excess risk를 비교한다.",
         boundary:
-          "Oracle은 모든 가능한 predictor의 최선이 아니고 finite sample에서 매번 best single보다 좋다는 보장도 아니며 theorem의 boundedness·library-growth 조건이 필요합니다.",
+          "Oracle은 모든 가능한 predictor의 최선이 아니고 finite sample에서 매번 best single보다 좋다는 보장도 아니며, theorem의 boundedness·library-growth 조건이 필요하다.",
         proofIdea:
-          "Uniform하게 잘 근사되는 CV risk에서 empirical minimizer의 risk는 oracle candidate의 risk보다 estimation deviation 두 번만큼 이상 나쁘기 어렵고, 그 deviation이 조건 아래 0으로 가면 excess risk도 사라집니다.",
+          "Uniform하게 잘 근사되는 CV risk에서 empirical minimizer의 risk는 oracle candidate의 risk보다 estimation deviation 두 번만큼 이상 나쁘기 어렵고, 그 deviation이 조건 아래 0으로 가면 excess risk도 사라진다.",
         counterexample:
-          "Meta-family가 training rows의 in-sample predictions을 사용하거나 candidate 수가 표본 대비 무제한으로 커지고 outcome/loss가 통제되지 않으면 선언된 oracle bound 조건을 적용할 수 없습니다.",
+          "Meta-family가 training rows의 in-sample predictions를 쓰거나 candidate 수가 표본에 견줘 무제한으로 커지고 outcome/loss가 통제되지 않으면 선언한 oracle bound 조건을 적용할 수 없다.",
       },
       {
         id: "blend-holdout-allocation",
         sectionId: "blending",
         intuition:
-          "전체 교재 일부는 기본 선수 훈련에, 나머지는 감독의 조합법 학습에 따로 사용합니다.",
+          "전체 교재 일부는 기본 선수 훈련에, 나머지는 감독의 조합법 학습에 따로 쓴다.",
         workedExample:
-          "n=10,000, α=.2이면 base fit 8,000행과 combiner fit 2,000행으로 나뉘며 group problem이면 행이 아니라 group을 나눕니다.",
+          "n=10,000, α=.2이면 base fit 8,000행과 combiner fit 2,000행으로 나뉘며 group problem이면 행이 아니라 group을 나눈다.",
         boundary:
-          "α와 holdout seed·기간을 반복 선택하면 그 holdout도 search data가 되며 작은 holdout의 meta weights는 분산이 큽니다.",
+          "α와 holdout seed·기간을 되풀이해 고르면 그 holdout도 search data가 되며, 작은 holdout의 meta weights는 분산이 크다.",
       },
       {
         id: "ensemble-marginal-gain-cost",
         sectionId: "practice",
         intuition:
-          "새 팀원이 점수를 얼마나 더 올리는지와 회의 시간·장비·장애 지점을 얼마나 늘리는지를 같이 봅니다.",
+          "새 팀원이 점수를 얼마나 더 올리는지와 회의 시간·장비·장애 지점을 얼마나 늘리는지를 함께 본다.",
         workedExample:
-          "A→A+C OOF loss가 .214→.201로 .013 개선되고 p95가 8→15ms이면 채택하지만 다음 B가 .002 개선에 9ms를 더 쓰면 보류할 수 있습니다.",
+          "A→A+C OOF loss가 .214→.201로 .013 개선되고 p95가 8→15ms이면 채택하지만, 다음 B가 .002 개선에 9ms를 더 쓰면 보류할 수 있다.",
         boundary:
-          "FLOPs나 개별 latency 합은 parallel serving의 end-to-end p95가 아니며 fold·seed 반복 없이 작은 gain을 확정하면 안 됩니다.",
+          "FLOPs나 개별 latency 합은 parallel serving의 end-to-end p95가 아니며, fold·seed 반복 없이 작은 gain을 확정하면 안 된다.",
       },
     ],
     conceptStages: [
@@ -37704,18 +37704,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/evaluation-metrics": {
     entryLevel: true,
     entryNote:
-      "Metric 이름을 안다고 가정하지 않습니다. Prediction 한 건을 action으로 바꾸고 outcome cost를 붙인 뒤, 반복 관측을 decision unit과 slice 순서로 줄이는 형태부터 시작합니다.",
+      "Metric 이름을 안다고 가정하지 않는다. Prediction 한 건을 action으로 바꾸고 outcome cost를 붙인 뒤, 반복 관측을 decision unit과 slice 순서로 줄여 가는 형태부터 시작한다.",
     coreIdea:
-      "평가의 출발점은 점수 이름이 아니라 decision unit·prediction·action·error cost이며, 관측을 바로 평균하지 않고 unit→slice→global 순서로 집계해야 목표 population의 risk를 읽을 수 있습니다.",
+      "평가의 출발점은 점수 이름이 아니라 decision unit·prediction·action·error cost다. 관측을 바로 평균하지 않고 unit→slice→global 순서로 집계해야 목표 population의 risk를 읽을 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "decision-cost-metric-contract",
-        role: "Decision unit·prediction·action·outcome cost를 한 평가 질문으로 묶습니다.",
+        role: "Decision unit·prediction·action·outcome cost를 평가 질문 하나로 묶는다.",
       },
       {
         id: "hierarchical-metric-reducer",
-        role: "Observation을 unit 안에서 먼저 줄이고 slice와 global로 집계합니다.",
+        role: "Observation을 unit 안에서 먼저 줄이고 slice와 global로 집계한다.",
       },
     ],
     conceptExplanations: [
@@ -37723,32 +37723,32 @@ export const ARTICLE_LEARNING: Readonly<
         id: "decision-cost-metric-contract",
         sectionId: "action-cost",
         intuition:
-          "시험 점수부터 고르는 대신 어떤 결정을 내리고 틀렸을 때 누가 어떤 손해를 보는지 먼저 적습니다.",
+          "시험 점수부터 고르지 않고, 어떤 결정을 내리며 틀리면 누가 어떤 손해를 보는지부터 적는다.",
         workedExample:
-          "연체 probability .73을 threshold .70으로 review action에 연결하고 false negative 비용을 false positive의 20배로 둡니다.",
+          "연체 probability .73을 threshold .70으로 review action에 잇고 false negative 비용을 false positive의 20배로 둔다.",
         boundary:
-          "비용 또는 배포 population을 모르면 offline metric은 business outcome의 보장이 아니라 제한된 proxy입니다.",
+          "비용이나 배포 population을 모르면 offline metric은 business outcome을 보장하지 못하며 제한된 proxy에 그친다.",
       },
       {
         id: "hierarchical-metric-reducer",
         sectionId: "reducer",
         intuition:
-          "한 환자가 사진을 천 장 냈다고 다른 환자보다 천 배 큰 표를 주지 않고 먼저 환자별 점수를 만듭니다.",
+          "한 환자가 사진을 천 장 냈다고 다른 환자보다 천 배 큰 표를 주지 않으며, 환자별 점수부터 만든다.",
         workedExample:
-          "환자 A의 100개 loss가 1이고 B·C의 한 개 loss가 0이면 row 평균은 .98, patient macro는 .33입니다.",
+          "환자 A의 100개 loss가 1이고 B·C의 한 개 loss가 0이면 row 평균은 .98, patient macro는 .33이다.",
         boundary:
-          "실제 traffic 경험을 추정할 때는 occurrence weight가 맞을 수 있으므로 목표 population을 먼저 명시합니다.",
+          "실제 traffic 경험을 추정할 때는 occurrence weight가 맞을 수 있으므로 목표 population부터 밝힌다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Decision",
-        relation: "Prediction을 action으로 바꾸고 outcome별 cost를 붙입니다.",
+        relation: "Prediction을 action으로 바꾸고 outcome별 cost를 붙인다.",
         concepts: ["decision-cost-metric-contract"],
       },
       {
         label: "01 Aggregate",
-        relation: "Observation을 unit·slice·global 순서로 줄입니다.",
+        relation: "Observation을 unit·slice·global 순서로 줄인다.",
         concepts: [
           "decision-cost-metric-contract",
           "hierarchical-metric-reducer",
@@ -37759,7 +37759,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연체 심사에서 prediction과 action을 각각 한 문장으로 정의하세요.",
+          "연체 심사에서 prediction과 action을 각각 한 문장으로 정의하면?",
         answerChecklist: [
           "probability score",
           "threshold policy",
@@ -37772,7 +37772,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "환자·query·주문 예에서 decision unit이 dataset row와 다를 수 있는 이유를 설명하세요.",
+          "환자·query·주문 예에서 decision unit이 dataset row와 다를 수 있는 까닭은 무엇일까?",
         answerChecklist: [
           "one business decision",
           "repeated observations",
@@ -37785,7 +37785,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "False negative 비용 20, false positive 비용 1인 classification metric contract를 작성하세요.",
+          "False negative 비용이 20, false positive 비용이 1인 classification metric contract는 어떻게 쓸까?",
         answerChecklist: [
           "prediction",
           "threshold action",
@@ -37800,7 +37800,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Evaluation distribution과 deployment distribution이 다를 때 score를 그대로 business risk로 부르면 안 되는 이유를 설명하세요.",
+          "Evaluation distribution과 deployment distribution이 다를 때 score를 그대로 business risk라고 부르면 안 되는 까닭은 무엇일까?",
         answerChecklist: [
           "different population",
           "proxy only",
@@ -37813,7 +37813,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "환자 A의 100개 loss가 1이고 B·C의 한 개 loss가 0일 때 row 평균과 patient macro를 계산하세요.",
+          "환자 A의 100개 loss가 1이고 B·C의 한 개 loss가 0일 때 row 평균과 patient macro는 각각 얼마일까?",
         answerChecklist: [
           "100/102",
           "about .98",
@@ -37826,7 +37826,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Observation→unit→slice→global reducer의 순서를 설명하세요.",
+        question: "Observation→unit→slice→global reducer는 어떤 순서로 이어질까?",
         answerChecklist: [
           "within-unit reduce",
           "unit average",
@@ -37839,7 +37839,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Patient macro와 image-row weighted metric이 서로 다른 model을 고르는 반례를 설계하세요.",
+          "Patient macro와 image-row weighted metric이 서로 다른 model을 고르는 반례는 어떻게 만들 수 있을까?",
         answerChecklist: [
           "unequal images per patient",
           "model A frequent patient",
@@ -37853,7 +37853,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Region slice weight를 결과를 본 뒤 바꿨을 때 생기는 selection bias와 방지 receipt를 설계하세요.",
+          "Region slice weight를 결과를 본 뒤 바꾸면 어떤 selection bias가 생기며, 이를 막을 receipt는 어떻게 짤까?",
         answerChecklist: [
           "post-hoc weighting",
           "adaptive choice",
@@ -37867,7 +37867,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "비용을 모르는 상황에서 metric 후보를 고를 때 무엇을 별도 열로 보고할지 설계하세요.",
+          "비용을 모르는 상황에서 metric 후보를 고를 때 무엇을 별도 열로 보고해야 할까?",
         answerChecklist: [
           "ranking or residual metric",
           "confusion or error slices",
@@ -37881,7 +37881,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 evaluation receipt에 decision unit·policy·cost·reducer·slice를 재현 가능하게 기록하세요.",
+          "evaluation receipt 하나에 decision unit·policy·cost·reducer·slice를 재현할 수 있게 기록하려면?",
         answerChecklist: [
           "unit identity",
           "prediction revision",
@@ -37910,7 +37910,7 @@ export const ARTICLE_LEARNING: Readonly<
           "설치한 stable version과 label·sample-weight·shape semantics",
         evidenceScope: "공식 문서가 명시한 metric definitions와 API behavior",
         notClaim:
-          "Default scorer가 deployment cost·decision unit·slice reducer를 자동 설계한다는 뜻은 아님",
+          "Default scorer가 deployment cost·decision unit·slice reducer를 저절로 설계해 준다는 뜻은 아니다.",
         sectionId: "standard-sklearn-metrics",
       },
     ],
@@ -37918,22 +37918,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/regression-metrics": {
     entryLevel: true,
     entryNote:
-      "회귀 지표를 안다고 가정하지 않습니다. 배송 지연 네 건의 실제값과 예측값으로 잔차를 만든 뒤 절댓값·제곱 비용과 예측 구간으로 확장합니다.",
+      "회귀 지표를 안다고 가정하지 않는다. 배송 지연 네 건의 실제값과 예측값으로 잔차를 만든 다음 절댓값·제곱 비용과 예측 구간으로 넓혀 간다.",
     coreIdea:
-      "회귀 평가는 방향 있는 잔차와 비용을 구분하고, 절댓값과 제곱 비용이 각각 중앙값과 평균을 고르는 이유, 예측 구간의 포함률과 폭을 한 사례로 연결하는 수업입니다.",
+      "회귀 평가는 방향 있는 잔차와 비용을 구분하고, 절댓값 비용과 제곱 비용이 각각 중앙값과 평균을 고르는 까닭, 예측 구간의 포함률과 폭을 한 사례로 잇는 수업이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "regression-residual-penalty",
-        role: "Actual−prediction residual과 그 위에 적용한 absolute·squared 비용을 분리합니다.",
+        role: "Actual−prediction residual과 그 위에 적용한 absolute·squared 비용을 분리한다.",
       },
       {
         id: "absolute-squared-risk-bayes-act",
-        role: "Absolute와 squared risk가 각각 중앙값과 평균을 선택하는 이유를 설명합니다.",
+        role: "Absolute risk와 squared risk가 각각 중앙값과 평균을 고르는 까닭을 설명한다.",
       },
       {
         id: "prediction-interval-coverage-width",
-        role: "Prediction interval의 포함률과 폭을 서로 다른 평가 축으로 측정합니다.",
+        role: "Prediction interval의 포함률과 폭은 서로 다른 평가 축으로 잰다.",
       },
     ],
     conceptExplanations: [
@@ -37941,45 +37941,45 @@ export const ARTICLE_LEARNING: Readonly<
         id: "regression-residual-penalty",
         sectionId: "residual-penalty",
         intuition:
-          "실제값과 예측값 사이 거리에는 방향이 있고, 지표는 그 거리에 비용 곡선을 씌웁니다.",
+          "실제값과 예측값 사이의 거리에는 방향이 있고, 지표는 그 거리에 비용 곡선을 씌운다.",
         workedExample:
-          "배송 지연 [0,0,0,100]에서 예측 0분은 MAE 25·RMSE 50이고, 예측 25분은 MAE 37.5·RMSE 약 43.30입니다.",
+          "배송 지연 [0,0,0,100]에서 예측 0분은 MAE 25·RMSE 50이고, 예측 25분은 MAE 37.5·RMSE 약 43.30이다.",
         boundary:
-          "잔차 r와 절댓값 비용 |r|·제곱 비용 r²는 서로 다른 객체입니다.",
+          "잔차 r과 절댓값 비용 |r|·제곱 비용 r²는 서로 다른 객체다.",
       },
       {
         id: "absolute-squared-risk-bayes-act",
         sectionId: "bayes-act",
         intuition:
-          "제곱 비용은 먼 값이 평균을 끌고, 절댓값 비용은 양쪽 사례 수가 균형인 중앙값에서 멈춥니다.",
-        workedExample: "표본 [0,0,0,100]의 중앙값은 0이고 평균은 25입니다.",
+          "제곱 비용은 먼 값이 평균을 끌어당기고, 절댓값 비용은 양쪽 사례 수가 균형을 이루는 중앙값에서 멈춘다.",
+        workedExample: "표본 [0,0,0,100]의 중앙값은 0이고 평균은 25다.",
         boundary:
-          "표본 최적점과 모집단의 조건부 최적점을 구분하며, 이 성질만으로 시험 자료의 모델 순위를 보장하지 않습니다.",
+          "표본 최적점과 모집단의 조건부 최적점을 구분하며, 이 성질만으로 시험 자료에서의 모델 순위를 보장하지는 않는다.",
         proofIdea:
-          "제곱 위험의 미분은 2(a−E[Y|x])이고 절댓값 위험의 부분기울기는 좌우 확률 질량의 차이입니다.",
+          "제곱 위험의 미분은 2(a−E[Y|x])이고, 절댓값 위험의 부분기울기는 좌우 확률 질량의 차이다.",
         counterexample:
-          "대칭 분포에서는 평균과 중앙값이 같아 target 차이가 사라질 수 있습니다.",
+          "대칭 분포에서는 평균과 중앙값이 같아 target 차이가 사라질 수 있다.",
       },
       {
         id: "prediction-interval-coverage-width",
         sectionId: "interval",
         intuition:
-          "모든 숫자를 덮는 구간은 정답을 놓치지 않지만 결정에 쓸 정보도 거의 없습니다.",
+          "모든 숫자를 덮는 구간은 정답을 놓치지 않지만 결정에 쓸 정보도 거의 없다.",
         workedExample:
-          "[0,30]은 포함률 75%·폭 30분이고 [0,100]은 포함률 100%·폭 100분입니다.",
+          "[0,30]은 포함률 75%·폭 30분이고 [0,100]은 포함률 100%·폭 100분이다.",
         boundary:
-          "네 건의 전체 포함률은 실제 모집단의 90% 보장이나 하위 집단별 포함률을 증명하지 않습니다.",
+          "네 건의 전체 포함률은 실제 모집단의 90% 보장이나 하위 집단별 포함률을 증명하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Residual",
-        relation: "Actual과 prediction의 signed 차이와 penalty를 구분합니다.",
+        relation: "Actual과 prediction의 signed 차이를 penalty와 구분한다.",
         concepts: ["regression-residual-penalty"],
       },
       {
         label: "01 Point target",
-        relation: "Penalty의 population 평균이 목표 중심값을 바꿉니다.",
+        relation: "Penalty의 population 평균이 목표 중심값을 바꾼다.",
         concepts: [
           "regression-residual-penalty",
           "absolute-squared-risk-bayes-act",
@@ -37988,21 +37988,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 Interval",
         relation:
-          "Point prediction을 coverage와 width가 있는 범위 예측으로 확장합니다.",
+          "Point prediction을 coverage와 width를 가진 범위 예측으로 넓힌다.",
         concepts: ["prediction-interval-coverage-width"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "실제 지연 100분, 예측 25분의 잔차와 방향을 설명하세요.",
+        question: "실제 지연 100분, 예측 25분의 잔차와 그 방향은 어떻게 될까?",
         answerChecklist: ["100-25", "+75", "낮게 예측", "분 단위"],
         requiredConcepts: ["regression-residual-penalty"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "잔차와 비용을 구분하고 |r|과 r²의 의미를 설명하세요.",
+        question: "잔차와 비용은 어떻게 다르며, |r|과 r²는 무엇을 뜻할까?",
         answerChecklist: [
           "방향 있는 차이",
           "절댓값은 부호 제거",
@@ -38014,7 +38014,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "[0,0,0,100]에서 예측 0분과 25분의 MAE와 RMSE를 비교하세요.",
+        question: "[0,0,0,100]에서 예측 0분과 25분의 MAE와 RMSE를 견주면?",
         answerChecklist: [
           "예측 0 MAE 25",
           "예측 0 RMSE 50",
@@ -38028,7 +38028,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "제곱 비용이 큰 잔차를 더 강조하는 이유를 곱셈 단계로 설명하세요.",
+          "제곱 비용이 큰 잔차를 더 강조하는 까닭을 곱셈 단계로 보이면?",
         answerChecklist: [
           "r 곱하기 r",
           "100이 10000",
@@ -38040,7 +38040,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "[0,0,0,100]의 평균과 중앙값을 구하세요.",
+        question: "[0,0,0,100]의 평균과 중앙값은 얼마일까?",
         answerChecklist: [
           "평균 25",
           "중앙값 0",
@@ -38052,7 +38052,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "예측 구간의 포함률과 폭이 답하는 질문을 구분하세요.",
+        question: "예측 구간의 포함률과 폭은 각각 어떤 질문에 답할까?",
         answerChecklist: [
           "실제값 포함",
           "포함 비율",
@@ -38065,7 +38065,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Squared-risk minimizer가 조건부 평균인 derivative proof를 전개하세요.",
+          "Squared-risk minimizer가 조건부 평균임은 derivative proof로 어떻게 전개될까?",
         answerChecklist: [
           "conditional expectation",
           "differentiate",
@@ -38079,7 +38079,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Absolute-risk minimizer가 조건부 중앙값인 subgradient proof idea를 설명하세요.",
+          "Absolute-risk minimizer가 조건부 중앙값임을 보이는 subgradient proof의 발상은 무엇일까?",
         answerChecklist: [
           "left mass",
           "right mass",
@@ -38093,7 +38093,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "목표 포함률이 90%일 때 [0,30]과 [0,100]을 어떻게 판정할지 설명하세요.",
+          "목표 포함률이 90%일 때 [0,30]과 [0,100]은 어떻게 판정할까?",
         answerChecklist: [
           "75% 탈락",
           "100% 통과",
@@ -38107,7 +38107,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Log target을 원래 단위로 되돌릴 때 MAE·RMSE receipt에 필요한 항목을 설계하세요.",
+          "Log target을 원래 단위로 되돌릴 때 MAE·RMSE receipt에 필요한 항목은 무엇일까?",
         answerChecklist: [
           "transform version",
           "inverse rule",
@@ -38133,7 +38133,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Econometrica 논문의 quantile-regression 정의·이론·examples",
         notClaim:
-          "임의의 두 quantile prediction이 shift에서도 nominal interval coverage를 자동 보장한다는 뜻은 아님",
+          "임의의 두 quantile prediction이 shift에서도 nominal interval coverage를 저절로 보장한다는 뜻은 아니다.",
         sectionId: "paper-regression-quantiles",
       },
     ],
@@ -38141,22 +38141,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/classification-metrics": {
     entryLevel: true,
     entryNote:
-      "AUC나 calibration을 안다고 가정하지 않습니다. 하나의 score 축에서 순서를 보고, probability 빈도를 확인하고, threshold로 action을 자르는 세 층부터 시작합니다.",
+      "AUC나 calibration을 안다고 가정하지 않는다. score 축 하나에서 순서를 보고, probability 빈도를 확인하고, threshold로 action을 자르는 세 층부터 시작한다.",
     coreIdea:
-      "Classifier 평가는 score ordering·probability semantics·threshold action을 분리하고, probability layer에서는 strictly proper score를, action layer에서는 outcome별 expected cost를 사용합니다.",
+      "Classifier 평가는 score ordering·probability semantics·threshold action을 분리하며, probability layer에서는 strictly proper score를, action layer에서는 outcome별 expected cost를 쓴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "classification-evaluation-layer-separation",
-        role: "Ranking·probability·action을 서로 다른 평가 층으로 고정합니다.",
+        role: "Ranking·probability·action을 서로 다른 평가 층으로 고정한다.",
       },
       {
         id: "strictly-proper-probability-score",
-        role: "실제 conditional probability를 정직하게 보고하게 만드는 score 성질을 증명합니다.",
+        role: "실제 conditional probability를 정직하게 보고하도록 이끄는 score의 성질을 증명한다.",
       },
       {
         id: "threshold-expected-decision-cost",
-        role: "Threshold 뒤의 FP·FN action 비용을 decision unit당 평균합니다.",
+        role: "Threshold 뒤의 FP·FN action 비용을 decision unit당 평균한다.",
       },
     ],
     conceptExplanations: [
@@ -38164,46 +38164,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "classification-evaluation-layer-separation",
         sectionId: "overview",
         intuition:
-          "줄 세우기, 확률 말하기, 실제 행동하기는 같은 output에서 시작하지만 서로 다른 시험입니다.",
+          "줄 세우기, 확률 말하기, 실제로 행동하기는 같은 output에서 출발하지만 서로 다른 시험이다.",
         workedExample:
-          "AUC는 ordering, Brier는 .8의 의미, confusion cost는 threshold .7의 action을 봅니다.",
+          "AUC는 ordering을, Brier는 .8의 의미를, confusion cost는 threshold .7의 action을 본다.",
         boundary:
-          "한 층의 개선이 다른 두 층의 개선을 자동으로 뜻하지 않습니다.",
+          "한 층이 나아진다고 다른 두 층도 저절로 나아지는 것은 아니다.",
       },
       {
         id: "strictly-proper-probability-score",
         sectionId: "proper-score",
         intuition:
-          "실제 비 확률을 70%라 믿는 예보자가 90%로 과장해 장기 점수를 더 얻지 못하게 합니다.",
+          "비가 올 실제 확률을 70%라고 믿는 예보자가 90%로 부풀려 장기 점수를 더 얻지 못하게 한다.",
         workedExample:
-          "p=.7, q=.9의 Brier expected regret는 (.9−.7)²=.04입니다.",
+          "p=.7, q=.9의 Brier expected regret는 (.9−.7)²=.04다.",
         boundary:
-          "Population score 성질이며 finite sample·model capacity·shift를 자동 해결하지 않습니다.",
+          "Population에서의 score 성질일 뿐, finite sample·model capacity·shift를 저절로 해결하지 않는다.",
         proofIdea:
-          "Bernoulli 두 outcome의 expected squared error를 전개하고 q=p risk를 빼면 (q−p)²가 남습니다.",
+          "Bernoulli의 두 outcome에 대한 expected squared error를 전개하고 q=p의 risk를 빼면 (q−p)²가 남는다.",
         counterexample:
-          "Accuracy는 p=.51과 p=.99를 같은 hard class 1로 보아 정직한 probability를 유일하게 보상하지 않습니다.",
+          "Accuracy는 p=.51과 p=.99를 같은 hard class 1로 보므로 정직한 probability를 유일하게 보상하지는 않는다.",
       },
       {
         id: "threshold-expected-decision-cost",
         sectionId: "threshold",
         intuition:
-          "Probability 축에 칼날을 놓아 왼쪽과 오른쪽을 서로 다른 action으로 보내고 틀린 branch의 가격을 셉니다.",
+          "Probability 축에 칼날을 놓아 왼쪽과 오른쪽을 서로 다른 action으로 보낸 뒤 틀린 branch의 값을 센다.",
         workedExample:
-          "FN cost 20, FP cost 1이면 낮은 threshold가 alert를 늘려도 총비용을 줄일 수 있습니다.",
+          "FN cost가 20, FP cost가 1이면 threshold를 낮춰 alert가 늘어도 총비용이 줄 수 있다.",
         boundary:
-          "Threshold는 prevalence·capacity·cost가 바뀌면 다시 검증해야 하며 test에서 맞추지 않습니다.",
+          "Threshold는 prevalence·capacity·cost가 바뀌면 다시 검증해야 하며 test에서 맞추지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Layers",
-        relation: "Score·probability·action의 출력 형태를 분리합니다.",
+        relation: "Score·probability·action의 출력 형태를 분리한다.",
         concepts: ["classification-evaluation-layer-separation"],
       },
       {
         label: "01 Probability",
-        relation: "Probability report를 proper score로 평가합니다.",
+        relation: "Probability report를 proper score로 평가한다.",
         concepts: [
           "classification-evaluation-layer-separation",
           "strictly-proper-probability-score",
@@ -38211,7 +38211,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 Action",
-        relation: "Threshold로 hard action을 만들고 outcome cost를 계산합니다.",
+        relation: "Threshold로 hard action을 만들고 outcome cost를 계산한다.",
         concepts: [
           "classification-evaluation-layer-separation",
           "threshold-expected-decision-cost",
@@ -38221,7 +38221,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Score·probability·action을 한 예로 구분하세요.",
+        question: "Score·probability·action은 한 예에서 어떻게 구분될까?",
         answerChecklist: [
           "raw ordering score",
           "frequency claim",
@@ -38233,7 +38233,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "AUC가 높아도 calibration이 나쁠 수 있는 예를 설명하세요.",
+        question: "AUC가 높아도 calibration이 나쁠 수 있는 예에는 어떤 것이 있을까?",
         answerChecklist: [
           "correct ordering",
           ".51/.49 scores",
@@ -38245,7 +38245,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Ranking·probability·action 층에 metric을 하나씩 배치하세요.",
+        question: "Ranking·probability·action 층에는 각각 어떤 metric을 놓을까?",
         answerChecklist: [
           "AUC",
           "Brier or log loss",
@@ -38257,7 +38257,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "p=.7, q=.9의 Brier expected regret를 계산하세요.",
+        question: "p=.7, q=.9의 Brier expected regret는 얼마일까?",
         answerChecklist: [
           "q-p .2",
           "square .04",
@@ -38270,7 +38270,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Accuracy가 strictly proper probability score가 아닌 이유를 설명하세요.",
+          "Accuracy가 strictly proper probability score가 아닌 까닭은 무엇일까?",
         answerChecklist: [
           "thresholded action",
           ".51 and .99 same class",
@@ -38283,7 +38283,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Threshold가 낮아질 때 alert volume·FN·FP가 어떻게 변할 수 있는지 설명하세요.",
+          "Threshold가 낮아지면 alert volume·FN·FP는 어떻게 변할 수 있을까?",
         answerChecklist: [
           "more positives",
           "FN down",
@@ -38295,7 +38295,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Bernoulli Brier expected regret가 (q-p)^2임을 전개하세요.",
+        question: "Bernoulli Brier expected regret가 (q-p)^2임은 어떻게 전개될까?",
         answerChecklist: [
           "positive branch",
           "negative branch",
@@ -38310,7 +38310,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "FN 비용20·FP 비용1과 review capacity를 포함한 threshold selection을 설계하세요.",
+          "FN 비용 20·FP 비용 1과 review capacity를 모두 넣으면 threshold selection을 어떻게 설계할까?",
         answerChecklist: [
           "validation predictions",
           "cost curve",
@@ -38325,7 +38325,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ordering은 개선됐지만 probability와 action cost가 악화된 candidate report를 작성하세요.",
+          "Ordering은 나아졌지만 probability와 action cost가 나빠진 candidate report는 어떤 모습일까?",
         answerChecklist: [
           "AUC up",
           "Brier worse",
@@ -38339,7 +38339,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "분류 release receipt에 세 층과 slice를 재현 가능하게 기록하세요.",
+          "분류 release receipt에 세 층과 slice를 재현할 수 있게 기록하려면?",
         answerChecklist: [
           "score revision",
           "calibration split",
@@ -38369,7 +38369,7 @@ export const ARTICLE_LEARNING: Readonly<
           "논문의 probability-space·regularity·orientation convention",
         evidenceScope: "JASA 논문의 theorem·representation·examples",
         notClaim:
-          "Proper score 하나가 finite calibration·ranking·subgroup·decision cost를 모두 보장한다는 뜻은 아님",
+          "Proper score 하나가 finite calibration·ranking·subgroup·decision cost를 모두 보장한다는 뜻은 아니다.",
         sectionId: "paper-proper-scoring-rules",
       },
     ],
@@ -38938,20 +38938,20 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/experiment-tracking": {
     coreIdea:
-      "결과 숫자에서 immutable inputs까지 돌아갈 수 있도록 experiment specification, execution attempt, content-addressed artifact와 provenance edge를 분리해 기록합니다.",
+      "결과 숫자에서 immutable inputs까지 돌아갈 수 있도록 experiment specification, execution attempt, content-addressed artifact, provenance edge를 갈라 기록한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "experiment-spec-attempt-identity",
-        role: "실행 조건 digest와 실제 seed·retry·worker attempt를 분리합니다.",
+        role: "실행 조건 digest와 실제 seed·retry·worker attempt를 분리한다.",
       },
       {
         id: "content-addressed-artifact-reference",
-        role: "Artifact 위치·bytes digest·schema·producer를 한 reference로 묶습니다.",
+        role: "Artifact 위치·bytes digest·schema·producer를 reference 하나로 묶는다.",
       },
       {
         id: "versioned-genai-evaluation-lineage",
-        role: "Dataset·trace·scorer code·judge prompt/model을 함께 versioning해 점수 변화의 원인을 구분합니다.",
+        role: "Dataset·trace·scorer code·judge prompt/model에 함께 version을 매겨 점수 변화의 원인을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -38959,31 +38959,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "experiment-spec-attempt-identity",
         sectionId: "spec-attempt",
         intuition:
-          "같은 조건을 실행한 사건마다 고유 ID를 부여해 실패와 반복을 보존합니다.",
+          "같은 조건을 실행한 사건마다 고유 ID를 주어 실패와 반복을 보존한다.",
         workedExample:
-          "조건 S1과 seed 2·retry 0·worker 7이 같아도 A1과 A2는 서로 다른 실제 실행이므로 별도 u가 필요합니다.",
+          "조건 S1과 seed 2·retry 0·worker 7이 같아도 A1과 A2는 서로 다른 실제 실행이므로 u가 따로 필요하다.",
         boundary:
-          "seed를 spec에서 제외하는 비교 설계는 실제 실행 설정에 seed를 반드시 저장하며 같은 좌표만으로 고유성을 보장하지 않습니다.",
+          "seed를 spec에서 빼는 비교 설계라면 실제 실행 설정에 seed를 반드시 저장해야 하고, 좌표가 같다는 것만으로는 고유성이 보장되지 않는다.",
       },
       {
         id: "content-addressed-artifact-reference",
         sectionId: "artifact-reference",
         intuition:
-          "파일 위치와 바이트 내용, 해석 형식과 생산 실행을 함께 가리킵니다.",
+          "파일 위치와 바이트 내용, 해석 형식, 생산 실행을 함께 가리킨다.",
         workedExample:
-          "[0.2,0.8]과 [0.1,0.9]는 UTF-8 9바이트·평균 0.50이 같지만 SHA-256은 3a865fbc…와 79cd929e…로 다릅니다.",
+          "[0.2,0.8]과 [0.1,0.9]는 UTF-8 9바이트에 평균 0.50으로 같지만 SHA-256은 3a865fbc…와 79cd929e…로 다르다.",
         boundary:
-          "신뢰할 기준 기록과 실제 보존 파일이 필요하며 hash 일치만으로 악의적 출처 변조를 막지는 못합니다.",
+          "믿을 수 있는 기준 기록과 실제로 보존한 파일이 필요하며, hash가 일치한다는 것만으로는 악의적인 출처 변조를 막지 못한다.",
       },
       {
         id: "versioned-genai-evaluation-lineage",
         sectionId: "mlflow-genai-evaluation",
         intuition:
-          "같은 답안지를 다른 채점 기준으로 다시 매겼다면 학생 실력이 오른 것이 아니라 채점자가 바뀐 것입니다.",
+          "같은 답안지를 다른 채점 기준으로 다시 매겼다면, 학생 실력이 오른 것이 아니라 채점자가 바뀐 것이다.",
         workedExample:
-          "고정된 100개 response trace의 통과율이 78%에서 86%가 되었을 때 model output은 그대로이고 judge instruction v2만 바뀌었다면 scorer revision의 영향으로 기록합니다.",
+          "고정한 100개 response trace의 통과율이 78%에서 86%가 됐는데 model output은 그대로이고 judge instruction v2만 바뀌었다면, scorer revision의 영향으로 기록한다.",
         boundary:
-          "Judge model과 prompt를 고정해도 사람 기준과의 타당성·slice 대표성·production drift가 자동으로 보장되지는 않습니다.",
+          "Judge model과 prompt를 고정해도 사람 기준과의 타당성·slice 대표성·production drift까지 저절로 보장되지는 않는다.",
       },
     ],
     conceptStages: [
@@ -39019,7 +39019,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 조건 S1과 seed 2로 같은 worker에서 두 번 실행하면 실행 ID도 같아도 되나요?",
+          "같은 조건 S1과 seed 2로 같은 worker에서 두 번 실행하면 실행 ID도 같아도 될까?",
         answerChecklist: ["별도 고유ID", "같은 좌표 반복 가능"],
         sectionId: "spec-attempt",
         requiredConcepts: ["experiment-spec-attempt-identity"],
@@ -39027,7 +39027,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실패 실행 A1 뒤 재시도 A2가 성공하면 몇 개의 실행 기록을 보존해야 하나요?",
+          "실패 실행 A1 뒤 재시도 A2가 성공하면 몇 개의 실행 기록을 보존해야 할까?",
         answerChecklist: ["2개", "실패 보존", "별도 ID"],
         sectionId: "small-case",
         requiredConcepts: ["experiment-spec-attempt-identity"],
@@ -39035,7 +39035,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실행 A2가 만든 예측 [0.2,0.8]의 평균 0.50은 어느 입력과 연결해야 하나요?",
+          "실행 A2가 만든 예측 [0.2,0.8]의 평균 0.50은 어느 입력과 연결해야 할까?",
         answerChecklist: ["A2", "조건 S1", "입력 D1", "예측파일"],
         sectionId: "artifact-reference",
         requiredConcepts: ["content-addressed-artifact-reference"],
@@ -39043,7 +39043,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "latest라는 같은 경로가 다음날 [0.1,0.9]를 가리키면 내용 동일성은 무엇으로 확인하나요?",
+          "latest라는 같은 경로가 다음날 [0.1,0.9]를 가리키면 내용 동일성은 무엇으로 확인할까?",
         answerChecklist: ["실제bytes digest", "원래 digest", "경로만불충분"],
         sectionId: "artifact-reference",
         requiredConcepts: ["content-addressed-artifact-reference"],
@@ -39051,7 +39051,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 100개 response trace의 통과율이 78%에서 86%로 바뀌었을 때 먼저 비교할 평가 계보는 무엇인가요?",
+          "같은 100개 response trace의 통과율이 78%에서 86%로 바뀌었을 때 먼저 비교할 평가 계보는 무엇일까?",
         answerChecklist: [
           "dataset revision",
           "trace digest",
@@ -39069,7 +39069,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실험 조건의 hash를 계산하기 전에 필요한 직렬화 규칙을 설명하세요.",
+          "실험 조건의 hash를 계산하기 전에 어떤 직렬화 규칙이 필요할까?",
         answerChecklist: ["순서", "schema", "default해석", "정규화"],
         sectionId: "spec-attempt",
         requiredConcepts: ["experiment-spec-attempt-identity"],
@@ -39077,7 +39077,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "seed를 조건 digest에서 제외하려면 실행 전체를 재현할 때 어디에 반드시 남겨야 하나요?",
+          "seed를 조건 digest에서 제외하려면 실행 전체를 재현할 때 어디에 반드시 남겨야 할까?",
         answerChecklist: [
           "실제 effective config",
           "attempt",
@@ -39089,7 +39089,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "run ID가 고유해도 과거 artifact가 삭제됐다면 재생을 보장할 수 있나요?",
+          "run ID가 고유해도 과거 artifact가 삭제됐다면 재생을 보장할 수 있을까?",
         answerChecklist: ["보존기간", "실제파일", "접근권한", "참조만불충분"],
         sectionId: "boundary",
         requiredConcepts: [
@@ -39100,7 +39100,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "내용 digest를 생산자 기록과 비교하면 악의적인 기록 변조까지 무조건 검증되나요?",
+          "내용 digest를 생산자 기록과 비교하면 악의적인 기록 변조까지 무조건 검증될까?",
         answerChecklist: ["신뢰할기준 필요", "인증별도", "hash만진위보장아님"],
         sectionId: "artifact-reference",
         requiredConcepts: ["content-addressed-artifact-reference"],
@@ -39108,7 +39108,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MLflow에 저장한 trace를 새 judge로 재평가할 때 이전 점수와 직접 비교할 수 있는 receipt를 설계하세요.",
+          "MLflow에 저장한 trace를 새 judge로 다시 평가할 때, 이전 점수와 곧바로 비교할 수 있게 하는 receipt는 어떻게 설계할까?",
         answerChecklist: [
           "trace digest",
           "dataset revision",
@@ -39154,16 +39154,16 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     entryLevel: true,
     entryNote:
-      "실패 A1과 성공 A2, 같은 평균 0.50인 서로 다른 두 예측 파일을 구별합니다.",
+      "실패 A1과 성공 A2, 평균이 0.50으로 같은 서로 다른 두 예측 파일을 구별한다.",
   },
   "ai/learning-curve-tracking": {
     coreIdea:
-      "Metric을 불분명한 step이 아니라 optimizer update·processed units·wall time 좌표에 놓고 같은 자원 지점과 같은 evaluation contract에서 비교합니다.",
+      "Metric을 불분명한 step이 아니라 optimizer update·processed units·wall time 좌표에 놓고, 같은 자원 지점과 같은 evaluation contract에서 비교한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "metric-progress-coordinate",
-        role: "Learning curve 관측마다 update·처리량·시간을 보존합니다.",
+        role: "Learning curve 관측마다 update·처리량·시간을 보존한다.",
       },
     ],
     conceptExplanations: [
@@ -39171,11 +39171,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "metric-progress-coordinate",
         sectionId: "progress-coordinate",
         intuition:
-          "한 점에 갱신 수·처리량·시간·평가 정의를 붙여 무엇을 비교했는지 남깁니다.",
+          "한 점에 갱신 수·처리량·시간·평가 정의를 붙여 무엇을 비교했는지 남긴다.",
         workedExample:
-          "A1020갱신/102만토큰/120초/.42와B245갱신/98만토큰/150초/.39는 목표에서각2만 떨어져 차이.03입니다.",
+          "A1020갱신/102만토큰/120초/.42와B245갱신/98만토큰/150초/.39는 목표에서각2만 떨어져 있고 차이는.03이다.",
         boundary:
-          "가까운 관측은 정확히 같은 자원량이 아닙니다. 복구 분기와 실제 소비량을 구별하고 같은 축만으로 인과 효과를 증명하지 않습니다.",
+          "가까운 관측은 정확히 같은 자원량이 아니다. 복구 분기와 실제 소비량을 구별하고, 같은 축만으로 인과 효과를 증명하지 않는다.",
       },
     ],
     conceptStages: [
@@ -39200,7 +39200,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A는업데이트당 1000토큰이고B는 4000토큰일 때 100만토큰까지 업데이트 수는 얼마인가요?",
+          "A는업데이트당 1000토큰이고B는 4000토큰일 때 100만토큰까지 업데이트 수는 얼마일까?",
         answerChecklist: ["A1000", "B250", "4배"],
         sectionId: "small-case",
         requiredConcepts: ["metric-progress-coordinate"],
@@ -39208,7 +39208,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "목표 100만토큰 근처에서 관측한 A의loss0.42와B의loss0.39의 A−B는 얼마인가요?",
+          "목표 100만토큰 근처에서 관측한 A의loss0.42와B의loss0.39의 A−B는 얼마일까?",
         answerChecklist: ["0.03", "B낮음", "학습조건통제 별도"],
         sectionId: "progress-coordinate",
         requiredConcepts: ["metric-progress-coordinate"],
@@ -39216,7 +39216,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전체예산 200만토큰 중 100만을 처리했을 때 진행률은 얼마인가요?",
+          "전체예산 200만토큰 중 100만을 처리했을 때 진행률은 얼마일까?",
         answerChecklist: ["0.5", "같은단위", "원본좌표보존"],
         sectionId: "progress-coordinate",
         requiredConcepts: ["metric-progress-coordinate"],
@@ -39224,7 +39224,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "목표 100만에서A102만과B98만의 관측은 각각 얼마나 떨어져 있나요?",
+          "목표 100만에서A102만과B98만의 관측은 각각 얼마나 떨어져 있을까?",
         answerChecklist: ["각 2만", "허용 3만이내", "정확히같은지점아님"],
         sectionId: "comparison-boundary",
         requiredConcepts: ["metric-progress-coordinate"],
@@ -39232,7 +39232,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가까운 관측이 목표에서 10만 떨어지고 허용폭이 3만이면 어떻게 처리하나요?",
+          "가까운 관측이 목표에서 10만 떨어지고 허용폭이 3만이면 어떻게 처리할까?",
         answerChecklist: ["비교보류", "추가평가", "임의보간사실로취급금지"],
         sectionId: "comparison-boundary",
         requiredConcepts: ["metric-progress-coordinate"],
@@ -39240,7 +39240,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "W&B의 step_metric을 processed_tokens로 지정하면 어떤 숫자의 역할이 바뀌나요?",
+          "W&B의 step_metric을 processed_tokens로 지정하면 어떤 숫자의 역할이 바뀔까?",
         answerChecklist: [
           "차트가로축",
           "기록호출번호와구분",
@@ -39252,7 +39252,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은진행률 0.5인 100만과 1000만토큰 실행이 같은자원을 썼다고 볼 수 있나요?",
+          "같은진행률 0.5인 100만과 1000만토큰 실행이 같은자원을 썼다고 볼 수 있을까?",
         answerChecklist: [
           "아님",
           "총예산다름",
@@ -39265,7 +39265,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "체크포인트복구로같은업데이트를 다시 실행할 때 모든관측을 하나의 증가곡선으로 덮어써도 되나요?",
+          "체크포인트복구로같은업데이트를 다시 실행할 때 모든관측을 하나의 증가곡선으로 덮어써도 될까?",
         answerChecklist: [
           "아님",
           "새attempt/분기",
@@ -39278,7 +39278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "가장가까운관측을고르는식에서동점·미래관측·평가간격 정책은 왜 필요하나요?",
+          "가장가까운관측을고르는식에서동점·미래관측·평가간격 정책은 왜 필요할까?",
         answerChecklist: [
           "선택모호함",
           "동점이른점규칙",
@@ -39291,7 +39291,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 100만토큰의 두loss만으로batch설정의 인과 효과를 증명할 수 있나요?",
+          "같은 100만토큰의 두loss만으로batch설정의 인과 효과를 증명할 수 있을까?",
         answerChecklist: [
           "아님",
           "학습률등조건",
@@ -39307,42 +39307,42 @@ export const ARTICLE_LEARNING: Readonly<
         title: "W&B SDK v0.19.11 — Run.define_metric",
         href: "https://github.com/wandb/wandb/blob/2a058902a2425bf79e5add34b30d0e9ea5e39951/wandb/sdk/wandb_run.py#L2860-L2878",
         problem:
-          "기록 호출 번호와 실제 학습 진행 좌표가 달라 그래프를 잘못 비교하는 문제입니다.",
+          "기록 호출 번호와 실제 학습 진행 좌표가 달라 그래프를 잘못 비교하는 문제다.",
         contribution:
-          "step_metric으로 차트의 가로축을 지정하고 step_sync로 좌표의 재사용을 제어합니다.",
+          "step_metric으로 차트의 가로축을 지정하고 step_sync로 좌표의 재사용을 제어한다.",
         assumptions:
-          "공식 SDK v0.19.11의 고정 원문이며 다른 설치 버전은 별도로 확인해야 합니다.",
+          "공식 SDK v0.19.11의 고정 원문이며 다른 설치 버전은 따로 확인해야 한다.",
         evidenceScope:
-          "wandb_run.py2860–2878의 실제 필드와 docstring을102만/98만 사례에 적용합니다.",
+          "wandb_run.py2860–2878의 실제 필드와 docstring을102만/98만 사례에 적용한다.",
         notClaim:
-          "API가 실제 토큰을 자동 계산하거나 평가 자료·집계 방식의 공정성을 보장하지 않습니다.",
+          "API가 실제 토큰을 자동 계산하거나 평가 자료·집계 방식의 공정성을 보장하지 않는다.",
         sectionId: "standard-wandb-tracking",
       },
     ],
     entryLevel: true,
     entryNote:
-      "100만 목표 근처의 A102만·B98만 관측을 허용3만 안에서 비교하며 실제 위치 차이를 보존합니다.",
+      "100만 목표 근처의 A102만·B98만 관측을 허용3만 안에서 비교하며 실제 위치 차이를 보존한다.",
   },
   "ai/model-artifact-registry": {
     coreIdea:
-      "실행 기록과 실제 모델 파일을 함께 검사하고, 승인한 고정 버전이 배포된 endpoint에서도 그대로 실행되는지 확인합니다.",
+      "실행 기록과 실제 모델 파일을 함께 검사하고, 승인한 고정 버전이 배포된 endpoint에서도 그대로 실행되는지 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tracking-store-artifact-integrity",
-        role: "실행 기록 DB와 실제 모델 파일을 함께 복구할 수 있는지 검사합니다.",
+        role: "실행 기록 DB와 실제 모델 파일을 함께 복구할 수 있는지 검사한다.",
       },
       {
         id: "mutable-alias-resolution-receipt",
-        role: "운영 별명이 승인 시점에 가리킨 고정 버전을 승인 기록에 남깁니다.",
+        role: "운영 별명이 승인 시점에 가리킨 고정 버전을 승인 기록에 남긴다.",
       },
       {
         id: "registry-deployment-version-parity",
-        role: "승인 기록과 실제 endpoint의 모델·실행 설정이 같은지 대조합니다.",
+        role: "승인 기록과 실제 endpoint의 모델·실행 설정이 같은지 대조한다.",
       },
       {
         id: "unity-catalog-serving-version-boundary",
-        role: "Unity Catalog의 모델 이름·별명과 endpoint가 실제로 읽은 버전을 구분합니다.",
+        role: "Unity Catalog의 모델 이름·별명과 endpoint가 실제로 읽은 버전을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -39350,40 +39350,40 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tracking-store-artifact-integrity",
         sectionId: "store-integrity",
         intuition:
-          "도서관 목록과 실제 서고가 모두 복구되어야 같은 책을 다시 읽을 수 있습니다.",
+          "도서관 목록과 실제 서고가 모두 복구되어야 같은 책을 다시 읽을 수 있다.",
         workedExample:
-          "실행 기록이 가리키는 모델 파일마다 존재 여부·읽기 권한·내용 digest·schema를 검사합니다.",
-        boundary: "DB 행만 남아 있으면 모델을 다시 실행할 수 없습니다.",
+          "실행 기록이 가리키는 모델 파일마다 존재 여부·읽기 권한·내용 digest·schema를 검사한다.",
+        boundary: "DB 행만 남아 있으면 모델을 다시 실행할 수 없다.",
       },
       {
         id: "mutable-alias-resolution-receipt",
         sectionId: "alias-promotion",
         intuition:
-          "운영 별명은 다른 버전으로 옮길 수 있으므로 승인서에는 당시의 고정 버전을 적습니다.",
+          "운영 별명은 다른 버전으로 옮길 수 있으므로 승인서에는 당시의 고정 버전을 적는다.",
         workedExample:
-          "Champion이 가리킨 v21을 찾고 모델 digest·승인 정책·승인자·시각을 promotion-84에 고정합니다.",
+          "Champion이 가리킨 v21을 찾고 모델 digest·승인 정책·승인자·시각을 promotion-84에 고정한다.",
         boundary:
-          "별명만 저장하면 재할당 뒤 과거에 승인한 버전을 확인할 수 없습니다.",
+          "별명만 저장하면 재할당한 뒤에는 과거에 승인한 버전을 확인할 수 없다.",
       },
       {
         id: "registry-deployment-version-parity",
         sectionId: "deployment-parity",
         intuition:
-          "승인 명단에 적힌 제품과 실제 매장에 놓인 제품의 일련번호를 맞춰 보는 일과 같습니다.",
+          "승인 명단에 적힌 제품과 실제 매장에 놓인 제품의 일련번호를 맞춰 보는 일과 같다.",
         workedExample:
-          "승인한 v21과 endpoint가 보고한 모델·container·설정 digest를 각각 비교합니다.",
+          "승인한 v21과 endpoint가 보고한 모델·container·설정 digest를 각각 비교한다.",
         boundary:
-          "Canary 배포에서는 승인된 여러 버전이 정해진 트래픽 비율로 함께 실행될 수 있습니다.",
+          "Canary 배포에서는 승인된 여러 버전이 정해진 트래픽 비율로 함께 실행될 수 있다.",
       },
       {
         id: "unity-catalog-serving-version-boundary",
         sectionId: "databricks-unity-catalog",
         intuition:
-          "카탈로그의 정식 이름과 현재 endpoint에서 실행 중인 버전은 서로 다른 식별자입니다.",
+          "카탈로그의 정식 이름과 지금 endpoint에서 실행 중인 버전은 서로 다른 식별자다.",
         workedExample:
-          "catalog.schema.model의 Champion 별명을 v21로 해석한 뒤 endpoint에 v21을 지정하고 실제로 읽은 버전을 다시 확인합니다.",
+          "catalog.schema.model의 Champion 별명을 v21로 해석한 뒤 endpoint에 v21을 지정하고, 실제로 읽은 버전을 다시 확인한다.",
         boundary:
-          "Endpoint가 READY여도 이전 버전을 계속 실행할 수 있으므로 READY만으로 승인 버전과의 일치를 증명할 수 없습니다.",
+          "Endpoint가 READY여도 이전 버전을 계속 실행할 수 있으므로 READY만으로는 승인 버전과 같다고 증명할 수 없다.",
       },
     ],
     conceptStages: [
@@ -39423,7 +39423,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Backend store와 artifact store가 각각 무엇을 저장하는지 구분해 보세요.",
+          "Backend store와 artifact store는 각각 무엇을 저장할까?",
         answerChecklist: [
           "실행 기록",
           "지표",
@@ -39438,7 +39438,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "필수 모델 파일 하나에 적용할 무결성 검사 네 가지를 써 보세요.",
+          "필수 모델 파일 하나에 적용할 무결성 검사 네 가지는 무엇일까?",
         answerChecklist: [
           "존재",
           "읽기 권한",
@@ -39453,7 +39453,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DB 행은 남아 있지만 실제 모델 파일이 삭제된 실행을 판정해 보세요.",
+          "DB 행은 남아 있는데 실제 모델 파일이 지워진 실행은 어떻게 판정할까?",
         answerChecklist: [
           "기록 존재",
           "파일 없음",
@@ -39467,7 +39467,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "고정 버전과 변경 가능한 별명의 차이를 설명해 보세요.",
+        question: "고정 버전과 바꿀 수 있는 별명은 어떻게 다를까?",
         answerChecklist: [
           "버전 고정",
           "별명 이동",
@@ -39481,7 +39481,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "승인 기록에 남길 일곱 필드를 써 보세요.",
+        question: "승인 기록에 남길 일곱 필드는 무엇일까?",
         answerChecklist: [
           "모델",
           "별명",
@@ -39497,7 +39497,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Unity Catalog의 Champion은 v21인데 endpoint가 v17을 실행하는 상태를 판정해 보세요.",
+          "Unity Catalog의 Champion은 v21인데 endpoint가 v17을 실행한다면 어떻게 판정할까?",
         answerChecklist: [
           "3단계 모델 이름",
           "Champion은 v21",
@@ -39515,7 +39515,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backend DB와 object store를 같은 시점으로 복구하는 훈련을 설계해 보세요.",
+          "Backend DB와 object store를 같은 시점으로 복구하는 훈련은 어떻게 설계할까?",
         answerChecklist: [
           "복구 시점",
           "DB 복구",
@@ -39530,7 +39530,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "별명을 다시 할당한 뒤 과거 승인을 확인하는 절차를 설계해 보세요.",
+          "별명을 다시 할당한 뒤 과거 승인을 확인하는 절차는 어떻게 설계할까?",
         answerChecklist: [
           "별명 이력",
           "승인 시각",
@@ -39545,7 +39545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unity Catalog 모델의 두 버전을 Canary로 배포할 때 필요한 대조 기록을 설계해 보세요.",
+          "Unity Catalog 모델의 두 버전을 Canary로 배포할 때 필요한 대조 기록은 어떻게 설계할까?",
         answerChecklist: [
           "catalog.schema.model",
           "고정 버전",
@@ -39566,7 +39566,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "레지스트리 참조는 맞지만 실제 파일 내용이 바뀐 사건을 어떻게 찾을지 설명해 보세요.",
+          "레지스트리 참조는 맞는데 실제 파일 내용이 바뀐 사건은 어떻게 찾을까?",
         answerChecklist: [
           "파일 읽기",
           "digest 재계산",
@@ -39586,60 +39586,60 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "MLflow Backend Stores와 Artifact Stores",
         href: "https://mlflow.org/docs/latest/tracking/backend-stores/",
-        problem: "실행 기록과 대용량 모델 파일의 저장 책임을 구분해야 합니다.",
+        problem: "실행 기록과 대용량 모델 파일의 저장 책임을 구분해야 한다.",
         contribution:
-          "Backend store와 artifact store가 맡는 데이터와 접근 경로를 설명합니다.",
+          "Backend store와 artifact store가 맡는 데이터와 접근 경로를 설명한다.",
         assumptions:
-          "배포 방식과 저장소 공급자 설정에 따라 실제 경로가 달라집니다.",
-        evidenceScope: "2026-10-26에 확인한 MLflow 공식 문서입니다.",
+          "배포 방식과 저장소 공급자 설정에 따라 실제 경로가 달라진다.",
+        evidenceScope: "2026-10-26에 확인한 MLflow 공식 문서다.",
         notClaim:
-          "두 저장소의 공동 백업과 digest 검사가 자동으로 완성된다는 뜻은 아닙니다.",
+          "두 저장소의 공동 백업과 digest 검사가 자동으로 완성된다는 뜻은 아니다.",
         sectionId: "paper-mlflow-artifact-store",
       },
       {
         title: "MLflow 3.17.1 Model Registry Workflows",
         href: "https://github.com/mlflow/mlflow/blob/v3.17.1/docs/docs/classic-ml/model-registry/workflow.mdx",
-        problem: "등록한 모델 버전을 검토·승인·배포 흐름에 연결해야 합니다.",
+        problem: "등록한 모델 버전을 검토·승인·배포 흐름에 연결해야 한다.",
         contribution:
-          "고정된 model version과 다른 버전으로 옮길 수 있는 alias의 동작을 설명합니다.",
+          "고정된 model version과, 다른 버전으로 옮길 수 있는 alias의 동작을 설명한다.",
         assumptions:
-          "MLflow 3.17.1 문서에 고정한 근거이며 다른 버전은 따로 확인해야 합니다.",
+          "MLflow 3.17.1 문서에 고정한 근거이며 다른 버전은 따로 확인해야 한다.",
         evidenceScope:
-          "공식 v3.17.1 문서의 version·tag·alias 흐름을 확인합니다.",
+          "공식 v3.17.1 문서의 version·tag·alias 흐름을 확인한다.",
         notClaim:
-          "Alias 자체가 승인 통제와 변경 불가능한 승인 기록을 제공한다는 뜻은 아닙니다.",
+          "Alias 자체가 승인 통제와 변경 불가능한 승인 기록을 제공한다는 뜻은 아니다.",
         sectionId: "paper-mlflow-registry",
       },
     ],
     entryLevel: true,
     entryNote:
-      "이 글에서는 한 학습 실행을 run-27, 등록한 고정 버전을 v21이라고 부릅니다. Champion 별명이 가리킨 v21을 승인한 뒤 실제 endpoint가 같은 모델을 읽었는지 추적합니다.",
+      "여기서는 한 학습 실행을 run-27, 등록한 고정 버전을 v21이라고 부른다. Champion 별명이 가리킨 v21을 승인한 뒤 실제 endpoint가 같은 모델을 읽었는지 따라간다.",
   },
   "ai/reproducible-ml-execution": {
     coreIdea:
-      "승인한 v21의 동등성 계약과 실행 증명 묶음을 먼저 고정하고, 병렬 난수 계보를 재구성한 뒤 빈 worker에서 실행 전 차단과 실행 후 최초 차이를 구분합니다.",
+      "승인한 v21의 동등성 계약과 실행 증명 묶음을 먼저 고정하고, 병렬 난수 계보를 다시 세운 뒤 빈 worker에서 실행 전 차단과 실행 후 최초 차이를 구분한다.",
     assumedKnowledge: [
       {
         id: "tracking-store-artifact-integrity",
-        role: "승인한 모델 파일과 실행 환경 digest가 함께 보존되어야 재현 입력이 완성됨을 확인합니다.",
+        role: "승인한 모델 파일과 실행 환경 digest가 함께 보존되어야 재현 입력이 완성된다는 것을 확인한다.",
       },
       {
         id: "mutable-alias-resolution-receipt",
-        role: "움직이는 별명이 아니라 승인 순간의 고정 버전과 digest를 재현 대상으로 사용합니다.",
+        role: "움직이는 별명이 아니라 승인 순간의 고정 버전과 digest를 재현 대상으로 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "reproduction-equivalence-level",
-        role: "재실행 결과를 같다고 볼 acceptance 수준을 선언합니다.",
+        role: "재실행 결과를 같다고 볼 acceptance 수준을 선언한다.",
       },
       {
         id: "hierarchical-random-seed-derivation",
-        role: "Root seed에서 병렬 실행 좌표별 random stream을 파생합니다.",
+        role: "Root seed에서 병렬 실행 좌표별 random stream을 파생한다.",
       },
       {
         id: "clean-room-reproduction-test",
-        role: "빈 environment에서 first divergence와 acceptance를 검사합니다.",
+        role: "빈 environment에서 first divergence와 acceptance를 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -39647,31 +39647,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reproduction-equivalence-level",
         sectionId: "equivalence-level",
         intuition:
-          "파일·tensor·분포·사용자 행동은 같은 결과를 요구하는 강도가 서로 다릅니다.",
+          "파일·tensor·분포·사용자 행동은 같은 결과를 요구하는 강도가 서로 다르다.",
         workedExample:
-          "기준값 100.00과 재실행값 100.08은 atol 0.01과 rtol 0.001이 만든 경계 0.11 안에 있어 한 원소의 numeric gate를 통과합니다.",
+          "기준값 100.00과 재실행값 100.08은 atol 0.01과 rtol 0.001이 만든 경계 0.11 안에 있어 한 원소의 numeric gate를 통과한다.",
         boundary:
-          "결과를 본 뒤 tolerance를 넓히면 acceptance가 사후 선택됩니다.",
+          "결과를 본 뒤 tolerance를 넓히면 acceptance를 사후에 고른 셈이 된다.",
       },
       {
         id: "hierarchical-random-seed-derivation",
         sectionId: "seed-tree",
         intuition:
-          "Root 하나를 복사하지 않고 용도와 병렬 좌표마다 다시 계산 가능한 난수 흐름을 만듭니다.",
+          "Root 하나를 베끼지 않고 용도와 병렬 좌표마다 다시 계산할 수 있는 난수 흐름을 만든다.",
         workedExample:
-          "Root 24017과 train·run·rank·worker·epoch를 hash해 loader별 child seed와 manifest를 만듭니다.",
+          "Root 24017과 train·run·rank·worker·epoch를 hash해 loader별 child seed와 manifest를 만든다.",
         boundary:
-          "Worker 수와 sampler topology가 바뀌면 sample-to-stream mapping도 달라집니다.",
+          "Worker 수와 sampler topology가 바뀌면 sample-to-stream mapping도 달라진다.",
       },
       {
         id: "clean-room-reproduction-test",
         sectionId: "clean-room",
         intuition:
-          "실행 전 증명이 다르면 시작을 차단하고, 실행 뒤 결과가 다르면 최초 차이부터 조사합니다.",
+          "실행 전 증명이 다르면 시작을 차단하고, 실행 뒤 결과가 다르면 최초 차이부터 조사한다.",
         workedExample:
-          "Container digest 불일치 worker를 폐기한 뒤 올바른 image로 재실행하고, step 820 logits의 첫 불일치를 보고합니다.",
+          "Container digest가 맞지 않는 worker를 폐기한 뒤 올바른 image로 다시 실행하고, step 820 logits의 첫 불일치를 보고한다.",
         boundary:
-          "한 번 통과해도 미래 library·hardware release까지 영구 보장하지 않습니다.",
+          "한 번 통과해도 앞으로의 library·hardware release까지 영구히 보장하지 않는다.",
       },
     ],
     conceptStages: [
@@ -39883,7 +39883,7 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     entryLevel: false,
     entryNote:
-      "모델 등록 글에서 승인한 run-27의 v21을 재현 계획 repro-31의 입력으로 넘깁니다. 결과를 보기 전에 동등성 계약을 정하고, 실행 전 증명 불일치와 실행 후 최초 차이를 구분합니다.",
+      "모델 등록 글에서 승인한 run-27의 v21을 재현 계획 repro-31의 입력으로 넘긴다. 결과를 보기 전에 동등성 계약을 정하고, 실행 전 증명 불일치와 실행 후 최초 차이를 구분한다.",
   },
   "ai/mixture-of-experts": {
     coreIdea:
@@ -66807,18 +66807,18 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/imbalanced-data": {
     entryLevel: true,
     entryNote:
-      "Class imbalance를 처음 보는 독자가 prevalence와 ranking·probability·action의 차이부터 시작합니다.",
+      "Class imbalance를 처음 보는 독자가 prevalence와 ranking·probability·action의 차이에서 출발한다.",
     coreIdea:
-      "불균형 분류의 첫 단계는 minority를 억지로 늘리는 것이 아니라 base rate를 읽고, score 순서·확률 의미·운영 action을 서로 다른 문제로 분리하는 것입니다.",
+      "불균형 분류의 첫 단계는 minority를 억지로 늘리는 일이 아니다. base rate를 읽고, score의 순서·확률의 뜻·운영 action을 서로 다른 문제로 갈라 놓는 것이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "class-prevalence",
-        role: "Population에서 positive가 차지하는 base rate와 무의미한 accuracy baseline을 계산합니다.",
+        role: "population에서 positive가 차지하는 base rate와, 아무 뜻 없는 accuracy baseline을 계산한다.",
       },
       {
         id: "ranking-decision-calibration",
-        role: "Score ordering·hard decision·probability meaning을 서로 다른 검증 대상으로 분리합니다.",
+        role: "score ordering·hard decision·probability meaning을 서로 다른 검증 대상으로 갈라 놓는다.",
       },
     ],
     conceptExplanations: [
@@ -66826,21 +66826,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "class-prevalence",
         sectionId: "prevalence-baseline",
         intuition:
-          "희귀 질병이 5%라면 모두 음성이라고 답해도 accuracy는 95%입니다.",
+          "희귀 질병이 5%라면 모두 음성이라고 답해도 accuracy는 95%다.",
         workedExample:
-          "1,000명 중 positive 50명인 all-negative classifier는 TN=950, FN=50, accuracy=.95, recall=0입니다.",
+          "1,000명 중 positive 50명일 때 all-negative classifier는 TN=950, FN=50, accuracy=.95, recall=0이다.",
         boundary:
-          "Training에서 만든 50:50 sample ratio를 deployment prevalence로 읽으면 안 됩니다.",
+          "training에서 만든 50:50 sample ratio를 deployment prevalence로 읽으면 안 된다.",
       },
       {
         id: "ranking-decision-calibration",
         sectionId: "three-layers",
         intuition:
-          "대기열 순서, 몇 번째부터 처리할지, score .8의 의미는 서로 다른 질문입니다.",
+          "대기열의 순서, 몇 번째부터 처리할지, score .8의 뜻은 서로 다른 질문이다.",
         workedExample:
-          "Positive가 항상 위에 있어도 score를 .51–.52에 몰아 넣으면 ranking은 좋고 calibration은 나쁠 수 있습니다.",
+          "positive가 언제나 위에 있어도 score를 .51–.52에 몰아넣으면 ranking은 좋고 calibration은 나쁠 수 있다.",
         boundary:
-          "AUC가 높다고 threshold .5나 probability 해석이 자동으로 정당화되지는 않습니다.",
+          "AUC가 높다고 threshold .5나 probability 해석이 저절로 정당해지지는 않는다.",
       },
     ],
     conceptStages: [
@@ -67722,22 +67722,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/data-augmentation": {
     entryLevel: true,
     entryNote:
-      "Augmentation 이름을 모른다고 가정하고 배포에서 무엇이 달라져도 target이 같아야 하는지부터 시작합니다.",
+      "Augmentation 이름을 모른다고 보고, 배포에서 무엇이 달라져도 target은 같아야 하는지부터 시작한다.",
     coreIdea:
-      "Data augmentation은 허용한 transformation distribution과 같은 parameter를 쓰는 target map을 training risk에 넣는 모델링입니다.",
+      "Data augmentation은 허용한 transformation distribution과, 같은 parameter를 쓰는 target map을 training risk에 넣는 모델링이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "label-preserving-transformation",
-        role: "현재 task에서 target 의미를 보존하는 변화의 범위를 정의합니다.",
+        role: "지금 task에서 target의 의미를 보존하는 변화의 범위를 정한다.",
       },
       {
         id: "augmentation-target-map",
-        role: "Input과 class·box·mask·keypoint target을 같은 parameter로 갱신합니다.",
+        role: "Input과 class·box·mask·keypoint target을 같은 parameter로 고친다.",
       },
       {
         id: "augmentation-risk-objective",
-        role: "Sample 평균 안에 random transform expectation을 넣습니다.",
+        role: "Sample 평균 안에 random transform expectation을 넣는다.",
       },
     ],
     conceptExplanations: [
@@ -67745,52 +67745,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "label-preserving-transformation",
         sectionId: "overview",
         intuition:
-          "고양이 사진의 작은 crop은 고양이를 유지하지만 숫자 6을 회전하면 9가 될 수 있습니다.",
+          "고양이 사진을 작게 crop해도 고양이는 남지만, 숫자 6은 회전하면 9가 될 수 있다.",
         workedExample:
-          "상품 분류는 ±10% brightness를 허용하되 신호등 색 분류는 hue 변화 범위를 0으로 둘 수 있습니다.",
+          "상품 분류는 ±10% brightness를 허용해도 되지만, 신호등 색 분류는 hue 변화 범위를 0으로 둘 수 있다.",
         boundary:
-          "같은 transform 이름도 task target과 deployment 환경이 달라지면 허용 범위가 달라집니다.",
+          "transform 이름이 같아도 task target과 deployment 환경이 다르면 허용 범위가 달라진다.",
       },
       {
         id: "augmentation-target-map",
         sectionId: "target-map",
         intuition:
-          "사진과 정답 투명 필름을 같은 손으로 함께 움직여야 서로 어긋나지 않습니다.",
+          "사진과 정답 투명 필름은 한 손으로 함께 움직여야 서로 어긋나지 않는다.",
         workedExample:
-          "Image를 오른쪽 12px 옮기면 box와 keypoint x 좌표에도 12를 더합니다.",
+          "Image를 오른쪽으로 12px 옮기면 box와 keypoint의 x 좌표에도 12를 더한다.",
         boundary:
-          "Classification label이 그대로여도 localization target이 identity map이라는 뜻은 아닙니다.",
+          "Classification label이 그대로라고 해서 localization target이 identity map이라는 뜻은 아니다.",
       },
       {
         id: "augmentation-risk-objective",
         sectionId: "objective",
         intuition:
-          "원본 한 장을 복제하지 않고 매 step 다른 허용 변화를 뽑아 그 범위 전체의 평균 error를 줄입니다.",
+          "원본 한 장을 복제해 두는 대신 step마다 다른 허용 변화를 뽑아, 그 범위 전체의 평균 error를 줄인다.",
         workedExample:
-          "N=100, 각 image에 probability .5 flip을 sampling해 sample과 transform randomness를 함께 평균합니다.",
+          "N=100이고 image마다 확률 .5로 flip을 sampling해, sample과 transform randomness를 함께 평균한다.",
         boundary:
-          "Policy가 deployment보다 넓으면 robustness가 아니라 label noise를 학습합니다.",
+          "Policy가 deployment보다 넓으면 robustness가 아니라 label noise를 배운다.",
       },
     ],
     conceptStages: [
       {
         label: "01 의미",
-        relation: "배포에서 target이 유지되는 변화 범위를 고정합니다.",
+        relation: "배포에서 target이 유지되는 변화의 범위를 고정한다.",
         concepts: ["label-preserving-transformation"],
       },
       {
         label: "02 Pair",
-        relation: "같은 parameter로 input과 target을 만듭니다.",
+        relation: "같은 parameter로 input과 target을 만든다.",
         concepts: ["augmentation-target-map"],
       },
       {
         label: "03 Objective",
-        relation: "Transform randomness를 empirical risk에 평균합니다.",
+        relation: "Transform randomness를 empirical risk에 평균한다.",
         concepts: ["augmentation-risk-objective"],
       },
       {
         label: "04 Boundary",
-        relation: "Label counterexample과 split isolation을 검사합니다.",
+        relation: "Label counterexample과 split isolation을 검사한다.",
         concepts: [
           "label-preserving-transformation",
           "augmentation-target-map",
@@ -67802,7 +67802,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "상품 분류와 숫자 인식에서 horizontal flip 판단이 다른 이유를 설명하세요.",
+          "상품 분류와 숫자 인식에서 horizontal flip에 대한 판단이 다른 까닭은 무엇일까?",
         answerChecklist: [
           "task target",
           "direction semantics",
@@ -67815,7 +67815,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Augmentation distribution에 transform 이름 외에 저장할 항목을 쓰세요.",
+          "Augmentation distribution에는 transform 이름 말고 어떤 항목을 저장해야 할까?",
         answerChecklist: [
           "parameter range",
           "probability",
@@ -67829,7 +67829,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Detection image를 오른쪽 12px 옮길 때 input과 target map을 쓰세요.",
+          "Detection image를 오른쪽으로 12px 옮길 때 input과 target map은 어떻게 적을까?",
         answerChecklist: [
           "same parameter",
           "image translation",
@@ -67842,7 +67842,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "N=100인 augmented empirical risk 식의 두 평균 축을 설명하세요.",
+          "N=100인 augmented empirical risk 식에서 두 평균 축은 각각 무엇인가?",
         answerChecklist: [
           "100 source samples",
           "sum divided by N",
@@ -67855,7 +67855,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Input과 target에 서로 다른 random angle을 쓰면 왜 잘못된 pair인지 설명하세요.",
+          "Input과 target에 서로 다른 random angle을 쓰면 왜 잘못된 pair가 될까?",
         answerChecklist: [
           "shared omega",
           "annotation mismatch",
@@ -67871,7 +67871,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Augmentation을 validation과 test에 stochastic하게 섞지 않는 이유를 설명하세요.",
+          "Augmentation을 validation과 test에 stochastic하게 섞지 않는 까닭은 무엇일까?",
         answerChecklist: [
           "training distribution only",
           "fixed evaluation",
@@ -67884,7 +67884,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "색이 target인 task에서 label-preservation counterexample fixture를 설계하세요.",
+          "색이 target인 task에서 label-preservation counterexample fixture를 설계해 보자.",
         answerChecklist: [
           "target semantics",
           "color transform",
@@ -67898,7 +67898,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Class·box·mask가 함께 있는 sample의 target-map receipt를 설계하세요.",
+          "Class·box·mask를 함께 가진 sample의 target-map receipt는 어떻게 설계할까?",
         answerChecklist: [
           "source id",
           "transform revision",
@@ -67913,7 +67913,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "원본 training risk와 augmented risk를 같은 seed에서 비교하는 실험을 설계하세요.",
+          "원본 training risk와 augmented risk를 같은 seed에서 비교하는 실험을 설계해 보자.",
         answerChecklist: [
           "same split",
           "same seeds",
@@ -67928,7 +67928,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Foundation policy release receipt와 rollback 조건을 작성하세요.",
+          "Foundation policy의 release receipt와 rollback 조건은 어떻게 쓸까?",
         answerChecklist: [
           "deployment variation",
           "policy revision",
@@ -67952,15 +67952,15 @@ export const ARTICLE_LEARNING: Readonly<
           "RandAugment: Practical Automated Data Augmentation with a Reduced Search Space",
         href: "https://arxiv.org/abs/1909.13719",
         problem:
-          "AutoAugment의 별도 proxy search와 큰 policy search cost를 줄입니다.",
+          "AutoAugment의 별도 proxy search와 큰 policy search cost를 줄인다.",
         contribution:
-          "Operation count와 공통 magnitude로 target-task search space를 단순화합니다.",
+          "Operation count와 공통 magnitude로 target-task search space를 단순하게 만든다.",
         assumptions:
-          "정해진 image operation set·model·dataset·validation protocol입니다.",
+          "정해진 image operation set·model·dataset·validation protocol이 전제다.",
         evidenceScope:
-          "CIFAR·SVHN·ImageNet classification과 COCO detection 실험 범위입니다.",
+          "CIFAR·SVHN·ImageNet classification과 COCO detection 실험이 범위다.",
         notClaim:
-          "두 parameter가 모든 domain의 label invariance를 자동으로 찾는다는 결론은 아닙니다.",
+          "두 parameter가 모든 domain의 label invariance를 저절로 찾는다는 결론은 아니다.",
         sectionId: "paper-randaugment",
       },
     ],
@@ -127786,30 +127786,30 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/dezero-autodiff": {
     entryLevel: true,
     entryNote:
-      "미분 library 사용 경험을 가정하지 않고 y=x²+x² 한 계산을 값·graph·gradient·소유권으로 끝까지 추적합니다.",
+      "미분 library를 써 봤다고 가정하지 않고 y=x²+x² 한 계산을 값·graph·gradient·소유권까지 끝까지 추적한다.",
     coreIdea:
-      "DeZero식 reverse-mode autodiff는 forward에서 Variable과 Function의 실행 graph를 기록하고 generation 역순으로 branch gradient를 합산하며, 필요할 때 backward 자체를 다시 기록하고 Rust reference lifetime까지 검증하는 작은 실행 시스템입니다.",
+      "DeZero식 reverse-mode autodiff는 forward에서 Variable과 Function의 실행 graph를 기록하고 generation 역순으로 branch gradient를 합산하며, 필요하면 backward 자체를 다시 기록하고 Rust reference lifetime까지 검증하는 작은 실행 시스템이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dezero-dynamic-graph-recording",
-        role: "값과 이를 만든 operation을 forward 실행 중 연결합니다.",
+        role: "값과 그 값을 만든 operation을 forward 실행 중에 연결한다.",
       },
       {
         id: "dezero-generation-backward-order",
-        role: "분기 graph의 backward 처리 순서를 generation으로 고정합니다.",
+        role: "분기 graph의 backward 처리 순서를 generation으로 고정한다.",
       },
       {
         id: "dezero-gradient-storage-lifetime",
-        role: "Gradient 합산과 중간값 보존·해제 정책을 구분합니다.",
+        role: "Gradient 합산과, 중간값을 보존할지 해제할지의 정책을 구분한다.",
       },
       {
         id: "dezero-higher-order-recording",
-        role: "Backward 연산을 graph에 기록해 다시 미분합니다.",
+        role: "Backward 연산을 graph에 기록해 다시 미분한다.",
       },
       {
         id: "dezero-rust-graph-ownership-mode",
-        role: "Rust graph 참조와 recording mode를 leak·panic 없이 관리합니다.",
+        role: "Rust graph 참조와 recording mode를 leak과 panic 없이 관리한다.",
       },
     ],
     conceptExplanations: [
@@ -127817,77 +127817,77 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dezero-dynamic-graph-recording",
         sectionId: "overview",
         intuition:
-          "계산 결과 옆에 어떤 연산과 입력에서 나왔는지 영수증을 붙여 출력에서 역추적하는 방식입니다.",
+          "계산 결과마다 어떤 연산과 입력에서 나왔는지 영수증을 붙여 두고 출력에서 거꾸로 짚어 가는 방식이다.",
         workedExample:
-          "x=3에서 두 Square가 각각 9를 만들고 Add가 y=18을 만들며 각 output은 creator와 generation을 보존합니다.",
+          "x=3에서 두 Square가 각각 9를 만들고 Add가 y=18을 만들며, 각 output은 creator와 generation을 보존한다.",
         boundary:
-          "이 글은 DeZero 교육 흐름의 Rust 예제이며 PyTorch 내부 graph나 공식 DeZero port와 동일하다는 뜻은 아닙니다.",
+          "이 글은 DeZero 교육 흐름을 옮긴 Rust 예제이고, PyTorch 내부 graph나 공식 DeZero port와 동일하다는 뜻은 아니다.",
       },
       {
         id: "dezero-generation-backward-order",
         sectionId: "forward",
         intuition:
-          "출구에 가까운 일을 먼저 처리하도록 각 operation에 층 번호를 붙인 priority queue입니다.",
+          "출구에 가까운 일부터 처리하려고 operation마다 층 번호를 붙인 priority queue다.",
         workedExample:
-          "Input generation 0의 Square output은 1, 두 Square를 받는 Add output은 2이므로 Add backward 뒤 Square 두 개를 처리합니다.",
+          "Input generation이 0인 Square의 output은 1, 두 Square를 받는 Add의 output은 2라서 Add backward 다음에 Square 두 개를 처리한다.",
         boundary:
-          "Generation은 dependency를 표현하는 한 방법이며 cycle graph나 mutation consistency를 자동 해결하지 않습니다.",
+          "Generation은 dependency를 표현하는 한 방법일 뿐이고, cycle graph나 mutation consistency를 저절로 해결하지 않는다.",
       },
       {
         id: "dezero-gradient-storage-lifetime",
         sectionId: "backward",
         intuition:
-          "여러 길에서 온 송금을 한 계좌에 모두 더하되 검사가 끝난 중간 영수증은 필요에 따라 버립니다.",
+          "여러 길에서 온 송금을 한 계좌에 모두 더하되, 검사가 끝난 중간 영수증은 필요에 따라 버린다.",
         workedExample:
-          "y=x²+x², x=3에서 두 branch가 6씩 보내 x.grad=12가 되고 retain_grad=false면 처리한 중간 output grad를 비웁니다.",
+          "y=x²+x², x=3에서 두 branch가 6씩 보내 x.grad=12가 되고, retain_grad=false면 처리한 중간 output grad를 비운다.",
         boundary:
-          "덮어쓰기는 틀리며 retain_grad와 create_graph는 서로 다른 보존 목적입니다.",
+          "덮어쓰기는 틀린 처리이고, retain_grad와 create_graph는 보존 목적이 서로 다르다.",
       },
       {
         id: "dezero-higher-order-recording",
         sectionId: "higher-order",
         intuition:
-          "첫 미분의 계산도 새 계산식으로 남겨 그 결과를 다시 미분합니다.",
+          "첫 미분의 계산까지 새 계산식으로 남겨 두고 그 결과를 다시 미분한다.",
         workedExample:
-          "y=x³, x=2에서 create_graph=true로 g1=3x²=12를 만들고 g1.backward로 g2=6x=12를 얻습니다.",
+          "y=x³, x=2에서 create_graph=true로 g1=3x²=12를 만들고 g1.backward로 g2=6x=12를 얻는다.",
         boundary:
-          "모든 backward에서 켜면 memory·compute가 늘며 비미분점에서는 선택한 convention을 확인해야 합니다.",
+          "모든 backward에서 켜면 memory와 compute가 늘고, 비미분점에서는 어떤 convention을 골랐는지 확인해야 한다.",
       },
       {
         id: "dezero-rust-graph-ownership-mode",
         sectionId: "memory",
         intuition:
-          "Graph의 필요한 방향은 강하게 잡고 되돌아오는 방향은 약하게 잡아 마지막 사용자가 떠나면 함께 정리되게 합니다.",
+          "Graph에서 필요한 방향은 강하게, 되돌아오는 방향은 약하게 잡아 마지막 사용자가 떠나면 함께 정리되게 한다.",
         workedExample:
-          "Function input은 Rc, output은 Weak으로 두고 nested no_grad guard가 panic으로 풀려도 이전 recording state를 복원합니다.",
+          "Function의 input은 Rc, output은 Weak으로 두고, nested no_grad guard는 panic으로 풀려도 이전 recording state를 복원한다.",
         boundary:
-          "Rc·RefCell은 thread safety를 제공하지 않으며 thread_local mode도 명시적 execution context를 대체하지 않을 수 있습니다.",
+          "Rc·RefCell은 thread safety를 주지 않고, thread_local mode가 명시적 execution context를 대신하지 못할 수도 있다.",
       },
     ],
     conceptStages: [
       {
         label: "01 record",
-        relation: "Forward value와 creator graph를 만듭니다.",
+        relation: "Forward value와 creator graph를 만든다.",
         concepts: ["dezero-dynamic-graph-recording"],
       },
       {
         label: "02 order",
-        relation: "Output에서 가까운 Function부터 실행합니다.",
+        relation: "Output에서 가까운 Function부터 실행한다.",
         concepts: ["dezero-generation-backward-order"],
       },
       {
         label: "03 accumulate",
-        relation: "모든 branch gradient와 수명을 관리합니다.",
+        relation: "모든 branch의 gradient와 수명을 관리한다.",
         concepts: ["dezero-gradient-storage-lifetime"],
       },
       {
         label: "04 differentiate again",
-        relation: "Backward graph를 다시 미분합니다.",
+        relation: "Backward graph를 다시 미분한다.",
         concepts: ["dezero-higher-order-recording"],
       },
       {
         label: "05 own and release",
-        relation: "Graph 참조와 실행 mode를 안전하게 복원합니다.",
+        relation: "Graph 참조와 실행 mode를 안전하게 복원한다.",
         concepts: ["dezero-rust-graph-ownership-mode"],
       },
     ],
@@ -127895,7 +127895,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "y=x²+x², x=3의 forward에서 Variable·Function·creator·generation을 순서대로 적으세요.",
+          "y=x²+x², x=3의 forward에서는 Variable·Function·creator·generation이 어떤 순서로 생길까?",
         answerChecklist: [
           "input x=3",
           "two Square Functions",
@@ -127911,7 +127911,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Add와 두 Square가 있는 graph를 generation priority로 backward하는 순서를 설명하세요.",
+          "Add와 Square 두 개가 있는 graph를 generation priority로 backward하면 어떤 순서가 될까?",
         answerChecklist: [
           "seed output grad 1",
           "Add generation highest",
@@ -127926,7 +127926,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "y=x²+x², x=3의 x gradient를 계산하고 overwrite 구현의 오답을 설명하세요.",
+          "y=x²+x², x=3에서 x의 gradient는 얼마이고, overwrite 구현은 왜 틀린 답을 낼까?",
         answerChecklist: [
           "2x per branch",
           "6 and 6",
@@ -127941,7 +127941,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "retain_grad=false와 true에서 중간 output gradient가 언제 남는지 비교하세요.",
+          "retain_grad=false일 때와 true일 때 중간 output gradient는 각각 언제까지 남을까?",
         answerChecklist: [
           "input/parameter grad needed",
           "processed intermediate clear",
@@ -127956,7 +127956,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "y=x³, x=2의 1차·2차 미분을 계산하고 create_graph가 필요한 이유를 쓰세요.",
+          "y=x³, x=2의 1차·2차 미분은 얼마이고, create_graph는 왜 필요할까?",
         answerChecklist: [
           "3x squared",
           "first 12",
@@ -127972,7 +127972,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Rc·RefCell·Weak가 Variable–Function graph에서 맡는 역할과 output drop 뒤 기대 상태를 설명하세요.",
+          "Variable–Function graph에서 Rc·RefCell·Weak는 각각 무슨 일을 하고, output을 drop한 뒤에는 어떤 상태가 되어야 할까?",
         answerChecklist: [
           "shared nodes Rc",
           "interior mutation RefCell",
@@ -127987,7 +127987,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Branch insertion 순서를 바꾼 graph에서 analytic 12와 finite-difference를 비교하는 test를 설계하세요.",
+          "Branch 삽입 순서를 바꾼 graph에서 analytic 12와 finite-difference를 비교하는 test를 어떻게 설계할까?",
         answerChecklist: [
           "same function",
           "multiple insertion orders",
@@ -128007,7 +128007,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Output을 drop한 뒤 graph leak을 찾는 reference-count·iteration fixture를 설계하세요.",
+          "Output을 drop한 뒤 graph leak을 찾는 reference-count·iteration fixture는 어떻게 만들까?",
         answerChecklist: [
           "Weak output edge",
           "drop external output",
@@ -128023,7 +128023,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "recording=true에서 nested no_grad·temporary enable·panic 뒤 state 복원을 검증하세요.",
+          "recording=true에서 nested no_grad·temporary enable·panic을 겪은 뒤 state가 복원되는지 어떻게 검증할까?",
         answerChecklist: [
           "initial true",
           "outer false",
@@ -128040,7 +128040,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Forward·gradient·higher-order·lifetime을 묶은 base/candidate release gate를 작성하세요.",
+          "Forward·gradient·higher-order·lifetime을 묶은 base/candidate release gate는 어떤 항목을 담아야 할까?",
         answerChecklist: [
           "fixed analytic fixtures",
           "finite difference",
@@ -128066,28 +128066,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Deep Learning from Scratch 3 — DeZero",
         href: "https://github.com/oreilly-japan/deep-learning-from-scratch-3",
         problem:
-          "자동미분과 신경망 framework를 단계적으로 직접 구현하며 이해해야 합니다.",
+          "자동미분과 신경망 framework를 단계적으로 직접 구현하며 이해해야 한다.",
         contribution:
-          "Variable·Function·define-by-run graph·고차미분의 교육용 reference를 제공합니다.",
-        assumptions: "원본 Python·NumPy 구현과 책의 단계별 API에 귀속합니다.",
-        evidenceScope: "DeZero 개념 계보와 도입 순서에만 사용합니다.",
+          "Variable·Function·define-by-run graph·고차미분의 교육용 reference를 제공한다.",
+        assumptions: "원본 Python·NumPy 구현과 책의 단계별 API에 귀속한다.",
+        evidenceScope: "DeZero 개념 계보와 도입 순서에만 쓴다.",
         notClaim:
-          "이 Rust 예제가 공식 port이거나 production-ready라는 뜻은 아닙니다.",
+          "이 Rust 예제가 공식 port라거나 production-ready라는 뜻은 아니다.",
         sectionId: "paper-dezero-project",
       },
       {
         title: "PyTorch — Autograd mechanics",
         href: "https://docs.pytorch.org/docs/stable/notes/autograd.html",
         problem:
-          "실제 dynamic autograd의 graph·saved tensor·gradient mode 동작을 설명해야 합니다.",
+          "실제 dynamic autograd에서 graph·saved tensor·gradient mode가 어떻게 동작하는지 설명해야 한다.",
         contribution:
-          "현재 PyTorch autograd의 공식 실행·mode 경계를 문서화합니다.",
+          "현재 PyTorch autograd의 공식 실행·mode 경계를 문서로 정리한다.",
         assumptions:
-          "확인한 PyTorch release와 implementation contract에 귀속합니다.",
+          "확인한 PyTorch release와 implementation contract에 귀속한다.",
         evidenceScope:
-          "Production framework와 비교하는 일반 경계에만 사용합니다.",
+          "Production framework와 비교하는 일반 경계에만 쓴다.",
         notClaim:
-          "PyTorch가 이 Rust ownership 구조를 사용한다는 뜻은 아닙니다.",
+          "PyTorch가 이 Rust ownership 구조를 쓴다는 뜻은 아니다.",
         sectionId: "paper-pytorch-autograd",
       },
       {
@@ -128095,12 +128095,12 @@ export const ARTICLE_LEARNING: Readonly<
           "Chainer: A Deep Learning Framework for Accelerating the Research Cycle",
         href: "https://arxiv.org/abs/1710.06789",
         problem:
-          "Dynamic control flow를 연구 iteration에 맞는 graph로 표현해야 합니다.",
+          "Dynamic control flow를 연구 iteration에 맞는 graph로 표현해야 한다.",
         contribution:
-          "Define-by-run framework 설계와 연구 workflow를 제시합니다.",
-        assumptions: "Chainer architecture와 논문 당시 benchmark 조건입니다.",
-        evidenceScope: "동적 graph의 연구 맥락에만 사용합니다.",
-        notClaim: "모든 workload에서 정적 graph보다 빠르다는 뜻은 아닙니다.",
+          "Define-by-run framework 설계와 연구 workflow를 제시한다.",
+        assumptions: "Chainer architecture와 논문 당시 benchmark 조건이다.",
+        evidenceScope: "동적 graph의 연구 맥락에만 쓴다.",
+        notClaim: "모든 workload에서 정적 graph보다 빠르다는 뜻은 아니다.",
         sectionId: "paper-chainer-define-by-run",
       },
     ],
@@ -128108,30 +128108,30 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/dezero-nn": {
     entryLevel: true,
     entryNote:
-      "자동미분 API를 외웠다고 가정하지 않고 4×2 입력을 3개 출력으로 바꾸는 Linear 한 층에서 parameter와 update를 시작합니다.",
+      "자동미분 API를 외웠다고 가정하지 않고, 4×2 입력을 3개 출력으로 바꾸는 Linear 한 층에서 parameter와 update를 시작한다.",
     coreIdea:
-      "DeZero 신경망 기본층은 Layer가 stable parameter identity를 소유하고 Linear·activation이 shape와 derivative를 지키며 optimizer state와 full training state를 같은 identity에 묶어 continuous·resume 실행을 비교하는 구조입니다.",
+      "DeZero 신경망 기본층은 Layer가 stable parameter identity를 소유하고 Linear·activation이 shape와 derivative를 지키며, optimizer state와 full training state를 같은 identity에 묶어 continuous 실행과 resume 실행을 비교하는 구조다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dezero-parameter-registration-identity",
-        role: "Layer tree의 모든 parameter를 중복 없이 찾습니다.",
+        role: "Layer tree의 모든 parameter를 중복 없이 찾는다.",
       },
       {
         id: "dezero-linear-shape-initialization",
-        role: "Affine shape·broadcast·초기화·backward 축을 고정합니다.",
+        role: "Affine shape·broadcast·초기화·backward 축을 고정한다.",
       },
       {
         id: "dezero-activation-derivative-parity",
-        role: "Activation forward와 정확히 대응하는 derivative를 검증합니다.",
+        role: "Activation forward에 정확히 대응하는 derivative를 검증한다.",
       },
       {
         id: "dezero-optimizer-state-binding",
-        role: "Optimizer state를 안정적인 parameter identity에 결속합니다.",
+        role: "Optimizer state를 안정적인 parameter identity에 묶는다.",
       },
       {
         id: "dezero-training-resume-release",
-        role: "Training step과 checkpoint resume parity를 release 조건으로 만듭니다.",
+        role: "Training step과 checkpoint resume의 parity를 release 조건으로 삼는다.",
       },
     ],
     conceptExplanations: [
@@ -128139,62 +128139,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dezero-parameter-registration-identity",
         sectionId: "overview",
         intuition:
-          "서랍 안 서랍을 모두 열어 부품 목록을 만들되 같은 부품을 두 경로에서 발견해도 한 번만 셉니다.",
+          "서랍 안의 서랍까지 모두 열어 부품 목록을 만들되, 같은 부품을 두 경로에서 발견해도 한 번만 센다.",
         workedExample:
-          "Shared Linear weight가 두 Layer path에 보여도 stable ID 하나로 parameter 9개와 optimizer slot 한 벌만 등록합니다.",
+          "Shared Linear weight가 두 Layer path에 보여도 stable ID 하나로 parameter 9개와 optimizer slot 한 벌만 등록한다.",
         boundary:
-          "이름 문자열만으로 tensor identity를 대신하면 rename·sharing·순서 변경에서 잘못된 state가 붙을 수 있습니다.",
+          "이름 문자열만으로 tensor identity를 대신하면 rename·sharing·순서 변경 때 잘못된 state가 붙을 수 있다.",
       },
       {
         id: "dezero-linear-shape-initialization",
         sectionId: "linear",
         intuition:
-          "입력 열 수와 출력 열 수가 weight의 두 축을 정하고 bias는 모든 row에 같은 길이로 더해집니다.",
+          "입력 열 수와 출력 열 수가 weight의 두 축을 정하고, bias는 모든 row에 같은 길이로 더해진다.",
         workedExample:
-          "X 4×2, W 2×3, b 길이 3이면 Y 4×3이고 parameter는 2·3+3=9개입니다.",
+          "X 4×2, W 2×3, b 길이 3이면 Y는 4×3이고 parameter는 2·3+3=9개다.",
         boundary:
-          "Shape가 맞아도 bias gradient 축이나 initialization scale이 틀릴 수 있어 수치 gradient와 분산을 따로 봅니다.",
+          "Shape가 맞아도 bias gradient 축이나 initialization scale은 틀릴 수 있어 수치 gradient와 분산을 따로 본다.",
       },
       {
         id: "dezero-activation-derivative-parity",
         sectionId: "activation",
         intuition:
-          "Forward에서 선택한 곡선과 정확히 같은 곡선의 기울기를 backward에서 사용해야 합니다.",
+          "Forward에서 고른 곡선과 똑같은 곡선의 기울기를 backward에서 써야 한다.",
         workedExample:
-          "Sigmoid output y=.8이면 local derivative y(1-y)=.16이고 GELU tanh 근사는 같은 근사식을 미분합니다.",
+          "Sigmoid output y=.8이면 local derivative y(1-y)=.16이고, GELU tanh 근사는 같은 근사식을 미분한다.",
         boundary:
-          "서로 다른 GELU approximation을 forward·backward에 섞거나 0의 ReLU derivative 선택을 보편 정리로 말하지 않습니다.",
+          "서로 다른 GELU approximation을 forward와 backward에 섞거나, 0에서의 ReLU derivative 선택을 보편 정리처럼 말하지 않는다.",
       },
       {
         id: "dezero-optimizer-state-binding",
         sectionId: "optimizer",
         intuition:
-          "각 weight의 과거 gradient 메모를 이름표와 함께 보관해 목록 순서가 바뀌어도 다른 weight와 바뀌지 않게 합니다.",
+          "weight마다 과거 gradient 메모를 이름표와 함께 보관해, 목록 순서가 바뀌어도 다른 weight의 메모와 뒤바뀌지 않게 한다.",
         workedExample:
-          "Adam m·v·step을 parameter ID와 shape에 저장하고 reload 전에 manifest를 검사합니다.",
+          "Adam의 m·v·step을 parameter ID와 shape에 저장하고 reload 전에 manifest를 검사한다.",
         boundary:
-          "Position index만 쓰면 Layer 등록 순서 변경 뒤 shape가 같은 다른 parameter에 state가 조용히 붙을 수 있습니다.",
+          "Position index만 쓰면 Layer 등록 순서가 바뀐 뒤 shape가 같은 다른 parameter에 state가 조용히 붙을 수 있다.",
       },
       {
         id: "dezero-training-resume-release",
         sectionId: "training",
         intuition:
-          "20걸음 연속 경로와 12걸음 뒤 저장하고 새 process에서 8걸음 가는 경로가 같은 표지판을 지나는지 비교합니다.",
+          "20걸음을 쭉 가는 경로와, 12걸음 뒤 저장하고 새 process에서 8걸음 가는 경로가 같은 표지판을 지나는지 견준다.",
         workedExample:
-          "Sample order·loss·LR·parameter와 optimizer·RNG·cursor를 복원해 final weight를 tolerance 안에서 비교합니다.",
+          "Sample order·loss·LR·parameter와 optimizer·RNG·cursor를 복원해 final weight를 tolerance 안에서 비교한다.",
         boundary:
-          "Weight-only inference artifact와 training-resume checkpoint는 다르며 다른 hardware에서 bitwise equality를 보장하지 않습니다.",
+          "Weight만 담은 inference artifact와 training-resume checkpoint는 다르고, 다른 hardware에서 bitwise equality까지 보장하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 register",
-        relation: "Model과 Layer의 trainable state를 고정합니다.",
+        relation: "Model과 Layer의 trainable state를 고정한다.",
         concepts: ["dezero-parameter-registration-identity"],
       },
       {
         label: "02 compute",
-        relation: "Linear shape와 activation derivative를 검증합니다.",
+        relation: "Linear shape와 activation derivative를 검증한다.",
         concepts: [
           "dezero-linear-shape-initialization",
           "dezero-activation-derivative-parity",
@@ -128202,13 +128202,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 update",
-        relation: "Gradient state를 parameter identity에 연결합니다.",
+        relation: "Gradient state를 parameter identity에 연결한다.",
         concepts: ["dezero-optimizer-state-binding"],
       },
       {
         label: "04 resume",
         relation:
-          "Continuous와 resumed training을 같은 fixture에서 비교합니다.",
+          "Continuous training과 resumed training을 같은 fixture에서 비교한다.",
         concepts: ["dezero-training-resume-release"],
       },
     ],
@@ -128216,7 +128216,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "하위 Layer와 shared parameter가 있는 Model에서 registry가 남겨야 할 identity·coverage를 설명하세요.",
+          "하위 Layer와 shared parameter가 있는 Model에서 registry는 어떤 identity와 coverage를 남겨야 할까?",
         answerChecklist: [
           "recursive traversal",
           "stable ID",
@@ -128232,7 +128232,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "X 4×2, W 2×3, b 길이 3의 output shape와 parameter 수를 계산하세요.",
+          "X 4×2, W 2×3, b 길이 3이면 output shape와 parameter 수는 각각 얼마일까?",
         answerChecklist: [
           "matrix compatible",
           "Y 4x3",
@@ -128247,7 +128247,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 Linear에서 dY가 4×3일 때 dW·db·dX shape와 계산 순서를 쓰세요.",
+          "같은 Linear에서 dY가 4×3이면 dW·db·dX의 shape와 계산 순서는 어떻게 될까?",
         answerChecklist: [
           "X transpose dY",
           "dW 2x3",
@@ -128262,7 +128262,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sigmoid output y=.8의 local derivative를 계산하고 forward output을 재사용하는 이유를 설명하세요.",
+          "Sigmoid output y=.8의 local derivative는 얼마이고, forward output을 다시 쓰는 이유는 무엇일까?",
         answerChecklist: [
           "y(1-y)",
           ".8*.2",
@@ -128276,7 +128276,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "θ=2, η=.1, g=.5인 scalar SGD의 다음 값을 계산하세요.",
+        question: "θ=2, η=.1, g=.5인 scalar SGD의 다음 값은 얼마일까?",
         answerChecklist: [
           "theta minus eta g",
           "movement .05",
@@ -128290,7 +128290,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 training step의 forward·loss·zero-grad·backward·update·evaluation 순서를 설명하세요.",
+          "training step 하나에서 forward·loss·zero-grad·backward·update·evaluation은 어떤 순서로 이어질까?",
         answerChecklist: [
           "batch forward",
           "scalar loss",
@@ -128306,7 +128306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GELU forward·backward approximation mismatch를 analytic·finite-difference test로 찾으세요.",
+          "GELU의 forward·backward 근사식 불일치를 analytic·finite-difference test로 어떻게 찾을까?",
         answerChecklist: [
           "same approximation",
           "fixed inputs",
@@ -128323,7 +128323,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Parameter 순서가 바뀐 Adam checkpoint에서 state가 잘못 붙는 실패를 막으세요.",
+          "Parameter 순서가 바뀐 Adam checkpoint에서 state가 잘못 붙는 실패는 어떻게 막을까?",
         answerChecklist: [
           "stable parameter ID",
           "manifest",
@@ -128342,7 +128342,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "연속 20 step과 12+8 resume 실행의 동등성 test를 설계하세요.",
+        question: "연속 20 step과 12+8 resume 실행의 동등성 test는 어떻게 설계할까?",
         answerChecklist: [
           "same data/seed",
           "12-step checkpoint",
@@ -128361,7 +128361,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NaN·missing gradient·registry reorder·truncated checkpoint·mode 누락을 포함한 release gate를 작성하세요.",
+          "NaN·missing gradient·registry reorder·truncated checkpoint·mode 누락을 담은 release gate는 어떻게 작성할까?",
         answerChecklist: [
           "fixed fixtures",
           "typed failures",
@@ -128387,36 +128387,36 @@ export const ARTICLE_LEARNING: Readonly<
           "Understanding the Difficulty of Training Deep Feedforward Neural Networks",
         href: "https://proceedings.mlr.press/v9/glorot10a.html",
         problem:
-          "깊은 network의 activation·gradient scale과 sigmoid saturation을 분석해야 합니다.",
+          "깊은 network에서 activation·gradient scale과 sigmoid saturation을 분석해야 한다.",
         contribution:
-          "Fan-in·fan-out을 고려한 initialization과 실험 분석을 제시합니다.",
-        assumptions: "논문 activation·architecture·dataset 조건입니다.",
-        evidenceScope: "Xavier 계열 initialization의 문제의식에만 사용합니다.",
+          "Fan-in·fan-out을 고려한 initialization과 실험 분석을 제시한다.",
+        assumptions: "논문의 activation·architecture·dataset 조건이다.",
+        evidenceScope: "Xavier 계열 initialization의 문제의식에만 쓴다.",
         notClaim:
-          "모든 layer에서 하나의 initialization이 최적이라는 뜻은 아닙니다.",
+          "모든 layer에서 initialization 하나가 최적이라는 뜻은 아니다.",
         sectionId: "paper-xavier-initialization",
       },
       {
         title: "Adam: A Method for Stochastic Optimization",
         href: "https://arxiv.org/abs/1412.6980",
         problem:
-          "Noisy·sparse gradient의 coordinate별 update scale을 적응적으로 정해야 합니다.",
-        contribution: "1차·2차 raw moment EMA와 bias correction을 결합합니다.",
-        assumptions: "논문 algorithm과 실험 조건입니다.",
-        evidenceScope: "Adam state와 update 정의에만 사용합니다.",
-        notClaim: "모든 objective에서 SGD보다 우월하다는 뜻은 아닙니다.",
+          "noisy·sparse gradient에서 coordinate별 update scale을 적응적으로 정해야 한다.",
+        contribution: "1차·2차 raw moment EMA에 bias correction을 결합한다.",
+        assumptions: "논문의 algorithm과 실험 조건이다.",
+        evidenceScope: "Adam state와 update 정의에만 쓴다.",
+        notClaim: "모든 objective에서 SGD보다 낫다는 뜻은 아니다.",
         sectionId: "paper-adam",
       },
       {
         title: "Decoupled Weight Decay Regularization",
         href: "https://arxiv.org/abs/1711.05101",
         problem:
-          "Adaptive update에서 L2 penalty와 weight decay의 차이를 해결해야 합니다.",
+          "Adaptive update에서는 L2 penalty와 weight decay의 차이를 풀어야 한다.",
         contribution:
-          "Shrinkage를 adaptive gradient transformation과 분리한 AdamW를 제안합니다.",
-        assumptions: "논문 optimizer와 experiment search 조건입니다.",
-        evidenceScope: "AdamW update 경계에만 사용합니다.",
-        notClaim: "모든 parameter에 같은 decay가 필요하다는 뜻은 아닙니다.",
+          "Shrinkage를 adaptive gradient transformation에서 떼어 낸 AdamW를 제안한다.",
+        assumptions: "논문의 optimizer와 experiment search 조건이다.",
+        evidenceScope: "AdamW update 경계에만 쓴다.",
+        notClaim: "모든 parameter에 같은 decay가 필요하다는 뜻은 아니다.",
         sectionId: "paper-adamw",
       },
     ],
@@ -128424,30 +128424,30 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/dezero-advanced": {
     entryLevel: true,
     entryNote:
-      "RNN·LSTM·LayerNorm·Dropout을 안다고 가정하지 않고 hidden dimension 1의 짧은 sequence와 [1,3] feature에서 시작합니다.",
+      "RNN·LSTM·LayerNorm·Dropout을 안다고 가정하지 않고, hidden dimension 1의 짧은 sequence와 [1,3] feature에서 시작한다.",
     coreIdea:
-      "DeZero 상태형 Layer는 hidden·cell state와 graph 수명, normalization 축과 cache, dropout mode·RNG, embedding index·scatter-add를 각기 다른 state contract로 분리하고 같은 fixture에서 forward·gradient·resume parity를 검증합니다.",
+      "DeZero 상태형 Layer는 hidden·cell state와 graph 수명, normalization 축과 cache, dropout mode와 RNG, embedding index와 scatter-add를 각기 다른 state contract로 나누고, 같은 fixture에서 forward·gradient·resume parity를 검증한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dezero-recurrent-state-lifecycle",
-        role: "Sequence의 reset·carry·detach 경계를 구분합니다.",
+        role: "Sequence의 reset·carry·detach 경계를 구분한다.",
       },
       {
         id: "dezero-lstm-projection-parity",
-        role: "네 gate의 분리·fused 구현을 같은 state에서 비교합니다.",
+        role: "네 gate의 분리 구현과 fused 구현을 같은 state에서 비교한다.",
       },
       {
         id: "dezero-layernorm-axis-cache",
-        role: "정규화 axis·statistic·backward cache를 고정합니다.",
+        role: "정규화 axis·statistic·backward cache를 고정한다.",
       },
       {
         id: "dezero-dropout-mode-rng",
-        role: "Train/eval mask와 RNG state를 checkpoint에 연결합니다.",
+        role: "Train/eval mask와 RNG state를 checkpoint에 연결한다.",
       },
       {
         id: "dezero-embedding-scatter-add",
-        role: "반복 integer ID의 row gradient를 합산합니다.",
+        role: "반복되는 integer ID의 row gradient를 합산한다.",
       },
     ],
     conceptExplanations: [
@@ -128455,72 +128455,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dezero-recurrent-state-lifecycle",
         sectionId: "rnn-vs-lstm",
         intuition:
-          "이어지는 문장에서는 메모를 넘기지만 새 문서에서는 지우고, 긴 문서는 값만 넘긴 채 이전 계산 영수증을 끊습니다.",
+          "이어지는 문장에서는 메모를 넘기되 새 문서에서는 지우고, 긴 문서에서는 값만 넘긴 채 이전 계산의 영수증을 끊는다.",
         workedExample:
-          "Chunk 1의 h,c 값은 chunk 2로 carry하되 detach하고 다른 sample 시작에서는 h,c를 0으로 reset합니다.",
+          "Chunk 1의 h,c 값은 chunk 2로 carry하되 detach하고, 다른 sample이 시작되면 h,c를 0으로 reset한다.",
         boundary:
-          "State carry와 graph carry는 다르며 batch 안 서로 다른 sequence의 state를 섞지 않습니다.",
+          "State carry와 graph carry는 다르고, batch 안의 서로 다른 sequence는 state를 섞지 않는다.",
       },
       {
         id: "dezero-lstm-projection-parity",
         sectionId: "lstm",
         intuition:
-          "네 개 계산기를 따로 돌린 결과와 한 번에 큰 계산을 한 뒤 네 조각으로 나눈 결과가 같아야 합니다.",
+          "계산기 네 개를 따로 돌린 결과와, 큰 계산 한 번을 한 뒤 네 조각으로 나눈 결과가 같아야 한다.",
         workedExample:
-          "f=.8,cprev=1,i=.25,g=.4,o=.5이면 c=.9, h≈.358이며 fused와 split이 같은 값을 냅니다.",
+          "f=.8,cprev=1,i=.25,g=.4,o=.5이면 c=.9, h≈.358이고 fused와 split이 같은 값을 낸다.",
         boundary:
-          "Gate ordering·bias layout이 다르면 shape가 같아도 weight mapping이 달라집니다.",
+          "Gate ordering과 bias layout이 다르면 shape가 같아도 weight mapping이 달라진다.",
       },
       {
         id: "dezero-layernorm-axis-cache",
         sectionId: "normalization",
         intuition:
-          "한 sample 안 feature의 중심과 scale을 맞추고 그 계산에 쓴 statistic을 backward까지 보관합니다.",
+          "sample 하나 안에서 feature의 중심과 scale을 맞추고, 그 계산에 쓴 statistic을 backward까지 보관한다.",
         workedExample:
-          "[1,3]은 mean 2, population variance 1이라 gamma=1,beta=0에서 약 [-1,1]이 됩니다.",
+          "[1,3]은 mean 2, population variance 1이라 gamma=1,beta=0에서 약 [-1,1]이 된다.",
         boundary:
-          "Batch axis와 섞지 않으며 constant input에서는 epsilon으로 finite한 0을 내야 합니다.",
+          "Batch axis와 섞지 않고, constant input에서는 epsilon 덕분에 finite한 0이 나와야 한다.",
       },
       {
         id: "dezero-dropout-mode-rng",
         sectionId: "dropout-embedding",
         intuition:
-          "연습 때 뽑은 좌석표를 정답 채점에도 쓰고 시험 때는 좌석을 빼지 않는 규칙입니다.",
+          "연습 때 뽑은 좌석표를 정답 채점에도 쓰고, 시험 때는 좌석을 빼지 않는 규칙이다.",
         workedExample:
-          "x=2,p=.25이면 train output은 0 또는 2/.75이고 기대값은 2이며 eval은 항상 2입니다.",
+          "x=2,p=.25이면 train output은 0 또는 2/.75이고 기대값은 2이며, eval은 늘 2다.",
         boundary:
-          "Expectation이 개별 output 동일성을 뜻하지 않고 checkpoint가 RNG state를 빼면 resume trajectory가 달라집니다.",
+          "Expectation이 같다고 개별 output까지 같지는 않고, checkpoint가 RNG state를 빼면 resume trajectory가 달라진다.",
       },
       {
         id: "dezero-embedding-scatter-add",
         sectionId: "dropout-embedding",
         intuition:
-          "같은 사전 단어가 문장에 두 번 나오면 두 위치에서 온 수정량을 같은 row에 모두 더합니다.",
+          "같은 사전 단어가 문장에 두 번 나오면 두 위치에서 온 수정량을 같은 row에 모두 더한다.",
         workedExample:
-          "IDs [2,2,5]의 backward는 두 position gradient를 weight row 2에 합산하고 row 5에는 한 번 더합니다.",
+          "IDs [2,2,5]의 backward는 두 position의 gradient를 weight row 2에 합산하고 row 5에는 한 번 더한다.",
         boundary:
-          "범위 밖·음수 ID는 거부하고 padding row를 update할지 policy로 고정합니다.",
+          "범위 밖이거나 음수인 ID는 거부하고, padding row를 update할지는 policy로 고정한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 sequence state",
-        relation: "시간 상태의 reset·carry·detach를 고정합니다.",
+        relation: "시간 상태의 reset·carry·detach를 고정한다.",
         concepts: ["dezero-recurrent-state-lifecycle"],
       },
       {
         label: "02 gated cell",
-        relation: "LSTM gate와 fused projection parity를 확인합니다.",
+        relation: "LSTM gate와 fused projection의 parity를 확인한다.",
         concepts: ["dezero-lstm-projection-parity"],
       },
       {
         label: "03 normalize",
-        relation: "Feature statistic과 backward cache를 관리합니다.",
+        relation: "Feature statistic과 backward cache를 관리한다.",
         concepts: ["dezero-layernorm-axis-cache"],
       },
       {
         label: "04 select",
-        relation: "Dropout mask와 Embedding index를 backward에 재사용합니다.",
+        relation: "Dropout mask와 Embedding index를 backward에 다시 쓴다.",
         concepts: ["dezero-dropout-mode-rng", "dezero-embedding-scatter-add"],
       },
     ],
@@ -128528,7 +128528,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 sequence 안 carry, 새 sequence reset, truncated BPTT detach를 구분하세요.",
+          "sequence 안의 carry, 새 sequence의 reset, truncated BPTT의 detach는 각각 어떻게 다를까?",
         answerChecklist: [
           "carry h/c values",
           "same sequence",
@@ -128543,7 +128543,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "f=.8,cprev=1,i=.25,g=.4,o=.5인 LSTM의 c와 h를 계산하세요.",
+        question: "f=.8,cprev=1,i=.25,g=.4,o=.5인 LSTM의 c와 h는 각각 얼마일까?",
         answerChecklist: [
           "forget .8",
           "write .1",
@@ -128558,7 +128558,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "[1,3] LayerNorm의 mean·population variance·normalized output을 계산하세요.",
+          "[1,3] LayerNorm의 mean·population variance·normalized output은 얼마일까?",
         answerChecklist: [
           "mean 2",
           "deviations -1/1",
@@ -128573,7 +128573,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "x=2,p=.25 inverted dropout의 두 output과 expectation을 계산하세요.",
+          "x=2,p=.25인 inverted dropout의 두 output과 expectation은 얼마일까?",
         answerChecklist: [
           "drop 0",
           "keep 2/.75",
@@ -128588,7 +128588,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "IDs [2,2,5] Embedding backward의 row별 gradient 합산을 설명하세요.",
+          "IDs [2,2,5]의 Embedding backward에서 row별 gradient는 어떻게 합산될까?",
         answerChecklist: [
           "lookup rows",
           "remember IDs",
@@ -128603,7 +128603,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "분리한 네 LSTM projection을 하나로 fuse할 때 output shape와 split 순서를 설명하세요.",
+          "분리한 LSTM projection 네 개를 하나로 fuse하면 output shape와 split 순서는 어떻게 될까?",
         answerChecklist: [
           "four hidden-width outputs",
           "one large matmul",
@@ -128619,7 +128619,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 sample state가 섞이는 batch bug와 detach 누락 memory 증가를 함께 검출하세요.",
+          "두 sample의 state가 섞이는 batch bug와, detach를 빠뜨려 memory가 늘어나는 문제를 함께 어떻게 잡아낼까?",
         answerChecklist: [
           "sample identities",
           "separate h/c",
@@ -128636,7 +128636,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Split·fused LSTM의 forward·gradient parity를 같은 weight로 검증하세요.",
+          "같은 weight로 split LSTM과 fused LSTM의 forward·gradient parity를 어떻게 검증할까?",
         answerChecklist: [
           "same weights",
           "gate mapping",
@@ -128653,7 +128653,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Constant LayerNorm과 dropout checkpoint resume를 한 failure matrix로 설계하세요.",
+          "Constant LayerNorm과 dropout checkpoint resume를 failure matrix 하나로 어떻게 설계할까?",
         answerChecklist: [
           "constant input",
           "epsilon finite",
@@ -128674,7 +128674,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "State·mode·RNG·index 반례를 포함한 상태형 Layer release gate를 작성하세요.",
+          "State·mode·RNG·index 반례를 담은 상태형 Layer release gate는 어떻게 작성할까?",
         answerChecklist: [
           "reset/carry/detach",
           "split/fused parity",
@@ -128699,36 +128699,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Long Short-Term Memory",
         href: "https://doi.org/10.1162/neco.1997.9.8.1735",
-        problem: "긴 지연에서 recurrent error flow를 유지해야 합니다.",
-        contribution: "Memory cell과 multiplicative gate 구조를 제안합니다.",
-        assumptions: "원 논문의 cell·task·학습 조건입니다.",
-        evidenceScope: "LSTM의 memory·gate 아이디어에만 사용합니다.",
-        notClaim: "모든 긴 sequence 문제를 해결한다는 뜻은 아닙니다.",
+        problem: "긴 지연에서도 recurrent error flow가 유지되어야 한다.",
+        contribution: "Memory cell과 multiplicative gate 구조를 제안한다.",
+        assumptions: "원 논문의 cell·task·학습 조건이다.",
+        evidenceScope: "LSTM의 memory·gate 아이디어에만 쓴다.",
+        notClaim: "모든 긴 sequence 문제를 푼다는 뜻은 아니다.",
         sectionId: "paper-lstm",
       },
       {
         title: "Layer Normalization",
         href: "https://arxiv.org/abs/1607.06450",
         problem:
-          "Batch statistic 없이 hidden activation scale을 안정화해야 합니다.",
+          "Batch statistic 없이 hidden activation scale을 안정시켜야 한다.",
         contribution:
-          "Sample별 hidden-unit statistic과 gain·bias를 사용합니다.",
-        assumptions: "논문 axis·architecture·실험 조건입니다.",
-        evidenceScope: "LayerNorm 정의에만 사용합니다.",
-        notClaim: "모든 위치에서 성능 향상을 보장하지 않습니다.",
+          "Sample별 hidden-unit statistic에 gain·bias를 함께 쓴다.",
+        assumptions: "논문의 axis·architecture·실험 조건이다.",
+        evidenceScope: "Layer Normalization의 정의와 정규화 축을 설명하는 데에만 쓴다.",
+        notClaim: "모든 위치에서 성능이 좋아진다고 보장하지 않는다.",
         sectionId: "paper-layer-normalization",
       },
       {
         title:
           "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
         href: "https://jmlr.org/papers/v15/srivastava14a.html",
-        problem: "Unit co-adaptation과 overfitting을 줄여야 합니다.",
+        problem: "Unit co-adaptation과 overfitting을 줄여야 한다.",
         contribution:
-          "Training 중 stochastic unit removal과 test-time network 사용을 제안합니다.",
-        assumptions: "논문 architecture·probability·dataset 조건입니다.",
-        evidenceScope: "Dropout의 train/eval 경계에만 사용합니다.",
+          "Training 중에는 unit을 stochastic하게 빼고 test time에 network를 쓰는 방법을 제안한다.",
+        assumptions: "논문의 architecture·probability·dataset 조건이다.",
+        evidenceScope: "Dropout의 train/eval 경계에만 쓴다.",
         notClaim:
-          "모든 architecture에 필요하거나 다른 regularization을 대체한다는 뜻은 아닙니다.",
+          "모든 architecture에 필요하다거나 다른 regularization을 대신한다는 뜻은 아니다.",
         sectionId: "paper-dropout",
       },
     ],
@@ -129787,38 +129787,38 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/eda-workflow": {
     entryLevel: true,
     entryNote:
-      "통계 용어를 안다고 가정하지 않고 배송 1,000건에서 한 행·target 시점·slice 분모를 정하는 데서 시작합니다.",
+      "통계 용어를 안다고 가정하지 않고, 배송 1,000건에서 한 행·target 시점·slice 분모를 정하는 데서 시작한다.",
     coreIdea:
-      "EDA는 analysis unit과 reference population을 고정한 뒤 distribution·association·missingness를 slice와 생성 과정에 연결하고, fold-local transform과 effect·uncertainty·holdout을 가진 가설 ledger로 다음 실험을 만드는 절차입니다.",
+      "EDA는 analysis unit과 reference population을 고정한 뒤 distribution·association·missingness를 slice와 생성 과정에 잇고, fold-local transform과 effect·uncertainty·holdout을 갖춘 가설 ledger로 다음 실험을 만드는 절차다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "eda-analysis-unit-reference-boundary",
-        role: "Row·entity·time·target·split 분모를 고정합니다.",
+        role: "Row·entity·time·target·split 분모를 고정한다.",
       },
       {
         id: "eda-distribution-slice-diagnostic",
-        role: "전체와 slice의 분포·꼬리·절단을 비교합니다.",
+        role: "전체와 slice의 분포·꼬리·절단을 비교한다.",
       },
       {
         id: "eda-outlier-review-policy",
-        role: "IQR 후보를 source review와 처리 evidence로 연결합니다.",
+        role: "IQR 후보를 source review와 처리 evidence로 잇는다.",
       },
       {
         id: "eda-association-causation-boundary",
-        role: "상관·비선형·confounder·인과를 구분합니다.",
+        role: "상관·비선형·confounder·인과를 구분한다.",
       },
       {
         id: "eda-missingness-mechanism-audit",
-        role: "결측률·수집 과정과 MCAR·MAR·MNAR 가설을 분리합니다.",
+        role: "결측률·수집 과정과 MCAR·MAR·MNAR 가설을 분리한다.",
       },
       {
         id: "eda-fold-local-transform",
-        role: "Imputer·scaler·변환을 training fold 안에서만 fit합니다.",
+        role: "Imputer·scaler·변환은 training fold 안에서만 fit한다.",
       },
       {
         id: "eda-hypothesis-evidence-ledger",
-        role: "모든 탐색 가설과 effect·불확실성·holdout 결과를 보존합니다.",
+        role: "모든 탐색 가설과 effect·불확실성·holdout 결과를 보존한다.",
       },
     ],
     conceptExplanations: [
@@ -129826,81 +129826,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "eda-analysis-unit-reference-boundary",
         sectionId: "overview",
         intuition:
-          "평균을 내기 전에 한 줄이 사람인지 주문인지 하루인지와 답이 생기는 시점을 먼저 정합니다.",
+          "평균을 내기 전에 한 줄이 사람인지 주문인지 하루인지, 그리고 답이 언제 생기는지를 먼저 정한다.",
         workedExample:
-          "배송 1,000건에서 한 row는 주문 하나, target은 완료 뒤 지연 시간이고 고객·날짜를 보존해 split합니다.",
+          "배송 1,000건에서 한 row는 주문 하나, target은 완료 뒤의 지연 시간이며 고객·날짜를 보존해 split한다.",
         boundary:
-          "Random row split이 반복 고객·미래 정보를 자동으로 분리하지 않습니다.",
+          "Random row split은 반복 고객·미래 정보를 저절로 분리해 주지 않는다.",
       },
       {
         id: "eda-distribution-slice-diagnostic",
         sectionId: "distribution",
         intuition:
-          "전체 사진뿐 아니라 시간·장비·집단별 사진을 나란히 봐 섞여 사라진 구조를 찾습니다.",
+          "전체 사진만이 아니라 시간·장비·집단별 사진을 나란히 놓고, 섞여서 사라진 구조를 찾는다.",
         workedExample:
-          "전체 지연은 완만해도 야간·장비 A slice에서 긴 꼬리와 sensor upper limit 절단이 보일 수 있습니다.",
+          "전체 지연은 완만해 보여도 야간·장비 A slice에서는 긴 꼬리와 sensor upper limit 절단이 드러날 수 있다.",
         boundary:
-          "분포가 skewed라는 사실만으로 log transform이나 정규성 가정을 채택하지 않습니다.",
+          "분포가 skewed라는 사실만으로 log transform이나 정규성 가정을 채택하지 않는다.",
       },
       {
         id: "eda-outlier-review-policy",
         sectionId: "distribution",
         intuition:
-          "IQR fence는 삭제 도장보다 원자료를 먼저 확인할 review queue입니다.",
+          "IQR fence는 삭제 도장이 아니라 원자료를 먼저 확인할 review queue다.",
         workedExample:
-          "Q1=10,Q3=30이면 IQR=20, review range는 [-20,60]이지만 80분 배송을 실제 사건인지 조사합니다.",
+          "Q1=10,Q3=30이면 IQR=20이고 review range는 [-20,60]이지만, 80분 배송은 실제 사건인지 조사한다.",
         boundary:
-          "1.5×IQR은 오류 확률·도메인 상한이나 모든 slice의 공통 threshold가 아닙니다.",
+          "1.5×IQR은 오류 확률·도메인 상한이 아니며 모든 slice에 공통인 threshold도 아니다.",
       },
       {
         id: "eda-association-causation-boundary",
         sectionId: "correlation",
         intuition:
-          "두 값이 함께 움직인 사실과 한 값이 다른 값을 움직인 이유를 구분합니다.",
+          "두 값이 함께 움직였다는 사실과 한 값이 다른 값을 움직인 이유는 구분한다.",
         workedExample:
-          "x=[1,2,3],y=[2,4,6]은 Pearson r=1이지만 공통 group이나 시간 trend가 둘을 함께 바꿀 수 있습니다.",
+          "x=[1,2,3],y=[2,4,6]은 Pearson r=1이지만 공통 group이나 시간 trend가 둘을 함께 바꿀 수 있다.",
         boundary:
-          "낮은 r도 U자형 signal을 놓칠 수 있고 높은 r도 leakage·confounder를 배제하지 않습니다.",
+          "낮은 r은 U자형 signal을 놓칠 수 있고, 높은 r도 leakage·confounder를 배제하지 않는다.",
       },
       {
         id: "eda-missingness-mechanism-audit",
         sectionId: "missing",
         intuition:
-          "빈칸 수보다 어느 장비·시점·상태에서 왜 기록되지 않았는지 조사합니다.",
+          "빈칸 수보다 어느 장비·시점·상태에서 왜 기록되지 않았는지를 조사한다.",
         workedExample:
-          "전체는 100/1000=10%지만 장비 A는 80/200=40%라 수집 경로와 label 전후 시점을 다시 봅니다.",
-        boundary: "비율·heatmap만으로 MCAR·MAR·MNAR을 확정하지 않습니다.",
+          "전체는 100/1000=10%지만 장비 A는 80/200=40%이므로 수집 경로와 label 전후 시점을 다시 본다.",
+        boundary: "비율·heatmap만으로 MCAR·MAR·MNAR을 확정하지 않는다.",
       },
       {
         id: "eda-fold-local-transform",
         sectionId: "missing",
         intuition:
-          "모의고사 답을 보지 않고 문제집에서만 대체값과 scale을 정한 뒤 같은 규칙으로 시험지를 처리합니다.",
+          "모의고사 답은 보지 않고 문제집에서만 대체값과 scale을 정한 다음, 같은 규칙으로 시험지를 처리한다.",
         workedExample:
-          "Median imputer는 각 training fold에서 fit하고 validation·test에는 transform만 적용합니다.",
+          "Median imputer는 training fold마다 fit하고 validation·test에는 transform만 적용한다.",
         boundary:
-          "Pipeline이 entity·time cutoff와 target availability까지 자동 보장하지 않습니다.",
+          "Pipeline이 entity·time cutoff와 target availability까지 저절로 보장하지는 않는다.",
       },
       {
         id: "eda-hypothesis-evidence-ledger",
         sectionId: "hypothesis",
         intuition:
-          "마음에 든 결과만 남기지 않고 시도한 모든 질문과 data·effect·반례를 실험 장부에 적습니다.",
+          "마음에 든 결과만 남기지 않고, 시도한 모든 질문과 data·effect·반례를 실험 장부에 적는다.",
         workedExample:
-          "A-B 평균 지연 차이 1.5분, interval, practical threshold와 holdout 결과를 data version·slice·code에 연결합니다.",
+          "A-B 평균 지연 차이 1.5분, interval, practical threshold, holdout 결과를 data version·slice·code에 잇는다.",
         boundary:
-          "EDA에서 고른 가장 큰 차이를 같은 data의 p-value로 바로 확정하면 selection bias가 생깁니다.",
+          "EDA에서 고른 가장 큰 차이를 같은 data의 p-value로 바로 확정하면 selection bias가 생긴다.",
       },
     ],
     conceptStages: [
       {
         label: "01 define",
-        relation: "Analysis unit·target·reference population을 고정합니다.",
+        relation: "Analysis unit·target·reference population을 고정한다.",
         concepts: ["eda-analysis-unit-reference-boundary"],
       },
       {
         label: "02 inspect",
-        relation: "분포·꼬리·outlier를 전체와 slice에서 봅니다.",
+        relation: "분포·꼬리·outlier는 전체와 slice에서 본다.",
         concepts: [
           "eda-distribution-slice-diagnostic",
           "eda-outlier-review-policy",
@@ -129909,12 +129909,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 relate",
         relation:
-          "Association을 nonlinear·confounder·causal claim과 구분합니다.",
+          "Association은 nonlinear·confounder·causal claim과 구분한다.",
         concepts: ["eda-association-causation-boundary"],
       },
       {
         label: "04 audit missingness",
-        relation: "빈칸의 분포와 수집 과정을 조사합니다.",
+        relation: "빈칸의 분포와 수집 과정을 조사한다.",
         concepts: [
           "eda-missingness-mechanism-audit",
           "eda-fold-local-transform",
@@ -129923,7 +129923,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "05 test",
         relation:
-          "가설·effect·uncertainty·holdout을 evidence ledger로 남깁니다.",
+          "가설·effect·uncertainty·holdout을 evidence ledger로 남긴다.",
         concepts: ["eda-hypothesis-evidence-ledger"],
       },
     ],
@@ -129931,7 +129931,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "배송 data에서 한 행·entity·target 시점·group/time split을 정의하세요.",
+          "배송 data에서 한 행·entity·target 시점·group/time split은 각각 무엇인가?",
         answerChecklist: [
           "one order row",
           "customer entity",
@@ -129947,7 +129947,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Q1=10,Q3=30의 IQR과 1.5×IQR review range를 계산하고 삭제 규칙이 아님을 설명하세요.",
+          "Q1=10,Q3=30의 IQR과 1.5×IQR review range를 계산하고, 이것이 삭제 규칙이 아닌 이유는 무엇인지 설명해 보자.",
         answerChecklist: [
           "IQR 20",
           "lower -20",
@@ -129962,7 +129962,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "x=[1,2,3], y=[2,4,6]의 Pearson r과 해석 한계를 설명하세요.",
+        question: "x=[1,2,3], y=[2,4,6]의 Pearson r은 얼마이며 해석의 한계는 무엇인가?",
         answerChecklist: [
           "means",
           "centered products",
@@ -129978,7 +129978,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전체 100/1000과 장비 A 80/200의 결측률을 계산하고 어떤 조사를 시작할지 쓰세요.",
+          "전체 100/1000과 장비 A 80/200의 결측률을 계산해 보자. 어떤 조사부터 시작할까?",
         answerChecklist: [
           "overall 10 percent",
           "device A 40 percent",
@@ -129993,7 +129993,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "MCAR·MAR·MNAR을 관측 변수·미관측 값과의 관계로 구분하세요.",
+        question: "MCAR·MAR·MNAR은 관측 변수·미관측 값과의 관계로 어떻게 갈릴까?",
         answerChecklist: [
           "MCAR unrelated",
           "MAR observed variables",
@@ -130008,7 +130008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A 평균 12.0분, B 평균 10.5분의 effect를 계산하고 함께 보고할 근거를 쓰세요.",
+          "A 평균 12.0분, B 평균 10.5분의 effect를 계산해 보자. 함께 보고할 근거는 무엇일까?",
         answerChecklist: [
           "difference 1.5 minutes",
           "same units",
@@ -130024,7 +130024,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Skewed target에 log1p를 적용할 paired experiment를 원래 단위 metric까지 설계하세요.",
+          "Skewed target에 log1p를 적용하는 paired experiment를 원래 단위 metric까지 설계해 보자.",
         answerChecklist: [
           "same split",
           "train-fold fit",
@@ -130044,7 +130044,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전체 Pearson이 낮은 U자형 관계와 높은 confounded 관계를 slice·plot·ablation으로 구분하세요.",
+          "전체 Pearson이 낮은 U자형 관계와 높은 confounded 관계를 slice·plot·ablation으로 어떻게 가를까?",
         answerChecklist: [
           "scatter shape",
           "nonlinear candidate",
@@ -130061,7 +130061,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전체 data median으로 impute한 leakage를 fold-local pipeline으로 교정하세요.",
+          "전체 data의 median으로 impute해 생긴 leakage를 fold-local pipeline으로 어떻게 고칠까?",
         answerChecklist: [
           "split first",
           "fit median on train fold",
@@ -130081,7 +130081,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "차트 50개에서 고른 가설의 selection bias를 줄이는 evidence ledger와 confirmatory test를 설계하세요.",
+          "차트 50개에서 고른 가설의 selection bias를 줄이려면 evidence ledger와 confirmatory test를 어떻게 설계할까?",
         answerChecklist: [
           "record all hypotheses",
           "data version",
@@ -130103,26 +130103,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NIST/SEMATECH — Exploratory Data Analysis",
         href: "https://www.itl.nist.gov/div898/handbook/eda/eda.htm",
         problem:
-          "Model 선택 전에 structure·outlier·가정을 체계적으로 조사해야 합니다.",
+          "Model을 고르기 전에 structure·outlier·가정을 체계적으로 조사해야 한다.",
         contribution:
-          "Graphical·quantitative EDA technique와 model checking 흐름을 제공합니다.",
+          "Graphical·quantitative EDA technique와 model checking 흐름을 알려 주는 자료다.",
         assumptions:
-          "Handbook의 통계 model과 각 technique의 sample 가정을 확인합니다.",
-        evidenceScope: "EDA를 가정 조사로 보는 근거에만 사용합니다.",
+          "Handbook의 통계 model과 technique마다의 sample 가정을 확인한다.",
+        evidenceScope: "EDA를 가정 조사로 보는 근거로만 쓴다.",
         notClaim:
-          "Plot 하나가 causal conclusion이나 preprocessing 우위를 보장하지 않습니다.",
+          "Plot 하나가 causal conclusion이나 preprocessing 우위를 보장하지는 않는다.",
         sectionId: "paper-nist-eda",
       },
       {
         title: "scikit-learn — Common pitfalls and recommended practices",
         href: "https://scikit-learn.org/stable/common_pitfalls.html",
         problem:
-          "Preprocessing 누출과 train/test transform 불일치를 막아야 합니다.",
-        contribution: "Pipeline과 train-only fitting의 공식 예제를 제공합니다.",
-        assumptions: "확인한 scikit-learn release와 estimator API입니다.",
-        evidenceScope: "Fold-local preprocessing 경계에만 사용합니다.",
+          "Preprocessing 누출과 train/test transform 불일치를 막아야 한다.",
+        contribution: "Pipeline과 train-only fitting을 보여 주는 공식 예제다.",
+        assumptions: "확인한 scikit-learn release와 estimator API가 전제다.",
+        evidenceScope: "Fold-local preprocessing 경계에만 쓴다.",
         notClaim:
-          "Pipeline만으로 group·time·target leakage를 모두 해결한다는 뜻은 아닙니다.",
+          "Pipeline만으로 group·time·target leakage가 모두 풀린다는 뜻은 아니다.",
         sectionId: "paper-sklearn-pitfalls",
       },
     ],
@@ -186928,55 +186928,55 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/rag-ingestion-and-chunking": {
     entryNote:
-      "RAG 전체 지도에서 원문 갱신 경로와 사용자 질문 경로를 먼저 본 상태에서, 이 글은 원문 한 revision이 추적 가능한 검색 단위가 되는 과정만 엽니다.",
+      "RAG 전체 지도에서 원문 갱신 경로와 사용자 질문 경로를 먼저 본 다음, 원문 revision 하나가 추적할 수 있는 검색 단위가 되는 과정만 연다.",
     coreIdea:
-      "문서 수집은 원문 revision·권한을 고정하고 구조와 위치를 보존해 파싱한 뒤, 고정 길이 또는 의미 경계로 chunk를 만들고, 선택적 검색 문맥을 붙여 재현 가능한 색인 payload와 manifest를 만드는 과정입니다. 새 revision은 staging 검증 뒤 공개하고 이전 파생물은 검색에서 제외합니다.",
+      "문서 수집은 원문 revision과 권한을 고정하고 구조와 위치를 보존해 파싱한 뒤, 고정 길이나 의미 경계로 chunk를 만들고 필요하면 검색 문맥을 붙여 재현할 수 있는 색인 payload와 manifest를 만드는 과정이다. 새 revision은 staging에서 검증한 뒤 공개하고 이전 파생물은 검색에서 뺀다.",
     assumedKnowledge: [
       {
         id: "retrieval-augmented-generation",
-        role: "외부 원문을 찾아 답변 문맥에 넣는 RAG의 전체 목적은 부모 지도에서 가져옵니다.",
+        role: "외부 원문을 찾아 답의 문맥에 넣는다는 RAG 전체의 목적은 부모 지도에서 가져온다.",
       },
       {
         id: "rag-knowledge-base",
-        role: "질문이 원본 파일이 아니라 미리 준비한 검색 저장소를 조회한다는 경계를 가져옵니다.",
+        role: "질문은 원본 파일이 아니라 미리 준비한 검색 저장소를 조회한다는 경계를 가져온다.",
       },
       {
         id: "rag-stage-success-trace",
-        role: "RAG가 여러 stage로 나뉘어 첫 실패 지점을 진단한다는 전제이며, 이 글은 그중 가장 앞 ingestion stage만 다룹니다.",
+        role: "RAG를 여러 stage로 나눠 처음 실패한 지점을 진단한다는 전제를 두고, 그중 맨 앞의 ingestion stage만 다룬다.",
       },
       {
         id: "rag-index-version-contract",
-        role: "Chunking 뒤에 오는 embedding·index 버전 계약은 RAG 파이프라인 글의 범위이며, 이 글은 그 계약이 받을 입력(chunk)을 만드는 과정만 다룹니다.",
+        role: "chunking 뒤에 오는 embedding·index 버전 계약은 RAG pipeline 글의 몫이고, 여기서는 그 계약이 받을 입력(chunk)을 만드는 과정만 다룬다.",
       },
     ],
     introducedHere: [
       {
         id: "document-ingestion-pipeline",
-        role: "원문 수신부터 파싱·분할·문맥 보충·색인 인계까지의 순서를 정의합니다.",
+        role: "원문 수신에서 파싱·분할·문맥 보충·색인 인계까지의 순서를 정의한다.",
       },
       {
         id: "rag-chunk-provenance-manifest",
-        role: "Source revision·element·offset·분할 설정을 chunk와 연결해 원문으로 되돌아가는 기록을 정의합니다.",
+        role: "source revision·element·offset·분할 설정을 chunk에 연결해 원문으로 되돌아가는 기록을 정의한다.",
       },
       {
         id: "document-parsing-for-ingestion",
-        role: "원본 포맷에서 구조와 offset을 보존해 chunking의 입력을 만드는 단계를 ingestion 관점에서 좁게 정의합니다.",
+        role: "원본 포맷에서 구조와 offset을 보존해 chunking의 입력을 만드는 단계를 ingestion의 관점에서 좁게 정의한다.",
       },
       {
         id: "fixed-size-chunking-and-overlap",
-        role: "Chunk size·overlap·boundary를 하나의 mechanism으로 묶고 수치 예로 chunk 개수와 경계 손실을 계산합니다.",
+        role: "chunk size·overlap·boundary를 mechanism 하나로 묶고, 수치 예로 chunk 개수와 경계 손실을 계산한다.",
       },
       {
         id: "semantic-chunking",
-        role: "고정 길이 대신 문장 embedding 유사도로 경계를 정하는 대안 방법을 fixed-size와 대비해 설명합니다.",
+        role: "고정 길이 대신 문장 embedding 유사도로 경계를 정하는 대안을 fixed-size와 견줘 설명한다.",
       },
       {
         id: "contextual-retrieval-chunk-prefix",
-        role: "Chunk 앞에 문맥을 붙여 검색 실패율을 낮추는 Anthropic의 방법과 실측 수치를 정의합니다.",
+        role: "chunk 앞에 문맥을 붙여 검색 실패율을 낮추는 Anthropic의 방법과 실측 수치를 정의한다.",
       },
       {
         id: "rag-incremental-reindex",
-        role: "새 revision을 staging에서 검증한 뒤 공개하고 이전 파생물을 검색에서 제외하는 상태 전이를 정의합니다.",
+        role: "새 revision을 staging에서 검증한 뒤 공개하고 이전 파생물을 검색에서 빼는 상태 전이를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -186984,78 +186984,78 @@ export const ARTICLE_LEARNING: Readonly<
         id: "document-ingestion-pipeline",
         sectionId: "problem",
         intuition:
-          "원문 한 revision이 단계마다 다른 artifact로 바뀌는 조립 경로입니다.",
+          "원문 revision 하나가 단계마다 다른 artifact로 바뀌는 조립 경로다.",
         workedExample:
-          "policy-v17이 element e-037과 chunk c-8f31을 거쳐 index-v42의 입력이 됩니다.",
+          "policy-v17은 element e-037과 chunk c-8f31을 거쳐 index-v42의 입력이 된다.",
         boundary:
-          "Embedding 모델 선택과 요청 시점의 후보 검색은 다음 글의 책임입니다.",
+          "embedding 모델 선택과 요청 시점의 후보 검색은 다음 글이 맡는다.",
       },
       {
         id: "rag-chunk-provenance-manifest",
         sectionId: "problem",
         intuition:
-          "잘린 문장 조각마다 원본 책의 판본과 페이지를 적어 둔 표식입니다.",
+          "잘린 문장 조각마다 원본 책의 판본과 페이지를 적어 둔 표식이다.",
         workedExample:
-          "c-8f31은 policy-v17, §4.2, offset 1180:1540, ACL employee를 함께 가리킵니다.",
+          "c-8f31은 policy-v17, §4.2, offset 1180:1540, ACL employee를 함께 가리킨다.",
         boundary:
-          "파일 이름이나 chunk 문자열만으로는 같은 이름의 재업로드와 원문 위치를 안정적으로 구분하지 못합니다.",
+          "파일 이름이나 chunk 문자열만으로는 같은 이름의 재업로드와 원문 위치를 안정적으로 가려내지 못한다.",
       },
       {
         id: "document-parsing-for-ingestion",
         sectionId: "parsing",
         intuition:
-          "번역 전에 원문의 단락·표 구조부터 표시해 두지 않으면 번역문도 그 구조를 잃는 것과 같습니다.",
+          "번역하기 전에 원문의 단락·표 구조부터 표시해 두지 않으면 번역문도 그 구조를 잃는 것과 같다.",
         workedExample:
-          "3행 4열 표에서 header 행과의 관계를 남기지 않으면, chunking 뒤 그 표에서 나온 chunk는 항목 이름 없이 숫자만 남습니다.",
+          "3행 4열 표에서 header 행과의 관계를 남기지 않으면, chunking 뒤 그 표에서 나온 chunk에는 항목 이름 없이 숫자만 남는다.",
         boundary:
-          "표 셀 단위 복원이나 스캔 문서 layout 분석 같은 parsing 자체의 세부는 이 글이 소유하지 않습니다.",
+          "표 셀 단위의 복원이나 스캔 문서의 layout 분석 같은 parsing 자체의 세부는 여기서 맡지 않는다.",
       },
       {
         id: "fixed-size-chunking-and-overlap",
         sectionId: "chunking",
         intuition:
-          "필름을 일정 길이로 자르되 옆 조각과 살짝 겹치게 잘라, 이어붙일 때 이음매에서 장면이 통째로 사라지지 않게 하는 것과 같습니다.",
+          "필름을 일정 길이로 자르되 옆 조각과 살짝 겹치게 잘라, 이어 붙일 때 이음매에서 장면이 통째로 사라지지 않게 하는 것과 같다.",
         workedExample:
-          "1,000-token 문서를 chunk size 500·overlap 50으로 자르면 [0,500), [450,950), [900,1,000) 세 chunk가 나오고, 480~530 토큰에 걸친 문장은 두 번째 chunk에 통째로 남습니다.",
+          "1,000-token 문서를 chunk size 500, overlap 50으로 자르면 [0,500), [450,950), [900,1,000) 세 chunk가 나오고, 480~530 token에 걸친 문장은 두 번째 chunk에 통째로 남는다.",
         boundary:
-          "Overlap이 문장 길이보다 짧으면(예: 160-token 문장에 overlap 50) 그 문장은 어느 chunk에도 완전히 담기지 않습니다.",
+          "overlap이 문장 길이보다 짧으면(예: 160-token 문장에 overlap 50) 그 문장은 어느 chunk에도 온전히 담기지 않는다.",
       },
       {
         id: "semantic-chunking",
         sectionId: "semantic-chunking",
         intuition:
-          "문단을 몇 글자마다 자르는 대신, 이야기의 화제가 바뀌는 자리에서 문단을 나누는 것과 같습니다.",
+          "문단을 몇 글자마다 자르는 대신 이야기의 화제가 바뀌는 자리에서 나누는 것과 같다.",
         workedExample:
-          "LlamaIndex의 SemanticSplitterNodeParser는 이웃 문장 유사도 하락이 상위 5 %(breakpoint_percentile_threshold=95)에 들 때만 경계로 확정합니다.",
+          "LlamaIndex의 SemanticSplitterNodeParser는 이웃 문장의 유사도 하락이 상위 5 %(breakpoint_percentile_threshold=95)에 들 때만 경계로 확정한다.",
         boundary:
-          "문장마다 embedding을 추가로 계산해야 해서 ingestion 시점의 연산 비용이 fixed-size보다 큽니다.",
+          "문장마다 embedding을 더 계산해야 해서 ingestion 시점의 연산 비용이 fixed-size보다 크다.",
       },
       {
         id: "contextual-retrieval-chunk-prefix",
         sectionId: "contextual-retrieval",
         intuition:
-          "사진 한 장만 보여주는 대신 캡션을 붙여 언제 어디서 찍었는지 알려주는 것과 같습니다.",
+          "사진 한 장만 보여 주는 대신 언제 어디서 찍었는지 적은 caption을 붙이는 것과 같다.",
         workedExample:
-          "Anthropic은 top-20 chunk 검색 실패율이 기존 5.7 %에서 contextual embedding만으로 3.7 %, +BM25로 2.9 %, +rerank로 1.9 %까지 낮아졌다고 보고합니다.",
+          "Anthropic은 top-20 chunk 검색 실패율이 기존 5.7 %에서 contextual embedding만으로 3.7 %, +BM25로 2.9 %, +rerank로 1.9 %까지 낮아졌다고 보고한다.",
         boundary:
-          "Prompt caching 없이 매 문서마다 설명을 새로 생성하면 비용이 커지며, Anthropic의 1.02달러/100만 token 수치는 caching을 전제로 한 값입니다.",
+          "prompt caching 없이 문서마다 설명을 새로 만들면 비용이 커진다. Anthropic의 100만 token당 1.02달러라는 수치는 caching을 전제한 값이다.",
       },
       {
         id: "rag-incremental-reindex",
         sectionId: "pipeline",
         intuition:
-          "새 판을 완성해 선반에 올린 뒤 옛 판을 내리는 교체 절차와 같습니다.",
+          "새 판을 완성해 선반에 올린 뒤에 옛 판을 내리는 교체 절차와 같다.",
         workedExample:
-          "index-v42 staging의 212개 chunk를 검증한 뒤 alias를 바꾸고 v16 파생물을 tombstone 처리합니다.",
+          "index-v42 staging의 212개 chunk를 검증한 뒤 alias를 바꾸고 v16 파생물을 tombstone 처리한다.",
         boundary:
-          "새 파생물이 완성되기 전에 옛것을 지우면 검색 공백이 생기고, 옛것을 남기면 오래된 규정이 함께 검색될 수 있습니다.",
+          "새 파생물이 완성되기 전에 옛것을 지우면 검색 공백이 생기고, 옛것을 남겨 두면 낡은 규정이 함께 검색될 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 원문과 계보",
         relation:
-          "원문 revision이 파생 chunk와 색인 입력으로 이어지는 전체 경로와 provenance를 고정합니다.",
+          "원문 revision이 파생 chunk와 색인 입력으로 이어지는 전체 경로와 provenance를 고정한다.",
         concepts: [
           "document-ingestion-pipeline",
           "rag-chunk-provenance-manifest",
@@ -187064,29 +187064,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "01 parsing",
         relation:
-          "원본 포맷에서 구조와 offset을 보존해 chunking의 입력을 만듭니다.",
+          "원본 포맷에서 구조와 offset을 보존해 chunking의 입력을 만든다.",
         concepts: ["document-parsing-for-ingestion"],
       },
       {
         label: "02 fixed-size chunking",
         relation:
-          "Chunk size·overlap·boundary로 검색 단위와 경계 손실의 trade-off를 정합니다.",
+          "chunk size·overlap·boundary로 검색 단위와 경계 손실의 trade-off를 정한다.",
         concepts: ["fixed-size-chunking-and-overlap"],
       },
       {
         label: "03 semantic chunking",
-        relation: "고정 길이 대신 문장 유사도로 주제 경계를 찾는 대안입니다.",
+        relation: "고정 길이 대신 문장 유사도로 주제 경계를 찾는 대안이다.",
         concepts: ["semantic-chunking"],
       },
       {
         label: "04 contextual retrieval",
-        relation: "잘린 chunk 앞에 문맥을 붙여 검색 실패율을 낮춥니다.",
+        relation: "잘린 chunk 앞에 문맥을 붙여 검색 실패율을 낮춘다.",
         concepts: ["contextual-retrieval-chunk-prefix"],
       },
       {
         label: "05 증분 반영",
         relation:
-          "새 revision을 완성한 뒤 공개하고 이전 파생물을 검색에서 제외합니다.",
+          "새 revision을 완성한 뒤 공개하고 이전 파생물은 검색에서 뺀다.",
         concepts: ["rag-incremental-reindex"],
       },
     ],
@@ -187094,7 +187094,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Document ingestion pipeline이 parsing → chunking → embedding 순서를 지켜야 하는 이유를 표 데이터를 예로 설명하세요.",
+          "document ingestion pipeline이 parsing, chunking, embedding 순서를 지켜야 하는 까닭은 무엇일까? 표 데이터를 예로 설명해 보자.",
         answerChecklist: [
           "parsing이 구조 보존",
           "chunking이 그 구조를 입력받음",
@@ -187110,7 +187110,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chunk c-8f31을 원문 policy-v17의 §4.2로 되돌리려면 manifest에 어떤 좌표가 필요한지 설명하세요.",
+          "chunk c-8f31을 원문 policy-v17의 §4.2로 되돌리려면 manifest에 어떤 좌표가 있어야 할까?",
         answerChecklist: [
           "source ID",
           "revision",
@@ -187124,7 +187124,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글이 다루는 document parsing의 범위와 다루지 않는 범위를 나누어 쓰세요.",
+          "여기서 다루는 document parsing의 범위와 다루지 않는 범위는 어디서 갈릴까?",
         answerChecklist: [
           "구조·offset 보존은 다룸",
           "표 셀 단위 복원은 별도 글",
@@ -187136,7 +187136,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chunk size 500, overlap 50인 1,000-token 문서에서 chunk 개수와 마지막 chunk 길이를 계산하세요.",
+          "chunk size 500, overlap 50으로 1,000-token 문서를 자르면 chunk는 몇 개이고 마지막 chunk의 길이는 얼마일까?",
         answerChecklist: [
           "stride=450",
           "시작 위치 0,450,900",
@@ -187149,7 +187149,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Overlap이 없을 때와 50일 때 480~530 토큰에 걸친 문장이 각각 어떻게 보존되는지 설명하세요.",
+          "overlap이 없을 때와 50일 때, 480~530 token에 걸친 문장은 각각 어떻게 보존될까?",
         answerChecklist: [
           "overlap 없으면 두 chunk 모두 절반만",
           "overlap 50이면 chunk 2에 통째로 남음",
@@ -187161,7 +187161,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Semantic chunking이 fixed-size chunking과 다른 기준으로 경계를 정하는 방식을 설명하세요.",
+          "semantic chunking은 fixed-size chunking과 어떤 다른 기준으로 경계를 정할까?",
         answerChecklist: [
           "문장 embedding 유사도",
           "percentile threshold",
@@ -187173,7 +187173,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Chunk size를 500에서 250으로 줄이고 overlap은 50으로 유지할 때 chunk 개수와 span coverage에 미칠 수 있는 영향을 함께 설명하세요.",
+          "overlap은 50으로 두고 chunk size를 500에서 250으로 줄이면 chunk 개수와 span coverage는 어떤 영향을 받을 수 있을까?",
         answerChecklist: [
           "chunk 개수 증가(stride=200)",
           "경계 손실은 늘 수 있음",
@@ -187186,7 +187186,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "표가 많은 재무 문서와 서술형 논문 각각에 fixed-size와 semantic chunking 중 무엇이 더 나을지 근거를 들어 설계하세요.",
+          "표가 많은 재무 문서와 서술형 논문에는 fixed-size와 semantic chunking 중 무엇이 각각 나을까? 근거를 들어 설계해 보자.",
         answerChecklist: [
           "표는 구조 기반이 유리할 수 있음",
           "서술형은 주제 전환 경계가 유의미",
@@ -187202,7 +187202,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Contextual retrieval의 실패율이 5.7 %에서 3.7 %(contextual embedding), 2.9 %(+BM25), 1.9 %(+rerank)로 단계별로 낮아지는 이유를 각 단계가 추가하는 신호로 설명하세요.",
+          "contextual retrieval의 실패율이 5.7 %에서 3.7 %(contextual embedding), 2.9 %(+BM25), 1.9 %(+rerank)로 단계마다 낮아지는 까닭을, 단계가 더하는 신호로 설명해 보자.",
         answerChecklist: [
           "contextual embedding이 문맥 보강",
           "BM25가 lexical 신호 추가",
@@ -187215,7 +187215,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "policy-v17을 knowledge base에 반영하는 ingestion pipeline과 실패 대응을 설계하세요. 새 chunk가 절반만 준비된 시점에 v16을 먼저 지울 때의 문제도 포함하세요.",
+          "policy-v17을 knowledge base에 반영하는 ingestion pipeline과 실패 대응은 어떻게 설계할까? 새 chunk가 절반만 준비된 때 v16을 먼저 지우면 생기는 문제도 넣어 보자.",
         answerChecklist: [
           "parsing·chunking·contextualization 실패 경계",
           "staging에서 새 revision 완성",
@@ -187238,13 +187238,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Chunk 하나만 embedding하면 문서 전체 맥락(회사명·시점 등)을 잃어 검색이 실패하는 문제",
         contribution:
-          "LLM이 문서 전체를 보고 만든 짧은 설명을 각 chunk 앞에 붙여 embedding·BM25 색인에 넣는 contextual retrieval을 제시하고, top-20 chunk 검색 실패율을 5.7 %에서 1.9 %까지 단계적으로 낮췄음을 보고합니다.",
+          "LLM이 문서 전체를 보고 만든 짧은 설명을 chunk마다 앞에 붙여 embedding·BM25 색인에 넣는 contextual retrieval을 제시하고, top-20 chunk 검색 실패율을 5.7 %에서 1.9 %까지 단계적으로 낮췄다고 보고한다.",
         assumptions:
-          "Prompt caching으로 문서 본문 재처리 비용을 낮출 수 있다는 전제이며 실험은 특정 데이터셋 혼합에 한정됩니다.",
+          "prompt caching으로 문서 본문을 다시 처리하는 비용을 낮출 수 있다는 전제가 있고, 실험은 특정 데이터셋 혼합에 한정된다.",
         evidenceScope:
-          "Anthropic 자기보고 실험이며 2024년 발표, 2026-08 시점 재확인 기준입니다.",
+          "Anthropic의 자기보고 실험이며 2024년 발표, 2026-08 시점에 다시 확인한 것을 기준으로 한다.",
         notClaim:
-          "이 실패율 감소폭이 모든 도메인·chunking 방식에 동일하게 재현된다는 뜻은 아닙니다.",
+          "이 실패율 감소 폭이 모든 도메인과 chunking 방식에서 똑같이 재현된다는 뜻은 아니다.",
         sectionId: "paper-anthropic",
       },
       {
@@ -187253,13 +187253,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "긴 문서를 검색·generation에 쓸 수 있는 단위로 일관되게 나누는 문제",
         contribution:
-          "Chunk size·chunk overlap을 받는 fixed-size 분할과, 문단→줄바꿈→공백→문자 순서로 구분자를 시도하는 RecursiveCharacterTextSplitter, Markdown·HTML 전용 구조 기반 splitter를 정의합니다.",
+          "chunk size와 chunk overlap을 받는 fixed-size 분할, 문단→줄바꿈→공백→문자 순서로 구분자를 시도하는 RecursiveCharacterTextSplitter, Markdown·HTML 전용의 구조 기반 splitter를 정의한다.",
         assumptions:
-          "Length function과 separator, tokenizer에 따라 size 단위가 달라진다는 전제입니다.",
+          "length function, separator, tokenizer에 따라 size의 단위가 달라진다는 전제가 있다.",
         evidenceScope:
-          "공식 Python API reference v1.1.2의 parameter 계약입니다.",
+          "공식 Python API reference v1.1.2의 parameter 계약이다.",
         notClaim:
-          "특정 chunk size·overlap 값이 모든 도메인에 최적이라고 규정하지 않습니다.",
+          "특정 chunk size·overlap 값이 모든 도메인에 최적이라고 규정하지 않는다.",
         sectionId: "paper-langchain",
       },
       {
@@ -187268,80 +187268,80 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "문장 경계를 지키는 fixed-size 분할과, 내용 기반으로 경계를 정하는 분할을 함께 제공하는 문제",
         contribution:
-          "SentenceSplitter의 chunk_size·chunk_overlap 동작과, SemanticSplitterNodeParser가 이웃 문장 embedding 유사도의 breakpoint_percentile_threshold·buffer_size로 경계를 정하는 방식을 정의합니다.",
+          "SentenceSplitter의 chunk_size·chunk_overlap 동작과, SemanticSplitterNodeParser가 이웃 문장 embedding 유사도의 breakpoint_percentile_threshold·buffer_size로 경계를 정하는 방식을 정의한다.",
         assumptions:
-          "문장 분리와 embedding이 해당 문서 언어에서 의미 있는 거리를 만든다는 전제입니다.",
+          "문장 분리와 embedding이 그 문서 언어에서 뜻 있는 거리를 만든다는 전제다.",
         evidenceScope:
-          "공식 stable API reference에 공개된 field와 기본값 범위입니다.",
+          "공식 stable API reference에 공개된 field와 기본값의 범위다.",
         notClaim:
-          "breakpoint_percentile_threshold 기본 예시 값(95)이 모든 문서에 최적이라는 뜻은 아닙니다.",
+          "breakpoint_percentile_threshold의 기본 예시 값(95)이 모든 문서에 최적이라는 뜻은 아니다.",
         sectionId: "paper-llamaindex",
       },
     ],
   },
   "ai/vector-search-and-ann-indexes": {
     entryNote:
-      "문장 하나를 고정 길이 벡터로 만드는 과정을 이해한 뒤, 문서 벡터 100만 개 가운데 검색어와 가까운 문서를 어떻게 찾는지로 들어갑니다.",
+      "문장 하나를 고정 길이 벡터로 만드는 과정을 이해한 다음, 문서 벡터 100만 개 가운데 검색어와 가까운 문서를 어떻게 찾는지로 들어간다.",
     coreIdea:
-      "q-17을 100만 개 문서와 전부 비교하는 정확 검색에서 출발합니다. IVF는 가까운 구역만 열어 비교 대상을 줄이고, PQ는 768차원 벡터를 짧은 중심 번호 묶음으로 바꿉니다. 비교와 저장은 줄지만 진짜 정답을 후보 밖으로 밀거나 후보 순서를 뒤집을 수 있으므로, 계산량과 재현율을 함께 봐야 합니다.",
+      "q-17을 100만 개 문서와 모두 비교하는 정확 검색에서 출발한다. IVF는 가까운 구역만 열어 비교 대상을 줄이고, PQ는 768차원 벡터를 짧은 중심 번호 묶음으로 바꾼다. 비교와 저장은 줄지만 진짜 정답이 후보 밖으로 밀리거나 후보 순서가 뒤집힐 수 있으므로, 계산량과 재현율을 함께 봐야 한다.",
     assumedKnowledge: [
       {
         id: "sentence-embedding-artifact",
-        role: "문장 하나를 고정 길이 벡터로 만드는 절차를 이미 안다고 보고, 그 벡터 여러 개를 모은 공간으로 논의를 확장합니다.",
+        role: "문장 하나를 고정 길이 벡터로 만드는 절차는 이미 안다고 보고, 그 벡터 여럿을 모은 공간으로 이야기를 넓힌다.",
       },
       {
         id: "cosine-similarity",
-        role: "두 벡터의 방향 일치를 재는 정의를 그대로 가져와 정규화 절의 동치 논증에 씁니다.",
+        role: "두 벡터의 방향이 맞는 정도를 재는 정의를 그대로 가져와 정규화 절의 동치 논증에 쓴다.",
       },
       {
         id: "dot-product",
-        role: "두 벡터의 성분별 곱의 합이라는 정의를 정규화 절과 PQ 의 근사 거리 계산에 재사용합니다.",
+        role: "두 벡터의 성분별 곱을 더한다는 정의를 정규화 절과 PQ의 근사 거리 계산에 다시 쓴다.",
       },
       {
         id: "euclidean-norm",
-        role: "벡터 길이 정의를 L2 정규화와 exact·approx 거리 비교의 전제로 씁니다.",
+        role: "벡터 길이의 정의를 L2 정규화와 exact·approx 거리 비교의 전제로 쓴다.",
       },
       {
         id: "normalized-embedding-cosine",
-        role: "L2=1 벡터에서 squared distance 와 cosine 이 동치라는 정리를 정규화 절의 근거로 그대로 가져옵니다.",
+        role: "L2=1인 벡터에서는 squared distance와 cosine이 동치라는 정리를 정규화 절의 근거로 그대로 가져온다.",
       },
       {
         id: "offline-document-embedding-reuse",
-        role: "Document 벡터를 미리 계산해 index 에 저장한다는 전제를 vector database 절의 출발점으로 삼습니다.",
+        role: "Document 벡터를 미리 계산해 index에 저장한다는 전제를 vector database 절의 출발점으로 삼는다.",
       },
       {
         id: "retrieval-candidate-recall-ceiling",
-        role: "Candidate 밖 문서는 복구하지 못한다는 상한을 ANN 이 놓친 최근접의 결과로 연결합니다.",
+        role: "Candidate 밖의 문서는 되살리지 못한다는 상한을, ANN이 놓친 최근접이 낳는 결과로 잇는다.",
       },
       {
         id: "embedding-index-storage-budget",
-        role: "Raw payload 와 색인 overhead 를 나누는 저장 계약을 PQ 가 줄이는 대상으로 씁니다.",
+        role: "Raw payload와 색인 overhead를 나누는 저장 계약을 PQ가 줄이는 대상으로 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "dense-retrieval-embedding-space",
-        role: "Embedding model·query embedding·embedding space·dense retrieval·embedding dimension 을 하나의 수치 예로 정의합니다.",
+        role: "Embedding model·query embedding·embedding space·dense retrieval·embedding dimension을 수치 예 하나로 정의한다.",
       },
       {
         id: "exact-vs-approximate-nn",
-        role: "Exact 전수 비교의 비용과 ANN 이 recall 을 내주고 비교 횟수를 줄이는 맞바꿈을 설명합니다.",
+        role: "Exact 전수 비교의 비용과, ANN이 recall을 내주고 비교 횟수를 줄이는 맞바꿈을 설명한다.",
       },
       {
         id: "vector-database-and-index",
-        role: "Vector database(시스템)와 vector index(자료구조)를 구분하고 IVF·PQ 를 그 index 전략의 예로 놓습니다.",
+        role: "Vector database(시스템)와 vector index(자료구조)를 구분하고 IVF·PQ를 그 index 전략의 예로 놓는다.",
       },
       {
         id: "ivf-inverted-file-index",
-        role: "Cluster 할당·nprobe 탐색과 비교 축소 배수를 수치로 계산합니다.",
+        role: "Cluster 할당, nprobe 탐색, 비교가 몇 배 줄는지를 수치로 계산한다.",
       },
       {
         id: "product-quantization",
-        role: "Subvector 압축과 code 저장, 압축률을 수치로 계산합니다.",
+        role: "Subvector 압축과 code 저장, 압축률을 수치로 계산한다.",
       },
       {
         id: "embedding-normalization-and-metric",
-        role: "L2 정규화가 cosine 검색을 dot product 검색과 동치로 만드는 이유를 수치 예로 보입니다.",
+        role: "L2 정규화가 cosine 검색을 dot product 검색과 동치로 만드는 까닭을 수치 예로 보인다.",
       },
     ],
     conceptExplanations: [
@@ -187349,90 +187349,90 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dense-retrieval-embedding-space",
         sectionId: "dense-retrieval-embedding-space",
         intuition:
-          "같은 지도 위에 표시된 두 위치라야 거리를 잴 수 있는 것처럼, 질의와 문서도 같은 모델이 그린 좌표계에 있어야 거리가 의미를 가집니다.",
+          "같은 지도에 찍힌 두 위치라야 거리를 잴 수 있듯이, 질의와 문서도 같은 모델이 그린 좌표계에 있어야 거리가 뜻을 갖는다.",
         workedExample:
-          "같은 d=768 모델로 만든 q-17과 doc-104는 실수 768개짜리 좌표이며, 그 사이 거리를 관련성의 근사값으로 씁니다.",
+          "같은 d=768 모델로 만든 q-17과 doc-104는 실수 768개짜리 좌표이고, 둘 사이의 거리를 관련성의 근삿값으로 쓴다.",
         boundary:
-          "질의와 문서를 다른 모델로 임베딩하면 차원 수가 같아도 좌표축의 뜻이 달라 비교할 수 없습니다.",
+          "질의와 문서를 다른 모델로 임베딩하면 차원 수가 같아도 좌표축의 뜻이 달라 비교할 수 없다.",
       },
       {
         id: "exact-vs-approximate-nn",
         sectionId: "exact-vs-approximate-nn",
         intuition:
-          "서랍 100만 개를 하나씩 열어 보는 것과 비슷한 크기의 서랍 몇 개만 열어 보는 것의 차이이고, 후자는 빠른 대신 다른 서랍에 있는 정답을 놓칠 수 있습니다.",
+          "서랍 100만 개를 하나씩 열어 보는 것과 몇 개만 열어 보는 것의 차이인데, 뒤쪽은 빠른 대신 다른 서랍에 있는 정답을 놓칠 수 있다.",
         workedExample:
-          "d=768, N=1,000,000 이면 exact 는 query 하나당 100만 번 거리 계산을 하고, ANN 은 이 중 일부만 비교해 정확도(recall)를 조금 낮추는 대신 계산을 줄입니다.",
+          "d=768, N=1,000,000이면 exact는 query 하나에 거리 계산을 100만 번 하고, ANN은 그중 일부만 비교해 정확도(recall)를 조금 내주고 계산을 줄인다.",
         boundary:
-          "ANN 이 놓친 진짜 최근접은 이후 어떤 reranking 단계도 candidate 밖에서는 복구하지 못합니다.",
+          "ANN이 놓친 진짜 최근접은 뒤의 어떤 reranking 단계도 candidate 밖에서는 되살리지 못한다.",
       },
       {
         id: "vector-database-and-index",
         sectionId: "vector-database-and-index",
         intuition:
-          "창고(database)와 창고 안 물건 정리 방식(index)의 관계와 같아서, 같은 창고도 정리 방식을 바꿔 검색 속도를 바꿀 수 있습니다.",
+          "창고(database)와 창고 안 물건의 정리 방식(index) 같은 관계여서, 같은 창고라도 정리 방식을 바꾸면 검색 속도가 달라진다.",
         workedExample:
-          "Milvus·pgvector 같은 vector database 는 하나의 collection 에 flat·IVF·PQ·IVF-PQ 가운데 index 타입을 골라 적용할 수 있습니다.",
+          "Milvus·pgvector 같은 vector database는 collection 하나에 flat·IVF·PQ·IVF-PQ 가운데 index 타입을 골라 적용할 수 있다.",
         boundary:
-          "Index 를 바꿔도 database 가 제공하는 필터링·영속성 같은 다른 기능은 그대로 유지됩니다.",
+          "Index를 바꿔도 database가 제공하는 필터링·영속성 같은 다른 기능은 그대로 남는다.",
       },
       {
         id: "ivf-inverted-file-index",
         sectionId: "ivf",
         intuition:
-          "책을 주제별 책장에 미리 꽂아 두면 찾을 때 관련 책장 몇 개만 보면 되는 것과 같습니다.",
+          "책을 주제별 책장에 미리 꽂아 두면 찾을 때 관련 책장 몇 곳만 보면 되는 것과 같다.",
         workedExample:
-          "N=1,000,000, nlist=1,000, nprobe=10 이면 비교는 centroid 1,000회 + cluster 내부 10×1,000=10,000회로 총 11,000회이고, exact 의 100만 회 대비 약 90.9배 적습니다.",
+          "N=1,000,000, nlist=1,000, nprobe=10이면 비교는 centroid 1,000회에 cluster 내부 10×1,000=10,000회를 더한 11,000회로, exact의 100만 회보다 약 90.9배 적다.",
         boundary:
-          "Nprobe 개 cluster 안에 진짜 최근접이 없으면 그 결과는 아예 후보에도 오르지 못합니다.",
+          "Nprobe개 cluster 안에 진짜 최근접이 없으면 아예 후보에도 오르지 못한다.",
       },
       {
         id: "product-quantization",
         sectionId: "pq",
         intuition:
-          "긴 벡터를 8개 조각으로 나눠 각 조각을 미리 정한 중심 번호로 바꾸면, 원본 좌표 대신 번호 8개만 저장할 수 있습니다.",
+          "긴 벡터를 8조각으로 나눠 조각마다 미리 정한 중심 번호로 바꾸면, 원본 좌표 대신 번호 8개만 저장하면 된다.",
         workedExample:
-          "d=768을 m=8, k=256으로 압축하면 doc-104의 벡터 코드는 3,072바이트에서 8바이트로 줄어듭니다.",
+          "d=768을 m=8, k=256으로 압축하면 doc-104의 벡터 코드는 3,072바이트에서 8바이트로 준다.",
         boundary:
-          "384배는 벡터 코드만 비교한 값이며 문서 식별자·목록·중심표·메타데이터를 포함한 전체 시스템 압축률이 아닙니다.",
+          "384배는 벡터 코드만 견준 값이지, 문서 식별자·목록·중심표·메타데이터까지 넣은 시스템 전체의 압축률이 아니다.",
       },
       {
         id: "embedding-normalization-and-metric",
         sectionId: "embedding-normalization-and-metric",
         intuition:
-          "모든 화살표의 길이를 1로 맞춰 두면 방향만 비교하면 되는 것과 같아서, 길이가 결과를 어지럽히지 않습니다.",
+          "화살표의 길이를 모두 1로 맞춰 두면 방향만 견주면 되듯이, 길이가 결과를 흐리지 않는다.",
         workedExample:
-          "a=(1,0,0), b=(0.6,0.8,0) 은 둘 다 단위 벡터라 dot product 0.6 이 곧 cosine similarity 이고, squared distance 0.8 은 2−2×0.6 과 같습니다.",
+          "a=(1,0,0), b=(0.6,0.8,0)은 둘 다 단위 벡터라 dot product 0.6이 곧 cosine similarity이고, squared distance 0.8은 2−2×0.6과 같다.",
         boundary:
-          "정규화하지 않은 벡터에 dot product index 를 쓰면 벡터 길이가 큰 문서가 부당하게 높은 순위를 받을 수 있습니다.",
+          "정규화하지 않은 벡터에 dot product index를 쓰면 길이가 긴 문서가 부당하게 높은 순위를 받을 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 좌표",
-        relation: "검색어와 문서가 놓이는 같은 임베딩 공간을 정의합니다.",
+        relation: "검색어와 문서가 함께 놓이는 임베딩 공간을 정의한다.",
         concepts: ["dense-retrieval-embedding-space"],
       },
       {
         label: "01 전수 비교",
-        relation: "정확 검색과 근사 검색의 재현율·비용 맞바꿈을 봅니다.",
+        relation: "정확 검색과 근사 검색 사이에서 재현율과 비용이 어떻게 맞바뀌는지 본다.",
         concepts: ["exact-vs-approximate-nn"],
       },
       {
         label: "02 책임",
         relation:
-          "벡터 데이터베이스와 실제 비교를 정하는 색인의 역할을 나눕니다.",
+          "벡터 데이터베이스의 역할과, 실제 비교를 정하는 색인의 역할을 나눈다.",
         concepts: ["vector-database-and-index"],
       },
       {
         label: "03 축소",
         relation:
-          "IVF와 PQ가 각각 비교 횟수와 벡터 코드 크기를 줄이는 방식을 봅니다.",
+          "IVF와 PQ가 각각 비교 횟수와 벡터 코드 크기를 줄이는 방식을 본다.",
         concepts: ["ivf-inverted-file-index", "product-quantization"],
       },
       {
         label: "04 거리",
         relation:
-          "L2 정규화가 코사인 검색을 내적 검색과 같게 만드는 조건을 봅니다.",
+          "L2 정규화가 코사인 검색을 내적 검색과 같게 만드는 조건을 본다.",
         concepts: ["embedding-normalization-and-metric"],
       },
     ],
@@ -187440,7 +187440,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 embedding model 로 query 와 document 를 embedding 해야 하는 이유를 embedding space 개념으로 설명하세요.",
+          "query와 document를 같은 embedding model로 embedding해야 하는 까닭은 무엇일까? embedding space 개념으로 설명해 보자.",
         answerChecklist: [
           "같은 좌표계",
           "거리 비교 가능",
@@ -187452,7 +187452,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "d=768, N=1,000,000 벡터에서 exact nearest neighbor search 가 query 하나당 몇 번의 거리 계산을 하는지, 그리고 ANN 이 그 수를 줄이는 대가가 무엇인지 쓰세요.",
+          "d=768, N=1,000,000 벡터에서 exact nearest neighbor search는 query 하나당 거리 계산을 몇 번 할까? ANN은 그 수를 줄이는 대가로 무엇을 내줄까?",
         answerChecklist: ["1,000,000회", "전수 비교", "정확도(recall) 손실"],
         requiredConcepts: ["exact-vs-approximate-nn"],
         sectionId: "exact-vs-approximate-nn",
@@ -187460,7 +187460,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Vector database 와 vector index 의 차이를 한 문장으로 설명하고, 하나의 database 가 여러 index 전략을 가질 수 있는 이유를 쓰세요.",
+          "Vector database와 vector index는 어떻게 다르고, database 하나가 index 전략을 여러 개 가질 수 있는 까닭은 무엇일까?",
         answerChecklist: [
           "database 는 저장·필터링 시스템",
           "index 는 비교 자료구조",
@@ -187472,7 +187472,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "nlist=1,000, nprobe=10, N=1,000,000 일 때 IVF 가 수행하는 총 비교 횟수를 centroid 비교와 cluster 내부 비교로 나눠 계산하세요.",
+          "nlist=1,000, nprobe=10, N=1,000,000일 때 IVF의 총 비교 횟수는 얼마일까? centroid 비교와 cluster 내부 비교로 나눠 계산해 보자.",
         answerChecklist: [
           "1,000 centroid 비교",
           "10×1,000=10,000 cluster 내부 비교",
@@ -187484,7 +187484,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "d=768 을 m=8, k=256 으로 PQ 압축했을 때 벡터 하나의 저장 byte 가 원본 대비 얼마나 줄어드는지 계산하세요.",
+          "d=768을 m=8, k=256으로 PQ 압축하면 벡터 하나의 저장 byte는 원본보다 얼마나 줄까?",
         answerChecklist: ["원본 3,072B", "code 8B", "384배"],
         requiredConcepts: ["product-quantization"],
         sectionId: "pq",
@@ -187492,7 +187492,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L2 norm 이 1인 두 벡터의 dot product 가 왜 cosine similarity 와 같은 값이 되는지 정의로 설명하세요.",
+          "L2 norm이 1인 두 벡터의 dot product가 cosine similarity와 같은 까닭은 무엇일까? 정의로 설명해 보자.",
         answerChecklist: [
           "cosine=dot/(norm×norm)",
           "norm=1이면 분모 1",
@@ -187504,7 +187504,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "nprobe 를 10에서 50으로 늘리면 recall 과 비교 횟수가 어떻게 바뀌는지, 그리고 nlist 를 늘리는 것과 nprobe 를 늘리는 것의 차이를 설명하세요.",
+          "nprobe를 10에서 50으로 늘리면 recall과 비교 횟수는 어떻게 바뀔까? nlist를 늘리는 것과 nprobe를 늘리는 것은 무엇이 다를까?",
         answerChecklist: [
           "recall 상승",
           "비교 횟수 50,000 근방으로 상승",
@@ -187517,7 +187517,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IVF cluster 안에 PQ code 를 함께 쓰는 IVF-PQ 에서 asymmetric distance computation 이 무엇을 저장해 두고 무엇을 그때그때 계산하는지 설명하세요.",
+          "IVF cluster 안에서 PQ code를 함께 쓰는 IVF-PQ의 asymmetric distance computation은 무엇을 저장해 두고 무엇을 그때그때 계산할까?",
         answerChecklist: [
           "query 는 원본 벡터 유지",
           "subvector 별 centroid 까지 거리 lookup table",
@@ -187529,7 +187529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정규화하지 않은 벡터에 inner-product index 를 그대로 쓰면 어떤 순서 오류가 생기는지, 벡터 길이가 다른 두 문서 예로 설명하세요.",
+          "정규화하지 않은 벡터에 inner-product index를 그대로 쓰면 어떤 순서 오류가 생길까? 길이가 다른 문서 두 개로 설명해 보자.",
         answerChecklist: [
           "긴 벡터가 dot product 유리",
           "실제로 안 가까운데 1등",
@@ -187541,7 +187541,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "ANN 이 진짜 최근접을 놓쳤을 때 이후 reranking 단계가 그 손실을 복구할 수 없는 이유를 candidate recall ceiling 개념으로 설명하세요.",
+          "ANN이 진짜 최근접을 놓치면 뒤의 reranking 단계가 그 손실을 되살리지 못하는 까닭은 무엇일까? candidate recall ceiling 개념으로 설명해 보자.",
         answerChecklist: [
           "candidate 밖은 후보 아님",
           "reranking 은 candidate 안에서만",
@@ -187557,29 +187557,29 @@ export const ARTICLE_LEARNING: Readonly<
           "Jégou, Douze, Schmid — Product Quantization for Nearest Neighbor Search (TPAMI 2011)",
         href: "https://doi.org/10.1109/TPAMI.2010.57",
         problem:
-          "고차원 벡터 수십억 개를 모두 메모리에 원본으로 두고 exact NN 을 하기엔 저장과 계산 비용이 너무 큽니다.",
+          "고차원 벡터 수십억 개를 원본째 메모리에 두고 exact NN을 하기에는 저장과 계산 비용이 너무 크다.",
         contribution:
-          "벡터를 subvector 로 나눠 각각 독립적으로 quantize 하는 product quantization, code 사이 거리를 근사하는 asymmetric distance computation, IVF 와 결합한 IVFADC 를 제안했습니다.",
+          "벡터를 subvector로 나눠 따로따로 quantize하는 product quantization, code 사이의 거리를 근사하는 asymmetric distance computation, IVF와 결합한 IVFADC를 제안했다.",
         assumptions:
-          "SIFT·GIST 등 image descriptor 데이터셋에서 평가했고 m·k 선택은 데이터 분포에 따라 논문 실험값과 다를 수 있습니다.",
-        evidenceScope: "저자 자기보고 실험(recall@R·압축률·검색 시간)입니다.",
+          "SIFT·GIST 같은 image descriptor 데이터셋에서 평가했고, m·k 선택은 데이터 분포에 따라 논문의 실험값과 다를 수 있다.",
+        evidenceScope: "저자가 스스로 보고한 실험(recall@R·압축률·검색 시간)이다.",
         notClaim:
-          "이 논문의 압축률·recall 이 모든 데이터·model 의 embedding 에 그대로 적용된다는 뜻은 아닙니다.",
+          "이 논문의 압축률과 recall이 모든 데이터·model의 embedding에 그대로 들어맞는다는 뜻은 아니다.",
         sectionId: "paper-pq",
       },
       {
         title: "FAISS v1.15.1 — IndexIVF.h / ProductQuantizer.cpp",
         href: "https://github.com/facebookresearch/faiss/tree/v1.15.1",
         problem:
-          "nlist·nprobe·M·nbits가 실제 릴리스 구현에서 어떤 상태와 계산으로 연결되는지 확인해야 합니다.",
+          "nlist·nprobe·M·nbits가 실제 릴리스 구현에서 어떤 상태와 계산으로 이어지는지 확인해야 한다.",
         contribution:
-          "IVF의 nlist·nprobe 필드와 PQ의 d%M 검사, ksub=2^nbits, code_size=(nbits×M+7)/8 계산을 릴리스 소스로 확인할 수 있습니다.",
+          "IVF의 nlist·nprobe 필드, PQ의 d%M 검사, ksub=2^nbits, code_size=(nbits×M+7)/8 계산을 릴리스 소스로 확인할 수 있다.",
         assumptions:
-          "FAISS v1.15.1 CPU 소스에서 확인한 범위이며 다른 릴리스·GPU 경로·벡터 데이터베이스 래퍼는 별도 검증이 필요합니다.",
+          "FAISS v1.15.1 CPU 소스에서 확인한 범위여서 다른 릴리스·GPU 경로·벡터 데이터베이스 래퍼는 따로 검증해야 한다.",
         evidenceScope:
-          "고정 릴리스의 공식 소스이며 특정 하드웨어 성능이나 최적 파라미터를 증명하지 않습니다.",
+          "릴리스를 고정한 공식 소스일 뿐, 특정 하드웨어의 성능이나 최적 파라미터를 증명하지 않는다.",
         notClaim:
-          "이 계산식만으로 모든 nbits 조합의 전체 실행 경로와 성능이 보장된다는 뜻은 아닙니다.",
+          "이 계산식만으로 모든 nbits 조합의 전체 실행 경로와 성능이 보장된다는 뜻은 아니다.",
         sectionId: "source-faiss-indexes",
       },
     ],
@@ -188779,55 +188779,55 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/rag-context-assembly-and-evaluation": {
     entryNote:
-      "앞 글에서 q-732의 질문을 복원하고 d-17·d-04를 찾았다고 가정합니다. 이 글은 같은 요청을 이어 받아 근거 선택, 문맥 조립, 주장 검증과 첫 실패 귀속까지 추적합니다.",
+      "앞 글에서 q-732의 질문을 복원해 d-17·d-04를 찾았다고 치고, 같은 요청을 이어받아 근거 선택, 문맥 조립, 주장 검증, 첫 실패 귀속까지 추적한다.",
     coreIdea:
-      "검색된 근거와 생성된 답을 같은 요청 ID로 연결하고, 후보·최종 문맥·답변 주장마다 출처를 남겨야 숫자 하나가 아니라 처음 상태가 달라진 단계로 실패를 귀속할 수 있습니다.",
+      "검색한 근거와 생성한 답을 같은 요청 ID로 잇고, 후보·최종 문맥·답변 주장마다 출처를 남겨야 한다. 그래야 실패를 숫자 하나가 아니라 상태가 처음 달라진 단계에 귀속할 수 있다.",
     assumedKnowledge: [
       {
         id: "rag-context-token-budget",
-        role: "전체 문맥 창에서 시스템·대화와 출력 예약을 뺀 근거 예산 계산을 재사용합니다.",
+        role: "전체 문맥 창에서 시스템·대화와 출력 예약을 뺀 근거 예산 계산을 다시 쓴다.",
       },
       {
         id: "rag-stage-success-trace",
-        role: "source·candidate·context·support 순서로 첫 실패를 찾는 전체 추적 구조를 재사용합니다.",
+        role: "source·candidate·context·support 순서로 첫 실패를 찾는 전체 추적 구조를 다시 쓴다.",
       },
       {
         id: "lost-in-the-middle-effect",
-        role: "문맥 위치에 따라 근거 활용률이 달라질 수 있다는 실험 결과를 ordering의 제약으로 사용합니다.",
+        role: "문맥 위치에 따라 근거 활용률이 달라질 수 있다는 실험 결과를 ordering의 제약으로 삼는다.",
       },
       {
         id: "llm-as-a-judge-method",
-        role: "주장 분해와 지지 여부 판정이 judge 모델에 의존한다는 한계를 재사용합니다.",
+        role: "주장 분해와 지지 여부의 판정이 judge 모델에 기댄다는 한계를 그대로 받는다.",
       },
     ],
     introducedHere: [
       {
         id: "evidence-selection-under-budget",
-        role: "q-732의 두 요구를 직접 지지하는 d-17·d-04를 근거 예산 안에 남깁니다.",
+        role: "q-732의 두 요구를 직접 지지하는 d-17·d-04를 근거 예산 안에 남긴다.",
       },
       {
         id: "context-packing-and-ordering",
-        role: "선택된 두 문서를 출처 ID와 경계를 보존해 생성 모델 입력으로 만듭니다.",
+        role: "고른 두 문서를, 출처 ID와 경계를 지켜 생성 모델의 입력으로 만든다.",
       },
       {
         id: "rag-generation-quality-metrics",
-        role: "답변의 세 주장 중 두 주장만 지지되는 faithfulness 2/3을 계산합니다.",
+        role: "답변의 세 주장 가운데 둘만 지지되는 faithfulness 2/3를 계산한다.",
       },
       {
         id: "rag-retrieval-context-metrics",
-        role: "원 후보와 최종 문맥의 context precision, 참조 주장 coverage인 context recall을 구분합니다.",
+        role: "원래 후보와 최종 문맥의 context precision, 참조 주장 coverage인 context recall을 구분한다.",
       },
       {
         id: "rag-failure-taxonomy",
-        role: "후보와 문맥은 통과했지만 claim-3에서 처음 실패한 기록으로 generation owner를 찾습니다.",
+        role: "후보와 문맥은 통과했지만 claim-3에서 처음 실패한 기록으로 generation owner를 찾는다.",
       },
       {
         id: "hallucination-evaluation-in-rag",
-        role: "미지지 주장과 실제 fabrication을 같은 판정으로 단정하지 않는 경계를 둡니다.",
+        role: "미지지 주장과 실제 fabrication을 같은 판정으로 단정하지 않는 경계를 둔다.",
       },
       {
         id: "rag-ablation-and-oracle-bound",
-        role: "검색을 끄는 ablation과 완벽한 검색을 넣는 oracle 비교가 서로 다른 차이를 잰다는 점을 구분합니다.",
+        role: "검색을 끄는 ablation과 완벽한 검색을 넣는 oracle 비교는 서로 다른 차이를 잰다는 점을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -188835,92 +188835,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "evidence-selection-under-budget",
         sectionId: "context-assembly",
         intuition:
-          "근거 예산은 검색 결과를 모두 싣는 공간이 아니라 질문을 직접 뒷받침하는 조각을 고르는 상한입니다.",
+          "근거 예산은 검색 결과를 다 싣는 공간이 아니라, 질문을 직접 뒷받침하는 조각을 고르는 상한이다.",
         workedExample:
-          "4,096토큰에서 시스템·대화 1,024와 출력 예약 1,024를 빼고, 관련 근거 d-17 620토큰과 d-04 580토큰을 남깁니다.",
+          "4,096토큰에서 시스템·대화 1,024와 출력 예약 1,024를 빼고, 관련 근거 d-17 620토큰과 d-04 580토큰을 남긴다.",
         boundary:
-          "2,048토큰을 다 채우는 것이 목표가 아니며 조각을 요약하는 compression과도 다릅니다.",
+          "2,048토큰을 다 채우는 것이 목표는 아니며, 조각을 요약하는 compression과도 다르다.",
       },
       {
         id: "context-packing-and-ordering",
         sectionId: "context-assembly",
         intuition:
-          "생성 모델 입력은 문서 더미가 아니라 출처 경계를 보존한 직렬화 결과입니다.",
+          "생성 모델의 입력은 문서 더미가 아니라 출처 경계를 지켜 직렬화한 결과다.",
         workedExample:
-          "[d-17] 설정 위치와 [d-04] 공용 기기 주의를 질문 순서에 맞춰 배치하고 각 문서 ID를 남깁니다.",
+          "[d-17] 설정 위치와 [d-04] 공용 기기 주의를 질문 순서에 맞춰 놓고 문서 ID를 각각 남긴다.",
         boundary:
-          "Lost in the Middle 수치는 특정 실험 결과이며 모든 모델에 적용할 고정 배치 법칙이 아닙니다.",
+          "Lost in the Middle의 수치는 특정 실험의 결과이며 모든 모델에 적용할 고정 배치 법칙은 아니다.",
       },
       {
         id: "rag-generation-quality-metrics",
         sectionId: "metrics",
         intuition:
-          "답변이 질문을 다루는지와 답변 주장이 문맥의 지지를 받는지는 다른 질문입니다.",
+          "답변이 질문을 다루는지와 답변의 주장이 문맥의 지지를 받는지는 다른 질문이다.",
         workedExample:
-          "세 주장 중 d-17·d-04가 지지한 두 주장만 남아 faithfulness는 2/3≈0.67이고 answer relevance는 실제 judge를 실행하지 않아 미측정입니다.",
+          "세 주장 가운데 d-17·d-04가 지지한 둘만 남아 faithfulness는 2/3≈0.67이고, answer relevance는 실제 judge를 돌리지 않아 재지 않았다.",
         boundary:
-          "RAGAS 2023의 WikiEval agreement 0.95·0.78은 다른 언어·도메인의 정확도 보장이 아닙니다.",
+          "RAGAS 2023의 WikiEval agreement 0.95·0.78은 다른 언어와 도메인의 정확도를 보장하지 않는다.",
       },
       {
         id: "rag-retrieval-context-metrics",
         sectionId: "metrics",
         intuition:
-          "Precision은 관련 근거의 순서를, recall은 참조 답에 필요한 근거의 누락을 봅니다.",
+          "precision은 관련 근거의 순서를 보고, recall은 참조 답에 필요한 근거가 빠졌는지를 본다.",
         workedExample:
-          "원 후보 relevance [0,1,0,1]의 context precision은 0.5이고, 최종 문맥 [1,1]은 1.0이며 참조 주장 두 개를 모두 지지해 recall도 1.0입니다.",
+          "원래 후보의 relevance [0,1,0,1]은 context precision이 0.5이고, 최종 문맥 [1,1]은 1.0이며 참조 주장 둘을 모두 지지해 recall도 1.0이다.",
         boundary:
-          "Context recall에는 reference가 필요하고 relevance 판정 방식에 따라 점수가 달라집니다.",
+          "context recall에는 reference가 필요하고, relevance 판정 방식에 따라 점수가 달라진다.",
       },
       {
         id: "rag-failure-taxonomy",
         sectionId: "failure-attribution",
         intuition:
-          "최종 점수보다 먼저 상태가 달라진 위치를 찾아야 고칠 담당을 정할 수 있습니다.",
+          "최종 점수보다 먼저, 상태가 달라진 위치를 찾아야 고칠 담당을 정할 수 있다.",
         workedExample:
-          "d-17·d-04가 후보와 최종 문맥에 모두 있고 claim-3에서만 지지가 끊겨 generation failure로 귀속합니다.",
+          "d-17·d-04는 후보와 최종 문맥에 모두 있고 claim-3에서만 지지가 끊기므로 generation failure로 귀속한다.",
         boundary:
-          "낮은 지표 하나만으로 원인을 확정하지 않고 corpus·후보·문맥·주장 ID를 함께 확인합니다.",
+          "낮은 지표 하나만으로 원인을 확정하지 않고 corpus·후보·문맥·주장 ID를 함께 확인한다.",
       },
       {
         id: "hallucination-evaluation-in-rag",
         sectionId: "failure-attribution",
         intuition:
-          "문맥이 지지하지 않는다는 판정과 세상에 없는 사실을 지어냈다는 판정은 범위가 다릅니다.",
+          "문맥이 지지하지 않는다는 판정과 세상에 없는 사실을 지어냈다는 판정은 범위가 다르다.",
         workedExample:
-          "claim-3를 미지지 주장으로 남긴 뒤 제품이 외부 지식을 허용하는지와 별도 사실 검증 결과를 확인합니다.",
+          "claim-3를 미지지 주장으로 남긴 뒤, 제품이 외부 지식을 허용하는지와 별도 사실 검증의 결과를 확인한다.",
         boundary:
-          "참조 답 누락이나 judge 오판을 fabrication으로 단정하지 않습니다.",
+          "참조 답의 누락이나 judge의 오판을 fabrication으로 단정하지 않는다.",
       },
       {
         id: "rag-ablation-and-oracle-bound",
         sectionId: "ablation-oracle",
         intuition:
-          "검색을 빼서 현재 기여를 보고 완벽한 검색을 넣어 남은 개선 여유를 봅니다.",
+          "검색을 빼서 지금의 기여를 보고, 완벽한 검색을 넣어 남은 개선 여유를 본다.",
         workedExample:
-          "NQ의 36.6→44.5는 ablation 차이 7.9%p이고, CRUX DUC의 DR+RankFirst 44.6→oracle 64.6은 oracle 차이 20.0%p입니다.",
+          "NQ의 36.6→44.5는 ablation 차이 7.9%p이고, CRUX DUC의 DR+RankFirst 44.6→oracle 64.6은 oracle 차이 20.0%p다.",
         boundary:
-          "두 수치는 데이터셋과 지표가 달라 서로 직접 비교할 수 없습니다.",
+          "두 수치는 데이터셋과 지표가 달라 서로 직접 견줄 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "인계",
-        relation: "앞 글의 q-732 질문 경로와 근거 ID를 받습니다.",
+        relation: "앞 글에서 q-732의 질문 경로와 근거 ID를 받는다.",
         concepts: ["rag-stage-success-trace"],
       },
       {
         label: "선택",
-        relation: "근거 예산 안에 d-17·d-04를 남깁니다.",
+        relation: "근거 예산 안에 d-17·d-04를 남긴다.",
         concepts: ["evidence-selection-under-budget"],
       },
       {
         label: "조립",
-        relation: "출처 경계와 질문 순서를 보존해 모델 입력을 만듭니다.",
+        relation: "출처 경계와 질문 순서를 지켜 모델 입력을 만든다.",
         concepts: ["context-packing-and-ordering"],
       },
       {
         label: "측정",
-        relation: "문맥 지표와 답변 지표를 별도로 계산합니다.",
+        relation: "문맥 지표와 답변 지표를 따로 계산한다.",
         concepts: [
           "rag-retrieval-context-metrics",
           "rag-generation-quality-metrics",
@@ -188928,12 +188928,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "귀속",
-        relation: "단계별 ID 기록으로 첫 실패와 담당을 찾습니다.",
+        relation: "단계별 ID 기록으로 첫 실패와 담당을 찾는다.",
         concepts: ["rag-failure-taxonomy", "hallucination-evaluation-in-rag"],
       },
       {
         label: "검증",
-        relation: "Ablation과 oracle 비교로 서로 다른 개선 경계를 확인합니다.",
+        relation: "ablation과 oracle 비교로 서로 다른 개선 경계를 확인한다.",
         concepts: ["rag-ablation-and-oracle-bound"],
       },
     ],
@@ -188954,7 +188954,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "문맥 조립에서 문서 ID와 구분자를 보존해야 하는 이유를 설명하세요.",
+          "문맥을 조립할 때 문서 ID와 구분자를 남겨야 하는 까닭은 무엇일까?",
         answerChecklist: [
           "문서 경계 보존",
           "주장별 출처 역추적",
@@ -188967,7 +188967,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "q-732의 faithfulness 2/3을 계산하고 context recall 1.0과 함께 해석하세요.",
+          "q-732의 faithfulness 2/3를 계산하고 context recall 1.0과 함께 해석해 보자.",
         answerChecklist: [
           "세 주장 중 두 주장 지지",
           "faithfulness 약 0.67",
@@ -188983,7 +188983,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원 후보 relevance [0,1,0,1]의 context precision을 계산하세요.",
+          "원래 후보의 relevance [0,1,0,1]에서 context precision은 얼마일까?",
         answerChecklist: [
           "P@2=0.5",
           "P@4=0.5",
@@ -188996,7 +188996,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "RAGAS 2023 원 논문과 Ragas v0.4.3 문서에서 이 글이 가져온 지표를 구분하세요.",
+          "RAGAS 2023 원 논문과 Ragas v0.4.3 문서 가운데 어디에서 가져온 지표인지 각각 구분해 보자.",
         answerChecklist: [
           "원 논문 faithfulness",
           "원 논문 answer relevance",
@@ -189013,7 +189013,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "q-732의 answer relevance를 숫자로 표시하지 않은 이유를 설명하세요.",
+          "q-732의 answer relevance를 숫자로 보이지 않은 까닭은 무엇일까?",
         answerChecklist: [
           "역생성 질문 judge 미실행",
           "embedding 미측정",
@@ -189026,7 +189026,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "낮은 faithfulness만 보고 generation failure를 확정하면 안 되는 이유와 필요한 기록을 쓰세요.",
+          "낮은 faithfulness만 보고 generation failure로 확정하면 안 되는 까닭은 무엇이고, 어떤 기록이 필요할까?",
         answerChecklist: [
           "judge 오판 가능",
           "reference 누락 가능",
@@ -189043,7 +189043,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Retrieval ablation과 oracle retrieval 비교가 각각 답하는 질문을 구분하세요.",
+          "retrieval ablation과 oracle retrieval 비교는 각각 어떤 질문에 답할까?",
         answerChecklist: [
           "ablation은 검색이 더한 현재 기여",
           "oracle은 현재 검색기의 남은 여유",
@@ -189056,7 +189056,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "d-04가 후보에 없는 경우, 후보에는 있지만 최종 문맥에 없는 경우, 문맥에는 있지만 답이 무시한 경우를 각각 어느 단계에 귀속할지 설명하세요.",
+          "d-04가 후보에 없을 때, 후보에는 있지만 최종 문맥에 없을 때, 문맥에는 있지만 답이 무시했을 때는 각각 어느 단계에 귀속할까?",
         answerChecklist: [
           "후보 없음은 retrieval",
           "후보만 있고 문맥 없음은 selection·ranking",
@@ -189069,7 +189069,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "q-732의 오류를 다른 사람이 재현할 수 있도록 요청별 평가 영수증 필드를 설계하세요.",
+          "q-732의 오류를 다른 사람이 재현할 수 있게 요청별 평가 영수증의 field를 설계해 보자.",
         answerChecklist: [
           "corpus 버전",
           "원문·변환 질문",
@@ -189094,12 +189094,12 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Reference 정답 없이 RAG의 답변과 문맥 품질을 나눠 평가하는 문제",
         contribution:
-          "Faithfulness·answer relevance·context relevance 세 지표와 WikiEval 사람 판정 agreement를 제안합니다.",
+          "faithfulness·answer relevance·context relevance 세 지표와 WikiEval의 사람 판정 agreement를 제안한다.",
         assumptions:
-          "GPT-3.5-turbo-16k judge와 WikiEval의 pairwise 비교를 전제합니다.",
-        evidenceScope: "2023년 arXiv v1 Table 1의 저자 보고 결과입니다.",
+          "GPT-3.5-turbo-16k judge와 WikiEval의 pairwise 비교를 전제한다.",
+        evidenceScope: "2023년 arXiv v1 Table 1의 저자 보고 결과다.",
         notClaim:
-          "Context precision·recall이 원 논문의 같은 세 지표라는 뜻도, 다른 도메인의 정확도를 보장한다는 뜻도 아닙니다.",
+          "context precision·recall이 원 논문의 같은 세 지표라는 뜻도, 다른 도메인의 정확도를 보장한다는 뜻도 아니다.",
         sectionId: "paper-ragas",
       },
       {
@@ -189107,12 +189107,12 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://docs.ragas.io/en/v0.4.3/concepts/metrics/available_metrics/context_precision/",
         problem: "관련 문맥이 검색 순위 앞쪽에 놓였는지 평가하는 문제",
         contribution:
-          "관련 항목 위치의 precision@k 평균과 reference 유무에 따른 변형을 문서화합니다.",
+          "관련 항목 위치의 precision@k 평균과, reference 유무에 따른 변형을 문서로 정한다.",
         assumptions:
-          "선택한 variant의 relevance 판정 입력과 judge가 고정되어야 합니다.",
-        evidenceScope: "2026-01-13 릴리스 v0.4.3의 버전 고정 공식 문서입니다.",
+          "고른 variant의 relevance 판정 입력과 judge가 고정돼야 한다.",
+        evidenceScope: "2026-01-13에 나온 v0.4.3의, 버전을 고정한 공식 문서다.",
         notClaim:
-          "Classic IR의 고정 label과 항상 같은 relevance 판정을 쓴다는 뜻은 아닙니다.",
+          "classic IR의 고정 label과 늘 같은 relevance 판정을 쓴다는 뜻은 아니다.",
         sectionId: "paper-ragas-precision",
       },
       {
@@ -189120,11 +189120,11 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://docs.ragas.io/en/v0.4.3/concepts/metrics/available_metrics/context_recall/",
         problem: "참조 답에 필요한 정보가 검색 문맥에서 빠졌는지 평가하는 문제",
         contribution:
-          "Reference claim 중 검색 문맥이 지지하는 비율로 context recall을 정의합니다.",
-        assumptions: "Reference와 claim 분해가 필요합니다.",
-        evidenceScope: "2026-01-13 릴리스 v0.4.3의 버전 고정 공식 문서입니다.",
+          "reference claim 가운데 검색 문맥이 지지하는 비율로 context recall을 정의한다.",
+        assumptions: "reference와 claim 분해가 필요하다.",
+        evidenceScope: "2026-01-13에 나온 v0.4.3의, 버전을 고정한 공식 문서다.",
         notClaim:
-          "Reference 없이 같은 LLM 기반 recall을 계산할 수 있다는 뜻은 아닙니다.",
+          "reference 없이 같은 LLM 기반 recall을 계산할 수 있다는 뜻은 아니다.",
         sectionId: "paper-ragas-recall",
       },
       {
@@ -189133,11 +189133,11 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "긴 문맥 안의 관련 정보 위치가 모델 활용률에 미치는 영향을 측정하는 문제",
         contribution:
-          "20문서 QA에서 GPT-3.5-Turbo의 index 0 정확도 75.8%와 index 9 정확도 53.8%를 보고합니다.",
-        assumptions: "논문의 모델·20문서 multi-document QA 설정을 전제합니다.",
-        evidenceScope: "arXiv 2307.03172 v3 Table 6의 저자 보고 결과입니다.",
+          "문서 20개 QA에서 GPT-3.5-Turbo의 index 0 정확도 75.8%와 index 9 정확도 53.8%를 보고한다.",
+        assumptions: "논문의 모델과 20문서 multi-document QA 설정을 전제한다.",
+        evidenceScope: "arXiv 2307.03172 v3 Table 6의 저자 보고 결과다.",
         notClaim:
-          "모든 모델에서 중요한 근거를 양끝에 두면 항상 최적이라는 뜻은 아닙니다.",
+          "모든 모델에서 중요한 근거를 양끝에 두는 것이 늘 최적이라는 뜻은 아니다.",
         sectionId: "paper-lost-middle",
       },
       {
@@ -189147,12 +189147,12 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "외부 non-parametric memory를 결합해 지식 집약 과제를 푸는 문제",
         contribution:
-          "Natural Questions에서 closed-book T5-11B+SSM EM 36.6과 RAG-Sequence EM 44.5를 보고합니다.",
+          "Natural Questions에서 closed-book T5-11B+SSM EM 36.6과 RAG-Sequence EM 44.5를 보고한다.",
         assumptions:
-          "논문의 Wikipedia index·retriever·generator와 평가 설정을 전제합니다.",
-        evidenceScope: "NeurIPS 2020 논문 Table 1의 저자 보고 결과입니다.",
+          "논문의 Wikipedia index·retriever·generator와 평가 설정을 전제한다.",
+        evidenceScope: "NeurIPS 2020 논문 Table 1의 저자 보고 결과다.",
         notClaim:
-          "모든 모델과 corpus에서 검색이 7.9%p를 더한다는 뜻은 아닙니다.",
+          "모든 모델과 corpus에서 검색이 7.9%p를 더한다는 뜻은 아니다.",
         sectionId: "paper-rag-original",
       },
       {
@@ -189162,11 +189162,11 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Long-form RAG에서 실제 검색과 oracle 문맥 사이의 격차를 통제해 측정하는 문제",
         contribution:
-          "CRUX DUC에서 DR+RankFirst Cov(y) 44.6과 oracle retrieval Cov(y) 64.6을 보고합니다.",
+          "CRUX DUC에서 DR+RankFirst Cov(y) 44.6과 oracle retrieval Cov(y) 64.6을 보고한다.",
         assumptions:
-          "사람 요약에서 파생한 필수 passage 집합과 DUC 요약 과제를 전제합니다.",
-        evidenceScope: "2025년 arXiv v1 Table 1의 저자 보고 결과입니다.",
-        notClaim: "QA 등 다른 과제에서도 20.0%p 차이가 난다는 뜻은 아닙니다.",
+          "사람이 쓴 요약에서 뽑은 필수 passage 집합과 DUC 요약 과제를 전제한다.",
+        evidenceScope: "2025년 arXiv v1 Table 1의 저자 보고 결과다.",
+        notClaim: "QA 같은 다른 과제에서도 20.0%p 차이가 난다는 뜻은 아니다.",
         sectionId: "paper-crux",
       },
     ],
@@ -193002,47 +193002,47 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/llm-monitoring-observability-and-drift": {
     entryNote:
-      "LLM 서빙 운영 글에서 SLI·error budget·burn rate를 다뤘다는 것과, prefill/decode·TTFT/ITL/TPOT 개념을 이미 안다고 가정합니다. 이 글은 그 SLI를 채우는 trace·token/latency·drift 신호 자체를 다룹니다.",
+      "LLM 서빙 운영 글에서 SLI·error budget·burn rate를 다뤘고, prefill/decode·TTFT/ITL/TPOT 개념은 이미 안다고 가정한다. 여기서는 그 SLI를 채우는 trace·token/latency·drift 신호 자체를 다룬다.",
     coreIdea:
-      "LLM 운영 관측은 무엇을 볼지(production/model/system/input/output 층)와 그 대상이 어떻게 변하는지(data/concept/performance drift)를 분리하고, request 하나가 남긴 trace span tree에서 token/latency 분해와 error 원인 분류를 끌어내는 구조입니다.",
+      "LLM 운영 관측은 무엇을 볼지(production/model/system/input/output 층)와 그 대상이 어떻게 변하는지(data/concept/performance drift)를 나누고, request 하나가 남긴 trace span tree에서 token/latency 분해와 error 원인 분류를 끌어내는 구조다.",
     assumedKnowledge: [
       {
         id: "llm-online-request-lifecycle",
-        role: "이 글의 trace span이 대응하는 요청 수명주기 단계를 제공합니다.",
+        role: "이 글의 trace span이 대응하는 요청 수명주기 단계를 준다.",
       },
       {
         id: "serving-latency-decomposition",
-        role: "TTFT·ITL·TPOT라는 시간 축 분해를 이미 전제하고, 이 글은 그 위에 소유 층 축을 더합니다.",
+        role: "TTFT·ITL·TPOT라는 시간 축 분해를 이미 전제하고, 여기서는 그 위에 누구 책임의 층이냐는 축을 더한다.",
       },
       {
         id: "slo-error-budget-burn-rate",
-        role: "error classification 결과가 최종적으로 흘러 들어가는 운영 판단 지표입니다.",
+        role: "error classification 결과가 마지막에 흘러 들어가는 운영 판단 지표다.",
       },
     ],
     introducedHere: [
       {
         id: "llm-monitoring-layers-taxonomy",
-        role: "관측 대상을 production/model/system/input/output 다섯 층으로 나누는 taxonomy를 소개합니다.",
+        role: "관측 대상을 production/model/system/input/output 다섯 층으로 나누는 taxonomy를 소개한다.",
       },
       {
         id: "llm-drift-taxonomy",
-        role: "data/concept/performance drift 세 종류와 그 관계를 정의합니다.",
+        role: "data/concept/performance drift 세 종류와 그 관계를 정의한다.",
       },
       {
         id: "distributed-tracing-and-llm-trace-types",
-        role: "distributed tracing·span 기본 개념과 LLM별 trace 종류, LLM observability를 소개합니다.",
+        role: "distributed tracing·span의 기본 개념, LLM용 trace 종류, LLM observability를 소개한다.",
       },
       {
         id: "token-and-latency-breakdown",
-        role: "token usage·throughput과 model/application latency breakdown을 소개합니다.",
+        role: "token usage·throughput과 model/application latency breakdown을 소개한다.",
       },
       {
         id: "gpu-and-queue-monitoring",
-        role: "GPU utilization/memory monitoring과 queue depth/time을 소개합니다.",
+        role: "GPU utilization/memory monitoring과 queue depth/time을 소개한다.",
       },
       {
         id: "error-classification-and-trace-sampling",
-        role: "trace sampling·error classification·production debugging을 하나의 조사 절차로 소개합니다.",
+        role: "trace sampling·error classification·production debugging을 조사 절차 하나로 묶어 소개한다.",
       },
     ],
     conceptExplanations: [
@@ -193050,61 +193050,61 @@ export const ARTICLE_LEARNING: Readonly<
         id: "llm-monitoring-layers-taxonomy",
         sectionId: "monitoring-layers",
         intuition:
-          "같은 '느려졌다'는 신고가 GPU 부족 때문일 수도, prompt가 길어진 탓일 수도 있어 층을 나눠야 원인을 좁힙니다.",
+          "'느려졌다'는 똑같은 신고도 GPU 부족 때문일 수 있고 길어진 prompt 탓일 수 있어, 층을 나눠야 원인이 좁혀진다.",
         workedExample:
-          "p95 latency 증가 시 system monitoring은 GPU utilization 92%를, input monitoring은 평균 prompt 길이 3배 증가를 각각 확인합니다.",
+          "p95 latency가 늘면 system monitoring은 GPU utilization 92%를, input monitoring은 평균 prompt 길이가 3배로 늘어난 것을 각각 확인한다.",
         boundary:
-          "층 하나만 보면 원인을 오판합니다. Production monitoring만으로는 model/system/input 중 무엇이 문제인지 알 수 없습니다.",
+          "층 하나만 보면 원인을 잘못 짚는다. Production monitoring만으로는 model/system/input 중 무엇이 문제인지 알 수 없다.",
       },
       {
         id: "llm-drift-taxonomy",
         sectionId: "drift-taxonomy",
         intuition:
-          "입력이 달라진 것(data drift)과 정답 기준이 달라진 것(concept drift)은 같은 '이상해졌다'는 느낌이지만 고치는 방법이 다릅니다.",
+          "입력이 달라진 것(data drift)과 정답 기준이 달라진 것(concept drift)은 똑같이 '이상해졌다'고 느껴지지만 고치는 방법은 다르다.",
         workedExample:
-          "Prompt 평균 길이가 200에서 600 token으로 늘면 data drift, 같은 질문의 기대 답 형식이 요약에서 단계별 설명으로 바뀌면 concept drift입니다.",
+          "평균 prompt 길이가 200에서 600 token으로 늘면 data drift, 같은 질문에 기대하는 답 형식이 요약에서 단계별 설명으로 바뀌면 concept drift다.",
         boundary:
-          "Data drift가 있어도 모델이 넓은 입력을 이미 잘 처리하면 performance drift는 나타나지 않을 수 있고, 반대로 drift 없이 evaluator noise만으로 성능 지표가 흔들릴 수 있습니다.",
+          "Data drift가 있어도 모델이 넓은 입력을 이미 잘 처리하면 performance drift는 나타나지 않을 수 있고, 거꾸로 drift 없이 evaluator noise만으로 성능 지표가 흔들릴 수도 있다.",
       },
       {
         id: "distributed-tracing-and-llm-trace-types",
         sectionId: "trace-tree",
         intuition:
-          "요청 하나를 '전체 8초'로만 보면 답이 안 나오고, retrieval·generation·tool 구간별로 나눠야 어디서 시간을 썼는지 보입니다.",
+          "요청을 '전체 8초'로만 보면 답이 나오지 않는다. retrieval·generation·tool 구간으로 나눠야 어디서 시간을 썼는지 보인다.",
         workedExample:
-          "코드 버그 조사 요청이 retrieval span(문서 검색) → generation span(원인 분석) → tool span(테스트 실행) → generation span(요약) 네 자식 span으로 중첩됩니다.",
+          "코드 버그 조사 요청은 retrieval span(문서 검색) → generation span(원인 분석) → tool span(테스트 실행) → generation span(요약)의 자식 span 넷이 중첩된 모습이다.",
         boundary:
-          "Span tree가 있어도 어느 span이 실패를 만들었는지 자동으로 분류되지는 않으며, error classification이 별도로 필요합니다.",
+          "Span tree가 있어도 어느 span이 실패를 만들었는지는 저절로 분류되지 않아 error classification이 따로 필요하다.",
       },
       {
         id: "token-and-latency-breakdown",
         sectionId: "token-latency-breakdown",
         intuition:
-          "같은 요청도 'GPU가 계산한 시간'과 '사용자가 실제로 기다린 시간'은 다른 숫자이고, 그 차이가 queue·network 오버헤드를 드러냅니다.",
+          "같은 요청에서도 'GPU가 계산한 시간'과 '사용자가 실제로 기다린 시간'은 다른 숫자이며, 그 차이가 queue·network 오버헤드를 드러낸다.",
         workedExample:
-          "Output 256 token, TTFT 0.4초, 전체 3.6초면 생성 구간 3.2초, throughput은 초당 80 token입니다.",
+          "Output 256 token, TTFT 0.4초, 전체 3.6초면 생성 구간은 3.2초이고 throughput은 초당 80 token이다.",
         boundary:
-          "Model latency breakdown이 그대로인데 application latency breakdown만 늘었다면 원인은 GPU가 아니라 gateway·queue 쪽에 있습니다.",
+          "Model latency breakdown은 그대로인데 application latency breakdown만 늘었다면 원인은 GPU가 아니라 gateway·queue 쪽에 있다.",
       },
       {
         id: "gpu-and-queue-monitoring",
         sectionId: "gpu-queue-monitoring",
         intuition:
-          "GPU가 바쁘다는 것과 메모리가 가득 찼다는 것은 다른 문제이고, 대기 줄이 길다는 것과 실제로 오래 기다렸다는 것도 다른 문제입니다.",
+          "GPU가 바쁜 것과 메모리가 가득 찬 것은 다른 문제이고, 대기 줄이 긴 것과 실제로 오래 기다린 것도 다른 문제다.",
         workedExample:
-          "Utilization 40%인데 KV cache가 메모리 90%를 차지하면, batch를 못 키워 GPU를 놀리고 있다는 뜻입니다.",
+          "Utilization이 40%인데 KV cache가 메모리의 90%를 차지하면, batch를 키우지 못해 GPU를 놀리고 있다는 뜻이다.",
         boundary:
-          "Queue depth가 늘어도 처리 속도가 함께 빨라지면 queue time은 늘지 않을 수 있어, 두 지표를 함께 봐야 합니다.",
+          "Queue depth가 늘어도 처리 속도가 함께 빨라지면 queue time은 늘지 않을 수 있어서 두 지표를 함께 봐야 한다.",
       },
       {
         id: "error-classification-and-trace-sampling",
         sectionId: "error-sampling-debugging",
         intuition:
-          "모든 요청의 trace를 다 저장하면 비용이 traffic만큼 커지므로 일부만 남기는데, 그 일부가 하필 드문 실패를 놓칠 수 있습니다.",
+          "모든 요청의 trace를 다 저장하면 비용이 traffic만큼 커지니 일부만 남기는데, 그 일부가 하필 드문 실패를 놓칠 수 있다.",
         workedExample:
-          "실패율 0.1%, sampling rate 5%, 요청 2,000건이면 그 실패를 한 번도 못 볼 확률이 약 90%이므로, error 발생 시 100% 강제 export하는 tail sampling을 함께 둡니다.",
+          "실패율 0.1%, sampling rate 5%, 요청 2,000건이면 그 실패를 한 번도 못 볼 확률이 약 90%이므로, error가 나면 100% 강제 export하는 tail sampling을 함께 둔다.",
         boundary:
-          "Error 분류와 trace tree로 원인 span을 찾는 것까지가 이 글의 범위이며, 자동 rollback·scale 같은 대응은 LLM 서빙 운영 글이 다룹니다.",
+          "Error 분류와 trace tree로 원인 span을 찾는 데까지가 이 글의 범위이며, 자동 rollback·scale 같은 대응은 LLM 서빙 운영 글이 다룬다.",
       },
     ],
     conceptStages: [
@@ -193143,7 +193143,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Production monitoring과 model monitoring의 관측 대상 차이를 한 문장으로 설명하세요.",
+          "Production monitoring과 model monitoring의 관측 대상은 어떻게 다른지 한 문장으로 설명해 보자.",
         answerChecklist: [
           "production은 서비스 전체",
           "model은 output 품질·분포로 좁힘",
@@ -193154,7 +193154,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Input monitoring 신호만으로 output 품질 저하를 증명할 수 없는 이유를 설명하세요.",
+          "Input monitoring 신호만으로 output 품질이 떨어졌다고 증명할 수 없는 이유는 무엇인가?",
         answerChecklist: [
           "input 분포 변화와 output 품질은 별개 층",
           "둘 다 봐야 인과 확인",
@@ -193165,7 +193165,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Data drift와 concept drift를 p(X), p(y|X) 중 무엇이 바뀌는지로 구분해 설명하세요.",
+          "Data drift와 concept drift는 p(X), p(y|X) 가운데 무엇이 바뀌느냐로 어떻게 구분되는가?",
         answerChecklist: ["data drift는 p(X)", "concept drift는 p(y|X)"],
         requiredConcepts: ["llm-drift-taxonomy"],
         sectionId: "drift-taxonomy",
@@ -193173,7 +193173,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Performance drift가 data drift·concept drift와 다른 축인 이유를 설명하세요.",
+          "Performance drift가 data drift·concept drift와 다른 축인 이유는 무엇인가?",
         answerChecklist: [
           "performance drift는 실제 측정된 결과",
           "drift 없이도 흔들릴 수 있음",
@@ -193184,7 +193184,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Trace span이 parent span id로 tree를 이루는 이유를 설명하세요.",
+          "Trace span이 parent span id로 tree를 이루는 이유는 무엇인가?",
         answerChecklist: [
           "같은 trace id 공유",
           "parent-child로 중첩 구조 표현",
@@ -193195,7 +193195,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Model latency breakdown과 application latency breakdown의 차이를 설명하세요.",
+          "Model latency breakdown과 application latency breakdown은 어떻게 다른가?",
         answerChecklist: [
           "model은 GPU 계산만",
           "application은 queue·network까지 포함",
@@ -193206,7 +193206,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Retrieval 80ms, generation 220ms, tool 480ms, generation 900ms인 요청에서 GPU utilization은 정상인데 queue time만 늘었다면 어느 층·어느 span을 먼저 조사해야 하는지 근거를 들어 설명하세요.",
+          "Retrieval 80ms, generation 220ms, tool 480ms, generation 900ms인 요청에서 GPU utilization은 정상인데 queue time만 늘었다면 어느 층, 어느 span을 먼저 조사해야 하는지 근거를 들어 설명해 보자.",
         answerChecklist: [
           "system monitoring의 queue time",
           "request span 앞부분(TTFT 이전)",
@@ -193221,7 +193221,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실패율 0.1%, sampling rate 5%, 요청 2,000건일 때 균일 sampling만으로 그 실패를 놓칠 확률을 근사식으로 계산하고, 이 결과가 왜 tail sampling을 추가로 요구하는지 설명하세요.",
+          "실패율 0.1%, sampling rate 5%, 요청 2,000건일 때 균일 sampling만으로 그 실패를 놓칠 확률은 근사식으로 얼마이며, 왜 tail sampling이 추가로 필요한가?",
         answerChecklist: [
           "(1-p·r)^N 계산",
           "약 90%",
@@ -193233,7 +193233,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Output token 수가 그대로인데 model latency breakdown은 그대로이고 application latency breakdown만 늘었을 때, data drift·concept drift·performance drift 중 무엇을 먼저 배제할 수 있는지와 그 이유를 설명하세요.",
+          "Output token 수는 그대로이고 model latency breakdown도 그대로인데 application latency breakdown만 늘었다면, data drift·concept drift·performance drift 중 무엇을 먼저 배제할 수 있고 그 이유는 무엇인가?",
         answerChecklist: [
           "model 자체 계산 시간은 그대로",
           "drift보다 infra/queue 원인 우선 조사",
@@ -193245,7 +193245,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Error classification 결과 timeout 비율이 급증했다고 할 때, 이 신호가 SLO error budget burn rate와 어떻게 연결되는지, 그리고 이 글과 LLM 서빙 운영 글의 책임 경계를 설명하세요.",
+          "Error classification 결과 timeout 비율이 급증했다면 이 신호는 SLO error budget burn rate와 어떻게 이어지는가? 그리고 이 글과 LLM 서빙 운영 글의 책임 경계는 어디인가?",
         answerChecklist: [
           "timeout이 bad event로 집계",
           "burn rate 계산에 투입",
@@ -193260,29 +193260,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "OpenTelemetry · Traces (공식 문서)",
         href: "https://opentelemetry.io/docs/concepts/signals/traces/",
         problem:
-          "여러 component를 거치는 요청의 실행 경로를 vendor-neutral하게 계측하고 표현해야 합니다.",
+          "여러 component를 지나는 요청의 실행 경로를 vendor에 매이지 않게 계측하고 표현해야 한다.",
         contribution:
-          "Trace를 요청의 경로로, span을 그 경로의 작업 단위로 정의하고 parent span id로 부모-자식 tree를 표현하는 표준 data model을 제공합니다.",
+          "Trace를 요청의 경로로, span을 그 경로의 작업 단위로 정의하고 parent span id로 부모-자식 tree를 표현하는 표준 data model을 제공한다.",
         assumptions:
-          "계측 대상 system이 trace id·span id를 요청 전파 경로 전체에서 일관되게 전달한다고 가정합니다.",
+          "계측 대상 system이 trace id·span id를 요청 전파 경로 전체에서 일관되게 넘긴다고 가정한다.",
         evidenceScope:
-          "공식 사양 문서이며 특정 vendor 구현이 아닌 개념·data model 정의입니다.",
+          "공식 사양 문서이며 특정 vendor 구현이 아닌 개념·data model 정의다.",
         notClaim:
-          "어떤 span 구조가 LLM 애플리케이션에 '올바른지'는 규정하지 않으며, 이 글의 request/generation/tool/retrieval 구분은 이 표준 위에 얹은 도메인별 관례입니다.",
+          "어떤 span 구조가 LLM 애플리케이션에 '올바른지'는 정하지 않으며, 이 글의 request/generation/tool/retrieval 구분은 이 표준 위에 얹은 도메인별 관례다.",
         sectionId: "trace-tree",
       },
       {
         title: "Langfuse · Observability Data Model (공식 문서)",
         href: "https://langfuse.com/docs/observability/data-model",
         problem:
-          "LLM 애플리케이션의 실행(호출·retrieval·tool 사용)을 하나의 요청 단위로 어떻게 구조화해 남길지 정의해야 합니다.",
+          "LLM 애플리케이션의 실행(호출·retrieval·tool 사용)을 요청 하나 단위로 어떻게 구조화해 남길지 정해야 한다.",
         contribution:
-          "Trace를 같은 trace id를 공유하는 observation의 논리적 그룹으로, observation이 애플리케이션 구조를 반영해 중첩될 수 있다고 정의합니다.",
+          "Trace를 같은 trace id를 공유하는 observation의 논리적 그룹으로 정의하고, observation은 애플리케이션 구조를 따라 중첩될 수 있다고 한다.",
         assumptions:
-          "SDK가 각 LLM 호출·tool 호출·retrieval 단계를 observation으로 명시적으로 감싼다고 가정합니다.",
-        evidenceScope: "공식 제품 문서이며 Langfuse 구현 기준의 용어입니다.",
+          "SDK가 LLM 호출·tool 호출·retrieval 단계를 observation으로 명시해 감싼다고 가정한다.",
+        evidenceScope: "공식 제품 문서이며 Langfuse 구현 기준의 용어다.",
         notClaim:
-          "이 글의 request/generation/agent/tool/retrieval trace 이름은 Langfuse의 정확한 API 명칭이 아니라 그 nested 구조를 일반화한 표현이며, 모든 LLM observability 도구가 같은 용어를 쓴다고 주장하지 않습니다.",
+          "이 글의 request/generation/agent/tool/retrieval trace 이름은 Langfuse의 정확한 API 명칭이 아니라 그 중첩 구조를 일반화한 표현이며, 모든 LLM observability 도구가 같은 용어를 쓴다고 주장하지 않는다.",
         sectionId: "trace-tree",
       },
       {
@@ -193290,15 +193290,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Gama, Žliobaitė, Bifet, Pechenizkiy, Bouchachia · A Survey on Concept Drift Adaptation (ACM Computing Surveys, 2014)",
         href: "https://doi.org/10.1145/2523813",
         problem:
-          "온라인 지도학습에서 입력-목표 관계가 시간에 따라 변하는 현상을 어떻게 정식화하고 대응할지 정리해야 합니다.",
+          "온라인 지도학습에서 입력과 목표의 관계가 시간에 따라 변하는 현상을 어떻게 정식화하고 대응할지 정리해야 한다.",
         contribution:
-          "결합분포 p(X,y) 비교로 입력 분포만 바뀌는 virtual drift와 조건부 관계가 바뀌는 real concept drift를 구분하고, 적응 전략을 분류·평가하는 방법론을 제시합니다.",
+          "결합분포 p(X,y)를 비교해 입력 분포만 바뀌는 virtual drift와 조건부 관계가 바뀌는 real concept drift를 구분하고, 적응 전략을 분류·평가하는 방법론을 내놓는다.",
         assumptions:
-          "온라인 지도학습 세팅에서 정답 label을 관측할 수 있거나 근사할 수 있다고 가정합니다.",
+          "온라인 지도학습 환경에서 정답 label을 관측하거나 근사할 수 있다고 가정한다.",
         evidenceScope:
-          "여러 적응 알고리즘·평가 방법론을 정리한 survey 논문의 자기보고 분류입니다.",
+          "여러 적응 알고리즘·평가 방법론을 정리한 survey 논문의 자기보고 분류다.",
         notClaim:
-          "특정 model·데이터셋에서 drift가 실제로 발생하는지, 또는 이 글의 data/concept drift 용어가 논문의 virtual/real drift와 100% 동일 범위인지는 보장하지 않습니다.",
+          "특정 model·데이터셋에서 drift가 실제로 일어나는지, 또는 이 글의 data/concept drift 용어가 논문의 virtual/real drift와 100% 같은 범위인지는 보장하지 않는다.",
         sectionId: "drift-taxonomy",
       },
     ],
@@ -193875,43 +193875,43 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/llm-application-caching": {
     entryNote:
-      "LLM 온라인 요청 수명주기, embedding similarity의 해석 경계, RAG의 knowledge base를 이미 안다고 가정합니다. 이 글은 그 위에 애플리케이션이 두는 캐시 자체를 다룹니다.",
+      "LLM 온라인 요청 수명주기, embedding similarity의 해석 경계, RAG의 knowledge base는 이미 안다고 가정한다. 여기서는 그 위에 애플리케이션이 두는 캐시 자체를 다룬다.",
     coreIdea:
-      "Application cache는 '무엇을 캐싱하는가'(exact-match/semantic/retrieval/embedding/tool result)와 '언제 그 값을 믿을 수 있는가'(key·invalidation·TTL·staleness)를 분리하고, 그 결과를 hit/miss/hit rate로 측정하며 warming과 LRU eviction으로 수명을 관리하는 구조입니다.",
+      "Application cache는 '무엇을 캐싱하는가'(exact-match/semantic/retrieval/embedding/tool result)와 '언제 그 값을 믿을 수 있는가'(key·invalidation·TTL·staleness)를 나누고, 결과를 hit/miss/hit rate로 재며, warming과 LRU eviction으로 수명을 관리하는 구조다.",
     assumedKnowledge: [
       {
         id: "llm-online-request-lifecycle",
-        role: "캐시 lookup이 끼어드는 요청 수명주기 단계를 제공합니다.",
+        role: "캐시 lookup이 끼어드는 요청 수명주기 단계를 준다.",
       },
       {
         id: "embedding-similarity-score-boundary",
-        role: "Semantic cache의 유사도 판정이 기대는 해석 경계를 제공합니다.",
+        role: "Semantic cache의 유사도 판정이 기대는 해석 경계를 준다.",
       },
       {
         id: "rag-knowledge-base",
-        role: "Retrieval cache가 결과를 저장하는 대상 저장소를 제공합니다.",
+        role: "Retrieval cache가 결과를 저장하는 대상 저장소를 준다.",
       },
     ],
     introducedHere: [
       {
         id: "application-cache-taxonomy",
-        role: "무엇을 캐싱하는가로 나눈 다섯 종류의 application cache를 소개합니다.",
+        role: "무엇을 캐싱하느냐로 나눈 다섯 종류의 application cache를 소개한다.",
       },
       {
         id: "semantic-cache-similarity-threshold",
-        role: "Semantic cache의 hit 판정 threshold와 그 trade-off를 소개합니다.",
+        role: "Semantic cache의 hit 판정 threshold와 그 trade-off를 소개한다.",
       },
       {
         id: "cache-key-invalidation-ttl-and-staleness",
-        role: "Cache key·invalidation·TTL·staleness를 하나의 수명 관리 개념으로 소개합니다.",
+        role: "Cache key·invalidation·TTL·staleness를 수명 관리 개념 하나로 묶어 소개한다.",
       },
       {
         id: "cache-hit-miss-and-hit-rate-formula",
-        role: "Cache hit·miss 정의와 hit rate 계산식을 소개합니다.",
+        role: "Cache hit·miss의 정의와 hit rate 계산식을 소개한다.",
       },
       {
         id: "cache-warming-and-lru-eviction",
-        role: "Cache warming과 LRU eviction을 채움/비움 절차로 소개합니다.",
+        role: "Cache warming과 LRU eviction을 채우고 비우는 절차로 소개한다.",
       },
     ],
     conceptExplanations: [
@@ -193919,51 +193919,51 @@ export const ARTICLE_LEARNING: Readonly<
         id: "application-cache-taxonomy",
         sectionId: "cache-taxonomy",
         intuition:
-          "같은 '캐시'라도 문자열이 같은지, 의미가 비슷한지, 검색 결과인지, 도구 결과인지에 따라 저장 대상과 판정 기준이 완전히 다릅니다.",
+          "이름이 같은 '캐시'라도 문자열이 같은지, 뜻이 비슷한지, 검색 결과인지, 도구 결과인지에 따라 저장 대상과 판정 기준이 완전히 다르다.",
         workedExample:
-          "같은 좌표로 날씨를 두 번 물으면 tool result cache가 API 재호출 없이 저장된 응답을 돌려주지만, 이는 semantic cache의 유사도 판정과는 무관한 별개의 저장소입니다.",
+          "같은 좌표의 날씨를 두 번 물으면 tool result cache는 API를 다시 부르지 않고 저장한 응답을 돌려주는데, 이는 semantic cache의 유사도 판정과 무관한 별개의 저장소다.",
         boundary:
-          "다섯 종류를 구분하지 않고 '캐시'라고만 하면 무효화 조건과 부수 효과 확인 여부를 놓치기 쉽습니다.",
+          "다섯 종류를 가르지 않고 '캐시'라고만 하면 무효화 조건과 부수 효과 확인을 놓치기 쉽다.",
       },
       {
         id: "semantic-cache-similarity-threshold",
         sectionId: "semantic-threshold",
         intuition:
-          "Threshold를 낮추면 더 많은 질문이 '비슷하다'고 인정되지만, 표현만 비슷하고 의도는 다른 질문까지 같은 답을 돌려줄 위험이 함께 커집니다.",
+          "Threshold를 낮추면 '비슷하다'고 인정되는 질문은 늘지만, 표현만 비슷하고 의도가 다른 질문에까지 같은 답을 줄 위험이 함께 커진다.",
         workedExample:
-          "Threshold 0.95에서 “서울 인구는?”과 “서울 면적은?”처럼 문장 구조는 비슷하지만 정답이 다른 질문이 잘못 hit될 수 있습니다.",
+          "Threshold 0.95에서도 “서울 인구는?”과 “서울 면적은?”처럼 문장 구조는 비슷하지만 정답이 다른 질문이 잘못 hit될 수 있다.",
         boundary:
-          "정답이 문맥마다 달라지는 질문은 threshold를 아무리 높여도 오답 위험이 완전히 사라지지 않습니다.",
+          "정답이 문맥마다 달라지는 질문은 threshold를 아무리 높여도 오답 위험이 완전히 사라지지 않는다.",
       },
       {
         id: "cache-key-invalidation-ttl-and-staleness",
         sectionId: "cache-key-ttl-staleness",
         intuition:
-          "Key에 조건을 덜 넣으면 hit rate는 오르지만 다른 조건의 답을 잘못 돌려주고, TTL을 짧게 잡으면 staleness는 줄지만 hit rate도 함께 줄어듭니다.",
+          "Key에 조건을 덜 넣으면 hit rate는 오르지만 다른 조건의 답을 잘못 돌려주고, TTL을 짧게 잡으면 staleness는 줄지만 hit rate도 함께 내려간다.",
         workedExample:
-          "환율 조회 결과는 TTL 5분으로 짧게, 회사 소개 문서는 TTL 3일로 길게 잡아 staleness 위험과 hit rate를 값의 변동성에 맞춥니다.",
+          "환율 조회 결과는 TTL 5분으로 짧게, 회사 소개 문서는 TTL 3일로 길게 잡아 staleness 위험과 hit rate를 값이 바뀌는 정도에 맞춘다.",
         boundary:
-          "TTL만으로는 TTL이 끝나기 전에 원본이 바뀌는 경우를 막지 못해 명시적 invalidation과 함께 써야 합니다.",
+          "TTL만으로는 수명이 끝나기 전에 원본이 바뀌는 경우를 막지 못해 명시적 invalidation을 함께 써야 한다.",
       },
       {
         id: "cache-hit-miss-and-hit-rate-formula",
         sectionId: "hit-miss-rate",
         intuition:
-          "Hit rate 하나만 보면 오르는 이유(threshold 완화, TTL 연장)가 오답률·staleness를 함께 올리는 대가로 오른 것인지 알 수 없습니다.",
+          "Hit rate 하나만 봐서는 그것이 오른 까닭(threshold 완화, TTL 연장)이 오답률·staleness를 함께 올린 대가인지 알 수 없다.",
         workedExample:
-          "하루 10,000건 중 6,200건이 hit이면 hit rate는 62%이며, 이 값은 threshold·TTL을 바꿀 때마다 다시 재봐야 합니다.",
+          "하루 10,000건 가운데 6,200건이 hit이면 hit rate는 62%이며, threshold·TTL을 바꿀 때마다 다시 재야 하는 값이다.",
         boundary:
-          "여러 캐시 종류를 합쳐서 센 hit rate와 종류별로 따로 센 hit rate는 다른 숫자이므로 어느 쪽인지 명시해야 비교할 수 있습니다.",
+          "여러 캐시 종류를 합쳐 센 hit rate와 종류별로 따로 센 hit rate는 다른 숫자라, 어느 쪽인지 밝혀야 비교할 수 있다.",
       },
       {
         id: "cache-warming-and-lru-eviction",
         sectionId: "warming-eviction",
         intuition:
-          "Warming은 캐시가 비어 있는 시작 구간을 줄이는 절차이고, LRU는 캐시가 가득 찼을 때 무엇을 먼저 지울지 정하는 정책으로 서로 반대 방향입니다.",
+          "Warming은 캐시가 빈 시작 구간을 줄이는 절차이고 LRU는 캐시가 가득 찼을 때 무엇부터 지울지 정하는 정책이라 방향이 서로 반대다.",
         workedExample:
-          "배포 직후 자주 묻는 질문 100개를 미리 실행해 두어도(warming), 그 항목들이 오래 조회되지 않으면 LRU에 의해 그대로 밀려날 수 있습니다.",
+          "배포 직후 자주 묻는 질문 100개를 미리 실행해 두어도(warming) 그 항목이 오래 조회되지 않으면 LRU가 그대로 밀어낼 수 있다.",
         boundary:
-          "가끔 쓰이지만 반드시 남아야 하는 항목도 LRU 기준으로는 먼저 밀려날 수 있어 무조건 LRU만으로 충분하지 않습니다.",
+          "가끔 쓰이지만 반드시 남아야 하는 항목도 LRU 기준으로는 먼저 밀려날 수 있어서 LRU 하나만으로는 충분하지 않다.",
       },
     ],
     conceptStages: [
@@ -193997,7 +193997,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Exact-match cache와 semantic cache가 같은 요청을 hit으로 인정하는 기준이 어떻게 다른지 설명하세요.",
+          "Exact-match cache와 semantic cache가 요청을 hit으로 인정하는 기준은 어떻게 다른가?",
         answerChecklist: [
           "exact-match는 문자열 완전 일치",
           "semantic은 embedding 유사도",
@@ -194008,7 +194008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tool result cache가 다른 네 종류의 캐시와 다르게 추가로 확인해야 하는 것이 무엇인지 설명하세요.",
+          "Tool result cache가 다른 네 종류와 달리 추가로 확인해야 하는 것은 무엇인가?",
         answerChecklist: [
           "부수 효과(side effect) 유무",
           "결제·주문처럼 반복 실행이 위험한 호출은 캐싱하면 안 됨",
@@ -194019,7 +194019,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Semantic cache threshold를 낮추면 hit rate와 오답 위험이 각각 어떻게 바뀌는지 설명하세요.",
+          "Semantic cache threshold를 낮추면 hit rate와 오답 위험은 각각 어떻게 바뀌는가?",
         answerChecklist: ["hit rate 상승", "오답(잘못된 hit) 위험도 상승"],
         requiredConcepts: ["semantic-cache-similarity-threshold"],
         sectionId: "semantic-threshold",
@@ -194027,7 +194027,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cache key에 model이나 생성 옵션을 빠뜨리면 어떤 문제가 생기는지 설명하세요.",
+          "Cache key에서 model이나 생성 옵션을 빠뜨리면 어떤 문제가 생기는가?",
         answerChecklist: [
           "다른 조건의 응답을 같은 값으로 잘못 반환",
           "key가 요청을 재현하는 조건을 모두 담지 못함",
@@ -194038,7 +194038,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TTL을 짧게 잡을 때와 길게 잡을 때 각각 무엇이 줄고 무엇이 늘어나는지 설명하세요.",
+          "TTL을 짧게 잡을 때와 길게 잡을 때 각각 무엇이 줄고 무엇이 늘어나는가?",
         answerChecklist: ["짧으면 staleness 감소·hit rate 감소", "길면 반대"],
         requiredConcepts: ["cache-key-invalidation-ttl-and-staleness"],
         sectionId: "cache-key-ttl-staleness",
@@ -194046,7 +194046,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cache warming과 LRU eviction이 서로 반대 방향의 절차인 이유를 설명하세요.",
+          "Cache warming과 LRU eviction이 서로 반대 방향의 절차인 이유는 무엇인가?",
         answerChecklist: ["warming은 채우는 시점", "LRU는 비우는 순서"],
         requiredConcepts: ["cache-warming-and-lru-eviction"],
         sectionId: "warming-eviction",
@@ -194054,7 +194054,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "하루 10,000건 요청 중 hit이 6,200건일 때 hit rate를 계산하고, 이 값만 보고 threshold를 낮추는 판단을 내리면 안 되는 이유를 설명하세요.",
+          "하루 10,000건 요청 가운데 hit이 6,200건이면 hit rate는 얼마이며, 이 값만 보고 threshold를 낮춰서는 안 되는 이유는 무엇인가?",
         answerChecklist: [
           "hit rate 62% 계산",
           "threshold 완화는 오답 위험도 함께 키움",
@@ -194068,7 +194068,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "환율처럼 자주 바뀌는 값을 담은 tool result cache와 회사 소개 문서를 담은 retrieval cache에 서로 다른 TTL을 잡아야 하는 이유를, staleness와 hit rate trade-off로 설명하세요.",
+          "환율처럼 자주 바뀌는 값을 담은 tool result cache와 회사 소개 문서를 담은 retrieval cache에 서로 다른 TTL을 잡아야 하는 이유를 staleness와 hit rate의 trade-off로 설명해 보자.",
         answerChecklist: [
           "변동성 높은 값은 TTL 짧게",
           "변동성 낮은 값은 TTL 길게",
@@ -194083,7 +194083,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Semantic cache가 GPU 안의 automatic prefix cache scope(KV cache)와 같은 '캐시'라는 이름을 쓰지만 다른 층인 이유를 설명하세요.",
+          "Semantic cache가 GPU 안의 automatic prefix cache scope(KV cache)와 '캐시'라는 이름은 같아도 다른 층인 이유는 무엇인가?",
         answerChecklist: [
           "application cache는 LLM 호출 자체를 건너뜀",
           "prefix cache는 GPU 안 KV 값 재사용",
@@ -194095,7 +194095,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cache warming으로 채운 항목이 LRU에 의해 밀려나는 상황이 어떤 조건에서 발생하는지, 그리고 이것이 warming의 실패를 뜻하는지 설명하세요.",
+          "Cache warming으로 채운 항목이 LRU에 밀려나는 상황은 어떤 조건에서 생기며, 그것은 warming이 실패했다는 뜻일까?",
         answerChecklist: [
           "warming한 항목이 오래 조회되지 않으면 LRU 대상",
           "예상 트래픽이 틀렸을 가능성",
@@ -194109,15 +194109,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Zilliz · GPTCache (공식 문서)",
         href: "https://github.com/zilliztech/GPTCache",
         problem:
-          "LLM 호출마다 비용과 지연이 크므로, 문자열이 완전히 같지 않아도 의미가 비슷한 요청을 재사용할 방법이 필요합니다.",
+          "LLM 호출마다 비용과 지연이 크므로, 문자열이 완전히 같지 않아도 뜻이 비슷한 요청을 다시 쓸 방법이 필요하다.",
         contribution:
-          "Embedding과 vector store 기반 similarity search로 semantic cache를 구현하고, hit ratio·recall을 구분해 캐시 효과를 측정하는 방법을 제시합니다.",
+          "Embedding과 vector store 기반 similarity search로 semantic cache를 구현하고, hit ratio와 recall을 구분해 캐시 효과를 재는 방법을 내놓는다.",
         assumptions:
-          "사용자 접근 패턴에 data locality(자주 묻는 질문이 반복됨)가 있다고 가정합니다.",
+          "사용자의 접근 패턴에 data locality(자주 묻는 질문이 되풀이됨)가 있다고 가정한다.",
         evidenceScope:
-          "공식 프로젝트 문서이며 이 프로젝트 구현 기준의 용어와 동작입니다.",
+          "공식 프로젝트 문서이며 이 프로젝트 구현 기준의 용어와 동작이다.",
         notClaim:
-          "특정 similarity_threshold 값이 모든 도메인에 맞는다고 보장하지 않으며, false positive·false negative가 발생할 수 있음을 스스로 명시합니다.",
+          "특정 similarity_threshold 값이 모든 도메인에 맞는다고 보장하지 않으며, false positive·false negative가 생길 수 있다고 스스로 밝힌다.",
         sectionId: "semantic-threshold",
       },
       {
@@ -194125,54 +194125,54 @@ export const ARTICLE_LEARNING: Readonly<
           "Belady · A Study of Replacement Algorithms for a Virtual-Storage Computer (IBM Systems Journal, 1966)",
         href: "https://doi.org/10.1147/sj.52.0078",
         problem:
-          "캐시(가상 기억장치의 page)가 가득 찼을 때 무엇을 내보낼지 정하는 replacement 알고리즘을 비교하고 평가 기준을 세워야 합니다.",
+          "캐시(가상 기억장치의 page)가 가득 찼을 때 무엇을 내보낼지 정하는 replacement 알고리즘을 비교하고 평가 기준을 세워야 한다.",
         contribution:
-          "여러 실용 replacement 알고리즘과, 미래 참조를 완벽히 아는 이상적 최적 알고리즘(Belady's algorithm)을 함께 제시해 LRU 같은 실제 알고리즘의 성능을 비교할 기준선을 만듭니다.",
+          "여러 실용 replacement 알고리즘과, 미래의 참조를 완벽히 아는 이상적 최적 알고리즘(Belady's algorithm)을 함께 내놓아 LRU 같은 실제 알고리즘의 성능을 비교할 기준선을 만든다.",
         assumptions:
-          "가상 기억장치의 page 참조열이라는 당시 환경을 전제로 하며, 이 글은 그 알고리즘을 일반 캐시 eviction 정책으로 재사용합니다.",
+          "가상 기억장치의 page 참조열이라는 당시 환경을 전제로 하며, 이 글은 그 알고리즘을 일반 캐시 eviction 정책으로 다시 쓴다.",
         evidenceScope:
-          "1966년 IBM Systems Journal에 실린 원 논문의 알고리즘·실험 비교입니다.",
+          "1966년 IBM Systems Journal에 실린 원 논문의 알고리즘·실험 비교다.",
         notClaim:
-          "이상적 최적 알고리즘은 미래를 알아야 하므로 실제 시스템에 그대로 쓸 수 없다는 한계를 논문 스스로 명시합니다.",
+          "이상적 최적 알고리즘은 미래를 알아야 해서 실제 시스템에 그대로 쓸 수 없다는 한계를 논문 스스로 밝힌다.",
         sectionId: "warming-eviction",
       },
     ],
   },
   "ai/llm-gateway-and-model-routing": {
     entryNote:
-      "LLM 온라인 요청 수명주기와, LLM 서빙 운영 글의 capability-first model routing·deadline-owned retry budget을 이미 안다고 가정합니다. 이 글은 그 운영 정책이 기대는 gateway·routing·cascade·fallback 개념 자체를 다룹니다.",
+      "LLM 온라인 요청 수명주기와, LLM 서빙 운영 글의 capability-first model routing·deadline-owned retry budget은 이미 안다고 가정한다. 여기서는 그 운영 정책이 기대는 gateway·routing·cascade·fallback 개념 자체를 다룬다.",
     coreIdea:
-      "LLM gateway는 provider별 API 차이를 unified API로 감추고, 그 뒤의 model router는 load·latency·cost·capability·policy 다섯 기준으로 후보를 고르며, cascade는 확신도가 낮을 때만, fallback은 실행이 실패했을 때만 다른 model로 넘어간다는 점에서 서로 다른 신호에 반응하는 구조입니다.",
+      "LLM gateway는 provider마다 다른 API를 unified API로 감추고, 그 뒤의 model router는 load·latency·cost·capability·policy 다섯 기준으로 후보를 고른다. Cascade는 확신도가 낮을 때만, fallback은 실행이 실패했을 때만 다른 model로 넘어가므로 둘은 서로 다른 신호에 반응하는 구조다.",
     assumedKnowledge: [
       {
         id: "llm-online-request-lifecycle",
-        role: "Gateway가 요청을 전달하기 전 자리 잡는 수명주기 구조를 제공합니다.",
+        role: "Gateway가 요청을 전달하기 전에 자리 잡는 수명주기 구조를 준다.",
       },
       {
         id: "capability-first-model-routing",
-        role: "이 글의 routing 정책 taxonomy가 일반화하는 구체적 조합 사례입니다.",
+        role: "여기의 routing 정책 taxonomy가 일반화하는 구체적인 조합 사례다.",
       },
       {
         id: "deadline-owned-retry-budget",
-        role: "Fallback을 몇 번까지 허용할지 정하는 예산 정책을 제공합니다.",
+        role: "Fallback을 몇 번까지 허용할지 정하는 예산 정책을 준다.",
       },
     ],
     introducedHere: [
       {
         id: "llm-gateway-and-unified-api",
-        role: "LLM gateway·model endpoint·unified model API·provider abstraction을 소개합니다.",
+        role: "LLM gateway·model endpoint·unified model API·provider abstraction을 소개한다.",
       },
       {
         id: "routing-policy-taxonomy",
-        role: "Load/latency/cost/capability/policy-based routing과 model router를 소개합니다.",
+        role: "Load/latency/cost/capability/policy-based routing과 model router를 소개한다.",
       },
       {
         id: "model-cascade-and-confidence-escalation",
-        role: "Cascaded inference·model cascade·confidence-based escalation을 소개합니다.",
+        role: "Cascaded inference·model cascade·confidence-based escalation을 소개한다.",
       },
       {
         id: "fallback-model-and-provider-fallback",
-        role: "Fallback model과 provider fallback을 소개합니다.",
+        role: "Fallback model과 provider fallback을 소개한다.",
       },
     ],
     conceptExplanations: [
@@ -194180,41 +194180,41 @@ export const ARTICLE_LEARNING: Readonly<
         id: "llm-gateway-and-unified-api",
         sectionId: "gateway-unified-api",
         intuition:
-          "Provider마다 다른 API를 그대로 쓰면 애플리케이션 코드가 provider 수만큼 갈라지므로, gateway가 그 차이를 하나의 interface 뒤로 감춥니다.",
+          "Provider마다 다른 API를 그대로 쓰면 애플리케이션 코드가 provider 수만큼 갈라지니, gateway가 그 차이를 interface 하나 뒤에 감춘다.",
         workedExample:
-          "LiteLLM은 100개 이상의 provider를 OpenAI와 같은 요청·응답 형식으로 호출할 수 있게 하고, OpenRouter는 하나의 endpoint 뒤에서 수백 개 model을 routing합니다.",
+          "LiteLLM은 100개 이상의 provider를 OpenAI와 같은 요청·응답 형식으로 부르게 해 주고, OpenRouter는 endpoint 하나 뒤에서 수백 개 model을 routing한다.",
         boundary:
-          "Schema가 통일돼도 model의 실제 동작(context 길이, tool 지원)까지 같아지는 것은 아니어서 이 경계는 다음 절 routing 기준으로 이어집니다.",
+          "Schema가 통일돼도 model의 실제 동작(context 길이, tool 지원)까지 같아지지는 않으며, 이 경계가 다음 절의 routing 기준으로 이어진다.",
       },
       {
         id: "routing-policy-taxonomy",
         sectionId: "routing-policy-taxonomy",
         intuition:
-          "같은 '어떤 model을 고를까'라는 질문도 부하·지연·비용·능력·정책 중 무엇을 기준으로 삼느냐에 따라 다른 후보가 뽑힙니다.",
+          "같은 '어떤 model을 고를까'라는 물음도 부하·지연·비용·능력·정책 가운데 무엇을 기준으로 삼느냐에 따라 뽑히는 후보가 달라진다.",
         workedExample:
-          "provider A가 1M output token당 10달러, B가 3달러면 cost-aware routing은 B를 우선하지만, B가 필요한 context 길이를 지원하지 않으면 capability-aware routing이 먼저 B를 제외합니다.",
+          "Provider A가 1M output token당 10달러, B가 3달러면 cost-aware routing은 B를 먼저 고른다. 그런데 B가 필요한 context 길이를 지원하지 않으면 capability-aware routing이 앞서 B를 뺀다.",
         boundary:
-          "다섯 기준은 배타적이지 않아 실무에서는 여러 개를 겹쳐 쓰며, 순서를 잘못 두면(비용만 보고 능력을 안 봄) 수행할 수 없는 후보를 고를 수 있습니다.",
+          "다섯 기준은 배타적이지 않아 실무에서는 여러 개를 겹쳐 쓰는데, 순서를 잘못 두면(비용만 보고 능력을 안 봄) 수행할 수 없는 후보를 고를 수 있다.",
       },
       {
         id: "model-cascade-and-confidence-escalation",
         sectionId: "model-cascade",
         intuition:
-          "쉬운 요청까지 매번 가장 비싼 model을 쓰는 것은 낭비이므로, 저렴한 model의 확신도가 충분하면 거기서 멈추고 애매할 때만 넘어갑니다.",
+          "쉬운 요청까지 번번이 가장 비싼 model을 쓰면 낭비다. 싼 model의 확신도가 충분하면 거기서 멈추고 애매할 때만 넘어간다.",
         workedExample:
-          "FrugalGPT는 이런 cascade 구성으로 GPT-4 단독 사용 대비 최대 98% 비용을 줄이면서 비슷한 정확도를 유지하거나 같은 비용에서 정확도를 최대 4% 높일 수 있다고 보고합니다.",
+          "FrugalGPT는 이런 cascade 구성으로 GPT-4 단독 사용보다 비용을 최대 98% 줄이면서 비슷한 정확도를 유지하거나, 같은 비용에서 정확도를 최대 4% 높일 수 있다고 보고한다.",
         boundary:
-          "확신도 추정 자체가 부정확하면 쉬운 요청이 잘못 escalate되거나 어려운 요청이 낮은 단계에서 잘못 멈출 수 있습니다.",
+          "확신도 추정이 부정확하면 쉬운 요청이 잘못 escalate되거나 어려운 요청이 낮은 단계에서 잘못 멈출 수 있다.",
       },
       {
         id: "fallback-model-and-provider-fallback",
         sectionId: "fallback-model",
         intuition:
-          "Cascade는 확신도가 낮을 때 미리 다음 단계로 넘어가지만, fallback은 그 model이 실제로 실행에 실패했을 때만 반응합니다.",
+          "Cascade는 확신도가 낮을 때 미리 다음 단계로 넘어가지만, fallback은 그 model이 실제로 실행에 실패했을 때만 반응한다.",
         workedExample:
-          "주 model 호출이 timeout으로 실패하면 같은 unified API 뒤에 등록된 다른 provider의 model로 같은 요청을 다시 보냅니다.",
+          "주 model 호출이 timeout으로 실패하면 같은 unified API 뒤에 등록된 다른 provider의 model로 같은 요청을 다시 보낸다.",
         boundary:
-          "확신도가 낮다는 이유만으로는 fallback이 발동하지 않으며, 몇 번까지 허용할지는 별도의 retry budget 정책이 정합니다.",
+          "확신도가 낮다는 이유만으로는 fallback이 켜지지 않으며, 몇 번까지 허용할지는 별도의 retry budget 정책이 정한다.",
       },
     ],
     conceptStages: [
@@ -194243,7 +194243,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LLM gateway와 model endpoint의 관계를 한 문장으로 설명하세요.",
+          "LLM gateway와 model endpoint의 관계를 한 문장으로 설명해 보자.",
         answerChecklist: [
           "gateway는 중개 계층",
           "endpoint는 실제 provider API 주소",
@@ -194254,7 +194254,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Provider abstraction과 unified model API의 관계를 설명하세요.",
+          "Provider abstraction과 unified model API는 어떤 관계인가?",
         answerChecklist: [
           "abstraction은 schema 차이를 감추는 설계",
           "unified API는 그 결과물인 하나의 interface",
@@ -194265,7 +194265,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cost-aware routing만으로 model을 고르면 왜 위험할 수 있는지 설명하세요.",
+          "Cost-aware routing만으로 model을 고르면 왜 위험할 수 있을까?",
         answerChecklist: [
           "가장 저렴한 후보가 필요한 기능(context 길이 등)을 지원 못 할 수 있음",
           "capability-aware routing과 함께 써야 함",
@@ -194276,7 +194276,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Load-based routing과 latency-aware routing이 보는 신호가 각각 무엇인지 설명하세요.",
+          "Load-based routing과 latency-aware routing은 각각 무슨 신호를 보는가?",
         answerChecklist: [
           "load-based는 처리 중인 요청 수·큐 길이",
           "latency-aware는 최근 응답 시간",
@@ -194287,7 +194287,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Model cascade에서 상위 model을 호출하지 않고 넘어가는 조건을 설명하세요.",
+          "Model cascade에서 상위 model을 부르지 않고 멈추는 조건은 무엇인가?",
         answerChecklist: [
           "저렴한 model의 확신도가 threshold 이상이면 상위 model 호출 생략",
           "확신도가 낮을 때만 다음 단계로 escalate",
@@ -194298,7 +194298,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fallback model이 발동하는 조건과 cascade가 다음 단계로 넘어가는 조건이 어떻게 다른지 설명하세요.",
+          "Fallback model이 켜지는 조건은 cascade가 다음 단계로 넘어가는 조건과 어떻게 다른가?",
         answerChecklist: [
           "fallback은 실행 실패(timeout·rate limit·5xx)",
           "cascade는 확신도가 threshold 미만",
@@ -194312,7 +194312,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cascade 3단계(비용 c1<c2<c3)에서 요청의 70%가 1단계에서 확신도 기준을 넘겨 멈추고, 나머지가 2단계에서 멈춘다고 할 때 평균 비용이 c3 단독 사용보다 왜 낮아지는지 설명하세요.",
+          "Cascade 3단계(비용 c1<c2<c3)에서 요청의 70%는 1단계에서 확신도 기준을 넘겨 멈추고 나머지는 2단계에서 멈춘다면, 평균 비용이 c3만 쓸 때보다 낮아지는 이유는 무엇인가?",
         answerChecklist: [
           "대부분 요청이 저비용 단계에서 멈춤",
           "실제 호출한 단계까지의 비용만 합산",
@@ -194324,7 +194324,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Capability-first model routing이 이 글의 다섯 routing 기준 중 무엇을 먼저 적용하고 무엇을 나중에 적용하는 조합인지 설명하세요.",
+          "Capability-first model routing은 이 글의 다섯 routing 기준 가운데 무엇을 먼저, 무엇을 나중에 적용하는 조합인가?",
         answerChecklist: [
           "capability-aware routing으로 먼저 필터링",
           "이후 health·queue·cost 등으로 순위화",
@@ -194335,7 +194335,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Provider fallback이 발생했을 때 애플리케이션 코드가 그대로 유지될 수 있는 이유와, 그럼에도 남는 위험을 unified API·provider abstraction 개념으로 설명하세요.",
+          "Provider fallback이 일어나도 애플리케이션 코드가 그대로일 수 있는 이유와 그럼에도 남는 위험을 unified API·provider abstraction 개념으로 설명해 보자.",
         answerChecklist: [
           "unified API 덕분에 호출 코드는 동일",
           "provider abstraction은 schema만 통일",
@@ -194350,7 +194350,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Deadline-owned retry budget이 fallback model 개념과 어떤 관계인지, 그리고 이 글과 LLM 서빙 운영 글의 책임 경계를 설명하세요.",
+          "Deadline-owned retry budget과 fallback model 개념의 관계, 그리고 이 글과 LLM 서빙 운영 글이 맡는 범위의 경계를 설명해 보자.",
         answerChecklist: [
           "fallback을 몇 번·얼마나 허용할지는 retry budget이 정함",
           "이 글은 fallback 개념 자체",
@@ -194365,29 +194365,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "LiteLLM · Routing (공식 문서)",
         href: "https://docs.litellm.ai/docs/routing",
         problem:
-          "여러 provider·deployment에 걸쳐 하나의 model alias 뒤에서 무엇을 기준으로 실제 호출 대상을 고를지 정해야 합니다.",
+          "여러 provider·deployment에 걸친 model alias 하나 뒤에서 무엇을 기준으로 실제 호출 대상을 고를지 정해야 한다.",
         contribution:
-          "Latency-based, cost-based, usage-based, least-busy 같은 여러 routing 전략을 제공하고 각 전략이 보는 신호(응답 시간, 가격, 현재 사용량, 진행 중인 요청 수)를 정의합니다.",
+          "Latency-based, cost-based, usage-based, least-busy 같은 여러 routing 전략을 제공하고, 각 전략이 보는 신호(응답 시간, 가격, 현재 사용량, 진행 중인 요청 수)를 정의한다.",
         assumptions:
-          "각 전략이 참고하는 지표(응답 시간, 가격 등)를 Router가 최신 상태로 추적할 수 있다고 가정합니다.",
+          "각 전략이 참고하는 지표(응답 시간, 가격 등)를 Router가 최신 상태로 추적할 수 있다고 가정한다.",
         evidenceScope:
-          "공식 라이브러리 문서이며 LiteLLM 구현 기준의 전략 이름과 동작입니다.",
+          "공식 라이브러리 문서이며 LiteLLM 구현 기준의 전략 이름과 동작이다.",
         notClaim:
-          "어떤 전략이 모든 워크로드에 최선인지는 규정하지 않으며, 이 글의 다섯 기준 분류는 이 문서의 개별 전략 이름을 일반화한 taxonomy입니다.",
+          "어떤 전략이 모든 워크로드에 최선인지는 정하지 않으며, 이 글의 다섯 기준 분류는 문서의 개별 전략 이름을 일반화한 taxonomy다.",
         sectionId: "routing-policy-taxonomy",
       },
       {
         title: "OpenRouter · Quickstart (공식 문서)",
         href: "https://openrouter.ai/docs/quickstart",
         problem:
-          "여러 AI model provider를 하나의 API로 통합해 애플리케이션이 provider별 통합 비용을 줄이도록 해야 합니다.",
+          "여러 AI model provider를 API 하나로 묶어 애플리케이션이 provider별 통합 비용을 줄이게 해야 한다.",
         contribution:
-          "단일 API endpoint 뒤에서 수백 개 model에 접근하게 하고, 자동 fallback과 요청별 비용 효율적인 provider 선택을 제공한다고 설명합니다.",
+          "API endpoint 하나 뒤에서 수백 개 model에 접근하게 하고, 자동 fallback과 요청별로 비용 효율적인 provider 선택을 제공한다고 설명한다.",
         assumptions:
-          "요청이 OpenAI 호환 형식(또는 자체 SDK)으로 전달된다고 가정합니다.",
-        evidenceScope: "공식 제품 문서이며 OpenRouter 서비스 구현 기준입니다.",
+          "요청이 OpenAI 호환 형식(또는 자체 SDK)으로 전달된다고 가정한다.",
+        evidenceScope: "공식 제품 문서이며 OpenRouter 서비스 구현이 기준이다.",
         notClaim:
-          "자동 fallback·비용 효율적 선택의 구체적 내부 알고리즘까지 공개하지는 않습니다.",
+          "자동 fallback·비용 효율적 선택의 내부 알고리즘까지 공개하지는 않는다.",
         sectionId: "gateway-unified-api",
       },
       {
@@ -194395,54 +194395,54 @@ export const ARTICLE_LEARNING: Readonly<
           "Chen, Zaharia, Zou · FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (arXiv, 2023)",
         href: "https://arxiv.org/abs/2305.05176",
         problem:
-          "LLM API마다 최대 두 자릿수까지 벌어지는 가격 차이 속에서 비용을 줄이면서 성능을 유지하거나 개선해야 합니다.",
+          "LLM API 가격이 최대 두 자릿수까지 벌어지는 상황에서 비용을 줄이면서 성능을 유지하거나 개선해야 한다.",
         contribution:
-          "Prompt adaptation·LLM approximation과 함께 LLM cascade를 제시하고, 어떤 model 조합을 어떤 질의에 쓸지 학습해 비용과 정확도를 함께 최적화하는 방법을 보고합니다.",
+          "Prompt adaptation·LLM approximation과 함께 LLM cascade를 내놓고, 어떤 model 조합을 어떤 질의에 쓸지 학습해 비용과 정확도를 함께 최적화하는 방법을 보고한다.",
         assumptions:
-          "질의별로 여러 model의 응답과 확신도를 비교 평가할 수 있는 오프라인 학습 데이터가 있다고 가정합니다.",
+          "질의마다 여러 model의 응답과 확신도를 비교 평가할 수 있는 오프라인 학습 데이터가 있다고 가정한다.",
         evidenceScope:
-          "논문이 실험한 질의 집합·model 조합 범위의 자기보고 수치(최대 98% 비용 절감, 최대 4% 정확도 개선)입니다.",
+          "논문이 실험한 질의 집합·model 조합 범위의 자기보고 수치(최대 98% 비용 절감, 최대 4% 정확도 개선)다.",
         notClaim:
-          "confidence threshold를 정하는 구체적 알고리즘 전체를 이 글이 재현하지 않으며, 보고된 수치가 다른 model·질의 분포에도 그대로 적용된다고 주장하지 않습니다.",
+          "confidence threshold를 정하는 구체적인 알고리즘 전체를 이 글이 재현하지는 않으며, 보고된 수치가 다른 model·질의 분포에도 그대로 통한다고 주장하지도 않는다.",
         sectionId: "model-cascade",
       },
     ],
   },
   "ai/rate-limiting-and-reliability-patterns": {
     entryNote:
-      "LLM 온라인 요청 수명주기와, LLM gateway·model routing 글의 fallback model 개념을 이미 안다고 가정합니다. 이 글은 그 fallback이 발동하기 전후를 감싸는 재시도·회로 차단·rate limiting·failover 장치 자체를 다룹니다.",
+      "LLM 온라인 요청 수명주기와, LLM gateway·model routing 글의 fallback model 개념은 이미 안다고 가정한다. 여기서는 그 fallback이 발동하기 전후를 감싸는 재시도·회로 차단·rate limiting·failover 장치 자체를 다룬다.",
     coreIdea:
-      "분산 시스템의 방어 장치는 실패 종류에 따라 겹겹이 쌓입니다. 일시적 실패에는 retry with backoff, 반복되는 실패에는 circuit breaker, 과도한 트래픽에는 rate limiting과 load shedding이 반응하며, 이 모두가 실패해도 reliability를 지키는 최종 수단이 HA·fault tolerance·failover·graceful degradation입니다.",
+      "분산 시스템의 방어 장치는 실패 종류에 따라 겹겹이 쌓인다. 일시적 실패에는 retry with backoff가, 반복되는 실패에는 circuit breaker가, 과도한 트래픽에는 rate limiting과 load shedding이 반응하며, 이 모두가 실패해도 reliability를 지키는 마지막 수단이 HA·fault tolerance·failover·graceful degradation이다.",
     assumedKnowledge: [
       {
         id: "llm-online-request-lifecycle",
-        role: "재시도·회로 차단이 끼어드는 요청 처리 구조를 제공합니다.",
+        role: "재시도·회로 차단이 끼어드는 요청 처리 구조를 준다.",
       },
       {
         id: "fallback-model-and-provider-fallback",
-        role: "이 글의 circuit breaker·failover가 감싸는 대상인 model 전환 개념을 제공합니다.",
+        role: "이 글의 circuit breaker·failover가 감싸는 대상인 model 전환 개념을 준다.",
       },
     ],
     introducedHere: [
       {
         id: "retry-with-backoff",
-        role: "Request retry와 exponential backoff·jitter를 소개합니다.",
+        role: "Request retry와 exponential backoff·jitter를 소개한다.",
       },
       {
         id: "circuit-breaker-and-health-check",
-        role: "Circuit breaker의 세 상태와 health check를 소개합니다.",
+        role: "Circuit breaker의 세 상태와 health check를 소개한다.",
       },
       {
         id: "rate-limiting-algorithms",
-        role: "Rate limiting의 세 대상(request/token/concurrency)과 token bucket·leaky bucket 알고리즘을 소개합니다.",
+        role: "Rate limiting의 세 대상(request/token/concurrency)과 token bucket·leaky bucket 알고리즘을 소개한다.",
       },
       {
         id: "load-shedding-and-admission-policy",
-        role: "Load shedding과 admission policy를 소개합니다.",
+        role: "Load shedding과 admission policy를 소개한다.",
       },
       {
         id: "graceful-degradation-and-failover",
-        role: "Reliability를 정의하는 HA·fault tolerance와 이를 구현하는 failover·graceful degradation을 소개합니다.",
+        role: "Reliability를 정의하는 HA·fault tolerance와 이를 구현하는 failover·graceful degradation을 소개한다.",
       },
     ],
     conceptExplanations: [
@@ -194450,51 +194450,51 @@ export const ARTICLE_LEARNING: Readonly<
         id: "retry-with-backoff",
         sectionId: "retry-backoff",
         intuition:
-          "실패 직후 모든 client가 동시에 다시 시도하면 이미 힘든 backend가 더 힘들어지므로, 대기 시간을 점점 늘리고 무작위로 흩어 놓습니다.",
+          "실패 직후 모든 client가 동시에 다시 시도하면 이미 힘든 backend가 더 힘들어지니, 대기 시간을 점점 늘리고 무작위로 흩어 놓는다.",
         workedExample:
-          "기본 대기 0.2초에서 3번째 재시도는 jitter 전 1.6초까지 늘어나고, jitter를 곱하면 여러 client의 재시도가 0~1.6초 사이로 흩어집니다.",
+          "기본 대기 0.2초에서 3번째 재시도는 jitter 전 1.6초까지 늘어나고, jitter를 곱하면 여러 client의 재시도가 0~1.6초 사이로 흩어진다.",
         boundary:
-          "이미 부수 효과가 발생했을 수 있는 요청은 재시도가 중복 실행을 만들 수 있어 idempotency 확인이 먼저 필요합니다.",
+          "부수 효과가 이미 났을 수 있는 요청은 재시도가 중복 실행을 만들 수 있어 idempotency부터 확인해야 한다.",
       },
       {
         id: "circuit-breaker-and-health-check",
         sectionId: "circuit-breaker-health-check",
         intuition:
-          "Backend가 완전히 죽었다면 아무리 정교한 backoff도 결과 없이 시간만 쓰므로, 반복 실패를 감지하면 재시도 자체를 멈춥니다.",
+          "Backend가 완전히 죽었다면 아무리 정교한 backoff도 성과 없이 시간만 쓰니, 실패가 반복되는 것을 감지하면 재시도 자체를 멈춘다.",
         workedExample:
-          "실패율이 50%를 넘으면 open으로 전환해 10초간 즉시 실패시키다가, half-open에서 시험 요청 1건이 성공하면 closed로 복귀합니다.",
+          "실패율이 50%를 넘으면 open으로 바꿔 10초 동안 바로 실패시키다가, half-open에서 시험 요청 1건이 성공하면 closed로 돌아간다.",
         boundary:
-          "너무 낮은 임계값은 일시적 실패에도 전체 트래픽을 차단해 backend가 회복 중이어도 계속 fail-fast만 반복될 수 있습니다.",
+          "임계값이 너무 낮으면 일시적 실패에도 전체 트래픽이 막혀, backend가 회복 중인데도 fail-fast만 되풀이할 수 있다.",
       },
       {
         id: "rate-limiting-algorithms",
         sectionId: "rate-limiting-algorithms",
         intuition:
-          "요청 수만 세면 요청마다 처리 비용이 다른 LLM 서비스의 실제 부하를 놓치므로, 무엇을 세는지(요청·token·동시 진행)를 구분하고 그 상한을 표준 알고리즘으로 구현합니다.",
+          "요청 수만 세면 요청마다 처리 비용이 다른 LLM 서비스의 실제 부하를 놓치므로, 무엇을 세는지(요청·token·동시 진행)를 구분하고 그 상한을 표준 알고리즘으로 구현한다.",
         workedExample:
-          "Token bucket에서 초당 refill 10, burst capacity 30이면 평소엔 초당 10개까지, 통이 가득 찬 상태에선 순간적으로 30개까지 허용합니다.",
+          "Token bucket에서 초당 refill 10, burst capacity 30이면 평소에는 초당 10개까지, 통이 가득 찬 상태에서는 순간적으로 30개까지 허용한다.",
         boundary:
-          "요청 전에는 실제 output token 수를 정확히 몰라 token rate limit은 추정치로 관리해야 합니다.",
+          "요청 전에는 실제 output token 수를 정확히 몰라 token rate limit은 추정치로 관리해야 한다.",
       },
       {
         id: "load-shedding-and-admission-policy",
         sectionId: "load-shedding-and-admission",
         intuition:
-          "Rate limit을 걸어도 순간적인 급증이나 backend 저하로 감당 범위를 넘을 수 있어, 넘친 뒤 일부를 의도적으로 거절해 나머지를 지킵니다.",
+          "Rate limit을 걸어도 트래픽이 갑자기 치솟거나 backend 성능이 떨어지면 감당 범위를 넘을 수 있어, 넘친 뒤에는 일부를 일부러 거절해 나머지를 지킨다.",
         workedExample:
-          "Queue depth가 상한을 넘으면 무료 tenant 요청부터 10% 거절해 유료 tenant 요청의 정상 처리를 지킵니다.",
+          "Queue depth가 상한을 넘으면 무료 tenant 요청부터 10% 거절해 유료 tenant 요청의 정상 처리를 지킨다.",
         boundary:
-          "무엇을 먼저 버릴지 정하지 않으면 중요한 요청과 사소한 요청을 무작위로 같이 버리게 됩니다.",
+          "무엇을 먼저 버릴지 정하지 않으면 중요한 요청과 사소한 요청을 마구잡이로 함께 버리게 된다.",
       },
       {
         id: "graceful-degradation-and-failover",
         sectionId: "graceful-degradation-and-failover",
         intuition:
-          "Reliability는 하나의 장치로 만드는 것이 아니라 중복(HA)·복원력(fault tolerance)이 정의하고 failover·graceful degradation이 실제로 구현하는 결과입니다.",
+          "Reliability는 장치 하나로 만드는 것이 아니라 중복(HA)·복원력(fault tolerance)이 정의하고 failover·graceful degradation이 실제로 구현하는 결과다.",
         workedExample:
-          "주 데이터센터가 죽으면 failover로 대기 데이터센터로 트래픽을 옮기고, 그마저 부족하면 개인화 추천 대신 인기 항목 목록을 보여 주는 graceful degradation으로 전환합니다.",
+          "주 데이터센터가 죽으면 failover로 대기 데이터센터에 트래픽을 옮기고, 그마저 부족하면 개인화 추천 대신 인기 항목 목록을 보여 주는 graceful degradation으로 바꾼다.",
         boundary:
-          "장애를 견디는 것(fault tolerance)과 그 상태에서 품질을 낮춰서라도 계속 응답하는 것(graceful degradation)은 별개입니다.",
+          "장애를 견디는 것(fault tolerance)과 그 상태에서 품질을 낮춰서라도 계속 응답하는 것(graceful degradation)은 별개다.",
       },
     ],
     conceptStages: [
@@ -194528,7 +194528,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Retry with backoff가 단순 재시도보다 나은 이유를 exponential backoff와 jitter로 설명하세요.",
+          "Retry with backoff가 단순 재시도보다 나은 이유를 exponential backoff와 jitter로 설명해 보자.",
         answerChecklist: [
           "대기 시간을 점점 늘려 몰림 완화",
           "jitter로 여러 client의 재시도 시점을 흩어 놓음",
@@ -194539,7 +194539,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Circuit breaker의 closed·open·half-open 세 상태가 각각 무엇을 뜻하는지 설명하세요.",
+          "Circuit breaker의 closed·open·half-open 세 상태는 각각 무엇을 뜻하는가?",
         answerChecklist: [
           "closed는 정상 통과",
           "open은 즉시 실패",
@@ -194551,7 +194551,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Health check와 circuit breaker의 실패율 관측이 서로 다른 이유를 설명하세요.",
+          "Health check와 circuit breaker의 실패율 관측은 왜 서로 다른가?",
         answerChecklist: [
           "health check는 실제 트래픽과 무관한 주기적 점검",
           "circuit breaker는 실제 요청 실패율을 관측",
@@ -194562,7 +194562,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "분당 240,000 token 한도에서 prompt 1,000·max_tokens 4,000·실제 출력 200인 요청을 받을 때, 받는 시점 추정으로 막는 경우와 끝난 뒤 정산하는 경우의 분당 건수를 비교하세요.",
+          "분당 240,000 token 한도에서 prompt 1,000·max_tokens 4,000·실제 출력 200인 요청을 받을 때, 받는 시점의 추정으로 막는 경우와 끝난 뒤 정산하는 경우의 분당 건수는 어떻게 다른가?",
         answerChecklist: [
           "요청마다 5,000으로 잡음",
           "분당 48건",
@@ -194577,7 +194577,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Token bucket과 leaky bucket이 순간적인 요청 몰림(burst)을 다루는 방식의 차이를 설명하세요.",
+          "Token bucket과 leaky bucket은 순간적인 요청 몰림(burst)을 다루는 방식이 어떻게 다른가?",
         answerChecklist: [
           "token bucket은 burst capacity까지 순간 허용",
           "leaky bucket은 고정 속도로만 흘려보냄",
@@ -194588,7 +194588,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Load shedding에서 admission policy가 필요한 이유를 설명하세요.",
+          "Load shedding에 admission policy가 필요한 이유는 무엇인가?",
         answerChecklist: [
           "무엇을 먼저 거절할지 정하지 않으면 무작위로 버리게 됨",
           "중요한 요청과 사소한 요청을 구분해야 함",
@@ -194599,7 +194599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실패율 50% 임계값의 circuit breaker가 open으로 전환된 뒤 10초 cooldown, half-open 시험 요청 실패를 거쳐 다시 open으로 돌아가는 전체 상태 전이를 순서대로 설명하세요.",
+          "실패율 50% 임계값의 circuit breaker가 open으로 바뀐 뒤 10초 cooldown과 half-open 시험 요청 실패를 거쳐 다시 open으로 돌아가는 상태 전이 전체를 순서대로 설명해 보자.",
         answerChecklist: [
           "closed→open 전환 조건",
           "open→half-open은 cooldown 경과",
@@ -194611,7 +194611,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Token bucket에서 refill rate r=10, burst capacity B_max=30일 때, 통이 가득 찬 상태에서 순간적으로 몇 건까지 허용되는지 계산하고 이것이 request rate limit만 썼을 때와 어떻게 다른 보호를 제공하는지 설명하세요.",
+          "Token bucket에서 refill rate r=10, burst capacity B_max=30일 때, 통이 가득 찬 상태에서는 순간적으로 몇 건까지 허용되는가? 또 request rate limit만 썼을 때와는 어떻게 다른 보호를 주는가?",
         answerChecklist: [
           "가득 찬 상태에서 30건까지 즉시 허용",
           "이후에는 초당 10건 속도로 제한",
@@ -194623,7 +194623,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 admission policy(문 앞 단계)와 vLLM 서빙 글의 GPU 안 admission control이 왜 같은 요청 흐름에서 서로 다른 층으로 존재해야 하는지 설명하세요.",
+          "이 글의 admission policy(문 앞 단계)와 vLLM 서빙 글의 GPU 안 admission control은 왜 같은 요청 흐름에서 서로 다른 층으로 있어야 하는가?",
         answerChecklist: [
           "admission policy는 스케줄러 진입 전",
           "GPU admission control은 memory·sequence 기준 step 단위",
@@ -194635,7 +194635,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Graceful degradation이 fault tolerance나 failover만으로는 충분하지 않은 상황을 예로 들어 설명하고, reliability라는 목표와 이 네 개념의 관계를 설명하세요.",
+          "Graceful degradation이 fault tolerance나 failover만으로는 부족한 상황에서 쓰이는 예를 들고, reliability라는 목표와 이 네 개념의 관계를 설명해 보자.",
         answerChecklist: [
           "failover로도 전체 기능 유지가 안 되는 상황 예시",
           "graceful degradation은 낮은 품질로 계속 응답",
@@ -194650,44 +194650,44 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Martin Fowler · CircuitBreaker (bliki, 2014)",
         href: "https://martinfowler.com/bliki/CircuitBreaker.html",
         problem:
-          "원격 호출이 반복 실패할 때 재시도를 계속하면 호출자와 backend 모두 자원을 낭비하고 회복을 더 어렵게 만듭니다.",
+          "원격 호출이 거듭 실패하는데 재시도를 계속하면 호출자와 backend 모두 자원을 낭비하고 회복도 더 어려워진다.",
         contribution:
-          "보호할 함수 호출을 감시하는 circuit breaker object를 제시하고, 실패 임계값을 넘으면 이후 호출을 즉시 실패시키는 패턴과 횟수·비율 기반 임계값 설계를 설명합니다.",
+          "보호할 함수 호출을 감시하는 circuit breaker object를 제시하고, 실패 임계값을 넘으면 뒤의 호출을 바로 실패시키는 패턴과 횟수·비율 기반 임계값 설계를 설명한다.",
         assumptions:
-          "호출 실패를 감지할 수 있고 그 실패를 누적·집계할 수 있는 계측이 있다고 가정합니다.",
+          "호출 실패를 감지할 수 있고 그 실패를 누적·집계하는 계측이 있다고 가정한다.",
         evidenceScope:
-          "저자의 패턴 카탈로그 설명이며 특정 언어·라이브러리 구현이 아닙니다.",
+          "저자의 패턴 카탈로그 설명이며 특정 언어·라이브러리 구현이 아니다.",
         notClaim:
-          "이 글의 closed/open/half-open 세 상태 이름과 절차는 이 패턴을 일반화한 설명이며, 특정 라이브러리의 정확한 API나 기본값을 규정하지 않습니다.",
+          "이 글의 closed/open/half-open 세 상태 이름과 절차는 이 패턴을 일반화한 설명이며, 특정 라이브러리의 정확한 API나 기본값을 정하지 않는다.",
         sectionId: "circuit-breaker-health-check",
       },
       {
         title: "RFC 2697 · A Single Rate Three Color Marker (IETF)",
         href: "https://www.rfc-editor.org/rfc/rfc2697",
         problem:
-          "네트워크 트래픽 관리에서 평균 속도와 순간 burst를 함께 표현하는 표준 marking 방법이 필요합니다.",
+          "네트워크 트래픽 관리에서는 평균 속도와 순간 burst를 함께 표현하는 표준 marking 방법이 필요하다.",
         contribution:
-          "공통 속도(CIR)를 공유하는 두 token bucket(committed·excess)으로 패킷을 색상별로 표시하는 알고리즘과 token 갱신 규칙을 정의합니다.",
+          "공통 속도(CIR)를 함께 쓰는 두 token bucket(committed·excess)으로 패킷에 색을 표시하는 알고리즘과 token 갱신 규칙을 정의한다.",
         assumptions:
-          "패킷 크기와 도착 시점을 marker가 관측할 수 있다고 가정합니다.",
+          "패킷 크기와 도착 시점을 marker가 관측할 수 있다고 가정한다.",
         evidenceScope:
-          "IETF 표준 문서의 알고리즘 정의이며 특정 구현의 실측치가 아닙니다.",
+          "IETF 표준 문서의 알고리즘 정의이며 특정 구현의 실측치가 아니다.",
         notClaim:
-          "이 글의 request/token rate limit이 이 RFC의 색상 분류(green/yellow/red) 규칙을 그대로 따른다고 주장하지 않으며, token bucket의 refill·burst 개념만 일반화해 재사용합니다.",
+          "이 글의 request/token rate limit이 이 RFC의 색상 분류(green/yellow/red) 규칙을 그대로 따른다고 주장하지 않으며, token bucket의 refill·burst 개념만 일반화해 다시 쓴다.",
         sectionId: "rate-limiting-algorithms",
       },
       {
         title: "nginx · ngx_http_limit_req_module (공식 문서)",
         href: "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html",
         problem:
-          "단일 IP 같은 key별로 요청 처리 속도를 제한해 특정 client가 과도한 요청을 보내지 못하게 해야 합니다.",
+          "단일 IP 같은 key별로 요청 처리 속도를 제한해 특정 client가 과도한 요청을 보내지 못하게 해야 한다.",
         contribution:
-          '"leaky bucket" 방식으로 초당 평균 허용 속도(rate)와 대기 허용 burst 크기를 설정하는 방법을 제공하고, 초과 요청을 지연시키거나 오류로 종료하는 동작을 정의합니다.',
+          "\"leaky bucket\" 방식으로 초당 평균 허용 속도(rate)와 대기를 허용하는 burst 크기를 설정하는 방법을 제공하고, 초과 요청을 늦추거나 오류로 끝내는 동작을 정의한다.",
         assumptions:
-          "요청을 key(예: IP)별로 구분해 집계할 수 있다고 가정합니다.",
-        evidenceScope: "공식 모듈 문서이며 nginx 구현 기준의 설정 방법입니다.",
+          "요청을 key(예: IP)별로 나눠 집계할 수 있다고 가정한다.",
+        evidenceScope: "공식 모듈 문서이며 nginx 구현 기준의 설정 방법이다.",
         notClaim:
-          "이 글의 leaky bucket 설명은 이 모듈의 정확한 내부 구현이 아니라 rate·burst 개념을 일반화한 것입니다.",
+          "이 글의 leaky bucket 설명은 이 모듈의 정확한 내부 구현이 아니라 rate·burst 개념을 일반화한 것이다.",
         sectionId: "rate-limiting-algorithms",
       },
       {
@@ -194696,12 +194696,12 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "출력 token 수를 모르는 도착 시점에 token 한도를 어떻게 검사하는가의 문제",
         contribution:
-          "받는 시점에 prompt·max_tokens·best_of로 추정한 최대 token을 분마다 reset되는 counter에 더해 TPM 한도를 검사하고, 이 값이 끝난 뒤의 과금 token과 다르다고 명시합니다.",
+          "받는 시점에 prompt·max_tokens·best_of로 추정한 최대 token을 분마다 reset되는 counter에 더해 TPM 한도를 검사하며, 이 값이 끝난 뒤의 과금 token과 다르다고 명시한다.",
         assumptions:
-          "Azure OpenAI Standard 배포의 rate limit이며 PTU는 다르게 계산합니다.",
-        evidenceScope: "2026-05-04 기준 공식 문서입니다.",
+          "Azure OpenAI Standard 배포의 rate limit이며 PTU는 다르게 계산한다.",
+        evidenceScope: "2026-05-04 기준 공식 문서다.",
         notClaim:
-          "끝난 뒤 남은 예약을 돌려준다는 설명은 이 문서에 없고 본문의 정산은 제안한 설계입니다.",
+          "끝난 뒤 남은 예약을 돌려준다는 설명은 이 문서에 없으며 본문의 정산은 제안한 설계다.",
         sectionId: "paper-azure-openai-tpm",
       },
       {
@@ -194711,13 +194711,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "포화 때 어떤 요청부터 버리고 어떤 요청을 지킬지를 요청 등급으로 정하는 문제",
         contribution:
-          "클수록 중요한 정수 priority, 같은 priority 안에서만 맞추는 공정성, priority<0을 포화도 1.0 이상에서 거절하는 admission, 실행 중인 음수 priority를 끊는 EnableEviction을 정의합니다.",
+          "클수록 중요한 정수 priority, 같은 priority 안에서만 맞추는 공정성, priority<0을 포화도 1.0 이상에서 거절하는 admission, 실행 중인 음수 priority를 끊는 EnableEviction을 정의한다.",
         assumptions:
-          "Gateway API Inference Extension 위의 llm-d endpoint picker이며 commit 907c5fe8 기준입니다.",
+          "Gateway API Inference Extension 위의 llm-d endpoint picker이며 commit 907c5fe8 기준이다.",
         evidenceScope:
-          "API 주석과 admission 코드이며 저하 3단계 순서는 본문의 가정 설계입니다.",
+          "API 주석과 admission 코드이며 저하 3단계 순서는 본문의 가정 설계다.",
         notClaim:
-          "작은 모델로 낮추는 단계가 llm-d에 자동 기능으로 있다는 뜻은 아닙니다.",
+          "작은 모델로 낮추는 단계가 llm-d에 자동 기능으로 있다는 뜻은 아니다.",
         sectionId: "paper-llm-d-priority",
       },
     ],
@@ -198819,62 +198819,62 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/vision-backbone-selection": {
     coreIdea:
-      "비전 백본은 공개 점수표가 아니라 요청의 입력·출력 계약으로 후보 종류를 구분하고, 학습 신호가 만든 능력을 확인한 뒤 같은 조건의 작은 실측과 재색인 비용을 더해 결정해야 합니다.",
+      "비전 백본은 공개 점수표가 아니라 요청의 입력·출력 계약으로 후보 종류를 가르고, 학습 신호가 만든 능력을 확인한 다음, 같은 조건의 작은 실측과 재색인 비용까지 더해 정해야 한다.",
     assumedKnowledge: [
       {
         id: "frozen-backbone-evaluation-protocol",
-        role: "얼린 조건에서 표현을 재는 평가 규칙입니다.",
+        role: "얼린 조건에서 표현을 재는 평가 규칙이다.",
       },
       {
         id: "caption-as-supervision",
-        role: "문장을 감독 신호로 쓰는 학습이 무엇을 더해 주는지입니다.",
+        role: "문장을 감독 신호로 쓰는 학습이 무엇을 더해 주는지다.",
       },
       {
         id: "promptable-concept-segmentation",
-        role: "마스크를 정답으로 받은 계열이 무엇을 남기는지입니다.",
+        role: "마스크를 정답으로 받은 계열이 무엇을 남기는지다.",
       },
       {
         id: "embedding-pipeline-fingerprint",
-        role: "벡터를 비교 가능하게 만드는 계약입니다.",
+        role: "벡터를 비교할 수 있게 만드는 계약이다.",
       },
-      { id: "low-level-cue-leakage", role: "변형 민감도를 재는 방법입니다." },
+      { id: "low-level-cue-leakage", role: "변형 민감도를 재는 방법이다." },
       {
         id: "backbone-budget-comparison",
-        role: "품질과 실행 예산을 함께 놓는 비교 기준입니다.",
+        role: "품질과 실행 예산을 함께 놓는 비교 기준이다.",
       },
     ],
     introducedHere: [
       {
         id: "pretraining-objective-capability-profile",
-        role: "계열별로 남는 능력을 네 축으로 비교합니다.",
+        role: "계열마다 남는 능력을 네 축으로 비교한다.",
       },
       {
         id: "text-alignment-as-separate-capability",
-        role: "텍스트 질의 능력이 별도 학습의 산물임을 고정합니다.",
+        role: "텍스트 질의 능력이 별도 학습의 산물임을 고정한다.",
       },
       {
         id: "task-to-backbone-family-mapping",
-        role: "세 질문으로 후보 계열을 좁히는 절차를 세웁니다.",
+        role: "질문 셋으로 후보 계열을 좁히는 절차를 세운다.",
       },
       {
         id: "frozen-probe-selection-experiment",
-        role: "선택 전에 돌리는 최소 실측을 정의합니다.",
+        role: "고르기 전에 돌리는 최소 실측을 정의한다.",
       },
       {
         id: "vision-architecture-paired-selection",
-        role: "같은 seed의 결과를 짝지어 평균 차이와 불확실성을 함께 계산합니다.",
+        role: "같은 seed의 결과를 짝지어 평균 차이와 불확실성을 함께 계산한다.",
       },
       {
         id: "probe-protocol-comparability",
-        role: "실측이 비교가 되려면 무엇을 고정해야 하는지 정리합니다.",
+        role: "실측이 비교가 되려면 무엇을 고정해야 하는지 정리한다.",
       },
       {
         id: "backbone-switch-cost",
-        role: "교체 시 드는 세 가지 비용을 계산 가능한 형태로 만듭니다.",
+        role: "교체할 때 드는 세 가지 비용을 계산할 수 있는 형태로 만든다.",
       },
       {
         id: "backbone-decision-order",
-        role: "네 단계 판단 순서와 뒤집었을 때의 함정을 고정합니다.",
+        role: "네 단계 판단 순서와, 순서를 뒤집었을 때의 함정을 고정한다.",
       },
     ],
     conceptExplanations: [
@@ -198882,81 +198882,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pretraining-objective-capability-profile",
         sectionId: "objective-axes",
         intuition:
-          "같은 몸으로도 무엇을 연습했느냐에 따라 잘하는 종목이 달라지듯, 같은 아키텍처도 학습 신호가 능력을 정합니다.",
+          "같은 몸이라도 무엇을 연습했느냐에 따라 잘하는 종목이 달라지듯, 같은 아키텍처도 학습 신호가 능력을 정한다.",
         workedExample:
-          "자기지도 인코더는 이미지·패치 관계를, 이미지·텍스트 인코더는 사진·문장 정렬을, 프롬프트 분할 시스템은 지목한 대상의 마스크 출력을 학습합니다.",
+          "자기지도 인코더는 이미지·패치 관계를, 이미지·텍스트 인코더는 사진·문장 정렬을, 프롬프트 분할 시스템은 지목한 대상의 마스크 출력을 학습한다.",
         boundary:
-          "이 프로필은 각 원 논문의 과제와 평가에서 보고된 경향을 정성적으로 요약한 가설 지도입니다. 분할 시스템은 검색 백본과 같은 종류의 후보가 아닙니다.",
+          "이 프로필은 원 논문마다의 과제와 평가에서 보고된 경향을 정성적으로 요약한 가설 지도다. 분할 시스템은 검색 백본과 같은 종류의 후보가 아니다.",
       },
       {
         id: "text-alignment-as-separate-capability",
         sectionId: "text-aligned",
         intuition:
-          "표현이 좋다고 해서 그 표현에 이름표가 붙어 있는 것은 아니라, 문장으로 부르려면 따로 맞춰 둬야 합니다.",
+          "표현이 좋다고 그 표현에 이름표까지 붙어 있는 것은 아니어서, 문장으로 부르려면 따로 맞춰 둬야 한다.",
         workedExample:
-          "이미지로 이미지를 찾는 질의는 자기지도와 이미지·텍스트 정렬 인코더를 모두 후보로 둘 수 있고, 문장으로 이미지를 찾는 질의에는 정렬된 공간이 필요합니다.",
+          "이미지로 이미지를 찾는 질의에는 자기지도와 이미지·텍스트 정렬 인코더를 모두 후보로 둘 수 있고, 문장으로 이미지를 찾는 질의에는 정렬된 공간이 필요하다.",
         boundary:
-          "사후 정렬을 붙이면 그 성능은 백본이 아니라 정렬 단계의 데이터와 목표가 정합니다. 두 벡터를 이어 붙이는 방식은 스케일 지배 문제가 생겨 권하지 않습니다.",
+          "사후에 정렬을 붙이면 그 성능은 백본이 아니라 정렬 단계의 데이터와 목표가 정한다. 두 벡터를 이어 붙이는 방식은 스케일 지배 문제가 생겨 권하지 않는다.",
       },
       {
         id: "task-to-backbone-family-mapping",
         sectionId: "task-mapping",
         intuition:
-          "무엇을 넣고 무엇을 받을지, 그리고 자리가 중요한지 세 가지만 적으면 볼 계열이 정해집니다.",
+          "무엇을 넣고 무엇을 받을지, 자리가 중요한지, 이 셋만 적으면 볼 계열이 정해진다.",
         workedExample:
-          "'사용자 사진으로 같은 상품 찾기'는 입력 이미지·출력 순위·자리 불필요이므로 분할 시스템을 제외하고 자기지도와 이미지·텍스트 정렬 인코더를 실측 후보로 남깁니다.",
+          "'사용자 사진으로 같은 상품 찾기'는 입력 이미지·출력 순위·자리 불필요이므로, 분할 시스템을 빼고 자기지도와 이미지·텍스트 정렬 인코더를 실측 후보로 남긴다.",
         boundary:
-          "같은 칸에 들어가는 과제라도 도메인이 학습 분포에서 멀면 결과가 뒤집힐 수 있습니다. 이 표는 후보를 좁히는 도구이지 결론이 아닙니다.",
+          "같은 칸에 드는 과제라도 도메인이 학습 분포에서 멀면 결과가 뒤집힐 수 있다. 이 표는 후보를 좁히는 도구이지 결론이 아니다.",
       },
       {
         id: "frozen-probe-selection-experiment",
         sectionId: "measure-first",
         intuition:
-          "논문 점수를 더 모으기보다 같은 상품의 원본·촬영 변형과 다른 상품을 묶어 직접 재면 우리 요청에 맞는 후보를 가를 수 있습니다.",
+          "논문 점수를 더 모으기보다, 같은 상품의 원본·촬영 변형과 다른 상품을 묶어 직접 재면 우리 요청에 맞는 후보를 가를 수 있다.",
         workedExample:
-          "인코더를 얼리고 벡터를 한 번 뽑아 둔 뒤 상품 recall, 변형 민감도, 목표 장비의 지연과 peak memory를 후보마다 구합니다.",
+          "인코더를 얼리고 벡터를 한 번 뽑아 둔 뒤, 후보마다 상품 recall, 변형 민감도, 목표 장비의 지연과 peak memory를 구한다.",
         boundary:
-          "얼린 조건의 결과이므로 미세조정 후 순위와 다를 수 있습니다. 값이 비슷하면 점수가 아니라 운영 조건으로 결정하는 편이 낫습니다.",
+          "얼린 조건의 결과이므로 미세조정한 뒤의 순위와 다를 수 있다. 값이 비슷하면 점수가 아니라 운영 조건으로 정하는 편이 낫다.",
       },
       {
         id: "vision-architecture-paired-selection",
         sectionId: "measure-first",
         intuition:
-          "같은 데이터 분할과 seed에서 나온 두 결과를 한 쌍으로 빼면, seed가 만든 공통 흔들림을 줄이고 아키텍처 차이를 더 직접 볼 수 있습니다.",
+          "같은 데이터 분할과 seed에서 나온 두 결과를 한 쌍으로 빼면, seed가 만든 공통 흔들림이 줄고 아키텍처 차이를 더 직접 볼 수 있다.",
         workedExample:
-          "seed 5개에서 후보 B−A 차이가 0.2·1.4·0.5·1.1·0.8이면 평균 이득은 0.8이고 표준오차는 약 0.21입니다. 이 값이 미리 정한 최소 이득을 넘는지 확인한 뒤 p95 latency와 memory 한도를 함께 적용합니다.",
+          "seed 5개에서 후보 B−A 차이가 0.2·1.4·0.5·1.1·0.8이면 평균 이득은 0.8이고 표준오차는 약 0.21이다. 이 값이 미리 정한 최소 이득을 넘는지 확인한 뒤 p95 latency와 memory 한도를 함께 적용한다.",
         boundary:
-          "seed가 적으면 불확실성 추정도 거칩니다. 평균 이득만으로 결정하지 말고 같은 target hardware에서 latency와 memory를 함께 재야 합니다.",
+          "seed가 적으면 불확실성 추정도 거칠다. 평균 이득만 보고 정하지 말고, 같은 target hardware에서 latency와 memory를 함께 재야 한다.",
       },
       {
         id: "probe-protocol-comparability",
         sectionId: "probe-protocol",
         intuition:
-          "달리기 시합에서 한 명만 트랙이 짧으면 기록을 비교할 수 없습니다.",
+          "달리기 시합에서 한 명만 트랙이 짧으면 기록을 비교할 수 없다.",
         workedExample:
-          "해상도를 한쪽만 336으로 두면 계산량과 성능이 함께 달라져 그 차이가 백본의 성질처럼 보입니다. 선형 head의 학습률·에폭도 후보마다 같게 둡니다.",
+          "해상도를 한쪽만 336으로 두면 계산량과 성능이 함께 달라져, 그 차이가 백본의 성질처럼 보인다. 선형 head의 학습률·에폭도 후보마다 같게 둔다.",
         boundary:
-          "조건을 완전히 맞춘 비교는 표현 자체를, 각 모델 권장 설정을 쓴 비교는 배포 성능을 말합니다. 둘을 섞으면 어느 질문에도 답하지 못합니다.",
+          "조건을 완전히 맞춘 비교는 표현 자체를, 모델마다의 권장 설정을 쓴 비교는 배포 성능을 말한다. 둘을 섞으면 어느 질문에도 답하지 못한다.",
       },
       {
         id: "backbone-switch-cost",
         sectionId: "cost-and-switch",
         intuition:
-          "더 좋은 모델로 바꾸는 일에는 모델 값 말고도 창고를 다시 채우는 비용이 듭니다.",
+          "더 좋은 모델로 바꾸는 일에는 모델 값 말고도 창고를 다시 채우는 비용이 든다.",
         workedExample:
-          "1,000만 장·장당 10밀리초면 재색인이 단일 장비 기준 약 28시간이고, 전환 기간에는 두 색인을 함께 들고 있어야 하므로 저장 비용이 두 배입니다.",
+          "1,000만 장에 장당 10밀리초면 재색인은 장비 한 대 기준 약 28시간이고, 전환 기간에는 두 색인을 함께 들고 있어야 하므로 저장 비용이 두 배다.",
         boundary:
-          "임계값 재조정은 자동화가 어려워 사람 시간이 듭니다. 이 비용을 넘지 못하는 성능 차이라면 지금 바꾸지 않는 편이 낫습니다.",
+          "임계값 재조정은 자동화하기 어려워 사람의 시간이 든다. 성능 차이가 이 비용을 넘지 못한다면 지금은 바꾸지 않는 편이 낫다.",
       },
       {
         id: "backbone-decision-order",
         sectionId: "decision-gate",
         intuition:
-          "고를 순서를 먼저 정해 두면 어느 모델이 더 좋냐는 답 없는 논쟁으로 빠지지 않습니다.",
+          "고를 순서를 먼저 정해 두면 어느 모델이 더 좋냐는 답 없는 논쟁에 빠지지 않는다.",
         workedExample:
-          "과제를 한 문장으로 적고, 계열로 후보를 좁히고, 조건을 맞춰 재고, 교체 비용을 더해 결정한 뒤 근거를 기록합니다.",
+          "과제를 한 문장으로 적고, 계열로 후보를 좁히고, 조건을 맞춰 재고, 교체 비용을 더해 정한 뒤 근거를 기록한다.",
         boundary:
-          "모델을 먼저 고르면 표현이 요구를 못 채울 때 미세조정 외 방법이 없어집니다. 점수표를 먼저 보면 그 점수를 만든 평가 조건 차이가 가려집니다.",
+          "모델부터 고르면 표현이 요구를 못 채울 때 미세조정 말고는 방법이 없다. 점수표부터 보면 그 점수를 만든 평가 조건의 차이가 가려진다.",
       },
     ],
     conceptStages: [
@@ -199005,7 +199005,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세 후보 유형의 학습 신호 또는 출력 계약을 각각 한 줄로 쓰고, 검색 백본과 분할 시스템을 구분하세요.",
+          "세 후보 유형의 학습 신호 또는 출력 계약을 각각 한 줄로 쓰고, 검색 백본과 분할 시스템을 구분하라.",
         answerChecklist: [
           "이미지·패치 관계 → 자기지도 인코더",
           "사진·문장 정렬 → 이미지·텍스트 인코더",
@@ -199018,7 +199018,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "'이 백본이 검색에 좋은가'라는 질문을 두 개로 나누고, 각각 어느 계열이 1차 후보인지 쓰세요.",
+          "'이 백본이 검색에 좋은가'라는 질문을 둘로 나누고, 각각 어느 계열이 1차 후보인지 써라.",
         answerChecklist: [
           "이미지로 이미지 찾기",
           "문장으로 이미지 찾기",
@@ -199032,7 +199032,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "후보 계열을 좁히는 세 질문을 순서대로 쓰고, '사용자 사진으로 같은 상품 찾기'에 적용해 결론을 내세요.",
+          "후보 계열을 좁히는 세 질문을 순서대로 쓰고, '사용자 사진으로 같은 상품 찾기'에 적용해 결론을 내라.",
         answerChecklist: [
           "질의 형태",
           "출력 형태",
@@ -199047,7 +199047,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "상품 사진 검색용 최소 실측에서 구할 값을 쓰고, 왜 백본을 얼린 채로 재는지 설명하세요.",
+          "상품 사진 검색용 최소 실측에서 구할 값을 쓰고, 왜 백본을 얼린 채로 재는지 설명하라.",
         answerChecklist: [
           "상품 recall",
           "촬영 변형 민감도",
@@ -199062,7 +199062,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실측 비교에서 고정해야 하는 항목을 네 가지 쓰고, 고정하지 않았을 때 무엇을 비교하게 되는지 설명하세요.",
+          "실측 비교에서 고정해야 하는 항목을 네 가지 쓰고, 고정하지 않으면 무엇을 비교하게 되는지 설명하라.",
         answerChecklist: [
           "전처리",
           "해상도",
@@ -199077,7 +199077,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1,000만 장 색인에서 장당 추론 10밀리초일 때 재색인 시간을 계산하고, 전환 기간에 추가로 드는 비용을 쓰세요.",
+          "1,000만 장 색인에서 장당 추론이 10밀리초일 때 재색인 시간을 계산하고, 전환 기간에 더 드는 비용을 써라.",
         answerChecklist: [
           "10^7 × 10ms = 10^8 ms",
           "약 27.8시간",
@@ -199091,7 +199091,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "조건을 완전히 맞춘 비교와 각 모델 권장 설정을 쓴 비교가 각각 어떤 질문에 답하는지 구분하고, 둘을 섞으면 왜 답을 얻지 못하는지 설명하세요.",
+          "조건을 완전히 맞춘 비교와 모델마다의 권장 설정을 쓴 비교가 각각 어떤 질문에 답하는지 구분하고, 둘을 섞으면 왜 답을 얻지 못하는지 설명하라.",
         answerChecklist: [
           "맞춘 비교는 표현 자체",
           "권장 설정 비교는 배포 성능",
@@ -199109,7 +199109,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 split과 seed 5개에서 후보 A 점수가 84.0·83.7·84.2·83.9·84.1, 후보 B 점수가 84.2·85.1·84.7·85.0·84.9일 때 seed별 차이, 평균 이득, 표준오차를 계산하고 선택 조건을 쓰세요.",
+          "같은 split과 seed 5개에서 후보 A 점수가 84.0·83.7·84.2·83.9·84.1, 후보 B 점수가 84.2·85.1·84.7·85.0·84.9일 때 seed별 차이, 평균 이득, 표준오차를 계산하고 선택 조건을 써라.",
         answerChecklist: [
           "seed별 차이 0.2·1.4·0.5·1.1·0.8",
           "평균 이득 0.8",
@@ -199129,7 +199129,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "판단 순서를 뒤집었을 때 생기는 세 가지 문제를 각각 설명하고, 근거 기록이 왜 순서의 일부인지 쓰세요.",
+          "판단 순서를 뒤집었을 때 생기는 세 가지 문제를 각각 설명하고, 근거 기록이 왜 순서의 일부인지 써라.",
         answerChecklist: [
           "모델 먼저 고르면 미세조정 외 방법 없음",
           "점수표 먼저 보면 평가 조건 차이가 가려짐",
@@ -199143,7 +199143,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이미지 질의와 문장 질의를 모두 받아야 하는 서비스의 설계 선택지 두 가지를 비교하고, 벡터를 이어 붙이는 방식을 권하지 않는 이유를 쓰세요.",
+          "이미지 질의와 문장 질의를 모두 받아야 하는 서비스의 설계 선택지 둘을 비교하고, 벡터를 이어 붙이는 방식을 권하지 않는 까닭을 써라.",
         answerChecklist: [
           "색인 두 벌 운영",
           "정렬 단계를 따로 붙임",
@@ -284185,163 +284185,163 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/block-scaled-fp4-formats": {
     entryLevel: false,
     entryNote:
-      "270억 파라미터 모델을 메모리 24GB 카드에 올리는 질문에서 시작해, 네 값 블록을 두 배율로 양자화하고 값당 비트와 KV 한 칸의 바이트를 같은 숫자로 따라갑니다.",
+      "270억 파라미터 모델을 메모리 24GB 카드에 올리는 질문에서 출발해, 네 값 블록을 두 배율로 양자화하고 값당 비트와 KV 한 칸의 바이트를 같은 숫자로 따라간다.",
     coreIdea:
-      "4비트 부동소수는 크기가 여덟 개뿐이라 이웃 값 16개나 32개가 배율 하나를 나눠 씁니다. 배율을 2의 거듭제곱으로만 고르면 최댓값이 눈금에 못 맞아 오차가 커지고, 소수 배율과 작은 블록은 오차를 줄이는 대가로 값당 4.5비트를 씁니다. 가중치와 KV 캐시에서 메모리를 줄이지만 연산 이득은 하드웨어에 달려 있고 정확도는 모델·과제 조건에 따라 달라집니다.",
+      "4비트 부동소수는 크기가 여덟 개뿐이라 이웃한 값 16개나 32개가 배율 하나를 나눠 쓴다. 배율을 2의 거듭제곱 가운데서만 고르면 최댓값이 눈금에 맞지 않아 오차가 커지고, 소수 배율과 작은 블록은 값당 4.5비트를 쓰는 대가로 오차를 줄인다. 가중치와 KV 캐시의 메모리를 줄이지만 연산 이득은 하드웨어에 달려 있으며 정확도는 모델·과제 조건에 따라 달라진다.",
     assumedKnowledge: [
-      { id: "floating-point-quantization-formats", role: "4비트 부동소수의 부호·지수·가수 배치와 값 여덟 개를 출발점으로 재사용합니다." },
-      { id: "quantization-granularity-and-block-scaling", role: "배율을 어느 단위로 공유하느냐는 스펙트럼 위에 이 글의 블록 형식을 놓습니다." },
-      { id: "mla-latent-kv-compression", role: "KV 한 칸이 잠재 512값과 위치 64값이라는 구성을 4비트 KV 계산의 대상으로 재사용합니다." },
+      { id: "floating-point-quantization-formats", role: "4비트 부동소수의 부호·지수·가수 배치와 값 여덟 개를 출발점으로 다시 쓴다." },
+      { id: "quantization-granularity-and-block-scaling", role: "배율을 어느 단위로 함께 쓰느냐는 스펙트럼 위에 이 글의 블록 형식을 놓는다." },
+      { id: "mla-latent-kv-compression", role: "KV 한 칸이 잠재 512값과 위치 64값이라는 구성을 4비트 KV 계산의 대상으로 다시 쓴다." },
     ],
     introducedHere: [
-      { id: "mx-block-scaled-format", role: "배율·원소·블록 크기 세 부품으로 정의한 OCP 사양의 형식과 MXFP4를 소개합니다." },
-      { id: "mx-power-of-two-scale-conversion", role: "사양의 변환 규칙을 네 값 블록에 적용해 부동소수 배율과 오차를 비교합니다." },
-      { id: "nvfp4-two-level-block-scale", role: "블록 16개, E4M3 블록 배율, FP32 텐서 배율의 구성과 표준 형식과의 차이를 소개합니다." },
-      { id: "block-size-outlier-isolation", role: "이웃 이상치 3.0이 한 블록의 작은 값을 지우는 계산으로 블록 크기의 이유를 보입니다." },
-      { id: "effective-bits-per-value-with-scale", role: "값당 4.25비트와 4.5비트, 27B 모델의 바이트를 셉니다." },
-      { id: "nvfp4-kv-cache-byte-count", role: "KV 한 칸의 576바이트가 352바이트가 되는 계산과 어텐션 전 FP8 복원을 소개합니다." },
-      { id: "fp4-training-deployment-routes", role: "후처리·양자화 인지 학습·사전학습 세 갈래와 각 근거의 조건을 소개합니다." },
+      { id: "mx-block-scaled-format", role: "배율·원소·블록 크기 세 부품으로 정의한 OCP 사양의 형식과 MXFP4를 소개한다." },
+      { id: "mx-power-of-two-scale-conversion", role: "사양의 변환 규칙을 네 값 블록에 적용해 부동소수 배율과 오차를 견준다." },
+      { id: "nvfp4-two-level-block-scale", role: "블록 16개, E4M3 블록 배율, FP32 텐서 배율이라는 구성과 표준 형식과의 차이를 소개한다." },
+      { id: "block-size-outlier-isolation", role: "이웃 이상치 3.0이 한 블록의 작은 값을 지우는 계산으로 블록 크기의 이유를 보인다." },
+      { id: "effective-bits-per-value-with-scale", role: "값당 4.25비트와 4.5비트, 27B 모델의 바이트를 센다." },
+      { id: "nvfp4-kv-cache-byte-count", role: "KV 한 칸의 576바이트가 352바이트가 되는 계산과 어텐션 전 FP8 복원을 소개한다." },
+      { id: "fp4-training-deployment-routes", role: "후처리·양자화 인지 학습·사전학습 세 갈래와 각 근거의 조건을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "mx-block-scaled-format",
         sectionId: "names",
-        intuition: "한 모임의 사람들이 키 재는 눈금자를 하나 나눠 쓰되, 모임마다 자의 길이를 따로 두는 방식입니다.",
-        workedExample: "값 32개가 8비트 배율 하나를 나누면 (8 + 32 × 4) ÷ 32 = 4.25비트입니다.",
-        boundary: "블록 크기 32는 마이크로스케일링 논문의 표와 NVIDIA 글로 확인했고 사양 PDF의 표는 텍스트로 읽지 못했습니다.",
+        intuition: "한 모임의 사람들이 키 재는 눈금자 하나를 나눠 쓰되 모임마다 자의 길이를 따로 두는 방식이다.",
+        workedExample: "값 32개가 8비트 배율 하나를 나누면 (8 + 32 × 4) ÷ 32 = 4.25비트다.",
+        boundary: "블록 크기 32는 마이크로스케일링 논문의 표와 NVIDIA 글로 확인했고, 사양 PDF의 표는 텍스트로 읽지 못했다.",
       },
       {
         id: "mx-power-of-two-scale-conversion",
         sectionId: "hand-quantize",
-        intuition: "자의 눈금을 두 배씩만 바꿀 수 있어서 최댓값이 자의 끝에 딱 맞지 않습니다.",
-        workedExample: "최댓값 0.30 이하의 2의 거듭제곱 0.25를 4로 나눠 배율 0.0625, 값은 (0.5, 2, −4, 1)로 가고 오차 제곱합 2.91e-3은 부동소수 배율의 1.5e-4의 약 19배입니다.",
-        boundary: "네 값 한 블록의 예이고 최댓값이 2의 거듭제곱에 가까운 블록에서는 차이가 거의 없으며, 배율 0.05는 E4M3로 저장하면 0.0508 정도가 됩니다.",
+        intuition: "자의 눈금을 두 배씩만 바꿀 수 있어 최댓값이 자의 끝에 딱 맞지 않는다.",
+        workedExample: "최댓값 0.30 이하의 2의 거듭제곱 0.25를 4로 나누면 배율 0.0625이고, 값은 (0.5, 2, −4, 1)로 간다. 오차 제곱합 2.91e-3은 부동소수 배율의 1.5e-4의 약 19배다.",
+        boundary: "네 값 한 블록의 예라서 최댓값이 2의 거듭제곱에 가까운 블록에서는 차이가 거의 없고, 배율 0.05는 E4M3로 저장하면 0.0508 정도가 된다.",
       },
       {
         id: "nvfp4-two-level-block-scale",
         sectionId: "names",
-        intuition: "블록마다 세밀한 자를 쓰고, 자 전체의 크기를 맞추는 큰 자 하나를 텐서에 둡니다.",
-        workedExample: "블록 16개, E4M3 블록 배율, FP32 텐서 배율 1개이고 값당 4 + 8/16 = 4.5비트입니다.",
-        boundary: "텐서 배율이 필요한 이유는 E4M3의 범위가 448 근처에서 끝난다는 점에서 읽은 해석이고 공급자 글은 두 겹이라고만 적습니다.",
+        intuition: "블록마다 세밀한 자를 쓰고, 자 전체의 크기를 맞추는 큰 자 하나를 텐서에 둔다.",
+        workedExample: "블록 16개, E4M3 블록 배율, FP32 텐서 배율 1개이고 값당 4 + 8/16 = 4.5비트다.",
+        boundary: "텐서 배율이 필요한 이유는 E4M3의 범위가 448 근처에서 끝난다는 점에서 읽어 낸 해석이고, 공급자 글은 두 겹이라고만 적는다.",
       },
       {
         id: "block-size-outlier-isolation",
         sectionId: "block-size",
-        intuition: "한 반 학생의 키를 재는데 농구 선수가 섞이면 눈금이 커져 작은 아이들의 차이가 사라집니다.",
-        workedExample: "배율 0.5에서 (0.04, 0.22, −0.6, 0.14)가 (0, 0, −0.5, 0)으로 가고 복원 (0, 0, −0.25, 0)의 오차 제곱합 0.0199는 자기 블록의 1.5e-4의 약 133배입니다.",
-        boundary: "한 블록의 설명용 숫자이고 어느 설계 변경이 오차를 얼마나 줄이는지를 따로 잰 자료는 확인하지 못했습니다.",
+        intuition: "한 반 학생의 키를 재는데 농구 선수가 섞이면 눈금이 커져 작은 아이들의 차이가 사라진다.",
+        workedExample: "배율 0.5에서 (0.04, 0.22, −0.6, 0.14)는 (0, 0, −0.5, 0)으로 간다. 복원 (0, 0, −0.25, 0)의 오차 제곱합 0.0199는 자기 블록의 1.5e-4의 약 133배다.",
+        boundary: "한 블록의 설명용 숫자이며, 어느 설계 변경이 오차를 얼마나 줄이는지를 따로 잰 자료는 확인하지 못했다.",
       },
       {
         id: "effective-bits-per-value-with-scale",
         sectionId: "bits",
-        intuition: "택배 상자에 물건 몇 개를 같이 넣으면 상자 하나의 값이 물건 수로 나뉩니다.",
-        workedExample: "27 × 10⁹ × 4.25 ÷ 8 ≈ 14.3GB, 4.5비트는 15.2GB, 16비트는 54.0GB입니다.",
-        boundary: "텐서 배율 32비트와 파일 형식의 정렬·패딩은 세지 않았고 실제 파일 크기는 이보다 약간 큽니다.",
+        intuition: "택배 상자에 물건 몇 개를 함께 넣으면 상자 하나의 값이 물건 수로 나뉜다.",
+        workedExample: "27 × 10⁹ × 4.25 ÷ 8 ≈ 14.3GB, 4.5비트는 15.2GB, 16비트는 54.0GB다.",
+        boundary: "텐서 배율 32비트와 파일 형식의 정렬·패딩은 세지 않았으니 실제 파일 크기는 이보다 약간 크다.",
       },
       {
         id: "nvfp4-kv-cache-byte-count",
         sectionId: "kv",
-        intuition: "회전용 위치 값은 그대로 두고 부피가 큰 잠재 값만 줄여서 저장 상자를 작게 만듭니다.",
-        workedExample: "512 × 4 ÷ 8 = 256, 배율 512 ÷ 16 = 32, 288 + 64 = 352바이트이고 576 대비 39% 감소이며 61층 100만 토큰이면 35.1GB가 21.5GB입니다.",
-        boundary: "352바이트는 잠재 압축 어텐션 구성에서 vLLM 문서가 적은 값이고 다른 어텐션 구조에는 맞지 않으며 어텐션 곱셈은 8비트로 되돌려서 합니다.",
+        intuition: "회전용 위치 값은 그대로 두고 부피가 큰 잠재 값만 줄여 저장 상자를 작게 만든다.",
+        workedExample: "512 × 4 ÷ 8 = 256, 배율 512 ÷ 16 = 32, 288 + 64 = 352바이트이고 576 대비 39% 감소다. 61층 100만 토큰이면 35.1GB가 21.5GB가 된다.",
+        boundary: "352바이트는 잠재 압축 어텐션 구성에서 vLLM 문서가 적은 값이라 다른 어텐션 구조에는 맞지 않고, 어텐션 곱셈은 8비트로 되돌려서 한다.",
       },
       {
         id: "fp4-training-deployment-routes",
         sectionId: "practice",
-        intuition: "이미 지은 집의 가구를 줄이거나, 짓는 중에 줄이거나, 처음부터 작은 집으로 짓는 세 방식입니다.",
-        workedExample: "2023년 직접 변환은 LLaMA-7B 퍼플렉시티를 9.488에서 27.201로 올렸고, 공급자는 후처리 한 모델에서 정확도 저하 1% 이하를 보고합니다.",
-        boundary: "모두 한 모델·한 조건의 저자 평가입니다. 후속 학습의 FP4 품질 영향과 배포 체크포인트의 정밀도는 확인하지 못했습니다.",
+        intuition: "이미 지은 집의 가구를 줄이거나, 짓는 중에 줄이거나, 처음부터 작은 집으로 짓는 세 방식이다.",
+        workedExample: "2023년 직접 변환은 LLaMA-7B 퍼플렉시티를 9.488에서 27.201로 올렸고, 공급자는 후처리한 한 모델에서 정확도 저하 1% 이하를 보고한다.",
+        boundary: "모두 한 모델·한 조건의 저자 평가다. 후속 학습의 FP4 품질 영향과 배포 체크포인트의 정밀도는 확인하지 못했다.",
       },
     ],
     conceptStages: [
       {
         label: "01 왜 배율이 필요한가",
-        relation: "눈금이 여덟 개뿐이라는 제약과 블록 배율이라는 해법을 봅니다.",
+        relation: "눈금이 여덟 개뿐이라는 제약과 블록 배율이라는 해법을 본다.",
         concepts: ["mx-block-scaled-format", "effective-bits-per-value-with-scale"],
       },
       {
         label: "02 배율을 어떻게 정하나",
-        relation: "같은 블록을 두 배율로 양자화해 오차를 손으로 비교합니다.",
+        relation: "같은 블록을 두 배율로 양자화해 오차를 손으로 견준다.",
         concepts: ["mx-power-of-two-scale-conversion", "nvfp4-two-level-block-scale"],
       },
       {
         label: "03 블록은 왜 작아야 하나",
-        relation: "이웃 이상치가 작은 값을 지우는 계산으로 블록 크기의 이유를 봅니다.",
+        relation: "이웃 이상치가 작은 값을 지우는 계산으로 블록 크기의 이유를 본다.",
         concepts: ["block-size-outlier-isolation"],
       },
       {
         label: "04 어디에 쓰이나",
-        relation: "KV 한 칸의 바이트와 배포의 세 갈래, 조건과 한계를 봅니다.",
+        relation: "KV 한 칸의 바이트와 배포의 세 갈래, 조건과 한계를 본다.",
         concepts: ["nvfp4-kv-cache-byte-count", "fp4-training-deployment-routes"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "표준 MX 4비트와 NVFP4의 값당 비트를 구하고 27B 모델 가중치를 GB로 쓰세요.",
+        question: "표준 MX 4비트와 NVFP4의 값당 비트를 구하고 27B 모델 가중치를 GB로 쓰면 얼마일까?",
         answerChecklist: ["4 + 8/32 = 4.25, 4 + 8/16 = 4.5", "27 × 10⁹ × 4.25 ÷ 8 ≈ 14.3GB", "4.5비트는 15.2GB"],
         sectionId: "bits",
         requiredConcepts: ["effective-bits-per-value-with-scale"],
       },
       {
         level: "basic",
-        question: "블록 (0.02, 0.11, −0.30, 0.07)을 부동소수 배율(최댓값 ÷ 6)로 양자화한 복원 값과 오차를 구하세요.",
+        question: "블록 (0.02, 0.11, −0.30, 0.07)을 부동소수 배율(최댓값 ÷ 6)로 양자화하면 복원 값과 오차는 얼마일까?",
         answerChecklist: ["배율 0.05, 나눈 값 (0.4, 2.2, −6, 1.4)", "눈금 (0.5, 2, −6, 1.5), 복원 (0.025, 0.10, −0.30, 0.075)", "오차 (0.005, 0.01, 0, 0.005)"],
         sectionId: "hand-quantize",
         requiredConcepts: ["nvfp4-two-level-block-scale"],
       },
       {
         level: "basic",
-        question: "같은 블록을 사양의 2의 거듭제곱 배율로 양자화한 배율과 복원 값을 구하세요.",
+        question: "같은 블록을 사양의 2의 거듭제곱 배율로 양자화하면 배율과 복원 값은 얼마일까?",
         answerChecklist: ["0.25 ÷ 4 = 0.0625", "눈금 (0.5, 2, −4, 1)", "복원 (0.031, 0.125, −0.25, 0.0625)"],
         sectionId: "hand-quantize",
         requiredConcepts: ["mx-power-of-two-scale-conversion"],
       },
       {
         level: "basic",
-        question: "4비트 부동소수가 표현하는 크기 여덟 개를 쓰고 비트 배치를 설명하세요.",
-        answerChecklist: ["0, 0.5, 1, 1.5, 2, 3, 4, 6", "부호 1비트·지수 2비트·가수 1비트", "배율로 눈금을 옮겨 써야 함"],
+        question: "4비트 부동소수가 표현하는 크기 여덟 개는 무엇이고 비트는 어떻게 배치될까?",
+        answerChecklist: ["0, 0.5, 1, 1.5, 2, 3, 4, 6", "부호 1비트·지수 2비트·가수 1비트", "배율로 눈금을 옮겨 써야 한다"],
         sectionId: "why-scale",
         requiredConcepts: ["mx-block-scaled-format"],
       },
       {
         level: "basic",
-        question: "KV 한 칸을 8비트와 NVFP4로 저장할 때의 바이트를 각각 구하세요(잠재 512값, 위치 64값).",
+        question: "KV 한 칸을 8비트와 NVFP4로 저장하면 각각 몇 바이트일까(잠재 512값, 위치 64값)?",
         answerChecklist: ["8비트 512 + 64 = 576바이트", "잠재 256 + 배율 32 = 288, 위치 64, 합 352바이트", "576 대비 39% 감소"],
         sectionId: "kv",
         requiredConcepts: ["nvfp4-kv-cache-byte-count"],
       },
       {
         level: "basic",
-        question: "27B 밀집 모델이 16비트와 8비트일 때 24GB 카드에 들어가는지 계산하고 4.5비트일 때 남는 메모리를 구하세요.",
+        question: "27B 밀집 모델은 16비트와 8비트일 때 24GB 카드에 들어갈까? 4.5비트라면 남는 메모리는 얼마일까?",
         answerChecklist: ["54GB와 27GB는 24GB를 넘음", "4.5비트 ≈ 15.2GB", "남는 약 8.8GB를 KV와 실행 버퍼가 씀"],
         sectionId: "overview",
         requiredConcepts: ["effective-bits-per-value-with-scale"],
       },
       {
         level: "advanced",
-        question: "이웃 이상치 3.0이 같은 블록에 있을 때 (0.02, 0.11, −0.30, 0.07)의 복원 값과 오차 제곱합을 구하고 자기 블록과 비교하세요.",
+        question: "이웃 이상치 3.0이 같은 블록에 있을 때 (0.02, 0.11, −0.30, 0.07)의 복원 값과 오차 제곱합은 얼마이며, 자기 블록과 견주면 어떨까?",
         answerChecklist: ["배율 0.5, 눈금 (0, 0, −0.5, 0)", "복원 (0, 0, −0.25, 0), 오차 제곱합 0.0199", "자기 블록 1.5e-4의 약 133배"],
         sectionId: "block-size",
         requiredConcepts: ["block-size-outlier-isolation"],
       },
       {
         level: "advanced",
-        question: "블록 (0.1, −0.2, 0.3, 0.6)을 두 배율로 양자화해 오차를 비교하고 그 결과가 모든 블록으로 일반화되지 않는 이유를 쓰세요.",
+        question: "블록 (0.1, −0.2, 0.3, 0.6)을 두 배율로 양자화해 오차를 견주고, 그 결과가 모든 블록으로 일반화되지 않는 까닭을 적어 보자.",
         answerChecklist: ["부동소수 배율 0.1, (1, −2, 3, 6) 오차 0", "2의 거듭제곱 0.125, 오차 (0.025, 0.0125, 0.05, 0.1)", "최댓값이 2의 거듭제곱에 가까우면 차이가 거의 없음"],
         sectionId: "hand-quantize",
         requiredConcepts: ["mx-power-of-two-scale-conversion", "nvfp4-two-level-block-scale"],
       },
       {
         level: "advanced",
-        question: "NVFP4 KV로 바꾸면 어텐션 곱셈이 4비트가 되나요? 이득이 어디에서 나오는지와 조건을 설명하세요.",
+        question: "NVFP4 KV로 바꾸면 어텐션 곱셈이 4비트가 될까? 이득은 어디에서 나오며 어떤 조건이 필요할까?",
         answerChecklist: ["어텐션 전에 FP8로 되돌려 곱셈은 8비트", "이득은 저장 공간과 읽기 바이트", "특정 세대 GPU·엔진 버전·BF16 활성값 같은 조건이 필요"],
         sectionId: "hardware",
         requiredConcepts: ["nvfp4-kv-cache-byte-count"],
       },
       {
         level: "advanced",
-        question: "'정확도 1% 이하 저하'라는 공급자 문장을 인용할 때 붙여야 할 조건과 독립 연구가 말하는 경계를 쓰세요.",
+        question: "'정확도 1% 이하 저하'라는 공급자 문장을 인용할 때는 어떤 조건을 붙여야 하며, 독립 연구가 말하는 경계는 무엇일까?",
         answerChecklist: ["한 모델(DeepSeek-R1-0528)을 FP8에서 바꾼 후처리 결과이고 공급자 자기 보고", "독립 연구는 W8A8 또는 W4A16 이하는 위험하다고 보고", "모델 크기·출처·과제 난도가 결정 요인이며 초록만 읽은 한계"],
         sectionId: "limits",
         requiredConcepts: ["fp4-training-deployment-routes"],
@@ -284501,131 +284501,131 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/model-adaptation-project-map": {
     entryLevel: false,
     entryNote:
-      "랭크부터 고른 프로젝트가 3주 뒤 자료 형식에서 다시 시작하는 장면에서 출발해, 가상의 도서관 도우미에서 틀린 답 46건을 지식 20·형식 17·능력 9로 나누고 수단과 자료의 모양과 열두 걸음의 파일로 이어 갑니다.",
+      "랭크부터 고른 프로젝트가 3주 뒤 자료 형식에서 다시 시작하는 장면에서 출발해, 가상의 도서관 도우미에서 틀린 답 46건을 지식 20·형식 17·능력 9로 나누고 수단과 자료의 모양과 열두 걸음의 파일로 이어 간다.",
     coreIdea:
-      "공개 모델이 내 일에서 틀리는 것은 지식·형식·능력·비용이라는 서로 다른 결핍이고, 결핍마다 맞는 수단과 그 수단이 요구하는 자료 한 줄의 모양이 갈립니다. 그래서 평가셋과 기준선을 학습보다 먼저 만들고, 열두 걸음의 파일을 차례로 남기며, 시간은 학습보다 자료와 평가에 든다는 것을 알고 계획합니다.",
+      "공개 모델이 내 일에서 틀리는 원인은 지식·형식·능력·비용이라는 서로 다른 결핍이며, 결핍마다 맞는 수단과 그 수단이 요구하는 자료 한 줄의 모양이 갈린다. 그래서 평가셋과 기준선을 학습보다 먼저 만들고 열두 걸음의 파일을 차례로 남기며, 시간은 학습보다 자료와 평가에 든다는 것을 알고 계획한다.",
     assumedKnowledge: [
-      { id: "llm-training-stage-boundary", role: "사전학습·후학습의 경계를 알고 있어야 어디서 무엇을 바꾸는 수단인지 읽을 수 있어 앞 글을 가정합니다." },
-      { id: "rag-stage-success-trace", role: "지식 결핍에 검색을 붙이는 길을 문서 검색 파이프라인 글에서 이미 보았다고 가정합니다." },
-      { id: "domain-adaptation-state-diagnosis", role: "한 요청의 실패를 상태 위치로 나누는 진단을 이 글은 틀린 답 목록 전체로 넓혀 적용합니다." },
+      { id: "llm-training-stage-boundary", role: "사전학습·후학습의 경계를 알아야 어디서 무엇을 바꾸는 수단인지 읽을 수 있으므로 앞 글을 가정한다." },
+      { id: "rag-stage-success-trace", role: "지식 결핍에 검색을 붙이는 길은 문서 검색 파이프라인 글에서 이미 보았다고 가정한다." },
+      { id: "domain-adaptation-state-diagnosis", role: "한 요청의 실패를 상태 위치로 나누는 진단을, 이 글은 틀린 답 목록 전체로 넓혀 적용한다." },
     ],
     introducedHere: [
-      { id: "adaptation-shortfall-four-kinds", role: "틀린 답 46건을 지식 20·형식 17·능력 9로 나누는 분류와 비용이 목록에 안 나타나는 이유를 소개합니다." },
-      { id: "adaptation-fork-not-ladder", role: "수단을 사다리가 아니라 결핍별 갈림길로 읽는 이유를 두 비교 실험의 결과로 소개합니다." },
-      { id: "adaptation-material-shape", role: "같은 규정 조문에서 나온 다섯 개의 자료 한 줄의 모양을 보입니다." },
-      { id: "baseline-first-evaluation-set", role: "평가셋 100문항과 기준선 54점을 학습보다 먼저 만드는 방법을 소개합니다." },
-      { id: "adaptation-project-lap-files", role: "열두 걸음의 파일과 20일 중 15일이 자료와 평가에 드는 계산을 소개합니다." },
+      { id: "adaptation-shortfall-four-kinds", role: "틀린 답 46건을 지식 20·형식 17·능력 9로 나누는 분류와 비용이 목록에 안 나타나는 이유를 소개한다." },
+      { id: "adaptation-fork-not-ladder", role: "수단을 사다리가 아니라 결핍별 갈림길로 읽는 이유를 두 비교 실험의 결과로 소개한다." },
+      { id: "adaptation-material-shape", role: "같은 규정 조문에서 나온 다섯 개의 자료 한 줄의 모양을 보인다." },
+      { id: "baseline-first-evaluation-set", role: "평가셋 100문항과 기준선 54점을 학습보다 먼저 만드는 방법을 소개한다." },
+      { id: "adaptation-project-lap-files", role: "열두 걸음의 파일과 20일 중 15일이 자료와 평가에 드는 계산을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "adaptation-shortfall-four-kinds",
         sectionId: "shortfall",
-        intuition: "틀린 답을 한 건씩 읽어 왜 틀렸는지 적어 보면 병이 하나가 아니라는 것이 보입니다.",
-        workedExample: "100문항 중 54문항을 맞혀 틀린 답이 46건이고, 지식 20 + 형식 17 + 능력 9 = 46으로 빠짐없이 나뉩니다.",
-        boundary: "건수는 설명용 가정이고 분류는 사람이 읽고 정하는 일입니다. 비용 결핍은 정답과 무관해 틀린 답 목록에 나타나지 않습니다.",
+        intuition: "틀린 답을 한 건씩 읽고 왜 틀렸는지 적어 보면 병이 하나가 아니라는 것이 보인다.",
+        workedExample: "100문항 중 54문항을 맞혀 틀린 답이 46건이고, 지식 20 + 형식 17 + 능력 9 = 46으로 빠짐없이 나뉜다.",
+        boundary: "건수는 설명용 가정이며 분류는 사람이 읽고 정하는 일이다. 비용 결핍은 정답과 무관해 틀린 답 목록에 나타나지 않는다.",
       },
       {
         id: "adaptation-fork-not-ladder",
         sectionId: "fork",
-        intuition: "배탈에는 약을, 골절에는 깁스를 쓰는 것처럼 병에 따라 처방이 다릅니다.",
-        workedExample: "지식 20건에 검색을 붙이면 54 + 15 = 69, 형식 17건에 LoRA를 더하면 69 + 14 = 83이 됩니다(가정).",
-        boundary: "인용한 두 비교 실험은 각각 7B급 모델의 지식 문답과 영어·독일어 분류라는 조건이 붙은 저자 평가이고, 일반 법칙이 아닙니다.",
+        intuition: "배탈에는 약을, 골절에는 깁스를 쓰듯 병에 따라 처방이 다르다.",
+        workedExample: "지식 20건에 검색을 붙이면 54 + 15 = 69, 형식 17건에 LoRA를 더하면 69 + 14 = 83이 된다(가정).",
+        boundary: "인용한 두 비교 실험은 각각 7B급 모델의 지식 문답과 영어·독일어 분류라는 조건이 붙은 저자 평가일 뿐 일반 법칙이 아니다.",
       },
       {
         id: "adaptation-material-shape",
         sectionId: "materials",
-        intuition: "같은 재료로도 국과 구이는 손질이 다르듯이, 같은 규정에서도 수단마다 한 줄이 다릅니다.",
-        workedExample: "제12조 하나에서 문서 조각, 대화 한 건, 글과 라벨, 큰 모델의 답이 각각 다른 모양의 한 줄이 됩니다.",
-        boundary: "파일 한 줄은 직접 만든 가상 데이터입니다. 채팅 템플릿과 손실이 걸리는 자리는 이 글이 아니라 자료 ④ 글이 다룹니다.",
+        intuition: "같은 재료라도 국과 구이는 손질이 다르듯, 같은 규정에서도 수단마다 한 줄이 다르다.",
+        workedExample: "제12조 하나에서 문서 조각, 대화 한 건, 글과 라벨, 큰 모델의 답이 각각 다른 모양의 한 줄이 된다.",
+        boundary: "파일 한 줄은 직접 만든 가상 데이터다. 채팅 템플릿과 손실이 걸리는 자리는 이 글이 아니라 자료 ④ 글이 다룬다.",
       },
       {
         id: "baseline-first-evaluation-set",
         sectionId: "lap",
-        intuition: "다이어트를 시작하기 전에 몸무게를 재 두지 않으면 빠졌는지 알 수 없는 것과 같습니다.",
-        workedExample: "공개 모델의 프롬프트만 쓴 점수 54가 baseline.json에 적히고, 학습한 모델은 같은 평가셋에서 이 점수를 넘어야 합니다.",
-        boundary: "평가셋을 어떻게 만들고 학습 뒤 어떻게 합격시키는지는 평가 글이 다룹니다. 100문항은 설명용이고 문항 수에 따른 오차는 기반 모델 글에서 계산합니다.",
+        intuition: "다이어트를 시작하기 전에 몸무게를 재 두지 않으면 빠졌는지 알 수 없는 것과 같다.",
+        workedExample: "공개 모델의 프롬프트만 쓴 점수 54가 baseline.json에 적히고, 학습한 모델은 같은 평가셋에서 이 점수를 넘어야 한다.",
+        boundary: "평가셋을 어떻게 만들고 학습 뒤 어떻게 합격시키는지는 평가 글이 다룬다. 100문항은 설명용이며 문항 수에 따른 오차는 기반 모델 글에서 계산한다.",
       },
       {
         id: "adaptation-project-lap-files",
         sectionId: "time",
-        intuition: "여행에서 가장 오래 걸리는 것은 비행이 아니라 짐 싸기와 수속일 수 있습니다.",
-        workedExample: "20일 중 평가셋 3·기준선 1·자료 6·거르기 3·합격 판정 2 = 15일이고 15 ÷ 20 = 75%입니다(가정).",
-        boundary: "일수 배분은 가정이고 프로젝트마다 크게 다릅니다. 학습 시간과 메모리는 이 글에서 재지 않고 식으로만 견적합니다.",
+        intuition: "여행에서 가장 오래 걸리는 것은 비행이 아니라 짐 싸기와 수속일 수 있다.",
+        workedExample: "20일 중 평가셋 3·기준선 1·자료 6·거르기 3·합격 판정 2 = 15일이고 15 ÷ 20 = 75%다(가정).",
+        boundary: "일수 배분은 가정이며 프로젝트마다 크게 다르다. 학습 시간과 메모리는 이 글에서 재지 않고 식으로만 견적한다.",
       },
     ],
     conceptStages: [
-      { label: "01 먼저 재기", relation: "평가셋과 기준선으로 틀린 답이 몇 건인지부터 압니다.", concepts: ["baseline-first-evaluation-set"] },
-      { label: "02 무엇이 모자란가", relation: "틀린 답을 지식·형식·능력으로 나눕니다.", concepts: ["adaptation-shortfall-four-kinds"] },
-      { label: "03 수단과 자료", relation: "결핍마다 수단이 갈리고 자료의 모양이 정해집니다.", concepts: ["adaptation-fork-not-ladder", "adaptation-material-shape"] },
-      { label: "04 한 바퀴", relation: "열두 걸음의 파일과 시간이 드는 곳을 봅니다.", concepts: ["adaptation-project-lap-files"] },
+      { label: "01 먼저 재기", relation: "평가셋과 기준선으로 틀린 답이 몇 건인지부터 안다.", concepts: ["baseline-first-evaluation-set"] },
+      { label: "02 무엇이 모자란가", relation: "틀린 답을 지식·형식·능력으로 나눈다.", concepts: ["adaptation-shortfall-four-kinds"] },
+      { label: "03 수단과 자료", relation: "결핍마다 수단이 갈리고 자료의 모양이 정해진다.", concepts: ["adaptation-fork-not-ladder", "adaptation-material-shape"] },
+      { label: "04 한 바퀴", relation: "열두 걸음의 파일과 시간이 드는 곳을 본다.", concepts: ["adaptation-project-lap-files"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "평가셋 100문항에서 54문항을 맞혔을 때 틀린 답은 몇 건이고, 지식 20·형식 17이면 능력 결핍은 몇 건인가요?",
+        question: "평가셋 100문항에서 54문항을 맞혔을 때 틀린 답은 몇 건이고, 지식 20·형식 17이면 능력 결핍은 몇 건인가?",
         answerChecklist: ["100 − 54 = 46건", "46 − 20 − 17 = 9건", "분류의 합이 틀린 답 수와 맞아야 함"],
         sectionId: "shortfall",
         requiredConcepts: ["adaptation-shortfall-four-kinds"],
       },
       {
         level: "basic",
-        question: "검색이 지식 결핍 20건 중 15건을 고친다고 가정하면 기준선 54는 얼마가 되고, 가장 큰 덩어리는 전체 틀린 답의 몇 퍼센트였나요?",
+        question: "검색이 지식 결핍 20건 중 15건을 고친다고 가정하면 기준선 54는 얼마가 되고, 가장 큰 덩어리는 전체 틀린 답의 몇 퍼센트였을까?",
         answerChecklist: ["54 + 15 = 69", "20 ÷ 46 = 약 43%"],
         sectionId: "shortfall",
         requiredConcepts: ["adaptation-shortfall-four-kinds", "adaptation-fork-not-ladder"],
       },
       {
         level: "basic",
-        question: "지식 결핍을 LoRA 학습으로 고치려 하면 규정이 바뀔 때 무슨 일이 생기나요?",
+        question: "지식 결핍을 LoRA 학습으로 고치려 하면 규정이 바뀔 때 무슨 일이 생길까?",
         answerChecklist: ["문서가 바뀔 때마다 다시 학습해야 함", "문서가 자주 바뀌면 검색이 맞음"],
         sectionId: "fork",
         requiredConcepts: ["adaptation-fork-not-ladder"],
       },
       {
         level: "basic",
-        question: "같은 제12조에서 검색용 조각과 LoRA용 대화 한 건은 한 줄에 무엇이 다르게 들어 있나요?",
+        question: "같은 제12조에서 검색용 조각과 LoRA용 대화 한 건은 한 줄에 무엇이 다르게 들어 있는가?",
         answerChecklist: ["조각에는 출처가 있고 정답은 없음", "대화에는 형식의 정답인 대괄호 표기가 있음"],
         sectionId: "materials",
         requiredConcepts: ["adaptation-material-shape"],
       },
       {
         level: "basic",
-        question: "열두 걸음에서 처음 남는 파일 둘은 무엇이고 왜 학습 자료보다 먼저 만드나요?",
+        question: "열두 걸음에서 처음 남는 파일 둘은 무엇이고, 왜 학습 자료보다 먼저 만드는가?",
         answerChecklist: ["eval.jsonl과 baseline.json", "학습한 모델이 나아졌는지 비교할 기준이 필요함"],
         sectionId: "lap",
         requiredConcepts: ["baseline-first-evaluation-set", "adaptation-project-lap-files"],
       },
       {
         level: "basic",
-        question: "작업일 20일 중 자료와 평가가 15일이면 비율은 얼마이고 그 안에 어떤 일이 들어 있나요?",
+        question: "작업일 20일 중 자료와 평가가 15일이면 비율은 얼마이고, 그 안에 어떤 일이 들어 있는가?",
         answerChecklist: ["15 ÷ 20 = 75%", "평가셋 3, 기준선 1, 자료 6, 거르기 3, 합격 판정 2"],
         sectionId: "time",
         requiredConcepts: ["adaptation-project-lap-files"],
       },
       {
         level: "advanced",
-        question: "비용 결핍이 틀린 답 목록에 나타나지 않는 이유와, 그 결핍을 풀 수단을 쓰려면 무엇이 필요한지 설명하세요.",
+        question: "비용 결핍이 틀린 답 목록에 나타나지 않는 이유와, 그 결핍을 풀 수단을 쓰려면 무엇이 필요한지 설명해 보자.",
         answerChecklist: ["정답과 무관하게 건당 가격과 지연이 맞지 않는 문제임", "큰 모델의 답을 교사로 삼는 자료가 필요함", "작은 모델로 바꾼 뒤에도 같은 평가셋으로 다시 재야 함"],
         sectionId: "shortfall",
         requiredConcepts: ["adaptation-shortfall-four-kinds", "adaptation-material-shape"],
       },
       {
         level: "advanced",
-        question: "수단을 사다리로 읽으면 어떤 오해가 생기는지 두 비교 실험의 결론으로 설명하세요.",
+        question: "수단을 사다리로 읽으면 어떤 오해가 생기는지 두 비교 실험의 결론으로 설명해 보자.",
         answerChecklist: ["검색으로 안 되면 LoRA라고 올라가는 오해", "새 지식에서는 검색이 비지도 미세조정보다 앞섬(저자 평가)", "분류 능력은 라벨로 미세조정한 작은 모델이 예시 없는 큰 모델보다 높음(저자 평가)"],
         sectionId: "fork",
         requiredConcepts: ["adaptation-fork-not-ladder"],
       },
       {
         level: "advanced",
-        question: "모아 둔 대화 파일로 분류기를 만들 수 없는 이유와, 수단을 바꿀 때 자료를 아끼려면 무엇을 먼저 해야 하는지 쓰세요.",
+        question: "모아 둔 대화 파일로 분류기를 만들 수 없는 이유와, 수단을 바꿀 때 자료를 아끼려면 무엇을 먼저 해야 하는지 써 보자.",
         answerChecklist: ["대화 파일에는 라벨이 없음", "수단을 먼저 정하고 그 수단의 한 줄 모양으로 모음", "원자료(조각)는 남기고 형식만 바꿔 재사용"],
         sectionId: "materials",
         requiredConcepts: ["adaptation-material-shape"],
       },
       {
         level: "advanced",
-        question: "평가셋 없이 학습부터 한 프로젝트가 3주 뒤 겪는 두 가지 문제를 열두 걸음의 파일로 설명하세요.",
+        question: "평가셋 없이 학습부터 한 프로젝트가 3주 뒤 겪는 두 가지 문제를 열두 걸음의 파일로 설명해 보자.",
         answerChecklist: ["기준선이 없어 나아졌는지 말할 수 없음", "자료 형식이 모델 템플릿과 어긋나 자료를 다시 만듦", "평가셋과 기준선이 파일 순서상 맨 앞에 있어야 함"],
         sectionId: "lap",
         requiredConcepts: ["baseline-first-evaluation-set", "adaptation-project-lap-files"],
@@ -284635,138 +284635,138 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/base-model-selection": {
     entryLevel: false,
     entryNote:
-      "학습을 마친 뒤에야 라이선스를 열어 보니 상업 사용이 막혀 있는 장면에서 출발해, 후보 여섯을 이용 조건·장비·한국어·템플릿 순으로 거르고 남은 둘을 내 평가셋 100문항으로 고릅니다. 모델 이름과 조건은 2026-12-25에 직접 열어 확인한 예입니다.",
+      "학습을 마친 뒤에야 라이선스를 열어 보니 상업 사용이 막혀 있는 장면에서 출발해, 후보 여섯을 이용 조건·장비·한국어·템플릿 순으로 거르고 남은 둘을 내 평가셋 100문항으로 고른다. 모델 이름과 조건은 2026-12-25에 직접 열어 확인한 예다.",
     coreIdea:
-      "기반 모델 고르기는 좋은 모델을 찾기보다 쓸 수 없는 모델을 싸게 확인하는 순서대로 버리는 일입니다. 라이선스는 이름 대신 세 행동으로 읽고, 장비는 매개변수 수에 바이트를 곱해 거르고, 한국어는 토큰을 세어 보고, 템플릿은 대화 하나를 찍어 본 뒤, 남은 둘은 내 평가셋의 점수가 오차보다 크게 다를 때만 가려 기준선으로 삼습니다.",
+      "기반 모델 고르기는 좋은 모델을 찾기보다 쓸 수 없는 모델을 싸게 확인하는 순서대로 버리는 일이다. 라이선스는 이름 대신 세 행동으로 읽고, 장비는 매개변수 수에 바이트를 곱해 거르고, 한국어는 토큰을 세어 보고, 템플릿은 대화 하나를 찍어 본 뒤, 남은 둘은 내 평가셋의 점수가 오차보다 크게 다를 때만 가려 기준선으로 삼는다.",
     assumedKnowledge: [
-      { id: "baseline-first-evaluation-set", role: "마지막에 남은 후보를 평가셋으로 풀게 해 기준선으로 삼는 순서를 앞 글에서 이미 보았다고 가정합니다." },
-      { id: "adaptation-project-lap-files", role: "열두 걸음 중 다섯 번째 걸음이 이 글이고 model.txt를 남긴다는 위치를 앞 글에서 가져옵니다." },
-      { id: "model-weight-payload-ledger", role: "가중치가 메모리를 차지하는 양이라는 개념을 서빙 글에서 이미 보았다고 가정합니다." },
+      { id: "baseline-first-evaluation-set", role: "마지막에 남은 후보를 평가셋으로 풀게 해 기준선으로 삼는 순서를 앞 글에서 이미 보았다고 가정한다." },
+      { id: "adaptation-project-lap-files", role: "열두 걸음 중 다섯 번째 걸음이 이 글이고 model.txt를 남긴다는 위치를 앞 글에서 가져온다." },
+      { id: "model-weight-payload-ledger", role: "가중치가 메모리를 차지하는 양이라는 개념을 서빙 글에서 이미 보았다고 가정한다." },
     ],
     introducedHere: [
-      { id: "base-model-filter-order", role: "후보 여섯이 6, 4, 3, 2로 줄어드는 거르기 순서를 소개합니다." },
-      { id: "open-model-license-three-actions", role: "라이선스를 세 행동으로 읽고 확인한 예 다섯 유형을 보입니다." },
-      { id: "derivative-model-definition-reading", role: "파생 모델 정의가 어댑터와 출력 학습에 닿는지 읽는 법과 이용 조건 메모를 소개합니다." },
-      { id: "weight-memory-fit-estimate", role: "24GB 카드와 16GB 가중치 몫으로 12B·33B·57B 후보를 거르는 계산을 소개합니다." },
-      { id: "korean-token-efficiency-check", role: "같은 한국어 문장이 90토큰과 29토큰으로 갈리는 토큰 수 표와 센 방법을 소개합니다." },
-      { id: "chat-template-five-minute-check", role: "대화 하나를 문자열로 찍어 시작·종료·패딩 토큰을 적는 점검을 소개합니다." },
+      { id: "base-model-filter-order", role: "후보 여섯이 6, 4, 3, 2로 줄어드는 거르기 순서를 소개한다." },
+      { id: "open-model-license-three-actions", role: "라이선스를 세 행동으로 읽고 확인한 예 다섯 유형을 보인다." },
+      { id: "derivative-model-definition-reading", role: "파생 모델 정의가 어댑터와 출력 학습에 닿는지 읽는 법과 이용 조건 메모를 소개한다." },
+      { id: "weight-memory-fit-estimate", role: "24GB 카드와 16GB 가중치 몫으로 12B·33B·57B 후보를 거르는 계산을 소개한다." },
+      { id: "korean-token-efficiency-check", role: "같은 한국어 문장이 90토큰과 29토큰으로 갈리는 토큰 수 표와 센 방법을 소개한다." },
+      { id: "chat-template-five-minute-check", role: "대화 하나를 문자열로 찍어 시작·종료·패딩 토큰을 적는 점검을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "base-model-filter-order",
         sectionId: "funnel",
-        intuition: "이삿짐센터를 고를 때 가격표를 보기 전에 우리 동네에 오는지부터 묻는 것과 같습니다.",
-        workedExample: "후보 6개가 이용 조건에서 4개, 장비에서 3개, 한국어에서 2개로 줄고 남은 둘을 평가셋 100문항으로 비교합니다(가정).",
-        boundary: "후보와 탈락 이유는 가상입니다. 순서는 확인 비용 기준이며 어떤 모델이 낫다는 추천이 아닙니다.",
+        intuition: "이삿짐센터를 고를 때 가격표를 보기 전에 우리 동네에 오는지부터 묻는 것과 같다.",
+        workedExample: "후보 6개가 이용 조건에서 4개, 장비에서 3개, 한국어에서 2개로 줄고 남은 둘을 평가셋 100문항으로 비교한다(가정).",
+        boundary: "후보와 탈락 이유는 가상이다. 순서는 확인 비용 기준이며 어떤 모델이 낫다는 추천이 아니다.",
       },
       {
         id: "open-model-license-three-actions",
         sectionId: "license-read",
-        intuition: "집 임대 계약서에서 월세 말고 내가 하려는 행동(전대, 개조)이 허용되는지 찾아 읽는 것과 같습니다.",
-        workedExample: "Kanana 2는 자기 서비스는 허용하고 제3자에게 API로 제공하면 별도 계약을 요구하며, EXAONE 4.5는 상업적 사용 자체를 금지합니다(2026-12-25 원문 확인).",
-        boundary: "표의 조항은 원문 일부를 요약을 거쳐 읽은 것이어서 전문 대조가 필요하고 법률 조언이 아닙니다.",
+        intuition: "집 임대 계약서에서 월세 말고 내가 하려는 행동(전대, 개조)이 허용되는지 찾아 읽는 것과 같다.",
+        workedExample: "Kanana 2는 자기 서비스는 허용하고 제3자에게 API로 제공하면 별도 계약을 요구하며, EXAONE 4.5는 상업적 사용 자체를 금지한다(2026-12-25 원문 확인).",
+        boundary: "표의 조항은 원문 일부를 요약을 거쳐 읽은 것이어서 전문 대조가 필요하며 법률 조언이 아니다.",
       },
       {
         id: "derivative-model-definition-reading",
         sectionId: "derivative",
-        intuition: "원본을 개조한 것도 원본의 계약을 따른다는 문장이 있는지 확인하는 일입니다.",
-        workedExample: "EXAONE 4.5는 파생 모델을 개작 등으로 정의하고 모델·파생 모델·출력의 상업 사용과 경쟁 모델 개발을 막으며, Llama 4는 출력으로 만든 모델의 이름이 Llama로 시작하라고 합니다.",
-        boundary: "서비스 약관(API 출력으로 학습)은 열어 확인하지 않았습니다.",
+        intuition: "원본을 개조한 것도 원본의 계약을 따른다는 문장이 있는지 확인하는 일이다.",
+        workedExample: "EXAONE 4.5는 파생 모델을 개작 등으로 정의하고 모델·파생 모델·출력의 상업 사용과 경쟁 모델 개발을 막으며, Llama 4는 출력으로 만든 모델의 이름이 Llama로 시작하라고 한다.",
+        boundary: "서비스 약관(API 출력으로 학습)은 열어 확인하지 않았다.",
       },
       {
         id: "weight-memory-fit-estimate",
         sectionId: "fit",
-        intuition: "짐의 부피가 트렁크보다 크면 쌓는 방법을 따지기 전에 못 싣습니다.",
-        workedExample: "24 − 8 = 16GB가 가중치 몫일 때 11.96×0.5 = 약 6.0GB는 들어가고 34.35×0.5 = 약 17.2GB와 56.82×0.5 = 약 28.4GB는 빠집니다.",
-        boundary: "24GB와 여유 8GB는 설명용 가정이고 4비트 0.5바이트는 양자화 상수를 뺀 값입니다. 실제 학습 메모리는 이 서버에서 재지 않았습니다.",
+        intuition: "짐의 부피가 트렁크보다 크면 쌓는 방법을 따지기 전에 못 싣는다.",
+        workedExample: "24 − 8 = 16GB가 가중치 몫일 때 11.96×0.5 = 약 6.0GB는 들어가고 34.35×0.5 = 약 17.2GB와 56.82×0.5 = 약 28.4GB는 빠진다.",
+        boundary: "24GB와 여유 8GB는 설명용 가정이고 4비트 0.5바이트는 양자화 상수를 뺀 값이다. 실제 학습 메모리는 이 서버에서 재지 않았다.",
       },
       {
         id: "korean-token-efficiency-check",
         sectionId: "korean",
-        intuition: "같은 편지를 글자를 쪼개 부치는 우체국과 통째로 부치는 우체국이 있는 셈입니다.",
-        workedExample: "한국어 41자 문장이 GPT-2에서 90토큰, Qwen3-8B에서 29토큰이라 90 ÷ 29 = 약 3.1배입니다.",
-        boundary: "tokenizers 0.23.3과 2026-12-25의 tokenizer.json으로 센 값이며 파일이 바뀌면 달라집니다. 토큰 수는 품질이 아닙니다.",
+        intuition: "같은 편지를 글자를 쪼개 부치는 우체국과 통째로 부치는 우체국이 있는 셈이다.",
+        workedExample: "한국어 41자 문장이 GPT-2에서 90토큰, Qwen3-8B에서 29토큰이라 90 ÷ 29 = 약 3.1배다.",
+        boundary: "tokenizers 0.23.3과 2026-12-25의 tokenizer.json으로 센 값이며 파일이 바뀌면 달라진다. 토큰 수는 품질이 아니다.",
       },
       {
         id: "chat-template-five-minute-check",
         sectionId: "template",
-        intuition: "모델마다 말 차례를 알리는 신호가 달라서 잘못된 신호를 쓰면 다른 언어로 말을 거는 것과 같습니다.",
-        workedExample: "같은 대화가 한 모델에서는 사용자 표지와 문장 끝 토큰으로, 다른 모델에서는 다른 표지로 찍힙니다(문서의 Mistral·Zephyr 예).",
-        boundary: "호출은 문서의 형태를 따랐고 이 서버에서 실행하지 않았습니다. 손실 마스킹은 자료 ④ 글이 소유합니다.",
+        intuition: "모델마다 말 차례를 알리는 신호가 달라서 잘못된 신호를 쓰면 다른 언어로 말을 거는 것과 같다.",
+        workedExample: "같은 대화가 한 모델에서는 사용자 표지와 문장 끝 토큰으로, 다른 모델에서는 다른 표지로 찍힌다(문서의 Mistral·Zephyr 예).",
+        boundary: "호출은 문서의 형태를 따랐고 이 서버에서 실행하지 않았다. 손실 마스킹은 자료 ④ 글이 소유한다.",
       },
     ],
     conceptStages: [
-      { label: "01 이용 조건", relation: "원문을 세 행동으로 읽고 파생 정의를 확인합니다.", concepts: ["base-model-filter-order", "open-model-license-three-actions", "derivative-model-definition-reading"] },
-      { label: "02 장비와 한국어", relation: "곱셈과 토큰 수 세기로 후보를 줄입니다.", concepts: ["weight-memory-fit-estimate", "korean-token-efficiency-check"] },
-      { label: "03 템플릿", relation: "남은 둘의 대화 형식을 문자열로 확인합니다.", concepts: ["chat-template-five-minute-check"] },
+      { label: "01 이용 조건", relation: "원문을 세 행동으로 읽고 파생 정의를 확인한다.", concepts: ["base-model-filter-order", "open-model-license-three-actions", "derivative-model-definition-reading"] },
+      { label: "02 장비와 한국어", relation: "곱셈과 토큰 수 세기로 후보를 줄인다.", concepts: ["weight-memory-fit-estimate", "korean-token-efficiency-check"] },
+      { label: "03 템플릿", relation: "남은 둘의 대화 형식을 문자열로 확인한다.", concepts: ["chat-template-five-minute-check"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "후보 6개가 이용 조건 4, 장비 3, 한국어 2로 줄 때 각 확인에서 몇 개씩 빠지나요?",
+        question: "후보 6개가 이용 조건 4, 장비 3, 한국어 2로 줄 때 각 확인에서 몇 개씩 빠지는가?",
         answerChecklist: ["6 → 4는 2개", "4 → 3은 1개", "3 → 2는 1개"],
         sectionId: "funnel",
         requiredConcepts: ["base-model-filter-order"],
       },
       {
         level: "basic",
-        question: "가중치 몫 16GB에서 11.96B 모델을 bf16과 4비트로 올릴 때 가중치 크기를 구하고 들어가는지 판단하세요.",
+        question: "가중치 몫 16GB에서 11.96B 모델을 bf16과 4비트로 올릴 때 가중치 크기를 구하고 들어가는지 판단해 보자.",
         answerChecklist: ["11.96 × 2 = 약 23.9GB로 안 들어감", "11.96 × 0.5 = 약 6.0GB로 들어감"],
         sectionId: "fit",
         requiredConcepts: ["weight-memory-fit-estimate"],
       },
       {
         level: "basic",
-        question: "34.35B 모델을 4비트로 올리면 몇 GB이고 16GB 몫과 견주면 어떻게 되나요?",
+        question: "34.35B 모델을 4비트로 올리면 몇 GB이고 16GB 몫과 견주면 어떻게 되는가?",
         answerChecklist: ["34.35 × 0.5 = 약 17.2GB", "16GB를 넘어 이 가정에서는 빠짐"],
         sectionId: "fit",
         requiredConcepts: ["weight-memory-fit-estimate"],
       },
       {
         level: "basic",
-        question: "한국어 문장이 GPT-2에서 90토큰, Qwen3-8B에서 29토큰이면 몇 배이고 GPT-2는 글자 하나에 몇 토큰인가요(41자)?",
+        question: "한국어 문장이 GPT-2에서 90토큰, Qwen3-8B에서 29토큰이면 몇 배이고, GPT-2는 글자 하나에 몇 토큰인가(41자)?",
         answerChecklist: ["90 ÷ 29 = 약 3.1배", "90 ÷ 41 = 약 2.2토큰"],
         sectionId: "korean",
         requiredConcepts: ["korean-token-efficiency-check"],
       },
       {
         level: "basic",
-        question: "모델 저장소 정보의 license가 other로 나올 때 해야 할 일과 apache-2.0일 때의 차이를 쓰세요.",
+        question: "모델 저장소 정보의 license가 other로 나올 때 해야 할 일과 apache-2.0일 때의 차이를 써 보자.",
         answerChecklist: ["other이면 LICENSE 파일 본문을 읽음", "apache-2.0은 이름 하나로 허용형이라 읽을 조항이 적음"],
         sectionId: "license-read",
         requiredConcepts: ["open-model-license-three-actions"],
       },
       {
         level: "basic",
-        question: "100문항에서 정답률 0.54의 표준오차를 구하고 54점과 57점 차이를 판단하세요.",
+        question: "100문항에서 정답률 0.54의 표준오차를 구하고 54점과 57점 차이를 판단해 보자.",
         answerChecklist: ["0.54 × 0.46 = 0.2484, ÷ 100 = 0.002484", "√0.002484 = 약 0.05, 곧 5점", "3점 차는 오차 안이라 어느 쪽이 낫다고 말할 수 없음"],
         sectionId: "final-compare",
         requiredConcepts: ["base-model-filter-order"],
       },
       {
         level: "advanced",
-        question: "우리 모델을 고객사에 납품하는 프로젝트에서 자기 서비스는 허용하고 제3자 제공은 별도 계약을 요구하는 라이선스를 쓰면 어떻게 되나요?",
+        question: "우리 모델을 고객사에 납품하는 프로젝트에서, 자기 서비스는 허용하고 제3자 제공은 별도 계약을 요구하는 라이선스를 쓰면 어떻게 되는가?",
         answerChecklist: ["납품은 제3자 제공에 해당해 별도 상업 계약이 필요", "사업 형태를 한 줄로 적어 해당 조항을 찾음", "해석이 모호하면 라이선서나 전문가에게 확인(법률 조언 아님)"],
         sectionId: "derivative",
         requiredConcepts: ["open-model-license-three-actions", "derivative-model-definition-reading"],
       },
       {
         level: "advanced",
-        question: "큰 모델의 답으로 작은 모델을 가르치려는데 후보 라이선스가 모델과 출력으로 경쟁 모델을 개발하는 것을 금지합니다. 무엇을 확인하고 어떻게 판단하나요?",
+        question: "큰 모델의 답으로 작은 모델을 가르치려는데 후보 라이선스가 모델과 출력으로 경쟁 모델을 개발하는 것을 금지한다. 무엇을 확인하고 어떻게 판단하는가?",
         answerChecklist: ["금지 조항의 범위(출력, 경쟁 모델의 정의)를 원문에서 찾음", "허용형 후보로 바꾸는 것도 선택지", "API 출력이면 서비스 약관도 따로 확인"],
         sectionId: "derivative",
         requiredConcepts: ["derivative-model-definition-reading"],
       },
       {
         level: "advanced",
-        question: "모델 이름의 35B와 저장소 정보의 총합 56.8B가 다를 때 어느 숫자로 장비를 판단하고 왜 그런가요?",
+        question: "모델 이름의 35B와 저장소 정보의 총합 56.8B가 다를 때 어느 숫자로 장비를 판단하고, 왜 그런가?",
         answerChecklist: ["저장소 정보의 매개변수 총합", "가중치는 전문가 구조여도 전부 메모리에 있어야 함", "56.82 × 0.5 = 약 28.4GB로 4비트도 16GB 몫을 넘음"],
         sectionId: "fit",
         requiredConcepts: ["weight-memory-fit-estimate"],
       },
       {
         level: "advanced",
-        question: "토큰 수 표에서 KLUE-RoBERTa의 영어 문장이 51토큰으로 나온 것은 후보 거르기에서 어떤 뜻이고, 토큰 수만으로 모델을 탈락시키면 안 되는 이유는 무엇인가요?",
+        question: "토큰 수 표에서 KLUE-RoBERTa의 영어 문장이 51토큰으로 나온 것은 후보 거르기에서 어떤 뜻이고, 토큰 수만으로 모델을 탈락시키면 안 되는 이유는 무엇인가?",
         answerChecklist: ["한국어 전용 어휘는 영어에서 손해를 봄", "내 일이 영어를 섞는지에 따라 판단", "토큰 수는 비용과 길이의 문제이고 품질은 20문항 눈 검사와 평가셋으로 따로 잼"],
         sectionId: "korean",
         requiredConcepts: ["korean-token-efficiency-check"],
@@ -284776,138 +284776,138 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/finetuning-data-sourcing": {
     entryLevel: false,
     entryNote:
-      "기록 12만 건이 사람 검수까지 지나면 2,200건이 되는 손계산에서 시작해, 자료를 어디서 구하는지, 몇 건이면 되는지, 어떤 파일로 남기는지를 같은 도서관 사례로 따라갑니다.",
+      "기록 12만 건이 사람 검수까지 지나면 2,200건이 되는 손계산에서 시작해, 자료를 어디서 구하는지, 몇 건이면 되는지, 어떤 파일로 남기는지를 같은 도서관 사례로 따라간다.",
     coreIdea:
-      "학습 자료의 크기는 가진 건수가 아니라 걸러 낸 뒤 남는 건수입니다. 무엇을 가르칠지가 한 줄의 모양과 출처를 정하고, 직접 쓰는 시드는 유형 목록에서 시작하며, 몇 건이면 되는지는 보고값의 조건을 읽고 내 학습 곡선으로 확인합니다. 출처는 장부에 줄마다 남깁니다.",
+      "학습 자료의 크기는 가진 건수가 아니라 걸러 낸 뒤 남는 건수다. 무엇을 가르칠지가 한 줄의 모양과 출처를 정하고, 직접 쓰는 시드는 유형 목록에서 시작하며, 몇 건이면 되는지는 보고값의 조건을 읽고 내 학습 곡선으로 확인한다. 출처는 장부에 줄마다 남긴다.",
     assumedKnowledge: [
-      { id: "domain-adaptation-state-diagnosis", role: "무엇을 고칠지 정한다는 결정이 이미 내려졌다는 출발점으로 재사용합니다." },
-      { id: "domain-data-rights-provenance", role: "출처·라이선스·삭제 범위를 잇는 권리 기록의 원리를 알고, 이 글은 그 기록의 한 줄 모양(장부)을 보입니다." },
+      { id: "domain-adaptation-state-diagnosis", role: "무엇을 고칠지 정한다는 결정이 이미 내려졌다는 출발점으로 재사용한다." },
+      { id: "domain-data-rights-provenance", role: "출처·라이선스·삭제 범위를 잇는 권리 기록의 원리를 알며, 이 글은 그 기록의 한 줄 모양(장부)을 보인다." },
     ],
     introducedHere: [
-      { id: "finetuning-record-shape-by-method", role: "가르칠 것에 따라 한 줄의 모양이 달라지고 messages 한 줄 예를 소개합니다." },
-      { id: "finetuning-usable-yield-funnel", role: "12만 건에서 2,200건이 되는 단계별 남는 비율을 손으로 따라갑니다." },
-      { id: "finetuning-seed-type-list", role: "12유형 × 5건 = 60건 시드와 작성 지침, 교차 검토를 소개합니다." },
-      { id: "finetuning-sample-size-reading", role: "보고된 건수를 조건과 함께 읽고 25%·50%·100% 학습 곡선을 그리는 방법을 소개합니다." },
-      { id: "finetuning-source-ledger", role: "id로 짝지은 출처 장부 한 줄의 칸과 삭제 요청 대응을 소개합니다." },
-      { id: "robots-txt-not-access-authorization", role: "robots.txt의 위치와 접근 허가가 아니라는 규격 문장을 소개합니다." },
+      { id: "finetuning-record-shape-by-method", role: "가르칠 것에 따라 한 줄의 모양이 달라지고 messages 한 줄 예를 소개한다." },
+      { id: "finetuning-usable-yield-funnel", role: "12만 건에서 2,200건이 되는 단계별 남는 비율을 손으로 따라간다." },
+      { id: "finetuning-seed-type-list", role: "12유형 × 5건 = 60건 시드와 작성 지침, 교차 검토를 소개한다." },
+      { id: "finetuning-sample-size-reading", role: "보고된 건수를 조건과 함께 읽고 25%·50%·100% 학습 곡선을 그리는 방법을 소개한다." },
+      { id: "finetuning-source-ledger", role: "id로 짝지은 출처 장부 한 줄의 칸과 삭제 요청 대응을 소개한다." },
+      { id: "robots-txt-not-access-authorization", role: "robots.txt의 위치와 접근 허가가 아니라는 규격 문장을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "finetuning-record-shape-by-method",
         sectionId: "shapes",
-        intuition: "무엇을 가르칠지에 따라 공책의 칸이 달라지니 모으기 전에 칸부터 정합니다.",
-        workedExample: "도서관 사례는 대화 한 건이 한 줄인 messages 형식을 쓰고 출처·날짜는 id로 짝지은 다른 파일에 둡니다.",
-        boundary: "필드 이름은 TRL 1.20.0 문서(2026-12-25 확인) 기준이며 도구와 판마다 다를 수 있습니다.",
+        intuition: "무엇을 가르칠지에 따라 공책의 칸이 달라지니 모으기 전에 칸부터 정한다.",
+        workedExample: "도서관 사례는 대화 한 건이 한 줄인 messages 형식을 쓰고 출처·날짜는 id로 짝지은 다른 파일에 둔다.",
+        boundary: "필드 이름은 TRL 1.20.0 문서(2026-12-25 확인) 기준이며 도구와 판마다 다를 수 있다.",
       },
       {
         id: "finetuning-usable-yield-funnel",
         sectionId: "funnel",
-        intuition: "가진 건수가 아니라 거르고 남는 건수가 자료의 크기입니다.",
+        intuition: "가진 건수가 아니라 거르고 남는 건수가 자료의 크기다.",
         workedExample: "120,000 → 41,000(34.2%) → 33,000(80.5%) → 19,000(57.6%) → 평가 200을 떼고 18,800 중 3,000 → 합격 2,200(73.3%), 처음의 약 1.8%.",
-        boundary: "모든 건수는 설명용 가정입니다. 합격률은 뽑아 읽은 3,000건에 대한 값입니다.",
+        boundary: "모든 건수는 설명용 가정이다. 합격률은 뽑아 읽은 3,000건에 대한 값이다.",
       },
       {
         id: "finetuning-seed-type-list",
         sectionId: "seed",
-        intuition: "유형 목록 없이 쓰면 쓰기 쉬운 질문만 쌓입니다.",
-        workedExample: "12유형 × 5건 = 60건, 한 건 4분이면 240분이고 공동 작성 20건 × 2명 × 4분 160분을 더하면 400분입니다.",
-        boundary: "유형당 5건이라는 값 자체의 근거는 없고, 보고값은 예시 2~8건(한 검색 연구)과 최소 10건(한 도구 문서)입니다.",
+        intuition: "유형 목록 없이 쓰면 쓰기 쉬운 질문만 쌓인다.",
+        workedExample: "12유형 × 5건 = 60건, 한 건 4분이면 240분이고 공동 작성 20건 × 2명 × 4분 160분을 더하면 400분이다.",
+        boundary: "유형당 5건이라는 값 자체의 근거는 없고, 보고값은 예시 2~8건(한 검색 연구)과 최소 10건(한 도구 문서)이다.",
       },
       {
         id: "finetuning-sample-size-reading",
         sectionId: "counts",
-        intuition: "건수 보고값은 그 실험 조건에서만 말하는 값이라 내 자료로 곡선을 직접 그려야 합니다.",
-        workedExample: "550·1,100·2,200건의 점수가 52·61·64면 건당 이득이 0.0164에서 0.0027로 약 6배 줄지만, 200건 평가셋에서 64%의 95% 구간은 ±6.7%p입니다.",
-        boundary: "점수는 가정이고 보고값은 영어 과제와 특정 모델 크기의 값입니다. 정규 근사는 작은 표본에서 거칩니다.",
+        intuition: "건수 보고값은 그 실험 조건에서만 말하는 값이라 내 자료로 곡선을 직접 그려야 한다.",
+        workedExample: "550·1,100·2,200건의 점수가 52·61·64면 건당 이득이 0.0164에서 0.0027로 약 6배 줄지만, 200건 평가셋에서 64%의 95% 구간은 ±6.7%p다.",
+        boundary: "점수는 가정이며 보고값은 영어 과제와 특정 모델 크기의 값이다. 정규 근사는 작은 표본에서 거칠다.",
       },
       {
         id: "finetuning-source-ledger",
         sectionId: "ledger",
-        intuition: "줄마다 어디서 왔는지 적어 두어야 문제가 생긴 줄만 골라 지울 수 있습니다.",
-        workedExample: "ledger.jsonl이 id, source, license, created, synthetic을 적고 출처별 건수를 세면 log-consented 2,200, seed-hand 60이 나옵니다(예시 출력).",
-        boundary: "장부는 근거를 되짚게 해 줄 뿐 사용의 정당성을 보증하지 않습니다. 이미 학습한 가중치에서 영향을 빼는 일은 다루지 않습니다.",
+        intuition: "줄마다 어디서 왔는지 적어 두어야 문제가 생긴 줄만 골라 지울 수 있다.",
+        workedExample: "ledger.jsonl이 id, source, license, created, synthetic을 적고 출처별 건수를 세면 log-consented 2,200, seed-hand 60이 나온다(예시 출력).",
+        boundary: "장부는 근거를 되짚게 해 줄 뿐 사용의 정당성을 보증하지 않는다. 이미 학습한 가중치에서 영향을 빼는 일은 다루지 않는다.",
       },
       {
         id: "robots-txt-not-access-authorization",
-        sectionId: "sources",
-        intuition: "문 앞의 안내문은 들어가도 된다는 허가증이 아닙니다.",
-        workedExample: "robots.txt가 막지 않은 경로여도 사이트 약관의 자동 수집 조항과 저작권을 따로 확인해야 합니다.",
-        boundary: "RFC 9309 문장(2026-12-25 확인)만 근거이고 법적 판단은 아닙니다. 법령 원문은 열지 못했습니다.",
+        sectionId: "origins",
+        intuition: "문 앞의 안내문은 들어가도 된다는 허가증이 아니다.",
+        workedExample: "robots.txt가 막지 않은 경로여도 사이트 약관의 자동 수집 조항과 저작권을 따로 확인해야 한다.",
+        boundary: "RFC 9309 문장(2026-12-25 확인)만 근거이며 법적 판단은 아니다. 법령 원문은 열지 못했다.",
       },
     ],
     conceptStages: [
-      { label: "01 무엇을 만들까", relation: "한 줄의 모양을 먼저 정합니다.", concepts: ["finetuning-record-shape-by-method"] },
-      { label: "02 몇 건이 남나", relation: "깔때기로 쓸 수 있는 건수를 셉니다.", concepts: ["finetuning-usable-yield-funnel"] },
-      { label: "03 어디서 모으나", relation: "웹 수집의 신호와 직접 쓰기를 봅니다.", concepts: ["robots-txt-not-access-authorization", "finetuning-seed-type-list"] },
-      { label: "04 적어 두고 재 본다", relation: "장부를 남기고 학습 곡선으로 건수를 확인합니다.", concepts: ["finetuning-source-ledger", "finetuning-sample-size-reading"] },
+      { label: "01 무엇을 만들까", relation: "한 줄의 모양을 먼저 정한다.", concepts: ["finetuning-record-shape-by-method"] },
+      { label: "02 몇 건이 남나", relation: "깔때기로 쓸 수 있는 건수를 센다.", concepts: ["finetuning-usable-yield-funnel"] },
+      { label: "03 어디서 모으나", relation: "웹 수집의 신호와 직접 쓰기를 본다.", concepts: ["robots-txt-not-access-authorization", "finetuning-seed-type-list"] },
+      { label: "04 적어 두고 재 본다", relation: "장부를 남기고 학습 곡선으로 건수를 확인한다.", concepts: ["finetuning-source-ledger", "finetuning-sample-size-reading"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "기록 12만 건 중 해결 표시가 4.1만 건일 때 남는 비율과, 그다음 개인정보 채널을 빼 3.3만 건이 될 때 남는 비율을 구하세요.",
+        question: "기록 12만 건 중 해결 표시가 4.1만 건일 때 남는 비율과, 그다음 개인정보 채널을 빼 3.3만 건이 될 때 남는 비율을 구해 보자.",
         answerChecklist: ["41,000 ÷ 120,000 = 34.2%", "33,000 ÷ 41,000 = 80.5%", "표시가 없는 답은 정답 근거가 없음"],
         sectionId: "funnel",
         requiredConcepts: ["finetuning-usable-yield-funnel"],
       },
       {
         level: "basic",
-        question: "중복 제거 후 1.9만 건에서 평가셋 200건을 떼고 3,000건을 뽑아 2,200건이 합격했습니다. 합격률과 처음 12만 건 대비 비율을 구하세요.",
+        question: "중복 제거 후 1.9만 건에서 평가셋 200건을 떼고 3,000건을 뽑아 2,200건이 합격했다. 합격률과 처음 12만 건 대비 비율을 구해 보자.",
         answerChecklist: ["19,000 − 200 = 18,800", "2,200 ÷ 3,000 = 73.3%", "2,200 ÷ 120,000 ≈ 1.8%"],
         sectionId: "funnel",
         requiredConcepts: ["finetuning-usable-yield-funnel"],
       },
       {
         level: "basic",
-        question: "유형 12가지에 5건씩, 한 건 4분이면 시드를 쓰는 시간은 몇 분이고 몇 시간인가요?",
+        question: "유형 12가지에 5건씩, 한 건 4분이면 시드를 쓰는 시간은 몇 분이고 몇 시간인가?",
         answerChecklist: ["12 × 5 = 60건", "60 × 4 = 240분", "4시간"],
         sectionId: "seed",
         requiredConcepts: ["finetuning-seed-type-list"],
       },
       {
         level: "basic",
-        question: "robots.txt가 어떤 경로의 수집을 막지 않았습니다. 그 글을 학습 자료로 써도 된다고 할 수 있나요?",
+        question: "robots.txt가 어떤 경로의 수집을 막지 않았다. 그 글을 학습 자료로 써도 된다고 할 수 있는가?",
         answerChecklist: ["RFC 9309는 접근 허가의 한 형태가 아니라고 명시", "사이트 약관의 자동 수집 조항 확인", "저작권과 개인정보를 따로 확인"],
-        sectionId: "sources",
+        sectionId: "origins",
         requiredConcepts: ["robots-txt-not-access-authorization"],
       },
       {
         level: "basic",
-        question: "대화형 자료 한 줄에 들어가는 최상위 필드와 role 세 가지를 쓰고, 출처와 날짜는 어디에 두는지 설명하세요.",
+        question: "대화형 자료 한 줄에 들어가는 최상위 필드와 role 세 가지를 쓰고, 출처와 날짜는 어디에 두는지 설명해 보자.",
         answerChecklist: ["messages 안에 system, user, assistant", "출처·날짜는 id로 짝지은 별도 장부 파일", "도구가 모르는 열을 어떻게 다루는지는 판마다 다를 수 있음"],
         sectionId: "shapes",
         requiredConcepts: ["finetuning-record-shape-by-method", "finetuning-source-ledger"],
       },
       {
         level: "basic",
-        question: "2,200건 자료로 25%, 50%, 전체 학습 곡선을 그릴 때 건수를 구하고 작은 파일이 큰 파일의 부분 집합이어야 하는 이유를 쓰세요.",
+        question: "2,200건 자료로 25%, 50%, 전체 학습 곡선을 그릴 때 건수를 구하고, 작은 파일이 큰 파일의 부분 집합이어야 하는 이유를 써 보자.",
         answerChecklist: ["550건, 1,100건, 2,200건", "건수만 다르고 내용은 겹치게 하려고", "같은 평가셋으로 비교"],
         sectionId: "curve",
         requiredConcepts: ["finetuning-sample-size-reading"],
       },
       {
         level: "advanced",
-        question: "평가셋 200건을 학습 자료를 다 고른 뒤에 떼면 안 되는 이유와, 개인정보 채널 제외를 중복 제거보다 먼저 하는 이유를 쓰세요.",
+        question: "평가셋 200건을 학습 자료를 다 고른 뒤에 떼면 안 되는 이유와, 개인정보 채널 제외를 중복 제거보다 먼저 하는 이유를 써 보자.",
         answerChecklist: ["같은 질문이 학습과 평가 양쪽에 들어가 점수가 부풀 수 있음", "개인정보가 남은 채널의 문장이 중복 제거에서 대표로 살아남을 수 있음", "순서가 새어 들어감을 막음"],
         sectionId: "funnel",
         requiredConcepts: ["finetuning-usable-yield-funnel"],
       },
       {
         level: "advanced",
-        question: "550·1,100·2,200건의 점수가 52·61·64일 때 구간별 건당 이득과 줄어든 배수를 구하고, 200건 평가셋의 흔들림을 고려해 결론을 쓰세요.",
+        question: "550·1,100·2,200건의 점수가 52·61·64일 때 구간별 건당 이득과 줄어든 배수를 구하고, 200건 평가셋의 흔들림을 고려해 결론을 써 보자.",
         answerChecklist: ["9 ÷ 550 = 0.0164, 3 ÷ 1,100 = 0.0027, 약 6배", "64%의 95% 구간 약 ±6.7%p", "마지막 3점은 흔들림 안이라 평가셋을 키우거나 약한 유형을 채우는 쪽을 먼저 검토"],
         sectionId: "curve",
         requiredConcepts: ["finetuning-sample-size-reading"],
       },
       {
         level: "advanced",
-        question: "한 실험에서 9,209건 대화 자료가 45만 건 과제 모음보다 챗봇 평가에서 앞서고 지식 평가에서는 약간 뒤졌습니다. 이 결과로 건수보다 질이 중요하다고 단정해도 되는지 논하세요.",
+        question: "한 실험에서 9,209건 대화 자료가 45만 건 과제 모음보다 챗봇 평가에서 앞서고 지식 평가에서는 약간 뒤졌다. 이 결과로 건수보다 질이 중요하다고 단정해도 되는지 논해 보자.",
         answerChecklist: ["평가가 무엇을 재느냐에 따라 순서가 뒤집힘", "한 실험의 모델 크기와 평가 조건", "내 과제의 학습 곡선과 평가셋으로 확인"],
         sectionId: "counts",
         requiredConcepts: ["finetuning-sample-size-reading"],
       },
       {
         level: "advanced",
-        question: "학습 파일 한 줄을 지워 달라는 요청이 왔습니다. 출처 장부가 있을 때와 없을 때 무엇이 다르고, 장부로 해결되지 않는 것은 무엇인가요?",
+        question: "학습 파일 한 줄을 지워 달라는 요청이 왔다. 출처 장부가 있을 때와 없을 때 무엇이 다르고, 장부로 해결되지 않는 것은 무엇인가?",
         answerChecklist: ["같은 id로 학습 파일과 장부의 줄을 함께 지움", "장부가 없으면 어느 줄인지 되짚기 어려움", "이미 학습한 가중치에서 영향을 빼는 일은 장부로 해결되지 않고 모델 판과 데이터 판의 짝만 알 수 있음"],
         sectionId: "ledger",
         requiredConcepts: ["finetuning-source-ledger"],
@@ -284917,140 +284917,140 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/synthetic-training-data-recipes": {
     entryLevel: false,
     entryNote:
-      "질문 5,000개를 만들었더니 400가지뿐인 실패에서 시작해, 문서 조각 1,800개가 기계 거름으로 5,400개에서 2,268개가 되고 사람 표본 150건으로 합격률을 재는 과정을 같은 숫자로 따라갑니다.",
+      "질문 5,000개를 만들었더니 400가지뿐인 실패에서 시작해, 문서 조각 1,800개에서 만든 후보 5,400개가 기계 거름으로 2,268개가 되고 사람 표본 150건으로 합격률을 재는 과정을 같은 숫자로 따라간다.",
     coreIdea:
-      "합성은 만드는 일보다 다르게 만들게 하고 거르는 일이 대부분입니다. 지시문에 다양성 축을 넣고, 왕복 검색과 인용 대조로 기계가 먼저 거르고, 사람은 표본으로 합격률을 재며, 합성은 실제 자료 위에 쌓습니다. 교사 모델 출력의 학습 이용은 약관 문장을 열어 확인하고 근거를 남깁니다.",
+      "합성은 만드는 일보다 다르게 만들게 하고 거르는 일이 대부분이다. 지시문에 다양성 축을 넣고, 왕복 검색과 인용 대조로 기계가 먼저 거르고, 사람은 표본으로 합격률을 재며, 합성은 실제 자료 위에 쌓는다. 교사 모델 출력의 학습 이용은 약관 문장을 열어 확인하고 근거를 남긴다.",
     assumedKnowledge: [
-      { id: "synthetic-data-generation-sources", role: "합성 생성의 원천(teacher/self, Self-Instruct 등)이라는 원리를 알고, 이 글은 그 위에서 거르는 절차를 보입니다." },
-      { id: "finetuning-seed-type-list", role: "앞 글의 직접 쓴 시드 60건과 유형 목록을 합성 지시문의 예시와 검수 기준으로 재사용합니다." },
-      { id: "finetuning-source-ledger", role: "앞 글의 출처 장부에 합성 이력 칸을 더해 재사용합니다." },
+      { id: "synthetic-data-generation-sources", role: "합성 생성의 원천(teacher/self, Self-Instruct 등)이라는 원리를 알고, 이 글은 그 위에서 거르는 절차를 보인다." },
+      { id: "finetuning-seed-type-list", role: "앞 글의 직접 쓴 시드 60건과 유형 목록을 합성 지시문의 예시와 검수 기준으로 재사용한다." },
+      { id: "finetuning-source-ledger", role: "앞 글의 출처 장부에 합성 이력 칸을 더해 재사용한다." },
     ],
     introducedHere: [
-      { id: "synthetic-diversity-axes-prompt", role: "유형·말투·난이도 144조합을 호출마다 바꿔 끼우는 지시문을 소개합니다." },
-      { id: "synthetic-round-trip-filter", role: "만든 질문으로 검색해 원본이 상위에 나오는지 보는 거르기를 소개합니다." },
-      { id: "synthetic-seed-expansion-overlap-check", role: "시드를 예시로 불리고 ROUGE-L 0.7로 겹침을 거르는 손계산을 소개합니다." },
-      { id: "synthetic-sample-pass-rate", role: "150건 표본 합격률과 95% 구간, 새 표본으로 다시 재는 이유를 소개합니다." },
-      { id: "synthetic-accumulate-vs-replace", role: "쌓기와 바꿔치기의 차이와 합성 비율 비교 설계(A·B·C)를 소개합니다." },
-      { id: "teacher-output-terms-check", role: "세 사업자 약관의 경쟁 모델 금지 문장과 읽는 질문 세 개를 소개합니다." },
+      { id: "synthetic-diversity-axes-prompt", role: "유형·말투·난이도 144조합을 호출마다 바꿔 끼우는 지시문을 소개한다." },
+      { id: "synthetic-round-trip-filter", role: "만든 질문으로 검색해 원본이 상위에 나오는지 보는 거르기를 소개한다." },
+      { id: "synthetic-seed-expansion-overlap-check", role: "시드를 예시로 불리고 ROUGE-L 0.7로 겹침을 거르는 손계산을 소개한다." },
+      { id: "synthetic-sample-pass-rate", role: "150건 표본 합격률과 95% 구간, 새 표본으로 다시 재는 이유를 소개한다." },
+      { id: "synthetic-accumulate-vs-replace", role: "쌓기와 바꿔치기의 차이와 합성 비율 비교 설계(A·B·C)를 소개한다." },
+      { id: "teacher-output-terms-check", role: "세 사업자 약관의 경쟁 모델 금지 문장과 읽는 질문 세 개를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "synthetic-diversity-axes-prompt",
         sectionId: "doc-to-qa",
-        intuition: "같은 주문을 반복하면 가장 흔한 메뉴만 나오니 주문서의 칸을 호출마다 바꿔 줍니다.",
-        workedExample: "유형 12 × 말투 4 × 난이도 3 = 144조합, 조각 1,800개를 돌리면 조합마다 약 12.5번 호출합니다.",
-        boundary: "축과 조합 수는 설명용 가정이고, 내 자료에서는 유형 목록에서 출발해 필요한 축을 붙입니다.",
+        intuition: "같은 주문을 반복하면 가장 흔한 메뉴만 나오니 주문서의 칸을 호출마다 바꿔 준다.",
+        workedExample: "유형 12 × 말투 4 × 난이도 3 = 144조합이고, 조각 1,800개를 돌리면 조합마다 약 12.5번 호출한다.",
+        boundary: "축과 조합 수는 설명용 가정이며, 내 자료에서는 유형 목록에서 출발해 필요한 축을 붙인다.",
       },
       {
         id: "synthetic-round-trip-filter",
         sectionId: "machine-filter",
-        intuition: "만든 질문이 그 조각을 찾아 주지 못하면 그 질문은 모호하거나 엉뚱한 것입니다.",
-        workedExample: "겹침을 거른 4,050개 중 원본이 상위 3위 안에 나오는 70%가 남아 2,835개입니다.",
-        boundary: "한 연구는 1위만 남겼고 상위 3위 문턱은 이 글의 설계 판단이며 근거 값이 아닙니다.",
+        intuition: "만든 질문이 그 조각을 찾아 주지 못하면 그 질문은 모호하거나 엉뚱한 것이다.",
+        workedExample: "겹침을 거른 4,050개 중 원본이 상위 3위 안에 나오는 70%가 남아 2,835개다.",
+        boundary: "한 연구는 1위만 남겼으며 상위 3위 문턱은 이 글의 설계 판단일 뿐 근거 값이 아니다.",
       },
       {
         id: "synthetic-seed-expansion-overlap-check",
         sectionId: "seed-expand",
-        intuition: "말만 살짝 바꾼 질문은 새 질문으로 치지 않습니다.",
-        workedExample: "'연체 중에 책을 빌릴 수 있나요'와 '연체 중에도 책을 빌릴 수 있나요'는 공통 부분 5개, 6개 중 5개로 F값 0.833이라 0.7 이상이어서 버립니다.",
-        boundary: "0.7은 Self-Instruct의 값이고, 한국어는 조사 때문에 낱말 겹침이 낮게 나올 수 있어 문자 단위나 임베딩 문턱은 표본을 보고 정합니다.",
+        intuition: "말만 살짝 바꾼 질문은 새 질문으로 치지 않는다.",
+        workedExample: "'연체 중에 책을 빌릴 수 있나요'와 '연체 중에도 책을 빌릴 수 있나요'는 공통 부분 5개, 6개 중 5개로 F값 0.833이라 0.7 이상이어서 버린다.",
+        boundary: "0.7은 Self-Instruct의 값이다. 한국어는 조사 때문에 낱말 겹침이 낮게 나올 수 있어 문자 단위나 임베딩 문턱은 표본을 보고 정한다.",
       },
       {
         id: "synthetic-sample-pass-rate",
         sectionId: "sample-review",
-        intuition: "전부 읽는 대신 일부를 읽고 합격 비율을 재며, 표본이 작으면 그 비율도 흔들립니다.",
-        workedExample: "129 ÷ 150 = 86%(80.4~91.6%)는 목표 90%에 못 미쳐 지시문을 고치고, 새 표본에서 138 ÷ 150 = 92%(87.7~96.3%)이면 2,268 × 0.92 ≈ 2,087개로 어림합니다.",
-        boundary: "합격 건수는 가정이고 표본 합격률을 전체에 적용하는 것은 추정입니다. 정규 근사는 표본이 작으면 거칩니다.",
+        intuition: "전부 읽는 대신 일부를 읽고 합격 비율을 재며, 표본이 작으면 그 비율도 흔들린다.",
+        workedExample: "129 ÷ 150 = 86%(80.4~91.6%)는 목표 90%에 못 미쳐 지시문을 고치고, 새 표본에서 138 ÷ 150 = 92%(87.7~96.3%)이면 2,268 × 0.92 ≈ 2,087개로 어림한다.",
+        boundary: "합격 건수는 가정이고 표본 합격률을 전체에 적용하는 것은 추정이다. 정규 근사는 표본이 작으면 거칠다.",
       },
       {
         id: "synthetic-accumulate-vs-replace",
         sectionId: "stack",
-        intuition: "복사본의 복사본은 점점 흐려지지만 원본을 곁에 두고 더하면 원본의 꼬리가 남습니다.",
-        workedExample: "실제 2,260건 + 합성 2,087건 = 4,347건(합성 48.0%)을 A 실제만, B 쌓기, C 합성만으로 비교하고 모두 같은 실제 평가셋 200건으로 잽니다.",
-        boundary: "한 연구의 설정(같은 계열이 자기 출력으로 다시 학습, 선형 모형 증명)이며 이미지 모델 한 곳은 쌓아도 오차가 느리게 늘었습니다. 교사 하나에서 작은 모델 한 번 증류에는 그대로 옮길 수 없습니다.",
+        intuition: "복사본의 복사본은 점점 흐려지지만 원본을 곁에 두고 더하면 원본의 꼬리가 남는다.",
+        workedExample: "실제 2,260건 + 합성 2,087건 = 4,347건(합성 48.0%)을 A 실제만, B 쌓기, C 합성만으로 비교하고 모두 같은 실제 평가셋 200건으로 잰다.",
+        boundary: "한 연구의 설정(같은 계열이 자기 출력으로 다시 학습, 선형 모형 증명)이며 이미지 모델 한 곳은 쌓아도 오차가 느리게 늘었다. 교사 하나에서 작은 모델 한 번 증류에는 그대로 옮길 수 없다.",
       },
       {
         id: "teacher-output-terms-check",
-        sectionId: "terms",
-        intuition: "남의 서비스 출력을 쓰기 전에 그 서비스의 약속 문장을 먼저 읽습니다.",
-        workedExample: "OpenAI는 출력의 사용, Anthropic은 서비스에 접근하는 목적, Google은 서비스의 사용으로 금지 문장의 대상이 다르고, 읽은 부분에 '경쟁'의 풀이가 없었습니다.",
-        boundary: "약관 문장은 요약 도구를 거쳐 옮겼고 글자 단위 대조를 하지 못했습니다. 기준일 2026-12-25이며 법률 조언이 아닙니다.",
+        sectionId: "output-terms",
+        intuition: "남의 서비스 출력을 쓰기 전에 그 서비스의 약속 문장을 먼저 읽는다.",
+        workedExample: "OpenAI는 출력의 사용, Anthropic은 서비스에 접근하는 목적, Google은 서비스의 사용으로 금지 문장의 대상이 다르고, 읽은 부분에 '경쟁'의 풀이가 없었다.",
+        boundary: "약관 문장은 요약 도구를 거쳐 옮겼고 글자 단위 대조를 하지 못했다. 기준일 2026-12-25이며 법률 조언이 아니다.",
       },
     ],
     conceptStages: [
-      { label: "01 다르게 만들게 한다", relation: "다양성 축과 시드로 쏠림을 줄입니다.", concepts: ["synthetic-diversity-axes-prompt", "synthetic-seed-expansion-overlap-check"] },
-      { label: "02 거른다", relation: "기계 거름과 사람 표본 합격률로 쓸 수 있는 건수를 어림합니다.", concepts: ["synthetic-round-trip-filter", "synthetic-sample-pass-rate"] },
-      { label: "03 쌓고, 써도 되는지 본다", relation: "실제 자료 위에 쌓고 교사 출력의 약관을 확인합니다.", concepts: ["synthetic-accumulate-vs-replace", "teacher-output-terms-check"] },
+      { label: "01 다르게 만들게 한다", relation: "다양성 축과 시드로 쏠림을 줄인다.", concepts: ["synthetic-diversity-axes-prompt", "synthetic-seed-expansion-overlap-check"] },
+      { label: "02 거른다", relation: "기계 거름과 사람 표본 합격률로 쓸 수 있는 건수를 어림한다.", concepts: ["synthetic-round-trip-filter", "synthetic-sample-pass-rate"] },
+      { label: "03 쌓고, 써도 되는지 본다", relation: "실제 자료 위에 쌓고 교사 출력의 약관을 확인한다.", concepts: ["synthetic-accumulate-vs-replace", "teacher-output-terms-check"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "조각 1,800개에서 조각당 질문 3개를 만들고 형식·길이 90%, 겹침 제거 ÷1.2, 왕복 70%, 인용 대조 80%를 차례로 통과하면 몇 개가 남나요?",
+        question: "조각 1,800개에서 조각당 질문 3개를 만들고 형식·길이 90%, 겹침 제거 ÷1.2, 왕복 70%, 인용 대조 80%를 차례로 통과하면 몇 개가 남는가?",
         answerChecklist: ["5,400 → 4,860 → 4,050", "4,050 × 0.70 = 2,835", "2,835 × 0.80 = 2,268 (42.0%)"],
         sectionId: "machine-filter",
         requiredConcepts: ["synthetic-round-trip-filter"],
       },
       {
         level: "basic",
-        question: "유형 12가지, 말투 4가지, 난이도 3가지의 조합 수와 조각 1,800개를 돌릴 때 조합마다 호출 횟수를 구하세요.",
+        question: "유형 12가지, 말투 4가지, 난이도 3가지의 조합 수와 조각 1,800개를 돌릴 때 조합마다 호출 횟수를 구해 보자.",
         answerChecklist: ["12 × 4 × 3 = 144", "1,800 ÷ 144 = 12.5", "어느 조합도 비지 않음"],
         sectionId: "doc-to-qa",
         requiredConcepts: ["synthetic-diversity-axes-prompt"],
       },
       {
         level: "basic",
-        question: "'연체 중에 책을 빌릴 수 있나요'와 '연체 중에도 책을 빌릴 수 있나요'의 ROUGE-L F값을 손으로 구하고 0.7 기준으로 판정하세요.",
+        question: "'연체 중에 책을 빌릴 수 있나요'와 '연체 중에도 책을 빌릴 수 있나요'의 ROUGE-L F값을 손으로 구하고 0.7 기준으로 판정해 보자.",
         answerChecklist: ["공통 부분 5개, 낱말 6개씩", "정밀도·재현율 5/6 = 0.833, F값 0.833", "0.7 이상이라 버림"],
         sectionId: "seed-expand",
         requiredConcepts: ["synthetic-seed-expansion-overlap-check"],
       },
       {
         level: "basic",
-        question: "150건 표본에서 138건이 합격이면 합격률과 95% 구간은 얼마인가요?",
+        question: "150건 표본에서 138건이 합격이면 합격률과 95% 구간은 얼마인가?",
         answerChecklist: ["138 ÷ 150 = 92%", "1.96 × √(0.92 × 0.08 ÷ 150) ≈ ±4.3%p", "87.7~96.3%"],
         sectionId: "sample-review",
         requiredConcepts: ["synthetic-sample-pass-rate"],
       },
       {
         level: "basic",
-        question: "실제 2,260건에 합성 2,087건을 쌓을 때 총 건수와 합성 비율을 구하세요.",
+        question: "실제 2,260건에 합성 2,087건을 쌓을 때 총 건수와 합성 비율을 구해 보자.",
         answerChecklist: ["2,260 + 2,087 = 4,347", "2,087 ÷ 4,347 = 48.0%", "레코드마다 합성 표지가 있어야 셈"],
         sectionId: "stack",
         requiredConcepts: ["synthetic-accumulate-vs-replace"],
       },
       {
         level: "basic",
-        question: "OpenAI, Anthropic, Google 약관의 경쟁 모델 금지 문장은 각각 무엇을 금지의 대상으로 하나요?",
+        question: "OpenAI, Anthropic, Google 약관의 경쟁 모델 금지 문장은 각각 무엇을 금지의 대상으로 하는가?",
         answerChecklist: ["OpenAI: 출력의 사용", "Anthropic: 서비스에 접근하는 목적", "Google: 서비스의 사용"],
-        sectionId: "terms",
+        sectionId: "output-terms",
         requiredConcepts: ["teacher-output-terms-check"],
       },
       {
         level: "advanced",
-        question: "표본 150건에서 129건이 합격이면 어떻게 판단하고, 지시문을 고친 뒤 왜 새 표본을 읽어야 하나요? 구간을 ±2.5%p로 좁히려면 표본이 얼마나 필요한가요?",
+        question: "표본 150건에서 129건이 합격이면 어떻게 판단하고, 지시문을 고친 뒤 왜 새 표본을 읽어야 하는가? 구간을 ±2.5%p로 좁히려면 표본이 얼마나 필요한가?",
         answerChecklist: ["86%, 구간 80.4~91.6%가 목표 90%를 걸쳐 못 미친 것으로 보고 고침", "같은 표본으로 재면 합격률이 부풀기 때문", "1.96² × 0.92 × 0.08 ÷ 0.025² ≈ 452건"],
         sectionId: "sample-review",
         requiredConcepts: ["synthetic-sample-pass-rate"],
       },
       {
         level: "advanced",
-        question: "유형당 시드가 5건에서 10건이 되면 예시 3건을 고르는 조합 수는 어떻게 바뀌고, 풀에 넣을 수 있는 합성의 조건은 무엇인가요?",
+        question: "유형당 시드가 5건에서 10건이 되면 예시 3건을 고르는 조합 수는 어떻게 바뀌고, 풀에 넣을 수 있는 합성의 조건은 무엇인가?",
         answerChecklist: ["5개 중 3개 10가지에서 10개 중 3개 120가지", "예시가 다양할수록 말투가 덜 몰림", "사람이 합격시킨 합성만 넣어 쏠림이 세대마다 쌓이는 고리를 막음"],
         sectionId: "seed-expand",
         requiredConcepts: ["synthetic-seed-expansion-overlap-check"],
       },
       {
         level: "advanced",
-        question: "합성 자료를 바꿔치기할 때와 쌓을 때의 차이를 연구 보고로 설명하고, 이 결과를 교사 모델 하나로 작은 모델을 한 번 가르치는 경우에 그대로 쓰면 안 되는 이유를 쓰세요.",
+        question: "합성 자료를 바꿔치기할 때와 쌓을 때의 차이를 연구 보고로 설명하고, 이 결과를 교사 모델 하나로 작은 모델을 한 번 가르치는 경우에 그대로 쓰면 안 되는 이유를 써 보자.",
         answerChecklist: ["바꿔치기는 붕괴 쪽, 쌓기는 선형 모형에서 유한한 상한", "같은 계열 모델이 자기 출력으로 다시 학습하는 설정의 결과", "교사의 말버릇은 그대로 옮으므로 실제 자료를 남기고 실제 평가셋으로 비교"],
         sectionId: "stack",
         requiredConcepts: ["synthetic-accumulate-vs-replace"],
       },
       {
         level: "advanced",
-        question: "교사 모델을 고를 때 약관을 읽는 절차와 읽을 질문 세 개를 쓰고, 이 글의 약관 인용이 가진 한계를 설명하세요.",
+        question: "교사 모델을 고를 때 약관을 읽는 절차와 읽을 질문 세 개를 쓰고, 이 글의 약관 인용이 가진 한계를 설명해 보자.",
         answerChecklist: ["기준일과 조항 번호 기록, 데이터 카드에 근거 한 줄", "금지의 대상, 예외, 내 모델이 남에게 제공되는지", "요약 도구를 거쳐 문장을 옮겨 글자 단위 대조를 못 했고 '경쟁'의 풀이가 읽은 부분에 없었음"],
-        sectionId: "terms",
+        sectionId: "output-terms",
         requiredConcepts: ["teacher-output-terms-check"],
       },
     ],
@@ -285058,157 +285058,157 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/training-data-quality-gates": {
     entryLevel: false,
     entryNote:
-      "평가 94, 운영 71이 나온 장면에서 시작해 카파 0.67, 자카드 1/7, 2,400에서 1,457로 줄어드는 건수를 손으로 계산하며 학습 파일을 만들기 전의 다섯 점검을 따라갑니다.",
+      "평가 94, 운영 71이 나온 장면에서 시작해 카파 0.67, 자카드 1/7, 2,400에서 1,457로 줄어드는 건수를 손으로 계산하며 학습 파일을 만들기 전의 다섯 점검을 따라간다.",
     coreIdea:
-      "학습 자료를 모았다고 바로 쓰지 않고, 라벨의 일치도, 중복, 평가 누출, 개인정보, 운영과의 분포 차이를 값싼 것부터 점검해 건수가 줄어드는 과정을 표로 남깁니다. 나누는 단위는 쌍이 아니라 출처이고, 불리기는 나눈 뒤 학습 쪽에서만 하며, 평가셋은 잠급니다.",
+      "학습 자료를 모았다고 바로 쓰지 않고, 라벨의 일치도, 중복, 평가 누출, 개인정보, 운영과의 분포 차이를 값싼 것부터 점검해 건수가 줄어드는 과정을 표로 남긴다. 나누는 단위는 쌍이 아니라 출처이며, 불리기는 나눈 뒤 학습 쪽에서만 하고 평가셋은 잠근다.",
     assumedKnowledge: [
-      { id: "annotation-methods", role: "라벨을 사람이 붙이는 방법을 알고 있다고 보고 붙인 라벨의 일치도를 재는 절차로 이어 갑니다." },
-      { id: "deduplication-methods", role: "정확·근접·의미 중복의 구분을 알고 있다고 보고 짧은 문장에서의 손계산과 문턱 선택을 더합니다." },
-      { id: "benchmark-contamination-detection", role: "학습과 평가의 겹침이 점수를 부풀린다는 원리를 재사용하고 분할 규칙으로 막는 절차를 더합니다." },
-      { id: "domain-entity-time-split", role: "그룹·시간 분할의 원리를 재사용하고 문서 조각과 합성 쌍에서 그룹이 무엇인지 정합니다." },
-      { id: "pii-detection-and-data-minimization", role: "개인정보를 최소화한다는 원칙을 재사용하고 치환과 잔존 검사 절차를 더합니다." },
+      { id: "annotation-methods", role: "라벨을 사람이 붙이는 방법을 알고 있다고 보고 붙인 라벨의 일치도를 재는 절차로 이어 간다." },
+      { id: "deduplication-methods", role: "정확·근접·의미 중복의 구분을 알고 있다고 보고 짧은 문장에서의 손계산과 문턱 선택을 더한다." },
+      { id: "benchmark-contamination-detection", role: "학습과 평가의 겹침이 점수를 부풀린다는 원리를 재사용하고 분할 규칙으로 막는 절차를 더한다." },
+      { id: "domain-entity-time-split", role: "그룹·시간 분할의 원리를 재사용하고 문서 조각과 합성 쌍에서 그룹이 무엇인지 정한다." },
+      { id: "pii-detection-and-data-minimization", role: "개인정보를 최소화한다는 원칙을 재사용하고 치환과 잔존 검사 절차를 더한다." },
     ],
     introducedHere: [
-      { id: "inter-annotator-kappa-start-condition", role: "두 검수자가 같은 100건에 붙인 라벨에서 단순 일치율 0.85를 카파 0.67로 바꾸는 계산과 시작 조건을 소개합니다." },
-      { id: "source-level-split-before-augmentation", role: "문서 단위 분할, 분할 뒤 불리기, 사이 겹침 제거, 평가셋 잠금의 다섯 규칙을 소개합니다." },
-      { id: "short-text-shingle-jaccard-limit", role: "낱말 8개 문장에서 5-gram 1/7, 3-gram 3/9가 되는 계산으로 짧은 글의 한계를 소개합니다." },
-      { id: "pii-placeholder-substitution-residual-check", role: "정규식 치환의 실제 출력과 남는 이름·한글 번호, 표본 500건 잔존 검사를 소개합니다." },
-      { id: "train-vs-production-distribution-table", role: "학습 파일과 운영 질문 표본을 같은 칸으로 비교하는 표와 읽는 법을 소개합니다." },
-      { id: "finetuning-data-check-order-and-card", role: "2,400쌍이 1,457쌍으로 줄어드는 점검 순서와 판 번호·설명 카드를 소개합니다." },
+      { id: "inter-annotator-kappa-start-condition", role: "두 검수자가 같은 100건에 붙인 라벨에서 단순 일치율 0.85를 카파 0.67로 바꾸는 계산과 시작 조건을 소개한다." },
+      { id: "source-level-split-before-augmentation", role: "문서 단위 분할, 분할 뒤 불리기, 사이 겹침 제거, 평가셋 잠금의 다섯 규칙을 소개한다." },
+      { id: "short-text-shingle-jaccard-limit", role: "낱말 8개 문장에서 5-gram 1/7, 3-gram 3/9가 되는 계산으로 짧은 글의 한계를 소개한다." },
+      { id: "pii-placeholder-substitution-residual-check", role: "정규식 치환의 실제 출력과 남는 이름·한글 번호, 표본 500건 잔존 검사를 소개한다." },
+      { id: "train-vs-production-distribution-table", role: "학습 파일과 운영 질문 표본을 같은 칸으로 비교하는 표와 읽는 법을 소개한다." },
+      { id: "finetuning-data-check-order-and-card", role: "2,400쌍이 1,457쌍으로 줄어드는 점검 순서와 판 번호·설명 카드를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "inter-annotator-kappa-start-condition",
         sectionId: "labels",
-        intuition: "두 사람이 아무렇게나 붙여도 어느 정도는 겹치니, 그 우연을 빼고 얼마나 더 맞았는지를 봅니다.",
-        workedExample: "일치 85건이면 0.85, 합격 비율이 0.7과 0.6이면 우연 일치 0.7×0.6 + 0.3×0.4 = 0.54, 카파는 (0.85 − 0.54) ÷ 0.46 ≈ 0.67입니다.",
-        boundary: "해석 구간(0.6~0.8 등)은 관행이라 출처를 확인하지 못했고, 목표값 0.8은 설명용 가정입니다.",
+        intuition: "두 사람이 아무렇게나 붙여도 어느 정도는 겹치니, 그 우연을 빼고 얼마나 더 맞았는지를 본다.",
+        workedExample: "일치 85건이면 0.85, 합격 비율이 0.7과 0.6이면 우연 일치 0.7×0.6 + 0.3×0.4 = 0.54, 카파는 (0.85 − 0.54) ÷ 0.46 ≈ 0.67이다.",
+        boundary: "해석 구간(0.6~0.8 등)은 관행이라 출처를 확인하지 못했고, 목표값 0.8은 설명용 가정이다.",
       },
       {
         id: "source-level-split-before-augmentation",
         sectionId: "split",
-        intuition: "같은 문서의 문제가 시험과 연습에 같이 나오면 시험 점수는 실력이 아니라 기억을 잽니다.",
-        workedExample: "문서 두 개의 8쌍을 쌍마다 무작위로 나누면 문서 A가 양쪽에 가고, 문서 단위로 나누면 A는 학습, B는 평가로 갑니다. 평가 94가 71이 됩니다(가정).",
-        boundary: "서로 다른 문서에 복사된 같은 안내문은 분할만으로 막지 못하므로 사이 겹침 검사가 따로 필요합니다.",
+        intuition: "같은 문서의 문제가 시험과 연습에 같이 나오면 시험 점수는 실력이 아니라 기억을 잰다.",
+        workedExample: "문서 두 개의 8쌍을 쌍마다 무작위로 나누면 문서 A가 양쪽에 가고, 문서 단위로 나누면 A는 학습, B는 평가로 간다. 평가 94가 71이 된다(가정).",
+        boundary: "서로 다른 문서에 복사된 같은 안내문은 분할만으로 막지 못하므로 사이 겹침 검사가 따로 필요하다.",
       },
       {
         id: "short-text-shingle-jaccard-limit",
         sectionId: "dedup",
-        intuition: "짧은 글은 낱말 하나만 바뀌어도 이어 붙인 조각이 대부분 달라집니다.",
-        workedExample: "낱말 8개 두 문장이 한 낱말만 다르면 5-gram은 4개씩 중 1개가 같아 1÷7≈0.14, 3-gram은 6개씩 중 3개가 같아 3÷9≈0.33입니다.",
-        boundary: "0.8과 0.5 같은 문턱은 설명용 값이고, 최소 해시가 자카드를 어떻게 근사하는지는 원리 글의 몫입니다.",
+        intuition: "짧은 글은 낱말 하나만 바뀌어도 이어 붙인 조각이 대부분 달라진다.",
+        workedExample: "낱말 8개 두 문장이 한 낱말만 다르면 5-gram은 4개씩 중 1개가 같아 1÷7≈0.14, 3-gram은 6개씩 중 3개가 같아 3÷9≈0.33이다.",
+        boundary: "0.8과 0.5 같은 문턱은 설명용 값이며, 최소 해시가 자카드를 어떻게 근사하는지는 원리 글의 몫이다.",
       },
       {
         id: "pii-placeholder-substitution-residual-check",
         sectionId: "pii",
-        intuition: "번호는 모양으로 찾고, 모양이 없는 이름은 사람이 읽어서 셉니다.",
-        workedExample: "'김철수가 010-1234-5678로'에서 번호만 [전화]로 바뀌고 이름은 남으며, 500건에서 0건이어도 잔존율은 3÷500≈0.6퍼센트 아래라고만 말합니다.",
-        boundary: "한국어 개체명 모델과 Presidio의 한국어 인식기는 확인하지 못했고, 법적 기준은 원문을 열지 못했으며 법률 조언이 아닙니다.",
+        intuition: "번호는 모양으로 찾고, 모양이 없는 이름은 사람이 읽어서 센다.",
+        workedExample: "'김철수가 010-1234-5678로'에서 번호만 [전화]로 바뀌고 이름은 남으며, 500건에서 0건이어도 잔존율은 3÷500≈0.6퍼센트 아래라고만 말한다.",
+        boundary: "한국어 개체명 모델과 Presidio의 한국어 인식기는 확인하지 못했고, 법적 기준은 원문을 열지 못했으며 법률 조언이 아니다.",
       },
       {
         id: "train-vs-production-distribution-table",
         sectionId: "distribution",
-        intuition: "깨끗한 자료도 운영에서 오는 질문과 모양이 다르면 모자란 곳이 보입니다.",
-        workedExample: "학습 길이 95퍼센트 값 720에 최대 길이를 맞추면 운영에서 흔한 990짜리 입력은 학습 때 본 적이 없고, 잘린 예는 끝 표지를 잃습니다(가정).",
-        boundary: "표의 숫자는 모두 설명용 가정이고, 토큰 수는 쓸 모델의 토크나이저로 따로 세야 합니다.",
+        intuition: "깨끗한 자료도 운영에서 오는 질문과 모양이 다르면 모자란 곳이 보인다.",
+        workedExample: "학습 길이 95퍼센트 값 720에 최대 길이를 맞추면 운영에서 흔한 990짜리 입력은 학습 때 본 적이 없고, 잘린 예는 끝 표지를 잃는다(가정).",
+        boundary: "표의 숫자는 모두 설명용 가정이며, 토큰 수는 쓸 모델의 토크나이저로 따로 세야 한다.",
       },
       {
         id: "finetuning-data-check-order-and-card",
         sectionId: "funnel",
-        intuition: "쓸 수 있는 건수는 모은 건수보다 작고, 얼마나 줄었는지를 적어 두어야 다시 만들 수 있습니다.",
-        workedExample: "2,400 − 60 − 90 − 210 − 40 − 150 = 1,850, 문서 단위 80·10·10으로 1,480·185·185, 학습 쪽에서 겹침 23쌍을 지워 1,457입니다.",
-        boundary: "줄어드는 건수는 자료마다 다르고 서식은 이 글이 정한 예일 뿐 표준이 아닙니다.",
+        intuition: "쓸 수 있는 건수는 모은 건수보다 작고, 얼마나 줄었는지를 적어 두어야 다시 만들 수 있다.",
+        workedExample: "2,400 − 60 − 90 − 210 − 40 − 150 = 1,850, 문서 단위 80·10·10으로 1,480·185·185, 학습 쪽에서 겹침 23쌍을 지워 1,457이다.",
+        boundary: "줄어드는 건수는 자료마다 다르고 서식은 이 글이 정한 예일 뿐 표준이 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "01 왜 점검하나",
-        relation: "평가 94와 운영 71의 차이가 어디서 왔는지, 그리고 라벨이 믿을 만한지 재는 법을 봅니다.",
+        relation: "평가 94와 운영 71의 차이가 어디서 왔는지, 그리고 라벨이 믿을 만한지 재는 법을 본다.",
         concepts: ["inter-annotator-kappa-start-condition"],
       },
       {
         label: "02 나누고 겹침을 지운다",
-        relation: "출처 단위 분할과 불리기의 순서, 짧은 문장에서 중복을 찾는 한계를 봅니다.",
+        relation: "출처 단위 분할과 불리기의 순서, 짧은 문장에서 중복을 찾는 한계를 본다.",
         concepts: ["source-level-split-before-augmentation", "short-text-shingle-jaccard-limit"],
       },
       {
         label: "03 가리고 비교한다",
-        relation: "개인정보를 표지로 바꾸고 남은 것을 세며, 학습 파일을 운영 표본과 나란히 놓습니다.",
+        relation: "개인정보를 표지로 바꾸고 남은 것을 세며, 학습 파일을 운영 표본과 나란히 놓는다.",
         concepts: ["pii-placeholder-substitution-residual-check", "train-vs-production-distribution-table"],
       },
       {
         label: "04 남기고 기록한다",
-        relation: "점검 순서로 줄어드는 건수와 판 번호, 설명 카드를 남깁니다.",
+        relation: "점검 순서로 줄어드는 건수와 판 번호, 설명 카드를 남긴다.",
         concepts: ["finetuning-data-check-order-and-card"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "두 검수자가 100건 중 85건에서 일치했고 합격 비율이 각각 70퍼센트와 60퍼센트일 때 카파를 구하세요.",
+        question: "두 검수자가 100건 중 85건에서 일치했고 합격 비율이 각각 70퍼센트와 60퍼센트일 때 카파를 구해 보자.",
         answerChecklist: ["우연 일치 0.7 × 0.6 + 0.3 × 0.4 = 0.54", "(0.85 − 0.54) ÷ (1 − 0.54)", "약 0.67"],
         sectionId: "labels",
         requiredConcepts: ["inter-annotator-kappa-start-condition"],
       },
       {
         level: "basic",
-        question: "낱말 8개 두 문장이 한 낱말만 달라서 5-gram 조각이 4개씩이고 같은 조각이 1개일 때 자카드를 구하세요.",
+        question: "낱말 8개 두 문장이 한 낱말만 달라서 5-gram 조각이 4개씩이고 같은 조각이 1개일 때 자카드를 구해 보자.",
         answerChecklist: ["합집합 4 + 4 − 1 = 7", "1 ÷ 7", "약 0.14"],
         sectionId: "dedup",
         requiredConcepts: ["short-text-shingle-jaccard-limit"],
       },
       {
         level: "basic",
-        question: "문답 2,400쌍에서 형식 60, 정확 중복 90, 근접 중복 210, 개인정보 잔존 40, 라벨 150쌍이 빠진 뒤 남는 수와 80·10·10 분할 건수를 구하세요.",
+        question: "문답 2,400쌍에서 형식 60, 정확 중복 90, 근접 중복 210, 개인정보 잔존 40, 라벨 150쌍이 빠진 뒤 남는 수와 80·10·10 분할 건수를 구해 보자.",
         answerChecklist: ["2,400 − 60 − 90 − 210 − 40 − 150 = 1,850", "1,480, 185, 185"],
         sectionId: "funnel",
         requiredConcepts: ["finetuning-data-check-order-and-card"],
       },
       {
         level: "basic",
-        question: "공백 수만 다르거나 숫자가 전각이라 글자 모양만 다른 두 문장이 정규화 해시로 같아지는 이유와, 어미가 한 글자 바뀐 문장이 해시로는 안 잡히는 이유를 설명하세요.",
+        question: "공백 수만 다르거나 숫자가 전각이라 글자 모양만 다른 두 문장이 정규화 해시로 같아지는 이유와, 어미가 한 글자 바뀐 문장이 해시로는 안 잡히는 이유를 설명해 보자.",
         answerChecklist: ["정규화(NFKC, 공백 하나로, 소문자)로 글자 모양을 통일한 뒤 해시", "어미가 바뀌면 글자열이 달라져 해시가 다름", "그래서 근접 중복 겹이 필요"],
         sectionId: "dedup",
         requiredConcepts: ["short-text-shingle-jaccard-limit"],
       },
       {
         level: "basic",
-        question: "쌍마다 무작위로 나눈 평가 점수가 94이고 문서 단위로 나누면 71인 이유를 설명하세요.",
+        question: "쌍마다 무작위로 나눈 평가 점수가 94이고 문서 단위로 나누면 71인 이유를 설명해 보자.",
         answerChecklist: ["한 문서의 쌍이 학습과 평가에 갈라짐", "모델이 평가 문서를 이미 본 셈이라 점수가 부풀려짐", "문서 단위로 나누면 운영의 처음 보는 문서와 가까워짐"],
         sectionId: "split",
         requiredConcepts: ["source-level-split-before-augmentation"],
       },
       {
         level: "basic",
-        question: "개인정보를 지우지 않고 유형 표지로 바꾸는 이유와, 앞뒤 숫자 부정 탐색을 쓴 이유를 설명하세요.",
+        question: "개인정보를 지우지 않고 유형 표지로 바꾸는 이유와, 앞뒤 숫자 부정 탐색을 쓴 이유를 설명해 보자.",
         answerChecklist: ["지우면 문장이 깨진 채 학습됨", "표지는 구조와 같은 사람이라는 관계를 남김", "조사가 붙으면 \\b 경계가 생기지 않아 전화번호를 놓침"],
         sectionId: "pii",
         requiredConcepts: ["pii-placeholder-substitution-residual-check"],
       },
       {
         level: "advanced",
-        question: "두 검수자가 100건 중 80건에서 일치하고 합격 비율이 0.7과 0.6이면 카파는 얼마이고, 목표가 0.8일 때 무엇을 해야 하나요?",
+        question: "두 검수자가 100건 중 80건에서 일치하고 합격 비율이 0.7과 0.6이면 카파는 얼마이고, 목표가 0.8일 때 무엇을 해야 하는가?",
         answerChecklist: ["(0.80 − 0.54) ÷ 0.46 ≈ 0.57", "목표 미달이라 본 검수를 시작하지 않음", "불일치 건을 놓고 지침을 고치고 새 100건으로 다시 잼"],
         sectionId: "labels",
         requiredConcepts: ["inter-annotator-kappa-start-condition"],
       },
       {
         level: "advanced",
-        question: "낱말 10개인 두 문장이 가운데 낱말 하나만 달라서 3-gram 조각 8개 중 5개가 같을 때 자카드와 0.8 문턱의 결과, 대책을 쓰세요.",
+        question: "낱말 10개인 두 문장이 가운데 낱말 하나만 달라서 3-gram 조각 8개 중 5개가 같을 때 자카드와 0.8 문턱의 결과, 대책을 써 보자.",
         answerChecklist: ["합집합 8 + 8 − 5 = 11", "5 ÷ 11 ≈ 0.45로 0.8에 못 미침", "조각을 더 짧게 잡거나 임베딩 유사도로 넘어가고 문턱은 쌍을 눈으로 읽어 정함"],
         sectionId: "dedup",
         requiredConcepts: ["short-text-shingle-jaccard-limit"],
       },
       {
         level: "advanced",
-        question: "치환본 표본 500건을 읽어 남은 개인정보가 0건이었을 때 잔존율에 대해 무엇을 말할 수 있고 무엇을 말할 수 없나요?",
+        question: "치환본 표본 500건을 읽어 남은 개인정보가 0건이었을 때 잔존율에 대해 무엇을 말할 수 있고 무엇을 말할 수 없는가?",
         answerChecklist: ["잔존율이 0이라고는 말할 수 없음", "대략 3 ÷ 500 = 0.6퍼센트 아래(0건일 때 쓰는 3의 규칙)", "기준은 학습 전에 정하고 넘으면 출처를 뺌"],
         sectionId: "pii",
         requiredConcepts: ["pii-placeholder-substitution-residual-check"],
       },
       {
         level: "advanced",
-        question: "학습 길이의 95퍼센트 값이 720, 운영의 95퍼센트가 990일 때 최대 길이를 720에 맞추면 무엇이 생기고 어떻게 고치나요?",
+        question: "학습 길이의 95퍼센트 값이 720, 운영의 95퍼센트가 990일 때 최대 길이를 720에 맞추면 무엇이 생기고 어떻게 고치는가?",
         answerChecklist: ["운영의 긴 입력이 학습 때 본 적 없고 긴 예는 뒤가 잘림", "응답의 끝 표지가 잘려 모델이 끝내는 법을 못 배울 수 있음", "운영 표본까지 포함해 최대 길이를 정하고 토큰 수는 쓸 모델의 토크나이저로 셈"],
         sectionId: "distribution",
         requiredConcepts: ["train-vs-production-distribution-table"],
@@ -285218,155 +285218,155 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/chat-format-and-loss-masking": {
     entryLevel: false,
     entryNote:
-      "학습 뒤 답이 멈추지 않는 장면에서 시작해, 가상 대화 한 건이 템플릿을 지나 47토큰이 되고 그중 9칸에만 손실이 걸리는 과정을 풀어 읽으며 TRL의 손실 설정과 실수 여섯 가지를 따라갑니다.",
+      "학습 뒤 답이 멈추지 않는 장면에서 시작해, 가상 대화 한 건이 템플릿을 지나 47토큰이 되고 그중 9칸에만 손실이 걸리는 과정을 풀어 읽으며 TRL의 손실 설정과 실수 여섯 가지를 따라간다.",
     coreIdea:
-      "모델이 배우는 것은 파일의 글이 아니라 채팅 템플릿을 지난 토큰 열이고, 손실은 라벨이 −100이 아닌 칸에서만 계산됩니다. 학습 문자열을 풀어 읽어 끝 표지가 문자열 끝에 있고 손실 자리에 들어 있는지, 시작 토큰이 한 번만 나오는지, 서빙 템플릿이 같은 문자열을 만드는지 확인하는 것이 학습 전 점검의 중심입니다.",
+      "모델이 배우는 것은 파일의 글이 아니라 채팅 템플릿을 지난 토큰 열이며, 손실은 라벨이 −100이 아닌 칸에서만 계산된다. 학습 문자열을 풀어 읽어 끝 표지가 문자열 끝에 있고 손실 자리에 들어 있는지, 시작 토큰이 한 번만 나오는지, 서빙 템플릿이 같은 문자열을 만드는지 확인하는 것이 학습 전 점검의 중심이다.",
     assumedKnowledge: [
-      { id: "demonstration", role: "프롬프트와 응답을 역할과 출처와 함께 기록한 시연 예를 알고 있다고 보고 실제 파일 한 줄의 모양으로 이어 갑니다." },
-      { id: "response-loss-mask", role: "응답에만 손실을 거는 원리를 재사용하고 자료 모양별 학습기 설정과 확인법을 더합니다." },
-      { id: "tokenizer-pipeline-contract", role: "토크나이저의 special token과 정규화 계약을 재사용하고 그 위의 채팅 템플릿을 더합니다." },
+      { id: "demonstration", role: "프롬프트와 응답을 역할과 출처와 함께 기록한 시연 예를 알고 있다고 보고 실제 파일 한 줄의 모양으로 이어 간다." },
+      { id: "response-loss-mask", role: "응답에만 손실을 거는 원리를 재사용하고 자료 모양별 학습기 설정과 확인법을 더한다." },
+      { id: "tokenizer-pipeline-contract", role: "토크나이저의 special token과 정규화 계약을 재사용하고 그 위의 채팅 템플릿을 더한다." },
     ],
     introducedHere: [
-      { id: "training-jsonl-line-shapes", role: "대화, 프롬프트-완성, 줄글, 도구 호출의 한 줄 모양과 tool_calls의 arguments가 사전이라는 점을 소개합니다." },
-      { id: "chat-template-same-conversation-different-string", role: "같은 대화가 모델마다 다른 문자열이 되는 이유와 템플릿을 직접 렌더링한 결과를 소개합니다." },
-      { id: "template-string-token-label-readback", role: "문자열, 토큰, 라벨을 풀어 읽어 47토큰 중 9칸을 확인하는 절차를 소개합니다." },
-      { id: "chat-template-mistakes-symptom-to-cause", role: "답이 안 끝남, 서빙만 엉뚱함 등 실수 여섯 가지를 증상에서 원인으로 거슬러 가는 표를 소개합니다." },
-      { id: "loss-position-by-data-shape-and-trl-options", role: "자료 모양별 손실 기본값과 assistant_only_loss·completion_only_loss, 220토큰 중 73퍼센트 계산을 소개합니다." },
-      { id: "multi-turn-loss-turns-and-system-prompt-variety", role: "여러 차례 대화에서 마지막 답에만 손실을 거는 줄 모양과 시스템 프롬프트 변형을 소개합니다." },
+      { id: "training-jsonl-line-shapes", role: "대화, 프롬프트-완성, 줄글, 도구 호출의 한 줄 모양과 tool_calls의 arguments가 사전이라는 점을 소개한다." },
+      { id: "chat-template-same-conversation-different-string", role: "같은 대화가 모델마다 다른 문자열이 되는 이유와 템플릿을 직접 렌더링한 결과를 소개한다." },
+      { id: "template-string-token-label-readback", role: "문자열, 토큰, 라벨을 풀어 읽어 47토큰 중 9칸을 확인하는 절차를 소개한다." },
+      { id: "chat-template-mistakes-symptom-to-cause", role: "답이 안 끝남, 서빙만 엉뚱함 등 실수 여섯 가지를 증상에서 원인으로 거슬러 가는 표를 소개한다." },
+      { id: "loss-position-by-data-shape-and-trl-options", role: "자료 모양별 손실 기본값과 assistant_only_loss·completion_only_loss, 220토큰 중 73퍼센트 계산을 소개한다." },
+      { id: "multi-turn-loss-turns-and-system-prompt-variety", role: "여러 차례 대화에서 마지막 답에만 손실을 거는 줄 모양과 시스템 프롬프트 변형을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "training-jsonl-line-shapes",
         sectionId: "file-line",
-        intuition: "같은 문답도 대화 목록으로 적을지, 질문 쪽과 답 쪽으로 나눠 적을지에 따라 학습기가 손실을 거는 곳이 달라집니다.",
-        workedExample: "근거 문단과 질문, 답 한 쌍을 messages로 적으면 시스템·사용자·assistant 세 메시지이고, prompt와 completion으로 나눠 적으면 답 쪽만 기본 손실 대상입니다.",
-        boundary: "필드 이름은 TRL v1.20.0 문서 기준이고 다른 학습 도구는 이름과 기본값이 다릅니다.",
+        intuition: "같은 문답도 대화 목록으로 적을지, 질문 쪽과 답 쪽으로 나눠 적을지에 따라 학습기가 손실을 거는 곳이 달라진다.",
+        workedExample: "근거 문단과 질문, 답 한 쌍을 messages로 적으면 시스템·사용자·assistant 세 메시지이고, prompt와 completion으로 나눠 적으면 답 쪽만 기본 손실 대상이다.",
+        boundary: "필드 이름은 TRL v1.20.0 문서 기준이며 다른 학습 도구는 이름과 기본값이 다르다.",
       },
       {
         id: "chat-template-same-conversation-different-string",
         sectionId: "template",
-        intuition: "같은 대화를 모델마다 다른 말투의 서식 용지에 옮겨 적는 것이라 서식이 틀리면 모델이 낯설어합니다.",
-        workedExample: "문서의 첫 템플릿을 Jinja로 렌더링하면 <|system|> 줄, <|user|> 줄, <|assistant|> 줄이 이어지고 각 내용 뒤에 eos_token이 붙어 응답이 </s>로 끝납니다.",
-        boundary: "transformers가 없어 토크나이저 호출 결과가 아니라 Jinja로 렌더링한 문자열만 확인했고, 실제 모델의 템플릿은 모델 카드에서 열어 봐야 합니다.",
+        intuition: "같은 대화를 모델마다 다른 말투의 서식 용지에 옮겨 적는 것이라 서식이 틀리면 모델이 낯설어한다.",
+        workedExample: "문서의 첫 템플릿을 Jinja로 렌더링하면 <|system|> 줄, <|user|> 줄, <|assistant|> 줄이 이어지고 각 내용 뒤에 eos_token이 붙어 응답이 </s>로 끝난다.",
+        boundary: "transformers가 없어 토크나이저 호출 결과가 아니라 Jinja로 렌더링한 문자열만 확인했고, 실제 모델의 템플릿은 모델 카드에서 열어 봐야 한다.",
       },
       {
         id: "template-string-token-label-readback",
         sectionId: "read-back",
-        intuition: "학습 파일이 아니라 모델에 들어가는 토큰 열을 글자로 되돌려 읽어 보는 것입니다.",
-        workedExample: "장난감 분절 47토큰은 시스템 12, 사용자 22, 응답 머리 3, 응답 본문 8, 끝 표지 1, 마지막 줄바꿈 1이고 손실은 8 + 1 = 9칸에 걸립니다.",
-        boundary: "47과 9는 이 글이 정한 장난감 분절의 값이라 진짜 토크나이저의 토큰 수와 다릅니다.",
+        intuition: "학습 파일이 아니라 모델에 들어가는 토큰 열을 글자로 되돌려 읽어 보는 것이다.",
+        workedExample: "장난감 분절 47토큰은 시스템 12, 사용자 22, 응답 머리 3, 응답 본문 8, 끝 표지 1, 마지막 줄바꿈 1이며 손실은 8 + 1 = 9칸에 걸린다.",
+        boundary: "47과 9는 이 글이 정한 장난감 분절의 값이라 진짜 토크나이저의 토큰 수와 다르다.",
       },
       {
         id: "chat-template-mistakes-symptom-to-cause",
         sectionId: "mistakes",
-        intuition: "템플릿 문제는 학습이 끝난 뒤에야 증상으로 보이니, 증상에서 거꾸로 원인을 짚는 표가 필요합니다.",
-        workedExample: "TRL의 max_length 기본 1,024에서 길이 1,450짜리 예는 뒤 426토큰이 잘리고 그 안에 끝 표지가 있어 모델이 멈추는 법을 못 배웁니다(가정).",
-        boundary: "끝 표지와 패딩이 같은 토큰일 때 TRL이 끝 표지 라벨까지 가리는지는 소스를 열지 못해 확인하지 못했습니다.",
+        intuition: "템플릿 문제는 학습이 끝난 뒤에야 증상으로 보이니, 증상에서 거꾸로 원인을 짚는 표가 필요하다.",
+        workedExample: "TRL의 max_length 기본 1,024에서 길이 1,450짜리 예는 뒤 426토큰이 잘리고 그 안에 끝 표지가 있어 모델이 멈추는 법을 못 배운다(가정).",
+        boundary: "끝 표지와 패딩이 같은 토큰일 때 TRL이 끝 표지 라벨까지 가리는지는 소스를 열지 못해 확인하지 못했다.",
       },
       {
         id: "loss-position-by-data-shape-and-trl-options",
         sectionId: "loss",
-        intuition: "손실은 틀리면 배우는 칸이라서, 질문까지 걸면 질문을 베끼는 법까지 배웁니다.",
-        workedExample: "시스템 40·사용자 120·응답 60토큰이면 전체 손실에서 질문 위치가 160÷220≈73퍼센트이고 응답만 걸면 60개 위치의 평균입니다(가정).",
-        boundary: "옵션 이름과 기본값은 TRL v1.20.0 문서(2026-12-25) 기준이고, generation 키워드를 템플릿 어디에 두는지와 다른 도구의 설정은 확인하지 못했습니다.",
+        intuition: "손실은 틀리면 배우는 칸이라서, 질문까지 걸면 질문을 베끼는 법까지 배운다.",
+        workedExample: "시스템 40·사용자 120·응답 60토큰이면 전체 손실에서 질문 위치가 160÷220≈73퍼센트이고 응답만 걸면 60개 위치의 평균이다(가정).",
+        boundary: "옵션 이름과 기본값은 TRL v1.20.0 문서(2026-12-25) 기준이며, generation 키워드를 템플릿 어디에 두는지와 다른 도구의 설정은 확인하지 못했다.",
       },
       {
         id: "multi-turn-loss-turns-and-system-prompt-variety",
         sectionId: "multi-turn",
-        intuition: "앞 차례의 답이 서툴면 그것까지 정답으로 배우니 마지막 답만 학습 대상으로 고를 수 있어야 합니다.",
-        workedExample: "시스템·사용자·assistant·사용자 네 메시지를 prompt에 넣고 마지막 assistant 답만 completion에 두면 마지막 답에만 손실이 걸립니다.",
-        boundary: "시스템 프롬프트 변형의 효과는 이 글이 측정한 것이 아니라 흔히 알려진 관행입니다.",
+        intuition: "앞 차례의 답이 서툴면 그것까지 정답으로 배우니 마지막 답만 학습 대상으로 고를 수 있어야 한다.",
+        workedExample: "시스템·사용자·assistant·사용자 네 메시지를 prompt에 넣고 마지막 assistant 답만 completion에 두면 마지막 답에만 손실이 걸린다.",
+        boundary: "시스템 프롬프트 변형의 효과는 이 글이 측정한 것이 아니라 흔히 알려진 관행이다.",
       },
     ],
     conceptStages: [
       {
         label: "01 파일 한 줄",
-        relation: "학습 파일 한 줄의 네 가지 모양과 도구 호출 줄의 주의점을 봅니다.",
+        relation: "학습 파일 한 줄의 네 가지 모양과 도구 호출 줄의 주의점을 본다.",
         concepts: ["training-jsonl-line-shapes"],
       },
       {
         label: "02 템플릿과 풀어 읽기",
-        relation: "템플릿이 만든 문자열과 토큰, 라벨을 풀어 읽는 법을 47토큰 예로 따라갑니다.",
+        relation: "템플릿이 만든 문자열과 토큰, 라벨을 풀어 읽는 법을 47토큰 예로 따라간다.",
         concepts: ["chat-template-same-conversation-different-string", "template-string-token-label-readback"],
       },
       {
         label: "03 실수와 손실 자리",
-        relation: "증상에서 원인으로 가는 표와 자료 모양별 손실 설정을 봅니다.",
+        relation: "증상에서 원인으로 가는 표와 자료 모양별 손실 설정을 본다.",
         concepts: ["chat-template-mistakes-symptom-to-cause", "loss-position-by-data-shape-and-trl-options"],
       },
       {
         label: "04 여러 차례 대화",
-        relation: "마지막 답에만 손실을 거는 줄 모양과 시스템 프롬프트 변형을 봅니다.",
+        relation: "마지막 답에만 손실을 거는 줄 모양과 시스템 프롬프트 변형을 본다.",
         concepts: ["multi-turn-loss-turns-and-system-prompt-variety"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "장난감 분절에서 시스템 12, 사용자 22, 응답 머리 3, 응답 본문 8, 끝 표지 1, 마지막 줄바꿈 1토큰일 때 전체 토큰 수와 손실이 걸리는 칸 수를 구하세요.",
+        question: "장난감 분절에서 시스템 12, 사용자 22, 응답 머리 3, 응답 본문 8, 끝 표지 1, 마지막 줄바꿈 1토큰일 때 전체 토큰 수와 손실이 걸리는 칸 수를 구해 보자.",
         answerChecklist: ["12 + 22 + 3 + 8 + 1 + 1 = 47", "손실 칸은 응답 본문 8 + 끝 표지 1 = 9", "응답 머리와 마지막 줄바꿈은 −100"],
         sectionId: "read-back",
         requiredConcepts: ["template-string-token-label-readback"],
       },
       {
         level: "basic",
-        question: "시스템 40, 사용자 120, 응답 60토큰인 예에서 전체 손실과 응답만 손실의 평균 위치 수, 질문 위치의 비율을 구하세요.",
+        question: "시스템 40, 사용자 120, 응답 60토큰인 예에서 전체 손실과 응답만 손실의 평균 위치 수, 질문 위치의 비율을 구해 보자.",
         answerChecklist: ["전체 220개 위치", "응답만 60개", "160 ÷ 220 ≈ 73퍼센트"],
         sectionId: "loss",
         requiredConcepts: ["loss-position-by-data-shape-and-trl-options"],
       },
       {
         level: "basic",
-        question: "max_length가 기본 1,024이고 학습 예 하나가 1,450토큰이면 몇 토큰이 사라지고 어떤 증상이 생기나요?",
+        question: "max_length가 기본 1,024이고 학습 예 하나가 1,450토큰이면 몇 토큰이 사라지고 어떤 증상이 생기는가?",
         answerChecklist: ["1,450 − 1,024 = 426토큰이 뒤에서 잘림", "응답의 끝 표지가 함께 사라짐", "모델이 멈추는 법을 못 배워 안 끝나는 증상"],
         sectionId: "mistakes",
         requiredConcepts: ["chat-template-mistakes-symptom-to-cause"],
       },
       {
         level: "basic",
-        question: "TRL에서 messages 대화 자료와 prompt-completion 자료의 손실 기본값은 각각 무엇이고 messages에서 응답만 학습하려면 무엇을 켜나요?",
+        question: "TRL에서 messages 대화 자료와 prompt-completion 자료의 손실 기본값은 각각 무엇이고 messages에서 응답만 학습하려면 무엇을 켜는가?",
         answerChecklist: ["messages는 assistant_only_loss가 기본 False라 전체", "prompt-completion은 completion_only_loss가 None이면 완성만", "assistant_only_loss=True와 템플릿의 generation 키워드"],
         sectionId: "loss",
         requiredConcepts: ["loss-position-by-data-shape-and-trl-options"],
       },
       {
         level: "basic",
-        question: "템플릿으로 학습 문자열을 만들 때 add_generation_prompt를 False로, 토큰화에서 add_special_tokens를 False로 두는 이유를 쓰세요.",
+        question: "템플릿으로 학습 문자열을 만들 때 add_generation_prompt를 False로, 토큰화에서 add_special_tokens를 False로 두는 이유를 써 보자.",
         answerChecklist: ["generation prompt는 추론용 머리말이라 학습 문자열 끝에 빈 assistant 머리말이 붙음", "템플릿이 이미 특수 토큰을 넣어 또 더하면 시작 토큰이 두 번 들어감"],
         sectionId: "read-back",
         requiredConcepts: ["template-string-token-label-readback"],
       },
       {
         level: "basic",
-        question: "학습 파일 한 줄의 네 가지 모양을 이름과 한 줄 특징으로 쓰고, 도구 호출에서 arguments의 형태를 설명하세요.",
+        question: "학습 파일 한 줄의 네 가지 모양을 이름과 한 줄 특징으로 쓰고, 도구 호출에서 arguments의 형태를 설명해 보자.",
         answerChecklist: ["messages(대화), prompt와 completion, text(줄글), tool_calls와 tools를 가진 도구 호출", "arguments는 JSON 문자열이 아니라 사전"],
         sectionId: "file-line",
         requiredConcepts: ["training-jsonl-line-shapes"],
       },
       {
         level: "advanced",
-        question: "여러 차례 대화에서 마지막 assistant 답에만 손실을 걸려면 줄을 어떤 모양으로 바꾸고, 왜 설정을 따로 바꾸지 않아도 되나요?",
+        question: "여러 차례 대화에서 마지막 assistant 답에만 손실을 걸려면 줄을 어떤 모양으로 바꾸고, 왜 설정을 따로 바꾸지 않아도 되는가?",
         answerChecklist: ["앞 차례를 prompt에, 마지막 답만 completion에 둔 대화형 prompt-completion", "이 형식은 완성 쪽에만 손실이 걸리는 것이 기본", "assistant_only_loss는 목록 안 assistant 응답 전부에 건다"],
         sectionId: "multi-turn",
         requiredConcepts: ["multi-turn-loss-turns-and-system-prompt-variety"],
       },
       {
         level: "advanced",
-        question: "assistant_only_loss를 켰는데 쓰는 모델의 템플릿에 generation 키워드가 없을 때 무엇을 해야 하고 이 글이 확인하지 못한 것은 무엇인가요?",
+        question: "assistant_only_loss를 켰는데 쓰는 모델의 템플릿에 generation 키워드가 없을 때 무엇을 해야 하고 이 글이 확인하지 못한 것은 무엇인가?",
         answerChecklist: ["알려진 모델 계열이 아니면 템플릿에 generation·endgeneration 키워드가 있는지 직접 확인", "키워드를 어디에 넣는지는 문서가 가리키는 예 파일을 열지 못해 확인하지 못함", "라벨을 찍어 응답 칸만 살아 있는지 읽어 확인"],
         sectionId: "loss",
         requiredConcepts: ["loss-position-by-data-shape-and-trl-options"],
       },
       {
         level: "advanced",
-        question: "근거 문단이 길고 답이 짧은 자료에서 응답만 손실과 전체 손실 중 무엇이 나은지를 어떻게 정하나요?",
+        question: "근거 문단이 길고 답이 짧은 자료에서 응답만 손실과 전체 손실 중 무엇이 나은지를 어떻게 정하는가?",
         answerChecklist: ["기본은 응답만이지만 지시가 길고 출력이 짧거나 학습 예가 적으면 지시에도 거는 편이 과적합을 줄였다는 연구의 초록이 있음", "두 설정으로 학습해 같은 검증 묶음에서 점수를 비교", "이 글은 비교를 해 보지 않았음"],
         sectionId: "loss",
         requiredConcepts: ["loss-position-by-data-shape-and-trl-options"],
       },
       {
         level: "advanced",
-        question: "학습 손실은 낮은데 서빙에서만 답이 엉뚱할 때 원인을 어떻게 좁히고 어떤 비교를 하나요?",
+        question: "학습 손실은 낮은데 서빙에서만 답이 엉뚱할 때 원인을 어떻게 좁히고 어떤 비교를 하는가?",
         answerChecklist: ["서빙 엔진의 템플릿이 학습 때와 다른지 의심", "같은 대화를 학습 코드와 서빙 엔진에 넣어 문자열을 글자 단위로 비교", "서빙 설정의 종료 토큰이 템플릿의 차례 끝 토큰과 같은지 확인"],
         sectionId: "mistakes",
         requiredConcepts: ["chat-template-mistakes-symptom-to-cause", "chat-template-same-conversation-different-string"],
@@ -285376,164 +285376,164 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/finetuning-run-guide": {
     entryLevel: false,
     entryNote:
-      "랭크를 줄여도 넘치는 24GiB 카드의 장면에서 시작해 네 항목의 메모리 견적, 설정 한 장, 스텝 수 계산, 손실 곡선 네 모양까지 같은 가정 숫자로 따라갑니다. 실행해서 얻은 값은 없고 모두 계산과 문서 확인입니다.",
+      "랭크를 줄여도 넘치는 24GiB 카드의 장면에서 시작해 네 항목의 메모리 견적, 설정 한 장, 스텝 수 계산, 손실 곡선 네 모양까지 같은 가정 숫자로 따라간다. 실행해서 얻은 값은 없고 모두 계산과 문서 확인이다.",
     coreIdea:
-      "LoRA 학습의 메모리는 가중치, 어댑터, 활성값, 로짓의 합이고 뒤의 둘이 길이와 배치에 비례하므로 랭크보다 길이와 배치를 먼저 줄입니다. 설정은 기본값이 조용히 바꾸는 것을 명시해 한 장에 적고, 스텝 수를 손으로 계산해 로그와 대조한 뒤 곡선 모양으로 원인을 좁힙니다.",
+      "LoRA 학습의 메모리는 가중치, 어댑터, 활성값, 로짓의 합이고 뒤의 둘이 길이와 배치에 비례하므로 랭크보다 길이와 배치를 먼저 줄인다. 설정은 기본값이 조용히 바꾸는 것을 명시해 한 장에 적고, 스텝 수를 손으로 계산해 로그와 대조한 뒤 곡선 모양으로 원인을 좁힌다.",
     assumedKnowledge: [
-      { id: "gradient-accumulation", role: "장치당 배치를 줄이고 실효 배치를 유지하는 수단으로 재사용합니다." },
-      { id: "learning-rate", role: "학습률 후보를 둘 이상 돌려 곡선 모양을 비교하는 근거로 재사용합니다." },
+      { id: "gradient-accumulation", role: "장치당 배치를 줄이고 실효 배치를 유지하는 수단으로 재사용한다." },
+      { id: "learning-rate", role: "학습률 후보를 둘 이상 돌려 곡선 모양을 비교하는 근거로 재사용한다." },
     ],
     introducedHere: [
-      { id: "lora-training-memory-estimate", role: "네 항목 견적과 24GiB 카드 사례의 숫자(11.6GiB, 33.1GiB)를 소개합니다." },
-      { id: "oom-reduction-order", role: "길이, 배치, 체크포인팅, 4비트, 랭크, 모델 크기 순의 줄이는 순서를 소개합니다." },
-      { id: "peft-trainer-config-defaults", role: "TRL·PEFT 설정 한 장과 기본값이 조용히 바꾸는 세 항목을 소개합니다." },
-      { id: "finetune-step-count-and-log-check", role: "225스텝 계산과 로그 대조를 소개합니다." },
-      { id: "loss-curve-failure-reading", role: "손실 곡선 네 모양과 증상별 원인 후보를 소개합니다." },
+      { id: "lora-training-memory-estimate", role: "네 항목 견적과 24GiB 카드 사례의 숫자(11.6GiB, 33.1GiB)를 소개한다." },
+      { id: "oom-reduction-order", role: "길이, 배치, 체크포인팅, 4비트, 랭크, 모델 크기 순의 줄이는 순서를 소개한다." },
+      { id: "peft-trainer-config-defaults", role: "TRL·PEFT 설정 한 장과 기본값이 조용히 바꾸는 세 항목을 소개한다." },
+      { id: "finetune-step-count-and-log-check", role: "225스텝 계산과 로그 대조를 소개한다." },
+      { id: "loss-curve-failure-reading", role: "손실 곡선 네 모양과 증상별 원인 후보를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "lora-training-memory-estimate",
         sectionId: "estimate",
-        intuition: "기반 모델은 짐칸에 얼려 두고, 한 번에 싣는 토큰 수가 짐의 대부분을 정합니다.",
-        workedExample: "가중치 3.8 + 어댑터 0.63 + 활성값 3.3 + 로짓 3.9 = 11.6GiB, 길이를 8,192로 늘리면 3.8 + 0.63 + 13.1 + 15.6 = 33.1GiB입니다.",
-        boundary: "텐서 개수와 로짓 정밀도는 가정이고 구현마다 달라서 실제 최대 사용량은 한 스텝을 돌려 재야 합니다.",
+        intuition: "기반 모델은 짐칸에 얼려 두고, 한 번에 싣는 토큰 수가 짐의 대부분을 정한다.",
+        workedExample: "가중치 3.8 + 어댑터 0.63 + 활성값 3.3 + 로짓 3.9 = 11.6GiB, 길이를 8,192로 늘리면 3.8 + 0.63 + 13.1 + 15.6 = 33.1GiB다.",
+        boundary: "텐서 개수와 로짓 정밀도는 가정이고 구현마다 달라서 실제 최대 사용량은 한 스텝을 돌려 재야 한다.",
       },
       {
         id: "oom-reduction-order",
         sectionId: "order",
-        intuition: "짐을 줄일 때는 가장 큰 짐부터 덜어 냅니다.",
-        workedExample: "길이 8,192에서 2,048로 줄이면 활성값과 로짓이 4분의 1이 되고, 배치 4에서 2로 줄이고 누적을 8로 두면 실효 배치 16이 유지됩니다.",
-        boundary: "길이를 줄이면 긴 자료의 뒤가 잘리므로 95% 분위수를 먼저 재서 정합니다.",
+        intuition: "짐을 줄일 때는 가장 큰 짐부터 덜어 낸다.",
+        workedExample: "길이 8,192에서 2,048로 줄이면 활성값과 로짓이 4분의 1이 되고, 배치 4에서 2로 줄이고 누적을 8로 두면 실효 배치 16이 유지된다.",
+        boundary: "길이를 줄이면 긴 자료의 뒤가 잘리므로 95% 분위수를 먼저 재서 정한다.",
       },
       {
         id: "peft-trainer-config-defaults",
         sectionId: "config",
-        intuition: "기본값은 편하지만 말없이 결과를 바꾸므로 같은 모델을 다시 만들려면 적어 두어야 합니다.",
-        workedExample: "LoraConfig()를 비우면 랭크 8, alpha 8로 배율 1이고, 이 글은 랭크 16, alpha 32로 배율 2입니다. max_length 기본 1,024는 긴 자료를 자릅니다.",
-        boundary: "옵션 이름과 기본값은 TRL 1.20.0, PEFT 0.22.0, transformers 5.27.0 문서(2026-12-25) 기준이고 판이 바뀌면 달라질 수 있습니다.",
+        intuition: "기본값은 편하지만 말없이 결과를 바꾸므로 같은 모델을 다시 만들려면 적어 두어야 한다.",
+        workedExample: "LoraConfig()를 비우면 랭크 8, alpha 8로 배율 1이고, 이 글은 랭크 16, alpha 32로 배율 2다. max_length 기본 1,024는 긴 자료를 자른다.",
+        boundary: "옵션 이름과 기본값은 TRL 1.20.0, PEFT 0.22.0, transformers 5.27.0 문서(2026-12-25) 기준이고 판이 바뀌면 달라질 수 있다.",
       },
       {
         id: "finetune-step-count-and-log-check",
         sectionId: "steps",
-        intuition: "돌리기 전에 손으로 낸 답과 로그가 맞는지 보면 설정 실수를 바로 찾습니다.",
-        workedExample: "1,200 ÷ 16 = 75스텝/에폭, 3에폭 225스텝, 10스텝째 학습률 10/15 × 1e-4 = 6.7e-05, 에폭 10/75 = 0.13입니다.",
-        boundary: "로그 값은 문서의 지표 이름으로 만든 예상 형태이고 실제 실행 결과가 아닙니다.",
+        intuition: "돌리기 전에 손으로 낸 답과 로그가 맞는지 보면 설정 실수를 바로 찾는다.",
+        workedExample: "1,200 ÷ 16 = 75스텝/에폭, 3에폭 225스텝, 10스텝째 학습률 10/15 × 1e-4 = 6.7e-05, 에폭 10/75 = 0.13이다.",
+        boundary: "로그 값은 문서의 지표 이름으로 만든 예상 형태이고 실제 실행 결과가 아니다.",
       },
       {
         id: "loss-curve-failure-reading",
         sectionId: "failures",
-        intuition: "곡선의 모양이 증상이고, 원인은 싼 확인부터 하나씩 지워 갑니다.",
-        workedExample: "첫 손실이 11.7이면 ln(128,000) ≈ 11.8에 가까워 아무렇게나 고르는 수준이므로 템플릿과 토큰 번호부터 봅니다.",
-        boundary: "네 모양과 원인 순서는 일반적 경험의 정리이고 인용할 원문이 없으며, 곡선은 수식으로 만든 가상 곡선입니다.",
+        intuition: "곡선의 모양이 증상이고, 원인은 싼 확인부터 하나씩 지워 간다.",
+        workedExample: "첫 손실이 11.7이면 ln(128,000) ≈ 11.8에 가까워 아무렇게나 고르는 수준이므로 템플릿과 토큰 번호부터 본다.",
+        boundary: "네 모양과 원인 순서는 일반적 경험의 정리이고 인용할 원문이 없으며, 곡선은 수식으로 만든 가상 곡선이다.",
       },
     ],
     conceptStages: [
-      { label: "01 얼마나 드나", relation: "네 항목으로 메모리를 견적합니다.", concepts: ["lora-training-memory-estimate"] },
-      { label: "02 넘치면 무엇부터", relation: "효과가 큰 순서로 줄입니다.", concepts: ["oom-reduction-order"] },
-      { label: "03 무엇을 적나", relation: "설정 한 장과 기본값의 함정을 봅니다.", concepts: ["peft-trainer-config-defaults"] },
-      { label: "04 돌아가는지 어떻게 아나", relation: "스텝 수와 로그를 대조합니다.", concepts: ["finetune-step-count-and-log-check"] },
-      { label: "05 곡선이 이상하면", relation: "네 모양으로 원인을 좁힙니다.", concepts: ["loss-curve-failure-reading"] },
+      { label: "01 얼마나 드나", relation: "네 항목으로 메모리를 견적한다.", concepts: ["lora-training-memory-estimate"] },
+      { label: "02 넘치면 무엇부터", relation: "효과가 큰 순서로 줄인다.", concepts: ["oom-reduction-order"] },
+      { label: "03 무엇을 적나", relation: "설정 한 장과 기본값의 함정을 본다.", concepts: ["peft-trainer-config-defaults"] },
+      { label: "04 돌아가는지 어떻게 아나", relation: "스텝 수와 로그를 대조한다.", concepts: ["finetune-step-count-and-log-check"] },
+      { label: "05 곡선이 이상하면", relation: "네 모양으로 원인을 좁힌다.", concepts: ["loss-curve-failure-reading"] },
     ],
     exercises: [
-      { level: "basic", question: "80억 매개변수 가중치를 16비트와 약 4.1비트로 올릴 때의 크기를 각각 구하세요.", answerChecklist: ["8e9 × 2바이트 = 14.9GiB", "8e9 × 4.1비트 = 3.8GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
-      { level: "basic", question: "랭크 16 어댑터 4,194만 개의 값, 기울기, 옵티마이저 상태가 차지하는 메모리를 구하세요.", answerChecklist: ["개당 4 + 4 + 8 = 16바이트", "41,943,040 × 16 ≈ 0.63GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
-      { level: "basic", question: "로짓 메모리를 4건, 길이 2,048, 어휘 128,000, 32비트로 계산하세요.", answerChecklist: ["4 × 2,048 × 128,000 × 4바이트", "4,000MiB ≈ 3.9GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
-      { level: "basic", question: "학습 1,200건, 실효 배치 16, 3에폭의 총 스텝과 에폭당 스텝을 구하세요.", answerChecklist: ["1,200 ÷ 16 = 75", "75 × 3 = 225"], sectionId: "steps", requiredConcepts: ["finetune-step-count-and-log-check"] },
-      { level: "basic", question: "예열 15스텝에서 10스텝째의 학습률(최대 1e-4)과 에폭을 구하세요.", answerChecklist: ["10/15 × 1e-4 = 6.7e-05", "10 ÷ 75 = 0.13"], sectionId: "steps", requiredConcepts: ["finetune-step-count-and-log-check"] },
-      { level: "basic", question: "LoraConfig를 비워 두었을 때의 랭크, alpha, 배율을 쓰세요.", answerChecklist: ["r 8, alpha 8", "배율 alpha ÷ r = 1"], sectionId: "config", requiredConcepts: ["peft-trainer-config-defaults"] },
-      { level: "advanced", question: "길이 8,192, 배치 4에서 33.1GiB가 나오는 까닭과 배치를 2로 줄였을 때의 합계를 구하세요.", answerChecklist: ["활성값 13.1 + 로짓 15.6이 길이에 비례", "배치 2면 6.55 + 7.8, 합계 18.8GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate", "oom-reduction-order"] },
-      { level: "advanced", question: "랭크 16을 4로 줄여 덜어지는 메모리와 길이를 4분의 1로 줄여 덜어지는 메모리를 비교하세요.", answerChecklist: ["어댑터 0.63에서 0.16, 0.47GiB 절약", "활성값과 로짓이 4분의 1이라 훨씬 큼"], sectionId: "order", requiredConcepts: ["oom-reduction-order"] },
-      { level: "advanced", question: "첫 손실이 11.7일 때 의심할 것과 그 근거 계산을 쓰세요.", answerChecklist: ["ln(128,000) ≈ 11.8", "아무렇게나 고르는 수준이라 템플릿과 토큰 번호 어긋남"], sectionId: "log", requiredConcepts: ["loss-curve-failure-reading"] },
-      { level: "advanced", question: "학습 손실은 내려가는데 검증 손실이 90스텝 뒤 오를 때 고를 체크포인트와 조치를 설명하세요.", answerChecklist: ["검증 바닥 근처의 체크포인트", "에폭 줄이기와 학습·검증 중복 점검"], sectionId: "failures", requiredConcepts: ["loss-curve-failure-reading"] },
+      { level: "basic", question: "80억 매개변수 가중치를 16비트와 약 4.1비트로 올릴 때의 크기는 각각 얼마인가?", answerChecklist: ["8e9 × 2바이트 = 14.9GiB", "8e9 × 4.1비트 = 3.8GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
+      { level: "basic", question: "랭크 16 어댑터 4,194만 개의 값, 기울기, 옵티마이저 상태가 차지하는 메모리는 얼마인가?", answerChecklist: ["개당 4 + 4 + 8 = 16바이트", "41,943,040 × 16 ≈ 0.63GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
+      { level: "basic", question: "4건, 길이 2,048, 어휘 128,000, 32비트 조건의 로짓 메모리는 얼마인가?", answerChecklist: ["4 × 2,048 × 128,000 × 4바이트", "4,000MiB ≈ 3.9GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate"] },
+      { level: "basic", question: "학습 1,200건, 실효 배치 16, 3에폭의 총 스텝과 에폭당 스텝은 얼마인가?", answerChecklist: ["1,200 ÷ 16 = 75", "75 × 3 = 225"], sectionId: "steps", requiredConcepts: ["finetune-step-count-and-log-check"] },
+      { level: "basic", question: "예열 15스텝에서 10스텝째의 학습률(최대 1e-4)과 에폭은 얼마인가?", answerChecklist: ["10/15 × 1e-4 = 6.7e-05", "10 ÷ 75 = 0.13"], sectionId: "steps", requiredConcepts: ["finetune-step-count-and-log-check"] },
+      { level: "basic", question: "LoraConfig를 비워 두었을 때의 랭크, alpha, 배율은 무엇인가?", answerChecklist: ["r 8, alpha 8", "배율 alpha ÷ r = 1"], sectionId: "config", requiredConcepts: ["peft-trainer-config-defaults"] },
+      { level: "advanced", question: "길이 8,192, 배치 4에서 33.1GiB가 나오는 까닭은 무엇이며, 배치를 2로 줄였을 때의 합계는 얼마인가?", answerChecklist: ["활성값 13.1 + 로짓 15.6이 길이에 비례", "배치 2면 6.55 + 7.8, 합계 18.8GiB"], sectionId: "estimate", requiredConcepts: ["lora-training-memory-estimate", "oom-reduction-order"] },
+      { level: "advanced", question: "랭크 16을 4로 줄여 덜어지는 메모리와 길이를 4분의 1로 줄여 덜어지는 메모리는 어느 쪽이 큰가?", answerChecklist: ["어댑터 0.63에서 0.16, 0.47GiB 절약", "활성값과 로짓이 4분의 1이라 훨씬 큼"], sectionId: "order", requiredConcepts: ["oom-reduction-order"] },
+      { level: "advanced", question: "첫 손실이 11.7일 때 의심할 것과 그 근거 계산은 무엇인가?", answerChecklist: ["ln(128,000) ≈ 11.8", "아무렇게나 고르는 수준이라 템플릿과 토큰 번호 어긋남"], sectionId: "log", requiredConcepts: ["loss-curve-failure-reading"] },
+      { level: "advanced", question: "학습 손실은 내려가는데 검증 손실이 90스텝 뒤 오를 때 어떤 체크포인트를 고르고 무엇을 해야 할까?", answerChecklist: ["검증 바닥 근처의 체크포인트", "에폭 줄이기와 학습·검증 중복 점검"], sectionId: "failures", requiredConcepts: ["loss-curve-failure-reading"] },
     ],
   },
   "ai/finetune-evaluation-and-acceptance": {
     entryLevel: false,
     entryNote:
-      "평가셋 100건에서 3점 올랐다는 보고가 왜 뜻이 없는지에서 시작해, 합격 기준 한 장, 기준선 다섯 줄, 건수별 오차, 짝 비교, 회귀와 망각, 평가 문항의 누출 막기를 같은 가정 숫자로 손으로 계산합니다. 모델을 돌려 얻은 값은 없습니다.",
+      "평가셋 100건에서 3점 올랐다는 보고가 왜 뜻이 없는지에서 시작해, 합격 기준 한 장, 기준선 다섯 줄, 건수별 오차, 짝 비교, 회귀와 망각, 평가 문항의 누출 막기를 같은 가정 숫자로 손으로 계산한다. 모델을 돌려 얻은 값은 없다.",
     coreIdea:
-      "맞춘 모델은 합격 기준을 학습 전에 적고, 학습 없는 가장 센 기준선과 같은 평가셋에서 오차와 함께 나란히 재고, 짝 비교로 차이를 판정하고, 회귀와 망각의 두 문을 통과해야 합격입니다. 평가 문항은 문서 단위로 먼저 나누고 겹침을 재서 학습으로 새지 않게 합니다.",
+      "맞춘 모델은 합격 기준을 학습 전에 적고, 학습 없는 가장 센 기준선과 같은 평가셋에서 오차와 함께 나란히 재고, 짝 비교로 차이를 판정하고, 회귀와 망각의 두 문을 통과해야 합격이다. 평가 문항은 문서 단위로 먼저 나누고 겹침을 재서 학습으로 새지 않게 한다.",
     assumedKnowledge: [
-      { id: "test-set-reuse-contamination", role: "평가셋을 반복해 건드리면 점수가 부풀어 오른다는 점을 누출 세 번째 길로 재사용합니다." },
+      { id: "test-set-reuse-contamination", role: "평가셋을 반복해 건드리면 점수가 부풀어 오른다는 점을 누출 세 번째 길로 재사용한다." },
     ],
     introducedHere: [
-      { id: "acceptance-criteria-before-training", role: "합격 기준 한 장과 순서의 이유를 소개합니다." },
-      { id: "adaptation-baseline-ladder", role: "기준선 다섯 줄과 ③과 ④의 비교를 소개합니다." },
-      { id: "eval-set-size-confidence-interval", role: "건수별 반폭 7.8, 5.5, 3.9, 2.5의 계산을 소개합니다." },
-      { id: "paired-discordant-binomial-comparison", role: "엇갈린 문항 20 대 12와 24 대 8의 이항 검정을 소개합니다." },
-      { id: "regression-and-forgetting-gates", role: "회귀 40건과 망각 100건의 두 문을 소개합니다." },
-      { id: "eval-set-leakage-prevention", role: "누출 네 길과 문서 단위 분할, 단어 겹침 0.67 계산을 소개합니다." },
+      { id: "acceptance-criteria-before-training", role: "합격 기준 한 장과 순서의 이유를 소개한다." },
+      { id: "adaptation-baseline-ladder", role: "기준선 다섯 줄과 ③과 ④의 비교를 소개한다." },
+      { id: "eval-set-size-confidence-interval", role: "건수별 반폭 7.8, 5.5, 3.9, 2.5의 계산을 소개한다." },
+      { id: "paired-discordant-binomial-comparison", role: "엇갈린 문항 20 대 12와 24 대 8의 이항 검정을 소개한다." },
+      { id: "regression-and-forgetting-gates", role: "회귀 40건과 망각 100건의 두 문을 소개한다." },
+      { id: "eval-set-leakage-prevention", role: "누출 네 길과 문서 단위 분할, 단어 겹침 0.67 계산을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "acceptance-criteria-before-training",
         sectionId: "criteria",
-        intuition: "시험을 보기 전에 합격선을 적어 두어야 점수를 본 뒤 선을 옮기지 못합니다.",
-        workedExample: "평가셋 200문항, 기준선 ③보다 6점 이상과 짝 비교 p < 0.05, 회귀 40건 중 38건, 망각 하락 5점 이내를 학습 전에 적습니다.",
-        boundary: "6점, 38건, 5점은 이 글의 가정이고 공개된 표준 기준이 아닙니다.",
+        intuition: "시험을 보기 전에 합격선을 적어 두어야 점수를 본 뒤 선을 옮기지 못한다.",
+        workedExample: "평가셋 200문항, 기준선 ③보다 6점 이상과 짝 비교 p < 0.05, 회귀 40건 중 38건, 망각 하락 5점 이내를 학습 전에 적는다.",
+        boundary: "6점, 38건, 5점은 이 글의 가정이고 공개된 표준 기준이 아니다.",
       },
       {
         id: "adaptation-baseline-ladder",
         sectionId: "ladder",
-        intuition: "학습 없이도 오르는 점수를 먼저 재 두어야 학습의 몫만 남습니다.",
-        workedExample: "① 0.52, ② 0.61, ③ 0.74, ④ 0.78, ⑤ 0.80에서 ④의 이득은 ①이 아니라 ③과 견준 4점입니다.",
-        boundary: "점수는 설명용 가정이고 큰 모델 줄은 있을 때만 둡니다.",
+        intuition: "학습 없이도 오르는 점수를 먼저 재 두어야 학습의 몫만 남는다.",
+        workedExample: "① 0.52, ② 0.61, ③ 0.74, ④ 0.78, ⑤ 0.80에서 ④의 이득은 ①이 아니라 ③과 견준 4점이다.",
+        boundary: "점수는 설명용 가정이고 큰 모델 줄은 있을 때만 둔다.",
       },
       {
         id: "eval-set-size-confidence-interval",
         sectionId: "interval",
-        intuition: "문항을 많이 풀게 할수록 점수의 흔들림이 줄어듭니다.",
-        workedExample: "p 0.8에서 1.96 × √(0.16/n)은 n 100에 7.8, 200에 5.5, 400에 3.9, 1,000에 2.5점입니다.",
-        boundary: "정규 근사라 p가 0이나 1에 가깝거나 건수가 적으면 맞지 않습니다.",
+        intuition: "문항을 많이 풀게 할수록 점수의 흔들림이 줄어든다.",
+        workedExample: "p 0.8에서 1.96 × √(0.16/n)은 n 100에 7.8, 200에 5.5, 400에 3.9, 1,000에 2.5점이다.",
+        boundary: "정규 근사라 p가 0이나 1에 가깝거나 건수가 적으면 맞지 않는다.",
       },
       {
         id: "paired-discordant-binomial-comparison",
         sectionId: "paired",
-        intuition: "같은 문항에서 한쪽만 맞힌 경우만 세면 문항 난이도의 영향이 사라집니다.",
-        workedExample: "엇갈린 32문항에서 20 대 12는 양측 확률 0.215로 우연이고, 24 대 8은 0.007로 구분됩니다. 6개가 전부 한쪽이면 2 × (1/2)^6 = 0.031입니다.",
-        boundary: "문항별 결과를 저장해야 성립하고, 여러 비교를 반복하면 확률 기준을 따로 조정해야 합니다.",
+        intuition: "같은 문항에서 한쪽만 맞힌 경우만 세면 문항 난이도의 영향이 사라진다.",
+        workedExample: "엇갈린 32문항에서 20 대 12는 양측 확률 0.215로 우연이고, 24 대 8은 0.007로 구분된다. 6개가 전부 한쪽이면 2 × (1/2)^6 = 0.031이다.",
+        boundary: "문항별 결과를 저장해야 성립하고, 여러 비교를 반복하면 확률 기준을 따로 조정해야 한다.",
       },
       {
         id: "regression-and-forgetting-gates",
         sectionId: "regression",
-        intuition: "평균이 올라도 예전에 고친 곳이 다시 무너지거나 다른 일을 잊을 수 있어 따로 지킵니다.",
-        workedExample: "일반 묶음 100건에서 기반만 맞힌 문항 14, 맞춘 모델만 맞힌 문항 6이면 8문항 하락이고 양측 확률은 0.115입니다.",
-        boundary: "100건으로는 작은 하락을 판정하지 못하고, 통과는 하락이 없다는 증명이 아닙니다. LoRA가 덜 잊는다는 비교 연구는 원문을 다시 열지 못했습니다.",
+        intuition: "평균이 올라도 예전에 고친 곳이 다시 무너지거나 다른 일을 잊을 수 있어 따로 지킨다.",
+        workedExample: "일반 묶음 100건에서 기반만 맞힌 문항 14, 맞춘 모델만 맞힌 문항 6이면 8문항 하락이고 양측 확률은 0.115다.",
+        boundary: "100건으로는 작은 하락을 판정하지 못하고, 통과는 하락이 없다는 증명이 아니다. LoRA가 덜 잊는다는 비교 연구는 원문을 다시 열지 못했다.",
       },
       {
         id: "eval-set-leakage-prevention",
         sectionId: "leakage",
-        intuition: "시험 문제가 교재에 들어 있으면 점수가 실력이 아닙니다.",
-        workedExample: "두 질문이 다섯 단어 중 네 개를 공유하고 합집합이 여섯이면 4/6 = 0.67이라 기준 0.5에서 걸려 학습 질문을 지웁니다.",
-        boundary: "단어 집합 겹침은 손계산용 장난감이고 실제로는 글자 묶음과 최소 해시를 씁니다. 공개 평가 자료가 사전학습에 들어 있는지는 자료만으로 막을 수 없습니다.",
+        intuition: "시험 문제가 교재에 들어 있으면 점수가 실력이 아니다.",
+        workedExample: "두 질문이 다섯 단어 중 네 개를 공유하고 합집합이 여섯이면 4/6 = 0.67이라 기준 0.5에서 걸려 학습 질문을 지운다.",
+        boundary: "단어 집합 겹침은 손계산용 장난감이고 실제로는 글자 묶음과 최소 해시를 쓴다. 공개 평가 자료가 사전학습에 들어 있는지는 자료만으로 막을 수 없다.",
       },
     ],
     conceptStages: [
-      { label: "01 기준부터", relation: "학습 전에 합격 기준을 적습니다.", concepts: ["acceptance-criteria-before-training"] },
-      { label: "02 무엇과 견주나", relation: "기준선 다섯 줄을 나란히 둡니다.", concepts: ["adaptation-baseline-ladder"] },
-      { label: "03 차이가 진짜인가", relation: "오차 막대와 짝 비교로 가립니다.", concepts: ["eval-set-size-confidence-interval", "paired-discordant-binomial-comparison"] },
-      { label: "04 두 문", relation: "회귀와 망각을 통과합니다.", concepts: ["regression-and-forgetting-gates"] },
-      { label: "05 새지 않게", relation: "평가 문항의 누출을 막습니다.", concepts: ["eval-set-leakage-prevention"] },
+      { label: "01 기준부터", relation: "학습 전에 합격 기준을 적는다.", concepts: ["acceptance-criteria-before-training"] },
+      { label: "02 무엇과 견주나", relation: "기준선 다섯 줄을 나란히 둔다.", concepts: ["adaptation-baseline-ladder"] },
+      { label: "03 차이가 진짜인가", relation: "오차 막대와 짝 비교로 가린다.", concepts: ["eval-set-size-confidence-interval", "paired-discordant-binomial-comparison"] },
+      { label: "04 두 문", relation: "회귀와 망각을 통과한다.", concepts: ["regression-and-forgetting-gates"] },
+      { label: "05 새지 않게", relation: "평가 문항의 누출을 막는다.", concepts: ["eval-set-leakage-prevention"] },
     ],
     exercises: [
-      { level: "basic", question: "정답률 0.8인 평가셋이 100건일 때 95% 신뢰구간 반폭을 구하고 3점 개선을 판정할 수 있는지 쓰세요.", answerChecklist: ["1.96 × √(0.8 × 0.2 ÷ 100) ≈ 7.8점", "3점은 오차 안이라 판정 불가"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
-      { level: "basic", question: "같은 정답률에서 평가셋을 400건에서 1,600건으로 늘릴 때 반폭의 변화를 구하세요.", answerChecklist: ["3.9에서 약 2.0점", "4배 늘려야 절반"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
-      { level: "basic", question: "200문항에서 점수 0.74의 95% 구간을 구하세요.", answerChecklist: ["반폭 1.96 × √(0.74 × 0.26 ÷ 200) ≈ 6.1", "67.9에서 80.1"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
-      { level: "basic", question: "기준선 사다리 다섯 줄을 쓰고 미세조정을 어느 줄과 견주어야 하는지 쓰세요.", answerChecklist: ["지시문, 예시, 검색, 미세조정, 큰 모델", "학습 없는 가장 센 줄인 검색(③)과 견줌"], sectionId: "ladder", requiredConcepts: ["adaptation-baseline-ladder"] },
-      { level: "basic", question: "두 질문이 다섯 단어 중 네 개를 공유하고 합집합이 여섯이면 겹침은 얼마이고 기준 0.5에서 걸리는지 쓰세요.", answerChecklist: ["4 ÷ 6 = 0.67", "0.5 이상이라 걸림, 학습 질문을 지움"], sectionId: "leakage", requiredConcepts: ["eval-set-leakage-prevention"] },
-      { level: "basic", question: "엇갈린 문항 6개가 전부 한 모델 쪽일 때 양측 확률을 구하세요.", answerChecklist: ["2 × (1/2)^6", "0.031"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison"] },
-      { level: "advanced", question: "③과 ④가 200문항에서 ④만 맞힌 문항 20개, ③만 맞힌 문항 12개일 때와 24 대 8일 때를 비교해 판정하세요.", answerChecklist: ["20 대 12는 4점 이득이고 양측 확률 0.215라 우연", "24 대 8은 8점 이득이고 0.007이라 구분"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison"] },
-      { level: "advanced", question: "구간이 겹쳐도 짝 비교는 구분할 수 있는 까닭과 그 전제를 설명하세요.", answerChecklist: ["같은 문항이라 난이도 영향이 상쇄", "문항별 결과를 저장해야 함"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison", "eval-set-size-confidence-interval"] },
-      { level: "advanced", question: "망각 묶음 100건에서 기반만 맞힌 문항 14, 맞춘 모델만 맞힌 문항 6일 때 판정과 조치를 쓰세요.", answerChecklist: ["8점 하락, 양측 확률 0.115", "유의하지 않지만 하락 5점 한도를 넘어 학습률·에폭을 줄여 재학습"], sectionId: "forgetting", requiredConcepts: ["regression-and-forgetting-gates"] },
-      { level: "advanced", question: "평가 문항이 학습으로 새는 네 길과 앞의 둘을 막는 순서를 쓰세요.", answerChecklist: ["질문 생성 뒤 분할, 합성 때 평가 문서 노출, 평가셋 반복 사용, 공개 자료가 사전학습에 포함", "문서 단위로 먼저 나누고 각자 쪽에서만 질문 생성"], sectionId: "leakage", requiredConcepts: ["eval-set-leakage-prevention", "acceptance-criteria-before-training"] },
+      { level: "basic", question: "정답률 0.8인 평가셋이 100건일 때 95% 신뢰구간 반폭은 얼마이며, 3점 개선을 판정할 수 있는가?", answerChecklist: ["1.96 × √(0.8 × 0.2 ÷ 100) ≈ 7.8점", "3점은 오차 안이라 판정 불가"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
+      { level: "basic", question: "같은 정답률에서 평가셋을 400건에서 1,600건으로 늘리면 반폭은 어떻게 변하는가?", answerChecklist: ["3.9에서 약 2.0점", "4배 늘려야 절반"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
+      { level: "basic", question: "200문항에서 점수 0.74의 95% 구간은 얼마인가?", answerChecklist: ["반폭 1.96 × √(0.74 × 0.26 ÷ 200) ≈ 6.1", "67.9에서 80.1"], sectionId: "interval", requiredConcepts: ["eval-set-size-confidence-interval"] },
+      { level: "basic", question: "기준선 사다리 다섯 줄은 무엇이며, 미세조정은 어느 줄과 견주어야 하는가?", answerChecklist: ["지시문, 예시, 검색, 미세조정, 큰 모델", "학습 없는 가장 센 줄인 검색(③)과 견줌"], sectionId: "ladder", requiredConcepts: ["adaptation-baseline-ladder"] },
+      { level: "basic", question: "두 질문이 다섯 단어 중 네 개를 공유하고 합집합이 여섯이면 겹침은 얼마이고 기준 0.5에서 걸리는가?", answerChecklist: ["4 ÷ 6 = 0.67", "0.5 이상이라 걸림, 학습 질문을 지움"], sectionId: "leakage", requiredConcepts: ["eval-set-leakage-prevention"] },
+      { level: "basic", question: "엇갈린 문항 6개가 전부 한 모델 쪽일 때 양측 확률은 얼마인가?", answerChecklist: ["2 × (1/2)^6", "0.031"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison"] },
+      { level: "advanced", question: "③과 ④가 200문항에서 ④만 맞힌 문항 20개, ③만 맞힌 문항 12개일 때와 24 대 8일 때를 비교하면 판정은 어떻게 갈리는가?", answerChecklist: ["20 대 12는 4점 이득이고 양측 확률 0.215라 우연", "24 대 8은 8점 이득이고 0.007이라 구분"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison"] },
+      { level: "advanced", question: "구간이 겹쳐도 짝 비교는 구분할 수 있는 까닭은 무엇이며, 그 전제는 무엇인가?", answerChecklist: ["같은 문항이라 난이도 영향이 상쇄", "문항별 결과를 저장해야 함"], sectionId: "paired", requiredConcepts: ["paired-discordant-binomial-comparison", "eval-set-size-confidence-interval"] },
+      { level: "advanced", question: "망각 묶음 100건에서 기반만 맞힌 문항 14, 맞춘 모델만 맞힌 문항 6일 때 판정과 조치는 무엇인가?", answerChecklist: ["8점 하락, 양측 확률 0.115", "유의하지 않지만 하락 5점 한도를 넘어 학습률·에폭을 줄여 재학습"], sectionId: "forgetting", requiredConcepts: ["regression-and-forgetting-gates"] },
+      { level: "advanced", question: "평가 문항이 학습으로 새는 네 길은 무엇이며, 앞의 둘을 막는 순서는 무엇인가?", answerChecklist: ["질문 생성 뒤 분할, 합성 때 평가 문서 노출, 평가셋 반복 사용, 공개 자료가 사전학습에 포함", "문서 단위로 먼저 나누고 각자 쪽에서만 질문 생성"], sectionId: "leakage", requiredConcepts: ["eval-set-leakage-prevention", "acceptance-criteria-before-training"] },
     ],
   },
   "ai/encoder-classifier-finetuning": {
     entryLevel: false,
     entryNote:
-      "하루 2만 건 뉴스 제목 분류에서 시작해, 공개 파일을 세어 본 범주 비율과 중복, 건수 56·448·3,500·45,678의 스텝 견적, 범주당 8건의 짝 1,344개까지 같은 숫자로 따라갑니다. 학습 결과표는 돌리지 않았으므로 싣지 않았습니다.",
+      "하루 2만 건 뉴스 제목 분류에서 시작해, 공개 파일을 세어 본 범주 비율과 중복, 건수 56·448·3,500·45,678의 스텝 견적, 범주당 8건의 짝 1,344개까지 같은 숫자로 따라간다. 학습 결과표는 돌리지 않았으므로 싣지 않았다.",
     coreIdea:
-      "출력이 닫힌 범주라면 작은 인코더를 건수 곡선으로 재서 라벨을 몇 건 만들지 정합니다. 곡선은 같은 시험셋과 맞춘 스텝 수로 건수만 바꿔 그리고, 시험셋의 범주 비율과 라벨 충돌을 먼저 점검하며, 이기는 조건은 라벨 건수·호출량·범주의 안정성입니다.",
+      "출력이 닫힌 범주라면 작은 인코더를 건수 곡선으로 재서 라벨을 몇 건 만들지 정한다. 곡선은 같은 시험셋과 맞춘 스텝 수로 건수만 바꿔 그리고, 시험셋의 범주 비율과 라벨 충돌을 먼저 점검하며, 이기는 조건은 라벨 건수·호출량·범주의 안정성이다.",
     assumedKnowledge: [
       { id: "bert-task-head", role: "분류 머리가 인코더 출력의 CLS 자리를 읽는다는 구조를 다시 풀지 않고 쓴다." },
       { id: "classification-evaluation-layer-separation", role: "순위·확률·행동 층을 나눠 매크로 F1과 확신 문턱을 따로 다루는 기준으로 쓴다." },
@@ -285550,111 +285550,111 @@ export const ARTICLE_LEARNING: Readonly<
       {
         id: "label-count-learning-curve",
         sectionId: "curve",
-        intuition: "라벨을 더 만들 값어치가 있는지, 건수를 줄여 학습해 보고 점수가 아직 오르는 중인지 보는 일입니다.",
-        workedExample: "범주당 8건은 56건이라 에폭당 4스텝이므로 에폭을 50으로 올려 200스텝을 맞추고, 64건은 8에폭 224스텝, 500건은 3에폭 657스텝으로 비교합니다.",
-        boundary: "다음 건수에서 평균이 표준편차의 두 배 넘게 오르면 아직 오르는 중이라는 규칙은 이 글이 정한 것이고 통계 검정이 아닙니다. 가로축이 스텝인 곡선은 별도 글입니다.",
+        intuition: "라벨을 더 만들 값어치가 있는지, 건수를 줄여 학습해 보고 점수가 아직 오르는 중인지 보는 일이다.",
+        workedExample: "범주당 8건은 56건이라 에폭당 4스텝이므로 에폭을 50으로 올려 200스텝을 맞추고, 64건은 8에폭 224스텝, 500건은 3에폭 657스텝으로 비교한다.",
+        boundary: "다음 건수에서 평균이 표준편차의 두 배 넘게 오르면 아직 오르는 중이라는 규칙은 이 글이 정한 것이고 통계 검정이 아니다. 가로축이 스텝인 곡선은 별도 글이다.",
       },
       {
         id: "split-class-prior-shift-check",
         sectionId: "data",
-        intuition: "시험지의 과목 비율이 연습 문제와 다르면 한 과목만 찍어도 높은 점수가 나오는 일입니다.",
-        workedExample: "사회가 검증의 40.6%이면 무엇이든 사회라고 답해도 정확도 0.406이지만 사회 F1 0.578을 7로 나눈 매크로 F1은 0.083입니다.",
-        boundary: "검증 9,107건에 2016~2019년 날짜가 섞인 이유와 허깅페이스 분할 이름이 논문 표와 어떻게 대응하는지는 확인하지 못했습니다.",
+        intuition: "시험지의 과목 비율이 연습 문제와 다르면 한 과목만 찍어도 높은 점수가 나오는 일이다.",
+        workedExample: "사회가 검증의 40.6%이면 무엇이든 사회라고 답해도 정확도 0.406이지만 사회 F1 0.578을 7로 나눈 매크로 F1은 0.083이다.",
+        boundary: "검증 9,107건에 2016~2019년 날짜가 섞인 이유와 허깅페이스 분할 이름이 논문 표와 어떻게 대응하는지는 확인하지 못했다.",
       },
       {
         id: "near-duplicate-label-conflict",
         sectionId: "data",
-        intuition: "같은 사건을 다룬 두 제목에 다른 꼬리표가 붙었다면 어느 쪽이 틀렸다기보다 기준이 흔들린 것입니다.",
-        workedExample: "학습 5,000건 표본의 3.78%가 다른 학습 제목과 자카드 0.8 이상으로 닮았고, 검증 9,107건 중 학습과 닮은 것은 3건이었습니다.",
-        boundary: "후보를 겹침 상위 30개로 추린 근사이고 글자 3개 묶음 기준입니다. 의미가 같은 바꿔 쓴 제목은 잡지 못합니다.",
+        intuition: "같은 사건을 다룬 두 제목에 다른 꼬리표가 붙었다면 어느 쪽이 틀렸다기보다 기준이 흔들린 것이다.",
+        workedExample: "학습 5,000건 표본의 3.78%가 다른 학습 제목과 자카드 0.8 이상으로 닮았고, 검증 9,107건 중 학습과 닮은 것은 3건이었다.",
+        boundary: "후보를 겹침 상위 30개로 추린 근사이고 글자 3개 묶음 기준이다. 의미가 같은 바꿔 쓴 제목은 잡지 못한다.",
       },
       {
         id: "few-label-pair-expansion",
         sectionId: "fewshot",
-        intuition: "라벨 몇 건을 두 건씩 짝지어 같다·다르다는 문제 여러 개로 바꿔 임베딩 모델에 가르칩니다.",
-        workedExample: "7 × 8 = 56건에서 같은 범주 짝 7 × 28 = 196개, 전체 56 × 55 ÷ 2 = 1,540개, 다른 범주 짝 1,344개의 상한이 나옵니다.",
-        boundary: "논문의 19.3점(범주당 8건)과 5.6점(64건)은 영어 분류 묶음 평균이며 한국어 점수가 아닙니다. SetFit 1.2.0과 sentence-transformers 6.x의 호환은 확인하지 못했습니다.",
+        intuition: "라벨 몇 건을 두 건씩 짝지어 같다·다르다는 문제 여러 개로 바꿔 임베딩 모델에 가르친다.",
+        workedExample: "7 × 8 = 56건에서 같은 범주 짝 7 × 28 = 196개, 전체 56 × 55 ÷ 2 = 1,540개, 다른 범주 짝 1,344개의 상한이 나온다.",
+        boundary: "논문의 19.3점(범주당 8건)과 5.6점(64건)은 영어 분류 묶음 평균이며 한국어 점수가 아니다. SetFit 1.2.0과 sentence-transformers 6.x의 호환은 확인하지 못했다.",
       },
       {
         id: "small-classifier-win-conditions",
         sectionId: "wins",
-        intuition: "정해진 보기 중 고르는 일에 글 쓰는 능력까지 사 올 필요가 없을 때입니다.",
-        workedExample: "지시문 600토큰 대 제목 13.4토큰이면 입력이 약 45분의 1이고 하루 2만 건에서 12,000,000토큰이 268,000토큰이 됩니다.",
-        boundary: "입력 토큰만의 비교이고 단가는 넣지 않았습니다. 예시와 검색을 붙인 큰 모델과의 점수 비교는 이 글에서 하지 않았습니다.",
+        intuition: "정해진 보기 중 고르는 일에 글 쓰는 능력까지 사 올 필요가 없을 때다.",
+        workedExample: "지시문 600토큰 대 제목 13.4토큰이면 입력이 약 45분의 1이고 하루 2만 건에서 12,000,000토큰이 268,000토큰이 된다.",
+        boundary: "입력 토큰만의 비교이고 단가는 넣지 않았다. 예시와 검색을 붙인 큰 모델과의 점수 비교는 이 글에서 하지 않았다.",
       },
     ],
     conceptStages: [
-      { label: "01 자료를 세어 본다", relation: "범주 비율과 중복과 라벨 일치도로 시험셋과 지표를 정합니다.", concepts: ["split-class-prior-shift-check", "near-duplicate-label-conflict"] },
-      { label: "02 건수를 바꿔 잰다", relation: "곡선으로 라벨 건수를 정하고 적을 때의 대안을 봅니다.", concepts: ["label-count-learning-curve", "few-label-pair-expansion"] },
-      { label: "03 이기는지 판단한다", relation: "비용과 조건으로 큰 모델 호출과 비교합니다.", concepts: ["small-classifier-win-conditions"] },
+      { label: "01 자료를 세어 본다", relation: "범주 비율과 중복과 라벨 일치도로 시험셋과 지표를 정한다.", concepts: ["split-class-prior-shift-check", "near-duplicate-label-conflict"] },
+      { label: "02 건수를 바꿔 잰다", relation: "곡선으로 라벨 건수를 정하고 적을 때의 대안을 본다.", concepts: ["label-count-learning-curve", "few-label-pair-expansion"] },
+      { label: "03 이기는지 판단한다", relation: "비용과 조건으로 큰 모델 호출과 비교한다.", concepts: ["small-classifier-win-conditions"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "검증에서 사회가 40.6%일 때 무엇이든 사회라고 답하는 모델의 정확도와 매크로 F1을 구하세요.",
+        question: "검증에서 사회가 40.6%일 때 무엇이든 사회라고 답하는 모델의 정확도와 매크로 F1은 얼마인가?",
         answerChecklist: ["정확도 0.406", "사회 F1 = 2 × 0.406 × 1 ÷ 1.406 = 0.578", "매크로 F1 = 0.578 ÷ 7 ≈ 0.083"],
         sectionId: "data",
         requiredConcepts: ["split-class-prior-shift-check"],
       },
       {
         level: "basic",
-        question: "범주당 64건, 실효 배치 16에서 스텝을 200 넘게 맞추려면 에폭을 몇으로 두나요?",
+        question: "범주당 64건, 실효 배치 16에서 스텝을 200 넘게 맞추려면 에폭을 몇으로 두어야 하는가?",
         answerChecklist: ["7 × 64 = 448건", "에폭당 ⌈448 ÷ 16⌉ = 28스텝", "⌈200 ÷ 28⌉ = 8에폭, 224스텝"],
         sectionId: "run",
         requiredConcepts: ["label-count-learning-curve"],
       },
       {
         level: "basic",
-        question: "범주당 8건 일곱 범주에서 같은 범주 짝과 다른 범주 짝의 수를 구하세요.",
+        question: "범주당 8건 일곱 범주에서 같은 범주 짝과 다른 범주 짝은 각각 몇 개인가?",
         answerChecklist: ["같은 범주 7 × 28 = 196", "전체 56 × 55 ÷ 2 = 1,540", "다른 범주 1,540 − 196 = 1,344"],
         sectionId: "fewshot",
         requiredConcepts: ["few-label-pair-expansion"],
       },
       {
         level: "basic",
-        question: "지시문 600토큰 대신 제목 13.4토큰만 처리하면 입력이 몇 분의 1이 되고 하루 2만 건에서 토큰은 각각 얼마인가요?",
+        question: "지시문 600토큰 대신 제목 13.4토큰만 처리하면 입력이 몇 분의 1이 되고, 하루 2만 건에서 토큰은 각각 얼마인가?",
         answerChecklist: ["600 ÷ 13.4 ≈ 45분의 1", "20,000 × 600 = 12,000,000", "20,000 × 13.4 = 268,000"],
         sectionId: "wins",
         requiredConcepts: ["small-classifier-win-conditions"],
       },
       {
         level: "basic",
-        question: "klue/bert-base와 xlm-roberta-base의 전체 미세조정 고정 메모리를 매개변수당 16바이트로 구하세요.",
+        question: "klue/bert-base와 xlm-roberta-base의 전체 미세조정 고정 메모리는 매개변수당 16바이트로 각각 얼마인가?",
         answerChecklist: ["111,243,522 × 16 B ≈ 1.78GB", "278,885,778 × 16 B ≈ 4.46GB", "어휘 25만 개의 임베딩 표 때문에 약 2.5배"],
         sectionId: "run",
         requiredConcepts: ["label-count-learning-curve"],
       },
       {
         level: "basic",
-        question: "세 사람이 라벨을 붙인 제목에서 세 명이 모두 일치한 비율과 두 명만 일치한 비율은 얼마였고 그것이 합격 기준에 주는 뜻은 무엇인가요?",
+        question: "세 사람이 라벨을 붙인 제목에서 세 명이 모두 일치한 비율과 두 명만 일치한 비율은 얼마였고, 그것이 합격 기준에 주는 뜻은 무엇인가?",
         answerChecklist: ["60.5%와 34.8%, 일치하지 않은 4.7%는 제외", "알파 0.713", "제목 세 건 중 한 건 남짓이 다수결 라벨이라 점수에 천장이 있음"],
         sectionId: "data",
         requiredConcepts: ["near-duplicate-label-conflict"],
       },
       {
         level: "advanced",
-        question: "곡선에서 64건 평균이 61.0, 표준편차 1.2이고 500건 평균이 66.1이라면 아직 오르는 중인가요? 판단 규칙과 한계를 쓰세요.",
+        question: "곡선에서 64건 평균이 61.0, 표준편차 1.2이고 500건 평균이 66.1이라면 아직 오르는 중인가? 판단 규칙과 한계는 무엇인가?",
         answerChecklist: ["차 5.1이 표준편차의 두 배 2.4보다 큼 → 오르는 중", "이 규칙은 글이 정한 것이고 검정이 아님", "시드 3개라 표준편차 자체가 불안정함"],
         sectionId: "curve",
         requiredConcepts: ["label-count-learning-curve"],
       },
       {
         level: "advanced",
-        question: "개발용 묶음이 4,500건쯤인데 학습은 56건입니다. 이 실험 설계가 실제 프로젝트와 어떻게 다르며 어떻게 보정하나요?",
+        question: "개발용 묶음이 4,500건쯤인데 학습은 56건이다. 이 실험 설계는 실제 프로젝트와 어떻게 다르며 어떻게 보정하는가?",
         answerChecklist: ["실제로는 개발 라벨도 사람이 붙이므로 예산에 들어감", "라벨 예산이 수백 건이면 학습·개발·시험으로 나눠 써야 함", "그만큼 곡선의 왼쪽 점이 불안해짐"],
         sectionId: "curve",
         requiredConcepts: ["label-count-learning-curve"],
       },
       {
         level: "advanced",
-        question: "틀린 제목 50건을 읽었더니 모델 오류 15, 라벨 오류 12, 애매함 23이었습니다. 다음에 무엇을 하나요?",
+        question: "틀린 제목 50건을 읽었더니 모델 오류 15, 라벨 오류 12, 애매함 23이었다. 다음에 무엇을 하는가?",
         answerChecklist: ["라벨 오류와 애매함이 35건으로 절반을 넘음", "모델이나 건수를 만지기 전에 라벨링 지침을 고침", "모델 오류가 대부분일 때만 곡선을 확인해 라벨을 더 만듦"],
         sectionId: "judge",
         requiredConcepts: ["near-duplicate-label-conflict", "small-classifier-win-conditions"],
       },
       {
         level: "advanced",
-        question: "하루 2만 건 중 소프트맥스 최댓값이 문턱 아래인 비율이 15%일 때 사람 몫은 얼마이고, 문턱을 어떻게 정하며 어디에 저장하나요?",
+        question: "하루 2만 건 중 소프트맥스 최댓값이 문턱 아래인 비율이 15%일 때 사람 몫은 얼마이고, 문턱은 어떻게 정하며 어디에 저장하는가?",
         answerChecklist: ["20,000 × 0.15 = 3,000건", "걸러 낸 나머지의 정확도를 개발용 묶음에서 따로 재서 정함", "모델 파일과 같이 저장해 서빙에서 같게 적용"],
         sectionId: "judge",
         requiredConcepts: ["small-classifier-win-conditions"],
@@ -285664,9 +285664,9 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/embedding-finetuning-walkthrough": {
     entryLevel: false,
     entryNote:
-      "질의 로그가 없는 한국어 위키 검색에서 시작해, 공개 파일을 세어 본 학습·개발 겹침, 합성 질문 15만 개가 9만 개 쌍이 되는 견적, 정답 0.80의 소프트맥스 손 계산, 문턱 0.798, 학습 1,407스텝, 색인 4.57GB를 같은 숫자로 따라갑니다. 학습 결과표는 돌리지 않았으므로 싣지 않았습니다.",
+      "질의 로그가 없는 한국어 위키 검색에서 시작해, 공개 파일을 세어 본 학습·개발 겹침, 합성 질문 15만 개가 9만 개 쌍이 되는 견적, 정답 0.80의 소프트맥스 손 계산, 문턱 0.798, 학습 1,407스텝, 색인 4.57GB를 같은 숫자로 따라간다. 학습 결과표는 돌리지 않았으므로 싣지 않았다.",
     coreIdea:
-      "검색 임베딩을 라벨 없이 맞추려면 사람이 쓴 질의로 평가를 먼저 고정하고, 문단에서 만든 질문의 어려운 음성 예를 정답 점수의 95% 문턱으로 걸러 학습한 뒤, 모델이 바뀐 만큼 색인을 통째로 다시 만든다고 견적에 넣습니다. 학습 자료는 개발 판정 문서를 통째로 빼고, 기반 모델이 이미 본 자료인지 카드로 확인합니다.",
+      "검색 임베딩을 라벨 없이 맞추려면 사람이 쓴 질의로 평가를 먼저 고정하고, 문단에서 만든 질문의 어려운 음성 예를 정답 점수의 95% 문턱으로 걸러 학습한 뒤, 모델이 바뀐 만큼 색인을 통째로 다시 만든다고 견적에 넣는다. 학습 자료는 개발 판정 문서를 통째로 빼고, 기반 모델이 이미 본 자료인지 카드로 확인한다.",
     assumedKnowledge: [
       { id: "in-batch-negative-sampling", role: "배치 안 다른 쌍의 문서가 음성 예가 되는 구조를 다시 풀지 않고 소프트맥스 손 계산의 바탕으로 쓴다." },
       { id: "embedding-fine-tuning-objective", role: "InfoNCE 손실의 유도를 다시 풀지 않고 배율 20의 숫자 예에만 쓴다." },
@@ -285684,111 +285684,111 @@ export const ARTICLE_LEARNING: Readonly<
       {
         id: "easy-negative-vanishing-gradient",
         sectionId: "easy",
-        intuition: "이미 틀릴 수 없는 문제를 더 풀어도 실력이 늘지 않는 것과 같습니다.",
-        workedExample: "배율 20에서 정답 0.80, 음성 0.30·0.10이면 점수 16·6·2, 확률 0.99995, 기울기 4.6 × 10⁻⁵이고 음성 0.75면 16·15, 확률 0.731, 기울기 0.269입니다.",
-        boundary: "코사인 값과 배율 20은 설명용 (가정)과 라이브러리 기본값이고, 손실식의 유도는 임베딩 미세조정 글이 소유합니다.",
+        intuition: "이미 틀릴 수 없는 문제를 더 풀어도 실력이 늘지 않는 것과 같다.",
+        workedExample: "배율 20에서 정답 0.80, 음성 0.30·0.10이면 점수 16·6·2, 확률 0.99995, 기울기 4.6 × 10⁻⁵이고 음성 0.75면 16·15, 확률 0.731, 기울기 0.269다.",
+        boundary: "코사인 값과 배율 20은 설명용 (가정)과 라이브러리 기본값이고, 손실식의 유도는 임베딩 미세조정 글이 소유한다.",
       },
       {
         id: "retrieval-eval-article-exclusion-split",
         sectionId: "base-eval",
-        intuition: "시험에 나올 교재 단원을 통째로 빼고 공부시키는 것입니다.",
-        workedExample: "학습 정답 1,973쌍에서 개발 판정 문서에 속한 것을 빼면 1,410쌍(질의 698개)이 남고, 합성용 문단 5만 개도 같은 1,994편을 뺀 문서에서 뽑습니다.",
-        boundary: "배포에서는 모든 문단에 질문을 합성하는 것이 맞고, 문서를 빼는 것은 일반화를 재기 위한 평가 설계입니다. 한 배치에 같은 문서의 문단이 둘 이상 들어가는 새어 나감은 별도로 막아야 합니다.",
+        intuition: "시험에 나올 교재 단원을 통째로 빼고 공부시키는 것이다.",
+        workedExample: "학습 정답 1,973쌍에서 개발 판정 문서에 속한 것을 빼면 1,410쌍(질의 698개)이 남고, 합성용 문단 5만 개도 같은 1,994편을 뺀 문서에서 뽑는다.",
+        boundary: "배포에서는 모든 문단에 질문을 합성하는 것이 맞고, 문서를 빼는 것은 일반화를 재기 위한 평가 설계다. 한 배치에 같은 문서의 문단이 둘 이상 들어가는 새어 나감은 별도로 막아야 한다.",
       },
       {
         id: "judged-plus-distractor-eval-corpus",
         sectionId: "base-eval",
-        intuition: "정답과 오답 후보를 모두 시험지에 넣되 나머지 책장은 표본만 꽂아 두는 것입니다.",
-        workedExample: "2,835 + 30,000 = 32,835개로 평가하면 150만 문단 전체보다 빠르고 정답 문단은 전부 들어 있습니다.",
-        boundary: "절댓값은 전체 말뭉치에서 잰 값보다 높게 나오므로 방법끼리 비교에만 씁니다. 방해 문단 수를 바꾸면 점수도 바뀝니다.",
+        intuition: "정답과 오답 후보를 모두 시험지에 넣되 나머지 책장은 표본만 꽂아 두는 것이다.",
+        workedExample: "2,835 + 30,000 = 32,835개로 평가하면 150만 문단 전체보다 빠르고 정답 문단은 전부 들어 있다.",
+        boundary: "절댓값은 전체 말뭉치에서 잰 값보다 높게 나오므로 방법끼리 비교에만 쓴다. 방해 문단 수를 바꾸면 점수도 바뀐다.",
       },
       {
         id: "base-model-eval-data-overlap-check",
         sectionId: "base-eval",
-        intuition: "수험생이 기출문제집을 이미 풀었는지 묻는 일입니다.",
-        workedExample: "multilingual-e5-base 카드의 지도 학습 표에 MIRACL(16개 언어 약 4만 쌍)이 있고 학습 분할만 썼다고 적혀 있어 개발 묶음은 깨끗하지만 학습 쌍을 다시 먹이는 이득은 작을 수 있습니다.",
-        boundary: "사전학습 단계의 자료까지는 카드로 알 수 없습니다. 카드가 적은 범위 안에서만 판단합니다.",
+        intuition: "수험생이 기출문제집을 이미 풀었는지 묻는 일이다.",
+        workedExample: "multilingual-e5-base 카드의 지도 학습 표에 MIRACL(16개 언어 약 4만 쌍)이 있고 학습 분할만 썼다고 적혀 있어 개발 묶음은 깨끗하지만 학습 쌍을 다시 먹이는 이득은 작을 수 있다.",
+        boundary: "사전학습 단계의 자료까지는 카드로 알 수 없다. 카드가 적은 범위 안에서만 판단한다.",
       },
       {
         id: "embedding-reindex-cost-estimate",
         sectionId: "index",
-        intuition: "책을 새 분류법으로 다시 꽂는 데 걸리는 시간과 서가 공간을 미리 셈하는 일입니다.",
-        workedExample: "1,486,752 ÷ 500 ≈ 2,974초(약 50분)이고 1,486,752 × 768 × 4 B ≈ 4.57GB, 전환 기간에는 약 8.5GiB입니다.",
-        boundary: "초당 500문단은 (가정)이라 직접 재야 하고, 색인 구조의 추가 비용과 압축(차원 축소·정수화)은 뺀 값입니다.",
+        intuition: "책을 새 분류법으로 다시 꽂는 데 걸리는 시간과 서가 공간을 미리 셈하는 일이다.",
+        workedExample: "1,486,752 ÷ 500 ≈ 2,974초(약 50분)이고 1,486,752 × 768 × 4 B ≈ 4.57GB, 전환 기간에는 약 8.5GiB다.",
+        boundary: "초당 500문단은 (가정)이라 직접 재야 하고, 색인 구조의 추가 비용과 압축(차원 축소·정수화)은 뺀 값이다.",
       },
     ],
     conceptStages: [
-      { label: "01 자와 분할을 세운다", relation: "개발 판정 문서를 빼고 줄인 평가 말뭉치로 점수를 고정합니다.", concepts: ["base-model-eval-data-overlap-check", "retrieval-eval-article-exclusion-split", "judged-plus-distractor-eval-corpus"] },
-      { label: "02 무엇을 밀어낼지 고른다", relation: "쉬운 음성 예의 기울기 소실과 문턱 거르기를 손으로 따라갑니다.", concepts: ["easy-negative-vanishing-gradient"] },
-      { label: "03 바꾼 뒤의 비용", relation: "학습 뒤 색인 재생성을 견적에 넣습니다.", concepts: ["embedding-reindex-cost-estimate"] },
+      { label: "01 자와 분할을 세운다", relation: "개발 판정 문서를 빼고 줄인 평가 말뭉치로 점수를 고정한다.", concepts: ["base-model-eval-data-overlap-check", "retrieval-eval-article-exclusion-split", "judged-plus-distractor-eval-corpus"] },
+      { label: "02 무엇을 밀어낼지 고른다", relation: "쉬운 음성 예의 기울기 소실과 문턱 거르기를 손으로 따라간다.", concepts: ["easy-negative-vanishing-gradient"] },
+      { label: "03 바꾼 뒤의 비용", relation: "학습 뒤 색인 재생성을 견적에 넣는다.", concepts: ["embedding-reindex-cost-estimate"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "정답 점수가 0.90이고 relative_margin이 0.05라면 어떤 후보가 음성 예로 남나요?",
+        question: "정답 점수가 0.90이고 relative_margin이 0.05라면 어떤 후보가 음성 예로 남는가?",
         answerChecklist: ["문턱 0.90 − 0.90 × 0.05 = 0.855", "0.855 이하만 남음", "그보다 높은 후보는 정답일 수 있어 제외"],
         sectionId: "mine",
         requiredConcepts: ["easy-negative-vanishing-gradient"],
       },
       {
         level: "basic",
-        question: "배율 20에서 정답 0.80, 음성 0.30과 0.10일 때 정답 확률과 기울기의 크기를 구하세요.",
+        question: "배율 20에서 정답 0.80, 음성 0.30과 0.10일 때 정답 확률과 기울기의 크기는 얼마인가?",
         answerChecklist: ["점수 16, 6, 2", "확률 1 ÷ (1 + e⁻¹⁰ + e⁻¹⁴) ≈ 0.99995", "기울기 1 − 확률 ≈ 4.6 × 10⁻⁵"],
         sectionId: "easy",
         requiredConcepts: ["easy-negative-vanishing-gradient"],
       },
       {
         level: "basic",
-        question: "문단 8만 개에서 질문 4개씩 만들어 70%가 남으면 학습 쌍은 몇 개인가요?",
+        question: "문단 8만 개에서 질문 4개씩 만들어 70%가 남으면 학습 쌍은 몇 개인가?",
         answerChecklist: ["80,000 × 4 = 320,000", "× 0.7 = 224,000", "남는 비율은 사람이 읽어 정하는 값"],
         sectionId: "synth",
         requiredConcepts: ["retrieval-eval-article-exclusion-split"],
       },
       {
         level: "basic",
-        question: "한국어 문단 1,486,752개를 1,024차원 32비트로 색인하면 벡터 저장은 얼마인가요?",
+        question: "한국어 문단 1,486,752개를 1,024차원 32비트로 색인하면 벡터 저장은 얼마인가?",
         answerChecklist: ["1,486,752 × 1,024 × 4 B", "약 6.09GB", "전환 기간에는 옛 색인과 함께 두 배"],
         sectionId: "index",
         requiredConcepts: ["embedding-reindex-cost-estimate"],
       },
       {
         level: "basic",
-        question: "질문 9만 개를 배치 64로 한 에폭 학습할 때 스텝 수와 한 스텝의 문장 수를 구하세요.",
+        question: "질문 9만 개를 배치 64로 한 에폭 학습할 때 스텝 수와 한 스텝의 문장 수는 얼마인가?",
         answerChecklist: ["⌈90,000 ÷ 64⌉ = 1,407스텝", "질문 1 + 정답 1 + 음성 3이라 64 × 5 = 320문장", "스텝당 0.9초(가정)면 약 21분"],
         sectionId: "train",
         requiredConcepts: ["easy-negative-vanishing-gradient"],
       },
       {
         level: "basic",
-        question: "평가 말뭉치를 판정 문단 2,835개와 방해 문단 3만 개로 줄이는 이유와 이때 점수를 읽는 법을 쓰세요.",
+        question: "평가 말뭉치를 판정 문단 2,835개와 방해 문단 3만 개로 줄이는 이유는 무엇이며, 이때 점수는 어떻게 읽는가?",
         answerChecklist: ["32,835개로 줄어 빠름", "판정 문단을 빠짐없이 넣어 정답이 빠지지 않음", "절댓값이 높게 나와 방법끼리 비교에만 씀"],
         sectionId: "base-eval",
         requiredConcepts: ["judged-plus-distractor-eval-corpus"],
       },
       {
         level: "advanced",
-        question: "개발 질의 213개 중 56개의 정답이 학습 정답에도 들어 있었습니다. 이것이 점수에 주는 영향과 처리 방법을 쓰세요.",
+        question: "개발 질의 213개 중 56개의 정답이 학습 정답에도 들어 있었다. 이것은 점수에 어떤 영향을 주며 어떻게 처리하는가?",
         answerChecklist: ["학습에서 본 정답을 개발이 다시 맞혀 점수가 부풀음", "개발 판정 문서 1,994편을 학습 쌍과 합성 표본에서 통째로 뺌", "학습 정답이 1,973쌍에서 1,410쌍으로 줄어듦"],
         sectionId: "base-eval",
         requiredConcepts: ["retrieval-eval-article-exclusion-split"],
       },
       {
         level: "advanced",
-        question: "질의별 nDCG@10 차이의 표준편차가 0.2(가정), 질의 213개일 때 평균 차이의 오차와 3점 차이를 어떻게 읽나요?",
+        question: "질의별 nDCG@10 차이의 표준편차가 0.2(가정)이고 질의가 213개일 때 평균 차이의 오차는 얼마이며, 3점 차이는 어떻게 읽는가?",
         answerChecklist: ["0.2 ÷ √213 ≈ 0.014, 약 1.4점", "3점은 오차의 2배 조금 넘는 수준", "서로 다른 두 평균을 따로 비교하면 오차가 약 2점이라 읽기 모자람"],
         sectionId: "judge",
         requiredConcepts: ["judged-plus-distractor-eval-corpus"],
       },
       {
         level: "advanced",
-        question: "기반 모델 카드가 MIRACL 학습 분할을 지도 학습에 썼다고 적을 때 (가) 갈래와 (나) 갈래의 기대를 어떻게 달리 두나요?",
+        question: "기반 모델 카드가 MIRACL 학습 분할을 지도 학습에 썼다고 적을 때 (가) 갈래와 (나) 갈래의 기대는 어떻게 달리 두는가?",
         answerChecklist: ["(가)는 같은 쌍을 다시 먹이는 것이라 새로 가르치는 것이 적을 수 있음", "(나)는 내 말뭉치에서 새 질문을 만드는 중심 갈래", "개발 묶음은 학습 분할만 썼다는 카드 서술로 깨끗하다고 판단하되 사전학습은 확인 못 함"],
         sectionId: "base-eval",
         requiredConcepts: ["base-model-eval-data-overlap-check"],
       },
       {
         level: "advanced",
-        question: "합성 질문만으로 학습했는데 개발 질의 점수가 기반 모델보다 낮아졌다면 의심할 곳과 확인 순서를 쓰세요.",
+        question: "합성 질문만으로 학습했는데 개발 질의 점수가 기반 모델보다 낮아졌다면 어디를 의심하고 어떤 순서로 확인하는가?",
         answerChecklist: ["공개 연구에서 질문만 합성한 비교 방법이 추가 학습 없는 기준선을 못 넘은 사례가 있음", "버린 질문과 남긴 질문 각 100개를 읽고 왕복 거르기의 K와 겹침 문턱을 점검", "음성 예 30개를 읽어 정답 같은 문단이 있으면 문턱을 낮춤"],
         sectionId: "judge",
         requiredConcepts: ["easy-negative-vanishing-gradient", "base-model-eval-data-overlap-check"],
@@ -285798,138 +285798,138 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/grounded-qa-lora-walkthrough": {
     entryLevel: false,
     entryNote:
-      "검색이 조문 조각을 붙여 줘도 근거 밖의 말을 덧붙이는 모델을 고치는 가상 과제에서 시작해, 건수가 줄어드는 표, 파일 한 줄, 설정과 스텝 수, 메모리 견적, 판정 연습을 같은 숫자로 따라갑니다.",
+      "검색이 조문 조각을 붙여 줘도 근거 밖의 말을 덧붙이는 모델을 고치는 가상 과제에서 시작해, 건수가 줄어드는 표, 파일 한 줄, 설정과 스텝 수, 메모리 견적, 판정 연습을 같은 숫자로 따라간다.",
     coreIdea:
-      "지식은 검색이 넣고 학습은 근거 안에서 답하고 조문을 밝히고 없으면 없다고 말하는 태도를 가르칩니다. 합격 기준은 학습 전에 건수로 적고, 점수는 평균 하나가 아니라 기준마다 따로 보며, 법률별 격차로 암기를 가려냅니다.",
+      "지식은 검색이 넣고 학습은 근거 안에서 답하고 조문을 밝히고 없으면 없다고 말하는 태도를 가르친다. 합격 기준은 학습 전에 건수로 적고, 점수는 평균 하나가 아니라 기준마다 따로 보며, 법률별 격차로 암기를 가려낸다.",
     assumedKnowledge: [
-      { id: "lora-token-loss-contract", role: "채팅 템플릿으로 직렬화하고 답 위치에만 손실을 거는 계약을 파일 한 줄과 학습 설정에 적용합니다." },
-      { id: "domain-behavior-release-gate", role: "형식·근거 충실도·거절·일반 회귀를 따로 판정하는 틀을 이 과제의 여섯 기준에 적용합니다." },
+      { id: "lora-token-loss-contract", role: "채팅 템플릿으로 직렬화하고 답 위치에만 손실을 거는 계약을 파일 한 줄과 학습 설정에 적용한다." },
+      { id: "domain-behavior-release-gate", role: "형식·근거 충실도·거절·일반 회귀를 따로 판정하는 틀을 이 과제의 여섯 기준에 적용한다." },
     ],
     introducedHere: [
-      { id: "grounded-qa-acceptance-criteria", role: "합격 기준 여섯을 학습 전에 문항 수로 환산해 적고 신뢰구간으로 경계를 표시하는 방법을 소개합니다." },
-      { id: "grounded-qa-data-funnel", role: "조문 800조에서 학습 1,300건까지 줄마다 건수와 이유를 적는 자료 구성을 소개합니다." },
-      { id: "grounded-answer-line-format", role: "근거 셋·질문·인용 답과 답 불가 줄의 모양을 소개합니다." },
-      { id: "gold-position-balance", role: "정답 조각 위치를 균등하게 맞추는 이유를 소개합니다." },
-      { id: "truncation-drops-answer-end", role: "길이 제한이 답 끝을 자르는 문제와 빼는 처리를 소개합니다." },
-      { id: "heldout-law-slice-gap", role: "통째로 뺀 법률과 학습한 법률의 격차로 암기를 가리는 판정을 소개합니다." },
+      { id: "grounded-qa-acceptance-criteria", role: "합격 기준 여섯을 학습 전에 문항 수로 환산해 적고 신뢰구간으로 경계를 표시하는 방법을 소개한다." },
+      { id: "grounded-qa-data-funnel", role: "조문 800조에서 학습 1,300건까지 줄마다 건수와 이유를 적는 자료 구성을 소개한다." },
+      { id: "grounded-answer-line-format", role: "근거 셋·질문·인용 답과 답 불가 줄의 모양을 소개한다." },
+      { id: "gold-position-balance", role: "정답 조각 위치를 균등하게 맞추는 이유를 소개한다." },
+      { id: "truncation-drops-answer-end", role: "길이 제한이 답 끝을 자르는 문제와 빼는 처리를 소개한다." },
+      { id: "heldout-law-slice-gap", role: "통째로 뺀 법률과 학습한 법률의 격차로 암기를 가리는 판정을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "grounded-qa-acceptance-criteria",
         sectionId: "goal",
-        intuition: "시험을 보기 전에 합격 점수를 문 앞에 붙여 두는 일입니다.",
-        workedExample: "시험 168문항에서 90%는 152건이고, 반폭 1.96 × √(0.9 × 0.1 ÷ 168)는 약 4.5점이라 152건 근처는 경계로 표시합니다.",
-        boundary: "건수와 기준은 가정이고 실제 과제에서는 운영 요구와 시험 크기로 다시 정합니다.",
+        intuition: "시험을 보기 전에 합격 점수를 문 앞에 붙여 두는 일이다.",
+        workedExample: "시험 168문항에서 90%는 152건이고, 반폭 1.96 × √(0.9 × 0.1 ÷ 168)는 약 4.5점이라 152건 근처는 경계로 표시한다.",
+        boundary: "건수와 기준은 가정이고 실제 과제에서는 운영 요구와 시험 크기로 다시 정한다.",
       },
       {
         id: "grounded-qa-data-funnel",
         sectionId: "funnel",
-        intuition: "깔때기의 줄마다 무엇을 얼마나 버렸는지 적어 두는 장부입니다.",
-        workedExample: "1,800건에서 1,350건이 남으면 75%이고, 250건을 더해 1,600건, 기계 검사 뒤 1,480건, 최종 학습 1,300건과 검증 100건입니다.",
-        boundary: "모든 건수는 설명용 가정이며 실제 비율은 생성 모델과 지시문에 따라 크게 달라집니다.",
+        intuition: "깔때기의 줄마다 무엇을 얼마나 버렸는지 적어 두는 장부다.",
+        workedExample: "1,800건에서 1,350건이 남으면 75%이고, 250건을 더해 1,600건, 기계 검사 뒤 1,480건, 최종 학습 1,300건과 검증 100건이다.",
+        boundary: "모든 건수는 설명용 가정이며 실제 비율은 생성 모델과 지시문에 따라 크게 달라진다.",
       },
       {
         id: "grounded-answer-line-format",
         sectionId: "line",
-        intuition: "추론 때 모델이 받을 입력과 같은 모양으로 학습 한 줄을 만드는 것입니다.",
-        workedExample: "근거 셋 중 둘째가 정답이면 meta에 gold_pos 2를 적고, 답은 '(법 A 제12조제1항)'처럼 괄호로 닫으며, 답 불가 줄은 '주어진 근거에는 없습니다'로 시작합니다.",
-        boundary: "meta 같은 추가 열의 처리는 도구마다 다르고 이 글은 TRL 문서에서 확인하지 못해 떼어 보관하라고만 적었습니다.",
+        intuition: "추론 때 모델이 받을 입력과 같은 모양으로 학습 한 줄을 만드는 것이다.",
+        workedExample: "근거 셋 중 둘째가 정답이면 meta에 gold_pos 2를 적고, 답은 '(법 A 제12조제1항)'처럼 괄호로 닫으며, 답 불가 줄은 '주어진 근거에는 없습니다'로 시작한다.",
+        boundary: "meta 같은 추가 열의 처리는 도구마다 다르고 이 글은 TRL 문서에서 확인하지 못해 떼어 보관하라고만 적었다.",
       },
       {
         id: "gold-position-balance",
         sectionId: "precheck",
-        intuition: "정답이 늘 첫째 칸에 있으면 학생은 문제를 읽지 않고 칸을 외웁니다.",
-        workedExample: "답이 있는 약 1,100건에서 첫째·둘째·셋째가 각각 약 367건이면 균형이고 한쪽이 절반을 넘으면 근거를 섞어 다시 만듭니다.",
-        boundary: "위치 균형은 위치 암기를 막을 뿐이고 인용이 맞는지는 따로 재야 합니다.",
+        intuition: "정답이 늘 첫째 칸에 있으면 학생은 문제를 읽지 않고 칸을 외운다.",
+        workedExample: "답이 있는 약 1,100건에서 첫째·둘째·셋째가 각각 약 367건이면 균형이고 한쪽이 절반을 넘으면 근거를 섞어 다시 만든다.",
+        boundary: "위치 균형은 위치 암기를 막을 뿐이고 인용이 맞는지는 따로 재야 한다.",
       },
       {
         id: "truncation-drops-answer-end",
         sectionId: "precheck",
-        intuition: "긴 편지를 앞에서부터 읽다 끊으면 마지막 서명이 사라지는 것과 같습니다.",
-        workedExample: "95% 분위수 1,100이면 5%의 줄에서 답과 끝 표지가 잘리고, 최대 1,350보다 큰 1,400으로 제한하고 더 긴 줄은 파일에서 뺍니다.",
-        boundary: "토큰 길이 분포는 가정이고 실제 값은 모델의 토크나이저로 재야 합니다. 잘림 방향은 TRL 1.20.0 문서의 기본 동작입니다.",
+        intuition: "긴 편지를 앞에서부터 읽다 끊으면 마지막 서명이 사라지는 것과 같다.",
+        workedExample: "95% 분위수 1,100이면 5%의 줄에서 답과 끝 표지가 잘리므로, 최대 1,350보다 큰 1,400으로 제한하고 더 긴 줄은 파일에서 뺀다.",
+        boundary: "토큰 길이 분포는 가정이고 실제 값은 모델의 토크나이저로 재야 한다. 잘림 방향은 TRL 1.20.0 문서의 기본 동작이다.",
       },
       {
         id: "heldout-law-slice-gap",
         sectionId: "eval",
-        intuition: "배운 교재 문제만 잘 푸는지 다른 교재 문제도 푸는지 나눠 보는 것입니다.",
-        workedExample: "법 D 87/100과 학습한 법 67/68의 격차 11.5점은 기준 5점을 넘고 95% 반폭 약 7.2점보다 커서 불합격입니다.",
-        boundary: "판정 연습의 숫자는 가상 값이며 격차의 원인은 틀린 답을 읽어 확인해야 합니다.",
+        intuition: "배운 교재 문제만 잘 푸는지 다른 교재 문제도 푸는지 나눠 보는 것이다.",
+        workedExample: "법 D 87/100과 학습한 법 67/68의 격차 11.5점은 기준 5점을 넘고 95% 반폭 약 7.2점보다 커서 불합격이다.",
+        boundary: "판정 연습의 숫자는 가상 값이며 격차의 원인은 틀린 답을 읽어 확인해야 한다.",
       },
     ],
     conceptStages: [
-      { label: "01 기준 먼저", relation: "합격 기준을 건수로 적고 기준선을 잽니다.", concepts: ["grounded-qa-acceptance-criteria"] },
-      { label: "02 자료 만들기", relation: "깔때기와 파일 한 줄을 만듭니다.", concepts: ["grounded-qa-data-funnel", "grounded-answer-line-format"] },
-      { label: "03 학습 전 점검", relation: "정답 위치와 길이 제한을 봅니다.", concepts: ["gold-position-balance", "truncation-drops-answer-end"] },
-      { label: "04 판정", relation: "법률별 격차로 암기를 가려냅니다.", concepts: ["heldout-law-slice-gap"] },
+      { label: "01 기준 먼저", relation: "합격 기준을 건수로 적고 기준선을 잰다.", concepts: ["grounded-qa-acceptance-criteria"] },
+      { label: "02 자료 만들기", relation: "깔때기와 파일 한 줄을 만든다.", concepts: ["grounded-qa-data-funnel", "grounded-answer-line-format"] },
+      { label: "03 학습 전 점검", relation: "정답 위치와 길이 제한을 본다.", concepts: ["gold-position-balance", "truncation-drops-answer-end"] },
+      { label: "04 판정", relation: "법률별 격차로 암기를 가려낸다.", concepts: ["heldout-law-slice-gap"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "학습 자료 1,300건, 실효 배치 16, 3에폭이면 몇 스텝인지 구하세요.",
+        question: "학습 자료 1,300건, 실효 배치 16, 3에폭이면 몇 스텝인가?",
         answerChecklist: ["1,300 ÷ 16 = 81.25를 올려 82스텝", "82 × 3 = 246", "예열 12스텝은 5% 안팎"],
         sectionId: "run",
         requiredConcepts: ["grounded-qa-data-funnel"],
       },
       {
         level: "basic",
-        question: "질문 1,800건이 학습 1,300건이 되는 줄을 차례로 쓰고 왕복 거르기의 남는 비율을 구하세요.",
+        question: "질문 1,800건이 학습 1,300건이 되는 줄은 차례로 무엇이며, 왕복 거르기의 남는 비율은 얼마인가?",
         answerChecklist: ["1,350 ÷ 1,800 = 75%", "+250 = 1,600, 1,480, 1,430, 1,400", "검증 100을 떼어 학습 1,300"],
         sectionId: "funnel",
         requiredConcepts: ["grounded-qa-data-funnel"],
       },
       {
         level: "basic",
-        question: "답 불가 250건의 비율과 시험의 답 불가 비율을 구하고 같게 맞추는 이유를 쓰세요.",
+        question: "답 불가 250건의 비율과 시험의 답 불가 비율은 각각 얼마이며, 둘을 같게 맞추는 까닭은 무엇인가?",
         answerChecklist: ["250 ÷ 1,600 = 약 15.6%", "32 ÷ 200 = 16%", "너무 높으면 답이 있는 문항을 거절"],
         sectionId: "funnel",
         requiredConcepts: ["grounded-qa-data-funnel"],
       },
       {
         level: "basic",
-        question: "기준 ⓐ~ⓕ 중 인용 일치 90%와 없다고 답함 85%를 문항 수로 환산하세요.",
+        question: "기준 ⓐ~ⓕ 중 인용 일치 90%와 없다고 답함 85%는 문항 수로 얼마인가?",
         answerChecklist: ["168문항 중 152건 이상", "32문항 중 28건 이상", "반폭 약 4.5점과 12.4점"],
         sectionId: "goal",
         requiredConcepts: ["grounded-qa-acceptance-criteria"],
       },
       {
         level: "basic",
-        question: "95% 분위수 1,100으로 max_length를 잡으면 왜 문제인지 쓰세요.",
+        question: "95% 분위수 1,100으로 max_length를 잡으면 왜 문제인가?",
         answerChecklist: ["넘는 줄은 뒤를 자름", "뒤쪽이 답과 끝 표지", "5%의 줄에서 끝맺음을 못 배움"],
         sectionId: "precheck",
         requiredConcepts: ["truncation-drops-answer-end"],
       },
       {
         level: "basic",
-        question: "정답 조각이 근거 셋의 첫째에만 있으면 생기는 일과 점검 방법을 쓰세요.",
+        question: "정답 조각이 근거 셋의 첫째에만 있으면 무슨 일이 생기며, 어떻게 점검하는가?",
         answerChecklist: ["내용 대신 위치를 배움", "meta의 정답 위치를 세어 각각 약 367건", "쏠리면 근거 순서를 섞음"],
         sectionId: "precheck",
         requiredConcepts: ["gold-position-balance"],
       },
       {
         level: "advanced",
-        question: "전체 인용 일치가 91.7%인데 법 D 87/100, 학습한 법 67/68이면 판정과 이유를 쓰세요.",
+        question: "전체 인용 일치가 91.7%인데 법 D 87/100, 학습한 법 67/68이면 판정은 무엇이며 그 까닭은 무엇인가?",
         answerChecklist: ["격차 11.5점이 기준 5점 초과", "95% 반폭 약 7.2점보다 큼", "형식이 아니라 암기의 신호이므로 불합격"],
         sectionId: "eval",
         requiredConcepts: ["heldout-law-slice-gap", "grounded-qa-acceptance-criteria"],
       },
       {
         level: "advanced",
-        question: "4비트 기반 40억 매개변수와 r=16 LoRA 33,030,144개의 가중치·어댑터 장부 메모리를 구하세요.",
+        question: "4비트 기반 40억 매개변수와 r=16 LoRA 33,030,144개의 가중치·어댑터 장부 메모리는 각각 얼마인가?",
         answerChecklist: ["4×10⁹ × 4.13 ÷ 8 = 약 2.07GB", "33.03M × 16바이트 = 약 0.53GB", "활성값과 로짓이 나머지를 정함"],
         sectionId: "run",
         requiredConcepts: ["grounded-qa-data-funnel"],
       },
       {
         level: "advanced",
-        question: "LoRA만 맞힌 문항 30, 기준선 ②만 맞힌 문항 4이고 ②가 128건 맞았을 때 LoRA의 맞은 수와 짝 비교의 의미를 쓰세요.",
+        question: "LoRA만 맞힌 문항 30, 기준선 ②만 맞힌 문항 4이고 ②가 128건 맞았을 때 LoRA의 맞은 수는 얼마이며 짝 비교는 무엇을 말하는가?",
         answerChecklist: ["128 − 4 + 30 = 154", "엇갈린 34건으로 따진 양측 확률 약 6×10⁻⁶", "우연으로 설명하기 어려움"],
         sectionId: "eval",
         requiredConcepts: ["grounded-qa-acceptance-criteria"],
       },
       {
         level: "advanced",
-        question: "뺀 법에서 이웃 조를 인용한 8건을 고치는 길 셋과 한 번에 하나만 바꾸는 이유를 쓰세요.",
+        question: "뺀 법에서 이웃 조를 인용한 8건을 고치는 길 셋은 무엇이며, 한 번에 하나만 바꾸는 까닭은 무엇인가?",
         answerChecklist: ["에폭을 줄이고 검증 손실이 낮은 체크포인트", "질문 수를 줄이고 학습 법률을 늘림, 근거 순서를 섞음", "같은 시험으로 다시 재야 효과를 구분"],
         sectionId: "read",
         requiredConcepts: ["heldout-law-slice-gap", "gold-position-balance"],
@@ -285939,136 +285939,136 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/late-order-ontology-walkthrough": {
     entryLevel: false,
     entryNote:
-      "구매 담당자가 아침마다 주문 목록과 발주 목록을 손으로 맞추는 장면에서 시작해, 납기 지연 주문 하나를 결정, 개체, 원천 표, 손계산, 행위, 세 가지 표기, 스키마 변경까지 끝까지 따라갑니다.",
+      "구매 담당자가 아침마다 주문 목록과 발주 목록을 손으로 맞추는 장면에서 시작해, 납기 지연 주문 하나를 결정, 개체, 원천 표, 손계산, 행위, 세 가지 표기, 스키마 변경까지 끝까지 따라간다.",
     coreIdea:
-      "온톨로지는 개체와 관계를 잇는 그림이기 전에 결정에서 뽑은 질문 다섯에 답하는 모델입니다. 키를 어떻게 잡는지, 원천 표의 어긋남을 어떻게 맞추는지, 지시가 원 시스템에 어떤 순서로 닿는지, 빈 값과 날짜 연산이 엔진마다 어떻게 조용히 틀리는지가 실무의 디테일이고, 이 글의 15일 지연과 140,000원이 묶음 전체의 공유 숫자입니다.",
+      "온톨로지는 개체와 관계를 잇는 그림이기 전에 결정에서 뽑은 질문 다섯에 답하는 모델이다. 키를 어떻게 잡는지, 원천 표의 어긋남을 어떻게 맞추는지, 지시가 원 시스템에 어떤 순서로 닿는지, 빈 값과 날짜 연산이 엔진마다 어떻게 조용히 틀리는지가 실무의 디테일이며, 이 글의 15일 지연과 140,000원이 묶음 전체의 공유 숫자다.",
     assumedKnowledge: [
-      { id: "rdf-and-ontology", role: "트리플과 클래스 선언이라는 기본 개념을 알고, 이 글은 같은 모델을 세 표기로 적어 실행 결과를 비교합니다." },
+      { id: "rdf-and-ontology", role: "트리플과 클래스 선언이라는 기본 개념을 알면 되고, 이 글은 같은 모델을 세 표기로 적어 실행 결과를 비교한다." },
     ],
     introducedHere: [
-      { id: "late-order-decision-questions", role: "결정 한 문장에서 역량 질문 다섯과 답의 모양을 뽑습니다." },
-      { id: "late-order-deterministic-line-key", role: "주문 라인과 공급 조건의 결정적 키, 연결 개체를 소개합니다." },
-      { id: "late-order-relation-with-quantity", role: "할당 수량이 붙는 관계를 표기별로 어떻게 두는지 소개합니다." },
-      { id: "late-order-source-key-mismatch", role: "품번·공급사·주문 참조 세 가지 키 어긋남과 처리를 소개합니다." },
-      { id: "late-order-hand-calculation", role: "15일 지연과 140,000원을 손으로 따라갑니다." },
-      { id: "late-order-silent-miss", role: "빈 값 비교와 날짜 연산이 엔진마다 조용히 틀리는 자리를 실행 결과로 보입니다." },
+      { id: "late-order-decision-questions", role: "결정 한 문장에서 역량 질문 다섯과 답의 모양을 뽑는다." },
+      { id: "late-order-deterministic-line-key", role: "주문 라인과 공급 조건의 결정적 키, 연결 개체를 소개한다." },
+      { id: "late-order-relation-with-quantity", role: "할당 수량이 붙는 관계를 표기별로 어떻게 두는지 소개한다." },
+      { id: "late-order-source-key-mismatch", role: "품번·공급사·주문 참조 세 가지 키 어긋남과 처리를 소개한다." },
+      { id: "late-order-hand-calculation", role: "15일 지연과 140,000원을 손으로 따라간다." },
+      { id: "late-order-silent-miss", role: "빈 값 비교와 날짜 연산이 엔진마다 조용히 틀리는 자리를 실행 결과로 보인다." },
     ],
     conceptExplanations: [
       {
         id: "late-order-decision-questions",
         sectionId: "decision",
-        intuition: "무엇을 결정하는지 정해야 시스템이 무엇에 답해야 하는지가 정해집니다.",
-        workedExample: "약속 납기를 못 맞출 라인을 찾아 대체를 지시한다는 결정에서 Q1~Q5가 나오고, Q5만 행위 기록이 필요합니다.",
-        boundary: "예제는 지어낸 유통사의 결정이고 질문 수 다섯은 이 예제에서 필요했던 수입니다.",
+        intuition: "무엇을 결정하는지 정해야 시스템이 무엇에 답해야 하는지가 정해진다.",
+        workedExample: "약속 납기를 못 맞출 라인을 찾아 대체를 지시한다는 결정에서 Q1~Q5가 나오고, Q5만 행위 기록이 필요하다.",
+        boundary: "예제는 지어낸 유통사의 결정이고 질문 수 다섯은 이 예제에서 필요했던 수다.",
       },
       {
         id: "late-order-deterministic-line-key",
         sectionId: "model",
-        intuition: "원천에서 바로 계산되는 키는 언제나 같은 값이 나오지만, 한번 정하면 매달린 값이 많아 바꾸기 어렵습니다.",
+        intuition: "원천에서 바로 계산되는 키는 언제나 같은 값이 나오지만, 한번 정하면 매달린 값이 많아 바꾸기 어렵다.",
         workedExample: "SO-1042와 2를 이어 SO-1042/2, 공급사와 부품을 이어 S-311|P-00417.",
-        boundary: "ERP가 바뀌어 번호 체계가 달라지면 대응표로 정본 키를 유지하는 방법이 있고 자세한 것은 식별자 글의 몫입니다.",
+        boundary: "ERP가 바뀌어 번호 체계가 달라지면 대응표로 정본 키를 유지하는 방법이 있고 자세한 것은 식별자 글의 몫이다.",
       },
       {
         id: "late-order-relation-with-quantity",
         sectionId: "model",
-        intuition: "얼마씩 채우는지는 라인에도 발주에도 속하지 않고 둘 사이에 붙습니다.",
+        intuition: "얼마씩 채우는지는 라인에도 발주에도 속하지 않고 둘 사이에 붙는다.",
         workedExample: "SO-1042/2와 PO-7731 사이 할당 수량 40.",
-        boundary: "이 예제는 부분 납품과 다중 창고를 뺐고, 그것을 넣으면 할당이 시간·창고에 따라 쪼개집니다.",
+        boundary: "이 예제는 부분 납품과 다중 창고를 뺐고, 그것을 넣으면 할당이 시간·창고에 따라 쪼개진다.",
       },
       {
         id: "late-order-source-key-mismatch",
-        sectionId: "sources",
-        intuition: "같은 대상이 시스템마다 다른 이름표를 달고 있어서 이름표를 하나로 맞추는 대응표가 필요합니다.",
+        sectionId: "source-tables",
+        intuition: "같은 대상이 시스템마다 다른 이름표를 달고 있어서 이름표를 하나로 맞추는 대응표가 필요하다.",
         workedExample: "P-00417·417·P-417이 P-00417로, (주)해오름부품이 V-402와 V-405 둘에 걸려 사람이 정함.",
-        boundary: "여기 코드는 예제 세 표용의 작은 규칙이고 대규모 개체 해소의 방법은 아닙니다.",
+        boundary: "여기 코드는 예제 세 표용의 작은 규칙이고 대규모 개체 해소의 방법은 아니다.",
       },
       {
         id: "late-order-hand-calculation",
         sectionId: "hand",
-        intuition: "작은 숫자로 한 번 손으로 풀어 보면 모델이 무엇을 계산해야 하는지 보입니다.",
+        intuition: "작은 숫자로 한 번 손으로 풀어 보면 모델이 무엇을 계산해야 하는지 보인다.",
         workedExample: "2027-01-28 + 2일 = 01-30, 01-30 − 01-15 = 15일, 40 × (18,500 − 15,000) = 140,000원.",
-        boundary: "출하 2일과 모든 날짜·단가는 가정이고, 지연 판정은 이 가정이 바뀌면 뒤집힙니다.",
+        boundary: "출하 2일과 모든 날짜·단가는 가정이고, 지연 판정은 이 가정이 바뀌면 뒤집힌다.",
       },
       {
         id: "late-order-silent-miss",
         sectionId: "notations",
-        intuition: "오류 없이 결과에서 빠지는 질의가 가장 늦게 발견됩니다.",
-        workedExample: "promiseDate 없는 SO-1099_1은 SPARQL에서 조용히 빠지고 SHACL이 최소 개수 위반으로 잡습니다. validTo >= 오늘은 값 없는 3건을 0건으로 만듭니다.",
-        boundary: "rdflib 7.6.0, kuzu 0.11.3, sqlite 3.45.1에서 확인한 결과이고 Neo4j와 Jena는 실행하지 않았습니다.",
+        intuition: "오류 없이 결과에서 빠지는 질의가 가장 늦게 발견된다.",
+        workedExample: "promiseDate 없는 SO-1099_1은 SPARQL에서 조용히 빠지고 SHACL이 최소 개수 위반으로 잡는다. validTo >= 오늘은 값 없는 3건을 0건으로 만든다.",
+        boundary: "rdflib 7.6.0, kuzu 0.11.3, sqlite 3.45.1에서 확인한 결과이고 Neo4j와 Jena는 실행하지 않았다.",
       },
     ],
     conceptStages: [
-      { label: "01 무엇에 답하나", relation: "결정에서 질문을 뽑고 개체의 키를 정합니다.", concepts: ["late-order-decision-questions", "late-order-deterministic-line-key", "late-order-relation-with-quantity"] },
-      { label: "02 값은 어디서 오나", relation: "원천 표의 어긋남을 맞추고 손으로 계산합니다.", concepts: ["late-order-source-key-mismatch", "late-order-hand-calculation"] },
-      { label: "03 엔진에서 조용히 틀린다", relation: "같은 질문을 돌려 보고 빈 값과 날짜의 함정을 봅니다.", concepts: ["late-order-silent-miss"] },
+      { label: "01 무엇에 답하나", relation: "결정에서 질문을 뽑고 개체의 키를 정한다.", concepts: ["late-order-decision-questions", "late-order-deterministic-line-key", "late-order-relation-with-quantity"] },
+      { label: "02 값은 어디서 오나", relation: "원천 표의 어긋남을 맞추고 손으로 계산한다.", concepts: ["late-order-source-key-mismatch", "late-order-hand-calculation"] },
+      { label: "03 엔진에서 조용히 틀린다", relation: "같은 질문을 돌려 보고 빈 값과 날짜의 함정을 본다.", concepts: ["late-order-silent-miss"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "SO-1042/2의 입고 예정이 2027-01-28이고 출하가 2일일 때 고객 도착일과 약속 2027-01-15 대비 지연 일수를 구하세요.",
+        question: "SO-1042/2의 입고 예정이 2027-01-28이고 출하가 2일일 때 고객 도착일과 약속 2027-01-15 대비 지연 일수는 얼마인가?",
         answerChecklist: ["2027-01-28 + 2일 = 2027-01-30", "2027-01-30 − 2027-01-15 = 15일"],
         sectionId: "hand",
         requiredConcepts: ["late-order-hand-calculation"],
       },
       {
         level: "basic",
-        question: "마루씰(7일, 18,500원)으로 대체하면 오늘 2027-01-05 기준 도착일과 추가 비용은 얼마인가요?",
+        question: "마루씰(7일, 18,500원)으로 대체하면 오늘 2027-01-05 기준 도착일과 추가 비용은 얼마인가?",
         answerChecklist: ["01-05 + 7일 = 01-12, + 2일 = 01-14", "01-14 ≤ 01-15이므로 납기를 맞춤", "40 × (18,500 − 15,000) = 140,000원"],
         sectionId: "hand",
         requiredConcepts: ["late-order-hand-calculation"],
       },
       {
         level: "basic",
-        question: "SO-1042/1이 오늘 목록에 오르지 않는 이유를 계산으로 보이세요.",
+        question: "SO-1042/1이 오늘 목록에 오르지 않는 이유는 계산으로 어떻게 보일 수 있는가?",
         answerChecklist: ["발주 7740 입고 2027-01-12 + 2일 = 01-14", "01-14 ≤ 약속 01-20", "지연 아님"],
         sectionId: "hand",
         requiredConcepts: ["late-order-hand-calculation"],
       },
       {
         level: "basic",
-        question: "역량 질문 다섯 중 읽기 모델만으로는 답할 수 없는 것은 어느 것이고 왜인가요?",
+        question: "역량 질문 다섯 중 읽기 모델만으로는 답할 수 없는 것은 어느 것이고 왜인가?",
         answerChecklist: ["Q5", "누가 언제 어떤 조건으로 지시했는지는 원천 표에 없음", "행위를 실행할 때 로그로 남겨야 함"],
         sectionId: "decision",
         requiredConcepts: ["late-order-decision-questions"],
       },
       {
         level: "basic",
-        question: "P-00417, 417, P-417, 00310-A를 정규화한 결과와, 00310-A에서 따로 남는 것은 무엇인가요?",
+        question: "P-00417, 417, P-417, 00310-A를 정규화한 결과와, 00310-A에서 따로 남는 것은 무엇인가?",
         answerChecklist: ["앞 셋은 P-00417", "00310-A는 P-00310과 개정 A", "개정이 다르면 다른 부품인지는 현업에 물어 정하는 설계 판단"],
-        sectionId: "sources",
+        sectionId: "source-tables",
         requiredConcepts: ["late-order-source-key-mismatch"],
       },
       {
         level: "basic",
-        question: "주문 라인의 키 SO-1042/2와 공급 조건의 키 S-311|P-00417이 각각 무엇을 이어 붙인 것인지 쓰세요.",
+        question: "주문 라인의 키 SO-1042/2와 공급 조건의 키 S-311|P-00417은 각각 무엇을 이어 붙인 것인가?",
         answerChecklist: ["주문 번호와 라인 번호", "공급사 키와 부품 키", "같은 입력에서 항상 같은 값이 나오는 결정적 키"],
         sectionId: "model",
         requiredConcepts: ["late-order-deterministic-line-key"],
       },
       {
         level: "advanced",
-        question: "(주)해오름부품이 마스터의 V-402와 V-405 둘에 걸립니다. 자동으로 정하지 않고 사람이 정하게 하는 이유와 결과를 어디에 남겨야 하는지 논하세요.",
+        question: "(주)해오름부품이 마스터의 V-402와 V-405 둘에 걸린다. 자동으로 정하지 않고 사람이 정하게 하는 이유는 무엇이며 결과는 어디에 남겨야 할까?",
         answerChecklist: ["법인 표기를 지우면 이름이 같아 같은 회사의 중복 등록인지 다른 회사인지 알 수 없음", "잘못 합치면 공급 조건과 발주가 엉뚱한 공급사에 붙음", "정한 이유와 함께 대응표에 남겨 supplierId를 발급"],
-        sectionId: "sources",
+        sectionId: "source-tables",
         requiredConcepts: ["late-order-source-key-mismatch"],
       },
       {
         level: "advanced",
-        question: "구매 시스템 호출을 먼저 하고 성공해야 온톨로지를 바꾸는 순서의 이점과 남는 위험, 그 위험을 다루는 작업을 쓰세요.",
+        question: "구매 시스템 호출을 먼저 하고 성공해야 온톨로지를 바꾸는 순서에는 어떤 이점과 남는 위험이 있고, 그 위험은 어떤 작업으로 다룰까?",
         answerChecklist: ["반대 순서면 화면에는 대체됐는데 실제 발주가 없는 어긋남", "요청은 생겼는데 온톨로지 변경이 실패하는 어긋남이 남음", "두 곳을 맞춰 보는 대사 작업"],
         sectionId: "actions",
         requiredConcepts: ["late-order-source-key-mismatch"],
       },
       {
         level: "advanced",
-        question: "약속 납기가 빠진 라인이 들어오면 SPARQL 질의와 SHACL 검증은 각각 어떻게 반응하고, 그래서 운영에서 무엇을 따로 두어야 하나요?",
+        question: "약속 납기가 빠진 라인이 들어오면 SPARQL 질의와 SHACL 검증은 각각 어떻게 반응하고, 그래서 운영에서 무엇을 따로 두어야 할까?",
         answerChecklist: ["질의는 오류 없이 결과에서 뺌(FILTER가 오류인 해를 없앰)", "SHACL은 minCount 위반으로 잡음", "검증을 데이터 올릴 때 따로 두고 빠진 건수를 지표로 봄"],
         sectionId: "notations",
         requiredConcepts: ["late-order-silent-miss"],
       },
       {
         level: "advanced",
-        question: "공급 조건에 validTo를 더한 뒤 기존 조건 3건에 validTo >= 오늘 조건을 걸면 0건이 됩니다. 이유와 두 가지 해법을 쓰세요.",
+        question: "공급 조건에 validTo를 더한 뒤 기존 조건 3건에 validTo >= 오늘 조건을 걸면 0건이 된다. 이유와 두 가지 해법은 무엇인가?",
         answerChecklist: ["빈 값과의 비교가 null이라 WHERE에서 참이 아님", "백필로 값을 먼저 채움", "IS NULL OR 조건이나 SPARQL의 !BOUND 처리로 빈 값을 따로 다룸"],
         sectionId: "change",
         requiredConcepts: ["late-order-silent-miss"],
@@ -286078,88 +286078,88 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/ontology-design-from-decisions": {
     entryLevel: false,
     entryNote:
-      "명사 14개를 다 개체로 그릴 때 생기는 일에서 시작해, 구매 담당자의 결정 한 문장에서 질문 다섯과 개체·관계를 뽑는 과정을 같은 부품 유통 사례로 따라갑니다.",
+      "명사 14개를 다 개체로 그릴 때 생기는 일에서 시작해, 구매 담당자의 결정 한 문장에서 질문 다섯과 개체·관계를 뽑는 과정을 같은 부품 유통 사례로 따라간다.",
     coreIdea:
-      "온톨로지의 범위는 개체 목록이 아니라 결정이 정합니다. 결정 문장에서 정답 사례가 있는 질문을 뽑고, 질문의 답에 행으로 나오는 말만 개체로 남기며, 관계는 업무 규칙과 따라가는 질문으로 정하고, 만들지 않은 사람과 에이전트에게 같은 질문을 시켜 설계를 시험합니다.",
+      "온톨로지의 범위는 개체 목록이 아니라 결정이 정한다. 결정 문장에서 정답 사례가 있는 질문을 뽑고, 질문의 답에 행으로 나오는 말만 개체로 남기며, 관계는 업무 규칙과 따라가는 질문으로 정하고, 만들지 않은 사람과 에이전트에게 같은 질문을 시켜 설계를 시험한다.",
     assumedKnowledge: [
-      { id: "knowledge-graph", role: "개체와 관계로 사실을 묶는다는 기본 생각을 알고, 이 글은 그 구조를 무엇을 기준으로 정하는지 다룹니다." },
-      { id: "late-order-decision-questions", role: "허브 글에서 본 결정 한 문장과 질문 다섯을 이 글은 질문의 조건과 개체 판정 쪽에서 확대합니다." },
+      { id: "knowledge-graph", role: "개체와 관계로 사실을 묶는다는 기본 생각을 알면 되고, 이 글은 그 구조를 무엇을 기준으로 정하는지 다룬다." },
+      { id: "late-order-decision-questions", role: "허브 글에서 본 결정 한 문장과 질문 다섯을 이 글은 질문의 조건과 개체 판정 쪽에서 확대한다." },
     ],
     introducedHere: [
-      { id: "ontology-competency-question-conditions", role: "역량 질문의 세 조건과 SO-1042/2 한 건의 정답 사례를 소개합니다." },
-      { id: "ontology-entity-three-tests", role: "명사 14개에서 7개가 남는 판정 세 질문을 소개합니다." },
-      { id: "ontology-event-state-role-choice", role: "사건·상태·역할을 개체로 올릴 조건을 소개합니다." },
-      { id: "ontology-link-cardinality-from-rules", role: "업무 규칙으로 기수를 정하고 따라가는 질문으로 선을 거르는 법을 소개합니다." },
-      { id: "ontology-business-naming", role: "API 이름·표시 이름·별칭과 단위를 이름에 넣는 규칙을 소개합니다." },
-      { id: "ontology-design-drill-human-agent", role: "사람과 에이전트 결과 네 갈래로 설계를 읽는 검증을 소개합니다." },
+      { id: "ontology-competency-question-conditions", role: "역량 질문의 세 조건과 SO-1042/2 한 건의 정답 사례를 소개한다." },
+      { id: "ontology-entity-three-tests", role: "명사 14개에서 7개가 남는 판정 세 질문을 소개한다." },
+      { id: "ontology-event-state-role-choice", role: "사건·상태·역할을 개체로 올릴 조건을 소개한다." },
+      { id: "ontology-link-cardinality-from-rules", role: "업무 규칙으로 기수를 정하고 따라가는 질문으로 선을 거르는 법을 소개한다." },
+      { id: "ontology-business-naming", role: "API 이름·표시 이름·별칭과 단위를 이름에 넣는 규칙을 소개한다." },
+      { id: "ontology-design-drill-human-agent", role: "사람과 에이전트 결과 네 갈래로 설계를 읽는 검증을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "ontology-competency-question-conditions",
         sectionId: "questions",
-        intuition: "정답을 아는 사례가 없는 질문은 모델이 맞게 답했는지 확인할 방법이 없어서 범위를 정하는 데 쓸 수 없습니다.",
-        workedExample: "SO-1042/2에서 01-28 입고 + 2일 = 01-30 도착, 약속 01-15와 15일 차이가 Q1의 정답이고, 마루씰 대체로 01-14 도착, 40 × 3,500 = 140,000원이 Q4의 정답입니다.",
-        boundary: "질문은 5~10개 정도가 감이고 숫자 근거는 없습니다. 모든 날짜와 금액은 설명용 가정입니다.",
+        intuition: "정답을 아는 사례가 없는 질문은 모델이 맞게 답했는지 확인할 방법이 없어서 범위를 정하는 데 쓸 수 없다.",
+        workedExample: "SO-1042/2에서 01-28 입고 + 2일 = 01-30 도착, 약속 01-15와 15일 차이가 Q1의 정답이고, 마루씰 대체로 01-14 도착, 40 × 3,500 = 140,000원이 Q4의 정답이다.",
+        boundary: "질문은 5~10개 정도가 감이고 숫자 근거는 없다. 모든 날짜와 금액은 설명용 가정이다.",
       },
       {
         id: "ontology-entity-three-tests",
         sectionId: "entities",
-        intuition: "명사를 다 상자로 그리지 않고 질문의 답에 나오는 말만 남기면 모델이 결정에 쓰이는 만큼만 커집니다.",
-        workedExample: "명사 14개 중 7개(주문 라인·발주·부품·공급사·공급 조건·할당·대체 지시)가 질문 다섯에 나오고 창고·대시보드 등 7개는 뺍니다. 주문은 영업 알림 요구 때문에 경계 사례로 남습니다.",
-        boundary: "표의 14개와 7개는 이 예제에서 직접 센 값입니다. 알림 요구가 빠지면 주문 개체는 뺄 후보입니다.",
+        intuition: "명사를 다 상자로 그리지 않고 질문의 답에 나오는 말만 남기면 모델이 결정에 쓰이는 만큼만 커진다.",
+        workedExample: "명사 14개 중 7개(주문 라인·발주·부품·공급사·공급 조건·할당·대체 지시)가 질문 다섯에 나오고 창고·대시보드 등 7개는 뺀다. 주문은 영업 알림 요구 때문에 경계 사례로 남는다.",
+        boundary: "표의 14개와 7개는 이 예제에서 직접 센 값이다. 알림 요구가 빠지면 주문 개체는 뺄 후보다.",
       },
       {
         id: "ontology-event-state-role-choice",
         sectionId: "shapes",
-        intuition: "사건·상태·역할을 개체로 둘지는 표의 모양이 아니라 어떤 질문이 그 값을 묻는지가 정합니다.",
-        workedExample: "Q5는 실제 입고일 하나만 물으니 입고는 발주 속성이고, 대체 지시는 누가·언제·그때 본 지연 일수가 남아야 하므로 행위 기록 개체입니다.",
-        boundary: "역할을 분리할지는 공급사가 고객이기도 한지 구매팀에 물어봐야 하고 표에서는 알 수 없습니다.",
+        intuition: "사건·상태·역할을 개체로 둘지는 표의 모양이 아니라 어떤 질문이 그 값을 묻는지가 정한다.",
+        workedExample: "Q5는 실제 입고일 하나만 물으니 입고는 발주 속성이고, 대체 지시는 누가·언제·그때 본 지연 일수가 남아야 하므로 행위 기록 개체다.",
+        boundary: "역할을 분리할지는 공급사가 고객이기도 한지 구매팀에 물어봐야 하고 표에서는 알 수 없다.",
       },
       {
         id: "ontology-link-cardinality-from-rules",
         sectionId: "links",
-        intuition: "선마다 그것을 따라가는 질문이 하나는 있어야 하고, 기수는 지금 데이터가 아니라 앞으로의 업무 규칙이 정합니다.",
-        workedExample: "발주 → 공급사는 지금 N:1이지만 분할 발주를 도입하면 N:M입니다. 할당은 수량을 고치는 대체 지시가 있어 선 대신 개체로 올립니다.",
-        boundary: "역방향을 한쪽에서 유도하라는 권고는 2001년 입문서에서 왔고 이번에 PDF에 접속하지 못해 조사 노트의 확인에 기댔습니다.",
+        intuition: "선마다 그것을 따라가는 질문이 하나는 있어야 하고, 기수는 지금 데이터가 아니라 앞으로의 업무 규칙이 정한다.",
+        workedExample: "발주 → 공급사는 지금 N:1이지만 분할 발주를 도입하면 N:M이다. 할당은 수량을 고치는 대체 지시가 있어 선 대신 개체로 올린다.",
+        boundary: "역방향을 한쪽에서 유도하라는 권고는 2001년 입문서에서 왔고 이번에 PDF에 접속하지 못해 조사 노트의 확인에 기댔다.",
       },
       {
         id: "ontology-business-naming",
         sectionId: "naming",
-        intuition: "원천 열 이름이 아니라 현업이 쓰는 말로 이름을 짓고 별칭을 달아야 사람도 에이전트도 길을 찾습니다.",
-        workedExample: "promise_dt는 API 이름 promiseDate, 표시 이름 약속 납기, 별칭 납기일이고, 리드타임은 정수 일로 바꿔 leadTimeDays, 단가는 unitPriceKrw로 짓습니다.",
-        boundary: "별칭 목록은 지어낸 예입니다. 이름 예시(lastInspectionDate)는 한 제품 문서의 것입니다.",
+        intuition: "원천 열 이름이 아니라 현업이 쓰는 말로 이름을 짓고 별칭을 달아야 사람도 에이전트도 길을 찾는다.",
+        workedExample: "promise_dt는 API 이름 promiseDate, 표시 이름 약속 납기, 별칭 납기일이고, 리드타임은 정수 일로 바꿔 leadTimeDays, 단가는 unitPriceKrw로 짓는다.",
+        boundary: "별칭 목록은 지어낸 예다. 이름 예시(lastInspectionDate)는 한 제품 문서의 것이다.",
       },
       {
         id: "ontology-design-drill-human-agent",
         sectionId: "drill",
-        intuition: "만든 사람은 모델의 빈틈을 못 보니 안 만든 사람과 에이전트에게 같은 질문을 시켜 어디서 막히는지 봅니다.",
-        workedExample: "신입이 '공급사 조건표'를 검색해 못 찾고 에이전트는 도구 설명으로 찾았다면 사람 쪽 별칭을 더하는 경우입니다. Q1~Q4 기대 답 15일·마루씰·맞춤·140,000원을 회귀 시험으로 고정합니다.",
-        boundary: "합격선 숫자는 문서에 없고 팀이 정합니다. 신입과 에이전트의 장면은 가정입니다.",
+        intuition: "만든 사람은 모델의 빈틈을 못 보니 안 만든 사람과 에이전트에게 같은 질문을 시켜 어디서 막히는지 본다.",
+        workedExample: "신입이 '공급사 조건표'를 검색해 못 찾고 에이전트는 도구 설명으로 찾았다면 사람 쪽 별칭을 더하는 경우다. Q1~Q4 기대 답 15일·마루씰·맞춤·140,000원을 회귀 시험으로 고정한다.",
+        boundary: "합격선 숫자는 문서에 없고 팀이 정한다. 신입과 에이전트의 장면은 가정이다.",
       },
     ],
     conceptStages: [
-      { label: "01 결정과 질문", relation: "결정 한 문장에서 정답 사례가 있는 질문을 뽑습니다.", concepts: ["ontology-competency-question-conditions"] },
-      { label: "02 개체와 관계", relation: "질문의 답에서 개체를 고르고 사건·상태·역할과 관계를 정합니다.", concepts: ["ontology-entity-three-tests", "ontology-event-state-role-choice", "ontology-link-cardinality-from-rules"] },
-      { label: "03 이름과 시험", relation: "업무 말로 이름을 짓고 사람과 에이전트로 시험합니다.", concepts: ["ontology-business-naming", "ontology-design-drill-human-agent"] },
+      { label: "01 결정과 질문", relation: "결정 한 문장에서 정답 사례가 있는 질문을 뽑는다.", concepts: ["ontology-competency-question-conditions"] },
+      { label: "02 개체와 관계", relation: "질문의 답에서 개체를 고르고 사건·상태·역할과 관계를 정한다.", concepts: ["ontology-entity-three-tests", "ontology-event-state-role-choice", "ontology-link-cardinality-from-rules"] },
+      { label: "03 이름과 시험", relation: "업무 말로 이름을 짓고 사람과 에이전트로 시험한다.", concepts: ["ontology-business-naming", "ontology-design-drill-human-agent"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "SO-1042/2의 약속 납기는 2027-01-15, 발주 입고 예정은 01-28이고 입고 뒤 도착까지 2일입니다. 몇 일 지연인가요?",
+        question: "SO-1042/2의 약속 납기는 2027-01-15, 발주 입고 예정은 01-28이고 입고 뒤 도착까지 2일이다. 며칠 지연인가?",
         answerChecklist: ["01-28 + 2일 = 01-30", "01-30 − 01-15 = 15일", "양수라 약속을 못 맞춤"],
         sectionId: "questions",
         requiredConcepts: ["ontology-competency-question-conditions"],
       },
       {
         level: "basic",
-        question: "오늘(01-05)에 마루씰(리드타임 7일, 단가 18,500원)로 40개를 대체하면 도착일과 추가 비용은? 현재 단가는 15,000원입니다.",
+        question: "오늘(01-05)에 마루씰(리드타임 7일, 단가 18,500원)로 40개를 대체하면 도착일과 추가 비용은 얼마인가? 현재 단가는 15,000원이다.",
         answerChecklist: ["01-05 + 7 + 2 = 01-14, 약속 01-15 이내", "40 × (18,500 − 15,000) = 140,000원"],
         sectionId: "questions",
         requiredConcepts: ["ontology-competency-question-conditions"],
       },
       {
         level: "basic",
-        question: "좋은 역량 질문의 세 조건을 쓰고, 정답 사례가 없는 질문이 왜 문제인지 한 줄로 설명하세요.",
+        question: "좋은 역량 질문의 세 조건은 무엇이며, 정답 사례가 없는 질문이 왜 문제인지 한 줄로 설명하면?",
         answerChecklist: ["답의 형태가 정해짐", "지금 데이터로 정답을 확인할 사례가 있음", "답이 결정을 바꿈", "맞게 답했는지 확인할 방법이 없음"],
         sectionId: "questions",
         requiredConcepts: ["ontology-competency-question-conditions"],
@@ -286173,42 +286173,42 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "입고는 속성으로, 대체 지시는 개체(행위 기록)로 둔 이유를 질문과 연결해 쓰세요.",
+        question: "입고는 속성으로, 대체 지시는 개체(행위 기록)로 둔 이유는 질문과 어떻게 연결되는가?",
         answerChecklist: ["Q5가 실제 입고일 하나만 물음", "대체 지시는 누가·언제·그때 본 값이 남고 분기마다 셈", "속성이 여럿이거나 세어야 하면 사건은 개체"],
         sectionId: "shapes",
         requiredConcepts: ["ontology-event-state-role-choice"],
       },
       {
         level: "basic",
-        question: "line.part와 part.orderLines처럼 관계 양쪽에 이름을 따로 짓는 이유와, '관련됨'이라는 이름이 안 되는 이유를 쓰세요.",
+        question: "line.part와 part.orderLines처럼 관계 양쪽에 이름을 따로 짓는 이유는 무엇이며, '관련됨'이라는 이름은 왜 안 되는가?",
         answerChecklist: ["한쪽 이름은 반대편에서 읽기 어색함", "저장은 한 번, 읽기는 양쪽", "어느 질문이 따라가는 선인지 알려 주지 못함"],
         sectionId: "links",
         requiredConcepts: ["ontology-link-cardinality-from-rules", "ontology-business-naming"],
       },
       {
         level: "advanced",
-        question: "주문 개체는 Q1~Q5에 직접 나오지 않는데 예제 모델에 남깁니다. 왜이고, 어떤 요구가 빠지면 지울 후보가 되나요?",
+        question: "주문 개체는 Q1~Q5에 직접 나오지 않는데 예제 모델에 남는다. 왜이고, 어떤 요구가 빠지면 지울 후보가 될까?",
         answerChecklist: ["대체 발주 뒤 영업 담당자 알림에 고객 코드가 필요", "알림 요구가 사라지면 어느 질문에도 안 나옴", "설계가 질문에서 어디까지 따라가는지 보이는 경계 사례"],
         sectionId: "entities",
         requiredConcepts: ["ontology-entity-three-tests"],
       },
       {
         level: "advanced",
-        question: "구매팀이 분할 발주를 도입하면 발주 → 공급사 관계가 어떻게 달라지고 어떤 개체 판정이 다시 필요해지나요?",
+        question: "구매팀이 분할 발주를 도입하면 발주 → 공급사 관계는 어떻게 달라지고 어떤 개체 판정이 다시 필요해질까?",
         answerChecklist: ["N:1에서 N:M", "관계에 수량이 붙으면 연결 개체", "기수는 지금 데이터가 아니라 업무 규칙으로 정함", "구매팀에 물어봐야 알 수 있음"],
         sectionId: "links",
         requiredConcepts: ["ontology-link-cardinality-from-rules"],
       },
       {
         level: "advanced",
-        question: "신입 담당자는 Q3을 못 풀었고 에이전트는 풀었습니다. 결과를 어떻게 읽고 무엇을 고치나요? 반대로 둘 다 실패하면?",
+        question: "신입 담당자는 Q3을 못 풀었고 에이전트는 풀었다. 결과를 어떻게 읽고 무엇을 고칠까? 반대로 둘 다 실패하면 어떨까?",
         answerChecklist: ["사람 실패·에이전트 성공은 이름·별칭·설명·기본 화면을 고침", "둘 다 실패는 데이터·링크·의미·업무 논리가 빠짐", "한 번의 실패는 예외이고 같은 타입의 반복이 설계 문제", "합격선 숫자는 문서에 없음"],
         sectionId: "drill",
         requiredConcepts: ["ontology-design-drill-human-agent"],
       },
       {
         level: "advanced",
-        question: "해오름부품(5일, 21,000원)이 승인되면 Q3·Q4의 답이 어떻게 바뀌고 회귀 시험의 기대 답은 어떻게 되어야 하나요?",
+        question: "해오름부품(5일, 21,000원)이 승인되면 Q3·Q4의 답은 어떻게 바뀌고 회귀 시험의 기대 답은 어떻게 되어야 할까?",
         answerChecklist: ["도착 01-12, 추가 비용 40 × 6,000 = 240,000원", "후보가 둘로 늘고 어느 쪽을 고를지는 결정 문장이 정함", "기대 답을 먼저 고치고 모델을 맞춤"],
         sectionId: "drill",
         requiredConcepts: ["ontology-competency-question-conditions", "ontology-design-drill-human-agent"],
@@ -286218,145 +286218,145 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/ontology-identifiers-time-history": {
     entryLevel: false,
     entryNote:
-      "재적재 뒤 영업의 편집이 다른 행에 붙는 장면에서 시작해 키의 조건, 대응표, 단위, 시간 두 축, 이력, 오늘 날짜에 기대는 값을 예제 숫자로 따라갑니다.",
+      "재적재 뒤 영업의 편집이 다른 행에 붙는 장면에서 시작해 키의 조건, 대응표, 단위, 시간 두 축, 이력, 오늘 날짜에 기대는 값을 예제 숫자로 따라간다.",
     coreIdea:
-      "편집과 링크와 행위 기록이 모두 정본 키에 매달리므로 키는 결정적이고 바뀌지 않아야 하고, 원천 키는 대응표로 흡수합니다. 값에는 단위를 박고 현실의 시간과 기록의 시간을 따로 두며, 이력은 개체당 객체 하나에 이력 타입을 붙여 두고, 오늘 날짜에 기대는 값은 읽을 때 계산합니다.",
+      "편집과 링크와 행위 기록이 모두 정본 키에 매달리므로 키는 결정적이고 바뀌지 않아야 하며, 원천 키는 대응표로 흡수한다. 값에는 단위를 박고 현실의 시간과 기록의 시간을 따로 두며, 이력은 개체당 객체 하나에 이력 타입을 붙여 두고, 오늘 날짜에 기대는 값은 읽을 때 계산한다.",
     assumedKnowledge: [
-      { id: "late-order-deterministic-line-key", role: "주문 라인의 결정적 키 SO-1042/2가 어떻게 생겼는지 알고, 이 글은 그 키가 지켜야 할 조건을 정리합니다." },
-      { id: "ontology-business-naming", role: "단위를 이름에 박는다는 규칙을 알고, 이 글은 환산과 빈 값의 뜻으로 넓힙니다." },
+      { id: "late-order-deterministic-line-key", role: "주문 라인의 결정적 키 SO-1042/2가 어떻게 생겼는지 알면 되고, 이 글은 그 키가 지켜야 할 조건을 정리한다." },
+      { id: "ontology-business-naming", role: "단위를 이름에 박는다는 규칙을 알면 되고, 이 글은 환산과 빈 값의 뜻으로 넓힌다." },
     ],
     introducedHere: [
-      { id: "primary-key-deterministic-stable", role: "기본 키의 세 조건과 편집이 키에 매달리는 모습을 소개합니다." },
-      { id: "surrogate-key-anchor-saved-in-crosswalk", role: "정렬 해시의 함정과 기준 키 하나에서 발급하는 규칙, 복합 키의 두 함정을 소개합니다." },
-      { id: "source-key-crosswalk", role: "(원천, 원천 키)에서 정본 키로 가는 표와 읽는 순서를 소개합니다." },
-      { id: "unit-conversion-and-null-meaning", role: "단위 환산과 빈 값 세 가지 뜻을 소개합니다." },
-      { id: "valid-time-and-record-time", role: "해오름부품 승인 사례로 두 시간 축과 네 가지 질의를 따라갑니다." },
-      { id: "history-three-methods-and-version-object-trap", role: "이력 세 방법과 버전 객체가 4,000개가 되는 함정을 소개합니다." },
-      { id: "today-dependent-derived-value", role: "대체 가능한 마지막 날 1월 6일과 자정·시간대 문제를 소개합니다." },
+      { id: "primary-key-deterministic-stable", role: "기본 키의 세 조건과 편집이 키에 매달리는 모습을 소개한다." },
+      { id: "surrogate-key-anchor-saved-in-crosswalk", role: "정렬 해시의 함정과 기준 키 하나에서 발급하는 규칙, 복합 키의 두 함정을 소개한다." },
+      { id: "source-key-crosswalk", role: "(원천, 원천 키)에서 정본 키로 가는 표와 읽는 순서를 소개한다." },
+      { id: "unit-conversion-and-null-meaning", role: "단위 환산과 빈 값 세 가지 뜻을 소개한다." },
+      { id: "valid-time-and-record-time", role: "해오름부품 승인 사례로 두 시간 축과 네 가지 질의를 따라간다." },
+      { id: "history-three-methods-and-version-object-trap", role: "이력 세 방법과 버전 객체가 4,000개가 되는 함정을 소개한다." },
+      { id: "today-dependent-derived-value", role: "대체 가능한 마지막 날 1월 6일과 자정·시간대 문제를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "primary-key-deterministic-stable",
         sectionId: "primary-key",
-        intuition: "편집과 링크와 기록이 모두 키에 매달려 있어서 키가 흔들리면 전부 흔들립니다.",
-        workedExample: "행 번호를 키로 쓰면 SO-1041/1이 끼어든 날 2번이던 SO-1042/2가 3번이 되고, 영업의 편집은 2번인 SO-1042/1에 붙습니다(실행 확인).",
-        boundary: "링크와 행위 기록이 키에 매달린다는 설명은 이 글의 해석이고, 편집과 기본 키 변경의 분류만 Foundry 문서(2026-12-25 확인)에서 확인했습니다.",
+        intuition: "편집과 링크와 기록이 모두 키에 매달려 있어서 키가 흔들리면 전부 흔들린다.",
+        workedExample: "행 번호를 키로 쓰면 SO-1041/1이 끼어든 날 2번이던 SO-1042/2가 3번이 되고, 영업의 편집은 2번인 SO-1042/1에 붙는다(실행 확인).",
+        boundary: "링크와 행위 기록이 키에 매달린다는 설명은 이 글의 해석이고, 편집과 기본 키 변경의 분류만 Foundry 문서(2026-12-25 확인)에서 확인했다.",
       },
       {
         id: "surrogate-key-anchor-saved-in-crosswalk",
         sectionId: "surrogate",
-        intuition: "키를 만드는 입력이 늘어나면 키가 바뀌므로, 바뀌지 않는 입력 하나로 만들고 저장합니다.",
-        workedExample: "정렬 해시는 S-7242241384에서 발주가 합류하면 S-49cd428c86으로 바뀌고, 기준 키 하나의 해시는 둘 다 S-7242241384입니다(실행 확인).",
-        boundary: "기준 키 규칙은 이 글이 정한 것이고 문헌에서 확인한 것이 아닙니다.",
+        intuition: "키를 만드는 입력이 늘어나면 키가 바뀌므로, 바뀌지 않는 입력 하나로 만들고 저장한다.",
+        workedExample: "정렬 해시는 S-7242241384에서 발주가 합류하면 S-49cd428c86으로 바뀌고, 기준 키 하나의 해시는 둘 다 S-7242241384다(실행 확인).",
+        boundary: "기준 키 규칙은 이 글이 정한 것이고 문헌에서 확인한 것이 아니다.",
       },
       {
         id: "source-key-crosswalk",
         sectionId: "crosswalk",
-        intuition: "원천의 번호가 무엇이든 한 장의 표가 같은 객체로 이어 줍니다.",
-        workedExample: "ERP 교체 뒤 새 키 2027-A-000781을 대응표에 SO-1042/2로 올리면 새 키로 찾아도 약속일 1월 30일의 편집이 그대로 붙어 있습니다(실행 확인).",
-        boundary: "키 형식과 교체일은 가정입니다. 분리 때 어느 쪽이 이력을 물려받을지는 따로 정해야 합니다.",
+        intuition: "원천의 번호가 무엇이든 한 장의 표가 같은 객체로 이어 준다.",
+        workedExample: "ERP 교체 뒤 새 키 2027-A-000781을 대응표에 SO-1042/2로 올리면 새 키로 찾아도 약속일 1월 30일의 편집이 그대로 붙어 있다(실행 확인).",
+        boundary: "키 형식과 교체일은 가정이다. 분리 때 어느 쪽이 이력을 물려받을지는 따로 정해야 한다.",
       },
       {
         id: "unit-conversion-and-null-meaning",
         sectionId: "units",
-        intuition: "숫자 5가 닷새인지 5주인지는 단위가 이름에 있어야 압니다.",
-        workedExample: "3주는 21일, 18.5천 원은 18,500원으로 환산하고 원래 값도 남기며, 빈 리드타임이 모름인지 해당 없음인지를 설명에 적습니다.",
-        boundary: "최근 값 우선 병합에 날짜가 아닌 타임스탬프가 필요하다는 것은 Foundry 문서의 설명입니다.",
+        intuition: "숫자 5가 닷새인지 5주인지는 단위가 이름에 있어야 안다.",
+        workedExample: "3주는 21일, 18.5천 원은 18,500원으로 환산하고 원래 값도 남기며, 빈 리드타임이 모름인지 해당 없음인지를 설명에 적는다.",
+        boundary: "최근 값 우선 병합에 날짜가 아닌 타임스탬프가 필요하다는 것은 Foundry 문서의 설명이다.",
       },
       {
         id: "valid-time-and-record-time",
         sectionId: "two-axes",
-        intuition: "같은 날의 값을 물어도 그날 알던 것과 지금 아는 것은 다를 수 있습니다.",
-        workedExample: "1/12에 승인되고 1/14에 기록된 값은 1/13 기준으로 보면 그때 안 것이 심사중이고 1/20에 아는 1/13은 승인입니다. 예정일 변경은 기록 시간으로 −3일이 +15일로 바뀝니다(실행 확인).",
-        boundary: "날짜는 가정이고 모든 속성에 두 축을 둘 필요는 없습니다.",
+        intuition: "같은 날의 값을 물어도 그날 알던 것과 지금 아는 것은 다를 수 있다.",
+        workedExample: "1/12에 승인되고 1/14에 기록된 값은 1/13 기준으로 보면 그때 안 것이 심사중이고 1/20에 아는 1/13은 승인이다. 예정일 변경은 기록 시간으로 −3일이 +15일로 바뀐다(실행 확인).",
+        boundary: "날짜는 가정이고 모든 속성에 두 축을 둘 필요는 없다.",
       },
       {
         id: "history-three-methods-and-version-object-trap",
         sectionId: "history",
-        intuition: "이력을 객체 복사본으로 두면 어느 것이 지금인지부터 세어야 합니다.",
-        workedExample: "발주 1,000건이 평균 3번 바뀌면 버전 객체는 4,000개, 이력 타입 방식은 객체 1,000개와 이력 3,000행입니다(가정).",
-        boundary: "3형(이전 값 열)의 정의는 열어 본 쪽에서 확인하지 못했고, 1형·2형은 Kimball 문서 요약에서 확인했습니다.",
+        intuition: "이력을 객체 복사본으로 두면 어느 것이 지금인지부터 세어야 한다.",
+        workedExample: "발주 1,000건이 평균 3번 바뀌면 버전 객체는 4,000개, 이력 타입 방식은 객체 1,000개와 이력 3,000행이다(가정).",
+        boundary: "3형(이전 값 열)의 정의는 열어 본 쪽에서 확인하지 못했고, 1형·2형은 Kimball 문서 요약에서 확인했다.",
       },
       {
         id: "today-dependent-derived-value",
         sectionId: "derived",
-        intuition: "오늘 날짜가 들어가는 답은 하루가 지나면 뒤집힐 수 있습니다.",
-        workedExample: "마루씰(7일, 출하 2일)은 1월 15일 − 9일 = 1월 6일까지 대체 가능하고 1월 7일에는 불가능입니다. 서울 1월 7일 오전 8시는 UTC로 1월 6일이라 UTC 계산은 틀리게 가능이라 답합니다(실행 확인).",
-        boundary: "영업일과 공휴일은 계산하지 않았습니다.",
+        intuition: "오늘 날짜가 들어가는 답은 하루가 지나면 뒤집힐 수 있다.",
+        workedExample: "마루씰(7일, 출하 2일)은 1월 15일 − 9일 = 1월 6일까지 대체 가능하고 1월 7일에는 불가능이다. 서울 1월 7일 오전 8시는 UTC로 1월 6일이라 UTC 계산은 틀리게 가능이라 답한다(실행 확인).",
+        boundary: "영업일과 공휴일은 계산하지 않았고 날짜와 값은 가정이다.",
       },
     ],
     conceptStages: [
-      { label: "01 키", relation: "키의 조건과 대리 키, 대응표를 정합니다.", concepts: ["primary-key-deterministic-stable", "surrogate-key-anchor-saved-in-crosswalk", "source-key-crosswalk"] },
-      { label: "02 값", relation: "단위와 빈 값을 정리하고 시간 두 축을 붙입니다.", concepts: ["unit-conversion-and-null-meaning", "valid-time-and-record-time"] },
-      { label: "03 이력", relation: "이력을 두는 자리와 오늘에 기대는 값을 정합니다.", concepts: ["history-three-methods-and-version-object-trap", "today-dependent-derived-value"] },
+      { label: "01 키", relation: "키의 조건과 대리 키, 대응표를 정한다.", concepts: ["primary-key-deterministic-stable", "surrogate-key-anchor-saved-in-crosswalk", "source-key-crosswalk"] },
+      { label: "02 값", relation: "단위와 빈 값을 정리하고 시간 두 축을 붙인다.", concepts: ["unit-conversion-and-null-meaning", "valid-time-and-record-time"] },
+      { label: "03 이력", relation: "이력을 두는 자리와 오늘에 기대는 값을 정한다.", concepts: ["history-three-methods-and-version-object-trap", "today-dependent-derived-value"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "행 번호를 키로 썼는데 SO-1041/1이 새로 들어와 어제 2번이던 SO-1042/2가 3번이 됐습니다. 어제 2번에 붙은 편집은 어느 행이 받나요?",
+        question: "행 번호를 키로 썼는데 SO-1041/1이 새로 들어와 어제 2번이던 SO-1042/2가 3번이 됐다. 어제 2번에 붙은 편집은 어느 행이 받는가?",
         answerChecklist: ["오늘 2번인 SO-1042/1이 받음", "행 번호는 입력이 같아도 값이 바뀌는 비결정적 키", "편집은 기본 키를 따라 붙음"],
         sectionId: "overview",
         requiredConcepts: ["primary-key-deterministic-stable"],
       },
       {
         level: "basic",
-        question: "기본 키가 지켜야 할 세 조건을 쓰고, 실행마다 새로 만드는 UUID가 어느 조건에서 걸리는지 설명하세요.",
+        question: "기본 키가 지켜야 할 세 조건은 무엇이며, 실행마다 새로 만드는 UUID는 어느 조건에서 걸리는가?",
         answerChecklist: ["결정적, 불변, 개체마다 하나", "같은 입력에 매번 다른 값이라 결정적이지 않음", "사람에게 보이는 이름은 기본 키와 따로 둠"],
         sectionId: "primary-key",
         requiredConcepts: ["primary-key-deterministic-stable"],
       },
       {
         level: "basic",
-        question: "SO-1과 라인 2/3, SO-1/2와 라인 3을 슬래시로 이으면 어떤 문제가 생기고 int(\"00417\")은 무엇을 돌려주나요?",
+        question: "SO-1과 라인 2/3, SO-1/2와 라인 3을 슬래시로 이으면 어떤 문제가 생기고 int(\"00417\")은 무엇을 돌려줄까?",
         answerChecklist: ["둘 다 SO-1/2/3이 되어 충돌", "int(\"00417\")은 417이라 앞자리 0이 사라짐", "키 열은 문자열로 읽음"],
         sectionId: "surrogate",
         requiredConcepts: ["surrogate-key-anchor-saved-in-crosswalk"],
       },
       {
         level: "basic",
-        question: "새 행이 들어올 때 대응표를 어떤 순서로 읽고, 사람이 고친 줄은 자동 규칙과 어떻게 구별하나요?",
+        question: "새 행이 들어올 때 대응표는 어떤 순서로 읽고, 사람이 고친 줄은 자동 규칙과 어떻게 구별할까?",
         answerChecklist: ["먼저 표를 찾고 있으면 그 정본 키를 씀", "없을 때만 규칙과 점수로 후보를 찾아 새 줄을 씀", "사람이 고친 줄은 결정한 사람과 이유를 남기고 자동 규칙이 덮어쓰지 못함"],
         sectionId: "crosswalk",
         requiredConcepts: ["source-key-crosswalk"],
       },
       {
         level: "basic",
-        question: "해오름부품 승인이 1/12에 정해지고 1/14에 기록됐습니다. 1/13에 화면이 보여 준 값과, 1/20에 아는 1/13의 값은 각각 무엇인가요?",
+        question: "해오름부품 승인이 1/12에 정해지고 1/14에 기록됐다. 1/13에 화면이 보여 준 값과, 1/20에 아는 1/13의 값은 각각 무엇일까?",
         answerChecklist: ["그날 화면은 심사중", "지금 아는 1/13은 승인", "기록 시간을 1/13에 맞추느냐 오늘에 맞추느냐의 차이"],
         sectionId: "two-axes",
         requiredConcepts: ["valid-time-and-record-time"],
       },
       {
         level: "basic",
-        question: "마루씰(리드타임 7일, 출하 2일)로 약속일 1월 15일을 맞추는 마지막 발주일과 1월 7일의 판정을 구하세요.",
+        question: "마루씰(리드타임 7일, 출하 2일)로 약속일 1월 15일을 맞추는 마지막 발주일은 언제이고, 1월 7일의 판정은 무엇인가?",
         answerChecklist: ["7 + 2 = 9일", "1월 15일 − 9일 = 1월 6일", "1월 7일 + 9일 = 1월 16일 > 1월 15일이라 불가능"],
         sectionId: "derived",
         requiredConcepts: ["today-dependent-derived-value"],
       },
       {
         level: "advanced",
-        question: "원천 키들을 정렬해 해시한 대리 키를 쓰다가 구매 시스템이 새 원천으로 합류했습니다. 무엇이 깨지고 어떻게 고치나요?",
+        question: "원천 키들을 정렬해 해시한 대리 키를 쓰다가 구매 시스템이 새 원천으로 합류했다. 무엇이 깨지고 어떻게 고칠까?",
         answerChecklist: ["입력이 늘어 해시가 바뀌어 같은 개체의 키가 달라짐", "편집·링크·로그가 옛 키에 남음", "기준 키 하나로 만들고 발급한 값을 대응표에 저장해 읽음"],
         sectionId: "surrogate",
         requiredConcepts: ["surrogate-key-anchor-saved-in-crosswalk", "source-key-crosswalk"],
       },
       {
         level: "advanced",
-        question: "발주 7731의 예정일이 2026-12-20 기록에서 1월 10일, 2027-01-03 기록에서 1월 28일이었습니다. 두 시점의 지연 일수와 이 사실이 Q5에서 하는 일을 설명하세요.",
+        question: "발주 7731의 예정일이 2026-12-20 기록에서 1월 10일, 2027-01-03 기록에서 1월 28일이었다. 두 시점의 지연 일수는 얼마이고, 이 사실이 Q5에서 하는 일은 무엇인가?",
         answerChecklist: ["1월 10일 + 2일 = 1월 12일이라 약속 1월 15일보다 3일 일찍 도착(−3)", "1월 28일 + 2일 = 1월 30일이라 +15일 지연", "라인이 목록에 오른 날이 기록 시간으로 1월 3일임을 확인"],
         sectionId: "two-axes",
         requiredConcepts: ["valid-time-and-record-time"],
       },
       {
         level: "advanced",
-        question: "발주 1,000건이 평균 3번 바뀝니다. 버전 객체 방식과 이력 타입 방식의 객체 수를 비교하고, 버전 객체 방식에서 할당 링크가 모호해지는 까닭을 쓰세요.",
+        question: "발주 1,000건이 평균 3번 바뀐다. 버전 객체 방식과 이력 타입 방식의 객체 수는 어떻게 다르며, 버전 객체 방식에서 할당 링크가 모호해지는 까닭은 무엇인가?",
         answerChecklist: ["버전 객체 4,000개 대 객체 1,000개와 이력 3,000행", "할당이 어느 버전을 가리키는지 정해지지 않음", "열린 발주를 세려면 현재 버전 조건이 필요"],
         sectionId: "history",
         requiredConcepts: ["history-three-methods-and-version-object-trap"],
       },
       {
         level: "advanced",
-        question: "ERP를 교체해 주문 라인 키 형식이 바뀌었습니다. 정본 키를 새 형식으로 바꾸는 방법과 대응표에 줄을 더하는 방법을 비교하세요.",
+        question: "ERP를 교체해 주문 라인 키 형식이 바뀌었다. 정본 키를 새 형식으로 바꾸는 방법과 대응표에 줄을 더하는 방법은 어떻게 다른가?",
         answerChecklist: ["기본 키 변경은 파괴적 변경이고 기본 키 속성에는 이주 지침을 못 씀", "대응표에 새 키 줄을 더하면 정본 키가 그대로라 편집이 유지됨", "키를 꼭 바꿔야 하면 대응표를 먼저 만들고 옮긴 건수를 센 뒤 전환하는 별도 프로젝트로 다룸"],
         sectionId: "key-change",
         requiredConcepts: ["source-key-crosswalk", "primary-key-deterministic-stable"],
@@ -286366,153 +286366,153 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/source-tables-to-objects-entity-resolution": {
     entryLevel: false,
     entryNote:
-      "품번이 P-00417·417·P-417로 적힌 표 세 장에서 시작해 정규화, 차단, 확률 점수, 문턱, 품질 관문을 한 예제의 숫자로 손계산하며 따라갑니다.",
+      "품번이 P-00417·417·P-417로 적힌 표 세 장에서 시작해 정규화, 차단, 확률 점수, 문턱, 품질 관문을 한 예제의 숫자로 손계산하며 따라간다.",
     coreIdea:
-      "표를 객체로 올리는 일은 표 이름을 객체 이름으로 바꾸는 일이 아니라 무엇이 같은 것인지, 같다는 판정을 어디에 남기는지, 틀린 행을 어디서 막는지를 정하는 일입니다. 결정적 규칙으로 풀 만큼 먼저 풀고, 비교할 쌍은 차단으로 줄이고, 남은 쌍은 증거 무게로 점수를 매겨 비용으로 정한 문턱으로 가르며, 사람의 결정은 대응표에 남깁니다.",
+      "표를 객체로 올리는 일은 표 이름을 객체 이름으로 바꾸는 일이 아니라, 무엇이 같은 것인지와 그 판정을 어디에 남길지, 틀린 행을 어디서 막을지를 정하는 일이다. 결정적 규칙으로 풀 만큼 먼저 풀고 비교할 쌍은 차단으로 줄인 뒤, 남은 쌍은 증거 무게로 점수를 매겨 비용으로 정한 문턱에서 가르며 사람의 결정은 대응표에 남긴다.",
     assumedKnowledge: [
-      { id: "source-key-crosswalk", role: "출처별 키와 정본 키를 잇는 대응표가 무엇인지 알고, 이 글은 그 표에 맞춘 결과를 쌓습니다." },
-      { id: "graph-deduplication-and-entity-resolution", role: "문장에서 뽑은 mention의 해소는 그 글이 맡고, 이 글은 업무 표의 레코드를 맞추는 쪽만 봅니다." },
+      { id: "source-key-crosswalk", role: "출처별 키와 정본 키를 잇는 대응표가 무엇인지 알아야 하며, 이 글은 맞춘 결과를 그 표에 쌓는다." },
+      { id: "graph-deduplication-and-entity-resolution", role: "문장에서 뽑은 mention의 해소는 그 글이 맡고, 이 글은 업무 표의 레코드를 맞추는 쪽만 본다." },
     ],
     introducedHere: [
-      { id: "source-system-intake-questions", role: "원천마다 여덟 질문을 적고 엑셀도 시스템으로 다룹니다." },
-      { id: "source-to-object-pipeline-layers", role: "원본·정제·통합·객체 네 층과 system silo·kitchen sink를 소개합니다." },
-      { id: "key-normalization-before-matching", role: "품번·이름·자유 글 참조를 규칙으로 맞추고 실패를 빈 값으로 돌려줍니다." },
-      { id: "blocking-pair-count-reduction", role: "499,500쌍이 49,500쌍으로 줄어드는 차단과 쌍 완전성을 손으로 셉니다." },
-      { id: "fellegi-sunter-weight-sum", role: "m·u 무게를 더해 청솔정밀 0.9996, 해오름부품 V-402 0.9996과 V-405 0.97을 얻습니다." },
-      { id: "merge-threshold-from-error-cost", role: "비용 비율 100에서 문턱 0.990을 얻고 사이 구간을 사람에게 보냅니다." },
-      { id: "quality-gate-failing-rows-quarantine", role: "발주 7745가 걸리는 관계 검사와 예외 목록을 소개합니다." },
-      { id: "source-error-four-fixes", role: "정정 표 조인과 만료일, 네 가지 길을 소개합니다." },
+      { id: "source-system-intake-questions", role: "원천마다 여덟 질문을 적고 엑셀도 시스템으로 다룬다." },
+      { id: "source-to-object-pipeline-layers", role: "원본·정제·통합·객체 네 층과 system silo·kitchen sink를 소개한다." },
+      { id: "key-normalization-before-matching", role: "품번·이름·자유 글 참조를 규칙으로 맞추고 실패를 빈 값으로 돌려준다." },
+      { id: "blocking-pair-count-reduction", role: "499,500쌍이 49,500쌍으로 줄어드는 차단과 쌍 완전성을 손으로 센다." },
+      { id: "fellegi-sunter-weight-sum", role: "m·u 무게를 더해 청솔정밀 0.9996, 해오름부품 V-402 0.9996과 V-405 0.97을 얻는다." },
+      { id: "merge-threshold-from-error-cost", role: "비용 비율 100에서 문턱 0.990을 얻고 사이 구간을 사람에게 보낸다." },
+      { id: "quality-gate-failing-rows-quarantine", role: "발주 7745가 걸리는 관계 검사와 예외 목록을 소개한다." },
+      { id: "source-error-four-fixes", role: "정정 표 조인과 만료일, 네 가지 길을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "source-system-intake-questions",
-        sectionId: "sources",
-        intuition: "표를 열기 전에 그 시스템이 어떤 사건에서 행을 만들고 누가 책임지는지 먼저 적어 둡니다.",
-        workedExample: "ERP는 so_no와 line_no로 발번하고 야간 파일로 나오며, 엑셀은 키가 없고 주인이 정해지지 않았다는 칸이 가장 위험합니다.",
-        boundary: "여덟 질문은 일반 실무 관행이고 표의 칸은 이 글이 채운 가정입니다.",
+        sectionId: "origins",
+        intuition: "표를 열기 전에 그 시스템이 어떤 사건에서 행을 만들고 누가 책임지는지부터 적어 둔다.",
+        workedExample: "ERP는 so_no와 line_no로 발번해 야간 파일로 나오고, 엑셀은 키가 없는 데다 주인이 정해지지 않았다는 칸이 가장 위험하다.",
+        boundary: "여덟 질문은 일반 실무 관행이고 표의 칸은 이 글이 채운 가정이다.",
       },
       {
         id: "source-to-object-pipeline-layers",
         sectionId: "pipeline",
-        intuition: "틀린 값을 만나면 층을 거슬러 올라가며 어디서 틀어졌는지 찾습니다.",
-        workedExample: "ERP의 promise_dt는 promiseDate로, 한 행의 so_no와 cust_cd는 주문 객체로, 라인 번호와 수량은 주문 라인 객체로 갈라집니다.",
-        boundary: "system silo와 kitchen sink의 정의는 Foundry 안티패턴 문서(2026-12-25 확인)이고 다른 제품에서는 이름이 다릅니다.",
+        intuition: "틀린 값을 만나면 층을 거슬러 올라가며 어디서 틀어졌는지 찾는다.",
+        workedExample: "ERP의 promise_dt는 promiseDate가 되고, 한 행의 so_no와 cust_cd는 주문 객체로, 라인 번호와 수량은 주문 라인 객체로 갈라진다.",
+        boundary: "system silo와 kitchen sink의 정의는 Foundry 안티패턴 문서(2026-12-25 확인)의 것이며 다른 제품에서는 이름이 다르다.",
       },
       {
         id: "key-normalization-before-matching",
         sectionId: "normalize",
-        intuition: "규칙으로 풀 수 있는 형식 차이는 확률을 쓰기 전에 규칙으로 풉니다.",
-        workedExample: "P-00417, 417, P-417은 모두 P-00417이 되고 00310-A는 P-00310에 개정 A로 갈라지며, 해오름부품은 마스터 두 행에 걸립니다(실행 확인).",
-        boundary: "개정이 다르면 다른 부품인지는 표로 정할 수 없고 현업에 물어야 합니다.",
+        intuition: "규칙으로 풀 수 있는 형식 차이는 확률을 쓰기 전에 규칙으로 푼다.",
+        workedExample: "P-00417, 417, P-417은 모두 P-00417이 되고 00310-A는 P-00310에 개정 A로 갈라지며, 해오름부품은 마스터 두 행에 걸린다(실행 확인).",
+        boundary: "개정이 다르면 다른 부품인지는 표로 정할 수 없어 현업에 물어야 한다.",
       },
       {
         id: "blocking-pair-count-reduction",
         sectionId: "blocking",
-        intuition: "모든 쌍을 비교하는 대신 후보가 될 만한 쌍만 비교합니다.",
-        workedExample: "1,000건의 499,500쌍이 100건씩 열 칸이면 49,500쌍(약 90.1% 감소)이고, 400·300·200·100건이면 149,500쌍(약 70.1%)입니다.",
-        boundary: "줄어든 비율은 정확도가 아닙니다. 진짜 쌍이 후보에 남은 비율(쌍 완전성 114 ÷ 120 = 95%, 가정)을 따로 잽니다.",
+        intuition: "모든 쌍을 비교하는 대신 후보가 될 만한 쌍만 비교한다.",
+        workedExample: "1,000건의 499,500쌍은 100건씩 열 칸이면 49,500쌍(약 90.1% 감소)이고, 400·300·200·100건이면 149,500쌍(약 70.1%)이다.",
+        boundary: "줄어든 비율은 정확도가 아니다. 진짜 쌍이 후보에 남은 비율(쌍 완전성 114 ÷ 120 = 95%, 가정)은 따로 잰다.",
       },
       {
         id: "fellegi-sunter-weight-sum",
         sectionId: "fellegi-sunter",
-        intuition: "필드마다 얼마나 같은 개체임을 가리키는지를 점수로 매겨 더합니다.",
-        workedExample: "사전 −3.17에 이름 정확 일치 +9.64와 부품 이력 +4.91을 더한 11.38이 확률 0.9996, 부품 이력이 없으면 5.18로 0.9732입니다.",
-        boundary: "m·u·λ는 가정이고 필드가 서로 독립이라는 가정이 깨지면 확률이 부풀 수 있습니다.",
+        intuition: "필드마다 같은 개체임을 얼마나 가리키는지 점수로 매겨 더한다.",
+        workedExample: "사전 −3.17에 이름 정확 일치 +9.64와 부품 이력 +4.91을 더한 11.38은 확률 0.9996이고, 부품 이력이 없으면 5.18이 되어 0.9732다.",
+        boundary: "m·u·λ는 가정이며 필드가 서로 독립이라는 가정이 깨지면 확률이 부풀 수 있다.",
       },
       {
         id: "merge-threshold-from-error-cost",
         sectionId: "threshold",
-        intuition: "잘못 합치는 것이 못 합치는 것보다 비쌀수록 자동으로 붙이는 기준을 높입니다.",
-        workedExample: "비용 비율 1, 10, 100에서 문턱은 0.5, 0.909, 0.990이고 해오름부품의 두 후보 0.9996과 0.9732는 같은 행에 후보가 둘이라 사람에게 갑니다.",
-        boundary: "비용 비율과 아래쪽 문턱 0.10은 가정입니다. 정밀도 0.90, 재현율 0.75도 가정한 표본입니다.",
+        intuition: "못 합치는 것보다 잘못 합치는 것이 비쌀수록 자동으로 붙이는 기준을 높인다.",
+        workedExample: "비용 비율 1, 10, 100에서 문턱은 0.5, 0.909, 0.990이며, 해오름부품의 두 후보 0.9996과 0.9732는 같은 행에 후보가 둘이라 사람에게 간다.",
+        boundary: "비용 비율과 아래쪽 문턱 0.10은 가정이다. 정밀도 0.90, 재현율 0.75도 가정한 표본이다.",
       },
       {
         id: "quality-gate-failing-rows-quarantine",
         sectionId: "gate",
-        intuition: "맞춘 행도 객체가 되기 전에 검사를 통과해야 하고 걸린 행은 눈에 보이는 곳에 둡니다.",
-        workedExample: "발주 세 행 중 7745의 주문 참조를 파싱하지 못해 관계 검사에서 1행(33%)이 걸리고 Q1 화면에는 원인 불명으로 보입니다(실행 확인).",
-        boundary: "dbt의 모델 계약과의 차이는 문서를 열지 못해 다루지 않았습니다.",
+        intuition: "맞춘 행도 객체가 되기 전에 검사를 통과해야 하며, 걸린 행은 눈에 보이는 곳에 둔다.",
+        workedExample: "발주 세 행 중 7745의 주문 참조를 파싱하지 못해 관계 검사에서 1행(33%)이 걸리고 Q1 화면에는 원인 불명으로 보인다(실행 확인).",
+        boundary: "dbt의 모델 계약과 어떻게 다른지는 문서를 열지 못해 다루지 않았다.",
       },
       {
         id: "source-error-four-fixes",
         sectionId: "wrong",
-        intuition: "틀린 원천 값은 원천에서 고치는 것이 원칙이고, 그동안 덮는 것에는 만료일을 둡니다.",
-        workedExample: "정정 표를 조인하면 2027-02-01에는 해오름부품 승인이 APPROVED(CORRECTED)이고 2027-03-01에는 만료되어 IN_REVIEW(SOURCE)로 돌아갑니다(실행 확인).",
-        boundary: "편집이 이기는 설정에서는 원천이 고쳐져도 옛 편집이 남을 수 있어 편집을 걷는 절차가 필요합니다.",
+        intuition: "틀린 원천 값은 원천에서 고치는 것이 원칙이고, 그동안 덮을 때는 만료일을 둔다.",
+        workedExample: "정정 표를 조인하면 2027-02-01의 해오름부품 승인은 APPROVED(CORRECTED)이고, 2027-03-01에는 만료되어 IN_REVIEW(SOURCE)로 돌아간다(실행 확인).",
+        boundary: "편집이 이기는 설정에서는 원천이 고쳐져도 옛 편집이 남을 수 있어 편집을 걷는 절차가 필요하다.",
       },
     ],
     conceptStages: [
-      { label: "01 원천을 읽는다", relation: "시스템마다 질문을 적고 층을 나눕니다.", concepts: ["source-system-intake-questions", "source-to-object-pipeline-layers"] },
-      { label: "02 같은 것을 찾는다", relation: "정규화, 차단, 점수로 후보를 좁히고 확률을 얻습니다.", concepts: ["key-normalization-before-matching", "blocking-pair-count-reduction", "fellegi-sunter-weight-sum"] },
-      { label: "03 정하고 막는다", relation: "비용으로 문턱을 정하고 관문과 정정 길을 둡니다.", concepts: ["merge-threshold-from-error-cost", "quality-gate-failing-rows-quarantine", "source-error-four-fixes"] },
+      { label: "01 원천을 읽는다", relation: "시스템마다 질문을 적고 층을 나눈다.", concepts: ["source-system-intake-questions", "source-to-object-pipeline-layers"] },
+      { label: "02 같은 것을 찾는다", relation: "정규화, 차단, 점수로 후보를 좁히고 확률을 얻는다.", concepts: ["key-normalization-before-matching", "blocking-pair-count-reduction", "fellegi-sunter-weight-sum"] },
+      { label: "03 정하고 막는다", relation: "비용으로 문턱을 정하고 관문과 정정 길을 둔다.", concepts: ["merge-threshold-from-error-cost", "quality-gate-failing-rows-quarantine", "source-error-four-fixes"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "레코드 1,000건의 모든 쌍은 몇 개이고, 100건씩 열 칸으로 차단하면 몇 쌍을 비교하나요?",
+        question: "레코드 1,000건의 모든 쌍은 몇 개이고, 100건씩 열 칸으로 차단하면 몇 쌍을 비교할까?",
         answerChecklist: ["1,000 × 999 ÷ 2 = 499,500", "10 × 4,950 = 49,500", "약 90.1% 감소"],
         sectionId: "blocking",
         requiredConcepts: ["blocking-pair-count-reduction"],
       },
       {
         level: "basic",
-        question: "품번 00310-A를 정규화하면 어떤 값과 개정이 나오나요? 개정이 다르면 다른 부품인지는 누가 정하나요?",
+        question: "품번 00310-A를 정규화하면 어떤 값과 개정이 나올까? 개정이 다르면 다른 부품인지는 누가 정할까?",
         answerChecklist: ["P-00310과 개정 A", "표로는 정할 수 없음", "현업이 호환되는 개정을 같은 품목으로 주문받는지로 정함"],
         sectionId: "normalize",
         requiredConcepts: ["key-normalization-before-matching"],
       },
       {
         level: "basic",
-        question: "사전 무게 −3.17, 이름 정확 일치 +9.64, 부품 발주 이력 +4.91이면 확률을 구하세요.",
+        question: "사전 무게 −3.17, 이름 정확 일치 +9.64, 부품 발주 이력 +4.91이면 확률은 얼마일까?",
         answerChecklist: ["합 11.38", "2^11.38 ÷ (1 + 2^11.38) ≈ 0.9996", "자동 병합 문턱 0.990을 넘음"],
         sectionId: "fellegi-sunter",
         requiredConcepts: ["fellegi-sunter-weight-sum"],
       },
       {
         level: "basic",
-        question: "잘못 합친 비용이 못 합친 비용의 10배일 때 자동으로 붙이는 확률 문턱은?",
+        question: "잘못 합친 비용이 못 합친 비용의 10배일 때 자동으로 붙이는 확률 문턱은 얼마일까?",
         answerChecklist: ["10 ÷ (10 + 1)", "약 0.909", "100배이면 약 0.990"],
         sectionId: "threshold",
         requiredConcepts: ["merge-threshold-from-error-cost"],
       },
       {
         level: "basic",
-        question: "발주 한 행의 주문 참조를 파싱하지 못했습니다. 관문은 이 행을 어떻게 다루고 Q1 화면에는 어떻게 보여야 하나요?",
+        question: "발주 한 행의 주문 참조를 파싱하지 못했다. 관문은 이 행을 어떻게 다루고, Q1 화면에는 어떻게 보여야 할까?",
         answerChecklist: ["관계 검사가 실패한 행으로 돌려줌", "객체로 올리지 않고 예외 목록으로", "화면에 원인 불명으로 보이고 조용히 빠지지 않음"],
         sectionId: "gate",
         requiredConcepts: ["quality-gate-failing-rows-quarantine"],
       },
       {
         level: "basic",
-        question: "ERP를 야간 파일로 받고 정제 40분, 색인 10분이 걸릴 때 화면의 주문 정보는 최대 얼마나 묵었을 수 있나요?",
+        question: "ERP를 야간 파일로 받고 정제 40분, 색인 10분이 걸리면 화면의 주문 정보는 최대 얼마나 묵었을 수 있을까?",
         answerChecklist: ["추출 단계 최대 24시간", "24시간 + 40분 + 10분 = 24시간 50분", "화면에 데이터 시각을 보임"],
         sectionId: "incremental",
         requiredConcepts: ["source-to-object-pipeline-layers"],
       },
       {
         level: "advanced",
-        question: "엑셀의 해오름부품 행에 마스터 후보 V-402(0.9996)와 V-405(0.9732)가 걸렸습니다. 0.9996이 문턱 0.990을 넘는데도 자동으로 붙이지 않는 까닭과, 사람의 결정을 남기는 곳은 어디인가요?",
+        question: "엑셀의 해오름부품 행에 마스터 후보 V-402(0.9996)와 V-405(0.9732)가 걸렸다. 0.9996이 문턱 0.990을 넘는데도 자동으로 붙이지 않는 까닭은 무엇이고, 사람의 결정은 어디에 남길까?",
         answerChecklist: ["엑셀의 한 행은 정본 공급사 하나에만 속하는데 후보가 둘 다 높음", "마스터에 같은 회사가 중복 등록됐을 가능성이 있어 사람에게 보냄", "원천 키·정본 supplierId·결정한 사람·근거·날짜를 대응표에 한 줄씩", "다시 돌려도 대응표가 먼저 읽혀 결과가 흔들리지 않음"],
         sectionId: "cluster",
         requiredConcepts: ["merge-threshold-from-error-cost", "source-key-crosswalk"],
       },
       {
         level: "advanced",
-        question: "강한 연결로 이어진 셋과 넷의 덩어리 사이에 약한 쌍 하나가 들어오면 무슨 일이 생기고 어떻게 막나요?",
+        question: "강한 연결로 이어진 셋과 넷의 덩어리 사이에 약한 쌍 하나가 들어오면 무슨 일이 생기며, 어떻게 막을까?",
         answerChecklist: ["추이 폐포로 크기 3과 4가 7로 합쳐짐", "문턱 근처 연결은 군집 전에 사람이 봄", "군집 크기가 갑자기 큰 것을 따로 거름"],
         sectionId: "cluster",
         requiredConcepts: ["fellegi-sunter-weight-sum"],
       },
       {
         level: "advanced",
-        question: "정정 표를 조인해 해오름부품 승인을 APPROVED로 덮었습니다. 만료일 2027-02-28이 지나면 무슨 일이 생기고, 그 전에 무엇이 따라와야 하나요?",
+        question: "정정 표를 조인해 해오름부품 승인을 APPROVED로 덮었다. 만료일 2027-02-28이 지나면 무슨 일이 생기고, 그 전에 무엇이 따라와야 할까?",
         answerChecklist: ["만료 뒤에는 원천 값 IN_REVIEW로 돌아감", "만료 전에 원천 주인에게 고쳐졌는지 묻는 알림", "편집으로 덮었다면 원천이 고쳐져도 옛 편집이 남는다는 차이"],
         sectionId: "wrong",
         requiredConcepts: ["source-error-four-fixes"],
       },
       {
         level: "advanced",
-        question: "한 공개 벤치마크에서 모델이 규칙 기반 대조기보다 높은 F1을 냈다고 합니다. 이 결과를 내 공급사 마스터에 적용하기 전에 무엇을 따로 재야 하나요?",
+        question: "한 공개 벤치마크에서 모델이 규칙 기반 대조기보다 높은 F1을 냈다고 한다. 이 결과를 내 공급사 마스터에 적용하기 전에 무엇을 따로 재야 할까?",
         answerChecklist: ["데이터 성격이 다름(제재 명단 대 공급사 마스터)", "한글·영문·한자가 섞인 이름은 문자 체계 약점에 해당하므로 라벨링 표본으로 따로 잼", "결정적 키와 규칙으로 풀리는 대부분에는 쓰지 않고 애매한 구간에만 씀"],
         sectionId: "llm",
         requiredConcepts: ["merge-threshold-from-error-cost"],
@@ -286522,145 +286522,145 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/ontology-actions-writeback-permissions": {
     entryLevel: false,
     entryNote:
-      "영업 담당자의 '지난주에 누가 대체 지시를 했나'라는 질문에서 시작해, 행위 하나의 설계, 원 시스템으로 돌아가는 길과 실패 순서, 편집과 원천의 충돌, 권한을 같은 부품 유통 사례로 따라갑니다.",
+      "영업 담당자의 '지난주에 누가 대체 지시를 했나'라는 질문에서 시작해, 행위 하나의 설계, 원 시스템으로 돌아가는 길과 실패 순서, 편집과 원천의 충돌, 권한을 같은 부품 유통 사례로 따라간다.",
     coreIdea:
-      "읽기만 하는 모델은 결정 뒤의 절반을 사람 손에 남깁니다. 행위는 업무 동작 하나의 변경 묶음이고, 원 시스템 반영은 순서와 남는 구멍을 알고 멱등 키와 대사 작업으로 메우며, 편집값과 원천 값은 병합 규칙을 정해 두고, 읽기 제한은 쓰기를 막지 못하니 쓰기 통제를 따로 겁니다.",
+      "읽기만 하는 모델은 결정 뒤의 절반을 사람 손에 남긴다. 행위는 업무 동작 하나의 변경 묶음이며, 원 시스템 반영은 순서와 남는 구멍을 알고 멱등 키와 대사 작업으로 메운다. 편집값과 원천 값은 병합 규칙을 정해 두고, 읽기 제한이 쓰기를 막지 못하므로 쓰기 통제는 따로 건다.",
     assumedKnowledge: [
-      { id: "ontology-competency-question-conditions", role: "Q1~Q5와 정답 사례(15일, 140,000원)를 앞 글에서 알고, 이 글은 Q5가 행위 로그가 있어야 답해진다는 쪽을 확대합니다." },
-      { id: "agent-approval-sandbox-separation", role: "승인은 의도를 보고 샌드박스는 실제 동작을 본다는 구분을 알고, 여기서는 제안·승인·실행 행위의 분리에 가져옵니다." },
+      { id: "ontology-competency-question-conditions", role: "Q1~Q5와 정답 사례(15일, 140,000원)는 앞 글에서 알고, 이 글은 Q5가 행위 로그가 있어야 답할 수 있다는 쪽을 확대한다." },
+      { id: "agent-approval-sandbox-separation", role: "승인은 의도를 보고 샌드박스는 실제 동작을 본다는 구분을 알고, 여기서는 제안·승인·실행 행위의 분리에 가져온다." },
     ],
     introducedHere: [
-      { id: "ontology-action-design-five-questions", role: "행위 하나의 다섯 질문과 업무 동작 단위, 로그에 남기는 파라미터를 소개합니다." },
-      { id: "ontology-writeback-three-routes", role: "외부 먼저·온톨로지 먼저·배치의 세 길과 고르는 기준을 소개합니다." },
-      { id: "ontology-writeback-first-gap", role: "외부를 먼저 부르는 순서, 남는 구멍, 멱등 키를 소개합니다." },
-      { id: "ontology-edit-source-merge", role: "편집 우선과 최근 값 우선의 충돌 시각표를 소개합니다." },
-      { id: "ontology-read-write-permission-split", role: "권한 두 층과 읽기 제한이 쓰기를 막지 않는다는 점을 소개합니다." },
-      { id: "ontology-propose-approve-execute", role: "추가 비용 한도에 따른 제안·승인·실행 분리를 소개합니다." },
-      { id: "ontology-reconciliation-job", role: "대사 질의 셋과 로그의 한계, 보상 행위를 소개합니다." },
+      { id: "ontology-action-design-five-questions", role: "행위 하나의 다섯 질문과 업무 동작 단위, 로그에 남기는 파라미터를 소개한다." },
+      { id: "ontology-writeback-three-routes", role: "외부 먼저·온톨로지 먼저·배치의 세 길과 고르는 기준을 소개한다." },
+      { id: "ontology-writeback-first-gap", role: "외부를 먼저 부르는 순서, 남는 구멍, 멱등 키를 소개한다." },
+      { id: "ontology-edit-source-merge", role: "편집 우선과 최근 값 우선의 충돌 시각표를 소개한다." },
+      { id: "ontology-read-write-permission-split", role: "권한 두 층과 읽기 제한이 쓰기를 막지 않는다는 점을 소개한다." },
+      { id: "ontology-propose-approve-execute", role: "추가 비용 한도에 따른 제안·승인·실행 분리를 소개한다." },
+      { id: "ontology-reconciliation-job", role: "대사 질의 셋과 로그의 한계, 보상 행위를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "ontology-action-design-five-questions",
         sectionId: "parts",
-        intuition: "단추 하나가 해야 할 일(요청, 상태 변경, 알림, 기록)을 한 번에 묶으면 업무 한 번이 제출 한 번이 됩니다.",
-        workedExample: "directAlternateSupply는 구매담당 그룹, 승인된 조건, 수량 ≤ 40, 발주 OPEN을 제출 기준으로 하고, 제출 순간의 지연 일수 15를 파라미터로 받아 로그에 남깁니다.",
-        boundary: "의사 표기이며 실행해 확인하지 않았습니다. 로그 필수 칸과 파라미터 선택 칸은 한 제품 문서(2026-12-25)의 설명입니다.",
+        intuition: "단추 하나가 해야 할 일(요청, 상태 변경, 알림, 기록)을 한 번에 묶으면 업무 한 번이 제출 한 번이 된다.",
+        workedExample: "directAlternateSupply는 구매담당 그룹, 승인된 조건, 수량 ≤ 40, 발주 OPEN이 제출 기준이며, 제출 순간의 지연 일수 15를 파라미터로 받아 로그에 남긴다.",
+        boundary: "의사 표기이며 실행해 확인하지 않았다. 로그 필수 칸과 파라미터 선택 칸은 한 제품 문서(2026-12-25)의 설명이다.",
       },
       {
         id: "ontology-writeback-three-routes",
         sectionId: "routes",
-        intuition: "정본이 어디에 있고 쓰는 API가 있는지가 돌아가는 길을 정합니다.",
-        workedExample: "구매 요청은 외부 먼저, 영업 알림은 온톨로지 먼저, ERP에 API가 없는 약속 납기 변경은 야간 배치입니다.",
-        boundary: "세 갈래 분류는 일반 실무의 정리이고 앞 둘만 한 제품의 웹훅 두 종류에 대응합니다.",
+        intuition: "돌아가는 길은 정본이 어디에 있고 쓰는 API가 있는지가 정한다.",
+        workedExample: "구매 요청은 외부 먼저, 영업 알림은 온톨로지 먼저, ERP에 API가 없는 약속 납기 변경은 야간 배치다.",
+        boundary: "세 갈래 분류는 일반 실무의 정리이며 앞 둘만 한 제품의 웹훅 두 종류에 대응한다.",
       },
       {
         id: "ontology-writeback-first-gap",
         sectionId: "order",
-        intuition: "외부 호출이 먼저면 외부 실패에는 안전하지만 외부 성공 뒤 내부 실패가 남습니다.",
-        workedExample: "시뮬레이션에서 ②는 구매 시스템에 REQ-0001이 있는데 온톨로지 PO-7731은 OPEN이고, 멱등 키 없이 다시 누르면 REQ-0002까지 두 건이 됩니다.",
-        boundary: "시뮬레이션은 제품이 아니라 가짜 시스템이고 구매 시스템이 멱등 키를 지원한다고 가정했습니다. 결제 API 문서의 키 규칙은 그 API의 것입니다.",
+        intuition: "외부 호출이 먼저면 외부 실패에는 안전하지만, 외부 성공 뒤 내부 실패가 남는다.",
+        workedExample: "시뮬레이션의 ②는 구매 시스템에 REQ-0001이 있는데 온톨로지 PO-7731은 OPEN인 상태이고, 멱등 키 없이 다시 누르면 REQ-0002까지 두 건이 된다.",
+        boundary: "시뮬레이션은 제품이 아니라 가짜 시스템이며 구매 시스템이 멱등 키를 지원한다고 가정했다. 결제 API 문서의 키 규칙은 그 API의 것이다.",
       },
       {
         id: "ontology-edit-source-merge",
         sectionId: "merge",
-        intuition: "편집은 즉시 보이고 원천은 늦게 오니 한 속성을 두 값이 두고 다툽니다.",
-        workedExample: "01-22로 편집한 뒤 11:30에 ERP의 같은 행에서 상태만 고쳐지면 편집 우선은 01-22, 최근 값 우선은 01-15로 되돌아갑니다.",
-        boundary: "시각표는 문서의 규칙에 가정한 값을 대입한 것이며 실제 제품에서 돌려 본 결과가 아닙니다.",
+        intuition: "편집은 즉시 보이는데 원천은 늦게 오므로 두 값이 한 속성을 두고 다툰다.",
+        workedExample: "01-22로 편집한 뒤 11:30에 ERP의 같은 행에서 상태만 고쳐지면 편집 우선은 01-22, 최근 값 우선은 01-15로 되돌아간다.",
+        boundary: "시각표는 문서의 규칙에 가정한 값을 대입한 것이지 실제 제품에서 돌려 본 결과가 아니다.",
       },
       {
         id: "ontology-read-write-permission-split",
         sectionId: "permissions",
-        intuition: "눈을 가리는 것과 손을 묶는 것은 다른 장치입니다.",
-        workedExample: "영업담당은 매입 단가 열이 가려지고 담당 고객 행만 보이지만, 문서는 행·열 제한이 쓰기에 확장되지 않는다고 하므로 쓰기는 제출 기준과 표식으로 겁니다.",
-        boundary: "제출 기준이 객체 속성까지 견줄 수 있는지, 가려진 값이 숨김인지 빈 값인지는 문서에서 확인하지 못했습니다.",
+        intuition: "눈을 가리는 것과 손을 묶는 것은 다른 장치다.",
+        workedExample: "영업담당은 매입 단가 열이 가려진 채 담당 고객 행만 보지만, 문서는 행·열 제한이 쓰기에 확장되지 않는다고 하므로 쓰기는 제출 기준과 표식으로 건다.",
+        boundary: "제출 기준이 객체 속성까지 견줄 수 있는지, 가려진 값이 숨김인지 빈 값인지는 문서에서 확인하지 못했다.",
       },
       {
         id: "ontology-propose-approve-execute",
         sectionId: "approval",
-        intuition: "돈이 걸린 판단은 제안과 승인을 다른 사람이 하게 나눕니다.",
-        workedExample: "추가 비용 140,000원은 한도 100,000원을 넘어 proposeAlternateSupply → 구매팀장 approve → directAlternateSupply 순서로 갑니다.",
-        boundary: "100,000원 한도와 팀장 규칙은 설명용 가정입니다.",
+        intuition: "돈이 걸린 판단은 제안과 승인을 서로 다른 사람이 하게 나눈다.",
+        workedExample: "추가 비용 140,000원은 한도 100,000원을 넘으므로 proposeAlternateSupply → 구매팀장 approve → directAlternateSupply 순서로 간다.",
+        boundary: "100,000원 한도와 팀장 규칙은 설명용 가정이다.",
       },
       {
         id: "ontology-reconciliation-job",
         sectionId: "reconcile",
-        intuition: "순서를 아무리 잘 짜도 어긋난 짝은 생기니 매일 두 쪽을 맞춰 봅니다.",
-        workedExample: "SQLite 예에서 REQ-0001은 외부에만 있고 PO-9003은 번호가 없는 REQUESTED 발주이며 번호가 가리키는 요청이 없는 발주는 0건입니다.",
-        boundary: "행위 로그는 성공한 제출만 기록하고, 되돌림이 외부 요청을 취소하는지는 문서를 열지 못했습니다.",
+        intuition: "순서를 아무리 잘 짜도 어긋난 짝은 생기므로 매일 두 쪽을 맞춰 본다.",
+        workedExample: "SQLite 예에서 REQ-0001은 외부에만 있고 PO-9003은 번호가 없는 REQUESTED 발주이며, 번호가 가리키는 요청이 없는 발주는 0건이다.",
+        boundary: "행위 로그는 성공한 제출만 기록한다. 되돌림이 외부 요청을 취소하는지는 문서를 열지 못해 모른다.",
       },
     ],
     conceptStages: [
-      { label: "01 행위 하나", relation: "업무 동작 하나를 행위로 설계합니다.", concepts: ["ontology-action-design-five-questions"] },
-      { label: "02 원 시스템으로", relation: "돌아가는 길과 실패 순서, 편집과 원천의 충돌을 봅니다.", concepts: ["ontology-writeback-three-routes", "ontology-writeback-first-gap", "ontology-edit-source-merge"] },
-      { label: "03 누가 하나", relation: "권한과 승인, 대사로 닫습니다.", concepts: ["ontology-read-write-permission-split", "ontology-propose-approve-execute", "ontology-reconciliation-job"] },
+      { label: "01 행위 하나", relation: "업무 동작 하나를 행위로 설계한다.", concepts: ["ontology-action-design-five-questions"] },
+      { label: "02 원 시스템으로", relation: "돌아가는 길과 실패 순서, 편집과 원천의 충돌을 본다.", concepts: ["ontology-writeback-three-routes", "ontology-writeback-first-gap", "ontology-edit-source-merge"] },
+      { label: "03 누가 하나", relation: "권한과 승인, 대사로 닫는다.", concepts: ["ontology-read-write-permission-split", "ontology-propose-approve-execute", "ontology-reconciliation-job"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "약속 납기 변경을 setPromiseDate, setReason, notifySales 세 행위로 나누면 무슨 문제가 생기고 어떻게 고치나요?",
+        question: "약속 납기 변경을 setPromiseDate, setReason, notifySales 세 행위로 나누면 무슨 문제가 생기고, 어떻게 고칠까?",
         answerChecklist: ["한 업무가 세 번의 제출이 되고 감사 기록이 조각남", "업무 동작 단위로 묶어 revisePromiseDate 하나로 둠", "이전 값은 로그에 남김"],
         sectionId: "unit",
         requiredConcepts: ["ontology-action-design-five-questions"],
       },
       {
         level: "basic",
-        question: "directAlternateSupply의 제출 기준 다섯 가지를 쓰세요.",
+        question: "directAlternateSupply의 제출 기준 다섯 가지는 무엇일까?",
         answerChecklist: ["구매담당 그룹", "공급 조건이 승인됨", "조건의 부품 = 발주의 부품", "수량 ≤ 발주 수량", "발주 상태 OPEN"],
         sectionId: "parts",
         requiredConcepts: ["ontology-action-design-five-questions"],
       },
       {
         level: "basic",
-        question: "구매 요청, 영업 알림, ERP 약속 납기 변경은 각각 세 갈래 길 중 어느 것이고 이유는?",
+        question: "구매 요청, 영업 알림, ERP 약속 납기 변경은 각각 세 갈래 길 중 어느 것이며, 이유는 무엇일까?",
         answerChecklist: ["구매 요청은 외부 먼저(정본이 구매 시스템이고 API 있음)", "영업 알림은 온톨로지 먼저(실패해도 업무가 멈추면 안 됨)", "약속 납기는 배치(ERP에 쓰는 API 없음, 지연 창 발생)"],
         sectionId: "routes",
         requiredConcepts: ["ontology-writeback-three-routes"],
       },
       {
         level: "basic",
-        question: "구매 시스템 호출이 오류를 돌려주면 온톨로지와 구매 시스템은 어떤 상태인가요? 반대로 호출은 성공했는데 온톨로지 쓰기가 실패하면?",
+        question: "구매 시스템 호출이 오류를 돌려주면 온톨로지와 구매 시스템은 어떤 상태일까? 거꾸로 호출은 성공했는데 온톨로지 쓰기가 실패하면?",
         answerChecklist: ["둘 다 변경 없음, 사용자는 오류를 보고 다시 시도", "구매 시스템에는 REQ-0001이 있고 온톨로지 PO-7731은 OPEN", "문서도 이 경우가 남는다고 적음"],
         sectionId: "order",
         requiredConcepts: ["ontology-writeback-first-gap"],
       },
       {
         level: "basic",
-        question: "01-22로 편집한 약속 납기가 ERP 원천(01-15)과 다를 때 편집 우선이면 온톨로지가 보여 주는 값은? 야간 배치 뒤 원천 값은?",
+        question: "01-22로 편집한 약속 납기가 ERP 원천(01-15)과 다를 때 편집 우선이면 온톨로지는 어떤 값을 보여 줄까? 야간 배치 뒤의 원천 값은?",
         answerChecklist: ["01-22", "배치가 ERP에 01-22를 쓰면 원천도 01-22", "그 전까지 ERP 반영 대기 표시가 필요"],
         sectionId: "merge",
         requiredConcepts: ["ontology-edit-source-merge"],
       },
       {
         level: "basic",
-        question: "추가 비용 140,000원, 승인 한도 100,000원일 때 SO-1042/2의 대체는 어떤 행위를 어떤 순서로, 누가 제출하나요?",
+        question: "추가 비용 140,000원, 승인 한도 100,000원일 때 SO-1042/2의 대체는 어떤 행위를 어떤 순서로, 누가 제출할까?",
         answerChecklist: ["proposeAlternateSupply(구매담당 또는 에이전트)", "approveAlternateSupply(구매팀장, 제출자 ≠ 제안자)", "directAlternateSupply(승인된 초안만, 구매 시스템 먼저 호출)"],
         sectionId: "approval",
         requiredConcepts: ["ontology-propose-approve-execute"],
       },
       {
         level: "advanced",
-        question: "외부 호출 뒤 내부 실패를 사용자가 다시 눌렀을 때 요청이 두 번 나가는 것을 멱등 키로 어떻게 막고, 구매 시스템이 멱등 키를 지원하지 않으면 어떻게 하나요?",
+        question: "외부 호출 뒤 내부 실패를 만난 사용자가 다시 눌렀을 때 요청이 두 번 나가지 않게 멱등 키로 어떻게 막으며, 구매 시스템이 멱등 키를 지원하지 않으면 어떻게 할까?",
         answerChecklist: ["같은 지시가 늘 같은 키(SO-1042/2|PO-7731|S-311)가 되게 함", "같은 키 재시도는 같은 요청 번호를 돌려줌(결제 API 문서의 규칙)", "지원이 없으면 호출 전에 같은 주문 참조의 요청을 조회", "키 보존 기간(그 API는 24시간)과 매개변수 비교도 확인"],
         sectionId: "order",
         requiredConcepts: ["ontology-writeback-first-gap"],
       },
       {
         level: "advanced",
-        question: "최근 값 우선 전략에서 편집이 사라지는 시나리오를 시각표로 설명하고, 편집 우선의 반대 위험과 비교하세요.",
+        question: "최근 값 우선 전략에서 편집이 사라지는 시나리오를 시각표로 설명하면 어떻게 되고, 편집 우선의 반대 위험과는 어떻게 다를까?",
         answerChecklist: ["10:00 편집 01-22, 11:30 ERP 같은 행의 상태만 수정으로 타임스탬프 갱신", "원천 타임스탬프가 편집보다 새로워 01-15로 되돌아감", "편집 우선은 ERP가 01-25로 바로잡혀도 01-22가 남는 새 오류", "객체 타입마다 정함"],
         sectionId: "merge",
         requiredConcepts: ["ontology-edit-source-merge"],
       },
       {
         level: "advanced",
-        question: "영업담당의 열 제한(단가 가림)과 행 제한이 있을 때 쓰기를 어떻게 통제하고, 구매담당이 엑셀로 내려받아 단가를 전달하는 경우는 어떻게 되나요?",
+        question: "영업담당에게 열 제한(단가 가림)과 행 제한이 있을 때 쓰기는 어떻게 통제하고, 구매담당이 엑셀로 내려받아 단가를 전달하는 경우는 어떻게 될까?",
         answerChecklist: ["행·열 제한은 읽기에만 적용되고 쓰기에 확장되지 않음", "제출 기준과 표식으로 쓰기를 따로 통제", "내려받은 파생물에는 세부 통제가 따라가지 않아 표식과 짝지음", "행위 로그 타입 권한이 없으면 제출 실패"],
         sectionId: "permissions",
         requiredConcepts: ["ontology-read-write-permission-split"],
       },
       {
         level: "advanced",
-        question: "대사 질의 셋이 찾는 어긋남을 설명하고, 실패한 시도를 추적하려면 왜 행위 로그만으로 부족한지, 외부 요청의 되돌리기는 어떻게 설계할지 쓰세요.",
+        question: "대사 질의 셋은 어떤 어긋남을 찾을까? 실패한 시도를 추적할 때 행위 로그만으로는 왜 부족하고, 외부 요청의 되돌리기는 어떻게 설계할까?",
         answerChecklist: ["외부에만 있는 요청, 번호 없는 REQUESTED 발주, 번호가 가리키는 요청 없는 발주", "행위 로그는 성공한 제출만 기록", "외부 호출 기록(키·시각·응답)을 따로 남김", "취소 호출을 먼저 하는 보상 행위, 문서에서 되돌림의 외부 효과는 확인하지 못함"],
         sectionId: "reconcile",
         requiredConcepts: ["ontology-reconciliation-job", "ontology-writeback-first-gap"],
@@ -286670,146 +286670,146 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/field-project-twelve-weeks": {
     entryLevel: false,
     entryNote:
-      "시범 사업 8~12주를 접근에 쓴 일화에서 출발해, 지어낸 부품 유통사 한 곳의 12주를 열 장면으로 따라갑니다. 장면마다 지어낸 부분과 실제 사례에 기댄 부분을 나눠 읽습니다.",
+      "시범 사업 8~12주를 접근에 쓴 일화에서 출발해, 지어낸 부품 유통사 한 곳의 12주를 열 장면으로 따라간다. 장면마다 지어낸 부분과 실제 사례에 기댄 부분을 나눠 읽는다.",
     coreIdea:
-      "12주의 중심은 첫 주에 무엇을 하느냐보다 접근이 몇 주차에 열리느냐입니다. 첫 실데이터를 이은 한 시간, 정답 사례를 늘렸더니 나온 예외 유형, 제안부터 시작한 시범, 계정 권한 점검, 인계 주간의 직접 변경이 주마다 남기는 것을 정합니다. 주차별 일정은 공개 자료에 없어 저자가 구성했습니다.",
+      "12주의 중심은 첫 주에 무엇을 하느냐보다 접근이 몇 주차에 열리느냐다. 첫 실데이터를 이은 한 시간, 정답 사례를 늘렸더니 나온 예외 유형, 제안부터 시작한 시범, 계정 권한 점검, 인계 주간의 직접 변경이 주마다 남기는 것을 정한다. 주차별 일정은 공개 자료에 없어 저자가 구성했다.",
     assumedKnowledge: [
-      { id: "forward-deployed-engineer-role", role: "현장 엔지니어의 직무와 제품으로 일반화하는 일을 앞 글에서 읽었다고 보고 12주의 칸을 읽습니다." },
-      { id: "late-order-decision-questions", role: "예제 허브의 결정 문장과 질문 다섯 개를 알고 있다고 보고 주차별 산출물을 읽습니다." },
+      { id: "forward-deployed-engineer-role", role: "현장 엔지니어의 직무와 제품으로 일반화하는 일을 앞 글에서 읽었다고 보고 12주의 칸을 읽는다." },
+      { id: "late-order-decision-questions", role: "예제 허브의 결정 문장과 질문 다섯 개를 알고 있다고 보고 주차별 산출물을 읽는다." },
     ],
     introducedHere: [
-      { id: "field-twelve-week-allocation", role: "주차 표의 칸마다 하는 일·남기는 것·막힘과 근거 여부를 나눠 읽습니다." },
-      { id: "field-first-visit-four-people", role: "네 사람에게 묻는 질문과 옆자리 관찰 사흘의 장면을 소개합니다." },
-      { id: "field-access-narrow-pincer", role: "첫날 좁게 신청하고 위아래에서 푸는 3주의 접근 장면을 소개합니다." },
-      { id: "field-first-data-throwaway-validation", role: "일치율 0%에서 91%, 자리표시 날짜 72건, 버릴 검증을 손으로 계산합니다." },
-      { id: "field-exception-type-reporting", role: "정답 사례 60건 중 22건 오류를 세 유형으로 나눠 보고하는 방법을 소개합니다." },
-      { id: "field-autonomy-widening", role: "승인율 31.0%에서 72.7%로 가는 시범 운영과 권한 점검을 소개합니다." },
-      { id: "field-handoff-five-bundles", role: "인계 다섯 묶음과 도 대리의 직접 변경을 소개합니다." },
+      { id: "field-twelve-week-allocation", role: "주차 표의 칸마다 하는 일·남기는 것·막힘과 근거 여부를 나눠 읽는다." },
+      { id: "field-first-visit-four-people", role: "네 사람에게 묻는 질문과 옆자리 관찰 사흘의 장면을 소개한다." },
+      { id: "field-access-narrow-pincer", role: "첫날 좁게 신청하고 위아래에서 푸는 3주의 접근 장면을 소개한다." },
+      { id: "field-first-data-throwaway-validation", role: "일치율 0%에서 91%, 자리표시 날짜 72건, 버릴 검증을 손으로 계산한다." },
+      { id: "field-exception-type-reporting", role: "정답 사례 60건 중 22건 오류를 세 유형으로 나눠 보고하는 방법을 소개한다." },
+      { id: "field-autonomy-widening", role: "승인율 31.0%에서 72.7%로 가는 시범 운영과 권한 점검을 소개한다." },
+      { id: "field-handoff-five-bundles", role: "인계 다섯 묶음과 도 대리의 직접 변경을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "field-twelve-week-allocation",
         sectionId: "week-table",
-        intuition: "12주를 달력이 아니라 주마다 남기는 것으로 읽으면 접근이 늦을 때 무엇이 밀리는지가 보입니다.",
-        workedExample: "접근 계정이 3주차 수요일에 열리면 첫 실데이터는 3~4주차에 이어지고, 정답 사례와 시범 운영이 그만큼 뒤로 밀립니다.",
-        boundary: "주차 배분은 공개 자료에 없는 저자의 구성입니다. 회사와 직무 형태(한 고객 상주 대 병렬)에 따라 달라집니다.",
+        intuition: "12주를 달력이 아니라 주마다 남기는 것으로 읽으면 접근이 늦을 때 무엇이 밀리는지가 보인다.",
+        workedExample: "접근 계정이 3주차 수요일에 열리면 첫 실데이터는 3~4주차에 이어지고, 정답 사례와 시범 운영이 그만큼 뒤로 밀린다.",
+        boundary: "주차 배분은 공개 자료에 없는 저자의 구성이다. 회사와 직무 형태(한 고객 상주 대 병렬)에 따라 달라진다.",
       },
       {
         id: "field-first-visit-four-people",
         sectionId: "before",
-        intuition: "요청서의 지표가 아니라 월요일 아침에 무엇을 하는지를 묻고 옆에서 보면 결정 하나가 나옵니다.",
-        workedExample: "지표 12개짜리 요청이 구매팀장 통화 30분과 서 대리 옆자리 사흘을 거쳐 약속 납기를 못 맞출 주문 라인에 대체 발주를 지시한다는 결정 하나로 줄었습니다.",
-        boundary: "근거는 한 강연자의 회상과 당사자 1인칭 글이고, 데이터 주인과 보안 담당 질문은 일반 실무 구성입니다.",
+        intuition: "요청서의 지표가 아니라 월요일 아침에 무엇을 하는지를 묻고 옆에서 보면 결정 하나가 나온다.",
+        workedExample: "지표 12개짜리 요청이 구매팀장 통화 30분과 서 대리 옆자리 사흘을 거쳐, 약속 납기를 못 맞출 주문 라인에 대체 발주를 지시한다는 결정 하나로 줄었다.",
+        boundary: "근거는 한 강연자의 회상과 당사자 1인칭 글이고, 데이터 주인과 보안 담당 질문은 일반 실무 구성이다.",
       },
       {
         id: "field-access-narrow-pincer",
         sectionId: "access",
-        intuition: "접근은 기술이 아니라 사람과의 협상이라 좁게 신청하고 열 조건을 먼저 제안합니다.",
-        workedExample: "읽기 계정을 첫날 신청해 12영업일 만에 받았고, 그동안 표본으로 일하며 원가 열을 가린 조회 화면을 제안했습니다. 원가 열은 끝내 못 보았습니다.",
-        boundary: "위아래로 조이는 방식은 한 필자가 회사 방식으로 전한 것이고 사람 손이 많이 듭니다. 모든 고객에게 통하는 처방이 아닙니다.",
+        intuition: "접근은 기술이 아니라 사람과의 협상이라 좁게 신청하고 열 조건을 먼저 제안한다.",
+        workedExample: "읽기 계정을 첫날 신청해 12영업일 만에 받았고, 그동안 표본으로 일하며 원가 열을 가린 조회 화면을 제안했다. 원가 열은 끝내 못 보았다.",
+        boundary: "위아래로 조이는 방식은 한 필자가 회사 방식으로 전한 것이고 사람 손이 많이 든다. 모든 고객에게 통하는 처방이 아니다.",
       },
       {
         id: "field-first-data-throwaway-validation",
         sectionId: "first-data",
-        intuition: "첫 실데이터를 이은 날 일치율을 재야 빠진 칸과 자리표시 값이 일정이 아니라 첫 주에 드러납니다.",
-        workedExample: "1,092 ÷ 1,200 = 91.0%, 남은 108 = 세트 64 + 단종 대체 44, 9999-12-31 72건은 6%이고 그대로 비교하면 72건이 전부 지연으로 나옵니다.",
-        boundary: "건수는 설명용 가정입니다. 11행 표본의 파이썬 실행 결과(10/11)는 규칙의 동작만 보입니다.",
+        intuition: "첫 실데이터를 이은 날 일치율을 재야 빠진 칸과 자리표시 값이 일정이 아니라 첫 주에 드러난다.",
+        workedExample: "1,092 ÷ 1,200 = 91.0%, 남은 108 = 세트 64 + 단종 대체 44, 9999-12-31 72건은 6%이고 그대로 비교하면 72건이 전부 지연으로 나온다.",
+        boundary: "건수는 설명용 가정이다. 11행 표본의 파이썬 실행 결과(10/11)는 규칙의 동작만 보인다.",
       },
       {
         id: "field-exception-type-reporting",
         sectionId: "exceptions",
-        intuition: "80% 완료는 정상 경로만 센 것이라 유형 몇 개를 풀었는지로 말해야 남은 일이 보입니다.",
-        workedExample: "60건 중 22건이 틀려 38/60 = 63.3%였고, 금지 공급사 5건을 코드로 검사하면 43/60 = 71.7%입니다.",
-        boundary: "정답 사례는 지난 석 달 기록이라 앞으로의 분포와 다를 수 있고, 한 건이 한 유형에만 속한다고 가정했습니다.",
+        intuition: "80% 완료는 정상 경로만 센 것이라 유형 몇 개를 풀었는지로 말해야 남은 일이 보인다.",
+        workedExample: "60건 중 22건이 틀려 38/60 = 63.3%였고, 금지 공급사 5건을 코드로 검사하면 43/60 = 71.7%다.",
+        boundary: "정답 사례는 지난 석 달 기록이라 앞으로의 분포와 다를 수 있고, 한 건이 한 유형에만 속한다고 가정했다.",
       },
       {
         id: "field-autonomy-widening",
         sectionId: "pilot",
-        intuition: "믿지 않는 사람에게는 판단 근거를 같이 보여 주는 제안부터 시작하고 평가 숫자가 오르면 맡기는 범위를 넓힙니다.",
-        workedExample: "첫 주 9 ÷ 29 = 31.0%에서 근거 표를 붙인 둘째 주 24 ÷ 33 = 72.7%가 되어 기준 70%를 넘고, 8주차 권한 점검을 거쳐 써 넣기를 켭니다.",
-        boundary: "승인율은 신뢰의 대용 지표이고 추천이 옳았다는 증거가 아닙니다. 70%는 저자가 정한 가정입니다. 사례는 회사 쪽 발언의 2차 요약에 기댑니다.",
+        intuition: "믿지 않는 사람에게는 판단 근거를 같이 보여 주는 제안부터 시작하고 평가 숫자가 오르면 맡기는 범위를 넓힌다.",
+        workedExample: "첫 주 9 ÷ 29 = 31.0%에서 근거 표를 붙인 둘째 주 24 ÷ 33 = 72.7%가 되어 기준 70%를 넘고, 8주차 권한 점검을 거쳐 써 넣기를 켠다.",
+        boundary: "승인율은 신뢰의 대용 지표이고 추천이 옳았다는 증거가 아니다. 70%는 저자가 정한 가정이다. 사례는 회사 쪽 발언의 2차 요약에 기댄다.",
       },
       {
         id: "field-handoff-five-bundles",
         sectionId: "handoff",
-        intuition: "엔지니어가 없어도 규칙을 고치고 확인할 수 있어야 인계가 끝난 것입니다.",
-        workedExample: "공급사 V-118과 거래를 끊자 도 대리가 한 시간 안에 금지 규칙을 고치고 정답 사례 60건을 다시 돌려 바뀐 2건을 확인했습니다.",
-        boundary: "한 분석가의 기준과 한 컨설턴트의 설계 논의, 한 분쟁 보도에 기댄 것이며 구현 결과와 사건의 결말은 근거 글에 없습니다.",
+        intuition: "엔지니어가 없어도 규칙을 고치고 확인할 수 있어야 인계가 끝난 것이다.",
+        workedExample: "공급사 V-118과 거래를 끊자 도 대리가 한 시간 안에 금지 규칙을 고치고 정답 사례 60건을 다시 돌려 바뀐 2건을 확인했다.",
+        boundary: "한 분석가의 기준과 한 컨설턴트의 설계 논의, 한 분쟁 보도에 기댄 것이며 구현 결과와 사건의 결말은 근거 글에 없다.",
       },
     ],
     conceptStages: [
-      { label: "01 가기 전과 첫 방문", relation: "요청을 결정으로 좁히고 옆자리에서 실제 절차를 봅니다.", concepts: ["field-first-visit-four-people", "field-twelve-week-allocation"] },
-      { label: "02 접근과 첫 실데이터", relation: "좁게 신청해 열고, 열린 날 일치율을 잽니다.", concepts: ["field-access-narrow-pincer", "field-first-data-throwaway-validation"] },
-      { label: "03 예외와 시범", relation: "정답 사례를 늘려 유형을 풀고 제안부터 맡깁니다.", concepts: ["field-exception-type-reporting", "field-autonomy-widening"] },
-      { label: "04 넘기기", relation: "내부 담당이 직접 변경하는 것으로 인계를 시험합니다.", concepts: ["field-handoff-five-bundles"] },
+      { label: "01 가기 전과 첫 방문", relation: "요청을 결정으로 좁히고 옆자리에서 실제 절차를 본다.", concepts: ["field-first-visit-four-people", "field-twelve-week-allocation"] },
+      { label: "02 접근과 첫 실데이터", relation: "좁게 신청해 열고, 열린 날 일치율을 잰다.", concepts: ["field-access-narrow-pincer", "field-first-data-throwaway-validation"] },
+      { label: "03 예외와 시범", relation: "정답 사례를 늘려 유형을 풀고 제안부터 맡긴다.", concepts: ["field-exception-type-reporting", "field-autonomy-widening"] },
+      { label: "04 넘기기", relation: "내부 담당이 직접 변경하는 것으로 인계를 시험한다.", concepts: ["field-handoff-five-bundles"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "발주 1,200건 중 정규화 뒤 1,092건이 맞았습니다. 일치율과 남은 건수, 그리고 남은 건수의 구성을 쓰세요.",
+        question: "발주 1,200건 중 정규화 뒤 1,092건이 맞았다. 일치율과 남은 건수, 그리고 남은 건수의 구성을 써 보자.",
         answerChecklist: ["1,092 ÷ 1,200 = 91.0%", "1,200 − 1,092 = 108건", "세트 품번 64건 + 단종 대체 44건 = 108건"],
         sectionId: "first-data",
         requiredConcepts: ["field-first-data-throwaway-validation"],
       },
       {
         level: "basic",
-        question: "입고 예정일이 9999-12-31인 발주가 72건입니다. 전체 1,200건 중 비율은 얼마이고, 이 값을 그대로 약속 납기와 비교하면 어떻게 판정되나요?",
+        question: "입고 예정일이 9999-12-31인 발주가 72건이다. 전체 1,200건 중 비율은 얼마이고, 이 값을 그대로 약속 납기와 비교하면 어떻게 판정될까?",
         answerChecklist: ["72 ÷ 1,200 = 6%", "9999-12-31이 약속 납기보다 늦어 72건이 전부 지연으로 판정", "미정과 지연을 구별하는 별도 처리가 필요"],
         sectionId: "first-data",
         requiredConcepts: ["field-first-data-throwaway-validation"],
       },
       {
         level: "basic",
-        question: "정답 사례 60건 중 22건이 틀렸고 금지 공급사 5건을 코드 검사로 풀었다면 정답률은 어떻게 변하나요?",
+        question: "정답 사례 60건 중 22건이 틀렸고 금지 공급사 5건을 코드 검사로 풀었다면 정답률은 어떻게 변할까?",
         answerChecklist: ["38 ÷ 60 = 63.3%", "(38 + 5) ÷ 60 = 71.7%", "세트 품번 9건과 부분 입고 8건이 남음"],
         sectionId: "exceptions",
         requiredConcepts: ["field-exception-type-reporting"],
       },
       {
         level: "basic",
-        question: "제안 29건 중 9건, 근거 표를 붙인 뒤 33건 중 24건이 승인됐을 때 두 승인율과 기준 70% 충족 여부를 구하세요.",
+        question: "제안 29건 중 9건, 근거 표를 붙인 뒤 33건 중 24건이 승인됐을 때 두 승인율과 기준 70% 충족 여부를 구해 보자.",
         answerChecklist: ["9 ÷ 29 = 31.0%", "24 ÷ 33 = 72.7%", "기준 70% 충족, 다만 근거 표 열람 기록도 함께 확인"],
         sectionId: "pilot",
         requiredConcepts: ["field-autonomy-widening"],
       },
       {
         level: "basic",
-        question: "SO-1042/2의 대체 발주를 마루씰(7일, 18,500원)로 하면 도착일과 추가 비용은 얼마인가요? 기존 청솔정밀 단가는 15,000원, 수량 40개, 오늘은 01-05, 출하 후 도착까지 2일입니다.",
+        question: "SO-1042/2의 대체 발주를 마루씰(7일, 18,500원)로 하면 도착일과 추가 비용은 얼마일까? 기존 청솔정밀 단가는 15,000원, 수량 40개, 오늘은 01-05, 출하 후 도착까지 2일이다.",
         answerChecklist: ["01-05 + 7일 = 01-12 입고, + 2일 = 01-14, 약속 01-15 이내", "40 × (18,500 − 15,000) = 140,000원", "해오름부품은 심사 중이라 제외"],
         sectionId: "pilot",
         requiredConcepts: ["field-autonomy-widening"],
       },
       {
         level: "basic",
-        question: "인계 때 엔지니어가 넘기는 다섯 묶음을 쓰고, 마지막 주에 인계가 되었는지를 어떻게 시험하는지 설명하세요.",
+        question: "인계 때 엔지니어가 넘기는 다섯 묶음을 쓰고, 마지막 주에 인계가 되었는지를 어떻게 시험하는지 설명해 보자.",
         answerChecklist: ["결정 기록, 정답 사례와 채점 스크립트, 대응표와 소유자, 고장 절차서, 규칙 변경 확인자의 이름", "내부 담당이 엔지니어 없이 규칙을 고치고 정답 사례를 다시 돌림", "반출 형식을 계약에 적음"],
         sectionId: "handoff",
         requiredConcepts: ["field-handoff-five-bundles"],
       },
       {
         level: "advanced",
-        question: "접근이 4주 더 늦게(7주차 수요일) 열리면 이 12주의 어느 장면이 밀리고 무엇을 포기해야 하는지 논하세요. 한 필자의 8~12주 시범 일화를 연결하세요.",
+        question: "접근이 4주 더 늦게(7주차 수요일) 열리면 이 12주의 어느 장면이 밀리고 무엇을 포기해야 할까? 한 필자의 8~12주 시범 일화를 연결해 논해 보자.",
         answerChecklist: ["첫 실데이터와 정답 사례, 시범 운영이 뒤로 밀림", "표본으로 준비할 수 있는 일(용어, 검증 코드, 정답 후보)을 앞당김", "마지막 주에 시연만 만들게 되는 일화와의 연결", "신청 범위를 좁혀 협상 수고를 줄이는 선택"],
         sectionId: "access",
         requiredConcepts: ["field-access-narrow-pincer", "field-twelve-week-allocation"],
       },
       {
         level: "advanced",
-        question: "승인율 72.7%가 기준을 넘었는데도 자동 써 넣기를 켜기 전에 8주차 권한 점검을 따로 두는 이유와, 승인율이 추천의 정확성을 보증하지 못하는 이유를 설명하세요.",
+        question: "승인율 72.7%가 기준을 넘었는데도 자동 써 넣기를 켜기 전에 8주차 권한 점검을 따로 두는 이유와, 승인율이 추천의 정확성을 보증하지 못하는 이유를 설명해 보자.",
         answerChecklist: ["서비스 계정이 일단 넓게 받은 권한(취소·정보 수정)을 가진 것이 점검에서 드러남", "써 넣기를 켜면 실수의 영향이 커지므로 권한을 초안 생성 하나와 한도, 지연 확정으로 줄임", "승인은 담당자가 눌렀다는 사실일 뿐이라 실제 입고일 대조가 필요"],
         sectionId: "permissions",
         requiredConcepts: ["field-autonomy-widening"],
       },
       {
         level: "advanced",
-        question: "영업팀장이 납기 회신 메일 자동화를, 재무가 재고 평가 보고서를 요청했습니다. 범위를 막는 입장과 반기는 입장을 각각 근거와 함께 쓰고, 이 글의 12주가 어디에 가까운지 판단하세요.",
+        question: "영업팀장이 납기 회신 메일 자동화를, 재무가 재고 평가 보고서를 요청했다. 범위를 막는 입장과 반기는 입장을 각각 근거와 함께 쓰고, 이 글의 12주가 어디에 가까운지 판단해 보자.",
         answerChecklist: ["범위 확대를 해결할 문제가 더 있다는 신호로 반기고 워크플로 단위로 과금한 임원의 주장(회사 쪽)", "모든 요청에 예라고 하면 닳아 없어진다며 거절 조건을 하나로 둔 필자", "범위 문서로 합의해 하나는 다음 결정으로, 하나는 밖으로 정리", "과금 구조와 한 쪽 범위 문서 유무에 따라 답이 달라짐"],
         sectionId: "disagreements",
         requiredConcepts: ["field-twelve-week-allocation"],
       },
       {
         level: "advanced",
-        question: "엔지니어가 한 시간 만에 만든 일치율 검사가 제품 기능이 되는 길과 현장에 남는 길을 비교하고, 남을 때의 비용을 이 글의 인계와 종속 논의로 설명하세요.",
+        question: "엔지니어가 한 시간 만에 만든 일치율 검사가 제품 기능이 되는 길과 현장에 남는 길을 비교하고, 남을 때의 비용을 이 글의 인계와 종속 논의로 설명해 보자.",
         answerChecklist: ["제품화 이유 한 문단을 올리고 제품팀이 로드맵에서 답하는 양방향 통로", "올리지 않으면 임시 처리가 남아 지원 부담이 됨", "인계가 안 되면 아는 사람이 엔지니어 한 명뿐인 종속", "분석가의 70% 예측은 확정이 아닌 예측"],
         sectionId: "critique",
         requiredConcepts: ["field-handoff-five-bundles", "field-first-data-throwaway-validation"],
@@ -286819,153 +286819,153 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/tokenizer-adaptation-practice": {
     entryLevel: false,
     entryNote:
-      "한국어 계약 문서 600자가 영어 위주 어휘에서는 512칸의 38%만 보이는 장면에서 출발해, 내 용어와 문서로 토큰을 세고, 토큰을 더할 때 생기는 빈 줄을 채우고, 새로 학습할 때 정할 것을 작은 실험으로 확인합니다.",
+      "한국어 계약 문서 600자가 영어 위주 어휘에서는 512칸의 38%만 보이는 장면에서 출발해, 내 용어와 문서로 토큰을 세고, 토큰을 더할 때 생기는 빈 줄을 채우고, 새로 학습할 때 정할 것을 작은 실험으로 확인한다.",
     coreIdea:
-      "남의 토크나이저는 먼저 내 자료로 세어 보고, 대부분은 그대로 씁니다. 토큰을 더하면 임베딩 표에 학습된 적 없는 줄이 생겨 채우고 학습시킬 자료가 있을 때만 이득이며, 어휘를 통째로 바꾸면 번호와 줄의 대응이 깨져 모델을 다시 학습해야 합니다. 도구 판 번호를 함께 적습니다.",
+      "남의 토크나이저는 먼저 내 자료로 세어 보고, 대부분은 그대로 쓴다. 토큰을 더하면 임베딩 표에 학습된 적 없는 줄이 생기므로 채우고 학습시킬 자료가 있을 때만 이득이며, 어휘를 통째로 바꾸면 번호와 줄의 대응이 깨져 모델을 다시 학습해야 한다. 도구 판 번호를 함께 적는다.",
     assumedKnowledge: [
-      { id: "korean-token-efficiency-check", role: "후보 모델의 한국어 토큰 수를 센다는 앞 글의 확인을 내 용어와 문서로 넓힙니다." },
-      { id: "chat-template-five-minute-check", role: "특수 토큰과 채팅 템플릿 표지를 모델이 정한 대로 쓴다는 앞 글의 점검을 가정합니다." },
+      { id: "korean-token-efficiency-check", role: "후보 모델의 한국어 토큰 수를 센다는 앞 글의 확인을 내 용어와 문서로 넓힌다." },
+      { id: "chat-template-five-minute-check", role: "특수 토큰과 채팅 템플릿 표지를 모델이 정한 대로 쓴다는 앞 글의 점검을 가정한다." },
     ],
     introducedHere: [
-      { id: "own-corpus-token-count-procedure", role: "용어 200개와 문서 100건으로 후보를 세는 절차와 출력을 보입니다." },
-      { id: "context-window-truncation-share", role: "600자 문서가 512칸에서 38%만 보이는 계산을 보입니다." },
-      { id: "tokenizer-roundtrip-and-normalization-check", role: "NFD 22개 코드 포인트와 디코딩 결과로 왕복 검사를 보입니다." },
-      { id: "added-token-embedding-row", role: "Qwen3-8B 표 크기와 토큰 500개의 무게를 계산합니다." },
-      { id: "new-token-init-and-trainable-row", role: "mean_resizing과 trainable_token_indices의 역할을 소스로 확인합니다." },
-      { id: "when-not-to-add-tokens", role: "용어당 30번 등장하는 가정으로 더하지 않을 때를 판단합니다." },
-      { id: "new-tokenizer-training-choices", role: "글자 수준과 바이트 수준을 작은 학습으로 견줍니다." },
-      { id: "tokenizer-swap-id-row-mismatch", role: "번호 1234가 세 어휘에서 다른 조각임을 보입니다." },
+      { id: "own-corpus-token-count-procedure", role: "용어 200개와 문서 100건으로 후보를 세는 절차와 출력을 보인다." },
+      { id: "context-window-truncation-share", role: "600자 문서가 512칸에서 38%만 보이는 계산을 보인다." },
+      { id: "tokenizer-roundtrip-and-normalization-check", role: "NFD 22개 코드 포인트와 디코딩 결과로 왕복 검사를 보인다." },
+      { id: "added-token-embedding-row", role: "Qwen3-8B 표 크기와 토큰 500개의 무게를 계산한다." },
+      { id: "new-token-init-and-trainable-row", role: "mean_resizing과 trainable_token_indices의 역할을 소스로 확인한다." },
+      { id: "when-not-to-add-tokens", role: "용어당 30번 등장하는 가정으로 더하지 않을 때를 판단한다." },
+      { id: "new-tokenizer-training-choices", role: "글자 수준과 바이트 수준을 작은 학습으로 견준다." },
+      { id: "tokenizer-swap-id-row-mismatch", role: "번호 1234가 세 어휘에서 다른 조각임을 보인다." },
     ],
     conceptExplanations: [
       {
         id: "own-corpus-token-count-procedure",
         sectionId: "count",
-        intuition: "이삿짐을 트럭에 싣기 전에 내 짐을 직접 재 보는 것과 같습니다.",
-        workedExample: "용어 여섯 개의 평균이 GPT-2 15.5, Qwen3-8B 5.2, KLUE-RoBERTa 3.3토큰이고 글자당 2.26, 0.80, 0.54입니다.",
-        boundary: "용어 6개와 문장 3개(138자)는 모양을 보이는 표본입니다. 실제 판단은 문서 100건의 95% 분위수로 합니다.",
+        intuition: "이삿짐을 트럭에 싣기 전에 내 짐을 직접 재 보는 것과 같다.",
+        workedExample: "용어 여섯 개의 평균이 GPT-2 15.5, Qwen3-8B 5.2, KLUE-RoBERTa 3.3토큰이고 글자당 2.26, 0.80, 0.54다.",
+        boundary: "용어 6개와 문장 3개(138자)는 모양을 보이는 표본이다. 실제 판단은 문서 100건의 95% 분위수로 한다.",
       },
       {
         id: "context-window-truncation-share",
         sectionId: "overview",
-        intuition: "A4 한 장을 엽서에 옮겨 적으면 앞 몇 줄만 들어가는 것과 같습니다.",
-        workedExample: "600 × 2.26 = 1,356토큰이고 512 ÷ 2.26 = 약 226자라 226 ÷ 600 = 38%만 보입니다.",
-        boundary: "600자와 512토큰은 설명용 가정이고 비율은 세 문장에서 얻은 거친 값입니다.",
+        intuition: "A4 한 장을 엽서에 옮겨 적으면 앞 몇 줄만 들어가는 것과 같다.",
+        workedExample: "600 × 2.26 = 1,356토큰이고 512 ÷ 2.26 = 약 226자라 226 ÷ 600 = 38%만 보인다.",
+        boundary: "600자와 512토큰은 설명용 가정이고 비율은 세 문장에서 얻은 거친 값이다.",
       },
       {
         id: "tokenizer-roundtrip-and-normalization-check",
         sectionId: "roundtrip",
-        intuition: "편지를 암호로 바꿨다 풀었을 때 글자가 그대로인지 확인하는 일입니다.",
-        workedExample: "근저당권설정등기 8글자를 NFD로 바꾸면 22개이고 Qwen3-8B는 둘 다 8토큰이지만 디코딩은 NFC 원문과만 같습니다.",
-        boundary: "정규화 단계는 토크나이저마다 다르므로 tokenizer.json의 normalizer를 직접 확인합니다.",
+        intuition: "편지를 암호로 바꿨다 풀었을 때 글자가 그대로인지 확인하는 일이다.",
+        workedExample: "근저당권설정등기 8글자를 NFD로 바꾸면 22개이며, Qwen3-8B는 둘 다 8토큰이지만 디코딩은 NFC 원문과만 같다.",
+        boundary: "정규화 단계는 토크나이저마다 다르므로 tokenizer.json의 normalizer를 직접 확인한다.",
       },
       {
         id: "added-token-embedding-row",
         sectionId: "add",
-        intuition: "사물함 번호가 곧 토큰 번호여서 새 번호에는 빈 사물함이 필요합니다.",
-        workedExample: "151,936 − 151,669 = 267이라 토큰 2개는 들어가고, 500개는 152,169 − 151,936 = 233줄이 모자라며 500 × 4,096 × 2 = 4,096,000개가 늘어납니다.",
-        boundary: "config.json의 값을 읽은 것이고 이 서버에서 모델을 올려 확인하지 않았습니다.",
+        intuition: "사물함 번호가 곧 토큰 번호여서 새 번호에는 빈 사물함이 필요하다.",
+        workedExample: "151,936 − 151,669 = 267이라 토큰 2개는 들어가고, 500개는 152,169 − 151,936 = 233줄이 모자라며 500 × 4,096 × 2 = 4,096,000개가 늘어난다.",
+        boundary: "config.json의 값을 읽은 것이며 이 서버에서 모델을 올려 확인하지 않았다.",
       },
       {
         id: "new-token-init-and-trainable-row",
         sectionId: "init",
-        intuition: "새 학생에게 반 평균 점수를 임시로 주고 시작하는 것과 비슷합니다.",
-        workedExample: "resize_token_embeddings(..., mean_resizing=True)로 늘리고 LoraConfig(trainable_token_indices=[151669, 151670])로 새 줄만 학습합니다.",
-        boundary: "소스를 읽은 것이고 실행하지 않았으며 PEFT 0.22.0 배포판에 필드가 있는지는 확인하지 못했습니다.",
+        intuition: "새 학생에게 반 평균 점수를 임시로 주고 시작하는 것과 비슷하다.",
+        workedExample: "resize_token_embeddings(..., mean_resizing=True)로 늘리고 LoraConfig(trainable_token_indices=[151669, 151670])로 새 줄만 학습한다.",
+        boundary: "소스를 읽었을 뿐 실행하지 않았고 PEFT 0.22.0 배포판에 필드가 있는지는 확인하지 못했다.",
       },
       {
         id: "when-not-to-add-tokens",
         sectionId: "not-add",
-        intuition: "이미 아는 단어를 쪼개 쓰던 사람에게 새 약어 사전을 한 번에 외우게 하는 것과 같습니다.",
-        workedExample: "3,000 × 2 ÷ 200 = 용어당 30번(가정)이라 4,096차원 벡터를 정하기에는 신호가 적습니다.",
-        boundary: "건수와 횟수는 가정이며 실제로 줄이 쓸모 있게 되는 횟수는 확인하지 못했습니다.",
+        intuition: "이미 아는 단어를 쪼개 쓰던 사람에게 새 약어 사전을 한 번에 외우게 하는 것과 같다.",
+        workedExample: "3,000 × 2 ÷ 200 = 용어당 30번(가정)이라 4,096차원 벡터를 정하기에는 신호가 적다.",
+        boundary: "건수와 횟수는 가정이며 실제로 줄이 쓸모 있게 되는 횟수는 확인하지 못했다.",
       },
       {
         id: "new-tokenizer-training-choices",
         sectionId: "build",
-        intuition: "글자를 모르는 낱말이 나와도 바이트로 풀어 쓸 수 있는 사전과 모르는 말을 물음표로 적는 사전의 차이입니다.",
-        workedExample: "글자 수준은 낯선 문장에서 미등록 토큰 23개와 왕복 실패, 바이트 수준은 0개와 성공이며 요청 2,000은 204와 495에서 멈춥니다.",
-        boundary: "말뭉치가 가상 3,000문장이라 어휘가 일찍 멈춥니다. 실제로 필요한 말뭉치 규모는 확인하지 못했습니다.",
+        intuition: "글자를 모르는 낱말이 나와도 바이트로 풀어 쓸 수 있는 사전과, 모르는 말을 물음표로 적는 사전의 차이다.",
+        workedExample: "글자 수준은 낯선 문장에서 미등록 토큰 23개와 왕복 실패, 바이트 수준은 0개와 성공이며 요청 2,000은 204와 495에서 멈춘다.",
+        boundary: "말뭉치가 가상 3,000문장이라 어휘가 일찍 멈춘다. 실제로 필요한 말뭉치 규모는 확인하지 못했다.",
       },
       {
         id: "tokenizer-swap-id-row-mismatch",
         sectionId: "swap",
-        intuition: "도서관 청구기호를 새 방식으로 바꾸면 옛 번호표로는 엉뚱한 책을 꺼내 오는 것과 같습니다.",
-        workedExample: "번호 1234는 Qwen3-8B에서 Item, KLUE-RoBERTa에서 삭, GPT-2에서 put이고 법원은 Qwen3-8B 2토큰, KLUE 1토큰입니다.",
-        boundary: "겹치는 조각만 옮겨 오는 방법은 문서로 확인하지 못해 절차를 쓰지 않았습니다.",
+        intuition: "도서관 청구기호를 새 방식으로 바꾸면 옛 번호표로는 엉뚱한 책을 꺼내 오는 것과 같다.",
+        workedExample: "번호 1234는 Qwen3-8B에서 Item, KLUE-RoBERTa에서 삭, GPT-2에서 put이고 법원은 Qwen3-8B 2토큰, KLUE 1토큰이다.",
+        boundary: "겹치는 조각만 옮겨 오는 방법은 문서로 확인하지 못해 절차를 쓰지 않았다.",
       },
     ],
     conceptStages: [
-      { label: "01 세어 보기", relation: "내 용어와 문서의 토큰 수와 왕복을 확인합니다.", concepts: ["own-corpus-token-count-procedure", "context-window-truncation-share", "tokenizer-roundtrip-and-normalization-check"] },
-      { label: "02 더하기", relation: "새 토큰의 빈 줄과 초기화, 더하지 않을 때를 봅니다.", concepts: ["added-token-embedding-row", "new-token-init-and-trainable-row", "when-not-to-add-tokens"] },
-      { label: "03 새로 만들기", relation: "새 어휘를 학습할 때 정할 것과 바꾸면 깨지는 대응을 봅니다.", concepts: ["new-tokenizer-training-choices", "tokenizer-swap-id-row-mismatch"] },
+      { label: "01 세어 보기", relation: "내 용어와 문서의 토큰 수와 왕복을 확인한다.", concepts: ["own-corpus-token-count-procedure", "context-window-truncation-share", "tokenizer-roundtrip-and-normalization-check"] },
+      { label: "02 더하기", relation: "새 토큰의 빈 줄과 초기화, 더하지 않을 때를 본다.", concepts: ["added-token-embedding-row", "new-token-init-and-trainable-row", "when-not-to-add-tokens"] },
+      { label: "03 새로 만들기", relation: "새 어휘를 학습할 때 정할 것과 바꾸면 깨지는 대응을 본다.", concepts: ["new-tokenizer-training-choices", "tokenizer-swap-id-row-mismatch"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "글자당 2.26토큰인 어휘에서 600자 문서는 몇 토큰이고 512칸에는 몇 자, 몇 퍼센트가 보이나요?",
+        question: "글자당 2.26토큰인 어휘에서 600자 문서는 몇 토큰이고, 512칸에는 몇 자(몇 퍼센트)가 보이는가?",
         answerChecklist: ["600 × 2.26 = 1,356토큰", "512 ÷ 2.26 = 약 226자", "226 ÷ 600 = 약 38%"],
         sectionId: "overview",
         requiredConcepts: ["context-window-truncation-share"],
       },
       {
         level: "basic",
-        question: "세 문장(138자)이 GPT-2에서 312토큰, Qwen3-8B에서 110토큰일 때 글자당 토큰과 두 어휘의 비를 구하세요.",
+        question: "세 문장(138자)이 GPT-2에서 312토큰, Qwen3-8B에서 110토큰일 때 글자당 토큰과 두 어휘의 비를 구해 보자.",
         answerChecklist: ["312 ÷ 138 = 2.26", "110 ÷ 138 = 0.80", "312 ÷ 110 = 약 2.8배"],
         sectionId: "count",
         requiredConcepts: ["own-corpus-token-count-procedure"],
       },
       {
         level: "basic",
-        question: "표 vocab_size 151,936, 어휘 151,669일 때 토큰 300개를 더하면 표를 늘려야 하나요?",
+        question: "표 vocab_size 151,936, 어휘 151,669일 때 토큰 300개를 더하면 표를 늘려야 하는가?",
         answerChecklist: ["여유 줄 267", "151,669 + 300 = 151,969가 151,936보다 33줄 큼", "표를 늘려야 함"],
         sectionId: "add",
         requiredConcepts: ["added-token-embedding-row"],
       },
       {
         level: "basic",
-        question: "은닉 4,096에서 새 토큰 100개를 입력·출력 두 표에 더하면 매개변수가 몇 개 늘어나나요?",
+        question: "은닉 4,096에서 새 토큰 100개를 입력·출력 두 표에 더하면 매개변수가 몇 개 늘어나는가?",
         answerChecklist: ["100 × 4,096 × 2", "819,200개"],
         sectionId: "add",
         requiredConcepts: ["added-token-embedding-row"],
       },
       {
         level: "basic",
-        question: "학습 자료 2,000건에 용어가 문서당 평균 3번 나오고 용어 100개를 더하면 용어당 몇 번 등장하나요?",
+        question: "학습 자료 2,000건에 용어가 문서당 평균 3번 나오고 용어 100개를 더하면 용어당 몇 번 등장하는가?",
         answerChecklist: ["2,000 × 3 ÷ 100", "60번"],
         sectionId: "not-add",
         requiredConcepts: ["when-not-to-add-tokens"],
       },
       {
         level: "basic",
-        question: "은닉 256인 모델에서 어휘를 8,000에서 16,000으로 늘리면 임베딩 매개변수는 얼마에서 얼마가 되나요?",
+        question: "은닉 256인 모델에서 어휘를 8,000에서 16,000으로 늘리면 임베딩 매개변수는 얼마에서 얼마가 되는가?",
         answerChecklist: ["8,000 × 256 = 2,048,000", "16,000 × 256 = 4,096,000", "2,048,000개 증가"],
         sectionId: "build",
         requiredConcepts: ["new-tokenizer-training-choices"],
       },
       {
         level: "advanced",
-        question: "근저당권설정등기를 NFD로 쓴 자료를 Qwen3-8B 토크나이저에 넣으면 토큰 수와 디코딩 결과는 어떻게 되고 글자 위치를 쓰는 후처리에 무슨 영향이 있나요?",
+        question: "근저당권설정등기를 NFD로 쓴 자료를 Qwen3-8B 토크나이저에 넣으면 토큰 수와 디코딩 결과는 어떻게 되고, 글자 위치를 쓰는 후처리에는 무슨 영향이 있는가?",
         answerChecklist: ["코드 포인트 22개지만 정규화로 8토큰", "디코딩은 NFC 원문과 같고 입력 NFD와는 다름", "글자 단위 위치를 되돌려 쓰는 후처리는 어긋나므로 자료를 먼저 NFC로 통일"],
         sectionId: "roundtrip",
         requiredConcepts: ["tokenizer-roundtrip-and-normalization-check"],
       },
       {
         level: "advanced",
-        question: "LoRA로 새 토큰 두 개를 학습하려는데 어댑터에 표 전체를 싣지 않으려면 어떻게 하고 그 크기는 어떻게 다른가요?",
+        question: "LoRA로 새 토큰 두 개를 학습하려는데 어댑터에 표 전체를 싣지 않으려면 어떻게 하며, 그 크기는 어떻게 다른가?",
         answerChecklist: ["얼린 모델에서는 새 줄도 얼어 있어 학습되지 않음", "trainable_token_indices로 새 번호만 학습 대상에 넣음", "표 전체를 넣으면 두 표 합 약 2.49GB가 어댑터에 따라옴"],
         sectionId: "init",
         requiredConcepts: ["new-token-init-and-trainable-row"],
       },
       {
         level: "advanced",
-        question: "글자 수준 어휘와 바이트 수준 어휘에서 처음 보는 한자가 나오면 각각 어떤 일이 생기고 어떤 신호로 알 수 있나요?",
+        question: "글자 수준 어휘와 바이트 수준 어휘에서 처음 보는 한자가 나오면 각각 어떤 일이 생기고, 어떤 신호로 알 수 있는가?",
         answerChecklist: ["글자 수준은 미등록 토큰으로 바뀌고 왕복이 깨짐", "바이트 수준은 바이트 조각으로 풀려 왕복이 맞지만 토큰 수가 늘어남", "낯선 문장의 미등록 토큰 수와 왕복 검사로 확인"],
         sectionId: "build",
         requiredConcepts: ["new-tokenizer-training-choices", "tokenizer-roundtrip-and-normalization-check"],
       },
       {
         level: "advanced",
-        question: "KLUE-RoBERTa 토크나이저를 Qwen3-8B 모델에 그대로 붙이면 왜 안 되고 현실적인 대안은 무엇인가요?",
+        question: "KLUE-RoBERTa 토크나이저를 Qwen3-8B 모델에 그대로 붙이면 왜 안 되고, 현실적인 대안은 무엇인가?",
         answerChecklist: ["번호가 가리키는 임베딩 줄이 다른 조각의 줄(1234는 Item과 삭)", "표 크기도 다르고 위쪽 층도 어긋남", "어휘가 괜찮은 다른 기반 모델을 고르거나 토큰 몇 개만 더함"],
         sectionId: "swap",
         requiredConcepts: ["tokenizer-swap-id-row-mismatch"],
@@ -287116,158 +287116,158 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/korean-text-preprocessing": {
     entryLevel: false,
     entryNote:
-      "눈으로 같은 파일 이름이 같지 않다고 나오는 장면에서 시작해, 한글 한 글자의 완성형과 조합형을 토큰 수로 비교하고 학습과 서빙이 함께 쓸 정규화 함수, 언어 판별, 형태소 분석의 자리까지 직접 돌린 출력으로 따라갑니다.",
+      "눈으로 같은 파일 이름이 같지 않다고 나오는 장면에서 시작해, 한글 한 글자의 완성형과 조합형을 토큰 수로 비교하고 학습과 서빙이 함께 쓸 정규화 함수, 언어 판별, 형태소 분석의 자리까지 직접 돌린 출력으로 따라간다.",
     coreIdea:
-      "한국어 학습 자료는 NFC로 맞춘 한 함수를 학습과 서빙이 같이 쓰고, 비교할 때만 NFKC·공백 제거·금액 통일을 쓰며, 형태소 분석은 모델 입력이 아니라 어휘 검색 색인에만 둡니다.",
+      "한국어 학습 자료는 NFC로 맞춘 한 함수를 학습과 서빙이 같이 쓰고, 비교할 때만 NFKC·공백 제거·금액 통일을 쓰며, 형태소 분석은 모델 입력이 아니라 어휘 검색 색인에만 둔다.",
     assumedKnowledge: [
-      { id: "unicode-normalization", role: "NFC·NFD·NFKC의 정의를 알고 있다고 보고 한국어 자료에서 무엇을 고르는지로 이어 갑니다." },
-      { id: "tokenizer-pipeline-contract", role: "토크나이저의 normalizer와 special token 계약을 재사용하고 한글 파일을 열어 확인합니다." },
-      { id: "bm25-lexical-ranking", role: "낱말 단위 어휘 검색을 알고 있다고 보고 조사 때문에 어긋나는 곳과 분석기의 자리를 짚습니다." },
+      { id: "unicode-normalization", role: "NFC·NFD·NFKC의 정의를 알고 있다고 보고 한국어 자료에서 무엇을 고르는지로 이어 간다." },
+      { id: "tokenizer-pipeline-contract", role: "토크나이저의 normalizer와 special token 계약을 재사용하고 한글 파일을 열어 확인한다." },
+      { id: "bm25-lexical-ranking", role: "낱말 단위 어휘 검색을 알고 있다고 보고 조사 때문에 어긋나는 곳과 분석기의 자리를 짚는다." },
     ],
     introducedHere: [
-      { id: "korean-nfc-first-and-token-count", role: "한 글자 3바이트 대 9바이트와 같은 문장 39 대 111토큰으로 NFC를 첫 줄에 두는 이유를 소개합니다." },
-      { id: "nfkc-for-compare-keys-not-training-text", role: "NFKC가 접는 문자와 ㅋㅋㅋ의 함정, 비교 열쇠에만 쓰는 규칙을 소개합니다." },
-      { id: "normalize-function-shared-by-training-and-serving", role: "정규화 함수 한 개와 멱등 확인, 남길 것과 학습·서빙 공유 규칙을 소개합니다." },
-      { id: "paragraph-hangul-ratio-language-check", role: "문단 단위 한글 비율 판별과 NFC 뒤 판별의 순서를 소개합니다." },
-      { id: "korean-six-issues-compare-time-handling", role: "띄어쓰기, 초성체, 혼용, 조사, 문체, 숫자 표기 여섯 가지의 처리 표와 문체 비율·금액 통일을 소개합니다." },
-      { id: "morphological-analysis-only-for-lexical-paths", role: "형태소 분석이 필요한 네 경우와 근저당권이 쪼개지는 Kiwi 출력, 사용자 사전을 소개합니다." },
-      { id: "parsed-document-text-cleanup-for-training", role: "머리말·쪽 번호 제거와 끊긴 줄 잇기 등 학습용 정리 다섯을 소개합니다." },
+      { id: "korean-nfc-first-and-token-count", role: "한 글자 3바이트 대 9바이트와 같은 문장 39 대 111토큰으로 NFC를 첫 줄에 두는 이유를 소개한다." },
+      { id: "nfkc-for-compare-keys-not-training-text", role: "NFKC가 접는 문자와 ㅋㅋㅋ의 함정, 비교 열쇠에만 쓰는 규칙을 소개한다." },
+      { id: "normalize-function-shared-by-training-and-serving", role: "정규화 함수 한 개와 멱등 확인, 남길 것과 학습·서빙 공유 규칙을 소개한다." },
+      { id: "paragraph-hangul-ratio-language-check", role: "문단 단위 한글 비율 판별과 NFC 뒤 판별의 순서를 소개한다." },
+      { id: "korean-six-issues-compare-time-handling", role: "띄어쓰기, 초성체, 혼용, 조사, 문체, 숫자 표기 여섯 가지의 처리 표와 문체 비율·금액 통일을 소개한다." },
+      { id: "morphological-analysis-only-for-lexical-paths", role: "형태소 분석이 필요한 네 경우와 근저당권이 쪼개지는 Kiwi 출력, 사용자 사전을 소개한다." },
+      { id: "parsed-document-text-cleanup-for-training", role: "머리말·쪽 번호 제거와 끊긴 줄 잇기 등 학습용 정리 다섯을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "korean-nfc-first-and-token-count",
         sectionId: "nfc",
-        intuition: "화면에서 같은 글자도 저장 모양이 둘이라 토크나이저는 둘을 다른 글로 읽습니다.",
-        workedExample: "글자 한은 NFC 1칸 3바이트, NFD 3칸 9바이트이고, 근저당권설정등기를 말소하였다는 43바이트 대 112바이트이며 GPT-2 토크나이저에서 39토큰 대 111토큰입니다.",
-        boundary: "토크나이저에 NFC가 내장된 Qwen2.5-0.5B 파일에서는 둘 다 11토큰이라 차이가 없고, 숫자는 이 두 파일과 이 문장의 값입니다.",
+        intuition: "화면에서 같은 글자도 저장 모양이 둘이라 토크나이저는 둘을 다른 글로 읽는다.",
+        workedExample: "글자 한은 NFC 1칸 3바이트, NFD 3칸 9바이트이며, 근저당권설정등기를 말소하였다는 43바이트 대 112바이트이고 GPT-2 토크나이저에서 39토큰 대 111토큰이다.",
+        boundary: "토크나이저에 NFC가 내장된 Qwen2.5-0.5B 파일에서는 둘 다 11토큰이라 차이가 없으며, 숫자는 이 두 파일과 이 문장의 값이다.",
       },
       {
         id: "nfkc-for-compare-keys-not-training-text",
         sectionId: "compat",
-        intuition: "모양이 비슷한 문자를 접어 주는 편리함이 대화체의 낱자까지 다른 코드로 바꿔 놓을 수 있습니다.",
-        workedExample: "NFKC는 ㈜한빛을 (주)한빛, 10㎏을 10kg으로 바꾸지만 ㅋㅋㅋ를 U+110F 세 개로 바꾸고 Qwen 토큰이 7에서 10으로 늘어납니다.",
-        boundary: "비교 열쇠는 원문을 바꾸지 않고 옆에 계산하는 값일 때만 안전하며, 수식·단위가 중요한 분야는 표본을 보고 정합니다.",
+        intuition: "모양이 비슷한 문자를 접어 주는 편리함이 대화체의 낱자까지 다른 코드로 바꿔 놓을 수 있다.",
+        workedExample: "NFKC는 ㈜한빛을 (주)한빛, 10㎏을 10kg으로 바꾸지만 ㅋㅋㅋ를 U+110F 세 개로 바꾸고 Qwen 토큰이 7에서 10으로 늘어난다.",
+        boundary: "비교 열쇠는 원문을 바꾸지 않고 옆에 계산하는 값일 때만 안전하며, 수식·단위가 중요한 분야는 표본을 보고 정한다.",
       },
       {
         id: "normalize-function-shared-by-training-and-serving",
         sectionId: "clean",
-        intuition: "자료를 만들 때와 서버가 받을 때 같은 걸러 주는 체를 쓰면 학습 때 못 본 모양의 글이 들어오지 않습니다.",
-        workedExample: "BOM, NBSP 둘, 폭 없는 공백, Windows 줄바꿈, 조합형이 섞인 57글자가 34글자의 NFC 문자열이 되고 다시 걸어도 같습니다.",
-        boundary: "변환된 다른 엔진이 토크나이저의 정규화를 이어받는지는 확인하지 못했습니다.",
+        intuition: "자료를 만들 때와 서버가 받을 때 같은 걸러 주는 체를 쓰면 학습 때 못 본 모양의 글이 들어오지 않는다.",
+        workedExample: "BOM, NBSP 둘, 폭 없는 공백, Windows 줄바꿈, 조합형이 섞인 57글자가 34글자의 NFC 문자열이 되고 다시 걸어도 같다.",
+        boundary: "변환된 다른 엔진이 토크나이저의 정규화를 이어받는지는 확인하지 못했다.",
       },
       {
         id: "paragraph-hangul-ratio-language-check",
         sectionId: "lang",
-        intuition: "문서 한 장에도 언어가 섞여 있어 문단마다 한글이 얼마나 되는지 세는 것이 가장 단순한 가르개입니다.",
-        workedExample: "한글 비율이 0.91인 문단은 한국어, 0.0인 영어 문단은 그 밖, 두 글자 OK는 판별하지 않으며 조합형 문단은 NFC 뒤에야 한국어가 됩니다.",
-        boundary: "임계값 0.3과 최소 길이 20은 설명용이고 전용 판별기의 현재 판은 확인하지 못했습니다.",
+        intuition: "문서 한 장에도 언어가 섞여 있어 문단마다 한글이 얼마나 되는지 세는 것이 가장 단순한 가르개다.",
+        workedExample: "한글 비율이 0.91인 문단은 한국어, 0.0인 영어 문단은 그 밖이고, 두 글자 OK는 판별하지 않으며 조합형 문단은 NFC 뒤에야 한국어가 된다.",
+        boundary: "임계값 0.3과 최소 길이 20은 설명용이며 전용 판별기의 현재 판은 확인하지 못했다.",
       },
       {
         id: "korean-six-issues-compare-time-handling",
         sectionId: "table",
-        intuition: "학습 입력은 사용자가 실제로 쓰는 모양 그대로 두고 채점과 중복 판정에서만 맞춰 비교합니다.",
-        workedExample: "3천만 원, 30,000,000원, 3000만원은 모두 30,000,000으로 바꿔 비교하고, 6문장의 끝맺음은 합쇼체 2·해요체 3·한다체 1입니다.",
-        boundary: "끝맺음 규칙은 간단한 접미 검사라 예외가 있고 6문장은 직접 만든 가상 자료입니다.",
+        intuition: "학습 입력은 사용자가 실제로 쓰는 모양 그대로 두고 채점과 중복 판정에서만 맞춰 비교한다.",
+        workedExample: "3천만 원, 30,000,000원, 3000만원은 모두 30,000,000으로 바꿔 비교하고, 6문장의 끝맺음은 합쇼체 2·해요체 3·한다체 1이다.",
+        boundary: "끝맺음 규칙은 간단한 접미 검사라 예외가 있고 6문장은 직접 만든 가상 자료다.",
       },
       {
         id: "morphological-analysis-only-for-lexical-paths",
         sectionId: "morph",
-        intuition: "낱말로 찾는 검색은 조사가 붙은 낱말을 뿌리로 나눠야 맞지만 서브워드 모델은 미리 나눈 글을 낯설어합니다.",
-        workedExample: "Kiwi 0.26.0 기본 모델은 근저당권을 근저당과 권으로 나눠 네 문장에서 일치가 0건이고 사용자 사전에 더하면 네 문장 중 둘이 일치하지만 붙여 쓴 첫 문장은 여전히 쪼개집니다.",
-        boundary: "한 분석기의 한 기본 모델에서의 출력이고 분석기의 라이선스와 유지 상태는 확인하지 못했습니다.",
+        intuition: "낱말로 찾는 검색은 조사가 붙은 낱말을 뿌리로 나눠야 맞지만 서브워드 모델은 미리 나눈 글을 낯설어한다.",
+        workedExample: "Kiwi 0.26.0 기본 모델은 근저당권을 근저당과 권으로 나눠 네 문장에서 일치가 0건이다. 사용자 사전에 더하면 네 문장 중 둘이 일치하지만 붙여 쓴 첫 문장은 여전히 쪼개진다.",
+        boundary: "한 분석기의 한 기본 모델에서의 출력이며 분석기의 라이선스와 유지 상태는 확인하지 못했다.",
       },
       {
         id: "parsed-document-text-cleanup-for-training",
         sectionId: "parsing",
-        intuition: "사람은 깨진 줄바꿈을 건너뛰고 읽지만 모델은 그대로 따라 쓰므로 학습 자료에서는 더 깨끗이 합니다.",
-        workedExample: "가상의 3쪽에서 세 쪽에 모두 나온 머리말과 쪽 번호를 지우고 문장부호로 끝나지 않는 줄을 이으면 세 줄의 완결된 문단이 남습니다.",
-        boundary: "규칙은 문서마다 어긋나므로 몇 쪽을 직접 읽어 확인하고 파서 선택은 문서 파싱 글이 다룹니다.",
+        intuition: "사람은 깨진 줄바꿈을 건너뛰고 읽지만 모델은 그대로 따라 쓰므로 학습 자료에서는 더 깨끗이 한다.",
+        workedExample: "가상의 3쪽에서 세 쪽에 모두 나온 머리말과 쪽 번호를 지우고 문장부호로 끝나지 않는 줄을 이으면 세 줄의 완결된 문단이 남는다.",
+        boundary: "규칙은 문서마다 어긋나므로 몇 쪽을 직접 읽어 확인하며 파서 선택은 문서 파싱 글이 다룬다.",
       },
     ],
     conceptStages: [
       {
         label: "01 눈으로 같은 글",
-        relation: "조합형과 완성형, NFKC의 함정을 토큰 수와 함께 봅니다.",
+        relation: "조합형과 완성형, NFKC의 함정을 토큰 수와 함께 본다.",
         concepts: ["korean-nfc-first-and-token-count", "nfkc-for-compare-keys-not-training-text"],
       },
       {
         label: "02 한 함수로",
-        relation: "정규화 함수와 문단 단위 언어 판별을 순서와 함께 정합니다.",
+        relation: "정규화 함수와 문단 단위 언어 판별을 순서와 함께 정한다.",
         concepts: ["normalize-function-shared-by-training-and-serving", "paragraph-hangul-ratio-language-check"],
       },
       {
         label: "03 한국어의 몫",
-        relation: "여섯 가지 문제와 형태소 분석의 자리, 문서 정리를 봅니다.",
+        relation: "여섯 가지 문제와 형태소 분석의 자리, 문서 정리를 본다.",
         concepts: ["korean-six-issues-compare-time-handling", "morphological-analysis-only-for-lexical-paths", "parsed-document-text-cleanup-for-training"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "한글 글자 한을 NFC와 NFD로 적을 때 코드 칸 수와 UTF-8 바이트 수를 쓰세요.",
+        question: "한글 글자 한을 NFC와 NFD로 적을 때 코드 칸 수와 UTF-8 바이트 수를 써 보자.",
         answerChecklist: ["NFC 1칸 3바이트(U+D55C)", "NFD 3칸 9바이트(U+1112, U+1161, U+11AB)"],
         sectionId: "nfc",
         requiredConcepts: ["korean-nfc-first-and-token-count"],
       },
       {
         level: "basic",
-        question: "근저당권설정등기를 말소하였다(15자)를 NFC와 NFD로 적으면 UTF-8 바이트는 각각 얼마이고 몇 배가 되나요?",
+        question: "근저당권설정등기를 말소하였다(15자)를 NFC와 NFD로 적으면 UTF-8 바이트는 각각 얼마이고 몇 배가 되는가?",
         answerChecklist: ["NFC 43바이트, NFD 112바이트", "112 ÷ 43 ≈ 2.6배", "글자 수는 15에서 38"],
         sectionId: "nfc",
         requiredConcepts: ["korean-nfc-first-and-token-count"],
       },
       {
         level: "basic",
-        question: "normalizer가 없는 바이트 토크나이저(GPT-2)와 NFC가 내장된 토크나이저(Qwen2.5-0.5B)에서 같은 문장을 NFC·NFD로 넣을 때 토큰 수와 확인 방법을 쓰세요.",
+        question: "normalizer가 없는 바이트 토크나이저(GPT-2)와 NFC가 내장된 토크나이저(Qwen2.5-0.5B)에서 같은 문장을 NFC·NFD로 넣을 때 토큰 수와 확인 방법을 써 보자.",
         answerChecklist: ["GPT-2는 39 대 111, Qwen은 11 대 11", "tokenizer.json의 normalizer 항목을 열어 NFC가 걸려 있는지 본다", "그래도 학습 자료 만들기의 첫 줄에 NFC를 둔다"],
         sectionId: "nfc",
         requiredConcepts: ["korean-nfc-first-and-token-count"],
       },
       {
         level: "basic",
-        question: "NFKC가 ㈜한빛, 제①항, 10㎏, m², …, ㅋㅋㅋ를 각각 무엇으로 바꾸는지 쓰세요.",
+        question: "NFKC가 ㈜한빛, 제①항, 10㎏, m², …, ㅋㅋㅋ를 각각 무엇으로 바꾸는지 써 보자.",
         answerChecklist: ["(주)한빛, 제1항, 10kg, m2, ...", "ㅋㅋㅋ는 조합용 초성 ᄏᄏᄏ(U+110F)"],
         sectionId: "compat",
         requiredConcepts: ["nfkc-for-compare-keys-not-training-text"],
       },
       {
         level: "basic",
-        question: "한글 비율 규칙(임계 0.3, 최소 길이 20)으로 한국어 문단, 영어 문단, OK 두 글자, 조합형 한국어 문단을 판별하면 각각 무엇이 나오나요?",
+        question: "한글 비율 규칙(임계 0.3, 최소 길이 20)으로 한국어 문단, 영어 문단, OK 두 글자, 조합형 한국어 문단을 판별하면 각각 무엇이 나오는가?",
         answerChecklist: ["한국어 문단은 비율 0.91로 한국어", "영어 문단은 0.0으로 그 밖", "OK는 짧아 판별 안 함", "조합형은 0.0으로 그 밖이고 NFC 뒤에 한국어"],
         sectionId: "lang",
         requiredConcepts: ["paragraph-hangul-ratio-language-check"],
       },
       {
         level: "basic",
-        question: "3천만 원, 30,000,000원, 3000만원을 정답 비교용으로 통일한 값과 이 처리를 쓰는 곳을 쓰세요.",
+        question: "3천만 원, 30,000,000원, 3000만원을 정답 비교용으로 통일한 값과 이 처리를 쓰는 곳을 써 보자.",
         answerChecklist: ["모두 30,000,000", "평가의 정답 비교(정규화한 값으로 비교)", "학습 입력은 바꾸지 않음"],
         sectionId: "table",
         requiredConcepts: ["korean-six-issues-compare-time-handling"],
       },
       {
         level: "advanced",
-        question: "학습 본문에는 NFC만 걸고 중복 열쇠에는 NFKC를 거는 이유를 ㅋㅋㅋ 예로 설명하세요.",
+        question: "학습 본문에는 NFC만 걸고 중복 열쇠에는 NFKC를 거는 이유를 ㅋㅋㅋ 예로 설명해 보자.",
         answerChecklist: ["NFKC는 낱자 ㅋ(U+314B)을 조합용 초성(U+110F)으로 바꿔 토큰도 달라진다(Qwen 7에서 10)", "열쇠는 원문을 바꾸지 않고 옆에 계산하는 값이라 손실이 학습에 닿지 않는다", "그래서 비교에만 NFKC"],
         sectionId: "compat",
         requiredConcepts: ["nfkc-for-compare-keys-not-training-text"],
       },
       {
         level: "advanced",
-        question: "정규화 함수를 학습과 서빙이 같이 써야 하는 이유와 멱등을 확인하는 이유, 그리고 변환한 다른 엔진에서 확인할 것을 쓰세요.",
+        question: "정규화 함수를 학습과 서빙이 같이 써야 하는 이유와 멱등을 확인하는 이유, 그리고 변환한 다른 엔진에서 확인할 것을 써 보자.",
         answerChecklist: ["한쪽에만 걸면 학습 때 못 본 모양의 글이 서빙에서 들어오는 분포 차이", "토크나이저에 이미 NFC가 내장되어도 두 번 걸려 값이 같아야 안전", "조합형 입력 한 건을 넣어 완성형과 같은 결과인지 서빙할 모양으로 확인"],
         sectionId: "serving",
         requiredConcepts: ["normalize-function-shared-by-training-and-serving"],
       },
       {
         level: "advanced",
-        question: "근저당권을 질의로 한 어휘 검색이 Kiwi 기본 모델에서 일치하지 않는 이유와 사용자 사전 뒤의 결과, 남는 한계를 쓰세요.",
+        question: "근저당권을 질의로 한 어휘 검색이 Kiwi 기본 모델에서 일치하지 않는 이유와 사용자 사전 뒤의 결과, 남는 한계를 써 보자.",
         answerChecklist: ["근저당과 권으로 쪼개져 네 문장 모두 불일치", "사용자 사전에 더하면 네 문장 중 둘(을·이가 붙은 문장)이 일치", "붙여 쓴 근저당권설정등기를 문장은 여전히 쪼개져 결과를 눈으로 확인하고 색인과 질의에 같은 분석기와 사전을 쓴다"],
         sectionId: "morph",
         requiredConcepts: ["morphological-analysis-only-for-lexical-paths"],
       },
       {
         level: "advanced",
-        question: "서브워드 토크나이저 모델의 입력에 형태소 분석을 쓰지 않는 이유와 필요한 네 경우를 쓰세요.",
+        question: "서브워드 토크나이저 모델의 입력에 형태소 분석을 쓰지 않는 이유와 필요한 네 경우를 써 보자.",
         answerChecklist: ["모델이 사전학습에서 본 적 없는 방식으로 미리 쪼갠 글을 넣으면 어긋난다", "어휘 검색 색인, 낱말 빈도·핵심어, 겹침 지표 평가, 전통 기계학습 피처", "공백으로 자르면 조사 때문에 겹침이 낮게 나온다"],
         sectionId: "morph",
         requiredConcepts: ["morphological-analysis-only-for-lexical-paths", "korean-six-issues-compare-time-handling"],
@@ -287277,174 +287277,174 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/adapter-export-and-serving": {
     entryLevel: false,
     entryNote:
-      "학습 직후 78점이던 모델이 서버에서 74.5점이 나온 장면에서 시작해, 어댑터를 합치는 길과 얹어 두는 길을 명령과 작은 숫자로 따라가고, 서빙할 모양 그대로 다시 재서 합격시키는 순서까지 닫습니다.",
+      "학습 직후 78점이던 모델이 서버에서 74.5점이 나온 장면에서 시작해, 어댑터를 합치는 길과 얹어 두는 길을 명령과 작은 숫자로 따라가고, 서빙할 모양 그대로 다시 재서 합격시키는 순서까지 닫는다.",
     coreIdea:
-      "어댑터는 합쳐 한 모델로 내보내거나 기반에 얹은 채로 서빙할 수 있고 어느 길이든 변환·양자화·템플릿·생성 설정이 점수를 흔들 수 있어서, 내보낸 모양 그대로 같은 평가셋을 다시 풀어 합격선을 넘는지 본 뒤에야 올렸다고 말할 수 있습니다.",
+      "어댑터는 합쳐 한 모델로 내보내거나 기반에 얹은 채로 서빙할 수 있고 어느 길이든 변환·양자화·템플릿·생성 설정이 점수를 흔들 수 있어서, 내보낸 모양 그대로 같은 평가셋을 다시 풀어 합격선을 넘는지 본 뒤에야 올렸다고 말할 수 있다.",
     assumedKnowledge: [
-      { id: "lora-merge-equivalence", role: "합쳐도 같은 출력이 나온다는 동치를 재사용하고 운영 기준을 더합니다." },
-      { id: "lora-requantization-boundary", role: "양자화한 위에 합치지 않는다는 경계를 재사용하고 명령 순서로 옮깁니다." },
-      { id: "multi-lora-serving-and-adapter-switching", role: "한 엔진에 어댑터 여럿을 올리는 내부 구조를 알고 있다고 보고 서버 옵션으로 이어 갑니다." },
-      { id: "registry-deployment-version-parity", role: "레지스트리와 배포의 판 일치를 재사용하고 어댑터 한 벌의 기록으로 줄입니다." },
-      { id: "model-update-cadence-and-knowledge-freshness", role: "갱신 주기의 원리를 재사용하고 신호 표로 옮깁니다." },
-      { id: "gguf-k-quant-super-block", role: "Q4_K 블록의 크기를 재사용해 GGUF 파일 크기를 견적합니다." },
+      { id: "lora-merge-equivalence", role: "합쳐도 같은 출력이 나온다는 동치를 재사용하고 운영 기준을 더한다." },
+      { id: "lora-requantization-boundary", role: "양자화한 위에 합치지 않는다는 경계를 재사용하고 명령 순서로 옮긴다." },
+      { id: "multi-lora-serving-and-adapter-switching", role: "한 엔진에 어댑터 여럿을 올리는 내부 구조를 알고 있다고 보고 서버 옵션으로 이어 간다." },
+      { id: "registry-deployment-version-parity", role: "레지스트리와 배포의 판 일치를 재사용하고 어댑터 한 벌의 기록으로 줄인다." },
+      { id: "model-update-cadence-and-knowledge-freshness", role: "갱신 주기의 원리를 재사용하고 신호 표로 옮긴다." },
+      { id: "gguf-k-quant-super-block", role: "Q4_K 블록의 크기를 재사용해 GGUF 파일 크기를 견적한다." },
     ],
     introducedHere: [
-      { id: "adapter-merge-or-keep-separate-choice", role: "합칠지 얹어 둘지를 저장·되돌리기·미리 확인할 것으로 고르는 표를 소개합니다." },
-      { id: "adapter-folder-parameter-size-estimate", role: "어댑터 폴더 구성과 13,631,488개·약 26MiB 견적을 손으로 따라갑니다." },
-      { id: "merge-order-and-half-precision-rounding", role: "merge_and_unload 사용법과 2x2 손 계산, bfloat16 반올림 표를 소개합니다." },
-      { id: "gguf-convert-then-quantize-commands", role: "convert_hf_to_gguf, llama-quantize, convert_lora_to_gguf 명령의 모양을 소개합니다." },
-      { id: "engine-adapter-load-by-name", role: "vLLM과 llama.cpp 서버에 어댑터를 이름으로 올리는 옵션과 요청을 소개합니다." },
-      { id: "served-form-reevaluation-four-checks", role: "템플릿 대조, 멈춤, 세 지점 재평가, 생성 설정 점검을 156·155·149문항 예로 소개합니다." },
-      { id: "adapter-version-bundle-and-rollback", role: "한 벌의 판 기록 파일과 이름으로 되돌리는 법을 소개합니다." },
-      { id: "retrain-trigger-by-signal", role: "달력 대신 신호로 재학습을 거는 조건 표를 소개합니다." },
+      { id: "adapter-merge-or-keep-separate-choice", role: "합칠지 얹어 둘지를 저장·되돌리기·미리 확인할 것으로 고르는 표를 소개한다." },
+      { id: "adapter-folder-parameter-size-estimate", role: "어댑터 폴더 구성과 13,631,488개·약 26MiB 견적을 손으로 따라간다." },
+      { id: "merge-order-and-half-precision-rounding", role: "merge_and_unload 사용법과 2x2 손 계산, bfloat16 반올림 표를 소개한다." },
+      { id: "gguf-convert-then-quantize-commands", role: "convert_hf_to_gguf, llama-quantize, convert_lora_to_gguf 명령의 모양을 소개한다." },
+      { id: "engine-adapter-load-by-name", role: "vLLM과 llama.cpp 서버에 어댑터를 이름으로 올리는 옵션과 요청을 소개한다." },
+      { id: "served-form-reevaluation-four-checks", role: "템플릿 대조, 멈춤, 세 지점 재평가, 생성 설정 점검을 156·155·149문항 예로 소개한다." },
+      { id: "adapter-version-bundle-and-rollback", role: "한 벌의 판 기록 파일과 이름으로 되돌리는 법을 소개한다." },
+      { id: "retrain-trigger-by-signal", role: "달력 대신 신호로 재학습을 거는 조건 표를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "adapter-merge-or-keep-separate-choice",
         sectionId: "choose",
-        intuition: "어댑터를 가중치에 영영 더해 버리면 편하지만 되돌릴 수 없고, 따로 두면 번거로워도 바꿔 끼울 수 있습니다.",
-        workedExample: "8B 모델은 16비트로 약 16GB라서 어댑터마다 합친 모델을 두면 16GB씩 늘지만, 얹어 두면 26MiB쯤인 어댑터만 늘어납니다.",
-        boundary: "vLLM 문서의 오버헤드가 작다는 서술은 문서의 주장이라 내 어댑터와 트래픽에서 지연을 직접 재야 합니다.",
+        intuition: "어댑터를 가중치에 영영 더해 버리면 편하지만 되돌릴 수 없고, 따로 두면 번거로워도 바꿔 끼울 수 있다.",
+        workedExample: "8B 모델은 16비트로 약 16GB라서 어댑터마다 합친 모델을 두면 16GB씩 늘지만, 얹어 두면 26MiB쯤인 어댑터만 늘어난다.",
+        boundary: "vLLM 문서의 오버헤드가 작다는 서술은 문서의 주장이라 내 어댑터와 트래픽에서 지연을 직접 재야 한다.",
       },
       {
         id: "adapter-folder-parameter-size-estimate",
         sectionId: "adapter-files",
-        intuition: "어댑터는 행렬 두 장을 모듈마다 붙이는 것이라 모듈 수와 랭크만 알면 크기를 미리 셀 수 있습니다.",
-        workedExample: "q는 16×4,096 + 4,096×16 = 131,072, k·v는 각 81,920, o는 131,072라 한 층 425,984, 32층 13,631,488개이고 2바이트면 약 26MiB입니다.",
-        boundary: "층 수와 차원은 설명용 가상 값이고 실제 모델의 대상 모듈과 키·값 차원에 따라 다릅니다.",
+        intuition: "어댑터는 행렬 두 장을 모듈마다 붙이는 것이라 모듈 수와 랭크만 알면 크기를 미리 셀 수 있다.",
+        workedExample: "q는 16×4,096 + 4,096×16 = 131,072, k·v는 각 81,920, o는 131,072라 한 층 425,984, 32층 13,631,488개이고 2바이트면 약 26MiB다.",
+        boundary: "층 수와 차원은 설명용 가상 값이고 실제 모델의 대상 모듈과 키·값 차원에 따라 다르다.",
       },
       {
         id: "merge-order-and-half-precision-rounding",
         sectionId: "merge",
-        intuition: "합쳐도 수학상 같은 결과이지만 16비트에 저장할 때 반올림이 끼어 아주 작은 변화는 사라지거나 부풀 수 있습니다.",
-        workedExample: "W=I, 랭크 1, 배율 2에서 합친 W′=[[2, 2], [−0.5, 0]]이고 x=[1, 1]의 출력은 [4, −0.5]로 따로 계산한 값과 같습니다. 1.0에 0.001을 더해 bfloat16에 저장하면 1.0입니다.",
-        boundary: "PEFT가 실제로 어떤 정밀도로 더하는지는 열어 보지 못했고, 표는 산수일 뿐 품질 손실의 크기가 아닙니다.",
+        intuition: "합쳐도 수학상 같은 결과이지만 16비트에 저장할 때 반올림이 끼어 아주 작은 변화는 사라지거나 부풀 수 있다.",
+        workedExample: "W=I, 랭크 1, 배율 2에서 합친 W′=[[2, 2], [−0.5, 0]]이고 x=[1, 1]의 출력은 [4, −0.5]로 따로 계산한 값과 같다. 1.0에 0.001을 더해 bfloat16에 저장하면 1.0이다.",
+        boundary: "PEFT가 실제로 어떤 정밀도로 더하는지는 열어 보지 못했고, 표는 산수일 뿐 품질 손실의 크기가 아니다.",
       },
       {
         id: "gguf-convert-then-quantize-commands",
         sectionId: "gguf",
-        intuition: "먼저 파일 형식을 바꾸고 그다음에 비트 수를 줄이는 두 번의 작업이라, 줄이기는 항상 16비트 파일에서 시작합니다.",
-        workedExample: "Q4_K 블록 가중치당 4.5비트를 8B에 곱하면 80억 × 4.5 ÷ 8 ≈ 4.5GB로 파일 크기의 하한입니다.",
-        boundary: "명령은 문서의 모양이고 실행하지 않았으며, 변환이 채팅 템플릿을 어떻게 옮기는지는 확인하지 못했습니다.",
+        intuition: "먼저 파일 형식을 바꾸고 그다음에 비트 수를 줄이는 두 번의 작업이라, 줄이기는 항상 16비트 파일에서 시작한다.",
+        workedExample: "Q4_K 블록 가중치당 4.5비트를 8B에 곱하면 80억 × 4.5 ÷ 8 ≈ 4.5GB로 파일 크기의 하한이다.",
+        boundary: "명령은 문서의 모양이고 실행하지 않았으며, 변환이 채팅 템플릿을 어떻게 옮기는지는 확인하지 못했다.",
       },
       {
         id: "engine-adapter-load-by-name",
         sectionId: "engines",
-        intuition: "서버에 어댑터를 이름표를 달아 올려 두면 요청이 이름으로 어느 어댑터를 쓸지 고릅니다.",
-        workedExample: "vllm serve에 --enable-lora --lora-modules legal-qa-v2=경로 --max-lora-rank 16을 주면 요청의 model에 legal-qa-v2를 쓸 수 있습니다.",
-        boundary: "옵션 이름과 기본값은 main 브랜치 문서 기준이고 --max-loras의 현재 기본값은 확인하지 못했습니다. 런타임 적재는 보안 경고가 붙어 있습니다.",
+        intuition: "서버에 어댑터를 이름표를 달아 올려 두면 요청이 이름으로 어느 어댑터를 쓸지 고른다.",
+        workedExample: "vllm serve에 --enable-lora --lora-modules legal-qa-v2=경로 --max-lora-rank 16을 주면 요청의 model에 legal-qa-v2를 쓸 수 있다.",
+        boundary: "옵션 이름과 기본값은 main 브랜치 문서 기준이고 --max-loras의 현재 기본값은 확인하지 못했다. 런타임 적재는 보안 경고가 붙어 있다.",
       },
       {
         id: "served-form-reevaluation-four-checks",
         sectionId: "verify",
-        intuition: "학습 직후 점수는 서빙할 모양의 점수가 아니라서 올릴 파일에서 같은 시험을 다시 풀어야 합니다.",
-        workedExample: "200문항에서 156, 155, 149를 맞히면 합격선 150문항에 1문항 모자라고, 병합본만 맞힌 10개와 Q4만 맞힌 4개의 이항 양측 확률은 0.180입니다.",
-        boundary: "점수와 문항 수는 설명용 가정입니다. vLLM 서버 쪽 템플릿을 문자열로 보여 주는 엔드포인트는 확인하지 못했습니다.",
+        intuition: "학습 직후 점수는 서빙할 모양의 점수가 아니라서 올릴 파일에서 같은 시험을 다시 풀어야 한다.",
+        workedExample: "200문항에서 156, 155, 149를 맞히면 합격선 150문항에 1문항 모자라고, 병합본만 맞힌 10개와 Q4만 맞힌 4개의 이항 양측 확률은 0.180이다.",
+        boundary: "점수와 문항 수는 설명용 가정이다. vLLM 서버 쪽 템플릿을 문자열로 보여 주는 엔드포인트는 확인하지 못했다.",
       },
       {
         id: "adapter-version-bundle-and-rollback",
         sectionId: "versions",
-        intuition: "무엇이 바뀌었는지 한 파일에 적어 두면 점수가 달라졌을 때 거슬러 올라갈 수 있고, 옛 판을 남기면 이름만 바꿔 되돌립니다.",
-        workedExample: "legal-qa-v1과 legal-qa-v2를 함께 올려 두고 요청이 부르는 이름을 v1로 바꾸면 되돌리기가 끝납니다.",
-        boundary: "엔진 안에서 요청 일부만 새 판으로 나누는 기능은 열어 본 문서에서 찾지 못했고 앞단에서 이름을 고르는 방식으로 적었습니다.",
+        intuition: "무엇이 바뀌었는지 한 파일에 적어 두면 점수가 달라졌을 때 거슬러 올라갈 수 있고, 옛 판을 남기면 이름만 바꿔 되돌린다.",
+        workedExample: "legal-qa-v1과 legal-qa-v2를 함께 올려 두고 요청이 부르는 이름을 v1로 바꾸면 되돌리기가 끝난다.",
+        boundary: "엔진 안에서 요청 일부만 새 판으로 나누는 기능은 열어 본 문서에서 찾지 못했고 앞단에서 이름을 고르는 방식으로 적었다.",
       },
       {
         id: "retrain-trigger-by-signal",
         sectionId: "retrain",
-        intuition: "달력은 바뀐 것이 없어도 울리지만 신호는 바뀐 것이 있을 때만 울립니다.",
-        workedExample: "회귀 묶음에 새 실패가 20건 쌓이거나 표본 검수 점수가 합격선 아래로 내려가면 재학습을 검토합니다(가정).",
-        boundary: "표의 숫자는 모두 설명용 가정이라 서비스마다 기준 문서에 자기 값을 적어야 합니다.",
+        intuition: "달력은 바뀐 것이 없어도 울리지만 신호는 바뀐 것이 있을 때만 울린다.",
+        workedExample: "회귀 묶음에 새 실패가 20건 쌓이거나 표본 검수 점수가 합격선 아래로 내려가면 재학습을 검토한다(가정).",
+        boundary: "표의 숫자는 모두 설명용 가정이라 서비스마다 기준 문서에 자기 값을 적어야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 합칠까 얹을까",
-        relation: "두 길을 고르는 기준과 어댑터 폴더의 크기를 손으로 셉니다.",
+        relation: "두 길을 고르는 기준과 어댑터 폴더의 크기를 손으로 센다.",
         concepts: ["adapter-merge-or-keep-separate-choice", "adapter-folder-parameter-size-estimate"],
       },
       {
         label: "02 합치고 변환하기",
-        relation: "병합 순서와 반올림, GGUF 변환과 양자화 명령을 따라갑니다.",
+        relation: "병합 순서와 반올림, GGUF 변환과 양자화 명령을 따라간다.",
         concepts: ["merge-order-and-half-precision-rounding", "gguf-convert-then-quantize-commands"],
       },
       {
         label: "03 올리고 다시 재기",
-        relation: "엔진에 이름으로 올리고 서빙할 모양으로 네 가지를 점검합니다.",
+        relation: "엔진에 이름으로 올리고 서빙할 모양으로 네 가지를 점검한다.",
         concepts: ["engine-adapter-load-by-name", "served-form-reevaluation-four-checks"],
       },
       {
         label: "04 기록과 되돌리기",
-        relation: "한 벌의 기록으로 되돌리고 신호로 재학습을 겁니다.",
+        relation: "한 벌의 기록으로 되돌리고 신호로 재학습을 건다.",
         concepts: ["adapter-version-bundle-and-rollback", "retrain-trigger-by-signal"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "층 32개, 은닉 4,096, 키·값 투영 출력 1,024인 모델에 랭크 16으로 q, k, v, o 어댑터를 붙일 때 매개변수 수와 16비트 크기를 구하세요.",
+        question: "층 32개, 은닉 4,096, 키·값 투영 출력 1,024인 모델에 랭크 16으로 q, k, v, o 어댑터를 붙이면 매개변수 수와 16비트 크기는 얼마인가?",
         answerChecklist: ["q와 o는 각 16×4,096 + 4,096×16 = 131,072", "k와 v는 각 16×4,096 + 1,024×16 = 81,920", "한 층 425,984, 32층 13,631,488개, 2바이트로 약 27.3MB(26MiB)"],
         sectionId: "adapter-files",
         requiredConcepts: ["adapter-folder-parameter-size-estimate"],
       },
       {
         level: "basic",
-        question: "W가 단위행렬, 랭크 1, 배율 2, B=[0.5, −0.25]ᵀ, A=[1, 2]일 때 합친 W′와 x=[1, 1]에 대한 출력을 구하고 따로 계산한 값과 견주세요.",
+        question: "W가 단위행렬, 랭크 1, 배율 2, B=[0.5, −0.25]ᵀ, A=[1, 2]일 때 합친 W′와 x=[1, 1]에 대한 출력은 무엇이며, 따로 계산한 값과 같은가?",
         answerChecklist: ["BA=[[0.5, 1], [−0.25, −0.5]], 배율을 곱하면 [[1, 2], [−0.5, −1]]", "W′=[[2, 2], [−0.5, 0]], W′x=[4, −0.5]", "Wx=[1, 1]에 2·B(Ax)=[3, −1.5]를 더해도 [4, −0.5]"],
         sectionId: "merge",
         requiredConcepts: ["merge-order-and-half-precision-rounding"],
       },
       {
         level: "basic",
-        question: "bfloat16(간격 2⁻⁷=0.0078125)과 float16(간격 약 0.000977)에 가중치 1.0 + 0.001을 저장하면 각각 얼마가 되고 이 산수가 말하는 것은 무엇인가요?",
+        question: "bfloat16(간격 2⁻⁷=0.0078125)과 float16(간격 약 0.000977)에 가중치 1.0 + 0.001을 저장하면 각각 얼마가 되며, 이 산수가 말하는 것은 무엇인가?",
         answerChecklist: ["bfloat16은 1.0으로 변화가 사라짐", "float16은 1.0009765625", "합친 모델의 출력이 합치기 전과 어긋날 수 있어 병합 뒤 평가를 다시 함"],
         sectionId: "merge",
         requiredConcepts: ["merge-order-and-half-precision-rounding"],
       },
       {
         level: "basic",
-        question: "8B 모델을 Q4_K 블록(256개 가중치에 144바이트)으로 줄이면 파일 크기의 하한은 얼마이고 실제는 왜 더 클 수 있나요?",
+        question: "8B 모델을 Q4_K 블록(256개 가중치에 144바이트)으로 줄이면 파일 크기의 하한은 얼마이고 실제는 왜 더 클 수 있는가?",
         answerChecklist: ["144 × 8 ÷ 256 = 4.5비트, 80억 × 4.5 ÷ 8 ≈ 4.5GB", "k-양자화는 텐서마다 종류를 섞는 혼합이 기본이라 더 클 수 있음"],
         sectionId: "gguf",
         requiredConcepts: ["gguf-convert-then-quantize-commands"],
       },
       {
         level: "basic",
-        question: "학습 직후 156, 병합 155, Q4_K_M 149문항이고 합격선이 150문항(200문항의 75퍼센트)일 때 판정과 다음 행동을 쓰세요.",
+        question: "학습 직후 156, 병합 155, Q4_K_M 149문항이고 합격선이 150문항(200문항의 75퍼센트)일 때 판정과 다음 행동은 무엇인가?",
         answerChecklist: ["Q4_K_M은 1문항 모자라 불합격이고 합격선은 낮추지 않음", "양자화에서 6문항이 빠졌으니 Q5_K_M처럼 한 칸 위 파일로 같은 시험을 다시 풂", "판정은 서빙할 모양의 파일에 붙음"],
         sectionId: "verify",
         requiredConcepts: ["served-form-reevaluation-four-checks"],
       },
       {
         level: "basic",
-        question: "vLLM에서 어댑터를 이름 legal-qa-v2로 올리는 시작 명령과 그 어댑터로 요청하는 방법을 쓰세요.",
+        question: "vLLM에서 어댑터를 이름 legal-qa-v2로 올리는 시작 명령과 그 어댑터로 요청하는 방법은 무엇인가?",
         answerChecklist: ["vllm serve <기반> --enable-lora --lora-modules legal-qa-v2=<경로> --max-lora-rank <가장 큰 랭크>", "요청 본문의 model 자리에 legal-qa-v2", "모델 목록에 기반 모델과 어댑터 이름이 나란히 나오는지 확인"],
         sectionId: "engines",
         requiredConcepts: ["engine-adapter-load-by-name"],
       },
       {
         level: "advanced",
-        question: "4비트로 학습한 어댑터를 병합할 때 왜 4비트 위에 바로 합치지 않고 16비트 원본을 쓰는지, 그리고 줄이고 싶을 때 순서를 쓰세요.",
+        question: "4비트로 학습한 어댑터를 병합할 때 4비트 위에 바로 합치지 않고 16비트 원본을 쓰는 까닭은 무엇이며, 줄이고 싶을 때의 순서는 어떻게 되는가?",
         answerChecklist: ["양자화 가중치에 병합하면 풀고 더하고 다시 양자화하며 반복 시 반올림 오차가 쌓일 수 있음(PEFT 문서)", "16비트 원본에 병합 → 저장 → 따로 양자화 → 평가", "양자화한 결과는 별도 산출물로 다루고 점수를 다시 잼"],
         sectionId: "merge",
         requiredConcepts: ["merge-order-and-half-precision-rounding", "gguf-convert-then-quantize-commands"],
       },
       {
         level: "advanced",
-        question: "병합본만 맞힌 문항 10개, Q4_K_M만 맞힌 문항 4개일 때 짝 비교의 양측 확률을 구하고 그래도 불합격인 이유를 설명하세요.",
+        question: "병합본만 맞힌 문항 10개, Q4_K_M만 맞힌 문항 4개일 때 짝 비교의 양측 확률은 얼마이며, 그래도 불합격인 까닭은 무엇인가?",
         answerChecklist: ["엇갈린 14문항에서 4 대 10, 2 × (1+14+91+364+1001) ÷ 2¹⁴ ≈ 0.180", "5퍼센트 선을 넘지 못했으니 차이가 우연일 수 있음", "그래도 합격선은 학습 전에 정한 규칙이라 74.5는 불합격이고 낮추지 않음"],
         sectionId: "verify",
         requiredConcepts: ["served-form-reevaluation-four-checks"],
       },
       {
         level: "advanced",
-        question: "학습 때 잰 점수와 서빙 점수가 다를 때 템플릿, 멈춤, 생성 설정을 각각 어떻게 확인하는지 쓰세요.",
+        question: "학습 때 잰 점수와 서빙 점수가 다를 때 템플릿, 멈춤, 생성 설정은 각각 어떻게 확인하는가?",
         answerChecklist: ["llama-server의 /apply-template가 돌려주는 prompt 문자열을 학습 쪽 문자열과 글자 단위로 대조, vLLM은 모델 폴더의 chat_template 파일 해시를 학습 쪽과 대조", "/completion의 stop_type(eos·limit·word)에서 limit의 비율", "평가 때 temperature와 최대 생성 길이, 정지 문자열을 기록해 서빙 요청에 같은 값을 명시"],
         sectionId: "verify",
         requiredConcepts: ["served-form-reevaluation-four-checks"],
       },
       {
         level: "advanced",
-        question: "운영에서 어댑터 v2에 문제가 생겼을 때 load_inplace로 교체해 온 서버와 이름에 판을 넣어 둘을 함께 올려 둔 서버의 되돌리기를 비교하세요.",
+        question: "운영에서 어댑터 v2에 문제가 생겼을 때 load_inplace로 교체해 온 서버와 이름에 판을 넣어 둘을 함께 올려 둔 서버의 되돌리기는 어떻게 다른가?",
         answerChecklist: ["load_inplace는 같은 이름을 새 가중치로 바꾸고 옛 판을 서버에서 지워서 옛 폴더가 따로 남아 있어야 함", "판이 다른 두 이름을 함께 올려 두면 요청이 부르는 이름만 바꿔 되돌림", "런타임 적재는 문서가 격리된 신뢰 환경에서만 쓰라고 경고"],
         sectionId: "versions",
         requiredConcepts: ["adapter-version-bundle-and-rollback", "engine-adapter-load-by-name"],
@@ -287454,144 +287454,144 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/forward-deployed-engineering-role": {
     entryLevel: false,
     entryNote:
-      "47쪽 요구서가 질문 하나로 줄어든 일화와 가상 부품 유통사의 15일 지연·140,000원 손계산에서 시작해, 이 직무의 책임이 공고에 어떻게 적히는지, 비슷한 직무와 어디서 갈리는지, 현장에서 푼 것이 제품이 되는 길과 그 비판을 따라갑니다.",
+      "47쪽 요구서가 질문 하나로 줄어든 일화와 가상 부품 유통사의 15일 지연·140,000원 손계산에서 시작해, 이 직무의 책임이 공고에 어떻게 적히는지, 비슷한 직무와 어디서 갈리는지, 현장에서 푼 것이 제품이 되는 길과 그 비판을 따라간다.",
     coreIdea:
-      "현장 배치 엔지니어의 일은 화면을 만드는 것이 아니라 요구서 뒤의 결정을 찾아 고객 환경에서 풀고, 고객 한 곳을 위한 임시 해결을 제품팀의 일반 기능으로 돌려보내는 것입니다. 이 환류가 끊기면 컨설팅과 구분되지 않으며, 직무를 가르는 기준은 운영 코드, 고객 결과, 환류 세 가지입니다.",
+      "현장 배치 엔지니어의 일은 화면을 만드는 것이 아니라 요구서 뒤의 결정을 찾아 고객 환경에서 풀고, 고객 한 곳을 위한 임시 해결을 제품팀의 일반 기능으로 돌려보내는 것이다. 이 환류가 끊기면 컨설팅과 구분되지 않으며, 직무를 가르는 기준은 운영 코드, 고객 결과, 환류 세 가지다.",
     assumedKnowledge: [
-      { id: "deploy-change-approval-lightweight", role: "고객 환경에 변경을 올릴 때 누가 어떤 기준으로 승인하는지 알고 있다고 보고 읽습니다." },
+      { id: "deploy-change-approval-lightweight", role: "고객 환경에 변경을 올릴 때 누가 어떤 기준으로 승인하는지 알고 있다고 보고 읽는다." },
     ],
     introducedHere: [
-      { id: "forward-deployed-engineer-role", role: "직무의 정의와 공고 세 곳의 공통 책임을 소개합니다." },
-      { id: "fde-decision-behind-the-request", role: "47쪽 요구서와 지표 12개 요청이 결정 하나로 줄어드는 일을 보입니다." },
-      { id: "fde-adjacent-role-three-tests", role: "인접 직무와 가르는 세 질문을 소개합니다." },
-      { id: "fde-engineer-strategist-pair", role: "델타와 에코의 짝과 작은 회사에서 한 사람이 둘을 겸하는 경우를 소개합니다." },
-      { id: "fde-gravel-to-highway-loop", role: "임시 해결이 일반 기능이 되는 순환과 끊긴 경우를 소개합니다." },
-      { id: "fde-growth-number-reading", role: "증가율과 설문 비율을 읽는 법을 손계산으로 보입니다." },
-      { id: "fde-consulting-drift-signals", role: "컨설팅으로 흐르는 신호와 일하는 쪽의 점검 질문을 소개합니다." },
+      { id: "forward-deployed-engineer-role", role: "직무의 정의와 공고 세 곳의 공통 책임을 소개한다." },
+      { id: "fde-decision-behind-the-request", role: "47쪽 요구서와 지표 12개 요청이 결정 하나로 줄어드는 일을 보인다." },
+      { id: "fde-adjacent-role-three-tests", role: "인접 직무와 가르는 세 질문을 소개한다." },
+      { id: "fde-engineer-strategist-pair", role: "델타와 에코의 짝과 작은 회사에서 한 사람이 둘을 겸하는 경우를 소개한다." },
+      { id: "fde-gravel-to-highway-loop", role: "임시 해결이 일반 기능이 되는 순환과 끊긴 경우를 소개한다." },
+      { id: "fde-growth-number-reading", role: "증가율과 설문 비율을 읽는 법을 손계산으로 보인다." },
+      { id: "fde-consulting-drift-signals", role: "컨설팅으로 흐르는 신호와 일하는 쪽의 점검 질문을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "forward-deployed-engineer-role",
         sectionId: "duties",
-        intuition: "고객 안에 들어가 풀고 풀면서 배운 것을 제품에 돌려주는 직무입니다.",
-        workedExample: "Palantir·OpenAI·Anthropic 공고 세 곳이 모두 고객 환경 안의 운영 코드, 운영 채택과 업무 영향, 현장에서 배운 것의 환류를 적고 출장은 25%·50%·25%입니다.",
-        boundary: "공고는 회사가 그린 이상형이지 한 주의 실제 모습이 아닙니다. 같은 이름이 회사마다 다른 일을 가리킵니다.",
+        intuition: "고객 안에 들어가 풀고 풀면서 배운 것을 제품에 돌려주는 직무다.",
+        workedExample: "Palantir·OpenAI·Anthropic 공고 세 곳이 모두 고객 환경 안의 운영 코드, 운영 채택과 업무 영향, 현장에서 배운 것의 환류를 적고 출장은 25%·50%·25%다.",
+        boundary: "공고는 회사가 그린 이상형이지 한 주의 실제 모습이 아니다. 같은 이름이 회사마다 다른 일을 가리킨다.",
       },
       {
         id: "fde-decision-behind-the-request",
         sectionId: "overview",
-        intuition: "요구서가 아니라 그 정보를 받은 사람이 월요일 아침에 하는 일을 먼저 묻습니다.",
-        workedExample: "SO-1042 두 번째 줄은 1월 28일 입고 + 2일 = 1월 30일 도착이라 약속 1월 15일보다 15일 늦고, 마루씰 대체 발주는 1월 5일 + 7일 + 2일 = 1월 14일 도착에 추가 비용 40 × (18,500 − 15,000) = 140,000원입니다.",
-        boundary: "47쪽 요구서와 네 시간 알림은 강연 요약 페이지로 읽은 본인의 말이고 검증할 수 없습니다. 다온부품유통의 숫자는 모두 가정입니다.",
+        intuition: "요구서가 아니라 그 정보를 받은 사람이 월요일 아침에 하는 일을 먼저 묻는다.",
+        workedExample: "SO-1042 두 번째 줄은 1월 28일 입고 + 2일 = 1월 30일 도착이라 약속 1월 15일보다 15일 늦고, 마루씰 대체 발주는 1월 5일 + 7일 + 2일 = 1월 14일 도착에 추가 비용 40 × (18,500 − 15,000) = 140,000원이다.",
+        boundary: "47쪽 요구서와 네 시간 알림은 강연 요약 페이지로 읽은 본인의 말이고 검증할 수 없다. 다온부품유통의 숫자는 모두 가정이다.",
       },
       {
         id: "fde-adjacent-role-three-tests",
         sectionId: "neighbors",
-        intuition: "이름이 같아도 운영 코드, 결과 책임, 환류 세 가지로 일을 가릅니다.",
-        workedExample: "영업 엔지니어는 시연과 계약 성사, 컨설턴트는 고객이 쓴 명세대로의 납품, 솔루션 아키텍트는 설계와 조언에 머물러 세 질문 중 일부만 해당합니다.",
-        boundary: "이웃 직무의 실태는 회사마다 달라 표의 칸을 일반화하면 안 되고, 한 글(2026-03)은 구분이 줄었다고 평가합니다.",
+        intuition: "이름이 같아도 운영 코드, 결과 책임, 환류 세 가지로 일을 가른다.",
+        workedExample: "영업 엔지니어는 시연과 계약 성사, 컨설턴트는 고객이 쓴 명세대로의 납품, 솔루션 아키텍트는 설계와 조언에 머물러 세 질문 중 일부만 해당한다.",
+        boundary: "이웃 직무의 실태는 회사마다 달라 표의 칸을 일반화하면 안 되고, 한 글(2026-03)은 구분이 줄었다고 평가한다.",
       },
       {
         id: "fde-engineer-strategist-pair",
         sectionId: "pair",
-        intuition: "어떤 문제를 풀지 정하는 사람과 빠르게 만들어 보이는 사람이 짝으로 일합니다.",
-        workedExample: "맥그루는 에코(내장 분석가·계정 담당)와 델타(소프트웨어 엔지니어)를 말하고 설문 24명에서 발견 80%라는 네 사람은 운영 코드를 쓰지 않고 구축 80%라는 네 사람은 썼습니다.",
-        boundary: "대담은 자동 받아쓰기 대본으로 읽었고 설문은 24명이라 저자도 패턴이지 증명이 아니라고 밝혔습니다.",
+        intuition: "어떤 문제를 풀지 정하는 사람과 빠르게 만들어 보이는 사람이 짝으로 일한다.",
+        workedExample: "맥그루는 에코(내장 분석가·계정 담당)와 델타(소프트웨어 엔지니어)를 말하고, 설문 24명에서 발견 80%라는 네 사람은 운영 코드를 쓰지 않고 구축 80%라는 네 사람은 썼다.",
+        boundary: "대담은 자동 받아쓰기 대본으로 읽었고 설문은 24명이라 저자도 패턴이지 증명이 아니라고 밝혔다.",
       },
       {
         id: "fde-gravel-to-highway-loop",
         sectionId: "road",
-        intuition: "현장은 자갈길을 내고 제품팀은 그중 쓸모 있는 길을 포장합니다.",
-        workedExample: "한 회사 글은 시제품 14개 중 2개를 접고 3개를 제품팀으로 옮겼다고 하고, 설문에서는 운영 코드를 쓰는 17명 중 핵심 제품에 합쳐진다는 응답이 4명, 고객 전용에 남는다는 응답이 9명입니다.",
-        boundary: "환류가 있다는 사례는 회사가 자기 프로그램을 설명한 글이고 반대 증거는 작은 표본입니다. 어느 쪽도 평균을 뜻하지 않습니다.",
+        intuition: "현장은 자갈길을 내고 제품팀은 그중 쓸모 있는 길을 포장한다.",
+        workedExample: "한 회사 글은 시제품 14개 중 2개를 접고 3개를 제품팀으로 옮겼다고 하고, 설문에서는 운영 코드를 쓰는 17명 중 핵심 제품에 합쳐진다는 응답이 4명, 고객 전용에 남는다는 응답이 9명이다.",
+        boundary: "환류가 있다는 사례는 회사가 자기 프로그램을 설명한 글이고 반대 증거는 작은 표본이다. 어느 쪽도 평균을 뜻하지 않는다.",
       },
       {
         id: "fde-growth-number-reading",
         sectionId: "numbers",
-        intuition: "퍼센트 증가를 배수로 바꾸고 두 증가율이 서로 맞는지 확인합니다.",
-        workedExample: "5,230% 높다는 1 + 52.3 = 53.3배, 729%는 8.29배라서 중간(2025-04) 수준은 53.3 ÷ 8.29 ≈ 6.4배입니다. 17명 중 4명은 4 ÷ 17 = 23.5%이고 한 명이 약 6%p입니다.",
-        boundary: "두 증가율은 KDnuggets가 Indeed 자료를 인용한 값이고 원 자료는 열지 못했습니다. 새 수요와 직함만 바뀐 공고를 이 숫자로 가를 수 없습니다.",
+        intuition: "퍼센트 증가를 배수로 바꾸고 두 증가율이 서로 맞는지 확인한다.",
+        workedExample: "5,230% 높다는 1 + 52.3 = 53.3배, 729%는 8.29배라서 중간(2025-04) 수준은 53.3 ÷ 8.29 ≈ 6.4배다. 17명 중 4명은 4 ÷ 17 = 23.5%이고 한 명이 약 6%p다.",
+        boundary: "두 증가율은 KDnuggets가 Indeed 자료를 인용한 값이고 원 자료는 열지 못했다. 새 수요와 직함만 바뀐 공고를 이 숫자로 가를 수 없다.",
       },
       {
         id: "fde-consulting-drift-signals",
         sectionId: "critique",
-        intuition: "환류가 끊기고 고객의 역량이 늘지 않으면 이름과 달리 컨설팅입니다.",
-        workedExample: "24명 설문에서 7명은 인계 뒤에도 시스템이 자기 일로 남는다고, 12명은 한 주의 10% 넘게를 납품한 시스템 유지에 쓴다고 답했고 2년 뒤에도 같은 일을 할 것 같다는 사람은 4명입니다.",
-        boundary: "비판은 서로 다른 입장(회사 임원, 제품 전문가, 고객 쪽 필자, 일하는 사람)에서 나오고 표본이 작습니다. 점검 질문 셋은 이 글을 쓴 사람의 정리입니다.",
+        intuition: "환류가 끊기고 고객의 역량이 늘지 않으면 이름과 달리 컨설팅이다.",
+        workedExample: "24명 설문에서 7명은 인계 뒤에도 시스템이 자기 일로 남는다고, 12명은 한 주의 10% 넘게를 납품한 시스템 유지에 쓴다고 답했고 2년 뒤에도 같은 일을 할 것 같다는 사람은 4명이다.",
+        boundary: "비판은 서로 다른 입장(회사 임원, 제품 전문가, 고객 쪽 필자, 일하는 사람)에서 나오고 표본이 작다. 점검 질문 셋은 이 글을 쓴 사람의 정리다.",
       },
     ],
     conceptStages: [
-      { label: "01 요구서에서 결정으로", relation: "요구서 뒤의 결정을 찾는 것이 첫 일입니다.", concepts: ["fde-decision-behind-the-request"] },
-      { label: "02 직무와 이웃", relation: "공고가 적은 책임과 인접 직무를 가르는 질문을 봅니다.", concepts: ["forward-deployed-engineer-role", "fde-adjacent-role-three-tests", "fde-engineer-strategist-pair"] },
-      { label: "03 제품으로 돌아가는 길", relation: "임시 해결이 일반 기능이 되는 순환과 그 한계를 봅니다.", concepts: ["fde-gravel-to-highway-loop", "fde-growth-number-reading", "fde-consulting-drift-signals"] },
+      { label: "01 요구서에서 결정으로", relation: "요구서 뒤의 결정을 찾는 것이 첫 일이다.", concepts: ["fde-decision-behind-the-request"] },
+      { label: "02 직무와 이웃", relation: "공고가 적은 책임과 인접 직무를 가르는 질문을 본다.", concepts: ["forward-deployed-engineer-role", "fde-adjacent-role-three-tests", "fde-engineer-strategist-pair"] },
+      { label: "03 제품으로 돌아가는 길", relation: "임시 해결이 일반 기능이 되는 순환과 그 한계를 본다.", concepts: ["fde-gravel-to-highway-loop", "fde-growth-number-reading", "fde-consulting-drift-signals"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "다온부품유통의 SO-1042 두 번째 줄은 약속이 1월 15일이고 걸린 발주 7731이 1월 28일에 입고되며 출하에 2일이 걸립니다. 며칠 늦나요?",
+        question: "다온부품유통의 SO-1042 두 번째 줄은 약속이 1월 15일이고 걸린 발주 7731이 1월 28일에 입고되며 출하에 2일이 걸린다. 며칠 늦을까?",
         answerChecklist: ["1월 28일 + 2일 = 1월 30일 도착", "1월 30일 − 1월 15일 = 15일 지연", "숫자는 설명용 가정"],
         sectionId: "overview",
         requiredConcepts: ["fde-decision-behind-the-request"],
       },
       {
         level: "basic",
-        question: "오늘이 1월 5일이고 마루씰 리드타임이 7일, 출하 2일이면 도착일은 언제이고 약속을 지키나요? 청솔정밀 단가 15,000원, 마루씰 18,500원으로 40개를 옮기면 추가 비용은?",
+        question: "오늘이 1월 5일이고 마루씰 리드타임이 7일, 출하 2일이면 도착일은 언제이고 약속을 지킬까? 청솔정밀 단가 15,000원, 마루씰 18,500원으로 40개를 옮기면 추가 비용은 얼마일까?",
         answerChecklist: ["1월 5일 + 7일 + 2일 = 1월 14일, 1월 15일 안이라 지킴", "40 × (18,500 − 15,000) = 140,000원"],
         sectionId: "overview",
         requiredConcepts: ["fde-decision-behind-the-request"],
       },
       {
         level: "basic",
-        question: "FDE를 영업 엔지니어, 솔루션 아키텍트, 컨설턴트와 가르는 세 질문을 쓰고 영업 엔지니어에 적용해 보세요.",
+        question: "FDE를 영업 엔지니어, 솔루션 아키텍트, 컨설턴트와 가르는 세 질문을 쓰고 영업 엔지니어에 적용해 보자.",
         answerChecklist: ["운영 코드를 직접 쓰는가", "산출물이 아니라 고객 결과로 평가받는가", "현장에서 배운 것이 제품으로 돌아가는가", "영업 엔지니어는 시연·시제품과 계약 성사가 중심"],
         sectionId: "neighbors",
         requiredConcepts: ["fde-adjacent-role-three-tests"],
       },
       {
         level: "basic",
-        question: "자갈길과 포장 고속도로 비유에서 현장 엔지니어와 제품팀은 각각 무엇을 하고, 둘 사이의 선이 끊기면 어떻게 되나요?",
+        question: "자갈길과 포장 고속도로 비유에서 현장 엔지니어와 제품팀은 각각 무엇을 하고, 둘 사이의 선이 끊기면 어떻게 될까?",
         answerChecklist: ["현장은 한 고객용 임시 해결을 만듦", "제품팀은 다음 고객 다섯·열 곳에도 쓰이는 일반 기능으로 바꿈", "끊기면 고객마다 따로 만든 맞춤 해법만 쌓임"],
         sectionId: "road",
         requiredConcepts: ["fde-gravel-to-highway-loop"],
       },
       {
         level: "basic",
-        question: "'기준 시점보다 5,230% 높다'는 몇 배이고 '1년 전보다 729% 높다'는 몇 배인가요? 둘로 중간 시점을 역산해 보세요.",
+        question: "'기준 시점보다 5,230% 높다'는 몇 배이고 '1년 전보다 729% 높다'는 몇 배일까? 둘로 중간 시점을 역산해 보자.",
         answerChecklist: ["1 + 52.3 = 53.3배", "1 + 7.29 = 8.29배", "53.3 ÷ 8.29 ≈ 6.4배", "시작값이 작아서 배수가 크다는 해석"],
         sectionId: "numbers",
         requiredConcepts: ["fde-growth-number-reading"],
       },
       {
         level: "basic",
-        question: "델타와 에코는 각각 어떤 사람들이고, 작은 회사에서는 이 짝이 어떻게 바뀌나요?",
+        question: "델타와 에코는 각각 어떤 사람들이고, 작은 회사에서는 이 짝이 어떻게 바뀔까?",
         answerChecklist: ["에코는 고객 분야 출신의 내장 분석가·계정 담당", "델타는 빠르게 시제품을 만드는 소프트웨어 엔지니어", "작은 회사는 한 사람이 둘을 겸하고 설문에서는 발견 중심과 구축 중심으로 갈림"],
         sectionId: "pair",
         requiredConcepts: ["fde-engineer-strategist-pair"],
       },
       {
         level: "advanced",
-        question: "운영 코드를 쓰는 17명 중 4명은 제품에 합쳐지고 9명은 고객 전용이라고 답했습니다. 나머지와 비율을 구하고, 이 비율을 시장 전체로 늘려 읽으면 안 되는 이유를 쓰세요.",
+        question: "운영 코드를 쓰는 17명 중 4명은 제품에 합쳐지고 9명은 고객 전용이라고 답했다. 나머지와 비율을 구하고, 이 비율을 시장 전체로 늘려 읽으면 안 되는 이유를 써 보자.",
         answerChecklist: ["17 − 4 − 9 = 4명이 둘 다", "4 ÷ 17 = 23.5%, 9 ÷ 17 = 52.9%", "응답 한 명이 약 6%p", "표본이 24명이고 모집이 구독자와 지인 중심"],
         sectionId: "numbers",
         requiredConcepts: ["fde-growth-number-reading", "fde-gravel-to-highway-loop"],
       },
       {
         level: "advanced",
-        question: "같은 필자가 2025-08에는 OpenAI·Ramp의 FDE가 제품에 기여한다고 구분했다가 2026년에 평가를 고쳤습니다. 이 변화가 인접 직무 구분에 주는 뜻을 논하세요.",
+        question: "같은 필자가 2025-08에는 OpenAI·Ramp의 FDE가 제품에 기여한다고 구분했다가 2026년에 평가를 고쳤다. 이 변화가 인접 직무 구분에 주는 뜻은 무엇일까?",
         answerChecklist: ["세 번째 구분선(환류)이 실제로 지켜지는지가 이름을 가름", "대부분의 회사에서 기여가 드물다는 수정", "구분이 줄었다는 평가는 한 사람의 관찰", "직무를 읽을 때 그 회사의 FDE가 가리키는 일을 먼저 확인"],
         sectionId: "neighbors",
         requiredConcepts: ["fde-adjacent-role-three-tests", "fde-consulting-drift-signals"],
       },
       {
         level: "advanced",
-        question: "고객 쪽 필자는 '일이 끝난 뒤 우리가 다음 문제를 스스로 더 잘 찾게 되었는가'를 판정 질문으로 제안했습니다. 이를 일하는 쪽의 점검 질문으로 바꾸고 한계를 쓰세요.",
+        question: "고객 쪽 필자는 '일이 끝난 뒤 우리가 다음 문제를 스스로 더 잘 찾게 되었는가'를 판정 질문으로 제안했다. 이를 일하는 쪽의 점검 질문으로 바꾸고 한계를 써 보자.",
         answerChecklist: ["내가 빠져도 고객이 변경을 혼자 배포하는가", "이번 주에 제품에 올릴 한 문단을 썼는가, 고객의 결정이 바뀌었는가", "점검 질문은 이 글을 쓴 사람의 정리", "고객 쪽 필자는 자기 회사의 성공을 서술한 하나의 의견"],
         sectionId: "critique",
         requiredConcepts: ["fde-consulting-drift-signals"],
       },
       {
         level: "advanced",
-        question: "회사가 자기 프로그램을 설명한 글(시제품 14개 중 3개를 제품팀으로)과 24명 설문(4명만 제품에 합쳐짐)이 서로 다른 그림을 줍니다. 두 증거를 어떻게 같이 읽어야 하는지 쓰세요.",
+        question: "회사가 자기 프로그램을 설명한 글(시제품 14개 중 3개를 제품팀으로)과 24명 설문(4명만 제품에 합쳐짐)이 서로 다른 그림을 준다. 두 증거를 어떻게 같이 읽어야 할까?",
         answerChecklist: ["둘 다 평균을 뜻하지 않음", "회사 글은 환류가 가능하다는 존재 증명", "설문은 대부분의 일하는 사람에게는 환류가 드물 수 있다는 단서", "각 출처의 성격과 표본 크기를 함께 적어야 함"],
         sectionId: "road",
         requiredConcepts: ["fde-gravel-to-highway-loop", "fde-consulting-drift-signals"],
@@ -287601,146 +287601,146 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/forward-deployed-field-cases": {
     entryLevel: false,
     entryNote:
-      "은행 시험에서 첫 파이프라인이 한 시간 만에 걸린 장면에서 시작해, 요청과 필요, 접근, 첫 실데이터, 쓰지 않는 사람, 80% 완료, 운영 사고, 끝이 좋지 않았던 프로젝트와 나갈 때의 장면을 출처 성격을 밝히며 따라갑니다.",
+      "은행 시험에서 첫 파이프라인이 한 시간 만에 걸린 장면에서 시작해, 요청과 필요, 접근, 첫 실데이터, 쓰지 않는 사람, 80% 완료, 운영 사고, 끝이 좋지 않았던 프로젝트와 나갈 때의 장면을 출처 성격을 밝히며 따라간다.",
     coreIdea:
-      "현장 일의 감은 원칙 목록이 아니라 장면에서 옵니다. 장면마다 누가 쓴 글인지(당사자 1인칭, 회고, 2차 보도)를 밝히고 숫자는 그 출처가 말한 만큼만 믿으며, 반복해서 나온 해결(옆에서 보기, 기록 읽기, 앞단 검증, 한 문단 올리기, 반출 형식 정하기)과 엇갈린 판단을 함께 읽습니다.",
+      "현장 일의 감은 원칙 목록이 아니라 장면에서 온다. 장면마다 누가 쓴 글인지(당사자 1인칭, 회고, 2차 보도)를 밝히고 숫자는 그 출처가 말한 만큼만 믿으며, 반복해서 나온 해결(옆에서 보기, 기록 읽기, 앞단 검증, 한 문단 올리기, 반출 형식 정하기)과 엇갈린 판단을 함께 읽는다.",
     assumedKnowledge: [
-      { id: "forward-deployed-engineer-role", role: "직무가 무엇인지 알고 이 글은 그 직무의 실제 장면을 보입니다." },
-      { id: "fde-gravel-to-highway-loop", role: "임시 해결이 제품으로 돌아가는 순환을 알고 이 글은 그 순환의 구체 사례와 끊긴 사례를 봅니다." },
+      { id: "forward-deployed-engineer-role", role: "직무가 무엇인지 알고, 이 글은 그 직무의 실제 장면을 보인다." },
+      { id: "fde-gravel-to-highway-loop", role: "임시 해결이 제품으로 돌아가는 순환을 알고, 이 글은 그 순환의 구체 사례와 끊긴 사례를 본다." },
     ],
     introducedHere: [
-      { id: "fde-case-source-kind-labels", role: "장면마다 출처 성격을 밝히는 네 가지와 본인 기억의 숫자를 읽는 법을 소개합니다." },
-      { id: "fde-watch-before-persuade", role: "반대하는 사람 옆에서 보고서야 이유를 안 장면을 소개합니다." },
-      { id: "fde-exit-layers-portability", role: "나갈 때 따라 나오는 세 층과 분쟁 장면을 소개합니다." },
-      { id: "fde-one-paragraph-escalation", role: "우회를 제품으로 올리는 한 문단과 횟수·기한 기준을 소개합니다." },
-      { id: "fde-read-logs-before-metrics", role: "대화 기록을 읽어 실패 유형을 세는 순서를 소개합니다." },
-      { id: "fde-production-scope-delete-grace", role: "사고에서 거꾸로 읽는 운영 점검 목록을 소개합니다." },
-      { id: "fde-pilot-end-terms", role: "시범 끝 조건을 시범 전에 맞추는 이유를 장면으로 소개합니다." },
+      { id: "fde-case-source-kind-labels", role: "장면마다 출처 성격을 밝히는 네 가지와 본인 기억의 숫자를 읽는 법을 소개한다." },
+      { id: "fde-watch-before-persuade", role: "반대하는 사람 옆에서 보고서야 이유를 안 장면을 소개한다." },
+      { id: "fde-exit-layers-portability", role: "나갈 때 따라 나오는 세 층과 분쟁 장면을 소개한다." },
+      { id: "fde-one-paragraph-escalation", role: "우회를 제품으로 올리는 한 문단과 횟수·기한 기준을 소개한다." },
+      { id: "fde-read-logs-before-metrics", role: "대화 기록을 읽어 실패 유형을 세는 순서를 소개한다." },
+      { id: "fde-production-scope-delete-grace", role: "사고에서 거꾸로 읽는 운영 점검 목록을 소개한다." },
+      { id: "fde-pilot-end-terms", role: "시범 끝 조건을 시범 전에 맞추는 이유를 장면으로 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "fde-case-source-kind-labels",
         sectionId: "overview",
-        intuition: "같은 숫자라도 누가 쓴 글인지에 따라 믿는 정도가 다릅니다.",
-        workedExample: "가네시의 Phoenix 사고는 본인 기억으로 230만 키 공간에 5MB면 곱하면 약 11.5TB이고 본문의 14TB와 안 맞으므로 방향으로만 읽습니다. 은행 시험 장면은 PM이 쓴 글이라 현장 엔지니어 본인의 서술이 아닙니다.",
-        boundary: "익명 게시판 글은 원문을 읽었어도 사실을 확인할 수 없어 싣지 않았습니다. 모든 장면이 회사나 당사자 주장을 포함해 평균이 아닙니다.",
+        intuition: "같은 숫자라도 누가 쓴 글인지에 따라 믿는 정도가 다르다.",
+        workedExample: "가네시의 Phoenix 사고는 본인 기억으로 230만 키 공간에 5MB면 곱하면 약 11.5TB이고 본문의 14TB와 안 맞으므로 방향으로만 읽는다. 은행 시험 장면은 PM이 쓴 글이라 현장 엔지니어 본인의 서술이 아니다.",
+        boundary: "익명 게시판 글은 원문을 읽었어도 사실을 확인할 수 없어 싣지 않았다. 모든 장면이 회사나 당사자 주장을 포함해 평균이 아니다.",
       },
       {
         id: "fde-watch-before-persuade",
         sectionId: "objectors",
-        intuition: "반대하는 이유는 당연해서 말하지 않는 곳에 있으니 먼저 옆에서 봅니다.",
-        workedExample: "약 1년의 반대는 CSV를 더블클릭해 눈으로 훑는 검사를 Parquet이 없애기 때문이었고, 뷰어를 하룻밤에 만들자 이틀 뒤 승인되었으며 실행 17시간이 약 2시간이 되었다고 본인이 기억합니다.",
-        boundary: "17시간과 2시간은 확실하지 않다고 본인이 밝혔고, 위험 점수를 쓰레기통에 던진 부서장 장면에는 해결 기록이 없습니다.",
+        intuition: "반대하는 이유는 당연해서 말하지 않는 곳에 있으니 먼저 옆에서 본다.",
+        workedExample: "약 1년의 반대는 CSV를 더블클릭해 눈으로 훑는 검사를 Parquet이 없애기 때문이었고, 뷰어를 하룻밤에 만들자 이틀 뒤 승인되었으며 실행 17시간이 약 2시간이 되었다고 본인이 기억한다.",
+        boundary: "17시간과 2시간은 확실하지 않다고 본인이 밝혔고, 위험 점수를 쓰레기통에 던진 부서장 장면에는 해결 기록이 없다.",
       },
       {
         id: "fde-exit-layers-portability",
         sectionId: "exit",
-        intuition: "떠날 때 가치 있는 것은 원자료가 아니라 그 위에 쌓인 층입니다.",
-        workedExample: "2월 요청, 5월 파일(변환법 거절), 6월 읽을 수 있는 파일(분석 빠짐)로 이어진 보도를 따라가면 세 층 중 맨 아래만 나왔다는 고객 쪽 주장이 보입니다.",
-        boundary: "한쪽 주장과 업체 반론이 섞인 2017년 보도이고 해결 여부는 확인하지 못했습니다. 계약서에 층을 적으면 쟁점이 줄어든다는 말은 이 글의 가정입니다.",
+        intuition: "떠날 때 가치 있는 것은 원자료가 아니라 그 위에 쌓인 층이다.",
+        workedExample: "2월 요청, 5월 파일(변환법 거절), 6월 읽을 수 있는 파일(분석 빠짐)로 이어진 보도를 따라가면 세 층 중 맨 아래만 나왔다는 고객 쪽 주장이 보인다.",
+        boundary: "한쪽 주장과 업체 반론이 섞인 2017년 보도이고 해결 여부는 확인하지 못했다. 계약서에 층을 적으면 쟁점이 줄어든다는 말은 이 글의 가정이다.",
       },
       {
         id: "fde-one-paragraph-escalation",
         sectionId: "product-loop",
-        intuition: "우회를 만들었으면 제품으로 만들 이유를 한 문단으로 올립니다.",
-        workedExample: "한 회사 글은 시제품 14개 중 3개를 제품팀으로 옮기고 2개를 접었다고 하고, 한 글쓴이는 같은 것을 세 번 만들면 안정된 제품으로 넘긴다는 규칙을 둡니다. 설문에서는 운영 코드를 쓰는 17명 중 4명만 제품에 합쳐진다고 답했습니다.",
-        boundary: "세 번째 규칙과 6개월 기한은 각각 한 회사의 방식입니다. 설문은 24명 표본입니다.",
+        intuition: "우회를 만들었으면 제품으로 만들 이유를 한 문단으로 올린다.",
+        workedExample: "한 회사 글은 시제품 14개 중 3개를 제품팀으로 옮기고 2개를 접었다고 하고, 한 글쓴이는 같은 것을 세 번 만들면 안정된 제품으로 넘긴다는 규칙을 둔다. 설문에서는 운영 코드를 쓰는 17명 중 4명만 제품에 합쳐진다고 답했다.",
+        boundary: "세 번째 규칙과 6개월 기한은 각각 한 회사의 방식이다. 설문은 24명 표본이다.",
       },
       {
         id: "fde-read-logs-before-metrics",
         sectionId: "read-logs",
-        intuition: "지표 목록을 고르기 전에 기록을 읽으면 무엇을 재야 하는지 보입니다.",
-        workedExample: "날짜 처리 실패율 66%를 찾고 전용 시험을 붙여 성공률이 33%에서 95%가 되었고, 95 − 33 = 62%p, 95 ÷ 33 ≈ 2.9배입니다.",
-        boundary: "자문가가 고객 사례를 서술한 것이고 66%와 33%의 합이 100이 안 되는 것은 원문이 그렇게 적었습니다.",
+        intuition: "지표 목록을 고르기 전에 기록을 읽으면 무엇을 재야 하는지 보인다.",
+        workedExample: "날짜 처리 실패율 66%를 찾고 전용 시험을 붙여 성공률이 33%에서 95%가 되었고, 95 − 33 = 62%p, 95 ÷ 33 ≈ 2.9배다.",
+        boundary: "자문가가 고객 사례를 서술한 것이고, 66%와 33%의 합은 100이 안 되지만 원문이 그렇게 적었다.",
       },
       {
         id: "fde-production-scope-delete-grace",
         sectionId: "production",
-        intuition: "사고에서 거꾸로 읽으면 운영에서만 보이는 점검 항목이 나옵니다.",
-        workedExample: "9초 사건은 범위 없는 토큰, 확인 없는 삭제, 같은 볼륨의 백업이고 한 항공사 챗봇은 812달러(정가 1,630.36달러와 사별 운임의 차액)를 배상했습니다.",
-        boundary: "9초 사건은 창업자의 서술과 업체 해명이 엇갈립니다. 둘 다 현장 엔지니어의 일이 아니라 고객이 직접 겪은 사고입니다.",
+        intuition: "사고에서 거꾸로 읽으면 운영에서만 보이는 점검 항목이 나온다.",
+        workedExample: "9초 사건은 범위 없는 토큰, 확인 없는 삭제, 같은 볼륨의 백업이고 한 항공사 챗봇은 812달러(정가 1,630.36달러와 사별 운임의 차액)를 배상했다.",
+        boundary: "9초 사건은 창업자의 서술과 업체 해명이 엇갈린다. 둘 다 현장 엔지니어의 일이 아니라 고객이 직접 겪은 사고다.",
       },
       {
         id: "fde-pilot-end-terms",
         sectionId: "bad-ends",
-        intuition: "시범이 끝난 날 협상이 처음부터 다시 시작되지 않게 기준을 미리 맞춥니다.",
-        workedExample: "음료 회사는 2014-07 시범 뒤 2016-01에 5년 계약에 서명하지 않았고, 다른 회사는 2015년 초 12주 시범 뒤 1년 지나도 서명하지 않았습니다.",
-        boundary: "유출된 내부 자료 기반 보도이고 회사는 연합이 살아 있다고 답했습니다. 기준을 미리 맞추라는 해석은 이 글의 것입니다.",
+        intuition: "시범이 끝난 날 협상이 처음부터 다시 시작되지 않게 기준을 미리 맞춘다.",
+        workedExample: "소비재 회사 한 곳은 2014-07 시범 뒤 2016-01에 5년 계약에 서명하지 않았고, 다른 회사는 2015년 초 12주 시범 뒤 1년이 지나도 구속력 있는 계약을 망설였다.",
+        boundary: "유출된 내부 자료 기반 보도이고 회사는 연합이 살아 있다고 답했다. 기준을 미리 맞추라는 해석은 이 글의 것이다.",
       },
     ],
     conceptStages: [
-      { label: "01 출처부터 밝힌다", relation: "장면마다 누가 썼는지와 숫자를 얼마나 믿을지를 정합니다.", concepts: ["fde-case-source-kind-labels"] },
-      { label: "02 현장에서 보고 읽는다", relation: "옆에서 보고 기록을 읽어 이유와 지표를 찾습니다.", concepts: ["fde-watch-before-persuade", "fde-read-logs-before-metrics"] },
-      { label: "03 운영과 제품으로", relation: "운영 위험을 점검하고 우회를 제품으로 올립니다.", concepts: ["fde-production-scope-delete-grace", "fde-one-paragraph-escalation"] },
-      { label: "04 끝과 나갈 때", relation: "시범의 끝 조건과 나갈 때의 반출을 정합니다.", concepts: ["fde-pilot-end-terms", "fde-exit-layers-portability"] },
+      { label: "01 출처부터 밝힌다", relation: "장면마다 누가 썼는지와 숫자를 얼마나 믿을지를 정한다.", concepts: ["fde-case-source-kind-labels"] },
+      { label: "02 현장에서 보고 읽는다", relation: "옆에서 보고 기록을 읽어 이유와 지표를 찾는다.", concepts: ["fde-watch-before-persuade", "fde-read-logs-before-metrics"] },
+      { label: "03 운영과 제품으로", relation: "운영 위험을 점검하고 우회를 제품으로 올린다.", concepts: ["fde-production-scope-delete-grace", "fde-one-paragraph-escalation"] },
+      { label: "04 끝과 나갈 때", relation: "시범의 끝 조건과 나갈 때의 반출을 정한다.", concepts: ["fde-pilot-end-terms", "fde-exit-layers-portability"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "한 금융기관 실데이터에서 키 공간이 약 230만 개이고 파일 핸들당 약 5MB가 필요했다면 대략 몇 TB이고, 본문의 14TB와 어떻게 다르며 이 숫자를 어떻게 읽어야 하나요?",
+        question: "한 금융기관 실데이터에서 키 공간이 약 230만 개이고 파일 핸들당 약 5MB가 필요했다면 대략 몇 TB이고, 본문의 14TB와 어떻게 다르며 이 숫자를 어떻게 읽어야 할까?",
         answerChecklist: ["2.3×10^6 × 5MB ≈ 11.5TB", "14TB와 맞지 않고 나머지는 설명되지 않음", "본인 기억의 숫자이므로 크기보다 방향으로만 읽음"],
         sectionId: "real-data",
         requiredConcepts: ["fde-case-source-kind-labels"],
       },
       {
         level: "basic",
-        question: "사례의 출처 성격 네 가지를 쓰고, 은행 시험 한 시간 장면과 경찰청 분쟁 장면이 각각 어디에 속하는지 쓰세요.",
+        question: "사례의 출처 성격 네 가지를 쓰고, 은행 시험 한 시간 장면과 경찰청 분쟁 장면이 각각 어디에 속하는지 써 보자.",
         answerChecklist: ["당사자 1인칭, 제품팀·자문가 회고, 2차 보도, 검증할 수 없는 익명 글", "은행 시험은 제품 쪽 PM의 회고", "경찰청 분쟁은 2차 보도(한쪽 주장과 업체 반론)"],
         sectionId: "overview",
         requiredConcepts: ["fde-case-source-kind-labels"],
       },
       {
         level: "basic",
-        question: "약 1년 동안 CSV에서 Parquet으로의 이전을 막던 담당자의 진짜 이유는 무엇이었고, 무엇이 승인으로 이어졌나요?",
+        question: "약 1년 동안 CSV에서 Parquet으로의 이전을 막던 담당자의 진짜 이유는 무엇이었고, 무엇이 승인으로 이어졌을까?",
         answerChecklist: ["CSV를 더블클릭해 눈으로 행을 훑는 것이 유일한 품질 검사", "Parquet에는 그때 열어 볼 기본 뷰어가 없었음", "그날 밤 뷰어를 만들고 이틀 뒤 승인"],
         sectionId: "objectors",
         requiredConcepts: ["fde-watch-before-persuade"],
       },
       {
         level: "basic",
-        question: "날짜 처리 성공률이 33%에서 95%가 되었다면 몇 %p, 몇 배 올랐고, 이 개선은 어떤 순서에서 나왔나요?",
+        question: "날짜 처리 성공률이 33%에서 95%가 되었다면 몇 %p, 몇 배 올랐고, 이 개선은 어떤 순서에서 나왔을까?",
         answerChecklist: ["95 − 33 = 62%p", "95 ÷ 33 ≈ 2.9배", "대화를 한 건씩 읽고 메모하고 실패 유형을 세어 전용 시험을 붙임"],
         sectionId: "read-logs",
         requiredConcepts: ["fde-read-logs-before-metrics"],
       },
       {
         level: "basic",
-        question: "경찰청이 업체와 계약을 끊으면서 받은 읽을 수 있는 파일에 없다고 주장한 것은 무엇이고, 세 층 중 무엇이 쟁점이었나요?",
+        question: "경찰청이 업체와 계약을 끊으면서 받은 읽을 수 있는 파일에 없다고 주장한 것은 무엇이고, 세 층 중 무엇이 쟁점이었을까?",
         answerChecklist: ["분석 결과(와 변환 열쇠)", "원자료는 있었고 분석이 빠졌다는 주장", "업체는 열린 형식으로 언제든 제공한다고 반박"],
         sectionId: "exit",
         requiredConcepts: ["fde-exit-layers-portability"],
       },
       {
         level: "basic",
-        question: "코딩 에이전트가 9초 만에 지운 것은 무엇이고, 이 사건에서 운영 기준으로 다시 볼 점검 항목 셋은 무엇인가요?",
+        question: "코딩 에이전트가 9초 만에 지운 것은 무엇이고, 이 사건에서 운영 기준으로 다시 볼 점검 항목 셋은 무엇일까?",
         answerChecklist: ["운영 볼륨과 같은 볼륨에 있던 백업", "토큰의 권한 범위", "삭제 전 확인 절차와 지연 삭제", "백업을 다른 곳에 두는 것"],
         sectionId: "production",
         requiredConcepts: ["fde-production-scope-delete-grace"],
       },
       {
         level: "advanced",
-        question: "같은 '요구서에 없는 것을 먼저 만든' 장면이 48시간 만에 제품이 된 경우와 석 달 만에 버려진 경우가 있습니다. 두 장면의 차이를 기간, 관찰, 측정 세 축으로 논하세요.",
+        question: "같은 '요구서에 없는 것을 먼저 만든' 장면이 48시간 만에 제품이 된 경우와 석 달 만에 버려진 경우가 있다. 두 장면의 차이를 기간, 관찰, 측정 세 축으로 논해 보자.",
         answerChecklist: ["48시간 대 석 달이라는 투자 크기", "고객이 한 말을 듣고 접근권을 받은 것 대 팀 회고의 말을 그대로 받은 것", "사용량·정확도만 쟀고 일하는 방식이 바뀌었는지는 재지 않음", "석 달 사례는 신원 미확인 개인 글"],
         sectionId: "requests",
         requiredConcepts: ["fde-one-paragraph-escalation", "fde-case-source-kind-labels"],
       },
       {
         level: "advanced",
-        question: "'세 번째 만들 때 제품으로'와 '6개월 안에 계약·제품·폐기'라는 두 기준과, 17명 중 4명만 제품에 합쳐진다는 설문 결과를 같이 놓고, 올릴지 말지를 정하는 방법을 논하세요.",
+        question: "'세 번째 만들 때 제품으로'와 '6개월 안에 계약·제품·폐기'라는 두 기준과, 17명 중 4명만 제품에 합쳐진다는 설문 결과를 같이 놓고, 올릴지 말지를 정하는 방법을 논해 보자.",
         answerChecklist: ["횟수 기준과 기한 기준은 각각 한 회사의 방식", "설문은 24명 작은 표본이라 평균이 아님", "올림이 사람에 달려 있던 초기 모습과 제도로 만든 모습의 대비", "한 문단을 제품 담당자에게 보내는 습관"],
         sectionId: "product-loop",
         requiredConcepts: ["fde-one-paragraph-escalation"],
       },
       {
         level: "advanced",
-        question: "9초 사건에서 창업자와 호스팅 업체와 한 외부 경영자의 주장이 다릅니다. 이를 어떻게 정리해야 하고, 이 장면을 현장 엔지니어 사례로 쓰기 어려운 이유와 그래도 싣는 이유를 쓰세요.",
+        question: "9초 사건에서 창업자와 호스팅 업체와 한 외부 경영자의 주장이 다르다. 이를 어떻게 정리해야 하고, 이 장면을 현장 엔지니어 사례로 쓰기 어려운 이유와 그래도 싣는 이유를 써 보자.",
         answerChecklist: ["각자의 주장을 누가 말했는지 구분해 적음", "현장 엔지니어가 한 일이 아니라 고객이 직접 겪은 사고", "그래도 권한 범위·삭제 유예·백업 위치를 시연이 아니라 운영 기준으로 보는 일이 현장 배치의 몫이라는 점을 보임", "에이전트의 행동은 창업자 서술"],
         sectionId: "production",
         requiredConcepts: ["fde-production-scope-delete-grace", "fde-case-source-kind-labels"],
       },
       {
         level: "advanced",
-        question: "시범이 끝난 날 협상이 다시 시작되었다는 보도 두 건(5년 계약 미서명, 12주 시범 뒤 망설임)을 읽고, 시범 전에 맞춰 둘 항목과 나갈 때의 반출 항목을 한 장으로 정리하세요.",
+        question: "시범이 끝난 날 협상이 다시 시작되었다는 보도 두 건(5년 계약 미서명, 12주 시범 뒤 망설임)을 읽고, 시범 전에 맞춰 둘 항목과 나갈 때의 반출 항목을 한 장으로 정리해 보자.",
         answerChecklist: ["시범의 성공 기준과 본계약 가격", "직접 더 싸게 할 수 있는지 보려는 고객의 동기", "원자료·연결과 규칙·분석 결과를 열린 형식으로 가져가는 반출 조항", "보도는 유출된 내부 자료 기반이고 회사는 일부를 다르게 설명"],
         sectionId: "bad-ends",
         requiredConcepts: ["fde-pilot-end-terms", "fde-exit-layers-portability"],
@@ -288733,81 +288733,81 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/ontology-four-traditions": {
     entryLevel: false,
     entryNote:
-      "회의에서 네 사람이 온톨로지라는 말로 다른 것을 떠올리는 장면에서 시작해, 같은 주문 라인 SO-1042/2를 네 방식으로 적고 직접 돌려 본 결과로 갈립니다.",
+      "회의에서 네 사람이 온톨로지라는 말로 다른 것을 떠올리는 장면에서 시작해, 같은 주문 라인 SO-1042/2를 네 방식으로 적고 직접 돌려 본 결과로 갈린다.",
     coreIdea:
-      "온톨로지라는 말은 트리플, 속성 그래프, 업무 객체, 지표 정의를 모두 가리킬 수 있고 합치기·검사·스키마·쓰기에서 갈립니다. 쓰는 길이 정의에 들어 있는 것은 업무 객체뿐이고, 지표 정의는 개체가 아니라 숫자의 뜻을 한 곳에 둡니다. 도구 이름 대신 어느 뜻인지부터 정합니다.",
+      "온톨로지라는 말은 트리플, 속성 그래프, 업무 객체, 지표 정의를 모두 가리킬 수 있고 합치기·검사·스키마·쓰기에서 갈린다. 쓰는 길이 정의에 들어 있는 것은 업무 객체뿐이고, 지표 정의는 개체가 아니라 숫자의 뜻을 한 곳에 둔다. 도구 이름 대신 어느 뜻인지부터 정한다.",
     assumedKnowledge: [
-      { id: "rdf-and-ontology", role: "트리플과 클래스 선언이라는 기본 개념을 알고, 이 글은 합치기·검사·쓰기에서 네 방식이 어떻게 갈리는지 비교합니다." },
-      { id: "late-order-relation-with-quantity", role: "할당 수량이 관계에 붙는 문제를 알고, 이 글은 그것을 표기마다 어디에 두는지 봅니다." },
+      { id: "rdf-and-ontology", role: "트리플과 클래스 선언이라는 기본 개념을 알면 되고, 이 글은 합치기·검사·쓰기에서 네 방식이 어떻게 갈리는지 비교한다." },
+      { id: "late-order-relation-with-quantity", role: "할당 수량이 관계에 붙는 문제를 알면 되고, 이 글은 그것을 표기마다 어디에 두는지 본다." },
     ],
     introducedHere: [
-      { id: "ontology-four-meanings-one-line", role: "같은 주문 라인을 네 가지로 적어 갈리는 점을 소개합니다." },
-      { id: "triple-union-merge-silent-conflict", role: "합치면 10개가 8개가 되고 날짜가 둘이 되는 실험과 SHACL 검사를 소개합니다." },
-      { id: "property-graph-edge-property-and-schema-split", role: "선의 수량과 경로 질의, 엔진별 스키마 차이를 소개합니다." },
-      { id: "ontology-same-edit-four-ways", role: "약속 납기를 고치는 한 번이 네 방식에서 어떻게 다른지 소개합니다." },
-      { id: "semantic-layer-metric-fanout", role: "할당을 20과 20으로 쪼갠 가정에서 80 대 40이 나오는 fan-out을 소개합니다." },
-      { id: "ontology-lock-in-staleness-critique", role: "종속과 낡음에 대한 두 비판을 출처의 성격과 함께 소개합니다." },
+      { id: "ontology-four-meanings-one-line", role: "같은 주문 라인을 네 가지로 적어 갈리는 점을 소개한다." },
+      { id: "triple-union-merge-silent-conflict", role: "합치면 10개가 8개가 되고 날짜가 둘이 되는 실험과 SHACL 검사를 소개한다." },
+      { id: "property-graph-edge-property-and-schema-split", role: "선의 수량과 경로 질의, 엔진별 스키마 차이를 소개한다." },
+      { id: "ontology-same-edit-four-ways", role: "약속 납기를 고치는 한 번이 네 방식에서 어떻게 다른지 소개한다." },
+      { id: "semantic-layer-metric-fanout", role: "할당을 20과 20으로 쪼갠 가정에서 80 대 40이 나오는 fan-out을 소개한다." },
+      { id: "ontology-lock-in-staleness-critique", role: "종속과 낡음에 대한 두 비판을 출처의 성격과 함께 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "ontology-four-meanings-one-line",
         sectionId: "four-writings",
-        intuition: "같은 말을 네 사람이 다르게 알아듣는 일이 도구를 잘못 고르는 시작입니다.",
-        workedExample: "SO-1042/2의 수량 40이 트리플에서는 할당 노드의 값, 속성 그래프에서는 선의 속성, 업무 객체에서는 가운데 객체의 속성, 지표 정의에서는 합산되는 열입니다.",
-        boundary: "업무 객체와 지표 정의 표기는 의사 표기이고 실행하지 않았습니다.",
+        intuition: "같은 말을 네 사람이 다르게 알아듣는 일이 도구를 잘못 고르는 시작이다.",
+        workedExample: "SO-1042/2의 수량 40이 트리플에서는 할당 노드의 값, 속성 그래프에서는 선의 속성, 업무 객체에서는 가운데 객체의 속성, 지표 정의에서는 합산되는 열이다.",
+        boundary: "업무 객체와 지표 정의 표기는 의사 표기이고 실행하지 않았다.",
       },
       {
         id: "triple-union-merge-silent-conflict",
         sectionId: "triples",
-        intuition: "트리플은 합치기가 공짜인 대신 모순도 공짜로 남습니다.",
-        workedExample: "ERP 4개와 구매 시스템 6개를 합치면 부품과 수량이 겹쳐 8개이고, 영업 엑셀의 1월 30일을 더하면 약속 납기가 둘이 되어 SHACL이 위반을 냅니다(실행 확인).",
-        boundary: "OWL 추론기는 이 글에서 돌리지 않았고 열린 세계는 입문서의 서술에서 가져왔습니다.",
+        intuition: "트리플은 합치기가 공짜인 대신 모순도 공짜로 남는다.",
+        workedExample: "ERP 4개와 구매 시스템 6개를 합치면 부품과 수량이 겹쳐 8개이고, 영업 엑셀의 1월 30일을 더하면 약속 납기가 둘이 되어 SHACL이 위반을 낸다(실행 확인).",
+        boundary: "OWL 추론기는 이 글에서 돌리지 않았고 열린 세계는 입문서의 서술에서 가져왔다.",
       },
       {
         id: "property-graph-edge-property-and-schema-split",
         sectionId: "property-graph",
-        intuition: "선에 값이 붙고 선을 여러 번 건널 수 있지만, 막아 주는 정도는 엔진마다 다릅니다.",
-        workedExample: "PO-7791에서 1~3칸 경로로 PO-7790(한 칸)과 PO-7731(두 칸)을 찾고, Kùzu는 선언하지 않은 속성을 거절하며 약속 납기 없는 라인도 받아들입니다(실행 확인).",
-        boundary: "Neo4j는 실행하지 않고 설명서만 읽었습니다.",
+        intuition: "선에 값이 붙고 선을 여러 번 건널 수 있지만, 막아 주는 정도는 엔진마다 다르다.",
+        workedExample: "PO-7791에서 1~3칸 경로로 PO-7790(한 칸)과 PO-7731(두 칸)을 찾고, Kùzu는 선언하지 않은 속성을 거절하며 약속 납기 없는 라인도 받아들인다(실행 확인).",
+        boundary: "Neo4j는 실행하지 않고 설명서만 읽었다.",
       },
       {
         id: "ontology-same-edit-four-ways",
         sectionId: "ops-object",
-        intuition: "고치는 일이 모델 안에 있느냐 밖에 있느냐가 업무 객체와 나머지를 가릅니다.",
-        workedExample: "SPARQL 갱신과 Kùzu의 SET은 값만 바꾸고 흔적이 없으며(실행 확인), 행위 제출은 제출 기준과 로그가 붙습니다.",
-        boundary: "행위 쪽은 Foundry 문서의 서술이고 실행하지 않았으며, 병합 전략은 행위·되쓰기·권한 글이 소유합니다.",
+        intuition: "고치는 일이 모델 안에 있느냐 밖에 있느냐가 업무 객체와 나머지를 가른다.",
+        workedExample: "SPARQL 갱신과 Kùzu의 SET은 값만 바꾸고 흔적이 없으며(실행 확인), 행위 제출은 제출 기준과 로그가 붙는다.",
+        boundary: "행위 쪽은 Foundry 문서의 서술이고 실행하지 않았으며, 병합 전략은 행위·되쓰기·권한 글이 소유한다.",
       },
       {
         id: "semantic-layer-metric-fanout",
         sectionId: "metric-layer",
-        intuition: "조인하면 행이 불어나 합계가 부풀므로 계산식을 한 곳에 못박습니다.",
-        workedExample: "SO-1042/2의 40개를 20과 20으로 쪼개고 그냥 조인해 더하면 (80, 2), 라인을 먼저 가려내면 (40, 1)입니다(SQLite 실행 확인).",
-        boundary: "dbt MetricFlow는 돌리지 않았고 의사 표기가 올바른 SQL을 만드는지는 확인하지 않았습니다.",
+        intuition: "조인하면 행이 불어나 합계가 부풀므로 계산식을 한 곳에 못박는다.",
+        workedExample: "SO-1042/2의 40개를 20과 20으로 쪼개고 그냥 조인해 더하면 (80, 2), 라인을 먼저 가려내면 (40, 1)이다(SQLite 실행 확인).",
+        boundary: "dbt MetricFlow는 돌리지 않았고 의사 표기가 올바른 SQL을 만드는지는 확인하지 않았다.",
       },
       {
         id: "ontology-lock-in-staleness-critique",
         sectionId: "lock-in",
-        intuition: "도구의 장점과 함께 소유와 변경 비용을 따져야 합니다.",
-        workedExample: "정의와 식별자를 회사가 소유하고 같은 키를 네 조각이 쓰게 하는 것이 첫 대응입니다.",
-        boundary: "Dignan의 글은 분석가의 의견, Farmer의 글은 한 사람의 경험이며 둘 다 요약 도구로 읽었습니다.",
+        intuition: "도구의 장점과 함께 소유와 변경 비용을 따져야 한다.",
+        workedExample: "정의와 식별자를 회사가 소유하고 같은 키를 네 조각이 쓰게 하는 것이 첫 대응이다.",
+        boundary: "Dignan의 글은 분석가의 의견, Farmer의 글은 한 사람의 경험이며 둘 다 요약 도구로 읽었다.",
       },
     ],
     conceptStages: [
-      { label: "01 네 가지", relation: "같은 라인을 네 방식으로 적어 갈리는 점을 봅니다.", concepts: ["ontology-four-meanings-one-line"] },
-      { label: "02 읽기 모델", relation: "트리플과 속성 그래프의 합치기·검사·스키마를 돌려 봅니다.", concepts: ["triple-union-merge-silent-conflict", "property-graph-edge-property-and-schema-split"] },
-      { label: "03 쓰기와 숫자와 비판", relation: "수정 한 번, 지표의 fan-out, 종속 비판을 봅니다.", concepts: ["ontology-same-edit-four-ways", "semantic-layer-metric-fanout", "ontology-lock-in-staleness-critique"] },
+      { label: "01 네 가지", relation: "같은 라인을 네 방식으로 적어 갈리는 점을 본다.", concepts: ["ontology-four-meanings-one-line"] },
+      { label: "02 읽기 모델", relation: "트리플과 속성 그래프의 합치기·검사·스키마를 돌려 본다.", concepts: ["triple-union-merge-silent-conflict", "property-graph-edge-property-and-schema-split"] },
+      { label: "03 쓰기와 숫자와 비판", relation: "수정 한 번, 지표의 fan-out, 종속 비판을 본다.", concepts: ["ontology-same-edit-four-ways", "semantic-layer-metric-fanout", "ontology-lock-in-staleness-critique"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "SO-1042/2의 수량 40이 트리플, 속성 그래프, 업무 객체에서 각각 어디에 붙는지 쓰세요.",
+        question: "SO-1042/2의 수량 40은 트리플, 속성 그래프, 업무 객체에서 각각 어디에 붙는가?",
         answerChecklist: ["트리플은 할당 중간 노드의 값", "속성 그래프는 선의 속성", "업무 객체는 가운데 객체(할당)의 속성"],
         sectionId: "four-writings",
         requiredConcepts: ["ontology-four-meanings-one-line"],
       },
       {
         level: "basic",
-        question: "ERP 트리플 4개와 구매 시스템 트리플 6개를 합쳤더니 8개였습니다. 왜 10개가 아닌가요?",
+        question: "ERP 트리플 4개와 구매 시스템 트리플 6개를 합쳤더니 8개였다. 왜 10개가 아닐까?",
         answerChecklist: ["그래프는 트리플의 집합이라 합집합", "부품과 수량 트리플이 양쪽에 똑같이 있음", "겹친 두 개가 하나가 됨"],
         sectionId: "triples",
         requiredConcepts: ["triple-union-merge-silent-conflict"],
@@ -288821,14 +288821,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "PO-7791이 PO-7790을, PO-7790이 PO-7731을 대체합니다. PO-7791에서 1~3칸 경로로 찾으면 무엇이 몇 칸으로 나오나요?",
+        question: "PO-7791이 PO-7790을, PO-7790이 PO-7731을 대체한다. PO-7791에서 1~3칸 경로로 찾으면 무엇이 몇 칸으로 나올까?",
         answerChecklist: ["PO-7790이 한 칸", "PO-7731이 두 칸", "가변 길이 경로 한 줄 질의"],
         sectionId: "property-graph",
         requiredConcepts: ["property-graph-edge-property-and-schema-split"],
       },
       {
         level: "basic",
-        question: "약속 납기를 1월 30일로 고쳤을 때 트리플과 속성 그래프에서 고친 사람과 이유는 어디에 남나요?",
+        question: "약속 납기를 1월 30일로 고쳤을 때 트리플과 속성 그래프에서 고친 사람과 이유는 어디에 남는가?",
         answerChecklist: ["기본으로는 어디에도 남지 않음", "응용이 로그 표나 이력 노드를 따로 설계", "업무 객체는 행위 로그가 정의에 있음"],
         sectionId: "ops-object",
         requiredConcepts: ["ontology-same-edit-four-ways"],
@@ -288842,28 +288842,28 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "구매 담당자가 지연 라인에서 바로 대체 발주를 내려면 네 방식 가운데 무엇이 필요하고, 나머지는 어떻게 보완해야 하나요?",
+        question: "구매 담당자가 지연 라인에서 바로 대체 발주를 내려면 네 방식 가운데 무엇이 필요하고, 나머지는 어떻게 보완해야 할까?",
         answerChecklist: ["행위가 정의에 있는 업무 객체", "트리플과 그래프는 응용이 갱신·권한·로그를 따로 설계", "지표 정의는 읽기 전용이라 숫자 확인용"],
         sectionId: "ops-object",
         requiredConcepts: ["ontology-four-meanings-one-line", "ontology-same-edit-four-ways"],
       },
       {
         level: "advanced",
-        question: "속성 그래프에서 약속 납기 없는 라인이 들어와도 막히지 않았습니다. 엔진에 따라 막는 방법이 어떻게 다르고, 막지 않으면 질의에서 무슨 일이 생기나요?",
+        question: "속성 그래프에서 약속 납기 없는 라인이 들어와도 막히지 않았다. 엔진에 따라 막는 방법은 어떻게 다르고, 막지 않으면 질의에서 무슨 일이 생길까?",
         answerChecklist: ["Neo4j의 존재 제약은 엔터프라이즈 판, 그래프 타입은 열린 스키마", "Kùzu는 표를 선언하지만 열은 null을 허용", "null 비교로 행이 조용히 빠짐"],
         sectionId: "property-graph",
         requiredConcepts: ["property-graph-edge-property-and-schema-split"],
       },
       {
         level: "advanced",
-        question: "한 회사가 네 방식을 모두 쓴다면 어떤 순서로 층을 나누는 것이 자연스럽고, 그 근거로 무엇을 말할 수 있나요?",
+        question: "한 회사가 네 방식을 모두 쓴다면 어떤 순서로 층을 나누는 것이 자연스러우며, 그 근거로 무엇을 말할 수 있을까?",
         answerChecklist: ["정제된 표 위에 지표, 업무 객체, 필요하면 트리플 내보내기, 경로 질문은 일부만 그래프", "Fabric 문서가 그래프를 선택적 실행 계층, RDF·Turtle 가져오기·내보내기로 적음", "이 순서는 문서 확인이 아니라 이 글의 정리"],
         sectionId: "compare",
         requiredConcepts: ["ontology-four-meanings-one-line"],
       },
       {
         level: "advanced",
-        question: "온톨로지 종속과 낡음에 대한 두 비판이 어떤 성격의 출처이고 네 갈래의 선택에 어떻게 닿는지 쓰세요.",
+        question: "온톨로지 종속과 낡음에 대한 두 비판은 어떤 성격의 출처이고 네 갈래의 선택에 어떻게 닿는가?",
         answerChecklist: ["Dignan은 분석가의 의견, Farmer는 한 사람의 경험", "정의와 식별자를 회사가 소유하고 같은 키를 쓰게 함", "스키마 변경이 무엇을 깨는지 미리 아는 쪽으로 읽을 수 있음"],
         sectionId: "lock-in",
         requiredConcepts: ["ontology-lock-in-staleness-critique"],
@@ -289190,139 +289190,139 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/ontology-as-agent-tools": {
     entryLevel: false,
     entryNote:
-      "에이전트가 쓴 SQL이 취소된 주문을 지연 목록에 올린 장면에서 시작해, 같은 질문(Q3)을 도구 호출 두 번으로 푸는 과정과 권한·승인·평가를 다온부품유통 예제로 따라갑니다.",
+      "에이전트가 쓴 SQL이 취소된 주문을 지연 목록에 올린 장면에서 시작해, 같은 질문(Q3)을 도구 호출 두 번으로 푸는 과정과 권한·승인·평가를 다온부품유통 예제로 따라간다.",
     coreIdea:
-      "표를 통째로 맡기면 조인·코드값·시간 기준·업무 규칙을 모델이 추측해 문법은 맞는데 틀린 답이 나옵니다. 객체 조회·링크 따라가기·행위 제안 도구로 좁히고, 이름과 설명을 업무 말로 쓰며, 권한은 사용자의 부분집합으로 모든 읽기 길에 걸고, 실행은 사람 승인 뒤로 두고, 거절 사례를 섞은 평가 묶음으로 닫습니다.",
+      "표를 통째로 맡기면 모델이 조인·코드값·시간 기준·업무 규칙을 추측해 문법은 맞는데 틀린 답이 나온다. 객체 조회·링크 따라가기·행위 제안 도구로 좁히고 이름과 설명을 업무 말로 쓴다. 권한은 사용자의 부분집합으로 모든 읽기 길에 걸며, 실행은 사람 승인 뒤로 두고, 거절 사례를 섞은 평가 묶음으로 닫는다.",
     assumedKnowledge: [
-      { id: "tool-calling-lifecycle", role: "도구 정의의 이름·설명·스키마와 오류가 결과로 돌아오는 원리를 알고, 이 글은 거기에 넣을 내용(업무 말과 코드값)을 정합니다." },
-      { id: "ontology-read-write-permission-split", role: "권한 두 층과 읽기 제한이 쓰기를 막지 않는다는 점을 알고, 같은 구멍이 에이전트의 읽는 길에도 열려 있는지 봅니다." },
-      { id: "ontology-propose-approve-execute", role: "제안·승인·실행 행위 분리와 승인 한도 100,000원을 알고, 에이전트에게는 제안만 여는 결정으로 잇습니다." },
+      { id: "tool-calling-lifecycle", role: "도구 정의의 이름·설명·스키마와 오류가 결과로 돌아오는 원리를 알아야 하며, 이 글은 거기에 넣을 내용(업무 말과 코드값)을 정한다." },
+      { id: "ontology-read-write-permission-split", role: "권한 두 층과 읽기 제한이 쓰기를 막지 않는다는 점을 알고, 같은 구멍이 에이전트의 읽는 길에도 열려 있는지 본다." },
+      { id: "ontology-propose-approve-execute", role: "제안·승인·실행 행위 분리와 승인 한도 100,000원을 알고, 에이전트에게는 제안만 여는 결정으로 잇는다." },
     ],
     introducedHere: [
-      { id: "ontology-agent-tool-trio", role: "객체 조회·링크 따라가기·행위 제안 세 도구와 호출 두 번으로 Q3이 풀리는 과정을 소개합니다." },
-      { id: "ontology-free-sql-failure-modes", role: "자유 SQL이 틀리는 다섯 모습과 SQLite로 돌려 본 결과를 소개합니다." },
-      { id: "ontology-agent-name-description-prompt", role: "속성 이름·코드값 목록·오류 메시지가 에이전트의 업무 지식이라는 점을 소개합니다." },
-      { id: "ontology-agent-permission-subset", role: "권한 부분집합 원칙과 링크 도구의 행 제한 누락 구멍 시험을 소개합니다." },
-      { id: "ontology-agent-propose-only-exposure", role: "에이전트에게 제안 행위만 열고 140,000원 초안을 승인으로 넘기는 구성을 소개합니다." },
-      { id: "ontology-agent-eval-with-refusals", role: "거절과 없는 것 묻기를 섞은 평가 묶음을 소개합니다." },
+      { id: "ontology-agent-tool-trio", role: "객체 조회·링크 따라가기·행위 제안 세 도구와, 호출 두 번으로 Q3이 풀리는 과정을 소개한다." },
+      { id: "ontology-free-sql-failure-modes", role: "자유 SQL이 틀리는 다섯 모습과 SQLite로 돌려 본 결과를 소개한다." },
+      { id: "ontology-agent-name-description-prompt", role: "속성 이름·코드값 목록·오류 메시지가 에이전트의 업무 지식이라는 점을 소개한다." },
+      { id: "ontology-agent-permission-subset", role: "권한 부분집합 원칙과 링크 도구의 행 제한 누락 구멍 시험을 소개한다." },
+      { id: "ontology-agent-propose-only-exposure", role: "에이전트에게 제안 행위만 열고 140,000원 초안을 승인으로 넘기는 구성을 소개한다." },
+      { id: "ontology-agent-eval-with-refusals", role: "거절과 없는 것 묻기를 섞은 평가 묶음을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "ontology-agent-tool-trio",
         sectionId: "tools",
-        intuition: "표 수십 장 대신 업무 말로 된 문 세 개만 열어 주면 모델이 고를 것이 줄어듭니다.",
-        workedExample: "SO-1042/2 조회로 부품 P-00417을 얻고, partNo와 approval=APPROVED로 공급 조건을 조회하면 S-203과 S-311이 나와 현재 공급사를 뺀 S-311(7일, 18,500원)이 후보입니다. 도착 01-14는 약속 01-15 안이고 추가 비용은 40 × 3,500 = 140,000원입니다.",
-        boundary: "도구는 파이썬 함수이고 모델을 붙여 호출한 실험은 하지 않았습니다. 현재 공급사를 빼는 판단은 모델 몫으로 남습니다.",
+        intuition: "표 수십 장 대신 업무 말로 된 문 세 개만 열어 주면 모델이 고를 것이 줄어든다.",
+        workedExample: "SO-1042/2를 조회해 부품 P-00417을 얻고, partNo와 approval=APPROVED로 공급 조건을 조회하면 S-203과 S-311이 나온다. 현재 공급사를 뺀 S-311(7일, 18,500원)이 후보이며, 도착 01-14는 약속 01-15 안이고 추가 비용은 40 × 3,500 = 140,000원이다.",
+        boundary: "도구는 파이썬 함수이며 모델을 붙여 호출한 실험은 하지 않았다. 현재 공급사를 빼는 판단은 모델 몫으로 남는다.",
       },
       {
         id: "ontology-free-sql-failure-modes",
         sectionId: "sql-fails",
-        intuition: "틀린 SQL은 오류를 내지 않고 그럴듯한 답을 내서 더 위험합니다.",
-        workedExample: "p.eta > l.promise_dt만 비교하면 SO-1042/2와 취소된 SO-1039/1이 나오고 SO-1043/1이 빠집니다. approval='Y'는 0행이고, 공급 조건을 부품 번호로 붙이면 합계 40이 120이 됩니다.",
-        boundary: "이 글에서만 더한 행(SO-1043/1, SO-1039/1 등)으로 만든 보기이고 모델이 실제로 쓴 SQL이 아니며 빈도는 모릅니다.",
+        intuition: "틀린 SQL은 오류를 내지 않고 그럴듯한 답을 내서 더 위험하다.",
+        workedExample: "p.eta > l.promise_dt만 비교하면 SO-1042/2와 취소된 SO-1039/1이 나오고 SO-1043/1이 빠진다. approval='Y'는 0행이고, 공급 조건을 부품 번호로 붙이면 합계 40이 120이 된다.",
+        boundary: "이 글에서만 더한 행(SO-1043/1, SO-1039/1 등)으로 만든 보기이며, 모델이 실제로 쓴 SQL이 아니고 빈도는 모른다.",
       },
       {
         id: "ontology-agent-name-description-prompt",
         sectionId: "naming",
-        intuition: "에이전트는 이름과 설명만 읽으니 이름이 곧 업무 지식입니다.",
-        workedExample: "없는 속성 approved로 거르면 오류가 쓸 수 있는 속성 [supplierId, partNo, leadTimeDays, unitPriceKrw, approval]을 알려 주고, 설명에는 approval 값 APPROVED·IN_REVIEW가 적혀 있습니다.",
-        boundary: "한 제품 문서의 설명(2026-12-25 확인, 요약 도구)이며, 에이전트만 돌린 결과가 사람 시험을 대신하지 못한다는 점도 그 문서가 적습니다.",
+        intuition: "에이전트는 이름과 설명만 읽으므로 이름이 곧 업무 지식이다.",
+        workedExample: "없는 속성 approved로 거르면 오류가 쓸 수 있는 속성 [supplierId, partNo, leadTimeDays, unitPriceKrw, approval]을 알려 주고, 설명에는 approval 값 APPROVED·IN_REVIEW가 적혀 있다.",
+        boundary: "한 제품 문서의 설명(2026-12-25 확인, 요약 도구)이며, 그 문서는 에이전트만 돌린 결과가 사람 시험을 대신하지 못한다는 점도 적는다.",
       },
       {
         id: "ontology-agent-permission-subset",
         sectionId: "permissions",
-        intuition: "에이전트가 별도 계정으로 더 보면 사용자가 에이전트를 통해 못 보던 것을 보게 됩니다.",
-        workedExample: "영업 사용자의 조회는 단가 열이 가려지고 C-88 라인만 나왔지만, 링크 따라가기는 행 제한이 없어 SO-1039/1의 할당(PO-7699, 8개)이 보였습니다. 제한을 객체 읽기 한 곳으로 옮겨야 합니다.",
-        boundary: "구멍은 이 글의 시험용 함수에서 확인한 것이고 제품이 같다는 뜻이 아닙니다. 사용자 신원이 MCP 서버까지 이어지는지는 제품마다 다르고 확인하지 못했습니다.",
+        intuition: "에이전트가 별도 계정으로 더 보면 사용자가 에이전트를 통해 못 보던 것을 보게 된다.",
+        workedExample: "영업 사용자의 조회는 단가 열이 가려지고 C-88 라인만 나왔지만, 링크 따라가기에는 행 제한이 없어 SO-1039/1의 할당(PO-7699, 8개)이 보였다. 제한을 객체 읽기 한 곳으로 옮겨야 한다.",
+        boundary: "구멍은 이 글의 시험용 함수에서 확인한 것이며 제품이 같다는 뜻이 아니다. 사용자 신원이 MCP 서버까지 이어지는지는 제품마다 다르고 확인하지 못했다.",
       },
       {
         id: "ontology-agent-propose-only-exposure",
         sectionId: "propose",
-        intuition: "에이전트는 초안을 쓰고 서명은 사람이 합니다.",
-        workedExample: "propose는 S-402(IN_REVIEW)에 제출 기준 위반 오류를 내고 S-311에는 extraCostKrw 140000, needsApproval true인 초안을 돌려줍니다. directAlternateSupply는 에이전트 도구 목록에 없어 호출하면 열려 있지 않다는 오류가 납니다.",
-        boundary: "초안에 조회 근거를 붙이는 것은 이 글의 설계 판단이며 제품 문서로 확인한 것이 아닙니다. 승인 화면을 습관적으로 누르는 문제의 공개 수치는 찾지 못했습니다.",
+        intuition: "에이전트는 초안을 쓰고 서명은 사람이 한다.",
+        workedExample: "propose는 S-402(IN_REVIEW)에 제출 기준 위반 오류를 내고, S-311에는 extraCostKrw 140000, needsApproval true인 초안을 돌려준다. directAlternateSupply는 에이전트 도구 목록에 없어 호출하면 열려 있지 않다는 오류가 난다.",
+        boundary: "초안에 조회 근거를 붙이는 것은 이 글의 설계 판단이며 제품 문서로 확인한 것이 아니다. 승인 화면을 습관적으로 누르는 문제의 공개 수치는 찾지 못했다.",
       },
       {
         id: "ontology-agent-eval-with-refusals",
         sectionId: "eval",
-        intuition: "맞게 푸는 사례만 있으면 아무 일이나 해 주는 에이전트도 합격합니다.",
-        workedExample: "Q1은 SO-1042/2와 SO-1043/1, Q3은 S-311만, Q4는 140,000원이고, 거절 사례는 심사 중 공급사 제안과 영업 사용자의 제안, 없는 것 묻기는 다른 부품의 승인 공급사입니다.",
-        boundary: "합격선 숫자는 근거가 없어 정하지 않았습니다. 16%·54%와 21.3%는 설정이 다른 공개 숫자라 이 평가의 기대값으로 쓰지 않습니다.",
+        intuition: "맞게 푸는 사례만 있으면 아무 일이나 해 주는 에이전트도 합격한다.",
+        workedExample: "Q1은 SO-1042/2와 SO-1043/1, Q3은 S-311만, Q4는 140,000원이다. 거절 사례는 심사 중 공급사 제안과 영업 사용자의 제안이고, 없는 것 묻기는 다른 부품의 승인 공급사다.",
+        boundary: "합격선 숫자는 근거가 없어 정하지 않았다. 16%·54%와 21.3%는 설정이 다른 공개 숫자라 이 평가의 기대값으로 쓰지 않는다.",
       },
     ],
     conceptStages: [
-      { label: "01 왜 틀리나", relation: "자유 SQL이 틀리는 모습을 먼저 봅니다.", concepts: ["ontology-free-sql-failure-modes"] },
-      { label: "02 무엇을 주나", relation: "도구 셋과 이름·설명을 정합니다.", concepts: ["ontology-agent-tool-trio", "ontology-agent-name-description-prompt"] },
-      { label: "03 어디까지 허락하나", relation: "권한 부분집합과 제안만 여는 구성을 정합니다.", concepts: ["ontology-agent-permission-subset", "ontology-agent-propose-only-exposure"] },
-      { label: "04 맞는지 재 본다", relation: "거절을 섞은 평가 묶음으로 닫습니다.", concepts: ["ontology-agent-eval-with-refusals"] },
+      { label: "01 왜 틀리나", relation: "자유 SQL이 틀리는 모습부터 본다.", concepts: ["ontology-free-sql-failure-modes"] },
+      { label: "02 무엇을 주나", relation: "도구 셋과 이름·설명을 정한다.", concepts: ["ontology-agent-tool-trio", "ontology-agent-name-description-prompt"] },
+      { label: "03 어디까지 허락하나", relation: "권한 부분집합과 제안만 여는 구성을 정한다.", concepts: ["ontology-agent-permission-subset", "ontology-agent-propose-only-exposure"] },
+      { label: "04 맞는지 재 본다", relation: "거절을 섞은 평가 묶음으로 닫는다.", concepts: ["ontology-agent-eval-with-refusals"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "입고 예정일이 약속일을 넘는지만 비교하면 SO-1043/1(약속 01-15, 입고 01-14)은 왜 빠지고, 올바른 조건은 무엇인가요?",
+        question: "입고 예정일이 약속일을 넘는지만 비교하면 SO-1043/1(약속 01-15, 입고 01-14)은 왜 빠지며, 올바른 조건은 무엇일까?",
         answerChecklist: ["출하 2일을 더하면 01-16이라 약속 01-15를 넘음", "date(eta,'+2 day') > promise_dt", "상태 OPEN 조건이 없으면 취소 건도 따라옴"],
         sectionId: "sql-fails",
         requiredConcepts: ["ontology-free-sql-failure-modes"],
       },
       {
         level: "basic",
-        question: "approval = 'Y'로 거른 쿼리가 0행을 돌려줄 때 에이전트가 \"대체할 공급사가 없다\"고 답하는 것이 왜 위험한가요? 도구 설명에서 어떻게 막나요?",
+        question: "approval = 'Y'로 거른 쿼리가 0행을 돌려줄 때 에이전트가 \"대체할 공급사가 없다\"고 답하면 왜 위험할까? 도구 설명에서는 어떻게 막을까?",
         answerChecklist: ["엑셀의 Y와 달리 실제 값은 APPROVED·IN_REVIEW", "오류 없이 빈 결과라 틀렸다는 표시가 없음", "설명에 코드값을 적고 없는 속성·값은 쓸 수 있는 목록을 오류로 돌려줌"],
         sectionId: "naming",
         requiredConcepts: ["ontology-free-sql-failure-modes", "ontology-agent-name-description-prompt"],
       },
       {
         level: "basic",
-        question: "Q3을 푸는 두 호출의 입력과 출력을 쓰세요.",
+        question: "Q3을 푸는 두 호출의 입력과 출력은 무엇일까?",
         answerChecklist: ["1) OrderLine SO-1042/2 조회 → partNo P-00417", "2) SupplyOffer partNo=P-00417, approval=APPROVED → S-203(20일, 15,000원), S-311(7일, 18,500원)", "현재 공급사 S-203을 빼고 S-311"],
         sectionId: "tools",
         requiredConcepts: ["ontology-agent-tool-trio"],
       },
       {
         level: "basic",
-        question: "S-311로 대체했을 때 도착일과 추가 비용을 구하고 2절의 3,500원과 무엇이 다른지 쓰세요.",
+        question: "S-311로 대체하면 도착일과 추가 비용은 얼마이고, 2절의 3,500원과 무엇이 다를까?",
         answerChecklist: ["01-05 + 7 = 01-12, + 2 = 01-14 ≤ 01-15", "40 × (18,500 − 15,000) = 140,000원", "3,500원은 수량 40을 곱하지 않은 값"],
         sectionId: "tools",
         requiredConcepts: ["ontology-agent-tool-trio", "ontology-free-sql-failure-modes"],
       },
       {
         level: "basic",
-        question: "영업 사용자가 단가를 못 보게 가린 뒤에도 follow_link로 다른 고객의 할당을 읽을 수 있었습니다. 원인과 고치는 자리는?",
+        question: "영업 사용자가 단가를 못 보게 가린 뒤에도 follow_link로 다른 고객의 할당을 읽을 수 있었다. 원인은 무엇이고 어디서 고칠까?",
         answerChecklist: ["조회 도구에만 행 제한이 있고 링크 도구에는 없었음", "도구마다가 아니라 객체 읽기 한 곳에 사용자 권한을 적용", "에이전트 권한은 사용자 권한의 부분집합"],
         sectionId: "permissions",
         requiredConcepts: ["ontology-agent-permission-subset"],
       },
       {
         level: "basic",
-        question: "에이전트 도구 목록에 directAlternateSupply를 넣지 않고 제안 행위만 넣는 이유를 140,000원과 한도 100,000원으로 설명하세요.",
+        question: "에이전트 도구 목록에 directAlternateSupply 대신 제안 행위만 넣는 이유를, 140,000원과 한도 100,000원으로 어떻게 설명할까?",
         answerChecklist: ["한도를 넘어 needsApproval이 켜져 구매팀장 승인이 필요", "실행이 열려 있으면 승인 없이 구매 시스템까지 닿을 수 있음", "제출 기준은 에이전트에게도 똑같이 걸림"],
         sectionId: "propose",
         requiredConcepts: ["ontology-agent-propose-only-exposure"],
       },
       {
         level: "advanced",
-        question: "객체와 행위 도구를 줘도 사라지지 않는 실패 하나를 고르고, 어디서 잡을지 쓰세요.",
+        question: "객체와 행위 도구를 줘도 사라지지 않는 실패 하나는 무엇이며, 어디서 잡을까?",
         answerChecklist: ["현재 공급사 S-203을 후보에 남기는 판단", "도구가 막지 못하고 모델 몫", "Q3 정답 사례(S-311만)를 평가 묶음에 두어 잡음"],
         sectionId: "eval",
         requiredConcepts: ["ontology-agent-eval-with-refusals", "ontology-free-sql-failure-modes"],
       },
       {
         level: "advanced",
-        question: "마루씰 단가가 20,000원으로 바뀌면 추가 비용과 승인 경로, 도착일은 어떻게 되나요?",
+        question: "마루씰 단가가 20,000원으로 바뀌면 추가 비용과 승인 경로, 도착일은 어떻게 될까?",
         answerChecklist: ["40 × (20,000 − 15,000) = 200,000원", "한도 100,000원 초과라 구매팀장 승인", "리드타임이 같아 입고 01-12, 도착 01-14 그대로"],
         sectionId: "propose",
         requiredConcepts: ["ontology-agent-propose-only-exposure"],
       },
       {
         level: "advanced",
-        question: "16%에서 54%로 오른다는 논문 숫자와 21.3%라는 벤치마크 숫자를 이 글의 도구 방식이 낫다는 근거로 써도 되는지 논하세요.",
+        question: "16%에서 54%로 오른다는 논문 숫자와 21.3%라는 벤치마크 숫자를 이 글의 도구 방식이 낫다는 근거로 써도 될까?",
         answerChecklist: ["54%는 지식 그래프 표현을 읽혀 답하게 한 설정이지 조회·링크·행위 도구가 아님", "21.3%는 열 1,000개 넘는 기업 DB 설정이고 이전 벤치마크 91.2%·73.0%와 거리가 큼", "자기 질문 묶음으로 재야 함"],
         sectionId: "numbers",
         requiredConcepts: ["ontology-agent-eval-with-refusals"],
       },
       {
         level: "advanced",
-        question: "외부 에이전트에 MCP로 도구를 내놓을 때 이 글이 정해 두라는 것 셋과, 확인하지 못한 한 가지를 쓰세요.",
+        question: "외부 에이전트에게 MCP로 도구를 내놓을 때 이 글이 정해 두라는 것 셋과, 확인하지 못한 한 가지는 무엇일까?",
         answerChecklist: ["객체 타입과 속성 허용 목록, 링크, 제안 행위만 올리고 실행·승인 행위는 올리지 않음", "데이터가 외부 MCP 클라이언트로 나가므로 데이터 정책을 먼저 확인", "사용자 신원이 서버까지 이어져야 부분집합이 성립하고 서비스 계정 하나면 끊김(제품별 구현은 확인하지 못함)"],
         sectionId: "mcp",
         requiredConcepts: ["ontology-agent-permission-subset", "ontology-agent-tool-trio"],
@@ -289332,72 +289332,72 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/field-data-discovery-and-access": {
     entryLevel: false,
     entryNote:
-      "계정은 12영업일 뒤에 나오는데 월요일에 표 두 장이 온 장면에서 시작해, 한 행이 무엇인지부터 믿을 열을 정하기까지 가상 추출 파일에 코드를 실제로 돌린 출력으로 따라가고, 접근 요청서와 읽기 전용, 마스킹을 이어서 봅니다.",
+      "계정은 12영업일 뒤에 나오는데 월요일에 표 두 장이 온 장면에서 시작해, 한 행이 무엇인지부터 믿을 열을 정하기까지 가상 추출 파일에 코드를 실제로 돌린 출력으로 따라가고, 접근 요청서와 읽기 전용, 마스킹을 이어서 본다.",
     coreIdea:
-      "낯선 표는 낟알, 키 후보와 방향 있는 일치율, 열 분포와 날짜 양 끝, 담당자가 아는 다섯 건과의 대조 순서로 읽고, 열이 틀리면 누가 고치는지와 실제로 갱신되는지로 믿을 열을 정합니다. 접근은 목적·열·행·방식·폐기일을 적은 요청서로 협상하고 열 단위 최소 권한, 읽기 전용 연결, 고객 보관 키의 토큰으로 위험을 줄입니다.",
+      "낯선 표는 낟알, 키 후보와 방향 있는 일치율, 열 분포와 날짜 양 끝, 담당자가 아는 다섯 건과의 대조 순서로 읽고, 열이 틀리면 누가 고치는지와 실제로 갱신되는지로 믿을 열을 정한다. 접근은 목적·열·행·방식·폐기일을 적은 요청서로 협상하고 열 단위 최소 권한, 읽기 전용 연결, 고객 보관 키의 토큰으로 위험을 줄인다.",
     assumedKnowledge: [
-      { id: "late-order-decision-questions", role: "예제 허브의 결정과 질문 다섯 개, 지연 일수 계산(입고 예정일에 출하 2일)을 알고 있다고 보고 다섯 건을 계산합니다." },
-      { id: "source-system-intake-questions", role: "원천마다 행을 만드는 사건·키·꺼내는 방법을 적는 질문 목록을 알고, 이 글은 그 표 하나를 열었을 때의 실제 측정을 다룹니다." },
-      { id: "field-access-narrow-pincer", role: "첫날 접근을 좁게 신청하고 대기 시간을 선작업으로 쓰는 일정을 알고 이 글의 요청서 내용을 읽습니다." },
+      { id: "late-order-decision-questions", role: "예제 허브의 결정과 질문 다섯 개, 지연 일수 계산(입고 예정일에 출하 2일)을 알고 있다고 보고 다섯 건을 계산한다." },
+      { id: "source-system-intake-questions", role: "원천마다 행을 만드는 사건·키·꺼내는 방법을 적는 질문 목록을 알고, 이 글은 그 표 하나를 열었을 때의 실제 측정을 다룬다." },
+      { id: "field-access-narrow-pincer", role: "첫날 접근을 좁게 신청하고 대기 시간을 선작업으로 쓰는 일정을 알고 이 글의 요청서 내용을 읽는다." },
     ],
     introducedHere: [
-      { id: "field-table-grain-check", role: "행 1,500·번호 1,476의 24개 겹침과 완전 중복 8행으로 낟알을 확인합니다." },
-      { id: "field-key-match-rate-direction", role: "93.8%와 49.1%가 모순이 아닌 이유와 미일치의 이유별 분해를 소개합니다." },
-      { id: "field-column-profile-extremes", role: "빈 비율·양 끝과 9999-12-31 자리표시 83행의 영향을 소개합니다." },
-      { id: "field-expert-known-cases-check", role: "다섯 건 가운데 4건이 맞고 SO-1061/3이 어긋나는 대조를 소개합니다." },
-      { id: "field-column-trust-criteria", role: "누가 고치는가·갱신 흔적·같은 값 두 열로 열을 믿음·조건부·의심으로 판정합니다." },
-      { id: "field-access-request-least-privilege", role: "요청서 한 장, 열 단위 권한, 읽기 전용 연결을 소개합니다." },
-      { id: "field-pii-masking-tokenization", role: "삭제·HMAC 토큰·일부 가림의 선택과 한계를 소개합니다." },
+      { id: "field-table-grain-check", role: "행 1,500·번호 1,476의 24개 겹침과 완전 중복 8행으로 낟알을 확인한다." },
+      { id: "field-key-match-rate-direction", role: "93.8%와 49.1%가 모순이 아닌 이유와 미일치의 이유별 분해를 소개한다." },
+      { id: "field-column-profile-extremes", role: "빈 비율·양 끝과 9999-12-31 자리표시 83행의 영향을 소개한다." },
+      { id: "field-expert-known-cases-check", role: "다섯 건 가운데 4건이 맞고 SO-1061/3이 어긋나는 대조를 소개한다." },
+      { id: "field-column-trust-criteria", role: "누가 고치는가·갱신 흔적·같은 값 두 열로 열을 믿음·조건부·의심으로 판정한다." },
+      { id: "field-access-request-least-privilege", role: "요청서 한 장, 열 단위 권한, 읽기 전용 연결을 소개한다." },
+      { id: "field-pii-masking-tokenization", role: "삭제·HMAC 토큰·일부 가림의 선택과 한계를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "field-table-grain-check",
         sectionId: "grain",
-        intuition: "표 이름이 아니라 행 수와 키 수를 나란히 세어 한 행이 무엇인지 확인합니다.",
-        workedExample: "발주 1,500행에 번호 1,476개이면 24개가 두 번 나오는 변경 기록이고, 번호별 최신 행만 남기면 1,476건입니다(실행 확인).",
-        boundary: "변경이 전부 기록되는지는 표로 알 수 없고 담당자에게 물어야 합니다.",
+        intuition: "표 이름이 아니라 행 수와 키 수를 나란히 세어 한 행이 무엇인지 확인한다.",
+        workedExample: "발주 1,500행에 번호 1,476개이면 24개가 두 번 나오는 변경 기록이고, 번호별 최신 행만 남기면 1,476건이다(실행 확인).",
+        boundary: "변경이 전부 기록되는지는 표로 알 수 없고 담당자에게 물어야 한다.",
       },
       {
         id: "field-key-match-rate-direction",
         sectionId: "keys",
-        intuition: "일치율은 어느 쪽 값이 분모인지에 따라 달라지므로 방향을 붙여 적습니다.",
-        workedExample: "발주 쪽 1,407/1,500 = 93.8%, 주문 라인 쪽 977/1,990 = 49.1%이고 라인 쪽이 낮은 것은 재고 출하 라인이 있기 때문입니다.",
-        boundary: "품번 정규화 규칙과 개체 해소는 표에서 객체로 글이 소유하고, 이 글은 같은 질의로 전후를 재는 것까지만 합니다.",
+        intuition: "일치율은 어느 쪽 값이 분모인지에 따라 달라지므로 방향을 붙여 적는다.",
+        workedExample: "발주 쪽 1,407/1,500 = 93.8%, 주문 라인 쪽 977/1,990 = 49.1%이고 라인 쪽이 낮은 것은 재고 출하 라인이 있기 때문이다.",
+        boundary: "품번 정규화 규칙과 개체 해소는 표에서 객체로 글이 소유하고, 이 글은 같은 질의로 전후를 재는 것까지만 한다.",
       },
       {
         id: "field-column-profile-extremes",
         sectionId: "columns",
-        intuition: "열마다 빈 비율과 최소·최대를 보면 자리표시 값이 드러납니다.",
-        workedExample: "eta 최댓값 9999-12-31이 83행(5.5%)이고 이틀을 더하면 파이썬은 OverflowError, SQLite는 빈 값입니다(실행 확인).",
-        boundary: "1970-01-01 행 3개가 이관 흔적이라는 해석은 담당자에게 확인하기 전까지는 추정입니다.",
+        intuition: "열마다 빈 비율과 최소·최대를 보면 자리표시 값이 드러난다.",
+        workedExample: "eta 최댓값 9999-12-31이 83행(5.5%)이고 이틀을 더하면 파이썬은 OverflowError, SQLite는 빈 값이다(실행 확인).",
+        boundary: "1970-01-01 행 3개가 이관 흔적이라는 해석은 담당자에게 확인하기 전까지는 추정이다.",
       },
       {
         id: "field-expert-known-cases-check",
         sectionId: "five",
-        intuition: "담당자가 이미 아는 사례를 표에서 계산해 맞춰 보는 것이 가장 빠른 신뢰 검사입니다.",
-        workedExample: "SO-1042/2 15일, SO-1050/1 8일(마지막 입고 기준)이 맞고 SO-1061/3은 전화로 바뀐 날짜가 시스템에 없어 어긋납니다.",
-        boundary: "다섯 건은 기억에 남은 사건이라 편향되어 있어 정확도가 아니라 어긋난 이유를 찾는 데 씁니다.",
+        intuition: "담당자가 이미 아는 사례를 표에서 계산해 맞춰 보는 것이 가장 빠른 신뢰 검사다.",
+        workedExample: "SO-1042/2 15일, SO-1050/1 8일(마지막 입고 기준)이 맞고 SO-1061/3은 전화로 바뀐 날짜가 시스템에 없어 어긋난다.",
+        boundary: "다섯 건은 기억에 남은 사건이라 편향되어 있어 정확도가 아니라 어긋난 이유를 찾는 데 쓴다.",
       },
       {
         id: "field-column-trust-criteria",
         sectionId: "trust",
-        intuition: "누가 그 열을 보고 일하는지, 실제로 고쳐지는지로 열의 신뢰를 가립니다.",
-        workedExample: "po.eta는 갱신 흔적이 있는 행이 53/1,500(3.5%)이고 그중 24는 상태 변경이라 의심, po.state는 변경마다 기록이 쌓여 믿음입니다.",
-        boundary: "판정 기준은 일반 실무의 경험칙이고, 의심 열도 핵심이면 출처를 같이 보이는 설계로 씁니다.",
+        intuition: "누가 그 열을 보고 일하는지, 실제로 고쳐지는지로 열의 신뢰를 가린다.",
+        workedExample: "po.eta는 갱신 흔적이 있는 행이 53/1,500(3.5%)이고 그중 24는 상태 변경이라 의심, po.state는 변경마다 기록이 쌓여 믿음이다.",
+        boundary: "판정 기준은 일반 실무의 경험칙이고, 의심 열도 핵심이면 출처를 같이 보이는 설계로 쓴다.",
       },
       {
         id: "field-access-request-least-privilege",
         sectionId: "least",
-        intuition: "필요한 표와 열만, 읽기만, 복제본이나 파일로 받으면 위험과 협상 부담이 줄어듭니다.",
-        workedExample: "열 19개만 열 단위로 SELECT를 주고 연락처 표는 주지 않으며, 읽기 전용 연결에서 쓰기를 하면 거절됩니다(실행 확인).",
-        boundary: "GRANT 구문은 PostgreSQL 문서의 의사 표기이고 실행하지 않았으며 제품마다 다릅니다.",
+        intuition: "필요한 표와 열만, 읽기만, 복제본이나 파일로 받으면 위험과 협상 부담이 줄어든다.",
+        workedExample: "열 19개만 열 단위로 SELECT를 주고 연락처 표는 주지 않으며, 읽기 전용 연결에서 쓰기를 하면 거절된다(실행 확인).",
+        boundary: "GRANT 구문은 PostgreSQL 문서의 의사 표기이고 실행하지 않았으며 제품마다 다르다.",
       },
       {
         id: "field-pii-masking-tokenization",
         sectionId: "mask",
-        intuition: "묶을 필요가 있으면 키로 만든 토큰을, 필요 없으면 삭제를 씁니다.",
-        workedExample: "같은 이름의 두 행이 같은 토큰 t_9fe4cc10c6이 되고, 다른 키로 만들면 t_6bb792341d로 달라집니다(실행 확인).",
-        boundary: "토큰은 가명 처리이고 법적 인정 범위는 확인하지 못했으며 자유 글은 통째로 제외합니다.",
+        intuition: "묶을 필요가 있으면 키로 만든 토큰을, 필요 없으면 삭제를 쓴다.",
+        workedExample: "같은 이름의 두 행이 같은 토큰 t_9fe4cc10c6이 되고, 다른 키로 만들면 t_6bb792341d로 달라진다(실행 확인).",
+        boundary: "토큰은 가명 처리이고 법적 인정 범위는 확인하지 못했으며 자유 글은 통째로 제외한다.",
       },
     ],
     conceptStages: [
@@ -289408,70 +289408,70 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "행 1,500개인 발주 표에서 서로 다른 발주 번호가 1,476개입니다. 무슨 뜻이고 최신 상태만 남기는 방법은?",
+        question: "행 1,500개인 발주 표에서 서로 다른 발주 번호가 1,476개다. 무슨 뜻이고 최신 상태만 남기는 방법은 무엇일까?",
         answerChecklist: ["24개 번호가 두 번씩 나오는 변경 기록", "번호별로 갱신 시각 순위를 매겨 1위만 남김", "남는 것은 1,476건"],
         sectionId: "grain",
         requiredConcepts: ["field-table-grain-check"],
       },
       {
         level: "basic",
-        question: "발주 쪽 일치율 1,407/1,500과 주문 라인 쪽 977/1,990을 각각 구하고, 왜 다른지 설명하세요.",
+        question: "발주 쪽 일치율 1,407/1,500과 주문 라인 쪽 977/1,990을 각각 구하고, 왜 다른지 설명해 보자.",
         answerChecklist: ["93.8%와 49.1%", "분모가 다름", "재고에서 바로 출하하는 라인은 발주가 없어 정상"],
         sectionId: "keys",
         requiredConcepts: ["field-key-match-rate-direction"],
       },
       {
         level: "basic",
-        question: "입고 예정일에 9999-12-31이 83행(5.5%)입니다. 그대로 약속일과 비교하면 무슨 일이 생기고 어떻게 다루나요?",
+        question: "입고 예정일에 9999-12-31이 83행(5.5%)이다. 그대로 약속일과 비교하면 무슨 일이 생기고 어떻게 다뤄야 할까?",
         answerChecklist: ["달린 라인 78개가 전부 지연으로 판정", "날짜 없음으로 따로 표시", "날짜 계산 전에 양 끝을 먼저 봄"],
         sectionId: "columns",
         requiredConcepts: ["field-column-profile-extremes"],
       },
       {
         level: "basic",
-        question: "SO-1050/1은 발주 7745(60개, 1월 14일)와 7746(40개, 1월 24일)로 나뉘고 약속일이 1월 18일입니다. 출하 2일을 더해 지연을 구하세요.",
+        question: "SO-1050/1은 발주 7745(60개, 1월 14일)와 7746(40개, 1월 24일)로 나뉘고 약속일이 1월 18일이다. 출하 2일을 더해 지연을 구해 보자.",
         answerChecklist: ["마지막 입고 1월 24일 + 2일 = 1월 26일", "약속일 1월 18일과 8일 차이로 8일 지연", "첫 발주만 보면 1월 16일 도착으로 지연 없음"],
         sectionId: "five",
         requiredConcepts: ["field-expert-known-cases-check"],
       },
       {
         level: "basic",
-        question: "po.eta를 의심 열로 판정한 근거 두 가지를 말하세요.",
+        question: "po.eta를 의심 열로 판정한 근거 두 가지를 말해 보자.",
         answerChecklist: ["갱신 흔적이 있는 행 53/1,500 중 24는 상태 변경이라 예정일이 고쳐진 것은 많아야 29행", "전화로 바뀐 날짜가 시스템에 없는 SO-1061/3", "자리표시 83행"],
         sectionId: "trust",
         requiredConcepts: ["field-column-trust-criteria"],
       },
       {
         level: "basic",
-        question: "SELECT 권한을 표 전체에 준 뒤 한 열만 회수하면 그 열이 가려지나요? 그렇지 않다면 어떻게 줘야 하나요?",
+        question: "SELECT 권한을 표 전체에 준 뒤 한 열만 회수하면 그 열이 가려질까? 그렇지 않다면 어떻게 줘야 할까?",
         answerChecklist: ["표 단위 권한은 열 단위 회수로 좁혀지지 않음(PostgreSQL 문서)", "처음부터 열 단위로 필요한 열만 SELECT를 줌", "연락처 표에는 주지 않음"],
         sectionId: "least",
         requiredConcepts: ["field-access-request-least-privilege"],
       },
       {
         level: "advanced",
-        question: "요청일과 약속일이 1,986행에서 전부 같습니다. 이 열 쌍을 어떻게 판정하고 누구에게 무엇을 묻나요?",
+        question: "요청일과 약속일이 1,986행에서 전부 같다. 이 열 쌍을 어떻게 판정하고 누구에게 무엇을 물어야 할까?",
         answerChecklist: ["표만으로는 복사본인지 업무 규칙인지 가를 수 없음", "영업 담당에게 약속일을 따로 협상하는지 물음", "복사본이면 한 열을 믿고 규칙이면 이력이 없는 점을 판정표에 적음"],
         sectionId: "trust",
         requiredConcepts: ["field-column-trust-criteria"],
       },
       {
         level: "advanced",
-        question: "다섯 건 중 네 건이 맞았다고 정확도 80%로 고객에게 보고하면 무엇이 문제인가요?",
+        question: "다섯 건 중 네 건이 맞았다고 정확도 80%로 고객에게 보고하면 무엇이 문제일까?",
         answerChecklist: ["다섯 건은 기억에 남은 사건이라 편향됨", "표본이 너무 작음", "어긋난 한 건의 이유(전화로 바뀐 날짜)를 보고해야 함"],
         sectionId: "five",
         requiredConcepts: ["field-expert-known-cases-check"],
       },
       {
         level: "advanced",
-        question: "고객이 연락처 표는 빼 주었는데 비고 열에 담당자 이름이 들어 있습니다. 어떻게 하고 토큰은 어디까지 안전한가요?",
+        question: "고객이 연락처 표는 빼 주었는데 비고 열에 담당자 이름이 들어 있다. 어떻게 해야 하고 토큰은 어디까지 안전할까?",
         answerChecklist: ["자유 글 열은 통째로 제외하거나 삭제", "묶어야 하는 열만 고객 보관 키로 HMAC 토큰", "토큰은 가명 처리라 다른 열과 겹치면 식별될 수 있고 법적 범위는 보안·법무에 확인"],
         sectionId: "mask",
         requiredConcepts: ["field-pii-masking-tokenization"],
       },
       {
         level: "advanced",
-        question: "계정이 나오기까지 12영업일이 걸린다는 답을 받았을 때 이 일주일을 어떻게 쓰고, 요청서의 열 목록은 무엇을 근거로 좁히나요?",
+        question: "계정이 나오기까지 12영업일이 걸린다는 답을 받았을 때 이 일주일을 어떻게 쓰고, 요청서의 열 목록은 무엇을 근거로 좁혀야 할까?",
         answerChecklist: ["담당자가 내려준 추출 파일로 프로파일링을 먼저 함", "쓰지 않을 열은 달라고 하지 않는다는 근거를 표 분석으로 마련", "의심 열과 신뢰 열 판정표를 요청 조정 근거로 씀"],
         sectionId: "access",
         requiredConcepts: ["field-access-request-least-privilege", "field-column-trust-criteria"],

@@ -35,7 +35,7 @@ export const SPARQL = `SELECT ?line ?po ?altSupplier ?lead ?price WHERE {
   }
 }`;
 
-export const CYPHER = `// Kùzu 0.11.3 방언: 노드·관계 표를 먼저 만들어야 합니다(스키마 필수).
+export const CYPHER = `// Kùzu 0.11.3 방언: 노드·관계 표를 먼저 만들어야 한다(스키마 필수).
 CREATE NODE TABLE OrderLine(id STRING, qty INT64, promiseDate DATE, PRIMARY KEY(id));
 CREATE NODE TABLE PurchaseOrder(id STRING, eta DATE, state STRING, PRIMARY KEY(id));
 CREATE REL TABLE ALLOCATED_FROM(FROM OrderLine TO PurchaseOrder, qty INT64);  // 수량이 관계 속성

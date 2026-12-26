@@ -8,8 +8,8 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = [
   {
     short: "원문",
-    title: "원문 내용과 revision·권한을 한 묶음으로 받습니다.",
-    note: "파일 이름만으로 갱신 대상을 찾지 않습니다. source ID와 revision, 내용 hash, 유효 시점, ACL을 처리 요청에 함께 고정합니다.",
+    title: "원문 내용과 revision·권한을 한 묶음으로 받는다.",
+    note: "파일 이름만으로 갱신 대상을 찾지 않는다. source ID와 revision, 내용 hash, 유효 시점, ACL을 처리 요청에 함께 고정한다.",
     from: "문서 원장",
     fromId: "policy / refund",
     to: "처리 요청",
@@ -18,8 +18,8 @@ const SCENES = [
   },
   {
     short: "구조",
-    title: "Parser가 제목 계층과 원문 위치를 보존합니다.",
-    note: "본문 문자열만 뽑으면 표 머리글과 행의 관계, 제목 경로, 원문 위치를 잃습니다. 파싱 결과가 chunk의 provenance가 됩니다.",
+    title: "Parser는 제목 계층과 원문 위치를 보존한다.",
+    note: "본문 문자열만 뽑으면 표 머리글과 행의 관계, 제목 경로, 원문 위치를 잃는다. 파싱 결과가 chunk의 provenance가 된다.",
     from: "policy-v17.pdf",
     fromId: "§4.2 · 환불 조건",
     to: "parsed-v17",
@@ -28,8 +28,8 @@ const SCENES = [
   },
   {
     short: "분할",
-    title: "분할 규칙이 검색 단위와 겹치는 구간을 만듭니다.",
-    note: "1,000 token을 size 500·overlap 50으로 자르면 시작점은 0·450·900입니다. c-8f31은 경계에 걸린 480–530 문장을 온전히 보존합니다.",
+    title: "분할 규칙이 검색 단위와 겹치는 구간을 만든다.",
+    note: "1,000 token을 size 500, overlap 50으로 자르면 시작점은 0·450·900이다. c-8f31은 경계에 걸린 480–530 문장을 온전히 담는다.",
     from: "parsed-v17",
     fromId: "1,000 token",
     to: "chunk manifest",
@@ -38,8 +38,8 @@ const SCENES = [
   },
   {
     short: "문맥",
-    title: "필요하면 검색용 prefix를 붙이고 원문은 따로 보존합니다.",
-    note: "검색용 텍스트를 바꿔도 인용은 raw span을 가리켜야 합니다. contextual prefix와 원문 내용, 생성 모델·prompt 버전을 분리해 기록합니다.",
+    title: "필요하면 검색용 prefix를 붙이고, 원문은 따로 보존한다.",
+    note: "검색용 텍스트를 바꿔도 인용은 raw span을 가리켜야 한다. contextual prefix, 원문 내용, 생성 모델·prompt 버전을 나눠 기록한다.",
     from: "raw chunk",
     fromId: "요청 뒤 7일 안에…",
     to: "검색용 chunk",
@@ -48,8 +48,8 @@ const SCENES = [
   },
   {
     short: "인계",
-    title: "Embedding 작업에 재현 가능한 payload를 넘깁니다.",
-    note: "이 글은 벡터를 만드는 모델을 고르지 않습니다. 같은 원문을 다시 처리했을 때 동일한 파생물을 식별할 수 있는 ID와 설정 checksum을 넘깁니다.",
+    title: "Embedding 작업에 재현할 수 있는 payload를 넘긴다.",
+    note: "벡터를 만들 모델은 여기서 고르지 않는다. 같은 원문을 다시 처리했을 때 같은 파생물임을 알아볼 ID와 설정 checksum을 넘긴다.",
     from: "ctx-c-8f31",
     fromId: "splitter cfg 91b…",
     to: "색인 입력",
@@ -58,8 +58,8 @@ const SCENES = [
   },
   {
     short: "반영",
-    title: "새 revision을 공개한 뒤 이전 파생물을 검색에서 뺍니다.",
-    note: "v17의 chunk가 모두 검증되기 전에 v16을 지우면 검색 공백이 생깁니다. staging 검증 뒤 alias를 바꾸고 이전 chunk를 tombstone 처리합니다.",
+    title: "새 revision을 공개한 뒤 이전 파생물을 검색에서 뺀다.",
+    note: "v17의 chunk가 모두 검증되기 전에 v16을 지우면 검색 공백이 생긴다. staging에서 검증한 뒤 alias를 바꾸고 이전 chunk를 tombstone 처리한다.",
     from: "index-v42 / staging",
     fromId: "212 / 212 validated",
     to: "active index",
@@ -155,9 +155,9 @@ export default function RagIngestionAndChunkingViz() {
   return (
     <VizFrame
       eyebrow="검색 단위 · 설명용 갱신 한 건"
-      title="policy-v17이 추적 가능한 chunk가 되어 index-v42에 반영됩니다"
-      description="단계 이름을 먼저 외우지 않고, 같은 원문에서 어떤 artifact와 필드가 새로 생기는지 따라갑니다."
-      note="policy-v17·ID·개수는 설명용 가정입니다. 아래 Anthropic 수치만 해당 공식 실험 결과입니다."
+      title="policy-v17이 추적 가능한 chunk가 되어 index-v42에 반영되기까지"
+      description="단계 이름부터 외우지 말고, 같은 원문에서 어떤 artifact와 필드가 새로 생기는지 따라가 보자."
+      note="policy-v17, ID, 개수는 설명용 가정이다. 아래 Anthropic 수치만 해당 공식 실험의 결과다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

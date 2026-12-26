@@ -3,17 +3,17 @@ import { Link } from "react-router-dom";
 const CONCEPT_ANCHORS = [
   {
     label: "양자화",
-    detail: "code·scale·kernel이 실제 실행 artifact를 어떻게 바꾸는지 봅니다.",
+    detail: "code·scale·kernel이 실제 실행 artifact를 어떻게 바꾸는지 본다.",
     href: "/cs/ai/quantized-model-deployment#overview",
   },
   {
     label: "가지치기",
-    detail: "mask·shape·sparse tactic이 실제 계산 제거로 이어지는지 봅니다.",
+    detail: "mask·shape·sparse tactic이 실제 계산 제거로 이어지는지 본다.",
     href: "/cs/ai/pruning-recovery-deployment#overview",
   },
   {
     label: "지식 증류",
-    detail: "teacher 신호로 더 작은 student를 만드는 경계를 봅니다.",
+    detail: "teacher 신호로 더 작은 student를 만드는 경계를 본다.",
     href: "/cs/ai/knowledge-distillation#release-gate",
   },
 ] as const;
@@ -55,8 +55,7 @@ export function CompressionPipelineLocator() {
             실무
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            양자화·가지치기·증류 중 무엇을 어떤 순서로 적용해야 배포 기준을
-            통과하면서 운영 복잡도를 줄일 수 있을까요?
+            양자화, 가지치기, 증류 가운데 무엇을 어떤 순서로 걸어야 배포 기준을 통과하면서 운영 복잡도를 덜 수 있을까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -64,8 +63,7 @@ export function CompressionPipelineLocator() {
             이 글이 정하지 않는 것
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            실제 모델·GPU·SLO가 없으므로 최종 기법과 수치는 실험 전까지
-            미측정입니다.
+            실제 모델·GPU·SLO가 없으므로 최종 기법과 수치는 실험하기 전까지 재지 않은 상태다.
           </p>
         </div>
       </div>
@@ -120,10 +118,7 @@ export function CompressionPipelineReturn() {
     >
       <p className="text-[10px] font-bold text-primary">개념 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        각 기법은 서로 다른 실행 결과의 항을 바꿉니다. 그래서 먼저 병목과 필수
-        기준을 고정하고, 같은 baseline에서 만든 단일·결합 후보를 동일한
-        workload로 검증한 뒤 통과한 digest만 배포 대상으로
-        승인합니다.
+        기법마다 실행 결과의 다른 항을 바꾼다. 그래서 병목과 필수 기준을 먼저 고정하고, 같은 baseline에서 만든 단일·결합 후보를 동일한 workload로 검증한 뒤 통과한 digest만 배포 대상으로 승인한다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

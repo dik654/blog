@@ -18,13 +18,13 @@ const SUM: ShortNode = { id: "sum", label: "곱셈 약 11.5TB", role: "14TB와 �
 
 export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
   id: "fde-phoenix-epoch",
-  tag: "현장 사례 · 첫 실데이터",
-  question: "시각이 빈 행 하나가 어떻게 서버를 죽였을까?",
+  tag: "4절 · 빈 시각",
+  question: "빈 행이 서버를?",
   scenes: [
     {
       label: "빈 시각",
-      title: "시험 자료에 없던 빈 시각이 있었습니다",
-      subtitle: "대형 금융기관의 실제 데이터입니다",
+      title: "시험 자료에 없던 빈 시각이 있었다",
+      subtitle: "대형 금융기관의 실제 데이터다",
       diagram: {
         nodes: [ROW, EPOCH],
         edges: [{ from: "row", to: "epoch" }],
@@ -35,14 +35,14 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["row", "epoch"],
       },
-      takeaway: "빈 시각이 **1970년**으로 읽힙니다",
-      narration: "시각이 빈 행을 컴퓨터가 시각 0으로 읽자 기준일인 1970-01-01이 되었습니다.",
+      takeaway: "빈 시각이 **1970년**으로 읽힌다",
+      narration: "시각이 빈 행을 컴퓨터가 시각 0으로 읽자 기준일인 1970-01-01이 되었다.",
       mentions: ["시각이 빈 행", "1970-01-01"],
     },
     {
       label: "구간 요청",
-      title: "보존 로직이 그날부터 전부 요청합니다",
-      subtitle: "지금까지의 10분 구간이 모두 대상입니다",
+      title: "보존 로직이 그날부터 전부 요청한다",
+      subtitle: "지금까지의 10분 구간이 모두 대상이다",
       diagram: {
         nodes: [ROW, EPOCH, RETAIN],
         edges: [
@@ -52,14 +52,14 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "epoch", to: "retain", kind: "request" }],
         highlight: ["retain"],
       },
-      takeaway: "시작점이 틀리니 **구간 전부**가 대상이 됩니다",
-      narration: "보존 로직은 1970년 1월 1일부터 지금까지의 10분 구간을 전부 요청했습니다.",
+      takeaway: "시작점이 틀리니 **구간 전부**가 대상이 된다",
+      narration: "보존 로직은 1970년 1월 1일부터 지금까지의 10분 구간을 전부 요청했다.",
       mentions: ["보존 로직", "시작점"],
     },
     {
       label: "키 공간",
-      title: "키 공간이 약 230만 개가 됩니다",
-      subtitle: "본인 기억에 남은 숫자입니다",
+      title: "키 공간이 약 230만 개가 된다",
+      subtitle: "본인 기억에 남은 숫자다",
       diagram: {
         nodes: [ROW, EPOCH, RETAIN, KEYS],
         edges: [
@@ -70,14 +70,14 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "retain", to: "keys", kind: "payload" }],
         highlight: ["keys"],
       },
-      takeaway: "구간마다 키가 생겨 **약 230만 개**입니다",
-      narration: "10분 구간 키가 하나씩 생겨 키 공간이 약 230만 개로 늘었습니다. 숫자는 본인의 기억입니다.",
+      takeaway: "구간마다 키가 생겨 **약 230만 개**다",
+      narration: "10분 구간 키가 하나씩 생겨 키 공간이 약 230만 개로 늘었다. 숫자는 본인의 기억이다.",
       mentions: ["10분 구간 키", "약 230만 개"],
     },
     {
       label: "파일 핸들",
-      title: "키마다 파일 핸들이 하나씩 필요합니다",
-      subtitle: "핸들 하나가 약 5MB를 차지합니다",
+      title: "키마다 파일 핸들이 하나씩 필요하다",
+      subtitle: "핸들 하나가 약 5MB를 차지한다",
       diagram: {
         nodes: [ROW, EPOCH, RETAIN, KEYS, HANDLE],
         edges: [
@@ -89,14 +89,14 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "keys", to: "handle", kind: "request" }],
         highlight: ["handle"],
       },
-      takeaway: "열린 핸들마다 **약 5MB**가 듭니다",
-      narration: "키마다 파일 핸들이 열리고 핸들 하나가 메모리 약 5MB를 차지했습니다.",
+      takeaway: "열린 핸들마다 **약 5MB**가 든다",
+      narration: "키마다 파일 핸들이 열리고 핸들 하나가 메모리 약 5MB를 차지했다.",
       mentions: ["파일 핸들", "약 5MB"],
     },
     {
       label: "서버 사망",
-      title: "서버가 메모리 부족으로 죽었습니다",
-      subtitle: "다시 띄우려면 램 14TB가 필요했다고 기억합니다",
+      title: "서버가 메모리 부족으로 죽었다",
+      subtitle: "다시 띄우려면 램 14TB가 필요했다고 기억한다",
       diagram: {
         nodes: [ROW, EPOCH, RETAIN, KEYS, HANDLE, SERVER],
         edges: [
@@ -110,14 +110,14 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         marks: [{ x: 286, y: 220, text: "필요한 램 14TB(기억)", tone: "warn", anchor: "end" }],
         highlight: ["server"],
       },
-      takeaway: "고객 쪽 운영이 **멈췄습니다**",
-      narration: "핸들이 쌓이자 서버가 메모리 부족으로 죽었고, 다시 띄우려면 램 14TB가 필요했다고 본인은 기억합니다.",
+      takeaway: "고객 쪽 운영이 **멈췄다**",
+      narration: "핸들이 쌓이자 서버가 메모리 부족으로 죽었고, 다시 띄우려면 램 14TB가 필요했다고 본인은 기억한다.",
       mentions: ["서버", "램 14TB"],
     },
     {
       label: "숫자",
-      title: "곱해 보면 14TB가 되지 않습니다",
-      subtitle: "그래서 크기보다 방향으로 읽습니다",
+      title: "곱해 보면 14TB가 되지 않는다",
+      subtitle: "그래서 크기보다 방향으로 읽는다",
       diagram: {
         nodes: [ROW, EPOCH, RETAIN, KEYS, HANDLE, SERVER, SUM],
         edges: [
@@ -130,8 +130,8 @@ export const FDE_PHOENIX_1970_SHORT: ShortExplainerSpec = {
         ],
         highlight: ["sum"],
       },
-      takeaway: "숫자는 **기억**이라 방향만 받습니다",
-      narration: "230만에 5MB를 곱하면 약 11.5TB라서 14TB는 설명되지 않습니다. 강연 요약자도 이 점을 짚어 두었습니다.",
+      takeaway: "숫자는 **기억**이라 방향만 받는다",
+      narration: "230만에 5MB를 곱하면 약 11.5TB라서 14TB는 설명되지 않는다. 강연 요약자도 이 점을 짚어 두었다.",
       mentions: ["약 11.5TB", "14TB"],
     },
   ],

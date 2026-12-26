@@ -41,44 +41,44 @@ function CompetitionSceneViz({id,eyebrow,title,description,scenes}:{id:string;ey
 
 const v=(id:string,eyebrow:string,title:string,description:string,scenes:Scene[])=><CompetitionSceneViz id={id} eyebrow={eyebrow} title={title} description={description} scenes={scenes}/>;
 
-export const EvaluationContractViz=()=>v("evaluation-contract-modern","Evaluation contract","Prediction 한 행이 평가를 통과하는 경계를 먼저 고정합니다","Row→cutoff→target→metric→evaluation role을 장면별로 봅니다",[
-  {label:"Row",title:"Prediction 한 번의 identity를 고정합니다",note:"Patient visit인지 image인지부터 정해야 target과 metric denominator가 안정됩니다.",items:[{label:"row",note:"entity·ID",shape:"document",accent:true},{label:"question",note:"one output",shape:"target"}]},
-  {label:"Cutoff",title:"Model이 볼 수 있는 마지막 시각을 세웁니다",note:"Cutoff 뒤 도착한 feature와 label은 input에 들어갈 수 없습니다.",items:[{label:"row",note:"identity",shape:"document"},{label:"cutoff",note:"available by",shape:"clock",accent:true}]},
-  {label:"Target",title:"무엇을 언제까지 예측하는지 target horizon을 붙입니다",note:"같은 row도 24시간 안의 사건과 30일 안의 사건은 다른 prediction task입니다.",items:[{label:"cutoff",note:"now",shape:"clock"},{label:"target",note:"future event",shape:"target",accent:true}]},
-  {label:"Roles",title:"Local은 선택, public은 제한된 feedback, private는 최종 보고입니다",note:"한 평가 결과가 어느 결정을 바꿀 수 있는지 역할을 미리 제한합니다.",items:[{label:"local",note:"select",shape:"compare"},{label:"public",note:"feedback",shape:"gate"},{label:"private",note:"final",shape:"seal",accent:true}]},
+export const EvaluationContractViz=()=>v("evaluation-contract-modern","Evaluation contract","Prediction 한 행이 평가를 통과하는 경계부터 고정한다","Row→cutoff→target→metric→evaluation role을 장면마다 본다",[
+  {label:"Row",title:"Prediction 한 번의 identity를 고정한다",note:"Patient visit인지 image인지부터 정해야 target과 metric denominator가 흔들리지 않는다.",items:[{label:"row",note:"entity·ID",shape:"document",accent:true},{label:"question",note:"one output",shape:"target"}]},
+  {label:"Cutoff",title:"Model이 볼 수 있는 마지막 시각을 세운다",note:"Cutoff 뒤에 도착한 feature와 label은 input에 들어갈 수 없다.",items:[{label:"row",note:"identity",shape:"document"},{label:"cutoff",note:"available by",shape:"clock",accent:true}]},
+  {label:"Target",title:"무엇을 언제까지 예측하는지 target horizon을 붙인다",note:"같은 row라도 24시간 안의 사건과 30일 안의 사건은 다른 prediction task다.",items:[{label:"cutoff",note:"now",shape:"clock"},{label:"target",note:"future event",shape:"target",accent:true}]},
+  {label:"Roles",title:"Local은 선택, public은 제한된 feedback, private는 최종 보고다",note:"평가 결과 하나가 바꿀 수 있는 결정의 역할을 미리 제한한다.",items:[{label:"local",note:"select",shape:"compare"},{label:"public",note:"feedback",shape:"gate"},{label:"private",note:"final",shape:"seal",accent:true}]},
 ]);
 
-export const SelectionBiasViz=()=>v("selection-bias-modern","Noisy maximum","후보가 늘면 우연히 높은 noise까지 함께 고를 기회가 늘어납니다","True mean·noise·argmax·fresh evaluation을 분리합니다",[
-  {label:"Truth",title:"각 candidate에는 보이지 않는 true score가 있습니다",note:"같은 true score를 가진 후보도 finite validation에서는 다르게 관측됩니다.",items:[{label:"μ",note:"true score",shape:"target",accent:true},{label:"ε",note:"noise",shape:"noise"}]},
-  {label:"Observe",title:"Observed score는 true score와 validation noise의 합입니다",note:"Noise는 model quality가 아니지만 selection criterion 안에는 함께 들어옵니다.",items:[{label:"μ",note:"quality",shape:"target"},{label:"+ ε",note:"sample noise",shape:"noise",accent:true},{label:"X",note:"observed",shape:"compare"}]},
-  {label:"Select",title:"Argmax는 큰 true score와 양의 noise를 함께 선호합니다",note:"후보 수·search adaptivity·validation noise가 커질수록 위험이 커집니다.",items:[{label:"scores",note:"many X",shape:"stack"},{label:"argmax",note:"choose peak",shape:"gate",accent:true}]},
-  {label:"Verify",title:"선택에 쓰지 않은 data에서 frozen candidate를 다시 봅니다",note:"Fresh score는 selection noise와 분리된 마지막 일반화 근거입니다.",items:[{label:"chosen",note:"frozen",shape:"document"},{label:"fresh",note:"new noise",shape:"seal",accent:true}]},
+export const SelectionBiasViz=()=>v("selection-bias-modern","Noisy maximum","후보가 늘면 우연히 높게 나온 noise까지 고를 기회가 는다","True mean·noise·argmax·fresh evaluation을 갈라 본다",[
+  {label:"Truth",title:"candidate마다 보이지 않는 true score가 있다",note:"true score가 같은 후보도 finite validation에서는 다르게 관측된다.",items:[{label:"μ",note:"true score",shape:"target",accent:true},{label:"ε",note:"noise",shape:"noise"}]},
+  {label:"Observe",title:"Observed score는 true score와 validation noise의 합이다",note:"Noise는 model quality가 아니지만 selection criterion 안에는 함께 들어온다.",items:[{label:"μ",note:"quality",shape:"target"},{label:"+ ε",note:"sample noise",shape:"noise",accent:true},{label:"X",note:"observed",shape:"compare"}]},
+  {label:"Select",title:"Argmax는 큰 true score와 양의 noise를 함께 좋아한다",note:"후보 수·search adaptivity·validation noise가 커질수록 위험도 커진다.",items:[{label:"scores",note:"many X",shape:"stack"},{label:"argmax",note:"choose peak",shape:"gate",accent:true}]},
+  {label:"Verify",title:"선택에 쓰지 않은 data에서 frozen candidate를 다시 본다",note:"Fresh score는 selection noise와 갈라 놓은 마지막 일반화 근거다.",items:[{label:"chosen",note:"frozen",shape:"document"},{label:"fresh",note:"new noise",shape:"seal",accent:true}]},
 ]);
 
-export const FeatureAvailabilityViz=()=>v("feature-availability-modern","Point in time","과거에 발생한 record와 당시에 사용할 수 있던 record를 구분합니다","Event→arrival→cutoff→feature admission 흐름입니다",[
-  {label:"Event",title:"현실에서 사건이 발생한 시각을 기록합니다",note:"검사 채취·결제·센서 측정 시각은 아직 feature availability가 아닐 수 있습니다.",items:[{label:"event",note:"occurred",shape:"clock",accent:true},{label:"record",note:"raw source",shape:"document"}]},
-  {label:"Arrive",title:"Source가 prediction system에 도착한 시각을 따로 기록합니다",note:"Batch sync·승인·집계 지연 때문에 available time은 event time보다 늦을 수 있습니다.",items:[{label:"event",note:"09:50",shape:"clock"},{label:"arrive",note:"10:20",shape:"clock",accent:true}]},
-  {label:"Compare",title:"Available time을 prediction cutoff와 비교합니다",note:"10:00 cutoff 뒤 10:20에 도착한 값은 사건이 과거여도 거부합니다.",items:[{label:"available",note:"10:20",shape:"clock"},{label:"cutoff",note:"10:00",shape:"gate",accent:true}]},
-  {label:"Trace",title:"허용된 feature에서 source record까지 lineage를 남깁니다",note:"Join key·window·fallback·revision을 거꾸로 따라가며 future record가 없는지 검사합니다.",items:[{label:"feature",note:"value",shape:"document"},{label:"lineage",note:"source IDs",shape:"stack",accent:true}]},
+export const FeatureAvailabilityViz=()=>v("feature-availability-modern","Point in time","과거에 발생한 record와 당시에 쓸 수 있던 record를 구분한다","Event→arrival→cutoff→feature admission의 흐름이다",[
+  {label:"Event",title:"현실에서 사건이 일어난 시각을 기록한다",note:"검사 채취·결제·센서 측정 시각은 아직 feature availability가 아닐 수 있다.",items:[{label:"event",note:"occurred",shape:"clock",accent:true},{label:"record",note:"raw source",shape:"document"}]},
+  {label:"Arrive",title:"Source가 prediction system에 도착한 시각을 따로 기록한다",note:"Batch sync·승인·집계 지연 때문에 available time은 event time보다 늦을 수 있다.",items:[{label:"event",note:"09:50",shape:"clock"},{label:"arrive",note:"10:20",shape:"clock",accent:true}]},
+  {label:"Compare",title:"Available time을 prediction cutoff와 비교한다",note:"10:00 cutoff 뒤 10:20에 도착한 값은 사건이 과거라도 거부한다.",items:[{label:"available",note:"10:20",shape:"clock"},{label:"cutoff",note:"10:00",shape:"gate",accent:true}]},
+  {label:"Trace",title:"허용한 feature에서 source record까지 lineage를 남긴다",note:"Join key·window·fallback·revision을 거꾸로 따라가며 future record가 없는지 검사한다.",items:[{label:"feature",note:"value",shape:"document"},{label:"lineage",note:"source IDs",shape:"stack",accent:true}]},
 ]);
 
-export const BaselineArtifactViz=()=>v("baseline-artifact-modern","First complete system","작은 model보다 먼저 완결된 artifact chain을 만듭니다","Data→OOF→metric→test→submission을 끊김 없이 연결합니다",[
-  {label:"Input",title:"Data snapshot과 split manifest를 고정합니다",note:"Row·group·time identity가 재현되지 않으면 뒤의 score도 같은 실험이 아닙니다.",items:[{label:"data",note:"snapshot",shape:"stack"},{label:"split",note:"manifest",shape:"document",accent:true}]},
-  {label:"OOF",title:"모든 training row에 unseen prediction 하나를 만듭니다",note:"Coverage 0은 누락, 2는 duplicate이므로 metric 전에 중단합니다.",items:[{label:"folds",note:"train→valid",shape:"compare"},{label:"OOF",note:"coverage=1",shape:"target",accent:true}]},
-  {label:"Measure",title:"OOF prediction에서 metric·fold·slice report를 만듭니다",note:"Notebook 숫자가 아니라 input hashes와 연결된 machine-readable report를 저장합니다.",items:[{label:"OOF",note:"rows",shape:"document"},{label:"metric",note:"global·slice",shape:"compare",accent:true}]},
-  {label:"Submit",title:"Test prediction의 row order와 checksum까지 봉인합니다",note:"같은 명령이 OOF·test·metric·submission을 다시 만들 수 있어야 baseline입니다.",items:[{label:"test",note:"prediction",shape:"document"},{label:"file",note:"checksum",shape:"seal",accent:true}]},
+export const BaselineArtifactViz=()=>v("baseline-artifact-modern","First complete system","작은 model보다 먼저 빈틈없는 artifact chain을 만든다","Data→OOF→metric→test→submission을 끊김 없이 잇는다",[
+  {label:"Input",title:"Data snapshot과 split manifest를 고정한다",note:"Row·group·time identity가 재현되지 않으면 뒤의 score도 같은 실험이 아니다.",items:[{label:"data",note:"snapshot",shape:"stack"},{label:"split",note:"manifest",shape:"document",accent:true}]},
+  {label:"OOF",title:"모든 training row에 unseen prediction 하나씩을 만든다",note:"Coverage 0은 누락, 2는 duplicate이므로 metric을 내기 전에 멈춘다.",items:[{label:"folds",note:"train→valid",shape:"compare"},{label:"OOF",note:"coverage=1",shape:"target",accent:true}]},
+  {label:"Measure",title:"OOF prediction에서 metric·fold·slice report를 만든다",note:"Notebook의 숫자가 아니라 input hash에 연결된 machine-readable report를 저장한다.",items:[{label:"OOF",note:"rows",shape:"document"},{label:"metric",note:"global·slice",shape:"compare",accent:true}]},
+  {label:"Submit",title:"Test prediction의 row order와 checksum까지 봉인한다",note:"같은 명령이 OOF·test·metric·submission을 다시 만들 수 있어야 baseline이다.",items:[{label:"test",note:"prediction",shape:"document"},{label:"file",note:"checksum",shape:"seal",accent:true}]},
 ]);
 
-export const PairedExperimentViz=()=>v("paired-experiment-modern","One hypothesis","Failure slice에서 한 변경과 paired evidence까지 한 receipt로 묶습니다","관찰→가설→한 축→같은 fold 비교→gate 순서입니다",[
-  {label:"Observe",title:"Global score가 아니라 구체적인 failure slice에서 시작합니다",note:"Group C recall·긴 sequence latency처럼 관찰 가능한 failure를 먼저 고릅니다.",items:[{label:"report",note:"slice",shape:"document"},{label:"failure",note:"observed",shape:"target",accent:true}]},
-  {label:"Hypothesis",title:"Failure를 만들었다고 의심하는 원인을 한 문장으로 씁니다",note:"설명 가능한 예상 결과가 없으면 변경은 탐색이 아니라 묶음 실험이 됩니다.",items:[{label:"failure",note:"evidence",shape:"target"},{label:"cause?",note:"testable",shape:"gate",accent:true}]},
-  {label:"Pair",title:"같은 fold에서 candidate와 baseline을 빼 차이를 만듭니다",note:"서로 다른 fold score를 빼면 data difficulty가 model change와 섞입니다.",items:[{label:"baseline",note:"same fold",shape:"compare"},{label:"candidate",note:"one change",shape:"compare",accent:true}]},
-  {label:"Gate",title:"Quality·slice·latency·memory gate로 채택을 결정합니다",note:"Reject도 다음 질문을 좁히는 artifact이며 결과를 보고 gate를 바꾸면 adaptation입니다.",items:[{label:"delta",note:"fold·slice",shape:"document"},{label:"decision",note:"accept/reject",shape:"seal",accent:true}]},
+export const PairedExperimentViz=()=>v("paired-experiment-modern","One hypothesis","Failure slice의 변경 하나와 paired evidence까지 receipt 하나로 묶는다","관찰→가설→한 축→같은 fold 비교→gate의 순서다",[
+  {label:"Observe",title:"Global score가 아니라 구체적인 failure slice에서 시작한다",note:"Group C recall·긴 sequence latency처럼 눈에 보이는 failure부터 고른다.",items:[{label:"report",note:"slice",shape:"document"},{label:"failure",note:"observed",shape:"target",accent:true}]},
+  {label:"Hypothesis",title:"Failure를 만들었다고 의심하는 원인을 한 문장으로 적는다",note:"예상 결과를 설명할 수 없는 변경은 탐색이 아니라 묶음 실험이 된다.",items:[{label:"failure",note:"evidence",shape:"target"},{label:"cause?",note:"testable",shape:"gate",accent:true}]},
+  {label:"Pair",title:"같은 fold에서 candidate에서 baseline을 빼 차이를 만든다",note:"서로 다른 fold의 score를 빼면 data difficulty가 model change에 섞인다.",items:[{label:"baseline",note:"same fold",shape:"compare"},{label:"candidate",note:"one change",shape:"compare",accent:true}]},
+  {label:"Gate",title:"Quality·slice·latency·memory gate로 채택을 결정한다",note:"Reject도 다음 질문을 좁혀 주는 artifact이며, 결과를 보고 gate를 바꾸면 adaptation이다.",items:[{label:"delta",note:"fold·slice",shape:"document"},{label:"decision",note:"accept/reject",shape:"seal",accent:true}]},
 ]);
 
-export const SubmissionControlViz=()=>v("submission-control-modern","External feedback","제출 파일과 decision-changing feedback을 서로 다른 ledger로 셉니다","Submit→observe→adapt count→freeze→manifest 흐름입니다",[
-  {label:"Submit",title:"모든 upload가 adaptive feedback인 것은 아닙니다",note:"Schema 수정·동일 candidate 재실행과 score를 보고 다음 선택을 바꾼 사건을 구분합니다.",items:[{label:"file",note:"upload",shape:"document"},{label:"score",note:"observed",shape:"target",accent:true}]},
-  {label:"Count",title:"External score가 후속 결정을 바꾼 횟수만 budget에 더합니다",note:"20 uploads 중 decision-changing feedback이 6회면 B_used=6입니다.",items:[{label:"feedback",note:"changed choice",shape:"noise"},{label:"budget",note:"used 6",shape:"gate",accent:true}]},
-  {label:"Freeze",title:"Budget과 종료 조건에서 candidate·recipe를 동결합니다",note:"동결 뒤 새로운 external score로 다시 고치면 현재 holdout은 selection data가 됩니다.",items:[{label:"candidate",note:"frozen",shape:"document"},{label:"gate",note:"stop",shape:"seal",accent:true}]},
-  {label:"Manifest",title:"Run부터 row order·checksum·rollback까지 제출과 연결합니다",note:"Manifest는 선택을 고치지는 않지만 결과를 재생하고 이전 artifact로 돌아가게 합니다.",items:[{label:"artifacts",note:"lineage",shape:"stack"},{label:"manifest",note:"sealed",shape:"seal",accent:true}]},
+export const SubmissionControlViz=()=>v("submission-control-modern","External feedback","제출 파일과 decision-changing feedback은 서로 다른 ledger에 센다","Submit→observe→adapt count→freeze→manifest의 흐름이다",[
+  {label:"Submit",title:"upload가 모두 adaptive feedback은 아니다",note:"Schema 수정·같은 candidate 재실행은 score를 보고 다음 선택을 바꾼 사건과 구분한다.",items:[{label:"file",note:"upload",shape:"document"},{label:"score",note:"observed",shape:"target",accent:true}]},
+  {label:"Count",title:"External score가 뒤의 결정을 바꾼 횟수만 budget에 더한다",note:"upload 20번 중 decision-changing feedback이 6번이면 B_used=6이다.",items:[{label:"feedback",note:"changed choice",shape:"noise"},{label:"budget",note:"used 6",shape:"gate",accent:true}]},
+  {label:"Freeze",title:"Budget과 종료 조건에서 candidate·recipe를 동결한다",note:"동결한 뒤 새 external score를 보고 다시 고치면 지금의 holdout은 selection data가 된다.",items:[{label:"candidate",note:"frozen",shape:"document"},{label:"gate",note:"stop",shape:"seal",accent:true}]},
+  {label:"Manifest",title:"Run부터 row order·checksum·rollback까지 제출에 잇는다",note:"Manifest는 선택을 고쳐 주지 않지만 결과를 재생하고 이전 artifact로 돌아갈 수 있게 한다.",items:[{label:"artifacts",note:"lineage",shape:"stack"},{label:"manifest",note:"sealed",shape:"seal",accent:true}]},
 ]);

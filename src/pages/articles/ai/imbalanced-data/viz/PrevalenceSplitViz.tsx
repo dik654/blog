@@ -10,10 +10,10 @@ const PER_CELL = 10;
 const POSITIVE_CELLS = 5;
 
 const SCENES = [
-  { label: "모집단 나누기", summary: "950 negative + 50 positive", note: "칸 하나가 10명입니다. 100칸 중 진하게 칠한 5칸, 곧 50명이 positive이고 prevalence(전체 중 positive 비율)는 50/1,000=5%입니다." },
-  { label: "모두 negative라고 답함", summary: "accuracy 950/1,000 = 95%", note: "Model이 모든 칸에 negative라고 답했습니다. 맞힌 것은 negative 950명이고 분모는 1,000명 전체라 accuracy는 95%입니다. Positive 50명은 전부 틀렸습니다." },
-  { label: "Recall은 분모가 다름", summary: "recall 0/50 = 0", note: "Recall은 실제 positive 가운데 찾아낸 비율입니다. 분모가 positive 50명뿐이라 negative 950명을 맞힌 것은 들어가지 않고, 찾은 positive가 0명이므로 0입니다." },
-  { label: "50:50 학습 batch", summary: "batch 50% · 운영 population 5%", note: "Sampling으로 학습 batch를 50:50으로 만들어도 바뀌는 것은 model이 보는 비율뿐입니다. 그림의 1,000명, 곧 운영 population은 여전히 positive 5%입니다." },
+  { label: "모집단 나누기", summary: "950 negative + 50 positive", note: "칸 하나가 10명이다. 100칸 중 진하게 칠한 5칸, 곧 50명이 positive이고 prevalence(전체 중 positive 비율)는 50/1,000=5%다." },
+  { label: "모두 negative라고 답함", summary: "accuracy 950/1,000 = 95%", note: "Model이 모든 칸에 negative라고 답했다. 맞힌 것은 negative 950명이고 분모가 1,000명 전체라 accuracy는 95%가 되지만, positive 50명은 전부 틀렸다." },
+  { label: "Recall은 분모가 다름", summary: "recall 0/50 = 0", note: "Recall은 실제 positive 가운데 찾아낸 비율이다. 분모가 positive 50명뿐이라 negative 950명을 맞힌 것은 들어가지 않고, 찾은 positive가 0명이므로 0이다." },
+  { label: "50:50 학습 batch", summary: "batch 50% · 운영 population 5%", note: "Sampling으로 학습 batch를 50:50으로 만들어도 바뀌는 것은 model이 보는 비율뿐이다. 그림의 1,000명, 곧 운영 population은 여전히 positive 5%다." },
 ] as const;
 
 const POS = "#dc2626";
@@ -39,8 +39,8 @@ export default function PrevalenceSplitViz() {
   return (
     <SceneShell
       eyebrow="π = 5%"
-      title="같은 all-negative 답이 accuracy 95%와 recall 0을 동시에 만듭니다"
-      description="칸 하나가 10명입니다. 빨간 칸이 실제 positive, 회색 칸이 실제 negative입니다. 두 지표는 분자뿐 아니라 분모가 다릅니다."
+      title="같은 all-negative 답에서 accuracy 95%와 recall 0이 함께 나온다"
+      description="칸 하나가 10명이다. 빨간 칸이 실제 positive, 회색 칸이 실제 negative다. 두 지표는 분자만이 아니라 분모도 다르다."
       ariaLabel="1,000명 중 50명 positive에서 all-negative model의 accuracy 95%, recall 0, 그리고 50:50 학습 batch와 운영 비율 비교"
       scenes={SCENES}
       render={(active) => {
@@ -93,7 +93,7 @@ export default function PrevalenceSplitViz() {
                 <>
                   <Ratio label="학습 batch (sampling 후)" positiveShare={0.5} text="50 : 50" />
                   <Ratio label="운영 population" positiveShare={0.05} text="5%" />
-                  <p className="text-muted-foreground">Batch 크기는 이 글이 정하지 않아 비율만 그렸습니다.</p>
+                  <p className="text-muted-foreground">Batch 크기는 이 글이 정하지 않아 비율만 그렸다.</p>
                 </>
               ) : null}
             </div>

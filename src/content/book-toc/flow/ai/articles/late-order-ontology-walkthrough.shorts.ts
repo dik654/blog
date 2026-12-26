@@ -1,0 +1,105 @@
+// 장면 1 overview, 장면 2 decision, 장면 3 model, 장면 4 source-tables, 장면 5 hand, 장면 6 actions, 장면 7 notations, 장면 8 change, 장면 9 left-out, 장면 10 sources-check
+import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
+import { ontoScenes } from "./onto-head-flow-bd19-21.ts";
+
+// 글 머리 큰 그림: ai/late-order-ontology-walkthrough. 주인공 "지연 주문"은 장 그림에서 이어받는다. 값은 모두 글에 있다.
+const ZOOM = { path: ["4권 만들기", "업무 개체 모델", "결정 하나"], origin: { x: 222, y: 25 } } as const;
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-late-order",
+  tag: "결정 하나",
+  question: "결정 하나를 끝까지 간다면?",
+  scenes: ontoScenes(ZOOM, [
+    {
+      add: ["손 대조", "하루 40분"],
+      label: "아침",
+      title: "아침마다 목록 둘을 손으로 맞춘다",
+      subtitle: "하루 40분, 놓치는 건 주 2~3건(가정)",
+      takeaway: "**손 대조**로는 지연 주문을 놓친다",
+      narration: "담당자는 지연 주문을 찾으려고 두 목록을 내려받아 손 대조를 한다.",
+      mentions: ["지연 주문", "손 대조"],
+      notes: ["주문 목록과 발주 목록", "품번으로 손수 맞춘다"],
+    },
+    {
+      add: ["질문 다섯", "답의 모양"],
+      label: "결정",
+      title: "결정 한 문장에서 질문 다섯이 나온다",
+      subtitle: "누가, 언제, 무엇을 바꾸나",
+      takeaway: "**질문 다섯**이 모델의 기준이 된다",
+      narration: "대체 발주를 지시한다는 결정에서 질문 다섯을 뽑아 모델의 기준으로 삼는다.",
+      mentions: ["질문 다섯"],
+    },
+    {
+      add: ["개체 여섯", "관계 여덟"],
+      label: "개체",
+      title: "답에 나오는 명사가 개체가 된다",
+      subtitle: "개체 여섯, 관계 여덟",
+      takeaway: "**개체 여섯**으로 주문을 잇는다",
+      narration: "주문 라인, 부품, 발주, 공급사 같은 개체 여섯과 관계 여덟을 잡는다.",
+      mentions: ["개체 여섯"],
+    },
+    {
+      add: ["원천 표", "키 셋 어긋남"],
+      label: "원천",
+      title: "원천 표 세 장에서 키가 어긋난다",
+      subtitle: "품번, 공급사, 주문 참조",
+      takeaway: "**원천 표**의 키부터 맞춘다",
+      narration: "ERP, 구매 시스템, 엑셀의 원천 표는 같은 것을 서로 다르게 적어 정규화와 대응표가 필요하다.",
+      mentions: ["원천 표"],
+    },
+    {
+      add: ["손 계산", "15일 지연"],
+      label: "계산",
+      title: "SO-1042/2 하나를 손으로 따라간다",
+      subtitle: "마루씰이면 01-14 도착",
+      takeaway: "**손 계산**은 15일 지연을 낸다",
+      narration: "손 계산으로 15일 지연과 대체 때 추가 비용 140,000원을 얻는다.",
+      mentions: ["손 계산"],
+    },
+    {
+      add: ["행위 둘", "쓰는 모델"],
+      label: "행위",
+      title: "목록에서 대체 발주를 지시한다",
+      subtitle: "약속 납기 변경까지 행위 둘",
+      takeaway: "**행위 둘**이 읽기를 쓰기로 바꾼다",
+      narration: "대체 발주 지시와 약속 납기 변경이라는 행위 둘이 결정을 끝낸다.",
+      mentions: ["행위 둘"],
+    },
+    {
+      add: ["세 표기", "같은 답"],
+      label: "표기",
+      title: "같은 모델을 세 가지로 적어 돌린다",
+      subtitle: "SPARQL과 Cypher의 답이 같다",
+      takeaway: "**세 표기**의 답은 한 건으로 같다",
+      narration: "같은 모델을 세 표기로 적고 두 엔진에 물었더니 같은 한 건이 나왔다.",
+      mentions: ["세 표기"],
+    },
+    {
+      set: { 3: ["스키마 변경", "읽기가 틀림"] },
+      label: "변경",
+      title: "스키마를 바꾸면 읽기가 조용히 틀린다",
+      subtitle: "유효 기간을 더하는 변경",
+      takeaway: "**스키마 변경**은 읽기를 먼저 본다",
+      narration: "공급 조건에 유효 기간을 더하는 스키마 변경은 만료 조건을 조용히 남긴다.",
+      mentions: ["스키마 변경"],
+    },
+    {
+      set: { 1: ["뺀 것", "BOM·분납"] },
+      label: "뺀 것",
+      title: "예제가 일부러 뺀 복잡함",
+      subtitle: "BOM, 부분 납품, 창고, 환율",
+      takeaway: "**뺀 것**을 풀면 키와 관계가 바뀐다",
+      narration: "구성, 부분 납품, 다중 창고 같은 뺀 것은 모델을 더 어렵게 만든다.",
+      mentions: ["뺀 것"],
+    },
+    {
+      set: { 2: ["확인 범위", "못 본 것 표시"] },
+      label: "확인",
+      title: "확인한 것과 못 한 것을 가른다",
+      subtitle: "Neo4j는 실행하지 않았다",
+      takeaway: "**확인 범위** 밖은 주장하지 않는다",
+      narration: "값은 지어낸 것이고, 실행한 코드와 못 본 것을 확인 범위로 나눠 적는다.",
+      mentions: ["확인 범위"],
+    },
+  ]),
+};

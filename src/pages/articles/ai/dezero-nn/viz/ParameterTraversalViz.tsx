@@ -21,22 +21,22 @@ const SCENES = [
   {
     label: "등록 순서대로 내려가기",
     summary: "참조 5개를 만남",
-    note: "Model에서 l1, l2, l3 순서로 내려가며 각 Layer가 가진 parameter 참조를 모읍니다. 이 단계에서는 아직 같은 tensor인지 판정하지 않았습니다.",
+    note: "Model에서 l1, l2, l3 순서로 내려가며 Layer마다 가진 parameter 참조를 모은다. 여기서는 아직 같은 tensor인지 판정하지 않았다.",
   },
   {
     label: "이름이 같아도 다른 tensor",
     summary: "l1.W ≠ l2.W",
-    note: "두 참조 모두 이름은 W지만 identity가 p0와 p2로 다릅니다. 이름으로 중복을 지우면 l2의 weight가 optimizer에서 빠집니다.",
+    note: "두 참조 모두 이름은 W지만 identity는 p0와 p2로 다르다. 이름으로 중복을 지우면 l2의 weight가 optimizer에서 빠진다.",
   },
   {
     label: "공유 tensor는 한 번만",
     summary: `고유 원소 ${UNIQUE}개 · 중복 시 ${NAIVE}개`,
-    note: `l3.W는 이미 만난 p0를 다시 가리킵니다. identity로 걸러 건너뛰면 고유 parameter 4개, 원소 ${UNIQUE}개를 한 번씩 update합니다. 걸러내지 않으면 p0의 원소 6개를 두 번 세어 ${NAIVE}개가 됩니다.`,
+    note: `l3.W는 이미 만난 p0를 다시 가리킨다. identity로 걸러 건너뛰면 고유 parameter 4개, 원소 ${UNIQUE}개를 한 번씩 update한다. 거르지 않으면 p0의 원소 6개를 두 번 세어 ${NAIVE}개가 된다.`,
   },
   {
     label: "manifest에 남기는 것",
     summary: "ID · shape · dtype · 순서",
-    note: "checkpoint에는 고유 parameter마다 stable ID, shape, dtype, 순서를 함께 적습니다. dtype f32는 그림을 위한 가정입니다.",
+    note: "checkpoint에는 고유 parameter마다 stable ID, shape, dtype, 순서를 함께 적는다. dtype f32는 그림을 위한 가정이다.",
   },
 ] as const;
 
@@ -139,8 +139,8 @@ export default function ParameterTraversalViz() {
   return (
     <SceneShell
       eyebrow="parameter 탐색"
-      title="같은 이름과 같은 tensor는 다른 문제입니다"
-      description="l1은 글의 고정 예제 Linear(W 2×3, b 3)이고, l2(W 3×1, b 1)와 l1.W를 공유하는 l3는 그림을 위해 가정한 Layer입니다."
+      title="이름이 같은 것과 tensor가 같은 것은 다른 문제"
+      description="l1은 글의 고정 예제 Linear(W 2×3, b 3)이고, l2(W 3×1, b 1)와 l1.W를 함께 쓰는 l3는 그림을 위해 가정한 Layer다."
       ariaLabel="Model의 재귀 parameter 순회에서 이름이 같은 tensor와 공유 tensor를 구분하는 네 장면"
       scenes={SCENES}
       render={(scene) => (

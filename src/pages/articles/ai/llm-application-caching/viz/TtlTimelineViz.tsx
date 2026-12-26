@@ -34,9 +34,9 @@ const count = (run: readonly Lookup[], kind: Lookup) => run.filter((value) => va
 const summary = (run: readonly Lookup[]) => `miss ${count(run, "miss")} · 오래된 값 ${count(run, "stale")}`;
 
 const SCENES = [
-  { label: "TTL 2칸", summary: summary(RUNS[0]), note: "수명이 짧으면 자주 miss가 나서 다시 계산합니다. 대신 오래된 값을 돌려주는 조회는 2번으로 짧게 끝납니다." },
-  { label: "TTL 8칸", summary: summary(RUNS[1]), note: "수명을 늘리면 miss가 줄어 hit rate는 오르지만, 원본이 바뀐 뒤에도 옛 값을 5번 돌려줍니다. 이 위험이 staleness입니다." },
-  { label: "TTL 8칸 + invalidation", summary: summary(RUNS[2]), note: "원본이 바뀔 때 저장된 값을 명시적으로 지우면 그 다음 조회가 새 값을 받아 옵니다. TTL만으로는 수명이 끝나기 전의 변경을 막지 못해 함께 씁니다." },
+  { label: "TTL 2칸", summary: summary(RUNS[0]), note: "수명이 짧으면 miss가 자주 나 다시 계산한다. 대신 낡은 값을 돌려주는 조회는 2번으로 짧게 끝난다." },
+  { label: "TTL 8칸", summary: summary(RUNS[1]), note: "수명을 늘리면 miss가 줄어 hit rate는 오르지만, 원본이 바뀐 뒤에도 옛 값을 5번 돌려준다. 이 위험이 staleness다." },
+  { label: "TTL 8칸 + invalidation", summary: summary(RUNS[2]), note: "원본이 바뀔 때 저장한 값을 명시적으로 지우면 다음 조회가 새 값을 받아 온다. TTL만으로는 수명이 끝나기 전의 변경을 막지 못하므로 함께 쓴다." },
 ] as const;
 
 const X0 = 16;
@@ -54,8 +54,8 @@ export default function TtlTimelineViz() {
   return (
     <SceneShell
       eyebrow="수명과 원본 변경"
-      title="TTL을 늘리면 miss가 줄고 옛 값을 돌려주는 구간이 늘어납니다"
-      description="TTL은 값이 유효하다고 보는 최대 시간입니다. 칸 하나가 조회 한 번이고, TTL n칸은 저장 뒤 n번째 조회까지 유효하다는 뜻입니다. 5번째 조회 직전에 원본이 바뀝니다. 조회 간격과 TTL 길이는 모두 설명용입니다(가정)."
+      title="TTL을 늘리면 miss는 줄고 옛 값을 돌려주는 구간은 늘어난다"
+      description="TTL은 값이 유효하다고 보는 최대 시간이다. 칸 하나가 조회 한 번이고, TTL n칸은 저장 뒤 n번째 조회까지 유효하다는 뜻이다. 5번째 조회 직전에 원본이 바뀐다. 조회 간격과 TTL 길이는 모두 설명용이다(가정)."
       ariaLabel="조회 12번에서 TTL 길이와 invalidation에 따른 hit, miss, 오래된 값의 분포"
       scenes={SCENES}
       render={(active) => {

@@ -47,7 +47,7 @@ export default function TabNetViz() {
           행마다 다른 특성 마스크
         </p>
         <p className="mt-2 text-lg font-semibold">
-          같은 열도 행과 판단 단계에 따라 다른 비중으로 선택됩니다
+          같은 열이라도 행과 판단 단계에 따라 비중이 다르게 뽑힌다
         </p>
       </figcaption>
       <div className="mt-6 min-w-0 overflow-x-auto">

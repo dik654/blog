@@ -14,9 +14,9 @@ const FORWARD = forwardTerms.reduce<number>((sum, value) => sum + value, 0);
 const REVERSE = reverseTerms.reduce<number>((sum, value) => sum + value, 0);
 
 const SCENES = [
-  { label: "같은 두 분포", summary: "q = (.5, .5) · p = (.99, .01)", note: "Teacher q는 class A와 B에 반반을 두고, student p는 거의 전부를 A에 둡니다(가정). 아래 두 장면은 이 같은 분포를 서로 다른 순서로 비교합니다." },
-  { label: "Forward KL · teacher q로 가중", summary: `−0.34 + 1.96 ≈ ${FORWARD.toFixed(2)}`, note: "각 class의 log 비율에 teacher 확률 q를 곱해 더합니다. Teacher가 0.5를 둔 class B에 student가 0.01만 두었으므로 그 항이 1.96으로 커지고 합의 대부분을 차지합니다." },
-  { label: "Reverse KL · student p로 가중", summary: `0.68 − 0.04 ≈ ${REVERSE.toFixed(2)}`, note: "이번에는 student 확률 p를 곱합니다. Student가 0.01만 둔 class B는 가중치가 작아 거의 0이 되고, student가 몰아 둔 class A가 teacher에서도 허용되는지가 주로 남습니다." },
+  { label: "같은 두 분포", summary: "q = (.5, .5) · p = (.99, .01)", note: "Teacher q는 class A와 B에 반반씩 두고, student p는 거의 전부를 A에 둔다(가정). 아래 두 장면은 이 같은 분포를 서로 다른 순서로 비교한다." },
+  { label: "Forward KL · teacher q로 가중", summary: `−0.34 + 1.96 ≈ ${FORWARD.toFixed(2)}`, note: "class마다 log 비율에 teacher 확률 q를 곱해 더한다. Teacher가 0.5를 둔 class B에 student는 0.01만 두었으니, 그 항이 1.96까지 커져 합의 대부분을 차지한다." },
+  { label: "Reverse KL · student p로 가중", summary: `0.68 − 0.04 ≈ ${REVERSE.toFixed(2)}`, note: "이번에는 student 확률 p를 곱한다. Student가 0.01만 둔 class B는 가중치가 작아 거의 0이 되고, student가 몰아 둔 class A를 teacher도 허용하는지가 주로 남는다." },
 ] as const;
 
 const CLASSES = ["class A", "class B"] as const;
@@ -55,8 +55,8 @@ export default function KlDirectionViz() {
   return (
     <KdSceneShell
       eyebrow="KL 방향"
-      title="같은 두 분포라도 누구의 확률로 가중하느냐에 따라 KL이 달라집니다"
-      description="KL divergence는 class마다 두 확률의 log 비율에 한쪽 확률을 곱해 더한 값입니다(자연로그). 위 카드의 (가정) q·p를 class별 항으로 풀었고, 가운데 세로선이 0입니다."
+      title="같은 두 분포라도 누구의 확률로 가중하느냐에 따라 KL이 달라진다"
+      description="KL divergence는 class마다 두 확률의 log 비율에 한쪽 확률을 곱해 더한 값이다(자연로그). 위 카드의 (가정) q·p를 class별 항으로 풀었고, 가운데 세로선이 0이다."
       ariaLabel="Teacher q와 student p 사이 forward KL과 reverse KL의 class별 항"
       scenes={SCENES}
       render={(active) => {
@@ -78,7 +78,7 @@ export default function KlDirectionViz() {
                       </p>
                     </>
                   ) : (
-                    <p className="text-[11px] leading-5 text-muted-foreground">아직 항을 계산하지 않았습니다.</p>
+                    <p className="text-[11px] leading-5 text-muted-foreground">아직 항을 계산하지 않았다.</p>
                   )}
                 </div>
               </div>

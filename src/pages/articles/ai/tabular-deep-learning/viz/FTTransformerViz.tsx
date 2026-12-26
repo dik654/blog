@@ -14,7 +14,7 @@ export default function FTTransformerViz() {
       <figcaption>
         <p className="text-xs font-bold text-primary">열을 토큰으로 바꾸기</p>
         <p className="mt-2 text-lg font-semibold">
-          열별 변환이 같은 토큰 크기로 모인 뒤 한 행 안에서 상호작용합니다
+          열마다 다른 변환을 거쳐 같은 토큰 크기로 모인 뒤 한 행 안에서 서로 작용한다
         </p>
       </figcaption>
       <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[1.3fr_.8fr]">
@@ -84,8 +84,7 @@ export default function FTTransformerViz() {
             ))}
           </div>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">
-            마지막 [CLS] 벡터만 예측 헤드로 전달합니다. 숫자는 동작을 보여 주는
-            예시이며 특성 중요도가 아닙니다.
+            예측 헤드에는 마지막 [CLS] 벡터만 전달한다. 숫자는 동작을 보여 주기 위한 예시이며 특성 중요도가 아니다.
           </p>
         </div>
       </div>

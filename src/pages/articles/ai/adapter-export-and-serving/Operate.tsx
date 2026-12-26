@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { AX_VERSIONS_SHORT, AX_RETRAIN_SHORT } from "./viz/sections.shorts";
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
@@ -34,30 +36,32 @@ export default function Operate() {
     <>
       <section id="versions" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 한 묶음으로 적어 두면 되돌리기가 이름 바꾸기가 된다</h2>
+        <ShortExplainer spec={AX_VERSIONS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            서버에 올라가는 것은 어댑터 파일 하나가 아니라 기반 모델, 어댑터, 채팅 템플릿, 양자화 방식, 생성 설정이 맞물린 한 벌입니다. 이 가운데 하나만 바뀌어도 결과가 달라지니 한 벌을 설명하는 파일을 어댑터 옆에 두어, 나중에 점수가 왜 달라졌는지 거슬러 갈 수 있게 합니다. 아래는 직접 만든 가상 모양입니다.
+            서버에 올라가는 것은 어댑터 파일 하나가 아니라 기반 모델, 어댑터, 채팅 템플릿, 양자화 방식, 생성 설정이 맞물린 한 벌이다. 이 가운데 하나만 바뀌어도 결과가 달라지니 한 벌을 설명하는 파일을 어댑터 옆에 두어, 나중에 점수가 왜 달라졌는지 거슬러 갈 수 있게 한다. 아래는 직접 만든 가상 모양이다.
           </p>
         </div>
         <pre className={PRE}>{RELEASE}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            이 파일에서는 평가 항목에 어떤 모양(Q4_K_M)으로 서빙해 쟀는지 적어 둔 것과, 해시가 있어서 같은 이름의 파일이 슬쩍 바뀌었는지 알 수 있다는 것을 눈여겨봅니다. 판 번호와 산출물을 묶어 보관하는 방법 자체는 <Link to="/cs/ai/model-artifact-registry">모델 레지스트리</Link>에서 다룹니다.
+            이 파일에서 눈여겨볼 것은 평가 항목에 어떤 모양(Q4_K_M)으로 서빙해 쟀는지를 적어 둔 것과, 해시가 있어서 같은 이름의 파일이 슬쩍 바뀌었는지 알 수 있다는 것이다. 판 번호와 산출물을 묶어 보관하는 방법 자체는 <Link to="/cs/ai/model-artifact-registry">모델 레지스트리</Link>에서 다룬다.
           </p>
           <p className="leading-7">
-            어댑터를 얹어 서빙한다면 새 판을 옆에 올리는 것이 되돌리기의 기본입니다. 이름에 판을 넣어 legal-qa-v1과 legal-qa-v2를 함께 올려 두고 요청이 부르는 이름만 바꾸면 되고, 요청의 일부만 새 판으로 보내 보는 것도 앞단 라우터나 앱에서 모델 이름을 고르는 식으로 할 수 있습니다. 엔진 안에서 비율로 나누는 기능은 이번에 연 문서에서 찾지 못했습니다.
+            어댑터를 얹어 서빙한다면 새 판을 옆에 올리는 것이 되돌리기의 기본이다. 이름에 판을 넣어 legal-qa-v1과 legal-qa-v2를 함께 올려 두고 요청이 부르는 이름만 바꾸면 되고, 요청의 일부만 새 판으로 보내 보는 것도 앞단 라우터나 앱에서 모델 이름을 고르는 식으로 할 수 있다. 엔진 안에서 비율로 나누는 기능은 이번에 연 문서에서 찾지 못했다.
           </p>
           <p className="leading-7">
-            같은 이름을 새 가중치로 교체하는 load_inplace는 편하지만 옛 판을 서버에서 지워 버립니다. 쓰려면 옛 어댑터 폴더를 따로 남겨 두어야 하고, 병합한 모델이라면 이전 GGUF 파일을 지우지 말고 서버가 읽는 파일 이름만 바꿔 되돌립니다. 임베딩 모델은 색인과 한 묶음이어서 모델을 되돌리면 색인도 함께 되돌려야 하는데, 그 이야기는 <Link to="/cs/ai/embedding-finetuning-walkthrough">검색 임베딩 맞추기</Link> 쪽에 있습니다.
+            같은 이름을 새 가중치로 교체하는 load_inplace는 편하지만 옛 판을 서버에서 지워 버린다. 쓰려면 옛 어댑터 폴더를 따로 남겨 두어야 하고, 병합한 모델이라면 이전 GGUF 파일을 지우지 말고 서버가 읽는 파일 이름만 바꿔 되돌린다. 임베딩 모델은 색인과 한 묶음이어서 모델을 되돌리면 색인도 함께 되돌려야 하는데, 그 이야기는 <Link to="/cs/ai/embedding-finetuning-walkthrough">검색 임베딩 맞추기</Link> 쪽에 있다.
           </p>
         </div>
       </section>
 
       <section id="retrain" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 언제 다시 학습할까</h2>
+        <ShortExplainer spec={AX_RETRAIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            분기마다 한 번처럼 달력으로 재학습을 걸면 바뀐 것이 없는데 돌리거나 바뀐 줄 모르고 지나갑니다. 신호로 거는 쪽이 낫고, 신호는 운영에서 얻는 값과 평가에서 얻는 값으로 나뉩니다. 앞의 것은 입력의 모양이 달라졌다는 징후이고 뒤의 것은 모델이 이미 틀린다는 증거라서 뒤의 것이 더 강한 이유가 됩니다.
+            분기마다 한 번처럼 달력으로 재학습을 걸면 바뀐 것이 없는데 돌리거나 바뀐 줄 모르고 지나간다. 신호로 거는 쪽이 낫고, 신호는 운영에서 얻는 값과 평가에서 얻는 값으로 나뉜다. 앞의 것은 입력의 모양이 달라졌다는 징후이고 뒤의 것은 모델이 이미 틀린다는 증거라서 뒤의 것이 더 강한 이유가 된다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -81,10 +85,10 @@ export default function Operate() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            표의 숫자는 모두 설명용 가정이라 내 서비스에서는 기준 문서에 내 값을 적어야 합니다. 이 가운데 가장 단단한 것은 마지막 줄입니다. 운영에서 틀린 사례를 정답과 함께 쌓아 두면 다음 학습 자료이자 다음 회귀 시험이 되기 때문입니다.
+            표의 숫자는 모두 설명용 가정이라 내 서비스에서는 기준 문서에 내 값을 적어야 한다. 이 가운데 가장 단단한 것은 마지막 줄이다. 운영에서 틀린 사례를 정답과 함께 쌓아 두면 다음 학습 자료이자 다음 회귀 시험이 되기 때문이다.
           </p>
           <p className="leading-7">
-            근거로 삼는 문서가 개정되었을 때는 먼저 모델이 아니라 검색할 문서를 갱신해서 풀리는지 봅니다. 모델이 배운 것이 형식과 버릇이고 지식은 검색이 넣는 구조라면 재학습이 필요한 경우는 훨씬 드뭅니다. 감시 지표를 세우는 법은 <Link to="/cs/ai/llm-monitoring-observability-and-drift">LLM 모니터링과 드리프트</Link>에, 새 자료를 계속 반영하면서 예전 능력을 지키는 문제는 <Link to="/cs/ai/continual-learning-foundations">지속 학습 기초</Link>에 있습니다.
+            근거로 삼는 문서가 개정되었을 때는 먼저 모델이 아니라 검색할 문서를 갱신해서 풀리는지 본다. 모델이 배운 것이 형식과 버릇이고 지식은 검색이 넣는 구조라면 재학습이 필요한 경우는 훨씬 드물다. 감시 지표를 세우는 법은 <Link to="/cs/ai/llm-monitoring-observability-and-drift">LLM 모니터링과 드리프트</Link>에, 새 자료를 계속 반영하면서 예전 능력을 지키는 문제는 <Link to="/cs/ai/continual-learning-foundations">지속 학습 기초</Link>에 있다.
           </p>
         </div>
       </section>
@@ -93,10 +97,10 @@ export default function Operate() {
         <h2 className="mb-6 text-2xl font-bold">10. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            명령과 옵션, 엔드포인트 이름은 아래 문서와 소스를 2026-12-25에 직접 열어 확인한 것이고, 확인한 쪽은 저장소의 주 개발 가지(main, master)라서 배포판에 아직 없는 옵션이 섞여 있을 수 있습니다. 
+            명령과 옵션, 엔드포인트 이름은 아래 문서와 소스를 2026-12-25에 직접 열어 확인한 것이고, 확인한 쪽은 저장소의 주 개발 가지(main, master)라서 배포판에 아직 없는 옵션이 섞여 있을 수 있다.
           </p>
           <p className="leading-7">
-            이 서버에는 GPU 학습 환경도 llama.cpp와 vLLM도 없어서 이 글의 명령은 하나도 실행하지 않았고, 출력은 문서에 나온 모양이나 예상 형태로만 적었습니다. 크기와 점수, 문항 수는 설명용 가정이거나 식으로 계산한 값이고, 반올림 표만 표준 라이브러리로 직접 돌려 얻었습니다.
+            이 서버에는 GPU 학습 환경도 llama.cpp와 vLLM도 없어서 이 글의 명령은 하나도 실행하지 않았고, 출력은 문서에 나온 모양이나 예상 형태로만 적었다. 크기와 점수, 문항 수는 설명용 가정이거나 식으로 계산한 값이며, 반올림 표만 표준 라이브러리로 직접 돌려 얻었다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -109,38 +113,38 @@ export default function Operate() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            답을 찾지 못한 것도 있습니다. PEFT가 병합할 때 어떤 정밀도로 더하는지, convert_hf_to_gguf가 채팅 템플릿을 GGUF에 어떻게 옮기는지, 양자화한 기반 위에 어댑터를 얹었을 때의 품질, vLLM 서버가 쓰는 템플릿을 문자열로 보여 주는 엔드포인트, vLLM의 --max-loras와 --max-cpu-loras의 현재 기본값은 확인하지 못했습니다. 판 번호와 기본 포트처럼 빨리 낡는 값은 쓰는 판의 문서로 다시 확인하세요.
+            답을 찾지 못한 것도 있다. PEFT가 병합할 때 어떤 정밀도로 더하는지, convert_hf_to_gguf가 채팅 템플릿을 GGUF에 어떻게 옮기는지, 양자화한 기반 위에 어댑터를 얹었을 때의 품질, vLLM 서버가 쓰는 템플릿을 문자열로 보여 주는 엔드포인트, vLLM의 --max-loras와 --max-cpu-loras의 현재 기본값은 확인하지 못했다. 판 번호와 기본 포트처럼 빨리 낡는 값은 쓰는 판의 문서로 다시 확인해야 한다.
           </p>
         </div>
         <ProgressiveDetail
           title="이 글이 다루지 않은 것"
-          preview="허브 서비스로 올리는 법, TensorRT-LLM 같은 다른 엔진, 어댑터 여러 개를 합치는 병합 방법은 다루지 않았습니다."
+          preview="허브 서비스로 올리는 법, TensorRT-LLM 같은 다른 엔진, 어댑터 여러 개를 합치는 병합 방법은 다루지 않았다."
         >
           <div className={PROSE}>
             <p className="leading-7">
-              여러 어댑터를 가중치 평균 같은 방식으로 한 어댑터로 합치는 일(PEFT의 add_weighted_adapter)은 모델 병합이라는 다른 주제이고, 한 엔진에서 어댑터 수천 개를 돌리는 내부는 여러 어댑터 서빙 글이 다룹니다. 서빙 엔진의 선택 기준 자체도 이 글의 범위가 아닙니다.
+              여러 어댑터를 가중치 평균 같은 방식으로 한 어댑터로 합치는 일(PEFT의 add_weighted_adapter)은 모델 병합이라는 다른 주제이고, 한 엔진에서 어댑터 수천 개를 돌리는 내부는 여러 어댑터 서빙 글이 다룬다. 서빙 엔진의 선택 기준 자체도 이 글의 범위가 아니다.
             </p>
           </div>
         </ProgressiveDetail>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 조건을 바꾸면 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            층 32개, 은닉 4,096, 키·값 출력 1,024인 모델에 랭크 16으로 q, k, v, o를 붙이면 어댑터는 매개변수가 몇 개이고 16비트로 몇 MiB일까요? (답: 한 층 425,984개, 32층에 13,631,488개, 약 26MiB, 3절)
+            층 32개, 은닉 4,096, 키·값 출력 1,024인 모델에 랭크 16으로 q, k, v, o를 붙이면 어댑터는 매개변수가 몇 개이고 16비트로 몇 MiB일까? (답: 한 층 425,984개, 32층에 13,631,488개, 약 26MiB, 3절)
           </p>
           <p className="leading-7">
-            W=I, 랭크 1, 배율 2, B=[0.5, −0.25]ᵀ, A=[1, 2]를 합친 W′에 x=[1, 1]을 넣으면 출력은 얼마일까요? (답: [4, −0.5], 합치기 전에 따로 계산한 값과 같습니다, 4절)
+            W=I, 랭크 1, 배율 2, B=[0.5, −0.25]ᵀ, A=[1, 2]를 합친 W′에 x=[1, 1]을 넣으면 출력은 얼마일까? (답: [4, −0.5], 합치기 전에 따로 계산한 값과 같다, 4절)
           </p>
           <p className="leading-7">
-            bfloat16으로 저장한 가중치 1.0에 0.001을 더하면 어떻게 될까요? (답: 간격 0.0078125보다 작아 1.0 그대로 남습니다, 4절)
+            bfloat16으로 저장한 가중치 1.0에 0.001을 더하면 어떻게 될까? (답: 간격 0.0078125보다 작아 1.0 그대로 남는다, 4절)
           </p>
           <p className="leading-7">
-            학습 직후 156, 병합 155, Q4_K_M 149문항이고 합격선이 150문항일 때 어느 지점에서 무엇을 해야 할까요? (답: 양자화에서 6문항이 빠져 합격선 미달이니 Q5_K_M 같은 한 칸 위 파일을 만들어 같은 시험을 다시 풀고, 합격선은 낮추지 않습니다, 7절)
+            학습 직후 156, 병합 155, Q4_K_M 149문항이고 합격선이 150문항일 때 어느 지점에서 무엇을 해야 할까? (답: 양자화에서 6문항이 빠져 합격선 미달이니 Q5_K_M 같은 한 칸 위 파일을 만들어 같은 시험을 다시 풀고, 합격선은 낮추지 않는다, 7절)
           </p>
           <p className="leading-7">
-            운영 중 어댑터 v2에 문제가 생겼을 때 가장 빨리 되돌리려면 무엇이 서버에 남아 있어야 할까요? (답: 이름에 판이 들어간 v1 어댑터 또는 이전 GGUF 파일, 8절)
+            운영 중 어댑터 v2에 문제가 생겼을 때 가장 빨리 되돌리려면 무엇이 서버에 남아 있어야 할까? (답: 이름에 판이 들어간 v1 어댑터 또는 이전 GGUF 파일, 8절)
           </p>
         </div>
       </section>

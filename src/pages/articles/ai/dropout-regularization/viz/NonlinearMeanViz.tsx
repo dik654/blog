@@ -22,18 +22,18 @@ const E_OF_F = 0.75 * f(SURVIVED);
 const F_OF_E = f(2);
 
 const SCENES = [
-  { label: "두 결과를 f에", summary: "f(0)=0 · f(8/3)=5/3", note: "train에서 나오는 두 값 0과 8/3을 각각 f에 넣습니다. 0은 꺾이는 점 1보다 왼쪽이라 0이 되고, 8/3은 1을 빼 5/3이 됩니다." },
-  { label: "f 뒤에 평균", summary: ".25×0 + .75×5/3 = 1.25", note: "여러 train forward에서 f의 출력을 평균하면 E[f(h̃)]=1.25입니다." },
-  { label: "평균 뒤에 f", summary: "f(2) = 1", note: "먼저 평균 E[h̃]=2를 구해 f에 넣으면 1입니다. mask 없는 일반 eval도 h=2를 넣으므로 같은 1이 나옵니다." },
-  { label: "비교", summary: "1.25 ≠ 1", note: "dropout 직후 평균은 2로 같았는데 f를 지난 뒤에는 1.25와 1로 갈립니다. 이 가정 f는 1에서 꺾이고 그 점이 두 결과 0과 8/3 사이에 있어 차이가 났습니다. 직선 f라면 둘이 같지만, nonlinear 뒤에서는 일반적으로 다릅니다." },
+  { label: "두 결과를 f에", summary: "f(0)=0 · f(8/3)=5/3", note: "train에서 나오는 두 값 0과 8/3을 각각 f에 넣는다. 0은 꺾이는 점 1보다 왼쪽이라 0이 되고, 8/3은 1을 빼 5/3이 된다." },
+  { label: "f 뒤에 평균", summary: ".25×0 + .75×5/3 = 1.25", note: "여러 train forward에서 f의 출력을 평균하면 E[f(h̃)]=1.25다." },
+  { label: "평균 뒤에 f", summary: "f(2) = 1", note: "먼저 평균 E[h̃]=2를 구해 f에 넣으면 1이다. mask 없는 일반 eval도 h=2를 넣으므로 같은 1이 나온다." },
+  { label: "비교", summary: "1.25 ≠ 1", note: "dropout 직후 평균은 2로 같았는데 f를 지난 뒤에는 1.25와 1로 갈린다. 이 가정의 f는 1에서 꺾이는데, 그 점이 두 결과 0과 8/3 사이에 있어 차이가 났다. f가 직선이라면 둘이 같지만 nonlinear 뒤에서는 일반적으로 다르다." },
 ] as const;
 
 export default function NonlinearMeanViz() {
   return (
     <SceneShell
       eyebrow="f(x)=max(0, x−1) (가정)"
-      title="dropout 직후 평균이 같아도 ReLU를 지나면 평균이 달라질 수 있습니다"
-      description="f는 설명을 위해 고른 bias 있는 ReLU 한 층입니다(가정). h=2, p=.25에서 나오는 두 train 결과 0(확률 .25)과 8/3(확률 .75)을 그대로 씁니다. E[·]는 여러 forward에 걸친 평균입니다."
+      title="dropout 직후 평균이 같아도 ReLU를 지나면 평균이 달라질 수 있다"
+      description="f는 설명을 위해 고른 bias 있는 ReLU 한 층이다(가정). h=2, p=.25에서 나오는 두 train 결과 0(확률 .25)과 8/3(확률 .75)을 그대로 쓴다. E[·]는 여러 forward에 걸친 평균이다."
       ariaLabel="가정한 ReLU 함수에서 f 뒤 평균 1.25와 평균 뒤 f 1 비교"
       scenes={SCENES}
       render={(active) => (

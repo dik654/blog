@@ -26,17 +26,17 @@ function simulate(duration: number, limit: number) {
 }
 
 const SCENES = [
-  { label: "요청이 1초 만에 끝나면", summary: "초당 1건 · 진행 중 1건", duration: 1, limit: Infinity, note: "막대 하나가 요청 하나이고 길이가 처리 시간입니다. 앞 요청이 끝난 뒤 다음 요청이 오므로 어느 순간을 잘라도 진행 중인 요청은 1건입니다." },
-  { label: "같은 건수가 30초씩 걸리면", summary: "초당 1건 · 진행 중 30건", duration: 30, limit: Infinity, note: "초당 건수는 그대로인데 막대가 길어져 겹칩니다. 초당 건수를 세는 rate limit의 눈에는 앞 장면과 같아 보여도, 자원은 30건이 함께 쓰고 있습니다." },
-  { label: "동시 상한을 두면", summary: "초당 1건 · 진행 중 최대 20건", duration: 30, limit: 20, note: "Concurrency limit은 겹친 막대의 수 자체를 셉니다. 20건이 차면 앞 요청이 끝날 때까지 새 요청을 막습니다. 회색 눈금이 막힌 요청입니다." },
+  { label: "요청이 1초 만에 끝나면", summary: "초당 1건 · 진행 중 1건", duration: 1, limit: Infinity, note: "막대 하나가 요청 하나이고 길이가 처리 시간이다. 앞 요청이 끝난 뒤에 다음 요청이 오니 어느 순간을 잘라도 진행 중인 요청은 1건이다." },
+  { label: "같은 건수가 30초씩 걸리면", summary: "초당 1건 · 진행 중 30건", duration: 30, limit: Infinity, note: "초당 건수는 그대로인데 막대가 길어져 서로 겹친다. 초당 건수를 세는 rate limit에는 앞 장면과 똑같아 보여도, 자원은 30건이 함께 쓰고 있다." },
+  { label: "동시 상한을 두면", summary: "초당 1건 · 진행 중 최대 20건", duration: 30, limit: 20, note: "Concurrency limit은 겹친 막대의 수 자체를 센다. 20건이 차면 앞 요청이 끝날 때까지 새 요청을 막는다. 회색 눈금이 막힌 요청이다." },
 ] as const;
 
 export default function ConcurrencyPileViz() {
   return (
     <SceneShell
       eyebrow="겹치는 요청"
-      title="초당 건수가 같아도 요청이 길면 동시에 진행되는 수가 쌓일 수 있습니다"
-      description="가로축은 시간입니다. 초당 1건이 도착한다고 두었고(가정), 처리 시간과 동시 상한도 그림을 위한 가정입니다. 세로 점선이 35초 시점을 자른 단면이고, 파란 막대가 그 단면에 걸린 요청입니다. 오른쪽 끝에 닿은 막대는 45초 뒤에도 이어집니다."
+      title="초당 건수가 같아도 요청이 길면 동시에 진행되는 수가 쌓일 수 있다"
+      description="가로축은 시간이다. 초당 1건이 도착한다고 두었고(가정), 처리 시간과 동시 상한도 그림을 위한 가정이다. 세로 점선이 35초 시점을 자른 단면이고 파란 막대가 그 단면에 걸린 요청이다. 오른쪽 끝에 닿은 막대는 45초 뒤에도 이어진다."
       ariaLabel="요청 처리 시간에 따라 동시 진행 건수가 달라지는 막대 그림"
       scenes={SCENES}
       render={(active) => {

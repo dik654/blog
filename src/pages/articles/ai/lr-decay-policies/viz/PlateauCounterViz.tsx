@@ -34,22 +34,22 @@ const SCENES = [
   {
     label: "e1 · 의미 있는 개선",
     summary: "0.850 < 0.890 → bad-count 0",
-    note: "경계는 best 0.90에서 δ=0.01을 뺀 0.89입니다. 0.850은 그보다 작으므로 개선으로 인정하고 best를 0.850으로 바꾸며 bad-count를 0으로 둡니다.",
+    note: "경계는 best 0.90에서 δ=0.01을 뺀 0.89다. 0.850은 그보다 작으므로 개선으로 인정해 best를 0.850으로 바꾸고 bad-count는 0으로 둔다.",
   },
   {
     label: "e2 · 작은 개선은 세지 않음",
     summary: "0.845 ≥ 0.840 → bad-count 1",
-    note: "0.845는 best 0.850보다 조금 낮지만 경계 0.840보다 작지 않습니다. δ보다 작은 차이는 noise로 보고 bad-count를 1 늘립니다.",
+    note: "0.845는 best 0.850보다 조금 낮지만 경계 0.840보다 작지는 않다. δ보다 작은 차이는 noise로 보고 bad-count만 1 늘린다.",
   },
   {
     label: "e3 · patience와 같음",
     summary: "bad-count 2 > 2 ? 아니요",
-    note: "0.860도 경계를 넘지 못해 bad-count가 2가 됩니다. 식은 c>p일 때만 decay하므로 patience 2와 같은 지금은 아직 LR를 낮추지 않습니다.",
+    note: "0.860도 경계를 넘지 못해 bad-count가 2가 된다. 식은 c>p일 때만 decay하므로, patience 2와 같은 지금은 아직 LR를 낮추지 않는다.",
   },
   {
     label: "e4 · decay 발생",
     summary: "bad-count 3 > 2 → decay",
-    note: "세 번째 미개선 평가에서 bad-count 3이 patience 2를 넘어 decay가 일어납니다. 그 뒤 cooldown과 min LR 처리는 이 식 밖의 별도 transition입니다.",
+    note: "세 번째 미개선 평가에서 bad-count 3이 patience 2를 넘어 decay가 일어난다. 그 뒤의 cooldown과 min LR 처리는 이 식 밖에 있는 별도 transition이다.",
   },
 ] as const;
 
@@ -76,8 +76,8 @@ export default function PlateauCounterViz() {
   return (
     <SceneShell
       eyebrow="평가 event마다 판정"
-      title="Bad-count가 patience를 넘는 순간에만 LR를 낮춥니다"
-      description="점은 평가 event e마다 받은 validation metric입니다(작을수록 좋은 min-mode). 점선은 지금까지의 best b에서 δ를 뺀 경계 b−δ로, 개선으로 인정받으려면 metric이 이보다 작아야 합니다. 값은 모두 가정이며 δ=0.01, patience p=2, 시작 best 0.90으로 둡니다."
+      title="Bad-count가 patience를 넘는 순간에만 LR를 낮춘다"
+      description="점은 평가 event e마다 받은 validation metric이다(작을수록 좋은 min-mode). 점선은 지금까지의 best b에서 δ를 뺀 경계 b−δ이고, 개선으로 인정받으려면 metric이 이보다 작아야 한다. 값은 모두 가정이며 δ=0.01, patience p=2, 시작 best 0.90으로 둔다."
       ariaLabel="평가마다 metric과 개선 경계를 비교해 bad-count를 세고 patience를 넘으면 decay하는 과정"
       scenes={SCENES}
       render={(active) => {
