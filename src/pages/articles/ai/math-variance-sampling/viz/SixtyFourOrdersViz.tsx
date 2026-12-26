@@ -13,11 +13,11 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "64개 순서", summary: "4³ = 64칸", note: "네모 하나가 세 번 뽑는 순서 하나이고 비중은 모두 같습니다. 각 묶음의 표본평균에서 잰 거리 합별로 모았습니다.", column: "sum", marker: null, highlight: -1 },
-  { label: "거리 합의 평균", summary: "(0 + 24 + 24 + 16) / 64 = 1", note: "거리 합 × 개수를 모으면 64, 나누면 1입니다. 위 식의 (n−1)σ² = 2·1/2 = 1과 같습니다.", column: "sum", marker: 1, highlight: -1 },
-  { label: "분모 3", summary: "값들의 평균 1/3", note: "각 거리 합을 3으로 나눈 값을 64개 전부 평균하면 1/3입니다. 목표인 원래 분산 1/2보다 작습니다.", column: "by3", marker: 1 / 3, highlight: -1 },
-  { label: "분모 2", summary: "값들의 평균 1/2", note: "2로 나누면 평균이 1/2로 목표와 같습니다. 맞는 것은 64개 전체의 반복 평균입니다.", column: "by2", marker: 1 / 2, highlight: -1 },
-  { label: "한 묶음은", summary: "1·2·3 → 1 ≠ 1/2", note: "1·2·3 한 묶음의 추정값 1은 주황 줄의 값 하나일 뿐이고 반복 평균 1/2과 다른 양입니다. 값이 0인 묶음도 있습니다.", column: "by2", marker: 1 / 2, highlight: 2 },
+  { label: "64개 순서", summary: "4³ = 64칸", note: "네모 하나가 세 번 뽑는 순서 하나이며 비중은 모두 같다. 각 묶음의 표본평균에서 잰 거리 합별로 모았다.", column: "sum", marker: null, highlight: -1 },
+  { label: "거리 합의 평균", summary: "(0 + 24 + 24 + 16) / 64 = 1", note: "거리 합 × 개수를 모으면 64이고 64로 나누면 1이다. 위 식의 (n−1)σ² = 2·1/2 = 1과 같다.", column: "sum", marker: 1, highlight: -1 },
+  { label: "분모 3", summary: "값들의 평균 1/3", note: "각 거리 합을 3으로 나눈 값을 64개 전부 평균하면 1/3이다. 목표인 원래 분산 1/2보다 작다.", column: "by3", marker: 1 / 3, highlight: -1 },
+  { label: "분모 2", summary: "값들의 평균 1/2", note: "2로 나누면 평균이 1/2로 목표와 같다. 맞는 것은 64개 전체의 반복 평균이다.", column: "by2", marker: 1 / 2, highlight: -1 },
+  { label: "한 묶음은", summary: "1·2·3 → 1 ≠ 1/2", note: "1·2·3 한 묶음의 추정값 1은 주황 줄의 값 하나일 뿐이며 반복 평균 1/2과 다른 양이다. 값이 0인 묶음도 있다.", column: "by2", marker: 1 / 2, highlight: 2 },
 ] as const;
 
 const W = 360;
@@ -32,8 +32,8 @@ export default function SixtyFourOrdersViz() {
   return (
     <SceneShell
       eyebrow="세 번 뽑는 모든 순서"
-      title="분모 2가 맞는 것은 64개 순서를 평균했을 때입니다"
-      description="왼쪽 수는 묶음의 값이고 오른쪽 네모는 그 값이 나오는 순서의 수입니다. 아래 축의 ●은 지금 값 64개의 평균이고, 3이나 2로 나눈 장면의 ▲은 목표인 원래 분산 1/2입니다."
+      title="분모 2가 맞는 것은 64개 순서를 평균했을 때다"
+      description="왼쪽 수는 묶음의 값이고 오른쪽 네모는 그 값이 나오는 순서의 수다. 아래 축의 ●은 지금 값 64개의 평균이고, 3이나 2로 나눈 장면의 ▲은 목표인 원래 분산 1/2이다."
       ariaLabel="세 번 뽑는 64개 순서의 거리 합 분포와 분모 3, 2로 나눈 값의 평균"
       scenes={SCENES}
       render={(active) => {

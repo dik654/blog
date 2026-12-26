@@ -19,8 +19,8 @@ export default function ActivationCurve({ mode }: { mode: "foundations" | "recti
   const corner = x === 0 && ["relu", "leaky", "selu"].includes(curve);
   return <figure className="my-8 min-w-0 overflow-hidden rounded-lg border border-border" data-viz="activation-function-curve">
     <figcaption className="space-y-2 border-b border-border p-4">
-      <p className="font-semibold">입력 위치에 따라 출력과 기울기가 함께 달라집니다</p>
-      <p className="text-sm leading-7 text-muted-foreground">가로축은 입력, 세로축은 출력입니다. 아래 조절로 같은 곡선의 다른 위치를 확인합니다.</p>
+      <p className="font-semibold">입력 위치에 따라 출력과 기울기가 함께 달라진다</p>
+      <p className="text-sm leading-7 text-muted-foreground">가로축은 입력, 세로축은 출력이다. 아래 조절로 같은 곡선의 다른 위치를 확인한다.</p>
     </figcaption>
     <div className="themed-mafs overflow-hidden p-3">
       <Mafs height={280} viewBox={{ x: [-4, 4], y: [-2, 3.5], padding: .35 }} pan={false} zoom={false}>
@@ -32,7 +32,7 @@ export default function ActivationCurve({ mode }: { mode: "foundations" | "recti
     <div className="space-y-4 border-t border-border p-4">
       <div className="flex flex-wrap gap-2">{choices.map(choice => <button key={choice} type="button" onClick={() => setCurve(choice)} aria-pressed={curve === choice} className="rounded-lg border border-border px-3 py-2 text-sm aria-pressed:bg-muted">{definitions[choice].label}</button>)}</div>
       <label className="flex flex-col gap-2 text-sm">입력 {x.toFixed(2)}<input aria-label="활성함수 입력" type="range" min={-3} max={3} step={.05} value={x} onChange={event => setX(Number(event.target.value))} /></label>
-      <p className="text-sm leading-7" aria-live="polite">출력 {definition.f(x).toFixed(6)} · {corner ? "꺾이는 점에서는 표준 미분값이 없습니다." : `이 위치의 기울기 ${definition.slope(x).toFixed(6)}`}</p>
+      <p className="text-sm leading-7" aria-live="polite">출력 {definition.f(x).toFixed(6)} · {corner ? "꺾이는 점에서는 표준 미분값이 없다." : `이 위치의 기울기 ${definition.slope(x).toFixed(6)}`}</p>
     </div>
   </figure>;
 }

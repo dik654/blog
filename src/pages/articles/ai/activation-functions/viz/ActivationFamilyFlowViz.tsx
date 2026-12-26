@@ -6,12 +6,12 @@ type Step = { code: string; title: string; detail: string; shape: Shape };
 
 const FLOWS: Record<ActivationFlowMode, { caption: string; steps: Step[] }> = {
   foundations: {
-    caption: "숫자 하나가 activation을 지나며 출력 의미와 backward slope를 함께 얻는 과정입니다",
+    caption: "숫자 하나가 활성함수를 지나며 출력의 의미와 뒤로 곱할 기울기를 함께 얻는 과정이다",
     steps: [
-      { code: "Z", title: "Pre-activation", detail: "Affine layer가 만든 제한 없는 score", shape: "signal" },
-      { code: "MAP", title: "Response curve", detail: "입력 구간마다 다른 nonlinear mapping", shape: "curve" },
-      { code: "A", title: "Forward value", detail: "다음 layer가 읽는 activation", shape: "threshold" },
-      { code: "SLOPE", title: "Local derivative", detail: "Backward signal에 곱할 기울기", shape: "hinge" },
+      { code: "Z", title: "활성화 전 입력", detail: "앞 층이 만든 범위 제한 없는 점수", shape: "signal" },
+      { code: "MAP", title: "반응 곡선", detail: "입력 구간마다 다른 비선형 변환", shape: "curve" },
+      { code: "A", title: "앞으로 보낼 값", detail: "다음 층이 읽는 활성화 값", shape: "threshold" },
+      { code: "SLOPE", title: "국소 기울기", detail: "뒤에서 온 변화율에 곱할 기울기", shape: "hinge" },
     ],
   },
   rectifiers: {

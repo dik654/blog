@@ -8,13 +8,13 @@ const M = 2;
 const N = 5;
 
 const SCENES = [
-  { label: "모든 편미분 표", summary: "출력 2 × 입력 5 = 10칸 (가정)", note: "Jacobian은 출력 하나를 입력 하나에 대해 미분한 값을 칸마다 담은 표입니다. 행은 출력, 열은 입력입니다. 크기 2×5는 그림을 위한 가정입니다." },
-  { label: "Forward mode: 한 번에 한 열", summary: "입력 5개 → forward 방향 5번", note: "Forward mode는 입력 방향 하나를 정해 앞으로 따라가며 JVP를 구합니다. 한 번 통과하면 그 입력의 열 하나가 채워지므로 전체 표에는 입력 수만큼 5번이 필요합니다." },
-  { label: "Reverse mode: 한 번에 한 행", summary: "출력 2개 → reverse 방향 2번", note: "Reverse mode는 출력 쪽 출발 기여 하나를 정해 거꾸로 돌아오며 VJP를 구합니다. 한 번 통과하면 그 출력의 행 하나가 채워지므로 출력 수만큼 2번이 필요합니다." },
-  { label: "이 글의 사례: 출력이 L 하나", summary: "reverse 1번 → (26, 39, 13)", note: "출력은 L 하나, 입력은 w·x·b 셋이라 표가 한 행입니다. Reverse 방향 1번이면 세 칸이 모두 나오고, forward로는 입력마다 한 번씩 3번 따라가야 합니다. 희소성·벡터화·혼합 모드에 따라 실제 비용은 달라집니다." },
+  { label: "모든 편미분 표", summary: "출력 2 × 입력 5 = 10칸 (가정)", note: "Jacobian은 출력 하나를 입력 하나에 대해 미분한 값을 칸마다 담은 표이다. 행은 출력, 열은 입력이며 크기 2×5는 그림을 위한 가정이다." },
+  { label: "Forward mode: 한 번에 한 열", summary: "입력 5개 → forward 방향 5번", note: "Forward mode는 입력 방향 하나를 정해 앞으로 따라가며 JVP를 구한다. 한 번 통과하면 그 입력의 열 하나가 채워지므로 전체 표에는 입력 수만큼 5번이 필요하다." },
+  { label: "Reverse mode: 한 번에 한 행", summary: "출력 2개 → reverse 방향 2번", note: "Reverse mode는 출력 쪽 출발 기여 하나를 정해 거꾸로 돌아오며 VJP를 구한다. 한 번 통과하면 그 출력의 행 하나가 채워지므로 출력 수만큼 2번이 필요하다." },
+  { label: "이 글의 사례: 출력이 L 하나", summary: "reverse 1번 → (26, 39, 13)", note: "출력은 L 하나, 입력은 w·x·b 셋이라 표가 한 행이다. Reverse 방향 1번이면 세 칸이 모두 나오고, forward로는 입력마다 한 번씩 3번 따라가야 한다. 희소성·벡터화·혼합 모드에 따라 실제 비용은 달라진다." },
 ] as const;
 
-// 통과 회차는 색이 아니라 칸 아래 "n회" 글자로 구분합니다(accent 한 가지 규칙).
+// 통과 회차는 색이 아니라 칸 아래 "n회" 글자로 구분한다(accent 한 가지 규칙).
 const ACCENT = "#2563eb";
 
 function Cell({ text, color, label }: { text: string; color: string | null; label?: string }) {
@@ -33,8 +33,8 @@ export default function JacobianPassesViz() {
   return (
     <SceneShell
       eyebrow="Forward vs reverse"
-      title="Forward는 열을 하나씩, reverse는 행을 하나씩 채웁니다"
-      description="칸 하나가 편미분 하나입니다. 칸 아래 'n회'가 그 칸을 얻는 통과의 회차이고, 같은 회차 칸은 한 번의 통과로 함께 채워집니다."
+      title="Forward는 열을 하나씩, reverse는 행을 하나씩 채운다"
+      description="칸 하나가 편미분 하나이다. 칸 아래 'n회'는 그 칸을 얻는 통과의 회차이고, 같은 회차 칸은 한 번의 통과로 함께 채워진다."
       ariaLabel="Jacobian 표를 forward mode는 열 단위, reverse mode는 행 단위로 채우는 횟수 비교"
       scenes={SCENES}
       render={(active) => {

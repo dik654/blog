@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분은 장면마다 render로 받아 같은 칸에 겹칩니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분은 장면마다 render로 받아 같은 칸에 겹친다. */
 export default function SceneShell({
   eyebrow,
   title,

@@ -14,11 +14,11 @@ const CHUNKS = [
 ] as const;
 
 const SCENES = [
-  { label: "첫 자리 0", summary: "0 → A", note: "표에서 0은 A 하나뿐입니다. 뒤 자리를 더 볼 필요 없이 첫 글자가 A로 정해집니다." },
-  { label: "다음 자리 0", summary: "0 → A", note: "A가 끝난 자리에서 다시 시작합니다. 또 0이므로 두 번째 글자도 A입니다." },
-  { label: "1이면 한 자리 더", summary: "10 → B", note: "1 하나만 적힌 글자는 이 표에 없습니다. 다음 자리까지 읽어 10이 되면 B입니다." },
-  { label: "마지막 두 자리", summary: "11 → C · A, A, B, C", note: "남은 11은 C입니다. 구분점이 없었는데도 원래 네 글자를 그대로 되찾았습니다." },
-  { label: "모호한 표", summary: "A=0, B=1, C=01", note: "이 표에서는 C의 코드 01이 A의 코드 0으로 시작합니다. 01을 받은 수신자는 C 하나인지 A 다음 B인지 구별하지 못합니다." },
+  { label: "첫 자리 0", summary: "0 → A", note: "표에서 0은 A 하나뿐이다. 뒤 자리를 더 볼 필요 없이 첫 글자가 A로 정해진다." },
+  { label: "다음 자리 0", summary: "0 → A", note: "A가 끝난 자리에서 다시 시작한다. 또 0이므로 두 번째 글자도 A다." },
+  { label: "1이면 한 자리 더", summary: "10 → B", note: "1 하나만 적힌 글자는 이 표에 없다. 다음 자리까지 읽어 10이 되면 B다." },
+  { label: "마지막 두 자리", summary: "11 → C · A, A, B, C", note: "남은 11은 C다. 구분점이 없었는데도 원래 네 글자를 그대로 되찾았다." },
+  { label: "모호한 표", summary: "A=0, B=1, C=01", note: "이 표에서는 C의 코드 01이 A의 코드 0으로 시작한다. 01을 받은 수신자는 C 하나인지 A 다음 B인지 구별하지 못한다." },
 ] as const;
 
 function DecodePanel({ step }: { step: number }) {
@@ -88,8 +88,8 @@ export default function PrefixDecodeViz() {
   return (
     <SceneShell
       eyebrow="구분점 없이 읽기"
-      title="001011은 왼쪽부터 읽으면 네 글자로 되돌아옵니다"
-      description="코드 표는 글자마다 정한 표시입니다. 진한 칸이 지금 읽는 자리이고, 아래 칸에 되찾은 글자가 쌓입니다."
+      title="001011은 왼쪽부터 읽으면 네 글자로 되돌아온다"
+      description="코드 표는 글자마다 정한 표시다. 진한 칸이 지금 읽는 자리이고, 아래 칸에 되찾은 글자가 쌓인다."
       ariaLabel="이진 코드 001011을 왼쪽부터 해독하는 과정과 모호한 코드 표의 대조"
       scenes={SCENES}
       render={(active) => (

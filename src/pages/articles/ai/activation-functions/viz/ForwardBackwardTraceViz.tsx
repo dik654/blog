@@ -12,9 +12,9 @@ const PY = 142;
 const NODE = { x: 28, mul: 98, add: 168, sig: 238, a: 312 } as const;
 
 const SCENES = [
-  { label: "앞으로: 값을 보냅니다", summary: "2 → z = 2 → a ≈ 0.880797", note: "입력 x=2에 W=1을 곱하고 b=0을 더해 z=2를 만듭니다(가정). Sigmoid를 지나 a≈0.880797이 다음 계산으로 갑니다." },
-  { label: "뒤로: 기울기를 곱합니다", summary: "3 × 0.104994 ≈ 0.314981", note: "뒤 계산이 dL/da=3을 보냅니다. Sigmoid 칸은 그 자리의 기울기 da/dz≈0.104994를 곱해 dL/dz≈0.314981을 앞쪽으로 넘깁니다." },
-  { label: "W와 b의 몫", summary: "dL/db ≈ 0.314981 · dL/dW ≈ 0.629962", note: "더하기 칸은 받은 0.314981을 b 쪽으로 그대로 넘기고, 곱하기 칸은 W에 곱해졌던 입력 x=2를 한 번 더 곱해 0.629962를 W 쪽으로 넘깁니다. 아직 W와 b를 바꾸지 않았고, 이 값으로 숫자를 바꾸는 일은 optimizer가 맡습니다." },
+  { label: "앞으로: 값을 보낸다", summary: "2 → z = 2 → a ≈ 0.880797", note: "입력 x=2에 W=1을 곱하고 b=0을 더해 z=2를 만든다(가정). Sigmoid를 지난 a≈0.880797이 다음 계산으로 간다." },
+  { label: "뒤로: 기울기를 곱한다", summary: "3 × 0.104994 ≈ 0.314981", note: "뒤 계산이 dL/da=3을 보내면, Sigmoid 칸이 그 자리의 기울기 da/dz≈0.104994를 곱해 dL/dz≈0.314981을 앞쪽으로 넘긴다." },
+  { label: "W와 b의 몫", summary: "dL/db ≈ 0.314981 · dL/dW ≈ 0.629962", note: "더하기 칸은 받은 0.314981을 b 쪽으로 그대로 넘기고, 곱하기 칸은 W에 곱해졌던 입력 x=2를 한 번 더 곱해 0.629962를 W 쪽으로 넘긴다. 아직 W와 b를 바꾸지 않았으며, 이 값으로 숫자를 바꾸는 일은 optimizer가 맡는다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -46,8 +46,8 @@ export default function ForwardBackwardTraceViz() {
   return (
     <SceneShell
       eyebrow="한 칸의 앞·뒤 계산"
-      title="값은 오른쪽으로, 변화율은 왼쪽으로 같은 길을 되짚습니다"
-      description="위 줄(파랑)은 앞 계산, 가운데 줄(주황)은 뒤 계산입니다. dL/da는 a가 조금 변할 때 최종 오차 L이 변하는 비율이고, x=2, W=1, b=0, 뒤 변화율 3은 이 글의 가정입니다."
+      title="값은 오른쪽으로, 변화율은 왼쪽으로 같은 길을 되짚는다"
+      description="위 줄(파랑)은 앞 계산, 가운데 줄(주황)은 뒤 계산이다. dL/da는 a가 조금 변할 때 최종 오차 L이 변하는 비율이며, x=2, W=1, b=0, 뒤 변화율 3은 이 글의 가정이다."
       ariaLabel="입력 2가 곱하기, 더하기, sigmoid를 지나 앞으로 가고 변화율 3이 거꾸로 W와 b까지 돌아오는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -102,7 +102,7 @@ function NumericTrace({ x2 }: { x2: 0 | 1 }) {
       </div>
       <p className="mt-5 text-sm leading-6 text-muted-foreground">
         같은 가중치와 편향을 써도 입력이 경계의 어느 쪽에 놓이는지에 따라 출력이
-        달라집니다.
+        달라진다.
       </p>
     </div>
   );

@@ -11,10 +11,10 @@ const CASES = {
 } as const;
 
 const SCENES = [
-  { label: "μ에서 재기", summary: "1 + 1 + 0 = 2", note: "원래 평균 μ=2를 아는 사람의 거리 합입니다. 관측 1·1·2는 네 기록에서 나올 수 있는 한 묶음으로 고른 예입니다(가정).", which: "shifted", from: "mu", right: ["1", "1", "0"] },
-  { label: "표본평균에서 재기", summary: "1/9 + 1/9 + 4/9 = 2/3", note: "같은 세 값의 평균 4/3에서 재면 거리 합은 2/3입니다. 값 2의 제곱 거리는 0에서 4/9로 늘지만 합은 2에서 2/3으로 줄어듭니다.", which: "shifted", from: "mean", right: ["1/9", "1/9", "4/9"] },
-  { label: "덜 센 양", summary: "3 × (2/3)² = 4/3", note: "차이 2 − 2/3 = 4/3은 두 기준의 간격 2/3을 제곱해 n=3을 곱한 값과 같습니다. 본문의 n(Z̄ₙ−μ)²입니다.", which: "shifted", from: "mean", right: ["1/9", "1/9", "4/9"] },
-  { label: "1·2·3이면", summary: "간격 0 · 덜 센 양 0", note: "앞에서 쓴 1·2·3은 평균이 우연히 μ와 같아 덜 세는 양이 없습니다. 묶음마다 다르며, 그 기댓값이 σ² 하나 분량이라는 것이 아래 식입니다.", which: "centered", from: "mean", right: ["1", "0", "1"] },
+  { label: "μ에서 재기", summary: "1 + 1 + 0 = 2", note: "원래 평균 μ=2를 아는 사람이 잰 거리 합이다. 관측 1·1·2는 네 기록에서 나올 수 있는 한 묶음으로 고른 예다(가정).", which: "shifted", from: "mu", right: ["1", "1", "0"] },
+  { label: "표본평균에서 재기", summary: "1/9 + 1/9 + 4/9 = 2/3", note: "같은 세 값을 평균 4/3에서 재면 거리 합은 2/3이다. 값 2의 제곱 거리는 0에서 4/9로 늘지만 합은 2에서 2/3으로 줄어든다.", which: "shifted", from: "mean", right: ["1/9", "1/9", "4/9"] },
+  { label: "덜 센 양", summary: "3 × (2/3)² = 4/3", note: "차이 2 − 2/3 = 4/3은 두 기준의 간격 2/3을 제곱해 n=3을 곱한 값과 같다. 본문의 n(Z̄ₙ−μ)²이 바로 이것이다.", which: "shifted", from: "mean", right: ["1/9", "1/9", "4/9"] },
+  { label: "1·2·3이면", summary: "간격 0 · 덜 센 양 0", note: "앞에서 쓴 1·2·3은 평균이 우연히 μ와 같아 덜 세는 양이 없다. 이 양은 묶음마다 다르고, 그 기댓값이 σ² 하나 분량이라는 것이 아래 식이다.", which: "centered", from: "mean", right: ["1", "0", "1"] },
 ] as const;
 
 const W = 360;
@@ -32,7 +32,7 @@ export default function CenterShiftViz() {
     <SceneShell
       eyebrow="기준을 옮기면"
       title="표본평균에서 재면 거리 합이 정확히 얼마나 줄어드는가"
-      description="가로줄이 관측값 하나이고 선분이 기준까지의 거리입니다. 아래 막대는 거리 합을 같은 축척으로 나눕니다."
+      description="가로줄 하나가 관측값 하나이고 선분은 기준까지의 거리다. 아래 막대는 거리 합을 같은 축척으로 나누어 보인다."
       ariaLabel="원래 평균과 표본평균에서 잰 거리 합의 차이"
       scenes={SCENES}
       render={(active) => {

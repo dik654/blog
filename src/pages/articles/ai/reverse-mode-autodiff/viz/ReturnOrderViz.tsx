@@ -12,17 +12,17 @@ const SLOTS = [
 ] as const;
 
 const SCENES = [
-  { label: "손계산은 w부터 적었습니다", summary: "(dL/dw, dL/dx, dL/db) = (26, 39, 13)", note: "8절의 손계산은 w, x, b 순서로 26, 39, 13을 적었습니다. 원문 이름으로는 w가 weight, x가 input입니다." },
-  { label: "원문은 input부터 반환합니다", summary: "return (39, 26, 13)", note: "202행은 input, weight, bias 순서로 돌려줍니다. 각 칸에 그 입력의 미분을 넣으면 39, 26, 13입니다." },
-  { label: "손계산 순서를 그대로 넣으면", summary: "(26, 39, 13) → 앞 두 칸이 뒤바뀜", note: "26을 grad_input 자리에 넣으면 input은 weight의 미분을, weight는 input의 미분을 받습니다. 숫자 세 개는 모두 맞아 보여도 어느 입력에 돌려주었는지가 틀립니다." },
+  { label: "손계산은 w부터 적었다", summary: "(dL/dw, dL/dx, dL/db) = (26, 39, 13)", note: "8절의 손계산은 w, x, b 순서로 26, 39, 13을 적었다. 원문 이름으로는 w가 weight이고 x가 input이다." },
+  { label: "원문은 input부터 반환한다", summary: "return (39, 26, 13)", note: "202행은 input, weight, bias 순서로 돌려준다. 각 칸에 그 입력의 미분을 넣으면 39, 26, 13이다." },
+  { label: "손계산 순서를 그대로 넣으면", summary: "(26, 39, 13) → 앞 두 칸이 뒤바뀜", note: "26을 grad_input 자리에 넣으면 input은 weight의 미분을, weight는 input의 미분을 받는다. 숫자 세 개는 모두 맞아 보여도 어느 입력에 돌려주었는지가 틀린다." },
 ] as const;
 
 export default function ReturnOrderViz() {
   return (
     <SceneShell
       eyebrow="반환 순서"
-      title="같은 세 숫자라도 어느 입력의 자리에 넣었는지까지 맞아야 합니다"
-      description="칸 하나가 backward가 돌려주는 자리 하나입니다. 왼쪽부터 원문 202행의 반환 순서입니다."
+      title="같은 세 숫자라도 어느 입력의 자리에 넣었는지까지 맞아야 한다"
+      description="칸 하나가 backward가 돌려주는 자리 하나이다. 왼쪽부터 원문 202행의 반환 순서이다."
       ariaLabel="손계산 순서와 원문 backward 반환 순서의 대응"
       scenes={SCENES}
       render={(active) => (

@@ -1,13 +1,13 @@
 import StepViz from "@/components/ui/step-viz";
 
 const steps = [
-  { label: "입력 묶기", body: "XOR 네 상태를 4×2 행렬 X로 쌓습니다." },
-  { label: "은닉 점수", body: "X(4×2)와 W₁(2×2)을 곱해 Z₁(4×2)을 만듭니다." },
-  { label: "은닉값", body: "계단 함수를 적용해 OR·NAND 두 값을 남깁니다." },
-  { label: "출력 점수", body: "A₁(4×2)과 W₂(2×1)을 곱해 Z₂(4×1)를 만듭니다." },
+  { label: "입력 묶기", body: "XOR 네 상태를 4×2 행렬 X로 쌓는다." },
+  { label: "은닉 점수", body: "X(4×2)와 W₁(2×2)을 곱해 Z₁(4×2)을 만든다." },
+  { label: "은닉값", body: "계단 함수를 적용해 OR·NAND 두 값을 남긴다." },
+  { label: "출력 점수", body: "A₁(4×2)과 W₂(2×1)을 곱해 Z₂(4×1)를 만든다." },
   {
     label: "XOR 예측",
-    body: "0보다 큰 두 행만 1이 되어 [0,1,1,0]을 얻습니다.",
+    body: "0보다 큰 두 행만 1이 되어 [0,1,1,0]을 얻는다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function TensorShapeTraceViz() {
                 {current.value}
               </p>
               <p className="mt-4 text-xs leading-5 text-muted-foreground">
-                첫 축의 네 행은 끝까지 같은 입력 순서를 가리킵니다. 마지막 축만
-                각 층이 만드는 값의 개수에 맞춰 바뀝니다.
+                첫 축의 네 행은 끝까지 같은 입력 순서를 가리키고, 마지막 축만
+                각 층이 만드는 값의 개수에 맞춰 바뀐다.
               </p>
             </div>
           </div>

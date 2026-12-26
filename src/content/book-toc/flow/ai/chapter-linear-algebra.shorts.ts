@@ -16,7 +16,7 @@ const MAT = (tone: ShortNode["tone"] = "muted", role = "여러 칸을 섞기"): 
 export const LINEAR_ALGEBRA_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-linear-algebra",
   tag: "4장 벡터와 행렬",
-  question: "숫자 두 칸을 묶으면 길이와 방향은 어떻게 읽고, 여러 칸을 섞는 규칙은 어떻게 쓸까?",
+  question: "벡터를 어떻게 재고 바꿀까?",
   scenes: [
     {
       label: "숫자 묶음",

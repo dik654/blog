@@ -2741,7 +2741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Exponentiation · 거듭제곱",
     definition:
-      "같은 밑을 지수가 나타내는 횟수만큼 곱하는 연산에서 출발해 정수·유리수·실수 지수로 확장한 scale 변환입니다.",
+      "같은 밑을 지수가 나타내는 횟수만큼 곱하는 연산에서 출발해 정수·유리수·실수 지수로 확장한 scale 변환이다.",
     canonicalHref: "/cs/ai/math-exponents-logarithms#exponents",
   },
   logarithm: {
@@ -2749,7 +2749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Logarithm · 로그",
     definition:
-      "양의 밑 b≠1에 대해 b의 몇 제곱이 주어진 양수 x가 되는지 나타내는 실수 지수입니다. 밑이 1보다 작을 때와 클 때의 증가·감소 방향을 구별합니다.",
+      "양의 밑 b≠1에 대해 b의 몇 제곱이 주어진 양수 x가 되는지 나타내는 실수 지수이다. 밑이 1보다 작을 때와 클 때의 증가·감소 방향을 구별한다.",
     canonicalHref: "/cs/ai/math-exponents-logarithms#logarithms",
   },
   "log-product-rule": {
@@ -2757,7 +2757,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Log product rule",
     definition:
-      "양수의 곱을 같은 밑 logarithm 값의 합으로 바꾸고 나눗셈을 차로 바꾸는 항등식입니다.",
+      "양수의 곱을 같은 밑 logarithm 값의 합으로 바꾸고 나눗셈을 차로 바꾸는 항등식이다.",
     canonicalHref: "/cs/ai/math-exponents-logarithms#log-identities",
   },
   "change-of-log-base": {
@@ -2765,7 +2765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Change of logarithm base",
     definition:
-      "한 밑의 logarithm을 다른 밑의 logarithm 비율로 바꾸어 bit·nat처럼 scale과 단위를 변환하는 항등식입니다.",
+      "한 밑의 logarithm을 다른 밑의 logarithm 비율로 바꾸어 bit·nat처럼 scale과 단위를 변환하는 항등식이다.",
     canonicalHref: "/cs/ai/math-exponents-logarithms#log-bases",
   },
   "sample-space": {
@@ -2773,7 +2773,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Sample space · outcome",
     definition:
-      "정한 무작위 실험에서 구별하기로 한 가능한 기록 전체의 집합입니다. 결과는 그중 하나이며 순서 기록과 개수 기록처럼 기록 규칙에 따라 표본공간과 남는 정보가 달라집니다.",
+      "정한 무작위 실험에서 구별하기로 한 가능한 기록 전체의 집합이다. 결과는 그중 하나이며 순서 기록과 개수 기록처럼 기록 규칙에 따라 표본공간과 남는 정보가 달라진다.",
     canonicalHref: "/cs/ai/math-probability-expectation-variance#names",
   },
   "probability-distribution": {
@@ -2781,7 +2781,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Probability distribution",
     definition:
-      "확률법칙은 정한 사건들에 음수가 아닌 확률을 배정하고 전체 확률을 1로 맞춥니다. 유한·가산 이산 모형은 각 기록의 점확률을 합해 사건의 확률을 구하지만 일반 연속 모형은 개별 점의 확률만으로 설명하지 않습니다.",
+      "확률법칙은 정한 사건들에 음수가 아닌 확률을 배정하고 전체 확률을 1로 맞춘다. 유한·가산 이산 모형은 각 기록의 점확률을 합해 사건의 확률을 구하지만 일반 연속 모형은 개별 점의 확률만으로 설명하지 않는다.",
     canonicalHref: "/cs/ai/math-probability-expectation-variance#outcomes",
   },
   "softmax-normalization": {
@@ -2789,7 +2789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Softmax normalization",
     definition:
-      "서로 배타적인 후보의 실수 logit을 지수화한 뒤 공동 합으로 나누어, 순서를 보존하면서 합이 1인 categorical probability distribution으로 바꾸는 함수입니다.",
+      "서로 배타적인 후보의 실수 logit을 지수화한 뒤 공동 합으로 나누어, 순서를 보존하면서 합이 1인 categorical probability distribution으로 바꾸는 함수이다.",
     canonicalHref: "/cs/ai/softmax#overview",
   },
   "softmax-max-shift-invariance": {
@@ -2797,7 +2797,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Softmax max-shift invariance",
     definition:
-      "모든 logit에서 같은 상수를 빼면 numerator와 denominator에 같은 exponential factor가 생겨 probability가 변하지 않는 성질입니다.",
+      "모든 logit에서 같은 상수를 빼면 numerator와 denominator에 같은 exponential factor가 생겨 probability가 변하지 않는 성질이다.",
     canonicalHref: "/cs/ai/softmax#overview",
   },
   "softmax-temperature-scaling": {
@@ -2805,7 +2805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Softmax temperature scaling",
     definition:
-      "양수 temperature로 모든 logit을 나눠 class 순서는 유지하면서 상대 간격과 probability concentration을 조절하는 변환입니다.",
+      "양수 temperature로 모든 logit을 나눠 class 순서는 유지하면서 상대 간격과 probability concentration을 조절하는 변환이다.",
     canonicalHref: "/cs/ai/softmax#temperature",
   },
   "softmax-categorical-output-boundary": {
@@ -2813,7 +2813,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Categorical output boundary",
     definition:
-      "서로 배타적인 class의 공동 probability에는 softmax를, 여러 label이 동시에 참일 수 있는 출력에는 독립 sigmoid를 사용하는 의미 경계입니다.",
+      "서로 배타적인 class의 공동 probability에는 softmax를, 여러 label이 동시에 참일 수 있는 출력에는 독립 sigmoid를 사용하는 의미 경계이다.",
     canonicalHref: "/cs/ai/softmax#output-boundary",
   },
   "probability-event": {
@@ -2821,7 +2821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Event · 사건",
     definition:
-      "관심 있는 조건에 맞는 결과들의 묶음입니다. 이 글의 유한 표본공간에서는 빈 집합을 포함한 모든 부분집합이 사건이며 확률은 포함된 기록의 비중 합입니다. 일반 확률모형에서는 확률을 정의한 측정 가능한 집합을 사용합니다.",
+      "관심 있는 조건에 맞는 결과들의 묶음이다. 이 글의 유한 표본공간에서는 빈 집합을 포함한 모든 부분집합이 사건이며 확률은 포함된 기록의 비중 합이다. 일반 확률모형에서는 확률을 정의한 측정 가능한 집합을 사용한다.",
     canonicalHref: "/cs/ai/math-probability-expectation-variance#outcomes",
   },
   "conditional-probability": {
@@ -2829,7 +2829,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Conditional probability · 조건부확률",
     definition:
-      "사건 B의 확률이 양수일 때 P(A∩B)를 P(B)로 나누어 B라는 정보 안에서 A가 차지하는 비율을 정합니다. P(B)=0에는 이 사건 비율 정의를 그대로 쓰지 않으며 정보에 따른 조건과 원인에 대한 개입을 구별합니다.",
+      "사건 B의 확률이 양수일 때 P(A∩B)를 P(B)로 나누어 B라는 정보 안에서 A가 차지하는 비율을 정한다. P(B)=0에는 이 사건 비율 정의를 그대로 쓰지 않으며 정보에 따른 조건과 원인에 대한 개입을 구별한다.",
     canonicalHref:
       "/cs/ai/math-probability-expectation-variance#conditional-probability",
   },
@@ -2839,7 +2839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Probability chain rule · 확률의 연쇄법칙",
     definition:
-      "여러 결과의 결합확률을 앞 기록을 조건으로 한 다음 결과의 확률들의 곱으로 복원하는 항등식입니다. 사용하는 조건부 비율의 이전 기록 확률은 양수여야 하며 그 조건을 지우려면 별도의 독립 가정이 필요합니다.",
+      "여러 결과의 결합확률을 앞 기록을 조건으로 한 다음 결과의 확률들의 곱으로 복원하는 항등식이다. 사용하는 조건부 비율의 이전 기록 확률은 양수여야 하며 그 조건을 지우려면 별도의 독립 가정이 필요하다.",
     canonicalHref: "/cs/ai/math-probability-expectation-variance#chain-rule",
   },
   "probability-independence": {
@@ -2847,7 +2847,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Probabilistic independence",
     definition:
-      "두 사건의 결합확률이 각 확률의 곱과 같은 관계입니다. 조건 사건의 확률이 양수이면 한 사건의 정보를 받아도 다른 확률이 바뀌지 않는다는 식과 같습니다. 배타성·쌍별 독립·새 조건 아래의 독립은 각각 구별합니다.",
+      "두 사건의 결합확률이 각 확률의 곱과 같은 관계이다. 조건 사건의 확률이 양수이면 한 사건의 정보를 받아도 다른 확률이 바뀌지 않는다는 식과 같다. 배타성·쌍별 독립·새 조건 아래의 독립은 각각 구별한다.",
     canonicalHref:
       "/cs/ai/math-probability-expectation-variance#independence-boundary",
   },
@@ -2856,7 +2856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Random variable",
     definition:
-      "가능한 실험 결과를 정한 숫자로 보내는 측정 가능한 함수입니다. 같은 입력에는 같은 값을 주며 그 값의 불확실성은 입력의 확률법칙에서 따라옵니다. 같은 숫자로 간 여러 결과의 순서는 출력값만으로 구별하지 못할 수 있습니다.",
+      "가능한 실험 결과를 정한 숫자로 보내는 측정 가능한 함수다. 같은 입력에는 같은 값을 주며 그 값의 불확실성은 입력의 확률법칙에서 따라온다. 같은 숫자로 간 여러 결과의 순서는 출력값만으로 구별하지 못할 수 있다.",
     canonicalHref: "/cs/ai/math-random-variables-expectation#mapping",
   },
   expectation: {
@@ -2864,7 +2864,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Expectation",
     definition:
-      "확률변수의 값을 그 분포에 따라 가중하여 평균한 양입니다. 유한·가산 이산 변수는 값과 점확률의 곱을 합하며 유한한 기댓값에는 절댓값의 가중합이 유한해야 합니다. 최빈값·다음 관측값·반드시 가능한 실현값과 구별하고 반복 평균 해석의 조건을 따로 확인합니다.",
+      "확률변수의 값을 그 분포에 따라 가중하여 평균한 양이다. 유한·가산 이산 변수는 값과 점확률의 곱을 합하며 유한한 기댓값에는 절댓값의 가중합이 유한해야 한다. 최빈값·다음 관측값·반드시 가능한 실현값과 구별하고 반복 평균 해석의 조건을 따로 확인한다.",
     canonicalHref: "/cs/ai/math-random-variables-expectation#expectation",
   },
   "expectation-linearity": {
@@ -2873,7 +2873,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Linearity of expectation",
     definition:
-      "적분 가능한 확률변수와 고정 상수에 대해 E[aX+bY]=aE[X]+bE[Y]가 성립하는 성질입니다. 독립은 필요하지 않으며 같은 확률로 가중한 합의 분배법칙을 사용합니다. 결과에 따라 바뀌는 계수나 비선형 변환을 같은 규칙으로 밖으로 꺼내지 않습니다.",
+      "적분 가능한 확률변수와 고정 상수에 대해 E[aX+bY]=aE[X]+bE[Y]가 성립하는 성질이다. 독립은 필요하지 않으며 같은 확률로 가중한 합의 분배법칙을 사용한다. 결과에 따라 바뀌는 계수나 비선형 변환을 같은 규칙으로 밖으로 꺼내지 않는다.",
     canonicalHref:
       "/cs/ai/math-random-variables-expectation#transform-boundary",
   },
@@ -2882,7 +2882,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Variance · standard deviation",
     definition:
-      "원래 평균에서 떨어진 거리를 제곱해 양쪽 차이가 지워지지 않게 합니다. 유한한 분산에는 유한한 두 번째 모멘트가 필요합니다. 평균의 분산과 한 관측의 분산을 구별합니다.",
+      "원래 평균에서 떨어진 거리를 제곱해 양쪽 차이가 지워지지 않게 한다. 유한한 분산에는 유한한 두 번째 모멘트가 필요하다. 평균의 분산과 한 관측의 분산을 구별한다.",
     canonicalHref: "/cs/ai/math-variance-sampling#variance",
   },
   "standard-deviation": {
@@ -2890,7 +2890,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Standard deviation",
     definition:
-      "제곱된 단위에 제곱근을 취해 원래 단위로 읽습니다. 각 값이 평균에서 언제나 이 거리만큼 떨어진다는 뜻은 아닙니다.",
+      "제곱된 단위에 제곱근을 취해 원래 단위로 읽는다. 각 값이 평균에서 언제나 이 거리만큼 떨어진다는 뜻은 아니다.",
     canonicalHref: "/cs/ai/math-variance-sampling#variance",
   },
   "sample-mean": {
@@ -2898,7 +2898,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Sample mean",
     definition:
-      "관측한 여러 값에 같은 비중을 주어 원래 평균을 추정합니다. 같은 한 값을 복사해도 평균은 불편할 수 있지만 분산이 줄지 않습니다. 독립·분산·목표 비중을 따로 확인합니다.",
+      "관측한 여러 값에 같은 비중을 주어 원래 평균을 추정한다. 같은 한 값을 복사해도 평균은 불편할 수 있지만 분산이 줄지 않는다. 독립·분산·목표 비중을 따로 확인한다.",
     canonicalHref: "/cs/ai/math-variance-sampling#sample-estimation",
   },
   "sample-variance-estimator": {
@@ -2906,7 +2906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Sample variance estimator",
     definition:
-      "같은 자료로 평균을 먼저 맞추며 덜 센 제곱 거리의 기댓값을 보정합니다. n>1인 i.i.d.와 유한 분산을 전제합니다. 관측값 자체의 분산 2/3과 질문이 다르고 매 표본에서 더 정확하다는 뜻도 아닙니다.",
+      "같은 자료로 평균을 먼저 맞추며 덜 센 제곱 거리의 기댓값을 보정한다. n>1인 i.i.d.와 유한 분산을 전제한다. 관측값 자체의 분산 2/3과 질문이 다르고, 매 표본에서 더 정확하다는 뜻도 아니다.",
     canonicalHref: "/cs/ai/math-variance-sampling#sample-correction",
   },
   "law-of-large-numbers": {
@@ -2915,7 +2915,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Law of large numbers",
     definition:
-      "평균이 목표에서 정해 둔 폭 이상 벗어날 확률이 반복 수와 함께 줄어듭니다. 본문 증명은 i.i.d. 유한 분산의 충분조건입니다. 분산이 무한해도 유한한 절댓값 기댓값 아래 더 넓은 정리가 있으며 유한 B의 정확한 일치를 보장하지 않습니다.",
+      "평균이 목표에서 정해 둔 폭 이상 벗어날 확률이 반복 수와 함께 줄어든다. 본문 증명은 i.i.d. 유한 분산의 충분조건이다. 분산이 무한해도 유한한 절댓값 기댓값 아래 더 넓은 정리가 있으며, 유한 B의 정확한 일치를 보장하지는 않는다.",
     canonicalHref: "/cs/ai/math-variance-sampling#law-of-large-numbers",
   },
   "stochastic-gradient-estimator": {
@@ -2923,7 +2923,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Stochastic gradient estimator",
     definition:
-      "일부 자료의 기울기를 같은 현재 위치에서 평균해 전체 목표의 기울기를 추정합니다. 조건부 균등 주변분포는 불편성을 주지만 분산 감소와 매번의 손실 감소는 별도입니다. θ=−1.5에서 선택 a=1, 학습률 0.1이면 손실이 0.375에서 0.40125로 늘어납니다.",
+      "일부 자료의 기울기를 같은 현재 위치에서 평균해 전체 목표의 기울기를 추정한다. 조건부 균등 주변분포는 불편성을 주지만 분산 감소와 매번의 손실 감소는 별도의 문제다. θ=−1.5에서 선택 a=1, 학습률 0.1이면 손실이 0.375에서 0.40125로 늘어난다.",
     canonicalHref: "/cs/ai/math-variance-sampling#gradient-estimator",
   },
   "optimization-objective": {
@@ -3117,7 +3117,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "loss-objective",
     label: "Loss · objective",
     definition:
-      "모델의 prediction이 target과 얼마나 맞지 않는지를 파라미터 최적화에 쓸 scalar로 나타낸 값입니다.",
+      "모델의 prediction이 target과 얼마나 맞지 않는지를 파라미터 최적화에 쓸 scalar로 나타낸 값이다.",
     canonicalHref: "/cs/ai/backprop-optimization#loss-function",
   },
   gradient: {
@@ -3132,7 +3132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "backpropagation",
     label: "Backpropagation",
     definition:
-      "Chain rule로 출력의 loss에서 앞 층으로 local derivative를 재사용하며 gradient를 계산하는 알고리즘입니다.",
+      "Chain rule로 출력의 loss에서 앞 층으로 local derivative를 재사용하며 gradient를 계산하는 알고리즘이다.",
     canonicalHref: "/cs/ai/backprop-optimization#overview",
   },
   "computational-graph": {
@@ -3140,7 +3140,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Computational graph",
     definition:
-      "값을 node로, 값을 만드는 primitive operation과 dependency를 edge로 나타내 forward 계산과 derivative 경로를 추적하는 graph입니다.",
+      "값을 node로, 값을 만드는 primitive operation과 dependency를 edge로 나타내 forward 계산과 derivative 경로를 추적하는 graph이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#overview",
   },
   "autodiff-tape": {
@@ -3148,7 +3148,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Autodiff tape · saved tensor",
     definition:
-      "Forward 실행 중 operation 순서와 backward의 local derivative에 필요한 중간값을 기록한 실행 상태입니다.",
+      "Forward 실행 중 operation 순서와 backward의 local derivative에 필요한 중간값을 기록한 실행 상태이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#tape",
   },
   "reverse-mode-autodiff": {
@@ -3156,7 +3156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reverse-mode automatic differentiation",
     definition:
-      "Scalar output의 seed derivative에서 graph를 역순으로 순회하며 많은 input parameter의 gradient를 한 번에 누적하는 autodiff 방식입니다.",
+      "Scalar output의 seed derivative에서 graph를 역순으로 순회하며 많은 input parameter의 gradient를 한 번에 누적하는 autodiff 방식이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#reverse-mode",
   },
   "vector-jacobian-product": {
@@ -3164,7 +3164,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Vector–Jacobian product (VJP)",
     definition:
-      "뒤에서 온 cotangent vector와 현재 operation의 local Jacobian을 곱해 input 쪽 cotangent만 계산하는 연산입니다.",
+      "뒤에서 온 cotangent vector와 현재 operation의 local Jacobian을 곱해 input 쪽 cotangent만 계산하는 연산이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#reverse-mode",
   },
   "fanout-gradient-accumulation": {
@@ -3172,7 +3172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Fan-out gradient accumulation",
     definition:
-      "같은 값이 여러 downstream 경로에 사용될 때 각 경로가 보내는 partial derivative contribution을 모두 더해 전체 derivative를 만드는 규칙입니다.",
+      "같은 값이 여러 downstream 경로에 사용될 때 각 경로가 보내는 partial derivative contribution을 모두 더해 전체 derivative를 만드는 규칙이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#reverse-mode",
   },
   "autodiff-save-recompute-boundary": {
@@ -3180,7 +3180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Autodiff save–recompute boundary",
     definition:
-      "Backward에 필요한 forward 중간값을 memory에 저장할지 checkpoint에서 다시 계산할지 정하는 compute–memory 수명 경계입니다.",
+      "Backward에 필요한 forward 중간값을 memory에 저장할지 checkpoint에서 다시 계산할지 정하는 compute–memory 수명 경계이다.",
     canonicalHref: "/cs/ai/reverse-mode-autodiff#save-recompute",
   },
   "fused-softmax-cross-entropy-gradient": {
@@ -3188,7 +3188,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Fused softmax–cross-entropy gradient",
     definition:
-      "Categorical softmax와 negative log-likelihood를 함께 미분해 logit gradient를 predicted distribution minus target distribution으로 계산하는 경로입니다.",
+      "Categorical softmax와 negative log-likelihood를 함께 미분해 logit gradient를 predicted distribution minus target distribution으로 계산하는 경로이다.",
     canonicalHref: "/cs/ai/backprop-optimization#tensor-backward",
   },
   "batched-linear-backward": {
@@ -3196,7 +3196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Batched linear backward",
     definition:
-      "Z=XW+b의 upstream matrix G에서 XᵀG, row sum, GWᵀ로 weight·bias·input gradient를 계산하는 tensor contract입니다.",
+      "Z=XW+b의 upstream matrix G에서 XᵀG, row sum, GWᵀ로 weight·bias·input gradient를 계산하는 tensor contract이다.",
     canonicalHref: "/cs/ai/backprop-optimization#tensor-backward",
   },
   "training-intervention": {
@@ -3204,7 +3204,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Training intervention point",
     definition:
-      "Objective·gradient·optimizer·activation·data·stopping 중 regularization이나 안정화 기법이 training loop의 어느 지점을 바꾸는지 구분하는 기준입니다.",
+      "Objective·gradient·optimizer·activation·data·stopping 중 regularization이나 안정화 기법이 training loop의 어느 지점을 바꾸는지 구분하는 기준이다.",
     canonicalHref: "/cs/ai/backprop-optimization#overview",
   },
   "optimizer-update": {
@@ -3302,35 +3302,35 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "linear-score",
     label: "선형 점수 (linear score)",
     definition:
-      "각 입력 특성값에 가중치를 곱해 더하고 편향을 보탠 값 z=wᵀx+b입니다.",
+      "각 입력 특성값에 가중치를 곱해 더하고 편향을 보탠 값 z=wᵀx+b이다.",
     canonicalHref: "/cs/ai/perceptron#trace",
   },
   "decision-boundary": {
     id: "decision-boundary",
     label: "결정 경계와 반평면 (decision boundary · half-space)",
     definition:
-      "예측값이 바뀌는 z=0의 점 집합이며, 선형 모델에서는 직선·평면·초평면입니다.",
+      "예측값이 바뀌는 z=0의 점 집합이며, 선형 모델에서는 직선·평면·초평면이다.",
     canonicalHref: "/cs/ai/perceptron#trace",
   },
   "step-activation": {
     id: "step-activation",
     label: "계단 활성화 함수 (step activation)",
     definition:
-      "연속적인 점수의 부호를 0 또는 1의 판정값으로 바꾸는 함수입니다.",
+      "연속적인 점수의 부호를 0 또는 1의 판정값으로 바꾸는 함수다.",
     canonicalHref: "/cs/ai/activation-functions#step-function",
   },
   "perceptron-update": {
     id: "perceptron-update",
     label: "퍼셉트론 수정 (perceptron update)",
     definition:
-      "오분류한 자료에 대해서만 정답−예측의 차이와 입력 방향으로 가중치·편향을 움직이는 규칙입니다.",
+      "오분류한 자료에 대해서만 정답−예측의 차이와 입력 방향으로 가중치·편향을 움직이는 규칙이다.",
     canonicalHref: "/cs/ai/perceptron#trace",
   },
   "classification-margin": {
     id: "classification-margin",
     label: "분류 여유 (classification margin)",
     definition:
-      "정답 부호를 반영한 점수 y(wᵀx+b)가 0에서 얼마나 떨어져 있는지 나타내며, 경계와 자료 사이의 여유를 측정합니다.",
+      "정답 부호를 반영한 점수 y(wᵀx+b)가 0에서 얼마나 떨어져 있는지 나타내며, 경계와 자료 사이의 여유를 측정한다.",
     canonicalHref: "/cs/ai/perceptron#convergence",
   },
   "perceptron-convergence": {
@@ -3338,28 +3338,28 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "theorem",
     label: "퍼셉트론 수렴 (perceptron convergence)",
     definition:
-      "입력 크기가 제한되고 양의 여유로 선형 분리될 때 오답 수정이 유한 번 뒤 끝난다는 보장입니다.",
+      "입력 크기가 제한되고 양의 여유로 선형 분리될 때 오답 수정이 유한 번 뒤 끝난다는 보장이다.",
     canonicalHref: "/cs/ai/perceptron#convergence",
   },
   "linear-separability": {
     id: "linear-separability",
     label: "선형 분리 가능성 (linear separability)",
     definition:
-      "서로 다른 정답의 모든 자료를 초평면 하나의 양쪽으로 완전히 나눌 수 있는 성질입니다.",
+      "서로 다른 정답의 모든 자료를 초평면 하나의 양쪽으로 완전히 나눌 수 있는 성질이다.",
     canonicalHref: "/cs/ai/perceptron#limitation",
   },
   "xor-problem": {
     id: "xor-problem",
     label: "XOR의 선형 한계",
     definition:
-      "원래 두 입력 좌표에서는 정답 1인 두 점과 정답 0인 두 점을 직선 하나로 나눌 수 없는 대표적인 문제입니다.",
+      "원래 두 입력 좌표에서는 정답 1인 두 점과 정답 0인 두 점을 직선 하나로 나눌 수 없는 대표적인 문제이다.",
     canonicalHref: "/cs/ai/perceptron#limitation",
   },
   "nonlinear-activation": {
     id: "nonlinear-activation",
     label: "Nonlinear activation",
     definition:
-      "연속한 affine transform이 하나로 합쳐지지 않도록 중간 표현에 비선형 변환을 적용합니다.",
+      "연속한 아핀 변환이 하나로 합쳐지지 않도록 중간 표현에 비선형 변환을 적용한다.",
     canonicalHref: "/cs/ai/activation-functions#overview",
   },
   "activation-saturation": {
@@ -3367,7 +3367,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Activation saturation",
     definition:
-      "입력 절댓값이 커질 때 activation output이 상한·하한에 가까워지고 local derivative가 0에 접근해 gradient signal이 약해지는 구간입니다.",
+      "입력 절댓값이 커질 때 활성화 출력이 상한·하한에 가까워지고 국소 미분이 0에 접근해 기울기 신호가 약해지는 구간이다.",
     canonicalHref: "/cs/ai/activation-functions#sigmoid",
   },
   "sigmoid-activation": {
@@ -3375,7 +3375,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Sigmoid activation",
     definition:
-      "실수 logit을 0과 1 사이로 부드럽게 압축해 Bernoulli probability 또는 gate 비율로 해석하게 하는 함수입니다.",
+      "실수 로짓을 0과 1 사이로 부드럽게 압축해 베르누이 확률 또는 게이트 비율로 해석하게 하는 함수다.",
     canonicalHref: "/cs/ai/activation-functions#sigmoid",
   },
   "tanh-activation": {
@@ -3383,7 +3383,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Tanh activation",
     definition:
-      "실수 입력을 −1과 1 사이의 signed output으로 압축하며 0을 중심으로 대칭인 포화 함수입니다.",
+      "실수 입력을 −1과 1 사이의 부호 있는 출력으로 압축하며, 0을 중심으로 대칭인 포화 함수다.",
     canonicalHref: "/cs/ai/activation-functions#tanh",
   },
   "relu-activation": {
@@ -3438,7 +3438,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "multilayer-perceptron",
     label: "다층 퍼셉트론 (multilayer perceptron, MLP)",
     definition:
-      "아핀 변환과 비선형 활성화 함수를 여러 층 합쳐 새로운 중간 표현과 결정 경계를 만드는 순방향 신경망입니다.",
+      "아핀 변환과 비선형 활성화 함수를 여러 층 합쳐 새로운 중간 표현과 결정 경계를 만드는 순방향 신경망이다.",
     canonicalHref: "/cs/ai/perceptron#multilayer",
   },
   "affine-layer": {
@@ -3446,7 +3446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "아핀 층 (affine layer)",
     definition:
-      "이전 층의 값을 가중치 행렬로 섞고 편향을 더해 다음 층의 점수를 만드는 z=xW+b 계산입니다.",
+      "이전 층의 값을 가중치 행렬로 섞고 편향을 더해 다음 층의 점수를 만드는 z=xW+b 계산이다.",
     canonicalHref: "/cs/ai/neural-network#names",
   },
   "affine-collapse": {
@@ -3454,7 +3454,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "아핀 층의 합침 (affine collapse)",
     definition:
-      "중간에 비선형 계산이 없으면 여러 아핀 변환을 효과가 같은 가중치와 편향 하나로 정확히 합칠 수 있다는 성질입니다.",
+      "중간에 비선형 계산이 없으면 여러 아핀 변환을 효과가 같은 가중치와 편향 하나로 정확히 합칠 수 있다는 성질이다.",
     canonicalHref: "/cs/ai/neural-network#activation",
   },
   "hidden-representation": {
@@ -3462,7 +3462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "은닉 표현 (hidden representation)",
     definition:
-      "최종 정답표를 직접 붙이지 않아도 최종 손실의 기울기로 학습되는 층 중간의 활성값입니다.",
+      "최종 정답표를 직접 붙이지 않아도 최종 손실의 기울기로 학습되는 층 중간의 활성값이다.",
     canonicalHref: "/cs/ai/neural-network#black-box",
   },
   "batch-linear-layer": {
@@ -3470,7 +3470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "배치 완전 연결 층 (batched dense layer)",
     definition:
-      "B개 입력 벡터를 행렬 X로 묶고 같은 가중치와 편향을 공유해 Z=XW+b로 함께 계산하는 완전 연결 층입니다.",
+      "B개 입력 벡터를 행렬 X로 묶고 같은 가중치와 편향을 공유해 Z=XW+b로 함께 계산하는 완전 연결 층이다.",
     canonicalHref: "/cs/ai/neural-network#forward",
   },
   "prediction-contract": {
@@ -3478,7 +3478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "출력 약속 (prediction contract)",
     definition:
-      "정답이 연속값·서로 배타적인 범주·독립 표지 중 무엇인지에 맞춰 출력 수, 활성화 함수, 가능도와 손실을 함께 정하는 규칙입니다.",
+      "정답이 연속값·서로 배타적인 범주·독립 표지 중 무엇인지에 맞춰 출력 수, 활성화 함수, 가능도와 손실을 함께 정하는 규칙이다.",
     canonicalHref: "/cs/ai/neural-network#output-layer",
   },
   "initialization-scale": {
@@ -3486,7 +3486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "초기화 크기 (initialization scale)",
     definition:
-      "학습 시작 시 층을 지나는 활성값과 기울기의 분산이 지나치게 커지거나 사라지지 않도록 가중치의 초기 분포를 정하는 설계입니다.",
+      "학습 시작 시 층을 지나는 활성값과 기울기의 분산이 지나치게 커지거나 사라지지 않도록 가중치의 초기 분포를 정하는 설계이다.",
     canonicalHref: "/cs/ai/neural-network#forward",
   },
   "rnn-state-transition": {
@@ -6161,7 +6161,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Surprisal · self-information",
     definition:
-      "실제로 나온 글자에 미리 적어 둔 확률을 더할 수 있는 비용으로 바꿉니다. 밑은 1보다 커야 합니다. 사건의 의미나 중요도를 재는 값이 아니며 큰 손실이 큰 로짓 기울기를 뜻하지 않습니다.",
+      "실제로 나온 글자에 미리 적어 둔 확률을 더할 수 있는 비용으로 바꾼다. 밑은 1보다 커야 한다. 사건의 의미나 중요도를 재는 값이 아니며 큰 손실이 큰 로짓 기울기를 뜻하지 않는다.",
     canonicalHref: "/cs/ai/cross-entropy#log-cost",
   },
   entropy: {
@@ -6169,7 +6169,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Entropy",
     definition:
-      "원래 확률에 맞춘 한 사건 비용을 같은 원래 확률로 평균냅니다. 유한 이산 분포의 설명입니다. 소수 평균 길이를 모든 개별 기호의 실제 길이로 읽거나 미분 엔트로피·문장 의미로 그대로 옮기지 않습니다.",
+      "원래 확률에 맞춘 한 사건 비용을 같은 원래 확률로 평균낸다. 유한 이산 분포의 설명이다. 소수 평균 길이를 모든 개별 기호의 실제 길이로 읽거나 미분 엔트로피·문장 의미로 그대로 옮기지 않는다.",
     canonicalHref: "/cs/ai/cross-entropy#entropy",
   },
   "empirical-risk": {
@@ -6177,7 +6177,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Empirical risk",
     definition:
-      "관측한 비용을 횟수로 나누어 환경 전체의 평균 비용을 추정합니다. 주 사례는 원래 P와 관측 비중이 우연히 같습니다. 과적합·표집 편향·환경 변화가 있으면 낮은 자료 평균이 낮은 배포 비용을 보장하지 않습니다.",
+      "관측한 비용을 횟수로 나누어 환경 전체의 평균 비용을 추정한다. 주 사례는 원래 P와 관측 비중이 우연히 같다. 과적합·표집 편향·환경 변화가 있으면 낮은 자료 평균이 낮은 배포 비용을 보장하지 않는다.",
     canonicalHref: "/cs/ai/cross-entropy#expectation",
   },
   "cross-entropy-nll": {
@@ -6185,7 +6185,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Cross-entropy · negative log-likelihood",
     definition:
-      "실제 비중은 유지하고 예측표 Q로 매긴 비용만 평균냅니다. 유한 집합에서 P가 양수인 곳에 Q도 양수여야 유한합니다. 가산무한에서는 로그 비용의 합 가능성까지 확인합니다.",
+      "실제 비중은 유지하고 예측표 Q로 매긴 비용만 평균낸다. 유한 집합에서 P가 양수인 곳에 Q도 양수여야 유한하다. 가산무한에서는 로그 비용의 합 가능성까지 확인한다.",
     canonicalHref: "/cs/ai/cross-entropy#cross-entropy",
   },
   "maximum-likelihood": {
@@ -6193,7 +6193,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Maximum likelihood estimation",
     definition:
-      "같은 관측 자료에 가장 높은 확률 또는 밀도를 주는 모델 매개변수를 고릅니다. 고정 자료와 같은 모델군·우도 분해·양의 척도에서 NLL 최소화와 같습니다. 벌점 계수를 고정한 채 손실의 단위만 바꾸면 전체 최적점은 달라질 수 있습니다.",
+      "같은 관측 자료에 가장 높은 확률 또는 밀도를 주는 모델 매개변수를 고른다. 고정 자료와 같은 모델군·우도 분해·양의 척도에서 NLL 최소화와 같다. 벌점 계수를 고정한 채 손실의 단위만 바꾸면 전체 최적점은 달라질 수 있다.",
     canonicalHref: "/cs/ai/cross-entropy#cross-entropy",
   },
   "kl-divergence": {
@@ -6201,7 +6201,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "KL divergence",
     definition:
-      "P의 사건에 Q의 코드를 사용해 더 든 평균 로그 비용을 분리합니다. 방향이 있으며 일반적인 거리 함수가 아닙니다. 가산무한에서 CE와 H가 모두 무한이면 무한대끼리 빼서 정의하지 않습니다.",
+      "P의 사건에 Q의 코드를 사용해 더 든 평균 로그 비용을 분리한다. 방향이 있으며 일반적인 거리 함수가 아니다. 가산무한에서 CE와 H가 모두 무한이면 무한대끼리 빼서 정의하지 않는다.",
     canonicalHref: "/cs/ai/cross-entropy#kl-divergence",
   },
   "likelihood-contract": {
@@ -6209,7 +6209,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Likelihood contract",
     definition:
-      "관측값이 어떤 조건부 분포에서 나왔다고 모델링할지 정한 뒤 그 확률 또는 밀도의 음의 로그를 씁니다. 분산을 학습하면 로그 분산 항을 유지합니다. Brier 제곱 점수도 분류 확률에 쓸 수 있어 문제 이름만으로 손실을 금지하지 않습니다.",
+      "관측값이 어떤 조건부 분포에서 나왔다고 모델링할지 정한 뒤 그 확률 또는 밀도의 음의 로그를 쓴다. 분산을 학습하면 로그 분산 항을 유지한다. Brier 제곱 점수도 분류 확률에 쓸 수 있어 문제 이름만으로 손실을 금지하지 않는다.",
     canonicalHref: "/cs/ai/cross-entropy#ce-vs-mse",
   },
   sft: {
@@ -28829,7 +28829,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Parameter credit assignment problem",
     aliases: ["Credit Assignment Problem"],
     definition:
-      "최종 스칼라 손실의 각 파라미터에 대한 국소 민감도를 구하는 문제입니다. 역전파는 중간 미분을 재사용해 이를 계산하며 비용은 층 수만이 아니라 실제 순방향 연산 그래프의 크기와 기본 연산별 미분 비용에 연결됩니다. 행동 궤적의 보상 귀속과 구별합니다.",
+      "최종 스칼라 손실의 각 파라미터에 대한 국소 민감도를 구하는 문제이다. 역전파는 중간 미분을 재사용해 이를 계산하며 비용은 층 수만이 아니라 실제 순방향 연산 그래프의 크기와 기본 연산별 미분 비용에 연결된다. 행동 궤적의 보상 귀속과 구별한다.",
     canonicalHref: "/cs/ai/backprop-optimization#overview",
   },
   "training-memory-budget-and-checkpointing": {
@@ -36010,7 +36010,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "불편 추정량",
     definition:
-      "정한 표집 법칙에서 추정량의 기댓값이 목표량과 같은 성질입니다. 반복 평균에서의 중심을 말하며 특정 표본의 오차, 작은 분산, 일관성 또는 매번의 손실 감소를 보장하지 않습니다.",
+      "정한 표집 법칙에서 추정량의 기댓값이 목표량과 같은 성질이다. 반복 평균에서의 중심을 말하며, 특정 표본의 오차, 작은 분산, 일관성 또는 매번의 손실 감소를 보장하지 않는다.",
     canonicalHref: "/cs/ai/math-variance-sampling#sample-correction",
   },
   "chebyshev-inequality": {
@@ -36020,7 +36020,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "체비쇼프 부등식",
     aliases: ["Chebyshev inequality"],
     definition:
-      "유한한 평균 μ와 분산 σ²를 가진 값에서 P(|X−μ|≥ε)≤σ²/ε²라는 상한입니다. 양수 ε 이상인 편차는 제곱 오차에 적어도 ε²만큼 기여한다는 계산에서 나오며, 정확한 꼬리 확률이나 유한 표본의 확정 보장이 아닙니다.",
+      "유한한 평균 μ와 분산 σ²를 가진 값에서 P(|X−μ|≥ε)≤σ²/ε²라는 상한이다. 양수 ε 이상인 편차는 제곱 오차에 적어도 ε²만큼 기여한다는 계산에서 나오며, 정확한 꼬리 확률이나 유한 표본의 확정 보장은 아니다.",
     canonicalHref: "/cs/ai/math-variance-sampling#law-of-large-numbers",
   },
   "importance-weighted-estimator": {
@@ -36030,7 +36030,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "유한 표집의 중요도 보정",
     aliases: ["importance correction"],
     definition:
-      "선택 확률 qᵢ로 뽑은 값에 목표 비중을 qᵢ로 나눈 배수를 곱해 기대 기여를 목표와 맞추는 방법입니다. 균등 자료 목표에서는 기울기를 Nqᵢ로 나누며, 목표에 기여하는 모든 자료를 양수 확률로 뽑아야 합니다. 불편성이 작은 분산을 보장하지는 않습니다.",
+      "선택 확률 qᵢ로 뽑은 값에 목표 비중을 qᵢ로 나눈 배수를 곱해 기대 기여를 목표와 맞추는 방법이다. 균등 자료 목표에서는 기울기를 Nqᵢ로 나누며, 목표에 기여하는 모든 자료를 양수 확률로 뽑아야 한다. 불편성이 작은 분산을 보장하지는 않는다.",
     canonicalHref: "/cs/ai/math-variance-sampling#sampling-weights",
   },
   "huffman-coding": {
@@ -52173,61 +52173,61 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "softmax-max-shift-invariance",
     relation: "produces",
     reason:
-      "공동 numerator와 denominator의 같은 exponential factor가 약분됩니다.",
+      "공동 numerator와 denominator의 같은 exponential factor가 약분된다.",
   },
   {
     from: "softmax-normalization",
     to: "softmax-temperature-scaling",
     relation: "extends",
-    reason: "같은 normalization 전에 logit 간격을 양수 scale로 조절합니다.",
+    reason: "같은 normalization 전에 logit 간격을 양수 scale로 조절한다.",
   },
   {
     from: "softmax-categorical-output-boundary",
     to: "softmax-normalization",
     relation: "constrains",
     reason:
-      "서로 배타적인 categorical output일 때만 공동 class 경쟁을 적용합니다.",
+      "서로 배타적인 categorical output일 때만 공동 class 경쟁을 적용한다.",
   },
   {
     from: "autodiff-tape",
     to: "reverse-mode-autodiff",
     relation: "prerequisite",
     reason:
-      "Reverse traversal이 local derivative와 필요한 forward 값을 tape에서 읽습니다.",
+      "Reverse traversal이 local derivative와 필요한 forward 값을 tape에서 읽는다.",
   },
   {
     from: "reverse-mode-autodiff",
     to: "vector-jacobian-product",
     relation: "produces",
     reason:
-      "각 reverse operation은 upstream cotangent와 local Jacobian의 필요한 product만 계산합니다.",
+      "각 reverse operation은 upstream cotangent와 local Jacobian의 필요한 product만 계산한다.",
   },
   {
     from: "autodiff-tape",
     to: "autodiff-save-recompute-boundary",
     relation: "constrains",
     reason:
-      "Saved tensor 수명과 크기가 checkpoint·recompute 선택의 memory 기준이 됩니다.",
+      "Saved tensor 수명과 크기가 checkpoint·recompute 선택의 memory 기준이 된다.",
   },
   {
     from: "autodiff-save-recompute-boundary",
     to: "reverse-mode-autodiff",
     relation: "optimizes",
     reason:
-      "같은 derivative를 유지하면서 저장량과 recomputation 비용을 교환합니다.",
+      "같은 derivative를 유지하면서 저장량과 recomputation 비용을 교환한다.",
   },
   {
     from: "softmax-normalization",
     to: "fused-softmax-cross-entropy-gradient",
     relation: "prerequisite",
-    reason: "Categorical softmax와 NLL을 함께 미분해 logit error를 만듭니다.",
+    reason: "Categorical softmax와 NLL을 함께 미분해 logit error를 만든다.",
   },
   {
     from: "batched-linear-backward",
     to: "backpropagation",
     relation: "produces",
     reason:
-      "Weight·bias gradient와 앞 layer input gradient를 만들어 network reverse flow를 이어갑니다.",
+      "Weight·bias gradient와 앞 layer input gradient를 만들어 network reverse flow를 이어간다.",
   },
   { from: "matrix-multiplication", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "Row–column reduction의 수학 의미를 output thread에 배치한다." },
   { from: "cuda-global-index", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "2D global row·column index가 output owner를 정합니다." },
@@ -53479,7 +53479,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "variance",
     to: "grpo-within-prompt-relative-advantage",
     relation: "prerequisite",
-    reason: "Group reward 평균·표준편차와 zero-variance group을 해석합니다.",
+    reason: "Group reward 평균·표준편차와 zero-variance group을 해석한다.",
   },
   {
     from: "grpo-within-prompt-relative-advantage",
@@ -53534,7 +53534,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reasoning-sampling-evaluation-contract",
     relation: "prerequisite",
     reason:
-      "작은 benchmark와 repeated completion sampling의 uncertainty를 해석합니다.",
+      "작은 benchmark와 repeated completion sampling의 uncertainty를 해석한다.",
   },
   {
     from: "versioned-verifier-measurement",
@@ -53611,14 +53611,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reproduction-equivalence-level",
     relation: "prerequisite",
     reason:
-      "Stochastic repeated runs의 metric 평균과 spread 차이를 재현 acceptance에 사용합니다.",
+      "Stochastic repeated runs의 metric 평균과 spread 차이를 재현 acceptance에 쓴다.",
   },
   {
     from: "probability-distribution",
     to: "hierarchical-random-seed-derivation",
     relation: "prerequisite",
     reason:
-      "서로 다른 worker가 같은 pseudo-random stream을 복제하지 않도록 독립 stream identity를 구성합니다.",
+      "서로 다른 worker가 같은 pseudo-random stream을 복제하지 않도록 독립 stream identity를 구성한다.",
   },
   {
     from: "experiment-spec-attempt-identity",
@@ -53652,7 +53652,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "expectation",
     to: "decision-cost-metric-contract",
     relation: "prerequisite",
-    reason: "배포 population에서 action별 오류 비용을 평균 risk로 정의합니다.",
+    reason: "배포 population에서 action별 오류 비용을 평균 risk로 정의한다.",
   },
   {
     from: "decision-cost-metric-contract",
@@ -53680,7 +53680,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "absolute-squared-risk-bayes-act",
     relation: "prerequisite",
     reason:
-      "조건부 loss의 population 평균을 최소화하는 point prediction을 비교합니다.",
+      "조건부 loss의 population 평균을 최소화하는 point prediction을 비교한다.",
   },
   {
     from: "absolute-squared-risk-bayes-act",
@@ -53694,7 +53694,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "strictly-proper-probability-score",
     relation: "prerequisite",
     reason:
-      "실제 조건부 positive probability와 model이 보고한 probability의 expected loss를 비교합니다.",
+      "실제 조건부 positive probability와 model이 보고한 probability의 expected loss를 비교한다.",
   },
   {
     from: "decision-cost-metric-contract",
@@ -53834,7 +53834,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "oof-error-covariance",
     relation: "prerequisite",
     reason:
-      "가중 error 분산을 개별 분산과 pairwise covariance 항으로 전개합니다.",
+      "가중 error 분산을 개별 분산과 pairwise covariance 항으로 전개한다.",
   },
   {
     from: "pooled-oof-risk-estimate",
@@ -53875,7 +53875,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "super-learner-oracle-comparison",
     relation: "prerequisite",
     reason:
-      "Candidate family 안의 population expected risk와 CV-selected risk를 비교합니다.",
+      "Candidate family 안의 population expected risk와 CV-selected risk를 비교한다.",
   },
   {
     from: "train-validation-test",
@@ -53936,7 +53936,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "random-search-hit-probability",
     relation: "prerequisite",
     reason:
-      "Promising region을 sampling distribution 아래의 확률 질량으로 읽습니다.",
+      "Promising region을 sampling distribution 아래의 확률 질량으로 읽는다.",
   },
   {
     from: "random-search-hit-probability",
@@ -53962,14 +53962,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "probability-distribution",
     to: "tpe-density-ratio",
     relation: "prerequisite",
-    reason: "Conditional density와 density ratio를 확률분포로 해석합니다.",
+    reason: "Conditional density와 density ratio를 확률분포로 해석한다.",
   },
   {
     from: "logarithm",
     to: "log-uniform-parameter-sampling",
     relation: "prerequisite",
     reason:
-      "Positive parameter를 log 좌표로 옮겨 orders of magnitude별 확률을 균등하게 만듭니다.",
+      "Positive parameter를 log 좌표로 옮겨 orders of magnitude별 확률을 균등하게 만든다.",
   },
   {
     from: "log-uniform-parameter-sampling",
@@ -54059,7 +54059,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "deployment-matched-validation-risk",
     relation: "prerequisite",
     reason:
-      "Training data와 deployment unit에 대한 평균 prediction loss를 읽습니다.",
+      "Training data와 deployment unit에 대한 평균 prediction loss를 읽는다.",
   },
   {
     from: "deployment-matched-validation-risk",
@@ -54579,7 +54579,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distillation-signal-interface",
     relation: "prerequisite",
     reason:
-      "Teacher output을 class probability로 전달할지 feature·sequence처럼 다른 interface를 사용할지 구분합니다.",
+      "Teacher output을 class probability로 전달할지 feature·sequence처럼 다른 interface를 사용할지 구분한다.",
   },
   {
     from: "distillation-signal-interface",
@@ -54593,21 +54593,21 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "temperature-soft-target",
     relation: "prerequisite",
     reason:
-      "Temperature로 나눈 logit을 합이 1인 categorical distribution과 class odds로 변환합니다.",
+      "Temperature로 나눈 logit을 합이 1인 categorical distribution과 class odds로 변환한다.",
   },
   {
     from: "cross-entropy-nll",
     to: "hard-soft-distillation-objective",
     relation: "prerequisite",
     reason:
-      "Hard label의 supervised anchor와 teacher soft target cross-entropy를 계산합니다.",
+      "Hard label의 supervised anchor와 teacher soft target cross-entropy를 계산한다.",
   },
   {
     from: "kl-divergence",
     to: "hard-soft-distillation-objective",
     relation: "prerequisite",
     reason:
-      "Teacher distribution을 고정 target으로 두고 student probability가 가까워지게 합니다.",
+      "Teacher distribution을 고정 target으로 두고 student probability가 가까워지게 한다.",
   },
   {
     from: "temperature-soft-target",
@@ -54642,7 +54642,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distillation-kl-direction",
     relation: "extends",
     reason:
-      "KL의 비대칭성을 teacher/student 인수 순서와 missing/mode penalty의 차이로 구체화합니다.",
+      "KL의 비대칭성을 teacher/student 인수 순서와 missing/mode penalty의 차이로 구체화한다.",
   },
   {
     from: "distillation-kl-direction",
@@ -55039,7 +55039,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qat-fake-quant-ste",
     relation: "optimizes",
     reason:
-      "Fake-quantized forward의 training loss 평균이 float master weight update를 이끕니다.",
+      "Fake-quantized forward의 training loss 평균이 float master weight update를 이끈다.",
   },
   {
     from: "matrix-multiplication",
@@ -55380,7 +55380,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cross-entropy-nll",
     to: "confidence-gated-pseudo-label",
     relation: "optimizes",
-    reason: "선택된 pseudo-label과 strong-view prediction의 CE를 줄입니다.",
+    reason: "선택된 pseudo-label과 strong-view prediction의 CE를 줄인다.",
   },
   {
     from: "confidence-gated-pseudo-label",
@@ -55394,7 +55394,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "temperature-scaling-calibration",
     relation: "prerequisite",
     reason:
-      "Confidence를 predicted correctness likelihood로 해석하는 조건을 제공합니다.",
+      "Confidence를 predicted correctness likelihood로 해석하는 조건을 제공한다.",
   },
   {
     from: "temperature-scaling-calibration",
@@ -55834,7 +55834,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "temperature-negative-weighting",
     relation: "prerequisite",
     reason:
-      "Temperature-scaled similarity를 후보별 상대 weight로 정규화합니다.",
+      "Temperature-scaled similarity를 후보별 상대 weight로 정규화한다.",
   },
   {
     from: "temperature-negative-weighting",
@@ -55922,13 +55922,13 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cross-entropy-nll",
     to: "domain-perplexity-comparison-contract",
     relation: "prerequisite",
-    reason: "관측 domain token의 평균 negative log-likelihood를 계산합니다.",
+    reason: "관측 domain token의 평균 negative log-likelihood를 계산한다.",
   },
   {
     from: "exponentiation",
     to: "domain-perplexity-comparison-contract",
     relation: "prerequisite",
-    reason: "평균 token NLL을 perplexity scale로 되돌립니다.",
+    reason: "평균 token NLL을 perplexity scale로 되돌린다.",
   },
   {
     from: "domain-corpus-mixture-objective",
@@ -56197,7 +56197,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "convergent-power-series",
     relation: "extends",
     reason:
-      "정수 반복 곱셈을 실수·복소수 입력의 함수로 확장하는 급수 표현을 만듭니다.",
+      "정수 반복 곱셈을 실수·복소수 입력의 함수로 확장하는 급수 표현을 만든다.",
   },
   {
     from: "mathematical-limit",
@@ -56235,7 +56235,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "exponentiation",
     to: "bit-byte",
     relation: "prerequisite",
-    reason: "Binary 자리 수가 늘 때 가능한 pattern 수 2^n을 계산합니다.",
+    reason: "Binary 자리 수가 늘 때 가능한 pattern 수 2^n을 계산한다.",
   },
   {
     from: "bit-byte",
@@ -56566,14 +56566,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cbow-objective",
     relation: "prerequisite",
     reason:
-      "Vocabulary logits를 center-word categorical probability로 정규화합니다.",
+      "Vocabulary logits를 center-word categorical probability로 정규화한다.",
   },
   {
     from: "softmax-normalization",
     to: "skipgram-objective",
     relation: "prerequisite",
     reason:
-      "Center-conditioned context logits를 vocabulary probability로 정규화합니다.",
+      "Center-conditioned context logits를 vocabulary probability로 정규화한다.",
   },
   {
     from: "skipgram-objective",
@@ -56599,7 +56599,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "probability-distribution",
     to: "negative-sampling-distribution",
     relation: "prerequisite",
-    reason: "Vocabulary context마다 noise sample probability를 배정합니다.",
+    reason: "Vocabulary context마다 noise sample probability를 배정한다.",
   },
   {
     from: "negative-sampling-distribution",
@@ -56612,7 +56612,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "sigmoid-activation",
     to: "sgns-objective",
     relation: "prerequisite",
-    reason: "점수를 라벨 1/0의 이진 손실로 바꾸고 σ−y의 오차를 계산합니다.",
+    reason: "점수를 라벨 1/0의 이진 손실로 바꾸고 σ−y의 오차를 계산한다.",
   },
   {
     from: "sgns-objective",
@@ -56724,7 +56724,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cross-entropy-nll",
     to: "masked-language-modeling",
     relation: "optimizes",
-    reason: "선택 위치의 원래 vocabulary ID probability를 높입니다.",
+    reason: "선택 위치의 원래 vocabulary ID probability를 높인다.",
   },
   {
     from: "bert-input-packing",
@@ -56954,7 +56954,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "preactivation-residual-unit",
     relation: "prerequisite",
     reason:
-      "Activation을 convolution 전후 어디에 둘지가 identity path와 residual branch의 Jacobian을 바꿉니다.",
+      "활성함수를 convolution 앞뒤 어디에 둘지가 항등 경로와 잔차 분기의 야코비안을 바꾼다.",
   },
   {
     from: "identity-shortcut",
@@ -56982,14 +56982,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "generative-distribution-contract",
     relation: "prerequisite",
     reason:
-      "가능한 observation과 condition에 probability mass 또는 density를 배정하는 대상부터 정합니다.",
+      "가능한 observation과 condition에 probability mass 또는 density를 배정하는 대상부터 정한다.",
   },
   {
     from: "conditional-probability",
     to: "generative-distribution-contract",
     relation: "extends",
     reason:
-      "Condition c를 받는 생성은 unconditional p(x)를 p(x|c)로 확장합니다.",
+      "Condition c를 받는 생성은 unconditional p(x)를 p(x|c)로 확장한다.",
   },
   {
     from: "generative-distribution-contract",
@@ -57003,7 +57003,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autoregressive-generative-factorization",
     relation: "prerequisite",
     reason:
-      "Joint probability를 prefix별 normalized conditional의 product로 정확히 분해합니다.",
+      "Joint probability를 prefix별 normalized conditional의 product로 정확히 분해한다.",
   },
   {
     from: "autoregressive-generative-factorization",
@@ -57017,7 +57017,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "latent-variable-marginalization",
     relation: "prerequisite",
     reason:
-      "관측되지 않는 z의 가능한 값에 joint density를 가중해 observation density를 얻습니다.",
+      "관측되지 않는 z의 가능한 값에 joint density를 가중해 observation density를 얻는다.",
   },
   {
     from: "latent-variable-marginalization",
@@ -57031,7 +57031,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "evidence-lower-bound",
     relation: "prerequisite",
     reason:
-      "ELBO와 log evidence의 차이 및 approximate posterior의 prior penalty를 방향 있는 divergence로 표현합니다.",
+      "ELBO와 log evidence의 차이 및 approximate posterior의 prior penalty를 방향 있는 divergence로 표현한다.",
   },
   {
     from: "evidence-lower-bound",
@@ -57045,7 +57045,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "normalizing-flow-change-of-variables",
     relation: "prerequisite",
     reason:
-      "좌표 변환 전후 같은 probability mass를 보존하도록 density를 보정합니다.",
+      "좌표 변환 전후 같은 probability mass를 보존하도록 density를 보정한다.",
   },
   {
     from: "normalizing-flow-change-of-variables",
@@ -57059,7 +57059,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adversarial-density-ratio",
     relation: "prerequisite",
     reason:
-      "Real·generated sample distribution의 상대 density를 discriminator classification으로 추정합니다.",
+      "Real·generated sample distribution의 상대 density를 discriminator classification으로 추정한다.",
   },
   {
     from: "adversarial-density-ratio",
@@ -57073,7 +57073,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "score-function-field",
     relation: "produces",
     reason:
-      "Log density를 observation coordinate로 미분해 local ascent direction을 정의합니다.",
+      "Log density를 observation coordinate로 미분해 local ascent direction을 정의한다.",
   },
   {
     from: "score-function-field",
@@ -57156,13 +57156,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "brownian-increment-scaling",
     relation: "prerequisite",
     reason:
-      "Brownian increment의 Gaussian mean·variance와 시간 scale을 정의합니다.",
+      "Brownian increment의 Gaussian mean·variance와 시간 scale을 정의한다.",
   },
   {
     from: "variance",
     to: "brownian-increment-scaling",
     relation: "prerequisite",
-    reason: "분산 Δt에서 표준편차 √Δt가 나오는 scale을 해석합니다.",
+    reason: "분산 Δt에서 표준편차 √Δt가 나오는 scale을 해석한다.",
   },
   {
     from: "initial-value-problem",
@@ -57182,7 +57182,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gaussian-forward-diffusion",
     relation: "prerequisite",
     reason:
-      "Data distribution을 Gaussian transition으로 점진적으로 perturb합니다.",
+      "Data distribution을 Gaussian transition으로 점진적으로 perturb한다.",
   },
   {
     from: "gaussian-forward-diffusion",
@@ -57370,7 +57370,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "classifier-free-guidance",
     relation: "prerequisite",
     reason:
-      "Conditional·unconditional prediction과 condition dropout을 구분합니다.",
+      "Conditional·unconditional prediction과 condition dropout을 구분한다.",
   },
   {
     from: "latent-diffusion-component-contract",
@@ -57818,7 +57818,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "diagonal-gaussian-posterior",
     relation: "prerequisite",
     reason:
-      "Latent dimension별 normalized Gaussian parameter와 sample을 정의합니다.",
+      "Latent dimension별 normalized Gaussian parameter와 sample을 정의한다.",
   },
   {
     from: "amortized-variational-inference",
@@ -57832,14 +57832,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pathwise-reparameterization",
     relation: "prerequisite",
     reason:
-      "Random latent 아래 decoder objective의 parameter gradient를 Monte Carlo로 추정합니다.",
+      "Random latent 아래 decoder objective의 parameter gradient를 Monte Carlo로 추정한다.",
   },
   {
     from: "conditional-probability",
     to: "class-prevalence",
     relation: "prerequisite",
     reason:
-      "Population에서 positive event의 marginal probability를 base rate로 읽습니다.",
+      "Population에서 positive event의 marginal probability를 base rate로 읽는다.",
   },
   {
     from: "class-prevalence",
@@ -57867,14 +57867,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "class-weighted-risk",
     relation: "extends",
     reason:
-      "Sample loss 평균에 target class별 coefficient를 넣어 gradient contribution을 바꿉니다.",
+      "Sample loss 평균에 target class별 coefficient를 넣어 gradient contribution을 바꾼다.",
   },
   {
     from: "cross-entropy-nll",
     to: "focal-loss-modulation",
     relation: "extends",
     reason:
-      "Target probability에 따라 cross-entropy를 줄이는 modulation factor를 곱합니다.",
+      "Target probability에 따라 cross-entropy를 줄이는 modulation factor를 곱한다.",
   },
   {
     from: "class-weighted-risk",
@@ -57986,14 +57986,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fold-local-statistic",
     relation: "prerequisite",
     reason:
-      "Training sample mean으로 중심과 대치값 같은 population quantity를 추정합니다.",
+      "Training sample mean으로 중심과 대치값 같은 population quantity를 추정한다.",
   },
   {
     from: "variance",
     to: "fold-local-statistic",
     relation: "prerequisite",
     reason:
-      "Training fold의 scale과 변동을 추정해 numeric coordinate를 변환합니다.",
+      "Training fold의 scale과 변동을 추정해 numeric coordinate를 변환한다.",
   },
   {
     from: "train-validation-test",
@@ -58007,7 +58007,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-fitted-target-encoding",
     relation: "prerequisite",
     reason:
-      "Category가 주어졌을 때 target 평균을 conditional response estimate로 읽습니다.",
+      "Category가 주어졌을 때 target 평균을 conditional response estimate로 읽는다.",
   },
   {
     from: "fold-local-statistic",
@@ -58091,7 +58091,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "functional-gradient-boosting",
     relation: "prerequisite",
     reason:
-      "현재 score에서 loss가 줄어드는 sample별 negative derivative target을 정의합니다.",
+      "현재 score에서 loss가 줄어드는 sample별 negative derivative target을 정의한다.",
   },
   {
     from: "gradient",
@@ -58286,7 +58286,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "out-of-fold-error-correlation",
     relation: "prerequisite",
     reason:
-      "두 error vector의 covariance를 각 standard deviation으로 정규화해 correlation을 계산합니다.",
+      "두 error vector의 covariance를 각 standard deviation으로 정규화해 correlation을 계산한다.",
   },
   {
     from: "gbm-comparison-contract",
@@ -58327,7 +58327,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autocorrelation-lag-diagnostic",
     relation: "prerequisite",
     reason:
-      "Lagged covariance를 series variance로 정규화해 autocorrelation을 계산합니다.",
+      "Lagged covariance를 series variance로 정규화해 autocorrelation을 계산한다.",
   },
   {
     from: "autocorrelation-lag-diagnostic",
@@ -58640,14 +58640,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adaptation-scope-comparison",
     relation: "prerequisite",
     reason:
-      "Seed별 paired gain의 dispersion과 standard error로 작은 score 차이의 불확실성을 해석합니다.",
+      "Seed별 paired gain의 dispersion과 standard error로 작은 score 차이의 불확실성을 해석한다.",
   },
   {
     from: "conditional-probability",
     to: "covariate-label-concept-shift",
     relation: "prerequisite",
     reason:
-      "Input marginal·label prior·conditional label mechanism 중 달라진 관계를 구분합니다.",
+      "Input marginal·label prior·conditional label mechanism 중 달라진 관계를 구분한다.",
   },
   {
     from: "covariate-label-concept-shift",
@@ -58786,7 +58786,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "empirical-risk",
     to: "observed-generalization-gap",
     relation: "prerequisite",
-    reason: "Training과 validation split의 같은 sample loss 평균을 비교합니다.",
+    reason: "Training과 validation split의 같은 sample loss 평균을 비교한다.",
   },
   {
     from: "train-validation-test",
@@ -58807,7 +58807,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "inverted-dropout-mask",
     relation: "prerequisite",
     reason:
-      "Bernoulli mask에 대한 activation 평균 보존과 noise variance를 계산합니다.",
+      "Bernoulli mask에 대한 activation 평균 보존과 noise variance를 계산한다.",
   },
   {
     from: "inverted-dropout-mask",
@@ -58861,7 +58861,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "uniform-label-smoothing",
     relation: "extends",
     reason:
-      "One-hot NLL을 uniform distribution과 섞인 soft-target cross-entropy로 확장합니다.",
+      "One-hot NLL을 uniform distribution과 섞인 soft-target cross-entropy로 확장한다.",
   },
   {
     from: "uniform-label-smoothing",
@@ -58882,7 +58882,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "augmentation-risk-objective",
     relation: "extends",
     reason:
-      "관측 training sample 평균 안에 random transform에 대한 expectation을 추가합니다.",
+      "관측 training sample 평균 안에 random transform에 대한 expectation을 추가한다.",
   },
   {
     from: "train-validation-test",
@@ -58952,7 +58952,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mixup-convex-target",
     relation: "prerequisite",
     reason:
-      "One-hot label을 class probability distribution인 soft target으로 해석합니다.",
+      "One-hot label을 class probability distribution인 soft target으로 해석한다.",
   },
   {
     from: "augmentation-target-map",
@@ -59092,7 +59092,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reconstruction-objective",
     relation: "constrains",
     reason:
-      "Gaussian·Bernoulli 등 observation model이 MSE·BCE와 decoder output parameter를 함께 정합니다.",
+      "Gaussian·Bernoulli 등 observation model이 MSE·BCE와 decoder output parameter를 함께 정한다.",
   },
   {
     from: "reconstruction-objective",
@@ -59167,7 +59167,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "diagonal-gaussian-kl",
     relation: "prerequisite",
     reason:
-      "Gaussian density의 log-ratio expectation을 dimension별 closed form으로 계산합니다.",
+      "Gaussian density의 log-ratio expectation을 dimension별 closed form으로 계산한다.",
   },
   {
     from: "diagonal-gaussian-posterior",
@@ -59188,7 +59188,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vae-rate-distortion",
     relation: "constrains",
     reason:
-      "Bernoulli·Gaussian 등 decoder likelihood와 reduction이 distortion scale을 정합니다.",
+      "Bernoulli·Gaussian 등 decoder likelihood와 reduction이 distortion scale을 정한다.",
   },
   {
     from: "vae-rate-distortion",
@@ -59230,7 +59230,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "implicit-generator-pushforward",
     relation: "prerequisite",
     reason:
-      "Latent prior와 generator mapping이 data space의 sample distribution을 유도합니다.",
+      "Latent prior와 generator mapping이 data space의 sample distribution을 유도한다.",
   },
   {
     from: "implicit-generator-pushforward",
@@ -59251,7 +59251,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "non-saturating-generator-objective",
     relation: "prerequisite",
     reason:
-      "Discriminator의 data-space signal을 generator parameter gradient로 pull back합니다.",
+      "Discriminator의 data-space signal을 generator parameter gradient로 pull back한다.",
   },
   {
     from: "non-saturating-generator-objective",
@@ -59293,7 +59293,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wasserstein-critic-dual",
     relation: "prerequisite",
     reason:
-      "Real과 generated distribution 사이 mass-transport distance를 expectation dual로 바꿉니다.",
+      "Real과 generated distribution 사이 mass-transport distance를 expectation dual로 바꾼다.",
   },
   {
     from: "wasserstein-critic-dual",
@@ -59647,300 +59647,300 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "logarithm",
     relation: "prerequisite",
     reason:
-      "Logarithm은 exponentiation의 입력과 출력을 거꾸로 묻는 inverse function입니다.",
+      "Logarithm은 exponentiation의 입력과 출력을 거꾸로 묻는 inverse function이다.",
   },
   {
     from: "exponentiation",
     to: "log-product-rule",
     relation: "prerequisite",
     reason:
-      "같은 밑의 지수를 더하면 원래 값이 곱해지는 성질에서 항등식을 유도합니다.",
+      "같은 밑의 지수를 더하면 원래 값이 곱해지는 성질에서 항등식을 유도한다.",
   },
   {
     from: "logarithm",
     to: "log-product-rule",
     relation: "produces",
-    reason: "곱과 나눗셈을 log space의 합과 차로 바꿉니다.",
+    reason: "곱과 나눗셈을 log space의 합과 차로 바꾼다.",
   },
   {
     from: "logarithm",
     to: "change-of-log-base",
     relation: "extends",
     reason:
-      "같은 양수를 두 밑의 지수 좌표로 표현해 scale conversion을 얻습니다.",
+      "같은 양수를 두 밑의 지수 좌표로 표현해 scale conversion을 얻는다.",
   },
   {
     from: "sample-space",
     to: "probability-distribution",
     relation: "prerequisite",
     reason:
-      "가능한 outcome을 먼저 정해야 probability mass를 배정할 수 있습니다.",
+      "가능한 outcome을 먼저 정해야 probability mass를 배정할 수 있다.",
   },
   {
     from: "sample-space",
     to: "probability-event",
     relation: "prerequisite",
     reason:
-      "Event는 sample space 안의 outcome을 관심 조건에 따라 묶은 부분집합입니다.",
+      "Event는 sample space 안의 outcome을 관심 조건에 따라 묶은 부분집합이다.",
   },
   {
     from: "probability-distribution",
     to: "probability-event",
     relation: "evaluates",
     reason:
-      "Event 안 outcome의 probability mass를 합해 event probability를 계산합니다.",
+      "Event 안 outcome의 probability mass를 합해 event probability를 계산한다.",
   },
   {
     from: "probability-event",
     to: "conditional-probability",
     relation: "prerequisite",
     reason:
-      "조건 event와 target event의 intersection을 먼저 정해야 조건부확률을 계산할 수 있습니다.",
+      "조건 event와 target event의 intersection을 먼저 정해야 조건부확률을 계산할 수 있다.",
   },
   {
     from: "probability-distribution",
     to: "conditional-probability",
     relation: "prerequisite",
-    reason: "Condition 안의 mass를 전체 1이 되도록 다시 정규화합니다.",
+    reason: "Condition 안의 mass를 전체 1이 되도록 다시 정규화한다.",
   },
   {
     from: "conditional-probability",
     to: "probability-chain-rule",
     relation: "produces",
     reason:
-      "조건부확률 정의를 곱셈 형태로 바꾸고 순서대로 반복해 joint probability를 분해합니다.",
+      "조건부확률 정의를 곱셈 형태로 바꾸고 순서대로 반복해 joint probability를 분해한다.",
   },
   {
     from: "conditional-probability",
     to: "probability-independence",
     relation: "constrains",
     reason:
-      "Conditioning 뒤 probability가 원래 marginal과 같은지로 independence를 판정합니다.",
+      "Conditioning 뒤 probability가 원래 marginal과 같은지로 independence를 판정한다.",
   },
   {
     from: "probability-event",
     to: "probability-independence",
     relation: "prerequisite",
     reason:
-      "두 event의 intersection과 marginal mass를 비교해야 independence를 정의할 수 있습니다.",
+      "두 event의 intersection과 marginal mass를 비교해야 independence를 정의할 수 있다.",
   },
   {
     from: "sample-space",
     to: "random-variable",
     relation: "prerequisite",
-    reason: "Random variable은 각 outcome을 계산 가능한 숫자로 보냅니다.",
+    reason: "Random variable은 각 outcome을 계산 가능한 숫자로 보낸다.",
   },
   {
     from: "probability-distribution",
     to: "random-variable",
     relation: "produces",
     reason:
-      "Outcome distribution이 random variable 값의 induced distribution을 만듭니다.",
+      "Outcome distribution이 random variable 값의 induced distribution을 만든다.",
   },
   {
     from: "random-variable",
     to: "expectation",
     relation: "prerequisite",
     reason:
-      "가능한 숫자값을 probability로 가중해 distribution의 중심을 계산합니다.",
+      "가능한 숫자값을 probability로 가중해 distribution의 중심을 계산한다.",
   },
   {
     from: "expectation",
     to: "expectation-linearity",
     relation: "produces",
     reason:
-      "Probability-weighted sum의 distributivity에서 expectation linearity를 얻습니다.",
+      "Probability-weighted sum의 distributivity에서 expectation linearity를 얻는다.",
   },
   {
     from: "expectation-linearity",
     to: "stochastic-gradient-estimator",
     relation: "prerequisite",
     reason:
-      "Mini-batch average의 expectation을 sample별 expected gradient로 분배합니다.",
+      "Mini-batch average의 expectation을 sample별 expected gradient로 분배한다.",
   },
   {
     from: "expectation",
     to: "variance",
     relation: "prerequisite",
-    reason: "Expectation을 중심으로 squared deviation을 평균냅니다.",
+    reason: "Expectation을 중심으로 squared deviation을 평균낸다.",
   },
   {
     from: "variance",
     to: "standard-deviation",
     relation: "produces",
     reason:
-      "Variance에 square root를 취해 원래 random-variable unit의 spread scale을 만듭니다.",
+      "Variance에 square root를 취해 원래 random-variable unit의 spread scale을 만든다.",
   },
   {
     from: "random-variable",
     to: "sample-mean",
     relation: "produces",
-    reason: "반복 관측한 random variable 값을 산술평균합니다.",
+    reason: "반복 관측한 random variable 값을 산술평균한다.",
   },
   {
     from: "expectation",
     to: "sample-mean",
     relation: "evaluates",
-    reason: "Sample mean은 population expectation을 추정합니다.",
+    reason: "Sample mean은 population expectation을 추정한다.",
   },
   {
     from: "variance",
     to: "sample-mean",
     relation: "constrains",
-    reason: "독립 평균의 variance와 standard error를 정합니다.",
+    reason: "독립 평균의 variance와 standard error를 정한다.",
   },
   {
     from: "sample-mean",
     to: "sample-variance-estimator",
     relation: "prerequisite",
     reason:
-      "Unknown population mean 대신 같은 sample의 mean을 deviation 기준으로 사용합니다.",
+      "Unknown population mean 대신 같은 sample의 mean을 deviation 기준으로 쓴다.",
   },
   {
     from: "variance",
     to: "sample-variance-estimator",
     relation: "evaluates",
     reason:
-      "Repeated i.i.d. sampling에서 estimator가 복원하려는 population spread입니다.",
+      "Repeated i.i.d. sampling에서 estimator가 복원하려는 population spread다.",
   },
   {
     from: "sample-variance-estimator",
     to: "law-of-large-numbers",
     relation: "contrasts",
     reason:
-      "Finite sample spread estimation과 sample mean의 asymptotic concentration을 구분합니다.",
+      "Finite sample spread estimation과 sample mean의 asymptotic concentration을 구분한다.",
   },
   {
     from: "sample-mean",
     to: "law-of-large-numbers",
     relation: "prerequisite",
     reason:
-      "반복 sample 평균이 population expectation에 가까워지는 대상을 정합니다.",
+      "반복 sample 평균이 population expectation에 가까워지는 대상을 정한다.",
   },
   {
     from: "expectation",
     to: "law-of-large-numbers",
     relation: "evaluates",
-    reason: "Sample mean이 가까워지는 population 기준입니다.",
+    reason: "Sample mean이 가까워지는 population 기준이다.",
   },
   {
     from: "sample-mean",
     to: "stochastic-gradient-estimator",
     relation: "produces",
-    reason: "Mini-batch의 example별 gradient vector를 평균냅니다.",
+    reason: "Mini-batch의 example별 gradient vector를 평균 낸다.",
   },
   {
     from: "variance",
     to: "stochastic-gradient-estimator",
     relation: "constrains",
     reason:
-      "Sampling에 따른 gradient noise 크기와 batch-size 효과를 측정합니다.",
+      "Sampling에 따른 gradient noise 크기와 batch-size 효과를 측정한다.",
   },
   {
     from: "probability-distribution",
     to: "surprisal",
     relation: "prerequisite",
-    reason: "관측 사건에 배정된 probability를 정보 비용으로 변환합니다.",
+    reason: "관측 사건에 배정된 probability를 정보 비용으로 변환한다.",
   },
   {
     from: "exponentiation",
     to: "softmax-normalization",
     relation: "prerequisite",
-    reason: "각 logit을 순서를 보존하는 양수 weight로 변환합니다.",
+    reason: "각 logit을 순서를 보존하는 양수 weight로 변환한다.",
   },
   {
     from: "probability-distribution",
     to: "softmax-normalization",
     relation: "prerequisite",
     reason:
-      "서로 배타적인 후보 전체의 mass가 1이 되는 categorical output을 정의합니다.",
+      "서로 배타적인 후보 전체의 mass가 1이 되는 categorical output을 정의한다.",
   },
   {
     from: "logarithm",
     to: "surprisal",
     relation: "prerequisite",
     reason:
-      "Probability product를 additive information scale로 바꾸고 낮은 probability에 큰 비용을 줍니다.",
+      "Probability product를 additive information scale로 바꾸고 낮은 probability에 큰 비용을 준다.",
   },
   {
     from: "surprisal",
     to: "entropy",
     relation: "produces",
     reason:
-      "실제 distribution에서 self-information을 expectation으로 평균냅니다.",
+      "실제 distribution에서 self-information을 expectation으로 평균낸다.",
   },
   {
     from: "expectation",
     to: "entropy",
     relation: "prerequisite",
-    reason: "사건별 surprisal을 probability-weighted mean으로 바꿉니다.",
+    reason: "사건별 surprisal을 probability-weighted mean으로 바꾼다.",
   },
   {
     from: "sample-mean",
     to: "empirical-risk",
     relation: "produces",
-    reason: "관측 sample의 loss를 평균내 population risk를 추정합니다.",
+    reason: "관측 sample의 loss를 평균 내 population risk를 추정한다.",
   },
   {
     from: "surprisal",
     to: "cross-entropy-nll",
     relation: "produces",
     reason:
-      "Model probability로 계산한 사건별 surprisal을 실제 distribution에서 평균냅니다.",
+      "Model probability로 계산한 사건별 surprisal을 실제 distribution에서 평균낸다.",
   },
   {
     from: "expectation",
     to: "cross-entropy-nll",
     relation: "prerequisite",
     reason:
-      "사건별 negative log probability를 distribution 전체의 평균 비용으로 만듭니다.",
+      "사건별 negative log probability를 distribution 전체의 평균 비용으로 만든다.",
   },
   {
     from: "log-product-rule",
     to: "maximum-likelihood",
     relation: "prerequisite",
-    reason: "Sample likelihood의 곱을 log-likelihood의 합으로 바꿉니다.",
+    reason: "Sample likelihood의 곱을 log-likelihood의 합으로 바꾼다.",
   },
   {
     from: "cross-entropy-nll",
     to: "maximum-likelihood",
     relation: "optimizes",
     reason:
-      "Negative log-likelihood 최소화는 같은 data model에서 likelihood 최대화와 같은 parameter를 고릅니다.",
+      "Negative log-likelihood 최소화는 같은 data model에서 likelihood 최대화와 같은 parameter를 고른다.",
   },
   {
     from: "entropy",
     to: "kl-divergence",
     relation: "prerequisite",
     reason:
-      "Cross-entropy에서 source 자체의 irreducible entropy를 빼 model mismatch를 분리합니다.",
+      "Cross-entropy에서 source 자체의 irreducible entropy를 빼 model mismatch를 분리한다.",
   },
   {
     from: "cross-entropy-nll",
     to: "kl-divergence",
     relation: "produces",
-    reason: "H(P,Q)−H(P)가 forward KL divergence입니다.",
+    reason: "H(P,Q)−H(P)가 forward KL divergence다.",
   },
   {
     from: "prediction-contract",
     to: "likelihood-contract",
     relation: "prerequisite",
     reason:
-      "Target의 관측 구조가 conditional distribution과 output parameterization을 제한합니다.",
+      "Target의 관측 구조가 conditional distribution과 output parameterization을 제한한다.",
   },
   {
     from: "likelihood-contract",
     to: "cross-entropy-nll",
     relation: "produces",
     reason:
-      "Categorical observation model을 선택하면 cross-entropy NLL이 나옵니다.",
+      "Categorical observation model을 선택하면 cross-entropy NLL이 나온다.",
   },
   {
     from: "cross-entropy-nll",
     to: "fused-softmax-cross-entropy-gradient",
     relation: "produces",
     reason:
-      "Categorical logits 경로를 softmax와 함께 미분하면 p−y gradient를 얻습니다.",
+      "Categorical logits 경로를 softmax와 함께 미분하면 p−y gradient를 얻는다.",
   },
   {
     from: "coordinate-vector",
@@ -59973,21 +59973,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "softmax-normalization",
     to: "differentiable-attention-read",
     relation: "prerequisite",
-    reason: "한 query의 여러 score를 합이 1인 read weight로 바꿉니다.",
+    reason: "한 query의 여러 score를 합이 1인 read weight로 바꾼다.",
   },
   {
     from: "affine-layer",
     to: "additive-attention",
     relation: "prerequisite",
     reason:
-      "차원이 다른 query와 key를 공통 attention hidden space로 투영합니다.",
+      "차원이 다른 query와 key를 공통 attention hidden space로 투영한다.",
   },
   {
     from: "tanh-activation",
     to: "additive-attention",
     relation: "prerequisite",
     reason:
-      "Projected query와 key의 합에 nonlinear compatibility feature를 만듭니다.",
+      "투영한 query와 key의 합에서 비선형 호환성 특징을 만든다.",
   },
   {
     from: "additive-attention",
@@ -60020,13 +60020,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "scaled-dot-product-attention",
     relation: "constrains",
     reason:
-      "Head dimension이 커질 때 dot-product logit의 typical scale이 커지는 이유를 설명합니다.",
+      "Head dimension이 커질 때 dot-product logit의 typical scale이 커지는 이유를 설명한다.",
   },
   {
     from: "softmax-normalization",
     to: "scaled-dot-product-attention",
     relation: "prerequisite",
-    reason: "각 query row의 허용 key score를 합이 1인 read weight로 바꿉니다.",
+    reason: "각 query row의 허용 key score를 합이 1인 read weight로 바꾼다.",
   },
   {
     from: "attention-visibility",
@@ -60080,7 +60080,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "transformer-block",
     relation: "prerequisite",
     reason:
-      "Position-wise FFN이 feature-axis nonlinear transformation을 만듭니다.",
+      "위치별 FFN이 특징 축의 비선형 변환을 만든다.",
   },
   {
     from: "residual-normalization",
@@ -60100,20 +60100,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "language-model-policy",
     relation: "optimizes",
     reason:
-      "실제 next token의 conditional likelihood를 높이도록 parameter를 학습합니다.",
+      "실제 next token의 conditional likelihood를 높이도록 parameter를 학습한다.",
   },
   {
     from: "exponentiation",
     to: "empirical-scaling-law",
     relation: "prerequisite",
-    reason: "Parameter·token 수에 대한 power-law 감소 항을 읽습니다.",
+    reason: "Parameter·token 수에 대한 power-law 감소 항을 읽는다.",
   },
   {
     from: "empirical-risk",
     to: "empirical-scaling-law",
     relation: "evaluates",
     reason:
-      "Held-out language-model loss를 scale별로 관측하고 경험 곡선을 fit합니다.",
+      "Held-out language-model loss를 scale별로 관측하고 경험 곡선을 fit한다.",
   },
   {
     from: "function-mapping",
@@ -60301,13 +60301,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autodiff-tape",
     relation: "produces",
     reason:
-      "실행된 graph와 local backward에 필요한 중간값을 forward 중 기록합니다.",
+      "실행된 graph와 local backward에 필요한 중간값을 forward 중 기록한다.",
   },
   {
     from: "computational-graph",
     to: "reverse-mode-autodiff",
     relation: "prerequisite",
-    reason: "Output에서 input 방향으로 dependency의 역순을 따라갑니다.",
+    reason: "Output에서 input 방향으로 dependency의 역순을 따라간다.",
   },
   {
     from: "chain-rule",
@@ -60327,48 +60327,48 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "vector-jacobian-product",
     to: "reverse-mode-autodiff",
     relation: "produces",
-    reason: "Reverse traversal의 operation별 backward rule이 VJP입니다.",
+    reason: "Reverse traversal의 operation별 backward rule이 VJP이다.",
   },
   {
     from: "computational-graph",
     to: "fanout-gradient-accumulation",
     relation: "produces",
     reason:
-      "같은 node가 여러 child에 사용되면 path별 derivative contribution이 생깁니다.",
+      "같은 node가 여러 child에 사용되면 path별 derivative contribution이 생긴다.",
   },
   {
     from: "fanout-gradient-accumulation",
     to: "reverse-mode-autodiff",
     relation: "prerequisite",
-    reason: "여러 downstream branch의 cotangent를 더한 뒤 앞쪽으로 전달합니다.",
+    reason: "여러 downstream branch의 cotangent를 더한 뒤 앞쪽으로 전달한다.",
   },
   {
     from: "reverse-mode-autodiff",
     to: "backpropagation",
     relation: "extends",
     reason:
-      "Backpropagation은 reverse-mode autodiff를 differentiable network training에 적용합니다.",
+      "Backpropagation은 reverse-mode autodiff를 differentiable network training에 적용한 것이다.",
   },
   {
     from: "prediction-contract",
     to: "fused-softmax-cross-entropy-gradient",
     relation: "prerequisite",
     reason:
-      "Mutually exclusive categorical target과 logit output 계약을 사용합니다.",
+      "Mutually exclusive categorical target과 logit output 계약을 사용한다.",
   },
   {
     from: "fused-softmax-cross-entropy-gradient",
     to: "batched-linear-backward",
     relation: "produces",
     reason:
-      "Logit gradient가 마지막 linear layer의 upstream matrix G가 됩니다.",
+      "Logit gradient가 마지막 linear layer의 upstream matrix G가 된다.",
   },
   {
     from: "batch-linear-layer",
     to: "batched-linear-backward",
     relation: "prerequisite",
     reason:
-      "Forward Z=XW+b의 shape와 parameter sharing이 backward 식을 정합니다.",
+      "Forward Z=XW+b의 shape와 parameter sharing이 backward 식을 정한다.",
   },
   {
     from: "gradient",
@@ -60444,7 +60444,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "loss-objective",
     to: "backpropagation",
     relation: "prerequisite",
-    reason: "출력의 scalar loss에서 gradient 계산을 시작합니다.",
+    reason: "출력의 scalar loss에서 gradient 계산을 시작한다.",
   },
   {
     from: "backpropagation",
@@ -60470,7 +60470,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sgd-update",
     relation: "prerequisite",
     reason:
-      "Mini-batch가 추정한 direction을 실제 parameter update에 사용합니다.",
+      "Mini-batch가 추정한 direction을 실제 parameter update에 쓴다.",
   },
   {
     from: "learning-rate",
@@ -60489,7 +60489,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gradient-accumulation",
     relation: "prerequisite",
     reason:
-      "Micro-batch gradient들의 평균으로 effective batch gradient를 만듭니다.",
+      "Micro-batch gradient들의 평균으로 effective batch gradient를 만든다.",
   },
   {
     from: "gradient-accumulation",
@@ -60502,7 +60502,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "exponential-moving-average",
     relation: "extends",
     reason:
-      "동일 weight 평균 대신 시간에 따라 감소하는 weight로 history를 요약합니다.",
+      "동일 weight 평균 대신 시간에 따라 감소하는 weight로 history를 요약한다.",
   },
   {
     from: "exponential-moving-average",
@@ -60527,7 +60527,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "raw-gradient-moments",
     relation: "contrasts",
     reason:
-      "Second raw moment E[g²]와 centered variance E[(g−E[g])²]를 구분합니다.",
+      "Second raw moment E[g²]와 centered variance E[(g−E[g])²]를 구분한다.",
   },
   {
     from: "raw-gradient-moments",
@@ -60620,62 +60620,62 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "linear-score",
     to: "decision-boundary",
     relation: "produces",
-    reason: "z=0이 prediction이 바뀌는 hyperplane을 정합니다.",
+    reason: "z=0이 prediction이 바뀌는 hyperplane을 정한다.",
   },
   {
     from: "linear-score",
     to: "step-activation",
     relation: "produces",
-    reason: "Step function이 score 부호를 hard label로 바꿉니다.",
+    reason: "Step function이 score 부호를 hard label로 바꾼다.",
   },
   {
     from: "step-activation",
     to: "perceptron-update",
     relation: "prerequisite",
-    reason: "Target과 hard prediction의 차이로 update 여부와 방향을 정합니다.",
+    reason: "Target과 hard prediction의 차이로 update 여부와 방향을 정한다.",
   },
   {
     from: "decision-boundary",
     to: "classification-margin",
     relation: "produces",
-    reason: "Signed score로 sample과 boundary 사이의 여유를 측정합니다.",
+    reason: "Signed score로 sample과 boundary 사이의 여유를 측정한다.",
   },
   {
     from: "classification-margin",
     to: "perceptron-convergence",
     relation: "prerequisite",
     reason:
-      "Positive margin과 bounded norm이 finite mistake bound의 핵심 전제입니다.",
+      "Positive margin과 bounded norm이 finite mistake bound의 핵심 전제이다.",
   },
   {
     from: "perceptron-update",
     to: "perceptron-convergence",
     relation: "produces",
-    reason: "Mistake-driven update가 separator 방향으로 누적됩니다.",
+    reason: "Mistake-driven update가 separator 방향으로 누적된다.",
   },
   {
     from: "decision-boundary",
     to: "linear-separability",
     relation: "evaluates",
-    reason: "하나의 hyperplane으로 두 class를 모두 나눌 수 있는지 확인합니다.",
+    reason: "하나의 hyperplane으로 두 class를 모두 나눌 수 있는지 확인한다.",
   },
   {
     from: "linear-separability",
     to: "xor-problem",
     relation: "contrasts",
-    reason: "XOR은 원래 좌표에서 선형 분리 불가능합니다.",
+    reason: "XOR은 원래 좌표에서 선형 분리 불가능하다.",
   },
   {
     from: "xor-problem",
     to: "multilayer-perceptron",
     relation: "extends",
-    reason: "중간 feature를 만든 뒤 output에서 다시 분리합니다.",
+    reason: "중간 feature를 만든 뒤 output에서 다시 분리한다.",
   },
   {
     from: "nonlinear-activation",
     to: "multilayer-perceptron",
     relation: "prerequisite",
-    reason: "Activation이 없으면 여러 affine layer가 하나로 collapse합니다.",
+    reason: "Activation이 없으면 여러 affine layer가 하나로 collapse한다.",
   },
   {
     from: "multilayer-perceptron",
@@ -60701,45 +60701,45 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "affine-collapse",
     relation: "produces",
     reason:
-      "Affine layer만 연속하면 matrix와 bias를 effective transform 하나로 묶을 수 있습니다.",
+      "Affine layer만 연속하면 matrix와 bias를 effective transform 하나로 묶을 수 있다.",
   },
   {
     from: "affine-collapse",
     to: "nonlinear-activation",
     relation: "contrasts",
-    reason: "Nonlinearity가 pure affine chain의 exact collapse를 막습니다.",
+    reason: "Nonlinearity가 pure affine chain의 exact collapse를 막는다.",
   },
   {
     from: "step-activation",
     to: "nonlinear-activation",
     relation: "extends",
     reason:
-      "Hard threshold의 비선형 결정에서 gradient 기반 학습이 가능한 activation으로 확장합니다.",
+      "딱 잘라 내는 임계값의 비선형 결정에서, 기울기로 학습할 수 있는 활성함수로 확장한다.",
   },
   {
     from: "nonlinear-activation",
     to: "sigmoid-activation",
     relation: "extends",
-    reason: "Sigmoid는 0–1 범위의 부드러운 nonlinear mapping을 제공합니다.",
+    reason: "Sigmoid는 0–1 범위의 부드러운 비선형 변환을 제공한다.",
   },
   {
     from: "sigmoid-activation",
     to: "activation-saturation",
     relation: "constrains",
-    reason: "큰 양수·음수에서 sigmoid derivative가 0에 가까워집니다.",
+    reason: "큰 양수·음수에서 Sigmoid의 미분이 0에 가까워진다.",
   },
   {
     from: "sigmoid-activation",
     to: "tanh-activation",
     relation: "extends",
     reason:
-      "Tanh는 sigmoid를 이동·scale해 −1과 1 사이의 signed output을 만듭니다.",
+      "Tanh는 Sigmoid를 이동하고 크기를 조정해 −1과 1 사이의 부호 있는 출력을 만든다.",
   },
   {
     from: "activation-saturation",
     to: "relu-activation",
     relation: "contrasts",
-    reason: "ReLU는 양수 구간에서 포화하지 않고 derivative 1을 유지합니다.",
+    reason: "ReLU는 양수 구간에서 포화하지 않고 미분 1을 유지한다.",
   },
   {
     from: "relu-activation",
@@ -60758,7 +60758,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "self-normalizing-activation",
     relation: "extends",
     reason:
-      "정해진 조건에서 activation 평균·분산의 안정된 fixed point를 겨냥합니다.",
+      "정해진 조건에서 활성화 평균·분산의 안정된 고정점을 겨냥한다.",
   },
   {
     from: "relu-activation",
@@ -60791,14 +60791,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "affine-layer",
     to: "multilayer-perceptron",
     relation: "produces",
-    reason: "MLP는 affine layer와 nonlinear activation을 반복해 구성합니다.",
+    reason: "MLP는 affine layer와 nonlinear activation을 반복해 구성한다.",
   },
   {
     from: "multilayer-perceptron",
     to: "hidden-representation",
     relation: "produces",
     reason:
-      "각 hidden layer activation이 다음 layer가 사용할 새 coordinate가 됩니다.",
+      "각 hidden layer activation이 다음 layer가 사용할 새 coordinate가 된다.",
   },
   {
     from: "tensor-batch",
@@ -60811,14 +60811,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "batch-linear-layer",
     relation: "extends",
     reason:
-      "한 vector의 affine 계산을 공유 parameter로 B개 sample에 vectorize합니다.",
+      "한 vector의 affine 계산을 공유 parameter로 B개 sample에 vectorize한다.",
   },
   {
     from: "hidden-representation",
     to: "prediction-contract",
     relation: "produces",
     reason:
-      "마지막 layer가 learned representation을 target distribution의 parameter로 바꿉니다.",
+      "마지막 layer가 learned representation을 target distribution의 parameter로 바꾼다.",
   },
   {
     from: "feature-target",
@@ -60832,7 +60832,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hidden-representation",
     relation: "constrains",
     reason:
-      "초기 signal scale이 depth를 지날 때 activation이 포화·소실·폭발하는 정도를 바꿉니다.",
+      "초기 signal scale이 depth를 지날 때 activation이 포화·소실·폭발하는 정도를 바꾼다.",
   },
   {
     from: "coordinate-vector",
@@ -60844,14 +60844,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "affine-layer",
     to: "rnn-state-transition",
     relation: "prerequisite",
-    reason: "Input과 이전 state를 같은 hidden 좌표로 projection해 더합니다.",
+    reason: "Input과 이전 state를 같은 hidden 좌표로 projection해 더한다.",
   },
   {
     from: "tanh-activation",
     to: "rnn-state-transition",
     relation: "prerequisite",
     reason:
-      "Vanilla Elman cell이 affine preactivation을 bounded hidden state로 바꿉니다.",
+      "바닐라 Elman 셀이 아핀 활성화 전 입력을 범위가 제한된 은닉 상태로 바꾼다.",
   },
   {
     from: "rnn-state-transition",
@@ -60921,7 +60921,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rnn-language-model",
     relation: "prerequisite",
     reason:
-      "Vocabulary logit의 exponential mass를 공동 denominator로 나눠 합이 1인 categorical distribution을 만듭니다.",
+      "Vocabulary logit의 exponential mass를 공동 denominator로 나눠 합이 1인 categorical distribution을 만든다.",
   },
   {
     from: "time-unrolling",
@@ -60942,20 +60942,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rnn-language-model",
     relation: "optimizes",
     reason:
-      "각 시점의 실제 다음 token probability를 높이도록 shared transition을 학습합니다.",
+      "각 시점의 실제 다음 token probability를 높이도록 shared transition을 학습한다.",
   },
   {
     from: "cross-entropy-nll",
     to: "perplexity",
     relation: "produces",
     reason:
-      "평균 token NLL을 exponential scale로 되돌려 같은 evaluation contract에서 비교합니다.",
+      "평균 token NLL을 exponential scale로 되돌려 같은 evaluation contract에서 비교한다.",
   },
   {
     from: "exponentiation",
     to: "perplexity",
     relation: "prerequisite",
-    reason: "Log scale의 평균 NLL을 양의 perplexity scale로 역변환합니다.",
+    reason: "Log scale의 평균 NLL을 양의 perplexity scale로 역변환한다.",
   },
   {
     from: "time-unrolling",
@@ -60969,7 +60969,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bptt",
     relation: "extends",
     reason:
-      "일반 reverse-mode backpropagation을 time-unrolled shared graph에 적용합니다.",
+      "일반 reverse-mode backpropagation을 time-unrolled shared graph에 적용한다.",
   },
   {
     from: "chain-rule",
@@ -61023,14 +61023,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "sigmoid-activation",
     to: "lstm-soft-gates",
     relation: "prerequisite",
-    reason: "Gate logit을 channel별 0–1 control ratio로 변환합니다.",
+    reason: "게이트 로짓을 채널별 0–1 제어 비율로 바꾼다.",
   },
   {
     from: "tanh-activation",
     to: "lstm-dual-state",
     relation: "prerequisite",
     reason:
-      "Candidate content와 공개 cell value의 signed bounded transform에 사용합니다.",
+      "후보 내용과 공개 셀 값의 부호 있는 유한 범위 변환에 쓴다.",
   },
   {
     from: "lstm-soft-gates",
@@ -61071,7 +61071,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "sigmoid-activation",
     to: "gru-reset-filtered-candidate",
     relation: "prerequisite",
-    reason: "Reset logit을 각 history channel의 0–1 허용 비율로 바꿉니다.",
+    reason: "리셋 로짓을 각 이력 채널의 0–1 허용 비율로 바꾼다.",
   },
   {
     from: "gru-reset-filtered-candidate",
@@ -61084,7 +61084,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gru-update-interpolation",
     relation: "prerequisite",
     reason:
-      "Update logit을 기존 state와 candidate 사이의 0–1 interpolation 비율로 바꿉니다.",
+      "갱신 로짓을 기존 상태와 후보 사이의 0–1 보간 비율로 바꾼다.",
   },
   {
     from: "gru-reset-filtered-candidate",
@@ -61126,14 +61126,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "conditional-sequence-model",
     relation: "prerequisite",
     reason:
-      "Source와 target prefix를 조건으로 다음 token의 probability를 정의합니다.",
+      "Source와 target prefix를 조건으로 다음 token의 probability를 정의한다.",
   },
   {
     from: "probability-chain-rule",
     to: "conditional-sequence-model",
     relation: "prerequisite",
     reason:
-      "Target sequence 전체의 joint probability를 prefix별 conditional product로 분해합니다.",
+      "Target sequence 전체의 joint probability를 prefix별 conditional product로 분해한다.",
   },
   {
     from: "lstm-dual-state",
@@ -61159,7 +61159,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "beam-search",
     relation: "prerequisite",
     reason:
-      "Prefix probability product를 누적 log-probability의 합으로 비교합니다.",
+      "Prefix probability product를 누적 log-probability의 합으로 비교한다.",
   },
   {
     from: "autoregressive-decoding",
@@ -61199,7 +61199,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cross-entropy-nll",
     to: "sft",
     relation: "optimizes",
-    reason: "Demonstration token NLL이 SFT의 기본 loss입니다.",
+    reason: "Demonstration token NLL이 SFT의 기본 loss다.",
   },
   {
     from: "demonstration",
@@ -61498,7 +61498,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "token-router-topk",
     relation: "prerequisite",
     reason:
-      "Expert logit을 비교 가능한 routing weight로 바꾼 뒤 sparse index를 선택합니다.",
+      "Expert logit을 비교 가능한 routing weight로 바꾼 뒤 sparse index를 선택한다.",
   },
   {
     from: "conditional-expert-ffn",
@@ -61802,7 +61802,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "speculative-rejection-sampling",
     relation: "prerequisite",
     reason:
-      "Draft q와 target p의 token별 probability mass를 acceptance와 correction 두 경로로 나눕니다.",
+      "Draft q와 target p의 token별 probability mass를 acceptance와 correction 두 경로로 나눈다.",
   },
   {
     from: "speculative-rejection-sampling",
@@ -61816,7 +61816,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "speculative-suffix-causality",
     relation: "prerequisite",
     reason:
-      "후속 draft distribution은 앞선 draft token을 포함한 특정 prefix에 조건부로 정의됩니다.",
+      "후속 draft distribution은 앞선 draft token을 포함한 특정 prefix에 조건부로 정의된다.",
   },
   {
     from: "speculative-suffix-causality",
@@ -62117,7 +62117,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retry-load-amplification",
     relation: "prerequisite",
     reason:
-      "Request당 random attempt 수의 장기 평균 E[A]를 backend rate 계산에 사용합니다.",
+      "Request당 random attempt 수의 장기 평균 E[A]를 backend rate 계산에 사용한다.",
   },
   {
     from: "gpu-ready-capacity-path",
@@ -62131,7 +62131,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "little-law-stable-system",
     relation: "prerequisite",
     reason:
-      "Arrival·sojourn·occupancy random process의 finite long-run mean을 사용합니다.",
+      "Arrival·sojourn·occupancy random process의 finite long-run mean을 사용한다.",
   },
   {
     from: "little-law-stable-system",
@@ -62938,7 +62938,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "listwise-candidate-distillation",
     relation: "prerequisite",
     reason:
-      "Teacher distribution을 기준으로 student candidate distribution의 차이를 줄입니다.",
+      "Teacher distribution을 기준으로 student candidate distribution의 차이를 줄인다.",
   },
   {
     from: "listwise-candidate-distillation",
@@ -63476,7 +63476,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "smoothie-lm-head-row-scaling",
     relation: "constrains",
     reason:
-      "한 row를 줄여도 softmax denominator가 모든 token을 결합하고 음수 logit은 0에 가까워져 오히려 확률이 커질 수 있습니다.",
+      "한 row를 줄여도 softmax denominator가 모든 token을 결합하고 음수 logit은 0에 가까워져 오히려 확률이 커질 수 있다.",
   },
   {
     from: "sft",
@@ -65009,14 +65009,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "weak-stationary-forecast-representation",
     relation: "prerequisite",
     reason:
-      "시점마다 같은 평균을 유지한다는 약정상성 조건을 population expectation으로 읽기 위해 필요합니다.",
+      "시점마다 같은 평균을 유지한다는 약정상성 조건을 population expectation으로 읽기 위해 필요하다.",
   },
   {
     from: "variance",
     to: "weak-stationary-forecast-representation",
     relation: "prerequisite",
     reason:
-      "시간에 따라 일정한 유한 분산과 lag별 covariance라는 second-order 조건을 해석하게 합니다.",
+      "시간에 따라 일정한 유한 분산과 lag별 covariance라는 second-order 조건을 해석하게 한다.",
   },
   {
     from: "forecast-row-contract",
@@ -65065,14 +65065,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "empirical-cdf-tail-rank",
     relation: "prerequisite",
     reason:
-      "Reference population에서 값 이하·이상 event의 probability mass를 sample frequency로 추정하는 의미를 제공합니다.",
+      "Reference population에서 값 이하·이상 event의 probability mass를 sample frequency로 추정하는 의미를 제공한다.",
   },
   {
     from: "random-variable",
     to: "empirical-cdf-tail-rank",
     relation: "prerequisite",
     reason:
-      "Tabular feature 한 열을 population outcome을 실수로 대응시키는 random variable로 읽게 합니다.",
+      "Tabular feature 한 열을 population outcome을 실수로 대응시키는 random variable로 읽게 한다.",
   },
   {
     from: "empirical-cdf-tail-rank",
@@ -65086,7 +65086,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ecod-skewness-tail-selection",
     relation: "prerequisite",
     reason:
-      "Signed third central moment를 표준편차의 세제곱으로 정규화하는 sample skewness 계산의 scale을 제공합니다.",
+      "Signed third central moment를 표준편차의 세제곱으로 정규화하는 sample skewness 계산의 scale을 제공한다.",
   },
   {
     from: "ecod-negative-log-tail-score",
@@ -65177,7 +65177,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantile-forecast-pinball-loss",
     relation: "prerequisite",
     reason:
-      "Input history에 조건부인 outcome distribution에서 τ 누적확률 경계를 예측하는 목적을 해석하게 합니다.",
+      "Input history에 조건부인 outcome distribution에서 τ 누적확률 경계를 예측하는 목적을 해석하게 한다.",
   },
   {
     from: "quantile-forecast-pinball-loss",
@@ -65799,7 +65799,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "por-sampling-detection",
     relation: "prerequisite",
     reason:
-      "여러 challenge에서 모두 손상을 놓칠 확률을 곱해 detection probability를 계산합니다.",
+      "여러 challenge에서 모두 손상을 놓칠 확률을 곱해 detection probability를 계산한다.",
   },
   {
     from: "por-sampling-detection",
@@ -69634,7 +69634,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-dynamic-graph-recording",
     relation: "extends",
     reason:
-      "일반 계산 graph를 DeZero의 실행 시점 Variable·Function 연결로 구체화합니다.",
+      "일반 계산 graph를 DeZero의 실행 시점 Variable·Function 연결로 구체화한다.",
   },
   {
     from: "dezero-dynamic-graph-recording",
@@ -69648,7 +69648,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-gradient-storage-lifetime",
     relation: "prerequisite",
     reason:
-      "같은 Variable로 들어오는 모든 branch contribution을 합산한 뒤 보존·해제 정책을 적용합니다.",
+      "같은 Variable로 들어오는 모든 branch contribution을 합산한 뒤 보존·해제 정책을 적용한다.",
   },
   {
     from: "dezero-generation-backward-order",
@@ -69662,7 +69662,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-higher-order-recording",
     relation: "extends",
     reason:
-      "첫 reverse pass의 연산을 새 graph로 기록해 gradient 자체를 다시 미분합니다.",
+      "첫 reverse pass의 연산을 새 graph로 기록해 gradient 자체를 다시 미분한다.",
   },
   {
     from: "dezero-gradient-storage-lifetime",
@@ -69690,20 +69690,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-linear-shape-initialization",
     relation: "prerequisite",
     reason:
-      "Affine forward shape과 bias broadcast가 weight·bias·input gradient 축을 고정합니다.",
+      "Affine forward shape과 bias broadcast가 weight·bias·input gradient 축을 고정한다.",
   },
   {
     from: "initialization-scale",
     to: "dezero-linear-shape-initialization",
     relation: "prerequisite",
-    reason: "Fan-aware 초기 분산을 Linear weight shape에 적용합니다.",
+    reason: "Fan-aware 초기 분산을 Linear weight shape에 적용한다.",
   },
   {
     from: "reverse-mode-autodiff",
     to: "dezero-activation-derivative-parity",
     relation: "prerequisite",
     reason:
-      "Activation의 local backward를 graph의 upstream gradient에 연결합니다.",
+      "Activation의 local backward를 graph의 upstream gradient에 연결한다.",
   },
   {
     from: "optimizer-update",
@@ -77856,7 +77856,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autoregressive-pretraining-objective",
     relation: "prerequisite",
     reason:
-      "다음 token 정답에 부여한 확률의 negative log-likelihood가 autoregressive pretraining loss의 기본 항입니다.",
+      "다음 token 정답에 부여한 확률의 negative log-likelihood가 autoregressive pretraining loss의 기본 항이다.",
   },
   {
     from: "autoregressive-pretraining-objective",
@@ -78010,7 +78010,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "surrogate-gradient-spike-training",
     relation: "extends",
     reason:
-      "Chain-rule gradient 전달에서 spike derivative 항만 smooth surrogate로 바꿔 SNN에 적용합니다.",
+      "Chain-rule gradient 전달에서 spike derivative 항만 smooth surrogate로 바꿔 SNN에 적용한다.",
   },
   {
     from: "bptt",
@@ -78031,7 +78031,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "backpropagation",
     relation: "contrasts",
     reason:
-      "국소 activity correlation update와 global loss의 exact chain-rule gradient를 같은 learning mechanism으로 보지 않습니다.",
+      "국소 activity correlation update와 global loss의 exact chain-rule gradient를 같은 learning mechanism으로 보지 않는다.",
   },
   {
     from: "spiking-neural-network",
@@ -78215,7 +78215,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "online-softmax",
     relation: "prerequisite",
     reason:
-      "기준점을 옮겨도 softmax 가 같다는 성질이 있어야 이전 지수합에 계수 하나만 곱하는 보정이 정당화됩니다.",
+      "기준점을 옮겨도 softmax 가 같다는 성질이 있어야 이전 지수합에 계수 하나만 곱하는 보정이 정당화된다.",
   },
   {
     from: "online-softmax",
@@ -78243,7 +78243,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-recompute-vs-store",
     relation: "extends",
     reason:
-      "Layer 단위 save–recompute 판단을 kernel 안 tile 단위와 logsumexp 통계량 저장으로 특수화합니다.",
+      "Layer 단위 save–recompute 판단을 kernel 안 tile 단위와 logsumexp 통계량 저장으로 특수화한다.",
   },
   {
     from: "attention-recompute-vs-store",
@@ -78402,7 +78402,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "expectation",
     to: "speculative-acceptance-rate",
     relation: "prerequisite",
-    reason: "α는 위치별 수락 확률을 draft 분포 q로 가중 평균한 기댓값입니다.",
+    reason: "α는 위치별 수락 확률을 draft 분포 q로 가중 평균한 기댓값이다.",
   },
   {
     from: "speculative-rejection-sampling",
@@ -79661,7 +79661,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "sample-variance-estimator",
     to: "benchmark-noise-variance",
     relation: "prerequisite",
-    reason: "반복 실행의 표준편차는 표본 분산 추정량으로 계산합니다.",
+    reason: "반복 실행의 표준편차는 표본 분산 추정량으로 계산한다.",
   },
   {
     from: "offered-load-saturation-point",
@@ -81559,7 +81559,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "transformer-ffn-block",
     relation: "prerequisite",
     reason:
-      "비선형 activation이 있어야 FFN의 두 linear projection이 하나의 affine 변환으로 붕괴하지 않습니다.",
+      "비선형 활성함수가 있어야 FFN의 두 선형 투영이 하나의 아핀 변환으로 무너지지 않는다.",
   },
   {
     from: "transformer-ffn-block",
@@ -81601,7 +81601,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rmsnorm",
     relation: "prerequisite",
     reason:
-      "제곱평균이라는 분산과 유사한 통계량을 계산할 수 있어야 RMSNorm의 나눗셈 항을 정의합니다.",
+      "제곱평균이라는 분산과 유사한 통계량을 계산할 수 있어야 RMSNorm의 나눗셈 항을 정의한다.",
   },
   {
     from: "test-time-compute",
@@ -82224,7 +82224,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ab-testing-for-llm-changes",
     relation: "prerequisite",
     reason:
-      "Candidate 와 control 의 지표 차이가 우연인지 판정하려면 표본 분산 추정이 먼저 있어야 합니다.",
+      "Candidate 와 control 의 지표 차이가 우연인지 판정하려면 표본 분산 추정이 먼저 있어야 한다.",
   },
   {
     from: "one-hypothesis-experiment-contract",
@@ -85575,7 +85575,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gradient-descent",
     relation: "produces",
     reason:
-      "Backprop이 계산한 parameter별 gradient가 gradient descent가 실제로 소비하는 방향 정보입니다.",
+      "Backprop이 계산한 parameter별 gradient가 gradient descent가 실제로 소비하는 방향 정보이다.",
   },
   {
     from: "cuda-warp-level-synchronization",
@@ -85638,21 +85638,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "parameter-credit-assignment-problem",
     relation: "prerequisite",
     reason:
-      "기여도를 물을 대상인 scalar loss가 먼저 정의돼야 그 loss에 대한 credit assignment를 논할 수 있습니다.",
+      "기여도를 물을 대상인 scalar loss가 먼저 정의돼야 그 loss에 대한 credit assignment를 논할 수 있다.",
   },
   {
     from: "parameter-credit-assignment-problem",
     to: "backpropagation",
     relation: "prerequisite",
     reason:
-      "이 문제가 무엇인지 알아야 backpropagation이 chain rule로 그 답을 계산한다는 사실이 왜 필요한지 이해할 수 있습니다.",
+      "이 문제가 무엇인지 알아야 backpropagation이 chain rule로 그 답을 계산한다는 사실이 왜 필요한지 이해할 수 있다.",
   },
   {
     from: "parameter-credit-assignment-problem",
     to: "credit-assignment-problem",
     relation: "contrasts",
     reason:
-      "같은 이름의 문제이지만 하나는 한 forward 계산 그래프 안 parameter를, 다른 하나는 시간에 따른 trajectory·action을 대상으로 합니다.",
+      "같은 이름의 문제이지만 하나는 한 forward 계산 그래프 안 parameter를, 다른 하나는 시간에 따른 trajectory·action을 대상으로 한다.",
   },
   {
     from: "raw-gradient-moments",
@@ -85666,7 +85666,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-memory-budget-and-checkpointing",
     relation: "prerequisite",
     reason:
-      "저장할지 다시 계산할지 정하는 일반 경계를 알아야 checkpoint 간격을 √n으로 고르는 구체적 절충을 이해할 수 있습니다.",
+      "저장할지 다시 계산할지 정하는 일반 경계를 알아야 checkpoint 간격을 √n으로 고르는 구체적 절충을 이해할 수 있다.",
   },
   {
     from: "training-memory-budget-and-checkpointing",
@@ -87432,7 +87432,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compound-interest",
     relation: "prerequisite",
     reason:
-      "같은 배율을 n번 곱하는 연산을 거듭제곱으로 읽을 수 있어야 복리 식이 왜 덧셈이 아닌지 설명됩니다.",
+      "같은 배율을 n번 곱하는 연산을 거듭제곱으로 읽을 수 있어야 복리 식이 왜 덧셈이 아닌지 설명된다.",
   },
   {
     from: "time-value-of-money",
@@ -87481,7 +87481,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "internal-rate-of-return",
     relation: "prerequisite",
     reason:
-      "거듭제곱으로 얽힌 식에서 지수를 다루려면 로그의 성질이 필요하며, 수렴 판정과 배율 비교에서도 같은 도구를 씁니다.",
+      "거듭제곱으로 얽힌 식에서 지수를 다루려면 로그의 성질이 필요하며, 수렴 판정과 배율 비교에서도 같은 도구를 쓴다.",
   },
   {
     from: "credit-money",
@@ -87817,7 +87817,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "variance-as-risk-proxy",
     relation: "prerequisite",
     reason:
-      "흩어짐을 재는 통계량의 정의가 먼저 있어야, 그 값을 투자 위험의 척도로 삼는 것이 어떤 선택이고 무엇을 놓치는지를 물을 수 있습니다.",
+      "흩어짐을 재는 통계량의 정의가 먼저 있어야, 그 값을 투자 위험의 척도로 삼는 것이 어떤 선택이고 무엇을 놓치는지를 물을 수 있다.",
   },
   {
     from: "variance-as-risk-proxy",
@@ -92833,33 +92833,33 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "expectation",
     to: "unbiased-estimator",
     relation: "prerequisite",
-    reason: "추정량의 반복 기댓값을 목표량과 비교합니다.",
+    reason: "추정량의 반복 기댓값을 목표량과 비교한다.",
   },
   {
     from: "variance",
     to: "chebyshev-inequality",
     relation: "prerequisite",
-    reason: "제곱 편차 평균으로 큰 편차 사건의 확률을 제한합니다.",
+    reason: "제곱 편차 평균으로 큰 편차 사건의 확률을 제한한다.",
   },
   {
     from: "chebyshev-inequality",
     to: "law-of-large-numbers",
     relation: "produces",
     reason:
-      "독립 평균의 분산 σ²/B를 넣으면 모든 고정 오차폭의 확률 상한이 0으로 갑니다.",
+      "독립 평균의 분산 σ²/B를 넣으면 모든 고정 오차폭의 확률 상한이 0으로 간다.",
   },
   {
     from: "expectation-linearity",
     to: "importance-weighted-estimator",
     relation: "prerequisite",
-    reason: "실제 선택 확률과 보정배수의 곱으로 목표 가중합을 복원합니다.",
+    reason: "실제 선택 확률과 보정배수의 곱으로 목표 가중합을 복원한다.",
   },
   {
     from: "importance-weighted-estimator",
     to: "stochastic-gradient-estimator",
     relation: "constrains",
     reason:
-      "균등하지 않은 선택에서도 원하는 전체 목표의 기대 기울기를 맞춥니다.",
+      "균등하지 않은 선택에서도 원하는 전체 목표의 기대 기울기를 맞춘다.",
   },
   {
     from: "word-embedding-lookup",
@@ -92877,7 +92877,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "expectation",
     to: "huffman-coding",
     relation: "prerequisite",
-    reason: "경로 길이를 요청 빈도로 가중한 평균을 최소화합니다.",
+    reason: "경로 길이를 요청 빈도로 가중한 평균을 최소화한다.",
   },
   {
     from: "huffman-coding",
@@ -92931,7 +92931,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "expectation",
     to: "negative-sampling-distribution",
     relation: "prerequisite",
-    reason: "추첨된 기록의 손실과 뽑기 전 평균 목적을 구별합니다.",
+    reason: "추첨된 기록의 손실과 뽑기 전 평균 목적을 구별한다.",
   },
   {
     from: "shamir-threshold-polynomial-sharing",
@@ -96743,7 +96743,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-sink",
     relation: "prerequisite",
     reason:
-      "가중치 합이 1이어야 한다는 제약이 남는 무게가 모일 자리를 만듭니다.",
+      "가중치 합이 1이어야 한다는 제약이 남는 무게가 모일 자리를 만든다.",
   },
   {
     from: "cyclic-kv-cache",

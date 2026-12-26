@@ -18,10 +18,10 @@ const STATES: readonly { values: "w" | "grad"; focus: readonly (readonly [number
 ];
 
 const SCENES = [
-  { label: "weight = Wᵀ로 저장", summary: "숫자는 같아 보임", note: "168행 input.mm(weight.t())에 맞추려면 W 대신 전치를 저장합니다. 이번 W는 대각 형태라 숫자가 똑같아 보이지만, 코드의 행은 출력 폭, 열은 입력 폭입니다." },
-  { label: "입력 1 · 둘째 선택지", summary: "−2/3 · 자리가 바뀜", note: "같은 가중치의 gradient입니다. 본문 표에서는 1행 2열, 코드 표에서는 2행 1열에 있습니다." },
-  { label: "입력 2 · 첫 선택지", summary: "4/3 · 자리가 바뀜", note: "본문 표의 2행 1열이 코드 표의 1행 2열로 갑니다. 198행 grad_output.t().mm(input)의 결과가 8절 dW의 전치인 이유입니다." },
-  { label: "대각 칸은 제자리", summary: "2/3 · −4/3", note: "번호가 같은 칸은 전치해도 움직이지 않습니다. 반환되는 세 배열은 input(196행), weight(198행), bias(200행) 순서이므로 숫자와 함께 이 순서와 shape, 저장 방향까지 맞춰 봅니다." },
+  { label: "weight = Wᵀ로 저장", summary: "숫자는 같아 보임", note: "168행 input.mm(weight.t())에 맞추려면 W 대신 전치를 저장한다. 이번 W는 대각 형태라 숫자가 똑같아 보이지만, 코드의 행은 출력 폭, 열은 입력 폭이다." },
+  { label: "입력 1 · 둘째 선택지", summary: "−2/3 · 자리가 바뀜", note: "같은 가중치의 gradient다. 본문 표에서는 1행 2열, 코드 표에서는 2행 1열에 있다." },
+  { label: "입력 2 · 첫 선택지", summary: "4/3 · 자리가 바뀜", note: "본문 표의 2행 1열이 코드 표의 1행 2열로 간다. 198행 grad_output.t().mm(input)의 결과가 8절 dW의 전치인 이유다." },
+  { label: "대각 칸은 제자리", summary: "2/3 · −4/3", note: "번호가 같은 칸은 전치해도 움직이지 않는다. 반환되는 세 배열은 input(196행), weight(198행), bias(200행) 순서이므로 숫자와 함께 이 순서와 shape, 저장 방향까지 맞춰 본다." },
 ];
 
 function Table({ title, rowName, colName, values, isOn }: { title: string; rowName: string; colName: string; values: readonly (readonly string[])[]; isOn: (row: number, col: number) => boolean }) {
@@ -54,8 +54,8 @@ export default function StorageDirectionViz() {
   return (
     <SceneShell
       eyebrow="저장 방향"
-      title="같은 gradient가 본문 표와 코드 표에서 전치된 자리에 놓입니다"
-      description="본문 표는 이 글의 표기(행이 입력, 열이 선택지), 코드 표는 공식 예제가 저장하는 방향(행이 선택지, 열이 입력)입니다. 칠한 칸은 같은 가중치입니다."
+      title="같은 gradient가 본문 표와 코드 표에서 전치된 자리에 놓인다"
+      description="본문 표는 이 글의 표기(행이 입력, 열이 선택지), 코드 표는 공식 예제가 저장하는 방향(행이 선택지, 열이 입력)이다. 칠한 칸은 같은 가중치다."
       ariaLabel="본문 dW와 코드 grad_weight의 칸 대응"
       scenes={SCENES}
       render={(active) => {

@@ -11,9 +11,9 @@ const COST_P: readonly number[] = [1, 2, 2];
 const COST_Q: readonly number[] = [2, 2, 1];
 
 const SCENES = [
-  { label: "P에 맞춘 비용", summary: "0.5 + 0.5 + 0.5 = 1.5 bit", note: "폭은 실제 비중 P로 고정합니다. 높이가 P에 맞춘 비용 1, 2, 2일 때 세 칸의 넓이를 합한 값이 엔트로피 H(P)입니다." },
-  { label: "Q로 매긴 비용", summary: "1 + 0.5 + 0.25 = 1.75 bit", note: "폭은 그대로 두고 높이만 Q의 비용 2, 2, 1로 바꿉니다. 이 넓이의 합이 교차 엔트로피 H(P,Q)입니다." },
-  { label: "늘고 준 넓이", summary: "+0.5 + 0 − 0.25 = 0.25 bit", note: "A 칸은 0.5 늘고 C 칸은 0.25 줄어듭니다. C처럼 음수인 글자가 있어도 P로 평균한 합은 0.25이며, 이 값이 D_KL(P‖Q)입니다." },
+  { label: "P에 맞춘 비용", summary: "0.5 + 0.5 + 0.5 = 1.5 bit", note: "폭은 실제 비중 P로 고정한다. 높이가 P에 맞춘 비용 1, 2, 2일 때 세 칸의 넓이를 합한 값이 엔트로피 H(P)다." },
+  { label: "Q로 매긴 비용", summary: "1 + 0.5 + 0.25 = 1.75 bit", note: "폭은 그대로 두고 높이만 Q의 비용 2, 2, 1로 바꾼다. 이 넓이의 합이 교차 엔트로피 H(P,Q)다." },
+  { label: "늘고 준 넓이", summary: "+0.5 + 0 − 0.25 = 0.25 bit", note: "A 칸은 0.5 늘고 C 칸은 0.25 줄어든다. C처럼 음수인 글자가 있어도 P로 평균한 합은 0.25이며, 이 값이 D_KL(P‖Q)다." },
 ] as const;
 
 const X0 = 40;
@@ -28,8 +28,8 @@ export default function AreaLedgerViz() {
   return (
     <SceneShell
       eyebrow="넓이로 보는 평균 비용"
-      title="폭을 고정하고 높이만 바꾸면 늘어난 넓이가 KL입니다"
-      description="가로 폭은 글자가 실제로 나오는 비중, 세로 높이는 그 글자 하나의 비용(bit)입니다. 폭×높이인 넓이를 모두 더하면 평균 비용입니다."
+      title="폭을 고정하고 높이만 바꾸면 늘어난 넓이가 KL이다"
+      description="가로 폭은 글자가 실제로 나오는 비중, 세로 높이는 그 글자 하나의 비용(bit)이다. 폭×높이인 넓이를 모두 더하면 평균 비용이 된다."
       ariaLabel="실제 비중을 폭, 비용을 높이로 둔 넓이로 H(P), H(P,Q), KL 발산을 비교"
       scenes={SCENES}
       render={(active) => {

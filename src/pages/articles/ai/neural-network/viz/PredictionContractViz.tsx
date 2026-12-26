@@ -31,8 +31,8 @@ export default function PredictionContractViz() {
   return (
     <VizFrame
       eyebrow="출력 약속"
-      title="출력층은 답의 모양과 손실을 한 묶음으로 정합니다"
-      description="답이 서로 경쟁하는지, 동시에 참일 수 있는지, 연속값인지부터 확인합니다."
+      title="출력층은 답의 모양과 손실을 한 묶음으로 정한다"
+      description="답이 서로 경쟁하는지, 동시에 참일 수 있는지, 연속값인지부터 확인한다."
     >
       <div className="grid gap-4 md:grid-cols-2">
         {contracts.map(([task, event, output, loss]) => (

@@ -11,7 +11,7 @@ const paths = [
 
 export default function AutodiffGraphViz() {
   const scenes = useBackpropScenes(SCENES.length);
-  return <VizFrame eyebrow="같은 사례의 계산 순서" title="한 값을 두 번 쓴 뒤 돌아온 기여를 합칩니다" description="w=3,x=2,b=0,L=a²+a인 가정 사례입니다. 각 행은 위에서 아래로 읽습니다." note="Gradient를 돌려받은 입력 값은 아직 바뀌지 않습니다. 저장을 줄이는 경우에도 같은 forward 값을 재현해야 합니다.">
+  return <VizFrame eyebrow="같은 사례의 계산 순서" title="한 값을 두 번 쓴 뒤 돌아온 기여를 합친다" description="w=3, x=2, b=0, L=a²+a인 가정 사례이다. 각 행은 위에서 아래로 읽는다." note="gradient를 돌려받은 입력 값은 아직 바뀌지 않는다. 저장을 줄이는 경우에도 같은 forward 값을 재현해야 한다.">
     <div data-viz-canvas tabIndex={0} role="group" aria-label="Automatic differentiation graph animation" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <ol className="space-y-3">{paths[scenes.active].map(([label,value],i)=><li key={label} className="grid min-h-20 grid-cols-[1.5rem_1fr] items-start gap-3 border border-border p-4"><span className="text-sm text-muted-foreground">{i+1}</span><div className="min-w-0"><p className="text-sm font-semibold">{label}</p><p className="mt-2 break-words font-mono text-sm leading-7">{value}</p></div></li>)}</ol>
       <BackpropSceneControls {...scenes} labels={SCENES} />

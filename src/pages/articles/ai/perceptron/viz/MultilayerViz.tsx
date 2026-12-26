@@ -45,11 +45,11 @@ export default function MultilayerViz() {
               <div className="rounded-xl border border-rose-500/30 bg-background p-5">
                 <p className="text-xs font-semibold text-rose-600">입력 공간</p>
                 <p className="mt-2 text-lg font-semibold">
-                  XOR은 한 반평면에 담기지 않습니다
+                  XOR은 한 반평면에 담기지 않는다
                 </p>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   아핀 점수 하나와 계단 함수 하나로는 대각선에 놓인 두 점만 1로
-                  판정할 수 없습니다.
+                  판정할 수 없다.
                 </p>
               </div>
               <div className="rounded-xl border border-border/75 bg-background p-5">
@@ -61,7 +61,7 @@ export default function MultilayerViz() {
                 </p>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   두 은닉 경계의 출력을 다음 층이 받으면 결정 영역을 조합할 수
-                  있습니다.
+                  있다.
                 </p>
               </div>
             </div>
@@ -91,13 +91,13 @@ export default function MultilayerViz() {
                 표현 가능성 ≠ 학습 보장
               </p>
               <h4 className="mt-2 text-lg font-semibold">
-                충분한 은닉 뉴런은 넓은 함수 집합을 근사할 수 있습니다
+                충분한 은닉 뉴런은 넓은 함수 집합을 근사할 수 있다
               </h4>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 보편 근사 정리는 특정 활성화 함수와 닫히고 유계인 입력 구간 등의
-                조건 아래에서 신경망이 함수를 표현할 수 있다는 정리입니다.
+                조건 아래에서 신경망이 함수를 표현할 수 있다는 정리이다.
                 필요한 층의 너비, 표본 수, 최적화 방법이 그 해를 찾는 시간까지
-                보장하지는 않습니다.
+                보장하지는 않는다.
               </p>
             </div>
           )}

@@ -12,6 +12,8 @@ import { THEORY_WHY_FLOW_SHORT } from "./ai/part-theory-why.shorts.ts";
 import { LEARNING_LOOP_FLOW_SHORT } from "./ai/chapter-learning-loop.shorts.ts";
 import { LINEAR_ALGEBRA_FLOW_SHORT } from "./ai/chapter-linear-algebra.shorts.ts";
 import { DERIVATIVES_FLOW_SHORT } from "./ai/chapter-derivatives.shorts.ts";
+import { PROBABILITY_FLOW_SHORT } from "./ai/chapter-probability.shorts.ts";
+import { NEURAL_NETWORKS_FLOW_SHORT } from "./ai/chapter-neural-networks.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -128,6 +130,33 @@ const entries: readonly BookFlowEntry[] = [
       { target: "math-functions-composition", position: { input: "숫자 묶음", label: "함수와 합성", output: "중간값 7, 합성 49" } },
       { target: "math-functions-derivatives-gradients", position: { input: "이어진 계산", label: "미분·연쇄법칙", output: "배율 6, 14×3=42" } },
       { target: "math-gradients-jacobians", position: { input: "입력별 배율", label: "기울기·야코비안", output: "기울기 (4,3), 야코비안 표" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "probability",
+    spec: PROBABILITY_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "math-exponents-logarithms", position: { input: "숫자 묶음", label: "지수·로그", output: "1/8과 지수 −3, 곱을 합으로" } },
+      { target: "math-probability-expectation-variance", position: { input: "곱으로 쌓인 가능성", label: "확률·조건부", output: "네 기록 1/4씩, 조건부 1/2과 2/3" } },
+      { target: "math-random-variables-expectation", position: { input: "기록과 비중", label: "확률변수·평균", output: "비중 1/4·1/2·1/4, 기댓값 1" } },
+      { target: "math-variance-sampling", position: { input: "점수 분포와 평균", label: "분산·표본", output: "분산 1/2, 평균의 분산 1/4" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "neural-networks",
+    spec: NEURAL_NETWORKS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "perceptron", position: { input: "문 센서 둘의 입력", label: "퍼셉트론", output: "점수 −0.7·0.3, 직선 하나의 한계" } },
+      { target: "neural-network", position: { input: "직선으로 못 가른 XOR", label: "신경망", output: "은닉 계산 둘과 4×2·2×2·2×1 행렬" } },
+      { target: "activation-functions", position: { input: "층 사이의 점수", label: "활성화 함수", output: "2→0.880797과 기울기 0.104994" } },
+      { target: "softmax", position: { input: "마지막 층의 점수", label: "Softmax", output: "확률 2/3과 1/3" } },
+      { target: "cross-entropy", position: { input: "확률표와 실제 기록", label: "교차 엔트로피", output: "평균 비용 1.5 대 1.75자리" } },
+      { target: "reverse-mode-autodiff", position: { input: "손실까지 이어진 계산", label: "자동 미분", output: "되돌아오는 변화율 13·26·39" } },
+      { target: "backprop-optimization", position: { input: "점수와 정답의 차이", label: "역전파", output: "점수 변화율 (2/3, −2/3)과 가중치·편향 변화율" } },
     ],
   },
 ];

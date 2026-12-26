@@ -5211,3 +5211,13 @@
 
 - 범위: `ai/math-functions-composition`(본문 절 10개), `ai/math-functions-derivatives-gradients`(11개), `ai/math-gradients-jacobians`(11개). 5장 흐름 그림과 세 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환, 식 2곳의 모바일 수식 속성을 더했다.
 - 정리: 어디서도 쓰지 않던 옛 절·그림 파일 7개를 `math-functions-derivatives-gradients`에서 지웠다.
+
+## 글 머리 큰 그림 6차: 1권 2부 6장 (2026-12-26)
+
+- 범위: `ai/math-exponents-logarithms`(본문 절 14개), `ai/math-probability-expectation-variance`(14개), `ai/math-random-variables-expectation`(15개), `ai/math-variance-sampling`(19개). 6장 흐름 그림과 네 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환, 식 20곳의 모바일 수식 속성을 더했다.
+- 정리: 어디서도 쓰지 않던 옛 절·그림 파일 14개를 지웠다(지수·로그 8개, 확률·기댓값·분산 6개).
+
+## 글 머리 큰 그림 7차: 1권 2부 7장 (2026-12-26)
+
+- 범위: `ai/perceptron`(본문 절 8개), `ai/neural-network`(8개), `ai/activation-functions`(11개), `ai/softmax`(10개), `ai/cross-entropy`(20개), `ai/reverse-mode-autodiff`(13개), `ai/backprop-optimization`(12개). 7장 흐름 그림과 일곱 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환을 더했다(원문 대조: 복원 0).
+- 정리: 어디서도 쓰지 않던 옛 절·그림 파일 31개를 지웠다(activation-functions 7, cross-entropy 11, backprop-optimization 13). `softmax`는 `backprop-optimization` 폴더의 절 파일을 쓰므로 그 절의 그림 4개를 `softmax/viz/`로 복사해 평서체로 옮겼다.

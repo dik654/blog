@@ -7,7 +7,7 @@ const SCENES = ["loss seed", "tensor 분배", "책임 경계"] as const;
 export default function BackpropTensorViz() {
   const scenes = useBackpropScenes(SCENES.length);
   return (
-    <VizFrame eyebrow="Animated neural backward" title="scalar loss 하나가 error vector를 거쳐 세 tensor 책임으로 갈라진다" description="입력(1,2), 정답둘째, 확률(2/3,1/3)의 가정 사례를 그대로 추적합니다." note="Backpropagation은 gradient를 계산합니다. 그 gradient로 parameter를 언제 얼마나 바꿀지는 optimizer가 소유합니다.">
+    <VizFrame eyebrow="Animated neural backward" title="scalar loss 하나가 error vector를 거쳐 세 tensor 책임으로 갈라진다" description="입력(1,2), 정답둘째, 확률(2/3,1/3)의 가정 사례를 그대로 추적한다." note="Backpropagation은 gradient를 계산한다. 그 gradient로 parameter를 언제 얼마나 바꿀지는 optimizer가 소유한다.">
       <div data-viz-canvas tabIndex={0} role="group" aria-label="Neural network backpropagation animation" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <div className="grid gap-3 sm:grid-cols-[0.75fr_auto_1fr_auto_1.35fr] sm:items-center">
           <Box active={scenes.active===0} label="scalar loss" value="L = ln 3 ≈ 1.098612" />

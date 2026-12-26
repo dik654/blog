@@ -43,8 +43,8 @@ export default function LogicGateViz() {
                 {gate.equation}
               </p>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                식의 왼쪽이 0보다 크면 1, 그렇지 않으면 0입니다. 가중치의 크기
-                자체보다 경계가 네 점을 어떻게 나누는지가 핵심입니다.
+                식의 왼쪽이 0보다 크면 1, 그렇지 않으면 0이다. 가중치의 크기
+                자체보다 경계가 네 점을 어떻게 나누는지가 핵심이다.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">

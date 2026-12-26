@@ -16,7 +16,7 @@ const Y_TOP = 22;
 const Y_BOT = 178;
 const Z_MIN = -4;
 const Z_MAX = 10;
-// 범례는 곡선이 1에 붙은 오른쪽 아래 빈자리에 둡니다. 왼쪽 위에 두면 입력 2의 접선이 글자를 가로지릅니다.
+// 범례는 곡선이 1에 붙은 오른쪽 아래 빈자리에 둔다. 왼쪽 위에 두면 입력 2의 접선이 글자를 가로지른다.
 const LEG_X = 196;
 const px = (z: number) => X0 + ((z - Z_MIN) / (Z_MAX - Z_MIN)) * (X1 - X0);
 const py = (v: number) => Y_BOT - v * (Y_BOT - Y_TOP);
@@ -26,11 +26,11 @@ const CURVE = Array.from({ length: 141 }, (_, i) => Z_MIN + (i * (Z_MAX - Z_MIN)
   .join(" ");
 
 const SCENES = [
-  { label: "높이: 앞으로 보낼 값", summary: "입력 2 → 0.880797", z: 2, height: true, tangent: false, back: false, note: "입력 2의 부호를 바꿔 지수를 취하면 e^(−2)≈0.135335, 1을 더하면 1.135335, 역수는 약 0.880797입니다. 이 높이가 다음 계산에 전달됩니다." },
-  { label: "기울기: 조금 움직였을 때", summary: "입력 2의 기울기 0.104994", z: 2, height: true, tangent: true, back: false, note: "같은 자리에서 곡선에 닿는 직선의 기울기는 약 0.104994입니다. 입력을 아주 조금 움직이면 출력이 그 비율로 움직인다는 뜻이고, 높이 0.880797과는 다른 숫자입니다." },
-  { label: "뒤로: 기울기를 곱합니다", summary: "3 × 0.104994 ≈ 0.314981", z: 2, height: false, tangent: true, back: true, note: "뒤 계산이 보낸 변화율 3에 높이가 아니라 기울기 0.104994를 곱해 약 0.314981을 앞 계산으로 돌려보냅니다." },
-  { label: "입력 0 (가정)", summary: "높이 0.5 · 기울기 0.25", z: 0, height: true, tangent: true, back: false, note: "같은 곡선의 가운데로 옮기면 높이는 0.5로 낮아지지만 기울기는 0.25로 커집니다. 높이가 낮다고 기울기도 작은 것은 아닙니다." },
-  { label: "입력 10 (가정)", summary: "높이 0.999955 · 기울기 0.000045", z: 10, height: true, tangent: true, back: false, note: "입력 10에서는 높이가 1에 거의 붙지만 기울기는 약 0.000045로 거의 평평합니다. 높이와 기울기를 따로 읽어야 하는 이유입니다." },
+  { label: "높이: 앞으로 보낼 값", summary: "입력 2 → 0.880797", z: 2, height: true, tangent: false, back: false, note: "입력 2의 부호를 바꿔 지수를 취하면 e^(−2)≈0.135335, 1을 더하면 1.135335, 역수는 약 0.880797이다. 이 높이가 다음 계산에 전달된다." },
+  { label: "기울기: 조금 움직였을 때", summary: "입력 2의 기울기 0.104994", z: 2, height: true, tangent: true, back: false, note: "같은 자리에서 곡선에 닿는 직선의 기울기는 약 0.104994다. 입력을 아주 조금 움직이면 출력이 그 비율로 움직인다는 뜻이며, 높이 0.880797과는 다른 숫자다." },
+  { label: "뒤로: 기울기를 곱한다", summary: "3 × 0.104994 ≈ 0.314981", z: 2, height: false, tangent: true, back: true, note: "뒤 계산이 보낸 변화율 3에 높이가 아니라 기울기 0.104994를 곱해, 약 0.314981을 앞 계산으로 돌려보낸다." },
+  { label: "입력 0 (가정)", summary: "높이 0.5 · 기울기 0.25", z: 0, height: true, tangent: true, back: false, note: "같은 곡선의 가운데로 옮기면 높이는 0.5로 낮아지지만 기울기는 0.25로 커진다. 높이가 낮다고 기울기도 작은 것은 아니다." },
+  { label: "입력 10 (가정)", summary: "높이 0.999955 · 기울기 0.000045", z: 10, height: true, tangent: true, back: false, note: "입력 10에서는 높이가 1에 거의 붙고 기울기는 약 0.000045로 거의 평평하다. 높이와 기울기를 따로 읽어야 하는 이유가 이것이다." },
 ] as const;
 
 const fmt = (v: number) => (v < 0.001 ? v.toFixed(6) : v.toFixed(6).replace(/0+$/, "").replace(/\.$/, ""));
@@ -39,8 +39,8 @@ export default function HeightSlopeViz() {
   return (
     <SceneShell
       eyebrow="같은 곡선 · 두 숫자"
-      title="곡선의 높이는 앞으로, 그 자리의 기울기는 뒤로 갑니다"
-      description="가로축은 입력, 세로축은 출력(0–1)입니다. 1절에서 정한 입력 2와 뒤 변화율 3을 그대로 씁니다(가정)."
+      title="곡선의 높이는 앞으로, 그 자리의 기울기는 뒤로 간다"
+      description="가로축은 입력, 세로축은 출력(0–1)이다. 1절에서 정한 입력 2와 뒤 변화율 3을 그대로 쓴다(가정)."
       ariaLabel="0과 1 사이 곡선 위에서 입력 2, 0, 10의 높이와 기울기"
       scenes={SCENES}
       render={(active) => {

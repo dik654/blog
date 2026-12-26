@@ -16,19 +16,19 @@ const STATES = [
 ];
 
 const SCENES = [
-  { label: "forward · dropout 자리", summary: "dropout을 쓰면 값과 기록이 바뀌는 곳", note: "계산에 dropout을 사용한다면 여기서 값을 지우는 경로와 그 기록이 바뀝니다. 이번 사례에는 dropout이 없습니다." },
-  { label: "backward", summary: ".grad에 쌓임", note: "loss.backward()는 gradient를 .grad에 누적합니다. 가중치는 아직 그대로입니다. 이번 사례의 한 칸을 보면 −4/3입니다." },
-  { label: "clipping 자리", summary: "gradient만 조절", note: "gradient clipping은 backward가 만든 gradient를 optimizer에 넘기기 전에 크기 등을 조절합니다. 얼마나 줄지는 규칙에 따르므로 숫자를 적지 않았습니다." },
-  { label: "optimizer.step()", summary: "여기서 parameter가 바뀜", note: "실제 parameter를 바꾸는 곳입니다. AdamW라면 gradient와 별도 상태, 별도의 감쇠 규칙으로 갱신합니다. 이동 크기는 이 글에서 정하지 않습니다." },
-  { label: "비우지 않고 또 backward", summary: ".grad −8/3 (가정)", note: "(가정) step 없이 같은 자료로 forward부터 새로 해 backward를 다시 부르면 이전 값 위에 더해져 −8/3이 됩니다. 의도한 자료 누적이 아니라면 이전 gradient를 비워야 합니다." },
+  { label: "forward · dropout 자리", summary: "dropout을 쓰면 값과 기록이 바뀌는 곳", note: "계산에 dropout을 사용한다면 여기서 값을 지우는 경로와 그 기록이 바뀐다. 이번 사례에는 dropout이 없다." },
+  { label: "backward", summary: ".grad에 쌓임", note: "loss.backward()는 gradient를 .grad에 누적한다. 가중치는 아직 그대로다. 이번 사례의 한 칸을 보면 −4/3이다." },
+  { label: "clipping 자리", summary: "gradient만 조절", note: "gradient clipping은 backward가 만든 gradient를 optimizer에 넘기기 전에 크기 등을 조절한다. 얼마나 줄지는 규칙에 따르므로 숫자를 적지 않았다." },
+  { label: "optimizer.step()", summary: "여기서 parameter가 바뀜", note: "실제 parameter를 바꾸는 곳이다. AdamW라면 gradient와 별도 상태, 별도의 감쇠 규칙으로 갱신한다. 이동 크기는 이 글에서 정하지 않는다." },
+  { label: "비우지 않고 또 backward", summary: ".grad −8/3 (가정)", note: "(가정) step 없이 같은 자료로 forward부터 새로 해 backward를 다시 부르면 이전 값 위에 더해져 −8/3이 된다. 의도한 자료 누적이 아니라면 이전 gradient를 비워야 한다." },
 ];
 
 export default function TrainingOrderViz() {
   return (
     <SceneShell
       eyebrow="개입 순서"
-      title="gradient를 계산하는 곳과 parameter가 바뀌는 곳은 다릅니다"
-      description="번호가 한 번의 학습 단계 순서이고 칠한 칸이 지금 일어나는 동작입니다. 아래 두 줄은 입력 2·둘째 선택지 칸 하나의 .grad와 가중치입니다."
+      title="gradient를 계산하는 곳과 parameter가 바뀌는 곳은 다르다"
+      description="번호가 한 번의 학습 단계 순서이고 칠한 칸이 지금 일어나는 동작이다. 아래 두 줄은 입력 2·둘째 선택지 칸 하나의 .grad와 가중치다."
       ariaLabel="forward, backward, clipping, optimizer step의 순서와 grad, parameter 상태"
       scenes={SCENES}
       render={(active) => {

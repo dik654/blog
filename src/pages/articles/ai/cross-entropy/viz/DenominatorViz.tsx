@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
  * 클래스 번호 경로 분모 2+2+1+1=6 → 11ln2/6 ≈ 1.271. one-hot 확률 경로 분모 4 → 11ln2/4 ≈ 1.906.
  */
 const SCENES = [
-  { label: "확률 정답 한 행", summary: "1 + 0.5 + 0.25 = 1.75 (ln2)", note: "아직 클래스 가중치가 없습니다. 정답에 P=(1/2,1/4,1/4)를 주면 정답 하나만 고르지 않고 세 열 모두 씁니다. 평균 비용은 앞과 같은 1.75ln2입니다." },
-  { label: "클래스 번호 + 가중치", summary: "11ln2 ÷ 6 ≈ 1.271 nat", note: "칸 하나가 ln2입니다. 행마다 비용에 정답의 가중치를 곱해 칸이 11개가 됩니다. CPU NLL의 mean은 정답 가중치의 합 2+2+1+1=6으로 나눕니다." },
-  { label: "one-hot + 가중치", summary: "11ln2 ÷ 4 ≈ 1.906 nat", note: "같은 네 정답을 4×3 one-hot 확률 배열로 바꾸면 칸은 그대로 11개입니다. 이 버전(v2.14.0)의 확률 정답 경로는 관측 수 4로 나눕니다." },
+  { label: "확률 정답 한 행", summary: "1 + 0.5 + 0.25 = 1.75 (ln2)", note: "아직 클래스 가중치가 없다. 정답에 P=(1/2,1/4,1/4)를 주면 정답 하나만 고르지 않고 세 열 모두 쓰며, 평균 비용은 앞과 같은 1.75ln2다." },
+  { label: "클래스 번호 + 가중치", summary: "11ln2 ÷ 6 ≈ 1.271 nat", note: "칸 하나가 ln2다. 행마다 비용에 정답의 가중치를 곱해 칸이 11개가 되고, CPU NLL의 mean은 정답 가중치의 합 2+2+1+1=6으로 나눈다." },
+  { label: "one-hot + 가중치", summary: "11ln2 ÷ 4 ≈ 1.906 nat", note: "같은 네 정답을 4×3 one-hot 확률 배열로 바꾸면 칸은 그대로 11개다. 이 버전(v2.14.0)의 확률 정답 경로는 관측 수 4로 나눈다." },
 ] as const;
 
 const ROWS = [
@@ -73,8 +73,8 @@ export default function DenominatorViz() {
   return (
     <SceneShell
       eyebrow="정답 형식과 분모"
-      title="위의 합이 같아도 분모가 다르면 mean이 다릅니다"
-      description="둘째 장면부터 쓰는 클래스 가중치 w=(2,1,1)은 가정입니다. 가중치가 없으면 두 형식의 결과는 여기서 같습니다."
+      title="위의 합이 같아도 분모가 다르면 mean이 다르다"
+      description="둘째 장면부터 쓰는 클래스 가중치 w=(2,1,1)은 가정이다. 가중치가 없으면 두 형식의 결과는 여기서 같다."
       ariaLabel="확률 정답, 클래스 번호, one-hot 경로에서 합계와 분모 비교"
       scenes={SCENES}
       render={(active) => (

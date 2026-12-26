@@ -32,9 +32,9 @@ const STATES: readonly (readonly Block[])[] = [
 ];
 
 const SCENES = [
-  { label: "자료 하나", summary: "지금까지의 값", note: "8절에서 구한 네 배열입니다. 자료가 하나라서 G와 dX는 행이 하나입니다." },
-  { label: "복제 두 개 · 합 loss", summary: "dW·db 2배", note: "두 행의 기여를 합치는 dW와 db는 2배가 됩니다. dX는 합치지 않고 자료 행마다 남으므로 한 행의 값은 그대로입니다." },
-  { label: "복제 두 개 · 평균 loss", summary: "dW·db 원래 값 · dX 행마다 1/2", note: "G의 각 행이 1/2이고 두 행을 합해 dW·db는 원래 값으로 돌아옵니다. dX는 합쳐지지 않으므로 행마다 1/2배로 남습니다. 평균이 parameter와 input에 다르게 보이는 이유입니다." },
+  { label: "자료 하나", summary: "지금까지의 값", note: "8절에서 구한 네 배열이다. 자료가 하나라서 G와 dX는 행이 하나다." },
+  { label: "복제 두 개 · 합 loss", summary: "dW·db 2배", note: "두 행의 기여를 합치는 dW와 db는 2배가 된다. dX는 합치지 않고 자료 행마다 남으므로 한 행의 값은 그대로다." },
+  { label: "복제 두 개 · 평균 loss", summary: "dW·db 원래 값 · dX 행마다 1/2", note: "G의 각 행이 1/2이고 두 행을 합해 dW·db는 원래 값으로 돌아온다. dX는 합쳐지지 않으므로 행마다 1/2배로 남는다. 평균이 parameter와 input에 다르게 보이는 이유다." },
 ];
 
 function BlockView({ block }: { block: Block }) {
@@ -60,8 +60,8 @@ export default function BatchReductionViz() {
   return (
     <SceneShell
       eyebrow="합과 평균"
-      title="같은 자료를 복제하면 합치는 배열과 행으로 남는 배열이 다르게 변합니다"
-      description="같은 자료 (1, 2)를 두 번 넣은 경우입니다. G와 dX는 자료마다 행이 하나씩 있고, dW와 db는 자료 축을 합친 배열입니다. dW의 두 행은 자료가 아니라 입력 1과 입력 2입니다."
+      title="같은 자료를 복제하면 합치는 배열과 행으로 남는 배열이 다르게 변한다"
+      description="같은 자료 (1, 2)를 두 번 넣은 경우다. G와 dX는 자료마다 행이 하나씩 있고, dW와 db는 자료 축을 합친 배열이다. dW의 두 행은 자료가 아니라 입력 1과 입력 2다."
       ariaLabel="자료 복제 시 합 loss와 평균 loss에서 G, dW, db, dX의 값"
       scenes={SCENES}
       render={(active) => (

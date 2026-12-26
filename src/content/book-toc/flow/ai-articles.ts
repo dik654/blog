@@ -111,4 +111,37 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "math-gradients-jacobians": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "partials" }, { target: "gradient-direction" }, { target: "jacobian" }, { target: "source" }, { target: "boundaries" }],
   },
+  "math-exponents-logarithms": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "exponents" }, { target: "logarithms" }, { target: "log-identities" }, { target: "log-bases" }, { target: "applications" }, { target: "source" }, { target: "numerical" }, { target: "boundaries" }],
+  },
+  "math-probability-expectation-variance": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "outcomes" }, { target: "conditional-probability" }, { target: "chain-rule" }, { target: "source-formulas" }, { target: "independence-boundary" }, { target: "conditional-independence" }, { target: "limits" }, { target: "review" }],
+  },
+  "math-random-variables-expectation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "mapping" }, { target: "distribution" }, { target: "expectation" }, { target: "source-formulas" }, { target: "transform-boundary" }, { target: "product-boundary" }, { target: "square-boundary" }, { target: "limits" }, { target: "review" }],
+  },
+  "math-variance-sampling": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "variance" }, { target: "sample-estimation" }, { target: "sample-correction" }, { target: "mean-noise" }, { target: "law-of-large-numbers" }, { target: "gradient-estimator" }, { target: "paper-variance-sampling" }, { target: "library-normalization" }, { target: "paper-robbins-monro" }, { target: "boundaries" }, { target: "sampling-weights" }, { target: "limits" }, { target: "review" }],
+  },
+  "perceptron": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "names" }, { target: "trace" }, { target: "logic-gates" }, { target: "convergence" }, { target: "limitation" }, { target: "multilayer" }],
+  },
+  "neural-network": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "names" }, { target: "activation" }, { target: "forward" }, { target: "output-layer" }, { target: "mnist" }, { target: "real-code" }],
+  },
+  "activation-functions": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-curve" }, { target: "names" }, { target: "trace" }, { target: "step-function" }, { target: "sigmoid" }, { target: "tanh" }, { target: "comparison" }],
+  },
+  "softmax": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-exponential" }, { target: "names" }, { target: "trace" }, { target: "source-normalization" }, { target: "temperature" }, { target: "output-boundary" }],
+  },
+  "cross-entropy": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "log-cost" }, { target: "expectation" }, { target: "entropy" }, { target: "cross-entropy" }, { target: "kl-divergence" }, { target: "softmax-ce-gradient" }, { target: "paper-shannon" }, { target: "implementation" }, { target: "stable-log-softmax" }, { target: "reduction" }, { target: "ce-vs-mse" }, { target: "support" }, { target: "limits" }, { target: "review" }],
+  },
+  "reverse-mode-autodiff": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-reuse" }, { target: "names" }, { target: "tape" }, { target: "trace" }, { target: "reverse-mode" }, { target: "source-forward" }, { target: "source-backward" }, { target: "save-recompute" }, { target: "boundaries" }],
+  },
+  "backprop-optimization": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-reuse" }, { target: "names" }, { target: "loss-function" }, { target: "trace" }, { target: "tensor-backward" }, { target: "source-paper" }, { target: "source-code" }, { target: "boundaries" }],
+  },
 };

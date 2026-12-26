@@ -9,10 +9,10 @@ const D = 3;
 const C = 4;
 
 const SCENES = [
-  { label: "세 배열의 모양", summary: "X 2×3 · W 3×4 · G 2×4", note: "B는 자료 수, D는 입력 폭, C는 출력 폭입니다. 숫자가 서로 달라서 어느 축이 어느 축인지 칸만 세어도 구별됩니다." },
-  { label: "dW = XᵀG", summary: "3×2 · 2×4 → 3×4", note: "X를 전치해야 맞닿는 축이 자료 수 2로 같아져 곱할 수 있습니다. 결과 3×4는 W와 같은 모양입니다. 자료 축이 합쳐져 사라집니다." },
-  { label: "db = G의 행 합", summary: "2×4 → 길이 4", note: "자료 축을 따라 더하면 길이 4가 남아 b와 같습니다." },
-  { label: "dX = GWᵀ", summary: "2×4 · 4×3 → 2×3", note: "이번에는 W를 전치해야 맞닿는 축이 출력 폭 4로 같아집니다. 결과 2×3은 X와 같고, 자료 행이 그대로 남습니다." },
+  { label: "세 배열의 모양", summary: "X 2×3 · W 3×4 · G 2×4", note: "B는 자료 수, D는 입력 폭, C는 출력 폭이다. 숫자가 서로 달라서 어느 축이 어느 축인지 칸만 세어도 구별된다." },
+  { label: "dW = XᵀG", summary: "3×2 · 2×4 → 3×4", note: "X를 전치해야 맞닿는 축이 자료 수 2로 같아져 곱할 수 있다. 결과 3×4는 W와 같은 모양이다. 자료 축이 합쳐져 사라진다." },
+  { label: "db = G의 행 합", summary: "2×4 → 길이 4", note: "자료 축을 따라 더하면 길이 4가 남아 b와 같다." },
+  { label: "dX = GWᵀ", summary: "2×4 · 4×3 → 2×3", note: "이번에는 W를 전치해야 맞닿는 축이 출력 폭 4로 같아진다. 결과 2×3은 X와 같고, 자료 행이 그대로 남는다." },
 ];
 
 function Matrix({ rows, cols, name, color, shape }: { rows: number; cols: number; name: string; color: string; shape?: string }) {
@@ -42,8 +42,8 @@ export default function ShapeContractViz() {
   return (
     <SceneShell
       eyebrow="모양으로 확인"
-      title="결과 모양이 원래 변수와 같아지는 자리에 전치가 들어갑니다"
-      description="칸 하나가 배열의 숫자 하나입니다. 작은 정방행렬에서는 전치 위치가 눈에 띄지 않으므로 자료 2개, 입력 폭 3, 출력 폭 4로 골랐습니다(가정)."
+      title="결과 모양이 원래 변수와 같아지는 자리에 전치가 들어간다"
+      description="칸 하나가 배열의 숫자 하나다. 작은 정방행렬에서는 전치 위치가 눈에 띄지 않으므로 자료 2개, 입력 폭 3, 출력 폭 4로 골랐다(가정)."
       ariaLabel="X, W, G의 모양과 세 gradient의 모양 대조"
       scenes={SCENES}
       render={(active) => (
