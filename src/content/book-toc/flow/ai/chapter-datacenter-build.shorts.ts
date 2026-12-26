@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 4부 46장 AI 데이터센터를 짓는다) 흐름. 4부 그림의 셋째 칸(C0·R1) 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로가 "2권 추론 › 운영 › 센터 짓기"다.
+ * 장 층(2권 4부 15장 AI 데이터센터를 짓는다) 흐름. 4부 그림의 셋째 칸(C0·R1) 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로가 "2권 추론 › 운영 › 센터 짓기"다.
  * 장면 i ↔ 본문 절(맨 앞 도입 장면은 target null): 15.1 gpu/dc-ai-build-korea-map, 15.2 gpu/dc-site-tier-telecom-entry, 15.3 gpu/dc-floor-load-structure,
  * 15.4 gpu/dc-liquid-cooling-building-retrofit, 15.5 gpu/dc-water-use-cooling, 15.6 gpu/dc-rack-hvdc-power, 15.7 gpu/dc-construction-commissioning.
  * 주인공은 ‘AI 랙 한 대’(요청이 돌 장비)이고, 글 칸은 시계 방향으로 굽는 한 길(C1·R0 → C1·R1 → C0·R1 → C0·R2 → C1·R2 → C1·R3 → C0·R3)에 놓는다.
@@ -34,7 +34,7 @@ function scene(active: number, rackRole: string) {
 
 export const DATACENTER_BUILD_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-dc-build",
-  tag: "46장 센터 짓기",
+  tag: "15장 센터 짓기",
   question: "AI 랙은 건물에 뭘 바랄까?",
   scenes: [
     {

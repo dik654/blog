@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-liquid-cooling-building-retrofit(46장 15.4절). 장 흐름의 "액체 냉각" 칸(C0·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-liquid-cooling-building-retrofit(15장 15.4절). 장 흐름의 "액체 냉각" 칸(C0·R2)을 확대한 그림이다.
  * 무대 틀: 주인공 "AI 랙 한 대"(C0·R0)와 "액체 냉각" 칸은 장 그림과 같은 자리다.
  * 숫자는 모두 글에 있는 값이다. 100kW와 온도차 10K는 가정, 115·17kW는 공급자 한 곳의 사양이다.
  */

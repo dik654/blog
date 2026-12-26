@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-grid-impact-assessment-korea(2권 4부 47장). 장 층(chapter:datacenter-korea)의 "전력 심사" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-grid-impact-assessment-korea(2권 4부 16장). 장 층(chapter:datacenter-korea)의 "전력 심사" 칸(C1·R0)을 확대한 그림이다.
  * 계약은 .ops-logs/flow_ch47_contract.md. 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 C0·R0에 있고, 첫 장면은 장 그림의 "전력 심사" 장면 상태에서 시작한다.
  * 본문 절(10개, 순서 그대로): 위 주석의 목록과 같다. 확인한 것(sources)·예측 질문 끝 절은 장면이 없다.
  * 숫자는 모두 글에 있는 값이다. 110%는 설명용 가정, 90MW·45MW와 678건은 보도 기준이다.
@@ -71,7 +71,7 @@ function scene(i: number, label: string, title: string, subtitle: string, reqRol
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dc-grid",
-  tag: "47장 전력 심사",
+  tag: "16장 전력 심사",
   question: "10MW 이상 전기는 어떻게?",
   scenes: [
     scene(0, "90MW", "90MW 건물에 계약은 45MW였다", "1절 · 건물보다 늦는 전기", "전기가 먼저", "**요청 하나**를 받을 전기가 **계약 전력**에서 막힌다", "요청 하나를 처리할 센터는 전기가 먼저다. 보도에 따르면 90MW로 지은 평촌의 센터가 계약 전력은 45MW만 받았고, 10MW 이상은 전력 심사를 거쳐야 한다.", ["요청 하나", "계약 전력", "전력 심사"]),

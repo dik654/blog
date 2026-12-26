@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 2부 37장 서버 안의 길) 흐름. 부 층 37장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › GPU 여러 장 › 서버 안"이다.
+ * 장 층(2권 2부 6장 서버 안의 길) 흐름. 부 층 6장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › GPU 여러 장 › 서버 안"이다.
  * 장면 i ↔ 본문 절: 장면 2 = gpu/gpu-interconnects (장면 1 도입, 장면 3 정리, 둘 다 target null). 본문 절 글이 하나라 장면은 셋이다.
  * 숫자는 해당 글의 (가정) 사례와 raw 상한 계산 값이다.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
@@ -14,7 +14,7 @@ const PATH = (role: string, tone: ShortNode["tone"]): ShortNode => N("path", "GP
 
 export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-inside-server",
-  tag: "37장 서버 안",
+  tag: "6장 서버 안",
   question: "어느 선로를 지날까?",
   scenes: [
     {

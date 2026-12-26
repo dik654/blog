@@ -5,7 +5,7 @@ import type { ShortDiagram, ShortExplainerSpec, ShortNode, ShortPulseKind } from
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/continuous-batching-step-anatomy(2권 1부 33장 2.2절). 장 층(chapter:inside-one-step)의
+ * 글 머리 큰 그림: ai/continuous-batching-step-anatomy(2권 1부 2장 2.2절). 장 층(chapter:inside-one-step)의
  * "스텝 배정" 칸(C1·R1)을 확대한 그림이다. 장면 i ↔ 본문 절 순서는 파일 맨 위에 적었다.
  * 무대 틀: 요청 하나(글의 새 요청 C, 분홍 원)는 C0·R0, 함께 도는 진행 중 요청은 C1·R2에 둔다. 장마다 달라지는 상자만 덧붙인다.
  * 숫자는 모두 글에 있는 설명용 가정 값이다.

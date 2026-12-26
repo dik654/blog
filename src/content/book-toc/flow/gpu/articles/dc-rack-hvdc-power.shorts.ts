@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-rack-hvdc-power(46장 15.6). 장 층(chapter:datacenter-build)의 "직류 전력" 칸(C1·R3)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-rack-hvdc-power(15장 15.6). 장 층(chapter:datacenter-build)의 "직류 전력" 칸(C1·R3)을 확대한 그림이다.
  * 주인공 "AI 랙 한 대"는 장 그림과 같은 자리(C0·R0)에 있고, 그 랙에 전기를 나르는 길이 절을 따라 바뀐다.
  * 숫자는 모두 글에 있는 값이다. 1MW·모선 저항 0.1mΩ은 가정, 54V 한계·45%·30%는 공급자 주장이다.
  */
@@ -13,7 +13,7 @@ const RACK = (role: string): ShortNode => N("rack", "AI 랙 한 대", role, C[0]
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dc-hvdc",
-  tag: "46장 직류 전력",
+  tag: "15장 직류 전력",
   question: "1MW 랙, 전기는 어떻게?",
   scenes: [
     {

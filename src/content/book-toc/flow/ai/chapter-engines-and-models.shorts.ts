@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortMark, ShortNode } from "../../../../compo
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 2권 4부 49장 ‘다른 엔진과 특정 모델’ 흐름. 부 그림 49장 칸(C1·R2)의 확대다: zoom.origin이 그 칸 가운데(222, 173)이다.
+ * 2권 4부 18장 ‘다른 엔진과 특정 모델’ 흐름. 부 그림 18장 칸(C1·R2)의 확대다: zoom.origin이 그 칸 가운데(222, 173)이다.
  * 장면 i ↔ 본문 절: 49.1 inference-engine-design-axes (앞은 도입, 뒤는 정리이고 둘 다 target null).
  * 사례 글은 1차 범위에서 그리지 않는다. 갈라지는 칸은 .ops-logs/flow_ch49_contract.md에 적었다.
  * 숫자는 49.1 글의 설명용 가정(KV 공간 4,096칸, 입력 200·상한 1,000)에서 나온 값이다. SGLang은 첫 판정 값이다.
@@ -15,7 +15,7 @@ const LINE = (y: number, text: string, tone: ShortMark["tone"] = "muted"): Short
 
 export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-engines",
-  tag: "49장 엔진",
+  tag: "18장 엔진",
   question: "같은 요청, 왜 다를까?",
   scenes: [
     {

@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 4부 45장 운영 중 GPU가 죽을 때) 흐름. 4부 그림의 둘째 칸(C1·R0) 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › 운영 › GPU 고장"이다.
+ * 장 층(2권 4부 14장 운영 중 GPU가 죽을 때) 흐름. 4부 그림의 둘째 칸(C1·R0) 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › 운영 › GPU 고장"이다.
  * 장면 i ↔ 본문 절: 14.1 gpu/gpu-node-failure-triage-and-ettr (맨 앞 도입과 맨 뒤 마무리 장면은 target null).
  * 주인공은 ‘학습 작업’(GPU 128장, 설명용 가정)이다. 근거 글이 학습 작업 기준이라 앞 장의 요청 하나를 억지로 끌어오지 않는다.
  * 숫자는 모두 해당 글에 있는 값이다. 16대·Xid 79, 손실 45분·10분과 ETTR 0.71·0.92는 글의 가정 또는 가정으로 계산한 값이고, 평균 고장 간격 1.8시간은 Meta의 외삽값이다.
@@ -30,7 +30,7 @@ function scene(active: number, roles: Partial<Record<number, string>> = {}) {
 
 export const NODE_FAILURES_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-node-fail",
-  tag: "45장 GPU 고장",
+  tag: "14장 GPU 고장",
   question: "GPU 한 장이 죽으면?",
   scenes: [
     {

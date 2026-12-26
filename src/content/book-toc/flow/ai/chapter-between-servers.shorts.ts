@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../comp
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 2부 39장 between-servers, 서버 사이의 길) 흐름. 부 층의 39장 칸(C0·R2)의 확대다: zoom.origin (66, 173).
+ * 장 층(2권 2부 8장 between-servers, 서버 사이의 길) 흐름. 부 층의 8장 칸(C0·R2)의 확대다: zoom.origin (66, 173).
  * 장면 i ↔ 본문 절: 8.1 hw-network, 8.2 rdma-roce, 8.3 roce-congestion-host-vs-switch, 8.4 gpu-collective-network
  * (맨 앞 장면은 도입, target null). 사례 글(혼잡 신호, ECMP, 이더넷 사례, B300 무스위치)은 주 흐름에 넣지 않았다.
  * 숫자는 해당 글의 값이며 "(가정)" 사례와 그 계산이다. 절마다 사례가 달라 주인공은 "메시지 하나"로 묶는다.
@@ -29,7 +29,7 @@ function diagram(label: string, role: string, active: number | null, value?: str
 
 export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-between-srv",
-  tag: "39장 서버 사이",
+  tag: "8장 서버 사이",
   question: "서버를 넘으면 무엇이 느려질까?",
   scenes: [
     {

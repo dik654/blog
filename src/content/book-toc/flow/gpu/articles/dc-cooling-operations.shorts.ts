@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode, ShortPulseKind } from "../../../../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-cooling-operations(통산 48장). 장 층(chapter:datacenter-operations)의 "냉각 운영" 칸(C0·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-cooling-operations(2권 17장). 장 층(chapter:datacenter-operations)의 "냉각 운영" 칸(C0·R1)을 확대한 그림이다.
  * 주인공 "400kW 방의 열"은 C0·R0에 있고 역할 문구만 바뀐다. 열과 값은 하늘색 네모(payload), 제어는 분홍 원(request)이다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "센터 운영", "냉각 운영"], origin: { x: 66, y: 99 } } as const;
@@ -43,7 +43,7 @@ function scene(
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-dc-cooling",
-  tag: "48장 냉각 운영",
+  tag: "17장 냉각 운영",
   question: "냉각이 멈추면 몇 분?",
   scenes: [
     scene("사고", "냉동기가 서면 열은 방에 남는다", "1절 · 2008년의 사고", "빠질 곳이 없음",

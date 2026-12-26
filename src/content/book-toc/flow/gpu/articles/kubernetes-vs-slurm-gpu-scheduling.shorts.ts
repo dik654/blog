@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/kubernetes-vs-slurm-gpu-scheduling. 42장 흐름의 "스케줄러" 칸(222, 25) 확대다.
+ * 글 머리 큰 그림: gpu/kubernetes-vs-slurm-gpu-scheduling. 11장 흐름의 "스케줄러" 칸(222, 25) 확대다.
  * 장면 1 overview, 장면 2 black-box, 장면 3 case, 장면 4 picture, 장면 5 need,
  * 장면 6 names, 장면 7 mechanism, 장면 8 source, 장면 9 comparison, 장면 10 limits.
  * 16노드·8노드 작업 네 개는 본문의 설명용 가정 값이다. 도입(두 대씩)과 case(한 대씩)는 섞지 않는다.

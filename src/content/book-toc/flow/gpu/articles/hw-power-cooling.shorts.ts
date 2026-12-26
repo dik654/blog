@@ -3,8 +3,8 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/hw-power-cooling(2권 3부 40장 둘째 글). 장 층(chapter:before-delivery)의 "전력·냉각" 칸(C1·R1)을 확대한 그림이다.
- * 장면 i ↔ 본문 절(13개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs 의 40장 계약.
+ * 글 머리 큰 그림: gpu/hw-power-cooling(2권 3부 9장 둘째 글). 장 층(chapter:before-delivery)의 "전력·냉각" 칸(C1·R1)을 확대한 그림이다.
+ * 장면 i ↔ 본문 절(13개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs 의 9장 계약.
  * 무대 틀: 요청 하나(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 첫 장면은 장 층의 전력·냉각 칸에서 확대해 들어온다.
  * 숫자는 모두 글에 있는 값이다(10.5kW·12kW 사건은 가정): 입력 2 kW ≈ 열 2 kW, 남은 허용 12 kW − p95 10.5 kW = 1.5 kW, ΔT 10 K면 공기 약 0.199 kg/s, PUE 1.3.
  */

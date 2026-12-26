@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 4부 17장 데이터센터 운영, 통산 48장) 흐름. 부 층 4부의 17장 상자(C0·R2)를 확대한 것이다: zoom.origin이 그 상자 가운데(66, 173)다.
+ * 장 층(2권 4부 17장 데이터센터 운영) 흐름. 부 층 4부의 17장 상자(C0·R2)를 확대한 것이다: zoom.origin이 그 상자 가운데(66, 173)다.
  * 장면 i ↔ 본문 절: 17.1 dc-power-intake-path, 17.2 dc-power-usage-billing, 17.3 dc-cooling-operations,
  * 17.4 dc-rack-floor-practice, 17.5 dc-incident-response (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 글의 값이고, 가정·예시값은 narration에 밝힌다. 다섯 글의 사례는 서로 다른 방과 사건이다.

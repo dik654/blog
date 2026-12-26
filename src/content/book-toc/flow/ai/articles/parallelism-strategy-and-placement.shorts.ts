@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/parallelism-strategy-and-placement(2권 2부 36장 5.2절). 장 층(chapter:split-across-gpus)의 "배치 고르기" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/parallelism-strategy-and-placement(2권 2부 5장 5.2절). 장 층(chapter:split-across-gpus)의 "배치 고르기" 칸(C1·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(6개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs/flow_ch36_contract.md의 5.2.
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고 "배치 고르기" 칸도 장 층과 같은 자리다.
  * 숫자는 모두 글에 있는 값이다: 70B FP16 140 GB, 80 GB GPU 8장 node 두 대, decode batch 64, 900 GB/s · 50 GB/s,
@@ -21,7 +21,7 @@ const BOTTOM = (label: string, role: string, x: number, tone: ShortNode["tone"] 
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "head-placement",
-  tag: "36장 배치",
+  tag: "5장 배치",
   question: "16장을 어떻게 놓을까?",
   scenes: [
     {

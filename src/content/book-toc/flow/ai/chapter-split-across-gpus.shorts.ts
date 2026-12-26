@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 2부 36장 여러 GPU로 나눈다) 흐름. 부 층 36장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › GPU 여러 장 › 나누기"이다.
+ * 장 층(2권 2부 5장 여러 GPU로 나눈다) 흐름. 부 층 5장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › GPU 여러 장 › 나누기"이다.
  * 장면 i ↔ 본문 절: 5.1 tensor-and-pipeline-parallel-inference, 5.2 parallelism-strategy-and-placement (맨 앞 장면은 도입, target null).
  * 숫자는 해당 절 글의 계산 예시 값이다.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
@@ -15,7 +15,7 @@ const PLACE = (role: string, tone: ShortNode["tone"]): ShortNode => N("place", "
 
 export const SPLIT_ACROSS_GPUS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-split-gpus",
-  tag: "36장 나누기",
+  tag: "5장 나누기",
   question: "모델을 어떻게 나눌까?",
   scenes: [
     {

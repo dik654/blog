@@ -3,7 +3,7 @@ import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../..
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/model-sleep-wake-and-load-time(2권 4부 44장 44.6절). 장 층(chapter:operate-serving)의 "재우기" 칸(C1·R3)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/model-sleep-wake-and-load-time(2권 4부 13장 44.6절). 장 층(chapter:operate-serving)의 "재우기" 칸(C1·R3)을 확대한 그림이다.
  * 질문 하나: 내려 둔 모델을 부른 요청은 언제 답을 받나. 구체물: 요청 하나(분홍 원, C0·R0)와 옮겨지는 16 GB 가중치(하늘색 네모).
  * 오른쪽 열은 올라오는 길(원격 → 디스크 → CPU 메모리 → GPU)이고 왼쪽 열은 읽는 방식·다른 서버·서버 고르기다.
  * 숫자는 모두 글에 있는 값(설명용 가정)이다.

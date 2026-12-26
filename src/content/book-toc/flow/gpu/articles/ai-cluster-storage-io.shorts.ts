@@ -2,12 +2,12 @@ import type { ShortExplainerSpec } from "../../../../../components/viz/short-exp
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 // 장면 1 overview, 2 black-box, 3 case, 4 picture, 5 need, 6 names, 7 mechanism, 8 source, 9 comparison, 10 limits
-// 장 흐름(42장)의 "스토리지" 칸을 확대한 그림이다. 첫 장면은 장 그림의 저장 장면 상태에서 시작한다.
+// 장 흐름(11장)의 "스토리지" 칸을 확대한 그림이다. 첫 장면은 장 그림의 저장 장면 상태에서 시작한다.
 const ZOOM = { path: ["2권 추론", "클러스터", "고르기", "저장"], origin: { x: 222, y: 99 } } as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-storage-io",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "어디까지가 저장 완료?",
   scenes: [
     {

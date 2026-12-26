@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode, ShortPulse } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/b300-rack-power-cooling. 장 층(2권 3부 43장 시설·검수)의 "전력·냉각" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/b300-rack-power-cooling. 장 층(2권 3부 12장 시설·검수)의 "전력·냉각" 칸(C1·R0)을 확대한 그림이다.
  * 무대 틀: 주인공 "요청 하나"(분홍 원)는 장 그림과 같은 자리(C0·R0)에 있고, 그 요청을 처리할 서버 16대의 전력을 따라간다.
  * 숫자는 모두 글에 있는 값이다. 질문 하나: 고른 서버 16대를 랙에서 켜고 식힐 수 있는가?
  */

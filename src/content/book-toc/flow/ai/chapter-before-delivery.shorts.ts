@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 3부 40장 장비를 들이기 전에 확인한다) 흐름. 부 층 40장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › 클러스터 › 들이기 전"이다.
+ * 장 층(2권 3부 9장 장비를 들이기 전에 확인한다) 흐름. 부 층 9장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › 클러스터 › 들이기 전"이다.
  * 장면 i ↔ 본문 글: gpu/datacenter-site-readiness, gpu/hw-power-cooling (맨 앞 장면은 도입, target null).
  * 숫자는 해당 글의 설명용 가정 값이다.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
@@ -15,7 +15,7 @@ const POWER = (role: string, tone: ShortNode["tone"]): ShortNode => N("power", "
 
 export const BEFORE_DELIVERY_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-before-deliv",
-  tag: "40장 들이기 전",
+  tag: "9장 들이기 전",
   question: "오기 전에 뭘 확인하나?",
   scenes: [
     {

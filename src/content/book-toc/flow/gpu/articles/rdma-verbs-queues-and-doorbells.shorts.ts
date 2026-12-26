@@ -4,7 +4,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/rdma-verbs-queues-and-doorbells. 38장 장 흐름의 "큐·초인종" 칸(C1·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/rdma-verbs-queues-and-doorbells. 7장 장 흐름의 "큐·초인종" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 "버퍼 하나"(id req, 분홍, C0·R0, 속이 빈 원)는 장 층과 같고, 이 글에서는 4KiB RDMA 쓰기 한 번이다.
  * 숫자는 모두 글에 있는 값이며 설명용 가정과 그 계산이다. 상자 자리는 모든 장면에서 같다.
  */

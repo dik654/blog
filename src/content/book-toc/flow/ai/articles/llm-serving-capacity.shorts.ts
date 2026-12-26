@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/llm-serving-capacity(2권 1부 32장 32.5절). 장 층(chapter:run-measure-size)의 "요청 수용량" 칸(C1·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/llm-serving-capacity(2권 1부 1장 32.5절). 장 층(chapter:run-measure-size)의 "요청 수용량" 칸(C1·R2)을 확대한 그림이다.
  * 장면 i ↔ 본문 절: 위 주석의 목록과 같다. 장 계약은 .ops-logs/flow_ch32_contract.md의 32.5.
  * 무대 틀: 주인공 "요청 하나"(분홍 원)는 장 층과 같은 자리(C0·R0)이고 "요청 수용량" 칸도 장 층의 자리(C1·R2)를 지킨다.
  * 숫자는 모두 글의 (가정) 값이다: KV 예산 80 GiB, 최대 65,536 token, 880 KiB/token → 95,325 token, 1.45×, 회수 13.84×.

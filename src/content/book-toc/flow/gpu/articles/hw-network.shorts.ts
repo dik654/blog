@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/network(카탈로그 route gpu/hw-network). 39장 between-servers 장 그림의 "망 기초" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/network(카탈로그 route gpu/hw-network). 8장 between-servers 장 그림의 "망 기초" 칸(C1·R0)을 확대한 그림이다.
  * 주인공 "메시지 하나"는 장 그림과 같은 이름·자리(C0·R0)·색(accent, request 점)이다.
  * 질문 하나: 얼마를 보내고 어디서 막힐까? 숫자는 글의 값이며 400→100Gb/s 협상과 80GB·1.1초는 (가정)이다.
  */

@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 2권 4부 44장 ‘부하 시험·비용·라우팅·장애’ 흐름. 부 그림 44장 칸(C1·R0)의 확대다: zoom.origin이 그 칸 가운데(222, 25)이다.
+ * 2권 4부 13장 ‘부하 시험·비용·라우팅·장애’ 흐름. 부 그림 13장 칸(C1·R0)의 확대다: zoom.origin이 그 칸 가운데(222, 25)이다.
  * 장면 i ↔ 본문 절: 44.1 llm-serving-ops, 44.2 serving-benchmark-methodology, 44.3 inference-cost-and-capacity-planning,
  * 44.4 inference-failure-absorption, 44.5 batch-inference-lane-and-shared-pool, 44.6 model-sleep-wake-and-load-time (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 절 글의 값(설명용 가정)이다. 글마다 예시가 달라 요청 하나의 역할 문구도 그 글의 것을 쓴다.
@@ -37,7 +37,7 @@ function at(step: number, request: string) {
 
 export const OPERATE_SERVING_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-operate",
-  tag: "44장 운영",
+  tag: "13장 운영",
   question: "약속한 지연을 지키려면?",
   scenes: [
     {

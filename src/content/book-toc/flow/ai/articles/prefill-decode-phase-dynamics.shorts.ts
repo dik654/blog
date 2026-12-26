@@ -45,7 +45,7 @@ const run = (role: string): Cell => ["run", "한 번의 실행", role];
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-prefill-dec",
-  tag: "33장 읽기·생성",
+  tag: "2장 읽기·생성",
   question: "긴 입력은 몇 칸씩 넣을까?",
   scenes: [
     {

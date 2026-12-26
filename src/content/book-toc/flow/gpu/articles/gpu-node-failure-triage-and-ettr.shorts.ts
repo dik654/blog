@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/gpu-node-failure-triage-and-ettr. 45장 흐름의 "고장 복구" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/gpu-node-failure-triage-and-ettr. 14장 흐름의 "고장 복구" 칸(C1·R0)을 확대한 그림이다.
  * 주인공 ‘학습 작업’은 모든 장면에서 같은 자리(C0·R0)·같은 색이고, 장 그림의 칸 이름을 그대로 쓴다.
  * 숫자는 모두 글에 있는 값이다. 16대·8장·7번 노드 Xid 79, 127개 대 1개, 손실 45분·10분과 ETTR 0.71·0.92는 글의 가정 또는 가정으로 계산한 값이다.
  */

@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../comp
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 2부 38장 device-memory-path, 장치가 메모리와 데이터를 주고받는 길) 흐름. 부 층의 38장 칸(C0·R1)의 확대다: zoom.origin (66, 99).
+ * 장 층(2권 2부 7장 device-memory-path, 장치가 메모리와 데이터를 주고받는 길) 흐름. 부 층의 7장 칸(C0·R1)의 확대다: zoom.origin (66, 99).
  * 장면 i ↔ 본문 절: 7.1 device-addresses-and-pinning, 7.2 pcie-packets-and-links, 7.3 pcie-bar-mmio-dma,
  * 7.4 iommu-acs-and-device-isolation, 7.5 rdma-verbs-queues-and-doorbells, 7.6 gpudirect-rdma-address-path,
  * 7.7 device-io-path-diagnostics (맨 앞 장면은 도입, target null).
@@ -33,7 +33,7 @@ function diagram(label: string, role: string, active: number | null, value?: str
 
 export const DEVICE_MEMORY_PATH_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-device-path",
-  tag: "38장 장치 길",
+  tag: "7장 장치 길",
   question: "버퍼는 어떤 길로 NIC에 갈까?",
   scenes: [
     {

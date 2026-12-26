@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/datacenter-site-readiness(2권 3부 40장). 장 층 "현장 준비" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/datacenter-site-readiness(2권 3부 9장). 장 층 "현장 준비" 칸(C1·R0)을 확대한 그림이다.
  * 무대 틀: "서버 랙"이 왼쪽 위에 그대로 있고, 절을 지나며 막히는 곳과 확인 항목이 붙는다.
  * 숫자는 모두 글에 있는 값이다. 도입 수업 절의 (가정) 사례(1,800 kg · 허용 1,600 kg)와 본문 계산 예시(1,400 kg,
  * 0.6 m × 1.2 m = 0.72 m², 약 1,944 kg/m², 점당 350 kg)는 다른 가정이라 장면마다 각주로 가른다. 내진은 수평 0.8 g·수직 1.0 g.
@@ -58,7 +58,7 @@ function diagram(nodes: ShortNode[], links: { from: string; to: string }[], high
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-site-ready",
-  tag: "40장 현장 준비",
+  tag: "9장 현장 준비",
   question: "이 랙을 여기 놓을 수 있나?",
   scenes: [
     {

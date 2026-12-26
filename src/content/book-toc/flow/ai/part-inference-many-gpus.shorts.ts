@@ -28,9 +28,9 @@ export const INFERENCE_MANY_GPUS_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["요청 하나", "서버 안의 길", "장치의 길", "서버 사이 길"],
     },
     {
-      label: "36장",
+      label: "5장",
       title: "모델을 쪼갤지 복제할지 먼저 정한다",
-      subtitle: "다음 층에서 확대: 36장의 본문 절 두 개",
+      subtitle: "다음 층에서 확대: 5장의 본문 절 두 개",
       diagram: {
         nodes: [REQ("어느 GPU로 가나"), K1("accent"), K2(), K3(), K4()],
         edges: [{ from: "req", to: "c1" }],
@@ -43,9 +43,9 @@ export const INFERENCE_MANY_GPUS_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["나누기", "요청 하나"],
     },
     {
-      label: "37장",
+      label: "6장",
       title: "한 서버 안에서 GPU끼리 데이터를 주고받는다",
-      subtitle: "다음 층에서 확대: 37장의 본문 절 하나",
+      subtitle: "다음 층에서 확대: 6장의 본문 절 하나",
       diagram: {
         nodes: [REQ("GPU 사이를 건넘"), K1(), K2("accent"), K3(), K4()],
         edges: [{ from: "c1", to: "c2" }],
@@ -58,9 +58,9 @@ export const INFERENCE_MANY_GPUS_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["서버 안의 길", "요청 하나"],
     },
     {
-      label: "38장",
+      label: "7장",
       title: "장치가 메모리와 데이터를 주고받는 길을 연다",
-      subtitle: "다음 층에서 확대: 38장의 본문 절 일곱 개",
+      subtitle: "다음 층에서 확대: 7장의 본문 절 일곱 개",
       diagram: {
         nodes: [REQ("메모리를 건넘"), K1(), K2(), K3("accent", "주소·DMA·RDMA"), K4()],
         edges: [{ from: "c2", to: "c3" }],
@@ -73,9 +73,9 @@ export const INFERENCE_MANY_GPUS_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["장치의 길", "RDMA"],
     },
     {
-      label: "39장",
+      label: "8장",
       title: "서버를 넘는 통신은 망이 맡는다",
-      subtitle: "다음 층에서 확대: 39장의 본문 절 네 개",
+      subtitle: "다음 층에서 확대: 8장의 본문 절 네 개",
       diagram: {
         nodes: [REQ("다른 서버로"), K1(), K2(), K3(), K4("accent")],
         edges: [{ from: "c3", to: "c4" }],

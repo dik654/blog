@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 3부 42장 스케줄러·스토리지·노드를 고른다) 흐름. 부 층 42장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이다.
+ * 장 층(2권 3부 11장 스케줄러·스토리지·노드를 고른다) 흐름. 부 층 11장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이다.
  * 장면 i ↔ 본문 절: kubernetes-vs-slurm-gpu-scheduling, ai-cluster-storage-io (분류 gpu, 맨 앞 장면은 도입). 16노드 사례의 숫자는 두 글의 설명용 가정 값이다.
  * 무대 틀: 요청 하나는 부 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
  */
@@ -13,7 +13,7 @@ const A2 = (role: string, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id
 
 export const SCHEDULER_STORAGE_NODE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-sched-store",
-  tag: "42장 배치·저장",
+  tag: "11장 배치·저장",
   question: "일과 데이터는 어디로 가나?",
   scenes: [
     {
@@ -26,7 +26,7 @@ export const SCHEDULER_STORAGE_NODE_FLOW_SHORT: ShortExplainerSpec = {
         highlight: ["req"],
       },
       takeaway: "**요청 하나**는 **스케줄러**와 **스토리지**를 차례로 지난다",
-      narration: "41장에서 같은 조합의 노드 16대를 맞췄다. 이제 요청 하나가 어느 GPU 자리를 얻는지는 스케줄러가, 무엇을 읽고 어디에 저장하는지는 스토리지가 정한다.",
+      narration: "10장에서 같은 조합의 노드 16대를 맞췄다. 이제 요청 하나가 어느 GPU 자리를 얻는지는 스케줄러가, 무엇을 읽고 어디에 저장하는지는 스토리지가 정한다.",
       mentions: ["요청 하나", "스케줄러", "스토리지"],
     },
     {

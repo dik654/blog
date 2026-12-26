@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode, ShortPulseKind } from "../../../../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-rack-floor-practice(통산 48장). 장 층(chapter:datacenter-operations)의 "랙 앞 실무" 칸(C0·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-rack-floor-practice(2권 17장). 장 층(chapter:datacenter-operations)의 "랙 앞 실무" 칸(C0·R2)을 확대한 그림이다.
  * 주인공 "서버 32대"는 C0·R0에 있고 역할 문구만 바뀐다. 손길·제어는 분홍 원(request), 기록·값은 하늘색 네모(payload)다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "센터 운영", "랙 앞 실무"], origin: { x: 66, y: 173 } } as const;
@@ -43,7 +43,7 @@ function scene(
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-dc-rack",
-  tag: "48장 랙 앞 실무",
+  tag: "17장 랙 앞 실무",
   question: "랙 앞에서 왜 그럴까?",
   scenes: [
     scene("사고", "플러그를 뽑자 전국이 끊겼다", "1절 · 2008년의 사고", "손이 닿는 것",

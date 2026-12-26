@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/inference-failure-absorption(2권 4부 44장 44.4절). 장 층(chapter:operate-serving)의 "장애 흡수" 칸(C0·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/inference-failure-absorption(2권 4부 13장 44.4절). 장 층(chapter:operate-serving)의 "장애 흡수" 칸(C0·R2)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(7개, 순서 그대로): 위 주석의 목록과 같다. sources·prediction-questions는 공통 끝 절이라 뺐다.
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에서 출발해, GPU가 죽은 자리부터 흡수 장치를 차례로 만난다.
  * 숫자는 모두 글에 있는 값이다: 8대를 60퍼센트로 돌리다 한 대를 잃으면 68.6퍼센트, (가정) 잔액 100의 배정 40·30·30.

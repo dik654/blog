@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 3부 41장 요구사항을 장비 목록으로 바꾼다) 흐름. 부 층 41장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › 클러스터 › 장비 목록"이다.
+ * 장 층(2권 3부 10장 요구사항을 장비 목록으로 바꾼다) 흐름. 부 층 10장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › 클러스터 › 장비 목록"이다.
  * 장면 i ↔ 본문 글: gpu/ai-infrastructure-b300-128-blueprint, gpu/ai-cluster-software-compatibility (맨 앞 장면은 도입, target null).
  * 숫자는 해당 글의 설명용 가정 사례와 공개 기준 구성 값이다.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
@@ -15,7 +15,7 @@ const VER = (role: string, tone: ShortNode["tone"]): ShortNode => N("ver", "버�
 
 export const REQUIREMENTS_TO_BOM_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-req-bom",
-  tag: "41장 장비 목록",
+  tag: "10장 장비 목록",
   question: "장비를 어떻게 정하나?",
   scenes: [
     {

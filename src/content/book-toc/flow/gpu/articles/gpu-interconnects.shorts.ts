@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/gpu-interconnects(2권 2부 37장 6.1). 장 층(chapter:inside-server)의 "GPU 사이 길" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/gpu-interconnects(2권 2부 6장 6.1). 장 층(chapter:inside-server)의 "GPU 사이 길" 칸(C1·R0)을 확대한 그림이다.
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 그 요청의 버퍼가 길을 따라 확인·측정까지 간다.
  * 숫자는 모두 글에 있는 값이다((가정) 20µs·100µs, 63.0 GB/s, 50 GB/s, 17.0·21.5 ms).
  */
@@ -12,7 +12,7 @@ const N = (id: string, label: string, role: string, x: number, y: number, tone: 
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-gpu-link",
-  tag: "37장 GPU 사이 길",
+  tag: "6장 GPU 사이 길",
   question: "버퍼는 어느 길로 갈까?",
   scenes: [
     {

@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-colocation-due-diligence-ai(2권 4부 47장). 장 층(chapter:datacenter-korea)의 "센터 고르기" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-colocation-due-diligence-ai(2권 4부 16장). 장 층(chapter:datacenter-korea)의 "센터 고르기" 칸(C1·R1)을 확대한 그림이다.
  * 계약은 .ops-logs/flow_ch47_contract.md. 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 C0·R0에 있고, 첫 장면은 장 그림의 "센터 고르기" 장면 상태에서 시작한다.
  * 본문 절(9개, 순서 그대로): 위 주석의 목록과 같다. 확인한 것(sources)·예측 질문 끝 절은 장면이 없다.
  * 숫자는 모두 글에 있는 값이다. 100→80→50MW·384대·1,500kg·15% 등은 설명용 가정이다.
@@ -69,7 +69,7 @@ function scene(i: number, label: string, title: string, subtitle: string, reqRol
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dc-colo",
-  tag: "47장 센터 고르기",
+  tag: "16장 센터 고르기",
   question: "소개서를 어떻게 되물을까?",
   scenes: [
     scene(0, "100MW", "100MW라는 소개서가 먼저 온다", "1절 · MW의 종류", "AI 랙에 실림", "**요청 하나**를 실을 **소개서** **100MW**는 무엇일까", "요청 하나를 처리할 AI 랙을 넣으려면 센터 고르기에서 소개서의 100MW가 수전 용량인지 계약 전력인지 IT 부하인지부터 갈라야 한다.", ["요청 하나", "센터 고르기", "소개서", "100MW"]),

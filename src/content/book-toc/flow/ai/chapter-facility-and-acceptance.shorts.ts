@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 3부 43장 시설에 올리고 검수한다) 흐름. 부 층 43장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이다.
+ * 장 층(2권 3부 12장 시설에 올리고 검수한다) 흐름. 부 층 12장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이다.
  * 장면 i ↔ 본문 절: b300-rack-power-cooling, ai-infrastructure-commissioning-acceptance (분류 gpu, 맨 앞 장면은 도입). 전력은 공개 planning 값, 검수 수량은 글의 설명용 가정이다.
  * 무대 틀: 요청 하나는 부 층과 같은 자리(C0·R0)와 같은 분홍 원 점이다.
  */
@@ -13,7 +13,7 @@ const A2 = (role: string, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id
 
 export const FACILITY_AND_ACCEPTANCE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-facility",
-  tag: "43장 시설·검수",
+  tag: "12장 시설·검수",
   question: "넘겨받으려면 무엇을 보나?",
   scenes: [
     {

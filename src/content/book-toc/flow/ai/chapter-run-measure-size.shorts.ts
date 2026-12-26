@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 2권 1부 32장 ‘띄우고, 재고, 판단한다’ 흐름. 부 그림 32장 칸(C1·R0)의 확대다: zoom.origin이 그 칸 가운데(222, 25)이다.
+ * 2권 1부 1장 ‘띄우고, 재고, 판단한다’ 흐름. 부 그림 1장 칸(C1·R0)의 확대다: zoom.origin이 그 칸 가운데(222, 25)이다.
  * 장면 i ↔ 본문 절: 32.1 kv-cache-fundamentals, 32.2 vllm-serving, 32.3 serving-latency-metrics-and-slo,
  * 32.4 model-vram-budgeting, 32.5 llm-serving-capacity, 32.6 inference-optimization-layers (맨 앞 장면은 도입, target null).
  * 숫자는 모두 해당 절 글의 값이다. 글마다 예시가 달라 요청 하나의 역할 문구도 그 글의 것을 쓴다.
@@ -37,7 +37,7 @@ function at(step: number, request: string) {
 
 export const RUN_MEASURE_SIZE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-run-measure",
-  tag: "32장 측정",
+  tag: "1장 측정",
   question: "몇 명까지 받을 수 있나?",
   scenes: [
     {

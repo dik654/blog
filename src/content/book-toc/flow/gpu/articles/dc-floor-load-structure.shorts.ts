@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-floor-load-structure(46장 15.3절). 장 흐름(chapter-datacenter-build)의 "바닥 하중" 칸(C0·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-floor-load-structure(15장 15.3절). 장 흐름(chapter-datacenter-build)의 "바닥 하중" 칸(C0·R1)을 확대한 그림이다.
  * 무대 틀: 주인공 "AI 랙 한 대"(C0·R0)와 "바닥 하중" 칸은 장 그림과 같은 자리다.
  * 숫자는 모두 글에 있는 값이다. 랙 1,500kg과 통로 1.2m는 가정, 5~12kPa는 표준 해설 기사의 값이다.
  */

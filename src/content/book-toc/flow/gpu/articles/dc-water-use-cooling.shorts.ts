@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-water-use-cooling(46장 15.5). 장 층(chapter:datacenter-build)의 "냉각 물" 칸(C1·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-water-use-cooling(15장 15.5). 장 층(chapter:datacenter-build)의 "냉각 물" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 "AI 랙 한 대"는 장 그림과 같은 자리(C0·R0)에 있고, 랙에서 나온 열이 어디로 버려지는지를 절 순서로 따라간다.
  * 숫자는 모두 글에 있는 값이다: 20톤(overview, IT 10MW 가정), 1,488L·1,984L(small-case, C = 4 가정), 1.98L/kWh(wue).
  */
@@ -13,7 +13,7 @@ const RACK = (role: string): ShortNode => N("rack", "AI 랙 한 대", role, C[0]
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dc-water",
-  tag: "46장 냉각 물",
+  tag: "15장 냉각 물",
   question: "랙의 열, 물을 얼마나 쓸까?",
   scenes: [
     {

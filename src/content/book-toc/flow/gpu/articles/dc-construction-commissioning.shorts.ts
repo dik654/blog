@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-construction-commissioning(46장 15.7). 장 층(chapter:datacenter-build)의 "공사 일정" 칸(C0·R3)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-construction-commissioning(15장 15.7). 장 층(chapter:datacenter-build)의 "공사 일정" 칸(C0·R3)을 확대한 그림이다.
  * 주인공 "AI 랙 한 대"는 장 그림과 같은 자리(C0·R0)에 있고, 그 랙이 켜지기까지의 공사가 절을 따라 진행된다.
  * 숫자는 모두 글에 있는 값이다. 납기 24개월·건물 20개월·결선과 시운전 기간은 가정이다.
  */
@@ -13,7 +13,7 @@ const RACK = (role: string): ShortNode => N("rack", "AI 랙 한 대", role, C[0]
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-dc-cx",
-  tag: "46장 공사 일정",
+  tag: "15장 공사 일정",
   question: "AI 랙은 언제 켜질까?",
   scenes: [
     {

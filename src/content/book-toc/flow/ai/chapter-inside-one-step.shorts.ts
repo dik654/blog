@@ -55,7 +55,7 @@ function frame({ req, active, activeRole, other, detail, all }: Frame): ShortDia
 
 export const INSIDE_ONE_STEP_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-inside-step",
-  tag: "33장 한 스텝",
+  tag: "2장 한 스텝",
   question: "한 번의 계산은 누구 몫일까?",
   scenes: [
     {

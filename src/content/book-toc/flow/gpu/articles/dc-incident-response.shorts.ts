@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode, ShortPulseKind } from "../../../../
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-incident-response(통산 48장). 장 층(chapter:datacenter-operations)의 "장애 대응" 칸(C1·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-incident-response(2권 17장). 장 층(chapter:datacenter-operations)의 "장애 대응" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 "배터리 작업"(2025년 국정자원 랙 8개)은 C0·R0에 있고 역할 문구만 바뀐다. 사람의 손·연락은 분홍 원(request), 기록·값은 하늘색 네모(payload)다.
  */
 const ZOOM = { path: ["2권 추론", "운영", "센터 운영", "장애 대응"], origin: { x: 222, y: 173 } } as const;
@@ -43,7 +43,7 @@ function scene(
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-dc-incident",
-  tag: "48장 장애 대응",
+  tag: "17장 장애 대응",
   question: "순서는 왜 안 지켜졌나?",
   scenes: [
     scene("화재 밤", "순서는 종이에 있었고 지켜지지 않았다", "1절 · 2025년 대전", "랙 8개 이전",

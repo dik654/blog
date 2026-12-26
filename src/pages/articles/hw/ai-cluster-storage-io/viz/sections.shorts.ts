@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 export const STORAGE_OVERVIEW_SHORT: ShortExplainerSpec = {
   id: "st-fail",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "저장했는데 왜 못 살릴까?",
   scenes: [
     {
@@ -87,7 +87,7 @@ export const STORAGE_OVERVIEW_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_PATH_SHORT: ShortExplainerSpec = {
   id: "st-four",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "요청은 어디를 지나나?",
   scenes: [
     {
@@ -169,7 +169,7 @@ export const STORAGE_PATH_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_PLACE_SHORT: ShortExplainerSpec = {
   id: "st-place",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "다 가까이 두면?",
   scenes: [
     {
@@ -250,7 +250,7 @@ export const STORAGE_PLACE_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_LIVE_SHORT: ShortExplainerSpec = {
   id: "st-live",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "무엇이 살아남아야 하나?",
   scenes: [
     {
@@ -330,7 +330,7 @@ export const STORAGE_LIVE_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_NAME_SHORT: ShortExplainerSpec = {
   id: "st-name",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "역할의 이름은?",
   scenes: [
     {
@@ -416,7 +416,7 @@ export const STORAGE_NAME_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_TRACE_SHORT: ShortExplainerSpec = {
   id: "st-path",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "끝까지 어떻게 가나?",
   scenes: [
     {
@@ -499,7 +499,7 @@ export const STORAGE_TRACE_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_POC_SHORT: ShortExplainerSpec = {
   id: "st-poc",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "PoC에서 무엇을 묻나?",
   scenes: [
     {
@@ -581,7 +581,7 @@ export const STORAGE_POC_SHORT: ShortExplainerSpec = {
 
 export const STORAGE_PASS_SHORT: ShortExplainerSpec = {
   id: "st-restore",
-  tag: "42장 저장",
+  tag: "11장 저장",
   question: "언제 채택하나?",
   scenes: [
     {

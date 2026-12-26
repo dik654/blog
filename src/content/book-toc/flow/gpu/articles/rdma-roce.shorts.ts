@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/rdma-roce. 39장(between-servers) 흐름의 "RDMA·RoCE" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/rdma-roce. 8장(between-servers) 흐름의 "RDMA·RoCE" 칸(C1·R1)을 확대한 그림이다.
  * 주인공 "메시지 하나"(속이 빈 분홍 원)는 장 그림과 같은 자리(C0·R0)다. 사례는 (가정) 포트 ACTIVE인데 주소 불일치로 전송 실패.
  * 숫자는 모두 글에 있는 값이다: 400Gb/s, payload 0, 4KiB·R42, 10.20.30.1/30, 380Gb/s.
  */

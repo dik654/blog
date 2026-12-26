@@ -25,7 +25,7 @@ function diagram(nodes: ShortNode[], path: readonly (readonly [string, string])[
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-iommu",
-  tag: "38장 IOMMU",
+  tag: "7장 IOMMU",
   question: "장치 주소는 누가 검사할까?",
   scenes: [
     {

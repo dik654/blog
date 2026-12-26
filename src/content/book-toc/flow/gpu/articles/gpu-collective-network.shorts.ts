@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/gpu-collective-network. 39장(between-servers) 흐름의 "집합 통신" 칸(C0·R2)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/gpu-collective-network. 8장(between-servers) 흐름의 "집합 통신" 칸(C0·R2)을 확대한 그림이다.
  * 주인공 "메시지 하나"(속이 빈 분홍 원)는 장 그림과 같은 자리(C0·R0)다. 사례는 (가정) 16 rank all-reduce, rank 13이 2.2초.
  * 숫자는 모두 글에 있는 값이다: 16개, 0.2초, 2.2초, 400GB/s→750GB/s.
  */

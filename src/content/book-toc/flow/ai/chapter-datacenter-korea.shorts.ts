@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/s
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 층(2권 4부 47장 한국에서 짓고 계약한다) 흐름. 부 층의 이 장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이다.
+ * 장 층(2권 4부 16장 한국에서 짓고 계약한다) 흐름. 부 층의 이 장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이다.
  * 장면 i ↔ 본문 절(분류 gpu, 맨 앞 장면은 도입): dc-grid-impact-assessment-korea, dc-colocation-due-diligence-ai,
  * dc-korea-siting-permits-opposition, dc-korea-power-price-ppa-selfgen. 사례 글 두 편은 칸을 두지 않는다.
  * 숫자는 각 글의 값이다. 40MW의 연 532억 원은 글의 설명용 가정, 김포의 날짜는 보도 기준이다.
@@ -18,7 +18,7 @@ const COST = (role: string, tone: Tone = "muted"): ShortNode => ({ id: "cost", l
 
 export const DATACENTER_KOREA_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-dc-korea",
-  tag: "47장 한국 센터",
+  tag: "16장 한국 센터",
   question: "한국에 센터를 어떻게 세울까?",
   scenes: [
     {

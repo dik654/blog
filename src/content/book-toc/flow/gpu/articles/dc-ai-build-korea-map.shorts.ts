@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-ai-build-korea-map(2권 4부 46장 15.1). 장 층(chapter:datacenter-build)의 "한국 지도" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-ai-build-korea-map(2권 4부 15장 15.1). 장 층(chapter:datacenter-build)의 "한국 지도" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절: 위 주석의 목록과 같다.
  * 무대 틀: AI 랙 한 대(분홍 원이 출발)는 C0·R0, 한국 지도는 C1·R0에 모든 장면에서 있고, 그 절이 다루는 것 둘을 아래 줄에 놓는다.
  * 숫자는 모두 글에 있는 값이다. 랙 1.5t는 가정이다.

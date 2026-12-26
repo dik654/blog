@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: ai/tensor-and-pipeline-parallel-inference(2권 2부 36장 5.1). 장 층(chapter:split-across-gpus)의 "나누는 축" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: ai/tensor-and-pipeline-parallel-inference(2권 2부 5장 5.1). 장 층(chapter:split-across-gpus)의 "나누는 축" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(7개, 순서 그대로): 위 주석의 목록과 같다. 장 계약은 .ops-logs/flow_ch36_contract.md의 5.1.
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 같은 길(축 → 보내는 것 → 드는 값)에 축마다 다른 값이 들어간다.
  * 숫자는 모두 글에 있는 값이다.
@@ -32,7 +32,7 @@ function diagram(req: string, axis: Box, comm?: Box, cost?: Box, extra?: Box) {
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-tensor-pipe",
-  tag: "36장 나누는 축",
+  tag: "5장 나누는 축",
   question: "모델을 나누면 무엇이 오갈까?",
   scenes: [
     {

@@ -4,7 +4,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: hw/gpudirect-rdma-address-path(38장 장치 길, 7.6). 장 그림의 "GPUDirect" 칸(C1·R3)을 확대한 그림이다.
+ * 글 머리 큰 그림: hw/gpudirect-rdma-address-path(7장 장치 길, 7.6). 장 그림의 "GPUDirect" 칸(C1·R3)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(11개, 순서 그대로): 위 주석의 목록과 같다.
  * 주인공 "버퍼 하나"(분홍, C0·R0)는 장 그림과 같은 이름·자리이고, 이 글에서는 GPU 메모리의 1GiB 텐서다.
  * 숫자는 모두 글에 있는 값이며 64KiB 페이지·16GiB 창은 설명용 가정이다.

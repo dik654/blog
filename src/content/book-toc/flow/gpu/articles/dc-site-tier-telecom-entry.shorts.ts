@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/dc-site-tier-telecom-entry(2권 4부 46장 15.2). 장 층(chapter:datacenter-build)의 "터와 등급" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/dc-site-tier-telecom-entry(2권 4부 15장 15.2). 장 층(chapter:datacenter-build)의 "터와 등급" 칸(C1·R1)을 확대한 그림이다.
  * 장면 i ↔ 본문 절: 위 주석의 목록과 같다.
  * 무대 틀: AI 랙 한 대(분홍 원이 출발)는 C0·R0, 터와 등급은 C1·R0에 모든 장면에서 있고, 그 절이 다루는 것 둘을 아래 줄에 놓는다.
  * 숫자는 모두 글에 있는 값이다. 인허가 3개월, UPS 250kW, 경로 가용도 99.9%는 가정이다.

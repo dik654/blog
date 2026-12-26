@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short
  * 부 층(2권 3부 클러스터를 짓는다) 흐름. 권 층 3부 장면(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로가 "2권 추론 › 클러스터"이다.
  * 본문 대응: 책 목차 원장 3부의 네 장(before-delivery → requirements-to-bom → scheduler-storage-node → facility-and-acceptance)과 장 요약.
  * 무대 틀: 요청 하나는 위 층과 같은 자리(C0·R0)이고, 장 상자는 1·2부 그림과 같은 굽는 길(C1·R0, C1·R1, C0·R1, C0·R2)에 놓는다.
- * 네 장 칸의 가운데(40장 222·25, 41장 222·99, 42장 66·99, 43장 66·173)가 각 장 그림의 zoom.origin이다.
+ * 네 장 칸의 가운데(9장 222·25, 10장 222·99, 11장 66·99, 12장 66·173)가 각 장 그림의 zoom.origin이다.
  */
 const ZOOM = { path: ["2권 추론", "클러스터"], origin: { x: 66, y: 99 } } as const;
 const REQ = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "req", label: "요청 하나", role, x: C[0], y: R[0], tone });
@@ -29,9 +29,9 @@ export const INFERENCE_BUILD_CLUSTER_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["요청 하나", "클러스터", "들이기 전", "장비 목록", "고르기", "시설·검수"],
     },
     {
-      label: "40장",
+      label: "9장",
       title: "장비가 오기 전에 바닥·전력·냉각을 확인한다",
-      subtitle: "다음 층에서 확대: 40장의 본문 글 두 편",
+      subtitle: "다음 층에서 확대: 9장의 본문 글 두 편",
       diagram: {
         nodes: [REQ("놓을 자리 확인"), K1("accent"), K2(), K3(), K4()],
         edges: [{ from: "req", to: "c1" }],
@@ -44,9 +44,9 @@ export const INFERENCE_BUILD_CLUSTER_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["들이기 전", "요청 하나"],
     },
     {
-      label: "41장",
+      label: "10장",
       title: "돌릴 일에서 거꾸로 장비와 버전을 정한다",
-      subtitle: "다음 층에서 확대: 41장의 본문 글 두 편",
+      subtitle: "다음 층에서 확대: 10장의 본문 글 두 편",
       diagram: {
         nodes: [REQ("돌릴 일이 됨"), K1(), K2("accent", "장비와 버전"), K3(), K4()],
         edges: [{ from: "c1", to: "c2" }],
@@ -59,9 +59,9 @@ export const INFERENCE_BUILD_CLUSTER_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["장비 목록", "요청 하나", "버전"],
     },
     {
-      label: "42장",
+      label: "11장",
       title: "일을 나눠 주는 방식과 데이터 경로를 고른다",
-      subtitle: "다음 층에서 확대: 42장의 본문 글 두 편",
+      subtitle: "다음 층에서 확대: 11장의 본문 글 두 편",
       diagram: {
         nodes: [REQ("GPU를 배정받음"), K1(), K2(), K3("accent"), K4()],
         edges: [{ from: "c2", to: "c3" }],
@@ -74,9 +74,9 @@ export const INFERENCE_BUILD_CLUSTER_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["고르기", "요청 하나", "GPU"],
     },
     {
-      label: "43장",
+      label: "12장",
       title: "랙에 올리고 시험한 뒤에야 넘겨받는다",
-      subtitle: "다음 층에서 확대: 43장의 본문 글 두 편",
+      subtitle: "다음 층에서 확대: 12장의 본문 글 두 편",
       diagram: {
         nodes: [REQ("받을 준비 확인"), K1(), K2(), K3(), K4("accent")],
         edges: [{ from: "c3", to: "c4" }],

@@ -4,7 +4,7 @@ import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../c
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/ai-infrastructure-commissioning-acceptance(2권 3부 43장). 장 층(flow-facility)의 "검수" 칸(C1·R1)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/ai-infrastructure-commissioning-acceptance(2권 3부 12장). 장 층(flow-facility)의 "검수" 칸(C1·R1)을 확대한 그림이다.
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 이 요청을 받을 16노드의 검수 증거가 절을 지나며 바뀐다.
  * 숫자는 글에 있는 값(가정)이다: 16노드 × 4묶음 = 64개. 아래 "인수 서명" 상자는 거절에서 시작해 증거가 쌓이는 동안 대기한다.
  */

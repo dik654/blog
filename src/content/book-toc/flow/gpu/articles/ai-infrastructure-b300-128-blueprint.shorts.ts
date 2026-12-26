@@ -3,7 +3,7 @@ import type { ShortExplainerSpec, ShortNode } from "../../../../../components/vi
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 글 머리 큰 그림: gpu/ai-infrastructure-b300-128-blueprint. 장 층(41장 요구사항을 장비 목록으로)의 "설계와 BOM" 칸(C1·R0)을 확대한 그림이다.
+ * 글 머리 큰 그림: gpu/ai-infrastructure-b300-128-blueprint. 장 층(10장 요구사항을 장비 목록으로)의 "설계와 BOM" 칸(C1·R0)을 확대한 그림이다.
  * 장면 i ↔ 본문 절(10개, 순서 그대로): 위 주석의 목록과 같다.
  * 주인공 "요청 하나"(분홍 원)는 장 층과 같은 자리(C0·R0)에 있고, 이 글에서는 (가정) GPU 128개 주문 한 줄이 BOM 초안으로 바뀐다.
  */
