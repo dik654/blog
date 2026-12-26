@@ -2635,7 +2635,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Function",
     definition:
-      "허용된 입력 하나마다 출력 하나를 정하는 규칙이며, 신경망의 layer와 objective를 같은 입력–출력 언어로 표현합니다.",
+      "허용된 입력 하나마다 출력 하나를 정하는 규칙이며, 신경망의 layer와 objective를 같은 입력–출력 언어로 표현한다.",
     canonicalHref: "/cs/ai/math-functions-composition#overview",
   },
   "function-domain-codomain": {
@@ -2643,7 +2643,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Function domain · codomain contract",
     definition:
-      "함수가 허용하는 input 집합과 output을 놓는 선언 집합을 구분해, 함수 평가와 합성에서 값·dtype·shape가 연결 가능한지 판단하는 계약입니다.",
+      "함수가 허용하는 input 집합과 output을 놓는 선언 집합을 구분해, 함수 평가와 합성에서 값·dtype·shape가 연결 가능한지 판단하는 계약이다.",
     canonicalHref: "/cs/ai/math-functions-composition#shape",
   },
   "function-composition": {
@@ -2651,7 +2651,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Function composition",
     definition:
-      "한 함수의 출력을 다음 함수의 입력으로 이어 전체 변환을 만드는 연산이며, 여러 layer와 계산 그래프의 기본 구조입니다.",
+      "한 함수의 출력을 다음 함수의 입력으로 이어 전체 변환을 만드는 연산이며, 여러 layer와 계산 그래프의 기본 구조다.",
     canonicalHref: "/cs/ai/math-functions-composition#composition",
   },
   "mathematical-limit": {
@@ -2659,7 +2659,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Limit",
     definition:
-      "입력이 어떤 값에 한없이 가까워질 때 출력이 가까워지는 값을 다루며, 점 하나의 함수값과 주변의 행동을 구분합니다.",
+      "입력이 어떤 값에 한없이 가까워질 때 출력이 가까워지는 값을 다루며, 점 하나의 함숫값과 주변의 행동을 구분한다.",
     canonicalHref: "/cs/ai/math-functions-derivatives-gradients#overview",
   },
   "difference-quotient": {
@@ -2667,7 +2667,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Difference quotient",
     definition:
-      "서로 다른 두 input에서 생긴 output 차이를 input 차이로 나눠, 아직 유한한 구간에서 측정한 입력 1단위당 평균 변화율입니다.",
+      "서로 다른 두 입력에서 생긴 출력 차이를 입력 차이로 나눈, 아직 유한한 구간에서 측정한 입력 1단위당 평균 변화율이다.",
     canonicalHref: "/cs/ai/math-functions-derivatives-gradients#derivative",
   },
   derivative: {
@@ -2675,7 +2675,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Derivative",
     definition:
-      "한 점에서 입력 간격을 0으로 보낼 때 차분 몫이 수렴하면 그 극한으로 정의하는 순간 변화율입니다. 해당 점의 국소 기울기와 민감도를 나타내며 유한한 이동의 정확한 변화량과는 구별합니다.",
+      "한 점에서 입력 간격을 0으로 보낼 때 차분몫이 수렴하면 그 극한으로 정의하는 순간 변화율이다. 해당 점의 국소 기울기와 민감도를 나타내며 유한한 이동의 정확한 변화량과는 구별한다.",
     canonicalHref: "/cs/ai/math-functions-derivatives-gradients#derivative",
   },
   "local-linear-approximation": {
@@ -2683,7 +2683,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Local linear approximation",
     definition:
-      "미분 가능한 함수를 한 점 근처에서 derivative를 기울기로 하는 직선으로 근사하는 관점입니다.",
+      "미분 가능한 함수를 한 점 근처에서 미분계수를 기울기로 하는 직선으로 근사하는 관점이다.",
     canonicalHref:
       "/cs/ai/math-functions-derivatives-gradients#local-linearity",
   },
@@ -2693,7 +2693,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Chain rule",
     definition:
-      "합성 함수의 전체 derivative가 경로를 이루는 함수들의 local derivative 곱으로 계산된다는 정리입니다.",
+      "합성 함수의 전체 미분계수가 경로를 이루는 함수들의 국소 미분계수 곱으로 계산된다는 정리다.",
     canonicalHref: "/cs/ai/math-functions-derivatives-gradients#chain-rule",
   },
   "partial-derivative": {
@@ -2701,7 +2701,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Partial derivative",
     definition:
-      "입력이 여러 좌표일 때 나머지 좌표를 고정하고 한 좌표만 바꿔 측정한 local rate입니다.",
+      "입력이 여러 좌표일 때 나머지 좌표를 고정하고 한 좌표만 바꿔 측정한 국소 변화율이다.",
     canonicalHref: "/cs/ai/math-gradients-jacobians#overview",
   },
   "jacobian-matrix": {
@@ -2709,7 +2709,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Jacobian matrix",
     definition:
-      "벡터 함수의 각 출력 좌표를 각 입력 좌표로 편미분해 출력 행·입력 열로 배열한 행렬입니다. 함수가 전체적으로 미분 가능할 때 그 점의 국소 선형 근사를 나타냅니다. 편미분이 존재한다는 사실만으로 이 근사를 보장하지 않습니다.",
+      "벡터 함수의 각 출력 좌표를 각 입력 좌표로 편미분해 출력 행·입력 열로 배열한 행렬이다. 함수가 전체적으로 미분 가능할 때 그 점의 국소 선형 근사를 나타낸다. 편미분이 존재한다는 사실만으로 이 근사를 보장하지 않는다.",
     canonicalHref: "/cs/ai/math-gradients-jacobians#jacobian",
   },
   "jacobian-vector-product": {
@@ -2717,7 +2717,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Jacobian-vector product · JVP",
     definition:
-      "Jacobian 전체를 물질화하지 않고 input 방향 vector를 local linear map에 앞으로 통과시켜 그 방향의 output 변화 Jv를 계산하는 연산입니다.",
+      "야코비안 전체를 만들지 않고 입력 방향 벡터를 국소 선형 대응에 앞으로 통과시켜 그 방향의 출력 변화 Jv를 계산하는 연산이다.",
     canonicalHref: "/cs/ai/math-gradients-jacobians#jacobian",
   },
   "directional-derivative": {
@@ -2725,7 +2725,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Directional derivative",
     definition:
-      "여러 입력 좌표를 정해진 unit vector 방향으로 함께 움직일 때 함수가 변하는 local rate입니다.",
+      "여러 입력 좌표를 정해진 단위 벡터 방향으로 함께 움직일 때 함수가 변하는 국소 변화율이다.",
     canonicalHref: "/cs/ai/math-gradients-jacobians#gradient-direction",
   },
   subgradient: {
@@ -2733,7 +2733,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Subgradient",
     definition:
-      "매끈하지 않은 convex 함수의 한 점에서 함수를 아래에서 받치는 affine lower bound의 기울기이며, 가능한 값이 집합일 수 있습니다.",
+      "매끈하지 않은 볼록 함수의 한 점에서 함수를 아래에서 받치는 아핀 하한의 기울기이며, 가능한 값이 집합일 수 있다.",
     canonicalHref: "/cs/ai/math-functions-derivatives-gradients#nonsmooth",
   },
   exponentiation: {
@@ -3125,7 +3125,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Gradient",
     definition:
-      "실수값 함수의 각 입력 좌표에 대한 편미분을 모은 벡터입니다. 미분 가능하고 유클리드 길이로 방향을 비교할 때 0이 아닌 기울기는 가장 큰 국소 증가 방향이며 단위 방향과의 내적으로 방향미분을 얻습니다.",
+      "실수값 함수의 각 입력 좌표에 대한 편미분을 모은 벡터다. 미분 가능하고 유클리드 길이로 방향을 비교할 때 0이 아닌 기울기는 가장 큰 국소 증가 방향이며 단위 방향과의 내적으로 방향미분을 얻는다.",
     canonicalHref: "/cs/ai/math-gradients-jacobians#gradient-direction",
   },
   backpropagation: {
@@ -54621,7 +54621,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distillation-temperature-gradient-scale",
     relation: "prerequisite",
     reason:
-      "Temperature-softmax cross-entropy를 student logit으로 미분해 1/T² scale을 해석합니다.",
+      "온도를 둔 소프트맥스 교차엔트로피를 학생 로짓으로 미분해 1/T² 배율을 해석한다.",
   },
   {
     from: "temperature-soft-target",
@@ -54851,7 +54851,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "movement-pruning-score",
     relation: "prerequisite",
     reason:
-      "Fine-tuning loss의 weight gradient와 현재 weight를 결합해 task-adaptive movement 방향을 읽습니다.",
+      "미세조정 손실의 가중치 기울기와 현재 가중치를 결합해 과제에 적응하는 이동 방향을 읽는다.",
   },
   {
     from: "pruning-mask-sparsity",
@@ -56203,7 +56203,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "mathematical-limit",
     to: "convergent-power-series",
     relation: "prerequisite",
-    reason: "유한 부분합이 가까워지는 값을 무한급수의 값으로 정의합니다.",
+    reason: "유한 부분합이 가까워지는 값을 무한급수의 값으로 정의한다.",
   },
   {
     from: "complex-number",
@@ -56913,13 +56913,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "identity-residual-propagation",
     relation: "prerequisite",
     reason:
-      "Block Jacobian I+J_F와 여러 block의 backward product를 계산합니다.",
+      "블록 야코비안 I+J_F와 여러 블록의 역전파 곱을 계산한다.",
   },
   {
     from: "jacobian-matrix",
     to: "identity-residual-propagation",
     relation: "prerequisite",
-    reason: "Residual branch의 입력 민감도를 J_F로 나타냅니다.",
+    reason: "잔차 가지의 입력 민감도를 J_F로 나타낸다.",
   },
   {
     from: "convolution-spatial-geometry",
@@ -57101,14 +57101,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "initial-value-problem",
     relation: "prerequisite",
     reason:
-      "시간과 현재 state를 다음 순간의 변화율로 보내는 함수를 정의합니다.",
+      "시간과 현재 state를 다음 순간의 변화율로 보내는 함수를 정의한다.",
   },
   {
     from: "derivative",
     to: "initial-value-problem",
     relation: "prerequisite",
     reason:
-      "State trajectory의 순간 변화율을 differential equation으로 표현합니다.",
+      "상태 궤적의 순간 변화율을 미분방정식으로 표현한다.",
   },
   {
     from: "initial-value-problem",
@@ -57121,7 +57121,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "explicit-euler-method",
     relation: "prerequisite",
     reason:
-      "짧은 시간의 변화량을 현재 derivative와 step size의 곱으로 근사합니다.",
+      "짧은 시간의 변화량을 현재 미분계수와 스텝 크기의 곱으로 근사한다.",
   },
   {
     from: "vector-field-trajectory",
@@ -58098,7 +58098,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "functional-gradient-boosting",
     relation: "prerequisite",
     reason:
-      "Parameter coordinate 대신 prediction function value별 local loss direction을 사용합니다.",
+      "파라미터 좌표 대신 예측 함수값별 국소 손실 방향을 쓴다.",
   },
   {
     from: "decision-tree-piecewise-constant",
@@ -59064,7 +59064,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "deterministic-autoencoder-contract",
     relation: "prerequisite",
     reason:
-      "Encoder output을 decoder input으로 이어 하나의 reconstruction function을 만듭니다.",
+      "Encoder output을 decoder input으로 이어 하나의 reconstruction function을 만든다.",
   },
   {
     from: "parameterized-model",
@@ -59106,7 +59106,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reconstruction-objective",
     relation: "prerequisite",
     reason:
-      "Decoder의 reconstruction error를 latent와 encoder parameter까지 전달합니다.",
+      "디코더의 복원 오차를 잠재 변수와 인코더 파라미터까지 전달한다.",
   },
   {
     from: "eckart-young-theorem",
@@ -59501,73 +59501,73 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "function-mapping",
     relation: "constrains",
     reason:
-      "허용 input과 선언 output 집합이 함수가 정의되는 값·shape 경계를 정합니다.",
+      "허용 input과 선언 output 집합이 함수가 정의되는 값·shape 경계를 정한다.",
   },
   {
     from: "function-domain-codomain",
     to: "function-composition",
     relation: "constrains",
     reason:
-      "앞 함수의 output이 다음 함수의 domain에 들어가야 두 규칙을 합성할 수 있습니다.",
+      "앞 함수의 output이 다음 함수의 domain에 들어가야 두 규칙을 합성할 수 있다.",
   },
   {
     from: "function-mapping",
     to: "function-composition",
     relation: "produces",
-    reason: "앞 함수의 output을 다음 함수의 input으로 연결합니다.",
+    reason: "앞 함수의 output을 다음 함수의 input으로 연결한다.",
   },
   {
     from: "function-mapping",
     to: "mathematical-limit",
     relation: "prerequisite",
-    reason: "입력이 특정 값에 가까워질 때 함수 output의 행동을 관찰합니다.",
+    reason: "입력이 특정 값에 가까워질 때 함수 output의 행동을 관찰한다.",
   },
   {
     from: "mathematical-limit",
     to: "difference-quotient",
     relation: "prerequisite",
     reason:
-      "유한 간격에서 측정한 평균 변화율을 어느 값에 가까워지게 할지 limit으로 읽습니다.",
+      "유한 간격에서 측정한 평균 변화율을 어느 값에 가까워지게 할지 극한으로 읽는다.",
   },
   {
     from: "function-mapping",
     to: "difference-quotient",
     relation: "prerequisite",
     reason:
-      "두 input에 대한 function output을 빼야 유한 구간의 output 변화를 계산할 수 있습니다.",
+      "두 input에 대한 function output을 빼야 유한 구간의 output 변화를 계산할 수 있다.",
   },
   {
     from: "difference-quotient",
     to: "derivative",
     relation: "prerequisite",
     reason:
-      "Difference quotient의 입력 간격을 0에 가깝게 보내 local rate를 정의합니다.",
+      "차분몫의 입력 간격을 0에 가깝게 보내 국소 변화율을 정의한다.",
   },
   {
     from: "derivative",
     to: "local-linear-approximation",
     relation: "produces",
     reason:
-      "한 점의 derivative를 기울기로 사용해 주변의 작은 변화를 직선으로 근사합니다.",
+      "한 점의 미분계수를 기울기로 사용해 주변의 작은 변화를 직선으로 근사한다.",
   },
   {
     from: "function-composition",
     to: "chain-rule",
     relation: "prerequisite",
-    reason: "합성 함수의 중간값을 따라 local derivative를 연결합니다.",
+    reason: "합성 함수의 중간값을 따라 local derivative를 연결한다.",
   },
   {
     from: "derivative",
     to: "chain-rule",
     relation: "prerequisite",
-    reason: "각 함수의 local rate를 곱해 전체 합성 함수의 rate를 계산합니다.",
+    reason: "각 함수의 국소 변화율을 곱해 전체 합성 함수의 변화율을 계산한다.",
   },
   {
     from: "derivative",
     to: "partial-derivative",
     relation: "extends",
     reason:
-      "여러 좌표 중 하나만 움직이는 단변수 slice의 derivative로 확장합니다.",
+      "여러 좌표 중 하나만 움직이는 단변수 단면의 미분계수로 확장한다.",
   },
   {
     from: "coordinate-vector",
@@ -59580,20 +59580,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "partial-derivative",
     to: "gradient",
     relation: "produces",
-    reason: "모든 좌표별 partial derivative가 gradient의 성분이 됩니다.",
+    reason: "모든 좌표별 편미분이 기울기의 성분이 된다.",
   },
   {
     from: "partial-derivative",
     to: "jacobian-matrix",
     relation: "produces",
-    reason: "Output과 input coordinate의 모든 편미분을 행렬로 배열합니다.",
+    reason: "결과와 입력 좌표의 모든 편미분을 행렬로 배열한다.",
   },
   {
     from: "jacobian-matrix",
     to: "jacobian-vector-product",
     relation: "produces",
     reason:
-      "Jacobian이 나타내는 local linear map을 선택한 input direction vector에 적용합니다.",
+      "야코비안이 나타내는 국소 선형 대응을 선택한 입력 방향 벡터에 적용한다.",
   },
   {
     from: "coordinate-vector",
@@ -59607,21 +59607,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vector-jacobian-product",
     relation: "contrasts",
     reason:
-      "JVP는 input direction을 forward로 보내고 VJP는 output cotangent를 reverse로 보냅니다.",
+      "JVP는 입력 방향을 앞으로 보내고 VJP는 출력 공변 벡터를 거꾸로 보낸다.",
   },
   {
     from: "jacobian-matrix",
     to: "chain-rule",
     relation: "extends",
     reason:
-      "Vector-valued 합성 함수에서는 local derivative의 곱이 Jacobian matrix product로 확장됩니다.",
+      "벡터 값 합성 함수에서는 국소 미분계수의 곱이 야코비안 행렬 곱으로 확장된다.",
   },
   {
     from: "gradient",
     to: "directional-derivative",
     relation: "produces",
     reason:
-      "함수가 그 점에서 미분 가능할 때 기울기와 단위 방향의 내적으로 방향미분을 계산합니다. 편미분들의 존재만으로 이 등식을 보장하지 않습니다.",
+      "함수가 그 점에서 미분 가능할 때 기울기와 단위 방향의 내적으로 방향미분을 계산한다. 편미분들의 존재만으로 이 등식을 보장하지 않는다.",
   },
   {
     from: "dot-product",
@@ -59634,7 +59634,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "subgradient",
     relation: "extends",
     reason:
-      "표준 derivative가 없는 convex corner에서 가능한 지지 기울기의 집합으로 확장합니다.",
+      "표준 미분계수가 없는 볼록 모서리에서 가능한 지지 기울기의 집합으로 확장한다.",
   },
   {
     from: "scalar-quantity",
@@ -60120,7 +60120,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "optimization-objective",
     relation: "prerequisite",
     reason:
-      "Decision variable을 scalar score로 보내는 함수로 objective를 읽습니다.",
+      "Decision variable을 scalar score로 보내는 함수로 objective를 읽는다.",
   },
   {
     from: "optimization-objective",
@@ -60152,7 +60152,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gradient",
     to: "gradient-descent",
     relation: "prerequisite",
-    reason: "현재 위치에서 local descent direction을 정합니다.",
+    reason: "현재 위치에서 국소 하강 방향을 정한다.",
   },
   {
     from: "optimization-objective",
@@ -60239,7 +60239,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gradient",
     to: "stationary-point",
     relation: "evaluates",
-    reason: "Gradient가 0인 위치를 first-order stationary point로 판별합니다.",
+    reason: "기울기가 0인 위치를 1차 정류점으로 판별한다.",
   },
   {
     from: "stationary-point",
@@ -60274,27 +60274,27 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "step-activation",
     relation: "contrasts",
     reason:
-      "Step function은 threshold 밖에서 derivative가 0이고 threshold에서는 표준 derivative가 없습니다.",
+      "계단 함수는 임계값 밖에서 미분계수가 0이고 임계값에서는 표준 미분계수가 없다.",
   },
   {
     from: "subgradient",
     to: "relu-activation",
     relation: "prerequisite",
     reason:
-      "ReLU의 0에서 표준 derivative와 구현이 선택한 backward convention을 구분합니다.",
+      "ReLU의 0에서 표준 미분계수와 구현이 선택한 역전파 규약을 구분한다.",
   },
   {
     from: "chain-rule",
     to: "backpropagation",
     relation: "prerequisite",
     reason:
-      "Backpropagation은 계산 그래프의 local derivative를 chain rule로 재사용합니다.",
+      "역전파는 계산 그래프의 국소 미분계수를 연쇄법칙으로 재사용한다.",
   },
   {
     from: "function-composition",
     to: "computational-graph",
     relation: "produces",
-    reason: "합성 함수의 중간값과 dependency를 node와 edge로 드러냅니다.",
+    reason: "합성 함수의 중간값과 dependency를 node와 edge로 드러낸다.",
   },
   {
     from: "computational-graph",
@@ -60314,14 +60314,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reverse-mode-autodiff",
     relation: "prerequisite",
     reason:
-      "각 operation의 local derivative를 전체 loss derivative로 연결합니다.",
+      "각 연산의 국소 미분계수를 전체 손실의 미분계수로 연결한다.",
   },
   {
     from: "jacobian-matrix",
     to: "vector-jacobian-product",
     relation: "prerequisite",
     reason:
-      "명시적 Jacobian 전체 대신 현재 cotangent에 필요한 product만 계산합니다.",
+      "명시적 야코비안 전체 대신 현재 공변 벡터에 필요한 곱만 계산한다.",
   },
   {
     from: "vector-jacobian-product",
@@ -60375,7 +60375,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-intervention",
     relation: "prerequisite",
     reason:
-      "Clipping·scaling·optimizer regularization이 gradient 또는 update 경로의 서로 다른 지점에 개입합니다.",
+      "클리핑·스케일링·옵티마이저 정규화가 기울기 또는 갱신 경로의 서로 다른 지점에 개입한다.",
   },
   {
     from: "dot-product",
@@ -60450,13 +60450,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "backpropagation",
     to: "gradient",
     relation: "produces",
-    reason: "Chain rule로 각 parameter의 derivative를 계산합니다.",
+    reason: "연쇄법칙으로 각 파라미터의 미분을 계산한다.",
   },
   {
     from: "gradient",
     to: "optimizer-update",
     relation: "optimizes",
-    reason: "Optimizer가 gradient를 이용해 다음 θ를 정합니다.",
+    reason: "옵티마이저가 기울기를 이용해 다음 θ를 정한다.",
   },
   {
     from: "gradient-descent",
@@ -60976,14 +60976,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "recurrent-jacobian-product",
     relation: "prerequisite",
     reason:
-      "멀리 떨어진 state 사이의 derivative를 local transition Jacobian 합성으로 계산합니다.",
+      "멀리 떨어진 상태 사이의 미분계수를 국소 전이 야코비안의 합성으로 계산한다.",
   },
   {
     from: "jacobian-matrix",
     to: "recurrent-jacobian-product",
     relation: "prerequisite",
     reason:
-      "각 recurrent transition의 vector-to-vector local derivative를 matrix로 나타냅니다.",
+      "각 순환 전이의 벡터-벡터 국소 미분을 행렬로 나타낸다.",
   },
   {
     from: "bptt",
@@ -92871,7 +92871,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "chain-rule",
     to: "cbow-objective",
     relation: "prerequisite",
-    reason: "평균으로 들어간 각 출현의 계수 1/C가 역방향에도 필요합니다.",
+    reason: "평균으로 들어간 각 출현의 계수 1/C가 역방향에도 필요하다.",
   },
   {
     from: "expectation",
@@ -92925,7 +92925,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "chain-rule",
     to: "sgns-objective",
     relation: "prerequisite",
-    reason: "내적의 점수 오차를 두 표의 행에 돌려줍니다.",
+    reason: "내적의 점수 오차를 두 표의 행에 돌려준다.",
   },
   {
     from: "expectation",
@@ -92964,7 +92964,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "chain-rule",
     to: "fasttext-subword-embedding",
     relation: "prerequisite",
-    reason: "같은 공유 행의 출현 횟수를 평균 합성의 미분 계수에 반영합니다.",
+    reason: "같은 공유 행의 출현 횟수를 평균 합성의 미분 계수에 반영한다.",
   },
   {
     from: "fasttext-subword-embedding",
@@ -98706,7 +98706,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   },
   { from: "gaussian-splat-primitive-59-values", to: "gaussian-covariance-scale-rotation-factorization", relation: "prerequisite", reason: "조각의 59개 값 가운데 크기와 회전이 왜 따로 학습되는지가 공분산 분해의 이유입니다." },
   { from: "gaussian-covariance-scale-rotation-factorization", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "분해로 얻은 Σ를 화면 공분산 Σ′로 옮기는 것이 투영 계산입니다." },
-  { from: "jacobian-matrix", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "투영의 선형 근사가 자코비안이라 화면 공분산 계산에 그대로 쓰입니다." },
+  { from: "jacobian-matrix", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "투영의 선형 근사가 야코비안이라 화면 공분산 계산에 그대로 쓰인다." },
   { from: "spherical-harmonics-view-dependent-color", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 값 59개 중 48개가 구면 조화 색 계수라 크기의 대부분을 정합니다." },
   { from: "gaussian-projection-screen-covariance", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "화면 타원에서 픽셀마다 α가 정해져야 합성을 할 수 있습니다." },
   { from: "gaussian-splat-front-to-back-compositing", to: "gaussian-tile-radix-sort-rasterizer", relation: "prerequisite", reason: "합성이 순서에 민감해 정렬이 필요하고, 타일 정렬이 그 정렬을 싸게 합니다." },

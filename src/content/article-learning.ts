@@ -4223,22 +4223,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/math-functions-composition": {
     entryLevel: true,
     entryNote:
-      "곱셈과 덧셈만으로 시작합니다. 2→7→49를 직접 계산한 뒤, 같은 두 규칙을 반대로 연결하면 13이 되는 이유와 연결할 값의 범위를 설명합니다.",
+      "곱셈과 덧셈만으로 시작한다. 2→7→49를 직접 계산한 뒤, 같은 두 규칙을 반대로 연결하면 13이 되는 이유와 연결할 값의 범위를 설명한다.",
     coreIdea:
-      "함수는 허용된 입력마다 출력 하나를 정합니다. 합성은 앞 출력이 다음 입력이 되는 연결이며, 중간값이 다음 정의역에 속하는지 확인해야 합니다. 같은 g(x)=3x+1과 f(u)=u²도 순서에 따라 입력 2를 49 또는 13으로 보냅니다.",
+      "함수는 허용된 입력마다 출력 하나를 정한다. 합성은 앞 출력이 다음 입력이 되는 연결이며, 중간값이 다음 정의역에 속하는지 확인해야 한다. 같은 g(x)=3x+1과 f(u)=u²도 순서에 따라 입력 2를 49 또는 13으로 보낸다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "function-mapping",
-        role: "Input 하나에 output 하나를 정하는 규칙으로 식과 layer를 읽습니다.",
+        role: "Input 하나에 output 하나를 정하는 규칙으로 식과 layer를 읽는다.",
       },
       {
         id: "function-domain-codomain",
-        role: "허용 input 집합과 선언 output 집합으로 값·dtype·shape 계약을 고정합니다.",
+        role: "허용 input 집합과 선언 output 집합으로 값·dtype·shape 계약을 고정한다.",
       },
       {
         id: "function-composition",
-        role: "앞 함수의 output을 다음 함수의 input으로 연결합니다.",
+        role: "앞 함수의 output을 다음 함수의 input으로 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -4246,43 +4246,43 @@ export const ARTICLE_LEARNING: Readonly<
         id: "function-mapping",
         sectionId: "names",
         intuition:
-          "받은 수를 세 배 하고 1을 더하는 규칙은 입력 2를 출력 7로 보냅니다.",
-        workedExample: "g(x)=3x+1에서 x=2를 넣으면 output은 7입니다.",
+          "받은 수를 세 배 하고 1을 더하는 규칙은 입력 2를 출력 7로 보낸다.",
+        workedExample: "g(x)=3x+1에서 x=2를 넣으면 output은 7이다.",
         boundary:
-          "여러 input이 같은 output으로 모여도 되지만 같은 input이 임의로 두 output을 내면 deterministic function이 아닙니다.",
+          "여러 input이 같은 output으로 모여도 되지만 같은 input이 임의로 두 output을 내면 deterministic function이 아니다.",
       },
       {
         id: "function-domain-codomain",
         sectionId: "shape",
-        intuition: "계산이 받는 값과 돌려주는 값의 허용 범위를 각각 정합니다.",
+        intuition: "계산이 받는 값과 돌려주는 값의 허용 범위를 각각 정한다.",
         workedExample:
-          "실수에서 실수로 가는 f(u)=u²는 공역이 실수 전체여도 치역은 0 이상입니다. g(2)=7은 f의 정의역에 들어가므로 연결할 수 있습니다.",
+          "실수에서 실수로 가는 f(u)=u²는 공역이 실수 전체여도 치역은 0 이상이다. g(2)=7은 f의 정의역에 들어가므로 연결할 수 있다.",
         boundary:
-          "실제 output이 모인 range와 선언된 codomain을 같은 집합으로 단정하지 않습니다.",
+          "실제 output이 모인 range와 선언된 codomain을 같은 집합으로 단정하지 않는다.",
       },
       {
         id: "function-composition",
         sectionId: "composition",
-        intuition: "g의 결과 7을 f의 입력으로 넘겨 49를 얻습니다.",
-        workedExample: "g(2)=7 뒤 f(7)=49이므로 (f∘g)(2)=49입니다.",
+        intuition: "g의 결과 7을 f의 입력으로 넘겨 49를 얻는다.",
+        workedExample: "g(2)=7 뒤 f(7)=49이므로 (f∘g)(2)=49다.",
         boundary:
-          "f∘g와 g∘f는 일반적으로 다르고 중간 output이 다음 domain에 들어가야 합니다.",
+          "f∘g와 g∘f는 일반적으로 다르고 중간 output이 다음 domain에 들어가야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Mapping",
-        relation: "입력 하나가 출력 하나를 정합니다.",
+        relation: "입력 하나가 출력 하나를 정한다.",
         concepts: ["function-mapping"],
       },
       {
         label: "01 Shape",
-        relation: "허용 input과 선언 output의 경계를 고정합니다.",
+        relation: "허용 input과 선언 output의 경계를 고정한다.",
         concepts: ["function-domain-codomain"],
       },
       {
         label: "02 Compose",
-        relation: "앞 output을 다음 input으로 연결합니다.",
+        relation: "앞 output을 다음 input으로 연결한다.",
         concepts: [
           "function-mapping",
           "function-domain-codomain",
@@ -4291,14 +4291,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Boundary",
-        relation: "순서·shape·정의역 실패를 반례로 확인합니다.",
+        relation: "순서·shape·정의역 실패를 반례로 확인한다.",
         concepts: ["function-composition"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "g(x)=3x+1에서 g(2)를 계산하고 input과 output을 구분하세요.",
+        question: "g(x)=3x+1에서 g(2)는 얼마이며 input과 output은 각각 무엇인가?",
         answerChecklist: ["input 2", "rule 3x+1", "output 7", "one output"],
         requiredConcepts: ["function-mapping"],
         sectionId: "case",
@@ -4306,7 +4306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "여러 input이 같은 output으로 모이는 mapping이 함수일 수 있는 이유를 설명하세요.",
+          "여러 input이 같은 output으로 모이는 mapping이 함수일 수 있는 이유는 무엇인가?",
         answerChecklist: [
           "one output per input",
           "many-to-one allowed",
@@ -4318,7 +4318,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "√x를 real-valued function으로 볼 때 domain 경계를 설명하세요.",
+          "√x를 real-valued function으로 볼 때 domain 경계는 어디인가?",
         answerChecklist: [
           "x>=0",
           "real output",
@@ -4330,7 +4330,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Image→10 scores 함수의 domain과 codomain shape를 말하세요.",
+        question: "Image→10 scores 함수의 domain과 codomain shape는 무엇인가?",
         answerChecklist: [
           "image tensor",
           "declared axes",
@@ -4342,14 +4342,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "g(x)=3x+1, f(u)=u²에서 f(g(2))를 실행 순서대로 계산하세요.",
+        question: "g(x)=3x+1, f(u)=u²에서 f(g(2))를 실행 순서대로 계산하면 얼마인가?",
         answerChecklist: ["g first", "middle 7", "f second", "49"],
         requiredConcepts: ["function-composition"],
         sectionId: "composition",
       },
       {
         level: "basic",
-        question: "같은 함수로 g(f(2))를 계산하고 f(g(2))와 비교하세요.",
+        question: "같은 함수로 g(f(2))를 계산하고 f(g(2))와 비교하면 어떻게 다른가?",
         answerChecklist: [
           "f first 4",
           "g second 13",
@@ -4362,7 +4362,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "길이 3 vector를 내는 g와 scalar만 받는 f를 합성할 수 없는 이유와 adapter를 설계하세요.",
+          "길이 3 vector를 내는 g와 scalar만 받는 f를 합성할 수 없는 이유는 무엇이며 adapter는 어떻게 설계하는가?",
         answerChecklist: [
           "codomain/domain mismatch",
           "shape contract",
@@ -4375,7 +4375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partial function의 undefined input을 전체 함수의 실패와 구분해 설명하세요.",
+          "Partial function의 undefined input은 전체 함수의 실패와 어떻게 다른가?",
         answerChecklist: [
           "declared domain",
           "outside domain",
@@ -4388,7 +4388,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "f∘(g∘h)와 (f∘g)∘h의 실행 순서는 같지만 f∘g와 g∘f는 다른 이유를 설명하세요.",
+          "f∘(g∘h)와 (f∘g)∘h의 실행 순서는 같지만 f∘g와 g∘f는 다른 이유는 무엇인가?",
         answerChecklist: [
           "associative grouping",
           "same h g f order",
@@ -4401,7 +4401,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stateful random program을 순수 deterministic function처럼 기록하면 빠지는 실행 상태를 열거하세요.",
+          "Stateful random program을 순수 deterministic function처럼 기록하면 빠지는 실행 상태에는 무엇이 있는가?",
         answerChecklist: [
           "random seed",
           "mutable state",
@@ -4418,26 +4418,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "OpenStax Precalculus 2e · Composition of Functions",
         href: "https://openstax.org/books/precalculus-2e/pages/1-4-composition-of-functions",
         problem:
-          "여러 function의 input·output을 연결해 새 function을 계산합니다.",
+          "여러 function의 input·output을 연결해 새 function을 계산한다.",
         contribution:
-          "Composition 표기, 평가 순서와 domain 제약을 worked example로 설명합니다.",
-        assumptions: "교재가 선언한 real-valued function과 domain 조건입니다.",
-        evidenceScope: "Precalculus 수준 function composition입니다.",
+          "Composition 표기, 평가 순서와 domain 제약을 worked example로 설명한다.",
+        assumptions: "교재가 선언한 real-valued function과 domain 조건이다.",
+        evidenceScope: "Precalculus 수준 function composition이다.",
         notClaim:
-          "Neural network의 학습 가능성이나 모든 tensor shape를 보장하지 않습니다.",
+          "Neural network의 학습 가능성이나 모든 tensor shape를 보장하지 않는다.",
         sectionId: "paper-function-composition",
       },
       {
         title: "Deep Learning Book · Deep Feedforward Networks",
         href: "https://www.deeplearningbook.org/contents/mlp.html",
         problem:
-          "여러 parameterized function을 연결해 prediction을 만드는 구조를 설명합니다.",
+          "여러 parameterized function을 연결해 prediction을 만드는 구조를 설명한다.",
         contribution:
-          "Feedforward network를 function composition과 computational graph 관점으로 정리합니다.",
-        assumptions: "교재의 model·objective·differentiability 조건입니다.",
-        evidenceScope: "Feedforward network의 구조적 설명입니다.",
+          "Feedforward network를 function composition과 computational graph 관점으로 정리한다.",
+        assumptions: "교재의 model·objective·differentiability 조건이다.",
+        evidenceScope: "Feedforward network의 구조적 설명이다.",
         notClaim:
-          "깊은 모든 model의 optimization·generalization 우월성을 보장하지 않습니다.",
+          "깊은 모든 model의 optimization·generalization 우월성을 보장하지 않는다.",
         sectionId: "paper-network-composition",
       },
     ],
@@ -4445,53 +4445,53 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/math-gradients-jacobians": {
     recursiveTeaching: true,
     coreIdea:
-      "입력 두 개를 하나씩 움직여 얻은 비율 4와 3을 모으면 함께 움직일 때의 결과 변화를 예측할 수 있습니다. 결과가 여러 개이면 그 비율을 결과별 행으로 쌓습니다. 같은 작은 변화라도 좌표 순서, 단위와 전달 방향을 맞춰야 올바른 계산이 됩니다.",
+      "입력 두 개를 하나씩 움직여 얻은 비율 4와 3을 모으면 함께 움직일 때의 결과 변화를 예측할 수 있다. 결과가 여러 개이면 그 비율을 결과별 행으로 쌓는다. 같은 작은 변화라도 좌표 순서, 단위와 전달 방향을 맞춰야 올바른 계산이 된다.",
     assumedKnowledge: [
       {
         id: "derivative",
-        role: "Coordinate 하나를 움직인 local rate를 계산합니다.",
+        role: "좌표 하나를 움직인 국소 변화율을 계산한다.",
       },
       {
         id: "local-linear-approximation",
-        role: "Jacobian과 gradient를 작은 변화의 1차 map으로 읽습니다.",
+        role: "야코비안과 기울기를 작은 변화의 1차 근사 대응으로 읽는다.",
       },
       {
         id: "coordinate-vector",
-        role: "Input·output coordinate 순서와 vector shape를 맞춥니다.",
+        role: "입력·결과 좌표 순서와 벡터의 모양을 맞춘다.",
       },
       {
         id: "dot-product",
-        role: "Gradient의 선택 방향 성분을 directional derivative로 투영합니다.",
+        role: "기울기에서 선택한 방향 성분을 방향미분으로 투영한다.",
       },
       {
         id: "euclidean-norm",
-        role: "길이 1인 방향끼리 steepest local rate를 비교합니다.",
+        role: "길이 1인 방향끼리 가장 가파른 국소 변화율을 비교한다.",
       },
       {
         id: "cauchy-schwarz",
-        role: "단위 방향과 기울기의 내적이 기울기 길이를 넘지 않는 이유를 설명합니다. 본문에서 직관을 요약하고 정본 증명으로 연결합니다.",
+        role: "단위 방향과 기울기의 내적이 기울기 길이를 넘지 않는 이유를 설명한다. 본문에서 직관을 요약하고 정본 증명으로 연결한다.",
       },
     ],
     introducedHere: [
       {
         id: "partial-derivative",
-        role: "나머지 input을 고정하고 coordinate 하나의 local rate를 분리합니다.",
+        role: "나머지 입력을 고정하고 좌표 하나의 국소 변화율을 분리한다.",
       },
       {
         id: "gradient",
-        role: "Scalar output의 coordinate별 partial derivative를 vector로 묶습니다.",
+        role: "스칼라 결과의 좌표별 편미분을 벡터로 묶는다.",
       },
       {
         id: "directional-derivative",
-        role: "Gradient를 선택한 unit direction에 투영해 그 방향 rate를 구합니다.",
+        role: "기울기를 선택한 단위 방향에 투영해 그 방향의 변화율을 구한다.",
       },
       {
         id: "jacobian-matrix",
-        role: "Vector output과 vector input 사이 모든 local slope를 matrix로 배열합니다.",
+        role: "벡터 결과와 벡터 입력 사이의 모든 국소 기울기를 행렬로 배열한다.",
       },
       {
         id: "jacobian-vector-product",
-        role: "Input direction을 Jacobian에 적용해 output 변화 방향을 계산합니다.",
+        role: "입력 방향을 야코비안에 적용해 결과 변화 방향을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -4499,149 +4499,149 @@ export const ARTICLE_LEARNING: Readonly<
         id: "partial-derivative",
         sectionId: "partials",
         intuition:
-          "여러 손잡이 중 하나만 움직이고 나머지를 고정해 민감도를 잽니다.",
+          "여러 손잡이 중 하나만 움직이고 나머지를 고정해 민감도를 잰다.",
         workedExample:
-          "f=x²+3y의 (2,−1)에서 x만 h만큼 움직이면 변화 4h+h², y만 움직이면 3h입니다. 각 비율의 극한은 4와 3입니다.",
+          "f=x²+3y의 (2,−1)에서 x만 h만큼 움직이면 변화는 4h+h², y만 움직이면 3h이다. 각 비율의 극한은 4와 3이다.",
         boundary:
-          "모든 partial 존재만으로 전체 differentiability를 보장하지 않습니다.",
+          "모든 편미분이 존재해도 전체 미분 가능성을 보장하지 않는다.",
         causalTrace: {
           answer:
-            "여러 손잡이 중 하나만 움직이고 나머지를 고정해 민감도를 잽니다.",
+            "여러 손잡이 중 하나만 움직이고 나머지를 고정해 민감도를 잰다.",
           followUpQuestion:
-            "Partial derivative이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "편미분이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 모든 partial 존재만으로 전체 differentiability를 보장하지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 모든 편미분이 존재해도 전체 미분 가능성을 보장하지 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. f=x²+3y의 (2,−1)에서 x만 h만큼 움직이면 변화 4h+h², y만 움직이면 3h입니다. 각 비율의 극한은 4와 3입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. f=x²+3y의 (2,−1)에서 x만 h만큼 움직이면 변화는 4h+h², y만 움직이면 3h이다. 각 비율의 극한은 4와 3이다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 모든 partial 존재만으로 전체 differentiability를 보장하지 않습니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 모든 편미분이 존재해도 전체 미분 가능성을 보장하지 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 모든 partial 존재만으로 전체 differentiability를 보장하지 않습니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 모든 편미분이 존재해도 전체 미분 가능성을 보장하지 않는다.",
         },
       },
       {
         id: "gradient",
         sectionId: "gradient-direction",
         intuition:
-          "각 손잡이의 local slope를 input coordinate 순서대로 모은 vector입니다.",
-        workedExample: "(2,-1)에서 ∇f=(4,3)입니다.",
+          "각 손잡이의 국소 기울기를 입력 좌표 순서대로 모은 벡터다.",
+        workedExample: "(2,-1)에서 ∇f=(4,3)이다.",
         boundary:
-          "Coordinate scale과 norm이 달라지면 크기·steepest 해석도 달라집니다.",
+          "좌표 척도와 노름이 달라지면 크기와 가장 가파른 방향의 해석도 달라진다.",
         causalTrace: {
           answer:
-            "각 손잡이의 local slope를 input coordinate 순서대로 모은 vector입니다.",
+            "각 손잡이의 국소 기울기를 입력 좌표 순서대로 모은 벡터다.",
           followUpQuestion:
-            "Gradient이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "기울기이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Coordinate scale과 norm이 달라지면 크기·steepest 해석도 달라집니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 좌표 척도와 노름이 달라지면 크기와 가장 가파른 방향의 해석도 달라진다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. (2,-1)에서 ∇f=(4,3)입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. (2,-1)에서 ∇f=(4,3)이다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Coordinate scale과 norm이 달라지면 크기·steepest 해석도 달라집니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 좌표 척도와 노름이 달라지면 크기와 가장 가파른 방향의 해석도 달라진다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Coordinate scale과 norm이 달라지면 크기·steepest 해석도 달라집니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 좌표 척도와 노름이 달라지면 크기와 가장 가파른 방향의 해석도 달라진다.",
         },
       },
       {
         id: "directional-derivative",
         sectionId: "gradient-direction",
         intuition:
-          "Gradient에서 선택한 이동 방향 성분만 dot product로 읽습니다.",
-        workedExample: "(4,3)·(3/5,4/5)=24/5입니다.",
+          "기울기에서 선택한 이동 방향 성분만 내적으로 읽는다.",
+        workedExample: "(4,3)·(3/5,4/5)=24/5이다.",
         boundary:
-          "Direction vector를 unit norm으로 맞추지 않으면 이동 속도까지 섞입니다.",
+          "방향 벡터를 단위 길이로 맞추지 않으면 이동 속도까지 섞인다.",
         causalTrace: {
           answer:
-            "Gradient에서 선택한 이동 방향 성분만 dot product로 읽습니다.",
+            "기울기에서 선택한 이동 방향 성분만 내적으로 읽는다.",
           followUpQuestion:
-            "Directional derivative이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "방향미분이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Direction vector를 unit norm으로 맞추지 않으면 이동 속도까지 섞입니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 방향 벡터를 단위 길이로 맞추지 않으면 이동 속도까지 섞인다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. (4,3)·(3/5,4/5)=24/5입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. (4,3)·(3/5,4/5)=24/5이다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Direction vector를 unit norm으로 맞추지 않으면 이동 속도까지 섞입니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 방향 벡터를 단위 길이로 맞추지 않으면 이동 속도까지 섞인다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Direction vector를 unit norm으로 맞추지 않으면 이동 속도까지 섞입니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 방향 벡터를 단위 길이로 맞추지 않으면 이동 속도까지 섞인다.",
         },
       },
       {
         id: "jacobian-matrix",
         sectionId: "jacobian",
-        intuition: "Output별 gradient를 행으로 쌓은 local linear map입니다.",
+        intuition: "결과별 기울기를 행으로 쌓은 국소 선형 대응이다.",
         workedExample:
-          "F=(x+y,xy)의 (2,3)에서 합의 행은 (1,1), 곱의 행은 (3,2)이므로 J=[[1,1],[3,2]]입니다.",
-        boundary: "문헌별 row·column convention을 확인해야 합니다.",
+          "F=(x+y,xy)의 (2,3)에서 합의 행은 (1,1), 곱의 행은 (3,2)이므로 J=[[1,1],[3,2]]이다.",
+        boundary: "문헌별 행·열 약속을 확인해야 한다.",
         causalTrace: {
-          answer: "Output별 gradient를 행으로 쌓은 local linear map입니다.",
+          answer: "결과별 기울기를 행으로 쌓은 국소 선형 대응이다.",
           followUpQuestion:
-            "Jacobian matrix이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "야코비안 행렬이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 문헌별 row·column convention을 확인해야 합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 문헌별 행·열 약속을 확인해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. F=(x+y,xy)의 (2,3)에서 합의 행은 (1,1), 곱의 행은 (3,2)이므로 J=[[1,1],[3,2]]입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. F=(x+y,xy)의 (2,3)에서 합의 행은 (1,1), 곱의 행은 (3,2)이므로 J=[[1,1],[3,2]]이다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 문헌별 row·column convention을 확인해야 합니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 문헌별 행·열 약속을 확인해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 문헌별 row·column convention을 확인해야 합니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 문헌별 행·열 약속을 확인해야 한다.",
         },
       },
       {
         id: "jacobian-vector-product",
         sectionId: "jacobian",
         intuition:
-          "전체 slope table에 input 방향 vector를 앞으로 통과시킵니다.",
+          "전체 기울기 표에 입력 방향 벡터를 앞으로 통과시킨다.",
         workedExample:
-          "같은 J에 (.01,−.02)를 곱하면 (−.01,−.01)을 얻습니다. 실제 곱의 변화 −.0102와 남은 항 −.0002를 구별합니다.",
-        boundary: "Reverse-mode VJP와 곱 순서·shape·계산 방향이 다릅니다.",
+          "같은 J에 (.01,−.02)를 곱하면 (−.01,−.01)을 얻는다. 실제 곱의 변화 −.0102와 남은 항 −.0002를 구별한다.",
+        boundary: "역방향 VJP와는 곱 순서·모양·계산 방향이 다르다.",
         causalTrace: {
-          answer: "전체 slope table에 input 방향 vector를 앞으로 통과시킵니다.",
+          answer: "전체 기울기 표에 입력 방향 벡터를 앞으로 통과시킨다.",
           followUpQuestion:
-            "Jacobian-vector product · JVP이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "야코비안-벡터 곱(JVP)이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Reverse-mode VJP와 곱 순서·shape·계산 방향이 다릅니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 역방향 VJP와는 곱 순서·모양·계산 방향이 다르다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 같은 J에 (.01,−.02)를 곱하면 (−.01,−.01)을 얻습니다. 실제 곱의 변화 −.0102와 남은 항 −.0002를 구별합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. 같은 J에 (.01,−.02)를 곱하면 (−.01,−.01)을 얻는다. 실제 곱의 변화 −.0102와 남은 항 −.0002를 구별한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Reverse-mode VJP와 곱 순서·shape·계산 방향이 다릅니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 역방향 VJP와는 곱 순서·모양·계산 방향이 다르다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Reverse-mode VJP와 곱 순서·shape·계산 방향이 다릅니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 역방향 VJP와는 곱 순서·모양·계산 방향이 다르다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "00 Coordinate",
-        relation: "손잡이 하나의 local rate를 분리합니다.",
+        relation: "손잡이 하나의 국소 변화율을 분리한다.",
         concepts: ["derivative", "partial-derivative"],
       },
       {
         label: "01 Direction",
-        relation: "Coordinate slope를 vector로 묶고 방향 성분을 읽습니다.",
+        relation: "좌표별 기울기를 벡터로 묶고 방향 성분을 읽는다.",
         concepts: ["gradient", "dot-product", "directional-derivative"],
       },
       {
         label: "02 Matrix",
-        relation: "Output도 여러 개일 때 local map을 행렬로 확장합니다.",
+        relation: "결과도 여러 개일 때 국소 대응을 행렬로 확장한다.",
         concepts: ["jacobian-matrix", "jacobian-vector-product"],
       },
       {
         label: "03 Boundary",
-        relation: "Forward JVP와 reverse VJP의 책임을 구분합니다.",
+        relation: "정방향 JVP와 역방향 VJP의 책임을 구분한다.",
         concepts: ["jacobian-vector-product", "vector-jacobian-product"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "f=x²+3y에서 두 partial derivative를 계산하세요.",
+        question: "f=x²+3y의 두 편미분은 각각 얼마인가?",
         answerChecklist: ["hold y", "2x", "hold x", "3"],
         requiredConcepts: ["partial-derivative"],
         sectionId: "partials",
       },
       {
         level: "basic",
-        question: "(2,-1)에서 gradient를 input 순서와 함께 적으세요.",
+        question: "(2,-1)에서 기울기를 입력 순서와 함께 적을 수 있는가?",
         answerChecklist: [
           "partials 4 and 3",
           "x y order",
@@ -4653,7 +4653,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Gradient (4,3)의 Euclidean norm을 계산하세요.",
+        question: "기울기 (4,3)의 유클리드 길이는 얼마인가?",
         answerChecklist: [
           "sqrt 16+9",
           "5",
@@ -4665,14 +4665,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "u=(3/5,4/5) 방향 derivative를 계산하세요.",
+        question: "u=(3/5,4/5) 방향의 방향미분은 얼마인가?",
         answerChecklist: ["unit norm", "dot product", "12/5+12/5", "24/5"],
         requiredConcepts: ["gradient", "directional-derivative", "dot-product"],
         sectionId: "gradient-direction",
       },
       {
         level: "basic",
-        question: "F=(x+y,xy)의 Jacobian 행·열을 적으세요.",
+        question: "F=(x+y,xy)의 야코비안 행과 열은 어떻게 적는가?",
         answerChecklist: [
           "output rows",
           "input columns",
@@ -4684,7 +4684,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "(2,3)에서 v=(.01,-.02)의 JVP를 계산하세요.",
+        question: "(2,3)에서 v=(.01,-.02)의 JVP는 얼마인가?",
         answerChecklist: [
           "J [[1,1],[3,2]]",
           "row products",
@@ -4697,7 +4697,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Negative gradient가 local steepest decrease인 전제를 설명하세요.",
+          "음의 기울기가 국소적으로 가장 가파른 감소 방향이 되는 전제를 설명할 수 있는가?",
         answerChecklist: [
           "differentiable",
           "unit Euclidean directions",
@@ -4715,24 +4715,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partial derivative가 모두 존재하지만 differentiability가 실패할 수 있는 이유를 설명하세요.",
+          "편미분이 모두 존재하는데도 미분 가능성이 실패할 수 있는 이유를 설명할 수 있는가?",
         answerChecklist: [
-          "좌표축을 따로 살피는 편미분만으로 모든 방향의 오차를 통제할 수 없습니다.",
-          "r(x,y)=xy/(x²+y²), r(0,0)=0이면 두 축의 편미분은 0입니다.",
-          "대각선 x=y=t≠0에서는 값이 1/2여서 원점에 연속이 아닙니다.",
-          "따라서 이동 길이보다 작은 오차를 남기는 하나의 선형 근사도 존재하지 않습니다.",
+          "좌표축을 따로 살피는 편미분만으로는 모든 방향의 오차를 통제할 수 없다.",
+          "r(x,y)=xy/(x²+y²), r(0,0)=0이면 두 축의 편미분은 0이다.",
+          "대각선 x=y=t≠0에서는 값이 1/2이어서 원점에서 연속이 아니다.",
+          "따라서 이동 길이보다 작은 오차를 남기는 하나의 선형 근사도 존재하지 않는다.",
         ],
         requiredConcepts: ["partial-derivative", "local-linear-approximation"],
         sectionId: "boundaries",
       },
       {
         level: "advanced",
-        question: "JVP와 VJP의 input/output shape와 계산 방향을 비교하세요.",
+        question: "JVP와 VJP의 입력·출력 모양과 계산 방향을 비교할 수 있는가?",
         answerChecklist: [
-          "J가 m행 n열일 때 JVP는 길이 n의 입력 방향 v를 길이 m의 출력 변화 Jv로 보냅니다.",
-          "VJP는 길이 m의 출력 비중 w를 길이 n의 입력 기여 wᵀJ로 보냅니다. 열벡터 표기로는 Jᵀw입니다.",
-          "J=[[1,1],[3,2]], w=(2,−1)이면 wᵀJ=(−1,0)입니다.",
-          "계산 경로를 따라 필요한 곱을 전달할 수 있어 두 방식 모두 전체 J 저장이 필수는 아닙니다.",
+          "J가 m행 n열일 때 JVP는 길이 n의 입력 방향 v를 길이 m의 결과 변화 Jv로 보낸다.",
+          "VJP는 길이 m의 출력 비중 w를 길이 n의 입력 기여 wᵀJ로 보낸다. 열벡터 표기로는 Jᵀw이다.",
+          "J=[[1,1],[3,2]], w=(2,−1)이면 wᵀJ=(−1,0)이다.",
+          "계산 경로를 따라 필요한 곱을 전달할 수 있어 두 방식 모두 전체 J 저장이 필수는 아니다.",
         ],
         requiredConcepts: [
           "jacobian-vector-product",
@@ -4743,12 +4743,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Input coordinate의 단위를 100배 바꾸면 gradient 성분 비교가 달라지는 이유와 대안을 설명하세요.",
+          "입력 좌표의 단위를 100배 바꾸면 기울기 성분 비교가 달라지는 이유와 대안을 설명할 수 있는가?",
         answerChecklist: [
-          "z=100x로 쓰면 같은 함수는 z²/10000+3y입니다.",
-          "같은 위치 (z,y)=(200,−1)의 기울기는 (0.04,3)으로 바뀝니다.",
-          "z의 1 이동은 x의 .01 이동이므로 .04×1=4×.01로 같은 변화 예측을 줍니다.",
-          "좌표의 단위를 맞추거나 거리를 재는 기준을 지정한 뒤 방향을 비교합니다.",
+          "z=100x로 쓰면 같은 함수는 z²/10000+3y이다.",
+          "같은 위치 (z,y)=(200,−1)의 기울기는 (0.04,3)으로 바뀐다.",
+          "z의 1 이동은 x의 .01 이동이므로 .04×1=4×.01로 같은 변화 예측을 준다.",
+          "좌표의 단위를 맞추거나 거리를 재는 기준을 지정한 뒤 방향을 비교한다.",
         ],
         requiredConcepts: ["gradient", "directional-derivative"],
         sectionId: "boundaries",
@@ -4759,75 +4759,75 @@ export const ARTICLE_LEARNING: Readonly<
         title:
           "MIT OpenCourseWare 18.02SC · Gradient and Directional Derivatives",
         href: "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-b-chain-rule-gradient-and-directional-derivatives/",
-        problem: "다변수 함수의 coordinate별 rate를 방향과 기하로 연결합니다.",
+        problem: "다변수 함수의 좌표별 변화율을 방향과 기하로 연결한다.",
         contribution:
-          "Partial derivative·gradient·directional derivative를 강의와 문제로 설명합니다.",
+          "편미분·기울기·방향미분을 강의와 문제로 설명한다.",
         assumptions:
-          "Multivariable differentiability와 Euclidean coordinate 조건입니다.",
-        evidenceScope: "18.02SC 해당 단원의 계산·기하입니다.",
+          "다변수 미분 가능성과 유클리드 좌표 조건이 전제다.",
+        evidenceScope: "18.02SC 해당 단원의 계산·기하이다.",
         notClaim:
-          "Arbitrary norm·manifold·nonsmooth optimization 결과가 아닙니다.",
+          "임의의 노름·다양체·비매끄러운 최적화 결과는 아니다.",
         sectionId: "paper-multivariable-gradient",
       },
       {
         title: "The Matrix Calculus You Need For Deep Learning",
         href: "https://arxiv.org/abs/1802.01528",
         problem:
-          "Vector input·output derivative의 shape와 convention 혼동을 줄입니다.",
+          "벡터 입력·출력 미분의 모양과 표기 약속 혼동을 줄인다.",
         contribution:
-          "Gradient·Jacobian과 vectorized chain rule를 tutorial로 정리합니다.",
-        assumptions: "선언된 numerator-layout와 differentiability입니다.",
-        evidenceScope: "Matrix calculus tutorial과 worked derivation입니다.",
+          "기울기·야코비안과 벡터화된 연쇄법칙을 튜토리얼로 정리한다.",
+        assumptions: "선언된 분자 배치(numerator layout)와 미분 가능성이 전제다.",
+        evidenceScope: "행렬 미적분 튜토리얼과 단계별 유도이다.",
         notClaim:
-          "모든 autodiff implementation의 memory·performance contract가 아닙니다.",
+          "모든 자동미분 구현의 메모리·성능 계약은 아니다.",
         sectionId: "paper-jacobian-calculus",
       },
     ],
     entryNote:
-      "제곱과 덧셈으로 만든 결과 1이 입력 변화에 따라 1.0401 또는 1.03으로 바뀌는 가정 사례부터 시작합니다. 입력별 민감도, 길이가 같은 방향의 비교, 결과별 행렬과 실제 원문 표기를 차례로 연결합니다.",
+      "제곱과 덧셈으로 만든 결과 1이 입력 변화에 따라 1.0401 또는 1.03으로 바뀌는 가정 사례부터 시작한다. 입력별 민감도, 길이가 같은 방향의 비교, 결과별 행렬과 실제 원문 표기를 차례로 연결한다.",
   },
   "ai/math-functions-derivatives-gradients": {
     recursiveTeaching: true,
     coreIdea:
-      "입력 3을 3.1로 옮겼을 때 제곱 결과는 9에서 9.61로 바뀝니다. 두 변화의 비율 6.1에서 입력 간격을 줄이면 미분계수 6을 얻습니다. 이 비율로 작은 변화를 예측하고, 두 계산을 연결할 때는 각 위치의 비율을 곱합니다. 모서리에서는 표준 미분과 프로그램의 선택을 구별합니다.",
+      "입력 3을 3.1로 옮겼을 때 제곱 결과는 9에서 9.61로 바뀐다. 두 변화의 비율 6.1에서 입력 간격을 줄이면 미분계수 6을 얻는다. 이 비율로 작은 변화를 예측하고, 두 계산을 연결할 때는 각 위치의 비율을 곱한다. 모서리에서는 표준 미분과 프로그램의 선택을 구별한다.",
     assumedKnowledge: [
       {
         id: "scalar-quantity",
-        role: "입력 변화량·출력 변화량과 derivative를 숫자 하나의 크기로 읽습니다.",
+        role: "입력 변화량·출력 변화량과 미분계수를 숫자 하나의 크기로 읽는다.",
       },
       {
         id: "function-mapping",
-        role: "서로 가까운 두 input에 같은 function rule을 적용해 output 차이를 만듭니다.",
+        role: "서로 가까운 두 입력에 같은 함수 규칙을 적용해 출력 차이를 만든다.",
       },
       {
         id: "function-composition",
-        role: "Chain rule에서 inner output을 outer input으로 잇는 실행 순서를 읽습니다.",
+        role: "연쇄법칙에서 안쪽 출력을 바깥 입력으로 잇는 실행 순서를 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "mathematical-limit",
-        role: "점 하나의 함수값과 주변 입력이 가까워질 때의 행동을 구분합니다.",
+        role: "점 하나의 함숫값과 주변 입력이 가까워질 때의 행동을 구분한다.",
       },
       {
         id: "difference-quotient",
-        role: "두 input 사이의 output 변화를 input 변화로 나눠 평균 rate를 만듭니다.",
+        role: "두 입력 사이의 출력 변화를 입력 변화로 나눠 평균 변화율을 만든다.",
       },
       {
         id: "derivative",
-        role: "입력의 작은 변화에 대한 출력의 local rate를 계산합니다.",
+        role: "입력의 작은 변화에 대한 출력의 국소 변화율을 계산한다.",
       },
       {
         id: "local-linear-approximation",
-        role: "곡선을 한 점 근처에서 접선으로 근사해 작은 변화를 예측합니다.",
+        role: "곡선을 한 점 근처에서 접선으로 근사해 작은 변화를 예측한다.",
       },
       {
         id: "chain-rule",
-        role: "합성 경로의 local derivative를 곱해 전체 민감도를 계산합니다.",
+        role: "합성 경로의 국소 미분계수를 곱해 전체 민감도를 계산한다.",
       },
       {
         id: "subgradient",
-        role: "ReLU처럼 매끈하지 않은 convex corner의 가능한 지지 기울기를 다룹니다.",
+        role: "ReLU처럼 매끈하지 않은 볼록 모서리의 가능한 지지 기울기를 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -4835,160 +4835,160 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mathematical-limit",
         sectionId: "derivative",
         intuition:
-          "그 점에 직접 도착했을 때의 값보다, 주변 입력들이 계속 가까워질 때 출력이 모이는 곳을 봅니다.",
+          "그 점에 직접 도착했을 때의 값보다, 주변 입력들이 계속 가까워질 때 출력이 모이는 곳을 본다.",
         workedExample:
-          "(x²−1)/(x−1)은 x=1에서 0/0이지만 x=0.99에서 1.99, 1.01에서 2.01이므로 극한은 2입니다.",
+          "(x²−1)/(x−1)은 x=1에서 0/0이지만 x=0.99에서 1.99, 1.01에서 2.01이므로 극한은 2다.",
         boundary:
-          "왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않습니다. 함수값과 극한값도 반드시 같지는 않습니다.",
+          "왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않는다. 함숫값과 극한값도 반드시 같지는 않다.",
         causalTrace: {
           answer:
-            "그 점에 직접 도착했을 때의 값보다, 주변 입력들이 계속 가까워질 때 출력이 모이는 곳을 봅니다.",
+            "그 점에 직접 도착했을 때의 값보다, 주변 입력들이 계속 가까워질 때 출력이 모이는 곳을 본다.",
           followUpQuestion:
-            "Limit이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "극한이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않습니다. 함수값과 극한값도 반드시 같지는 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않는다. 함숫값과 극한값도 반드시 같지는 않다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. (x²−1)/(x−1)은 x=1에서 0/0이지만 x=0.99에서 1.99, 1.01에서 2.01이므로 극한은 2입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. (x²−1)/(x−1)은 x=1에서 0/0이지만 x=0.99에서 1.99, 1.01에서 2.01이므로 극한은 2다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않습니다. 함수값과 극한값도 반드시 같지는 않습니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않는다. 함숫값과 극한값도 반드시 같지는 않다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않습니다. 함수값과 극한값도 반드시 같지는 않습니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 왼쪽과 오른쪽의 접근값이 다르면 양쪽 극한은 존재하지 않는다. 함숫값과 극한값도 반드시 같지는 않다.",
         },
       },
       {
         id: "difference-quotient",
         sectionId: "derivative",
         intuition:
-          "두 output을 빼 변화량을 만든 뒤 두 input의 간격으로 나눠 입력 1단위당 평균 rate로 바꿉니다.",
+          "두 출력을 빼 변화량을 만든 뒤 두 입력의 간격으로 나눠 입력 1단위당 평균 변화율로 바꾼다.",
         workedExample:
-          "f(x)=x²의 x=3에서 간격 h를 쓰면 quotient는 ((3+h)²−9)/h=6+h입니다.",
+          "f(x)=x²의 x=3에서 간격 h를 쓰면 차분몫은 ((3+h)²−9)/h=6+h다.",
         boundary:
-          "h는 0이 아니며 유한한 h의 평균 rate를 derivative 자체로 부르면 안 됩니다.",
+          "h는 0이 아니며, 유한한 h의 평균 변화율을 미분계수 자체로 부르면 안 된다.",
         causalTrace: {
           answer:
-            "두 output을 빼 변화량을 만든 뒤 두 input의 간격으로 나눠 입력 1단위당 평균 rate로 바꿉니다.",
+            "두 출력을 빼 변화량을 만든 뒤 두 입력의 간격으로 나눠 입력 1단위당 평균 변화율로 바꾼다.",
           followUpQuestion:
-            "Difference quotient이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "차분몫이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: h는 0이 아니며 유한한 h의 평균 rate를 derivative 자체로 부르면 안 됩니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: h는 0이 아니며, 유한한 h의 평균 변화율을 미분계수 자체로 부르면 안 된다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. f(x)=x²의 x=3에서 간격 h를 쓰면 quotient는 ((3+h)²−9)/h=6+h입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. f(x)=x²의 x=3에서 간격 h를 쓰면 차분몫은 ((3+h)²−9)/h=6+h다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. h는 0이 아니며 유한한 h의 평균 rate를 derivative 자체로 부르면 안 됩니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. h는 0이 아니며, 유한한 h의 평균 변화율을 미분계수 자체로 부르면 안 된다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: h는 0이 아니며 유한한 h의 평균 rate를 derivative 자체로 부르면 안 됩니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: h는 0이 아니며, 유한한 h의 평균 변화율을 미분계수 자체로 부르면 안 된다.",
         },
       },
       {
         id: "derivative",
         sectionId: "derivative",
         intuition:
-          "두 점 사이의 평균 기울기에서 점 사이의 간격을 0에 가깝게 줄여 한 지점의 순간 변화율을 얻습니다.",
+          "두 점 사이의 평균 기울기에서 점 사이의 간격을 0에 가깝게 줄여 한 지점의 순간 변화율을 얻는다.",
         workedExample:
-          "f(x)=x²의 derivative는 2x이므로 x=3에서 6이며, 입력 0.01 변화는 출력 약 0.06 변화를 예측합니다.",
+          "f(x)=x²의 도함수는 2x이므로 x=3에서 6이며, 입력 0.01 변화는 출력 약 0.06 변화를 예측한다.",
         boundary:
-          "왼쪽과 오른쪽 difference quotient가 같은 값에 모이지 않으면 표준 derivative가 없습니다.",
+          "왼쪽과 오른쪽 차분몫이 같은 값에 모이지 않으면 표준 미분계수가 없다.",
         causalTrace: {
           answer:
-            "두 점 사이의 평균 기울기에서 점 사이의 간격을 0에 가깝게 줄여 한 지점의 순간 변화율을 얻습니다.",
+            "두 점 사이의 평균 기울기에서 점 사이의 간격을 0에 가깝게 줄여 한 지점의 순간 변화율을 얻는다.",
           followUpQuestion:
-            "Derivative이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "미분계수이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 왼쪽과 오른쪽 difference quotient가 같은 값에 모이지 않으면 표준 derivative가 없습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 왼쪽과 오른쪽 차분몫이 같은 값에 모이지 않으면 표준 미분계수가 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. f(x)=x²의 derivative는 2x이므로 x=3에서 6이며, 입력 0.01 변화는 출력 약 0.06 변화를 예측합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. f(x)=x²의 도함수는 2x이므로 x=3에서 6이며, 입력 0.01 변화는 출력 약 0.06 변화를 예측한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 왼쪽과 오른쪽 difference quotient가 같은 값에 모이지 않으면 표준 derivative가 없습니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 왼쪽과 오른쪽 차분몫이 같은 값에 모이지 않으면 표준 미분계수가 없다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 왼쪽과 오른쪽 difference quotient가 같은 값에 모이지 않으면 표준 derivative가 없습니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 왼쪽과 오른쪽 차분몫이 같은 값에 모이지 않으면 표준 미분계수가 없다.",
         },
       },
       {
         id: "local-linear-approximation",
         sectionId: "local-linearity",
         intuition:
-          "매끈한 곡선도 충분히 가까이 확대하면 접선처럼 보이므로 작은 범위에서는 직선 계산으로 변화를 예측할 수 있습니다.",
+          "매끈한 곡선도 충분히 가까이 확대하면 접선처럼 보이므로 작은 범위에서는 직선 계산으로 변화를 예측할 수 있다.",
         workedExample:
-          "x=3에서 x²는 Δx=0.01일 때 9+6×0.01=9.06으로 예측하며 실제 9.0601과 가깝습니다.",
+          "x=3에서 x²는 Δx=0.01일 때 9+6×0.01=9.06으로 예측하며 실제 9.0601과 가깝다.",
         boundary:
-          "입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 됩니다.",
+          "입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 된다.",
         causalTrace: {
           answer:
-            "매끈한 곡선도 충분히 가까이 확대하면 접선처럼 보이므로 작은 범위에서는 직선 계산으로 변화를 예측할 수 있습니다.",
+            "매끈한 곡선도 충분히 가까이 확대하면 접선처럼 보이므로 작은 범위에서는 직선 계산으로 변화를 예측할 수 있다.",
           followUpQuestion:
-            "Local linear approximation이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "국소 선형 근사이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 됩니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 된다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. x=3에서 x²는 Δx=0.01일 때 9+6×0.01=9.06으로 예측하며 실제 9.0601과 가깝습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. x=3에서 x²는 Δx=0.01일 때 9+6×0.01=9.06으로 예측하며 실제 9.0601과 가깝다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 됩니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 된다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 됩니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 입력 변화가 크거나 곡률이 큰 영역에서는 1차 근사의 오차가 커지므로 정확한 등식으로 쓰면 안 된다.",
         },
       },
       {
         id: "chain-rule",
         sectionId: "chain-rule",
         intuition:
-          "입력 변화가 첫 구간에서 3배, 다음 구간에서 약 14배로 전달되므로 전체 작은 변화의 배율은 42입니다.",
+          "입력 변화가 첫 구간에서 3배, 다음 구간에서 약 14배로 전달되므로 전체 작은 변화의 배율은 42다.",
         workedExample:
-          "y=(3x+1)²에서 x=2이면 inner derivative 3과 outer derivative 14를 곱해 dy/dx=42입니다.",
+          "y=(3x+1)²에서 x=2이면 안쪽 미분계수 3과 바깥 미분계수 14를 곱해 dy/dx=42다.",
         boundary:
-          "경로의 함수가 해당 지점에서 미분 가능해야 표준 chain rule을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 합니다.",
+          "경로의 함수가 해당 지점에서 미분 가능해야 표준 연쇄법칙을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 한다.",
         proofIdea:
-          "Δu≠0이면 Δy/Δx=(Δy/Δu)(Δu/Δx)로 나누어 각 극한을 취합니다. Δu=0인 경우도 포함하려면 각 단계의 1차 근사와 입력 변화보다 빨리 줄어드는 오차를 대입해 곱을 얻습니다.",
+          "Δu≠0이면 Δy/Δx=(Δy/Δu)(Δu/Δx)로 나누어 각 극한을 취한다. Δu=0인 경우도 포함하려면 각 계산의 1차 근사와 입력 변화보다 빨리 줄어드는 오차를 대입해 곱을 얻는다.",
         counterexample:
-          "y=|u|, u=x를 x=0에서 보면 왼쪽 기울기 −1과 오른쪽 기울기 1이 달라 outer derivative가 없으므로 표준 chain rule로 값을 정할 수 없습니다.",
+          "y=|u|, u=x를 x=0에서 보면 왼쪽 기울기 −1과 오른쪽 기울기 1이 달라 바깥 미분이 없으므로 표준 연쇄법칙으로 값을 정할 수 없다.",
         causalTrace: {
           answer:
-            "입력 변화가 첫 구간에서 3배, 다음 구간에서 약 14배로 전달되므로 전체 작은 변화의 배율은 42입니다.",
+            "입력 변화가 첫 구간에서 3배, 다음 구간에서 약 14배로 전달되므로 전체 작은 변화의 배율은 42다.",
           followUpQuestion:
-            "Chain rule이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "연쇄법칙이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 경로의 함수가 해당 지점에서 미분 가능해야 표준 chain rule을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 경로의 함수가 해당 지점에서 미분 가능해야 표준 연쇄법칙을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. y=(3x+1)²에서 x=2이면 inner derivative 3과 outer derivative 14를 곱해 dy/dx=42입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. y=(3x+1)²에서 x=2이면 안쪽 미분계수 3과 바깥 미분계수 14를 곱해 dy/dx=42다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 경로의 함수가 해당 지점에서 미분 가능해야 표준 chain rule을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 합니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 경로의 함수가 해당 지점에서 미분 가능해야 표준 연쇄법칙을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 경로의 함수가 해당 지점에서 미분 가능해야 표준 chain rule을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 합니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 경로의 함수가 해당 지점에서 미분 가능해야 표준 연쇄법칙을 그대로 적용할 수 있고, 분기 경로의 기여는 합산해야 한다.",
         },
       },
       {
         id: "subgradient",
         sectionId: "nonsmooth",
         intuition:
-          "Convex 함수의 모서리에서 함수를 아래에서 받치는 직선의 가능한 기울기를 한 값이 아닌 집합으로 다룹니다.",
+          "볼록 함수의 모서리에서 함수를 아래에서 받치는 직선의 가능한 기울기를 한 값이 아닌 집합으로 다룬다.",
         workedExample:
-          "ReLU의 0에서 아래로 받치는 기울기는 [0,1]입니다. PyTorch 2.8 문서의 최소 크기 부분기울기 규칙을 적용하면 그중 0을 선택합니다.",
+          "ReLU의 0에서 아래로 받치는 기울기는 [0,1]이다. PyTorch 2.8 문서의 최소 크기 부분기울기 규칙을 적용하면 그중 0을 선택한다.",
         boundary:
-          "구현 convention은 유일한 표준 derivative가 아닙니다. 비convex 함수에는 convex subgradient 정의를 그대로 적용할 수 없습니다.",
+          "구현 규약은 유일한 표준 미분값이 아니다. 비볼록 함수에는 볼록 부분기울기 정의를 그대로 적용할 수 없다.",
         causalTrace: {
           answer:
-            "Convex 함수의 모서리에서 함수를 아래에서 받치는 직선의 가능한 기울기를 한 값이 아닌 집합으로 다룹니다.",
+            "볼록 함수의 모서리에서 함수를 아래에서 받치는 직선의 가능한 기울기를 한 값이 아닌 집합으로 다룬다.",
           followUpQuestion:
-            "Subgradient이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "부분기울기이라는 답을 들으면 다음 질문이 생긴다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 구현 convention은 유일한 표준 derivative가 아닙니다. 비convex 함수에는 convex subgradient 정의를 그대로 적용할 수 없습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 된다. 특히 다음 조건을 놓치기 쉽다: 구현 규약은 유일한 표준 미분값이 아니다. 비볼록 함수에는 볼록 부분기울기 정의를 그대로 적용할 수 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. ReLU의 0에서 아래로 받치는 기울기는 [0,1]입니다. PyTorch 2.8 문서의 최소 크기 부분기울기 규칙을 적용하면 그중 0을 선택합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. ReLU의 0에서 아래로 받치는 기울기는 [0,1]이다. PyTorch 2.8 문서의 최소 크기 부분기울기 규칙을 적용하면 그중 0을 선택한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 구현 convention은 유일한 표준 derivative가 아닙니다. 비convex 함수에는 convex subgradient 정의를 그대로 적용할 수 없습니다.",
+            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남는다. 구현 규약은 유일한 표준 미분값이 아니다. 비볼록 함수에는 볼록 부분기울기 정의를 그대로 적용할 수 없다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 구현 convention은 유일한 표준 derivative가 아닙니다. 비convex 함수에는 convex subgradient 정의를 그대로 적용할 수 없습니다.",
+            "예제와 실제 상황의 조건을 먼저 맞춘다. 다음 경계를 넘지 않을 때 이 설명을 적용한다: 구현 규약은 유일한 표준 미분값이 아니다. 비볼록 함수에는 볼록 부분기울기 정의를 그대로 적용할 수 없다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "00 Average rate",
-        relation: "두 output 차이를 input 차이로 나눠 평균 변화율을 만듭니다.",
+        relation: "두 출력 차이를 입력 차이로 나눠 평균 변화율을 만든다.",
         concepts: ["function-mapping", "difference-quotient"],
       },
       {
         label: "01 Local rate",
-        relation: "간격을 줄여 한 점의 derivative로 이동합니다.",
+        relation: "간격을 줄여 한 점의 미분계수로 이동한다.",
         concepts: [
           "mathematical-limit",
           "difference-quotient",
@@ -4998,12 +4998,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 Chain",
-        relation: "중간값을 지난 연속 local rate를 곱합니다.",
+        relation: "중간값을 지난 연속 국소 변화율을 곱한다.",
         concepts: ["function-composition", "derivative", "chain-rule"],
       },
       {
         label: "03 Boundary",
-        relation: "표준 derivative와 subgradient·구현 선택을 분리합니다.",
+        relation: "표준 미분과 부분기울기·구현 선택을 분리한다.",
         concepts: ["derivative", "subgradient", "nonlinear-activation"],
       },
     ],
@@ -5011,7 +5011,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(x²−1)/(x−1)에 x=1을 직접 넣을 수 없는데도 x→1의 극한이 2인 이유를 수치와 대수로 설명할 수 있을까요?",
+          "(x²−1)/(x−1)에 x=1을 직접 넣을 수 없는데도 x→1의 극한이 2인 이유를 수치와 대수로 설명할 수 있을까?",
         answerChecklist: [
           "x≠1인 주변에서 (x−1)(x+1)/(x−1)=x+1로 약분한다.",
           "0.99와 1.01 같은 양쪽 값이 2에 가까워짐을 보인다.",
@@ -5023,7 +5023,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "f(x)=x²의 x=3에서 h=1, 0.1, 0.01인 difference quotient를 비교해 derivative 6에 가까워지는 과정을 설명할 수 있을까요?",
+          "f(x)=x²의 x=3에서 h=1, 0.1, 0.01인 차분몫을 비교해 미분계수 6에 가까워지는 과정을 설명할 수 있을까?",
         answerChecklist: [
           "Difference quotient가 6+h로 정리됨을 보인다.",
           "각 h에서 7, 6.1, 6.01을 계산한다.",
@@ -5039,7 +5039,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "y=(3x+1)²의 x=2에서 inner·outer derivative와 전체 derivative를 각각 계산할 수 있을까요?",
+          "y=(3x+1)²의 x=2에서 안쪽·바깥 미분계수와 전체 미분계수를 각각 계산할 수 있을까?",
         answerChecklist: [
           "중간값 u=7을 계산한다.",
           "du/dx=3과 dy/du=14를 구한다.",
@@ -5051,7 +5051,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "f(x)=x²을 x=3 근처에서 접선으로 근사해 Δx=0.1일 때의 값을 예측하고 실제 값과 오차를 비교할 수 있을까요?",
+          "f(x)=x²을 x=3 근처에서 접선으로 근사해 Δx=0.1일 때의 값을 예측하고 실제 값과 오차를 비교할 수 있을까?",
         answerChecklist: [
           "f(3)=9와 f′(3)=6을 계산한다.",
           "Local linear approximation으로 9+6×0.1=9.6을 예측한다.",
@@ -5064,7 +5064,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Difference quotient에서 빼기·나눗셈·limit이 각각 맡는 역할을 설명하세요.",
+          "차분몫에서 빼기·나눗셈·극한이 각각 맡는 역할은 무엇일까?",
         answerChecklist: [
           "subtract output change",
           "divide per input unit",
@@ -5082,7 +5082,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위치 metre, 시간 second 함수의 derivative 단위를 말하고 3m/1s 계산을 해석하세요.",
+          "위치를 미터, 시간을 초로 잰 함수의 미분계수 단위는 무엇이고 3m/1s 계산은 어떻게 해석할까?",
         answerChecklist: [
           "output/input unit",
           "m/s",
@@ -5095,7 +5095,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Chain rule의 증명 아이디어를 변화량의 비율로 설명하고 |x|의 0에서 표준 적용이 실패하는 이유를 말할 수 있을까요?",
+          "연쇄법칙의 증명 아이디어를 변화량의 비율로 설명하고 |x|의 0에서 표준 적용이 실패하는 이유를 말할 수 있을까?",
         answerChecklist: [
           "Δy/Δx를 (Δy/Δu)(Δu/Δx)로 분해한다.",
           "각 비율의 극한이 존재할 때 derivative의 곱이 된다고 설명한다.",
@@ -5112,12 +5112,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "ReLU의 x=0에서 표준 미분, 볼록 부분기울기 집합, PyTorch 2.8 문서의 선택 규칙을 구분할 수 있을까요?",
+          "ReLU의 x=0에서 표준 미분, 볼록 부분기울기 집합, PyTorch 2.8 문서의 선택 규칙을 구분할 수 있을까?",
         answerChecklist: [
-          "좌우 기울기 0과 1이 달라 표준 미분계수가 없습니다.",
-          "음수 쪽의 지지 조건 s≥0과 양수 쪽의 지지 조건 s≤1을 함께 적용해 [0,1]을 얻습니다.",
-          "PyTorch 문서는 크기가 가장 작은 부분기울기를 선택하므로 0을 사용합니다.",
-          "이 선택은 유일한 표준 미분값이나 모든 구현의 공통 규칙을 뜻하지 않습니다.",
+          "좌우 기울기 0과 1이 달라 표준 미분계수가 없다.",
+          "음수 쪽의 지지 조건 s≥0과 양수 쪽의 지지 조건 s≤1을 함께 적용해 [0,1]을 얻는다.",
+          "PyTorch 문서는 크기가 가장 작은 부분기울기를 선택하므로 0을 쓴다.",
+          "이 선택은 유일한 표준 미분값이나 모든 구현의 공통 규칙을 뜻하지 않는다.",
         ],
         requiredConcepts: ["derivative", "subgradient", "nonlinear-activation"],
         sectionId: "nonsmooth",
@@ -5125,7 +5125,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "f(x)=x²의 x=3에서 Δx=.1과 1의 local-linear error를 비교해 finite step 경계를 설명하세요.",
+          "f(x)=x²의 x=3에서 Δx=0.1과 1일 때 국소 선형 근사의 오차를 비교하면 유한한 이동의 경계는 어떻게 드러날까?",
         answerChecklist: [
           "9.6 versus 9.61",
           ".01 error",
@@ -5139,7 +5139,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "y=f(x)+g(x)처럼 graph가 갈라졌다 합쳐질 때 chain contribution을 왜 더하는지 작은 변화로 설명하세요.",
+          "y=f(x)+g(x)처럼 계산 그래프가 갈라졌다 합쳐질 때 연쇄 기여를 왜 더하는지 작은 변화로 어떻게 설명할까?",
         answerChecklist: [
           "same Δx enters both",
           "Δf plus Δg",
@@ -5155,31 +5155,31 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "MIT OpenCourseWare 18.01SC · Differentiation",
         href: "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/",
-        problem: "평균 변화율에서 derivative와 chain rule까지 계산합니다.",
+        problem: "평균 변화율에서 미분계수와 연쇄법칙까지 계산한다.",
         contribution:
-          "Difference quotient·limit·local linearization·chain rule를 강의와 problem set으로 연결합니다.",
-        assumptions: "단변수 함수의 해당 differentiability 조건입니다.",
-        evidenceScope: "18.01SC differentiation 단원입니다.",
+          "차분몫·극한·국소 선형화·연쇄법칙을 강의와 문제 모음으로 연결한다.",
+        assumptions: "단변수 함수의 해당 미분 가능성 조건이다.",
+        evidenceScope: "18.01SC 강의의 미분 단원이 다루는 범위(도함수의 정의와 계산 규칙)에 한정한 근거이다.",
         notClaim:
-          "모든 nonsmooth optimization이나 neural-network convergence를 보장하지 않습니다.",
+          "모든 비매끄러운 최적화나 신경망 수렴을 보장하지 않는다.",
         sectionId: "paper-differentiation",
       },
       {
         title: "The Matrix Calculus You Need For Deep Learning",
         href: "https://arxiv.org/abs/1802.01528",
         problem:
-          "Deep learning 독자의 scalar·vector chain rule 표기 혼동을 줄입니다.",
+          "딥러닝 독자의 스칼라·벡터 연쇄법칙 표기 혼동을 줄인다.",
         contribution:
-          "Derivative와 chain rule의 convention을 tutorial로 정리합니다.",
-        assumptions: "선언된 derivative convention과 differentiability입니다.",
+          "미분과 연쇄법칙의 표기 규약을 튜토리얼로 정리한다.",
+        assumptions: "선언된 미분 표기 규약과 미분 가능성이 전제다.",
         evidenceScope:
-          "Deep learning용 calculus 표기와 worked derivation입니다.",
-        notClaim: "특정 framework backward의 완전한 specification이 아닙니다.",
+          "딥러닝에 필요한 미적분 표기와 유도 사례다.",
+        notClaim: "특정 프레임워크 역전파의 완전한 명세가 아니다.",
         sectionId: "paper-matrix-calculus",
       },
     ],
     entryNote:
-      "빼기와 나누기로 두 점 사이의 변화율을 계산합니다. 같은 제곱 함수에서 현재 값·평균 변화율·한 점의 미분계수를 구별한 뒤, 앞 글의 2→7→49에 연쇄법칙을 적용합니다.",
+      "빼기와 나누기로 두 점 사이의 변화율을 계산한다. 같은 제곱 함수에서 현재 값·평균 변화율·한 점의 미분계수를 구별한 뒤, 앞 글의 2→7→49에 연쇄법칙을 적용한다.",
   },
   "ai/math-exponents-logarithms": {
     recursiveTeaching: true,

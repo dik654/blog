@@ -9,16 +9,16 @@ const COLUMNS = [
   { label: "y=49", delta: "Δy≈0.42", rule: "×14" },
 ] as const;
 const CAPTIONS = [
-  "입력을 2에서 2.01로 바꿉니다. 변화량은 0.01입니다.",
-  "u=3x+1은 변화량에도 정확히 3을 곱합니다. 0.01이 0.03이 됩니다.",
-  "u=7에서 제곱의 미분계수는 14입니다. 0.03의 변화가 약 0.42로 전달됩니다.",
-  "전체 배율은 14×3=42입니다. 실제 변화 0.4209와 예측 0.42의 차이는 0.0009입니다.",
+  "입력을 2에서 2.01로 바꾼다. 변화량은 0.01이다.",
+  "u=3x+1은 변화량에도 정확히 3을 곱해서 0.01이 0.03이 된다.",
+  "u=7에서 제곱의 미분계수는 14라서 0.03의 변화가 약 0.42로 전달된다.",
+  "전체 배율은 14×3=42다. 실제 변화 0.4209와 예측 0.42의 차이는 0.0009다.",
 ] as const;
 
 export default function ChainRateViz() {
   const scenes = useAnimatedScenes(SCENES.length);
   return (
-    <VizFrame eyebrow="연결된 변화" title="작은 변화가 두 구간의 배율을 차례로 거칩니다" description="가정 사례의 2→7→49에서 현재 위치와 작은 변화량을 함께 추적합니다." note="첫 구간은 정확한 3배이고 둘째 구간의 14배는 u=7 근처에서의 근사입니다.">
+    <VizFrame eyebrow="연결된 변화" title="작은 변화가 두 구간의 배율을 차례로 거친다" description="가정 사례의 2→7→49에서 현재 위치와 작은 변화량을 함께 따라간다." note="첫 구간은 정확한 3배이고 둘째 구간의 14배는 u=7 근처에서의 근사다.">
       <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="연쇄법칙 변화 배율 애니메이션" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <div className="grid grid-cols-3 gap-4 sm:gap-6">
           {COLUMNS.map((c,i) => <div key={c.label} className={`min-w-0 border-y py-4 text-center transition-opacity ${scenes.active >= i ? "border-primary opacity-100" : "border-border opacity-35"}`}>

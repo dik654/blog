@@ -15,7 +15,7 @@ export default function SecantTangentViz() {
   const tangent = h === 0;
   const line = `M${sx(1.8)} ${sy(9+slope*(1.8-3))} L${sx(5.2)} ${sy(9+slope*(5.2-3))}`;
   return (
-    <VizFrame eyebrow="간격과 변화율" title="두 점을 잇는 선이 한 점의 접선에 가까워집니다" description="제곱 함수의 실제 좌표 (3,9)를 고정하고 옆 점을 움직입니다. 입력 간격은 가정 사례의 1, 0.1, 0.01입니다." note="가로축은 x, 세로축은 x²입니다. 두 축의 화면 배율은 다르므로 화면에서 보이는 각도로 수학적 기울기를 읽지 않습니다.">
+    <VizFrame eyebrow="간격과 변화율" title="두 점을 잇는 선이 한 점의 접선에 가까워진다" description="제곱 함수의 실제 좌표 (3,9)를 고정하고 옆 점을 움직인다. 입력 간격은 가정 사례의 1, 0.1, 0.01이다." note="가로축은 x, 세로축은 x²이다. 두 축의 화면 배율이 다르므로 화면에서 보이는 각도로 수학적 기울기를 읽지 않는다.">
       <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="할선에서 접선으로 가는 미분 애니메이션" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <svg viewBox="0 0 360 250" className="mx-auto h-auto w-full max-w-[430px]" role="img" aria-label="실제 좌표로 그린 x 제곱 곡선과 할선 또는 접선">
           <path d="M36 22V212H336" fill="none" stroke="currentColor" strokeWidth="1" opacity=".4" />
@@ -30,7 +30,7 @@ export default function SecantTangentViz() {
         </svg>
         <div className="flex h-32 flex-col justify-center gap-2 border-t border-border py-4" aria-live="polite">
           <p className="font-mono text-lg font-bold">{tangent ? "f′(3)=6" : `h=${h} → 차분몫 ${slope}`}</p>
-          <p className="text-sm leading-6">{tangent ? "간격을 0으로 나누지 않습니다. 극한으로 얻은 기울기 6의 접선 y=6x−9를 그렸습니다." : `옆 점은 (${3+h}, ${((3+h)**2).toFixed(h===1?0:h===0.1?2:4)})입니다. 두 출력의 차이를 ${h}로 나눕니다.`}</p>
+          <p className="text-sm leading-6">{tangent ? "간격을 0으로 나누지 않는다. 극한으로 얻은 기울기 6의 접선 y=6x−9를 그렸다." : `옆 점은 (${3+h}, ${((3+h)**2).toFixed(h===1?0:h===0.1?2:4)})이고, 두 출력의 차이를 ${h}로 나눈다.`}</p>
         </div>
         <AnimatedSceneControls {...scenes} labels={SCENES} />
       </div>

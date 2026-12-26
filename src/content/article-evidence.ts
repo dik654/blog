@@ -1178,7 +1178,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "OpenStax Calculus Volume 1 §1.1의 같은 합성 사례",
       href: "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
-      note: "같은 f(x)=x², g(x)=3x+1을 원문에서 확인하고 입력 2로 49와 13을 대조합니다. 식 (1.1)은 g∘f 순서라는 조건까지 본문 9절에 적었습니다.",
+      note: "같은 f(x)=x², g(x)=3x+1을 원문에서 확인하고 입력 2로 49와 13을 대조한다. 식 (1.1)은 g∘f 순서라는 조건까지 본문 9절에 적었다.",
     },
   ],
   "ai/math-functions-derivatives-gradients": [
@@ -1198,19 +1198,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "OpenStax Calculus Volume 1 §3.1의 차분몫과 x=3 예제",
       href: "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
-      note: "식 (3.2)와 (3.4), Example 3.2의 제곱 함수에 같은 기준점 3을 대입해 유한 간격 6.1과 극한 6을 대조합니다.",
+      note: "식 (3.2)와 (3.4), Example 3.2의 제곱 함수에 같은 기준점 3을 대입해 유한 간격 6.1과 극한 6을 대조한다.",
     },
     {
       kind: "공식 문서",
       label: "OpenStax §3.6 연쇄법칙 식 (3.17)",
       href: "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
-      note: "원문 h′(x)=f′(g(x))g′(x)에 x=2, g(2)=7을 넣어 14×3=42를 계산합니다. 두 미분의 평가 위치와 미분 가능성 조건을 명시했습니다.",
+      note: "원문 h′(x)=f′(g(x))g′(x)에 x=2, g(2)=7을 넣어 14×3=42를 계산한다. 두 미분의 평가 위치와 미분 가능성 조건을 명시했다.",
     },
     {
       kind: "공식 문서",
       label: "PyTorch 2.8 비미분 가능 함수의 선택 규칙",
       href: "https://docs.pytorch.org/docs/2.8/notes/autograd.html#gradients-for-non-differentiable-functions",
-      note: "문서 규칙 2의 최소 크기 부분기울기를 ReLU의 [0,1]에 적용해 0을 선택합니다. 실제 PyTorch 실행을 재현했다는 주장은 하지 않습니다.",
+      note: "문서 규칙 2의 최소 크기 부분기울기를 ReLU의 [0,1]에 적용해 0을 선택한다. 실제 PyTorch 실행을 재현했다는 주장은 하지 않는다.",
     },
   ],
   "ai/math-gradients-jacobians": [
@@ -1231,13 +1231,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "OpenStax Calculus Volume 3 §4.6 방향미분과 최대 변화율",
       href: "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
-      note: "식 (4.38)에 (4,3)과 단위 방향 (3/5,4/5)를 넣어 24/5를 얻습니다. 정리 4.13의 최대·최소는 이 가정 사례에서 5와 −5입니다.",
+      note: "식 (4.38)에 (4,3)과 단위 방향 (3/5,4/5)를 넣어 24/5를 얻는다. 정리 4.13의 최대·최소는 이 가정 사례에서 5와 −5다.",
     },
     {
       kind: "핵심 논문",
       label: "Parr·Howard v3 §4.1, 7쪽 야코비안의 실제 행렬",
       href: "https://arxiv.org/abs/1802.01528v3",
-      note: "원문은 행 기울기를 쌓아 m개 출력과 n개 입력을 m행 n열로 둡니다. 같은 합·곱의 (2,3) 사례를 대입해 [[1,1],[3,2]]와 Jv를 계산하며 열 기울기 표기의 전치를 구별했습니다.",
+      note: "원문은 행 기울기를 쌓아 m개 출력과 n개 입력을 m행 n열로 둔다. 같은 합·곱의 (2,3) 사례를 대입해 [[1,1],[3,2]]와 Jv를 계산하며 열 기울기 표기의 전치를 구별했다.",
     },
   ],
   "ai/math-probability-expectation-variance": [

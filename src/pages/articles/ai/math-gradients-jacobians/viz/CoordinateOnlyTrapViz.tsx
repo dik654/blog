@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 축 위: 분자가 0이라 값 0. x=y=t≠0: t²/(2t²)=1/2.
  */
 const SCENES = [
-  { label: "두 좌표축 위", summary: "값 항상 0", path: "axes", note: "x축이나 y축 위에서는 분자 xy가 0이라 값이 늘 0입니다. 좌표 하나만 움직이는 비교로는 원점의 두 편미분이 0으로 나옵니다." },
-  { label: "대각선 x = y = t", summary: "t²/(2t²) = 1/2", path: "diagonal", note: "대각선으로 접근하면 t를 아무리 줄여도 값이 1/2입니다. t=0.1이면 0.01/0.02, t=0.01이면 0.0001/0.0002로 그대로입니다." },
-  { label: "원점에서 끊김", summary: "접근값 1/2 ↔ 원점 0", path: "both", note: "원점의 값 0으로 뛰므로 원점에서 연속조차 아닙니다. 두 편미분 0으로 만드는 선형식은 어디서나 0을 예측해 대각선의 1/2을 설명하지 못합니다." },
+  { label: "두 좌표축 위", summary: "값 항상 0", path: "axes", note: "x축이나 y축 위에서는 분자 xy가 0이라 값이 늘 0이다. 좌표 하나만 움직이는 비교로는 원점의 두 편미분이 0으로 나온다." },
+  { label: "대각선 x = y = t", summary: "t²/(2t²) = 1/2", path: "diagonal", note: "대각선으로 접근하면 t를 아무리 줄여도 값이 1/2이다. t=0.1이면 0.01/0.02, t=0.01이면 0.0001/0.0002로 그대로다." },
+  { label: "원점에서 끊김", summary: "접근값 1/2 ↔ 원점 0", path: "both", note: "원점의 값 0으로 뛰므로 원점에서 연속조차 아니다. 두 편미분 0으로 만드는 선형식은 어디서나 0을 예측해 대각선의 1/2을 설명하지 못한다." },
 ] as const;
 
 const AXIS = "#2563eb";
@@ -56,8 +56,8 @@ export default function CoordinateOnlyTrapViz() {
   return (
     <SceneShell
       eyebrow="편미분의 한계"
-      title="축에서는 0인데 대각선에서는 1/2입니다"
-      description="가정 r(x,y)=xy/(x²+y²)이고 원점의 값만 0으로 정합니다. 왼쪽은 입력 평면의 접근 경로, 오른쪽은 그 경로의 값입니다. 찬 점은 정한 원점 값, 빈 원은 대각선 경로의 값이 끊기는 자리입니다."
+      title="축에서는 0인데 대각선에서는 1/2이다"
+      description="가정 r(x,y)=xy/(x²+y²)이고 원점의 값만 0으로 정한다. 왼쪽은 입력 평면의 접근 경로, 오른쪽은 그 경로의 값이다. 찬 점은 정한 원점 값, 빈 원은 대각선 경로의 값이 끊기는 자리다."
       ariaLabel="좌표축과 대각선을 따라 원점에 접근할 때의 함수값 비교"
       scenes={SCENES}
       render={(index) => (

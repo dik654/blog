@@ -5206,3 +5206,8 @@
 
 - 범위: `ai/math-vectors-inner-products`(본문 절 13개), `ai/math-matrices-svd`(16개). 4장 흐름 그림과 두 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환, 식 6곳의 모바일 수식 속성을 더했다. 4.1 글은 큰 그림 id를 24자 이내로 줄였다.
 - 정리: 어디서도 쓰지 않던 옛 절 파일과 그림 파일(vectors 5개, matrices 5개)을 지웠다. 4.2의 4절 그림은 1절 끝에 있어 "아래 그림"이 가리키던 그림이 절 안에 없었으므로 절 머리로 옮겼다.
+
+## 글 머리 큰 그림 5차: 1권 2부 5장 (2026-12-26)
+
+- 범위: `ai/math-functions-composition`(본문 절 10개), `ai/math-functions-derivatives-gradients`(11개), `ai/math-gradients-jacobians`(11개). 5장 흐름 그림과 세 글의 글 머리 큰 그림(절 1:1), 모든 본문 절 머리 그림, 평서체 전환, 식 2곳의 모바일 수식 속성을 더했다.
+- 정리: 어디서도 쓰지 않던 옛 절·그림 파일 7개를 `math-functions-derivatives-gradients`에서 지웠다.

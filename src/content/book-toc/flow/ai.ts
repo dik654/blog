@@ -11,6 +11,7 @@ import { WORD_VECTORS_FLOW_SHORT } from "./ai/chapter-word-vectors.shorts.ts";
 import { THEORY_WHY_FLOW_SHORT } from "./ai/part-theory-why.shorts.ts";
 import { LEARNING_LOOP_FLOW_SHORT } from "./ai/chapter-learning-loop.shorts.ts";
 import { LINEAR_ALGEBRA_FLOW_SHORT } from "./ai/chapter-linear-algebra.shorts.ts";
+import { DERIVATIVES_FLOW_SHORT } from "./ai/chapter-derivatives.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -116,6 +117,17 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "math-vectors-inner-products", position: { input: "숫자 묶음", label: "길이·내적", output: "길이 5, 가로 (3,0)" } },
       { target: "math-matrices-svd", position: { input: "벡터와 규칙", label: "행렬·SVD", output: "(10,8), 방향별 배율" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "derivatives",
+    spec: DERIVATIVES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "math-functions-composition", position: { input: "숫자 묶음", label: "함수와 합성", output: "중간값 7, 합성 49" } },
+      { target: "math-functions-derivatives-gradients", position: { input: "이어진 계산", label: "미분·연쇄법칙", output: "배율 6, 14×3=42" } },
+      { target: "math-gradients-jacobians", position: { input: "입력별 배율", label: "기울기·야코비안", output: "기울기 (4,3), 야코비안 표" } },
     ],
   },
 ];

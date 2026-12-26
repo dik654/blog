@@ -102,4 +102,13 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "math-matrices-svd": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "matrix-map" }, { target: "multiplication" }, { target: "rank-basis" }, { target: "svd" }, { target: "svd-shapes" }, { target: "low-rank" }, { target: "source-paper" }, { target: "source-code" }, { target: "applications" }, { target: "boundaries" }],
   },
+  "math-functions-composition": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "shape" }, { target: "composition" }, { target: "source" }, { target: "boundaries" }],
+  },
+  "math-functions-derivatives-gradients": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "derivative" }, { target: "local-linearity" }, { target: "chain-rule" }, { target: "source" }, { target: "nonsmooth" }],
+  },
+  "math-gradients-jacobians": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "partials" }, { target: "gradient-direction" }, { target: "jacobian" }, { target: "source" }, { target: "boundaries" }],
+  },
 };

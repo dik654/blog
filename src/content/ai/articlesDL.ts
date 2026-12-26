@@ -519,7 +519,7 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1 · 계산 두 개를 연결할 때 무엇을 확인해야 할까"
+    "title": "1 · 계산 두 개를 이을 때 무엇을 확인해야 할까"
   },
   {
     "id": "black-box",
@@ -571,7 +571,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "black-box",
-    "title": "2 · 입력 차이와 결과 차이를 함께 본다"
+    "title": "2 · 3과 3.1을 넣었을 때 입력 차이와 결과 차이"
   },
   {
     "id": "case",
@@ -579,15 +579,15 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "picture",
-    "title": "4 · 두 결과를 비교한 뒤 간격을 줄인다"
+    "title": "4 · 빼고 나누고, 그다음 간격을 줄이는 순서"
   },
   {
     "id": "need",
-    "title": "5 · 값 자체와 변화에 대한 비율은 다른 정보다"
+    "title": "5 · 값 자체와 변화의 비율은 왜 다른 정보일까"
   },
   {
     "id": "names",
-    "title": "6 · 작은 변화의 비율을 미분계수라고 부른다"
+    "title": "6 · 차분몫에서 연쇄법칙까지, 작은 변화의 비율에 붙는 이름"
   },
   {
     "id": "derivative",
@@ -595,11 +595,11 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "local-linearity",
-    "title": "8 · 9.6이라는 예측과 실제 9.61 사이에는 오차가 남는다"
+    "title": "8 · 9.6이라는 예측과 실제 9.61 사이에 남는 오차"
   },
   {
     "id": "chain-rule",
-    "title": "9 · 변화가 두 단계를 지나면 배율을 곱한다"
+    "title": "9 · 변화가 두 번 이어지면 배율은 어떻게 이어질까"
   },
   {
     "id": "source",

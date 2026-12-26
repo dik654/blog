@@ -23,9 +23,9 @@ const Z_BAR: BarRow = { label: "z 쪽 성분", value: 0.04, text: "0.04", color:
 const Y_BAR: BarRow = { label: "y 쪽 성분", value: 3, text: "3", color: "#64748b" };
 
 const SCENES: readonly Scene[] = [
-  { label: "x로 적을 때", summary: "4 × 0.01 = 0.04", activeRuler: "x", bars: [X_BAR, Y_BAR], note: "표시된 구간은 x가 2에서 2.01로 가는 이동입니다. 기울기 (4,3)에서 x 쪽 성분이 y 쪽보다 크고, 성분에 이동을 곱한 1차 변화는 0.04입니다." },
-  { label: "z = 100x로 적을 때", summary: "0.04 × 1 = 0.04", activeRuler: "z", bars: [Z_BAR, Y_BAR], note: "같은 구간을 z로 적으면 200에서 201로 가는 1 이동입니다. 같은 위치의 기울기는 (0.04,3)이고 1차 변화는 똑같이 0.04입니다." },
-  { label: "크기 순서가 뒤집힙니다", summary: "4 > 3 → 0.04 < 3", activeRuler: "both", bars: [X_BAR, Z_BAR, Y_BAR], note: "함수는 그대로인데 성분의 크기 순서만 바뀌었습니다. 단위를 맞춰 재척도화하거나 이동 거리를 재는 기준을 명시해야 두 방향을 같은 기준으로 비교할 수 있습니다." },
+  { label: "x로 적을 때", summary: "4 × 0.01 = 0.04", activeRuler: "x", bars: [X_BAR, Y_BAR], note: "표시된 구간은 x가 2에서 2.01로 가는 이동이다. 기울기 (4,3)에서 x 쪽 성분이 y 쪽보다 크고, 성분에 이동을 곱한 1차 변화는 0.04다." },
+  { label: "z = 100x로 적을 때", summary: "0.04 × 1 = 0.04", activeRuler: "z", bars: [Z_BAR, Y_BAR], note: "같은 구간을 z로 적으면 200에서 201로 가는 1 이동이다. 같은 위치의 기울기는 (0.04,3)이고 1차 변화는 똑같이 0.04다." },
+  { label: "크기 순서가 뒤집힌다", summary: "4 > 3 → 0.04 < 3", activeRuler: "both", bars: [X_BAR, Z_BAR, Y_BAR], note: "함수는 그대로인데 성분의 크기 순서만 바뀌었다. 단위를 맞춰 재척도화하거나 이동 거리를 재는 기준을 명시해야 두 방향을 같은 기준으로 비교할 수 있다." },
 ];
 
 function Ruler({ name, start, end, active }: { name: string; start: string; end: string; active: boolean }) {
@@ -46,8 +46,8 @@ export default function UnitRescaleViz() {
   return (
     <SceneShell
       eyebrow="단위와 기울기"
-      title="같은 이동을 다른 눈금으로 적으면 성분이 달라집니다"
-      description="가정 f=x²+3y의 같은 위치를 두 눈금으로 적었습니다. 위의 표시 구간은 입력 평면에서 같은 이동이고, 아래 막대는 기울기 성분입니다."
+      title="같은 이동을 다른 눈금으로 적으면 성분이 달라진다"
+      description="가정 f=x²+3y의 같은 위치를 두 눈금으로 적었다. 위의 표시 구간은 입력 평면에서 같은 이동이고, 아래 막대는 기울기 성분이다."
       ariaLabel="x와 z 눈금에서 같은 이동과 기울기 성분 비교"
       scenes={SCENES}
       render={(index) => {
