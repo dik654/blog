@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CLAIMS_HEAD_SHORT, LEDGER_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -99,6 +101,7 @@ export default function Ledger() {
     <>
       <section id="ledger" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 보인 것과 못 보인 것</h2>
+        <ShortExplainer spec={LEDGER_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             지금까지 읽은 내용을 주장 하나당 카드 한 장으로 정리한다. 카드마다 논문이 보인 것과, 같은 자료에서 아직 시험하지 않았거나 읽지 못한 것을 나눠 적었다. 보인 것에 붙은 숫자는 모두 해당 논문의 저자가 보고한 값이고 이 블로그가 다시 돌린 값이 아니다.
@@ -123,6 +126,7 @@ export default function Ledger() {
 
       <section id="claims" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 제안자의 말과 다른 쪽의 근거</h2>
+        <ShortExplainer spec={CLAIMS_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             같은 장부를 주장 중심으로 다시 보면 읽는 규칙 셋이 나온다. 누가 쟀나(제안자인가, 아닌가), 같은 설정의 비교인가(설정이 바뀐 줄을 끼웠나), 시험한 범위 안의 값인가(그 밖으로 늘려 읽지 않았나)다. 아래 다섯 주장에 이 셋을 적용했다.

@@ -37,17 +37,17 @@ const SCENES = [
   {
     label: "10Hz는 100ms마다 한 번",
     summary: `1초에 틱 ${HZ}번`,
-    note: `Controller가 10Hz로 돌면 100ms마다 action을 하나씩 적용합니다. 틱마다 새 관측을 반영하려면 관측에서 action까지가 ${PERIOD}ms 안에 끝나야 합니다.`,
+    note: `제어기가 10Hz로 돌면 100ms마다 행동을 하나씩 적용한다. 틱마다 새 관측을 반영하려면 관측에서 행동까지가 ${PERIOD}ms 안에 끝나야 한다.`,
   },
   {
     label: "추론이 180ms라면",
     summary: `틱 ${HZ}번 중 새 action ${FRESH.size}번`,
-    note: `추론 한 번에 ${INFER}ms가 걸리고 끝나자마자 다음 추론을 시작한다고 두면(가정) 1초 안에 끝나는 추론은 ${DONE.length}번입니다. 나머지 틱은 새 action 없이 지나갑니다. 글의 p95 ${INFER}ms를 모든 호출에 적용한 단순화입니다.`,
+    note: `추론 한 번에 ${INFER}ms가 걸리고 끝나자마자 다음 추론을 시작한다고 두면(가정) 1초 안에 끝나는 추론은 ${DONE.length}번이다. 나머지 틱은 새 행동 없이 지나간다. 글의 p95 ${INFER}ms를 모든 호출에 적용한 단순화다.`,
   },
   {
     label: "Action이 보는 관측은 이미 지난 것",
     summary: `관측 나이 ${MIN_AGE}~${MAX_AGE}ms`,
-    note: `새 action이 적용되는 순간 그 action이 본 관측은 ${MIN_AGE}~${MAX_AGE}ms 전 것으로, 틱 간격 ${PERIOD}ms보다 오래됐습니다. 그동안 robot은 이미 다른 위치에 있을 수 있습니다.`,
+    note: `새 행동이 적용되는 순간 그 행동이 본 관측은 ${MIN_AGE}~${MAX_AGE}ms 전 것으로, 틱 간격 ${PERIOD}ms보다 오래됐다. 그동안 로봇은 이미 다른 위치에 있을 수 있다.`,
   },
 ] as const;
 
@@ -55,8 +55,8 @@ export default function ControlTickViz() {
   return (
     <SceneShell
       eyebrow="Latency and control"
-      title="추론이 제어 주기보다 길면 action은 지난 관측 위에서 움직입니다"
-      description="가로축은 1초입니다. 위 눈금은 10Hz controller의 틱, 아래 막대는 추론 한 번입니다. 추론을 쉬지 않고 이어 돌린다고 둔 단순화입니다(가정)."
+      title="추론이 제어 주기보다 길면 행동은 지난 관측 위에서 움직인다"
+      description="가로축은 1초다. 위 눈금은 10Hz 제어기의 틱, 아래 막대는 추론 한 번이다. 추론을 쉬지 않고 이어 돌린다고 둔 단순화다(가정)."
       ariaLabel="10Hz 제어 주기와 180ms 추론 시간의 시간선"
       scenes={SCENES}
       render={(active) => (

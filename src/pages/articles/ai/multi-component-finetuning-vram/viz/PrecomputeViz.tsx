@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: PrecomputeOffload.tsx — 사전계산으로 부품을 내리는 효과 */
 const SCENES = ["매 스텝 인코딩", "한 번만 인코딩", "부품 내리기", "남는 예산"] as const;
 const NOTES = [
-  "기본 구성에서는 스텝마다 같은 결과를 다시 계산합니다.",
-  "학습 전에 한 번만 훑어 잠재 표현과 문장 임베딩을 저장해 둡니다.",
-  "두 부품을 장치에서 내립니다. 여기서 약 9.6 GB가 통째로 빠집니다.",
-  "같은 장치에서 배치나 해상도를 더 크게 잡을 수 있습니다. 대신 디스크와 유연성을 씁니다.",
+  "기본 구성에서는 스텝마다 같은 결과를 다시 계산한다.",
+  "학습 전에 한 번만 훑어 잠재 표현과 문장 임베딩을 저장해 둔다.",
+  "두 부품을 장치에서 내리면 약 9.6 GB가 통째로 빠진다.",
+  "같은 장치에서 배치나 해상도를 더 크게 잡을 수 있다. 대신 디스크와 유연성을 쓴다.",
 ] as const;
 
 const ENC = "#8b5cf6";
@@ -24,9 +24,9 @@ export default function PrecomputeViz() {
   return (
     <VizFrame
       eyebrow="사전계산"
-      title="바뀌지 않는 계산은 한 번이면 충분합니다"
-      description="예시 구성에서 두 부품을 내렸을 때의 변화입니다."
-      note="증강이나 캡션 드롭아웃이 있으면 전제가 깨지므로 조건을 먼저 확인해야 합니다."
+      title="바뀌지 않는 계산은 한 번이면 충분하다"
+      description="예시 구성에서 두 부품을 내렸을 때의 변화이다."
+      note="증강이나 캡션 드롭아웃이 있으면 전제가 깨지므로 조건을 먼저 확인해야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -84,7 +84,7 @@ export default function PrecomputeViz() {
               </g>
             )}
             <text x={20} y={190} fontSize={9} fill={MUTED}>
-              {step >= 2 ? "대가는 디스크 사용량과 설정 고정입니다" : "같은 입력이면 같은 결과이므로 다시 계산할 이유가 없습니다"}
+              {step >= 2 ? "대가는 디스크 사용량과 설정 고정이다" : "같은 입력이면 같은 결과라 다시 계산할 이유가 없다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["원본 선택", "잡음 쌍 만들기", "예측값 학습", "반복 복원"] as const;
 const NOTES = [
-  "데이터에서 원본 x₀ 하나를 고릅니다.",
-  "시간 t와 잡음 ε를 뽑아 그 난이도의 xₜ를 한 번에 만듭니다.",
-  "신경망은 한 시점에서 ε·x₀·v 가운데 정한 예측값을 맞힙니다.",
-  "생성할 때는 학습 원본이 아니라 잡음에서 시작해 복원 예측을 여러 번 적용합니다.",
+  "데이터에서 원본 x₀ 하나를 고른다.",
+  "시간 t와 잡음 ε를 뽑으면 그 난이도의 xₜ를 한 번에 만들 수 있다.",
+  "신경망은 한 시점에서 ε·x₀·v 가운데 정해 둔 예측값을 맞힌다.",
+  "생성은 학습 원본이 아니라 잡음에서 출발해 복원 예측을 여러 번 적용하는 일이다.",
 ] as const;
 
 export default function DiffusionTrainingViz() {
@@ -16,9 +16,9 @@ export default function DiffusionTrainingViz() {
   return (
     <VizFrame
       eyebrow="학습과 생성"
-      title="학습은 한 난이도를 맞히고, 생성은 복원 방향을 여러 번 묻습니다"
-      description="정방향 과정은 학습용 잡음 쌍을 만드는 고정 규칙이고, 표본추출기는 학습된 복원기를 반복 호출하는 별도 절차입니다."
-      note="화살표 키로 한 장면씩 보면 학습과 생성이 같은 반복문이 아님을 확인할 수 있습니다."
+      title="학습은 한 난이도를 맞히고, 생성은 복원 방향을 여러 번 묻는다"
+      description="정방향 과정은 학습용 잡음 쌍을 만드는 고정 규칙이고, 표본추출기는 학습된 복원기를 반복해서 부르는 별도의 절차이다."
+      note="화살표 키로 한 장면씩 넘기면 학습과 생성이 같은 반복문이 아님을 확인할 수 있다."
     >
       <div
         id={scenes.playbackId}
@@ -26,7 +26,7 @@ export default function DiffusionTrainingViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="diffusion training과 sampling 분리 애니메이션"
+        aria-label="확산 학습과 생성(sampling)을 분리해 보이는 애니메이션"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -35,7 +35,7 @@ export default function DiffusionTrainingViz() {
           <MobileCard
             active={a === 0}
             title="원본 x₀"
-            detail="데이터에서 원본 하나를 선택"
+            detail="데이터에서 원본 하나를 고름"
           />
           <MobileArrow text="t와 ε를 뽑아 xₜ를 한 번에 만듦" />
           <MobileCard
@@ -43,7 +43,7 @@ export default function DiffusionTrainingViz() {
             title="잡음이 섞인 xₜ"
             detail="잡음 일정이 정한 복원 난이도"
           />
-          <MobileArrow text="network가 ε·x₀·v 중 target 예측" />
+          <MobileArrow text="신경망이 ε·x₀·v 중 예측 대상을 맞힘" />
           <MobileCard
             active={a === 2}
             title="학습 예측값"
@@ -60,7 +60,7 @@ export default function DiffusionTrainingViz() {
         <svg
           viewBox="0 0 840 330"
           className="hidden h-auto w-full md:block"
-          aria-label="clean data에서 noisy training pair와 reverse sampling으로 갈라지는 흐름"
+          aria-label="깨끗한 데이터에서 잡음 낀 학습 쌍과 역방향 생성으로 갈라지는 흐름"
         >
           <Box
             x={25}

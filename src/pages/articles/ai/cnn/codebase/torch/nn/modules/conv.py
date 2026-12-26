@@ -1,7 +1,7 @@
 # torch/nn/modules/conv.py — Conv2d class docstring의 Shape 명세
 # (PyTorch v2.13.0). 실제 계산은 native kernel이 수행하지만, output shape
 # 계약 자체는 이 공식 문서가 유일한 근거이며 article의 H_out 식과 LaTeX까지
-# byte 단위로 동일합니다.
+# byte 단위로 동일하다.
 # 본문 대응: H_out = floor((H+2P-D(K-1)-1)/S + 1)
 
 class Conv2d(_ConvNd):

@@ -27,9 +27,9 @@ export default function ModernImageStackViz() {
   return (
     <VizFrame
       eyebrow="현대 이미지 생성 시스템"
-      title="한 모델처럼 보여도 실제로는 네 구성요소가 서로 다른 계약을 맡습니다"
-      description="프롬프트는 조건 표현으로, 이미지는 압축 잠재값으로 바뀝니다. Transformer는 잠재값의 이동 방향을 반복해서 예측하고 디코더가 마지막 잠재값을 픽셀로 되돌립니다."
-      note="이 그림은 대표적인 잠재 확산·흐름 스택입니다. 픽셀 공간 생성이나 자기회귀 이미지 모델까지 모두 이 구성을 따른다는 뜻은 아닙니다."
+      title="한 모델처럼 보여도 실제로는 네 구성요소가 서로 다른 계약을 맡는다"
+      description="프롬프트는 조건 표현으로, 이미지는 압축 잠재값으로 바뀐다. Transformer가 잠재값의 이동 방향을 반복해서 예측하고, 디코더가 마지막 잠재값을 픽셀로 되돌린다."
+      note="이 그림은 대표적인 잠재 확산·흐름 스택이다. 픽셀 공간 생성이나 자기회귀 이미지 모델까지 모두 이 구성을 따른다는 뜻은 아니다."
       canvasClassName="max-h-[min(28rem,calc(100svh-20rem))] overflow-y-auto"
     >
       <div

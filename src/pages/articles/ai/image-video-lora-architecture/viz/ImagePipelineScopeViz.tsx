@@ -3,13 +3,13 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #image-scope — text-to-image pipeline의 세 component와 adapter 범위.
  * 학습 시 prediction loss가 직접 통과하는 denoiser가 기본 출발점이고,
- * text encoder는 선택, VAE·scheduler는 동결되어도 결과에 영향을 줍니다.
+ * text encoder는 선택, VAE·scheduler는 동결되어도 결과에 영향을 준다.
  */
 const SCENES = [
-  { label: "세 component", summary: "image·prompt → denoiser", note: "autoencoder는 image를 latent(압축한 표현)로, text encoder는 prompt를 embedding(수치 표현)으로 바꿉니다. denoiser는 잡음 섞인 latent를 복원합니다." },
-  { label: "기본 출발점은 denoiser", summary: "loss가 직접 통과", note: "style이나 subject adaptation은 보통 denoiser에서 시작합니다. 학습 시 매 step의 prediction loss가 직접 통과하는 component이기 때문입니다." },
-  { label: "text encoder는 선택", summary: "필요할 때만 함께 학습", note: "새 token·이름과 prompt 표현 자체를 바꿔야 할 때 선택적으로 엽니다. 항상 켜는 기본값이 아니며 추가 memory와 language drift를 따로 평가합니다." },
-  { label: "동결돼도 영향은 남습니다", summary: "VAE·scheduler", note: "VAE(그림의 autoencoder)와 scheduler는 gradient update 대상이 아닐 뿐 input scale과 output ceiling을 정합니다. 다른 VAE revision으로 decode하면 artifact가 달라질 수 있어 revision을 기록합니다." },
+  { label: "세 component", summary: "그림·문장 → denoiser", note: "autoencoder(그림을 압축·복원하는 부품)는 그림을 latent(압축한 표현)로, text encoder(문장을 읽는 부품)는 prompt(입력 문장)를 embedding(수치 표현)으로 바꾼다. denoiser(잡음 제거기)는 잡음 섞인 latent를 복원한다." },
+  { label: "기본 출발점은 denoiser", summary: "loss가 직접 통과", note: "화풍(style)이나 대상(subject)을 맞추는 adaptation(적응 학습)은 보통 denoiser에서 시작한다. 학습할 때 매 step의 예측 loss가 직접 지나가는 부품이기 때문이다." },
+  { label: "text encoder는 선택", summary: "필요할 때만 함께 학습", note: "새 token이나 이름, prompt 표현 자체를 바꿔야 할 때만 선택적으로 연다. 항상 켜는 기본값이 아니므로 추가 memory와 language drift(언어 이해가 흔들리는 현상)를 따로 평가한다." },
+  { label: "동결돼도 영향은 남는다", summary: "VAE·scheduler", note: "VAE(그림의 autoencoder)와 scheduler(잡음을 걷는 순서를 정하는 부분)는 gradient update의 대상이 아닐 뿐 입력 scale과 출력 품질의 상한을 정한다. 다른 VAE revision(판본)으로 decode하면 artifact(깨진 무늬)가 달라질 수 있어 revision을 기록한다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -33,8 +33,8 @@ export default function ImagePipelineScopeViz() {
   return (
     <SceneShell
       eyebrow="Image pipeline"
-      title="LoRA를 어느 component에 붙일지는 loss가 지나는 길에서 출발합니다"
-      description="파란 상자가 LoRA로 학습하는 component입니다. 동결(frozen)은 학습으로 weight를 바꾸지 않는다는 뜻입니다."
+      title="LoRA를 어느 부품에 붙일지는 loss가 지나는 길에서 출발한다"
+      description="파란 상자가 LoRA로 학습하는 부품이다. 동결(frozen)은 학습으로 weight를 바꾸지 않는다는 뜻이다."
       ariaLabel="autoencoder, text encoder, denoiser 중 LoRA를 붙이는 범위"
       scenes={SCENES}
       render={(active) => {

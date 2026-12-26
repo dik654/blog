@@ -279,4 +279,94 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "gan": {
     scenes: [{ target: "distribution" }, { target: "discriminator" }, { target: "objective" }, { target: "boundary" }],
   },
+  "diffusion-continuous-time": {
+    scenes: [{ target: "reverse-sde" }, { target: "probability-flow" }, { target: "flow-matching" }, { target: "solver-budget" }],
+  },
+  "diffusion-models": {
+    scenes: [{ target: "corruption" }, { target: "schedule" }, { target: "target" }, { target: "loss-derivation" }, { target: "score" }],
+  },
+  "diffusion-transformer-architecture": {
+    scenes: [{ target: "latent-patches" }, { target: "conditioned-block" }, { target: "multimodal-streams" }, { target: "runtime-boundary" }],
+  },
+  "latent-diffusion-guidance": {
+    scenes: [{ target: "compression" }, { target: "pipeline" }, { target: "guidance" }, { target: "evaluation" }],
+  },
+  "modern-image-model-stack": {
+    scenes: [{ target: "system-map" }, { target: "component-contract" }, { target: "training-stack" }, { target: "world-model-boundary" }],
+  },
+  "image-video-lora-architecture": {
+    scenes: [{ target: "overview" }, { target: "image-scope" }, { target: "video-scope" }, { target: "training-evaluation" }],
+  },
+  "in-context-lora": {
+    scenes: [{ target: "overview" }, { target: "training" }, { target: "applications" }],
+  },
+  "multi-component-finetuning-vram": {
+    scenes: [{ target: "overview" }, { target: "residency-set" }, { target: "component-budget" }, { target: "adapter-scope" }, { target: "precompute-offload" }, { target: "budget-gate" }],
+  },
+  "cnn-receptive-fields": {
+    scenes: [{ target: "overview" }, { target: "theoretical" }, { target: "effective" }, { target: "dilation" }],
+  },
+  "cnn": {
+    scenes: [{ target: "overview" }, { target: "local-operator" }, { target: "shared-kernel" }, { target: "output-geometry" }],
+  },
+  "resnet": {
+    scenes: [{ target: "overview" }, { target: "skip-connection" }, { target: "architecture" }, { target: "impact" }],
+  },
+  "vision-language-model-architecture": {
+    scenes: [{ target: "overview" }, { target: "trace" }, { target: "projector" }, { target: "connectors" }, { target: "boundary" }],
+  },
+  "vision-task-spatial-contracts": {
+    scenes: [{ target: "overview" }, { target: "output-shapes" }, { target: "preservation" }, { target: "release" }],
+  },
+  "camera-geometry-triangulation": {
+    scenes: [{ target: "overview" }, { target: "pinhole" }, { target: "same-ray" }, { target: "intrinsics" }, { target: "parallax" }, { target: "error" }, { target: "epipolar" }, { target: "scale" }, { target: "rotation" }],
+  },
+  "feedforward-3d-reconstruction": {
+    scenes: [{ target: "overview" }, { target: "pointmap" }, { target: "pairs" }, { target: "alternating" }, { target: "refine" }, { target: "scaling" }, { target: "variants" }, { target: "mono-depth" }, { target: "gaussians" }, { target: "limits" }, { target: "practice" }],
+  },
+  "gaussian-splatting": {
+    scenes: [{ target: "overview" }, { target: "piece" }, { target: "shape" }, { target: "project" }, { target: "composite" }, { target: "tiles" }, { target: "density" }, { target: "numbers" }, { target: "limits" }, { target: "license" }],
+  },
+  "nerf-volume-rendering": {
+    scenes: [{ target: "overview" }, { target: "question" }, { target: "one-ray" }, { target: "depth-read" }, { target: "training" }, { target: "encoding" }, { target: "hierarchical" }, { target: "numbers" }, { target: "failures" }, { target: "legacy" }],
+  },
+  "scene-3d-big-picture": {
+    scenes: [{ target: "overview" }, { target: "lost-depth" }, { target: "four-moves" }, { target: "six-forms" }, { target: "four-generations" }, { target: "invent-vs-record" }, { target: "chapter-map" }],
+  },
+  "interactive-video-world-models": {
+    scenes: [{ target: "overview" }, { target: "video-latent" }, { target: "next-frame" }, { target: "drift" }, { target: "latent-action" }, { target: "forcing" }, { target: "game-engine" }, { target: "events" }, { target: "conditions" }, { target: "next" }],
+  },
+  "jepa-action-conditioned-planning": {
+    scenes: [{ target: "overview" }, { target: "two-stages" }, { target: "input-sequence" }, { target: "losses" }, { target: "code-check" }, { target: "planning" }, { target: "results" }, { target: "cost" }, { target: "limits" }],
+  },
+  "jepa-collapse-and-regularizers": {
+    scenes: [{ target: "overview" }, { target: "collapse-table" }, { target: "ema-teacher" }, { target: "vicreg" }, { target: "sigreg" }, { target: "frozen-encoder" }, { target: "compare" }, { target: "theory-status" }],
+  },
+  "jepa-followups-and-open-questions": {
+    scenes: [{ target: "overview" }, { target: "visible-loss" }, { target: "visible-result" }, { target: "frozen-features" }, { target: "end-to-end" }, { target: "horizon" }, { target: "detour" }, { target: "ledger" }, { target: "claims" }],
+  },
+  "jepa-predict-representations": {
+    scenes: [{ target: "overview" }, { target: "blur" }, { target: "four-boxes" }, { target: "masks" }, { target: "video-masks" }, { target: "no-action" }, { target: "compare" }, { target: "limits" }],
+  },
+  "model-based-rl-imagination": {
+    scenes: [{ target: "overview" }, { target: "not-state" }, { target: "transition" }, { target: "explosion" }, { target: "short-imagine" }, { target: "compounding" }, { target: "latent-why" }, { target: "three-parts" }, { target: "two-paths" }, { target: "actor-critic" }, { target: "tokens-diffusion" }],
+  },
+  "world-model-five-meanings": {
+    scenes: [{ target: "overview" }, { target: "common-form" }, { target: "output-place" }, { target: "action-input" }, { target: "who-fixes" }, { target: "five-map" }, { target: "frames-vs-3d" }, { target: "three-questions" }],
+  },
+  "world-model-latent-planning": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "robot-action-representations": {
+    scenes: [{ target: "overview" }, { target: "continuous-vs-discrete" }, { target: "pose-and-text-actions" }, { target: "action-chunking" }, { target: "diffusion-and-flow-heads" }, { target: "comparison-and-boundary" }],
+  },
+  "vla-embodiment-gap": {
+    scenes: [{ target: "overview" }, { target: "action-interface" }, { target: "embodiment-alignment" }, { target: "system-boundary" }, { target: "pixel-to-3d" }, { target: "closed-loop-release" }],
+  },
+  "arima": {
+    scenes: [{ target: "overview" }, { target: "components" }, { target: "modeling" }, { target: "applications" }],
+  },
+  "lstm-timeseries": {
+    scenes: [{ target: "overview" }, { target: "cell-architecture" }, { target: "training" }, { target: "applications" }],
+  },
 };

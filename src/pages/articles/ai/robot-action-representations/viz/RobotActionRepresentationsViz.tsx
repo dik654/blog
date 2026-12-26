@@ -18,10 +18,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "매 timestep마다 새로 예측하면 disturbance에는 빠르게 반응하지만, model 호출이 timestep 수만큼 필요합니다.",
-  "Chunk 하나로 여러 timestep을 한 번에 예측하면 호출 수가 줄어듭니다. ACT의 k=100 ablation에서는 성공률이 1%(k=1)에서 44%(k=100)로 올랐습니다.",
-  "Chunk 실행 도중 물체가 움직여도 새 observation을 반영하지 못해, 이후 step은 이미 낡은(stale) 계획을 그대로 실행합니다.",
-  "매 step마다 새 chunk를 다시 예측하고, 겹치는 여러 예측을 최근 것일수록 큰 가중치로 평균해 하나의 action만 실행합니다.",
+  "매 timestep마다 새로 예측하면 disturbance에는 빠르게 반응하지만, model 호출이 timestep 수만큼 필요하다.",
+  "Chunk 하나로 여러 timestep을 한 번에 예측하면 호출 수가 줄어든다. ACT의 k=100 ablation에서는 성공률이 1%(k=1)에서 44%(k=100)로 올랐다.",
+  "Chunk 실행 도중 물체가 움직여도 새 observation을 반영하지 못해, 이후 step은 이미 낡은(stale) 계획을 그대로 실행한다.",
+  "매 step마다 새 chunk를 다시 예측하고, 겹치는 여러 예측을 최근 것일수록 큰 가중치로 평균해 하나의 action만 실행한다.",
 ] as const;
 
 type Tone = "primary" | "muted" | "alert";
@@ -74,9 +74,9 @@ export default function RobotActionRepresentationsViz() {
   return (
     <VizFrame
       eyebrow="Action chunking"
-      title="Chunk 길이는 model 호출 수와 open-loop 위험을 함께 정합니다"
-      description="같은 12-timestep 구간을 k=1, k=6, disturbance, temporal ensembling 네 조건에서 봅니다."
-      note="Chunk 길이·disturbance 시점·ensembling 가중치(m)는 mechanism을 보여 주기 위한 예시 값입니다."
+      title="Chunk 길이는 model 호출 수와 open-loop 위험을 함께 정한다"
+      description="같은 12-timestep 구간을 k=1, k=6, disturbance, temporal ensembling 네 조건에서 본다."
+      note="Chunk 길이·disturbance 시점·ensembling 가중치(m)는 mechanism을 보여 주기 위한 예시 값이다."
     >
       <div
         id={scenes.playbackId}

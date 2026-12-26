@@ -3,9 +3,9 @@ import Scene3DCanvas, { type Scene3DLabel, type Three } from "@/components/viz/S
 import SceneShell, { type ShellScene } from "@/pages/articles/ai/math-high-dimensional-geometry/viz/SceneShell";
 
 /**
- * 본문 대응: #six-forms 아래 3D 그림. 같은 작은 방(탁자와 상자)을 점 구름, 메시, 가우시안으로 바꿔 그립니다.
- * 설명용 장면입니다. 점은 상자 겉면에서 고정 시드로 뽑은 값이고 학습한 결과가 아닙니다. 가우시안은 겉면 위에 얇은 타원체를 놓은 것으로
- * 반투명 겹침 순서는 three 기본 렌더 순서에 맡겼기 때문에 실제 알파 합성(NeRF 글의 식)과 같지 않습니다.
+ * 본문 대응: #six-forms 아래 3D 그림. 같은 작은 방(탁자와 상자)을 점 구름, 메시, 가우시안으로 바꿔 그린다.
+ * 설명용 장면이다. 점은 상자 겉면에서 고정 시드로 뽑은 값이고 학습한 결과가 아니다. 가우시안은 겉면 위에 얇은 타원체를 놓은 것이며
+ * 반투명 겹침 순서는 three 기본 렌더 순서에 맡겼기 때문에 실제 알파 합성(NeRF 글의 식)과 같지 않다.
  */
 interface Box {
   c: [number, number, number];
@@ -32,7 +32,7 @@ function rng(seed: number) {
   };
 }
 
-/** 상자 겉면 위의 점과 그 점의 법선 축(0=x, 1=y, 2=z)을 고정 시드로 뽑습니다. */
+/** 상자 겉면 위의 점과 그 점의 법선 축(0=x, 1=y, 2=z)을 고정 시드로 뽑는다. */
 function surfacePoints(box: Box, count: number, seed: number) {
   const random = rng(seed);
   const out: { p: [number, number, number]; axis: number }[] = [];
@@ -58,9 +58,9 @@ interface FormScene extends ShellScene {
 }
 
 const SCENES: readonly FormScene[] = [
-  { label: "점 구름", summary: "점 사이가 비어 있음", kind: "points", note: "겉면의 점만 남았습니다. 멀리서는 탁자로 보이지만 가까이 가면 점 사이가 비어 구멍이 납니다." },
-  { label: "메시", summary: "면이 섬", kind: "mesh", note: "같은 방이 면으로 채워졌고 모서리가 선명합니다. 대신 면이 아닌 것은 이 표현에 들어갈 자리가 없습니다." },
-  { label: "가우시안", summary: "가장자리가 번짐", kind: "gauss", note: "반투명 타원체들이 겉면을 덮습니다. 모서리가 번지고 안이 비어 있어도 가까이 가면 색으로 이어져 보입니다." },
+  { label: "점 구름", summary: "점 사이가 비어 있음", kind: "points", note: "겉면의 점만 남았다. 멀리서는 탁자로 보여도 가까이 가면 점 사이가 비어 구멍이 난다." },
+  { label: "메시", summary: "면이 섬", kind: "mesh", note: "같은 방이 면으로 채워지고 모서리가 선명하다. 대신 면이 아닌 것은 이 표현에 들어갈 자리가 없다." },
+  { label: "가우시안", summary: "가장자리가 번짐", kind: "gauss", note: "반투명 타원체들이 겉면을 덮는다. 모서리는 번지지만 안이 비어 있어도 가까이 가면 색으로 이어져 보인다." },
 ];
 
 function build(THREE: Three, root: Group, scene: FormScene) {
@@ -133,7 +133,7 @@ export default function RepresentationScene() {
     <SceneShell
       eyebrow="3D 그림"
       title="같은 방을 세 방식으로 바꿔 보기"
-      description="가로로 끌어 돌려 보세요. 설명용 장면이며 사진에서 복원한 결과가 아닙니다."
+      description="가로로 끌어 돌려 본다. 설명용 장면이며 사진에서 복원한 결과가 아니다."
       ariaLabel="탁자와 상자로 이루어진 작은 방을 점 구름, 메시, 가우시안으로 바꿔 보는 3차원 그림"
       scenes={SCENES}
       render={(active) => {

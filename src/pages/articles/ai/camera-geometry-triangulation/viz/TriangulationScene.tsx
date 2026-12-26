@@ -46,9 +46,9 @@ function errorRange(baseline: number) {
 
 /* ───── 같은 광선 위의 점들 ───── */
 const RAY_SCENES: readonly (ShellScene & { near: boolean; far: boolean })[] = [
-  { label: "깊이 5m", summary: "픽셀 (740, 320)", near: true, far: false, note: "카메라에서 나간 광선 위의 파란 공이 깊이 5m, 영상 평면의 점은 픽셀 (740, 320)입니다." },
-  { label: "깊이 10m", summary: "같은 픽셀", near: false, far: true, note: "같은 광선 위에서 두 배 먼 곳의 두 배 큰 공도 영상 평면에서는 정확히 같은 점입니다." },
-  { label: "둘 다", summary: "구별 불가", near: true, far: true, note: "공이 두 개여도 평면에는 점 하나뿐입니다. 사진만으로는 어느 쪽인지 알 수 없습니다." },
+  { label: "깊이 5m", summary: "픽셀 (740, 320)", near: true, far: false, note: "카메라에서 나간 광선 위의 파란 공이 깊이 5m, 영상 평면의 점은 픽셀 (740, 320)이다." },
+  { label: "깊이 10m", summary: "같은 픽셀", near: false, far: true, note: "같은 광선 위에서 두 배 먼 곳의 두 배 큰 공도 영상 평면에서는 정확히 같은 점이다." },
+  { label: "둘 다", summary: "구별 불가", near: true, far: true, note: "공이 두 개여도 평면에는 점 하나뿐이다. 사진만으로는 어느 쪽인지 알 수 없다." },
 ];
 
 function buildRay(THREE: Three, root: Group, scene: (typeof RAY_SCENES)[number]) {
@@ -93,7 +93,7 @@ export function SameRayScene() {
     <SceneShell
       eyebrow="3D 그림"
       title="같은 광선 위의 점들"
-      description="가로로 끌면 돌아갑니다. 깊이만 다른 두 공이 영상 평면의 같은 점으로 들어옵니다."
+      description="가로로 끌면 돌아간다. 깊이만 다른 두 공이 영상 평면의 같은 점으로 들어온다."
       ariaLabel="한 광선 위에 놓인 깊이가 다른 두 공과 영상 평면의 점 하나를 보는 3차원 그림"
       scenes={RAY_SCENES}
       render={(active) => {
@@ -123,9 +123,9 @@ interface BaselineScene extends ShellScene {
 }
 
 const BASE_SCENES: readonly BaselineScene[] = [
-  { label: "두 광선", summary: "점 하나에서 만남", baseline: 1.5, showError: false, note: "두 카메라에서 같은 점을 향한 광선이 한 점에서 만납니다. 이 교점이 삼각측량의 답입니다." },
-  { label: "넓은 간격", summary: "오차 범위 짧음", baseline: 1.5, showError: true, note: "각 광선이 같은 각도로 조금 어긋나도 만나는 깊이는 호박색 막대만큼만 흔들립니다. 간격은 깊이의 4분의 1입니다." },
-  { label: "좁은 간격", summary: "오차 범위 4배 이상", baseline: 0.375, showError: true, note: "간격을 4분의 1로 줄이면 광선이 거의 나란해지고 같은 각도 오차에도 막대가 4배 넘게 늘어납니다." },
+  { label: "두 광선", summary: "점 하나에서 만남", baseline: 1.5, showError: false, note: "두 카메라에서 같은 점을 향한 광선이 한 점에서 만난다. 이 교점이 삼각측량의 답이다." },
+  { label: "넓은 간격", summary: "오차 범위 짧음", baseline: 1.5, showError: true, note: "각 광선이 같은 각도로 조금 어긋나도 만나는 깊이는 호박색 막대만큼만 흔들린다. 간격은 깊이의 4분의 1이다." },
+  { label: "좁은 간격", summary: "오차 범위 4배 이상", baseline: 0.375, showError: true, note: "간격을 4분의 1로 줄이면 광선이 거의 나란해지고 같은 각도 오차에도 막대가 4배 넘게 늘어난다." },
 ];
 
 /** 카메라(z=3)부터 가장 먼 끝(점 또는 오차 막대 끝)까지의 중심을 화면 중심으로 옮기는 z 이동량입니다. */
@@ -191,7 +191,7 @@ export function BaselineScene() {
     <SceneShell
       eyebrow="3D 그림"
       title="두 카메라와 오차 범위"
-      description="가로로 끌면 돌아갑니다. 간격과 오차 각은 보이도록 키운 값입니다(본문 숫자는 B=0.2m, 1px 오차)."
+      description="가로로 끌면 돌아간다. 간격과 오차 각은 보이도록 키운 값이다(본문 숫자는 B=0.2m, 1px 오차)."
       ariaLabel="두 카메라에서 한 점으로 가는 광선과 카메라 간격에 따른 깊이 오차 범위를 보는 3차원 그림"
       scenes={BASE_SCENES}
       render={(active) => {

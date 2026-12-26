@@ -6,8 +6,8 @@ import SceneShell from "./SceneShell";
  * v2: out = h + shortcut(x)       → x_{l+2} = x_l + F_l(x_l) + F_{l+1}(x_{l+1}) (SkipConnection 절의 합 전개)
  */
 const SCENES = [
-  { label: "v1 · post-activation", summary: "더한 뒤 ReLU", note: "v1은 residual과 shortcut을 더한 다음 ReLU를 적용합니다. 그래서 xₗ에서 출발한 shortcut 경로도 block마다 ReLU를 한 번씩 지나며, 두 block을 쌓으면 xₗ₊₂=ReLU(ReLU(xₗ+Fₗ)+Fₗ₊₁)가 됩니다." },
-  { label: "v2 · pre-activation", summary: "더한 뒤 아무 연산 없음", note: "v2는 BN과 ReLU를 conv 앞, 즉 residual branch 안으로 옮겼습니다. Addition 뒤에는 연산이 없어 shortcut 경로가 block을 지나도 바뀌지 않고, xₗ₊₂=xₗ+Fₗ(xₗ)+Fₗ₊₁(xₗ₊₁)로 바로 전개됩니다." },
+  { label: "v1 · post-activation", summary: "더한 뒤 ReLU", note: "v1은 residual과 shortcut을 더한 다음 ReLU를 적용한다. 그래서 xₗ에서 출발한 shortcut 경로도 block마다 ReLU를 한 번씩 지나고, 두 block을 쌓으면 xₗ₊₂=ReLU(ReLU(xₗ+Fₗ)+Fₗ₊₁)가 된다." },
+  { label: "v2 · pre-activation", summary: "더한 뒤 아무 연산 없음", note: "v2는 BN과 ReLU를 conv 앞, 즉 residual branch 안으로 옮겼다. Addition 뒤에는 연산이 없어 shortcut 경로가 block을 지나도 바뀌지 않고, xₗ₊₂=xₗ+Fₗ(xₗ)+Fₗ₊₁(xₗ₊₁)로 바로 전개된다." },
 ] as const;
 
 const BRANCH = [
@@ -26,8 +26,8 @@ export default function ActivationPlacementViz() {
   return (
     <SceneShell
       eyebrow="Activation 위치"
-      title="ReLU가 덧셈 뒤에 있느냐에 따라 shortcut 경로가 달라집니다"
-      description="Residual block 두 개를 이어 붙였습니다. 위쪽 상자는 residual branch, 아래 굵은 선은 xₗ에서 출발한 shortcut 경로입니다. ReLU는 음수를 0으로 바꾸는 activation입니다."
+      title="ReLU가 덧셈 뒤에 있느냐에 따라 shortcut 경로가 달라진다"
+      description="Residual block 두 개를 이어 붙였다. 위쪽 상자는 residual branch, 아래 굵은 선은 xₗ에서 출발한 shortcut 경로다. ReLU는 음수를 0으로 바꾸는 activation이다."
       ariaLabel="ResNet v1과 v2에서 두 block을 지나는 shortcut 경로 비교"
       scenes={SCENES}
       render={(active) => {

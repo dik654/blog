@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { VICREG_HEAD_SHORT, SIGREG_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 const PROSE =
@@ -16,6 +18,7 @@ export default function Regularizers() {
     <>
       <section id="vicreg" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 배치의 분산과 공분산에 직접 값을 매긴다</h2>
+        <ShortExplainer spec={VICREG_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             두 번째 방법은 교사 없이 붕괴라는 해 자체에 점수를 매긴다. 배치 하나(네 조각 같은 묶음)의 표현을 쌓아 놓고 차원마다 값이 얼마나 퍼져 있는지, 두 차원이 서로 닮았는지를 재서 손실에 더한다. VICReg가 이 방식의 대표이고, 이름 그대로 분산(Variance), 불변(Invariance), 공분산(Covariance)의 세 항으로 이루어진다.
@@ -89,6 +92,7 @@ export default function Regularizers() {
 
       <section id="sigreg" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 분포 전체를 가우시안에 맞춘다: 무작위 방향으로 자르는 검사</h2>
+        <ShortExplainer spec={SIGREG_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             분산과 공분산은 분포의 두 번째 통계량만 건드린다. 세 번째 방법은 분포 모양 전체를 하나의 목표, 곧 등방성 가우시안(방향마다 같은 정규분포)에 맞추려 한다. LeJEPA가 이 아이디어와 규제 이름 SIGReg(무작위 방향으로 자르는 등방성 가우시안 규제)를 내놓았고, 같은 규제를 끝까지 학습하는 작은 월드 모델이 가져다 썼다.

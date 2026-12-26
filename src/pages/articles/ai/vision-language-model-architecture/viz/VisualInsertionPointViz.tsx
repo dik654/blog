@@ -33,17 +33,17 @@ const SCENES = [
   {
     label: "LLaVA",
     summary: "입력 sequence에 이어 붙임",
-    note: "visual token 256개를 질문의 text token과 같은 입력 sequence에 이어 붙입니다. LLM 층 사이에는 새 부품을 넣지 않으므로 LLM 구조를 크게 바꾸지 않습니다.",
+    note: "visual token 256개를 질문의 text token과 같은 입력 sequence에 이어 붙인다. LLM 층 사이에는 새 부품을 넣지 않으므로 LLM 구조를 크게 바꾸지 않는다.",
   },
   {
     label: "Flamingo",
     summary: "층 사이에서 읽음",
-    note: "Perceiver Resampler가 visual feature를 64개로 줄입니다. 입력 sequence에는 text만 들어가고, frozen LLM 층 사이에 끼운 gated cross-attention(이미지 쪽 정보를 얼마나 더할지 학습된 gate로 조절하는 attention)이 필요할 때 그 64개를 읽습니다.",
+    note: "Perceiver Resampler가 visual feature를 64개로 줄인다. 입력 sequence에는 text만 들어가고, frozen LLM 층 사이에 끼운 gated cross-attention(이미지 쪽 정보를 얼마나 더할지 학습된 gate로 조절하는 attention)이 필요할 때 그 64개를 읽는다.",
   },
   {
     label: "BLIP-2",
     summary: "query 32개가 병목",
-    note: "Q-Former는 learnable query 32개로 frozen image encoder의 많은 feature 가운데 언어 모델에 넘길 정보를 뽑습니다. 32개 query 출력을 projection해 frozen LLM의 텍스트 입력 embedding 앞에 붙입니다(soft visual prompt). LLaVA처럼 입력 단계에서 이어 붙이는 방식입니다.",
+    note: "Q-Former는 learnable query 32개로 frozen image encoder의 많은 feature 가운데 언어 모델에 넘길 정보를 뽑는다. 32개 query 출력을 projection해 frozen LLM의 텍스트 입력 embedding 앞에 붙인다(soft visual prompt). LLaVA처럼 입력 단계에서 이어 붙이는 방식이다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function VisualInsertionPointViz() {
   return (
     <SceneShell
       eyebrow="visual 정보가 들어가는 자리"
-      title="이어 붙이느냐, 층 사이에서 읽느냐가 다릅니다"
-      description="왼쪽은 이미지 쪽 경로, 오른쪽은 아래에서 위로 쌓인 LLM 층입니다. 층을 세 개만 그린 것은 가정입니다."
+      title="이어 붙이느냐, 층 사이에서 읽느냐가 다르다"
+      description="왼쪽은 이미지 쪽 경로, 오른쪽은 아래에서 위로 쌓인 LLM 층이다. 층을 세 개만 그린 것은 가정이다."
       ariaLabel="LLaVA, Flamingo, BLIP-2에서 visual 정보가 LLM에 들어가는 위치 비교"
       scenes={SCENES}
       render={(active) => {

@@ -11,7 +11,7 @@ export default function BlockFamilyViz() {
   return (
     <VizFrame
       eyebrow="Block families"
-      title="Block 이름보다 width·stride·activation 위치를 함께 읽습니다"
+      title="Block 이름보다 width·stride·activation 위치를 함께 읽는다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {blocks.map(([name, path, note]) => (

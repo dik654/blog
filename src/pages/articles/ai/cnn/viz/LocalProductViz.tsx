@@ -20,10 +20,10 @@ const SCENES = OFFSETS.map((offset, index) => ({
   summary: `${PATCH[index]} × ${KERNEL[index] < 0 ? `(${fmt(KERNEL[index])})` : fmt(KERNEL[index])} = ${fmt(PRODUCTS[index])} · 누적 ${fmt(RUNNING[index])}`,
   note:
     index === 0
-      ? "Window의 왼쪽 위 칸과 kernel의 왼쪽 위 칸은 같은 offset (0,0)입니다. 두 값 1과 1을 곱해 1을 얻습니다."
+      ? "Window의 왼쪽 위 칸과 kernel의 왼쪽 위 칸은 같은 offset (0,0)이다. 두 값 1과 1을 곱하면 1이 나온다."
       : index === 3
-        ? "마지막 offset (1,1)에서 4 × (−1) = −4가 더해져 합이 −3이 됩니다. 이 값이 output feature map의 첫 칸 Y[0,0]입니다. 이 예에서는 bias를 더하지 않습니다(가정: b=0)."
-        : `offset ${offset}의 kernel 값이 0이라 이 칸의 곱은 0입니다. 입력이 ${PATCH[index]}여도 합에는 영향이 없습니다.`,
+        ? "마지막 offset (1,1)에서 4 × (−1) = −4가 더해져 합이 −3이 된다. 이 값이 output feature map의 첫 칸 Y[0,0]이다. 이 예에서는 bias를 더하지 않는다(가정: b=0)."
+        : `offset ${offset}의 kernel 값이 0이라 이 칸의 곱은 0이다. 입력이 ${PATCH[index]}여도 합에는 영향이 없다.`,
 }));
 
 const CELL = 34;
@@ -100,8 +100,8 @@ export default function LocalProductViz() {
   return (
     <SceneShell
       eyebrow="같은 offset끼리 곱하기"
-      title="Window와 kernel을 겹쳐 네 칸의 곱을 차례로 더합니다"
-      description="왼쪽은 channel 1개인 3×3 입력이고 점선이 첫 2×2 window입니다. offset은 window 왼쪽 위에서 몇 행·몇 열 떨어졌는지입니다. 나머지 다섯 칸의 값은 이 계산에 쓰이지 않아 ?로 둡니다."
+      title="Window와 kernel을 겹쳐 네 칸의 곱을 차례로 더한다"
+      description="왼쪽은 channel 1개인 3×3 입력이고 점선이 첫 2×2 window이다. offset은 window 왼쪽 위에서 몇 행·몇 열 떨어졌는지를 뜻한다. 나머지 다섯 칸의 값은 이 계산에 쓰이지 않아 ?로 둔다."
       ariaLabel="2×2 patch와 kernel을 같은 offset끼리 곱해 −3을 만드는 과정"
       scenes={SCENES}
       render={(active) => (

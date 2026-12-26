@@ -7,7 +7,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: resnetPy,
     lang: "python",
     highlight: [10, 61],
-    desc: "문제: post-activation([v1]) BasicBlock·Bottleneck의 실제 forward 순서와, torchvision이 실제로 어떤 variant를 기본 구현으로 쓰는지 확인해야 합니다.\n\n해결: torchvision의 BasicBlock·Bottleneck.forward가 정확히 conv→bn→relu를 반복한 뒤 identity를 더하고 마지막에 ReLU를 적용하는 순서를 그대로 보여줍니다.",
+    desc: "문제: post-activation([v1]) BasicBlock·Bottleneck의 실제 forward 순서와, torchvision이 기본 구현으로 어떤 variant를 쓰는지 확인해야 한다.\n\n해결: torchvision의 BasicBlock·Bottleneck.forward가 conv→bn→relu를 반복한 뒤 identity를 더하고 마지막에 ReLU를 적용하는 순서를 그대로 보여 준다.",
     annotations: [
       { lines: [16, 21], color: "sky", note: "article의 [v1] h=ReLU(BN1(conv1(x))); h=BN2(conv2(h))와 정확히 일치" },
       { lines: [26, 27], color: "emerald", note: "article의 [v1] out=ReLU(h+shortcut(x)) — addition 뒤에 ReLU가 걸림" },

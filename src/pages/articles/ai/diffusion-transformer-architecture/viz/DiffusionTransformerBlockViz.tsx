@@ -12,9 +12,9 @@ export default function DiffusionTransformerBlockViz() {
   return (
     <VizFrame
       eyebrow="확산 Transformer"
-      title="DiT는 잡음 잠재값을 토큰으로 바꾸고 같은 모양의 복원 방향을 돌려줍니다"
-      description="Transformer가 이미지 파일을 직접 만드는 것은 아닙니다. 한 표본추출 단계에서 잠재값·시점·조건을 읽고 다음 solver 갱신에 쓸 속도나 잡음 텐서를 냅니다."
-      note="원래 DiT의 클래스 조건 실험과 현대 텍스트·이미지 생성의 다중모달 흐름은 같은 구조가 아닙니다. 이 그림은 공통 텐서 계약만 보여 줍니다."
+      title="DiT는 잡음 낀 잠재값을 토큰으로 바꾸고 같은 모양의 복원 방향을 돌려준다"
+      description="Transformer가 이미지 파일을 직접 만드는 것은 아니다. 표본추출 한 단계에서 잠재값·시점·조건을 읽고, 다음 solver 갱신에 쓸 속도나 잡음 텐서를 낸다."
+      note="원래 DiT의 클래스 조건 실험과 현대 텍스트·이미지 생성의 다중모달 흐름은 같은 구조가 아니다. 이 그림은 둘에 공통인 텐서 계약만 보여 준다."
     >
       <div data-viz-canvas className="min-w-0">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:hidden">

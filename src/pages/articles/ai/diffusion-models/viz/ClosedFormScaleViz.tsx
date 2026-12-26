@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * variance는 넓이, scale은 변: 0.8²+0.6²=1이지만 0.8+0.6=1.4.
  */
 const SCENES = [
-  { label: "variance는 합이 1", summary: "0.64 + 0.36 = 1", note: "ᾱₜ=0.64이면 원본 몫이 0.64, noise 몫은 1−0.64=0.36입니다. 정사각형의 넓이로 그렸습니다." },
-  { label: "곱하는 값은 제곱근", summary: "√0.64 = 0.8 · √0.36 = 0.6", note: "식에서 곱하는 scale은 넓이가 아니라 변의 길이입니다. 0.8+0.6은 1.4로 1이 아니지만, 독립인 두 항의 variance는 제곱으로 더해져 0.64+0.36=1입니다." },
-  { label: "원본 항", summary: "0.8 × 2 = 1.6", note: "x₀=2에 signal scale 0.8을 곱합니다. 0에서 1.6까지 갑니다." },
-  { label: "noise 항을 더함", summary: "1.6 + 0.6 × (−1) = 1.0", note: "ε=−1에 noise scale 0.6을 곱해 −0.6을 더하면 xₜ=1.0입니다. 중간 step을 하나도 계산하지 않았습니다." },
+  { label: "분산은 합이 1", summary: "0.64 + 0.36 = 1", note: "ᾱₜ=0.64이면 원본 몫이 0.64, 잡음 몫은 1−0.64=0.36이다. 정사각형의 넓이로 그렸다." },
+  { label: "곱하는 값은 제곱근", summary: "√0.64 = 0.8 · √0.36 = 0.6", note: "식에서 곱하는 배율은 넓이가 아니라 변의 길이이다. 0.8+0.6은 1.4로 1이 아니지만, 독립인 두 항의 분산은 제곱으로 더해져 0.64+0.36=1이다." },
+  { label: "원본 항", summary: "0.8 × 2 = 1.6", note: "x₀=2에 신호 배율 0.8을 곱하면 0에서 1.6까지 간다." },
+  { label: "잡음 항을 더함", summary: "1.6 + 0.6 × (−1) = 1.0", note: "ε=−1에 잡음 배율 0.6을 곱한 −0.6을 더하면 xₜ=1.0이다. 중간 step은 하나도 계산하지 않았다." },
 ];
 
 const lineX = (value: number) => 40 + (value + 1) * 85;
@@ -16,10 +16,10 @@ const lineX = (value: number) => 40 + (value + 1) * 85;
 export default function ClosedFormScaleViz() {
   return (
     <SceneShell
-      eyebrow="variance와 scale"
-      title="몫은 0.64와 0.36인데 곱하는 값은 0.8과 0.6입니다"
-      description="ᾱₜ는 원본 variance가 남은 비율, 곧 위 그림의 파란 몫입니다. 예시는 ᾱₜ=0.64, x₀=2, ε=−1입니다."
-      ariaLabel="variance 0.64와 0.36을 scale 0.8과 0.6으로 바꿔 xₜ=1.0을 계산"
+      eyebrow="분산과 배율"
+      title="몫은 0.64와 0.36인데 곱하는 값은 0.8과 0.6이다"
+      description="ᾱₜ는 원본 분산이 남은 비율, 곧 그림의 파란 몫이다. 예시는 ᾱₜ=0.64, x₀=2, ε=−1이다."
+      ariaLabel="분산 0.64와 0.36을 배율 0.8과 0.6으로 바꿔 xₜ=1.0을 계산"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 180" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -27,9 +27,9 @@ export default function ClosedFormScaleViz() {
             <g>
               <rect x={50} y={36} width={112} height={112} fill="#2563eb" fillOpacity={0.18} stroke="#2563eb" strokeWidth={1} />
               <rect x={214} y={64} width={84} height={84} fill="#f59e0b" fillOpacity={0.22} stroke="#b45309" strokeWidth={1} />
-              <text x={106} y={90} textAnchor="middle" fontSize={13} fontWeight={700} fill="currentColor">signal</text>
+              <text x={106} y={90} textAnchor="middle" fontSize={13} fontWeight={700} fill="currentColor">신호</text>
               <text x={106} y={110} textAnchor="middle" fontSize={13} fill="currentColor">넓이 0.64</text>
-              <text x={256} y={100} textAnchor="middle" fontSize={13} fontWeight={700} fill="currentColor">noise</text>
+              <text x={256} y={100} textAnchor="middle" fontSize={13} fontWeight={700} fill="currentColor">잡음</text>
               <text x={256} y={120} textAnchor="middle" fontSize={13} fill="currentColor">넓이 0.36</text>
               <text x={188} y={110} textAnchor="middle" fontSize={16} fill="currentColor">+</text>
               {active === 1 && (

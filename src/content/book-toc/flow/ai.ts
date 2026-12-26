@@ -34,6 +34,13 @@ import { AUTOENCODERS_FLOW_SHORT } from "./ai/chapter-autoencoders.shorts.ts";
 import { SIGNAL_MATH_FLOW_SHORT } from "./ai/chapter-signal-math.shorts.ts";
 import { GENERATIVE_BASICS_FLOW_SHORT } from "./ai/chapter-generative-basics.shorts.ts";
 import { GAN_FLOW_SHORT } from "./ai/chapter-gan.shorts.ts";
+import { DIFFUSION_FLOW_SHORT } from "./ai/chapter-diffusion.shorts.ts";
+import { IMAGE_MODEL_ADAPTATION_FLOW_SHORT } from "./ai/chapter-image-model-adaptation.shorts.ts";
+import { VISION_FLOW_SHORT } from "./ai/chapter-vision.shorts.ts";
+import { SCENE_3D_FLOW_SHORT } from "./ai/chapter-scene-3d.shorts.ts";
+import { WORLD_MODELS_FLOW_SHORT } from "./ai/chapter-world-models.shorts.ts";
+import { ROBOT_ACTION_FLOW_SHORT } from "./ai/chapter-robot-action.shorts.ts";
+import { TIME_SERIES_FLOW_SHORT } from "./ai/chapter-time-series.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -378,6 +385,92 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "gan", position: { input: "잠재 벡터 z와 진짜 표본", label: "GAN", output: "표본을 만드는 쪽과 점수를 매기는 쪽의 겨루기" } },
       { target: "gan-training-dynamics", position: { input: "두 신경망의 손실", label: "학습 역학", output: "번갈아 갱신과 실패 진단" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "diffusion",
+    spec: DIFFUSION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "diffusion-models", position: { input: "잡음 낀 그림 한 장", label: "손상과 복원", output: "잡음 쌍 만들기와 복원 방향 묻기" } },
+      { target: "diffusion-continuous-time", position: { input: "섞는 잡음과 복원 방향", label: "연속시간 전송", output: "경로의 속도와 풀이기 호출 수" } },
+      { target: "latent-diffusion-guidance", position: { input: "경로와 풀이기 호출 수", label: "잠재공간 생성", output: "64×64 격자와 조건 방향" } },
+      { target: "diffusion-transformer-architecture", position: { input: "작은 격자와 조건", label: "복원기 구조", output: "1024개 token과 같은 모양의 예측" } },
+      { target: "modern-image-model-stack", position: { input: "복원기와 격자 압축기", label: "전체 조립", output: "부품별 경계와 학습 단계" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "image-model-adaptation",
+    spec: IMAGE_MODEL_ADAPTATION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "image-video-lora-architecture", position: { input: "붙일 자리를 정할 이미지·영상 모델", label: "붙일 자리", output: "학습할 module 범위와 평가 항목" } },
+      { target: "multi-component-finetuning-vram", position: { input: "붙일 자리가 정해진 어댑터", label: "VRAM 예산", output: "부품별 메모리 합과 줄이는 손잡이" } },
+      { target: "in-context-lora", position: { input: "어댑터를 올릴 메모리 예산", label: "IC-LoRA", output: "참고와 목표를 한 줄로 잇는 조건 넣기" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "vision",
+    spec: VISION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "cnn", position: { input: "숫자 격자로 놓인 이미지", label: "합성곱", output: "kernel 하나가 만든 feature map" } },
+      { target: "cnn-receptive-fields", position: { input: "층마다 쌓인 feature map", label: "수용 영역", output: "한 칸이 읽는 범위와 실제 영향의 구분" } },
+      { target: "resnet", position: { input: "깊이를 더하는 합성곱 층", label: "잔차 연결", output: "입력을 보존하는 block과 backbone feature" } },
+      { target: "vision-task-spatial-contracts", position: { input: "backbone이 만든 feature 텐서", label: "출력 좌표", output: "과제별 답의 단위와 보존할 해상도" } },
+      { target: "vision-language-model-architecture", position: { input: "과제별 출력과 patch 표현", label: "시각 언어", output: "LLM이 읽는 visual token" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "scene-3d",
+    spec: SCENE_3D_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "scene-3d-big-picture", position: { input: "깊이가 빠진 사진 120장", label: "저장 방식 지도", output: "네 번의 일과 여섯 저장 방식" } },
+      { target: "camera-geometry-triangulation", position: { input: "카메라 자리가 필요한 사진", label: "카메라·깊이", output: "투영식과 시차-깊이 식" } },
+      { target: "nerf-volume-rendering", position: { input: "광선과 포즈", label: "NeRF", output: "알파 합성식과 함수 저장" } },
+      { target: "gaussian-splatting", position: { input: "합성식과 포즈", label: "가우시안", output: "타원체 조각과 실시간 렌더" } },
+      { target: "feedforward-3d-reconstruction", position: { input: "카메라 기하와 장면 표현", label: "한 번에 예측", output: "점 지도와 가우시안을 한 번에" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "world-models",
+    spec: WORLD_MODELS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "world-model-five-meanings", position: { input: "월드 모델이라는 말의 여러 쓰임", label: "다섯 갈래", output: "세 질문과 갈래 지도" } },
+      { target: "model-based-rl-imagination", position: { input: "첫째 갈래인 전이 모델", label: "상상 속 학습", output: "짧은 상상, 오차 누적, Dreamer 계보" } },
+      { target: "world-model-latent-planning", position: { input: "모델 안에서 후보를 미리 굴린다는 생각", label: "표현 계획", output: "후보 비교와 재관측, 붕괴와 계획 범위의 점검" } },
+      { target: "jepa-predict-representations", position: { input: "표현 공간에서 예측하는 갈래", label: "표현 맞히기", output: "네 상자와 행동 없는 사전학습" } },
+      { target: "jepa-collapse-and-regularizers", position: { input: "표현을 맞히는 구조의 쉬운 해", label: "붕괴 방지", output: "네 가지 방지법과 증명의 경계" } },
+      { target: "jepa-action-conditioned-planning", position: { input: "붕괴를 피한 얼린 인코더", label: "행동 조건", output: "행동 예측기와 CEM 계획, 성공률의 조건" } },
+      { target: "jepa-followups-and-open-questions", position: { input: "행동 조건 계획의 결과와 한계", label: "후속 논문", output: "보인 것과 못 본 것의 장부, 계획 범위" } },
+      { target: "interactive-video-world-models", position: { input: "행동을 입력으로 받는 영상 갈래", label: "조작 영상", output: "프레임마다 키를 받는 모델과 공개 조건" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "robot-action",
+    spec: ROBOT_ACTION_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "vla-embodiment-gap", position: { input: "‘컵을 집어’ 요청", label: "실행 간극", output: "다섯 실행 계약" } },
+      { target: "robot-action-representations", position: { input: "로봇이 쓸 행동 계약", label: "행동 표현", output: "연속·토큰·묶음·분포" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "time-series",
+    spec: TIME_SERIES_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "arima", position: { input: "예측 시점과 범위가 정해진 시계열 한 줄", label: "ARIMA", output: "차분·잔차로 점검한 기준선 예측" } },
+      { target: "lstm-timeseries", position: { input: "ARIMA 기준선과 같은 예측 계약", label: "LSTM 예측", output: "같은 예측 시점에서 기준선과 견준 모델 선택" } },
     ],
   },
 ];

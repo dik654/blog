@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 두 곡선의 위치와 간격은 그림용 가정이다.
  */
 const SCENES = [
-  { label: "모양이 같으면 간격만 남음", summary: "KL = ‖μ̃ − μ_θ‖² / (2σₜ²)", gap: "μ̃ − μ_θ", note: "정답 posterior와 model을 같은 분산의 Gaussian으로 두면 곡선 모양이 같습니다. KL은 두 평균 사이 간격의 제곱으로 정리됩니다." },
-  { label: "간격을 noise로 다시 씀", summary: "μ̃ − μ_θ ∝ ε − ε_θ", gap: "ε − ε_θ에 비례", note: "x₀를 xₜ와 ε로 치환하면 μ̃는 ε로, model은 ε_θ로 같은 형태가 됩니다. xₜ 항은 지워지고 간격에는 두 noise의 차이만 남습니다." },
-  { label: "계수를 1로 둠", summary: "w_t‖ε − ε_θ‖² → ‖ε − ε_θ‖²", gap: "그림의 간격은 그대로 · 계수 w_t만 1로", note: "남는 계수 w_t는 유도가 정한 값입니다. L_ε은 w_t를 전부 1로 둔 재가중치 버전이지, 유도에서 자동으로 나온 결과가 아닙니다." },
+  { label: "모양이 같으면 간격만 남음", summary: "KL = ‖μ̃ − μ_θ‖² / (2σₜ²)", gap: "μ̃ − μ_θ", note: "정답 사후분포와 모델을 같은 분산의 가우시안으로 두면 곡선 모양이 같다. KL은 두 평균 사이 간격의 제곱으로 정리된다." },
+  { label: "간격을 잡음으로 다시 씀", summary: "μ̃ − μ_θ ∝ ε − ε_θ", gap: "ε − ε_θ에 비례", note: "x₀를 xₜ와 ε로 치환하면 μ̃는 ε로, 모델은 ε_θ로 같은 꼴이 된다. xₜ 항은 지워지고 간격에는 두 잡음의 차이만 남는다." },
+  { label: "계수를 1로 둠", summary: "w_t‖ε − ε_θ‖² → ‖ε − ε_θ‖²", gap: "그림의 간격은 그대로 · 계수 w_t만 1로", note: "남는 계수 w_t는 유도가 정한 값이다. L_ε은 w_t를 전부 1로 둔 재가중치 버전이지, 유도에서 저절로 나온 결과가 아니다." },
 ];
 
 const BASE = 150;
@@ -27,10 +27,10 @@ const MODEL_PATH = bell(MODEL_MEAN);
 export default function NoiseReparamViz() {
   return (
     <SceneShell
-      eyebrow="왜 noise를 맞히는가"
-      title="두 곡선의 간격이 결국 두 noise의 차이가 됩니다"
-      description="파란 곡선은 정답 reverse 분포, 주황 곡선은 model의 reverse 분포입니다. 위치와 간격은 그림을 위한 값이며 측정값이 아닙니다(가정)."
-      ariaLabel="같은 분산의 두 Gaussian 간격이 noise 예측 오차로 바뀌는 과정"
+      eyebrow="왜 잡음을 맞히는가"
+      title="두 곡선의 간격이 결국 두 잡음의 차이가 된다"
+      description="파란 곡선은 정답 역방향 분포, 주황 곡선은 모델의 역방향 분포이다. 위치와 간격은 그림을 위한 값이며 측정값이 아니다(가정)."
+      ariaLabel="같은 분산의 두 가우시안 간격이 잡음 예측 오차로 바뀌는 과정"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 176" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

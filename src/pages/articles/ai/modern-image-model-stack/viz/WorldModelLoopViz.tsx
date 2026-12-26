@@ -12,10 +12,10 @@ const TEXT = "#64748b";
 const WARN = "#d97706";
 
 const SCENES = [
-  { label: "Text-to-image: 한 번 생성하고 끝", summary: "c → x", note: "조건 c에 맞는 sample x 한 장을 만들면 일이 끝납니다. 그 x가 다음 입력으로 다시 들어가지 않으므로, 한 장이 사실적이어도 다음 frame에서 물체가 남아 있다는 보장은 없습니다." },
-  { label: "월드모델: 행동을 받아 다음 상태를 예측", summary: "(sₜ, aₜ) → sₜ₊₁", note: "월드모델은 현재 상태 sₜ와 행동 aₜ가 주어졌을 때 다음 상태 sₜ₊₁의 분포를 예측합니다. 그래서 appearance는 같고 action만 다른 쌍으로 action sensitivity를 따로 확인합니다." },
-  { label: "Rollout: 예측이 다음 입력이 됩니다", summary: "1-step vs 32-step", note: "길게 굴리면 앞 step의 예측 ŝ가 다음 step의 입력이 됩니다. 그래서 rollout이 길어질 때 error가 누적되는지를 1-step error와 32-step error로 나눠 확인합니다." },
-  { label: "Closed loop: 관측으로 다시 닫습니다", summary: "1.0 − 0.8 = 0.2", note: "Physical AI에서는 계획한 행동을 실제 controller가 실행하고 sensor 관측과 예측을 비교합니다. 정본 글의 예에서 예측 1.0과 관측 0.8은 0.2만큼 어긋나고, 다음 계획은 예측 1.0이 아니라 관측 0.8에서 다시 시작합니다." },
+  { label: "Text-to-image: 한 번 생성하고 끝", summary: "c → x", note: "조건 c에 맞는 sample x 한 장을 만들면 일이 끝난다. 그 x가 다음 입력으로 다시 들어가지 않으므로, 한 장이 사실적이어도 다음 frame에서 물체가 남아 있다는 보장은 없다." },
+  { label: "월드모델: 행동을 받아 다음 상태를 예측", summary: "(sₜ, aₜ) → sₜ₊₁", note: "월드모델은 현재 상태 sₜ와 행동 aₜ가 주어졌을 때 다음 상태 sₜ₊₁의 분포를 예측한다. 그래서 appearance는 같고 action만 다른 쌍으로 action sensitivity를 따로 확인한다." },
+  { label: "Rollout: 예측이 다음 입력이 된다", summary: "1-step vs 32-step", note: "길게 굴리면 앞 step의 예측 ŝ가 다음 step의 입력이 된다. 그래서 rollout이 길어질 때 error가 누적되는지를 1-step error와 32-step error로 나눠 확인한다." },
+  { label: "Closed loop: 관측으로 다시 닫는다", summary: "1.0 − 0.8 = 0.2", note: "Physical AI에서는 계획한 행동을 실제 controller가 실행하고 sensor 관측과 예측을 비교한다. 정본 글의 예에서 예측 1.0과 관측 0.8은 0.2만큼 어긋나고, 다음 계획은 예측 1.0이 아니라 관측 0.8에서 다시 시작한다." },
 ] as const;
 
 function Box({ x, y, w, title, sub, on = false }: { x: number; y: number; w: number; title: string; sub?: string; on?: boolean }) {
@@ -153,8 +153,8 @@ export default function WorldModelLoopViz() {
   return (
     <SceneShell
       eyebrow="생성에서 전이로"
-      title="월드모델은 자기 예측을 다시 입력으로 받고, 결국 관측으로 고리를 닫습니다"
-      description="왼쪽에서 오른쪽은 처리 순서입니다. s는 상태(state), a는 행동(action), ŝ는 모델이 예측한 상태입니다."
+      title="월드모델은 자기 예측을 다시 입력으로 받고, 결국 관측으로 고리를 닫는다"
+      description="왼쪽에서 오른쪽은 처리 순서이다. s는 상태(state), a는 행동(action), ŝ는 모델이 예측한 상태이다."
       ariaLabel="text-to-image 한 번 생성, 월드모델 한 step, rollout 누적, closed loop 비교"
       scenes={SCENES}
       render={(active) => (

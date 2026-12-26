@@ -1,7 +1,7 @@
 /**
- * 한 축 좌표 0~8을 칸으로 놓고, 맨 위 unit 하나에서 아래층으로 연결선을 거꾸로 따라갑니다.
- * rows[0]은 원본 입력, rows[l]은 l번째 layer이며 d는 그 layer의 dilation입니다(k=3, stride 1).
- * 아래층 연결 좌표 = 위층 좌표 p에 대해 p−d, p, p+d. 원본까지 내려간 좌표 집합이 읽는 칸입니다.
+ * 한 축 좌표 0~8을 칸으로 놓고, 맨 위 unit 하나에서 아래층으로 연결선을 거꾸로 따라간다.
+ * rows[0]은 원본 입력, rows[l]은 l번째 layer이며 d는 그 layer의 dilation이다(k=3, stride 1).
+ * 아래층 연결 좌표 = 위층 좌표 p에 대해 p−d, p, p+d. 원본까지 내려간 좌표 집합이 읽는 칸이다.
  */
 type Row = { label: string; d: number };
 

@@ -35,24 +35,24 @@ const ZOOM = [SAMPLE_BIN - 2, SAMPLE_BIN - 1, SAMPLE_BIN, SAMPLE_BIN + 1, SAMPLE
 
 const SCENES = [
   {
-    label: "한 차원은 연속값입니다",
+    label: "한 차원은 연속값이다",
     summary: "예: Δx 하나 (가정)",
-    note: "Robot 손끝을 x 방향으로 얼마나 옮길지(Δx)는 범위 안의 어떤 실수든 될 수 있습니다. 범위와 점 위치는 예입니다(가정).",
+    note: "로봇 손끝을 x 방향으로 얼마나 옮길지(Δx)는 범위 안의 어떤 실수든 될 수 있다. 범위와 점 위치는 예다(가정).",
   },
   {
-    label: "256칸으로 자릅니다",
+    label: "256칸으로 자른다",
     summary: `0~255 중 ${SAMPLE_BIN}번 칸`,
-    note: `범위를 256개 칸(bin)으로 나누고 값이 떨어진 칸의 번호만 남깁니다. 이것이 이산화입니다. 같은 칸에 든 값은 모두 ${SAMPLE_BIN}번이 됩니다.`,
+    note: `범위를 256개 칸(bin)으로 나누고 값이 떨어진 칸의 번호만 남긴다. 이것이 이산화다. 같은 칸에 든 값은 모두 ${SAMPLE_BIN}번이 된다.`,
   },
   {
     label: "8개 차원이면 번호 8개",
     summary: "action 한 번 = 칸 번호 8개",
-    note: "6-DoF pose delta(위치 3·회전 3), gripper, episode 종료까지 8개 차원을 같은 방식으로 자르면 action 하나가 0~255 번호 8개가 됩니다.",
+    note: "6-DoF pose delta(위치 3·회전 3), gripper, episode 종료까지 8개 차원을 같은 방식으로 자르면 행동 하나가 0~255 번호 8개가 된다.",
   },
   {
-    label: "번호를 text token 자리에 둡니다",
+    label: "번호를 text token 자리에 둔다",
     summary: "VLM이 문장처럼 예측",
-    note: `RT-2는 이 번호들을 언어 vocabulary의 token ID로 재사용해 VLM이 text token처럼 action을 냅니다. 주황 칸은 각 번호에 대응하는 token입니다.`,
+    note: `RT-2는 이 번호들을 언어 vocabulary의 token ID로 재사용해 VLM이 text token처럼 행동을 낸다. 주황 칸은 각 번호에 대응하는 token이다.`,
   },
 ] as const;
 
@@ -98,7 +98,7 @@ function Line({ cut }: { cut: boolean }) {
         </g>
       ) : (
         <text x={W / 2} y={LINE_Y + 40} textAnchor="middle" fontSize={11} fill={INK}>
-          점은 선 위 어디에나 올 수 있습니다
+          점은 선 위 어디에나 올 수 있다
         </text>
       )}
     </svg>
@@ -133,8 +133,8 @@ export default function ActionTokenViz() {
   return (
     <SceneShell
       eyebrow="Action tokenization"
-      title="연속 action을 256칸 번호로 바꿔 text token 자리에 넣습니다"
-      description="RT-2가 action-space 정렬을 text token 공간 안에서 푼 방식을 한 차원부터 봅니다."
+      title="연속 행동을 256칸 번호로 바꿔 text token 자리에 넣는다"
+      description="RT-2가 action-space 정렬을 text token 공간 안에서 푼 방식을 한 차원부터 본다."
       ariaLabel="연속 action 값을 256개 bin 번호로 바꾸고 8개 차원을 token으로 표현하는 과정"
       scenes={SCENES}
       render={(active) => (active <= 1 ? <Line cut={active === 1} /> : <Slots token={active === 3} />)}

@@ -2,8 +2,8 @@ import type { Group } from "three";
 import type { Three, Vec3 } from "@/components/viz/Scene3DCanvas";
 
 /**
- * 반투명 타원체 조각의 공용 부품입니다. 학습된 장면이 아니라 값을 손으로 정한 설명용 조각입니다.
- * 1 단위 = 0.4m(K=2.5)로 그립니다. 타원체의 반지름이 1 퍼짐(σ)입니다.
+ * 반투명 타원체 조각의 공용 부품이다. 학습된 장면이 아니라 값을 손으로 정한 설명용 조각이다.
+ * 1 단위 = 0.4m(K=2.5)로 그린다. 타원체의 반지름이 1 퍼짐(σ)이다.
  */
 export const K = 2.5;
 export const COLORS = { red: "#dc2626", green: "#16a34a", blue: "#2563eb", amber: "#d97706", gray: "#64748b" } as const;
@@ -20,7 +20,7 @@ export interface Piece {
   order?: number;
 }
 
-/** 결정적 난수(mulberry32). 새로 고쳐도 같은 장면이 나옵니다. */
+/** 결정적 난수(mulberry32). 새로 고쳐도 같은 장면이 나온다. */
 export function rng(seed: number) {
   let a = seed >>> 0;
   return () => {

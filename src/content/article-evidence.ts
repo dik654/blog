@@ -637,109 +637,109 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "The Embodiment Gap in Robot Foundation Models (TMLR, arXiv v1 2026-08-19)",
       href: "https://arxiv.org/abs/2608.18433",
-      note: "Foundation representation과 target embodiment adaptation 사이의 최신 survey taxonomy이며 2026-09-19에 arXiv revision을 다시 확인하고 합의된 표준으로 취급하지 않음",
+      note: "파운데이션 표현과 대상 embodiment 적응 사이의 최신 survey taxonomy다. 2026-09-19에 arXiv revision을 다시 확인하며 합의된 표준으로 취급하지 않는다.",
     },
     {
       kind: "핵심 논문",
       label:
         "RT-2 · Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
       href: "https://arxiv.org/abs/2307.15818",
-      note: "Web-scale VLM과 robot trajectory를 action token interface로 공동 학습한 monolithic VLA 사례이며 임의 embodiment의 zero-shot control 보장은 아님",
+      note: "웹 규모 VLM과 로봇 trajectory를 action token interface로 함께 학습한 monolithic VLA 사례다. 임의 embodiment의 zero-shot 제어를 보장하지는 않는다.",
     },
     {
       kind: "핵심 논문",
       label:
         "ACT · Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
       href: "https://arxiv.org/abs/2304.13705",
-      note: "Action chunking과 temporal ensemble의 robot manipulation 근거이며 같은 chunk horizon의 보편 최적성을 뜻하지 않음",
+      note: "action chunking과 temporal ensemble의 robot manipulation 근거다. 같은 chunk horizon이 보편적으로 최적이라는 뜻은 아니다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Diffusion Policy · Visuomotor Policy Learning via Action Diffusion",
       href: "https://arxiv.org/abs/2303.04137",
-      note: "Multimodal continuous action trajectory를 diffusion으로 생성한 근거이며 iterative inference 비용과 target control rate를 별도 평가해야 함",
+      note: "다중 모드의 연속 action trajectory를 diffusion으로 생성한 근거다. 반복 추론 비용과 대상 제어 주기는 따로 평가해야 한다.",
     },
     {
       kind: "핵심 논문",
       label: "Open X-Embodiment · Robotic Learning Datasets and RT-X Models",
       href: "https://arxiv.org/abs/2310.08864",
-      note: "22 robot·527 skill·160,266 task data mixture와 cross-embodiment 실험의 저자 보고이며 target robot adaptation 소멸을 뜻하지 않음",
+      note: "22 robot·527 skill·160,266 task의 data mixture와 cross-embodiment 실험에 대한 저자 보고다. 대상 로봇의 적응이 사라진다는 뜻은 아니다.",
     },
     {
       kind: "핵심 논문",
       label: "OpenVLA · An Open-Source Vision-Language-Action Model",
       href: "https://arxiv.org/abs/2406.09246",
-      note: "7B model·970k real-world demonstrations와 adaptation 결과의 저자 보고이며 모든 action space에 plug-and-play라는 뜻은 아님",
+      note: "7B 모델·970k 실제 시연과 적응 결과에 대한 저자 보고다. 모든 action space에 plug-and-play로 쓸 수 있다는 뜻은 아니다.",
     },
     {
       kind: "핵심 논문",
       label: "Octo · An Open-Source Generalist Robot Policy",
       href: "https://arxiv.org/abs/2405.12213",
-      note: "800k trajectory pretraining과 새 observation·action space adaptation 사례이며 universal low-level controller 주장이 아님",
+      note: "800k trajectory 사전학습과 새 관측·행동 공간에 적응한 사례다. 보편 저수준 제어기라는 주장은 아니다.",
     },
     {
       kind: "핵심 논문",
       label:
         "π0 · A Vision-Language-Action Flow Model for General Robot Control",
       href: "https://arxiv.org/abs/2410.24164",
-      note: "VLM 위 flow-matching action model을 결합한 continuous action 사례이며 direct/token head에 대한 보편 우위를 뜻하지 않음",
+      note: "VLM 위에 flow-matching action model을 결합한 연속 행동 사례다. direct/token head보다 보편적으로 우월하다는 뜻은 아니다.",
     },
     {
       kind: "핵심 논문",
       label: "OK-Robot · Integrating Open-Knowledge Models for Robotics",
       href: "https://arxiv.org/abs/2401.12202",
-      note: "VLM·navigation·grasp primitive를 조합한 modular system과 component error composition의 실제 평가",
+      note: "VLM·navigation·grasp primitive를 조합한 modular system과 부품 오차 합성의 실제 평가다.",
     },
     {
       kind: "후속 논문",
       label:
         "Qwen-RobotNav · Agentic Navigation with a Parameterized Interface",
       href: "https://arxiv.org/abs/2606.18112",
-      note: "Parameterized task/observation interface와 outer planner를 둔 navigation system의 자기보고이며 Qwen-VLA와 별도 artifact·paper로 취급",
+      note: "parameterized 작업/관측 interface와 outer planner를 둔 navigation 시스템의 자기보고다. Qwen-VLA와 별도의 artifact·논문으로 취급한다.",
     },
     {
       kind: "후속 논문",
       label: "Goal2Pixel · From Language Goals to Pixel-Level Action",
       href: "https://arxiv.org/abs/2606.01621",
-      note: "2D pixel grounding을 depth·geometry로 3D waypoint에 연결한 navigation 자기보고 결과이며 manipulation transfer 근거는 아님",
+      note: "2D 픽셀 grounding을 depth·기하로 3D waypoint에 연결한 navigation 자기보고 결과다. manipulation transfer의 근거는 아니다.",
     },
     {
       kind: "후속 논문",
       label: "Embodied-Navigator · TAMP-Nav (2026-08-18 preprint)",
       href: "https://arxiv.org/abs/2608.17512",
-      note: "Pixel pointing·selective reasoning·anchor memory·two-level alignment의 최신 자기보고이며 블로그 편집부가 2026-09-18에 공개 revision을 다시 확인",
+      note: "pixel pointing·selective reasoning·anchor memory·two-level alignment의 최신 자기보고다. 블로그 편집부가 2026-09-18에 공개 revision을 다시 확인한다.",
     },
     {
       kind: "후속 논문",
       label:
         "3D Diffuser Actor · Policy Diffusion with 3D Scene Representations",
       href: "https://arxiv.org/abs/2402.10885",
-      note: "Point-cloud 기반 3D scene representation과 diffusion policy를 결합한 대조 계열로 pixel-to-3D lifting이 유일한 interface가 아님을 보여 줌",
+      note: "point-cloud 기반 3D 장면 표현과 diffusion policy를 결합한 대조 계열이다. pixel-to-3D lifting이 유일한 interface가 아님을 보여 준다.",
     },
     {
       kind: "평가 논문",
       label: "RADAR · Robustness Assessment of Vision-Language-Action Models",
       href: "https://arxiv.org/abs/2602.10980",
-      note: "Dynamics·observation perturbation에서 nominal success와 robustness를 분리한 독립 평가",
+      note: "동역학·관측 perturbation에서 기준 성공률과 견고성을 분리한 독립 평가다.",
     },
     {
       kind: "평가 논문",
       label: "SO-101 real-robot VLA failure and recovery benchmark",
       href: "https://arxiv.org/abs/2606.08881",
-      note: "실제 저비용 robot의 failure taxonomy와 recovery를 final success와 분리한 독립 평가",
+      note: "실제 저비용 로봇의 failure taxonomy와 복구를 최종 성공과 분리한 독립 평가다.",
     },
     {
       kind: "핵심 논문",
       label: "A Survey of Embodied AI: From Simulators to Research Tasks",
       href: "https://arxiv.org/abs/2103.04918",
-      note: "인터넷 dataset이 아니라 자기 몸으로 환경과 상호작용하며 배우는 embodied AI 정의의 출처이며 이후 VLA 계열의 성능을 규정하지 않음",
+      note: "인터넷 데이터셋이 아니라 자기 몸으로 환경과 상호작용하며 배우는 embodied AI 정의의 출처다. 이후 VLA 계열의 성능을 규정하지는 않는다.",
     },
     {
       kind: "핵심 논문",
       label: "LAION-5B",
       href: "https://arxiv.org/abs/2210.08402",
-      note: "58억 5천만 image-text pair 규모의 공식 artifact이며 robot demonstration data 규모(수십만 trajectory)와의 자릿수 차이를 보여 주는 대표 수치, VLM/RT-2 학습에 직접 쓰였다는 근거는 아님",
+      note: "58억 5천만 image-text pair 규모의 공식 artifact다. 로봇 시연 데이터 규모(수십만 trajectory)와의 자릿수 차이를 보여 주는 대표 수치이며, VLM/RT-2 학습에 직접 쓰였다는 근거는 아니다.",
     },
   ],
   "ai/word2vec": [
@@ -3136,13 +3136,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Denoising Diffusion Probabilistic Models",
       href: "https://arxiv.org/abs/2006.11239",
-      note: "DDPM의 forward·reverse process 기준",
+      note: "DDPM의 정방향·역방향 과정의 기준",
     },
     {
       kind: "핵심 논문",
       label: "U-Net: Convolutional Networks for Biomedical Image Segmentation",
       href: "https://arxiv.org/abs/1505.04597",
-      note: "Contracting·expanding path와 long skip connection의 원 구조",
+      note: "수축·확장 경로와 긴 건너뛰기 연결의 원래 구조",
     },
   ],
   "ai/diffusion-continuous-time": [
@@ -3150,13 +3150,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Score-Based Generative Modeling through SDEs",
       href: "https://arxiv.org/abs/2011.13456",
-      note: "Reverse-time SDE와 probability-flow ODE의 정본",
+      note: "역방향 SDE와 확률 흐름 ODE의 정본",
     },
     {
       kind: "핵심 논문",
       label: "Flow Matching for Generative Modeling",
       href: "https://arxiv.org/abs/2210.02747",
-      note: "Conditional velocity regression의 정본",
+      note: "조건부 속도 회귀의 정본",
     },
   ],
   "ai/latent-diffusion-guidance": [
@@ -3164,13 +3164,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "High-Resolution Image Synthesis with Latent Diffusion Models",
       href: "https://arxiv.org/abs/2112.10752",
-      note: "Autoencoder latent-space denoising의 정본",
+      note: "오토인코더 잠재 공간 복원의 정본",
     },
     {
       kind: "핵심 논문",
       label: "Classifier-Free Diffusion Guidance",
       href: "https://arxiv.org/abs/2207.12598",
-      note: "Conditional·unconditional prediction 결합의 정본",
+      note: "조건 예측과 조건 없는 예측 결합의 정본",
     },
   ],
   "ai/visual-representation-tokenizers": [
@@ -3192,20 +3192,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Scalable Diffusion Models with Transformers",
       href: "https://arxiv.org/abs/2212.09748",
-      note: "Latent patch token·adaptive layer normalization·DiT scaling 실험의 원 연구",
+      note: "latent patch token·adaptive layer normalization·DiT scaling 실험의 원 연구",
     },
     {
       kind: "핵심 논문",
       label:
         "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
       href: "https://arxiv.org/abs/2403.03206",
-      note: "Text·image modality별 weight를 두고 attention으로 교환하는 MMDiT와 rectified-flow recipe의 기준",
+      note: "글·그림 modality별 weight를 두고 attention으로 교환하는 MMDiT와 rectified-flow recipe의 기준",
     },
     {
       kind: "공식 연구",
       label: "Krea 2 Technical Report",
       href: "https://www.krea.ai/blog/krea-2-technical-report",
-      note: "Single-stream·GQA·gated sigmoid attention·3D axial RoPE 등 Krea 2 구성에 대한 제작사 자기보고",
+      note: "single-stream·GQA·gated sigmoid attention·3D axial RoPE 등 Krea 2 구성에 대한 제작사의 자기보고",
     },
   ],
   "ai/modern-image-model-stack": [
@@ -14603,28 +14603,28 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "RT-2 · Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
       href: "https://arxiv.org/abs/2307.15818",
-      note: "8차원 action의 256 bin discretization과 문자열 token 표현의 저자 자기보고 근거이며 임의 robot의 zero-shot control 보장은 아님",
+      note: "8차원 action의 256 bin discretization과 문자열 token 표현의 저자 자기보고 근거이며, 임의 robot의 zero-shot control을 보장하지는 않는다",
     },
     {
       kind: "핵심 논문",
       label:
         "ACT · Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
       href: "https://arxiv.org/abs/2304.13705",
-      note: "Chunk 길이 k=100·temporal ensembling의 근거이며 모든 task에 같은 chunk length가 최적이라는 뜻은 아님",
+      note: "Chunk 길이 k=100·temporal ensembling의 근거이며, 모든 task에 같은 chunk length가 최적이라는 뜻은 아니다",
     },
     {
       kind: "핵심 논문",
       label:
         "Diffusion Policy · Visuomotor Policy Learning via Action Diffusion",
       href: "https://arxiv.org/abs/2303.04137",
-      note: "Denoising step 수·action horizon의 근거이며 모든 control rate에서 다른 head보다 우월하다는 뜻은 아님",
+      note: "Denoising step 수·action horizon의 근거이며, 모든 control rate에서 다른 head보다 우월하다는 뜻은 아니다",
     },
     {
       kind: "핵심 논문",
       label:
         "π0 · A Vision-Language-Action Flow Model for General Robot Control",
       href: "https://arxiv.org/abs/2410.24164",
-      note: "Flow matching chunk 길이·integration step·inference latency의 저자 측정 근거이며 다른 action head에 대한 보편 우위를 뜻하지 않음",
+      note: "Flow matching chunk 길이·integration step·inference latency의 저자 측정 근거이며, 다른 action head에 대한 보편 우위를 뜻하지 않는다",
     },
   ],
   "ai/imitation-learning-and-policy-generalization": [
@@ -14972,13 +14972,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 예제",
       label: "Diffusers · text-to-image LoRA 학습 예제",
       href: "https://github.com/huggingface/diffusers/blob/main/examples/text_to_image/train_text_to_image_lora.py",
-      note: "세 부품을 동결한 뒤 모두 장치로 옮기고 매 스텝 호출하는 구조의 근거이며 커밋 82f175e0 스냅샷 기준임",
+      note: "세 부품을 동결한 뒤 모두 장치로 옮기고 매 스텝 호출하는 구조의 근거이며 커밋 82f175e0 스냅샷 기준이다.",
     },
     {
       kind: "보충 읽기",
       label: "PyTorch · CUDA 메모리 관리 문서",
       href: "https://pytorch.org/docs/stable/notes/cuda.html",
-      note: "할당기 동작과 캐시 해제의 근거이며 텐서 합과 실제 사용량이 다른 이유를 설명함",
+      note: "할당기 동작과 캐시 해제의 근거이며 텐서 합과 실제 사용량이 다른 이유를 설명한다.",
     },
   ],
   "gpu/ai-accelerator-vendor-comparison": [
@@ -18040,7 +18040,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 구현",
       label: "LeWM official implementation · 8edfeb3",
       href: "https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/jepa.py",
-      note: "공식 코드 경로를 대조했으며 이 작업에서 학습·로봇 실행은 재현하지 않음. 1차원 수치는 API 역할을 검산하는 가정이다. 학습된 encoder 출력이나 실측 성공률이 아니다.",
+      note: "공식 코드 경로를 대조했으며 이 작업에서 학습·로봇 실행은 재현하지 않았다. 1차원 수치는 API 역할을 검산하는 가정이다. 학습된 encoder 출력이나 실측 성공률이 아니다.",
     },
     {
       kind: "핵심 논문",
@@ -18064,7 +18064,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "본문에서 사용하는 고정 commit의 전체 구현",
       href: "https://github.com/galilai-group/stable-worldmodel/blob/21446f1ede6d5284e981bd7b47f432b994e6d812/stable_worldmodel/planning/solver/cem.py",
-      note: "CodeSidebar에 원문 전체와 LICENSE를 보관했습니다. 주석의 숫자 대입은 설명용 검산이며 GPU 학습·성능 재현을 뜻하지 않습니다.",
+      note: "CodeSidebar에 원문 전체와 LICENSE를 보관했다. 주석의 숫자 대입은 설명용 검산이며 GPU 학습·성능 재현을 뜻하지 않는다.",
     },
   ],
   "crypto/prover-memory-and-verifier-cost": [

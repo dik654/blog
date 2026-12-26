@@ -17,8 +17,8 @@ export default function ResNetArticle() {
     <div className="space-y-12">
       <VisionFoundationLocator
         current="resnet"
-        question="깊은 CNN이 얕은 CNN보다 학습 오차까지 나빠질 때 입력을 보존하는 길은 무엇을 바꾸나요?"
-        fixture="scalar x=5와 residual F(x)=−1을 더해 y=4를 만들고, upstream gradient 2가 shortcut과 residual Jacobian 0.25를 거쳐 2.5가 되는 과정을 추적합니다."
+        question="깊은 CNN이 얕은 CNN보다 학습 오차까지 나빠질 때 입력을 보존하는 길은 무엇을 바꿀까?"
+        fixture="scalar x=5와 residual F(x)=−1을 더해 y=4를 만들고, upstream gradient 2가 shortcut과 residual Jacobian 0.25를 거쳐 2.5가 되는 과정을 추적한다."
         parentHref="/cs/ai/cnn"
         parentLabel="CNN의 지역 계산과 feature map"
       />
@@ -27,8 +27,8 @@ export default function ResNetArticle() {
       <Architecture onCodeRef={sidebar.open} />
       <Impact />
       <VisionMapReturn
-        title="ResNet은 새 정보를 계산하는 branch와 기존 state를 운반하는 path를 분리합니다."
-        detail="이제 backbone이 만든 feature를 사진 하나, 물체 하나, pixel 하나 중 어떤 답 단위로 바꿀지 결정할 수 있습니다."
+        title="ResNet은 새 정보를 계산하는 branch와 기존 state를 운반하는 path를 분리한다."
+        detail="이제 backbone이 만든 feature를 사진 하나, 물체 하나, pixel 하나 중 어떤 답 단위로 바꿀지 정할 수 있다."
         nextHref="/cs/ai/vision-task-spatial-contracts"
         nextLabel="Vision task의 출력 좌표로 이동"
       />

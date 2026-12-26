@@ -14,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 후속 논문 넷이 한 주에 도착했을 때</h2>
+        <ShortExplainer spec={JEPA_FOLLOWUPS_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             로봇 팔 계획에 쓸 표현 모델을 고르는 팀이 있다고 해 보자. 읽을 논문이 네 편 쌓였는데, 하나는 보이는 조각에도 손실을 걸었더니 집기 성공률이 올랐다고 하고, 하나는 이미 학습된 특징을 얼려 두고 예측기만 배우면 된다고 한다.
@@ -25,7 +26,6 @@ export default function Opening() {
             까다로운 점은 숫자의 출처다. 로봇도, 환경도, 계획 설정도 논문마다 달라서, 이 값들을 한 표에 늘어놓으면 순위가 생긴 것처럼 보이지만 같은 줄에 놓을 수 없는 값이 섞여 있다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_FOLLOWUPS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             바탕이 되는 내용은 앞선 세 글에 있다. 가려진 조각을 픽셀 대신 표현으로 맞히는 이유는 <Link to="/cs/ai/jepa-predict-representations">표현을 맞히는 JEPA</Link>가 다룬다. 모든 표현이 같아지는 붕괴를 막는 방법은 <Link to="/cs/ai/jepa-collapse-and-regularizers">붕괴와 규제</Link>가, 행동을 받는 예측기와 후보 행동 탐색은 <Link to="/cs/ai/jepa-action-conditioned-planning">행동 조건 계획</Link>이 맡는다.
@@ -42,6 +42,7 @@ export default function Opening() {
 
       <section id="visible-loss" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 보이는 조각에도 손실을 거는 V-JEPA 2.1</h2>
+        <ShortExplainer spec={JEPA_CTX_LOSS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             V-JEPA의 원래 손실은 가려진 자리에만 걸린다. 학생이 보이는 조각만 보고 가려진 조각의 표현을 맞히면 그 거리가 손실이고, 보이는 조각 자체의 출력에는 아무 신호가 없다. 2.1은 여기에 보이는 조각의 출력도 같은 교사 표현과 비교하는 항을 더했다.
@@ -53,7 +54,6 @@ export default function Opening() {
             그래서 가중을 둔다. 보이는 조각 하나의 가중은 λ를 가린 조각까지 블록 거리의 제곱근으로 나눈 값이고, 가린 곳에 가까울수록 크다. λ에는 에폭 50부터 100 사이에 서서히 올리는 워밍업이 붙는다. 제곱근을 쓴 이유는 논문에도 설명이 없고, 공개 코드의 주석이 거리 감소를 덜 급하게 하려는 것이라고만 적었다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_CTX_LOSS_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 거리 가중을 손으로 따라가기"
           question="가린 곳까지 블록 거리가 1, 4, 9인 보이는 조각 셋의 맥락 손실은 얼마가 되나?"

@@ -31,27 +31,27 @@ const SCENES = [
   {
     label: "VLM이 고른 pixel 하나",
     summary: "(u, v)",
-    note: "VLM은 image plane 위의 한 점을 고릅니다. 옆에서 본 단면이라 세로 좌표 v만 보입니다. 이 점만으로는 물체가 얼마나 멀리 있는지 모릅니다.",
+    note: "VLM은 image plane 위의 한 점을 고른다. 옆에서 본 단면이라 세로 좌표 v만 보인다. 이 점만으로는 물체가 얼마나 멀리 있는지 알 수 없다.",
   },
   {
-    label: "K⁻¹로 ray를 되살립니다",
+    label: "K⁻¹로 ray를 되살린다",
     summary: "r_c = K⁻¹[u, v, 1]ᵀ",
-    note: "Camera intrinsic K(focal length와 principal point)의 역행렬을 곱하면 camera 중심에서 그 pixel을 지나는 방향이 나옵니다. 이 선 위의 어느 점이든 같은 pixel에 찍힙니다.",
+    note: "camera intrinsic K(focal length와 principal point)의 역행렬을 곱하면 camera 중심에서 그 픽셀을 지나는 방향이 나온다. 이 선 위의 어느 점이든 같은 픽셀에 찍힌다.",
   },
   {
-    label: "Depth z로 점 하나를 고릅니다",
+    label: "depth z로 점 하나를 고른다",
     summary: "p_c = z · r_c",
-    note: "같은 pixel에서 측정한 depth z를 곱하면 ray 위의 한 점, 즉 camera frame의 3D 위치가 정해집니다. 여기서는 z를 camera 광축 방향 깊이로 그렸습니다.",
+    note: "같은 픽셀에서 잰 depth z를 곱하면 ray 위의 한 점, 즉 camera frame의 3D 위치가 정해진다. 여기서는 z를 camera 광축 방향 깊이로 그렸다.",
   },
   {
-    label: "World frame으로 옮깁니다",
+    label: "world frame으로 옮긴다",
     summary: "p_w = T_wc · p_c",
-    note: "Planner는 camera가 아니라 world·map frame 좌표를 씁니다. Camera-to-world transform T_wc가 같은 점을 map 원점 기준 좌표로 다시 적습니다. 두 frame의 timestamp도 맞아야 합니다.",
+    note: "planner는 camera가 아니라 world·map frame 좌표를 쓴다. camera-to-world transform T_wc가 같은 점을 map 원점 기준 좌표로 다시 적는다. 두 frame의 timestamp도 맞아야 한다.",
   },
   {
-    label: "오차는 3D 점으로 전파됩니다",
+    label: "오차는 3D 점으로 전파된다",
     summary: "depth 오차 · calibration 오차",
-    note: "Depth가 틀리면 점이 ray를 따라 앞뒤로 밀리고, calibration이 틀리면 ray 자체가 기울어 점이 옆으로 빗나갑니다. Pixel을 정확히 골라도 waypoint가 틀릴 수 있는 이유입니다. 오차 크기는 예입니다(가정).",
+    note: "depth가 틀리면 점이 ray를 따라 앞뒤로 밀리고, calibration이 틀리면 ray 자체가 기울어 점이 옆으로 빗나간다. 픽셀을 정확히 골라도 waypoint가 틀릴 수 있는 이유다. 오차 크기는 예다(가정).",
   },
 ] as const;
 
@@ -59,8 +59,8 @@ export default function PixelRayViz() {
   return (
     <SceneShell
       eyebrow="Pixel → 3D point"
-      title="Pixel 하나가 3D waypoint가 되기까지 세 번 바뀝니다"
-      description="Camera를 옆에서 본 단면입니다. 왼쪽 점이 camera 중심, 세로선이 image plane이며 위치와 크기는 설명용입니다(가정)."
+      title="픽셀 하나가 3D waypoint가 되기까지 세 번 바뀐다"
+      description="camera를 옆에서 본 단면이다. 왼쪽 점이 camera 중심, 세로선이 image plane이며 위치와 크기는 설명용이다(가정)."
       ariaLabel="pixel을 ray, depth, world frame을 거쳐 3D 점으로 바꾸는 과정"
       scenes={SCENES}
       render={(active) => (

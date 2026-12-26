@@ -6,8 +6,8 @@ import { addBall, addLine, addRod } from "@/pages/articles/ai/math-high-dimensio
 /**
  * 본문 대응: #one-ray(표본 4개의 밀도와 가중치) · #failures(떠다니는 조각).
  * 광선 그림: 표본 깊이 2.25/2.75/3.25/3.75m, σ = 0/0.4/3.0/5.0, 가중치 T·α = 0/0.181/0.636/0.168은 ../../nerf-volume-rendering.tsx의 손계산(설명용 가정)과 같다.
- * 좌표: 표본 깊이 d m는 z = 2(3 − d)(그림 1칸 = 0.5m)로 표본 사이를 벌려 라벨이 겹치지 않게 했고, 카메라는 첫 표본 앞 1칸에 두었습니다(카메라~첫 표본 구간은 줄인 것). 바깥 반투명 공의 반지름은 0.07·σ, 안쪽 단단한 공의 반지름은 0.07 + 0.36·가중치(눈에 보이게 한 값).
- * 떠다니는 조각 그림은 설명용으로 둔 장면이며 학습한 NeRF에서 뽑은 데이터가 아닙니다.
+ * 좌표: 표본 깊이 d m는 z = 2(3 − d)(그림 1칸 = 0.5m)로 표본 사이를 벌려 라벨이 겹치지 않게 했고, 카메라는 첫 표본 앞 1칸에 두었다(카메라~첫 표본 구간은 줄인 것). 바깥 반투명 공의 반지름은 0.07·σ, 안쪽 단단한 공의 반지름은 0.07 + 0.36·가중치(눈에 보이게 한 값).
+ * 떠다니는 조각 그림은 설명용으로 둔 장면이며 학습한 NeRF에서 뽑은 데이터가 아니다.
  */
 const GRAY = "#64748b";
 const SAMPLE_COLORS = ["#94a3b8", "#4f46e5", "#dc2626", "#16a34a"] as const;
@@ -16,7 +16,7 @@ const SIGMA = [0, 0.4, 3, 5] as const;
 const WEIGHT = [0, 0.181, 0.636, 0.168] as const;
 const zAt = (depth: number) => 2 * (3 - depth);
 const CAM_Z = zAt(DEPTHS[0]) + 1.5;
-/** 장면 중심을 화면 중심으로 옮기는 z 이동량. 라벨은 root 밖이라 직접 더합니다. */
+/** 장면 중심을 화면 중심으로 옮기는 z 이동량. 라벨은 root 밖이라 직접 더한다. */
 const SHIFT = -(CAM_Z + zAt(4.4)) / 2;
 
 interface RayScene extends ShellScene {
@@ -24,9 +24,9 @@ interface RayScene extends ShellScene {
 }
 
 const RAY_SCENES: readonly RayScene[] = [
-  { label: "표본 4개", summary: "광선 위 네 곳", mode: "samples", note: "카메라에서 나간 광선 위의 네 표본입니다. 아직 크기는 모두 같고, 망이 각 자리의 밀도와 색을 답합니다." },
-  { label: "가중치", summary: "0 · 0.18 · 0.64 · 0.17", mode: "weights", note: "공의 크기를 가중치에 비례하게 바꿨습니다. 벽(빨강)이 가장 크고 안개(파랑)가 작고, 빈 공간은 점입니다." },
-  { label: "밀도와 비교", summary: "σ 5인데 가중치 0.17", mode: "both", note: "바깥 반투명 공이 밀도, 안쪽 공이 가중치입니다. 뒤의 초록은 밀도가 가장 높아도 앞 벽에 가려 안쪽 공이 작습니다." },
+  { label: "표본 4개", summary: "광선 위 네 곳", mode: "samples", note: "카메라에서 나간 광선 위의 네 표본이다. 아직 크기는 모두 같고, 망이 각 자리의 밀도와 색을 답한다." },
+  { label: "가중치", summary: "0 · 0.18 · 0.64 · 0.17", mode: "weights", note: "공의 크기를 가중치에 비례하게 바꿨다. 벽(빨강)이 가장 크고 안개(파랑)가 작고, 빈 공간은 점이다." },
+  { label: "밀도와 비교", summary: "σ 5인데 가중치 0.17", mode: "both", note: "바깥 반투명 공이 밀도, 안쪽 공이 가중치다. 뒤의 초록은 밀도가 가장 높아도 앞 벽에 가려 안쪽 공이 작다." },
 ];
 
 function buildRay(THREE: Three, root: Group, scene: RayScene) {
@@ -53,7 +53,7 @@ function buildRay(THREE: Three, root: Group, scene: RayScene) {
   return {};
 }
 
-// 표본 사이가 좁아 라벨을 위·아래 두 단씩 계단으로 놓아 서로 겹치지 않게 합니다.
+// 표본 사이가 좁아 라벨을 위·아래 두 단씩 계단으로 놓아 서로 겹치지 않게 한다.
 const LABEL_Y = [1.2, -1.2, 0.65, -0.65] as const;
 
 function rayLabels(scene: RayScene): readonly Scene3DLabel[] {
@@ -94,7 +94,7 @@ export function RayWeightsScene() {
     <SceneShell
       eyebrow="3D 그림"
       title="광선 위 표본의 밀도와 가중치"
-      description="가로로 끌면 돌아갑니다. 표본 4개의 값은 본문의 손계산 표와 같습니다."
+      description="가로로 끌면 돌아간다. 표본 4개의 값은 본문의 손계산 표와 같다."
       ariaLabel="카메라에서 나간 광선 위 표본 네 개의 밀도와 가중치를 공 크기로 보이는 3차원 그림"
       scenes={RAY_SCENES}
       render={(active) => {
@@ -123,8 +123,8 @@ interface FloaterScene extends ShellScene {
 }
 
 const FLOATER_SCENES: readonly FloaterScene[] = [
-  { label: "학습 카메라 쪽", summary: "벽 위의 얼룩", azimuth: 0, note: "학습에 쓴 사진들은 벽을 정면에서 찍었습니다. 이 시점에서는 호박색 덩어리가 벽의 얼룩처럼 보여 사진과 맞습니다." },
-  { label: "옆에서 보기", summary: "공중에 떠 있음", azimuth: -1.2, note: "같은 장면을 옆에서 보면 덩어리가 벽에서 한참 떨어진 공중에 있습니다. 학습 사진에는 이 각도가 없었습니다." },
+  { label: "학습 카메라 쪽", summary: "벽 위의 얼룩", azimuth: 0, note: "학습에 쓴 사진들은 벽을 정면에서 찍었다. 이 시점에서는 호박색 덩어리가 벽의 얼룩처럼 보여 사진과 맞는다." },
+  { label: "옆에서 보기", summary: "공중에 떠 있음", azimuth: -1.2, note: "같은 장면을 옆에서 보면 덩어리가 벽에서 한참 떨어진 공중에 있다. 학습 사진에는 이 각도가 없었다." },
 ];
 
 function buildFloater(THREE: Three, root: Group) {
@@ -180,8 +180,8 @@ export function FloaterScene() {
   return (
     <SceneShell
       eyebrow="3D 그림"
-      title="떠다니는 조각은 돌려 봐야 보입니다"
-      description="가로로 끌어 돌려 보세요. 설명용으로 둔 장면이며 학습한 NeRF에서 뽑은 것이 아닙니다."
+      title="떠다니는 조각은 돌려 봐야 보인다"
+      description="가로로 끌어 돌려 보자. 설명용으로 둔 장면이며 학습한 NeRF에서 뽑은 것이 아니다."
       ariaLabel="학습 카메라에서는 벽 위의 얼룩으로 보이지만 옆에서 보면 공중에 뜬 덩어리가 보이는 3차원 그림"
       scenes={FLOATER_SCENES}
       render={(active) => {

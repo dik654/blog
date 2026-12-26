@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_HORIZON_SHORT } from "./viz/horizon.shorts";
+import { DETOUR_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -15,6 +16,7 @@ export default function Horizon() {
     <>
       <section id="horizon" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 몇 스텝 앞 목표까지 순위를 믿을 수 있나</h2>
+        <ShortExplainer spec={JEPA_HORIZON_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             예측 오차가 작은 월드 모델이 계획도 잘할까? 계획기가 실제로 쓰는 것은 예측 하나하나의 정확도가 아니라 후보 행동을 굴려 끝 표현과 목표의 거리를 잰 뒤 매긴 순위다. 그 순위가 믿을 만한지를 직접 잰 연구가 있다. 기존 <Link to="/cs/ai/world-model-latent-planning#limits">월드모델 계획</Link> 글이 이 논문을 한 문단으로 요약했고, 여기서는 지표와 비교 조건까지 열어 본다.
@@ -26,7 +28,6 @@ export default function Horizon() {
             시험 대상은 얼린 ViT-L 인코더 다섯이다(V-JEPA 2, V-JEPA 2.1, VideoMAEv2, VideoPrism, DINOv2). 각각에 행동 조건 예측기(약 375만 매개변수)를 붙였다. 폐루프 결과는 Meta-World의 로봇 팔 16개 과제에서 냈고, BridgeData의 실로봇 영상 2,958개 에피소드는 성공 라벨 없이 오프라인 지표에만 썼다. 저자 명단이 V-JEPA 2.1 논문과 겹치지 않는다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_HORIZON_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             결과의 첫 줄은 이렇다. 5스텝 굴림(학습 길이)에서 순위를 믿을 만한 목표는 5에서 10스텝 앞까지였고, 인코더별로는 V-JEPA 2.1과 DINOv2가 10, 나머지 셋이 5였다. 시연 길이는 16에서 53스텝, 보통 33스텝이라 가장 넓은 범위도 시연의 약 30%만 덮는다.
@@ -84,6 +85,7 @@ export default function Horizon() {
 
       <section id="detour" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 완벽한 시뮬레이터도 떨어지는 이유는 점수 규칙이다</h2>
+        <ShortExplainer spec={DETOUR_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 연구에서 가장 많이 인용될 값은 아마 92%에서 41%일 것이다. 학습된 예측기 대신 실제 시뮬레이터가 각 후보의 결과를 정확히 알려 주도록 바꿔도, 굴림 5스텝에 목표가 5스텝 앞일 때 성공 92%가 20스텝 앞에서는 41%로 떨어졌다. 학습된 모델은 20스텝에서 40%로 시뮬레이터와 거의 같았다.

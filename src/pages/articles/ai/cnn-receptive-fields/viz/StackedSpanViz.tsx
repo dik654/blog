@@ -18,19 +18,19 @@ const SCENES = [
     label: "층 1개",
     summary: "r₁ = 1 + (3−1)×1 = 3",
     top: 1,
-    note: "층 1의 unit 하나는 원본 입력 3·4·5, 세 칸과 연결됩니다. 시작값 r₀=1은 입력 한 칸 자신입니다. Jump j는 이웃 unit 사이의 원 input 간격이며, stride가 1이라 층을 지나도 1로 남습니다.",
+    note: "층 1의 unit 하나는 원본 입력 3·4·5, 세 칸과 연결된다. 시작값 r₀=1은 입력 한 칸 자신이다. Jump j는 이웃 unit 사이의 원 input 간격이며, stride가 1이라 층을 지나도 1로 남는다.",
   },
   {
     label: "층 2개",
     summary: "r₂ = 3 + (3−1)×1 = 5",
     top: 2,
-    note: "층 2의 unit은 층 1의 세 칸을 읽고, 그 세 칸이 각각 원본 세 칸을 읽습니다. 겹치는 칸을 한 번씩만 세면 2~6의 다섯 칸입니다. 층 하나가 양 끝에 한 칸씩, 곧 (k−1)×j = 2칸을 더합니다.",
+    note: "층 2의 unit은 층 1의 세 칸을 읽고, 그 세 칸이 각각 원본 세 칸을 읽는다. 겹치는 칸을 한 번씩만 세면 2~6의 다섯 칸이다. 층 하나가 양 끝에 한 칸씩, 곧 (k−1)×j = 2칸을 더하는 셈이다.",
   },
   {
     label: "층 3개",
     summary: "r₃ = 5 + (3−1)×1 = 7",
     top: 3,
-    note: "같은 규칙으로 1~7의 일곱 칸이 됩니다. 이것은 계산 graph에서 연결된 이론상 범위입니다. 일곱 칸이 output에 실제로 얼마나 기여하는지는 다음 절처럼 gradient나 perturbation으로 따로 측정합니다.",
+    note: "같은 규칙으로 1~7의 일곱 칸이 된다. 이것은 계산 graph에서 연결된 이론상 범위이다. 일곱 칸이 output에 실제로 얼마나 기여하는지는 다음 절처럼 gradient나 perturbation으로 따로 측정한다.",
   },
 ] as const;
 
@@ -38,8 +38,8 @@ export default function StackedSpanViz() {
   return (
     <SceneShell
       eyebrow="층마다 누적"
-      title="층 하나를 쌓을 때마다 양 끝에 한 칸씩, (k−1)×j = 2칸이 늘어납니다"
-      description="칸 하나가 한 축의 좌표 하나이고, 모든 층은 k=3·stride 1·dilation 1입니다. 좌표 0~8의 아홉 칸은 그림 폭을 위한 선택입니다(가정)."
+      title="층 하나를 쌓을 때마다 양 끝에 한 칸씩, (k−1)×j = 2칸이 늘어난다"
+      description="칸 하나가 한 축의 좌표 하나이고, 모든 층은 k=3·stride 1·dilation 1이다. 좌표 0~8의 아홉 칸은 그림 폭을 위한 선택이다(가정)."
       ariaLabel="3×3 layer를 한 개, 두 개, 세 개 쌓았을 때 한 축의 연결 범위가 3, 5, 7칸으로 넓어지는 과정"
       scenes={SCENES}
       render={(active) => (

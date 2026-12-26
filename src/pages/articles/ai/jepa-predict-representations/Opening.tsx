@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_PREDICT_SHORT } from "./viz/predict.shorts";
+import { BLUR_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 다음 프레임을 맞히라고 했더니 잎이 회색 얼룩으로 번졌다</h2>
+        <ShortExplainer spec={JEPA_PREDICT_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             공장 마당을 비추는 카메라의 영상 한 시간으로 다음 프레임 예측 모델을 학습시킨다고 하자. 정답은 실제로 이어진 다음 프레임이라 사람이 라벨을 붙일 필요가 없고, 손실은 예측한 화면과 실제 화면의 픽셀 차이다. 구성만 보면 더없이 간단하다.
@@ -27,7 +29,6 @@ export default function Opening() {
             그래서 먼저 잎 한 점이 왜 회색이 되는지 손으로 계산해 본다. 그다음 상자 넷이 데이터를 주고받는 방향, 무엇을 가릴지 정하는 설계, 영상으로 넓힐 때 달라지는 점, 복원이나 대조와 정답의 자리가 어떻게 다른지를 차례로 따라간다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_PREDICT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             다섯 갈래 지도(<Link to="/cs/ai/world-model-five-meanings">월드 모델이라는 말이 가리키는 다섯 가지</Link>)에서 이 글은 출력이 표현 벡터인 갈래를 다룬다. 이 갈래의 사전학습에는 행동이 입력으로 들어가지 않는다는 점도 6절에서 확인한다.
@@ -41,6 +42,7 @@ export default function Opening() {
 
       <section id="blur" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 맞힐 수 없는 몫은 평균으로 남는다: 잎 한 점을 계산해 보면</h2>
+        <ShortExplainer spec={BLUR_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             잎 한 점이 다음 프레임에서 밝기 0 아니면 1이고, 어느 쪽인지는 지난 프레임으로 알 수 없어 확률이 반반이라고 가정하자. 이 점을 픽셀 제곱 오차로 맞히는 모델은 0을 낼지 1을 낼지 0.5를 낼지 골라야 한다.

@@ -26,18 +26,18 @@ const THETA_PATH = pathOf(THETA);
 const EMA_PATH = pathOf(EMA);
 
 const SCENES = [
-  { label: "θ는 매 step 흔들림", summary: "θ ← θ − η∇loss", note: "gradient step마다 θ가 학습률 η만큼 움직입니다. 실제 θ는 weight 전체이지만 여기서는 숫자 하나로 줄여 그렸습니다(가정)." },
-  { label: "θ_ema는 별도 buffer", summary: "m · θ_ema + (1−m) · θ", note: "m=0.999이면 매 step 이전 θ_ema를 0.999, 현재 θ를 0.001만큼 섞습니다. 한 step의 θ가 곧바로 크게 반영되지 않습니다." },
-  { label: "sampling에는 θ_ema", summary: "학습 끝 → θ_ema를 사용", note: "여러 step을 평균한 θ_ema가 잡음 많은 θ보다 더 안정적인 sample을 만들므로 sampling에는 θ가 아니라 θ_ema를 씁니다." },
+  { label: "θ는 매 step 흔들림", summary: "θ ← θ − η∇loss", note: "gradient step마다 θ가 학습률 η만큼 움직인다. 실제 θ는 가중치 전체이지만 여기서는 숫자 하나로 줄여 그렸다(가정)." },
+  { label: "θ_ema는 별도 버퍼", summary: "m · θ_ema + (1−m) · θ", note: "m=0.999이면 매 step 이전 θ_ema를 0.999, 현재 θ를 0.001만큼 섞는다. 한 step의 θ가 곧바로 크게 반영되지 않는다." },
+  { label: "표본 추출에는 θ_ema", summary: "학습 끝 → θ_ema를 사용", note: "여러 step을 평균한 θ_ema가 잡음 많은 θ보다 더 안정적인 표본을 만들기 때문에, 표본을 뽑을 때는 θ가 아니라 θ_ema를 쓴다." },
 ];
 
 export default function EmaTrackViz() {
   return (
     <SceneShell
       eyebrow="학습 중 평균"
-      title="흔들리는 θ 옆에 천천히 따라가는 θ_ema를 둡니다"
-      description="θ는 network weight, θ_ema는 θ를 지수 이동 평균(EMA)한 사본입니다. 가로축은 gradient step 3000번, 세로 위치는 값의 크기입니다."
-      note="θ 궤적은 모양을 보이려는 가상의 값입니다(가정). θ_ema는 이 궤적에 m=0.999를 실제로 적용해 계산했습니다. m=0.999~0.9999가 흔한 값입니다."
+      title="흔들리는 θ 옆에 천천히 따라가는 θ_ema를 둔다"
+      description="θ는 신경망 가중치, θ_ema는 θ를 지수 이동 평균(EMA)한 사본이다. 가로축은 gradient step 3000번, 세로 위치는 값의 크기이다."
+      note="θ 궤적은 모양을 보이려는 가상의 값이다(가정). θ_ema는 이 궤적에 m=0.999를 실제로 적용해 계산했다. m=0.999~0.9999가 흔한 값이다."
       ariaLabel="흔들리는 θ와 m=0.999 지수 이동 평균 θ_ema의 궤적"
       scenes={SCENES}
       render={(active) => (
@@ -52,7 +52,7 @@ export default function EmaTrackViz() {
           {active === 2 && (
             <g>
               <circle cx={px(STEPS - 1)} cy={py(EMA[STEPS - 1])} r={4} fill="#2563eb" />
-              <text x={px(STEPS - 1) - 8} y={py(EMA[STEPS - 1]) + 22} textAnchor="end" fontSize={12} fontWeight={700} fill="#2563eb">sampling에 사용</text>
+              <text x={px(STEPS - 1) - 8} y={py(EMA[STEPS - 1]) + 22} textAnchor="end" fontSize={12} fontWeight={700} fill="#2563eb">표본 추출에 사용</text>
             </g>
           )}
         </svg>

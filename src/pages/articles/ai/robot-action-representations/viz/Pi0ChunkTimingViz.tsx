@@ -21,22 +21,22 @@ const SCENES = [
   {
     label: "Chunk 하나 = 50칸",
     summary: "H = 50 timestep",
-    note: "π0는 한 번 추론할 때 50 timestep 분량의 action을 냅니다. 칸 하나가 timestep 하나라서, 같은 50칸이 50Hz 로봇에는 1.0초, 20Hz 로봇에는 2.5초 분량입니다(산술).",
+    note: "π0는 한 번 추론할 때 50 timestep 분량의 action을 낸다. 칸 하나가 timestep 하나라서, 같은 50칸이 50Hz 로봇에는 1.0초, 20Hz 로봇에는 2.5초 분량이다(산술).",
   },
   {
     label: "50Hz: 0.5초마다 새 chunk",
     summary: "0.5초 × 50Hz = 25칸",
-    note: "50Hz 로봇은 0.5초마다 새 chunk를 추론합니다. 그 사이 지나가는 칸은 25개라 chunk 50칸의 끝에 닿기 전에 다음 chunk가 시작됩니다. 남은 칸을 어떻게 처리하는지는 이 글이 다루지 않습니다.",
+    note: "50Hz 로봇은 0.5초마다 새 chunk를 추론한다. 그 사이 지나가는 칸은 25개라 chunk 50칸의 끝에 닿기 전에 다음 chunk가 시작된다. 남은 칸을 어떻게 처리하는지는 본문에서 다루지 않는다.",
   },
   {
     label: "20Hz: 0.8초마다 새 chunk",
     summary: "0.8초 × 20Hz = 16칸",
-    note: "20Hz 로봇은 0.8초마다 새 chunk를 추론하므로 그 사이 16칸이 지나갑니다. 주기는 50Hz보다 길지만 지나가는 칸 수는 더 적습니다.",
+    note: "20Hz 로봇은 0.8초마다 새 chunk를 추론하므로 그 사이 16칸이 지나간다. 주기는 50Hz보다 길지만 지나가는 칸 수는 더 적다.",
   },
   {
     label: "추론 한 번 약 73ms",
     summary: "1 ÷ 0.073초 ≈ 13~14Hz",
-    note: "저자 측정으로 RTX 4090에서 noise에서 action chunk로 가는 반복 계산(integration step) 10회를 포함한 전체 inference가 약 73ms입니다. 같은 시간 축에 놓으면 0.5초·0.8초 주기보다 짧습니다.",
+    note: "저자 측정으로 RTX 4090에서 noise에서 action chunk로 가는 반복 계산(integration step) 10회를 포함한 전체 inference가 약 73ms다. 같은 시간 축에 놓으면 0.5초·0.8초 주기보다 짧다.",
   },
 ] as const;
 
@@ -44,9 +44,9 @@ export default function Pi0ChunkTimingViz() {
   return (
     <SceneShell
       eyebrow="π0 chunk 주기"
-      title="50칸짜리 chunk를 끝까지 쓰기 전에 다음 chunk를 추론합니다"
-      description="칸 하나가 로봇이 action 하나를 실행하는 timestep입니다. 진한 칸은 다음 chunk를 추론하기 전까지 지나가는 칸입니다."
-      note="0.5초·0.8초 주기, H=50, 약 73ms는 글의 수치이고 칸 수와 Hz는 그 수치로 계산한 값입니다."
+      title="50칸짜리 chunk를 끝까지 쓰기 전에 다음 chunk를 추론한다"
+      description="칸 하나가 로봇이 action 하나를 실행하는 timestep이다. 진한 칸은 다음 chunk를 추론하기 전까지 지나가는 칸이다."
+      note="0.5초·0.8초 주기, H=50, 약 73ms는 글의 수치이고 칸 수와 Hz는 그 수치로 계산한 값이다."
       ariaLabel="π0의 50칸 chunk와 50Hz, 20Hz 로봇의 새 chunk 추론 주기, 73밀리초 추론 시간"
       scenes={SCENES}
       render={(active) => (

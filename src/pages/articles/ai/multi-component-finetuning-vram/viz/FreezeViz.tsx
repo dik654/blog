@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: ResidencySet.tsx — 동결이 줄이는 것과 줄이지 않는 것 */
 const SCENES = ["전체 미세조정", "동결 적용", "어댑터 추가", "무엇이 줄었나"] as const;
 const NOTES = [
-  "모든 파라미터가 학습 대상이면 gradient와 optimizer state가 전부 붙습니다.",
-  "동결하면 그 두 항목이 사라집니다. 가중치와 activation은 그대로입니다.",
-  "어댑터만 학습 대상이 되어 두 항목이 어댑터 크기로 돌아옵니다.",
-  "줄어든 것은 gradient와 optimizer state뿐입니다. 나머지 두 갈래는 그대로입니다.",
+  "모든 파라미터가 학습 대상이면 gradient와 optimizer state가 전부 붙는다.",
+  "동결하면 그 두 항목이 사라지지만 가중치와 activation은 그대로이다.",
+  "어댑터만 학습 대상이 되면 두 항목이 어댑터 크기로 돌아온다.",
+  "줄어든 것은 gradient와 optimizer state뿐이고 나머지 두 갈래는 그대로이다.",
 ] as const;
 
 const W = "#6366f1";
@@ -29,9 +29,9 @@ export default function FreezeViz() {
   return (
     <VizFrame
       eyebrow="동결의 효과"
-      title="줄어드는 항목은 두 개뿐입니다"
-      description="막대 길이는 같은 축에서의 상대 크기이며 예시 구성 기준입니다."
-      note="실제 비율은 모델과 옵티마이저, 실행 조건에 따라 달라집니다."
+      title="줄어드는 항목은 두 개뿐이다"
+      description="막대 길이는 같은 축에서의 상대 크기이며 예시 구성 기준이다."
+      note="실제 비율은 모델과 옵티마이저, 실행 조건에 따라 달라진다."
     >
       <div
         id={scenes.playbackId}
@@ -71,7 +71,7 @@ export default function FreezeViz() {
               <g>
                 <rect x={20} y={184} width={440} height={14} fill={A} fillOpacity={0.06} stroke={A} strokeWidth={1} />
                 <text x={240} y={195} textAnchor="middle" fontSize={9} fontWeight={700} fill={A}>
-                  가중치와 activation은 그대로이므로 예산의 대부분이 남습니다
+                  가중치와 activation이 그대로라 예산의 대부분이 남는다
                 </text>
               </g>
             )}

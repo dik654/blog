@@ -5,35 +5,35 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     label: "실패 확인",
-    title: "더 깊은 plain CNN의 training error도 더 높아졌습니다",
+    title: "더 깊은 plain CNN은 training error도 더 높아졌다",
     input: "얕은 plain net · 깊은 plain net",
     operation: "같은 dataset에서 train error와 test error를 함께 비교",
     output: "깊은 쪽의 train error까지 증가",
-    note: "표현 가능한 함수가 더 많다는 사실과 optimizer가 좋은 해를 실제로 찾는다는 사실은 다릅니다.",
+    note: "표현할 수 있는 함수가 더 많다는 사실과 optimizer가 좋은 해를 실제로 찾는다는 사실은 다르다.",
   },
   {
     label: "표현 변경",
-    title: "Block 전체 H(x) 대신 입력에 더할 F(x)를 계산합니다",
+    title: "Block 전체 H(x) 대신 입력에 더할 F(x)를 계산한다",
     input: "x = 5 · 목표 H(x) = 4",
     operation: "F(x)=H(x)−x=−1을 residual branch가 학습",
     output: "y=x+F(x)=5−1=4",
-    note: "F(x)=0이면 곧바로 y=x가 되므로 identity를 여러 nonlinear layer가 새로 합성할 필요가 없습니다.",
+    note: "F(x)=0이면 곧바로 y=x가 되므로 identity를 여러 nonlinear layer가 새로 합성할 필요가 없다.",
   },
   {
     label: "두 경로",
-    title: "Backward에서도 shortcut 항과 residual 항이 함께 남습니다",
+    title: "Backward에서도 shortcut 항과 residual 항이 함께 남는다",
     input: "upstream gradient = 2 · JF(x)=0.25",
     operation: "2 × (I + JF) = 2 × (1 + 0.25)",
     output: "input gradient = 2.5",
-    note: "Identity 항이 생겨도 상쇄나 다른 activation의 영향은 남으므로 gradient가 절대 사라지지 않는다는 보장은 아닙니다.",
+    note: "Identity 항이 생겨도 상쇄나 다른 activation의 영향은 남으므로 gradient가 절대 사라지지 않는다는 보장은 아니다.",
   },
   {
     label: "Shape 계약",
-    title: "해상도와 channel이 바뀌면 shortcut도 같은 shape로 맞춥니다",
+    title: "해상도와 channel이 바뀌면 shortcut도 같은 shape로 맞춘다",
     input: "[1,64,56,56] → [1,128,28,28]",
     operation: "Residual stride 2 · shortcut 1×1 projection stride 2",
     output: "두 branch 모두 [1,128,28,28]",
-    note: "이 경우 shortcut에는 parameter가 생기며 순수 identity path와 계산·gradient 성질이 달라집니다.",
+    note: "이 경우 shortcut에는 parameter가 생기고, 순수 identity path와는 계산·gradient 성질이 달라진다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function DegradationViz() {
   return (
     <VizFrame
       eyebrow="잔차 경로"
-      title="학습 실패에서 실제 residual block의 shape까지 한 번에 추적합니다"
-      description="재생하지 않아도 장면을 직접 고를 수 있고, 재생하면 네 상태가 5.2초 간격으로 한 번만 진행됩니다."
+      title="학습 실패에서 실제 residual block의 shape까지 한 번에 추적한다"
+      description="재생하지 않아도 장면을 직접 고를 수 있고, 재생하면 네 상태가 5.2초 간격으로 한 번만 진행된다."
     >
       <div
         id={controls.playbackId}

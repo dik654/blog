@@ -21,7 +21,7 @@ const PROJECT_META = {
 };
 
 /**
- * 학습 때는 배우지 않는 부품까지 VRAM에 올라갑니다
+ * 학습 때는 배우지 않는 부품까지 VRAM에 올라간다
  *
  * 코드 인용은 huggingface/diffusers @ 82f175e0 스냅샷을 가리킨다.
  */

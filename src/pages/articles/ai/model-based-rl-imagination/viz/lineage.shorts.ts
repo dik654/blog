@@ -13,7 +13,7 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "세 부품",
-      title: "화면을 압축하고, 다음을 예측하고, 조종합니다",
+      title: "화면을 압축하고 다음을 예측하고 조종한다",
       subtitle: "2018년 World Models",
       diagram: {
         nodes: [
@@ -25,14 +25,14 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "v", to: "m", kind: "payload" }, { from: "m", to: "c", kind: "payload", delay: 0.6 }],
         highlight: ["c"],
       },
-      takeaway: "정책은 **작게**, 모델은 따로 익힙니다",
-      narration: "화면을 작은 숫자 묶음 z로 줄이는 압축기와 다음 z를 예측하는 순환망은 보상 없이 먼저 익히고, 조종기만 따로 익힙니다.",
+      takeaway: "정책은 **작게** 두고 모델은 따로 익힌다",
+      narration: "화면을 작은 숫자 묶음 z로 줄이는 압축기와 다음 z를 예측하는 순환망은 보상 없이 먼저 익히고, 조종기만 따로 익힌다.",
       mentions: ["압축기", "순환망", "조종기"],
     },
     {
       label: "꿈 훈련",
-      title: "조종기를 모델이 만든 꿈 안에서만 훈련합니다",
-      subtitle: "실제 환경은 옮길 때만 씁니다",
+      title: "조종기를 모델이 만든 꿈 안에서만 훈련한다",
+      subtitle: "실제 환경은 옮길 때만 쓴다",
       diagram: {
         nodes: [
           { id: "c", label: "조종기", role: "꿈에서 연습", x: C[0], y: R[0], tone: "accent" },
@@ -43,13 +43,13 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "c", to: "real", kind: "payload" }],
         highlight: ["dream", "real"],
       },
-      takeaway: "실제 환경에 **접속하지 않고** 익힙니다",
-      narration: "조종기는 모델의 꿈과 주고받으며 연습하고, 다 익힌 뒤에야 실제 환경에 옮깁니다.",
+      takeaway: "실제 환경에 **접속하지 않고** 익힌다",
+      narration: "조종기는 모델의 꿈과 주고받으며 연습하고, 다 익힌 뒤에야 실제 환경에 옮겨진다.",
       mentions: ["조종기", "모델의 꿈", "실제 환경"],
     },
     {
       label: "꼼수",
-      title: "모델이 틀리는 구석을 조종기가 파고듭니다",
+      title: "조종기가 모델이 틀리는 구석을 파고든다",
       subtitle: "꿈에서는 잘하고 현실에서는 실패",
       diagram: {
         nodes: [
@@ -61,13 +61,13 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "c", to: "hole", kind: "request" }],
         highlight: ["hole", "fail"],
       },
-      takeaway: "점수를 올리는 길이 **허점**을 지납니다",
-      narration: "조종기가 모델의 허점에서만 통하는 꼼수를 익히면 꿈에서는 점수가 높고 현실에서 실패합니다.",
+      takeaway: "점수를 올리는 길이 **허점**을 지난다",
+      narration: "조종기가 모델의 허점에서만 통하는 꼼수를 익히면 꿈에서는 점수가 높고 현실에서 실패한다.",
       mentions: ["조종기", "모델의 허점", "현실에서 실패"],
     },
     {
       label: "상상 궤적",
-      title: "실제 경험의 한 점에서 모델 안으로 짧게 굴립니다",
+      title: "실제 경험의 한 점에서 모델 안으로 짧게 굴린다",
       subtitle: "Dreamer",
       diagram: {
         nodes: [
@@ -79,13 +79,13 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "real", to: "roll", kind: "payload" }, { from: "roll", to: "fail", kind: "payload", delay: 0.6 }],
         highlight: ["real", "roll"],
       },
-      takeaway: "출발은 **진짜**, 이후는 상상입니다",
-      narration: "실제 경험의 잠재 상태에서 출발해 사전만으로 짧게 굴린 상상 궤적에 상태 · 행동 · 보상이 쌓입니다.",
+      takeaway: "출발은 **진짜**이고 이후는 상상이다",
+      narration: "실제 경험의 잠재 상태에서 출발해 사전만으로 짧게 굴린 상상 궤적에는 상태 · 행동 · 보상이 쌓인다.",
       mentions: ["실제 경험", "상상 궤적", "상태 · 행동 · 보상"],
     },
     {
       label: "배우·평가자",
-      title: "궤적 위에서 배우와 평가자를 배웁니다",
+      title: "궤적 위에서 배우와 평가자를 배운다",
       subtitle: "계획 대신 정책",
       diagram: {
         nodes: [
@@ -102,8 +102,8 @@ export const LINEAGE_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "critic", to: "fail", kind: "payload" }, { from: "fail", to: "actor", kind: "payload", delay: 0.6 }],
         highlight: ["critic", "actor"],
       },
-      takeaway: "매번 계획하지 않고 **정책**이 남습니다",
-      narration: "평가자가 상상 궤적의 가치를 재면 그 기울기가 모델을 거슬러 배우에게 전해집니다. 결과는 매 순간 계획하지 않아도 되는 정책입니다.",
+      takeaway: "매번 계획하지 않아도 **정책**이 남는다",
+      narration: "평가자가 상상 궤적의 가치를 재면 그 기울기가 모델을 거슬러 배우에게 전해진다. 결과로 남는 것은 매 순간 계획하지 않아도 되는 정책이다.",
       mentions: ["상상 궤적", "평가자", "기울기", "배우"],
     },
   ],

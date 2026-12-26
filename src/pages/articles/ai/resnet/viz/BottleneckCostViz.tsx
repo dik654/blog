@@ -18,10 +18,10 @@ const cost = (r: number) => 2 * r + 9 * r * r;
 const fmt = (value: number) => String(Number(value.toFixed(4)));
 
 const SCENES = [
-  { label: "B = C/4", summary: "1.0625C² vs 18C²", note: "Torchvision의 expansion 4처럼 C=4B이면 두 1×1이 0.5C², 가운데 3×3이 0.5625C²입니다. 비싼 3×3이 좁은 B 폭에서만 돌아서 같은 C의 BasicBlock 18C²보다 훨씬 작습니다." },
-  { label: "B = C/2 (가정)", summary: "3.25C² vs 18C²", note: "내부 width를 절반만 줄이면 3×3 몫이 2.25C²로 커집니다. 여전히 18C²보다 작지만 B=C/4일 때의 세 배가 넘습니다." },
-  { label: "B = C (가정)", summary: "11C² vs 18C²", note: "B를 줄이지 않으면 1×1 두 개가 2C²를 더합니다. 3×3이 하나뿐이라 아직 18C²보다는 작지만 차이가 많이 줄었습니다." },
-  { label: "B = 1.5C (가정)", summary: "23.25C² > 18C²", note: "내부 width가 외부보다 넓으면 9B²가 20.25C²까지 커져 BasicBlock보다 비쌉니다. 이 식에서 교차점은 B≈1.31C입니다. 그래서 1×1이 있다는 사실만으로 더 싸다고 판단하지 않고 B와 C를 넣어 계산합니다." },
+  { label: "B = C/4", summary: "1.0625C² vs 18C²", note: "Torchvision의 expansion 4처럼 C=4B이면 두 1×1이 0.5C², 가운데 3×3이 0.5625C²다. 비싼 3×3이 좁은 B 폭에서만 돌아서 같은 C의 BasicBlock 18C²보다 훨씬 작다." },
+  { label: "B = C/2 (가정)", summary: "3.25C² vs 18C²", note: "내부 width를 절반만 줄이면 3×3 몫이 2.25C²로 커진다. 여전히 18C²보다 작지만 B=C/4일 때의 세 배가 넘는다." },
+  { label: "B = C (가정)", summary: "11C² vs 18C²", note: "B를 줄이지 않으면 1×1 두 개가 2C²를 더한다. 3×3이 하나뿐이라 아직 18C²보다는 작지만 차이가 많이 줄었다." },
+  { label: "B = 1.5C (가정)", summary: "23.25C² > 18C²", note: "내부 width가 외부보다 넓으면 9B²가 20.25C²까지 커져 BasicBlock보다 비싸진다. 이 식에서 교차점은 B≈1.31C다. 그래서 1×1이 있다는 사실만으로 더 싸다고 판단하지 않고 B와 C를 넣어 계산한다." },
 ] as const;
 
 const W = 360;
@@ -46,8 +46,8 @@ export default function BottleneckCostViz() {
   return (
     <SceneShell
       eyebrow="Parameter 계산"
-      title="Bottleneck이 BasicBlock보다 싼지는 내부 width B에 달려 있습니다"
-      description="둘 다 입력·출력 channel이 C인 block이고, 단위는 C²입니다. Bottleneck의 B는 가운데 3×3이 쓰는 내부 channel 수입니다. 위 곡선은 B/C에 따른 2CB+9B², 점선은 BasicBlock의 18C²입니다. Bias·normalization·projection shortcut은 뺐습니다."
+      title="Bottleneck이 BasicBlock보다 싼지는 내부 width B에 달려 있다"
+      description="둘 다 입력·출력 channel이 C인 block이고, 단위는 C²이다. Bottleneck의 B는 가운데 3×3이 쓰는 내부 channel 수다. 위 곡선은 B/C에 따른 2CB+9B², 점선은 BasicBlock의 18C²이다. Bias·normalization·projection shortcut은 뺐다."
       ariaLabel="내부 width B를 바꿀 때 Bottleneck parameter와 BasicBlock 18C² 비교"
       scenes={SCENES}
       render={(active) => {

@@ -1,6 +1,8 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TEACHER_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -10,6 +12,7 @@ export default function Teacher() {
   return (
     <section id="ema-teacher" data-teach-level="1" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">3. 느린 복사본을 목표로 삼고 기울기를 끊는다</h2>
+      <ShortExplainer spec={TEACHER_HEAD_SHORT} />
       <div className={PROSE}>
         <p className="text-lg leading-8">
           붕괴가 쉬운 이유는 학생과 목표를 만드는 인코더가 같은 가중치로 같이 움직이기 때문이다. 학생이 입력을 0으로 보내면 목표도 그 순간 0이 되어 따라온다. 첫 번째 방법은 이 연동을 끊는 것이다. 목표를 만드는 교사 인코더를 학생의 지수 이동 평균(EMA)으로 두고, 거리 손실의 기울기가 교사로는 흐르지 않게 막는다.

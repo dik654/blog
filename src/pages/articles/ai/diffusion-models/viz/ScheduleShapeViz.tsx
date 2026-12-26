@@ -31,20 +31,20 @@ const AT20_L = linearAt(200).toFixed(2);
 const AT20_C = cosineAt(200).toFixed(2);
 
 const SCENES = [
-  { label: "linear", summary: "βₜ가 t에 비례해 증가", note: "β를 균등하게 늘려도 누적 signal은 곧게 줄지 않습니다. 이 예시에서는 T에 닿기 전에 0 가까이 내려갑니다." },
-  { label: "cosine", summary: "누적 signal이 cos² 곡선", note: "cosine은 누적 signal이 cos² 곡선을 따라 앞뒤 구간에서 더 완만하게 줄어듭니다. 작은 offset은 t가 0 근처일 때 βₜ가 0에 너무 붙지 않게 합니다." },
-  { label: "T의 20% 지점", summary: `linear ${AT20_L} · cosine ${AT20_C}`, note: "같은 지점에서 linear의 누적 signal이 이미 더 많이 떨어져 있습니다. 숫자는 가정한 곡선에서 계산한 값입니다." },
-  { label: "끝 구간", summary: "linear는 이미 거의 0", note: "linear는 이 구간에 signal이 거의 남지 않아 학습 신호를 낭비합니다. Improved DDPM의 실험 결과이며 모든 데이터·해상도에 최적이라는 보장은 아닙니다." },
+  { label: "linear", summary: "βₜ가 t에 비례해 증가", note: "β를 고르게 늘려도 누적 신호는 곧게 줄지 않는다. 이 예시에서는 T에 닿기 전에 0 가까이 내려간다." },
+  { label: "cosine", summary: "누적 신호가 cos² 곡선", note: "cosine은 누적 신호가 cos² 곡선을 따라 앞뒤 구간에서 더 완만하게 줄어든다. 작은 offset은 t가 0 근처일 때 βₜ가 0에 너무 붙지 않게 막는다." },
+  { label: "T의 20% 지점", summary: `linear ${AT20_L} · cosine ${AT20_C}`, note: "같은 지점에서 linear의 누적 신호가 이미 더 많이 떨어져 있다. 숫자는 가정한 곡선에서 계산한 값이다." },
+  { label: "끝 구간", summary: "linear는 이미 거의 0", note: "linear는 이 구간에 신호가 거의 남지 않아 학습 신호를 낭비한다. Improved DDPM의 실험 결과이며 모든 데이터와 해상도에 최적이라는 보장은 아니다." },
 ];
 
 export default function ScheduleShapeViz() {
   return (
     <SceneShell
-      eyebrow="schedule 모양"
-      title="같은 T라도 누적 signal이 줄어드는 길이 다릅니다"
-      description="가로축은 전체 T 중 지나온 비율, 세로축은 누적 signal ᾱₜ입니다."
-      note="본문은 β의 구체 값을 주지 않습니다. 곡선은 T=1000, linear β 0.0001→0.02, cosine offset 0.008로 그린 예시입니다(가정)."
-      ariaLabel="linear와 cosine schedule의 누적 signal 곡선 비교"
+      eyebrow="일정의 모양"
+      title="같은 T라도 누적 신호가 줄어드는 길이 다르다"
+      description="가로축은 전체 T 중 지나온 비율, 세로축은 누적 신호 ᾱₜ이다."
+      note="본문은 β의 구체적인 값을 주지 않는다. 곡선은 T=1000, linear β 0.0001→0.02, cosine offset 0.008로 그린 예시이다(가정)."
+      ariaLabel="linear와 cosine 일정의 누적 신호 곡선 비교"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 206" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

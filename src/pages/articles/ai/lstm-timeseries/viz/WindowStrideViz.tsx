@@ -20,25 +20,25 @@ const SCENES = [
     label: "Sample 1",
     summary: "input 6칸 · target 3칸",
     origins: [0],
-    note: "Forecast origin t에서 t−5~t 여섯 step이 input, t+1~t+3 세 step이 target입니다. L=6, H=3입니다.",
+    note: "Forecast origin t에서 t−5~t 여섯 step이 input, t+1~t+3 세 step이 target이다. L=6, H=3이다.",
   },
   {
     label: "S=1로 한 칸 이동 (가정)",
     summary: "input 6칸 중 5칸이 sample 1과 같음",
     origins: [0, 1],
-    note: "Origin을 한 step 옮기면 sample 2가 생깁니다. input 여섯 칸 중 t−4~t 다섯 칸은 sample 1과 같은 관측이고, 새로 들어온 것은 t+1 하나입니다. Sample 1의 target이던 t+1이 sample 2에서는 origin 값이라 input에 들어갑니다.",
+    note: "Origin을 한 step 옮기면 sample 2가 생긴다. input 여섯 칸 중 t−4~t 다섯 칸은 sample 1과 같은 관측이고, 새로 들어온 것은 t+1 하나다. Sample 1의 target이던 t+1이 sample 2에서는 origin 값이라 input에 들어간다.",
   },
   {
     label: "Sample 3개",
     summary: "input 칸 18개 · 서로 다른 관측 8개",
     origins: [0, 1, 2],
-    note: "Sample 3개의 input 칸은 6×3=18개지만 서로 다른 관측은 t−5~t+2 여덟 개뿐입니다. 겹치는 window는 sample 수를 늘리지만 독립 관측을 같은 비율로 늘리지는 않습니다.",
+    note: "Sample 3개의 input 칸은 6×3=18개지만 서로 다른 관측은 t−5~t+2 여덟 개뿐이다. 겹치는 window는 sample 수를 늘리지만 독립 관측을 같은 비율로 늘리지는 않는다.",
   },
   {
     label: "S=3으로 이동 (가정)",
     summary: "sample 1과 겹치는 input 3칸",
     origins: [0, 3],
-    note: "S=3이면 sample 2의 origin은 t+3이고 input은 t−2~t+3입니다. Sample 1과 겹치는 input은 t−2~t 세 칸으로 줄고, 같은 길이의 구간에서 만들어지는 sample 수도 줄어듭니다.",
+    note: "S=3이면 sample 2의 origin은 t+3이고 input은 t−2~t+3이다. Sample 1과 겹치는 input은 t−2~t 세 칸으로 줄고, 같은 길이의 구간에서 만들어지는 sample 수도 줄어든다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function WindowStrideViz() {
   return (
     <SceneShell
       eyebrow="Origin 이동과 겹침"
-      title="Origin을 옮기면 sample은 늘지만 관측은 겹칩니다"
-      description="한 줄이 sample 하나입니다. 파란 칸이 input(look-back L=6), 주황 칸이 target(horizon H=3)이고, 연한 파랑은 sample 1과 같은 관측을 다시 쓴 input 칸입니다. 세로선은 각 sample의 origin입니다. stride S는 origin을 한 번에 옮기는 step 수이며, 여기서 고른 S 값은 설명용 가정입니다."
+      title="Origin을 옮기면 sample은 늘지만 관측은 겹친다"
+      description="한 줄이 sample 하나다. 파란 칸이 input(look-back L=6), 주황 칸이 target(horizon H=3)이고, 연한 파랑은 sample 1과 같은 관측을 다시 쓴 input 칸이다. 세로선은 각 sample의 origin이다. stride S는 origin을 한 번에 옮기는 step 수이며, 여기서 고른 S 값은 설명용 가정이다."
       ariaLabel="forecast origin을 stride만큼 옮길 때 sample끼리 input이 겹치는 모습"
       scenes={SCENES}
       render={(active) => {

@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: ComponentBudget.tsx — 부품별 가중치와 나머지 항의 비중 */
 const SCENES = ["부품별 가중치", "학습 대상 항", "activation", "24GB 장치에 놓기"] as const;
 const NOTES = [
-  "예시 구성에서 가중치 합은 약 14.8 GB이고 text encoder 하나가 60%를 넘습니다.",
-  "어댑터에만 붙는 gradient·master·optimizer state는 약 0.12 GB로 1%가 되지 않습니다.",
-  "activation은 배치·해상도·프레임에 따라 달라져 계산보다 측정이 빠릅니다.",
-  "가중치가 먼저 자리를 차지하므로 activation에 남는 여유가 생각보다 적습니다.",
+  "예시 구성에서 가중치 합은 약 14.8 GB이고 text encoder 하나가 60%를 넘는다.",
+  "어댑터에만 붙는 gradient·master·optimizer state는 약 0.12 GB로 1%가 되지 않는다.",
+  "activation은 배치·해상도·프레임에 따라 달라져 계산보다 측정이 빠르다.",
+  "가중치가 먼저 자리를 차지하므로 activation에 남는 여유가 생각보다 적다.",
 ] as const;
 
 const DEN = "#6366f1";
@@ -32,9 +32,9 @@ export default function BudgetViz() {
   return (
     <VizFrame
       eyebrow="예산 분해"
-      title="큰 것은 학습하지 않는 부품일 수 있습니다"
-      description="예시 구성의 BF16 기준 값입니다. 특정 제품의 수치가 아닙니다."
-      note="실제 사용량은 할당기 단편화와 커널 작업 공간 때문에 이보다 큽니다."
+      title="가장 큰 것은 학습하지 않는 부품일 수 있다"
+      description="예시 구성의 BF16 기준 값이며 특정 제품의 수치가 아니다."
+      note="실제 사용량은 할당기 단편화와 커널 작업 공간 때문에 이보다 크다."
     >
       <div
         id={scenes.playbackId}
@@ -107,10 +107,10 @@ export default function BudgetViz() {
                   activation에 남는 여유 약 9 GB
                 </text>
                 <text x={20} y={110} fontSize={9} fill={MUTED}>
-                  가중치 14.8 GB가 먼저 자리를 차지합니다
+                  가중치 14.8 GB가 먼저 자리를 차지한다
                 </text>
                 <text x={20} y={132} fontSize={9} fill={ACT}>
-                  배치·해상도·프레임을 올리면 점선 영역부터 넘칩니다
+                  배치·해상도·프레임을 올리면 점선 영역부터 넘친다
                 </text>
               </g>
             )}

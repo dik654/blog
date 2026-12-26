@@ -10,31 +10,31 @@ const STAGES = [
     label: "이미지",
     caption: "224×224 · 빨간 컵",
     kind: "image" as const,
-    note: "질문은 ‘빨간 컵은 어디에 있나?’입니다. 아직 LLM에는 픽셀을 직접 넣지 않습니다.",
+    note: "질문은 ‘빨간 컵은 어디에 있나?’이다. 아직 LLM에는 픽셀을 직접 넣지 않는다.",
   },
   {
     label: "Patch sequence",
     caption: "14×14씩 나눠 256개",
     kind: "patches" as const,
-    note: "224÷14=16이므로 가로 16개와 세로 16개, 모두 256개의 patch가 생깁니다.",
+    note: "224÷14=16이므로 가로 16개와 세로 16개, 모두 256개의 patch가 생긴다.",
   },
   {
     label: "Vision encoder",
     caption: "256×1024 · Zᵥ",
     kind: "features" as const,
-    note: "CLIP ViT-L/14 예에서는 각 patch가 1024차원 표현이 됩니다. 이 수치는 특정 공개 모델의 설정입니다.",
+    note: "CLIP ViT-L/14 예에서는 각 patch가 1024차원 표현이 된다. 이 수치는 특정 공개 모델의 설정이다.",
   },
   {
     label: "Projector",
     caption: "1024 → 5120 · W",
     kind: "projector" as const,
-    note: "Vicuna-13B를 예로 들면 W가 각 1024차원 patch 표현을 5120차원 visual token으로 옮깁니다. 의미 정렬은 학습으로 따로 배워야 합니다.",
+    note: "Vicuna-13B를 예로 들면 W가 각 1024차원 patch 표현을 5120차원 visual token으로 옮긴다. 의미 정렬은 학습으로 따로 배워야 한다.",
   },
   {
     label: "LLM sequence",
     caption: "visual 256개 + text token",
     kind: "sequence" as const,
-    note: "변환된 visual token과 질문의 text token이 같은 입력 sequence에 놓입니다. LLM은 앞선 이미지 표현을 보며 다음 답 token을 생성합니다.",
+    note: "변환된 visual token과 질문의 text token이 같은 입력 sequence에 놓인다. LLM은 앞선 이미지 표현을 보며 다음 답 token을 생성한다.",
   },
 ] as const;
 
@@ -147,9 +147,9 @@ export default function VisionLanguageModelArchitectureViz() {
   return (
     <VizFrame
       eyebrow="한 이미지가 답 token이 되기까지"
-      title="픽셀은 patch 표현과 projector를 거쳐 LLM 입력에 합류합니다"
-      description="‘빨간 컵은 어디에 있나?’라는 한 요청에서 배열의 개수와 차원이 어떻게 바뀌는지 먼저 따라갑니다."
-      note="224px·patch 14·1024→5120은 CLIP ViT-L/14와 Vicuna-13B를 잇는 LLaVA 계열을 설명하기 위한 공개 설정 예입니다. 모든 VLM이 같은 수치를 쓰지는 않습니다."
+      title="픽셀은 patch 표현과 projector를 거쳐 LLM 입력에 합류한다"
+      description="‘빨간 컵은 어디에 있나?’라는 요청 하나에서 배열의 개수와 차원이 어떻게 바뀌는지 먼저 따라가 본다."
+      note="224px·patch 14·1024→5120은 CLIP ViT-L/14와 Vicuna-13B를 잇는 LLaVA 계열을 설명하기 위한 공개 설정 예이다. 모든 VLM이 같은 수치를 쓰지는 않는다."
     >
       <div id={controls.playbackId} data-viz="vlm-assembly-flow" tabIndex={0} role="group" aria-label="이미지가 patch 표현과 projector를 거쳐 LLM 입력 sequence가 되는 과정" onKeyDown={controls.onKeyDown} className="outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
         <div className="flex min-h-0 flex-1 flex-col justify-center py-1">
@@ -223,9 +223,9 @@ export function VlmConnectorComparison() {
   return (
     <VizFrame
       eyebrow="같은 목적 · 다른 연결 지점"
-      title="세 구조는 visual 정보를 줄이고 LLM에 넣는 위치가 다릅니다"
-      description="왼쪽의 image 표현에서 오른쪽의 언어 모델까지 어떤 부품이 상태를 바꾸는지 행별로 읽습니다."
-      note="세 논문의 구조를 비교하기 위한 개념도입니다. 모델 규모와 학습 데이터가 달라 이 표만으로 성능 우위를 정할 수는 없습니다."
+      title="세 구조는 visual 정보를 줄이고 LLM에 넣는 위치가 다르다"
+      description="왼쪽의 image 표현에서 오른쪽의 언어 모델까지 어떤 부품이 상태를 바꾸는지 행별로 읽는다."
+      note="세 논문의 구조를 비교하기 위한 개념도이다. 모델 규모와 학습 데이터가 달라 이 표만으로 성능 우위를 정할 수는 없다."
     >
       <div data-viz-canvas className="grid gap-3">
         {CONNECTORS.map((row) => (
@@ -246,10 +246,10 @@ export function VlmConnectorComparison() {
 export function MultimodalPathBoundary() {
   return (
     <VizFrame
-      eyebrow="여기서 두 경로가 갈립니다"
-      title="생성형 VLM과 검색용 dual encoder는 입력과 출력이 다릅니다"
-      description="둘 다 이미지와 언어를 다루지만, 같은 요청 경로의 앞뒤 단계는 아닙니다."
-      note="제품에 따라 두 경로를 함께 조합할 수는 있습니다. 그때도 각 경로가 소유하는 출력은 visual token과 검색 점수로 구분해야 합니다."
+      eyebrow="여기서 두 경로가 갈린다"
+      title="생성형 VLM과 검색용 dual encoder는 입력과 출력이 다르다"
+      description="둘 다 이미지와 언어를 다루지만, 같은 요청 경로의 앞뒤 단계는 아니다."
+      note="제품에 따라 두 경로를 함께 조합할 수는 있다. 그때도 각 경로가 소유하는 출력은 visual token과 검색 점수로 구분해야 한다."
     >
       <div data-viz-canvas className="grid gap-4 lg:grid-cols-2">
         <div className="border border-border p-4">
@@ -257,14 +257,14 @@ export function MultimodalPathBoundary() {
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="border border-border px-3 py-2">이미지</span><span aria-hidden>→</span><span className="border border-primary/45 px-3 py-2">projector</span><span aria-hidden>→</span><span className="border border-border px-3 py-2">LLM</span><span aria-hidden>→</span><span className="border border-border px-3 py-2">답 token</span>
           </div>
-          <p className="mt-3 text-xs leading-6 text-muted-foreground">한 sequence 안에서 이미지 표현을 참조해 다음 token을 생성합니다.</p>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">한 sequence 안에서 이미지 표현을 참조해 다음 token을 생성한다.</p>
         </div>
         <div className="border border-border p-4">
           <p className="text-[10px] font-bold text-primary">후보를 검색하는 경로</p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="border border-border px-3 py-2">text encoder</span><span aria-hidden>+</span><span className="border border-border px-3 py-2">image encoder</span><span aria-hidden>→</span><span className="border border-primary/45 px-3 py-2">similarity</span><span aria-hidden>→</span><span className="border border-border px-3 py-2">후보 순위</span>
           </div>
-          <p className="mt-3 text-xs leading-6 text-muted-foreground">두 encoder의 출력을 같은 공간에서 비교해 어느 후보가 가까운지 계산합니다.</p>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">두 encoder의 출력을 같은 공간에서 비교해 어느 후보가 가까운지 계산한다.</p>
         </div>
       </div>
     </VizFrame>

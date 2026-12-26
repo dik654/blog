@@ -2,13 +2,13 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #video-scope — 공간·시간·joint space-time·cross-modal attention이 읽는 범위.
- * frame 4장, 칸 3×3, 같은 자리끼리 잇는 시간 경로는 그림의 가정이자 단순화입니다.
+ * frame 4장, 칸 3×3, 같은 자리끼리 잇는 시간 경로는 그림의 가정이자 단순화이다.
  */
 const SCENES = [
-  { label: "공간 경로", summary: "한 frame 안 → 모양", note: "기준 token이 같은 frame 안의 token을 읽습니다. subject 모양·texture·배치를 처리하는 경로입니다. 단일 frame 품질이 좋아도 frame 사이 운동이 맞는지는 알 수 없습니다." },
-  { label: "시간 경로", summary: "frame 사이 → 변화", note: "기준 token이 다른 frame의 token을 읽습니다. 순서와 변화량을 연결해 motion을 처리합니다. 같은 자리끼리 이은 모습은 그림의 단순화입니다." },
-  { label: "joint space-time", summary: "공간 + 시간을 함께", note: "최신 video DiT는 두 범위를 한 attention으로 함께 읽을 수 있습니다. 이때는 공간과 시간의 구분이 module 이름에 그대로 드러나지 않을 수도 있습니다." },
-  { label: "cross-modal 경로", summary: "audio → video", note: "audio query가 video key/value를 읽는 attention입니다. 같은 시점의 frame만 읽는 모습은 그림의 단순화입니다. 여기에 LoRA를 붙이면 lip-sync 조건화도 update 범위에 들어갑니다. video-only adaptation에서는 불필요한 capacity와 drift를 만들 수 있습니다." },
+  { label: "공간 경로", summary: "한 frame 안 → 모양", note: "기준 token이 같은 frame 안의 token을 읽는다. 대상의 모양·질감(texture)·배치를 처리하는 경로이다. 한 장의 품질이 좋아도 frame 사이 운동이 맞는지는 알 수 없다." },
+  { label: "시간 경로", summary: "frame 사이 → 변화", note: "기준 token이 다른 frame의 token을 읽는다. 순서와 변화량을 이어 motion을 처리한다. 같은 자리끼리 이은 모습은 그림의 단순화이다." },
+  { label: "joint space-time", summary: "공간 + 시간을 함께", note: "최신 video DiT는 두 범위를 한 attention으로 함께 읽을 수 있다. 이때는 공간과 시간의 구분이 module 이름에 그대로 드러나지 않을 수도 있다." },
+  { label: "cross-modal 경로", summary: "audio → video", note: "audio query(음성 쪽 질의)가 video key/value를 읽는 attention이다. 같은 시점의 frame만 읽는 모습은 그림의 단순화이다. 여기에 LoRA를 붙이면 입 모양을 소리에 맞추는 lip-sync 조건화도 update 범위에 들어간다. 영상만 적응시키는 경우에는 불필요한 capacity와 drift를 만들 수 있다." },
 ] as const;
 
 const FRAMES = [0, 1, 2, 3];
@@ -38,8 +38,8 @@ export default function SpaceTimeAttentionViz() {
   return (
     <SceneShell
       eyebrow="Video token"
-      title="같은 attention이라도 어느 칸을 읽느냐에 따라 배우는 정보가 다릅니다"
-      description="칸 하나가 token입니다. attention은 한 token이 다른 token을 읽는 연산이며, 파란 칸이 읽는 범위입니다. frame 4장과 3×3 칸은 그림의 가정입니다."
+      title="같은 attention도 어느 칸을 읽느냐에 따라 배우는 정보가 달라진다"
+      description="칸 하나가 token이다. attention은 한 token이 다른 token을 읽는 연산이며, 파란 칸이 읽히는 범위이다. frame 4장과 3×3 칸은 그림의 가정이다."
       ariaLabel="공간, 시간, joint space-time, cross-modal attention이 읽는 token 범위"
       scenes={SCENES}
       render={(active) => {

@@ -28,12 +28,12 @@ const wallPieces = (flat: boolean): Piece[] => {
 };
 
 const SCENES: readonly Scene[] = [
-  { label: "공", summary: "s = (0.30, 0.30, 0.30)", note: "세 퍼짐이 같으면 공입니다. 어느 쪽에서 봐도 같은 모양이라 방향을 따로 적을 필요가 없습니다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.3, 0.3], color: COLORS.blue }] },
-  { label: "원반", summary: "s = (0.30, 0.10, 0.02)", note: "한 축만 아주 얇게 하면 벽 한 조각 같은 원반이 됩니다. 크기 숫자 세 개만 바꾼 것입니다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.1, 0.02], color: COLORS.blue }] },
-  { label: "막대", summary: "s = (0.30, 0.04, 0.04)", note: "두 축을 얇게 하면 전선이나 난간 같은 막대입니다. 한 모양으로 점, 선, 면을 모두 흉내 냅니다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.04, 0.04], color: COLORS.green }] },
-  { label: "돌리기", summary: "회전 q: 40도", note: "같은 원반을 회전 숫자 4개로 돌렸습니다. 크기는 그대로이고 방향만 바뀝니다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.1, 0.02], rotZ: 0.7, color: COLORS.blue }] },
-  { label: "공 50개", summary: "벽 1.2m × 0.6m", note: "공 모양 조각(σ=0.06m)은 한 개가 0.12m 네모를 덮으니 10 × 5 = 50개가 듭니다.", pieces: wallPieces(false), wall: true },
-  { label: "원반 6개", summary: "벽 1.2m × 0.6m", note: "원반 모양 조각(σ=0.30, 0.10)은 한 개가 0.6m × 0.2m를 덮으니 2 × 3 = 6개로 같은 벽이 덮입니다.", pieces: wallPieces(true), wall: true },
+  { label: "공", summary: "s = (0.30, 0.30, 0.30)", note: "세 퍼짐이 같으면 공이다. 어느 쪽에서 봐도 같은 모양이라 방향을 따로 적을 필요가 없다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.3, 0.3], color: COLORS.blue }] },
+  { label: "원반", summary: "s = (0.30, 0.10, 0.02)", note: "한 축만 아주 얇게 하면 벽 한 조각 같은 원반이 된다. 바꾼 것은 크기 숫자 세 개뿐이다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.1, 0.02], color: COLORS.blue }] },
+  { label: "막대", summary: "s = (0.30, 0.04, 0.04)", note: "두 축을 얇게 하면 전선이나 난간 같은 막대가 된다. 한 모양으로 점, 선, 면을 모두 흉내 낸다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.04, 0.04], color: COLORS.green }] },
+  { label: "돌리기", summary: "회전 q: 40도", note: "같은 원반을 회전 숫자 4개로 돌렸다. 크기는 그대로이고 방향만 바뀐다.", pieces: [{ at: [0, 0, 0], s: [0.3, 0.1, 0.02], rotZ: 0.7, color: COLORS.blue }] },
+  { label: "공 50개", summary: "벽 1.2m × 0.6m", note: "공 모양 조각(σ=0.06m)은 한 개가 0.12m 네모를 덮으니 10 × 5 = 50개가 든다.", pieces: wallPieces(false), wall: true },
+  { label: "원반 6개", summary: "벽 1.2m × 0.6m", note: "원반 모양 조각(σ=0.30, 0.10)은 한 개가 0.6m × 0.2m를 덮으니 2 × 3 = 6개로 같은 벽이 덮인다.", pieces: wallPieces(true), wall: true },
 ];
 
 function labelsFor(scene: Scene): readonly Scene3DLabel[] {
@@ -44,9 +44,9 @@ export default function ShapeViz() {
   return (
     <SceneShell
       eyebrow="3D · 조각 한 개"
-      title="크기 3개와 회전 4개만 바꿔도 점, 선, 면이 됩니다"
-      description="글자 아래 장면을 눌러 바꾸고, 그림을 가로로 끌면 돌아갑니다."
-      note="조각의 값과 벽 크기는 설명용 가정이고 학습한 결과가 아닙니다. 타원체의 반지름이 1 퍼짐(σ)입니다."
+      title="크기 3개와 회전 4개만 바꿔도 점, 선, 면이 된다"
+      description="글자 아래 장면을 눌러 바꾸고, 그림을 가로로 끌면 돌아간다."
+      note="조각의 값과 벽 크기는 설명용 가정이고 학습한 결과가 아니다. 타원체의 반지름이 1 퍼짐(σ)이다."
       ariaLabel="반투명 타원체의 크기와 회전을 바꾸고 벽을 덮는 조각 수를 비교하는 3D 그림"
       scenes={SCENES}
       render={(active) => {

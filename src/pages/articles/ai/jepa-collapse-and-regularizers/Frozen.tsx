@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FROZEN_HEAD_SHORT, COMPARE_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -16,6 +18,7 @@ export default function Frozen() {
     <>
       <section id="frozen-encoder" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 인코더를 얼리면 붕괴할 자리가 없다</h2>
+        <ShortExplainer spec={FROZEN_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             네 번째 방법은 붕괴를 막는 것이 아니라 피하는 쪽이다. 이미 잘 학습한 인코더를 가져와 가중치를 고정하고, 그 위에 예측기만 새로 학습한다. 인코더가 움직이지 않으므로 목표 표현을 함께 끌어내려 오차를 0으로 만들 길이 없다.
@@ -39,6 +42,7 @@ export default function Frozen() {
 
       <section id="compare" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 네 방법은 무엇을 신호로 받아 무엇을 조절하는가</h2>
+        <ShortExplainer spec={COMPARE_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             지금까지 본 것을 한 표로 모은다. 교사 방식은 학생 가중치를 받아 목표의 움직임을 조절한다. 분산·공분산 규제는 배치 표현의 두 번째 통계량을 받아 퍼짐을, 분포 규제는 투영한 값의 분포 모양을 받아 전체 분포를 조절한다. 인코더 고정은 신호 자체를 없앤다.

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FOURBOXES_HEAD_SHORT, MASKS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +13,7 @@ export default function Boxes() {
     <>
       <section id="four-boxes" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 상자는 넷이다: 학생, 교사, 예측기, 거리</h2>
+        <ShortExplainer spec={FOURBOXES_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             학습 한 번은 이미지 한 장(또는 영상 한 조각)에서 시작한다. 이것을 칸(패치)으로 쪼개 일부를 가리면 남은 칸과 가린 칸이 생기는데, 남은 칸은 학생 인코더로, 전체는 교사 인코더로 들어간다. 두 인코더는 같은 구조이고 칸마다 표현 벡터를 하나씩 낸다.
@@ -81,6 +84,7 @@ export default function Boxes() {
 
       <section id="masks" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 이미지에서는 무엇을 가릴까: 맥락 하나, 목표 넷</h2>
+        <ShortExplainer spec={MASKS_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             I-JEPA는 이미지에서 맥락 블록 하나를 남기고 목표 블록 네 개의 표현을 맞히게 한다. 논문이 적은 값은 목표 블록 하나가 면적의 15~20%에 가로세로 비율 0.75~1.5라는 것이다. 맥락 블록은 면적의 85~100%인 정사각형이며 목표와 겹친 칸은 맥락에서 뺀다는 것이다. 목표는 입력 이미지가 아니라 교사 인코더가 낸 표현 위에서 잘라 낸다.

@@ -582,7 +582,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Image tensor · channel/spatial axes",
     definition:
-      "빛을 sensor와 preprocessing으로 표본화한 pixel 값을 batch·channel·height·width 축에 배치하고, 각 축의 의미·범위·좌표계를 함께 정한 model input 계약입니다.",
+      "빛을 sensor와 preprocessing으로 표본화한 pixel 값을 batch·channel·height·width 축에 배치하고, 각 축의 의미·범위·좌표계를 함께 정한 model input 계약이다.",
     canonicalHref: "/cs/ai/cnn#overview",
   },
   "cnn-cross-correlation": {
@@ -590,7 +590,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "CNN cross-correlation operator",
     definition:
-      "작은 kernel과 input의 local window를 같은 channel·offset끼리 곱해 더하고, 학습된 kernel을 모든 spatial 위치에 반복 적용하는 연산입니다.",
+      "작은 kernel과 input의 local window를 같은 channel·offset끼리 곱해 더하고, 학습된 kernel을 모든 spatial 위치에 반복 적용하는 연산이다.",
     canonicalHref: "/cs/ai/cnn#local-operator",
   },
   "convolution-weight-sharing": {
@@ -598,7 +598,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Local connectivity · weight sharing",
     definition:
-      "각 output이 가까운 input만 읽도록 연결 범위를 제한하고 동일 kernel parameter를 여러 spatial 위치에서 재사용하는 CNN의 parameterization입니다.",
+      "각 output이 가까운 input만 읽도록 연결 범위를 제한하고 동일 kernel parameter를 여러 spatial 위치에서 재사용하는 CNN의 parameterization이다.",
     canonicalHref: "/cs/ai/cnn#shared-kernel",
   },
   "convolution-spatial-geometry": {
@@ -606,7 +606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Convolution spatial geometry",
     definition:
-      "Kernel size·stride·padding·dilation이 읽는 input 좌표와 output grid의 크기·간격·경계 처리를 정하는 shape 계약입니다.",
+      "Kernel size·stride·padding·dilation이 읽는 input 좌표와 output grid의 크기·간격·경계 처리를 정하는 shape 계약이다.",
     canonicalHref: "/cs/ai/cnn#output-geometry",
   },
   "translation-equivariance": {
@@ -623,7 +623,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Theoretical receptive field",
     definition:
-      "특정 hidden unit과 계산 그래프를 통해 연결된 원래 input 좌표 범위로, layer별 kernel·stride·dilation을 따라 누적됩니다.",
+      "특정 hidden unit과 계산 그래프를 통해 연결된 원래 input 좌표 범위로, layer별 kernel·stride·dilation을 따라 누적된다.",
     canonicalHref: "/cs/ai/cnn-receptive-fields#theoretical",
   },
   "effective-receptive-field": {
@@ -631,7 +631,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Effective receptive field",
     definition:
-      "이론적으로 연결된 범위 중 실제 output 변화나 gradient에 의미 있게 기여하는 영역과 그 영향 분포입니다.",
+      "이론적으로 연결된 범위 중 실제 output 변화나 gradient에 의미 있게 기여하는 영역과 그 영향 분포이다.",
     canonicalHref: "/cs/ai/cnn-receptive-fields#effective",
   },
   "dilated-convolution": {
@@ -640,7 +640,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Dilated convolution",
     definition:
-      "Kernel tap 사이를 일정 간격으로 벌려 spatial resolution을 즉시 낮추지 않고 theoretical receptive field를 넓히는 convolution입니다.",
+      "Kernel tap 사이를 일정 간격으로 벌려 spatial resolution을 즉시 낮추지 않고 theoretical receptive field를 넓히는 convolution이다.",
     canonicalHref: "/cs/ai/cnn-receptive-fields#dilation",
   },
   "depthwise-separable-convolution": {
@@ -657,7 +657,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Vision task spatial-output contract",
     definition:
-      "Classification·detection·segmentation·restoration이 각각 image·object·pixel 단위로 요구하는 출력과 보존해야 할 spatial detail을 정한 계약입니다.",
+      "Classification·detection·segmentation·restoration이 각각 image·object·pixel 단위로 요구하는 출력과 보존해야 할 spatial detail을 정한 계약이다.",
     canonicalHref: "/cs/ai/vision-task-spatial-contracts#overview",
   },
   "vla-embodiment-gap": {
@@ -667,7 +667,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "VLA embodiment gap",
     aliases: ["Embodiment gap", "Vision-language-action gap"],
     definition:
-      "VLM의 semantic grounding을 실제 robot action으로 옮길 때 추가되는 3D reference frame·dynamics·robot morphology·action interface·controller·closed-loop verification의 간극입니다.",
+      "VLM의 semantic grounding을 실제 로봇 행동으로 옮길 때 더해지는 3D reference frame·동역학·로봇 몸 구조·action interface·제어기·closed-loop 검증의 간극이다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#overview",
   },
   "robot-action-representation-contract": {
@@ -681,7 +681,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Action head contract",
     ],
     definition:
-      "Robot policy의 출력을 discrete token, coordinate pose, future action chunk 또는 diffusion/flow trajectory 중 무엇으로 나타낼지와 frame·unit·bounds·frequency·consumer를 함께 고정하는 실행 계약입니다.",
+      "로봇 정책의 출력을 이산 토큰, 좌표 pose, 미래 action chunk, diffusion/flow trajectory 중 무엇으로 나타낼지와 frame·단위·범위·주기·소비자를 함께 고정하는 실행 계약이다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#action-interface",
   },
   "cross-embodiment-adaptation": {
@@ -691,7 +691,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cross-embodiment pretraining and adaptation",
     aliases: ["Cross-embodiment learning", "Embodiment-specific fine-tuning"],
     definition:
-      "여러 robot의 observation-action trajectories로 재사용 가능한 policy initialization을 학습한 뒤 target robot의 sensor·morphology·action schema와 task distribution에 추가로 정렬하는 절차입니다.",
+      "여러 로봇의 관측-행동 trajectory로 재사용할 수 있는 policy 초기화를 학습한 뒤, 대상 로봇의 센서·몸 구조·action schema와 작업 분포에 추가로 정렬하는 절차다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#embodiment-alignment",
   },
   "hierarchical-vla-system-boundary": {
@@ -701,7 +701,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Hierarchical VLA system boundary",
     aliases: ["Dual-system VLA", "Modular embodied policy"],
     definition:
-      "Semantic decision과 low-level motor action을 한 policy가 직접 소유하는 monolithic VLA와, VLM·geometry·planner·controller로 나눠 각 module이 다른 state·latency·safety contract를 소유하는 system 경계입니다.",
+      "의미 판단과 저수준 모터 행동을 한 정책이 직접 맡는 monolithic VLA와, VLM·기하·planner·제어기로 나눠 각 모듈이 서로 다른 상태·지연·safety 계약을 맡는 시스템 경계다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#system-boundary",
   },
   "pixel-to-3d-waypoint-interface": {
@@ -711,7 +711,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pixel-to-3D waypoint interface",
     aliases: ["2D visual action prompting", "3D action projection"],
     definition:
-      "VLM이 image에서 선택한 pixel·region을 depth와 camera calibration으로 역투영하고 map/world frame의 reachable free-space waypoint로 제한해 navigation stack에 전달하는 interface입니다.",
+      "VLM이 이미지에서 고른 픽셀·영역을 depth와 카메라 보정으로 역투영하고, map/world frame의 도달 가능한 free-space waypoint로 제한해 navigation 스택에 전달하는 interface다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#pixel-to-3d",
   },
   "embodied-closed-loop-release-gate": {
@@ -721,7 +721,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Embodied closed-loop release gate",
     aliases: ["VLA release gate", "Embodied policy validation"],
     definition:
-      "Exact robot·sensor·controller·model generation에서 environment perturbation, observation-to-action latency, control rate, contact failure와 recovery trajectory를 함께 평가해 policy를 승인하거나 rollback하는 절차입니다.",
+      "정확한 로봇·센서·제어기·모델 generation에서 환경 perturbation, 관측에서 행동까지의 지연, 제어 주기, 접촉 실패와 복구 trajectory를 함께 평가해 정책을 승인하거나 rollback하는 절차다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#closed-loop-release",
   },
   "optimization-degradation": {
@@ -729,7 +729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Deep-network optimization degradation",
     definition:
-      "더 깊은 model이 얕은 model의 함수를 표현할 수 있는데도 optimization이 그 해를 찾지 못해 training error까지 나빠지는 현상으로, train–test gap이 커지는 overfitting과 구분합니다.",
+      "더 깊은 model이 얕은 model의 함수를 표현할 수 있는데도 optimization이 그 해를 찾지 못해 training error까지 나빠지는 현상으로, train–test gap이 커지는 overfitting과 구분한다.",
     canonicalHref: "/cs/ai/resnet#overview",
   },
   "residual-parameterization": {
@@ -737,7 +737,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Residual parameterization",
     definition:
-      "Block이 원하는 전체 mapping H(x)를 직접 출력하는 대신 입력 x에 더할 update F(x)=H(x)−x를 학습해 y=x+F(x)로 표현하는 방식입니다.",
+      "Block이 원하는 전체 mapping H(x)를 직접 출력하는 대신 입력 x에 더할 update F(x)=H(x)−x를 학습해 y=x+F(x)로 표현하는 방식이다.",
     canonicalHref: "/cs/ai/resnet#overview",
   },
   "identity-shortcut": {
@@ -745,7 +745,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Identity shortcut",
     definition:
-      "Shape가 같은 block에서 parameter 없이 input x를 addition 지점까지 전달해 residual branch와 합치는 경로입니다.",
+      "Shape가 같은 block에서 parameter 없이 input x를 addition 지점까지 전달해 residual branch와 합치는 경로이다.",
     canonicalHref: "/cs/ai/resnet#skip-connection",
   },
   "identity-residual-propagation": {
@@ -754,7 +754,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Identity residual propagation",
     definition:
-      "연속 block의 shortcut과 post-add mapping이 identity라면 먼 state가 시작 state와 중간 residual update의 합으로 정확히 전개되고 backward Jacobian에도 identity 항이 남는다는 관계입니다.",
+      "연속 block의 shortcut과 post-add mapping이 identity라면 먼 state가 시작 state와 중간 residual update의 합으로 정확히 전개되고 backward Jacobian에도 identity 항이 남는다는 관계이다.",
     canonicalHref: "/cs/ai/resnet#skip-connection",
   },
   "residual-shape-contract": {
@@ -762,7 +762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Residual addition shape contract",
     definition:
-      "Shortcut과 residual branch를 element-wise로 더하려면 batch를 제외한 spatial·channel shape가 같아야 하며, stage transition에서는 stride·projection으로 두 경로의 shape를 맞춘다는 계약입니다.",
+      "Shortcut과 residual branch를 element-wise로 더하려면 batch를 제외한 spatial·channel shape가 같아야 하며, stage transition에서는 stride·projection으로 두 경로의 shape를 맞춘다는 계약이다.",
     canonicalHref: "/cs/ai/resnet#skip-connection",
   },
   "resnet-block-family": {
@@ -770,7 +770,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "ResNet BasicBlock · Bottleneck",
     definition:
-      "같은 residual 원리를 두 개의 3×3 convolution으로 구현하는 BasicBlock과 1×1–3×3–1×1 channel projection으로 구현하는 Bottleneck의 compute-shape 선택입니다.",
+      "같은 residual 원리를 두 개의 3×3 convolution으로 구현하는 BasicBlock과 1×1–3×3–1×1 channel projection으로 구현하는 Bottleneck의 compute-shape 선택이다.",
     canonicalHref: "/cs/ai/resnet#architecture",
   },
   "preactivation-residual-unit": {
@@ -778,7 +778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Pre-activation residual unit",
     definition:
-      "Normalization과 activation을 convolution 앞에 배치해 addition 뒤의 shortcut 경로를 별도 activation 없이 다음 block으로 전달하는 residual unit입니다.",
+      "Normalization과 activation을 convolution 앞에 배치해 addition 뒤의 shortcut 경로를 별도 activation 없이 다음 block으로 전달하는 residual unit이다.",
     canonicalHref: "/cs/ai/resnet#architecture",
   },
   "residual-interpretation-boundary": {
@@ -786,7 +786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Residual evidence boundary",
     definition:
-      "Degradation 실험·identity mapping ablation·path ensemble·loss landscape를 서로 다른 증거로 구분하고 어느 하나를 residual network의 유일한 작동 원리로 단정하지 않는 해석 원칙입니다.",
+      "Degradation 실험·identity mapping ablation·path ensemble·loss landscape를 서로 다른 증거로 구분하고 어느 하나를 residual network의 유일한 작동 원리로 단정하지 않는 해석 원칙이다.",
     canonicalHref: "/cs/ai/resnet#impact",
   },
   "generative-distribution-contract": {
@@ -2027,7 +2027,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Gaussian forward diffusion",
     definition:
-      "Clean data에 작은 Gaussian transition을 단계별로 적용해 signal을 줄이고 noise를 늘리며, 마지막 distribution을 simple prior에 가깝게 만드는 고정 corruption process입니다.",
+      "깨끗한 데이터에 작은 가우시안 전이를 단계별로 적용해 신호를 줄이고 잡음을 늘리며, 마지막 분포를 단순한 사전분포에 가깝게 만드는 고정된 손상 과정이다.",
     canonicalHref: "/cs/ai/diffusion-models#corruption",
   },
   "diffusion-training-sampling-contract": {
@@ -2035,7 +2035,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion training–sampling contract",
     definition:
-      "Training에서는 clean sample·time·noise로 임의 noisy pair를 한 번에 만들고, sampling에서는 terminal noise에서 learned denoiser를 여러 번 호출한다는 두 algorithm의 실행 경계입니다.",
+      "학습에서는 깨끗한 표본·시간·잡음으로 임의의 잡음 낀 쌍을 한 번에 만들고, 생성에서는 마지막 잡음에서 학습한 잡음 제거기를 여러 번 부른다는, 두 알고리즘의 실행 경계이다.",
     canonicalHref: "/cs/ai/diffusion-models#corruption",
   },
   "cumulative-noise-schedule": {
@@ -2044,7 +2044,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Cumulative diffusion schedule",
     definition:
-      "Independent Gaussian transition의 합성으로 임의 timestep의 noisy sample을 clean data와 Gaussian noise의 닫힌 linear combination으로 직접 만드는 관계입니다.",
+      "독립인 가우시안 전이를 합성하면 임의 시각의 잡음 낀 표본을 깨끗한 데이터와 가우시안 잡음의 닫힌 선형 결합으로 바로 만들 수 있다는 관계이다.",
     canonicalHref: "/cs/ai/diffusion-models#schedule",
   },
   "diffusion-prediction-target": {
@@ -2053,7 +2053,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion prediction target",
     definition:
-      "같은 noisy state를 설명하는 noise ε·clean data x0·velocity v·score 중 network가 직접 예측할 quantity를 선택하고 noise level별 loss weighting을 정하는 계약입니다.",
+      "같은 잡음 낀 상태를 설명하는 잡음 ε, 깨끗한 데이터 x0, 속도 v, 점수 가운데 신경망이 직접 예측할 양을 고르고 잡음 수준별 손실 가중치를 정하는 계약이다.",
     canonicalHref: "/cs/ai/diffusion-models#target",
   },
   "diffusion-variational-bound": {
@@ -2062,7 +2062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion evidence lower bound decomposition",
     definition:
-      "log p_θ(x0)를 직접 최적화할 수 없어 fixed forward process q를 importance distribution으로 쓴 evidence lower bound를 대신 최소화하며, Bayes rule로 q(x_t|x_{t-1})을 q(x_{t-1}|x_t,x0)로 바꿔치면 곱이 telescoping되어 bound가 prior-matching L_T, 각 reverse step의 KL L_{t-1}, reconstruction L_0로 분리되는 관계입니다.",
+      "log p_θ(x0)를 직접 최적화할 수 없어서 고정된 정방향 과정 q를 중요도 분포로 쓴 증거 하한을 대신 최소화하며, 베이즈 규칙으로 q(x_t|x_{t-1})을 q(x_{t-1}|x_t,x0)로 바꿔 쓰면 곱이 상쇄되어 하한이 사전분포 맞춤 L_T, 역방향 step마다의 KL L_{t-1}, 복원 L_0로 갈라지는 관계이다.",
     canonicalHref: "/cs/ai/diffusion-models#loss-derivation",
   },
   "diffusion-posterior-mean-matching": {
@@ -2071,7 +2071,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion posterior mean-matching",
     definition:
-      "같은 고정 분산을 갖는 두 Gaussian q(x_{t-1}|x_t,x0)와 p_θ(x_{t-1}|x_t)의 KL은 평균 차이의 제곱과 같아지며, closed-form posterior mean을 x_t와 ε로 다시 쓰고 model이 mean 대신 ε_θ를 예측하도록 reparameterize하면 이 KL 항이 t별 weight가 붙은 noise-prediction squared error가 되는 관계입니다. Weight를 1로 두면 L_simple입니다.",
+      "같은 고정 분산을 가진 두 가우시안 q(x_{t-1}|x_t,x0)와 p_θ(x_{t-1}|x_t)의 KL은 평균 차이의 제곱과 같아지고, 닫힌 형태의 사후분포 평균을 x_t와 ε로 다시 쓴 뒤 모델이 평균 대신 ε_θ를 예측하도록 다시 표현하면 이 KL 항이 t별 가중치가 붙은 잡음 예측 제곱 오차가 되는 관계이다. 가중치를 1로 두면 L_simple이다.",
     canonicalHref: "/cs/ai/diffusion-models#loss-derivation",
   },
   "diffusion-score-identity": {
@@ -2080,7 +2080,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Gaussian noise–score identity",
     definition:
-      "Gaussian-perturbed conditional distribution에서 noisy state의 score가 추가된 noise를 negative noise-scale로 나눈 값이며, conditional expectation으로 marginal score와 noise predictor를 연결하는 관계입니다.",
+      "가우시안으로 흔든 조건부 분포에서 잡음 낀 상태의 점수가 더해진 잡음을 음수의 잡음 배율로 나눈 값이 되고, 조건부 기댓값을 거쳐 주변 점수와 잡음 예측기를 잇는 관계이다.",
     canonicalHref: "/cs/ai/diffusion-models#score",
   },
   "reverse-time-sde": {
@@ -2089,7 +2089,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Reverse-time SDE",
     definition:
-      "Forward SDE의 drift와 diffusion coefficient에 time-dependent score correction을 더하면 terminal prior에서 data distribution으로 돌아가는 reverse-time stochastic process를 얻는 관계입니다.",
+      "정방향 SDE의 drift와 확산 계수에 시간에 따라 달라지는 점수 보정을 더하면, 마지막 잡음 분포에서 데이터 분포로 돌아가는 역방향 무작위 과정을 얻는 관계이다.",
     canonicalHref: "/cs/ai/diffusion-continuous-time#reverse-sde",
   },
   "probability-flow-ode": {
@@ -2098,7 +2098,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Probability-flow ODE",
     definition:
-      "Reverse SDE의 score correction 중 절반을 deterministic drift에 넣어 각 시간의 marginal distribution은 같지만 random path는 다른 ODE를 만드는 관계입니다.",
+      "역방향 SDE의 점수 보정 가운데 절반을 결정적 drift에 넣으면, 각 시각의 분포는 같지만 무작위 경로는 다른 ODE를 얻는 관계이다.",
     canonicalHref: "/cs/ai/diffusion-continuous-time#probability-flow",
   },
   "flow-matching-objective": {
@@ -2107,7 +2107,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Conditional flow-matching objective",
     definition:
-      "Sample하기 쉬운 conditional probability path의 target velocity를 regression하면 그 conditional field의 posterior average인 marginal vector field를 학습할 수 있다는 simulation-free training 원리입니다.",
+      "표본을 뽑기 쉬운 조건부 확률 경로의 목표 속도를 회귀하면, 그 조건부 속도장의 사후 평균인 주변 속도장을 학습할 수 있다는 시뮬레이션 없는 학습 원리이다.",
     canonicalHref: "/cs/ai/diffusion-continuous-time#flow-matching",
   },
   "network-function-evaluations": {
@@ -2116,7 +2116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Network function evaluations (NFE)",
     definition:
-      "Sampler 한 번이 denoiser·score·velocity network를 실제로 호출한 횟수로, solver step 수와 같지 않을 수 있는 inference compute 지표입니다.",
+      "sampler 한 번이 디노이저·점수·속도 신경망을 실제로 호출한 횟수로, 풀이기 step 수와 같지 않을 수 있는 추론 계산량 지표이다.",
     canonicalHref: "/cs/ai/diffusion-continuous-time#solver-budget",
   },
   "learned-field-solver-contract": {
@@ -2124,7 +2124,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Learned-field solver contract",
     definition:
-      "Learned score·velocity field와 time grid·numerical update·precision·tolerance를 결합하고 field approximation error와 discretization error를 분리하는 generative execution 계약입니다.",
+      "학습한 점수·속도장에 시간 격자·수치 갱신 규칙·정밀도·허용 오차를 결합하고, 속도장 근사 오차와 이산화 오차를 나누는 생성 실행 계약이다.",
     canonicalHref: "/cs/ai/diffusion-continuous-time#solver-budget",
   },
   "diffusion-backbone-contract": {
@@ -2132,7 +2132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion backbone contract",
     definition:
-      "Noisy tensor·time embedding·condition을 입력받아 선택한 prediction target과 같은 shape의 output을 내는 U-Net·DiT 등 denoiser architecture의 interface입니다.",
+      "잡음 낀 텐서·시간 임베딩·조건을 입력받아 선택한 예측 대상과 같은 모양의 출력을 내는 U-Net·DiT 같은 잡음 제거 신경망의 입출력 규격이다.",
     canonicalHref: "/cs/ai/diffusion-models#target",
   },
   "latent-diffusion-bottleneck": {
@@ -2140,7 +2140,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Latent diffusion bottleneck",
     definition:
-      "Pretrained autoencoder가 image를 더 작은 spatial latent로 압축한 뒤 그 공간에서 diffusion을 수행해 compute를 줄이는 대신 reconstruction ceiling을 도입하는 설계입니다.",
+      "미리 학습한 오토인코더가 그림을 더 작은 잠재 격자로 압축한 뒤 그 공간에서 디퓨전을 수행해 계산량을 줄이는 대신 재구성의 상한을 떠안는 설계다.",
     canonicalHref: "/cs/ai/latent-diffusion-guidance#compression",
   },
   "latent-diffusion-component-contract": {
@@ -2148,7 +2148,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Latent diffusion component contract",
     definition:
-      "Autoencoder·condition encoder·denoiser·scheduler·sampler·decoder의 tensor shape·numeric scale·artifact revision과 failure ownership을 따로 기록하는 pipeline interface입니다.",
+      "오토인코더·조건 인코더·복원기·스케줄러·표본추출기·디코더의 텐서 모양·숫자 배율·산출물 판본과 실패를 맡는 쪽을 따로 적어 두는 파이프라인 인터페이스다.",
     canonicalHref: "/cs/ai/latent-diffusion-guidance#pipeline",
   },
   "classifier-free-guidance": {
@@ -2157,7 +2157,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Classifier-free guidance",
     definition:
-      "Condition dropout으로 한 model에 unconditional·conditional prediction을 함께 학습하고 sampling 때 두 prediction의 차이를 scale해 condition adherence를 조절하는 방법입니다.",
+      "조건을 비워 가며 한 모델에 조건 없는 예측과 조건 예측을 함께 학습하고, 표본을 뽑을 때 두 예측의 차이를 키워 조건 충실도를 조절하는 방법이다.",
     canonicalHref: "/cs/ai/latent-diffusion-guidance#guidance",
   },
   "conditional-diffusion-release-gate": {
@@ -2165,7 +2165,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Conditional diffusion release gate",
     definition:
-      "Autoencoder reconstruction·sample quality·mode coverage·condition adherence·latency를 versioned threshold로 각각 판정하고 모든 필수 gate를 통과할 때만 배포하는 acceptance 계약입니다.",
+      "오토인코더 재구성·표본 품질·분포 포괄·조건 충실도·지연을 판본이 있는 기준선으로 각각 판정하고, 필수 기준을 모두 통과할 때만 배포하는 합격 계약이다.",
     canonicalHref: "/cs/ai/latent-diffusion-guidance#evaluation",
   },
   "reconstruction-visual-latent-contract": {
@@ -2210,7 +2210,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Latent patch tokenization",
     definition:
-      "h×w×c noisy latent grid를 p×p spatial patch로 나누고 각각을 hidden width d의 token으로 projection해 Transformer가 처리할 sequence로 만드는 변환입니다.",
+      "h×w×c 잡음 낀 latent 격자를 p×p 공간 patch로 나누고 각각을 hidden 폭 d의 token으로 projection해, Transformer가 처리할 열로 만드는 변환이다.",
     canonicalHref: "/cs/ai/diffusion-transformer-architecture#latent-patches",
   },
   "diffusion-transformer-block-contract": {
@@ -2219,7 +2219,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion Transformer block contract",
     definition:
-      "Noisy latent token·time·condition을 attention과 FFN으로 처리한 뒤 solver가 소비할 noise·velocity·clean prediction을 원 latent shape로 되돌리는 Transformer denoiser interface입니다.",
+      "잡음 낀 latent token·시간·조건을 attention과 FFN으로 처리한 뒤 solver가 받아 쓸 noise·velocity·clean 예측을 원래 latent shape로 되돌리는 Transformer 복원기 인터페이스다.",
     canonicalHref:
       "/cs/ai/diffusion-transformer-architecture#conditioned-block",
   },
@@ -2230,7 +2230,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Timestep-adaptive normalization",
     aliases: ["AdaLN", "AdaLN-Zero"],
     definition:
-      "Noise time과 condition embedding에서 normalization scale·shift와 residual gate를 만들어 같은 DiT block이 noise level마다 다른 계산을 수행하도록 조절하는 방법입니다.",
+      "잡음 시각과 조건 임베딩에서 normalization의 scale·shift와 residual gate를 만들어, 같은 DiT 블록이 잡음 수준마다 다른 계산을 하도록 조절하는 방법이다.",
     canonicalHref:
       "/cs/ai/diffusion-transformer-architecture#conditioned-block",
   },
@@ -2240,7 +2240,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Multimodal diffusion stream design",
     definition:
-      "Text·image token이 weight를 공유하거나 modality별 weight를 쓰고 cross/joint attention으로 정보를 교환하는 single·dual·hybrid stream의 책임 배분입니다.",
+      "글·그림 token이 weight를 공유하거나 modality별 weight를 쓰고 cross/joint attention으로 정보를 교환하는, single·dual·hybrid stream의 책임 배분이다.",
     canonicalHref:
       "/cs/ai/diffusion-transformer-architecture#multimodal-streams",
   },
@@ -2250,7 +2250,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Modern image-generation component stack",
     definition:
-      "Condition encoder·visual autoencoder·diffusion/flow transformer·solver·decoder와 선택적 prompt expander를 revisioned tensor interface로 조립하는 현대 text-to-image 생성 시스템입니다.",
+      "Condition encoder·visual autoencoder·diffusion/flow transformer·solver·decoder와 선택적 prompt expander를 revisioned tensor interface로 조립하는 현대 text-to-image 생성 시스템이다.",
     canonicalHref: "/cs/ai/modern-image-model-stack#system-map",
   },
   "image-generation-component-compatibility": {
@@ -2259,7 +2259,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Image-generation component compatibility",
     definition:
-      "Text hidden width·latent shape/scale·prediction target·time convention·solver schedule이 학습 checkpoint와 정확히 맞는지 확인해 개별 component 교체가 전체 pipeline을 깨뜨리지 않게 하는 계약입니다.",
+      "Text hidden width·latent shape/scale·prediction target·time convention·solver schedule이 학습 checkpoint와 정확히 맞는지 확인해 개별 component 교체가 전체 pipeline을 깨뜨리지 않게 하는 계약이다.",
     canonicalHref: "/cs/ai/modern-image-model-stack#component-contract",
   },
   "image-to-world-transition-boundary": {
@@ -2268,7 +2268,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Image generation to world-transition boundary",
     definition:
-      "조건부 한 장 생성 p(x|c)과 현재 state·action으로 다음 state를 예측하는 p(s_{t+1}|s_t,a_t)를 구분하고 time·action·rollout·closed-loop 검증을 추가하는 경계입니다.",
+      "조건부 한 장 생성 p(x|c)과 현재 state·action으로 다음 state를 예측하는 p(s_{t+1}|s_t,a_t)를 구분하고 time·action·rollout·closed-loop 검증을 추가하는 경계이다.",
     canonicalHref: "/cs/ai/modern-image-model-stack#world-model-boundary",
   },
   "masked-discrete-diffusion-language-model": {
@@ -2323,7 +2323,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Diffusion LoRA host · target map",
     definition:
-      "Image·video diffusion pipeline의 실제 named module을 denoiser·text encoder와 spatial·temporal·cross-modal 역할로 분류한 뒤, LoRA pattern이 match한 full path·shape·trainable parameter를 고정하는 설계 방법입니다.",
+      "image·video diffusion pipeline의 실제 named module을 denoiser·text encoder와 spatial·temporal·cross-modal 역할로 분류한 뒤, LoRA pattern이 일치한 전체 경로(full path)·가중치 모양(shape)·학습되는 parameter를 고정하는 설계 방법이다.",
     canonicalHref: "/cs/ai/image-video-lora-architecture#overview",
   },
   "image-lora-denoiser-target-scope": {
@@ -2332,7 +2332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Image LoRA denoiser target scope",
     definition:
-      "Text-to-image pipeline에서 U-Net·DiT denoiser의 attention·FFN projection 중 LoRA update가 실제로 닿는 module 집합을 text encoder·VAE 등 다른 component와 구분한 범위입니다.",
+      "text-to-image 파이프라인에서 U-Net·DiT denoiser의 attention·FFN projection 가운데 LoRA update가 실제로 닿는 module 집합을 text encoder·VAE 등 다른 부품과 구분한 범위이다.",
     canonicalHref: "/cs/ai/image-video-lora-architecture#image-scope",
   },
   "video-lora-spatiotemporal-target-scope": {
@@ -2341,7 +2341,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Video LoRA spatiotemporal target scope",
     definition:
-      "Video denoiser에서 frame 내부의 spatial path, frame 사이 temporal path, text·audio·video cross-modal path 가운데 adapter가 학습하는 full module 경로를 구분한 범위입니다.",
+      "video denoiser에서 frame 안의 spatial path, frame 사이의 temporal path, text·audio·video cross-modal path 가운데 어댑터가 학습하는 전체 module 경로를 구분한 범위이다.",
     canonicalHref: "/cs/ai/image-video-lora-architecture#video-scope",
   },
   "appearance-motion-adapter-separation": {
@@ -2350,7 +2350,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Appearance · motion adapter separation",
     definition:
-      "Reference clip의 외형과 움직임이 하나의 update에 함께 묶이는 현상을 줄이기 위해 spatial appearance adapter와 temporal motion adapter 또는 그 loss를 서로 다른 학습 경로로 분리하는 방법입니다.",
+      "reference clip의 외형과 움직임이 하나의 update에 함께 묶이는 현상을 줄이기 위해 spatial appearance 어댑터와 temporal motion 어댑터 또는 그 loss를 서로 다른 학습 경로로 나누는 방법이다.",
     canonicalHref: "/cs/ai/image-video-lora-architecture#video-scope",
   },
   "video-lora-clip-evaluation-contract": {
@@ -2359,7 +2359,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Video LoRA clip evaluation contract",
     definition:
-      "Base revision·target paths·clip FPS·frame count·resolution·condition·seed를 고정하고 frame quality와 prompt·subject fidelity, temporal consistency와 motion fidelity, base regression·cost를 서로 다른 판정 항으로 유지하는 평가 계약입니다.",
+      "base revision·target paths·clip FPS·frame count·resolution·condition·seed를 고정하고, frame 품질과 prompt·subject fidelity, temporal consistency와 motion fidelity, base regression·비용을 서로 다른 판정 항목으로 유지하는 평가 계약이다.",
     canonicalHref: "/cs/ai/image-video-lora-architecture#training-evaluation",
   },
   "in-context-lora-adaptation": {
@@ -2368,7 +2368,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "In-context LoRA adaptation",
     definition:
-      "Diffusion transformer에 새 module을 추가하지 않고, reference와 target을 하나의 attention sequence로 이어붙인 뒤 그 위에서 작은 task-specific LoRA만 학습해 base model의 in-context 생성 능력을 활성화하는 adaptation 방법입니다.",
+      "diffusion transformer에 새 module을 추가하지 않고, reference와 target을 하나의 attention sequence로 이어붙인 뒤 그 위에서 작은 task-specific LoRA만 학습해 base model의 in-context 생성 능력을 활성화하는 adaptation 방법이다.",
     canonicalHref: "/cs/ai/in-context-lora#overview",
   },
   "reference-target-context-concatenation": {
@@ -2377,7 +2377,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Reference-target context concatenation",
     definition:
-      "별도 cross-attention module 없이 reference와 target token을 같은 self-attention sequence에 이어붙여, target이 reference를 읽는 능력을 기존 self-attention weight 하나로 재사용하는 구성입니다.",
+      "별도 cross-attention module 없이 reference와 target token을 같은 self-attention sequence에 이어붙여, target이 reference를 읽는 능력을 기존 self-attention weight 하나로 재사용하는 구성이다.",
     canonicalHref: "/cs/ai/in-context-lora#overview",
   },
   "flow-matching-reference-conditioning": {
@@ -2386,7 +2386,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Flow-matching reference conditioning",
     definition:
-      "Reference latent는 noise 없이 clean 상태로 유지하고 target latent에만 flow-matching forward process를 적용한 뒤, loss도 target 위치에만 masking해 계산하는 in-context 학습 절차입니다.",
+      "reference latent는 noise 없이 clean 상태로 유지하고 target latent에만 flow-matching forward process를 적용한 뒤, loss도 target 위치에만 masking해 계산하는 in-context 학습 절차이다.",
     canonicalHref: "/cs/ai/in-context-lora#training",
   },
   "negative-temporal-position-conditioning": {
@@ -2395,7 +2395,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Negative temporal position conditioning",
     definition:
-      "RoPE 시간 축에서 reference block 전체를 target(t=0에서 시작)보다 이전인 음수 시간대로 옮겨, 새 position 종류를 만들지 않고도 relative rotation만으로 '이 reference가 target보다 먼저 있었다'는 순서를 표현하는 방법입니다.",
+      "RoPE 시간 축에서 reference block 전체를 target(t=0에서 시작)보다 이전인 음수 시간대로 옮겨, 새 position 종류를 만들지 않고도 relative rotation만으로 '이 reference가 target보다 먼저 있었다'는 순서를 표현하는 방법이다.",
     canonicalHref: "/cs/ai/in-context-lora#training",
   },
   "identity-guidance-delta": {
@@ -2404,7 +2404,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Identity guidance delta",
     definition:
-      "Reference를 context에 포함한 예측과 제외한 예측의 차이를 classifier-free guidance와 같은 구조로 만들어, text prompt가 아니라 reference identity의 유무를 toggle 조건으로 삼아 추가로 더하는 guidance 항입니다.",
+      "reference를 context에 포함한 예측과 제외한 예측의 차이를 classifier-free guidance와 같은 구조로 만들어, text prompt가 아니라 reference identity의 유무를 toggle 조건으로 삼아 추가로 더하는 guidance 항이다.",
     canonicalHref: "/cs/ai/in-context-lora#applications",
   },
   "two-stage-distilled-refinement": {
@@ -2413,7 +2413,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Two-stage distilled refinement",
     definition:
-      "1단계는 target 해상도에서 IC-LoRA와 전체 guidance suite로 생성하고, 2단계는 IC-LoRA 없이 distilled LoRA만으로 spatial upsample·refine해 비용이 큰 adapter가 실행되는 범위를 의도적으로 좁히는 two-stage serving 설계입니다.",
+      "1단계는 target 해상도에서 IC-LoRA와 전체 guidance suite로 생성하고, 2단계는 IC-LoRA 없이 distilled LoRA만으로 spatial upsample·refine해 비용이 큰 adapter가 실행되는 범위를 의도적으로 좁히는 two-stage serving 설계이다.",
     canonicalHref: "/cs/ai/in-context-lora#applications",
   },
   "cuda-graph-capture-replay": {
@@ -9236,7 +9236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Weakly stationary forecast representation",
     definition:
-      "평균과 유한한 분산이 시간에 따라 일정하고 두 시점의 covariance가 절대 시각이 아니라 lag에만 의존하도록 원 시계열을 변환한 ARMA 입력 표현입니다.",
+      "평균과 유한한 분산이 시간에 따라 일정하고 두 시점의 covariance가 절대 시각이 아니라 lag에만 의존하도록 원 시계열을 변환한 ARMA 입력 표현이다.",
     canonicalHref: "/cs/ai/arima#overview",
   },
   "arima-difference-order": {
@@ -9245,7 +9245,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "ARIMA differencing · integration order",
     definition:
-      "Backshift operator의 1−B를 d번 적용해 level의 stochastic trend를 increment 표현으로 바꾸고, forecast 뒤 누적해 원 scale로 복원하는 ARIMA의 integration 단계입니다.",
+      "Backshift operator의 1−B를 d번 적용해 level의 stochastic trend를 increment 표현으로 바꾸고, forecast 뒤 누적해 원 scale로 복원하는 ARIMA의 integration 단계다.",
     canonicalHref: "/cs/ai/arima#overview",
   },
   "arma-innovation-filter": {
@@ -9254,7 +9254,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "ARMA observation · innovation filter",
     definition:
-      "차분된 현재 값을 과거 p개 관측의 autoregressive 항과 현재·과거 q개 innovation의 moving-average 항으로 분해하는 선형 시계열 filter입니다.",
+      "차분된 현재 값을 과거 p개 관측의 autoregressive 항과 현재·과거 q개 innovation의 moving-average 항으로 분해하는 선형 시계열 filter다.",
     canonicalHref: "/cs/ai/arima#components",
   },
   "arima-residual-diagnostic": {
@@ -9263,7 +9263,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "ARIMA residual diagnostic contract",
     definition:
-      "선택한 ARIMA의 residual ACF·Ljung–Box·variance 변화와 rolling-origin error·interval coverage를 함께 확인해 남은 dependence와 forecast calibration을 구분하는 검증 절차입니다.",
+      "선택한 ARIMA의 residual ACF·Ljung–Box·variance 변화와 rolling-origin error·interval coverage를 함께 확인해 남은 dependence와 forecast calibration을 구분하는 검증 절차다.",
     canonicalHref: "/cs/ai/arima#modeling",
   },
   "empirical-cdf-tail-rank": {
@@ -9316,7 +9316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Supervised forecast window",
     definition:
-      "Forecast origin 이전 L개 step의 available feature를 input으로, 이후 H개 target step을 label로 묶어 연속 시계열을 cutoff가 보존된 supervised sample로 바꾸는 방법입니다.",
+      "Forecast origin 이전 L개 step의 available feature를 input으로, 이후 H개 target step을 label로 묶어 연속 시계열을 cutoff가 보존된 supervised sample로 바꾸는 방법이다.",
     canonicalHref: "/cs/ai/lstm-timeseries#overview",
   },
   "recurrent-forecast-state-lifecycle": {
@@ -9324,7 +9324,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Recurrent forecast state lifecycle",
     definition:
-      "LSTM hidden·cell state를 어느 entity·session·window에서 초기화하고 이어 쓰며 detach·reset할지 정해 sample 간 누출과 잘못된 state 공유를 막는 실행 계약입니다.",
+      "LSTM hidden·cell state를 어느 entity·session·window에서 초기화하고 이어 쓰며 detach·reset할지 정해 sample 간 누출과 잘못된 state 공유를 막는 실행 계약이다.",
     canonicalHref: "/cs/ai/lstm-timeseries#cell-architecture",
   },
   "direct-multihorizon-forecast-head": {
@@ -9333,7 +9333,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Direct multi-horizon forecast head",
     definition:
-      "마지막 recurrent representation을 H×target-dimension 값으로 한 번에 projection해 이전 예측을 다음 입력으로 되먹이지 않고 고정 horizon을 병렬 출력하는 head입니다.",
+      "마지막 recurrent representation을 H×target-dimension 값으로 한 번에 projection해 이전 예측을 다음 입력으로 되먹이지 않고 고정 horizon을 병렬 출력하는 head다.",
     canonicalHref: "/cs/ai/lstm-timeseries#cell-architecture",
   },
   "forecast-transform-fit-boundary": {
@@ -9342,7 +9342,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Forecast transform fit boundary",
     definition:
-      "각 rolling fold의 결측 처리·scaler·feature selection parameter를 forecast origin 이전 training data로만 fit하고 validation·test에는 고정 적용하는 누출 방지 규칙입니다.",
+      "각 rolling fold의 결측 처리·scaler·feature selection parameter를 forecast origin 이전 training data로만 fit하고 validation·test에는 고정 적용하는 누출 방지 규칙이다.",
     canonicalHref: "/cs/ai/lstm-timeseries#training",
   },
   "mase-forecast-scale": {
@@ -9351,7 +9351,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Mean absolute scaled error (MASE)",
     definition:
-      "Test absolute forecast error를 같은 fold의 training seasonal-naive one-step absolute error로 나눠 series scale을 제거하고 기준선 대비 오차를 비교하는 metric입니다.",
+      "Test absolute forecast error를 같은 fold의 training seasonal-naive one-step absolute error로 나눠 series scale을 제거하고 기준선 대비 오차를 비교하는 metric이다.",
     canonicalHref: "/cs/ai/lstm-timeseries#applications",
   },
   "quantile-forecast-pinball-loss": {
@@ -9360,7 +9360,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Quantile forecast · pinball loss",
     definition:
-      "실제값이 예측 quantile 위·아래에 놓인 방향에 따라 τ와 1−τ의 서로 다른 선형 기울기를 적용해 조건부 quantile을 학습하는 비대칭 forecast loss입니다.",
+      "실제값이 예측 quantile 위·아래에 놓인 방향에 따라 τ와 1−τ의 서로 다른 선형 기울기를 적용해 조건부 quantile을 학습하는 비대칭 forecast loss다.",
     canonicalHref: "/cs/ai/lstm-timeseries#training",
   },
   "cuda-launch-hierarchy": {
@@ -26786,7 +26786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Multimodal model · vision-language model (VLM)",
     aliases: ["Multimodal Model", "Vision-Language Model", "VLM"],
     definition:
-      "여러 modality를 함께 입력받아 하나의 모델로 처리하는 multimodal model 중 image와 text 두 modality만 다루는 것이 vision-language model(VLM)이며, VLM은 각자 사전학습된 vision encoder와 LLM을 하나의 forward pass로 묶어 조립합니다.",
+      "여러 modality를 함께 입력받아 하나의 모델로 처리하는 multimodal model 중 image와 text 두 modality만 다루는 것이 vision-language model(VLM)이며, VLM은 각자 사전학습된 vision encoder와 LLM을 하나의 forward pass로 묶어 조립한다.",
     canonicalHref: "/cs/ai/vision-language-model-architecture#trace",
   },
   "multimodal-projector": {
@@ -26796,7 +26796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Multimodal projector",
     aliases: [],
     definition:
-      "Vision encoder가 만든 patch embedding의 차원을 LLM의 hidden dimension에 맞춰, image 표현을 LLM이 text token embedding과 나란히 처리할 수 있는 sequence로 바꾸는 linear 또는 MLP 계층입니다.",
+      "Vision encoder가 만든 patch embedding의 차원을 LLM의 hidden dimension에 맞춰, image 표현을 LLM이 text token embedding과 나란히 처리할 수 있는 sequence로 바꾸는 linear 또는 MLP 계층이다.",
     canonicalHref: "/cs/ai/vision-language-model-architecture#projector",
   },
   "cross-modal-alignment": {
@@ -26806,7 +26806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cross-modal alignment",
     aliases: [],
     definition:
-      "Image 표현과 text 표현을 같은 모델이 함께 추론할 수 있는 상태로 맞추는 것으로, projector 결과를 이어붙이는 concat-projection, 고정 LLM 층 사이에 끼우는 cross-attention, learnable query로 압축하는 query bottleneck처럼 결합 지점과 비용이 다른 여러 방법이 있습니다.",
+      "Image 표현과 text 표현을 같은 모델이 함께 추론할 수 있는 상태로 맞추는 것으로, projector 결과를 이어붙이는 concat-projection, 고정 LLM 층 사이에 끼우는 cross-attention, learnable query로 압축하는 query bottleneck처럼 결합 지점과 비용이 다른 여러 방법이 있다.",
     canonicalHref: "/cs/ai/vision-language-model-architecture#connectors",
   },
   "code-as-action-program-synthesis": {
@@ -28142,7 +28142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Continuous vs discrete action space",
     aliases: ["Continuous action space", "Discrete action space"],
     definition:
-      "Robot action 값을 실수 벡터로 그대로 regression할지(continuous), 미리 정한 bin으로 나눠 정수 token으로 예측할지(discrete) 정하는 action 표현의 첫 갈림길입니다.",
+      "Robot action 값을 실수 벡터로 그대로 regression할지(continuous), 미리 정한 bin으로 나눠 정수 token으로 예측할지(discrete) 정하는, action 표현의 첫 갈림길이다.",
     canonicalHref: "/cs/ai/robot-action-representations#continuous-vs-discrete",
   },
   "end-effector-pose-and-6dof": {
@@ -28152,7 +28152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "End-effector pose and 6-DoF",
     aliases: ["End-effector pose", "6-DoF pose"],
     definition:
-      "로봇 팔 끝(end-effector)이 있어야 할 위치 3자유도와 방향 3자유도를 합친 6-DoF pose를 quaternion 등 구체적 숫자 표현으로 나타내는 방법입니다.",
+      "로봇 팔 끝(end-effector)이 있어야 할 위치 3자유도와 방향 3자유도를 합친 6-DoF pose를 quaternion 등 구체적 숫자 표현으로 나타내는 방법이다.",
     canonicalHref: "/cs/ai/robot-action-representations#pose-and-text-actions",
   },
   "coordinate-as-text-action-prediction": {
@@ -28162,7 +28162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Coordinate-as-text action prediction",
     aliases: ["Coordinate-as-text", "String action prediction"],
     definition:
-      "Continuous pose·gripper 값을 bin으로 discretize한 정수로 바꾼 뒤 공백으로 이어 하나의 문자열 token sequence로 예측하는 action 표현 방법입니다.",
+      "Continuous pose·gripper 값을 bin으로 discretize한 정수로 바꾼 뒤 공백으로 이어 하나의 문자열 token sequence로 예측하는 action 표현 방법이다.",
     canonicalHref: "/cs/ai/robot-action-representations#pose-and-text-actions",
   },
   "action-chunking": {
@@ -28172,7 +28172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Action chunking",
     aliases: ["Action Chunking with Transformers", "Chunked action prediction"],
     definition:
-      "다음 action 하나가 아니라 앞으로 k timestep 동안 실행할 action sequence를 한 번의 forward pass로 함께 예측하는 방법입니다.",
+      "다음 action 하나가 아니라 앞으로 k timestep 동안 실행할 action sequence를 한 번의 forward pass로 함께 예측하는 방법이다.",
     canonicalHref: "/cs/ai/robot-action-representations#action-chunking",
   },
   "flow-matching-and-diffusion-action-head": {
@@ -28186,7 +28186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Diffusion policy",
     ],
     definition:
-      "정답 action에 noise를 섞은 중간 상태에서 정답으로 되돌리는 velocity 또는 score를 반복 추정해, continuous action의 multimodal 분포에서 표본을 생성하는 action head입니다.",
+      "정답 action에 noise를 섞은 중간 상태에서 정답으로 되돌리는 velocity 또는 score를 반복해 추정함으로써, continuous action의 multimodal 분포에서 표본을 생성하는 action head다.",
     canonicalHref:
       "/cs/ai/robot-action-representations#diffusion-and-flow-heads",
   },
@@ -28202,7 +28202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Embodied AI",
     ],
     definition:
-      "Vision-language model이 internet-scale image-text pretraining으로 얻은 semantic·상식·물리 지식을 robot이 실행하는 action policy로 넘기는 절차이며, robot demonstration data가 internet data보다 자릿수로 부족한 robot data scarcity를 보완하는 이유입니다. Embodied AI, 즉 인터넷 dataset이 아니라 자기 몸으로 환경과 상호작용하며 배우는 agent라는 상위 개념 위에서 이 transfer가 일어납니다.",
+      "vision-language model이 인터넷 규모 image-text 사전학습으로 얻은 의미·상식·물리 지식을 로봇이 실행하는 action policy로 넘기는 절차이며, 로봇 시연 데이터가 인터넷 데이터보다 자릿수로 부족한 robot data scarcity를 보완하는 이유다. embodied AI, 곧 인터넷 데이터셋이 아니라 자기 몸으로 환경과 상호작용하며 배우는 에이전트라는 상위 개념 위에서 이 transfer가 일어난다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#overview",
   },
   "grounding-and-action-space-alignment": {
@@ -28218,7 +28218,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Action-Space Alignment",
     ],
     definition:
-      "언어를 실제 object에 연결하는 language grounding, 그 object를 3D 좌표·자세에 연결하는 spatial grounding, 그 좌표를 robot action sequence로 매핑하는 action grounding을 object 사이 공간 관계를 추론하는 spatial reasoning과 함께 구분하고, VLM의 discrete output space와 robot의 continuous action space 표현 차이를 맞추는 action-space alignment 문제를 함께 다루는 계약입니다.",
+      "언어를 실제 물체에 연결하는 language grounding, 그 물체를 3D 좌표·자세에 연결하는 spatial grounding, 그 좌표를 로봇 action sequence로 매핑하는 action grounding을, 물체 사이 공간 관계를 추론하는 spatial reasoning과 함께 구분한다. VLM의 이산 출력 공간과 로봇의 연속 행동 공간의 표현 차이를 맞추는 action-space alignment 문제까지 함께 다루는 계약이다.",
     canonicalHref: "/cs/ai/vla-embodiment-gap#action-interface",
   },
   "imitation-learning-and-behavior-cloning": {
@@ -29376,7 +29376,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "학습 중 장치 상주 집합",
     definition:
-      "학습이 도는 동안 장치에 있어야 하는 것을 학습 대상 파라미터, 그 gradient와 optimizer state, 동결 부품의 가중치, 그리고 activation 네 갈래로 나눈 구분입니다. 추론과 달리 매 스텝 같은 순서를 반복하므로 부품을 내렸다 올리기 어렵습니다.",
+      "학습이 도는 동안 장치에 있어야 하는 것을 학습 대상 파라미터, 그 gradient와 optimizer state, 동결 부품의 가중치, 그리고 activation 네 갈래로 나눈 구분이다. 추론과 달리 매 스텝 같은 순서를 반복하므로 부품을 내렸다 올리기 어렵다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#residency-set",
   },
   "frozen-module-forward-residency": {
@@ -29385,7 +29385,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "동결 부품의 forward 상주 요구",
     definition:
-      "동결은 gradient와 optimizer state를 만들지 않는다는 뜻일 뿐, 매 스텝 forward에 쓰이는 부품의 가중치는 그대로 장치에 있어야 한다는 구분입니다. 학습 루프가 그 부품을 호출하는 한 내릴 수 없습니다.",
+      "동결은 gradient와 optimizer state를 만들지 않는다는 뜻일 뿐, 매 스텝 forward에 쓰이는 부품의 가중치는 그대로 장치에 있어야 한다는 구분이다. 학습 루프가 그 부품을 호출하는 한 내릴 수 없다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#frozen-forward",
   },
   "per-component-memory-ledger": {
@@ -29394,7 +29394,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "부품별 메모리 원장",
     definition:
-      "파이프라인의 모든 부품에 가중치 항을 세고, 학습 대상에만 gradient·master·optimizer state 항을 더하며, 실행 조건에서 activation 항을 구해 합치는 계산 방식입니다. 부품이 여러 개인 생성 파이프라인에서 예산을 예측 가능하게 만듭니다.",
+      "파이프라인의 모든 부품에 가중치 항을 세고, 학습 대상에만 gradient·master·optimizer state 항을 더하며, 실행 조건에서 activation 항을 구해 합치는 계산 방식이다. 부품이 여러 개인 생성 파이프라인에서 예산을 예측 가능하게 만든다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#component-budget",
   },
   "weight-vs-activation-dominance": {
@@ -29403,7 +29403,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "가중치 항과 activation 항의 지배 구간",
     definition:
-      "가중치 항은 실행 조건과 무관하게 먼저 자리를 차지하고 activation 항만 배치·해상도·프레임에 따라 자라는 구조입니다. 어느 항이 장치를 채우고 있는지에 따라 유효한 대응책이 달라집니다.",
+      "가중치 항은 실행 조건과 무관하게 먼저 자리를 차지하고 activation 항만 배치·해상도·프레임에 따라 자라는 구조이다. 어느 항이 장치를 채우고 있는지에 따라 유효한 대응책이 달라진다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#worked-budget",
   },
   "adapter-backprop-path-cost": {
@@ -29412,7 +29412,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "어댑터 역전파 경로 비용",
     definition:
-      "학습 대상이 어댑터뿐이어도 기울기가 그곳에 닿으려면 뒤쪽 base 블록을 모두 통과해야 하므로 base 가중치와 경로상 activation이 그대로 남아야 한다는 제약입니다. 어댑터 방식이 줄이는 것은 gradient와 optimizer state 항뿐입니다.",
+      "학습 대상이 어댑터뿐이어도 기울기가 그곳에 닿으려면 뒤쪽 base 블록을 모두 통과해야 하므로 base 가중치와 경로상 activation이 그대로 남아야 한다는 제약이다. 어댑터 방식이 줄이는 것은 gradient와 optimizer state 항뿐이다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#adapter-scope",
   },
   "precompute-to-evict": {
@@ -29421,7 +29421,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "사전계산으로 부품 내리기",
     definition:
-      "동결 부품의 출력이 학습 중 변하지 않는다는 성질을 이용해 학습 전에 전부 계산해 저장하고 그 부품을 장치에서 제거하는 기법입니다. 가중치 항이 통째로 빠지는 대신 디스크 사용량이 늘고 전처리 설정이 고정됩니다.",
+      "동결 부품의 출력이 학습 중 변하지 않는다는 성질을 이용해 학습 전에 전부 계산해 저장하고 그 부품을 장치에서 제거하는 기법이다. 가중치 항이 통째로 빠지는 대신 디스크 사용량이 늘고 전처리 설정이 고정된다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#precompute-offload",
   },
   "memory-overflow-diagnosis-gate": {
@@ -29430,7 +29430,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "메모리 초과 원인 판정 순서",
     definition:
-      "모델만 올린 직후와 한 스텝 뒤의 사용량을 각각 재어 가중치 항과 나머지를 분리한 뒤, 넘치는 항에 맞는 대응책을 고르는 절차입니다. 원인을 가르지 않고 배치부터 줄이면 해결되지 않는 경우가 많습니다.",
+      "모델만 올린 직후와 한 스텝 뒤의 사용량을 각각 재어 가중치 항과 나머지를 분리한 뒤, 넘치는 항에 맞는 대응책을 고르는 절차이다. 원인을 가르지 않고 배치부터 줄이면 해결되지 않는 경우가 많다.",
     canonicalHref: "/cs/ai/multi-component-finetuning-vram#budget-gate",
   },
   "accelerator-comparison-axes": {
@@ -35793,7 +35793,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "행동 조건부 latent 동역학",
     definition:
-      "현재 관측의 숫자 표현과 후보 행동을 입력으로 받아 다음 상태의 표현을 예측하는 모델입니다.",
+      "현재 관측의 숫자 표현과 후보 행동을 입력으로 받아 다음 상태의 표현을 예측하는 모델이다.",
     canonicalHref: "/cs/ai/world-model-latent-planning#names",
   },
   "world-model-receding-horizon-planning": {
@@ -35802,7 +35802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "월드모델의 관측·재계획",
     definition:
-      "후보 행동의 예측 비용을 비교해 선택하고 일부를 실행한 뒤 실제 관측에서 다시 계획하는 과정입니다.",
+      "후보 행동의 예측 비용을 비교해 고르고, 일부를 실행한 뒤 실제 관측에서 다시 계획하는 과정이다.",
     canonicalHref: "/cs/ai/world-model-latent-planning#mechanism",
   },
   "latent-collapse-prevention": {
@@ -35811,7 +35811,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Latent 표현 붕괴 방지",
     definition:
-      "모든 관측을 같은 표현으로 만들어 예측 목적만 쉽게 만족하는 해를 제한하고 구별 가능한 상태 정보를 유지하려는 학습 조건입니다.",
+      "모든 관측을 같은 표현으로 만들어 예측 목적만 쉽게 만족하는 해를 제한하고, 구별 가능한 상태 정보를 유지하려는 학습 조건이다.",
     canonicalHref: "/cs/ai/world-model-latent-planning#comparison",
   },
   "world-model-planning-evaluation": {
@@ -35820,7 +35820,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "월드모델의 계획 성능 평가",
     definition:
-      "예측 표현의 오차와 실제 행동으로 목표를 달성하는 성공률을 분리하고 horizon·환경·계산 예산을 고정해 검증하는 방법입니다.",
+      "예측 표현의 오차와 실제 행동으로 목표를 달성하는 성공률을 분리하고, horizon·환경·계산 예산을 고정해 검증하는 방법이다.",
     canonicalHref: "/cs/ai/world-model-latent-planning#limits",
   },
   "constrained-reed-solomon-query": {
@@ -46076,7 +46076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "월드 모델이라는 말의 다섯 갈래",
     aliases: ["Five meanings of world model", "World model taxonomy"],
     definition:
-      "월드 모델이라는 이름이 붙은 모델을 강화학습의 전이 모델, 표현 예측, 조작할 수 있는 영상 생성, 3D 장면 생성, 언어 모델 속 암묵적 세계 표현의 다섯 갈래로 나눈 지도입니다. 모두 본 것과 행동을 받아 아직 안 본 것을 내지만 그것이 무엇이냐가 갈래를 가릅니다.",
+      "월드 모델이라는 이름이 붙은 모델을 강화학습의 전이 모델, 표현 예측, 조작할 수 있는 영상 생성, 3D 장면 생성, 언어 모델 속 암묵적 세계 표현의 다섯 갈래로 나눈 지도이다. 모두 본 것과 행동을 받아 아직 안 본 것을 내지만 그것이 무엇이냐가 갈래를 가른다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#five-map",
   },
   "world-model-output-place": {
@@ -46086,7 +46086,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "월드 모델의 출력 자리",
     aliases: ["World model output type"],
     definition:
-      "월드 모델이 내놓는 것이 픽셀, 작은 잠재 벡터와 보상, 표현 벡터, 3D 자료구조, 출력이 아닌 내부 표현 중 어느 것이냐입니다. 출력을 누가 쓰느냐가 이 자리를 정해서, 사람 눈이 보면 화질과 지연이, 계획기나 학습 알고리즘이 쓰면 행동에 따른 차이가 중요해집니다.",
+      "월드 모델이 내놓는 것이 픽셀, 작은 잠재 벡터와 보상, 표현 벡터, 3D 자료구조, 출력이 아닌 내부 표현 중 어느 것이냐이다. 출력을 누가 쓰느냐가 이 자리를 정해서, 사람 눈이 보면 화질과 지연이, 계획기나 학습 알고리즘이 쓰면 행동에 따른 차이가 중요해진다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#output-place",
   },
   "action-input-world-model-test": {
@@ -46096,7 +46096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행동 입력 시험",
     aliases: ["Action-conditioning test", "행동을 바꿔 결과가 갈리는지 보는 시험"],
     definition:
-      "같은 시작 장면에 서로 다른 행동을 넣었을 때 결과가 갈리는지로 그 모델이 행동의 결과를 아는지 가리는 방법입니다. 두 결과가 같은 그림이면 영상이 좋아도 영상 예측기이지 행동 조건 모델이 아닙니다.",
+      "같은 시작 장면에 서로 다른 행동을 넣었을 때 결과가 갈리는지로 그 모델이 행동의 결과를 아는지 가리는 방법이다. 두 결과가 같은 그림이면 영상이 좋아도 영상 예측기이지 행동 조건 모델이 아니다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#action-input",
   },
   "closed-loop-vs-open-loop-prediction": {
@@ -46106,7 +46106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "닫힌 고리와 열린 줄",
     aliases: ["Closed-loop vs open-loop rollout"],
     definition:
-      "예측하고 실행한 뒤 다시 관측해 오차를 지우는 고리가 닫힌 구조와, 자기 출력을 다음 입력으로 계속 먹어 오차가 고쳐지지 않는 열린 구조의 차이입니다. 속도 감쇠 비율 0.9 대 0.8 가정에서 3스텝마다 재관측하면 위치 오차 최대는 0.487이고 열린 채 10스텝이면 2.292입니다.",
+      "예측하고 실행한 뒤 다시 관측해 오차를 지우는 고리가 닫힌 구조와, 자기 출력을 다음 입력으로 계속 먹어 오차가 고쳐지지 않는 열린 구조의 차이이다. 속도 감쇠 비율 0.9 대 0.8 가정에서 3스텝마다 재관측하면 위치 오차 최대는 0.487이고 열린 채 10스텝이면 2.292이다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#who-fixes",
   },
   "frame-generated-vs-stored-world": {
@@ -46116,7 +46116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프레임으로 만드는 세계와 저장한 세계",
     aliases: ["Frame-generated world vs stored 3D world"],
     definition:
-      "조작형 영상 모델은 세계를 따로 저장하지 않고 지난 프레임 캐시에만 두어 행동에 반응하지만 돌아오면 달라질 수 있고, 3D 생성형은 점 구름이나 메시로 한 번 저장해 돌아와도 같지만 물체가 반응하지 않는 차이입니다. 화면이 무너지지 않는 안정과 돌아온 곳이 같은 기억은 다른 성질입니다.",
+      "조작형 영상 모델은 세계를 따로 저장하지 않고 지난 프레임 캐시에만 두어 행동에 반응하지만 돌아오면 달라질 수 있고, 3D 생성형은 점 구름이나 메시로 한 번 저장해 돌아와도 같지만 물체가 반응하지 않는 차이이다. 화면이 무너지지 않는 안정과 돌아온 곳이 같은 기억은 다른 성질이다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#frames-vs-3d",
   },
   "world-model-three-questions": {
@@ -46126,7 +46126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "월드 모델 판별 질문 셋",
     aliases: ["Three questions for a world-model claim"],
     definition:
-      "월드 모델이 됐다는 말을 들으면 출력을 누가 쓰나, 행동이 입력에 있나, 틀렸을 때 누가 고치나의 세 질문으로 어느 갈래이며 무엇을 주장하는지 가리는 방법입니다. 조건이 공개되지 않은 시연은 판정하지 않고 주장으로 읽습니다.",
+      "월드 모델이 됐다는 말을 들으면 출력을 누가 쓰나, 행동이 입력에 있나, 틀렸을 때 누가 고치나의 세 질문으로 어느 갈래이며 무엇을 주장하는지 가리는 방법이다. 조건이 공개되지 않은 시연은 판정하지 않고 주장으로 읽는다.",
     canonicalHref: "/cs/ai/world-model-five-meanings#three-questions",
   },
   "observation-vs-state-transition-model": {
@@ -46136,7 +46136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관측과 상태, 전이 모델과 보상 모델",
     aliases: ["Transition model", "Observation vs state"],
     definition:
-      "관측은 카메라 화면 같은 입력이고 상태는 지난 관측을 요약해 다음에 일어날 일을 정하기에 충분하게 만든 것이며, 전이 모델은 상태와 행동에서 다음 상태를, 보상 모델은 같은 입력에서 보상을 내는 모델입니다. 화면 한 장은 공의 속도가 없어 보통 상태가 아닙니다.",
+      "관측은 카메라 화면 같은 입력이고 상태는 지난 관측을 요약해 다음에 일어날 일을 정하기에 충분하게 만든 것이다. 전이 모델은 상태와 행동에서 다음 상태를, 보상 모델은 같은 입력에서 보상을 내는 모델이다. 화면 한 장은 공의 속도가 없어 보통 상태가 아니다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#not-state",
   },
   "imagined-planning-vs-policy-learning": {
@@ -46146,7 +46146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상상으로 계획하기와 정책 학습하기",
     aliases: ["Planning vs policy learning in imagination"],
     definition:
-      "모델 안에서 후보를 굴려 행동할 때마다 고르는 계획과, 상상 궤적을 학습 데이터로 써서 행동을 내는 정책망을 미리 배워 쓸 때 한 번만 부르는 정책 학습의 교환입니다. 행동 4개에 15스텝이면 후보가 4¹⁵ ≈ 10.7억 개라 전부 세는 계획이 막힙니다.",
+      "모델 안에서 후보를 굴려 행동할 때마다 고르는 계획과, 상상 궤적을 학습 데이터로 써서 행동을 내는 정책망을 미리 배워 쓸 때 한 번만 부르는 정책 학습 사이의 교환이다. 행동 4개에 15스텝이면 후보가 4¹⁵ ≈ 10.7억 개라 전부 세는 계획이 막힌다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#explosion",
   },
   "short-imagination-terminal-value": {
@@ -46156,7 +46156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "짧은 상상과 끝 가치",
     aliases: ["Short rollout with bootstrapped value", "Imagined return"],
     definition:
-      "상상을 몇 스텝만 굴려 할인된 보상을 더하고 끝 상태의 가치를 가치망의 추정으로 이어 붙여 수익을 얻는 방법입니다. 할인율 0.9에서 보상 −1, −1, +9이면 5.39이고 끝 가치 추정 4를 0.729배로 더하면 약 8.31입니다.",
+      "상상을 몇 스텝만 굴려 할인된 보상을 더하고 끝 상태의 가치를 가치망의 추정으로 이어 붙여 수익을 얻는 방법이다. 할인율 0.9에서 보상 −1, −1, +9이면 5.39이고, 끝 가치 추정 4를 0.729배로 더하면 약 8.31이다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#short-imagine",
   },
   "model-error-compounding-in-imagination": {
@@ -46166,7 +46166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상상 속 오차 누적",
     aliases: ["Model rollout drift", "Exposure bias in world models"],
     definition:
-      "틀린 예측이 다음 예측의 입력이 되어 오차가 스텝마다 불어나는 현상입니다. 학습 때는 진짜 이전 상태를 받고 쓸 때는 자기가 낸 상태를 받는 입력 차이도 한 원인입니다. 속도 감쇠 0.9 대 0.8에서 위치 오차는 1스텝 0.100, 3스텝 0.487, 10스텝 2.292입니다.",
+      "틀린 예측이 다음 예측의 입력이 되어 오차가 스텝마다 불어나는 현상이다. 학습 때는 진짜 이전 상태를 받고 쓸 때는 자기가 낸 상태를 받는 입력 차이도 한 원인이다. 속도 감쇠 0.9 대 0.8에서 위치 오차는 1스텝 0.100, 3스텝 0.487, 10스텝 2.292이다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#compounding",
   },
   "latent-imagination-cost": {
@@ -46176,7 +46176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "잠재에서 상상하는 비용",
     aliases: ["Why imagine in latent space"],
     definition:
-      "화면을 그리는 일은 학습 때만 하고 상상은 작은 잠재 벡터에서만 굴려 스텝마다 만드는 숫자 수를 줄이는 설계입니다. 64×64×3 화면 12,288개 대 잠재 64개이면 후보 1,000개 × 15스텝에서 184,320,000개 대 960,000개로 192배 차이입니다.",
+      "화면을 그리는 일은 학습 때만 하고 상상은 작은 잠재 벡터에서만 굴려 스텝마다 만드는 숫자 수를 줄이는 설계이다. 64×64×3 화면 12,288개 대 잠재 64개이면 후보 1,000개 × 15스텝에서 184,320,000개 대 960,000개로 192배 차이가 난다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#latent-why",
   },
   "recurrent-state-space-prior-posterior": {
@@ -46186,7 +46186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결정적 기억 줄과 확률 줄의 사전·사후",
     aliases: ["RSSM", "Recurrent State-Space Model", "Prior and posterior latent"],
     definition:
-      "끊기지 않는 결정적 기억과 매 스텝 뽑는 확률 변수를 함께 두는 잠재 동역학입니다. 확률 변수의 분포를 화면 없이 짐작한 사전과 화면을 보고 정한 사후로 두고 둘을 가깝게 학습해, 상상할 때는 사전만으로 굴릴 수 있게 합니다.",
+      "끊기지 않는 결정적 기억과 매 스텝 뽑는 확률 변수를 함께 두는 잠재 동역학이다. 확률 변수의 분포를 화면 없이 짐작한 사전과 화면을 보고 정한 사후로 두고 둘을 가깝게 학습해, 상상할 때는 사전만으로 굴릴 수 있게 한다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#two-paths",
   },
   "dream-exploit-model-bias": {
@@ -46196,7 +46196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "꿈속 꼼수: 모델이 틀린 곳을 이용하는 정책",
     aliases: ["Model exploitation", "Optimistic model error exploitation"],
     definition:
-      "점수가 가장 높은 행동을 고르는 절차가 모델이 낙관적으로 틀린 곳을 일부러 찾아가, 모델 안에서만 통하고 실제에서는 실패하는 행동을 배우는 위험입니다. 격자에서 모델이 모르는 벽이 있으면 +7로 상상한 후보가 실제로는 막힙니다.",
+      "점수가 가장 높은 행동을 고르는 절차가 모델이 낙관적으로 틀린 곳을 일부러 찾아가, 모델 안에서만 통하고 실제에서는 실패하는 행동을 배우는 위험이다. 격자에서 모델이 모르는 벽이 있으면 +7로 상상한 후보가 실제로는 막힌다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#transition",
   },
   "dreamer-actor-critic-in-imagination": {
@@ -46206,7 +46206,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상상 궤적 위의 배우·평가자 학습",
     aliases: ["Dreamer", "Actor-critic in latent imagination"],
     definition:
-      "실제 경험의 잠재 상태에서 출발해 사전만으로 짧게 굴린 궤적 위에서 행동을 내는 배우와 가치를 재는 평가자를 배우는 방법입니다. 전이 모델이 미분 가능해 상상 수익의 기울기를 모델을 거슬러 역전파하고, 이후 판은 이산 잠재와 크기를 다스리는 장치, 오프라인 데이터만으로 학습하는 방향으로 이어집니다.",
+      "실제 경험의 잠재 상태에서 출발해 사전만으로 짧게 굴린 궤적 위에서 행동을 내는 배우와 가치를 재는 평가자를 배우는 방법이다. 전이 모델이 미분 가능해 상상 수익의 기울기를 모델을 거슬러 역전파하고, 이후 판은 이산 잠재와 크기를 다스리는 장치, 오프라인 데이터만으로 학습하는 방향으로 이어진다.",
     canonicalHref: "/cs/ai/model-based-rl-imagination#actor-critic",
   },
   "interactive-video-world-model-contract": {
@@ -46216,7 +46216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조작형 영상 모델의 세 조건: 차례로, 몇 스텝으로, 행동을 받아",
     aliases: ["Action-conditioned autoregressive video model", "Interactive video world model"],
     definition:
-      "방금 누른 키와 지난 프레임을 받아 다음 프레임 한 장만 내는 영상 생성 모델입니다. 보통의 영상 모델이 프레임 전체를 함께 만들고, 잡음 제거를 수십 번 하며, 행동 입력이 없다는 세 점을 고쳐 차례로 내기, 몇 번의 잡음 제거, 행동 조건으로 바꿉니다.",
+      "방금 누른 키와 지난 프레임을 받아 다음 프레임 한 장만 내는 영상 생성 모델이다. 보통의 영상 모델이 프레임 전체를 함께 만들고, 잡음 제거를 수십 번 하며, 행동 입력이 없다는 세 점을 고쳐 차례로 내기, 몇 번의 잡음 제거, 행동 조건으로 바꾼다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#next-frame",
   },
   "video-latent-token-budget": {
@@ -46226,7 +46226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "영상 잠재 토큰 예산: 묶음당 토큰 × 초당 묶음 × 길이",
     aliases: ["Spatiotemporal latent token budget", "Video token count"],
     definition:
-      "영상을 공간 격자와 시간 묶음으로 압축한 잠재 토큰의 수를 가로·세로 압축 뒤 격자 칸 수 × 초당 묶음 수 × 초로 세는 계산입니다. 한꺼번에 만들면 어텐션 쌍이 길이의 제곱으로 늘고, 차례로 만들면 새 묶음 × 보는 과거에만 비례합니다.",
+      "영상을 공간 격자와 시간 묶음으로 압축한 잠재 토큰의 수를 가로·세로 압축 뒤 격자 칸 수 × 초당 묶음 수 × 초로 세는 계산이다. 한꺼번에 만들면 어텐션 쌍이 길이의 제곱으로 늘고, 차례로 만들면 새 묶음 × 보는 과거에만 비례한다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#video-latent",
   },
   "context-noise-augmentation-drift": {
@@ -46236,7 +46236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지난 프레임에 잡음을 섞고 세기를 알리는 뭉개짐 방지",
     aliases: ["Context noise augmentation", "Noise-level conditioning against drift"],
     definition:
-      "학습 때 입력으로 쓰는 지난 프레임에 가우시안 잡음을 섞고 그 세기를 모델에 함께 알려, 쓸 때 자기 출력의 작은 흠이 되먹임으로 커지는 것을 줄이는 방법입니다. 입력의 흠을 고치는 법을 배우게 하는 것이라 낯선 종류의 오류까지 막지는 못합니다.",
+      "학습 때 입력으로 쓰는 지난 프레임에 가우시안 잡음을 섞고 그 세기를 모델에 함께 알려, 쓸 때 자기 출력의 작은 흠이 되먹임으로 커지는 것을 줄이는 방법이다. 입력의 흠을 고치는 법을 배우게 하는 것이라 낯선 종류의 오류까지 막지는 못한다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#drift",
   },
   "latent-action-codebook": {
@@ -46246,7 +46246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "잠재 행동: 두 프레임의 변화를 작은 코드 하나로 설명하게 하기",
     aliases: ["Latent action model", "Learned discrete action codebook"],
     definition:
-      "행동 표지가 없는 영상에서 연속한 두 프레임의 변화를 코드북 크기가 작은(예: 8개, 3비트) 이산 코드 하나로만 복원기에 전하게 학습해, 그 코드가 조작 노릇을 하도록 만드는 방법입니다. 쓸 때는 코드북만 남기고 사용자가 번호를 고릅니다.",
+      "행동 표지가 없는 영상에서 연속한 두 프레임의 변화를 코드북 크기가 작은(예: 8개, 3비트) 이산 코드 하나로만 복원기에 전하게 학습해, 그 코드가 조작 노릇을 하도록 만드는 방법이다. 쓸 때는 코드북만 남기고 사용자가 번호를 고른다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#latent-action",
   },
   "history-conditioning-training-regimes": {
@@ -46256,7 +46256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "과거 프레임 조건의 세 학습 방식: 교사 강제, 프레임별 잡음, 자기 강제",
     aliases: ["Diffusion forcing vs self forcing", "Self-generated history training"],
     definition:
-      "차례로 내는 영상 확산 모델을 학습할 때 과거 프레임으로 깨끗한 진짜, 프레임마다 다른 잡음이 낀 진짜, 학습 중 자기가 만든 프레임을 주는 세 방식입니다. 마지막 방식은 쓸 때와 같은 입력으로 배우고 손실을 영상 전체에 겁니다. 학습 비용이 늘어납니다.",
+      "차례로 내는 영상 확산 모델을 학습할 때 과거 프레임으로 깨끗한 진짜, 프레임마다 다른 잡음이 낀 진짜, 학습 중 자기가 만든 프레임을 주는 세 방식이다. 마지막 방식은 쓸 때와 같은 입력으로 배우고 손실을 영상 전체에 건다. 학습 비용이 늘어난다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#forcing",
   },
   "stability-vs-persistence-claims": {
@@ -46266,7 +46266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "화면이 안 무너지는 안정과 돌아온 곳이 같은 기억의 구분",
     aliases: ["Visual stability vs world persistence", "Appearance vs identity persistence"],
     definition:
-      "오래 이어도 화질이 유지되는 안정과, 창 밖으로 나갔다 돌아온 곳이 전과 같은 기억은 다른 주장입니다. 한 공개 모델의 논문은 창 밖 영역이 기억되지 않고 다시 만들어진다고 적었습니다. 발표의 지속 시간 숫자는 어느 쪽인지, 어떤 장비·판인지와 함께 읽어야 합니다.",
+      "오래 이어도 화질이 유지되는 안정과, 창 밖으로 나갔다 돌아온 곳이 전과 같은 기억은 다른 주장이다. 한 공개 모델의 논문은 창 밖 영역이 기억되지 않고 다시 만들어진다고 적었다. 발표의 지속 시간 숫자는 어느 쪽인지, 어떤 장비·판인지와 함께 읽어야 한다.",
     canonicalHref: "/cs/ai/interactive-video-world-models#events",
   },
   "frame-deadline-vs-control-latency": {
@@ -46338,7 +46338,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Four moves of 3D reconstruction",
       "사진에서 3D 장면까지의 흐름"
     ],
-    "definition": "사진 묶음을 3D 장면으로 만드는 일을 카메라 자리 찾기, 장면 채우기, 저장하기, 다시 그리기의 네 일로 나눈 지도입니다. 앞의 일이 틀리면 뒤의 모든 일이 틀립니다.",
+    "definition": "사진 묶음을 3D 장면으로 만드는 일을 카메라 자리 찾기, 장면 채우기, 저장하기, 다시 그리기의 네 일로 나눈 지도다. 앞의 일이 틀리면 뒤의 모든 일이 틀린다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#four-moves"
   },
   "train-once-render-per-view": {
@@ -46349,7 +46349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "aliases": [
       "Train once per scene, render per view"
     ],
-    "definition": "복원된 장면 표현은 장면마다 한 번 학습하고 이후 새 시점을 요청할 때마다 화면 한 장을 그리는 비용이 듭니다. 뷰어에서 돌려 볼 때 드는 비용이 렌더의 몫이라는 뜻입니다.",
+    "definition": "복원된 장면 표현은 장면마다 한 번 학습하고 이후 새 시점을 요청할 때마다 화면 한 장을 그리는 비용이 든다. 뷰어에서 돌려 볼 때 드는 비용이 렌더의 몫이라는 뜻이다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#four-moves"
   },
   "scene-six-representations": {
@@ -46361,7 +46361,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Six scene representations",
       "점 구름·메시·복셀·거리 함수·방사장·가우시안"
     ],
-    "definition": "3D 모델이라는 말이 가리키는 점 구름, 메시, 복셀, 거리 함수, 방사장, 가우시안 덩어리의 여섯 방식입니다. 각각 적어 두는 것이 달라 잘하는 일과 못하는 일이 갈립니다.",
+    "definition": "3D 모델이라는 말이 가리키는 점 구름, 메시, 복셀, 거리 함수, 방사장, 가우시안 덩어리의 여섯 방식이다. 각각 적어 두는 것이 달라 잘하는 일과 못하는 일이 갈린다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#six-forms"
   },
   "geometry-vs-appearance-storage": {
@@ -46372,7 +46372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "aliases": [
       "Geometry-first vs appearance-first scene storage"
     ],
-    "definition": "점 구름, 메시, 복셀, 거리 함수는 모양을 저장하고 색을 덧붙이며, 방사장과 가우시안은 어느 방향에서 보면 어떤 색이 보이는지를 저장하고 모양은 부산물입니다. 치수 재기에는 앞쪽이 맞습니다.",
+    "definition": "점 구름, 메시, 복셀, 거리 함수는 모양을 저장하고 색을 덧붙이며, 방사장과 가우시안은 어느 방향에서 보면 어떤 색이 보이는지를 저장하고 모양은 부산물로 따라온다. 치수 재기에는 앞쪽이 맞다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#six-forms"
   },
   "reconstruction-four-generations": {
@@ -46383,7 +46383,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "aliases": [
       "Four generations of 3D reconstruction"
     ],
-    "definition": "기하로 풀기, 신경망 함수로 학습하기, 반투명 조각으로 학습하기, 한 번의 순전파로 예측하기의 네 갈래입니다. 서로 바꿔 쓰는 관계가 아니라 앞 세대가 포즈와 기준을 대고 뒤 세대가 속도와 자유를 가져오는 쌓이는 관계입니다.",
+    "definition": "기하로 풀기, 신경망 함수로 학습하기, 반투명 조각으로 학습하기, 한 번의 순전파로 예측하기의 네 갈래다. 서로 바꿔 쓰는 관계가 아니라 앞 세대가 포즈와 기준을 대고 뒤 세대가 속도와 자유를 가져오는 쌓이는 관계다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#four-generations"
   },
   "reconstruction-vs-generation": {
@@ -46394,7 +46394,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "aliases": [
       "Recorded vs invented 3D regions"
     ],
-    "definition": "찍은 곳까지만 3D로 되살리는 복원과, 찍지 않은 곳을 확산 모델 등으로 지어내는 생성을 구별하는 질문입니다. 뷰어에서는 비슷하게 보이므로 이 칸이 찍힌 것인가 지어진 것인가를 묻습니다.",
+    "definition": "찍은 곳까지만 3D로 되살리는 복원과, 찍지 않은 곳을 확산 모델 등으로 지어내는 생성을 구별하는 질문이다. 뷰어에서는 비슷하게 보이므로 이 칸이 찍힌 것인가 지어진 것인가를 묻는다.",
     "canonicalHref": "/cs/ai/scene-3d-big-picture#invent-vs-record"
   },
   "pinhole-projection-division": {
@@ -46407,7 +46407,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "perspective division",
       "원근 나눗셈"
     ],
-    "definition": "카메라 좌표계의 점 (X, Y, Z)가 u = f·X/Z + cx, v = f·Y/Z + cy로 픽셀이 되는 식입니다. Z로 나누는 순간 깊이는 결과에 남지 않습니다.",
+    "definition": "카메라 좌표계의 점 (X, Y, Z)가 u = f·X/Z + cx, v = f·Y/Z + cy로 픽셀이 되는 식이다. Z로 나누는 순간 깊이는 결과에 남지 않는다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#pinhole"
   },
   "ray-ambiguity-same-pixel": {
@@ -46419,7 +46419,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Depth ambiguity along a ray",
       "픽셀 하나는 광선 하나"
     ],
-    "definition": "X/Z와 Y/Z가 같은 점은 카메라 중심에서 뻗는 반직선 위에 놓여 모두 같은 픽셀에 찍힙니다. 한 장의 사진에서 픽셀이 알려 주는 것은 점이 아니라 방향뿐입니다.",
+    "definition": "X/Z와 Y/Z가 같은 점은 카메라 중심에서 뻗는 반직선 위에 놓여 모두 같은 픽셀에 찍힌다. 한 장의 사진에서 픽셀이 알려 주는 것은 점이 아니라 방향뿐이다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#same-ray"
   },
   "camera-intrinsics-extrinsics": {
@@ -46432,7 +46432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "내부 파라미터와 외부 파라미터",
       "camera pose"
     ],
-    "definition": "초점 거리와 영상 중심을 묶은 3×3 행렬 K(사진 묶음이 공유)와, 카메라의 위치 3개와 회전 3 자유도로 이루어진 사진마다의 포즈입니다. 세계 좌표 → 카메라 좌표 → 영상 평면 → 픽셀의 좌표계 넷을 잇습니다.",
+    "definition": "초점 거리와 영상 중심을 묶은 3×3 행렬 K(사진 묶음이 공유)와, 카메라의 위치 3개와 회전 3 자유도로 이루어진 사진마다의 포즈다. 세계 좌표 → 카메라 좌표 → 영상 평면 → 픽셀의 좌표계 넷을 잇는다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#intrinsics"
   },
   "stereo-disparity-depth": {
@@ -46445,7 +46445,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "parallax depth",
       "삼각측량 시차식"
     ],
-    "definition": "나란한 두 카메라에서 같은 점의 두 픽셀 차이 d가 깊이에 반비례해 Z = f·B/d로 깊이를 되찾는 식입니다. 대응점·포즈·점 가운데 둘을 알면 나머지가 나옵니다.",
+    "definition": "나란한 두 카메라에서 같은 점의 두 픽셀 차이 d가 깊이에 반비례해 Z = f·B/d로 깊이를 되찾는 식이다. 대응점·포즈·점 가운데 둘을 알면 나머지가 나온다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#parallax"
   },
   "depth-error-baseline": {
@@ -46457,7 +46457,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Depth error vs baseline",
       "δZ ≈ Z²/(f·B)·δd"
     ],
-    "definition": "1픽셀 매칭 오차가 낳는 깊이 오차가 거리의 제곱에 비례하고 카메라 간격 B에 반비례한다는 근사 δZ ≈ Z²/(f·B)·δd입니다. 제자리 회전은 B = 0이라 깊이를 되찾지 못합니다.",
+    "definition": "1픽셀 매칭 오차가 낳는 깊이 오차가 거리의 제곱에 비례하고 카메라 간격 B에 반비례한다는 근사 δZ ≈ Z²/(f·B)·δd이다. 제자리 회전은 B = 0이라 깊이를 되찾지 못한다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#error"
   },
   "epipolar-constraint": {
@@ -46470,7 +46470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "에피폴라 선",
       "fundamental matrix constraint"
     ],
-    "definition": "한 사진의 픽셀에 대응하는 다른 사진의 픽셀이 한 직선 위에만 있다는 제약입니다. 나란한 카메라에서는 같은 높이의 가로줄이어서 탐색이 1,280개로 줄고, 일반적인 경우는 3×3 행렬 하나가 담습니다.",
+    "definition": "한 사진의 픽셀에 대응하는 다른 사진의 픽셀이 한 직선 위에만 있다는 제약이다. 나란한 카메라에서는 같은 높이의 가로줄이어서 탐색이 1,280개로 줄고, 일반적인 경우는 3×3 행렬 하나가 담는다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#epipolar"
   },
   "scale-ambiguity": {
@@ -46482,7 +46482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Scale ambiguity",
       "닮음 변환 7 자유도"
     ],
-    "definition": "장면과 카메라 이동을 함께 키워도 모든 사진이 같아서 사진만으로는 크기를 알 수 없다는 성질입니다. 크기 1, 회전 3, 이동 3의 일곱 자유도가 정해지지 않아 실제 치수는 밖에서 넣어야 합니다.",
+    "definition": "장면과 카메라 이동을 함께 키워도 모든 사진이 같아서 사진만으로는 크기를 알 수 없다는 성질이다. 크기 1, 회전 3, 이동 3의 일곱 자유도가 정해지지 않아 실제 치수는 밖에서 넣어야 한다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#scale"
   },
   "rotation-matrix-quaternion": {
@@ -46494,7 +46494,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Rotation matrix vs quaternion",
       "쿼터니언 회전 표기"
     ],
-    "definition": "회전은 자유도가 셋인데 3×3 행렬은 숫자 아홉 개에 여섯 조건이 걸리고, 쿼터니언은 숫자 네 개에 길이 1이라는 조건 하나만 남습니다. 축 a로 φ만큼 돌리면 (cos φ/2, a·sin φ/2)입니다.",
+    "definition": "회전은 자유도가 셋인데 3×3 행렬은 숫자 아홉 개에 여섯 조건이 걸리고, 쿼터니언은 숫자 네 개에 길이 1이라는 조건 하나만 남는다. 축 a로 φ만큼 돌리면 (cos φ/2, a·sin φ/2)이다.",
     "canonicalHref": "/cs/ai/camera-geometry-triangulation#rotation"
   },
   "radiance-field-function": {
@@ -46507,7 +46507,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "NeRF",
       "방사장 함수"
     ],
-    "definition": "위치 (x, y, z)와 보는 방향을 넣으면 그 점의 밀도 σ와 색 c를 내는 함수이고 신경망 가중치로 저장합니다. 격자도 삼각형도 없고 장면 한 개가 망 하나입니다.",
+    "definition": "위치 (x, y, z)와 보는 방향을 넣으면 그 점의 밀도 σ와 색 c를 내는 함수이고 신경망 가중치로 저장한다. 격자도 삼각형도 없고 장면 한 개가 망 하나다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#question"
   },
   "density-position-color-direction": {
@@ -46518,7 +46518,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "aliases": [
       "View-dependent color, view-independent density"
     ],
-    "definition": "망이 밀도를 위치만의 함수로 두고 색에만 보는 방향을 허용하는 설계입니다. 밀도까지 방향을 보면 사진마다 다른 모양을 지어낼 수 있고, 색이 방향을 보는 덕에 광택과 반사를 담습니다.",
+    "definition": "망이 밀도를 위치만의 함수로 두고 색에만 보는 방향을 허용하는 설계다. 밀도까지 방향을 보면 사진마다 다른 모양을 지어낼 수 있고, 색이 방향을 보는 덕에 광택과 반사를 담는다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#question"
   },
   "volume-rendering-alpha-compositing": {
@@ -46531,7 +46531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "alpha compositing along a ray",
       "C = ΣT·α·c"
     ],
-    "definition": "광선을 구간으로 나눠 αᵢ = 1 − exp(−σᵢδᵢ), Tᵢ = Π(1−αⱼ), 픽셀 색 C = Σ Tᵢ·αᵢ·cᵢ로 합성하는 식입니다. 이 글이 정본이고 뒤 글의 가우시안 합성이 같은 형태를 씁니다.",
+    "definition": "광선을 구간으로 나눠 αᵢ = 1 − exp(−σᵢδᵢ), Tᵢ = Π(1−αⱼ), 픽셀 색 C = Σ Tᵢ·αᵢ·cᵢ로 합성하는 식이다. 이 글이 정본이고 뒤 글의 가우시안 합성이 같은 형태를 쓴다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#one-ray"
   },
   "transmittance-occlusion-weight": {
@@ -46544,7 +46544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "ray weights",
       "가중치 T·α"
     ],
-    "definition": "앞 구간이 막은 만큼 뒤 구간의 몫이 줄어드는 도달 비율 T와 그 구간의 가중치 T·α입니다. 표본 4개 예에서 밀도가 가장 높은 넷째 표본의 가중치가 0.168뿐이고 깊이는 가중치 평균 3.24m로 읽습니다.",
+    "definition": "앞 구간이 막은 만큼 뒤 구간의 몫이 줄어드는 도달 비율 T와 그 구간의 가중치 T·α다. 표본 4개 예에서 밀도가 가장 높은 넷째 표본의 가중치가 0.168뿐이고 깊이는 가중치 평균 3.24m로 읽는다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#one-ray"
   },
   "render-and-compare-training": {
@@ -46556,7 +46556,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Analysis-by-synthesis training",
       "photometric loss training"
     ],
-    "definition": "한 스텝에 픽셀 4096개를 뽑아 광선 렌더로 색을 그리고 실제 사진 픽셀과의 제곱 오차를 역전파해 가중치를 고치는 학습입니다. 데이터셋이 이 장면의 사진뿐이라 한 장면에 망 하나를 새로 학습합니다.",
+    "definition": "한 스텝에 픽셀 4096개를 뽑아 광선 렌더로 색을 그리고 실제 사진 픽셀과의 제곱 오차를 역전파해 가중치를 고치는 학습이다. 데이터셋이 이 장면의 사진뿐이라 한 장면에 망 하나를 새로 학습한다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#training"
   },
   "nerf-positional-encoding": {
@@ -46568,7 +46568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Fourier feature encoding for NeRF",
       "γ(p) frequency encoding"
     ],
-    "definition": "좌표 p를 서로 다른 주파수의 사인과 코사인 L쌍으로 펼쳐 망에 넣는 인코딩입니다. 위치 L=10(60차원), 방향 L=4(24차원)이고 제거 실험에서 위치 인코딩을 빼면 PSNR이 31.01에서 28.77로 떨어졌습니다.",
+    "definition": "좌표 p를 서로 다른 주파수의 사인과 코사인 L쌍으로 펼쳐 망에 넣는 인코딩이다. 위치 L=10(60차원), 방향 L=4(24차원)이고 제거 실험에서 위치 인코딩을 빼면 PSNR이 31.01에서 28.77로 떨어졌다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#encoding"
   },
   "nerf-hierarchical-sampling": {
@@ -46580,7 +46580,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Coarse-to-fine sampling",
       "importance sampling along ray"
     ],
-    "definition": "먼저 고르게 64곳을 물어 가중치 분포를 얻고 가중치가 높은 곳 근처에서 128곳을 더 뽑는 두 번 묻기입니다. 픽셀 하나에 망 질의가 64 + 192 = 256번입니다.",
+    "definition": "먼저 고르게 64곳을 물어 가중치 분포를 얻고 가중치가 높은 곳 근처에서 128곳을 더 뽑는 두 번 묻기다. 픽셀 하나에 망 질의가 64 + 192 = 256번이다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#hierarchical"
   },
   "nerf-failure-modes": {
@@ -46592,7 +46592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "NeRF limitations",
       "floaters"
     ],
-    "definition": "논문이 적은 한계(느림, 해석 어려움, 장면마다 망 학습)와 흔히 알려진 떠다니는 조각·구워진 조명·포즈 오차의 영향입니다. 뒤의 셋은 이 글이 원문으로 확인하지 못했습니다.",
+    "definition": "논문이 적은 한계(느림, 해석 어려움, 장면마다 망 학습)와 흔히 알려진 떠다니는 조각·구워진 조명·포즈 오차의 영향이다. 뒤의 셋은 이 글이 원문으로 확인하지 못했다.",
     "canonicalHref": "/cs/ai/nerf-volume-rendering#failures"
   },
   "gaussian-splat-primitive-59-values": {
@@ -46602,7 +46602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "3D Gaussian splat primitive: 59 values per piece",
     aliases: ["3D Gaussian Splatting", "가우시안 조각"],
     definition:
-      "장면을 함수가 아니라 반투명한 3차원 가우시안 타원체의 목록으로 저장하는 표현입니다. 조각 하나는 위치 3, 크기 3, 회전 4, 불투명도 1, 구면 조화 색 계수 48의 59개 값이며 32비트로 236바이트이고, 300만 조각이면 약 700MB입니다. 색 계수가 값의 81%를 차지합니다.",
+      "장면을 함수가 아니라 반투명한 3차원 가우시안 타원체의 목록으로 저장하는 표현이다. 조각 하나는 위치 3, 크기 3, 회전 4, 불투명도 1, 구면 조화 색 계수 48의 59개 값이며 32비트로 236바이트이고, 300만 조각이면 약 700MB다. 색 계수가 값의 81%를 차지한다.",
     canonicalHref: "/cs/ai/gaussian-splatting#piece",
   },
   "gaussian-covariance-scale-rotation-factorization": {
@@ -46612,7 +46612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Covariance factorization Σ = R·S·Sᵀ·Rᵀ",
     aliases: ["Anisotropic Gaussian parameterization", "공분산 분해"],
     definition:
-      "타원체의 모양을 정하는 3×3 공분산 Σ를 직접 학습하면 경사 하강 중 퍼짐이 음수인 행렬이 나올 수 있어, 크기 3개로 만든 대각 행렬 S와 회전 4개(쿼터니언)로 만든 R로 나눠 학습하는 방법입니다. 어떤 값에서도 Σ가 쓸 수 있는 모양을 유지하고, 한 축을 얇게 하면 원반이 되어 면을 적은 조각으로 덮습니다.",
+      "타원체의 모양을 정하는 3×3 공분산 Σ를 직접 학습하면 경사 하강 중 퍼짐이 음수인 행렬이 나올 수 있어, 크기 3개로 만든 대각 행렬 S와 회전 4개(쿼터니언)로 만든 R로 나눠 학습하는 방법이다. 어떤 값에서도 Σ가 쓸 수 있는 모양을 유지하고, 한 축을 얇게 하면 원반이 되어 면을 적은 조각으로 덮는다.",
     canonicalHref: "/cs/ai/gaussian-splatting#shape",
   },
   "spherical-harmonics-view-dependent-color": {
@@ -46622,7 +46622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Spherical harmonics view-dependent color",
     aliases: ["SH coefficients", "구면 조화 색"],
     definition:
-      "보는 방향에 따라 달라지는 색을 방향의 푸리에 급수처럼 적는 방법입니다. 0차 1개, 1차 3개, 2차 5개, 3차 7개로 16개 계수를 세 색 채널에 두어 48개이며, 차수가 높을수록 방향에 따른 변화가 날카롭고 저장 크기가 늘어납니다.",
+      "보는 방향에 따라 달라지는 색을 방향의 푸리에 급수처럼 적는 방법이다. 0차 1개, 1차 3개, 2차 5개, 3차 7개로 16개 계수를 세 색 채널에 두어 48개이며, 차수가 높을수록 방향에 따른 변화가 날카롭고 저장 크기가 늘어난다.",
     canonicalHref: "/cs/ai/gaussian-splatting#shape",
   },
   "gaussian-projection-screen-covariance": {
@@ -46632,7 +46632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Screen-space covariance Σ′ = J·W·Σ·Wᵀ·Jᵀ",
     aliases: ["EWA splatting projection", "화면 공분산"],
     definition:
-      "3D 타원체를 화면에 옮길 때 카메라 변환 W와 투영의 선형 근사인 자코비안 J로 공분산을 변환해 화면 위 타원을 얻는 계산입니다. 카메라를 마주 본 축 위의 조각은 퍼짐이 f·σ/Z 픽셀이 되어 초점 1000px, 깊이 5m, 퍼짐 0.30m와 0.10m면 60px와 20px입니다.",
+      "3D 타원체를 화면에 옮길 때 카메라 변환 W와 투영의 선형 근사인 자코비안 J로 공분산을 변환해 화면 위 타원을 얻는 계산이다. 카메라를 마주 본 축 위의 조각은 퍼짐이 f·σ/Z 픽셀이 되어 초점 1000px, 깊이 5m, 퍼짐 0.30m와 0.10m면 60px와 20px다.",
     canonicalHref: "/cs/ai/gaussian-splatting#project",
   },
   "gaussian-splat-front-to-back-compositing": {
@@ -46642,7 +46642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Splat front-to-back compositing over sorted Gaussians",
     aliases: ["Gaussian alpha compositing", "스플랫 합성"],
     definition:
-      "한 픽셀을 덮는 조각을 가까운 순서로 정렬해 색 Σ cᵢ·αᵢ·Tᵢ를 쌓는 방법입니다. αᵢ는 조각 불투명도에 가우시안 거리 감쇠를 곱한 값이고 Tᵢ는 앞 조각을 지나고 남은 빛입니다. NeRF의 합성식과 같은 모양이며 표본을 광선 위 간격이 아니라 픽셀을 실제로 덮는 조각에서만 가져옵니다.",
+      "한 픽셀을 덮는 조각을 가까운 순서로 정렬해 색 Σ cᵢ·αᵢ·Tᵢ를 쌓는 방법이다. αᵢ는 조각 불투명도에 가우시안 거리 감쇠를 곱한 값이고 Tᵢ는 앞 조각을 지나고 남은 빛이다. NeRF의 합성식과 같은 모양이며 표본을 광선 위 간격이 아니라 픽셀을 실제로 덮는 조각에서만 가져온다.",
     canonicalHref: "/cs/ai/gaussian-splatting#composite",
   },
   "gaussian-tile-radix-sort-rasterizer": {
@@ -46652,7 +46652,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tile-based single radix sort rasterizer",
     aliases: ["Tile-based rasterization", "타일 정렬 래스터화"],
     definition:
-      "화면을 16×16 픽셀 타일로 나누고 조각이 닿는 타일마다 (타일 번호, 깊이) 키를 만들어 전체를 GPU 기수 정렬 한 번으로 정렬한 뒤, 타일마다 스레드 블록이 목록을 앞에서 뒤로 훑어 합성하고 누적 불투명도가 차면 멈추는 구조입니다. 정렬이 조각 단위라 엄밀한 픽셀별 순서와 다를 수 있습니다.",
+      "화면을 16×16 픽셀 타일로 나누고 조각이 닿는 타일마다 (타일 번호, 깊이) 키를 만들어 전체를 GPU 기수 정렬 한 번으로 정렬한 뒤, 타일마다 스레드 블록이 목록을 앞에서 뒤로 훑어 합성하고 누적 불투명도가 차면 멈추는 구조다. 정렬이 조각 단위라 엄밀한 픽셀별 순서와 다를 수 있다.",
     canonicalHref: "/cs/ai/gaussian-splatting#tiles",
   },
   "gaussian-adaptive-density-control": {
@@ -46662,7 +46662,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Adaptive density control: clone, split, prune, opacity reset",
     aliases: ["Densification", "복제·쪼개기·삭제 규칙"],
     definition:
-      "학습 중 위치 경사의 평균 크기가 임계(0.0002)를 넘는 조각을 늘릴 후보로 보고, 작으면 복제하고 크면 크기를 1.6으로 나눠 둘로 쪼개며, 불투명도가 거의 0인 조각은 지우고 3000스텝마다 불투명도를 0 근처로 내려 쓸모없는 조각을 치우는 규칙입니다.",
+      "학습 중 위치 경사의 평균 크기가 임계(0.0002)를 넘는 조각을 늘릴 후보로 보고, 작으면 복제하고 크면 크기를 1.6으로 나눠 둘로 쪼개며, 불투명도가 거의 0인 조각은 지우고 3000스텝마다 불투명도를 0 근처로 내려 쓸모없는 조각을 치우는 규칙이다.",
     canonicalHref: "/cs/ai/gaussian-splatting#density",
   },
   "pointmap-per-pixel-3d-regression": {
@@ -46672,7 +46672,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pointmap: per-pixel 3D coordinates in a shared camera frame",
     aliases: ["Pointmap regression", "점 지도"],
     definition:
-      "깊이 지도(픽셀마다 거리 하나) 대신 픽셀마다 3D 좌표 세 개를 한 기준 카메라의 좌표로 적게 하는 출력 형식입니다. 깊이는 셋째 성분이고 초점 거리는 투영식 u − cx = f·X/Z로 역산되며, 다른 사진의 점 지도가 같은 기준으로 적히면 두 카메라의 상대 위치가 그 안에 들어 있어 포즈를 따로 풀지 않습니다.",
+      "깊이 지도(픽셀마다 거리 하나) 대신 픽셀마다 3D 좌표 세 개를 한 기준 카메라의 좌표로 적게 하는 출력 형식이다. 깊이는 셋째 성분이고 초점 거리는 투영식 u − cx = f·X/Z로 역산하며, 다른 사진의 점 지도가 같은 기준으로 적히면 두 카메라의 상대 위치가 그 안에 들어 있어 포즈를 따로 풀지 않는다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#pointmap",
   },
   "pairwise-pointmap-global-alignment-cost": {
@@ -46682,7 +46682,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pairwise reconstruction and global alignment cost N(N−1)/2",
     aliases: ["Global alignment of pairwise pointmaps", "쌍별 복원과 전역 정렬"],
     definition:
-      "두 장짜리 모델을 여러 장에 쓰려면 모든 쌍을 따로 풀고 쌍별 점 지도를 한 좌표계로 맞추는 후처리를 해야 합니다. 쌍의 수가 N(N−1)/2라 10장 45쌍, 100장 4,950쌍으로 제곱으로 늘고 정렬 변수도 늘어, 전부 한 번에 넣는 구조의 동기가 됩니다.",
+      "두 장짜리 모델을 여러 장에 쓰려면 모든 쌍을 따로 풀고 쌍별 점 지도를 한 좌표계로 맞추는 후처리를 해야 한다. 쌍의 수가 N(N−1)/2라 10장 45쌍, 100장 4,950쌍으로 제곱으로 늘고 정렬 변수도 늘어나며, 이것이 전부 한 번에 넣는 구조의 동기가 된다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#pairs",
   },
   "frame-global-alternating-attention": {
@@ -46692,7 +46692,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Alternating frame-wise and global attention",
     aliases: ["VGGT backbone", "프레임 안·전체 번갈아 어텐션"],
     definition:
-      "사진마다 패치 토큰과 카메라 토큰을 만들고, 한 사진의 토큰끼리만 보는 프레임 안 어텐션과 모든 사진의 토큰이 서로 보는 전체 어텐션을 번갈아 24쌍 쌓아 카메라 헤드와 픽셀 헤드로 포즈·깊이·점 지도를 한 번에 읽어 내는 구조입니다. 3D 지식은 구조가 아니라 정답 3D가 있는 대량의 데이터에서 옵니다.",
+      "사진마다 패치 토큰과 카메라 토큰을 만들고, 한 사진의 토큰끼리만 보는 프레임 안 어텐션과 모든 사진의 토큰이 서로 보는 전체 어텐션을 번갈아 24쌍 쌓아 카메라 헤드와 픽셀 헤드로 포즈·깊이·점 지도를 한 번에 읽어 내는 구조다. 3D 지식은 구조가 아니라 정답 3D가 있는 대량의 데이터에서 온다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#alternating",
   },
   "feedforward-init-then-bundle-adjustment": {
@@ -46702,7 +46702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Feed-forward initialization followed by bundle adjustment",
     aliases: ["Feed-forward plus BA", "순전파 초깃값 + 조정"],
     definition:
-      "학습된 모델의 한 번의 순전파 결과를 초깃값으로 고전 번들 조정을 한 번 돌리는 조합입니다. 논문 보고로 카메라 자세 정확도 AUC@30이 RealEstate10K에서 85.3(0.2초)에서 93.5(1.8초)로 오르며, 학습 모델이 고전 최적화를 대체하는 것이 아니라 빠른 초깃값 부품이 된다는 뜻입니다.",
+      "학습된 모델의 한 번의 순전파 결과를 초깃값으로 고전 번들 조정을 한 번 돌리는 조합이다. 논문 보고로 카메라 자세 정확도 AUC@30이 RealEstate10K에서 85.3(0.2초)에서 93.5(1.8초)로 오르며, 학습 모델이 고전 최적화를 대체하는 것이 아니라 빠른 초깃값 부품이 된다는 뜻이다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#refine",
   },
   "feedforward-geometry-context-cost": {
@@ -46712,7 +46712,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Frame count as context length in feed-forward geometry",
     aliases: ["VGGT memory scaling", "장수와 문맥 길이"],
     definition:
-      "전체 어텐션이 모든 사진의 토큰을 서로 보게 해 사진 수가 곧 문맥 길이가 됩니다. 논문 표에서 10장에서 100장으로 가면 토큰 10배, 시간 약 22배, 메모리 약 5.8배이고 메모리는 장당 약 0.195GB로 거의 선형이며 시간이 가파르게 늘어, LLM의 문맥 길이와 같은 모양의 한도가 생깁니다.",
+      "전체 어텐션이 모든 사진의 토큰을 서로 보게 해 사진 수가 곧 문맥 길이가 된다. 논문 표에서 10장에서 100장으로 가면 토큰 10배, 시간 약 22배, 메모리 약 5.8배이고, 메모리는 장당 약 0.195GB로 거의 선형이며 시간이 가파르게 늘어 LLM의 문맥 길이와 같은 모양의 한도가 생긴다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#scaling",
   },
   "relative-vs-metric-monocular-depth": {
@@ -46722,7 +46722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Relative depth versus metric depth from one photo",
     aliases: ["Monocular depth foundation model", "상대 깊이와 미터 깊이"],
     definition:
-      "사진 한 장의 깊이 추정이 내는 값이 먼 정도의 순서만 맞는 상대 깊이인지 단위가 미터인 깊이인지를 가르는 구분입니다. 상대 깊이는 알 수 없는 배율과 오프셋이 걸려 있어 3D 점으로 못 올리고, 합성 정답으로 교사를 학습시킨 뒤 가짜 정답으로 학생을 학습시키는 방법이 그 정확도를 높이지만 값은 측정이 아닌 추정입니다.",
+      "사진 한 장의 깊이 추정이 내는 값이 먼 정도의 순서만 맞는 상대 깊이인지 단위가 미터인 깊이인지를 가르는 구분이다. 상대 깊이는 알 수 없는 배율과 오프셋이 걸려 있어 3D 점으로 올리지 못하고, 합성 정답으로 교사를 학습시킨 뒤 가짜 정답으로 학생을 학습시키는 방법이 그 정확도를 높이지만 값은 측정이 아닌 추정이다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#mono-depth",
   },
   "per-pixel-feedforward-gaussians": {
@@ -46732,7 +46732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Per-pixel feed-forward Gaussians trained from novel-view rendering",
     aliases: ["Feed-forward Gaussian splatting", "픽셀당 가우시안"],
     definition:
-      "입력 사진의 픽셀마다 광선 위 깊이 분포에서 위치를 뽑고 가우시안 하나를 예측하는 구조입니다. 예측을 다른 시점에서 렌더해 그 시점의 실제 프레임과 비교하므로 정답 3D 없이 학습하며, 사진 8장 512×512면 2,097,152개가 나와 겹쳐 본 곳에 중복이 쌓이고 본 것만 놓는다는 한계가 있습니다.",
+      "입력 사진의 픽셀마다 광선 위 깊이 분포에서 위치를 뽑고 가우시안 하나를 예측하는 구조다. 예측을 다른 시점에서 렌더해 그 시점의 실제 프레임과 비교하므로 정답 3D 없이 학습하며, 사진 8장 512×512면 2,097,152개가 나와 겹쳐 본 곳에 중복이 쌓이고 본 것만 놓는다는 한계가 있다.",
     canonicalHref: "/cs/ai/feedforward-3d-reconstruction#gaussians",
   },
   "qubit-state-amplitude-pair": {
@@ -55325,7 +55325,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "resolution-compute-scaling",
     relation: "prerequisite",
     reason:
-      "Resolution 변화가 feature-map spatial area를 어떻게 바꾸는지 계산합니다.",
+      "Resolution 변화가 feature-map spatial area를 어떻게 바꾸는지 계산한다.",
   },
   {
     from: "self-attention",
@@ -55413,7 +55413,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "image-tensor-layout",
     to: "vit-patch-sequence-contract",
     relation: "prerequisite",
-    reason: "Channel·height·width axis가 patch의 P²C flatten shape를 정합니다.",
+    reason: "Channel·height·width axis가 patch의 P²C flatten shape를 정한다.",
   },
   {
     from: "linear-map-matrix",
@@ -55508,7 +55508,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "registered-input-fusion",
     relation: "prerequisite",
     reason:
-      "Spatial axis를 유지한 채 sensor channel을 합치는 shape를 제공합니다.",
+      "Spatial axis를 유지한 채 sensor channel을 합치는 shape를 제공한다.",
   },
   {
     from: "multiview-episode-contract",
@@ -55692,7 +55692,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "temporal-convolution-receptive-span",
     relation: "extends",
     reason:
-      "Kernel·stride·dilation receptive-field 계산을 시간축과 source timestamp로 확장합니다.",
+      "Kernel·stride·dilation receptive-field 계산을 시간축과 source timestamp로 확장한다.",
   },
   {
     from: "pretrained-handoff-contract",
@@ -56794,56 +56794,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cnn-cross-correlation",
     relation: "prerequisite",
     reason:
-      "Kernel이 어느 channel과 spatial 좌표를 읽는지 input axes가 규정합니다.",
+      "Kernel이 어느 channel과 spatial 좌표를 읽는지 input axes가 규정한다.",
   },
   {
     from: "cnn-cross-correlation",
     to: "convolution-weight-sharing",
     relation: "produces",
     reason:
-      "같은 kernel에 output 위치 index를 두지 않고 grid 전체에서 재사용합니다.",
+      "같은 kernel에 output 위치 index를 두지 않고 grid 전체에서 재사용한다.",
   },
   {
     from: "cnn-cross-correlation",
     to: "convolution-spatial-geometry",
     relation: "constrains",
     reason:
-      "Stride·padding·dilation이 각 output이 꺼내는 local window 좌표를 바꿉니다.",
+      "Stride·padding·dilation이 각 output이 꺼내는 local window 좌표를 바꾼다.",
   },
   {
     from: "convolution-weight-sharing",
     to: "translation-equivariance",
     relation: "produces",
     reason:
-      "모든 위치에 같은 local rule을 적용하면 input 이동이 feature 이동으로 대응합니다.",
+      "모든 위치에 같은 local rule을 적용하면 input 이동이 feature 이동으로 대응한다.",
   },
   {
     from: "convolution-spatial-geometry",
     to: "translation-equivariance",
     relation: "constrains",
     reason:
-      "Stride sampling과 finite padding boundary는 exact translation correspondence를 깨뜨릴 수 있습니다.",
+      "Stride sampling과 finite padding boundary는 exact translation correspondence를 깨뜨릴 수 있다.",
   },
   {
     from: "convolution-spatial-geometry",
     to: "cnn-receptive-field",
     relation: "produces",
     reason:
-      "Layer별 kernel span과 누적 stride가 원 input에서 연결되는 범위를 정합니다.",
+      "Layer별 kernel span과 누적 stride가 원 input에서 연결되는 범위를 정한다.",
   },
   {
     from: "cnn-receptive-field",
     to: "effective-receptive-field",
     relation: "constrains",
     reason:
-      "실제 영향 영역은 graph상 가능한 theoretical 범위 안에 놓이지만 같은 비중을 갖지 않습니다.",
+      "실제 영향 영역은 graph상 가능한 theoretical 범위 안에 놓이지만 같은 비중을 갖지는 않는다.",
   },
   {
     from: "convolution-spatial-geometry",
     to: "dilated-convolution",
     relation: "extends",
     reason:
-      "Dilation이 kernel tap 간격을 늘려 같은 tap 수로 더 넓은 좌표를 읽습니다.",
+      "Dilation이 kernel tap 간격을 늘려 같은 tap 수로 더 넓은 좌표를 읽는다.",
   },
   {
     from: "sampling-nyquist-boundary",
@@ -56857,21 +56857,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "depthwise-separable-convolution",
     relation: "extends",
     reason:
-      "Dense spatial·channel mixing을 channel별 spatial filter와 pointwise channel mixing으로 분해합니다.",
+      "Dense spatial·channel mixing을 channel별 spatial filter와 pointwise channel mixing으로 분해한다.",
   },
   {
     from: "cnn-receptive-field",
     to: "cnn-task-spatial-contract",
     relation: "constrains",
     reason:
-      "Task가 요구하는 object·pixel context보다 작은 receptive field는 필요한 evidence를 모을 수 없습니다.",
+      "Task가 요구하는 object·pixel context보다 작은 receptive field는 필요한 evidence를 모을 수 없다.",
   },
   {
     from: "convolution-spatial-geometry",
     to: "cnn-task-spatial-contract",
     relation: "constrains",
     reason:
-      "Downsampling과 padding이 task head가 사용할 위치 정밀도와 boundary artifact를 정합니다.",
+      "Downsampling과 padding이 task head가 사용할 위치 정밀도와 boundary artifact를 정한다.",
   },
   {
     from: "generalization",
@@ -56892,21 +56892,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "residual-parameterization",
     relation: "produces",
     reason:
-      "Identity를 쉽게 포함하는 parameterization으로 깊은 plain network의 optimization 문제를 겨냥합니다.",
+      "Identity를 쉽게 포함하는 parameterization으로 깊은 plain network의 optimization 문제를 겨냥한다.",
   },
   {
     from: "residual-parameterization",
     to: "identity-shortcut",
     relation: "produces",
     reason:
-      "Input x를 별도 경로로 전달해 residual branch F(x)와 직접 더합니다.",
+      "Input x를 별도 경로로 전달해 residual branch F(x)와 직접 더한다.",
   },
   {
     from: "identity-shortcut",
     to: "identity-residual-propagation",
     relation: "prerequisite",
     reason:
-      "Shortcut이 identity일 때 먼 state의 시작항과 backward identity Jacobian이 유지됩니다.",
+      "Shortcut이 identity일 때 먼 state의 시작항과 backward identity Jacobian이 유지된다.",
   },
   {
     from: "chain-rule",
@@ -56926,56 +56926,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "residual-shape-contract",
     relation: "prerequisite",
     reason:
-      "Stride와 channel width가 addition 지점의 spatial·channel shape를 정합니다.",
+      "Stride와 channel width가 addition 지점의 spatial·channel shape를 정한다.",
   },
   {
     from: "identity-shortcut",
     to: "residual-shape-contract",
     relation: "constrains",
     reason:
-      "Shape가 다르면 parameter 없는 identity 대신 projection shortcut이 필요합니다.",
+      "Shape가 다르면 parameter 없는 identity 대신 projection shortcut이 필요하다.",
   },
   {
     from: "residual-parameterization",
     to: "resnet-block-family",
     relation: "extends",
     reason:
-      "BasicBlock과 Bottleneck이 같은 x+F(x) 계약을 서로 다른 convolution shape로 구현합니다.",
+      "BasicBlock과 Bottleneck이 같은 x+F(x) 계약을 서로 다른 convolution shape로 구현한다.",
   },
   {
     from: "residual-shape-contract",
     to: "resnet-block-family",
     relation: "constrains",
     reason:
-      "외부·내부 channel과 stage stride가 shortcut projection 및 block 비용을 결정합니다.",
+      "외부·내부 channel과 stage stride가 shortcut projection 및 block 비용을 결정한다.",
   },
   {
     from: "nonlinear-activation",
     to: "preactivation-residual-unit",
     relation: "prerequisite",
     reason:
-      "활성함수를 convolution 앞뒤 어디에 둘지가 항등 경로와 잔차 분기의 야코비안을 바꾼다.",
+      "Activation을 convolution 전후 어디에 둘지가 identity path와 residual branch의 Jacobian을 바꾼다.",
   },
   {
     from: "identity-shortcut",
     to: "preactivation-residual-unit",
     relation: "extends",
     reason:
-      "Addition 뒤의 mapping까지 identity로 유지하도록 normalization·activation 순서를 바꿉니다.",
+      "Addition 뒤의 mapping까지 identity로 유지하도록 normalization·activation 순서를 바꾼다.",
   },
   {
     from: "identity-residual-propagation",
     to: "residual-interpretation-boundary",
     relation: "constrains",
     reason:
-      "정확한 algebraic 전개와 empirical ensemble·landscape 설명의 증거 수준을 분리합니다.",
+      "정확한 algebraic 전개와 empirical ensemble·landscape 설명의 증거 수준을 분리한다.",
   },
   {
     from: "optimization-degradation",
     to: "residual-interpretation-boundary",
     relation: "evaluates",
     reason:
-      "원 논문의 train/test degradation 관찰을 후속 작동 원리 해석의 기준 증거로 둡니다.",
+      "원 논문의 train/test degradation 관찰을 후속 작동 원리 해석의 기준 증거로 둔다.",
   },
   {
     from: "probability-distribution",
@@ -57182,223 +57182,223 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gaussian-forward-diffusion",
     relation: "prerequisite",
     reason:
-      "Data distribution을 Gaussian transition으로 점진적으로 perturb한다.",
+      "데이터 분포를 가우시안 전이로 조금씩 흔든다.",
   },
   {
     from: "gaussian-forward-diffusion",
     to: "diffusion-training-sampling-contract",
     relation: "produces",
     reason:
-      "Forward corruption은 training pair를 만들고, learned reverse update와 분리해 sampling contract를 정의합니다.",
+      "정방향 손상은 학습 쌍을 만들고, 학습한 역방향 갱신과 분리해서 생성 계약을 정한다.",
   },
   {
     from: "gaussian-forward-diffusion",
     to: "cumulative-noise-schedule",
     relation: "produces",
     reason:
-      "여러 Gaussian transition을 합성해 임의 timestep의 closed-form marginal을 얻습니다.",
+      "여러 가우시안 전이를 합성해 임의 시각의 닫힌 형태 주변분포를 얻는다.",
   },
   {
     from: "cumulative-noise-schedule",
     to: "diffusion-prediction-target",
     relation: "prerequisite",
     reason:
-      "Noisy state를 만든 ε와 x0를 알고 있어 supervised regression target을 선택할 수 있습니다.",
+      "잡음 낀 상태를 만든 ε와 x0를 알고 있어서 지도 회귀의 예측 대상을 고를 수 있다.",
   },
   {
     from: "gaussian-forward-diffusion",
     to: "diffusion-variational-bound",
     relation: "produces",
     reason:
-      "고정된 forward Markov chain을 importance distribution으로 써서 log p_θ(x0)의 evidence lower bound를 만듭니다.",
+      "고정된 정방향 마르코프 사슬을 중요도 분포로 써서 log p_θ(x0)의 증거 하한을 만든다.",
   },
   {
     from: "diffusion-variational-bound",
     to: "diffusion-posterior-mean-matching",
     relation: "produces",
     reason:
-      "Bound의 각 reverse-step KL 항이 정확히 q(x_{t-1}|x_t,x0)와 p_θ(x_{t-1}|x_t) 두 Gaussian 사이의 mean-matching 문제입니다.",
+      "하한의 역방향 step별 KL 항은 정확히 q(x_{t-1}|x_t,x0)와 p_θ(x_{t-1}|x_t) 두 가우시안 사이의 평균 맞히기 문제이다.",
   },
   {
     from: "cumulative-noise-schedule",
     to: "diffusion-posterior-mean-matching",
     relation: "prerequisite",
     reason:
-      "Closed-form x_t=√ᾱt·x0+√(1−ᾱt)·ε로 posterior mean 안의 x0를 x_t와 ε로 다시 씁니다.",
+      "닫힌 형태 x_t=√ᾱt·x0+√(1−ᾱt)·ε로 사후분포 평균 안의 x0를 x_t와 ε로 다시 쓴다.",
   },
   {
     from: "diffusion-posterior-mean-matching",
     to: "diffusion-prediction-target",
     relation: "produces",
     reason:
-      "Mean 대신 ε_θ를 예측하도록 reparameterize한 결과가 정확히 diffusion-prediction-target의 ε-prediction 계약입니다.",
+      "평균 대신 ε_θ를 예측하도록 다시 표현한 결과가 정확히 확산 예측 대상의 ε 예측 계약이다.",
   },
   {
     from: "score-function-field",
     to: "diffusion-score-identity",
     relation: "prerequisite",
     reason:
-      "Gaussian perturbation density의 log-gradient를 noise target과 연결합니다.",
+      "가우시안으로 흔든 밀도의 로그 기울기를 잡음 예측 대상과 잇는다.",
   },
   {
     from: "diffusion-prediction-target",
     to: "diffusion-score-identity",
     relation: "produces",
     reason:
-      "Noise prediction을 known noise scale로 변환해 time-dependent score estimate를 얻습니다.",
+      "잡음 예측에 알려진 잡음 배율로 변환해 시간에 따라 달라지는 점수 추정을 얻는다.",
   },
   {
     from: "stochastic-differential-equation",
     to: "reverse-time-sde",
     relation: "prerequisite",
     reason:
-      "Forward drift·diffusion coefficient와 reverse-time stochastic calculus를 사용한다.",
+      "정방향 drift·확산 계수와 역방향 시간의 확률 미적분을 사용한다.",
   },
   {
     from: "diffusion-score-identity",
     to: "reverse-time-sde",
     relation: "prerequisite",
     reason:
-      "Unknown perturbed marginal score를 neural prediction으로 근사해 reverse drift를 구성합니다.",
+      "알 수 없는 주변 점수를 신경망 예측으로 근사해 역방향 흐름을 구성한다.",
   },
   {
     from: "reverse-time-sde",
     to: "probability-flow-ode",
     relation: "produces",
     reason:
-      "같은 marginal evolution을 만드는 deterministic drift로 stochastic path를 바꿉니다.",
+      "같은 시간별 분포 변화를 만드는 결정적 drift로 무작위 경로를 바꾼다.",
   },
   {
     from: "vector-field-trajectory",
     to: "flow-matching-objective",
     relation: "prerequisite",
     reason:
-      "선택한 probability path를 운반하는 velocity field를 regression한다.",
+      "고른 확률 경로를 실어 나르는 속도장을 회귀한다.",
   },
   {
     from: "probability-flow-ode",
     to: "flow-matching-objective",
     relation: "contrasts",
     reason:
-      "둘 다 deterministic ODE를 만들 수 있지만 score-derived field와 direct conditional velocity regression을 구분합니다.",
+      "둘 다 결정적 ODE를 만들 수 있지만, 점수에서 얻은 속도장과 조건부 속도의 직접 회귀는 구분한다.",
   },
   {
     from: "explicit-euler-method",
     to: "network-function-evaluations",
     relation: "evaluates",
-    reason: "Euler step 하나는 일반적으로 learned field를 한 번 평가한다.",
+    reason: "Euler step 하나는 일반적으로 학습한 속도장을 한 번 평가한다.",
   },
   {
     from: "heun-second-order-method",
     to: "network-function-evaluations",
     relation: "evaluates",
     reason:
-      "Heun step 하나는 일반적으로 learned field를 두 번 평가하므로 step과 NFE가 다르다.",
+      "Heun step 하나는 일반적으로 학습한 속도장을 두 번 평가하므로 step 수와 NFE가 다르다.",
   },
   {
     from: "diffusion-score-identity",
     to: "learned-field-solver-contract",
     relation: "prerequisite",
     reason:
-      "Continuous sampler가 적분할 neural score field와 그 approximation error를 제공합니다.",
+      "연속 시간 풀이기가 적분할 신경망의 점수장과 그 근사 오차를 제공한다.",
   },
   {
     from: "explicit-euler-method",
     to: "learned-field-solver-contract",
     relation: "prerequisite",
     reason:
-      "Learned field를 finite time grid에서 실제 tensor update로 바꾸는 기본 solver를 제공한다.",
+      "학습한 속도장을 유한한 시간 격자에서 실제 텐서 갱신으로 바꾸는 기본 풀이기를 제공한다.",
   },
   {
     from: "heun-second-order-method",
     to: "learned-field-solver-contract",
     relation: "extends",
     reason:
-      "두 field evaluation으로 discretization error를 줄이는 higher-order update로 확장한다.",
+      "속도장을 두 번 평가해 이산화 오차를 줄이는 고차 갱신으로 확장한다.",
   },
   {
     from: "learned-field-solver-contract",
     to: "network-function-evaluations",
     relation: "produces",
     reason:
-      "Time grid와 update rule이 learned network의 실제 호출 ledger를 결정합니다.",
+      "시간 격자와 갱신 규칙이 학습한 신경망의 실제 호출 장부를 정한다.",
   },
   {
     from: "diffusion-prediction-target",
     to: "diffusion-backbone-contract",
     relation: "constrains",
     reason:
-      "Backbone output의 shape·scale·conditioning interface는 선택한 target에 맞아야 합니다.",
+      "복원 신경망 출력의 모양·배율·조건 입력은 선택한 예측 대상에 맞아야 한다.",
   },
   {
     from: "diffusion-backbone-contract",
     to: "diffusion-training-sampling-contract",
     relation: "constrains",
     reason:
-      "Training target을 내는 tensor interface와 sampling 중 반복 호출할 input contract를 고정합니다.",
+      "학습의 예측 대상을 내는 텐서 입출력 규격과, 생성 중에 반복해서 부를 입력 계약을 고정한다.",
   },
   {
     from: "amortized-variational-inference",
     to: "latent-diffusion-bottleneck",
     relation: "prerequisite",
     reason:
-      "Pretrained encoder·decoder가 pixel과 compressed latent 사이의 lossy interface를 제공한다.",
+      "미리 학습한 인코더와 디코더가 픽셀과 압축한 잠재값 사이의 손실 있는 인터페이스를 맡는다.",
   },
   {
     from: "diffusion-backbone-contract",
     to: "latent-diffusion-bottleneck",
     relation: "extends",
     reason:
-      "동일한 denoising contract를 pixel 대신 compressed spatial latent에서 실행합니다.",
+      "같은 복원 계약을 픽셀 대신 압축한 잠재 격자에서 실행한다.",
   },
   {
     from: "latent-diffusion-bottleneck",
     to: "latent-diffusion-component-contract",
     relation: "prerequisite",
     reason:
-      "Pixel·latent 사이 lossy interface와 numeric scale을 pipeline artifact에 포함합니다.",
+      "픽셀과 잠재값 사이의 손실 있는 인터페이스와 숫자 배율을 파이프라인 산출물에 포함시킨다.",
   },
   {
     from: "diffusion-backbone-contract",
     to: "latent-diffusion-component-contract",
     relation: "prerequisite",
     reason:
-      "Latent-shaped denoiser input·time·condition·prediction output 계약을 제공합니다.",
+      "잠재값 모양의 복원기 입력·시간·조건·예측 출력 계약을 맡는다.",
   },
   {
     from: "conditional-probability",
     to: "classifier-free-guidance",
     relation: "prerequisite",
     reason:
-      "Conditional·unconditional prediction과 condition dropout을 구분한다.",
+      "조건 예측과 조건 없는 예측, 조건 비우기를 구분한다.",
   },
   {
     from: "latent-diffusion-component-contract",
     to: "classifier-free-guidance",
     relation: "constrains",
     reason:
-      "Condition encoder와 denoiser branch batching·prediction parameterization이 guidance 계산을 고정합니다.",
+      "조건 인코더와 복원기의 갈래 배치 처리·예측 방식이 안내 계산을 정한다.",
   },
   {
     from: "classifier-free-guidance",
     to: "generative-evaluation-boundary",
     relation: "evaluates",
     reason:
-      "Guidance scale이 condition adherence·diversity·artifact·NFE를 함께 바꾸므로 분리해서 평가한다.",
+      "안내 계수가 조건 충실도·다양성·결함·NFE를 함께 바꾸므로 따로 평가한다.",
   },
   {
     from: "latent-diffusion-component-contract",
     to: "conditional-diffusion-release-gate",
     relation: "produces",
     reason:
-      "Versioned component receipt가 reconstruction·latency·correctness 판정 대상을 제공합니다.",
+      "판본을 적어 둔 부품 기록이 재구성·지연·정확성 판정의 대상을 정해 준다.",
   },
   {
     from: "classifier-free-guidance",
     to: "conditional-diffusion-release-gate",
     relation: "constrains",
     reason:
-      "Guidance scale과 branch compute가 condition adherence·diversity·latency gate를 함께 바꿉니다.",
+      "안내 계수와 갈래별 계산량이 조건 충실도·다양성·지연 판정을 함께 바꾼다.",
   },
   {
     from: "representation-objective-bias",
@@ -57433,7 +57433,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reconstruction-visual-latent-contract",
     relation: "extends",
     reason:
-      "Latent diffusion의 compute·reconstruction trade-off를 autoencoder shape·scale·decoder consumer의 표현 계약으로 확장합니다.",
+      "잠재 디퓨전의 계산량과 재구성 맞바꿈을, 오토인코더 모양·배율·디코더 쪽 표현 계약으로 넓힌다.",
   },
   {
     from: "reconstruction-visual-latent-contract",
@@ -57454,91 +57454,91 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "latent-patch-tokenization",
     relation: "extends",
     reason:
-      "Noisy tensor interface를 Transformer가 읽을 spatial patch token sequence로 구체화합니다.",
+      "잡음 낀 tensor 인터페이스를 Transformer가 읽을 공간 patch token 열로 구체화한다.",
   },
   {
     from: "self-attention",
     to: "diffusion-transformer-block-contract",
     relation: "prerequisite",
     reason:
-      "Latent token pair가 정보를 교환하는 핵심 sequence operation을 제공한다.",
+      "latent token 쌍이 정보를 교환하는 핵심 sequence 연산을 제공한다.",
   },
   {
     from: "latent-patch-tokenization",
     to: "diffusion-transformer-block-contract",
     relation: "prerequisite",
     reason:
-      "Patch projection과 position encoding이 DiT block이 소비할 token sequence와 unpatchify shape를 고정합니다.",
+      "patch projection과 position encoding이 DiT 블록이 받을 token 열과 unpatchify shape를 고정한다.",
   },
   {
     from: "timestep-adaptive-normalization",
     to: "diffusion-transformer-block-contract",
     relation: "optimizes",
     reason:
-      "Noise time과 condition에서 scale·shift·gate를 만들어 동일 block의 noise-level별 계산을 조절합니다.",
+      "잡음 시각과 조건에서 scale·shift·gate를 만들어 같은 블록이 잡음 수준마다 다르게 계산하도록 조절한다.",
   },
   {
     from: "diffusion-transformer-block-contract",
     to: "multimodal-diffusion-stream-design",
     relation: "extends",
     reason:
-      "Latent-only denoiser block을 text·image token이 single·dual·hybrid stream에서 정보를 교환하는 conditional architecture로 확장합니다.",
+      "latent만 다루던 복원 블록을 글·그림 token이 single·dual·hybrid stream에서 정보를 교환하는 조건부 architecture로 넓힌다.",
   },
   {
     from: "reconstruction-visual-latent-contract",
     to: "modern-image-generation-component-stack",
     relation: "prerequisite",
     reason:
-      "Autoencoder가 latent shape·scale과 decoder reconstruction ceiling을 제공합니다.",
+      "Autoencoder가 latent shape·scale과 decoder reconstruction ceiling을 제공한다.",
   },
   {
     from: "diffusion-transformer-block-contract",
     to: "modern-image-generation-component-stack",
     relation: "prerequisite",
     reason:
-      "DiT가 solver가 반복 호출할 noise·velocity prediction component를 제공합니다.",
+      "DiT가 solver가 반복 호출할 noise·velocity prediction component를 제공한다.",
   },
   {
     from: "multimodal-diffusion-stream-design",
     to: "modern-image-generation-component-stack",
     relation: "prerequisite",
     reason:
-      "Prompt·reference condition token과 noisy image token이 만나는 architecture 경로를 고정합니다.",
+      "Prompt·reference condition token과 noisy image token이 만나는 architecture 경로를 고정한다.",
   },
   {
     from: "latent-diffusion-component-contract",
     to: "modern-image-generation-component-stack",
     relation: "extends",
     reason:
-      "기본 latent pipeline을 prompt expansion·modern DiT·multi-stage training까지 포함한 current component system으로 확장합니다.",
+      "기본 latent pipeline을 prompt expansion·modern DiT·multi-stage training까지 포함한 current component system으로 확장한다.",
   },
   {
     from: "modern-image-generation-component-stack",
     to: "image-generation-component-compatibility",
     relation: "produces",
     reason:
-      "여러 component를 조립하려면 text width·latent scale·prediction target·solver convention의 exact compatibility manifest가 필요합니다.",
+      "여러 component를 조립하려면 text width·latent scale·prediction target·solver convention의 exact compatibility manifest가 필요하다.",
   },
   {
     from: "image-generation-component-compatibility",
     to: "conditional-diffusion-release-gate",
     relation: "prerequisite",
     reason:
-      "호환되는 component revision과 sampler receipt를 고정한 뒤에만 reconstruction·quality·latency를 같은 artifact로 판정할 수 있습니다.",
+      "호환되는 component revision과 sampler receipt를 고정한 뒤에만 reconstruction·quality·latency를 같은 artifact로 판정할 수 있다.",
   },
   {
     from: "world-state-representation-gate",
     to: "image-to-world-transition-boundary",
     relation: "prerequisite",
     reason:
-      "한 장의 표현이 action-conditioned next-state predictor가 소비할 정보를 남기는지 먼저 확인합니다.",
+      "한 장의 표현이 action-conditioned next-state predictor가 소비할 정보를 남기는지 먼저 확인한다.",
   },
   {
     from: "modern-image-generation-component-stack",
     to: "image-to-world-transition-boundary",
     relation: "extends",
     reason:
-      "조건부 spatial sample pipeline에 time·action·rollout·closed-loop evaluation을 추가하는 다음 설계 경계를 드러냅니다.",
+      "조건부 spatial sample pipeline에 time·action·rollout·closed-loop evaluation을 추가하는 다음 설계 경계를 드러낸다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -57552,7 +57552,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "absorbing-mask-forward-process",
     relation: "extends",
     reason:
-      "Data corruption과 reverse sampling을 분리하는 diffusion 원리를 Gaussian tensor 대신 discrete MASK state에 적용합니다.",
+      "데이터 손상과 역방향 생성을 분리하는 확산 원리를 가우시안 텐서 대신 이산 MASK 상태에 적용한다.",
   },
   {
     from: "absorbing-mask-forward-process",
@@ -57615,77 +57615,77 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "masked-discrete-diffusion-language-model",
     relation: "constrains",
     reason:
-      "Language token refinement를 action-conditioned physical state transition이나 closed-loop control 능력으로 자동 해석하지 않게 제한합니다.",
+      "Language token refinement를 action-conditioned physical state transition이나 closed-loop control 능력으로 자동 해석하지 않도록 제한한다.",
   },
   {
     from: "lora-low-rank-update",
     to: "diffusion-lora-host-target-map",
     relation: "prerequisite",
     reason:
-      "Frozen weight에 더할 low-rank update를 먼저 이해한 뒤 그 update가 들어갈 diffusion module의 실제 역할을 분류합니다.",
+      "얼린 가중치에 더할 저랭크 update를 먼저 이해한 뒤, 그 update가 들어갈 diffusion module의 실제 역할을 분류한다.",
   },
   {
     from: "latent-diffusion-component-contract",
     to: "diffusion-lora-host-target-map",
     relation: "prerequisite",
     reason:
-      "Autoencoder·conditioner·denoiser·sampler를 나눠야 어느 component를 학습하고 어느 component는 frozen으로 둘지 기록할 수 있습니다.",
+      "autoencoder·conditioner·denoiser·sampler를 나눠야 어느 부품을 학습하고 어느 부품을 frozen으로 둘지 기록할 수 있다.",
   },
   {
     from: "diffusion-lora-host-target-map",
     to: "image-lora-denoiser-target-scope",
     relation: "extends",
     reason:
-      "일반 host inventory를 text-to-image U-Net·DiT denoiser와 선택적 text-encoder 범위로 구체화합니다.",
+      "일반적인 원래 모델 목록(inventory)을 text-to-image U-Net·DiT denoiser와 선택적 text-encoder 범위로 구체화한다.",
   },
   {
     from: "video-tubelet-token-contract",
     to: "video-lora-spatiotemporal-target-scope",
     relation: "prerequisite",
     reason:
-      "Video input이 frame·공간을 함께 가진 token sequence라는 사실이 spatial·temporal target 구분의 출발점입니다.",
+      "영상 입력이 frame과 공간을 함께 가진 token 열(sequence)이라는 사실이 spatial·temporal target을 구분하는 출발점이다.",
   },
   {
     from: "diffusion-lora-host-target-map",
     to: "video-lora-spatiotemporal-target-scope",
     relation: "extends",
     reason:
-      "Host module inventory를 frame 내부·frame 사이·modality 사이 정보 경로로 확장합니다.",
+      "원래 모델의 module 목록을 frame 안, frame 사이, 매체 사이의 정보 경로로 넓힌다.",
   },
   {
     from: "image-lora-denoiser-target-scope",
     to: "video-lora-spatiotemporal-target-scope",
     relation: "contrasts",
     reason:
-      "Image의 공간 denoiser 범위와 video에서 추가되는 temporal·cross-modal 범위를 같은 projection 이름과 혼동하지 않게 비교합니다.",
+      "이미지의 공간 denoiser 범위와 영상에서 더해지는 temporal·cross-modal 범위를 같은 projection 이름과 혼동하지 않도록 비교한다.",
   },
   {
     from: "video-lora-spatiotemporal-target-scope",
     to: "appearance-motion-adapter-separation",
     relation: "extends",
     reason:
-      "Spatial·temporal path를 구분한 뒤 appearance와 motion update를 서로 다른 adapter·loss 경로로 분리할 수 있습니다.",
+      "spatial·temporal path를 구분한 뒤에야 appearance update와 motion update를 서로 다른 어댑터나 loss 경로로 나눌 수 있다.",
   },
   {
     from: "video-lora-spatiotemporal-target-scope",
     to: "video-lora-clip-evaluation-contract",
     relation: "constrains",
     reason:
-      "어느 정보 경로를 학습했는지에 따라 frame quality 외에 temporal·motion·cross-modal 판정 항을 선택합니다.",
+      "어느 정보 경로를 학습했는지에 따라 frame 품질 말고도 temporal·motion·cross-modal 판정 항목을 고른다.",
   },
   {
     from: "appearance-motion-adapter-separation",
     to: "video-lora-clip-evaluation-contract",
     relation: "evaluates",
     reason:
-      "Appearance 다양성과 motion fidelity를 분리해 adapter separation이 coupling을 실제로 줄였는지 판정합니다.",
+      "appearance 다양성과 motion fidelity를 나눠서, 어댑터를 나눈 것이 coupling을 실제로 줄였는지 판정한다.",
   },
   {
     from: "video-lora-spatiotemporal-target-scope",
     to: "in-context-lora-adaptation",
     relation: "prerequisite",
     reason:
-      "IC-LoRA가 self-attention과 FFN을 재사용하더라도 실제 video·audio target module 범위를 먼저 알아야 update의 범위를 설명할 수 있습니다.",
+      "IC-LoRA가 self-attention과 FFN을 재사용하더라도 실제 video·audio target module 범위를 먼저 알아야 update의 범위를 설명할 수 있다.",
   },
   {
     from: "self-attention",
@@ -57699,21 +57699,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "in-context-lora-adaptation",
     relation: "prerequisite",
     reason:
-      "IC-LoRA는 base weight를 그대로 두고 low-rank adapter만 학습하는 LoRA 방식을 그대로 사용합니다.",
+      "IC-LoRA는 base weight를 그대로 두고 low-rank adapter만 학습하는 LoRA 방식을 그대로 사용한다.",
   },
   {
     from: "reference-target-context-concatenation",
     to: "in-context-lora-adaptation",
     relation: "prerequisite",
     reason:
-      "이 concatenation 구조가 있어야 새 아키텍처 없이 in-context 능력을 LoRA만으로 활성화할 수 있습니다.",
+      "이 concatenation 구조가 있어야 새 아키텍처 없이 in-context 능력을 LoRA만으로 활성화할 수 있다.",
   },
   {
     from: "flow-matching-objective",
     to: "flow-matching-reference-conditioning",
     relation: "prerequisite",
     reason:
-      "일반 flow-matching의 x_t·velocity target 정의를 reference 조건화 학습에 그대로 재사용합니다.",
+      "일반 flow-matching의 x_t·velocity target 정의를 reference 조건화 학습에 그대로 재사용한다.",
   },
   {
     from: "rope-relative-rotation-geometry",
@@ -57727,42 +57727,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "flow-matching-reference-conditioning",
     relation: "extends",
     reason:
-      "일반 IC-LoRA 개념을 실제 flow-matching 학습 절차(clean reference·noised target)로 구체화합니다.",
+      "일반 IC-LoRA 개념을 실제 flow-matching 학습 절차(clean reference·noised target)로 구체화한다.",
   },
   {
     from: "flow-matching-reference-conditioning",
     to: "negative-temporal-position-conditioning",
     relation: "constrains",
     reason:
-      "Reference와 target을 같은 sequence에서 구분해야 하므로 position 부여 방식이 이 조건화 절차에 묶입니다.",
+      "reference와 target을 같은 sequence에서 구분해야 하므로 position 부여 방식이 이 조건화 절차에 묶인다.",
   },
   {
     from: "classifier-free-guidance",
     to: "identity-guidance-delta",
     relation: "prerequisite",
     reason:
-      "조건 있음·없음 예측의 차이를 scale해 더하는 CFG의 구조를 identity 조건에 그대로 적용합니다.",
+      "조건 있음·없음 예측의 차이를 scale해 더하는 CFG의 구조를 identity 조건에 그대로 적용한다.",
   },
   {
     from: "in-context-lora-adaptation",
     to: "identity-guidance-delta",
     relation: "extends",
     reason:
-      "IC-LoRA로 학습한 model 위에서 reference 유무를 toggle하는 추가 guidance 항을 정의합니다.",
+      "IC-LoRA로 학습한 model 위에서 reference 유무를 toggle하는 추가 guidance 항을 정의한다.",
   },
   {
     from: "identity-guidance-delta",
     to: "two-stage-distilled-refinement",
     relation: "constrains",
     reason:
-      "매 step마다 forward를 두 번 하는 identity guidance 비용이 이를 1단계에만 두는 설계를 강제합니다.",
+      "매 step마다 forward를 두 번 하는 identity guidance 비용이 이를 1단계에만 두는 설계를 강제한다.",
   },
   {
     from: "in-context-lora-adaptation",
     to: "two-stage-distilled-refinement",
     relation: "extends",
     reason:
-      "IC-LoRA 방법을 실제 serving에 배치할 때 비용이 큰 adapter의 실행 범위를 좁히는 응용 설계입니다.",
+      "IC-LoRA 방법을 실제 serving에 배치할 때 비용이 큰 adapter의 실행 범위를 좁히는 응용 설계이다.",
   },
   {
     from: "cuda-stream-ordering",
@@ -57804,7 +57804,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "conditional-diffusion-release-gate",
     relation: "prerequisite",
     reason:
-      "Quality·coverage·condition adherence·cost를 서로 상쇄하지 않는 평가 축으로 제공한다.",
+      "품질·분포 포괄·조건 충실도·비용을 서로 상쇄하지 않는 평가 축으로 둔다.",
   },
   {
     from: "latent-variable-marginalization",
@@ -65009,56 +65009,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "weak-stationary-forecast-representation",
     relation: "prerequisite",
     reason:
-      "시점마다 같은 평균을 유지한다는 약정상성 조건을 population expectation으로 읽기 위해 필요하다.",
+      "시점마다 같은 평균을 유지한다는 약정상성 조건을 population expectation으로 읽는 데 필요하다.",
   },
   {
     from: "variance",
     to: "weak-stationary-forecast-representation",
     relation: "prerequisite",
     reason:
-      "시간에 따라 일정한 유한 분산과 lag별 covariance라는 second-order 조건을 해석하게 한다.",
+      "시간에 따라 일정한 유한 분산과 lag별 covariance라는 second-order 조건을 해석하게 해 준다.",
   },
   {
     from: "forecast-row-contract",
     to: "arima-difference-order",
     relation: "constrains",
     reason:
-      "차분 차수는 target·sampling interval·forecast horizon과 예측 시점 정보 경계를 고정한 뒤 선택해야 합니다.",
+      "차분 차수는 target·sampling interval·forecast horizon과 예측 시점 정보 경계를 고정한 뒤 골라야 한다.",
   },
   {
     from: "arima-difference-order",
     to: "weak-stationary-forecast-representation",
     relation: "produces",
     reason:
-      "Stochastic trend가 차분으로 제거되는 조건에서는 level series를 ARMA가 다룰 안정된 increment 표현으로 바꿉니다.",
+      "Stochastic trend가 차분으로 제거되는 조건에서는 level series를 ARMA가 다룰 안정된 increment 표현으로 바꾼다.",
   },
   {
     from: "weak-stationary-forecast-representation",
     to: "arma-innovation-filter",
     relation: "prerequisite",
     reason:
-      "같은 AR·MA coefficient를 시간 전체에 적용하려면 입력 평균·분산·lag covariance가 안정적이어야 합니다.",
+      "같은 AR·MA coefficient를 시간 전체에 적용하려면 입력 평균·분산·lag covariance가 안정적이어야 한다.",
   },
   {
     from: "autocorrelation-lag-diagnostic",
     to: "arma-innovation-filter",
     relation: "evaluates",
     reason:
-      "ACF와 PACF의 lag pattern은 AR·MA 후보 차수를 좁히되 최종 선택을 대신하지 않는 진단값을 제공합니다.",
+      "ACF와 PACF의 lag pattern은 AR·MA 후보 차수를 좁히되 최종 선택을 대신하지 않는 진단값을 준다.",
   },
   {
     from: "arma-innovation-filter",
     to: "arima-residual-diagnostic",
     relation: "produces",
     reason:
-      "Fitted conditional mean과 실제 관측의 차이가 innovation 가정과 남은 serial dependence를 확인할 residual이 됩니다.",
+      "Fitted conditional mean과 실제 관측의 차이가 innovation 가정과 남은 serial dependence를 확인할 residual이 된다.",
   },
   {
     from: "rolling-origin-evaluation",
     to: "arima-residual-diagnostic",
     relation: "evaluates",
     reason:
-      "In-sample residual 진단과 별도로 실제 horizon의 out-of-sample error와 interval coverage를 여러 origin에서 측정합니다.",
+      "In-sample residual 진단과 별도로 실제 horizon의 out-of-sample error와 interval coverage를 여러 origin에서 측정한다.",
   },
   {
     from: "probability-distribution",
@@ -65128,49 +65128,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "supervised-forecast-window",
     relation: "prerequisite",
     reason:
-      "Entity·forecast origin·available feature·target horizon을 먼저 고정해야 L-step input과 H-step label을 안전하게 자를 수 있습니다.",
+      "Entity·forecast origin·available feature·target horizon을 먼저 고정해야 L-step input과 H-step label을 안전하게 자를 수 있다.",
   },
   {
     from: "supervised-forecast-window",
     to: "recurrent-forecast-state-lifecycle",
     relation: "constrains",
     reason:
-      "각 window가 독립 sample인지 같은 entity의 연속 session인지에 따라 LSTM state의 reset·detach·carry 경계가 달라집니다.",
+      "각 window가 독립 sample인지 같은 entity의 연속 session인지에 따라 LSTM state의 reset·detach·carry 경계가 달라진다.",
   },
   {
     from: "lstm-dual-state",
     to: "recurrent-forecast-state-lifecycle",
     relation: "extends",
     reason:
-      "셀과 은닉 상태의 역할을 알면 대상별로 두 값을 언제 만들고 지울지 정할 수 있다. 입력을 묶어서 처리할 때나 연속으로 받을 때도 각 상태의 수명을 따져야 한다.",
+      "LSTM이 가진 hidden·cell 두 state의 수학적 역할을 entity·batch·streaming 실행에서의 수명 관리로 확장한다.",
   },
   {
     from: "lstm-dual-state",
     to: "direct-multihorizon-forecast-head",
     relation: "prerequisite",
     reason:
-      "출력층은 입력 구간의 마지막 은닉 상태를 읽고 정해진 길이만큼 미래의 값을 예측한다.",
+      "Input window의 마지막 hidden representation을 고정 horizon output head가 읽는 interface를 제공한다.",
   },
   {
     from: "supervised-forecast-window",
     to: "direct-multihorizon-forecast-head",
     relation: "constrains",
     reason:
-      "Window가 정의한 H와 target dimension이 direct head의 output shape와 horizon별 loss contract를 정합니다.",
+      "Window가 정의한 H와 target dimension이 direct head의 output shape와 horizon별 loss contract를 정한다.",
   },
   {
     from: "forecast-row-contract",
     to: "forecast-transform-fit-boundary",
     relation: "constrains",
     reason:
-      "Forecast origin에서 이용 가능한 training rows만 transform parameter 추정에 포함하도록 시점 경계를 제공합니다.",
+      "Forecast origin에서 이용 가능한 training rows만 transform parameter 추정에 들어가도록 시점 경계를 제공한다.",
   },
   {
     from: "rolling-origin-evaluation",
     to: "forecast-transform-fit-boundary",
     relation: "constrains",
     reason:
-      "각 backtest origin마다 scaler·결측 처리·feature selection을 이전 training 구간으로 다시 fit하게 합니다.",
+      "각 backtest origin마다 scaler·결측 처리·feature selection을 이전 training 구간으로 다시 fit하게 한다.",
   },
   {
     from: "conditional-probability",
@@ -65184,21 +65184,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "direct-multihorizon-forecast-head",
     relation: "optimizes",
     reason:
-      "Direct head가 horizon마다 point 값 대신 여러 conditional quantile을 출력하도록 비대칭 학습 신호를 제공합니다.",
+      "Direct head가 horizon마다 point 값 대신 여러 conditional quantile을 출력하도록 비대칭 학습 신호를 제공한다.",
   },
   {
     from: "rolling-origin-evaluation",
     to: "mase-forecast-scale",
     relation: "evaluates",
     reason:
-      "각 fold의 training naive scale과 이후 horizon error를 분리해 미래를 보지 않은 MASE를 계산하게 합니다.",
+      "각 fold의 training naive scale과 이후 horizon error를 분리해 미래를 보지 않은 MASE를 계산하게 한다.",
   },
   {
     from: "supervised-forecast-window",
     to: "mase-forecast-scale",
     relation: "evaluates",
     reason:
-      "동일 forecast origin과 horizon에서 model prediction error를 seasonal-naive training scale과 비교할 평가 단위를 제공합니다.",
+      "동일 forecast origin과 horizon에서 model prediction error를 seasonal-naive training scale과 비교할 평가 단위를 제공한다.",
   },
   {
     from: "bit-byte",
@@ -77604,7 +77604,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vla-embodiment-gap",
     relation: "prerequisite",
     reason:
-      "Image·object·pixel prediction unit과 coordinate 보존을 알아야 semantic visual output과 physical action 사이에 새로 생기는 경계를 분리할 수 있습니다.",
+      "이미지·물체·픽셀 예측 단위와 좌표 보존을 알아야 의미 시각 출력과 physical action 사이에 새로 생기는 경계를 나눌 수 있다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -77618,63 +77618,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "robot-action-representation-contract",
     relation: "constrains",
     reason:
-      "Geometry·morphology·control-rate 간극이 model output을 어떤 frame·unit·horizon으로 표현해야 하는지 제한합니다.",
+      "기하·몸 구조·제어 주기의 간극이 모델 출력을 어떤 frame·단위·horizon으로 표현해야 하는지를 제한한다.",
   },
   {
     from: "flow-matching-objective",
     to: "robot-action-representation-contract",
     relation: "extends",
     reason:
-      "일반 conditional flow objective를 continuous robot trajectory를 생성하는 action-head 선택지로 구체화합니다.",
+      "일반 conditional flow 목적함수를 연속 로봇 trajectory를 생성하는 action-head 선택지로 구체화한다.",
   },
   {
     from: "robot-action-representation-contract",
     to: "cross-embodiment-adaptation",
     relation: "prerequisite",
     reason:
-      "Source와 target robot의 action frame·unit·bounds를 고정해야 cross-robot data를 정규화하고 adaptation delta를 비교할 수 있습니다.",
+      "원본 로봇과 대상 로봇의 action frame·단위·범위를 고정해야 cross-robot 데이터를 정규화하고 adaptation delta를 비교할 수 있다.",
   },
   {
     from: "vla-embodiment-gap",
     to: "hierarchical-vla-system-boundary",
     relation: "produces",
     reason:
-      "Semantic model이 직접 소유하기 어려운 geometry·control 경계를 드러내면 learned policy와 deterministic modules의 책임을 나눌 system 선택이 생깁니다.",
+      "의미 모델이 직접 맡기 어려운 기하·제어 경계가 드러나면, learned policy와 deterministic 모듈의 책임을 나눌 시스템 선택이 생긴다.",
   },
   {
     from: "cnn-task-spatial-contract",
     to: "pixel-to-3d-waypoint-interface",
     relation: "extends",
     reason:
-      "Pixel coordinate output을 depth·camera transform과 planner frame까지 이어 실제 navigation action interface로 확장합니다.",
+      "픽셀 좌표 출력을 depth·camera transform과 planner frame까지 이어 실제 navigation action interface로 넓힌다.",
   },
   {
     from: "pixel-to-3d-waypoint-interface",
     to: "hierarchical-vla-system-boundary",
     relation: "extends",
     reason:
-      "VLM의 2D output과 geometry·SLAM·controller의 3D execution을 나눈 구체적인 hierarchical decomposition을 제공합니다.",
+      "VLM의 2D 출력과 기하·SLAM·제어기의 3D 실행을 나눈 구체적인 hierarchical decomposition을 제공한다.",
   },
   {
     from: "robot-action-representation-contract",
     to: "embodied-closed-loop-release-gate",
     relation: "evaluates",
     reason:
-      "Action frame·horizon·frequency와 consumer가 동일한 상태에서 latency·success·recovery를 측정해야 action head를 공정하게 승인할 수 있습니다.",
+      "행동 frame·horizon·주기와 소비자가 같은 상태에서 지연·성공·복구를 측정해야 action head를 공정하게 승인할 수 있다.",
   },
   {
     from: "cross-embodiment-adaptation",
     to: "embodied-closed-loop-release-gate",
     relation: "evaluates",
     reason:
-      "Frozen·head-only·full adaptation과 demonstration count별 trajectory를 같은 target robot에서 비교해 transfer 이득을 판정합니다.",
+      "frozen·head-only·전체 적응과 시연 수별 trajectory를 같은 대상 로봇에서 비교해 transfer 이득을 판정한다.",
   },
   {
     from: "hierarchical-vla-system-boundary",
     to: "embodied-closed-loop-release-gate",
     relation: "prerequisite",
     reason:
-      "Module별 state·latency·error owner를 먼저 고정해야 component trace와 end-to-end outcome을 같은 failure generation에 연결할 수 있습니다.",
+      "모듈별 상태·지연·오차 담당을 먼저 고정해야 부품 trace와 end-to-end 결과를 같은 failure generation에 연결할 수 있다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -83312,35 +83312,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multimodal-model-family",
     relation: "prerequisite",
     reason:
-      "Vision encoder가 만드는 patch embedding 계약을 알아야 VLM이 그 출력을 어떻게 이어받는지 이해할 수 있습니다.",
+      "Vision encoder가 만드는 patch embedding 계약을 알아야 VLM이 그 출력을 어떻게 이어받는지 이해할 수 있다.",
   },
   {
     from: "visual-representation-objective-boundary",
     to: "multimodal-model-family",
     relation: "prerequisite",
     reason:
-      "Visual token이 reconstruction·semantic 중 무엇을 보존하는지가 VLM이 재사용하는 표현의 성격을 정합니다.",
+      "Visual token이 reconstruction·semantic 중 무엇을 보존하는지가 VLM이 재사용하는 표현의 성격을 정한다.",
   },
   {
     from: "multimodal-model-family",
     to: "multimodal-projector",
     relation: "produces",
     reason:
-      "VLM이 vision encoder와 LLM을 조립하면 두 표현의 차원 격차가 생기고 그 격차를 projector가 메웁니다.",
+      "VLM이 vision encoder와 LLM을 조립하면 두 표현의 차원 격차가 생기고 그 격차를 projector가 메운다.",
   },
   {
     from: "multimodal-projector",
     to: "cross-modal-alignment",
     relation: "constrains",
     reason:
-      "Projector가 만든 결합 지점의 형태(이어붙일지 참조할지)가 이후 alignment 방식의 선택지를 제한합니다.",
+      "Projector가 만든 결합 지점의 형태(이어붙일지 참조할지)가 이후 alignment 방식의 선택지를 제한한다.",
   },
   {
     from: "multimodal-model-family",
     to: "vla-embodiment-gap",
     relation: "prerequisite",
     reason:
-      "VLA의 embodiment gap은 VLM 파이프라인이 만든 semantic 표현을 그대로 물려받는다는 전제 위에서 성립합니다.",
+      "VLA의 embodiment gap은 VLM 파이프라인이 만든 semantic 표현을 그대로 물려받는다는 전제 위에서 성립한다.",
   },
   {
     from: "code-as-action-program-synthesis",
@@ -83562,14 +83562,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "visual-grounding-primitives",
     relation: "prerequisite",
     reason:
-      "Class·box·mask마다 예측 단위와 shape이 다르다는 일반 원리를 알아야 grounding primitive별 표현력·비용 차이를 비교할 수 있습니다.",
+      "Class·box·mask마다 예측 단위와 shape이 다르다는 일반 원리를 알아야 grounding primitive별 표현력·비용 차이를 비교할 수 있다.",
   },
   {
     from: "multimodal-model-family",
     to: "visual-grounding-primitives",
     relation: "prerequisite",
     reason:
-      "Image와 text를 함께 추론하는 VLM이 있어야 text가 가리키는 대상을 image 위에서 찾는 grounding이 성립합니다.",
+      "Image와 text를 함께 추론하는 VLM이 있어야 text가 가리키는 대상을 image 위에서 찾는 grounding이 성립한다.",
   },
   {
     from: "visual-grounding-primitives",
@@ -84673,98 +84673,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "continuous-vs-discrete-action-space",
     relation: "produces",
     reason:
-      "Frame·unit·frequency 계약을 채우려면 값을 continuous로 낼지 discrete token으로 낼지부터 실제로 정해야 합니다.",
+      "frame·단위·주기 계약을 채우려면 값을 연속으로 낼지 이산 토큰으로 낼지부터 실제로 정해야 한다.",
   },
   {
     from: "robot-action-representation-contract",
     to: "end-effector-pose-and-6dof",
     relation: "produces",
     reason:
-      "Action 계약이 pose를 다룰 때는 위치·회전 자유도를 구체적 숫자 표현으로 고정해야 합니다.",
+      "action 계약이 pose를 다룰 때는 위치·회전 자유도를 구체적인 숫자 표현으로 고정해야 한다.",
   },
   {
     from: "robot-action-representation-contract",
     to: "coordinate-as-text-action-prediction",
     relation: "produces",
     reason:
-      "Action tokenization이라는 계약 항목을 RT-2식 discretize-then-string 방법으로 구체화합니다.",
+      "action tokenization이라는 계약 항목을 RT-2식 discretize-then-string 방법으로 구체화한다.",
   },
   {
     from: "robot-action-representation-contract",
     to: "action-chunking",
     relation: "produces",
     reason:
-      "Action head 계약이 한 번에 몇 timestep을 낼지(horizon)를 결정해야 하는 지점을 구체화합니다.",
+      "action head 계약에서 한 번에 몇 timestep을 낼지(horizon) 정해야 하는 지점을 구체화한다.",
   },
   {
     from: "flow-matching-objective",
     to: "flow-matching-and-diffusion-action-head",
     relation: "extends",
     reason:
-      "일반 conditional flow-matching training 원리를 robot action chunk를 생성하는 구체적 head로 확장합니다.",
+      "일반 conditional flow-matching training 원리를 robot action chunk를 생성하는 구체적 head로 확장한다.",
   },
   {
     from: "continuous-vs-discrete-action-space",
     to: "coordinate-as-text-action-prediction",
     relation: "prerequisite",
     reason:
-      "Discretization 개념을 알아야 RT-2가 값을 정수 token 문자열로 바꾸는 이유를 이해할 수 있습니다.",
+      "Discretization 개념을 알아야 RT-2가 값을 정수 token 문자열로 바꾸는 이유를 이해할 수 있다.",
   },
   {
     from: "end-effector-pose-and-6dof",
     to: "coordinate-as-text-action-prediction",
     relation: "extends",
     reason:
-      "6-DoF pose 벡터가 discretize되어 문자열로 예측되는 구체적 대상이 됩니다.",
+      "6-DoF pose 벡터는 discretize되어 문자열로 예측되는 구체적 대상이 된다.",
   },
   {
     from: "continuous-vs-discrete-action-space",
     to: "flow-matching-and-diffusion-action-head",
     relation: "contrasts",
     reason:
-      "이산 token 예측과 달리 연속 분포에서 표본을 뽑는 방식이라는 점을 대비합니다.",
+      "이산 token 예측과 달리 연속 분포에서 표본을 뽑는 방식이라는 점을 대비한다.",
   },
   {
     from: "action-chunking",
     to: "flow-matching-and-diffusion-action-head",
     relation: "prerequisite",
     reason:
-      "Diffusion·flow head가 한 번에 생성하는 단위가 바로 action chunk이므로 chunking 개념이 먼저 필요합니다.",
+      "Diffusion·flow head가 한 번에 생성하는 단위가 바로 action chunk이므로 chunking 개념이 먼저 필요하다.",
   },
   {
     from: "action-chunking",
     to: "coordinate-as-text-action-prediction",
     relation: "contrasts",
     reason:
-      "Chunking은 여러 timestep을 묶는 축이고 coordinate-as-text는 한 timestep 값을 인코딩하는 축이라 서로 독립적임을 대비합니다.",
+      "Chunking은 여러 timestep을 묶는 축이고 coordinate-as-text는 한 timestep 값을 인코딩하는 축이라 서로 독립적임을 대비한다.",
   },
   {
     from: "vlm-to-vla-transfer",
     to: "vla-embodiment-gap",
     relation: "produces",
     reason:
-      "VLM이 넘겨주는 semantic·상식 지식이 3D geometry·action interface·controller까지는 보증하지 않기 때문에 남는 embodiment gap을 만듭니다.",
+      "VLM이 넘겨주는 의미·상식 지식이 3D 기하·action interface·제어기까지는 보증하지 않기 때문에 embodiment gap이 남는다.",
   },
   {
     from: "vlm-to-vla-transfer",
     to: "grounding-and-action-space-alignment",
     relation: "constrains",
     reason:
-      "VLM이 이식하는 semantic 지식의 범위가 language·spatial·action grounding에서 무엇을 다시 배워야 하는지를 제한합니다.",
+      "VLM이 이식하는 의미 지식의 범위가, language·spatial·action grounding 가운데 무엇을 다시 배워야 하는지를 제한한다.",
   },
   {
     from: "grounding-and-action-space-alignment",
     to: "robot-action-representation-contract",
     relation: "prerequisite",
     reason:
-      "언어를 object·좌표·action으로 grounding하고 VLM output space를 robot action space에 맞춰야 action head가 소비할 표현을 고를 수 있습니다.",
+      "언어를 물체·좌표·행동으로 grounding하고 VLM 출력 공간을 로봇 행동 공간에 맞춰야 action head가 소비할 표현을 고를 수 있다.",
   },
   {
     from: "continuous-vs-discrete-action-space",
     to: "imitation-learning-and-behavior-cloning",
     relation: "constrains",
     reason:
-      "Action이 discrete token인지 continuous 값인지에 따라 behavior cloning의 per-sample loss(cross-entropy·MSE)가 달라집니다.",
+      "Action이 discrete token인지 continuous 값인지에 따라 behavior cloning의 per-sample loss(cross-entropy·MSE)가 달라진다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -84778,21 +84778,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-embodiment-adaptation",
     relation: "prerequisite",
     reason:
-      "여러 robot·기관의 데이터를 표준 형식으로 합쳐야 그 위에서 cross-embodiment pretraining과 target adaptation을 실행할 수 있습니다.",
+      "여러 로봇·기관의 데이터를 표준 형식으로 합쳐야 그 위에서 cross-embodiment 사전학습과 대상 적응을 실행할 수 있다.",
   },
   {
     from: "policy-generalization-taxonomy",
     to: "embodied-closed-loop-release-gate",
     relation: "prerequisite",
     reason:
-      "Compositional·OOD 축을 구분해야 release gate의 perturbation slice를 원인별로 설계할 수 있습니다.",
+      "compositional·OOD 축을 구분해야 release gate의 perturbation slice를 원인별로 설계할 수 있다.",
   },
   {
     from: "sim-to-real-and-domain-randomization",
     to: "embodied-closed-loop-release-gate",
     relation: "prerequisite",
     reason:
-      "Sim에서 학습한 policy가 real robot release gate를 통과하려면 무작위화 coverage를 먼저 알아야 합니다.",
+      "sim에서 학습한 정책이 실제 로봇 release gate를 통과하려면 무작위화 coverage를 먼저 알아야 한다.",
   },
   {
     from: "imitation-learning-and-behavior-cloning",
@@ -84827,7 +84827,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vln-taxonomy",
     relation: "extends",
     reason:
-      "VLM이 고른 2D pixel을 depth·calibration으로 3D waypoint로 바꾸는 절차가 VLN의 waypoint prediction이 실제로 소비하는 입력을 만듭니다.",
+      "VLM이 고른 2D 픽셀을 depth·보정으로 3D waypoint로 바꾸는 절차가, VLN의 waypoint 예측이 실제로 소비하는 입력을 만든다.",
   },
   {
     from: "policy-generalization-taxonomy",
@@ -84841,7 +84841,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slam-controller-and-selective-reasoning",
     relation: "extends",
     reason:
-      "느린 semantic 판단과 빠른 geometry·control을 나누는 원칙을 '언제 semantic 판단을 다시 호출할지'까지 조건화한 구체적 사례입니다.",
+      "느린 의미 판단과 빠른 기하·제어를 나누는 원칙을 ‘언제 의미 판단을 다시 호출할지’까지 조건화한 구체적 사례다.",
   },
   {
     from: "agent-observation-action-loop",
@@ -85980,7 +85980,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "promptable-concept-segmentation",
     relation: "prerequisite",
     reason:
-      "분류·검출·분할이 각각 무엇을 출력하기로 약속하는지 알아야 개념 단위 출력이 무엇을 더 요구하는지 구분됩니다.",
+      "분류·검출·분할이 각각 무엇을 출력하기로 약속하는지 알아야 개념 단위 출력이 무엇을 더 요구하는지 구분할 수 있다.",
   },
   {
     from: "visual-grounding-primitives",
@@ -86286,83 +86286,83 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-residency-set",
     relation: "prerequisite",
     reason:
-      "모델 하나의 가중치와 기울기, 옵티마이저 상태가 차지하는 크기를 먼저 구해야 여러 구성 요소에 같은 계산을 반복할 수 있다.",
+      "단일 모델의 가중치·gradient·optimizer state 회계가 있어야 부품별로 반복하는 확장을 이해할 수 있다.",
   },
   {
     from: "training-residency-set",
     to: "frozen-module-forward-residency",
     relation: "produces",
     reason:
-      "네 갈래로 나누면 동결 부품이 어느 갈래에 남는지가 바로 드러납니다.",
+      "네 갈래로 나누면 동결 부품이 어느 갈래에 남는지가 바로 드러난다.",
   },
   {
     from: "modern-image-generation-component-stack",
     to: "per-component-memory-ledger",
     relation: "prerequisite",
     reason:
-      "파이프라인이 어떤 부품으로 이루어졌는지 알아야 원장의 행을 채울 수 있습니다.",
+      "파이프라인이 어떤 부품으로 이루어졌는지 알아야 원장의 행을 채울 수 있다.",
   },
   {
     from: "training-residency-set",
     to: "per-component-memory-ledger",
     relation: "produces",
-    reason: "상주 집합의 네 갈래가 그대로 원장의 항목이 됩니다.",
+    reason: "상주 집합의 네 갈래가 그대로 원장의 항목이 된다.",
   },
   {
     from: "per-component-memory-ledger",
     to: "weight-vs-activation-dominance",
     relation: "produces",
     reason:
-      "항을 나눠 세면 어느 항이 실행 조건과 무관하게 먼저 차는지가 보입니다.",
+      "항을 나눠 세면 어느 항이 실행 조건과 무관하게 먼저 차는지가 보인다.",
   },
   {
     from: "lora-trainable-scope-contract",
     to: "adapter-backprop-path-cost",
     relation: "prerequisite",
     reason:
-      "무엇이 학습 대상인지 정의돼야 그 바깥의 경로 비용을 구분할 수 있습니다.",
+      "무엇이 학습 대상인지 정의돼야 그 바깥의 경로 비용을 구분할 수 있다.",
   },
   {
     from: "adapter-backprop-path-cost",
     to: "weight-vs-activation-dominance",
     relation: "constrains",
     reason:
-      "어댑터 방식이 두 번째 항만 줄이므로 나머지 두 항의 지배 구조가 그대로 남습니다.",
+      "어댑터 방식이 두 번째 항만 줄이므로 나머지 두 항의 지배 구조가 그대로 남는다.",
   },
   {
     from: "frozen-module-forward-residency",
     to: "precompute-to-evict",
     relation: "produces",
     reason:
-      "출력이 변하지 않는다는 관찰이 곧 미리 계산해 두고 내릴 수 있다는 결론으로 이어집니다.",
+      "출력이 변하지 않는다는 관찰이 곧 미리 계산해 두고 내릴 수 있다는 결론으로 이어진다.",
   },
   {
     from: "precompute-to-evict",
     to: "memory-overflow-diagnosis-gate",
     relation: "optimizes",
     reason:
-      "가중치 항이 문제일 때 가장 큰 폭으로 줄이는 대응책이라 판정 결과와 직접 연결됩니다.",
+      "가중치 항이 문제일 때 가장 큰 폭으로 줄이는 대응책이라 판정 결과와 직접 연결된다.",
   },
   {
     from: "weight-vs-activation-dominance",
     to: "memory-overflow-diagnosis-gate",
     relation: "prerequisite",
     reason:
-      "두 항의 성격이 다르다는 것을 알아야 두 번 재서 원인을 가르는 절차가 의미를 갖습니다.",
+      "두 항의 성격이 다르다는 것을 알아야 두 번 재서 원인을 가르는 절차가 의미를 갖는다.",
   },
   {
     from: "qlora-training-memory-ledger",
     to: "per-component-memory-ledger",
     relation: "contrasts",
     reason:
-      "단일 모델 양자화 학습의 원장과 부품이 여러 개인 파이프라인의 원장을 같은 축에서 비교합니다.",
+      "단일 모델 양자화 학습의 원장과 부품이 여러 개인 파이프라인의 원장을 같은 축에서 비교한다.",
   },
   {
     from: "video-lora-spatiotemporal-target-scope",
     to: "weight-vs-activation-dominance",
     relation: "constrains",
     reason:
-      "프레임 수가 activation 항에 그대로 곱해져 영상에서는 지배 구간이 더 빨리 바뀝니다.",
+      "프레임 수가 activation 항에 그대로 곱해져 영상에서는 지배 구간이 더 빨리 바뀐다.",
   },
   { from: "accelerator-comparison-axes", to: "capacity-bandwidth-role-split", relation: "produces", reason: "배치 가능한 후보의 첫 실행 관문은 weight·KV·workspace가 usable HBM에 들어가는지입니다." },
   { from: "gddr-density-capacity-bandwidth-split", to: "capacity-bandwidth-role-split", relation: "prerequisite", reason: "용량과 대역폭을 분리하는 기본 원리가 데이터센터 HBM에서도 같은 판단을 만듭니다." },
@@ -86962,14 +86962,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "edit-verb-taxonomy",
     relation: "prerequisite",
     reason:
-      "마스크 편집이 어떤 구성 요소를 거치는지 알아야 동작별 요구를 읽을 수 있습니다.",
+      "마스크 편집이 어떤 구성 요소를 거치는지 알아야 동작별 요구를 읽을 수 있다.",
   },
   {
     from: "classifier-free-guidance",
     to: "model-edit-disposition",
     relation: "prerequisite",
     reason:
-      "안내 계수를 올려도 움직이지 않는다는 관찰이 구조적 한계의 근거가 됩니다.",
+      "안내 계수를 올려도 움직이지 않는다는 관찰이 구조적 한계의 근거가 된다.",
   },
   {
     from: "mask-grow-verb-polarity",
@@ -87007,7 +87007,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "classifier-free-guidance",
     to: "guidance-scale-negative-inertness",
     relation: "prerequisite",
-    reason: "안내 식의 형태를 알아야 계수 1에서 왜 상쇄되는지 읽힙니다.",
+    reason: "안내 식의 형태를 알아야 계수 1에서 왜 상쇄되는지 읽힌다.",
   },
   {
     from: "unconditional-structure-propagation",
@@ -87066,7 +87066,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "latent-diffusion-bottleneck",
     to: "target-latent-token-budget",
     relation: "prerequisite",
-    reason: "압축 비율을 알아야 대상이 몇 칸을 받는지 계산됩니다.",
+    reason: "압축 비율을 알아야 대상이 몇 칸을 받는지 계산된다.",
   },
   {
     from: "target-latent-token-budget",
@@ -87202,7 +87202,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reference-latent-pose-coupling",
     relation: "prerequisite",
     reason:
-      "조건이 어느 구성 요소로 들어가는지 알아야 무엇이 함께 전달되는지 읽힙니다.",
+      "조건이 어느 구성 요소로 들어가는지 알아야 무엇이 함께 전달되는지 읽힌다.",
   },
   {
     from: "known-answer-instrument-check",
@@ -87254,7 +87254,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distillation-diversity-collapse",
     relation: "prerequisite",
     reason:
-      "안내가 충실도와 모드 커버리지를 맞바꾼다는 성질이 같은 방향으로 작용합니다.",
+      "안내가 충실도와 모드 커버리지를 맞바꾼다는 성질이 같은 방향으로 작용한다.",
   },
   {
     from: "collision-rate-sample-size",
@@ -92613,35 +92613,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "action-conditioned-latent-dynamics",
     relation: "prerequisite",
     reason:
-      "영상 생성과 행동 결과 예측의 계약을 구별한 뒤 예측 상태를 정의합니다.",
+      "영상 생성과 행동 결과 예측의 계약을 구별한 뒤 예측 상태를 정의한다.",
     from: "image-to-world-transition-boundary",
   },
   {
     to: "action-conditioned-latent-dynamics",
     relation: "prerequisite",
     reason:
-      "계획에 필요한 차이를 표현해야 행동에 따른 미래를 구별할 수 있습니다.",
+      "계획에 필요한 차이를 표현해야 행동에 따른 미래를 구별할 수 있다.",
     from: "world-state-representation-gate",
   },
   {
     to: "world-model-receding-horizon-planning",
     relation: "prerequisite",
     reason:
-      "행동 후보의 rollout을 비용으로 비교한 뒤 실행과 재관측으로 연결합니다.",
+      "행동 후보의 rollout을 비용으로 비교한 뒤 실행과 재관측으로 연결한다.",
     from: "action-conditioned-latent-dynamics",
   },
   {
     to: "latent-collapse-prevention",
     relation: "constrains",
     reason:
-      "표현이 모두 같아지면 예측 오차가 작아도 행동 결과를 구별할 수 없습니다.",
+      "표현이 모두 같아지면 예측 오차가 작아도 행동 결과를 구별할 수 없다.",
     from: "action-conditioned-latent-dynamics",
   },
   {
     to: "world-model-planning-evaluation",
     relation: "prerequisite",
     reason:
-      "후보 선택과 재계획의 실제 목표 달성을 예측 오차와 별도로 측정합니다.",
+      "후보 선택과 재계획의 실제 목표 달성을 예측 오차와 별도로 측정한다.",
     from: "world-model-receding-horizon-planning",
   },
   {
@@ -96382,7 +96382,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-placeholder-expansion",
     relation: "prerequisite",
     reason:
-      "Projector가 patch 묶음을 text embedding 차원으로 바꿔야 그 결과를 문장 자리에 끼울 수 있습니다.",
+      "Projector가 patch 묶음을 text embedding 차원으로 바꿔야 그 결과를 문장 자리에 끼울 수 있다.",
   },
   {
     from: "vit-patch-sequence-contract",
@@ -98552,28 +98552,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "같은 약점을 인증서로 푸는 다른 길이다." },
   { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다의 증명과 연결 단위의 증명은 비용과 한계에서 갈린다." },
   { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 종료 지점과 인증서 운영이 선택을 가른다." },
-  { from: "world-model-five-meanings-map", to: "world-model-output-place", relation: "prerequisite", reason: "다섯 갈래가 출력으로 갈린다는 지도를 알아야 출력의 자리를 하나씩 읽을 수 있습니다." },
-  { from: "world-model-output-place", to: "action-input-world-model-test", relation: "extends", reason: "출력이 같아 보여도 행동이 입력에 있는지는 별도 시험으로 가립니다." },
-  { from: "action-input-world-model-test", to: "closed-loop-vs-open-loop-prediction", relation: "extends", reason: "행동을 받는 모델이어도 틀린 예측을 누가 고치는지에 따라 오차가 다르게 쌓입니다." },
-  { from: "closed-loop-vs-open-loop-prediction", to: "frame-generated-vs-stored-world", relation: "contrasts", reason: "프레임 생성은 열린 줄로 기억이 약하고 저장한 3D는 반응이 없어 두 약점이 반대 방향입니다." },
-  { from: "world-model-five-meanings-map", to: "world-model-three-questions", relation: "enables", reason: "지도의 세 축이 곧 발표를 읽을 때의 질문 셋이 됩니다." },
-  { from: "observation-vs-state-transition-model", to: "imagined-planning-vs-policy-learning", relation: "prerequisite", reason: "전이 모델이 무엇인지 알아야 그 안에서 후보를 굴리는 계획과 정책 학습을 가를 수 있습니다." },
-  { from: "imagined-planning-vs-policy-learning", to: "short-imagination-terminal-value", relation: "enables", reason: "후보가 폭발해 정책을 배우기로 하면 짧은 상상과 끝 가치로 수익을 얻는 방법이 필요합니다." },
-  { from: "short-imagination-terminal-value", to: "model-error-compounding-in-imagination", relation: "extends", reason: "상상을 짧게 끊는 이유가 스텝마다 불어나는 오차입니다." },
-  { from: "observation-vs-state-transition-model", to: "dream-exploit-model-bias", relation: "enables", reason: "모델이 틀린 곳을 계획기가 찾아가는 현상은 전이 모델 안에서 후보를 고르는 구조에서 나옵니다." },
-  { from: "model-error-compounding-in-imagination", to: "latent-imagination-cost", relation: "contrasts", reason: "잠재에서 굴리면 싸지만 복원 손실이 작은 정보를 놓치는 약점이 오차 문제와 겹칩니다." },
-  { from: "latent-imagination-cost", to: "recurrent-state-space-prior-posterior", relation: "enables", reason: "잠재에서 상상하려면 화면 없이 굴릴 사전 분포를 배워 두어야 합니다." },
-  { from: "recurrent-state-space-prior-posterior", to: "dreamer-actor-critic-in-imagination", relation: "enables", reason: "사전만으로 굴린 짧은 궤적이 배우와 평가자의 학습 데이터가 됩니다." },
-  { from: "dream-exploit-model-bias", to: "dreamer-actor-critic-in-imagination", relation: "constrains", reason: "정책이 모델의 허점을 이용하는 위험이 상상 속 학습의 한계를 정합니다." },
-  { from: "latent-diffusion-bottleneck", to: "video-latent-token-budget", relation: "extends", reason: "이미지 잠재의 격자 압축에 시간 묶음 압축이 더해져 영상 토큰 수가 정해집니다." },
-  { from: "latent-patch-tokenization", to: "video-latent-token-budget", relation: "prerequisite", reason: "토큰 하나가 격자 한 칸이라는 패치 개념이 영상 토큰 수 계산의 출발입니다." },
-  { from: "video-latent-token-budget", to: "interactive-video-world-model-contract", relation: "constrains", reason: "길이에 제곱으로 느는 비용이 한꺼번에 만들기를 막아 차례로 내기를 택하게 합니다." },
-  { from: "action-conditioned-latent-dynamics", to: "interactive-video-world-model-contract", relation: "contrasts", reason: "같은 행동 조건 예측이어도 계획기가 소비하는 표현과 사람이 보는 픽셀은 목적이 다릅니다." },
-  { from: "diffusion-training-sampling-contract", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "잡음 제거를 여러 번 부르는 샘플링 구조에서 횟수를 줄이는 것이 실시간의 조건입니다." },
-  { from: "interactive-video-world-model-contract", to: "context-noise-augmentation-drift", relation: "produces", reason: "자기 출력을 입력으로 이어 먹는 구조가 뭉개짐 문제를 만듭니다." },
-  { from: "context-noise-augmentation-drift", to: "history-conditioning-training-regimes", relation: "extends", reason: "잡음 섞기는 입력 분포 차이를 줄이는 한 처방이고 자기 강제는 그 차이를 학습에서 없앱니다." },
-  { from: "interactive-video-world-model-contract", to: "latent-action-codebook", relation: "enables", reason: "키 기록이 없는 영상으로도 행동 조건을 학습하게 해 데이터 제약을 풉니다." },
-  { from: "history-conditioning-training-regimes", to: "stability-vs-persistence-claims", relation: "constrains", reason: "학습 방식은 안정을 높일 수 있어도 창 밖 기억을 만들지는 못하므로 두 주장을 나눠 읽어야 합니다." },
+  { from: "world-model-five-meanings-map", to: "world-model-output-place", relation: "prerequisite", reason: "다섯 갈래가 출력으로 갈린다는 지도를 알아야 출력의 자리를 하나씩 읽을 수 있다." },
+  { from: "world-model-output-place", to: "action-input-world-model-test", relation: "extends", reason: "출력이 같아 보여도 행동이 입력에 있는지는 별도 시험으로 가린다." },
+  { from: "action-input-world-model-test", to: "closed-loop-vs-open-loop-prediction", relation: "extends", reason: "행동을 받는 모델이어도 틀린 예측을 누가 고치는지에 따라 오차가 다르게 쌓인다." },
+  { from: "closed-loop-vs-open-loop-prediction", to: "frame-generated-vs-stored-world", relation: "contrasts", reason: "프레임 생성은 열린 줄로 기억이 약하고 저장한 3D는 반응이 없어 두 약점이 반대 방향이다." },
+  { from: "world-model-five-meanings-map", to: "world-model-three-questions", relation: "enables", reason: "지도의 세 축이 곧 발표를 읽을 때의 질문 셋이 된다." },
+  { from: "observation-vs-state-transition-model", to: "imagined-planning-vs-policy-learning", relation: "prerequisite", reason: "전이 모델이 무엇인지 알아야 그 안에서 후보를 굴리는 계획과 정책 학습을 가를 수 있다." },
+  { from: "imagined-planning-vs-policy-learning", to: "short-imagination-terminal-value", relation: "enables", reason: "후보가 폭발해 정책을 배우기로 하면 짧은 상상과 끝 가치로 수익을 얻는 방법이 필요하다." },
+  { from: "short-imagination-terminal-value", to: "model-error-compounding-in-imagination", relation: "extends", reason: "상상을 짧게 끊는 이유는 스텝마다 불어나는 오차이다." },
+  { from: "observation-vs-state-transition-model", to: "dream-exploit-model-bias", relation: "enables", reason: "모델이 틀린 곳을 계획기가 찾아가는 현상은 전이 모델 안에서 후보를 고르는 구조에서 나온다." },
+  { from: "model-error-compounding-in-imagination", to: "latent-imagination-cost", relation: "contrasts", reason: "잠재에서 굴리면 싸지만 복원 손실이 작은 정보를 놓치는 약점이 오차 문제와 겹친다." },
+  { from: "latent-imagination-cost", to: "recurrent-state-space-prior-posterior", relation: "enables", reason: "잠재에서 상상하려면 화면 없이 굴릴 사전 분포를 배워 두어야 한다." },
+  { from: "recurrent-state-space-prior-posterior", to: "dreamer-actor-critic-in-imagination", relation: "enables", reason: "사전만으로 굴린 짧은 궤적이 배우와 평가자의 학습 데이터가 된다." },
+  { from: "dream-exploit-model-bias", to: "dreamer-actor-critic-in-imagination", relation: "constrains", reason: "정책이 모델의 허점을 이용하는 위험이 상상 속 학습의 한계를 정한다." },
+  { from: "latent-diffusion-bottleneck", to: "video-latent-token-budget", relation: "extends", reason: "이미지 잠재의 격자 압축에 시간 묶음 압축이 더해져 영상 토큰 수가 정해진다." },
+  { from: "latent-patch-tokenization", to: "video-latent-token-budget", relation: "prerequisite", reason: "토큰 하나가 격자 한 칸이라는 패치 개념이 영상 토큰 수 계산의 출발이다." },
+  { from: "video-latent-token-budget", to: "interactive-video-world-model-contract", relation: "constrains", reason: "길이에 제곱으로 느는 비용이 한꺼번에 만들기를 막아 차례로 내기를 택하게 한다." },
+  { from: "action-conditioned-latent-dynamics", to: "interactive-video-world-model-contract", relation: "contrasts", reason: "같은 행동 조건 예측이어도 계획기가 소비하는 표현과 사람이 보는 픽셀은 목적이 다르다." },
+  { from: "diffusion-training-sampling-contract", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "잡음 제거를 여러 번 부르는 샘플링 구조에서 횟수를 줄이는 것이 실시간의 조건이다." },
+  { from: "interactive-video-world-model-contract", to: "context-noise-augmentation-drift", relation: "produces", reason: "자기 출력을 입력으로 이어 먹는 구조가 뭉개짐 문제를 만든다." },
+  { from: "context-noise-augmentation-drift", to: "history-conditioning-training-regimes", relation: "extends", reason: "잡음 섞기는 입력 분포 차이를 줄이는 한 처방이고 자기 강제는 그 차이를 학습에서 없앤다." },
+  { from: "interactive-video-world-model-contract", to: "latent-action-codebook", relation: "enables", reason: "키 기록이 없는 영상으로도 행동 조건을 학습하게 해 데이터 제약을 푼다." },
+  { from: "history-conditioning-training-regimes", to: "stability-vs-persistence-claims", relation: "constrains", reason: "학습 방식은 안정을 높일 수 있어도 창 밖 기억을 만들지는 못하므로 두 주장을 나눠 읽어야 한다." },
   { from: "serving-latency-slo", to: "frame-deadline-vs-control-latency", relation: "contrasts", reason: "LLM의 지연 목표는 늦으면 느려지는 속도 지표이고 프레임 마감은 늦으면 끊기는 마감 지표라서, 같은 SLO 틀을 그대로 쓸 수 없다." },
   { from: "frame-deadline-vs-control-latency", to: "denoise-passes-per-frame-workload", relation: "prerequisite", reason: "마감 시간이 정해져야 그 안에 프레임당 일의 양이 들어가는지 계산할 수 있습니다." },
   { from: "kv-cache-decode-state", to: "finished-frame-kv-rolling-cache", relation: "extends", reason: "LLM의 확정된 토큰을 붙이는 캐시에서, 확정되는 시점이 잡음 제거가 끝난 프레임으로 바뀝니다." },
@@ -98583,142 +98583,142 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "denoise-passes-per-frame-workload", to: "session-pinned-gpu-per-stream", relation: "prerequisite", reason: "프레임당 계산 시간이 GPU 한 장에 받는 스트림 수를 정합니다." },
   { from: "finished-frame-kv-rolling-cache", to: "session-pinned-gpu-per-stream", relation: "constrains", reason: "사용자마다 따로 큰 캐시를 쥐므로 세션을 한 GPU에 고정하게 됩니다." },
   { from: "session-pinned-gpu-per-stream", to: "action-chunk-latency-overlap", relation: "contrasts", reason: "사람용 스트림은 프레임 마감이고 로봇 계획은 실행과 겹치는 행동 묶음 마감이라 필요한 GPU 수가 달라집니다." },
-  { from: "stability-vs-persistence-claims", to: "world-model-memory-outside-cache", relation: "prerequisite", reason: "안정과 기억을 구분해야 캐시 밖 기억이 왜 필요한지 읽힙니다." },
+  { from: "stability-vs-persistence-claims", to: "world-model-memory-outside-cache", relation: "prerequisite", reason: "안정과 기억을 구분해야 캐시 밖 기억이 왜 필요한지 읽힌다." },
   {
     "from": "reconstruction-four-moves",
     "to": "train-once-render-per-view",
     "relation": "extends",
-    "reason": "네 일 가운데 장면 채우기와 다시 그리기의 비용 구조가 학습 한 번과 렌더 여러 번입니다."
+    "reason": "네 일 가운데 장면 채우기와 다시 그리기의 비용 구조가 학습 한 번과 렌더 여러 번이다."
   },
   {
     "from": "reconstruction-four-moves",
     "to": "scene-six-representations",
     "relation": "prerequisite",
-    "reason": "저장하기가 무엇을 적어 두느냐를 알아야 여섯 방식의 차이가 읽힙니다."
+    "reason": "저장하기가 무엇을 적어 두느냐를 알아야 여섯 방식의 차이가 읽힌다."
   },
   {
     "from": "scene-six-representations",
     "to": "geometry-vs-appearance-storage",
     "relation": "extends",
-    "reason": "여섯 방식을 모양을 저장하느냐 보이는 색을 저장하느냐의 두 무리로 묶습니다."
+    "reason": "여섯 방식을 모양을 저장하느냐 보이는 색을 저장하느냐의 두 무리로 묶는다."
   },
   {
     "from": "geometry-vs-appearance-storage",
     "to": "reconstruction-four-generations",
     "relation": "enables",
-    "reason": "세대가 바뀔 때 저장 방식이 기하에서 보이는 색으로 옮겨 간 것을 읽을 수 있습니다."
+    "reason": "세대가 바뀔 때 저장 방식이 기하에서 보이는 색으로 옮겨 간 것을 읽을 수 있다."
   },
   {
     "from": "reconstruction-four-generations",
     "to": "reconstruction-vs-generation",
     "relation": "contrasts",
-    "reason": "복원 계열 세대와 지어내는 방식은 찍은 곳 밖에서 갈립니다."
+    "reason": "복원 계열 세대와 지어내는 방식은 찍은 곳 밖에서 갈린다."
   },
   {
     "from": "pinhole-projection-division",
     "to": "ray-ambiguity-same-pixel",
     "relation": "extends",
-    "reason": "Z로 나누면 비율이 같은 점들이 같은 픽셀이라는 결론이 바로 나옵니다."
+    "reason": "Z로 나누면 비율이 같은 점들이 같은 픽셀이라는 결론이 바로 나온다."
   },
   {
     "from": "pinhole-projection-division",
     "to": "camera-intrinsics-extrinsics",
     "relation": "prerequisite",
-    "reason": "투영식의 f와 중심이 내부 값 K로 묶이고 나머지가 포즈입니다."
+    "reason": "투영식의 f와 중심이 내부 값 K로 묶이고 나머지가 포즈다."
   },
   {
     "from": "ray-ambiguity-same-pixel",
     "to": "stereo-disparity-depth",
     "relation": "enables",
-    "reason": "한 장에서 방향만 알 수 있으므로 광선을 하나 더 얻는 두 번째 카메라가 깊이를 되찾습니다."
+    "reason": "한 장에서 방향만 알 수 있으므로 광선을 하나 더 얻는 두 번째 카메라가 깊이를 되찾는다."
   },
   {
     "from": "camera-intrinsics-extrinsics",
     "to": "stereo-disparity-depth",
     "relation": "prerequisite",
-    "reason": "두 카메라의 간격 B와 같은 K를 알아야 시차식이 깊이를 줍니다."
+    "reason": "두 카메라의 간격 B와 같은 K를 알아야 시차식이 깊이를 준다."
   },
   {
     "from": "stereo-disparity-depth",
     "to": "depth-error-baseline",
     "relation": "extends",
-    "reason": "시차식을 d로 미분하면 오차가 거리의 제곱에 비례한다는 근사가 나옵니다."
+    "reason": "시차식을 d로 미분하면 오차가 거리의 제곱에 비례한다는 근사가 나온다."
   },
   {
     "from": "stereo-disparity-depth",
     "to": "epipolar-constraint",
     "relation": "enables",
-    "reason": "대응점 후보를 한 직선 위로 줄여 시차를 구하는 탐색을 가능하게 합니다."
+    "reason": "대응점 후보를 한 직선 위로 줄여 시차를 구하는 탐색을 가능하게 한다."
   },
   {
     "from": "stereo-disparity-depth",
     "to": "scale-ambiguity",
     "relation": "contrasts",
-    "reason": "간격과 거리를 함께 키워도 시차가 그대로라 시차식만으로는 크기가 정해지지 않습니다."
+    "reason": "간격과 거리를 함께 키워도 시차가 그대로라 시차식만으로는 크기가 정해지지 않는다."
   },
   {
     "from": "camera-intrinsics-extrinsics",
     "to": "rotation-matrix-quaternion",
     "relation": "extends",
-    "reason": "포즈의 회전 3 자유도를 적는 두 표기입니다."
+    "reason": "포즈의 회전 3 자유도를 적는 두 표기다."
   },
   {
     "from": "radiance-field-function",
     "to": "density-position-color-direction",
     "relation": "extends",
-    "reason": "함수의 입력과 출력이 정해진 뒤 밀도와 색이 무엇을 보느냐의 설계가 따라옵니다."
+    "reason": "함수의 입력과 출력이 정해진 뒤 밀도와 색이 무엇을 보느냐의 설계가 따라온다."
   },
   {
     "from": "radiance-field-function",
     "to": "volume-rendering-alpha-compositing",
     "relation": "enables",
-    "reason": "함수의 출력을 광선 위에서 픽셀 색으로 합치는 식이 있어야 사진과 비교할 수 있습니다."
+    "reason": "함수의 출력을 광선 위에서 픽셀 색으로 합치는 식이 있어야 사진과 비교할 수 있다."
   },
   {
     "from": "volume-rendering-alpha-compositing",
     "to": "transmittance-occlusion-weight",
     "relation": "extends",
-    "reason": "합성식의 T와 α의 곱이 구간의 가중치이고 가려짐이 이 곱으로 처리됩니다."
+    "reason": "합성식의 T와 α의 곱이 구간의 가중치이고 가려짐이 이 곱으로 처리된다."
   },
   {
     "from": "transmittance-occlusion-weight",
     "to": "render-and-compare-training",
     "relation": "enables",
-    "reason": "렌더가 미분 가능해야 오차를 가중치까지 되돌릴 수 있습니다."
+    "reason": "렌더가 미분 가능해야 오차를 가중치까지 되돌릴 수 있다."
   },
   {
     "from": "render-and-compare-training",
     "to": "nerf-positional-encoding",
     "relation": "constrains",
-    "reason": "좌표를 그대로 넣으면 학습이 뭉개진 그림에 머물러 인코딩이 필요합니다."
+    "reason": "좌표를 그대로 넣으면 학습이 뭉개진 그림에 머물러 인코딩이 필요하다."
   },
   {
     "from": "transmittance-occlusion-weight",
     "to": "nerf-hierarchical-sampling",
     "relation": "enables",
-    "reason": "가중치가 높은 곳을 알아야 두 번째 표본을 거기에 몰 수 있습니다."
+    "reason": "가중치가 높은 곳을 알아야 두 번째 표본을 거기에 몰 수 있다."
   },
   {
     "from": "render-and-compare-training",
     "to": "nerf-failure-modes",
     "relation": "contrasts",
-    "reason": "사진에 맞는 것과 공간에서 맞는 것의 차이가 실패 모습으로 나타납니다."
+    "reason": "사진에 맞는 것과 공간에서 맞는 것의 차이가 실패 모습으로 나타난다."
   },
-  { from: "gaussian-splat-primitive-59-values", to: "gaussian-covariance-scale-rotation-factorization", relation: "prerequisite", reason: "조각의 59개 값 가운데 크기와 회전이 왜 따로 학습되는지가 공분산 분해의 이유입니다." },
-  { from: "gaussian-covariance-scale-rotation-factorization", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "분해로 얻은 Σ를 화면 공분산 Σ′로 옮기는 것이 투영 계산입니다." },
+  { from: "gaussian-splat-primitive-59-values", to: "gaussian-covariance-scale-rotation-factorization", relation: "prerequisite", reason: "조각의 59개 값 가운데 크기와 회전이 왜 따로 학습되는지가 공분산 분해의 이유다." },
+  { from: "gaussian-covariance-scale-rotation-factorization", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "분해로 얻은 Σ를 화면 공분산 Σ′로 옮기는 것이 투영 계산이다." },
   { from: "jacobian-matrix", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "투영의 선형 근사가 야코비안이라 화면 공분산 계산에 그대로 쓰인다." },
-  { from: "spherical-harmonics-view-dependent-color", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 값 59개 중 48개가 구면 조화 색 계수라 크기의 대부분을 정합니다." },
-  { from: "gaussian-projection-screen-covariance", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "화면 타원에서 픽셀마다 α가 정해져야 합성을 할 수 있습니다." },
-  { from: "gaussian-splat-front-to-back-compositing", to: "gaussian-tile-radix-sort-rasterizer", relation: "prerequisite", reason: "합성이 순서에 민감해 정렬이 필요하고, 타일 정렬이 그 정렬을 싸게 합니다." },
-  { from: "gaussian-adaptive-density-control", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 수를 학습 중에 바꾸는 규칙이 장면 크기와 저장 크기를 정합니다." },
-  { from: "pointmap-per-pixel-3d-regression", to: "pairwise-pointmap-global-alignment-cost", relation: "prerequisite", reason: "점 지도가 쌍별로 적히기 때문에 여러 장에서 쌍을 한 좌표로 맞추는 비용이 생깁니다." },
-  { from: "pairwise-pointmap-global-alignment-cost", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "쌍을 맞추는 후처리를 없애려는 동기가 사진을 전부 한꺼번에 넣는 번갈아 어텐션입니다." },
-  { from: "vit-patch-sequence-contract", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "사진을 패치 토큰으로 자르는 계약이 번갈아 어텐션의 입력입니다." },
+  { from: "spherical-harmonics-view-dependent-color", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 값 59개 중 48개가 구면 조화 색 계수라 크기의 대부분을 정한다." },
+  { from: "gaussian-projection-screen-covariance", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "화면 타원에서 픽셀마다 α가 정해져야 합성을 할 수 있다." },
+  { from: "gaussian-splat-front-to-back-compositing", to: "gaussian-tile-radix-sort-rasterizer", relation: "prerequisite", reason: "합성이 순서에 민감해 정렬이 필요하고, 타일 정렬이 그 정렬을 싸게 한다." },
+  { from: "gaussian-adaptive-density-control", to: "gaussian-splat-primitive-59-values", relation: "extends", reason: "조각 수를 학습 중에 바꾸는 규칙이 장면 크기와 저장 크기를 정한다." },
+  { from: "pointmap-per-pixel-3d-regression", to: "pairwise-pointmap-global-alignment-cost", relation: "prerequisite", reason: "점 지도가 쌍별로 적히기 때문에 여러 장에서 쌍을 한 좌표로 맞추는 비용이 생긴다." },
+  { from: "pairwise-pointmap-global-alignment-cost", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "쌍을 맞추는 후처리를 없애려는 동기가 사진을 전부 한꺼번에 넣는 번갈아 어텐션이다." },
+  { from: "vit-patch-sequence-contract", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "사진을 패치 토큰으로 자르는 계약이 번갈아 어텐션의 입력이다." },
   { from: "self-attention", to: "frame-global-alternating-attention", relation: "prerequisite", reason: "프레임 안과 전체 어텐션은 토큰 집합을 달리한 셀프 어텐션이다." },
-  { from: "frame-global-alternating-attention", to: "feedforward-init-then-bundle-adjustment", relation: "prerequisite", reason: "순전파가 낸 카메라와 점이 번들 조정의 초깃값이 됩니다." },
-  { from: "frame-global-alternating-attention", to: "feedforward-geometry-context-cost", relation: "constrains", reason: "전체 어텐션이 사진 수를 문맥 길이로 만들어 시간과 메모리를 제한합니다." },
-  { from: "relative-vs-metric-monocular-depth", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "픽셀당 가우시안의 깊이를 정하려면 상대 깊이를 3D로 올릴 척도 문제를 알아야 합니다." },
-  { from: "gaussian-splat-primitive-59-values", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "예측하는 가우시안 하나의 값과 크기가 가우시안 스플래팅 글의 조각입니다." },
+  { from: "frame-global-alternating-attention", to: "feedforward-init-then-bundle-adjustment", relation: "prerequisite", reason: "순전파가 낸 카메라와 점이 번들 조정의 초깃값이 된다." },
+  { from: "frame-global-alternating-attention", to: "feedforward-geometry-context-cost", relation: "constrains", reason: "전체 어텐션이 사진 수를 문맥 길이로 만들어 시간과 메모리를 제한한다." },
+  { from: "relative-vs-metric-monocular-depth", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "픽셀당 가우시안의 깊이를 정하려면 상대 깊이를 3D로 올릴 척도 문제를 알아야 한다." },
+  { from: "gaussian-splat-primitive-59-values", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "예측하는 가우시안 하나의 값과 크기가 가우시안 스플래팅 글의 조각이다." },
   { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수일 수 있다는 점과 크기·각도로 읽는 방법은 복소평면의 화살표에서 나온다." },
   { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸의 확률 계산을 큐비트 하나의 복소 진폭 쌍으로 넓힌다." },
   { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭이 각도를 가질 수 있다는 정의가 있어야 두 진폭 사이의 각도가 다음 연산 뒤의 확률을 바꾼다는 설명이 성립한다." },
@@ -98842,14 +98842,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "pqc-standards-status-map", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "어느 KEM이 최종 표준인지 알아야 결합할 대상을 고릅니다." },
   { from: "pqc-key-signature-size-tradeoff", to: "pq-chain-byte-budget", relation: "prerequisite", reason: "서명·키 크기의 절충이 인증서 사슬 바이트 합계의 입력입니다." },
   { from: "pqc-standards-status-map", to: "pqc-deadline-years-2030-2031-2035", relation: "prerequisite", reason: "표준 상태를 알아야 전환 기한의 대상 알고리즘을 정합니다." },
-  { from: "reconstruction-four-moves", to: "pinhole-projection-division", relation: "prerequisite", reason: "큰 그림의 네 일 중 카메라 자리 찾기가 핀홀 투영 계산으로 이어집니다." },
-  { from: "ray-ambiguity-same-pixel", to: "radiance-field-function", relation: "prerequisite", reason: "한 픽셀이 광선 위 어느 깊이인지 모호하다는 사실이 광선을 따라 적분하는 장 함수의 동기입니다." },
-  { from: "volume-rendering-alpha-compositing", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "NeRF의 알파 합성식을 가우시안이 앞에서 뒤로 순서대로 합성하는 방식으로 옮깁니다." },
-  { from: "camera-intrinsics-extrinsics", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "내부·외부 값으로 3D 가우시안을 화면의 타원으로 투영합니다." },
-  { from: "camera-intrinsics-extrinsics", to: "pointmap-per-pixel-3d-regression", relation: "prerequisite", reason: "픽셀별 3D 점은 카메라 좌표계 정의 위에서 읽습니다." },
-  { from: "scale-ambiguity", to: "relative-vs-metric-monocular-depth", relation: "prerequisite", reason: "한 장 사진의 크기 모호성이 상대 깊이와 미터 깊이를 구분하는 이유입니다." },
-  { from: "world-model-five-meanings-map", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "다섯 갈래 지도에서 조작 가능한 영상 생성이 어느 갈래인지 알아야 그 계약을 읽습니다." },
-  { from: "interactive-video-world-model-contract", to: "frame-deadline-vs-control-latency", relation: "prerequisite", reason: "상호작용 영상 계약이 프레임당 마감과 제어 지연 계산의 전제입니다." },
+  { from: "reconstruction-four-moves", to: "pinhole-projection-division", relation: "prerequisite", reason: "큰 그림의 네 일 중 카메라 자리 찾기가 핀홀 투영 계산으로 이어진다." },
+  { from: "ray-ambiguity-same-pixel", to: "radiance-field-function", relation: "prerequisite", reason: "한 픽셀이 광선 위 어느 깊이인지 모호하다는 사실이 광선을 따라 적분하는 장 함수의 동기다." },
+  { from: "volume-rendering-alpha-compositing", to: "gaussian-splat-front-to-back-compositing", relation: "prerequisite", reason: "NeRF의 알파 합성식을 가우시안이 앞에서 뒤로 순서대로 합성하는 방식으로 옮긴다." },
+  { from: "camera-intrinsics-extrinsics", to: "gaussian-projection-screen-covariance", relation: "prerequisite", reason: "내부·외부 값으로 3D 가우시안을 화면의 타원으로 투영한다." },
+  { from: "camera-intrinsics-extrinsics", to: "pointmap-per-pixel-3d-regression", relation: "prerequisite", reason: "픽셀별 3D 점은 카메라 좌표계 정의 위에서 읽는다." },
+  { from: "scale-ambiguity", to: "relative-vs-metric-monocular-depth", relation: "prerequisite", reason: "한 장 사진의 크기 모호성이 상대 깊이와 미터 깊이를 구분하는 이유다." },
+  { from: "world-model-five-meanings-map", to: "interactive-video-world-model-contract", relation: "prerequisite", reason: "다섯 갈래 지도에서 조작 가능한 영상 생성이 어느 갈래인지 알아야 그 계약을 읽는다." },
+  { from: "interactive-video-world-model-contract", to: "frame-deadline-vs-control-latency", relation: "prerequisite", reason: "상호작용 영상 계약이 프레임당 마감과 제어 지연 계산의 전제다." },
   {
     from: "dc-build-six-gates",
     to: "dc-slowest-gate-schedule",

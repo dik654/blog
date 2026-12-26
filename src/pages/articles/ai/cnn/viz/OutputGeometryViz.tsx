@@ -21,22 +21,22 @@ const SCENES = [
   {
     label: "Padding",
     summary: `${H} + 2×${P} = ${LENGTH}칸`,
-    note: `한 축의 입력 ${H}칸 양쪽에 padding을 ${P}칸씩 붙입니다. kernel 시작점은 이 ${LENGTH}칸 위에서 움직입니다.`,
+    note: `한 축의 입력 ${H}칸 양쪽에 padding을 ${P}칸씩 붙인다. kernel 시작점은 이 ${LENGTH}칸 위에서 움직인다.`,
   },
   {
     label: "Span과 room",
     summary: `span ${SPAN} · room ${LENGTH} − ${SPAN} = ${ROOM}`,
-    note: `Kernel tap은 K=${K}개입니다. Dilation(tap 사이 간격) D=${D}이면 tap 사이에 빈칸이 없어 kernel이 실제로 덮는 폭(span)은 ${D}×(${K}−1)+1 = ${SPAN}칸입니다. 첫 window를 맨 왼쪽에 두면 시작점은 오른쪽으로 ${ROOM}칸까지 움직일 수 있습니다.`,
+    note: `Kernel tap은 K=${K}개이다. Dilation(tap 사이 간격) D=${D}이면 tap 사이에 빈칸이 없어 kernel이 실제로 덮는 폭(span)은 ${D}×(${K}−1)+1 = ${SPAN}칸이다. 첫 window를 맨 왼쪽에 두면 시작점은 오른쪽으로 ${ROOM}칸까지 움직일 수 있다.`,
   },
   {
     label: "Stride 이동",
     summary: `시작점 ${STARTS.join(", ")}`,
-    note: `시작점을 S=${S}칸씩 옮깁니다. room ${ROOM}을 ${S}로 나눈 ${ROOM / S}번의 이동과 첫 위치 하나를 합해 window ${OUT}개가 생기고, 각 window가 output 한 칸이 됩니다.`,
+    note: `시작점을 S=${S}칸씩 옮긴다. room ${ROOM}을 ${S}로 나눈 ${ROOM / S}번의 이동과 첫 위치 하나를 합해 window ${OUT}개가 생기고, 각 window가 output 한 칸이 된다.`,
   },
   {
     label: "멈추는 자리",
     summary: `floor(${ROOM}/${S}) + 1 = ${OUT} → Hout = ${OUT}`,
-    note: `다음 시작점 ${NEXT_START}에 놓으면 window가 ${NEXT_START}~${NEXT_START + SPAN - 1}번 칸을 읽어야 하지만 축은 ${LENGTH - 1}번 칸에서 끝납니다. 그래서 output 높이는 ${OUT}입니다.`,
+    note: `다음 시작점 ${NEXT_START}에 놓으면 window가 ${NEXT_START}~${NEXT_START + SPAN - 1}번 칸을 읽어야 하지만 축은 ${LENGTH - 1}번 칸에서 끝난다. 그래서 output 높이는 ${OUT}이다.`,
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function OutputGeometryViz() {
   return (
     <SceneShell
       eyebrow="한 축의 시작점 세기"
-      title="Padding한 축 위에서 kernel을 놓을 수 있는 자리를 셉니다"
-      description="칸 하나가 input 한 행이고 점선 칸이 padding입니다. 아래 막대 하나가 kernel window 하나, 곧 output 한 칸입니다."
+      title="Padding한 축 위에서 kernel을 놓을 수 있는 자리를 센다"
+      description="칸 하나가 input 한 행이고 점선 칸이 padding이다. 아래 막대 하나가 kernel window 하나, 곧 output 한 칸이다."
       ariaLabel="H=7, K=3, P=1, S=2에서 output 높이 4를 세는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -1,8 +1,8 @@
 # torch/nn/modules/fold.py — nn.Unfold 공식 문서(docstring)에 실린
 # "Convolution is equivalent with Unfold + Matrix Multiplication + Fold"
 # 예제 (PyTorch v2.13.0). im2col 방식으로 convolution을 patch 추출→행렬곱→
-# 재배치 세 단계로 풀어 쓴, PyTorch가 공식적으로 검증까지 실어 둔 참조 예제입니다.
-# F.conv2d 자체는 최적화된 native kernel로 실행되지만 이 예제와 같은 결과를 냅니다.
+# 재배치 세 단계로 풀어 쓴, PyTorch가 공식적으로 검증까지 실어 둔 참조 예제이다.
+# F.conv2d 자체는 최적화된 native kernel로 실행되지만 이 예제와 같은 결과를 낸다.
 # 본문 대응: Y_{o,p,q}=b_o+Σ_{c,u,v} W_{o,c,u,v}X_{c,p+u,q+v}
 
 # each patch contains 30 values (2x3=6 vectors, each of 5 channels)

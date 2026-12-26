@@ -17,12 +17,12 @@ const MUTED = "#94a3b8";
 const TEXT = "#64748b";
 
 const SCENES = [
-  { label: "조건 c를 먼저 만듭니다", summary: "prompt → c", pos: -1, calls: 0, note: "Prompt encoder가 문자열을 condition token c로 바꿉니다. 이 c는 반복 구간 전체에서 다시 쓰이고, 반복 안에서 새로 만들지 않습니다." },
-  { label: "출발점은 noise z₁", summary: "t = 1", pos: 0, calls: 0, note: "z₁은 noise에서 뽑은 latent입니다. 그 모양(shape)은 autoencoder의 압축률과 channel 수가 정합니다. 아직 DiT는 한 번도 호출되지 않았습니다." },
-  { label: "DiT가 이동 방향을 예측합니다", summary: "v̂ = v_θ(z₁, 1, c)", pos: 0, calls: 1, note: "DiT는 현재 latent, time, 조건 c를 받아 velocity(또는 noise)를 예측합니다. 이것은 이동할 방향일 뿐 pixel image가 아닙니다." },
-  { label: "Solver가 한 칸 움직입니다", summary: "z₁ → t = 0.75", pos: 1, calls: 1, note: "Solver는 DiT의 예측을 이용해 latent를 다음 time으로 옮깁니다. Prediction target과 solver convention이 서로 맞아야 이 이동이 의미를 갖습니다." },
-  { label: "예측과 이동을 반복합니다", summary: "z₀ 도착 · DiT 4회(가정)", pos: 4, calls: 4, note: "칸마다 DiT가 전체 noisy latent를 다시 읽고 solver가 한 칸 옮깁니다. 여기서는 4칸·칸당 1회 호출로 그렸지만(가정) 실제 횟수는 sampler와 NFE(network를 실제로 부르는 횟수) 설정이 정합니다." },
-  { label: "마지막 z₀만 decoder로", summary: "x̂ = D(z₀) · 1회", pos: 4, calls: 4, note: "Decoder는 반복이 끝난 z₀ 하나만 pixel image로 복원합니다. 그래서 DiT 개선과 decoder 복원 품질 개선은 서로 다른 실험으로 나눠 봐야 합니다." },
+  { label: "조건 c를 먼저 만든다", summary: "prompt → c", pos: -1, calls: 0, note: "Prompt encoder가 문자열을 condition token c로 바꾼다. 이 c는 반복 구간 전체에서 다시 쓰이며, 반복 안에서 새로 만들지는 않는다." },
+  { label: "출발점은 noise z₁", summary: "t = 1", pos: 0, calls: 0, note: "z₁은 noise에서 뽑은 latent이고, 그 모양(shape)은 autoencoder의 압축률과 channel 수가 정한다. 아직 DiT는 한 번도 호출되지 않았다." },
+  { label: "DiT가 이동 방향을 예측한다", summary: "v̂ = v_θ(z₁, 1, c)", pos: 0, calls: 1, note: "DiT는 현재 latent, time, 조건 c를 받아 velocity(또는 noise)를 예측한다. 이것은 이동할 방향일 뿐 pixel image가 아니다." },
+  { label: "Solver가 한 칸 움직인다", summary: "z₁ → t = 0.75", pos: 1, calls: 1, note: "Solver는 DiT의 예측으로 latent를 다음 time으로 옮긴다. Prediction target과 solver convention이 서로 맞아야 이 이동이 의미를 갖는다." },
+  { label: "예측과 이동을 반복한다", summary: "z₀ 도착 · DiT 4회(가정)", pos: 4, calls: 4, note: "칸마다 DiT가 전체 noisy latent를 다시 읽고 solver가 한 칸 옮긴다. 여기서는 4칸·칸당 1회 호출로 그렸지만(가정) 실제 횟수는 sampler와 NFE(network를 실제로 부르는 횟수) 설정이 정한다." },
+  { label: "마지막 z₀만 decoder로", summary: "x̂ = D(z₀) · 1회", pos: 4, calls: 4, note: "Decoder는 반복이 끝난 z₀ 하나만 pixel image로 복원한다. 그래서 DiT 개선과 decoder 복원 품질 개선은 서로 다른 실험으로 나눠 봐야 한다." },
 ] as const;
 
 function Box({ x, y, w, title, sub, on }: { x: number; y: number; w: number; title: string; sub: string; on: boolean }) {
@@ -43,8 +43,8 @@ export default function SamplingLoopViz() {
   return (
     <SceneShell
       eyebrow="한 sample이 만들어지는 순서"
-      title="DiT는 여러 번, decoder는 마지막에 한 번만 호출됩니다"
-      description="가로줄은 noise z₁(t = 1)에서 생성 latent z₀(t = 0)까지 가는 sampling path입니다. 칸 수 4와 칸당 DiT 1회는 그림을 위한 가정입니다."
+      title="DiT는 여러 번, decoder는 마지막에 한 번만 호출된다"
+      description="가로줄은 noise z₁(t = 1)에서 생성 latent z₀(t = 0)까지 가는 sampling path이다. 칸 수 4와 칸당 DiT 1회는 그림을 위한 가정이다."
       ariaLabel="조건 인코딩, DiT 반복 예측, solver 이동, decoder 복원의 순서"
       scenes={SCENES}
       render={(active) => {

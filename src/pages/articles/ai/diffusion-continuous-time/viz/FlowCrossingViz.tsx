@@ -31,24 +31,24 @@ const fmt = (p: P) => `(${p[0]}, ${p[1] < 0 ? "−" : ""}${Math.abs(p[1])})`;
 
 const SCENES = [
   {
-    label: "한 쌍의 직선 path",
+    label: "한 쌍의 직선 경로",
     summary: `x₀=${fmt(A0)} → x₁=${fmt(A1)}`,
-    note: "출발점과 도착점을 하나씩 묶은 pair A입니다(가정 좌표). 중간 state xₜ는 두 끝점을 (1−t):t 비중으로 섞어 직선 위에 놓입니다.",
+    note: "출발점과 도착점을 하나씩 묶은 쌍 A다(가정 좌표). 중간 상태 xₜ는 두 끝점을 (1−t):t 비중으로 섞은 것이라 직선 위에 놓인다.",
   },
   {
-    label: "속도는 어디서나 같습니다",
+    label: "속도는 어디서나 같다",
     summary: `u = x₁ − x₀ = ${fmt(UA)}`,
-    note: "t=0, 0.5, 1 어느 위치에서도 옆의 파란 화살표 u_A가 같습니다. 직선 보간의 시간 미분이 x₁−x₀라서, 이 pair 하나만 보면 network가 맞힐 target은 일정합니다.",
+    note: "t=0, 0.5, 1 어느 위치에서도 옆의 파란 화살표 u_A가 같다. 직선 보간을 시간으로 미분하면 x₁−x₀이므로, 이 쌍 하나만 보면 신경망이 맞힐 목표는 일정하다.",
   },
   {
-    label: "다른 쌍이 같은 점을 지납니다",
+    label: "다른 쌍이 같은 점을 지난다",
     summary: `B: ${fmt(B0)} → ${fmt(B1)}, u = ${fmt(UB)}`,
-    note: "pair B도 t=0.5에서 같은 점 (1, 1)을 지납니다. 같은 xₜ와 같은 t에 target 화살표가 두 개 생깁니다.",
+    note: "쌍 B도 t=0.5에서 같은 점 (1, 1)을 지난다. 같은 xₜ와 같은 t에 목표 화살표가 두 개 생긴다.",
   },
   {
-    label: "network가 배우는 것",
+    label: "신경망이 배우는 것",
     summary: `평균 ${fmt(UMEAN)}`,
-    note: "Network는 위치 xₜ와 t만 보고 pair가 A인지 B인지 모릅니다. 두 pair가 같은 비중일 때(가정) squared error를 가장 줄이는 답은 두 target의 평균 E[uₜ|xₜ,t]입니다.",
+    note: "신경망은 위치 xₜ와 t만 보므로 쌍이 A인지 B인지 모른다. 두 쌍의 비중이 같다면(가정) 제곱 오차를 가장 줄이는 답은 두 목표의 평균 E[uₜ|xₜ,t]다.",
   },
 ] as const;
 
@@ -83,10 +83,10 @@ function Dot({ p, color, label, anchor = "end", dx = -8, dy = 4 }: { p: P; color
 export default function FlowCrossingViz() {
   return (
     <SceneShell
-      eyebrow="Conditional flow matching"
-      title="직선 path의 속도는 일정하지만, 길이 겹치는 점에서는 평균 속도를 배웁니다"
-      description="2차원 평면에 endpoint pair 두 개를 놓은 예시입니다(좌표는 가정). 화살표 길이는 속도 크기에 비례합니다."
-      ariaLabel="두 직선 path가 교차하는 점에서 target velocity가 평균되는 과정"
+      eyebrow="조건부 플로 매칭"
+      title="직선 경로의 속도는 일정하지만, 길이 겹치는 점에서는 평균 속도를 배운다"
+      description="2차원 평면에 끝점 쌍 두 개를 놓은 예시다(좌표는 가정). 화살표 길이는 속도 크기에 비례한다."
+      ariaLabel="두 직선 경로가 교차하는 점에서 목표 속도가 평균되는 과정"
       scenes={SCENES}
       render={(active) => {
         const mid = lerp(A0, A1, 0.5);

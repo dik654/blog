@@ -21,29 +21,29 @@ export default function CellArchitecture() {
         <p className="mt-2 text-sm font-semibold">torch.nn.LSTM API contract</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           PyTorch 문서는 input·output·hidden·cell tensor의 축, <code>batch_first</code>, direction과
-          projection이 shape를 어떻게 바꾸는지 정의합니다. 이는 API의 계산 계약이며 entity별
-          state reset·forecast cutoff·feature availability까지 대신 정하지 않습니다. 특정 PyTorch
-          version의 shape를 다른 framework나 custom kernel에 그대로 적용해서도 안 됩니다.
+          projection이 shape를 어떻게 바꾸는지 정의한다. 이는 API의 계산 계약일 뿐 entity별
+          state reset·forecast cutoff·feature availability까지 대신 정해 주지는 않는다. 특정 PyTorch
+          version의 shape를 다른 framework나 custom kernel에 그대로 적용해서도 안 된다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html" target="_blank" rel="noreferrer">공식 API의 입력·출력·state shape 보기</a>
       </div>
       <HorizonStrategyViz />
       <ExplainedFormula
         question="마지막 LSTM state에서 H개 미래 값을 한 번에 어떻게 출력할까?"
-        idea={<>Direct multi-output head는 마지막 hidden state를 H×Dᵧ개의 값으로 투영한 뒤 horizon 축으로 reshape합니다. Recursive decoder와 달리 앞선 예측을 다음 입력으로 되먹이지 않습니다.</>}
+        idea={<>Direct multi-output head는 마지막 hidden state를 H×Dᵧ개의 값으로 투영한 뒤 horizon 축으로 reshape한다. Recursive decoder와 달리 앞선 예측을 다음 입력으로 되먹이지 않는다.</>}
         formula={String.raw`\begin{aligned}\mathbf h_t&=\operatorname{LSTM}(X_t)\\\widehat Y_t&=\operatorname{reshape}(W_o\mathbf h_t+\mathbf b_o)\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}\mathbf h_t&=\underbrace{\operatorname{LSTM}(X_t)}_{\text{window 마지막 hidden state}}\\\widehat Y_t&=\operatorname{reshape}(\underbrace{W_o\mathbf h_t+\mathbf b_o}_{H\times D_y\text{개 값으로 투영}})\end{aligned}`}
         operations={[
-          { expression: String.raw`\operatorname{LSTM}(X_t)`, annotation: ["L step input window를 끝까지 읽은 마지막","hidden state 하나를 forecast state로 씁니다."] },
-          { expression: String.raw`\operatorname{reshape}(W_o\mathbf h_t+\mathbf b_o)`, annotation: ["head가 그 state를 H×D_y개 값으로 한 번에","투영한 뒤 horizon 축으로 reshape합니다.","앞 예측을 다음 입력으로 되먹이지 않습니다"] },
+          { expression: String.raw`\operatorname{LSTM}(X_t)`, annotation: ["L step input window를 끝까지 읽은 마지막","hidden state 하나를 forecast state로 쓴다."] },
+          { expression: String.raw`\operatorname{reshape}(W_o\mathbf h_t+\mathbf b_o)`, annotation: ["head가 그 state를 H×D_y개 값으로 한 번에","투영한 뒤 horizon 축으로 reshape한다.","앞 예측을 다음 입력으로 되먹이지 않는다"] },
         ]}
         terms={[
-          { symbol: "\\mathbf h_t", name: "forecast state", description: "Input window 마지막 step에서 읽은 요약 표현입니다." },
-          { symbol: "W_o,\\mathbf b_o", name: "forecast head", description: "Hidden representation을 모든 horizon·target 출력으로 바꾸는 학습 parameter입니다." },
-          { symbol: "\\widehat Y_t", name: "multi-horizon forecast", description: "한 origin에서 동시에 만든 H×Dᵧ 예측입니다." },
+          { symbol: "\\mathbf h_t", name: "forecast state", description: "Input window 마지막 step에서 읽은 요약 표현이다." },
+          { symbol: "W_o,\\mathbf b_o", name: "forecast head", description: "Hidden representation을 모든 horizon·target 출력으로 바꾸는 학습 parameter다." },
+          { symbol: "\\widehat Y_t", name: "multi-horizon forecast", description: "한 origin에서 동시에 만든 H×Dᵧ 예측이다." },
         ]}
-        assumptions={["출력 horizon H가 학습·serving 계약에 고정되어 있습니다.", "각 horizon의 loss weight와 scale을 별도로 정할 수 있습니다."]}
-        interpretation="Direct 방식은 horizon을 병렬로 예측해 exposure bias를 줄이지만 임의 길이로 늘릴 수 없습니다. Recursive 방식은 유연하지만 training의 teacher-forced prefix와 inference의 model-generated prefix 차이, 그리고 오차 누적을 backtest에서 그대로 재현해야 합니다."
+        assumptions={["출력 horizon H가 학습·serving 계약에 고정되어 있다.", "각 horizon의 loss weight와 scale을 별도로 정할 수 있다."]}
+        interpretation="Direct 방식은 horizon을 병렬로 예측해 exposure bias를 줄이지만 임의 길이로 늘릴 수 없다. Recursive 방식은 유연한 대신 training의 teacher-forced prefix와 inference의 model-generated prefix 차이, 그리고 오차 누적을 backtest에서 그대로 재현해야 한다."
       />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3>Stateful serving은 state의 소유자와 version을 함께 저장한다</h3>
@@ -53,10 +53,10 @@ export default function CellArchitecture() {
         <p>
           Stateful online LSTM은 <code>entity_id</code>와 session을 key로 hidden·cell state,
           model revision, 마지막 event time을 함께 저장해야 한다. Replica migration에서는 같은
-          version의 state를 한 번만 handoff하고, session 종료·긴 gap·model 교체·entity 변경에서는
+          version의 state를 한 번만 handoff하며, session 종료·긴 gap·model 교체·entity 변경 때는
           명시적으로 reset한다. Test에서는 A state를 B에 주입하거나 stale revision을 읽는 negative
-          fixture, migration 중 duplicate·missing handoff를 만들어 output과 audit receipt가 예상대로
-          실패하는지 확인한다.
+          fixture와 migration 중 duplicate·missing handoff를 만드는데, output과 audit receipt가 예상대로
+          실패하는지가 확인 대상이다.
         </p>
       </div>
     </section>

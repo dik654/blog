@@ -14,7 +14,7 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "나눗셈",
-      title: "투영은 Z로 나누는 한 줄입니다",
+      title: "투영은 Z로 나누는 한 줄이다",
       subtitle: "점 (0.5, −0.2, 5)m가 픽셀이 되기까지",
       diagram: {
         nodes: [
@@ -27,13 +27,13 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 228, text: "f=1000px, 중심 (640, 360)", anchor: "middle" }],
         highlight: ["div"],
       },
-      takeaway: "Z로 **나누는** 순간 Z는 결과에 남지 않습니다",
-      narration: "3D 점의 X와 Y를 깊이 Z로(÷ Z) 나누고 초점 거리를 곱한 뒤 중심을 더하면 픽셀 (740, 320)이 나옵니다. 나눈 Z는 결과 어디에도 남지 않습니다.",
+      takeaway: "Z로 **나누는** 순간 Z는 결과에 남지 않는다",
+      narration: "3D 점의 X와 Y를 깊이 Z로(÷ Z) 나누고 초점 거리를 곱한 뒤 중심을 더하면 픽셀 (740, 320)이 나온다. 나눈 Z는 결과 어디에도 남지 않는다.",
       mentions: ["3D 점", "깊이 Z", "픽셀"],
     },
     {
       label: "둘째 점",
-      title: "두 배 멀고 두 배 큰 점도 같은 픽셀입니다",
+      title: "두 배 멀고 두 배 큰 점도 같은 픽셀이다",
       subtitle: "(1.0, −0.4, 10)m",
       diagram: {
         nodes: [
@@ -46,14 +46,14 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "pt2", to: "px", kind: "payload" }],
         highlight: ["pt2"],
       },
-      takeaway: "서로 다른 두 점이 **같은 픽셀**로 떨어집니다",
-      narration: "둘째 점은 X, Y, Z가 모두 두 배라서 X/Z와 Y/Z가 같고, 그래서 첫째 점과 같은 픽셀 (740, 320)에 찍힙니다.",
+      takeaway: "서로 다른 두 점이 **같은 픽셀**로 떨어진다",
+      narration: "둘째 점은 X, Y, Z가 모두 두 배라서 X/Z와 Y/Z가 같고, 그래서 첫째 점과 같은 픽셀 (740, 320)에 찍힌다.",
       mentions: ["둘째 점", "픽셀"],
     },
     {
       label: "거꾸로",
-      title: "픽셀에서 점으로는 거꾸로 갈 수 없습니다",
-      subtitle: "한 픽셀은 광선 하나를 뜻합니다",
+      title: "픽셀에서 점으로는 거꾸로 갈 수 없다",
+      subtitle: "한 픽셀은 광선 하나를 뜻한다",
       diagram: {
         nodes: [
           { id: "px", label: "픽셀", role: "(740, 320)", x: C[0], y: R[0], tone: "store" },
@@ -64,13 +64,13 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "px", to: "back", kind: "request" }],
         highlight: ["back"],
       },
-      takeaway: "픽셀 한 개는 **방향**만 알려 줍니다",
-      narration: "픽셀 (740, 320)로 알 수 있는 것은 카메라에서 어느 방향인지뿐이고, 그 광선 위 어느 거리의 점인지는 알 수 없습니다.",
+      takeaway: "픽셀 한 개는 **방향**만 알려 준다",
+      narration: "픽셀 (740, 320)로 알 수 있는 것은 카메라에서 어느 방향인지뿐이고, 그 광선 위 어느 거리의 점인지는 알 수 없다.",
       mentions: ["픽셀", "광선"],
     },
     {
       label: "깊이 5m",
-      title: "깊이를 하나 주면 점이 정해집니다",
+      title: "깊이를 하나 주면 점이 정해진다",
       subtitle: "X = (740 − 640) ÷ 1000 × 5 = 0.5",
       diagram: {
         nodes: [
@@ -82,8 +82,8 @@ export const DEPTH_LOST_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "z", to: "pt", kind: "payload" }],
         highlight: ["z", "pt"],
       },
-      takeaway: "복원은 **깊이를 어디서 구하나**의 문제입니다",
-      narration: "깊이 5m를 따로 알려 주면 픽셀 (740, 320)에서 X가 0.5로 되돌아가 3D 점이 하나로 정해집니다. 복원이 필요로 하는 것은 이 깊이입니다.",
+      takeaway: "복원은 **깊이를 어디서 구하나**의 문제다",
+      narration: "깊이 5m를 따로 알려 주면 픽셀 (740, 320)에서 X가 0.5로 되돌아가 3D 점이 하나로 정해진다. 복원이 필요로 하는 것은 이 깊이다.",
       mentions: ["픽셀", "깊이", "3D 점"],
     },
   ],

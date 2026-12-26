@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 모든 장면의 그림을 같은 칸에 겹쳐 조작부 위치를 고정합니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 모든 장면의 그림을 같은 칸에 겹쳐 조작부 위치를 고정한다. */
 export default function SceneShell({
   eyebrow,
   title,

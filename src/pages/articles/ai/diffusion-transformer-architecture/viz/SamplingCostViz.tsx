@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  * 8×1 = 8, 8×0.6 = 4.8, 4×1 = 4, 4×0.6 = 2.4.
  */
 const SCENES = [
-  { label: "기준", calls: 8, each: 1, note: "칸 하나가 DiT forward 한 번, 즉 solver가 network를 한 번 부르는 NFE(network function evaluation) 한 번입니다. Image diffusion은 매 step 전체 noisy token을 다시 읽으므로, LLM처럼 앞부분 K/V를 cache해 두고 새 token만 계산하는 구조가 기본이 아닙니다. 칸이 이어진 길이가 총 시간입니다." },
-  { label: "forward 한 번을 빠르게", calls: 8, each: 0.6, note: "FlashAttention·GQA·kernel fusion은 칸 하나의 길이를 줄입니다. 칸 개수, 즉 호출 수는 그대로입니다." },
-  { label: "호출 수를 줄이기", calls: 4, each: 1, note: "Distillation이나 solver 선택은 칸 개수를 줄입니다. 칸 하나의 길이는 그대로입니다. 몇 step에서 같은 품질이 나오는지는 checkpoint마다 따로 측정해야 하는 주장입니다." },
-  { label: "두 축이 곱으로 만남", calls: 4, each: 0.6, note: "총 시간에서는 두 개선이 곱해지지만 실패 원인은 다릅니다. 같은 prompt·seed·resolution에서 한 번의 시간, 호출 수, 전체 latency, 품질 저하를 따로 기록해야 어느 축의 개선인지 알 수 있습니다." },
+  { label: "기준", calls: 8, each: 1, note: "칸 하나가 DiT forward 한 번, 곧 solver가 network를 한 번 부르는 NFE(network function evaluation) 한 번이다. 이미지 diffusion은 매 step 잡음 낀 token 전체를 다시 읽으므로, LLM처럼 앞부분 K/V를 cache해 두고 새 token만 계산하는 구조가 기본이 아니다. 칸이 이어진 길이가 총 시간이다." },
+  { label: "forward 한 번을 빠르게", calls: 8, each: 0.6, note: "FlashAttention·GQA·kernel fusion은 칸 하나의 길이를 줄인다. 칸의 개수, 곧 호출 수는 그대로다." },
+  { label: "호출 수를 줄이기", calls: 4, each: 1, note: "distillation이나 solver 선택은 칸의 개수를 줄인다. 칸 하나의 길이는 그대로다. 몇 step에서 같은 품질이 나오는지는 checkpoint마다 따로 측정해야 하는 주장이다." },
+  { label: "두 축이 곱으로 만남", calls: 4, each: 0.6, note: "총 시간에서는 두 개선이 곱해지지만 실패 원인은 다르다. 같은 prompt·seed·resolution에서 한 번의 시간, 호출 수, 전체 latency, 품질 저하를 따로 기록해야 어느 축의 개선인지 알 수 있다." },
 ] as const;
 
 const BASE_CALLS = 8;
@@ -25,8 +25,8 @@ export default function SamplingCostViz() {
   return (
     <SceneShell
       eyebrow="Sampling 비용"
-      title="총 시간은 forward 한 번의 길이와 호출 횟수의 곱입니다"
-      description="가로 길이가 시간입니다. 칸 하나는 forward 한 번이며, 8회·1단위·0.6단위·4회는 비교를 위한 가정입니다. 점선은 기준 길이입니다."
+      title="총 시간은 forward 한 번의 길이와 호출 횟수의 곱이다"
+      description="가로 길이가 시간이다. 칸 하나는 forward 한 번이고, 8회·1단위·0.6단위·4회는 비교를 위한 가정이다. 점선은 기준 길이다."
       ariaLabel="forward 한 번 시간과 NFE 호출 수가 곱해져 총 latency가 되는 과정"
       scenes={SCENES.map((scene) => ({
         label: scene.label,

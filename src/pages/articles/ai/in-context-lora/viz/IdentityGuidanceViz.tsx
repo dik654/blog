@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #applications Identity guidance 식.
  * û = û_pos + w_id (û_ref − û_noref). 고차원 velocity를 평면 화살표로 줄인 가정 그림.
- * 화살표 좌표와 w_id = 1, 2는 모양을 보이려는 가정이며 논문 값이 아닙니다.
+ * 화살표 좌표와 w_id = 1, 2는 모양을 보이려는 가정이며 논문 값이 아니다.
  */
 type Vec = readonly [number, number];
 
@@ -18,25 +18,25 @@ const SCENES = [
     label: "reference를 넣고 빼서 두 번 예측",
     summary: "Δ = û_ref − û_noref",
     w: -1,
-    note: "같은 target에 대해 reference를 context에 넣은 예측과 뺀 예측을 따로 냅니다. 두 화살표 끝을 잇는 차이 Δ가 reference가 예측을 어느 쪽으로 미는지, 곧 identity 방향입니다.",
+    note: "같은 target에 대해 reference를 context에 넣은 예측과 뺀 예측을 따로 낸다. 두 화살표 끝을 잇는 차이 Δ가 reference가 예측을 어느 쪽으로 미는지, 곧 identity 방향이다.",
   },
   {
     label: "w_id = 0",
     summary: "û = û_pos",
     w: 0,
-    note: "출발점은 text 조건까지 CFG로 보정된 예측 û_pos입니다. w_id가 0이면 Δ를 더하지 않으므로 identity guidance가 꺼진 상태입니다.",
+    note: "출발점은 text 조건까지 CFG로 보정된 예측 û_pos이다. w_id가 0이면 Δ를 더하지 않으므로 identity guidance가 꺼진 상태다.",
   },
   {
     label: "w_id = 1 (가정)",
     summary: "û = û_pos + 1·Δ",
     w: 1,
-    note: "û_pos 끝에 Δ를 한 번 이어 붙인 곳이 최종 예측입니다. CFG가 text 조건 유무의 차이를 더하듯, 여기서는 reference 유무의 차이를 더합니다.",
+    note: "û_pos 끝에 Δ를 한 번 이어 붙인 곳이 최종 예측이다. CFG가 text 조건 유무의 차이를 더하듯, 여기서는 reference 유무의 차이를 더한다.",
   },
   {
     label: "w_id = 2 (가정)",
     summary: "û = û_pos + 2·Δ",
     w: 2,
-    note: "같은 방향으로 두 배 밀어 identity를 더 강하게 반영합니다. 어느 w_id든 Δ를 쓰려면 매 step reference 없는 예측을 한 번 더 계산해야 합니다.",
+    note: "같은 방향으로 두 배 밀어 identity를 더 강하게 반영한다. 어느 w_id든 Δ를 쓰려면 매 step reference 없는 예측을 한 번 더 계산해야 한다.",
   },
 ] as const;
 
@@ -69,8 +69,8 @@ export default function IdentityGuidanceViz() {
   return (
     <SceneShell
       eyebrow="identity guidance"
-      title="Reference 유무의 차이를 화살표로 이어 붙입니다"
-      description="velocity 예측은 model이 이번 step에 latent를 어느 쪽으로 옮길지 내는 값입니다. 고차원 값을 평면 화살표로 줄였고, 길이·각도와 w_id = 1, 2는 가정입니다."
+      title="reference 유무의 차이를 화살표로 이어 붙인다"
+      description="velocity 예측은 model이 이번 step에 latent를 어느 쪽으로 옮길지 내는 값이다. 고차원 값을 평면 화살표로 줄였고, 길이·각도와 w_id = 1, 2는 가정이다."
       ariaLabel="reference 있음과 없음 예측의 차이를 CFG 예측에 w_id배 더하는 네 장면"
       scenes={SCENES}
       render={(active) => {

@@ -7,11 +7,11 @@ import SceneShell from "./SceneShell";
  * 합과 평균 구분: 세 좌표 차이 1,2,2 (가정) → 1+4+4 = 9, 평균이면 3.
  */
 const SCENES = [
-  { label: "시작 표현", summary: "emb = [0]", note: "emb는 지금까지의 표현을 시간 순서로 담은 줄입니다. 첫 칸은 관측에서 만든 표현입니다. 숫자는 latent를 z=x 한 차원으로 줄인 우리 가정입니다." },
-  { label: "첫 예측을 붙임", summary: "emb = [0, 1]", note: "predictor가 낸 다음 latent를 줄 끝에 이어 붙입니다. 점선 칸은 센서 값이 아니라 예측입니다." },
-  { label: "그 예측에서 또 예측", summary: "emb = [0, 1, 2]", note: "다음 입력에는 방금 붙인 예측이 들어갑니다. 실제 환경을 매번 관측하는 코드가 아닙니다." },
-  { label: "마지막 칸만 목표와 비교", summary: "(2−2)² = 0 · (−2−2)² = 16", note: "criterion은 마지막 예측과 목표를 비교해 후보마다 비용 하나를 만듭니다. [+1,+1]은 0, [−1,−1]은 16입니다. 실제 학습된 LeWM의 192차원 표현을 이 숫자로 대체했다는 뜻은 아닙니다." },
-  { label: "이름은 mse여도 합입니다", summary: "1 + 4 + 4 = 9 · 평균이면 3", note: "함수 이름은 mse_loss지만 reduction=\"none\"은 좌표별 제곱 차이를 그대로 두고, 뒤의 sum이 그것을 합합니다. 세 좌표의 차이가 1, 2, 2라고 놓으면(가정) 비용은 9이며 평균 3이 아닙니다." },
+  { label: "시작 표현", summary: "emb = [0]", note: "emb는 지금까지의 표현을 시간 순서로 담은 줄이다. 첫 칸은 관측에서 만든 표현이다. 숫자는 latent를 z=x 한 차원으로 줄인 가정이다." },
+  { label: "첫 예측을 붙임", summary: "emb = [0, 1]", note: "predictor가 낸 다음 latent를 줄 끝에 이어 붙인다. 점선 칸은 센서 값이 아니라 예측이다." },
+  { label: "그 예측에서 또 예측", summary: "emb = [0, 1, 2]", note: "다음 입력에는 방금 붙인 예측이 들어간다. 실제 환경을 매번 관측하는 코드가 아니다." },
+  { label: "마지막 칸만 목표와 비교", summary: "(2−2)² = 0 · (−2−2)² = 16", note: "criterion은 마지막 예측과 목표를 비교해 후보마다 비용 하나를 만든다. [+1,+1]은 0, [−1,−1]은 16이다. 실제 학습된 LeWM의 192차원 표현을 이 숫자로 대체했다는 뜻은 아니다." },
+  { label: "이름은 mse여도 합이다", summary: "1 + 4 + 4 = 9 · 평균이면 3", note: "함수 이름은 mse_loss지만 reduction=\"none\"은 좌표별 제곱 차이를 그대로 두고, 뒤의 sum이 그것을 합한다. 세 좌표의 차이가 1, 2, 2라고 놓으면(가정) 비용은 9이고 평균 3이 아니다." },
 ] as const;
 
 function Cell({ value, kind, strong = false }: { value: string; kind: "seen" | "pred"; strong?: boolean }) {
@@ -38,8 +38,8 @@ export default function RolloutConcatViz() {
   return (
     <SceneShell
       eyebrow="rollout과 cost"
-      title="예측을 줄 끝에 이어 붙이고, 마지막 칸만 목표와 잽니다"
-      description="주황 실선 칸은 관측에서 만든 표현, 파랑 점선 칸은 모델이 예측한 표현입니다. Rollout은 예측 결과를 다음 예측의 입력으로 쓰는 것입니다."
+      title="예측을 줄 끝에 이어 붙이고, 마지막 칸만 목표와 잰다"
+      description="주황 실선 칸은 관측에서 만든 표현, 파랑 점선 칸은 모델이 예측한 표현이다. Rollout은 예측 결과를 다음 예측의 입력으로 쓰는 것이다."
       ariaLabel="rollout이 예측을 이어 붙이고 criterion이 마지막 표현으로 비용을 만드는 과정"
       scenes={SCENES}
       render={(active) => {

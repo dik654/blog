@@ -45,17 +45,17 @@ const SCENES = [
   {
     label: "같은 자로 그리면",
     summary: `robot 쪽 길이 = 축의 약 ${robotShare}%`,
-    note: `0부터 60억까지 같은 간격으로 그리면 LAION-5B는 거의 끝까지 닿고, OpenVLA 막대는 축 길이의 약 ${robotShare}%, Octo는 그보다 짧아 화면에 보이지 않습니다. 세는 단위는 각각 image-text 쌍과 trajectory입니다.`,
+    note: `0부터 60억까지 같은 간격으로 그리면 LAION-5B는 거의 끝까지 닿고, OpenVLA 막대는 축 길이의 약 ${robotShare}%, Octo는 그보다 짧아 화면에 보이지 않는다. 세는 단위는 각각 image-text 쌍과 trajectory다.`,
   },
   {
     label: "한 칸 = 10배",
     summary: "로그 눈금",
-    note: "눈금 한 칸을 10배로 잡으면 세 값이 한 화면에 들어옵니다. 이렇게 10배씩 묶어 센 단위를 자릿수라고 부릅니다. 이 눈금은 0에서 시작하지 않으므로 막대 길이 대신 점 사이 칸 수를 읽습니다.",
+    note: "눈금 한 칸을 10배로 잡으면 세 값이 한 화면에 들어온다. 이렇게 10배씩 묶어 센 단위를 자릿수라고 부른다. 이 눈금은 0에서 시작하지 않으므로 막대 길이 대신 점 사이 칸 수를 읽는다.",
   },
   {
     label: "차이는 3~4자리",
     summary: `약 ${fmtInt(RATIOS[0])}배 · ${fmtInt(RATIOS[1])}배`,
-    note: `58억 5천만을 97만으로 나누면 약 ${fmtInt(RATIOS[0])}배, 80만으로 나누면 약 ${fmtInt(RATIOS[1])}배입니다. 10배가 ${DIGITS[0].toFixed(1)}번, ${DIGITS[1].toFixed(1)}번 겹친 차이라 자릿수로 3~4자리입니다.`,
+    note: `58억 5천만을 97만으로 나누면 약 ${fmtInt(RATIOS[0])}배, 80만으로 나누면 약 ${fmtInt(RATIOS[1])}배다. 10배가 ${DIGITS[0].toFixed(1)}번, ${DIGITS[1].toFixed(1)}번 겹친 차이라 자릿수로 3~4자리다.`,
   },
 ] as const;
 
@@ -64,7 +64,7 @@ export default function DataScaleViz() {
     <SceneShell
       eyebrow="Robot data scarcity"
       title="Web data와 robot demonstration의 규모는 몇 자리 차이인가"
-      description="이 글이 드는 세 숫자를 두 가지 눈금으로 그립니다. 점 하나가 dataset 하나입니다."
+      description="이 글이 드는 세 숫자를 두 가지 눈금으로 그린다. 점 하나가 데이터셋 하나다."
       ariaLabel="LAION-5B와 OpenVLA, Octo 데이터 규모 비교"
       scenes={SCENES}
       render={(active) => {
@@ -116,7 +116,7 @@ export default function DataScaleViz() {
 
             {active === 0 && (
               <text x={X0 + 10} y={rowY(2) + 24} fontSize={10.5} fill={INK}>
-                ↑ 두 robot 점은 0 위치와 겹칩니다
+                ↑ 두 로봇 점은 0 위치와 겹친다
               </text>
             )}
             {active === 2 && (

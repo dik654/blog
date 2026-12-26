@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받습니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분만 render로 받는다. */
 export default function SceneShell({
   eyebrow,
   title,

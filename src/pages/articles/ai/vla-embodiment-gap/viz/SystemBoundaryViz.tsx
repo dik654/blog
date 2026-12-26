@@ -4,14 +4,14 @@ const LANES = [
   {
     title: "Monolithic policy",
     flow: ["image + language", "shared representation", "action head", "robot action"],
-    strength: "공동 학습으로 perception과 action을 직접 맞출 수 있습니다.",
-    boundary: "Robot data·action space·closed-loop failure가 한 model 안에 결합됩니다.",
+    strength: "공동 학습으로 perception과 action을 직접 맞출 수 있다.",
+    boundary: "로봇 데이터·행동 공간·closed-loop 실패가 한 모델 안에 결합된다.",
   },
   {
     title: "Hierarchical / modular",
     flow: ["VLM decision", "pixel / waypoint", "geometry + planner", "controller"],
-    strength: "검증된 SLAM·solver·controller의 좌표와 safety contract를 재사용합니다.",
-    boundary: "Module 사이 calibration·latency·error composition을 별도로 검증해야 합니다.",
+    strength: "검증된 SLAM·solver·제어기의 좌표와 safety contract를 재사용한다.",
+    boundary: "모듈 사이의 보정·지연·오차 합성을 별도로 검증해야 한다.",
   },
 ] as const;
 
@@ -19,9 +19,9 @@ export default function SystemBoundaryViz() {
   return (
     <VizFrame
       eyebrow="System boundary choice"
-      title="End-to-end와 모듈식은 진화 단계가 아니라 서로 다른 실패를 소유합니다"
-      description="같은 instruction을 두 경로로 실행해, 학습 가능한 범위와 deterministic component에 맡기는 범위를 비교합니다."
-      note="선택은 유행이 아니라 target robot의 data, action frequency, safety fixture와 recovery evidence로 결정합니다."
+      title="End-to-end와 모듈식은 진화 단계가 아니라 서로 다른 실패를 소유한다"
+      description="같은 지시를 두 경로로 실행해, 학습할 수 있는 범위와 deterministic 부품에 맡기는 범위를 비교한다."
+      note="선택은 유행이 아니라 대상 로봇의 데이터, 행동 주파수, safety fixture와 recovery evidence로 결정한다."
     >
       <div data-viz-canvas className="grid gap-4 lg:grid-cols-2">
         {LANES.map((lane) => (

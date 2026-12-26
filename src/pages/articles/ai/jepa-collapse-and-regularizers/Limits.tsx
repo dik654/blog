@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { THEORY_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
 const PROSE =
@@ -21,6 +23,7 @@ export default function Limits() {
     <>
       <section id="theory-status" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 왜 막아지는가: 증명된 것과 경험으로만 알려진 것</h2>
+        <ShortExplainer spec={THEORY_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             네 방법이 같은 정도로 이해된 것은 아니다. 규제 방식은 무엇을 벌주는지가 식에 그대로 적혀 있어 작동 이유를 읽을 수 있다. 교사 방식은 반대로 무엇이 붕괴를 막는지가 설계 안에 드러나 있지 않다.

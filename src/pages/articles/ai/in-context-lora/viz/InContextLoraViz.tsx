@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["입력 한 쌍", "대상만 오염", "한 문맥으로 결합", "대상 오차로 학습"] as const;
 const NOTES = [
-  "완성된 참조와 같은 인물의 생성 대상을 한 학습 쌍으로 준비합니다.",
-  "참조는 깨끗하게 유지하고 생성 대상에만 시점 t의 노이즈를 섞습니다.",
-  "두 latent를 한 sequence로 이어붙여 기존 self-attention이 구간 사이 대응을 찾게 합니다.",
-  "참조 위치는 조건으로만 쓰고 대상 위치의 velocity 오차만 LoRA A·B에 반영합니다.",
+  "완성된 참조와 같은 인물의 생성 대상을 한 학습 쌍으로 준비한다.",
+  "참조는 깨끗하게 유지하고 생성 대상에만 시점 t의 noise를 섞는다.",
+  "두 latent를 한 sequence로 이어붙이면 기존 self-attention이 구간 사이 대응을 찾는다.",
+  "참조 위치는 조건으로만 쓰고 대상 위치의 velocity(예측 속도) 오차만 LoRA A·B에 반영한다.",
 ] as const;
 
 const ITEMS = [
@@ -24,9 +24,9 @@ export default function InContextLoraViz() {
   return (
     <VizFrame
       eyebrow="학습 과정"
-      title="참조는 조건으로 남기고 생성 대상만 복원합니다"
-      description="별도 cross-attention을 더하지 않고 입력 배열과 loss 위치만 바꿉니다."
-      note="이 구조는 self-attention 기반 DiT와 같은 latent space를 쓰는 reference·target을 전제로 합니다."
+      title="참조는 조건으로 남기고 생성 대상만 복원한다"
+      description="별도 cross-attention을 더하지 않고 입력 배열과 loss 위치만 바꾼다."
+      note="이 구조는 self-attention 기반 DiT와 같은 latent space(압축 표현 공간)를 쓰는 reference·target을 전제로 한다."
     >
       <div
         id={scenes.playbackId}
@@ -73,15 +73,15 @@ export default function InContextLoraViz() {
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3 sm:mt-5 sm:gap-3 sm:pt-4">
             <p className="break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
               <strong className="block text-foreground">기반 모델</strong>
-              모든 가중치는 고정합니다.
+              모든 가중치는 고정한다.
             </p>
             <p className="break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
               <strong className="block text-foreground">self-attention</strong>
-              참조와 대상 token을 함께 비교합니다.
+              참조와 대상 token을 함께 비교한다.
             </p>
             <p className="break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
               <strong className="block text-foreground">LoRA A·B</strong>
-              {step === 3 ? "대상 위치의 오차로만 갱신됩니다." : "마지막 장면에서만 갱신 경로가 열립니다."}
+              {step === 3 ? "대상 위치의 오차로만 갱신된다." : "마지막 장면에서만 갱신 경로가 열린다."}
             </p>
           </div>
 

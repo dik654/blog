@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: Overview.tsx — 추론과 학습의 상주 집합 차이 */
 const SCENES = ["추론: 순서대로 한 번", "추론: 내렸다 올리기 가능", "학습: 매 스텝 반복", "학습: 전부 상주"] as const;
 const NOTES = [
-  "부품을 차례로 한 번씩 쓰고 지나갑니다. 결과만 다음 부품으로 넘어갑니다.",
-  "필요할 때만 올리면 되므로 장치에 한 부품만 있어도 됩니다. 전송 시간은 한 번뿐입니다.",
-  "학습은 같은 순서를 스텝마다 반복합니다. 내렸다 올리면 그 비용이 스텝 수만큼 곱해집니다.",
-  "그래서 전부 올려 둔 채 도는 것이 기본 구성이 됩니다. 학습하지 않는 부품도 포함됩니다.",
+  "부품을 차례로 한 번씩 쓰고 지나가며, 결과만 다음 부품으로 넘어간다.",
+  "필요할 때만 올리면 되므로 장치에 한 부품만 있어도 되고, 전송 시간은 한 번뿐이다.",
+  "학습은 같은 순서를 스텝마다 반복하므로 내렸다 올리면 그 비용이 스텝 수만큼 곱해진다.",
+  "그래서 전부 올려 둔 채 도는 것이 기본 구성이 되고, 학습하지 않는 부품도 여기에 포함된다.",
 ] as const;
 
 const ENC = "#8b5cf6";
@@ -29,9 +29,9 @@ export default function ResidencyViz() {
   return (
     <VizFrame
       eyebrow="상주 집합"
-      title="같은 부품이라도 추론과 학습에서 다르게 놓입니다"
-      description="부품 세 개짜리 파이프라인을 두 상황에서 비교합니다."
-      note="전송 시간과 스텝 수는 구성에 따라 달라지며 그림은 구조만 보여 줍니다."
+      title="같은 부품도 추론과 학습에서는 다르게 놓인다"
+      description="부품 세 개짜리 파이프라인을 두 상황에서 비교한다."
+      note="전송 시간과 스텝 수는 구성에 따라 달라지며 그림은 구조만 보여 준다."
     >
       <div
         id={scenes.playbackId}
@@ -51,7 +51,7 @@ export default function ResidencyViz() {
               const resident = step < 2 ? (step === 0 ? true : index === 1) : true;
               return <div key={part.name} className="flex items-center justify-between border-b border-border py-2 text-sm"><strong>{part.name}</strong><span className={resident ? "text-primary" : "text-muted-foreground"}>{resident ? "장치에 상주" : "필요할 때 올림"}</span></div>;
             })}
-            <p className="pt-2 text-xs leading-5 text-muted-foreground">{step >= 2 ? "같은 순서를 매 학습 단계마다 반복하므로 세 부품을 함께 둡니다." : "추론은 부품을 차례로 한 번씩 사용합니다."}</p>
+            <p className="pt-2 text-xs leading-5 text-muted-foreground">{step >= 2 ? "같은 순서를 매 학습 스텝마다 반복하므로 세 부품을 함께 둔다." : "추론은 부품을 차례로 한 번씩 사용한다."}</p>
           </div>
           <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
             <text x={20} y={30} fontSize={9} fontWeight={700} fill={step < 2 ? OFF : WARN}>
@@ -93,14 +93,14 @@ export default function ResidencyViz() {
             )}
             {step === 1 && (
               <text x={24} y={116} fontSize={9} fill={OFF}>
-                한 번만 쓰므로 필요할 때 올리면 됩니다
+                한 번만 쓰므로 필요할 때 올리면 된다
               </text>
             )}
             {step === 3 && (
               <g>
                 <rect x={24} y={144} width={432} height={30} fill={WARN} fillOpacity={0.06} stroke={WARN} strokeWidth={1.25} />
                 <text x={240} y={163} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
-                  학습하지 않는 두 부품도 VRAM을 차지합니다
+                  학습하지 않는 두 부품도 VRAM을 차지한다
                 </text>
               </g>
             )}

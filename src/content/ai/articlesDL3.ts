@@ -195,11 +195,11 @@ export const dlVisionArticles: Article[] = [
   "sections": [
     {
       "id": "overview",
-      "title": "1. 폰으로 방을 한 바퀴 찍으면 무슨 일이 일어나나"
+      "title": "1. 폰으로 방을 한 바퀴 찍으면 무슨 일이 일어날까"
     },
     {
       "id": "lost-depth",
-      "title": "2. 사진에서 사라진 것은 하나, 카메라에서 점까지의 거리입니다"
+      "title": "2. 사진에서 사라진 것은 하나, 카메라에서 점까지의 거리"
     },
     {
       "id": "four-moves",
@@ -207,7 +207,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "six-forms",
-      "title": "4. 3D 모델이라는 말은 여섯 종류의 저장 방식을 가리킵니다"
+      "title": "4. 3D 모델이라는 말이 가리키는 여섯 가지 저장 방식"
     },
     {
       "id": "four-generations",
@@ -215,11 +215,11 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "invent-vs-record",
-      "title": "6. 찍지 않은 곳은 비워 두거나 지어냅니다"
+      "title": "6. 찍지 않은 곳은 비워 두거나 지어낸다"
     },
     {
       "id": "chapter-map",
-      "title": "7. 이 장의 지도: 어느 글이 어느 칸을 맡나"
+      "title": "7. 이 장의 지도: 어느 글이 어느 칸을 맡을까"
     },
     {
       "id": "sources",
@@ -227,7 +227,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "prediction-questions",
-      "title": "9. 조건을 바꾸면 결과를 예측해 보세요"
+      "title": "9. 조건을 바꾸면 결과는 어떻게 될까"
     }
   ],
     component: () => import("@/pages/articles/ai/scene-3d-big-picture")
@@ -239,39 +239,39 @@ export const dlVisionArticles: Article[] = [
   "sections": [
     {
       "id": "overview",
-      "title": "1. 사진 한 장으로 책상 폭을 재 달라는 요청은 왜 답할 수 없을까요"
+      "title": "1. 사진 한 장으로 책상 폭을 재 달라는 요청에 왜 답할 수 없을까"
     },
     {
       "id": "pinhole",
-      "title": "2. 바늘구멍 카메라에서 투영은 Z로 나누는 한 줄입니다"
+      "title": "2. 바늘구멍 카메라의 투영은 Z로 나누는 한 줄이다"
     },
     {
       "id": "same-ray",
-      "title": "3. 같은 광선 위의 점은 모두 같은 픽셀입니다"
+      "title": "3. 같은 광선 위의 점은 모두 같은 픽셀에 찍힌다"
     },
     {
       "id": "intrinsics",
-      "title": "4. 사진 한 장을 설명하는 숫자는 내부 값 K와 포즈 여섯 개입니다"
+      "title": "4. 사진 한 장을 설명하는 숫자, 내부 값 K와 포즈 여섯 개"
     },
     {
       "id": "parallax",
-      "title": "5. 카메라를 옆으로 옮기면 가까운 것이 더 많이 움직입니다"
+      "title": "5. 카메라를 옆으로 옮기면 가까운 것이 더 많이 움직인다"
     },
     {
       "id": "error",
-      "title": "6. 깊이 오차는 거리의 제곱으로 커지고 카메라 간격이 넓을수록 줄어듭니다"
+      "title": "6. 깊이 오차는 거리의 제곱으로 커지고 카메라 간격이 넓을수록 줄어든다"
     },
     {
       "id": "epipolar",
-      "title": "7. 대응점은 아무 데나 있지 않고 한 직선 위에만 있습니다"
+      "title": "7. 대응점은 아무 데나 있지 않고 한 직선 위에만 있다"
     },
     {
       "id": "scale",
-      "title": "8. 사진만으로는 장면의 크기를 알 수 없습니다"
+      "title": "8. 사진만으로는 장면의 크기를 알 수 없다"
     },
     {
       "id": "rotation",
-      "title": "9. 회전은 숫자 아홉 개 또는 네 개로 적습니다"
+      "title": "9. 회전을 숫자 아홉 개 또는 네 개로 적는 두 길"
     },
     {
       "id": "sources",
@@ -279,7 +279,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "prediction-questions",
-      "title": "11. 조건을 바꾸면 결과를 예측해 보세요"
+      "title": "11. 조건을 바꾸면 결과를 예측해 보자"
     }
   ],
     component: () => import("@/pages/articles/ai/camera-geometry-triangulation")
@@ -291,31 +291,31 @@ export const dlVisionArticles: Article[] = [
   "sections": [
     {
       "id": "overview",
-      "title": "1. 유리잔과 수염은 삼각형으로 옮기면 사진 같지 않습니다"
+      "title": "1. 유리잔과 수염은 삼각형으로 옮기면 사진 같지 않다"
     },
     {
       "id": "question",
-      "title": "2. 질문을 바꿉니다: 이 점에서 이 방향으로 보면 무슨 색이 나오나"
+      "title": "2. 질문을 바꾼다: 이 점에서 이 방향으로 보면 무슨 색이 나오나"
     },
     {
       "id": "one-ray",
-      "title": "3. 광선 하나의 색은 표본 네 개로 손으로 계산할 수 있습니다"
+      "title": "3. 광선 하나의 색은 표본 네 개로 손으로 계산할 수 있다"
     },
     {
       "id": "depth-read",
-      "title": "4. 같은 가중치로 깊이도 읽어 냅니다"
+      "title": "4. 같은 가중치로 깊이도 읽어 낸다"
     },
     {
       "id": "training",
-      "title": "5. 한 장면을 학습시키는 것이 곧 복원입니다"
+      "title": "5. 한 장면을 학습시키는 것이 곧 복원이다"
     },
     {
       "id": "encoding",
-      "title": "6. 좌표를 그대로 넣으면 뭉개지므로 사인과 코사인으로 펼쳐 넣습니다"
+      "title": "6. 좌표를 그대로 넣으면 뭉개지므로 사인과 코사인으로 펼쳐 넣는다"
     },
     {
       "id": "hierarchical",
-      "title": "7. 빈 곳에 표본을 낭비하지 않도록 두 번 묻습니다"
+      "title": "7. 빈 곳에 표본을 낭비하지 않도록 두 번 묻는다"
     },
     {
       "id": "numbers",
@@ -323,7 +323,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "failures",
-      "title": "9. 실패는 느림과 장면 하나에 묶임과 떠다니는 조각으로 나타납니다"
+      "title": "9. 실패는 느림과 장면 하나에 묶임과 떠다니는 조각으로 나타난다"
     },
     {
       "id": "legacy",
@@ -335,7 +335,7 @@ export const dlVisionArticles: Article[] = [
     },
     {
       "id": "prediction-questions",
-      "title": "12. 조건을 바꾸면 결과를 예측해 보세요"
+      "title": "12. 조건을 바꾸면 결과를 예측해 보자"
     }
   ],
     component: () => import("@/pages/articles/ai/nerf-volume-rendering")
@@ -345,18 +345,18 @@ export const dlVisionArticles: Article[] = [
     title: "3D 가우시안 스플래팅: 조각을 던져 붙여 실시간으로",
     subcategory: "ai-vision",
     sections: [
-      { id: "overview", title: "1. NeRF만큼 예쁘고 삼각형만큼 빠른 방법은 없을까요" },
+      { id: "overview", title: "1. NeRF만큼 예쁘고 삼각형만큼 빠른 방법은 없을까" },
       { id: "piece", title: "2. 조각 하나가 가진 59개 숫자" },
-      { id: "shape", title: "3. 모양은 크기 3개와 회전 4개로, 색은 계수 48개로 적습니다" },
-      { id: "project", title: "4. 3D 타원체를 화면에 던지면 타원이 됩니다" },
-      { id: "composite", title: "5. 겹친 조각은 앞에서 뒤로 반투명하게 쌓습니다" },
-      { id: "tiles", title: "6. 타일로 나누고 정렬은 한 번만 합니다" },
-      { id: "density", title: "7. 조각이 모자란 곳은 위치 경사가 알려 줍니다" },
+      { id: "shape", title: "3. 모양은 크기 3개와 회전 4개, 색은 계수 48개로 적는다" },
+      { id: "project", title: "4. 3D 타원체를 화면에 던지면 타원이 된다" },
+      { id: "composite", title: "5. 겹친 조각은 앞에서 뒤로 반투명하게 쌓는다" },
+      { id: "tiles", title: "6. 타일로 나누고 정렬은 한 번만 한다" },
+      { id: "density", title: "7. 조각이 모자란 곳은 위치 경사가 알려 준다" },
       { id: "numbers", title: "8. 41분, 134 FPS, 734MB를 읽는 법" },
-      { id: "limits", title: "9. 어디서 깨지나: 덜 본 곳, 튀는 조각, 흐릿한 기하" },
-      { id: "license", title: "10. 원 구현은 비상업이라 코드는 싣지 않습니다" },
+      { id: "limits", title: "9. 어디서 깨질까: 덜 본 곳, 튀는 조각, 흐릿한 기하" },
+      { id: "license", title: "10. 원 구현은 비상업이라 코드를 싣지 않았다" },
       { id: "sources", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/gaussian-splatting"),
   },
@@ -365,19 +365,19 @@ export const dlVisionArticles: Article[] = [
     title: "최적화 없이 한 번에: 점 지도, 깊이, 가우시안을 바로 낸다",
     subcategory: "ai-vision",
     sections: [
-      { id: "overview", title: "1. 사진 세 장만 찍은 방은 고전 파이프라인이 시작도 못 합니다" },
-      { id: "pointmap", title: "2. 출력 형식을 바꿉니다: 픽셀마다 3D 좌표 세 개" },
-      { id: "pairs", title: "3. 두 장짜리 망을 여러 장에 쓰면 쌍을 맞추는 비용이 듭니다" },
-      { id: "alternating", title: "4. 전부 한 번에: 프레임 안 어텐션과 전체 어텐션을 번갈아 쌓습니다" },
-      { id: "refine", title: "5. 0.2초의 결과에 고전 조정을 얹으면 85에서 93이 됩니다" },
-      { id: "scaling", title: "6. 장수가 늘면 비용이 가파르게 늡니다: LLM의 문맥 길이와 같은 모양" },
-      { id: "variants", title: "7. 기준 사진을 없애고, 미터 단위를 얻고, 구조를 더 덜어냅니다" },
-      { id: "mono-depth", title: "8. 사진 한 장의 깊이: 상대 깊이와 미터 깊이는 다릅니다" },
-      { id: "gaussians", title: "9. 가우시안을 바로 냅니다: 픽셀 하나에 가우시안 하나" },
-      { id: "limits", title: "10. 어디서 깨지나: 본 것만 있고, 추정은 측정이 아닙니다" },
-      { id: "practice", title: "11. 실무에서는 순전파로 초깃값, 최적화로 마무리하는 조합이 됩니다" },
+      { id: "overview", title: "1. 사진 세 장만 찍은 방은 고전 파이프라인이 시작도 못 한다" },
+      { id: "pointmap", title: "2. 출력 형식을 바꾼다: 픽셀마다 3D 좌표 세 개" },
+      { id: "pairs", title: "3. 두 장짜리 망을 여러 장에 쓰면 쌍을 맞추는 비용이 든다" },
+      { id: "alternating", title: "4. 전부 한 번에: 프레임 안 어텐션과 전체 어텐션을 번갈아 쌓는다" },
+      { id: "refine", title: "5. 0.2초의 결과에 고전 조정을 얹으면 85에서 93이 된다" },
+      { id: "scaling", title: "6. 장수가 늘면 비용이 가파르게 는다: LLM의 문맥 길이와 같은 모양" },
+      { id: "variants", title: "7. 기준 사진을 없애고, 미터 단위를 얻고, 구조를 더 덜어낸다" },
+      { id: "mono-depth", title: "8. 사진 한 장의 깊이: 상대 깊이와 미터 깊이는 다르다" },
+      { id: "gaussians", title: "9. 가우시안을 바로 낸다: 픽셀 하나에 가우시안 하나" },
+      { id: "limits", title: "10. 어디서 깨지나: 본 것만 있고, 추정은 측정이 아니다" },
+      { id: "practice", title: "11. 실무에서는 순전파로 초깃값, 최적화로 마무리하는 조합이 된다" },
       { id: "sources", title: "12. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보자" },
     ],
     component: () => import("@/pages/articles/ai/feedforward-3d-reconstruction"),
   },

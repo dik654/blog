@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: AdapterScope.tsx — 역전파 경로와 base 상주 */
 const SCENES = ["어댑터 위치", "순전파", "역전파 경로", "무엇이 남아야 하나"] as const;
 const NOTES = [
-  "어댑터는 base 블록 옆에 붙어 출력을 더합니다. 학습되는 것은 이 작은 텐서뿐입니다.",
-  "순전파는 base 블록을 그대로 지납니다. base 가중치가 없으면 계산이 되지 않습니다.",
-  "기울기는 어댑터까지 도달하려면 그 뒤의 base 블록들을 통과해야 합니다.",
-  "그래서 base 가중치와 경로상의 activation이 모두 남아 있어야 합니다.",
+  "어댑터는 base 블록 옆에 붙어 출력을 더하고, 학습되는 것은 이 작은 텐서뿐이다.",
+  "순전파는 base 블록을 그대로 지난다. base 가중치가 없으면 계산이 되지 않는다.",
+  "기울기가 어댑터에 도달하려면 그 뒤의 base 블록들을 통과해야 한다.",
+  "그래서 base 가중치와 경로상의 activation이 모두 남아 있어야 한다.",
 ] as const;
 
 const BASE = "#6366f1";
@@ -22,9 +22,9 @@ export default function ScopeViz() {
   return (
     <VizFrame
       eyebrow="어댑터 범위"
-      title="학습 대상이 작아도 경로는 그대로입니다"
-      description="블록 네 개짜리 단순화한 경로입니다."
-      note="어댑터를 어느 모듈에 붙이느냐에 따라 살아 있어야 하는 경로가 달라집니다."
+      title="학습 대상이 작아도 경로는 그대로 남는다"
+      description="블록 네 개짜리로 단순화한 경로이다."
+      note="어댑터를 어느 모듈에 붙이느냐에 따라 살아 있어야 하는 경로가 달라진다."
     >
       <div
         id={scenes.playbackId}
@@ -80,7 +80,7 @@ export default function ScopeViz() {
               </g>
             )}
             <text x={30} y={26} fontSize={9} fill={MUTED}>
-              {step === 0 ? "학습 대상은 초록 텐서뿐입니다" : "회색이 아니라 파란 경로가 실제 비용입니다"}
+              {step === 0 ? "학습 대상은 초록 텐서뿐이다" : "회색이 아니라 파란 경로가 실제 비용이다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

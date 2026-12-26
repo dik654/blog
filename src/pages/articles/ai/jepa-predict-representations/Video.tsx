@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_CLIP_SHORT } from "./viz/clip.shorts";
+import { NOACTION_HEAD_SHORT, COMPARE_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Video() {
     <>
       <section id="video-masks" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 영상에서는 시간 전체를 가린다</h2>
+        <ShortExplainer spec={JEPA_CLIP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             영상으로 넓힌 V-JEPA는 프레임 여러 장을 묶어 시공간 토큰으로 쪼갠다. 논문이 적은 토큰 크기는 시간 2프레임에 공간 16 x 16 픽셀이다. 가리는 블록은 이미지처럼 면적을 정하되 시간 축은 클립 전체를 덮는다.
@@ -53,7 +55,6 @@ export default function Video() {
           conclusion="토큰 1,568개 가운데 약 157개만 보고 나머지 약 1,411개의 표현을 맞힌다. 남는 몫이 이렇게 작아서 예측기는 적은 단서로 많은 곳을 채워야 한다."
           caveats={["화면 크기와 프레임 수가 달라지면 토큰 수도 달라진다. 비율 90%만 논문 값이다."]}
         />
-        <ShortExplainer spec={JEPA_CLIP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             왜 시간 전체를 가릴까. 이 글의 해석은 이렇다. 시간 8칸 중 한 시점만 가리면 같은 자리의 나머지 7칸이 보여서, 이웃 시점을 베끼기만 해도 맞는다. 베낄 곳이 없게 하려면 같은 자리를 모든 시점에서 지워야 한다. 논문이 이 이유를 그대로 적었는지는 확인하지 못했다.
@@ -102,6 +103,7 @@ export default function Video() {
 
       <section id="no-action" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 이 과정에는 행동이 없다</h2>
+        <ShortExplainer spec={NOACTION_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             지금까지 본 학습의 입력은 영상 조각뿐이다. 카메라가 비춘 장면이 어떻게 이어지는지를 표현으로 맞힐 뿐, 누가 무엇을 눌렀거나 로봇 팔이 어디로 움직였는지는 들어가지 않는다. 그래서 이 모델은 컵이 떨어지는 장면을 잘 예측해도, 팔을 왼쪽으로 밀면 어떻게 되느냐는 물음에는 입력 자리가 없다.
@@ -120,6 +122,7 @@ export default function Video() {
 
       <section id="compare" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 복원, 대조, 표현 맞히기를 나란히 놓으면</h2>
+        <ShortExplainer spec={COMPARE_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             세 방법은 모두 라벨 없는 자료로 표현을 배우지만 정답을 두는 자리가 다르다. 복원은 정답이 가린 픽셀이라 디코더가 필요하고, 질감까지 맞히려는 압력이 생긴다. 대조는 정답이 같은 원본의 다른 모습이라 증강을 사람이 설계하고, 밀어낼 다른 샘플이 있어야 한다.

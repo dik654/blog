@@ -30,11 +30,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "관측을 숫자 묶음으로", summary: "이미지·센서 → z", on: ["sense", "encode"], note: "실제 시스템의 입력은 이미지나 센서 관측입니다. 이것을 숫자 묶음 z로 바꾸는 부품이 있습니다. 이 z가 목표 비교에 충분한 정보를 담아야 계획에 쓸 수 있습니다." },
-  { label: "숫자와 행동으로 다음 숫자", summary: "z + 행동 a → 다음 z", on: ["encode", "predict"], note: "그 숫자와 행동 a로 다음 숫자를 예상하는 부품이 있습니다. 이 단계는 모델 안의 계산이고 실제 물체는 움직이지 않습니다." },
-  { label: "모델 안에서 후보 비교", summary: "행동 열 여러 개 → 비용", on: ["predict", "plan"], note: "계획기는 여러 행동 열을 모델 안에서 실행해 비용이 작은 후보를 고릅니다." },
-  { label: "실제 환경에서 실행", summary: "행동 → 새 관측", on: ["plan", "act", "sense"], note: "실제 환경은 선택한 행동을 실행하고 새로운 관측을 돌려줍니다. 이 관측이 다시 숫자로 바뀌는 입력이 됩니다." },
-  { label: "값의 출처가 다릅니다", summary: "모델의 예측 ≠ 센서의 관측", on: ["predict", "sense"], note: "모델 안의 예측값과 센서가 관측한 값은 서로 다른 출처입니다. 위쪽 칸에서 나온 값과 아래쪽 칸에서 나온 값을 같은 것으로 여기지 않습니다." },
+  { label: "관측을 숫자 묶음으로", summary: "이미지·센서 → z", on: ["sense", "encode"], note: "실제 시스템의 입력은 이미지나 센서 관측이다. 이것을 숫자 묶음 z로 바꾸는 부품이 있고, 이 z가 목표와 비교하기에 충분한 정보를 담고 있어야 계획에 쓸 수 있다." },
+  { label: "숫자와 행동으로 다음 숫자", summary: "z + 행동 a → 다음 z", on: ["encode", "predict"], note: "그 숫자와 행동 a로 다음 숫자를 예상하는 부품이 따로 있다. 이 계산은 모델 안에서만 일어나고 실제 물체는 움직이지 않는다." },
+  { label: "모델 안에서 후보 비교", summary: "행동 열 여러 개 → 비용", on: ["predict", "plan"], note: "계획기는 여러 행동 열을 모델 안에서 실행해 보고 비용이 작은 후보를 고른다." },
+  { label: "실제 환경에서 실행", summary: "행동 → 새 관측", on: ["plan", "act", "sense"], note: "실제 환경은 고른 행동을 실행한 뒤 새 관측을 돌려준다. 이 관측이 다시 숫자로 바뀌는 입력이 된다." },
+  { label: "값의 출처가 다르다", summary: "모델의 예측 ≠ 센서의 관측", on: ["predict", "sense"], note: "모델 안의 예측값과 센서가 잰 값은 출처가 서로 다르다. 위쪽 칸에서 나온 값과 아래쪽 칸에서 나온 값을 같은 것으로 여기면 안 된다." },
 ];
 
 function Arrow({ d, on, color, label, lx, ly }: { d: string; on: boolean; color: string; label?: string; lx?: number; ly?: number }) {
@@ -58,8 +58,8 @@ export default function ModelLoopViz() {
   return (
     <SceneShell
       eyebrow="값이 흐르는 길"
-      title="모델 안의 예측과 실제 환경의 관측은 다른 칸에서 나옵니다"
-      description="위 칸은 계산만 일어나는 모델과 계획기 쪽, 아래 칸은 실제로 움직이는 환경 쪽입니다. 칠한 칸과 진한 화살표가 지금 장면의 경로입니다."
+      title="모델 안의 예측과 실제 환경의 관측은 다른 칸에서 나온다"
+      description="위 칸은 계산만 일어나는 모델과 계획기 쪽, 아래 칸은 실제로 움직이는 환경 쪽이다. 칠한 칸과 진한 화살표가 지금 장면의 경로다."
       ariaLabel="관측, 숫자 표현, 예측, 계획, 실행, 재관측의 흐름"
       scenes={SCENES}
       render={(active) => {

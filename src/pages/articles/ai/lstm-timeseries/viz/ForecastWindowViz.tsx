@@ -6,7 +6,7 @@ export default function ForecastWindowViz() {
     <figure data-viz="forecast-window" className="not-prose my-9 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6">
         <p className="text-sm font-bold">한 sample은 forecast origin 하나를 재현한다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">세로 경계 왼쪽만 입력이며, 오른쪽 target은 학습 loss나 사후 평가에서만 공개됩니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">세로 경계 왼쪽만 입력이며, 오른쪽 target은 학습 loss나 사후 평가에서만 공개된다.</p>
       </figcaption>
       <div className="p-4 sm:p-6">
         <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">

@@ -9,10 +9,10 @@ const SCENES = [
   "호출 비용",
 ] as const;
 const NOTES = [
-  "정방향 SDE는 평균 이동과 브라운 운동을 더해 데이터 분포를 잡음 쪽으로 퍼뜨립니다.",
-  "역방향 SDE는 점수로 평균 방향을 고치면서도 매 순간 무작위 항을 남깁니다.",
-  "Probability-flow ODE는 같은 시간별 분포를 목표로 하되 한 초기점에 결정적 경로를 줍니다.",
-  "실제 실행에서는 유한한 solver step과 신경망 호출 횟수 NFE가 오차와 지연을 정합니다.",
+  "정방향 SDE는 평균 이동에 브라운 운동을 더해 데이터 분포를 잡음 쪽으로 퍼뜨린다.",
+  "역방향 SDE는 점수로 평균 방향을 고치지만 매 순간 무작위 항이 남는다.",
+  "확률 흐름 ODE는 같은 시간별 분포를 목표로 하면서도 초기점 하나에 경로 하나를 준다.",
+  "실제로 실행할 때는 유한한 풀이기 step과 신경망 호출 횟수 NFE가 오차와 지연을 정한다.",
 ] as const;
 
 export default function ContinuousTransportViz() {
@@ -21,9 +21,9 @@ export default function ContinuousTransportViz() {
   return (
     <VizFrame
       eyebrow="확률분포 전송"
-      title="같은 잡음 분포에서 무작위 경로와 결정적 경로를 나눕니다"
-      description="점수는 밀도가 높아지는 방향을 알려 주고, 동역학은 그 방향을 무작위 평균 이동이나 결정적 속도로 사용합니다."
-      note="같은 시간별 분포를 만든다고 각 표본이 같은 경로로 움직이는 것은 아닙니다."
+      title="같은 잡음 분포에서 무작위 경로와 결정적 경로를 나눈다"
+      description="점수는 밀도가 높아지는 방향을 알려 주고, 동역학은 그 방향을 무작위가 낀 평균 이동이나 결정적 속도로 쓴다."
+      note="같은 시간별 분포를 만든다고 해서 표본마다 같은 경로로 움직이는 것은 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -31,7 +31,7 @@ export default function ContinuousTransportViz() {
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="reverse SDE probability flow ODE 애니메이션"
+        aria-label="역방향 SDE와 확률 흐름 ODE 애니메이션"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -50,7 +50,7 @@ export default function ContinuousTransportViz() {
         <svg
           viewBox="0 0 840 350"
           className="hidden h-auto w-full md:block"
-          aria-label="data cloud와 noise cloud 사이 SDE ODE transport"
+          aria-label="데이터 분포와 잡음 분포 사이를 잇는 SDE와 ODE의 전송"
         >
           <CloudSvg cx={110} cy={175} label="데이터" active={a === 0 || a >= 1} />
           <CloudSvg cx={420} cy={175} label="잡음 기준분포" active={a <= 1} />

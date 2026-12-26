@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #applications — A(B)=Φ(B^s)φ(B), "s=12면 Φ는 B^12, B^24 항을 가집니다".
+ * 본문 대응: #applications — A(B)=Φ(B^s)φ(B), "s=12면 Φ는 B^12, B^24 항을 가진다".
  * 가정: 월별 s=12, p=1.
  * P=1: (1−φ₁B)(1−Φ₁B¹²) = 1 − φ₁B − Φ₁B¹² + φ₁Φ₁B¹³ → lag 1, 12, 13
  * P=2: (1−φ₁B)(1−Φ₁B¹²−Φ₂B²⁴) → lag 1, 12, 13, 24, 25
@@ -15,31 +15,31 @@ const SCENES = [
     label: "비계절 φ(B), p=1 (가정)",
     summary: "lag 1",
     lags: [[1, "phi"]] as const,
-    note: "인접 lag를 읽는 φ(B)=1−φ₁B는 바로 전 달 값 하나만 봅니다.",
+    note: "인접 lag를 읽는 φ(B)=1−φ₁B는 바로 전 달 값 하나만 본다.",
   },
   {
     label: "계절 Φ(B¹²), P=1 (가정)",
     summary: "lag 12",
     lags: [[12, "Phi"]] as const,
-    note: "s=12인 Φ(B¹²)=1−Φ₁B¹²는 1년 전 같은 달을 봅니다. B 대신 B¹²를 넣었으므로 lag 1–11은 건너뜁니다.",
+    note: "s=12인 Φ(B¹²)=1−Φ₁B¹²는 1년 전 같은 달을 본다. B 대신 B¹²를 넣었으므로 lag 1–11은 건너뛴다.",
   },
   {
     label: "두 polynomial을 곱하면",
     summary: "lag 1 · 12 · 13",
     lags: [[1, "phi"], [12, "Phi"], [13, "cross"]] as const,
-    note: "(1−φ₁B)(1−Φ₁B¹²)를 전개하면 B·B¹²=B¹³ 항이 따로 생깁니다. 계수는 새로 추정하는 값이 아니라 φ₁과 Φ₁의 곱이라, 1년 전 달의 바로 전 달(lag 13)이 parameter를 늘리지 않고 들어옵니다.",
+    note: "(1−φ₁B)(1−Φ₁B¹²)를 전개하면 B·B¹²=B¹³ 항이 따로 생긴다. 계수는 새로 추정하는 값이 아니라 φ₁과 Φ₁의 곱이라, 1년 전 달의 바로 전 달(lag 13)이 parameter를 늘리지 않고 들어온다.",
   },
   {
     label: "P=2로 늘리면 (가정)",
     summary: "lag 1 · 12 · 13 · 24 · 25",
     lags: [[1, "phi"], [12, "Phi"], [13, "cross"], [24, "Phi"], [25, "cross"]] as const,
-    note: "본문처럼 Φ가 B¹²와 B²⁴ 항을 가지면 곱한 결과에 lag 24와 25가 더해집니다. 추정하는 계수는 φ₁, Φ₁, Φ₂ 세 개인데 실제로 읽는 lag는 다섯 개입니다.",
+    note: "본문처럼 Φ가 B¹²와 B²⁴ 항을 가지면 곱한 결과에 lag 24와 25가 더해진다. 추정하는 계수는 φ₁, Φ₁, Φ₂ 세 개인데 실제로 읽는 lag는 다섯 개다.",
   },
 ] as const;
 
 const COLORS: Record<Source, string> = { phi: "#2563eb", Phi: "#d97706", cross: "#7c3aed" };
 const NAMES: Record<Source, string> = { phi: "φ(B)에서", Phi: "Φ(B¹²)에서", cross: "곱에서 생김" };
-/** 칸 아래 계수 이름. 색만으로 출처를 구분하지 않도록 글자로도 적습니다. 곱에서 생긴 항은 아래 줄에 둡니다. */
+/** 칸 아래 계수 이름. 색만으로 출처를 구분하지 않도록 글자로도 적는다. 곱에서 생긴 항은 아래 줄에 둔다. */
 const COEF: Record<number, string> = { 1: "φ₁", 12: "Φ₁", 13: "φ₁Φ₁", 24: "Φ₂", 25: "φ₁Φ₂" };
 
 const W = 360;
@@ -54,8 +54,8 @@ export default function SeasonalLagViz() {
   return (
     <SceneShell
       eyebrow="계절 × 비계절"
-      title="두 AR polynomial을 곱하면 lag 13이 저절로 생깁니다"
-      description="월별 자료(s=12)에서 차분된 값 Wₜ가 과거 몇 달 전 값을 읽는지 칸으로 표시했습니다. 칸 하나가 lag 한 달이고, p=1·P=1·P=2는 설명을 위한 가정입니다."
+      title="두 AR polynomial을 곱하면 lag 13이 저절로 생긴다"
+      description="월별 자료(s=12)에서 차분된 값 Wₜ가 과거 몇 달 전 값을 읽는지 칸으로 표시했다. 칸 하나가 lag 한 달이고, p=1·P=1·P=2는 설명을 위한 가정이다."
       ariaLabel="SARIMA AR operator가 읽는 lag 위치"
       scenes={SCENES}
       render={(active) => {

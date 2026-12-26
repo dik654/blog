@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  * marginal: 후보 중심 0과 0.5, xₜ=1, 가중치 반반이면 (−4−2)/2=−3 (후보·가중치는 가정).
  */
 const SCENES = [
-  { label: "center의 오른쪽", summary: "σ=0.5, ε=2 → score −4", sigma: 0.5, eps: 2, score: -4, note: "noisy point는 center에서 σε=1만큼 벗어나 있습니다. score는 −ε/σ=−4이고 음수이므로 왼쪽, 곧 center 쪽을 가리킵니다." },
-  { label: "center의 왼쪽", summary: "σ=0.5, ε=−2 → score +4", sigma: 0.5, eps: -2, score: 4, note: "ε의 부호를 바꾸면 point도 반대쪽에 놓이고 화살표도 뒤집힙니다(가정). 어느 쪽에 있든 center를 향합니다." },
-  { label: "noise level이 커지면", summary: "σ=1, ε=2 → score −2", sigma: 1, eps: 2, score: -2, note: "같은 ε=2라도 σ=1이면(가정) 곡선이 넓어지고 point는 더 멀리 놓이지만 score 크기는 2로 작아집니다. σ로 나누기 때문입니다." },
-  { label: "marginal은 평균", summary: "(−4 − 2) ÷ 2 = −3", sigma: 0.5, eps: 2, score: -3, note: "marginal score는 가능한 x₀들의 conditional score를 posterior로 평균한 값입니다. σ=0.5, xₜ=1에서 후보 둘과 반반 가중치는 그림용입니다(가정)." },
+  { label: "중심의 오른쪽", summary: "σ=0.5, ε=2 → 점수 −4", sigma: 0.5, eps: 2, score: -4, note: "잡음 낀 점은 중심(center)에서 σε=1만큼 벗어나 있다. 점수는 −ε/σ=−4이고 음수이므로 왼쪽, 곧 중심 쪽을 가리킨다." },
+  { label: "중심의 왼쪽", summary: "σ=0.5, ε=−2 → 점수 +4", sigma: 0.5, eps: -2, score: 4, note: "ε의 부호를 바꾸면 점도 반대쪽에 놓이고 화살표도 뒤집힌다(가정). 어느 쪽에 있든 중심을 향한다." },
+  { label: "잡음 수준이 커지면", summary: "σ=1, ε=2 → 점수 −2", sigma: 1, eps: 2, score: -2, note: "같은 ε=2라도 σ=1이면(가정) 곡선이 넓어지고 점은 더 멀리 놓이지만 점수의 크기는 2로 작아진다. σ로 나누기 때문이다." },
+  { label: "주변 점수는 평균", summary: "(−4 − 2) ÷ 2 = −3", sigma: 0.5, eps: 2, score: -3, note: "주변(marginal) 점수는 가능한 x₀들의 조건부 점수를 사후분포로 평균한 값이다. σ=0.5, xₜ=1에서 후보 둘과 반반 가중치는 그림용이다(가정)." },
 ];
 
 const AXIS_Y = 160;
@@ -36,11 +36,11 @@ function Arrow({ from, score, y, color }: { from: number; score: number; y: numb
 export default function ScoreArrowViz() {
   return (
     <SceneShell
-      eyebrow="화살표로 읽는 score"
-      title="score는 noisy point에서 center 쪽을 가리키는 화살표입니다"
-      description="곡선은 x₀를 고정한 noisy state의 Gaussian density이고 꼭대기가 conditional center αₜx₀입니다. 화살표 길이는 score 크기에 비례합니다."
-      note="가로축은 center를 0으로 둔 위치이고 1차원 그림입니다(가정). 이 절의 αₜ는 1−βₜ가 아니라 √ᾱₜ, σₜ는 √(1−ᾱₜ)입니다."
-      ariaLabel="Gaussian density 위에서 score 화살표의 방향과 크기"
+      eyebrow="화살표로 읽는 점수"
+      title="점수는 잡음 낀 점에서 중심 쪽을 가리키는 화살표이다"
+      description="곡선은 x₀를 고정한 잡음 낀 상태의 가우시안 밀도이고 꼭대기가 조건부 중심 αₜx₀이다. 화살표 길이는 점수의 크기에 비례한다."
+      note="가로축은 중심을 0으로 둔 위치이고 1차원 그림이다(가정). 이 절의 αₜ는 1−βₜ가 아니라 √ᾱₜ, σₜ는 √(1−ᾱₜ)이다."
+      ariaLabel="가우시안 밀도 위에서 점수 화살표의 방향과 크기"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -72,9 +72,9 @@ export default function ScoreArrowViz() {
               <g>
                 <path d={curve(0, scene.sigma, 80)} fill="none" stroke="#64748b" strokeWidth={1.25} />
                 <circle cx={X(d)} cy={AXIS_Y} r={5} fill="currentColor" />
-                <text x={active === 2 ? X(d) + 36 : d > 0 ? X(d) + 10 : X(d) - 10} y={active === 2 ? AXIS_Y - 26 : AXIS_Y - 10} textAnchor={active !== 2 && d > 0 ? "start" : "end"} fontSize={13} fontWeight={700} fill="#2563eb">score {scene.score > 0 ? `+${scene.score}` : `−${-scene.score}`}</text>
+                <text x={active === 2 ? X(d) + 36 : d > 0 ? X(d) + 10 : X(d) - 10} y={active === 2 ? AXIS_Y - 26 : AXIS_Y - 10} textAnchor={active !== 2 && d > 0 ? "start" : "end"} fontSize={13} fontWeight={700} fill="#2563eb">점수 {scene.score > 0 ? `+${scene.score}` : `−${-scene.score}`}</text>
                 <Arrow from={d} score={scene.score} y={AXIS_Y - 14} color="#2563eb" />
-                <text x={X(0)} y={AXIS_Y - 80 * (0.5 / scene.sigma) - 8} textAnchor="middle" fontSize={12} fill="#64748b">center</text>
+                <text x={X(0)} y={AXIS_Y - 80 * (0.5 / scene.sigma) - 8} textAnchor="middle" fontSize={12} fill="#64748b">중심</text>
               </g>
             )}
           </svg>

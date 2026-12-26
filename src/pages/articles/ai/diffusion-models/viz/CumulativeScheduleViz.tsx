@@ -18,10 +18,10 @@ const ROWS: readonly Row[] = [
 ];
 
 const SCENES = [
-  { label: "원본", summary: "signal 1.00", shown: 1, direct: false, note: "전체 variance를 1로 놓고 시작합니다(가정). variance(분산)는 값이 흩어진 정도이며, 여기서는 전체에서 차지하는 몫으로 읽습니다." },
-  { label: "첫 step", summary: "α₁ = 1 − 0.1 = 0.9", shown: 2, direct: false, note: "β₁만큼 새 noise가 들어오고 이전 state의 몫은 α₁=0.9배가 됩니다. signal 0.9, noise 0.1입니다." },
-  { label: "둘째 step", summary: "ᾱ₂ = 0.9 × 0.8 = 0.72", shown: 3, direct: false, note: "이전 몫 전체가 0.8배가 됩니다. signal은 0.9×0.8=0.72이고, 이렇게 남은 비율 αₜ를 누적해 곱한 값이 ᾱₜ입니다. noise는 이전 0.1×0.8=0.08에 새 0.2를 더해 0.28이고, 1−0.72와 같습니다." },
-  { label: "곱만 알면 한 번에", summary: "x₀ → x₂ 직접", shown: 3, direct: true, note: "누적 곱 ᾱₜ만 알면 x₁을 거치지 않고 x₂의 signal·noise 몫을 바로 정할 수 있습니다. Gaussian이 합성에 닫혀 있어 가능한 일입니다." },
+  { label: "원본", summary: "신호 1.00", shown: 1, direct: false, note: "전체 분산을 1로 놓고 시작한다(가정). 분산은 값이 흩어진 정도이며, 여기서는 전체에서 차지하는 몫으로 읽는다." },
+  { label: "첫 step", summary: "α₁ = 1 − 0.1 = 0.9", shown: 2, direct: false, note: "β₁만큼 새 잡음이 들어오고 이전 상태의 몫은 α₁=0.9배가 된다. 신호 0.9, 잡음 0.1이다." },
+  { label: "둘째 step", summary: "ᾱ₂ = 0.9 × 0.8 = 0.72", shown: 3, direct: false, note: "이전 몫 전체가 0.8배가 된다. 신호는 0.9×0.8=0.72이고, 이렇게 남은 비율 αₜ를 누적해 곱한 값이 ᾱₜ이다. 잡음은 이전 0.1×0.8=0.08에 새 0.2를 더해 0.28이며 1−0.72와 같다." },
+  { label: "곱만 알면 한 번에", summary: "x₀ → x₂ 직접", shown: 3, direct: true, note: "누적 곱 ᾱₜ만 알면 x₁을 거치지 않고 x₂의 신호와 잡음 몫을 바로 정할 수 있다. 가우시안은 합성해도 가우시안이라서 가능한 일이다." },
 ];
 
 function Bar({ signal, noise }: { signal: number; noise: number }) {
@@ -37,9 +37,9 @@ export default function CumulativeScheduleViz() {
   return (
     <SceneShell
       eyebrow="누적 곱"
-      title="남는 비율을 곱하면 원본이 얼마나 남았는지 나옵니다"
-      description="막대 전체가 variance 1입니다. 파란 부분은 원본 signal의 몫, 주황 부분은 누적 noise의 몫입니다. β₁=0.1, β₂=0.2는 아래 예시의 값입니다."
-      ariaLabel="두 step 동안 signal variance가 0.9와 0.72로 줄고 noise가 0.28로 느는 과정"
+      title="남는 비율을 곱하면 원본이 얼마나 남았는지 나온다"
+      description="막대 전체가 분산 1이다. 파란 부분은 원본 신호의 몫, 주황 부분은 누적 잡음의 몫이다. β₁=0.1, β₂=0.2는 아래 예시의 값이다."
+      ariaLabel="두 step 동안 신호 분산이 0.9와 0.72로 줄고 잡음이 0.28로 느는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -58,9 +58,9 @@ export default function CumulativeScheduleViz() {
               );
             })}
             <p className="pt-1 text-xs text-muted-foreground">
-              <span className="mr-1 inline-block h-2.5 w-2.5 bg-[#2563eb]" />signal
-              <span className="ml-3 mr-1 inline-block h-2.5 w-2.5 bg-[#f59e0b]" />noise
-              <span className="ml-3">숫자는 signal / noise</span>
+              <span className="mr-1 inline-block h-2.5 w-2.5 bg-[#2563eb]" />신호
+              <span className="ml-3 mr-1 inline-block h-2.5 w-2.5 bg-[#f59e0b]" />잡음
+              <span className="ml-3">숫자는 신호 / 잡음</span>
             </p>
           </div>
         );

@@ -28,27 +28,27 @@ const SCENES = [
   {
     label: "Noise와 정답 한 쌍",
     summary: "ε (τ=0) · A_t (τ=1)",
-    note: "학습 재료는 정답 action chunk A_t와 같은 shape의 random noise ε입니다. τ는 0이면 noise, 1이면 정답인 보간 비율입니다.",
+    note: "학습 재료는 정답 action chunk A_t와 같은 shape의 random noise ε다. τ는 0이면 noise, 1이면 정답인 보간 비율이다.",
   },
   {
     label: "τ로 섞은 중간 상태",
     summary: "A^τ = τA_t + (1−τ)ε",
-    note: "두 점을 τ 비율로 섞으면 둘을 잇는 직선 위의 점이 됩니다. τ=0.3은 noise 쪽, τ=0.7은 정답 쪽입니다(예시 값).",
+    note: "두 점을 τ 비율로 섞으면 둘을 잇는 직선 위의 점이 된다. τ=0.3은 noise 쪽, τ=0.7은 정답 쪽이다(예시 값).",
   },
   {
     label: "목표 velocity",
     summary: "u = A_t − ε",
-    note: "목표 u에는 τ가 없어 직선 위 어느 점에서든 같은 화살표입니다. 남은 (1−τ)만큼 이 방향으로 가면 정확히 A_t에 닿습니다.",
+    note: "목표 u에는 τ가 없어 직선 위 어느 점에서든 같은 화살표다. 남은 (1−τ)만큼 이 방향으로 가면 정확히 A_t에 닿는다.",
   },
   {
     label: "Loss: 예측과 목표의 차이",
     summary: "‖v_θ(A^τ, o_t) − u‖²",
-    note: "Model은 A^τ와 관측 o_t를 보고 v_θ를 냅니다. 빨간 점선이 목표 u와의 차이이고 그 제곱이 벌점입니다(v_θ 방향은 가정).",
+    note: "Model은 A^τ와 관측 o_t를 보고 v_θ를 낸다. 빨간 점선이 목표 u와의 차이이고 그 제곱이 벌점이다(v_θ 방향은 가정).",
   },
   {
     label: "추론: 10 step 적분",
     summary: "새 noise → 10 step → action chunk",
-    note: "추론 때는 정답이 없습니다. 새 noise에서 model이 낸 velocity를 따라 10 step 움직여 action chunk를 만듭니다(같은 간격·곧은 경로는 가정).",
+    note: "추론 때는 정답이 없다. 새 noise에서 model이 낸 velocity를 따라 10 step 움직여 action chunk를 만든다(같은 간격·곧은 경로는 가정).",
   },
 ] as const;
 
@@ -70,9 +70,9 @@ export default function FlowMatchingPathViz() {
   return (
     <SceneShell
       eyebrow="Flow matching"
-      title="정답과 noise를 잇는 직선 위에서, 정답 쪽으로 미는 화살표를 배웁니다"
-      description="평면 위 점 하나가 action chunk 하나입니다. 회색 점이 noise ε, 파란 점이 정답 A_t, 화살표가 velocity(지금 점을 밀 방향과 크기)입니다."
-      note="실제 action chunk는 H×차원 개의 숫자입니다(π0는 H=50). 점 위치, τ 값, v_θ 방향, 화살표 축척(u의 0.25배)은 설명용 가정입니다."
+      title="정답과 noise를 잇는 직선 위에서, 정답 쪽으로 미는 화살표를 배운다"
+      description="평면 위 점 하나가 action chunk 하나다. 회색 점이 noise ε, 파란 점이 정답 A_t, 화살표가 velocity(지금 점을 밀 방향과 크기)다."
+      note="실제 action chunk는 H×차원 개의 숫자다(π0는 H=50). 점 위치, τ 값, v_θ 방향, 화살표 축척(u의 0.25배)은 설명용 가정이다."
       ariaLabel="Flow matching에서 noise와 정답을 잇는 직선, 목표 velocity, loss, 10 step 추론"
       scenes={SCENES}
       render={(active) => {

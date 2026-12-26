@@ -2,13 +2,13 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #image-scope — U-Net과 DiT의 구성, 분리·fused QKV의 차이.
- * to_q·to_k·to_v·to_out.0은 Diffusers text-to-image 예제의 target입니다.
- * 블록 수는 그림의 가정입니다.
+ * to_q·to_k·to_v·to_out.0은 Diffusers text-to-image 예제의 target이다.
+ * 블록 수는 그림의 가정이다.
  */
 const SCENES = [
-  { label: "U-Net 예제", summary: "target 네 개", note: "U-Net은 spatial block과 attention을 섞을 수 있습니다. Diffusers의 text-to-image 예제는 attention 안의 to_q·to_k·to_v·to_out.0을 target으로 둡니다. 이 예제의 출발점일 뿐 모든 image model의 보편 목록은 아닙니다." },
-  { label: "DiT", summary: "transformer block 중심", note: "DiT는 transformer block을 중심으로 구성합니다(Q·K·V 분리는 그림의 가정). attention projection만 학습할지 FFN(feed-forward 층) projection까지 넓힐지는 named module과 parameter 수로 확인합니다." },
-  { label: "Fused QKV", summary: "Q·K·V가 한 덩어리", note: "Q·K·V를 합친 model과 분리한 model은 다릅니다(칸 배치는 그림의 가정). 이름이 같아도 역할과 layout이 다를 수 있으니 설정 문자열을 복사하기 전에 named module 목록과 실제 trainable parameter 수를 출력합니다." },
+  { label: "U-Net 예제", summary: "target 네 개", note: "U-Net은 공간 block과 attention을 섞을 수 있다. Diffusers의 text-to-image 예제는 attention 안의 to_q·to_k·to_v·to_out.0을 target으로 둔다. 이 네 개는 그 예제의 출발점일 뿐 모든 이미지 모델에 통하는 목록은 아니다." },
+  { label: "DiT", summary: "transformer block 중심", note: "DiT는 transformer block을 중심으로 구성한다(Q·K·V 분리는 그림의 가정). attention projection만 학습할지 FFN(feed-forward 층) projection까지 넓힐지는 named module과 parameter 수로 확인한다." },
+  { label: "Fused QKV", summary: "Q·K·V가 한 덩어리", note: "Q·K·V를 합친 모델과 따로 둔 모델은 다르다(칸 배치는 그림의 가정). 이름이 같아도 역할과 배치가 다를 수 있으니, 설정 문자열을 복사하기 전에 named module 목록과 실제 학습되는(trainable) parameter 수를 출력한다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -35,8 +35,8 @@ export default function ProjectionLayoutViz() {
   return (
     <SceneShell
       eyebrow="실제 module"
-      title="같은 attention도 model마다 안쪽 linear 배치가 다릅니다"
-      description="projection은 attention 안의 linear weight입니다. Q는 찾는 쪽, K·V는 읽히는 쪽의 표현을 만듭니다. 위 줄은 denoiser, 아래는 표시한 블록의 확대이고 파란 칸이 LoRA target 후보입니다. 블록 수는 가정입니다."
+      title="같은 attention도 모델마다 안쪽 linear 배치가 다르다"
+      description="projection은 attention 안의 linear weight이다. Q는 찾는 쪽, K·V는 읽히는 쪽의 표현을 만든다. 위 줄은 denoiser, 아래는 표시한 block의 확대이고 파란 칸이 LoRA target 후보이다. block 수는 가정이다."
       ariaLabel="U-Net, DiT, fused QKV에서 LoRA target이 되는 projection의 배치"
       scenes={SCENES}
       render={(active) => {

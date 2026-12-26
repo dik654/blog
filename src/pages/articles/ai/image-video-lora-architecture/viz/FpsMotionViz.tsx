@@ -1,13 +1,13 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #training-evaluation — 같은 영상을 다른 FPS로 읽으면 model이 보는 motion 속도가 달라집니다.
- * 원본 8컷, 읽는 frame 4장, 컷마다 한 칸 이동은 그림의 가정입니다.
+ * 본문 대응: #training-evaluation — 같은 영상을 다른 FPS로 읽으면 model이 보는 motion 속도가 달라진다.
+ * 원본 8컷, 읽는 frame 4장, 컷마다 한 칸 이동은 그림의 가정이다.
  * 컷을 건너뛰지 않으면 frame당 1칸, 한 컷 건너 읽으면 frame당 2칸.
  */
 const SCENES = [
-  { label: "컷을 건너뛰지 않고 읽으면", summary: "frame당 1칸 이동", picks: [0, 1, 2, 3], note: "원본의 컷을 차례로 읽습니다(가정). 연속한 두 frame 사이에서 물체는 한 칸 움직입니다." },
-  { label: "FPS를 절반으로 읽으면", summary: "frame당 2칸 이동", picks: [0, 2, 4, 6], note: "같은 영상인데 model이 보는 물체는 frame마다 두 칸씩 움직입니다. 그래서 FPS는 단순한 loader option이 아니라 무엇을 학습하는지를 정하는 값입니다." },
+  { label: "컷을 건너뛰지 않고 읽으면", summary: "frame당 1칸 이동", picks: [0, 1, 2, 3], note: "원본의 컷을 차례로 읽는다(가정). 연속한 두 frame 사이에서 물체는 한 칸 움직인다." },
+  { label: "FPS를 절반으로 읽으면", summary: "frame당 2칸 이동", picks: [0, 2, 4, 6], note: "같은 영상인데 모델이 보는 물체는 frame마다 두 칸씩 움직인다. 그래서 FPS는 단순한 loader 옵션이 아니라 무엇을 학습하는지를 정하는 값이다." },
 ] as const;
 
 const SOURCE = Array.from({ length: 8 }, (_, index) => index);
@@ -33,8 +33,8 @@ export default function FpsMotionViz() {
   return (
     <SceneShell
       eyebrow="FPS"
-      title="같은 영상도 읽는 FPS가 다르면 model이 보는 속도가 달라집니다"
-      description="FPS는 초당 frame 수입니다. 위 줄은 원본의 컷, 아래 줄은 model이 받는 frame 4장이며 컷 수와 이동 칸 수는 그림의 가정입니다."
+      title="같은 영상도 읽는 FPS가 다르면 모델이 보는 속도가 달라진다"
+      description="FPS는 초당 frame 수이다. 위 줄은 원본의 컷, 아래 줄은 모델이 받는 frame 4장이며 컷 수와 이동 칸 수는 그림의 가정이다."
       ariaLabel="같은 영상을 다른 FPS로 읽을 때 frame 사이 이동량 비교"
       scenes={SCENES}
       render={(active) => {

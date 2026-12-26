@@ -27,15 +27,15 @@ export default function AdapterScopeMap() {
     >
       <figcaption className="mb-5">
         <p className="text-sm font-semibold text-foreground">
-          같은 저랭크 변화량이 원래 모델의 서로 다른 정보 경로에 들어갑니다
+          같은 저랭크 변화량이 원래 모델의 서로 다른 정보 경로에 들어간다
         </p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">
-          어댑터 수식은 같지만 입력 단위와 학습 경로가 바뀌면 결과도 달라집니다.
+          어댑터 수식은 같아도 입력 단위와 학습 경로가 바뀌면 결과가 달라진다.
         </p>
       </figcaption>
       <div className="mx-auto max-w-sm rounded-lg border border-primary/40 bg-primary/[0.04] px-4 py-3 text-center">
         <p className="text-xs font-bold text-primary">동결한 원래 모델 + LoRA 변화량 ΔW</p>
-        <p className="mt-1 text-sm text-foreground">먼저 원래 모듈의 역할을 확인합니다</p>
+        <p className="mt-1 text-sm text-foreground">먼저 원래 module의 역할부터 확인한다</p>
       </div>
       <div aria-hidden="true" className="mx-auto h-6 w-px bg-border" />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">

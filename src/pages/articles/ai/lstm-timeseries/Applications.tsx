@@ -21,15 +21,15 @@ export default function Applications() {
         <p className="mt-2 text-sm font-semibold">Out-of-sample Tests of Forecasting Accuracy</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Tashman은 forecast origin·lead time·estimation window와 recalibration 주기를 분리해 실제 예측 순서를 재현하는 평가 설계를
-          정리했습니다. 운영 때의 refit·horizon 조건을 backtest에 그대로 명시해야 accuracy estimate를 해석한다는 근거입니다. 특정 rolling scheme
-          하나가 모든 series에 최선이라는 주장까지 담고 있지는 않습니다.
+          정리했다. 운영 때의 refit·horizon 조건을 backtest에 그대로 명시해야 accuracy estimate를 해석할 수 있다는 근거가 된다. 다만 특정 rolling scheme
+          하나가 모든 series에 최선이라는 주장까지 담고 있지는 않다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://doi.org/10.1016/S0169-2070(00)00065-0" target="_blank" rel="noreferrer">원 논문의 origin·window·recalibration 구분 보기</a>
       </div>
       <MaseViz />
       <ExplainedFormula
         question="단위와 크기가 다른 여러 series의 MAE를 naive forecast와 어떻게 비교할까?"
-        idea={<>MASE는 test absolute error를 train 구간에서 m step 전 값을 그대로 쓴 seasonal-naive 예측의 평균 absolute error로 나눕니다(m=1이면 한 step 전 값을 쓰는 naive). 원 단위를 제거하면서 단순 기준선 대비 난도를 함께 반영합니다.</>}
+        idea={<>MASE는 test absolute error를 train 구간에서 m step 전 값을 그대로 쓴 seasonal-naive 예측의 평균 absolute error로 나눈다(m=1이면 한 step 전 값을 쓰는 naive). 원 단위를 제거하면서 단순 기준선 대비 난도를 함께 반영한다.</>}
         formula={String.raw`\operatorname{MASE}=\frac{\frac1N\sum_{i=1}^{N}|y_i-\hat y_i|}{\frac1{T-m}\sum_{t=m+1}^{T}|y_t-y_{t-m}|}`}
         annotatedFormula={String.raw`\operatorname{MASE}=\frac{\underbrace{\frac1N\sum_{i=1}^{N}|y_i-\hat y_i|}_{\text{test MAE}}}{\underbrace{\frac1{T-m}\sum_{t=m+1}^{T}|y_t-y_{t-m}|}_{\text{train seasonal-naive 오차}}}`}
         operations={[
@@ -37,20 +37,20 @@ export default function Applications() {
           { expression: String.raw`\frac1{T-m}\sum_{t=m+1}^{T}|y_t-y_{t-m}|`, annotation: ["m step 전 값을 그대로 쓴 seasonal-naive의","train 구간 평균 오차로 나눠 단위를 지움","결과가 1 미만이면 naive보다 오차가 작음"] },
         ]}
         terms={[
-          { symbol: "N", name: "test forecasts", description: "모든 평가 origin·horizon에서 집계한 예측 error 수입니다." },
-          { symbol: "T", name: "training length", description: "분모를 계산하는 해당 fold의 train 관측 수입니다." },
-          { symbol: "m", name: "seasonal period", description: "Hourly weekly seasonality라면 보통 168이며 non-seasonal naive는 1을 씁니다." },
+          { symbol: "N", name: "test forecasts", description: "모든 평가 origin·horizon에서 집계한 예측 error 수다." },
+          { symbol: "T", name: "training length", description: "분모를 계산하는 해당 fold의 train 관측 수다." },
+          { symbol: "m", name: "seasonal period", description: "Hourly weekly seasonality라면 보통 168이며 non-seasonal naive는 1을 쓴다." },
         ]}
-        assumptions={["분모는 test가 아니라 각 fold의 train 구간으로만 계산합니다.", "상수 series처럼 naive error가 0인 경우의 예외 처리를 미리 정합니다."]}
-        interpretation="MASE가 1보다 작으면 선택한 seasonal-naive scale보다 평균 absolute error가 작습니다. 다만 이는 같은 fold·aggregation 계약에서의 해석이며, horizon별 failure와 tail risk를 감추지 않도록 MAE·RMSE·coverage도 함께 봅니다."
+        assumptions={["분모는 test가 아니라 각 fold의 train 구간으로만 계산한다.", "상수 series처럼 naive error가 0인 경우의 예외 처리를 미리 정한다."]}
+        interpretation="MASE가 1보다 작으면 선택한 seasonal-naive scale보다 평균 absolute error가 작다. 다만 이는 같은 fold·aggregation 계약에서의 해석이므로, horizon별 failure와 tail risk를 감추지 않도록 MAE·RMSE·coverage도 함께 본다."
       />
       <div id="paper-mase" className="not-prose my-8 scroll-mt-24 border-l border-primary/50 pl-4">
         <p className="text-xs font-bold text-primary">논문 읽기 · Scale-free forecast error</p>
         <p className="mt-2 text-sm font-semibold">Another Look at Measures of Forecast Accuracy</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Hyndman과 Koehler는 scale·zero·out-of-sample 비교에서 기존 percentage metric이 보이는 문제를 정리한 뒤 train naive
-          error로 absolute error를 나누는 MASE를 제안했습니다. 이 지표는 분모가 0이 아닌 같은 series·seasonality·training fold에서 비교한다는
-          전제 위에 서 있습니다. horizon별 위험·bias·interval calibration은 MASE 하나가 감당하는 범위 밖입니다.
+          error로 absolute error를 나누는 MASE를 제안했다. 이 지표는 분모가 0이 아닌 같은 series·seasonality·training fold에서 비교한다는
+          전제 위에 서 있다. horizon별 위험·bias·interval calibration은 MASE 하나가 감당하는 범위 밖이다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://doi.org/10.1016/j.ijforecast.2006.03.001" target="_blank" rel="noreferrer">원 논문의 metric 비교와 MASE 정의 보기</a>
       </div>
@@ -73,10 +73,10 @@ export default function Applications() {
         <p className="text-xs font-bold text-primary">논문 읽기 · 단순 learned baseline</p>
         <p className="mt-2 text-sm font-semibold">Are Transformers Effective for Time Series Forecasting?</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Zeng 등이 만든 DLinear는 입력 trend와 remainder에 단순 linear projection을 적용합니다. 이 model을 같은 장기 예측 benchmark에서
-          비교하면서 복잡한 architecture의 우위가 평가 protocol에 민감하다는 문제를 제기했습니다. 다만 이 결과가 성립하는 범위는 논문의 dataset·look-
-          back·horizon·normalization 조건까지입니다. 모든 시계열과 운영 조건으로 넓히면 linear model이 LSTM·Transformer보다 낫다는 결론까지는
-          나오지 않습니다.
+          Zeng 등이 만든 DLinear는 입력 trend와 remainder에 단순 linear projection을 적용한다. 이 model을 같은 장기 예측 benchmark에서
+          비교하면서 복잡한 architecture의 우위가 평가 protocol에 민감하다는 문제를 제기했다. 다만 이 결과가 성립하는 범위는 논문의 dataset·look-
+          back·horizon·normalization 조건까지다. 모든 시계열과 운영 조건으로 넓히면 linear model이 LSTM·Transformer보다 낫다는 결론까지는
+          나오지 않는다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://arxiv.org/abs/2205.13504" target="_blank" rel="noreferrer">원 논문의 DLinear 구조와 비교 조건 보기</a>
       </div>
@@ -84,9 +84,9 @@ export default function Applications() {
         <p className="text-xs font-bold text-primary">논문 읽기 · Patch-based Transformer</p>
         <p className="mt-2 text-sm font-semibold">A Time Series is Worth 64 Words</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Nie 등이 제안한 PatchTST는 연속 시점을 patch token으로 묶고 channel-independent encoder를 사용합니다. 이 구조가 긴 look-back의
-          token 수와 representation을 바꿉니다. 보고된 장기 예측 성능은 논문의 multivariate benchmark·patch·normalization·training
-          recipe 범위입니다. 그렇다고 모든 cross-channel interaction이 불필요해지거나 실시간 latency가 저절로 낮아지지는 않습니다.
+          Nie 등이 제안한 PatchTST는 연속 시점을 patch token으로 묶고 channel-independent encoder를 쓰는데, 이 구조가 긴 look-back의
+          token 수와 representation을 바꾼다. 보고된 장기 예측 성능은 논문의 multivariate benchmark·patch·normalization·training
+          recipe 범위의 결과다. 그렇다고 모든 cross-channel interaction이 불필요해지거나 실시간 latency가 저절로 낮아지지는 않는다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://arxiv.org/abs/2211.14730" target="_blank" rel="noreferrer">원 논문의 patching·channel independence·실험 보기</a>
       </div>

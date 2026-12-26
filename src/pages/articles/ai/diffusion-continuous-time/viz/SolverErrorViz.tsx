@@ -29,24 +29,24 @@ const vy = (v: number) => TOP + ((1 - v) / (1 - Y_MIN)) * (BOTTOM - TOP);
 
 const SCENES = [
   {
-    label: "정답 field",
+    label: "정답 속도장",
     summary: `끝값 ${f3(TRUE_END)}`,
-    note: "정답 velocity를 연속 시간으로 끝까지 따라간 경로입니다. 이 장난감은 diffusion field가 아니라 오차를 나누는 방법만 보이려는 1차원 예시입니다(가정).",
+    note: "정답 속도를 연속 시간으로 끝까지 따라간 경로다. 이 장난감은 디퓨전의 속도장이 아니라 오차를 나누는 방법만 보이려는 1차원 예시다(가정).",
   },
   {
-    label: "학습한 field",
-    summary: `끝값 ${f3(LEARNED_END)} · field 오차 ${f3(FIELD_GAP)}`,
-    note: "Network가 속도를 조금 틀리게 배운 field(가정)를 연속 시간으로 정확히 적분해도 정답과 0.067만큼 어긋납니다. Solver를 아무리 정밀하게 써도 이 몫은 남습니다.",
+    label: "학습한 속도장",
+    summary: `끝값 ${f3(LEARNED_END)} · 속도장 오차 ${f3(FIELD_GAP)}`,
+    note: "신경망이 속도를 조금 틀리게 배운 속도장(가정)을 연속 시간으로 정확히 적분해도 정답과 0.067만큼 어긋난다. 풀이기를 아무리 정밀하게 써도 이 몫은 남는다.",
   },
   {
     label: "Euler 4 step",
     summary: `4 NFE · 끝값 ${f3(E4[4])}`,
-    note: `점 하나가 network 호출 한 번입니다. 학습한 field의 정확한 경로보다 ${f3(DISC4)} 더 어긋나 합계 ${f3(FIELD_GAP + DISC4)}입니다.`,
+    note: `점 하나가 신경망 호출 한 번이다. 학습한 속도장의 정확한 경로보다 ${f3(DISC4)} 더 어긋나 합계가 ${f3(FIELD_GAP + DISC4)}다.`,
   },
   {
     label: "Euler 20 step",
     summary: `20 NFE · 끝값 ${f3(E20[20])}`,
-    note: `호출을 5배로 늘리면 이산화 몫은 ${f3(DISC20)}로 줄지만 field 오차 ${f3(FIELD_GAP)}는 그대로라 합계 ${f3(FIELD_GAP + DISC20)}입니다. 비용은 NFE × 호출당 비용이므로 호출당 비용이 같다면 5배입니다.`,
+    note: `호출을 5배로 늘리면 이산화 몫은 ${f3(DISC20)}로 줄지만 속도장 오차 ${f3(FIELD_GAP)}는 그대로라 합계가 ${f3(FIELD_GAP + DISC20)}다. 비용은 NFE × 호출당 비용이므로 호출당 비용이 같다면 5배다.`,
   },
 ] as const;
 
@@ -101,13 +101,13 @@ function Chart({ active, width, className }: { active: number; width: number; cl
           <rect x={tx(1) - 3} y={vy(steps[steps.length - 1]) - 3} width={6} height={6} fill="#ea580c" />
         </>
       )}
-      {active >= 1 && <GapBar x={right + 14} from={TRUE_END} to={LEARNED_END} color="#2563eb" label={`field ${f3(FIELD_GAP)}`} />}
-      {steps && <GapBar x={right + 14} from={LEARNED_END} to={LEARNED_END - disc} color="#ea580c" label={`solver ${f3(disc)}`} />}
+      {active >= 1 && <GapBar x={right + 14} from={TRUE_END} to={LEARNED_END} color="#2563eb" label={`속도장 ${f3(FIELD_GAP)}`} />}
+      {steps && <GapBar x={right + 14} from={LEARNED_END} to={LEARNED_END - disc} color="#ea580c" label={`풀이기 ${f3(disc)}`} />}
       <g transform={`translate(${legendX} ${legendY})`}>
         <text y={0} fontSize={11} fill="#16a34a">초록 실선 = 정답 · 끝값 {f3(TRUE_END)}</text>
-        {active >= 1 && <text y={17} fontSize={11} fill="#2563eb">파랑 점선 = 학습 field · 끝값 {f3(LEARNED_END)}</text>}
+        {active >= 1 && <text y={17} fontSize={11} fill="#2563eb">파랑 점선 = 학습 속도장 · 끝값 {f3(LEARNED_END)}</text>}
         {steps && <text y={34} fontSize={11} fill="#ea580c">{`주황 = Euler ${steps.length - 1} step · 끝값 ${f3(steps[steps.length - 1])}`}</text>}
-        {steps && <text y={51} fontSize={11} fill="#ea580c">● = network 호출 1회 · ■ = 끝값</text>}
+        {steps && <text y={51} fontSize={11} fill="#ea580c">● = 신경망 호출 1회 · ■ = 끝값</text>}
       </g>
     </svg>
   );
@@ -116,10 +116,10 @@ function Chart({ active, width, className }: { active: number; width: number; cl
 export default function SolverErrorViz() {
   return (
     <SceneShell
-      eyebrow="Field 오차와 solver 오차"
-      title="Step을 늘리면 solver 몫만 줄고, 잘못 배운 field(속도장) 오차는 남습니다"
-      description="가로는 시간 t=0→1, 세로는 상태 x입니다. 정답 dx/dt=−x와 학습한 dx/dt=−1.2x는 설명용 가정입니다."
-      ariaLabel="field 오차와 이산화 오차를 Euler 4 step, 20 step으로 비교"
+      eyebrow="속도장 오차와 풀이기 오차"
+      title="Step을 늘리면 풀이기 몫만 줄고, 잘못 배운 속도장의 오차는 남는다"
+      description="가로는 시간 t=0→1, 세로는 상태 x다. 정답 dx/dt=−x와 학습한 dx/dt=−1.2x는 설명용 가정이다."
+      ariaLabel="속도장 오차와 이산화 오차를 Euler 4 step과 20 step으로 비교"
       scenes={SCENES}
       render={(active) => (
         <>

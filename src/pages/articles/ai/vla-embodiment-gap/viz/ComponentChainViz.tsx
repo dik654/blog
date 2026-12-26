@@ -36,10 +36,10 @@ const SCENES = [
   const pct = Math.round(s.p * 100);
   const note =
     s.upto === 1
-      ? `한 단계만 따로 시험하면 성공률이 ${pct}%라고 두겠습니다(가정). 칸 하나가 시도 한 번이고, 빨간 칸이 이 단계에서 실패한 시도입니다.`
+      ? `한 단계만 따로 시험하면 성공률이 ${pct}%라고 둔다(가정). 칸 하나가 시도 한 번이고, 빨간 칸이 이 단계에서 실패한 시도다.`
       : s.p === 0.9
-        ? `앞 단계를 통과한 시도만 다음 단계로 갑니다. ${STAGES.slice(0, s.upto).join(" → ")}까지 모두 통과하는 비율은 0.9를 ${s.upto}번 곱한 ${last.toFixed(1)}%이고, 그림은 반올림해 ${Math.round(last)}칸입니다.`
-        : `단계마다 80%로 낮추면 세 단계 뒤에 ${last.toFixed(1)}%(그림 ${Math.round(last)}칸)만 남습니다. 단계마다 줄어든 몫이 곱해져 끝에서는 절반 남짓이 됩니다.`;
+        ? `앞 단계를 통과한 시도만 다음 단계로 간다. ${STAGES.slice(0, s.upto).join(" → ")}까지 모두 통과하는 비율은 0.9를 ${s.upto}번 곱한 ${last.toFixed(1)}%이고, 그림은 반올림해 ${Math.round(last)}칸이다.`
+        : `단계마다 80%로 낮추면 세 단계 뒤에 ${last.toFixed(1)}%(그림 ${Math.round(last)}칸)만 남는다. 단계마다 줄어든 몫이 곱해져 끝에서는 절반 남짓이 된다.`;
   return { ...s, cells: cells(s.p, s.upto), note };
 });
 
@@ -47,9 +47,9 @@ export default function ComponentChainViz() {
   return (
     <SceneShell
       eyebrow="Component error composition"
-      title="단계별 성공률은 곱해져 end-to-end 성공률이 됩니다"
-      description="칸 하나가 같은 task의 시도 한 번입니다. 단계별 성공률은 설명용 가정이고, 곱셈은 단계 실패가 서로 독립이라고 둔 계산입니다."
-      note="OK-Robot 인용의 비주장처럼 실제 실패가 독립이라는 뜻은 아닙니다. 실패가 서로 얽히면 곱셈 값과 달라집니다."
+      title="단계별 성공률은 곱해져 end-to-end 성공률이 된다"
+      description="칸 하나가 같은 task의 시도 한 번이다. 단계별 성공률은 설명용 가정이고, 곱셈은 단계 실패가 서로 독립이라고 둔 계산이다."
+      note="OK-Robot 인용의 비주장처럼 실제 실패가 독립이라는 뜻은 아니다. 실패가 서로 얽히면 곱셈 값과 달라진다."
       ariaLabel="세 component의 성공률을 곱한 end-to-end 성공률"
       scenes={SCENES}
       render={(active) => {

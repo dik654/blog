@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_AC_TRAIN_SHORT } from "./viz/train.shorts";
+import { INPUT_HEAD_SHORT, OVERVIEW_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +12,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 사진 한 장만 주면 처음 보는 연구실의 로봇 팔이 컵을 집을까</h2>
+        <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             로봇 팔 앞에 컵이 놓여 있고, 사람은 컵을 집어 든 모습을 찍은 사진 한 장을 건넨다. 이 과제를 위한 보상 함수도, 이 연구실에서 모은 학습 데이터도 없다. 모델이 하는 일은 지금 사진이 목표 사진에 가까워지도록 손끝을 어디로 옮길지 고르는 것뿐이다.
@@ -32,6 +34,7 @@ export default function Opening() {
 
       <section id="two-stages" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 얼려 둔 인코더 위에 예측기만 새로 배운다</h2>
+        <ShortExplainer spec={JEPA_AC_TRAIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             학습은 두 번으로 나뉜다. 첫 번째는 사전학습으로, 인터넷 영상 100만 시간 넘게로 가리고 맞히기를 해서 인코더(폭 1408, 40층의 ViT-g)를 만드는 것이며 행동은 한 번도 나오지 않는다. 두 번째는 행동 학습으로, 이 인코더를 얼리고 그 위에 예측기를 새로 붙여 로봇 영상으로 훈련한다.
@@ -46,7 +49,6 @@ export default function Opening() {
             대가도 분명하다. 사전학습에서 얻은 표현이 로봇 과제에 필요한 것을 담고 있지 않아도 행동 학습에서는 고칠 방법이 없다. 이 논문은 그 표현이 로봇 제어에 충분하다고 주장하지만, 충분하지 않은 과제는 실험에 들어 있지 않다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_AC_TRAIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그림의 순서대로 입력 열은 다음 절에서, 두 손실은 4절에서 풀어 본다. 한 가지만 먼저 기억해 두면 된다. 이 학습에서 값이 바뀌는 것은 예측기 하나뿐이다.
@@ -56,6 +58,7 @@ export default function Opening() {
 
       <section id="input-sequence" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 입력 열에는 행동, 손끝 상태, 프레임 표현이 번갈아 선다</h2>
+        <ShortExplainer spec={INPUT_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             프레임 한 장은 인코더를 지나 16×16 칸에 칸마다 1408개의 숫자를 가진 표현 z가 된다. 로봇의 상태 s는 7개의 숫자(손끝 위치 3, 회전 3, 그리퍼 열림 1)이고, 행동 a도 같은 7개의 숫자로 인접 프레임 사이에서 이 상태가 바뀐 양이다. 시점마다 이 셋을 행동, 상태, 표현 순으로 늘어놓은 것이 입력 열이다.

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LIMITS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -38,6 +40,7 @@ export default function Limits() {
     <>
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 이 설계가 보장하지 않는 것</h2>
+        <ShortExplainer spec={LIMITS_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫째, 무엇이 남는지를 고를 수 없다. 표현을 만드는 쪽이 잎의 흔들림을 버리는 것은 바라던 일이지만, 같은 손실이 필요한 세부까지 버리는 것을 막아 주지는 않는다. 작은 물체의 위치나 미세한 접촉이 표현에서 사라지는지는 학습 뒤에 따로 재야 한다. 이는 이 글의 일반적 추론이고, 특정 실험으로 확인한 것은 아니다.

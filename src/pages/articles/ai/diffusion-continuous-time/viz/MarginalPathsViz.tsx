@@ -31,36 +31,36 @@ const SCENES = [
   {
     label: "시간별 분포",
     summary: "t=4 넓은 잡음 → t=0.02 두 봉우리",
-    note: "데이터를 x=−1과 x=+1 두 점으로 두고 f=0, g=1로 퍼뜨린 분포 p_t입니다(가정). 왼쪽이 마지막 잡음이고, 샘플링은 왼쪽에서 오른쪽으로(t=T→0) 진행합니다.",
+    note: "데이터를 x=−1과 x=+1 두 점으로 두고 f=0, g=1로 퍼뜨린 분포가 p_t다(가정). 왼쪽이 마지막 잡음이고, 샘플링은 왼쪽에서 오른쪽으로(t=T→0) 나아간다.",
   },
   {
-    label: "score 방향",
+    label: "점수 방향",
     summary: "화살표 = 밀도가 높아지는 쪽",
-    note: "t=0.25 분포 위 여섯 점에서 score ∇log p_t를 화살표로 그렸습니다. 바깥 점은 안쪽 봉우리로, 두 봉우리 사이의 x=±0.4는 각자 가까운 봉우리 쪽으로 갈라집니다.",
+    note: "t=0.25 분포 위 여섯 점에서 점수 ∇log p_t를 화살표로 그렸다. 바깥 점은 안쪽 봉우리로, 두 봉우리 사이의 x=±0.4는 각자 가까운 봉우리 쪽으로 갈라진다.",
   },
   {
     label: "역방향 SDE",
     summary: "drift f − g²·score + 무작위 증분",
-    note: `시작점 ${PARTICLES}개에서 매 step score 보정과 새 Brownian 증분을 함께 더합니다. 같은 보정을 받아도 경로가 매 순간 흔들립니다.`,
+    note: `시작점 ${PARTICLES}개에서 매 step 점수 보정과 새 브라운 증분을 함께 더한다. 같은 보정을 받아도 경로가 매 순간 흔들린다.`,
   },
   {
-    label: "Probability-flow ODE",
+    label: "확률 흐름 ODE",
     summary: "f − ½g²·score · 무작위 항 없음",
-    note: "같은 시작점에서 score 보정을 절반만 쓰고 Brownian 항을 뺐습니다. 시작점이 정해지면 경로도 하나로 정해집니다.",
+    note: "같은 시작점에서 점수 보정을 절반만 쓰고 브라운 항을 뺐다. 시작점이 정해지면 경로도 하나로 정해진다.",
   },
   {
     label: "같은 시작, 다른 끝",
     summary: `시작점 ${PARTICLES}개 중 ${ENDPOINT_DIFFERENT}개는 도착 봉우리가 다름`,
-    note: `진한 선이 그 ${ENDPOINT_DIFFERENT}개입니다. 이론에서는 true score와 연속 시간 아래 두 방법의 시간별 분포가 같습니다. 경로 10개로는 그 분포를 확인할 수 없고, 같은 시작점에서도 끝점이 갈릴 수 있다는 것만 보여 줍니다.`,
+    note: `진한 선이 그 ${ENDPOINT_DIFFERENT}개다. 이론에서는 참 점수와 연속 시간을 가정할 때 두 방법의 시간별 분포가 같다. 경로 10개로는 그 분포를 확인할 수 없고, 같은 시작점에서도 끝점이 갈릴 수 있다는 것만 보여 준다.`,
   },
 ] as const;
 
 const LEGENDS: readonly (readonly (readonly [string, string])[])[] = [
   [["#64748b", "회색 곡선 = 그 시각의 p_t 모양(높이는 각자 맞춤)"]],
-  [["#16a34a", "초록 화살표 = t=0.25의 score"]],
+  [["#16a34a", "초록 화살표 = t=0.25의 점수"]],
   [["#ea580c", "주황 = 역방향 SDE 경로"]],
-  [["#0284c7", "파랑 = probability-flow ODE 경로"]],
-  [["#ea580c", "주황 = 역방향 SDE"], ["#0284c7", "파랑 = probability-flow ODE"]],
+  [["#0284c7", "파랑 = 확률 흐름 ODE 경로"]],
+  [["#ea580c", "주황 = 역방향 SDE"], ["#0284c7", "파랑 = 확률 흐름 ODE"]],
 ];
 
 function Arrow({ x, y, dy, color }: { x: number; y: number; dy: number; color: string }) {
@@ -133,9 +133,9 @@ export default function MarginalPathsViz() {
   return (
     <SceneShell
       eyebrow="같은 분포, 다른 경로"
-      title="Reverse SDE와 probability-flow ODE는 같은 시작점에서도 다른 길로 갑니다"
-      description="가로는 시간(t=4 → 0.02, 눈금 간격은 균일하지 않음), 세로는 1차원 위치 x입니다. 경로는 80 step Euler로 계산한 장난감 예시입니다(가정)."
-      ariaLabel="두 점 데이터 분포에서 reverse SDE 경로와 probability-flow ODE 경로 비교"
+      title="역방향 SDE와 확률 흐름 ODE는 같은 시작점에서도 다른 길로 간다"
+      description="가로는 시간(t=4 → 0.02, 눈금 간격은 균일하지 않음), 세로는 1차원 위치 x다. 경로는 80 step Euler로 계산한 장난감 예시다(가정)."
+      ariaLabel="두 점 데이터 분포에서 역방향 SDE 경로와 확률 흐름 ODE 경로 비교"
       scenes={SCENES}
       render={(active) => (
         <>

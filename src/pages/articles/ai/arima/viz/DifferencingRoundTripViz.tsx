@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #overview — "d번 반복한 Zt=(1−B)^dYt에 stationary ARMA를 맞추고, forecast는 누적해 원래 level로 되돌립니다."
+ * 본문 대응: #overview — "d번 반복한 Zt=(1−B)^dYt에 stationary ARMA를 맞추고, forecast는 누적해 원래 level로 되돌린다."
  * d=1 예시. 모든 숫자는 그림용 가정.
  * Y = 100, 104, 107, 112, 116 → ΔY = 4, 3, 5, 4
  * ARMA가 낸 변화량 예측(가정) = 4, 4 → level 예측 = 116+4 = 120, 120+4 = 124
@@ -16,22 +16,22 @@ const SCENES = [
   {
     label: "원 level Yₜ",
     summary: "100 → 116, 계속 오름",
-    note: "level은 시점마다 평균이 올라가므로 같은 평균·분산을 전제하는 ARMA에 바로 넣기 어렵습니다.",
+    note: "level은 시점마다 평균이 올라가므로 같은 평균·분산을 전제하는 ARMA에 바로 넣기 어렵다.",
   },
   {
     label: "차분 ΔYₜ = Yₜ − Yₜ₋₁",
     summary: "4 · 3 · 5 · 4",
-    note: "직전 값을 빼면 오르는 추세가 사라지고 매달의 증가분만 남습니다. 점 다섯 개가 증가분 네 개가 되어, 첫 시점은 차분 값이 없습니다.",
+    note: "직전 값을 빼면 오르는 추세가 사라지고 매달의 증가분만 남는다. 점 다섯 개가 증가분 네 개가 되므로 첫 시점에는 차분 값이 없다.",
   },
   {
     label: "ARMA는 증가분을 예측",
     summary: "다음 두 증가분 4 · 4 (가정)",
-    note: "ARMA가 맞추는 대상은 아래 증가분 series입니다. 예측도 증가분으로 나옵니다. 여기서 4와 4는 계산 흐름을 보이려고 정한 값입니다.",
+    note: "ARMA가 맞추는 대상은 아래 증가분 series이고, 예측도 증가분으로 나온다. 여기서 4와 4는 계산 흐름을 보이려고 정한 값이다.",
   },
   {
     label: "누적해 level로 되돌림",
     summary: "116 + 4 = 120, 120 + 4 = 124",
-    note: "마지막 관측 level 116에 예측 증가분을 차례로 더해 원래 단위의 예측을 만듭니다. 두 번째 예측은 실제 관측이 아니라 첫 번째 예측 120 위에 쌓입니다.",
+    note: "마지막 관측 level 116에 예측 증가분을 차례로 더해 원래 단위의 예측을 만든다. 두 번째 예측은 실제 관측이 아니라 첫 번째 예측 120 위에 쌓인다.",
   },
 ] as const;
 
@@ -55,8 +55,8 @@ export default function DifferencingRoundTripViz() {
   return (
     <SceneShell
       eyebrow="차분과 되돌리기"
-      title="ARMA는 증가분을 예측하고, level 예측은 그 증가분을 쌓아 만듭니다"
-      description="d=1인 경우입니다. 위는 원래 level, 아래는 직전 대비 증가분입니다. series 값과 예측 증가분은 모두 그림을 위한 가정입니다."
+      title="ARMA는 증가분을 예측하고, level 예측은 그 증가분을 쌓아 만든다"
+      description="d=1인 경우다. 위는 원래 level, 아래는 직전 대비 증가분이다. series 값과 예측 증가분은 모두 그림을 위한 가정이다."
       ariaLabel="level series를 차분하고 예측 증가분을 누적해 level 예측으로 되돌리는 과정"
       scenes={SCENES}
       render={(active) => {

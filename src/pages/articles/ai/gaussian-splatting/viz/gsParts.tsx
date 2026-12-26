@@ -1,6 +1,6 @@
 import { COLORS, type Piece } from "./gsHelpers";
 
-/** WebGL이 없을 때: 조각을 정면(x-y 평면)에서 본 타원으로 그립니다. 그리는 순서는 배열 순서입니다. */
+/** WebGL이 없을 때: 조각을 정면(x-y 평면)에서 본 타원으로 그린다. 그리는 순서는 배열 순서다. */
 export function PieceFallback({ pieces, caption }: { pieces: readonly Piece[]; caption: string }) {
   const unit = 110; // 1m ≙ 110px (viewBox 기준)
   return (

@@ -6,8 +6,8 @@ import Frontier from "./interactive-video-world-models/Frontier";
 /**
  * 키를 누르면 다음 화면이 나온다: 조작할 수 있는 영상 월드 모델 (1권 월드 모델 장)
  *
- * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 한계만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./interactive-video-world-models/viz/action-frame.shorts.ts (spec id interactive-video-world-models, 감사: node scripts/audit-short-explainer.mjs)
+ * 절마다 절 머리 그림(viz/sectionHeads.shorts.ts, 6절은 viz/forcing.shorts.ts)을 h2 바로 아래에 두고, 문단은 이유와 한계만 쓴다. 계산은 CalculationWalkthrough로 푼다.
+ * 글 머리 큰 그림: src/content/book-toc/flow/ai/articles/interactive-video-world-models.shorts.ts
  * 기준 날짜 2026-12-24. 제품·공개 조건은 이 날 발표 글·논문을 열어 확인했고 숫자는 모두 만든 쪽의 주장이다.
  * 열어서 확인(2026-12-24): Genie 4 발표 글·모델 소개 페이지, Genie 3 발표 글, GameNGen(HTML 본문), Genie 1 초록, Self Forcing 초록,
  *   Matrix-Game 3.0 초록, LingBot-World 2.0(초록·HTML 본문).

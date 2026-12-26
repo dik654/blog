@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: BudgetGate.tsx — 어느 항이 넘치는지에 따라 손잡이가 다르다 */
 const SCENES = ["두 숫자 재기", "가중치 항 초과", "activation 항 초과", "학습 대상 항 초과"] as const;
 const NOTES = [
-  "모델만 올린 직후와 한 스텝 뒤를 각각 재면 두 항이 분리됩니다.",
-  "배치를 1로 줄여도 해결되지 않습니다. 사전계산이나 양자화로 부품을 줄여야 합니다.",
-  "부품을 내려도 소용이 없습니다. checkpointing이나 배치·해상도 조정이 답입니다.",
-  "전체 미세조정 중일 때만 나타납니다. 어댑터 방식으로 바꾸면 사라집니다.",
+  "모델만 올린 직후와 한 스텝 뒤를 각각 재면 두 항이 분리된다.",
+  "배치를 1로 줄여도 해결되지 않는다. 사전계산이나 양자화로 부품을 줄여야 한다.",
+  "부품을 내려도 소용이 없다. checkpointing이나 배치·해상도 조정이 답이다.",
+  "전체 미세조정 중일 때만 나타나고, 어댑터 방식으로 바꾸면 사라진다.",
 ] as const;
 
 const W = "#6366f1";
@@ -31,9 +31,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판단 게이트"
-      title="넘치는 항이 무엇인지에 따라 손잡이가 다릅니다"
-      description="두 번 재면 세 항 중 어디가 문제인지 가려집니다."
-      note="계산값은 하한이며 실제로 들어가는지는 한 스텝 돌려 확인해야 합니다."
+      title="넘치는 항이 무엇이냐에 따라 손잡이가 다르다"
+      description="두 번 재면 세 항 중 어디가 문제인지 가려진다."
+      note="계산값은 하한이며 실제로 들어가는지는 한 스텝 돌려 확인해야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -79,7 +79,7 @@ export default function GateViz() {
               <g>
                 <rect x={20} y={150} width={440} height={26} fill="none" stroke={MUTED} strokeWidth={1} strokeDasharray="4 3" />
                 <text x={240} y={167} textAnchor="middle" fontSize={9} fill={MUTED}>
-                  {["배치를 줄여도 해결되지 않습니다", "부품을 내려도 소용이 없습니다", "어댑터 학습에서는 나타나지 않습니다"][idx]}
+                  {["배치를 줄여도 해결되지 않는다", "부품을 내려도 소용이 없다", "어댑터 학습에서는 나타나지 않는다"][idx]}
                 </text>
               </g>
             )}

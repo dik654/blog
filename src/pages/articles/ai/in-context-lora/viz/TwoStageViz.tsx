@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #applications "Identity guidance 비용을 two-stage로 나눠 감당한다" + two-stage AlgorithmBlock.
  * Stage 1: base+ID-LoRA, 매 step [기존 예측 + reference 없는 예측]. Stage 2: distilled LoRA, guidance 없음, 소수 step.
- * step 수 8·2는 가정이며 글은 "full"·"few"로만 적습니다.
+ * step 수 8·2는 가정이며 글은 "full"·"few"로만 적는다.
  */
 const STAGE1_STEPS = 8;
 const STAGE2_STEPS = 2;
@@ -14,17 +14,17 @@ const SCENES = [
   {
     label: "Stage 1 · 매 step 두 줄",
     summary: `추가 예측 ${STAGE1_STEPS}번 (가정 step 수)`,
-    note: "Stage 1은 base model + ID-LoRA로 target 해상도의 전체 denoising을 돕니다. 매 step 기존 예측에 더해 reference 없는 예측을 한 번 더 계산해야 identity delta를 만들 수 있습니다.",
+    note: "Stage 1은 base model + ID-LoRA로 target 해상도의 전체 denoising을 돈다. 매 step 기존 예측에 더해 reference 없는 예측을 한 번 더 계산해야 identity delta를 만들 수 있다.",
   },
   {
     label: "Stage 2 · 넘겨받아 짧게",
     summary: `+ ${STAGE2_STEPS} step, 추가 예측 0번`,
-    note: "Stage 2는 stage1_out을 입력으로 받아 distilled LoRA만으로 소수 step을 다듬습니다. guidance가 없으므로 reference 없는 예측도 계산하지 않습니다.",
+    note: "Stage 2는 stage1_out을 입력으로 받아 distilled LoRA만으로 소수 step을 다듬는다. guidance가 없으므로 reference 없는 예측도 계산하지 않는다.",
   },
   {
     label: "비싼 칸이 놓인 자리",
     summary: "추가 예측은 stage 1에만",
-    note: "Identity가 자리 잡은 뒤의 다듬기에는 추가 예측이 붙지 않습니다. 비싼 계산을 생성 과정 전체가 아니라 stage 1에만 두는 것이 two-stage 설계입니다.",
+    note: "identity가 자리 잡은 뒤의 다듬기에는 추가 예측이 붙지 않는다. 비싼 계산을 생성 과정 전체가 아니라 stage 1에만 두는 것이 two-stage 설계이다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function TwoStageViz() {
   return (
     <SceneShell
       eyebrow="two-stage inference"
-      title="Reference 없는 예측은 stage 1에서만 계산합니다"
-      description="세로 한 줄이 denoising step 하나이고 칸 하나가 model 예측 한 번(forward pass)입니다. 기존 예측(CFG 포함)은 한 칸으로 묶었고, step 수 8과 2는 가정입니다."
+      title="reference 없는 예측은 stage 1에서만 계산한다"
+      description="세로 한 줄이 denoising step 하나이고 칸 하나가 model 예측 한 번(forward pass)이다. 기존 예측(CFG 포함)은 한 칸으로 묶었고, step 수 8과 2는 가정이다."
       ariaLabel="stage 1의 매 step 추가 예측과 stage 2의 짧은 다듬기를 비교하는 세 장면"
       scenes={SCENES}
       render={(active) => {

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { END_HEAD_SHORT, FROZEN_HEAD_SHORT, RESULT_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +15,7 @@ export default function Followups() {
     <>
       <section id="visible-result" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 집기 성공률 20점은 어느 비교에서 나왔나</h2>
+        <ShortExplainer spec={RESULT_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             2.1 논문은 실제 로봇 팔 실험을 표 하나로 보였다. 시험은 실험실의 팔 하나로 손 뻗기, 집기, 집어서 놓기를 각각 10개 과제에서 돌린 결과다. 예측기는 공개 로봇 영상(DROID)으로 학습한 약 3억 매개변수 모델이고, 처음 보는 환경에 그대로 썼으며(저자들이 영점 시험이라 부른다) 인코더만 2.1로 바꿨다. 계획은 목표 사진과의 거리를 줄이는 방식으로 후보를 탐색하는 CEM이다.
@@ -68,6 +71,7 @@ export default function Followups() {
 
       <section id="frozen-features" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 인코더를 얼리고 예측기만 배우는 길</h2>
+        <ShortExplainer spec={FROZEN_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             붕괴를 피하는 가장 단순한 방법은 표현을 만드는 쪽이 아예 변하지 못하게 하는 것이다. DINO-WM이 이 길을 택했다. 이미 학습된 DINOv2 인코더를 얼리고, 프레임을 패치 격자(14×14칸)의 특징으로 바꾼 뒤, 그 위에서 예측기만 배운다. 행동은 MLP로 임베딩해 각 패치 벡터에 이어 붙이고, 예측기는 프레임 단위 인과 어텐션을 쓰는 약 1,900만 매개변수의 ViT다.
@@ -112,6 +116,7 @@ export default function Followups() {
 
       <section id="end-to-end" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 인코더 없이 끝까지 배우면 무엇이 남나</h2>
+        <ShortExplainer spec={END_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             반대 방향의 답이 LeWM이다. 사전학습 인코더 없이 픽셀에서 작은 인코더(약 500만 매개변수)와 예측기를 한꺼번에 배운다. 예측기 크기는 본문 3.1절이 약 1,000만, 부록이 ViT-S 기반이라 적어 두 설명이 어긋난다. 합쳐 약 1,500만 매개변수이고 GPU 한 장(L40S)에서 몇 시간이 걸린다고 저자들이 보고했다.

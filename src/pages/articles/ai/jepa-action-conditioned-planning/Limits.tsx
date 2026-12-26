@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LIMITS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,6 +25,7 @@ export default function Limits() {
     <>
       <section id="limits" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 저자들이 스스로 적은 한계 셋: 카메라, 긴 계획, 사진으로 된 목표</h2>
+        <ShortExplainer spec={LIMITS_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫째는 카메라 위치다. 예측기는 보정 정보 없이 화면만 보고 행동의 좌표축을 짐작해야 하는데, 로봇 받침이 화면에 안 보이면 이 짐작은 문제 자체가 불분명해진다. 저자들은 여러 카메라 위치를 손으로 시도해 잘 되는 곳 하나를 골라 모든 실험에 썼다고 적었다.

@@ -15,7 +15,7 @@ export default function InterpretationViz() {
   return (
     <VizFrame
       eyebrow="Claim boundary"
-      title="Residual network을 설명하는 여러 관점은 증거 수준이 다릅니다"
+      title="Residual network을 설명하는 여러 관점은 증거 수준이 다르다"
     >
       <div className="divide-y divide-border/70">
         {views.map(([name, claim, level]) => (

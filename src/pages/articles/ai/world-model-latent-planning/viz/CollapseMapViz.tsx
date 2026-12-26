@@ -14,18 +14,18 @@ const POS = [1, 0, -1] as const;
 const label = (x: number) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "0");
 
 const SCENES = [
-  { label: "구별이 남은 표현", summary: "z = x · 값 3개", note: "서로 다른 위치가 서로 다른 표현으로 갑니다. 이 글의 가정 z=x입니다." },
-  { label: "모두 0으로 보내면", summary: "z = 0 · 값 1개", note: "서로 다른 위치 −1, 0, 1을 encoder가 모두 z=0으로 바꿉니다. 표현 붕괴라고 부르는 실패입니다." },
-  { label: "그래도 예측 오차는 0", summary: "(0 − 0)² = 0", note: "predictor도 0을 내면 다음 표현의 예측 오차는 0입니다. 예측 loss만 최소화하면 이런 쉬운 해법이 생길 수 있습니다." },
-  { label: "그러나 고를 수 없습니다", summary: "네 후보 비용이 모두 0", note: "목표도 0으로 바뀌므로 네 후보의 비용이 모두 같아집니다. 앞에서 16, 4, 4, 0으로 갈렸던 차이가 사라져 어느 행동과 목표도 구별할 수 없습니다." },
+  { label: "구별이 남은 표현", summary: "z = x · 값 3개", note: "서로 다른 위치가 서로 다른 표현으로 간다. 이 글의 가정 z=x다." },
+  { label: "모두 0으로 보내면", summary: "z = 0 · 값 1개", note: "서로 다른 위치 −1, 0, 1을 encoder가 모두 z=0으로 바꾼다. 이것이 표현 붕괴라고 부르는 실패다." },
+  { label: "그래도 예측 오차는 0", summary: "(0 − 0)² = 0", note: "predictor도 0을 내면 다음 표현의 예측 오차는 0이다. 예측 loss만 최소화하면 이런 쉬운 해가 생길 수 있다." },
+  { label: "그러나 고를 수 없다", summary: "네 후보 비용이 모두 0", note: "목표도 0으로 바뀌므로 네 후보의 비용이 모두 같아진다. 앞에서 16, 4, 4, 0으로 갈렸던 차이가 사라져 어떤 행동과 목표도 구별할 수 없다." },
 ] as const;
 
 export default function CollapseMapViz() {
   return (
     <SceneShell
       eyebrow="표현 붕괴"
-      title="모든 위치가 같은 표현이 되면 오차는 0이어도 고를 것이 없습니다"
-      description="왼쪽은 실제 위치, 오른쪽은 encoder가 만든 표현 z입니다. 위치와 비용은 이 글의 1차원 가정입니다."
+      title="모든 위치가 같은 표현이 되면 오차는 0이어도 고를 것이 없다"
+      description="왼쪽은 실제 위치, 오른쪽은 encoder가 만든 표현 z다. 위치와 비용은 이 글의 1차원 가정이다."
       ariaLabel="위치를 표현으로 옮기는 대응과 표현 붕괴 시 비용이 사라지는 과정"
       scenes={SCENES}
       render={(active) => {

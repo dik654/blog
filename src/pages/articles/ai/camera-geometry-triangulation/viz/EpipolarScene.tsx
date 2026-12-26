@@ -51,9 +51,9 @@ interface EpiScene extends ShellScene {
 }
 
 const SCENES: readonly EpiScene[] = [
-  { label: "왼쪽 광선", summary: "깊이를 모름", candidates: false, projected: false, note: "왼쪽 사진의 픽셀 하나는 카메라에서 나가는 광선 하나입니다. 점이 이 광선 위 어디에 있는지는 사진이 말해 주지 않습니다." },
-  { label: "후보 점", summary: "광선 위 셋", candidates: true, projected: false, note: "깊이가 다른 세 후보 점이 모두 왼쪽 사진에서는 같은 픽셀입니다." },
-  { label: "오른쪽 사진", summary: "같은 높이의 줄", candidates: true, projected: true, note: "후보 점을 오른쪽 카메라로 찍으면 평면 위 같은 높이의 줄 위에 가로로 늘어섭니다. 대응점은 이 줄 위에서만 찾으면 됩니다." },
+  { label: "왼쪽 광선", summary: "깊이를 모름", candidates: false, projected: false, note: "왼쪽 사진의 픽셀 하나는 카메라에서 나가는 광선 하나다. 점이 이 광선 위 어디에 있는지는 사진이 말해 주지 않는다." },
+  { label: "후보 점", summary: "광선 위 셋", candidates: true, projected: false, note: "깊이가 다른 세 후보 점이 모두 왼쪽 사진에서는 같은 픽셀이다." },
+  { label: "오른쪽 사진", summary: "같은 높이의 줄", candidates: true, projected: true, note: "후보 점을 오른쪽 카메라로 찍으면 평면 위 같은 높이의 줄 위에 가로로 늘어선다. 대응점은 이 줄 위에서만 찾으면 된다." },
 ];
 
 function build(THREE: Three, root: Group, scene: EpiScene) {
@@ -108,7 +108,7 @@ export default function EpipolarScene() {
     <SceneShell
       eyebrow="3D 그림"
       title="왼쪽 픽셀 하나가 오른쪽 사진에 그리는 줄"
-      description="가로로 끌면 돌아갑니다. 간격과 각도는 보이도록 키운 값이고, 두 카메라는 나란합니다."
+      description="가로로 끌면 돌아간다. 간격과 각도는 보이도록 키운 값이고, 두 카메라는 나란하다."
       ariaLabel="왼쪽 카메라의 광선 위 후보 점들이 오른쪽 카메라 영상 평면에서 한 줄 위에 놓이는 3차원 그림"
       scenes={SCENES}
       render={(active) => {

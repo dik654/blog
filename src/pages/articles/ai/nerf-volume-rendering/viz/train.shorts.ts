@@ -11,7 +11,7 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "사진",
-      title: "재료는 이 장면의 사진과 포즈뿐입니다",
+      title: "재료는 이 장면의 사진과 포즈뿐이다",
       subtitle: "포즈가 알려진 사진 수십~수백 장",
       diagram: {
         nodes: [
@@ -22,13 +22,13 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
         edges: [{ from: "pose", to: "photos" }],
         highlight: ["photos"],
       },
-      takeaway: "사진들이 **이 장면**의 데이터셋 전부입니다",
-      narration: "포즈가 알려진 사진들 수십에서 수백 장이 재료입니다. 다른 장면의 데이터는 쓰지 않습니다.",
+      takeaway: "사진들이 **이 장면**의 데이터셋 전부다",
+      narration: "포즈가 알려진 사진들 수십에서 수백 장이 재료다. 다른 장면의 데이터는 쓰지 않는다.",
       mentions: ["사진들"],
     },
     {
       label: "광선",
-      title: "한 스텝에 픽셀 4096개를 무작위로 뽑습니다",
+      title: "한 스텝에 픽셀 4096개를 무작위로 뽑는다",
       subtitle: "논문 설정",
       diagram: {
         nodes: [
@@ -40,13 +40,13 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "photos", to: "rays", kind: "request" }],
         highlight: ["rays"],
       },
-      takeaway: "사진 전체가 아니라 **광선 4096개**로 배웁니다",
-      narration: "학습 사진들에서 픽셀 4096개를 무작위로 뽑고, 픽셀마다 그 픽셀을 지나는 광선 4096개를 만듭니다.",
+      takeaway: "사진 전체가 아니라 **광선 4096개**로 배운다",
+      narration: "학습 사진들에서 픽셀 4096개를 무작위로 뽑고, 픽셀마다 그 픽셀을 지나는 광선을 만들어 모두 4096개가 된다.",
       mentions: ["사진들", "광선 4096개"],
     },
     {
       label: "렌더",
-      title: "지금의 망으로 그 광선들의 색을 그립니다",
+      title: "지금의 망으로 그 광선들의 색을 그린다",
       subtitle: "표본마다 망에 묻고 가중치로 합성",
       diagram: {
         nodes: [
@@ -58,13 +58,13 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "rays", to: "render", kind: "payload" }],
         highlight: ["render"],
       },
-      takeaway: "렌더 과정이 전부 **미분 가능**합니다",
-      narration: "광선 4096개마다 표본 위치를 망에 묻고 앞 글의 합성식으로 섞어 렌더한 색을 얻습니다. 이 계산이 모두 미분 가능해야 학습이 됩니다.",
+      takeaway: "렌더 과정이 전부 **미분 가능**하다",
+      narration: "광선 4096개마다 표본 위치를 망에 묻고 앞 절의 합성식으로 섞어 렌더한 색을 얻는다. 이 계산이 모두 미분 가능해야 학습이 된다.",
       mentions: ["광선 4096개", "렌더한 색"],
     },
     {
       label: "비교",
-      title: "실제 픽셀과의 제곱 오차가 손실입니다",
+      title: "실제 픽셀과의 제곱 오차가 손실이다",
       subtitle: "렌더한 색 ↔ 사진의 색",
       diagram: {
         nodes: [
@@ -78,13 +78,13 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "real", to: "loss", kind: "payload" }],
         highlight: ["real", "loss"],
       },
-      takeaway: "정답은 **사진의 픽셀**, 손실은 제곱 오차입니다",
-      narration: "렌더한 색과 사진의 실제 색의 차이인 제곱 오차를 손실로 삼습니다. 정답이 사진 자체라서 별도의 3D 정답이 필요 없습니다.",
+      takeaway: "정답은 **사진의 픽셀**이고 손실은 제곱 오차다",
+      narration: "렌더한 색과 사진의 실제 색의 차이인 제곱 오차를 손실로 삼는다. 정답이 사진 자체라서 별도의 3D 정답이 필요 없다.",
       mentions: ["렌더한 색", "실제 색", "제곱 오차"],
     },
     {
       label: "갱신",
-      title: "오차를 역전파해 망의 가중치를 고칩니다",
+      title: "오차를 역전파해 망의 가중치를 고친다",
       subtitle: "10만~30만 번 반복, 1~2일",
       diagram: {
         nodes: [
@@ -96,8 +96,8 @@ export const NERF_TRAIN_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "loss", to: "upd", kind: "request" }],
         highlight: ["upd"],
       },
-      takeaway: "학습이 끝난 망은 **그 장면만** 압니다",
-      narration: "제곱 오차를 거꾸로 전달해 가중치 갱신으로 망을 고치는 과정을 10만에서 30만 번 반복합니다. 논문은 V100 한 장으로 1에서 2일이 걸렸다고 보고했습니다.",
+      takeaway: "학습이 끝난 망은 **그 장면만** 안다",
+      narration: "제곱 오차를 거꾸로 전달해 가중치 갱신으로 망을 고치는 과정을 10만에서 30만 번 반복한다. 논문은 V100 한 장으로 1에서 2일이 걸렸다고 보고했다.",
       mentions: ["제곱 오차", "가중치 갱신"],
     },
   ],

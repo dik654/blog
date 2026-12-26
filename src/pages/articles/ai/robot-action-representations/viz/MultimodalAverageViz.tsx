@@ -18,17 +18,17 @@ const SCENES = [
   {
     label: "정답이 두 갈래",
     summary: "왼쪽으로 돌기 · 오른쪽으로 돌기",
-    note: "같은 장면에서 컵을 왼쪽으로 돌아 잡는 action과 오른쪽으로 돌아 잡는 action이 둘 다 그럴듯합니다. 두 회색 경로가 그 두 정답입니다(경로 모양은 가정).",
+    note: "같은 장면에서 컵을 왼쪽으로 돌아 잡는 action도, 오른쪽으로 돌아 잡는 action도 그럴듯하다. 두 회색 경로가 그 두 정답이다(경로 모양은 가정).",
   },
   {
     label: "Regression: 평균 하나",
     summary: "(왼쪽 + 오른쪽) ÷ 2",
-    note: "Action 값 하나를 직접 맞히는 regression policy는 두 정답의 평균을 냅니다. 점마다 평균하면 가운데 경로가 되는데, 이 경로는 어느 시연에도 없고 컵 쪽으로 곧장 갑니다. 글이 말하는 '어색한 action'입니다.",
+    note: "Action 값 하나를 직접 맞히는 regression policy는 두 정답의 평균을 낸다. 점마다 평균하면 가운데 경로가 되는데, 이 경로는 어느 시연에도 없고 컵 쪽으로 곧장 간다. 본문이 말하는 '어색한 action'이 바로 이것이다.",
   },
   {
     label: "Diffusion·flow: 표본 하나",
     summary: "뽑을 때마다 한 갈래 쪽 action",
-    note: "Diffusion Policy와 π0의 flow head는 평균 대신 조건부 분포(같은 관측에서 나올 수 있는 action들의 분포)에서 표본을 뽑습니다. 표본 하나는 두 갈래 가운데 한쪽을 따릅니다. 어느 쪽이 얼마나 자주 나오는지는 이 그림이 정하지 않습니다.",
+    note: "Diffusion Policy와 π0의 flow head는 평균 대신 조건부 분포(같은 관측에서 나올 수 있는 action들의 분포)에서 표본을 뽑는다. 표본 하나는 두 갈래 가운데 한쪽을 따른다. 어느 쪽이 얼마나 자주 나오는지는 이 그림이 정하지 않는다.",
   },
 ] as const;
 
@@ -36,9 +36,9 @@ export default function MultimodalAverageViz() {
   return (
     <SceneShell
       eyebrow="평균 vs 표본"
-      title="두 정답의 평균은 어느 정답도 아닙니다"
-      description="작업대를 위에서 내려다본 그림입니다. Regression은 정답 값 하나를 직접 맞히는 방식, 표본은 분포에서 하나를 뽑아 낸 action입니다."
-      note="경로 모양과 위치는 설명용 가정입니다. Action chunk 하나를 손끝 경로 하나로 줄여 그렸습니다."
+      title="두 정답의 평균은 어느 정답도 아니다"
+      description="작업대를 위에서 내려다본 그림이다. Regression은 정답 값 하나를 직접 맞히는 방식이고, 표본은 분포에서 하나를 뽑아 낸 action이다."
+      note="경로 모양과 위치는 설명용 가정이다. Action chunk 하나를 손끝 경로 하나로 줄여 그렸다."
       ariaLabel="컵을 왼쪽 또는 오른쪽으로 돌아 잡는 두 정답, 그 평균 경로, 분포에서 뽑은 표본 경로"
       scenes={SCENES}
       render={(active) => (

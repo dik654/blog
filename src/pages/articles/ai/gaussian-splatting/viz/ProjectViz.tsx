@@ -15,9 +15,9 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "5m", depth: 5, px: "60 × 20 px", note: "깊이 5m에서 원반의 퍼짐 0.30m와 0.10m가 f·σ/D = 1000 × 0.30 / 5 = 60px, 20px의 타원이 됩니다." },
-  { label: "10m", depth: 10, px: "30 × 10 px", note: "두 배 멀리 보내면 같은 타원이 절반 크기입니다. 넓이는 4분의 1이라 덮는 픽셀이 확 줄어듭니다." },
-  { label: "2.5m", depth: 2.5, px: "120 × 40 px", note: "가까이 오면 타원이 두 배로 커져 넓이가 4배입니다. 가까운 조각이 타일과 정렬 비용을 더 많이 쓰는 이유입니다." },
+  { label: "5m", depth: 5, px: "60 × 20 px", note: "깊이 5m에서 원반의 퍼짐 0.30m와 0.10m가 f·σ/D = 1000 × 0.30 / 5 = 60px, 20px의 타원이 된다." },
+  { label: "10m", depth: 10, px: "30 × 10 px", note: "두 배 멀리 보내면 같은 타원이 절반 크기가 된다. 넓이는 4분의 1이라 덮는 픽셀이 확 줄어든다." },
+  { label: "2.5m", depth: 2.5, px: "120 × 40 px", note: "가까이 오면 타원이 두 배로 커져 넓이가 4배가 된다. 가까운 조각이 타일과 정렬 비용을 더 많이 쓰는 이유다." },
 ];
 
 const APEX: Vec3 = [-1.6, 0, 0];
@@ -32,7 +32,7 @@ function ellipse(cx: number, a: number, b: number): Vec3[] {
 
 function labelsFor(scene: Scene): readonly Scene3DLabel[] {
   return [
-    // 카메라는 왼쪽 아래, 영상 평면은 위, 깊이는 맨 아래로 세 단에 나눠 놓아 2.5m에서도 서로 겹치지 않습니다.
+    // 카메라는 왼쪽 아래, 영상 평면은 위, 깊이는 맨 아래로 세 단에 나눠 놓아 2.5m에서도 서로 겹치지 않는다.
     { text: "카메라", at: [APEX[0] - 0.1, -0.4, 0] },
     { text: `영상 평면 ${scene.px}`, at: [APEX[0] + PLANE + 0.4, 1.25, 0], tone: "accent" },
     { text: `깊이 ${scene.depth}m`, at: [APEX[0] + scene.depth * 0.3, -1.05, 0] },
@@ -59,9 +59,9 @@ export default function ProjectViz() {
   return (
     <SceneShell
       eyebrow="3D · 던져 붙이기"
-      title="같은 조각이 멀어지면 화면 타원이 작아집니다"
-      description="왼쪽 꼭짓점이 카메라이고 가운데 얇은 틀이 영상 평면입니다. 오른쪽 파란 원반이 3D 조각입니다."
-      note="초점 거리 1000px와 원반의 퍼짐은 설명용 가정입니다. 그림의 거리 배율은 깊이 1m를 0.3 단위로 줄였습니다."
+      title="같은 조각이 멀어지면 화면 타원이 작아진다"
+      description="왼쪽 꼭짓점이 카메라이고 가운데 얇은 틀이 영상 평면이다. 오른쪽 파란 원반이 3D 조각이다."
+      note="초점 거리 1000px와 원반의 퍼짐은 설명용 가정이다. 그림의 거리 배율은 깊이 1m를 0.3 단위로 줄였다."
       ariaLabel="3D 원반이 영상 평면에 타원으로 투영되는 모습"
       scenes={SCENES.map((s) => ({ label: s.label, summary: s.px, note: s.note }))}
       render={(active) => {

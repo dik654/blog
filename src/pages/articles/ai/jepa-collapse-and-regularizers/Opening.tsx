@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_COLLAPSE_SHORT } from "./viz/collapse.shorts";
+import { TABLE_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -18,6 +19,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 손실이 0.000까지 내려갔는데 표현이 쓸모없다</h2>
+        <ShortExplainer spec={JEPA_COLLAPSE_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             가린 조각의 표현을 맞히는 모델을 학습시키다 보면 손실 곡선이 한 시간 만에 0.000 근처로 떨어지는 날이 있다. 성공처럼 보이지만 이 표현으로 선형 분류기를 얹어 보면 정확도가 찍어 맞히는 수준이고, 어떤 조각을 넣어도 인코더가 내놓는 벡터가 거의 같다.
@@ -29,7 +31,6 @@ export default function Opening() {
             왜 가린 조각을 픽셀이 아니라 표현으로 맞히게 하는지, 상자 넷이 어떻게 이어지는지는 <Link to="/cs/ai/jepa-predict-representations">이 묶음의 첫 글</Link>이 다룬다. 그 구조의 가장 큰 함정인 붕괴가 왜 생기고 무엇으로 막히는지가 이 글의 몫이다. 붕괴가 손실 0이라는 사실은 <Link to="/cs/ai/world-model-latent-planning#comparison">월드모델 계획</Link>의 9절에서 예 하나로 이미 봤으므로, 여기서는 그 예를 작은 표로 넓혀 센다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_COLLAPSE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             순서는 이렇다. 먼저 붕괴가 왜 손실로는 최고의 해인지 네 조각짜리 표로 확인한다. 그다음 막는 방법을 신호별로 나눠 느린 복사본 교사, 분산·공분산 규제, 분포 규제, 인코더 고정을 차례로 본다. 끝에서 방법별 비용과, 막아지는 이유를 어디까지 증명했는지를 가른다.
@@ -42,6 +43,7 @@ export default function Opening() {
 
       <section id="collapse-table" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 네 조각으로 직접 세어 보는 오차 0</h2>
+        <ShortExplainer spec={TABLE_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             가장 작은 경우로 확인한다(설명용 가정). 가린 조각 네 개가 있고, 표현은 2차원이며, 학습이 잘된 인코더가 목표 표현을 아래 표의 두 번째 열처럼 만들었다고 하자. 예측기가 낸 값은 세 번째 열이다.

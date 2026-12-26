@@ -37,14 +37,14 @@ const SCENES = [
     summary: "ACF 서서히 감소 · PACF lag 1 뒤 0",
     acf: AR_ACF,
     pacf: AR_PACF,
-    note: "ACF는 0.6, 0.36, 0.22처럼 서서히 줄어듭니다. lag 2의 상관은 lag 1을 거쳐 전파된 몫이기 때문입니다. 그 중간 경로를 빼는 PACF는 lag 1에만 값이 있고 그 뒤로 0이라, p=1에서 끊깁니다.",
+    note: "ACF는 0.6, 0.36, 0.22처럼 서서히 줄어든다. lag 2의 상관은 lag 1을 거쳐 전파된 몫이기 때문이다. 그 중간 경로를 빼는 PACF는 lag 1에만 값이 있고 그 뒤로 0이라, p=1에서 끊긴다.",
   },
   {
     label: "MA(1), θ₁=0.6 (가정)",
     summary: "ACF lag 1 뒤 0 · PACF 부호 바꾸며 감소",
     acf: MA_ACF,
     pacf: MA_PACF,
-    note: "MA(1)은 lag 1만 충격을 공유하므로 ACF가 0.44 하나 뒤에 0으로 끊깁니다(q=1). 반대로 PACF는 0.44, −0.24, 0.14처럼 줄어들며 꼬리를 남깁니다. AR과 역할이 뒤바뀐 모양입니다.",
+    note: "MA(1)은 lag 1만 충격을 공유하므로 ACF가 0.44 하나 뒤에 0으로 끊긴다(q=1). 반대로 PACF는 0.44, −0.24, 0.14처럼 줄어들며 꼬리를 남긴다. AR과 역할이 뒤바뀐 모양이다.",
   },
 ] as const;
 
@@ -103,8 +103,8 @@ export default function AcfPacfViz() {
   return (
     <SceneShell
       eyebrow="ACF · PACF 모양"
-      title="AR은 PACF에서, MA는 ACF에서 끊깁니다"
-      description="ACF(autocorrelation function)는 lag k 떨어진 두 값의 전체 상관이고, PACF(partial ACF)는 그 사이 lag들의 선형 영향을 뺀 직접 상관입니다. 가로축은 lag 1–6, 막대는 무한 표본 이론값이며 계수 0.6은 가정입니다. 유한 표본·계절성·ARMA 혼합에서는 이렇게 선명하게 끊기지 않습니다."
+      title="AR은 PACF에서, MA는 ACF에서 끊긴다"
+      description="ACF(autocorrelation function)는 lag k 떨어진 두 값의 전체 상관이고, PACF(partial ACF)는 그 사이 lag들의 선형 영향을 뺀 직접 상관이다. 가로축은 lag 1–6, 막대는 무한 표본 이론값이며 계수 0.6은 가정이다. 유한 표본·계절성·ARMA 혼합에서는 이렇게 선명하게 끊기지 않는다."
       ariaLabel="AR(1)과 MA(1)의 이론 ACF와 PACF 비교"
       scenes={SCENES}
       render={(active) => {

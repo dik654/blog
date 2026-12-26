@@ -22,7 +22,7 @@ const SCENES: readonly {
   {
     label: "같은 session",
     summary: "state를 이어서 갱신",
-    note: "같은 entity·session의 다음 event라면 저장된 hidden·cell state에서 이어서 계산하고, 마지막 event time을 갱신합니다.",
+    note: "같은 entity·session의 다음 event라면 저장된 hidden·cell state에서 이어서 계산하고, 마지막 event time을 갱신한다.",
     event: "A의 다음 event",
     action: "이어 씀",
     before: { key: "A · s1", state: "직전 h · c", revision: "r1", place: "replica 1" },
@@ -32,7 +32,7 @@ const SCENES: readonly {
   {
     label: "Session 종료 · 긴 gap",
     summary: "명시적으로 reset",
-    note: "Session이 끝났거나 event 사이 gap이 길면 이전 state를 이어 쓰지 않고 명시적으로 reset한 뒤 새 session을 시작합니다.",
+    note: "Session이 끝났거나 event 사이 gap이 길면 이전 state를 이어 쓰지 않고 명시적으로 reset한 뒤 새 session을 시작한다.",
     event: "session 종료 / 긴 gap",
     action: "reset",
     before: { key: "A · s1", state: "직전 h · c", revision: "r1", place: "replica 1" },
@@ -42,7 +42,7 @@ const SCENES: readonly {
   {
     label: "Entity 변경",
     summary: "A의 state를 B에 넘기지 않음",
-    note: "다른 entity의 event가 오면 key가 바뀝니다. A의 state를 B 계산에 쓰지 않고 reset합니다. Test에서는 A state를 B에 일부러 주입해 output과 audit receipt가 예상대로 실패하는지 봅니다.",
+    note: "다른 entity의 event가 오면 key가 바뀐다. A의 state를 B 계산에 쓰지 않고 reset한다. Test에서는 A state를 B에 일부러 주입해 output과 audit receipt가 예상대로 실패하는지 본다.",
     event: "B의 event",
     action: "reset",
     before: { key: "A · s1", state: "A의 h · c", revision: "r1", place: "replica 1" },
@@ -52,7 +52,7 @@ const SCENES: readonly {
   {
     label: "Model 교체",
     summary: "revision이 바뀌면 reset",
-    note: "Model revision이 바뀌면 이전 revision이 만든 state를 새 model에 넣지 않고 reset합니다. Test에서는 stale revision의 state를 읽게 해 실패하는지 봅니다.",
+    note: "Model revision이 바뀌면 이전 revision이 만든 state를 새 model에 넣지 않고 reset한다. Test에서는 stale revision의 state를 읽게 해 실패하는지 본다.",
     event: "model r1 → r2",
     action: "reset",
     before: { key: "A · s1", state: "r1이 만든 h · c", revision: "r1", place: "replica 1" },
@@ -62,7 +62,7 @@ const SCENES: readonly {
   {
     label: "Replica migration",
     summary: "같은 version을 한 번만 handoff",
-    note: "Replica를 옮길 때는 같은 revision의 state를 정확히 한 번 넘깁니다. Test에서는 handoff가 두 번 되거나 빠지는 경우를 만들어 실패하는지 봅니다.",
+    note: "Replica를 옮길 때는 같은 revision의 state를 정확히 한 번 넘긴다. Test에서는 handoff가 두 번 되거나 빠지는 경우를 만들어 실패하는지 본다.",
     event: "replica 1 → 2",
     action: "handoff 1회",
     before: { key: "A · s1", state: "직전 h · c", revision: "r1", place: "replica 1" },
@@ -102,8 +102,8 @@ export default function StateLifetimeViz() {
   return (
     <SceneShell
       eyebrow="State의 소유자와 수명"
-      title="저장된 state는 key와 revision이 맞을 때만 이어 씁니다"
-      description="가운데 열이 event 전, 오른쪽 열이 event 뒤의 저장 기록입니다. 바뀐 칸은 굵게 표시합니다. 마지막 event time도 함께 저장하지만 그림에서는 생략했습니다. A·B, s1·s2, r1·r2는 설명용 이름입니다(가정)."
+      title="저장된 state는 key와 revision이 맞을 때만 이어 쓴다"
+      description="가운데 열이 event 전, 오른쪽 열이 event 뒤의 저장 기록이다. 바뀐 칸은 굵게 표시한다. 마지막 event time도 함께 저장하지만 그림에서는 생략했다. A·B, s1·s2, r1·r2는 설명용 이름이다(가정)."
       ariaLabel="stateful LSTM serving에서 event 종류별로 state를 이어 쓰거나 reset하는 규칙"
       scenes={SCENES}
       render={(active) => (

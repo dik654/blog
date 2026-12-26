@@ -12,9 +12,9 @@ const tokens = (p: number) => perAxis(p) * perAxis(p);
 const pairs = (p: number) => tokens(p) * tokens(p);
 
 const SCENES = [
-  { label: "2×2 patch", summary: "32 × 32 = 1,024 token", note: "64칸을 2칸씩 묶으면 한 축에 32개, 두 축을 곱해 1,024개의 token이 됩니다. 칠한 작은 사각형 하나가 token 하나이며 latent 2×2칸을 담습니다." },
-  { label: "4×4 patch", summary: "16 × 16 = 256 token", note: "patch 한 변을 4로 키우면 한 축에 16개, 전체 256개로 줄어듭니다. 대신 칠한 사각형처럼 token 하나가 latent 4×4칸을 한꺼번에 뭉칩니다." },
-  { label: "attention pair", summary: "2배 → 4배 → 16배", note: "dense self-attention은 모든 token 쌍(N²)을 봅니다. patch 한 변이 4에서 2로 절반이 되면 한 축 token은 2배, 전체 token은 4배, token 쌍은 16배가 됩니다(같은 d·dense global attention 가정)." },
+  { label: "2×2 patch", summary: "32 × 32 = 1,024 token", note: "64칸을 2칸씩 묶으면 한 축에 32개, 두 축을 곱해 1,024개의 token이 된다. 칠한 작은 사각형 하나가 token 하나이고 latent 2×2칸을 담는다." },
+  { label: "4×4 patch", summary: "16 × 16 = 256 token", note: "patch 한 변을 4로 키우면 한 축에 16개, 전체 256개로 줄어든다. 대신 칠한 사각형처럼 token 하나가 latent 4×4칸을 한꺼번에 뭉친다." },
+  { label: "attention pair", summary: "2배 → 4배 → 16배", note: "dense self-attention은 모든 token 쌍(N²)을 본다. patch 한 변이 4에서 2로 절반이 되면 한 축의 token은 2배, 전체 token은 4배, token 쌍은 16배가 된다(같은 d·dense global attention 가정)." },
 ] as const;
 
 const GRID = 136;
@@ -55,8 +55,8 @@ export default function PatchTokenGridViz() {
   return (
     <SceneShell
       eyebrow="Patch와 token 수"
-      title="Patch 한 변이 절반이 되면 token은 4배, token 쌍은 16배가 됩니다"
-      description="두 정사각형은 모두 같은 64×64 latent입니다. 선으로 나뉜 작은 사각형 하나가 Transformer token 하나가 되고, 파란 칸은 token 하나가 덮는 넓이입니다."
+      title="patch 한 변이 절반이 되면 token은 4배, token 쌍은 16배가 된다"
+      description="두 정사각형은 모두 같은 64×64 latent다. 선으로 나뉜 작은 사각형 하나가 Transformer token 하나가 되고, 파란 칸은 token 하나가 덮는 넓이다."
       ariaLabel="64×64 latent를 2×2와 4×4 patch로 잘랐을 때 token 수와 attention pair 수 비교"
       scenes={SCENES}
       render={(active) => (

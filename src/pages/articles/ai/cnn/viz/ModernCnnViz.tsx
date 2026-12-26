@@ -120,40 +120,40 @@ export const CnnOperatorViz = () => (
   <CnnSceneViz
     id="cnn-operator-modern"
     eyebrow="지역 계산"
-    title="한 칸의 계산을 확인한 뒤 같은 규칙을 전체 격자에 옮깁니다"
-    description="2×2 숫자 예제에서 입력 좌표, 곱셈, kernel 공유, 출력 크기를 차례로 추적합니다."
+    title="한 칸의 계산을 확인한 뒤 같은 규칙을 전체 격자에 옮긴다"
+    description="2×2 숫자 예제에서 입력 좌표, 곱셈, kernel 공유, 출력 크기를 차례로 추적한다."
     scenes={[
       {
         label: "좌표",
-        title: "이미지를 채널·행·열 좌표가 있는 tensor로 읽습니다",
+        title: "이미지를 채널·행·열 좌표가 있는 tensor로 읽는다",
         input: "X[1, 1, 3, 3]",
-        operation: "layout을 NCHW로 고정하고 왼쪽 위 2×2 창을 선택합니다.",
+        operation: "layout을 NCHW로 고정하고 왼쪽 위 2×2 창을 고른다.",
         output: "patch = [[1,2],[3,4]]",
-        note: "같은 숫자 배열도 축 순서가 다르면 다른 위치와 채널을 뜻합니다.",
+        note: "같은 숫자 배열도 축 순서가 다르면 다른 위치와 채널을 뜻한다.",
       },
       {
         label: "한 칸",
-        title: "같은 위치끼리 곱한 네 값을 더합니다",
+        title: "같은 위치끼리 곱한 네 값을 더한다",
         input: "patch [[1,2],[3,4]] · W [[1,0],[0,−1]]",
         operation: "1×1 + 2×0 + 3×0 + 4×(−1)",
         output: "Y[0,0] = −3",
-        note: "일반적인 딥러닝 라이브러리는 kernel을 뒤집지 않는 cross-correlation을 계산합니다.",
+        note: "일반적인 딥러닝 라이브러리는 kernel을 뒤집지 않는 cross-correlation을 계산한다.",
       },
       {
         label: "공유",
-        title: "같은 kernel을 오른쪽과 아래로 옮겨 모든 시작점을 계산합니다",
+        title: "같은 kernel을 오른쪽과 아래로 옮겨 모든 시작점을 계산한다",
         input: "같은 W · 네 개의 2×2 patch",
-        operation: "위치마다 새 weight를 만들지 않고 W를 그대로 재사용합니다.",
+        operation: "위치마다 새 weight를 만들지 않고 W를 그대로 재사용한다.",
         output: "feature map Y[1, 1, 2, 2]",
-        note: "입력 해상도는 계산 횟수를 바꾸지만 이 kernel의 parameter 수는 바꾸지 않습니다.",
+        note: "입력 해상도는 계산 횟수를 바꾸지만 이 kernel의 parameter 수는 바꾸지 않는다.",
       },
       {
         label: "크기",
-        title: "Padding 뒤 kernel을 놓을 수 있는 시작점 수를 셉니다",
+        title: "Padding 뒤 kernel을 놓을 수 있는 시작점 수를 센다",
         input: "H=7 · K=3 · P=1 · S=2 · D=1",
         operation: "span=3, room=7+2−3=6, floor(6/2)+1",
         output: "Hout = 4",
-        note: "Output shape는 이름이 아니라 padding·stride·dilation 수치로 결정됩니다.",
+        note: "Output shape는 이름이 아니라 padding·stride·dilation 수치로 정해진다.",
       },
     ]}
   />
@@ -206,40 +206,40 @@ export const ReceptiveFieldViz = () => (
   <CnnSceneViz
     id="cnn-receptive-modern"
     eyebrow="연결 범위"
-    title="위 unit 하나에서 원본 입력까지 계산선을 거꾸로 따라갑니다"
-    description="3×3 layer 세 개의 3→5→7 누적과 실제 영향, dilation의 빈 좌표를 구분합니다."
+    title="위 unit 하나에서 원본 입력까지 계산선을 거꾸로 따라간다"
+    description="3×3 layer 세 개의 3→5→7 누적과 실제 영향, dilation의 빈 좌표를 구분한다."
     scenes={[
       {
         label: "한 층",
-        title: "3×3 layer 하나는 원본의 3×3 범위와 연결됩니다",
+        title: "3×3 layer 하나는 원본의 3×3 범위와 연결된다",
         input: "j₀=1 · r₀=1 · k₁=3",
         operation: "r₁ = 1 + (3−1)×1",
         output: "j₁=1 · r₁=3",
-        note: "이 값은 계산 graph에서 닿을 수 있는 이론상 범위입니다.",
+        note: "이 값은 계산 graph에서 닿을 수 있는 이론상 범위이다.",
       },
       {
         label: "누적",
-        title: "Stride 1의 3×3 layer를 쌓으면 한 축이 3→5→7로 넓어집니다",
+        title: "Stride 1의 3×3 layer를 쌓으면 한 축이 3→5→7로 넓어진다",
         input: "r₁=3 · 같은 k=3 layer 두 개 추가",
-        operation: "매 layer마다 (3−1)×j = 2를 더합니다.",
+        operation: "매 layer마다 (3−1)×j = 2를 더한다.",
         output: "r₂=5 · r₃=7",
-        note: "2차원에서는 마지막 unit 하나가 원본의 7×7 주소 범위와 연결됩니다.",
+        note: "2차원에서는 마지막 unit 하나가 원본의 7×7 주소 범위와 연결된다.",
       },
       {
         label: "실제 영향",
-        title: "연결된 7×7 전체가 같은 세기로 쓰이는지는 따로 측정합니다",
+        title: "연결된 7×7 전체가 같은 세기로 쓰이는지는 따로 측정해야 안다",
         input: "고정 checkpoint · sample · output scalar y",
-        operation: "pixel별 |∂y/∂xᵢⱼ| 또는 perturbation을 계산합니다.",
+        operation: "pixel별 |∂y/∂xᵢⱼ| 또는 perturbation을 계산한다.",
         output: "sample별 influence heatmap",
-        note: "Effective receptive field는 모델과 입력에 따라 달라지는 측정값입니다.",
+        note: "Effective receptive field는 모델과 입력에 따라 달라지는 측정값이다.",
       },
       {
         label: "Dilation",
-        title: "세 tap의 간격을 벌리면 0·2·4를 읽어 span 5를 만듭니다",
+        title: "세 tap의 간격을 벌리면 0·2·4를 읽어 span 5를 만든다",
         input: "k=3 · d=2 · taps=3",
         operation: "span = d(k−1)+1 = 5",
         output: "읽음 {0,2,4} · 건너뜀 {1,3}",
-        note: "Parameter 수를 늘리지 않고 범위를 넓히지만 연속 다섯 좌표를 모두 읽는 dense kernel은 아닙니다.",
+        note: "Parameter 수를 늘리지 않고 범위를 넓히지만 연속 다섯 좌표를 모두 읽는 dense kernel은 아니다.",
       },
     ]}
   />
@@ -292,40 +292,40 @@ export const VisionTaskViz = () => (
   <CnnSceneViz
     id="cnn-task-modern"
     eyebrow="출력 좌표"
-    title="무엇 하나를 답할지 정하면 남겨야 할 공간 정보가 달라집니다"
-    description="같은 image feature에서 image·object·pixel·output image 단위의 결과를 비교합니다."
+    title="무엇 하나를 답할지 정하면 남겨야 할 공간 정보가 달라진다"
+    description="같은 image feature에서 image·object·pixel·output image 단위의 결과를 비교한다."
     scenes={[
       {
         label: "분류",
-        title: "사진 한 장에 이름 하나를 붙이면 공간축을 모을 수 있습니다",
+        title: "사진 한 장에 이름 하나를 붙이면 공간축을 모을 수 있다",
         input: "F [B,C,H,W]",
-        operation: "H·W를 global pooling하고 class head를 적용합니다.",
+        operation: "H·W를 global pooling하고 class head를 적용한다.",
         output: "Ycls [B,Ccls]",
-        note: "위치 세부 정보를 버리는 대신 입력 크기와 무관한 image-level vector를 만듭니다.",
+        note: "위치 세부 정보를 버리는 대신 입력 크기와 무관한 image-level vector를 만든다.",
       },
       {
         label: "탐지",
-        title: "물체마다 class와 원본 좌표계의 상자를 함께 냅니다",
+        title: "물체마다 class와 원본 좌표계의 상자를 함께 낸다",
         input: "multi-scale features",
-        operation: "K개 후보마다 class와 x·y·w·h를 예측합니다.",
+        operation: "K개 후보마다 class와 x·y·w·h를 예측한다.",
         output: "Ydet [B,K,Ccls+4]",
-        note: "작은 물체는 낮은 output stride의 높은 해상도 feature를 필요로 할 수 있습니다.",
+        note: "작은 물체는 낮은 output stride의 높은 해상도 feature를 필요로 할 수 있다.",
       },
       {
         label: "분할",
-        title: "출력 pixel마다 class score를 남겨 입력 좌표에 대응시킵니다",
+        title: "출력 pixel마다 class score를 남겨 입력 좌표에 대응시킨다",
         input: "encoder feature + 높은 해상도 skip",
-        operation: "upsampling과 skip path로 공간 grid를 복원합니다.",
+        operation: "upsampling과 skip path로 공간 grid를 복원한다.",
         output: "Yseg [B,Ccls,Ho,Wo]",
-        note: "Backbone에서 지운 경계는 head의 이름만 바꾼다고 자동으로 돌아오지 않습니다.",
+        note: "Backbone에서 지운 경계는 head의 이름만 바꾼다고 자동으로 돌아오지 않는다.",
       },
       {
         label: "검증",
-        title: "같은 backbone도 과제별 품질과 비용으로 다시 승인합니다",
+        title: "같은 backbone도 과제별 품질과 비용으로 다시 승인한다",
         input: "고정 backbone 후보 · task별 dataset",
-        operation: "AP·IoU·boundary·distortion과 latency·memory를 각각 측정합니다.",
+        operation: "AP·IoU·boundary·distortion과 latency·memory를 각각 측정한다.",
         output: "과제별 채택 또는 보류",
-        note: "분류 정확도 하나는 탐지·분할·복원의 공간 품질을 대신 증명하지 못합니다.",
+        note: "분류 정확도 하나는 탐지·분할·복원의 공간 품질을 대신 증명하지 못한다.",
       },
     ]}
   />

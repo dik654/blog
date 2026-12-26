@@ -28,7 +28,7 @@ const fail = (message) => errors.push(message);
 const warn = (message) => warnings.push(message);
 
 /** 본문 절이 아닌 공통 끝 절 id(선수 개념·용어·개념 그래프·연습·예측 질문·근거). 장면 대상에서 뺀다. */
-const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|sources|references|learning-contract)$/;
+const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|prediction-questions|sources|references|learning-contract)$/;
 
 /**
  * 글 파일에서 본문 절 id를 렌더 순서대로 뽑는다(<section id> 바로 뒤에 <h2>나 머리 컴포넌트가 오는 것).

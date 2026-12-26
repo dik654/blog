@@ -7,7 +7,8 @@ import Limits from "./gaussian-splatting/Limits";
  * 3D 가우시안 스플래팅: 조각을 던져 붙여 실시간으로 (1권, scene-3d 장)
  *
  * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 한계만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./gaussian-splatting/viz/{piece,frame,density}.shorts.ts (spec id gaussian-piece, gaussian-frame, gaussian-density, 감사: node scripts/audit-short-explainer.mjs)
+ * 절 머리 그림(h2 바로 아래): overview, piece, composite, tiles, density, numbers, limits, license는 ShortExplainer, shape·project는 3D 그림(ShapeViz, ProjectViz).
+ * 장면 데이터: ./gaussian-splatting/viz/{overview,piece,composite,frame,density,numbers,limits,license}.shorts.ts (spec id gaussian-*, 감사: node scripts/audit-short-explainer.mjs)
  * 3D 그림: ./gaussian-splatting/viz/{ShapeViz,ProjectViz,OrderViz}.tsx (Scene3DCanvas, 2D 대체 그림 포함). 학습한 장면이 아니라 손으로 정한 설명용 조각이다.
  * 근거: 조사 노트(.ops-logs/scene-3d-reconstruction-research.md) 3.10절. 2026-12-24에 직접 연 것은 원 논문 초록·HTML 본문(표 1, 밀도 조절 설정, 한계, 타일 정렬)과
  *   원 구현·gsplat의 LICENSE 파일이다. 원 구현은 비상업 라이선스라 코드와 학습된 장면 파일은 싣지 않았다(codebase 폴더 없음).

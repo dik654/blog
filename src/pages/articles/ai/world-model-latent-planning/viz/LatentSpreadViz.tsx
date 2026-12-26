@@ -19,18 +19,18 @@ const RADII = Array.from({ length: N }, (_, i) => Math.sqrt(-2 * Math.log((i + 0
 const ROUND = RADII.map((r, i) => ({ x: r * Math.cos(i * GOLDEN), y: r * Math.sin(i * GOLDEN) }));
 
 const SCENES = [
-  { label: "모두 0", summary: "점 전부가 한 자리", note: "표현이 모두 0이면 관측별 변화가 없으므로 이 분포 조건을 충족하지 않습니다. 표본 120개가 한 점에 겹쳐 있습니다." },
-  { label: "분산만 크게", summary: "한쪽으로 길게 퍼짐", note: "단순히 분산만 크게 만드는 것과 같지 않습니다. 이 점들은 넓게 퍼졌지만 방향마다 퍼진 정도가 달라서 등방이 아닙니다." },
-  { label: "등방 Gaussian", summary: "어느 방향으로나 같게", note: "LeWM은 latent prediction loss에 SIGReg를 더해 표현 분포가 이 모양과 맞도록 제약합니다. 실제 regularizer는 finite batch·projection으로 계산하므로 그 가정을 확인해야 합니다." },
+  { label: "모두 0", summary: "점 전부가 한 자리", note: "표현이 모두 0이면 관측별 변화가 없으므로 이 분포 조건을 충족하지 못한다. 표본 120개가 한 점에 겹쳐 있다." },
+  { label: "분산만 크게", summary: "한쪽으로 길게 퍼짐", note: "분산만 크게 만드는 것과는 다르다. 이 점들은 넓게 퍼졌지만 방향마다 퍼진 정도가 달라서 등방이 아니다." },
+  { label: "등방 Gaussian", summary: "어느 방향으로나 같게", note: "LeWM은 latent prediction loss에 SIGReg를 더해 표현 분포가 이 모양과 맞도록 제약한다. 실제 regularizer는 finite batch·projection으로 계산하므로 그 가정을 확인해야 한다." },
 ] as const;
 
 export default function LatentSpreadViz() {
   return (
     <SceneShell
       eyebrow="표현 분포의 모양"
-      title="붕괴를 막는 제약은 '넓게'가 아니라 '이 모양으로'입니다"
-      description="등방 Gaussian은 가운데가 가장 빽빽하고 어느 방향으로 봐도 같은 비율로 옅어지는 분포입니다. 점 하나가 관측 하나의 표현입니다."
-      note="점은 모양을 보이려고 만든 2차원 가정입니다. 실제 표현은 192차원이고 학습 결과를 그린 것이 아닙니다."
+      title="붕괴를 막는 제약은 '넓게'가 아니라 '이 모양으로'다"
+      description="등방 Gaussian은 가운데가 가장 빽빽하고 어느 방향으로 봐도 같은 비율로 옅어지는 분포다. 점 하나가 관측 하나의 표현이다."
+      note="점은 모양을 보이려고 만든 2차원 가정이다. 실제 표현은 192차원이고 학습 결과를 그린 것이 아니다."
       ariaLabel="표현이 한 점에 모인 경우, 한 방향으로만 퍼진 경우, 등방 Gaussian인 경우 비교"
       scenes={SCENES}
       render={(active) => {

@@ -18,10 +18,10 @@ const TEST_ERR = ACTUAL_ARR.map((value, i) => Math.abs(value - PRED_ARR[i]));
 const NUMER = TEST_ERR.reduce<number>((sum, value) => sum + value, 0) / TEST_ERR.length;
 
 const SCENES = [
-  { label: "Naive 예측 (m=1)", summary: "한 step 전 값을 그대로 예측", note: "m=1이면 naive는 바로 앞 step의 값을 그대로 다음 값으로 씁니다. 점선이 그 예측, 빨간 세로선이 실제와의 absolute error입니다." },
-  { label: "분모: train naive 오차", summary: `(${NAIVE_ERR.join("+")}) ÷ ${NAIVE_ERR.length} = ${DENOM}`, note: "Train 7개 관측에서 앞 값이 있는 6개 지점의 오차를 평균합니다(T−m = 7−1 = 6). 분모는 test가 아니라 이 train 구간에서만 계산합니다." },
-  { label: "분자: test MAE", summary: `(${TEST_ERR.join("+")}) ÷ ${TEST_ERR.length} = ${NUMER}`, note: "Test 구간에서는 평가할 model의 예측(파란 빈 원)과 실제값의 absolute error를 평균합니다. 이 값에는 아직 원 단위가 남아 있습니다." },
-  { label: "MASE", summary: `${NUMER} ÷ ${DENOM} = ${NUMER / DENOM}`, note: "같은 단위끼리 나누므로 단위가 사라집니다. 0.5는 1보다 작으므로 이 예에서 model의 test 평균 absolute error가 선택한 naive(m=1)의 train 오차 scale보다 작다는 뜻입니다." },
+  { label: "Naive 예측 (m=1)", summary: "한 step 전 값을 그대로 예측", note: "m=1이면 naive는 바로 앞 step의 값을 그대로 다음 값으로 쓴다. 점선이 그 예측, 빨간 세로선이 실제와의 absolute error다." },
+  { label: "분모: train naive 오차", summary: `(${NAIVE_ERR.join("+")}) ÷ ${NAIVE_ERR.length} = ${DENOM}`, note: "Train 7개 관측에서 앞 값이 있는 6개 지점의 오차를 평균한다(T−m = 7−1 = 6). 분모는 test가 아니라 이 train 구간에서만 계산한다." },
+  { label: "분자: test MAE", summary: `(${TEST_ERR.join("+")}) ÷ ${TEST_ERR.length} = ${NUMER}`, note: "Test 구간에서는 평가할 model의 예측(파란 빈 원)과 실제값의 absolute error를 평균한다. 이 값에는 아직 원 단위가 남아 있다." },
+  { label: "MASE", summary: `${NUMER} ÷ ${DENOM} = ${NUMER / DENOM}`, note: "같은 단위끼리 나누므로 단위가 사라진다. 0.5는 1보다 작으므로 이 예에서 model의 test 평균 absolute error가 선택한 naive(m=1)의 train 오차 scale보다 작다는 뜻이다." },
 ] as const;
 
 const W = 360;
@@ -35,8 +35,8 @@ export default function MaseViz() {
   return (
     <SceneShell
       eyebrow="MASE 계산 순서"
-      title="Test 오차를 train에서 naive가 낸 오차로 나눕니다"
-      description="점 하나가 한 step의 관측값입니다. 왼쪽 7개가 train, 오른쪽 3개가 test이며, 값과 예측은 모두 설명용 가정입니다."
+      title="Test 오차를 train에서 naive가 낸 오차로 나눈다"
+      description="점 하나가 한 step의 관측값이다. 왼쪽 7개가 train, 오른쪽 3개가 test이며, 값과 예측은 모두 설명용 가정이다."
       ariaLabel="seasonal-naive 분모와 test MAE 분자로 MASE를 계산하는 순서"
       scenes={SCENES}
       render={(active) => {

@@ -17,17 +17,17 @@ const pathsFor = (n: number) =>
     .sort((a, b) => a.filter(Boolean).length - b.filter(Boolean).length);
 
 const SCENES = [
-  { label: "block 1개 (가정)", summary: "path 2개", blocks: 1, note: "Block 하나에서 입력은 residual branch F를 지나거나 shortcut으로 건너뜁니다. 그래서 F를 0번 지나는 길과 1번 지나는 길, 두 개가 생깁니다." },
-  { label: "block 2개 (가정)", summary: "path 4개", blocks: 2, note: "Block마다 같은 두 선택이 있으므로 두 block이면 2×2=4개 path입니다. F를 0번 지나는 길 1개, 1번 지나는 길 2개, 2번 지나는 길 1개입니다." },
-  { label: "block 3개 (가정)", summary: "path 8개 · F 수별 1·3·3·1개", blocks: 3, note: "세 block이면 8개 path가 길이 0부터 3까지 섞입니다. Block이 3개여도 F를 0번이나 1번만 지나는 짧은 path가 함께 있고, 후속 분석은 이런 짧은 path가 gradient에 기여한다고 봅니다. 다만 이 전개는 identity shortcut을 가정한 관점이며, trained ResNet이 독립 model의 ensemble과 같다는 정의는 아닙니다." },
+  { label: "block 1개 (가정)", summary: "path 2개", blocks: 1, note: "Block 하나에서 입력은 residual branch F를 지나거나 shortcut으로 건너뛴다. 그래서 F를 0번 지나는 길과 1번 지나는 길, 두 개가 생긴다." },
+  { label: "block 2개 (가정)", summary: "path 4개", blocks: 2, note: "Block마다 같은 두 선택이 있으므로 두 block이면 2×2=4개 path가 된다. F를 0번 지나는 길이 1개, 1번 지나는 길이 2개, 2번 지나는 길이 1개다." },
+  { label: "block 3개 (가정)", summary: "path 8개 · F 수별 1·3·3·1개", blocks: 3, note: "세 block이면 8개 path가 길이 0부터 3까지 섞여 있다. Block이 3개여도 F를 0번이나 1번만 지나는 짧은 path가 함께 있고, 후속 분석은 이런 짧은 path가 gradient에 기여한다고 본다. 다만 이 전개는 identity shortcut을 가정한 관점이며, trained ResNet이 독립 model의 ensemble과 같다는 정의는 아니다." },
 ] as const;
 
 export default function ResidualPathsViz() {
   return (
     <SceneShell
       eyebrow="Path 전개"
-      title="Block마다 지나거나 건너뛰면 길이가 다른 path들이 생깁니다"
-      description="한 줄이 입력에서 출력까지 가는 path 하나입니다. 칸 F는 그 block의 residual branch를 지난다는 뜻이고, 칸 skip은 shortcut으로 건너뛴다는 뜻입니다. 오른쪽 숫자는 path가 지난 F의 개수입니다."
+      title="Block마다 지나거나 건너뛰면 길이가 다른 path들이 생긴다"
+      description="한 줄이 입력에서 출력까지 가는 path 하나다. 칸 F는 그 block의 residual branch를 지난다는 뜻이고, 칸 skip은 shortcut으로 건너뛴다는 뜻이다. 오른쪽 숫자는 path가 지난 F의 개수다."
       ariaLabel="residual block 수에 따라 shortcut 선택으로 생기는 path 개수와 길이"
       scenes={SCENES}
       render={(active) => {

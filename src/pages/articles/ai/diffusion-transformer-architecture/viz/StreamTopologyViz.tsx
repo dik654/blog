@@ -15,10 +15,10 @@ const SHARED = "#7c3aed";
 const INK = "#334155";
 
 const SCENES = [
-  { label: "Cross-attention", summary: "text → image 한 방향", layout: ["cross", "cross", "cross", "cross"], note: "Image token만 block을 지나며 갱신됩니다. 각 block에서 image query가 text의 key/value를 읽지만 text token은 image 쪽 정보로 바뀌지 않습니다." },
-  { label: "Dual-stream (MMDiT)", summary: "weight는 따로 · attention은 함께", layout: ["dual", "dual", "dual", "dual"], note: "Dual-stream은 modality별 weight로 먼저 처리한 뒤 attention에서 정보를 교환할 수 있습니다. Stable Diffusion 3의 MMDiT는 별도 weight를 두면서 joint attention으로 text와 image 사이에 양방향 정보가 흐르게 했습니다." },
-  { label: "Single-stream", summary: "한 sequence · 공통 block", layout: ["single", "single", "single", "single"], note: "Text와 image token을 한 줄로 이어 같은 block에 넣습니다. kernel과 구현을 단순하게 만들 수 있지만 sequence 길이는 여전히 text + image이므로 계산량 감소가 자동으로 따라오지는 않습니다." },
-  { label: "Hybrid", summary: "앞뒤로 두 방식을 섞음", layout: ["dual", "dual", "single", "single"], note: "앞부분과 뒷부분에서 두 방식을 섞습니다(어느 쪽이 앞인지와 개수는 그림의 가정). Krea 2는 자체 ablation에서 hybrid가 약간 앞섰지만 단순성을 위해 single-stream을 골랐다고 보고했습니다. 이 선택과 Stable Diffusion 3의 MMDiT는 서로 다른 데이터·규모·학습 recipe에서 나온 결과라, single-stream을 MMDiT의 상위호환으로 읽을 근거는 없습니다." },
+  { label: "Cross-attention", summary: "text → image 한 방향", layout: ["cross", "cross", "cross", "cross"], note: "그림 token만 block을 지나며 갱신된다. block마다 그림 query가 글의 key/value를 읽지만 글 token은 그림 쪽 정보로 바뀌지 않는다." },
+  { label: "Dual-stream (MMDiT)", summary: "weight는 따로 · attention은 함께", layout: ["dual", "dual", "dual", "dual"], note: "dual-stream은 modality별 weight로 먼저 처리한 뒤 attention에서 정보를 주고받을 수 있다. Stable Diffusion 3의 MMDiT는 별도 weight를 두면서 joint attention으로 글과 그림 사이에 양방향 정보가 흐르게 했다." },
+  { label: "Single-stream", summary: "한 sequence · 공통 block", layout: ["single", "single", "single", "single"], note: "글 token과 그림 token을 한 줄로 이어 같은 block에 넣는다. kernel과 구현을 단순하게 만들 수 있지만 sequence 길이는 여전히 글 + 그림이므로 계산량 감소가 저절로 따라오지는 않는다." },
+  { label: "Hybrid", summary: "앞뒤로 두 방식을 섞음", layout: ["dual", "dual", "single", "single"], note: "앞부분과 뒷부분에서 두 방식을 섞는다(어느 쪽이 앞인지와 개수는 그림의 가정). Krea 2는 자체 ablation에서 hybrid가 약간 앞섰지만 단순성을 이유로 single-stream을 골랐다고 보고했다. 이 선택과 Stable Diffusion 3의 MMDiT는 서로 다른 데이터·규모·학습 recipe에서 나온 결과라, single-stream을 MMDiT의 상위호환으로 읽을 근거는 없다." },
 ] as const satisfies readonly { label: string; summary: string; layout: readonly Kind[]; note: string }[];
 
 const COL_X = [86, 150, 214, 278] as const;
@@ -76,9 +76,9 @@ function Column({ kind, x }: { kind: Kind; x: number }) {
 export default function StreamTopologyViz() {
   return (
     <SceneShell
-      eyebrow="Text와 image가 만나는 곳"
-      title="같은 token이라도 weight와 attention을 어디서 나누느냐에 따라 구조가 달라집니다"
-      description="왼쪽 칩은 token(주황 = text, 파랑 = image), 오른쪽 상자 하나는 block 하나입니다. 상자 색은 그 block을 어느 token이 지나는지를 뜻합니다. block 4개와 칩 개수는 그림을 위한 가정입니다."
+      eyebrow="글과 그림이 만나는 곳"
+      title="같은 token이라도 weight와 attention을 어디서 나누느냐에 따라 구조가 달라진다"
+      description="왼쪽 칩은 token(주황 = 글, 파랑 = 그림), 오른쪽 상자 하나는 block 하나다. 상자 색은 그 block을 어느 token이 지나는지를 뜻한다. block 4개와 칩 개수는 그림을 위한 가정이다."
       ariaLabel="cross-attention, dual-stream, single-stream, hybrid에서 text와 image token이 만나는 위치 비교"
       scenes={SCENES}
       render={(active) => {
@@ -118,9 +118,9 @@ export default function StreamTopologyViz() {
               <text x={COL_X[3] + COL_W} y={170} textAnchor="end" fontSize={9} fill="#64748b">뒤쪽 block</text>
             </svg>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: TEXT }} />text 전용 weight</span>
-              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: IMAGE }} />image 전용 weight</span>
-              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: SHARED }} />text·image가 함께 지나는 곳(공통 block 또는 joint attention)</span>
+              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: TEXT }} />글 전용 weight</span>
+              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: IMAGE }} />그림 전용 weight</span>
+              <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ backgroundColor: SHARED }} />글·그림이 함께 지나는 곳(공통 block 또는 joint attention)</span>
             </div>
           </div>
         );

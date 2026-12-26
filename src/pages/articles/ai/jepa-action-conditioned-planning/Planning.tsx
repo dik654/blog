@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { JEPA_AC_PLAN_SHORT } from "./viz/plan.shorts";
+import { COST_HEAD_SHORT, RESULTS_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,6 +24,7 @@ export default function Planning() {
     <>
       <section id="planning" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 목표 표현과의 거리를 줄이는 행동을 고르고, 첫 행동만 실행한다</h2>
+        <ShortExplainer spec={JEPA_AC_PLAN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             계획이 줄이려는 값은 에너지라 부르는 거리 하나다. 현재 표현 z_k에서 시작해 후보 행동을 예측기에 넣어 얻은 마지막 표현과, 목표 사진의 표현 z_g 사이의 L1 거리를 16×16 칸 전체에서 잰다. 거리가 작을수록 상상한 미래가 목표 사진과 닮았다는 뜻이다.
@@ -34,7 +36,6 @@ export default function Planning() {
             논문이 적은 설정은 후보 800개, 되풀이 10번, 분포를 고치는 상위 10개, 계획 길이 1이다. 행동은 L1 반지름 0.075인 공 안으로 잘라 한 번에 손끝이 약 13cm를 넘지 않게 한다. 실행은 첫 행동 하나뿐이고, 로봇이 움직인 뒤 새로 찍은 사진에서 처음부터 다시 계획한다.
           </p>
         </div>
-        <ShortExplainer spec={JEPA_AC_PLAN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             계획 길이가 1이라는 점이 중요하다. 후보 하나는 행동 하나이고 예측기는 후보마다 한 번만 불린다. 그러면 앞 절의 굴리기 손실이 길러 준 능력, 곧 자기 출력을 다시 먹고도 버티는 힘은 이 실험의 계획에서는 쓰이지 않는다. 논문은 더 긴 계획도 어느 정도 잘 되었다고만 적었고, 굴리기 손실을 빼고 비교한 결과는 이 글에서 확인하지 못했다.
@@ -50,6 +51,7 @@ export default function Planning() {
 
       <section id="results" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 성공률 표는 두 연구실, 처음 보는 환경, 10번씩이라는 조건과 함께 읽는다</h2>
+        <ShortExplainer spec={RESULTS_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             시험 조건부터 적는다. 서로 다른 두 연구실의 로봇 팔(Franka Emika Panda, RobotiQ 그리퍼)에 같은 가중치와 같은 추론 코드를 올렸고, 두 연구실 모두 학습 데이터에 없는 환경이다. 카메라는 보정하지 않은 저해상도 단안 RGB 한 대이며, 과제마다 물체 위치와 시작 자세를 바꿔 10번씩 시도했다.
@@ -102,6 +104,7 @@ export default function Planning() {
 
       <section id="cost" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 행동 하나를 고르는 데 16초 대 4분이 걸린 이유를 나눠 본다</h2>
+        <ShortExplainer spec={COST_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             논문 저자들은 같은 GPU(RTX 4090 한 장)에서 CEM으로 계획할 때 영상 생성형이 행동 하나에 4분, V-JEPA 2-AC가 16초 걸렸다고 주장한다. 다만 표본 수가 영상 생성형 80개, V-JEPA 2-AC 800개로 달라서 같은 일을 시킨 시간이 아니다. 영상 생성형으로는 집어서 놓기 한 번이 한 시간을 넘는다는 것이다. 집어 놓기는 앞서 본 대로 4스텝, 10스텝, 4스텝을 합쳐 18번의 계획으로 이뤄지므로 4분씩이면 72분이 된다.

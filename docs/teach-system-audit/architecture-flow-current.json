@@ -1810,7 +1810,7 @@
     {
       "route": "ai/diffusion-models",
       "publicPath": "cs/ai/diffusion-models",
-      "title": "Diffusion 기초: noise pair·prediction target·score",
+      "title": "확산 기초: 잡음 쌍·예측 대상·점수",
       "sourcePath": "src/pages/articles/ai/diffusion-models.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -4562,7 +4562,7 @@
     {
       "route": "ai/multi-component-finetuning-vram",
       "publicPath": "cs/ai/multi-component-finetuning-vram",
-      "title": "학습 때는 배우지 않는 부품까지 VRAM에 올라갑니다",
+      "title": "학습 때는 배우지 않는 부품까지 VRAM에 올라간다",
       "sourcePath": "src/pages/articles/ai/multi-component-finetuning-vram.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

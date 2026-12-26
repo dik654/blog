@@ -15,19 +15,19 @@ const SCENES = [
     label: "보통 위치로만 매기면",
     summary: "p_ref = 0, 1, 2, 3",
     shift: 0,
-    note: "Reference에도 target과 같은 함수를 쓰면 두 구간이 모두 0부터 매겨져 같은 칸에 겹칩니다. 위치만 보아서는 어느 쪽이 먼저인지 드러나지 않습니다.",
+    note: "reference에도 target과 같은 함수를 쓰면 두 구간이 모두 0부터 매겨져 같은 칸에 겹친다. 위치만 보아서는 어느 쪽이 먼저인지 드러나지 않는다.",
   },
   {
     label: "마지막 위치만큼 빼면",
     summary: `− duration_ref (= ${DURATION}Δt)`,
     shift: DURATION,
-    note: "duration_ref는 reference 구간의 마지막 위치입니다. 이만큼 빼면 reference 전체가 앞으로 밀리지만 마지막 frame이 0에 닿아 target의 첫 frame과 같은 자리에 섭니다.",
+    note: "duration_ref는 reference 구간의 마지막 위치이다. 이만큼 빼면 reference 전체가 앞으로 밀리지만 마지막 frame이 0에 닿아 target의 첫 frame과 같은 자리에 선다.",
   },
   {
     label: "Δt를 하나 더 빼면",
     summary: `p'_ref = −${DURATION + 1}, …, −1`,
     shift: DURATION + 1,
-    note: "한 frame 간격 Δt를 더 빼야 reference의 마지막 frame이 −1에 놓이고 0에서 시작하는 target과 최소 한 칸 떨어집니다. Reference block 전체가 확실히 이전 시점으로 읽힙니다.",
+    note: "한 frame 간격 Δt를 더 빼야 reference의 마지막 frame이 −1에 놓이고, 0에서 시작하는 target과 최소 한 칸 떨어진다. 그래야 reference block 전체가 확실히 이전 시점으로 읽힌다.",
   },
 ] as const;
 
@@ -47,9 +47,9 @@ export default function NegativePositionViz() {
   return (
     <SceneShell
       eyebrow="시간축 위치"
-      title="Reference block을 통째로 target 앞으로 옮깁니다"
-      description="가로축은 RoPE(위치를 회전 각도로 넣는 position embedding)가 읽는 시간 위치이고 한 칸이 한 latent frame 간격(Δt)입니다. 두 구간을 각각 4 frame으로 줄여 그렸습니다(가정)."
-      note="RoPE는 위치를 상대 회전으로 encode하므로 음수 위치도 유효한 상대 관계가 된다는 것이 글의 가정입니다."
+      title="reference block을 통째로 target 앞으로 옮긴다"
+      description="가로축은 RoPE(위치를 회전 각도로 넣는 position embedding)가 읽는 시간 위치이고 한 칸이 한 latent frame 간격(Δt)이다. 두 구간을 각각 4 frame으로 줄여 그렸다(가정)."
+      note="RoPE는 위치를 상대 회전으로 encode하므로 음수 위치도 유효한 상대 관계가 된다는 것이 글의 가정이다."
       ariaLabel="reference 위치에서 마지막 위치와 한 frame 간격을 빼 target보다 앞으로 옮기는 세 장면"
       scenes={SCENES}
       render={(active) => {

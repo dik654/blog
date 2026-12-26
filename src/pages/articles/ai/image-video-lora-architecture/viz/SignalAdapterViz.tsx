@@ -3,12 +3,12 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #video-scope — 어떤 학습 신호가 어떤 adapter로 들어가는가.
  * image adapter 재사용, 모든 projection 일괄 학습, 분리 adapter(MotionDirector)의 세 갈래.
- * 분리 구조는 coupling을 줄이는 선택지 중 하나이며 필수 구조가 아닙니다.
+ * 분리 구조는 coupling을 줄이는 선택지 중 하나이며 필수 구조가 아니다.
  */
 const SCENES = [
-  { label: "Image LoRA를 불러오면", summary: "모양 신호만 봄", note: "spatial layer와 호환되면 frame별 appearance prior로 재사용할 수는 있습니다. 하지만 연속 frame의 변화나 속도를 본 적이 없으므로 motion을 학습했다고 볼 수 없습니다." },
-  { label: "모든 projection을 한꺼번에", summary: "두 신호가 한 adapter로", note: "video clip으로 모든 projection을 한꺼번에 학습하면 motion과 reference appearance가 하나의 adapter에 얽힐 수 있습니다." },
-  { label: "두 adapter로 나누면", summary: "신호별로 따로", note: "spatial LoRA는 한 frame으로, temporal LoRA는 여러 frame으로 학습하는 MotionDirector의 구조입니다. 논문의 backbone·benchmark에서 coupling을 줄인 한 방법이며 모든 video LoRA에 필수는 아닙니다." },
+  { label: "Image LoRA를 불러오면", summary: "모양 신호만 봄", note: "spatial layer와 호환되면 frame별 appearance prior(겉모습에 대한 사전 지식)로 다시 쓸 수는 있다. 하지만 연속 frame의 변화나 속도를 본 적이 없으므로 motion을 학습했다고 볼 수 없다." },
+  { label: "모든 projection을 한꺼번에", summary: "두 신호가 한 adapter로", note: "영상 clip으로 모든 projection을 한꺼번에 학습하면 motion과 reference의 겉모습이 어댑터 하나에 얽힐 수 있다." },
+  { label: "두 adapter로 나누면", summary: "신호별로 따로", note: "spatial LoRA는 한 frame으로, temporal LoRA는 여러 frame으로 학습하는 MotionDirector의 구조이다. 논문의 backbone과 benchmark에서 coupling(얽힘)을 줄인 한 방법일 뿐 모든 영상 LoRA에 필수는 아니다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -45,8 +45,8 @@ export default function SignalAdapterViz() {
   return (
     <SceneShell
       eyebrow="학습 신호"
-      title="모양 신호와 움직임 신호가 어느 adapter로 가는지가 결과를 가릅니다"
-      description="왼쪽은 학습 신호, 오른쪽은 그 신호로 update되는 adapter입니다. 어느 갈래가 나은지는 validation으로 구분합니다."
+      title="모양 신호와 움직임 신호가 어느 어댑터로 가는지가 결과를 가른다"
+      description="왼쪽은 학습 신호, 오른쪽은 그 신호로 update되는 어댑터이다. 어느 갈래가 나은지는 validation(검증 평가)으로 구분한다."
       ariaLabel="학습 신호와 adapter의 연결 세 가지"
       scenes={SCENES}
       render={(active) => (
@@ -55,7 +55,7 @@ export default function SignalAdapterViz() {
           <Signal y={MOTION_Y} name="연속 frame의 변화" color={AMBER} />
           {active === 0 && (
             <>
-              <Adapter y={22} h={44} name="image adapter" result="appearance 재사용" />
+              <Adapter y={22} h={44} name="image 어댑터" result="appearance 재사용" />
               <Adapter y={100} h={44} name="motion 쪽" result="학습한 적 없음" dashed />
               <Arrow from={SHAPE_Y} to={SHAPE_Y} color={BLUE} />
             </>

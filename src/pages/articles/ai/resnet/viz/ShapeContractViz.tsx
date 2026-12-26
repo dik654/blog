@@ -10,7 +10,7 @@ export default function ShapeContractViz() {
   return (
     <VizFrame
       eyebrow="Addition contract"
-      title="Element-wise addition 전에 두 branch의 tensor shape를 일치시킵니다"
+      title="Element-wise addition 전에 두 branch의 tensor shape를 일치시킨다"
     >
       <div className="grid gap-5 md:grid-cols-3">
         {cases.map(([name, shape, action]) => (

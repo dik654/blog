@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CODECHECK_HEAD_SHORT, LOSSES_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +14,7 @@ export default function Training() {
     <>
       <section id="losses" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 손실이 둘인 이유: 정답을 넣고 맞히는 것만으로는 계획 때의 입력을 못 배운다</h2>
+        <ShortExplainer spec={LOSSES_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫 손실은 정답을 넣고 한 스텝을 맞히는 것이다. 예측기에 시점 k까지의 행동·상태·진짜 프레임 표현을 넣고, 나오는 다음 표현을 인코더가 만든 시점 k+1의 진짜 표현과 L1 거리로 견준다. 15개 시점의 평균을 내며, 모든 시점의 입력이 진짜 표현이라 앞의 틀림이 뒤로 번지지 않는다.
@@ -74,6 +77,7 @@ export default function Training() {
 
       <section id="code-check" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 공개 저장소를 열어 보면 논문의 식과 다른 곳이 몇 군데 있다</h2>
+        <ShortExplainer spec={CODECHECK_HEAD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             식으로만 읽으면 놓치기 쉬운 부분이 있어서 공개 저장소(MIT 라이선스)의 학습 스크립트와 설정 파일을 열어 대조했다. 코드는 옮기지 않고 파일과 함수 이름만 적는다. 학습 스크립트는 <code>app/vjepa_droid/train.py</code>, 설정은 <code>configs/train/vitg16/droid-256px-8f.yaml</code>이다.

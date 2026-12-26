@@ -12,22 +12,22 @@ const SCENES = [
   {
     label: "Many-to-one",
     summary: "마지막 (h_n, c_n)만 head로",
-    note: "왼쪽에서 오른쪽으로 window를 끝까지 읽은 뒤 마지막 state 하나만 forecast head에 넘깁니다. 중간 step의 output은 쓰지 않습니다.",
+    note: "왼쪽에서 오른쪽으로 window를 끝까지 읽은 뒤 마지막 state 하나만 forecast head에 넘긴다. 중간 step의 output은 쓰지 않는다.",
   },
   {
     label: "Sequence labeling",
     summary: "step마다 output",
-    note: "모든 step의 output을 씁니다. 한 방향 LSTM에서 step k의 output은 k와 그 앞의 step만 읽은 결과입니다.",
+    note: "모든 step의 output을 쓴다. 한 방향 LSTM에서 step k의 output은 k와 그 앞의 step만 읽은 결과다.",
   },
   {
     label: "Bidirectional",
     summary: "step k가 k 뒤쪽까지 읽음",
-    note: "반대 방향 LSTM이 오른쪽 끝에서 왼쪽으로도 읽으므로, step k의 output에는 k 뒤 step의 값이 섞여 있습니다.",
+    note: "반대 방향 LSTM이 오른쪽 끝에서 왼쪽으로도 읽으므로, step k의 output에는 k 뒤 step의 값이 섞여 있다.",
   },
   {
     label: "Online forecasting",
     summary: "k 뒤 step은 아직 없음 → leakage",
-    note: "관측이 한 점씩 들어오는 online 상황에서 step k 시점에는 k 뒤의 값이 아직 도착하지 않았습니다. k 뒤의 값을 읽는 bidirectional output을 그대로 쓰면 운영에서 알 수 없는 정보를 쓰게 되어 leakage가 됩니다.",
+    note: "관측이 한 점씩 들어오는 online 상황에서 step k 시점에는 k 뒤의 값이 아직 도착하지 않았다. k 뒤의 값을 읽는 bidirectional output을 그대로 쓰면 운영에서 알 수 없는 정보를 쓰게 되어 leakage가 된다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function OutputReadViz() {
   return (
     <SceneShell
       eyebrow="Output이 읽은 범위"
-      title="Bidirectional output은 그 step 뒤의 값까지 읽습니다"
-      description="칸 하나가 input window의 한 step입니다. 파란 화살표는 정방향, 주황 화살표는 역방향 읽기입니다. 굵은 칸이 지금 보는 step k(가정: t−2)이고, 빨간 점선 칸은 아직 도착하지 않은 step입니다."
+      title="Bidirectional output은 그 step 뒤의 값까지 읽는다"
+      description="칸 하나가 input window의 한 step이다. 파란 화살표는 정방향, 주황 화살표는 역방향 읽기다. 굵은 칸이 지금 보는 step k(가정: t−2)이고, 빨간 점선 칸은 아직 도착하지 않은 step이다."
       ariaLabel="many-to-one, sequence labeling, bidirectional output이 각각 어느 step까지 읽는지 비교"
       scenes={SCENES}
       render={(active) => {

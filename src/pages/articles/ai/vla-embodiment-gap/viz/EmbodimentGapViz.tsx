@@ -47,9 +47,9 @@ export default function EmbodimentGapViz() {
   return (
     <VizFrame
       eyebrow="Embodiment boundary map"
-      title="Semantic correctness가 다섯 개 실행 계약을 연속 통과해야 행동이 됩니다"
-      description="모든 단계는 한 화면에 남겨 전체 경로를 보여 주고, 재생 중에는 현재 실패 경계와 필요한 receipt만 확대합니다."
-      note="어느 한 단계가 정확해도 뒤 단계의 좌표·동역학·제어 계약을 대신 보장하지 않습니다."
+      title="의미가 맞은 결과도 다섯 개 실행 계약을 연속으로 통과해야 행동이 된다"
+      description="모든 단계를 한 화면에 남겨 전체 경로를 보여 주고, 재생 중에는 현재 실패 경계와 필요한 receipt만 확대한다."
+      note="어느 한 단계가 정확해도 뒤 단계의 좌표·동역학·제어 계약을 대신 보장하지 않는다."
     >
       <div
         id={scenes.playbackId}
@@ -118,7 +118,7 @@ export default function EmbodimentGapViz() {
           <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6">
             {STAGES.map((stage) => (
               <li key={stage.label}>
-                <strong>{stage.label}</strong>: {stage.input} → {stage.output}. 필요한 계약은 {stage.receipt}이며, 대표 실패는 {stage.failure}입니다.
+                <strong>{stage.label}</strong>: {stage.input} → {stage.output}. 필요한 계약은 {stage.receipt}이고 대표 실패는 {stage.failure}이다.
               </li>
             ))}
           </ol>

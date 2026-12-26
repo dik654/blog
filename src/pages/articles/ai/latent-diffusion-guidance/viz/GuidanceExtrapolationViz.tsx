@@ -12,25 +12,25 @@ const SCENES = [
   {
     label: "두 예측의 차이",
     summary: "εc − εu = 1.5 − 2 = −0.5",
-    note: "같은 noisy latent와 timestep에서 condition을 비운 예측 εu=2와 condition을 준 예측 εc=1.5를 얻습니다. 둘의 차이 −0.5가 condition 때문에 추가된 방향입니다.",
+    note: "같은 잡음 낀 잠재값과 같은 시점에서 조건을 비운 예측 εu=2와 조건을 준 예측 εc=1.5를 얻는다. 둘의 차이 −0.5가 조건 때문에 더해진 방향이다.",
     w: null,
   },
   {
     label: "w = 0",
     summary: "2 + 0×(−0.5) = 2",
-    note: "차이 방향을 하나도 더하지 않으므로 결과는 εu와 같은 2입니다.",
+    note: "차이 방향을 하나도 더하지 않으니 결과는 εu와 같은 2다.",
     w: 0,
   },
   {
     label: "w = 1",
     summary: "2 + 1×(−0.5) = 1.5",
-    note: "차이를 한 번 더하면 정확히 εc인 1.5에 도착합니다. w=1은 conditional prediction을 그대로 쓰는 것과 같습니다.",
+    note: "차이를 한 번 더하면 정확히 εc인 1.5에 닿는다. w=1은 조건 예측을 그대로 쓰는 것과 같다.",
     w: 1,
   },
   {
     label: "w = 3",
     summary: "2 + 3×(−0.5) = 0.5",
-    note: "같은 방향으로 세 번 가서 εc를 지나친 0.5가 됩니다. 이것이 w>1의 extrapolation입니다. 큰 w는 prompt adherence를 높일 수 있지만 saturation·artifact·diversity loss를 만들 수 있습니다.",
+    note: "같은 방향으로 세 번 가서 εc를 지나친 0.5가 된다. w>1에서 일어나는 외삽(extrapolation)이 이것이다. 큰 w는 prompt 충실도를 높일 수 있지만 포화·결함(artifact)·다양성 손실을 낳을 수 있다.",
     w: 3,
   },
 ] as const;
@@ -56,9 +56,9 @@ function Eps({ sub }: { sub: string }) {
 export function GuidanceExtrapolationViz() {
   return (
     <SceneShell
-      eyebrow="가이던스 한 좌표"
-      title="w는 두 예측의 차이를 몇 번 더할지 정합니다"
-      description="글의 예시처럼 예측값 한 좌표만 수직선에 놓습니다. εu는 condition을 비운 branch의 예측, εc는 text 등 condition을 준 branch의 예측, w는 guidance scale입니다. 주황 화살표 한 칸이 차이 εc − εu입니다."
+      eyebrow="안내 계수 한 좌표"
+      title="w는 두 예측의 차이를 몇 번 더할지 정한다"
+      description="글의 예시처럼 예측값 한 좌표만 수직선에 놓는다. εu는 조건을 비운 갈래의 예측, εc는 텍스트 같은 조건을 준 갈래의 예측, w는 안내 계수다. 주황 화살표 한 칸이 차이 εc − εu에 해당한다."
       ariaLabel="classifier-free guidance에서 w가 0, 1, 3일 때 guided prediction이 수직선 위에서 움직이는 모습"
       scenes={SCENES}
       render={(active) => {
