@@ -89,7 +89,7 @@ export const DPO_HEAD_SHORT: ShortExplainerSpec = { id: "dpo-head-loss", ...head
   ["손실", "−log σ(βΔ)"],
   ["쌍 밖", "보장하지 않음", "warn"],
 ], [
-  [3, "상쇄", "보상을 log 비로 다시 쓰고 두 답을 빼면 Z(x)가 사라진다", "3절 · Bradley–Terry 대입", "**Z(x) 상쇄**는 Z(x)가 y가 아니라 x에만 의존해서 일어난다", "KL-regularized reward 극대화의 최적 정책을 r에 대해 풀면 보상은 정책 log-ratio와 β·log Z(x)의 합이다. Bradley–Terry 식에 같은 prompt의 두 답을 각각 대입하면 똑같이 곱해진 β·log Z(x)가 뺄셈에서 지워진다."],
+  [3, "상쇄", "보상을 log 비로 다시 쓰고 두 답을 빼면 Z(x)가 사라진다", "3절 · Bradley–Terry 대입", "**Z(x) 상쇄**는 Z(x)가 y가 아니라 x에만 의존해서 일어난다", "KL-regularized reward 극대화의 최적 정책을 r에 대해 풀면 보상은 정책 log-ratio와 β·log Z(x)의 합이다. Bradley–Terry 식에 같은 prompt의 두 답을 각각 대입하면 똑같이 더해진 β·log Z(x)가 뺄셈에서 지워진다."],
   [4, "손실", "최적 정책을 학습할 정책으로 바꿔 손실을 만든다", "3절 · 표준 DPO loss", "차이 Δ에 β를 곱해 −log σ에 넣은 값이 **손실**이다", "이론적 π*를 학습 가능한 π_θ로 바꾸면 기준 대비 log-ratio의 차이 Δ가 나오고, 손실은 −log σ(βΔ)이다. 별도 reward network와 training 중 online rollout은 빠진다."],
   [5, "쌍 밖", "reward가 빠져도 쌍과 기준은 그대로 남는다", "3절 · offline 학습의 한계", "**쌍 밖** 행동은 이 손실이 보장하지 않는다", "DPO는 offline 선호 쌍의 support 안에서 학습하므로 현재 policy가 새로 만드는 응답을 그 자리에서 평가하지 않는다. 쌍에 잡음이 있거나 품질 차이가 작으면 그 편향도 margin에 들어가고, 길이·문체 shortcut도 같은 문제를 만든다."],
 ]) };

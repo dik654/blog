@@ -27,7 +27,7 @@ export default function DPO() {
 
       <ExplainedFormula
         question="왜 Bradley–Terry 식에 대입하면 prompt마다 있는 partition function Z(x)가 사라질까?"
-        idea={<>KL-regularized reward maximization(<code>E[r]−β·KL(π‖π_ref)</code>)의 optimal policy는 <code>π*(y|x) ∝ π_ref(y|x)·exp(r(x,y)/β)</code> 형태로 closed-form이다. 이를 r(x,y)에 대해 풀어 Bradley–Terry 식에 같은 prompt의 두 response로 각각 대입하면, 두 식에 똑같이 곱해진 β·log Z(x) 항이 뺄셈에서 사라진다.</>}
+        idea={<>KL-regularized reward maximization(<code>E[r]−β·KL(π‖π_ref)</code>)의 optimal policy는 <code>π*(y|x) ∝ π_ref(y|x)·exp(r(x,y)/β)</code> 형태로 closed-form이다. 이를 r(x,y)에 대해 풀어 Bradley–Terry 식에 같은 prompt의 두 response로 각각 대입하면, 두 식에 똑같이 더해진 β·log Z(x) 항이 뺄셈에서 사라진다.</>}
         formula={String.raw`\pi^*(y\mid x)=\frac{1}{Z(x)}\pi_{ref}(y\mid x)\exp\!\Big(\frac{r(x,y)}{\beta}\Big)\ \Longrightarrow\ r(x,y)=\beta\log\frac{\pi^*(y\mid x)}{\pi_{ref}(y\mid x)}+\beta\log Z(x)`}
         annotatedFormula={String.raw`\begin{aligned}
 \pi^*(y\mid x)&=\underbrace{\frac{1}{Z(x)}\pi_{ref}(y\mid x)\exp\!\Big(\frac{r(x,y)}{\beta}\Big)}_{\text{KL-regularized reward maximization의 closed-form 해}}\\

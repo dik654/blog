@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 주인공 "컵 요청"(속이 빈 분홍 원)은 장 층과 같은 자리(C0·R0)에 있고 이 글의 값은 ‘컵을 집어’ 한 문장이다.
  * 확대 원점은 장 그림의 "실행 간극" 칸 가운데 (222, 25)이고 경로는 장 그림과 같다.
  * 숫자는 모두 글에 있는 값이다: 다섯 계약(의미·3D 좌표·행동·제어·재관측), LAION-5B 58억 5천만 쌍 대 OpenVLA 97만·Octo 80만 trajectory(3~4자리 차이),
- * RT-2 62%(이전 최고 32~35%), 256 bin·차원 8개, Open X-Embodiment 22 robot·527 skill·160,266 task, 20·100·500 demonstrations,
+ * RT-2 62%(baseline MOO 35%, RT-1 32%), 256 bin·차원 8개, Open X-Embodiment 22 robot·527 skill·160,266 task, 20·100·500 demonstrations,
  * 성공률 곱 0.9³=72.9%·0.8³=51.2%(가정), 10Hz·100ms·추론 180ms(가정)·관측 나이 180~260ms, 컵 5cm 이동.
  * 질문 하나: 컵을 찾은 결과가 안전한 움직임이 되려면 무엇을 더 통과하나?
  */

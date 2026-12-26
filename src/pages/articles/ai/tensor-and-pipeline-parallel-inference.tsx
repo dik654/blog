@@ -120,7 +120,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
             { symbol: String.raw`\alpha`, name: "Collective latency", description: "byte 가 0 에 가까워도 남는 synchronization·launch 고정 비용." },
           ]}
           assumptions={["ring 알고리즘 기준이다. tree 나 NVLS 같은 다른 알고리즘은 배수가 다르다.", "GPU 당 대역폭 B 를 송신 한 방향에 모두 쓴다고 단순화했다. 실제 ring 은 송수신을 동시에 하므로 방향당 절반으로 계산하면 두 배 남짓이다.", "α 는 hardware 와 NCCL version 에 따라 수 μs 에서 수십 μs 까지 달라지는 현장 값이고, 여기 계산 예시에는 5 μs 를 쓴다."]}
-          interpretation="h=8192, T=2048, b=2 면 activation 은 33.6 MB 고 p=8 에서 GPU 당 58.7 MB 를 내보낸다. B=900 GB/s 로 65 μs, 두 번이면 layer 당 약 130 μs, 80 layer 면 prefill 한 번에 약 10 ms 다. decode 의 T=64 는 byte 가 1 MB 로 줄어 1 μs 남짓이지만 α 5 μs 가 남는다. 그래서 layer 당 12 μs, 80 layer 면 token 마다 약 1 ms 가 TPOT 에 더해진다."
+          interpretation="h=8192, T=2048, b=2 면 activation 은 33.6 MB 고 p=8 에서 GPU 당 58.7 MB 를 내보낸다. B=900 GB/s 로 65 μs, α 5 μs 를 더해 두 번이면 layer 당 약 140 μs, 80 layer 면 prefill 한 번에 약 11 ms 다. decode 의 T=64 는 activation 이 1 MB 로 줄어 GPU 당 1.8 MB 를 2 μs 남짓에 보내지만 α 5 μs 가 남는다. 그래서 layer 당 14 μs, 80 layer 면 token 마다 약 1.1 ms 가 TPOT 에 더해진다."
         />
         <div id="paper-megatron" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
@@ -465,7 +465,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
           </p>
           <p>
             전송 byte 에 비례하는 시간까지 더하면 통신은 약 1ms 다. weight 읽기 5.2ms 와 합친 TPOT 은 6ms대이고 그중
-            통신이 약 16% 다. TP 를 16 으로 올려 weight 읽기를 2.6 ms 로 줄여도 통신은 줄지 않으니
+            통신이 약 18% 다. TP 를 16 으로 올려 weight 읽기를 2.6 ms 로 줄여도 통신은 줄지 않으니
             비율은 30% 로 오른다.
           </p>
           <p>
@@ -491,7 +491,7 @@ export default function TensorAndPipelineParallelInferenceArticle() {
         >
           <p>
             TP 8 을 TP 16 으로 올리면 GPU 당 weight 는 17.5 GB 에서 8.75 GB 로, 읽기 시간은 5.2 ms 에서 2.6 ms 로 준다. 통신은 all-reduce
-            에 참여하는 rank 가 16 으로 늘어 ring 단계가 두 배가 되니 오히려 조금 늘어나는 셈이다. 결국 TPOT 은 6.2 ms 에서 3.7 ms 로 40% 만 줄어드는 데 그치며, 통신
+            에 참여하는 rank 가 16 으로 늘어 ring 단계가 두 배가 되니 오히려 조금 늘어나는 셈이다. 결국 TPOT 은 6.3 ms 에서 3.8 ms 로 40% 만 줄어드는 데 그치며, 통신
             비율은 30% 로 오른다.
           </p>
           <p>

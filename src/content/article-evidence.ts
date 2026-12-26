@@ -4943,6 +4943,12 @@ export const ARTICLE_EVIDENCE: Readonly<
       href: "https://arxiv.org/abs/2607.24653",
       note: "전체 configuration과 sequence·depth·width 통합 scaling claim",
     },
+    {
+      kind: "보충 읽기",
+      label: "rtx6kpro · models/kimi-k3 (커밋 1b6de11b, 현장 경험)",
+      href: "https://github.com/local-inference-lab/rtx6kpro/blob/1b6de11b/models/kimi-k3/production-runtime.md",
+      note: "RTX PRO 6000 16장 TP16·DCP16의 단일 시퀀스 속도 세 값. 원문이 동시성 결과로 읽지 말라고 적었다. 9장 QSRT-K2 구성은 같은 폴더의 README.md",
+    },
   ],
   "ai/kimi-k3-sequence-mixer": [
     {
@@ -12285,6 +12291,12 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
   ],
   "ai/serving-memory-admission-and-preemption": [
+    {
+      kind: "보충 읽기",
+      label: "rtx6kpro · models/kimi-k25.md (커밋 1b6de11b, 현장 경험)",
+      href: "https://github.com/local-inference-lab/rtx6kpro/blob/1b6de11b/models/kimi-k25.md",
+      note: "8×RTX PRO 6000, Kimi K2.5, FP8 KV·DCP 8·gpu-memory-utilization 0.93의 KV 용량 약 3,621,504 token. 23절의 GPU 쪽 비교 값",
+    },
     {
       kind: "핵심 논문",
       label:

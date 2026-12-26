@@ -47,7 +47,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       subtitle: "1절 · 적재 판정의 출발",
       diagram: at("길이가 는다", "바닥 54GB", CARD),
       takeaway: "**바닥 54GB**는 **48GiB 카드**를 벌써 넘는다",
-      narration: "27B 모델을 모두 BF16으로 저장하면 가중치만 약 54GB, 51.75 GiB다. 요청 하나가 길어지며 남기는 기록과 실행 공간은 아직 안 넣은 바닥 54GB인데도 48GiB 카드를 넘는다.",
+      narration: "27B 모델을 모두 BF16으로 저장하면 가중치만 약 54GB다. 실제 원소 수 27.781B로 세면 55.56GB, 곧 51.75 GiB다. 요청 하나가 길어지며 남기는 기록과 실행 공간은 아직 안 넣은 바닥 54GB인데도 48GiB 카드를 넘는다.",
       mentions: ["바닥 54GB", "48GiB 카드", "요청 하나"],
     },
     {

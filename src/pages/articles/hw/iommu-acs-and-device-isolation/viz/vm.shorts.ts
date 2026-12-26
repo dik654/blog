@@ -2,7 +2,7 @@ import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-expla
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 대응: vm-vs-bare(9절). CUDA 프로그래밍 가이드·NCCL 문제 해결 문서의 처방을 두 환경으로 나란히 놓은 것(본문 9절과 같다).
+ * 본문 대응: vm-vs-bare(9절). CUDA 프로그래밍 가이드·GPUDirect RDMA·NCCL 문제 해결 문서의 처방을 두 환경으로 나란히 놓은 것(본문 9절과 같다).
  * ATS는 본문이 "이 글의 해석"이라고 밝힌 부분이라 그림에 넣지 않는다.
  */
 const BARE = (role: string): ShortNode => ({ id: "bare", label: "베어메탈", role, x: C[0], y: R[0], tone: "base" });
@@ -48,7 +48,7 @@ export const IOMMU_BARE_VS_VM_SHORT: ShortExplainerSpec = {
     {
       label: "IOMMU",
       title: "IOMMU도 반대로 설정한다",
-      subtitle: "CUDA 가이드와 NCCL 문서의 처방",
+      subtitle: "CUDA 가이드와 GPUDirect RDMA 문서의 처방",
       diagram: {
         nodes: [BARE("혼자 쓰는 서버"), VM("게스트를 받는 서버"),
           { id: "need-bare", label: "지름길", role: "P2P가 빨라야", x: C[0], y: R[1], tone: "muted" },
@@ -59,7 +59,7 @@ export const IOMMU_BARE_VS_VM_SHORT: ShortExplainerSpec = {
         highlight: ["io-bare", "io-vm"],
       },
       takeaway: "베어메탈은 **끄거나 통과**, 가상 머신은 켠다",
-      narration: "CUDA 가이드는 리눅스 베어메탈에서는 IOMMU를 끄거나 통과로 두라고 하고, 가상 머신에서는 IOMMU를 켜고 VFIO로 장치를 통째로 넘기라고 한다.",
+      narration: "베어메탈에서 CUDA 가이드는 IOMMU를 끄라고 하고 GPUDirect RDMA 문서는 통과 설정도 허용한다. 가상 머신이라면 CUDA 가이드는 IOMMU를 켜고 VFIO를 쓰라고 한다.",
       mentions: ["끄거나 통과", "켜고 VFIO"],
     },
     {

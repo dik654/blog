@@ -55,7 +55,7 @@ export default function MoeVramServingTradeoff() {
           "상주(storage)에는 여전히 P_total×B가 필요하며 이 식은 read traffic만 다룬다.",
           "batch가 2 이상이면 MoE 쪽 식은 아래의 합집합 식으로 바뀐다.",
         ]}
-        interpretation="80B total·약 3B active MoE를 BF16으로 두면 batch 1의 decode 한 step은 약 3B×2byte=6GB를 읽는다. 같은 dtype의 80B dense라면 80B×2byte=160GB를 읽어야 해서 약 26배 차이가 난다."
+        interpretation="80B total·약 3B active MoE를 BF16으로 두면 batch 1의 decode 한 step은 약 3B×2byte=6GB를 읽는다. 같은 dtype의 80B dense라면 80B×2byte=160GB를 읽어야 해서 약 27배 차이가 난다."
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">

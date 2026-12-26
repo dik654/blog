@@ -79,7 +79,7 @@ export default function ModernArticle() {
           <p className="leading-8">
             <EvidenceTag>논문 자기보고</EvidenceTag>
             RT-2는 이 world knowledge transfer 효과를 수치로 보고한다. 본 적 없는 물체·배경·환경 평가의
-            평균에서 이전 최고 baseline은 성공률 32~35%였고 RT-2는 62%를 기록했다. 웹 규모 VLM과 함께
+            평균에서 가장 나은 baseline인 MOO는 성공률 35%(RT-1은 32%)였고 RT-2는 62%를 기록했다. 웹 규모 VLM과 함께
             fine-tune한 것이 측정 가능한 이득이라는 근거일 뿐, 모든 로봇과 작업에서 그대로 재현된다는 뜻은
             아니다.
           </p>

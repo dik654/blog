@@ -1284,7 +1284,7 @@ export const commissioningAcceptanceDepth = {
       },
       failure: {
         label: "격리 evidence",
-        output: "(예시 출력 — 실측 아님)\n2 node pass\n4 node group containing dgx-07 fail\nrank 29 NET/IB timeout\nport counter increment on one link",
+        output: "(예시 출력 — 실측 아님)\n2 node pass\n4 node group containing dgx-07 fail\nrank 21 NET/IB timeout\nport counter increment on one link",
         reading: "실패한 group을 반으로 줄이거나 node를 교차 대체하면 endpoint(노드·NIC) 쪽인지 fabric(스위치·케이블) 쪽인지 경계가 좁혀진다. 재부팅하기 전에 log와 counter부터 보존한다.",
       },
       source: {

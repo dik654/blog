@@ -107,12 +107,12 @@ export default function KimiK3ArchitectureArticle() {
             장비 수는 가중치가 먼저 정한다. 공식 MXFP4 체크포인트의 Hugging Face 저장 크기는 1,561GB라서 RTX PRO 6000 8장(768GB)에는 들어가지 않는데, 이 크기는 디스크 기준이어서 실제 VRAM 상주량은 엔진과 포함 범위에 따라 조금 다를 수 있다.
           </p>
           <p>
-            커뮤니티 기록(rtx6kpro 위키, 현장 경험)에서는 공식 MXFP4를 RTX PRO 6000 16장에 TP16과 DCP16으로 돌렸고, 256 token prompt 하나만
-            돌린 단일 시퀀스 속도는 draft 없이 55.8 tok/s, DSpark 122.7 tok/s, DFlash 155.1 tok/s다. 원문이 동시성 결과로 읽지 말라고
+            커뮤니티 기록(<a href="https://github.com/local-inference-lab/rtx6kpro/blob/1b6de11b/models/kimi-k3/production-runtime.md" target="_blank" rel="noreferrer">rtx6kpro 위키의 production-runtime 문서, 커밋 1b6de11b</a>, 현장 경험)에서는 공식 MXFP4를 RTX PRO 6000 16장에 TP16과 DCP16으로 돌렸고, 256 token prompt 하나만
+            돌린 단일 시퀀스 속도는 draft 없이 55.8 tok/s, DSpark 122.7 tok/s, DFlash 155.1 tok/s(중앙값)다. 원문이 동시성 결과로 읽지 말라고
             적어 둔 값이다.
           </p>
           <p>
-            공식 가중치 대신 2bit급 커뮤니티 양자화(QSRT-K2)를 쓰면 9장에 올린 기록이 있지만, 품질 비교는 이 글의 범위 밖이다. MLA KV가 rank마다 복제되는 이유는 <Link to="/cs/ai/kv-cache-fundamentals#parallel-budget">KV cache 기초 글의 21절</Link>, DCP의 비용은 <Link to="/cs/ai/mla-kv-replication-and-decode-context-parallel">decode context parallel 글</Link>에서 이어 본다.
+            공식 가중치 대신 2bit급 커뮤니티 양자화(QSRT-K2)를 쓰면 9장에 올린 <a href="https://github.com/local-inference-lab/rtx6kpro/blob/1b6de11b/models/kimi-k3/README.md" target="_blank" rel="noreferrer">기록</a>이 있지만, 품질 비교는 이 글의 범위 밖이다. MLA KV가 rank마다 복제되는 이유는 <Link to="/cs/ai/kv-cache-fundamentals#parallel-budget">KV cache 기초 글의 21절</Link>, DCP의 비용은 <Link to="/cs/ai/mla-kv-replication-and-decode-context-parallel">decode context parallel 글</Link>에서 이어 본다.
           </p>
         </div>
       </section>

@@ -159,8 +159,8 @@ export default function ParallelismStrategyAndPlacementArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             후보 B는 TP 8 × PP 2다. all-reduce가 NVSwitch 안에서 끝나 한 번에 7 μs, token당 1.1 ms이고, node 경계는 stage 사이의 activation
-            1 MB가 한 번 지나는 35 μs뿐이다. 그런데 한 token이 두 stage를 직렬로 지나며 weight 읽기를 5.2 ms씩 두 번 하므로 TPOT은 약
-            11.5 ms로 A와 비슷하다. 다만 microbatch 둘을 겹치면, 맨 앞 빈칸을 채운 뒤의 정상 상태에서 throughput은 두 배가 된다.
+            1 MB가 한 번 지나는 35 μs뿐이다. 그런데 GPU당 weight가 A처럼 8.75 GB라 stage 하나의 읽기는 2.6 ms이고, 한 token이 두 stage를 직렬로 지나도 5.2 ms여서 TPOT은
+            약 6.3 ms다. microbatch 둘을 겹치면, 맨 앞 빈칸을 채운 뒤의 정상 상태에서 throughput은 겹치지 않을 때의 두 배가 된다.
           </p>
           <p>
             후보 C는 TP 8 × DP 2다. replica 하나가 node 하나에 들어가니 node 경계 통신은 0이고 TPOT은 5.2 + 1.1 = 6.3 ms다. replica가
@@ -178,7 +178,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
           description="decode batch 64, hidden 8192, 80 layer, NVSwitch 900 GB/s · α 5 μs, InfiniBand 50 GB/s · α 15 μs를 쓴 계산 예시다."
           items={[
             { term: "A · TP 16", description: "all-reduce ring이 node 경계를 지나므로 layer마다 두 번씩 InfiniBand를 탄다.", example: "통신 8.4 ms + weight 2.6 ms = TPOT 11 ms, 비율 3.2", boundary: "GPU당 weight는 가장 작지만 통신이 그 이득을 다 먹어 버린다." },
-            { term: "B · TP 8 × PP 2", description: "all-reduce는 node 안에서 끝나고, node 경계를 지나는 것은 stage당 activation 1 MB 한 번이다.", example: "통신 1.1 ms + 경계 0.035 ms, TPOT 약 11.5 ms, throughput 2배", boundary: "한 요청의 latency는 줄지 않으며, microbatch가 찰 때만 이득이다." },
+            { term: "B · TP 8 × PP 2", description: "all-reduce는 node 안에서 끝나고, node 경계를 지나는 것은 stage당 activation 1 MB 한 번이다.", example: "통신 1.1 ms + 경계 0.035 ms, weight 2.6 ms × 2 = TPOT 약 6.3 ms, microbatch 둘이 차면 throughput 2배", boundary: "PP는 한 요청의 latency를 줄이지 않으며, microbatch가 비면 stage가 논다." },
             { term: "C · TP 8 × DP 2", description: "replica 하나가 node 하나에 들어가 node 경계 통신이 없다.", example: "통신 1.1 ms + weight 5.2 ms = TPOT 6.3 ms, throughput 2배", boundary: "replica가 node 하나에 들어갈 때에만 가능하다." },
           ]}
         />
@@ -360,7 +360,7 @@ export default function ParallelismStrategyAndPlacementArticle() {
             { code: "elif g_min ≤ g (PCIe node): TP ← g; MLA 면 DCP ← TP; P2P 경로 확인; 후보 TP 4 × PP 2 를 같은 부하로 실측 비교", note: "PCIe 8장 node에서 실제로 동작한 기록은 TP 8 + DCP 8이다. 'PCIe면 PP'를 기본값으로 두지 않고, 잰 TPOT과 동시성을 보고 고른다." },
             { code: "else: TP ← g; PP ← ceil(g_min / g)", note: "node 하나에 안 들어갈 때에만 PP로 node를 넘는다. 경계 전송은 token당 hidden × 2 byte라 100GbE로도 대역폭은 충분하지만, 한 요청의 속도는 늘지 않는다." },
             { code: "T_comm ← L·2·(α_in + 2(TP−1)/TP · T·h·2 / B_in) + (PP−1)·(α_out + T·h·2 / B_out)", note: "token당 통신 시간은 앞 글의 α + n/B로 센다. TP가 node를 넘으면 α_in·B_in 자리에 α_out·B_out이 들어가 이 항이 급증한다." },
-            { code: "T_comp ← (W_model / TP) / HBM 대역폭 (decode 기준); R ← T_comm / T_comp", note: "R이 1을 넘으면 TP를 낮추고 축을 PP나 DP로 옮긴다. TPOT ≈ PP·T_comp + T_comm이 목표를 넘으면 TP를 올려 T_comp를 줄인다." },
+            { code: "T_comp ← (W_model / TP) / HBM 대역폭 (decode 기준, PP stage를 모두 더한 token당 시간); R ← T_comm / T_comp", note: "R이 1을 넘으면 TP를 낮추고 축을 PP나 DP로 옮긴다. TPOT ≈ T_comp + T_comm이 목표를 넘으면 TP를 올려 T_comp를 줄인다." },
             { code: "DP ← floor(g·n / (TP·PP))", note: "남는 GPU는 모두 replica로 만들어 throughput을 곱한다. 초당 token이 목표에 못 미치면 TP를 올리기보다 node를 늘려 DP를 키우는 쪽이 싸다. PCIe node라면 node마다 replica 하나가 기본이다." },
             { code: "placement: TP 그룹의 rank 를 같은 host 의 연속 GPU 에, PP stage 를 host 순서로 배정; 기동 log 에서 rank↔host 대응 확인", note: "mesh가 맞아도 rank가 node에 걸치면 통신량이 후보 A에 가까워진다." },
           ]}

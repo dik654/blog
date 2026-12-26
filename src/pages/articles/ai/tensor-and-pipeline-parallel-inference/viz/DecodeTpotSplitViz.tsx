@@ -2,18 +2,18 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #decode-impact — 70B·80 layer decode 의 token 당 시간(TPOT).
- * TP 8: weight 5.2 ms + 통신 약 1 ms(α 몫 80 × 2 × 5 μs = 0.8 ms 포함) = 6.2 ms, 통신 16%.
- * TP 16(α 5 μs 그대로라면): 2.6 ms + 1 ms 남짓 = 3.7 ms, 통신 30%.
+ * TP 8: weight 5.2 ms + 통신 약 1.1 ms(α 몫 80 × 2 × 5 μs = 0.8 ms 포함) = 6.3 ms, 통신 18%.
+ * TP 16(α 5 μs 그대로라면): 2.6 ms + 1.15 ms = 3.8 ms, 통신 31%.
  * TP 16 이 node 를 넘어 α 15 μs: 통신 2.4 ms(160 × 15 μs) → 5 ms, TP 8 대비 약 20% 감소.
  */
 const ROWS = [
-  { name: "TP 8 · α 5 μs", weight: 5.2, comm: 1.0, commLabel: "약 1", total: "6.2 ms · 통신 16%" },
-  { name: "TP 16 · α 5 μs 그대로라면", weight: 2.6, comm: 1.1, commLabel: "1 남짓", total: "3.7 ms · 통신 30%" },
+  { name: "TP 8 · α 5 μs", weight: 5.2, comm: 1.1, commLabel: "1.1", total: "6.3 ms · 통신 18%" },
+  { name: "TP 16 · α 5 μs 그대로라면", weight: 2.6, comm: 1.15, commLabel: "1.15", total: "3.8 ms · 통신 31%" },
   { name: "TP 16 · node 를 넘어 α 15 μs", weight: 2.6, comm: 2.4, commLabel: "2.4", total: "5 ms · TP 8 대비 20%↓" },
 ] as const;
 
 const SCENES = [
-  { label: "TP 8", summary: "5.2 + 약 1 = 6.2 ms", note: "통신 약 1 ms 중 0.8 ms 는 byte 와 무관한 고정 비용이다. 80 layer × layer 마다 2 회 × 회마다 5 μs = 800 μs 이고, 남는 것이 byte 에 비례하는 전송 시간이다. 막대 전체가 TPOT 이다." },
+  { label: "TP 8", summary: "5.2 + 1.1 = 6.3 ms", note: "통신 약 1.1 ms 중 0.8 ms 는 byte 와 무관한 고정 비용이다. 80 layer × layer 마다 2 회 × 회마다 5 μs = 800 μs 이고, 남는 것이 byte 에 비례하는 전송 시간이다. 막대 전체가 TPOT 이다." },
   { label: "TP 16 으로 올리면", summary: "weight 절반, 통신은 안 줄음", note: "GPU 당 weight 가 8.75 GB 로 줄어 읽기는 2.6 ms 가 된다. 통신은 참여 rank 가 늘어 오히려 조금 늘어서, TPOT 은 40% 만 줄고 통신 비율은 30% 로 오른다." },
   { label: "TP 16 이 node 를 넘으면", summary: "160 × 15 μs = 2.4 ms", note: "TP 16 은 한 node 의 8 GPU 를 넘어서 all-reduce 의 한 hop 이 NVLink 대신 InfiniBand 를 지난다. α 가 15 μs 로 오르면 통신이 2.4 ms 가 되어 weight 에서 아낀 몫을 먹고, TPOT 은 TP 8 보다 20% 밖에 줄지 않는다." },
 ] as const;

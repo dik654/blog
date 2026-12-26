@@ -15,7 +15,7 @@ const NOTES = [
   "TP 16은 layer마다 두 번의 all-reduce가 16 rank의 ring을 돌고, 그 ring이 node 경계를 지난다. decode 1 MB 기준으로 한 번에 52.5 μs이니 token당 160번이면 8.4 ms가 InfiniBand에 묶인다.",
   "TP 8은 node 안에서 끝나고, node 경계를 지나는 것은 stage 사이의 activation 1 MB 한 번(35 μs)뿐이다. 대신 한 token이 두 stage를 직렬로 지나므로 latency는 줄지 않고 microbatch로 throughput만 늘어난다.",
   "replica 하나가 node 하나에 들어가면 node 경계 통신이 0이다. TP 8의 all-reduce 1.1 ms만 남아 TPOT은 6.3 ms이고, replica가 둘이라 throughput은 두 배다.",
-  "GPU 16장은 같은데 A는 11 ms, B는 11.5 ms, C는 6.3 ms다. 통신 대 계산 비율은 A 3.2, B 0.11, C 0.21이며, 1을 넘는 A는 GPU를 늘려도 빨라지지 않는다.",
+  "GPU 16장은 같은데 A는 11 ms, B와 C는 6.3 ms다. 통신 대 계산 비율은 A 3.2, B 0.22, C 0.21이며, 1을 넘는 A는 GPU를 늘려도 빨라지지 않는다.",
 ] as const;
 
 const NODE_X = [16, 336] as const;
@@ -85,7 +85,7 @@ function CrossLink({ scene }: { scene: number }) {
 
 const BARS = [
   { name: "A · TP 16", comm: 8.4, comp: 2.6 },
-  { name: "B · TP 8 × PP 2", comm: 1.1, comp: 10.4 },
+  { name: "B · TP 8 × PP 2", comm: 1.135, comp: 5.2 },
   { name: "C · TP 8 × DP 2", comm: 1.1, comp: 5.2 },
 ] as const;
 const PX_PER_MS = 30;

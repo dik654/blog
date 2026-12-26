@@ -104,7 +104,7 @@ export default function Capacity() {
         </p>
 
         <h3 id="capacity-sliding" className="scroll-mt-20">
-          sliding-window 층을 회수하느냐가 같은 byte에서 배수를 9배 가른다
+          sliding-window 층을 회수하느냐가 같은 byte에서 배수를 9.5배 가른다
         </h3>
       </div>
       <ShortExplainer spec={CACHE_GROUP_SHORT} />
@@ -249,7 +249,7 @@ C_{max} &\le \left\lfloor\frac{N_{capacity}}{L_{request}}\right\rfloor
           "Prefix-cache sharing, block rounding, speculative branch, encoder token과 request별 길이 차이는 제외한다.",
           "max_num_seqs는 이 memory 상한 아래에서 scheduler가 허용할 요청 수를 제한할 뿐 KV pool을 늘리지 않는다.",
         ]}
-        interpretation="M_pool과 B_token이 고정이면 L_request를 절반으로 줄였을 때 이론적 C_max는 최대 두 배가 된다. 다만 실제 트래픽에서는 요청 길이가 서로 다르므로, 마지막 승인은 active request 길이의 합과 latency·preemption을 함께 보는 load test로 해야 한다."
+        interpretation="M_pool과 B_token이 고정이면 L_request를 절반으로 줄이면 내림하기 전의 몫은 정확히 두 배가 되고, 내림한 정수 C_max는 두 배이거나 거기서 하나 더 늘 수 있다. 다만 실제 트래픽에서는 요청 길이가 서로 다르므로, 마지막 승인은 active request 길이의 합과 latency·preemption을 함께 보는 load test로 해야 한다."
         title="KV capacity와 동시성 상한"
       />
 

@@ -73758,7 +73758,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "사진과 글로만 배운 상식을 실제 손동작으로 옮기려면, 그 지식을 로봇이 알아듣는 명령으로 다시 번역해야 한다.",
         workedExample:
-          "LAION-5B는 58억 5천만 image-text pair를 공개했지만 OpenVLA·Octo의 로봇 시연은 각각 97만·80만 trajectory에 그치고, RT-2는 이 transfer로 본 적 없는 평가의 성공률을 32%에서 62%로 올렸다고 보고한다.",
+          "LAION-5B는 58억 5천만 image-text pair를 공개했지만 OpenVLA·Octo의 로봇 시연은 각각 97만·80만 trajectory에 그치고, RT-2는 이 transfer로 본 적 없는 평가에서 가장 나은 baseline의 35%를 넘는 62% 성공률을 냈다고 보고한다.",
         boundary:
           "VLM benchmark 향상이 곧 embodied AI 전체의 physical action 성능 향상은 아니며, 62%라는 수치도 RT-2 논문의 자기보고 범위로 제한된다.",
       },
@@ -171813,7 +171813,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "Q8과 NVFP4는 모두 payload bit에 block마다 붙는 scale bit을 원소 수로 나눠 더한 평균 bit 폭이 실제 byte라는 같은 규칙을 따르며, 그 폭만 8.5bit와 4.5bit로 다르다.",
         workedExample:
-          "27.781B parameter에 Q8(8.5bit)을 적용하면 약 27.48GiB, NVFP4(4.5bit)를 적용하면 약 14.55GiB로, 앞서 계산한 BF16 51.75GiB의 절반과 4분의 1 수준이다.",
+          "27.781B parameter에 Q8(8.5bit)을 적용하면 약 27.49GiB, NVFP4(4.5bit)를 적용하면 약 14.55GiB로, 앞서 계산한 BF16 51.75GiB의 절반과 4분의 1 수준이다.",
         boundary:
           "NVFP4는 Blackwell급 tensor core가 필요하고 Q8류 INT8 W8A8은 더 넓은 세대에서 돌지만, 두 값 모두 tensor histogram을 대신하지 않는다.",
       },
@@ -171843,7 +171843,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "decode 한 step이 다시 읽는 weight byte는 dense에서는 total parameter에, MoE에서는 router가 고른 active parameter에 비례하므로 known floor가 같아도 필요한 bandwidth가 다르다.",
         workedExample:
-          "80B total·3B active MoE는 BF16 기준 decode마다 약 6GiB만 읽어, 같은 dtype의 80B dense가 step마다 읽는 160GiB보다 약 26배 적다.",
+          "80B total·3B active MoE는 BF16 기준 decode마다 약 6GB만 읽어, 같은 dtype의 80B dense가 step마다 읽는 160GB보다 약 27배 적다.",
         boundary:
           "active parameter가 작다고 capacity 요구까지 줄지는 않아서, consumer GPU에서는 bandwidth보다 total 상주가 먼저 막힐 수 있다.",
       },
@@ -179676,7 +179676,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "여덟 명이 계산을 나눠 맡아도 결과를 합치는 회의는 단계마다 두 번씩 열어야 하고, 인원이 늘어도 회의 수는 줄지 않는다.",
         workedExample:
-          "token 2048, hidden 8192, FP16 이면 all-reduce 하나가 33.6 MB 다. TP 8 ring 에서는 GPU 당 58.7 MB 를 내보내 900 GB/s 에서 65 μs 가 걸리고, layer 당 두 번씩 80 layer 면 약 10 ms 다.",
+          "token 2048, hidden 8192, FP16 이면 all-reduce 하나가 33.6 MB 다. TP 8 ring 에서는 GPU 당 58.7 MB 를 내보내 900 GB/s 에서 65 μs 가 걸리고, layer 당 두 번씩 80 layer 면 α 5 μs 를 더해 약 11 ms 다.",
         boundary:
           "tree 나 NVLS 알고리즘, 송수신 동시 사용 여부에 따라 배수와 시간이 두 배 안팎으로 달라지니, 절대값보다 T 와 degree 에 따른 변화를 읽어야 한다.",
       },
@@ -179864,7 +179864,7 @@ export const ARTICLE_LEARNING: Readonly<
           "5.2 → 2.6 ms",
           "α × 160 불변",
           "ring 단계 증가",
-          "비율 16% → 30%",
+          "비율 18% → 31%",
         ],
         requiredConcepts: [
           "tp-allreduce-per-layer",
@@ -199251,7 +199251,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "가중치는 방에 들어오자마자 자리를 차지하고 activation은 손님 수에 따라 늘어난다.",
         workedExample:
-          "예시 구성에서 가중치 합 14.8 GB 중 text encoder 하나가 9.4 GB이고, 어댑터 관련 항은 0.14 GB로 1%가 되지 않는다. 24 GB 장치면 activation 여유가 9 GB 남짓이다.",
+          "예시 구성에서 가중치 합 14.8 GB 중 text encoder 하나가 9.4 GB이고, 어댑터 관련 항은 0.12 GB로 1%가 되지 않는다. 24 GB 장치면 activation 여유가 9 GB 남짓이다.",
         boundary:
           "파라미터 수는 설명용 예시 구성이다. 실제 모델은 공개 config와 가중치 색인에서 확인해야 한다.",
       },
@@ -199373,10 +199373,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "어댑터 1,000만 개에 gradient 2바이트·master 4바이트·optimizer state 8바이트가 붙을 때 두 번째 항의 크기를 구하고 전체 대비 비중을 써 보자.",
+          "어댑터 1,000만 개에 gradient 2바이트·master 2바이트·optimizer state 8바이트가 붙을 때 두 번째 항의 크기를 구하고 전체 대비 비중을 써 보자.",
         answerChecklist: [
-          "10^7 × 14바이트",
-          "약 0.14 GB",
+          "10^7 × 12바이트",
+          "약 0.12 GB",
           "가중치 14.8 GB 대비",
           "1% 미만",
           "어댑터 방식의 절감은 이 항뿐",
@@ -199421,7 +199421,7 @@ export const ARTICLE_LEARNING: Readonly<
           "24 GB 장치에서 예시 구성으로 어댑터 학습을 할 때 activation에 쓸 수 있는 여유를 계산하고, 배치를 늘릴 때 가장 먼저 넘치는 항이 무엇인지 설명해 보자.",
         answerChecklist: [
           "가중치 14.8 GB",
-          "학습 대상 항 0.14 GB",
+          "학습 대상 항 0.12 GB",
           "여유 약 9 GB",
           "activation 항이 배치에 비례",
           "해상도는 제곱으로",
@@ -199800,7 +199800,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "차의 최고 속도와 실제 주행 속도가 다르듯 명판과 실제 소비는 다른 값이다.",
         workedExample:
-          "회로 용량은 섀시 지속 부하의 합에 여유율을 곱해 잡고, 이중 급전이면 각 경로가 감당해야 할 몫으로 다시 나눈다.",
+          "회로 용량은 섀시 지속 부하의 합에 여유율을 곱해 잡고, 이중 급전이면 나누지 않고 각 경로가 이 전체 값을 혼자 감당하게 잡는다.",
         boundary:
           "지속 부하를 유휴 상태에서 재면 적게 산정된다. 여유율과 회로 산정 기준은 지역 전기 규정을 따르며 이 글의 식은 구조만 보여 준다.",
       },
@@ -267085,7 +267085,7 @@ export const ARTICLE_LEARNING: Readonly<
       "16/16 preflight",
     ],
     changedCaseQuestion:
-      "kernel과 NIC firmware를 함께 바꾸는 rollout을 1→4→16 nodes로 어떻게 설계할까?",
+      "kernel과 NIC firmware를 함께 바꾸는 rollout을 1→2→4→16 nodes로 어떻게 설계할까?",
     changedCaseAnswers: [
       "baseline snapshot",
       "canary reboot",

@@ -83,7 +83,7 @@ export default function Limits() {
         </div>
         <ProgressiveDetail
           title="이 글이 다루지 않은 것"
-          preview="표면 정확도, 줌 아웃 문제, 파일 압축, 도시 규모, 움직이는 장면은 후속 글의 범위다."
+          preview="표면 정확도, 줌 아웃 문제, 파일 압축, 도시 규모, 움직이는 장면은 이 글의 범위 밖이다."
         >
           <div className={PROSE}>
             <p className="leading-7">

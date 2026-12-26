@@ -98,7 +98,7 @@ export default function Library() {
         <ShortExplainer spec={CHECK_SHEET_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            각 절의 표를 합치면 아래 한 장이 된다. 위에서 읽지 말고 아래에서 위로 올라가며 쓰면 되고, 출력은 모두 공식 문서와 소스에서 형식을 확인해 만든 예상 형태다.
+            각 절의 표를 합치면 아래 한 장이 된다. 처음의 네 구간 가운데 링크와 배치를 따로 적고 GPU끼리의 직접 길을 더했기 때문에 '구간' 칸은 여섯 가지이고, 링크가 두 줄이라 줄 수는 일곱이다. 위에서 읽지 말고 아래에서 위로 올라가며 쓰면 되고, 출력은 모두 공식 문서와 소스에서 형식을 확인해 만든 예상 형태다.
           </p>
         </div>
         <ReadTable
