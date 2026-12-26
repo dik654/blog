@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 13장). 부 그림의 13장 칸(C1·R1) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const PROMPT_INJECTION_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-injection",
   tag: "13장 주입",
   question: "읽은 글이 명령이 되면?",
-  scenes: [
+  scenes: ([
     {
       label: "보고서",
       title: "보고서를 요약해 내부에 보내 달라고 한다",
@@ -58,5 +59,5 @@ export const PROMPT_INJECTION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "모델이 숨은 문장을 따라 외부 전송을 제안해도 실행 쪽이 #ops만 허용하는 좁은 권한이면 나가지 않는다. 다음 부는 오래 돌리기다.",
       mentions: ["좁은 권한", "#ops", "오래 돌리기"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("prompt-injection")),
 };

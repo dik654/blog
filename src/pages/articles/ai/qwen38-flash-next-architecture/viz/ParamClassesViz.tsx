@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["체크포인트 180B", "세 묶음으로 분해", "층 하나의 expert", "토큰이 지나는 11개"] as const;
 
 const NOTES = [
-  "공개 가중치 색인의 전체 바이트를 BF16으로 나누면 1,800억 개입니다.",
-  "backbone 125.5B, n-gram 표 51.2B, 예측 모듈이 나머지입니다. 세 묶음은 놓이는 자리가 다릅니다.",
-  "층마다 expert 512개가 있고 하나가 491만 개입니다. 층당 25.2억, 48층이면 1,208억 개입니다.",
-  "토큰 하나는 라우팅된 10개와 공유 1개만 지납니다. 층당 5,407만 개로 전체의 47분의 1입니다.",
+  "공개 가중치 색인의 전체 바이트를 BF16으로 나누면 1,800억 개다.",
+  "backbone 125.5B, n-gram 표 51.2B, 예측 모듈이 나머지다. 세 묶음은 놓이는 자리가 다르다.",
+  "층마다 expert 512개가 있고 하나가 491만 개다. 층당 25.2억, 48층이면 1,208억 개.",
+  "토큰 하나는 라우팅된 10개와 공유 1개만 지난다. 층당 5,407만 개로 전체의 47분의 1이다.",
 ] as const;
 
 const BACKBONE = "#6366f1";
@@ -24,9 +24,9 @@ export default function ParamClassesViz() {
   return (
     <VizFrame
       eyebrow="파라미터 회계"
-      title="같은 모델의 세 숫자는 서로 다른 대상을 셉니다"
-      description="총량과 활성량을 한 막대에 겹쳐 그리지 않고 단계별로 분리했습니다."
-      note="공개 config와 reference 구현의 텐서 모양으로 센 논리적 개수입니다. 양자화 후 실제 메모리와는 다릅니다."
+      title="같은 모델의 세 숫자는 서로 다른 대상을 센다"
+      description="총량과 활성량을 한 막대에 겹쳐 그리지 않고 단계별로 분리했다."
+      note="공개 config와 reference 구현의 텐서 모양으로 센 논리적 개수다. 양자화 후 실제 메모리와는 다르다."
     >
       <div
         id={scenes.playbackId}

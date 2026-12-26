@@ -5,7 +5,7 @@
     "publicArticles": 1150,
     "architectureCandidates": 183,
     "dedicatedVisuals": 1150,
-    "inlineVisuals": 884,
+    "inlineVisuals": 883,
     "customVisuals": 1150,
     "animatedMechanisms": 1037,
     "architectureWithoutAnimation": 10,
@@ -354,7 +354,7 @@
     {
       "route": "ai/agent-serving-slo-and-capacity",
       "publicPath": "cs/ai/agent-serving-slo-and-capacity",
-      "title": "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잽니다",
+      "title": "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잰다",
       "sourcePath": "src/pages/articles/ai/agent-serving-slo-and-capacity.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -1522,7 +1522,7 @@
     {
       "route": "ai/cross-review-error-classes",
       "publicPath": "cs/ai/cross-review-error-classes",
-      "title": "검증이 잡아낸 것은 지식이 아니라 비교의 모양이었습니다",
+      "title": "검증이 잡아낸 것은 지식이 아니라 비교의 모양이었다",
       "sourcePath": "src/pages/articles/ai/cross-review-error-classes.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -2146,7 +2146,7 @@
     {
       "route": "ai/evaluation-datasets-and-pipelines",
       "publicPath": "cs/ai/evaluation-datasets-and-pipelines",
-      "title": "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 신뢰됩니다",
+      "title": "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 믿을 수 있다",
       "sourcePath": "src/pages/articles/ai/evaluation-datasets-and-pipelines.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -2194,7 +2194,7 @@
     {
       "route": "ai/expert-parallelism-moe-systems",
       "publicPath": "cs/ai/expert-parallelism-moe-systems",
-      "title": "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계합니다",
+      "title": "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계한다",
       "sourcePath": "src/pages/articles/ai/expert-parallelism-moe-systems.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -2695,7 +2695,7 @@
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
       "hasAnimatedMechanism": true,
       "hasRecursiveLocator": false,
@@ -3090,7 +3090,7 @@
     {
       "route": "ai/inference-stack-standard-levels",
       "publicPath": "cs/ai/inference-stack-standard-levels",
-      "title": "표준이라는 말에 세 수준이 섞여 있습니다",
+      "title": "표준이라는 말에 세 수준이 섞여 있다",
       "sourcePath": "src/pages/articles/ai/inference-stack-standard-levels.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -3586,7 +3586,7 @@
     {
       "route": "ai/llm-as-a-judge",
       "publicPath": "cs/ai/llm-as-a-judge",
-      "title": "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈립니다",
+      "title": "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈린다",
       "sourcePath": "src/pages/articles/ai/llm-as-a-judge.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -3634,7 +3634,7 @@
     {
       "route": "ai/llm-evaluation-criteria-and-methods",
       "publicPath": "cs/ai/llm-evaluation-criteria-and-methods",
-      "title": "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉩니다",
+      "title": "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉜다",
       "sourcePath": "src/pages/articles/ai/llm-evaluation-criteria-and-methods.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -4322,7 +4322,7 @@
     {
       "route": "ai/mla-kv-replication-and-decode-context-parallel",
       "publicPath": "cs/ai/mla-kv-replication-and-decode-context-parallel",
-      "title": "MLA KV는 GPU를 늘려도 줄지 않습니다",
+      "title": "MLA KV는 GPU를 늘려도 줄지 않는다",
       "sourcePath": "src/pages/articles/ai/mla-kv-replication-and-decode-context-parallel.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -5010,7 +5010,7 @@
     {
       "route": "ai/own-vs-rent-inference-capacity",
       "publicPath": "cs/ai/own-vs-rent-inference-capacity",
-      "title": "무엇이 싼지 묻기 전에 분모를 맞춰야 합니다",
+      "title": "무엇이 싼지 묻기 전에 분모부터 맞춰야 한다",
       "sourcePath": "src/pages/articles/ai/own-vs-rent-inference-capacity.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -5410,7 +5410,7 @@
     {
       "route": "ai/qwen38-flash-next-architecture",
       "publicPath": "cs/ai/qwen38-flash-next-architecture",
-      "title": "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 씁니다",
+      "title": "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 쓴다",
       "sourcePath": "src/pages/articles/ai/qwen38-flash-next-architecture.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -5570,7 +5570,7 @@
     {
       "route": "ai/region-agnostic-inference-routing",
       "publicPath": "cs/ai/region-agnostic-inference-routing",
-      "title": "리전과 모델 버전을 숨기려면 여섯 번 고르게 됩니다",
+      "title": "리전과 모델 버전을 숨기려면 여섯 번 골라야 한다",
       "sourcePath": "src/pages/articles/ai/region-agnostic-inference-routing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -6066,7 +6066,7 @@
     {
       "route": "ai/serving-architecture-matrix",
       "publicPath": "cs/ai/serving-architecture-matrix",
-      "title": "모델 구조가 서빙 장비와 병렬화를 정합니다",
+      "title": "모델 구조가 서빙 장비와 병렬화를 정한다",
       "sourcePath": "src/pages/articles/ai/serving-architecture-matrix.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -13266,7 +13266,7 @@
     {
       "route": "gpu/b300-switchless-network",
       "publicPath": "cs/gpu/b300-switchless-network",
-      "title": "B300 switchless: 28개 물리 edge를 collective까지 추적합니다",
+      "title": "B300 switchless: 28개 물리 edge를 collective까지 추적한다",
       "sourcePath": "src/pages/articles/hw/b300-switchless-network.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,

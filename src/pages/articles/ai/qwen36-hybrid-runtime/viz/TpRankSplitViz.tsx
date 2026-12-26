@@ -17,21 +17,21 @@ const SCENES = [
     summary: "rank당 Delta 36 MiB · KV 16 KiB",
     tp: 4,
     totals: false,
-    note: "GPU 네 장이면 value head 48개를 12개씩 나눠 rank마다 Delta state 36 MiB를 둡니다. KV head도 4개라 rank마다 서로 다른 head 하나를 들고, token 하나의 KV는 rank당 16 KiB입니다.",
+    note: "GPU 네 장이면 value head 48개를 12개씩 나눠 rank마다 Delta state 36 MiB를 둔다. KV head도 4개라 rank마다 서로 다른 head 하나를 들고, token 하나의 KV는 rank당 16 KiB다.",
   },
   {
     label: "TP8",
     summary: "rank당 Delta 18 MiB · KV 16 KiB",
     tp: 8,
     totals: false,
-    note: "GPU를 여덟 장으로 늘리면 value head는 6개씩이라 Delta state가 18 MiB로 절반이 됩니다. KV head는 4개뿐이라 더 나눌 head가 없어 rank 두 개가 같은 head를 복제하고, rank당 KV는 16 KiB 그대로입니다.",
+    note: "GPU를 여덟 장으로 늘리면 value head가 6개씩이라 Delta state는 18 MiB로 절반이 된다. KV head는 4개뿐이라 더 나눌 것이 없어서 rank 두 개가 같은 head를 복제하고, rank당 KV는 16 KiB 그대로다.",
   },
   {
     label: "TP8 전체 합",
     summary: "Delta 144 MiB · KV 128 KiB",
     tp: 8,
     totals: true,
-    note: "여덟 rank를 더하면 Delta state는 144 MiB로 복제가 없지만, KV는 16 KiB × 8 = 128 KiB로 token 하나의 KV 64 KiB가 두 벌 놓입니다(계산).",
+    note: "여덟 rank를 더하면 Delta state는 복제 없이 144 MiB지만, KV는 16 KiB × 8 = 128 KiB라서 token 하나의 KV 64 KiB가 두 벌 놓인다(계산).",
   },
 ] as const;
 
@@ -43,9 +43,9 @@ export default function TpRankSplitViz() {
   return (
     <SceneShell
       eyebrow="Tensor parallel 분할"
-      title="Delta state는 GPU 수만큼 줄고 KV는 head 4개에서 멈춥니다"
-      description="한 줄이 rank 하나(GPU 한 장)입니다. 왼쪽 48칸은 Delta state의 value head로, head마다 128×128 행렬 state가 하나씩 있고 칠한 칸이 그 rank가 가진 몫입니다. 오른쪽 4칸은 full attention이 K/V를 저장하는 KV head입니다. 한 request의 Delta state와 token 하나의 KV를 64층 중 linear 48층·full 16층 기준으로 셉니다."
-      note="본문 계산과 같이 Delta state float32, KV BF16이며 convolution state·MTP 여분 칸·block padding은 뺐습니다. 같은 KV head를 드는 두 rank를 이웃으로 그린 것은 그림을 위한 가정입니다."
+      title="Delta state는 GPU 수만큼 줄고 KV는 head 4개에서 멈춘다"
+      description="한 줄이 rank 하나(GPU 한 장)다. 왼쪽 48칸은 Delta state의 value head이고 head마다 128×128 행렬 state가 하나씩 있으며, 칠한 칸이 그 rank의 몫이다. 오른쪽 4칸은 full attention이 K/V를 저장하는 KV head다. 한 request의 Delta state와 token 하나의 KV를 64층 중 linear 48층·full 16층 기준으로 센다."
+      note="본문 계산처럼 Delta state float32, KV BF16이고 convolution state·MTP 여분 칸·block padding은 뺐다. 같은 KV head를 드는 두 rank를 이웃으로 그린 것은 그림을 위한 가정이다."
       ariaLabel="TP4와 TP8에서 rank마다 맡는 value head와 KV head"
       scenes={SCENES}
       render={(active) => {

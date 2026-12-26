@@ -7,28 +7,28 @@ const STEPS = [
     label: "DeltaNet 1",
     short: "Δ1",
     memory: "recurrent state 갱신",
-    detail: "첫 mixer가 현재 token을 고정 크기 state에 반영합니다.",
+    detail: "첫 mixer가 현재 token을 고정 크기 state에 반영한다.",
     kind: "delta",
   },
   {
     label: "DeltaNet 2",
     short: "Δ2",
     memory: "recurrent state 갱신",
-    detail: "두 번째 mixer도 과거 K/V 열을 새로 붙이지 않습니다.",
+    detail: "두 번째 mixer 역시 과거 K/V 열을 새로 붙이지 않는다.",
     kind: "delta",
   },
   {
     label: "DeltaNet 3",
     short: "Δ3",
     memory: "recurrent state 갱신",
-    detail: "세 번째 압축 memory 뒤에 direct token retrieval layer가 옵니다.",
+    detail: "세 번째 압축 memory 다음에는 direct token retrieval layer 차례다.",
     kind: "delta",
   },
   {
     label: "Gated Attention",
     short: "ATTN",
     memory: "K/V token 한 칸 추가",
-    detail: "이 layer만 과거 token의 K와 V를 sequence 축으로 보존합니다.",
+    detail: "과거 token의 K와 V를 sequence 축에 보존하는 것은 이 layer뿐이다.",
     kind: "attention",
   },
 ] as const;
@@ -40,9 +40,9 @@ export default function HybridScheduleViz() {
   return (
     <VizFrame
       eyebrow="레이어 순서"
-      title="3개의 압축 state layer 뒤에 1개의 direct retrieval layer가 온다"
-      description="이 네 layer짜리 block을 16번 반복합니다. 그림에 초점을 둔 뒤 ← →로 layer를 넘기고 Space로 재생·일시정지할 수 있습니다."
-      note="각 mixer 뒤에는 FFN과 residual update가 이어집니다. 이 그림은 두 memory 방식의 차이를 드러내기 위해 mixer만 전면에 놓았습니다."
+      title="압축 state layer 3개 뒤에 direct retrieval layer 1개"
+      description="네 layer짜리 block 하나가 16번 반복된다. 그림에 초점을 두면 ← →로 layer를 넘기고 Space로 재생·일시정지할 수 있다."
+      note="Mixer 뒤에는 저마다 FFN과 residual update가 이어지지만, 두 memory 방식의 차이가 드러나도록 mixer만 앞에 세웠다."
     >
       <div
         id={scenes.playbackId}

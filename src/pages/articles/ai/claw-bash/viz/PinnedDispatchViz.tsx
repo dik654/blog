@@ -33,34 +33,34 @@ const SCENES: readonly SceneData[] = [
   {
     label: "연결된 경로",
     summary: "7칸 · process 생성까지",
-    note: "Pinned tools dispatch는 input을 deserialize한 뒤 첫 token과 간단한 path heuristic으로 required mode를 정하고, enforcer가 있으면 검사한 다음 run_bash를 호출합니다.",
+    note: "Pinned tools dispatch는 input을 deserialize한 뒤 첫 token과 간단한 path heuristic으로 required mode를 정하고, enforcer가 있으면 검사한 다음 run_bash를 호출한다.",
     states: ["on", "on", "on", "on", "on", "on", "on"],
     side: false,
-    outcome: "검사를 통과하면 process가 생깁니다.",
+    outcome: "검사를 통과하면 process가 생긴다.",
   },
   {
     label: "enforcer 있음 · mode 부족",
     summary: "Denied · process 0",
-    note: "Active mode가 required mode보다 낮으면 enforcer가 Denied를 반환하고 dispatch는 run_bash를 호출하지 않습니다. 그래서 process와 stdout이 만들어지지 않습니다.",
+    note: "Active mode가 required mode보다 낮으면 enforcer가 Denied를 반환하고 dispatch는 run_bash를 호출하지 않는다. 그래서 process와 stdout이 만들어지지 않는다.",
     states: ["on", "on", "on", "on", "stop", "off", "off"],
     side: false,
-    outcome: "Denied에서 멈춥니다. run_bash 호출 0회.",
+    outcome: "Denied에서 멈춘다. run_bash 호출 0회.",
   },
   {
     label: "enforcer 없음 (None)",
     summary: "검사 없이 통과",
-    note: "Enforcer 인자는 Option이고 execute_tool은 enforcer 없이 같은 dispatch를 호출할 수 있습니다. 이때 다섯째 칸은 아무것도 비교하지 않고 그대로 통과합니다.",
+    note: "Enforcer 인자는 Option이고 execute_tool은 enforcer 없이 같은 dispatch를 호출할 수 있다. 이때 다섯째 칸은 아무것도 비교하지 않고 그대로 통과한다.",
     states: ["on", "on", "on", "on", "skip", "on", "on"],
     side: false,
-    outcome: "mode를 비교하지 않고 process가 생길 수 있습니다.",
+    outcome: "mode를 비교하지 않은 채 process가 생길 수 있다.",
   },
   {
     label: "옆에 있는 validation module",
     summary: "호출 경로 미확인",
-    note: "bash_validation.rs의 validate_command는 mode → sed → destructive → path 순서로 검사해 첫 non-Allow 결과를 반환합니다. 같은 commit의 production code에서 이 함수를 부르는 경로는 확인되지 않고 unit test만 확인됩니다.",
+    note: "bash_validation.rs의 validate_command는 mode → sed → destructive → path 순서로 검사해 첫 non-Allow 결과를 반환한다. 같은 commit의 production code에서 이 함수를 부르는 경로는 확인되지 않고 unit test만 확인된다.",
     states: ["off", "off", "off", "off", "off", "off", "off"],
     side: true,
-    outcome: "왼쪽 경로와 연결선이 확인되지 않습니다.",
+    outcome: "왼쪽 경로와의 연결선이 확인되지 않는다.",
   },
 ];
 
@@ -75,9 +75,9 @@ export default function PinnedDispatchViz() {
   return (
     <BashSceneShell
       eyebrow="PINNED DISPATCH"
-      title="실제 Bash dispatch 경로와 validation module은 따로 있습니다"
-      description="왼쪽은 pinned tools/src/lib.rs가 command를 process로 보내는 순서이고, 오른쪽은 같은 commit의 runtime/src/bash_validation.rs입니다. 파란 칸이 그 장면에서 지나는 칸입니다."
-      note="Commit b71afdd… snapshot 기준입니다. 오른쪽 검사가 현재 Bash executor 앞에서 강제된다는 뜻으로 읽지 않습니다."
+      title="실제 Bash dispatch 경로와 validation module은 따로 있다"
+      description="왼쪽은 pinned tools/src/lib.rs가 command를 process로 보내는 순서이고, 오른쪽은 같은 commit의 runtime/src/bash_validation.rs다. 파란 칸이 그 장면에서 지나는 칸이다."
+      note="Commit b71afdd… snapshot 기준이다. 오른쪽 검사가 현재 Bash executor 앞에서 강제된다는 뜻으로 읽지 않는다."
       ariaLabel="pinned Bash dispatch 순서와 연결되지 않은 validation module"
       scenes={SCENES}
       render={(index) => {

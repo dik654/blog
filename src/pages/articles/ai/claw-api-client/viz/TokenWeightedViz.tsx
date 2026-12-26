@@ -18,17 +18,17 @@ const SCENES = [
   {
     label: "요청 수로 세면",
     summary: `hit ${HITS}/${HITS + 1} ≈ ${REQUEST_RATE}%`,
-    note: `칸 하나가 요청 하나입니다. 11번 중 10번이 hit이므로 request hit rate는 약 ${REQUEST_RATE}%로 매우 좋아 보입니다. 하지만 이 숫자는 요청마다 prefix 길이가 얼마인지 보지 않습니다.`,
+    note: `칸 하나가 요청 하나다. 11번 중 10번이 hit이니 request hit rate는 약 ${REQUEST_RATE}%로 아주 좋아 보인다. 하지만 이 숫자는 요청마다 prefix가 얼마나 긴지는 보지 않는다.`,
   },
   {
     label: "token으로 세면",
     summary: `cache read ${fmt(READ_TOTAL)} / ${fmt(ALL_TOKENS)} = ${TOKEN_RATE}%`,
-    note: `같은 11번을 token 너비로 다시 그립니다. 짧은 hit 10번은 합쳐도 ${fmt(READ_TOTAL)} token이고, 긴 miss 한 번이 ${fmt(MISS_TOKENS)} token입니다. Cache read로 처리된 몫은 ${TOKEN_RATE}%뿐입니다.`,
+    note: `같은 11번을 token 너비로 다시 그린다. 짧은 hit 10번은 다 합쳐도 ${fmt(READ_TOTAL)} token인데, 긴 miss 한 번이 ${fmt(MISS_TOKENS)} token이다. Cache read로 처리된 몫은 ${TOKEN_RATE}%뿐이다.`,
   },
   {
     label: "비용은 종류별 단가를 곱해서",
     summary: "p_r·R + p_w·W 또는 p_u·U",
-    note: "실제 비용은 cache read(R), cache write(W), 일반 input(U), output token을 provider usage field에서 따로 모아 같은 가격표 version의 단가를 곱해야 나옵니다. 긴 miss가 write였는지 uncached였는지에 따라 단가도 다르므로, 고정 배율 대신 실제 usage로 계산합니다.",
+    note: "실제 비용은 cache read(R), cache write(W), 일반 input(U), output token을 provider usage field에서 따로 모아 같은 가격표 version의 단가를 곱해야 나온다. 긴 miss가 write였는지 uncached였는지에 따라 단가도 달라서, 고정 배율 대신 실제 usage로 계산한다.",
   },
 ] as const;
 
@@ -36,8 +36,8 @@ export default function TokenWeightedViz() {
   return (
     <ApiSceneShell
       eyebrow="hit rate vs token"
-      title="열 번의 짧은 hit보다 한 번의 긴 miss가 더 클 수 있습니다"
-      description={`짧은 prefix ${fmt(HIT_TOKENS)} token으로 10번 hit, 긴 prefix ${fmt(MISS_TOKENS)} token으로 1번 miss한 workload를 가정했습니다(숫자는 모두 가정). suffix·output token은 빼고 prefix token만 셉니다. 같은 11개 요청을 두 가지 방식으로 셉니다.`}
+      title="짧은 hit 열 번보다 긴 miss 한 번이 더 클 수 있다"
+      description={`짧은 prefix ${fmt(HIT_TOKENS)} token으로 10번 hit하고 긴 prefix ${fmt(MISS_TOKENS)} token으로 1번 miss한 workload를 가정했다(숫자는 모두 가정). suffix·output token은 빼고 prefix token만 센다. 같은 요청 11개를 두 가지 방식으로 센다.`}
       ariaLabel="request hit rate와 token 가중 cache read 비율 비교"
       scenes={SCENES}
       render={(active) => {

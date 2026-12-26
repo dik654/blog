@@ -46,12 +46,12 @@ const AFTER: Record<number, Cell> = {
 const STATES: readonly Cell[][] = [build(A7), build(SHARED), build(B2), build(STEP), build(STEP), build(AFTER)];
 
 const NOTES = [
-  "A의 prompt 7 token이 cell 0~6에 위치 0~6으로 들어갑니다. 각 cell의 bitset에는 A 비트 하나만 켜져 있습니다.",
-  "같은 system prompt 4 token을 B에게 넘깁니다. cell 0~3에 B 비트를 더 켤 뿐 K·V 값은 한 byte도 복사하지 않습니다.",
-  "B만의 뒷부분 2 token은 head가 가리키는 다음 빈 cell 7·8에 위치 4·5로 들어갑니다. B의 cell은 이제 연속이 아닙니다.",
-  "decode 한 step에 A의 위치 7은 cell 9, B의 위치 6은 cell 10에 씁니다. 두 대화의 cell이 배열 안에서 번갈아 섞입니다.",
-  "B의 위치 6 query가 읽을 행입니다. n_kv는 11을 256으로 올린 256칸이고, 그중 B 비트가 있는 7칸만 0, 나머지는 −∞입니다.",
-  "A를 지우면 A 비트만 꺼집니다. cell 4·5·6·9는 비트가 0개가 되어 비고, 공유 cell 0~3은 B 비트가 남아 그대로 있습니다.",
+  "A의 prompt 7 token이 cell 0~6에 위치 0~6으로 들어간다. 각 cell의 bitset에는 A 비트 하나만 켜져 있다.",
+  "같은 system prompt 4 token을 B에게 넘긴다. cell 0~3에 B 비트를 더 켤 뿐 K·V 값은 한 byte도 복사하지 않는다.",
+  "B만의 뒷부분 2 token은 head가 가리키는 다음 빈 cell 7·8에 위치 4·5로 들어간다. 이제 B의 cell은 연속이 아니다.",
+  "decode 한 step에 A의 위치 7은 cell 9, B의 위치 6은 cell 10에 쓴다. 두 대화의 cell이 배열 안에서 번갈아 섞이는 셈이다.",
+  "B의 위치 6 query가 읽을 행이다. n_kv는 11을 256으로 올린 256칸이며, 그중 B 비트가 있는 7칸만 0이고 나머지는 −∞다.",
+  "A를 지우면 A 비트만 꺼진다. cell 4·5·6·9는 비트가 0개가 되어 비고, 공유 cell 0~3은 B 비트가 남아 그대로다.",
 ] as const;
 
 const B_KEEP = new Set([0, 1, 2, 3, 7, 8, 10]);
@@ -74,9 +74,9 @@ export default function KvCellArrayViz() {
   return (
     <VizFrame
       eyebrow="KV cell array"
-      title="공유도 반환도 cell의 sequence 비트를 켜고 끄는 일입니다"
-      description="칸 하나가 KV cell 하나입니다. 칸 안의 수는 그 cell에 적힌 token 위치, 색은 어느 대화의 비트가 켜져 있는지입니다."
-      note="실제 n_ctx는 이보다 훨씬 크고 sequence 비트는 256개입니다. 16칸·두 대화는 설명용 축소입니다."
+      title="공유도 반환도 cell의 sequence 비트를 켜고 끄는 일"
+      description="칸 하나가 KV cell 하나다. 칸 안의 수는 그 cell에 적힌 token 위치이고, 색은 어느 대화의 비트가 켜져 있는지를 뜻한다."
+      note="실제 n_ctx는 이보다 훨씬 크고 sequence 비트는 256개다. 16칸·두 대화는 설명용 축소다."
     >
       <div
         id={scenes.playbackId}

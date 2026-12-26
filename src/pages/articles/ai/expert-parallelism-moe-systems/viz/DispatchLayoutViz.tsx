@@ -32,11 +32,11 @@ function segments(picks: readonly Pick[], gpu: number) {
 }
 
 const SCENES = [
-  { label: "원래 순서 · GPU 0", summary: "token 4개 × top-2 = 입력 8벌", note: "목적 GPU는 expert 번호를 8로 나눈 몫입니다. token 37의 13과 42는 GPU 1과 5로 갑니다." },
-  { label: "Dispatch · 목적지별로 모음", summary: "GPU 0 1벌 · GPU 1 3벌 · GPU 5 4벌", note: "같은 목적지로 가는 입력끼리 모아 보냅니다. expert 3은 GPU 0 자신이라 밖으로 나가지 않습니다." },
-  { label: "도착 · expert별 연속 구간", summary: "GPU 5: e40 | e42 e42 | e44", note: "도착한 입력을 expert별로 이어 붙여 각 expert가 자기 구간을 한 번에 계산합니다. 순서가 섞이니 원래 token을 metadata로 남깁니다." },
-  { label: "Combine · 원래 위치로", summary: "metadata로 token 칸에 되돌림", note: "결과를 metadata대로 원래 token 칸에 돌려놓고 결합합니다. 기록이 틀리면 바이트 수가 맞아도 다른 token의 결과를 합칠 수 있습니다." },
-  { label: "routing 변경 · [13,42] → [14,42]", summary: "목적 GPU 같음 · GPU 1 구간 바뀜", note: "새 선택 14도 GPU 1이라 바이트는 같지만 GPU 1의 구간이 바뀝니다. 옛 handle(위치 기록)은 못 쓰고 새로 dispatch해야 합니다." },
+  { label: "원래 순서 · GPU 0", summary: "token 4개 × top-2 = 입력 8벌", note: "목적 GPU는 expert 번호를 8로 나눈 몫이다. token 37의 13과 42는 GPU 1과 5로 간다." },
+  { label: "Dispatch · 목적지별로 모음", summary: "GPU 0 1벌 · GPU 1 3벌 · GPU 5 4벌", note: "같은 목적지로 가는 입력끼리 모아 보낸다. expert 3은 GPU 0 자신이라 밖으로 나가지 않는다." },
+  { label: "도착 · expert별 연속 구간", summary: "GPU 5: e40 | e42 e42 | e44", note: "도착한 입력을 expert별로 이어 붙여 각 expert가 자기 구간을 한 번에 계산한다. 순서가 섞이므로 원래 token을 metadata로 남긴다." },
+  { label: "Combine · 원래 위치로", summary: "metadata로 token 칸에 되돌림", note: "결과를 metadata대로 원래 token 칸에 돌려놓고 결합한다. 기록이 틀리면 바이트 수가 맞아도 다른 token의 결과를 합칠 수 있다." },
+  { label: "routing 변경 · [13,42] → [14,42]", summary: "목적 GPU 같음 · GPU 1 구간 바뀜", note: "새 선택 14도 GPU 1이라 바이트는 같지만 GPU 1의 구간이 바뀐다. 옛 handle(위치 기록)은 못 쓰니 새로 dispatch해야 한다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -60,9 +60,9 @@ export default function DispatchLayoutViz() {
   return (
     <SceneShell
       eyebrow="Dispatch layout"
-      title="입력은 목적지별로 모였다가 expert별로 다시 놓이고, 기록을 따라 돌아옵니다"
-      description="칩 t37·e13은 'token 37의 입력 한 벌이 expert 13으로 간다'는 뜻입니다. 구간 장면에서는 e13 묶음 안에 t37만 적습니다. GPU 0이 보내는 것만 그렸고, token 35·36·38의 선택은 설명용 가정입니다."
-      note="GPU g에는 expert 8g~8g+7이 있다는 본문 배치를 씁니다. header와 metadata 바이트는 세지 않았습니다."
+      title="입력은 목적지별로 모였다가 expert별로 다시 놓이고, 기록을 따라 돌아온다"
+      description="칩 t37·e13은 'token 37의 입력 한 벌이 expert 13으로 간다'는 뜻이다. 구간 장면에서는 e13 묶음 안에 t37만 적는다. GPU 0이 보내는 것만 그렸고, token 35·36·38의 선택은 설명용 가정이다."
+      note="GPU g에는 expert 8g~8g+7이 있다는 본문 배치를 쓴다. header와 metadata 바이트는 세지 않았다."
       ariaLabel="GPU 0의 token 네 개가 목적지별로 모였다가 expert별 구간에서 계산되고 원래 위치로 돌아오는 과정"
       scenes={SCENES}
       render={(active) => {

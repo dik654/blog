@@ -51,7 +51,7 @@ export const B300_SWITCHLESS_MEASUREMENT = {
   aggregateLineRateGbps: 6400,
   aggregateLineRateGbPerSec: 800,
   warning:
-    "busbw는 nccl-tests가 정의한 보정 지표이며 wire payload goodput이나 다른 노드 수의 throughput과 같지 않습니다.",
+    "busbw는 nccl-tests가 정의한 보정 지표이며 wire payload goodput이나 다른 노드 수의 throughput과 같지 않다.",
 } as const;
 
 export const SWITCHLESS_REQUIRED_ENV = [

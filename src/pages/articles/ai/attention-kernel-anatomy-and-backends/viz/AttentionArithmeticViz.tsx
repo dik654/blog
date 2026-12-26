@@ -19,9 +19,9 @@ export default function AttentionArithmeticViz() {
   return (
     <VizFrame
       eyebrow="2×2 조각 하나의 계산"
-      title="점수 네 칸을 만들고, 같은 네 칸으로 값을 다시 섞습니다"
-      description="Q와 K의 행마다 성분이 두 개입니다. 결과 한 칸에는 두 번 곱하고 두 번 더하는 것으로 세어 4 FLOP를 배정합니다."
-      note="지수 호출, 최대값, 합산, mask와 주소 계산은 행렬곱 FLOP에 섞지 않고 따로 셉니다."
+      title="점수 네 칸을 만들고, 같은 네 칸으로 값을 다시 섞는다"
+      description="Q와 K의 행마다 성분이 두 개이다. 결과 한 칸에는 두 번 곱하고 두 번 더하는 것으로 세어 4 FLOP를 배정한다."
+      note="지수 호출, 최대값, 합산, mask와 주소 계산은 행렬곱 FLOP에 섞지 않고 따로 센다."
     >
       <div className="grid min-w-0 items-center gap-4 sm:grid-cols-[minmax(0,0.7fr)_auto_minmax(0,0.7fr)_auto_minmax(0,1fr)]">
         <CellGrid label="Q · 관심 두 행" />
@@ -46,7 +46,7 @@ export default function AttentionArithmeticViz() {
         <div className="border-l-2 border-primary pl-3 text-sm leading-6"><strong>PV</strong><br /><span className="font-mono">4칸 × 4 FLOP = 16</span></div>
       </div>
       <p className="mt-5 border-t border-border pt-4 text-sm leading-6 text-foreground">
-        조각 하나의 행렬곱 장부는 <strong>16 + 16 = 32 FLOP</strong>이고, 지수 호출은 <strong>4회</strong>로 따로 남습니다.
+        조각 하나의 행렬곱 장부는 <strong>16 + 16 = 32 FLOP</strong>이고, 지수 호출은 <strong>4회</strong>로 따로 남는다.
       </p>
     </VizFrame>
   );

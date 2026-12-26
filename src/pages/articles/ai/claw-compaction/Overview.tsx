@@ -1,12 +1,14 @@
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation";
 import CompactPipelineViz from "./viz/CompactPipelineViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { COMPACT_OVERVIEW_SHORT } from "./viz/overview.shorts";
 
 const FLOW = [
-  ["1 · RAW HISTORY", "요청과 실행 기록", "로그인 401 요청, 검색, 권한 판정, edit와 test 결과가 message history에 쌓입니다."],
-  ["2 · SELECT", "보존 경계", "최근 turn과 끊으면 안 되는 ToolUse/ToolResult를 원문으로 남기고 그 앞부분을 줄일 후보로 고릅니다."],
-  ["3 · PROJECT", "Compacted context", "오래된 기록을 작은 summary로 바꾸되 외부 artifact는 URI와 digest로 다시 찾게 합니다."],
-  ["4 · VERIFY", "다음 행동 복원", "새 context만 보고 goal·근거·권한·수정·test·미해결 상태를 복원할 수 있을 때만 채택합니다."],
+  ["1 · RAW HISTORY", "요청과 실행 기록", "로그인 401 요청, 검색, 권한 판정, edit와 test 결과가 message history에 쌓인다."],
+  ["2 · SELECT", "보존 경계", "최근 turn과 끊으면 안 되는 ToolUse/ToolResult는 원문으로 남기고 그 앞부분을 줄일 후보로 고른다."],
+  ["3 · PROJECT", "Compacted context", "오래된 기록을 작은 summary로 바꾸되 외부 artifact는 URI와 digest로 다시 찾게 한다."],
+  ["4 · VERIFY", "다음 행동 복원", "새 context만 보고 goal·근거·권한·수정·test·미해결 상태를 복원할 수 있을 때만 채택한다."],
 ] as const;
 
 const TERMS = [
@@ -31,29 +33,36 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Compaction은 기록 삭제가 아니라 다음 행동을 위한 context 재구성입니다
+        Compaction은 기록 삭제가 아니라 다음 행동을 위한 context 재구성이다
       </h2>
+
+      <div className="not-prose my-6">
+        <ShortExplainer spec={COMPACT_OVERVIEW_SHORT} />
+      </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          사용자가 “로그인 버튼이 401을 반환하니 원인을 찾아 최소 수정하고 test로 확인해 달라”고 요청했다고 해 보겠습니다. agent가 파일을 읽고, 검색하고, 권한을 확인하고,
-          수정과 test를 반복하면 message history는 빠르게 커집니다. 이때 단순히 앞부분을 지우면 token은 줄지만 어떤 파일을 왜 바꿨는지와 무엇이 아직 실패하는지도 함께
-          사라질 수 있습니다.
+          사용자가 “로그인 버튼이 401을 반환하니 원인을 찾아 최소 수정하고 test로 확인해 달라”고 요청했다고 해 보자. agent가 파일을 읽고 검색하고 권한을 확인한 뒤
+          수정과 test를 반복하는 동안 message history는 빠르게 커진다. 이때 앞부분을 그냥 지우면 token은 줄지만, 어떤 파일을 왜 바꿨는지와 무엇이 아직
+          실패하는지도 함께 사라질 수 있다.
         </p>
         <p>
           <strong>Compaction</strong>은 이 history를 다음 model request에 넣을 더
-          작은 <strong>context state</strong>로 바꾸는 runtime 변환입니다. Model의
-          weight를 바꾸거나 장기 기억을 만드는 일이 아니며, 원 transcript를
-          lossless archive로 대체하는 기능도 아닙니다. Context의 일반적인 선택·
-          memory·token budget은 <a href="/cs/ai/context-engineering">context engineering</a>
-          이 소유하고, 이 글은 pinned Claw Code 구현이 실제로 어떤 history를
-          줄이는지와 그 구현에 어떤 검증을 더해야 하는지를 다룹니다.
+          작은 <strong>context state</strong>로 바꾸는 runtime 변환이다. Model의
+          weight를 바꾸거나 장기 기억을 만드는 일이 아니고, 원 transcript를
+          lossless archive로 대체하는 기능도 아니다.
         </p>
-        <p>그림을 보기 전에 세 가지를 예측해 보세요.</p>
+        <p>
+          Context의 일반적인 선택·memory·token budget은{" "}
+          <a href="/cs/ai/context-engineering">context engineering</a>이 소유한다.
+          여기서는 pinned Claw Code 구현이 실제로 어떤 history를 줄이는지, 그
+          구현에 어떤 검증을 더해야 하는지를 다룬다.
+        </p>
+        <p>그림을 보기 전에 세 가지를 예측해 보자.</p>
         <ol>
-          <li>오래된 <code>ToolUse</code>는 버리고 대응하는 <code>ToolResult</code>만 최근 원문에 남겨도 provider가 작업 흐름을 복원할 수 있을까요?</li>
-          <li>Compaction 전 이미 실행된 <code>auth.ts</code> 수정은 예전 context를 다시 채택하면 함께 되돌아갈까요?</li>
-          <li>다음 agent가 거부된 권한과 실패한 test를 복원하지 못한다면 token 수가 충분히 줄었어도 새 state를 채택해도 될까요?</li>
+          <li>오래된 <code>ToolUse</code>는 버리고 대응하는 <code>ToolResult</code>만 최근 원문에 남겨도 provider가 작업 흐름을 복원할 수 있을까?</li>
+          <li>Compaction 전에 이미 실행한 <code>auth.ts</code> 수정은 예전 context를 다시 채택하면 함께 되돌아갈까?</li>
+          <li>다음 agent가 거부된 권한과 실패한 test를 복원하지 못한다면, token 수가 충분히 줄었어도 새 state를 채택해도 될까?</li>
         </ol>
       </div>
 
@@ -78,11 +87,11 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>먼저 다섯 용어만 구분하면 됩니다</h3>
+        <h3>먼저 다섯 용어만 구분하면 된다</h3>
         <p>
-          초심자가 가장 자주 헷갈리는 부분은 session 저장소, model context와
-          실행 결과를 모두 “기억”이라고 부르는 것입니다. 이 글에서는 다음처럼
-          구분합니다.
+          초심자가 가장 자주 헷갈리는 것은 session 저장소, model context, 실행
+          결과를 모두 “기억”이라고 부르는 대목이다. 여기서는 다음처럼 나눠
+          부른다.
         </p>
       </div>
 
@@ -99,21 +108,23 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>실제 구현과 원하는 안전 계약을 같은 것으로 쓰지 않습니다</h3>
+        <h3>실제 구현과 원하는 안전 계약은 따로 적는다</h3>
         <p>
-          분석 대상은 독립 공개 Claw Code 재구현의 commit
-          <code>b71afdd…</code>입니다. 이 snapshot의 compaction은 LLM에게
-          자유 요약을 맡기지 않습니다. 오래된 message에서 role별 개수, tool 이름,
-          최근 user request, 특정 keyword가 든 pending 문장, file candidate,
-          current work와 짧은 timeline을 규칙으로 뽑습니다. 빠르고 재현 가능하지만,
-          permission denial이나 edit/test receipt를 별도 typed field로 보존하는
-          구현은 아닙니다.
+          분석 대상은 독립 공개 Claw Code 재구현의 commit{" "}
+          <code>b71afdd…</code>이다. 이 snapshot의 compaction은 LLM에게 자유
+          요약을 맡기지 않는다. 오래된 message에서 role별 개수, tool 이름, 최근
+          user request, 특정 keyword가 든 pending 문장, file candidate, current
+          work와 짧은 timeline을 규칙으로 뽑는다.
         </p>
         <p>
-          따라서 아래 ledger의 “반드시 보존” 항목은 현재 heuristic이 모두
-          보장한다는 설명이 아니라, 로그인 작업을 안전하게 이어가기 위해
-          추가해야 할 <strong>desired state contract</strong>입니다. 반면 stale
-          trace는 원본 artifact를 다시 찾을 수 있을 때 context에서 줄일 수 있습니다.
+          빠르고 재현 가능하지만, permission denial이나 edit/test receipt를 별도
+          typed field로 보존하는 구현은 아니다.
+        </p>
+        <p>
+          따라서 아래 ledger의 “반드시 보존” 항목을 현재 heuristic이 모두
+          보장한다고 읽으면 안 된다. 그 항목은 로그인 작업을 안전하게 이어가려면
+          더해야 할 <strong>desired state contract</strong>다. 반면 stale trace는 원본
+          artifact를 다시 찾을 수 있을 때 context에서 줄여도 된다.
         </p>
       </div>
 
@@ -133,20 +144,26 @@ export default function Overview() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Context를 되돌려도 이미 발생한 effect는 되돌아가지 않습니다</h3>
+        <h3>Context를 되돌려도 이미 발생한 effect는 되돌아가지 않는다</h3>
         <p>
-          Compaction이 바꾸는 것은 session의 message representation입니다. 이미
+          Compaction이 바꾸는 것은 session의 message representation이다. 이미
           실행한 <code>auth.ts</code> edit, process 실행이나 network request는
-          workspace와 외부 시스템에 남습니다. 옛 context를 유지한다고 file이
+          workspace와 외부 시스템에 그대로 남는다. 옛 context를 유지한다고 file이
           원래대로 돌아가지 않으며, summary에 “승인됨”이라고 적는다고 새 권한이
-          생기지도 않습니다. Permission과 tool effect의 정본은 각각
-          <a href="/cs/ai/claw-permissions"> permission runtime</a>과
-          <a href="/cs/ai/claw-tool-system"> tool receipt</a>에 있어야 합니다.
+          생기지도 않는다.
         </p>
         <p>
-          예를 들어 edit가 성공한 직후 ToolResult를 session에 저장하기 전에 process가 죽었다면, 다음 agent는 “결과 message가 없으니 edit를 다시
-          실행한다”고 결정해서는 안 됩니다. stable operation ID와 before/after digest로 workspace effect를 조회하고, 완료 여부가 불명확하면
-          사람에게 넘긴 뒤 test를 이어갑니다. compaction은 이 reconciliation을 대신하지 않습니다.
+          Permission과 tool effect의 정본은 각각
+          <a href="/cs/ai/claw-permissions"> permission runtime</a>과
+          <a href="/cs/ai/claw-tool-system"> tool receipt</a>에 있어야 한다.
+        </p>
+        <p>
+          예를 들어 edit가 성공한 직후, ToolResult를 session에 저장하기 전에 process가 죽었다고 하자. 다음 agent가 “결과 message가 없으니 edit를 다시
+          실행한다”고 결정해서는 안 된다.
+        </p>
+        <p>
+          stable operation ID와 before/after digest로 workspace effect를 조회하고, 완료 여부가 불명확하면
+          사람에게 넘긴 뒤 test를 이어간다. compaction은 이 reconciliation을 대신하지 않는다.
         </p>
       </div>
 
@@ -164,23 +181,22 @@ export default function Overview() {
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/conversation.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> Conversation loop가 누적 usage를 언제 확인하고 compacted session을 언제 채택하는지 확인해야 합니다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Pinned source는 누적 input-token threshold, <code>maybe_auto_compact</code>, session 교체, compaction event와 다음 turn 전 glob health probe를 구현합니다.</p>
-            <p><strong>전제·조건:</strong> 링크된 commit의 runtime·session·tool executor와 환경변수 parsing을 함께 읽은 snapshot입니다.</p>
-            <p><strong>근거 범위:</strong> Auto trigger signal, recent-message 기본 정책, compacted session assignment와 liveness probe의 실제 동작을 뒷받침합니다.</p>
-            <p><strong>비주장:</strong> Glob probe가 goal·permission·receipt의 semantic fidelity를 검사하거나 candidate 실패 시 외부 effect까지 rollback한다는 뜻은 아닙니다.</p>
+            <p><strong>문제:</strong> Conversation loop가 누적 usage를 언제 확인하고 compacted session을 언제 채택하는지 확인해야 한다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> Pinned source는 누적 input-token threshold, <code>maybe_auto_compact</code>, session 교체, compaction event와 다음 turn 전 glob health probe를 구현한다.</p>
+            <p><strong>전제·조건:</strong> 링크된 commit의 runtime·session·tool executor와 환경변수 parsing을 함께 읽은 snapshot이다.</p>
+            <p><strong>근거 범위:</strong> Auto trigger signal, recent-message 기본 정책, compacted session assignment와 liveness probe의 실제 동작을 뒷받침한다.</p>
+            <p><strong>비주장:</strong> Glob probe가 goal·permission·receipt의 semantic fidelity를 검사하거나 candidate 실패 시 외부 effect까지 rollback한다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>이제 실제 변환 경로부터 따라갑니다</h3>
+        <h3>다음은 실제 변환 경로</h3>
         <p>
-          다음 절에서는 수동·auto·오류 복구 trigger를 분리한 뒤, pinned
+          다음 절에서는 수동·auto·오류 복구 trigger를 나눠 본 뒤, pinned{" "}
           <code>compact_session</code>이 최근 tail과 tool pair 경계를 계산하고
-          synthetic system summary를 만드는 과정을 한 단계씩 살펴봅니다. 그
-          다음에는 반복 merge, line compressor와 semantic fidelity 평가를
-          차례로 확장합니다.
+          synthetic system summary를 만드는 과정을 한 단계씩 살핀다. 반복 merge,
+          line compressor, semantic fidelity 평가는 그 뒤에 차례로 넓혀 간다.
         </p>
       </div>
     </section>

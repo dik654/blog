@@ -18,45 +18,45 @@ type Verdict = "적용" | "무시" | "보류" | "";
 
 const SCENES = [
   {
-    label: "#1이 도착합니다",
+    label: "#1이 도착한다",
     summary: "seq(S) 0 → 1",
-    note: "아직 아무것도 적용하지 않은 state의 번호는 0입니다. #1은 바로 다음 번호이므로 reducer가 적용하고, text buffer에 첫 문장이 들어갑니다.",
+    note: "아직 아무것도 적용하지 않은 state의 번호는 0이다. #1은 바로 다음 번호라서 reducer가 적용하고, text buffer에 첫 문장이 들어간다.",
     verdicts: ["적용", "", "", "", ""] as Verdict[],
     stateSeq: 0,
     nextSeq: 1,
     tool: "없음",
   },
   {
-    label: "#2가 도착합니다",
+    label: "#2가 도착한다",
     summary: "seq(S) 1 → 2",
-    note: "#2도 바로 다음 번호입니다. ToolStarted를 적용해 tool call A의 진행 항목을 만듭니다.",
+    note: "#2도 바로 다음 번호다. ToolStarted를 적용해 tool call A의 진행 항목을 만든다.",
     verdicts: ["적용", "적용", "", "", ""] as Verdict[],
     stateSeq: 1,
     nextSeq: 2,
     tool: "A · 실행 중",
   },
   {
-    label: "#2가 한 번 더 도착합니다",
+    label: "#2가 한 번 더 도착한다",
     summary: "2 ≤ 2 → duplicate",
-    note: "재전송된 #2의 번호는 이미 적용한 값 이하입니다. duplicate로 무시하므로 tool 항목이 두 개로 늘지 않고 state도 그대로입니다.",
+    note: "다시 온 #2의 번호는 이미 적용한 값 이하다. duplicate로 무시하므로 tool 항목이 두 개로 늘지 않고 state도 그대로다.",
     verdicts: ["적용", "적용", "무시", "", ""] as Verdict[],
     stateSeq: 2,
     nextSeq: 2,
     tool: "A · 실행 중",
   },
   {
-    label: "#3을 건너뛰고 #4가 도착합니다",
+    label: "#3을 건너뛰고 #4가 도착한다",
     summary: "4 ≠ 2 + 1 → gap",
-    note: "바로 다음 번호는 3인데 4가 왔습니다. #4를 바로 적용하지 않고 보류합니다. 빠진 #3 자리를 빈 text로 메우지도 않습니다.",
+    note: "바로 다음 번호는 3인데 4가 왔다. #4는 곧장 적용하지 않고 보류하며, 빠진 #3 자리를 빈 text로 메우지도 않는다.",
     verdicts: ["적용", "적용", "무시", "보류", ""] as Verdict[],
     stateSeq: 2,
     nextSeq: 2,
     tool: "A · 실행 중",
   },
   {
-    label: "Replay로 #3을 받아 순서대로 적용합니다",
+    label: "Replay로 #3을 받아 순서대로 적용한다",
     summary: "#3 → #4 · seq(S) 4",
-    note: "보존된 replay 범위에서 #3을 다시 받아 먼저 적용하고, 보류했던 #4를 이어서 적용합니다. 같은 event들을 같은 순서로 넣었으므로 누가 다시 돌려도 같은 화면 state가 나옵니다.",
+    note: "보존된 replay 범위에서 #3을 다시 받아 먼저 적용한 다음 보류했던 #4를 잇는다. 같은 event들을 같은 순서로 넣었으니 누가 다시 돌려도 같은 화면 state가 나온다.",
     verdicts: ["적용", "적용", "무시", "적용", "적용"] as Verdict[],
     stateSeq: 2,
     nextSeq: 4,
@@ -76,8 +76,8 @@ export default function EventSequenceReducerViz() {
     <CliSceneShell
       eyebrow="Deterministic reducer"
       title="번호가 겹치거나 빠진 event를 reducer가 처리하는 순서"
-      description="도착한 event 목록과, reducer가 그 event를 적용해 만든 화면 state를 나란히 봅니다. seq(S)는 state에 마지막으로 적용한 event 번호입니다. event 내용과 도착 순서는 설명용 가정입니다."
-      note="이 순서 규칙은 화면을 재현하는 계약입니다. network 전달이 exactly-once가 되거나 tool side effect가 되돌려진다는 뜻은 아닙니다."
+      description="도착한 event 목록과, reducer가 그 event를 적용해 만든 화면 state를 나란히 본다. seq(S)는 state에 마지막으로 적용한 event 번호다. event 내용과 도착 순서는 설명용 가정이다."
+      note="이 순서 규칙은 화면을 재현하는 계약이다. network 전달이 exactly-once가 되거나 tool side effect가 되돌려진다는 뜻은 아니다."
       ariaLabel="event sequence 번호에 따라 적용, duplicate 무시, gap 보류를 보여주는 장면"
       scenes={SCENES}
       render={(active) => {

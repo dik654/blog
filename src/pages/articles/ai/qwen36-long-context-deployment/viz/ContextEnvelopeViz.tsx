@@ -33,9 +33,9 @@ export default function ContextEnvelopeViz() {
   return (
     <VizFrame
       eyebrow="Context support envelope"
-      title="같은 max length 숫자라도 입력·위치 표현·검증 범위가 다르다"
-      description="세 profile을 비교합니다. ← →로 profile을 넘기고 Space로 자동 재생을 켜거나 끌 수 있습니다."
-      note="Extended profile은 native profile의 자동 확대판이 아닙니다. 위치별 품질·latency·memory를 별도 evidence로 남깁니다."
+      title="max length 숫자가 같아도 입력·위치 표현·검증 범위는 다르다"
+      description="세 profile 비교. ← →로 profile을 넘기고 Space로 자동 재생을 켜거나 끈다."
+      note="Extended profile은 native profile을 자동으로 늘린 판이 아니다. 위치별 품질·latency·memory는 별도 evidence로 남긴다."
     >
       <div
         id={scenes.playbackId}
@@ -104,7 +104,7 @@ export default function ContextEnvelopeViz() {
             <li key={profile.label}>
               <strong>{index + 1}. {profile.label} · {profile.limit}</strong>
               <span className="mt-1 block text-muted-foreground">
-                입력은 {profile.input}, 위치 표현은 {profile.position}, 배포 전 확인할 증거는 {profile.test}입니다.
+                입력은 {profile.input}, 위치 표현은 {profile.position}, 배포 전 확인할 증거는 {profile.test}이다.
               </span>
             </li>
           ))}

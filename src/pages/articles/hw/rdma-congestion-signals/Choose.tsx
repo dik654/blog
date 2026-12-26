@@ -1,15 +1,18 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RDMA_CHECKED_HEAD, RDMA_CHOOSE_HEAD } from "./viz/heads.shorts";
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
-/** 본문 대응: 8(choosing-signal) → 9(sources) → review(prediction-questions). 숫자는 ../rdma-congestion-signals.tsx 머리 주석의 공유 숫자. */
+/** 본문 대응: 8(choosing-signal) → 9(unverified) → review(prediction-questions). 숫자는 ../rdma-congestion-signals.tsx 머리 주석의 공유 숫자. */
 export default function Choose() {
   return (
     <>
       <section id="choosing-signal" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 어떤 신호를 쓸지는 바꿀 수 있는 장비가 먼저 정한다</h2>
+        <ShortExplainer spec={RDMA_CHOOSE_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             방법을 고르는 질문은 정확도가 아니라 어느 장비를 손댈 수 있느냐에서 시작한다. 스위치가 ECN 표시만 해 준다면 DCQCN이 쓸 수 있는 전부이고, NIC의 시각만 믿을 수 있다면 왕복 시간 방식이 가능하며, 스위치와 NIC를 모두 바꿀 수 있어야 INT가 열린다. 손실을 견디는 전송은 NIC의 전송 계층이 받쳐 줄 때만 선택지가 된다.
@@ -88,8 +91,9 @@ export default function Choose() {
         </div>
       </section>
 
-      <section id="sources" data-teach-level="7" className="scroll-mt-20">
+      <section id="unverified" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={RDMA_CHECKED_HEAD} />
         <div className={PROSE}>
           <p className="leading-7">
             2026-12-24에 직접 열어 읽은 것은 세 가지다. ECN 표준 RFC 3168의 코드포인트와 라우터·TCP 동작, Ultra Ethernet 설계 개요 문서 본문의 NSCC·살포·SACK·트리밍·RCCC 서술, IRN 초록의 6~83%와 NIC 자원 3~10%다. 숫자는 모두 해당 저자의 평가이며 일반화하지 않았다.

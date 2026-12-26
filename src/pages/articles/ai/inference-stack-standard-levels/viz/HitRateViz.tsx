@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: hit-rate 절의 ExplainedFormula — 라우팅 정책이 적중률을 정하고 그것이 큐를 좌우한다 */
 const SCENES = [
-  "돌아가며 보내면 흩어집니다",
-  "캐시를 보고 보내면 모입니다",
-  "다시 계산할 일감이 줄어듭니다",
-  "그런데 첫 토큰은 더 크게 줄었습니다",
+  "돌아가며 보내면 흩어진다",
+  "캐시를 보고 보내면 모인다",
+  "다시 계산할 일감이 줄어든다",
+  "그런데 첫 토큰은 더 크게 줄었다",
 ] as const;
 
 /** 공개된 실험 구성 */
@@ -45,18 +45,18 @@ export default function HitRateViz() {
   const aware = s >= 1;
 
   const NOTES = [
-    `같은 앞부분을 쓰는 요청 ${GROUP}개가 복제본 ${REPLICAS}개에 차례로 뿌려지면 서로 다른 곳에 떨어집니다. 앞 요청이 만들어 둔 캐시를 뒤 요청이 못 쓰므로 적중률이 복제본 수의 역수 수준인 ${pct(HIT_RR)}퍼센트에 머뭅니다.`,
-    `캐시가 어디 있는지를 보고 고르면 같은 앞부분을 쓰는 요청이 한 곳으로 모입니다. 적중률이 ${pct(HIT_AWARE)}퍼센트 근처로 올라가고, 첫 요청만 앞부분을 계산하면 나머지는 건너뜁니다.`,
-    `다시 계산해야 하는 양은 적중하지 않은 비율에 비례합니다. ${pct(work(HIT_RR))}퍼센트에서 ${pct(work(HIT_AWARE))}퍼센트로 내려갔으니 일감이 약 ${WORK_RATIO.toFixed(1)}분의 1이 됩니다. 여기까지는 산술입니다.`,
-    `그런데 공개된 실험에서 첫 토큰은 ${TTFT_BEFORE_S}초에서 ${TTFT_AFTER_MS}밀리초로 약 ${TTFT_RATIO.toFixed(0)}배 줄었습니다. 일감이 준 것보다 훨씬 큽니다. 줄어든 일감이 큐를 포화에서 빼냈기 때문이고, 포화 근처에서는 대기가 비선형으로 움직입니다.`,
+    `같은 앞부분을 쓰는 요청 ${GROUP}개가 복제본 ${REPLICAS}개에 차례로 뿌려지면 서로 다른 곳에 떨어진다. 앞 요청이 만들어 둔 캐시를 뒤 요청이 못 쓰므로 적중률이 복제본 수의 역수 수준인 ${pct(HIT_RR)}퍼센트에 머문다.`,
+    `캐시가 어디 있는지 보고 고르면 같은 앞부분을 쓰는 요청이 한 곳으로 모인다. 적중률이 ${pct(HIT_AWARE)}퍼센트 근처로 올라가고, 첫 요청만 앞부분을 계산하면 나머지는 건너뛴다.`,
+    `다시 계산해야 하는 양은 적중하지 않은 비율에 비례한다. ${pct(work(HIT_RR))}퍼센트에서 ${pct(work(HIT_AWARE))}퍼센트로 내려갔으니 일감이 약 ${WORK_RATIO.toFixed(1)}분의 1이 된다. 여기까지는 산술이다.`,
+    `그런데 공개된 실험에서 첫 토큰은 ${TTFT_BEFORE_S}초에서 ${TTFT_AFTER_MS}밀리초로 약 ${TTFT_RATIO.toFixed(0)}배 줄었다. 일감이 준 것보다 훨씬 크다. 줄어든 일감이 큐를 포화에서 빼냈기 때문이고, 포화 근처에서는 대기가 비선형으로 움직인다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="라우팅 정책이 정하는 것"
-      title="어디로 보낼지가 다시 계산할 양을 정합니다"
-      description="같은 앞부분을 쓰는 요청을 흩뿌리면 캐시를 못 쓰고, 모으면 첫 요청만 계산하면 됩니다."
-      note="공개된 실험 구성은 H100 16장에 복제본 8개, 공유 앞부분이 있는 합성 워크로드 초당 60요청입니다. 적중률 값은 그 구성에서의 어림이고 측정치가 아닙니다."
+      title="어디로 보낼지가 다시 계산할 양을 정한다"
+      description="같은 앞부분을 쓰는 요청을 흩뿌리면 캐시를 못 쓰지만, 모으면 첫 요청만 계산하면 된다."
+      note="공개된 실험 구성은 H100 16장에 복제본 8개, 공유 앞부분이 있는 합성 워크로드 초당 60요청이다. 적중률 값은 그 구성에서의 어림이며 측정치가 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -176,7 +176,7 @@ export default function HitRateViz() {
                     +{Math.round(THROUGHPUT_GAIN * 100)}%
                   </text>
                   <text x={14} y={192} fontSize={9} fontWeight={700} fill={ACCENT}>
-                    일감은 {WORK_RATIO.toFixed(1)}분의 1인데 첫 토큰은 {TTFT_RATIO.toFixed(0)}배 줄었습니다 · 포화에서 빠져나온 몫입니다
+                    일감은 {WORK_RATIO.toFixed(1)}분의 1인데 첫 토큰은 {TTFT_RATIO.toFixed(0)}배 줄었다 · 포화에서 빠져나온 몫이다
                   </text>
                 </>
               )}

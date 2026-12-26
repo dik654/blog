@@ -18,7 +18,7 @@ const SCENES = [
     received: ["A", "B", "C"],
     dup: [] as readonly string[],
     missing: [] as readonly string[],
-    note: "처음 만든 결과 vector에서 offset 0부터 head_limit 3개를 잘라 A·B·C를 받습니다. 순서와 개수는 설명을 위한 가정입니다.",
+    note: "처음 만든 결과 vector에서 offset 0부터 head_limit 3개를 잘라 A·B·C를 받는다. 순서와 개수는 설명용 가정이다.",
   },
   {
     label: "그 사이 file 추가",
@@ -27,7 +27,7 @@ const SCENES = [
     received: ["A", "B", "C"],
     dup: [] as readonly string[],
     missing: [] as readonly string[],
-    note: "다음 요청 전에 새 file N이 생겨 결과 vector의 앞쪽에 들어갔다고 가정합니다. offset은 이 변화를 모릅니다. query digest나 snapshot identity가 offset에 들어 있지 않기 때문입니다.",
+    note: "다음 요청 전에 새 file N이 생겨 결과 vector의 앞쪽에 들어갔다고 가정한다. offset에는 query digest나 snapshot identity가 없어서 이 변화를 모른다.",
   },
   {
     label: "2차 · offset 3 (추가 뒤)",
@@ -36,7 +36,7 @@ const SCENES = [
     received: ["A", "B", "C", "C", "D", "E"],
     dup: ["C"] as readonly string[],
     missing: ["N"] as readonly string[],
-    note: "2차 요청은 새로 만든 vector에 skip 3을 적용해 C·D·E를 받습니다. C는 이미 받은 결과이고, 앞에 끼어든 N은 어느 page에도 없습니다.",
+    note: "2차 요청은 새로 만든 vector에 skip 3을 적용해 C·D·E를 받는다. C는 이미 받은 결과이고, 앞에 끼어든 N은 어느 page에도 없다.",
   },
   {
     label: "2차 · offset 3 (삭제 뒤)",
@@ -45,7 +45,7 @@ const SCENES = [
     received: ["A", "B", "C", "E"],
     dup: [] as readonly string[],
     missing: ["D"] as readonly string[],
-    note: "반대로 A가 지워지면 vector는 B·C·D·E가 되고, skip 3 뒤에는 E만 남습니다. D는 한 번도 받지 못합니다. 그래서 본문은 offset 대신 새 glob·path·regex 조건으로 좁히라고 권합니다.",
+    note: "반대로 A가 지워지면 vector는 B·C·D·E가 되고 skip 3 뒤에는 E만 남아 D는 한 번도 받지 못한다. 그래서 본문은 offset 대신 새 glob·path·regex 조건으로 좁히라고 권한다.",
   },
 ] as const;
 
@@ -85,8 +85,8 @@ export default function OffsetChurnViz() {
     <SceneShell
       eyebrow="Offset paging"
       title="offset은 위치만 기억하고 무엇을 봤는지는 모른다"
-      description="파란 칸이 그 요청에서 잘라 받은 page입니다. head_limit 3과 결과 순서 A~E는 가정이며, offset은 만들어진 vector에 skip을 적용합니다."
-      note="hardening된 pagination은 stable ordering·query digest·snapshot version을 cursor에 묶어야 한다는 것이 본문의 방향입니다."
+      description="파란 칸이 그 요청에서 잘라 받은 page다. head_limit 3과 결과 순서 A~E는 가정이며, offset은 만들어진 vector에 skip을 적용한다."
+      note="hardening한 pagination은 stable ordering·query digest·snapshot version을 cursor에 묶어야 한다는 것이 본문의 방향이다."
       ariaLabel="file 추가와 삭제 뒤 같은 offset이 중복과 누락을 만드는 과정"
       scenes={SCENES}
       render={(active) => {

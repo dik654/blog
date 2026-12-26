@@ -47,35 +47,35 @@ const SCENES = [
       { lane: 1, start: 0, len: COMPUTE, kind: "compute" },
     ] as Bar[],
     bound: null as number | null,
-    note: "50GB/s(가정한 유효 단방향)에서 remote 왕복 56MiB는 1.174ms, 균형 계산은 1.847ms입니다. 아직 순서 없이 길이만 놓았습니다.",
+    note: "50GB/s(가정한 유효 단방향)에서 remote 왕복 56MiB는 1.174ms, 균형 계산은 1.847ms다. 아직 순서 없이 길이만 놓았다.",
   },
   {
     label: "차례로 하면",
     summary: "0.587 + 1.847 + 0.587 = 3.021ms",
     bars: serial(COMM_ROUND),
     bound: null,
-    note: "token 하나는 dispatch → 계산 → combine 순서입니다. 전체를 한 덩어리로 처리하면 세 구간이 이어져 3.021ms입니다.",
+    note: "token 하나는 dispatch → 계산 → combine 순서다. 전체를 한 덩어리로 처리하면 세 구간이 이어져 3.021ms다.",
   },
   {
     label: "chunk 4개로 겹치면",
     summary: "2.140ms ≥ 하한 1.847ms",
     bars: chunked(COMM_ROUND),
     bound: Math.max(COMM_ROUND, COMPUTE),
-    note: "다른 chunk의 통신과 계산을 겹쳐도 첫 dispatch와 마지막 combine은 남아 2.140ms입니다. max 1.847ms는 보장이 아니라 하한입니다.",
+    note: "다른 chunk의 통신과 계산을 겹쳐도 첫 dispatch와 마지막 combine은 남아 2.140ms다. max 1.847ms는 보장이 아니라 하한이다.",
   },
   {
     label: "통신도 GPU 자원을 쓴다",
     summary: "계산 구간이 얼마나 늘지는 측정",
     bars: [...chunked(COMM_ROUND), { lane: 1, start: COMM_ROUND / 2 / CHUNKS + COMPUTE, len: 0, kind: "unknown" }] as Bar[],
     bound: Math.max(COMM_ROUND, COMPUTE),
-    note: "통신도 SM과 메모리를 써서 겹치는 동안 계산이 느려질 수 있습니다. 얼마나 늘지는 측정해야 알아 '+ ?'로만 표시했습니다.",
+    note: "통신도 SM과 메모리를 써서 겹치는 동안 계산이 느려질 수 있다. 얼마나 늘지는 재 봐야 알아 '+ ?'로만 표시했다.",
   },
   {
     label: "450GB/s라면",
     summary: "차례로 1.977ms · 하한 1.847ms",
     bars: serial(COMM_FAST),
     bound: Math.max(COMM_FAST, COMPUTE),
-    note: "가정한 유효 450GB/s면 왕복은 약 0.130ms입니다. 차례로 해도 1.977ms라 하한 1.847ms와 차이가 작고 계산이 끝을 정합니다.",
+    note: "가정한 유효 450GB/s면 왕복은 약 0.130ms다. 차례로 해도 1.977ms라 하한 1.847ms와 차이가 작고 계산이 끝을 정한다.",
   },
 ] as const;
 
@@ -86,9 +86,9 @@ export default function OverlapTimelineViz() {
   return (
     <SceneShell
       eyebrow="Overlap"
-      title="통신과 계산을 겹쳐도 끝나는 시각은 두 시간의 max보다 앞당겨지지 않습니다"
-      description="가로축은 한 GPU의 시간(ms)입니다. 위 줄은 통신, 아래 줄은 expert 계산입니다. 7절의 가정 수치(56MiB, 50GB/s, 600TFLOP/s)를 그대로 썼고, chunk 4개 균등 분할은 설명용 가정입니다."
-      note="고정 지연, 경합, metadata는 넣지 않았습니다. 가장 바쁜 GPU가 1.75배를 받는 경우는 1절 그림이 다룹니다."
+      title="통신과 계산을 겹쳐도 끝나는 시각은 두 시간의 max보다 앞당겨지지 않는다"
+      description="가로축은 한 GPU의 시간(ms)이다. 위 줄은 통신, 아래 줄은 expert 계산이다. 7절의 가정 수치(56MiB, 50GB/s, 600TFLOP/s)를 그대로 썼고, chunk 4개 균등 분할은 설명용 가정이다."
+      note="고정 지연, 경합, metadata는 넣지 않았다. 가장 바쁜 GPU가 1.75배를 받는 경우는 1절 그림이 다룬다."
       ariaLabel="통신과 계산을 차례로 할 때와 chunk로 겹칠 때의 한 GPU 시간표"
       scenes={SCENES}
       render={(active) => {

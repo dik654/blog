@@ -8,7 +8,7 @@ export default function ExpertRouteCaseViz() {
     <figure data-viz="expert-route-case" className="my-8 min-w-0 rounded-xl border border-border/70 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Token 37 · top-2 route</p>
-        <p className="mt-2 text-lg font-semibold">8KiB 입력 두 개를 보내고 8KiB 결과 두 개를 돌려받습니다</p>
+        <p className="mt-2 text-lg font-semibold">8KiB 입력 두 개를 보내고 8KiB 결과 두 개를 돌려받는다</p>
       </figcaption>
       <div data-viz-canvas className="mt-6 min-w-0">
         <div className="rounded-lg border border-border/70 p-4">
@@ -29,8 +29,8 @@ export default function ExpertRouteCaseViz() {
           ))}
         </div>
         <div className="mt-4 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-          Dispatch 16KiB + combine 16KiB = 논리 payload 32KiB입니다. 두 result가 모두 돌아와야 GPU 0이
-          <span className="font-mono text-foreground"> .25y₁₃ + .75y₄₂</span>를 계산합니다.
+          Dispatch 16KiB + combine 16KiB = 논리 payload 32KiB다. 두 result가 모두 돌아와야 GPU 0이
+          <span className="font-mono text-foreground"> .25y₁₃ + .75y₄₂</span>를 계산한다.
         </div>
       </div>
     </figure>

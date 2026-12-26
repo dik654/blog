@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: six-choices 절 — 여섯 단계가 후보를 좁히고, 시간은 마지막에 쓰인다 */
 const SCENES = [
-  "① 엣지 · 누구인지 확인합니다",
-  "② 모델 선택 · 기능이 후보를 자릅니다",
-  "③④ 리전과 클러스터 · 제약이 자릅니다",
-  "⑤⑥ 파드와 엔진 · 시간은 여기서 씁니다",
+  "① 엣지 · 누구인지 확인한다",
+  "② 모델 선택 · 기능이 후보를 자른다",
+  "③④ 리전과 클러스터 · 제약이 자른다",
+  "⑤⑥ 파드와 엔진 · 시간은 여기서 쓴다",
 ] as const;
 
 /** 각 단계가 무엇을 정하고, 얼마를 쓰고, 남은 (스냅샷, endpoint) 쌍이 몇 개인지 */
@@ -49,18 +49,18 @@ export default function RequestJourneyViz() {
   const done = s === SCENES.length - 1;
 
   const NOTES = [
-    `가장 가까운 PoP에서 TLS를 끝내고 키를 확인해 테넌트 정책을 요청에 붙입니다. 아직 GPU와는 아무 상관이 없고, 고를 수 있는 (스냅샷, endpoint) 쌍은 ${STAGES[0].left}개 그대로입니다.`,
-    `슬러그는 모델 이름이 아니라 계약입니다. 이 요청이 쓰는 도구 호출을 지원하지 않는 스냅샷이 여기서 빠져 쌍이 ${STAGES[0].left}개에서 ${STAGES[1].left}개로 줄어듭니다. 아직 ${upTo(2)}밀리초입니다.`,
-    `한국 밖으로 나갈 수 없는 테넌트면 서울만 후보라 쌍이 ${STAGES[2].left}개로 잘리고, 리전 안에서 클러스터를 고르면 ${STAGES[3].left}개가 됩니다. 후보가 없으면 넘기지 않고 실패시킵니다.`,
-    `EPP가 큐 깊이와 KV 여유와 캐시 적중을 보고 파드를 고릅니다. 고르는 데 쓴 시간은 합쳐 ${ROUTING_MS}밀리초이고 엔진이 ${ENGINE_MS}밀리초를 씁니다. 여섯 번의 선택이 ${ROUTING_SHARE}퍼센트입니다.`,
+    `가장 가까운 PoP에서 TLS를 끝내고 키를 확인해 테넌트 정책을 요청에 붙인다. 아직 GPU와는 아무 상관이 없고, 고를 수 있는 (스냅샷, endpoint) 쌍은 ${STAGES[0].left}개 그대로다.`,
+    `슬러그는 모델 이름이 아니라 계약이다. 이 요청이 쓰는 도구 호출을 지원하지 않는 스냅샷이 여기서 빠져 쌍이 ${STAGES[0].left}개에서 ${STAGES[1].left}개로 줄어든다. 아직 ${upTo(2)}밀리초다.`,
+    `한국 밖으로 나갈 수 없는 테넌트면 서울만 후보라 쌍이 ${STAGES[2].left}개로 잘리고, 리전 안에서 클러스터를 고르면 ${STAGES[3].left}개가 된다. 후보가 없으면 넘기지 않고 실패시킨다.`,
+    `EPP가 큐 깊이와 KV 여유와 캐시 적중을 보고 파드를 고른다. 고르는 데 쓴 시간은 합쳐 ${ROUTING_MS}밀리초이고 엔진이 ${ENGINE_MS}밀리초를 쓴다. 여섯 번의 선택이 ${ROUTING_SHARE}퍼센트다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="리전도 모델 버전도 고르지 않는 API"
-      title="여섯 번 고르지만 시간은 마지막 한 번에서 씁니다"
-      description="앞의 다섯 단계는 후보를 자르는 일이고, 첫 토큰까지의 시간은 대부분 엔진 안에서 흐릅니다."
-      note="한 요청의 예시 값입니다. 라우팅 계층 합은 측정 범위를 정하기 전의 가정이고, 큐 대기는 부하에 따라 0에서 수 초까지 움직입니다."
+      title="여섯 번 고르지만 시간은 마지막 한 번에서 쓴다"
+      description="앞의 다섯 단계는 후보를 자르는 일이고, 첫 토큰까지의 시간은 대부분 엔진 안에서 흐른다."
+      note="한 요청의 예시 값이다. 라우팅 계층 합은 측정 범위를 정하기 전의 가정이고, 큐 대기는 부하에 따라 0에서 수 초까지 움직인다."
     >
       <div
         id={scenes.playbackId}
@@ -196,7 +196,7 @@ export default function RequestJourneyViz() {
                     prefill {PREFILL_MS}ms
                   </text>
                   <text x={COL_X} y={192} fontSize={9.5} fontWeight={700} fill={MUTED}>
-                    여섯 번의 선택이 첫 토큰까지의 {ROUTING_SHARE}퍼센트입니다
+                    여섯 번의 선택이 첫 토큰까지의 {ROUTING_SHARE}퍼센트다
                   </text>
                 </>
               ) : (

@@ -25,10 +25,10 @@ const VLLM: readonly Step[] = [
 const JOBS = ["RoPE 적용", "새 K·V를 cache에 쓰기", "FP8 KV면 쓰기 전 양자화", "cache 전체와 attention"] as const;
 
 const SCENES = [
-  { label: "층 하나에서 할 일", summary: "RoPE → KV 쓰기 → attention", lit: "jobs", note: "Q·K·V를 받으면 위치 정보를 넣는 RoPE를 적용하고, 새 K·V를 cache에 쓰고, cache 전체와 attention을 계산합니다. FP8 KV라면 쓰기 전에 양자화도 합니다. 두 엔진의 차이는 이 일을 몇 번의 호출로 나누느냐입니다." },
-  { label: "TensorRT-LLM context 단계", summary: "앞의 일을 한 묶음으로", lit: "trt", note: "attentionOp.cpp가 bias, RoPE 계수, KV cache 버퍼, 양자화 출력 버퍼를 한 parameter 묶음에 담아 invokeQKVPreprocessing 한 번으로 넘깁니다. 그 뒤 fused multi-head attention kernel이 attention을 계산합니다." },
-  { label: "vLLM FlashAttention backend", summary: "RoPE와 KV 쓰기가 따로", lit: "vllm", note: "RoPE는 모델 층이 먼저 적용하고, do_kv_cache_update가 reshape_and_cache_flash로 K·V를 slot 위치에 따로 씁니다. attention은 외부 FlashAttention 함수가 block_table을 받아 계산합니다." },
-  { label: "합친 쪽이 얻고 내주는 것", summary: "왕복 감소 ↔ 지원 조합 부담", lit: "both", note: "합치면 Q·K·V를 GPU 메모리에서 읽고 쓰는 왕복이 줄어듭니다. 대신 kernel 하나가 맡는 조합이 많아져, 모델 구조나 dtype이 바뀔 때마다 그 kernel 쪽에 지원을 넣어야 합니다." },
+  { label: "층 하나에서 할 일", summary: "RoPE → KV 쓰기 → attention", lit: "jobs", note: "Q·K·V를 받으면 위치 정보를 넣는 RoPE를 적용하고, 새 K·V를 cache에 쓴 뒤 cache 전체와 attention을 계산한다. FP8 KV라면 쓰기 전에 양자화도 한다. 두 엔진의 차이는 이 일을 몇 번의 호출로 나누느냐에 있다." },
+  { label: "TensorRT-LLM context 단계", summary: "앞의 일을 한 묶음으로", lit: "trt", note: "attentionOp.cpp가 bias, RoPE 계수, KV cache 버퍼, 양자화 출력 버퍼를 한 parameter 묶음에 담아 invokeQKVPreprocessing 한 번으로 넘기고, 그 뒤 fused multi-head attention kernel이 attention을 계산한다." },
+  { label: "vLLM FlashAttention backend", summary: "RoPE와 KV 쓰기가 따로", lit: "vllm", note: "RoPE는 모델 층이 먼저 적용하고, do_kv_cache_update가 reshape_and_cache_flash로 K·V를 slot 위치에 따로 쓴다. attention은 외부 FlashAttention 함수가 block_table을 받아 계산하는 몫이다." },
+  { label: "합친 쪽이 얻고 내주는 것", summary: "왕복 감소 ↔ 지원 조합 부담", lit: "both", note: "합치면 Q·K·V를 GPU 메모리에서 읽고 쓰는 왕복이 줄어든다. 대신 kernel 하나가 맡는 조합이 많아져, 모델 구조나 dtype이 바뀔 때마다 그 kernel 쪽에 지원을 넣어야 한다." },
 ] as const;
 
 function Lane({ title, steps, lit, color }: { title: string; steps: readonly Step[]; lit: boolean; color: string }) {
@@ -62,9 +62,9 @@ export default function AttentionPathViz() {
   return (
     <SceneShell
       eyebrow="attention 앞의 일"
-      title="같은 일을 TensorRT-LLM은 한 묶음으로, vLLM은 나눠서 부릅니다"
-      description="위 칩은 층 하나의 attention에서 할 일이고, 아래 두 줄은 각 엔진이 그 일을 부르는 순서입니다. 번호가 호출 순서입니다."
-      note="TensorRT-LLM 줄은 context 단계 경로입니다. 줄의 칸 수는 본문이 적은 단계 이름의 수이며, 메모리 왕복 횟수를 잰 값이 아닙니다."
+      title="같은 일을 TensorRT-LLM은 한 묶음으로, vLLM은 나눠서 부른다"
+      description="위 칩은 층 하나의 attention에서 할 일이고, 아래 두 줄은 각 엔진이 그 일을 부르는 순서다. 번호가 곧 호출 순서다."
+      note="TensorRT-LLM 줄은 context 단계 경로다. 줄의 칸 수는 본문이 적은 단계 이름의 수이며, 메모리 왕복 횟수를 잰 값이 아니다."
       ariaLabel="TensorRT-LLM과 vLLM의 attention 전처리 호출 순서 비교"
       scenes={SCENES}
       render={(active) => {

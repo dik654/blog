@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 2부 5장 여러 GPU로 나눈다) 흐름. 부 층 5장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "2권 추론 › GPU 여러 장 › 나누기"이다.
@@ -17,7 +18,7 @@ export const SPLIT_ACROSS_GPUS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-split-gpus",
   tag: "5장 나누기",
   question: "모델을 어떻게 나눌까?",
-  scenes: [
+  scenes: ([
     {
       label: "도착",
       title: "140 GB 모델은 80 GB GPU 한 장에 안 들어간다",
@@ -57,5 +58,5 @@ export const SPLIT_ACROSS_GPUS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "8장짜리 node 두 대에서 TP 16은 통신이 node를 넘어 토큰 시간이 11 ms가 된다. 배치 고르기에서 TP 8을 node 안에 두고 DP 2로 복제하면 6.3 ms다. 값은 decode batch 64를 놓은 계산 예시다.",
       mentions: ["배치 고르기", "토큰 시간", "TP 8"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("split-across-gpus")),
 };

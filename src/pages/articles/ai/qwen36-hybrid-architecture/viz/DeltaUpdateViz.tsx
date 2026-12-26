@@ -32,7 +32,7 @@ const SCENES: readonly Scene[] = [
     focusRow: true,
     changed: [],
     kvCols: 6,
-    note: "state는 key 방향(행) × value 성분(열) 행렬입니다. 이번 token의 key는 a 방향이고 value는 (5, 1)입니다.",
+    note: "state는 key 방향(행) × value 성분(열)의 행렬이다. 이번 token의 key는 a 방향, value는 (5, 1)이다.",
   },
   {
     label: "감쇠 γ = .9",
@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
     focusRow: false,
     changed: [[0, 0], [0, 1], [1, 0], [1, 1]],
     kvCols: 6,
-    note: "쓰기 전에 모든 칸에 .9를 곱해 오래된 association을 줄입니다. 3.333은 3.0, 2.0은 1.8이 됩니다.",
+    note: "쓰기에 앞서 모든 칸에 .9를 곱해 오래된 association을 줄인다. 3.333은 3.0으로, 2.0은 1.8로 내려간다.",
   },
   {
     label: "key a로 예측 읽기",
@@ -49,7 +49,7 @@ const SCENES: readonly Scene[] = [
     changed: [],
     read: [3, 1],
     kvCols: 6,
-    note: "key가 a 방향이므로 a 행을 그대로 읽어 예측 (3, 1)을 얻습니다. 이 state가 이미 알고 있는 값입니다.",
+    note: "key가 a 방향이니 a 행을 그대로 읽으면 예측 (3, 1)이 나온다. state가 이미 알고 있는 값이다.",
   },
   {
     label: "오차 = value − 예측",
@@ -59,7 +59,7 @@ const SCENES: readonly Scene[] = [
     read: [3, 1],
     error: [2, 0],
     kvCols: 6,
-    note: "실제 value (5, 1)에서 예측 (3, 1)을 빼면 오차는 (2, 0)입니다. 두 번째 성분은 이미 맞으므로 고칠 것이 없습니다.",
+    note: "실제 value (5, 1)에서 예측 (3, 1)을 빼면 오차는 (2, 0). 두 번째 성분은 이미 맞아 고칠 것이 없다.",
   },
   {
     label: "오차만 쓰기 β = .25",
@@ -70,7 +70,7 @@ const SCENES: readonly Scene[] = [
     error: [2, 0],
     write: [0.5, 0],
     kvCols: 7,
-    note: "β × 오차 = (.5, 0)을 a 행에만 더합니다. 바뀐 칸은 하나, 행렬은 여전히 4칸입니다. attention이었다면 같은 step에 KV 열이 6에서 7로 늘었습니다.",
+    note: "β × 오차 = (.5, 0)을 a 행에만 더한다. 바뀐 칸은 하나이고 행렬은 여전히 4칸인데, attention이었다면 같은 step에 KV 열이 6에서 7로 늘었을 것이다.",
   },
   {
     label: "대비 · 단순 누적",
@@ -80,7 +80,7 @@ const SCENES: readonly Scene[] = [
     write: [5, 1],
     kvCols: 7,
     danger: true,
-    note: "오차 대신 value 전체 (5, 1)을 더하면 a 행이 (8, 2)가 됩니다. 이미 맞던 두 번째 성분까지 다시 쌓여 같은 내용이 중복됩니다.",
+    note: "오차 대신 value 전체 (5, 1)을 더하면 a 행이 (8, 2)가 된다. 이미 맞던 두 번째 성분까지 다시 쌓여 같은 내용이 겹친다.",
   },
 ];
 
@@ -113,9 +113,9 @@ export default function DeltaUpdateViz() {
   return (
     <VizFrame
       eyebrow="Delta rule · one step"
-      title="state 행렬을 키우지 않고 key 행의 틀린 만큼만 고쳐 씁니다"
-      description="행은 key 방향 a·b, 열은 value 성분 두 개입니다. 주황 테두리 행이 이번 key가 가리키는 행이고 초록으로 깜빡이는 칸이 이번 장면에서 값이 바뀐 칸입니다."
-      note="γ=.9, 예측 3, value 5, 오차 2, β=.25, 쓰는 양 .5는 본문 값입니다. b 행 값, 두 번째 성분, KV 열 수 6은 설명용 가정입니다."
+      title="state 행렬은 키우지 않고 key 행의 틀린 만큼만 고쳐 쓴다"
+      description="행은 key 방향 a·b, 열은 value 성분 두 개다. 주황 테두리는 이번 key가 가리키는 행, 초록으로 깜빡이는 칸은 이번 장면에서 값이 바뀐 곳이다."
+      note="γ=.9, 예측 3, value 5, 오차 2, β=.25, 쓰는 양 .5는 본문 값이다. b 행 값, 두 번째 성분, KV 열 수 6은 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

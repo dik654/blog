@@ -1,0 +1,155 @@
+// 장면 1 overview, 장면 2 black-box, 장면 3 case, 장면 4 picture, 장면 5 need, 장면 6 names,
+// 장면 7 mechanism, 장면 8 source, 장면 9 comparison, 장면 10 limits
+// 장 흐름 split-across-gpus의 "나누는 축" 칸에서 갈라지는 글. 숫자는 본문의 가정 값이다.
+import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+const N = (id: string, label: string, role: string, x: number, y: number, tone?: ShortNode["tone"]): ShortNode => ({ id, label, role, x, y, tone });
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-expert-ep",
+  tag: "여러 GPU · expert 병렬",
+  question: "전문가가 멀면 어떻게?",
+  scenes: [
+    {
+      label: "선택",
+      title: "고른 전문가가 다른 GPU에 있다",
+      subtitle: "1절 · 갈라짐",
+      diagram: {
+        nodes: [N("n0", "나누는 축", "갈라짐", C[0], R[0], "muted"), N("n1", "token 37", "8KiB", C[1], R[0], "accent"), N("n2", "GPU 1·5", "expert 13·42", C[1], R[1])],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**token 37**은 **GPU 1·5**까지 가야 한다",
+      narration: "여러 GPU로 나누는 장의 나누는 축 칸에서 갈라짐. GPU 0의 token 37이 고른 expert 13·42는 GPU 1·5에 있다.",
+      mentions: ["나누는 축", "token 37", "GPU 1·5"],
+    },
+    {
+      label: "계약",
+      title: "입력과 번호·가중치를 넣고 합을 받는다",
+      subtitle: "2절 · 입출력",
+      diagram: {
+        nodes: [N("n0", "token 37", "8KiB", C[0], R[0], "accent"), N("n1", "번호·가중치", "top-2", C[1], R[0]), N("n2", "가중합", "원위치", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**가중합**이 같아야 배치를 비교할 수 있다",
+      narration: "token 37과 번호·가중치를 넣으면 가중합이 나온다. 장치 배치를 바꿔도 weight와 routing이 같아야 비교된다.",
+      mentions: ["token 37", "번호·가중치", "가중합"],
+    },
+    {
+      label: "바이트",
+      title: "두 곳에 8KiB씩 보내고 돌려받는다",
+      subtitle: "3절 · 왕복 32KiB",
+      diagram: {
+        nodes: [N("n0", "token 37", "8KiB", C[0], R[0], "accent"), N("n1", "보내기 16KiB", "8+8", C[1], R[0]), N("n2", "돌려받기", "16KiB", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "token 하나의 왕복은 **32KiB**다",
+      narration: "token 37은 8KiB를 두 곳에 보내 보내기 16KiB, 돌려받기 16KiB로 왕복 32KiB다.",
+      mentions: ["token 37", "보내기 16KiB", "돌려받기"],
+    },
+    {
+      label: "경로",
+      title: "값과 돌아갈 위치를 함께 옮긴다",
+      subtitle: "4절 · dispatch·combine",
+      diagram: {
+        nodes: [N("n0", "Dispatch", "목적지별", C[0], R[0]), N("n1", "expert 계산", "구간별", C[1], R[0]), N("n2", "Combine", "원위치", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**Combine**은 위치 기록이 있어야 맞다",
+      narration: "Dispatch는 목적지별로 모으고 expert 계산 뒤 Combine이 원래 token 위치로 돌려놓는다.",
+      mentions: ["Dispatch", "expert 계산", "Combine"],
+    },
+    {
+      label: "이유",
+      title: "저장을 아끼면 이동이 생긴다",
+      subtitle: "5절 · 복제 대 이동",
+      diagram: {
+        nodes: [N("n0", "전부 복제", "16.125GiB", C[0], R[0], "warn"), N("n1", "나눠 두기", "2.016GiB", C[1], R[0]), N("n2", "원격 통신", "그 대가", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**나눠 두기**는 **원격 통신**을 낳는다",
+      narration: "weight를 전부 복제하면 16.125GiB지만 나눠 두기는 GPU당 2.016GiB다. 대신 원격 통신이 생긴다.",
+      mentions: ["전부 복제", "나눠 두기", "원격 통신"],
+    },
+    {
+      label: "이름",
+      title: "expert를 나누는 방식이 EP다",
+      subtitle: "6절 · 세 병렬화",
+      diagram: {
+        nodes: [N("n0", "EP", "expert 나눔", C[0], R[0], "accent"), N("n1", "TP", "행렬 나눔", C[1], R[0]), N("n2", "DP", "입력 나눔", C[1], R[1])],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**EP**는 expert의 배치 축을 나눈다",
+      narration: "EP는 expert를 장치에 나누고, TP는 행렬을 나누며, DP는 입력을 나눠 복제 실행한다.",
+      mentions: ["EP", "TP", "DP"],
+    },
+    {
+      label: "부하",
+      title: "평균 바이트와 가장 늦은 GPU를 본다",
+      subtitle: "7절 · 쏠림",
+      diagram: {
+        nodes: [N("n0", "평균 56MiB", "원격 왕복", C[0], R[0]), N("n1", "균형 1.847ms", "GPU당", C[1], R[0], "accent"), N("n2", "1.75배 3.232ms", "바쁜 GPU", C[1], R[1], "warn")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "끝은 **바쁜 GPU**가 정한다",
+      narration: "평균 56MiB는 같아도 균형 1.847ms와 달리 바쁜 GPU는 1.75배 3.232ms가 걸린다.",
+      mentions: ["평균 56MiB", "균형 1.847ms", "바쁜 GPU"],
+    },
+    {
+      label: "코드",
+      title: "받는 개수와 유효 범위를 넘긴다",
+      subtitle: "8절 · EPBuffer",
+      diagram: {
+        nodes: [N("n0", "EPBuffer", "dispatch", C[0], R[0]), N("n1", "수신 개수", "CPU·GPU", C[1], R[0]), N("n2", "handle", "새 배정마다", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "routing이 바뀌면 **handle**을 새로 만든다",
+      narration: "EPBuffer dispatch는 수신 개수를 CPU나 GPU에서 다루며, 선택이 바뀌면 handle을 새로 받아야 한다.",
+      mentions: ["EPBuffer", "수신 개수", "handle"],
+    },
+    {
+      label: "비교",
+      title: "공유와 복제는 다른 비용을 바꾼다",
+      subtitle: "9절 · 배치의 선택",
+      diagram: {
+        nodes: [N("n0", "node 공유", "복사 5.251", C[0], R[0], "accent"), N("n1", "뜨거운 복제", "memory", C[1], R[0]), N("n2", "교환 backend", "NVLink", C[1], R[1], "warn")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "PCIe node는 **교환 backend**부터 따진다",
+      narration: "node 공유는 기대 복사 5.251로 줄이고 뜨거운 복제는 memory를 쓴다. 교환 backend는 NVLink를 요구하는 경우가 있다.",
+      mentions: ["node 공유", "뜨거운 복제", "교환 backend"],
+    },
+    {
+      label: "한계",
+      title: "batch가 작으면 고정 비용만 남는다",
+      subtitle: "10절 · 측정 조건",
+      diagram: {
+        nodes: [N("n0", "32 token", "512KiB", C[0], R[0]), N("n1", "고정 비용", "안 줄어듦", C[1], R[0], "warn"), N("n2", "분해 측정", "p99", C[1], R[1], "accent")],
+        edges: [{ from: "n0", to: "n1" }, { from: "n1", to: "n2" }],
+        pulses: [{ from: "n0", to: "n1", kind: "request" }, { from: "n1", to: "n2", kind: "request" }],
+        highlight: ["n2"],
+      },
+      takeaway: "**고정 비용**은 batch를 줄여도 남는다",
+      narration: "32 token이면 전송은 512KiB지만 고정 비용은 비례해 줄지 않아 분해 측정이 필요하다.",
+      mentions: ["32 token", "고정 비용", "분해 측정"],
+    },
+  ],
+};

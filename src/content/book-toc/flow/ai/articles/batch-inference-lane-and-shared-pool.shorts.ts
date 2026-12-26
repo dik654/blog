@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 요청 하나(분홍 원)는 C0·R0, 배치 차선은 C1·R0에 모든 장면에서 있고, 그 절이 다루는 것 둘을 아래 줄에 놓는다.
  * 숫자는 모두 글에 있는 값(설명용 가정)이다.
  */
-const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "배치 차선"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "배치 차선"], origin: { x: 222, y: 153 } } as const;
 
 type Box = readonly [id: string, label: string, role: string, tone?: ShortNode["tone"]];
 

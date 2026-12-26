@@ -19,7 +19,7 @@ const SCENES = [
       { left: "owner = w-3 기록", registry: "owner w-3", right: "", mark: "none" },
       { left: "", registry: "owner w-5 (덮어씀)", right: "owner = w-5 기록", mark: "warn" },
     ],
-    note: "조회와 기록 사이에 다른 scheduler가 끼어듭니다. 둘 다 Pending을 봤으므로 둘 다 자기가 배정했다고 믿고, registry에는 마지막에 쓴 값만 남습니다. w-5와 version 숫자는 그림을 위한 가정입니다.",
+    note: "조회와 기록 사이에 다른 scheduler가 끼어든다. 둘 다 Pending을 봤으니 둘 다 자기가 배정했다고 믿지만 registry에는 마지막에 쓴 값만 남는다. w-5와 version 숫자는 그림을 위한 가정이다.",
   },
   {
     label: "조건부로 한 번에 쓰면",
@@ -31,7 +31,7 @@ const SCENES = [
       { left: "Pending·v6일 때만 → w-3", registry: "Assigned · w-3 · attempt 2 · v7", right: "", mark: "ok" },
       { left: "", registry: "그대로 v7", right: "Pending·v6일 때만 → w-5", mark: "fail" },
     ],
-    note: "compare-and-set은 ‘status와 version이 내가 읽은 값 그대로일 때만’ owner와 lease를 함께 바꿉니다. A가 먼저 v7로 올렸으므로 B의 조건은 맞지 않아 쓰기가 거부됩니다.",
+    note: "compare-and-set은 ‘status와 version이 내가 읽은 값 그대로일 때만’ owner와 lease를 함께 바꾼다. A가 먼저 v7로 올렸으므로 B의 조건은 맞지 않고, B의 쓰기는 거부된다.",
   },
   {
     label: "이전 attempt의 늦은 event",
@@ -43,7 +43,7 @@ const SCENES = [
       { left: "완료 요청 · v7", registry: "verifier ID·artifact ref 확인", right: "", mark: "none" },
       { left: "", registry: "Completed", right: "", mark: "ok" },
     ],
-    note: "attempt 1이 남긴 늦은 event는 그때의 version(가정 v5)을 들고 옵니다. 지금 task는 v7이므로 거부됩니다. 현재 attempt의 완료도 verifier ID와 artifact reference가 있어야 Completed로 넘어갑니다.",
+    note: "attempt 1이 남긴 늦은 event는 그때의 version(가정 v5)을 들고 온다. 지금 task는 v7이라 거부된다. 현재 attempt의 완료도 verifier ID와 artifact reference가 있어야 Completed로 넘어간다.",
   },
 ] as const satisfies readonly { label: string; summary: string; lanes: readonly [string, string]; rows: readonly Row[]; note: string }[];
 
@@ -71,7 +71,7 @@ export default function VersionGuardViz() {
     <SceneShell
       eyebrow="registry의 version 조건"
       title="같은 task에 두 쪽이 쓰면 version이 승자를 가른다"
-      description="세로로 내려갈수록 시간이 흐릅니다(t1→t4). 가운데 열은 쓰기 직후 registry에 남은 auth-401-17의 상태입니다. version 번호는 숫자가 커질수록 나중 상태라는 뜻으로 붙인 가정입니다."
+      description="세로로 내려갈수록 시간이 흐른다(t1→t4). 가운데 열은 쓰기 직후 registry에 남은 auth-401-17의 상태다. version 번호는 클수록 나중 상태라는 뜻으로 붙인 가정이다."
       ariaLabel="두 scheduler의 경쟁과 이전 attempt의 늦은 event가 version 조건으로 걸러지는 순서"
       scenes={SCENES}
       render={(active) => {

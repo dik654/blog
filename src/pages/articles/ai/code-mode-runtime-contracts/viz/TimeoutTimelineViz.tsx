@@ -21,22 +21,22 @@ const SCENES = [
   {
     label: "실행 시작과 deadline",
     summary: "timeout 5초",
-    note: "Sandbox가 program을 실행하기 시작합니다. 5초 deadline을 넘기면 process를 강제로 끝내도록 한도를 둡니다.",
+    note: "Sandbox가 program 실행을 시작한다. 5초 deadline을 넘기면 process를 강제로 끝내는 한도를 둔다.",
   },
   {
-    label: "write 요청이 나갑니다",
+    label: "write 요청이 나간다",
     summary: "3초에 issue.write (가정)",
-    note: "실행 도중 program이 외부 service에 write를 보냅니다. 요청은 sandbox를 떠났고, 외부 쪽 처리는 sandbox와 따로 진행됩니다.",
+    note: "실행 도중에 program이 외부 service로 write를 보낸다. 요청은 이미 sandbox를 떠났고, 바깥의 처리는 sandbox와 따로 진행된다.",
   },
   {
     label: "5초에 강제 종료",
     summary: "model에는 timeout error만",
-    note: "Deadline에 닿으면 process를 강제 종료하고 model에는 timeout error만 돌아갑니다. 무한 loop나 느린 호출이 5초 넘게 CPU를 붙잡지는 못하지만, 이 응답은 process tree가 모두 끝났다는 증거도 아닙니다.",
+    note: "Deadline에 닿으면 process를 강제로 끝내고 model에는 timeout error만 돌려준다. 무한 loop나 느린 호출이 5초 넘게 CPU를 붙잡지는 못하지만, 이 응답이 process tree가 모두 끝났다는 증거는 아니다.",
   },
   {
-    label: "외부 결과는 아직 모릅니다",
+    label: "바깥의 결과는 아직 모른다",
     summary: "committed? → unknown",
-    note: "외부 service가 write를 반영했는지는 timeout 응답에 담겨 있지 않습니다. 그래서 이 write는 실패가 아니라 앞 절의 unknown outcome으로 남기고 receipt를 조회해야 합니다.",
+    note: "외부 service가 write를 반영했는지는 timeout 응답에 담겨 있지 않다. 그래서 이 write는 실패가 아니라 앞 절의 unknown outcome으로 남기고 receipt를 조회해야 한다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function TimeoutTimelineViz() {
   return (
     <SceneShell
       eyebrow="Timeout이 끊는 것과 못 끊는 것"
-      title="Timeout은 sandbox 쪽 실행을 끊지만 이미 나간 write의 결과는 알려 주지 않습니다"
-      description="가로축은 실행 시작 뒤 경과 시간(초)입니다. Timeout 5초는 본문의 예이고, write를 보낸 3초 시점은 가정입니다."
+      title="Timeout은 sandbox 쪽 실행은 끊어도, 이미 나간 write의 결과는 알려 주지 않는다"
+      description="가로축은 실행을 시작한 뒤 지난 시간(초)이다. Timeout 5초는 본문의 예이고, write를 보낸 3초 시점은 가정이다."
       ariaLabel="실행 시작, write 요청, 5초 timeout 강제 종료, 외부 결과 미확정 순서의 시간축"
       scenes={SCENES}
       render={(active) => {

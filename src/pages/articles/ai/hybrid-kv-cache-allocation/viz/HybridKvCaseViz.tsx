@@ -7,7 +7,7 @@ export default function HybridKvCaseViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">T=4,096 · W=1,024 · 8 layers</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          같은 local attention도 block을 돌려줄 때만 14,336 layer-token이 됩니다
+          같은 local attention도 block을 돌려줄 때만 14,336 layer-token이 된다
         </h3>
       </figcaption>
       <div className="grid gap-4 p-5 sm:p-7 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
@@ -33,7 +33,7 @@ export default function HybridKvCaseViz() {
           </p>
           <p className="text-sm leading-6 text-muted-foreground">
             Kernel은 최근 1,024개만 읽어도 allocator가 오래된 block을 붙잡고 있으면
-            physical pool은 줄지 않습니다.
+            physical pool은 줄지 않는다.
           </p>
         </div>
       </div>

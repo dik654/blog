@@ -47,6 +47,35 @@ const FINDINGS: Record<PromptRequestPathArticle, string> = {
     "구조화 출력은 JSON 문법 통과로 끝나지 않습니다. 문법·스키마·업무 규칙 검증을 차례로 통과한 레코드만 사용하는 쪽에 넘기고, 실패는 정해진 횟수의 보정이나 타입이 분명한 미확인 값으로 끝냅니다.",
 };
 
+const PLAIN_DETAILS: Record<PromptRequestPathArticle, string> = {
+  contract: "목표·근거·출력·검증 조건을 한 요청에 묶는다.",
+  reasoning: "여러 풀이 경로의 답을 모으고 외부 검증기로 판정한다.",
+  "few-shot": "이번 문맥에 넣을 예시와 순서·비용을 정한다.",
+  structured: "문자열을 문법·스키마·업무 규칙으로 검증한 뒤 레코드로 넘긴다.",
+};
+
+const PLAIN_QUESTIONS: Record<PromptRequestPathArticle, string> = {
+  contract: "모델에게 무엇을 맡기고, 어떤 근거와 형식으로 성공을 판정해야 할까?",
+  reasoning: "여러 풀이가 같은 답을 골라도 왜 외부 검증이 필요할까?",
+  "few-shot": "예시를 문맥에 넣으면 무엇이 바뀌고 무엇은 그대로일까?",
+  structured: "JSON처럼 보이는 문자열은 언제 믿을 수 있는 레코드가 될까?",
+};
+
+const PLAIN_FINDINGS: Record<PromptRequestPathArticle, string> = {
+  contract:
+    "프롬프트는 멋진 문구가 아니라 요청 계약이다. 목표·근거·출력 형식·거절 조건을 나누고, 같은 시험 사례로 프롬프트·모델·검증기의 변경을 비교해야 한다.",
+  reasoning:
+    "풀이 경로가 후보를 만들면 답 집계가 그중 하나를 고른다. 다수가 고른 답이라고 맞다는 보장은 없어서 식·단위·근거를 외부 검증기가 다시 확인한다.",
+  "few-shot":
+    "Few-shot 예시는 가중치를 갱신하지 않는다. 매 요청의 문맥에 예시를 넣어 조건을 바꾸는 것이므로 선택·순서 민감도와 반복 토큰 비용을 함께 재야 한다.",
+  structured:
+    "구조화 출력은 JSON 문법을 통과했다고 끝나지 않는다. 문법·스키마·업무 규칙 검증을 차례로 통과한 레코드만 받는 쪽에 넘기고, 실패는 정해진 횟수의 보정이나 타입이 분명한 미확인 값으로 끝낸다.",
+};
+
+// 평서체로 옮긴 글에서만 평서체 문장을 쓰고, 아직 합니다체인 글은 원래 문장을 그대로 보인다.
+const isPlain = (article: PromptRequestPathArticle) =>
+  article === "reasoning" || article === "structured";
+
 const INDEX: Record<PromptRequestPathArticle, number> = {
   contract: 0,
   reasoning: 1,
@@ -88,7 +117,7 @@ export function PromptRequestPathLocator({
             개념
           </span>
           <p className="mt-3 break-keep text-base font-bold leading-7">
-            {QUESTIONS[current]}
+            {(isPlain(current) ? PLAIN_QUESTIONS : QUESTIONS)[current]}
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -131,7 +160,7 @@ export function PromptRequestPathLocator({
                 {item.label}
               </strong>
               <span className="mt-1 hidden break-keep text-[10px] leading-4 md:block">
-                {item.detail}
+                {isPlain(current) ? PLAIN_DETAILS[item.key] : item.detail}
               </span>
             </Link>
           );
@@ -157,7 +186,7 @@ export function PromptRequestPathMapReturn({
         부모 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        {FINDINGS[current]}
+        {(isPlain(current) ? PLAIN_FINDINGS : FINDINGS)[current]}
       </p>
       <Link
         to={next?.href ?? "/cs/ai/evaluation-datasets-and-pipelines"}

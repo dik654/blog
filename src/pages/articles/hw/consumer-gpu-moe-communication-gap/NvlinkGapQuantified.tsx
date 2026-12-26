@@ -14,6 +14,7 @@ export default function NvlinkGapQuantified() {
   return (
     <section id="nvlink-gap-quantified" data-calculation-explained className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">링크는 공식 사양 표로 대조하고 실제 경로는 직접 잰다</h2>
+      <div className="not-prose"><NvlinkGapQuantifiedViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3 id="no-nvlink-pins" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">직접 경로가 있는지는 제품 사양과 드라이버가 답한다</h3>
         <p className="leading-7">
@@ -33,7 +34,7 @@ export default function NvlinkGapQuantified() {
 
         <h3 id="nvlink-bridge-baseline" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">NVLink bridge는 지정된 두 장을 잇는다</h3>
         <p className="leading-7">
-          NVIDIA A100 페이지는 PCIe 모델의 NVLink bridge를 600GB/s로 적고 GPU 두 장까지라는 각주를 붙인다. 이 600GB/s와 PCIe Gen4의 64GB/s를 나누면 약 9.4배다. 같은 의미의 명목 수치끼리 나눈 비율일 뿐 collective가 9.4배 빨라진다는 보장은 아니다.
+          NVIDIA A100 페이지는 PCIe 모델의 NVLink bridge를 600GB/s로 적고 GPU 두 장까지라는 각주를 붙인다. 이 600GB/s와 PCIe Gen4의 64GB/s를 나누면 약 9.4배인데, 같은 의미의 명목 수치끼리 나눈 비율일 뿐 collective가 9.4배 빨라진다는 보장은 아니다.
         </p>
 
         <h3 id="datacenter-nvswitch-baseline" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">SXM의 수치는 시스템 fabric 사양이다</h3>
@@ -53,7 +54,6 @@ export default function NvlinkGapQuantified() {
         />
       </div>
 
-      <div className="not-prose"><NvlinkGapQuantifiedViz /></div>
 
       <CitationBlock source="NVIDIA · A100 제품 페이지" citeKey={3} href="https://www.nvidia.com/en-us/data-center/a100/">
         열어서 확인한 값은 80GB HBM2e, PCIe 모델 NVLink bridge 600GB/s(GPU 두 장까지), SXM NVLink 600GB/s, PCIe Gen4 64GB/s다.

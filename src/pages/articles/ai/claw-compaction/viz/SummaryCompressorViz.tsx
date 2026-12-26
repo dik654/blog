@@ -7,42 +7,42 @@ import {
 export default function SummaryCompressorViz() {
   return (
     <CompactFrame
-      label="SECOND-PASS COMPRESSION"
-      title="summary가 자체 예산을 넘을 때 fact 단위로 줄인다"
-      description="로그인 수정 상태를 다시 자유 요약하지 않고 fact를 추출·정리·정렬한 뒤 완전한 단위로 budget에 맞춥니다."
-      note="2차 압축은 추가 손실을 만듭니다. 예산 안의 summary에는 실행하지 않으며 authority·external effect·receipt 원본을 이 단계에서 변경하지 않습니다."
+      label="PINNED LINE-BUDGET HELPER"
+      title="summary_compression.rs는 line 단위로 줄인다"
+      description="각 line을 정리해 160자에서 자르고 중복을 뺀 뒤, prefix 우선순위에 따라 예산 안에 담는다. 의미를 읽어 fact를 뽑지는 않으며 compact_session에는 연결돼 있지 않다."
+      note="잘라 내고 뺀 내용은 되살아나지 않는다. 문자 예산은 token 예산이 아니고, 최신 실패나 receipt가 남는다는 보장도 없다."
     >
       <CompactSteps
         steps={[
           {
-            label: "EXTRACT",
-            title: "fact 추출",
-            body: "goal, pending, error, auth file, permission과 receipt를 분리합니다.",
+            label: "NORMALIZE · TRUNCATE",
+            title: "정리하고 자르기",
+            body: "연속 whitespace를 합치고 빈 line을 버린 뒤 각 line을 160자 안으로 자른다.",
             tone: "blue",
           },
           {
-            label: "CLEAN",
-            title: "정규화·중복 제거",
-            body: "빈 값과 중복을 제거하고 path·call ID·digest를 정규화합니다.",
+            label: "DEDUPE",
+            title: "같은 line 빼기",
+            body: "잘린 line을 ASCII lowercase key로 비교해 한 번만 남긴다.",
             tone: "violet",
           },
           {
-            label: "RANK",
-            title: "다음 행동 기준 정렬",
-            body: "미완료 test와 실패 원인, 적용된 edit receipt를 먼저 둡니다.",
+            label: "SELECT",
+            title: "prefix 순으로 담기",
+            body: "priority 0→3으로 훑으며 최대 24개 line, 1,200자를 넘지 않게 고른다.",
             tone: "amber",
           },
           {
-            label: "FIT",
-            title: "fact 단위로 채우기",
-            body: "path나 error condition을 자르지 않고 완전한 fact부터 budget에 넣습니다.",
+            label: "NOTICE",
+            title: "빠진 줄 수 적기",
+            body: "공간이 남으면 생략한 line 수를 마지막에 적는다.",
             tone: "emerald",
           },
         ]}
       />
       <CompactRule>
-        <strong>성공 기준:</strong> 압축률보다 next action, 오류 원인, permission,
-        edit/test receipt와 미완료 항목의 보존을 우선합니다.
+        <strong>읽는 법:</strong> goal, 401 실패, permission, edit/test receipt의
+        보존은 이 helper가 아니라 따로 설계한 검사로 확인해야 한다.
       </CompactRule>
     </CompactFrame>
   );

@@ -44,19 +44,19 @@ const SCENES = [
   {
     label: "비교할 쌍",
     summary: "후보 3개 → C(3,2) = 3쌍",
-    note: "Pairwise 는 두 output 을 맞대어 승자 하나만 정합니다. 후보 3개면 선이 3개이고 각 후보는 비교 2번에 참가합니다. 후보가 10개면 C(10,2) = 45쌍으로 늘어 judge 호출 수가 빠르게 커집니다.",
+    note: "Pairwise 는 두 output 을 맞대어 승자 하나만 정한다. 후보 3개면 선이 3개이고 각 후보는 비교 2번에 참가한다. 후보가 10개면 C(10,2) = 45쌍으로 늘어 judge 호출 수가 빠르게 커진다.",
     matches: [] as readonly Match[],
   },
   {
     label: "순서가 서는 경우",
     summary: "A 2/2 · B 1/2 · C 0/2",
-    note: "(가정) A 가 B 와 C 를 이기고 B 가 C 를 이겼습니다. 화살표는 이긴 쪽에서 진 쪽으로 갑니다. 승수를 참가 횟수 2 로 나누면 1.0 · 0.5 · 0 이라 A > B > C 순위가 바로 나옵니다.",
+    note: "(가정) A 가 B 와 C 를 이기고 B 가 C 를 이겼다. 화살표는 이긴 쪽에서 진 쪽으로 간다. 승수를 참가 횟수 2 로 나누면 1.0 · 0.5 · 0 이라 A > B > C 순위가 바로 나온다.",
     matches: ORDERED,
   },
   {
     label: "순환하는 경우",
     summary: "A 1/2 · B 1/2 · C 1/2",
-    note: "본문의 A > B > C > A 입니다. 화살표가 한 바퀴 돌아 세 후보 모두 한 번 이기고 한 번 집니다. win rate 가 모두 0.5 라 정렬해도 하나의 전체 순서가 나오지 않으므로, 순위로 쓰기 전에 순환 여부를 먼저 확인해야 합니다.",
+    note: "본문의 A > B > C > A 다. 화살표가 한 바퀴 돌아 세 후보가 모두 한 번 이기고 한 번 진다. win rate 가 전부 0.5 라 정렬해도 전체 순서가 나오지 않으니, 순위로 쓰기 전에 순환 여부부터 확인해야 한다.",
     matches: CYCLE,
   },
 ] as const;
@@ -86,8 +86,8 @@ export default function PairwiseCycleViz() {
   return (
     <SceneShell
       eyebrow="Pairwise → ranking"
-      title="승패 화살표가 한 바퀴 돌면 win rate 로 순위를 세울 수 없습니다"
-      description="원은 후보 output, 회색 선은 judge 가 비교할 한 쌍, 파란 화살표는 판정 결과로 이긴 쪽 → 진 쪽입니다. 막대는 승수 ÷ 참가 횟수인 win rate 입니다."
+      title="승패 화살표가 한 바퀴 돌면 win rate 로 순위를 세울 수 없다"
+      description="원은 후보 output, 회색 선은 judge 가 비교할 한 쌍, 파란 화살표는 판정 결과(이긴 쪽 → 진 쪽)다. 막대는 승수 ÷ 참가 횟수인 win rate 다."
       ariaLabel="후보 세 개의 pairwise 비교에서 순서가 서는 경우와 순환하는 경우의 win rate 비교"
       scenes={SCENES}
       render={(active) => {
@@ -123,7 +123,7 @@ export default function PairwiseCycleViz() {
                 );
               })}
               <p className="text-xs text-muted-foreground">
-                {active === 0 ? "아직 judge 를 부르지 않았습니다." : active === 1 ? "정렬 결과: A > B > C" : "정렬 결과: 세 후보 동률, 전체 순서 없음"}
+                {active === 0 ? "아직 judge 를 부르지 않았다." : active === 1 ? "정렬 결과: A > B > C" : "정렬 결과: 세 후보 동률, 전체 순서 없음"}
               </p>
             </div>
           </div>

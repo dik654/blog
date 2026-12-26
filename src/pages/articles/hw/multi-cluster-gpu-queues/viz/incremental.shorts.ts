@@ -15,7 +15,7 @@ const WIN = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "win",
 export const MULTIKUEUE_INCREMENTAL_SHORT: ShortExplainerSpec = {
   id: "multikueue-incremental",
   tag: "여러 클러스터 · 묶음 지명",
-  question: "자리가 있는 곳이 여섯 번째면 Incremental은 얼마나 늦을까?",
+  question: "얼마나 늦게 시작할까?",
   scenes: [
     {
       label: "AllAtOnce",

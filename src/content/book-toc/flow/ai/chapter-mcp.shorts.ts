@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 9장). 부 그림의 9장 칸(C1·R0) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const MCP_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-mcp",
   tag: "9장 MCP",
   question: "남의 도구를 붙이려면?",
-  scenes: [
+  scenes: ([
     {
       label: "티켓",
       title: "장애 티켓 도구는 남이 만든 서버에 있다",
@@ -58,5 +59,5 @@ export const MCP_FLOW_SHORT: ShortExplainerSpec = {
       narration: "티켓 서버가 서버 결과를 돌려준다. 메시지를 해석할 수 있다고 권한이 생기지는 않아 승인과 격리는 host와 server가 따로 판정한다. 다음 장은 절차 꾸러미다.",
       mentions: ["서버 결과", "권한", "절차 꾸러미"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("mcp")),
 };

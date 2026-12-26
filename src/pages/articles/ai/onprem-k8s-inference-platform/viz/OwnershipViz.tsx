@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: ControlPlane.tsx — 게이트웨이 항목별 새 주인과 넘치는 요청 처리 */
 const SCENES = ["항목 목록", "새 주인 지정", "주인 없는 항목", "넘치는 요청"] as const;
 const NOTES = [
-  "외부 제공자용 게이트웨이가 한 곳에서 하던 일들을 먼저 목록으로 적습니다.",
-  "항목마다 앞단 프록시·클러스터 안의 선택기·모델 서버 중 어디로 갈지 지정합니다.",
-  "지정되지 않은 항목은 조용히 사라집니다. 당장 장애가 안 나는 것일수록 위험합니다.",
-  "용량 부족이 상대방 문제에서 우리 문제로 바뀌면서 새 항목이 하나 늘어납니다.",
+  "외부 제공자용 게이트웨이가 한 곳에서 하던 일들부터 목록으로 적는다.",
+  "항목마다 앞단 프록시·클러스터 안의 선택기·모델 서버 중 어디로 갈지 지정한다.",
+  "지정되지 않은 항목은 조용히 사라진다. 당장 장애가 안 나는 것일수록 위험하다.",
+  "용량 부족이 상대방 문제에서 우리 문제로 바뀌면서 새 항목이 하나 늘어난다.",
 ] as const;
 
 const GW = "#6366f1";
@@ -31,9 +31,9 @@ export default function OwnershipViz() {
   return (
     <VizFrame
       eyebrow="책임 배치"
-      title="목록을 적고 항목마다 주인을 지정합니다"
-      description="지정되지 않은 항목이 무엇을 남기는지까지 봅니다."
-      note="항목과 주인은 대표적인 배치 예시이며 조직마다 달라집니다."
+      title="목록을 적고 항목마다 주인을 지정한다"
+      description="지정되지 않은 항목이 무엇을 남기는지까지 본다."
+      note="항목과 주인은 대표적인 배치 예시이며 조직마다 달라진다."
     >
       <div
         id={scenes.playbackId}
@@ -77,12 +77,12 @@ export default function OwnershipViz() {
                 })}
                 {step === 2 && (
                   <text x={24} y={192} fontSize={8} fill={LOST}>
-                    몇 달 뒤 누가 얼마나 썼는지 물었을 때 답이 없다는 사실만 남습니다.
+                    몇 달 뒤 누가 얼마나 썼는지 물었을 때 답이 없다는 사실만 남는다.
                   </text>
                 )}
                 {step === 0 && (
                   <text x={244} y={50} fontSize={8} fill={MUTED}>
-                    ← 먼저 목록부터 적습니다
+                    ← 먼저 목록부터 적는다
                   </text>
                 )}
               </g>
@@ -107,9 +107,9 @@ export default function OwnershipViz() {
                   우리 문제 · 돈으로 안 풀림
                 </text>
                 {[
-                  { n: "대기열에 쌓기", d: "지연이 늘어납니다", c: GW },
-                  { n: "즉시 거절", d: "호출한 쪽이 재시도합니다", c: CLUSTER },
-                  { n: "작은 모델로", d: "품질이 내려갑니다", c: SERVER },
+                  { n: "대기열에 쌓기", d: "지연이 늘어난다", c: GW },
+                  { n: "즉시 거절", d: "호출한 쪽이 재시도한다", c: CLUSTER },
+                  { n: "작은 모델로", d: "품질이 내려간다", c: SERVER },
                 ].map((o, i) => (
                   <g key={o.n}>
                     <rect x={24} y={92 + i * 32} width={150} height={26} fill={o.c} fillOpacity={0.12} stroke={o.c} strokeWidth={1} />
@@ -122,7 +122,7 @@ export default function OwnershipViz() {
                   </g>
                 ))}
                 <text x={24} y={192} fontSize={8} fill={MUTED}>
-                  셋 다 앞단에서 정해야 하고 클러스터 안의 어떤 구성요소도 대신 정해 주지 않습니다.
+                  셋 다 앞단에서 정해야 하고, 클러스터 안의 어떤 구성요소도 대신 정해 주지 않는다.
                 </text>
               </g>
             )}

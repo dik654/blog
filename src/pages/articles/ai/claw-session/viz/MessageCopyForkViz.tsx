@@ -1,25 +1,25 @@
 import ClawSceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #fork-compaction "Pinned fork가 실제로 하는 일은 message-copy fork입니다".
+ * 본문 대응: #fork-compaction "Pinned fork가 실제로 하는 일은 message-copy fork다".
  * Session::fork = 새 session ID + messages 복제 + parent_session_id·branch name + workspace_root 상속.
- * 별도 worktree가 없으므로 두 후보가 같은 auth.ts를 수정하면 결과가 섞일 수 있습니다.
+ * 별도 worktree가 없으므로 두 후보가 같은 auth.ts를 수정하면 결과가 섞일 수 있다.
  */
 const SCENES = [
   {
     label: "fork 직후",
     summary: "messages 복제 · workspace_root 상속",
-    note: "Fork는 새 session ID를 만들고 messages를 복제한 뒤 parent_session_id와 선택적인 branch name을 붙입니다. workspace_root는 같은 값을 물려받을 뿐 별도 worktree가 생기지 않습니다.",
+    note: "Fork는 새 session ID를 만들고 messages를 복제한 뒤 parent_session_id와 선택적인 branch name을 붙인다. workspace_root는 같은 값을 물려받을 뿐 별도 worktree가 생기지 않는다.",
   },
   {
     label: "양쪽이 따로 이어짐",
     summary: "공통 base를 가리키는 pointer 없음",
-    note: "두 session은 각자 message를 덧붙입니다. parent_session_id는 어느 session에서 갈라졌는지만 알려 줄 뿐 부모의 어느 시점이 공통 base였는지는 가리키지 않습니다.",
+    note: "두 session은 각자 message를 덧붙인다. parent_session_id는 어느 session에서 갈라졌는지만 알려 줄 뿐 부모의 어느 시점이 공통 base였는지는 가리키지 않는다.",
   },
   {
     label: "같은 파일을 수정",
     summary: "workspace는 하나 · 수정이 섞일 수 있음",
-    note: "대화는 둘로 나뉘었지만 파일은 하나라서 두 후보가 같은 auth.ts를 수정하는 순간 결과가 섞일 수 있습니다. 그래서 conversation provenance와 workspace isolation을 따로 설계해야 합니다.",
+    note: "대화는 둘로 나뉘었지만 파일은 하나라서 두 후보가 같은 auth.ts를 수정하는 순간 결과가 섞일 수 있다. 그래서 conversation provenance와 workspace isolation을 따로 설계해야 한다.",
   },
 ] as const;
 
@@ -29,8 +29,8 @@ export default function MessageCopyForkViz() {
   return (
     <ClawSceneShell
       eyebrow="Message-copy fork"
-      title="대화는 둘로 나뉘어도 파일은 하나입니다"
-      description="Pinned Session::fork가 실제로 만드는 구조입니다. 원본에서 A(null guard), fork에서 B(token refresh)를 시도한다고 둔 배치와 복제된 message 세 줄은 설명을 위한 가정입니다."
+      title="대화는 둘로 나뉘어도 파일은 하나다"
+      description="Pinned Session::fork가 실제로 만드는 구조다. 원본에서 A(null guard), fork에서 B(token refresh)를 시도한다고 둔 배치와 복제된 message 세 줄은 설명을 위한 가정이다."
       ariaLabel="원본 session과 fork session이 messages를 복제한 채 같은 workspace의 auth.ts를 가리키는 구조"
       scenes={SCENES}
       render={(active) => {

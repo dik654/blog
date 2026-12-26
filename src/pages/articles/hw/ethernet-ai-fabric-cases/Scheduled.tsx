@@ -11,6 +11,7 @@ export default function Scheduled() {
   return (
     <section id="scheduled-fabric" data-teach-level="B" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">3. 보내기 전에 허락받기: 스케줄드 패브릭이 순서와 혼잡을 스위치 안으로 가져간다</h2>
+      <ShortExplainer spec={SCHEDULED_FABRIC_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           앞 절의 방법들은 NIC나 라이브러리를 건드려야 했다. 서버의 NIC를 고를 수 없거나 GPU와 함께 온 표준 RoCE NIC를 그대로 써야 한다면, 살포와 순서 복원을 스위치 안에서 끝내는 길이 남는다. Meta가 공개한 분리형 스케줄드 패브릭(DSF)이 그 사례다.
@@ -19,7 +20,6 @@ export default function Scheduled() {
           Meta가 이 구조를 택한 배경은 기존 IP 패브릭에서 시도한 세 가지가 각각 막혔기 때문이다. 목적지별로 윗링크를 고정하는 BGP 정책은 장애가 나면 ECMP로 되돌아갔고, 부하를 보는 ECMP는 맞추기 어렵고 순서 어긋남을 만들었으며, 작업 전에 흐름을 계산해 두는 중앙 방식은 망이 커지자 너무 복잡하고 장애에 느렸다고 한다.
         </p>
       </div>
-      <ShortExplainer spec={SCHEDULED_FABRIC_SHORT} />
       <div className={PROSE}>
         <h3 className="mt-8 text-xl font-semibold">허락이 먼저, 전송은 그다음</h3>
         <p className="leading-7">

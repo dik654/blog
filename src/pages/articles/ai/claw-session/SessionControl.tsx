@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CONTROL } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
 import SessionStateViz from "./viz/SessionStateViz";
 import AliasResolveViz from "./viz/AliasResolveViz";
@@ -93,27 +95,30 @@ export default function SessionControl() {
   return (
     <section id="session-control" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        저장된 session과 실행 중 runtime의 lifecycle을 분리합니다
+        저장된 session과 실행 중 runtime의 lifecycle을 분리한다
       </h2>
+
+      <ShortExplainer spec={CONTROL} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          JSONL file이 남아 있어도 login test process가 아직 돌고 있다는 뜻은 아닙니다. 반대로 runtime을 종료했다고 session record가 지워지지도
-          않습니다. Resume은 저장 record를 읽어 새 runtime을 만드는 작업입니다. pause·shutdown은 현재 실행 자원을 정리하는 control입니다. 이 둘을
-          구분해야 “이어하기”가 이미 실행된 edit를 무심코 반복하지 않습니다.
+          JSONL file이 남아 있어도 login test process가 아직 돌고 있다는 뜻은 아니다. 반대로 runtime을 종료했다고 session record가 지워지지도 않는다. Resume은 저장 record를 읽어 새 runtime을 만드는 작업이고, pause·shutdown은 현재 실행 자원을 정리하는 control이다. 이 둘을 구분해야 “이어하기”가 이미 실행된 edit를 무심코 반복하지 않는다.
         </p>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Pinned SessionStore는 workspace별 namespace를 만듭니다</h3>
+        <h3>Pinned SessionStore는 workspace별 namespace를 만든다</h3>
         <p>
           분석 대상 source의 <code>SessionStore</code>는 canonical workspace
           path를 fingerprint해{" "}
           <code>.claw/sessions/&lt;workspace_hash&gt;</code> 아래에 managed
-          session을 둡니다. 명시적인 session ID나 path를 load할 때 저장된
+          session을 둔다.
+        </p>
+        <p>
+          명시적인 session ID나 path를 load할 때 저장된
           <code>workspace_root</code>가 현재 workspace와 다르면 mismatch로
-          거부합니다. 이 분리는 같은 이름의 session file이 여러 project에서
-          충돌하는 문제를 줄이지만 tenant authorization은 아닙니다.
+          거부한다. 이 분리는 같은 이름의 session file이 여러 project에서
+          충돌하는 문제를 줄이지만 tenant authorization은 아니다.
         </p>
       </div>
 
@@ -125,10 +130,13 @@ export default function SessionControl() {
         <p>
           <code>latest</code>·<code>last</code>·<code>recent</code> 같은 alias는
           현재 namespace에 유효한 session이 없으면 다른 workspace까지 검색하고,
-          workspace mismatch를 note로 알린 뒤 load할 수 있습니다. 편리한 검색
-          규칙일 뿐 Project B에서 Project A의 file을 수정해도 된다는 승인이
-          아닙니다. Cross-workspace alias resume에서는 실행 전에 target을 다시
-          고르거나 unsafe write를 fail-closed해야 합니다.
+          workspace mismatch를 note로 알린 뒤 load할 수 있다.
+        </p>
+        <p>
+          편리한 검색
+          규칙일 뿐 Project B에서 Project A의 file을 수정해도 된다는 승인은
+          아니다. Cross-workspace alias resume에서는 실행 전에 target을 다시
+          고르거나 unsafe write를 fail-closed해야 한다.
         </p>
       </div>
 
@@ -147,42 +155,42 @@ export default function SessionControl() {
         >
           <div className="space-y-2 font-sans">
             <p>
-              <strong>문제:</strong> 여러 workspace의 managed session을 충돌
+          <strong>문제:</strong> 여러 workspace의 managed session을 충돌
               없이 저장·조회·load·fork하고 explicit reference와 latest alias를
-              해석해야 합니다.
-            </p>
+              해석해야 한다.
+        </p>
             <p>
-              <strong>핵심 아이디어·기여:</strong> Pinned source는 workspace
+          <strong>핵심 아이디어·기여:</strong> Pinned source는 workspace
               fingerprint namespace, SessionStore·handle, explicit/alias
-              resolution, workspace validation과 fork persistence를 구현합니다.
-            </p>
+              resolution, workspace validation과 fork persistence를 구현한다.
+        </p>
             <p>
-              <strong>전제·조건:</strong> 링크된 commit의 current·legacy path와
+          <strong>전제·조건:</strong> 링크된 commit의 current·legacy path와
               caller를 함께 읽으며 alias convenience를 authorization으로
-              해석하지 않습니다.
-            </p>
+              해석하지 않는다.
+        </p>
             <p>
-              <strong>근거 범위:</strong> Managed path, current workspace 우선
+          <strong>근거 범위:</strong> Managed path, current workspace 우선
               검색, cross-workspace latest fallback과 explicit reference 검증의
-              실제 behavior를 뒷받침합니다.
-            </p>
+              실제 behavior를 뒷받침한다.
+        </p>
             <p>
-              <strong>비주장:</strong> Restoring·Paused·Draining·Closed
+          <strong>비주장:</strong> Restoring·Paused·Draining·Closed
               lifecycle, distributed lease, branch merge와 cross-workspace write
-              안전성이 구현됐다는 뜻은 아닙니다.
-            </p>
+              안전성이 구현됐다는 뜻은 아니다.
+        </p>
           </div>
         </CitationBlock>
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>JSONL append와 atomic snapshot save의 보장 범위도 다릅니다</h3>
+        <h3>JSONL append와 atomic snapshot save의 보장 범위도 다르다</h3>
         <p>
           Pinned <code>session.rs</code>는 message와 prompt history record를
-          기존 JSONL에 append합니다. 전체 session save는 temporary file을 만든
-          뒤 rename하고, 크기 정책에 따라 기존 file을 rotation합니다. 저장
-          field에는 redaction과 truncation도 적용됩니다. 따라서 “모든 write가
-          atomic snapshot”이라고 설명해서는 안 됩니다.
+          기존 JSONL에 append한다. 전체 session save는 temporary file을 만든
+          뒤 rename하고, 크기 정책에 따라 기존 file을 rotation한다. 저장
+          field에는 redaction과 truncation도 적용된다. 따라서 “모든 write가
+          atomic snapshot”이라고 설명해서는 안 된다.
         </p>
       </div>
 
@@ -205,18 +213,19 @@ export default function SessionControl() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Temporary file과 rename은 한 file을 교체하다 찢어지는 위험을 줄여 줍니다. 그러나 directory fsync와 disk loss, 두 process의 동시
-          save, schema migration, JSONL append와 filesystem edit의 원자성까지 보장하지는 않습니다. Recovery test는 마지막 줄이 일부만
-          쓰인 경우와 snapshot이 손상된 경우, rotation 중 crash를 따로 주입해야 합니다.
+          Temporary file과 rename은 한 file을 교체하다 찢어지는 위험을 줄여 준다. 그러나 directory fsync와 disk loss, 두 process의 동시 save, schema migration, JSONL append와 filesystem edit의 원자성까지 보장하지는 않는다.
+        </p>
+        <p>
+          Recovery test는 마지막 줄이 일부만 쓰인 경우와 snapshot이 손상된 경우, rotation 중 crash를 따로 주입해야 한다.
         </p>
 
-        <h3>Resume은 record load 뒤 다섯 경계를 다시 검증합니다</h3>
+        <h3>Resume은 record load 뒤 다섯 경계를 다시 검증한다</h3>
         <p>
           명시적인 session ID를 Project B에서 열면 workspace mismatch 검사가
           걸리지만, <code>latest</code> alias는 Project A의 최근 session을 찾을
-          수 있습니다. 어느 경로든 session key는 authorization이 아니므로,
+          수 있다. 어느 경로든 session key는 authorization이 아니므로,
           model이나 tool을 다시 호출하기 전에 아래 정보를 현재 환경에 맞춰야
-          합니다.
+          한다.
         </p>
       </div>
 
@@ -236,18 +245,16 @@ export default function SessionControl() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Process memory에 있던 provider connection과 child process, partial stream은 session file에서 되살릴 수 없습니다.
-          저장된 ToolUse만 있고 ToolResult가 없다면 effect 상태를 먼저 조회합니다. repository revision·target digest와 artifact
-          receipt가 맞지 않으면 자동 write를 거부해야 합니다.
+          Process memory에 있던 provider connection과 child process, partial stream은 session file에서 되살릴 수 없다. 저장된 ToolUse만 있고 ToolResult가 없다면 effect 상태를 먼저 조회한다. repository revision·target digest와 artifact receipt가 맞지 않으면 자동 write를 거부해야 한다.
         </p>
 
-        <h3>아래 lifecycle은 필요한 hardening contract입니다</h3>
+        <h3>아래 lifecycle은 필요한 hardening contract다</h3>
         <p>
-          Pinned source에서 create·load·save·fork·delete·resume command와
+          Pinned source에서 create, load, save, fork, delete, resume command와
           conversation loop는 확인할 수 있지만, 아래{" "}
           <code>Restoring → Idle → Active → Paused → Closed</code> 상태 머신
-          전체는 확인되지 않습니다. 그림은 운영 환경에서 추가하고 failure
-          injection으로 검증할 목표를 보여 줍니다.
+          전체는 확인되지 않는다. 그림은 운영 환경에서 추가하고 failure
+          injection으로 검증할 목표다.
         </p>
       </div>
 
@@ -256,14 +263,17 @@ export default function SessionControl() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Session lifecycle과 active turn substate를 두 층으로 둡니다</h3>
+        <h3>Session lifecycle과 active turn substate를 두 층으로 둔다</h3>
         <p>
-          <code>CallingModel</code>, <code>AwaitingPermission</code>,
+          <code>CallingModel</code>, <code>AwaitingPermission</code>,{" "}
           <code>RunningTool</code>, <code>Verifying</code>은 Active session 안의
-          turn 상태입니다. 반면 Restoring, Idle, Pausing, Paused, Draining,
-          Closed는 새 turn을 받을 수 있는지와 runtime 자원 수명을 나타냅니다. 두
+          turn 상태다. 반면 Restoring, Idle, Pausing, Paused, Draining,
+          Closed는 새 turn을 받을 수 있는지와 runtime 자원이 살아 있는지를 가리키는 수명 상태인 셈이다.
+        </p>
+        <p>
+          두
           층을 하나의 enum에 넣으면 “Paused인데 tool은 계속 실행 중” 같은 모순을
-          검증하기 어렵습니다.
+          검증하기 어렵다.
         </p>
       </div>
 
@@ -284,31 +294,35 @@ export default function SessionControl() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Cancel·pause·resume·shutdown은 서로 다른 범위를 바꿉니다</h3>
+        <h3>Cancel·pause·resume·shutdown은 서로 다른 범위를 바꾼다</h3>
         <p>
           <strong>Cancel</strong>은 active turn의 provider request나 tool
-          process에 신호를 보내지만 durable session 자체를 닫지는 않습니다.
+          process에 신호를 보내지만 durable session 자체를 닫지는 않는다.
           <strong> Pause</strong>는 먼저 새 turn을 막고, 실행 중 login test에
           cancellation을 전달한 뒤 edit와 test effect를 reconcile하고
-          checkpoint가 성공해야 완료됩니다. 그 전에는 Pausing 또는 Failed를
-          보여야 합니다.
+          checkpoint가 성공해야 완료된다. 그 전에는 Pausing 또는 Failed를
+          보여야 한다.
         </p>
         <p>
-          <strong>Resume</strong>은 checksum·schema·workspace·artifact를
+          <strong>Resume</strong>은 checksum, schema, workspace와 artifact를
           확인하고 현재 credential, policy와 plugin을 다시 bind한 뒤 Idle로
-          전환합니다.
+          전환한다.
           <strong> Shutdown</strong>은 새 입력 차단, bounded drain, deadline 뒤
-          cancel, persist, plugin process·temporary file·lease 회수 순서로
-          진행합니다. Persist나 release가 실패했다면 Closed로 꾸미지 않고 실패
-          원인을 남겨야 합니다. Closed는 runtime resource를 정리했다는 뜻이며
-          durable record를 delete했다는 뜻은 아닙니다.
+          cancel, persist, plugin process와 temporary file, lease 회수 순서로
+          진행한다.
+        </p>
+        <p>
+          Persist나 release가 실패했다면 Closed로 꾸미지 않고 실패
+          원인을 남겨야 한다. Closed는 runtime resource를 정리했다는 뜻이며
+          durable record를 delete했다는 뜻은 아니다.
         </p>
 
-        <h3>Release는 paired failure-injection으로 검증합니다</h3>
+        <h3>Release는 paired failure-injection으로 검증한다</h3>
         <p>
-          Session hardening은 happy path 하나로 평가할 수 없습니다. Base와 candidate의 full commit SHA를 고정합니다. 같은 workspace
-          snapshot과 login 요청, model, deterministic provider fixture, tool registry, permission policy를 그대로
-          씁니다. 아래 fault를 각 crash cut에 주입해 record/view와 artifact, recovery outcome을 함께 비교합니다.
+          Session hardening은 happy path 하나로 평가할 수 없다. Base와 candidate의 full commit SHA를 고정하고, 같은 workspace snapshot과 login 요청, model, deterministic provider fixture, tool registry, permission policy를 그대로 쓴다.
+        </p>
+        <p>
+          아래 fault를 각 crash cut에 주입해 record/view와 artifact, recovery outcome을 함께 비교한다.
         </p>
       </div>
 
@@ -331,10 +345,13 @@ export default function SessionControl() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Candidate는 artifact/test receipt의 일관성과 recovery 성공률뿐 아니라 latency와 storage 증가도 보고해야 합니다. Canary에서는 미리
-          정한 corruption과 duplicate effect, wrong-workspace write, pause timeout 허용치를 넘으면 즉시 base로 rollback합니다.
-          이때 실패한 session file과 normalized trace, workspace diff, fixture version을 보존합니다. 이 paired test를 통과해도
-          모든 OS·filesystem·provider 조합의 production durability가 보장되는 것은 아닙니다.
+          Candidate는 artifact/test receipt의 일관성과 recovery 성공률뿐 아니라 latency와 storage 증가도 보고해야 한다.
+        </p>
+        <p>
+          Canary에서는 미리 정한 corruption과 duplicate effect, wrong-workspace write, pause timeout 허용치를 넘으면 즉시 base로 rollback하고, 실패한 session file과 normalized trace, workspace diff, fixture version을 보존한다.
+        </p>
+        <p>
+          이 paired test를 통과해도 모든 OS·filesystem·provider 조합의 production durability가 보장되는 것은 아니다.
         </p>
       </div>
     </section>

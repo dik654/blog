@@ -22,7 +22,7 @@ const SCENES = [
   {
     label: "Guard 수정만 있을 때",
     summary: "Changelog에서 끝",
-    note: "관찰을 artifact로 고정하고, 검증을 통과한 변화만 Changelog에 올립니다. 장기 선택이 없으므로 ADR도 Lessons도 만들지 않습니다.",
+    note: "관찰을 artifact로 고정하고, 검증을 통과한 변화만 Changelog에 올린다. 장기 선택이 없으니 ADR도 Lessons도 만들지 않는다.",
     levels: ["made", "made", "skip", "skip"],
     gates: [
       { state: "yes", text: "예 · 검증 통과" },
@@ -34,7 +34,7 @@ const SCENES = [
   {
     label: "Storage layout 전환이 있을 때",
     summary: "ADR-005가 생김",
-    note: "같은 사건이라도 storage layout을 바꾸는 선택이 있으면 다른 선택을 제약하므로 ADR-005가 생깁니다. Lessons는 scope·exception·test가 실제로 생겼을 때만 만들며, 이 사례가 거기까지 가는지는 글이 정하지 않습니다.",
+    note: "같은 사건이라도 storage layout을 바꾸는 선택이 있으면 다른 선택을 제약하므로 ADR-005가 생긴다. Lessons는 scope·exception·test가 실제로 생겼을 때만 만드는데, 이 사례가 거기까지 가는지는 글이 정하지 않는다.",
     levels: ["made", "made", "made", "maybe"],
     gates: [
       { state: "yes", text: "예 · 검증 통과" },
@@ -46,7 +46,7 @@ const SCENES = [
   {
     label: "이유가 되지 못하는 것",
     summary: "중요해 보여서 · 양식에 칸이 있어서",
-    note: "문서가 중요해 보인다는 느낌이나 template checklist에 칸이 있다는 사실은 관문의 질문에 답하지 않습니다. 이런 이유만으로는 ADR이나 Lessons로 올리지 않습니다.",
+    note: "문서가 중요해 보인다는 느낌도, template checklist에 칸이 있다는 사실도 관문의 질문에 답하지 못한다. 이런 이유만으로는 ADR이나 Lessons로 올리지 않는다.",
     levels: ["made", "made", "skip", "skip"],
     gates: [
       { state: "yes", text: "예 · 검증 통과" },
@@ -81,8 +81,8 @@ export default function PromotionGateViz() {
   return (
     <SceneShell
       eyebrow="조건부 승격"
-      title="같은 사건이 어느 층까지 올라가는지는 관문의 답이 정합니다"
-      description="위에서 아래로 capture → verify → publish change → decision? → reusable rule? 순서입니다. 칸 사이의 질문에 ‘예’일 때만 다음 정본이 생깁니다."
+      title="같은 사건이 어느 층까지 올라갈지는 관문의 답이 정한다"
+      description="위에서 아래로 capture → verify → publish change → decision? → reusable rule? 순서다. 칸 사이 질문에 ‘예’라고 답할 때만 다음 정본이 생긴다."
       ariaLabel="Guard 수정만 있을 때와 storage layout 전환이 있을 때 기록이 올라가는 층 비교"
       scenes={SCENES}
       render={(active) => {

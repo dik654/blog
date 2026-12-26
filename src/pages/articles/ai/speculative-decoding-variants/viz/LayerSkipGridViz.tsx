@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * 끝: 글 = 네 자리 + R·A·Y·C = 8, 계산 기록 = 네 자리 + R·A·Y = 7, C는 다음 입력.
  */
 const SCENES = [
-  { label: "앞 층이 R을 읽어 A를 제안", summary: "층·자리 작업 1개", note: "R은 이미 출력했지만 R의 계산 기록은 아직 없다고 둡니다. 첫 1층이 R을 읽어 후보 A를 내고, 그 중간 상태를 저장합니다." },
-  { label: "앞 층이 A를 읽어 Y를 제안", summary: "층·자리 작업 2개 · 상태 2개", note: "첫 1층이 A를 읽어 후보 Y를 냅니다. R과 A의 앞 층 상태가 쌓였습니다. 이 저장 공간 때문에 “추가 메모리 0”이라고 부를 수 없습니다." },
-  { label: "검증은 마지막 Y의 앞 층부터", summary: "층·자리 작업 3개 · 상태 3개", note: "Y는 후보로 나왔을 뿐 아직 입력으로 읽히지 않았습니다. 검증의 forward_remainder가 Y의 앞 층을 처리해 세 상태를 합칩니다." },
-  { label: "세 상태를 나머지 3층으로", summary: "3 + 3 × 3 = 12개", note: "저장한 상태를 뒤 3층이 이어받아 3×3자리를 계산합니다. 앞 층을 다시 계산하지 않을 뿐, 뒤 층 전부와 Y의 앞 층은 남습니다." },
-  { label: "회차 끝 · 길이가 하나 어긋납니다", summary: "글 8 · 계산 기록 7", note: "일치한 A·Y와 새로 고른 C를 출력해 글은 8칸입니다. C는 아직 읽지 않았으므로 계산 기록은 7칸이고 C가 다음 입력입니다." },
+  { label: "앞 층이 R을 읽어 A를 제안", summary: "층·자리 작업 1개", note: "R은 이미 출력했지만 R의 계산 기록은 아직 없다고 둔다. 첫 1층이 R을 읽어 후보 A를 내고, 그 중간 상태를 저장한다." },
+  { label: "앞 층이 A를 읽어 Y를 제안", summary: "층·자리 작업 2개 · 상태 2개", note: "첫 1층이 A를 읽어 후보 Y를 낸다. R과 A의 앞 층 상태가 쌓였다. 이 저장 공간 때문에 “추가 메모리 0”이라고 부를 수 없다." },
+  { label: "검증은 마지막 Y의 앞 층부터", summary: "층·자리 작업 3개 · 상태 3개", note: "Y는 후보로 나왔을 뿐 아직 입력으로 읽히지 않았다. 검증의 forward_remainder가 Y의 앞 층을 처리해 세 상태를 합친다." },
+  { label: "세 상태를 나머지 3층으로", summary: "3 + 3 × 3 = 12개", note: "저장한 상태를 뒤 3층이 이어받아 3×3자리를 계산한다. 앞 층을 다시 계산하지 않을 뿐, 뒤 층 전부와 Y의 앞 층은 남는다." },
+  { label: "회차 끝 · 길이가 하나 어긋난다", summary: "글 8 · 계산 기록 7", note: "일치한 A·Y와 새로 고른 C를 출력해 글은 8칸이다. C는 아직 읽지 않았으므로 계산 기록은 7칸이고 C가 다음 입력이다." },
 ] as const;
 
 const POSITIONS = ["R", "A", "Y"] as const;
@@ -29,9 +29,9 @@ export default function LayerSkipGridViz() {
   return (
     <SceneShell
       eyebrow="층 × 자리"
-      title="앞 층과 뒤 층이 나눠 맡은 일을 칸으로 세면 12개입니다"
-      description="가로는 입력으로 읽는 자리, 세로는 층입니다. 칠한 칸 하나가 한 층이 한 자리를 처리한 작업입니다. 4층 모델과 후보 A·Y는 설명을 위한 가정입니다."
-      note="각 층의 계산량이 같다고 가정해도 실제 벽시계 시간이 칸 수에 비례한다는 보장은 없습니다."
+      title="앞 층과 뒤 층이 나눠 맡은 일을 칸으로 세면 12개다"
+      description="가로는 입력으로 읽는 자리, 세로는 층이다. 칠한 칸 하나가 한 층이 한 자리를 처리한 작업이다. 4층 모델과 후보 A·Y는 설명을 위한 가정이다."
+      note="각 층의 계산량이 같다고 가정해도 실제 벽시계 시간이 칸 수에 비례한다는 보장은 없다."
       ariaLabel="LayerSkip 앞 층과 뒤 층의 층과 자리 작업 12칸"
       scenes={SCENES}
       render={(active) => {
@@ -77,7 +77,7 @@ export default function LayerSkipGridViz() {
                 );
               });
             })}
-            <text x={STRIP_X} y={210} fontSize={12} className="fill-muted-foreground">회색 네 칸은 이미 있는 기존 네 자리입니다.</text>
+            <text x={STRIP_X} y={210} fontSize={12} className="fill-muted-foreground">회색 네 칸은 이미 있는 기존 네 자리다.</text>
           </svg>
         );
       }}

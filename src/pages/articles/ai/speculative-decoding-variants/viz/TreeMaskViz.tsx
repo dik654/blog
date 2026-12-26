@@ -36,12 +36,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "한 줄로 읽으면", chain: true, rows: [0, 1, 2, 3, 4, 5, 6], focus: [], count: "1+2+⋯+7 = 28칸", note: "일곱 자리를 한 줄 문장으로 보면 각 자리가 자기와 앞의 모든 자리를 읽습니다. 아래 삼각형 28칸이 열립니다." },
-  { label: "가지로 펼친 일곱 자리", chain: false, rows: [], focus: [], count: "아직 0칸", note: "같은 일곱 자리를 R 아래 A·B 두 갈래로 펼칩니다. 저장 번호 0~6은 문장 위치가 아니라 펼친 순서입니다." },
-  { label: "A₁ · B₂ 행", chain: false, rows: [1, 2], focus: [1, 2], count: "{0,1} · {0,2}", note: "A₁은 R과 자기만, B₂도 R과 자기만 읽습니다. 저장 순서로 바로 앞인 A₁을 B₂가 읽지 않습니다." },
-  { label: "같은 Y, 다른 행", chain: false, rows: [1, 2, 4, 6], focus: [4, 6], count: "Y₄ {0,1,4} · Y₆ {0,2,6}", note: "Y₄는 R·A를, Y₆은 R·B를 읽습니다. 글자가 같아도 읽는 조상이 달라 두 계산 기록은 서로 바꿔 쓸 수 없습니다." },
-  { label: "가지 구조 전체", chain: false, rows: [0, 1, 2, 3, 4, 5, 6], focus: [], count: "1+2+2+3+3+3+3 = 17칸", note: "모든 행을 채우면 깊이별로 1·2·3칸씩 열려 17칸입니다. 한 줄로 읽은 28칸과 다르며 이 칸 수가 곧 GPU 연산 수는 아닙니다." },
-  { label: "승인 경로만 남김", chain: false, rows: [0, 1, 2, 3, 4, 5, 6], focus: [0, 1, 4], count: "경로 0 → 1 → 4 = RAY", note: "큰 모델이 R→A→Y를 고르면 행 0·1·4의 기록만 남기고 나머지 갈래는 계산했어도 버립니다." },
+  { label: "한 줄로 읽으면", chain: true, rows: [0, 1, 2, 3, 4, 5, 6], focus: [], count: "1+2+⋯+7 = 28칸", note: "일곱 자리를 한 줄 문장으로 보면 각 자리가 자기와 앞의 모든 자리를 읽는다. 아래 삼각형 28칸이 열린다." },
+  { label: "가지로 펼친 일곱 자리", chain: false, rows: [], focus: [], count: "아직 0칸", note: "같은 일곱 자리를 R 아래 A·B 두 갈래로 펼친다. 저장 번호 0~6은 문장 위치가 아니라 펼친 순서다." },
+  { label: "A₁ · B₂ 행", chain: false, rows: [1, 2], focus: [1, 2], count: "{0,1} · {0,2}", note: "A₁은 R과 자기만, B₂도 R과 자기만 읽는다. 저장 순서로 바로 앞인 A₁을 B₂가 읽지 않는다." },
+  { label: "같은 Y, 다른 행", chain: false, rows: [1, 2, 4, 6], focus: [4, 6], count: "Y₄ {0,1,4} · Y₆ {0,2,6}", note: "Y₄는 R·A를, Y₆은 R·B를 읽는다. 글자가 같아도 읽는 조상이 달라 두 계산 기록은 서로 바꿔 쓸 수 없다." },
+  { label: "가지 구조 전체", chain: false, rows: [0, 1, 2, 3, 4, 5, 6], focus: [], count: "1+2+2+3+3+3+3 = 17칸", note: "모든 행을 채우면 깊이별로 1·2·3칸씩 열려 17칸이다. 한 줄로 읽은 28칸과 다르며 이 칸 수가 곧 GPU 연산 수는 아니다." },
+  { label: "승인 경로만 남김", chain: false, rows: [0, 1, 2, 3, 4, 5, 6], focus: [0, 1, 4], count: "경로 0 → 1 → 4 = RAY", note: "큰 모델이 R→A→Y를 고르면 행 0·1·4의 기록만 남기고 나머지 갈래는 계산했어도 버린다." },
 ];
 
 export default function TreeMaskViz() {
@@ -56,9 +56,9 @@ export default function TreeMaskViz() {
   return (
     <VizFrame
       eyebrow="Tree attention mask"
-      title="각 후보는 자기 조상만 읽어 일곱 자리를 한 번에 계산합니다"
-      description="왼쪽은 후보 가지, 오른쪽 격자의 행은 읽는 자리, 열은 읽히는 기록입니다. 칠한 칸이 읽기를 허용한 칸입니다."
-      note="처음 네 자리의 기록은 이미 있다고 두고 이번 회차의 일곱 자리만 그렸습니다."
+      title="각 후보는 자기 조상만 읽어 일곱 자리를 한 번에 계산한다"
+      description="왼쪽은 후보 가지, 오른쪽 격자의 행은 읽는 자리, 열은 읽히는 기록이다. 칠한 칸이 읽기를 허용한 칸이다."
+      note="처음 네 자리의 기록은 이미 있다고 두고 이번 회차의 일곱 자리만 그렸다."
     >
       <div
         id={scenes.playbackId}

@@ -17,7 +17,7 @@ const SCENES = [
     backend: ["present", "pending", "pending"] as BackendState[],
     incoming: "",
     dropped: 0,
-    note: "model-1 span은 queue를 거쳐 바로 backend에 도착합니다. tool-edit-1 span은 방금 끝나 queue에서 다음 batch를 기다립니다.",
+    note: "model-1 span은 queue를 거쳐 바로 backend에 도착한다. tool-edit-1 span은 방금 끝나 queue에서 다음 batch를 기다린다.",
   },
   {
     label: "exporter가 느려지면",
@@ -27,7 +27,7 @@ const SCENES = [
     backend: ["present", "pending", "pending"] as BackendState[],
     incoming: "",
     dropped: 0,
-    note: "exporter가 늦어 감사 event까지 쌓이며 queue가 상한까지 찼습니다. agent loop는 exporter를 기다리지 않고 test-1을 시작합니다. 기다렸다면 관측 지연이 실행 장애가 됐을 것입니다.",
+    note: "exporter가 늦어 감사 event까지 쌓이면서 queue가 상한까지 찼다. agent loop는 exporter를 기다리지 않고 test-1을 시작한다. 기다렸다면 관측 지연이 곧 실행 장애가 됐을 것이다.",
   },
   {
     label: "가득 찬 queue에 test-1 도착",
@@ -37,7 +37,7 @@ const SCENES = [
     backend: ["present", "pending", "pending"] as BackendState[],
     incoming: "test-1 span",
     dropped: 1,
-    note: "test-1은 실제로 timeout됐지만 그 span이 들어갈 칸이 없습니다. 감사 event는 높은 우선순위라 보존하고, 이 예에서는 새로 온 test-1 span을 버린다고 가정합니다. 버린 대신 dropped 수를 하나 올립니다.",
+    note: "test-1은 실제로 timeout됐지만 그 span이 들어갈 칸이 없다. 감사 event는 우선순위가 높아 보존하고, 이 예에서는 새로 온 test-1 span을 버린다고 가정한다. 버린 만큼 dropped 수를 하나 올린다.",
   },
   {
     label: "backend에서 보이는 것",
@@ -47,7 +47,7 @@ const SCENES = [
     backend: ["present", "present", "missing"] as BackendState[],
     incoming: "",
     dropped: 1,
-    note: "backend에는 test-1 span이 없습니다. dropped 수가 함께 남아 있어야 이 빈칸을 '테스트가 안 돌았다'나 '오류가 없었다'가 아니라 '관측하지 못했다'로 읽을 수 있습니다.",
+    note: "backend에는 test-1 span이 없다. dropped 수가 함께 남아 있어야 이 빈칸을 '테스트가 안 돌았다'나 '오류가 없었다'가 아니라 '관측하지 못했다'로 읽을 수 있다.",
   },
 ] as const;
 
@@ -70,8 +70,8 @@ export default function QueueDropViz() {
   return (
     <TelemetrySceneShell
       eyebrow="SESSION-7 · TURN-12 · 설명용 queue"
-      title="queue가 넘쳐 버린 span은 backend에서 '오류 없음'처럼 보입니다"
-      description="왼쪽은 실제 실행, 가운데는 exporter로 보내기 전 쌓아 두는 bounded queue(칸 수에 상한이 있는 대기열), 오른쪽은 관측 backend에 도착한 span입니다. queue 2칸과 감사 event는 설명용 가정입니다."
+      title="queue가 넘쳐 버린 span은 backend에서 '오류 없음'처럼 보인다"
+      description="왼쪽은 실제 실행, 가운데는 exporter로 보내기 전에 쌓아 두는 bounded queue(칸 수에 상한이 있는 대기열), 오른쪽은 관측 backend에 도착한 span이다. queue 2칸과 감사 event는 설명용 가정이다."
       ariaLabel="session-7 turn-12에서 queue가 가득 차 test-1 span이 drop되고 dropped 수가 1이 되는 과정"
       scenes={SCENES}
       render={(active) => {

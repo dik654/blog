@@ -9,8 +9,8 @@ import SceneShell from "./SceneShell";
 const THRESHOLD = 32;
 
 const SCENES = [
-  { label: "decode · slot 4개", summary: `4행 < ${THRESHOLD} → CPU 층은 CPU가 계산`, rows: 4, note: "slot 네 개가 한 token씩 decode하면 한 번에 처리하는 행은 4개입니다. 층 0~7은 RAM에 있는 가중치로 CPU가 계산하고, 층 7과 층 8 사이에서는 token마다 4,096개짜리 활성값만 GPU로 넘어갑니다. 가중치는 옮기지 않습니다." },
-  { label: "prefill · prompt 2,000 token", summary: `행 ≥ ${THRESHOLD} → 가중치를 GPU로 옮겨 계산`, rows: 2000, note: "prompt 2,000 token을 처리하는 prefill은 한 연산이 처리하는 행이 기준 32보다 많습니다. CUDA backend는 CPU 버퍼에 있는 층 0~7의 가중치라도 GPU로 옮겨 그 연산을 GPU에서 계산합니다. 기준 32는 환경 변수로 바꿀 수 있습니다." },
+  { label: "decode · slot 4개", summary: `4행 < ${THRESHOLD} → CPU 층은 CPU가 계산`, rows: 4, note: "slot 네 개가 한 token씩 decode하면 한 번에 처리하는 행은 4개다. 층 0~7은 RAM의 가중치로 CPU가 계산하고, 층 7과 층 8 사이에서는 token마다 4,096개짜리 활성값만 GPU로 넘어간다. 가중치는 옮기지 않는다." },
+  { label: "prefill · prompt 2,000 token", summary: `행 ≥ ${THRESHOLD} → 가중치를 GPU로 옮겨 계산`, rows: 2000, note: "prompt 2,000 token을 처리하는 prefill은 한 연산이 처리하는 행이 기준 32보다 많다. CUDA backend는 CPU 버퍼에 있는 층 0~7의 가중치라도 GPU로 옮겨 그 연산을 GPU에서 계산한다. 기준 32는 환경 변수로 바꿀 수 있다." },
 ] as const;
 
 const W = 360;
@@ -35,8 +35,8 @@ export default function OffloadTrafficViz() {
   return (
     <SceneShell
       eyebrow="CPU 층의 계산 위치"
-      title="decode는 활성값만 넘기고, 큰 batch는 가중치를 GPU로 옮깁니다"
-      description="-ngl 25의 배치(층 0~7은 CPU, 층 8~31과 출력층은 GPU)에서 한 번에 처리하는 행 수에 따라 무엇이 PCIe를 건너는지 봅니다. 파란 칸이 그 장면에서 층 계산을 맡는 쪽입니다."
+      title="decode는 활성값만 넘기고, 큰 batch는 가중치를 GPU로 옮긴다"
+      description="-ngl 25의 배치(층 0~7은 CPU, 층 8~31과 출력층은 GPU)에서 한 번에 처리하는 행 수에 따라 무엇이 PCIe를 건너는지 보자. 파란 칸이 그 장면에서 층 계산을 맡는 쪽이다."
       ariaLabel="decode와 prefill에서 CPU 층의 계산 위치와 PCIe를 건너는 데이터 비교"
       scenes={SCENES}
       render={(active) => {

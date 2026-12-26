@@ -27,7 +27,7 @@ const SCENES: readonly HookScene[] = [
     rule: "deny 맞음",
     final: "deny · 차단 유지",
     stopped: true,
-    note: "PreToolUse hook가 allow를 돌려줘도 matching deny를 건너뛰지 못합니다. 첫 절의 세 번째 질문에 대한 답입니다.",
+    note: "PreToolUse hook가 allow를 돌려줘도 matching deny는 건너뛰지 못한다. 첫 절의 세 번째 질문에 대한 답이다.",
   },
   {
     label: "hook allow + ask 맞음",
@@ -37,7 +37,7 @@ const SCENES: readonly HookScene[] = [
     rule: "ask 맞음",
     final: "ask · 여전히 사용자에게 묻기",
     stopped: false,
-    note: "ask도 같습니다. hook의 allow가 사용자 승인을 대신하지 못하므로 call은 사용자의 새 결정을 기다립니다.",
+    note: "ask도 마찬가지다. hook의 allow는 사용자 승인을 대신하지 못하므로, call은 사용자의 새 결정을 기다린다.",
   },
   {
     label: "blocking hook + allow 맞음",
@@ -47,7 +47,7 @@ const SCENES: readonly HookScene[] = [
     rule: "allow 맞음",
     final: "멈춤 · rule상 허용이어도",
     stopped: true,
-    note: "방향은 한쪽만 열려 있습니다. allow를 돌려주는 hook는 deny·ask를 풀지 못하지만, exit 2 같은 blocking hook는 rule을 평가하기 전에 call을 멈추므로 allow rule이 맞는 call도 실행되지 않습니다.",
+    note: "방향은 한쪽만 열려 있다. allow를 돌려주는 hook은 deny·ask를 풀지 못하지만, exit 2 같은 blocking hook은 rule을 평가하기 전에 call을 멈추므로 allow rule이 맞는 call도 실행되지 않는다.",
   },
   {
     label: "permission 밖에 남는 층",
@@ -57,7 +57,7 @@ const SCENES: readonly HookScene[] = [
     rule: "",
     final: "",
     stopped: false,
-    note: "File tool rule만으로는 Bash subprocess가 file에 닿는 모든 접근을 막았다고 볼 수 없습니다. 그래서 credential scope·filesystem sandbox·network policy·외부 서비스 권한을 별도 층으로 둡니다.",
+    note: "File tool rule만으로는 Bash subprocess가 file에 닿는 모든 접근까지 막았다고 볼 수는 없다. 그래서 credential scope·filesystem sandbox·network policy·외부 서비스 권한을 별도 층으로 둔다.",
   },
 ];
 
@@ -121,9 +121,9 @@ export default function HookLayerViz() {
   return (
     <SceneShell
       eyebrow="hook와 sandbox"
-      title="hook allow는 rule을 풀지 못하고, permission은 격리 전체가 아닙니다"
-      description="앞의 세 장면은 같은 call에서 hook 출력과 rule 결과가 만날 때 무엇이 남는지, 마지막 장면은 permission 판정 밖에 따로 두는 층을 보여 줍니다."
-      note="제품 version과 조직 설정에 따라 mod(tool call에 hook을 거는 등 Claude Code 동작을 바꾸는 확장)가 뒤에서 일부 결정을 바꿀 수 있어, managed policy와 실제 runtime 구성을 함께 고정합니다."
+      title="hook allow는 rule을 풀지 못하고, permission은 격리 전체가 아니다"
+      description="앞의 세 장면은 같은 call에서 hook 출력과 rule 결과가 만날 때 무엇이 남는지, 마지막 장면은 permission 판정 밖에 따로 두는 층을 보여 준다."
+      note="제품 version과 조직 설정에 따라 mod(tool call에 hook을 거는 등 Claude Code 동작을 바꾸는 확장)가 뒤에서 일부 결정을 바꿀 수 있어, managed policy와 실제 runtime 구성을 함께 고정한다."
       ariaLabel="hook 출력과 permission rule이 만나는 세 경우와 permission 밖의 격리 층"
       scenes={SCENES}
       render={(active) => (

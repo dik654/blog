@@ -4,10 +4,10 @@ import { useScenes } from "./usePromptScenes";
 
 const OUTPUT_SCENES = ["Parse", "Schema", "Domain", "Fallback"] as const;
 const OUTPUT_NOTES = [
-  "먼저 문자열이 JSON 문법으로 끝까지 해석되는지 확인합니다.",
-  "다음으로 required field·type·enum 규칙을 검사합니다.",
-  "실제 ID·상태 전이·근거 span처럼 업무 규칙을 확인합니다.",
-  "실패하면 제한된 repair 뒤 valid record 또는 typed unknown으로 끝냅니다.",
+  "먼저 문자열이 JSON 문법으로 끝까지 해석되는지 확인한다.",
+  "다음으로 required field·type·enum 규칙을 검사한다.",
+  "실제 ID·상태 전이·근거 span처럼 업무 규칙을 확인한다.",
+  "실패하면 제한된 repair 뒤 valid record 또는 typed unknown으로 끝낸다.",
 ] as const;
 
 export function OutputValidationViz() {
@@ -23,8 +23,8 @@ export function OutputValidationViz() {
     <VizFrame
       eyebrow="Animated output validation"
       title="JSON처럼 보이는 문자열을 신뢰 가능한 record로 바꾸는 네 문"
-      description="각 문은 서로 다른 질문을 판정합니다. 앞 문을 통과해도 뒤 문에서 실패할 수 있습니다."
-      note="Constrained decoding은 주로 앞쪽 syntax 공간을 줄이며 실제 상품 ID나 권한까지 검증하지 않습니다."
+      description="문마다 묻는 것이 달라서, 앞 문을 통과해도 뒤 문에서 걸릴 수 있다."
+      note="Constrained decoding이 주로 좁히는 것은 앞쪽 syntax 공간이며 실제 상품 ID나 권한까지 검증하지는 않는다."
     >
       <div
         id={scenes.playbackId}

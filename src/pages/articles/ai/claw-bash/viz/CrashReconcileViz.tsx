@@ -25,14 +25,14 @@ const SCENES: readonly SceneData[] = [
   {
     label: "crash 직후",
     summary: "완료 상태 ambiguous",
-    note: "수정은 끝났지만 test가 timeout되고 result를 저장하기 전에 host가 멈췄습니다. 저장된 result가 없을 뿐 edit가 실행되지 않았다는 증거는 없으므로 완료 상태는 ambiguous입니다.",
+    note: "수정은 끝났지만 test가 timeout됐고 result를 저장하기 전에 host가 멈췄다. 저장된 result가 없을 뿐 edit가 실행되지 않았다는 증거는 없으므로 완료 상태는 ambiguous다.",
     known: false,
     steps: [{ text: "저장된 result 없음 → 무엇이 끝났는지 모름", tone: "stop" }],
   },
   {
     label: "하지 말아야 할 복구",
     summary: "result 없음 ≠ edit 없음",
-    note: "저장된 result가 없다는 이유만으로 edit가 실행되지 않았다고 판단하고 같은 mutation을 곧바로 다시 실행하면, 이미 적용된 effect를 중복할 수 있습니다.",
+    note: "저장된 result가 없다는 이유만으로 edit가 실행되지 않았다고 보고 같은 mutation을 곧바로 다시 실행하면, 이미 적용된 effect가 중복될 수 있다.",
     known: false,
     steps: [
       { text: "‘result가 없으니 edit도 안 됐다’고 가정", tone: "bad" },
@@ -42,7 +42,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "durable 기록으로 다시 찾기",
     summary: "effect receipt 재구성",
-    note: "Planned operation ID, canonical command·cwd·environment digest와 authorization receipt가 durable하게 남아 있어야 이 attempt를 다시 찾습니다. Stable idempotency key로 process-group·cleanup status를 조회하고 남은 child는 먼저 정리합니다.",
+    note: "Planned operation ID, canonical command·cwd·environment digest, authorization receipt가 durable하게 남아 있어야 이 attempt를 다시 찾는다. Stable idempotency key로 process-group·cleanup status를 조회하고 남은 child부터 정리한다.",
     known: true,
     steps: [
       { text: "operation ID · command·cwd·env digest · authorization receipt", tone: "step" },
@@ -54,7 +54,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "확인한 상태에 따라 갈라짐",
     summary: "test만 새 attempt / 폐기·escalation",
-    note: "Edit가 이미 적용됐으면 같은 mutation은 다시 실행하지 않고 deterministic login test만 새 attempt로 실행합니다. 상태를 판정할 수 없거나 안전한 compensation이 없으면 baseline worktree를 폐기하거나 사람에게 escalation합니다. 이 계약도 exactly-once를 보장하지는 않습니다.",
+    note: "Edit가 이미 적용됐으면 같은 mutation은 다시 실행하지 않고 deterministic login test만 새 attempt로 실행한다. 상태를 판정할 수 없거나 안전한 compensation이 없으면 baseline worktree를 폐기하거나 사람에게 escalation한다. 이 계약도 exactly-once를 보장하지는 않는다.",
     known: true,
     steps: [
       { text: "edit 적용됨 → mutation 재실행 없음 · login test만 새 attempt", tone: "ok" },
@@ -76,9 +76,9 @@ export default function CrashReconcileViz() {
   return (
     <BashSceneShell
       eyebrow="CRASH · RECONCILIATION"
-      title="Crash 뒤에는 저장된 결과가 아니라 실제 effect부터 다시 맞춥니다"
-      description="위 줄은 crash까지 실제로 일어난 일이고, 아래 칸은 복구 쪽이 그 상황을 어떻게 읽는지입니다. 본문의 로그인 수정 가정 사례입니다."
-      note="이 절차는 hardening 계약이며 pinned runtime이 이미 수행한다는 뜻이 아닙니다. Reconciliation은 중복 effect를 줄일 뿐 exactly-once를 보장하지 않습니다."
+      title="Crash 뒤에는 저장된 결과가 아니라 실제 effect부터 다시 맞춘다"
+      description="위 줄은 crash까지 실제로 일어난 일이고, 아래 칸은 복구 쪽이 그 상황을 어떻게 읽는지다. 본문의 로그인 수정 가정 사례다."
+      note="이 절차는 hardening 계약이며 pinned runtime이 이미 수행한다는 뜻이 아니다. Reconciliation은 중복 effect를 줄일 뿐 exactly-once를 보장하지 않는다."
       ariaLabel="crash 뒤 effect reconciliation 순서와 분기"
       scenes={SCENES}
       render={(index) => {

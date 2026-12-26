@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 1부 4장 제출 방식과 커널) 흐름. 부 층 4장 장면(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이고 경로가 "2권 추론 › 서버 한 대 › 제출·커널"이다.
@@ -22,7 +23,7 @@ export const KERNEL_RUNTIME_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-kernel-run",
   tag: "4장 제출·커널",
   question: "요청의 계산은 어떻게 넘길까?",
-  scenes: [
+  scenes: ([
     {
       label: "넘기기",
       title: "자리를 받은 요청 하나를 GPU가 계산해야 한다",
@@ -81,5 +82,5 @@ export const KERNEL_RUNTIME_FLOW_SHORT: ShortExplainerSpec = {
       narration: "GPU에 넘어간 계산 가운데 어텐션 커널은 점수 네 개를 두 개씩 처리하고 버린다. 남기는 것은 기준값과 두 합뿐이고 구한 답은 7.376113으로 같다. 큰 점수 배열을 메모리에 쓰고 다시 읽는 왕복이 줄어든다. 숫자는 설명용 가정이다.",
       mentions: ["어텐션 커널", "구한 답"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("kernel-runtime")),
 };

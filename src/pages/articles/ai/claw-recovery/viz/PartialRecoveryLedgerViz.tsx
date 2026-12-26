@@ -31,7 +31,7 @@ const SCENES = [
     version: "v1",
     steps: ["todo", "todo", "todo"] as const,
     record: "attempt #1을 ledger에 먼저 기록",
-    note: "시작한 attempt는 결과와 관계없이 A에 셉니다. 한도 L=2에서 하나를 썼으므로 남은 자동 시도 R은 1입니다.",
+    note: "시작한 attempt는 결과와 관계없이 A에 센다. 한도 L=2에서 하나를 썼으므로 남은 자동 시도 R은 1이다.",
   },
   {
     label: "일부만 적용",
@@ -41,7 +41,7 @@ const SCENES = [
     version: "v2",
     steps: ["done", "done", "todo"] as const,
     record: "적용된 action · 남은 side effect · rollback 방법",
-    note: "세 step 중 두 개만 적용됐습니다. 이것은 성공도 원래 실패 상태도 아닌 새 state입니다. 무엇이 적용됐고 무엇이 남았는지 기록하고 state version을 v2로 올립니다.",
+    note: "세 step 중 두 개만 적용됐다. 이것은 성공도 원래의 실패 상태도 아닌 새 state다. 무엇이 적용됐고 무엇이 남았는지 기록하고 state version을 v2로 올린다.",
   },
   {
     label: "다음 evaluation",
@@ -51,7 +51,7 @@ const SCENES = [
     version: "v2",
     steps: ["skip", "skip", "todo"] as const,
     record: "attempt #2 = 남은 부분만 다루는 제한된 recipe",
-    note: "다음 evaluation은 v1이 아니라 v2를 읽으므로 이미 적용된 step 1·2를 실패 전 상태로 오해해 반복하지 않습니다. 추가 recipe 하나를 시작하면 A=2, R=0입니다.",
+    note: "다음 evaluation은 v1이 아니라 v2를 읽으므로, 이미 적용된 step 1·2를 실패 전 상태로 착각해 반복하지 않는다. 추가 recipe 하나를 시작하면 A=2, R=0이 된다.",
   },
   {
     label: "갈래 A · verifier 통과",
@@ -61,7 +61,7 @@ const SCENES = [
     version: "v3",
     steps: ["done", "done", "done"] as const,
     record: "verifier가 성공 조건을 확인한 뒤에만 전환",
-    note: "Recovered terminal state는 verifier가 성공 조건을 확인한 다음에야 기록합니다. step이 모두 실행됐다는 사실만으로 전환하지 않습니다.",
+    note: "Recovered terminal state는 verifier가 성공 조건을 확인한 다음에야 기록한다. step이 모두 실행됐다는 사실만으로는 넘어가지 않는다.",
   },
   {
     label: "갈래 B · verifier 불일치",
@@ -71,7 +71,7 @@ const SCENES = [
     version: "v3",
     steps: ["done", "done", "done"] as const,
     record: "evidence bundle과 함께 다음 주체에게",
-    note: "갈래 A와 같은 지점에서 갈라진 다른 결과입니다. 성공 조건이 확인되지 않았고 R=0이라 자동으로 더 시도할 수 없습니다. 기록한 action·side effect·rollback 방법을 evidence로 묶어 escalation합니다.",
+    note: "갈래 A와 같은 지점에서 갈라진 다른 결과다. 성공 조건이 확인되지 않았고 R=0이라 자동으로는 더 시도할 수 없다. 기록한 action·side effect·rollback 방법을 evidence로 묶어 escalation한다.",
   },
 ] as const;
 
@@ -88,8 +88,8 @@ export default function PartialRecoveryLedgerViz() {
   return (
     <SceneShell
       eyebrow="Recovery ledger"
-      title="일부만 적용된 recovery는 새 version의 state로 기록합니다"
-      description="한 장의 ledger 값이 attempt마다 바뀌는 모습입니다. L=2는 위 공식의 예와 같고, recipe가 step 세 개로 이뤄졌다는 것과 version 번호는 가정입니다. 마지막 두 장면(갈래 A·B)은 같은 지점에서 갈라지는 두 결과입니다."
+      title="일부만 적용된 recovery는 새 version의 state로 기록한다"
+      description="한 장의 ledger 값이 attempt마다 바뀌는 모습이다. L=2는 위 공식의 예와 같고, recipe가 step 세 개로 이뤄졌다는 것과 version 번호는 가정이다. 마지막 두 장면(갈래 A·B)은 같은 지점에서 갈라지는 두 결과다."
       ariaLabel="partial recovery 이후 state version, attempt 수, 남은 budget이 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

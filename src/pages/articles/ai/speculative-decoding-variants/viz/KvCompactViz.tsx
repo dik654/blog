@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 그 값을 [4,5,6]에 복사하고 current_length를 7로 갱신한다. Y 자리 logits는 남겨 다음 바퀴에 C를 고른다.
  */
 const SCENES = [
-  { label: "검증 직후", summary: "기존 4칸 + 후보 7칸", note: "기존 네 자리 뒤에 일곱 후보의 기록이 저장 순서대로 놓여 있습니다. 이 순서는 문장 순서가 아니어서 R·A·Y가 떨어져 있습니다." },
-  { label: "승인 경로의 위치", summary: "[0, 1, 4] + 4 = [4, 5, 8]", note: "선택 행에서 accept_length+1개, 곧 root를 포함한 2+1개를 꺼낸 [0, 1, 4]에 기존 길이 4를 더해 실제 위치를 얻습니다." },
-  { label: "기존 글 바로 뒤로 복사", summary: "[4, 5, 8] → [4, 5, 6]", note: "그 위치의 값을 임시로 읽은 뒤 [4, 5, 6]에 copy_합니다. 4와 5는 제자리이고 8의 Y가 6으로 옮겨 B의 자리를 덮습니다. block table만 바꾸는 방식이 아니라 값을 실제로 모읍니다." },
-  { label: "길이를 7로", summary: "글 7 · 유효 기록 7", note: "current_length를 7로 갱신하면 7번 칸 이후는 유효 기록이 아닙니다. 출력 목록에 RAY를 붙인 길이도 7입니다. Y 자리의 점수(logits)를 남겨 C는 다음 바퀴에 고릅니다." },
+  { label: "검증 직후", summary: "기존 4칸 + 후보 7칸", note: "기존 네 자리 뒤에 일곱 후보의 기록이 저장 순서대로 놓여 있다. 이 순서는 문장 순서가 아니어서 R·A·Y가 떨어져 있다." },
+  { label: "승인 경로의 위치", summary: "[0, 1, 4] + 4 = [4, 5, 8]", note: "선택 행에서 accept_length+1개, 곧 root를 포함한 2+1개를 꺼낸 [0, 1, 4]에 기존 길이 4를 더해 실제 위치를 얻는다." },
+  { label: "기존 글 바로 뒤로 복사", summary: "[4, 5, 8] → [4, 5, 6]", note: "그 위치의 값을 임시로 읽은 뒤 [4, 5, 6]에 copy_한다. 4와 5는 제자리이고 8의 Y가 6으로 옮겨 B의 자리를 덮는다. block table만 바꾸는 방식이 아니라 값을 실제로 모은다." },
+  { label: "길이를 7로", summary: "글 7 · 유효 기록 7", note: "current_length를 7로 갱신하면 7번 칸 이후는 유효 기록이 아니다. 출력 목록에 RAY를 붙인 길이도 7이다. Y 자리의 점수(logits)를 남겨 C는 다음 바퀴에 고른다." },
 ] as const;
 
 const BEFORE = ["", "", "", "", "R", "A", "B", "X", "Y", "X", "Y"];
@@ -25,8 +25,8 @@ export default function KvCompactViz() {
   return (
     <SceneShell
       eyebrow="KV 칸 옮기기"
-      title="떨어져 있던 R·A·Y의 기록을 기존 글 바로 뒤로 모읍니다"
-      description="칸 하나가 한 자리의 KV 기록이고 위 숫자가 실제 위치입니다. 회색 네 칸은 이미 있는 기존 네 자리입니다. 사례의 글자는 설명을 위한 가정입니다."
+      title="떨어져 있던 R·A·Y의 기록을 기존 글 바로 뒤로 모은다"
+      description="칸 하나가 한 자리의 KV 기록이고 위 숫자가 실제 위치다. 회색 네 칸은 이미 있는 기존 네 자리다. 사례의 글자는 설명을 위한 가정이다."
       ariaLabel="KV 위치 4, 5, 8의 기록을 4, 5, 6으로 복사하고 길이를 7로 갱신하는 과정"
       scenes={SCENES}
       render={(active) => {

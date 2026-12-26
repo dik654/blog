@@ -27,17 +27,17 @@ const STATUS_STYLE: Record<Status, { label: string; color: string }> = {
 };
 
 const SCENES = [
-  { label: "Initialize는 정렬 순서대로", summary: "A → B → C", note: "Registry는 enabled plugin을 정렬된 순서로 하나씩 validate하고 init command를 실행합니다. A·B·C는 정렬 순서만 나타내는 가정입니다." },
-  { label: "Shutdown은 반대 순서로", summary: "C → B → A", note: "내릴 때는 반대 순서로 shutdown command를 실행합니다. Dependency를 쌓은 역순으로 내린다는 기본 원칙과 맞습니다." },
-  { label: "세 번째 init이 실패하면", summary: "ready 2 / 3", note: "A와 B의 init command는 이미 실행됐고, 그 command도 shell process와 외부 effect를 만들 수 있습니다. 이때 A·B를 자동으로 rollback했다는 근거는 별도로 확인해야 합니다. 정방향·역방향 순서가 있다고 transaction처럼 함께 되돌려지는 것은 아닙니다." },
+  { label: "Initialize는 정렬 순서대로", summary: "A → B → C", note: "Registry는 enabled plugin을 정렬된 순서로 하나씩 validate하고 init command를 실행한다. A·B·C는 정렬 순서만 나타내는 가정이다." },
+  { label: "Shutdown은 반대 순서로", summary: "C → B → A", note: "내릴 때는 반대 순서로 shutdown command를 실행한다. Dependency를 쌓은 역순으로 내린다는 기본 원칙과 맞다." },
+  { label: "세 번째 init이 실패하면", summary: "ready 2 / 3", note: "A와 B의 init command는 이미 실행됐고, 그 command도 shell process와 외부 effect를 만들 수 있다. 이때 A·B를 자동으로 rollback했다는 근거는 따로 확인해야 한다. 정방향·역방향 순서가 있다고 transaction처럼 함께 되돌려지는 것은 아니다." },
 ] as const;
 
 export default function LifecycleOrderViz() {
   return (
     <PluginSceneShell
       eyebrow="Lifecycle 순서"
-      title="Init은 앞에서부터, shutdown은 뒤에서부터 실행합니다"
-      description="칸 하나가 enabled plugin 하나이고, 칸 위 동그라미 숫자는 그 장면에서 command가 실행되는 차례입니다. Rollback은 실패했을 때 앞서 끝난 작업을 되돌려 원래 상태로 돌리는 일입니다."
+      title="init은 앞에서부터, shutdown은 뒤에서부터"
+      description="칸 하나가 enabled plugin 하나이고, 칸 위 동그라미 숫자는 그 장면에서 command가 실행되는 차례다. Rollback은 실패했을 때 앞서 끝난 작업을 되돌려 원래 상태로 만드는 일이다."
       ariaLabel="세 plugin의 initialize 순서, shutdown 역순, 세 번째 init 실패"
       scenes={SCENES}
       render={(active) => {

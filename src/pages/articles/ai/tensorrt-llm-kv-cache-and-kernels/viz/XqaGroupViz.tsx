@@ -12,9 +12,9 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["head마다 따로 읽기", "묶음으로 한 번 읽기", "16행 tile의 빈 행"] as const;
 
 const NOTES = [
-  "query head 8개가 같은 KV head를 봅니다. head마다 따로 읽으면 같은 250 KiB를 8번 요청해 KV head 하나에 2,000 KiB를 메모리에 요청합니다. cache가 일부를 받아 줄 수는 있지만 요청 자체는 8배입니다.",
-  "XQA는 KV head 하나를 맡은 CTA가 query 8개를 한 tile의 행으로 모읍니다. KV 조각을 shared memory로 한 번 가져와 8행에 함께 곱하므로 요청은 250 KiB 한 번입니다.",
-  "tensor core 행렬 곱의 행 단위가 16이라 warpTile.y = roundUp(8, 16) = 16입니다. 유효한 행은 8개뿐이고 나머지 8행은 계산만 하고 버립니다. 메모리를 아낀 대가로 곱셈 칸의 절반을 씁니다.",
+  "query head 8개가 같은 KV head를 본다. head마다 따로 읽으면 같은 250 KiB를 8번 요청해 KV head 하나에 2,000 KiB를 메모리에 요청하게 된다. cache가 일부를 받아 줄 수는 있지만 요청 자체는 8배다.",
+  "XQA는 KV head 하나를 맡은 CTA가 query 8개를 한 tile의 행으로 모은다. KV 조각을 shared memory로 한 번 가져와 8행에 함께 곱하므로 요청은 250 KiB 한 번이면 된다.",
+  "tensor core 행렬 곱의 행 단위가 16이라 warpTile.y = roundUp(8, 16) = 16이 된다. 유효한 행은 8개뿐이고 나머지 8행은 계산만 하고 버린다. 메모리를 아낀 대가로 곱셈 칸의 절반만 쓰는 셈이다.",
 ] as const;
 
 const Q_COLOR = "#2563eb";
@@ -27,9 +27,9 @@ export default function XqaGroupViz() {
   return (
     <VizFrame
       eyebrow="GQA decode kernel"
-      title="query head 8개가 KV 한 조각을 같이 읽으면 요청이 8분의 1이 됩니다"
-      description="왼쪽 파란 칸은 KV head 하나를 공유하는 query head 8개, 오른쪽 주황 칸은 그 KV head의 500 token 기록입니다."
-      note="500 token·head 128·FP16과 묶음 8은 설명용 가정입니다. 실제 kernel은 KV를 여러 tile로 나눠 반복해 읽습니다."
+      title="query head 8개가 KV 한 조각을 같이 읽으면 요청이 8분의 1이 된다"
+      description="왼쪽 파란 칸은 KV head 하나를 공유하는 query head 8개, 오른쪽 주황 칸은 그 KV head의 500 token 기록이다."
+      note="500 token·head 128·FP16과 묶음 8은 설명용 가정이다. 실제 kernel은 KV를 여러 tile로 나눠 반복해 읽는다."
     >
       <div
         id={scenes.playbackId}

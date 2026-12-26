@@ -21,10 +21,10 @@ const COUNTS = [2, 1, 1] as const;
 const STARTS = [0, 2, 3, 4] as const;
 
 const NOTES = [
-  "base 행렬 곱은 네 token을 한 번에 처리합니다. 덧셈 항 x·A·B만 token마다 다른 adapter를 씁니다. 번호 열은 [0,1,0,2]입니다.",
-  "같은 번호를 이웃하게 모으려고 번호로 정렬합니다. 안정 정렬이라 같은 A 안에서는 원래 순서 t0, t2가 유지됩니다.",
-  "번호 0이 2개, 1이 1개, 2가 1개입니다. 개수를 누적하면 시작 위치 [0,2,3,4]가 되고 i번째 구간은 시작 위치 i부터 i+1 앞까지입니다.",
-  "kernel은 구간 하나에 adapter 하나를 맡깁니다. A는 t0·t2에 한 번 읽혀 adapter 행렬을 세 번 읽습니다. 요청마다 따로 계산하면 네 번입니다.",
+  "base 행렬 곱은 네 token을 한 번에 처리하고, 덧셈 항 x·A·B만 token마다 다른 adapter를 쓴다. 번호 열은 [0,1,0,2]다.",
+  "같은 번호를 이웃하게 모으려고 번호로 정렬한다. 안정 정렬이라 같은 A 안에서는 원래 순서 t0, t2가 유지된다.",
+  "번호 0이 2개, 1이 1개, 2가 1개다. 개수를 누적하면 시작 위치 [0,2,3,4]가 되고, i번째 구간은 시작 위치 i부터 i+1 앞까지다.",
+  "kernel은 구간 하나에 adapter 하나를 맡긴다. A는 t0·t2에 한 번 읽혀 adapter 행렬을 세 번 읽는다. 요청마다 따로 계산하면 네 번이다.",
 ] as const;
 
 export default function SegmentBatchViz() {
@@ -35,9 +35,9 @@ export default function SegmentBatchViz() {
   return (
     <VizFrame
       eyebrow="Segmented gather"
-      title="같은 adapter를 쓰는 token을 이어 붙이면 adapter 행렬을 구간마다 한 번만 읽습니다"
-      description="한 줄이 decode token 하나입니다. 색은 그 token이 쓰는 adapter입니다."
-      note="vLLM v0.27.1 lora_kernel_metadata.py의 정렬·개수·누적합을 같은 네 token에 적용했습니다. base 전용 token(-1)은 넣지 않았습니다."
+      title="같은 adapter를 쓰는 token을 이어 붙이면 adapter 행렬을 구간마다 한 번만 읽는다"
+      description="한 줄이 decode token 하나다. 색은 그 token이 쓰는 adapter다."
+      note="vLLM v0.27.1 lora_kernel_metadata.py의 정렬·개수·누적합을 같은 네 token에 적용했다. base 전용 token(-1)은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

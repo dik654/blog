@@ -11,10 +11,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["표본 구성", "슬라이스 분석", "배포 관문", "관찰과 실험"] as const;
 
 const NOTES = [
-  "평가 표본 200개를 범주별로 채우고, 그중 20개는 경계·공격 사례로 둡니다.",
-  "전체 평균은 90%지만 기타 언어만 72%입니다. 평균 하나로는 이 실패를 볼 수 없습니다.",
-  "자동 채점 뒤 오프라인·그림자·A/B 관문을 차례로 통과한 후보만 배포합니다.",
-  "그림자는 후보 응답을 버리고 지표만 봅니다. A/B는 사용자에게 후보 응답을 보여 준 뒤 차이를 판정합니다.",
+  "평가 표본 200개를 범주별로 채우고, 그중 20개는 경계·공격 사례로 둔다.",
+  "전체 평균은 90%인데 기타 언어만 72%다. 평균 하나로는 이 실패가 보이지 않는다.",
+  "자동 채점을 거쳐 오프라인·그림자·A/B 관문을 차례로 통과한 후보만 배포한다.",
+  "그림자는 후보 응답을 버리고 지표만 본다. A/B는 사용자에게 후보 응답을 보여 준 뒤 차이를 판정한다.",
 ] as const;
 
 const CATEGORIES = [
@@ -122,8 +122,8 @@ function ShadowAbScene() {
       <div className="border border-border p-3 text-xs">
         <p className="text-[11px] font-black text-primary">Shadow evaluation</p>
         <p className="mt-2 hidden leading-6 text-muted-foreground sm:block">
-          트래픽 10 % 에 candidate 를 붙입니다. 사용자에게는 기존 model 응답을 보내고, candidate 응답은
-          버리며 지표만 기록합니다.
+          트래픽 10 % 에 candidate 를 붙인다. 사용자에게는 기존 model 응답을 보내고, candidate 응답은
+          버린 채 지표만 기록한다.
         </p>
         <p className="mt-2 text-[10px] leading-5 text-muted-foreground sm:hidden">기존 응답 전달<br />후보 응답 폐기<br />지표만 기록</p>
         <p className="mt-2 font-mono text-[9px] text-foreground sm:text-[11px]">split 없음 · 관찰만</p>
@@ -131,8 +131,8 @@ function ShadowAbScene() {
       <div className="border border-border p-3 text-xs">
         <p className="text-[11px] font-black text-primary">A/B testing</p>
         <p className="mt-2 hidden leading-6 text-muted-foreground sm:block">
-          트래픽을 50/50 으로 나눠 사용자가 실제 candidate 응답을 받습니다. 지표 차이가 우연보다 큰지
-          유의성 검정으로 판정합니다.
+          트래픽을 50/50 으로 나눠 사용자가 실제 candidate 응답을 받는다. 지표 차이가 우연보다 큰지
+          유의성 검정으로 판정한다.
         </p>
         <p className="mt-2 text-[10px] leading-5 text-muted-foreground sm:hidden">트래픽 50/50<br />후보 응답 노출<br />차이 검정</p>
         <p className="mt-2 font-mono text-[9px] text-foreground sm:text-[11px]">split 50/50 · 차이 검정</p>
@@ -146,9 +146,9 @@ export default function EvaluationDatasetsAndPipelinesViz() {
   return (
     <VizFrame
       eyebrow="평가 데이터셋 → 파이프라인"
-      title="Golden set 을 채우는 일과 배포 게이트를 통과하는 일은 같은 파이프라인의 앞뒤입니다"
-      description="Category·edge case 로 채운 golden set 이 slice 분석과 harness 를 거쳐 offline·shadow·A/B 게이트를 차례로 통과하는 흐름입니다."
-      note="수치는 파이프라인 구조를 보여 주기 위한 예시이며 특정 시스템의 실측값이 아닙니다. Slice 예의 −18%p 격차 패턴은 ML Test Score 논문이 보고한 실제 사례를 본뜬 것입니다."
+      title="Golden set 을 채우는 일과 배포 게이트 통과는 같은 파이프라인의 앞뒤다"
+      description="Category·edge case 로 채운 golden set 이 slice 분석과 harness 를 거쳐 offline·shadow·A/B 게이트를 차례로 지나간다."
+      note="수치는 파이프라인 구조를 보이려는 예시일 뿐 특정 시스템의 실측값이 아니다. Slice 예의 −18%p 격차 패턴은 ML Test Score 논문이 보고한 실제 사례를 본뜬 것이다."
     >
       <div
         id={scenes.playbackId}

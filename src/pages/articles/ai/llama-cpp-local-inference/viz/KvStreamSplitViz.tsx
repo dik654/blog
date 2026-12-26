@@ -66,10 +66,10 @@ const STATES: readonly State[] = [
 ];
 
 const NOTES = [
-  "-np 4에 unified를 끄면 한 slot의 상한은 16,384 ÷ 4 = 4,096입니다. 6,000 token 문서는 다른 세 slot이 거의 비어 있어도 들어가지 못합니다.",
-  "unified 배열 하나에서는 칸막이가 없어 6,000 + 3 × 500 = 7,500 cell이 그대로 들어갑니다. 남은 8,884 cell은 다음 요청이 씁니다.",
-  "같은 배열에서 한 대화가 15,000 cell을 쥐면 1,384만 남습니다. 500짜리 두 개가 들어간 뒤 셋째가 자리를 못 찾고, 쥔 cell을 빼앗는 선점은 없습니다.",
-  "unified decode step은 used_max_p1 7,500을 256 단위로 올린 7,680칸을 읽습니다. 각 query는 자기 대화의 cell만 0으로 남기고 나머지는 −∞입니다.",
+  "-np 4에 unified를 끄면 한 slot의 상한은 16,384 ÷ 4 = 4,096이다. 6,000 token 문서는 다른 세 slot이 거의 비어 있어도 들어가지 못한다.",
+  "unified 배열 하나에는 칸막이가 없어 6,000 + 3 × 500 = 7,500 cell이 그대로 들어간다. 남은 8,884 cell은 다음 요청의 몫이다.",
+  "같은 배열에서 한 대화가 15,000 cell을 쥐면 1,384만 남는다. 500짜리 두 개가 들어간 뒤 셋째는 자리를 못 찾으며, 쥔 cell을 빼앗는 선점은 없다.",
+  "unified decode step은 used_max_p1 7,500을 256 단위로 올린 7,680칸을 읽는다. 각 query는 자기 대화의 cell만 0으로 남기고 나머지는 −∞로 지운다.",
 ] as const;
 
 function pct(cells: number, total: number) {
@@ -84,9 +84,9 @@ export default function KvStreamSplitViz() {
   return (
     <VizFrame
       eyebrow="KV stream"
-      title="칸막이는 긴 요청을 막고, 칸막이가 없으면 긴 요청이 남을 막습니다"
-      description="막대 전체 폭이 n_ctx 16,384 cell입니다. 첫 장면은 slot마다 4,096칸씩 나눈 배열, 나머지는 하나로 합친 배열입니다."
-      note="slot 4개, 문서 6,000 token, 짧은 대화 500 token은 설명용 가정입니다. prompt cache와 context shift는 켜지 않았다고 둡니다."
+      title="칸막이는 긴 요청을 막고, 없으면 긴 요청이 남을 막는다"
+      description="막대 전체 폭이 n_ctx 16,384 cell이다. 첫 장면은 slot마다 4,096칸씩 나눈 배열, 나머지는 하나로 합친 배열이다."
+      note="slot 4개, 문서 6,000 token, 짧은 대화 500 token은 설명용 가정이다. prompt cache와 context shift는 켜지 않았다고 둔다."
     >
       <div
         id={scenes.playbackId}

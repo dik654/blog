@@ -1,7 +1,7 @@
 import CompactionSceneShell from "./CompactionSceneShell";
 
 /**
- * 본문 대응: #compact-pipeline "ToolUse와 ToolResult는 둘을 한 쌍으로 보존합니다".
+ * 본문 대응: #compact-pipeline "ToolUse와 ToolResult는 한 쌍으로 남긴다".
  * 여덟 개 message(가정)에서 최근 4개를 자르면 첫 보존 message가 ToolResult(edit-7)이 되고,
  * guard는 바로 앞 ToolUse를 보고 경계를 한 칸 앞으로 옮겨 5개를 남긴다.
  */
@@ -21,25 +21,25 @@ const SCENES = [
     label: "최근 4개를 기계적으로 자르면",
     summary: "경계 = 4번 앞",
     boundary: 4,
-    note: "기본 snapshot은 최근 4개 message를 원문으로 남깁니다. 단순히 뒤에서 4개를 세면 경계 바로 뒤 첫 message가 edit-7의 ToolResult가 되고, 그 짝인 ToolUse는 summary로 줄일 쪽에 들어갑니다.",
+    note: "기본 snapshot은 최근 4개 message를 원문으로 남긴다. 뒤에서 4개를 그냥 세면 경계 바로 뒤 첫 message가 edit-7의 ToolResult가 되고, 그 짝인 ToolUse는 summary로 줄일 쪽에 들어간다.",
   },
   {
     label: "provider가 받는 요청",
     summary: "짝 없는 ToolResult → 거부",
     boundary: 4,
-    note: "다음 요청은 synthetic system summary 뒤에 4~7번을 붙인 모양입니다. 4번 ToolResult 앞에 이를 부른 assistant ToolUse가 없으므로 provider는 orphan result로 보고 요청을 거부합니다.",
+    note: "다음 요청은 synthetic system summary 뒤에 4~7번을 붙인 모양이다. 4번 ToolResult 앞에 이를 부른 assistant ToolUse가 없으니 provider는 orphan result로 보고 요청을 거부한다.",
   },
   {
     label: "guard가 경계를 한 칸 앞으로",
     summary: "보존 4개 → 5개",
     boundary: 3,
-    note: "Pinned 함수는 첫 보존 message가 ToolResult이고 바로 앞 message가 ToolUse이면 경계를 한 칸 앞으로 옮깁니다. 이제 3번 ToolUse와 4번 ToolResult가 함께 원문으로 남고, 0~2번만 summary로 줄입니다.",
+    note: "Pinned 함수는 첫 보존 message가 ToolResult이고 바로 앞 message가 ToolUse이면 경계를 한 칸 앞으로 옮긴다. 이제 3번 ToolUse와 4번 ToolResult가 함께 원문으로 남고, 0~2번만 summary로 줄인다.",
   },
   {
     label: "guard가 보는 범위",
     summary: "3번·4번만 확인",
     boundary: 3,
-    note: "Guard가 보는 것은 첫 보존 message의 첫 block과 바로 앞 message뿐입니다. edit-7이라는 ID가 정말 일치하는지, session 전체에서 유일한지, 모든 call/result가 짝을 이루는지는 별도의 전역 correlation validator가 확인해야 합니다.",
+    note: "Guard가 보는 것은 첫 보존 message의 첫 block과 바로 앞 message뿐이다. edit-7이라는 ID가 정말 일치하는지, session 전체에서 유일한지, 모든 call/result가 짝을 이루는지는 별도의 전역 correlation validator가 확인해야 한다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function PreserveBoundaryViz() {
   return (
     <CompactionSceneShell
       eyebrow="보존 경계"
-      title="최근 N개로 자른 경계가 tool 짝을 가르면 한 칸 앞당깁니다"
-      description="한 줄이 message 하나입니다(예시 transcript는 가정). 점선 위는 summary로 줄일 구간, 아래는 원문으로 남는 recent tail입니다. ToolUse는 assistant가 tool을 부르는 message, ToolResult는 그 결과를 돌려주는 message입니다."
+      title="최근 N개로 자른 경계가 tool 짝을 가르면 한 칸 앞당긴다"
+      description="한 줄이 message 하나다(예시 transcript는 가정). 점선 위는 summary로 줄일 구간, 아래는 원문으로 남는 recent tail이다. ToolUse는 assistant가 tool을 부르는 message, ToolResult는 그 결과를 돌려주는 message다."
       ariaLabel="최근 4개 보존 경계가 ToolResult에서 시작할 때 guard가 경계를 한 칸 앞으로 옮기는 과정"
       scenes={SCENES}
       render={(active) => {

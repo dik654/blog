@@ -2,32 +2,32 @@
   "description": "Known legacy prose-compression inventory keyed by route and source fingerprint. New or changed findings must be rewritten or explicitly re-reviewed; an entry is not a claim that prose quality is complete.",
   "findings": {
     "ai/claw-bash": {
-      "fingerprint": "1bd835e7af9be9a7",
-      "score": 140
+      "fingerprint": "29516d637b2150e9",
+      "score": 54
     },
     "ai/claw-tool-system": {
-      "fingerprint": "a28ba96018ebcfcc",
-      "score": 81
+      "fingerprint": "0d0deb3a1434657a",
+      "score": 41
     },
     "ai/claw-session": {
-      "fingerprint": "7dbd8e81d87c320d",
-      "score": 72
+      "fingerprint": "a2f9031d8e3a827a",
+      "score": 36
     },
     "ai/claw-overview": {
-      "fingerprint": "a5ab1813d80736aa",
-      "score": 69
+      "fingerprint": "08014fad036ec9e2",
+      "score": 31
     },
     "ai/openclaw-assistant": {
       "fingerprint": "8d8b73f5e19d0ff8",
       "score": 43
     },
     "ai/claw-compaction": {
-      "fingerprint": "a84bcf709f9b7492",
-      "score": 42
+      "fingerprint": "675b7aee00cca199",
+      "score": 14
     },
     "ai/claw-permissions": {
-      "fingerprint": "1887f38994106f0e",
-      "score": 42
+      "fingerprint": "516e5bda88948d7d",
+      "score": 12
     },
     "blockchain/filecoin-storacha": {
       "fingerprint": "04d80034293e6690",
@@ -130,8 +130,8 @@
       "score": 5
     },
     "ai/claw-file-ops": {
-      "fingerprint": "ad85c48606a61d3b",
-      "score": 30
+      "fingerprint": "d69edd0bd460d9d5",
+      "score": 18
     },
     "ai/llm-serving-ops": {
       "fingerprint": "0902c271bade8fbd",
@@ -946,7 +946,7 @@
       "score": 6
     },
     "ai/llm-as-a-judge": {
-      "fingerprint": "82bc8eed53f242e3",
+      "fingerprint": "0f4af9f92837cce0",
       "score": 6
     },
     "gpu/cuda-perf-analysis": {

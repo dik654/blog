@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 3부 11장 스케줄러·스토리지·노드를 고른다) 흐름. 부 층 11장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이다.
@@ -15,7 +16,7 @@ export const SCHEDULER_STORAGE_NODE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-sched-store",
   tag: "11장 배치·저장",
   question: "일과 데이터는 어디로 가나?",
-  scenes: [
+  scenes: ([
     {
       label: "도착",
       title: "노드 16대는 갖췄지만 나눠 줄 규칙이 없다",
@@ -59,5 +60,5 @@ export const SCHEDULER_STORAGE_NODE_FLOW_SHORT: ShortExplainerSpec = {
       narration: "자리를 받은 작업은 데이터를 읽고 체크포인트를 쓴다. 8GiB/s를 4MiB 요청으로 읽으면 초당 2,048개가 끝나야 하고, 8TB 체크포인트는 스토리지에서 다시 읽혀야 완료다. 그래서 복원까지 확인한 세대만 남긴다.",
       mentions: ["스토리지", "복원까지 확인"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("scheduler-storage-node")),
 };

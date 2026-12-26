@@ -1,10 +1,10 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "완전연결망의 node pair 수부터 셉니다", body: "8개 중 두 개를 고르는 조합은 8×7÷2=28입니다. 이것이 물리 edge의 출발점입니다." },
-  { label: "Pair당 케이블 수를 곱해 전체 케이블을 구합니다", body: "8노드에서는 pair당 한 개이므로 1×28=28개입니다." },
-  { label: "한 노드가 쓰는 포트 수가 8 이하인지 확인합니다", body: "각 노드는 다른 7개 노드와 연결되어 1×(8−1)=7개 포트를 씁니다." },
-  { label: "규모가 바뀌면 pair당 대역폭도 다시 계산합니다", body: "2노드 fixture는 pair당 8개, 4노드는 2개, 8노드는 1개입니다. 같은 측정값을 옮겨 적지 않습니다." },
+  { label: "완전연결망의 node pair 수부터 센다", body: "8개 중 두 개를 고르는 조합은 8×7÷2=28이다. 이것이 물리 edge의 출발점이다." },
+  { label: "Pair당 케이블 수를 곱해 전체 케이블을 구한다", body: "8노드에서는 pair당 한 개이므로 1×28=28개다." },
+  { label: "한 노드가 쓰는 포트 수가 8 이하인지 확인한다", body: "각 노드는 다른 7개 노드와 연결되어 1×(8−1)=7개 포트를 쓴다." },
+  { label: "규모가 바뀌면 pair당 대역폭도 다시 계산한다", body: "2노드 fixture는 pair당 8개, 4노드는 2개, 8노드는 1개다. 같은 측정값을 옮겨 적지 않는다." },
 ] as const;
 
 const C = { blue: "#2563eb", teal: "#0f766e", amber: "#d97706", red: "#dc2626", ink: "#334155", muted: "#64748b", line: "#cbd5e1" };
@@ -22,7 +22,7 @@ function DesktopScene({ step }: { step: number }) {
     })}
     <rect x="34" y="196" width="632" height="54" rx="10" fill={step===3?`${C.red}0c`:"#f8fafc"} stroke={step===3?C.red:C.line}/>
     <text x="350" y="218" textAnchor="middle" fontSize="9.8" fontWeight="700" fill={step===3?C.red:C.muted}>{step===3?"2 nodes: 8 cables/pair · 4 nodes: 2 · 8 nodes: 1":"노드당 8개 물리 OSFP가 상한"}</text>
-    <text x="350" y="238" textAnchor="middle" fontSize="8.8" fill={C.muted}>{step===3?"2-node 800GB/s fixture ≠ 8-node pair bandwidth":"8노드에서 남는 한 포트는 자동 우회로가 아닙니다"}</text>
+    <text x="350" y="238" textAnchor="middle" fontSize="8.8" fill={C.muted}>{step===3?"2-node 800GB/s fixture ≠ 8-node pair bandwidth":"8노드에서 남는 한 포트는 자동 우회로가 아니다"}</text>
   </svg>;
 }
 

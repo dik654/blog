@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RDMA_ECN_HEAD, RDMA_INT_HEAD, RDMA_RTT_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -10,6 +12,7 @@ export default function Signals() {
     <>
       <section id="ecn-signal" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 표시는 한 비트라서 얼마나 줄일지는 여러 번 받아야 안다</h2>
+        <ShortExplainer spec={RDMA_ECN_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             ECN(명시적 혼잡 통지)은 IP 헤더의 두 비트다. 00은 ECN을 쓰지 않는 패킷, 10과 01은 양 끝이 ECN을 지원한다는 표시, 11은 CE로 라우터가 혼잡을 알리려고 찍는 값이다. RFC 3168에 따르면 큐가 아직 차지 않았는데 혼잡 때문에 버릴 상황이면, 버리는 대신 CE를 찍어 전달해도 된다.
@@ -75,6 +78,7 @@ export default function Signals() {
 
       <section id="rtt-signal" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 왕복 시간은 스위치의 도움 없이 큐의 변화를 알려 준다</h2>
+        <ShortExplainer spec={RDMA_RTT_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             표시는 스위치가 협조해야 나온다. 협조 없이 보내는 NIC 혼자 알 수는 없을까? 큐가 쌓이면 패킷이 그 큐를 지나는 시간이 늘어나 왕복 시간도 늘어난다. 100Gbps에서 큐 100KB는 8µs의 지연이라서 기본 왕복 8µs가 16µs가 된다.
@@ -140,6 +144,7 @@ export default function Signals() {
 
       <section id="int-signal" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 스위치가 큐 길이와 보낸 바이트를 적어 주면 창을 한 번에 맞춘다</h2>
+        <ShortExplainer spec={RDMA_INT_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             표시는 한 비트이고 왕복 시간은 합쳐진 값이라, 보내는 쪽은 지금 얼마로 맞춰야 하는지 한 번에 알지 못하고 더듬는다. HPCC는 더듬는 이유가 신호가 거칠어서라고 보고 스위치가 정확한 숫자를 주게 했다. 이 방식을 INT(인밴드 네트워크 텔레메트리)라고 부른다.

@@ -44,10 +44,10 @@ const SUMMARY: readonly (readonly [string, number])[] = [
 ];
 
 const NOTES = [
-  "30 token 문장은 16 token block 두 개에 들어갑니다. block 하나가 896KiB이므로 1.75MiB입니다.",
-  "텍스트 15, 표시 token 2, 사진 1,369, 질문 20을 합친 1,406 token은 88 block, 77MiB입니다. 사진이 그중 1,369 자리입니다.",
-  "같은 사진을 묻는 요청 네 개가 앞부분을 나눠 쓰지 못하면 88×4=352 block, 308MiB가 필요합니다.",
-  "질문이 갈리기 전의 1,376 token인 86 block을 함께 쓰고 요청마다 꼬리 2 block만 가지면 94 block, 82.25MiB입니다.",
+  "30 token 문장은 16 token block 두 개에 들어간다. block 하나가 896KiB이므로 1.75MiB다.",
+  "텍스트 15, 표시 token 2, 사진 1,369, 질문 20을 합친 1,406 token은 88 block, 77MiB다. 사진이 그중 1,369 자리다.",
+  "같은 사진을 묻는 요청 네 개가 앞부분을 나눠 쓰지 못하면 88×4=352 block, 308MiB가 필요하다.",
+  "질문이 갈리기 전의 1,376 token인 86 block을 함께 쓰고 요청마다 꼬리 2 block만 가지면 94 block, 82.25MiB다.",
 ] as const;
 
 function mib(blocks: number) {
@@ -64,9 +64,9 @@ export default function KvFootprintViz() {
   return (
     <VizFrame
       eyebrow="Image-token KV footprint"
-      title="사진 자리도 text token과 같은 KV를 차지합니다"
-      description="막대 하나가 요청 또는 공유 구간의 KV block 수입니다. 모든 장면에서 352 block을 100%로 둔 같은 눈금입니다."
-      note="Qwen2.5-VL-7B의 28층·KV head 4·head 차원 128·BF16과 16 token block을 가정했습니다."
+      title="사진 자리도 text token과 같은 KV를 차지한다"
+      description="막대 하나가 요청 또는 공유 구간의 KV block 수다. 모든 장면에서 352 block을 100%로 둔 같은 눈금이다."
+      note="Qwen2.5-VL-7B의 28층·KV head 4·head 차원 128·BF16과 16 token block을 가정했다."
     >
       <div
         id={scenes.playbackId}

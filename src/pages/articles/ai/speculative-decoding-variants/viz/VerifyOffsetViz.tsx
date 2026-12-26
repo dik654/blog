@@ -13,11 +13,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "후보 셋을 한 입력에", summary: "큰 모델 실행 1번", checks: 0, third: "Y", note: "앞 회차는 네 번째 토큰까지 처리했습니다. 이번에는 값싼 부품이 쓴 R·A·Y를 한 입력에 놓고 큰 모델을 한 번 실행합니다." },
-  { label: "보관한 점수 → R", summary: "R 확인", checks: 1, third: "Y", note: "언어 모델은 읽은 자리에서 다음 토큰의 점수를 냅니다. 앞 회차가 네 번째 토큰을 처리하며 만들어 보관한 다섯 번째 자리 점수가 첫 후보 R을 확인합니다." },
-  { label: "R 자리 → A", summary: "R · A 확인", checks: 2, third: "Y", note: "이번 실행에서 R 자리의 계산은 그 다음 토큰을 고릅니다. 그 선택이 후보 A와 같은지 봅니다. 칸이 한 칸씩 어긋나는 이유입니다." },
-  { label: "A 자리 → Y", summary: "세 토큰 확정", checks: 3, third: "Y", note: "A 자리의 계산이 Y를 고르면 셋이 연속으로 맞습니다. 큰 모델 실행 한 번으로 R·A·Y를 문장에 붙입니다." },
-  { label: "RA 다음이 X라면", summary: "R · A만 남음", checks: 3, third: "X", note: "큰 모델이 RA 다음에 X를 고르면 R과 A까지만 남깁니다. 문장은 앞에서부터 이어지므로 틀린 Y 뒤의 후보는 맞더라도 사용할 수 없습니다." },
+  { label: "후보 셋을 한 입력에", summary: "큰 모델 실행 1번", checks: 0, third: "Y", note: "앞 회차는 네 번째 토큰까지 처리했다. 이번에는 값싼 부품이 쓴 R·A·Y를 한 입력에 놓고 큰 모델을 한 번 실행한다." },
+  { label: "보관한 점수 → R", summary: "R 확인", checks: 1, third: "Y", note: "언어 모델은 읽은 자리에서 다음 토큰의 점수를 낸다. 앞 회차가 네 번째 토큰을 처리하며 만들어 보관한 다섯 번째 자리 점수가 첫 후보 R을 확인한다." },
+  { label: "R 자리 → A", summary: "R · A 확인", checks: 2, third: "Y", note: "이번 실행에서 R 자리의 계산은 그 다음 토큰을 고른다. 그 선택이 후보 A와 같은지 본다. 칸이 한 칸씩 어긋나는 이유다." },
+  { label: "A 자리 → Y", summary: "세 토큰 확정", checks: 3, third: "Y", note: "A 자리의 계산이 Y를 고르면 셋이 연속으로 맞는다. 큰 모델 실행 한 번으로 R·A·Y를 문장에 붙인다." },
+  { label: "RA 다음이 X라면", summary: "R · A만 남음", checks: 3, third: "X", note: "큰 모델이 RA 다음에 X를 고르면 R과 A까지만 남긴다. 문장은 앞에서부터 이어지므로 틀린 Y 뒤의 후보는 맞더라도 사용할 수 없다." },
 ];
 
 const COL_W = 66;
@@ -34,8 +34,8 @@ export default function VerifyOffsetViz() {
   return (
     <SceneShell
       eyebrow="한 칸씩 어긋난 확인"
-      title="각 자리의 계산은 자기 자신이 아니라 다음 후보를 확인합니다"
-      description="위 칸은 큰 모델이 읽는 입력, 아래 칸은 각 자리에서 고른 다음 토큰입니다. 대각선을 따라 후보와 비교합니다. R·A·Y는 설명을 위한 가정입니다."
+      title="각 자리의 계산은 자기 자신이 아니라 다음 후보를 확인한다"
+      description="위 칸은 큰 모델이 읽는 입력, 아래 칸은 각 자리에서 고른 다음 토큰이다. 대각선을 따라 후보와 비교한다. R·A·Y는 설명을 위한 가정이다."
       ariaLabel="보관한 점수와 각 자리의 계산이 다음 후보를 확인하는 순서"
       scenes={SCENES}
       render={(active) => {

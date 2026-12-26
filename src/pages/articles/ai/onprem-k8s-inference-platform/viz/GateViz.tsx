@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: PlatformGate.tsx — 직접 돌리기 전에 답해야 하는 네 질문 */
 const SCENES = ["복제본 선택", "복제본의 모양", "총량", "넘겨받은 항목"] as const;
 const NOTES = [
-  "요청을 어느 복제본으로 보낼지 누가 정하고 그 결정에 어떤 값이 들어가는지 답할 수 있어야 합니다.",
-  "복제본 하나가 파드 몇 개인지, 그중 하나가 죽으면 무엇이 일어나는지가 정해져 있어야 합니다.",
-  "부하가 늘 때 어떤 모델이 자리를 내주고 다시 뜨는 데 얼마나 걸리는지가 정해져 있어야 합니다.",
-  "게이트웨이가 하던 일 중 새 주인이 없는 항목이 남아 있는지 목록으로 확인해야 합니다.",
+  "요청을 어느 복제본으로 보낼지 누가 정하고, 그 결정에 어떤 값이 들어가는지 답할 수 있어야 한다.",
+  "복제본 하나가 파드 몇 개인지, 그중 하나가 죽으면 무엇이 일어나는지가 정해져 있어야 한다.",
+  "부하가 늘 때 어떤 모델이 자리를 내주고 다시 뜨는 데 얼마나 걸리는지가 정해져 있어야 한다.",
+  "게이트웨이가 하던 일 중 새 주인이 없는 항목이 남아 있는지 목록으로 확인해야 한다.",
 ] as const;
 
 const Q1 = "#6366f1";
@@ -31,9 +31,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판정"
-      title="네 질문에 답할 수 있으면 옮겨도 됩니다"
-      description="각 질문과 흔히 나오는 나쁜 답을 함께 둡니다."
-      note="네 항목은 이 글이 정리한 확인 틀이며 특정 제품의 점검 목록이 아닙니다."
+      title="네 질문에 답할 수 있으면 옮겨도 된다"
+      description="각 질문과 흔히 나오는 나쁜 답을 함께 둔다."
+      note="네 항목은 이 글이 정리한 확인 틀이며 특정 제품의 점검 목록이 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -70,7 +70,7 @@ export default function GateViz() {
               );
             })}
             <text x={24} y={192} fontSize={8} fontWeight={700} fill={MUTED}>
-              한 줄이라도 답이 없으면 절감한 만큼을 운영으로 되돌려주게 됩니다.
+              한 줄이라도 답이 없으면 절감한 만큼을 운영으로 되돌려주게 된다.
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

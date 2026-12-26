@@ -16,10 +16,10 @@ const BUDGET_MB = 5000;
 const SCALE_MB = 7000;
 
 const NOTES = [
-  "모든 층이 CPU에 남습니다. GPU는 쓰지 않고, 토큰마다 32층과 출력층을 전부 CPU가 계산합니다.",
-  "i_gpu_start = 33 − 25 = 8입니다. 층 8~31의 24개와 출력층이 GPU에 가고 4,851MB를 씁니다. 가정한 5,000MB 안입니다.",
-  "i_gpu_start = 0입니다. 층 32개와 출력층이 모두 GPU에 가며 6,369MB가 필요해 가정한 5,000MB GPU에는 들어가지 않습니다.",
-  "층 하나를 더 올리면 25층과 출력층으로 5,041MB가 되어 예산을 41MB 넘습니다. 그래서 이 가정에서는 25가 상한입니다.",
+  "모든 층이 CPU에 남는다. GPU는 쓰지 않고, 토큰마다 32층과 출력층을 전부 CPU가 계산한다.",
+  "i_gpu_start = 33 − 25 = 8이다. 층 8~31의 24개와 출력층이 GPU에 가서 4,851MB를 쓰며, 가정한 5,000MB 안이다.",
+  "i_gpu_start = 0이다. 층 32개와 출력층이 모두 GPU에 가면 6,369MB가 필요해 가정한 5,000MB GPU에는 들어가지 않는다.",
+  "층 하나를 더 올리면 25층과 출력층으로 5,041MB가 되어 예산을 41MB 넘는다. 그래서 이 가정에서는 25가 상한이다.",
 ] as const;
 
 export default function LayerOffloadViz() {
@@ -35,9 +35,9 @@ export default function LayerOffloadViz() {
   return (
     <VizFrame
       eyebrow="Layer offload"
-      title="-ngl은 뒤쪽 층부터 GPU에 올리고 출력층을 하나로 셉니다"
-      description="칸 하나가 층 하나입니다. 맨 왼쪽은 입력 embedding, 그 뒤가 층 0~31, 맨 오른쪽이 출력층입니다. 색이 칠해진 칸이 GPU에 놓인 층입니다."
-      note="층당 189.8MB는 Q4_K 가중치 122.7MB와 n_ctx 16,384의 f16 KV 67.1MB를 더한 가정값입니다. 실행 버퍼는 넣지 않았습니다."
+      title="-ngl은 뒤쪽 층부터 GPU에 올리고 출력층도 하나로 센다"
+      description="칸 하나가 층 하나다. 맨 왼쪽은 입력 embedding, 그 뒤가 층 0~31, 맨 오른쪽이 출력층이며, 색이 칠해진 칸이 GPU에 놓인 층이다."
+      note="층당 189.8MB는 Q4_K 가중치 122.7MB와 n_ctx 16,384의 f16 KV 67.1MB를 더한 가정값이다. 실행 버퍼는 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

@@ -5,6 +5,7 @@ export default function EngineeringRecovery() {
   return (
     <section id="engineering-recovery" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">링크를 넓힐 수 없다면 보내는 바이트와 대기 시간을 줄인다</h2>
+      <div className="not-prose"><EngineeringRecoveryViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           소프트웨어가 PCIe의 물리적 상한을 바꾸지는 못한다. 대신 경계를 넘는 토큰을 줄이고, 실제 activation payload를
@@ -50,7 +51,6 @@ export default function EngineeringRecovery() {
         </p>
       </div>
 
-      <div className="not-prose"><EngineeringRecoveryViz /></div>
 
       <TermBreakdown
         title="네 레버가 실제로 줄이는 값"

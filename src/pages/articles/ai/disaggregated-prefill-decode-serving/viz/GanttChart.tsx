@@ -1,4 +1,4 @@
-/** 같은 ms 축에 계산·보관·복사를 줄별로 쌓는 시간표입니다. */
+/** 같은 ms 축에 계산·보관·복사를 줄별로 쌓는 시간표다. */
 export interface GanttBar {
   row: number;
   from: number;

@@ -116,4 +116,37 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "dc-rack-floor-practice": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-two" }, { target: "names" }, { target: "trace" }, { target: "source" }, { target: "operations" }, { target: "limits" }],
   },
+  "ai-fabric-ecmp-skew-and-placement": {
+    scenes: [{ target: "overview" }, { target: "few-big-flows" }, { target: "worked-example" }, { target: "wiring-and-placement" }, { target: "hash-tricks" }, { target: "host-side-pfc-causes" }, { target: "link-flaps-and-config-drift" }, { target: "small-cluster-checklist" }, { target: "unverified" }],
+  },
+  "b300-switchless-network": {
+    scenes: [{ target: "incident" }, { target: "path" }, { target: "number" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "mechanism" }, { target: "overview" }, { target: "ports" }, { target: "topology" }, { target: "addressing" }, { target: "nccl" }, { target: "measurement" }, { target: "operations" }, { target: "field-lab" }],
+  },
+  "consumer-gpu-moe-communication-gap": {
+    scenes: [{ target: "incident" }, { target: "path" }, { target: "number" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "mechanism" }, { target: "overview" }, { target: "capacity-mod" }, { target: "nvlink-gap-quantified" }, { target: "moe-communication-sensitivity" }, { target: "engineering-recovery" }, { target: "release-gate" }, { target: "field-lab" }],
+  },
+  "dc-korea-project-status-2026": {
+    scenes: [{ target: "overview" }, { target: "ladder" }, { target: "ulsan" }, { target: "haenam" }, { target: "saemangeum" }, { target: "donghae" }, { target: "stalled" }, { target: "capital" }, { target: "calendar-2027" }],
+  },
+  "dc-overseas-grid-rules": {
+    scenes: [{ target: "overview" }, { target: "korea-baseline" }, { target: "texas" }, { target: "pjm" }, { target: "ireland" }, { target: "singapore" }, { target: "japan" }, { target: "compare" }],
+  },
+  "ethernet-ai-fabric-cases": {
+    scenes: [{ target: "overview" }, { target: "spray-who-reorders" }, { target: "scheduled-fabric" }, { target: "same-diagnosis-opposite-answers" }, { target: "which-layer-open" }, { target: "inference-and-limits" }],
+  },
+  "gpu-fragmentation-bin-packing-and-scale-in": {
+    scenes: [{ target: "overview" }, { target: "why-fragments" }, { target: "bin-packing-scoring" }, { target: "scale-in-order" }, { target: "limits" }],
+  },
+  "multi-cluster-gpu-queues": {
+    scenes: [{ target: "overview" }, { target: "borrow-vs-dispatch" }, { target: "roles" }, { target: "trace" }, { target: "modes" }, { target: "data" }, { target: "limits" }],
+  },
+  "nvidia-nca-aiio-study-guide": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "pcie-blackwell-moe-node-build": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "node-trace" }, { target: "network" }, { target: "kubernetes" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "rdma-congestion-signals": {
+    scenes: [{ target: "overview" }, { target: "signal-kinds" }, { target: "ecn-signal" }, { target: "rtt-signal" }, { target: "int-signal" }, { target: "lossy-recovery" }, { target: "spray-and-reorder" }, { target: "choosing-signal" }, { target: "unverified" }],
+  },
 };

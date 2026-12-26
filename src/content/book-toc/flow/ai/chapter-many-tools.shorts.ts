@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 7장). 부 그림의 7장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const MANY_TOOLS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-many-tools",
   tag: "7장 도구",
   question: "도구가 백 개면?",
-  scenes: [
+  scenes: ([
     {
       label: "도구 증가",
       title: "도구 서버 다섯 개로 정의가 늘어난다",
@@ -58,5 +59,5 @@ export const MANY_TOOLS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "40번 요청의 정의 몫은 398,160에서 61,710으로 줄어 작은 입력이 남는다. 그래도 창은 세션과 함께 사라지므로 세션 너머를 8장에서 본다.",
       mentions: ["작은 입력", "61,710", "세션 너머"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("many-tools")),
 };

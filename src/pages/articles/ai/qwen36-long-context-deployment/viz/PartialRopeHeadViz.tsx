@@ -25,12 +25,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "head 256차원", mode: "plain", value: "d_h = 256칸", note: "full attention head 하나의 query·key는 256개 숫자입니다. 한 칸이 한 차원입니다." },
-  { label: "앞 64차원만 회전", mode: "split", value: "64 회전 · 192 그대로", note: "partial_rotary_factor 0.25 때문에 앞 4행 64칸만 위치에 따라 돕니다. 아래 12행 192칸은 위치와 무관한 내용 좌표로 남습니다." },
-  { label: "회전 짝 32개", mode: "pairs", value: "32쌍 = 주파수 32개", note: "차원 j와 j+32가 한 쌍으로 같은 각도만큼 돕니다. 위 두 행과 아래 두 행이 같은 열끼리 짝이고, 짝마다 주파수가 하나씩 정해집니다." },
-  { label: "text token", mode: "text", value: "t = h = w = 위치 p", note: "text token은 세 위치 축에 같은 순번 p를 넣습니다. 그래서 32쌍이 모두 같은 p로 돌고, 보통의 RoPE와 같은 결과가 됩니다." },
-  { label: "visual token", mode: "visual", value: "t 11 · h 11 · w 10", note: "visual token은 frame·행·열 세 좌표를 따로 넣습니다. 주파수가 t·h·w 순서로 번갈아 축을 맡아 32쌍이 11·11·10으로 나뉩니다." },
-  { label: "q · k 내적", mode: "dot", value: "64칸만 p − p′를 봄", note: "q와 k를 곱할 때 상대 위치는 회전한 64칸에서만 드러납니다. 192칸은 위치와 무관하게 곱해집니다. 칸 수가 바뀌지 않으므로 memory 절감은 0입니다." },
+  { label: "head 256차원", mode: "plain", value: "d_h = 256칸", note: "full attention head 하나의 query·key는 숫자 256개이고, 한 칸이 한 차원이다." },
+  { label: "앞 64차원만 회전", mode: "split", value: "64 회전 · 192 그대로", note: "partial_rotary_factor가 0.25라서 앞 4행 64칸만 위치에 따라 돈다. 아래 12행 192칸은 위치와 무관한 내용 좌표로 남는다." },
+  { label: "회전 짝 32개", mode: "pairs", value: "32쌍 = 주파수 32개", note: "차원 j와 j+32는 한 쌍이 되어 같은 각도만큼 돈다. 위 두 행과 아래 두 행이 같은 열끼리 짝을 이루며, 짝마다 주파수가 하나씩 정해진다." },
+  { label: "text token", mode: "text", value: "t = h = w = 위치 p", note: "text token은 세 위치 축에 같은 순번 p를 넣는다. 그래서 32쌍이 모두 같은 p로 돌아 보통의 RoPE와 결과가 같다." },
+  { label: "visual token", mode: "visual", value: "t 11 · h 11 · w 10", note: "visual token은 frame·행·열 세 좌표를 따로 넣는다. 주파수가 t·h·w 순서로 번갈아 축을 맡으므로 32쌍은 11·11·10으로 나뉜다." },
+  { label: "q · k 내적", mode: "dot", value: "64칸만 p − p′를 봄", note: "q와 k를 곱할 때 상대 위치가 드러나는 곳은 회전한 64칸뿐이고 192칸은 위치와 무관하게 곱해진다. 칸 수가 그대로라 memory 절감은 0이다." },
 ];
 
 function cellColor(dim: number, mode: Scene["mode"]): string {
@@ -51,9 +51,9 @@ export default function PartialRopeHeadViz() {
   return (
     <VizFrame
       eyebrow="Partial M-RoPE"
-      title="head 256칸 중 앞 64칸만 위치에 따라 돕니다"
-      description="한 칸이 head의 차원 하나입니다. 파란 칸은 위치 회전을 받는 차원, 회색 칸은 회전하지 않는 차원입니다."
-      note="Qwen3.6-27B config(head_dim 256 · partial_rotary_factor 0.25 · mrope_section [11, 11, 10] · interleaved)와 Transformers qwen3_5의 주파수 배치 코드를 따랐습니다."
+      title="head 256칸 중 앞 64칸만 위치에 따라 돈다"
+      description="한 칸이 head의 차원 하나다. 파란 칸은 위치 회전을 받는 차원, 회색 칸은 회전하지 않는 차원."
+      note="Qwen3.6-27B config(head_dim 256 · partial_rotary_factor 0.25 · mrope_section [11, 11, 10] · interleaved)와 Transformers qwen3_5의 주파수 배치 코드를 따랐다."
     >
       <div
         id={scenes.playbackId}

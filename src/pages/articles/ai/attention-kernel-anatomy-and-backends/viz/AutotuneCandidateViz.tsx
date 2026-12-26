@@ -28,9 +28,9 @@ function CandidateCard() {
   return (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div className="border-l-2 border-primary pl-4">
-        <p className="font-bold text-foreground">후보 하나는 같은 계산을 실행하는 작업 지시서 한 장입니다.</p>
+        <p className="font-bold text-foreground">후보 하나는 같은 계산을 실행하는 작업 지시서 한 장이다.</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          출력은 같아야 하지만, 한 번에 가져올 자료의 크기와 참여하는 작업자 수가 달라집니다. 그래서 어떤 지시서가 빠른지는 입력과 GPU에 따라 달라집니다.
+          출력은 같아야 하지만, 한 번에 가져올 자료의 크기와 참여하는 작업자 수가 달라진다. 그래서 어떤 지시서가 빠른지는 입력과 GPU에 따라 달라진다.
         </p>
       </div>
       <dl className="divide-y divide-border border-y border-border">
@@ -58,7 +58,7 @@ function CombinationCard() {
   return (
     <div>
       <p className="text-sm leading-6 text-muted-foreground">
-        각 줄에서 하나씩 고릅니다. 어느 줄의 선택도 아직 다른 줄의 선택을 제한하지 않으므로 경우의 수를 곱합니다.
+        각 줄에서 하나씩 고른다. 어느 줄의 선택도 아직 다른 줄의 선택을 제한하지 않으므로 경우의 수를 곱한다.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-4">
         {axes.map(([meaning, name, values, count]) => (
@@ -85,7 +85,7 @@ function DeviceFilterCard() {
           조각 면적이 128×128보다 작고<br />warp가 8이면 제거
         </div>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          작은 조각에 작업자 8묶음을 붙이는 다섯 모양이 대상입니다. 면적이 정확히 128×128인 모양은 부등호가 &lt;라서 남습니다.
+          작은 조각에 작업자 8묶음을 붙이는 다섯 모양이 대상이다. 면적이 정확히 128×128인 모양은 부등호가 &lt;라서 남는다.
         </p>
       </div>
       <div className="border-y border-border py-3">
@@ -93,7 +93,7 @@ function DeviceFilterCard() {
         <p className="mt-2 font-mono text-sm leading-7 text-foreground">
           64×32 · 64×64 · 64×128<br />128×32 · 128×64
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">각 모양에는 stage 2·3·4가 있으므로 모양마다 세 후보가 사라집니다.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">각 모양에는 stage 2·3·4가 있으므로 모양마다 세 후보가 사라진다.</p>
         <p className="mt-3 font-mono text-sm font-bold text-primary">5모양 × 3 stage = 15개 제거<br />36 − 15 = 21개</p>
       </div>
     </div>
@@ -106,7 +106,7 @@ function LengthFilterCard() {
       <div className="border-l-2 border-primary pl-4">
         <p className="font-bold text-foreground">입력 길이 N_CTX = 64</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          한 번에 맡겠다는 query 행 수가 전체 길이보다 크면 버립니다. 따라서 BLOCK_M=128 후보가 모두 사라집니다.
+          한 번에 맡겠다는 query 행 수가 전체 길이보다 크면 버린다. 따라서 BLOCK_M=128 후보가 모두 사라진다.
         </p>
         <p className="mt-3 font-mono text-sm font-bold text-primary">
           BLOCK_M 64 한 값<br />× BLOCK_N 세 값<br />× stage 세 값<br />× warp 4 한 값 = 9개
@@ -115,10 +115,10 @@ function LengthFilterCard() {
       <div className="border-l-2 border-border pl-4">
         <p className="font-bold text-foreground">성분 수 HEAD_DIM = 128</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          남은 BLOCK_N은 32·64·128이라 모두 BLOCK_N≤HEAD_DIM 조건을 만족합니다. 여기서는 후보 수가 더 줄지 않습니다.
+          남은 BLOCK_N은 32·64·128이라 모두 BLOCK_N≤HEAD_DIM 조건을 만족한다. 여기서는 후보 수가 더 줄지 않는다.
         </p>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          N_CTX=8이라면 가장 작은 BLOCK_M=64도 길이보다 큽니다. 이 가지치기 함수는 후보를 0개 돌려주므로, 여덟 위치 사례를 이 튜토리얼 설정의 GPU 실행 사례라고 부를 수 없습니다.
+          N_CTX=8이라면 가장 작은 BLOCK_M=64도 길이보다 크다. 이 가지치기 함수는 후보를 0개 돌려주므로, 여덟 위치 사례를 이 튜토리얼 설정의 GPU 실행 사례라고 부를 수 없다.
         </p>
       </div>
     </div>
@@ -129,9 +129,9 @@ function MeasurementCard() {
   const keys = ["N_CTX", "HEAD_DIM", "FP8_OUTPUT", "warp_specialize"];
   return (
     <div>
-      <p className="font-bold text-foreground">필터는 빠른 후보를 고르지 않습니다.</p>
+      <p className="font-bold text-foreground">필터는 빠른 후보를 고르지 않는다.</p>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        필터는 시도하지 않을 후보만 지웁니다. 그 뒤 autotune이 남은 설정을 실행해 시간을 비교하고, 해당 입력 조건에서 가장 빠른 설정을 고릅니다.
+        필터는 시도하지 않을 후보만 지운다. 그 뒤 autotune이 남은 설정을 실행해 시간을 비교하고, 해당 입력 조건에서 가장 빠른 설정을 고른다.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="border border-border bg-background p-3">
@@ -143,7 +143,7 @@ function MeasurementCard() {
         <div className="border border-border bg-background p-3">
           <p className="text-xs font-bold text-muted-foreground">이번 글에서 확인한 범위</p>
           <p className="mt-2 text-sm leading-6 text-foreground">후보 생성과 두 필터의 Python 몸체</p>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">GPU 컴파일·실행 시간·최종 승자는 측정하지 않았습니다.</p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">GPU 컴파일·실행 시간·최종 승자는 측정하지 않았다.</p>
         </div>
       </div>
     </div>
@@ -163,9 +163,9 @@ export default function AutotuneCandidateViz() {
   return (
     <VizFrame
       eyebrow="후보가 줄어드는 경로"
-      title="한 실행 설정을 36개로 늘리고, 21개와 9개로 거른 뒤 시간을 잽니다"
-      description="고정 Triton 3.6.0 튜토리얼의 CUDA 일반 경로와 capability (9,0), N_CTX=64, HEAD_DIM=128을 사용합니다."
-      note="36→21→9는 속도 순위가 아닙니다. 앞의 두 감소는 실행 전에 적용한 조건이고, 실제 속도 비교는 마지막 단계입니다."
+      title="한 실행 설정을 36개로 늘리고, 21개와 9개로 거른 뒤 시간을 잰다"
+      description="고정 Triton 3.6.0 튜토리얼의 CUDA 일반 경로와 capability (9,0), N_CTX=64, HEAD_DIM=128을 사용한다."
+      note="36→21→9는 속도 순위가 아니다. 앞의 두 감소는 실행 전에 적용한 조건이고, 실제 속도 비교는 마지막 단계이다."
     >
       <div
         id={scene.playbackId}

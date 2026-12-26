@@ -27,10 +27,10 @@ function params(row: MatrixRow) {
 }
 
 const NOTES = [
-  "q 행렬의 A는 4,096×16, B는 16×4,096입니다. 두 장을 더하면 131,072개이고 원래 q 행렬 16,777,216개의 128분의 1입니다.",
-  "k·v는 KV head 8개라 출력 폭이 1,024입니다. 그래서 B가 16×1,024로 작아지고 네 행렬 합은 한 층에 425,984개입니다.",
-  "32층을 곱하면 13,631,488개, BF16 2 byte를 곱하면 27,262,976 byte입니다. 정확히 26 MiB입니다.",
-  "base 16.0 GB(14.9 GiB) 옆에 adapter 하나는 0.17%입니다. 그러나 1,000개를 모두 올리면 26,000 MiB, 약 25.4 GiB가 되어 base보다 커집니다.",
+  "q 행렬의 A는 4,096×16, B는 16×4,096이다. 두 장을 더하면 131,072개이고 원래 q 행렬 16,777,216개의 128분의 1이다.",
+  "k·v는 KV head 8개라 출력 폭이 1,024다. 그래서 B가 16×1,024로 작아지고 네 행렬 합은 한 층에 425,984개다.",
+  "32층을 곱하면 13,631,488개, BF16 2 byte를 곱하면 27,262,976 byte다. 정확히 26 MiB다.",
+  "base 16.0 GB(14.9 GiB) 옆에 adapter 하나는 0.17%다. 그러나 1,000개를 모두 올리면 26,000 MiB, 약 25.4 GiB가 되어 base보다 커진다.",
 ] as const;
 
 const BASE_BYTES = 16.0e9;
@@ -52,9 +52,9 @@ export default function AdapterLedgerViz() {
   return (
     <VizFrame
       eyebrow="Adapter size ledger"
-      title="adapter 하나는 작지만 고객 수만큼 곱하면 base를 넘습니다"
-      description="1~3장면의 표는 한 층의 LoRA 행렬, 마지막 장면의 막대는 같은 눈금의 byte입니다."
-      note="Llama 3 8B와 같은 모양(hidden 4,096, 32층, KV head 8)과 q·k·v·o에만 rank 16을 붙인 경우를 가정했습니다."
+      title="adapter 하나는 작지만 고객 수만큼 곱하면 base를 넘는다"
+      description="1~3장면의 표는 한 층의 LoRA 행렬, 마지막 장면의 막대는 같은 눈금의 byte다."
+      note="Llama 3 8B와 같은 모양(hidden 4,096, 32층, KV head 8)에서 q·k·v·o에만 rank 16을 붙인 경우를 가정했다."
     >
       <div
         id={scenes.playbackId}

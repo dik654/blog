@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * (40,8)=F, (41,8)=T, (1000,967)=F. 균형이면 일치율 분기로 간다.
  */
 const SCENES = [
-  { label: "load 40과 8", summary: "두 조건 중 하나만 → 균형", a: 40, b: 8, abs: "40 − 8 = 32 > 32", absOk: false, rel: "40 > 1.1 × 8 = 8.8", relOk: true, verdict: "균형으로 봄 → 일치율 분기", imbalanced: false, note: "차이가 기준과 같은 32라서 넘지 않습니다. 두 조건을 함께 봐야 하므로 불균형이 아닙니다." },
-  { label: "load 41과 8", summary: "두 조건 모두 → 불균형", a: 41, b: 8, abs: "41 − 8 = 33 > 32", absOk: true, rel: "41 > 1.1 × 8 = 8.8", relOk: true, verdict: "불균형 → 가장 작은 load 선택", imbalanced: true, note: "load가 1 늘자 절대 조건까지 맞습니다. 이때는 캐시 일치를 보지 않고 가장 작은 load인 8 쪽을 고릅니다." },
-  { label: "load 1000과 967", summary: "차이는 같은 33 → 균형", a: 1000, b: 967, abs: "1000 − 967 = 33 > 32", absOk: true, rel: "1000 > 1.1 × 967 = 1063.7", relOk: false, verdict: "균형으로 봄 → 일치율 분기", imbalanced: false, note: "41과 8의 차이와 똑같이 33이지만 비율로 보면 거의 같은 값입니다. 절대 차이만 보고 불균형이라 판정할 수 없는 이유입니다." },
+  { label: "load 40과 8", summary: "두 조건 중 하나만 → 균형", a: 40, b: 8, abs: "40 − 8 = 32 > 32", absOk: false, rel: "40 > 1.1 × 8 = 8.8", relOk: true, verdict: "균형으로 봄 → 일치율 분기", imbalanced: false, note: "차이가 기준과 같은 32라서 넘지 않는다. 두 조건을 함께 봐야 하므로 불균형이 아니다." },
+  { label: "load 41과 8", summary: "두 조건 모두 → 불균형", a: 41, b: 8, abs: "41 − 8 = 33 > 32", absOk: true, rel: "41 > 1.1 × 8 = 8.8", relOk: true, verdict: "불균형 → 가장 작은 load 선택", imbalanced: true, note: "load가 1 늘자 절대 조건까지 맞는다. 이때는 캐시 일치를 보지 않고 가장 작은 load인 8 쪽을 고른다." },
+  { label: "load 1000과 967", summary: "차이는 같은 33 → 균형", a: 1000, b: 967, abs: "1000 − 967 = 33 > 32", absOk: true, rel: "1000 > 1.1 × 967 = 1063.7", relOk: false, verdict: "균형으로 봄 → 일치율 분기", imbalanced: false, note: "41과 8의 차이와 똑같이 33이지만 비율로 보면 거의 같은 값이다. 절대 차이만 보고 불균형이라 판정할 수 없는 이유다." },
 ] as const;
 
 function Check({ ok }: { ok: boolean }) {
@@ -23,12 +23,12 @@ const TREE = [
 ];
 
 export default function BalanceGatesViz() {
-  const all = [...SCENES, { label: "다음 분기", summary: "균형이면 일치율을 봅니다", note: "prefix는 입력 앞부분, 일치율은 원문 문자를 근사 tree에서 센 값입니다. 낮은 일치율의 실행 분기는 최소 load를 고릅니다." }];
+  const all = [...SCENES, { label: "다음 분기", summary: "균형이면 일치율을 본다", note: "prefix는 입력 앞부분, 일치율은 원문 문자를 근사 tree에서 센 값이다. 낮은 일치율의 실행 분기는 최소 load를 고른다." }];
   return (
     <SceneShell
       eyebrow="SGLang commit 35f3c96 · load 값은 (가정)"
-      title="load 차이가 같아도 불균형 판정은 달라집니다"
-      description="load는 서버에 걸린 일의 양입니다. 막대는 장면마다 큰 값을 같은 길이로 맞췄고, 32·1.1은 배포 인자가 덮어쓸 수 있는 기본값입니다."
+      title="load 차이가 같아도 불균형 판정은 달라진다"
+      description="load는 서버에 걸린 일의 양이다. 막대는 장면마다 큰 값을 같은 길이로 맞췄고, 32·1.1은 배포 인자가 덮어쓸 수 있는 기본값이다."
       ariaLabel="절대 차이와 상대 비율 두 조건으로 불균형을 판정하는 과정"
       scenes={all}
       render={(active) => {

@@ -28,7 +28,7 @@ const SCENES: readonly Frame[] = [
   {
     label: "Read-only로 나눔",
     summary: "input 독립 · output 독립",
-    note: "UI 오류 경로 조사와 server log 조사는 서로 다른 자료를 읽고 서로 다른 결과를 냅니다. 둘 다 read-only라 file을 바꾸지 않으므로 두 subagent에게 나눠 맡길 수 있습니다.",
+    note: "UI 오류 경로 조사와 server log 조사는 읽는 자료도 내는 결과도 서로 다르다. 둘 다 read-only라 file을 바꾸지 않으니 두 subagent에게 나눠 맡길 수 있다.",
     main: { title: "Main", detail: "두 조사 질문을 나눠 맡김", tone: "on" },
     left: { title: "Subagent A · read-only", detail: "UI 오류 경로 조사", tone: "on" },
     right: { title: "Subagent B · read-only", detail: "server log 조사", tone: "on" },
@@ -37,7 +37,7 @@ const SCENES: readonly Frame[] = [
   {
     label: "같은 file을 둘이 편집하면",
     summary: "writer? merge? 검증?",
-    note: "두 subagent가 같은 file을 동시에 고치면 어느 쪽이 writer인지, 누가 두 수정을 merge하는지, 누가 결과를 검증하는지가 모호해집니다. output이 서로 독립이 아니게 된 것입니다.",
+    note: "두 subagent가 같은 file을 동시에 고치면 어느 쪽이 writer인지, 두 수정을 누가 merge하고 결과를 누가 검증하는지가 모호해진다. output이 더는 서로 독립이 아니다.",
     main: { title: "Main", detail: "어느 수정을 믿을지 불분명", tone: "warn" },
     left: { title: "Subagent A · 편집", detail: "같은 file 수정", tone: "warn" },
     right: { title: "Subagent B · 편집", detail: "같은 file 수정", tone: "warn" },
@@ -46,7 +46,7 @@ const SCENES: readonly Frame[] = [
   {
     label: "Main이 원자료를 다시 읽음",
     summary: "summary가 아니라 source·receipt",
-    note: "다시 read-only 분할로 돌아가, 두 조사가 결과를 돌려주면 Main은 요약 문장을 그대로 믿지 않고 실제 source와 command receipt를 직접 읽습니다.",
+    note: "다시 read-only 분할로 돌아가 보자. 두 조사의 결과가 돌아오면 Main은 요약 문장을 그대로 믿지 않고 실제 source와 command receipt를 직접 읽는다.",
     main: { title: "Main", detail: "실제 source와 command receipt를 읽음", tone: "on" },
     left: { title: "Subagent A 반환", detail: "summary + receipt", tone: "off" },
     right: { title: "Subagent B 반환", detail: "summary + receipt", tone: "off" },
@@ -55,7 +55,7 @@ const SCENES: readonly Frame[] = [
   {
     label: "한 writer에게 최소 diff",
     summary: "writer 1명",
-    note: "확인을 마친 뒤 Main은 바꿀 최소 diff를 writer 한 명에게만 맡깁니다. 두 번째 장면처럼 같은 file의 writer가 둘로 갈리지 않습니다.",
+    note: "확인이 끝나면 Main은 바꿀 최소 diff를 writer 한 명에게만 맡긴다. 그래서 두 번째 장면처럼 같은 file의 writer가 둘로 갈리는 일이 없다.",
     main: { title: "Main", detail: "최소 diff를 정해 맡김", tone: "on" },
     left: { title: "Writer", detail: "최소 diff 적용", tone: "on" },
     right: { title: "다른 subagent", detail: "편집하지 않음", tone: "off" },
@@ -98,7 +98,7 @@ export default function ParallelMergeViz() {
     <SceneShell
       eyebrow="병렬 조사와 편집"
       title="조사는 나누고, 쓰는 사람은 하나로"
-      description="위 칸이 Main, 가운데 두 칸이 subagent, 아래 칸이 바뀔 수 있는 source file입니다. 파란 칸은 이 장면에서 일하는 쪽, 빨간 칸은 책임이 모호해진 곳, 점선 칸은 쉬거나 참고만 되는 곳입니다."
+      description="위 칸이 Main, 가운데 두 칸이 subagent, 아래 칸이 바뀔 수 있는 source file이다. 파란 칸은 이 장면에서 일하는 쪽이고 빨간 칸은 책임이 모호해진 곳이며, 점선 칸은 쉬거나 참고만 되는 곳이다."
       ariaLabel="read-only 병렬 조사, 같은 file 동시 편집, main의 원자료 확인, 단일 writer 순서"
       scenes={SCENES}
       render={(active) => {

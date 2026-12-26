@@ -1,5 +1,8 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MULTIKUEUE_DATA_SHORT } from "./viz/data.shorts";
+import { MULTIKUEUE_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -23,6 +26,7 @@ export default function Limits() {
     <>
       <section id="data" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 보내기 전에 따질 것, 데이터가 어디 있는가</h2>
+        <ShortExplainer spec={MULTIKUEUE_DATA_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             MultiKueue 문서에는 데이터 위치를 고려한다는 설명이 없다. 큐는 GPU 자리만 보고 일을 보내므로, 데이터셋이 A에 있는데 B가 이기면 B가 데이터를 옮겨 와야 한다. 그 시간이 기다림을 줄인 시간보다 길면 보낸 것이 오히려 손해다.
@@ -70,6 +74,7 @@ export default function Limits() {
 
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 이 방식이 깨지는 곳</h2>
+        <ShortExplainer spec={MULTIKUEUE_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫째, 문서가 직접 적은 한계가 있다. 관리 클러스터는 스스로 작업 클러스터가 되지 못하고, 상태 반영 장치가 없는 StatefulSet과 LeaderWorkerSet은 관리 쪽 Job 상태가 작업 클러스터와 어긋날 수 있어 Workload 상태를 확인해야 한다.

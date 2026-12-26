@@ -699,4 +699,232 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "multi-agent-implementation": {
     scenes: [{ target: "overview" }, { target: "architecture" }, { target: "langgraph" }, { target: "crewai" }, { target: "manufacturing" }],
   },
+  "agent-changelog-evidence": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-entry" }, { target: "why-entry" }, { target: "entry-terms" }, { target: "publication" }, { target: "entry-source" }, { target: "links" }, { target: "entry-limits" }],
+  },
+  "agent-devlog-patterns": {
+    scenes: [{ target: "overview" }, { target: "question-owner" }, { target: "promotion" }, { target: "agent-review" }],
+  },
+  "agent-extension-boundaries": {
+    scenes: [{ target: "overview" }, { target: "predict" }, { target: "map" }, { target: "hook" }, { target: "skill" }, { target: "guardrail" }, { target: "verifier" }, { target: "trace" }, { target: "code" }, { target: "failure-matrix" }, { target: "official-docs" }, { target: "limits" }],
+  },
+  "agent-plan-replanning": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-plan" }, { target: "why-plan" }, { target: "planning-and-plan-mode" }, { target: "executable-plan" }, { target: "reflection" }, { target: "plan-boundaries" }],
+  },
+  "agent-sandbox-security": {
+    scenes: [{ target: "overview" }, { target: "namespace" }, { target: "cgroup" }, { target: "attack-path" }, { target: "container-root" }],
+  },
+  "architecture-decision-records": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-decision" }, { target: "why-record" }, { target: "decision-terms" }, { target: "drivers" }, { target: "source-template" }, { target: "supersession" }, { target: "decision-limits" }],
+  },
+  "claude-code-checkpointing": {
+    scenes: [{ target: "overview" }, { target: "coverage" }, { target: "recovery-plan" }],
+  },
+  "claude-code-hooks": {
+    scenes: [{ target: "overview" }, { target: "resolution" }, { target: "security" }],
+  },
+  "claude-code-instructions-memory": {
+    scenes: [{ target: "overview" }, { target: "load-order" }, { target: "memory-compaction" }],
+  },
+  "claude-code-permissions": {
+    scenes: [{ target: "overview" }, { target: "precedence" }, { target: "sandbox-boundary" }],
+  },
+  "claude-code-subagents": {
+    scenes: [{ target: "overview" }, { target: "handoff-contract" }, { target: "merge-boundary" }],
+  },
+  "claude-code": {
+    scenes: [{ target: "overview" }, { target: "agent-loop" }, { target: "tool-effect" }],
+  },
+  "claw-api-client": {
+    scenes: [{ target: "overview" }, { target: "anthropic" }, { target: "openai-compat" }, { target: "prompt-cache" }],
+  },
+  "claw-bash": {
+    scenes: [{ target: "overview" }, { target: "validation-pipeline" }, { target: "command-intent" }, { target: "sandbox" }],
+  },
+  "claw-cli": {
+    scenes: [{ target: "overview" }, { target: "slash-commands" }, { target: "rendering" }, { target: "init" }],
+  },
+  "claw-compaction": {
+    scenes: [{ target: "overview" }, { target: "compact-pipeline" }, { target: "summary-merge" }, { target: "summary-compression" }],
+  },
+  "claw-config": {
+    scenes: [{ target: "overview" }, { target: "bootstrap" }, { target: "oauth" }, { target: "remote" }],
+  },
+  "claw-file-ops": {
+    scenes: [{ target: "overview" }, { target: "read-write" }, { target: "search" }, { target: "boundary" }],
+  },
+  "claw-hooks": {
+    scenes: [{ target: "overview" }, { target: "event-protocol" }, { target: "result-composition" }, { target: "cancellation" }, { target: "release-gate" }],
+  },
+  "claw-mcp": {
+    scenes: [{ target: "overview" }, { target: "lifecycle" }, { target: "stdio-jsonrpc" }, { target: "tool-bridge" }, { target: "degraded-release" }],
+  },
+  "claw-overview": {
+    scenes: [{ target: "overview" }, { target: "crate-map" }, { target: "python-layer" }, { target: "parity-harness" }],
+  },
+  "claw-permissions": {
+    scenes: [{ target: "overview" }, { target: "policy" }, { target: "enforcer" }, { target: "context-override" }],
+  },
+  "claw-plugin": {
+    scenes: [{ target: "overview" }, { target: "manifest-registry" }, { target: "tool-execution" }, { target: "lifecycle" }, { target: "release-gate" }],
+  },
+  "claw-policy-engine": {
+    scenes: [{ target: "overview" }, { target: "rules" }, { target: "lane-context" }, { target: "green-contract" }, { target: "release-gate" }],
+  },
+  "claw-recovery": {
+    scenes: [{ target: "overview" }, { target: "recipes" }, { target: "stale-branch" }, { target: "escalation" }],
+  },
+  "claw-session": {
+    scenes: [{ target: "overview" }, { target: "conversation-runtime" }, { target: "fork-compaction" }, { target: "session-control" }],
+  },
+  "claw-subagent-orchestration": {
+    scenes: [{ target: "overview" }, { target: "team-lead-workers" }, { target: "agent-selection" }, { target: "guardrails" }],
+  },
+  "claw-task-team": {
+    scenes: [{ target: "overview" }, { target: "registry" }, { target: "team-cron" }, { target: "validation" }],
+  },
+  "claw-telemetry": {
+    scenes: [{ target: "overview" }, { target: "session-tracer" }, { target: "usage" }],
+  },
+  "claw-tool-system": {
+    scenes: [{ target: "overview" }, { target: "dispatch" }, { target: "permission-gating" }, { target: "plugin-tools" }],
+  },
+  "claw-worker-boot": {
+    scenes: [{ target: "overview" }, { target: "trust-gate" }, { target: "observation" }, { target: "prompt-delivery" }, { target: "release-gate" }],
+  },
+  "code-mode-runtime-contracts": {
+    scenes: [{ target: "overview" }, { target: "capability" }, { target: "result-contract" }, { target: "effects" }, { target: "execution-loop" }],
+  },
+  "context-instruction-boundaries": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-boundary" }, { target: "why-boundary" }, { target: "three-layers" }, { target: "request-trace" }, { target: "attack-path" }, { target: "release" }],
+  },
+  "context-window-optimization": {
+    scenes: [{ target: "overview" }, { target: "budget" }, { target: "relevance" }, { target: "position" }, { target: "cache" }, { target: "compression" }],
+  },
+  "cross-review-error-classes": {
+    scenes: [{ target: "overview" }, { target: "unit-mismatch" }, { target: "guarantee" }, { target: "overgeneralization" }, { target: "repeated-fix" }, { target: "boundary" }],
+  },
+  "engineering-lessons-ledger": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-rule" }, { target: "why-exceptions" }, { target: "lesson-terms" }, { target: "scope-test" }, { target: "postmortem" }, { target: "provisional" }, { target: "lesson-limits" }],
+  },
+  "evaluation-datasets-and-pipelines": {
+    scenes: [{ target: "problem" }, { target: "golden-set" }, { target: "edge-case" }, { target: "slice-analysis" }, { target: "pipeline" }, { target: "deployment" }, { target: "pipeline-references" }],
+  },
+  "harness-failure-ablation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-experiment" }, { target: "classify" }, { target: "ablation-terms" }, { target: "ablation" }, { target: "paper-harness-ablation" }, { target: "boundary" }],
+  },
+  "llm-as-a-judge": {
+    scenes: [{ target: "problem" }, { target: "rubric" }, { target: "position-bias" }, { target: "verbosity-self-preference" }, { target: "calibration" }],
+  },
+  "llm-evaluation-criteria-and-methods": {
+    scenes: [{ target: "problem" }, { target: "criteria-metric" }, { target: "functional-vs-semantic" }, { target: "reference-based-vs-free" }, { target: "pointwise-pairwise-ranking" }],
+  },
+  "llm-harness": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-harness" }, { target: "why-harness" }, { target: "agent-scaffold" }, { target: "proposal-runtime" }, { target: "artifact-repair" }, { target: "model-change" }],
+  },
+  "openclaw-assistant": {
+    scenes: [{ target: "overview" }, { target: "routing-sessions" }, { target: "runtime-resources" }, { target: "security-reply" }, { target: "boundary" }],
+  },
+  "prompt-reasoning": {
+    scenes: [{ target: "overview" }, { target: "chain-of-thought" }, { target: "self-consistency" }, { target: "faithfulness" }],
+  },
+  "prompt-structured-output": {
+    scenes: [{ target: "overview" }, { target: "structured-output" }, { target: "output-paths" }, { target: "json-mode-boundary" }, { target: "output-measurement" }, { target: "output-release" }],
+  },
+  "sandbox-deployment-controls": {
+    scenes: [{ target: "overview" }, { target: "service-account-token" }, { target: "egress" }, { target: "writable-surface" }, { target: "control-matrix" }],
+  },
+  "sandbox-gpu-isolation": {
+    scenes: [{ target: "overview" }, { target: "ioctl-proxy" }, { target: "vfio" }, { target: "compatibility" }],
+  },
+  "sandbox-runtime-isolation": {
+    scenes: [{ target: "overview" }, { target: "seccomp" }, { target: "application-kernel" }, { target: "guest-kernel" }, { target: "runtime-spectrum" }],
+  },
+  "agent-serving-slo-and-capacity": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-tail" }, { target: "names" }, { target: "kv-residency" }, { target: "measure" }, { target: "evidence" }, { target: "economics" }],
+  },
+  "attention-kernel-anatomy-and-backends": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "anatomy" }, { target: "causal" }, { target: "split-merge" }, { target: "split-source" }, { target: "regimes" }, { target: "large-ledger" }, { target: "generations" }, { target: "pipeline" }, { target: "scheduling" }, { target: "backends" }, { target: "backend-source" }, { target: "autotune-source" }, { target: "triton-trace" }, { target: "limits" }, { target: "review" }],
+  },
+  "cuda-graph-capture": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "trace" }, { target: "timing" }, { target: "mechanics" }, { target: "graph-anatomy" }, { target: "stream-capture" }, { target: "wrapper" }, { target: "shape-padding" }, { target: "implementation" }, { target: "graph-compatibility" }, { target: "memory-pool" }, { target: "tradeoffs" }, { target: "measurements" }, { target: "research" }, { target: "limits" }, { target: "review" }],
+  },
+  "disaggregated-prefill-decode-serving": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "handoff-map" }, { target: "why-hold" }, { target: "names" }, { target: "request-trace" }, { target: "proxy-request" }, { target: "proxy-output" }, { target: "source-allocation" }, { target: "source-finish" }, { target: "cache-reuse" }, { target: "routing-source" }, { target: "routing-estimate" }, { target: "transfer-bytes" }, { target: "layer-overlap" }, { target: "transfer-budget" }, { target: "provisioning" }, { target: "paper-distserve" }, { target: "paper-mooncake" }, { target: "heterogeneous" }, { target: "failures" }, { target: "boundary" }],
+  },
+  "expert-parallelism-moe-systems": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "hybrid-kv-cache-allocation": {
+    scenes: [{ target: "overview" }, { target: "kv-cache" }, { target: "spec-vllm-hybrid" }],
+  },
+  "inference-stack-standard-levels": {
+    scenes: [{ target: "overview" }, { target: "three-levels" }, { target: "engine-vs-stack" }, { target: "hit-rate" }, { target: "version-pinning" }, { target: "boundary" }],
+  },
+  "kv-cache-quantization": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "round-trip" }, { target: "why-scale" }, { target: "names" }, { target: "granularity" }, { target: "trace" }, { target: "scale-source" }, { target: "write-kernel" }, { target: "engines" }, { target: "kivi" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "llama-cpp-local-inference": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "picture" }, { target: "why-mask" }, { target: "names" }, { target: "request-trace" }, { target: "cells-source" }, { target: "mask-source" }, { target: "streams" }, { target: "k-quant-block" }, { target: "integer-dot" }, { target: "layer-offload" }, { target: "boundary" }],
+  },
+  "mla-kv-replication-and-decode-context-parallel": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-replicated" }, { target: "split-and-merge" }, { target: "names" }, { target: "trace" }, { target: "vllm-source" }, { target: "field-report" }, { target: "costs" }, { target: "agents" }, { target: "other-architectures" }, { target: "review-questions" }],
+  },
+  "moe-decode-kernel-roofline": {
+    scenes: [{ target: "overview" }, { target: "roofline" }, { target: "kernel" }, { target: "runtime" }, { target: "mtp" }, { target: "measurement" }],
+  },
+  "multi-adapter-serving": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "batch-picture" }, { target: "why-three" }, { target: "names" }, { target: "request-trace" }, { target: "kernel-source" }, { target: "memory" }, { target: "loading" }, { target: "admission" }, { target: "prompt-tuning" }, { target: "cache-key" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "multimodal-serving-pipeline": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "image-tokens" }, { target: "kv-footprint" }, { target: "why-parts" }, { target: "names" }, { target: "trace" }, { target: "encoder-cache" }, { target: "encoder-budget" }, { target: "prefix-key" }, { target: "partial-hit" }, { target: "placement" }, { target: "engines" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "on-device-llm-constraints": {
+    scenes: [{ target: "overview" }, { target: "bandwidth" }, { target: "cards" }, { target: "npu" }, { target: "heat" }, { target: "reading" }],
+  },
+  "onprem-k8s-inference-platform": {
+    scenes: [{ target: "overview" }, { target: "control-plane" }, { target: "service-abstraction-gap" }, { target: "two-level-scheduling" }, { target: "group-replica" }, { target: "fixed-pool" }, { target: "platform-gate" }],
+  },
+  "own-vs-rent-inference-capacity": {
+    scenes: [{ target: "overview" }, { target: "two-rentals" }, { target: "denominator" }, { target: "unit-mismatch" }, { target: "what-moves-it" }, { target: "boundary" }],
+  },
+  "qwen36-hybrid-architecture": {
+    scenes: [{ target: "overview" }, { target: "attention-kv" }, { target: "deltanet-state" }],
+  },
+  "qwen36-hybrid-runtime": {
+    scenes: [{ target: "overview" }, { target: "hybrid-runtime" }, { target: "prefix-transaction" }],
+  },
+  "qwen36-long-context-deployment": {
+    scenes: [{ target: "overview" }, { target: "position-modal" }, { target: "memory-profile" }, { target: "release-check" }],
+  },
+  "qwen38-flash-next-architecture": {
+    scenes: [{ target: "overview" }, { target: "qsa-index" }, { target: "gated-residual" }, { target: "ple-ngram" }, { target: "param-classes" }, { target: "request-state" }],
+  },
+  "realtime-world-model-serving": {
+    scenes: [{ target: "overview" }, { target: "workload" }, { target: "steps" }, { target: "chunk" }, { target: "cache" }, { target: "context" }, { target: "memory" }, { target: "session" }, { target: "pipeline" }, { target: "robot" }, { target: "compare" }],
+  },
+  "region-agnostic-inference-routing": {
+    scenes: [{ target: "overview" }, { target: "two-paths" }, { target: "six-choices" }, { target: "order-matters" }, { target: "commit-point" }, { target: "boundary" }],
+  },
+  "serving-architecture-matrix": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "why-columns" }, { target: "names-and-rules" }, { target: "node-case" }, { target: "limits" }],
+  },
+  "sglang-runtime-anatomy": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "request-trace" }, { target: "kv-pool" }, { target: "admission-source" }, { target: "ratio-decay" }, { target: "retract" }, { target: "overlap-loop" }, { target: "overlap-edges" }, { target: "backends" }, { target: "paper-sglang-v04" }, { target: "boundary" }],
+  },
+  "sliding-window-kv-and-attention-sinks": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "ring-buffer" }, { target: "why-sink" }, { target: "names" }, { target: "trace" }, { target: "vllm-source" }, { target: "trt-source" }, { target: "streaming-llm" }, { target: "sink-variants" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "speculation-length-adaptation": {
+    scenes: [{ target: "overview" }, { target: "fixed-k-ledger" }, { target: "signal" }, { target: "per-request" }, { target: "batch-cap" }, { target: "other-controls" }, { target: "limits" }, { target: "verified-scope" }],
+  },
+  "speculative-decoding-variants": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "structure" }, { target: "why-components" }, { target: "names" }, { target: "request-trace" }, { target: "variants" }, { target: "layer-skip" }, { target: "mtp" }, { target: "suffix" }, { target: "cost" }, { target: "correctness" }, { target: "boundary" }],
+  },
+  "tensorrt-llm-kv-cache-and-kernels": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "trace" }, { target: "reservation-source" }, { target: "pool-layout" }, { target: "reuse" }, { target: "retention" }, { target: "attention-op" }, { target: "xqa" }, { target: "shared-kernels" }],
+  },
+  "vllm-spec-decode": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "causal-stop" }, { target: "why-components" }, { target: "names" }, { target: "request-trace" }, { target: "distribution-proof" }, { target: "state-commit" }, { target: "acceptance-tail" }, { target: "serving-break-even" }, { target: "boundary" }],
+  },
 };

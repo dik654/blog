@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 장면형 Viz 틀입니다. 그림 부분도 모든 장면을 겹쳐 두어 장면을 넘겨도 높이가 바뀌지 않습니다. */
+/** 장면형 Viz 틀이다. 그림 부분도 모든 장면을 겹쳐 두어 장면을 넘겨도 높이가 바뀌지 않는다. */
 export default function SceneShell({
   eyebrow,
   title,

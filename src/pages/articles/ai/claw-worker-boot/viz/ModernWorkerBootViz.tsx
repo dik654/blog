@@ -43,9 +43,7 @@ export function WorkerBootPathViz() {
           </section>
         ))}
       </div>
-      <p className="border-t border-border bg-muted/25 px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-6">
-        PID 생존이나 path allowlist 하나로는 부족합니다. ReadyForPrompt와 trust·tool gate, task receipt를 같은 worker generation에서 확인합니다.
-      </p>
+      <p className="border-t border-border bg-muted/25 px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-6">PID 생존이나 path allowlist 하나로는 부족하다. ReadyForPrompt와 trust·tool gate, task receipt를 같은 worker generation에서 확인한다.</p>
     </figure>
   );
 }
@@ -81,15 +79,15 @@ export function WorkerEvidenceViz() {
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
           <section className="rounded-lg border border-amber-500/35 bg-amber-500/5 p-4">
             <p className="text-sm font-semibold">승인 대기</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Prompt를 보내지 않고 trust·tool gate를 해결합니다.</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">Prompt를 보내지 않고 trust·tool gate를 해결한다.</p>
           </section>
           <section className="rounded-lg border border-emerald-500/35 bg-emerald-500/5 p-4">
             <p className="text-sm font-semibold">전달 허용</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Ready 상태에서 task receipt와 prompt를 함께 보냅니다.</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">Ready 상태에서 task receipt와 prompt를 함께 보낸다.</p>
           </section>
           <section className="rounded-lg border border-rose-500/35 bg-rose-500/5 p-4">
             <p className="text-sm font-semibold">실패·재조사</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Startup timeout이면 아래 본문의 StartupEvidenceBundle로 근거를 묶어 재조사하고, 자동 성공 처리하지 않습니다.</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">Startup timeout이면 아래 본문의 StartupEvidenceBundle로 근거를 묶어 재조사하고, 자동 성공 처리하지 않는다.</p>
           </section>
         </div>
       </div>

@@ -21,7 +21,7 @@ const PROJECT_META = {
 };
 
 /**
- * Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 씁니다
+ * Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 쓴다
  *
  * 코드 인용은 huggingface/transformers @ f62dc9bf2c90 (2026-09-04) 의
  * qwen4_exp reference 구현 스냅샷을 가리킨다. 스냅샷은 codebase/ 아래에 pin 돼 있다.

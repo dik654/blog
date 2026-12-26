@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 2부 8장 between-servers, 서버 사이의 길) 흐름. 부 층의 8장 칸(C0·R2)의 확대다: zoom.origin (66, 173).
@@ -31,7 +32,7 @@ export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-between-srv",
   tag: "8장 서버 사이",
   question: "서버를 넘으면 무엇이 느려질까?",
-  scenes: [
+  scenes: ([
     {
       label: "출발",
       title: "한 서버를 넘으면 요청의 값이 망을 건넌다",
@@ -77,5 +78,5 @@ export const BETWEEN_SERVERS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "메시지 하나는 이제 16개 rank가 각자 낸 조각을 합치는 일이 된다. 15개가 0.2초에 준비해도 하나가 2.2초 걸리면 단계는 2.2초 전에 끝나지 않는다(가정). 그래서 집합 통신은 노드 안과 밖의 길을 함께 잰다.",
       mentions: ["메시지 하나", "집합 통신", "16개 rank", "2.2초"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("between-servers")),
 };

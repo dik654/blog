@@ -148,22 +148,22 @@ function Link({
 
 export function HarnessBoundaryViz() {
   const labels = [
-    "Model이 다음 action을 제안합니다",
-    "Runtime이 identity와 capability를 검사합니다",
-    "Executor가 effect를 만들고 receipt를 남깁니다",
-    "Observation과 verifier 결과가 다음 step으로 돌아갑니다",
+    "Model이 다음 action을 제안한다",
+    "Runtime이 identity와 capability를 검사한다",
+    "Executor가 effect를 만들고 receipt를 남긴다",
+    "Observation과 verifier 결과가 다음 step으로 돌아간다",
   ] as const;
   const notes = [
-    "Model output은 proposal이지 authority나 side effect 자체가 아닙니다.",
-    "Runtime은 target·identity·operation·approval을 deterministic policy로 확인합니다.",
-    "External write는 stable operation key와 observable receipt를 남겨야 합니다.",
-    "Harness는 typed observation과 종료 조건을 다시 model·controller에 돌려줍니다.",
+    "Model output은 proposal일 뿐 authority도 side effect도 아니다.",
+    "Runtime은 target·identity·operation·approval을 deterministic policy로 확인한다.",
+    "External write라면 stable operation key와 observable receipt를 남겨야 한다.",
+    "Harness는 typed observation과 종료 조건을 다시 model·controller에 돌려보낸다.",
   ] as const;
   return (
     <Scene
       id="harness-boundary-viz"
       title="Proposal에서 verified observation까지"
-      description="Model과 runtime이 서로 다른 책임을 갖는 실행 loop입니다."
+      description="Model과 runtime이 서로 다른 책임을 지는 실행 loop."
       labels={labels}
       notes={notes}
     >

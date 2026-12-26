@@ -33,7 +33,7 @@ const SCENES = [
     owner: "patch·test (예정)",
     second: null,
     main: "아직 전달할 것 없음",
-    note: "Coordinator는 두 일을 나누면서 무엇이 무엇을 기다리는지, src/auth.ts를 누가 고치는지를 먼저 정합니다. 원인 추적은 파일을 고치지 않으므로 쓰기 owner가 필요 없습니다.",
+    note: "Coordinator는 두 일을 나누면서 무엇이 무엇을 기다리는지, src/auth.ts를 누가 고치는지부터 정한다. 원인 추적은 파일을 고치지 않으므로 쓰기 owner가 필요 없다.",
   },
   {
     label: "준비된 unit만 시작",
@@ -46,7 +46,7 @@ const SCENES = [
     owner: "patch·test (예정)",
     second: null,
     main: "아직 전달할 것 없음",
-    note: "Dependency graph에서 준비된 unit만 시작합니다. Patch·test는 원인 추적 결과가 올 때까지 시작하지 않습니다.",
+    note: "Dependency graph에서 준비된 unit만 시작한다. Patch·test는 원인 추적 결과가 올 때까지 기다린다.",
   },
   {
     label: "선행 결과로 계약 갱신",
@@ -59,7 +59,7 @@ const SCENES = [
     owner: "patch·test (실행 중)",
     second: null,
     main: "아직 전달할 것 없음",
-    note: "선행 결과가 나오거나 바뀌면 coordinator가 downstream 계약을 갱신한 뒤 시작합니다. 이제 src/auth.ts에는 owner 한 명만 씁니다.",
+    note: "선행 결과가 나오거나 바뀌면 coordinator가 downstream 계약을 갱신한 뒤 시작한다. 이제 src/auth.ts에는 owner 한 명만 쓴다.",
   },
   {
     label: "같은 파일의 두 번째 writer (가정)",
@@ -72,7 +72,7 @@ const SCENES = [
     owner: "patch·test (실행 중)",
     second: "다른 worker도 src/auth.ts를 고치려 함 (가정) → 순서를 정하거나 owner가 통합",
     main: "아직 전달할 것 없음",
-    note: "같은 file을 건드리는 작업은 순서를 정하거나 한 owner가 통합합니다. 별도 worktree는 충돌을 늦춰 줄 수 있지만 의미 충돌을 없애 주지는 않습니다.",
+    note: "같은 file을 건드리는 작업은 순서를 정하거나 한 owner가 통합한다. 별도 worktree는 충돌을 늦춰 줄 수 있지만 의미 충돌을 없애 주지는 않는다.",
   },
   {
     label: "artifact 회수",
@@ -85,7 +85,7 @@ const SCENES = [
     owner: "patch·test (반환함)",
     second: null,
     main: "artifact가 있고 test가 실제 변경을 검증하는지 확인한 뒤 전달",
-    note: "“수정 완료”라는 요약이 아니라 diff와 deterministic test receipt를 회수합니다. Coordinator가 그 artifact가 실제로 있고 test가 변경을 검증하는지 본 뒤 main agent에 넘깁니다.",
+    note: "“수정 완료”라는 요약이 아니라 diff와 deterministic test receipt를 회수한다. Coordinator는 그 artifact가 실제로 있고 test가 변경을 검증하는지 본 뒤 main agent에 넘긴다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -120,9 +120,9 @@ export default function WorkUnitOwnershipViz() {
   return (
     <OrchestrationSceneShell
       eyebrow="dependency · write ownership"
-      title="로그인 401 작업에서 준비된 unit만 시작하고 src/auth.ts는 한 owner가 고칩니다"
-      description="글 첫머리의 로그인 401 사례를 그대로 씁니다. Work unit은 worker 한 명에게 맡기는 작업 단위이고, write owner는 그 파일에 쓰기를 허락받은 단 하나의 주체입니다."
-      note="이 흐름은 본문이 제시하는 hardening 계약입니다. 고정 commit b71afdd…의 claw-analog agents runner가 병렬 dependency scheduler를 구현했다는 뜻은 아닙니다."
+      title="로그인 401 작업에서 준비된 unit만 시작하고 src/auth.ts는 한 owner가 고친다"
+      description="글 첫머리의 로그인 401 사례를 그대로 쓴다. Work unit은 worker 한 명에게 맡기는 작업 단위이고, write owner는 그 파일에 쓰기를 허락받은 단 하나의 주체다."
+      note="이 흐름은 본문이 제시하는 hardening 계약이다. 고정 commit b71afdd…의 claw-analog agents runner가 병렬 dependency scheduler를 구현했다는 뜻은 아니다."
       ariaLabel="원인 추적과 patch·test 두 work unit의 의존 관계와 src/auth.ts 쓰기 owner가 장면마다 바뀌는 모습"
       scenes={SCENES}
       render={(active) => {

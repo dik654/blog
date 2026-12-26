@@ -15,11 +15,11 @@ const STYLE: Record<Slot, { fill: string; stroke: string; text: string; color: s
 };
 
 const SCENES = [
-  { label: "받을 위치를 셉니다", summary: "원격 4 − 로컬 0 = 4", slots: ["empty", "empty", "empty", "empty"], counter: null, note: "NixlPullConnectorScheduler는 원격 입력 위치 수에서 이미 로컬에 있는 수를 뺍니다. R은 일반 attention 모델 사례입니다." },
-  { label: "공간을 배정합니다", summary: "update_state_after_alloc", slots: ["held", "held", "held", "held"], counter: null, note: "공간 배정 뒤 원격 정보와 로컬 블록을 연결합니다. 값은 아직 한 자리도 오지 않았습니다." },
-  { label: "READ를 시작합니다", summary: "_read_blocks → handle", slots: ["reading", "reading", "reading", "reading"], counter: null, note: "함수는 전송을 시작하고 handle을 완료 확인 목록에 남긴 채 돌아옵니다. 돌아왔다는 사실만으로 D의 값이 준비된 것은 아닙니다." },
-  { label: "완료를 확인합니다", summary: "(가정) 6 ms", slots: ["ready", "ready", "ready", "ready"], counter: 4, note: "네 위치의 KV가 모두 왔습니다. 그래도 다음 출력의 점수를 얻는 마지막 입력 계산은 남을 수 있습니다." },
-  { label: "마지막 자리를 다시 계산합니다", summary: "4 → 3 · (가정) 8 ms", slots: ["ready", "ready", "ready", "redo"], counter: 3, note: "입력 전체가 맞은 경우 num_computed_tokens를 num_tokens−1로 낮춰 마지막 한 위치를 다시 계산합니다. 이 2 ms가 8 ms 경로의 마지막 구간입니다." },
+  { label: "받을 위치를 센다", summary: "원격 4 − 로컬 0 = 4", slots: ["empty", "empty", "empty", "empty"], counter: null, note: "NixlPullConnectorScheduler는 원격 입력 위치 수에서 이미 로컬에 있는 수를 뺀다. R은 일반 attention 모델 사례다." },
+  { label: "공간을 배정한다", summary: "update_state_after_alloc", slots: ["held", "held", "held", "held"], counter: null, note: "공간 배정 뒤 원격 정보와 로컬 블록을 연결한다. 값은 아직 한 자리도 오지 않았다." },
+  { label: "READ를 시작한다", summary: "_read_blocks → handle", slots: ["reading", "reading", "reading", "reading"], counter: null, note: "함수는 전송을 시작하고 handle을 완료 확인 목록에 남긴 채 돌아온다. 돌아왔다는 사실만으로 D의 값이 준비된 것은 아니다." },
+  { label: "완료를 확인한다", summary: "(가정) 6 ms", slots: ["ready", "ready", "ready", "ready"], counter: 4, note: "네 위치의 KV가 모두 왔다. 그래도 다음 출력의 점수를 얻는 마지막 입력 계산은 남을 수 있다." },
+  { label: "마지막 자리를 다시 계산한다", summary: "4 → 3 · (가정) 8 ms", slots: ["ready", "ready", "ready", "redo"], counter: 3, note: "입력 전체가 맞은 경우 num_computed_tokens를 num_tokens−1로 낮춰 마지막 한 위치를 다시 계산한다. 이 2 ms가 8 ms 경로의 마지막 구간이다." },
 ] as const;
 
 const X0 = 66;
@@ -32,7 +32,7 @@ export default function RemoteSlotsViz() {
     <SceneShell
       eyebrow="vLLM v0.27.1 · D의 네 자리"
       title="받을 자리가 값으로 채워지기까지의 상태"
-      description="아랫줄이 D의 입력 네 자리입니다. num_computed_tokens는 이미 계산된 것으로 치는 위치 수입니다."
+      description="아랫줄이 D의 입력 네 자리다. num_computed_tokens는 이미 계산된 것으로 치는 위치 수다."
       ariaLabel="D의 입력 네 자리가 배정, 읽기, 준비, 재계산으로 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

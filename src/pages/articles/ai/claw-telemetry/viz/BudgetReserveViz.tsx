@@ -21,7 +21,7 @@ const SCENES = [
     segments: [{ from: 0, to: SPENT, kind: "spent" }] as Segment[],
     reqs: [{ state: "80 확인 → 시작", tone: "run" }, { state: "80 확인 → 시작", tone: "run" }] as Req[],
     total: "현재 80",
-    note: "두 요청이 거의 동시에 현재 추정 비용 80을 읽습니다. 둘 다 한도 100보다 작다고 판단해 시작합니다. 각자 상대가 곧 쓸 비용을 보지 못합니다.",
+    note: "두 요청이 거의 동시에 현재 추정 비용 80을 읽는다. 둘 다 한도 100보다 작다고 보고 시작한다. 상대가 곧 쓸 비용은 어느 쪽도 보지 못한다.",
   },
   {
     label: "둘 다 끝나면",
@@ -34,7 +34,7 @@ const SCENES = [
     ] as Segment[],
     reqs: [{ state: "완료 · 15", tone: "done" }, { state: "완료 · 15", tone: "done" }] as Req[],
     total: "합계 110",
-    note: "각 요청이 15씩 쓰고 끝나면 합계는 110입니다. 시작할 때의 검사가 모두 통과했는데도 hard limit을 10 넘었습니다. 경고라면 넘은 뒤 보여 줘도 되지만 차단은 이렇게 하면 지켜지지 않습니다.",
+    note: "각 요청이 15씩 쓰고 끝나면 합계는 110이다. 시작할 때의 검사를 모두 통과했는데도 hard limit을 10 넘겼다. 경고라면 넘은 뒤에 보여 줘도 되지만, 차단은 이런 방식으로는 지켜지지 않는다.",
   },
   {
     label: "시작할 때 최대치를 예약",
@@ -45,7 +45,7 @@ const SCENES = [
     ] as Segment[],
     reqs: [{ state: "예약 20 → 시작", tone: "run" }, { state: "80 + 20 + 20 = 120 → 시작 못 함", tone: "blocked" }] as Req[],
     total: "사용 80 + 예약 20",
-    note: "첫 요청은 예상 최대 비용 20을 먼저 잡아 둡니다. 둘째 요청은 이미 쓴 80과 첫 요청의 예약 20까지 더해 판단하므로 120이 되어 시작하지 못합니다. 거부할지 기다릴지는 정책으로 정합니다.",
+    note: "첫 요청은 예상 최대 비용 20을 먼저 잡아 둔다. 둘째 요청은 이미 쓴 80에 첫 요청의 예약 20까지 더해 판단하므로 120이 되어 시작하지 못한다. 거부할지 기다릴지는 정책으로 정한다.",
   },
   {
     label: "끝나면 실제 usage로 정산",
@@ -56,7 +56,7 @@ const SCENES = [
     ] as Segment[],
     reqs: [{ state: "완료 · 실제 15", tone: "done" }, { state: "95 + 20 = 115 → 아직 못 함", tone: "blocked" }] as Req[],
     total: "합계 95",
-    note: "첫 요청이 실제로 쓴 15만 남기고 예약 20은 풀어 합계는 95가 됩니다. timeout이나 취소로 usage를 모를 때 예약을 언제 풀지도 미리 정해야 합니다.",
+    note: "첫 요청이 실제로 쓴 15만 남기고 예약 20은 풀어 합계는 95가 된다. timeout이나 취소로 usage를 모를 때 예약을 언제 풀지도 미리 정해야 한다.",
   },
 ] as const;
 
@@ -85,8 +85,8 @@ export default function BudgetReserveViz() {
   return (
     <TelemetrySceneShell
       eyebrow="HARD LIMIT · 설명용 숫자"
-      title="동시 요청은 시작 시점의 검사를 함께 통과해 한도를 넘깁니다"
-      description="막대는 누적 추정 비용이고 세로선이 hard limit 100입니다. 회색은 이미 쓴 비용, 파랑은 새로 쓴 비용, 빨강은 한도를 넘은 몫, 주황 점선은 시작할 때 잡아 둔 예약(reserve)입니다. 한도·비용 숫자는 모두 설명용 가정입니다."
+      title="동시 요청은 시작 시점의 검사를 함께 통과해 한도를 넘긴다"
+      description="막대는 누적 추정 비용이고 세로선이 hard limit 100이다. 회색은 이미 쓴 비용, 파랑은 새로 쓴 비용, 빨강은 한도를 넘은 몫, 주황 점선은 시작할 때 잡아 둔 예약(reserve)이다. 한도·비용 숫자는 모두 설명용 가정이다."
       ariaLabel="예약 없이 두 요청이 동시에 시작해 110으로 한도를 넘고, 예약하면 둘째 요청이 막혀 95로 정산되는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -39,39 +39,39 @@ const SCENES: readonly Scene[] = [
     label: "남아 있는 block 5개",
     places: { A: "gpu", B: "gpu", C: "gpu", D: "gpu", E: "gpu" },
     fresh: 0,
-    note: "아무 요청에도 묶이지 않은 재사용 block 다섯 개가 GPU에 있습니다. 칸의 작은 숫자는 마지막 사용 순서로, 1이 가장 오래됐습니다. A는 가장 오래됐지만 우선순위 90입니다.",
+    note: "아무 요청에도 묶이지 않은 재사용 block 다섯 개가 GPU에 있다. 칸의 작은 숫자는 마지막 사용 순서로, 1이 가장 오래됐다. A는 가장 오래됐지만 우선순위 90이다.",
   },
   {
     label: "빈칸 1 · D를 지움",
     places: { A: "gpu", B: "gpu", C: "gpu", D: "trash", E: "gpu" },
     fresh: 1,
-    note: "가장 낮은 우선순위 10의 queue에서 더 오래된 D를 꺼냅니다. 10은 하한 30보다 낮아 호스트로 내리지 않고 지웁니다. 빈 자리는 새 block이 씁니다.",
+    note: "가장 낮은 우선순위 10의 queue에서 더 오래된 D를 꺼낸다. 10은 하한 30보다 낮아 호스트로 내리지 않고 지운다. 빈 자리는 새 block의 몫이 된다.",
   },
   {
     label: "빈칸 2 · E를 지움",
     places: { A: "gpu", B: "gpu", C: "gpu", D: "trash", E: "trash" },
     fresh: 2,
-    note: "다음 빈칸도 우선순위 10의 E에서 나옵니다. 역시 하한보다 낮아 지워집니다. 이제 우선순위 10의 queue는 비었습니다.",
+    note: "다음 빈칸도 우선순위 10의 E에서 나온다. 역시 하한보다 낮아 지워지고, 이제 우선순위 10의 queue는 비었다.",
   },
   {
     label: "빈칸 3·4 · B·C를 호스트로",
     places: { A: "gpu", B: "host", C: "host", D: "trash", E: "trash" },
     fresh: 4,
-    note: "두 칸이 더 필요하면 우선순위 35의 queue에서 오래된 B, 그다음 C를 꺼냅니다. 35는 하한 30 이상이라 호스트로 복사되고 tree에 남습니다. A는 여전히 GPU에 있습니다.",
+    note: "두 칸이 더 필요하면 우선순위 35의 queue에서 오래된 B, 그다음 C를 꺼낸다. 35는 하한 30 이상이라 호스트로 복사되고 tree에 남는다. A는 여전히 GPU에 있다.",
   },
   {
     label: "B를 다시 찾음",
     places: { A: "gpu", B: "host", C: "host", D: "trash", E: "trash" },
     fresh: 4,
     reload: true,
-    note: "다음 요청이 B의 앞부분을 찾으면 호스트에서 GPU로 다시 복사합니다. 9절처럼 block 하나가 80층을 한 덩어리로 담으므로 복사는 block마다 한 번입니다. 지워진 D·E는 다시 계산해야 합니다.",
+    note: "다음 요청이 B의 앞부분을 찾으면 호스트에서 GPU로 다시 복사한다. 9절처럼 block 하나가 80층을 한 덩어리로 담으므로 복사는 block마다 한 번이다. 지워진 D·E는 다시 계산해야 한다.",
   },
   {
     label: "비교 · vLLM 한 줄 LRU",
     places: { A: "trash", B: "trash", C: "gpu", D: "gpu", E: "gpu" },
     fresh: 2,
     lru: true,
-    note: "우선순위 칸이 없는 free queue는 가장 오래된 A, 그다음 B부터 꺼냅니다. 같은 두 칸 요청에서 system prompt A가 먼저 사라집니다.",
+    note: "우선순위 칸이 없는 free queue는 가장 오래된 A, 그다음 B부터 꺼낸다. 같은 두 칸 요청에서 system prompt A가 먼저 사라지는 것이다.",
   },
 ];
 
@@ -111,9 +111,9 @@ export default function RetentionTierViz() {
   return (
     <VizFrame
       eyebrow="Priority retention · host offload"
-      title="꺼낸 block은 우선순위가 하한 이상이면 호스트로, 낮으면 휴지통으로 갑니다"
-      description="위 줄은 GPU의 다섯 자리, 가운데 점선은 offload 하한 30, 아래는 호스트 메모리와 지운 block입니다."
-      note="우선순위 90·10은 retention 설정으로 붙였다고 가정한 값이고 35는 기본값입니다. 하한 30은 고정 원문의 C++ 기본값이며 host_cache_size를 켠 경우입니다."
+      title="꺼낸 block은 우선순위가 하한 이상이면 호스트로, 낮으면 휴지통으로 간다"
+      description="위 줄은 GPU의 다섯 자리, 가운데 점선은 offload 하한 30, 아래는 호스트 메모리와 지운 block이다."
+      note="우선순위 90·10은 retention 설정으로 붙였다고 가정한 값이고 35는 기본값이다. 하한 30은 고정 원문의 C++ 기본값이며 host_cache_size를 켠 경우다."
     >
       <div
         id={scenes.playbackId}

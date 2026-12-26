@@ -10,11 +10,11 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["원본 사진", "28의 배수로 맞춤", "14px patch 격자", "2×2 묶음", "문장 안의 자리"] as const;
 
 const NOTES = [
-  "가로·세로 1,024 픽셀 사진 한 장을 질문과 함께 보냅니다. 아직 모델이 읽을 수 있는 단위로 나뉘지 않았습니다.",
-  "1,024÷28=36.57을 반올림해 37칸, 37×28=1,036 픽셀로 맞춥니다. 1,036²은 픽셀 상한보다 작아 줄이지 않습니다.",
-  "1,036÷14=74이므로 가로 74칸, 세로 74칸, 모두 5,476개의 patch가 vision encoder로 들어갑니다.",
-  "이웃한 2×2 patch 네 개를 하나로 합칩니다. 74÷2=37이므로 37×37=1,369개의 embedding이 남습니다.",
-  "문장에는 같은 image token이 1,369번 반복해 들어가고, 실행 때 그 자리를 사진 embedding으로 바꿉니다.",
+  "가로·세로 1,024 픽셀 사진 한 장을 질문과 함께 보낸다. 아직 모델이 읽을 수 있는 단위로 나뉘지 않았다.",
+  "1,024÷28=36.57을 반올림해 37칸, 37×28=1,036 픽셀로 맞춘다. 1,036²은 픽셀 상한보다 작아 줄이지 않는다.",
+  "1,036÷14=74이므로 가로 74칸, 세로 74칸, 모두 5,476개의 patch가 vision encoder로 들어간다.",
+  "이웃한 2×2 patch 네 개를 하나로 합친다. 74÷2=37이므로 37×37=1,369개의 embedding이 남는다.",
+  "문장에는 같은 image token이 1,369번 반복해 들어가고, 실행 때 그 자리를 사진 embedding으로 바꾼다.",
 ] as const;
 
 const SIDE = 200;
@@ -44,9 +44,9 @@ export default function ImageTokenViz() {
   return (
     <VizFrame
       eyebrow="Image to placeholder tokens"
-      title="사진 한 장은 문장 안에서 1,369칸을 차지합니다"
-      description="왼쪽 정사각형이 사진이고, 선은 실제 칸 수만큼 그은 격자입니다. 오른쪽 표는 각 단계의 수를 셉니다."
-      note="Qwen2.5-VL-7B-Instruct의 공개 설정(patch 14, merge 2, 최소 3,136·최대 12,845,056 픽셀)으로 계산했습니다."
+      title="사진 한 장은 문장 안에서 1,369칸을 차지한다"
+      description="왼쪽 정사각형이 사진이고, 선은 실제 칸 수만큼 그은 격자다. 오른쪽 표는 각 단계의 수를 센다."
+      note="Qwen2.5-VL-7B-Instruct의 공개 설정(patch 14, merge 2, 최소 3,136·최대 12,845,056 픽셀)으로 계산했다."
     >
       <div
         id={scenes.playbackId}
@@ -92,8 +92,8 @@ export default function ImageTokenViz() {
                 <text x={X0 + 328} y={108} fontSize={10} fill="#6b7280" textAnchor="end">질문</text>
                 <text x={X0} y={140} fontSize={12} fill="currentColor">초록 칸: 사진 시작·끝 표시 token</text>
                 <text x={X0} y={160} fontSize={12} fill="currentColor">회색 칸: 일반 text token</text>
-                <text x={X0} y={196} fontSize={12} fill="currentColor">1,369칸은 모두 같은 token ID입니다.</text>
-                <text x={X0} y={216} fontSize={12} fill="currentColor">어느 사진인지는 ID로 알 수 없습니다.</text>
+                <text x={X0} y={196} fontSize={12} fill="currentColor">1,369칸은 모두 같은 token ID다.</text>
+                <text x={X0} y={216} fontSize={12} fill="currentColor">어느 사진인지는 ID로 알 수 없다.</text>
               </g>
             )}
             {scene === 3 ? (

@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["직전 토큰 묶기", "head마다 다른 해시", "16행 조회", "게이트와 확장 conv"] as const;
 
 const NOTES = [
-  "현재 토큰과 직전 두 개를 모아 bigram과 trigram을 만듭니다. 문서 끝 토큰을 만나면 잇지 않습니다.",
-  "곱수를 곱해 XOR로 섞고 head마다 다른 소수로 나눕니다. 같은 조합이 head마다 다른 행을 가리킵니다.",
-  "표는 3억 2천만 행이지만 토큰 하나가 읽는 것은 16행, 각 160차원뿐입니다.",
-  "현재 stream 상태가 게이트를 만들고, 확장 convolution이 9 토큰 범위의 국소 문맥을 더합니다.",
+  "현재 토큰과 직전 두 개를 모아 bigram과 trigram을 만든다. 문서 끝 토큰을 만나면 잇지 않는다.",
+  "곱수를 곱해 XOR로 섞고 head마다 다른 소수로 나눈다. 그래서 같은 조합이 head마다 다른 행을 가리킨다.",
+  "표는 3억 2천만 행이지만 토큰 하나가 읽는 것은 16행, 각 160차원뿐이다.",
+  "현재 stream 상태가 게이트를 만들고, 확장 convolution이 9 토큰 범위의 국소 문맥을 더한다.",
 ] as const;
 
 const TOKEN = "#6366f1";
@@ -24,9 +24,9 @@ export default function PleNgramViz() {
   return (
     <VizFrame
       eyebrow="Per-Layer Embedding"
-      title="95 GiB 표에서 토큰당 16행만 가져옵니다"
-      description="2번 층에서만 일어나는 조회입니다. 표의 크기와 한 토큰이 실제로 읽는 양을 구분해서 봅니다."
-      note="head는 16개지만 그림에서는 8개만 그렸습니다. bigram과 trigram이 각각 8개씩입니다."
+      title="95 GiB 표에서 토큰당 16행만 가져온다"
+      description="2번 층에서만 일어나는 조회다. 표의 크기와 한 토큰이 실제로 읽는 양은 따로 봐야 한다."
+      note="head는 16개지만 그림에서는 8개만 그렸다. bigram과 trigram이 각각 8개씩이다."
     >
       <div
         id={scenes.playbackId}

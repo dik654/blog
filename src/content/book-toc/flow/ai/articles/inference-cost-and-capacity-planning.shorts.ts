@@ -7,7 +7,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 주인공 "요청 하나"(분홍 원)는 C0·R0에 있고, 첫 장면은 그 칸의 질문("몇 장 필요한가")에서 출발한다.
  * 상자는 오른쪽 위 → 오른쪽 둘째 줄 → 왼쪽 둘째 줄 → 셋째·넷째 줄 길을 따라 하나씩 늘어난다. 숫자는 모두 글의 값(대부분 설명용 가정)이다.
  */
-const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "비용·용량"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "비용·용량"], origin: { x: 66, y: 89 } } as const;
 
 const SLOTS = [
   { id: "a", x: C[1], y: R[0] },

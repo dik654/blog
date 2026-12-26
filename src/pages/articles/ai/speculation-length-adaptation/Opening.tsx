@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SPEC_LENGTH_SHORT } from "./viz/length.shorts";
+import { SPEC_FIXED_K } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 같은 서버에서 코드 요청은 빨라지는데 잡담은 그대로다</h2>
+        <ShortExplainer spec={SPEC_LENGTH_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             추측 디코딩을 켠 서버에 두 요청이 함께 들어왔다고 해 보자(설명용으로 구성한 가정 사례다). 하나는 코드를 고치는 요청이고 다른 하나는 가벼운 잡담이다. 설정에는 후보 개수 K=4가 한 줄 적혀 있어서 두 요청에 똑같이 적용된다.
@@ -27,10 +29,9 @@ export default function Opening() {
             <Link to="/cs/ai/vllm-spec-decode#overview">추측 디코딩의 원리</Link>에서 후보를 쓰고 한 번에 검증한다는 것과, <Link to="/cs/ai/speculative-decoding-variants#cost">변형 비교의 시간 장부</Link>에서 회차 시간을 후보·검증·정리로 나누는 식을 본 독자를 가정한다. 그 둘을 먼저 읽어 두어야 한다.
           </p>
         </div>
-        <ShortExplainer spec={SPEC_LENGTH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림의 핵심은 두 가지다. 길이를 정하는 신호는 검증이 끝난 뒤에야 얻을 수 있고, 요청별로 정한 길이를 배치 전체에 그대로 쓰면 가장 긴 요청이 나머지를 붙잡는다.
+            위 그림에서 걸리는 곳은 두 군데다. 길이를 정하는 신호는 검증이 끝난 뒤에야 얻을 수 있고, 요청별로 정한 길이를 배치 전체에 그대로 쓰면 가장 긴 요청이 나머지를 붙잡는다.
           </p>
           <p className="leading-7">
             다루지 않는 범위도 미리 적어 둔다. 후보를 어디서 만드는지(별도 모델, 앞쪽 층, 보조 머리)와 후보를 갈래로 펼치는 방식은 변형 비교 글이 맡는다. 여기서는 후보를 한 줄로 쓴다고 보고 그 줄의 길이만 다룬다.
@@ -41,6 +42,7 @@ export default function Opening() {
 
       <section id="fixed-k-ledger" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 고정한 K 하나는 쉬운 요청과 어려운 요청 중 한쪽이 손해를 본다</h2>
+        <ShortExplainer spec={SPEC_FIXED_K} />
         <div className={PROSE}>
           <p className="leading-7">
             손해가 얼마인지 장부로 세어 보자. 후보가 맞을 확률을 위치마다 같은 α라고 두면, 후보를 K개 쓴 한 회차에서 확정되는 토큰은 평균 1+α+α²+…+α^K개다(맨 앞의 1은 대상 모델이 어떤 경우에도 하나는 확정하기 때문이다).

@@ -33,7 +33,7 @@ const SCENES = [
     fill: false,
     reencode: false,
     values: ["—", "—", "—", "—"],
-    note: "processor가 P의 픽셀로 mm hash를 계산하고 문장에 빈자리 1,369개를 만듭니다. R1과 같은 사진이라 자리도 같은 16–1,384입니다.",
+    note: "processor가 P의 픽셀로 mm hash를 계산하고 문장에 빈자리 1,369개를 만든다. R1과 같은 사진이라 자리도 같은 16–1,384다.",
   },
   {
     label: "prefix cache: 앞 86 block hit",
@@ -44,7 +44,7 @@ const SCENES = [
     fill: false,
     reencode: false,
     values: ["1,376", "30", "—", "—"],
-    note: "prefix cache는 앞 요청과 같은 앞부분의 KV를 다시 쓰는 장치입니다. 사진 block의 열쇠에 P의 mm hash가 있어 R1과 맞고, 꽉 찬 block 86개(1,376 token)가 hit입니다.",
+    note: "prefix cache는 앞 요청과 같은 앞부분의 KV를 다시 쓰는 장치다. 사진 block의 열쇠에 P의 mm hash가 있어 R1과 맞고, 꽉 찬 block 86개(1,376 token)가 hit이다.",
   },
   {
     label: "남은 30 token 중 9칸이 사진",
@@ -55,7 +55,7 @@ const SCENES = [
     fill: false,
     reencode: false,
     values: ["1,376", "30", "9", "?"],
-    note: "R2는 위치 1,376부터 계산합니다. 그 범위의 앞 9칸은 아직 KV가 없는 사진 P의 마지막 자리라, 그 자리에 넣을 embedding이 필요합니다.",
+    note: "R2는 위치 1,376부터 계산한다. 그 범위의 앞 9칸은 아직 KV가 없는 사진 P의 마지막 자리라, 그 자리에 넣을 embedding이 필요하다.",
   },
   {
     label: "encoder cache에 P가 있음",
@@ -66,7 +66,7 @@ const SCENES = [
     fill: true,
     reencode: false,
     values: ["1,376", "30", "9", "0"],
-    note: "scheduler가 encoder cache에서 P를 찾아 R2를 참조자로 등록하고 encoder를 건너뜁니다. 모델 실행 단계가 P의 embedding을 꺼내 9칸에 넣습니다.",
+    note: "scheduler가 encoder cache에서 P를 찾아 R2를 참조자로 등록하고 encoder를 건너뛴다. 모델 실행 단계가 P의 embedding을 꺼내 9칸에 넣는다.",
   },
   {
     label: "P가 이미 지워졌다면",
@@ -77,7 +77,7 @@ const SCENES = [
     fill: true,
     reencode: true,
     values: ["1,376", "30", "9", "1,369"],
-    note: "encoder는 사진을 한꺼번에 처리하므로 9칸을 채우려고 1,369개를 모두 다시 encode하고 encoder 예산도 1,369만큼 씁니다.",
+    note: "encoder는 사진을 한꺼번에 처리하므로 9칸을 채우려고 1,369개를 모두 다시 encode하고 encoder 예산도 1,369만큼 쓴다.",
   },
 ] as const;
 
@@ -93,9 +93,9 @@ export default function R2TraceViz() {
   return (
     <SceneShell
       eyebrow="R2의 경로"
-      title="R2는 앞 1,376 token을 재사용하고 사진의 마지막 9칸만 채웁니다"
-      description="위 줄은 요청을 처리하는 순서이며 가운데 두 칸은 scheduler가 하는 조회입니다. 그 아래 띠는 R2의 1,406 token 전체, 아래 칸은 위치 1,368–1,405를 한 칸 한 token으로 키운 것입니다. 파랑은 prefix cache에서 찾은 KV, 주황 테두리는 embedding이 필요한 사진 자리, 주황 칸은 embedding을 넣은 자리입니다. 실선은 block 86개의 끝(1,376), 점선은 block 87개의 끝(1,392)입니다."
-      note="글 15, 사진 시작 1, 사진 1,369, 사진 끝 1, 질문 20으로 둔 4절의 요청이고 block은 16 token입니다. (가정)"
+      title="R2는 앞 1,376 token을 재사용하고 사진의 마지막 9칸만 채운다"
+      description="위 줄은 요청을 처리하는 순서이며 가운데 두 칸은 scheduler가 하는 조회다. 그 아래 띠는 R2의 1,406 token 전체, 아래 칸은 위치 1,368–1,405를 한 칸 한 token으로 키운 것이다. 파랑은 prefix cache에서 찾은 KV, 주황 테두리는 embedding이 필요한 사진 자리, 주황 칸은 embedding을 넣은 자리다. 실선은 block 86개의 끝(1,376), 점선은 block 87개의 끝(1,392)이다."
+      note="글 15, 사진 시작 1, 사진 1,369, 사진 끝 1, 질문 20으로 둔 4절의 요청이고 block은 16 token이다. (가정)"
       ariaLabel="같은 사진을 보낸 R2가 prefix cache와 encoder cache를 거쳐 사진 마지막 9칸만 채우는 과정"
       scenes={SCENES}
       render={(active) => {

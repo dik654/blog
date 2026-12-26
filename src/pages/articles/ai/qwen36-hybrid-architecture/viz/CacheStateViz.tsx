@@ -21,10 +21,10 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "4K", tokens: "4,096", cells: 1, kv: "0.25 GiB", note: "4,096 token이면 KV는 한 칸(256 MiB)입니다. 이 길이에서는 DeltaNet state 144 MiB가 KV 한 칸의 절반을 넘습니다." },
-  { label: "32K", tokens: "32,768", cells: 8, kv: "2 GiB", note: "token이 여덟 배가 되면 KV 칸도 정확히 여덟 칸입니다. DeltaNet 쪽은 같은 0.56칸 그대로입니다." },
-  { label: "128K", tokens: "131,072", cells: 32, kv: "8 GiB", note: "131,072 token에서 KV는 32칸, 8 GiB입니다. 16개 attention 층이 token마다 64 KiB를 계속 쌓기 때문입니다." },
-  { label: "262K", tokens: "262,144", cells: 64, kv: "16 GiB", note: "4K의 64배 길이에서 KV는 64칸, 16 GiB가 됩니다. 48개 DeltaNet 층의 state는 처음과 같은 144 MiB라 칸 하나도 채우지 못합니다." },
+  { label: "4K", tokens: "4,096", cells: 1, kv: "0.25 GiB", note: "4,096 token이면 KV는 한 칸(256 MiB)이다. 이 길이에서는 DeltaNet state 144 MiB가 KV 한 칸의 절반을 넘는다." },
+  { label: "32K", tokens: "32,768", cells: 8, kv: "2 GiB", note: "token이 여덟 배가 되니 KV 칸도 정확히 여덟 칸. DeltaNet 쪽은 0.56칸에서 움직이지 않는다." },
+  { label: "128K", tokens: "131,072", cells: 32, kv: "8 GiB", note: "131,072 token에서 KV는 32칸, 8 GiB에 이른다. Attention 16층이 token마다 64 KiB를 계속 쌓기 때문이다." },
+  { label: "262K", tokens: "262,144", cells: 64, kv: "16 GiB", note: "4K의 64배 길이면 KV는 64칸, 16 GiB다. DeltaNet 48층의 state는 처음 그대로 144 MiB라 칸 하나도 다 채우지 못한다." },
 ];
 
 export default function CacheStateViz() {
@@ -36,9 +36,9 @@ export default function CacheStateViz() {
   return (
     <VizFrame
       eyebrow="Memory growth"
-      title="Context가 64배 길어져도 DeltaNet matrix는 같은 크기다"
-      description="두 격자는 같은 눈금입니다. 한 칸이 256 MiB(4,096 token의 KV)이고, BF16·batch 1·unsharded logical KV 기준입니다."
-      note="실제 GPU 할당에는 convolution state, block padding, prefix cache, tensor parallel, CUDA graph와 workspace가 더해집니다."
+      title="Context가 64배 길어져도 DeltaNet matrix는 그대로다"
+      description="두 격자의 눈금은 같다. 한 칸이 256 MiB(4,096 token의 KV)이며 BF16·batch 1·unsharded logical KV 기준이다."
+      note="실제 GPU 할당에는 convolution state, block padding, prefix cache, tensor parallel, CUDA graph와 workspace가 더 얹힌다."
     >
       <div
         id={scenes.playbackId}

@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
     gpu: [{ id: "A", last: 5 }, { id: "B", last: 5 }],
     cpu: [{ id: "A", state: "keep" }, { id: "B", state: "keep" }],
     cpuLimit: 2,
-    note: "이번 step에 A와 B 요청이 이미 들어가 adapter 종류가 한도 2에 닿았습니다. 처음 보는 C 요청은 건너뛰고 다음 step을 기다립니다.",
+    note: "이번 step에 A와 B 요청이 이미 들어가 adapter 종류가 한도 2에 닿았다. 처음 보는 C 요청은 건너뛰고 다음 step을 기다린다.",
   },
   {
     label: "step 6 · C 파일 읽기",
@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
     gpu: [{ id: "A", last: 5 }, { id: "B", last: 6 }],
     cpu: [{ id: "A", state: "keep" }, { id: "B", state: "keep" }],
     cpuLimit: 2,
-    note: "step 6에는 B와 C 두 종류라 C가 들어갑니다. worker가 C 파일을 먼저 읽고 검증합니다. 이 단계가 실패하면 기존 등록은 하나도 지우지 않습니다.",
+    note: "step 6에는 B와 C 두 종류라 C가 들어간다. worker가 C 파일을 먼저 읽고 검증한다. 이 단계가 실패하면 기존 등록은 하나도 지우지 않는다.",
   },
   {
     label: "CPU 등록 · 첫 내리기",
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
     gpu: [{ id: "A", last: 5 }, { id: "B", last: 6 }],
     cpu: [{ id: "A", state: "drop" }, { id: "B", state: "keep" }, { id: "C", state: "new" }],
     cpuLimit: 2,
-    note: "읽기가 성공한 뒤에야 C를 CPU에 등록합니다. 등록이 3개가 되어 한도 2를 넘으므로 가장 오래 안 쓴 A의 CPU 등록을 지웁니다.",
+    note: "읽기가 성공한 뒤에야 C를 CPU에 등록한다. 등록이 3개가 되어 한도 2를 넘으므로 가장 오래 안 쓴 A의 CPU 등록을 지운다.",
   },
   {
     label: "GPU 슬롯 · 둘째 내리기",
@@ -60,7 +60,7 @@ const SCENES: readonly Scene[] = [
     gpu: [{ id: "C", last: 6, fresh: true, out: "A" }, { id: "B", last: 6 }],
     cpu: [{ id: "B", state: "keep" }, { id: "C", state: "keep" }],
     cpuLimit: 2,
-    note: "GPU 슬롯 2칸도 차 있습니다. 마지막 사용이 step 5로 더 오래된 A를 슬롯에서 내리고 그 26 MiB 자리에 C를 복사합니다. 두 번의 내리기가 서로 다른 cache에서 일어났습니다.",
+    note: "GPU 슬롯 2칸도 차 있다. 마지막 사용이 step 5로 더 오래된 A를 슬롯에서 내리고 그 26 MiB 자리에 C를 복사한다. 두 번의 내리기가 서로 다른 cache에서 일어난 셈이다.",
   },
   {
     label: "CPU 한도 3이면",
@@ -70,7 +70,7 @@ const SCENES: readonly Scene[] = [
     gpu: [{ id: "A", last: 8, fresh: true, out: "C" }, { id: "B", last: 8 }],
     cpu: [{ id: "A", state: "keep" }, { id: "B", state: "keep" }, { id: "C", state: "keep" }],
     cpuLimit: 3,
-    note: "(가정) max_cpu_loras=3이었다면 A의 CPU 등록이 남습니다. step 8에 A가 다시 오면 마지막 사용이 오래된 C를 슬롯에서 내리고 A를 파일 읽기 없이 CPU에서 복사만 합니다.",
+    note: "(가정) max_cpu_loras=3이었다면 A의 CPU 등록이 남는다. step 8에 A가 다시 오면 마지막 사용이 오래된 C를 슬롯에서 내리고, A는 파일 읽기 없이 CPU에서 복사만 한다.",
   },
 ];
 
@@ -96,9 +96,9 @@ export default function TwoTierAdapterCacheViz() {
   return (
     <VizFrame
       eyebrow="Two-tier adapter cache"
-      title="처음 보는 adapter는 파일 → CPU 등록 → GPU 슬롯 순서로 들어갑니다"
-      description="위에서 아래로 이번 step의 요청, GPU 슬롯 2칸(max_loras=2), CPU 등록 목록입니다. 슬롯 아래 숫자는 마지막으로 쓴 step입니다."
-      note="7절의 가정을 따릅니다. 처음 네 장면은 max_cpu_loras를 비워 GPU와 같은 2로 둔 경우이고, 마지막 장면만 3으로 바꾼 비교입니다."
+      title="처음 보는 adapter는 파일 → CPU 등록 → GPU 슬롯 순서로 들어간다"
+      description="위에서 아래로 이번 step의 요청, GPU 슬롯 2칸(max_loras=2), CPU 등록 목록이다. 슬롯 아래 숫자는 마지막으로 쓴 step이다."
+      note="7절의 가정을 따른다. 처음 네 장면은 max_cpu_loras를 비워 GPU와 같은 2로 둔 경우이고, 마지막 장면만 3으로 바꾼 비교다."
     >
       <div
         id={scenes.playbackId}

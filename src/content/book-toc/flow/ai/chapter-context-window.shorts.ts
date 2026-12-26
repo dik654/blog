@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 5장). 부 그림의 5장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const CONTEXT_WINDOW_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-context-win",
   tag: "5장 창",
   question: "창에서 무엇부터 덜까?",
-  scenes: [
+  scenes: ([
     {
       label: "40턴",
       title: "40턴 뒤 요청 하나가 6만 토큰이 된다",
@@ -58,5 +59,5 @@ export const CONTEXT_WINDOW_FLOW_SHORT: ShortExplainerSpec = {
       narration: "최근 결과 3개를 남기고 지우면 덜어 낸 창은 17,294토큰이다. 이 창도 매 턴 다시 가므로 6장은 앞부분 캐시로 값을 줄인다.",
       mentions: ["덜어 낸 창", "17,294", "앞부분 캐시"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("context-window")),
 };

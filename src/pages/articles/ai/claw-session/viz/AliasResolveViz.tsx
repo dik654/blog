@@ -1,7 +1,7 @@
 import ClawSceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #session-control "Pinned SessionStore는 workspace별 namespace를 만듭니다".
+ * 본문 대응: #session-control "Pinned SessionStore는 workspace별 namespace를 만든다".
  * .claw/sessions/<workspace_hash> 아래 managed session. 명시 ID/path는 workspace_root가 다르면 mismatch로 거부.
  * latest·last·recent alias는 현재 namespace에 유효한 session이 없으면 다른 workspace까지 찾아 note와 함께 load할 수 있다.
  */
@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "workspace마다 폴더",
     summary: ".claw/sessions/<workspace_hash>",
-    note: "SessionStore는 canonical workspace path의 fingerprint(경로에서 계산한 짧은 고정 값)를 폴더 이름으로 씁니다. 이름 충돌은 줄지만 tenant authorization은 아닙니다. Project B 폴더에는 유효한 session이 없다고 둡니다(가정).",
+    note: "SessionStore는 canonical workspace path의 fingerprint(경로에서 계산한 짧은 고정 값)를 폴더 이름으로 쓴다. 이름 충돌은 줄지만 tenant authorization은 아니다. Project B 폴더에는 유효한 session이 없다고 둔다(가정).",
   },
   {
     label: "명시 ID로 열기",
     summary: "workspace_root 불일치 → 거부",
-    note: "Project B에서 Project A의 session ID나 path를 직접 지정하면, 저장된 workspace_root(A)가 현재 workspace(B)와 달라 mismatch로 거부됩니다.",
+    note: "Project B에서 Project A의 session ID나 path를 직접 지정하면, 저장된 workspace_root(A)가 현재 workspace(B)와 달라 mismatch로 거부된다.",
   },
   {
     label: "latest alias로 열기",
     summary: "B에 없음 → A까지 검색 → note와 함께 load",
-    note: "latest·last·recent 같은 alias는 현재 namespace에 유효한 session이 없으면 다른 workspace까지 검색하고, workspace mismatch를 note로 알린 뒤 load할 수 있습니다. 같은 A의 session이 경로에 따라 거부되기도, 열리기도 합니다.",
+    note: "latest·last·recent 같은 alias는 현재 namespace에 유효한 session이 없으면 다른 workspace까지 검색하고, workspace mismatch를 note로 알린 뒤 load할 수 있다. 같은 A의 session이 경로에 따라 거부되기도, 열리기도 한다.",
   },
   {
     label: "열렸다고 써도 되는 것은 아님",
     summary: "실행 전 target 재선택 또는 fail-closed",
-    note: "Alias는 편리한 검색 규칙일 뿐 B에서 A의 file을 수정해도 된다는 승인이 아닙니다. 글은 실행 전에 target을 다시 고르거나 unsafe write를 fail-closed하라고 권하며, pinned source가 이를 구현했다는 뜻은 아닙니다.",
+    note: "Alias는 편리한 검색 규칙일 뿐 B에서 A의 file을 수정해도 된다는 승인이 아니다. 글은 실행 전에 target을 다시 고르거나 unsafe write를 fail-closed하라고 권하며, pinned source가 이를 구현했다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -37,8 +37,8 @@ export default function AliasResolveViz() {
   return (
     <ClawSceneShell
       eyebrow="Session 찾기"
-      title="같은 Project A의 session도 어떻게 부르느냐에 따라 거부되거나 열립니다"
-      description="현재 위치는 Project B입니다. 왼쪽 위 상자가 resume을 요청하는 현재 workspace, 아래 두 상자가 workspace별 session 폴더입니다."
+      title="같은 Project A의 session도 어떻게 부르느냐에 따라 거부되거나 열린다"
+      description="현재 위치는 Project B다. 왼쪽 위 상자가 resume을 요청하는 현재 workspace, 아래 두 상자가 workspace별 session 폴더다."
       ariaLabel="명시 session ID는 workspace mismatch로 거부되고 latest alias는 다른 workspace까지 찾아 load하는 경로 비교"
       scenes={SCENES}
       render={(active) => {

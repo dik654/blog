@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 16장). 부 그림의 16장 칸(C0·R1) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -31,7 +32,7 @@ export const FAILURE_MODES_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-failure",
   tag: "16장 복구",
   question: "다시 실행해도 되나?",
-  scenes: [
+  scenes: ([
     {
       label: "끊김",
       title: "청구 뒤 응답이 돌아오지 않았다",
@@ -59,5 +60,5 @@ export const FAILURE_MODES_FLOW_SHORT: ShortExplainerSpec = {
       narration: "서버가 중복 실행을 막는다고 보장하고 키가 유효 기간 안이면 같은 키 재시도를 할 수 있다. 확인하지 못하면 새 청구를 멈추고 담당자 인계로 넘긴다.",
       mentions: ["같은 키 재시도", "담당자 인계"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("failure-modes")),
 };

@@ -11,22 +11,22 @@ const SCENES = [
   {
     label: "검사 (check)",
     summary: "canonical target이 root 안 → 통과",
-    note: "workspace/link를 canonicalize하면 symlink를 따라간 실제 target workspace/data가 나옵니다. canonical root의 component prefix이므로 검사는 통과합니다.",
+    note: "workspace/link를 canonicalize하면 symlink를 따라간 실제 target workspace/data가 나온다. canonical root의 component prefix이므로 검사를 통과한다.",
   },
   {
     label: "그 사이 교체",
     summary: "link가 boundary 밖을 가리킴",
-    note: "검사가 끝난 뒤, 실제 read·write가 일어나기 전에 공격자나 다른 process가 같은 이름의 symlink를 boundary 밖 대상으로 바꿉니다. 검사 결과 '통과'는 이미 지난 상태에 대한 판정입니다.",
+    note: "검사가 끝난 뒤 실제 read·write가 일어나기 전에, 공격자나 다른 process가 같은 이름의 symlink를 boundary 밖 대상으로 바꾼다. 검사 결과 '통과'는 이미 지나간 상태에 대한 판정이다.",
   },
   {
     label: "사용 (use)",
     summary: "path를 다시 resolve → 밖을 엶",
-    note: "검사 뒤 read·write가 문자열 path를 다시 resolve하면 바뀐 link를 따라 boundary 밖 object를 엽니다. pinned workspace wrapper도 이 구조라 check-use race가 남습니다. 이것이 TOCTOU(검사 시점과 사용 시점의 차이)입니다.",
+    note: "검사 뒤 read·write가 문자열 path를 다시 resolve하면 바뀐 link를 따라 boundary 밖 object를 연다. pinned workspace wrapper도 이 구조라서 check-use race가 남는다. 이것이 TOCTOU(검사 시점과 사용 시점의 차이)다.",
   },
   {
     label: "handle 기준 open",
     summary: "resolve와 open을 한 번에 제한",
-    note: "Linux에서는 threat model에 따라 directory fd와 openat2의 RESOLVE_BENEATH·RESOLVE_NO_SYMLINKS 같은 기능을 검토할 수 있습니다. kernel이 그 open의 해석을 root 아래로 제한하므로 바뀐 link를 따라 밖으로 나가지 못합니다. 다른 platform은 handle 기반 API와 final object identity 재검증을 씁니다.",
+    note: "Linux에서는 threat model에 따라 directory fd와 openat2의 RESOLVE_BENEATH·RESOLVE_NO_SYMLINKS 같은 기능을 검토할 수 있다. kernel이 그 open의 해석을 root 아래로 제한하므로 바뀐 link를 따라 밖으로 나가지 못한다. 다른 platform은 handle 기반 API와 final object identity 재검증을 쓴다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export default function CheckUseRaceViz() {
     <SceneShell
       eyebrow="Check · use race"
       title="검사한 path와 실제로 연 object가 달라지는 순간"
-      description="점선 상자가 workspace boundary입니다. 화살표는 symlink가 가리키는 실제 target이고, 위쪽 띠는 검사·교체·사용이 일어나는 순서입니다."
-      note="마지막 handle 장면은 portable string code만으로 완전히 없애기 어려운 race를 줄이는 방향이며, 모든 filesystem race를 없앤다는 뜻은 아닙니다. 본문은 그 위에 writable mount를 workspace로 제한한 sandbox를 마지막 경계로 겹쳐 둡니다."
+      description="점선 상자가 workspace boundary다. 화살표는 symlink가 가리키는 실제 target이고, 위쪽 띠는 검사·교체·사용이 일어나는 순서다."
+      note="마지막 handle 장면은 portable string code만으로 완전히 없애기 어려운 race를 줄이는 방향이지, 모든 filesystem race를 없앤다는 뜻은 아니다. 본문은 그 위에 writable mount를 workspace로 제한한 sandbox를 마지막 경계로 겹쳐 둔다."
       ariaLabel="symlink를 검사한 뒤 교체해 boundary 밖을 여는 TOCTOU 과정"
       scenes={SCENES}
       render={(active) => {

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 1부 3장 KV 기록이 놓이는 자리) 흐름. 부 층 3장 장면(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로가 "2권 추론 › 서버 한 대 › KV 자리"다.
@@ -41,7 +42,7 @@ export const KV_MEMORY_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-kv-memory",
   tag: "3장 KV 자리",
   question: "KV 기록은 어디에 놓일까?",
-  scenes: [
+  scenes: ([
     {
       label: "쌓임",
       title: "답을 이어 쓰는 동안 KV 기록이 계속 쌓인다",
@@ -87,5 +88,5 @@ export const KV_MEMORY_FLOW_SHORT: ShortExplainerSpec = {
       narration: "자리가 차서 밀려난 8,192토큰 앞부분은 1 GiB다. CPU 메모리에서 25 GB/s로 가져오면 약 43 ms, GPU에서 다시 계산하면 약 328 ms이므로 옮기는 쪽이 빠르다. 망이 1 GB/s라면 옮기는 데 약 1,074 ms가 걸려 판정이 뒤집힌다. 요청 하나가 어느 길로 갈지는 GPU 밖으로 내린 사본의 위치에 달려 있다. 숫자는 설명용 가정이다.",
       mentions: ["GPU 밖으로", "요청 하나"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("kv-memory")),
 };

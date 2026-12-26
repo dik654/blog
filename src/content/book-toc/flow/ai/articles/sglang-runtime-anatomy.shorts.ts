@@ -1,0 +1,95 @@
+// 장면 1 overview, 장면 2 black-box, 장면 3 small-case, 장면 4 picture, 장면 5 why, 장면 6 names,
+// 장면 7 request-trace, 장면 8 kv-pool, 장면 9 admission-source, 장면 10 ratio-decay, 장면 11 retract,
+// 장면 12 overlap-loop, 장면 13 overlap-edges, 장면 14 backends, 장면 15 paper-sglang-v04, 장면 16 boundary
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+/**
+ * 글 머리 큰 그림: ai/sglang-runtime-anatomy. 장 흐름(chapter:engines-and-models)의 엔진 비교 칸에서
+ * 갈라지는 글이다. 따라가는 것은 요청 D 하나(입력 200·상한 1,000, 설명용 가정)다.
+ */
+const ZOOM = { path: ["2권 추론", "엔진 비교", "SGLang"], origin: { x: 222, y: 25 } } as const;
+type Tone = ShortNode["tone"];
+const D = (role: string, tone: Tone = "accent"): ShortNode => ({ id: "req", label: "요청 D", role, x: C[0], y: R[0], tone });
+const N = (id: string, label: string, role: string, col: 0 | 1, row: 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
+const S = (label: string, title: string, subtitle: string, nodes: ShortNode[], from: string, to: string, highlight: string[], takeaway: string, narration: string, mentions: string[]): ShortScene => ({
+  label,
+  title,
+  subtitle,
+  diagram: { nodes, edges: [{ from, to }], pulses: [{ from, to, kind: "payload" }], highlight, zoom: ZOOM },
+  takeaway,
+  narration,
+  mentions,
+});
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-sglang",
+  tag: "엔진 곁가지",
+  question: "칸은 몇 개를 받나?",
+  scenes: [
+    S("갈라짐", "같은 4,096칸, 3개냐 20개냐", "엔진 비교에서 갈라짐",
+      [D("200·상한 1,000"), N("pool", "KV 칸", "4,096칸", 1, 1, "store")], "req", "pool", ["req"],
+      "**요청 D**를 몇 칸으로 세느냐가 문제다",
+      "요청 D 같은 요청이 KV 칸 4,096개에 몇 개 들어가는지는 장부가 정한다. (가정)", ["요청 D", "KV 칸"]),
+    S("세 결정", "scheduler가 매 step 정하는 것", "받기·배정·빼기",
+      [D("대기열"), N("sch", "scheduler", "받기·배정·빼기", 1, 1, "accent")], "req", "sch", ["sch"],
+      "**scheduler**가 받을지, 어디 쓸지, 누구를 뺄지 정한다",
+      "요청 D는 대기열에서 scheduler의 판정을 기다린다.", ["요청 D", "scheduler"]),
+    S("세 장부", "끝까지 3개, 이번 칸만 20개", "SGLang은 그 사이",
+      [D("1,201칸"), N("full", "끝까지 예약", "3개", 0, 1), N("now", "이번 칸만", "20개", 1, 1), N("mid", "비율 장부", "3→4개", 1, 2, "accent")], "now", "mid", ["mid"],
+      "SGLang의 **비율 장부**는 그 사이를 고른다",
+      "끝까지 예약은 3개, 이번 칸만은 20개, 비율 장부는 둘째 회에 4개를 받는다.", ["끝까지 예약", "이번 칸만", "비율 장부"]),
+    S("막대", "옅은 예약이 받는 수를 바꾼다", "둘째 회의 장부",
+      [D("남은 몫 1,398.1"), N("used", "쓴 칸", "600칸", 0, 2, "store"), N("res", "예약 칸", "699.3×3", 1, 2, "muted")], "res", "req", ["res"],
+      "**예약 칸**이 줄어 **요청 D**의 자리가 난다",
+      "쓴 칸 600과 예약 칸 2,097.9를 빼면 요청 D가 들어갈 자리가 남는다.", ["요청 D", "예약 칸", "쓴 칸"]),
+    S("추측", "출력 길이는 아무도 모른다", "상한 1,000만 안다",
+      [D("실제 300"), N("guess", "추측", "일부만 예약", 1, 1, "warn")], "req", "guess", ["guess"],
+      "**추측**이 빗나가면 비용을 치른다",
+      "요청 D의 실제 길이는 끝 token에서야 드러나므로 예약은 추측이다.", ["요청 D", "추측"]),
+    S("이름", "표, pool, 비율, retract, overlap", "원문의 이름",
+      [D("D행 배정", "base"), N("tab", "req_to_token", "칸 번호 표", 0, 1, "accent"), N("pool", "token_to_kv", "K·V 칸", 1, 1, "store")], "tab", "pool", ["tab", "pool"],
+      "**req_to_token**이 **token_to_kv**를 가리킨다",
+      "요청 D의 행은 req_to_token에 생기고 KV는 token_to_kv pool에 쓴다.", ["요청 D", "req_to_token", "token_to_kv"]),
+    S("추적", "D가 200칸을 받고 300 뒤 돌려준다", "도착부터 반환까지",
+      [D("500칸 사용", "base"), N("got", "칸 200개", "입력 KV", 0, 1), N("back", "반환", "500칸", 1, 2, "accent")], "got", "back", ["back"],
+      "D는 **칸 200개**로 시작해 500칸을 **반환**한다",
+      "요청 D는 칸 200개를 받고, 출력 300 뒤 500칸을 반환한다.", ["요청 D", "칸 200개", "반환"]),
+    S("원문", "번호 하나가 모든 층의 같은 행", "page 1",
+      [D("201칸", "base"), N("tab", "번호 표", "요청×위치", 0, 1), N("rows", "32층 K·V", "같은 행", 1, 2, "store")], "tab", "rows", ["rows"],
+      "**번호 표**의 칸 하나가 **32층 K·V**의 행이다",
+      "요청 D의 번호 표 값은 32층 K·V 배열의 같은 행을 가리킨다. 32층은 가정이다.", ["요청 D", "번호 표", "32층 K·V"]),
+    S("심사", "새 요청은 1,201, 실행 중은 699.3", "D는 수용",
+      [D("1,201칸"), N("run", "실행 중 A·B·C", "699.3칸씩", 0, 1, "muted"), N("gate", "남은 몫", "1,398.1칸", 1, 1, "accent")], "req", "gate", ["gate"],
+      "**요청 D**는 **남은 몫**보다 작아 들어간다",
+      "실행 중 A·B·C를 줄여 센 뒤의 남은 몫 1,398.1칸과 요청 D의 1,201칸을 견준다.", ["요청 D", "남은 몫", "실행 중 A·B·C"]),
+    S("감소", "비율은 0.7에서 0.098까지", "step마다 0.001003",
+      [D("실행 중", "base"), N("ratio", "비율", "0.7→0.098", 1, 1, "accent")], "req", "ratio", ["ratio"],
+      "**비율**은 무사한 step마다 조금씩 내려간다",
+      "요청 D가 실행에 들어간 뒤 남은 출력에 곱하는 비율은 retract가 없는 step마다 내려간다.", ["요청 D", "비율"]),
+    S("되돌리기", "출력이 가장 적은 요청부터", "칸이 모자라면",
+      [D("출력 적음", "warn"), N("q", "대기열", "다시 계산", 0, 2, "accent"), N("ratio", "비율", "0.2199", 1, 1)], "req", "q", ["q"],
+      "**요청 D**도 출력이 가장 적으면 **대기열**로 간다",
+      "출력 250·200·150·100 예에서 100짜리가 빠지고 비율은 0.2199로 다시 올라간다. 요청 D가 그 자리라면 대기열로 간다. (가정)", ["요청 D", "대기열", "0.2199"]),
+    S("겹치기", "CPU는 한 batch 앞서 고른다", "결과는 한 step 늦게",
+      [D("batch에 포함", "base"), N("gpu", "GPU", "step n", 0, 1, "store"), N("cpu", "CPU", "n−1 결과", 1, 1, "accent")], "gpu", "cpu", ["cpu"],
+      "**GPU**가 도는 동안 **CPU**가 다음을 고른다",
+      "요청 D의 step을 GPU가 계산하는 동안 CPU는 앞 결과를 처리한다.", ["요청 D", "GPU", "CPU"]),
+    S("끝 판정", "EOS는 한 token 늦게 안다", "길이 상한은 미리",
+      [D("EOS 뽑음"), N("extra", "한 token", "더 계산", 1, 1, "warn"), N("len", "길이 상한", "미리 제외", 0, 2)], "req", "extra", ["extra"],
+      "D가 EOS로 끝나면 **한 token**을 더 계산한다",
+      "요청 D가 EOS로 끝나면 한 token을 더 계산해 버리고, 길이 상한으로 끝나면 미리 뺀다.", ["요청 D", "한 token", "길이 상한"]),
+    S("커널", "커널은 부품, 장부가 성격", "backend는 선택",
+      [D("같은 요청", "base"), N("book", "장부·반복문", "엔진의 성격", 0, 1, "accent"), N("ker", "커널", "갈아 끼움", 1, 1, "muted")], "req", "book", ["book"],
+      "같은 D를 다르게 만드는 것은 **장부·반복문**이다",
+      "요청 D가 어떤 커널로 계산되든 받고 빼는 결정은 장부·반복문이 한다.", ["요청 D", "커널", "장부·반복문"]),
+    S("보고", "v0.4 발표의 1.1배", "저자가 잰 값",
+      [D("같은 요청", "muted"), N("v04", "SGLang v0.4", "겹치기 발표", 0, 1), N("gain", "1.1배", "자기보고", 1, 1, "accent")], "v04", "gain", ["gain"],
+      "**1.1배**는 발표 당시 저자의 값이다",
+      "SGLang v0.4의 1.1배는 그 글의 조건에서 잰 값이라 요청 D의 예에 곧바로 옮길 수 없다.", ["요청 D", "SGLang v0.4", "1.1배"]),
+    S("고르기", "D의 길이 분포가 장부를 고른다", "세 가지 중 하나",
+      [D("길이 분포?"), N("full", "끝까지 예약", "상한 근처", 0, 1), N("now", "이번 칸만", "짧은 출력", 1, 1), N("mid", "비율 장부", "들쭉날쭉", 1, 2, "accent")], "now", "mid", ["mid"],
+      "**비율 장부**는 길이가 들쭉날쭉할 때 맞다",
+      "요청 D 같은 요청의 길이에 따라 끝까지 예약, 이번 칸만, 비율 장부 가운데 고른다.", ["요청 D", "끝까지 예약", "이번 칸만", "비율 장부"]),
+  ],
+};

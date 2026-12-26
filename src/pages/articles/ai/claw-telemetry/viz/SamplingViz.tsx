@@ -18,7 +18,7 @@ const SCENES = [
     keep: HEAD_KEEP,
     buffered: 0,
     audit: false,
-    note: "head sampling은 trace가 시작될 때 남길지 정합니다. 이 시점에는 어느 trace가 오류로 끝날지 모르므로 판단 근거가 없습니다. 대신 끝날 때까지 들고 있을 필요가 없어 저렴합니다.",
+    note: "head sampling은 trace가 시작될 때 남길지 정한다. 이 시점에는 어느 trace가 오류로 끝날지 모르니 판단 근거가 없다. 대신 끝날 때까지 들고 있을 필요가 없어서 싸다.",
   },
   {
     label: "head: 끝나고 보니",
@@ -27,7 +27,7 @@ const SCENES = [
     keep: HEAD_KEEP,
     buffered: 0,
     audit: false,
-    note: "결과가 나오고 보니 남긴 세 개는 모두 정상이고, 조사에 필요한 #4 오류와 #8 느린 요청은 버려졌습니다. 오류도 정상과 같은 확률로 버리면 이런 일이 생깁니다.",
+    note: "결과가 나오고 보니 남긴 세 개는 모두 정상이고, 조사에 필요한 #4 오류와 #8 느린 요청은 버려졌다. 오류도 정상과 같은 확률로 버리면 이런 일이 생긴다.",
   },
   {
     label: "tail: 끝난 뒤 결정",
@@ -36,7 +36,7 @@ const SCENES = [
     keep: TAIL_KEEP,
     buffered: 10,
     audit: false,
-    note: "tail sampling은 trace가 끝난 뒤 결과를 보고 고릅니다. #4 오류와 #8 느린 trace를 남기고 정상 표본 하나를 더합니다. 그 대가로 10개 전부를 완료 때까지 buffer에 들고 있어야 합니다.",
+    note: "tail sampling은 trace가 끝난 뒤 결과를 보고 고른다. #4 오류와 #8 느린 trace를 남기고 정상 표본 하나를 더한다. 그 대가로 10개 전부를 완료 때까지 buffer에 들고 있어야 한다.",
   },
   {
     label: "감사·budget 차단은 따로",
@@ -45,7 +45,7 @@ const SCENES = [
     keep: TAIL_KEEP,
     buffered: 10,
     audit: true,
-    note: "보안 감사 이벤트와 budget 차단 기록은 위 sampling 확률과 상관없이 별도 경로로 보존합니다. 정상 trace를 줄이는 비용 절감이 감사 근거까지 지우지 않게 하기 위해서입니다.",
+    note: "보안 감사 이벤트와 budget 차단 기록은 위 sampling 확률과 상관없이 별도 경로로 보존한다. 정상 trace를 줄이는 비용 절감이 감사 근거까지 지우지 않게 하려는 것이다.",
   },
 ] as const;
 
@@ -67,8 +67,8 @@ export default function SamplingViz() {
   return (
     <TelemetrySceneShell
       eyebrow="SAMPLING · 설명용 trace 10개"
-      title="언제 결정하느냐가 오류 trace를 남길지 정합니다"
-      description="칸 하나가 trace 하나이고, 파란 테두리와 '보존' 표시가 남긴 trace입니다. head sampling은 시작 시점에, tail sampling은 완료 뒤에 남길지를 고릅니다. trace 수와 고른 칸은 설명용 가정입니다."
+      title="언제 결정하느냐에 따라 오류 trace가 남기도 사라지기도 한다"
+      description="칸 하나가 trace 하나이고, 파란 테두리와 '보존' 표시가 붙은 것이 남긴 trace다. head sampling은 시작 시점에, tail sampling은 완료 뒤에 남길지를 고른다. trace 수와 고른 칸은 설명용 가정이다."
       ariaLabel="head sampling은 오류 trace를 놓치고 tail sampling은 buffering 비용으로 오류와 느린 trace를 보존"
       scenes={SCENES}
       render={(active) => {

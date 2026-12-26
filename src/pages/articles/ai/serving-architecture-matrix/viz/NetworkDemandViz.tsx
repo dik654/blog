@@ -10,10 +10,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["TP: 모두 모여 합치기", "PP: 경계에서 넘기기", "EP: 흩었다 모으기", "복제본: 넘기지 않기"] as const;
 
 const NOTES = [
-  "TP8에서는 층마다 attention 뒤와 FFN 뒤에 8장이 부분합을 모아 더합니다. 61층이면 token 하나에 122회입니다. 한 번에 오가는 양은 작아서 대역폭보다 왕복 지연이 쌓입니다.",
-  "PP2에서는 앞 노드가 31층, 뒤 노드가 30층을 맡고 경계에서 hidden 7,168개를 BF16으로 한 번 넘깁니다. token당 14 KiB라 2,000 tok/s여도 0.23 Gbps입니다. 대신 두 노드가 한 token을 차례로 처리하므로 빨라지지는 않습니다.",
-  "EP에서는 MoE 층마다 token을 고른 expert가 있는 장으로 보냈다가 결과를 되돌려 받습니다. BF16으로 8개 expert에 보냈다 받으면 층당 229 KB, 60층이면 token당 약 13.8 MB(상한)입니다. PCIe만 있는 노드는 이 경로가 가장 약합니다.",
-  "노드마다 모델을 통째로 올리면 GPU끼리 노드를 넘어 주고받는 것이 없습니다. 앞단의 요청 분배기가 요청을 나눌 뿐입니다. 고속 네트워크가 없어도 용량이 노드 수만큼 늘어납니다.",
+  "TP8에서는 층마다 attention 뒤와 FFN 뒤에 8장이 부분합을 모아 더한다. 61층이면 token 하나에 122회다. 한 번에 오가는 양은 작아서 대역폭보다 왕복 지연이 쌓인다.",
+  "PP2에서는 앞 노드가 31층, 뒤 노드가 30층을 맡고 경계에서 hidden 7,168개를 BF16으로 한 번 넘긴다. token당 14 KiB라 2,000 tok/s여도 0.23 Gbps다. 대신 두 노드가 한 token을 차례로 처리하므로 빨라지지는 않는다.",
+  "EP에서는 MoE 층마다 token을 고른 expert가 있는 장으로 보냈다가 결과를 되돌려 받는다. BF16으로 8개 expert에 보냈다 받으면 층당 229 KB, 60층이면 token당 약 13.8 MB(상한)다. PCIe만 있는 노드는 이 경로가 가장 약하다.",
+  "노드마다 모델을 통째로 올리면 GPU끼리 노드를 넘어 주고받는 것이 없다. 앞단의 요청 분배기가 요청을 나눌 뿐이다. 고속 네트워크가 없어도 용량이 노드 수만큼 늘어난다.",
 ] as const;
 
 const NODE_A = { x: 8, y: 54, w: 160, h: 112 };
@@ -33,9 +33,9 @@ export default function NetworkDemandViz() {
   return (
     <VizFrame
       eyebrow="Network demand per token"
-      title="나누는 방식이 정하는 것은 선의 굵기보다 왕복 횟수입니다"
-      description="왼쪽과 오른쪽 상자는 GPU 8장짜리 노드 두 대입니다. 장면마다 Kimi K2.5 token 하나를 만드는 동안 쓰이는 선만 그립니다."
-      note="통신량은 config 값으로 계산한 상한입니다. 실제 NCCL 알고리즘과 FP8 dispatch는 바이트를 줄일 수 있습니다."
+      title="나누는 방식이 정하는 것은 선의 굵기보다 왕복 횟수다"
+      description="왼쪽과 오른쪽 상자는 GPU 8장짜리 노드 두 대다. 장면마다 Kimi K2.5 token 하나를 만드는 동안 쓰이는 선만 그린다."
+      note="통신량은 config 값으로 계산한 상한이다. 실제 NCCL 알고리즘과 FP8 dispatch는 바이트를 줄일 수 있다."
     >
       <div
         id={scenes.playbackId}
@@ -100,7 +100,7 @@ export default function NetworkDemandViz() {
             {["token당 122회, 지연이 쌓임", "token당 경계 1회, 14 KiB", "token당 약 13.8 MB, 층마다 왕복", "노드 사이 GPU 통신 0"][scene]}
           </text>
           <text x={8} y={210} fontSize={9.5} fill="#6b7280">
-            {["노드 안 PCIe에 둡니다", "노드를 넘겨도 100GbE면 충분합니다", "NVLink 없는 노드에서는 가장 약한 경로입니다", "용량은 노드 수에 비례합니다"][scene]}
+            {["노드 안 PCIe에 둔다", "노드를 넘겨도 100GbE면 충분하다", "NVLink 없는 노드에서는 가장 약한 경로다", "용량은 노드 수에 비례한다"][scene]}
           </text>
         </svg>
         <StableSceneStack

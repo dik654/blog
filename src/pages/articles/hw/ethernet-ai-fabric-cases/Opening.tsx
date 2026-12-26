@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SPRAY_REORDER_SHORT } from "./viz/spray.shorts";
+import { ETH_OVERVIEW_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 서버 수십 대를 이더넷으로 묶을 때, 큰 회사들은 무엇을 바꿨나</h2>
+        <ShortExplainer spec={ETH_OVERVIEW_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 서버 16대를 이더넷으로 묶는다고 해 보자(설명용 가정이다). 스위치는 어느 회사 것이든 사면 되는지, NIC와 전송까지 특별한 것을 써야 하는지가 첫 질문이다. 같은 질문을 먼저 푼 회사들의 공개 자료를 따라가 본다.
@@ -40,6 +42,7 @@ export default function Opening() {
 
       <section id="spray-who-reorders" data-teach-level="A" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 패킷을 뿌리면 순서는 누가 맞추나: 위층, NIC, 아니면 없애기</h2>
+        <ShortExplainer spec={SPRAY_REORDER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             해시가 길을 고정하는 것이 문제라면 패킷마다 길을 고르면 된다. 이렇게 뿌리면 길은 고르게 차지만 길마다 걸리는 시간이 달라 도착 순서가 뒤섞인다. 이 뒤섞임을 누가 정리하느냐가 사례마다 가장 크게 갈리는 지점이다.
@@ -48,7 +51,6 @@ export default function Opening() {
             표준 RoCE NIC는 정리를 해 주지 못한다. Google의 Falcon 논문에 따르면 RoCE는 원래 순서 어긋난 패킷을 버리고 처음부터 다시 받는 방식이며, 선택적 반복을 지원해도 일부 연산에만 적용된다(Google의 평가).
           </p>
         </div>
-        <ShortExplainer spec={SPRAY_REORDER_SHORT} />
         <div className={PROSE}>
           <h3 className="mt-8 text-xl font-semibold">위층에 맡긴 사례: AWS</h3>
           <p className="leading-7">

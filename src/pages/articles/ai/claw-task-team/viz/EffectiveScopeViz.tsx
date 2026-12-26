@@ -17,10 +17,10 @@ const FILES = [
 const OUT_AT: readonly number[] = [99, 1, 2, 3, 0];
 
 const SCENES = [
-  { label: "include", rule: "task include: src/auth*, tests/auth*", summary: "5개 중 4개 남음", note: "먼저 task의 include pattern에 맞는 파일만 후보로 남깁니다. src/session.ts는 pattern에 맞지 않습니다." },
-  { label: "exclude 우선", rule: "task exclude: src/auth-keys*", summary: "4 → 3", note: "src/auth-keys.json은 include에도 exclude에도 맞습니다. 둘이 겹치면 exclude가 이깁니다. credential 파일을 막는 규칙이라고 가정했습니다." },
-  { label: "canonical path", rule: "symlink를 실제 경로로 바꾼 뒤 다시 판정", summary: "3 → 2", note: "src/auth-link.ts라는 이름은 include에 맞지만 실제로는 src/auth-keys.json을 가리킵니다. canonical path로 바꾸면 exclude에 걸려 빠집니다." },
-  { label: "team·worker capability", rule: "team writable scope: src/** (가정)", summary: "2 → 1 · 넓히지 않음", note: "team policy가 tests/를 쓰기 범위에 주지 않았다고 가정하면 tests/auth.test.ts가 빠집니다. validator는 이때 몰래 scope를 넓히지 않고, 작업을 나누거나 필요한 권한과 이유를 보여 새 결정을 받습니다." },
+  { label: "include", rule: "task include: src/auth*, tests/auth*", summary: "5개 중 4개 남음", note: "먼저 task의 include pattern에 맞는 파일만 후보로 남긴다. src/session.ts는 pattern에 맞지 않는다." },
+  { label: "exclude 우선", rule: "task exclude: src/auth-keys*", summary: "4 → 3", note: "src/auth-keys.json은 include에도 exclude에도 맞는다. 둘이 겹치면 exclude가 이긴다. credential 파일을 막는 규칙이라고 가정했다." },
+  { label: "canonical path", rule: "symlink를 실제 경로로 바꾼 뒤 다시 판정", summary: "3 → 2", note: "src/auth-link.ts라는 이름은 include에 맞지만 실제로는 src/auth-keys.json을 가리킨다. canonical path로 바꾸면 exclude에 걸려 빠진다." },
+  { label: "team·worker capability", rule: "team writable scope: src/** (가정)", summary: "2 → 1 · 넓히지 않음", note: "team policy가 tests/를 쓰기 범위에 주지 않았다고 가정하면 tests/auth.test.ts가 빠진다. 이때 validator는 몰래 scope를 넓히지 않고, 작업을 나누거나 필요한 권한과 이유를 보여 새 결정을 받는다." },
 ] as const;
 
 export default function EffectiveScopeViz() {
@@ -28,7 +28,7 @@ export default function EffectiveScopeViz() {
     <SceneShell
       eyebrow="effective scope"
       title="pattern에 맞은 파일 중 실제로 쓸 수 있는 것만 남는다"
-      description="한 줄이 파일 하나입니다. 장면마다 조건을 하나씩 더 적용하고, 마지막에 남은 파일이 executor가 강제할 effective scope입니다. 파일과 pattern은 가정입니다."
+      description="한 줄이 파일 하나다. 장면마다 조건을 하나씩 더 적용하며, 마지막까지 남은 파일이 executor가 강제할 effective scope다. 파일과 pattern은 가정이다."
       ariaLabel="include, exclude, canonical path, team capability를 차례로 적용해 effective scope가 줄어드는 과정"
       scenes={SCENES}
       render={(active) => {

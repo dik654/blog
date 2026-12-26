@@ -11,9 +11,9 @@ const WEIGHT = 60;
 const HALF = WEIGHT / 2;
 
 const SCENES = [
-  { label: "합계로 보면", summary: `${TOTAL} − ${WEIGHT} = ${TOTAL - WEIGHT}GB 남음`, note: "두 장의 용량을 더한 64GB 한 덩어리로 보면 60GB weight를 넣고도 4GB가 남아 넉넉해 보입니다. 하지만 이런 한 덩어리 장치는 없습니다." },
-  { label: "실제로는 두 장치", summary: `장치마다 ${CARD} − ${HALF} = ${CARD - HALF}GB`, note: "각 GPU는 자기 32GB만 씁니다. 60GB를 30GB씩 나누면 장치마다 남는 자리는 2GB입니다." },
-  { label: "실행 상태가 들어갈 자리", summary: "장치마다 2GB 안에 들어가야", note: "Runtime state와 통신 buffer는 장치마다 따로 필요합니다. 이것이 2GB를 넘으면 총량 64GB가 있어도 실행은 실패합니다. 글에 그 크기가 정해져 있지 않아 막대로 그리지 않았습니다." },
+  { label: "합계로 보면", summary: `${TOTAL} − ${WEIGHT} = ${TOTAL - WEIGHT}GB 남음`, note: "두 장의 용량을 더한 64GB 한 덩어리로 보면 60GB weight를 넣고도 4GB가 남아 넉넉해 보인다. 하지만 이런 한 덩어리 장치는 없다." },
+  { label: "실제로는 두 장치", summary: `장치마다 ${CARD} − ${HALF} = ${CARD - HALF}GB`, note: "각 GPU는 자기 32GB만 쓴다. 60GB를 30GB씩 나누면 장치마다 남는 자리는 2GB다." },
+  { label: "실행 상태가 들어갈 자리", summary: "장치마다 2GB 안에 들어가야", note: "Runtime state와 통신 buffer는 장치마다 따로 필요하다. 이것이 2GB를 넘으면 총량 64GB가 있어도 실행은 실패한다. 글에 그 크기가 정해져 있지 않아 막대로 그리지 않았다." },
 ] as const;
 
 const W = 360;
@@ -40,7 +40,7 @@ export default function SplitFitViz() {
   return (
     <SceneShell
       eyebrow="합계와 장치별 여유"
-      title="64GB에 60GB가 들어가 보여도 장치마다 남는 건 2GB입니다"
+      title="64GB에 60GB가 들어가 보여도 장치마다 남는 건 2GB다"
       description="막대 길이는 같은 GB 눈금입니다. (가정) 60GB weight를 32GB 두 장에 반씩 나눈 경우를 그대로 씁니다."
       ariaLabel="합계 64GB와 장치별 32GB 두 개에서 60GB weight를 넣은 뒤 남는 용량 비교"
       scenes={SCENES}

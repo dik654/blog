@@ -1,11 +1,11 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "8노드는 28개 물리 edge로 직접 연결됩니다", body: "노드마다 다른 일곱 노드로 가는 OSFP 포트 7개를 씁니다. 남은 한 포트는 별도 연결 없이는 우회로가 아닙니다." },
-  { label: "노드 7의 케이블 하나가 노드 3 대신 노드 6으로 갔습니다", body: "세 포트 모두 UP일 수 있어도 topology manifest의 상대와 다르면 실패입니다." },
-  { label: "물리 800G 케이블 하나가 두 400G 논리 링크로 갈라집니다", body: "케이블 수 1과 논리 링크 수 2를 구별해야 주소·처리량·장애 범위를 정확히 셉니다." },
-  { label: "각 논리 링크는 고유한 /30·GID·HCA로 이어집니다", body: "노드 3↔7은 10.137.1.0/30과 10.137.2.0/30입니다. 상대 subnet과 같은 GID를 고릅니다." },
-  { label: "2→4→8노드와 링크 손실을 통과해야 채택합니다", body: "Switchless는 공식 switched fabric의 대체 보장이 아닙니다. 작고 정적인 실험망에서 자체 acceptance로 범위를 제한합니다." },
+  { label: "8노드는 28개 물리 edge로 직접 연결된다", body: "노드마다 다른 일곱 노드로 가는 OSFP 포트 7개를 쓴다. 남은 한 포트는 따로 잇지 않으면 우회로가 아니다." },
+  { label: "노드 7의 케이블 하나가 노드 3 대신 노드 6으로 갔다", body: "세 포트 모두 UP일 수 있어도 topology manifest의 상대와 다르면 실패다." },
+  { label: "물리 800G 케이블 하나가 두 400G 논리 링크로 갈라진다", body: "케이블 수 1과 논리 링크 수 2를 구별해야 주소·처리량·장애 범위를 정확히 센다." },
+  { label: "각 논리 링크는 고유한 /30·GID·HCA로 이어진다", body: "노드 3↔7은 10.137.1.0/30과 10.137.2.0/30이다. 상대 subnet과 같은 GID를 고른다." },
+  { label: "2→4→8노드와 링크 손실을 통과해야 채택한다", body: "Switchless는 공식 switched fabric의 대체를 보장하지 않는다. 작고 정적인 실험망에서 자체 acceptance로 범위를 제한한다." },
 ] as const;
 
 const C = { ink: "#334155", blue: "#2563eb", teal: "#0f766e", amber: "#d97706", red: "#dc2626", muted: "#64748b", line: "#cbd5e1" };
@@ -46,13 +46,13 @@ function DesktopScene({ step }: { step: number }) {
     <rect x="166" y="157.5" width="368" height="5" rx="2.5" fill={C.teal} /><circle cx="166" cy="160" r="3" fill={C.teal} /><circle cx="534" cy="160" r="3" fill={C.teal} />
     <text x="350" y="126" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="white">logical link 1 · 400GbE</text>
     <text x="350" y="156" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="white">logical link 2 · 400GbE</text>
-    <text x="350" y="230" textAnchor="middle" fontSize="9" fill={C.muted}>장애 단위는 물리 cable이고, 주소·GID 선택 단위는 논리 link입니다</text>
+    <text x="350" y="230" textAnchor="middle" fontSize="9" fill={C.muted}>장애 단위는 물리 cable이고, 주소·GID 선택 단위는 논리 link다</text>
   </svg>;
   if (step === 3) return <svg className="!hidden sm:!block" viewBox="0 0 700 280" role="img" aria-label="논리 링크에서 GID HCA collective로 이어지는 경로">
     {[[34,56,132,"OSFP 3","physical"],[184,56,132,"PF .0 / .1","logical"],[334,56,150,"10.137.1/30\n10.137.2/30","address"],[502,56,164,"matched GID + HCA","transport"]].map(([x,y,w,label,sub],i)=><g key={String(label)}><rect x={Number(x)} y={Number(y)} width={Number(w)} height="70" rx="10" fill={i===3?`${C.teal}12`:"#f8fafc"} stroke={i===3?C.teal:C.line}/><text x={Number(x)+Number(w)/2} y="83" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={i===3?C.teal:C.ink}>{String(label).split("\n").map((t,j)=><tspan key={t} x={Number(x)+Number(w)/2} dy={j?14:0}>{t}</tspan>)}</text><text x={Number(x)+Number(w)/2} y="112" textAnchor="middle" fontSize="8.8" fill={C.muted}>{String(sub)}</text>{i<3&&<><line x1={Number(x)+Number(w)+5} y1="91" x2={Number(x)+Number(w)+17} y2="91" stroke={C.blue}/><circle cx={Number(x)+Number(w)+17} cy="91" r="2.3" fill={C.blue}/></>}</g>)}
     <rect x="104" y="174" width="492" height="60" rx="12" fill={`${C.blue}0d`} stroke={C.blue}/>
     <text x="350" y="198" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.blue}>N3 rank ↔ N7 rank collective path</text>
-    <text x="350" y="218" textAnchor="middle" fontSize="8.8" fill={C.muted}>한 ID 사슬이 끊기면 다음 단계로 넘어가지 않습니다</text>
+    <text x="350" y="218" textAnchor="middle" fontSize="8.8" fill={C.muted}>한 ID 사슬이 끊기면 다음 단계로 넘어가지 않는다</text>
   </svg>;
   return <svg className="!hidden sm:!block" viewBox="0 0 700 280" role="img" aria-label="2노드에서 8노드까지 acceptance 확대">
     {[{x:44,w:168,n:"2 nodes",d:"pair·GID·HCA"},{x:266,w:168,n:"4 nodes",d:"여러 pair·rail"},{x:488,w:168,n:"8 nodes",d:"28 edge·56 path"}].map((s,i)=><g key={s.n}><rect x={s.x} y="72" width={s.w} height="90" rx="12" fill={i===2?`${C.teal}12`:"#f8fafc"} stroke={i===2?C.teal:C.line}/><text x={s.x+s.w/2} y="105" textAnchor="middle" fontSize="12" fontWeight="700" fill={i===2?C.teal:C.ink}>{s.n}</text><text x={s.x+s.w/2} y="132" textAnchor="middle" fontSize="9" fill={C.muted}>{s.d}</text>{i<2&&<><line x1={s.x+s.w+8} y1="117" x2={s.x+s.w+36} y2="117" stroke={C.blue}/><circle cx={s.x+s.w+36} cy="117" r="2.5" fill={C.blue}/></>}</g>)}

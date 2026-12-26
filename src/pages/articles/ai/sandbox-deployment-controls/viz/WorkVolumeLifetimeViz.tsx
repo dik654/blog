@@ -15,10 +15,10 @@ const END_X = 296;
 const UPLOAD_X = 145;
 
 const SCENES = [
-  { label: "Pod 배치", summary: "/work emptyDir 생성", cut: 0, note: "Pod가 노드에 배치될 때 /work emptyDir이 생깁니다. 루트 파일시스템은 읽기 전용이라 중간 파일은 /work에만 씁니다." },
-  { label: "컨테이너 재시작 (가정)", summary: "컨테이너는 다시 뜨고 /work는 그대로", cut: 1, note: "같은 Pod 안에서 컨테이너가 재시작돼도 Pod는 남아 있으므로 /work의 데이터도 유지됩니다. 재시작이 일어나는 시점은 설명용 가정입니다." },
-  { label: "exit 0 · Job 완료", summary: "컨테이너 종료 ≠ Pod 삭제", cut: 2, note: "generator가 exit 0으로 끝나도 완료된 Pod가 남아 있으면 /work도 남습니다. 결과는 그 전에 object gateway로 올라가 외부에 있습니다(업로드 시점은 가정)." },
-  { label: "Pod 삭제", summary: "/work 정리 · 외부 결과는 남음", cut: 3, note: "TTL이나 운영자가 Pod를 삭제해야 Pod 수명에 묶인 emptyDir이 정리됩니다. 외부 object storage의 결과는 이 사건으로 지워지지 않고 만료·사용자 삭제 같은 별도 보존 정책을 따릅니다." },
+  { label: "Pod 배치", summary: "/work emptyDir 생성", cut: 0, note: "Pod가 노드에 배치될 때 /work emptyDir이 생긴다. 루트 파일시스템이 읽기 전용이라 중간 파일은 /work에만 쓴다." },
+  { label: "컨테이너 재시작 (가정)", summary: "컨테이너는 다시 뜨고 /work는 그대로", cut: 1, note: "같은 Pod 안에서 컨테이너가 재시작돼도 Pod는 남아 있으므로 /work의 데이터도 유지된다. 재시작이 일어나는 시점은 설명용 가정이다." },
+  { label: "exit 0 · Job 완료", summary: "컨테이너 종료 ≠ Pod 삭제", cut: 2, note: "generator가 exit 0으로 끝나도 완료된 Pod가 남아 있으면 /work도 남는다. 결과는 그 전에 object gateway로 올라가 바깥에 있다(업로드 시점은 가정)." },
+  { label: "Pod 삭제", summary: "/work 정리 · 외부 결과는 남음", cut: 3, note: "TTL이나 운영자가 Pod를 삭제해야 Pod 수명에 묶인 emptyDir이 정리된다. 외부 object storage의 결과는 이 사건으로 지워지지 않고, 만료·사용자 삭제 같은 별도 보존 정책을 따른다." },
 ] as const;
 
 const TRACKS = [
@@ -38,9 +38,9 @@ export default function WorkVolumeLifetimeViz() {
   return (
     <SceneShell
       eyebrow="세 가지 수명"
-      title="컨테이너가 끝나도 /work는 Pod가 삭제될 때까지 남습니다"
-      description="img-job-91의 Pod, generator 컨테이너, /work emptyDir, 외부에 올린 결과가 각각 언제 생기고 사라지는지 사건 순서대로 놓았습니다. 가로축은 순서일 뿐 시간 길이에 비례하지 않습니다."
-      note="막대의 길이는 실제 시간이 아닙니다. 재시작이 일어나는지와 업로드 시점은 설명용 가정이며, 실제 Pod 삭제 시점은 TTL이나 운영자 설정이 정합니다."
+      title="컨테이너가 끝나도 /work는 Pod가 삭제될 때까지 남는다"
+      description="img-job-91의 Pod, generator 컨테이너, /work emptyDir, 바깥에 올린 결과가 각각 언제 생기고 사라지는지 사건 순서로 놓았다. 가로축은 순서일 뿐 시간 길이에 비례하지 않는다."
+      note="막대의 길이는 실제 시간이 아니다. 재시작이 일어나는지와 업로드 시점은 설명용 가정이며, 실제 Pod 삭제 시점은 TTL이나 운영자 설정이 정한다."
       ariaLabel="Pod 배치, 컨테이너 재시작, 컨테이너 종료, Pod 삭제 사건에 따라 Pod, 컨테이너, emptyDir, 외부 결과의 존재 구간이 달라지는 과정"
       scenes={SCENES}
       render={(active) => {

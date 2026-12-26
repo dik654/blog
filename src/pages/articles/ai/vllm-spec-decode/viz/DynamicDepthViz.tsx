@@ -16,11 +16,11 @@ const FILLED: readonly (number | null)[] = [4, 4, 4, 1, 1, 1, 1];
 const CAPPED: readonly (number | null)[] = [3, 3, 3, 1, 1, 1, 1];
 
 const SCENES: readonly Scene[] = [
-  { label: "배치 64", summary: "K=3", batch: 64, cells: RAW, pick: null, note: "이번에 배정한 요청 수로 표를 조회합니다. 최근 수락률을 배워 최적 K를 계산하는 분기가 아닙니다." },
-  { label: "배치 65", summary: "K=1", batch: 65, cells: RAW, pick: null, note: "요청 하나가 늘어 다음 구간으로 넘어갔습니다. 이 구간은 사용자가 넣는 정책의 예일 뿐 최적 경계가 아닙니다." },
-  { label: "배치 129", summary: "K=0", batch: 129, cells: RAW, pick: null, note: "K=0이면 이 배치에서는 후보를 만들지 않습니다." },
-  { label: "빈 자리 채우기", summary: "빈 구간·마지막 뒤 = 직전 K", batch: null, cells: FILLED, pick: null, note: "배치 3은 어느 구간에도 없고 배치 7은 마지막 구간 뒤입니다(가정한 표). 표를 펼치면서 둘 다 직전 K로 채웁니다." },
-  { label: "허용 깊이 3 적용", summary: "배치 3 → 3 · 배치 7 → 1", batch: null, cells: CAPPED, pick: 3, note: "더 작은 값을 고르므로 4는 3으로 낮아지고 1은 그대로입니다. 배치 3은 3, 배치 7은 1을 받습니다." },
+  { label: "배치 64", summary: "K=3", batch: 64, cells: RAW, pick: null, note: "이번에 배정한 요청 수로 표를 조회한다. 최근 수락률을 배워 최적 K를 계산하는 분기가 아니다." },
+  { label: "배치 65", summary: "K=1", batch: 65, cells: RAW, pick: null, note: "요청 하나가 늘어 다음 구간으로 넘어갔다. 이 구간은 사용자가 넣는 정책의 예일 뿐 최적 경계가 아니다." },
+  { label: "배치 129", summary: "K=0", batch: 129, cells: RAW, pick: null, note: "K=0이면 이 배치에서는 후보를 만들지 않는다." },
+  { label: "빈 자리 채우기", summary: "빈 구간·마지막 뒤 = 직전 K", batch: null, cells: FILLED, pick: null, note: "배치 3은 어느 구간에도 없고 배치 7은 마지막 구간 뒤다(가정한 표). 표를 펼치면서 둘 다 직전 K로 채운다." },
+  { label: "허용 깊이 3 적용", summary: "배치 3 → 3 · 배치 7 → 1", batch: null, cells: CAPPED, pick: 3, note: "더 작은 값을 고르므로 4는 3으로 낮아지고 1은 그대로다. 배치 3은 3, 배치 7은 1을 받는다." },
 ];
 
 const BANDS = [
@@ -34,8 +34,8 @@ export default function DynamicDepthViz() {
   return (
     <SceneShell
       eyebrow="배치 크기 → K 조회표"
-      title="현재 배치 크기가 표의 어느 칸에 떨어지는지로 K가 정해집니다"
-      description="위 띠는 공식 예제로 길이가 배치 범위에 비례합니다. 아래 칸은 빈 구간이 있는 가정한 표입니다. K는 한 바퀴의 후보 수입니다."
+      title="현재 배치 크기가 표의 어느 칸에 떨어지는지로 K가 정해진다"
+      description="위 띠는 공식 예제로 길이가 배치 범위에 비례한다. 아래 칸은 빈 구간이 있는 가정한 표다. K는 한 바퀴의 후보 수다."
       ariaLabel="배치 크기에 따라 후보 깊이 K를 조회하는 표"
       scenes={SCENES}
       render={(active) => {
@@ -83,7 +83,7 @@ export default function DynamicDepthViz() {
                 );
               })}
             </div>
-            <p className="mt-1 text-[11px] text-muted-foreground">칸 안은 K, 칸 아래는 배치 크기입니다.</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">칸 안은 K, 칸 아래는 배치 크기다.</p>
           </div>
         );
       }}

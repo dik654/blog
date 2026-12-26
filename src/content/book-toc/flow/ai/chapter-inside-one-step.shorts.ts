@@ -1,5 +1,6 @@
-import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortDiagram, ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 1부 한 스텝 안에서 일어나는 일) 흐름. 부 층 그림의 이 장 칸(C1·R1)의 확대다: zoom.origin은 그 상자 가운데(222, 99)이다.
@@ -57,7 +58,7 @@ export const INSIDE_ONE_STEP_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-inside-step",
   tag: "2장 한 스텝",
   question: "한 번의 계산은 누구 몫일까?",
-  scenes: [
+  scenes: ([
     {
       label: "도착",
       title: "긴 입력이 답을 쓰는 요청들 사이에 온다",
@@ -104,5 +105,5 @@ export const INSIDE_ONE_STEP_FLOW_SHORT: ShortExplainerSpec = {
       narration: "토큰 예산으로 몫을 정하고 스텝 배정을 거쳐 읽기·생성이 함께 돌았다. 이제 요청 하나도 답을 쓰는 쪽에 들어가며, 계산할수록 늘어나는 KV 기록을 놓을 자리가 있어야 다음 배정이 성공한다.",
       mentions: ["토큰 예산", "스텝 배정", "읽기·생성", "요청 하나", "KV 기록"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("inside-one-step")),
 };

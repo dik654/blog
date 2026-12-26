@@ -17,8 +17,8 @@ export default function PromptReasoningArticle() {
         <div className="not-prose my-8"><ReasoningPathsViz /></div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8 text-foreground/90">
-            이 글은 Chain-of-Thought 기법 목록부터 시작하지 않습니다. 풀이 경로 하나가 무엇인지, 여러 경로에서 답을 어떻게 집계하는지, 마지막 판정을 왜 모델 밖의
-            검증기가 맡아야 하는지 순서대로 설명합니다.
+            Chain-of-Thought 기법을 늘어놓기 전에 풀이 경로 하나가 무엇인지부터 잡는다. 그다음 여러 경로에서 답을 어떻게 모으는지, 마지막 판정은 왜 모델 밖의
+            검증기가 맡아야 하는지를 차례로 본다.
           </p>
         </div>
       </section>

@@ -23,35 +23,35 @@ const SCENES: readonly Scene[] = [
     summary: "평균 1.10s · p95 1.10s",
     failures: 0,
     mode: "repair",
-    note: "모든 요청이 생성 1.0s와 검증 0.1s만 거칩니다. 20개 막대의 길이가 같으므로 평균과 p95가 모두 1.10s입니다.",
+    note: "모든 요청이 생성 1.0s와 검증 0.1s만 거친다. 20개 막대의 길이가 같아서 평균도 p95도 1.10s다.",
   },
   {
     label: "1개 실패 (p0 = 5%)",
     summary: "평균 1.145s · p95 1.10s",
     failures: 1,
     mode: "repair",
-    note: "실패한 1개만 repair 0.8s와 재검증 0.1s가 붙어 2.0s가 됩니다. 평균은 1.1 + 0.05 × 0.9 = 1.145s로 조금 늘지만, 빠른 순으로 19번째 요청은 아직 1.10s입니다.",
+    note: "실패한 1개에만 repair 0.8s와 재검증 0.1s가 붙어 2.0s가 된다. 평균은 1.1 + 0.05 × 0.9 = 1.145s로 조금 늘지만, 빠른 순으로 19번째 요청은 아직 1.10s다.",
   },
   {
     label: "2개 실패 (p0 = 10%)",
     summary: "평균 1.19s · p95 2.00s",
     failures: 2,
     mode: "repair",
-    note: "실패가 20개 중 1개를 넘자 19번째 요청이 repair 막대가 됩니다. 평균은 1.19s로 0.045s 늘었을 뿐인데 p95는 1.10s에서 2.00s로 뜁니다.",
+    note: "실패가 20개 중 1개를 넘자 19번째 요청이 repair 막대가 된다. 평균은 1.19s로 0.045s 늘었을 뿐인데 p95는 1.10s에서 2.00s로 뛴다.",
   },
   {
     label: "6개 실패 (p0 = 30%)",
     summary: "평균 1.37s · p95 2.00s",
     failures: 6,
     mode: "repair",
-    note: "평균은 p0에 비례해 1.1 + 0.3 × 0.9 = 1.37s까지 천천히 오릅니다. p95는 이미 repair 한 번 길이인 2.00s에 붙어 있습니다. 평균만 보면 이 tail을 놓칩니다.",
+    note: "평균은 p0에 비례해 1.1 + 0.3 × 0.9 = 1.37s까지 천천히 오른다. p95는 이미 repair 한 번 길이인 2.00s에 붙어 있어서, 평균만 보면 이 tail을 놓친다.",
   },
   {
     label: "생성이 느려도 repair가 없다면",
     summary: "평균 1.40s · p95 1.40s",
     failures: 0,
     mode: "constrained",
-    note: "Constrained decoding으로 한 번 생성이 1.3s로 느려지지만 repair가 필요한 요청이 0개라고 두면(가정) p95는 1.40s로 앞 장면의 2.00s보다 낮습니다. 실제로는 domain 실패가 남을 수 있으므로 같은 요청으로 end-to-end를 재야 합니다.",
+    note: "Constrained decoding으로 한 번의 생성이 1.3s로 느려지더라도 repair가 필요한 요청이 0개라고 두면(가정) p95는 1.40s로, 앞 장면의 2.00s보다 낮다. 실제로는 domain 실패가 남을 수 있으니 같은 요청으로 end-to-end를 재야 한다.",
   },
 ];
 
@@ -102,9 +102,9 @@ export default function RepairTailLatencyViz() {
   return (
     <SceneShell
       eyebrow="평균과 p95"
-      title="가정한 요청 20개에서 첫 검증 실패가 5%를 넘으면 p95가 repair 한 번만큼 뜁니다"
-      description="막대 하나가 요청 하나이며 빠른 순으로 쌓았습니다. 회색은 생성(T_g), 파랑은 검증(T_v), 주황은 repair(T_r), 마지막 장면의 보라는 constrained decoding 생성입니다. p0는 repair 전 첫 검증에서 실패한 비율, p95는 20개 중 19번째로 끝난 요청의 시간입니다. 시간 값과 요청 20개는 모두 가정입니다."
-      note="각 단계 시간이 요청마다 같다고 둔 단순화입니다. 실제 측정에서는 요청별 wall-clock 분포를 그대로 정렬해 p95를 구합니다."
+      title="가정한 요청 20개에서 첫 검증 실패가 5%를 넘으면 p95가 repair 한 번만큼 뛴다"
+      description="막대 하나가 요청 하나이고 빠른 순으로 쌓았다. 회색은 생성(T_g), 파랑은 검증(T_v), 주황은 repair(T_r), 마지막 장면의 보라는 constrained decoding 생성이다. p0는 repair 전 첫 검증에서 실패한 비율, p95는 20개 중 19번째로 끝난 요청의 시간이며, 시간 값과 요청 20개는 모두 가정이다."
+      note="각 단계의 시간이 요청마다 같다고 둔 단순화다. 실제 측정에서는 요청별 wall-clock 분포를 그대로 정렬해 p95를 구한다."
       ariaLabel="요청 20개의 생성·검증·repair 시간 막대로 본 평균과 p95"
       scenes={SCENES}
       render={(active) => {

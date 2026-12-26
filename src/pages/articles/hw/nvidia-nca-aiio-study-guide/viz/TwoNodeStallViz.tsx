@@ -12,10 +12,10 @@ const STALL = "#dc2626";
 const ZONE = "#2563eb";
 
 const SCENES = [
-  { label: "장치 16개가 모두 보인다", summary: "8 × 2 = 16", note: "두 node에서 GPU를 열거하면 8개씩, 모두 16개가 나타납니다. 장치 목록만 보면 빠진 것이 없습니다." },
-  { label: "단일 GPU test도 통과", summary: "GPU 하나씩은 정상", note: "GPU 하나만 쓰는 test는 통과했습니다. 다만 GPU 하나로 끝나는 test는 node 사이 연결을 지나가지 않습니다." },
-  { label: "두 node 작업은 연결 단계에서 멈춤", summary: "대기열: GPU 남아 있음", note: "두 node가 함께하는 학습 작업은 서로 연결을 만드는 단계에서 더 나가지 못합니다. 그런데 대기열에는 사용 가능한 GPU가 남아 있다고 표시됩니다." },
-  { label: "어디부터 확인할까", summary: "네 구간 · 아직 원인 미정", note: "면접 질문은 이 네 구간 가운데 첫 확인 지점을 고르라는 것입니다. 그림은 구간 위치만 보여 주며 어느 쪽이 원인인지는 정하지 않습니다. 증상별 첫 문은 4절에서 고릅니다." },
+  { label: "장치 16개가 모두 보인다", summary: "8 × 2 = 16", note: "두 node에서 GPU를 열거하면 8개씩, 모두 16개가 나타난다. 장치 목록만 보면 빠진 것이 없다." },
+  { label: "단일 GPU test도 통과", summary: "GPU 하나씩은 정상", note: "GPU 하나만 쓰는 test는 통과했다. 다만 GPU 하나로 끝나는 test는 node 사이 연결을 지나가지 않는다." },
+  { label: "두 node 작업은 연결 단계에서 멈춤", summary: "대기열: GPU 남아 있음", note: "두 node가 함께하는 학습 작업은 서로 연결을 만드는 단계에서 더 나가지 못한다. 그런데 대기열에는 사용 가능한 GPU가 남아 있다고 표시된다." },
+  { label: "어디부터 확인할까", summary: "네 구간 · 아직 원인 미정", note: "물음은 이 네 구간 가운데 첫 확인 지점을 고르는 것이다. 그림은 구간 위치만 보여 주며 어느 쪽이 원인인지는 정하지 않는다. 증상별 첫 문은 4절에서 고른다." },
 ] as const;
 
 function ZoneTag({ show, children }: { show: boolean; children: string }) {
@@ -33,8 +33,8 @@ export default function TwoNodeStallViz() {
   return (
     <SceneShell
       eyebrow="16-GPU 사건"
-      title="GPU는 모두 보이는데 두 node 작업만 시작하지 못합니다"
-      description="node는 GPU 여러 개가 들어 있는 서버 한 대입니다. 8-GPU node 두 대(가정)에서 칸 하나가 GPU 하나이고, 가운데 선이 node 사이 연결입니다. 빨간 점선은 멈춘 작업이며, 연결 자체가 고장 났다는 표시는 아닙니다."
+      title="GPU는 모두 보이는데 두 node 작업만 시작하지 못한다"
+      description="node는 GPU 여러 개가 들어 있는 서버 한 대다. 8-GPU node 두 대(가정)에서 칸 하나가 GPU 하나이고, 가운데 선이 node 사이 연결이다. 빨간 점선은 멈춘 작업이며, 연결 자체가 고장 났다는 표시는 아니다."
       ariaLabel="두 대의 8-GPU node에서 16개 GPU가 보이지만 두 node 작업이 연결 단계에서 멈추는 장면과 확인할 네 구간"
       scenes={SCENES}
       render={(active) => {

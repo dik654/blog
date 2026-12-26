@@ -20,14 +20,14 @@ const SCENES = [
     summary: "runId 즉시 반환",
     run: [{ from: 0, to: 0.3, label: "실행 중", tone: "run" }],
     wait: [],
-    note: "agent RPC는 실행이 끝날 때까지 연결을 붙잡지 않고 runId와 acceptedAt을 바로 돌려줍니다. 위 줄의 실행은 그 뒤에도 이어집니다.",
+    note: "agent RPC는 실행이 끝날 때까지 연결을 붙잡지 않고 runId와 acceptedAt을 바로 돌려준다. 위 줄의 실행은 그 뒤에도 계속된다.",
   },
   {
     label: "첫 wait 만료",
     summary: "status: timeout · 실행은 계속",
     run: [{ from: 0, to: 0.62, label: "실행 중", tone: "run" }],
     wait: [{ from: 0.08, to: 0.52, label: "대기 → timeout", tone: "timeout" }],
-    note: "기본 대기 시간 안에 결과가 없으면 agent.wait는 status: timeout만 돌려줄 수 있습니다. 끝난 것은 아래 줄의 기다림뿐이고 위 줄의 실행은 멈추지 않았습니다.",
+    note: "기본 대기 시간 안에 결과가 없으면 agent.wait는 status: timeout만 돌려줄 수 있다. 끝난 것은 아래 줄의 기다림뿐, 위 줄의 실행은 멈추지 않았다.",
   },
   {
     label: "같은 runId로 다시",
@@ -37,14 +37,14 @@ const SCENES = [
       { from: 0.08, to: 0.52, label: "대기 → timeout", tone: "timeout" },
       { from: 0.56, to: 0.82, label: "결과", tone: "done" },
     ],
-    note: "같은 runId로 다시 기다리면 실행이 끝난 뒤 terminal outcome을 받습니다. 새 실행을 접수한 것이 아니라 같은 실행을 다시 조회한 것입니다.",
+    note: "같은 runId로 다시 기다리면 실행이 끝난 뒤 terminal outcome이 온다. 새 실행을 접수한 것이 아니라 같은 실행을 다시 조회한 셈이다.",
   },
   {
     label: "실행이 끝나는 경우",
     summary: "예산 초과 · 명시적 취소",
     run: [{ from: 0, to: 0.46, label: "실행 종료", tone: "stop" }],
     wait: [],
-    note: "Runtime의 실행 예산 초과나 명시적 취소는 위 줄의 실행 자체를 끝냅니다. 기다림만 끝나는 wait timeout과는 별도 상태입니다.",
+    note: "Runtime의 실행 예산 초과나 명시적 취소는 위 줄의 실행 자체를 끝낸다. 기다림만 끝나는 wait timeout과는 별도 상태다.",
   },
 ] as const satisfies readonly { label: string; summary: string; run: readonly Bar[]; wait: readonly Bar[]; note: string }[];
 
@@ -79,8 +79,8 @@ export default function WaitTimeoutViz() {
   return (
     <SceneShell
       eyebrow="실행 시계 · 대기 시계"
-      title="wait timeout은 기다림만 끝내고 실행은 끝내지 않습니다"
-      description="위 줄은 runtime의 실행, 아래 줄은 agent.wait의 기다림입니다. 막대 길이는 순서만 보이려는 설명용이며 실제 시간 비율이 아닙니다."
+      title="wait timeout은 기다림만 끝낸다"
+      description="위 줄은 runtime의 실행, 아래 줄은 agent.wait의 기다림이다. 막대 길이는 순서만 보이려는 설명용이고 실제 시간 비율이 아니다."
       ariaLabel="agent.wait timeout과 실제 실행 종료를 두 줄로 비교"
       scenes={SCENES}
       render={(active) => {

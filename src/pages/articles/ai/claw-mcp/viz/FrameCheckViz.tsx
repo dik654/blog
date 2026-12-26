@@ -21,7 +21,7 @@ const SCENES = [
     responseId: 3,
     status: ["pass", "wait", "wait", "wait"],
     verdict: "아직 판단 전",
-    note: "Content-Length header와 빈 줄을 읽고, header가 지정한 84 byte만큼을 한 message로 읽습니다. 여기까지는 byte 경계가 맞는지만 압니다.",
+    note: "Content-Length header와 빈 줄을 읽고, header가 지정한 84 byte만큼을 한 message로 읽는다. 여기까지는 byte 경계가 맞는지만 안다.",
   },
   {
     label: "JSON과 version 확인",
@@ -29,7 +29,7 @@ const SCENES = [
     responseId: 3,
     status: ["pass", "pass", "pass", "wait"],
     verdict: "아직 판단 전",
-    note: "읽은 byte를 JSON으로 parse하고 jsonrpc 값이 2.0인지 봅니다. 형식이 맞아도 어느 request의 답인지는 아직 모릅니다.",
+    note: "읽은 byte를 JSON으로 parse하고 jsonrpc 값이 2.0인지 본다. 형식이 맞아도 어느 request의 답인지는 아직 모른다.",
   },
   {
     label: "ID가 같을 때",
@@ -37,7 +37,7 @@ const SCENES = [
     responseId: 3,
     status: ["pass", "pass", "pass", "pass"],
     verdict: "docs.search의 답으로 받음",
-    note: "보낸 request ID 3과 response ID 3이 같습니다. 네 검사를 모두 통과해야 이 결과를 docs.search의 답으로 받습니다.",
+    note: "보낸 request ID 3과 response ID 3이 같다. 네 검사를 모두 통과해야 이 결과를 docs.search의 답으로 받는다.",
   },
   {
     label: "ID가 다를 때",
@@ -45,7 +45,7 @@ const SCENES = [
     responseId: 2,
     status: ["pass", "pass", "pass", "fail"],
     verdict: "docs.search의 답으로 받지 않음",
-    note: "Frame 길이도 맞고 JSON도 정상이지만 response ID가 2입니다. 기다리던 ID는 3이므로 이 결과를 docs.search의 답으로 받아들이지 않습니다.",
+    note: "Frame 길이도 맞고 JSON도 정상이지만 response ID가 2다. 기다리던 ID는 3이므로 이 결과를 docs.search의 답으로 받지 않는다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -66,8 +66,8 @@ export default function FrameCheckViz() {
   return (
     <SceneShell
       eyebrow="Frame과 ID 검사"
-      title="Frame을 다 읽어도 ID가 다르면 답으로 받지 않습니다"
-      description="JSON-RPC는 request마다 id를 붙이고 response가 같은 id를 돌려주는 message 형식입니다. 위 칸은 도착한 frame, 아래 네 줄은 pinned helper가 차례로 하는 검사입니다."
+      title="Frame을 다 읽어도 ID가 다르면 답이 아니다"
+      description="JSON-RPC는 request마다 id를 붙이고 response가 같은 id를 돌려주는 message 형식이다. 위 칸은 도착한 frame, 아래 네 줄은 pinned helper가 차례로 하는 검사다."
       ariaLabel="Content-Length frame 읽기, JSON parse, version, request ID 검사를 차례로 통과하는지 보여 주는 장면"
       scenes={SCENES}
       render={(active) => {

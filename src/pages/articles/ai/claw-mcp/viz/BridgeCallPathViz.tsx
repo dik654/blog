@@ -15,20 +15,20 @@ const STEPS = [
 ] as const;
 
 const SCENES = [
-  { label: "Registry 확인", summary: "docs Connected · search 있음", note: "Bridge는 먼저 registry를 봅니다. docs server가 Connected이고 발견 목록에 search가 있어야 호출로 넘어갑니다." },
-  { label: "별도 runtime", summary: "호출마다 새 runtime", note: "Pinned call path는 호출을 위해 별도 current-thread runtime을 만듭니다. Runtime은 비동기 작업을 실행하는 실행기이며, 여기서는 이 호출 하나를 위해 따로 만듭니다." },
-  { label: "Discovery 다시", summary: "tool 목록을 다시 받음", note: "이 runtime에서 discovery를 다시 수행합니다. 앞에서 확인한 목록과 이번에 받은 목록이 같은 instance에서 왔는지는 이 경로만으로 정해지지 않습니다." },
-  { label: "Tool 호출", summary: "search 실행", note: "다시 발견한 뒤 search를 호출합니다." },
-  { label: "Shutdown", summary: "호출 뒤 manager 종료", note: "호출이 끝나면 manager를 shutdown합니다. 매 호출이 discovery와 shutdown을 함께 치르므로 그 비용은 측정해 봐야 압니다." },
-  { label: "같은 instance인가", summary: "generation 7 = ?", note: "Generation은 reload 전후의 서로 다른 server process를 구분하는 번호입니다. Registry에 보인 장기 연결(표의 예시: generation 7)과 실제 call instance가 같은 generation인지는 측정해 봐야 알 수 있습니다. 그래서 아래 표처럼 server·instance를 결과와 함께 남깁니다." },
+  { label: "Registry 확인", summary: "docs Connected · search 있음", note: "Bridge는 먼저 registry를 본다. docs server가 Connected이고 발견 목록에 search가 있어야 호출로 넘어간다." },
+  { label: "별도 runtime", summary: "호출마다 새 runtime", note: "Pinned call path는 호출을 위해 별도 current-thread runtime을 만든다. Runtime은 비동기 작업을 돌리는 실행기이며, 여기서는 이 호출 하나를 위해 따로 만든다." },
+  { label: "Discovery 다시", summary: "tool 목록을 다시 받음", note: "이 runtime에서 discovery를 다시 한다. 앞에서 확인한 목록과 이번에 받은 목록이 같은 instance에서 왔는지는 이 경로만으로 정해지지 않는다." },
+  { label: "Tool 호출", summary: "search 실행", note: "다시 발견한 뒤 search를 호출한다." },
+  { label: "Shutdown", summary: "호출 뒤 manager 종료", note: "호출이 끝나면 manager를 shutdown한다. 매 호출이 discovery와 shutdown을 함께 치르므로 그 비용은 재 봐야 안다." },
+  { label: "같은 instance인가", summary: "generation 7 = ?", note: "Generation은 reload 전후의 서로 다른 server process를 구분하는 번호다. Registry에 보인 장기 연결(표의 예시: generation 7)과 실제 call instance가 같은 generation인지는 재 봐야 알 수 있다. 그래서 아래 표처럼 server·instance를 결과와 함께 남긴다." },
 ] as const;
 
 export default function BridgeCallPathViz() {
   return (
     <SceneShell
       eyebrow="Bridge call path"
-      title="Registry에 보인 연결과 실제로 호출한 instance는 따로 봐야 합니다"
-      description="‘Registry에 보인 연결’ 칸은 registry가 보여 주는 docs server, ‘이번 호출의 경로’ 칸은 mcp__docs__search 한 번을 호출할 때 pinned call path가 밟는 다섯 단계입니다."
+      title="Registry에 보인 연결과 실제 호출한 instance는 따로 본다"
+      description="‘Registry에 보인 연결’ 칸은 registry가 보여 주는 docs server, ‘이번 호출의 경로’ 칸은 mcp__docs__search를 한 번 호출할 때 pinned call path가 밟는 다섯 단계다."
       ariaLabel="Registry 확인부터 runtime 생성, discovery 재수행, 호출, shutdown까지와 두 instance의 generation 비교"
       scenes={SCENES}
       render={(active) => {

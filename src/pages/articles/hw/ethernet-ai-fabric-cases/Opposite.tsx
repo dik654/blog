@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { WHICH_LAYER_OPEN_SHORT } from "./viz/layers.shorts";
+import { ETH_OPPOSITE_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +12,7 @@ export default function Opposite() {
     <>
       <section id="same-diagnosis-opposite-answers" data-teach-level="C" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 같은 진단에서 반대 결론이 나오는 세 이유</h2>
+        <ShortExplainer spec={ETH_OPPOSITE_HEAD} />
         <div className={PROSE}>
           <p className="leading-7">
             사례들을 나란히 놓으면 합의된 부분과 갈라진 부분이 함께 보인다. 합의는 흐름이 적고 크면 해시가 치우친다는 진단이고, 갈라지는 것은 처방이다. 가장 극적인 쌍이 전송 혼잡 제어를 끈 Meta와 맞춰 쓴 Oracle이다.
@@ -96,12 +98,12 @@ export default function Opposite() {
 
       <section id="which-layer-open" data-teach-level="D" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. "이더넷 기반"이라는 말에서 무엇을 물어야 하나</h2>
+        <ShortExplainer spec={WHICH_LAYER_OPEN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             사례를 이름으로 외우기보다 어느 층을 직접 만들었는지로 묶으면 셋으로 모인다. 같은 이더넷이라는 이름 아래 서로 다른 것이 팔리고 있으니, 제품 소개를 읽을 때는 범용이라는 말이 어느 층을 가리키는지부터 따져야 한다.
           </p>
         </div>
-        <ShortExplainer spec={WHICH_LAYER_OPEN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             첫째는 스위치만 범용인 경우다. 이더넷 프레임과 평범한 ECMP 스위치를 쓰지만 전송 규약과 NIC는 자기 것이다. AWS, Google Falcon, Alibaba가 여기 속하며, 스위치 공급자를 자유롭게 바꾸는 대신 NIC를 설계할 인력과 물량이 있어야 한다.

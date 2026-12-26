@@ -3,15 +3,15 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const STAGES = [
-  { label: "채널 메시지", owner: "Telegram adapter", state: "메시지 · sender · source route", short: "보고서 초안을 요청합니다." },
-  { label: "접근 판정", owner: "Channel policy", state: "accepted inbound", short: "Pairing과 allowlist를 통과한 요청만 남습니다." },
-  { label: "Agent 선택", owner: "Binding", state: "agentId · workspace", short: "이미 허용된 메시지를 담당 Agent에 연결합니다." },
-  { label: "대화 선택", owner: "Session scope", state: "sessionKey · transcript", short: "채널과 발신자에 맞는 대화 기록을 읽습니다." },
-  { label: "실행 접수", owner: "Gateway RPC", state: "runId · acceptedAt", short: "접수 결과를 즉시 돌려주고 실행은 이어집니다." },
-  { label: "Turn 실행", owner: "Agent runtime", state: "model · tool events", short: "선택된 runtime이 모델과 도구 반복을 진행합니다." },
-  { label: "효과 판정", owner: "Policy · sandbox", state: "allow/deny · 실행 위치 · result/error", short: "허용 여부와 실행 위치를 따로 결정합니다." },
-  { label: "최종 상태", owner: "Gateway", state: "runId · terminal outcome", short: "같은 runId에 완료·오류·대기 만료를 연결합니다." },
-  { label: "원래 대화", owner: "Channel delivery", state: "sourceReplyDelivered", short: "보존한 Telegram 대화로 답장을 전달합니다." },
+  { label: "채널 메시지", owner: "Telegram adapter", state: "메시지 · sender · source route", short: "보고서 초안 요청이 들어온다." },
+  { label: "접근 판정", owner: "Channel policy", state: "accepted inbound", short: "Pairing과 allowlist를 통과한 요청만 남긴다." },
+  { label: "Agent 선택", owner: "Binding", state: "agentId · workspace", short: "이미 허용된 메시지를 담당 Agent에 잇는다." },
+  { label: "대화 선택", owner: "Session scope", state: "sessionKey · transcript", short: "채널과 발신자에 맞는 대화 기록을 읽는다." },
+  { label: "실행 접수", owner: "Gateway RPC", state: "runId · acceptedAt", short: "접수 결과를 곧바로 돌려주고 실행은 이어 간다." },
+  { label: "Turn 실행", owner: "Agent runtime", state: "model · tool events", short: "선택된 runtime이 모델과 도구 반복을 돌린다." },
+  { label: "효과 판정", owner: "Policy · sandbox", state: "allow/deny · 실행 위치 · result/error", short: "허용 여부와 실행 위치를 따로 정한다." },
+  { label: "최종 상태", owner: "Gateway", state: "runId · terminal outcome", short: "같은 runId에 완료·오류·대기 만료를 붙인다." },
+  { label: "원래 대화", owner: "Channel delivery", state: "sourceReplyDelivered", short: "보존한 Telegram 대화로 답장을 보낸다." },
 ] as const;
 
 const POINTS = [
@@ -35,7 +35,7 @@ function DesktopMap({ active }: { active: number }) {
         </marker>
       </defs>
       <rect x="244" y="8" width="366" height="230" rx="10" className="fill-background/40 stroke-border" strokeDasharray="5 5" />
-      <text x="426" y="350" textAnchor="middle" className="fill-muted-foreground text-[9px]">실선은 처리 순서입니다 · 선택된 단계만 강조합니다</text>
+      <text x="426" y="350" textAnchor="middle" className="fill-muted-foreground text-[9px]">실선은 처리 순서 · 선택한 단계만 강조</text>
       <text x="426" y="15" textAnchor="middle" className="fill-muted-foreground text-[8px] font-bold">라우팅 · 대화 상태 · 실행 접수</text>
       {SEGMENTS.map((path, index) => (
         <path
@@ -108,9 +108,9 @@ export default function OpenClawRequestTraceViz() {
   return (
     <VizFrame
       eyebrow="한 요청 · 하나의 runId"
-      title="메시지 경로와 실행 경로를 같은 그림에서 끝까지 따라갑니다"
-      description="Telegram의 보고서 요청이 허용된 뒤 Agent와 session을 찾고, 실행 접수에서 받은 runId가 최종 상태와 외부 답장 증거까지 이어집니다."
-      note="runId는 실행을 추적하는 실제 필드명입니다. sessionKey는 어느 대화 상태를 읽을지 고르는 주소이며 사용자 인증 수단이 아닙니다."
+      title="메시지 경로와 실행 경로를 한 그림에서 끝까지"
+      description="Telegram의 보고서 요청이 허용되면 Agent와 session을 찾고, 실행 접수에서 받은 runId가 최종 상태와 외부 답장 증거까지 이어진다."
+      note="runId는 실행을 추적하는 실제 필드명이다. sessionKey는 어느 대화 상태를 읽을지 고르는 주소일 뿐 사용자 인증 수단이 아니다."
       canvasClassName="p-2 sm:p-6"
     >
       <div id={scenes.playbackId} data-viz-canvas data-viz-scene="openclaw-request-trace" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="OpenClaw 요청 한 건의 처리 장면" onKeyDown={scenes.onKeyDown} className="min-w-0 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
@@ -121,7 +121,7 @@ export default function OpenClawRequestTraceViz() {
             <MobileMap active={scenes.active} />
           </div>
           <p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-            <strong className="text-foreground">{current.owner}</strong>가 {current.short} 이 단계의 관찰 가능한 출력은 <code>{current.state}</code>입니다.
+            <strong className="text-foreground">{current.owner}</strong>가 {current.short} 이 단계에서 관찰할 수 있는 출력: <code>{current.state}</code>
           </p>
         </div>
         <AnimatedSceneControls {...scenes} labels={STAGES.map((stage) => stage.label)} playLabel="요청 경로 재생" />

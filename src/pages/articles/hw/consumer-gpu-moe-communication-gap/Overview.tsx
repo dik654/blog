@@ -7,6 +7,7 @@ export default function Overview() {
       <h2 className="mb-6 text-2xl font-bold">
         두 장의 합계 용량은 한 장의 용량이 아니다
       </h2>
+      <div className="not-prose"><OverviewViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           소비자 GPU 두 장에 MoE 모델을 올렸는데 가중치는 들어갔고 서버도 떴지만 처리량이 기대보다 낮다. 이때 첫 질문은 &ldquo;용량이 모자란가, 통신이 막혔는가&rdquo;다. 둘은 처방이 정반대라 먼저 갈라야 한다.
@@ -30,9 +31,6 @@ export default function Overview() {
         <p className="leading-7">
           카드 세대별 스펙 비교는 <a href="/cs/gpu/hw-gpu-comparison">GPU 비교 글</a>이, PCIe·NVLink의 raw bandwidth 공식은 <a href="/cs/gpu/gpu-interconnects">GPU interconnect 글</a>이, MoE의 VRAM·decode bandwidth tradeoff는 <a href="/cs/ai/model-vram-budgeting">model VRAM budgeting 글</a>이 소유한다. 이 글은 그 셋을 &ldquo;소비자 GPU로 MoE를 서빙할 때 병목을 가르는 순서&rdquo;로 잇고 정의는 링크로 재사용한다.
         </p>
-      </div>
-      <div className="not-prose">
-        <OverviewViz />
       </div>
     </section>
   );

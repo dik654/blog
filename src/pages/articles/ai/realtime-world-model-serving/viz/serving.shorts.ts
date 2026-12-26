@@ -1,157 +1,241 @@
-import type { ShortExplainerSpec, ShortNode } from "@/components/viz/short-explainer-types";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "@/components/viz/short-explainer-types";
 // 격자 상수는 값이라 node 감사 스크립트도 읽을 수 있게 상대 경로(.ts)로 가져온다.
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 본문 대응: overview(마감) → workload(일의 양) → cache(끝난 프레임만) → context(굴러가는 캐시) → memory(자세로 찾기) → session(GPU 점유).
- * 숫자는 ../../realtime-world-model-serving.tsx 머리 주석의 공유 숫자(모두 설명용 가정)와 같다.
- * 요청·제어(분홍 원)와 실제로 옮겨지는 값(하늘색 네모)을 나눠 그린다.
+ * 절 머리 흐름 그림. 본문 절 overview·workload·steps·chunk·cache·context·memory·session·pipeline·robot·compare에 하나씩.
+ * 숫자는 ../../realtime-world-model-serving.tsx 머리 주석의 공유 숫자(설명용 가정)와 본문의 출처 값만 쓴다.
  */
+type Tone = ShortNode["tone"];
+const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: Tone = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
 
-const TOKEN_SERVER = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "llm", label: "토큰 서버", role, x: C[0], y: R[0], tone });
-const FRAME_SERVER = (role: string, y: number, tone?: ShortNode["tone"]): ShortNode => ({ id: "frame", label: "프레임 서버", role, x: C[0], y, tone });
+/** 장면 하나. link는 [from, to]이고 움직이는 점을 함께 둔다. */
+const S = (label: string, title: string, subtitle: string, nodes: ShortNode[], [from, to]: [string, string], takeaway: string, narration: string, mentions: string[]): ShortScene => ({
+  label,
+  title,
+  subtitle,
+  diagram: { nodes, edges: [{ from, to }], pulses: [{ from, to, kind: "payload" }], highlight: [to] },
+  takeaway,
+  narration,
+  mentions,
+});
 
-export const REALTIME_WORLD_MODEL_SERVING_SHORT: ShortExplainerSpec = {
-  id: "realtime-world-model-serving",
-  tag: "2권 · 월드 모델 서빙",
-  question: "프레임 하나에 40ms 안에 답해야 하면 서버는 무엇이 달라질까?",
+export const RT_OVERVIEW: ShortExplainerSpec = {
+  id: "rtw-overview",
+  tag: "마감",
+  question: "늦으면 무슨 일이?",
   scenes: [
-    {
-      label: "마감",
-      title: "늦은 토큰은 느린 것, 늦은 프레임은 끊긴 것",
-      subtitle: "초당 24장이면 한 장에 41.7ms",
-      diagram: {
-        nodes: [
-          TOKEN_SERVER("늦으면 느릴 뿐"),
-          { id: "chat", label: "채팅 창", role: "글자가 이어짐", x: C[1], y: R[0], tone: "base" },
-          FRAME_SERVER("41.7ms마다 한 장", R[1]),
-          { id: "player", label: "플레이어", role: "늦으면 끊김", x: C[1], y: R[1], tone: "warn" },
-        ],
-        edges: [
-          { from: "llm", to: "chat" },
-          { from: "frame", to: "player" },
-        ],
-        pulses: [
-          { from: "llm", to: "chat", kind: "payload" },
-          { from: "frame", to: "player", kind: "payload" },
-        ],
-        highlight: ["frame", "player"],
-      },
-      takeaway: "프레임에는 **마감**이 있습니다",
-      narration: "채팅은 토큰이 늦으면 글이 느리게 나올 뿐입니다. 프레임 서버는 41.7ms마다 한 장을 내야 하고 늦으면 플레이어의 화면이 끊깁니다.",
-      mentions: ["프레임 서버", "플레이어", "토큰"],
-    },
-    {
-      label: "일의 양",
-      title: "프레임 한 장은 순전파 1,024번입니다",
-      subtitle: "256 토큰 × 잡음 제거 4번",
-      diagram: {
-        nodes: [
-          TOKEN_SERVER("토큰당 1번", "muted"),
-          FRAME_SERVER("256 토큰 한 묶음", R[1], "accent"),
-          { id: "denoise", label: "잡음 제거", role: "같은 프레임을 4번", x: C[1], y: R[1], tone: "accent" },
-        ],
-        edges: [{ from: "frame", to: "denoise", dir: "both", label: "× 4" }],
-        pulses: [
-          { from: "frame", to: "denoise", kind: "request" },
-          { from: "denoise", to: "frame", kind: "payload", delay: 0.8 },
-        ],
-        marks: [{ x: 144, y: R[2] + 20, text: "256 × 4 = 1,024번", tone: "accent", anchor: "middle" }],
-        highlight: ["denoise"],
-      },
-      takeaway: "토큰 하나는 1번, 프레임 하나는 **1,024번**",
-      narration: "토큰 서버는 토큰 하나에 순전파 한 번이면 됩니다. 프레임 서버는 256 토큰짜리 프레임을 잡음 제거로 4번 고치므로 256 × 4 = 1,024번을 40ms 안에 끝내야 합니다.",
-      mentions: ["잡음 제거", "프레임 서버", "토큰 서버", "256 × 4 = 1,024번"],
-    },
-    {
-      label: "캐시",
-      title: "캐시에는 끝난 프레임만 올라갑니다",
-      subtitle: "지금 프레임은 매번 다시 계산",
-      diagram: {
-        nodes: [
-          FRAME_SERVER("계산을 맡음", R[0], "muted"),
-          { id: "bench", label: "작업대", role: "지금 프레임", x: C[1], y: R[1], tone: "accent" },
-          { id: "shelf", label: "캐시 선반", role: "끝난 프레임만", x: C[0], y: R[1], tone: "store" },
-        ],
-        edges: [
-          { from: "frame", to: "bench" },
-          { from: "bench", to: "shelf", dir: "both" },
-        ],
-        pulses: [
-          { from: "bench", to: "shelf", kind: "request" },
-          { from: "shelf", to: "bench", kind: "payload", delay: 0.8 },
-        ],
-        marks: [{ x: 144, y: R[2] + 20, text: "고칠 때마다 선반 읽기", tone: "accent", anchor: "middle" }],
-        highlight: ["shelf", "bench"],
-      },
-      takeaway: "**끝난 프레임**만 쌓이고 지금 프레임은 매번 고칩니다",
-      narration: "다 고쳐진 프레임은 캐시 선반에 올라가 다시 계산하지 않습니다. 작업대 위의 지금 프레임은 4번 고쳐지고, 고칠 때마다 선반 읽기가 따라옵니다.",
-      mentions: ["캐시 선반", "작업대", "읽기"],
-    },
-    {
-      label: "굴러감",
-      title: "선반이 차면 맨 앞 프레임부터 버립니다",
-      subtitle: "192장 × 20장/초면 9.6초",
-      diagram: {
-        nodes: [
-          { id: "bench", label: "작업대", role: "지금 프레임", x: C[1], y: R[1], tone: "base" },
-          { id: "shelf", label: "캐시 선반", role: "192장이 가득", x: C[0], y: R[1], tone: "store" },
-          { id: "dropped", label: "버려진 프레임", role: "9.6초 전의 문", x: C[0], y: R[2], tone: "warn" },
-          { id: "camera", label: "돌아온 카메라", role: "문을 다시 그림", x: C[1], y: R[2], tone: "warn" },
-        ],
-        edges: [
-          { from: "shelf", to: "dropped" },
-          { from: "camera", to: "bench" },
-        ],
-        pulses: [{ from: "shelf", to: "dropped", kind: "payload" }],
-        highlight: ["dropped", "camera"],
-      },
-      takeaway: "버리는 순간이 **기억이 끊기는** 순간입니다",
-      narration: "캐시 선반이 192장으로 차면 가장 오래된 프레임이 떨어져 버려진 프레임이 됩니다. 9.6초 전의 문이 사라졌으니 돌아온 카메라 앞에서 작업대는 문을 다른 모양으로 그립니다.",
-      mentions: ["캐시 선반", "버려진 프레임", "돌아온 카메라"],
-    },
-    {
-      label: "자세",
-      title: "프레임에 카메라 자세를 붙여 창고에 둡니다",
-      subtitle: "지금 자세와 가까운 몇 장만 선반으로",
-      diagram: {
-        nodes: [
-          FRAME_SERVER("계산을 맡음", R[0], "muted"),
-          { id: "bench", label: "작업대", role: "지금 프레임", x: C[1], y: R[1], tone: "base" },
-          { id: "shelf", label: "캐시 선반", role: "가까운 몇 장만", x: C[0], y: R[1], tone: "store" },
-          { id: "dropped", label: "버려진 프레임", role: "창고에는 남음", x: C[1], y: R[2], tone: "muted" },
-          { id: "store", label: "자세 창고", role: "프레임 + 자세", x: C[0], y: R[2], tone: "accent" },
-        ],
-        edges: [
-          { from: "dropped", to: "store", dir: "none" },
-          { from: "store", to: "shelf", label: "자세로 찾기", dashed: true },
-          { from: "shelf", to: "bench" },
-        ],
-        pulses: [{ from: "store", to: "shelf", kind: "payload" }],
-        highlight: ["store"],
-      },
-      takeaway: "**자세**가 가까운 프레임만 다시 올립니다",
-      narration: "버려진 프레임은 카메라 자세와 함께 자세 창고에 남습니다. 카메라가 돌아오면 자세로 찾기가 지금 자세와 가까운 몇 장만 캐시 선반으로 올려 작업대가 문을 다시 보게 합니다.",
-      mentions: ["자세 창고", "캐시 선반", "자세로 찾기"],
-    },
-    {
-      label: "점유",
-      title: "사용자 한 명이 GPU를 세션 내내 쥡니다",
-      subtitle: "토큰 서버는 여럿이 번갈아 씁니다",
-      diagram: {
-        nodes: [
-          TOKEN_SERVER("여럿을 묶음으로", "muted"),
-          FRAME_SERVER("한 명이 계속 앉음", R[1], "warn"),
-          { id: "gpu", label: "GPU 한 장", role: "세션 고정", x: C[1], y: R[1], tone: "accent" },
-        ],
-        edges: [{ from: "frame", to: "gpu" }],
-        pulses: [{ from: "frame", to: "gpu", kind: "request" }],
-        marks: [{ x: 144, y: R[2] + 20, text: "마감 때문에 묶기 어려움", tone: "warn", anchor: "middle" }],
-        highlight: ["gpu"],
-      },
-      takeaway: "스트림은 **세션 고정**이고 묶기 어렵습니다",
-      narration: "토큰 서버는 사용자 여럿의 요청을 묶음으로 처리해 GPU를 나눠 씁니다. 프레임 서버는 사용자 한 명의 캐시와 마감이 GPU 한 장에 붙은 세션 고정이라 묶을 여유가 작습니다.",
-      mentions: ["토큰 서버", "프레임 서버", "GPU 한 장", "세션 고정"],
-    },
+    S("채팅", "늦은 토큰은 느릴 뿐이다", "글자가 이어지면 된다",
+      [N("llm", "토큰 서버", "글자를 냄", 0, 0, "accent"), N("chat", "채팅 창", "느려도 이어짐", 1, 1)], ["llm", "chat"],
+      "**토큰 서버**의 지연은 속도 지표다",
+      "토큰 서버가 늦으면 채팅 창에 글이 느리게 나올 뿐 대화는 이어진다.", ["토큰 서버", "채팅 창"]),
+    S("영상", "늦은 프레임은 화면이 끊긴 것이다", "초당 24장이면 41.7ms",
+      [N("llm", "토큰 서버", "늦으면 느릴 뿐", 0, 0, "muted"), N("frame", "프레임 서버", "41.7ms마다", 0, 1, "accent"), N("player", "플레이어", "늦으면 끊김", 1, 1, "warn")], ["frame", "player"],
+      "**프레임 서버**에는 마감이 있다",
+      "프레임 서버는 41.7ms마다 한 장을 내야 하고, 늦으면 플레이어의 화면이 멈칫한다.", ["프레임 서버", "플레이어"]),
+    S("세 가지", "서버 쪽에서 달라지는 곳", "계산 · 캐시 · GPU",
+      [N("frame", "프레임 서버", "계산·캐시", 0, 1, "accent"), N("player", "플레이어", "마감을 기다림", 1, 1, "muted"), N("gpu", "GPU 점유", "세션 내내", 1, 2, "warn")], ["frame", "gpu"],
+      "**프레임 서버**는 GPU 점유까지 다르다",
+      "프레임 서버를 열면 계산과 캐시에 더해 GPU 점유가 LLM 때와 달라진다.", ["프레임 서버", "GPU 점유"]),
+  ],
+};
+
+export const RT_WORKLOAD: ShortExplainerSpec = {
+  id: "rt-workload",
+  tag: "일의 양",
+  question: "한 장에 몇 번?",
+  scenes: [
+    S("프레임", "한 장은 잠재 토큰 256개다", "Dreamer 4 보고 설정",
+      [N("frame", "프레임 하나", "256 토큰", 0, 0, "accent"), N("model", "동역학 모델", "1.6B", 1, 1)], ["frame", "model"],
+      "**프레임 하나**를 한 번에 고친다",
+      "프레임 하나는 256 토큰이고 1.6B 동역학 모델이 이를 고친다.", ["프레임 하나", "동역학 모델"]),
+    S("4번", "같은 프레임을 4번 고친다", "256 × 4 = 1,024번",
+      [N("frame", "프레임 하나", "256 토큰", 0, 0, "muted"), N("denoise", "잡음 제거", "4번 반복", 1, 0, "accent"), N("count", "순전파", "1,024번", 1, 1, "warn")], ["denoise", "count"],
+      "**잡음 제거**가 일을 4배로 만든다",
+      "잡음 제거를 4번 돌리면 순전파는 256 × 4 = 1,024번이 된다.", ["잡음 제거", "순전파", "1,024번"]),
+    S("마감", "50ms 안에 16.4ms가 든다", "유효 200 TFLOP/s 가정",
+      [N("count", "순전파", "1,024번", 0, 1, "muted"), N("time", "계산 시간", "16.4ms", 1, 1, "accent"), N("due", "마감", "50ms", 1, 2, "warn")], ["count", "time"],
+      "**계산 시간**은 마감의 약 33%다",
+      "순전파 1,024번은 약 3.28 TFLOP이고 계산 시간은 16.4ms라 마감 50ms의 약 33%다.", ["순전파", "계산 시간", "마감"]),
+  ],
+};
+
+export const RT_STEPS: ShortExplainerSpec = {
+  id: "rt-steps",
+  tag: "스텝",
+  question: "4번을 어떻게?",
+  scenes: [
+    S("증류", "교사를 따라 해 50→4스텝", "CausVid 보고",
+      [N("teach", "여러 스텝", "50스텝 교사", 0, 0), N("stu", "학생", "4스텝", 1, 1, "accent")], ["teach", "stu"],
+      "**학생**이 교사의 분포를 따라간다",
+      "50스텝 교사의 분포를 따라 학생이 4스텝으로 만든다(CausVid, 저자 보고).", ["학생", "50스텝"]),
+    S("큰 걸음", "큰 걸음을 직접 배운다", "Dreamer 4 · 4번",
+      [N("size", "스텝 크기", "입력으로 줌", 0, 1), N("model", "동역학 모델", "4번에 한 장", 1, 2, "accent")], ["size", "model"],
+      "**스텝 크기**를 입력으로 학습한다",
+      "동역학 모델이 스텝 크기를 입력으로 받아 순전파 4번에 한 장을 만든다.", ["스텝 크기", "동역학 모델"]),
+    S("재사용", "계산을 다시 써서 16→4", "DreamZero 보고",
+      [N("cache", "DiT 캐싱", "계산 재사용", 0, 2, "store"), N("eff", "유효 스텝", "16→4", 1, 3, "accent")], ["cache", "eff"],
+      "**DiT 캐싱**은 유효 스텝을 줄인다",
+      "DiT 캐싱으로 유효 스텝이 16에서 4로 줄었다고 보고한다. 재사용 규칙은 확인하지 못했다.", ["DiT 캐싱", "유효 스텝"]),
+  ],
+};
+
+export const RT_CHUNK: ShortExplainerSpec = {
+  id: "rt-chunk",
+  tag: "묶음",
+  question: "키는 언제 보일까?",
+  scenes: [
+    S("묶음", "4장을 한 묶음으로 만든다", "묶음 길이 167ms",
+      [N("key", "누른 키", "묶음 중 도착", 0, 0, "accent"), N("batch", "지금 묶음", "4장·167ms", 1, 1)], ["key", "batch"],
+      "**누른 키**는 지금 묶음에 못 탄다",
+      "묶음이 시작된 직후 누른 키는 지금 묶음에 반영되지 않는다. 4 ÷ 24 = 167ms다.", ["누른 키", "지금 묶음", "167ms"]),
+    S("다음", "다음 묶음을 만든 뒤에 보인다", "생성 65.6ms",
+      [N("batch", "지금 묶음", "167ms", 1, 0, "muted"), N("next", "다음 묶음", "65.6ms 생성", 1, 1, "accent")], ["batch", "next"],
+      "**다음 묶음**에서야 반영된다",
+      "167ms를 기다린 뒤 다음 묶음을 65.6ms에 만든다.", ["다음 묶음", "65.6ms"]),
+    S("비교", "최악 233ms 대 58.1ms", "약 4배",
+      [N("next", "묶음 4장", "약 233ms", 1, 1, "warn"), N("one", "한 장씩", "58.1ms", 0, 2, "accent")], ["next", "one"],
+      "**묶음 4장**은 반응을 4배 늦춘다",
+      "최악 반응은 묶음 4장이 약 233ms, 한 장씩이 58.1ms다(가정).", ["묶음 4장", "한 장씩"]),
+  ],
+};
+
+export const RT_CACHE: ShortExplainerSpec = {
+  id: "rt-cache",
+  tag: "캐시",
+  question: "무엇을 올릴까?",
+  scenes: [
+    S("고침", "지금 프레임은 계속 바뀐다", "스텝마다 다시 계산",
+      [N("noise", "잡음 제거", "4번", 1, 0), N("bench", "작업대", "지금 프레임", 1, 1, "accent")], ["noise", "bench"],
+      "**작업대**의 값은 아직 확정이 아니다",
+      "작업대의 지금 프레임은 잡음 제거마다 값이 바뀌어 캐시에 붙일 수 없다.", ["작업대", "잡음 제거"]),
+    S("읽기", "고칠 때마다 선반을 읽는다", "읽는 양은 4배",
+      [N("shelf", "캐시 선반", "끝난 프레임만", 0, 1, "store"), N("bench", "작업대", "지금 프레임", 1, 2, "accent")], ["shelf", "bench"],
+      "**캐시 선반**은 읽기만 한다",
+      "작업대는 스텝마다 캐시 선반 전체를 읽는다.", ["캐시 선반", "작업대"]),
+    S("확정", "끝난 프레임만 선반에 올린다", "K·V를 한 번 확정",
+      [N("bench", "작업대", "지금 프레임", 1, 1, "accent"), N("shelf", "캐시 선반", "끝난 프레임만", 0, 2, "store")], ["bench", "shelf"],
+      "**끝난 프레임**만 쌓인다",
+      "작업대에서 다 고친 끝난 프레임의 K와 V를 캐시 선반에 올린다.", ["작업대", "캐시 선반", "끝난 프레임"]),
+  ],
+};
+
+export const RT_CONTEXT: ShortExplainerSpec = {
+  id: "rt-context",
+  tag: "맥락",
+  question: "선반이 차면?",
+  scenes: [
+    S("참", "192장이면 9.6초에 찬다", "초당 20장 가정",
+      [N("bench", "끝난 프레임", "초당 20장", 1, 1), N("shelf", "캐시 선반", "9.6초에 참", 0, 2, "store")], ["bench", "shelf"],
+      "**캐시 선반**은 9.6초에 찬다",
+      "끝난 프레임이 초당 20장씩 쌓여 192장짜리 캐시 선반이 9.6초에 찬다.", ["끝난 프레임", "캐시 선반", "9.6초"]),
+    S("크기", "스트림 하나에 4.5 GiB", "토큰당 96 KiB 가정",
+      [N("shelf", "캐시 선반", "49,152 토큰", 0, 1, "store"), N("size", "캐시 크기", "4.5 GiB", 0, 2, "accent")], ["shelf", "size"],
+      "한 시간이면 **약 1.65 TiB**다",
+      "캐시 선반에 담는 캐시 크기는 4.5 GiB이고 한 시간 분량은 약 1.65 TiB라 둘 수 없다.", ["캐시 선반", "캐시 크기"]),
+    S("버림", "앞을 버리면 기억이 끊긴다", "가장 오래된 것부터",
+      [N("shelf", "캐시 선반", "앞을 버림", 0, 1, "store"), N("drop", "버린 프레임", "문이 있던 곳", 1, 2, "warn")], ["shelf", "drop"],
+      "**버린 프레임**의 문은 다시 달라진다",
+      "버린 프레임에 있던 문은 카메라가 돌아오면 다른 모양이 된다. 캐시 선반에 근거가 없다.", ["버린 프레임", "캐시 선반"]),
+  ],
+};
+
+export const RT_MEMORY: ShortExplainerSpec = {
+  id: "rt-memory",
+  tag: "기억",
+  question: "밖에 어떻게 둘까?",
+  scenes: [
+    S("긴 맥락", "길게 잡으면 그대로 비용이다", "두 배면 읽기도 두 배",
+      [N("shelf", "캐시 선반", "더 길게", 0, 1, "store"), N("bw", "대역폭", "읽는 양 2배", 1, 2, "warn")], ["shelf", "bw"],
+      "**대역폭**이 긴 맥락의 한계다",
+      "캐시 선반을 두 배로 늘리면 프레임당 읽는 양도 두 배라 대역폭이 정한다.", ["캐시 선반", "대역폭"]),
+    S("자세 창고", "자세를 붙여 밖에 둔다", "시간만큼 자란다",
+      [N("drop", "버린 프레임", "자세를 붙임", 1, 2, "muted"), N("store", "자세 창고", "프레임+자세", 0, 3, "accent")], ["drop", "store"],
+      "**자세 창고**는 계속 자란다",
+      "버린 프레임을 카메라 자세와 함께 자세 창고에 둔다.", ["자세 창고", "버린 프레임"]),
+    S("찾기", "가까운 몇 장만 올린다", "검색도 마감 안에",
+      [N("store", "자세 창고", "프레임+자세", 0, 2), N("shelf", "캐시 선반", "가까운 몇 장", 0, 1, "store")], ["store", "shelf"],
+      "**자세**가 가까운 몇 장만 꺼낸다",
+      "자세 창고에서 지금 자세와 가까운 몇 장만 캐시 선반에 올린다. 움직이는 물체는 낡을 수 있다.", ["자세 창고", "캐시 선반", "자세"]),
+  ],
+};
+
+export const RT_SESSION: ShortExplainerSpec = {
+  id: "rt-session",
+  tag: "점유",
+  question: "한 장에 몇 명?",
+  scenes: [
+    S("고정", "캐시와 마감이 GPU에 붙는다", "공유할 앞부분이 없다",
+      [N("user", "사용자 하나", "세션 내내", 0, 0, "accent"), N("gpu", "GPU 한 장", "캐시 4.5GiB", 1, 1, "store")], ["user", "gpu"],
+      "**GPU 한 장**에 세션이 고정된다",
+      "사용자 하나의 캐시와 마감이 GPU 한 장에 붙는다.", ["사용자 하나", "GPU 한 장"]),
+    S("작은 모델", "1.6B는 한 장에 2스트림", "여유 17.2ms",
+      [N("gpu", "GPU 한 장", "50ms 마감", 1, 0), N("two", "2스트림", "32.8ms", 1, 1, "accent")], ["gpu", "two"],
+      "**2스트림**이면 여유가 17.2ms다",
+      "GPU 한 장에 2스트림이면 32.8ms를 쓴다. 3스트림은 여유가 0.8ms뿐이다.", ["2스트림", "GPU 한 장"]),
+    S("큰 모델", "140억은 스트림에 3장", "약 143ms ÷ 50ms",
+      [N("big", "140억 모델", "143ms", 0, 1, "warn"), N("three", "GPU 3장", "통신 뺀 하한", 1, 2, "accent")], ["big", "three"],
+      "**GPU 3장**은 하한이다",
+      "140억 모델은 프레임당 약 143ms라 GPU 3장 이상이 든다(가정).", ["GPU 3장", "140억 모델"]),
+  ],
+};
+
+export const RT_PIPELINE: ShortExplainerSpec = {
+  id: "rt-pipeline",
+  tag: "뒷길",
+  question: "계산 뒤에는?",
+  scenes: [
+    S("복원", "잠재 프레임을 화면으로", "같은 마감 안에서",
+      [N("lat", "잠재 프레임", "모델 출력", 0, 0, "accent"), N("dec", "복원", "화면으로", 1, 1)], ["lat", "dec"],
+      "**복원**도 마감에 들어간다",
+      "모델이 낸 잠재 프레임은 복원해야 화면이 된다.", ["잠재 프레임", "복원"]),
+    S("전송", "인코딩하고 보낸다", "계산이 33%를 쓴 뒤",
+      [N("dec", "복원", "화면", 1, 0, "muted"), N("net", "전송", "인코딩 뒤", 1, 1, "accent")], ["dec", "net"],
+      "**전송**까지가 50ms 안이다",
+      "복원한 화면을 인코딩해 전송하는 일까지 마감 안에 끝나야 한다.", ["전송", "복원", "인코딩"]),
+    S("부하", "밀리면 품질을 내준다", "이 글의 설계 추론",
+      [N("load", "부하", "줄 못 세움", 0, 2, "warn"), N("q", "품질", "스텝·해상도", 1, 3, "accent")], ["load", "q"],
+      "**품질**을 깎아 마감을 지킨다",
+      "부하가 걸리면 줄을 세우는 대신 스텝이나 해상도 같은 품질을 내준다.", ["부하", "품질"]),
+  ],
+};
+
+export const RT_ROBOT: ShortExplainerSpec = {
+  id: "rt-robot",
+  tag: "로봇",
+  question: "팔이 서 있을까?",
+  scenes: [
+    S("묶음", "팔은 1초치 묶음을 실행한다", "묶음 길이는 가정",
+      [N("plan", "계획", "다음 묶음", 0, 0, "accent"), N("arm", "로봇 팔", "1초치 실행", 1, 1)], ["plan", "arm"],
+      "**계획**은 실행과 겹쳐 돈다",
+      "로봇 팔이 1초치를 실행하는 동안 다음 묶음을 계획한다.", ["로봇 팔", "계획", "1초치"]),
+    S("5.7초", "순진한 구현은 팔이 선다", "4.7초 멈춤",
+      [N("slow", "5.7초 계획", "DreamZero", 0, 1, "warn"), N("arm", "로봇 팔", "4.7초 멈춤", 1, 0)], ["slow", "arm"],
+      "**5.7초 계획**은 실행보다 길다",
+      "5.7초 계획이면 로봇 팔은 5.7 − 1.0 = 4.7초 멈춘다.", ["5.7초 계획", "로봇 팔"]),
+    S("150ms", "150ms면 0.85초가 남는다", "약 7Hz · 저자 평가",
+      [N("fast", "150ms 계획", "DreamZero", 0, 2, "accent"), N("arm", "로봇 팔", "안 멈춤", 1, 0)], ["fast", "arm"],
+      "**150ms 계획**이면 팔이 이어진다",
+      "150ms 계획이면 1.0 − 0.15 = 0.85초 여유가 남아 로봇 팔이 멈추지 않는다.", ["150ms 계획", "로봇 팔"]),
+  ],
+};
+
+export const RT_COMPARE: ShortExplainerSpec = {
+  id: "rt-compare",
+  tag: "비교",
+  question: "LLM과 뭐가 다를까?",
+  scenes: [
+    S("지표", "속도 대신 마감을 본다", "첫 토큰 대 준수율",
+      [N("llm", "LLM 서빙", "초당 토큰", 0, 0), N("video", "영상 서빙", "마감 준수율", 1, 1, "accent")], ["llm", "video"],
+      "**영상 서빙**의 첫 지표는 마감이다",
+      "LLM 서빙은 초당 토큰을, 영상 서빙은 마감 준수율을 본다.", ["LLM 서빙", "영상 서빙"]),
+    S("캐시", "올리는 것과 버리는 것", "끝난 프레임만",
+      [N("llm", "LLM 서빙", "앞부분 공유", 0, 1), N("video", "영상 서빙", "앞을 버림", 1, 2, "warn")], ["llm", "video"],
+      "**영상 서빙**은 공유할 앞부분이 없다",
+      "LLM 서빙은 앞부분을 공유하지만 영상 서빙은 사용자마다 캐시가 따로이고 앞을 버린다.", ["LLM 서빙", "영상 서빙", "앞부분"]),
+    S("배치", "요청 단위 대 세션 고정", "늦을 때의 선택",
+      [N("llm", "LLM 서빙", "대기열", 0, 2), N("video", "영상 서빙", "세션 고정", 1, 3, "accent")], ["llm", "video"],
+      "**영상 서빙**은 세션을 고정한다",
+      "LLM 서빙은 대기열에 세우고, 영상 서빙은 세션 고정 뒤 늦으면 품질을 낮춘다(추론).", ["LLM 서빙", "영상 서빙", "세션 고정"]),
   ],
 };

@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 숫자는 모두 글에 있는 설명용 가정: 8,192 token = 1 GiB, CPU 25 GB/s 43 ms, 다시 계산 328 ms, 적중 13.3%·98.7%,
  * 기준선 3.3 GB/s, 32 KiB 조각 2.9 GB/s, 4배 압축 268 ms, NIC 10 GB/s ÷ 4 = 2.5 GB/s, 복사 선로 약 37%.
  */
-const ZOOM = { path: ["2권 추론", "KV 자리", "GPU 밖으로"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["2권 추론", "KV 자리", "GPU 밖으로"], origin: { x: 66, y: 247 } } as const;
 
 type Tone = ShortNode["tone"];
 const at = (id: string, label: string, col: 0 | 1, row: 0 | 1 | 2 | 3) => (role: string, tone?: Tone): ShortNode => ({ id, label, role, x: C[col], y: R[row], ...(tone ? { tone } : {}) });

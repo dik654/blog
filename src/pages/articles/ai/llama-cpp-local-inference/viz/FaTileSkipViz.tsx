@@ -22,10 +22,10 @@ const LAST_LIVE = KEEP.reduce<number>((last, tile, index) => (tile.some((cell) =
 const KV_MAX = (LAST_LIVE + 1) * TILE;
 
 const SCENES = [
-  { label: "mask 행을 256칸 tile로 자릅니다", summary: `n_kv ${N_KV.toLocaleString("en-US")} = tile ${TILES}개`, mode: "plain", note: "파란 칸이 남길 칸(0), 회색 칸이 지울 칸(−∞)입니다. 커널은 이 행을 256 cell짜리 tile 단위로 봅니다. tile 수와 무늬는 그림을 위한 가정입니다." },
-  { label: "끝에서부터 훑습니다", summary: `tile 5·4 생략 → ${KV_MAX.toLocaleString("en-US")}칸 계산`, mode: "scan", note: "맨 뒤 tile부터 보며 칸이 모두 −∞이면 계산 범위에서 뺍니다. tile 3에서 0인 칸을 만나는 순간 멈추고, 계산 범위는 tile 0~3입니다." },
-  { label: "중간의 −∞는 건너뛰지 않습니다", summary: "tile 2는 전부 −∞여도 계산", mode: "middle", note: "tile 2는 모두 −∞지만 끝에 붙어 있지 않아 범위에 남습니다. tile 0·1·3 사이사이에 낀 회색 칸(예: 다른 sequence의 cell)도 점수까지 계산한 뒤 버립니다." },
-  { label: "조건이 거짓이면 훑지 않습니다", summary: `query 4 · stream 1 → ${N_KV.toLocaleString("en-US")}칸 전부`, mode: "off", note: "이 훑기는 query가 1,024개 이상이거나 stream이 여럿일 때만 켭니다. unified 배열에서 slot 네 개가 한 token씩 decode하는 step은 query 4개, stream 1개라 끝 tile도 그대로 계산합니다." },
+  { label: "mask 행을 256칸 tile로 자르기", summary: `n_kv ${N_KV.toLocaleString("en-US")} = tile ${TILES}개`, mode: "plain", note: "파란 칸이 남길 칸(0), 회색 칸이 지울 칸(−∞)이다. 커널은 이 행을 256 cell짜리 tile 단위로 본다. tile 수와 무늬는 그림을 위한 가정이다." },
+  { label: "끝에서부터 훑기", summary: `tile 5·4 생략 → ${KV_MAX.toLocaleString("en-US")}칸 계산`, mode: "scan", note: "맨 뒤 tile부터 보며 칸이 모두 −∞이면 계산 범위에서 뺀다. tile 3에서 0인 칸을 만나는 순간 멈추므로 계산 범위는 tile 0~3이다." },
+  { label: "중간의 −∞는 남는다", summary: "tile 2는 전부 −∞여도 계산", mode: "middle", note: "tile 2는 모두 −∞지만 끝에 붙어 있지 않아 범위에 남는다. tile 0·1·3 사이사이에 낀 회색 칸(예: 다른 sequence의 cell)도 점수까지 계산한 뒤 버린다." },
+  { label: "조건이 거짓이면 훑지 않음", summary: `query 4 · stream 1 → ${N_KV.toLocaleString("en-US")}칸 전부`, mode: "off", note: "이 훑기는 query가 1,024개 이상이거나 stream이 여럿일 때만 켠다. unified 배열에서 slot 네 개가 한 token씩 decode하는 step은 query 4개, stream 1개라 끝 tile도 그대로 계산한다." },
 ] as const;
 
 const W = 360;
@@ -42,8 +42,8 @@ export default function FaTileSkipViz() {
   return (
     <SceneShell
       eyebrow="FlashAttention 끝 tile 생략"
-      title="mask 끝에 붙은 −∞ tile만 계산에서 빠집니다"
-      description="한 query 블록(ncols1행)이 모두 −∞인 tile만 건너뜁니다. 그림은 ncols1=1인 경우라 mask 행 하나만 그렸습니다. 작은 사각형 하나가 cell 16개이고, 파랑은 남길 칸(0), 회색은 지울 칸(−∞)입니다. tile 6개와 칸 무늬는 설명용 가정입니다."
+      title="mask 끝에 붙은 −∞ tile만 계산에서 빠진다"
+      description="한 query 블록(ncols1행)이 모두 −∞인 tile만 건너뛴다. 그림은 ncols1=1인 경우라 mask 행 하나만 그렸다. 작은 사각형 하나가 cell 16개이고, 파랑은 남길 칸(0), 회색은 지울 칸(−∞)이다. tile 6개와 칸 무늬는 설명용 가정이다."
       ariaLabel="mask 행을 256칸 tile로 나눠 끝에서부터 모두 −∞인 tile을 생략하는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -10,10 +10,10 @@ import SceneShell from "./SceneShell";
 const OPS = ["+1", "×2", "+3", "×2"] as const;
 
 const SCENES = [
-  { label: "캡처 구간", summary: "기록 4 · GPU 계산 0", python: "네 연산 호출", counter: 1, recorded: true, run: false, result: "결과 자리에 22가 있다고 볼 수 없음", note: "Python 함수는 실제로 돌아 카운터가 1이 됩니다. 그 함수가 stream에 제출한 GPU 작업은 기록될 뿐 이 구간에서 실행되지 않습니다." },
-  { label: "재생 1회", summary: "Python 0 · GPU 계산 4", python: "호출하지 않음", counter: 1, recorded: true, run: true, result: "Z = 22", note: "재생은 기록한 네 작업을 GPU에 다시 제출합니다. Python 함수를 다시 호출하지 않으므로 카운터는 1에 머뭅니다." },
-  { label: "재생 2회", summary: "카운터는 여전히 1", python: "호출하지 않음", counter: 1, recorded: true, run: true, result: "Z = 22", note: "재생을 몇 번 해도 CPU 쪽 카운터는 자동으로 다시 증가하지 않습니다. 다시 일어나는 것은 기록한 네 GPU 계산입니다." },
-  { label: "두 stream에 나눌 때", summary: "event로 합류", python: "", counter: 1, recorded: true, run: false, result: "", note: "네 연산을 두 stream에 나누더라도 앞 결과를 읽는 관계는 event 의존성으로 보존합니다. event는 여기서 다른 stream의 앞 작업이 끝나기를 기다리게 하는 연결입니다. 다른 stream이 event로 합류했다면 캡처 종료 전에 원래 stream으로 다시 연결합니다. 앞 둘·뒤 둘로 나눈 것은 가정입니다." },
+  { label: "캡처 구간", summary: "기록 4 · GPU 계산 0", python: "네 연산 호출", counter: 1, recorded: true, run: false, result: "결과 자리에 22가 있다고 볼 수 없음", note: "Python 함수는 실제로 돌아 카운터가 1이 된다. 그 함수가 stream에 제출한 GPU 작업은 기록될 뿐 이 구간에서 실행되지 않는다." },
+  { label: "재생 1회", summary: "Python 0 · GPU 계산 4", python: "호출하지 않음", counter: 1, recorded: true, run: true, result: "Z = 22", note: "재생은 기록한 네 작업을 GPU에 다시 제출한다. Python 함수를 다시 호출하지 않으므로 카운터는 1에 머문다." },
+  { label: "재생 2회", summary: "카운터는 여전히 1", python: "호출하지 않음", counter: 1, recorded: true, run: true, result: "Z = 22", note: "재생을 몇 번 해도 CPU 쪽 카운터는 자동으로 다시 증가하지 않는다. 다시 일어나는 것은 기록한 네 GPU 계산이다." },
+  { label: "두 stream에 나눌 때", summary: "event로 합류", python: "", counter: 1, recorded: true, run: false, result: "", note: "네 연산을 두 stream에 나누더라도 앞 결과를 읽는 관계는 event 의존성으로 보존한다. event는 여기서 다른 stream의 앞 작업이 끝나기를 기다리게 하는 연결이다. 다른 stream이 event로 합류했다면 캡처 종료 전에 원래 stream으로 다시 연결한다. 앞 둘·뒤 둘로 나눈 것은 가정이다." },
 ] as const;
 
 function Row({ name, children }: { name: string; children: ReactNode }) {
@@ -87,8 +87,8 @@ export default function CaptureVsReplayViz() {
   return (
     <SceneShell
       eyebrow="캡처와 재생"
-      title="캡처에서는 Python이 돌고, 재생에서는 GPU 계산이 돕니다"
-      description="stream은 작업 제출 순서를 유지하는 줄이고, 이 줄을 캡처 상태로 두면 제출한 작업이 기록됩니다. A에 3이 있는 사례의 네 연산이며 함수 안의 Python 카운터를 한 번 증가시킨다고 가정합니다."
+      title="캡처에서는 Python이 돌고, 재생에서는 GPU 계산이 돈다"
+      description="stream은 작업 제출 순서를 유지하는 줄이고, 이 줄을 캡처 상태로 두면 제출한 작업이 기록된다. A에 3이 있는 사례의 네 연산이며, 함수 안의 Python 카운터를 한 번 증가시킨다고 가정한다."
       ariaLabel="캡처와 재생에서 Python, GPU 기록, GPU 계산이 각각 일어나는지 비교"
       scenes={SCENES}
       render={(active) => (

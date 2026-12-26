@@ -29,8 +29,8 @@ export default function AttentionPatternViz() {
           두 모델 모두 local에서 비용을 줄이고 global에서 문맥을 다시 섞는다
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          차이는 local/global 비율과 window 크기, KV head 구성입니다. 이 차이가
-          context가 길어질 때 cache 증가율을 바꿉니다.
+          차이는 local/global 비율과 window 크기, KV head 구성이다. 이 차이가
+          context가 길어질 때 cache 증가율을 바꾼다.
         </p>
       </figcaption>
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-2">

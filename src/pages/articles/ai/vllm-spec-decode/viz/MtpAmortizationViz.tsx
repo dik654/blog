@@ -35,7 +35,7 @@ export default function MtpAmortizationViz() {
         </div>
       </div>
       <div className="border-t bg-muted/20 px-5 py-4 text-sm leading-6 text-muted-foreground sm:px-7">
-        마지막 열은 weight traffic만 나눈 이상적 근사입니다. Draft·verification·KV·동기화 비용을 빼지 않았으므로 실제 speedup 표가 아닙니다.
+        마지막 열은 weight traffic만 나눈 이상적 근사다. Draft·verification·KV·동기화 비용을 빼지 않았으므로 실제 speedup 표가 아니다.
       </div>
     </figure>
   );

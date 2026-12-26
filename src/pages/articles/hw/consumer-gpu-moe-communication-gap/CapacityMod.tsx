@@ -6,6 +6,7 @@ export default function CapacityMod() {
   return (
     <section id="capacity-mod" data-calculation-explained className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">용량은 칩 수로, 대역폭은 버스 폭으로 정해진다</h2>
+      <div className="not-prose"><CapacityModViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3 id="stock-vs-clamshell" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">
           용량 = 채널 수 × 채널당 칩 수 × 칩 용량
@@ -44,7 +45,6 @@ export default function CapacityMod() {
         </p>
       </div>
 
-      <div className="not-prose"><CapacityModViz /></div>
 
       <TermBreakdown
         title="용량과 대역폭이 각각 무엇으로 정해지나"

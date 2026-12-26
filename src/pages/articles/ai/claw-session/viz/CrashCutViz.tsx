@@ -1,9 +1,9 @@
 import ClawSceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #conversation-runtime "Crash는 정확한 cut에서 분석합니다".
+ * 본문 대응: #conversation-runtime "Crash는 정확한 cut에서 분석한다".
  * Pinned run_turn 순서: user append → assistant(ToolUse) append → permission·tool 실행(effect) → ToolResult append.
- * 다섯 crash cut마다 session 기록 줄과 workspace 파일 상태가 어떻게 어긋나는지 보여 줍니다.
+ * 다섯 crash cut마다 session 기록 줄과 workspace 파일 상태가 어떻게 어긋나는지 보여 준다.
  */
 const EVENTS = [
   { name: "user", kind: "기록 추가", record: true },
@@ -27,27 +27,27 @@ const SCENES = [
   {
     label: "user 기록 전",
     summary: "session에 요청 없음",
-    note: "Session에는 요청이 없습니다. Client request ID가 없다면 사용자가 같은 요청을 재전송했는지 구분하기 어렵습니다.",
+    note: "Session에는 요청이 없다. Client request ID가 없다면 사용자가 같은 요청을 재전송했는지 구분하기 어렵다.",
   },
   {
     label: "user 기록 후 · assistant 전",
     summary: "요청 O · 응답 ?",
-    note: "요청은 저장됐지만 provider attempt가 끝났는지는 불명확합니다. 다시 시작한다면 새 attempt로 처리하고 이전 stream을 섞지 않습니다.",
+    note: "요청은 저장됐지만 provider attempt가 끝났는지는 불명확하다. 다시 시작한다면 새 attempt로 처리하고 이전 stream을 섞지 않는다.",
   },
   {
     label: "ToolUse 기록 후 · 실행 전",
     summary: "제안 O · 실행 X",
-    note: "Call 제안은 남았지만 실행은 시작되지 않았습니다. 파일은 그대로이므로 현재 policy로 다시 승인하고 precondition이 맞을 때만 실행합니다.",
+    note: "Call 제안은 남았지만 실행은 시작되지 않았다. 파일은 그대로이므로 현재 policy로 다시 승인하고 precondition이 맞을 때만 실행한다.",
   },
   {
     label: "실행 후 · ToolResult 전",
     summary: "기록과 파일이 어긋남",
-    note: "가장 위험한 자리입니다. 기록만 보면 결과가 없지만 파일은 이미 바뀌었을 수 있습니다. 기록만 믿고 다시 실행하면 같은 수정이 두 번 적용될 수 있어 digest·status 조회 없이 재실행하지 않습니다.",
+    note: "가장 위험한 자리다. 기록만 보면 결과가 없지만 파일은 이미 바뀌었을 수 있다. 기록만 믿고 다시 실행하면 같은 수정이 두 번 적용될 수 있어 digest·status 조회 없이 재실행하지 않는다.",
   },
   {
     label: "ToolResult 기록 후",
     summary: "call ↔ 결과 연결됨",
-    note: "Call과 결과의 대응은 복원할 수 있습니다. 다음 model attempt부터 이어 가되 그 결과가 충분한 receipt인지는 다시 확인합니다.",
+    note: "Call과 결과의 대응은 복원할 수 있다. 다음 model attempt부터 이어 가되 그 결과가 충분한 receipt인지는 다시 확인한다.",
   },
 ] as const;
 
@@ -55,8 +55,8 @@ export default function CrashCutViz() {
   return (
     <ClawSceneShell
       eyebrow="Crash cut"
-      title="같은 crash라도 어느 칸 사이에서 멈췄는지에 따라 남는 사실이 다릅니다"
-      description="위 줄은 pinned loop가 한 tool call을 처리하는 순서이고, 빨간 점선이 process가 멈춘 자리입니다. 가운데 줄은 session 파일에 남은 기록, 아래 줄은 workspace의 auth.ts입니다."
+      title="같은 crash라도 어느 칸 사이에서 멈췄는지에 따라 남는 사실이 다르다"
+      description="위 줄은 pinned loop가 한 tool call을 처리하는 순서이고, 빨간 점선이 process가 멈춘 자리다. 가운데 줄은 session 파일에 남은 기록, 아래 줄은 workspace의 auth.ts다."
       ariaLabel="user 기록, assistant(ToolUse) 기록, edit 실행, ToolResult 기록 사이 다섯 crash 지점에서 session 기록과 파일 상태 비교"
       scenes={SCENES}
       render={(active) => {

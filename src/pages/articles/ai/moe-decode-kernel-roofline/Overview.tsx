@@ -17,10 +17,7 @@ export default function Overview() {
       </div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          batch-1 autoregressive decode의 핵심 비용은 “GPU가 곱셈을 얼마나 많이
-          할 수 있는가”만이 아니다. token step마다 활성화된 weight를 얼마나 빨리
-          가져오는지, 그리고 main model을 한 번 실행해 몇 token을 확정하는지가
-          함께 throughput을 결정한다.
+          batch-1 autoregressive decode의 비용은 “GPU가 곱셈을 얼마나 많이 할 수 있는가”만으로 정해지지 않는다. token step마다 활성화된 weight를 얼마나 빨리 가져오느냐, main model을 한 번 실행해 몇 token을 확정하느냐가 함께 throughput을 가른다.
         </p>
         <ContentBoundary article="moe-decode-kernel-roofline" />
 
@@ -49,10 +46,10 @@ export default function Overview() {
           </section>
         </div>
         <p className="leading-7">
-          위 구성은 official model card·config와 NVIDIA 사양에서 가져온다.
+          위 구성은 official model card·config와 NVIDIA 사양에서 가져온 값이다.
           다음 절의 6.65GB/rank는{" "}
           <strong>계산 방식을 보이려는 설명용 가정</strong>이며 공식 모델
-          성능이나 어떤 B300 장비의 측정값이 아니다.
+          성능도, 어떤 B300 장비의 측정값도 아니다.
         </p>
 
         <div className="not-prose my-6">

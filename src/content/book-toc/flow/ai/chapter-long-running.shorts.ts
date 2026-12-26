@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 14장). 부 그림의 14장 칸(C1·R0) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const LONG_RUNNING_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-long-run",
   tag: "14장 계약",
   question: "언제 끝났다고 하나?",
-  scenes: [
+  scenes: ([
     {
       label: "넘침",
       title: "화면을 고쳐 달라는 말만으로는 끝이 없다",
@@ -58,5 +59,5 @@ export const LONG_RUNNING_FLOW_SHORT: ShortExplainerSpec = {
       narration: "수정본 v2를 두 폭에서 재고 그 결과를 실행 기록에 붙인다(가정). 통과하지 못하면 미완료로 남겨 넘긴다. 다음 장은 결과 검증이다.",
       mentions: ["실행 기록", "v2", "결과 검증"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("long-running")),
 };

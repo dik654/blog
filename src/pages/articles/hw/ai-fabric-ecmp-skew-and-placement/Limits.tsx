@@ -1,4 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import { ECMP_CHECKED_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -7,8 +9,9 @@ const PROSE =
 export default function Limits() {
   return (
     <>
-      <section id="sources" data-teach-level="7" className="scroll-mt-20">
+      <section id="unverified" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={ECMP_CHECKED_HEAD} />
         <div className={PROSE}>
           <p className="leading-7">
             사례의 문장과 수치는 2026-12-24에 공개 원문을 직접 열어 확인한 것이다. Meta의 학습 망 운영 논문, Alibaba의 학습 망 논문과 가상화 NIC 논문과 스토리지 운영 논문, Tencent의 학습 인프라 논문, ByteDance의 대규모 학습 논문, Microsoft Azure의 스토리지 RDMA 논문은 본문을 열어 해당 절을 읽었다.

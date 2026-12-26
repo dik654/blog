@@ -30,7 +30,7 @@ const SCENES = [
     gen: "1",
     states: ["queued", "live", "live", "live", "live"],
     late: null,
-    note: "Worker 하나가 돌고 있고 다음 job 하나가 대기열에 있다고 둡니다(가정). Worker는 child process를 띄웠고 임시 credential과 쓰기 가능한 workspace를 받았습니다.",
+    note: "Worker 하나가 돌고 있고 다음 job 하나가 대기열에 있다고 두자(가정). Worker는 child process를 띄웠고 임시 credential과 쓰기 가능한 workspace를 받았다.",
   },
   {
     label: "queue만 비운 취소",
@@ -38,7 +38,7 @@ const SCENES = [
     gen: "2",
     states: ["gone", "left", "left", "left", "left"],
     late: null,
-    note: "사용자가 목표를 바꿔 generation 2가 시작됐지만 queued job만 지웠습니다. 실행 중인 worker와 child process, 임시 credential, writable workspace는 그대로 남습니다. 본문이 “부족하다”고 한 상태입니다.",
+    note: "사용자가 목표를 바꿔 generation 2가 시작됐는데 queued job만 지웠다. 실행 중인 worker와 child process, 임시 credential, writable workspace는 그대로 남는다. 본문이 “부족하다”고 한 상태다.",
   },
   {
     label: "끝까지 전파한 취소",
@@ -46,7 +46,7 @@ const SCENES = [
     gen: "2",
     states: ["gone", "gone", "gone", "gone", "gone"],
     late: null,
-    note: "취소를 worker와 child process, 임시 credential, writable workspace까지 전파해 함께 회수합니다.",
+    note: "취소를 worker와 child process, 임시 credential, writable workspace까지 전파해 함께 회수한다.",
   },
   {
     label: "늦게 도착한 결과",
@@ -54,7 +54,7 @@ const SCENES = [
     gen: "2",
     states: ["gone", "gone", "gone", "gone", "gone"],
     late: "generation 1 표시가 붙은 결과가 뒤늦게 도착 → 현재 작업(generation 2)에 합치지 않음",
-    note: "취소 전에 출발한 결과가 나중에 도착할 수 있습니다. 결과에 붙은 generation ID가 현재 것과 다르면 현재 작업에 섞지 않습니다.",
+    note: "취소 전에 출발한 결과는 나중에 도착할 수 있다. 결과에 붙은 generation ID가 현재 것과 다르면 현재 작업에 섞지 않는다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -69,9 +69,9 @@ export default function CancellationPropagationViz() {
   return (
     <OrchestrationSceneShell
       eyebrow="취소 전파"
-      title="queue만 비운 취소와 끝까지 전파한 취소는 남는 자원이 다릅니다"
-      description="한 줄이 취소 때 회수해야 하는 자원 하나입니다. Generation ID는 지금 유효한 작업 세대를 구분하는 번호이며, 여기서는 목표가 바뀔 때 1에서 2로 올린다고 둡니다(가정)."
-      note="이 흐름은 본문이 제시하는 hardening 계약입니다. 고정 commit b71afdd…의 claw-analog agents runner가 durable cancellation을 구현했다는 뜻은 아닙니다."
+      title="queue만 비운 취소와 끝까지 전파한 취소는 남는 자원이 다르다"
+      description="한 줄이 취소 때 회수해야 하는 자원 하나다. Generation ID는 지금 유효한 작업 세대를 구분하는 번호이고, 여기서는 목표가 바뀔 때 1에서 2로 올린다고 둔다(가정)."
+      note="이 흐름은 본문이 제시하는 hardening 계약이다. 고정 commit b71afdd…의 claw-analog agents runner가 durable cancellation을 구현했다는 뜻은 아니다."
       ariaLabel="취소 전후 queued job, worker, child process, 임시 credential, writable workspace의 회수 여부와 늦게 도착한 결과 처리"
       scenes={SCENES}
       render={(active) => {

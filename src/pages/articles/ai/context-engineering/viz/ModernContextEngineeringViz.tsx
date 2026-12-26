@@ -125,13 +125,13 @@ export function InstructionBoundaryViz() {
   const mobile = useMobileDiagram();
   const labels = ["Instruction lane", "Untrusted data lane", "Runtime gate", "Effect receipt"];
   const notes = [
-    "Instruction은 원하는 행동을 설명하지만 권한을 만들지는 않습니다.",
-    "검색 문서 안의 명령문은 분석할 data이며 상위 instruction으로 승격하지 않습니다.",
-    "Schema·authorization·policy가 모두 통과할 때만 외부 tool effect를 허용합니다.",
-    "실행 뒤에는 destination·redaction·effect ID를 receipt로 남겨 다음 판단과 audit에 씁니다.",
+    "Instruction은 원하는 행동을 설명하지만 권한을 만들지는 않는다.",
+    "검색 문서 안의 명령문은 분석할 data이며 상위 instruction으로 승격하지 않는다.",
+    "Schema·authorization·policy가 모두 통과할 때만 외부 tool effect를 허용한다.",
+    "실행 뒤에는 destination·redaction·effect ID를 receipt로 남겨 다음 판단과 audit에 쓴다.",
   ];
   return (
-    <SceneFrame id="instruction-boundary-viz" eyebrow="Three lanes" title="설명·자료·강제를 서로 다른 lane에 둡니다" description="Prompt injection이 지나가도 runtime gate를 우회하지 못하는 구조입니다." labels={labels} notes={notes}>
+    <SceneFrame id="instruction-boundary-viz" eyebrow="Three lanes" title="설명·자료·강제는 서로 다른 lane에 둔다" description="Prompt injection이 지나가도 runtime gate를 우회하지 못하는 구조." labels={labels} notes={notes}>
       {(active) => (
         mobile ? (
           <svg viewBox="0 0 340 150" role="img" aria-label={labels[active]} className="block h-auto w-full">
@@ -270,16 +270,16 @@ export function ContextWindowViz() {
   const mobile = useMobileDiagram();
   const labels = ["Output reserve", "Source budget", "Position test", "Stable prefix cache"];
   const notes = [
-    "128k 중 답과 후속 tool call에 쓸 16k를 먼저 예약합니다.",
-    "sys 8k+task 4k+retrieval 40k+history 30k+tool 20k+output 16k=118k, headroom은 10k입니다.",
-    "118k 안에 들어와도 같은 evidence를 앞·가운데·끝에 놓아 실제 활용률을 따로 측정합니다.",
-    "Policy prefix cache hit는 계산 재사용일 뿐 revision·ACL·정답 품질의 증거가 아닙니다.",
+    "128k 중 답과 후속 tool call에 쓸 16k를 먼저 예약한다.",
+    "sys 8k+task 4k+retrieval 40k+history 30k+tool 20k+output 16k=118k, headroom은 10k다.",
+    "118k 안에 들어와도 같은 evidence를 앞·가운데·끝에 놓아 실제 활용률을 따로 잰다.",
+    "Policy prefix cache hit는 계산 재사용일 뿐 revision·ACL·정답 품질의 증거가 아니다.",
   ];
   const blocks = [
     ["sys", 72], ["task", 54], ["retrieval", 176], ["history", 128], ["tool", 92], ["output", 110],
   ] as const;
   return (
-    <SceneFrame id="context-window-viz" eyebrow="128K REQUEST LEDGER" title="118k 사용·10k 여유여도 utilization과 cache는 따로 검사합니다" description="정확한 token 장부, evidence 위치, stable prefix 계산 재사용을 한 요청에서 연결합니다." labels={labels} notes={notes}>
+    <SceneFrame id="context-window-viz" eyebrow="128K REQUEST LEDGER" title="118k를 쓰고 10k가 남아도 utilization과 cache는 따로 검사한다" description="정확한 token 장부, evidence 위치, stable prefix 계산 재사용을 한 요청에서 잇는다." labels={labels} notes={notes}>
       {(active) => (
         mobile ? (
           <svg viewBox="0 0 340 190" role="img" aria-label={labels[active]} className="block h-auto w-full">
@@ -331,7 +331,7 @@ export function ContextWindowViz() {
               return <g key={label}><rect x={x} y="0" width={width} height="44" fill={highlighted ? accent : "var(--muted-foreground)"} fillOpacity={highlighted ? 0.16 : 0.07} stroke={highlighted ? accent : border} strokeWidth="1.25" /><text x={x + width / 2} y="27" textAnchor="middle" className="fill-foreground text-[9px] font-bold">{label}</text></g>;
             })}
           </g>
-          <text x="35" y="124" className="fill-muted-foreground text-[10px]">budget 합이 128k 이하여도 evidence를 실제로 쓰는지는 별도 평가합니다.</text>
+          <text x="35" y="124" className="fill-muted-foreground text-[10px]">budget 합이 128k 이하여도 evidence를 실제로 쓰는지는 따로 평가한다.</text>
           <g opacity={active === 2 ? 1 : 0.48}>
             <path d="M52 248V162H438" fill="none" stroke={border} strokeWidth="1.25" /><path d="M60 180C126 157 157 165 216 221C275 270 342 201 424 174" fill="none" stroke={active === 2 ? accent : line} strokeWidth="1.25" />
             {[82,236,397].map((x, i) => <g key={x}><line x1={x} y1="162" x2={x} y2="248" stroke={border} strokeDasharray="3 5" /><text x={x} y="268" textAnchor="middle" className="fill-muted-foreground text-[9px]">{["front", "middle", "end"][i]}</text></g>)}

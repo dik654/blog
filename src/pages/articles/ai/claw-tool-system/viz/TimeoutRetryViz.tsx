@@ -14,11 +14,11 @@ const BRANCHES: readonly { tag: string; title: string; result: string; verdict: 
 ];
 
 const SCENES = [
-  { label: "Read가 timeout됐을 때", summary: "workspace 변경 없음", note: "Read는 workspace를 바꾸지 않으므로 같은 snapshot에서 횟수를 제한해 다시 시도할 수 있습니다." },
-  { label: "Edit를 그냥 반복하면", summary: "patch 적용 1회 → 2회", note: "Timeout은 effect가 없었다는 뜻이 아닙니다. 첫 시도가 이미 patch를 적용했는데 같은 call을 반복하면 같은 patch가 한 번 더 들어갈 수 있습니다." },
-  { label: "완료 여부가 모호할 때", summary: "조회 → 그 뒤 retry", note: "같은 idempotency key와 effect receipt로 기존 operation이 이미 끝났는지 먼저 조회합니다. Retry는 그 조회 뒤에만 합니다." },
-  { label: "일부만 쓰였을 때", summary: "partial_effect", note: "남은 diff를 먼저 기록하고, rollback 또는 사람 검토가 끝날 때까지 success로 commit하지 않습니다." },
-  { label: "늦게 도착한 result", summary: "attempt · generation 확인", note: "Executor는 cancellation을 child process에 전달하고 종료를 기다립니다. Deadline 뒤에 온 result도 버리지 않고, 어느 attempt와 generation의 결과인지 확인한 뒤 받아들입니다." },
+  { label: "Read가 timeout됐을 때", summary: "workspace 변경 없음", note: "Read는 workspace를 바꾸지 않으므로 같은 snapshot에서 횟수를 제한해 다시 시도할 수 있다." },
+  { label: "Edit를 그냥 반복하면", summary: "patch 적용 1회 → 2회", note: "Timeout은 effect가 없었다는 뜻이 아니다. 첫 시도가 이미 patch를 적용했는데 같은 call을 반복하면 같은 patch가 한 번 더 들어갈 수 있다." },
+  { label: "완료 여부가 모호할 때", summary: "조회 → 그 뒤 retry", note: "같은 idempotency key와 effect receipt로 기존 operation이 이미 끝났는지 먼저 조회한다. Retry는 그 조회 뒤에만 한다." },
+  { label: "일부만 쓰였을 때", summary: "partial_effect", note: "남은 diff를 먼저 기록하고, rollback 또는 사람 검토가 끝날 때까지 success로 commit하지 않는다." },
+  { label: "늦게 도착한 result", summary: "attempt · generation 확인", note: "Executor는 cancellation을 child process에 전달하고 종료를 기다린다. Deadline 뒤에 온 result도 버리지 않고, 어느 attempt와 generation의 결과인지 확인한 뒤 받아들인다." },
 ] as const;
 
 function Branch({ index, active }: { index: number; active: number }) {
@@ -45,8 +45,8 @@ export default function TimeoutRetryViz() {
   return (
     <ToolSceneShell
       eyebrow="Timeout 갈래"
-      title="Timeout 뒤에는 이미 생긴 effect부터 확인합니다"
-      description="Timeout은 결과가 제때 오지 않았다는 사실일 뿐입니다. Call이 read인지 edit인지, 이미 바뀐 것이 있는지에 따라 다음 행동이 갈립니다. Idempotency key는 같은 operation을 다시 보내도 한 번만 적용되게 묶는 식별자입니다."
+      title="Timeout 뒤에는 이미 생긴 effect부터 확인한다"
+      description="Timeout은 결과가 제때 오지 않았다는 사실일 뿐이다. Call이 read인지 edit인지, 이미 바뀐 것이 있는지에 따라 다음 행동이 갈린다. Idempotency key는 같은 operation을 다시 보내도 한 번만 적용되게 묶는 식별자다."
       ariaLabel="Read timeout, edit 반복, 모호한 완료, 일부 쓰기, 늦은 result의 다섯 갈래"
       scenes={SCENES}
       render={(active) => (

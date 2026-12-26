@@ -28,22 +28,22 @@ const SCENES = [
   {
     label: "Hook 설정",
     summary: "F = I_E ∧ I_M ∧ I_Q",
-    note: "세 gate는 서로 독립입니다. 언제(event), 어떤 대상(matcher), 어떤 argument(if)를 각각 따로 판정하고, 셋이 모두 1일 때만 block-rm.sh가 실행됩니다. 아래 세 입력은 모두 PreToolUse 시점에 들어온 tool call입니다.",
+    note: "세 gate는 서로 독립이다. 언제(event), 어떤 대상(matcher), 어떤 argument(if)를 각각 따로 판정하고, 셋이 모두 1일 때만 block-rm.sh가 실행된다. 아래 세 입력은 모두 PreToolUse 시점에 들어온 tool call이다.",
   },
   {
     label: "npm test",
     summary: "1 ∧ 1 ∧ 0 = 0",
-    note: "시점도 맞고 tool도 Bash지만 argument가 rm으로 시작하지 않아 if gate가 0입니다. F=0이므로 handler를 만들지 않습니다.",
+    note: "시점도 맞고 tool도 Bash지만 argument가 rm으로 시작하지 않아 if gate가 0이다. F=0이므로 handler를 만들지 않는다.",
   },
   {
     label: "rm -rf /tmp/build",
     summary: "1 ∧ 1 ∧ 1 = 1",
-    note: "세 gate가 모두 1입니다. 이 입력만 JSON input과 함께 block-rm.sh로 전달됩니다. 무엇을 결정할지는 이제 handler의 output에 달려 있습니다.",
+    note: "세 gate가 모두 1이다. 이 입력만 JSON input과 함께 block-rm.sh로 전달된다. 무엇을 결정할지는 이제 handler의 output에 달렸다.",
   },
   {
     label: "Edit tool call",
     summary: "1 ∧ 0 ∧ … = 0",
-    note: "Event는 PreToolUse로 맞지만 tool이 Bash가 아니라 matcher gate가 0입니다. 하나가 0이면 AND 결과는 if 값과 상관없이 0이라, Bash handler process는 만들어지지 않습니다.",
+    note: "Event는 PreToolUse로 맞지만 tool이 Bash가 아니라 matcher gate가 0이다. 하나가 0이면 AND 결과는 if 값과 상관없이 0이라, Bash handler process는 만들어지지 않는다.",
   },
 ] as const;
 
@@ -67,7 +67,7 @@ export default function GateResolutionViz() {
     <SceneShell
       eyebrow="Gate 세 개의 AND"
       title="같은 PreToolUse hook에 들어온 세 입력의 판정"
-      description="본문 예시 hook(PreToolUse · Bash · Bash(rm *) · block-rm.sh)에 세 tool call을 차례로 넣습니다. 1은 gate 통과, 0은 불일치입니다."
+      description="본문 예시 hook(PreToolUse · Bash · Bash(rm *) · block-rm.sh)에 세 tool call을 차례로 넣는다. 1은 gate 통과, 0은 불일치다."
       ariaLabel="Event, matcher, if gate를 AND로 묶어 handler 실행 여부를 정하는 세 가지 입력"
       scenes={SCENES}
       render={(active) => (

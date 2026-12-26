@@ -4,6 +4,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { RDMA_CONGESTION_SIGNALS_SHORT } from "./viz/signals.shorts";
 import { RDMA_RATE_VS_WINDOW_SHORT } from "./viz/dynamics.shorts";
+import { RDMA_KINDS_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,6 +15,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. ECN 표시 수, CNP 수, PAUSE 수, 재전송 수는 각각 무엇을 알려 주나</h2>
+        <ShortExplainer spec={RDMA_CONGESTION_SIGNALS_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 학습이 느려져 RoCE 망의 대시보드를 열었다고 해 보자. 스위치 포트마다 ECN 표시 수가 있고, NIC마다 CNP 수와 재전송 수가 있고, PAUSE를 받은 횟수도 있다. 숫자는 많은데 어느 것이 원인이고 어느 것이 증상인지 구분이 서지 않는다.
@@ -29,7 +31,6 @@ export default function Opening() {
             <Link to="/cs/gpu/roce-congestion-host-vs-switch#ecn-dcqcn">RoCE 혼잡 제어: 스위치가 멈추게 할까, 서버가 덜 보낼까</Link>에서 다뤘으므로 여기서는 되풀이하지 않는다.
           </p>
         </div>
-        <ShortExplainer spec={RDMA_CONGESTION_SIGNALS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그림의 핵심은 두 가지다. 신호가 정밀할수록 보내는 NIC가 한 번에 정확히 맞출 수 있지만 그만큼 스위치와 NIC를 더 바꿔야 하고, 신호를 아무리 잘 받아도 큐가 넘치는 순간은 오기 때문에 손실을 견디는 전송이 따로 필요하다.
@@ -43,6 +44,7 @@ export default function Opening() {
 
       <section id="signal-kinds" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 같은 큐 쌓임이 표시, 지연, 측정값, 손실이라는 네 모양으로 전해진다</h2>
+        <ShortExplainer spec={RDMA_KINDS_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             네 신호를 가르는 첫 기준은 정보의 양이다. 표시는 패킷마다 있다 없다 한 비트이고, 왕복 시간은 마이크로초 단위의 연속값이며, 스위치 측정값은 큐 길이와 보낸 바이트 같은 구체적인 숫자이고, 손실은 어떤 번호가 사라졌다는 사건 하나다.

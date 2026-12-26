@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
     x: "A",
     r: false,
     copyArrow: false,
-    note: "캡처는 네 작업의 순서와 함께 읽을 자리와 쓸 자리를 남깁니다. 첫 작업은 A에서 읽고 마지막 작업은 Z에 씁니다. 이 순간 A에는 3이 있습니다.",
+    note: "캡처는 네 작업의 순서와 함께 읽을 자리와 쓸 자리를 남긴다. 첫 작업은 A에서 읽고 마지막 작업은 Z에 쓴다. 이 순간 A에는 3이 있다.",
   },
   {
     label: "재생 · Z = 22",
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
     x: "A",
     r: true,
     copyArrow: false,
-    note: "재생하면 기록한 순서대로 A → t1 → t2 → t3 → Z에 4·8·11·22를 씁니다. r은 Z를 가리키는 참조라서 지금 22를 봅니다.",
+    note: "재생하면 기록한 순서대로 A → t1 → t2 → t3 → Z에 4·8·11·22를 쓴다. r은 Z를 가리키는 참조라서 지금 22를 본다.",
   },
   {
     label: "x = B(5) 후 재생",
@@ -62,7 +62,7 @@ const SCENES: readonly Scene[] = [
     x: "B",
     r: true,
     copyArrow: false,
-    note: "Python 이름 x를 새 자리 B(값 5)에 붙여도 기록된 첫 작업은 여전히 A를 읽습니다. 재생 결과는 그대로 22입니다.",
+    note: "Python 이름 x를 새 자리 B(값 5)에 붙여도 기록된 첫 작업은 여전히 A를 읽는다. 재생 결과는 그대로 22다.",
   },
   {
     label: "A.copy_(5) 후 재생",
@@ -73,7 +73,7 @@ const SCENES: readonly Scene[] = [
     x: "A",
     r: true,
     copyArrow: true,
-    note: "B의 5를 기록된 자리 A에 복사한 뒤 재생하면 같은 네 작업이 6·12·15·30을 씁니다. 주소를 바꾼 것이 아니라 A의 내용을 바꿨습니다.",
+    note: "B의 5를 기록된 자리 A에 복사한 뒤 재생하면 같은 네 작업이 6·12·15·30을 쓴다. 주소를 바꾼 것이 아니라 A의 내용을 바꿨다.",
   },
   {
     label: "덮어쓴 Z와 보관",
@@ -84,7 +84,7 @@ const SCENES: readonly Scene[] = [
     x: "A",
     r: true,
     copyArrow: false,
-    note: "재생이 Z에 30을 쓰면 r이 보던 22도 30으로 바뀝니다. 22를 남기려면 다음 재생 전에 다른 자리로 복사해 두어야 하고 그 복사 비용도 듭니다.",
+    note: "재생이 Z에 30을 쓰면 r이 보던 22도 30으로 바뀐다. 22를 남기려면 다음 재생 전에 다른 자리로 복사해 두어야 하고 그 복사 비용도 든다.",
   },
 ];
 
@@ -118,9 +118,9 @@ export default function StaticAddressReplayViz() {
   return (
     <VizFrame
       eyebrow="Static address replay"
-      title="재생은 기록한 자리에서 읽고 쓰므로 새 입력은 그 자리에 복사합니다"
-      description="위 줄은 캡처한 작업 네 개와 각 작업이 읽고 쓰는 자리, 아래 줄은 그 자리의 실제 값입니다. x와 r은 Python 코드가 붙인 이름입니다."
-      note="A·t1·t2·t3·Z·B는 실제 가상 주소를 대신하는 표지이고 값은 본문 사례입니다. 복사가 재생보다 먼저 끝난다고 가정합니다."
+      title="재생은 기록한 자리에서 읽고 쓰므로 새 입력은 그 자리에 복사한다"
+      description="위 줄은 캡처한 작업 네 개와 각 작업이 읽고 쓰는 자리, 아래 줄은 그 자리의 실제 값이다. x와 r은 Python 코드가 붙인 이름이다."
+      note="A·t1·t2·t3·Z·B는 실제 가상 주소를 대신하는 표지이고 값은 본문 사례다. 복사가 재생보다 먼저 끝난다고 가정한다."
     >
       <div
         id={scenes.playbackId}

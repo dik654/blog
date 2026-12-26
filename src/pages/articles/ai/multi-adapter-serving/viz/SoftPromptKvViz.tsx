@@ -22,21 +22,21 @@ const STATES: readonly { bars: Bar[]; note: string }[] = [
       { label: "embedding 표 20행", mib: 0.15625, color: "#64748b" },
       { label: "요청 1개의 가상 token KV", mib: 2.5, color: "#d97706" },
     ],
-    note: "표는 20×4,096×2 byte=160 KiB뿐입니다. 하지만 가상 token 20개는 진짜 입력처럼 32층 전부의 K·V를 남겨 요청 하나에 2.5 MiB를 씁니다.",
+    note: "표는 20×4,096×2 byte=160 KiB뿐이다. 하지만 가상 token 20개는 진짜 입력처럼 32층 전부의 K·V를 남겨 요청 하나에 2.5 MiB를 쓴다.",
   },
   {
     bars: [
       { label: "embedding 표 20행", mib: 0.15625, color: "#64748b" },
       { label: "요청 100개, 공유 없음", mib: 250, color: "#d97706" },
     ],
-    note: "같은 soft prompt를 쓰는 요청 100개가 동시에 돌고 앞부분을 공유하지 않으면 2.5 MiB×100=250 MiB입니다. 표는 한 벌이어도 KV는 요청 수만큼 늘어납니다.",
+    note: "같은 soft prompt를 쓰는 요청 100개가 동시에 돌고 앞부분을 공유하지 않으면 2.5 MiB×100=250 MiB다. 표는 한 벌이어도 KV는 요청 수만큼 늘어난다.",
   },
   {
     bars: [
       { label: "embedding 표 20행", mib: 0.15625, color: "#64748b" },
       { label: "요청 100개, 앞 20칸 공유", mib: 2.5, color: "#d97706" },
     ],
-    note: "soft prompt가 입력 맨 앞에 있고 prefix cache가 같은 표를 같은 key로 알아보면 앞 20칸의 KV는 한 벌만 남깁니다. key 조건은 13절에서 봅니다.",
+    note: "soft prompt가 입력 맨 앞에 있고 prefix cache가 같은 표를 같은 key로 알아보면 앞 20칸의 KV는 한 벌만 남는다. key 조건은 13절에서 본다.",
   },
   {
     bars: [
@@ -44,7 +44,7 @@ const STATES: readonly { bars: Bar[]; note: string }[] = [
       { label: "soft prompt KV, 요청 10개", mib: 25, color: "#d97706" },
       { label: "soft prompt KV, 요청 11개", mib: 27.5, color: "#d97706" },
     ],
-    note: "공유하지 않을 때 26÷2.5=10.4이므로 같은 task 요청이 11개 이상 동시에 돌면 soft prompt 쪽 KV가 LoRA 가중치보다 커집니다.",
+    note: "공유하지 않을 때 26÷2.5=10.4이므로 같은 task 요청이 11개 이상 동시에 돌면 soft prompt 쪽 KV가 LoRA 가중치보다 커진다.",
   },
 ];
 
@@ -57,9 +57,9 @@ export default function SoftPromptKvViz() {
   return (
     <VizFrame
       eyebrow="Soft prompt cost"
-      title="soft prompt는 표가 작아도 요청마다 KV를 씁니다"
-      description="막대는 MiB입니다. 1~3장면은 260 MiB, 4장면은 30 MiB를 가득 찬 길이로 둡니다."
-      note="한 token의 KV 128 KiB는 32층·KV head 8·head 128·BF16 가정에서 나옵니다. text 입력의 KV는 두 방식에 같으므로 빼고 셉니다."
+      title="soft prompt는 표가 작아도 요청마다 KV를 쓴다"
+      description="막대는 MiB다. 1~3장면은 260 MiB, 4장면은 30 MiB를 가득 찬 길이로 둔다."
+      note="한 token의 KV 128 KiB는 32층·KV head 8·head 128·BF16 가정에서 나온다. text 입력의 KV는 두 방식에 같으므로 빼고 센다."
     >
       <div
         id={scenes.playbackId}

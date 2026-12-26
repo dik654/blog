@@ -29,17 +29,17 @@ const A: Lane = { name: "A · 앞 2자리 보유", hit: 2, parts: [{ kind: "wait
 const B: Lane = { name: "B · 기록 없음", hit: 0, parts: [{ kind: "wait", ms: 0.5 }, { kind: "compute", ms: 4 }] };
 
 const SCENES: readonly Scene[] = [
-  { label: "A · 기록 재사용", lanes: [A], note: "A는 앞 두 자리의 기록을 이미 갖고 있어 두 자리만 새로 계산합니다. 하지만 앞선 작업 때문에 3 ms를 기다려 5 ms에 준비됩니다." },
-  { label: "B · 새로 계산", lanes: [A, B], note: "B는 기록이 없어 네 자리를 모두 계산하지만 0.5 ms만 기다립니다. 4.5 ms에 준비되어 기록을 가진 A보다 빠릅니다." },
+  { label: "A · 기록 재사용", lanes: [A], note: "A는 앞 두 자리의 기록을 이미 갖고 있어 두 자리만 새로 계산한다. 하지만 앞선 작업 때문에 3 ms를 기다려 5 ms에 준비된다." },
+  { label: "B · 새로 계산", lanes: [A, B], note: "B는 기록이 없어 네 자리를 모두 계산하지만 0.5 ms만 기다린다. 4.5 ms에 준비되어 기록을 가진 A보다 빠르다." },
   {
     label: "B · 기록 가져오기 1 ms",
     lanes: [A, B, { name: "B · A의 2자리 가져옴", hit: 2, parts: [{ kind: "fetch", ms: 1 }, { kind: "wait", ms: 0.5 }, { kind: "compute", ms: 2 }] }],
-    note: "B가 A의 두 자리 기록 64B를 가져오는 데 1 ms가 든다면 1 + 0.5 + 2 = 3.5 ms로 셋 중 가장 빠릅니다. Mooncake의 비교식이 이 세 항을 더합니다.",
+    note: "B가 A의 두 자리 기록 64B를 가져오는 데 1 ms가 든다면 1 + 0.5 + 2 = 3.5 ms로 셋 중 가장 빠르다. Mooncake의 비교식이 이 세 항을 더한다.",
   },
   {
     label: "B · 기록 가져오기 3 ms",
     lanes: [A, B, { name: "B · A의 2자리 가져옴", hit: 2, parts: [{ kind: "fetch", ms: 3 }, { kind: "wait", ms: 0.5 }, { kind: "compute", ms: 2 }] }],
-    note: "가져오는 비용이 3 ms라면 5.5 ms가 되어 B에서 네 자리를 새로 계산하는 4.5 ms보다 늦습니다. 기록 재사용이 언제나 이득은 아닙니다.",
+    note: "가져오는 비용이 3 ms라면 5.5 ms가 되어 B에서 네 자리를 새로 계산하는 4.5 ms보다 늦다. 기록 재사용이 언제나 이득은 아닌 셈이다.",
   },
 ];
 
@@ -59,9 +59,9 @@ export default function CacheVsQueueRouteViz() {
   return (
     <VizFrame
       eyebrow="Cache hit vs queue"
-      title="기록을 가진 서버라도 오래 기다리면 빈 서버가 먼저 준비됩니다"
-      description="한 줄이 한 후보이고 칸 하나가 0.5 ms입니다. 보라 칸은 기록을 가져오는 전송, 회색 칸은 대기, 파란 칸은 새로 계산하는 시간(자리당 1 ms)입니다. 왼쪽 네 칸은 입력 네 자리 중 이미 가진 기록입니다."
-      note="자리당 1 ms, 대기 3 ms·0.5 ms, 가져오기 1 ms·3 ms는 본문의 비교용 가정이며 TTFT 측정값이 아닙니다."
+      title="기록을 가진 서버라도 오래 기다리면 빈 서버가 먼저 준비된다"
+      description="한 줄이 한 후보이고 칸 하나가 0.5 ms다. 보라 칸은 기록을 가져오는 전송, 회색 칸은 대기, 파란 칸은 새로 계산하는 시간(자리당 1 ms)이다. 왼쪽 네 칸은 입력 네 자리 중 이미 가진 기록이다."
+      note="자리당 1 ms, 대기 3 ms·0.5 ms, 가져오기 1 ms·3 ms는 본문의 비교용 가정이며 TTFT 측정값이 아니다."
     >
       <div
         id={scenes.playbackId}

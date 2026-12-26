@@ -13,13 +13,13 @@ const SCENES = [
     label: "노드 1대",
     summary: "기록 자리 96 GB",
     nodes: 1,
-    note: `K2.5 가중치 ${WEIGHT_GB}GB를 올리면 노드의 ${NODE_GB}GB 가운데 ${(NODE_GB - WEIGHT_GB).toFixed(1)}GB가 기록 자리입니다. token 하나를 만들 때 이 노드가 61층의 가중치를 혼자 읽습니다.`,
+    note: `K2.5 가중치 ${WEIGHT_GB}GB를 올리면 노드의 ${NODE_GB}GB 가운데 ${(NODE_GB - WEIGHT_GB).toFixed(1)}GB가 기록 자리다. token 하나를 만들 때 이 노드가 61층의 가중치를 혼자 읽는다.`,
   },
   {
     label: "노드 2대, 경계 하나",
     summary: `기록 자리 ${(2 * NODE_GB - WEIGHT_GB).toFixed(1)} GB · 요청 하나의 속도는 오르지 않음`,
     nodes: 2,
-    note: `가중치는 여전히 한 벌이라 늘어난 ${NODE_GB}GB가 모두 기록 자리가 되어 ${(2 * NODE_GB - WEIGHT_GB).toFixed(1)}GB입니다. 그런데 한 token의 층들을 앞 노드와 뒤 노드가 차례로 처리하므로, 노드마다 읽는 가중치가 절반이 되는 대신 두 번 기다리고 경계 왕복 하나가 더해집니다. 그래서 요청 하나의 속도는 오르지 않습니다.`,
+    note: `가중치는 여전히 한 벌이라 늘어난 ${NODE_GB}GB가 모두 기록 자리가 되어 ${(2 * NODE_GB - WEIGHT_GB).toFixed(1)}GB다. 그런데 한 token의 층들을 앞 노드와 뒤 노드가 차례로 처리하므로, 노드마다 읽는 가중치가 절반이 되는 대신 두 번 기다리고 경계 왕복 하나가 더해진다. 그래서 요청 하나의 속도는 오르지 않는다.`,
   },
 ] as const;
 
@@ -54,9 +54,9 @@ export default function TwoNodePpViz() {
   return (
     <SceneShell
       eyebrow="Pipeline boundary between nodes"
-      title="노드를 붙이면 기록 자리는 늘고 요청 하나의 속도는 그대로입니다"
-      description="위 막대는 노드 하나의 691.2GB(GB 단위)를 가중치와 기록 자리(초록)로 나눈 것이고, 아래 띠는 요청 하나가 token 하나를 만드는 동안의 순서입니다. Kimi K2.5 기준입니다."
-      note="PP 경계에서 층을 두 노드가 절반씩 맡는다고 두고 그렸습니다(가정). 아래 띠의 길이는 읽는 가중치 양에 비례한 상대값이고, 경계 왕복의 길이는 재지 않아 눈금 밖 표시로만 둡니다."
+      title="노드를 붙이면 기록 자리는 늘고 요청 하나의 속도는 그대로다"
+      description="위 막대는 노드 하나의 691.2GB(GB 단위)를 가중치와 기록 자리(초록)로 나눈 것이고, 아래 띠는 요청 하나가 token 하나를 만드는 동안의 순서다. Kimi K2.5 기준이다."
+      note="PP 경계에서 층을 두 노드가 절반씩 맡는다고 두고 그렸다(가정). 아래 띠의 길이는 읽는 가중치 양에 비례한 상대값이고, 경계 왕복의 길이는 재지 않아 눈금 밖 표시로만 둔다."
       ariaLabel="노드 1대와 노드 2대 PP에서 Kimi K2.5의 기록 자리와 token 하나의 처리 순서"
       scenes={SCENES}
       render={(active) => {
@@ -97,10 +97,10 @@ export default function TwoNodePpViz() {
               <p className="text-xs leading-5 text-muted-foreground sm:text-sm">
                 {two ? (
                   <>
-                    절반씩 읽는 두 구간을 <strong>차례로</strong> 지나고, 가운데 <span style={{ color: HOP }} className="font-semibold">⇄ 경계 왕복</span>이 하나 더해집니다. 경계를 넘는 것은 token당 hidden 벡터 14,336 byte입니다.
+                    절반씩 읽는 두 구간을 <strong>차례로</strong> 지나고, 가운데 <span style={{ color: HOP }} className="font-semibold">⇄ 경계 왕복</span>이 하나 더해진다. 경계를 넘는 것은 token당 hidden 벡터 14,336 byte다.
                   </>
                 ) : (
-                  <>한 노드가 61층의 가중치를 모두 읽고 나서 token 하나가 나옵니다.</>
+                  <>한 노드가 61층의 가중치를 모두 읽고 나서 token 하나가 나온다.</>
                 )}
               </p>
             </div>

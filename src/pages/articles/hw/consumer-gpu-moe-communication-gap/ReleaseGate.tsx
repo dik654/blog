@@ -5,6 +5,7 @@ export default function ReleaseGate() {
   return (
     <section id="release-gate" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">라이선스, 용량, 경로, SLO 순서로 출시 여부를 결정한다</h2>
+      <div className="not-prose"><ReleaseGateViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           성능을 재기 전에 먼저 “이 카드를 이 용도로 써도 되는가?”를 묻는다. GeForce 드라이버 라이선스(2025년 2월 25일판) 2.8조는 이 드라이버가 데이터센터 배포용으로 허락되지 않았다고 적고 2.7조는 이 소프트웨어로 상업 호스팅 서비스를 제공하는 것을 막는다. 외부 고객에게 유료로 LLM을 서빙하는 일은 여기에 바로 걸린다. 소비자 카드는 GeForce 드라이버로 돌기 때문에 이 조항을 피할 근거가 없다고 본다(해석).
@@ -33,7 +34,6 @@ export default function ReleaseGate() {
           </p>
         </div>
       </div>
-      <div className="not-prose"><ReleaseGateViz /></div>
     </section>
   );
 }

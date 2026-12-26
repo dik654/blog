@@ -35,34 +35,34 @@ export default function EnforcerViz() {
   return (
     <PermissionFrame
       label="ENFORCEMENT CHOKE POINT"
-      title="정책 판정과 같은 action identity가 확인돼야 executor 경계가 열립니다"
-      description="모델은 auth.ts edit를 제안하고 host는 canonical action을 판정합니다. Deny·Unknown은 파일 effect 전에 끝나며 Prompt·Allow도 실행 직전 identity를 다시 확인합니다."
-      note="Policy Allow는 실행을 시도할 수 있다는 host 결정일 뿐 성공 결과가 아닙니다. Filesystem API·sandbox·OS permission은 독립적으로 거부할 수 있고, 그 executor result는 permission decision과 따로 기록합니다."
+      title="정책 판정과 같은 action identity가 확인돼야 executor 경계가 열린다"
+      description="모델은 auth.ts edit를 제안하고 host는 canonical action을 판정한다. Deny·Unknown은 파일 effect 전에 끝나며, Prompt·Allow도 실행 직전 identity를 다시 확인한다."
+      note="Policy Allow는 실행을 시도할 수 있다는 host 결정일 뿐 성공 결과가 아니다. Filesystem API·sandbox·OS permission은 독립적으로 거부할 수 있고, 그 executor result는 permission decision과 따로 기록한다."
     >
       <PermissionSteps
         items={[
           {
             label: "PROPOSE · MODEL",
             title: "edit_file(auth.ts)",
-            body: "모델은 validated 후보 arguments를 제안할 뿐 executor handle이나 실행 authority를 소유하지 않습니다.",
+            body: "모델은 validated 후보 arguments를 제안할 뿐 executor handle이나 실행 authority를 소유하지 않는다.",
             tone: "slate",
           },
           {
             label: "BIND · HOST",
             title: "Canonical action digest",
-            body: "Actor·session·tool generation·canonical path·patch·write effect를 하나의 identity로 묶습니다.",
+            body: "Actor·session·tool generation·canonical path·patch·write effect를 하나의 identity로 묶는다.",
             tone: "blue",
           },
           {
             label: "DECIDE · HOST",
             title: "Mode · policy · hook",
-            body: "Authority ceiling을 보존하고 적용 rule과 scoped approval을 결합해 outcome과 이유를 만듭니다.",
+            body: "Authority ceiling을 보존하고 적용 rule과 scoped approval을 결합해 outcome과 이유를 만든다.",
             tone: "violet",
           },
           {
             label: "RECHECK · EXECUTOR",
             title: "Same input, current resource",
-            body: "Approval 뒤 arguments나 symlink·repository head가 바뀌면 decision을 폐기하고 실행하지 않습니다.",
+            body: "Approval 뒤 arguments나 symlink·repository head가 바뀌면 decision을 폐기하고 실행하지 않는다.",
             tone: "emerald",
           },
         ]}
@@ -100,28 +100,18 @@ export default function EnforcerViz() {
             <p className="text-[11px] font-bold tracking-wide text-primary">
               EFFECT RECEIPT
             </p>
-            <p className="mt-2 break-words text-xs leading-5 text-muted-foreground">
-              Decision ID와 action digest를 edit attempt, before/after
-              identity와 executor result에 연결합니다.
-            </p>
+            <p className="mt-2 break-words text-xs leading-5 text-muted-foreground">Decision ID와 action digest를 edit attempt, before/after identity와 executor result에 연결한다.</p>
           </div>
           <div className="min-w-0 border-t border-border/70 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
             <p className="text-[11px] font-bold tracking-wide text-primary">
               NEXT ACTION
             </p>
-            <p className="mt-2 break-words text-xs leading-5 text-muted-foreground">
-              Edit receipt가 생긴 뒤의 deterministic login test는 새 action
-              digest로 같은 enforcer를 다시 통과합니다.
-            </p>
+            <p className="mt-2 break-words text-xs leading-5 text-muted-foreground">Edit receipt가 생긴 뒤의 deterministic login test는 새 action digest로 같은 enforcer를 다시 통과한다.</p>
           </div>
         </div>
       </section>
 
-      <PermissionRule>
-        Deny와 Unknown에서도 “실행하지 않았다”는 decision evidence가 남아야
-        합니다. 허용된 call만 기록하면 우회 시도, 반복된 policy mismatch와
-        fail-closed 동작을 검증할 수 없습니다.
-      </PermissionRule>
+      <PermissionRule>Deny와 Unknown에서도 “실행하지 않았다”는 decision evidence가 남아야 한다. 허용된 call만 기록하면 우회 시도, 반복된 policy mismatch와 fail-closed 동작을 검증할 수 없다.</PermissionRule>
     </PermissionFrame>
   );
 }

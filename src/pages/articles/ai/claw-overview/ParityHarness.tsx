@@ -4,11 +4,11 @@ import SseFlowViz from "./viz/SseFlowViz";
 import ParityPipelineViz from "./viz/ParityPipelineViz";
 
 const LOGIN_FIXTURE = [
-  ["Arrange", "고정 workspace에 failing login test, source file과 before hash를 준비합니다."],
-  ["Script", "mock provider가 read→edit→test tool call과 마지막 설명을 정해진 SSE frame으로 보냅니다."],
-  ["Enforce", "registry와 permission decision을 기록하고 denied case에서는 executor가 호출되지 않았음을 확인합니다."],
-  ["Assert effect", "허용 case의 diff가 예상 범위인지, test exit code와 receipt가 완료 조건을 만족하는지 검사합니다."],
-  ["Assert state", "tool result·test evidence·final response가 올바른 순서로 session에 commit됐는지 확인합니다."],
+  ["Arrange", "고정 workspace에 failing login test, source file, before hash를 준비한다."],
+  ["Script", "mock provider가 read→edit→test tool call과 마지막 설명을 정해 둔 SSE frame으로 보낸다."],
+  ["Enforce", "registry와 permission decision을 기록하고, denied case에서는 executor가 호출되지 않았는지 확인한다."],
+  ["Assert effect", "허용 case의 diff가 예상 범위인지, test exit code와 receipt가 완료 조건을 채우는지 검사한다."],
+  ["Assert state", "tool result·test evidence·final response가 올바른 순서로 session에 commit됐는지 확인한다."],
 ] as const;
 
 const TEST_LAYERS = [
@@ -76,36 +76,41 @@ const FAILURE_INJECTIONS = [
     exit: "needs-review",
   },
 ] as const;
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { PARITY_HEAD_SHORT } from "./viz/sectionHeads.shorts";
 
 export default function ParityHarness() {
   return (
     <section id="parity-harness" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Deterministic parity는 실행 계약을 고정하지만 답의 품질 전체를 증명하지는 않습니다
+        Deterministic parity는 실행 계약을 고정할 뿐 답의 품질 전체를 증명하지 않는다
       </h2>
 
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>
-          Deterministic harness는 같은 input에 같은 provider frame, 같은 tool result, 같은 clock·ID를 공급합니다. 실행할 때마다 같은
-          관찰이 나오는 test 환경입니다. Network와 live model의 변동을 제거하므로 provider stream parser, tool roundtrip,
-          permission, session transition의 회귀를 정확히 재현할 수 있습니다.
-        </p>
-        <p>
-          하지만 “두 실행 trace가 같다”와 “login bug를 올바르게 고쳤다”는 다른 질문입니다. 전자는 정해 둔 contract의 deterministic
-          equivalence이고 후자는 unseen login condition, 보안, 유지보수성, user intent까지 보는 semantic quality입니다. Harness가
-          scripted patch 하나만 기대한다면 엉뚱한 hard-coded fix도 parity를 통과할 수 있습니다.
-        </p>
+      <div className="not-prose my-8">
+        <ShortExplainer spec={PARITY_HEAD_SHORT} />
       </div>
 
-      <div className="not-prose my-8 min-w-0">
+      <div className="not-prose mb-8 min-w-0">
         <ParityHarnessViz />
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>로그인 버그를 하나의 acceptance fixture로 고정합니다</h3>
         <p>
-          아래는 현재 repository에 동일한 이름으로 들어 있다고 주장하는 기존 scenario가 아니라 공개 mock harness의 메커니즘으로 고정 사례를 검증할 때 추가할
-          설계입니다. Fixture는 model이 낼 법한 답을 흉내 내는 데서 끝나지 않고 host가 지켜야 할 precondition과 artifact를 포함해야 합니다.
+          Deterministic harness는 같은 input에 같은 provider frame, 같은 tool result, 같은 clock·ID를 넣어 주는, 실행할 때마다 같은 관찰이 나오는 test 환경이다. Network와 live model의 변동을 걷어 내므로 provider stream parser, tool roundtrip, permission, session transition의 회귀를 정확히 재현할 수 있다.
+        </p>
+        <p>
+          그런데 “두 실행 trace가 같다”와 “login bug를 올바르게 고쳤다”는 다른 질문이다. 앞의 것은 정해 둔 contract의 deterministic equivalence이고, 뒤의 것은 unseen login condition, 보안, 유지보수성, user intent까지 보는 semantic quality다.
+        </p>
+        <p>
+          Harness가 scripted patch 하나만 기대한다면 엉뚱한 hard-coded fix도 parity를 통과할 수 있다.
+        </p>
+      </div>
+
+
+      <div className="prose prose-neutral max-w-none dark:prose-invert">
+        <h3>로그인 버그를 acceptance fixture 하나로 고정한다</h3>
+        <p>
+          아래는 현재 repository에 같은 이름의 scenario가 이미 있다는 주장이 아니라, 공개 mock harness의 메커니즘으로 고정 사례를 검증할 때 추가할 설계다. Fixture는 model이 낼 법한 답을 흉내 내는 데서 끝나지 않고 host가 지켜야 할 precondition과 artifact까지 담아야 한다.
         </p>
       </div>
 
@@ -121,23 +126,18 @@ export default function ParityHarness() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          성공 case만 두면 permission과 rollback 경계를 검증할 수 없습니다. 같은
-          fixture를 <code>workspace-write</code> 허용과 read-only 거부로 나누고,
-          거부 case에서는 file hash, process start count와 session exit state가
-          변하지 않았는지 검사합니다. Test가 실패하는 variant에서는 edit가
-          있었더라도 final response가 “완료”가 아니라 failed 또는 needs-review로
-          끝나야 합니다. Write 도중 일부 byte만 반영되는 partial-write variant도
-          넣어 원본 보존 또는 명시적 rollback 상태를 검사합니다.
+          성공 case만 두면 permission과 rollback 경계를 검증할 수 없다. 같은 fixture를 <code>workspace-write</code> 허용과 read-only 거부로 나누고, 거부 case에서는 file hash, process start count, session exit state가 변하지 않았는지 검사한다.
+        </p>
+        <p>
+          Test가 실패하는 variant라면 edit가 있었더라도 final response는 “완료”가 아니라 failed 또는 needs-review로 끝나야 한다. Write 도중 일부 byte만 반영되는 partial-write variant도 넣어 원본이 보존되거나 rollback 상태가 명시되는지 검사한다.
         </p>
 
-        <h3>SSE는 token 문자열이 아니라 순서가 있는 protocol입니다</h3>
+        <h3>SSE는 token 문자열이 아니라 순서가 있는 protocol이다</h3>
         <p>
-          Server-Sent Events(SSE)는 server가 HTTP connection 위로 여러 event를
-          순서대로 밀어 보내는 형식입니다. Text response라면 message와 content
-          block의 시작·delta·종료를 조립하고, tool call이라면 여러
-          <code>input_json_delta</code> 조각을 모은 뒤 block이 완성됐을 때 한 번만
-          JSON으로 parse해야 합니다. 중간 조각을 곧바로 실행하면 incomplete input이
-          side effect로 이어질 수 있습니다.
+          Server-Sent Events(SSE)는 server가 HTTP connection 위로 여러 event를 순서대로 밀어 보내는 형식이다.
+        </p>
+        <p>
+          Text response라면 message와 content block의 시작·delta·종료를 조립하면 되고, tool call이라면 여러 <code>input_json_delta</code> 조각을 모았다가 block이 완성됐을 때 한 번만 JSON으로 parse해야 한다. 중간 조각을 곧바로 실행하면 incomplete input이 side effect로 번질 수 있다.
         </p>
       </div>
 
@@ -147,10 +147,10 @@ export default function ParityHarness() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Failure fixture에는 block 종료 전 disconnect, 잘못된 JSON, 뒤섞인 block index, provider error, tool call 뒤
-          text-only 종료를 포함합니다. Parser는 이를 정상 final answer로 꾸미지 말고 typed error와 incomplete state를 반환해야 합니다.
-          executor 호출 수가 0인지도 함께 확인합니다. 완성되지 않은 tool input을 정상 assistant tool-call message로 session에 commit해서도
-          안 됩니다.
+          Failure fixture에는 block 종료 전 disconnect, 잘못된 JSON, 뒤섞인 block index, provider error, tool call 뒤 text-only 종료를 넣는다.
+        </p>
+        <p>
+          Parser는 이를 정상 final answer처럼 꾸미지 말고 typed error와 incomplete state를 돌려줘야 하며, executor 호출 수가 0인지도 함께 확인한다. 완성되지 않은 tool input이 정상 assistant tool-call message로 session에 commit돼서도 안 된다.
         </p>
       </div>
 
@@ -182,24 +182,21 @@ export default function ParityHarness() {
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Typed error와 다음 행동은 같은 개념이 아닙니다. 예를 들어 일시적인
-          disconnect는 bounded retry 대상일 수 있지만 malformed input을 같은
-          내용으로 반복해서는 안 됩니다. <code>approval-required</code>는 사용자
-          결정 전까지 side effect를 멈추는 상태이고, <code>fatal</code>은 자동
-          retry 없이 실패 evidence를 반환하는 상태입니다. Retry 가능 여부·최대
-          횟수·backoff는 error type과 별도의 host policy로 고정합니다.
+          Typed error와 다음 행동은 다른 개념이다. 일시적인 disconnect라면 bounded retry 대상이 될 수 있지만 malformed input을 같은 내용으로 되풀이해서는 안 된다.
+        </p>
+        <p>
+          <code>approval-required</code>는 사용자가 결정할 때까지 side effect를 멈추는 상태, <code>fatal</code>은 자동 retry 없이 실패 evidence를 돌려주는 상태다. Retry 가능 여부·최대 횟수·backoff는 error type과는 별도의 host policy로 고정한다.
         </p>
 
-        <h3>Byte equality와 semantic trace equality를 구분합니다</h3>
+        <h3>Byte equality와 semantic trace equality를 구분한다</h3>
         <p>
-          Wire protocol 자체를 검사할 때는 frame byte가 중요할 수 있습니다. 그러나 UUID, timestamp, temp path, map iteration
-          order, 자연어 문장까지 byte로 비교하면 의미 없는 실패가 늘어납니다. Login fixture의 semantic trace에는 tool name·canonical
-          arguments, permission result, edit target, diff digest, test exit code, turn exit state를 남깁니다. 비결정적
-          field는 사전에 정의한 normalizer로 바꿉니다.
+          Wire protocol 자체를 검사할 때는 frame byte가 중요할 수 있다. 하지만 UUID, timestamp, temp path, map iteration order, 자연어 문장까지 byte로 비교하면 의미 없는 실패만 늘어난다.
         </p>
         <p>
-          자연어 final response는 필수 evidence를 포함하는지와 성공·실패를 정확히 표현하는지 구조적으로 검사할 수 있지만 단어 순서가 같다고 patch 품질이 좋아지는
-          것은 아닙니다. 문장이 다르더라도 동일 diff와 test evidence를 정확히 보고하면 deterministic host contract는 지킬 수 있습니다.
+          Login fixture의 semantic trace에는 tool name·canonical arguments, permission result, edit target, diff digest, test exit code, turn exit state를 남기고, 비결정적 field는 미리 정의한 normalizer로 바꾼다.
+        </p>
+        <p>
+          자연어 final response는 필수 evidence를 담았는지, 성공·실패를 정확히 말하는지를 구조적으로 검사할 수 있다. 다만 단어 순서가 같다고 patch 품질이 좋아지지는 않으며, 문장이 달라도 같은 diff와 test evidence를 정확히 보고하면 deterministic host contract는 지켜진 것이다.
         </p>
       </div>
 
@@ -227,27 +224,30 @@ export default function ParityHarness() {
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Semantic quality는 fixture 밖의 반례로 검사합니다</h3>
+        <h3>Semantic quality는 fixture 밖의 반례로 검사한다</h3>
         <p>
-          Login patch가 정말 유효한지 보려면 expired token, malformed response,
-          concurrent refresh, network timeout처럼 scripted happy path에 없던 case를
-          추가하고 기존 인증 test 전체를 실행해야 합니다. Patch가 authentication
-          check를 통째로 우회했다면 한 fixture의 401은 사라져도 보안 품질은
-          악화됩니다. 그래서 deterministic parity receipt와 semantic evaluation
-          report를 별도 artifact로 남깁니다.
+          Login patch가 정말 유효한지 보려면 expired token, malformed response, concurrent refresh, network timeout처럼 scripted happy path에 없던 case를 더하고 기존 인증 test 전체를 돌려야 한다.
         </p>
         <p>
-          Release decision은 두 결과를 함께 봅니다. Host contract mismatch는 regression이므로 먼저 고칩니다. semantic slice가 나빠졌다면
-          원인과 영향 범위를 조사합니다. Live provider canary에서는 protocol drift와 latency를 관찰하되 secret을 fixture에 복사하지 않습니다.
-          실패 시 pinned binary와 permission·runtime config, fixture·normalizer를 한 묶음으로 rollback할 수 있어야 합니다.
+          Patch가 authentication check를 통째로 우회했다면 fixture 하나의 401은 사라져도 보안 품질은 나빠진 것이다. 그래서 deterministic parity receipt와 semantic evaluation report는 별도 artifact로 남긴다.
         </p>
         <p>
-          이관이나 큰 refactor 전후에는 base와 candidate의 Rust·Python full commit SHA, fixture·normalizer version,
-          workspace digest, 동일 request와 permission config를 고정한 paired run을 남깁니다. 의도된 차이는 단순 snapshot 갱신이 아니라
-          ADR이나 compatibility note에 이유를 기록하고 양쪽 fixture의 expected result를 review한 뒤 함께 바꿉니다. Canary가 실제
-          provider contract, deny path 또는 사전 등록한 semantic slice의 acceptance threshold를 벗어나면 이전
-          binary·config·fixture·normalizer 조합으로 rollback합니다. 두 run의 request·trace·diff·test receipt와 artifact
-          digest는 release provenance로 보존합니다.
+          Release decision은 두 결과를 함께 본다. Host contract mismatch는 regression이므로 먼저 고치고, semantic slice가 나빠졌다면 원인과 영향 범위를 조사한다.
+        </p>
+        <p>
+          Live provider canary에서는 protocol drift와 latency를 관찰하되 secret을 fixture에 복사하지 않는다. 실패하면 pinned binary와 permission·runtime config, fixture·normalizer를 한 묶음으로 rollback할 수 있어야 한다.
+        </p>
+        <p>
+          이관이나 큰 refactor 앞뒤로는 base와 candidate의 Rust·Python full commit SHA, fixture·normalizer version, workspace digest, 같은 request와 permission config를 고정한 paired run을 남긴다.
+        </p>
+        <p>
+          의도한 차이는 snapshot만 갱신할 일이 아니라 ADR이나 compatibility note에 이유를 적고 양쪽 fixture의 expected result를 review한 뒤 함께 바꾼다.
+        </p>
+        <p>
+          Canary가 실제 provider contract, deny path 또는 사전 등록한 semantic slice의 acceptance threshold를 벗어나면 이전 binary·config·fixture·normalizer 조합으로 rollback한다.
+        </p>
+        <p>
+          두 run의 request·trace·diff·test receipt와 artifact digest는 release provenance로 보존한다.
         </p>
       </div>
 
@@ -263,11 +263,11 @@ export default function ParityHarness() {
           href="https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/rusty-claude-cli/tests/mock_parity_harness.rs"
         >
           <div className="space-y-2 font-sans">
-            <p><strong>문제:</strong> Live provider와 real network만으로는 streaming·tool·permission 실패를 같은 조건에서 반복하기 어려워 port regression의 원인을 분리하기 어렵습니다.</p>
-            <p><strong>핵심 아이디어·기여:</strong> Clean environment의 CLI를 scripted provider service에 연결하고 tool roundtrip, allow·deny와 captured request를 scenario별 assertion으로 검사합니다.</p>
-            <p><strong>전제·조건:</strong> 지정한 commit의 fixture와 assertion이 표현하는 behavior만 검증하며 mock service·workspace·permission mode·normalization을 고정해야 합니다.</p>
-            <p><strong>근거 범위:</strong> 이 절의 deterministic provider, clean workspace, permission branch와 structured report 패턴을 실제 test code로 뒷받침합니다.</p>
-            <p><strong>비주장:</strong> 이 글의 login fixture가 현재 file에 이미 존재하거나, scenario 통과가 Claude Code·Codex 전체 parity, 실제 provider compatibility, patch의 semantic correctness와 보안을 증명한다는 뜻은 아닙니다.</p>
+            <p><strong>문제:</strong> Live provider와 real network만으로는 streaming·tool·permission 실패를 같은 조건에서 되풀이하기 어려워 port regression의 원인을 떼어 내기 힘들다.</p>
+            <p><strong>핵심 아이디어·기여:</strong> Clean environment의 CLI를 scripted provider service에 연결하고 tool roundtrip, allow·deny, captured request를 scenario별 assertion으로 검사한다.</p>
+            <p><strong>전제·조건:</strong> 지정한 commit의 fixture와 assertion이 표현하는 behavior만 검증하며 mock service·workspace·permission mode·normalization을 고정해야 한다.</p>
+            <p><strong>근거 범위:</strong> 이 절의 deterministic provider, clean workspace, permission branch, structured report 패턴을 실제 test code로 뒷받침한다.</p>
+            <p><strong>비주장:</strong> 이 글의 login fixture가 현재 file에 이미 있다거나, scenario 통과가 Claude Code·Codex 전체 parity, 실제 provider compatibility, patch의 semantic correctness와 보안을 증명한다는 뜻은 아니다.</p>
           </div>
         </CitationBlock>
       </div>

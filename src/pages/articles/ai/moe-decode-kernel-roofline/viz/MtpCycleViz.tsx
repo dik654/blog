@@ -18,27 +18,27 @@ const SCENES = [
   {
     label: "일반 decode",
     summary: "main forward 1회 → token 1개",
-    note: "일반 decode는 main model forward마다 다음 token 하나를 확정합니다. token 4개를 얻으려면 main weight를 네 번 읽습니다.",
+    note: "일반 decode는 main model forward마다 다음 token 하나를 확정하므로, token 4개를 얻으려면 main weight를 네 번 읽는다.",
   },
   {
     label: "draft 후보 만들기",
     summary: "draft path → 후보 4개 (가정)",
-    note: "MTP 기반 speculative decoding에서는 model-native draft path가 앞으로 올 token 후보를 먼저 만듭니다. GLM-5.2 공식 config에는 next-token-prediction layer가 1개 있고, 별도 독립 draft model이 반드시 있다는 뜻은 아닙니다. 후보 개수 4는 가정입니다.",
+    note: "MTP 기반 speculative decoding에서는 model-native draft path가 앞으로 올 token 후보를 먼저 만든다. GLM-5.2 공식 config에는 next-token-prediction layer가 1개 있는데, 별도의 독립 draft model이 반드시 있다는 뜻은 아니다. 후보 개수 4는 가정이다.",
   },
   {
     label: "main이 한 번에 검증",
     summary: "main forward 1회로 4자리 확인",
-    note: "main model은 후보 위치 여러 개를 forward 한 번으로 검증합니다. 그림에서는 앞의 세 자리가 일치하고 네 번째가 어긋났다고 가정했습니다.",
+    note: "main model은 forward 한 번으로 후보 위치 여러 개를 검증한다. 그림에서는 앞의 세 자리가 일치하고 네 번째가 어긋났다고 가정했다.",
   },
   {
     label: "앞에서부터 확정",
     summary: "3개 일치 + main 보정 1개 = 4개 확정 (가정)",
-    note: "앞에서부터 일치한 후보를 받아들이고, 처음 어긋난 자리의 후보와 그 뒤는 버립니다. 그 자리에는 검증 forward가 낸 main model의 token 하나를 받습니다(모두 일치하면 다음 자리 token 하나를 더 받습니다). 그래서 한 verification iteration에서 하나보다 많은 token을 확정할 수 있습니다.",
+    note: "앞에서부터 일치한 후보는 받아들이고, 처음 어긋난 자리의 후보와 그 뒤는 버린다. 그 자리에는 검증 forward가 낸 main model의 token 하나를 받는다(모두 일치하면 다음 자리 token 하나를 더 받는다). 한 verification iteration에서 token이 둘 이상 확정될 수 있는 까닭이다.",
   },
   {
     label: "weight read를 나눠 쓰기",
     summary: "6.65GB ÷ 3.5 ≈ 1.9GB/token",
-    note: "글의 예처럼 6.65GB/cycle을 평균 3.5 token이 나누면 token당 main weight 항은 약 1.9GB입니다. draft·KV·sampling 비용이 0이 아니므로 속도 향상은 acceptance length와 iteration latency를 함께 재야 합니다.",
+    note: "글의 예처럼 평균 3.5 token이 6.65GB/cycle을 나누면 token당 main weight 항은 약 1.9GB다. draft·KV·sampling 비용이 0이 아니므로 속도 향상은 acceptance length와 iteration latency를 함께 재야 안다.",
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function MtpCycleViz() {
   return (
     <SceneShell
       eyebrow="MTP verification cycle"
-      title="main weight를 한 번 읽고 여러 token을 확정합니다"
-      description="위 띠는 main model forward, 아래 칸은 token 자리입니다. 처음 어긋난 자리에는 main model의 token을 받습니다. 후보 4개와 이번 cycle의 일치 위치는 가정이고, 6.65GB와 평균 3.5개는 글의 계산 예입니다."
+      title="main weight를 한 번 읽고 여러 token을 확정한다"
+      description="위 띠는 main model forward, 아래 칸은 token 자리이며 처음 어긋난 자리에는 main model의 token을 받는다. 후보 4개와 이번 cycle의 일치 위치는 가정이고, 6.65GB와 평균 3.5개는 글의 계산 예다."
       ariaLabel="draft 후보 생성, main model 일괄 검증, 앞에서부터 확정, token당 weight traffic 계산 순서"
       scenes={SCENES}
       render={(active) => {

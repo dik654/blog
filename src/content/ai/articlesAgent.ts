@@ -20,7 +20,9 @@ export const agentArticles: Article[] = [
       { id: "overview", title: "Reasoning·answer·verifier 경계" },
       { id: "chain-of-thought", title: "Reasoning path와 외부 검증" },
       { id: "paper-chain-of-thought", title: "Chain-of-Thought 원 논문" },
+      { id: "self-consistency", title: "Self-consistency의 답 집계" },
       { id: "paper-self-consistency", title: "Self-consistency 원 논문" },
+      { id: "faithfulness", title: "설명의 faithfulness 측정" },
       { id: "paper-cot-faithfulness", title: "Faithfulness 경계" },
     ],
     component: () => import("@/pages/articles/ai/prompt-reasoning"),
@@ -45,6 +47,7 @@ export const agentArticles: Article[] = [
       { id: "overview", title: "문자열에서 record로" },
       { id: "structured-output", title: "Output record와 네 단계 validator" },
       { id: "output-paths", title: "Prompt·constraint·repair 경로" },
+      { id: "json-mode-boundary", title: "JSON mode의 보장 범위" },
       { id: "output-measurement", title: "실패율·tail latency 측정" },
       { id: "output-release", title: "Bounded fallback과 release" },
     ],
@@ -52,7 +55,7 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "evaluation-datasets-and-pipelines",
-    title: "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 신뢰됩니다",
+    title: "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 믿을 수 있다",
     subcategory: "ai-agents",
     sections: [
       { id: "problem", title: "Golden set 하나로 평가가 끝나지 않는 이유" },
@@ -62,7 +65,7 @@ export const agentArticles: Article[] = [
       { id: "pipeline", title: "Evaluation harness와 automated pipeline, continuous evaluation" },
       { id: "deployment", title: "Offline, online, shadow, A/B, feedback loop" },
       {
-        id: "sources",
+        id: "pipeline-references",
         title: "근거 문서",
         subsections: [
           { id: "paper-helm", title: "HELM" },
@@ -78,7 +81,7 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "llm-evaluation-criteria-and-methods",
-    title: "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉩니다",
+    title: "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉜다",
     subcategory: "ai-agents",
     sections: [
       { id: "problem", title: "세 층의 질문: criteria·metric·비교 단위" },
@@ -106,7 +109,7 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "llm-as-a-judge",
-    title: "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈립니다",
+    title: "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈린다",
     subcategory: "ai-agents",
     sections: [
       { id: "problem", title: "Human evaluation 을 대체하는 judge model" },
@@ -185,43 +188,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 읽은 문장이 실행 권한으로 바뀌면 안 됩니다"
+    "title": "1. 읽은 문장이 실행 권한이 되면 안 된다"
   },
   {
     "id": "black-box",
-    "title": "2. 문서는 분석으로, 행동 제안은 권한 검사로 보냅니다"
+    "title": "2. 문서는 분석으로, 행동 제안은 권한 검사로"
   },
   {
     "id": "small-case",
-    "title": "3. 이메일 한 통과 고객 정보 100건이 있습니다"
+    "title": "3. 이메일 한 통과 고객 정보 100건"
   },
   {
     "id": "inside-boundary",
-    "title": "4. 모양·권한·현재 조건을 따로 묻습니다"
+    "title": "4. 모양·권한·현재 조건은 따로 묻는다"
   },
   {
     "id": "why-boundary",
-    "title": "5. 문장을 잘 따르는 능력만으로는 전송을 막지 못합니다"
+    "title": "5. 문장을 잘 따르는 능력만으로는 전송을 막지 못한다"
   },
   {
     "id": "three-layers",
-    "title": "6. 지시·외부 자료·실행 검사는 역할이 다릅니다"
+    "title": "6. 지시·외부 자료·실행 검사의 역할 차이"
   },
   {
     "id": "request-trace",
-    "title": "7. 형식이 맞아도 권한이 없으면 100건은 나가지 않습니다"
+    "title": "7. 형식이 맞아도 권한이 없으면 100건은 나가지 않는다"
   },
   {
     "id": "attack-path",
-    "title": "8. 독립된 세 조건을 모두 통과해야 실행합니다"
+    "title": "8. 실행 조건: 독립된 세 검사를 모두 통과하기"
   },
   {
     "id": "release",
-    "title": "9. 재시도와 다른 실행 경로도 같은 검사를 거쳐야 합니다"
+    "title": "9. 재시도와 다른 실행 경로에도 같은 검사를"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 어느 값이 실행을 막을까요"
+    "title": "10. 어느 값이 실행을 막을까"
   }
 ],
     component: () =>
@@ -366,43 +369,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 작업 중 전제가 바뀌면 어디부터 다시 할까요"
+    "title": "1. 작업 중 전제가 바뀌면 어디부터 다시 할까"
   },
   {
     "id": "black-box",
-    "title": "2. 입력이 결과로 넘어가는 연결을 보관합니다"
+    "title": "2. 입력이 결과로 넘어가는 연결 보관하기"
   },
   {
     "id": "small-case",
-    "title": "3. 네 작업 중 세 작업만 새 자료에 의존합니다"
+    "title": "3. 네 작업 중 세 작업만 새 자료에 의존한다"
   },
   {
     "id": "inside-plan",
-    "title": "4. 각 작업에는 입력·담당·결과·완료 근거가 있습니다"
+    "title": "4. 작업마다 입력·담당·결과·완료 근거"
   },
   {
     "id": "why-plan",
-    "title": "5. 끝났다는 표시가 낡은 근거를 숨기지 않게 합니다"
+    "title": "5. 끝났다는 표시가 낡은 근거를 숨기지 않게"
   },
   {
     "id": "planning-and-plan-mode",
-    "title": "6. 계획·분해·재계획의 역할을 구분합니다"
+    "title": "6. 계획·분해·재계획은 무엇이 다를까"
   },
   {
     "id": "executable-plan",
-    "title": "7. 버전 3을 4로 바꾸며 연결된 결과만 다시 엽니다"
+    "title": "7. 버전 3을 4로 바꾸면 연결된 결과만 다시 연다"
   },
   {
     "id": "reflection",
-    "title": "8. 실패 설명을 다음 시도의 입력으로 넣습니다"
+    "title": "8. 실패 설명을 다음 시도의 입력으로"
   },
   {
     "id": "plan-boundaries",
-    "title": "9. 계획의 연결이 틀리면 재계획도 틀립니다"
+    "title": "9. 계획의 연결이 틀리면 재계획도 틀린다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 어느 작업을 다시 열어야 할까요"
+    "title": "10. 어느 작업을 다시 열어야 할까"
   }
 ],
     component: () => import("@/pages/articles/ai/agent-plan-replanning"),
@@ -490,9 +493,9 @@ export const agentArticles: Article[] = [
       { id: "trace", title: "세 실행 경로 추적" },
       { id: "code", title: "실행한 TypeScript" },
       { id: "failure-matrix", title: "책임 혼합의 실패" },
-      { id: "sources", title: "공식 원문 적용" },
+      { id: "official-docs", title: "공식 원문 적용" },
       { id: "limits", title: "보장하지 않는 범위" },
-      { id: "prediction-review", title: "예측 답 확인" },
+      { id: "prediction-questions", title: "예측 답 확인" },
     ],
     component: () => import("@/pages/articles/ai/agent-extension-boundaries"),
   },
@@ -503,43 +506,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 답을 잘 만드는 능력과 일을 제대로 끝내는 구조를 나눕니다"
+    "title": "1. 답을 잘 만드는 것과 일을 끝내는 것"
   },
   {
     "id": "black-box",
-    "title": "2. 목표를 읽고 실행을 통제하며 실제 결과를 확인합니다"
+    "title": "2. 목표를 읽고, 실행을 통제하고, 결과를 확인한다"
   },
   {
     "id": "small-case",
-    "title": "3. PING을 정확히 32번 출력합니다"
+    "title": "3. PING을 정확히 32번 출력하기"
   },
   {
     "id": "inside-harness",
-    "title": "4. 판단·권한·실행·결과 기록이 서로 다른 자리입니다"
+    "title": "4. 판단·권한·실행·기록은 서로 다른 자리다"
   },
   {
     "id": "why-harness",
-    "title": "5. 계산 성공은 입력 사실의 정확성을 보장하지 않습니다"
+    "title": "5. 계산이 맞아도 입력 사실은 틀릴 수 있다"
   },
   {
     "id": "agent-scaffold",
-    "title": "6. 모델 밖에서 실행을 이어 주는 하네스입니다"
+    "title": "6. 모델 밖에서 실행을 잇는 하네스"
   },
   {
     "id": "proposal-runtime",
-    "title": "7. 32개가 정해졌을 때만 고정된 출력 경로를 고릅니다"
+    "title": "7. 32개가 정해졌을 때만 고르는 고정 출력 경로"
   },
   {
     "id": "artifact-repair",
-    "title": "8. 독립 검사에서 실패한 부분만 고칩니다"
+    "title": "8. 독립 검사에서 실패한 부분만 고치기"
   },
   {
     "id": "model-change",
-    "title": "9. 하나의 측정으로 모델 전체를 평가하지 않습니다"
+    "title": "9. 측정 하나로는 모델 전체를 평가할 수 없다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 어디까지 고정 규칙으로 처리할 수 있을까요"
+    "title": "10. 고정 규칙은 어디까지 맡을 수 있을까?"
   }
 ],
     component: () => import("@/pages/articles/ai/llm-harness"),
@@ -699,43 +702,43 @@ export const agentArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 잘못된 자료를 읽는 문제에 무엇을 바꿔야 할까요"
+    "title": "1. 잘못된 자료를 읽는다면 무엇을 바꿔야 할까"
   },
   {
     "id": "black-box",
-    "title": "2. 같은 작업을 다시 실행해 달라진 부분을 비교합니다"
+    "title": "2. 같은 작업을 다시 실행해 달라진 곳을 비교한다"
   },
   {
     "id": "small-case",
-    "title": "3. 성공은 3개에서 9개로 늘었지만 새 실패가 생겼습니다"
+    "title": "3. 성공은 3개에서 9개로 늘었는데 새 실패가 생겼다"
   },
   {
     "id": "inside-experiment",
-    "title": "4. 입력과 변경점과 판정 결과를 별도로 보관합니다"
+    "title": "4. 입력, 변경점, 판정 결과는 따로 보관한다"
   },
   {
     "id": "classify",
-    "title": "5. 자료 없음과 접근 거부에는 다른 수정이 필요합니다"
+    "title": "5. 자료 없음과 접근 거부는 고칠 곳이 다르다"
   },
   {
     "id": "ablation-terms",
-    "title": "6. 변경 하나의 기여를 확인하는 이름을 붙입니다"
+    "title": "6. 변경 하나의 기여를 확인하는 일에 이름을 붙인다"
   },
   {
     "id": "ablation",
-    "title": "7. 50%p 개선과 5% 회귀를 각각 계산합니다"
+    "title": "7. 50%p 개선과 5% 회귀를 따로 계산한다"
   },
   {
     "id": "paper-harness-ablation",
-    "title": "8. 원문의 한 요소씩 제거하는 절차를 적용합니다"
+    "title": "8. 원문의 ‘한 요소씩 제거’ 절차를 가져다 쓴다"
   },
   {
     "id": "boundary",
-    "title": "9. 한 번의 재생이 모든 부하의 기여를 증명하지는 않습니다"
+    "title": "9. 한 번의 재생으로 모든 부하의 기여가 증명되지는 않는다"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 개선과 채택을 따로 판정할 수 있나요"
+    "title": "10. 개선과 채택을 따로 판정할 수 있을까"
   }
 ],
     component: () => import("@/pages/articles/ai/harness-failure-ablation"),

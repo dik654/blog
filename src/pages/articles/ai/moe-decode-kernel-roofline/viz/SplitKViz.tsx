@@ -23,17 +23,17 @@ const SCENES = [
   {
     label: "출력 tile이 적으면",
     summary: "CTA 4개 → SM 4개만 요청",
-    note: "batch 1에서는 출력이 한 줄뿐이라 출력 tile 수가 적습니다. SM은 GPU 안의 연산 묶음이고, CTA는 한 SM에 함께 배정되는 thread 묶음입니다. 그림은 tile 4개(가정)라 CTA도 4개이고, SM 16개(가정) 중 4개만 weight를 읽으러 memory request를 냅니다.",
+    note: "batch 1에서는 출력이 한 줄뿐이라 출력 tile 수가 적다. SM은 GPU 안의 연산 묶음이고 CTA는 한 SM에 함께 배정되는 thread 묶음인데, 그림은 tile이 4개(가정)라 CTA도 4개다. SM 16개(가정) 가운데 4개만 weight를 읽으러 memory request를 낸다.",
   },
   {
     label: "K축을 나누면",
     summary: "CTA 16개 → SM 16개가 요청",
-    note: "K축은 곱한 값들을 더해 하나로 합치는 축입니다. 각 tile의 K축을 4조각(가정)으로 나눠 조각마다 CTA를 하나씩 두면 CTA가 16개가 되어 더 많은 SM이 동시에 memory request를 냅니다. 이것이 occupancy와 memory-level parallelism을 늘리는 방법입니다.",
+    note: "K축은 곱한 값들을 더해 하나로 합치는 축이다. tile마다 K축을 4조각(가정)으로 나눠 조각마다 CTA를 하나씩 두면 CTA가 16개로 늘고, 더 많은 SM이 동시에 memory request를 낸다. occupancy와 memory-level parallelism을 늘리는 방법이 이것이다.",
   },
   {
     label: "부분합을 다시 더하는 비용",
     summary: "tile마다 부분합 4개 → 1개",
-    note: "조각마다 나온 값은 부분합이라 tile마다 4개를 다시 더해야 합니다. 이 reduction이 Split-K가 추가하는 비용이므로 항상 유리하지 않고, shape별로 split 수와 reduction overhead를 튜닝해야 합니다.",
+    note: "조각에서 나온 값은 부분합이라 tile마다 4개를 다시 더해야 한다. Split-K가 새로 얹는 비용이 이 reduction이므로 늘 유리하지는 않고, shape별로 split 수와 reduction overhead를 튜닝해야 한다.",
   },
 ] as const;
 
@@ -41,8 +41,8 @@ export default function SplitKViz() {
   return (
     <SceneShell
       eyebrow="Split-K"
-      title="K축을 나누면 일하는 SM이 늘고, 더할 부분합이 생깁니다"
-      description="왼쪽은 weight 행렬, 오른쪽은 GPU의 SM입니다. 같은 색은 같은 출력 tile이며, K축을 나누면 한 tile을 CTA 여러 개가 나눠 맡습니다. tile·조각·SM 수는 가정입니다."
+      title="K축을 나누면 일하는 SM이 늘고, 더할 부분합이 생긴다"
+      description="왼쪽은 weight 행렬, 오른쪽은 GPU의 SM이다. 같은 색은 같은 출력 tile이며, K축을 나누면 CTA 여러 개가 한 tile을 나눠 맡는다. tile·조각·SM 수는 가정이다."
       ariaLabel="출력 tile이 적을 때와 K축을 나눴을 때 일하는 SM 수, 그리고 부분합 reduction"
       scenes={SCENES}
       render={(active) => {

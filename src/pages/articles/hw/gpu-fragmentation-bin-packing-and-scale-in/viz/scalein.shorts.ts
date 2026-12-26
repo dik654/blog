@@ -7,12 +7,12 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
 
 /**
  * 본문 대응: scale-in-order. 노드 3대(노드당 GPU 8장)에 2 GPU 복제본이 A 4개, B 3개, C 1개. 복제본 2개를 줄인다.
- * 순서 네 규칙는 쿠버네티스 ReplicaSet 문서, 삭제 비용 값(C 1, B 3, A 4)은 이 글이 정한 설명용 가정이다.
+ * 순서 네 규칙은 쿠버네티스 ReplicaSet 문서, 삭제 비용 값(C 1, B 3, A 4)은 이 글이 정한 설명용 가정이다.
  */
 export const SCALE_IN_ORDER_SHORT: ShortExplainerSpec = {
   id: "gpu-scale-in-order",
   tag: "GPU 조각남 · 줄이기",
-  question: "복제본 2개를 줄일 때 어느 파드가 지워져야 빈 노드가 생길까?",
+  question: "어느 파드부터 지울까?",
   scenes: [
     {
       label: "처음",

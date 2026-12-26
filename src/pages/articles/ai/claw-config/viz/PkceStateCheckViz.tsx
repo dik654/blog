@@ -17,9 +17,9 @@ const SCENES: readonly {
   cells: readonly (readonly [string, Tone])[];
 }[] = [
   {
-    label: "정상 login: verifier는 CLI에만 있습니다",
+    label: "정상 login: verifier는 CLI에만 있다",
     summary: "state 일치 → verifier 일치 → token",
-    note: "CLI는 attempt마다 random verifier와 state를 만들고, browser에는 verifier 대신 challenge와 state만 보냅니다. callback에서 state를 확인한 뒤 code와 원본 verifier로 교환합니다.",
+    note: "CLI는 attempt마다 random verifier와 state를 만들고, browser에는 verifier 대신 challenge와 state만 보낸다. callback에서 state를 확인한 뒤 code와 원본 verifier로 교환한다.",
     cells: [
       ["verifier · state 보관", "plain"],
       ["challenge · state 전달", "plain"],
@@ -28,9 +28,9 @@ const SCENES: readonly {
     ],
   },
   {
-    label: "공격 1: 중간에 code만 가로챘습니다",
+    label: "공격 1: 중간에 code만 가로챘다",
     summary: "verifier 없음 → 교환 실패",
-    note: "browser 쪽에서 code가 노출돼도 공격자에게는 verifier가 없습니다. token endpoint가 제출된 값으로 challenge를 다시 계산해 비교하므로 교환을 완료할 수 없습니다. 이 공격을 막는 것은 PKCE입니다.",
+    note: "browser 쪽에서 code가 노출돼도 공격자에게는 verifier가 없다. token endpoint가 제출된 값으로 challenge를 다시 계산해 비교하므로 교환을 끝낼 수 없다. 이 공격을 막는 것은 PKCE다.",
     cells: [
       ["verifier는 CLI 안에 그대로", "plain"],
       ["code 노출", "bad"],
@@ -41,7 +41,7 @@ const SCENES: readonly {
   {
     label: "공격 2: 이 attempt가 시작하지 않은 callback",
     summary: "state 불일치 → code 사용 안 함",
-    note: "state가 이 attempt의 값과 다르거나 이미 소비된 값이면 callback handler는 code를 쓰지 않고 fail-closed합니다. CSRF와 callback mix-up을 막는 것은 state 검증이며 PKCE가 이 검증을 대신하지 않습니다.",
+    note: "state가 이 attempt의 값과 다르거나 이미 소비된 값이면 callback handler는 code를 쓰지 않고 fail-closed한다. CSRF와 callback mix-up을 막는 것은 state 검증이며 PKCE가 이 검증을 대신하지 않는다.",
     cells: [
       ["보관한 state와 비교", "plain"],
       ["—", "off"],
@@ -50,9 +50,9 @@ const SCENES: readonly {
     ],
   },
   {
-    label: "두 검사는 서로 다른 지점에 있습니다",
+    label: "두 검사는 서로 다른 지점에 있다",
     summary: "callback = state · 교환 = verifier",
-    note: "state는 callback을 받는 순간에, verifier는 token을 교환하는 순간에 검사합니다. 둘 다 통과해야 하며 TLS와 redirect URI 검증도 그대로 유지합니다.",
+    note: "state는 callback을 받는 순간에, verifier는 token을 교환하는 순간에 검사한다. 둘 다 통과해야 하며 TLS와 redirect URI 검증도 그대로 유지한다.",
     cells: [
       ["verifier · state 생성", "plain"],
       ["challenge · state 전달", "plain"],
@@ -74,8 +74,8 @@ export default function PkceStateCheckViz() {
   return (
     <ClawSceneShell
       eyebrow="PKCE · state"
-      title="code를 훔친 공격과 callback을 끼워 넣는 공격은 다른 검사에서 걸립니다"
-      description="왼쪽부터 login 경로의 네 지점입니다. verifier는 CLI만 아는 random 문자열이고, challenge는 그 hash를 URL에 실을 수 있게 바꾼 값입니다."
+      title="code를 훔친 공격과 callback을 끼워 넣는 공격은 다른 검사에서 걸린다"
+      description="왼쪽부터 login 경로의 네 지점이다. verifier는 CLI만 아는 random 문자열이고, challenge는 그 hash를 URL에 실을 수 있게 바꾼 값이다."
       ariaLabel="정상 login, code 탈취, 끼워 넣은 callback에서 PKCE와 state 검사가 걸리는 지점"
       scenes={SCENES}
       render={(active) => (

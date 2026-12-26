@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { SPREAD_VS_PACK_SHORT } from "./viz/spread.shorts";
+import { FRAG_OVERVIEW_SHORT } from "./viz/overview.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 빈 GPU가 16장인데 8장짜리 파드가 Pending이다</h2>
+        <ShortExplainer spec={FRAG_OVERVIEW_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 노드 4대(노드당 8장)에 2장짜리 파드 8개를 올렸다고 해 보자(설명용 가정). 쓰는 GPU는 16장이고 남은 GPU도 16장이다. 그런데 8장을 한 번에 달라는 파드가 들어오자 스케줄러는 자리가 없다며 Pending으로 둔다. 합계는 충분한데 왜 안 들어갈까?
@@ -29,6 +31,7 @@ export default function Opening() {
 
       <section id="why-fragments" data-teach-level="A" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 합계가 아니라 노드마다 따로 들어맞아야 한다</h2>
+        <ShortExplainer spec={SPREAD_VS_PACK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             파드 하나는 노드 하나 안에서만 돈다. 그래서 요청이 들어맞는지는 클러스터의 빈 GPU 합계가 아니라 노드 하나의 빈 GPU로 판단한다. 노드 4대가 각각 4장씩 비어 있으면 합계는 16장이어도 한 노드가 줄 수 있는 최대는 4장이다.
@@ -55,10 +58,9 @@ export default function Opening() {
           conclusion="합계는 충분하지만 가장 빈 노드도 4장뿐이라 8 GPU 파드는 Pending으로 남는다."
           caveats={["GPU 개수는 정수로만 나뉘고 파드가 여러 노드의 GPU를 합칠 수 없다는 가정이다.", "여러 파드가 함께 시작해야 하는 작업은 이 글이 다루지 않으며 Kubernetes와 Slurm 글에 있다."]}
         />
-        <ShortExplainer spec={SPREAD_VS_PACK_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림의 마지막 장면에서는 장단이 한꺼번에 보인다. 퍼뜨리면 한 노드가 죽을 때 잃는 파드가 적고, 모으면 큰 요청이 들어갈 빈 노드가 남는다. 둘은 같은 선택의 양면이어서 어느 쪽이 맞는지는 클러스터에 어떤 요청이 오느냐가 정한다.
+            위 그림의 마지막 장면에서는 장단이 한꺼번에 보인다. 퍼뜨리면 한 노드가 죽을 때 잃는 파드가 적고, 모으면 큰 요청이 들어갈 빈 노드가 남는다. 둘은 같은 선택의 양면이어서 어느 쪽이 맞는지는 클러스터에 어떤 요청이 오느냐가 정한다.
           </p>
         </div>
       </section>

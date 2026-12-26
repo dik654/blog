@@ -12,17 +12,17 @@ const SCENES = [
   {
     label: "CPU의 processor cache",
     summary: "4 GiB × API 서버 2개 = 최대 8 GiB",
-    note: "processor cache는 GPU에 가기 전 CPU에서 만든 크기 맞춤·patch 자르기 결과를 남깁니다. 프로세스마다 따로 복제되므로 API 서버가 두 개면 기본값으로 최대 8 GiB입니다. GPU의 encoder cache는 그 뒤 단계의 embedding을 남깁니다.",
+    note: "processor cache는 GPU에 가기 전 CPU에서 만든 크기 맞춤·patch 자르기 결과를 남긴다. 프로세스마다 따로 복제되므로 API 서버가 두 개면 기본값으로 최대 8 GiB다. GPU의 encoder cache는 그 뒤 단계의 embedding을 남긴다.",
   },
   {
     label: "weights 모드 (기본값)",
     summary: "GPU마다 encoder 가중치의 1/4",
-    note: "언어 모델처럼 encoder 가중치를 GPU들이 나눠 듭니다. 그래서 사진 한 장을 encode할 때도 네 GPU가 함께 계산합니다.",
+    note: "언어 모델처럼 encoder 가중치를 GPU들이 나눠 든다. 그래서 사진 한 장을 encode할 때도 네 GPU가 함께 계산한다.",
   },
   {
     label: "data 모드",
     summary: "GPU마다 encoder 전체 · 사진을 나눔",
-    note: "각 GPU가 encoder 전체를 들고 사진 묶음을 나눠 처리합니다. 문서는 TP 8에서 처리량과 첫 토큰까지 걸린 시간(TTFT)이 약 10% 좋아졌다는 측정을 적지만, 모델별 구현이 필요하고 메모리가 조금 늘어납니다.",
+    note: "각 GPU가 encoder 전체를 들고 사진 묶음을 나눠 처리한다. 문서는 TP 8에서 처리량과 첫 토큰까지 걸린 시간(TTFT)이 약 10% 좋아졌다는 측정을 적지만, 모델별 구현이 필요하고 메모리가 조금 늘어난다.",
   },
 ] as const;
 
@@ -30,9 +30,9 @@ export default function EncoderPlacementViz() {
   return (
     <SceneShell
       eyebrow="cache와 encoder 배치"
-      title="CPU의 전처리 cache와 GPU의 encoder 분할은 따로 정합니다"
-      description="위 줄은 CPU의 API 서버 프로세스, 아래 줄은 GPU입니다. GPU 상자 안의 막대는 그 GPU가 든 encoder 가중치의 몫이고, 글자 칩은 그 GPU가 계산에 참여하는 사진입니다."
-      note="API 서버 2개와 기본 4 GiB는 본문의 예입니다. GPU 4장과 사진 네 장은 그림용 가정이며, 약 10%는 TP 8에서 문서 작성자가 잰 값입니다. (가정)"
+      title="CPU의 전처리 cache와 GPU의 encoder 분할은 따로 정한다"
+      description="위 줄은 CPU의 API 서버 프로세스, 아래 줄은 GPU다. GPU 상자 안의 막대는 그 GPU가 든 encoder 가중치의 몫이고, 글자 칩은 그 GPU가 계산에 참여하는 사진이다."
+      note="API 서버 2개와 기본 4 GiB는 본문의 예다. GPU 4장과 사진 네 장은 그림용 가정이며, 약 10%는 TP 8에서 문서 작성자가 잰 값이다. (가정)"
       ariaLabel="processor cache의 프로세스별 복제와 encoder의 weights, data 분할 방식 비교"
       scenes={SCENES}
       render={(active) => {

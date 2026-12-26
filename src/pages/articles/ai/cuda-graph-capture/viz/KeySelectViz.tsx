@@ -31,11 +31,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "입력·생성이 섞일 수 있는 5토큰", summary: "PIECEWISE", input: "mixed", allowed: "FULL · PIECEWISE · NONE", size: "pass", full: "miss", piece: "hit", none: "unseen", result: "PIECEWISE · 토큰 8 · 요청 수 미지정", bad: false, note: "크기는 8로 올라갑니다. 맞는 FULL 키가 없어 요청 수를 미지정으로 둔 PIECEWISE 키로 갑니다." },
-  { label: "길이가 균일한 생성 요청 5개", summary: "FULL", input: "uniform", allowed: "FULL · PIECEWISE · NONE", size: "pass", full: "hit", piece: "unseen", none: "unseen", result: "FULL · 토큰 8 · 요청 8 · 균일", bad: false, note: "요청당 새 토큰 1개가 다섯 요청이면 토큰도 5, 요청도 5입니다. 두 숫자가 함께 8로 올라간 FULL 키를 찾습니다. 같은 5라는 숫자만으로는 첫 장면과 구분할 수 없습니다." },
-  { label: "같은 균일 입력, FULL 제외", summary: "PIECEWISE", input: "uniform", allowed: "PIECEWISE · NONE", size: "pass", full: "off", piece: "hit", none: "unseen", result: "PIECEWISE · 토큰 8 · 요청 수 미지정", bad: false, note: "FULL을 제외하면 요청 수와 균일 조건을 완화한 PIECEWISE 키를 찾습니다. 입력은 앞 장면과 같아도 허용한 모드가 결과를 바꿉니다." },
-  { label: "33토큰", summary: "NONE", input: "over", allowed: "FULL · PIECEWISE · NONE", size: "over", full: "unseen", piece: "unseen", none: "unseen", result: "NONE · 이 선택 범위의 graph를 쓰지 않음", bad: false, note: "최대 32보다 크므로 키를 찾기 전에 NONE을 돌려줍니다. 최대 32 graph에 33을 넣는 경로가 아닙니다." },
-  { label: "섞인 5토큰, FULL만 허용", summary: "assertion", input: "mixed", allowed: "FULL", size: "pass", full: "miss", piece: "off", none: "off", result: "assertion 발생 · 일반 실행으로 이어지지 않음", bad: true, note: "맞는 키가 없고 NONE도 허용되지 않아 assertion이 납니다. 모든 실패가 자동으로 일반 실행으로 이어지지는 않습니다." },
+  { label: "입력·생성이 섞일 수 있는 5토큰", summary: "PIECEWISE", input: "mixed", allowed: "FULL · PIECEWISE · NONE", size: "pass", full: "miss", piece: "hit", none: "unseen", result: "PIECEWISE · 토큰 8 · 요청 수 미지정", bad: false, note: "크기는 8로 올라간다. 맞는 FULL 키가 없어 요청 수를 미지정으로 둔 PIECEWISE 키로 간다." },
+  { label: "길이가 균일한 생성 요청 5개", summary: "FULL", input: "uniform", allowed: "FULL · PIECEWISE · NONE", size: "pass", full: "hit", piece: "unseen", none: "unseen", result: "FULL · 토큰 8 · 요청 8 · 균일", bad: false, note: "요청당 새 토큰 1개가 다섯 요청이면 토큰도 5, 요청도 5다. 두 숫자가 함께 8로 올라간 FULL 키를 찾는다. 같은 5라는 숫자만으로는 첫 장면과 구분할 수 없다." },
+  { label: "같은 균일 입력, FULL 제외", summary: "PIECEWISE", input: "uniform", allowed: "PIECEWISE · NONE", size: "pass", full: "off", piece: "hit", none: "unseen", result: "PIECEWISE · 토큰 8 · 요청 수 미지정", bad: false, note: "FULL을 제외하면 요청 수와 균일 조건을 완화한 PIECEWISE 키를 찾는다. 입력은 앞 장면과 같아도 허용한 모드가 결과를 바꾼다." },
+  { label: "33토큰", summary: "NONE", input: "over", allowed: "FULL · PIECEWISE · NONE", size: "over", full: "unseen", piece: "unseen", none: "unseen", result: "NONE · 이 선택 범위의 graph를 쓰지 않음", bad: false, note: "최대 32보다 크므로 키를 찾기 전에 NONE을 돌려준다. 최대 32 graph에 33을 넣는 경로는 아니다." },
+  { label: "섞인 5토큰, FULL만 허용", summary: "assertion", input: "mixed", allowed: "FULL", size: "pass", full: "miss", piece: "off", none: "off", result: "assertion 발생 · 일반 실행으로 이어지지 않음", bad: true, note: "맞는 키가 없고 NONE도 허용되지 않아 assertion이 난다. 모든 실패가 자동으로 일반 실행으로 이어지지는 않는다." },
 ];
 
 function Slots({ input }: { input: Scene["input"] }) {
@@ -71,9 +71,9 @@ export default function KeySelectViz() {
   return (
     <SceneShell
       eyebrow="선택기의 검사 순서"
-      title="같은 5토큰도 요청 구성과 허용 모드에 따라 다른 기록을 찾습니다"
-      description="FULL은 전체를 하나로 묶은 graph, PIECEWISE는 호환되는 일부만 묶은 graph, NONE은 이 선택 범위의 graph를 쓰지 않는다는 뜻입니다. 칸의 +는 8자리로 맞추며 생긴 추가 자리이고, 균일 입력은 칸 하나가 요청 하나입니다. 섞인 입력은 칸을 붙여 토큰 수만 그렸습니다."
-      note="관찰 설정: FULL_AND_PIECEWISE, 최대 요청 32개, 요청당 새 토큰 1개, 추가 어댑터 없음. CPU에서 선택 분기만 실행한 결과이며 kernel 지원과 GPU 캡처 성공은 별도 조건입니다."
+      title="같은 5토큰도 요청 구성과 허용 모드에 따라 다른 기록을 찾는다"
+      description="FULL은 전체를 하나로 묶은 graph, PIECEWISE는 호환되는 일부만 묶은 graph, NONE은 이 선택 범위의 graph를 쓰지 않는다는 뜻이다. 칸의 +는 8자리로 맞추며 생긴 추가 자리이고, 균일 입력은 칸 하나가 요청 하나다. 섞인 입력은 칸을 붙여 토큰 수만 그렸다."
+      note="관찰 설정: FULL_AND_PIECEWISE, 최대 요청 32개, 요청당 새 토큰 1개, 추가 어댑터 없음. CPU에서 선택 분기만 실행한 결과이며 kernel 지원과 GPU 캡처 성공은 별도 조건이다."
       ariaLabel="입력 구성과 허용 모드에 따라 선택기가 찾는 키"
       scenes={SCENES}
       render={(active) => {

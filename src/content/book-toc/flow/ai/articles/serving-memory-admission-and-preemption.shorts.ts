@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 요청 하나(a) → 저장 칸(b) → 판정(c) → 절마다 달라지는 것(d, e, f). 상자 자리가 곧 id라서 장면이 넘어가도 같은 길이 이어진다.
  * 숫자는 모두 글에 있는 값이고 설명용 가정을 그대로 따른다.
  */
-const ZOOM = { path: ["2권", "KV 자리", "받고 내보내기"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["2권", "KV 자리", "받고 내보내기"], origin: { x: 66, y: 99 } } as const;
 type Slot = "a" | "b" | "c" | "d" | "e" | "f";
 const POS: Record<Slot, readonly [number, number]> = {
   a: [C[0], R[0]], b: [C[1], R[0]], c: [C[1], R[1]], d: [C[0], R[1]], e: [C[0], R[2]], f: [C[1], R[2]],

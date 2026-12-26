@@ -38,11 +38,11 @@ const outSum = kept.reduce((s, r) => s + r.out, 0);
 const newRatio = (outSum + STEPS * kept.length) / (MAX_NEW * kept.length + 1);
 
 const SCENES: readonly Scene[] = [
-  { label: "decode 칸 검사 실패", rows: ARRIVAL, queued: null, ratio: 0.098, returned: 0, note: "check_decode_mem은 다음 decode 한 번에 요청마다 한 칸, 모두 4칸이 있는지 봅니다. (가정) 남은 칸이 4보다 적어 retract_decode가 불립니다." },
-  { label: "출력 내림차순 정렬", rows: SORTED, queued: null, ratio: 0.098, returned: 0, note: "기본 순서는 이미 만든 출력 수의 내림차순입니다. 250 · 200 · 150 · 100 순으로 세우면 끝에 가까운 요청이 앞에 옵니다." },
-  { label: "끝에서 하나 빼기", rows: kept, queued: SORTED[3], ratio: 0.098, returned: INPUT + SORTED[3].out, note: "목록의 끝, 출력 100개짜리 요청이 먼저 빠집니다. 그 KV 300칸은 radix tree에 넣지 않고 바로 반환합니다." },
-  { label: "비율 다시 셈", rows: kept, queued: SORTED[3], ratio: newRatio, returned: INPUT + SORTED[3].out, note: `남은 세 요청의 출력 ${outSum}에 요청당 ${STEPS} step 여유를 더해 상한 합으로 나눕니다. 바닥 0.098이던 비율이 ${newRatio.toFixed(4)}로 올라가 다음 수용을 다시 조심스럽게 만듭니다.` },
-  { label: "대기열에서 재진입", rows: kept, queued: SORTED[3], ratio: newRatio, returned: INPUT + SORTED[3].out, note: "빠진 요청은 대기열로 돌아갑니다. 다시 들어올 때는 입력 200과 이미 만든 출력 100을 합친 최대 300 token을 prefill로 다시 계산합니다." },
+  { label: "decode 칸 검사 실패", rows: ARRIVAL, queued: null, ratio: 0.098, returned: 0, note: "check_decode_mem은 다음 decode 한 번에 요청마다 한 칸, 모두 4칸이 있는지 본다. (가정) 남은 칸이 4보다 적어 retract_decode가 불린다." },
+  { label: "출력 내림차순 정렬", rows: SORTED, queued: null, ratio: 0.098, returned: 0, note: "기본 순서는 이미 만든 출력 수의 내림차순이다. 250 · 200 · 150 · 100 순으로 세우면 끝에 가까운 요청이 앞에 온다." },
+  { label: "끝에서 하나 빼기", rows: kept, queued: SORTED[3], ratio: 0.098, returned: INPUT + SORTED[3].out, note: "목록의 끝, 곧 출력 100개짜리 요청이 먼저 빠진다. 그 KV 300칸은 radix tree에 넣지 않고 바로 반환한다." },
+  { label: "비율 다시 셈", rows: kept, queued: SORTED[3], ratio: newRatio, returned: INPUT + SORTED[3].out, note: `남은 세 요청의 출력 ${outSum}에 요청당 ${STEPS} step 여유를 더해 상한 합으로 나눈다. 바닥 0.098이던 비율이 ${newRatio.toFixed(4)}로 올라가 다음 수용은 다시 조심스러워진다.` },
+  { label: "대기열에서 재진입", rows: kept, queued: SORTED[3], ratio: newRatio, returned: INPUT + SORTED[3].out, note: "빠진 요청은 대기열로 돌아간다. 다시 들어올 때는 입력 200과 이미 만든 출력 100을 합친 최대 300 token을 prefill로 다시 계산한다." },
 ];
 
 const pct = (n: number) => `${(n / SCALE) * 100}%`;
@@ -57,9 +57,9 @@ export default function RetractOrderViz() {
   return (
     <VizFrame
       eyebrow="Retract order"
-      title="칸이 모자라면 출력이 가장 적은 요청부터 대기열로 돌려보냅니다"
-      description="행 하나가 실행 중인 요청입니다. 회색은 입력 200칸, 파랑은 이미 만든 출력 칸입니다. 아래 눈금은 다음 수용에 쓰는 비율입니다."
-      note="출력 250·200·150·100과 출력 상한 1,000은 11절의 설명용 가정입니다. 비율 식은 고정한 SGLang 코드의 estimate_new_token_ratio_after_retract입니다."
+      title="칸이 모자라면 출력이 가장 적은 요청부터 대기열로 돌려보낸다"
+      description="행 하나가 실행 중인 요청이다. 회색은 입력 200칸, 파랑은 이미 만든 출력 칸이고, 아래 눈금은 다음 수용에 쓰는 비율이다."
+      note="출력 250·200·150·100과 출력 상한 1,000은 11절의 설명용 가정이다. 비율 식은 고정한 SGLang 코드의 estimate_new_token_ratio_after_retract다."
     >
       <div
         id={scenes.playbackId}

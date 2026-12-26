@@ -19,7 +19,7 @@ const SCENES = [
     tokens: { start: 0, end: AGENT_LEN } as Bar,
     tool: { start: TOOL_START_OFFSET, end: AGENT_LEN } as Bar,
     deny: false,
-    note: "검사를 agent와 동시에 돌리면 검사가 끝나기를 기다리지 않고 생성이 시작되므로 지연을 줄일 수 있습니다. 허용으로 끝나면 문제가 없습니다.",
+    note: "검사를 agent와 동시에 돌리면 검사가 끝나기를 기다리지 않고 생성이 시작되므로 지연을 줄일 수 있다. 허용으로 끝나면 문제가 없다.",
   },
   {
     label: "동시 실행 · 거부",
@@ -27,7 +27,7 @@ const SCENES = [
     tokens: { start: 0, end: CHECK_END } as Bar,
     tool: { start: TOOL_START_OFFSET, end: CHECK_END } as Bar,
     deny: true,
-    note: "검사가 거부를 내기 전에 model이 token을 쓰거나 tool이 시작될 수 있습니다. 빨간 구간이 거부보다 먼저 일어날 수 있는 일이며, 거부 뒤의 처리는 그리지 않았습니다. 부작용이 먼저 시작되면 안 되는 경계에는 이 방식이 맞지 않습니다.",
+    note: "검사가 거부를 내기 전에 model이 token을 쓰거나 tool이 시작될 수 있다. 빨간 구간이 거부보다 먼저 일어날 수 있는 일이며, 거부 뒤의 처리는 그리지 않았다. 부작용이 먼저 시작되면 안 되는 경계에는 이 방식이 맞지 않는다.",
   },
   {
     label: "blocking · 거부",
@@ -35,7 +35,7 @@ const SCENES = [
     tokens: null as Bar,
     tool: null as Bar,
     deny: true,
-    note: "검사가 끝날 때까지 기다리게 하면 거부가 나온 시점에 아직 아무것도 시작되지 않았습니다. 사례에서 승인 없는 실행의 effectStarted가 false인 자리입니다.",
+    note: "검사가 끝날 때까지 기다리게 하면 거부가 나온 시점에 아직 아무것도 시작되지 않았다. 사례에서 승인 없는 실행의 effectStarted가 false인 자리다.",
   },
   {
     label: "blocking · 허용",
@@ -43,7 +43,7 @@ const SCENES = [
     tokens: { start: CHECK_END, end: CHECK_END + AGENT_LEN } as Bar,
     tool: { start: CHECK_END + TOOL_START_OFFSET, end: CHECK_END + AGENT_LEN } as Bar,
     deny: false,
-    note: "허용이 나온 뒤에야 생성과 tool이 시작되므로 동시 실행보다 끝나는 시점이 늦어질 수 있습니다. 대신 부작용이 검사보다 먼저 일어나지 않습니다.",
+    note: "허용이 나온 뒤에야 생성과 tool이 시작되므로 동시 실행보다 끝나는 시점이 늦어질 수 있다. 대신 부작용이 검사보다 먼저 일어나지 않는다.",
   },
 ] as const;
 
@@ -59,7 +59,7 @@ export default function GuardrailTimingViz() {
     <SceneShell
       eyebrow="Guardrail 실행 시점"
       title="검사를 동시에 돌릴 때와 먼저 끝낼 때 무엇이 먼저 일어나는가"
-      description="가로는 시간 순서입니다. token은 model이 생성하는 출력 조각이고, 세로 점선은 검사 판정이 나온 순간이며, blocking은 검사가 끝날 때까지 실행을 기다리게 하는 방식입니다. 막대 길이는 순서를 보이려는 가정이며 실제 시간이 아닙니다(가정)."
+      description="가로는 시간 순서다. token은 model이 생성하는 출력 조각이고, 세로 점선은 검사 판정이 나온 순간이며, blocking은 검사가 끝날 때까지 실행을 기다리게 하는 방식이다. 막대 길이는 순서를 보이려는 가정이며 실제 시간이 아니다(가정)."
       ariaLabel="동시 실행과 blocking guardrail에서 허용과 거부 시 token과 tool 시작 순서"
       scenes={SCENES}
       render={(active) => {

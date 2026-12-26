@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 오른쪽 열은 올라오는 길(원격 → 디스크 → CPU 메모리 → GPU)이고 왼쪽 열은 읽는 방식·다른 서버·서버 고르기다.
  * 숫자는 모두 글에 있는 값(설명용 가정)이다.
  */
-const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "재우기"], origin: { x: 222, y: 247 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "재우기"], origin: { x: 222, y: 217 } } as const;
 
 type Tone = ShortNode["tone"];
 const req = (role: string): ShortNode => ({ id: "req", label: "요청 하나", role, x: C[0], y: R[0], tone: "accent" });

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 4장 ‘생각에 계산을 더 쓴다’). 부 그림의 해당 장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -29,7 +30,7 @@ export const REASONING_WITH_TOOLS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-reasoning",
   tag: "4장 더 생각하기",
   question: "계산을 어디에 더 쓰나?",
-  scenes: [
+  scenes: ([
     {
       label: "문제",
       title: "4·7·8·8로 24를 만들 생성 기회가 8번이다",
@@ -57,5 +58,5 @@ export const REASONING_WITH_TOOLS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "컴파일러나 테스트 같은 외부 신호가 있으면 고른 답을 믿을 근거가 생긴다. 호출과 기록이 늘어난 만큼 다음 부의 창 관리가 문제가 된다.",
       mentions: ["고른 답", "창 관리"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("reasoning-with-tools")),
 };

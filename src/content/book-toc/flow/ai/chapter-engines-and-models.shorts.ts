@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortMark, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortMark, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 2권 4부 18장 ‘다른 엔진과 특정 모델’ 흐름. 부 그림 18장 칸(C1·R2)의 확대다: zoom.origin이 그 칸 가운데(222, 173)이다.
@@ -17,7 +18,7 @@ export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-engines",
   tag: "18장 엔진",
   question: "같은 요청, 왜 다를까?",
-  scenes: [
+  scenes: ([
     {
       label: "도착",
       title: "같은 요청 하나를 네 엔진에 넣는다",
@@ -64,5 +65,5 @@ export const ENGINES_AND_MODELS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "내 작업의 요청으로 돌아와 세 가지를 묻는다. 출력 길이가 상한보다 일찍 끝나는지, 공유 앞부분이 긴지, 기기 수가 몇인지에 따라 중요한 결정이 달라진다.",
       mentions: ["출력 길이", "공유 앞부분", "기기 수"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("engines-and-models")),
 };

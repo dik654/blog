@@ -1,5 +1,6 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { PQ_GEMM_SHORT } from "./viz/pqgemm.shorts";
+import { KERNEL_HEAD_SHORT } from "./viz/sections.shorts";
 import { GLM_B300_SOURCE_LINKS } from "@/content/moe-decode-kernel-roofline";
 import TmemSource from "./TmemSource";
 import SplitKViz from "./viz/SplitKViz";
@@ -12,6 +13,9 @@ export default function Kernel() {
         Split-K·TMEM·PQ-GEMM은 서로 다른 직렬 구간을 줄인다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
+        <div className="not-prose mb-8">
+          <ShortExplainer spec={KERNEL_HEAD_SHORT} />
+        </div>
         <h3 className="mt-0 mb-3 text-xl font-semibold">
           1. 작은 GEMM의 병렬성
         </h3>
@@ -19,11 +23,7 @@ export default function Kernel() {
           <SplitKViz />
         </div>
         <p className="leading-7">
-          batch-1 gate/up projection처럼 output tile 수가 적으면 CTA가 적어 많은
-          SM이 memory request를 내지 못한다. 이때 Split-K는 reduction 비용을
-          추가하는 대신 K축을 여러 CTA로 나눠 occupancy와 memory-level
-          parallelism을 늘린다. 항상 유리한 기법이 아니라 shape별로 split 수와
-          reduction overhead를 튜닝해야 한다.
+          batch-1 gate/up projection처럼 output tile 수가 적으면 CTA도 적어 많은 SM이 memory request를 내지 못한다. Split-K는 이럴 때 K축을 여러 CTA로 나눠 occupancy와 memory-level parallelism을 늘리는데, 그 대신 reduction 비용이 붙는다. 그래서 항상 유리한 것은 아니고 shape별로 split 수와 reduction overhead를 튜닝해야 한다.
         </p>
 
         <h3 className="mt-8 mb-3 text-xl font-semibold">
@@ -33,17 +33,14 @@ export default function Kernel() {
           <TmemOverlapViz />
         </div>
         <p className="leading-7">
-          Blackwell의 tcgen05 MMA는 한 thread가 instruction을 issue하고 accumulator를 TMEM에 둔다. TMEM은 TMA와 다른 on-chip
-          tensor memory다. accumulator를 register file 밖에 두면 register pressure를 줄이고 load·MMA·epilogue를 겹칠 여지가
-          생기지만 barrier와 stage 설계가 자동으로 해결되는 것은 아니다.
+          Blackwell의 tcgen05 MMA는 한 thread가 instruction을 issue하고 accumulator를 TMA와는 다른 on-chip tensor memory인 TMEM에 둔다. accumulator가 register file 밖에 있으면 register pressure가 줄어 load·MMA·epilogue를 겹칠 여지가 생긴다. 다만 barrier와 stage 설계까지 저절로 해결되지는 않는다.
         </p>
         <TmemSource />
 
         <h3 className="mt-8 mb-3 text-xl font-semibold">3. PQ-GEMM fusion</h3>
         <p className="leading-7">
           PQ-GEMM은 activation quantization과 GEMM을 같은 pipeline에 넣는
-          구성을 가리키는 이 글의 약칭이다. 중간 activation의 HBM write/read와
-          kernel launch를 줄이려는 시도다.
+          구성을 가리키는 이 글의 약칭으로, 중간 activation의 HBM write/read와 kernel launch를 줄이려는 시도다.
         </p>
         <div className="not-prose my-6">
           <ShortExplainer spec={PQ_GEMM_SHORT} />

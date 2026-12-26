@@ -19,7 +19,7 @@ const SCENES = [
     arrived: 1,
     buffer: "event: content_bl",
     frames: ["ping"],
-    note: "chunk 1 안에서 빈 줄(\\n\\n)을 하나 찾았으므로 그 앞까지가 완전한 frame 하나입니다. 빈 줄 뒤의 ‘event: content_bl’은 아직 끝나지 않은 다음 frame이라 buffer에 남깁니다.",
+    note: "chunk 1에서 빈 줄(\\n\\n)을 하나 찾았으니 그 앞까지가 완전한 frame 하나다. 빈 줄 뒤의 ‘event: content_bl’은 아직 끝나지 않은 다음 frame이어서 buffer에 남긴다.",
   },
   {
     label: "chunk 2 도착",
@@ -27,7 +27,7 @@ const SCENES = [
     arrived: 2,
     buffer: "event: content_block_delta\\ndata: {\"index\":0,",
     frames: ["ping"],
-    note: "chunk 2는 buffer 뒤에 이어 붙습니다. event 이름은 완성됐지만 빈 줄이 아직 없으므로 내보낼 frame이 없습니다. 이 시점의 data를 JSON으로 parse하면 실패합니다.",
+    note: "chunk 2는 buffer 뒤에 이어 붙는다. event 이름은 다 왔지만 빈 줄이 아직 없어 내보낼 frame이 없다. 이때 data를 JSON으로 parse하면 실패한다.",
   },
   {
     label: "chunk 3 도착",
@@ -35,7 +35,7 @@ const SCENES = [
     arrived: 3,
     buffer: "",
     frames: ["ping", "content_block_delta"],
-    note: "빈 줄이 도착해 두 번째 frame이 완성됩니다. 이제서야 event와 data를 나누고 data를 provider schema로 parse합니다. chunk 3개가 frame 2개가 되었으니 chunk 하나 = event 하나가 아닙니다.",
+    note: "빈 줄이 도착해 두 번째 frame이 완성된다. 이제야 event와 data를 나누고 data를 provider schema로 parse한다. chunk 3개가 frame 2개가 되었으니 chunk 하나가 event 하나는 아니다.",
   },
   {
     label: "Pinned parser에서 보강할 곳",
@@ -43,7 +43,7 @@ const SCENES = [
     arrived: 3,
     buffer: "",
     frames: ["ping", "content_block_delta", "이후 도착한 새 event type (가정)"],
-    note: "Pinned SseParser는 frame을 공통 StreamEvent enum으로 곧바로 deserialize하므로 enum에 없는 새 event type은 parse error가 될 수 있고, buffer에도 명시적 최대 크기가 없습니다. 본문은 unknown event를 telemetry에 남기고 건너뛰는 정책과 bounded framing을 보강 지점으로 듭니다.",
+    note: "Pinned SseParser는 frame을 공통 StreamEvent enum으로 곧바로 deserialize해서 enum에 없는 새 event type은 parse error가 될 수 있고, buffer에도 정해진 최대 크기가 없다. 본문은 unknown event를 telemetry에 남기고 건너뛰는 정책과 bounded framing을 보강할 자리로 든다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function SseFramingViz() {
   return (
     <ApiSceneShell
       eyebrow="SSE framing"
-      title="HTTP chunk가 끊긴 자리와 event가 끝나는 자리는 다릅니다"
-      description="SSE에서 event 하나(frame)는 event:·data: 줄들 뒤에 빈 줄이 와야 끝납니다. \n은 줄바꿈 문자이고, 위 칸은 network가 잘라 보낸 HTTP chunk입니다(자른 위치와 내용은 가정)."
+      title="HTTP chunk가 끊기는 자리와 event가 끝나는 자리는 다르다"
+      description="SSE의 event 하나(frame)는 event:·data: 줄들 뒤에 빈 줄이 와야 끝난다. \n은 줄바꿈 문자이고, 위 칸은 network가 잘라 보낸 HTTP chunk다(자른 위치와 내용은 가정)."
       ariaLabel="세 개의 HTTP chunk가 buffer를 거쳐 두 개의 SSE frame이 되는 과정"
       scenes={SCENES}
       render={(active) => {

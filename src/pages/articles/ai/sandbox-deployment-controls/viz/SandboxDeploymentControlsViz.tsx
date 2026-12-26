@@ -4,12 +4,12 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["Pod 시작", "API 허용", "API 거절", "외부 전송", "임시 저장", "Pod 삭제"] as const;
 const NOTES = [
-  "img-job-91 Pod는 agent-reader ServiceAccount를 쓰고, kubelet은 audience와 만료 시간이 있는 projected token을 마운트합니다. 토큰을 넣는 일과 API 권한을 주는 일은 별개입니다.",
-  "프로세스가 자기 Job을 GET하면 API server가 토큰을 인증한 뒤 RBAC의 API group·verb·resource·namespace를 확인합니다. 토큰 인증까지 다섯 조건이 맞아서 200 응답이 돌아옵니다.",
-  "같은 토큰으로 Secret을 GET해도 secrets.get 권한이 없으므로 403입니다. 인증 성공은 요청한 동작까지 허용됐다는 뜻이 아닙니다.",
-  "결과 업로드는 Kubernetes API가 아니라 egress 정책을 지납니다. object gateway는 허용하지만 metadata IP는 차단합니다. 표준 NetworkPolicy와 FQDN 확장은 같은 기능이 아닙니다.",
-  "root filesystem은 읽기 전용이고 /work만 크기가 제한된 emptyDir입니다. 컨테이너가 종료돼도 같은 Pod가 남아 있는 동안 emptyDir 데이터는 남습니다.",
-  "Job 완료와 Pod 삭제를 구분합니다. Pod가 실제로 삭제될 때 kubelet이 Pod 수명에 묶인 emptyDir을 정리합니다. 외부 object storage의 결과는 별도 보존 정책을 따릅니다.",
+  "img-job-91 Pod는 agent-reader ServiceAccount를 쓰고, kubelet은 audience와 만료 시간이 있는 projected token을 마운트한다. 토큰을 넣는 일과 API 권한을 주는 일은 별개다.",
+  "프로세스가 자기 Job을 GET하면 API server가 토큰을 인증한 뒤 RBAC의 API group·verb·resource·namespace를 확인한다. 토큰 인증까지 다섯 조건이 맞으니 200 응답이 돌아온다.",
+  "같은 토큰으로 Secret을 GET하면 secrets.get 권한이 없어 403이다. 인증에 성공했다고 요청한 동작까지 허용된 것은 아니다.",
+  "결과 업로드는 Kubernetes API를 거치지 않고 egress 정책을 지난다. object gateway는 허용하지만 metadata IP는 차단한다. 표준 NetworkPolicy와 FQDN 확장은 같은 기능이 아니다.",
+  "root filesystem은 읽기 전용이고 /work만 크기가 제한된 emptyDir이다. 컨테이너가 끝나도 같은 Pod가 남아 있는 동안에는 emptyDir 데이터가 남는다.",
+  "Job 완료와 Pod 삭제는 구분해야 한다. Pod가 실제로 삭제될 때 kubelet이 Pod 수명에 묶인 emptyDir을 정리하며, 외부 object storage의 결과는 별도 보존 정책을 따른다.",
 ] as const;
 
 function Defs() {
@@ -52,7 +52,7 @@ export default function SandboxDeploymentControlsViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   const Drawing = DRAWINGS[scenes.active];
 
-  return <VizFrame eyebrow="한 Pod · 네 통제 경계" title="허용된 효과만 남기고 Pod 수명과 함께 닫습니다" description="img-job-91이 API를 읽고 결과를 업로드하고 임시 파일을 남긴 뒤 삭제되는 경로를 따라갑니다." note="그림은 Kubernetes v1.37 메커니즘과 CNI 확장 경계를 설명합니다. 실제 권한·주소·보존 시간은 대상 클러스터에서 별도로 고정해야 합니다." canvasClassName="p-3 sm:p-7">
+  return <VizFrame eyebrow="한 Pod · 네 통제 경계" title="허용한 효과만 남기고 Pod 수명과 함께 닫는다" description="img-job-91이 API를 읽고 결과를 업로드하고 임시 파일을 남긴 뒤 삭제되는 경로를 따라간다." note="그림은 Kubernetes v1.37의 메커니즘과 CNI 확장 경계를 설명한다. 실제 권한·주소·보존 시간은 대상 클러스터에서 따로 고정해야 한다." canvasClassName="p-3 sm:p-7">
     <div id={scenes.playbackId} data-viz-canvas data-viz-scene="sandbox-deployment-effects-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="한 이미지 생성 Pod가 신원과 권한, 외부 통신, 임시 저장, 삭제 통제를 지나는 과정" onKeyDown={scenes.onKeyDown} className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(39rem,calc(100svh-8rem))] sm:min-h-[33rem] sm:overflow-y-auto">
       <div data-viz-live-only className="flex flex-none flex-col justify-center"><p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p><h4 className="mt-2 break-keep text-lg font-bold">{SCENES[scenes.active]}</h4><div className="mt-3 border-y border-border py-3"><Drawing /></div><p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[scenes.active]}</p></div>
       <AnimatedSceneControls {...scenes} labels={SCENES} />

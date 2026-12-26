@@ -37,31 +37,31 @@ const STATES: readonly SceneState[] = [
     step: 0,
     ratio: INIT,
     showRetract: false,
-    note: "출력을 999개 더 만들 수 있는 실행 중 요청은 999×0.7=699.3칸으로 장부에 올라갑니다. 끝까지 예약하는 999칸보다 299.7칸 적습니다.",
+    note: "출력을 999개 더 만들 수 있는 실행 중 요청은 999×0.7=699.3칸으로 장부에 올라간다. 끝까지 예약할 때의 999칸보다 299.7칸 적다.",
   },
   {
     step: 200,
     ratio: INIT - 200 * DECAY,
     showRetract: false,
-    note: "retract 없이 decode가 200번 지나면 한 번에 0.001003씩 내려가 0.4993입니다. 남은 출력 800개는 399.5칸으로 셈합니다.",
+    note: "retract 없이 decode가 200번 지나면 한 번에 0.001003씩 내려가 0.4993이 된다. 남은 출력 800개는 399.5칸으로 센다.",
   },
   {
     step: 600,
     ratio: MIN,
     showRetract: false,
-    note: "600번째 step에서 바닥 0.7×0.14=0.098에 닿고 더 내려가지 않습니다. 남은 출력 400개의 예약은 39.2칸뿐입니다.",
+    note: "600번째 step에서 바닥 0.7×0.14=0.098에 닿고 더는 내려가지 않는다. 남은 출력 400개의 예약은 39.2칸뿐이다.",
   },
   {
     step: RETRACT_STEP,
     ratio: RETRACT_RATIO,
     showRetract: true,
-    note: "출력 250·200·150·100개인 네 요청 중 100개짜리를 돌려보내면 남은 셋으로 (600+20×3)÷(3,000+1)=0.2199를 다시 셉니다.",
+    note: "출력 250·200·150·100개인 네 요청 중 100개짜리를 돌려보내면 남은 셋으로 (600+20×3)÷(3,000+1)=0.2199를 다시 셈한다.",
   },
   {
     step: Math.round(FLOOR_AGAIN),
     ratio: MIN,
     showRetract: true,
-    note: "다시 올라간 비율도 같은 기울기로 내려가 약 122 step 뒤 바닥으로 돌아옵니다. 장부는 실패가 날 때마다 실제 진행률로 고쳐집니다.",
+    note: "다시 올라간 비율도 같은 기울기로 내려가 약 122 step 뒤 바닥으로 돌아온다. 장부는 실패가 날 때마다 실제 진행률로 고쳐진다.",
   },
 ];
 
@@ -82,9 +82,9 @@ export default function RatioRetractViz() {
   return (
     <VizFrame
       eyebrow="new_token_ratio"
-      title="비율은 조금씩 낮아지고 retract가 날 때 다시 오릅니다"
-      description="가로축은 decode step, 세로축은 실행 중 요청의 남은 출력에 곱하는 비율입니다. 점이 지금 장면의 값입니다."
-      note="기본값 0.7, 0.14, 600 step, 여유 20 step을 넣었습니다. 700번째 step의 retract와 네 요청의 출력 수는 설명용 가정입니다."
+      title="비율은 조금씩 낮아지다가 retract가 나면 다시 오른다"
+      description="가로축은 decode step, 세로축은 실행 중 요청의 남은 출력에 곱하는 비율이다. 점이 지금 장면의 값이다."
+      note="기본값 0.7, 0.14, 600 step, 여유 20 step을 넣었다. 700번째 step의 retract와 네 요청의 출력 수는 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

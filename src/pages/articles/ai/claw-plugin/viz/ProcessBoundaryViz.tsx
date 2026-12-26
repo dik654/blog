@@ -21,10 +21,10 @@ const OUTPUTS: readonly Slot[] = [
 const MISSING = ["permission enforcer 호출", "timeout", "output limit", "process group", "sandbox"] as const;
 
 const SCENES = [
-  { label: "process로 들어가는 것", summary: "stdin + environment + cwd", note: "auth_lint를 부르면 host는 command와 args로 process를 시작하고 input JSON을 stdin에 씁니다. Environment에는 CLAWD_로 시작하는 값 네 개를 더하고, plugin root가 있으면 current directory와 CLAWD_PLUGIN_ROOT도 맞춥니다." },
-  { label: "함께 따라가는 것", summary: "부모 environment 상속", note: "추가한 네 값만 넘어가는 것이 아닙니다. 부모 process의 environment가 기본으로 상속되므로 host가 가진 environment 값도 plugin process에서 보입니다." },
-  { label: "나오는 것", summary: "stdout · stderr · exit", note: "stdout과 stderr를 모아 두고 process가 끝날 때까지 기다린 뒤 결과를 만듭니다." },
-  { label: "이 함수에서 보이지 않는 것", summary: "점선 칸 다섯 개", note: "Manifest의 workspace-write는 선언입니다. Pinned PluginTool.execute 안에서는 이 label을 검사하는 enforcer 호출도, timeout·output limit·process group·sandbox도 보이지 않습니다. 다른 곳에서 막는지는 이 함수만으로 알 수 없습니다." },
+  { label: "process로 들어가는 것", summary: "stdin + environment + cwd", note: "auth_lint를 부르면 host는 command와 args로 process를 시작하고 input JSON을 stdin에 쓴다. Environment에는 CLAWD_로 시작하는 값 네 개를 더하며, plugin root가 있으면 current directory와 CLAWD_PLUGIN_ROOT도 맞춘다." },
+  { label: "함께 따라가는 것", summary: "부모 environment 상속", note: "추가한 네 값만 넘어가는 것이 아니다. 부모 process의 environment가 기본으로 상속되므로 host가 가진 environment 값도 plugin process에서 보인다." },
+  { label: "나오는 것", summary: "stdout · stderr · exit", note: "stdout과 stderr를 모아 두고 process가 끝날 때까지 기다린 뒤 결과를 만든다." },
+  { label: "이 함수에서 보이지 않는 것", summary: "점선 칸 다섯 개", note: "Manifest의 workspace-write는 선언이다. Pinned PluginTool.execute 안에서는 이 label을 검사하는 enforcer 호출도, timeout·output limit·process group·sandbox도 보이지 않는다. 다른 곳에서 막는지는 이 함수만으로 알 수 없다." },
 ] as const;
 
 function SlotBox({ slot, active }: { slot: Slot; active: number }) {
@@ -44,8 +44,8 @@ export default function ProcessBoundaryViz() {
   return (
     <PluginSceneShell
       eyebrow="Process boundary"
-      title="auth_lint process에 무엇이 들어가고 무엇이 빠져 있는가"
-      description="왼쪽은 process에 넘기는 입력, 가운데는 plugin command가 도는 process, 오른쪽은 host가 받아 오는 출력입니다. 맨 위 점선 칸은 pinned execute 함수에서 보이지 않는 장치입니다."
+      title="auth_lint process에 들어가는 것과 빠져 있는 것"
+      description="왼쪽은 process에 넘기는 입력, 가운데는 plugin command가 도는 process, 오른쪽은 host가 받아 오는 출력이다. 맨 위 점선 칸은 pinned execute 함수에서 보이지 않는 장치다."
       ariaLabel="plugin tool process의 stdin, environment, 출력과 이 함수에서 보이지 않는 제한 장치"
       scenes={SCENES}
       render={(active) => (

@@ -3,11 +3,11 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const STAGES = [
-  { label: "Tool 제안", owner: "Model/runtime", question: "무엇을 해 달라고 요청했나?", result: "exec · arguments", note: "Model이 tool call을 만들었어도 실제 효과는 아직 일어나지 않았습니다." },
-  { label: "허용 판정", owner: "Tool policy", question: "이 tool을 호출해도 되는가?", result: "allow 또는 deny", note: "deny가 이기며 sandbox나 elevated가 금지된 tool을 다시 허용하지 않습니다." },
-  { label: "실행 위치", owner: "Sandbox policy", question: "허용된 tool을 어디서 실행할까?", result: "sandbox 또는 host/node", note: "Sandbox는 tool 실행 위치를 바꿉니다. Gateway 프로세스 자체는 host에 남습니다." },
-  { label: "효과 증거", owner: "Tool executor", question: "실제로 무엇이 바뀌었나?", result: "tool result 또는 error", note: "Tool 결과만으로 외부 시스템의 변경까지 증명되지 않을 수 있습니다. 외부 효과는 해당 시스템의 조회 결과나 별도 멱등성 키로 확인해야 합니다." },
-  { label: "답장 전달", owner: "OpenClaw delivery", question: "원래 대화에 도착했나?", result: "terminalReceipt", note: "sourceReplyDelivered: true가 있으면 최종 답장이 외부 source 대화에 도착했음을 확인할 수 있습니다." },
+  { label: "Tool 제안", owner: "Model/runtime", question: "무엇을 해 달라고 요청했나?", result: "exec · arguments", note: "Model이 tool call을 만들었어도 실제 효과는 아직 일어나지 않았다." },
+  { label: "허용 판정", owner: "Tool policy", question: "이 tool을 호출해도 되는가?", result: "allow 또는 deny", note: "deny가 이기며, sandbox도 elevated도 금지된 tool을 다시 허용하지 않는다." },
+  { label: "실행 위치", owner: "Sandbox policy", question: "허용된 tool을 어디서 실행할까?", result: "sandbox 또는 host/node", note: "Sandbox가 바꾸는 것은 tool 실행 위치다. Gateway 프로세스 자체는 host에 남는다." },
+  { label: "효과 증거", owner: "Tool executor", question: "실제로 무엇이 바뀌었나?", result: "tool result 또는 error", note: "Tool 결과만으로는 외부 시스템의 변경까지 증명되지 않을 수 있다. 외부 효과는 해당 시스템의 조회 결과나 별도 멱등성 키로 확인해야 한다." },
+  { label: "답장 전달", owner: "OpenClaw delivery", question: "원래 대화에 도착했나?", result: "terminalReceipt", note: "sourceReplyDelivered: true가 있으면 최종 답장이 외부 source 대화에 도착했다고 확인할 수 있다." },
 ] as const;
 
 export default function OpenClawToolDeliveryViz() {
@@ -16,9 +16,9 @@ export default function OpenClawToolDeliveryViz() {
   return (
     <VizFrame
       eyebrow="제안 · 권한 · 실행 · 전달"
-      title="모델의 tool call과 실제 효과, 최종 답장은 서로 다른 상태입니다"
-      description="도구 이름 하나를 따라가며 호출 허용, 실행 위치, 효과 증거, 채널 전달 증거를 순서대로 구분합니다."
-      note="외부 API가 응답을 잃어 결과가 모호하면 무조건 다시 실행하지 않습니다. 기존 효과를 조회하거나 제한된 재시도·사람 검토로 끝냅니다."
+      title="tool call, 실제 효과, 최종 답장은 서로 다른 상태"
+      description="도구 이름 하나를 따라가며 호출 허용, 실행 위치, 효과 증거, 채널 전달 증거를 차례로 가른다."
+      note="외부 API가 응답을 잃어 결과가 모호할 때는 무조건 다시 실행하지 않고, 기존 효과를 조회하거나 제한된 재시도·사람 검토로 끝낸다."
       canvasClassName="p-2 sm:p-6"
     >
       <div id={scenes.playbackId} data-viz-canvas data-viz-scene="openclaw-tool-delivery" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="OpenClaw tool 판정과 답장 전달 장면" onKeyDown={scenes.onKeyDown} className="min-w-0 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">

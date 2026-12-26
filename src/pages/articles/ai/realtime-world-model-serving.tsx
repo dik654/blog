@@ -6,8 +6,8 @@ import Limits from "./realtime-world-model-serving/Limits";
 /**
  * 프레임 하나에 40ms: 실시간 월드 모델 서빙은 LLM 서빙과 무엇이 다른가 (2권 추론 인프라)
  *
- * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 한계만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./realtime-world-model-serving/viz/serving.shorts.ts (spec id realtime-world-model-serving, 감사: node scripts/audit-short-explainer.mjs --strict)
+ * 절마다 흐름 그림(ShortExplainer)을 먼저 보이고, 문단은 이유와 한계만 쓴다. 계산은 CalculationWalkthrough로 푼다.
+ * 장면 데이터: ./realtime-world-model-serving/viz/serving.shorts.ts (spec id rt-*, 감사: node scripts/audit-short-explainer.mjs --strict)
  * 영상 월드 모델 자체(행동 조건 생성, 잠재 행동)는 interactive-video-world-models 글이 소유하고 여기서는 서버가 받는 일만 다룬다.
  * KV 캐시 기본은 kv-cache-fundamentals, 창 밖 버리기와 sink는 sliding-window-kv-and-attention-sinks, 수용량 계산은 llm-serving-capacity가 소유한다.
  * 근거(모두 2026-12-24에 직접 열어 확인, 모두 초록·본문 일부만 읽음): Dreamer 4 논문(K=4, 256 토큰, 192프레임, 1.6B), Self Forcing 논문(굴러가는 캐시, 4스텝, H100),

@@ -6,49 +6,50 @@ import {
   SandboxBoundaryLocator,
   SandboxBoundaryMapReturn,
 } from "../shared/SandboxBoundaryLocator";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SBX_NVPROXY, SBX_VFIO } from "./viz/section-flows.shorts";
 import SandboxGpuIsolationViz from "./viz/SandboxGpuIsolationViz";
 import CombinationReceiptViz from "./viz/CombinationReceiptViz";
 
 export default function SandboxGpuIsolationArticle() {
   return (
-    <article id="overview" className="space-y-16">
-      <SandboxBoundaryLocator current="gpu" />
-
-      <section className="space-y-6">
+    <article className="space-y-16">
+      <section id="overview" className="space-y-6">
         <LessonHeader
           number="00"
           eyebrow="새 장치 경로"
-          title="GPU를 열면 드라이버와 DMA 경계가 붙습니다"
+          title="GPU를 열면 드라이버와 DMA 경계가 함께 붙는다"
         >
-          GPU 0을 배정받은 같은 CUDA 프로세스를 두 실행 경로로 보냅니다. 장치
-          요청을 누가 검사하고 GPU의 메모리 접근을 어디서 제한하는지 따라갑니다.
+          GPU 0을 배정받은 같은 CUDA 프로세스를 두 실행 경로로 보내 본다. 장치
+          요청은 누가 검사하고, GPU의 메모리 접근은 어디서 제한될까?
         </LessonHeader>
         <SandboxGpuIsolationViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            앞 글의 샌드박스에서 이미지 생성 작업이 GPU 0을 배정받았다고 하겠습니다.
-            CUDA 프로세스가 <code>/dev/nvidia0</code>을 여는 순간 CPU 시스템 호출
-            경계 밖에 GPU ioctl·드라이버·DMA 경로가 추가됩니다.
+            앞 글의 샌드박스에서 이미지 생성 작업이 GPU 0을 배정받았다고 하자.
+            CUDA 프로세스가 <code>/dev/nvidia0</code>을 여는 순간, CPU 시스템 호출
+            경계 바깥에 GPU ioctl·드라이버·DMA 경로가 더해진다.
           </p>
           <p>
             gVisor의 nvproxy는 지원하는 ioctl을 해석하고 인자와 메모리를 옮긴 뒤
-            호스트 NVIDIA 커널 드라이버로 전달합니다. Kata passthrough는 GPU를
-            VFIO 장치로 분리해 VM에 연결하고 게스트 NVIDIA 드라이버가 사용하게
-            합니다. IOMMU는 장치가 DMA로 접근할 수 있는 메모리 범위를 제한합니다.
+            호스트 NVIDIA 커널 드라이버에 넘긴다. Kata passthrough는 GPU를 VFIO 장치로
+            분리해 VM에 연결하고 게스트 NVIDIA 드라이버가 쓰게 하는데, 장치가 DMA로
+            접근할 수 있는 메모리 범위는 IOMMU가 제한한다.
           </p>
           <p>
-            두 경로는 같은 “GPU 지원”이 아닙니다. 첫째는 호스트 드라이버 앞의 요청
-            중개이고, 둘째는 게스트에 장치를 할당하는 경로입니다. 어느 쪽이든 GPU
-            모델·드라이버 ABI·런타임·리셋·다중 GPU 연결을 한 조합으로 검증해야 합니다.
+            둘을 똑같은 “GPU 지원”으로 부를 수는 없다. 하나는 호스트 드라이버 앞에서
+            요청을 중개하고, 다른 하나는 게스트에 장치를 할당한다. 어느 쪽이든 GPU
+            모델·드라이버 ABI·런타임·리셋·다중 GPU 연결을 한 조합으로 검증해야 한다.
           </p>
         </div>
         <ContentBoundary article="sandbox-gpu-isolation" />
+        <SandboxBoundaryLocator current="gpu" />
         <TermLesson
           name="GPU 장치 격리 경계"
-          oneLine="GPU 작업이 호스트·게스트 드라이버, VMM, IOMMU, 장치 수명주기 중 무엇을 신뢰하는지 밝힌 실행 계약입니다."
+          oneLine="GPU 작업이 호스트·게스트 드라이버, VMM, IOMMU, 장치 수명주기 가운데 무엇을 신뢰하는지 밝힌 실행 계약이다."
           shape="CUDA 프로세스 → 장치 요청 경로 → 드라이버 → GPU 메모리·연산"
-          example="CPU 호출을 gVisor에서 중개해도 CUDA ioctl이 nvproxy를 거쳐 호스트 NVIDIA 드라이버로 들어가는 경로는 별도로 남습니다."
-          boundary="CPU 샌드박스 결과를 GPU 경로에 그대로 적용하거나 한 GPU 세대의 지원을 다른 세대에 확대해서는 안 됩니다."
+          example="CPU 호출을 gVisor에서 중개해도, CUDA ioctl이 nvproxy를 거쳐 호스트 NVIDIA 드라이버로 들어가는 경로는 따로 남는다."
+          boundary="CPU 샌드박스에서 얻은 결과를 GPU 경로에 그대로 옮겨 적용하거나, 한 GPU 세대의 지원을 다른 세대로 넓혀서는 안 된다."
         />
       </section>
 
@@ -56,17 +57,18 @@ export default function SandboxGpuIsolationArticle() {
         <LessonHeader
           number="01"
           eyebrow="호스트 드라이버 앞"
-          title="nvproxy는 지원하는 ioctl만 중개합니다"
+          title="nvproxy가 중개하는 것은 지원하는 ioctl뿐"
         >
-          nvproxy가 만드는 경계와 여전히 남아 있는 호스트 드라이버 의존을 동시에
-          봅니다.
+          nvproxy가 만드는 경계와, 그 뒤에 여전히 남는 호스트 드라이버 의존을
+          함께 본다.
         </LessonHeader>
+        <ShortExplainer spec={SBX_NVPROXY} />
         <TermLesson
           name="GPU ioctl 중개"
-          oneLine="샌드박스가 GPU 장치 ioctl을 해석·검사·복사한 뒤 지원하는 요청만 호스트 드라이버로 전달하는 경계입니다."
+          oneLine="샌드박스가 GPU 장치 ioctl을 해석·검사·복사한 뒤, 지원하는 요청만 호스트 드라이버로 전달하는 경계다."
           shape="CUDA 프로세스 → nvproxy 검사·복사 → 호스트 NVIDIA 드라이버"
-          example="고정한 runsc 릴리스가 아는 드라이버 ABI와 ioctl은 중개하지만 모르는 명령이나 드라이버는 시작 또는 실행 중 거절될 수 있습니다."
-          boundary="호스트 드라이버가 신뢰 경계에서 사라지는 것이 아니고, 공식 지원 목록 밖 조합의 안전·기능을 보장하지 않습니다."
+          example="고정한 runsc 릴리스가 아는 드라이버 ABI와 ioctl은 중개하지만, 모르는 명령이나 드라이버는 시작이나 실행 중에 거절할 수 있다."
+          boundary="호스트 드라이버가 신뢰 경계에서 사라지는 것이 아니며, 공식 지원 목록 밖 조합의 안전과 기능은 보장되지 않는다."
         />
         <div id="paper-gvisor-gpu" className="scroll-mt-24">
           <CitationBlock
@@ -84,10 +86,10 @@ export default function SandboxGpuIsolationArticle() {
           </CitationBlock>
         </div>
         <p className="prose prose-neutral max-w-none dark:prose-invert">
-          이 릴리스 문서는 공식 지원 GPU로 T4·A100·A10G·L4·H100을 적습니다.
-          RTX A6000과 B300은 이 목록에 명시되어 있지 않습니다. 같은 아키텍처의 다른
-          GPU가 동작할 수 있다는 설명은 공식 지원과 같지 않으므로, 실제 장비에서는
-          <code>runsc nvproxy list-supported-drivers</code>와 별도 기능·금지 요청 검사가 필요합니다.
+          이 릴리스 문서가 공식 지원 GPU로 적은 것은 T4·A100·A10G·L4·H100이고,
+          RTX A6000과 B300은 목록에 명시돼 있지 않다. 같은 아키텍처의 다른 GPU가
+          동작할 수 있다는 설명은 공식 지원과 다르므로, 실제 장비에서는
+          <code>runsc nvproxy list-supported-drivers</code>와 별도의 기능·금지 요청 검사가 필요하다.
         </p>
       </section>
 
@@ -95,17 +97,18 @@ export default function SandboxGpuIsolationArticle() {
         <LessonHeader
           number="02"
           eyebrow="VM에 장치 할당"
-          title="VFIO와 IOMMU는 장치와 DMA 범위를 묶습니다"
+          title="VFIO와 IOMMU는 장치와 DMA 범위를 함께 묶는다"
         >
-          중개와 passthrough를 같은 것으로 보지 않습니다. 드라이버가 어디에 있고
-          장치의 메모리 접근을 누가 제한하는지 달라집니다.
+          중개와 passthrough는 다르다. 드라이버가 어디에 놓이고 장치의 메모리
+          접근을 누가 제한하는지가 바뀐다.
         </LessonHeader>
+        <ShortExplainer spec={SBX_VFIO} />
         <TermLesson
           name="GPU VFIO 장치 할당"
-          oneLine="호스트가 GPU를 VFIO 장치로 분리해 게스트 VM에 할당하고 IOMMU가 장치 DMA의 주소 변환과 접근 범위를 제한하는 방식입니다."
+          oneLine="호스트가 GPU를 VFIO 장치로 분리해 게스트 VM에 할당하고, IOMMU가 장치 DMA의 주소 변환과 접근 범위를 제한하는 방식이다."
           shape="게스트 드라이버 → 가상 PCI → VMM·VFIO → IOMMU → GPU"
-          example="Kata 게스트의 NVIDIA 드라이버가 할당된 GPU를 사용하고, 호스트의 device plugin·CDI·런타임이 장치 수명주기를 연결합니다."
-          boundary="Passthrough는 장치 리셋·공유·다중 GPU fabric·중첩 가상화를 자동으로 해결하지 않습니다."
+          example="Kata 게스트의 NVIDIA 드라이버가 할당된 GPU를 쓰고, 호스트의 device plugin·CDI·런타임이 장치 수명주기를 잇는다."
+          boundary="Passthrough가 장치 리셋·공유·다중 GPU fabric·중첩 가상화까지 저절로 해결해 주지는 않는다."
         />
         <div id="paper-linux-vfio" className="scroll-mt-24">
           <CitationBlock
@@ -144,22 +147,22 @@ export default function SandboxGpuIsolationArticle() {
         <LessonHeader
           number="03"
           eyebrow="한 조합의 근거"
-          title="GPU 이름이 아니라 장치 경로 전체를 고정합니다"
+          title="고정할 것은 GPU 이름이 아니라 장치 경로 전체"
         >
-          GPU 이름이 같아도 드라이버·런타임·VMM·IOMMU·리셋 방식이 달라지면
-          다른 경로입니다. 한 조합에서 확인한 결과만 그 조합의 근거로 씁니다.
+          GPU 이름이 같아도 드라이버·런타임·VMM·IOMMU·리셋 방식이 달라지면 다른
+          경로다. 한 조합에서 확인한 결과는 그 조합의 근거로만 쓴다.
         </LessonHeader>
+        <CombinationReceiptViz />
         <TermLesson
           name="GPU 호환 조합의 검증 영수증"
-          oneLine="GPU·드라이버·CUDA·샌드박스 런타임·VMM·IOMMU·topology와 금지 요청·리셋 결과를 한 묶음으로 남긴 근거입니다."
+          oneLine="GPU·드라이버·CUDA·샌드박스 런타임·VMM·IOMMU·topology와 금지 요청·리셋 결과를 한 묶음으로 남긴 근거다."
           shape="구성요소 버전 고정 → 기능 검사 → 격리·리셋 검사 → 결과 기록"
-          example="H100과 특정 드라이버·runsc가 통과해도 A6000이나 B300과 다른 드라이버 조합은 별도로 확인합니다."
-          boundary="공식 지원 목록과 실제 장비의 검증 결과는 서로 대신하지 않습니다."
+          example="H100과 특정 드라이버·runsc 조합이 통과해도, A6000이나 B300, 다른 드라이버 조합은 따로 확인한다."
+          boundary="공식 지원 목록과 실제 장비의 검증 결과는 어느 한쪽이 다른 쪽을 대신하지 못한다."
         />
-        <CombinationReceiptViz />
         <ExplainedFormula
-          question="왜 GPU 지원 여부를 각 경계의 AND로 계산할까요?"
-          idea="GPU가 보이더라도 드라이버 ABI·런타임 중개·IOMMU·리셋 중 하나가 실패하면 장치 수명주기가 완성되지 않기 때문입니다."
+          question="GPU 지원 여부를 왜 경계마다의 AND로 계산할까?"
+          idea="GPU가 보여도 드라이버 ABI·런타임 중개·IOMMU·리셋 가운데 하나가 실패하면 장치 수명주기가 완성되지 않는다."
           formula={String.raw`R=G\land D\land S\land I\land X`}
           annotatedFormula={String.raw`\begin{aligned}G_D&=\underbrace{G\land D}_{\text{GPU와 driver ABI 조합 확인}}\\G_S&=\underbrace{S\land I}_{\text{sandbox 경로와 IOMMU 격리 확인}}\\R&=\underbrace{G_D\land G_S\land X}_{\text{reset·negative test까지 통과해야 release}}\end{aligned}`}
           operations={[
@@ -189,34 +192,34 @@ export default function SandboxGpuIsolationArticle() {
             {
               symbol: "G",
               name: "GPU 모델 조건",
-              description: "검증 대상 GPU 모델·펌웨어 조합입니다.",
+              description: "검증 대상 GPU 모델·펌웨어 조합이다.",
             },
             {
               symbol: "D",
               name: "드라이버 조건",
-              description: "호스트 또는 게스트 드라이버 ABI가 맞으면 1입니다.",
+              description: "호스트 또는 게스트 드라이버 ABI가 맞으면 1이다.",
             },
             {
               symbol: "S",
               name: "샌드박스 경로 조건",
-              description: "nvproxy 또는 VFIO 경로가 지원되면 1입니다.",
+              description: "nvproxy 또는 VFIO 경로가 지원되면 1이다.",
             },
             {
               symbol: "I",
               name: "격리 조건",
-              description: "IOMMU·VMM·ioctl 제한이 검증되면 1입니다.",
+              description: "IOMMU·VMM·ioctl 제한이 검증되면 1이다.",
             },
             {
               symbol: "X",
               name: "수명주기 조건",
-              description: "리셋·해제·금지 요청 검사가 통과하면 1입니다.",
+              description: "리셋·해제·금지 요청 검사가 통과하면 1이다.",
             },
           ]}
           assumptions={[
-            "모든 조건은 같은 노드 이미지와 구성요소 버전에서 확인합니다.",
-            "다중 GPU·MIG·NVLink 같은 공유 경로는 별도 사례로 분리합니다.",
+            "모든 조건은 같은 노드 이미지와 구성요소 버전에서 확인한다.",
+            "다중 GPU·MIG·NVLink 같은 공유 경로는 별도 사례로 떼어 낸다.",
           ]}
-          interpretation="GPU 탐지와 CUDA 예제가 통과해도 리셋 검사가 실패하면 R=0입니다. 그 조합은 검증 완료가 아니라 실험 상태로 남깁니다."
+          interpretation="GPU 탐지와 CUDA 예제가 통과해도 리셋 검사가 실패하면 R=0이다. 그 조합은 검증 완료가 아닌 실험 상태로 남긴다."
         />
       </section>
 

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 2부 6장 서버 안의 길) 흐름. 부 층 6장 장면(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로가 "2권 추론 › GPU 여러 장 › 서버 안"이다.
@@ -16,7 +17,7 @@ export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-inside-server",
   tag: "6장 서버 안",
   question: "어느 선로를 지날까?",
-  scenes: [
+  scenes: ([
     {
       label: "느린 쌍",
       title: "GPU 여덟 개 중 한 쌍이 다섯 배 느리다",
@@ -62,5 +63,5 @@ export const INSIDE_SERVER_FLOW_SHORT: ShortExplainerSpec = {
       narration: "요청 하나가 지날 길은 연결표·허용 여부를 먼저 적고, 그다음 실제 전송의 지연과 대역폭을 쌍마다 잰다. 연결표에 이름이 있다고 속도까지 보장되지는 않는다.",
       mentions: ["요청 하나", "연결표·허용", "실제 전송"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("inside-server")),
 };

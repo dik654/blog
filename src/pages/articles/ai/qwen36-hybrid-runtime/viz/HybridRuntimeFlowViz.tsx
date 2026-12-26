@@ -8,7 +8,7 @@ const STAGES = [
     id: "prompt",
     label: "Prompt chunks",
     short: "입력 묶음",
-    detail: "Text·image·video token을 작은 chunk로 나눠 prefill합니다.",
+    detail: "Text·image·video token을 작은 chunk로 나눠 prefill한다.",
     state: "아직 확정된 cache 없음",
     tone: "border-slate-500/40 bg-slate-500/10 text-slate-800 dark:text-slate-200",
   },
@@ -17,7 +17,7 @@ const STAGES = [
     label: "Prefill commit",
     short: "두 state 생성",
     detail:
-      "Attention은 KV block을 붙이고 DeltaNet은 chunk 끝의 recurrent state를 만듭니다.",
+      "Attention은 KV block을 붙이고 DeltaNet은 chunk 끝의 recurrent state를 만든다.",
     state: "KV prefix + Delta state",
     tone: "border-sky-500/50 bg-sky-500/10 text-sky-800 dark:text-sky-200",
   },
@@ -26,7 +26,7 @@ const STAGES = [
     label: "Decode step",
     short: "한 token 갱신",
     detail:
-      "Attention은 긴 KV를 읽어 한 칸 추가하고 DeltaNet은 같은 shape의 state를 한 번 고칩니다.",
+      "Attention은 긴 KV를 읽고 한 칸을 더하며, DeltaNet은 shape이 그대로인 state를 한 번 고친다.",
     state: "accepted prefix + 1",
     tone: "border-amber-500/50 bg-amber-500/10 text-amber-900 dark:text-amber-100",
   },
@@ -35,7 +35,7 @@ const STAGES = [
     label: "MTP draft",
     short: "임시 분기",
     detail:
-      "여러 미래 token 후보를 임시 KV·recurrent state에 계산합니다. 아직 정본 prefix는 바꾸지 않습니다.",
+      "여러 미래 token 후보를 임시 KV·recurrent state에 계산한다. 정본 prefix는 아직 그대로다.",
     state: "committed + speculative branch",
     tone: "border-violet-500/50 bg-violet-500/10 text-violet-900 dark:text-violet-100",
   },
@@ -44,7 +44,7 @@ const STAGES = [
     label: "Accept / rollback",
     short: "원자적 판정",
     detail:
-      "Target이 승인한 prefix까지만 두 cache와 convolution history를 함께 commit하고 나머지는 버립니다.",
+      "Target이 승인한 prefix까지만 두 cache와 convolution history를 함께 commit하고 나머지는 버린다.",
     state: "같은 token boundary로 정렬",
     tone: "border-emerald-500/50 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100",
   },
@@ -114,9 +114,9 @@ export default function HybridRuntimeFlowViz() {
   return (
     <VizFrame
       eyebrow="요청 상태 흐름"
-      title="두 상태가 같은 승인 경계를 따라 움직입니다"
-      description="전체 흐름은 항상 보이고, 현재 단계만 확대됩니다. 그림에 초점을 둔 뒤 ← →로 이동하고 Space로 자동 재생을 켜거나 끌 수 있습니다."
-      note="MTP 후보는 임시 분기입니다. Attention KV만 되돌리거나 Delta state만 앞서가면 다음 token이 서로 다른 과거에서 계산됩니다."
+      title="두 상태는 같은 승인 경계를 따라 움직인다"
+      description="전체 흐름은 늘 보이고 현재 단계만 확대된다. 그림에 초점을 두면 ← →로 이동하고 Space로 자동 재생을 켜거나 끌 수 있다."
+      note="MTP 후보는 임시 분기다. Attention KV만 되돌리거나 Delta state만 앞서가면 다음 token이 서로 다른 과거에서 계산된다."
     >
       <div
         id={scenes.playbackId}

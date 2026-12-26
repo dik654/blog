@@ -34,10 +34,10 @@ const COLORS: Record<Kind, string> = {
 };
 
 const NOTES = [
-  "사진 1,369칸은 어느 사진이든 같은 image token ID입니다. ID만 보면 사진 Q를 보낸 R3가 R1의 사진 P 기록 86 block을 잘못 가져갑니다.",
-  "사진이 걸친 block마다 (사진 hash, offset)을 추가 키로 넣으면 Q와 P의 키가 갈립니다. 사진이 없는 첫 block 16 token만 재사용합니다.",
-  "같은 사진 P에 질문만 다른 R2는 위치 1,385까지 같습니다. 꽉 찬 block만 재사용하므로 86 block, 1,376 token이 hit입니다.",
-  "hit이 1,376에서 끝나 사진의 마지막 9칸(1,376~1,384)이 남습니다. 이 9칸의 embedding이 필요하므로 encoder cache에 P가 없으면 사진 전체를 다시 encode합니다.",
+  "사진 1,369칸은 어느 사진이든 같은 image token ID다. ID만 보면 사진 Q를 보낸 R3가 R1의 사진 P 기록 86 block을 잘못 가져간다.",
+  "사진이 걸친 block마다 (사진 hash, offset)을 추가 키로 넣으면 Q와 P의 키가 갈린다. 사진이 없는 첫 block 16 token만 재사용한다.",
+  "같은 사진 P에 질문만 다른 R2는 위치 1,385까지 같다. 꽉 찬 block만 재사용하므로 86 block, 1,376 token이 hit이다.",
+  "hit이 1,376에서 끝나 사진의 마지막 9칸(1,376~1,384)이 남는다. 이 9칸의 embedding이 필요하므로 encoder cache에 P가 없으면 사진 전체를 다시 encode한다.",
 ] as const;
 
 const CELL = 3.6;
@@ -53,9 +53,9 @@ export default function PrefixKeyViz() {
   return (
     <VizFrame
       eyebrow="Multimodal prefix key"
-      title="사진 hash가 키에 있어야 같은 token 열을 구별합니다"
-      description="칸 하나가 16 token block이고 위 줄 R1과 비교한 결과를 칠했습니다. 파랑은 맞는 재사용, 빨강은 잘못된 재사용, 주황은 일부만 같은 block입니다."
-      note="텍스트 15, 사진 시작 1, 사진 1,369, 사진 끝 1, 질문 20으로 둔 1,406 token 요청입니다(가정)."
+      title="사진 hash가 키에 있어야 같은 token 열을 구별한다"
+      description="칸 하나가 16 token block이고 위 줄 R1과 비교한 결과를 칠했다. 파랑은 맞는 재사용, 빨강은 잘못된 재사용, 주황은 일부만 같은 block이다."
+      note="텍스트 15, 사진 시작 1, 사진 1,369, 사진 끝 1, 질문 20으로 둔 1,406 token 요청이다(가정)."
     >
       <div
         id={scenes.playbackId}

@@ -1,11 +1,11 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "물리 manifest가 케이블 양끝을 고정합니다", body: "노드 3 OSFP와 노드 7 OSFP, cable serial, 각 host의 BDF를 한 edge로 기록합니다." },
-  { label: "Inventory가 물리 포트를 두 논리 endpoint에 연결합니다", body: "Split 뒤의 PF·netdev·RDMA device를 현재 host에서 다시 찾아 manifest에 결합합니다." },
-  { label: "두 논리 링크마다 다른 /30을 생성합니다", body: "노드 3↔7은 link 1에 10.137.1.0/30, link 2에 10.137.2.0/30을 사용합니다." },
-  { label: "Remote와 같은 /30의 GID와 exact HCA를 고릅니다", body: "주소 선택과 adapter allowlist는 다른 단계입니다. 둘 다 맞아야 의도한 direct path를 씁니다." },
-  { label: "Pair test 뒤 2→4→8노드 collective를 실행합니다", body: "Correctness·raw log·p95·counter를 같은 run ID로 보존하고 link-loss drill로 운영 경계를 닫습니다." },
+  { label: "물리 manifest가 케이블 양끝을 고정한다", body: "노드 3 OSFP와 노드 7 OSFP, cable serial, 각 host의 BDF를 한 edge로 기록한다." },
+  { label: "Inventory가 물리 포트를 두 논리 endpoint에 연결한다", body: "Split 뒤의 PF·netdev·RDMA device를 현재 host에서 다시 찾아 manifest에 결합한다." },
+  { label: "두 논리 링크마다 다른 /30을 만든다", body: "노드 3↔7은 link 1에 10.137.1.0/30, link 2에 10.137.2.0/30을 쓴다." },
+  { label: "Remote와 같은 /30의 GID와 exact HCA를 고른다", body: "주소 선택과 adapter allowlist는 다른 단계다. 둘 다 맞아야 의도한 direct path를 쓴다." },
+  { label: "Pair test 뒤 2→4→8노드 collective를 실행한다", body: "Correctness·raw log·p95·counter를 같은 run ID로 보존하고 link-loss drill로 운영 경계를 닫는다." },
 ] as const;
 
 const colors = ["#d97706", "#2563eb", "#0f766e", "#7c3aed", "#059669"];
@@ -31,7 +31,7 @@ function DesktopScene({ step }: { step: number }) {
         {i<rows.length-1&&<><line x1="58" y1={y+36} x2="58" y2={y+44} stroke={done?colors[i+1]:"#cbd5e1"}/><circle cx="58" cy={y+44} r="2.2" fill={done?colors[i+1]:"#cbd5e1"}/></>}
       </g>;
     })}
-    <text x="350" y="288" textAnchor="middle" fontSize="8.8" fill="#64748b">앞 단계가 불일치하면 뒤의 collective 숫자를 채택하지 않습니다</text>
+    <text x="350" y="288" textAnchor="middle" fontSize="8.8" fill="#64748b">앞 단계가 불일치하면 뒤의 collective 숫자를 채택하지 않는다</text>
   </svg>;
 }
 

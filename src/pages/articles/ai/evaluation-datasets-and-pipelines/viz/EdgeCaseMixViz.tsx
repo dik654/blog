@@ -10,9 +10,9 @@ const NORMAL_RATE = 6;
 const EDGE_RATE = 40;
 
 const SCENES = [
-  { label: "평범한 example 만 보면", summary: "180 × 6% = 10.8건 → 6%", edge: 20, showEdge: false, note: "평범한 180개만 채점하면 실패율은 6%입니다. 오른쪽 20개를 채우지 않으면 그 칸의 실패는 이 숫자에 들어오지 않습니다." },
-  { label: "경계·공격 사례 20개를 채우면", summary: "(10.8 + 8) ÷ 200 = 9.4%", edge: 20, showEdge: true, note: "전체의 10%인 20개가 실패 18.8건 가운데 8건, 약 43%를 차지합니다. 10.8건처럼 소수가 나오는 것은 비율로 계산한 평균이기 때문입니다." },
-  { label: "비율을 30%로 올리면 (가정)", summary: "(8.4 + 24) ÷ 200 = 16.2%", edge: 60, showEdge: true, note: "두 묶음의 실패율은 그대로 두고 구성만 바꿔도 전체 값이 9.4%에서 16.2%로 움직입니다. 비율을 너무 올리면 이 숫자가 실제 트래픽과 멀어지므로 글은 10% 안팎을 목표로 듭니다." },
+  { label: "평범한 example 만 보면", summary: "180 × 6% = 10.8건 → 6%", edge: 20, showEdge: false, note: "평범한 180개만 채점하면 실패율은 6%다. 오른쪽 20개를 비워 두면 그 칸의 실패는 이 숫자에 들어오지 않는다." },
+  { label: "경계·공격 사례 20개를 채우면", summary: "(10.8 + 8) ÷ 200 = 9.4%", edge: 20, showEdge: true, note: "전체의 10%인 20개가 실패 18.8건 가운데 8건, 약 43%를 차지한다. 10.8건처럼 소수가 나오는 것은 비율로 계산한 평균이기 때문이다." },
+  { label: "비율을 30%로 올리면 (가정)", summary: "(8.4 + 24) ÷ 200 = 16.2%", edge: 60, showEdge: true, note: "두 묶음의 실패율은 그대로 두고 구성만 바꿔도 전체 값이 9.4%에서 16.2%로 움직인다. 비율을 너무 올리면 이 숫자가 실제 트래픽과 멀어지니 10% 안팎을 목표로 잡는다." },
 ] as const;
 
 const W = 360;
@@ -28,8 +28,8 @@ export default function EdgeCaseMixViz() {
   return (
     <SceneShell
       eyebrow="golden set 구성"
-      title="적은 경계 사례가 실패의 큰 몫을 드러냅니다"
-      description="가로 폭은 example 개수, 세로 높이는 실패율이고 직사각형 넓이가 실패 건수입니다. 200개·20개·6%·40%는 본문의 가정입니다."
+      title="적은 경계 사례가 실패의 큰 몫을 드러낸다"
+      description="가로 폭은 example 개수, 세로 높이는 실패율이고 직사각형 넓이가 실패 건수다. 200개·20개·6%·40%는 본문의 가정이다."
       ariaLabel="평범한 example과 edge case의 개수, 실패율, 실패 건수 비교"
       scenes={SCENES}
       render={(active) => {

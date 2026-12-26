@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "Agent가 읽는다",
     summary: "snapshot digest = h1",
-    note: "Agent는 src/auth.ts를 읽고 그 content(digest h1)를 바탕으로 old_string → new_string edit를 만듭니다. digest는 같은 bytes에 같은 값을 주는 hash로, 읽은 version의 이름표 역할을 합니다.",
+    note: "Agent는 src/auth.ts를 읽고 그 content(digest h1)를 보고 old_string → new_string edit를 만든다. digest는 같은 bytes에 같은 값을 주는 hash라서 읽은 version의 이름표 노릇을 한다.",
   },
   {
     label: "다른 process가 바꾼다",
     summary: "현재 digest = h2",
-    note: "Edit가 도착하기 전에 다른 process가 같은 file을 h2로 바꿨습니다. 바뀐 file에는 old_string이 두 군데 있습니다. Agent의 edit는 여전히 h1을 보고 만든 것입니다.",
+    note: "Edit가 도착하기 전에 다른 process가 같은 file을 h2로 바꿨다. 바뀐 file에는 old_string이 두 군데 있지만, Agent의 edit는 여전히 h1을 보고 만든 것이다.",
   },
   {
     label: "pinned edit_file",
     summary: "첫 occurrence 교체 · 직접 write",
-    note: "pinned 구현은 expected digest를 받지 않으므로 h1과 h2를 비교하지 않습니다. replace_all=false라도 match가 둘이면 거부하지 않고 첫 occurrence를 바꾼 뒤 fs::write로 바로 씁니다. 그 위치가 agent가 의도한 곳인지는 확인하지 않습니다.",
+    note: "pinned 구현은 expected digest를 받지 않아 h1과 h2를 비교하지 않는다. replace_all=false라도 match가 둘이라는 이유로 거부하지 않고, 첫 occurrence를 바꾼 뒤 fs::write로 바로 쓴다. 그 위치가 agent가 의도한 곳인지는 확인하지 않는다.",
   },
   {
     label: "hardening 목표",
     summary: "h1 ≠ h2 → stale input 실패",
-    note: "개선된 API라면 expected digest h1과 현재 h2가 달라 덮어쓰지 않고 새 snapshot을 읽게 합니다. expected match count를 받으면 match 수가 다를 때도 거부합니다. 다만 digest 비교만으로 temporary file·atomic rename과 검사·사용 사이 symlink·rename race가 해결되지는 않으므로 따로 설계합니다.",
+    note: "개선한 API라면 expected digest h1과 현재 h2가 다르므로 덮어쓰지 않고 새 snapshot을 읽게 한다. expected match count를 받으면 match 수가 다를 때도 거부한다. 다만 digest 비교만으로는 temporary file·atomic rename과 검사·사용 사이의 symlink·rename race가 풀리지 않으니 따로 설계한다.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export default function StaleEditViz() {
     <SceneShell
       eyebrow="Stale edit"
       title="h1에서 만든 edit가 h2 file에 도착할 때"
-      description="왼쪽은 src/auth.ts의 현재 상태, 오른쪽은 edit를 적용할 때 거치는 검사입니다. 줄 내용은 위치만 보이려는 가정이며 old_string이 두 번 있다는 것만 본문의 조건입니다."
-      note="3장면은 commit b71afdd의 동작, 4장면은 아직 구현되지 않은 hardening 목표입니다."
+      description="왼쪽은 src/auth.ts의 현재 상태, 오른쪽은 edit를 적용할 때 거치는 검사다. 줄 내용은 위치만 보이려는 가정이고, 본문의 조건은 old_string이 두 번 있다는 것뿐이다."
+      note="3장면은 commit b71afdd의 동작이고, 4장면은 아직 구현되지 않은 hardening 목표다."
       ariaLabel="digest h1으로 만든 edit가 h2로 바뀐 file에 적용되는 과정"
       scenes={SCENES}
       render={(active) => (

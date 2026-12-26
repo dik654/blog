@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #crate-map "Dependency arrow는 호출 횟수가 아니라 compile-time 지식을 뜻합니다".
+ * 본문 대응: #crate-map "Dependency arrow는 호출 횟수가 아니라 compile-time 지식을 뜻한다".
  * 실행 순서(runtime → tool 호출)와 source 의존(tools → runtime contract)이 반대 방향임을 같은 상자 위에 겹쳐 봅니다.
  * 고정 commit의 manifest: CLI는 api·runtime·tools·commands·plugins를 조립, tools는 runtime contract 사용, runtime은 tools에 의존하지 않음.
  */
@@ -31,7 +31,7 @@ const SCENES = [
   {
     label: "실행 순서",
     summary: "runtime → tool 호출",
-    note: "파란 화살표는 실행 중 누가 누구를 부르는지입니다. CLI가 runtime을 조립해 turn을 시작하고, runtime은 ToolExecutor contract를 통해 tool을 호출합니다. tool의 typed result는 runtime으로 돌아옵니다.",
+    note: "파란 화살표는 실행 중에 누가 누구를 부르는지다. CLI가 runtime을 조립해 turn을 시작하고, runtime은 ToolExecutor contract를 거쳐 tool을 호출한다. tool의 typed result는 runtime으로 돌아온다.",
     boxes: ["cli", "runtime", "tools"] as readonly BoxKey[],
     arrows: [
       { from: [150, 46], to: [96, 98], label: "조립·시작", lx: 88, ly: 70, kind: "call" },
@@ -42,7 +42,7 @@ const SCENES = [
   {
     label: "compile-time 의존",
     summary: "tools → runtime, 반대는 없음",
-    note: "주황 화살표는 Cargo manifest의 의존, 즉 누가 누구의 type을 import하는지입니다. tools가 runtime contract를 사용하고 runtime은 tools crate에 의존하지 않습니다. runtime과 tools 사이에서는 실행 순서의 화살표(runtime → tool)와 방향이 반대입니다.",
+    note: "주황 화살표는 Cargo manifest의 의존, 즉 누가 누구의 type을 import하는지다. tools가 runtime contract를 쓰고 runtime은 tools crate에 의존하지 않는다. runtime과 tools 사이에서는 실행 순서의 화살표(runtime → tool)와 방향이 반대다.",
     boxes: ["cli", "others", "runtime", "tools"] as readonly BoxKey[],
     arrows: [
       { from: [150, 46], to: [96, 98], label: "의존", lx: 92, ly: 70, kind: "dep" },
@@ -55,7 +55,7 @@ const SCENES = [
   {
     label: "같은 contract 두 구현",
     summary: "실제 executor · test double",
-    note: "runtime이 concrete tool을 import하지 않고 interface만 부르므로 실제 executor와 test double이 같은 ToolExecutor contract를 각각 구현할 수 있습니다. 이것이 본문이 말하는 의존성 역전입니다. 본문은 실제 executor가 어느 crate에 있는지 말하지 않으므로 crate 상자와 따로 그렸습니다.",
+    note: "runtime이 concrete tool을 import하지 않고 interface만 부르므로 실제 executor와 test double이 같은 ToolExecutor contract를 각자 구현할 수 있다. 본문이 말하는 의존성 역전이 이것이다. 본문은 실제 executor가 어느 crate에 있는지 말하지 않으므로 crate 상자와 따로 그렸다.",
     boxes: ["runtime", "real", "double"] as readonly BoxKey[],
     arrows: [
       { from: [80, 176], to: [80, 142], label: "구현", lx: 98, ly: 163, kind: "dep" },
@@ -65,7 +65,7 @@ const SCENES = [
   {
     label: "역방향 의존",
     summary: "runtime → CLI type = 경계 위반",
-    note: "runtime이 CLI rendering type을 import하면 다른 UI가 중심 loop를 재사용하기 어렵습니다. 붉은 점선 같은 역방향 의존은 경계 위반을 찾는 신호입니다.",
+    note: "runtime이 CLI rendering type을 import하면 다른 UI가 중심 loop를 다시 쓰기 어렵다. 붉은 점선 같은 역방향 의존은 경계 위반을 찾는 신호다.",
     boxes: ["cli", "runtime", "tools"] as readonly BoxKey[],
     arrows: [
       { from: [212, 130], to: [148, 130], label: "contract 사용", lx: 180, ly: 146, kind: "dep" },
@@ -89,8 +89,8 @@ export default function DependencyDirectionViz() {
   return (
     <SceneShell
       eyebrow="호출 방향과 의존 방향"
-      title="runtime이 tool을 부르지만 import는 tools 쪽에서 합니다"
-      description="파란 화살표는 실행 순서(control flow), 주황 화살표는 compile-time 의존(Cargo dependency·import)입니다. 상자는 본문이 고정한 commit의 crate 이름을 따릅니다."
+      title="runtime이 tool을 부르지만 import는 tools 쪽에서 한다"
+      description="파란 화살표는 실행 순서(control flow), 주황 화살표는 compile-time 의존(Cargo dependency·import)이다. 상자 이름은 본문이 고정한 commit의 crate 이름을 따른다."
       ariaLabel="Claw Code crate 사이의 실행 순서와 compile-time 의존 방향 비교"
       scenes={SCENES}
       render={(active) => {

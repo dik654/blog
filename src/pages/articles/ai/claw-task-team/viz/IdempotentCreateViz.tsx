@@ -19,7 +19,7 @@ const SCENES = [
       { who: "registry", text: "새 번호 #42 생성", tone: "dup" },
     ],
     tasks: ["#41", "#42"],
-    note: "registry는 요청을 처리했지만 응답이 client에 닿지 않았습니다. client는 실패로 보고 다시 보내고, 순차 번호만 보는 registry는 이를 새 요청으로 받아 같은 작업이 두 번 생깁니다.",
+    note: "registry는 요청을 처리했지만 응답이 client에 닿지 않았다. client는 실패로 보고 다시 보내며, 순차 번호만 보는 registry가 이를 새 요청으로 받으면서 같은 작업이 두 번 생긴다.",
   },
   {
     label: "idempotency key를 받으면",
@@ -32,7 +32,7 @@ const SCENES = [
       { who: "registry", text: "k1 이미 있음 → #41 돌려줌", tone: "reuse" },
     ],
     tasks: ["#41"],
-    note: "idempotency key는 ‘이 요청이 앞의 그 요청과 같은 것’이라고 client가 붙여 보내는 이름입니다. registry는 같은 key를 다시 보면 새 task를 만들지 않고 기존 task와 맞춰 돌려줍니다.",
+    note: "idempotency key는 ‘이 요청이 앞의 그 요청과 같은 것’이라고 client가 붙여 보내는 이름이다. registry는 같은 key를 다시 보면 새 task를 만들지 않고 기존 task를 맞춰 돌려준다.",
   },
   {
     label: "cron instance가 둘이어도",
@@ -45,7 +45,7 @@ const SCENES = [
       { who: "", text: "", tone: "plain" },
     ],
     tasks: ["#41"],
-    note: "logical run은 ‘이 schedule의 몇 시 회차’라는 논리적 실행 한 번입니다. schedule ID와 예정 시각을 key로 쓰면 두 scheduler instance가 같은 회차를 동시에 처리해도 task는 하나만 생깁니다. 이름과 시각은 가정입니다.",
+    note: "logical run은 ‘이 schedule의 몇 시 회차’라는 논리적 실행 한 번이다. schedule ID와 예정 시각을 key로 쓰면 두 scheduler instance가 같은 회차를 동시에 처리해도 task는 하나만 생긴다. 이름과 시각은 가정이다.",
   },
 ] as const satisfies readonly { label: string; summary: string; steps: readonly Step[]; tasks: readonly string[]; note: string }[];
 
@@ -61,7 +61,7 @@ export default function IdempotentCreateViz() {
     <SceneShell
       eyebrow="create 재시도"
       title="응답이 사라진 재시도가 task를 하나 더 만드는가"
-      description="왼쪽은 위에서 아래로 일어난 순서이고, 오른쪽 칸은 그 결과 registry에 실제로 남은 task입니다. 번호와 key 이름은 가정입니다."
+      description="왼쪽은 위에서 아래로 일어난 순서이고 오른쪽 칸은 그 결과 registry에 실제로 남은 task다. 번호와 key 이름은 가정이다."
       ariaLabel="timeout 뒤 재시도에서 순차 번호와 idempotency key가 만드는 task 수 비교"
       scenes={SCENES}
       render={(active) => {

@@ -11,10 +11,10 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "갈래가 둘", summary: "중간 표현만으로는 어느 쪽?", branch: "none", input: "현재 중간 표현", errorMark: false, note: "같은 현재 중간 표현 뒤에서 A를 뽑느냐 B를 뽑느냐에 따라 다음 중간 표현도 달라집니다. 어떤 토큰을 뽑을지 모르면 어느 갈래를 예측할지 정해지지 않습니다." },
-  { label: "토큰 A를 함께 넣음", summary: "A 갈래를 예측", branch: "A", input: "현재 중간 표현 + 고른 토큰 A", errorMark: false, note: "이미 고른 다음 토큰을 한 시점 앞선 입력에 함께 넣어 어느 갈래를 예측할지 알려 줍니다." },
-  { label: "토큰 B를 함께 넣음", summary: "B 갈래를 예측", branch: "B", input: "현재 중간 표현 + 고른 토큰 B", errorMark: false, note: "같은 현재 중간 표현이어도 입력에 든 토큰이 B이면 다른 갈래를 예측합니다." },
-  { label: "남는 것은 예측 오차", summary: "두 가지를 구분", branch: "A", input: "현재 중간 표현 + 고른 토큰 A", errorMark: true, note: "갈래를 고르는 것은 토큰 선택의 불확실성이고, 고른 갈래를 얼마나 맞히느냐는 학습된 제안기의 예측 오차입니다. 둘을 구분해야 합니다." },
+  { label: "갈래가 둘", summary: "중간 표현만으로는 어느 쪽?", branch: "none", input: "현재 중간 표현", errorMark: false, note: "같은 현재 중간 표현 뒤에서 A를 뽑느냐 B를 뽑느냐에 따라 다음 중간 표현도 달라진다. 어떤 토큰을 뽑을지 모르면 어느 갈래를 예측할지 정해지지 않는다." },
+  { label: "토큰 A를 함께 넣음", summary: "A 갈래를 예측", branch: "A", input: "현재 중간 표현 + 고른 토큰 A", errorMark: false, note: "이미 고른 다음 토큰을 한 시점 앞선 입력에 함께 넣어 어느 갈래를 예측할지 알려 준다." },
+  { label: "토큰 B를 함께 넣음", summary: "B 갈래를 예측", branch: "B", input: "현재 중간 표현 + 고른 토큰 B", errorMark: false, note: "같은 현재 중간 표현이어도 입력에 든 토큰이 B이면 다른 갈래를 예측한다." },
+  { label: "남는 것은 예측 오차", summary: "두 가지를 구분", branch: "A", input: "현재 중간 표현 + 고른 토큰 A", errorMark: true, note: "갈래를 고르는 것은 토큰 선택의 불확실성이고, 고른 갈래를 얼마나 맞히느냐는 학습된 제안기의 예측 오차다. 둘을 구분해야 한다." },
 ];
 
 const BLUE = "#2563eb";
@@ -43,8 +43,8 @@ export default function EagleBranchViz() {
   return (
     <SceneShell
       eyebrow="EAGLE · 후보 A와 B"
-      title="같은 중간 표현 뒤에서도 고른 토큰에 따라 다음 갈래가 달라집니다"
-      description="중간 표현(feature)은 기준 모델이 토큰을 고르기 전에 만드는 내부 값이고, 제안기는 그 다음 시점을 예측합니다."
+      title="같은 중간 표현 뒤에서도 고른 토큰에 따라 다음 갈래가 달라진다"
+      description="중간 표현(feature)은 기준 모델이 토큰을 고르기 전에 만드는 내부 값이고, 제안기는 그 다음 시점을 예측한다."
       ariaLabel="현재 중간 표현에서 다음 토큰에 따라 갈라지는 다음 중간 표현"
       scenes={SCENES}
       render={(active) => {

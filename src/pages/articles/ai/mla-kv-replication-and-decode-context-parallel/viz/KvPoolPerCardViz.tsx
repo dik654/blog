@@ -42,13 +42,13 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "가중치는 8장에 나뉩니다",
+    label: "가중치는 8장에 나뉜다",
     summary: "장마다 약 74 GB · 기록 0개",
     limitGb: null,
     limitLabel: "",
     blocks: () => [],
     footer: () => "비어 있음",
-    note: "체크포인트 595.2 GB를 8장이 나눠 들면 장마다 약 74 GB입니다(균등 분배 가정). 96 GB 카드에서 이 몫과 실행용 공간을 빼고 남은 약 13~16 GB가 대화 기록을 담는 자리입니다.",
+    note: "체크포인트 595.2 GB를 8장이 나눠 들면 장마다 약 74 GB다(균등 분배 가정). 96 GB 카드에서 이 몫과 실행용 공간을 빼고 남은 약 13~16 GB가 대화 기록을 담는 자리다.",
   },
   {
     label: "200K 대화 하나 · 숫자당 2 byte",
@@ -57,7 +57,7 @@ const SCENES: readonly Scene[] = [
     limitLabel: "자리 13.4 GB",
     blocks: () => [{ gb: 14.05, color: AGENT_COLORS[0] }],
     footer: () => "사본",
-    note: "token 하나의 기록 70,272 byte에 200,000 token을 곱하면 14.1 GB입니다. 이 기록이 8장 모두에 통째로 놓입니다. 측정된 자리는 약 19만 token이라 200K 대화 하나도 끝까지 담지 못합니다.",
+    note: "token 하나의 기록 70,272 byte에 200,000 token을 곱하면 14.1 GB다. 이 기록이 8장 모두에 통째로 놓인다. 측정된 자리는 약 19만 token이라 200K 대화 하나도 끝까지 담지 못한다.",
   },
   {
     label: "숫자당 1 byte로 줄이기",
@@ -69,7 +69,7 @@ const SCENES: readonly Scene[] = [
       { gb: 7.03, color: AGENT_COLORS[1] },
     ],
     footer: () => "사본",
-    note: "숫자 하나를 1 byte로 저장하면 대화 하나가 7.0 GB라 장마다 두 개가 들어갑니다. 그래도 8장이 같은 두 대화를 똑같이 들고 있으므로 노드 전체가 받는 대화는 두 개뿐입니다.",
+    note: "숫자 하나를 1 byte로 저장하면 대화 하나가 7.0 GB라 장마다 두 개가 들어간다. 그래도 8장이 같은 두 대화를 똑같이 들고 있으므로 노드 전체가 받는 대화는 두 개뿐이다.",
   },
   {
     label: "token을 8장에 나눠 담기",
@@ -78,7 +78,7 @@ const SCENES: readonly Scene[] = [
     limitLabel: "자리 15.9 GB",
     blocks: () => Array.from({ length: 18 }, (_, index) => ({ gb: 0.879, color: AGENT_COLORS[index % AGENT_COLORS.length] })),
     footer: (gpu) => `${gpu + 1}/8 조각`,
-    note: "대화마다 token을 8장에 번갈아 나누면 한 장이 드는 몫은 0.88 GB입니다. 같은 자리에 18개 대화의 조각이 들어가고, 장마다 서로 다른 조각이라 중복이 없습니다. 측정값 3,621,504 token을 200,000으로 나눈 값과 같습니다.",
+    note: "대화마다 token을 8장에 번갈아 나누면 한 장이 드는 몫은 0.88 GB다. 같은 자리에 18개 대화의 조각이 들어가고, 장마다 서로 다른 조각이라 중복이 없다. 측정값 3,621,504 token을 200,000으로 나눈 값과 같다.",
   },
 ];
 
@@ -93,9 +93,9 @@ export default function KvPoolPerCardViz() {
   return (
     <VizFrame
       eyebrow="GPU 한 장의 KV 자리"
-      title="8장을 꽂아도 같은 기록이 장마다 놓이면 담는 양은 한 장 몫입니다"
-      description="열은 GPU 한 장의 대화 기록 자리를 확대한 것입니다. 색이 같은 칸은 같은 대화의 기록이고 점선은 측정값에서 역산한 자리의 끝입니다."
-      note="Kimi K2.5, 8×RTX PRO 6000, 200K token 대화 기준입니다. 자리 크기는 커뮤니티 측정 token 수로 역산했습니다."
+      title="8장을 꽂아도 같은 기록이 장마다 놓이면 담는 양은 한 장 몫이다"
+      description="열은 GPU 한 장의 대화 기록 자리를 확대한 것이다. 색이 같은 칸은 같은 대화의 기록이고 점선은 측정값에서 거꾸로 셈한 자리의 끝이다."
+      note="Kimi K2.5, 8×RTX PRO 6000, 200K token 대화 기준이다. 자리 크기는 커뮤니티 측정 token 수로 거꾸로 셈했다."
     >
       <div
         id={scenes.playbackId}

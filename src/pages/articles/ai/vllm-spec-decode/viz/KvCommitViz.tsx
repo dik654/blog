@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
     rollback: false,
     textLen: 4,
     computed: "3",
-    note: "확정된 글은 네 자리이고 KV는 앞 세 자리(위치 0~2)만 있습니다. 위치 3의 ④는 지난 회차에 정해졌지만 아직 입력으로 넣은 적이 없습니다.",
+    note: "확정된 글은 네 자리이고 KV는 앞 세 자리(위치 0~2)만 있다. 위치 3의 ④는 지난 회차에 정해졌지만 아직 입력으로 넣은 적이 없다.",
   },
   {
     label: "입력 5칸 · 점수 주소 [0..4]",
@@ -45,7 +45,7 @@ const SCENES: readonly Scene[] = [
     rollback: false,
     textLen: 4,
     computed: "3",
-    note: "④와 후보 A·B·B·A를 한 번에 넣습니다. 점수 0은 위치 3에서 나와 위치 4의 A를 판단합니다. 점수 0~3은 후보 네 개, 점수 4는 보너스용으로 한 칸씩 밀려 읽습니다.",
+    note: "④와 후보 A·B·B·A를 한 번에 넣는다. 점수 0은 위치 3에서 나와 위치 4의 A를 판단한다. 점수 0~3은 후보 네 개, 점수 4는 보너스용으로 한 칸씩 밀려 읽는다.",
   },
   {
     label: "검증 forward · KV 잠정 8",
@@ -55,7 +55,7 @@ const SCENES: readonly Scene[] = [
     rollback: false,
     textLen: 4,
     computed: "3 + 5 = 8",
-    note: "forward는 입력 다섯 위치마다 K/V를 씁니다. 판정 전이라 위치 3~7이 모두 계산된 것으로 세어져 계산 완료 길이가 잠정 8이 됩니다.",
+    note: "forward는 입력 다섯 위치마다 K/V를 쓴다. 판정 전이라 위치 3~7이 모두 계산된 것으로 세어져 계산 완료 길이가 잠정 8이 된다.",
   },
   {
     label: "판정 · 수락 2 · 거부 2",
@@ -65,7 +65,7 @@ const SCENES: readonly Scene[] = [
     rollback: false,
     textLen: 4,
     computed: "8",
-    note: "A·B를 수락하고 셋째 B에서 첫 거부가 납니다. 넷째 A는 판단하지 않고 버립니다. num_accepted=3−1=2, num_rejected=4−2=2입니다.",
+    note: "A·B를 수락하고 셋째 B에서 첫 거부가 난다. 넷째 A는 판단하지 않고 버린다. num_accepted=3−1=2, num_rejected=4−2=2다.",
   },
   {
     label: "되돌림 · 글 7 · KV 6",
@@ -75,7 +75,7 @@ const SCENES: readonly Scene[] = [
     rollback: true,
     textLen: 7,
     computed: "8 − 2 = 6",
-    note: "계산 완료 길이에서 거부 2를 빼 6이 됩니다. 글은 4 + 수락 2 + 교체 A 1 = 7입니다. 위치 6의 새 A는 KV가 없고, 셋째 B가 남긴 KV를 대신 쓰지 않습니다. 다음 계산은 위치 6에서 시작합니다.",
+    note: "계산 완료 길이에서 거부 2를 빼 6이 된다. 글은 4 + 수락 2 + 교체 A 1 = 7이다. 위치 6의 새 A는 KV가 없고, 셋째 B가 남긴 KV를 대신 쓰지 않는다. 다음 계산은 위치 6에서 시작한다.",
   },
 ];
 
@@ -128,9 +128,9 @@ export default function KvCommitViz() {
   return (
     <VizFrame
       eyebrow="Verify forward · KV rollback"
-      title="검증은 다섯 위치의 KV를 쓰고, 거부 수만큼 계산 완료 길이를 되돌립니다"
-      description="가로는 토큰 위치 0~7입니다. 위 줄은 글, 가운데 줄은 그 위치의 KV, 아래 줄은 이번 forward에 넣은 입력과 점수 주소입니다."
-      note="logits_indices=[0,1,2,3,4], target_logits_indices=[0,1,2,3], bonus=[4]는 단일 요청 기준입니다. 늦은 출력·빈자리·선점이 없는 동기 경로입니다."
+      title="검증은 다섯 위치의 KV를 쓰고, 거부 수만큼 계산 완료 길이를 되돌린다"
+      description="가로는 토큰 위치 0~7이다. 위 줄은 글, 가운데 줄은 그 위치의 KV, 아래 줄은 이번 forward에 넣은 입력과 점수 주소다."
+      note="logits_indices=[0,1,2,3,4], target_logits_indices=[0,1,2,3], bonus=[4]는 단일 요청 기준이다. 늦은 출력·빈자리·선점이 없는 동기 경로다."
     >
       <div
         id={scenes.playbackId}

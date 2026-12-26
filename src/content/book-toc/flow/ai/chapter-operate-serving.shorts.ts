@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 2권 4부 13장 ‘부하 시험·비용·라우팅·장애’ 흐름. 부 그림 13장 칸(C1·R0)의 확대다: zoom.origin이 그 칸 가운데(222, 25)이다.
@@ -39,7 +40,7 @@ export const OPERATE_SERVING_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-operate",
   tag: "13장 운영",
   question: "약속한 지연을 지키려면?",
-  scenes: [
+  scenes: ([
     {
       label: "도착",
       title: "서비스 중인 서버에 요청 하나가 도착한다",
@@ -103,5 +104,5 @@ export const OPERATE_SERVING_FLOW_SHORT: ShortExplainerSpec = {
       narration: "모델이 여럿인데 GPU가 모자라면 덜 쓰는 것을 내려 둔다. 그 모델을 부른 요청 하나는 16GB 가중치가 CPU 메모리에 있으면 0.64초, 원격 저장소에 있으면 16초를 더 기다린다. 대역폭은 가정이다.",
       mentions: ["0.64~16초", "요청 하나"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("operate-serving")),
 };

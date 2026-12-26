@@ -14,7 +14,7 @@ const cell = (id: string, label: string, role: string, col: 0 | 1, i: number, to
 export const SPREAD_VS_PACK_SHORT: ShortExplainerSpec = {
   id: "gpu-spread-vs-pack",
   tag: "GPU 조각남 · 배치",
-  question: "빈 GPU가 16장인데 왜 8장짜리가 안 들어갈까?",
+  question: "왜 8장이 안 들어갈까?",
   scenes: [
     {
       label: "퍼진 배치",

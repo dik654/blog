@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 본문 절(9개, 순서 그대로): 위 주석의 목록과 같다. 확인한 것(sources)·예측 질문 끝 절은 장면이 없다.
  * 숫자는 모두 글에 있는 값이다. 100→80→50MW·384대·1,500kg·15% 등은 설명용 가정이다.
  */
-const ZOOM = { path: ["2권 추론", "한국 계약", "센터 고르기"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "한국 계약", "센터 고르기"], origin: { x: 66, y: 99 } } as const;
 
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];
 /** 안쪽 상자가 차례로 놓이는 다섯 자리. 새 상자는 항상 다음 자리를 쓰고, 앞의 둘만 남긴다. */

@@ -44,7 +44,7 @@ const SCENES: readonly Scene[] = [
     cellText: (r) => `h${r}`,
     perRank: "2,048 B",
     summary: "장마다 2,048 B · 중복 없음",
-    note: "head 하나의 K와 V는 128개씩, 2 byte라 token 하나에 512 byte입니다. rank마다 다른 head를 맡아 token 4개면 2,048 byte이고, 네 장을 합친 8,192 byte가 모두 다른 기록입니다.",
+    note: "head 하나의 K와 V는 128개씩, 2 byte라 token 하나에 512 byte다. rank마다 다른 head를 맡아 token 4개면 2,048 byte이고, 네 장을 합친 8,192 byte가 모두 다른 기록이다.",
   },
   {
     label: "공유 묶음 576개를 4장에",
@@ -55,7 +55,7 @@ const SCENES: readonly Scene[] = [
     cellText: () => "c",
     perRank: "4,608 B",
     summary: "장마다 4,608 B · 같은 기록 4벌",
-    note: "모든 head가 함께 읽는 숫자 576개는 token 하나에 1,152 byte입니다. 나눌 head가 하나뿐이라 네 장이 같은 1,152 byte를 token마다 들고 있어 장마다 4,608 byte입니다. 모델 전체로는 작은 쪽이 장 단위로는 더 큽니다.",
+    note: "모든 head가 함께 읽는 숫자 576개는 token 하나에 1,152 byte다. 나눌 head가 하나뿐이라 네 장이 같은 1,152 byte를 token마다 들고 있어 장마다 4,608 byte다. 모델 전체로는 작은 쪽이 장 단위로는 더 크다.",
   },
   {
     label: "token을 4장에 나눠 담기",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     cellText: () => "c",
     perRank: "1,152 B",
     summary: "장마다 1,152 B · 중복 없음",
-    note: "token 0은 rank 0, token 1은 rank 1에 두는 식으로 번갈아 나누면 장마다 token 하나, 1,152 byte만 남습니다. 네 장 합계 4,608 byte가 서로 다른 기록입니다.",
+    note: "token 0은 rank 0, token 1은 rank 1에 두는 식으로 번갈아 나누면 장마다 token 하나, 1,152 byte만 남는다. 네 장 합계 4,608 byte가 서로 다른 기록이다.",
   },
   {
     label: "KV head 4개를 8장에",
@@ -77,7 +77,7 @@ const SCENES: readonly Scene[] = [
     cellText: (r) => `h${Math.floor(r / 2)}`,
     perRank: "2,048 B",
     summary: "장마다 2,048 B · 같은 기록 2벌",
-    note: "GPU를 8장으로 늘려도 head는 4개라 이웃한 두 장이 같은 head를 듭니다. 장마다 2,048 byte로 TP4와 같고, 8장 합계 16,384 byte 중 서로 다른 기록은 절반입니다.",
+    note: "GPU를 8장으로 늘려도 head는 4개라 이웃한 두 장이 같은 head를 든다. 장마다 2,048 byte로 TP4와 같고, 8장 합계 16,384 byte 중 서로 다른 기록은 절반이다.",
   },
 ];
 
@@ -92,9 +92,9 @@ export default function RankBytesViz() {
   return (
     <VizFrame
       eyebrow="rank마다 드는 byte"
-      title="모델 전체로 작은 기록이 GPU 한 장에서는 더 클 수 있습니다"
-      description="층 1개, token 4개, 숫자당 2 byte입니다. 열은 rank, 행은 token이고 칸 폭은 그 칸의 byte에 비례합니다."
-      note="head 수 4와 head 폭 128은 작은 사례용 가정입니다. 576은 Kimi K2.5 config의 512 + 64입니다."
+      title="모델 전체로 작은 기록이 GPU 한 장에서는 더 클 수 있다"
+      description="층 1개, token 4개, 숫자당 2 byte다. 열은 rank, 행은 token이고 칸 폭은 그 칸의 byte에 비례한다."
+      note="head 수 4와 head 폭 128은 작은 사례용 가정이다. 576은 Kimi K2.5 config의 512 + 64다."
     >
       <div
         id={scenes.playbackId}

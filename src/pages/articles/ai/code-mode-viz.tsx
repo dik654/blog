@@ -106,7 +106,7 @@ export function CodeModeRuntimeViz() {
   return (
     <StoryShell
       title="#101–#105 label 작업을 capability·result·effect 경계로 나눠 본다"
-      subtitle="#101·#102 성공, #103 timeout, #104·#105 미시작 상태를 한 번의 성공으로 뭉개지 않습니다."
+      subtitle="#101·#102 성공, #103 timeout, #104·#105 미시작이라는 상태를 ‘한 번 성공’으로 뭉개지 않는다."
       labels={labels}
       {...story}
     >

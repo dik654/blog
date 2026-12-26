@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * B 자리의 선택은 하나뿐이므로 Y를 고른다고 두면 같은 부모의 RBX 둘째 칸은 0이다.
  */
 const SCENES = [
-  { label: "칸마다 비교", summary: "같으면 1 · 다르면 0", note: "둘째 칸부터 부모 위치에서 큰 모델이 고른 글자와 비교합니다. RAY는 [1, 1], RAX는 [1, 0]입니다. B 아래에서 큰 모델이 Y를 고른다고 두면 RBY는 [0, 1]입니다." },
-  { label: "앞에서부터 곱합니다", summary: "첫 0 뒤는 전부 0", note: "cumprod는 비교값을 앞에서부터 곱합니다. RBY의 [0, 1]은 [0, 0]이 됩니다. 둘째 칸이 1이어도 첫 칸이 0이면 0이 되어 첫 실패 뒤를 확정하지 못합니다." },
-  { label: "합이 연속 일치 길이", summary: "최대 2 → 행 2", note: "합이 연속 일치 길이입니다. RAY의 2가 최대이므로 원문 순서의 행 번호 2를 고릅니다. 길이 2와 행 번호 2는 다른 값입니다." },
+  { label: "칸마다 비교", summary: "같으면 1 · 다르면 0", note: "둘째 칸부터 부모 위치에서 큰 모델이 고른 글자와 비교한다. RAY는 [1, 1], RAX는 [1, 0]이다. B 아래에서 큰 모델이 Y를 고른다고 두면 RBY는 [0, 1]이다." },
+  { label: "앞에서부터 곱한다", summary: "첫 0 뒤는 전부 0", note: "cumprod는 비교값을 앞에서부터 곱한다. RBY의 [0, 1]은 [0, 0]이 된다. 둘째 칸이 1이어도 첫 칸이 0이면 0이 되어 첫 실패 뒤를 확정하지 못한다." },
+  { label: "합이 연속 일치 길이", summary: "최대 2 → 행 2", note: "합이 연속 일치 길이다. RAY의 2가 최대이므로 원문 순서의 행 번호 2를 고른다. 길이 2와 행 번호 2는 다른 값이다." },
 ] as const;
 
 const ROWS = [
@@ -31,9 +31,9 @@ export default function GreedyCumprodViz() {
   return (
     <SceneShell
       eyebrow="연속 일치 길이"
-      title="비교값을 앞에서부터 곱하면 첫 실패 뒤가 지워집니다"
-      description="행은 후보 경로, 칸은 시작 토큰 R(root) 뒤의 두 자리입니다. 가정한 점수에서 큰 모델의 선택이 R→A→Y인 사례입니다."
-      note="가장 점수가 높은 글자를 고르는 greedy 분기를 가정한 점수로 확인한 사례이고 모델 forward나 GPU를 실행하지 않았습니다."
+      title="비교값을 앞에서부터 곱하면 첫 실패 뒤가 지워진다"
+      description="행은 후보 경로, 칸은 시작 토큰 R(root) 뒤의 두 자리다. 가정한 점수에서 큰 모델의 선택이 R→A→Y인 사례다."
+      note="가장 점수가 높은 글자를 고르는 greedy 분기를 가정한 점수로 확인한 사례이고 모델 forward나 GPU를 실행하지 않았다."
       ariaLabel="후보 행별 비교값, 누적 곱, 연속 일치 길이"
       scenes={SCENES}
       render={(active) => (

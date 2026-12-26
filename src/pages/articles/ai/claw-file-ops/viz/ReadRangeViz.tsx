@@ -15,7 +15,7 @@ const SCENES = [
     offset: 2,
     limit: 3,
     crlf: false,
-    note: "offset은 0부터 세므로 offset 2는 세 번째 줄입니다. 거기서 최대 3줄을 고르면 index 2·3·4이고, 사람에게 보이는 startLine은 1부터 센 3입니다. totalLines는 file 전체 6입니다.",
+    note: "offset은 0부터 세므로 offset 2는 세 번째 줄이다. 거기서 최대 3줄을 고르면 index 2·3·4이고, 사람에게 보이는 startLine은 1부터 센 3이다. totalLines는 file 전체인 6이다.",
   },
   {
     label: "offset 4 · limit 3",
@@ -23,7 +23,7 @@ const SCENES = [
     offset: 4,
     limit: 3,
     crlf: false,
-    note: "limit은 최대 개수입니다. index 4 뒤에는 두 줄만 남아 numLines는 3이 아니라 2입니다.",
+    note: "limit은 최대 개수다. index 4 뒤에는 두 줄만 남으니 numLines는 3이 아니라 2다.",
   },
   {
     label: "offset 8 · limit 3",
@@ -31,7 +31,7 @@ const SCENES = [
     offset: 8,
     limit: 3,
     crlf: false,
-    note: "offset이 끝(index 5)을 넘으면 오류 대신 아무 줄도 고르지 않은 빈 range가 돌아옵니다. '없는 위치를 요청했다'는 신호를 오류로 받지 못한다는 뜻입니다.",
+    note: "offset이 끝(index 5)을 넘으면 오류 대신 아무 줄도 고르지 않은 빈 range가 돌아온다. '없는 위치를 요청했다'는 신호를 오류로는 받지 못한다는 뜻이다.",
   },
   {
     label: "CRLF file 전체",
@@ -39,7 +39,7 @@ const SCENES = [
     offset: 0,
     limit: 6,
     crlf: true,
-    note: "같은 6줄이 줄마다 CRLF(\\r\\n)로 끝난다고 가정하면, lines()로 나눈 줄을 \\n으로 다시 잇기 때문에 반환 문자열에는 \\r도 마지막 줄바꿈도 남지 않습니다. 그래서 이 결과를 byte 그대로의 snapshot으로 쓰면 안 됩니다.",
+    note: "같은 6줄이 줄마다 CRLF(\\r\\n)로 끝난다고 가정하면, lines()로 나눈 줄을 \\n으로 다시 잇기 때문에 반환 문자열에는 \\r도 마지막 줄바꿈도 남지 않는다. 그래서 이 결과를 byte 그대로의 snapshot으로 쓰면 안 된다.",
   },
 ] as const;
 
@@ -48,7 +48,7 @@ export default function ReadRangeViz() {
     <SceneShell
       eyebrow="Line range"
       title="offset은 0부터, startLine은 1부터 센다"
-      description="6줄짜리 file(가정)에서 read_file이 고르는 줄입니다. 왼쪽 숫자는 offset이 세는 index, 오른쪽 숫자는 1부터 센 사람용 줄 번호입니다. 고른 첫 줄의 오른쪽 번호가 결과의 startLine입니다."
+      description="6줄짜리 file(가정)에서 read_file이 고르는 줄이다. 왼쪽 숫자는 offset이 세는 index, 오른쪽 숫자는 1부터 센 사람용 줄 번호이고, 고른 첫 줄의 오른쪽 번호가 결과의 startLine이다."
       ariaLabel="read_file의 offset과 limit이 6줄 file에서 고르는 범위"
       scenes={SCENES}
       render={(active) => {

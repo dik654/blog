@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "Review 승인",
     summary: "rev A 검토 → review=true",
-    note: "Reviewer가 revision A를 보고 승인합니다. LaneContext에는 review approved가 true라는 boolean 하나만 들어간다고 하겠습니다.",
+    note: "Reviewer가 revision A를 보고 승인한다. LaneContext에는 review approved가 true라는 boolean 하나만 들어간다고 하자.",
   },
   {
     label: "Review 뒤 새 diff",
     summary: "head가 rev B로 이동",
-    note: "승인 뒤에 code가 바뀌어 현재 head가 revision B가 됩니다. B는 아무도 검토하지 않았지만 context의 boolean은 여전히 true입니다.",
+    note: "승인 뒤에 code가 바뀌어 현재 head가 revision B로 옮겨 간다. B는 아무도 검토하지 않았는데 context의 boolean은 여전히 true다.",
   },
   {
     label: "Flag만 보고 판정",
     summary: "MergeToDev → rev B",
-    note: "Evaluator는 true만 보므로 merge rule이 match할 수 있습니다. 그대로 MergeToDev가 실행되면 merge되는 것은 review된 A가 아니라 검토받지 않은 B입니다.",
+    note: "Evaluator는 true만 보니 merge rule이 match할 수 있다. 그대로 MergeToDev가 실행되면 merge되는 것은 review된 A가 아니라 검토받지 않은 B다.",
   },
   {
     label: "SHA를 함께 묶으면",
     summary: "review@A ≠ head B",
-    note: "본문이 제안하는 방향입니다. Context를 만들 때 review가 가리키는 SHA와 현재 repository SHA를 함께 담으면 둘이 다르다는 사실이 드러나고, action executor가 같은 snapshot을 소비하는지 실행 전에 확인할 수 있습니다.",
+    note: "본문이 제안하는 방향이다. Context를 만들 때 review가 가리키는 SHA와 현재 repository SHA를 함께 담으면 둘이 다르다는 사실이 드러나고, action executor가 같은 snapshot을 소비하는지도 실행 전에 확인할 수 있다.",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ export default function StaleReviewViz() {
     <PolicySceneShell
       eyebrow="판정과 실행 사이"
       title="Review=true가 어느 revision의 승인인지 모르면 생기는 일"
-      description="위 줄은 시간 순서대로 놓인 repository의 revision, 가운데는 evaluator가 받는 LaneContext, 아래는 실행되는 action입니다. Revision 이름 A·B는 설명용 가정입니다."
+      description="위 줄은 시간 순서로 놓인 repository의 revision, 가운데는 evaluator가 받는 LaneContext, 아래는 실행되는 action이다. Revision 이름 A·B는 설명용 가정이다."
       ariaLabel="review 승인 후 새 diff가 들어와 검토받지 않은 revision이 merge될 수 있는 과정"
       scenes={SCENES}
       render={(active) => {

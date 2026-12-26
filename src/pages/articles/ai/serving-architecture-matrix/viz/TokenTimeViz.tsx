@@ -16,22 +16,22 @@ const SCENES = [
   {
     label: "대역폭만으로 본 바닥",
     summary: `약 ${FLOOR_MS}ms (추정)`,
-    note: "3절에서 token당 약 30GB를 8장이 나눠 읽는다고 보고 1,597GB/s로 나눈 값입니다. 이 바닥이면 초당 400 token이 넘습니다. 가중치를 읽는 시간만 넣었고 합치기와 kernel 실행은 넣지 않았습니다.",
+    note: "3절에서 token당 약 30GB를 8장이 나눠 읽는다고 보고 1,597GB/s로 나눈 값이다. 이 바닥이면 초당 400 token이 넘는다. 가중치를 읽는 시간만 넣었고 합치기와 kernel 실행은 넣지 않았다.",
   },
   {
     label: "실측, P2P 켬",
     summary: `65 tok/s → ${ON_MS.toFixed(1)}ms`,
-    note: `같은 노드의 실측 단일 스트림은 초당 65~101 token입니다. P2P를 켠 FP8 기록·DCP8 측정 65 token을 token당 시간으로 바꾸면 1,000 ÷ 65 = ${ON_MS.toFixed(1)}ms로 바닥의 6배가 넘습니다. 본문은 이 차이의 큰 몫을 122번의 합치기와 kernel 실행 지연으로 봅니다. 차이를 항목별로 나눠 잰 것은 아니라서 막대를 쪼개지 않았습니다.`,
+    note: `같은 노드의 실측 단일 스트림은 초당 65~101 token이다. P2P를 켠 FP8 기록·DCP8 측정 65 token을 token당 시간으로 바꾸면 1,000 ÷ 65 = ${ON_MS.toFixed(1)}ms로 바닥의 6배가 넘는다. 본문은 이 차이의 큰 몫을 122번의 합치기와 kernel 실행 지연으로 본다. 차이를 항목별로 나눠 잰 것은 아니라서 막대를 쪼개지 않았다.`,
   },
   {
     label: "실측, P2P 끔",
     summary: `44 tok/s → ${OFF_MS.toFixed(1)}ms`,
-    note: `P2P를 끄면 44 token, 1,000 ÷ 44 = ${OFF_MS.toFixed(1)}ms입니다. 켰을 때보다 ${GAP_MS.toFixed(1)}ms 깁니다.`,
+    note: `P2P를 끄면 44 token, 1,000 ÷ 44 = ${OFF_MS.toFixed(1)}ms다. 켰을 때보다 ${GAP_MS.toFixed(1)}ms 길다.`,
   },
   {
     label: "늘어난 시간을 122번으로 나누면",
     summary: `${GAP_MS.toFixed(1)}ms ÷ ${SYNCS} ≈ ${Math.round(PER_SYNC_US)}μs`,
-    note: `token 하나에 합치기가 2 × 61 = ${SYNCS}번 있으므로, 늘어난 ${GAP_MS.toFixed(1)}ms를 모두 통신 탓으로 두면 합치기 한 번에 약 ${Math.round(PER_SYNC_US)}μs가 늘어난 셈입니다(추정). 다른 원인이 섞였다면 한 번의 몫은 이보다 작습니다.`,
+    note: `token 하나에 합치기가 2 × 61 = ${SYNCS}번 있으므로, 늘어난 ${GAP_MS.toFixed(1)}ms를 모두 통신 탓으로 두면 합치기 한 번에 약 ${Math.round(PER_SYNC_US)}μs가 늘어난 셈이다(추정). 다른 원인이 섞였다면 한 번의 몫은 이보다 작다.`,
   },
 ] as const;
 
@@ -53,9 +53,9 @@ export default function TokenTimeViz() {
   return (
     <SceneShell
       eyebrow="Time per token, single stream"
-      title="token 하나의 시간은 읽는 시간보다 훨씬 깁니다"
-      description="막대는 요청 하나가 token 하나를 만드는 데 걸리는 시간(ms)입니다. 8×RTX PRO 6000 노드의 Kimi K2.5이고, 실측 두 줄은 FP8 기록·DCP8 설정입니다. P2P는 GPU끼리 CPU 메모리를 거치지 않고 PCIe로 직접 주고받게 하는 설정입니다."
-      note="바닥값은 근거 문서의 추정 30GB에서 나온 계산이고, 실측은 커뮤니티 위키의 현장 경험 등급 기록입니다."
+      title="token 하나의 시간은 읽는 시간보다 훨씬 길다"
+      description="막대는 요청 하나가 token 하나를 만드는 데 걸리는 시간(ms)이다. 8×RTX PRO 6000 노드의 Kimi K2.5이고, 실측 두 줄은 FP8 기록·DCP8 설정이다. P2P는 GPU끼리 CPU 메모리를 거치지 않고 PCIe로 직접 주고받게 하는 설정이다."
+      note="바닥값은 근거 문서의 추정 30GB에서 나온 계산이고, 실측은 커뮤니티 위키의 현장 경험 등급 기록이다."
       ariaLabel="대역폭 바닥, P2P를 켠 실측, 끈 실측의 token당 시간과 그 차이"
       scenes={SCENES}
       render={(active) => {

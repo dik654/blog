@@ -17,7 +17,7 @@ const SCENES = [
     b1: "",
     s0: "partial",
     s1: "empty",
-    note: "Tool-use block의 input_json_delta는 완성된 object가 아니라 JSON 문자열 조각입니다. block index 0의 buffer에 그대로 붙여 두고 parse하지 않습니다.",
+    note: "Tool-use block의 input_json_delta는 완성된 object가 아니라 JSON 문자열 조각이다. block index 0의 buffer에 그대로 붙여 두고 parse하지 않는다.",
   },
   {
     label: "block 1 조각이 끼어듦",
@@ -27,7 +27,7 @@ const SCENES = [
     b1: "{\"query\":\"auth\"}",
     s0: "partial",
     s1: "partial",
-    note: "같은 response에 block이 여러 개 있을 수 있어 조각이 섞여 옵니다. buffer를 하나만 썼다면 {\"path\":\"src/{\"query\"… 처럼 섞입니다. block 1 조각은 문법상 닫혀 보여도 아직 block stop 전입니다.",
+    note: "한 response에 block이 여러 개일 수 있어 조각이 섞여 온다. buffer가 하나였다면 {\"path\":\"src/{\"query\"… 처럼 뒤섞였을 것이다. block 1 조각은 문법상 닫혀 보여도 아직 block stop 전이다.",
   },
   {
     label: "block 0 나머지",
@@ -37,7 +37,7 @@ const SCENES = [
     b1: "{\"query\":\"auth\"}",
     s0: "partial",
     s1: "partial",
-    note: "block 0의 두 번째 조각이 자기 buffer 뒤에 붙어 {\"path\":\"src/login.ts\"}가 됩니다. index별 buffer 덕분에 block 1 조각과 섞이지 않았습니다.",
+    note: "block 0의 두 번째 조각이 제 buffer 뒤에 붙어 {\"path\":\"src/login.ts\"}가 된다. index별 buffer 덕분에 block 1 조각과 섞이지 않았다.",
   },
   {
     label: "block 0 stop",
@@ -47,7 +47,7 @@ const SCENES = [
     b1: "{\"query\":\"auth\"}",
     s0: "parsed",
     s1: "partial",
-    note: "content_block_stop이 와야 block 0을 한 번 parse하고 schema를 검증합니다. 이것은 parser 입장의 ‘문법 완성’일 뿐이며, message-level error가 뒤따를 수 있으므로 아직 실행 가능한 call로 commit하지 않습니다.",
+    note: "content_block_stop이 와야 block 0을 한 번 parse하고 schema를 검증한다. parser 쪽에서 보면 ‘문법 완성’일 뿐이고 message-level error가 뒤따를 수 있어서, 아직 실행할 수 있는 call로 commit하지 않는다.",
   },
   {
     label: "갈래 A · message error",
@@ -57,7 +57,7 @@ const SCENES = [
     b1: "{\"query\":\"auth\"}",
     s0: "failed",
     s1: "dropped",
-    note: "block 1은 stop 없이 error를 만났으므로 incomplete로 폐기하고 executor에 넘기지 않습니다. 정상 stop을 받지 못한 응답은 success로 표시하지 않고 partial output과 failure를 함께 반환합니다.",
+    note: "block 1은 stop 없이 error를 만났으니 incomplete로 버리고 executor에 넘기지 않는다. 정상 stop을 못 받은 응답은 success로 표시하지 않고 partial output과 failure를 함께 돌려준다.",
   },
   {
     label: "갈래 B · 정상 종료",
@@ -67,7 +67,7 @@ const SCENES = [
     b1: "{\"query\":\"auth\"}",
     s0: "committed",
     s1: "committed",
-    note: "block 1도 stop되어 parse·schema 검증을 통과하고 message가 정상 종료되면, terminal state에서 두 tool call을 실행 가능한 call로 확정합니다.",
+    note: "block 1도 stop되어 parse·schema 검증을 통과하고 message가 정상으로 끝나면, terminal state에서 두 tool call을 실행할 수 있는 call로 확정한다.",
   },
 ] as const;
 
@@ -103,8 +103,8 @@ export default function BlockBufferViz() {
   return (
     <ApiSceneShell
       eyebrow="tool input 조립"
-      title="block index마다 buffer를 따로 두고 stop에서만 parse합니다"
-      description="위 줄은 방금 도착한 stream event, 아래 두 칸은 block 0·1의 tool input buffer입니다. 조각 내용과 순서는 본문의 예를 그대로 씁니다."
+      title="block index마다 buffer를 따로 두고 stop에서만 parse한다"
+      description="위 줄은 방금 도착한 stream event, 아래 두 칸은 block 0·1의 tool input buffer다. 조각의 내용과 순서는 본문의 예 그대로다."
       ariaLabel="두 tool-use block의 partial JSON 조각이 index별 buffer에 누적되고 stop과 terminal에서 확정되는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -17,17 +17,17 @@ const RULES = [
 ] as const;
 
 const SCENES = [
-  { label: "기본 우선순위 35", summary: "두 규칙 모두 호스트로", priority: 35, note: "35는 문서 규칙에서 하한과 같아 '35보다 낮다'에 걸리지 않고, C++ 규칙에서는 30 이상입니다. 그래서 기본 우선순위 block만 쓰면 차이가 드러나지 않습니다." },
-  { label: "직접 준 우선순위 32", summary: "문서: 지움 · C++: 내림", priority: 32, note: "32는 설명용으로 고른 값입니다(가정). 문서 규칙으로는 35보다 낮아 내리지 않고 바로 지우는데, C++ 규칙으로는 30 이상이라 호스트로 내립니다. 30~34를 직접 준 block만 버전에 따라 결과가 달라질 수 있습니다." },
+  { label: "기본 우선순위 35", summary: "두 규칙 모두 호스트로", priority: 35, note: "35는 문서 규칙에서 하한과 같아 '35보다 낮다'에 걸리지 않고, C++ 규칙에서는 30 이상이다. 그래서 기본 우선순위 block만 쓰면 차이가 드러나지 않는다." },
+  { label: "직접 준 우선순위 32", summary: "문서: 지움 · C++: 내림", priority: 32, note: "32는 설명용으로 고른 값이다(가정). 문서 규칙으로는 35보다 낮아 내리지 않고 바로 지우는데, C++ 규칙으로는 30 이상이라 호스트로 내린다. 30~34를 직접 준 block만 버전에 따라 결과가 달라질 수 있다." },
 ] as const;
 
 export default function OffloadThresholdViz() {
   return (
     <SceneShell
       eyebrow="offload 하한"
-      title="문서의 35와 코드의 30 사이에서 결과가 갈립니다"
-      description="가로축은 block 우선순위 0~100입니다. 초록 구간이 호스트로 내리는 우선순위이고, 주황 세로선이 지금 보는 block의 우선순위입니다."
-      note="host_cache_size(기본 0)를 정해 호스트 offload를 켠 경우의 판정이며, '내림'은 GPU에서 꺼낼 때 호스트로 내릴 수 있다는 뜻입니다. Python 설정은 값을 주지 않으면 C++ 기본값 30을 그대로 쓰고 '하한보다 커야 한다'는 설명만 다르므로 따로 축에 놓지 않았습니다."
+      title="문서의 35와 코드의 30 사이에서 결과가 갈린다"
+      description="가로축은 block 우선순위 0~100이다. 초록 구간이 호스트로 내리는 우선순위이고, 주황 세로선은 지금 보는 block의 우선순위를 가리킨다."
+      note="host_cache_size(기본 0)를 정해 호스트 offload를 켠 경우의 판정이며, '내림'은 GPU에서 꺼낼 때 호스트로 내릴 수 있다는 뜻이다. Python 설정은 값을 주지 않으면 C++ 기본값 30을 그대로 쓰고 '하한보다 커야 한다'는 설명만 다르므로 따로 축에 놓지 않았다."
       ariaLabel="공식 문서와 C++ 원문의 offload 하한 비교"
       scenes={SCENES}
       render={(active) => {

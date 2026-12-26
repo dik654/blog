@@ -14,19 +14,19 @@ const SCENES = [
     label: "원래 시간",
     summary: "0.6 + 0.4 = 1.0",
     kernel: KERNEL,
-    note: "전체 forward 시간을 1로 놓으면 개선할 kernel이 0.4(f), 그대로 남는 launch·collective·sampling·동기화가 0.6입니다. 이 비율은 글의 계산 예입니다.",
+    note: "전체 forward 시간을 1로 놓으면 개선할 kernel이 0.4(f), 그대로 남는 launch·collective·sampling·동기화가 0.6이다. 이 비율은 글의 계산 예다.",
   },
   {
     label: "kernel만 4배 빠르게",
     summary: "0.6 + 0.1 = 0.7 → 약 1.43배",
     kernel: KERNEL / 4,
-    note: "kernel 몫 0.4가 4로 나뉘어 0.1이 됩니다. 전체는 0.7이라 speedup은 1 ÷ 0.7 ≈ 1.43배입니다. 이제 막대 대부분은 손대지 않은 0.6입니다.",
+    note: "kernel 몫 0.4가 4로 나뉘어 0.1이 된다. 전체가 0.7이니 speedup은 1 ÷ 0.7 ≈ 1.43배에 그치고, 막대의 대부분은 손대지 않은 0.6이다.",
   },
   {
     label: "kernel이 0이 되어도",
     summary: "0.6만 남음 → 약 1.67배가 끝",
     kernel: 0,
-    note: "같은 식에서 kernel을 아무리 빠르게 해도 0.6은 남아 1 ÷ 0.6 ≈ 1.67배를 넘지 못합니다(식에서 계산한 값). 개선 뒤에는 이 남은 구간이 새 병목으로 드러나므로 전체 trace를 다시 측정합니다.",
+    note: "같은 식에서 kernel이 아무리 빨라져도 0.6은 남으므로 1 ÷ 0.6 ≈ 1.67배를 넘지 못한다(식에서 계산한 값). 개선 뒤에는 이 남은 구간이 새 병목으로 드러나니 전체 trace를 다시 잰다.",
   },
 ] as const;
 
@@ -34,8 +34,8 @@ export default function AmdahlSplitViz() {
   return (
     <SceneShell
       eyebrow="부분 가속의 상한"
-      title="kernel 몫만 줄어들고 나머지 0.6은 그대로 남습니다"
-      description="막대 길이가 forward 한 번의 시간입니다. 점선 칸은 원래 길이 1.0입니다. 나머지 0.6이 그대로라는 것은 글의 가정이며, overlap과 추가 비용은 profile로 따로 확인합니다."
+      title="kernel 몫만 줄고 나머지 0.6은 그대로 남는다"
+      description="막대 길이가 forward 한 번의 시간이고 점선 칸은 원래 길이 1.0이다. 나머지 0.6이 그대로라는 것은 글의 가정이며, overlap과 추가 비용은 profile로 따로 확인한다."
       ariaLabel="kernel 비율 0.4를 4배 가속했을 때와 0으로 만들었을 때 전체 시간과 speedup"
       scenes={SCENES}
       render={(active) => {

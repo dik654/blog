@@ -7,7 +7,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 주인공 "요청 하나"(분홍 원)는 C0·R0에 있고, 첫 장면은 칸 이름 "부하 측정"(C0·R1)에서 시작한다.
  * 나머지 상자는 오른쪽 둘째·셋째 줄 → 왼쪽 → 넷째 줄 길을 따라 놓인다. 숫자는 모두 글의 값(설명용 가정)이다.
  */
-const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "부하 측정"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "부하 측정"], origin: { x: 222, y: 89 } } as const;
 
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });

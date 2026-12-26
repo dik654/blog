@@ -26,11 +26,11 @@ const GROUPS: readonly GroupFn[] = [
 const COUNTS = ["1", "2", "16", "16", "16"] as const;
 
 const NOTES = [
-  "scale이 하나뿐이면 5번 채널의 큰 값이 64칸 전부의 격자 간격을 정합니다. 작은 값이 많은 다른 채널도 같은 간격을 씁니다.",
-  "head 두 개에 scale을 하나씩 두면 첫 head의 32칸은 큰 채널에서 벗어납니다. 5번 채널이 든 둘째 head 32칸은 그대로입니다.",
-  "token마다 4칸씩 묶는 방식은 llama.cpp의 q8_0이 32칸 단위로 하는 일과 같은 모양입니다. 그래도 5번 채널과 같은 묶음에 든 칸은 8줄 모두 큰 값에 맞춥니다.",
-  "KIVI는 key를 채널 방향으로 묶습니다. 5번 채널만 자기 scale을 갖고, 큰 값이 다른 채널의 격자를 넓히지 않습니다.",
-  "value는 같은 채널에 큰 값이 몰리지 않는다는 관찰 때문에 KIVI가 token 방향으로 묶습니다. 같은 16개 scale이지만 칠하는 방향이 다릅니다.",
+  "scale이 하나뿐이면 5번 채널의 큰 값이 64칸 전부의 격자 간격을 정한다. 작은 값이 많은 다른 채널도 같은 간격을 쓴다.",
+  "head 두 개에 scale을 하나씩 두면 첫 head의 32칸은 큰 채널에서 벗어난다. 5번 채널이 든 둘째 head 32칸은 그대로다.",
+  "token마다 4칸씩 묶는 방식은 llama.cpp의 q8_0이 32칸 단위로 하는 일과 같은 모양이다. 그래도 5번 채널과 같은 묶음에 든 칸은 8줄 모두 큰 값에 맞춘다.",
+  "KIVI는 key를 채널 방향으로 묶는다. 5번 채널만 자기 scale을 갖고, 큰 값이 다른 채널의 격자를 넓히지 않는다.",
+  "value는 같은 채널에 큰 값이 몰리지 않는다는 관찰 때문에 KIVI가 token 방향으로 묶는다. 같은 16개 scale이지만 칠하는 방향이 다르다.",
 ] as const;
 
 const OVERHEAD = [
@@ -54,9 +54,9 @@ export default function ScaleGranularityViz() {
   return (
     <VizFrame
       eyebrow="Scale granularity"
-      title="scale을 잘게 둘수록 큰 채널이 다른 값의 격자를 넓히지 못합니다"
-      description="가로는 channel, 세로는 token입니다. 검은 선으로 둘러싼 칸이 같은 scale을 나눠 쓰는 묶음이고, 진한 칸은 5번 채널의 큰 값과 같은 scale을 쓰는 칸입니다."
-      note="8 × 8 행렬과 큰 채널 하나는 묶는 방향을 보이려는 가정입니다. 실제 KIVI는 G = 32, R = 128을 씁니다."
+      title="scale을 잘게 둘수록 큰 채널이 다른 값의 격자를 넓히지 못한다"
+      description="가로는 channel, 세로는 token이다. 검은 선으로 둘러싼 칸이 같은 scale을 나눠 쓰는 묶음이고, 진한 칸은 5번 채널의 큰 값과 같은 scale을 쓰는 칸이다."
+      note="8 × 8 행렬과 큰 채널 하나는 묶는 방향을 보이려는 가정이다. 실제 KIVI는 G = 32, R = 128을 쓴다."
     >
       <div
         id={scenes.playbackId}

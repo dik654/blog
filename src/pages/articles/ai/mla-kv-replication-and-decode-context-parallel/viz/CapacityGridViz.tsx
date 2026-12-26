@@ -34,10 +34,10 @@ const ROWS: readonly Row[] = [
 ];
 
 const SCENES = [
-  { label: "출발점", visible: 1, summary: "200K 대화 0.95개", note: "숫자당 2 byte, 나눔 없음은 약 19만 token입니다. token 하나가 70,272 byte이고 장마다 같은 기록을 들므로, 한 장의 자리 약 13.4 GB를 70,272 byte로 나눈 값과 같습니다." },
-  { label: "숫자를 1 byte로", visible: 2, summary: "약 2.4배 · 2개", note: "1 byte로 저장하면 약 449,600 token입니다. byte만 보면 정확히 2배여야 하지만 측정값은 약 2.4배입니다. 두 측정의 메모리 설정이 같았는지 기록이 없어, 남는 차이는 설정 차이로 봅니다." },
-  { label: "token을 8장에", visible: 3, summary: "약 7.9배 · 7개", note: "2 byte 그대로 token을 8장에 나누면 약 150만 token입니다. 장마다 같은 기록을 들던 낭비가 사라져 거의 정확히 8배가 됩니다." },
-  { label: "둘 다", visible: 4, summary: "약 19배 · 18개", note: "1 byte와 8장 나눔을 함께 쓰면 3,621,504 token, 200K 대화 18개입니다. 2배와 8배가 곱해진 크기이고, 1 byte·나눔 없음 대비로는 약 8.05배입니다." },
+  { label: "출발점", visible: 1, summary: "200K 대화 0.95개", note: "숫자당 2 byte, 나눔 없음은 약 19만 token이다. token 하나가 70,272 byte이고 장마다 같은 기록을 들므로, 한 장의 자리 약 13.4 GB를 70,272 byte로 나눈 값과 같다." },
+  { label: "숫자를 1 byte로", visible: 2, summary: "약 2.4배 · 2개", note: "1 byte로 저장하면 약 449,600 token이다. byte만 보면 정확히 2배여야 하지만 측정값은 약 2.4배다. 두 측정의 메모리 설정이 같았는지 기록이 없어, 남는 차이는 설정 차이로 본다." },
+  { label: "token을 8장에", visible: 3, summary: "약 7.9배 · 7개", note: "2 byte 그대로 token을 8장에 나누면 약 150만 token이다. 장마다 같은 기록을 들던 낭비가 사라져 거의 정확히 8배가 된다." },
+  { label: "둘 다", visible: 4, summary: "약 19배 · 18개", note: "1 byte와 8장 나눔을 함께 쓰면 3,621,504 token, 200K 대화 18개다. 2배와 8배가 곱해진 크기이고, 1 byte·나눔 없음 대비로는 약 8.05배다." },
 ] as const;
 
 const barW = (tokens: number) => (tokens / MAX_TOKENS) * BAR_MAX;
@@ -51,9 +51,9 @@ export default function CapacityGridViz() {
   return (
     <VizFrame
       eyebrow="노드가 담는 token 수"
-      title="byte를 절반으로 줄인 효과와 8장에 나눈 효과는 곱해집니다"
-      description="막대는 노드 하나가 담는 token 수이고, 위 눈금 하나가 200,000 token 대화 하나입니다. 네 막대 모두 커뮤니티 측정값입니다."
-      note="Kimi K2.5 INT4, 8×RTX PRO 6000, vLLM TRITON_MLA 기준 rtx6kpro 위키 값(현장 경험)입니다. BF16 행은 GPU 메모리 사용 상한(gpu-util) 설정이 적혀 있지 않습니다."
+      title="byte를 절반으로 줄인 효과와 8장에 나눈 효과는 곱해진다"
+      description="막대는 노드 하나가 담는 token 수이고, 위 눈금 하나가 200,000 token 대화 하나다. 네 막대 모두 커뮤니티 측정값이다."
+      note="Kimi K2.5 INT4, 8×RTX PRO 6000, vLLM TRITON_MLA 기준 rtx6kpro 위키 값(현장 경험)이다. BF16 행은 GPU 메모리 사용 상한(gpu-util) 설정이 적혀 있지 않다."
     >
       <div
         id={scenes.playbackId}

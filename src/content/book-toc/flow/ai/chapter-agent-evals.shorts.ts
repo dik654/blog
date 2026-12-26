@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 15장). 부 그림의 15장 칸(C1·R1) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const AGENT_EVALS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-agent-evals",
   tag: "15장 검증",
   question: "다 됐다는 말을 믿나?",
-  scenes: [
+  scenes: ([
     {
       label: "말",
       title: "다 고쳤다는 답과 실제 성공은 다르다",
@@ -58,5 +59,5 @@ export const AGENT_EVALS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "실패한 검사를 고친 뒤 같은 검사를 다시 돌려 27/27을 얻고 나머지 조건도 통과해야 통과 판정을 낸다(가정). 실패가 반복되면 다음 장의 실패 복구로 간다.",
       mentions: ["통과 판정", "실패 복구", "27/27"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("agent-evals")),
 };

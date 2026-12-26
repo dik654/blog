@@ -5,41 +5,41 @@ import CliSceneShell from "./CliSceneShell";
  * delta 네 조각(가정)이 누적 버퍼에 쌓일 때, 닫힌 block만 확정 화면으로 넘어가고
  * 아직 열린 code fence·링크 괄호는 임시 텍스트로 남는다. 스트림 종료 시 final flush.
  */
-const DELTAS = ["설치 방법입니다.↵↵", "```sh↵npm te", "st↵```↵", "자세한 내용은 [문서]("] as const;
+const DELTAS = ["설치 방법은 이렇다.↵↵", "```sh↵npm te", "st↵```↵", "자세한 내용은 [문서]("] as const;
 
 const SCENES = [
   {
-    label: "첫 delta: 빈 줄로 단락이 닫힙니다",
+    label: "첫 delta: 빈 줄로 단락이 닫힌다",
     summary: "확정 1 block",
-    note: "빈 줄까지 왔으므로 parser가 첫 단락을 완전한 block으로 확정할 수 있습니다. 이 부분은 스타일과 들여쓰기를 정해 화면에 반영합니다.",
+    note: "빈 줄까지 왔으니 parser가 첫 단락을 완전한 block으로 확정할 수 있다. 이 부분은 스타일과 들여쓰기를 정해 화면에 반영한다.",
     confirmed: ["paragraph"],
     pending: "",
   },
   {
-    label: "둘째 delta: code fence가 열린 채 끊깁니다",
+    label: "둘째 delta: code fence가 열린 채 끊긴다",
     summary: "확정 그대로 · 임시 추가",
-    note: "여는 ``` 은 왔지만 닫는 ``` 이 아직 없습니다. 닫히지 않은 코드 블록을 지금 확정하면 스타일이 깨질 수 있으므로 임시 텍스트로만 보여 줍니다.",
+    note: "여는 ``` 은 왔는데 닫는 ``` 이 아직 없다. 닫히지 않은 코드 블록을 지금 확정하면 스타일이 깨질 수 있어 임시 텍스트로만 보여 준다.",
     confirmed: ["paragraph"],
     pending: "```sh\nnpm te",
   },
   {
-    label: "셋째 delta: fence가 닫혀 code block이 확정됩니다",
+    label: "셋째 delta: fence가 닫혀 code block이 확정된다",
     summary: "확정 2 block",
-    note: "닫는 ``` 이 도착해 code block이 완전해졌습니다. 이제 확정 화면으로 옮기고 임시 영역은 비웁니다.",
+    note: "닫는 ``` 이 도착해 code block이 완전해졌다. 확정 화면으로 옮기고 임시 영역은 비운다.",
     confirmed: ["paragraph", "code"],
     pending: "",
   },
   {
-    label: "넷째 delta: 링크의 여는 괄호에서 끊깁니다",
+    label: "넷째 delta: 링크의 여는 괄호에서 끊긴다",
     summary: "확정 그대로 · 임시 추가",
-    note: "링크 주소가 아직 오지 않았습니다. 이 줄은 확정할 수 있는 경계가 없으므로 임시 텍스트로 둡니다. 원본 delta는 버퍼에 순서대로 남아 있습니다.",
+    note: "링크 주소가 아직 오지 않아 이 줄에는 확정할 경계가 없으므로 임시 텍스트로 둔다. 원본 delta는 버퍼에 순서대로 남아 있다.",
     confirmed: ["paragraph", "code"],
     pending: "자세한 내용은 [문서](",
   },
   {
-    label: "스트림이 끝나 남은 버퍼를 flush합니다",
+    label: "스트림이 끝나 남은 버퍼를 flush한다",
     summary: "final flush → 확정 3 block",
-    note: "종료 신호가 오면 남은 버퍼를 한 번 더 parse해 최종 화면을 확정합니다. 종료뿐 아니라 취소·오류에서도 남은 텍스트를 일관되게 처리합니다.",
+    note: "종료 신호가 오면 남은 버퍼를 한 번 더 parse해 최종 화면을 확정한다. 취소·오류 때도 남은 텍스트를 같은 방식으로 처리한다.",
     confirmed: ["paragraph", "code", "tail"],
     pending: "",
   },
@@ -51,8 +51,8 @@ export default function StableBoundaryBufferViz() {
   return (
     <CliSceneShell
       eyebrow="Stream-safe boundary"
-      title="누적 버퍼에서 닫힌 block만 확정 화면으로 넘어갑니다"
-      description="모델 응답이 delta 네 조각으로 나뉘어 온다고 가정합니다. ↵는 줄바꿈, 색은 delta 경계입니다. 위에서 아래로 누적 버퍼 → 확정 화면 → 임시 텍스트 순서로 읽습니다."
+      title="누적 버퍼에서 닫힌 block만 확정 화면으로 넘어간다"
+      description="모델 응답이 delta 네 조각으로 나뉘어 온다고 가정한다. ↵는 줄바꿈, 색은 delta 경계다. 위에서 아래로 누적 버퍼 → 확정 화면 → 임시 텍스트 순서로 읽는다."
       ariaLabel="Markdown delta가 누적 버퍼에 쌓이고 안정된 경계까지만 확정되는 장면"
       scenes={SCENES}
       render={(active) => {
@@ -85,7 +85,7 @@ export default function StableBoundaryBufferViz() {
             <div className="rounded-md border border-[#16a34a] px-3 py-2">
               <p className="mb-1 text-[10px] font-bold text-[#15803d] dark:text-[#4ade80]">확정된 화면</p>
               <div className="min-h-[6.75rem] space-y-1.5">
-                <p className={`leading-5 ${has("paragraph") ? "" : "opacity-0"}`}>설치 방법입니다.</p>
+                <p className={`leading-5 ${has("paragraph") ? "" : "opacity-0"}`}>설치 방법은 이렇다.</p>
                 <pre className={`m-0 whitespace-pre-wrap rounded border border-border bg-muted/40 px-2 py-1 font-mono text-[11px] leading-5 ${has("code") ? "" : "opacity-0"}`}>
                   npm test
                 </pre>

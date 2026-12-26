@@ -35,25 +35,25 @@ const SCENES: readonly Scene[] = [
     label: "T=1,024",
     t: 1024,
     reclaim: false,
-    note: "모든 층이 4칸(1,024 token)을 잡습니다. local 층의 읽기 창이 아직 전부를 덮으므로 읽는 칸과 잡은 칸이 같습니다. 8 × 1,024 = 8,192입니다.",
+    note: "모든 층이 4칸(1,024 token)을 잡는다. local 층의 읽기 창이 아직 전부를 덮으므로 읽는 칸과 잡은 칸이 같고, 8 × 1,024 = 8,192다.",
   },
   {
     label: "T=2,048 · 회수 끔",
     t: 2048,
     reclaim: false,
-    note: "local 층은 최근 4칸만 읽고 앞 4칸은 더 읽지 않습니다. 그래도 회수하지 않으면 흐린 칸까지 그대로 잡고 있어 8 × 2,048 = 16,384가 됩니다.",
+    note: "local 층은 최근 4칸만 읽고 앞 4칸은 더 읽지 않는다. 그래도 회수하지 않으면 흐린 칸까지 그대로 잡고 있어 8 × 2,048 = 16,384가 된다.",
   },
   {
     label: "T=4,096 · 회수 끔",
     t: 4096,
     reclaim: false,
-    note: "local 6층마다 읽지 않는 칸이 12개입니다. 읽기 규칙은 1,024 token인데 잡은 양은 global과 같아 8 × 4,096 = 32,768입니다.",
+    note: "local 6층마다 읽지 않는 칸이 12개다. 읽기 규칙은 1,024 token인데 잡은 양은 global과 같아 8 × 4,096 = 32,768에 이른다.",
   },
   {
     label: "T=4,096 · 회수 켬",
     t: 4096,
     reclaim: true,
-    note: "allocator가 창 밖 block을 돌려주면 local 층마다 12칸, 모두 72칸(18,432 token)이 free pool로 갑니다. 남는 것은 2 × 16 + 6 × 4 = 56칸, 14,336입니다.",
+    note: "allocator가 창 밖 block을 돌려주면 local 층마다 12칸, 모두 72칸(18,432 token)이 free pool로 간다. 남는 것은 2 × 16 + 6 × 4 = 56칸, 14,336이다.",
   },
 ];
 
@@ -71,9 +71,9 @@ export default function WindowReclaimViz() {
   return (
     <VizFrame
       eyebrow="Visibility ≠ allocation"
-      title="local 층은 최근 4칸만 읽지만 회수해야 메모리가 줄어듭니다"
-      description="행은 층(G=global, L=local), 칸 하나는 256 token block입니다. 진한 칸은 지금 읽는 범위, 흐린 칸은 읽지 않지만 잡고 있는 block입니다."
-      note="T=4,096, W=1,024, global 2층·local 6층은 본문 사례입니다. block 크기 256은 칸을 셀 수 있게 정한 설명용 단위입니다."
+      title="local 층은 최근 4칸만 읽지만 회수해야 메모리가 줄어든다"
+      description="행은 층(G=global, L=local), 칸 하나는 256 token block이다. 진한 칸은 지금 읽는 범위, 흐린 칸은 읽지 않지만 잡고 있는 block이다."
+      note="T=4,096, W=1,024, global 2층·local 6층은 본문 사례다. block 크기 256은 칸을 셀 수 있게 정한 설명용 단위다."
     >
       <div
         id={scenes.playbackId}

@@ -13,7 +13,7 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
 export const GPU_SCORE_WEIGHT_SHORT: ShortExplainerSpec = {
   id: "gpu-score-weights",
   tag: "GPU 조각남 · 점수 가중치",
-  question: "CPU가 붐비는 노드와 GPU가 찬 노드 중 GPU 파드는 어디로 갈까?",
+  question: "GPU 파드는 어디로 갈까?",
   scenes: [
     {
       label: "두 노드",

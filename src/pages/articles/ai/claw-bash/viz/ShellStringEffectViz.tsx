@@ -30,7 +30,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "직접 argv 실행",
     summary: "process 1개 · 읽기",
-    note: "Host가 executable rg와 argument 배열을 나눠 process API에 넘깁니다. 이때 401|Unauthorized 안의 | 는 shell 문법이 아니라 argument 글자 하나입니다.",
+    note: "Host가 executable rg와 argument 배열을 나눠 process API에 넘긴다. 이때 401|Unauthorized 안의 | 는 shell 문법이 아니라 argument 글자 하나다.",
     mode: "직접 argv · hardening 선택 (pinned 경로 아님)",
     command: [{ text: 'rg -n "401|Unauthorized" src tests' }],
     argv: ["-n", "401|Unauthorized", "src", "tests"],
@@ -40,7 +40,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "sh -lc 문자열 실행",
     summary: "sh → rg · 같은 읽기",
-    note: "Pinned 경로는 같은 text 전체를 sh -lc의 command string 한 개로 넘깁니다. 따옴표 제거와 expansion은 shell이 맡고, host cwd와 물려받은 environment가 그 의미에 영향을 줍니다.",
+    note: "Pinned 경로는 같은 text 전체를 sh -lc의 command string 한 개로 넘긴다. 따옴표 제거와 expansion은 shell이 맡고, host cwd와 물려받은 environment가 그 의미에 영향을 준다.",
     mode: "sh -lc에 command string 한 개로 전달",
     command: [{ text: 'rg -n "401|Unauthorized" src tests' }],
     argv: null,
@@ -53,7 +53,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "> report.txt가 붙으면",
     summary: "읽기 + file 쓰기",
-    note: "첫 executable은 여전히 rg입니다. 그러나 shell이 redirection을 처리하면서 rg의 출력이 report.txt에 기록되므로 file write가 생깁니다.",
+    note: "첫 executable은 여전히 rg다. 그러나 shell이 redirection을 처리하면서 rg의 출력이 report.txt에 기록되므로 file write가 생긴다.",
     mode: "shell string · redirection",
     command: [{ text: 'rg -n "401|Unauthorized" src tests ' }, { text: "> report.txt", mark: "shell" }],
     argv: null,
@@ -70,7 +70,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "| sh가 붙으면",
     summary: "검색 결과가 code가 됨",
-    note: "Pipeline 뒤쪽의 sh는 rg가 내보낸 search 결과를 입력으로 받아 코드로 해석합니다. 그 코드가 무엇을 할지는 문자열만 봐서는 알 수 없으므로 effect는 Unknown입니다.",
+    note: "Pipeline 뒤쪽의 sh는 rg가 내보낸 search 결과를 입력으로 받아 코드로 해석한다. 그 코드가 무엇을 할지는 문자열만 봐서는 알 수 없으므로 effect는 Unknown이다.",
     mode: "shell string · pipeline",
     command: [{ text: 'rg -n "401|Unauthorized" src tests ' }, { text: "| sh", mark: "risk" }],
     argv: null,
@@ -87,7 +87,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "$(…) expansion이 있으면",
     summary: "rg보다 먼저 file 읽기",
-    note: "Command substitution은 rg가 시작되기 전에 안쪽 cat을 먼저 실행하고 그 출력을 rg의 argument로 끼워 넣습니다. 그래서 $HOME/.token 같은 민감한 file을 읽을 수 있습니다.",
+    note: "Command substitution은 rg가 시작되기 전에 안쪽 cat을 먼저 실행하고 그 출력을 rg의 argument로 끼워 넣는다. 그래서 $HOME/.token 같은 민감한 file을 읽을 수 있다.",
     mode: "shell string · command substitution",
     command: [{ text: 'rg "' }, { text: '$(cat "$HOME/.token")', mark: "risk" }, { text: '" .' }],
     argv: null,
@@ -120,9 +120,9 @@ export default function ShellStringEffectViz() {
   return (
     <BashSceneShell
       eyebrow="SHELL · ARGV"
-      title="첫 token이 같은 rg여도 shell이 만드는 process와 effect는 다릅니다"
-      description="위 칸은 실행할 문자열, 가운데는 그 문자열로 생기는 process와 file, 아래는 첫 token과 실제 effect입니다. 명령은 모두 본문의 로그인 401 조사 사례입니다."
-      note="argv 배열 실행에서는 |, >, $VAR가 shell 문법이 되지 않습니다. 셋째~다섯째 장면은 shell string 실행일 때의 구조입니다."
+      title="첫 token이 같은 rg여도 shell이 만드는 process와 effect는 다르다"
+      description="위 칸은 실행할 문자열, 가운데는 그 문자열로 생기는 process와 file, 아래는 첫 token과 실제 effect다. 명령은 모두 본문의 로그인 401 조사 사례다."
+      note="argv 배열 실행에서는 |, >, $VAR가 shell 문법이 되지 않는다. 셋째~다섯째 장면은 shell string 실행일 때의 구조다."
       ariaLabel="같은 rg로 시작하는 다섯 명령의 process 구조와 effect 비교"
       scenes={SCENES}
       render={(index) => {

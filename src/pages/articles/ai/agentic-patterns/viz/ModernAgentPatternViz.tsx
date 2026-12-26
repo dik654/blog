@@ -132,17 +132,17 @@ export function AgentLoopViz() {
 }
 
 export function PlanReplanningViz() {
-  return <PatternViz id="agent-plan-replanning" eyebrow="Executable plan" title="Plan은 문장 목록이 아니라 evidence가 흐르는 dependency graph입니다" description="Task artifact가 검증되고, 새 evidence가 assumption을 깨면 영향받은 downstream만 다시 엽니다." nodes={[
+  return <PatternViz id="agent-plan-replanning" eyebrow="Executable plan" title="Plan은 문장 목록이 아니라 evidence가 흐르는 dependency graph다" description="Task artifact가 검증되고, 새 evidence가 assumption을 깨면 영향받은 downstream만 다시 연다." nodes={[
     { label: "Task A", caption: "input snapshot · owner", shape: "document" },
     { label: "Artifact v3", caption: "URI · checksum · validator", shape: "diamond" },
     { label: "Task B", caption: "depends on A:v3", shape: "document" },
     { label: "Replan", caption: "invalidate affected path only", shape: "gate" },
   ]} edgeLabels={["produce", "consume", "new evidence"]} sceneNotes={[
-    "Task에는 동사뿐 아니라 dependency·owner·output schema·completion evidence가 있어야 실행과 완료를 판정할 수 있습니다.",
-    "Artifact identity와 validator result가 plan state에 남아야 restart 뒤에도 model summary가 아닌 registry로 진행률을 복원합니다.",
-    "Downstream task는 정확히 어느 version을 읽었는지 기록해 새 evidence가 미치는 범위를 계산합니다.",
-    "깨진 assumption과 downstream만 pending으로 돌리고 checksum이 같은 unrelated artifact는 보존합니다.",
-  ]} note="Reflection은 replan의 근거입니다. feedback source·원인·수정 대상·재검증 command가 없으면 단순 자기평가 문장에 그칩니다." />;
+    "Task에는 동사뿐 아니라 dependency·owner·output schema·completion evidence가 있어야 실행과 완료를 판정할 수 있다.",
+    "Artifact identity와 validator result가 plan state에 남아야 restart 뒤에도 model summary가 아닌 registry로 진행률을 복원한다.",
+    "Downstream task는 정확히 어느 version을 읽었는지 기록해 새 evidence가 미치는 범위를 계산한다.",
+    "깨진 assumption과 downstream만 pending으로 돌리고 checksum이 같은 unrelated artifact는 보존한다.",
+  ]} note="Reflection은 replan의 근거다. feedback source·원인·수정 대상·재검증 command가 없으면 단순 자기평가 문장에 그친다." />;
 }
 
 export function DelegationOwnershipViz() {
@@ -160,15 +160,15 @@ export function DelegationOwnershipViz() {
 }
 
 export function ExtensionAuthorityViz() {
-  return <PatternViz id="agent-extension-authority" eyebrow="APR-42 migration" title="한 DB 변경이 허용되고 합격하기까지 네 판정을 지납니다" description="prod/customers에 status 열을 추가하는 같은 요청에서 각 장치가 읽는 입력과 내리는 결정을 따라갑니다." nodes={[
+  return <PatternViz id="agent-extension-authority" eyebrow="APR-42 migration" title="한 DB 변경은 네 판정을 지나야 허용되고 합격한다" description="prod/customers에 status 열을 더하는 같은 요청에서 각 장치가 읽는 입력과 내리는 결정을 따라간다." nodes={[
     { label: "Hook", caption: "resource 문자열 정규화", shape: "circle" },
     { label: "Skill", caption: "backup → migrate → count", shape: "document" },
     { label: "Guardrail", caption: "APR-42를 effect 전에 확인", shape: "gate" },
     { label: "Verifier", caption: "1,200행 · rollback 합격", shape: "diamond" },
   ]} edgeLabels={["procedure", "authorize", "check receipt"]} sceneNotes={[
-    "Hook은 ' PROD/CUSTOMERS '를 prod/customers로 정규화합니다. 이 자동 반응만으로 쓰기 권한은 생기지 않습니다.",
-    "Skill은 backup→migrate→count→rollback-test 순서를 제공합니다. 절차를 읽었다는 사실은 APR-42를 대신하지 않습니다.",
-    "Guardrail은 resource와 APR-42를 executor 전에 확인합니다. 승인이 없으면 effectStarted=false인 denied로 끝납니다.",
-    "Verifier는 effect receipt 뒤 실제 1,200행과 rollback 시험을 봅니다. 1,199행이면 authorized였어도 rejected입니다.",
-  ]} note="accepted·denied·rejected를 한 성공 여부로 합치지 않으면 실패 위치와 복구 책임을 바로 찾을 수 있습니다." />;
+    "Hook은 ' PROD/CUSTOMERS '를 prod/customers로 정규화합니다. 이 자동 반응만으로 쓰기 권한은 생기지 않는다.",
+    "Skill은 backup→migrate→count→rollback-test 순서를 알려 준다. 절차를 읽었다는 사실이 APR-42를 대신하지는 않는다.",
+    "Guardrail은 resource와 APR-42를 executor 전에 확인한다. 승인이 없으면 effectStarted=false인 denied로 끝난다.",
+    "Verifier는 effect receipt 뒤 실제 1,200행과 rollback 시험을 본다. 1,199행이면 authorized였어도 rejected다.",
+  ]} note="accepted·denied·rejected를 한 성공 여부로 합치지 않으면 실패 위치와 복구 책임을 바로 찾을 수 있다." />;
 }

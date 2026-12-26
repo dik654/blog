@@ -14,11 +14,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "현재 남은 분포", summary: "A .7 · B .3", a: 0.7, b: 0.3, proposal: false, note: "아직 어떤 후보도 거부하지 않은 상태의 target 분포입니다. 값은 설명을 위한 예입니다." },
-  { label: "거부한 형제의 제안 분포", summary: "제안 A .4 · B .6", a: 0.7, b: 0.3, proposal: true, note: "같은 부모 아래의 후보들을 형제라고 합니다. 첫 형제의 후보를 거부하면 그 후보를 뽑아 온 제안 분포 (.4, .6)을 현재 남은 분포에서 뺍니다. 점선이 제안 분포입니다." },
-  { label: "뺍니다", summary: ".7 − .4 = .3 · .3 − .6 = −.3", a: 0.3, b: -0.3, proposal: false, note: "B는 제안이 target보다 커서 음수가 됩니다. 확률로 쓸 수 없는 값입니다." },
-  { label: "양수 부분만 남깁니다", summary: "A .3 · B 0", a: 0.3, b: 0, proposal: false, note: "음수인 B를 0으로 둡니다. 합이 .3이므로 아직 분포가 아닙니다." },
-  { label: "다시 정규화합니다", summary: ".3 / .3 = 1 → (1, 0)", a: 1, b: 0, proposal: false, note: "합으로 나누면 잔여 분포는 (1, 0)입니다. 다음 형제를 확인할 때 원래 (.7, .3)이 아니라 이 갱신된 분포를 씁니다." },
+  { label: "현재 남은 분포", summary: "A .7 · B .3", a: 0.7, b: 0.3, proposal: false, note: "아직 어떤 후보도 거부하지 않은 상태의 target 분포다. 값은 설명을 위한 예다." },
+  { label: "거부한 형제의 제안 분포", summary: "제안 A .4 · B .6", a: 0.7, b: 0.3, proposal: true, note: "같은 부모 아래의 후보들을 형제라고 한다. 첫 형제의 후보를 거부하면 그 후보를 뽑아 온 제안 분포 (.4, .6)을 현재 남은 분포에서 뺀다. 점선이 제안 분포다." },
+  { label: "뺀다", summary: ".7 − .4 = .3 · .3 − .6 = −.3", a: 0.3, b: -0.3, proposal: false, note: "B는 제안이 target보다 커서 음수가 된다. 확률로 쓸 수 없는 값이다." },
+  { label: "양수 부분만 남긴다", summary: "A .3 · B 0", a: 0.3, b: 0, proposal: false, note: "음수인 B를 0으로 둔다. 합이 .3이므로 아직 분포가 아니다." },
+  { label: "다시 정규화한다", summary: ".3 / .3 = 1 → (1, 0)", a: 1, b: 0, proposal: false, note: "합으로 나누면 잔여 분포는 (1, 0)이다. 다음 형제를 확인할 때 원래 (.7, .3)이 아니라 이 갱신된 분포를 쓴다." },
 ];
 
 const BASE = 124;
@@ -34,9 +34,9 @@ export default function ResidualDistributionViz() {
   return (
     <SceneShell
       eyebrow="거부 뒤의 분포"
-      title="거부한 제안을 빼고 양수만 남겨 다시 정규화합니다"
-      description="막대 높이는 확률에 비례하고 가로선이 0입니다. 파란 막대는 현재 분포, 점선은 제안 분포입니다."
-      note="이 보장은 논문의 제안 선택·조건부 분포·중복 처리와 검증 규칙을 함께 지켰을 때 읽습니다."
+      title="거부한 제안을 빼고 양수만 남겨 다시 정규화한다"
+      description="막대 높이는 확률에 비례하고 가로선이 0이다. 파란 막대는 현재 분포, 점선은 제안 분포다."
+      note="이 보장은 논문의 제안 선택·조건부 분포·중복 처리와 검증 규칙을 함께 지켰을 때 읽는다."
       ariaLabel="거부한 제안 분포를 빼고 잔여 분포를 만드는 과정"
       scenes={SCENES}
       render={(active) => {

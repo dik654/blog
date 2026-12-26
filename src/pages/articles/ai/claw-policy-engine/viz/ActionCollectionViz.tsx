@@ -15,25 +15,25 @@ const RULES: readonly Rule[] = [
 
 const SCENES = [
   {
-    label: "Chain은 펼쳐서 넣습니다",
+    label: "Chain은 펼쳐 넣는다",
     summary: "결과 3칸 · 중첩 없음",
     ruleCount: 2,
     conflict: false,
-    note: "Merge rule의 action을 Chain[MergeToDev, Notify] 하나로 묶었다고 가정해도 결과 목록에는 Chain이라는 상자가 남지 않습니다. 안쪽 action 두 개가 각각 한 칸씩 들어가 lane-17과 같은 [Retry, MergeToDev, Notify]가 됩니다.",
+    note: "Merge rule의 action을 Chain[MergeToDev, Notify] 하나로 묶었다고 가정해도 결과 목록에는 Chain이라는 상자가 남지 않는다. 안쪽 action 두 개가 한 칸씩 들어가 lane-17과 같은 [Retry, MergeToDev, Notify]가 된다.",
   },
   {
     label: "Block rule도 match한다면",
     summary: "결과 4칸 · Block은 뒤에",
     ruleCount: 3,
     conflict: false,
-    note: "같은 context에서 Block을 내는 rule이 하나 더 match한다고 가정합니다(priority 30도 가정). Match한 rule의 action은 모두 들어가므로 결과가 한 칸 늘어날 뿐이고, priority는 그 칸의 순서만 정합니다.",
+    note: "같은 context에서 Block을 내는 rule이 하나 더 match한다고 가정한다(priority 30도 가정). Match한 rule의 action은 모두 들어가니 결과가 한 칸 늘 뿐이고, priority는 그 칸의 순서만 정한다.",
   },
   {
     label: "둘 중 하나를 고르는 곳은 따로",
     summary: "MergeToDev와 Block 공존",
     ruleCount: 3,
     conflict: true,
-    note: "Merge하라는 action과 막으라는 action이 같은 목록에 함께 있습니다. 현재 evaluator만으로는 둘 중 하나가 사라지지 않으므로, 어느 쪽을 따를지 정하는 충돌 matrix와 최종 enforcer가 별도로 필요합니다.",
+    note: "Merge하라는 action과 막으라는 action이 같은 목록에 함께 있다. 현재 evaluator만으로는 둘 중 하나가 사라지지 않으니, 어느 쪽을 따를지 정하는 충돌 matrix와 최종 enforcer가 따로 필요하다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function ActionCollectionViz() {
   return (
     <PolicySceneShell
       eyebrow="Action 수집"
-      title="Match한 action은 펼쳐져서 모두 목록에 남습니다"
-      description="Chain은 여러 action을 한 action처럼 묶은 것입니다. 위는 match한 rule, 아래는 evaluator가 반환하는 action 목록입니다. '(가정)'이 붙은 부분은 설명을 위해 lane-17에 덧붙이거나 바꾼 것입니다."
+      title="Match한 action은 펼쳐져서 모두 목록에 남는다"
+      description="Chain은 여러 action을 한 action처럼 묶은 것이다. 위는 match한 rule, 아래는 evaluator가 반환하는 action 목록이다. '(가정)'이 붙은 부분은 설명하려고 lane-17에 덧붙이거나 바꾼 값이다."
       ariaLabel="Chain 펼침과 MergeToDev·Block 공존을 보여 주는 세 장면"
       scenes={SCENES}
       render={(active) => {

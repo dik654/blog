@@ -9,9 +9,9 @@ type Row = { text: string; tone: "write" | "keep" | "conflict" };
 
 const SCENES = [
   {
-    label: "첫 실행: 없는 파일은 만들고 entry를 더합니다",
+    label: "첫 실행: 없는 파일은 만들고 entry를 더한다",
     summary: "pinned source",
-    note: "starter setting file과 CLAUDE.md가 없으므로 만들고, .gitignore에는 필요한 entry를 추가합니다. 시작 상태는 .gitignore만 있는 저장소로 가정했습니다(가정).",
+    note: "starter setting file과 CLAUDE.md가 없어서 만들고, .gitignore에는 필요한 entry를 더한다. 시작 상태는 .gitignore만 있는 저장소로 두었다(가정).",
     hardening: false,
     rows: [
       { text: "없음 → starter 값 생성", tone: "write" },
@@ -21,9 +21,9 @@ const SCENES = [
     doc: "draft",
   },
   {
-    label: "같은 입력으로 다시 실행합니다",
+    label: "같은 입력으로 다시 실행한다",
     summary: "새 변경 0건",
-    note: "파일이 이미 있고 같은 ignore entry도 이미 있으므로 아무것도 바뀌지 않습니다. 같은 버전과 같은 입력으로 다시 실행해 새 변경이 없는 성질을 idempotent라고 부릅니다.",
+    note: "파일이 이미 있고 같은 ignore entry도 있으니 아무것도 바뀌지 않는다. 같은 버전과 같은 입력으로 다시 돌려도 새 변경이 없는 성질을 idempotent라고 부른다.",
     hardening: false,
     rows: [
       { text: "이미 있음 → 그대로", tone: "keep" },
@@ -33,9 +33,9 @@ const SCENES = [
     doc: "draft",
   },
   {
-    label: "사용자가 CLAUDE.md를 고친 뒤 다시 실행합니다",
+    label: "사용자가 CLAUDE.md를 고친 뒤 다시 실행한다",
     summary: "사용자 편집 보존",
-    note: "Pinned init은 기존 CLAUDE.md를 덮어쓰지 않으므로 사용자 편집이 남습니다. 다만 이 source에는 도구가 만든 부분을 표시하는 marker도, 기대한 digest도 없습니다.",
+    note: "Pinned init은 기존 CLAUDE.md를 덮어쓰지 않아서 사용자 편집이 남는다. 다만 이 source에는 도구가 만든 부분을 표시하는 marker도, 기대한 digest도 없다.",
     hardening: false,
     rows: [
       { text: "이미 있음 → 그대로", tone: "keep" },
@@ -45,9 +45,9 @@ const SCENES = [
     doc: "edited",
   },
   {
-    label: "Hardening: marker 안쪽만 갱신합니다",
+    label: "Hardening: marker 안쪽만 갱신한다",
     summary: "source에 없는 설계",
-    note: "도구가 만든 block에 marker와 schema version을 남기면, 새 버전의 init은 그 block 안쪽만 갱신하고 marker 밖의 사용자 편집은 건드리지 않습니다. 이 동작은 현재 pinned source의 기능이 아닙니다.",
+    note: "도구가 만든 block에 marker와 schema version을 남겨 두면, 새 버전의 init은 그 block 안쪽만 갱신하고 marker 밖의 사용자 편집은 건드리지 않는다. 현재 pinned source에 있는 기능은 아니다.",
     hardening: true,
     rows: [
       { text: "이미 있음 → 그대로", tone: "keep" },
@@ -57,9 +57,9 @@ const SCENES = [
     doc: "marker",
   },
   {
-    label: "Hardening: 모르는 내용은 conflict로 보고합니다",
+    label: "Hardening: 모르는 내용은 conflict로 보고한다",
     summary: "자동 덮어쓰기 없음",
-    note: "갱신하려는 자리에 알 수 없는 기존 설정이 있으면 덮어쓰지 않고 conflict로 보고합니다. 여기서는 사용자가 setting file에 직접 넣은 값을 예로 들었습니다(가정). 역시 source에 없는 설계입니다.",
+    note: "갱신하려는 자리에 알 수 없는 기존 설정이 있으면 덮어쓰지 않고 conflict로 보고한다. 여기서는 사용자가 setting file에 직접 넣은 값을 예로 들었다(가정). 이것도 source에 없는 설계다.",
     hardening: true,
     rows: [
       { text: "알 수 없는 기존 설정 → conflict 보고", tone: "conflict" },
@@ -83,7 +83,7 @@ export default function InitRerunViz() {
     <CliSceneShell
       eyebrow="Idempotent init"
       title="init을 다시 돌려도 사용자 편집이 남는 경계"
-      description="세 파일이 실행마다 어떻게 되는지와 CLAUDE.md 안쪽 구성을 함께 봅니다. 앞의 세 장면은 pinned source, 뒤의 두 장면은 본문이 hardening 목표로 둔 설계입니다."
+      description="실행할 때마다 세 파일이 어떻게 되는지와 CLAUDE.md 안쪽 구성을 함께 본다. 앞의 세 장면은 pinned source이고, 뒤의 두 장면은 본문이 hardening 목표로 둔 설계다."
       ariaLabel="claw init 재실행 시 파일별 변경, 유지, conflict 보고"
       scenes={SCENES}
       render={(active) => {

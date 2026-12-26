@@ -27,7 +27,7 @@ const SCENES: readonly {
   {
     label: "다섯 조건 모두 통과",
     summary: "R = 1",
-    note: "한 조합의 GPU·드라이버·샌드박스 경로·격리·수명주기 검사가 모두 1이면 그 조합만 검증 완료로 기록합니다.",
+    note: "한 조합의 GPU·드라이버·샌드박스 경로·격리·수명주기 검사가 모두 1이면, 그 조합만 검증 완료로 기록한다.",
     gpu: "H100",
     driver: "드라이버 A (가정)",
     changed: null,
@@ -37,7 +37,7 @@ const SCENES: readonly {
   {
     label: "리셋 검사만 실패",
     summary: "1 ∧ 1 ∧ 1 ∧ 1 ∧ 0 = 0",
-    note: "앞의 네 조건이 1이라고 두면(가정), GPU 탐지와 CUDA 예제가 통과해도 리셋 검사가 실패하는 순간 AND 전체가 0입니다. 이 조합은 검증 완료가 아니라 실험 상태로 남깁니다.",
+    note: "앞의 네 조건이 1이라고 두면(가정), GPU 탐지와 CUDA 예제가 통과해도 리셋 검사가 실패하는 순간 AND 전체가 0이 된다. 이 조합은 검증 완료가 아닌 실험 상태로 남긴다.",
     gpu: "H100",
     driver: "드라이버 A (가정)",
     changed: null,
@@ -47,7 +47,7 @@ const SCENES: readonly {
   {
     label: "GPU만 바꿈",
     summary: "H100 → A6000 · R 미확인",
-    note: "H100 조합이 통과해도 A6000 조합의 근거가 되지 않습니다. nvproxy 경로라면 A6000은 이 gVisor 릴리스의 공식 지원 목록에도 명시되어 있지 않습니다. 실제 장비에서 다섯 조건을 다시 확인합니다.",
+    note: "H100 조합이 통과해도 A6000 조합의 근거는 되지 않는다. nvproxy 경로라면 A6000은 이 gVisor 릴리스의 공식 지원 목록에도 명시돼 있지 않다. 실제 장비에서 다섯 조건을 다시 확인한다.",
     gpu: "A6000",
     driver: "드라이버 A (가정)",
     changed: 0,
@@ -57,7 +57,7 @@ const SCENES: readonly {
   {
     label: "드라이버만 바꿈",
     summary: "같은 H100 · R 미확인",
-    note: "GPU 이름이 같아도 드라이버가 달라지면 다른 경로입니다. 이전 조합의 결과를 물려받지 않고 새 조합으로 기록합니다.",
+    note: "GPU 이름이 같아도 드라이버가 달라지면 다른 경로다. 이전 조합의 결과를 물려받지 않고 새 조합으로 기록한다.",
     gpu: "H100",
     driver: "드라이버 B (가정)",
     changed: 1,
@@ -132,9 +132,9 @@ export default function CombinationReceiptViz() {
   return (
     <StoryShell
       eyebrow="한 조합의 근거"
-      title="조건 하나가 0이거나 부품 하나가 바뀌면 결과를 물려받지 않습니다"
-      description="칸 다섯 개는 바로 아래 식 R = G ∧ D ∧ S ∧ I ∧ X의 다섯 조건이고, R은 다섯 칸이 모두 1일 때만 1이 되는 이 조합의 검증 결과입니다. 1은 통과, 0은 실패, ?는 이 조합에서 아직 확인하지 않은 상태입니다. 드라이버 A·B는 설명을 위한 가정입니다."
-      note="샌드박스 경로(nvproxy 또는 VFIO)와 런타임 릴리스는 장면 내내 같다고 둡니다(가정)."
+      title="조건 하나가 0이거나 부품 하나가 바뀌면 결과를 물려받지 않는다"
+      description="칸 다섯 개는 바로 아래 식 R = G ∧ D ∧ S ∧ I ∧ X의 다섯 조건이고, R은 다섯 칸이 모두 1일 때만 1이 되는 이 조합의 검증 결과다. 1은 통과, 0은 실패, ?는 이 조합에서 아직 확인하지 않은 상태다. 드라이버 A·B는 설명을 위한 가정이다."
+      note="샌드박스 경로(nvproxy 또는 VFIO)와 런타임 릴리스는 장면 내내 같다고 둔다(가정)."
       ariaLabel="GPU 검증 조건 다섯 개의 AND와 부품을 바꿨을 때 결과를 물려받지 않는 규칙"
       scenes={SCENES}
       render={(index) => <Drawing index={index} />}

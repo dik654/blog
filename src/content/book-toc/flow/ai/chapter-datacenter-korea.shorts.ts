@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 4부 16장 한국에서 짓고 계약한다) 흐름. 부 층의 이 장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이다.
@@ -20,7 +21,7 @@ export const DATACENTER_KOREA_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-dc-korea",
   tag: "16장 한국 센터",
   question: "한국에 센터를 어떻게 세울까?",
-  scenes: [
+  scenes: ([
     {
       label: "네 관문",
       title: "요청을 받을 AI 센터를 한국에 두려 한다",
@@ -94,5 +95,5 @@ export const DATACENTER_KOREA_FLOW_SHORT: ShortExplainerSpec = {
       narration: "자리를 정했다면 전기를 어디서 얼마에 살지가 남는다. 계약 40MW에 평균 32MW를 쓴다는 가정에서 전기 요금은 연 약 532억 원이다. 지역요금제와 직접 구매, 자가 발전이 이 값을 얼마나 바꾸는지 따진다.",
       mentions: ["전기 요금", "연 약 532억"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("datacenter-korea")),
 };

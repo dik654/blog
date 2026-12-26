@@ -22,22 +22,22 @@ const SCENES = [
   {
     label: "두 상한 중 낮은 쪽",
     summary: "P ≤ min(P_peak, I·B_mem)",
-    note: "가로선은 연산 장치가 낼 수 있는 FLOP/s, 기울어진 선은 HBM이 byte를 공급하는 속도로 낼 수 있는 FLOP/s(I × B_mem)입니다. I(arithmetic intensity)는 옮긴 byte마다 수행한 연산량입니다. 각 I에서 둘 중 낮은 쪽, 즉 굵은 선이 상한입니다.",
+    note: "가로선은 연산 장치가 낼 수 있는 FLOP/s이고, 기울어진 선은 HBM이 byte를 대 주는 속도로 낼 수 있는 FLOP/s(I × B_mem)다. I(arithmetic intensity)는 옮긴 byte마다 수행한 연산량을 가리키며, 각 I에서 둘 중 낮은 쪽인 굵은 선이 상한이 된다.",
   },
   {
     label: "byte에 비해 계산이 적은 kernel",
     summary: "기울어진 선 위 → memory-bound",
-    note: "계산 1회를 위해 옮길 byte가 많으면 I가 작아 점이 기울어진 선 위에 놓입니다. 이 점의 상한은 HBM 쪽이 만들며, 이를 memory-bound라고 부릅니다.",
+    note: "계산 한 번에 옮길 byte가 많으면 I가 작아 점이 기울어진 선 위에 놓인다. 이 점의 상한은 HBM 쪽이 정하는데, 이런 상태를 memory-bound라고 부른다.",
   },
   {
     label: "연산 상한만 올리면",
     summary: "점의 상한은 그대로",
-    note: "가로선(P_peak)을 위로 올려도 이 점은 여전히 기울어진 선이 더 낮으므로 상한이 바뀌지 않습니다. memory-bound에서는 FLOPS를 높이는 것이 직접적인 최적화가 아닙니다.",
+    note: "가로선(P_peak)을 위로 올려도 이 점에서는 여전히 기울어진 선이 더 낮아 상한이 그대로다. memory-bound에서는 FLOPS를 높여도 곧바로 빨라지지 않는다.",
   },
   {
     label: "byte를 줄이거나 재사용하면",
     summary: "I 증가 → 점이 오른쪽 위로",
-    note: "같은 연산에 옮기는 byte를 줄이거나 한 번 가져온 byte를 여러 번 쓰면 I가 커져 점이 기울어진 선을 따라 올라갑니다. 꺾이는 점을 넘으면 그때부터는 연산 장치가 상한을 만듭니다(compute-bound).",
+    note: "같은 연산에 옮기는 byte를 줄이거나 한 번 가져온 byte를 여러 번 쓰면 I가 커져 점이 기울어진 선을 따라 올라간다. 꺾이는 점을 넘어서면 연산 장치가 상한을 정한다(compute-bound).",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function RooflineShapeViz() {
   return (
     <SceneShell
       eyebrow="Roofline의 모양"
-      title="낮은 지붕이 그 kernel의 상한입니다"
-      description="가로축은 arithmetic intensity I, 세로축은 낼 수 있는 FLOP/s입니다. 두 축 모두 눈금 없이 모양만 그렸고, 꺾이는 위치와 점의 위치는 가정입니다."
+      title="낮은 지붕이 그 kernel의 상한이다"
+      description="가로축은 arithmetic intensity I, 세로축은 낼 수 있는 FLOP/s다. 두 축 모두 눈금 없이 모양만 그렸고, 꺾이는 위치와 점의 위치는 가정이다."
       ariaLabel="연산 상한과 HBM 상한 중 낮은 쪽이 성능 상한이 되는 roofline 그래프"
       scenes={SCENES}
       render={(active) => {

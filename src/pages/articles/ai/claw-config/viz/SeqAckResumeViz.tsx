@@ -18,45 +18,45 @@ const SCENES: readonly {
   footer: string;
 }[] = [
   {
-    label: "끊기기 전에 4번까지 처리했습니다",
+    label: "끊기기 전에 4번까지 처리했다",
     summary: "마지막 처리 = 4",
-    note: "event마다 1씩 커지는 sequence 번호가 붙습니다. receiver는 4번까지 처리했고 그 번호를 기억합니다.",
+    note: "event마다 1씩 커지는 sequence 번호가 붙는다. receiver는 4번까지 처리했고 그 번호를 기억한다.",
     cells: ["done", "done", "done", "done", "empty", "empty", "empty", "empty"],
     last: 4,
     keep: null,
     footer: "재연결 전",
   },
   {
-    label: "재연결 직후 4번이 다시 옵니다",
+    label: "재연결 직후 4번이 다시 온다",
     summary: "4 ≤ 4 → duplicate",
-    note: "도착한 번호가 이미 처리한 번호보다 크지 않으면 같은 event가 다시 온 것입니다. 한 번 더 적용하지 않고 버립니다.",
+    note: "도착한 번호가 이미 처리한 번호보다 크지 않으면 같은 event가 다시 온 것이다. 한 번 더 적용하지 않고 버린다.",
     cells: ["done", "done", "done", "dup", "empty", "empty", "empty", "empty"],
     last: 4,
     keep: null,
     footer: "도착: 4",
   },
   {
-    label: "그다음 6번이 옵니다",
+    label: "그다음 6번이 온다",
     summary: "기대 5 · 도착 6 → gap",
-    note: "다음에 와야 할 번호는 5인데 6이 왔습니다. 끊긴 사이 5가 빠졌다는 뜻이므로 6을 바로 적용하지 않습니다.",
+    note: "다음에 와야 할 번호는 5인데 6이 왔다. 끊긴 사이에 5가 빠졌다는 뜻이므로 6을 바로 적용하지 않는다.",
     cells: ["done", "done", "done", "done", "gap", "arrive", "empty", "empty"],
     last: 4,
     keep: null,
     footer: "도착: 6",
   },
   {
-    label: "ack 4를 보내고 5번부터 replay 받습니다",
+    label: "ack 4를 보내고 5번부터 replay 받는다",
     summary: "보존 범위 안 → replay",
-    note: "receiver가 마지막 처리 번호 4를 ack하면 sender는 5번부터 다시 보냅니다. 5번이 sender의 보존 범위 안에 있을 때만 가능합니다.",
+    note: "receiver가 마지막 처리 번호 4를 ack하면 sender는 5번부터 다시 보낸다. 5번이 sender의 보존 범위 안에 있을 때만 가능한 일이다.",
     cells: ["done", "done", "done", "done", "replay", "replay", "replay", "replay"],
     last: 8,
     keep: [5, 8],
     footer: "replay: 5 → 8",
   },
   {
-    label: "5번이 보존 범위 밖이면 snapshot을 받습니다",
+    label: "5번이 보존 범위 밖이면 snapshot을 받는다",
     summary: "보존 범위 밖 → snapshot",
-    note: "sender가 7번부터만 보존하고 있다면(가정) 빠진 5번을 replay할 수 없습니다. 이때는 빈칸을 메우는 대신 현재 snapshot을 다시 보내 상태를 맞춥니다.",
+    note: "sender가 7번부터만 보존하고 있다면(가정) 빠진 5번을 replay할 수 없다. 이때는 빈칸을 메우는 대신 현재 snapshot을 다시 보내 상태를 맞춘다.",
     cells: ["done", "done", "done", "done", "gap", "arrive", "empty", "empty"],
     last: 4,
     keep: [7, 8],
@@ -85,8 +85,8 @@ export default function SeqAckResumeViz() {
   return (
     <ClawSceneShell
       eyebrow="Hardening target"
-      title="sequence 번호 하나로 다시 온 event와 빠진 event를 가려냅니다"
-      description="pinned remote.rs의 구현이 아니라 별도 transport가 갖춰야 할 계약입니다. 칸 하나가 sequence 번호 하나이며 번호와 보존 범위는 가정입니다."
+      title="sequence 번호 하나로 다시 온 event와 빠진 event를 가려낸다"
+      description="pinned remote.rs의 구현이 아니라 별도 transport가 갖춰야 할 계약이다. 칸 하나가 sequence 번호 하나이며 번호와 보존 범위는 가정이다."
       ariaLabel="재연결 뒤 duplicate와 gap을 sequence로 판별하고 replay 또는 snapshot으로 복구하는 과정"
       scenes={SCENES}
       render={(active) => {

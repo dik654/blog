@@ -13,17 +13,17 @@ const SCENES = [
   {
     label: "호출이 넘기는 값",
     summary: "번호 1개 + 인자 3개",
-    note: "openat이 커널에 넘기는 것은 호출 번호와 인자 값입니다. 두 번째 인자에는 경로 글자가 아니라 포인터, 곧 그 글자가 놓인 메모리 위치를 가리키는 숫자가 들어 있습니다.",
+    note: "openat이 커널에 넘기는 것은 호출 번호와 인자 값이다. 두 번째 인자에 든 것은 경로 글자가 아니라 포인터, 곧 그 글자가 놓인 메모리 위치를 가리키는 숫자다.",
   },
   {
     label: "필터가 보는 값",
     summary: "판정 입력 = 번호와 인자 값",
-    note: "Seccomp BPF는 호출 번호와 인자를 보고 동작을 고르는 작은 검사 프로그램입니다. 경로 인자에서 필터가 받는 것은 주소 숫자이므로 Seccomp가 파일 경로 정책을 대신하지 않습니다.",
+    note: "Seccomp BPF는 호출 번호와 인자를 보고 동작을 고르는 작은 검사 프로그램이다. 경로 인자 자리에서 필터가 받는 것은 주소 숫자뿐이라 Seccomp가 파일 경로 정책을 대신하지 못한다.",
   },
   {
     label: "판정과 그 뒤",
     summary: "허용 → 공유 호스트 커널",
-    note: "필터는 실행·오류 반환·로그·프로세스 종료 같은 동작을 고릅니다. RuntimeDefault 프로필이 mount·kexec_load 같은 일부 호출을 막아도 허용된 openat은 호스트 커널로 들어가고, 어느 경로를 열 수 있는지는 Mount·DAC·LSM 같은 경계가 따로 정합니다.",
+    note: "필터는 실행·오류 반환·로그·프로세스 종료 같은 동작을 고른다. RuntimeDefault 프로필이 mount·kexec_load 같은 일부 호출을 막아도 허용된 openat은 호스트 커널로 들어가며, 어느 경로를 열 수 있는지는 Mount·DAC·LSM 같은 경계가 따로 정한다.",
   },
 ] as const;
 
@@ -63,7 +63,7 @@ function ArgRows({ dimMemory, filterBox }: { dimMemory: boolean; filterBox: bool
           ))}
         </ul>
         <p className="mt-2 text-xs leading-5 text-muted-foreground">
-          openat·AT_FDCWD·O_RDONLY는 읽기 쉽게 붙인 이름이고, 실제로 넘어가는 것은 각 이름에 해당하는 숫자 값입니다.
+          openat·AT_FDCWD·O_RDONLY는 읽기 쉽게 붙인 이름이고, 실제로 넘어가는 것은 각 이름에 해당하는 숫자다.
         </p>
       </div>
       <div className={`min-w-0 rounded-lg border border-dashed p-3 ${dimMemory ? "border-border/60 opacity-50" : "border-[#d97706]"}`}>
@@ -71,8 +71,8 @@ function ArgRows({ dimMemory, filterBox }: { dimMemory: boolean; filterBox: bool
         <p className="mt-2 break-all rounded border border-border px-2 py-1 font-mono text-xs sm:text-sm">/workspace/report-91.md</p>
         <p className="mt-2 text-xs leading-5 text-muted-foreground">
           {dimMemory
-            ? "인자 값에 들어 있는 것은 이 위치의 주소입니다. 경로 글자는 판정 입력이 아닙니다."
-            : "인자 2의 숫자가 가리키는 곳에 경로 글자가 있습니다."}
+            ? "인자 값에 든 것은 이 위치의 주소다. 경로 글자는 판정에 들어가지 않는다."
+            : "인자 2의 숫자가 가리키는 곳에 경로 글자가 있다."}
         </p>
       </div>
     </div>
@@ -123,9 +123,9 @@ export default function SeccompArgumentViz() {
   return (
     <VizFrame
       eyebrow="Seccomp가 보는 것"
-      title="필터는 경로 글자가 아니라 인자 값을 봅니다"
-      description="같은 openat 호출을 Seccomp 필터 입장에서 봅니다. 경로 인자는 메모리 주소를 담은 포인터라서, 필터가 고르는 것은 그 호출에 대한 동작까지입니다."
-      note="주소 0x7ffd…a0은 설명을 위한 가정 값입니다. 필터의 실제 허용 목록은 프로필과 런타임 릴리스에 따라 다릅니다."
+      title="필터가 보는 것은 경로 글자가 아니라 인자 값"
+      description="같은 openat 호출을 Seccomp 필터 쪽에서 본다. 경로 인자는 메모리 주소를 담은 포인터라서, 필터가 고를 수 있는 것은 그 호출에 대한 동작까지다."
+      note="주소 0x7ffd…a0은 설명을 위한 가정 값이다. 필터의 실제 허용 목록은 프로필과 런타임 릴리스에 따라 다르다."
     >
       <div
         id={scenes.playbackId}

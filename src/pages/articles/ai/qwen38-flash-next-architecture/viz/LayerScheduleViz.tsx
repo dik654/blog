@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["4층 한 묶음", "12번 반복", "층 종류 집계", "PLE는 2번 층"] as const;
 
 const NOTES = [
-  "세 개의 선형 mixer 뒤에 희소 attention 하나가 옵니다. config의 full_attention_interval 4가 이 리듬을 만듭니다.",
-  "같은 묶음이 12번 반복돼 48층이 됩니다. 네 번째 자리마다 희소 attention이 놓입니다.",
-  "선형 36개와 희소 12개입니다. KV cache 계산에 들어가는 층 수는 48이 아니라 12입니다.",
-  "n-gram 임베딩은 2번 층 한 곳에만 붙습니다. config가 선형 층에만 허용합니다.",
+  "세 개의 선형 mixer 뒤에 희소 attention 하나가 온다. 이 리듬은 config의 full_attention_interval 4에서 나온다.",
+  "같은 묶음이 12번 반복돼 48층이 되고, 네 번째 자리마다 희소 attention이 놓인다.",
+  "선형 36개와 희소 12개. KV cache 계산에 들어가는 층 수는 48이 아니라 12다.",
+  "n-gram 임베딩은 2번 층 한 곳에만 붙는다. config가 선형 층에만 허용하기 때문이다.",
 ] as const;
 
 const LINEAR = "#6366f1";
@@ -110,9 +110,9 @@ export default function LayerScheduleViz() {
   return (
     <VizFrame
       eyebrow="레이어 순서"
-      title="네 층 중 하나만 과거 토큰을 다시 읽습니다"
-      description="공개 config의 layer_types를 그대로 펼친 그림입니다. 색이 채워진 칸이 그 장면에서 주목할 층입니다."
-      note="선형 층과 희소 층의 개수만 보여 줍니다. 층 내부의 MoE와 gated residual은 다음 그림에서 다룹니다."
+      title="네 층 중 하나만 과거 토큰을 다시 읽는다"
+      description="공개 config의 layer_types를 그대로 펼친 그림이다. 색이 채워진 칸이 그 장면에서 주목할 층이다."
+      note="선형 층과 희소 층의 개수만 보여 준다. 층 내부의 MoE와 gated residual은 아래 절의 그림에서 다룬다."
     >
       <div
         id={scenes.playbackId}

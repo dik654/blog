@@ -23,25 +23,25 @@ const SCENES = [
     label: "7절 batch: adapter 3종",
     summary: "426,112 byte",
     shown: [1], current: 1,
-    note: "회색은 token 네 개가 16칸을 읽고 4,096칸을 쓰는 몫(32,896 byte)이고, 청록 한 칸은 expand가 읽는 B 한 장(16×4,096×2 byte = 131,072 byte)입니다. 종류가 셋이라 B를 세 장 읽어 전체의 92%가 B 읽기입니다.",
+    note: "회색은 token 네 개가 16칸을 읽고 4,096칸을 쓰는 몫(32,896 byte)이고, 청록 한 칸은 expand가 읽는 B 한 장(16×4,096×2 byte = 131,072 byte)이다. 종류가 셋이라 B를 세 장 읽으며 전체의 92%가 B 읽기다.",
   },
   {
     label: "모두 같은 adapter면 n=1",
     summary: "163,968 byte",
     shown: [0, 1], current: 0,
-    note: "token 수와 계산량은 그대로인데 B를 한 장만 읽습니다. 바뀐 것은 청록 칸의 개수뿐입니다.",
+    note: "token 수와 계산량은 그대로인데 B를 한 장만 읽는다. 바뀐 것은 청록 칸의 개수뿐이다.",
   },
   {
     label: "token마다 따로 계산하면",
     summary: "557,184 byte · 31% 더",
     shown: [0, 1, 2], current: 2,
-    note: "adapter A를 쓰는 두 token이 그 adapter의 B를 따로 한 번씩 읽어 n 자리에 4가 들어갑니다. 구간으로 묶은 426,112 byte보다 31% 많습니다.",
+    note: "adapter A를 쓰는 두 token이 그 adapter의 B를 따로 한 번씩 읽어 n 자리에 4가 들어간다. 구간으로 묶은 426,112 byte보다 31% 많다.",
   },
   {
     label: "byte당 계산을 A100 경계와 비교",
     summary: "3.20 · 1.23 · 0.94 ≪ 161",
     shown: [0, 1, 2], current: -1,
-    note: "세 경우 모두 계산량 524,288 FLOP을 옮긴 byte로 나눴습니다. 논문이 그린 A100 경계 161(312 TFLOP/s ÷ 1.935 TB/s)보다 훨씬 낮아 셋 다 메모리 읽기에 묶입니다. tile·cache 재사용을 뺀 하한 모형입니다.",
+    note: "세 경우 모두 계산량 524,288 FLOP을 옮긴 byte로 나눴다. 논문이 그린 A100 경계 161(312 TFLOP/s ÷ 1.935 TB/s)보다 훨씬 낮아 셋 다 메모리 읽기에 묶인다. tile·cache 재사용을 뺀 하한 모형이다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function ExpandIoViz() {
   return (
     <SceneShell
       eyebrow="expand 한 번의 I/O"
-      title="계산량은 그대로인데 adapter 종류 수만큼 B를 더 읽습니다"
-      description="막대는 expand 한 번이 옮기는 byte입니다. n은 이번 batch에 등장한 서로 다른 adapter 수이고, 계산량은 세 경우 모두 2×4×16×4,096 = 524,288 FLOP입니다."
+      title="계산량은 그대로인데 adapter 종류 수만큼 B를 더 읽는다"
+      description="막대는 expand 한 번이 옮기는 byte다. n은 이번 batch에 등장한 서로 다른 adapter 수이고, 계산량은 세 경우 모두 2×4×16×4,096 = 524,288 FLOP이다."
       ariaLabel="adapter 종류 수 n에 따라 expand 한 번이 옮기는 byte와 byte당 계산 비교"
       scenes={SCENES}
       render={(active) => {
@@ -102,7 +102,7 @@ export default function ExpandIoViz() {
               {ratioMode ? (
                 <div className="min-w-0">
                   <div className="h-2 rounded-sm" style={{ backgroundColor: "#d97706" }} />
-                  <p className="mt-1">주황 막대 전체 = A100 경계 161 FLOP/byte. 파란 막대가 이 길이에 닿아야 계산에 묶입니다.</p>
+                  <p className="mt-1">주황 막대 전체 = A100 경계 161 FLOP/byte. 파란 막대가 이 길이에 닿아야 계산에 묶인다.</p>
                 </div>
               ) : (
                 <p>

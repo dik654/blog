@@ -11,11 +11,11 @@ import { NODE_RAW_GB, NODE_USABLE_GB, ROWS } from "../data";
 const SCENES = ["가중치", "token당 읽기", "에이전트당 기록", "나누는 방식", "네트워크"] as const;
 
 const NOTES = [
-  "점선은 8장이 실제로 가진 821GB, 실선은 이 글이 가중치와 기록에 쓸 수 있다고 잡은 691GB입니다. Kimi K3 1,561GB만 넘칩니다. 막대 끝에서 실선까지 남는 칸이 기록을 둘 자리입니다.",
-  "막대는 동시 64 요청이 한 step에 읽는 expert 비율입니다. 오른쪽 GB는 요청 하나가 token마다 읽는 활성 가중치(1 byte 기준)입니다. 요청이 많아지면 MoE도 거의 전부를 읽습니다.",
-  "128K token 문맥 하나가 붙잡는 기록(BF16)입니다. 층마다 KV head 8개를 남기는 Llama가 가장 크고, 기록을 고정 크기 state로 바꾼 두 hybrid 모델이 가장 작습니다.",
-  "막대는 TP8로 나눴을 때 같은 기록이 몇 장에 겹쳐 놓이는지입니다. KV head가 8개면 1배, 4개면 2배, latent 하나면 8배입니다. 오른쪽은 고를 만한 배치입니다.",
-  "막대는 TP8에서 token 하나가 거치는 전체 동기화 횟수(층 × 2)입니다. 오른쪽은 PP로 노드를 나눌 때 경계를 넘는 token당 byte입니다. 동기화 횟수는 지연을, 경계 byte는 대역폭을 정합니다.",
+  "점선은 8장이 실제로 가진 821GB, 실선은 이 글이 가중치와 기록에 쓸 수 있다고 잡은 691GB다. Kimi K3 1,561GB만 넘친다. 막대 끝에서 실선까지 남는 칸이 기록을 둘 자리다.",
+  "막대는 동시 64 요청이 한 step에 읽는 expert 비율이다. 오른쪽 GB는 요청 하나가 token마다 읽는 활성 가중치(1 byte 기준)이다. 요청이 많아지면 MoE도 거의 전부를 읽는다.",
+  "128K token 문맥 하나가 붙드는 기록(BF16)이다. 층마다 KV head 8개를 남기는 Llama가 가장 크고, 기록을 고정 크기 state로 바꾼 두 hybrid 모델이 가장 작다.",
+  "막대는 TP8로 나눴을 때 같은 기록이 몇 장에 겹쳐 놓이는지다. KV head가 8개면 1배, 4개면 2배, latent 하나면 8배다. 오른쪽은 고를 만한 배치다.",
+  "막대는 TP8에서 token 하나가 거치는 전체 동기화 횟수(층 × 2)다. 오른쪽은 PP로 노드를 나눌 때 경계를 넘는 token당 byte다. 동기화 횟수는 지연을, 경계 byte는 대역폭을 정한다.",
 ] as const;
 
 const LEFT = 116;
@@ -52,9 +52,9 @@ export default function ServingArchitectureMatrixViz() {
   return (
     <VizFrame
       eyebrow="Architecture matrix"
-      title="같은 여섯 모델도 질문을 바꾸면 순위가 바뀝니다"
-      description="행은 모델, 장면은 질문입니다. 행의 위치와 막대의 시작점은 고정이고 막대 길이와 오른쪽 값만 질문에 따라 바뀝니다."
-      note="값은 공개 config와 체크포인트 크기로 계산했습니다. 측정값이 아닙니다."
+      title="같은 여섯 모델도 질문을 바꾸면 순위가 바뀐다"
+      description="행은 모델, 장면은 질문이다. 행의 위치와 막대의 시작점은 고정이고 막대 길이와 오른쪽 값만 질문에 따라 바뀐다."
+      note="값은 공개 config와 체크포인트 크기로 계산했다. 측정값이 아니다."
     >
       <div
         id={scenes.playbackId}

@@ -25,19 +25,19 @@ const SCENES: readonly Scene[] = [
     label: "128K × 1",
     requests: 1,
     context: "131,072",
-    note: "128K request 하나는 KV 32칸(8 GiB)에 Delta state 한 조각(144 MiB)을 더합니다. 이 조합에서는 KV가 거의 전부입니다.",
+    note: "128K request 하나는 KV 32칸(8 GiB)에 Delta state 한 조각(144 MiB)을 더한다. 이 조합에서는 KV가 거의 전부다.",
   },
   {
     label: "32K × 4",
     requests: 4,
     context: "32,768",
-    note: "32K request 네 개도 KV는 8칸씩 모두 32칸으로 같습니다. 그런데 Delta state는 request마다 따로 있어 네 조각, 576 MiB가 됩니다.",
+    note: "32K request 네 개도 KV는 8칸씩 모두 32칸으로 같다. 그런데 Delta state는 request마다 따로 있어서 네 조각, 576 MiB가 된다.",
   },
   {
     label: "4K × 32",
     requests: 32,
     context: "4,096",
-    note: "같은 32칸을 4K request 32개로 나누면 Delta state가 32조각, 4.5 GiB로 KV의 절반을 넘습니다. 짧은 request를 많이 받을수록 고정 state가 admission을 좌우합니다.",
+    note: "같은 32칸을 4K request 32개로 나누면 Delta state가 32조각, 4.5 GiB가 되어 KV의 절반을 넘는다. 짧은 request를 많이 받을수록 admission은 고정 state에 좌우된다.",
   },
 ];
 
@@ -55,9 +55,9 @@ export default function RequestMemoryMixViz() {
   return (
     <VizFrame
       eyebrow="Per-request state"
-      title="KV 총량이 같아도 request 수만큼 Delta state가 따로 붙습니다"
-      description="한 칸은 256 MiB, 즉 4,096 token의 KV입니다. 노란 칸은 길이에 비례하는 KV이고 색이 바뀌는 곳이 request 경계입니다. 하늘색 조각 하나가 request 하나의 Delta core state 144 MiB입니다."
-      note="token당 64 KiB와 144 MiB는 Qwen3.6 구조 글의 BF16 KV·FP32 core state 계산입니다. convolution state, block padding, weight와 workspace는 뺐습니다."
+      title="KV 총량이 같아도 Delta state는 request 수만큼 붙는다"
+      description="한 칸은 256 MiB, 곧 4,096 token의 KV다. 노란 칸은 길이에 비례하는 KV이고 색이 바뀌는 곳이 request 경계다. 하늘색 조각 하나는 request 하나의 Delta core state 144 MiB다."
+      note="token당 64 KiB와 144 MiB는 Qwen3.6 구조 글의 BF16 KV·FP32 core state 계산에서 가져왔다. convolution state, block padding, weight와 workspace는 뺐다."
     >
       <div
         id={scenes.playbackId}

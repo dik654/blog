@@ -1,7 +1,7 @@
 import CompactionSceneShell from "./CompactionSceneShell";
 
 /**
- * 본문 대응: #compact-pipeline "Recovery retry는 줄어드는 payload와 같은 요청 identity를 함께 지켜야 합니다".
+ * 본문 대응: #compact-pipeline "Recovery retry는 payload를 줄이되 요청 identity는 지켜야 한다".
  * 오류 문자열이 context overflow 계열이면 최근 보존량 4→2→1→0으로 최대 4 round 재시도.
  * Source: 두 번째 round부터 제거할 message가 0이면 멈춤. 더 안전한 구현: 어느 round에서든 0이면 중단.
  */
@@ -12,31 +12,31 @@ const SCENES = [
     label: "진입: 오류 문자열 분류",
     summary: "context overflow 계열?",
     round: -1,
-    note: "Recovery는 정상 budget check가 아니라 실패 문자열을 보고 시작합니다. context_window, “no parseable body”, decode failure 같은 문자열도 context overflow 후보로 분류합니다. 오류가 window를 알려 주면 그 70%를 이후 threshold로 씁니다.",
+    note: "Recovery는 정상 budget check가 아니라 실패 문자열을 보고 시작한다. context_window, “no parseable body”, decode failure 같은 문자열도 context overflow 후보로 분류한다. 오류가 window를 알려 주면 그 70%를 이후 threshold로 쓴다.",
   },
   {
     label: "Round 1",
     summary: "최근 4개 보존",
     round: 0,
-    note: "최근 4개 message를 남기고 그 앞을 줄인 뒤 같은 요청을 다시 보냅니다. 또 context overflow로 실패하면 보존량을 줄여 다음 round로 갑니다.",
+    note: "최근 4개 message를 남기고 그 앞을 줄인 뒤 같은 요청을 다시 보낸다. 또 context overflow로 실패하면 보존량을 줄여 다음 round로 간다.",
   },
   {
     label: "Round 2",
     summary: "최근 2개 보존",
     round: 1,
-    note: "보존량이 2개로 줄어듭니다. Source는 두 번째 round부터 제거할 message가 0이면 멈춥니다. 더 줄일 것이 없으면 같은 payload를 다시 보내는 셈이기 때문입니다.",
+    note: "보존량이 2개로 줄어든다. Source는 두 번째 round부터 제거할 message가 0이면 멈춘다. 더 줄일 것이 없으면 같은 payload를 다시 보내는 셈이기 때문이다.",
   },
   {
     label: "Round 3",
     summary: "최근 1개 보존",
     round: 2,
-    note: "보존량이 1개입니다. 실패하면 마지막 round로 갑니다. retry 내내 원 user request와 session branch는 그대로 유지하고 permission 범위는 넓히지 않습니다.",
+    note: "보존량은 1개다. 실패하면 마지막 round로 간다. retry 내내 원 user request와 session branch는 그대로 두고 permission 범위는 넓히지 않는다.",
   },
   {
     label: "Round 4 뒤에도 실패",
     summary: "4→2→1→0 · 오류 반환",
     round: 3,
-    note: "최근 원문을 하나도 남기지 않은 네 번째 시도까지 실패하면 더 반복하지 않습니다. 마지막 오류와 시도한 preserve schedule을 숨기지 않고 사용자에게 반환합니다.",
+    note: "최근 원문을 하나도 남기지 않은 네 번째 시도까지 실패하면 더 반복하지 않는다. 마지막 오류와 시도한 preserve schedule을 숨기지 않고 사용자에게 돌려준다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function RecoveryRetryViz() {
   return (
     <CompactionSceneShell
       eyebrow="Recovery 재시도"
-      title="실패할 때마다 남기는 최근 message를 4→2→1→0으로 줄입니다"
-      description="칸 하나가 retry round 하나이고, 칸 안 숫자는 원문으로 남기는 최근 message 개수입니다. 아래 두 줄은 ‘제거할 message가 0이면 멈춤’ 검사가 어느 round에 걸리는지 비교합니다."
+      title="실패할 때마다 남기는 최근 message를 4→2→1→0으로 줄인다"
+      description="칸 하나가 retry round 하나이고, 칸 안 숫자는 원문으로 남기는 최근 message 개수다. 아래 두 줄은 ‘제거할 message가 0이면 멈춤’ 검사가 어느 round에 걸리는지 비교한다."
       ariaLabel="CLI recovery의 4 round 재시도와 removed 0 중단 검사 비교"
       scenes={SCENES}
       render={(active) => {

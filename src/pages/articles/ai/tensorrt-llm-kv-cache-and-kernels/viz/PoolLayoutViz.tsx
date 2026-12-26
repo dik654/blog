@@ -14,9 +14,9 @@ const VLLM_BLOCKS = 12; // 그림에 보이는 block 번호 0..11
 const MINE = [5, 9]; // 이 요청의 16 token block 두 개
 
 const NOTES = [
-  "층마다 따로 만든 tensor라 같은 block 번호 5와 9가 80개 tensor에 하나씩 있습니다. 32 token을 옮기려면 2 page × 80층 = 160조각을 따로 집어야 합니다.",
-  "pool의 첫 축이 block 번호입니다. block 7을 고르면 그 안에 1층부터 80층까지의 K와 V가 이어져 있어 32 token이 한 덩어리 10 MiB입니다.",
-  "GPU에서 호스트로 내릴 때 vLLM 기본 배치는 64 KiB 조각 160번, TensorRT-LLM은 10 MiB 한 번입니다. 옮기는 byte는 같고 복사 명령 수가 다릅니다.",
+  "층마다 따로 만든 tensor라 같은 block 번호 5와 9가 80개 tensor에 하나씩 있다. 32 token을 옮기려면 2 page × 80층 = 160조각을 따로 집어야 한다.",
+  "pool의 첫 축이 block 번호다. block 7을 고르면 그 안에 1층부터 80층까지의 K와 V가 이어져 있어 32 token이 한 덩어리 10 MiB가 된다.",
+  "GPU에서 호스트로 내릴 때 vLLM 기본 배치는 64 KiB 조각 160번, TensorRT-LLM은 10 MiB 한 번이다. 옮기는 byte는 같고 복사 명령 수가 다르다.",
 ] as const;
 
 export default function PoolLayoutViz() {
@@ -26,9 +26,9 @@ export default function PoolLayoutViz() {
   return (
     <VizFrame
       eyebrow="KV pool layout"
-      title="같은 32 token도 배치에 따라 1조각이 되거나 160조각이 됩니다"
-      description="가로는 block 번호, 세로는 층입니다. 색칠한 칸이 한 요청의 32 token KV입니다."
-      note="80층·KV head 8·head 128·FP16은 설명용 모델 가정입니다. 층 1~4와 80만 그리고 사이는 줄였습니다."
+      title="같은 32 token이 배치에 따라 1조각도, 160조각도 된다"
+      description="가로는 block 번호, 세로는 층이다. 색칠한 칸이 한 요청의 32 token KV다."
+      note="80층·KV head 8·head 128·FP16은 설명용 모델 가정이다. 층 1~4와 80만 그리고 사이는 줄였다."
     >
       <div
         id={scenes.playbackId}

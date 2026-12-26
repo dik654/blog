@@ -14,22 +14,22 @@ const SCENES = [
   {
     label: "Query head 24개",
     summary: "현재 token의 관점 24개",
-    note: "현재 token은 24개 Query head로 과거를 바라봅니다. Query는 이번 step의 score 계산에만 쓰고 다음 step을 위해 저장하지 않습니다.",
+    note: "현재 token은 Query head 24개로 과거를 바라본다. Query는 이번 step의 score 계산에만 쓰일 뿐 다음 step을 위해 저장되지 않는다.",
   },
   {
     label: "여섯 개씩 공유",
     summary: "24 ÷ 4 = 6",
-    note: "GQA(grouped-query attention)는 Query head 여섯 개가 KV head 하나를 함께 읽게 묶습니다. 그래서 과거 token마다 남기는 기록은 24개가 아니라 KV head 4개분입니다.",
+    note: "GQA(grouped-query attention)는 Query head 여섯 개를 묶어 KV head 하나를 함께 읽게 한다. 과거 token마다 남는 기록이 24개가 아니라 KV head 4개분인 이유다.",
   },
   {
     label: "한 layer · 한 token",
     summary: "(4×256)×2 원소 × 2 byte = 4 KiB",
-    note: "Attention layer 하나는 token 하나마다 K 4×256개와 V 4×256개, 합 2,048개 원소를 남깁니다. BF16 2 byte를 곱하면 4,096 byte, 4 KiB입니다.",
+    note: "Attention layer 하나가 token 하나에 남기는 것은 K 4×256개와 V 4×256개, 합쳐 2,048개 원소다. BF16 2 byte를 곱하면 4,096 byte, 4 KiB.",
   },
   {
     label: "64층 중 16층만",
     summary: "16 × 4 KiB = 64 KiB / token",
-    note: "64층 가운데 K/V를 남기는 것은 Attention 16층뿐이라 token 하나에 64 KiB가 늘어납니다. DeltaNet 48층은 K/V 줄을 붙이지 않고 고정 state를 갱신합니다. 64층을 모두 넣으면 256 KiB로 네 배 과대계산됩니다.",
+    note: "64층 가운데 K/V를 남기는 층은 Attention 16층뿐이라 token 하나에 64 KiB가 늘어난다. DeltaNet 48층은 K/V 줄 대신 고정 state를 갱신하므로, 64층을 다 넣으면 256 KiB로 네 배 부풀려진다.",
   },
 ] as const;
 
@@ -38,7 +38,7 @@ export default function GqaKvBytesViz() {
     <SceneShell
       eyebrow="KV per token"
       title="24개 관점이 4개 기록을 나눠 읽고, 16층만 기록을 남긴다"
-      description="위 칸은 Query head, 가운데 칸은 KV head, 아래 띠는 64개 layer입니다. 같은 색은 같은 KV head를 공유하는 묶음입니다. BF16·batch 1·unsharded logical KV 기준입니다."
+      description="위 칸은 Query head, 가운데 칸은 KV head, 아래 띠는 64개 layer다. 색이 같으면 같은 KV head를 나눠 쓰는 묶음이다. BF16·batch 1·unsharded logical KV 기준."
       ariaLabel="Query head 24개가 KV head 4개를 공유하고 attention 16층만 token당 KV를 남기는 계산"
       scenes={SCENES}
       render={(active) => {

@@ -10,6 +10,7 @@ export default function Packing() {
   return (
     <section id="bin-packing-scoring" data-teach-level="A" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">3. 많이 찬 노드를 선호하도록 점수를 바꾼다</h2>
+      <ShortExplainer spec={GPU_SCORE_WEIGHT_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           해법은 스케줄러의 점수 방향을 뒤집는 것이다. 쿠버네티스 문서는 이를 꽉 채워 넣기(bin packing)라 부르며 NodeResourcesFit 플러그인의 점수 전략 둘을 내놓는다. MostAllocated는 이미 많이 쓰는 노드에 점수를 주고, RequestedToCapacityRatio는 설정한 곡선대로 점수를 준다.
@@ -23,7 +24,6 @@ export default function Packing() {
         <p className="leading-7">
           가중치가 필요한 이유는 다음과 같다. 문서는 resources 목록의 기본값이 cpu와 memory이고 확장 자원만 적으면 CPU와 메모리는 이 플러그인의 점수에 들어가지 않는다고 설명한다. GPU 이름을 목록에 넣고 weight를 키워야 GPU 사용률이 점수를 좌우하며, 같은 shape가 목록의 모든 자원에 적용된다는 점도 함께 적혀 있다.
         </p>
-        <ShortExplainer spec={GPU_SCORE_WEIGHT_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 가중치가 노드 선택을 뒤집는 경우"
           question="GPU 2장, CPU 8코어를 요청하는 파드를 두 노드 중 어디에 둘까?"
@@ -42,7 +42,7 @@ export default function Packing() {
         />
         <h3 className="mt-8 text-xl font-semibold">꽉 채우면 무엇을 잃을까</h3>
         <p className="leading-7">
-          첫 장의 그림에서 모으면 노드 두 대가 8장씩 찬다. 8장짜리 파드가 들어갈 빈 노드는 둘 남지만, 찬 노드 하나가 죽으면 그 안의 파드 4개를 한꺼번에 잃는다. 퍼뜨렸을 때는 2개였다.
+          앞 절의 그림처럼 모으면 노드 두 대가 8장씩 찬다. 8장짜리 파드가 들어갈 빈 노드는 둘 남지만, 찬 노드 하나가 죽으면 그 안의 파드 4개를 한꺼번에 잃는다. 퍼뜨렸을 때는 2개였다.
         </p>
         <p className="leading-7">
           그래서 이 선택은 요청의 크기 분포에 달려 있다. 파드 대부분이 1~2장이고 가끔 8장이 오는 클러스터에서는 모으는 편이 낫고, 모든 파드가 작고 가용성이 중요하면 퍼뜨리는 편이 낫다. 노드 하나의 고장을 어떻게 받는지는 <a href="/cs/gpu/gpu-node-failure-triage-and-ettr">GPU 노드 고장 분류와 ETTR</a>에서 본다.

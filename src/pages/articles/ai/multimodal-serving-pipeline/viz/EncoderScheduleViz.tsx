@@ -39,7 +39,7 @@ const STATES: readonly State[] = [
     cacheUsed: 1369,
     cacheItems: "P(R1)",
     results: ["encode", "", "", "", "", "", ""],
-    note: "R1은 앞 1,376 token을 prefix cache에서 찾아 30 token만 계산하지만, 그중 9칸이 사진 P입니다. P가 cache에 없어 사진 전체 1,369를 빼고 예산은 6,823입니다.",
+    note: "R1은 앞 1,376 token을 prefix cache에서 찾아 30 token만 계산하지만, 그중 9칸이 사진 P다. P가 cache에 없어 사진 전체 1,369를 빼고 예산은 6,823이다.",
   },
   {
     ran: [0, 1, 2],
@@ -48,7 +48,7 @@ const STATES: readonly State[] = [
     cacheUsed: 1369,
     cacheItems: "P(R1,R2)",
     results: ["encode", "재사용", "", "", "", "", ""],
-    note: "R2의 P는 이미 자리를 잡아 둔 같은 hash입니다. 참조만 추가하고 예산은 그대로 6,823입니다.",
+    note: "R2의 P는 이미 자리를 잡아 둔 같은 hash다. 참조만 추가하고 예산은 그대로 6,823이다.",
   },
   {
     ran: [0, 1, 2, 3, 5],
@@ -57,7 +57,7 @@ const STATES: readonly State[] = [
     cacheUsed: 6845,
     cacheItems: "P Q R S T",
     results: ["encode", "재사용", "encode", "encode", "encode", "encode", ""],
-    note: "서로 다른 사진 네 장이 1,369씩 가져가 예산은 6,823−4×1,369=1,347, cache는 5×1,369=6,845칸을 씁니다.",
+    note: "서로 다른 사진 네 장이 1,369씩 가져가 예산은 6,823−4×1,369=1,347, cache는 5×1,369=6,845칸을 쓴다.",
   },
   {
     ran: [0, 1, 2, 3, 4],
@@ -66,7 +66,7 @@ const STATES: readonly State[] = [
     cacheUsed: 6845,
     cacheItems: "P Q R S T",
     results: ["encode", "재사용", "encode", "encode", "encode", "encode", "0 token"],
-    note: "U의 1,369는 남은 예산 1,347보다 큽니다. 계산 시작점 1,376이 사진 시작 16보다 뒤라 R7은 이번 step에 0 token입니다. text 예산은 210만 썼습니다.",
+    note: "U의 1,369는 남은 예산 1,347보다 크다. 계산 시작점 1,376이 사진 시작 16보다 뒤라 R7은 이번 step에 0 token이다. text 예산은 210만 썼다.",
   },
   {
     ran: [0, 1, 2, 3, 5],
@@ -75,7 +75,7 @@ const STATES: readonly State[] = [
     cacheUsed: 6845,
     cacheItems: "Q R S T U",
     results: ["decode", "decode", "decode", "decode", "decode", "decode", "encode"],
-    note: "예산은 다시 8,192입니다. R1·R2가 사진 구간을 KV에 다 써서 P의 참조가 0이 됐으므로, 빈 자리 1,347이 모자라도 P를 지우고 U를 넣습니다.",
+    note: "예산은 다시 8,192다. R1·R2가 사진 구간을 KV에 다 써서 P의 참조가 0이 됐으므로, 빈 자리 1,347이 모자라도 P를 지우고 U를 넣는다.",
   },
 ];
 
@@ -89,9 +89,9 @@ export default function EncoderScheduleViz() {
   return (
     <VizFrame
       eyebrow="Encoder budget step"
-      title="encoder 예산이 다 차면 사진 앞까지만 진행합니다"
-      description="위는 사진 입력을 고르는 의사코드이고, 배경을 칠한 줄이 이번 장면의 결과를 정한 줄, 진한 글씨가 지나온 줄입니다. 아래는 예산과 cache 상태입니다."
-      note="일곱 요청 모두 앞 1,376 token을 prefix cache에서 찾고 30 token만 남은 상태입니다. 예산·cache 8,192와 순서는 설명용 가정입니다."
+      title="encoder 예산이 다 차면 사진 앞까지만 진행한다"
+      description="위는 사진 입력을 고르는 의사코드이고, 배경을 칠한 줄이 이번 장면의 결과를 정한 줄, 진한 글씨가 지나온 줄이다. 아래는 예산과 cache 상태다."
+      note="일곱 요청 모두 앞 1,376 token을 prefix cache에서 찾고 30 token만 남은 상태다. 예산·cache 8,192와 순서는 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

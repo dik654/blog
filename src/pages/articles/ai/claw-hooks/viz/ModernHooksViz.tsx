@@ -1,9 +1,9 @@
 const stages = [
   ["01 · REQUEST", "Bash 제안", "git push origin main · 기본 판정 Ask"],
-  ["02 · HOOK 1", "Ask를 남기고 계속", "변경 티켓 확인 이유를 합성한 뒤 다음 hook으로 갑니다."],
-  ["03 · HOOK 2", "Deny에서 조기 중단", "main 직접 push 금지 판정이 terminal result가 됩니다."],
-  ["04 · EXECUTOR", "실행되지 않음", "Shell process와 push side effect가 생기지 않습니다."],
-  ["05 · REMAINDER", "도달하지 않음", "뒤 pre-hook과 tool 성공 뒤 PostToolUse도 실행되지 않습니다."],
+  ["02 · HOOK 1", "Ask를 남기고 계속", "변경 티켓 확인 이유를 합성한 뒤 다음 hook으로 간다."],
+  ["03 · HOOK 2", "Deny에서 조기 중단", "main 직접 push 금지 판정이 terminal result가 된다."],
+  ["04 · EXECUTOR", "실행되지 않음", "Shell process와 push side effect가 생기지 않는다."],
+  ["05 · REMAINDER", "도달하지 않음", "뒤 pre-hook과 tool 성공 뒤 PostToolUse도 실행되지 않는다."],
 ] as const;
 
 export function HookLifecycleViz() {
@@ -11,7 +11,7 @@ export function HookLifecycleViz() {
     <figure data-viz="claw-hook-lifecycle" className="not-prose my-8 min-w-0 rounded-xl border border-border/70 bg-card p-4 sm:p-6">
       <figcaption className="mb-5">
         <p className="text-sm font-semibold text-foreground">Ask 뒤 Deny가 오면 executor 앞에서 흐름이 끊긴다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">로그인 401 작업 중 main push를 제안한 한 요청입니다. Pinned matching hook은 등록 순서대로 실행되고 Deny에서 중단됩니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">로그인 401 작업 중 main push를 제안한 한 요청이다. Pinned matching hook은 등록 순서대로 돌고 Deny에서 멈춘다.</p>
       </figcaption>
       <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-5">
         {stages.map(([n, title, detail], index) => (
@@ -24,7 +24,7 @@ export function HookLifecycleViz() {
         ))}
       </div>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
-        <code>updatedInput</code>이 나오면 바뀐 command를 대상으로 schema와 permission을 다시 검사해야 합니다. 원래 입력의 승인을 새 effect에 넘기지 않습니다.
+        <code>updatedInput</code>이 나오면 바뀐 command를 대상으로 schema와 permission을 다시 검사해야 한다. 원래 입력의 승인을 새 effect에 넘기지 않는다.
       </p>
     </figure>
   );
@@ -42,7 +42,7 @@ export function HookProtocolViz() {
     <figure data-viz="claw-hook-protocol" className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b border-border/70 p-4 sm:p-6">
         <p className="text-sm font-semibold text-foreground">같은 stdout이라도 exit status와 JSON field가 결과를 바꾼다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">표준 입력은 JSON이고, 표준 출력은 구조화 결과 또는 일반 message로 읽습니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">표준 입력은 JSON이고, 표준 출력은 구조화 결과 또는 일반 message로 읽는다.</p>
       </figcaption>
       <div className="grid gap-px bg-border/70 sm:grid-cols-2">
         {outcomes.map(([signal, result, boundary]) => (

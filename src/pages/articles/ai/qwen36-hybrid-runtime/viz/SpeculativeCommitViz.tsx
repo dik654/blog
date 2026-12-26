@@ -33,32 +33,32 @@ const SCENES: readonly Scene[] = [
     label: "정본 prefix t",
     cell: (_l, c) => (c <= PREFIX_END ? "committed" : "empty"),
     pointer: [PREFIX_END, PREFIX_END, PREFIX_END],
-    note: "세 state가 모두 token t까지 계산돼 있고 generation pointer G도 세 줄에서 같은 t를 가리킵니다.",
+    note: "세 state가 모두 token t까지 계산돼 있고, generation pointer G도 세 줄에서 같은 t를 가리킨다.",
   },
   {
     label: "MTP draft 4개",
     cell: (_l, c) => (c <= PREFIX_END ? "committed" : "draft"),
     pointer: [PREFIX_END, PREFIX_END, PREFIX_END],
-    note: "MTP가 t+1~t+4 네 token을 제안하면 세 state 모두에 점선 임시 분기가 생깁니다. 정본 G는 아직 t에 있습니다.",
+    note: "MTP가 t+1~t+4 네 token을 제안하면 세 state 모두에 점선 임시 분기가 생긴다. 정본 G는 아직 t에 있다.",
   },
   {
     label: "verify · 2개 승인",
     cell: (_l, c) => (c <= PREFIX_END ? "committed" : draftIdx(c) <= 2 ? "accepted" : "rejected"),
     pointer: [PREFIX_END, PREFIX_END, PREFIX_END],
-    note: "target 모델이 앞의 두 후보만 연속으로 승인했습니다. 승인 경계 a는 2이고 t+3·t+4는 거절입니다.",
+    note: "target 모델이 앞의 두 후보만 연속으로 승인했다. 승인 경계 a는 2이고 t+3·t+4는 거절이다.",
   },
   {
     label: "commit · G를 t+2로",
     cell: (_l, c) => (c <= PREFIX_END + 2 ? "committed" : "gone"),
     pointer: [PREFIX_END + 2, PREFIX_END + 2, PREFIX_END + 2],
-    note: "세 줄의 G가 한 번에 t+2로 옮겨 갑니다. 거절된 두 token은 세 state에서 함께 버려져 모두 6칸이 사라집니다.",
+    note: "세 줄의 G가 한 번에 t+2로 옮겨 간다. 거절된 두 token은 세 state에서 함께 버려지므로 모두 6칸이 사라진다.",
   },
   {
     label: "잘못된 부분 rollback",
     cell: (l, c) => (c <= PREFIX_END + 2 ? "committed" : l === 1 ? "rejected" : "gone"),
     pointer: [PREFIX_END + 2, PREFIX_END + 4, PREFIX_END + 2],
     bad: true,
-    note: "KV와 conv만 되돌리고 Delta state를 t+4에 남겨 두면 G가 갈라집니다. 다음 token은 attention에서는 t+2까지, recurrent state에서는 거절된 t+4까지 본 과거를 섞습니다.",
+    note: "KV와 conv만 되돌리고 Delta state를 t+4에 남겨 두면 G가 갈라진다. 다음 token은 attention에서 t+2까지, recurrent state에서 거절된 t+4까지 본 과거를 섞게 된다.",
   },
 ];
 
@@ -81,9 +81,9 @@ export default function SpeculativeCommitViz() {
   return (
     <VizFrame
       eyebrow="Prefix transaction"
-      title="세 state가 같은 승인 경계에서 함께 commit돼야 합니다"
-      description="가로는 token 위치, 세 줄은 한 request가 가진 state입니다. G는 그 state가 가리키는 정본 위치입니다. 점선은 MTP 임시 분기, 초록은 승인, 빨강은 거절입니다."
-      note="draft 4개·승인 2개는 본문의 질문 사례입니다. conv history 창의 실제 길이는 그리지 않았습니다."
+      title="세 state는 같은 승인 경계에서 함께 commit한다"
+      description="가로축은 token 위치이고 세 줄은 한 request가 가진 state다. G는 그 state가 가리키는 정본 위치다. 점선은 MTP 임시 분기, 초록은 승인, 빨강은 거절을 뜻한다."
+      note="draft 4개·승인 2개는 본문에서 물었던 사례다. conv history 창의 실제 길이는 그리지 않았다."
     >
       <div
         id={scenes.playbackId}

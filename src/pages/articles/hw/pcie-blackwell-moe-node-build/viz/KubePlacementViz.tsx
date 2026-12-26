@@ -10,17 +10,17 @@ const SCENES = [
   {
     label: "노드 하나 = 복제본 하나",
     summary: "LWS size 1 · TP8",
-    note: "요청 분배기가 복제본 앞에 서고, 복제본 하나(LWS 그룹 size 1)가 노드 한 대의 카드 여덟 장을 통째로 잡습니다. 노드 2는 다른 복제본 몫입니다.",
+    note: "요청 분배기가 복제본 앞에 서고, 복제본 하나(LWS 그룹 size 1)가 노드 한 대의 카드 여덟 장을 통째로 잡는다. 노드 2는 다른 복제본 몫이다.",
   },
   {
     label: "두 노드에 층을 나눌 때",
     summary: "LWS size 2 · TP8 × PP2",
-    note: "size 2에서는 리더와 워커가 같은 vllm serve 명령을 쓰고 워커만 --headless를 붙입니다(v0.32.0은 이때 실행기를 mp로 정하고 Ray를 거부). 쿠버네티스 1.34에서는 LWS 자체의 gang 기능을 못 써 두 Pod를 Kueue Workload 하나로 승인받습니다.",
+    note: "size 2에서는 리더와 워커가 같은 vllm serve 명령을 쓰고 워커만 --headless를 붙인다(v0.32.0은 이때 실행기를 mp로 정하고 Ray를 거부). 쿠버네티스 1.34에서는 LWS 자체의 gang 기능을 못 써 두 Pod를 Kueue Workload 하나로 승인받는다.",
   },
   {
-    label: "카드와 NIC는 따로 받습니다",
+    label: "카드와 NIC는 따로 받는다",
     summary: "DRA ≠ device plugin",
-    note: "카드는 GPU Operator가 DRA로, NIC는 Network Operator의 RDMA shared device plugin이 따로 줍니다. 둘을 같은 NUMA에 맞춰 줄 장치가 없다는 것은 본문의 추론이라 수락 단계에서 확인합니다.",
+    note: "카드는 GPU Operator가 DRA로, NIC는 Network Operator의 RDMA shared device plugin이 따로 준다. 둘을 같은 NUMA에 맞춰 줄 장치가 없다는 것은 본문의 추론이라 수락 단계에서 확인한다.",
   },
 ] as const;
 
@@ -57,9 +57,9 @@ export default function KubePlacementViz() {
   return (
     <SceneShell
       eyebrow="쿠버네티스 배치"
-      title="복제본 하나가 노드 하나를 통째로 잡고, 카드와 NIC는 다른 길로 들어옵니다"
-      description="LWS(LeaderWorkerSet)는 리더 Pod와 워커 Pod를 한 그룹으로 실행하는 객체이고, Kueue는 그 그룹을 승인·배치하는 큐입니다. DRA는 쿠버네티스가 장치를 요청서(ResourceClaim)로 나눠 주는 방식, device plugin은 노드의 장치를 개수 자원으로 알리는 방식입니다."
-      note="9절의 초안을 그린 것이며 어느 클러스터에도 적용하지 않았습니다. 같은 NUMA를 맞춰 줄 장치가 없다는 판단은 본문의 추론입니다."
+      title="복제본 하나가 노드 하나를 통째로 잡고, 카드와 NIC는 다른 길로 들어온다"
+      description="LWS(LeaderWorkerSet)는 리더 Pod와 워커 Pod를 한 그룹으로 실행하는 객체이고, Kueue는 그 그룹을 승인·배치하는 큐다. DRA는 쿠버네티스가 장치를 요청서(ResourceClaim)로 나눠 주는 방식, device plugin은 노드의 장치를 개수 자원으로 알리는 방식이다."
+      note="9절의 초안을 그린 것이며 어느 클러스터에도 적용하지 않았다. 같은 NUMA를 맞춰 줄 장치가 없다는 판단은 본문의 추론이다."
       ariaLabel="쿠버네티스에서 LWS 그룹, Kueue 승인, 카드와 NIC 할당 경로"
       scenes={SCENES}
       render={(active) => (

@@ -27,37 +27,37 @@ const SCENES: readonly Scene[] = [
     label: "Router · e13, e42",
     phase: "route",
     counter: "이동 0 KiB",
-    note: "GPU g에는 expert 8g~8g+7이 있습니다. token 37이 고른 13과 42를 8로 나눈 몫이 목적 GPU라서 13은 GPU 1, 42는 GPU 5입니다.",
+    note: "GPU g에는 expert 8g~8g+7이 있다. token 37이 고른 13과 42를 8로 나눈 몫이 목적 GPU라서 13은 GPU 1, 42는 GPU 5다.",
   },
   {
     label: "Dispatch · 8 KiB × 2",
     phase: "dispatch",
     counter: "이동 16 KiB",
-    note: "같은 입력 x(4096개 × 2 B = 8 KiB)를 목적지마다 한 벌씩 보냅니다. 목적지가 둘이므로 한 번 보내는 것으로 끝나지 않습니다.",
+    note: "같은 입력 x(4096개 × 2 B = 8 KiB)를 목적지마다 한 벌씩 보낸다. 목적지가 둘이라 한 번 보내는 것으로는 끝나지 않는다.",
   },
   {
     label: "각 GPU에서 expert 계산",
     phase: "compute",
     counter: "이동 16 KiB",
-    note: "GPU 1은 expert 13, GPU 5는 expert 42의 가중치로만 계산합니다. 같은 GPU의 다른 expert 일곱 개는 이 token에 쓰이지 않습니다.",
+    note: "GPU 1은 expert 13, GPU 5는 expert 42의 가중치로만 계산한다. 같은 GPU의 다른 expert 일곱 개는 이 token에 쓰이지 않는다.",
   },
   {
     label: "Combine · 결과 2개 회수",
     phase: "combine",
     counter: "이동 32 KiB",
-    note: "결과 y₁₃과 y₄₂가 8 KiB씩 GPU 0으로 돌아옵니다. 두 번째가 도착할 때까지 결합 칸은 기다리고, 둘이 모이면 0.25·y₁₃ + 0.75·y₄₂를 계산합니다.",
+    note: "결과 y₁₃과 y₄₂가 8 KiB씩 GPU 0으로 돌아온다. 두 번째가 도착할 때까지 결합 칸은 기다리고, 둘이 모이면 0.25·y₁₃ + 0.75·y₄₂를 계산한다.",
   },
   {
     label: "2048 token · 균등 배정",
     phase: "scale",
     counter: "왕복 64 MiB · remote 56 MiB",
-    note: "GPU마다 2048 token × top-2 = 4096개 입력이 고르게 퍼지면 8개 GPU가 4096개씩 받고 같은 1.847 ms에 계산을 마칩니다. 1/8은 자기 GPU라 remote 왕복은 56 MiB입니다.",
+    note: "GPU마다 2048 token × top-2 = 4096개 입력이 고르게 퍼지면 8개 GPU가 4096개씩 받고 같은 1.847 ms에 계산을 마친다. 1/8은 자기 GPU라 remote 왕복은 56 MiB다.",
   },
   {
     label: "Hot expert · 1.75배",
     phase: "hot",
     counter: "왕복 바이트는 그대로",
-    note: "GPU 5가 1.75배인 7168개를 받으면 그 계산만 3.232 ms로 늘어납니다. 나머지 일곱 GPU는 1.847 ms에 끝나도 combine에서 GPU 5를 기다립니다.",
+    note: "GPU 5가 1.75배인 7168개를 받으면 그 계산만 3.232 ms로 늘어난다. 나머지 일곱 GPU는 1.847 ms에 끝나도 combine에서 GPU 5를 기다린다.",
   },
 ];
 
@@ -74,9 +74,9 @@ export default function ExpertParallelismMoeSystemsViz() {
   return (
     <VizFrame
       eyebrow="Dispatch · compute · combine"
-      title="token 37의 입력은 두 GPU로 나갔다가 결과로 돌아와야 합쳐집니다"
-      description="상자 하나가 GPU 하나이고 안의 작은 칸 8개가 그 GPU의 expert입니다. 위 네 장면은 token 37 하나의 왕복, 아래 두 장면은 같은 경로를 2048 token으로 늘린 경우입니다."
-      note="hidden 4096 · FP16 · top-2 · GPU 8개에 expert 8개씩은 본문 가정입니다. 시간은 가정한 유효 600 TFLOP/s로 계산한 값이며 header·metadata는 뺐습니다."
+      title="token 37의 입력은 두 GPU로 나갔다가 결과로 돌아와야 합쳐진다"
+      description="상자 하나가 GPU 하나이고 안의 작은 칸 8개가 그 GPU의 expert다. 위 네 장면은 token 37 하나의 왕복, 아래 두 장면은 같은 경로를 2048 token으로 늘린 경우다."
+      note="hidden 4096 · FP16 · top-2 · GPU 8개에 expert 8개씩은 본문 가정이다. 시간은 가정한 유효 600 TFLOP/s로 계산한 값이며 header·metadata는 뺐다."
     >
       <div
         id={scenes.playbackId}

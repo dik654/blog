@@ -48,7 +48,7 @@ export function OpenClawPathLocator() {
         <div className="min-w-0">
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            Telegram에서 들어온 한 문장은 누가 받을 Agent와 대화 기록을 찾고, 모델과 도구를 실행한 뒤 어떻게 같은 대화로 돌아올까요?
+            Telegram에서 들어온 한 문장은 누가 받을 Agent와 대화 기록을 찾고, 모델과 도구를 실행한 뒤 어떻게 같은 대화로 돌아올까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -84,10 +84,10 @@ export function OpenClawPathReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="OpenClaw에서 확인한 사실을 부모 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        Gateway는 들어오고 나가는 대화 경로를 소유하고, binding은 Agent를, session scope는 대화 상태를, runtime은 준비된 turn의 실행을 맡습니다. Tool 권한과 실행 위치도 별도 판정입니다.
+        Gateway는 들어오고 나가는 대화 경로를 소유하고, binding은 Agent를, session scope는 대화 상태를, runtime은 준비된 turn의 실행을 맡는다. Tool 권한과 실행 위치도 별도 판정이다.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-6 text-muted-foreground">
-        이 책임을 나누어 보면 모델이나 runtime을 바꿀 때 확인할 범위와, session 격리·tool 정책·답장 전달에서 따로 확인할 범위를 구분할 수 있습니다.
+        이렇게 책임을 나눠 보면 모델이나 runtime을 바꿀 때 확인할 범위와, session 격리·tool 정책·답장 전달에서 따로 확인할 범위가 갈린다.
       </p>
       <Link
         to="/cs/ai/agent-control-boundaries#overview"

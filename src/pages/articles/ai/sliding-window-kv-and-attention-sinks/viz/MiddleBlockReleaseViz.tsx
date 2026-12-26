@@ -24,17 +24,17 @@ const SCENES = [
   {
     label: "500 token이 놓인 자리",
     summary: "block 0~31",
-    note: "block 하나에 token 16개라 계산한 500개는 block 0~31에 들어갑니다. prompt 100개는 block 0~6에 걸칩니다(block 6이 96~111번이라 prompt 끝 99번이 여기 있습니다). 다음 token 500번의 창 64개는 437~500번이라 이미 계산한 창 안 token은 block 27~31에 있습니다.",
+    note: "block 하나에 token 16개라 계산한 500개는 block 0~31에 들어간다. prompt 100개는 block 0~6에 걸친다(block 6이 96~111번이라 prompt 끝 99번이 여기 있다). 다음 token 500번의 창 64개는 437~500번이라 이미 계산한 창 안 token은 block 27~31에 있다.",
   },
   {
     label: "창만 남기는 층이라면",
     summary: "27개 반환 · 5개 보유",
-    note: "3절 규칙대로 건너뛸 token 500 − 64 + 1 = 437개를 block으로 내리면 ⌊437 ÷ 16⌋ = 27개, 곧 block 0~26을 돌려줍니다(계산). prompt가 든 block 0~6도 함께 사라집니다.",
+    note: "3절 규칙대로 건너뛸 token 500 − 64 + 1 = 437개를 block으로 내리면 ⌊437 ÷ 16⌋ = 27개, 곧 block 0~26을 돌려준다(계산). prompt가 든 block 0~6도 함께 사라진다.",
   },
   {
     label: "R-SWA 관리자",
     summary: "7~26번 20개 반환 · 12개 보유",
-    note: "RSWAManager는 prompt가 걸친 block 0~6을 남기고, prompt 끝과 현재 decode 창 사이의 block 7~26, 20개만 돌려줍니다. 앞을 남기고 가운데를 비우는 모양은 sink + 창과 닮았지만 남는 앞부분이 처음 몇 token이 아니라 prompt 전체입니다.",
+    note: "RSWAManager는 prompt가 걸친 block 0~6을 남기고, prompt 끝과 현재 decode 창 사이의 block 7~26, 20개만 돌려준다. 앞을 남기고 가운데를 비우는 모양은 sink + 창과 닮았지만, 남는 앞부분이 처음 몇 token이 아니라 prompt 전체다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function MiddleBlockReleaseViz() {
   return (
     <SceneShell
       eyebrow="가운데만 돌려주기"
-      title="R-SWA 관리자는 prompt와 창을 남기고 그 사이 block만 돌려줍니다"
-      description="칸 하나가 token 16개를 담는 block 하나이고, 11절의 예(prompt 100, 창 64, 계산 500)를 씁니다. 맨 윗줄에 이름을 적은 대로 주황은 prompt가 든 block, 파랑은 다음 token의 창이 닿는 block, 회색은 그 사이 block입니다. 점선 빈 칸은 돌려준 block입니다. R-SWA(Reference Sliding Window Attention) 관리자는 vLLM의 RSWAManager입니다."
+      title="R-SWA 관리자는 prompt와 창을 남기고 그 사이 block만 돌려준다"
+      description="칸 하나가 token 16개를 담는 block 하나이고, 11절의 예(prompt 100, 창 64, 계산 500)를 쓴다. 맨 윗줄에 이름을 적은 대로 주황은 prompt가 든 block, 파랑은 다음 token의 창이 닿는 block, 회색은 그 사이 block이다. 점선 빈 칸은 돌려준 block이다. R-SWA(Reference Sliding Window Attention) 관리자는 vLLM의 RSWAManager이다."
       ariaLabel="token 500개를 계산한 요청에서 창 층과 R-SWA 관리자가 쥐는 block 비교"
       scenes={SCENES}
       render={(active) => (

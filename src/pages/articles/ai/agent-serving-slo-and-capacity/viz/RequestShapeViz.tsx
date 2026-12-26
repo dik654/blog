@@ -15,9 +15,9 @@ export default function RequestShapeViz() {
   return (
     <VizFrame
       eyebrow="요청의 모양"
-      title="에이전트 요청과 긴 추론 답은 입력과 출력의 몫이 거의 반대입니다"
-      description="막대 하나가 입력과 출력 토큰을 합친 전체입니다. MLPerf DeepSeek-R1 Server는 서버 벤치마크로 널리 쓰이는 MLPerf의 긴 추론 답 시나리오입니다. 비율만 같은 길이로 맞춰 그렸으므로 요청의 절대 크기는 비교하지 않습니다."
-      note="AgentX 행은 요청 중앙값 입력 142K와 출력 444토큰을 나눈 값입니다. 한 벤치마크가 고른 세션이라 일반화할 수 없고, 입력이 압도적이라는 방향만 확인해 줍니다."
+      title="에이전트 요청과 긴 추론 답은 입력과 출력의 몫이 거의 반대다"
+      description="막대 하나가 입력과 출력 토큰을 합친 전체다. MLPerf DeepSeek-R1 Server는 서버 벤치마크로 널리 쓰이는 MLPerf의 긴 추론 답 시나리오다. 비율만 같은 길이로 맞춰 그렸으므로 요청의 절대 크기는 비교하지 않는다."
+      note="AgentX 행은 요청 중앙값 입력 142K와 출력 444토큰을 나눈 값이다. 한 벤치마크가 고른 세션이라 일반화할 수 없고, 입력이 압도적이라는 방향만 확인해 준다."
     >
       <div className="space-y-4">
         {ROWS.map((row) => (

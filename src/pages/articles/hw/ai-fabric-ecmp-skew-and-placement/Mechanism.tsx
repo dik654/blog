@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { ECMP_PORT_FEEDBACK_SHORT } from "./viz/port-feedback.shorts";
+import { ECMP_LABEL_HEAD, ECMP_WIRE_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +12,7 @@ export default function Mechanism() {
     <>
       <section id="wiring-and-placement" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 해시를 고치기 전에 올라갈 일부터 줄인다</h2>
+        <ShortExplainer spec={ECMP_WIRE_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             해시를 고치는 방법을 보기 전에 더 싼 질문이 있다. 이 흐름은 꼭 올라가야 하는가? 리프 안에서 끝나는 통신에는 올라가는 링크도 해시도 없고, 올라가는 흐름이 줄면 쏠림의 크기도 같이 줄기 때문이다.
@@ -97,6 +99,7 @@ export default function Mechanism() {
 
       <section id="hash-tricks" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 그래도 올라가야 하는 흐름은 이름표를 바꿔 나눈다</h2>
+        <ShortExplainer spec={ECMP_LABEL_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             올라가야 하는 흐름은 남는다. 이 흐름에 쓰는 수단은 장비를 고치지 않고 스위치가 읽는 헤더 칸의 값을 바꿔 해시 결과를 조종하는 것이며, Meta와 Tencent와 Alibaba가 각자 다른 방식으로 여기에 이르렀다.

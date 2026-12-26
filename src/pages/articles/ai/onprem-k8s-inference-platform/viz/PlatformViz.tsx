@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: Overview.tsx — 게이트웨이 책임이 둘로 갈리고 온프레미스 제약이 더해짐 */
 const SCENES = ["외부 제공자", "자체 클러스터", "책임이 갈림", "고정된 총량"] as const;
 const NOTES = [
-  "게이트웨이 하나가 이름 변환·키·한도·대체·집계를 모두 한 설정 파일 안에서 처리합니다.",
-  "모델이 클러스터 안으로 들어오면 복제본 선택과 복제본의 모양이 새 문제로 생깁니다.",
-  "일부 항목은 앞단에 남고 일부는 클러스터로 내려갑니다. 내려간 쪽이 이 글의 주제입니다.",
-  "부하가 늘어도 노드를 더 살 수 없으므로 늘리기가 아니라 나누기 문제가 됩니다.",
+  "게이트웨이 하나가 이름 변환·키·한도·대체·집계를 모두 한 설정 파일 안에서 처리한다.",
+  "모델이 클러스터 안으로 들어오면 복제본 선택과 복제본의 모양이 새 문제로 생긴다.",
+  "일부 항목은 앞단에 남고 일부는 클러스터로 내려간다. 내려간 쪽이 이 글의 주제다.",
+  "부하가 늘어도 노드를 더 살 수 없으므로 늘리기가 아니라 나누기 문제가 된다.",
 ] as const;
 
 const GW = "#6366f1";
@@ -25,9 +25,9 @@ export default function PlatformViz() {
   return (
     <VizFrame
       eyebrow="문제 정의"
-      title="옮기면 없어지는 것이 아니라 자리를 옮깁니다"
-      description="게이트웨이가 맡던 항목들이 어디로 가는지 봅니다."
-      note="항목 목록은 대표적인 것만 추린 예시이며 제품마다 범위가 다릅니다."
+      title="옮기면 없어지는 것이 아니라 자리를 옮긴다"
+      description="게이트웨이가 맡던 항목들이 어디로 가는지 본다."
+      note="항목 목록은 대표적인 것만 추린 예시이며 제품마다 범위가 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -80,7 +80,7 @@ export default function PlatformViz() {
                       <g>
                         <path d="M 202 153 L 232 153 L 232 178 L 278 178" fill="none" stroke={MUTED} strokeWidth={1} strokeDasharray="3 2" />
                         <text x={292} y={194} fontSize={8} fill={MUTED}>
-                          사용량 집계는 주인이 없어 사라졌습니다
+                          사용량 집계는 주인이 없어 사라졌다
                         </text>
                       </g>
                     )}
@@ -103,7 +103,7 @@ export default function PlatformViz() {
                   클라우드
                 </text>
                 <text x={124} y={76} textAnchor="middle" fontSize={8} fill={MUTED}>
-                  노드를 더 띄우고 비용이 늘어납니다
+                  노드를 더 띄우고 비용이 늘어난다
                 </text>
                 <text x={124} y={92} textAnchor="middle" fontSize={8} fill={MUTED}>
                   용량 문제 = 예산 문제
@@ -113,16 +113,16 @@ export default function PlatformViz() {
                   온프레미스
                 </text>
                 <text x={356} y={76} textAnchor="middle" fontSize={8} fill={FIXED}>
-                  더할 가속기가 없습니다
+                  더할 가속기가 없다
                 </text>
                 <text x={356} y={92} textAnchor="middle" fontSize={8} fill={FIXED}>
                   용량 문제 = 우선순위 문제
                 </text>
                 <text x={24} y={132} fontSize={9} fontWeight={700} fill={FIXED}>
-                  A의 복제본을 늘리라는 규칙은 B의 복제본을 죽이라는 규칙과 같습니다.
+                  A의 복제본을 늘리라는 규칙은 B의 복제본을 죽이라는 규칙과 같다.
                 </text>
                 <text x={24} y={154} fontSize={8} fill={MUTED}>
-                  그래서 배치 설정이 곧 정책이 되고, 기술 조직 혼자 정할 수 없게 됩니다.
+                  그래서 배치 설정이 곧 정책이 되고, 기술 조직 혼자 정할 수 없게 된다.
                 </text>
               </g>
             )}

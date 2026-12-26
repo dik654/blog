@@ -15,11 +15,11 @@ const BLOCK = 4;
 const COUNTS = [7, 12, 20] as const;
 
 const NOTES = [
-  "token 7개를 계산했고 다음 token은 앞 7개와 자기 자신을 봅니다. 건너뛸 token은 7 − 8 + 1 = 0이라 두 층 모두 block 2개를 그대로 둡니다.",
-  "12개를 계산하면 다음 token의 창은 5~12입니다. 건너뛸 token 12 − 8 + 1 = 5 가운데 block 하나(0~3)가 통째로 창 밖이라 SWA 층은 그 block을 돌려줍니다.",
-  "20개에서는 건너뛸 token이 13이라 block 3개를 돌려줍니다. SWA 층은 block 2개만 쥐고, full 층은 5개를 모두 쥡니다. 차이는 대화가 길수록 커집니다.",
-  "gpt-oss-20b는 24층 가운데 12층이 창 128 token입니다. 32,768 token 대화에서 SWA 12층은 3MiB, full 12층은 768MiB를 씁니다. 전체는 1,536MiB에서 771MiB로 절반쯤이 됩니다.",
-  "TensorRT-LLM은 쥔 token이 W + block = 12 이상일 때만 맨 앞 block을 뗍니다. n = 11에서 vLLM은 창 밖 block 0을 돌려줬지만 TRT는 11 < 12라 block 3개를 그대로 쥡니다. 그래서 쥔 token이 8~11을 오가고 W = 128·block 32에서는 128~159를 오갑니다.",
+  "token 7개를 계산했고 다음 token은 앞 7개와 자기 자신을 본다. 건너뛸 token은 7 − 8 + 1 = 0이라 두 층 모두 block 2개를 그대로 둔다.",
+  "12개를 계산하면 다음 token의 창은 5~12다. 건너뛸 token 12 − 8 + 1 = 5 가운데 block 하나(0~3)가 통째로 창 밖이라 SWA 층은 그 block을 돌려준다.",
+  "20개에서는 건너뛸 token이 13이라 block 3개를 돌려준다. SWA 층은 block 2개만 쥐고 full 층은 5개를 모두 쥐며, 차이는 대화가 길수록 커진다.",
+  "gpt-oss-20b는 24층 가운데 12층이 창 128 token이다. 32,768 token 대화에서 SWA 12층은 3MiB, full 12층은 768MiB를 쓴다. 전체는 1,536MiB에서 771MiB로 절반쯤이 된다.",
+  "TensorRT-LLM은 쥔 token이 W + block = 12 이상일 때만 맨 앞 block을 뗀다. n = 11에서 vLLM은 창 밖 block 0을 돌려줬지만 TRT는 11 < 12라 block 3개를 그대로 쥔다. 그래서 쥔 token이 8~11을 오가고, W = 128·block 32에서는 128~159를 오간다.",
 ] as const;
 
 type Rule = "vllm" | "trt" | "full";
@@ -85,9 +85,9 @@ export default function WindowBlockReleaseViz() {
   return (
     <VizFrame
       eyebrow="Sliding-window block release"
-      title="창 밖으로 완전히 나간 block부터 돌려주므로 SWA 층은 창 크기만큼만 쥡니다"
-      description="한 칸이 token 하나, 네 칸 묶음이 block 하나입니다. 진한 파랑은 다음 token의 창 안, 연한 파랑은 아직 쥔 창 밖 token, 회색은 돌려준 block입니다."
-      note="W = 8, block 4 token은 셈을 보이려는 작은 모형입니다. 넷째 장면만 gpt-oss-20b 설정과 vLLM 기본 block 16을 쓰고, 마지막 장면은 같은 작은 모형에 TensorRT-LLM 기준(9절)을 겁니다."
+      title="창 밖으로 완전히 나간 block부터 돌려주므로 SWA 층은 창 크기만큼만 쥔다"
+      description="한 칸이 token 하나, 네 칸 묶음이 block 하나다. 진한 파랑은 다음 token의 창 안, 연한 파랑은 아직 쥔 창 밖 token, 회색은 돌려준 block이다."
+      note="W = 8, block 4 token은 셈을 보이려는 작은 모형이다. 넷째 장면만 gpt-oss-20b 설정과 vLLM 기본 block 16을 쓰고, 마지막 장면은 같은 작은 모형에 TensorRT-LLM 기준(9절)을 건다."
     >
       <div
         id={scenes.playbackId}

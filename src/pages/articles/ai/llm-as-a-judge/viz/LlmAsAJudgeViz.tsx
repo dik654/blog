@@ -10,10 +10,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["답변 쌍", "A 먼저", "B 먼저", "판정 불일치"] as const;
 
 const NOTES = [
-  "내용이 같은 답변 A와 B가 있습니다. 아직 제시 순서는 정하지 않았습니다.",
-  "A를 먼저 보여 주자 판정 모델이 첫 자리의 A를 골랐습니다.",
-  "내용은 그대로 두고 B를 먼저 보여 주자 이번에는 B를 골랐습니다.",
-  "내용은 같고 순서만 바뀌었으므로 위치 편향입니다. 두 판정이 같을 때만 승자를 확정합니다.",
+  "내용이 같은 답변 A와 B가 있다. 제시 순서는 아직 정하지 않았다.",
+  "A를 먼저 보여 주자 판정 모델은 첫 자리의 A를 골랐다.",
+  "내용은 그대로 두고 B를 먼저 보여 주자 이번에는 B를 골랐다.",
+  "내용은 같고 순서만 바뀌었으니 위치 편향이다. 두 판정이 같을 때만 승자를 확정한다.",
 ] as const;
 
 const SLOT1_X = 90;
@@ -33,9 +33,9 @@ export default function LlmAsAJudgeViz() {
   return (
     <VizFrame
       eyebrow="Position bias · pairwise judge 호출"
-      title="같은 답변 쌍을 순서만 바꿔 두 번 물으면 judge 의 승자가 뒤집힙니다"
-      description="두 행은 같은 내용을 다른 순서로 넣은 두 번의 judge 호출입니다. 슬롯 1 은 언제나 먼저 제시되는 자리입니다."
-      note="실제 판정은 승/패/무 세 값이고 judge 마다 편향의 방향과 크기가 다릅니다. 그림은 A 를 승자로 고르는 단순한 첫-자리 편향만 보입니다."
+      title="같은 답변 쌍을 순서만 바꿔 두 번 물으면 judge 의 승자가 뒤집힌다"
+      description="두 행은 같은 내용을 다른 순서로 넣은 judge 호출 두 번이다. 슬롯 1 이 언제나 먼저 제시되는 자리다."
+      note="실제 판정은 승/패/무 세 값이고, 편향의 방향과 크기는 judge 마다 다르다. 그림은 A 를 승자로 고르는 단순한 첫-자리 편향만 보인다."
     >
       <div
         id={scenes.playbackId}
@@ -70,7 +70,7 @@ export default function LlmAsAJudgeViz() {
                 );
               })}
               <p className={`border-t border-border pt-3 text-center text-[10px] font-bold ${scene >= 3 ? "text-primary" : "text-muted-foreground"}`}>
-                {scene < 2 ? "판정이 하나라 아직 비교할 수 없습니다" : scene < 3 ? "순서 1은 A · 순서 2는 B" : "A ≠ B · 무승부 또는 재판정"}
+                {scene < 2 ? "판정이 하나라 아직 비교할 수 없다" : scene < 3 ? "순서 1은 A · 순서 2는 B" : "A ≠ B · 무승부 또는 재판정"}
               </p>
             </div>
             <svg viewBox="0 0 460 190" className="mx-auto hidden h-auto w-full max-w-[28rem] sm:block" role="img" aria-label="순서를 바꾼 두 번의 pairwise judge 판정 비교">

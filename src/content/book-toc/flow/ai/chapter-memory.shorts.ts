@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 8장). 부 그림의 8장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const MEMORY_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-agent-memory",
   tag: "8장 기억",
   question: "내일 세션도 알까?",
-  scenes: [
+  scenes: ([
     {
       label: "새 세션",
       title: "어제 8턴 걸려 알아낸 것이 사라졌다",
@@ -58,5 +59,5 @@ export const MEMORY_FLOW_SHORT: ShortExplainerSpec = {
       narration: "전부 실으면 120,000토큰이지만, 90개로 정리한 색인과 메모 2개면 새 세션의 몫은 3,050토큰이다. 다음 부의 9장은 MCP 연결로 남의 도구를 붙인다.",
       mentions: ["새 세션", "3,050", "MCP 연결"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("memory")),
 };

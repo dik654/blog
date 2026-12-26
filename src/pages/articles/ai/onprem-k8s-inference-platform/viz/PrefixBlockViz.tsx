@@ -36,22 +36,22 @@ const SCENES: readonly Scene[] = [
   {
     label: "64 token씩 자르기",
     summary: "(300 − 1) ÷ 64 + 1 = 5 block",
-    note: "입력 300 token을 앞에서부터 64 token씩 자르면 block 다섯 개가 나오고 마지막 block에는 남은 44 token만 들어갑니다. (가정) 앞 256 token은 모든 요청에 같은 system prompt입니다.",
+    note: "입력 300 token을 앞에서부터 64 token씩 자르면 block 다섯 개가 나오고 마지막 block에는 남은 44 token만 들어간다. (가정) 앞 256 token은 모든 요청에 같은 system prompt다.",
   },
   {
     label: "pod별 index와 맞춰 보기",
     summary: "pod A 4 × 64 = 256 · pod B 0",
-    note: "block마다 hash를 만들어 pod별 LRU index에서 찾습니다. 방금 같은 prompt의 요청을 받은 pod A에는 앞 네 block의 hash가 있어 256 token이 이미 계산돼 있을 것으로 예상되고, 그런 요청을 받은 적 없는 pod B는 0입니다.",
+    note: "block마다 hash를 만들어 pod별 LRU index에서 찾는다. 방금 같은 prompt의 요청을 받은 pod A에는 앞 네 block의 hash가 있어 256 token이 이미 계산돼 있을 것으로 예상되고, 그런 요청을 받은 적 없는 pod B는 0이다.",
   },
   {
     label: "hash를 사슬로 엮기",
     summary: "hᵢ = H(block i 내용, hᵢ₋₁)",
-    note: "block i의 hash는 그 block 내용의 hash와 바로 앞 hash를 함께 넣어 만듭니다. 첫 block은 모델 이름과 cache salt로 만든 seed에 이어지므로 모델이 다르면 같은 문장도 섞이지 않습니다.",
+    note: "block i의 hash는 그 block 내용의 hash와 바로 앞 hash를 함께 넣어 만든다. 첫 block은 모델 이름과 cache salt로 만든 seed에 이어지므로 모델이 다르면 같은 문장도 섞이지 않는다.",
   },
   {
     label: "앞부분 한 곳이 다르면",
     summary: "h₀부터 h₄까지 모두 다름 → 0 token",
-    note: "(가정) 10번째 token 하나만 다른 요청이면 block 0의 내용 hash가 달라지고, 그 값이 사슬을 타고 뒤로 전해져 내용이 같은 block 1~3의 hash도 모두 달라집니다. 처음부터 이어서 같은 앞부분만 일치로 잡히므로 pod A의 예상 적중도 0입니다.",
+    note: "(가정) 10번째 token 하나만 다른 요청이면 block 0의 내용 hash가 달라지고, 그 값이 사슬을 타고 뒤로 전해져 내용이 같은 block 1~3의 hash도 모두 달라진다. 처음부터 이어서 같은 앞부분만 일치로 잡히므로 pod A의 예상 적중도 0이다.",
   },
 ];
 
@@ -59,8 +59,8 @@ export default function PrefixBlockViz() {
   return (
     <SceneShell
       eyebrow="앞부분 캐시 예상"
-      title="token을 block으로 자르고 hash를 사슬로 엮어 pod마다 이미 계산된 앞부분을 셉니다"
-      description="맨 위 줄이 300 token 요청 하나이고 칸 너비가 token 수에 비례합니다. 둘째 줄은 block마다 만든 hash, 아래 두 줄은 각 pod의 index에 같은 hash가 있는지입니다."
+      title="token을 block으로 자르고 hash를 사슬로 엮어 pod마다 이미 계산된 앞부분을 센다"
+      description="맨 위 줄이 300 token 요청 하나이고 칸 너비가 token 수에 비례한다. 둘째 줄은 block마다 만든 hash, 아래 두 줄은 각 pod의 index에 같은 hash가 있는지를 보인다."
       ariaLabel="300 token 요청의 block 분할, hash 사슬, pod별 예상 적중"
       scenes={SCENES}
       render={(active) => {

@@ -8,7 +8,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 무대 틀: 주인공 "요청 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에서 출발해, GPU가 죽은 자리부터 흡수 장치를 차례로 만난다.
  * 숫자는 모두 글에 있는 값이다: 8대를 60퍼센트로 돌리다 한 대를 잃으면 68.6퍼센트, (가정) 잔액 100의 배정 40·30·30.
  */
-const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "장애 흡수"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "서빙 운영", "장애 흡수"], origin: { x: 66, y: 153 } } as const;
 
 const PARTS: readonly ShortNode[] = [
   { id: "gpu", label: "GPU 한 장", role: "죽었다", x: C[1], y: R[0], tone: "warn" },

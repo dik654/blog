@@ -7,7 +7,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 장면 i ↔ 본문 절(8개, 순서 그대로): 위 주석의 목록과 같다. 무대 틀: 요청 하나(분홍 원)는 C0·R0에 있고 허가받은 터의 착공신고가 C1·R0에서 이어진다.
  * 숫자는 모두 글에 있는 값이고 3mG는 (가정)이다. 첫 장면은 장 층의 "착공신고 반려" 상태에서 시작한다.
  */
-const ZOOM = { path: ["2권 추론", "운영", "한국 계약"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "운영", "한국 계약"], origin: { x: 66, y: 173 } } as const;
 type Tone = ShortNode["tone"];
 const n = (id: string, label: string, role: string, x: number, y: number, tone?: Tone): ShortNode => ({ id, label, role, x, y, tone });
 type Edge = readonly [string, string];

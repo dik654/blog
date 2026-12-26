@@ -16,19 +16,19 @@ const MESSAGES: readonly { from: number; to: number; y: number; text: string; ta
 ];
 
 const SCENES = [
-  { label: "요청을 복사합니다", summary: "P 복사본만 max_tokens = 1", upto: 1, on: [0, 1], note: "max_tokens는 생성 상한입니다. 복사본은 stream을 false로, do_remote_decode를 true로 두어 다른 장치가 기록을 읽을 수 있는 응답을 요청합니다. 원래 요청의 상한 8은 D 쪽에 남습니다." },
-  { label: "P의 응답에서 꺼냅니다", summary: "kv_transfer_params", upto: 2, on: [2], note: "프록시는 응답에서 원본 엔진·요청 ID·블록 번호·접속 정보가 담긴 kv_transfer_params만 꺼냅니다. P의 출력 문자열은 사용자에게 내보내지 않습니다." },
-  { label: "원래 요청을 D에 보냅니다", summary: "원래 요청 + 전달 정보", upto: 3, on: [3], note: "복사본이 아니라 원래 요청 객체에 전달 정보를 붙여 D로 보냅니다. P가 만든 토큰을 입력에 이어 붙이는 코드가 아닙니다." },
-  { label: "D가 기록을 읽어옵니다", summary: "P → D 128B", upto: 4, on: [4], note: "기본 NIXL 경로에서는 D가 P의 기록을 읽어옵니다. 이 길에는 프록시가 끼지 않습니다. 자세한 읽기는 10절에서 봅니다." },
-  { label: "D의 출력만 나갑니다", summary: "사용자에게 가는 바이트 = D", upto: 5, on: [5], note: "사용자가 받는 바이트는 전부 D에서 옵니다. 그래서 이 예제에서는 R의 4 ms 결과가 아니라 D의 8 ms 출력이 첫 출력이 됩니다." },
+  { label: "요청을 복사한다", summary: "P 복사본만 max_tokens = 1", upto: 1, on: [0, 1], note: "max_tokens는 생성 상한이다. 복사본은 stream을 false로, do_remote_decode를 true로 두어 다른 장치가 기록을 읽을 수 있는 응답을 요청한다. 원래 요청의 상한 8은 D 쪽에 남는다." },
+  { label: "P의 응답에서 꺼낸다", summary: "kv_transfer_params", upto: 2, on: [2], note: "프록시는 응답에서 원본 엔진·요청 ID·블록 번호·접속 정보가 담긴 kv_transfer_params만 꺼낸다. P의 출력 문자열은 사용자에게 내보내지 않는다." },
+  { label: "원래 요청을 D에 보낸다", summary: "원래 요청 + 전달 정보", upto: 3, on: [3], note: "복사본이 아니라 원래 요청 객체에 전달 정보를 붙여 D로 보낸다. P가 만든 토큰을 입력에 이어 붙이는 코드가 아니다." },
+  { label: "D가 기록을 읽어 온다", summary: "P → D 128B", upto: 4, on: [4], note: "기본 NIXL 경로에서는 D가 P의 기록을 읽어 온다. 이 길에는 프록시가 끼지 않는다. 자세한 읽기는 10절에서 본다." },
+  { label: "D의 출력만 나간다", summary: "사용자에게 가는 바이트 = D", upto: 5, on: [5], note: "사용자가 받는 바이트는 전부 D에서 온다. 그래서 이 예제에서는 R의 4 ms 결과가 아니라 D의 8 ms 출력이 첫 출력이 된다." },
 ] as const;
 
 export default function ProxySequenceViz() {
   return (
     <SceneShell
       eyebrow="vLLM v0.27.1 테스트용 프록시 · 상한 8·128B·4·8 ms는 (가정)"
-      title="요청 하나가 복사본과 원래 요청으로 갈라집니다"
-      description="세로선 하나가 참여자이고 위에서 아래로 시간이 흐릅니다. 테스트 예제의 정책이며 모든 서비스의 규칙은 아닙니다."
+      title="요청 하나가 복사본과 원래 요청으로 갈라진다"
+      description="세로선 하나가 참여자이고 위에서 아래로 시간이 흐른다. 테스트 예제의 정책이며 모든 서비스의 규칙은 아니다."
       ariaLabel="사용자, 프록시, P, D 사이에서 오가는 요청과 기록의 순서"
       scenes={SCENES}
       render={(active) => {

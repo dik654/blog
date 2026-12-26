@@ -11,6 +11,7 @@ export default function ScaleIn() {
   return (
     <section id="scale-in-order" data-teach-level="A" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">4. 줄일 때는 어느 파드가 먼저 지워지느냐가 다시 조각을 만든다</h2>
+      <ShortExplainer spec={SCALE_IN_ORDER_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           꽉 채워 배치해도 줄이는 쪽에서 다시 조각이 난다. 복제본 수를 줄이면 ReplicaSet 컨트롤러가 지울 파드를 고르는데, 이 순서가 배치를 고려하지 않기 때문이다. 컨트롤러와 ReplicaSet의 관계는 <Link to="/cs/cloud/kubernetes-controllers-reconcile-deployment-job">컨트롤러는 목표 상태를 복구한다</Link>에서 다룬다.
@@ -37,7 +38,6 @@ export default function ScaleIn() {
           conclusion="같은 두 개를 지워도 기본 순서에서는 빈 GPU가 최대 6장이지만, 삭제 비용을 매기면 8장이 비어 8 GPU 파드가 들어간다."
           caveats={["삭제 비용 값은 이 글이 정한 예다. 문서는 값의 범위와 의미만 정하고 어떤 값을 줄지는 응용에 맡긴다.", "기본 순서의 두 번째 삭제는 생성 시각 가정에 따라 달라질 수 있다."]}
         />
-        <ShortExplainer spec={SCALE_IN_ORDER_SHORT} />
         <h3 className="mt-8 text-xl font-semibold">삭제 비용 주석의 규칙과 한계</h3>
         <p className="leading-7">
           주석 이름은 controller.kubernetes.io/pod-deletion-cost이며 파드에 붙인다. 값은 -2147483648부터 2147483647까지의 정수이고 달지 않은 파드는 0으로 치며, 값이 낮은 파드가 먼저 지워지되 비교는 같은 ReplicaSet 안에서만 이루어진다. 쿠버네티스 1.22부터 베타 기능이다.

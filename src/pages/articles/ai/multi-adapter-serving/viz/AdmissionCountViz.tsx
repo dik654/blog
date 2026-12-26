@@ -23,7 +23,7 @@ const SCENES = [
     verdicts: ["in"],
     vllm: "A는 처음 · 1/2종류",
     trt: "새 task · 3 page 차감",
-    note: "vLLM은 이번 step에 들어간 adapter 종류를 세고, TensorRT-LLM은 adapter 무게를 PEFT cache page(adapter 가중치를 담는 cache의 같은 크기 칸)로 셉니다. 첫 요청은 어느 쪽 한도에도 걸리지 않습니다.",
+    note: "vLLM은 이번 step에 들어간 adapter 종류를 세고, TensorRT-LLM은 adapter 무게를 PEFT cache page(adapter 가중치를 담는 cache의 같은 크기 칸)로 센다. 첫 요청은 어느 쪽 한도에도 걸리지 않는다.",
   },
   {
     label: "2번째 요청 · B",
@@ -33,7 +33,7 @@ const SCENES = [
     verdicts: ["in", "in"],
     vllm: "B는 처음 · 2/2종류",
     trt: "새 task · 3 page 차감",
-    note: "vLLM 쪽은 종류 한도 2를 다 채웠고, TensorRT-LLM 쪽은 여유 8 page 중 2 page가 남았습니다.",
+    note: "vLLM 쪽은 종류 한도 2를 다 채웠고, TensorRT-LLM 쪽은 여유 8 page 중 2 page가 남았다.",
   },
   {
     label: "3번째 요청 · C",
@@ -43,7 +43,7 @@ const SCENES = [
     verdicts: ["in", "in", "skip"],
     vllm: "이미 2종류 · C는 그 안에 없음",
     trt: "3 page 필요 · 2 page 남음",
-    note: "C는 이번 step에 들어가지 못합니다. 두 엔진 모두 멈추지 않고 다음 요청을 봅니다. TensorRT-LLM에서 반복을 멈추는 쪽은 adapter page가 아니라 KV block이 모자랄 때입니다.",
+    note: "C는 이번 step에 들어가지 못한다. 두 엔진 모두 멈추지 않고 다음 요청을 본다. TensorRT-LLM에서 반복을 멈추는 때는 adapter page가 아니라 KV block이 모자랄 때다.",
   },
   {
     label: "4번째 요청 · A",
@@ -53,7 +53,7 @@ const SCENES = [
     verdicts: ["in", "in", "skip", "in"],
     vllm: "A는 이미 이번 step에 있음",
     trt: "같은 task id(adapter 구분값) · 0 page",
-    note: "뒤의 A는 이미 이번 batch에 있는 adapter라 종류도 page도 늘리지 않습니다. 같은 adapter 요청이 여럿이어도 한 번만 셉니다.",
+    note: "뒤의 A는 이미 이번 batch에 있는 adapter라 종류도 page도 늘리지 않는다. 같은 adapter 요청이 여럿이어도 한 번만 센다.",
   },
 ] as const;
 
@@ -72,8 +72,8 @@ export default function AdmissionCountViz() {
   return (
     <SceneShell
       eyebrow="adapter 자리 세기"
-      title="같은 대기열 A, B, C, A를 두 엔진이 다른 단위로 세고 같은 결과를 냅니다"
-      description="위 줄은 도착 순서대로 놓인 요청이고 글자는 그 요청의 adapter입니다. 아래 두 칸은 이번 step에 쌓인 셈입니다. TensorRT-LLM 쪽 3 page·여유 8 page는 가정값입니다."
+      title="같은 대기열 A, B, C, A를 두 엔진이 다른 단위로 세고 같은 결과를 낸다"
+      description="위 줄은 도착 순서대로 놓인 요청이고 글자는 그 요청의 adapter다. 아래 두 칸은 이번 step에 쌓인 셈이며, TensorRT-LLM 쪽 3 page·여유 8 page는 가정값이다."
       ariaLabel="vLLM의 adapter 종류 한도와 TensorRT-LLM의 adapter page 한도로 대기열 A B C A를 들이는 과정"
       scenes={SCENES}
       render={(active) => {

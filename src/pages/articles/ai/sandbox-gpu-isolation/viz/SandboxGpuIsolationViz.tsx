@@ -4,11 +4,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["장치 요청", "nvproxy", "VFIO", "DMA 경계", "검증 조합"] as const;
 const NOTES = [
-  "생성 작업이 GPU 0을 배정받고 CUDA 프로세스가 /dev/nvidia0을 엽니다. CPU 시스템 호출 경계에 GPU 장치·드라이버 경로가 새로 붙는 순간입니다.",
-  "gVisor의 nvproxy는 지원하는 NVIDIA ioctl 구조를 해석·복사·검사한 뒤 호스트 커널 드라이버에 전달합니다. 호스트 드라이버와 GPU는 계속 신뢰 경계에 남습니다.",
-  "Kata passthrough는 GPU를 VFIO 장치로 묶어 VM 시작 때 연결합니다. 워크로드는 게스트 NVIDIA 드라이버를 사용하며 물리 GPU는 그 VM에 할당됩니다.",
-  "IOMMU는 장치의 DMA 주소를 VM에 허용한 메모리로 변환·제한합니다. 하지만 장치 리셋·같은 IOMMU 그룹·NVLink·공유 방식은 별도 조건입니다.",
-  "GPU 모델만 맞는 것으로는 부족합니다. 드라이버 ABI, runsc 또는 Kata 릴리스, VMM·IOMMU, 할당·해제·리셋과 금지 요청 결과를 한 조합으로 기록합니다.",
+  "생성 작업이 GPU 0을 배정받아 CUDA 프로세스가 /dev/nvidia0을 연다. CPU 시스템 호출 경계에 GPU 장치·드라이버 경로가 새로 붙는 순간이다.",
+  "gVisor의 nvproxy는 지원하는 NVIDIA ioctl 구조를 해석·복사·검사한 뒤 호스트 커널 드라이버에 넘긴다. 호스트 드라이버와 GPU는 계속 신뢰 경계에 남는다.",
+  "Kata passthrough는 GPU를 VFIO 장치로 묶어 VM을 시작할 때 연결한다. 워크로드는 게스트 NVIDIA 드라이버를 쓰고, 물리 GPU는 그 VM에 할당된다.",
+  "IOMMU는 장치의 DMA 주소를 VM에 허용한 메모리로 변환하고 제한한다. 다만 장치 리셋·같은 IOMMU 그룹·NVLink·공유 방식은 별도 조건이다.",
+  "GPU 모델만 맞아서는 부족하다. 드라이버 ABI, runsc 또는 Kata 릴리스, VMM·IOMMU, 할당·해제·리셋과 금지 요청 결과를 한 조합으로 기록한다.",
 ] as const;
 
 function Defs() {
@@ -57,7 +57,7 @@ export default function SandboxGpuIsolationViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   const Drawing = DRAWINGS[scenes.active];
 
-  return <VizFrame eyebrow="한 장치 · 두 격리 경로" title="GPU를 여는 순간 새 신뢰 경계가 생깁니다" description="GPU 0을 배정받은 같은 CUDA 프로세스를 nvproxy 중개와 VFIO 장치 할당으로 나눠 따라갑니다." note="그림은 메커니즘 비교입니다. GPU·드라이버·런타임 지원 여부와 성능은 고정한 릴리스와 실제 장비에서 별도로 검증해야 합니다." canvasClassName="p-3 sm:p-7">
+  return <VizFrame eyebrow="한 장치 · 두 격리 경로" title="GPU를 여는 순간 새 신뢰 경계가 생긴다" description="GPU 0을 배정받은 같은 CUDA 프로세스를 nvproxy 중개와 VFIO 장치 할당으로 나눠 따라간다." note="그림은 메커니즘 비교다. GPU·드라이버·런타임의 지원 여부와 성능은 고정한 릴리스와 실제 장비에서 따로 검증해야 한다." canvasClassName="p-3 sm:p-7">
     <div id={scenes.playbackId} data-viz-canvas data-viz-scene="sandbox-gpu-device-path-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="GPU 장치 요청이 nvproxy 또는 VFIO와 IOMMU를 거치는 과정" onKeyDown={scenes.onKeyDown} className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(36rem,calc(100svh-10rem))] sm:min-h-[31rem] sm:overflow-y-auto">
       <div data-viz-live-only className="flex flex-none flex-col justify-center"><p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p><h4 className="mt-2 break-keep text-lg font-bold">{SCENES[scenes.active]}</h4><div className="mt-3 border-y border-border py-3"><Drawing /></div><p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[scenes.active]}</p></div>
       <AnimatedSceneControls {...scenes} labels={SCENES} />

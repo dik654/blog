@@ -1111,7 +1111,7 @@
     {
       "route": "ai/region-agnostic-inference-routing",
       "publicPath": "cs/ai/region-agnostic-inference-routing",
-      "title": "리전과 모델 버전을 숨기려면 여섯 번 고르게 됩니다",
+      "title": "리전과 모델 버전을 숨기려면 여섯 번 골라야 한다",
       "catalogIndex": 108,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -1141,7 +1141,7 @@
     {
       "route": "ai/own-vs-rent-inference-capacity",
       "publicPath": "cs/ai/own-vs-rent-inference-capacity",
-      "title": "무엇이 싼지 묻기 전에 분모를 맞춰야 합니다",
+      "title": "무엇이 싼지 묻기 전에 분모부터 맞춰야 한다",
       "catalogIndex": 111,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -1151,7 +1151,7 @@
     {
       "route": "ai/inference-stack-standard-levels",
       "publicPath": "cs/ai/inference-stack-standard-levels",
-      "title": "표준이라는 말에 세 수준이 섞여 있습니다",
+      "title": "표준이라는 말에 세 수준이 섞여 있다",
       "catalogIndex": 112,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -1191,7 +1191,7 @@
     {
       "route": "ai/agent-serving-slo-and-capacity",
       "publicPath": "cs/ai/agent-serving-slo-and-capacity",
-      "title": "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잽니다",
+      "title": "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잰다",
       "catalogIndex": 116,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -1521,7 +1521,7 @@
     {
       "route": "ai/qwen38-flash-next-architecture",
       "publicPath": "cs/ai/qwen38-flash-next-architecture",
-      "title": "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 씁니다",
+      "title": "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 쓴다",
       "catalogIndex": 149,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -1561,7 +1561,7 @@
     {
       "route": "ai/expert-parallelism-moe-systems",
       "publicPath": "cs/ai/expert-parallelism-moe-systems",
-      "title": "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계합니다",
+      "title": "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계한다",
       "catalogIndex": 153,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -1591,7 +1591,7 @@
     {
       "route": "ai/mla-kv-replication-and-decode-context-parallel",
       "publicPath": "cs/ai/mla-kv-replication-and-decode-context-parallel",
-      "title": "MLA KV는 GPU를 늘려도 줄지 않습니다",
+      "title": "MLA KV는 GPU를 늘려도 줄지 않는다",
       "catalogIndex": 156,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -1601,7 +1601,7 @@
     {
       "route": "ai/serving-architecture-matrix",
       "publicPath": "cs/ai/serving-architecture-matrix",
-      "title": "모델 구조가 서빙 장비와 병렬화를 정합니다",
+      "title": "모델 구조가 서빙 장비와 병렬화를 정한다",
       "catalogIndex": 157,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -2251,7 +2251,7 @@
     {
       "route": "ai/evaluation-datasets-and-pipelines",
       "publicPath": "cs/ai/evaluation-datasets-and-pipelines",
-      "title": "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 신뢰됩니다",
+      "title": "평가는 golden set을 채우고 offline·shadow·A/B를 통과해야 믿을 수 있다",
       "catalogIndex": 222,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -2261,7 +2261,7 @@
     {
       "route": "ai/llm-evaluation-criteria-and-methods",
       "publicPath": "cs/ai/llm-evaluation-criteria-and-methods",
-      "title": "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉩니다",
+      "title": "LLM 평가는 criteria·metric·비교 방식 세 층으로 나뉜다",
       "catalogIndex": 223,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -2271,7 +2271,7 @@
     {
       "route": "ai/llm-as-a-judge",
       "publicPath": "cs/ai/llm-as-a-judge",
-      "title": "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈립니다",
+      "title": "LLM-as-a-judge 는 rubric 과 순서로 판정이 갈린다",
       "catalogIndex": 224,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -2771,7 +2771,7 @@
     {
       "route": "ai/cross-review-error-classes",
       "publicPath": "cs/ai/cross-review-error-classes",
-      "title": "검증이 잡아낸 것은 지식이 아니라 비교의 모양이었습니다",
+      "title": "검증이 잡아낸 것은 지식이 아니라 비교의 모양이었다",
       "catalogIndex": 274,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -7251,7 +7251,7 @@
     {
       "route": "gpu/b300-switchless-network",
       "publicPath": "cs/gpu/b300-switchless-network",
-      "title": "B300 switchless: 28개 물리 edge를 collective까지 추적합니다",
+      "title": "B300 switchless: 28개 물리 edge를 collective까지 추적한다",
       "catalogIndex": 722,
       "status": "reviewed",
       "provenance": "assignment:world_systems",

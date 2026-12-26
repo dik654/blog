@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
     showTokens: false,
     partial: () => null,
     final: () => null,
-    note: "rank마다 query head 두 개씩만 계산해 두었습니다. 다른 rank의 token에도 모든 head의 점수가 필요하므로, 먼저 그룹 안에서 query를 모아 네 장 모두가 8개 head의 query를 갖게 합니다.",
+    note: "rank마다 query head 두 개씩만 계산해 두었다. 다른 rank의 token에도 모든 head의 점수가 필요하므로, 먼저 그룹 안에서 query를 모아 네 장 모두가 8개 head의 query를 갖게 한다.",
   },
   {
     label: "자기 token만 읽기",
@@ -53,7 +53,7 @@ const SCENES: readonly Scene[] = [
     showTokens: true,
     partial: (r) => `o${r} · lse${r}`,
     final: () => null,
-    note: "token t는 rank t mod 4에 있습니다. rank 0은 token 0과 4만 읽어 자기 몫의 softmax 가중합 o와, 그 분모의 로그인 lse를 head마다 하나씩 냅니다. 이 단계에는 통신이 없습니다.",
+    note: "token t는 rank t mod 4에 있다. rank 0은 token 0과 4만 읽어 자기 몫의 softmax 가중합 o와, 그 분모의 로그인 lse를 head마다 하나씩 낸다. 이 단계에는 통신이 없다.",
   },
   {
     label: "lse 모으기",
@@ -64,7 +64,7 @@ const SCENES: readonly Scene[] = [
     showTokens: true,
     partial: () => "lse0~lse3",
     final: () => null,
-    note: "각 rank의 o는 자기 token만으로 나눈 값이라 그대로 더하면 틀립니다. head마다 숫자 하나인 lse를 모두 모으면 전체 분모를 알 수 있습니다. 출력보다 훨씬 작은 통신입니다.",
+    note: "각 rank의 o는 자기 token만으로 나눈 값이라 그대로 더하면 틀린다. head마다 숫자 하나인 lse를 모두 모으면 전체 분모를 알 수 있다. 출력보다 훨씬 작은 통신이다.",
   },
   {
     label: "보정해 더하고 나눠 받기",
@@ -75,7 +75,7 @@ const SCENES: readonly Scene[] = [
     showTokens: true,
     partial: (r) => `o${r} × w${r}`,
     final: (r) => `출력 h${2 * r}·h${2 * r + 1}`,
-    note: "rank r은 자기 o에 exp(lse_r − 전체 lse)를 곱합니다. 이렇게 맞춘 값을 더하면서 head 축으로 다시 나누면, 각 rank는 원래 맡던 head 두 개의 완성된 출력만 받습니다. 층마다 이 세 번의 통신이 붙습니다.",
+    note: "rank r은 자기 o에 exp(lse_r − 전체 lse)를 곱한다. 이렇게 맞춘 값을 더하면서 head 축으로 다시 나누면, 각 rank는 원래 맡던 head 두 개의 완성된 출력만 받는다. 층마다 이 세 번의 통신이 붙는다.",
   },
 ];
 
@@ -90,9 +90,9 @@ export default function DcpDecodeStepViz() {
   return (
     <VizFrame
       eyebrow="token을 나눈 decode 한 층"
-      title="각자 자기 token만 읽고, 분모를 맞춘 뒤 더합니다"
-      description="열은 rank 4장입니다. 위에서부터 query, 그 rank가 든 token의 기록, 부분 결과, 완성된 출력 순서이고 가로 띠는 rank 사이의 통신입니다."
-      note="rank 4장과 query head 8개, token 8개는 그리기 위한 가정입니다. Kimi K2.5 TP8·DCP8에서는 rank 8장, query head 64개입니다."
+      title="각자 자기 token만 읽고, 분모를 맞춘 뒤 더한다"
+      description="열은 rank 4장이다. 위에서부터 query, 그 rank가 든 token의 기록, 부분 결과, 완성된 출력 순서이고 가로 띠는 rank 사이의 통신이다."
+      note="rank 4장과 query head 8개, token 8개는 그리기 위한 가정이다. Kimi K2.5 TP8·DCP8에서는 rank 8장, query head 64개다."
     >
       <div
         id={scenes.playbackId}

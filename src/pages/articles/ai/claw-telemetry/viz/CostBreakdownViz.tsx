@@ -21,17 +21,17 @@ const SCENES = [
   {
     label: "token 수만 보면",
     summary: `합계 ${TOKEN_TOTAL.toLocaleString("en-US")} token`,
-    note: "응답 usage는 input 1000, output 200, cache 읽기 500, cache 쓰기 0입니다. 이 막대만 보면 output은 전체의 12%로 작은 몫입니다.",
+    note: "응답 usage는 input 1000, output 200, cache 읽기 500, cache 쓰기 0이다. 이 막대만 보면 output은 전체의 12%로 작은 몫이다.",
   },
   {
     label: "category마다 단가를 곱하면",
     summary: `1000 + 800 + 100 + 0 = ${COST_TOTAL.toLocaleString("en-US")}`,
-    note: "단가는 같은 축의 예로 1, 4, 0.2, 1.25입니다. output 200 × 4 = 800, cache 읽기 500 × 0.2 = 100이 되어 추정치는 1900 단가 단위입니다. 청구 금액(billed amount)이 아닙니다.",
+    note: "단가는 같은 축의 예로 1, 4, 0.2, 1.25를 둔다. output 200 × 4 = 800, cache 읽기 500 × 0.2 = 100이 되어 추정치는 1900 단가 단위다. 청구 금액(billed amount)은 아니다.",
   },
   {
-    label: "몫이 뒤바뀝니다",
+    label: "몫이 뒤바뀐다",
     summary: "output 12% → 42% · cache 읽기 29% → 5%",
-    note: "token으로는 작던 output이 비용의 42%를 차지하고, token으로는 두 번째로 많던 cache 읽기는 5%로 줄어듭니다. token 합계 하나에 단가 하나를 곱하면 이 차이가 사라지므로 category를 나눠 곱합니다.",
+    note: "token으로는 작던 output이 비용의 42%를 차지하고, token으로 두 번째로 많던 cache 읽기는 5%로 줄어든다. token 합계 하나에 단가 하나를 곱하면 이 차이가 사라지므로 category를 나눠 곱한다.",
   },
 ] as const;
 
@@ -68,8 +68,8 @@ export default function CostBreakdownViz() {
   return (
     <TelemetrySceneShell
       eyebrow="ESTIMATED COST · 설명용 단가 단위"
-      title="token 몫과 비용 몫은 category별 단가 때문에 달라집니다"
-      description="위 막대는 한 model attempt의 token 수, 아래 막대는 category별 token × 단가로 만든 추정 비용입니다. 숫자는 아래 식의 설명용 예시이며 실제 가격이 아닙니다."
+      title="token 몫과 비용 몫은 category별 단가 때문에 달라진다"
+      description="위 막대는 한 model attempt의 token 수, 아래 막대는 category별 token × 단가로 만든 추정 비용이다. 숫자는 아래 식의 설명용 예시이며 실제 가격은 아니다."
       ariaLabel="input 1000, output 200, cache 읽기 500 token이 단가를 곱하면 1000, 800, 100으로 바뀌어 합계 1900"
       scenes={SCENES}
       render={(active) => {

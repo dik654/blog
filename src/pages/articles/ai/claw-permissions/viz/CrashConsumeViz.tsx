@@ -2,7 +2,7 @@ import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import SceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #enforcer "실행 성공과 승인 소비는 crash에서도 연결돼야 합니다".
+ * 본문 대응: #enforcer "crash가 나도 실행 성공과 승인 소비는 이어져야 한다".
  * consume을 effect 전에 끝내면 실행 실패 시 승인을 잃고, effect 뒤에만 하면 crash 때 같은 token이 재사용될 수 있다.
  * 재개 시 stable operation ID로 status lookup: completed → 기존 effect에 result, failed → 안전 조건 확인 뒤 retry,
  * unknown → 사람 확인이나 compensation. 이 protocol은 pinned 구현이 아니라 hardening 요구사항이다.
@@ -27,7 +27,7 @@ const SCENES = [
       ["result 기록", "todo"],
     ] as const,
     state: [["token", "Consumed"], ["auth.ts", "그대로"], ["tool result", "실패"]] as const,
-    note: "consume을 effect 전에 끝내면 edit가 실패해도 token은 이미 Consumed입니다. 수정은 일어나지 않았는데 승인만 잃습니다.",
+    note: "consume을 effect 전에 끝내면 edit가 실패해도 token은 이미 Consumed다. 수정은 일어나지 않았는데 승인만 잃는다.",
   },
   {
     label: "consume을 effect 뒤에",
@@ -39,7 +39,7 @@ const SCENES = [
       ["token consume", "todo"],
     ] as const,
     state: [["token", "아직 사용 가능"], ["auth.ts", "이미 수정됨"], ["tool result", "없음"]] as const,
-    note: "edit는 disk에 남았는데 tool result는 없고 token도 쓰이지 않았습니다. 재개할 때 같은 token으로 edit를 blind replay하면 같은 수정이 한 번 더 적용됩니다.",
+    note: "edit는 disk에 남았는데 tool result는 없고 token도 쓰이지 않았다. 재개할 때 같은 token으로 edit를 blind replay하면 같은 수정이 한 번 더 적용된다.",
   },
   {
     label: "재개 전에 operation부터 조회",
@@ -51,7 +51,7 @@ const SCENES = [
       ["재개: status lookup", "done"],
     ] as const,
     state: [["planned op", "ID · before digest"], ["auth.ts", "이미 수정됨"], ["다음 행동", "조회 결과로 결정"]] as const,
-    note: "실행 전에 token과 stable operation ID를 planned operation에 먼저 묶어 두면, 재개할 때 edit를 다시 실행하지 않고 그 operation의 status부터 확인할 수 있습니다.",
+    note: "실행 전에 token과 stable operation ID를 planned operation에 먼저 묶어 두면, 재개할 때 edit를 다시 실행하지 않고 그 operation의 status부터 확인할 수 있다.",
   },
 ] as const;
 
@@ -66,7 +66,7 @@ const ALL_SCENES = [
   {
     label: "조회 결과로 갈라짐",
     summary: "completed · failed · unknown",
-    note: "status가 completed면 다시 실행하지 않고 결과만 붙이고, failed면 안전 조건을 확인한 뒤 retry하며, unknown이면 사람의 확인이나 compensation으로 보냅니다. exactly-once를 주장하는 대신 이 갈래를 설계합니다.",
+    note: "status가 completed면 다시 실행하지 않고 결과만 붙이고, failed면 안전 조건을 확인한 뒤 retry하며, unknown이면 사람의 확인이나 compensation으로 보낸다. exactly-once를 주장하는 대신 이 갈래를 설계한다.",
   },
 ] as const;
 
@@ -74,9 +74,9 @@ export default function CrashConsumeViz() {
   return (
     <SceneShell
       eyebrow="crash 순서"
-      title="승인을 언제 소비하든 crash 뒤에는 상태 조회가 필요합니다"
-      description="consume은 approval token의 사용 횟수를 올려 다시 못 쓰게 만드는 일입니다. 로그인 사례의 auth.ts edit 한 번을 시간 순서로 따라갑니다."
-      note="일반 file write와 in-memory ledger 사이에는 원자적 transaction이 없습니다. operation ID·status lookup·reconciliation은 pinned 구현이 아니라 필요한 hardening입니다."
+      title="승인을 언제 소비하든 crash 뒤에는 상태 조회가 필요하다"
+      description="consume은 approval token의 사용 횟수를 올려 다시 못 쓰게 만드는 일이다. 로그인 사례의 auth.ts edit 한 번을 시간 순서로 따라간다."
+      note="일반 file write와 in-memory ledger 사이에는 원자적 transaction이 없다. operation ID·status lookup·reconciliation은 pinned 구현이 아니라 필요한 hardening이다."
       ariaLabel="approval consume 시점과 crash, 재개 시 status lookup 갈래를 시간 순서로 보여 주는 네 장면"
       scenes={ALL_SCENES}
       render={(active) => (

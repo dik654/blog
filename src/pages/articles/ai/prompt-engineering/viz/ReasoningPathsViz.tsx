@@ -4,9 +4,9 @@ import { useScenes } from "./usePromptScenes";
 
 const REASONING_SCENES = ["경로 생성", "답 집계", "외부 검증"] as const;
 const REASONING_NOTES = [
-  "같은 질문에서 서로 다른 reasoning path A·B·C를 생성합니다.",
-  "Path 문장을 섞지 않고 최종 answer만 세면 42가 두 표를 얻습니다.",
-  "다수가 고른 42도 식·단위·source span을 외부 verifier가 다시 판정합니다.",
+  "같은 질문에서 서로 다른 reasoning path A·B·C를 만든다.",
+  "Path 문장은 섞지 않고 최종 answer만 세면 42가 두 표를 얻는다.",
+  "다수가 고른 42라도 식·단위·source span을 외부 verifier가 다시 판정한다.",
 ] as const;
 
 export function ReasoningPathsViz() {
@@ -20,9 +20,9 @@ export function ReasoningPathsViz() {
   return (
     <VizFrame
       eyebrow="Animated reasoning paths"
-      title="자연어 풀이와 정답 판정을 같은 것으로 취급하지 않는다"
-      description="여러 reasoning path를 만든 뒤 answer만 집계하고, 마지막에는 별도 verifier가 단위·근거·권한을 검사합니다."
-      note="Agreement는 estimator의 결과이지 correctness certificate가 아닙니다."
+      title="자연어 풀이와 정답 판정은 같은 것이 아니다"
+      description="여러 reasoning path를 만든 뒤 answer만 모으고, 마지막에는 별도 verifier가 단위·근거·권한을 검사한다."
+      note="Agreement는 estimator의 결과일 뿐 correctness certificate가 아니다."
     >
       <div
         id={scenes.playbackId}

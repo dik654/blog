@@ -36,10 +36,10 @@ function shortDecision(entry: BoundaryTrace | undefined): { text: string; color:
 }
 
 const SCENES = [
-  { label: "승인 있음 · 1,200행", summary: `${PATHS[0].result.trace.length}단계 · ${PATHS[0].result.status}`, focus: 0, note: "다섯 단계가 모두 trace에 남습니다. Guardrail이 허용한 뒤 executor가 migration을 실행해 effect receipt fx-9001을 남기고, Verifier가 1,200행과 rollback 시험을 확인해 accepted로 끝납니다." },
-  { label: "승인 없음", summary: `${PATHS[1].result.trace.length}단계 · ${PATHS[1].result.status}`, focus: 1, note: "Guardrail에서 거부되어 세 단계로 끝납니다. effect 시작선을 넘지 않았으므로 executor와 verifier가 trace에 생기지 않고 effectStarted는 false입니다." },
-  { label: "승인 있음 · 1,199행", summary: `${PATHS[2].result.trace.length}단계 · ${PATHS[2].result.status}`, focus: 2, note: "Guardrail은 허용했고 executor도 실행했습니다. 실패는 effect 시작선 뒤 Verifier에서 나옵니다. action은 authorized였지만 결과는 rejected입니다." },
-  { label: "세 경로 비교", summary: "선 앞에서 멈춤 vs 선 뒤에서 불합격", focus: -1, note: "denied는 effect 전에 멈췄고 rejected는 effect 뒤 결과가 기준을 통과하지 못했습니다. 그래서 rejected는 rollback·격리·사람 escalation 같은 복구 상태를 추가로 가져야 합니다." },
+  { label: "승인 있음 · 1,200행", summary: `${PATHS[0].result.trace.length}단계 · ${PATHS[0].result.status}`, focus: 0, note: "다섯 단계가 모두 trace에 남는다. Guardrail이 허용한 뒤 executor가 migration을 실행해 effect receipt fx-9001을 남기고, Verifier가 1,200행과 rollback 시험을 확인해 accepted로 끝난다." },
+  { label: "승인 없음", summary: `${PATHS[1].result.trace.length}단계 · ${PATHS[1].result.status}`, focus: 1, note: "Guardrail에서 거부되어 세 단계로 끝난다. effect 시작선을 넘지 않았으므로 executor와 verifier가 trace에 생기지 않고 effectStarted는 false다." },
+  { label: "승인 있음 · 1,199행", summary: `${PATHS[2].result.trace.length}단계 · ${PATHS[2].result.status}`, focus: 2, note: "Guardrail은 허용했고 executor도 실행했다. 실패는 effect 시작선 뒤의 Verifier에서 나온다. action은 authorized였지만 결과는 rejected다." },
+  { label: "세 경로 비교", summary: "선 앞에서 멈춤 vs 선 뒤에서 불합격", focus: -1, note: "denied는 effect 전에 멈췄고 rejected는 effect 뒤 결과가 기준을 통과하지 못했다. 그래서 rejected는 rollback·격리·사람 escalation 같은 복구 상태를 더 가져야 한다." },
 ] as const;
 
 const GRID = "grid grid-cols-[4.6rem_repeat(3,minmax(0,1fr))_3px_repeat(2,minmax(0,1fr))] items-stretch gap-x-1 sm:grid-cols-[8rem_repeat(3,minmax(0,1fr))_3px_repeat(2,minmax(0,1fr))] sm:gap-x-2";
@@ -49,7 +49,7 @@ export default function ThreePathTraceViz() {
     <SceneShell
       eyebrow="세 fixture의 trace"
       title="같은 요청이 어느 단계에서, effect 시작선의 어느 쪽에서 멈추는가"
-      description="본문 9절의 reference model을 세 입력으로 실행한 trace입니다. 줄 하나가 한 입력이고, 세로 막대가 executor가 실제 변경을 시작하는 effect 시작선입니다."
+      description="본문 9절의 reference model을 세 입력으로 실행한 trace다. 줄 하나가 한 입력이고, 세로 막대는 executor가 실제 변경을 시작하는 effect 시작선이다."
       ariaLabel="accepted, denied, rejected 세 경로의 단계별 trace와 effect 시작선"
       scenes={SCENES}
       render={(active) => {
@@ -57,7 +57,7 @@ export default function ThreePathTraceViz() {
         return (
           <div className="grid min-w-0 gap-3">
             <div className="min-w-0 text-center text-[10px] text-muted-foreground sm:text-xs">
-              {/* 좁은 폭에서도 단계 이름을 자르지 않도록 9px로 줄입니다. */}
+              {/* 좁은 폭에서도 단계 이름을 자르지 않도록 9px로 줄인다. */}
               <div className={GRID}>
                 <span className="text-left">입력</span>
                 {STAGES.slice(0, 3).map((stage) => (

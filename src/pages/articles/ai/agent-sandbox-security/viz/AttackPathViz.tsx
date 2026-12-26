@@ -22,28 +22,28 @@ const SCENES = [
   {
     label: "경로 후보 모으기",
     summary: "P_I = {경로 A, 경로 B}",
-    note: "Signal s에서 impact I까지 갈 수 있는 경로 후보를 모읍니다. Edge e마다 a(e)는 현재 정책에서 가능하면 1, 차단되면 0입니다. 아직 확인 전이라 ?로 둡니다.",
+    note: "Signal s에서 impact I까지 갈 수 있는 경로 후보를 모은다. Edge e마다 현재 정책에서 가능하면 a(e)=1, 차단되면 0인데, 확인하기 전이라 ?로 둔다.",
     gates: [[null, null, null], [null, null]] as const,
     verdict: "아직 판정 전",
   },
   {
     label: "경로 A의 곱",
     summary: "A(p_A) = 1·1·1 = 1",
-    note: "Metadata IP 접근 신호가 있고 token 응답·control-plane write 권한·외부 POST가 모두 가능하면 곱이 1이 되어 credential theft 경로가 완성됩니다.",
+    note: "Metadata IP 접근 신호가 있고 token 응답·control-plane write 권한·외부 POST가 모두 가능하면 곱이 1이 되어 credential theft 경로가 완성된다.",
     gates: [[1, 1, 1], [null, null]] as const,
     verdict: "reachable",
   },
   {
     label: "Metadata route 차단",
     summary: "A(p_A) = 0·1·1 = 0",
-    note: "Edge 하나가 0이면 곱 전체가 0입니다. 곱은 확률이 아니라 0/1 gate의 AND 표기라서, 나머지 두 edge가 열려 있어도 경로 A는 impact까지 이어지지 않습니다.",
+    note: "Edge 하나가 0이면 곱 전체가 0이다. 곱은 확률이 아니라 0/1 gate의 AND 표기라서, 나머지 두 edge가 열려 있어도 경로 A는 impact까지 가지 못한다.",
     gates: [[0, 1, 1], [null, null]] as const,
     verdict: "경로 B 확인 전",
   },
   {
     label: "다른 경로 다시 탐색",
     summary: "A(p_B) = 1·1 = 1 (가정)",
-    note: "Mounted secret을 읽는 다른 경로가 남을 수 있습니다. 여기서는 경로 B의 edge가 모두 열려 있다고 가정했습니다. 완성 경로가 하나라도 있으면 reachable이므로 경로별로 끊고 다시 탐색합니다.",
+    note: "Mounted secret을 읽는 다른 경로가 남을 수 있다. 여기서는 경로 B의 edge가 모두 열려 있다고 가정했다. 완성 경로가 하나라도 있으면 reachable이므로 경로별로 끊고 다시 탐색한다.",
     gates: [[0, 1, 1], [1, 1]] as const,
     verdict: "reachable",
   },
@@ -85,8 +85,8 @@ export default function AttackPathViz() {
   return (
     <SceneShell
       eyebrow="Edge availability AND"
-      title="Edge 하나를 막으면 그 경로는 0이 되지만 다른 경로가 남을 수 있습니다"
-      description="가로줄 하나가 signal s에서 impact I(예: credential theft)까지의 경로입니다. 칸 하나가 edge이고, 오른쪽 끝은 그 경로의 곱 A(p)입니다. 경로 B의 나머지 edge는 본문에 나오지 않아 열려 있다고 가정했습니다."
+      title="Edge 하나를 막으면 그 경로는 0이 되지만 다른 경로가 남을 수 있다"
+      description="가로줄 하나가 signal s에서 impact I(예: credential theft)까지의 경로다. 칸 하나는 edge이고 오른쪽 끝에는 그 경로의 곱 A(p)가 놓인다. 경로 B의 나머지 edge는 본문에 없어 열려 있다고 가정했다."
       ariaLabel="두 공격 경로의 edge availability 곱과 reachable 판정"
       scenes={SCENES}
       render={(active) => {

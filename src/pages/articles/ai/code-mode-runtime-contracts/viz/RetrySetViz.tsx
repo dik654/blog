@@ -21,27 +21,27 @@ const SCENES = [
   {
     label: "Plan 전체",
     summary: "E_plan = #101 … #105",
-    note: "Program이 계획한 외부 write 다섯 개입니다. #103 timeout 뒤 이 다섯을 처음부터 다시 돌리면 이미 끝난 write까지 다시 보내게 됩니다.",
+    note: "Program이 계획한 외부 write 다섯 개다. #103 timeout 뒤에 이 다섯을 처음부터 다시 돌리면 이미 끝난 write까지 다시 보내게 된다.",
   },
   {
-    label: "완료 receipt를 뺍니다",
+    label: "완료 receipt를 뺀다",
     summary: "K = {#101, #102}",
-    note: "#101·#102는 committed receipt(완료를 증명하는 기록)가 있습니다. 이 둘은 blind retry(결과 확인 없는 재실행)에서 빼서 중복 실행을 막습니다.",
+    note: "#101·#102에는 committed receipt(완료를 증명하는 기록)가 있다. 이 둘은 blind retry(결과 확인 없는 재실행)에서 빼 중복 실행을 막는다.",
   },
   {
-    label: "미확정은 따로 둡니다",
+    label: "미확정은 따로 둔다",
     summary: "U = {#103}",
-    note: "#103은 timeout이라 성공 여부를 아직 모릅니다. 실패로 간주해 바로 다시 실행하지 않고, 즉시 retry 대상에서도 뺍니다.",
+    note: "#103은 timeout이라 성공했는지 아직 모른다. 실패로 치고 바로 다시 실행하지 않으며, 즉시 retry 대상에서도 뺀다.",
   },
   {
     label: "남은 것만 retry 후보",
     summary: "E_retry = {#104, #105}",
-    note: "전체 plan에서 K와 U를 빼면 시작하지 않은 #104·#105만 남습니다. 이 둘만 즉시 retry 후보입니다.",
+    note: "전체 plan에서 K와 U를 빼면 시작하지 않은 #104·#105만 남는다. 즉시 retry 후보는 이 둘뿐이다.",
   },
   {
-    label: "#103은 조회 뒤에 정합니다",
+    label: "#103은 조회한 뒤에 정한다",
     summary: "조회 → resume · 필요하면 보상·승인",
-    note: "#103은 provider receipt를 먼저 조회해 조정한 뒤 resume합니다. 필요하면 compensation(되돌리는 동작)이나 human approval로 보냅니다.",
+    note: "#103은 provider receipt를 먼저 조회해 조정한 뒤 resume한다. 필요하면 compensation(되돌리는 동작)이나 human approval로 보낸다.",
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function RetrySetViz() {
   return (
     <SceneShell
       eyebrow="Retry 전에 집합 나누기"
-      title="다섯 write를 세 칸으로 나누면 즉시 다시 보낼 것은 두 개뿐입니다"
-      description="#101·#102 성공, #103 timeout, #104·#105 미시작인 서론의 예를 그대로 씁니다. 각 effect에 조회 가능한 receipt와 idempotency key(같은 요청을 다시 보내도 한 번만 반영되게 하는 key)가 있다고 둡니다."
+      title="다섯 write를 세 칸으로 나누면 즉시 다시 보낼 것은 두 개뿐이다"
+      description="서론의 예(#101·#102 성공, #103 timeout, #104·#105 미시작)를 그대로 쓴다. 각 effect에는 조회할 수 있는 receipt와 idempotency key(같은 요청을 다시 보내도 한 번만 반영되게 하는 key)가 있다고 둔다."
       ariaLabel="계획한 다섯 write를 완료, 미확정, 재시도 후보로 나누는 과정"
       scenes={SCENES}
       render={(active) => (

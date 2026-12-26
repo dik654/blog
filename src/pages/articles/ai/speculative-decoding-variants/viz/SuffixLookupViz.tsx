@@ -25,9 +25,9 @@ const ONE: Row = { window: [0], limit: 2, picks: [1, 4], score: "1.375" };
 const TWO: Row = { window: [9, 0], limit: 4, picks: [1, 4, 2, 4], score: "1.875" };
 
 const SCENES: readonly Scene[] = [
-  { label: "문맥 [99, 9, 0]", summary: "길이 1·2 조회 · 1.875 선택", context: [99, 9, 0], rows: [ONE, TWO], best: 1, note: "문맥 길이가 3이므로 끝에서 길이 1과 2를 조회합니다. 길이가 2이면 한도가 4개로 늘어 후보 넷을 꺼내고, 점수가 큰 이쪽이 남습니다. 일치 길이는 2입니다." },
-  { label: "문맥 [9, 0]", summary: "길이 1만 조회 · 1.375", context: [9, 0], rows: [ONE], best: 0, note: "조회 길이는 문맥 길이보다 짧아야 하므로(match_len<context.size()) 문맥 길이가 2이면 길이 1만 검사합니다. [9, 0] 전체를 조회하지 않아 한도 2개 안에서 후보 [1, 4]만 얻습니다." },
-  { label: "문맥 [0]", summary: "조회 없음 · 후보 없음", context: [0], rows: [], best: -1, note: "문맥 길이가 1이면 그보다 짧은 조회 길이가 없어 반복에 들어가지 않고 후보도 없습니다. 가장 긴 입력 전체를 언제나 조회한다고 설명하면 이 분기를 놓칩니다." },
+  { label: "문맥 [99, 9, 0]", summary: "길이 1·2 조회 · 1.875 선택", context: [99, 9, 0], rows: [ONE, TWO], best: 1, note: "문맥 길이가 3이므로 끝에서 길이 1과 2를 조회한다. 길이가 2이면 한도가 4개로 늘어 후보 넷을 꺼내고, 점수가 큰 이쪽이 남는다. 일치 길이는 2다." },
+  { label: "문맥 [9, 0]", summary: "길이 1만 조회 · 1.375", context: [9, 0], rows: [ONE], best: 0, note: "조회 길이는 문맥 길이보다 짧아야 하므로(match_len<context.size()) 문맥 길이가 2이면 길이 1만 검사한다. [9, 0] 전체를 조회하지 않아 한도 2개 안에서 후보 [1, 4]만 얻는다." },
+  { label: "문맥 [0]", summary: "조회 없음 · 후보 없음", context: [0], rows: [], best: -1, note: "문맥 길이가 1이면 그보다 짧은 조회 길이가 없어 반복에 들어가지 않고 후보도 없다. 가장 긴 입력 전체를 언제나 조회한다고 설명하면 이 분기를 놓친다." },
 ];
 
 const CELL = 36;
@@ -46,9 +46,9 @@ export default function SuffixLookupViz() {
   return (
     <SceneShell
       eyebrow="조회 길이와 후보 한도"
-      title="문맥 끝에서 몇 칸을 조회하느냐가 꺼낼 후보 수를 정합니다"
-      description="숫자는 토큰 ID입니다. R0·A1·B2·X3·Y4이고 9는 기록 앞에 붙인 표시, 99는 일치하지 않는 앞부분을 뜻하는 가정값입니다. 파란 칸이 조회하는 끝부분입니다."
-      note="저장한 글 8개를 넣어 CPU 자료 구조만 실행한 사례이며 모델이나 GPU는 실행하지 않았습니다."
+      title="문맥 끝에서 몇 칸을 조회하느냐가 꺼낼 후보 수를 정한다"
+      description="숫자는 토큰 ID다. R0·A1·B2·X3·Y4이고 9는 기록 앞에 붙인 표시, 99는 일치하지 않는 앞부분을 뜻하는 가정값이다. 파란 칸이 조회하는 끝부분이다."
+      note="저장한 글 8개를 넣어 CPU 자료 구조만 실행한 사례이며 모델이나 GPU는 실행하지 않았다."
       ariaLabel="문맥 길이에 따른 조회 길이와 후보 한도"
       scenes={SCENES}
       render={(active) => {

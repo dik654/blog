@@ -16,19 +16,19 @@ const T2 = 214;
 const T3 = 300;
 
 const SCENES = [
-  { label: "model이 schema를 받습니다", summary: "t1 · gen 1 schema", note: "t1에 model은 auth-lint 1.2.0의 generation 1에서 auth_lint tool schema를 받습니다. 이후 model이 만드는 호출은 이 schema를 기준으로 합니다." },
-  { label: "Reload로 generation 2", summary: "version 문자열은 그대로 1.2.0", note: "t2에 reload가 일어나 executor가 generation 2로 바뀝니다. Version 문자열이 같다고 가정해도 schema와 executor가 같다는 보장은 아닙니다. Generation은 schema와 executor를 한 묶음으로 가리키는 세대 구분이고, 여기서는 reload 전후를 1과 2로 나눴습니다." },
-  { label: "섞이는 경우", summary: "old schema → new executor", note: "t3에 model이 generation 1 schema로 만든 호출을 보냅니다. 이것이 그대로 generation 2 executor에서 실행되면 model이 본 schema와 실제 실행이 어긋납니다." },
-  { label: "막는 방법 ① drain", summary: "gen 1 호출은 gen 1이 끝냄", note: "Drain은 old generation을 바로 내리지 않고, 이미 그 schema로 만든 호출을 old executor가 처리한 뒤 내리는 방식입니다." },
-  { label: "막는 방법 ② stale call 거부", summary: "generation 불일치 → 거부", note: "다른 방법은 호출이 가리키는 generation이 현재와 다르면 stale call로 보고 실행하지 않는 것입니다. 어느 쪽이든 old schema와 new executor가 한 호출에서 섞이지 않게 합니다." },
+  { label: "model이 schema를 받는다", summary: "t1 · gen 1 schema", note: "t1에 model은 auth-lint 1.2.0의 generation 1에서 auth_lint tool schema를 받는다. 이후 model이 만드는 호출은 이 schema가 기준이다." },
+  { label: "Reload로 generation 2", summary: "version 문자열은 그대로 1.2.0", note: "t2에 reload가 일어나 executor가 generation 2로 바뀐다. Version 문자열이 같다고 가정해도 schema와 executor가 같다는 보장은 없다. Generation은 schema와 executor를 한 묶음으로 가리키는 세대 구분이며, 여기서는 reload 전후를 1과 2로 나눴다." },
+  { label: "섞이는 경우", summary: "old schema → new executor", note: "t3에 model이 generation 1 schema로 만든 호출을 보낸다. 이것이 그대로 generation 2 executor에서 실행되면 model이 본 schema와 실제 실행이 어긋난다." },
+  { label: "막는 방법 ① drain", summary: "gen 1 호출은 gen 1이 끝냄", note: "Drain은 old generation을 바로 내리지 않고, 이미 그 schema로 만든 호출을 old executor가 처리한 다음에 내리는 방식이다." },
+  { label: "막는 방법 ② stale call 거부", summary: "generation 불일치 → 거부", note: "다른 방법은 호출이 가리키는 generation이 현재와 다르면 stale call로 보고 실행하지 않는 것이다. 어느 쪽이든 old schema와 new executor가 한 호출에서 섞이지 않게 한다." },
 ] as const;
 
 export default function ReloadGenerationViz() {
   return (
     <PluginSceneShell
       eyebrow="Reload generation"
-      title="Reload 뒤 도착한 호출은 어느 generation의 schema로 만들어졌는가"
-      description="가로축은 시간이고 맨 위 줄은 model, 아래 두 줄은 auth-lint executor의 generation 1과 2입니다. t1·t2·t3 시각과 reload 뒤 version 문자열이 같다는 것은 가정입니다."
+      title="Reload 뒤에 도착한 호출은 어느 generation의 schema로 만들어졌을까"
+      description="가로축은 시간이고 맨 위 줄은 model, 아래 두 줄은 auth-lint executor의 generation 1과 2다. t1·t2·t3 시각과 reload 뒤 version 문자열이 같다는 것은 가정이다."
       ariaLabel="reload 전후 tool schema와 executor generation, stale call 처리"
       scenes={SCENES}
       render={(active) => {

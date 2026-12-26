@@ -7,24 +7,24 @@ import ClawSceneShell from "./ClawSceneShell";
  */
 const SCENES = [
   {
-    label: "초기화를 시작할 때 세대 번호를 붙입니다",
+    label: "초기화를 시작할 때 세대 번호를 붙인다",
     summary: "현재 세대 = 1",
-    note: "initialization generation은 초기화를 새로 시작할 때마다 하나씩 올리는 번호입니다. 1세대가 MCP spawn 같은 외부 작업을 요청하고, 그 요청에는 세대 1이 붙습니다. 그림에는 여러 작업 중 MCP spawn 하나만 그립니다.",
+    note: "initialization generation은 초기화를 새로 시작할 때마다 하나씩 올리는 번호다. 1세대가 MCP spawn 같은 외부 작업을 요청하면 그 요청에 세대 1이 붙는다. 그림에는 여러 작업 가운데 MCP spawn 하나만 그린다.",
   },
   {
-    label: "취소 signal이 1세대를 멈추고 2세대가 시작됩니다",
+    label: "취소 signal이 1세대를 멈추고 2세대가 시작된다",
     summary: "현재 세대 = 2",
-    note: "1세대에서 병렬로 도는 provider 연결·plugin enable·MCP spawn·hook 등록은 같은 취소 signal과 세대 값을 공유하므로, signal 하나로 함께 멈춥니다. 취소 뒤 시작한 2세대가 현재 세대가 됩니다. 1세대가 이미 보낸 요청의 응답은 아직 오는 중일 수 있습니다.",
+    note: "1세대에서 병렬로 도는 provider 연결·plugin enable·MCP spawn·hook 등록은 취소 signal과 세대 값을 함께 쓰므로 signal 하나로 같이 멈춘다. 취소 뒤에 시작한 2세대가 현재 세대가 된다. 1세대가 이미 보낸 요청의 응답은 아직 오는 중일 수 있다.",
   },
   {
-    label: "1세대의 결과가 늦게 도착합니다",
+    label: "1세대의 결과가 늦게 도착한다",
     summary: "결과 세대 1 · 현재 세대 2",
-    note: "이 결과는 이전 실행의 것입니다. 세대를 비교하지 않고 받아들이면 1세대 결과가 2세대 runtime에 섞입니다.",
+    note: "이 결과는 이전 실행의 것이다. 세대를 비교하지 않고 받아들이면 1세대 결과가 2세대 runtime에 섞인다.",
   },
   {
-    label: "세대가 다르면 버리고 같은 세대만 반영합니다",
+    label: "세대가 다르면 버리고 같은 세대만 반영한다",
     summary: "1 ≠ 2 → 버림",
-    note: "결과에 붙은 세대가 현재 세대와 다르면 runtime에 넣지 않고, 2세대 결과만 반영합니다. hardening된 실행기의 목표이며 pinned BootstrapPlan이 이렇게 동작한다는 근거는 아닙니다.",
+    note: "결과에 붙은 세대가 현재 세대와 다르면 runtime에 넣지 않고 2세대 결과만 반영한다. hardening된 실행기의 목표일 뿐, pinned BootstrapPlan이 이렇게 동작한다는 근거는 아니다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export default function InitGenerationViz() {
   return (
     <ClawSceneShell
       eyebrow="Initialization generation"
-      title="늦게 온 이전 실행의 결과는 세대 번호로 걸러냅니다"
-      description="hardening된 실행기를 가정한 그림입니다. 가로는 시간 순서이고 막대 길이와 간격은 가정입니다."
+      title="늦게 온 이전 실행의 결과는 세대 번호로 걸러낸다"
+      description="hardening된 실행기를 가정한 그림이다. 가로는 시간 순서이고 막대 길이와 간격은 가정이다."
       ariaLabel="취소 뒤 늦게 도착한 1세대 결과를 세대 번호로 버리는 과정"
       scenes={SCENES}
       render={(active) => {

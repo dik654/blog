@@ -10,10 +10,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["Chain 과 tree", "Tree attention mask", "한 forward 로 검증", "경로 확정 · 가지 폐기"] as const;
 
 const NOTES = [
-  "Chain draft 는 깊이 2 에 token 2 개를 넣습니다. 폭 (2, 2) 인 tree 는 깊이 1 에 2 개, 깊이 2 에 4 개로 6 개를 넣어 첫 위치의 top-1 이 틀려도 top-2 로 이어집니다.",
-  "Node i 가 node j 를 볼 수 있으면 1 입니다. 자기와 조상만 1 이라 6×6 에 1 이 10 개이고, 같은 6 token 의 causal mask 21 개보다 적습니다. 형제 가지는 서로 가려집니다.",
-  "Target 의 한 forward 가 node 6 개의 logit 을 모두 냅니다. root 의 출력이 A 와 일치하고 A 의 출력이 A2 와 일치하며, A2 의 출력은 자식이 없어 bonus token 이 됩니다.",
-  "확정 경로는 A, A2, bonus 세 token 입니다. B 가지와 A1 의 KV 는 버리고 다음 step 이 덮어씁니다. Chain 이었다면 top-1 인 A1 에서 멈춰 A 와 bonus 두 개만 확정됐을 것입니다.",
+  "Chain draft 는 깊이 2 에 token 2 개를 넣는다. 폭 (2, 2) 인 tree 는 깊이 1 에 2 개, 깊이 2 에 4 개로 6 개를 넣어 첫 위치의 top-1 이 틀려도 top-2 로 이어진다.",
+  "Node i 가 node j 를 볼 수 있으면 1이다. 자기와 조상만 1 이라 6×6 에 1 이 10 개이고, 같은 6 token 의 causal mask 21 개보다 적다. 형제 가지는 서로 가려진다.",
+  "Target 의 한 forward 가 node 6 개의 logit 을 모두 낸다. root 의 출력이 A 와 일치하고 A 의 출력이 A2 와 일치하며, A2 의 출력은 자식이 없어 bonus token 이 된다.",
+  "확정 경로는 A, A2, bonus 세 token 다. B 가지와 A1 의 KV 는 버리고 다음 step 이 덮어쓴다. Chain 이었다면 top-1 인 A1 에서 멈춰 A 와 bonus 두 개만 확정됐을 것이다.",
 ] as const;
 
 type Node = { id: string; label: string; depth: number; parent: string | null; x: number; y: number };
@@ -50,9 +50,9 @@ export default function SpeculativeDecodingVariantsViz() {
   return (
     <VizFrame
       eyebrow="Tree speculation · tree attention verification"
-      title="Tree 의 node 6 개를 조상만 보는 mask 로 한 forward 에 검증하고 경로 하나만 확정합니다"
-      description="왼쪽은 폭 (2, 2) 인 token tree, 오른쪽은 node 사이의 attention mask 입니다. 색이 있는 node 가 target 에 수락된 경로입니다."
-      note="실제 tree 는 수십 node 이고 prefix 의 causal mask 가 앞에 붙습니다. 그림은 tree 부분만 보이고 root 는 마지막 확정 token 입니다."
+      title="Tree 의 node 6 개를 조상만 보는 mask 로 한 forward 에 검증하고 경로 하나만 확정한다"
+      description="왼쪽은 폭 (2, 2) 인 token tree, 오른쪽은 node 사이의 attention mask 다. 색이 있는 node 가 target 에 수락된 경로다."
+      note="실제 tree 는 수십 node 이고 prefix 의 causal mask 가 앞에 붙는다. 그림은 tree 부분만 보이고 root 는 마지막 확정 token 다."
     >
       <div
         id={scenes.playbackId}

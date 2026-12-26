@@ -11,10 +11,10 @@ const GAPS = COUNT - 1;
 const TOTAL = LETTERS + GAPS;
 
 const SCENES = [
-  { label: "PING 32개", summary: `4 × 32 = ${LETTERS}글자`, note: "칸 하나가 PING 한 개입니다. 문자열 부분만 세면 4글자씩 32개라 128글자입니다." },
-  { label: "사이의 공백", summary: `32 − 1 = ${GAPS}개`, note: "공백은 이웃한 두 PING 사이에만 들어갑니다. 칸이 32개면 사이는 31군데라 공백도 31개입니다. 맨 앞과 맨 뒤에는 공백이 없습니다." },
-  { label: "전체 길이", summary: `${LETTERS} + ${GAPS} = ${TOTAL}글자`, note: "문자열 128글자와 공백 31개를 더한 159글자가 요청한 형식의 길이입니다. 개수만이 아니라 문자열과 구분 방식까지 이 수에 들어 있습니다." },
-  { label: "끝에 공백 하나", summary: `${TOTAL} + 1 = ${TOTAL + 1} → 형식 불일치`, note: "PING 개수는 여전히 32개지만 마지막에 공백 하나가 붙으면 160글자가 됩니다. 설명 문장을 덧붙여도 마찬가지로 형식과 달라집니다." },
+  { label: "PING 32개", summary: `4 × 32 = ${LETTERS}글자`, note: "칸 하나가 PING 한 개다. 문자열 부분만 세면 4글자씩 32개라 128글자가 된다." },
+  { label: "사이의 공백", summary: `32 − 1 = ${GAPS}개`, note: "공백은 이웃한 두 PING 사이에만 들어간다. 칸이 32개면 사이는 31군데라 공백도 31개이고, 맨 앞과 맨 뒤에는 공백이 없다." },
+  { label: "전체 길이", summary: `${LETTERS} + ${GAPS} = ${TOTAL}글자`, note: "문자열 128글자와 공백 31개를 더한 159글자가 요청한 형식의 길이다. 개수뿐 아니라 문자열과 구분 방식까지 이 수에 담겨 있다." },
+  { label: "끝에 공백 하나", summary: `${TOTAL} + 1 = ${TOTAL + 1} → 형식 불일치`, note: "PING은 여전히 32개인데 마지막에 공백 하나가 붙으면 160글자가 된다. 설명 문장을 덧붙여도 형식에서 벗어나기는 마찬가지다." },
 ] as const;
 
 const TILE = 11;
@@ -26,8 +26,8 @@ export default function PingCountViz() {
   return (
     <SceneShell
       eyebrow="반복 출력 검산"
-      title="PING 32개 사이에는 공백이 31개뿐입니다"
-      description="한 줄로 이어 쓴 출력을 그렸습니다. 회색 칸이 PING 한 개(4글자), 칸 사이의 파란 눈금이 공백 한 칸, 빨간 눈금은 형식에 없는 추가 글자입니다."
+      title="PING 32개 사이에는 공백이 31개뿐"
+      description="한 줄로 이어 쓴 출력이다. 회색 칸이 PING 한 개(4글자), 칸 사이의 파란 눈금이 공백 한 칸, 빨간 눈금이 형식에 없는 추가 글자다."
       ariaLabel="PING 32개, 공백 31개, 전체 159글자, 끝 공백을 붙이면 160글자"
       scenes={SCENES}
       render={(active) => {

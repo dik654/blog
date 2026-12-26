@@ -17,11 +17,11 @@ const LEFT = 44;
 const TOP = 24;
 
 const NOTES = [
-  "칸 하나는 한 층의 KV head 하나입니다. 숫자 128개가 들어 있고 BF16이면 128 × 2 = 256 byte입니다.",
-  "한 층에는 K head 8칸과 V head 8칸이 있습니다. 16 × 256 = 4,096 byte입니다.",
-  "32개 층을 모두 더하면 4,096 × 32 = 131,072 byte, 곧 128KiB가 token 하나의 BF16 KV입니다.",
-  "칸 수는 그대로 두고 원소 하나를 1 byte로 저장하면 64KiB입니다. 줄어든 것은 칸의 폭이지 칸의 개수가 아닙니다.",
-  "40GiB pool을 128KiB로 나누면 327,680 token, 64KiB로 나누면 655,360 token입니다. scale 같은 부가 저장량은 넣지 않았습니다.",
+  "칸 하나는 한 층의 KV head 하나다. 숫자 128개가 들어 있고 BF16이면 128 × 2 = 256 byte다.",
+  "한 층에는 K head 8칸과 V head 8칸이 있다. 16 × 256 = 4,096 byte다.",
+  "32개 층을 모두 더하면 4,096 × 32 = 131,072 byte, 곧 128KiB가 token 하나의 BF16 KV다.",
+  "칸 수는 그대로 두고 원소 하나를 1 byte로 저장하면 64KiB다. 줄어든 것은 칸의 폭이지 칸의 개수가 아니다.",
+  "40GiB pool을 128KiB로 나누면 327,680 token, 64KiB로 나누면 655,360 token이다. scale 같은 부가 저장량은 넣지 않았다.",
 ] as const;
 
 export default function KvByteLedgerViz() {
@@ -41,9 +41,9 @@ export default function KvByteLedgerViz() {
   return (
     <VizFrame
       eyebrow="Per-token KV bytes"
-      title="token 하나가 남기는 칸의 수는 그대로이고 칸의 폭만 줄어듭니다"
-      description="가로 16칸은 한 층의 K head 8개와 V head 8개, 세로 32줄은 층입니다. 칸의 폭은 원소 하나를 저장하는 byte 수에 비례합니다."
-      note="층 32, KV head 8, head 폭 128은 GQA 모델 형태를 가정한 값입니다. block 빈칸과 scale 저장은 그리지 않았습니다."
+      title="token 하나가 남기는 칸의 수는 그대로이고 칸의 폭만 줄어든다"
+      description="가로 16칸은 한 층의 K head 8개와 V head 8개, 세로 32줄은 층이다. 칸의 폭은 원소 하나를 저장하는 byte 수에 비례한다."
+      note="층 32, KV head 8, head 폭 128은 GQA 모델 형태를 가정한 값이다. block 빈칸과 scale 저장은 그리지 않았다."
     >
       <div
         id={scenes.playbackId}

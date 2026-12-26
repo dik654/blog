@@ -40,21 +40,21 @@ const SCENES: readonly Scene[] = [
     budget: ["P"],
     cache: [{ id: "P", refs: ["R1"] }],
     requests: { R1: "run" },
-    note: "cache에 P가 없어 R1이 사진 P를 통째로 encode합니다. 예산 8,192에서 1,369를 빼 6,823이 남습니다.",
+    note: "cache에 P가 없어 R1이 사진 P를 통째로 encode한다. 예산 8,192에서 1,369를 빼 6,823이 남는다.",
   },
   {
     label: "R2 · P 재사용",
     budget: ["P"],
     cache: [{ id: "P", refs: ["R1", "R2"] }],
     requests: { R1: "run", R2: "run" },
-    note: "R2도 같은 사진 P를 씁니다. 새 블록 없이 P의 참조에 R2만 더하므로 예산은 6,823 그대로입니다.",
+    note: "R2도 같은 사진 P를 쓴다. 새 블록 없이 P의 참조에 R2만 더하므로 예산은 6,823 그대로다.",
   },
   {
     label: "R3~R6 · Q R S T",
     budget: ["P", "Q", "R", "S", "T"],
     cache: [{ id: "P", refs: ["R1", "R2"] }, { id: "Q", refs: ["R3"] }, { id: "R", refs: ["R4"] }, { id: "S", refs: ["R5"] }, { id: "T", refs: ["R6"] }],
     requests: { R1: "run", R2: "run", R3: "run", R4: "run", R5: "run", R6: "run" },
-    note: "서로 다른 사진 네 장을 각각 encode합니다. 블록 다섯 개가 6,845를 쓰고 예산은 1,347 남습니다.",
+    note: "서로 다른 사진 네 장을 각각 encode한다. 블록 다섯 개가 6,845를 쓰고 예산은 1,347 남는다.",
   },
   {
     label: "R7 · U 거부",
@@ -62,14 +62,14 @@ const SCENES: readonly Scene[] = [
     cache: [{ id: "P", refs: ["R1", "R2"] }, { id: "Q", refs: ["R3"] }, { id: "R", refs: ["R4"] }, { id: "S", refs: ["R5"] }, { id: "T", refs: ["R6"] }],
     reject: "U",
     requests: { R1: "run", R2: "run", R3: "run", R4: "run", R5: "run", R6: "run", R7: "wait" },
-    note: "U 하나가 1,369인데 남은 예산은 1,347이라 22가 모자랍니다. 사진 일부만 encode할 수 없으므로 R7은 이번 step에 0 token을 받습니다.",
+    note: "U 하나가 1,369인데 남은 예산은 1,347이라 22가 모자란다. 사진 일부만 encode할 수 없으므로 R7은 이번 step에 0 token을 받는다.",
   },
   {
     label: "다음 step (가정)",
     budget: ["U"],
     cache: [{ id: "Q", refs: ["R3"] }, { id: "R", refs: ["R4"] }, { id: "S", refs: ["R5"] }, { id: "T", refs: ["R6"] }, { id: "U", refs: ["R7"] }],
     requests: { R1: "idle", R2: "idle", R3: "run", R4: "run", R5: "run", R6: "run", R7: "run" },
-    note: "(가정) R1·R2가 P를 다 읽어 참조가 0이 됐다고 둡니다. 예산은 다시 8,192가 되고, cache는 6,845+1,369가 8,192를 넘으므로 참조 0인 P를 지우고 U를 넣습니다.",
+    note: "(가정) R1·R2가 P를 다 읽어 참조가 0이 됐다고 둔다. 예산은 다시 8,192가 되고, cache는 6,845+1,369가 8,192를 넘으므로 참조 0인 P를 지우고 U를 넣는다.",
   },
 ];
 
@@ -124,9 +124,9 @@ export default function EncoderCacheSlotViz() {
   return (
     <VizFrame
       eyebrow="Encoder budget · cache"
-      title="encoder 예산은 사진 한 장을 통째로 빼므로 남은 1,347로는 여섯째 사진을 못 넣습니다"
-      description="두 띠의 전체 폭이 각각 8,192입니다. 블록 하나가 사진 한 장의 embedding 1,369개이고, cache 블록 아래 글자는 그 사진을 참조하는 요청입니다."
-      note="max_num_batched_tokens 8,192와 사진당 1,369는 본문의 가정입니다. 마지막 장면의 참조 해제 시점도 설명용 가정입니다."
+      title="encoder 예산은 사진 한 장을 통째로 빼므로 남은 1,347로는 여섯째 사진을 못 넣는다"
+      description="두 띠의 전체 폭이 각각 8,192다. 블록 하나가 사진 한 장의 embedding 1,369개이고, cache 블록 아래 글자는 그 사진을 참조하는 요청이다."
+      note="max_num_batched_tokens 8,192와 사진당 1,369는 본문의 가정이다. 마지막 장면의 참조 해제 시점도 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

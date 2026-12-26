@@ -19,7 +19,7 @@ const SCENES = [
     kimi: K25,
     qwenTag: "94층 × head 4 × 256 × 2 byte",
     kimiTag: "61층 × 576 × 2 byte",
-    note: "Qwen3-235B-A22B는 94층마다 KV head 4개가 K 128개, V 128개를 남겨 token 하나에 192,512 byte입니다. Kimi K2.5는 61층마다 576개라 70,272 byte로, Qwen이 약 2.7배 큽니다.",
+    note: "Qwen3-235B-A22B는 94층마다 KV head 4개가 K 128개, V 128개를 남겨 token 하나에 192,512 byte다. Kimi K2.5는 61층마다 576개라 70,272 byte로, Qwen이 약 2.7배 크다.",
   },
   {
     label: "TP8, GPU 한 장",
@@ -28,7 +28,7 @@ const SCENES = [
     kimi: K25,
     qwenTag: "head 1개 · 같은 기록 2벌",
     kimiTag: "나눌 head 없음 · 같은 기록 8벌",
-    note: "TP8에서 Qwen은 head 4개를 두 장씩 나눠 들어 장마다 head 하나, 48,128 byte입니다. K2.5는 나눌 head 경계가 없어 70,272 byte가 장마다 그대로 놓입니다. 전체로는 작은 K2.5가 장 단위로는 더 큽니다.",
+    note: "TP8에서 Qwen은 head 4개를 두 장씩 나눠 들어 장마다 head 하나, 48,128 byte다. K2.5는 나눌 head 경계가 없어 70,272 byte가 장마다 그대로 놓인다. 전체로는 작은 K2.5가 장 단위로는 더 크다.",
   },
   {
     label: "DCP를 상한까지",
@@ -37,7 +37,7 @@ const SCENES = [
     kimi: K25_DCP8,
     qwenTag: "DCP ≤ 8 ÷ 4 = 2",
     kimiTag: "DCP ≤ TP 8",
-    note: "DCP 상한은 Qwen이 TP 8을 KV head 4로 나눈 2, K2.5는 TP 크기인 8입니다. Qwen은 같은 기록 2벌을 2로 나눠 24,064 byte, K2.5는 8벌을 8로 나눠 8,784 byte가 됩니다. 복제가 2배뿐이면 되찾는 몫도 2배뿐입니다.",
+    note: "DCP 상한은 Qwen이 TP 8을 KV head 4로 나눈 2, K2.5는 TP 크기인 8이다. Qwen은 같은 기록 2벌을 2로 나눠 24,064 byte, K2.5는 8벌을 8로 나눠 8,784 byte가 된다. 복제가 2배뿐이면 되찾는 몫도 2배뿐이다.",
   },
 ] as const;
 
@@ -65,8 +65,8 @@ export default function GqaVsMlaPerCardViz() {
   return (
     <SceneShell
       eyebrow="GQA와 MLA의 장당 기록"
-      title="token당 기록이 2.7배 큰 GQA 모델이 GPU 한 장에서는 더 작습니다"
-      description="막대는 token 하나가 남기는 KV byte(숫자당 2 byte)이고, 길이는 Qwen 전체 192,512 byte를 기준으로 맞췄습니다. GQA는 query head 여러 개가 KV head 하나를 함께 읽는 구조라 KV head 수만큼은 GPU에 나눌 수 있습니다. 모든 값은 config 숫자로 한 계산입니다(계산)."
+      title="token당 기록이 2.7배 큰 GQA 모델이 GPU 한 장에서는 더 작다"
+      description="막대는 token 하나가 남기는 KV byte(숫자당 2 byte)이고, 길이는 Qwen 전체 192,512 byte를 기준으로 맞췄다. GQA는 query head 여러 개가 KV head 하나를 함께 읽는 구조라 KV head 수만큼은 GPU에 나눌 수 있다. 모든 값은 config 숫자로 한 계산입니다(계산)."
       ariaLabel="Qwen3-235B-A22B와 Kimi K2.5의 token당 KV byte를 모델 전체, TP8 장당, DCP 상한에서 비교"
       scenes={SCENES}
       render={(active) => {

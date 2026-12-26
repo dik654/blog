@@ -29,42 +29,42 @@ const SCENES: readonly Scene[] = [
     fill: 1 / 8,
     mode: "grow",
     stats: { kv: "96 MiB", idx: "12 MiB", lin: "108 MiB", total: "216 MiB" },
-    note: "선형 36층의 상태 108 MiB는 처음부터 다 켜집니다. 희소 12층에는 첫 열의 1/8만 찹니다.",
+    note: "선형 36층의 상태 108 MiB는 처음부터 다 켜진다. 희소 12층에는 첫 열의 1/8만 찬다.",
   },
   {
     label: "32K token",
     fill: 1,
     mode: "grow",
     stats: { kv: "768 MiB", idx: "96 MiB", lin: "108 MiB", total: "972 MiB" },
-    note: "희소 12층에 한 열(32,768 token)이 찼습니다. 선형 칸은 4K일 때와 똑같습니다.",
+    note: "희소 12층에 한 열(32,768 token)이 찼다. 선형 칸은 4K일 때와 똑같다.",
   },
   {
     label: "262K token",
     fill: 8,
     mode: "grow",
     stats: { kv: "6 GiB", idx: "0.75 GiB", lin: "108 MiB", total: "약 6.9 GiB" },
-    note: "여덟 열이 모두 찼습니다. 자라는 것은 희소 층의 K/V와 indexer뿐이고, 선형 상태는 여전히 108 MiB입니다.",
+    note: "여덟 열이 모두 찼다. 자라는 것은 희소 층의 K/V와 indexer뿐이고, 선형 상태는 여전히 108 MiB다.",
   },
   {
     label: "token 하나의 몫",
     fill: 8,
     mode: "token",
     stats: { kv: "24,576 B", idx: "3,072 B", lin: "0 B", total: "27 KiB / token" },
-    note: "token 하나는 희소 12층마다 K·V 2종 × KV head 2 × 256값 × 2 B를 남깁니다. 12층 × 2,048 B = 24,576 B입니다. indexer는 12층 × 128값 × 2 B = 3,072 B입니다.",
+    note: "token 하나는 희소 12층마다 K·V 2종 × KV head 2 × 256값 × 2 B를 남긴다. 12층 × 2,048 B = 24,576 B. indexer는 12층 × 128값 × 2 B = 3,072 B다.",
   },
   {
     label: "Qwen3.6과 비교",
     fill: 8,
     mode: "compare",
     stats: { kv: "6 vs 16 GiB", idx: "0.75 vs 0", lin: "108 vs 144 MiB", total: "6.9 vs 16.1 GiB" },
-    note: "같은 262K에서 Qwen3.6-27B는 token당 64 KiB라 K/V가 16 GiB입니다. 희소 층이 12개로 줄고 KV head가 2개라 Flash-Next는 절반 아래입니다.",
+    note: "같은 262K에서 Qwen3.6-27B는 token당 64 KiB라 K/V가 16 GiB다. Flash-Next는 희소 층이 12개로 줄고 KV head가 2개라 절반 아래다.",
   },
   {
     label: "짧은 상태",
     fill: 8,
     mode: "short",
     stats: { kv: "6 GiB", idx: "0.75 GiB", lin: "108 MiB", total: "+ 수백 KiB" },
-    note: "2번 층의 확장 convolution은 9 token, n-gram 조회는 직전 2개 token id를 기억합니다. 크기는 작지만 요청을 다른 장비로 옮길 때 같이 옮겨야 합니다.",
+    note: "2번 층의 확장 convolution은 9 token, n-gram 조회는 직전 2개 token id를 기억한다. 크기는 작지만 요청을 다른 장비로 옮길 때 같이 옮겨야 한다.",
   },
 ];
 
@@ -107,7 +107,7 @@ function CompareRuler() {
       <p className="text-[11px] text-muted-foreground">한 칸 = 1 GiB · 262K token 요청 하나</p>
       {row("Flash-Next", 6, 1, IDX)}
       {row("Qwen3.6-27B", 16, 0, IDX)}
-      <p className="text-[11px] text-muted-foreground">Flash-Next의 하늘색 1칸은 indexer 0.75 GiB입니다. 선형 상태 108·144 MiB는 1칸 아래라 그리지 않았습니다.</p>
+      <p className="text-[11px] text-muted-foreground">Flash-Next의 하늘색 1칸은 indexer 0.75 GiB다. 선형 상태 108·144 MiB는 1칸 아래라 그리지 않았다.</p>
     </div>
   );
 }
@@ -120,9 +120,9 @@ export default function RequestStateLayerGridViz() {
   return (
     <VizFrame
       eyebrow="Request state"
-      title="요청이 길어질 때 자라는 칸은 희소 12층뿐입니다"
-      description="행은 4층 묶음 12개입니다. 보라 칸 세 개는 선형 층의 고정 상태, 오른쪽 띠는 희소 층의 K/V(주황)와 indexer(하늘)입니다. 띠의 한 열은 32,768 token입니다."
-      note="BF16 K/V·indexer와 FP32 선형 상태의 논리 크기입니다. 블록 할당·병렬 분할·실행 버퍼는 넣지 않았습니다."
+      title="요청이 길어질 때 자라는 칸은 희소 12층뿐이다"
+      description="행은 4층 묶음 12개다. 보라 칸 세 개는 선형 층의 고정 상태, 오른쪽 띠는 희소 층의 K/V(주황)와 indexer(하늘)이며, 띠의 한 열은 32,768 token이다."
+      note="BF16 K/V·indexer와 FP32 선형 상태의 논리 크기다. 블록 할당·병렬 분할·실행 버퍼는 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

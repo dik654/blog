@@ -25,7 +25,7 @@ const SCENES: readonly Scene[] = [
     items: 31,
     marks: ["wait", "wait", "wait", "wait"],
     passes: false,
-    note: "(가정) 생성된 결과에 PING이 31개 들어 있습니다. 검사를 통과하기 전이므로 passes는 처음부터 false입니다. 모델이 끝났다고 말해도 이 값은 바뀌지 않습니다.",
+    note: "(가정) 생성된 결과에 PING이 31개 들어 있다. 검사를 통과하기 전이라 passes는 처음부터 false이고, 모델이 끝났다고 말해도 이 값은 바뀌지 않는다.",
   },
   {
     label: "독립 검사",
@@ -33,7 +33,7 @@ const SCENES: readonly Scene[] = [
     items: 31,
     marks: ["bad", "ok", "bad", "ok"],
     passes: false,
-    note: "개수는 31이라 실패입니다. 공백은 31 − 1 = 30개라 같은 원인으로 어긋납니다. 각 항목이 PING인지와 추가 설명이 없는지는 통과합니다.",
+    note: "개수는 31이라 실패다. 공백도 31 − 1 = 30개이니 같은 원인으로 어긋난다. 각 항목이 PING인지, 추가 설명이 없는지는 통과한다.",
   },
   {
     label: "실패한 부분만 수정",
@@ -41,7 +41,7 @@ const SCENES: readonly Scene[] = [
     items: 32,
     marks: ["wait", "wait", "wait", "wait"],
     passes: false,
-    note: "(가정) 전체를 다시 생성하지 않고 끝에 공백 하나와 PING 하나를 더합니다. 앞의 31개는 그대로 둡니다. 고친 직후에도 다시 검사하기 전이라 passes는 false입니다.",
+    note: "(가정) 전체를 다시 만들지 않고 끝에 공백 하나와 PING 하나를 더하며, 앞의 31개는 그대로 둔다. 고친 직후라도 다시 검사하기 전이라 passes는 false다.",
   },
   {
     label: "네 조건 다시 검사",
@@ -49,7 +49,7 @@ const SCENES: readonly Scene[] = [
     items: 32,
     marks: ["ok", "ok", "ok", "ok"],
     passes: true,
-    note: "고친 개수 조건뿐 아니라 이미 통과했던 문자열·추가 설명 조건도 다시 확인합니다. 네 조건이 모두 맞아야 passes가 true가 됩니다.",
+    note: "고친 개수 조건뿐 아니라 이미 통과했던 문자열·추가 설명 조건도 다시 확인한다. 네 조건이 모두 맞아야 passes가 true가 된다.",
   },
 ];
 
@@ -64,8 +64,8 @@ export default function RepairCheckViz() {
   return (
     <SceneShell
       eyebrow="검사와 부분 수정"
-      title="31개짜리 결과는 한 칸만 고치고 네 조건을 다시 봅니다"
-      description="위 줄은 출력의 PING 칸(파란 칸은 이번에 더한 칸)이고, 아래 네 줄이 독립 검사 결과입니다. passes는 검사 상태를 남기는 값입니다."
+      title="31개짜리 결과는 한 칸만 고치고 네 조건을 다시 본다"
+      description="위 줄은 출력의 PING 칸(파란 칸은 이번에 더한 칸)이고 아래 네 줄이 독립 검사 결과다. passes는 검사 상태를 남기는 값이다."
       ariaLabel="PING 31개 결과가 개수와 공백 검사에서 실패하고 한 칸을 더한 뒤 네 조건을 다시 통과하는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -34,10 +34,10 @@ const ROWS = [
 ] as const;
 
 const SCENE_NOTES = [
-  `1K에서는 Qwen3.6-35B-A3B의 요약 행렬 ${fmt(QWEN_FIXED)}이 길이 비례 몫 ${fmt(QWEN_PER_TOKEN * 1024)}보다 큽니다. 두 몫은 ${fmt(QWEN_FIXED)} ÷ ${QWEN_PER_TOKEN.toLocaleString("en-US")} B ≈ ${Math.round(QWEN_FIXED / QWEN_PER_TOKEN).toLocaleString("en-US")} token에서 같아집니다. gpt-oss-120b의 창 층은 128 token에서 이미 멈춰 ${fmt(OSS_WINDOW)}입니다.`,
-  "문맥이 8배가 되면 길이 비례 몫도 8배가 됩니다. 요약 행렬과 창 층의 몫은 그대로라 비율만 줄어듭니다.",
-  "32K에서 Qwen3.6-35B-A3B도 기록의 90% 넘게가 길이 비례 몫입니다.",
-  `128K에서 Qwen3.6-35B-A3B는 ${fmt(QWEN_PER_TOKEN * 131072)} + ${fmt(QWEN_FIXED)}, gpt-oss-120b는 ${fmt(OSS_PER_TOKEN * 131072)} + ${fmt(OSS_WINDOW)}입니다. 고정 몫은 거의 보이지 않습니다. gpt-oss-120b의 창 몫이 이렇게 멈추는 것은 엔진이 창 밖 block을 돌려줄 때이고, 돌려주지 않으면 에이전트 하나가 9.7GB입니다.`,
+  `1K에서는 Qwen3.6-35B-A3B의 요약 행렬 ${fmt(QWEN_FIXED)}이 길이 비례 몫 ${fmt(QWEN_PER_TOKEN * 1024)}보다 크다. 두 몫은 ${fmt(QWEN_FIXED)} ÷ ${QWEN_PER_TOKEN.toLocaleString("en-US")} B ≈ ${Math.round(QWEN_FIXED / QWEN_PER_TOKEN).toLocaleString("en-US")} token에서 같아진다. gpt-oss-120b의 창 층은 128 token에서 이미 멈춰 ${fmt(OSS_WINDOW)}다.`,
+  "문맥이 8배가 되면 길이 비례 몫도 8배가 된다. 요약 행렬과 창 층의 몫은 그대로라 비율만 줄어든다.",
+  "32K에서 Qwen3.6-35B-A3B도 기록의 90% 넘게가 길이 비례 몫이다.",
+  `128K에서 Qwen3.6-35B-A3B는 ${fmt(QWEN_PER_TOKEN * 131072)} + ${fmt(QWEN_FIXED)}, gpt-oss-120b는 ${fmt(OSS_PER_TOKEN * 131072)} + ${fmt(OSS_WINDOW)}다. 고정 몫은 거의 보이지 않는다. gpt-oss-120b의 창 몫이 이렇게 멈추는 것은 엔진이 창 밖 block을 돌려줄 때이고, 돌려주지 않으면 에이전트 하나가 9.7GB다.`,
 ] as const;
 
 const SCENES = CONTEXTS.map((c, i) => ({
@@ -53,9 +53,9 @@ export default function ContextShareViz() {
   return (
     <SceneShell
       eyebrow="Fixed state vs growing KV"
-      title="문맥이 길어질수록 고정 몫은 기록에서 사라져 갑니다"
-      description="막대 하나가 그 길이의 문맥을 붙잡은 에이전트 하나의 기록 전체(100%)입니다. 파란 부분은 문맥 길이에 비례해 자라는 몫, 주황 부분은 길이와 무관한 몫입니다."
-      note="BF16 KV, FP32 요약 행렬 기준의 논리 크기입니다. gpt-oss-120b의 창 몫이 4.7MB에서 멈추는 것은 엔진이 창 밖 block을 돌려줄 때입니다. 1K는 1,024 token입니다."
+      title="문맥이 길어질수록 고정 몫은 기록에서 사라져 간다"
+      description="막대 하나가 그 길이의 문맥을 붙잡은 에이전트 하나의 기록 전체(100%)다. 파란 부분은 문맥 길이에 비례해 자라는 몫, 주황 부분은 길이와 무관한 몫이다."
+      note="BF16 KV, FP32 요약 행렬 기준의 논리 크기다. gpt-oss-120b의 창 몫이 4.7MB에서 멈추는 것은 엔진이 창 밖 block을 돌려줄 때다. 1K는 1,024 token이다."
       ariaLabel="문맥 길이에 따라 길이 비례 몫과 고정 몫이 기록에서 차지하는 비율"
       scenes={SCENES}
       render={(active) => {

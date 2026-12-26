@@ -16,21 +16,21 @@ const BRANCHES: readonly { key: string; label: string; setting: string; agents: 
     label: "기본값",
     setting: "Project instructions = 기본값",
     agents: "skip",
-    note: "기본값에서는 working directory 위에 CLAUDE.md나 CLAUDE.local.md가 있으면 그것을 읽고 AGENTS.md는 생략합니다. 그래서 같은 directory에 둘이 있어도 AGENTS.md는 context에 들어오지 않습니다.",
+    note: "기본값에서는 working directory 위에 CLAUDE.md나 CLAUDE.local.md가 있으면 그것을 읽고 AGENTS.md는 생략한다. 그래서 같은 directory에 둘이 있어도 AGENTS.md는 context에 들어오지 않는다.",
   },
   {
     key: "both",
     label: "둘 다 읽기 설정",
     setting: "Project instructions = claude-md-and-agents-md",
     agents: "direct",
-    note: "Project instructions를 claude-md-and-agents-md로 정하면 CLAUDE.md와 AGENTS.md를 함께 project instruction으로 읽습니다.",
+    note: "Project instructions를 claude-md-and-agents-md로 정해 두면 CLAUDE.md와 AGENTS.md를 모두 project instruction으로 읽는다.",
   },
   {
     key: "import",
     label: "@AGENTS.md import",
     setting: "기본값 + CLAUDE.md 안에 @AGENTS.md",
     agents: "import",
-    note: "설정을 기본값으로 두더라도 CLAUDE.md에서 @AGENTS.md를 import하면 AGENTS.md 내용이 CLAUDE.md를 거쳐 함께 들어옵니다.",
+    note: "설정을 기본값으로 두더라도 CLAUDE.md에서 @AGENTS.md를 import하면 AGENTS.md 내용이 CLAUDE.md를 거쳐 함께 들어온다.",
   },
 ];
 
@@ -80,8 +80,8 @@ export default function AgentsMdBranchViz() {
     <VizFrame
       eyebrow="AGENTS.md 선택"
       title="같은 directory의 CLAUDE.md와 AGENTS.md 중 무엇이 들어오는가"
-      description="Claude Code v2.1.277 이상에서 한 directory에 두 파일이 함께 있을 때 설정에 따라 세 갈래로 나뉩니다. Import는 CLAUDE.md 안에 @경로를 적어 그 파일 내용을 함께 불러오는 방법입니다."
-      note="Instruction에 어떤 파일이 들어오든 permission이 바뀌지는 않습니다. 실제 선택은 사용 중인 client version과 설정에서 확인합니다."
+      description="Claude Code v2.1.277 이상에서 한 directory에 두 파일이 함께 있으면 설정에 따라 세 갈래로 나뉜다. Import는 CLAUDE.md 안에 @경로를 적어 그 파일 내용까지 불러오는 방법이다."
+      note="Instruction에 어떤 파일이 들어오든 permission은 바뀌지 않는다. 실제 선택은 사용 중인 client version과 설정에서 확인한다."
     >
       <div
         id={scenes.playbackId}

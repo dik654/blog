@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 주인공은 요청 하나(속이 빈 분홍 원, C0·R0)이고 글의 요청 A다. 기록은 35 → 38 → 49개로 늘어난다.
  * 숫자는 모두 글의 설명용 가정(B=16, 순서표 [7,2,9], P5, 위치 34·37, 빈칸 13 등)이거나 글에 적힌 논문 보고값이다.
  */
-const ZOOM = { path: ["2권", "KV 자리", "블록 나눔"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["2권", "KV 자리", "블록 나눔"], origin: { x: 222, y: 99 } } as const;
 type Tone = ShortNode["tone"];
 const N = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");

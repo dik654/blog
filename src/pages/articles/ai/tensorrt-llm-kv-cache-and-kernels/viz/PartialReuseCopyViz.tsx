@@ -36,7 +36,7 @@ const SCENES: readonly Scene[] = [
     trtTitle: "TensorRT-LLM · block 32칸",
     trtCount: "—",
     vllmCount: "—",
-    note: "테두리 칸 52개가 이전 요청과 같은 앞부분입니다. 같은 52칸을 위는 32칸 block 두 개로, 아래는 16칸 block 네 개로 나눠 봅니다.",
+    note: "테두리 칸 52개가 이전 요청과 같은 앞부분이다. 같은 52칸을 위는 32칸 block 두 개로, 아래는 16칸 block 네 개로 나눠 본다.",
   },
   {
     label: "TRT · 정확 일치 32",
@@ -46,7 +46,7 @@ const SCENES: readonly Scene[] = [
     trtTitle: "TensorRT-LLM · block 32칸",
     trtCount: "적중 32",
     vllmCount: "—",
-    note: "첫 block 32칸은 이전 요청의 block과 전부 같아 radix tree에서 그대로 찾습니다. 둘째 block은 32칸 중 앞 20칸만 같아 정확 일치가 없습니다.",
+    note: "첫 block 32칸은 이전 요청의 block과 전부 같아 radix tree에서 그대로 찾는다. 둘째 block은 32칸 중 앞 20칸만 같아 정확 일치가 없다.",
   },
   {
     label: "TRT · 20칸 복사",
@@ -56,7 +56,7 @@ const SCENES: readonly Scene[] = [
     trtTitle: "TensorRT-LLM · block 32칸",
     trtCount: "적중 32 + 복사 20 = 52",
     vllmCount: "—",
-    note: "앞부분만 같은 block을 찾아 그 20칸을 새 block에 복사하고 이어 씁니다. 원래 block을 다른 요청이 쓰는 중이어도 복사본이라 건드리지 않습니다.",
+    note: "앞부분만 같은 block을 찾아 그 20칸을 새 block에 복사하고 이어 쓴다. 원래 block을 다른 요청이 쓰는 중이어도 복사본이라 건드리지 않는다.",
   },
   {
     label: "vLLM · 48 + 재계산 4",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     trtTitle: "TensorRT-LLM · block 32칸",
     trtCount: "적중 32 + 복사 20 = 52",
     vllmCount: "적중 48 · 재계산 4",
-    note: "vLLM 기본 경로는 다 찬 16칸 block만 hash로 찾습니다. 16·32·48까지 세 block이 적중하고 넷째 block의 4칸은 다시 계산합니다.",
+    note: "vLLM 기본 경로는 다 찬 16칸 block만 hash로 찾는다. 16·32·48까지 세 block이 적중하고 넷째 block의 4칸은 다시 계산한다.",
   },
   {
     label: "32칸 block · 복사 없음",
@@ -76,7 +76,7 @@ const SCENES: readonly Scene[] = [
     trtTitle: "block 32칸 · 부분 재사용 끔",
     trtCount: "적중 32 · 재계산 20",
     vllmCount: "적중 48 · 재계산 4",
-    note: "block이 32칸인데 부분 재사용이 없다면 첫 block 32칸만 적중하고 같은 20칸도 다시 계산합니다. block이 클수록 버려지는 일치 칸이 늘어납니다.",
+    note: "block이 32칸인데 부분 재사용이 없다면 첫 block 32칸만 적중하고 같은 20칸도 다시 계산한다. block이 클수록 버려지는 일치 칸이 늘어나는 셈이다.",
   },
 ];
 
@@ -121,9 +121,9 @@ export default function PartialReuseCopyViz() {
   return (
     <VizFrame
       eyebrow="Partial block reuse"
-      title="block 안의 20칸 일치는 복사해야 살아남습니다"
-      description="칸 하나가 token 하나이고, 한 줄은 32 token입니다. 파랑은 block째 찾은 칸, 청록은 복사한 칸, 주황은 다시 계산할 칸입니다."
-      note="52 token 일치는 본문의 가정입니다. 부분 재사용과 복사는 enable_partial_reuse·copy_on_partial_reuse 기본값(둘 다 켜짐)일 때의 동작입니다."
+      title="block 안의 20칸 일치는 복사해야 살아남는다"
+      description="칸 하나가 token 하나이고, 한 줄은 32 token이다. 파랑은 block째 찾은 칸, 청록은 복사한 칸, 주황은 다시 계산할 칸을 뜻한다."
+      note="52 token 일치는 본문의 가정이다. 부분 재사용과 복사는 enable_partial_reuse·copy_on_partial_reuse 기본값(둘 다 켜짐)일 때의 동작이다."
     >
       <div
         id={scenes.playbackId}

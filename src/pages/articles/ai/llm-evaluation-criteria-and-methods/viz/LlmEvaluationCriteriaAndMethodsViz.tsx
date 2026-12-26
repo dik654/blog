@@ -11,10 +11,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["출력 5개", "실행 판정", "의미 거리", "신호 충돌"] as const;
 
 const NOTES = [
-  "코드 생성 문제 하나에서 나온 출력 다섯 개를 아직 채점하지 않은 상태입니다.",
-  "직접 실행하면 O1·O2·O5가 통과합니다. 실행 통과율은 3/5=0.60입니다.",
-  "같은 출력을 참조 답과의 임베딩 유사도로 재면 0부터 1 사이의 연속값이 나옵니다.",
-  "O2는 실행에 성공했지만 0.55이고, O3는 실패했지만 0.85입니다. 두 지표가 다른 질문에 답합니다.",
+  "코드 생성 문제 하나에서 나온 출력 다섯 개, 아직 채점 전이다.",
+  "직접 실행하면 O1·O2·O5가 통과해 실행 통과율은 3/5=0.60이다.",
+  "같은 출력을 참조 답과의 임베딩 유사도로 재면 0부터 1 사이의 연속값이 나온다.",
+  "O2는 실행에 성공했는데 0.55이고, O3는 실패했는데 0.85다. 두 지표는 서로 다른 질문에 답한다.",
 ] as const;
 
 type Candidate = { id: string; pass: boolean; sem: number };
@@ -39,9 +39,9 @@ export default function LlmEvaluationCriteriaAndMethodsViz() {
   return (
     <VizFrame
       eyebrow="Functional correctness · semantic similarity evaluation"
-      title="같은 output 5개를 실행 결과와 임베딩 거리로 각각 재면 순위가 갈립니다"
-      description="위 행은 output, 가운데 행은 functional correctness(pass/fail), 아래 행은 semantic similarity(임베딩 유사도)입니다."
-      note="실제로는 model 이 수십~수백 개 sample 을 내고 pass@k 는 k 개 중 하나라도 통과하면 성공으로 셉니다. 그림은 5개로 단순화했습니다."
+      title="같은 output 5개를 실행 결과와 임베딩 거리로 각각 재면 순위가 갈린다"
+      description="위 행은 output, 가운데 행은 functional correctness(pass/fail), 아래 행은 semantic similarity(임베딩 유사도)다."
+      note="실제로는 model 이 sample 을 수십~수백 개 내고, pass@k 는 k 개 중 하나라도 통과하면 성공으로 센다. 그림은 5개로 단순화했다."
     >
       <div
         id={scenes.playbackId}
@@ -146,7 +146,7 @@ export default function LlmEvaluationCriteriaAndMethodsViz() {
                   ? `pass@1 = 3/5 = ${PASS_AT_1.toFixed(2)}`
                   : scene === 2
                     ? `평균 semantic 유사도 ≈ ${AVG_SEM.toFixed(2)}`
-                    : "O2: PASS·0.55 · O3: FAIL·0.85 — 두 metric 의 순위가 엇갈립니다"}
+                    : "O2: PASS·0.55 · O3: FAIL·0.85 — 두 metric 의 순위가 엇갈린다"}
             </p>
           </div>
           <p className="mt-4 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">

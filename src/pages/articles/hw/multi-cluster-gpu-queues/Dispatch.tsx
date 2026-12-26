@@ -1,6 +1,8 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { MULTIKUEUE_INCREMENTAL_SHORT } from "./viz/incremental.shorts";
+import { MULTIKUEUE_DISPATCH_SHORT } from "./viz/dispatch.shorts";
+import { MULTIKUEUE_ROLES_SHORT } from "./viz/roles.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -11,6 +13,7 @@ export default function Dispatch() {
     <>
       <section id="roles" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 관리 클러스터는 연결과 동기화를, 작업 클러스터는 실제 실행을 맡는다</h2>
+        <ShortExplainer spec={MULTIKUEUE_ROLES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             MultiKueue 문서는 두 역할을 나눈다. 관리 클러스터는 작업 클러스터들과의 연결을 유지하고, 원격 Workload와 Job을 만들고 지켜보면서 로컬 객체와 상태를 맞춘다. 작업 클러스터는 독립된 Kueue 클러스터로서, 관리 쪽 컨트롤러가 만들고 지우는 객체를 받는다.
@@ -26,6 +29,7 @@ export default function Dispatch() {
 
       <section id="trace" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 한 Job의 여정: 복사, 먼저 수락, 삭제, 실행</h2>
+        <ShortExplainer spec={MULTIKUEUE_DISPATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             문서에 적힌 순서는 이렇다. 먼저 Job의 Workload가 관리 클러스터에서 할당량을 예약한다. 이어 dispatcher가 작업 클러스터를 지명해 Workload를 복사하고, 먼저 수락한 작업 클러스터가 이기면 그 이름이 기록되고 나머지 복사본은 지워진다.
@@ -76,6 +80,7 @@ export default function Dispatch() {
 
       <section id="modes" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 한꺼번에 보낼지 묶음으로 보낼지는 dispatcher가 정한다</h2>
+        <ShortExplainer spec={MULTIKUEUE_INCREMENTAL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             기본 방식인 AllAtOnce는 할당량 예약을 받자마자 모든 작업 클러스터에 복사한다. 가장 빨리 수락하는 곳을 찾을 수 있는 대신 복사본이 클러스터 수만큼 만들어지고, 작업 클러스터가 아주 많으면 대기열 객체도 그만큼 늘어난다.
@@ -87,7 +92,6 @@ export default function Dispatch() {
             External은 외부 컨트롤러가 지명할 곳을 직접 적는 방식이다. 세 방식의 비용은 시작이 늦어지는 시간과 복사본 수를 맞바꾸는 데서 나오며, 늦어지는 시간은 아래 식으로 센다.
           </p>
         </div>
-        <ShortExplainer spec={MULTIKUEUE_INCREMENTAL_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · Incremental의 최대 지연"
           question="작업 클러스터가 6곳이고 자리가 있는 곳이 목록의 여섯 번째일 때 stepSize가 3과 1이면 지연은 얼마일까?"

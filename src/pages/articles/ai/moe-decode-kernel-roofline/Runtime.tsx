@@ -1,5 +1,7 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
 import AmdahlSplitViz from "./viz/AmdahlSplitViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RUNTIME_HEAD_SHORT } from "./viz/sections.shorts";
 
 const patches = [
   ["CUDA Graph", "반복 decode 경로의 CPU launch overhead를 줄인다"],
@@ -23,21 +25,20 @@ export default function Runtime() {
         kernel이 빨라지면 runtime이 다음 병목이 된다
       </h2>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
+        <div className="not-prose mb-8">
+          <ShortExplainer spec={RUNTIME_HEAD_SHORT} />
+        </div>
         <p className="leading-7">
-          한 forward가 수백 개의 작은 kernel로 갈라지면 각 kernel은 peak bandwidth에 도달하기 전에 끝난다. activation은 kernel 경계마다 HBM을
-          왕복한다. MTP로 draft depth가 늘면 GPU 계산 외에 scheduler와 CPU synchronization도 더 자주 드러난다. 따라서 end-to-end 결과는
-          GEMM µs의 합으로 예측할 수 없다.
+          한 forward가 작은 kernel 수백 개로 갈라지면 각 kernel은 peak bandwidth에 닿기도 전에 끝나고, activation은 kernel 경계마다 HBM을 왕복한다. 게다가 MTP로 draft depth가 늘면 GPU 계산 말고도 scheduler와 CPU synchronization 비용이 더 자주 드러난다. GEMM µs를 더하는 것만으로는 end-to-end 결과를 내다볼 수 없는 이유다.
         </p>
         <div className="not-prose my-6">
           <AmdahlSplitViz />
         </div>
         <ExplainedFormula
-          question="한 kernel을 크게 가속했는데도 전체 forward가 조금만 빨라질 수 있는 이유는 무엇인가?"
+          question="kernel 하나를 크게 가속했는데 전체 forward는 왜 조금만 빨라질까?"
           idea={
             <p>
-              전체 시간에서 그 kernel이 차지하던 비율만 가속의 혜택을 받습니다.
-              나머지 launch·collective·sampling·동기화 시간은 그대로 남고, 개선
-              뒤에는 그 구간이 새 병목으로 드러납니다.
+              가속의 혜택은 전체 시간에서 그 kernel이 차지하던 비율만큼만 돌아온다. 나머지 launch·collective·sampling·동기화 시간은 그대로 남아서, 개선하고 나면 그 구간이 새 병목으로 드러난다.
             </p>
           }
           formula={String.raw`S_{\mathrm{total}}=\frac{1}{(1-f)+\frac{f}{S_{\mathrm{local}}}}`}
@@ -48,16 +49,16 @@ export default function Runtime() {
             { expression: String.raw`\frac{1}{(1-f)+\frac{f}{S_{\mathrm{local}}}}`, annotation: ["원래 시간 1을 새 시간으로 나눈 전체 speedup","1 / (0.6 + 0.1) ≈ 1.43배"] },
           ]}
           terms={[
-            { symbol: "f", name: "개선 대상 비율", description: "기존 전체 시간 중 개선할 구간이 차지하는 0에서 1 사이의 비율입니다." },
-            { symbol: "S_{\\mathrm{local}}", name: "local speedup", description: "개선 대상 구간만 몇 배 빨라졌는지를 나타냅니다." },
-            { symbol: "S_{\\mathrm{total}}", name: "전체 speedup", description: "전체 요청 또는 forward가 최대로 빨라지는 배수입니다." },
+            { symbol: "f", name: "개선 대상 비율", description: "기존 전체 시간 중 개선할 구간이 차지하는 0에서 1 사이의 비율이다." },
+            { symbol: "S_{\\mathrm{local}}", name: "local speedup", description: "개선 대상 구간만 몇 배 빨라졌는지를 나타낸다." },
+            { symbol: "S_{\\mathrm{total}}", name: "전체 speedup", description: "전체 요청 또는 forward가 최대로 빨라지는 배수다." },
           ]}
           assumptions={[
-            "비교 전후 workload와 측정 경계가 같습니다.",
-            "개선하지 않은 구간의 시간이 우선 그대로라고 가정합니다.",
-            "병렬 overlap과 개선으로 생기는 추가 비용은 별도 profile로 확인합니다.",
+            "비교 전후 workload와 측정 경계가 같다.",
+            "개선하지 않은 구간의 시간이 우선 그대로라고 가정한다.",
+            "병렬 overlap과 개선으로 생기는 추가 비용은 따로 profile로 확인한다.",
           ]}
-          interpretation="기존 시간의 40%인 kernel을 4배 빠르게 해도 전체 speedup은 1/(0.6+0.4/4)≈1.43배입니다. 따라서 kernel 최적화 뒤에는 반드시 전체 trace를 다시 측정해야 합니다."
+          interpretation="기존 시간의 40%인 kernel을 4배 빠르게 해도 전체 speedup은 1/(0.6+0.4/4)≈1.43배다. 그러니 kernel을 최적화한 뒤에는 반드시 전체 trace를 다시 재야 한다."
         />
         <div className="not-prose my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {patches.map(([name, purpose]) => (

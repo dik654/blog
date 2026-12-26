@@ -18,7 +18,7 @@ const WC = (role: string, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id
 export const MULTIKUEUE_DISPATCH_SHORT: ShortExplainerSpec = {
   id: "multikueue-dispatch",
   tag: "GPU 클러스터 · 여러 큐",
-  question: "24장짜리 Job은 어느 클러스터에서 돌까?",
+  question: "Job은 어디서 돌까?",
   scenes: [
     {
       label: "구성",

@@ -21,7 +21,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "지정 없음 · 자동 선택",
     summary: "B 반환",
-    note: "selected_backend가 없으면 후보 목록을 모두 검사합니다. A는 head_size 때문에 부적합, B는 통과입니다. 통과한 후보 중 priority가 가장 작은 B를 고릅니다.",
+    note: "selected_backend가 없으면 후보 목록을 모두 검사한다. A는 head_size 때문에 부적합, B는 통과이다. 통과한 후보 중 priority가 가장 작은 B를 고른다.",
     branch: "auto",
     a: "fail",
     b: "pass",
@@ -31,7 +31,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "A를 명시",
     summary: "ValueError · B로 넘어가지 않음",
-    note: "selected_backend로 A를 지정하면 A 하나만 검사합니다. 부적합 이유가 있으므로 B를 보지 않고 ValueError로 끝납니다. 자동 선택과 결과가 다릅니다.",
+    note: "selected_backend로 A를 지정하면 A 하나만 검사한다. 부적합 이유가 있으므로 B를 보지 않고 ValueError로 끝난다. 자동 선택과 결과가 다르다.",
     branch: "explicit",
     a: "fail",
     b: "skip",
@@ -41,7 +41,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "자동인데 전부 부적합",
     summary: "이때도 예외",
-    note: "지정이 없어도 후보 목록에서 통과한 것이 하나도 없으면 고를 후보가 없어 예외입니다. 이 장면의 B 부적합 판정은 분기를 보이려는 가정입니다.",
+    note: "지정이 없어도 후보 목록에서 통과한 것이 하나도 없으면 고를 후보가 없어 예외이다. 이 장면의 B 부적합 판정은 분기를 보이려는 가정이다.",
     branch: "auto",
     a: "fail",
     b: "fail",
@@ -76,8 +76,8 @@ export default function BackendSelectViz() {
   return (
     <SceneShell
       eyebrow="backend 선택 분기"
-      title="명시한 후보가 부적합하면 다른 후보로 바꾸지 않고 멈춥니다"
-      description="설명용 후보 A=FLASH_ATTN, B=FLASHINFER이고 16절처럼 우선순위는 A가 먼저라고 가정합니다. 지원 판정은 글의 CPU 실험처럼 넣은 가짜 값이며 실제 설치된 backend의 지원 여부가 아닙니다."
+      title="명시한 후보가 부적합하면 다른 후보로 바꾸지 않고 멈춘다"
+      description="설명용 후보 A=FLASH_ATTN, B=FLASHINFER이고 16절처럼 우선순위는 A가 먼저라고 가정한다. 지원 판정은 글의 CPU 실험처럼 넣은 가짜 값이며 실제 설치된 backend의 지원 여부가 아니다."
       ariaLabel="vLLM backend의 명시 선택과 자동 선택 분기"
       scenes={SCENES}
       render={(active) => {

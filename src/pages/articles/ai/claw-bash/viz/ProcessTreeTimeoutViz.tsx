@@ -28,7 +28,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "시작",
     summary: "deadline까지 대기",
-    note: "Foreground path는 requested milliseconds로 command.output() future를 감쌉니다. Shell 아래에 child와 grandchild가 생길 수 있고, runtime은 결과를 기다립니다.",
+    note: "Foreground path는 requested milliseconds로 command.output() future를 감싼다. Shell 아래에 child와 grandchild가 생길 수 있고, runtime은 결과를 기다린다.",
     timer: 55,
     status: "run",
     group: false,
@@ -37,7 +37,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "deadline 초과",
     summary: "interrupted output 반환",
-    note: "Deadline을 넘으면 runtime은 interrupted timeout output을 반환합니다. Test로 분류된 command는 test.hung, 나머지는 timeout interpretation이고, stdout·stderr는 각각 16 KiB에서 잘려 marker가 붙습니다.",
+    note: "Deadline을 넘으면 runtime은 interrupted timeout output을 반환한다. Test로 분류된 command는 test.hung, 나머지는 timeout interpretation이고, stdout·stderr는 각각 16 KiB에서 잘려 marker가 붙는다.",
     timer: 100,
     status: "run",
     group: false,
@@ -46,7 +46,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "그 뒤 process tree",
     summary: "정리 여부 확인 안 됨",
-    note: "Pinned Bash·sandbox source에서는 process group 생성, group signal, descendant enumeration·reaping 코드가 확인되지 않습니다. 결과가 돌아왔다는 사실만으로 child와 grandchild가 사라졌다고 볼 수 없습니다.",
+    note: "Pinned Bash·sandbox source에서는 process group 생성, group signal, descendant enumeration·reaping 코드가 확인되지 않는다. 결과가 돌아왔다는 사실만으로 child와 grandchild가 사라졌다고 볼 수 없다.",
     timer: 100,
     status: "unknown",
     group: false,
@@ -55,7 +55,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "HARDENING · group 단위 종료",
     summary: "descendant 0까지 reap",
-    note: "Spawn 전에 process group 또는 job object를 만들고 attempt ID와 leader identity를 기록합니다. Timeout이면 group 전체에 graceful signal을 보내고 짧은 deadline 뒤 강제 종료하며, descendant가 0이 될 때까지 reap합니다.",
+    note: "Spawn 전에 process group이나 job object를 만들고 attempt ID와 leader identity를 기록한다. Timeout이면 group 전체에 graceful signal을 보내고 짧은 deadline 뒤에 강제 종료하며, descendant가 0이 될 때까지 reap한다.",
     timer: 100,
     status: "reaped",
     group: true,
@@ -73,9 +73,9 @@ export default function ProcessTreeTimeoutViz() {
   return (
     <BashSceneShell
       eyebrow="TIMEOUT · PROCESS TREE"
-      title="Timeout 결과가 돌아와도 아래쪽 process가 정리됐다는 뜻은 아닙니다"
-      description="위 막대는 requested timeout까지 흐른 시간, 왼쪽은 sh -lc 아래 process tree, 오른쪽은 runtime이 돌려주는 observation입니다."
-      note="child와 grandchild 구성은 설명용 가정입니다. 마지막 장면은 pinned runtime의 동작이 아니라 release executor가 추가할 hardening 계약입니다."
+      title="Timeout 결과가 돌아와도 아래쪽 process가 정리됐다는 뜻은 아니다"
+      description="위 막대는 requested timeout까지 흐른 시간, 왼쪽은 sh -lc 아래 process tree, 오른쪽은 runtime이 돌려주는 observation이다."
+      note="child와 grandchild 구성은 설명용 가정이다. 마지막 장면은 pinned runtime의 동작이 아니라 release executor가 추가할 hardening 계약이다."
       ariaLabel="timeout 뒤 observation과 process tree 상태"
       scenes={SCENES}
       render={(index) => {

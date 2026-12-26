@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #routing-sessions "Binding은 접근 제어가 아닙니다".
+ * 본문 대응: #routing-sessions "Binding은 접근 제어가 아니다".
  * 채널 정책 → 일치 후보 → 더 구체적인 match → 같은 구체성이면 config 순서 → 일치 없음.
  * binding 세 줄과 Agent 이름은 설명용 가정입니다.
  */
@@ -21,7 +21,7 @@ const SCENES = [
     gate: "수락",
     rows: ["idle", "idle", "idle"],
     result: "아직 Agent 미정",
-    note: "Pairing·allowlist·account 정책이 메시지를 받아들일지 먼저 정합니다. 여기서 거부된 메시지는 binding 세 줄에 도달하지 않습니다. Binding은 수락된 메시지의 담당 Agent만 고릅니다.",
+    note: "Pairing·allowlist·account 정책이 메시지를 받아들일지부터 정한다. 여기서 거부되면 binding 세 줄에 닿지도 못한다. Binding은 수락된 메시지의 담당 Agent만 고른다.",
   },
   {
     label: "일치 후보",
@@ -30,7 +30,7 @@ const SCENES = [
     gate: "수락",
     rows: ["match", "match", "match"],
     result: "후보 3개",
-    note: "Binding은 channel·account·peer 같은 이미 확인된 사실과 조건을 비교합니다. 이 메시지는 세 줄의 조건을 모두 만족합니다.",
+    note: "Binding은 channel·account·peer처럼 이미 확인된 사실과 조건을 맞춰 본다. 이 메시지는 세 줄의 조건을 모두 만족한다.",
   },
   {
     label: "더 구체적인 match",
@@ -39,7 +39,7 @@ const SCENES = [
     gate: "수락",
     rows: ["lose", "match", "match"],
     result: "후보 2개",
-    note: "구체적이라는 말은 조건이 더 좁다는 뜻입니다. 채널에 발신자까지 건 2·3번째가 채널만 건 1번째보다 구체적이므로 1번째는 config에서 먼저 나와도 밀려납니다.",
+    note: "구체적이라는 말은 조건이 더 좁다는 뜻이다. 채널에 발신자까지 건 2·3번째가 채널만 건 1번째보다 구체적이므로, 1번째는 config에서 먼저 나와도 밀려난다.",
   },
   {
     label: "같은 구체성",
@@ -48,7 +48,7 @@ const SCENES = [
     gate: "수락",
     rows: ["lose", "win", "lose"],
     result: "agentId: finance",
-    note: "2·3번째는 조건 범위가 같습니다. 이때는 config에 먼저 나온 2번째가 이겨 finance가 선택됩니다.",
+    note: "2·3번째는 조건 범위가 같다. 이럴 때는 config에 먼저 나온 2번째가 이겨 finance가 선택된다.",
   },
   {
     label: "일치 없음",
@@ -57,7 +57,7 @@ const SCENES = [
     gate: "수락",
     rows: ["miss", "miss", "miss"],
     result: "AGENT_SELECTION_REQUIRED",
-    note: "Agent가 여럿인데 일치하는 binding도 소유자 기본값도 없으면 Agent를 고르지 못한 상태로 끝납니다.",
+    note: "Agent가 여럿인데 일치하는 binding도 소유자 기본값도 없으면 Agent를 고르지 못한 채 끝난다.",
   },
 ] as const satisfies readonly { label: string; summary: string; message: string; gate: string; rows: readonly RowState[]; result: string; note: string }[];
 
@@ -73,8 +73,8 @@ export default function BindingPriorityViz() {
   return (
     <SceneShell
       eyebrow="Binding 우선순위"
-      title="여러 binding이 일치하면 구체성, 그다음 config 순서로 고릅니다"
-      description="왼쪽은 채널 정책을 통과한 메시지, 오른쪽은 config에 적힌 순서대로의 binding 세 줄입니다. 세 줄과 Agent 이름은 설명용 가정입니다."
+      title="여러 binding이 맞으면 구체성, 다음은 config 순서"
+      description="왼쪽은 채널 정책을 통과한 메시지, 오른쪽은 config에 적힌 순서대로 놓은 binding 세 줄이다. 세 줄과 Agent 이름은 설명용 가정이다."
       ariaLabel="Binding이 채널 정책 뒤에 구체성과 config 순서로 Agent를 고르는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -57,8 +57,8 @@ export function ContainerBoundaryViz() {
 
   return (
     <StoryShell
-      title="Container는 새 기계가 아니라 보이는 자원과 쓸 수 있는 양을 제한한 process다"
-      subtitle="같은 host kernel 위에서 namespace와 cgroup이 서로 다른 일을 하고, 열린 capability가 공격 경로를 완성하는 모습을 단계별로 봅니다."
+      title="컨테이너는 새 기계가 아니라 보이는 자원과 쓸 양을 제한한 프로세스다"
+      subtitle="같은 host kernel 위에서 namespace와 cgroup이 서로 다른 일을 하고, 열린 capability가 공격 경로를 완성하는 모습을 단계별로 본다."
       labels={labels}
       {...story}
     >
@@ -127,10 +127,10 @@ export function ContainerBoundaryViz() {
       <p className="mt-5 text-sm leading-7 text-muted-foreground">
         {
           [
-            "출발점은 host kernel을 공유하는 한 Linux process입니다. 아직 별도 VM 경계는 없습니다.",
-            "Namespace는 PID·mount·network처럼 process가 볼 이름과 자원 view를 바꿉니다.",
-            "Cgroup은 같은 자원을 얼마나 쓸 수 있는지 budget을 제한합니다. 보이는 범위와 사용량 제한은 다른 축입니다.",
-            "Token·route·mount 같은 capability가 열린 채 이어질 때 signal이 실제 impact가 됩니다. 한 edge를 끊은 뒤 다른 경로도 다시 찾습니다.",
+            "출발점은 host kernel을 함께 쓰는 Linux process 하나다. 아직 별도 VM 경계는 없다.",
+            "Namespace는 PID·mount·network처럼 process가 볼 이름과 자원 view를 바꾼다.",
+            "Cgroup은 같은 자원을 얼마나 쓸 수 있는지 budget으로 묶는다. 보이는 범위와 사용량 제한은 서로 다른 축이다.",
+            "Token·route·mount 같은 capability가 열린 채 이어질 때 signal이 실제 impact가 된다. 한 edge를 끊은 뒤에도 다른 경로를 다시 찾는다.",
           ][story.step]
         }
       </p>

@@ -25,12 +25,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "실수로 되돌려 곱하기", mode: "real", result: "0.275 + 0.05 + 4.425 + 2.7 = 7.45", realMuls: "값 4개 × 3번 + 2 = 14", note: "가중치를 q − 0.25로, 활성값을 u × 0.1로 되돌린 뒤 곱해 더합니다. 값마다 실수 곱셈이 세 번(가중치 복원·활성값 복원·곱) 듭니다." },
-  { label: "정수끼리 곱하기", mode: "int", result: "3 + 0 + 45 + 28 = 76", realMuls: "0 (정수 곱 4개)", note: "배율을 붙이기 전의 정수 q와 u를 바로 곱해 더합니다. 네 쌍의 정수 곱과 합은 dp4a 명령 한 번이 맡습니다." },
-  { label: "활성값만 더하기", mode: "sumu", result: "1 − 2 + 3 + 4 = 6", realMuls: "0", note: "빼는 값 dmin·m에 곱할 몫은 활성값의 정수 합 하나면 됩니다." },
-  { label: "배율은 합 밖에서", mode: "scale", result: "0.5·2·76 − 0.25·1·6 = 74.5", realMuls: "블록당 4", note: "가중치 배율 d·sc와 빼는 값 dmin·m은 블록마다 하나라서 합 밖으로 꺼냅니다. 실수 곱셈은 네 번입니다." },
-  { label: "활성값 배율 한 번", mode: "final", result: "74.5 × 0.1 = 7.45", realMuls: "블록당 5", note: "마지막으로 d8을 한 번 곱하면 첫 장면과 같은 7.45가 나옵니다. 같은 값을 계산 순서만 바꿔 얻었습니다." },
-  { label: "실제 블록 32개", mode: "block32", result: "같은 식 · 블록마다 반복", realMuls: "실수 경로 98 vs 정수 경로 5", note: "실제 블록은 값 32개입니다. 실수 경로는 값마다 세 번이라 32 × 3 + 2 = 98번이지만 정수 경로는 블록 크기와 무관하게 다섯 번입니다." },
+  { label: "실수로 되돌려 곱하기", mode: "real", result: "0.275 + 0.05 + 4.425 + 2.7 = 7.45", realMuls: "값 4개 × 3번 + 2 = 14", note: "가중치를 q − 0.25로, 활성값을 u × 0.1로 되돌린 뒤 곱해 더한다. 값마다 실수 곱셈이 세 번(가중치 복원·활성값 복원·곱) 든다." },
+  { label: "정수끼리 곱하기", mode: "int", result: "3 + 0 + 45 + 28 = 76", realMuls: "0 (정수 곱 4개)", note: "배율을 붙이기 전의 정수 q와 u를 바로 곱해 더한다. 네 쌍의 정수 곱과 합은 dp4a 명령 한 번이 맡는다." },
+  { label: "활성값만 더하기", mode: "sumu", result: "1 − 2 + 3 + 4 = 6", realMuls: "0", note: "빼는 값 dmin·m에 곱할 몫으로는 활성값의 정수 합 하나면 된다." },
+  { label: "배율은 합 밖에서", mode: "scale", result: "0.5·2·76 − 0.25·1·6 = 74.5", realMuls: "블록당 4", note: "가중치 배율 d·sc와 빼는 값 dmin·m은 블록마다 하나라서 합 밖으로 꺼낸다. 실수 곱셈은 네 번이다." },
+  { label: "활성값 배율 한 번", mode: "final", result: "74.5 × 0.1 = 7.45", realMuls: "블록당 5", note: "마지막으로 d8을 한 번 곱하면 첫 장면과 같은 7.45가 나온다. 계산 순서만 바꿔 같은 값을 얻은 셈이다." },
+  { label: "실제 블록 32개", mode: "block32", result: "같은 식 · 블록마다 반복", realMuls: "실수 경로 98 vs 정수 경로 5", note: "실제 블록은 값 32개다. 실수 경로는 값마다 세 번이라 32 × 3 + 2 = 98번이지만, 정수 경로는 블록 크기와 무관하게 다섯 번이다." },
 ];
 
 function Row({ label, values, tone, highlight, delayBase, reduced }: { label: string; values: (number | string)[]; tone: string; highlight: boolean; delayBase: number; reduced: boolean }) {
@@ -62,9 +62,9 @@ export default function Q4KIntegerDotViz() {
   return (
     <VizFrame
       eyebrow="Integer dot product"
-      title="정수 곱을 먼저 더하고 배율은 블록마다 한 번 곱합니다"
-      description="위 두 줄은 저장된 정수(4비트 q, int8 u), 아래 줄은 이번 장면이 만든 값입니다. 오른쪽 숫자는 이 계산 순서에서 실수 곱셈을 몇 번 했는지 셉니다."
-      note="본문 예시의 값 4개짜리 축소 블록입니다. 활성값을 int8로 바꿀 때의 반올림 오차는 0으로 두었습니다."
+      title="정수 곱을 먼저 더하고 배율은 블록마다 한 번"
+      description="위 두 줄은 저장된 정수(4비트 q, int8 u), 아래 줄은 이번 장면이 만든 값이다. 오른쪽 숫자는 이 계산 순서에서 실수 곱셈을 몇 번 했는지 센다."
+      note="본문 예시의 값 4개짜리 축소 블록이다. 활성값을 int8로 바꿀 때의 반올림 오차는 0으로 두었다."
     >
       <div
         id={scenes.playbackId}

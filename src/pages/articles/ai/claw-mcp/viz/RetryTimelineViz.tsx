@@ -12,10 +12,10 @@ const SERVER_Y = 128;
 const X0 = 62;
 
 const SCENES = [
-  { label: "첫 attempt timeout", summary: "id 3 → 응답 없이 timeout", note: "id 3 request를 보냈지만 deadline 안에 response가 오지 않았습니다. 이 상태는 “검색 결과 없음”과 다릅니다." },
-  { label: "Server 쪽은 모름", summary: "effect를 냈을 수도 있음", note: "Client가 timeout을 냈다고 server가 아무 일도 안 했다는 뜻은 아닙니다. Reset이나 retry를 해도 첫 attempt가 effect를 냈을 가능성은 지워지지 않습니다." },
-  { label: "새 identity로 retry", summary: "id 4 (가정) · id 3은 늦게 도착", note: "Retry에는 새 request identity를 씁니다(여기서는 id 4로 가정). 그 뒤 id 3의 response가 늦게 와도 ID가 달라 retry 결과와 구분할 수 있습니다. Request ID·attempt를 잃으면 이 둘을 혼동합니다." },
-  { label: "Write tool이라면", summary: "effect가 두 번 생길 수 있음", note: "아래 두 칸의 물음표는 effect가 생겼는지 client가 모른다는 뜻입니다. Read-only search와 write tool은 같은 retry policy를 쓰면 안 됩니다. Write는 두 attempt가 모두 effect를 낼 수 있으므로 operation key·status lookup·effect receipt가 필요하고, release gate에서 duplicate effect가 0이어야 합니다." },
+  { label: "첫 attempt timeout", summary: "id 3 → 응답 없이 timeout", note: "id 3 request를 보냈지만 deadline 안에 response가 오지 않았다. 이 상태는 “검색 결과 없음”과 다르다." },
+  { label: "Server 쪽은 모름", summary: "effect를 냈을 수도 있음", note: "Client가 timeout을 냈다고 server가 아무 일도 안 했다는 뜻은 아니다. Reset이나 retry를 해도 첫 attempt가 effect를 냈을 가능성은 지워지지 않는다." },
+  { label: "새 identity로 retry", summary: "id 4 (가정) · id 3은 늦게 도착", note: "Retry에는 새 request identity를 쓴다(여기서는 id 4로 가정). 그 뒤 id 3의 response가 늦게 와도 ID가 달라 retry 결과와 구분할 수 있다. Request ID·attempt를 잃으면 이 둘을 혼동한다." },
+  { label: "Write tool이라면", summary: "effect가 두 번 생길 수 있음", note: "아래 두 칸의 물음표는 effect가 생겼는지 client가 모른다는 뜻이다. Read-only search와 write tool은 같은 retry policy를 쓰면 안 된다. Write는 두 attempt가 모두 effect를 낼 수 있으므로 operation key·status lookup·effect receipt가 필요하고, release gate에서 duplicate effect가 0이어야 한다." },
 ] as const;
 
 const LEGEND = [
@@ -38,8 +38,8 @@ export default function RetryTimelineViz() {
   return (
     <SceneShell
       eyebrow="Timeout과 retry"
-      title="Timeout 뒤에도 첫 요청은 server에서 효과를 냈을 수 있습니다"
-      description="위 줄은 Claw manager, 아래 줄은 docs server입니다. 가로는 일이 일어난 순서만 뜻하며 시간 눈금은 없습니다."
+      title="Timeout 뒤에도 첫 요청은 효과를 냈을 수 있다"
+      description="위 줄은 Claw manager, 아래 줄은 docs server다. 가로는 일이 일어난 순서만 뜻하며 시간 눈금은 없다."
       ariaLabel="첫 attempt timeout, server 쪽 불확실성, 새 ID로 retry와 늦은 response, write tool의 중복 effect를 순서대로 보여 주는 장면"
       scenes={SCENES}
       render={(active) => {

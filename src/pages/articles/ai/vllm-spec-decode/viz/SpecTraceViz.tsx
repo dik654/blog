@@ -13,11 +13,11 @@ const PSEUDOCODE = [
   "commit(accepted + replacement)",
 ] as const;
 const STATES = [
-  { result: "아직 확정하지 않음", note: "빠른 부품이 A·B·B·A를 제안했습니다. 원래 선택 비중을 지키는지 왼쪽부터 확인합니다." },
-  { result: "앞의 A·B를 유지", note: "A의 수락 경계는 1, B는 0.5입니다. 비교값 0.6과 0.4에서 앞의 두 후보를 받아들입니다." },
-  { result: "셋째 B에서 멈춤", note: "셋째의 0.8은 경계 0.5보다 큽니다. 넷째는 이미 달라진 앞 글을 가정하므로 이번 출력에 이어 쓰지 않습니다." },
-  { result: "부족했던 A로 교체", note: "받아들인 비중은 A 40%, B 30%입니다. 거부된 30%에서 A를 고르면 원래 A 70%, B 30%가 됩니다." },
-  { result: "그대로 2 + 교체 1 = 확정 3", note: "이번 글 뒤에 A·B·A를 붙입니다. 다음 바퀴에서는 이 확정된 글을 조건으로 새 후보를 만듭니다." },
+  { result: "아직 확정하지 않음", note: "빠른 부품이 A·B·B·A를 제안했다. 원래 선택 비중을 지키는지 왼쪽부터 확인한다." },
+  { result: "앞의 A·B를 유지", note: "A의 수락 경계는 1, B는 0.5다. 비교값 0.6과 0.4에서 앞의 두 후보를 받아들인다." },
+  { result: "셋째 B에서 멈춤", note: "셋째의 0.8은 경계 0.5보다 크다. 넷째는 이미 달라진 앞 글을 가정하므로 이번 출력에 이어 쓰지 않는다." },
+  { result: "부족했던 A로 교체", note: "받아들인 비중은 A 40%, B 30%다. 거부된 30%에서 A를 고르면 원래 A 70%, B 30%가 된다." },
+  { result: "그대로 2 + 교체 1 = 확정 3", note: "이번 글 뒤에 A·B·A를 붙인다. 다음 바퀴에서는 이 확정된 글을 조건으로 새 후보를 만든다." },
 ] as const;
 export default function SpecTraceViz() {
   const scenes = useAnimatedScenes(STATES.length, 4300);
@@ -28,7 +28,7 @@ export default function SpecTraceViz() {
     const viewport = canvas.current?.parentElement;
     if (viewport) viewport.scrollTop = 0;
   }, [active]);
-  return <VizFrame eyebrow="가정한 한 요청" title="첫 거부 뒤의 후보는 이어 쓰지 않습니다" description="같은 네 후보가 세 개의 확정 출력이 되는 과정을 따라갑니다." note="처음 세 위치의 기준 비중은 A 70%·B 30%, 제안 비중은 A 40%·B 60%입니다. 종료 신호는 없는 사례입니다.">
+  return <VizFrame eyebrow="가정한 한 요청" title="첫 거부 뒤의 후보는 이어 쓰지 않는다" description="같은 네 후보가 세 개의 확정 출력이 되는 과정을 따라간다." note="처음 세 위치의 기준 비중은 A 70%·B 30%, 제안 비중은 A 40%·B 60%다. 종료 신호는 없는 사례다.">
     <div id={scenes.playbackId} ref={canvas} data-viz-canvas role="group" tabIndex={0} aria-label="후보 네 개의 확인과 교체" onKeyDown={scenes.onKeyDown} className="flex min-h-full min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div className="flex flex-none flex-col py-2">
         <h4 className="font-bold">{TITLES[active]}</h4>

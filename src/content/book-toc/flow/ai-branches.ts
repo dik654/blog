@@ -285,4 +285,352 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
     parent: "ai/robot-action-representations",
     position: { input: "컵 옮기기 시연", label: "모방 학습", output: "일반화 실패 구분" },
   },
+  "ai/vllm-spec-decode": {
+    parent: "ai/prefill-decode-phase-dynamics",
+    position: { input: "후보 A·B·B·A", label: "추측 디코딩", output: "확정 글 A·B·A" },
+  },
+  "ai/speculative-decoding-variants": {
+    parent: "ai/prefill-decode-phase-dynamics",
+    position: { input: "순차 생성", label: "후보 만드는 법", output: "방식별 조건" },
+  },
+  "ai/speculation-length-adaptation": {
+    parent: "ai/prefill-decode-phase-dynamics",
+    position: { input: "후보 4개", label: "추측 길이 조절", output: "요청별 길이" },
+  },
+  "ai/sliding-window-kv-and-attention-sinks": {
+    parent: "ai/vllm-paged-attention",
+    position: { input: "긴 대화의 KV", label: "슬라이딩 창", output: "남길 KV" },
+  },
+  "ai/kv-cache-quantization": {
+    parent: "ai/vllm-paged-attention",
+    position: { input: "2 byte KV", label: "8비트 저장", output: "절반의 KV 자리" },
+  },
+  "ai/hybrid-kv-cache-allocation": {
+    parent: "ai/vllm-paged-attention",
+    position: { input: "층별 읽기 범위", label: "KV 층별 배정", output: "회수할 KV 칸" },
+  },
+  "ai/multi-adapter-serving": {
+    parent: "ai/serving-memory-admission-and-preemption",
+    position: { input: "고객별 어댑터", label: "base 한 벌 공유", output: "섞이지 않는 KV" },
+  },
+  "ai/multimodal-serving-pipeline": {
+    parent: "ai/prefix-caching-radix-attention",
+    position: { input: "사진과 질문 넷", label: "사진 계산 재사용", output: "엔진별 계산 횟수" },
+  },
+  "ai/cuda-graph-capture": {
+    parent: "ai/launch-overhead-and-cpu-gpu-synchronization",
+    position: { input: "반복되는 제출", label: "CUDA Graph", output: "줄인 제출 준비" },
+  },
+  "ai/attention-kernel-anatomy-and-backends": {
+    parent: "ai/flash-attention-io-aware-kernel",
+    position: { input: "Q·K·V", label: "커널과 백엔드", output: "미래 가린 결과" },
+  },
+  "ai/expert-parallelism-moe-systems": {
+    parent: "ai/parallelism-strategy-and-placement",
+    position: { input: "고른 expert", label: "expert 병렬", output: "GPU 간 교환" },
+  },
+  "ai/mla-kv-replication-and-decode-context-parallel": {
+    parent: "ai/parallelism-strategy-and-placement",
+    position: { input: "나뉜 가중치", label: "MLA KV 복제", output: "줄일 수 있는 것" },
+  },
+  "ai/serving-architecture-matrix": {
+    parent: "ai/parallelism-strategy-and-placement",
+    position: { input: "모델 구조", label: "장비 맞춤 표", output: "받는 에이전트 수" },
+  },
+  "gpu/consumer-gpu-moe-communication-gap": {
+    parent: "gpu/gpu-interconnects",
+    position: { input: "32GB 카드 둘", label: "통신 병목 판정", output: "승인·보류" },
+  },
+  "gpu/rdma-congestion-signals": {
+    parent: "gpu/roce-congestion-host-vs-switch",
+    position: { input: "스위치 큐", label: "혼잡 신호 읽기", output: "조절 방법" },
+  },
+  "gpu/ai-fabric-ecmp-skew-and-placement": {
+    parent: "gpu/roce-congestion-host-vs-switch",
+    position: { input: "남는 링크", label: "해시 쏠림 진단", output: "배치·배선 조치" },
+  },
+  "gpu/ethernet-ai-fabric-cases": {
+    parent: "gpu/hw-network",
+    position: { input: "서버 16대 연결", label: "업체별 선택", output: "바꾼 층" },
+  },
+  "gpu/b300-switchless-network": {
+    parent: "gpu/gpu-collective-network",
+    position: { input: "노드 8대 케이블", label: "직결망 검증", output: "확인된 peer" },
+  },
+  "gpu/gpu-fragmentation-bin-packing-and-scale-in": {
+    parent: "gpu/kubernetes-vs-slurm-gpu-scheduling",
+    position: { input: "흩어진 빈 GPU", label: "조각 줄이기", output: "뜨는 8장 파드" },
+  },
+  "gpu/multi-cluster-gpu-queues": {
+    parent: "gpu/kubernetes-vs-slurm-gpu-scheduling",
+    position: { input: "24장 Job", label: "클러스터 고르기", output: "먼저 받는 곳" },
+  },
+  "gpu/pcie-blackwell-moe-node-build": {
+    parent: "gpu/kubernetes-vs-slurm-gpu-scheduling",
+    position: { input: "같은 카드 8장", label: "PCIe 노드 구성", output: "속도 차의 원인" },
+  },
+  "gpu/nvidia-nca-aiio-study-guide": {
+    parent: "gpu/ai-infrastructure-commissioning-acceptance",
+    position: { input: "GPU 연결 멈춤", label: "자격 시험 준비", output: "증명하는 범위" },
+  },
+  "ai/region-agnostic-inference-routing": {
+    parent: "ai/llm-serving-ops",
+    position: { input: "리전 없는 요청", label: "리전·버전 선택", output: "보낼 백엔드" },
+  },
+  "ai/inference-stack-standard-levels": {
+    parent: "ai/llm-serving-ops",
+    position: { input: "옮길 추론 서비스", label: "표준 계층 확인", output: "남는 선언" },
+  },
+  "ai/disaggregated-prefill-decode-serving": {
+    parent: "ai/inference-cost-and-capacity-planning",
+    position: { input: "긴 입력의 간섭", label: "읽기·생성 분리", output: "장치 둘의 인계" },
+  },
+  "ai/own-vs-rent-inference-capacity": {
+    parent: "ai/inference-cost-and-capacity-planning",
+    position: { input: "GPU 시간당 값", label: "살지 빌릴지", output: "가동률별 단가" },
+  },
+  "ai/agent-serving-slo-and-capacity": {
+    parent: "ai/serving-benchmark-methodology",
+    position: { input: "서버 합계 처리량", label: "SLO 용량 계산", output: "받는 에이전트 수" },
+  },
+  "ai/onprem-k8s-inference-platform": {
+    parent: "ai/inference-failure-absorption",
+    position: { input: "자체 클러스터", label: "일의 주인 정하기", output: "지표와 이전 순서" },
+  },
+  "gpu/dc-korea-project-status-2026": {
+    parent: "gpu/dc-grid-impact-assessment-korea",
+    position: { input: "착공 기사", label: "사업 단계 확인", output: "가동 여부 근거" },
+  },
+  "gpu/dc-overseas-grid-rules": {
+    parent: "gpu/dc-grid-impact-assessment-korea",
+    position: { input: "대형 전력 신청", label: "나라별 접속 규칙", output: "내야 할 것" },
+  },
+  "ai/sglang-runtime-anatomy": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "KV 칸 4,096", label: "SGLang 장부", output: "받는 요청 수" },
+  },
+  "ai/tensorrt-llm-kv-cache-and-kernels": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "같은 KV 자리", label: "TensorRT", output: "4개와 10개" },
+  },
+  "ai/llama-cpp-local-inference": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "GPU 6GB", label: "기기에 배치", output: "네 대화의 자리" },
+  },
+  "ai/on-device-llm-constraints": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "4비트 15억 모델", label: "온디바이스 상한", output: "초당 토큰" },
+  },
+  "ai/qwen36-hybrid-architecture": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "64층 모델", label: "두 가지 기억", output: "KV와 state" },
+  },
+  "ai/qwen36-hybrid-runtime": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "KV와 state", label: "두 기억 맞추기", output: "승인 경계" },
+  },
+  "ai/qwen36-long-context-deployment": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "262,144칸", label: "긴 문맥 배치", output: "감당할 조건" },
+  },
+  "ai/qwen38-flash-next-architecture": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "48층 모델", label: "층별 기억", output: "요청당 상태" },
+  },
+  "ai/moe-decode-kernel-roofline": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "token 한 개", label: "decode 상한", output: "느린 원인" },
+  },
+  "ai/realtime-world-model-serving": {
+    parent: "ai/inference-engine-design-axes",
+    position: { input: "41.7ms 마감", label: "프레임 서빙", output: "지킬 마감" },
+  },
+  "ai/claude-code": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "로그인 실패 요청", label: "제안과 실행", output: "통제된 변경" },
+  },
+  "ai/openclaw-assistant": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "메신저 요청", label: "Gateway 전달", output: "같은 대화의 답" },
+  },
+  "ai/llm-harness": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "모델의 최종 답", label: "하네스 검사", output: "확인된 완료" },
+  },
+  "ai/claw-overview": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "로그인 401 요청", label: "host 경유 실행", output: "test로 확인" },
+  },
+  "ai/claw-config": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "설정 파일 셋", label: "설정 병합", output: "값과 출처" },
+  },
+  "ai/claw-cli": {
+    parent: "ai/agent-loop-foundations",
+    position: { input: "입력 한 줄", label: "CLI 분기", output: "turn·명령·종료" },
+  },
+  "ai/prompt-structured-output": {
+    parent: "ai/tool-calling-lifecycle-and-costs",
+    position: { input: "답 문자열", label: "네 단계 검증", output: "record나 실패" },
+  },
+  "ai/claw-tool-system": {
+    parent: "ai/tool-calling-lifecycle-and-costs",
+    position: { input: "도구 제안", label: "host의 검사", output: "실행 증거" },
+  },
+  "ai/claw-file-ops": {
+    parent: "ai/tool-calling-lifecycle-and-costs",
+    position: { input: "파일 수정 요청", label: "탐색과 변경", output: "경계 안 수정" },
+  },
+  "ai/prompt-reasoning": {
+    parent: "ai/search-based-reasoning-and-test-time-compute",
+    position: { input: "여러 풀이 경로", label: "풀이와 판정", output: "믿을 범위" },
+  },
+  "ai/claw-compaction": {
+    parent: "ai/context-engineering",
+    position: { input: "긴 작업 기록", label: "기록 압축", output: "검사한 새 창" },
+  },
+  "ai/context-window-optimization": {
+    parent: "ai/agent-prompt-cache-and-cost",
+    position: { input: "창에 든 내용", label: "창 배치 점검", output: "활용·재사용 판정" },
+  },
+  "ai/claw-api-client": {
+    parent: "ai/agent-prompt-cache-and-cost",
+    position: { input: "공급자별 형식", label: "공통 모델 변환", output: "같은 의미의 요청" },
+  },
+  "ai/code-mode-runtime-contracts": {
+    parent: "ai/agent-code-mode",
+    position: { input: "모델의 코드", label: "runtime 계약", output: "한도와 재시도" },
+  },
+  "ai/claude-code-instructions-memory": {
+    parent: "ai/agent-memory-lifecycle",
+    position: { input: "지시와 메모", label: "언제 실리나", output: "참고 문맥" },
+  },
+  "ai/agent-devlog-patterns": {
+    parent: "ai/agent-memory-lifecycle",
+    position: { input: "run-1842 원문", label: "기록 자리 고르기", output: "승인한 기록" },
+  },
+  "ai/engineering-lessons-ledger": {
+    parent: "ai/agent-memory-lifecycle",
+    position: { input: "잃은 기록 12개", label: "교훈으로 바꾸기", output: "범위 있는 규칙" },
+  },
+  "ai/architecture-decision-records": {
+    parent: "ai/agent-memory-lifecycle",
+    position: { input: "저장 파일 분리", label: "결정 이유 기록", output: "ADR-005" },
+  },
+  "ai/agent-changelog-evidence": {
+    parent: "ai/agent-memory-lifecycle",
+    position: { input: "고친 동작", label: "공개 변경 기록", output: "버전별 항목" },
+  },
+  "ai/claw-mcp": {
+    parent: "ai/mcp-protocol",
+    position: { input: "docs 서버", label: "발견과 호출", output: "search 결과" },
+  },
+  "ai/agent-extension-boundaries": {
+    parent: "ai/skills-anatomy",
+    position: { input: "운영 DB 변경", label: "확장 책임 나누기", output: "세 가지 결과" },
+  },
+  "ai/claude-code-hooks": {
+    parent: "ai/skills-anatomy",
+    position: { input: "도구 호출 event", label: "handler 고르기", output: "실행할 검사" },
+  },
+  "ai/claw-hooks": {
+    parent: "ai/skills-anatomy",
+    position: { input: "git push 요청", label: "실행 전 검문", output: "허용·차단" },
+  },
+  "ai/claw-plugin": {
+    parent: "ai/skills-anatomy",
+    position: { input: "외부 plugin", label: "설치와 활성", output: "검사한 배포" },
+  },
+  "ai/claude-code-subagents": {
+    parent: "ai/agent-delegation-contracts",
+    position: { input: "INC-81 조사", label: "일반과 fork", output: "넘길 다섯 항목" },
+  },
+  "ai/claw-subagent-orchestration": {
+    parent: "ai/agent-delegation-contracts",
+    position: { input: "로그인 401 작업", label: "작업 계약 분배", output: "맡길 worker" },
+  },
+  "ai/claw-task-team": {
+    parent: "ai/agent-delegation-contracts",
+    position: { input: "맡길 요청", label: "TaskPacket", output: "완료 판정 조건" },
+  },
+  "ai/claude-code-permissions": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "명령 제안", label: "권한 판정", output: "호출별 판정" },
+  },
+  "ai/claw-permissions": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "edit 제안", label: "host의 판정", output: "executor 개폐" },
+  },
+  "ai/claw-bash": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "rg 명령 문자열", label: "effect 검사", output: "실행 상한" },
+  },
+  "ai/claw-worker-boot": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "뜬 process", label: "준비 확인", output: "작업 전달 시점" },
+  },
+  "ai/agent-sandbox-security": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "컨테이너 실행", label: "나눠지는 것", output: "남는 host 영향" },
+  },
+  "ai/sandbox-runtime-isolation": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "openat 호출", label: "커널 경계 비교", output: "런타임 후보" },
+  },
+  "ai/sandbox-gpu-isolation": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "GPU 장치 노출", label: "드라이버 경계", output: "검증한 조합" },
+  },
+  "ai/sandbox-deployment-controls": {
+    parent: "ai/agent-approval-and-sandbox",
+    position: { input: "남는 외부 효과", label: "효과별 통제", output: "통제 행렬" },
+  },
+  "ai/context-instruction-boundaries": {
+    parent: "ai/prompt-injection-poisoning-and-data-protection",
+    position: { input: "명령 섞인 이메일", label: "데이터와 지시", output: "실행 세 조건" },
+  },
+  "ai/agent-plan-replanning": {
+    parent: "ai/agent-run-contract",
+    position: { input: "바뀐 전제", label: "다시 계획", output: "다시 할 작업" },
+  },
+  "ai/claw-policy-engine": {
+    parent: "ai/agent-run-contract",
+    position: { input: "lane-17 상태", label: "규칙 대입", output: "다음 action" },
+  },
+  "ai/claude-code-checkpointing": {
+    parent: "ai/agent-run-contract",
+    position: { input: "세 가지 변경", label: "파일 복원", output: "남은 복구 대상" },
+  },
+  "ai/claw-session": {
+    parent: "ai/agent-run-contract",
+    position: { input: "401 수정 작업", label: "session 저장", output: "다시 열 기록" },
+  },
+  "ai/llm-evaluation-criteria-and-methods": {
+    parent: "ai/agent-verification",
+    position: { input: "다섯 출력", label: "재는 법 고르기", output: "달라지는 순위" },
+  },
+  "ai/evaluation-datasets-and-pipelines": {
+    parent: "ai/agent-verification",
+    position: { input: "표본 200개", label: "표본과 배포 관문", output: "통과 판정" },
+  },
+  "ai/llm-as-a-judge": {
+    parent: "ai/agent-verification",
+    position: { input: "답 A와 B", label: "judge 검증", output: "믿을 조건" },
+  },
+  "ai/claw-telemetry": {
+    parent: "ai/agent-verification",
+    position: { input: "시험 초과", label: "실행 span 추적", output: "원인 되짚기" },
+  },
+  "ai/harness-failure-ablation": {
+    parent: "ai/agent-failure-modes-and-recovery",
+    position: { input: "틀린 답", label: "한 요소씩 빼기", output: "고칠 곳" },
+  },
+  "ai/cross-review-error-classes": {
+    parent: "ai/agent-failure-modes-and-recovery",
+    position: { input: "조사 원고", label: "검증 세 라운드", output: "오류의 모양" },
+  },
+  "ai/claw-recovery": {
+    parent: "ai/agent-failure-modes-and-recovery",
+    position: { input: "끊긴 test 실행", label: "상태 확인 복구", output: "재시도나 인계" },
+  },
 };

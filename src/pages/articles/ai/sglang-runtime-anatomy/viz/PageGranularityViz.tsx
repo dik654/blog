@@ -9,17 +9,17 @@ const SCENES = [
   {
     label: "16칸 block으로 잡으면",
     summary: "201칸 → 13 block = 208칸, 7칸 빔",
-    note: "vLLM은 요청의 논리 block을 16칸짜리 물리 block에 잇습니다. block 12개(192칸)로는 9칸이 모자라 13번째 block을 잡고, 그 block의 7칸은 비어 있습니다.",
+    note: "vLLM은 요청의 논리 block을 16칸짜리 물리 block에 잇는다. block 12개(192칸)로는 9칸이 모자라 13번째 block을 잡는데, 그 block의 7칸은 빈 채로 남는다.",
   },
   {
     label: "page 1이면",
     summary: "201칸 → 201칸, 빈 칸 0",
-    note: "SGLang의 기본 page는 1칸이라 201칸이 필요한 요청은 201칸만 씁니다. 대신 칸 번호 표는 요청마다 최대 길이만큼의 행을 미리 차지합니다.",
+    note: "SGLang의 기본 page는 1칸이라 201칸이 필요한 요청은 201칸만 쓴다. 대신 칸 번호 표는 요청마다 최대 길이만큼의 행을 미리 차지한다.",
   },
   {
     label: "앞부분이 같은 두 요청",
     summary: "page 1: 6칸 공유 · page 4: 4칸 공유",
-    note: "page 1이면 같은 앞 6칸을 모두 함께 씁니다. page 4이면 4칸짜리 page를 통째로 함께 쓰는데, 둘째 page는 7번째 token부터 달라 4칸만 함께 씁니다.",
+    note: "page 1이면 같은 앞 6칸을 모두 함께 쓴다. page 4이면 4칸짜리 page를 통째로 함께 쓰는데, 둘째 page는 7번째 token부터 달라서 4칸만 함께 쓴다.",
   },
 ] as const;
 
@@ -67,9 +67,9 @@ export default function PageGranularityViz() {
   return (
     <SceneShell
       eyebrow="칸의 크기"
-      title="칸을 잘게 나누면 남는 칸이 줄고 함께 쓰는 길이가 정확해집니다"
-      description="칸 하나가 token 하나의 KV 자리입니다. 처음 두 장면은 201칸이 필요한 요청 하나, 마지막 장면은 앞 6 token이 같은 두 요청입니다."
-      note="201칸과 앞 6 token은 본문 8절의 예입니다. 마지막 장면에서 각 요청이 8 token이고 뒤 두 token이 다르다는 것은 그림용 가정입니다."
+      title="칸을 잘게 나누면 남는 칸이 줄고 함께 쓰는 길이가 정확해진다"
+      description="칸 하나가 token 하나의 KV 자리다. 처음 두 장면은 201칸이 필요한 요청 하나, 마지막 장면은 앞 6 token이 같은 두 요청이다."
+      note="201칸과 앞 6 token은 본문 8절의 예다. 마지막 장면에서 각 요청이 8 token이고 뒤 두 token이 다르다는 것은 그림용 가정이다."
       ariaLabel="16칸 block과 1칸 page에서 201칸 요청이 잡는 칸 수, 그리고 page 1과 page 4에서 함께 쓰는 앞부분 길이 비교"
       scenes={SCENES}
       render={(active) => (
@@ -93,7 +93,7 @@ export default function PageGranularityViz() {
                 <rect x={BX} y={26} width={(201 / 208) * BLOCKS * BLOCK_W} height={28} fill={USED} opacity={0.8} stroke={INK} strokeWidth={1} />
               )}
               <text x={BX} y={72} fontSize={11} fill={INK}>
-                {active === 0 ? "12 block × 16 = 192칸 + 13번째 block 9칸" : "필요한 201칸에서 끝납니다 · 빈 칸 0"}
+                {active === 0 ? "12 block × 16 = 192칸 + 13번째 block 9칸" : "필요한 201칸에서 끝난다 · 빈 칸 0"}
               </text>
 
               {active === 0 && (

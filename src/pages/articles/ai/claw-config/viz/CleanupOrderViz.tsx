@@ -9,29 +9,29 @@ const RESOURCES = ["MCP child process", "socket", "임시 callback server"] as c
 
 const SCENES = [
   {
-    label: "MCP child process를 시작하고 handle을 받습니다",
+    label: "MCP child process를 시작하고 handle을 받는다",
     summary: "handle 1개",
-    note: "initializer는 자원을 만들면서 그 자원을 닫는 방법(cleanup handle)을 함께 돌려줍니다. 받은 handle은 더미 맨 위에 쌓습니다.",
+    note: "initializer는 자원을 만들면서 그 자원을 닫는 방법(cleanup handle)도 함께 돌려준다. 받은 handle은 더미 맨 위에 쌓는다.",
   },
   {
-    label: "socket을 엽니다",
+    label: "socket을 연다",
     summary: "handle 2개",
-    note: "두 번째 handle이 첫 handle 위에 쌓입니다. 더미의 위아래 순서가 곧 생성 순서의 기록입니다.",
+    note: "두 번째 handle이 첫 handle 위에 쌓인다. 더미의 위아래 순서가 곧 생성 순서의 기록이다.",
   },
   {
-    label: "임시 callback server를 띄웁니다",
+    label: "임시 callback server를 띄운다",
     summary: "handle 3개",
-    note: "아직 runtime은 Ready가 아닙니다. 지금 실패하면 세 자원이 모두 열린 채 남습니다.",
+    note: "runtime은 아직 Ready가 아니다. 지금 실패하면 세 자원이 모두 열린 채 남는다.",
   },
   {
-    label: "provider 인증이 실패합니다",
+    label: "provider 인증이 실패한다",
     summary: "초기화 중단",
-    note: "실패나 cancellation이 오면 더 만들지 않고 정리로 넘어갑니다. 이때 credential과 callback code는 진단 로그에 남기지 않습니다.",
+    note: "실패나 cancellation이 오면 더 만들지 않고 정리로 넘어간다. 이때 credential과 callback code는 진단 로그에 남기지 않는다.",
   },
   {
-    label: "만든 역순으로 닫습니다",
+    label: "만든 역순으로 닫는다",
     summary: "server → socket → process",
-    note: "더미 맨 위 handle부터 꺼내 실행하면 생성의 역순이 됩니다. 각 initializer가 handle을 반환해 두었기 때문에 이미 열린 자원을 handle로 찾아 닫을 수 있고, 그만큼 누락을 줄일 수 있습니다.",
+    note: "더미 맨 위 handle부터 꺼내 실행하면 생성의 역순이 된다. initializer마다 handle을 돌려줘 둔 덕에 이미 열린 자원을 handle로 찾아 닫을 수 있고, 그만큼 누락이 줄어든다.",
   },
 ] as const;
 
@@ -39,8 +39,8 @@ export default function CleanupOrderViz() {
   return (
     <ClawSceneShell
       eyebrow="Partial initialization"
-      title="부분 초기화가 실패하면 쌓인 handle을 위에서부터 꺼내 닫습니다"
-      description="hardening된 실행기를 가정한 그림입니다. 세 자원을 만드는 순서는 설명을 위한 가정입니다."
+      title="부분 초기화가 실패하면 쌓인 handle을 위에서부터 꺼내 닫는다"
+      description="hardening된 실행기를 가정한 그림이다. 세 자원을 만드는 순서는 설명을 위한 가정이다."
       ariaLabel="MCP process, socket, callback server를 만든 뒤 provider 인증 실패로 역순 정리하는 과정"
       scenes={SCENES}
       render={(active) => {

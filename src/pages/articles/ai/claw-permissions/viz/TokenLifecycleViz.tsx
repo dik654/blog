@@ -2,7 +2,7 @@ import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import SceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #enforcer "Approval token은 범위·실행자·수명을 가진 예외 record입니다".
+ * 본문 대응: #enforcer "Approval token은 범위·실행자·수명을 가진 예외 record다".
  * 기본 최대 사용 횟수 1, consume 때 uses 증가 → 한도면 Consumed.
  * Verify·consume 검사 항목: token 존재, Pending·Consumed·Expired·Revoked 상태, 현재 시각, exact scope, exact executor.
  * validate_grant는 이 순서로 검사하다 첫 실패에서 바로 Err를 반환하므로 뒤 칸은 검사하지 않습니다(–).
@@ -23,7 +23,7 @@ const SCENES = [
     checks: ["none", "none", "none", "none"] as readonly Check[],
     result: "대기",
     tone: "neutral",
-    note: "승인은 edit_file(auth.ts)라는 action과 repository·branch(선택)에 묶이고, 승인한 actor와 실행할 executor를 따로 적습니다. 최대 사용 횟수를 따로 정하지 않으면 기본값은 한 번입니다.",
+    note: "승인은 edit_file(auth.ts)라는 action과 repository·branch(선택)에 묶이고, 승인한 actor와 실행할 executor를 따로 적는다. 최대 사용 횟수를 따로 정하지 않으면 기본값은 한 번이다.",
   },
   {
     label: "정해진 executor가 사용",
@@ -34,7 +34,7 @@ const SCENES = [
     checks: ["ok", "ok", "ok", "ok"] as readonly Check[],
     result: "통과 · uses가 한도에 닿아 Consumed",
     tone: "ok",
-    note: "네 검사를 모두 통과하면 consume이 uses를 1 올립니다. 한도 1에 닿았으므로 상태가 Consumed로 바뀝니다.",
+    note: "네 검사를 모두 통과하면 consume이 uses를 1 올린다. 한도 1에 닿았으므로 상태가 Consumed로 바뀐다.",
   },
   {
     label: "같은 token 재사용",
@@ -45,7 +45,7 @@ const SCENES = [
     checks: ["fail", "none", "none", "none"] as readonly Check[],
     result: "실패 · 이미 Consumed",
     tone: "fail",
-    note: "시각·scope·executor가 모두 앞과 똑같아도 첫 검사인 상태가 Consumed라 바로 막히고, 뒤 검사는 돌지 않습니다. 한 번 쓴 승인을 다시 쓰는 replay를 이렇게 거릅니다.",
+    note: "시각·scope·executor가 모두 앞과 똑같아도 첫 검사인 상태가 Consumed라 바로 막히고, 뒤 검사는 돌지 않는다. 한 번 쓴 승인을 다시 쓰는 replay를 이렇게 거른다.",
   },
   {
     label: "사용 전, 다른 branch",
@@ -56,7 +56,7 @@ const SCENES = [
     checks: ["ok", "ok", "fail", "none"] as readonly Check[],
     result: "실패 · scope mismatch",
     tone: "fail",
-    note: "1장면의 아직 쓰지 않은 token이라고 다시 가정합니다. action이 같아도 branch가 다르면 exact scope 검사에서 실패해 executor 검사까지 가지 않고, uses는 0 그대로입니다.",
+    note: "1장면의 아직 쓰지 않은 token이라고 다시 가정한다. action이 같아도 branch가 다르면 exact scope 검사에서 실패해 executor 검사까지 가지 않고, uses는 0 그대로다.",
   },
   {
     label: "사용 전, 다른 executor",
@@ -67,7 +67,7 @@ const SCENES = [
     checks: ["ok", "ok", "ok", "fail"] as readonly Check[],
     result: "실패 · unauthorized delegate",
     tone: "fail",
-    note: "scope가 모두 같아도 승인에 적힌 executor가 아니면 exact executor 검사에서 실패합니다. 승인한 사람과 실행하는 주체를 나눠 적은 이유가 여기서 드러납니다.",
+    note: "scope가 모두 같아도 승인에 적힌 executor가 아니면 exact executor 검사에서 실패한다. 승인한 사람과 실행하는 주체를 나눠 적은 이유가 여기서 드러난다.",
   },
 ] as const;
 
@@ -81,9 +81,9 @@ export default function TokenLifecycleViz() {
   return (
     <SceneShell
       eyebrow="승인 token 한 장"
-      title="한 번 쓴 승인, 다른 branch, 다른 executor는 같은 검사에서 막힙니다"
-      description="왼쪽은 ledger에 저장된 token, 오른쪽은 그 token을 쓰려는 요청입니다. agent A·B, branch fix-login·main, approver 사용자는 설명용 이름입니다(가정)."
-      note="이 ledger는 pinned 시점에 PermissionPolicy·dispatch와 연결된 소비 경로가 확인되지 않은 in-memory 모듈입니다. 그림은 ledger 단독의 검사 규칙입니다."
+      title="한 번 쓴 승인, 다른 branch, 다른 executor는 같은 검사에서 막힌다"
+      description="왼쪽은 ledger에 저장된 token, 오른쪽은 그 token을 쓰려는 요청이다. agent A·B, branch fix-login·main, approver 사용자는 설명용 이름이다(가정)."
+      note="이 ledger는 pinned 시점에 PermissionPolicy·dispatch와 연결된 소비 경로가 확인되지 않은 in-memory 모듈이다. 그림은 ledger 단독의 검사 규칙이다."
       ariaLabel="approval token의 uses와 상태가 consume, replay, scope mismatch, executor mismatch에서 어떻게 판정되는지"
       scenes={SCENES}
       render={(active) => (

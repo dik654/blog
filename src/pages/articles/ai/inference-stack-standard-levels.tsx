@@ -7,6 +7,7 @@ import ExplainedFormula from "@/components/ui/explained-formula";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { STACK_ENGINE_SHORT } from "./inference-stack-standard-levels/viz/stack-engine.shorts";
 import StandardLevelsViz from "./inference-stack-standard-levels/viz/StandardLevelsViz";
+import { STACK_BOUNDARY, STACK_LEVELS, STACK_PIN } from "./inference-stack-standard-levels/viz/sections.shorts";
 import HitRateViz from "./inference-stack-standard-levels/viz/HitRateViz";
 import {
   InferenceDeploymentMapReturn,
@@ -14,7 +15,7 @@ import {
 } from "./shared/InferenceDeploymentSeriesLocator";
 
 /**
- * 표준이라는 말에 세 수준이 섞여 있습니다
+ * 표준이라는 말에 세 수준이 섞여 있다
  *
  * 스택을 고를 때 무엇이 실제로 옮겨지는지를 가른다. 세 수준의 구분, 아래 두
  * 층의 공통성, 위층의 비이식성, 스택과 엔진의 분리, 그리고 라우팅 정책이
@@ -26,25 +27,21 @@ export default function InferenceStackStandardLevelsArticle() {
       <InferenceDeploymentSeriesLocator current="portability" />
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          세 층 가운데 두 층만 그대로 옮길 수 있습니다
+          세 층 가운데 두 층만 그대로 옮겨진다
         </h2>
         <StandardLevelsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            클러스터 A의 추론 서비스를 클러스터 B로 옮깁니다. InferencePool v1
-            객체와 요청마다 endpoint를 고르는 구현은 두 곳에서 공통입니다. GPU를
-            몇 개 띄우고 인증·용량을 확보하는 운영 매니페스트는 공급자마다 다릅니다.
+            클러스터 A의 추론 서비스를 클러스터 B로 옮긴다고 하자. InferencePool v1 객체와 요청마다 endpoint를 고르는 구현은 두 곳에서 공통이다. 하지만 GPU를 몇 개 띄우고 인증·용량을 확보하는 운영 매니페스트는 공급자마다 다르다.
           </p>
-          <p className="font-semibold">그림을 넘기기 전에 세 가지를 예측해 보세요.</p>
+          <p className="font-semibold">그림을 넘기기 전에 세 가지를 예측해 보자.</p>
           <ol>
-            <li>두 곳이 InferencePool v1을 지원하면 selector·targetPorts 선언을 재사용할 수 있을까요?</li>
-            <li>그 객체 하나가 새 공급자의 GPU capacity까지 자동으로 확보할까요?</li>
-            <li>스택을 골랐다는 사실만으로 내부 inference engine도 하나로 고정될까요?</li>
+            <li>두 곳이 InferencePool v1을 지원하면 selector·targetPorts 선언을 재사용할 수 있을까?</li>
+            <li>그 객체 하나가 새 공급자의 GPU capacity까지 자동으로 확보할까?</li>
+            <li>스택을 골랐다는 사실만으로 내부 inference engine도 하나로 고정될까?</li>
           </ol>
           <p>
-            답은 <strong>예, 아니요, 아니요</strong>입니다. API 객체는 옮길 수
-            있지만 provisioning·인증은 공급자 adapter가 맡습니다. 요청 경로
-            stack과 token을 만드는 engine도 별개의 선택입니다.
+            답은 <strong>예, 아니요, 아니요</strong>이다. API 객체는 옮길 수 있지만 provisioning·인증은 공급자 adapter가 맡는다. 요청 경로 stack과 token을 만드는 engine도 별개의 선택이다.
           </p>
         </div>
 
@@ -52,98 +49,87 @@ export default function InferenceStackStandardLevelsArticle() {
 
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
           <p className="leading-7">
-            이 글이 푸는 질문은 하나입니다.{" "}
+            이 글이 푸는 질문은 하나다.{" "}
             <strong>
               스택을 고를 때 무엇이 실제로 옮겨지고 무엇을 새로 짜야 하는가
             </strong>
-            입니다.
+            라는 물음이다.
           </p>
 
           <p className="leading-7">
-            순서는 세 수준을 가르고, 아래 두 층이 왜 공통인지 보고, 스택 선택과
-            엔진 선택이 왜 다른 결정인지 보고, 마지막으로 이 층이 실제로 무엇을
-            바꾸는지를 수치로 봅니다.
+            먼저 세 수준을 가르고 아래 두 층이 왜 공통인지 본 뒤, 스택 선택과 엔진 선택이 왜 다른 결정인지를 지나 이 층이 실제로 무엇을 바꾸는지 수치로 확인한다.
           </p>
 
           <p className="leading-7">
-            표준이라는 한 단어에는 자원의 모양, 요청 경로 구현, 운영 선언이
-            섞여 있습니다. 아래에서는 각 층의 이식성, stack과 engine의 선택,
-            라우팅 정책이 실제 hit rate를 바꾸는 경로를 차례로 봅니다.
+            표준이라는 한 단어에는 자원의 모양, 요청 경로 구현, 운영 선언이 섞여 있다. 층마다 옮길 수 있는 정도가 다르고, stack과 engine은 따로 고르며, 라우팅 정책은 실제 hit rate를 바꾼다.
           </p>
         </div>
       </section>
 
       <section id="three-levels" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 세 수준을 가르지 않으면 이식성을 말할 수 없습니다
+          부품 1. 세 수준을 가르지 않으면 이식성을 말할 수 없다
         </h2>
+        <ShortExplainer spec={STACK_LEVELS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            같은 스택이 표준을 따른다고 할 때 무엇이 표준인지를 물어야 합니다.
-            세 가지를 나눠 보면 답이 서로 다릅니다.
+            어떤 스택이 표준을 따른다고 하면 무엇이 표준인지부터 물어야 한다.
+            셋으로 나눠 놓고 보면 답이 서로 다르다.
           </p>
 
           <p className="leading-7">
-            아래층은 자원의 모양입니다. 같은 스냅샷을 띄운 파드 집합을 하나의
-            풀로 선언하는 자원이 여기 있습니다. 스펙이 있고 적합성 시험이
-            있습니다.
+            아래층은 자원의 모양이다. 같은 스냅샷을 띄운 파드 집합을 하나의 풀로 선언하는 자원이 여기 있는데, 스펙도 있고 적합성 시험도 있다.
           </p>
 
           <p className="leading-7">
-            가운데층은 요청마다 도는 구현체입니다. 그 풀에서 파드를 고르는
-            컴포넌트이고, 큐 깊이와 캐시 여유와 어댑터 위치를 봅니다. 이것도
-            공통입니다.
+            가운데층은 요청마다 도는 구현체다. 그 풀에서 파드를 고르는 컴포넌트로, 큐 깊이와 캐시 여유와 어댑터 위치를 본다. 이 층도 공통이다.
           </p>
 
           <p className="leading-7">
-            위층은 운영입니다. 무엇을 얼마나 띄울지 선언하는 자원, 그것을
-            인증하는 방식, 그리고 용량을 확보하는 경로입니다. 여기는 공급자마다
-            이름도 모양도 다릅니다.
+            위층은 운영이다. 무엇을 얼마나 띄울지 선언하는 자원, 그것을 인증하는 방식, 용량을 확보하는 경로가 여기 속하며 공급자마다 이름도 모양도 다르다.
           </p>
 
           <p className="leading-7">
-            그래서 판정은 하나가 아니라 셋입니다. 오픈소스가 지원하는가, 관리형
+            그래서 판정은 하나가 아니라 셋이다. 오픈소스가 지원하는가, 관리형
             상품이 지원하는가, 같은 선언으로 운영되는가.{" "}
-            <strong>앞의 둘은 맞고 셋째는 아닙니다.</strong>
+            <strong>앞의 둘은 맞고 셋째는 아니다.</strong>
           </p>
 
           <p className="leading-7">
-            이 구분이 실전에서 하는 일이 있습니다. 옮길 때 무엇을 다시 짜야
-            하는지를 미리 셀 수 있게 해 주고, 그 몫만 공급자별 어댑터로 떼어
-            두게 합니다.
+            이 구분은 실전에서 쓸모가 있다. 옮길 때 무엇을 다시 짜야 하는지 미리 셀 수 있고, 그 몫만 공급자별 어댑터로 떼어 두면 되기 때문이다.
           </p>
         </div>
 
         <TermBreakdown
-          title="세 수준의 판정이 각각 다릅니다"
-          description="같은 스택에 대해 세 질문의 답이 달라서, 하나로 물으면 답이 반만 맞습니다."
+          title="세 수준의 판정이 각각 다르다"
+          description="같은 스택을 놓고도 세 질문의 답이 달라서, 하나로 물으면 반만 맞는 답이 나온다."
           items={[
             {
               term: "자원의 모양",
               description:
-                "같은 스냅샷을 띄운 파드 집합을 선언하는 API 객체입니다.",
+                "같은 스냅샷을 띄운 파드 집합을 선언하는 API 객체다.",
               example:
-                "풀의 선택자와 대상 포트, 그리고 파드를 고르는 컴포넌트를 가리키는 참조를 적습니다.",
+                "풀의 선택자와 대상 포트, 그리고 파드를 고르는 컴포넌트를 가리키는 참조를 적는다.",
               boundary:
-                "단일 클러스터 범위입니다. 클러스터를 가로질러 이 풀을 내보내고 들여오는 공개 표준은 아직 없습니다.",
+                "단일 클러스터 범위다. 클러스터를 가로질러 이 풀을 내보내고 들여오는 공개 표준은 아직 없다.",
             },
             {
               term: "요청 경로 구현체",
               description:
-                "풀 안에서 파드를 고르는 컴포넌트이며 요청마다 돕니다.",
+                "풀 안에서 파드를 고르는 컴포넌트이며 요청마다 돈다.",
               example:
-                "파드가 내보내는 대기 요청 수와 캐시 사용률과 적재된 어댑터 목록을 보고 고릅니다.",
+                "파드가 내보내는 대기 요청 수와 캐시 사용률, 적재된 어댑터 목록을 보고 고른다.",
               boundary:
-                "이 컴포넌트 자체가 단일 장애점이자 병목이 될 수 있어 별도로 이중화해야 합니다.",
+                "이 컴포넌트 자체가 단일 장애점이자 병목이 될 수 있어 별도로 이중화해야 한다.",
             },
             {
               term: "운영 매니페스트",
               description:
-                "무엇을 얼마나 띄울지 선언하는 제어 자원과 인증·용량 확보입니다.",
+                "무엇을 얼마나 띄울지 선언하는 제어 자원과 인증·용량 확보다.",
               example:
-                "같은 일을 하는 자원이 공급자마다 다른 이름과 다른 필드로 있습니다.",
+                "같은 일을 하는 자원이 공급자마다 다른 이름과 다른 필드로 존재한다.",
               boundary:
-                "여기가 옮겨지지 않으므로, 이 층만 공급자별 어댑터로 떼어 두는 것이 이식성을 확보하는 실제 방법입니다.",
+                "이 층은 옮겨지지 않으므로 공급자별 어댑터로 따로 떼어 두는 것이 이식성을 확보하는 실제 방법이다.",
             },
           ]}
         />
@@ -153,55 +139,38 @@ export default function InferenceStackStandardLevelsArticle() {
           citeKey={1}
           href="https://gateway-api-inference-extension.sigs.k8s.io/api-types/inferencepool/"
         >
-          아래층이 실제로 표준이라는 근거입니다. 같은 연산 구성·가속기·기반
-          모델·모델 서버를 공유하는 파드 집합을 하나의 자원으로 정의하고, 파드를
-          고르는 컴포넌트가 보는 지표로 &ldquo;the KV-cache utilization, queue
-          length of pending requests, active LoRA adapters, etc.&rdquo;를
-          듭니다. 같은 문서가 이 자원을 &ldquo;GA since v1.0.0&rdquo;으로
-          표시합니다. 문서를 직접 열어 확인했습니다. v1.5.0부터
-          <code>endpointPickerRef</code>는 API 수준에서 선택 항목이지만, 공식 문서는
-          아직 대부분의 구현에서 필요하다고 경고합니다. 위층의 제어
-          자원이 공급자마다 다르다는 것은 이 문서가 다루지 않으며 그 판단은 이
-          글의 것입니다.
+          아래층이 실제로 표준이라는 근거다. 같은 연산 구성·가속기·기반 모델·모델 서버를 공유하는 파드 집합을 하나의 자원으로 정의하고, 파드를 고르는 컴포넌트가 보는 지표로 &ldquo;the KV-cache utilization, queue length of pending requests, active LoRA adapters, etc.&rdquo;를 든다. 같은 문서가 이 자원을 &ldquo;GA since v1.0.0&rdquo;으로 표시한다. 문서를 직접 열어 확인했다. v1.5.0부터
+          <code>endpointPickerRef</code>는 API 수준에서 선택 항목이지만, 공식 문서는 아직 대부분의 구현에서 필요하다고 경고한다. 위층의 제어 자원이 공급자마다 다르다는 점은 이 문서가 다루지 않으며 그 판단은 이 글의 것이다.
         </CitationBlock>
       </section>
 
       <section id="engine-vs-stack" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 스택을 고르는 것과 엔진을 고르는 것은 다른 결정입니다
+          부품 2. 스택 고르기와 엔진 고르기는 다른 결정이다
         </h2>
+        <ShortExplainer spec={STACK_ENGINE_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            스택을 고르면 엔진도 따라 정해진다고 생각하기 쉽습니다. 실제로는
-            두 결정이 분리되어 있고, 그 사실을 놓치면 선택지를 스스로 좁힙니다.
+            스택을 고르면 엔진도 따라 정해진다고 생각하기 쉽다. 실제로는 두 결정이 분리되어 있는데, 이 사실을 놓치면 선택지를 스스로 좁히게 된다.
           </p>
 
           <p className="leading-7">
-            스택이 하는 일은 어느 파드로 보낼지를 정하는 것입니다. 파드 안에서
-            토큰을 만드는 일은 엔진이 합니다. 스택은 엔진이 내보내는 지표만
-            읽습니다.
+            스택이 하는 일은 어느 파드로 보낼지 정하는 데까지고, 파드 안에서 토큰을 만드는 일은 엔진이 맡는다. 스택은 엔진이 내보내는 지표만 읽는다.
           </p>
 
           <p className="leading-7">
-            그래서 같은 스택이 여러 엔진 위에 놓일 수 있습니다. 공개된 llm-d
-            저장소는 vLLM과 SGLang 두 엔진을 거쳐 여러 가속기에서 검증했다고
-            밝히고, 구성 요소와 Helm 차트의 버전은 GitHub Releases 페이지에 둡니다.
+            그래서 같은 스택이 여러 엔진 위에 놓일 수 있다. 공개된 llm-d 저장소는 vLLM과 SGLang 두 엔진을 거쳐 여러 가속기에서 검증했다고 밝히고, 구성 요소와 Helm 차트의 버전은 GitHub Releases 페이지에 둔다.
           </p>
 
           <p className="leading-7">
-            다만 목록에 올라 있다는 것과 모든 경로가 같은 성숙도라는 것은 다른
-            말입니다. 분리 배치나 캐시 전송 같은 기능이 엔진마다 같은 수준으로
-            준비되어 있는지는 따로 확인해야 합니다.
+            다만 목록에 올라 있다는 것과 모든 경로의 성숙도가 같다는 것은 다른 말이다. 분리 배치나 캐시 전송 같은 기능이 엔진마다 같은 수준으로 준비되어 있는지는 따로 확인해야 한다.
           </p>
 
           <p className="leading-7">
-            그래서 실전 순서는 이렇습니다. 스택은 아래 두 층의 표준을 따르는
-            것으로 고르고, 엔진은 지금 쓰려는 기능이 그 엔진 경로에서 실제로
-            검증됐는지로 고릅니다. 두 판단을 한 번에 묶지 않습니다.
+            그러니 실전에서는 순서가 정해진다. 스택은 아래 두 층의 표준을 따르는 것으로 고르고, 엔진은 지금 쓰려는 기능이 그 엔진 경로에서 실제로 검증됐는지를 보고 고른다. 두 판단을 한 번에 묶지 않는다.
           </p>
         </div>
 
-        <ShortExplainer spec={STACK_ENGINE_SHORT} />
         <AlgorithmBlock
           title="스택과 엔진을 나눠 고르는 절차"
           input={[
@@ -212,23 +181,23 @@ export default function InferenceStackStandardLevelsArticle() {
           steps={[
             {
               code: "아래 두 층이 표준 자원과 공통 구현체인지 확인한다",
-              note: "여기가 아니면 옮길 때 전부 새로 짜게 됩니다. 적합성 시험이 있는지로 확인합니다.",
+              note: "여기가 아니면 옮길 때 전부 새로 짜야 한다. 적합성 시험이 있는지로 확인한다.",
             },
             {
               code: "위층에서 공급자마다 다른 부분을 목록으로 뽑는다",
-              note: "제어 자원 이름, 인증 방식, 용량 확보 경로입니다. 이 목록이 곧 어댑터의 범위입니다.",
+              note: "제어 자원 이름, 인증 방식, 용량 확보 경로가 해당한다. 이 목록이 곧 어댑터의 범위다.",
             },
             {
               code: "쓰려는 기능마다 그 엔진 경로의 검증 상태를 확인한다",
-              note: "구성표에 올라 있는 것과 그 경로가 검증된 것은 다릅니다. 릴리스 노트의 상태 표기를 봅니다.",
+              note: "구성표에 올라 있는 것과 그 경로가 검증된 것은 다르다. 릴리스 노트의 상태 표기를 본다.",
             },
             {
               code: "스택 구성표가 명시한 버전 조합을 그대로 핀한다",
-              note: "구성 요소를 개별로 올리지 않습니다. 검증된 단위가 조합이지 개별 버전이 아닙니다.",
+              note: "구성 요소를 개별로 올리지 않는다. 검증된 단위는 개별 버전이 아니라 조합이기 때문이다.",
             },
             {
               code: "상위 버전이 필요하면 따로 검증한 뒤 승격한다",
-              note: "릴리스 주기가 짧고 드라이버 요구가 바뀌는 변경이 섞여 들어옵니다.",
+              note: "릴리스 주기가 짧고 드라이버 요구가 바뀌는 변경이 섞여 들어온다.",
             },
           ]}
           output="아래 두 층의 표준 선언, 위층 어댑터의 범위, 그리고 핀할 버전 조합"
@@ -238,77 +207,74 @@ export default function InferenceStackStandardLevelsArticle() {
 
       <section id="hit-rate" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 이 층이 실제로 바꾸는 것은 다시 계산할 양입니다
+          부품 3. 이 층이 실제로 바꾸는 것은 다시 계산할 양이다
         </h2>
+        <HitRateViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            표준이 왜 이 모양인지는 이 층이 무엇을 바꾸는지를 보면 나옵니다.
-            파드를 고르는 일이 왜 따로 떼어져 표준이 됐는지의 이유입니다.
+            표준이 왜 이 모양인지는 이 층이 무엇을 바꾸는지 보면 드러난다.
+            파드를 고르는 일이 따로 떼어져 표준이 된 이유도 여기 있다.
           </p>
 
           <p className="leading-7">
-            같은 앞부분을 쓰는 요청들이 있습니다. 시스템 프롬프트나 도구 정의나
-            대화 이력입니다. 그 앞부분은 한 번 계산해 두면 캐시에 남습니다.
+            같은 앞부분을 쓰는 요청들을 생각해 보자. 시스템 프롬프트나 도구 정의, 대화 이력 같은 것이 그 앞부분인데, 한 번 계산해 두면 캐시에 남는다.
           </p>
 
           <p className="leading-7">
-            그런데 돌아가며 보내면 그 요청들이 서로 다른 파드로 흩어집니다.
-            복제본이 여덟이면 앞 요청이 만들어 둔 캐시를 뒤 요청이 쓸 확률이
-            8분의 1 수준입니다. 거의 매번 다시 계산합니다.
+            그런데 돌아가며 보내면 그 요청들이 서로 다른 파드로 흩어진다.
+            복제본이 여덟이면 앞 요청이 만들어 둔 캐시를 뒤 요청이 쓸 확률이 8분의 1 수준이라 거의 매번 다시 계산하게 된다.
           </p>
 
           <p className="leading-7">
-            캐시가 어디 있는지를 보고 고르면 같은 앞부분을 쓰는 요청이 한 곳으로
-            모입니다. 첫 요청만 계산하고 나머지는 건너뜁니다.
+            캐시가 어디 있는지 보고 고르면 같은 앞부분을 쓰는 요청이 한 곳으로 모인다. 그러면 첫 요청만 계산하고 나머지는 건너뛴다.
           </p>
 
           <p className="leading-7">
-            공개된 실험에서 이 차이가 첫 토큰을 35초에서 120밀리초로 줄였습니다.
-            약 292배입니다. 다시 계산할 양이 준 것은 그보다 훨씬 작은 배수인데도
-            그렇습니다.
+            공개된 실험에서 이 차이가 첫 토큰을 35초에서 120밀리초로 줄였다.
+            약 292배다. 다시 계산할 양은 그보다 훨씬 작은 배수로만 줄었는데도 그렇다.
           </p>
 
           <p className="leading-7">
-            차이가 나는 이유는 줄어든 일감이 큐를 포화에서 빼냈기 때문입니다.
+            이런 차이는 줄어든 일감이 큐를 포화에서 빼냈기 때문에 생긴다.
             <Link to="/cs/ai/region-agnostic-inference-routing#six-choices">
               앞 글의 분해
             </Link>
-            에서 큐 대기만 부하에 비선형이었던 것과 같은 자리입니다.
+            에서 큐 대기만 부하에 비선형이었던 것과 같은 자리다.
           </p>
         </div>
 
         <ExplainedFormula
-          question="어디로 보낼지가 다시 계산할 양을 얼마나 바꿉니까?"
-          idea="앞부분이 캐시에 있으면 그만큼은 계산을 건너뜁니다. 그래서 다시 계산할 양은 적중하지 않은 비율에 비례하고, 그 적중률은 캐시의 성질이 아니라 라우팅 정책이 정합니다. 돌아가며 보내면 같은 앞부분을 쓰는 요청이 복제본 수만큼 흩어져 적중률이 그 역수 수준으로 떨어지고, 캐시 위치를 보고 모으면 첫 요청을 뺀 나머지가 모두 적중합니다."
+          question="어디로 보낼지가 다시 계산할 양을 얼마나 바꿀까?"
+          idea="앞부분이 캐시에 있으면 그만큼은 계산을 건너뛴다. 그래서 다시 계산할 양은 적중하지 않은 비율에 비례하는데, 그 적중률은 캐시의 성질이 아니라 라우팅 정책이 정한다. 돌아가며 보내면 같은 앞부분을 쓰는 요청이 복제본 수만큼 흩어져 적중률이 그 역수 수준으로 떨어지고, 캐시 위치를 보고 모으면 첫 요청을 뺀 나머지가 모두 적중한다."
           formula={String.raw`W = \lambda\,L\,(1 - h), \qquad h_{\text{RR}} \approx \frac{1}{N}, \qquad h_{\text{cache}} \approx \frac{g-1}{g}`}
           annotatedFormula={String.raw`W = \lambda\,L\,\underbrace{(1 - h)}_{\text{적중하지 않은 몫}}, \qquad \underbrace{h_{\text{RR}} \approx \frac{1}{N}}_{\text{흩뿌릴 때}}, \qquad \underbrace{h_{\text{cache}} \approx \frac{g-1}{g}}_{\text{모을 때}}`}
           operations={[
             {
               expression: String.raw`\lambda\,L`,
               annotation: [
-                "초당 들어오는 요청 수에 요청당 앞부분 길이를 곱한 것으로, 캐시가 없을 때 계산해야 하는 총량입니다.",
-                "여기까지는 라우팅과 무관합니다. 워크로드가 정하는 값입니다.",
+                "초당 들어오는 요청 수에 요청당 앞부분 길이를 곱한 값으로, 캐시가 없을 때 계산해야 하는 총량이다.",
+                "여기까지는 라우팅과 무관하고 워크로드가 정하는 값이다.",
               ],
             },
             {
               expression: String.raw`(1 - h)`,
               annotation: [
-                "적중하지 않아 실제로 다시 계산해야 하는 비율입니다.",
-                "적중률이 0.125에서 0.8로 오르면 이 값이 0.875에서 0.2가 되어 일감이 약 4.4분의 1이 됩니다.",
+                "적중하지 않아 실제로 다시 계산해야 하는 비율이다.",
+                "적중률이 0.125에서 0.8로 오르면 이 값이 0.875에서 0.2가 되어 일감이 약 4.4분의 1이 된다.",
               ],
             },
             {
               expression: String.raw`h_{\text{RR}} \approx \frac{1}{N}`,
               annotation: [
-                "복제본 N개에 차례로 뿌리면 같은 앞부분을 쓰는 요청이 흩어져, 앞 요청이 남긴 캐시를 만날 확률이 복제본 수의 역수 수준이 됩니다.",
-                "복제본을 늘릴수록 이 값이 떨어집니다. 규모를 키우는 것이 이 정책 아래에서는 적중률을 깎는 방향으로 작용합니다.",
+                "복제본 N개에 차례로 뿌리면 같은 앞부분을 쓰는 요청이 흩어져, 앞 요청이 남긴 캐시를 만날 확률이 복제본 수의 역수 수준이 된다.",
+                "복제본을 늘릴수록 이 값이 떨어진다. 이 정책 아래에서는 규모를 키우는 일이 적중률을 깎는 방향으로 작용하는 셈이다.",
               ],
             },
             {
               expression: String.raw`h_{\text{cache}} \approx \frac{g-1}{g}`,
               annotation: [
-                "같은 앞부분을 쓰는 요청 g개를 한 곳으로 모으면 첫 요청만 계산하고 나머지가 적중합니다.",
-                "그룹이 클수록 1에 가까워집니다. 공유 앞부분이 짧거나 그룹이 작으면 이 이득 자체가 작아집니다.",
+                "같은 앞부분을 쓰는 요청 g개를 한 곳으로 모으면 첫 요청만 계산하고 나머지가 적중한다.",
+                "그룹이 클수록 1에 가까워진다. 공유 앞부분이 짧거나 그룹이 작으면 이 이득 자체가 작아진다.",
               ],
             },
           ]}
@@ -317,79 +283,63 @@ export default function InferenceStackStandardLevelsArticle() {
               symbol: String.raw`h`,
               name: "앞부분 적중률",
               description:
-                "요청의 앞부분 가운데 이미 캐시에 있어 계산을 건너뛴 비율이며, 한 토큰이라도 맞은 요청의 비율과는 다른 값입니다.",
+                "요청의 앞부분 가운데 이미 캐시에 있어 계산을 건너뛴 비율이며, 한 토큰이라도 맞은 요청의 비율과는 다른 값이다.",
             },
             {
               symbol: String.raw`N`,
               name: "복제본 수",
               description:
-                "같은 스냅샷을 띄운 파드의 수이며, 돌아가며 보낼 때 요청이 흩어지는 폭을 정합니다.",
+                "같은 스냅샷을 띄운 파드의 수이며, 돌아가며 보낼 때 요청이 흩어지는 폭을 정한다.",
             },
             {
               symbol: String.raw`g`,
               name: "같은 앞부분을 쓰는 요청 수",
               description:
-                "한 그룹의 크기이며, 모아 보냈을 때 첫 요청을 뺀 나머지가 적중합니다.",
+                "한 그룹의 크기이며, 모아 보냈을 때 첫 요청을 뺀 나머지가 적중한다.",
             },
           ]}
           assumptions={[
-            "캐시가 그룹이 다 지나갈 때까지 축출되지 않는다고 둡니다. 실제로는 다른 요청이 밀어내면 적중률이 떨어지고, 그래서 캐시 용량과 축출 정책이 이 식에 들어옵니다.",
-            "돌아가며 보내는 정책에서 요청이 복제본에 고르게 흩어진다고 둡니다. 실제 분포는 도착 패턴에 따라 다르므로 역수는 어림입니다.",
-            "일감이 줄면 대기도 같은 비율로 준다고 두지 않습니다. 이 식은 일감까지만 말하고 대기는 별도의 비선형 관계입니다.",
+            "캐시가 그룹이 다 지나갈 때까지 축출되지 않는다고 둔다. 실제로는 다른 요청이 밀어내면 적중률이 떨어지므로, 캐시 용량과 축출 정책이 이 식에 들어온다.",
+            "돌아가며 보내는 정책에서는 요청이 복제본에 고르게 흩어진다고 둔다. 실제 분포는 도착 패턴에 따라 다르므로 역수는 어림이다.",
+            "일감이 줄면 대기도 같은 비율로 준다고 두지 않는다. 이 식은 일감까지만 말하며, 대기는 별도의 비선형 관계다.",
           ]}
-          interpretation="복제본이 여덟이고 같은 앞부분을 쓰는 요청이 다섯 개인 구성을 보겠습니다. 돌아가며 보내면 적중률이 8분의 1인 12.5퍼센트 수준이라 다시 계산할 양이 87.5퍼센트이고, 캐시 위치를 보고 모으면 다섯 중 넷이 적중해 20퍼센트만 남습니다. 일감은 약 4.4분의 1이 됩니다. 그런데 공개된 실험에서 첫 토큰은 35초에서 120밀리초로 약 292배 줄었습니다. 여기서 읽어야 할 것은 292가 4.4의 산술이 아니라는 점입니다. 줄어든 일감이 큐를 포화에서 빼냈고, 포화 근처에서는 대기가 일감에 비선형으로 반응합니다. 읽으면 안 되는 것은 이 배수를 다른 워크로드에 옮기는 것입니다. 공유 앞부분이 긴 합성 워크로드에서 나온 값이고, 공유가 적으면 g가 작아 적중률 자체가 오르지 않습니다. 이 실험의 스케줄러는 캐시 위치와 부하를 함께 보는 점수를 쓰므로, 배수를 캐시 위치만의 효과로 읽어서도 안 됩니다."
+          interpretation="복제본이 여덟이고 같은 앞부분을 쓰는 요청이 다섯 개인 구성을 보자. 돌아가며 보내면 적중률이 8분의 1인 12.5퍼센트 수준이라 다시 계산할 양이 87.5퍼센트이고, 캐시 위치를 보고 모으면 다섯 중 넷이 적중해 20퍼센트만 남는다. 일감은 약 4.4분의 1이 된다. 그런데 공개된 실험에서 첫 토큰은 35초에서 120밀리초로 약 292배 줄었다. 여기서 읽어야 할 것은 292가 4.4의 산술이 아니라는 점이다. 줄어든 일감이 큐를 포화에서 빼냈고, 포화 근처에서는 대기가 일감에 비선형으로 반응한다. 읽으면 안 되는 것은 이 배수를 다른 워크로드에 옮기는 일이다. 공유 앞부분이 긴 합성 워크로드에서 나온 값이고, 공유가 적으면 g가 작아 적중률 자체가 오르지 않는다. 이 실험의 스케줄러는 캐시 위치와 부하를 함께 보는 점수를 쓰므로, 배수를 캐시 위치만의 효과로 읽어서도 안 된다."
         />
-
-        <HitRateViz />
 
         <CitationBlock
           source="Red Hat Developer — Intelligent inference scheduling with llm-d (2026-06-11)"
           citeKey={2}
           href="https://developers.redhat.com/articles/2026/06/11/intelligent-inference-scheduling-llm-d-red-hat-ai"
         >
-          구성과 결과를 그대로 옮기면 이렇습니다. &ldquo;8 vLLM replicas on 16
-          H100 GPUs (2 GPUs each, Tensor Parallelism = 2), Qwen/Qwen3-32B,
-          shared-prefix synthetic workload (150 groups, 5 prompts per group) at
-          60 requests per second&rdquo;에서 첫 토큰이 &ldquo;35 seconds to 120
-          milliseconds&rdquo;로, 처리량이 &ldquo;More than doubled
-          (+151%)&rdquo;, 요청 지연이 &ldquo;Down 35%&rdquo;입니다. 글을 직접
-          열어 확인했습니다. 같은 하드웨어에서 일반 Kubernetes Service 라우팅과
-          캐시·부하 점수 스케줄러를 견준 결과이며, 이
-          숫자는 공유 앞부분이 긴 합성 워크로드에서 나온 것이며 다른 워크로드로
-          옮길 수 없습니다.
+          구성과 결과를 그대로 옮기면 다음과 같다. &ldquo;8 vLLM replicas on 16 H100 GPUs (2 GPUs each, Tensor Parallelism = 2), Qwen/Qwen3-32B, shared-prefix synthetic workload (150 groups, 5 prompts per group) at 60 requests per second&rdquo;에서 첫 토큰이 &ldquo;35 seconds to 120 milliseconds&rdquo;로, 처리량이 &ldquo;More than doubled (+151%)&rdquo;, 요청 지연이 &ldquo;Down 35%&rdquo;다. 글을 직접 열어 확인했다. 같은 하드웨어에서 일반 Kubernetes Service 라우팅과 캐시·부하 점수 스케줄러를 견준 결과이며, 이 숫자는 공유 앞부분이 긴 합성 워크로드에서 나온 것이며 다른 워크로드로 옮길 수 없다.
         </CitationBlock>
       </section>
 
       <section id="version-pinning" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 검증된 단위는 개별 버전이 아니라 조합입니다
+          부품 4. 검증된 단위는 개별 버전이 아니라 조합이다
         </h2>
+        <ShortExplainer spec={STACK_PIN} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            아래 두 층이 공통이라고 해서 아무 버전이나 섞어도 되는 것은
-            아닙니다. 이 영역은 릴리스 주기가 짧고 구성 요소가 여럿입니다.
+            아래 두 층이 공통이라고 해서 아무 버전이나 섞어도 되는 것은 아니다. 이 영역은 릴리스 주기가 짧고 구성 요소도 여럿이다.
           </p>
 
           <p className="leading-7">
-            스택이 구성 요소 여럿으로 이뤄져 있다면 릴리스가 어떤 버전 조합을
-            검증했는지를 문서에서 확인해야 합니다. 검증한 단위는 개별 버전이 아니라
-            그 조합이라는 것이 이 절의 가정입니다.
+            스택이 구성 요소 여럿으로 이뤄져 있다면 릴리스가 어떤 버전 조합을 검증했는지 문서에서 확인해야 한다. 검증한 단위는 개별 버전이 아니라 그 조합이라는 것이 이 절의 가정이다.
           </p>
 
           <p className="leading-7">
-            여기서 흔한 실수가 구성 요소 하나만 최신으로 올리는 것입니다. 각각이
-            안정 버전이어도 그 조합은 아무도 돌려 보지 않은 것입니다.
+            흔한 실수는 구성 요소 하나만 최신으로 올리는 것이다. 각각이 안정 버전이어도 그 조합은 아무도 돌려 본 적이 없다.
           </p>
 
           <p className="leading-7">
-            변경의 성격도 봐야 합니다. 어떤 릴리스는 드라이버 하한을 올립니다.
-            그러면 스택 하나를 올리는 일이 노드 전체를 건드리는 일이 됩니다.
+            변경의 성격도 살펴야 하는데, 어떤 릴리스는 드라이버 하한을 올린다.
+            그러면 스택 하나를 올리는 일이 노드 전체를 건드리는 일이 된다.
           </p>
 
           <p className="leading-7">
-            그래서 규칙이 둘입니다. 구성표가 적은 조합을 그대로 핀하고, 상위
-            버전이 필요하면 따로 검증한 뒤 승격합니다. 표준을 따른다는 것이
-            버전 자유를 뜻하지 않습니다.
+            따라서 규칙은 둘이다. 구성표가 적은 조합을 그대로 핀하고, 상위 버전이 필요하면 따로 검증한 뒤 승격한다. 표준을 따른다는 것이 버전 자유를 뜻하지는 않는다.
           </p>
         </div>
 
@@ -397,40 +347,32 @@ export default function InferenceStackStandardLevelsArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          한 클러스터 안까지가 표준이고, 그 바깥은 아직 아닙니다
+          표준은 한 클러스터 안까지, 그 바깥은 아직
         </h2>
+        <ShortExplainer spec={STACK_BOUNDARY} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            네 부품을 합치면 이렇습니다. 표준이라는 말에 세 수준이 섞여 있고,
-            아래 둘은 옮겨지며 위층은 어댑터로 떼어 내고, 스택과 엔진은 다른
-            결정이며, 검증된 단위는 조합입니다.
+            네 부품을 합쳐 보자. 표준이라는 말에는 세 수준이 섞여 있고, 아래 둘은 옮겨지며 위층은 어댑터로 떼어 내고, 스택과 엔진은 다른 결정이며, 검증된 단위는 조합이다.
           </p>
 
           <p className="leading-7">
-            그리고 이 전부가 한 클러스터 안의 이야기입니다. 클러스터를 가로질러
-            이 풀을 내보내고 들여오는 공개 표준은 아직 없습니다. 앞 글에서 리전
-            게이트웨이가 다른 클러스터의 풀을 가리키는 연결을 직접 만들어야
-            한다고 적은 것이 이 자리입니다.
+            그리고 이 전부가 한 클러스터 안의 이야기다. 클러스터를 가로질러 이 풀을 내보내고 들여오는 공개 표준은 아직 없다. 앞 글에서 리전 게이트웨이가 다른 클러스터의 풀을 가리키는 연결을 직접 만들어야 한다고 적은 것이 바로 이 자리다.
           </p>
 
           <p className="leading-7">
-            그래서 멀티리전으로 가는 팀은 아래 두 층의 이식성과 별개로 그
-            연결을 자기 자산으로 갖게 됩니다. 표준을 따랐다고 해서 그 부분이
-            줄어들지는 않습니다.
+            그래서 멀티리전으로 가는 팀은 아래 두 층의 이식성과 별개로 그 연결을 자기 자산으로 갖게 된다. 표준을 따랐다고 해서 그 부분이 줄어들지는 않는다.
           </p>
 
           <p className="leading-7">
-            다루지 않은 것을 밝혀 둡니다. 제품별 비교표와 우열 판단, 그리고
-            분리 배치나 전문가 병렬 같은 개별 기능의 설계는 이 글의 범위 밖입니다. 버전과 이름은 몇 달 단위로 바뀌므로 특정 시점의 목록을
-            싣지 않았습니다.
+            다루지 않은 것도 밝혀 둔다. 제품별 비교표와 우열 판단, 분리 배치나 전문가 병렬 같은 개별 기능의 설계는 이 글의 범위 밖이다. 버전과 이름은 몇 달 단위로 바뀌므로 특정 시점의 목록을 싣지 않았다.
           </p>
 
           <div className="rounded-lg border border-dashed p-4">
             <p className="font-semibold">확인하지 못한 것</p>
             <ul className="mt-2 list-disc pl-5">
-              <li>엔진별 기능(분리 배치, 캐시 전송)의 성숙도가 같은지는 열어 본 자료에 없습니다. 쓸 기능마다 해당 릴리스 노트에서 확인해야 합니다.</li>
-              <li>표준 저장소와 구현체 저장소의 역할 분담이 어떻게 바뀌어 왔는지는 확인하지 못해 싣지 않았습니다.</li>
-              <li>공유 앞부분이 짧은 워크로드에서 이득이 얼마나 줄어드는지는 위 글이 방향만 말하고 수치는 주지 않습니다.</li>
+              <li>엔진별 기능(분리 배치, 캐시 전송)의 성숙도가 같은지는 열어 본 자료에 없다. 쓸 기능마다 해당 릴리스 노트에서 확인해야 한다.</li>
+              <li>표준 저장소와 구현체 저장소의 역할 분담이 어떻게 바뀌어 왔는지는 확인하지 못해 싣지 않았다.</li>
+              <li>공유 앞부분이 짧은 워크로드에서 이득이 얼마나 줄어드는지는 위 글이 방향만 말하고 수치는 주지 않는다.</li>
             </ul>
           </div>
 
@@ -440,8 +382,7 @@ export default function InferenceStackStandardLevelsArticle() {
               요청 경로
             </Link>
             가, 그 선택이 장애 때 어떻게 작동하는지는{" "}
-            <Link to="/cs/ai/inference-failure-absorption">장애 흡수</Link>가
-            맡습니다.
+            <Link to="/cs/ai/inference-failure-absorption">장애 흡수</Link>가 맡는다.
           </p>
         </div>
       </section>

@@ -12,6 +12,7 @@ export default function Recovery() {
     <>
       <section id="lossy-recovery" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 손실을 없애지 말고 싸게 만들면 PFC가 필요 없어진다</h2>
+        <ShortExplainer spec={RDMA_GOBACKN_VS_SACK_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             앞의 세 신호는 큐가 넘치기 전에 줄이려는 방법이고, 줄이는 데 실패하면 패킷이 버려진다. PFC는 그 손실을 없애려고 링크를 멈추는 장치였지만 멈춤이 번지는 사고를 부른다(<Link to="/cs/gpu/roce-congestion-host-vs-switch#pfc-incidents">1번 글</Link>). IRN은 질문을 뒤집어, 손실이 나도 비싸지 않게 만들 수는 없는지 묻는다.
@@ -20,7 +21,6 @@ export default function Recovery() {
             RoCE NIC가 손실에 약한 이유는 순서가 어긋난 패킷을 받으면 버리고 부정 응답을 보내기 때문이다. 보내는 쪽은 그 지점부터 전부 다시 보내는 go-back-N으로 대응한다. 패킷 하나가 사라진 대가로 뒤따르던 멀쩡한 패킷까지 다시 오가니 손실 한 번이 비싸다.
           </p>
         </div>
-        <ShortExplainer spec={RDMA_GOBACKN_VS_SACK_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 100개 중 40번이 사라지면"
           question="go-back-N과 선택 재전송은 다시 보내는 양이 얼마나 다를까?"
@@ -72,6 +72,7 @@ export default function Recovery() {
 
       <section id="spray-and-reorder" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 한 길에 몰리는 흐름을 패킷 단위로 흩으면 순서가 뒤섞인다</h2>
+        <ShortExplainer spec={RDMA_SPRAY_REORDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             신호를 아무리 정확히 받아도 AI 학습의 흐름은 수가 적고 하나가 크다. 기존 ECMP는 흐름의 헤더를 해시해 길 하나를 고정하므로, 큰 흐름 둘이 같은 길에 겹치면 그 길만 가득 차고 옆 길은 빈다. 1번 글이 다루는 incast와 달리 망 한가운데서 생기는 쏠림이다.
@@ -117,7 +118,6 @@ export default function Recovery() {
             살포의 도구는 ECMP 해시에 들어가는 필드 하나를 패킷마다 바꾸는 것이다. UEC는 이를 엔트로피 값이라 부르고 UDP/IP에서는 UDP 소스 포트를 쓴다. 송신자가 패킷마다 다른 값을 고르면 기댓값으로 고르게 퍼지고, 스위치는 해시를 그대로 쓰므로 송신 NIC의 선택만으로 길이 바뀐다.
           </p>
         </div>
-        <ShortExplainer spec={RDMA_SPRAY_REORDER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             대가는 순서다. 길마다 큐 길이가 달라 패킷이 뒤섞여 도착한다. 그래서 받는 쪽이 재정렬하지 않고, 패킷이 자기 목적지 주소를 들고 와 도착하는 대로 메모리에 쓰도록 만든다. UET의 기본 전달 방식이 이렇고, 이때 완료는 마지막 패킷이 왔는가가 아니라 필요한 번호를 모두 받았는가로 판정한다.

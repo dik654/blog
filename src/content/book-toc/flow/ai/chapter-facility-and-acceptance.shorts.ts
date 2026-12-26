@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(2권 3부 12장 시설에 올리고 검수한다) 흐름. 부 층 12장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이다.
@@ -15,7 +16,7 @@ export const FACILITY_AND_ACCEPTANCE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-facility",
   tag: "12장 시설·검수",
   question: "넘겨받으려면 무엇을 보나?",
-  scenes: [
+  scenes: ([
     {
       label: "반입",
       title: "고른 서버 16대를 랙에 올릴 차례다",
@@ -59,5 +60,5 @@ export const FACILITY_AND_ACCEPTANCE_FLOW_SHORT: ShortExplainerSpec = {
       narration: "16노드 각각에서 네 묶음씩 남기면 노드 단위 결과만 최소 64개이고, 노드 사이 통신과 전력·냉각 고장 시험은 따로 더한다. 검수는 명령·버전·합격 문턱·결과를 한 줄로 잇는 일이며, 여기를 통과하면 요청 하나를 받을 클러스터가 된다.",
       mentions: ["검수", "증거 64개부터", "요청 하나"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("facility-and-acceptance")),
 };

@@ -26,22 +26,22 @@ const SCENES = [
   {
     label: "유사도 표",
     summary: "정답 3 token × 생성 4 token",
-    note: "각 token 을 문맥까지 반영한 벡터(contextual embedding)로 바꾸고, 두 벡터가 같은 방향일수록 1 에 가까운 코사인 유사도를 칸마다 적었습니다. 칸의 숫자는 설명을 위해 정한 값입니다(가정).",
+    note: "각 token 을 문맥까지 반영한 벡터(contextual embedding)로 바꾸고, 칸마다 코사인 유사도를 적었다. 두 벡터의 방향이 같을수록 1 에 가깝다. 칸의 숫자는 설명을 위해 정한 값이다(가정).",
   },
   {
     label: "Recall: 행마다 최댓값",
     summary: `(0.92 + 0.88 + 0.66) ÷ 3 = ${RECALL.toFixed(2)}`,
-    note: "정답 token 하나마다 생성 문장에서 가장 비슷한 token 하나만 고릅니다(greedy). 고른 값을 정답 token 수 3 으로 나눠 평균하면 recall 입니다. 정답 내용이 생성 문장에 얼마나 담겼는지를 봅니다.",
+    note: "정답 token 하나마다 생성 문장에서 가장 비슷한 token 하나만 고른다(greedy). 고른 값을 정답 token 수 3 으로 나눠 평균한 것이 recall 로, 정답 내용이 생성 문장에 얼마나 담겼는지를 본다.",
   },
   {
     label: "Precision: 열마다 최댓값",
     summary: `(0.92 + 0.30 + 0.88 + 0.66) ÷ 4 = ${PRECISION.toFixed(2)}`,
-    note: "방향을 바꿔 생성 token 하나마다 정답 문장에서 가장 비슷한 token 을 고르고 생성 token 수 4 로 나눕니다. 정답에 짝이 없는 '가' 는 최댓값이 0.30 에 그쳐 precision 을 끌어내립니다.",
+    note: "방향을 바꿔 생성 token 하나마다 정답 문장에서 가장 비슷한 token 을 고르고 생성 token 수 4 로 나눈다. 정답에 짝이 없는 '가' 는 최댓값이 0.30 에 그쳐 precision 을 끌어내린다.",
   },
   {
     label: "F1: 조화평균",
     summary: `2 × ${PRECISION.toFixed(2)} × ${RECALL.toFixed(2)} ÷ (${PRECISION.toFixed(2)} + ${RECALL.toFixed(2)}) ≈ ${F1.toFixed(2)}`,
-    note: "조화평균은 두 값 중 작은 쪽에 더 끌립니다. 산술평균이면 0.755 지만 F1 은 약 0.749 로 조금 낮고, 한쪽만 높아서는 F1 이 크게 오르지 않습니다.",
+    note: "조화평균은 두 값 중 작은 쪽에 더 끌린다. 산술평균이면 0.755 지만 F1 은 약 0.749 로 조금 낮고, 한쪽만 높아서는 F1 이 크게 오르지 않는다.",
   },
 ] as const;
 
@@ -79,8 +79,8 @@ export default function BertScoreMatchViz() {
   return (
     <SceneShell
       eyebrow="BERTScore greedy matching"
-      title="BERTScore 는 행에서 한 번, 열에서 한 번 최댓값을 고릅니다"
-      description="행은 정답(reference) token, 열은 생성(candidate) token 입니다. 파란 칸은 recall 이 고른 값, 주황 칸은 precision 이 고른 값, 보라 칸은 양쪽이 모두 고른 값입니다. token 과 유사도는 모두 가정입니다."
+      title="BERTScore 는 행에서 한 번, 열에서 한 번 최댓값을 고른다"
+      description="행은 정답(reference) token, 열은 생성(candidate) token 이다. 파란 칸은 recall 이, 주황 칸은 precision 이 고른 값이고 보라 칸은 양쪽이 모두 고른 값이다. token 과 유사도는 모두 가정이다."
       ariaLabel="정답 3 token 과 생성 4 token 의 코사인 유사도 표에서 recall, precision, F1 을 차례로 계산"
       scenes={SCENES}
       render={(active) => (

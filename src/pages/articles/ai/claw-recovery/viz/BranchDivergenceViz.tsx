@@ -21,21 +21,21 @@ const SCENES = [
     summary: "ahead 2 · behind 0",
     mainNew: 0,
     topicOwn: 2,
-    note: "main이 merge-base 이후 움직이지 않았습니다. topic에만 있는 commit 2개(ahead)만 있고 main에서 빠진 commit(behind)은 없습니다.",
+    note: "main이 merge-base 이후 움직이지 않았다. topic에만 있는 commit 2개(ahead)가 있을 뿐, main에서 빠진 commit(behind)은 없다.",
   },
   {
     label: "behind만 있음",
     summary: "ahead 0 · behind 3",
     mainNew: 3,
     topicOwn: 0,
-    note: "main에 commit 3개가 새로 쌓였고 topic에는 자기 commit이 없습니다. topic은 main보다 3개 뒤처졌을 뿐 갈라지지는 않았습니다.",
+    note: "main에 commit 3개가 새로 쌓였고 topic에는 자기 commit이 없다. topic은 main보다 3개 뒤처졌을 뿐 갈라지지는 않았다.",
   },
   {
     label: "diverged",
     summary: "ahead 2 · behind 3",
     mainNew: 3,
     topicOwn: 2,
-    note: "behind는 장면 2와 똑같이 3입니다. 하지만 topic에만 있는 commit 2개가 merge-base 위에 따로 쌓여 두 줄이 갈라졌습니다. behind 수만 보면 두 장면을 구분하지 못하므로 ahead·behind와 merge-base를 모두 계산합니다.",
+    note: "behind는 장면 2와 똑같이 3이다. 하지만 topic에만 있는 commit 2개가 merge-base 위에 따로 쌓여 두 줄이 갈라졌다. behind 수만 보면 두 장면을 구분하지 못하므로 ahead·behind와 merge-base를 모두 계산한다.",
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function BranchDivergenceViz() {
   return (
     <SceneShell
       eyebrow="Ahead · behind"
-      title="behind가 같아도 branch가 갈라졌는지는 다릅니다"
-      description="원 하나가 commit 하나입니다. merge-base(M)는 두 branch가 마지막으로 공유한 commit이고, ahead는 topic에만 있는 commit 수, behind는 main에만 있어 topic에 빠진 commit 수입니다. commit 개수는 가정입니다."
+      title="behind가 같아도 branch가 갈라졌는지는 다르다"
+      description="원 하나가 commit 하나다. merge-base(M)는 두 branch가 마지막으로 공유한 commit이고, ahead는 topic에만 있는 commit 수, behind는 main에만 있어 topic에 빠진 commit 수다. commit 개수는 가정이다."
       ariaLabel="main과 topic branch의 ahead, behind, merge-base를 세 장면으로 비교"
       scenes={SCENES}
       render={(active) => {

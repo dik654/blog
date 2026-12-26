@@ -1,0 +1,142 @@
+// 장면 1 overview, 2 black-box, 3 small-case, 4 ring-buffer, 5 why-sink, 6 names, 7 trace, 8 vllm-source, 9 trt-source, 10 streaming-llm, 11 sink-variants, 12 boundary
+import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+/** 글 머리 큰 그림. 장 흐름(chapter:kv-memory)의 "블록 나눔" 칸(C1·R0)에서 갈라진다. 요청 하나는 C0·R0. */
+const ZOOM = { path: ["2권 추론", "KV 자리", "블록 나눔"], origin: { x: 222, y: 99 } } as const;
+const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
+const D = (nodes: ShortNode[], from: string, to: string, highlight: string[]): ShortDiagram => ({ nodes, edges: [{ from, to }], pulses: [{ from, to, kind: "payload" }], highlight, zoom: ZOOM });
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-swa-sink",
+  tag: "3장 곁가지",
+  question: "창 밖 KV를 버릴까?",
+  scenes: [
+    {
+      label: "갈라짐",
+      title: "창 층은 최근 token만 읽는다",
+      subtitle: "블록 나눔에서 갈라짐",
+      diagram: D([N("req", "요청 하나", "긴 대화", 0, 0, "accent"), N("blk", "창 밖 KV", "다시 안 읽음", 1, 1, "store")], "req", "blk", ["req", "blk"]),
+      takeaway: "**요청 하나**의 **창 밖 KV**는 돌려줄 수 있다",
+      narration: "요청 하나가 긴 대화를 이어 가면 창 층은 최근 token만 읽는다. 창 밖 KV를 버려도 되는지, 무엇을 남길지가 질문이다.",
+      mentions: ["요청 하나", "창 밖 KV"],
+    },
+    {
+      label: "입출력",
+      title: "관리자가 쥘 block과 돌려줄 block을 낸다",
+      subtitle: "2절 · n과 W",
+      diagram: D([N("req", "요청 하나", "n과 W", 0, 0, "accent"), N("mgr", "KV 관리자", "두 목록", 1, 1), N("blk", "창 밖 block", "pool로", 0, 2, "store")], "mgr", "blk", ["mgr"]),
+      takeaway: "**KV 관리자**는 **창 밖 block**만 돌려준다",
+      narration: "KV 관리자는 요청 하나의 계산 수와 창 크기를 받아 쥘 block과 창 밖 block을 가른다.",
+      mentions: ["KV 관리자", "창 밖 block", "요청 하나"],
+    },
+    {
+      label: "작은 셈",
+      title: "token 20개에서 block 2개만 쥔다",
+      subtitle: "3절 · 창 8, block 4",
+      diagram: D([N("req", "요청 하나", "n=20", 0, 0, "accent"), N("mgr", "KV 관리자", "W=8, block 4", 1, 1), N("blk", "창 밖 block", "3개 반환", 0, 2, "store"), N("keep", "쥔 block", "2개", 1, 2)], "mgr", "keep", ["keep"]),
+      takeaway: "건너뛸 13 token 중 **창 밖 block** 3개를 돌려준다",
+      narration: "창 8, block 4에서 20개를 계산하면 KV 관리자는 창 밖 block 3개를 돌려주고 쥔 block 2개를 남긴다.",
+      mentions: ["KV 관리자", "창 밖 block", "쥔 block"],
+    },
+    {
+      label: "고리",
+      title: "고리 버퍼는 처음 token부터 덮는다",
+      subtitle: "4절 · 덮어쓰기",
+      diagram: D([N("req", "요청 하나", "token 0~9", 0, 0, "accent"), N("mgr", "KV 관리자", "p mod 8", 1, 1), N("first", "처음 token", "0·1 덮임", 1, 2, "warn")], "mgr", "first", ["first"]),
+      takeaway: "**처음 token**이 가장 먼저 덮인다",
+      narration: "KV 관리자 대신 고리 버퍼를 쓰면 요청 하나의 token p를 p mod 8 칸에 쓴다. 8·9가 처음 token 0·1을 지운다.",
+      mentions: ["KV 관리자", "요청 하나", "처음 token"],
+    },
+    {
+      label: "sink",
+      title: "남는 무게가 처음 token에 모인다",
+      subtitle: "5절 · softmax 합 1",
+      diagram: D([N("req", "요청 하나", "token 0~9", 0, 0, "accent"), N("first", "처음 token", "무게 모임", 1, 2, "warn"), N("ppl", "지우면 PPL", "5158.07", 0, 3, "warn")], "first", "ppl", ["ppl"]),
+      takeaway: "**처음 token**을 지우면 perplexity가 치솟는다",
+      narration: "softmax 합이 1이라 처음 token에 남는 무게가 모인다. 요청 하나에서 처음 token을 지우면 PPL이 5158.07이 됐다는 저자 측정이 있다.",
+      mentions: ["처음 token", "지우면 PPL", "요청 하나"],
+    },
+    {
+      label: "분모 항",
+      title: "sink를 분모의 항으로 보면 value가 없다",
+      subtitle: "6절 · b=2",
+      diagram: D([N("req", "요청 하나", "네 token", 0, 0, "accent"), N("first", "처음 token", "각 0.088", 1, 2, "warn"), N("b", "분모 e^b", "남는 0.65", 0, 3, "store")], "b", "first", ["b"]),
+      takeaway: "**분모 e^b**가 남는 0.65를 받는다",
+      narration: "점수 0인 네 token에 분모 e^b를 b=2로 더하면 각 처음 token 몫은 0.088이고 남는 0.65는 value 없는 자리로 간다.",
+      mentions: ["분모 e^b", "처음 token", "0.65"],
+    },
+    {
+      label: "한 요청",
+      title: "32,768에서는 새로 돌려줄 block이 없다",
+      subtitle: "7절 · gpt-oss",
+      diagram: D([N("req", "요청 하나", "32,768 token", 0, 0, "accent"), N("mgr", "KV 관리자", "건너뜀 32,641", 1, 1), N("blk", "창 밖 block", "2,040개", 0, 2, "store")], "mgr", "blk", ["mgr"]),
+      takeaway: "**창 밖 block**은 16 token마다 하나씩 빈다",
+      narration: "요청 하나가 32,768 token에 닿아도 KV 관리자가 센 건너뛸 수 32,641은 2,040 block을 1 token 넘을 뿐이라 창 밖 block은 2,040개 그대로다.",
+      mentions: ["요청 하나", "KV 관리자", "창 밖 block"],
+    },
+    {
+      label: "vLLM",
+      title: "n−W+1을 나눠 null block으로 바꾼다",
+      subtitle: "8절 · 소스",
+      diagram: D([N("req", "요청 하나", "n", 0, 0, "accent"), N("mgr", "KV 관리자", "n−W+1 ÷ 16", 1, 1), N("blk", "창 밖 block", "null block", 0, 2, "store"), N("pre", "공통 prefix", "창 층은 0", 0, 3, "muted")], "mgr", "blk", ["pre"]),
+      takeaway: "**공통 prefix**는 창 층에서 늘 0이다",
+      narration: "KV 관리자는 요청 하나의 n−W+1을 block 수로 내려 창 밖 block을 null block으로 바꾼다. 그래서 창 층의 공통 prefix는 0이다.",
+      mentions: ["KV 관리자", "창 밖 block", "공통 prefix", "요청 하나"],
+    },
+    {
+      label: "TRT",
+      title: "TensorRT-LLM은 160에 닿아야 뗀다",
+      subtitle: "9절 · W+block",
+      diagram: D([N("req", "요청 하나", "128~159", 0, 0, "accent"), N("mgr", "KV 관리자", "W+32", 1, 1), N("blk", "창 밖 block", "eviction queue", 0, 2, "store"), N("nos", "sink 경로", "없음", 0, 3, "warn")], "mgr", "blk", ["blk"]),
+      takeaway: "**KV 관리자**는 쥔 token이 160이면 앞을 뗀다",
+      narration: "TensorRT-LLM의 KV 관리자는 W=128, block 32에서 160이 되면 창 밖 block을 eviction queue로 보낸다. sink 경로는 없고 요청 하나는 128~159를 오간다.",
+      mentions: ["KV 관리자", "창 밖 block", "sink 경로", "요청 하나"],
+    },
+    {
+      label: "위치",
+      title: "처음 4개를 남기고 위치를 새로 매긴다",
+      subtitle: "10절 · StreamingLLM",
+      diagram: D([N("req", "요청 하나", "[0,1,2,3,6..9]", 0, 0, "accent"), N("first", "처음 token", "sink 4개", 1, 2, "warn"), N("pos", "cache 안 위치", "0~7", 0, 3, "store")], "first", "pos", ["pos"]),
+      takeaway: "**cache 안 위치**를 다시 붙여야 한다",
+      narration: "StreamingLLM은 처음 token 4개를 sink로 남기고 요청 하나의 rolling cache에 cache 안 위치 0~7을 붙인다. key는 회전 전에 저장한다.",
+      mentions: ["처음 token", "cache 안 위치", "요청 하나"],
+    },
+    {
+      label: "세 종류",
+      title: "sink는 실제 KV, 고정 K·V, 학습 값",
+      subtitle: "11절 · 엔진",
+      diagram: D([N("req", "요청 하나", "앞에 붙음", 0, 0, "accent"), N("first", "처음 token", "실제 KV", 1, 2, "warn"), N("fix", "고정 K·V", "table 앞", 0, 3, "store"), N("bias", "학습 bias", "KV 없음", 1, 3, "store")], "fix", "req", ["fix", "bias"]),
+      takeaway: "**학습 bias**는 남길 token이 없다",
+      narration: "실제 KV를 남기는 sink, 요청 하나의 block table 앞에 붙는 고정 K·V, head마다 학습 bias를 분모에 더하는 sink는 서로 다른 물건이다.",
+      mentions: ["요청 하나", "실제 KV", "고정 K·V", "학습 bias"],
+    },
+    {
+      label: "한계",
+      title: "sink를 남겨도 밀려난 내용은 사라진다",
+      subtitle: "12절 · 학습 조건",
+      diagram: D([N("req", "요청 하나", "내용은 잃음", 0, 0, "accent"), N("mgr", "KV 관리자", "창 층", 1, 1), N("train", "학습 조건", "창 유무", 0, 3, "warn")], "train", "mgr", ["train"]),
+      takeaway: "**학습 조건**이 다르면 따로 검증한다",
+      narration: "KV 관리자가 창 밖을 버려도 창으로 학습한 모델이면 학습 조건과 같다. 요청 하나의 밀려난 내용은 sink로 되살아나지 않는다.",
+      mentions: ["KV 관리자", "학습 조건", "요청 하나"],
+    },
+    {
+      label: "점검",
+      title: "답을 보기 전에 세 가지를 예상한다",
+      subtitle: "13절 · 예측",
+      diagram: {
+        nodes: [
+          N("q0", "창 W = 8", "token 15개", 0, 0, "base"),
+          N("q1", "여덟 칸", "token 0~11", 1, 0, "base"),
+          N("q2", "sink block", "관리자 수정", 1, 1, "accent"),
+        ],
+        edges: [{ from: "q0", to: "q1" }, { from: "q1", to: "q2" }],
+        pulses: [{ from: "q0", to: "q1", kind: "request" }, { from: "q1", to: "q2", kind: "request" }],
+        highlight: ["q2"], zoom: ZOOM,
+      },
+      takeaway: "**sink block** 까지 세 경계를 예상한다",
+      narration: "창 8의 block 수, 여덟 칸에 남는 token, sink block만 남기는 수정의 한계를 먼저 예상해 본다.",
+      mentions: ["sink block"],
+    },
+  ],
+};

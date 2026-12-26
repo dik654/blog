@@ -22,15 +22,15 @@ const SCENES = [
     tokens: [...run("S0", "ctx", 4), ...run("S1", "gen", 1), ...run("S2", "ctx", 3)],
     budget: false,
     third: false,
-    note: "context 단계는 프롬프트 token을 처리하는 단계이고, 생성 단계는 요청마다 새 token 하나를 만드는 단계입니다. 요청 번호 순서대로 놓으면 생성 단계인 S1의 token이 두 context 사이에 끼어, TensorRT-LLM이 요구하는 배치가 아닙니다.",
+    note: "context 단계는 프롬프트 token을 처리하는 단계이고, 생성 단계는 요청마다 새 token 하나를 만드는 단계다. 요청 번호 순서대로 놓으면 생성 단계인 S1의 token이 두 context 사이에 끼는데, TensorRT-LLM이 요구하는 배치가 아니다.",
   },
   {
-    label: "context를 앞에 모읍니다",
+    label: "context를 앞에 모은다",
     summary: "S0 · S2 (context) → S1 (생성)",
     tokens: [...run("S0", "ctx", 4), ...run("S2", "ctx", 3), ...run("S1", "gen", 1)],
     budget: false,
     third: false,
-    note: "S0과 S2의 프롬프트 token을 먼저 놓고 S1의 생성 token을 뒤에 붙입니다. 이 step의 token 합 8은 max_num_tokens(기본 8,192) 안에 있어야 하며, 여기서는 한참 아래입니다.",
+    note: "S0과 S2의 프롬프트 token을 먼저 놓고 S1의 생성 token을 뒤에 붙인다. 이 step의 token 합 8은 max_num_tokens(기본 8,192) 안에 있어야 하며, 여기서는 한참 아래다.",
   },
   {
     label: "token 예산이 12라면",
@@ -38,7 +38,7 @@ const SCENES = [
     tokens: [...run("R1", "ctx", 5), ...run("R2", "ctx", 5), ...run("", "left", 2)],
     budget: true,
     third: true,
-    note: "공식 문서의 장난감 예제입니다. max batch size 4, max num tokens 12에서 프롬프트 5 token 요청 둘을 받으면 10칸을 쓰고 2칸이 남습니다. 문서는 이 2칸으로 셋째 요청을 받지 못한다고 설명합니다. 자리가 batch 수가 아니라 token 수에서 먼저 바닥납니다.",
+    note: "공식 문서의 장난감 예제다. max batch size 4, max num tokens 12에서 프롬프트 5 token 요청 둘을 받으면 10칸을 쓰고 2칸이 남는다. 문서는 이 2칸으로 셋째 요청을 받지 못한다고 설명한다. 자리가 batch 수가 아니라 token 수에서 먼저 바닥나는 셈이다.",
   },
 ] as const;
 
@@ -48,9 +48,9 @@ export default function IfbTensorOrderViz() {
   return (
     <SceneShell
       eyebrow="in-flight batching 입력"
-      title="한 step의 입력 tensor 안에서 context token이 먼저 옵니다"
-      description="칸 하나가 이번 step 입력 tensor의 token 한 자리입니다. 채운 칸은 context(프롬프트) token, 테두리만 굵은 칸은 생성 token입니다."
-      note="장면 1·2의 프롬프트 길이 4·3은 설명용 가정입니다. 장면 3은 TensorRT-LLM 문서의 장난감 예제 숫자입니다."
+      title="한 step의 입력 tensor 안에서 context token이 먼저 온다"
+      description="칸 하나가 이번 step 입력 tensor의 token 한 자리다. 채운 칸은 context(프롬프트) token, 테두리만 굵은 칸은 생성 token을 뜻한다."
+      note="장면 1·2의 프롬프트 길이 4·3은 설명용 가정이다. 장면 3은 TensorRT-LLM 문서의 장난감 예제 숫자를 쓴다."
       ariaLabel="in-flight batching 입력 tensor에서 context와 생성 token의 배치"
       scenes={SCENES}
       render={(active) => {

@@ -19,11 +19,11 @@ interface DagScene {
 }
 
 const SCENES: readonly DagScene[] = [
-  { label: "두 read는 함께 돈다", summary: "병렬 후보 2개", note: "read_file(auth.ts)와 grep_search(401)는 같은 immutable workspace snapshot을 읽습니다. 서로의 결과가 필요 없으므로 병렬 후보입니다.", read: "run", grep: "run", edit: "wait", test: "wait", review: "hidden" },
-  { label: "edit는 두 결과를 기다린다", summary: "dependency 2개 충족", note: "edit_file은 두 read 결과를 모두 dependency로 받습니다. 하나라도 끝나지 않으면 시작하지 않습니다.", read: "done", grep: "done", edit: "run", test: "wait", review: "hidden" },
-  { label: "test는 edit receipt 뒤", summary: "edit receipt → login test", note: "Login test는 edit receipt가 나온 뒤에만 시작합니다. 그래야 test가 수정 뒤에 실행됐다고 말할 수 있습니다.", read: "done", grep: "done", edit: "done", test: "run", review: "hidden" },
-  { label: "하나가 실패하면 (가정: grep 실패)", summary: "dependent call 2개 blocked", note: "이미 끝난 read 결과는 숨기지 않습니다. grep에 기대던 edit와, edit에 기대던 test는 blocked_by_dependency로 끝납니다.", read: "done", grep: "fail", edit: "blocked", test: "blocked", review: "hidden" },
-  { label: "Edit가 일부만 썼다면 (가정)", summary: "review node 추가 · test 0회", note: "Partial write가 있었다면 compensation·rollback 또는 사람 review를 별도 node로 만들고 test는 실행하지 않습니다.", read: "done", grep: "done", edit: "partial", test: "skip", review: "added" },
+  { label: "두 read는 함께 돈다", summary: "병렬 후보 2개", note: "read_file(auth.ts)와 grep_search(401)는 같은 immutable workspace snapshot을 읽는다. 서로의 결과가 필요 없으니 병렬 후보다.", read: "run", grep: "run", edit: "wait", test: "wait", review: "hidden" },
+  { label: "edit는 두 결과를 기다린다", summary: "dependency 2개 충족", note: "edit_file은 두 read 결과를 모두 dependency로 받아서, 하나라도 끝나지 않으면 시작하지 않는다.", read: "done", grep: "done", edit: "run", test: "wait", review: "hidden" },
+  { label: "test는 edit receipt 뒤", summary: "edit receipt → login test", note: "Login test는 edit receipt가 나온 뒤에만 시작한다. 그래야 test가 수정 뒤에 돌았다고 말할 수 있다.", read: "done", grep: "done", edit: "done", test: "run", review: "hidden" },
+  { label: "하나가 실패하면 (가정: grep 실패)", summary: "dependent call 2개 blocked", note: "이미 끝난 read 결과는 숨기지 않는다. grep에 기대던 edit와 edit에 기대던 test는 blocked_by_dependency로 끝난다.", read: "done", grep: "fail", edit: "blocked", test: "blocked", review: "hidden" },
+  { label: "Edit가 일부만 썼다면 (가정)", summary: "review node 추가 · test 0회", note: "Partial write가 있었다면 compensation·rollback 또는 사람 review를 별도 node로 만들고 test는 실행하지 않는다.", read: "done", grep: "done", edit: "partial", test: "skip", review: "added" },
 ];
 
 const STATE_TEXT: Record<NodeState, string> = {
@@ -97,8 +97,8 @@ export default function ToolDagViz() {
   return (
     <ToolSceneShell
       eyebrow="Dependency DAG"
-      title="로그인 수정 네 call의 실행 순서는 의존 관계가 정합니다"
-      description="DAG는 방향이 있고 순환이 없는 의존 그래프입니다. 화살표는 '앞 node의 결과가 있어야 뒤 node가 시작한다'는 뜻이고, 같은 열에 선 node는 서로 기다리지 않습니다."
+      title="로그인 수정 네 call의 실행 순서는 의존 관계가 정한다"
+      description="DAG는 방향이 있고 순환이 없는 의존 그래프다. 화살표는 '앞 node의 결과가 있어야 뒤 node가 시작한다'는 뜻이고, 같은 열에 선 node는 서로 기다리지 않는다."
       ariaLabel="read_file과 grep_search가 병렬로 돌고 edit_file, login test로 이어지는 의존 그래프와 실패 갈래"
       scenes={SCENES}
       render={(active) => {

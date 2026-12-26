@@ -84,7 +84,7 @@ function KvCells({ color }: { color: string }) {
 function RereadScene({ playing, reduced }: { playing: boolean; reduced: boolean }) {
   return (
     <div>
-      <p className="text-sm leading-6 text-muted-foreground">Query 여덟 행을 두 행씩 네 묶음으로 나눕니다. 묶음마다 HBM의 K 16칸과 V 16칸을 칩으로 다시 가져옵니다.</p>
+      <p className="text-sm leading-6 text-muted-foreground">Query 여덟 행을 두 행씩 네 묶음으로 나눈다. 묶음마다 HBM의 K 16칸과 V 16칸을 칩으로 다시 가져온다.</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border border-border px-2 py-2">
         <span className="text-xs font-bold text-muted-foreground">HBM</span>
         <span className="flex items-center gap-1 font-mono text-[11px] font-bold">K <KvCells color="#2563eb" /></span>
@@ -170,9 +170,9 @@ export default function AttentionTrafficViz() {
   return (
     <VizFrame
       eyebrow="배열과 이동량"
-      title="같은 배열도 몇 번 읽느냐에 따라 128바이트가 320바이트가 됩니다"
-      description="작은 칸 하나가 2바이트 값 하나입니다. 모든 장면은 여덟 위치와 성분 두 개라는 같은 사례를 사용합니다."
-      note="칸이 차지한 저장 공간과 칸이 메모리 경계를 건넌 횟수를 구별합니다. 실제 cache와 보조 이동은 아래 계산 장부의 경계에서 따로 설명합니다."
+      title="같은 배열도 몇 번 읽느냐에 따라 128바이트가 320바이트가 된다"
+      description="작은 칸 하나가 2바이트 값 하나이다. 모든 장면은 여덟 위치와 성분 두 개라는 같은 사례를 사용한다."
+      note="칸이 차지한 저장 공간과 칸이 메모리 경계를 건넌 횟수를 구별한다. 실제 cache와 보조 이동은 아래 계산 장부의 경계에서 따로 설명한다."
     >
       <div id={scene.playbackId} role="group" tabIndex={0} onKeyDown={scene.onKeyDown} aria-label="attention 배열 이동량 세 장면" className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <div className="grid grid-cols-3 gap-2">

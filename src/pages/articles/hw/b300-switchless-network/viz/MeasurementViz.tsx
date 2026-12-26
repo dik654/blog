@@ -1,10 +1,10 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "2노드 fixture는 pair 사이에 물리 케이블 8개를 씁니다", body: "각 케이블을 split하면 16개 400G logical link가 됩니다. 이것은 endpoint 포화 실험입니다." },
-  { label: "Nominal 합은 16×400Gb/s÷8=800GB/s입니다", body: "Bit를 byte로 바꾸기 위해 8로 나눕니다. Protocol overhead가 빠진 선속도 기준입니다." },
-  { label: "측정한 busbw를 nominal 800GB/s로 나눕니다", body: "값은 자기 환경에서 재야 합니다. busbw는 nccl-tests가 collective data movement를 보정한 비교 지표이며 wire payload counter와 같지 않습니다." },
-  { label: "8노드 full mesh에는 pair당 물리 케이블 하나뿐입니다", body: "두 logical 400G link/pair이며 8노드 전체 결과는 따로 측정해야 합니다. 2노드 수치를 외삽하지 않습니다." },
+  { label: "2노드 fixture는 pair 사이에 물리 케이블 8개를 쓴다", body: "각 케이블을 split하면 16개 400G logical link가 된다. 이것은 endpoint 포화 실험이다." },
+  { label: "Nominal 합은 16×400Gb/s÷8=800GB/s다", body: "Bit를 byte로 바꾸기 위해 8로 나눈다. Protocol overhead가 빠진 선속도 기준이다." },
+  { label: "측정한 busbw를 nominal 800GB/s로 나눈다", body: "값은 자기 환경에서 재야 한다. busbw는 nccl-tests가 collective data movement를 보정한 비교 지표이며 wire payload counter와 같지 않다." },
+  { label: "8노드 full mesh에는 pair당 물리 케이블 하나뿐이다", body: "두 logical 400G link/pair이며 8노드 전체 결과는 따로 재야 한다. 2노드 수치를 외삽하지 않는다." },
 ] as const;
 
 const C = { blue: "#2563eb", teal: "#0f766e", amber: "#d97706", red: "#dc2626", ink: "#334155", muted: "#64748b", line: "#cbd5e1" };
@@ -26,7 +26,7 @@ function DesktopScene({ step }: { step: number }) {
     <text x="520" y="151" textAnchor="middle" fontSize="12" fontWeight="700" fill={step===3?C.red:C.ink}>whole-mesh result: 별도 측정</text>
     <text x="520" y="180" textAnchor="middle" fontSize="9" fill={C.muted}>all-reduce · all-gather · all-to-all</text>
     <text x="520" y="201" textAnchor="middle" fontSize="8.8" fill={C.muted}>각 collective를 별도 fixture로 실행</text>
-    <text x="350" y="255" textAnchor="middle" fontSize="9.3" fontWeight="700" fill={C.red}>점선은 외삽 금지 경계입니다</text>
+    <text x="350" y="255" textAnchor="middle" fontSize="9.3" fontWeight="700" fill={C.red}>점선은 외삽 금지 경계다</text>
   </svg>;
 }
 

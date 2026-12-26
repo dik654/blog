@@ -8,24 +8,24 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "세 effect를 펼칩니다",
+    label: "세 effect 펼치기",
     summary: "effect 3개",
-    note: "1절의 session에서 생긴 세 변화와, 각각을 만든 경로(direct Edit, Bash formatter, API)입니다. 회색 경계는 아직 판정 전이며 다음 두 장면에서 하나씩 확인합니다.",
+    note: "1절의 session에서 생긴 세 변화와, 각각을 만든 경로(direct Edit, Bash formatter, API)다. 회색 경계는 아직 판정 전이며 다음 두 장면에서 하나씩 확인한다.",
   },
   {
     label: "E_file: file 변화인가",
     summary: "E_file = {auth.ts, generated.ts}",
-    note: "E_file은 session 동안 생긴 모든 file content 변화입니다. auth.ts와 generated.ts는 file이라 안에 들고, INC-81 ticket은 machine 밖에 남는 remote effect(E_remote)라 바깥에 놓입니다.",
+    note: "E_file은 session 동안 생긴 모든 file content 변화다. auth.ts와 generated.ts는 file이라 안에 들고, INC-81 ticket은 machine 밖에 남는 remote effect(E_remote)라 바깥에 놓인다.",
   },
   {
     label: "T_direct: direct edit로 기록됐나",
     summary: "T_direct = {auth.ts}",
-    note: "T_direct는 Claude Code가 direct edit 전에 snapshot으로 기록한 것입니다. generated.ts도 file이지만 Bash formatter가 다시 썼으므로 이 안에 들지 않습니다. Symlink·hard link를 거친 file은 이 그림처럼 단정하지 말고 따로 시험합니다.",
+    note: "T_direct는 Claude Code가 direct edit 전에 snapshot으로 기록한 것이다. generated.ts도 file이지만 Bash formatter가 다시 썼으므로 이 안에 들지 않는다. Symlink·hard link를 거친 file은 이 그림처럼 단정하지 말고 따로 시험해야 한다.",
   },
   {
     label: "Rewind가 돌려놓는 것",
     summary: "R = {auth.ts}, E_remote ∩ R = ∅",
-    note: "두 경계가 겹친 auth.ts만 checkpoint로 복원됩니다. generated.ts는 command log·Git·backup, INC-81은 transaction·stable operation ID·status lookup·compensation이 따로 맡습니다.",
+    note: "두 경계가 겹친 auth.ts만 checkpoint로 복원된다. generated.ts는 command log·Git·backup, INC-81은 transaction·stable operation ID·status lookup·compensation이 따로 맡는다.",
   },
 ] as const;
 
@@ -48,8 +48,8 @@ export default function RecoverableSetViz() {
   return (
     <SceneShell
       eyebrow="복구 집합"
-      title="세 effect 중 rewind가 돌려놓는 것은 하나입니다"
-      description="1절의 auth.ts·generated.ts·INC-81을 두 경계에 차례로 넣어 봅니다. E_file은 session 동안 생긴 file 변화, T_direct는 Claude Code가 direct edit 전에 snapshot으로 기록한 것, E_remote는 database·API처럼 machine 밖에 남는 변화, R은 checkpoint만으로 복원되는 집합입니다."
+      title="세 effect 중 rewind가 돌려놓는 것은 하나다"
+      description="1절의 auth.ts·generated.ts·INC-81을 두 경계에 차례로 넣어 본다. E_file은 session 동안 생긴 file 변화, T_direct는 Claude Code가 direct edit 전에 snapshot으로 기록한 것, E_remote는 database·API처럼 machine 밖에 남는 변화, R은 checkpoint만으로 복원되는 집합이다."
       ariaLabel="auth.ts, generated.ts, INC-81을 E_file, T_direct, E_remote 집합에 배치해 R을 찾는 장면"
       scenes={SCENES}
       render={(active) => (

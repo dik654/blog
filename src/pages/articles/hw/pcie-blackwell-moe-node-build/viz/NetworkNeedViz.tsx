@@ -11,10 +11,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["복제본으로 늘리기", "층을 두 노드에 나누기", "앞뒤 단계를 나누기", "expert를 노드에 흩기"] as const;
 
 const NOTES = [
-  "노드마다 모델 한 벌을 올리고 요청 분배기가 요청을 나눠 주면, 카드끼리 맞추는 통신은 모두 노드 안에서 끝납니다. 노드 사이에는 요청 글자와 응답 글자만 오가므로 기존 100GbE 서비스망으로 충분합니다.",
-  "층을 두 노드에 반씩 나누면 경계에서 토큰마다 hidden 벡터 하나, 14,336byte만 넘깁니다. 초당 2,000토큰이어도 0.23Gbps라 회선의 0.2%입니다. 대신 이 방식은 한 사용자를 빠르게 하지 않고 담을 수 있는 양만 늘립니다.",
-  "앞 단계 노드가 프롬프트를 읽고 만든 기억을 뒤 단계 노드로 넘기면 데이터가 커집니다. 200K 토큰이면 2byte 기준 14.05GB라 100GbE로 1.12초, 400G로 0.28초가 걸립니다(이상값). 이때부터 RDMA와 400G가 일을 합니다.",
-  "expert를 여러 노드에 흩으면 층마다 모든 토큰이 모든 노드를 오갑니다. 이 일을 빠르게 하는 라이브러리는 노드 안 전용 다리를 전제하고, 남는 대체 방식은 참여 노드가 늘수록 트래픽이 커집니다. 그래서 이 노드에서는 보류합니다.",
+  "노드마다 모델 한 벌을 올리고 요청 분배기가 요청을 나눠 주면, 카드끼리 맞추는 통신은 모두 노드 안에서 끝난다. 노드 사이에는 요청 글자와 응답 글자만 오가므로 기존 100GbE 서비스망으로 충분하다.",
+  "층을 두 노드에 반씩 나누면 경계에서 토큰마다 hidden 벡터 하나, 14,336byte만 넘긴다. 초당 2,000토큰이어도 0.23Gbps라 회선의 0.2%다. 대신 이 방식은 한 사용자를 빠르게 하지 않고 담을 수 있는 양만 늘린다.",
+  "앞 단계 노드가 프롬프트를 읽고 만든 기억을 뒤 단계 노드로 넘기면 데이터가 커진다. 200K 토큰이면 2byte 기준 14.05GB라 100GbE로 1.12초, 400G로 0.28초가 걸린다(이상값). 이때부터 RDMA와 400G가 일을 한다.",
+  "expert를 여러 노드에 흩으면 층마다 모든 토큰이 모든 노드를 오간다. 이 일을 빠르게 하는 라이브러리는 노드 안 전용 다리를 전제하고, 남는 대체 방식은 참여 노드가 늘수록 트래픽이 커진다. 그래서 이 노드에서는 보류한다.",
 ] as const;
 
 const X0 = 24;
@@ -33,7 +33,7 @@ function Replica() {
       <rect x={180} y={14} width={120} height={26} rx={4} fill="#eff6ff" stroke="#2563eb" strokeWidth={1} />
       <text x={240} y={31} textAnchor="middle" fontSize={12} fill="#1d4ed8" fontWeight={600}>요청 분배기</text>
       <text x={240} y={164} textAnchor="middle" fontSize={13} fill="#0f172a" fontWeight={600}>노드 사이 카드 통신: 0</text>
-      <text x={240} y={184} textAnchor="middle" fontSize={12} fill="#64748b">노드를 하나 더하면 담는 대화와 처리량이 한 벌만큼 늘어납니다</text>
+      <text x={240} y={184} textAnchor="middle" fontSize={12} fill="#64748b">노드를 하나 더하면 담는 대화와 처리량이 한 벌만큼 늘어난다</text>
     </svg>
   );
 }
@@ -95,9 +95,9 @@ function WideEp() {
             />
           )),
       )}
-      <text x={240} y={134} textAnchor="middle" fontSize={13} fill="#b45309" fontWeight={600}>층마다 모든 노드 쌍이 토큰을 주고받습니다</text>
+      <text x={240} y={134} textAnchor="middle" fontSize={13} fill="#b45309" fontWeight={600}>층마다 모든 노드 쌍이 토큰을 주고받는다</text>
       <text x={240} y={156} textAnchor="middle" fontSize={12} fill="#64748b">빠른 경로는 노드 안 전용 다리 필요 · 대체 경로는 노드 수에 비례해 증가</text>
-      <text x={240} y={178} textAnchor="middle" fontSize={12} fill="#64748b">이 노드 설계에서는 비교 실험으로만 남깁니다</text>
+      <text x={240} y={178} textAnchor="middle" fontSize={12} fill="#64748b">이 노드 설계에서는 비교 실험으로만 남긴다</text>
     </svg>
   );
 }
@@ -108,9 +108,9 @@ export default function NetworkNeedViz() {
   return (
     <VizFrame
       eyebrow="노드 밖으로 나가는 데이터"
-      title="노드를 늘리는 방식이 망 크기를 정합니다"
-      description="같은 모델을 노드 여러 대로 늘리는 네 방식에서 노드 사이로 무엇이 얼마나 흐르는지 셉니다."
-      note="시간은 회선 속도만으로 나눈 이상값입니다. 실제 전송은 프로토콜 오버헤드, 혼잡, 호스트 복사 여부에 따라 더 깁니다."
+      title="노드를 늘리는 방식이 망 크기를 정한다"
+      description="같은 모델을 노드 여러 대로 늘리는 네 방식에서 노드 사이로 무엇이 얼마나 흐르는지 센다."
+      note="시간은 회선 속도만으로 나눈 이상값이다. 실제 전송은 프로토콜 오버헤드, 혼잡, 호스트 복사 여부에 따라 더 길다."
     >
       <div
         id={scenes.playbackId}

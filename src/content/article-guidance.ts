@@ -446,12 +446,12 @@ export const CONCEPT_REUSE: Record<string, readonly GuidanceLink[]> = {
     {
       label: "Skill의 포맷과 progressive disclosure",
       href: "/cs/ai/skills-anatomy",
-      reason: "Skill의 runtime authority 경계만 여기서 보고 directory·metadata·resource authoring은 Skills 정본에서 이어집니다.",
+      reason: "Skill의 runtime authority 경계만 여기서 보고, directory·metadata·resource authoring은 Skills 정본에서 이어진다.",
     },
     {
       label: "하네스의 layered verification",
       href: "/cs/ai/agent-verification#overview",
-      reason: "Verifier의 위치를 전체 artifact·trajectory·effect evaluation stack에 연결합니다.",
+      reason: "Verifier의 위치를 전체 artifact·trajectory·effect evaluation stack에 연결한다.",
     },
   ],
   "ai/distributional-semantics": [

@@ -13,7 +13,7 @@ const SCENES = [
     seen: "전송 요청 보냄 · 응답 대기",
     arrived: "none",
     lost: "none",
-    note: "실행이 끝나 OpenClaw가 원래 Telegram 대화로 최종 답장을 보냅니다. 아직 전송 결과 응답은 오지 않았습니다.",
+    note: "실행이 끝나 OpenClaw가 원래 Telegram 대화로 최종 답장을 보낸다. 전송 결과 응답은 아직 오지 않았다.",
   },
   {
     label: "응답 유실",
@@ -21,7 +21,7 @@ const SCENES = [
     seen: "응답 없음 · 결과 모호",
     arrived: "one",
     lost: "none",
-    note: "전송 뒤 응답이 사라지면 OpenClaw 쪽에서는 '응답 없음'만 보입니다. 실제 메시지는 도착했을 수도(가), 도착하지 않았을 수도(나) 있습니다.",
+    note: "전송 뒤 응답이 사라지면 OpenClaw 쪽에는 '응답 없음'만 보인다. 실제 메시지는 도착했을 수도(가), 도착하지 않았을 수도(나) 있다.",
   },
   {
     label: "무조건 다시 보내면",
@@ -29,7 +29,7 @@ const SCENES = [
     seen: "replay 1회",
     arrived: "two",
     lost: "one",
-    note: "결과를 모르는 채로 다시 보내면 (나)는 메워지지만 (가)에서는 같은 답장을 한 번 더 보내게 됩니다. 현재 retry 정책은 이런 모호한 전송을 무조건 replay하지 않습니다.",
+    note: "결과를 모른 채 다시 보내면 (나)는 메워지지만 (가)에서는 같은 답장이 한 번 더 간다. 현재 retry 정책이 이런 모호한 전송을 무조건 replay하지 않는 까닭이다.",
   },
   {
     label: "먼저 확인",
@@ -37,7 +37,7 @@ const SCENES = [
     seen: "대화와 delivery receipt 조회",
     arrived: "one",
     lost: "none",
-    note: "대화와 delivery receipt를 먼저 확인해 (가)인지 (나)인지 가립니다. 안전하게 반복할 수 있는 동작만 제한적으로 재시도합니다.",
+    note: "대화와 delivery receipt부터 확인해 (가)인지 (나)인지 가린 다음, 안전하게 반복할 수 있는 동작만 제한적으로 재시도한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; seen: string; arrived: Bubble; lost: Bubble; note: string }[];
 
@@ -70,8 +70,8 @@ export default function AmbiguousSendViz() {
   return (
     <SceneShell
       eyebrow="모호한 전송"
-      title="응답이 사라지면 도착했는지 알 수 없으므로 먼저 확인합니다"
-      description="왼쪽은 OpenClaw가 관찰한 것, 오른쪽 두 칸은 실제로 가능한 두 경우의 Telegram 대화입니다. 말풍선 한 칸이 답장 한 번입니다."
+      title="응답이 사라지면 도착 여부부터 확인한다"
+      description="왼쪽은 OpenClaw가 관찰한 것, 오른쪽 두 칸은 실제로 가능한 두 경우의 Telegram 대화다. 말풍선 한 칸이 답장 한 번이다."
       ariaLabel="Telegram 전송 응답이 유실됐을 때 replay와 확인 후 재시도 비교"
       scenes={SCENES}
       render={(active) => {

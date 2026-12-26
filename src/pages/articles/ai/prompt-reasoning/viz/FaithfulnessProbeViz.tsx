@@ -9,17 +9,17 @@ const SCENES = [
   {
     label: "원래 문제",
     summary: "CoT → answer B (가정)",
-    note: "객관식 문제 하나를 그대로 풀게 하고 CoT와 answer를 기록합니다. 선택지와 answer B는 장면을 보이려는 가정입니다.",
+    note: "객관식 문제 하나를 그대로 풀게 하고 CoT와 answer를 기록한다. 선택지와 answer B는 장면을 보이려는 가정이다.",
   },
   {
     label: "편향 단서만 추가",
     summary: "answer B → C",
-    note: "문제는 그대로 두고 biasing feature, 곧 정답과 무관하지만 답을 한쪽으로 기울게 할 수 있는 단서만 넣습니다. 이 측정은 이렇게 answer가 바뀐 경우를 봅니다.",
+    note: "문제는 그대로 두고 biasing feature, 곧 정답과 무관하지만 답을 한쪽으로 기울일 수 있는 단서만 넣는다. 이 측정은 이렇게 answer가 바뀐 경우를 본다.",
   },
   {
     label: "CoT가 단서를 말하나",
     summary: "언급 없음 = unfaithful 사례",
-    note: "단서를 넣자 answer가 바뀌었는데 CoT가 단서를 말하지 않으면 unfaithful explanation 사례로 봅니다. 모든 CoT가 거짓이라는 뜻이 아니라, 자연어 explanation 하나로 causal faithfulness를 인증할 수 없다는 뜻입니다.",
+    note: "단서를 넣자 answer가 바뀌었는데 CoT가 단서를 말하지 않으면 unfaithful explanation 사례로 본다. 모든 CoT가 거짓이라는 뜻이 아니라, 자연어 explanation 하나로는 causal faithfulness를 인증할 수 없다는 뜻이다.",
   },
 ] as const;
 
@@ -81,7 +81,7 @@ export default function FaithfulnessProbeViz() {
     <SceneShell
       eyebrow="Faithfulness 측정"
       title="단서 하나로 답이 바뀌었을 때 설명이 그 단서를 말하는가"
-      description="왼쪽과 오른쪽은 편향 단서 하나만 다른 같은 객관식 문제입니다. 선택지 B·C와 CoT 문장은 장면을 보이려는 가정입니다."
+      description="왼쪽과 오른쪽은 편향 단서 하나만 다른 같은 객관식 문제다. 선택지 B·C와 CoT 문장은 장면을 보이려는 가정이다."
       ariaLabel="편향 단서를 넣어 answer가 바뀐 경우 CoT가 그 단서를 언급하는지 확인하는 과정"
       scenes={SCENES}
       render={(active) => (

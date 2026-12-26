@@ -1,9 +1,9 @@
 import ClawSceneShell from "./ClawSceneShell";
 
 /**
- * 본문 대응: #conversation-runtime "Effect 뒤 result 저장 전의 빈틈에는 reconciliation이 필요합니다".
+ * 본문 대응: #conversation-runtime "Effect 뒤 result 저장 전의 빈틈에는 reconciliation이 필요하다".
  * 실행 전 planned record(before digest·expected after digest)를 남기고, resume 때 현재 파일과 비교해
- * completed / failed / unknown 셋 중 하나로 판정합니다. 이 protocol은 글이 제안하는 hardening이며 pinned 구현이 아닙니다.
+ * completed / failed / unknown 셋 중 하나로 판정한다. 이 protocol은 글이 제안하는 hardening이며 pinned 구현이 아니다.
  */
 const OUTCOMES = [
   { key: "completed", lines: ["기존 effect에 연결", "다시 수정 안 함"], color: "#16a34a" },
@@ -22,22 +22,22 @@ const SCENES = [
   {
     label: "실행 전에 남기는 계획",
     summary: "planned record",
-    note: "edit_file을 실행하기 전에 operation_id, tool call ID, target path, 수정 전 digest, 기대하는 수정 후 digest(또는 patch)와 승인된 policy binding을 durable record로 남깁니다. digest는 파일 내용에서 계산한 짧은 지문이라 내용이 같으면 같은 값이 나옵니다.",
+    note: "edit_file을 실행하기 전에 operation_id, tool call ID, target path, 수정 전 digest, 기대하는 수정 후 digest(또는 patch)와 승인된 policy binding을 durable record로 남긴다. digest는 파일 내용에서 계산한 짧은 지문이라 내용이 같으면 같은 값이 나온다.",
   },
   {
     label: "after digest가 일치",
     summary: "→ completed",
-    note: "Resume 때 현재 auth.ts의 digest가 기대한 after digest와 같으면 수정은 이미 적용된 것입니다. 기존 effect에 result를 연결하고 다시 수정하지 않습니다.",
+    note: "Resume 때 현재 auth.ts의 digest가 기대한 after digest와 같으면 수정은 이미 적용된 것이다. 기존 effect에 result를 연결하고 다시 수정하지 않는다.",
   },
   {
     label: "before 그대로 + 실패 확정",
     summary: "→ failed",
-    note: "Before digest가 그대로이고 executor가 실패를 확정했다면 failed로 기록합니다. 그 뒤에는 같은 precondition에서 새 attempt를 허용할 수 있습니다.",
+    note: "Before digest가 그대로이고 executor가 실패를 확정했다면 failed로 기록한다. 그 뒤에는 같은 precondition에서 새 attempt를 허용할 수 있다.",
   },
   {
     label: "어느 쪽도 확인할 수 없음",
     summary: "→ unknown",
-    note: "어느 쪽도 확인할 수 없으면 unknown입니다. 자동 재실행을 막고 status probe, compensation 또는 사람 검토로 보냅니다. 이 protocol은 중복을 줄이지만 모든 filesystem·process·remote API에 exactly-once를 만들어 주지는 않습니다.",
+    note: "어느 쪽도 확인할 수 없으면 unknown이다. 자동 재실행을 막고 status probe, compensation 또는 사람 검토로 보낸다. 이 protocol은 중복을 줄이지만 모든 filesystem·process·remote API에 exactly-once를 만들어 주지는 않는다.",
   },
 ] as const;
 
@@ -47,8 +47,8 @@ export default function ReconcileViz() {
   return (
     <ClawSceneShell
       eyebrow="Reconciliation"
-      title="Resume은 다시 실행하기 전에 파일이 어느 쪽에 있는지부터 봅니다"
-      description="edit_file이 auth.ts를 바꾼 직후 process가 종료된 경우입니다. 글이 제안하는 hardening protocol이며, pinned source에서 확인된 구현은 아닙니다."
+      title="Resume은 다시 실행하기 전에 파일이 어느 쪽에 있는지부터 본다"
+      description="edit_file이 auth.ts를 바꾼 직후 process가 종료된 경우다. 글이 제안하는 hardening protocol이며, pinned source에서 확인된 구현은 아니다."
       ariaLabel="planned record의 before·after digest와 현재 파일을 비교해 completed, failed, unknown으로 판정하는 분기"
       scenes={SCENES}
       render={(active) => {

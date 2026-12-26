@@ -41,8 +41,8 @@ const SCENES: readonly {
       { value: "거부 observation", state: "on" },
       { value: "file은 그대로 · 거부 기록만 추가", state: "on" },
     ],
-    verdict: "올바른 patch라도 제안만으로는 workspace effect가 생기지 않습니다.",
-    note: "첫째 질문의 답입니다. G가 거부하면 E는 실행되지 않고, 거부 observation만 다음 state에 들어갑니다.",
+    verdict: "올바른 patch라도 제안만으로는 workspace effect가 생기지 않는다.",
+    note: "첫째 질문의 답이다. G가 거부하면 E는 실행되지 않고, 거부 observation만 다음 state에 들어간다.",
   },
   {
     label: "검색이 실행됐지만 exit 1일 때",
@@ -54,8 +54,8 @@ const SCENES: readonly {
       { value: "exit 1 + error", state: "stop" },
       { value: "실패한 검색이라는 사실", state: "on" },
     ],
-    verdict: "다음 state에는 성공한 검색 결과와 같은 값이 들어가지 않습니다.",
-    note: "둘째 질문의 답입니다. Harness는 exit status까지 observation으로 돌려주므로, Model은 실패를 근거로 다음 행동을 고릅니다.",
+    verdict: "다음 state에는 성공한 검색 결과와 같은 값이 들어가지 않는다.",
+    note: "둘째 질문의 답이다. Harness가 exit status까지 observation으로 돌려주므로, Model은 실패를 근거로 다음 행동을 고른다.",
   },
   {
     label: "검색이 성공할 때",
@@ -67,8 +67,8 @@ const SCENES: readonly {
       { value: "성공 status + 검색 결과", state: "on" },
       { value: "검색 결과가 다음 근거", state: "on" },
     ],
-    verdict: "같은 제안이라도 관측이 다르면 다음 state가 다릅니다.",
-    note: "다음 state는 기존 state에 이번 관측을 합쳐 만듭니다. 그래서 둘째 장면과 셋째 장면은 같은 제안에서 출발해도 서로 다른 다음 판단으로 이어집니다.",
+    verdict: "같은 제안이라도 관측이 다르면 다음 state가 달라진다.",
+    note: "다음 state는 기존 state에 이번 관측을 합쳐 만든다. 그래서 둘째 장면과 셋째 장면은 같은 제안에서 출발해도 서로 다른 판단으로 갈라지는 셈이다.",
   },
   {
     label: "Model이 “수정 완료”라고 말할 때",
@@ -80,8 +80,8 @@ const SCENES: readonly {
       { value: "새 관측 없음", state: "off" },
       { value: "test 통과로 판정하지 않음", state: "stop" },
     ],
-    verdict: "Verifier가 재현 test와 regression test를 다시 실행해 완료를 판정합니다.",
-    note: "셋째 질문의 답입니다. 완료 문장은 Model의 제안일 뿐이고, 완료는 Model의 문장과 독립된 verifier의 증거로 판정합니다.",
+    verdict: "Verifier가 재현 test와 regression test를 다시 실행해 완료를 판정한다.",
+    note: "셋째 질문의 답이다. 완료 문장은 Model의 제안일 뿐이라, 완료 여부는 그 문장과 독립된 verifier의 증거로 판정한다.",
   },
 ];
 
@@ -132,8 +132,8 @@ export function ProposalBranchViz() {
     <VizFrame
       eyebrow="한 step의 네 갈래"
       title="제안 하나가 다음 state가 되기까지"
-      description="Model이 tool call을 제안하면(a_t) runtime gate G가 identity·scope·approval을 판정하고, 통과한 call만 executor E가 실행해 observation o_t(status·payload·error)를 돌려줍니다. 갈래마다 어디서 멈추고 무엇이 다음 state에 들어가는지 봅니다. ■는 결과가 갈리는 칸, –는 거치지 않는 칸입니다."
-      note="“로그인 실패를 재현하고 최소 수정한 뒤 test하라”는 본문 요청을 그대로 씁니다."
+      description="Model이 tool call을 제안하면(a_t) runtime gate G가 identity·scope·approval을 판정하고, 통과한 call만 executor E가 실행해 observation o_t(status·payload·error)를 돌려준다. 갈래마다 어디서 멈추고 무엇이 다음 state에 들어가는지 살펴보자. ■는 결과가 갈리는 칸, –는 거치지 않는 칸이다."
+      note="“로그인 실패를 재현하고 최소 수정한 뒤 test하라”는 본문 요청을 그대로 쓴다."
     >
       <div
         id={scenes.playbackId}

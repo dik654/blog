@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 12장). 부 그림의 12장 칸(C1·R0) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const APPROVAL_SANDBOX_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-approval",
   tag: "12장 승인",
   question: "허락하면 안전한가?",
-  scenes: [
+  scenes: ([
     {
       label: "명령",
       title: "허락한 npm test가 자료를 밖으로 보낼 수 있다",
@@ -58,5 +59,5 @@ export const APPROVAL_SANDBOX_FLOW_SHORT: ShortExplainerSpec = {
       narration: "벽 밖에서 도는 부품, 허용한 목적지, 승인해 벽 밖에서 돌린 실행에는 남는 빈틈이 있다. 다음 장은 주입 경계에서 도구가 읽어 온 글이 지시가 되는 길을 본다.",
       mentions: ["남는 빈틈", "주입 경계"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("approval-sandbox")),
 };

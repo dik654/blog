@@ -12,7 +12,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "오름차순 · 앞의 셋",
     summary: "1, 2, 3을 한 명씩",
-    note: "길이 1, 2, 3을 차례로 배정하면 세 작업자가 하나씩 맡습니다. 누적량은 1, 2, 3이고 길이 4가 남았습니다.",
+    note: "길이 1, 2, 3을 차례로 배정하면 세 작업자가 하나씩 맡는다. 누적량은 1, 2, 3이고 길이 4가 남았다.",
     jobs: [
       { worker: 0, start: 0, length: 1 },
       { worker: 1, start: 0, length: 2 },
@@ -24,7 +24,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "오름차순 · 마지막 4",
     summary: "1 뒤에 4 → 종료 5",
-    note: "누적량이 가장 작은 작업자는 1을 맡은 작업자입니다. 가장 긴 4가 마지막에 그 뒤로 붙어 모든 일이 시각 5에 끝납니다.",
+    note: "누적량이 가장 작은 작업자는 1을 맡은 작업자이다. 가장 긴 4가 마지막에 그 뒤로 붙어 모든 일이 시각 5에 끝난다.",
     jobs: [
       { worker: 0, start: 0, length: 1 },
       { worker: 1, start: 0, length: 2 },
@@ -37,7 +37,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "내림차순 · 앞의 셋",
     summary: "4, 3, 2를 한 명씩",
-    note: "긴 일부터 주면 4, 3, 2를 세 작업자가 하나씩 맡습니다. 남은 것은 가장 짧은 1입니다.",
+    note: "긴 일부터 주면 4, 3, 2를 세 작업자가 하나씩 맡는다. 남은 것은 가장 짧은 1이다.",
     jobs: [
       { worker: 0, start: 0, length: 4 },
       { worker: 1, start: 0, length: 3 },
@@ -49,7 +49,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "내림차순 · 마지막 1",
     summary: "2 뒤에 1 → 종료 4",
-    note: "누적량 2인 작업자 뒤에 1을 붙이면 3에 끝납니다. 가장 늦은 작업자는 4를 맡은 쪽이라 종료시각은 4입니다. 이상적인 배정 모형이며 실제 SM 번호를 고르는 과정이 아닙니다.",
+    note: "누적량 2인 작업자 뒤에 1을 붙이면 3에 끝난다. 가장 늦은 작업자는 4를 맡은 쪽이라 종료시각은 4이다. 이상적인 배정 모형이며 실제 SM 번호를 고르는 과정이 아니다.",
     jobs: [
       { worker: 0, start: 0, length: 4 },
       { worker: 1, start: 0, length: 3 },
@@ -70,8 +70,8 @@ export default function GreedyScheduleViz() {
   return (
     <SceneShell
       eyebrow="긴 일감부터 놓기"
-      title="같은 네 일감도 놓는 순서에 따라 종료시각이 5와 4로 갈립니다"
-      description="가정한 동일 작업자 세 명입니다. 가로는 시간, 막대 안 숫자는 일의 길이입니다. 새 일은 지금까지 누적량이 가장 작은 작업자에게 갑니다."
+      title="같은 네 일감도 놓는 순서에 따라 종료시각이 5와 4로 갈린다"
+      description="가정한 동일 작업자 세 명이다. 가로는 시간, 막대 안 숫자는 일의 길이이다. 새 일은 지금까지 누적량이 가장 작은 작업자에게 간다."
       ariaLabel="오름차순과 내림차순 배정의 종료시각 비교"
       scenes={SCENES}
       render={(active) => {

@@ -12,9 +12,9 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "첫 거부 경로", summary: "수락 2 + 교체 1 = 3", buffer: ["A", "B", "A", "−1", "−1"], verified: ["A", "B", "A"], sent: ["A", "B", "A"], accepted: 2, note: "앞의 실제 값 [0,1,0,−1,−1]입니다. −1은 빈 자리 표시이고 parse_output이 걸러 세 개를 돌려줍니다. 버퍼 다섯 칸을 확정 토큰 다섯 개로 세면 안 됩니다. 여기서는 종료 토큰과 최대 길이에 닿지 않았다고 둡니다." },
-  { label: "전부 수락 경로", summary: "수락 4 + 보너스 1 = 5", buffer: ["A", "B", "B", "A", "B"], verified: ["A", "B", "B", "A", "B"], sent: ["A", "B", "B", "A", "B"], accepted: 4, note: "후보 네 개가 전부 수락되고 보너스가 B인 경우입니다(가정). 두 경로 모두 종료 처리 전에는 검증 출력 수가 수락 수보다 하나 많습니다." },
-  { label: "종료 뒤 절단", summary: "검증 5 · 보낸 2", buffer: ["A", "B", "B", "A", "B"], verified: ["A", "B", "B", "A", "B"], sent: ["A", "B"], accepted: 4, note: "B가 종료 토큰이고 둘째 위치에서 멈춘다고 합시다(가정). 다섯 개짜리 검증 결과를 모두 내보내지 않습니다. 지표가 어느 처리 뒤의 길이를 세는지 확인해야 합니다." },
+  { label: "첫 거부 경로", summary: "수락 2 + 교체 1 = 3", buffer: ["A", "B", "A", "−1", "−1"], verified: ["A", "B", "A"], sent: ["A", "B", "A"], accepted: 2, note: "앞의 실제 값 [0,1,0,−1,−1]이다. −1은 빈 자리 표시이고 parse_output이 걸러 세 개를 돌려준다. 버퍼 다섯 칸을 확정 토큰 다섯 개로 세면 안 된다. 여기서는 종료 토큰과 최대 길이에 닿지 않았다고 둔다." },
+  { label: "전부 수락 경로", summary: "수락 4 + 보너스 1 = 5", buffer: ["A", "B", "B", "A", "B"], verified: ["A", "B", "B", "A", "B"], sent: ["A", "B", "B", "A", "B"], accepted: 4, note: "후보 네 개가 전부 수락되고 보너스가 B인 경우다(가정). 두 경로 모두 종료 처리 전에는 검증 출력 수가 수락 수보다 하나 많다." },
+  { label: "종료 뒤 절단", summary: "검증 5 · 보낸 2", buffer: ["A", "B", "B", "A", "B"], verified: ["A", "B", "B", "A", "B"], sent: ["A", "B"], accepted: 4, note: "B가 종료 토큰이고 둘째 위치에서 멈춘다고 하자(가정). 다섯 개짜리 검증 결과를 모두 내보내지 않는다. 지표가 어느 처리 뒤의 길이를 세는지 확인해야 한다." },
 ];
 
 const SLOTS = [0, 1, 2, 3, 4];
@@ -46,8 +46,8 @@ export default function BufferLengthViz() {
   return (
     <SceneShell
       eyebrow="K=4 · 세 가지 길이"
-      title="버퍼는 다섯 칸이어도 세는 길이는 셋으로 갈립니다"
-      description="글자는 토큰(A는 ID 0, B는 ID 1)이고, 오른쪽 숫자는 그 줄에서 세는 개수입니다."
+      title="버퍼는 다섯 칸이어도 세는 길이는 셋으로 갈린다"
+      description="글자는 토큰(A는 ID 0, B는 ID 1)이고, 오른쪽 숫자는 그 줄에서 세는 개수다."
       ariaLabel="출력 버퍼, 검증 출력, 실제로 보낸 출력의 길이 차이"
       scenes={SCENES}
       render={(active) => {

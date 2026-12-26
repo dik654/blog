@@ -28,7 +28,7 @@ const SCENES = [
       { text: "cooldown에 막힘 → Y 놓침", tone: "bad" },
       { text: "다른 lane이라 또 전송 → X 중복", tone: "bad" },
     ] as const,
-    note: "lane과 target만 보면 e2는 같은 lane-a라 cooldown에 걸려 새 failure Y가 묻힙니다. e3는 같은 incident X인데 lane이 달라 한 번 더 전송됩니다.",
+    note: "lane과 target만 보면 e2는 같은 lane-a라 cooldown에 걸려 새 failure Y가 묻힌다. e3는 같은 incident X인데도 lane이 달라 한 번 더 전송된다.",
   },
   {
     label: "incident key로 묶기",
@@ -38,7 +38,7 @@ const SCENES = [
       { text: "fingerprint가 달라 incident #2", tone: "ok" },
       { text: "key가 같아 #1 thread에 이어 붙임", tone: "ok" },
     ] as const,
-    note: "key를 service·failure fingerprint·affected resource·time window로 만들면 e2는 fingerprint가 달라 새 incident가 되고, e3는 e1과 key가 같아 기존 thread에 update로 붙습니다.",
+    note: "key를 service·failure fingerprint·affected resource·time window로 만들면 e2는 fingerprint가 달라 새 incident가 되고, e3는 e1과 key가 같아 기존 thread에 update로 붙는다.",
   },
   {
     label: "전송 ≠ 인수",
@@ -48,7 +48,7 @@ const SCENES = [
       { text: "#2 owner가 ack · deadline 기록", tone: "ok" },
       { text: "#1 deadline까지 ack 없음 → 다음 route", tone: "bad" },
     ] as const,
-    note: "메시지를 보냈다는 것과 사람이 인수했다는 것은 다릅니다. message ID·acknowledgement·owner·deadline을 저장하고 응답이 없는 incident만 다음 route로 올립니다. 해결이 확인되면 후속 알림과 자동 retry를 함께 끝냅니다.",
+    note: "메시지를 보냈다고 해서 사람이 인수한 것은 아니다. message ID·acknowledgement·owner·deadline을 저장하고 응답이 없는 incident만 다음 route로 올린다. 해결이 확인되면 후속 알림과 자동 retry를 함께 끝낸다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function IncidentKeyViz() {
   return (
     <SceneShell
       eyebrow="Incident grouping"
-      title="알림을 lane이 아니라 incident 기준으로 묶습니다"
-      description="한 줄이 실패 event 하나입니다. 세 event가 같은 service·같은 알림 target으로, 같은 time window 안에 들어왔다고 가정합니다. fingerprint는 같은 실패를 알아보는 식별값이고, X와 Y는 서로 다른 실패입니다."
+      title="알림은 lane이 아니라 incident 기준으로 묶는다"
+      description="한 줄이 실패 event 하나다. 세 event가 같은 service·같은 알림 target으로, 같은 time window 안에 들어왔다고 가정한다. fingerprint는 같은 실패를 알아보는 식별값이고, X와 Y는 서로 다른 실패다."
       ariaLabel="lane과 target 기준 cooldown과 incident key 기준 묶음의 알림 결과 비교"
       scenes={SCENES}
       render={(active) => {

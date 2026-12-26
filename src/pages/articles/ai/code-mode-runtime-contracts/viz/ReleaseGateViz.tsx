@@ -15,29 +15,29 @@ const STAGES = ["허용 field", "민감값 제거", `행 ≤ ${ROW_LIMIT}`, `byt
 
 const SCENES = [
   {
-    label: "허용 field만 고릅니다",
+    label: "허용 field만 고른다",
     summary: "team · count · topIssueUrl",
-    note: "Sandbox 안 원본 rows에서 반환을 허용한 field만 남깁니다. 그 밖의 field는 결과로 나가지 않습니다. 두 후보 모두 이 단계까지는 같은 모양입니다.",
+    note: "Sandbox 안의 원본 rows에서 반환을 허용한 field만 남긴다. 그 밖의 field는 결과에 실리지 않는다. 여기까지는 두 후보의 모양이 같다.",
   },
   {
-    label: "민감값을 지웁니다",
+    label: "민감값을 지운다",
     summary: "redaction",
-    note: "남은 값 중 내보내면 안 되는 값을 가리거나 지웁니다(redaction). field를 고르는 것과 값 안의 민감한 내용을 지우는 것은 다른 단계입니다.",
+    note: "남은 값 가운데 내보내면 안 되는 것은 가리거나 지운다(redaction). field를 고르는 일과 값 속의 민감한 내용을 지우는 일은 다른 단계다.",
   },
   {
-    label: "행 수를 셉니다",
+    label: "행 수를 센다",
     summary: "두 후보 모두 50 ≤ 50 통과",
-    note: "두 후보 모두 50 rows라 행 수 gate를 통과합니다. 행 수만 보면 둘째 후보가 한 row에 거대한 값(blob)을 담고 있다는 사실이 드러나지 않습니다.",
+    note: "두 후보 모두 50 rows여서 행 수 gate는 통과한다. 행 수만 보아서는 둘째 후보의 한 row에 거대한 값(blob)이 들었다는 사실이 드러나지 않는다.",
   },
   {
-    label: "byte 크기를 잽니다",
+    label: "byte 크기를 잰다",
     summary: "blob 후보만 32 KiB 초과",
-    note: "직렬화한 크기를 따로 재면 차이가 보입니다. 정상 후보는 32 KiB 안이고, 둘째 후보는 한 row의 거대한 값 때문에 32 KiB를 넘어 release 조건이 거짓이 됩니다.",
+    note: "직렬화한 크기를 따로 재면 차이가 보인다. 정상 후보는 32 KiB 안인데, 둘째 후보는 한 row의 거대한 값 때문에 32 KiB를 넘어 release 조건이 거짓이 된다.",
   },
   {
-    label: "receipt와 함께 반환합니다",
+    label: "receipt를 붙여 반환한다",
     summary: "두 gate 모두 통과한 쪽만",
-    note: "두 gate를 모두 통과한 결과만 source call IDs와 truncation flag(빠진 데이터가 있는지 표시)를 붙여 model에 돌려줍니다. Schema를 통과했다고 내용이 사실이거나 완전하다는 뜻은 아닙니다.",
+    note: "두 gate를 모두 통과한 결과에만 source call ID와 truncation flag(빠진 데이터가 있는지 표시)를 붙여 model에 돌려준다. Schema를 통과했다고 내용이 사실이거나 완전하다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -74,8 +74,8 @@ export default function ReleaseGateViz() {
   return (
     <SceneShell
       eyebrow="결과 내보내기 · 두 budget"
-      title="행 수 gate만 두면 50 rows 안에 거대한 값을 실어 보낼 수 있습니다"
-      description="본문의 예처럼 최대 50 rows·32 KiB를 둡니다. 두 후보의 byte 크기와 blob은 설명을 위한 가정이며, 세로 눈금선이 각 한도입니다."
+      title="행 수 gate만 두면 50 rows 안에 거대한 값을 실어 보낼 수 있다"
+      description="본문의 예처럼 최대 50 rows·32 KiB를 둔다. 두 후보의 byte 크기와 blob은 설명을 위한 가정이고, 세로 눈금선이 각 한도다."
       ariaLabel="허용 field, 민감값 제거, 행 수, byte 크기, receipt 순서로 두 결과 후보를 거르는 과정"
       scenes={SCENES}
       render={(active) => (

@@ -3,6 +3,7 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { ECMP_SKEW_SHORT } from "./viz/ecmp-skew.shorts";
+import { ECMP_DICE_HEAD, ECMP_FEW_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 링크는 남는데 집합 통신은 기대의 3분의 2뿐이다</h2>
+        <ShortExplainer spec={ECMP_SKEW_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 서버 두 대를 리프 스위치 두 대로 처음 묶었다고 해 보자(설명용으로 구성한 가정 사례다). 서버마다 GPU 8개와 400G NIC 8장이 있고, 서버 A는 리프 L1에, 서버 B는 리프 L2에 꽂혀 있으며, 두 리프 사이는 800G 링크 4개가 잇는다.
@@ -30,7 +32,6 @@ export default function Opening() {
             공개된 운영 사례 여럿이 같은 진단에서 출발한다. 학습 트래픽은 흐름이 적고 하나하나가 크다는 것이다. 사례는 사업자가 직접 공개한 자료만 쓰고, 수치마다 누가 주장하는지를 붙인다.
           </p>
         </div>
-        <ShortExplainer spec={ECMP_SKEW_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그림은 글의 순서를 그대로 따른다. 쏠림이 어떻게 생기는지 보고, 배선과 배치로 올라갈 일 자체를 줄이는 법을 거쳐, 그래도 올라가야 하는 흐름을 스위치가 보는 이름표로 나누는 법을 본 다음, 마지막에 서버 안에서 시작되는 멈춤으로 끝난다.
@@ -47,6 +48,7 @@ export default function Opening() {
 
       <section id="few-big-flows" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 흐름이 적고 크면 해시는 한쪽으로 쏠린다</h2>
+        <ShortExplainer spec={ECMP_FEW_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             먼저 스위치가 올라가는 링크를 고르는 규칙을 짚자. 비용이 같은 길이 여럿이면 스위치는 패킷 헤더의 출발·도착 주소, 두 포트, 프로토콜을 섞은 해시 값으로 길 하나를 고르고, 같은 흐름은 늘 같은 길을 타므로 순서가 지켜진다. 이 규칙이 ECMP이며 <Link to="/cs/cloud/ip-addressing-arp-routing-basics#ecmp">주소·ARP·라우팅 기초</Link>에서 다뤘다.
@@ -77,6 +79,7 @@ export default function Opening() {
 
       <section id="worked-example" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 흐름 8개를 링크 4개에 던지면 몇 개가 몰릴까</h2>
+        <ShortExplainer spec={ECMP_DICE_HEAD} />
         <div className={`${PROSE} mb-6`}>
           <p className="text-lg leading-8">
             리프 L1에서 올라가는 800G 링크 네 개에, 서버 A의 GPU 여덟 개가 서버 B의 GPU 여덟 개로 보내는 400G 흐름 여덟 개를 해시로 던진다. 가장 붐비는 링크에는 흐름이 몇 개 몰리고, 그때 집합 통신은 얼마나 느려질까?

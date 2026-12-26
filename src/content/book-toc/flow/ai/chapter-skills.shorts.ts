@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 10장). 부 그림의 10장 칸(C1·R1) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const SKILLS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-skills",
   tag: "10장 Skill",
   question: "절차는 어떻게 건네나?",
-  scenes: [
+  scenes: ([
     {
       label: "CI",
       title: "실패한 CI를 고치고 검증해 달라고 한다",
@@ -58,5 +59,5 @@ export const SKILLS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "꾸러미는 순서를 줄 뿐이고 권한은 실행 환경이 판정한다. 실패한 검사의 재검사 통과와 바뀐 파일, 남은 위험이 검증 결과다. 다음 장은 하위 에이전트다.",
       mentions: ["검증 결과", "권한", "하위 에이전트"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("skills")),
 };

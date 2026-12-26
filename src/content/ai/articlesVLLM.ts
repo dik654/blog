@@ -150,7 +150,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "agent-serving-slo-and-capacity",
-    title: "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잽니다",
+    title: "에이전트 서빙 용량은 SLO를 지키는 동시 에이전트 수로 잰다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "overview", title: "초당 900토큰 서버에서 에이전트 하나가 받는 속도" },
@@ -225,21 +225,21 @@ export const vllmServingArticles: Article[] = [
     title: "멀티모달 서빙: 사진 한 장이 서버 안에서 쓰는 계산과 메모리",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 같은 사진에 질문 네 개가 붙으면 서버는 무엇을 몇 번 계산할까요?" },
-      { id: "black-box", title: "2. 서버 입구에서 사진은 문장 안의 빈자리가 됩니다" },
-      { id: "image-tokens", title: "3. 1,024×1,024 사진 한 장은 1,369개의 자리가 됩니다" },
-      { id: "kv-footprint", title: "4. 그 자리마다 text token 하나와 같은 KV를 씁니다" },
-      { id: "why-parts", title: "5. 같은 사진을 알아볼 이름과 따로 세는 예산이 필요합니다" },
-      { id: "names", title: "6. 저장소와 이름과 예산에 표준 용어를 붙입니다" },
-      { id: "trace", title: "7. R2의 사진이 encoder를 건너뛰는 경로를 따라갑니다" },
-      { id: "encoder-cache", title: "8. encoder cache는 사진마다 지금 쓰는 요청을 셉니다" },
-      { id: "encoder-budget", title: "9. encoder 예산이 다 차면 그 사진 앞에서 멈춥니다" },
-      { id: "prefix-key", title: "10. prefix cache 열쇠에는 사진 hash와 위치가 들어갑니다" },
-      { id: "partial-hit", title: "11. hit이 사진 중간에서 끝나면 사진 전체를 다시 encode할 수 있습니다" },
-      { id: "placement", title: "12. CPU 전처리 cache와 encoder 배치는 다른 손잡이입니다" },
-      { id: "engines", title: "13. SGLang과 TensorRT-LLM도 같은 세 질문에 답합니다" },
-      { id: "boundary", title: "14. 자리 수와 cache 크기는 모델과 설정마다 다시 셉니다" },
-      { id: "review-questions", title: "15. 같은 사진으로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 같은 사진에 질문 네 개가 붙으면 서버는 무엇을 몇 번 계산할까?" },
+      { id: "black-box", title: "2. 서버 입구에서 사진은 문장 안의 빈자리가 된다" },
+      { id: "image-tokens", title: "3. 1,024×1,024 사진 한 장은 1,369개의 자리가 된다" },
+      { id: "kv-footprint", title: "4. 그 자리마다 text token 하나와 같은 KV를 쓴다" },
+      { id: "why-parts", title: "5. 같은 사진을 알아볼 이름과 따로 세는 예산이 필요하다" },
+      { id: "names", title: "6. 저장소와 이름과 예산에 표준 용어를 붙인다" },
+      { id: "trace", title: "7. R2의 사진이 encoder를 건너뛰는 경로를 따라간다" },
+      { id: "encoder-cache", title: "8. encoder cache는 사진마다 지금 쓰는 요청을 센다" },
+      { id: "encoder-budget", title: "9. encoder 예산이 다 차면 그 사진 앞에서 멈춘다" },
+      { id: "prefix-key", title: "10. prefix cache 열쇠에는 사진 hash와 위치가 들어간다" },
+      { id: "partial-hit", title: "11. hit이 사진 중간에서 끝나면 사진 전체를 다시 encode할 수 있다" },
+      { id: "placement", title: "12. CPU 전처리 cache와 encoder 배치는 다른 손잡이다" },
+      { id: "engines", title: "13. SGLang과 TensorRT-LLM도 같은 세 질문에 답한다" },
+      { id: "boundary", title: "14. 자리 수와 cache 크기는 모델과 설정마다 다시 센다" },
+      { id: "review-questions", title: "15. 같은 사진으로 다음 경계를 예상해 보자" },
     ],
     component: () => import("@/pages/articles/ai/multimodal-serving-pipeline"),
   },
@@ -248,19 +248,19 @@ export const vllmServingArticles: Article[] = [
     title: "프레임 하나에 40ms: 실시간 월드 모델 서빙은 LLM 서빙과 무엇이 다른가",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 늦은 토큰은 느린 것이고 늦은 프레임은 끊긴 것입니다" },
-      { id: "workload", title: "2. 프레임 하나의 일의 양은 토큰 수 × 잡음 제거 횟수입니다" },
-      { id: "steps", title: "3. 스텝을 줄이는 방법은 셋이고, 값은 논문마다 조건이 다릅니다" },
-      { id: "chunk", title: "4. 묶음으로 만들면 처리량은 오르고 반응은 늦어집니다" },
-      { id: "cache", title: "5. 캐시에는 끝난 프레임만 들어가고 지금 프레임은 매 스텝 다시 계산합니다" },
-      { id: "context", title: "6. 맥락은 몇 초 만에 차고, 앞을 버리면 기억이 끊깁니다" },
-      { id: "memory", title: "7. 기억을 캐시 밖에 두는 방식은 둘이고, 안 무너지는 것과 기억하는 것은 다릅니다" },
-      { id: "session", title: "8. 사용자 한 명이 GPU를 계속 쥡니다: 묶음 처리와 세션 고정" },
-      { id: "pipeline", title: "9. 잡음 제거가 끝나도 길이 남고, 부하가 걸리면 품질을 내줍니다" },
-      { id: "robot", title: "10. 로봇 계획의 지연은 프레임이 아니라 행동 묶음 단위입니다" },
+      { id: "overview", title: "1. 늦은 토큰은 느릴 뿐, 늦은 프레임은 끊긴다" },
+      { id: "workload", title: "2. 프레임 하나의 일: 토큰 수 × 잡음 제거 횟수" },
+      { id: "steps", title: "3. 스텝 줄이기 세 갈래와 조건이 다른 논문 값" },
+      { id: "chunk", title: "4. 묶음 생성: 처리량은 오르고 반응은 늦어진다" },
+      { id: "cache", title: "5. 끝난 프레임만 캐시에, 지금 프레임은 매 스텝 다시" },
+      { id: "context", title: "6. 몇 초 만에 차는 맥락, 버리면 끊기는 기억" },
+      { id: "memory", title: "7. 캐시 밖의 기억: 안 무너지는 것과 기억하는 것" },
+      { id: "session", title: "8. GPU를 계속 쥐는 사용자 한 명: 묶음과 세션 고정" },
+      { id: "pipeline", title: "9. 잡음 제거 뒤에 남은 길, 부하 때 내주는 품질" },
+      { id: "robot", title: "10. 로봇 계획의 마감은 프레임 아닌 행동 묶음" },
       { id: "compare", title: "11. LLM 서빙과 나란히 놓으면 어디가 같고 어디가 다른가" },
       { id: "sources", title: "12. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "13. 조건을 바꾸면 결과는?" },
     ],
     component: () => import("@/pages/articles/ai/realtime-world-model-serving"),
   },
@@ -519,99 +519,99 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 읽는 일과 이어 쓰는 일을 다른 장치에 맡깁니다"
+    "title": "1. 읽는 일과 이어 쓰는 일을 다른 장치에 맡긴다"
   },
   {
     "id": "black-box",
-    "title": "2. 목적지를 고르고 기록을 넘긴 뒤 출력을 보냅니다"
+    "title": "2. 목적지를 고르고 기록을 넘긴 뒤 출력을 보낸다"
   },
   {
     "id": "small-case",
-    "title": "3. 네 자리의 기록 128바이트를 옮기는 요청입니다"
+    "title": "3. 네 자리의 기록 128바이트를 옮기는 요청"
   },
   {
     "id": "handoff-map",
-    "title": "4. 복사 중에는 양쪽 자리가 함께 필요합니다"
+    "title": "4. 복사 중에는 양쪽 자리가 함께 필요하다"
   },
   {
     "id": "why-hold",
-    "title": "5. 끝났다는 신호가 없으면 안전하게 자리를 돌려줄 수 없습니다"
+    "title": "5. 끝났다는 신호가 없으면 안전하게 자리를 돌려줄 수 없다"
   },
   {
     "id": "names",
-    "title": "6. 서로 다른 GPU에서 두 단계를 실행하는 것이 분리 서빙입니다"
+    "title": "6. 서로 다른 GPU에서 두 단계를 실행하는 것이 분리 서빙이다"
   },
   {
     "id": "request-trace",
-    "title": "7. 요청 R은 4·6·8밀리초의 서로 다른 완료를 지납니다"
+    "title": "7. 요청 R은 4·6·8밀리초의 서로 다른 완료를 지난다"
   },
   {
     "id": "proxy-request",
-    "title": "8. 실제 프록시는 P에 한 토큰만 요청합니다"
+    "title": "8. 실제 프록시는 P에 한 토큰만 요청한다"
   },
   {
     "id": "proxy-output",
-    "title": "9. 첫 출력의 주인은 응답을 보내는 코드에서 확인합니다"
+    "title": "9. 첫 출력의 주인은 응답을 보내는 코드에서 확인한다"
   },
   {
     "id": "source-allocation",
-    "title": "10. 받을 공간을 잡고 비동기 읽기가 끝나기를 기다립니다"
+    "title": "10. 받을 공간을 잡고 비동기 읽기가 끝나기를 기다린다"
   },
   {
     "id": "source-finish",
-    "title": "11. P의 계산 완료와 원본 반환은 다른 사건입니다"
+    "title": "11. P의 계산 완료와 원본 반환은 다른 사건이다"
   },
   {
     "id": "cache-reuse",
-    "title": "12. D의 캐시도 재사용할 수 있고 층별 전송은 별도입니다"
+    "title": "12. D의 캐시도 재사용할 수 있고 층별 전송은 별도다"
   },
   {
     "id": "routing-source",
-    "title": "13. SGLang의 균형 판정은 두 조건을 함께 봅니다"
+    "title": "13. SGLang의 균형 판정은 두 조건을 함께 본다"
   },
   {
     "id": "routing-estimate",
-    "title": "14. 캐시 이득보다 대기가 크면 다른 서버가 빠릅니다"
+    "title": "14. 캐시 이득보다 대기가 크면 다른 서버가 빠르다"
   },
   {
     "id": "transfer-bytes",
-    "title": "15. 논리 기록 크기와 실제 전송량을 먼저 구분합니다"
+    "title": "15. 논리 기록 크기와 실제 전송량부터 구분한다"
   },
   {
     "id": "layer-overlap",
-    "title": "16. 앞 층을 먼저 보내도 전송 대기열은 남습니다"
+    "title": "16. 앞 층을 먼저 보내도 전송 대기열은 남는다"
   },
   {
     "id": "transfer-budget",
-    "title": "17. 한 요청의 시간과 초당 옮길 양은 다른 조건입니다"
+    "title": "17. 한 요청의 시간과 초당 옮길 양은 다른 조건이다"
   },
   {
     "id": "provisioning",
-    "title": "18. GPU 시간의 평균 장부에서 후보 풀 크기를 구합니다"
+    "title": "18. GPU 시간의 평균 장부에서 후보 풀 크기를 구한다"
   },
   {
     "id": "paper-distserve",
-    "title": "19. DistServe는 평균 계산 뒤 배치 후보를 실제 부하 모형으로 비교합니다"
+    "title": "19. DistServe는 평균 계산 뒤 배치 후보를 실제 부하 모형으로 비교한다"
   },
   {
     "id": "paper-mooncake",
-    "title": "20. Mooncake의 저장 계층과 평가 버전을 나누어 읽습니다"
+    "title": "20. Mooncake의 저장 계층과 평가 버전은 나누어 읽는다"
   },
   {
     "id": "heterogeneous",
-    "title": "21. GPU 종류와 두 대뿐인 배포도 같은 조건으로 비교합니다"
+    "title": "21. GPU 종류와 두 대뿐인 배포도 같은 조건으로 비교한다"
   },
   {
     "id": "failures",
-    "title": "22. 전송 실패 뒤의 재시도도 한 요청의 일부입니다"
+    "title": "22. 전송 실패 뒤의 재시도도 한 요청의 일부다"
   },
   {
     "id": "boundary",
-    "title": "23. 실제 코드의 범위와 가정한 시간을 구분합니다"
+    "title": "23. 실제 코드의 범위와 가정한 시간을 구분한다"
   },
   {
     "id": "prediction-questions",
-    "title": "24. 조건을 바꾸어 다음 결과를 예상해 보세요"
+    "title": "24. 조건을 바꾸어 다음 결과를 예상해 보자"
   }
   ],
     component: () => import("@/pages/articles/ai/disaggregated-prefill-decode-serving"),
@@ -1020,23 +1020,23 @@ export const vllmServingArticles: Article[] = [
     title: "SGLang 런타임: 한 토큰 칸 KV와 미리 세는 출력, 겹치는 스케줄러",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 같은 4,096칸에 3개를 받을지 20개를 받을지는 장부가 정합니다" },
-      { id: "black-box", title: "2. 스케줄러는 매 step 세 가지를 정합니다" },
-      { id: "small-case", title: "3. 입력 200, 상한 1,000, 실제 300인 요청을 넣어 봅니다" },
-      { id: "picture", title: "4. 세 장부를 같은 막대 위에 그려 봅니다" },
-      { id: "why", title: "5. 출력 길이를 모르니 세 장부 모두 무언가를 포기합니다" },
-      { id: "names", title: "6. 칸, 표, 비율, 되돌리기, 겹치기에 이름을 붙입니다" },
-      { id: "request-trace", title: "7. 요청 D 하나를 도착부터 반환까지 따라갑니다" },
-      { id: "kv-pool", title: "8. 칸 번호 표와 층별 KV 배열을 원문에서 봅니다" },
-      { id: "admission-source", title: "9. 새 요청은 1,201칸, 실행 중 요청은 남은 출력×비율로 셉니다" },
-      { id: "ratio-decay", title: "10. 비율은 step마다 0.001003씩 내려가 0.098에서 멈춥니다" },
-      { id: "retract", title: "11. 칸이 모자라면 출력이 가장 적은 요청부터 대기열로 돌려보냅니다" },
-      { id: "overlap-loop", title: "12. CPU는 한 batch 앞서 고르고 결과는 한 step 늦게 읽습니다" },
-      { id: "overlap-edges", title: "13. 길이로 끝날 요청은 미리 빼고, EOS로 끝날 요청은 한 token을 더 계산합니다" },
-      { id: "backends", title: "14. attention 커널은 갈아 끼우는 부품이고 장부가 엔진의 성격입니다" },
-      { id: "paper-sglang-v04", title: "15. SGLang 팀은 겹치기로 1.1배를 보고했습니다" },
-      { id: "boundary", title: "16. 추정이 빗나가는 조건을 알고 세 장부 중 하나를 고릅니다" },
-      { id: "prediction-questions", title: "17. 같은 요청으로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 같은 4,096칸에 3개냐 20개냐, 장부가 정한다" },
+      { id: "black-box", title: "2. 스케줄러가 매 step 정하는 세 가지" },
+      { id: "small-case", title: "3. 입력 200, 상한 1,000, 실제 300인 요청을 넣어 보면" },
+      { id: "picture", title: "4. 세 장부를 같은 막대 위에 그리면" },
+      { id: "why", title: "5. 출력 길이를 모르면 무엇을 포기하게 될까" },
+      { id: "names", title: "6. 칸, 표, 비율, 되돌리기, 겹치기의 이름" },
+      { id: "request-trace", title: "7. 요청 D 하나를 도착부터 반환까지" },
+      { id: "kv-pool", title: "8. 원문에서 보는 칸 번호 표와 층별 KV 배열" },
+      { id: "admission-source", title: "9. 새 요청은 1,201칸, 실행 중 요청은 남은 출력×비율" },
+      { id: "ratio-decay", title: "10. 비율은 step마다 0.001003씩 내려가 0.098에서 멈춘다" },
+      { id: "retract", title: "11. 칸이 모자라면 출력이 가장 적은 요청부터 대기열로 간다" },
+      { id: "overlap-loop", title: "12. CPU는 한 batch 앞서 고르고 결과는 한 step 늦게 읽는다" },
+      { id: "overlap-edges", title: "13. 길이로 끝날 요청은 미리 빼고, EOS로 끝날 요청은 한 token 더 계산한다" },
+      { id: "backends", title: "14. attention 커널은 갈아 끼우는 부품, 엔진의 성격은 장부" },
+      { id: "paper-sglang-v04", title: "15. SGLang 팀이 보고한 겹치기의 1.1배" },
+      { id: "boundary", title: "16. 추정이 빗나가는 조건과 세 장부 고르기" },
+      { id: "prediction-questions", title: "17. 같은 요청으로 다음 경계 예상하기" },
     ],
     component: () => import("@/pages/articles/ai/sglang-runtime-anatomy"),
   },
@@ -1045,19 +1045,19 @@ export const vllmServingArticles: Article[] = [
     title: "추측 디코딩 기본 원리와 vLLM 구현: 분포·첫 거부·KV·손익",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 결론부터: 후보를 한 번에 채점해 여러 토큰을 확정합니다" },
-      { id: "black-box", title: "2. 왜 여러 토큰을 확정하면 큰 모델 실행이 줄어들까요?" },
-      { id: "small-case", title: "3. 앞의 둘을 남기고 셋째를 A로 바꿉니다" },
-      { id: "causal-stop", title: "4. 첫 거부 뒤의 후보는 다른 앞 문장을 가정했습니다" },
-      { id: "why-components", title: "5. 출력 규칙과 다음 계산 기록을 함께 맞춰야 합니다" },
-      { id: "names", title: "6. 네 동작에 이름을 붙입니다" },
-      { id: "request-trace", title: "7. 후보 준비부터 다음 회차까지 한 요청을 추적합니다" },
-      { id: "distribution-proof", title: "8. 수락 경로와 교체 경로를 더하면 기준 모델 분포가 됩니다" },
-      { id: "state-commit", title: "9. 출력은 일곱 자리지만 유효 KV는 여섯 자리입니다" },
-      { id: "acceptance-tail", title: "10. 평균 확정 수는 첫 거부가 어디서 나는지를 모두 더한 값입니다" },
-      { id: "serving-break-even", title: "11. 평균 2.7731개를 확정해도 한 회차가 33ms면 느립니다" },
-      { id: "boundary", title: "12. 후보 방식보다 먼저 분포·상태·전체 시간을 확인합니다" },
-      { id: "prediction-questions", title: "13. 결론에서 생긴 세 질문에 답해 보세요" },
+      { id: "overview", title: "1. 결론부터: 후보를 한 번에 채점해 여러 토큰을 확정한다" },
+      { id: "black-box", title: "2. 왜 여러 토큰을 확정하면 큰 모델 실행이 줄어들까?" },
+      { id: "small-case", title: "3. 앞의 둘을 남기고 셋째를 A로 바꾼다" },
+      { id: "causal-stop", title: "4. 첫 거부 뒤의 후보는 다른 앞 문장을 가정했다" },
+      { id: "why-components", title: "5. 출력 규칙과 다음 계산 기록을 함께 맞춰야 한다" },
+      { id: "names", title: "6. 네 동작에 이름을 붙인다" },
+      { id: "request-trace", title: "7. 후보 준비부터 다음 회차까지 한 요청을 추적한다" },
+      { id: "distribution-proof", title: "8. 수락 경로와 교체 경로를 더하면 기준 모델 분포가 된다" },
+      { id: "state-commit", title: "9. 출력은 일곱 자리지만 유효 KV는 여섯 자리다" },
+      { id: "acceptance-tail", title: "10. 평균 확정 수는 첫 거부가 어디서 나는지를 모두 더한 값이다" },
+      { id: "serving-break-even", title: "11. 평균 2.7731개를 확정해도 한 회차가 33ms면 느리다" },
+      { id: "boundary", title: "12. 후보 방식보다 먼저 분포·상태·전체 시간을 확인한다" },
+      { id: "prediction-questions", title: "13. 결론에서 생긴 세 질문에 답해 보자" },
     ],
     component: () => import("@/pages/articles/ai/vllm-spec-decode"),
   },
@@ -1066,21 +1066,21 @@ export const vllmServingArticles: Article[] = [
     title: "추측 디코딩 변형 비교: Medusa·LayerSkip·MTP·SuffixDecoding",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 결론부터: 큰 모델의 한 번 검증으로 여러 토큰을 확정합니다" },
-      { id: "black-box", title: "2. 왜 여러 토큰을 확정하면 생성 횟수가 줄어들까요?" },
-      { id: "small-case", title: "3. R·A·Y 세 토큰을 한 번의 큰 모델 실행으로 확인합니다" },
-      { id: "structure", title: "4. 후보를 길게 쓸수록 첫 오답 뒤가 모두 버려집니다" },
-      { id: "why-components", title: "5. 바꿀 수 있는 곳은 후보의 출처와 후보의 모양 두 곳입니다" },
-      { id: "names", title: "6. 이 과정을 추측 디코딩이라고 부릅니다" },
-      { id: "request-trace", title: "7. 일곱 후보에서 RAY 한 경로만 확정합니다" },
-      { id: "variants", title: "8. 변형마다 어느 비용을 줄이고 무엇을 더 내는지 따로 봅니다" },
+      { id: "overview", title: "1. 결론부터: 큰 모델의 한 번 검증으로 여러 토큰을 확정한다" },
+      { id: "black-box", title: "2. 왜 여러 토큰을 확정하면 생성 횟수가 줄어들까?" },
+      { id: "small-case", title: "3. R·A·Y 세 토큰을 한 번의 큰 모델 실행으로 확인한다" },
+      { id: "structure", title: "4. 후보를 길게 쓸수록 첫 오답 뒤가 모두 버려진다" },
+      { id: "why-components", title: "5. 바꿀 수 있는 곳은 후보의 출처와 후보의 모양 두 곳이다" },
+      { id: "names", title: "6. 이 과정을 추측 디코딩이라고 부른다" },
+      { id: "request-trace", title: "7. 일곱 후보에서 RAY 한 경로만 확정한다" },
+      { id: "variants", title: "8. 변형마다 어느 비용을 줄이고 무엇을 더 내는지 따로 본다" },
       { id: "layer-skip", title: "9. LayerSkip은 모델 두 벌 대신 같은 모델의 앞층과 뒷층을 나눉니다" },
-      { id: "mtp", title: "10. MTP는 이미 고른 토큰과 앞 상태로 다음 후보를 만듭니다" },
-      { id: "suffix", title: "11. SuffixDecoding은 과거 문장이 반복될 때 후보를 검색합니다" },
-      { id: "cost", title: "12. 이득은 이름이 아니라 한 회차의 시간 장부로 결정됩니다" },
-      { id: "correctness", title: "13. 빨라져도 원래 모델의 답을 바꾸면 괜찮을까요?" },
-      { id: "boundary", title: "14. 결국 줄여야 하는 것은 큰 모델의 순차 실행 횟수입니다" },
-      { id: "prediction-questions", title: "15. 결론에서 생긴 꼬리 질문에 답해 보세요" },
+      { id: "mtp", title: "10. MTP는 이미 고른 토큰과 앞 상태로 다음 후보를 만든다" },
+      { id: "suffix", title: "11. SuffixDecoding은 과거 문장이 반복될 때 후보를 검색한다" },
+      { id: "cost", title: "12. 이득은 이름이 아니라 한 회차의 시간 장부로 결정된다" },
+      { id: "correctness", title: "13. 빨라져도 원래 모델의 답을 바꾸면 괜찮을까?" },
+      { id: "boundary", title: "14. 결국 줄여야 하는 것은 큰 모델의 순차 실행 횟수다" },
+      { id: "prediction-questions", title: "15. 결론에서 생긴 꼬리 질문에 답해 보자" },
     ],
     component: () => import("@/pages/articles/ai/speculative-decoding-variants"),
   },
@@ -1096,7 +1096,7 @@ export const vllmServingArticles: Article[] = [
       { id: "batch-cap", title: "5. 요청별 길이를 그대로 쓰면 가장 긴 요청이 나머지를 붙잡는다" },
       { id: "other-controls", title: "6. 길이를 정하는 신호는 하나가 아니라 여러 갈래다" },
       { id: "limits", title: "7. 이득은 최적 고정값에 가깝다는 데까지이고, 한 걸음 늦는 신호가 한계다" },
-      { id: "sources", title: "8. 확인한 것과 확인하지 못한 것" },
+      { id: "verified-scope", title: "8. 확인한 것과 확인하지 못한 것" },
       { id: "prediction-questions", title: "9. 조건을 바꾸면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/speculation-length-adaptation"),
@@ -1106,21 +1106,21 @@ export const vllmServingArticles: Article[] = [
     title: "여러 adapter 서빙: 한 base 위에 고객별 LoRA와 soft prompt를 얹는 비용",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 고객 천 명의 미세조정 모델을 GPU 한 벌로 서빙할 수 있을까요?" },
-      { id: "black-box", title: "2. 요청은 입력과 adapter 이름을 함께 가져옵니다" },
-      { id: "small-case", title: "3. adapter 하나는 26 MiB, 천 개면 base보다 큽니다" },
-      { id: "batch-picture", title: "4. 같은 adapter를 쓰는 token끼리 모으면 adapter를 한 번만 읽습니다" },
-      { id: "why-three", title: "5. 한 batch에 섞는 순간 kernel, 메모리, 적재가 같이 문제가 됩니다" },
-      { id: "names", title: "6. 줄이는 곱, 펼치는 곱, 공용 page, 두 층의 cache에 이름을 붙입니다" },
-      { id: "request-trace", title: "7. 처음 보는 adapter C 요청 하나를 끝까지 따라갑니다" },
-      { id: "kernel-source", title: "8. 실제 kernel은 정렬 표로 구간을 나누고 메모리 읽기에 묶입니다" },
-      { id: "memory", title: "9. 고정 슬롯은 최대 rank만큼, Unified Paging은 실제 rank만큼 잡습니다" },
-      { id: "loading", title: "10. GPU 슬롯과 CPU 보관을 다른 한도의 LRU로 관리합니다" },
-      { id: "admission", title: "11. scheduler는 KV와 함께 adapter 자리도 세고 들입니다" },
-      { id: "prompt-tuning", title: "12. prompt tuning은 가중치 대신 입력 앞에 학습된 token 20개를 붙입니다" },
-      { id: "cache-key", title: "13. prefix cache의 key에 adapter와 가상 token의 정체가 들어가야 합니다" },
-      { id: "boundary", title: "14. 수가 맞아도 지연, rank 차이, 품질은 따로 확인합니다" },
-      { id: "review-questions", title: "15. 같은 사례로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 고객 천 명의 미세조정 모델을 GPU 한 벌로 서빙할 수 있을까?" },
+      { id: "black-box", title: "2. 요청은 입력과 adapter 이름을 함께 가져온다" },
+      { id: "small-case", title: "3. adapter 하나는 26 MiB, 천 개면 base보다 크다" },
+      { id: "batch-picture", title: "4. 같은 adapter를 쓰는 token끼리 모으면 adapter를 한 번만 읽는다" },
+      { id: "why-three", title: "5. 한 batch에 섞는 순간 kernel, 메모리, 적재가 함께 문제가 된다" },
+      { id: "names", title: "6. 줄이는 곱, 펼치는 곱, 공용 page, 두 층의 cache에 붙은 이름" },
+      { id: "request-trace", title: "7. 처음 보는 adapter C 요청 하나를 끝까지 따라가기" },
+      { id: "kernel-source", title: "8. 실제 kernel은 정렬 표로 구간을 나누고 메모리 읽기에 묶인다" },
+      { id: "memory", title: "9. 고정 슬롯은 최대 rank만큼, Unified Paging은 실제 rank만큼 잡는다" },
+      { id: "loading", title: "10. GPU 슬롯과 CPU 보관은 한도가 다른 LRU로 관리한다" },
+      { id: "admission", title: "11. scheduler는 KV와 함께 adapter 자리도 세고 들인다" },
+      { id: "prompt-tuning", title: "12. prompt tuning은 가중치 대신 입력 앞에 학습된 token 20개를 붙인다" },
+      { id: "cache-key", title: "13. prefix cache의 key에는 adapter와 가상 token의 정체가 들어가야 한다" },
+      { id: "boundary", title: "14. 수가 맞아도 지연, rank 차이, 품질은 따로 확인한다" },
+      { id: "review-questions", title: "15. 같은 사례로 다음 경계 예상하기" },
     ],
     component: () => import("@/pages/articles/ai/multi-adapter-serving"),
   },
@@ -1254,20 +1254,20 @@ export const vllmServingArticles: Article[] = [
     title: "KV cache 양자화: 8비트로 쓰고 읽을 때 생기는 두 지점",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. KV를 8비트로 저장하면 무엇이 두 배가 되고 무엇이 새로 생기나요?" },
-      { id: "black-box", title: "2. 쓰는 kernel과 읽는 kernel 사이에 scale 하나가 끼어듭니다" },
-      { id: "small-case", title: "3. token 하나의 KV는 128KiB에서 64KiB가 됩니다" },
-      { id: "round-trip", title: "4. 네 값을 나눴다 곱하면 큰 값 하나만 크게 틀어집니다" },
-      { id: "why-scale", title: "5. FP8은 비율 없이도 저장되지만 448을 넘는 값은 잘립니다" },
-      { id: "names", title: "6. 쓰기 양자화와 읽기 역양자화 사이의 비율을 scale이라고 부릅니다" },
-      { id: "granularity", title: "7. scale을 잘게 둘수록 오차는 줄고 부가 저장량은 늘어납니다" },
-      { id: "trace", title: "8. token 하나의 key는 보정, 쓰기, 읽기 세 번 scale을 만납니다" },
-      { id: "scale-source", title: "9. vLLM은 첫 batch의 최댓값을 200 자리에 놓습니다" },
-      { id: "write-kernel", title: "10. 쓰기 kernel은 주소 계산을 그대로 두고 값만 바꿉니다" },
-      { id: "engines", title: "11. 엔진마다 scale을 두는 단위가 다릅니다" },
-      { id: "kivi", title: "12. key와 value는 큰 값이 몰리는 방향이 달라 다르게 묶습니다" },
-      { id: "boundary", title: "13. 두 배의 자리는 두 배의 처리량이나 같은 품질을 보장하지 않습니다" },
-      { id: "review-questions", title: "14. 같은 사례로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. KV를 8비트로 저장하면 무엇이 두 배가 되고 무엇이 새로 생길까?" },
+      { id: "black-box", title: "2. 쓰는 kernel과 읽는 kernel 사이에 scale 하나가 끼어든다" },
+      { id: "small-case", title: "3. token 하나의 KV는 128KiB에서 64KiB가 된다" },
+      { id: "round-trip", title: "4. 네 값을 나눴다 곱하면 큰 값 하나만 크게 틀어진다" },
+      { id: "why-scale", title: "5. FP8은 비율 없이도 저장되지만 448을 넘는 값은 잘린다" },
+      { id: "names", title: "6. 쓰기 양자화와 읽기 역양자화 사이의 비율을 scale이라고 부른다" },
+      { id: "granularity", title: "7. scale을 잘게 둘수록 오차는 줄고 부가 저장량은 늘어난다" },
+      { id: "trace", title: "8. token 하나의 key는 보정, 쓰기, 읽기 세 번 scale을 만난다" },
+      { id: "scale-source", title: "9. vLLM은 첫 batch의 최댓값을 200 자리에 놓는다" },
+      { id: "write-kernel", title: "10. 쓰기 kernel은 주소 계산을 그대로 두고 값만 바꾼다" },
+      { id: "engines", title: "11. 엔진마다 scale을 두는 단위가 다르다" },
+      { id: "kivi", title: "12. key와 value는 큰 값이 몰리는 방향이 달라 다르게 묶는다" },
+      { id: "boundary", title: "13. 두 배의 자리는 두 배의 처리량이나 같은 품질을 보장하지 않는다" },
+      { id: "review-questions", title: "14. 같은 사례로 다음 경계를 예상해 보자" },
     ],
     component: () => import("@/pages/articles/ai/kv-cache-quantization"),
   },
@@ -1416,21 +1416,21 @@ export const vllmServingArticles: Article[] = [
     title: "TensorRT-LLM과 vLLM: 같은 paged KV, 다른 예약·배치·kernel",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 같은 KV pool인데 한쪽은 4개, 다른 쪽은 10개를 받습니다" },
-      { id: "black-box", title: "2. 엔진은 매 step 같은 네 가지를 정합니다" },
-      { id: "small-case", title: "3. 프롬프트 200, 한도 1,000, 실제 300인 요청을 셉니다" },
-      { id: "picture", title: "4. 미리 떼어 두면 칸이 남고, 나중에 받으면 내보낼 일이 생깁니다" },
-      { id: "why", title: "5. 내보낸 요청은 지금까지의 KV를 다시 계산합니다" },
-      { id: "names", title: "6. 끝까지 예약하는 정책을 GUARANTEED_NO_EVICT라고 부릅니다" },
-      { id: "trace", title: "7. 다섯째 요청이 기다리는 이유를 한 step 안에서 따라갑니다" },
-      { id: "reservation-source", title: "8. 실제 코드도 출력 한도까지 더해서 셉니다" },
-      { id: "pool-layout", title: "9. block 하나가 모든 층을 담는지에 따라 복사 횟수가 달라집니다" },
-      { id: "reuse", title: "10. 32칸 중 20칸만 같아도 복사해서 이어 씁니다" },
-      { id: "retention", title: "11. 오래된 system prompt도 우선순위가 높으면 남습니다" },
-      { id: "attention-op", title: "12. RoPE와 KV 쓰기를 attention 앞의 한 kernel에 합칩니다" },
-      { id: "xqa", title: "13. 생성 단계는 KV head 하나를 query 8개가 함께 읽습니다" },
-      { id: "shared-kernels", title: "14. kernel은 서로 빌려 쓰고 정책은 엔진에 남습니다" },
-      { id: "prediction-questions", title: "15. 같은 요청에서 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 같은 KV pool인데 한쪽은 4개, 다른 쪽은 10개" },
+      { id: "black-box", title: "2. 엔진이 매 step 정하는 네 가지" },
+      { id: "small-case", title: "3. 프롬프트 200, 한도 1,000, 실제 300인 요청 세어 보기" },
+      { id: "picture", title: "4. 미리 떼면 칸이 남고, 나중에 받으면 내보낼 일이 생긴다" },
+      { id: "why", title: "5. 내보낸 요청의 KV는 어떻게 될까" },
+      { id: "names", title: "6. 끝까지 예약하는 정책, GUARANTEED_NO_EVICT" },
+      { id: "trace", title: "7. 다섯째 요청은 왜 기다릴까" },
+      { id: "reservation-source", title: "8. 실제 코드도 출력 한도까지 더해서 센다" },
+      { id: "pool-layout", title: "9. block에 모든 층을 담느냐가 복사 횟수를 가른다" },
+      { id: "reuse", title: "10. 32칸 중 20칸만 같아도 복사해서 이어 쓴다" },
+      { id: "retention", title: "11. 오래된 system prompt도 우선순위가 높으면 남는다" },
+      { id: "attention-op", title: "12. RoPE와 KV 쓰기를 attention 앞의 한 kernel에" },
+      { id: "xqa", title: "13. KV head 하나를 query 8개가 함께 읽는 생성 단계" },
+      { id: "shared-kernels", title: "14. kernel은 빌려 쓰고 정책은 엔진에 남는다" },
+      { id: "prediction-questions", title: "15. 같은 요청에서 다음 경계 예상해 보기" },
     ],
     component: () => import("@/pages/articles/ai/tensorrt-llm-kv-cache-and-kernels"),
   },
@@ -1464,15 +1464,12 @@ export const vllmServingArticles: Article[] = [
         title: "Local layer가 KV 보존 길이를 줄이는 방식",
         subsections: [
           {
-            id: "spec-vllm-hybrid",
-            title: "vLLM hybrid allocator의 구현 경계",
-          },
-          {
             id: "paper-pagedattention",
             title: "PagedAttention의 block table",
           },
         ],
       },
+      { id: "spec-vllm-hybrid", title: "vLLM hybrid allocator의 구현 경계" },
     ],
     component: () => import("@/pages/articles/ai/hybrid-kv-cache-allocation"),
   },
@@ -1481,19 +1478,19 @@ export const vllmServingArticles: Article[] = [
     title: "Sliding window KV와 attention sink: 창 밖 기록을 버릴 때 남겨야 할 것",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 창 밖 기록을 버릴 때 무엇은 남겨야 하나요?" },
-      { id: "black-box", title: "2. 입력은 지금까지 계산한 token 수와 창 크기, 출력은 쥐고 있을 block입니다" },
-      { id: "small-case", title: "3. 창 8, block 4라면 token 20개에서 block 2개만 쥡니다" },
-      { id: "ring-buffer", title: "4. 고리 버퍼는 가장 오래된 처음 token부터 덮습니다" },
-      { id: "why-sink", title: "5. softmax는 합이 1이라 볼 것이 없어도 어딘가에 무게를 둡니다" },
-      { id: "names", title: "6. sink는 softmax 분모에 들어가는 항 하나로 볼 수 있습니다" },
-      { id: "trace", title: "7. gpt-oss 요청 하나에서 창 층은 token마다 block 경계를 확인합니다" },
-      { id: "vllm-source", title: "8. vLLM은 n − W + 1을 block 수로 내려 앞쪽을 null block으로 바꿉니다" },
-      { id: "trt-source", title: "9. TensorRT-LLM은 창보다 block 하나 더 쌓일 때 맨 앞 block을 뗍니다" },
-      { id: "streaming-llm", title: "10. StreamingLLM은 sink를 남기고 위치 번호를 cache 안에서 다시 매깁니다" },
-      { id: "sink-variants", title: "11. 엔진 안의 sink는 세 가지 다른 물건입니다" },
-      { id: "boundary", title: "12. sink를 남겨도 창 밖 내용을 기억하게 되지는 않습니다" },
-      { id: "review-questions", title: "13. 같은 사례로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 창 밖 기록을 버릴 때 무엇을 남겨야 할까?" },
+      { id: "black-box", title: "2. 입력은 token 수와 창 크기, 출력은 쥐고 있을 block" },
+      { id: "small-case", title: "3. 창 8, block 4라면 token 20개에서 block 2개만 쥔다" },
+      { id: "ring-buffer", title: "4. 고리 버퍼는 가장 오래된 처음 token부터 덮는다" },
+      { id: "why-sink", title: "5. 합이 1인 softmax는 볼 것이 없어도 어딘가에 무게를 둔다" },
+      { id: "names", title: "6. sink는 softmax 분모의 항 하나로 볼 수 있다" },
+      { id: "trace", title: "7. gpt-oss 요청 하나에서 창 층은 token마다 block 경계를 확인한다" },
+      { id: "vllm-source", title: "8. vLLM은 n − W + 1을 block 수로 내려 앞쪽을 null block으로 바꾼다" },
+      { id: "trt-source", title: "9. TensorRT-LLM은 창보다 block 하나 더 쌓일 때 뗀다" },
+      { id: "streaming-llm", title: "10. StreamingLLM은 sink를 남기고 위치를 cache 안에서 다시 매긴다" },
+      { id: "sink-variants", title: "11. 엔진 안의 sink는 서로 다른 세 가지" },
+      { id: "boundary", title: "12. sink를 남겨도 창 밖 내용은 기억하지 못한다" },
+      { id: "review-questions", title: "13. 같은 사례로 다음 경계를 예상해 보자" },
     ],
     component: () => import("@/pages/articles/ai/sliding-window-kv-and-attention-sinks"),
   },
@@ -1610,13 +1607,13 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "qwen38-flash-next-architecture",
-    title: "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 씁니다",
+    title: "Qwen3.8-Flash-Next는 선형과 희소 attention을 층마다 나눠 쓴다",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "48층을 선형 36개와 희소 12개로 나눕니다" },
+      { id: "overview", title: "48층은 선형 36개, 희소 12개" },
       {
         id: "qsa-index",
-        title: "희소 attention은 블록을 먼저 고르고 원본을 읽습니다",
+        title: "희소 attention: 블록을 먼저 고르고 원본을 읽는다",
         subsections: [
           { id: "qsa-budget", title: "2048 토큰 예산이 자리 2051개를 잡는 이유" },
           { id: "paper-native-sparse-attention", title: "선행 논문이 물려준 아이디어" },
@@ -1624,12 +1621,12 @@ export const vllmServingArticles: Article[] = [
       },
       {
         id: "gated-residual",
-        title: "층 사이를 잇는 통로가 네 갈래로 늘어납니다",
+        title: "층 사이 통로는 네 갈래",
         subsections: [{ id: "paper-hyper-connections", title: "Hyper-Connections가 보인 것" }],
       },
-      { id: "ple-ngram", title: "n-gram 임베딩은 한 층에만 붙고 표는 51B입니다" },
-      { id: "param-classes", title: "125B와 51B와 6B는 서로 다른 회계입니다" },
-      { id: "request-state", title: "요청 하나가 남기는 상태는 세 종류입니다" },
+      { id: "ple-ngram", title: "한 층에만 붙은 n-gram 임베딩, 표는 51B" },
+      { id: "param-classes", title: "125B, 51B, 6B는 세는 대상이 다르다" },
+      { id: "request-state", title: "요청 하나가 남기는 상태 세 종류" },
     ],
     component: () => import("@/pages/articles/ai/qwen38-flash-next-architecture"),
   },
@@ -1680,21 +1677,21 @@ export const vllmServingArticles: Article[] = [
     title: "llama.cpp: 한 대의 기기에 맞추는 KV cell 배열과 블록 양자화",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "1. 작은 기기 한 대에 8B 모델과 네 대화를 맞춥니다" },
-      { id: "black-box", title: "2. 입력은 token과 대화 번호, 출력은 다음 token 점수입니다" },
-      { id: "small-case", title: "3. 16칸 배열에 두 대화를 적어 봅니다" },
-      { id: "picture", title: "4. 칸마다 위치 하나와 대화 표시 묶음을 적습니다" },
-      { id: "why-mask", title: "5. 주소 표 대신 지우기를 쓰면 표가 없어지고 읽을 칸이 늘어납니다" },
-      { id: "names", title: "6. 칸·대화 표시·지우는 표에 이름을 붙입니다" },
-      { id: "request-trace", title: "7. B의 decode 한 step을 cell 찾기부터 mask까지 따라갑니다" },
-      { id: "cells-source", title: "8. 원문의 cell은 pos 배열과 bitset 배열 두 개입니다" },
-      { id: "mask-source", title: "9. find_slot·get_n_kv·mask 세 함수가 7절의 단계입니다" },
-      { id: "streams", title: "10. 배열을 slot마다 나눌지 하나로 둘지가 상한과 낭비를 정합니다" },
-      { id: "k-quant-block", title: "11. Q4_K는 가중치 256개를 배율 16 byte와 4비트 값 128 byte에 담습니다" },
-      { id: "integer-dot", title: "12. 활성값도 int8로 바꾸면 곱셈을 정수로 끝내고 배율은 마지막에 한 번 곱합니다" },
-      { id: "layer-offload", title: "13. -ngl은 뒤쪽 층부터 GPU에 두고 앞쪽 층은 CPU가 계산합니다" },
-      { id: "boundary", title: "14. 대화가 적고 기기가 하나일 때 맞는 설계이고, 그 밖에서는 비용이 드러납니다" },
-      { id: "prediction-questions", title: "15. 같은 기기에서 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. 작은 기기 한 대에 8B 모델과 네 대화 맞추기" },
+      { id: "black-box", title: "2. token과 대화 번호가 들어가고 다음 token 점수가 나온다" },
+      { id: "small-case", title: "3. 16칸 배열에 두 대화 적어 보기" },
+      { id: "picture", title: "4. 칸마다 위치 하나와 대화 표시 묶음" },
+      { id: "why-mask", title: "5. 주소 표를 버리고 지우기를 택하면 무엇이 늘까" },
+      { id: "names", title: "6. 칸·대화 표시·지우는 표의 이름" },
+      { id: "request-trace", title: "7. B의 decode 한 step을 cell 찾기부터 mask까지" },
+      { id: "cells-source", title: "8. 원문의 cell은 pos 배열과 bitset 배열 두 개" },
+      { id: "mask-source", title: "9. find_slot·get_n_kv·mask, 7절의 단계를 맡는 세 함수" },
+      { id: "streams", title: "10. slot마다 나눌까, 배열 하나로 둘까" },
+      { id: "k-quant-block", title: "11. Q4_K는 가중치 256개를 배율 16 byte와 4비트 값 128 byte에 담는다" },
+      { id: "integer-dot", title: "12. 곱셈은 int8 정수로 끝내고 배율은 마지막에 한 번" },
+      { id: "layer-offload", title: "13. -ngl이 정하는 GPU 층과 CPU 층의 경계" },
+      { id: "boundary", title: "14. 대화가 적고 기기가 하나일 때 맞는 설계" },
+      { id: "prediction-questions", title: "15. 같은 기기의 다음 경계 예상해 보기" },
     ],
     component: () => import("@/pages/articles/ai/llama-cpp-local-inference"),
   },
@@ -1710,13 +1707,13 @@ export const vllmServingArticles: Article[] = [
       { id: "heat", title: "5. 오래 돌리면 느려지고, 전기도 먹는다" },
       { id: "reading", title: "6. 공급자의 속도 한 줄을 읽는 다섯 질문" },
       { id: "sources", title: "7. 직접 열어 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "8. 숫자를 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "8. 숫자를 바꾸면 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/on-device-llm-constraints"),
   },
   {
     slug: "expert-parallelism-moe-systems",
-    title: "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계합니다",
+    title: "Expert parallelism은 all-to-all 통신량이 expert 계산 시간을 넘지 않게 설계한다",
     subcategory: "ai-llm-serving",
     sections: [
       {
@@ -1793,7 +1790,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "mla-kv-replication-and-decode-context-parallel",
-    title: "MLA KV는 GPU를 늘려도 줄지 않습니다",
+    title: "MLA KV는 GPU를 늘려도 줄지 않는다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "overview", title: "GPU 8장인데 긴 대화를 다 못 담는 이유" },
@@ -1814,7 +1811,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "serving-architecture-matrix",
-    title: "모델 구조가 서빙 장비와 병렬화를 정합니다",
+    title: "모델 구조가 서빙 장비와 병렬화를 정한다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "overview", title: "같은 8장에 긴 대화 1개와 140개" },
@@ -1834,19 +1831,19 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 같은 계산을 시키는 준비도 반복됩니다"
+    "title": "1. 같은 계산을 시키는 준비도 매번 되풀이된다"
   },
   {
     "id": "black-box",
-    "title": "2. 입력·작업 목록·실행 결과를 나누어 봅니다"
+    "title": "2. 입력·작업 목록·실행 결과를 나누어 보기"
   },
   {
     "id": "case",
-    "title": "3. 입력 3을 네 번 바꾸면 22가 됩니다"
+    "title": "3. 입력 3을 네 번 바꾸면 22가 된다"
   },
   {
     "id": "picture",
-    "title": "4. 바뀌는 것은 계산 사이의 빈 시간입니다"
+    "title": "4. 바뀌는 것은 계산 사이의 빈 시간"
   },
   {
     "id": "why",
@@ -1854,43 +1851,43 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "names",
-    "title": "6. 기록과 재생에 이름을 붙입니다"
+    "title": "6. 기록과 재생에 붙은 이름"
   },
   {
     "id": "trace",
-    "title": "7. 같은 입력을 끝까지 추적합니다"
+    "title": "7. 같은 입력을 끝까지 추적하기"
   },
   {
     "id": "timing",
-    "title": "8. 겹치는 시간은 단순히 더하지 않습니다"
+    "title": "8. 겹치는 시간은 단순히 더하지 않는다"
   },
   {
     "id": "mechanics",
-    "title": "9. 새 값은 기록에 남은 자리에 넣습니다"
+    "title": "9. 새 값은 기록에 남은 자리에 넣는다"
   },
   {
     "id": "graph-anatomy",
-    "title": "10. 작업 목록과 실행 가능한 기록을 구별합니다"
+    "title": "10. 작업 목록과 실행 가능한 기록은 다르다"
   },
   {
     "id": "stream-capture",
-    "title": "11. 캡처 중의 Python 실행과 GPU 기록은 다릅니다"
+    "title": "11. 캡처 중의 Python 실행과 GPU 기록은 다르다"
   },
   {
     "id": "wrapper",
-    "title": "12. vLLM은 같은 실행 조건의 기록을 찾습니다"
+    "title": "12. vLLM은 같은 실행 조건의 기록을 찾는다"
   },
   {
     "id": "shape-padding",
-    "title": "13. 다섯 토큰은 여덟 자리로 맞춥니다"
+    "title": "13. 다섯 토큰은 여덟 자리로 맞춘다"
   },
   {
     "id": "implementation",
-    "title": "14. 크기 외의 조건도 함께 맞춥니다"
+    "title": "14. 크기 외의 조건도 함께 맞춘다"
   },
   {
     "id": "graph-compatibility",
-    "title": "15. 일반 재생의 제약과 다른 기능을 구별합니다"
+    "title": "15. 일반 재생의 제약은 다른 기능의 제약과 다르다"
   },
   {
     "id": "memory-pool",
@@ -1898,7 +1895,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "tradeoffs",
-    "title": "17. 반복할수록 준비 비용을 나눠 냅니다"
+    "title": "17. 반복할수록 준비 비용을 나눠 낸다"
   },
   {
     "id": "measurements",
@@ -1906,15 +1903,15 @@ export const vllmServingArticles: Article[] = [
   },
   {
     "id": "research",
-    "title": "19. 복사 비용과 다시 시작하는 비용도 연구 대상입니다"
+    "title": "19. 복사 비용과 다시 시작하는 비용도 연구 대상이다"
   },
   {
     "id": "limits",
-    "title": "20. 같은 답과 같은 측정 범위를 먼저 확인합니다"
+    "title": "20. 같은 답과 같은 측정 범위부터 확인한다"
   },
   {
     "id": "review",
-    "title": "21. 조건을 바꾸어 예측해 봅니다"
+    "title": "21. 조건을 바꾸어 예측해 보기"
   }
   ],
     component: () => import("@/pages/articles/ai/cuda-graph-capture"),

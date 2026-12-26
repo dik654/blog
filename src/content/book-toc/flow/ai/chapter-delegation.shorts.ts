@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 11장). 부 그림의 11장 칸(C0·R1) 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const DELEGATION_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-delegation",
   tag: "11장 위임",
   question: "나눈 일을 합치려면?",
-  scenes: [
+  scenes: ([
     {
       label: "조사",
       title: "자료 두 개를 읽어 보고서 하나를 만든다",
@@ -58,5 +59,5 @@ export const DELEGATION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "원문 위치를 확인해 겹친 1건을 빼면 합친 보고에는 3+2−1=4건이 남는다(가정). 같은 제출이 다시 와도 더하지 않는다. 다음 부는 승인·격리를 본다.",
       mentions: ["합친 보고", "4건", "승인·격리"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("delegation")),
 };

@@ -1,4 +1,6 @@
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FRAG_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -8,6 +10,7 @@ export default function Limits() {
   return (
     <section id="limits" data-teach-level="E" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">5. 이 방법이 해결하지 못하는 것</h2>
+      <ShortExplainer spec={FRAG_LIMITS_SHORT} />
       <div className={PROSE}>
         <p className="leading-7">
           꽉 채우기는 앞으로 올 파드를 모으는 방법이라 이미 흩어진 배치는 고치지 못한다. 이미 조각난 노드를 비우려면 파드를 옮기거나 다시 만들어야 하는데 이 글은 그 방법을 다루지 않았고, 파드는 한 번 놓이면 스케줄러가 다시 보지 않는다.

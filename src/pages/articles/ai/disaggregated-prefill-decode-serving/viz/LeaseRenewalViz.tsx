@@ -9,18 +9,18 @@ const SCALE = 6.6;
 const x = (sec: number) => X0 + sec * SCALE;
 
 const SCENES = [
-  { label: "처음 기한", summary: "기본 lease 30초", deadline: 30, now: null, candidate: null, note: "요청 계산이 끝나도 P는 원본을 이 기한까지 보관합니다. 읽기 완료를 먼저 확인하면 그때 반환합니다." },
-  { label: "5초에 신호가 오면", summary: "max(30, 5+20) = 30", deadline: 30, now: 5, candidate: 25, note: "현재+20초인 25초가 기존 기한보다 짧습니다. 큰 값을 쓰므로 기존 기한을 줄이지 않고 30초에 둡니다." },
-  { label: "25초에 신호가 오면", summary: "max(30, 25+20) = 45", deadline: 45, now: 25, candidate: 45, note: "현재+20초인 45초가 더 길어 기한이 45초로 늘어납니다. 신호를 받으면 항상 20초 늘어나는 것이 아닙니다." },
-  { label: "기한을 넘기면", summary: "원본이 회수될 수 있음", deadline: 30, now: null, candidate: null, note: "heartbeat는 전송 성공을 뜻하지 않습니다. 엔진의 긴 실행 때문에 신호 처리가 늦을 수 있고, 기한이 지나면 원본이 회수될 수 있습니다." },
+  { label: "처음 기한", summary: "기본 lease 30초", deadline: 30, now: null, candidate: null, note: "요청 계산이 끝나도 P는 원본을 이 기한까지 보관한다. 읽기 완료를 먼저 확인하면 그때 반환한다." },
+  { label: "5초에 신호가 오면", summary: "max(30, 5+20) = 30", deadline: 30, now: 5, candidate: 25, note: "현재+20초인 25초가 기존 기한보다 짧다. 큰 값을 쓰므로 기존 기한을 줄이지 않고 30초에 둔다." },
+  { label: "25초에 신호가 오면", summary: "max(30, 25+20) = 45", deadline: 45, now: 25, candidate: 45, note: "현재+20초인 45초가 더 길어 기한이 45초로 늘어난다. 신호를 받으면 항상 20초 늘어나는 것이 아니다." },
+  { label: "기한을 넘기면", summary: "원본이 회수될 수 있음", deadline: 30, now: null, candidate: null, note: "heartbeat는 전송 성공을 뜻하지 않는다. 엔진의 긴 실행 때문에 신호 처리가 늦을 수 있고, 기한이 지나면 원본이 회수될 수 있다." },
 ] as const;
 
 export default function LeaseRenewalViz() {
   return (
     <SceneShell
       eyebrow="(가정) 보관 기한 lease"
-      title="heartbeat 신호는 기한을 늘릴 수는 있어도 줄이지는 않습니다"
-      description="가로축은 초입니다. 30초와 +20초는 고정한 버전의 값이고, 신호를 하나씩 떼어 본 예입니다. heartbeat는 기다리는 쪽이 보내는 연장 신호입니다."
+      title="heartbeat 신호는 기한을 늘릴 수는 있어도 줄이지는 않는다"
+      description="가로축은 초다. 30초와 +20초는 고정한 버전의 값이고, 신호를 하나씩 떼어 본 예다. heartbeat는 기다리는 쪽이 보내는 연장 신호다."
       ariaLabel="기존 기한과 현재 시각 더하기 20초 중 큰 값으로 정해지는 새 기한"
       scenes={SCENES}
       render={(active) => {

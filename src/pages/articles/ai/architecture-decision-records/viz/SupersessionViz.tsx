@@ -12,7 +12,7 @@ const SCENES = [
   {
     label: "ADR-005 채택",
     summary: "accepted · rollout pending",
-    note: "8절의 예시 기록입니다. Accepted는 결정에 합의했다는 상태일 뿐 이전·배포 완료 표시가 아니어서, 구현 추적을 따로 적습니다.",
+    note: "8절의 예시 기록이다. Accepted는 결정에 합의했다는 상태일 뿐 이전·배포 완료 표시가 아니어서, 구현 추적을 따로 적는다.",
     left: { id: "ADR-005", fields: [
       { name: "Context", value: "프로필 200개 · A만 복구 · 작업자 1개" },
       { name: "Decision", value: "프로필별 파일" },
@@ -24,7 +24,7 @@ const SCENES = [
   {
     label: "조건 변화",
     summary: "작업자 1개 → 4개 (가정)",
-    note: "같은 프로필에 동시 쓰기가 필요해졌습니다. ADR-005의 Context를 고쳐 과거에도 4개였다고 쓰지 않습니다. 작업자 1개라는 당시 조건이 그대로 남아야 다시 판단할 이유가 보입니다.",
+    note: "같은 프로필에 동시 쓰기가 필요해졌다. ADR-005의 Context를 고쳐 과거에도 4개였다고 쓰지 않는다. 작업자 1개라는 당시 조건이 그대로 남아야 다시 판단할 이유가 보인다.",
     left: { id: "ADR-005", fields: [
       { name: "Context", value: "작업자 1개 (당시 조건, 고치지 않음)", tone: "kept" },
       { name: "Decision", value: "프로필별 파일" },
@@ -36,7 +36,7 @@ const SCENES = [
   {
     label: "ADR-006 검토",
     summary: "proposed · 같은 기준으로 재비교",
-    note: "바뀐 조건을 ADR-006에 적고 파일과 데이터베이스를 같은 기준으로 다시 비교합니다. Proposed는 아직 검토 중이라는 뜻입니다. 숫자가 바뀌었다고 데이터베이스를 자동 채택하지는 않습니다.",
+    note: "바뀐 조건을 ADR-006에 적고 파일과 데이터베이스를 같은 기준으로 다시 비교한다. Proposed는 아직 검토 중이라는 뜻이다. 숫자가 바뀌었다고 데이터베이스를 자동 채택하지는 않는다.",
     left: { id: "ADR-005", fields: [
       { name: "Context", value: "작업자 1개" },
       { name: "Decision", value: "프로필별 파일" },
@@ -53,7 +53,7 @@ const SCENES = [
   {
     label: "대체하는 경우",
     summary: "ADR-005 → superseded + 링크",
-    note: "새 선택이 ADR-005를 대체하면 ADR-005에는 superseded와 ADR-006 링크만 붙습니다. 이전 코드가 왜 그 형태였는지 설명하는 Context와 Decision은 남기고, 배포 결과를 소급해 성공으로 바꾸지 않습니다.",
+    note: "새 선택이 ADR-005를 대체하면 ADR-005에는 superseded와 ADR-006 링크만 붙는다. 이전 코드가 왜 그 형태였는지 설명하는 Context와 Decision은 남기고, 배포 결과를 소급해 성공으로 바꾸지 않는다.",
     left: { id: "ADR-005", fields: [
       { name: "Context", value: "작업자 1개 (남김)", tone: "kept" },
       { name: "Decision", value: "프로필별 파일 (남김)", tone: "kept" },
@@ -102,8 +102,8 @@ export default function SupersessionViz() {
   return (
     <SceneShell
       eyebrow="기록의 대체"
-      title="조건이 바뀌어도 이전 기록은 고치지 않고 새 기록으로 잇습니다"
-      description="두 장의 기록에서 어느 칸이 바뀌고 어느 칸이 남는지 봅니다. 파란 글씨는 이번 장면에서 새로 적힌 칸, 초록 글씨는 일부러 그대로 둔 칸입니다. 작업자 4개는 9절의 가정입니다."
+      title="조건이 바뀌면 이전 기록은 두고 새 기록으로 잇는다"
+      description="두 장의 기록에서 어느 칸이 바뀌고 어느 칸이 남는지 보자. 파란 글씨는 이번 장면에서 새로 적힌 칸, 초록 글씨는 일부러 그대로 둔 칸이다. 작업자 4개는 9절의 가정이다."
       ariaLabel="ADR-005와 ADR-006의 상태 변화"
       scenes={SCENES}
       render={(active) => (

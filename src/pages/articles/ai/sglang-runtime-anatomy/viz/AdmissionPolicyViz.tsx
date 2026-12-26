@@ -47,13 +47,13 @@ const STATES: readonly SceneState[] = [
     rows: ["A", "B", "C"].map((name) => ({ name, written: 200, reserved: 1000 })),
     waiting: { name: "D", need: 1200, free: 496 },
     waitingLabel: "4번째 요청: 1,200칸 필요, 496칸 남음",
-    note: "TensorRT-LLM의 기본 정책처럼 입력과 출력 상한을 합친 1,200칸을 받을 때 잡습니다. 세 요청이 3,600칸을 묶지만 지금 쓴 칸은 600칸입니다.",
+    note: "TensorRT-LLM의 기본 정책처럼 입력과 출력 상한을 합친 1,200칸을 받는 순간 잡는다. 세 요청이 3,600칸을 묶어 두지만 지금 쓴 칸은 600칸이다.",
   },
   {
     segments: repeat(20, { written: 200, reserved: 0 }),
     rows: [{ name: "1–20", count: 20, written: 200, reserved: 0 }],
     waitingLabel: "남은 96칸, decode마다 20칸 필요",
-    note: "vLLM처럼 이번 step에 쓸 칸만 요구하면 입력 200칸씩 20개가 들어갑니다. 출력이 자라는 몫은 아무도 잡아 두지 않았습니다.",
+    note: "vLLM처럼 이번 step에 쓸 칸만 요구하면 입력 200칸씩 20개가 들어간다. 출력이 자라는 몫은 아무도 잡아 두지 않았다.",
   },
   {
     segments: repeat(19, { written: 204, reserved: 0 }),
@@ -62,14 +62,14 @@ const STATES: readonly SceneState[] = [
       { name: "20", written: 204, reserved: 0, evicted: true },
     ],
     waitingLabel: "20번째 요청 선점: 204칸 반환, 다시 계산할 몫",
-    note: "네 번 decode하면 4,080칸이 차고 16칸이 남습니다. 다섯 번째 decode는 20칸이 필요하므로 마지막 요청을 빼고 그 KV를 버립니다.",
+    note: "네 번 decode하면 4,080칸이 차고 16칸이 남는다. 다섯 번째 decode에는 20칸이 필요해서 마지막 요청을 빼고 그 KV를 버린다.",
   },
   {
     segments: repeat(3, { written: 0, reserved: 1201 }),
     rows: ["A", "B", "C"].map((name) => ({ name, written: 0, reserved: 1201 })),
     waiting: { name: "D", need: 1201, free: 493 },
     waitingLabel: "D는 1,201칸이 필요한데 493칸만 남아 대기",
-    note: "SGLang도 새 요청은 입력 200+상한 1,000+page 1칸=1,201칸으로 심사합니다. 첫 pass에서는 끝까지 예약과 같은 3개입니다.",
+    note: "SGLang도 새 요청은 입력 200+상한 1,000+page 1칸=1,201칸으로 심사한다. 첫 pass에서는 끝까지 예약과 똑같이 3개다.",
   },
   {
     segments: [...repeat(3, { written: 200, reserved: 699.3 }), { written: 0, reserved: 1201 }],
@@ -79,7 +79,7 @@ const STATES: readonly SceneState[] = [
     ],
     waiting: { name: "E", need: 1201, free: 197.1 },
     waitingLabel: "E는 1,201칸이 필요한데 197.1칸만 남아 대기",
-    note: "실행 중인 A·B·C의 남은 출력 999개는 비율 0.7을 곱해 699.3칸으로 셈합니다. 남은 몫이 1,398.1칸이라 D가 들어오고 4개가 됩니다.",
+    note: "실행 중인 A·B·C의 남은 출력 999개는 비율 0.7을 곱해 699.3칸으로 센다. 남은 몫이 1,398.1칸이라 D가 들어와 4개가 된다.",
   },
 ];
 
@@ -138,9 +138,9 @@ export default function AdmissionPolicyViz() {
   return (
     <VizFrame
       eyebrow="Admission ledger"
-      title="미래 출력을 몇 칸으로 셈하느냐가 받는 요청 수를 정합니다"
-      description="맨 위 막대 하나가 4,096칸 KV pool이고 그 아래 행이 요청 하나입니다. 진한 칸은 KV를 실제로 쓴 칸, 옅은 칸은 장부에만 잡은 예약, 점선은 비율 0.7로 덜어 낸 몫입니다."
-      note="입력 200, 출력 상한 1,000, page 1칸, prefix 재사용 없음의 설명용 가정입니다. block 반올림은 넣지 않았습니다."
+      title="미래 출력을 몇 칸으로 세느냐가 받는 요청 수를 정한다"
+      description="맨 위 막대 하나가 4,096칸 KV pool이고 그 아래 행 하나가 요청 하나다. 진한 칸은 KV를 실제로 쓴 칸, 옅은 칸은 장부에만 잡은 예약, 점선은 비율 0.7로 덜어 낸 몫이다."
+      note="입력 200, 출력 상한 1,000, page 1칸, prefix 재사용 없음이라는 설명용 가정이다. block 반올림은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

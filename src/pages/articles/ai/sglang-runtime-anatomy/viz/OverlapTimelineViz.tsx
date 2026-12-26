@@ -64,12 +64,12 @@ const STATES: readonly SceneState[] = [
   {
     blocks: SERIAL,
     finish: 36,
-    note: "CPU가 batch를 고르고(1ms) GPU가 계산한 뒤(10ms) 결과를 처리(1ms)해야 다음 batch를 고릅니다. 한 step이 12ms라 세 step은 36ms입니다.",
+    note: "CPU가 batch를 고르고(1ms) GPU가 계산한 뒤(10ms) 결과를 처리(1ms)해야 다음 batch를 고를 수 있다. 한 step이 12ms라 세 step은 36ms다.",
   },
   {
     blocks: OVERLAP,
     finish: 32,
-    note: "step 1을 GPU에 넣자마자 step 2를 골라 넣고, step 1의 결과는 step 2가 도는 동안 처리합니다. GPU가 쉬지 않아 step 간격이 10ms로 줄어듭니다.",
+    note: "step 1을 GPU에 넣자마자 step 2를 골라 넣고, step 1의 결과는 step 2가 도는 동안 처리한다. GPU가 쉬지 않으니 step 간격이 10ms로 줄어든다.",
   },
   {
     blocks: [
@@ -78,7 +78,7 @@ const STATES: readonly SceneState[] = [
     ],
     finish: 32,
     marker: { at: 12, label: "X의 EOS를 읽음" },
-    note: "요청 X가 step 1에서 EOS를 뽑아도 CPU는 11~12ms에야 그 값을 읽습니다. step 2는 이미 X를 포함해 돌고 있으므로 X의 token 하나를 더 계산하고 버립니다.",
+    note: "요청 X가 step 1에서 EOS를 뽑아도 CPU는 11~12ms에야 그 값을 읽는다. step 2는 이미 X를 넣고 돌고 있어 X의 token 하나를 더 계산하고 버린다.",
   },
 ];
 
@@ -90,9 +90,9 @@ export default function OverlapTimelineViz() {
   return (
     <VizFrame
       eyebrow="Overlap scheduler"
-      title="결과 처리를 다음 GPU 실행 뒤로 미루면 GPU의 빈칸이 사라집니다"
-      description="위 줄은 CPU, 아래 줄은 GPU입니다. 초록은 batch 고르기, 주황은 결과 처리, 파랑은 GPU의 decode 한 번, 빨간 테두리는 이미 끝난 요청 X가 섞인 step입니다."
-      note="CPU 1ms+1ms, GPU 10ms는 설명용 가정입니다. CUDA graph·sampling 위치·복사 시간은 넣지 않았습니다."
+      title="결과 처리를 다음 GPU 실행 뒤로 미루면 GPU의 빈칸이 사라진다"
+      description="위 줄은 CPU, 아래 줄은 GPU다. 초록은 batch 고르기, 주황은 결과 처리, 파랑은 GPU의 decode 한 번, 빨간 테두리는 이미 끝난 요청 X가 섞인 step이다."
+      note="CPU 1ms+1ms, GPU 10ms는 설명용 가정이다. CUDA graph·sampling 위치·복사 시간은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

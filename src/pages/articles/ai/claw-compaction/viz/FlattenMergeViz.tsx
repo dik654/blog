@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "첫 compaction 결과",
     summary: "highlight + timeline",
-    note: "첫 summary에는 highlight 두 줄과 timeline 한 줄이 있습니다. 그 뒤에 새 search·edit·test가 쌓이면 runtime은 오래된 구간을 다시 줄여야 합니다.",
+    note: "첫 summary에는 highlight 두 줄과 timeline 한 줄이 있다. 그 뒤에 새 search·edit·test가 쌓이면 runtime은 오래된 구간을 다시 줄여야 한다.",
   },
   {
     label: "감싸는 방식이었다면",
     summary: "cycle마다 껍질 +1",
-    note: "비교용으로 이전 summary 전체를 새 summary의 한 항목으로 감싸 본 모양입니다. 압축할 때마다 “이전의 이전 context” 껍질이 한 겹씩 늘고, 최신 401 실패는 그만큼 뒤로 밀립니다.",
+    note: "비교용으로 이전 summary 전체를 새 summary의 한 항목으로 감싸 본 모양이다. 압축할 때마다 “이전의 이전 context” 껍질이 한 겹씩 늘고, 최신 401 실패는 그만큼 뒤로 밀린다.",
   },
   {
     label: "Pinned flattening",
     summary: "한 겹 · 이전 timeline 제외",
-    note: "Pinned 구현은 이전 highlight를 같은 level에 그대로 두고, Newly compacted context 아래에 새 highlight를, Key timeline에는 이번 cycle의 timeline만 넣습니다. 두 Current work가 충돌한다는 사실은 text merge가 해결하지 않습니다.",
+    note: "Pinned 구현은 이전 highlight를 같은 level에 그대로 두고, Newly compacted context 아래에 새 highlight를, Key timeline에는 이번 cycle의 timeline만 넣는다. 두 Current work가 충돌한다는 사실은 text merge가 해결하지 않는다.",
   },
   {
     label: "이전 timeline에만 있던 사실",
     summary: "구조적으로 찾지 못함",
-    note: "이전 timeline은 highlight 추출에서 빠지므로, 중요한 permission denial이 그곳에만 있었다면 merge 결과에서 사라집니다(이 줄은 가정한 예). 그래서 permission은 typed field로 따로 보존해야 합니다.",
+    note: "이전 timeline은 highlight 추출에서 빠지므로, 중요한 permission denial이 그곳에만 있었다면 merge 결과에서 사라진다(이 줄은 가정한 예). 그래서 permission은 typed field로 따로 보존해야 한다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function FlattenMergeViz() {
   return (
     <CompactionSceneShell
       eyebrow="반복 compaction"
-      title="이전 summary를 감싸지 않고 같은 층으로 펼칩니다"
-      description="상자 하나가 summary 하나입니다. Highlight는 Scope·Current work처럼 요약의 핵심 줄이고, timeline은 줄인 구간의 사건 목록입니다. 줄 내용은 본문의 두 번째 cycle 예제를 그대로 씁니다."
+      title="이전 summary를 감싸지 않고 같은 층으로 펼친다"
+      description="상자 하나가 summary 하나다. Highlight는 Scope·Current work처럼 요약의 핵심 줄이고, timeline은 줄인 구간의 사건 목록이다. 줄 내용은 본문의 두 번째 cycle 예제를 그대로 쓴다."
       ariaLabel="두 번째 compaction에서 중첩 방식과 pinned flattening 방식의 summary 구조 비교"
       scenes={SCENES}
       render={(active) => {

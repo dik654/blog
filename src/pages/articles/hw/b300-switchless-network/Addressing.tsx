@@ -6,24 +6,27 @@ export default function Addressing() {
   return (
     <section id="addressing" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        케이블 원장에서 두 논리 링크의 주소를 함께 만듭니다
+        케이블 원장에서 두 논리 링크의 주소를 함께 만든다
       </h2>
+        <div className="not-prose my-6">
+          <ShortExplainer spec={ADDRESS_HAND_SHORT} />
+        </div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          Split 구성에서는 물리 케이블 하나가 두 400G 논리 링크를 만듭니다.
-          따라서 “케이블 하나에 /30 하나”가 아니라 <strong>논리 링크 하나에
-          /30 하나</strong>를 배정합니다. Network, 두 endpoint, broadcast가
-          분리되어야 peer를 잘못 고른 GID도 진단할 수 있습니다. 주소는 수작업
-          표와 shell 명령에 반복하지 않고 topology manifest에서 생성합니다.
+          Split 구성에서는 물리 케이블 하나가 400G 논리 링크 두 개를 만든다.
+          그래서 “케이블 하나에 /30 하나”가 아니라 <strong>논리 링크 하나에
+          /30 하나</strong>를 배정하는데, Network와 두 endpoint, broadcast가
+          갈려 있어야 peer를 잘못 고른 GID까지 진단할 수 있기 때문이다. 주소는
+          수작업 표나 shell 명령에 되풀이해 적지 않고 topology manifest에서 만든다.
         </p>
         <ExplainedFormula
           question="Node pair와 link 번호만으로 충돌하지 않는 /30 주소를 어떻게 만드는가?"
           idea={
             <p>
-              작은 node 번호는 <span className="whitespace-nowrap">작은 번호(a)</span>로 둡니다.
-              큰 node 번호는 <span className="whitespace-nowrap">큰 번호(b)</span>로 둡니다. 이 순서로 정렬하면 방향과 무관한 pair
-              identity가 됩니다. 두 번호를 second octet에 넣고 link 번호를 third
-              octet에 넣어 logical link마다 고유한 /30을 만듭니다.
+              작은 node 번호는 <span className="whitespace-nowrap">작은 번호(a)</span>로 두고,
+              큰 node 번호는 <span className="whitespace-nowrap">큰 번호(b)</span>로 두는데, 이렇게 정렬하면 방향과 무관한 pair
+              identity가 생긴다. 두 번호는 second octet에, link 번호는 third
+              octet에 넣어 logical link마다 고유한 /30을 만든다.
             </p>
           }
           formula={String.raw`\begin{aligned}
@@ -37,33 +40,30 @@ export default function Addressing() {
             \underbrace{h_a}_{\text{작은 node의 host}} &= .1,\qquad \underbrace{h_b}_{\text{큰 node의 host}}=.2
           \end{aligned}`}
           operations={[
-            { expression: String.raw`100+10a+b`, annotation: ["정렬한 두 node 번호를 둘째 octet 하나에 넣습니다."] },
-            { expression: String.raw`10.o_2.\ell.0/30`, annotation: ["node pair와 논리 link 번호를 합쳐 /30 segment 하나를 만듭니다."] },
-            { expression: String.raw`h_a=.1,\ h_b=.2`, annotation: ["작은 node에는 첫 host를, 큰 node에는 둘째 host를 줍니다."] },
+            { expression: String.raw`100+10a+b`, annotation: ["정렬한 두 node 번호를 둘째 octet 하나에 넣는다."] },
+            { expression: String.raw`10.o_2.\ell.0/30`, annotation: ["node pair와 논리 link 번호를 합쳐 /30 segment 하나를 만든다."] },
+            { expression: String.raw`h_a=.1,\ h_b=.2`, annotation: ["작은 node에는 첫 host를, 큰 node에는 둘째 host를 준다."] },
           ]}
           terms={[
-            { symbol: "a,b", name: "sorted node IDs", description: "a<b가 되도록 정렬한 1–8 범위의 두 server 번호입니다." },
-            { symbol: "\\ell", name: "logical link index", description: "같은 물리 cable에서 split된 두 400G path를 구분하는 1 또는 2입니다." },
-            { symbol: "o_2", name: "second octet", description: "Node pair identity를 사람이 읽을 수 있게 담는 IPv4 두 번째 octet입니다." },
-            { symbol: "/30", name: "point-to-point prefix", description: "Network·두 host·broadcast의 네 주소를 갖는 subnet입니다." },
+            { symbol: "a,b", name: "sorted node IDs", description: "a<b가 되게 정렬한 1–8 범위의 server 번호 두 개다." },
+            { symbol: "\\ell", name: "logical link index", description: "같은 물리 cable에서 split된 400G path 둘을 가르는 1 또는 2다." },
+            { symbol: "o_2", name: "second octet", description: "Node pair identity를 사람이 읽을 수 있게 담는 IPv4의 두 번째 octet이다." },
+            { symbol: "/30", name: "point-to-point prefix", description: "Network·host 둘·broadcast의 주소 네 개를 갖는 subnet이다." },
           ]}
           assumptions={[
-            "Node ID는 1–8이고 a<b로 정렬하며 link index와 octet 범위를 validator가 검사합니다.",
-            "물리 cable 하나가 두 logical link를 만들며 각 link에 서로 다른 /30을 줍니다.",
-            "주소 규칙과 interface mapping은 같은 manifest revision에서 생성합니다.",
+            "Node ID는 1–8이고 a<b로 정렬하며, link index와 octet 범위는 validator가 검사한다.",
+            "물리 cable 하나가 logical link 둘을 만들고, 각 link에 서로 다른 /30을 준다.",
+            "주소 규칙과 interface mapping은 같은 manifest revision에서 만든다.",
           ]}
-          interpretation="Node 3↔7의 두 logical link는 10.137.1.0/30과 10.137.2.0/30입니다. Node 3은 .1, node 7은 .2를 사용하며 방향을 바꿔 입력해도 같은 두 subnet이 나와야 합니다."
+          interpretation="Node 3↔7의 logical link 둘은 10.137.1.0/30과 10.137.2.0/30이다. Node 3이 .1, node 7이 .2를 쓰며, 방향을 바꿔 입력해도 같은 subnet 둘이 나와야 한다."
         />
         <p className="leading-7">
-          고정 사례에서 a=3, b=7이므로 둘째 octet은 100+30+7=137입니다.
+          고정 사례는 a=3, b=7이라 둘째 octet이 100+30+7=137이다.
           첫 logical link는 <code>10.137.1.0/30</code>, 둘째는
-          <code>10.137.2.0/30</code>입니다. Node 3은 각 subnet의 .1, node 7은
-          .2를 사용합니다. 이 규칙은 1–8번 node와 link index 1–2를 가정하므로
-          validator가 범위를 제한해야 합니다.
+          <code>10.137.2.0/30</code>이고, 각 subnet에서 Node 3이 .1, node 7이 .2를
+          쓴다. 이 규칙은 1–8번 node와 link index 1–2를 가정하므로
+          validator가 범위를 제한해야 한다.
         </p>
-        <div className="not-prose my-6">
-          <ShortExplainer spec={ADDRESS_HAND_SHORT} />
-        </div>
         <div
           data-viz="switchless-manifest-contract"
           className="not-prose my-6 overflow-hidden rounded-lg border border-border/70"
@@ -92,15 +92,15 @@ ip -br addr show dev <netdev>
 ping -I <netdev> 10.137.1.2`}</code>
         </pre>
         <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-6">
-          `ip addr flush`는 기존 주소를 제거한다. 관리망이 아닌 대상 compute
-          interface를 PCI/netdev inventory로 확인하고, console과 rollback plan이
-          있는 상태에서만 적용한다.
+          `ip addr flush`는 기존 주소를 지운다. 관리망이 아닌 대상 compute
+          interface인지 PCI/netdev inventory로 확인하고, console과 rollback plan이
+          갖춰진 상태에서만 적용한다.
         </p>
         <div id="paper-switchless-project" className="scroll-mt-24">
           <p className="rounded-lg border p-4 text-sm leading-6">
-            이 주소 규칙은 설명을 위해 세운 convention이며 일반 RoCE 표준이나
-            모든 조직에 필요한 고정 schema가 아닙니다. 실제 배포에서는 cable
-            manifest에서 node별 설정을 생성하도록 자기 규칙을 정해 쓰면 됩니다.
+            이 주소 규칙은 설명을 위해 세운 convention이며, 일반 RoCE 표준도
+            모든 조직에 필요한 고정 schema도 아니다. 실제 배포에서는 cable
+            manifest에서 node별 설정을 생성하는 자기 규칙을 정해 쓰면 된다.
           </p>
         </div>
       </div>

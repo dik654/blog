@@ -2,7 +2,7 @@ import type { ShortNode, ShortScene } from "../../../../components/viz/short-exp
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
 
 /**
- * 장 흐름 그림의 곁가지 칸(AI 책 1권의 더 읽기·사례 글).
+ * 장 흐름 그림의 곁가지 칸(AI 책의 더 읽기·사례 글).
  * 본편 칸과 장면 수는 그대로 두고, 모든 장면에 흐린 가지 칸을 점선으로 더한다.
  * 한 칸에는 글을 둘까지 적는다(이름·역할 두 줄). 가지를 붙일 자리가 없는 장은 `move`로 본편 칸의 자리만 옮긴다
  * (자리를 옮기면 그 장 글 큰 그림의 zoom.origin도 새 상자 가운데로 맞춘다).
@@ -18,16 +18,22 @@ interface Branch {
   from: readonly string[];
   /** 같은 칸에 가지 칸이 더 있을 때 앞 가지 칸에 잇는다(화살표 없음). */
   after?: string;
+  /** 선 없이 자리만 둔다(선을 그을 틈이 없는 칸). */
+  loose?: boolean;
 }
 
 interface Chapter {
   move?: Readonly<Record<string, Partial<Pick<ShortNode, "x" | "y" | "h">>>>;
+  /** 무대 가운데 자유 글씨를 가지 칸과 겹치지 않게 옮긴다(원래 y → 새 x·y). */
+  marks?: Readonly<Record<number, { x: number; y: number }>>;
   branches: readonly Branch[];
 }
 
 const at = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: R[row] });
 /** 7장은 본편 칸 여덟 개가 무대를 다 채워, 낮은 상자 네 줄 아래에 가지 한 줄을 둔다. */
 const LOW = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: 2 + row * 58, h: 40 });
+/** 2권 13장은 본편 칸 일곱 개가 네 줄을 다 쓰므로 줄 사이를 좁히고, 아래에 이름만 적는 낮은 가지 상자를 둔다. */
+const TIGHT = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: 2 + row * 64 });
 
 export const CHAPTER_BRANCHES = {
   "token-to-next-token": {
@@ -158,22 +164,200 @@ export const CHAPTER_BRANCHES = {
       { id: "b2", articles: [["imitation-learning-and-policy-generalization", "모방 학습"]], ...at(1, 2), from: ["action"] },
     ],
   },
+  "inside-one-step": {
+    move: { other: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["vllm-spec-decode", "추측 검증"], ["speculative-decoding-variants", "후보 만들기"]], ...at(1, 2), from: ["phase"] },
+      { id: "b2", articles: [["speculation-length-adaptation", "추측 길이"]], ...at(1, 3), from: [], after: "b1" },
+    ],
+  },
+  "kv-memory": {
+    move: { block: at(1, 1), admit: at(0, 1), prefix: at(0, 2), tier: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["sliding-window-kv-and-attention-sinks", "창 밖 KV"], ["kv-cache-quantization", "KV 양자화"]], ...at(1, 0), from: ["block"] },
+      { id: "b2", articles: [["hybrid-kv-cache-allocation", "층별 KV"], ["multi-adapter-serving", "여러 어댑터"]], ...at(1, 2), from: ["block",  "admit"] },
+      { id: "b3", articles: [["multimodal-serving-pipeline", "사진 입력"]], ...at(1, 3), from: ["prefix"] },
+    ],
+  },
+  "kernel-runtime": {
+    branches: [
+      { id: "b1", articles: [["cuda-graph-capture", "CUDA Graph"], ["attention-kernel-anatomy-and-backends", "커널 해부"]], ...at(1, 2), from: ["submit",  "kernel"] },
+    ],
+  },
+  "split-across-gpus": {
+    branches: [
+      { id: "b1", articles: [["expert-parallelism-moe-systems", "전문가 병렬"], ["mla-kv-replication-and-decode-context-parallel", "MLA 기록"]], ...at(1, 2), from: ["place"] },
+      { id: "b2", articles: [["serving-architecture-matrix", "구조별 장비"]], ...at(1, 3), from: [], after: "b1" },
+    ],
+  },
+  "inside-server": {
+    branches: [
+      { id: "b1", articles: [["consumer-gpu-moe-communication-gap", "소비자 GPU"]], ...at(0, 2), from: [], loose: true },
+    ],
+  },
+  "between-servers": {
+    branches: [
+      { id: "b1", articles: [["rdma-congestion-signals", "혼잡 신호"], ["ai-fabric-ecmp-skew-and-placement", "링크 쏠림"]], ...at(1, 2), from: ["c3"] },
+      { id: "b2", articles: [["ethernet-ai-fabric-cases", "업체 사례"], ["b300-switchless-network", "B300 직결망"]], ...at(0, 3), from: ["c4"] },
+    ],
+  },
+  "scheduler-storage-node": {
+    branches: [
+      { id: "b1", articles: [["gpu-fragmentation-bin-packing-and-scale-in", "GPU 조각"], ["multi-cluster-gpu-queues", "여러 큐"]], ...at(0, 1), from: ["a1"] },
+      { id: "b2", articles: [["pcie-blackwell-moe-node-build", "8장 노드"]], ...at(0, 2), from: [], after: "b1" },
+    ],
+  },
+  "facility-and-acceptance": {
+    branches: [
+      { id: "b1", articles: [["nvidia-nca-aiio-study-guide", "NCA-AIIO"]], ...at(1, 2), from: ["a2"] },
+    ],
+  },
+  "operate-serving": {
+    move: { c2: TIGHT(1, 1), c3: TIGHT(0, 1), c4: TIGHT(0, 2), c5: TIGHT(1, 2), c6: TIGHT(1, 3) },
+    branches: [
+      { id: "b1", articles: [["onprem-k8s-inference-platform", "자체 K8s"], ["agent-serving-slo-and-capacity", "에이전트 SLO"]], ...TIGHT(0, 3), from: [], loose: true },
+      { id: "b2", articles: [["region-agnostic-inference-routing", "리전·스택 표준"], ["inference-stack-standard-levels", ""]], x: C[0], y: 242, h: 28, from: [], loose: true },
+      { id: "b3", articles: [["disaggregated-prefill-decode-serving", "PD 분리·임대"], ["own-vs-rent-inference-capacity", ""]], x: C[1], y: 242, h: 28, from: [], loose: true },
+    ],
+  },
+  "datacenter-korea": {
+    move: { pick: at(0, 1), town: at(0, 2), cost: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["dc-korea-project-status-2026", "사업 현황"], ["dc-overseas-grid-rules", "해외 규칙"]], ...at(1, 1), from: ["grid"] },
+    ],
+  },
+  "engines-and-models": {
+    marks: { 100: { x: 108, y: 61 }, 130: { x: 108, y: 79 } },
+    branches: [
+      { id: "b1", articles: [["sglang-runtime-anatomy", "SGLang"], ["tensorrt-llm-kv-cache-and-kernels", "TensorRT"]], x: C[1], y: 96, from: ["c1"] },
+      { id: "b2", articles: [["llama-cpp-local-inference", "llama.cpp"], ["on-device-llm-constraints", "폰 실행"]], x: C[1], y: 160, from: [], after: "b1" },
+      { id: "b3", articles: [["qwen36-hybrid-architecture", "Qwen3.6 구조"], ["qwen36-hybrid-runtime", "두 기억 실행"]], x: C[1], y: 224, from: [], after: "b2" },
+      { id: "b4", articles: [["qwen36-long-context-deployment", "긴 문맥"], ["qwen38-flash-next-architecture", "Qwen3.8"]], x: C[0], y: 160, from: [], after: "b2" },
+      { id: "b5", articles: [["moe-decode-kernel-roofline", "decode 커널"], ["realtime-world-model-serving", "월드 모델"]], x: C[0], y: 224, from: [], after: "b3" },
+    ],
+  },
+  "agent-loop": {
+    move: { end: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["claude-code", "Claude Code"], ["openclaw-assistant", "OpenClaw"]], ...at(1, 1), from: ["loop"] },
+      { id: "b2", articles: [["llm-harness", "하네스"], ["claw-overview", "Claw 구조"]], ...at(1, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["claw-config", "Claw 설정"], ["claw-cli", "Claw CLI"]], ...at(1, 3), from: [], after: "b2" },
+    ],
+  },
+  "tool-contract": {
+    move: { pass: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["prompt-structured-output", "출력 검증"], ["claw-tool-system", "Claw 도구"]], ...at(1, 1), from: ["contract"] },
+      { id: "b2", articles: [["claw-file-ops", "파일 도구"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "reasoning-with-tools": {
+    move: { pick: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["prompt-reasoning", "풀이 점검"]], ...at(1, 1), from: ["search"] },
+    ],
+  },
+  "context-window": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["claw-compaction", "Claw 압축"]], ...at(1, 1), from: ["main"] },
+    ],
+  },
+  "cache-and-cost": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["context-window-optimization", "창 검사"], ["claw-api-client", "API client"]], ...at(1, 1), from: ["main",  "out"] },
+    ],
+  },
+  "many-tools": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["code-mode-runtime-contracts", "실행 계약"]], ...at(1, 1), from: ["main"] },
+    ],
+  },
+  "memory": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["claude-code-instructions-memory", "지시 파일"], ["agent-devlog-patterns", "작업 기록"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["engineering-lessons-ledger", "교훈 장부"], ["architecture-decision-records", "ADR"]], ...at(1, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["agent-changelog-evidence", "변경 기록"]], ...at(1, 3), from: [], after: "b2" },
+    ],
+  },
+  "mcp": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["mcp-primitives", "기능 종류"], ["mcp-transports", "운반 길"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["mcp-server-operations", "서버 운영"], ["claw-mcp", "Claw MCP"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "skills": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["agent-extension-boundaries", "책임 경계"], ["claude-code-hooks", "Hook"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["claw-hooks", "Claw Hook"], ["claw-plugin", "Claw plugin"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "delegation": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["multi-agent-implementation", "worker 구현"], ["claude-code-subagents", "agent·fork"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["claw-subagent-orchestration", "Claw 위임"], ["claw-task-team", "작업 명세"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "approval-sandbox": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["claude-code-permissions", "권한 규칙"], ["claw-permissions", "Claw 권한"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["claw-bash", "Bash 검사"], ["claw-worker-boot", "worker 부팅"]], ...at(1, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["agent-sandbox-security", "컨테이너"], ["sandbox-runtime-isolation", "격리 런타임"]], ...at(1, 3), from: [], after: "b2" },
+      { id: "b4", articles: [["sandbox-gpu-isolation", "GPU 격리"], ["sandbox-deployment-controls", "배포 통제"]], ...at(0, 3), from: [], after: "b3" },
+    ],
+  },
+  "prompt-injection": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["context-instruction-boundaries", "지시 경계"], ["llm-guardrails-and-output-validation", "가드레일"]], ...at(1, 1), from: ["main",  "out"] },
+    ],
+  },
+  "long-running": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["agent-plan-replanning", "재계획"], ["claw-policy-engine", "정책 엔진"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["agent-runtime-selection", "런타임 선택"], ["agent-frameworks", "중단 재개"]], ...at(1, 2), from: ["out"] },
+      { id: "b3", articles: [["claude-code-checkpointing", "되감기"], ["claw-session", "세션 기록"]], ...at(1, 3), from: [], after: "b2" },
+    ],
+  },
+  "agent-evals": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["llm-evaluation-criteria-and-methods", "평가 지표"], ["evaluation-datasets-and-pipelines", "평가 표본"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["llm-as-a-judge", "LLM 판정자"], ["claw-telemetry", "실행 기록"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "failure-modes": {
+    move: { out: at(0, 1), next: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["harness-failure-ablation", "원인 가르기"], ["cross-review-error-classes", "교차 검증"]], ...at(1, 1), from: ["main"] },
+      { id: "b2", articles: [["claw-recovery", "자동 복구"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
 } as const satisfies Readonly<Record<string, Chapter>>;
 
 /** 장 흐름의 장면 하나에 그 장의 가지 칸을 더한다. `scenes: [...].map(withBranches("gan"))`처럼 쓴다. */
 export function withBranches(chapterId: keyof typeof CHAPTER_BRANCHES) {
-  const { move = {}, branches }: Chapter = CHAPTER_BRANCHES[chapterId];
+  const { move = {}, marks, branches }: Chapter = CHAPTER_BRANCHES[chapterId];
   return (scene: ShortScene): ShortScene => {
     const nodes = scene.diagram.nodes.map((node) => ({ ...node, ...move[node.id] }));
     const edges = [...(scene.diagram.edges ?? [])];
-    for (const { id, articles, x, y, h, from, after } of branches) {
+    for (const { id, articles, x, y, h, from, after, loose } of branches) {
       const [first, second] = articles.map(([, name]) => name);
       const drawn = from.filter((parent) => nodes.some((node) => node.id === parent));
-      if (after ? !nodes.some((node) => node.id === after) : drawn.length === 0) continue;
+      if (!loose && (after ? !nodes.some((node) => node.id === after) : drawn.length === 0)) continue;
       nodes.push({ id, label: first, role: h && h < 40 ? undefined : second || "곁가지", x, y, h, tone: "muted" });
       for (const parent of drawn) edges.push({ from: parent, to: id, dashed: true });
       if (after) edges.push({ from: after, to: id, dashed: true, dir: "none" });
     }
-    return { ...scene, diagram: { ...scene.diagram, nodes, edges } };
+    const moved = scene.diagram.marks?.map((mark) => ({ ...mark, ...marks?.[mark.y] }));
+    return { ...scene, diagram: { ...scene.diagram, nodes, edges, marks: moved } };
   };
 }

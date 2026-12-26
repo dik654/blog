@@ -31,7 +31,7 @@ const SCENES: readonly LadderScene[] = [
     call: "npm test",
     rules: BASE_RULES,
     hit: "allow",
-    note: "deny와 ask가 모두 맞지 않을 때만 allow 칸까지 내려옵니다. allow는 rule상 자동 실행된다는 뜻이며 명령이 정확하거나 안전하다는 보증은 아닙니다.",
+    note: "deny와 ask가 모두 맞지 않을 때만 allow 칸까지 내려온다. allow는 rule상 자동 실행된다는 뜻일 뿐, 명령이 정확하거나 안전하다는 보증은 아니다.",
   },
   {
     label: "git push origin main",
@@ -39,7 +39,7 @@ const SCENES: readonly LadderScene[] = [
     call: "git push origin main",
     rules: BASE_RULES,
     hit: "ask",
-    note: "git push와 맞는 allow rule이 없어도 바로 deny되지 않습니다. deny가 맞지 않고 ask가 맞으므로 사용자의 새 결정을 기다리고, allow 칸은 보지 않습니다.",
+    note: "git push와 맞는 allow rule이 없어도 바로 deny되지는 않는다. deny가 맞지 않고 ask가 맞으므로 사용자의 새 결정을 기다리며, allow 칸은 보지 않는다.",
   },
   {
     label: "rm -rf build",
@@ -47,7 +47,7 @@ const SCENES: readonly LadderScene[] = [
     call: "rm -rf build",
     rules: BASE_RULES,
     hit: "deny",
-    note: "첫 칸에서 deny가 맞으면 결과가 정해집니다. 뒤의 ask·allow는 검사하지 않습니다.",
+    note: "첫 칸에서 deny가 맞으면 결과는 거기서 정해진다. 뒤의 ask·allow는 검사하지 않는다.",
   },
   {
     label: "아무 rule에도 맞지 않는 call",
@@ -55,7 +55,7 @@ const SCENES: readonly LadderScene[] = [
     call: "ls (가정)",
     rules: BASE_RULES,
     hit: "none",
-    note: "세 칸 모두 맞지 않으면 rule이 결과를 정하지 못하고 기본 decision으로 넘어갑니다. ls는 경우를 보이려고 고른 예입니다(가정).",
+    note: "세 칸 모두 맞지 않으면 rule이 결과를 정하지 못해 기본 decision으로 넘어간다. ls는 경우를 보이려고 고른 예다(가정).",
   },
   {
     label: "Bash(*) deny와 npm test allow",
@@ -63,7 +63,7 @@ const SCENES: readonly LadderScene[] = [
     call: "npm test",
     rules: { deny: "Bash(*)", ask: "—", allow: "Bash(npm test *)" },
     hit: "deny",
-    note: "rule 집합을 아래 D(c) 식의 해석 문장대로 바꿨습니다. npm test는 allow와도 맞지만 넓은 Bash(*) deny가 첫 칸에서 먼저 맞으므로 test도 deny됩니다.",
+    note: "rule 집합을 아래 D(c) 식의 해석 문장대로 바꾼 경우다. npm test는 allow와도 맞지만 넓은 Bash(*) deny가 첫 칸에서 먼저 맞으므로 test도 deny된다.",
   },
 ];
 
@@ -87,8 +87,8 @@ export default function PrecedenceLadderViz() {
   return (
     <SceneShell
       eyebrow="판정 순서"
-      title="처음 맞은 칸에서 결과가 정해집니다"
-      description="한 장면이 call 하나입니다. 왼쪽 칸부터 rule과 대조하고, 맞는 칸이 나오면 그 뒤 칸은 보지 않습니다. 앞의 네 장면은 첫 절의 rule 세 개를 씁니다."
+      title="처음 맞은 칸에서 결과가 정해진다"
+      description="한 장면이 call 하나다. 왼쪽 칸부터 rule과 대조하다가 맞는 칸이 나오면 그 뒤 칸은 보지 않는다. 앞의 네 장면은 첫 절의 rule 세 개를 쓴다."
       ariaLabel="deny, ask, allow 순서로 call을 대조해 결과가 정해지는 다섯 경우"
       scenes={SCENES}
       render={(active) => {

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
-import { MULTIKUEUE_DISPATCH_SHORT } from "./viz/dispatch.shorts";
+import { MULTIKUEUE_OVERVIEW_SHORT } from "./viz/overview.shorts";
+import { MULTIKUEUE_BORROW_SHORT } from "./viz/borrow.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 클러스터가 셋이면 Job은 어디에 낼까</h2>
+        <ShortExplainer spec={MULTIKUEUE_OVERVIEW_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 클러스터가 셋 있다고 해 보자(설명용 가정이다). 지금 비어 있는 GPU는 A가 16장, B가 28장, C가 8장이고, 새 Job은 8장짜리 Pod 세 개, 곧 24장이 한꺼번에 있어야 시작한다. 사람은 규모가 가장 커 보이는 A를 고르기 쉽다.
@@ -23,10 +25,9 @@ export default function Opening() {
             그 선택을 큐가 대신하는 방식이 이 글의 주제다. <Link to="/cs/gpu/kubernetes-vs-slurm-gpu-scheduling#names">Job과 gang 배치의 구분</Link>과 <Link to="/cs/ai/batch-inference-lane-and-shared-pool#shared-pool">대기열의 기본 몫과 빌려 쓰기</Link>를 알고 오면 따라가기 편하다.
           </p>
         </div>
-        <ShortExplainer spec={MULTIKUEUE_DISPATCH_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 볼 것은 세 가지다. 사용자는 한 곳에만 낸다. 대기 요청이 복사되어 각 클러스터가 스스로 받을지 정한다. 먼저 받은 곳 하나만 남고 나머지는 지워진다.
+            방식은 단순하다. 사용자는 한 곳에만 내고, 대기 요청이 복사되면 각 클러스터가 스스로 받을지 정하며, 먼저 받은 곳 하나만 남고 나머지 복사본은 지워진다.
           </p>
           <p className="leading-7">
             이 흐름은 쿠버네티스의 작업 대기열 Kueue에 들어 있는 MultiKueue라는 기능의 동작이다(공식 문서 2026-12-24 확인). 글은 문서에 적힌 만큼만 말하고, 문서에 없는 것은 끝의 확인하지 못한 것에 따로 적는다.
@@ -37,6 +38,7 @@ export default function Opening() {
 
       <section id="borrow-vs-dispatch" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 한 클러스터 안에서 빌려 쓰기와 클러스터 사이에서 보내기는 다른 일이다</h2>
+        <ShortExplainer spec={MULTIKUEUE_BORROW_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Kueue에서는 같은 cohort 값을 가진 대기열(ClusterQueue)끼리 안 쓰는 몫을 빌려 쓸 수 있다. 대기열마다 기본 몫인 nominalQuota가 있고, 빌릴 수 있는 양은 borrowingLimit이 막는다. 이 빌리기는 한 Kueue가 보는 같은 자원 풀을 나눠 쓰는 일이다.

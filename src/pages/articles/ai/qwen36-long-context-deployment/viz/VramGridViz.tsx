@@ -24,12 +24,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "BF16 원본 weight", weight: 51.75, kv: 0, delta: 0, showFree: false, note: "BF16 payload 51.75 GiB는 48칸을 모두 채우고 3.75칸이 넘칩니다. KV를 넣기 전부터 한 장에 들어가지 않습니다." },
-  { label: "mixed-FP8 weight", weight: 28.75, kv: 0, delta: 0, showFree: false, note: "공식 mixed-FP8 payload는 28.75칸입니다. 28칸을 다 채우고 29번째 칸의 3/4까지 찹니다." },
-  { label: "+ 262K KV", weight: 28.75, kv: 16, delta: 0, showFree: false, note: "262,144 token의 BF16 KV 16 GiB를 이어서 16칸 채웁니다. 이제 44.75칸입니다." },
-  { label: "+ Delta state", weight: 28.75, kv: 16, delta: 0.14, showFree: false, note: "request 하나의 FP32 Delta core state 0.14 GiB는 45번째 칸의 14%입니다. shape로 확정되는 known floor는 44.89칸입니다." },
-  { label: "남은 3.11칸", weight: 28.75, kv: 16, delta: 0.14, showFree: true, note: "48 − 44.89 = 3.11칸이 남습니다. 이 칸은 여유가 아니라 kernel workspace·CUDA graph·allocator padding이 다툴 미확정 공간입니다." },
-  { label: "128K라면", weight: 28.75, kv: 8, delta: 0.14, showFree: true, note: "128K에서는 KV가 8칸이라 floor가 36.89칸, 남은 공간이 11.11칸입니다. 여유는 커졌지만 승인은 여전히 실제 engine peak로 합니다." },
+  { label: "BF16 원본 weight", weight: 51.75, kv: 0, delta: 0, showFree: false, note: "BF16 payload 51.75 GiB는 48칸을 모두 채우고도 3.75칸이 넘친다. KV를 넣기 전부터 한 장에 들어가지 않는다." },
+  { label: "mixed-FP8 weight", weight: 28.75, kv: 0, delta: 0, showFree: false, note: "공식 mixed-FP8 payload는 28.75칸이라, 28칸을 다 채우고 29번째 칸의 3/4까지 찬다." },
+  { label: "+ 262K KV", weight: 28.75, kv: 16, delta: 0, showFree: false, note: "262,144 token의 BF16 KV 16 GiB가 이어서 16칸을 채우면 44.75칸이 된다." },
+  { label: "+ Delta state", weight: 28.75, kv: 16, delta: 0.14, showFree: false, note: "request 하나의 FP32 Delta core state 0.14 GiB는 45번째 칸의 14%를 차지한다. shape로 확정되는 known floor는 44.89칸이다." },
+  { label: "남은 3.11칸", weight: 28.75, kv: 16, delta: 0.14, showFree: true, note: "48 − 44.89 = 3.11칸이 남는다. 이 칸은 여유가 아니라 kernel workspace·CUDA graph·allocator padding이 다툴 미확정 공간이다." },
+  { label: "128K라면", weight: 28.75, kv: 8, delta: 0.14, showFree: true, note: "128K에서는 KV가 8칸이라 floor가 36.89칸, 남는 공간이 11.11칸이다. 여유는 커졌어도 승인은 여전히 실제 engine peak로 한다." },
 ];
 
 /** 칸 i([i, i+1))에 겹치는 구간을 칸 안 비율로 돌려준다. */
@@ -57,9 +57,9 @@ export default function VramGridViz() {
   return (
     <VizFrame
       eyebrow="48 GiB admission"
-      title="48칸 가운데 weight·KV·Delta가 채운 뒤 남은 칸이 workspace 후보입니다"
-      description="한 칸이 1 GiB입니다. 파랑은 weight, 노랑은 KV, 진한 하늘색은 Delta core state, 점선은 아직 아무것도 확정하지 않은 칸입니다."
-      note="Batch 1, unsharded logical 값입니다. 실제 peak에는 convolution state, block padding, CUDA graph와 kernel workspace가 더해집니다."
+      title="48칸에서 weight·KV·Delta를 채우고 남은 칸이 workspace 후보다"
+      description="한 칸이 1 GiB다. 파랑은 weight, 노랑은 KV, 진한 하늘색은 Delta core state, 점선은 아직 아무것도 확정하지 않은 칸."
+      note="Batch 1, unsharded logical 값이다. 실제 peak에는 convolution state, block padding, CUDA graph와 kernel workspace가 더해진다."
     >
       <div
         id={scenes.playbackId}

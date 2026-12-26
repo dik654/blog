@@ -4,25 +4,25 @@ const STEPS = [
   {
     key: "process",
     label: "프로세스",
-    detail: "Namespace와 cgroup이 보이는 자원과 사용할 수 있는 양을 나눕니다.",
+    detail: "Namespace와 cgroup이 보이는 자원과 쓸 수 있는 양을 나눈다.",
     href: "/cs/ai/agent-sandbox-security#overview",
   },
   {
     key: "runtime",
     label: "시스템 호출",
-    detail: "같은 호출이 필터·중개 커널·게스트 커널을 지나는 경로를 비교합니다.",
+    detail: "같은 호출이 필터·중개 커널·게스트 커널을 지나는 경로를 비교한다.",
     href: "/cs/ai/sandbox-runtime-isolation#overview",
   },
   {
     key: "gpu",
     label: "GPU 장치",
-    detail: "CPU 경계 밖의 ioctl·드라이버·장치 할당 경로를 따로 확인합니다.",
+    detail: "CPU 경계 밖의 ioctl·드라이버·장치 할당 경로를 따로 확인한다.",
     href: "/cs/ai/sandbox-gpu-isolation#overview",
   },
   {
     key: "deploy",
     label: "배포 통제",
-    detail: "신원·권한·통신·저장 공간·릴리스를 서로 다른 문으로 제한합니다.",
+    detail: "신원·권한·통신·저장 공간·릴리스를 서로 다른 문으로 제한한다.",
     href: "/cs/ai/sandbox-deployment-controls#overview",
   },
 ] as const;
@@ -37,21 +37,21 @@ const INDEX: Record<SandboxBoundaryArticle, number> = {
 };
 
 const QUESTIONS: Record<SandboxBoundaryArticle, string> = {
-  process: "컨테이너는 어떤 프로세스 경계를 만들고, 무엇은 호스트와 계속 공유합니까?",
-  runtime: "샌드박스 안의 openat() 호출은 어디서 검사되고 어느 커널이 처리합니까?",
-  gpu: "GPU를 열었을 때 ioctl과 드라이버는 어느 경계를 통과합니까?",
-  deploy: "런타임 격리가 막지 못하는 신원·통신·저장·배포 효과는 어디서 제한합니까?",
+  process: "컨테이너는 어떤 프로세스 경계를 만들고, 무엇은 호스트와 계속 함께 쓸까?",
+  runtime: "샌드박스 안의 openat() 호출은 어디서 검사되고 어느 커널이 처리할까?",
+  gpu: "GPU를 열면 ioctl과 드라이버는 어느 경계를 지날까?",
+  deploy: "런타임 격리가 막지 못하는 신원·통신·저장·배포 효과는 어디서 제한할까?",
 };
 
 const FINDINGS: Record<SandboxBoundaryArticle, string> = {
   process:
-    "컨테이너도 호스트 커널 위의 프로세스입니다. Namespace는 보이는 범위를, cgroup은 사용할 수 있는 양을 바꾸지만 별도 커널을 만들지는 않습니다.",
+    "컨테이너도 호스트 커널 위의 프로세스다. Namespace는 보이는 범위를, cgroup은 쓸 수 있는 양을 바꾸지만 별도 커널을 만들지는 않는다.",
   runtime:
-    "Seccomp는 호출을 거른 뒤 허용된 호출을 호스트 커널에 보냅니다. gVisor는 Sentry가 시스템 API를 구현하고, Kata는 게스트 커널이 호출을 처리합니다. 셋은 같은 종류의 한 단계가 아닙니다.",
+    "Seccomp는 호출을 거른 뒤 허용한 것을 호스트 커널에 보낸다. gVisor는 Sentry가 시스템 API를 구현하고, Kata는 게스트 커널이 호출을 처리한다. 셋은 같은 종류의 한 단계가 아니다.",
   gpu:
-    "GPU 지원은 장치를 보이게 하는 것으로 끝나지 않습니다. ioctl 중개와 장치 직접 할당은 서로 다른 신뢰 경계이며 드라이버·리셋·다중 GPU 경로를 따로 검증해야 합니다.",
+    "GPU 지원은 장치를 보이게 하는 데서 끝나지 않는다. ioctl 중개와 장치 직접 할당은 서로 다른 신뢰 경계이고, 드라이버·리셋·다중 GPU 경로를 따로 검증해야 한다.",
   deploy:
-    "프로세스와 커널을 격리해도 자격증명·외부 통신·쓰기 가능한 저장 공간은 남습니다. 각 효과는 별도의 정책과 영수증으로 제한해야 합니다.",
+    "프로세스와 커널을 격리해도 자격증명·외부 통신·쓰기 가능한 저장 공간은 남는다. 효과마다 별도의 정책과 영수증으로 제한해야 한다.",
 };
 
 const NEXT: Record<SandboxBoundaryArticle, SandboxBoundaryArticle | null> = {

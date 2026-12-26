@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #security-reply "deny가 항상 우선합니다…".
+ * 본문 대응: #security-reply "deny는 언제나 우선한다…".
  * 세 판정(tool policy → sandbox → elevated)을 차례로 거친 tool 호출이 어느 칸에서 실행되는지 보입니다.
  * Gateway 프로세스는 모든 장면에서 host 칸에 남습니다.
  */
@@ -19,7 +19,7 @@ const SCENES = [
       { text: "되살리지 못함", tone: "skip" },
     ],
     zone: "none",
-    note: "deny가 항상 우선합니다. Elevated는 실행 위치를 바꾸는 예외일 뿐이라 금지된 tool을 다시 허용하지 않습니다.",
+    note: "deny는 언제나 우선한다. Elevated는 실행 위치를 바꾸는 예외일 뿐이라 금지된 tool을 다시 허용하지 않는다.",
   },
   {
     label: "허용 · sandbox off",
@@ -31,7 +31,7 @@ const SCENES = [
       { text: "해당 없음", tone: "skip" },
     ],
     zone: "host",
-    note: "기본 sandbox mode는 off입니다. OpenClaw를 설치했다는 사실만으로 tool이 container 안에서 실행된다고 가정할 수 없습니다.",
+    note: "기본 sandbox mode는 off다. OpenClaw를 설치했다는 것만으로 tool이 container 안에서 돈다고 가정할 수는 없다.",
   },
   {
     label: "허용 · sandbox on",
@@ -43,7 +43,7 @@ const SCENES = [
       { text: "요청 없음", tone: "skip" },
     ],
     zone: "sandbox",
-    note: "Sandbox를 켜면 허용된 tool의 실행 위치가 sandbox backend로 바뀝니다. 그래도 Gateway 프로세스는 host에 남습니다.",
+    note: "Sandbox를 켜면 허용된 tool의 실행 위치가 sandbox backend로 옮겨 간다. 그래도 Gateway 프로세스는 host에 남는다.",
   },
   {
     label: "허용 · elevated",
@@ -55,7 +55,7 @@ const SCENES = [
       { text: "승인 조건 충족", tone: "pass" },
     ],
     zone: "host",
-    note: "보통 sandbox에서 실행할 exec를 승인 조건 아래 host나 node에서 실행하도록 하는 것이 elevated입니다.",
+    note: "보통 sandbox에서 실행할 exec를 승인 조건 아래 host나 node에서 실행하게 하는 것이 elevated다.",
   },
   {
     label: "exec가 아닌 tool",
@@ -67,7 +67,7 @@ const SCENES = [
       { text: "exec 전용", tone: "skip" },
     ],
     zone: "sandbox",
-    note: "Elevated는 exec 전용 예외입니다. 다른 tool은 elevated와 관계없이 sandbox 판정대로 실행 위치가 정해집니다.",
+    note: "Elevated는 exec 전용 예외다. 다른 tool의 실행 위치는 elevated와 상관없이 sandbox 판정대로 정해진다.",
   },
 ] as const satisfies readonly { label: string; summary: string; tool: string; gates: readonly Verdict[]; zone: Zone; note: string }[];
 
@@ -90,8 +90,8 @@ export default function ToolGateViz() {
   return (
     <SceneShell
       eyebrow="허용 · 위치 · 예외"
-      title="deny가 먼저 이기고, 실행 위치는 그다음에 정해집니다"
-      description="위 줄은 세 판정의 결과, 아래 줄은 tool이 실제로 실행되는 칸입니다. Gateway 프로세스는 모든 장면에서 host에 있습니다."
+      title="deny가 먼저 이기고, 실행 위치는 그다음"
+      description="위 줄은 세 판정의 결과, 아래 줄은 tool이 실제로 실행되는 칸이다. Gateway 프로세스는 어느 장면에서나 host에 있다."
       ariaLabel="Tool policy, sandbox, elevated 판정에 따른 tool 실행 위치"
       scenes={SCENES}
       render={(active) => {

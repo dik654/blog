@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 1장 ‘도구 하나 붙인 루프를 돌려 본다’). 부 그림의 해당 장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -29,7 +30,7 @@ export const AGENT_LOOP_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-agent-loop",
   tag: "1장 도구 루프",
   question: "모델은 어떻게 끝까지 하나?",
-  scenes: [
+  scenes: ([
     {
       label: "요청",
       title: "테스트 12개 중 1개가 실패한다",
@@ -57,5 +58,5 @@ export const AGENT_LOOP_FLOW_SHORT: ShortExplainerSpec = {
       narration: "네 번째 호출은 도구를 부르지 않고 고칠 방법을 글로 답한다. 편집 도구가 없어 최종 답 뒤에도 파일은 그대로다. 다음 도구 계약 장에서는 도구가 넷이 된다.",
       mentions: ["최종 답", "도구 계약"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("agent-loop")),
 };

@@ -23,7 +23,7 @@ const STATES: readonly { segments: Segment[]; note: string; kvTokens: number; id
     segments: SLOT_EMPTY,
     idle: 104,
     kvTokens: 0,
-    note: "max_loras=4, max_lora_rank=16이면 시작할 때 adapter 네 개 분량 4×26 MiB=104 MiB를 잡습니다. 이 자리는 adapter가 없어도 KV로 넘어가지 않습니다.",
+    note: "max_loras=4, max_lora_rank=16이면 시작할 때 adapter 네 개 분량 4×26 MiB=104 MiB를 잡는다. 이 자리는 adapter가 없어도 KV로 넘어가지 않는다.",
   },
   {
     segments: [
@@ -36,7 +36,7 @@ const STATES: readonly { segments: Segment[]; note: string; kvTokens: number; id
     ],
     idle: 26,
     kvTokens: 0,
-    note: "rank 8 adapter는 13 MiB이지만 rank 16 크기의 슬롯에 들어갑니다. 실제 사용 78 MiB, 슬롯 안에 묶인 빈칸 26 MiB입니다.",
+    note: "rank 8 adapter는 13 MiB이지만 rank 16 크기의 슬롯에 들어간다. 실제 사용은 78 MiB, 슬롯 안에 묶인 빈칸은 26 MiB다.",
   },
   {
     segments: [
@@ -48,7 +48,7 @@ const STATES: readonly { segments: Segment[]; note: string; kvTokens: number; id
     ],
     idle: 0,
     kvTokens: 208,
-    note: "8 KiB page로 나누면 adapter는 1,664·1,664·3,328·3,328 page만 씁니다. 남은 3,328 page, 26 MiB는 KV 208 token 자리가 됩니다.",
+    note: "8 KiB page로 나누면 adapter는 1,664·1,664·3,328·3,328 page만 쓴다. 남은 3,328 page, 26 MiB는 KV 208 token 자리가 된다.",
   },
   {
     segments: [
@@ -59,7 +59,7 @@ const STATES: readonly { segments: Segment[]; note: string; kvTokens: number; id
     ],
     idle: 0,
     kvTokens: 416,
-    note: "다음 batch에 필요 없는 rank 16 adapter를 내리면 그 3,328 page가 곧바로 KV 쪽으로 돌아갑니다. KV 자리는 416 token이 됩니다.",
+    note: "다음 batch에 필요 없는 rank 16 adapter를 내리면 그 3,328 page가 곧바로 KV 쪽으로 돌아가고, KV 자리는 416 token이 된다.",
   },
 ];
 
@@ -78,9 +78,9 @@ export default function AdapterMemoryViz() {
   return (
     <VizFrame
       eyebrow="Adapter memory"
-      title="고정 슬롯은 최대 rank만큼, page pool은 실제 rank만큼 자리를 잡습니다"
-      description="가로 막대 하나가 104 MiB입니다. 청록은 adapter, 회색은 묶인 빈칸, 파랑은 KV가 쓸 수 있는 자리입니다."
-      note="한 token의 KV는 128 KiB, page 하나는 hidden 4,096개 BF16인 8 KiB로 둔 가정입니다. 두 방식의 GPU 총량은 같게 맞췄습니다."
+      title="고정 슬롯은 최대 rank만큼, page pool은 실제 rank만큼 자리를 잡는다"
+      description="가로 막대 하나가 104 MiB다. 청록은 adapter, 회색은 묶인 빈칸, 파랑은 KV가 쓸 수 있는 자리다."
+      note="한 token의 KV는 128 KiB, page 하나는 hidden 4,096개 BF16인 8 KiB로 둔 가정이다. 두 방식의 GPU 총량은 같게 맞췄다."
     >
       <div
         id={scenes.playbackId}

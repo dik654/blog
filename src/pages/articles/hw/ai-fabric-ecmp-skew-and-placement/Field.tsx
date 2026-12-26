@@ -1,4 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import { Link } from "react-router-dom";
+import { ECMP_CHECK_HEAD, ECMP_FLAP_HEAD, ECMP_HOST_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -9,6 +11,7 @@ export default function Field() {
     <>
       <section id="host-side-pfc-causes" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 멈춰 달라는 신호가 서버 안에서 시작될 때</h2>
+        <ShortExplainer spec={ECMP_HOST_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             길을 아무리 고르게 나눠도 학습이 멈칫하는 날이 있다. 스위치 포트 하나가 갑자기 멈춰 달라는 신호(PFC의 일시 정지)를 받고 그 신호가 옆으로 번지는 날이다. 이 신호가 망이 아니라 서버 안에서 시작된 사례가 여러 곳에서 나왔다.
@@ -52,6 +55,7 @@ all_reduce_perf ...         # nccl-tests의 busbw를 이론 값과 견줌`}</cod
 
       <section id="link-flaps-and-config-drift" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 링크 깜빡임과 설정 어긋남은 소리 없이 학습을 늦춘다</h2>
+        <ShortExplainer spec={ECMP_FLAP_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             다음 두 문제는 망이 멀쩡해 보이는 동안 조용히 쌓인다. 하나는 링크가 순간 끊겼다 돌아오는 깜빡임이고, 다른 하나는 스위치와 NIC의 설정이 어느새 달라지는 일이다.
@@ -132,6 +136,7 @@ all_reduce_perf ...         # nccl-tests의 busbw를 이론 값과 견줌`}</cod
 
       <section id="small-cluster-checklist" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 수십~수백 GPU를 직접 짓는다면 이 순서로 점검한다</h2>
+        <ShortExplainer spec={ECMP_CHECK_HEAD} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             대형 사업자의 해법은 대부분 자체 NIC나 중앙 제어기를 전제로 한다. 수십에서 수백 GPU를 직접 짓는 쪽이 가져갈 수 있는 것은 장비를 고치지 않는 수단이고, 아래 순서는 싼 것부터 나열한 것이다(공개 사례를 이 글이 추린 판단이며 어느 사업자의 지침도 아니다).

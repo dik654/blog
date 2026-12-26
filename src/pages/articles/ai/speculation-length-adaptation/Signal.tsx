@@ -1,5 +1,7 @@
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import TermBreakdown from "@/components/articles/term-breakdown";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SPEC_SIGNAL, SPEC_PER_REQUEST, SPEC_BATCH_CAP } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -10,6 +12,7 @@ export default function Signal() {
     <>
       <section id="signal" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 미리 보는 신호는 약하고, 검증 뒤에 얻는 신호는 늦지만 안정을 알려 준다</h2>
+        <ShortExplainer spec={SPEC_SIGNAL} />
         <div className={PROSE}>
           <p className="leading-7">
             후보를 쓰기 전에 알 수 있는 신호부터 떠올리게 된다. 초안 모델이 다음 토큰을 얼마나 확신하는지(엔트로피)가 낮으면 맞을 가능성이 높다고 볼 수 있다. 그런데 DSDE 저자들이 한 데이터셋에서 재 보니 엔트로피와 수락의 상관계수는 온도 0에서 −0.339, 온도 1에서 −0.235로 약했다(저자 평가).
@@ -31,6 +34,7 @@ export default function Signal() {
 
       <section id="per-request" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 요청마다 최근의 출렁임만큼 K를 깎는다</h2>
+        <ShortExplainer spec={SPEC_PER_REQUEST} />
         <div className={PROSE}>
           <p className="leading-7">
             요청 하나의 KL 발산 기록에서 짧은 창(최근 10회)과 긴 창(최근 30회)의 분산을 각각 구해 짧은 쪽을 긴 쪽으로 나눈다. 이 비가 WVIR이고, 1보다 크면 최근이 평소보다 더 출렁인다는 뜻이다. 분산에서는 최근 값에 더 큰 가중치를 주며, 가중치는 한 걸음 지날 때마다 0.85배가 된다.
@@ -73,6 +77,7 @@ export default function Signal() {
 
       <section id="batch-cap" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 요청별 길이를 그대로 쓰면 가장 긴 요청이 나머지를 붙잡는다</h2>
+        <ShortExplainer spec={SPEC_BATCH_CAP} />
         <div className={PROSE}>
           <p className="leading-7">
             배치 안에서 요청마다 K가 다르면 초안 모델의 후보 쓰기가 가장 긴 K에 맞춰 이어지고, 짧은 요청은 그동안 기다린다. 논문이 배치 안의 지각생 문제라 부르는 상황이다. 해법은 요청별 길이의 산술 평균을 배치 공통 상한으로 두는 것이고, 평균은 상한과 각 예측의 제곱 오차 합을 최소로 만드는 값이다.

@@ -13,9 +13,9 @@ const POSITIONS = [0, 9, 19] as const;
 const ACCURACY = [75.8, 53.8, 63.2] as const;
 
 const NOTES = [
-  "정답 fragment 가 20 개 문서 중 1 번째에 있을 때 GPT-3.5-Turbo 정확도는 75.8% 입니다.",
-  "같은 fragment 를 10 번째로 옮기면 정확도는 53.8% 로, 1 번째보다 22.0%p 낮습니다 — 문서 위치만 바꾼 결과입니다.",
-  "20 번째(맨 끝)로 옮기면 63.2% 로 다시 오르지만 1 번째보다는 여전히 12.6%p 낮습니다.",
+  "정답 fragment가 20개 문서 중 1번째에 있을 때 GPT-3.5-Turbo의 정확도는 75.8%다.",
+  "같은 fragment를 10번째로 옮기면 정확도는 53.8%로, 1번째보다 22.0%p 낮다. 문서 위치만 바꾼 결과다.",
+  "20번째(맨 끝)로 옮기면 63.2%로 다시 오르지만, 그래도 1번째보다 12.6%p 낮다.",
 ] as const;
 
 const COLS = 20;
@@ -40,9 +40,9 @@ export default function LostInMiddleViz() {
   return (
     <VizFrame
       eyebrow="Lost-in-the-middle effect"
-      title="같은 정답을 앞·가운데·끝으로 옮기면 정확도가 U자로 바뀝니다"
-      description="20 개 문서 중 정답이 든 문서 하나의 위치만 바꾼 GPT-3.5-Turbo multi-document QA 결과입니다 (Liu et al. 2023, Table 6)."
-      note="1·10·20 번째 세 위치만 논문의 실측값이고, 그 사이 곡선은 U자형 경향을 보여주는 보간선이지 추가 측정값이 아닙니다. 다른 model·context length·task에서 같은 낙폭이 재현된다는 뜻은 아닙니다."
+      title="같은 정답을 앞·가운데·끝으로 옮기면 정확도는 U자를 그린다"
+      description="20개 문서 중 정답이 든 문서 하나의 위치만 바꾼 GPT-3.5-Turbo multi-document QA 결과다 (Liu et al. 2023, Table 6)."
+      note="논문의 실측값은 1·10·20번째 세 위치뿐이고, 그 사이 곡선은 U자 경향을 보이려고 그은 보간선이지 추가 측정값이 아니다. 다른 model·context length·task에서 같은 낙폭이 다시 나온다는 뜻도 아니다."
     >
       <div
         id={scenes.playbackId}

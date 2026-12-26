@@ -4,19 +4,19 @@ const STEPS = [
   {
     key: "dataset",
     label: "평가 표본",
-    detail: "Golden set과 실패 슬라이스를 채우고 배포 관문을 정합니다.",
+    detail: "Golden set과 실패 슬라이스를 채우고 배포 관문을 정한다.",
     href: "/cs/ai/evaluation-datasets-and-pipelines#problem",
   },
   {
     key: "measurement",
     label: "측정 계약",
-    detail: "평가 기준·지표·비교 단위가 묻는 질문을 구분합니다.",
+    detail: "평가 기준·지표·비교 단위가 묻는 질문을 구분한다.",
     href: "/cs/ai/llm-evaluation-criteria-and-methods#problem",
   },
   {
     key: "judge",
     label: "판정기 보정",
-    detail: "순서·길이·자기 선호 편향을 재고 사람 판정과 맞춥니다.",
+    detail: "순서·길이·자기 선호 편향을 재고 사람 판정과 맞춘다.",
     href: "/cs/ai/llm-as-a-judge#problem",
   },
 ] as const;
@@ -24,18 +24,18 @@ const STEPS = [
 export type EvaluationTrustArticle = (typeof STEPS)[number]["key"];
 
 const QUESTIONS: Record<EvaluationTrustArticle, string> = {
-  dataset: "평가 점수 하나를 믿기 전에 어떤 입력을 어디까지 통과시켜야 합니까?",
-  measurement: "같은 출력이 실행 판정과 의미 유사도에서 다른 순위를 받는 이유는 무엇입니까?",
-  judge: "판정 모델이 고른 승자가 답변 품질이 아니라 제시 순서 때문에 바뀌지 않았는지 어떻게 확인합니까?",
+  dataset: "평가 점수 하나를 믿기 전에 어떤 입력을 어디까지 통과시켜야 할까?",
+  measurement: "같은 출력이 실행 판정과 의미 유사도에서 다른 순위를 받는 까닭은 무엇일까?",
+  judge: "판정 모델이 고른 승자가 답변 품질이 아니라 제시 순서 때문에 바뀌지 않았는지 어떻게 확인할까?",
 };
 
 const FINDINGS: Record<EvaluationTrustArticle, string> = {
   dataset:
-    "평가 표본은 운영 분포와 실패 경계를 함께 담아야 합니다. 전체 평균만 보지 않고 슬라이스를 나눈 뒤, 같은 평가 장치를 오프라인·그림자·A/B 관문에서 반복합니다.",
+    "평가 표본은 운영 분포와 실패 경계를 함께 담아야 한다. 전체 평균만 보지 않고 슬라이스를 나눈 뒤, 같은 평가 장치를 오프라인·그림자·A/B 관문에서 반복한다.",
   measurement:
-    "평가 기준은 무엇을 볼지, 지표는 그것을 어떤 값으로 바꿀지, 비교 방식은 어느 출력끼리 견줄지를 정합니다. 세 층을 고정하지 않으면 같은 숫자도 다른 결론을 뜻합니다.",
+    "평가 기준은 무엇을 볼지, 지표는 그것을 어떤 값으로 바꿀지, 비교 방식은 어느 출력끼리 견줄지를 정한다. 세 층을 고정하지 않으면 같은 숫자도 다른 결론이 된다.",
   judge:
-    "LLM 판정기는 정답 그 자체가 아닙니다. 답변 순서를 바꾼 반복 판정과 사람이 매긴 표본을 함께 사용해 편향과 일치도를 계속 확인해야 합니다.",
+    "LLM 판정기는 정답 그 자체가 아니다. 답변 순서를 바꾼 반복 판정과 사람이 매긴 표본을 함께 써서 편향과 일치도를 계속 확인해야 한다.",
 };
 
 const INDEX: Record<EvaluationTrustArticle, number> = {

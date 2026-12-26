@@ -9,8 +9,8 @@ export default function HeuristicFilterViz() {
     <CompactFrame
       label="PRIORITY POLICY"
       title="다음 행동과 복구에 필요한 fact부터 남긴다"
-      description="로그인 실패 수정의 목표·미완료 검증·오류 조건과 durable evidence reference를 먼저 보존하고 반복 탐색은 예산이 남을 때만 포함합니다."
-      note="우선순위는 권한이 아닙니다. summary에서 fact를 남기거나 줄여도 permission scope, file state와 external effect의 실제 값은 각 owner가 결정합니다."
+      description="로그인 실패 수정의 목표·미완료 검증·오류 조건과 durable evidence reference를 먼저 보존하고, 반복 탐색은 예산이 남을 때만 넣는다."
+      note="우선순위는 권한이 아니다. summary에서 fact를 남기거나 줄여도 permission scope, file state와 external effect의 실제 값은 각 owner가 정한다."
     >
       <CompactSteps
         columns={3}
@@ -38,7 +38,7 @@ export default function HeuristicFilterViz() {
       <CompactRule>
         <strong>보호 장치:</strong> permission denial, unresolved error와
         deterministic test receipt에는 reserve를 두고 제거한 fact 유형과 source
-        revision을 metric으로 남깁니다.
+        revision을 metric으로 남긴다.
       </CompactRule>
     </CompactFrame>
   );

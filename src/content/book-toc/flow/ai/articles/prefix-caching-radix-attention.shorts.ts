@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 왼쪽에는 R1·R2·R3의 기록 나무(공통 6칸과 끝 2칸 세 벌)를 남겨 두고, 오른쪽 위 두 칸만 절마다 바꿔 그 절이 나무에 무엇을 묻는지 보인다.
  * 숫자는 모두 글에 있는 값이며 설명용 가정을 포함한다.
  */
-const ZOOM = { path: ["2권 추론", "KV 자리", "앞부분 공유"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["2권 추론", "KV 자리", "앞부분 공유"], origin: { x: 66, y: 173 } } as const;
 
 const SLOT = {
   req: { x: C[0], y: R[0] },

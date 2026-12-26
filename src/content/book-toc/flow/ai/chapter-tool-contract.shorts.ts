@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 2장 ‘도구를 정의하고 부르는 계약’). 부 그림의 해당 장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -29,7 +30,7 @@ export const TOOL_CONTRACT_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-tool-contract",
   tag: "2장 도구 계약",
   question: "틀린 호출은 어디서 잡나?",
-  scenes: [
+  scenes: ([
     {
       label: "도구 넷",
       title: "같은 말의 요청, 도구는 넷으로",
@@ -57,5 +58,5 @@ export const TOOL_CONTRACT_FLOW_SHORT: ShortExplainerSpec = {
       narration: "cart.py라고 틀린 경로는 오류 결과를 받고 src/cart.py로 고쳐진다. 테스트를 다시 돌려 통과한 답을 낸다. 다음 루프 경계 장은 순서를 어디까지 모델에 맡길지 묻는다.",
       mentions: ["통과한 답", "루프 경계"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("tool-contract")),
 };

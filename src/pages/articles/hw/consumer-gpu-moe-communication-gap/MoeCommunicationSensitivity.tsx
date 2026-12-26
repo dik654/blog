@@ -6,12 +6,12 @@ export default function MoeCommunicationSensitivity() {
   return (
     <section id="moe-communication-sensitivity" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">Expert parallel은 라우팅 의존 통신을 critical path에 더한다</h2>
+      <div className="not-prose"><MoeCommunicationSensitivityViz /></div>
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <h3 id="sparse-compute-dense-memory" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">연산은 일부 expert만, 저장은 전체 expert를 기준으로 한다</h3>
         <p className="leading-7">
-          MoE FFN은 토큰마다 top-k expert만 계산하므로 같은 총 파라미터의 dense 모델보다 토큰당 FLOPs를 줄일 수 있다.
-          하지만 다음 토큰이 어느 expert를 고를지 미리 확정할 수 없어서 serving 중에는 전체 expert 가중치를 접근 가능한
-          메모리에 두어야 한다. 즉 연산량은 활성 expert 수를, 가중치 용량은 전체 expert 수를 기준으로 계산한다. 이 경계는{" "}
+          MoE FFN은 토큰마다 top-k expert만 계산하므로 같은 총 파라미터의 dense 모델보다 토큰당 FLOPs를 줄일 수 있지만, 다음 토큰이 어느 expert를 고를지 미리 확정할 수 없어서 serving 중에는 전체 expert 가중치를 접근 가능한
+          메모리에 두어야 한다. 즉 연산량은 활성 expert 수를, 가중치 용량은 전체 expert 수를 기준으로 계산하며, 이 경계는{" "}
           <a href="/cs/ai/model-vram-budgeting#moe-vram-serving-tradeoff">모델 VRAM 예산 글</a>에서 더 계산한다.
         </p>
 
@@ -43,7 +43,6 @@ export default function MoeCommunicationSensitivity() {
         </p>
       </div>
 
-      <div className="not-prose"><MoeCommunicationSensitivityViz /></div>
 
       <TermBreakdown
         title="TP와 EP에서 반드시 따로 재야 할 것"

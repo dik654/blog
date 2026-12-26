@@ -444,47 +444,47 @@ export const llmBaseArticles: Article[] = [
     title: "온프레미스 Kubernetes에서 모델 서버를 배치하고 요청을 나누는 순서",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "직접 운영하면 먼저 일의 새 담당자를 정해야 합니다" },
-      { id: "control-plane", title: "게이트웨이가 하던 일마다 새 담당자를 정합니다" },
-      { id: "service-abstraction-gap", title: "기본 Service는 어느 모델 서버가 바쁜지 모릅니다" },
+      { id: "overview", title: "직접 운영하면 일의 새 담당자부터 정해야 한다" },
+      { id: "control-plane", title: "게이트웨이가 하던 일마다 새 담당자부터 정한다" },
+      { id: "service-abstraction-gap", title: "기본 Service는 어느 모델 서버가 바쁜지 모른다" },
       {
         id: "group-replica",
-        title: "큰 모델에서는 복제본 하나가 여러 Pod 묶음입니다",
+        title: "큰 모델에서는 복제본 하나가 여러 Pod 묶음이다",
         subsections: [{ id: "rollout-ratio", title: "갱신 중에 남는 용량을 미리 계산해 둡니다" }],
       },
-      { id: "fixed-pool", title: "총량이 고정이면 오토스케일은 늘리기가 아니라 뺏기입니다" },
-      { id: "platform-gate", title: "직접 돌리기로 결정하기 전에 네 가지를 답할 수 있어야 합니다" },
+      { id: "fixed-pool", title: "총량이 고정이면 오토스케일은 늘리기가 아니라 뺏기다" },
+      { id: "platform-gate", title: "직접 돌리기로 결정하기 전에 답할 네 가지" },
     ],
     component: () => import("@/pages/articles/ai/onprem-k8s-inference-platform"),
   },
   {
     slug: "region-agnostic-inference-routing",
-    title: "리전과 모델 버전을 숨기려면 여섯 번 고르게 됩니다",
+    title: "리전과 모델 버전을 숨기려면 여섯 번 골라야 한다",
     subcategory: "ai-llm-serving",
     sections: [
       {
         id: "overview",
-        title: "사용자가 고르지 않은 것은 사라진 것이 아니라 옮겨 간 것입니다",
+        title: "사용자가 고르지 않은 선택은 사라진 것이 아니라 옮겨 갔을 뿐이다",
       },
       {
         id: "two-paths",
-        title: "부품 1. 요청이 지나가는 길과 결정을 내리는 길을 가릅니다",
+        title: "부품 1. 요청이 지나가는 길과 결정을 내리는 길",
       },
       {
         id: "six-choices",
-        title: "부품 2. 여섯 단계가 각각 다른 것을 정합니다",
+        title: "부품 2. 여섯 단계가 정하는 것은 저마다 다르다",
       },
       {
         id: "order-matters",
-        title: "부품 3. 무엇을 먼저 보느냐가 결과를 바꿉니다",
+        title: "부품 3. 무엇을 먼저 보느냐가 결과를 바꾼다",
       },
       {
         id: "commit-point",
-        title: "부품 4. 첫 출력 청크가 되돌릴 수 없는 선을 긋습니다",
+        title: "부품 4. 첫 출력 청크가 긋는 되돌릴 수 없는 선",
       },
       {
         id: "boundary",
-        title: "고르는 일까지가 이 글이고, 무엇을 띄울지는 다른 글입니다",
+        title: "고르는 일은 여기까지, 무엇을 띄울지는 다른 글에서",
       },
     ],
     component: () =>
@@ -543,32 +543,32 @@ export const llmBaseArticles: Article[] = [
   },
   {
     slug: "own-vs-rent-inference-capacity",
-    title: "무엇이 싼지 묻기 전에 분모를 맞춰야 합니다",
+    title: "무엇이 싼지 묻기 전에 분모부터 맞춰야 한다",
     subcategory: "ai-llm-serving",
     sections: [
       {
         id: "overview",
-        title: "같은 표를 다른 자로 읽으면 결론이 뒤집힙니다",
+        title: "같은 표도 다른 자로 읽으면 결론이 뒤집힌다",
       },
       {
         id: "two-rentals",
-        title: "부품 1. 임대 두 종류 가운데 하나만 가동률에 나뉩니다",
+        title: "부품 1. 임대 두 종류 가운데 하나만 가동률에 나뉜다",
       },
       {
         id: "denominator",
-        title: "부품 2. 분모에서 팔 수 없는 용량을 먼저 빼야 합니다",
+        title: "부품 2. 분모에서 팔 수 없는 용량부터 빼야 한다",
       },
       {
         id: "unit-mismatch",
-        title: "부품 3. 토큰당 원가와 API 가격은 같은 자가 아닙니다",
+        title: "부품 3. 토큰당 원가와 API 가격은 같은 자가 아니다",
       },
       {
         id: "what-moves-it",
-        title: "부품 4. 결론을 움직이는 것은 전기요금이 아닙니다",
+        title: "부품 4. 결론을 움직이는 것은 전기요금이 아니다",
       },
       {
         id: "boundary",
-        title: "자를 맞추는 것까지가 이 글이고, 결정은 로그를 봐야 합니다",
+        title: "자를 맞추는 것까지가 이 글, 결정은 로그를 본 뒤에",
       },
     ],
     component: () =>
@@ -576,32 +576,32 @@ export const llmBaseArticles: Article[] = [
   },
   {
     slug: "inference-stack-standard-levels",
-    title: "표준이라는 말에 세 수준이 섞여 있습니다",
+    title: "표준이라는 말에 세 수준이 섞여 있다",
     subcategory: "ai-llm-serving",
     sections: [
       {
         id: "overview",
-        title: "표준을 쓴다고 해서 옮길 수 있는 것은 아닙니다",
+        title: "표준을 쓴다고 해서 옮길 수 있는 것은 아니다",
       },
       {
         id: "three-levels",
-        title: "부품 1. 세 수준을 가르지 않으면 이식성을 말할 수 없습니다",
+        title: "부품 1. 세 수준을 가르지 않으면 이식성을 말할 수 없다",
       },
       {
         id: "engine-vs-stack",
-        title: "부품 2. 스택을 고르는 것과 엔진을 고르는 것은 다른 결정입니다",
+        title: "부품 2. 스택 고르기와 엔진 고르기는 다른 결정이다",
       },
       {
         id: "hit-rate",
-        title: "부품 3. 이 층이 실제로 바꾸는 것은 다시 계산할 양입니다",
+        title: "부품 3. 이 층이 실제로 바꾸는 것은 다시 계산할 양이다",
       },
       {
         id: "version-pinning",
-        title: "부품 4. 검증된 단위는 개별 버전이 아니라 조합입니다",
+        title: "부품 4. 검증된 단위는 개별 버전이 아니라 조합이다",
       },
       {
         id: "boundary",
-        title: "한 클러스터 안까지가 표준이고, 그 바깥은 아직 아닙니다",
+        title: "표준은 한 클러스터 안까지, 그 바깥은 아직",
       },
     ],
     component: () =>

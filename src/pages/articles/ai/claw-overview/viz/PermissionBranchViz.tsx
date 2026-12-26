@@ -1,9 +1,9 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #crate-map "Registry, permission, executor는 연속되지만 같은 판정이 아닙니다".
+ * 본문 대응: #crate-map "Registry, permission, executor는 이어져 있어도 같은 판정이 아니다".
  * 같은 edit_file 호출이 permission 판정(allow·ask·deny)에 따라 어디까지 도달하는지 단계별로 표시합니다.
- * deny의 typed error 반환은 #overview "제안하는 주체와 실행하는 주체를 분리합니다",
+ * deny의 typed error 반환은 #overview "제안하는 주체와 실행하는 주체를 나눈다",
  * approval-required의 뜻은 #parity-harness의 실패 주입 설명에서 가져왔습니다.
  */
 type Mark = "pass" | "stop" | "wait" | "keep";
@@ -20,7 +20,7 @@ const SCENES = [
   {
     label: "allow",
     summary: "executor까지 도달",
-    note: "allow된 canonical operation만 executor가 workspace 안에서 실행합니다. Executor의 typed result는 runtime으로 돌아가 session observation이 되지만, executor가 session을 직접 고치지는 않습니다.",
+    note: "allow된 canonical operation만 executor가 workspace 안에서 실행한다. Executor의 typed result는 runtime으로 돌아가 session observation이 되지만, executor가 session을 직접 고치지는 않는다.",
     cells: [
       ["pass", "통과"],
       ["pass", "allow"],
@@ -32,7 +32,7 @@ const SCENES = [
   {
     label: "ask",
     summary: "approval 전까지 멈춤",
-    note: "ask라면 사용자가 결정하기 전까지 run을 멈춥니다. 그동안 side effect는 생기지 않습니다(approval-required 상태).",
+    note: "ask라면 사용자가 결정할 때까지 run을 멈춘다. 그동안 side effect는 생기지 않는다(approval-required 상태).",
     cells: [
       ["pass", "통과"],
       ["wait", "ask"],
@@ -44,7 +44,7 @@ const SCENES = [
   {
     label: "deny",
     summary: "executor에 도달하지 않음",
-    note: "deny라면 executor를 만들거나 process를 시작하거나 file handle을 열어서는 안 됩니다. 거부된 호출은 file을 건드리지 않은 채 typed error로 돌아가므로 model은 다른 방법을 제안하거나 사용자 승인을 요청할 수 있습니다.",
+    note: "deny라면 executor를 만들거나 process를 시작하거나 file handle을 열어서는 안 된다. 거부된 호출은 file을 건드리지 않은 채 typed error로 돌아가므로 model은 다른 방법을 제안하거나 사용자 승인을 요청할 수 있다.",
     cells: [
       ["pass", "통과"],
       ["stop", "deny"],
@@ -66,8 +66,8 @@ export default function PermissionBranchViz() {
   return (
     <SceneShell
       eyebrow="같은 edit_file 호출, 세 가지 판정"
-      title="permission 판정이 executor에 닿을지를 가릅니다"
-      description="위에서 아래로 한 tool call이 지나가는 단계입니다. Registry 확인은 세 경우 모두 같고, permission이 allow·ask·deny 중 무엇을 내느냐에 따라 아래 단계의 도달 여부가 갈립니다."
+      title="permission 판정이 executor에 닿을지를 가른다"
+      description="위에서 아래로 tool call 하나가 지나가는 단계다. Registry 확인은 세 경우가 모두 같고, permission이 allow·ask·deny 가운데 무엇을 내느냐에 따라 아래 단계에 닿는지가 갈린다."
       ariaLabel="edit_file 호출이 permission allow, ask, deny에 따라 executor와 workspace에 도달하는지 비교"
       scenes={SCENES}
       render={(active) => {

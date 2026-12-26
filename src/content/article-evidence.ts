@@ -4380,19 +4380,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "MCP 2026-07-28 — Tools",
       href: "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
-      note: "External Tool discovery·input/output schema·structured result 계약이며 Claw plugin·permission 구현 근거는 아님",
+      note: "External Tool discovery·input/output schema·structured result 계약이며 Claw plugin·permission 구현의 근거는 아니다",
     },
     {
       kind: "공식 코드",
       label: "Claw Code pinned permission enforcer source",
       href: "https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/permission_enforcer.rs",
-      note: "PermissionEnforcer decision seam의 pinned artifact이며 전체 sandbox·path security 보증은 아님",
+      note: "PermissionEnforcer decision seam의 pinned artifact이며 sandbox·path security 전체를 보증하지는 않는다",
     },
     {
       kind: "공식 코드",
       label: "Claw Code pinned plugin tool source",
       href: "https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/plugins/src/lib.rs",
-      note: "Plugin tool manifest·required permission·command execution source이며 MCP lifecycle·generation pin 보증은 아님",
+      note: "Plugin tool manifest·required permission·command execution source이며 MCP lifecycle·generation pin을 보증하지는 않는다",
     },
   ),
   "ai/claw-file-ops": clawEvidence(
@@ -4406,7 +4406,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Linux man-pages — openat2(2)",
       href: "https://man7.org/linux/man-pages/man2/openat2.2.html",
-      note: "Dirfd 아래 pathname resolution restrictions의 Linux 근거이며 portable authorization·Claw 구현 완료는 아님",
+      note: "Dirfd 아래 pathname resolution restrictions의 Linux 근거이며 portable authorization·Claw 구현이 끝났다는 근거는 아니다",
     },
     {
       kind: "공식 문서",
@@ -4572,13 +4572,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "Claw Code pinned hook runner",
       href: "https://github.com/ultraworkers/claw-code/blob/b71afddae100ced324457337925a694686b8fef2/rust/crates/runtime/src/hooks.rs",
-      note: "세 event·matcher·순차 sh -lc subprocess·JSON/stdout/exit 합성·abort polling의 actual source이며 monotonic override·timeout·sandbox·process-tree cleanup 근거는 아님",
+      note: "세 event·matcher·순차 sh -lc subprocess·JSON/stdout/exit 합성·abort polling의 actual source이며 monotonic override·timeout·sandbox·process-tree cleanup의 근거는 아니다",
     },
     {
       kind: "공식 가이드",
       label: "Linux man-pages — process groups",
       href: "https://man7.org/linux/man-pages/man2/setpgid.2.html",
-      note: "Descendant job을 group identity로 signal하기 위한 일반 OS lifecycle 근거이며 pinned hook이 이를 구현했다는 뜻은 아님",
+      note: "Descendant job을 group identity로 signal하기 위한 일반 OS lifecycle 근거이며 pinned hook이 이를 구현했다는 뜻은 아니다",
     },
   ),
   "ai/claw-plugin": clawEvidence(
@@ -4712,7 +4712,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "Anthropic multi-agent research system",
       href: "https://www.anthropic.com/engineering/multi-agent-research-system",
-      note: "Orchestrator-worker research architecture·evaluation 사례이며 Claw parallel runtime 근거는 아님",
+      note: "Orchestrator-worker research architecture·evaluation 사례이며 Claw parallel runtime의 근거는 아니다",
     },
   ),
   "ai/claw-telemetry": clawEvidence(
@@ -4783,7 +4783,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "직접 계산·예시",
       label: "개인 프로젝트 개발 기록",
-      note: "Changelog·ADR·Lessons의 질문별 정본과 조건부 승격을 운영한 고정 사례이며 보편 표준이 아님",
+      note: "Changelog·ADR·Lessons의 질문별 정본과 조건부 승격을 운영한 고정 사례이며 보편 표준이 아니다",
     },
   ],
   "ai/agent-changelog-evidence": [
@@ -4834,7 +4834,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "직접 계산·예시",
       label: "Derived empty state guardrail fixture",
-      note: "Scope·exception·test·revisit가 있는 provisional lesson 예시이며 모든 AI output에 적용하는 보편 rule은 아님",
+      note: "Scope·exception·test·revisit가 있는 provisional lesson 예시이며, 모든 AI output에 적용하는 보편 rule은 아니다",
     },
     {
       kind: "보충 읽기",
@@ -5532,65 +5532,65 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "vLLM v0.27.1 vllm/v1/sample/rejection_sampler.py original",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/sample/rejection_sampler.py",
-      note: "commit 6e448d0의 전체 원문과 행 범위를 고정합니다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별합니다.",
+      note: "commit 6e448d0의 전체 원문과 행 범위를 고정한다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별한다.",
     },
     {
       kind: "공식 코드",
       label: "vLLM v0.27.1 vllm/v1/core/sched/scheduler.py original",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/core/sched/scheduler.py",
-      note: "commit 6e448d0의 전체 원문과 행 범위를 고정합니다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별합니다.",
+      note: "commit 6e448d0의 전체 원문과 행 범위를 고정한다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별한다.",
     },
     {
       kind: "공식 코드",
       label: "vLLM v0.27.1 vllm/config/speculative.py original",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/config/speculative.py",
-      note: "commit 6e448d0의 전체 원문과 행 범위를 고정합니다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별합니다.",
+      note: "commit 6e448d0의 전체 원문과 행 범위를 고정한다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별한다.",
     },
     {
       kind: "공식 코드",
       label: "vLLM v0.27.1 vllm/v1/worker/gpu_model_runner.py original",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/worker/gpu_model_runner.py",
-      note: "commit 6e448d0의 전체 원문과 행 범위를 고정합니다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별합니다.",
+      note: "commit 6e448d0의 전체 원문과 행 범위를 고정한다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별한다.",
     },
     {
       kind: "공식 코드",
       label: "vLLM v0.27.1 vllm/v1/spec_decode/dynamic/utils.py original",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/spec_decode/dynamic/utils.py",
-      note: "commit 6e448d0의 전체 원문과 행 범위를 고정합니다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별합니다.",
+      note: "commit 6e448d0의 전체 원문과 행 범위를 고정한다. 본문 가정과 실제 CPU 대역 실행의 범위는 구별한다.",
     },
     {
       kind: "핵심 논문",
       label: "Fast Inference from Transformers via Speculative Decoding",
       href: "https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf",
-      note: "작은 (.7,.3)/(.4,.6) 계산과 E[Y]=2.7731을 적용합니다. Table4의 예상 3.2·실험 3.4는 ENDE T5-small 행의 결과입니다.",
+      note: "작은 (.7,.3)/(.4,.6) 계산과 E[Y]=2.7731을 적용한다. Table4의 예상 3.2·실험 3.4는 ENDE T5-small 행의 결과다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Accelerating Large Language Model Decoding with Speculative Sampling",
       href: "https://arxiv.org/html/2302.01318v1",
-      note: "XSum·HumanEval 조건의 약 2~2.5배 저자 보고를 작은 가정 시간과 구분하고 실제 prefix마다 보정하는 계산을 연결합니다.",
+      note: "XSum·HumanEval 조건의 약 2~2.5배 저자 보고를 작은 가정 시간과 구분하고 실제 prefix마다 보정하는 계산을 연결한다.",
     },
     {
       kind: "핵심 논문",
       label:
         "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (v3)",
       href: "https://arxiv.org/html/2401.15077v3",
-      note: "같은 현재 표현에서 A를 선택한 경우와 B를 선택한 경우의 다음 표현이 달라지는 원문 Figure3를 작은 두 token에 대응합니다.",
+      note: "같은 현재 표현에서 A를 선택한 경우와 B를 선택한 경우의 다음 표현이 달라지는 원문 Figure3를 작은 두 token에 대응한다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Better & Faster Large Language Models via Multi-token Prediction v1",
       href: "https://arxiv.org/abs/2404.19737v1",
-      note: "여러 미래를 학습한 부품이 같은 네 후보를 제안해도 검증 결과에 따라 세 개만 확정하는 serving 계약을 적용합니다.",
+      note: "여러 미래를 학습한 부품이 같은 네 후보를 제안해도 검증 결과에 따라 세 개만 확정하는 serving 계약을 적용한다.",
     },
     {
       kind: "핵심 논문",
       label:
         "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification (v4)",
       href: "https://arxiv.org/html/2305.09781v4",
-      note: "본문의 직선 K 4와 tree의 여러 가지를 비교해 폭·임시 KV·경로 선택이 추가됨을 설명하고 세부 비교 글로 연결합니다.",
+      note: "본문의 직선 K 4와 tree의 여러 가지를 비교해 폭·임시 KV·경로 선택이 추가됨을 설명하고 세부 비교 글로 연결한다.",
     },
   ],
   "ai/llm-harness": [
@@ -5840,7 +5840,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "PTX ISA 9.0·CUDA 13.0.2·tcgen05.mma Examples와 Target ISA Notes",
       href: "https://docs.nvidia.com/cuda/archive/13.0.2/parallel-thread-execution/index.html#tcgen05-mma-instructions-mma",
-      note: "본문의 tmem-official-source 절에 공식 MMA와 commit·parity wait 발췌를 CodeSidebar로 보존했습니다. sm_100a 계열의 지원을 sm_120으로 일반화하지 않습니다.",
+      note: "본문의 tmem-official-source 절에 공식 MMA와 commit·parity wait 발췌를 CodeSidebar로 보존했다. sm_100a 계열의 지원을 sm_120으로 일반화하지 않는다.",
     },
   ],
   "ai/dezero-autodiff": [
@@ -12053,19 +12053,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Qwen/Qwen3.6-27B · official model card",
       href: "https://huggingface.co/Qwen/Qwen3.6-27B",
-      note: "27B dense·64 layers·3:1 Gated DeltaNet/Attention·native 262,144·extended 1,010,000·multimodal·MTP 공개 범위이며 모든 runtime의 품질·VRAM·latency 보장은 아님",
+      note: "27B dense·64 layers·3:1 Gated DeltaNet/Attention·native 262,144·extended 1,010,000·multimodal·MTP 공개 범위이며, 모든 runtime의 품질·VRAM·latency를 보장하지는 않는다",
     },
     {
       kind: "공식 코드",
       label: "Qwen3.6-27B · official config.json",
       href: "https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json",
-      note: "layer_types·attention/linear head shape·dtype·RoPE·vision·MTP의 machine-readable artifact이며 allocator·kernel physical memory를 단독 확정하지 않음",
+      note: "layer_types·attention/linear head shape·dtype·RoPE·vision·MTP의 machine-readable artifact이며, allocator·kernel physical memory를 단독으로 확정하지 않는다",
     },
     {
       kind: "핵심 논문",
       label: "Gated Delta Networks · arXiv 2412.06464",
       href: "https://arxiv.org/abs/2412.06464",
-      note: "Gating과 delta-rule correction·parallel algorithm·hybrid evaluation 원문이며 Qwen3.6 3:1 비율의 보편 최적성은 아님",
+      note: "Gating과 delta-rule correction·parallel algorithm·hybrid evaluation의 원문이며, Qwen3.6 3:1 비율의 보편 최적성을 말하지는 않는다",
     },
   ],
   "ai/qwen36-hybrid-runtime": [
@@ -12702,60 +12702,60 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning · 고정 원문",
       href: "https://arxiv.org/html/2307.08691v1",
-      note: "원 논문 A100 80GB SXM4, head dim 64·128 등의 벤치마크 조건이며 고정 공개 코드의 이후 선택표와 구별합니다. 첫 세대 대비 약 2 배, 이론 FLOP/s 의 50~73 %, causal 1.7~1.8 배, GPT 학습 72 % MFU 는 저자 자기보고입니다.",
+      note: "원 논문 A100 80GB SXM4, head dim 64·128 등의 벤치마크 조건이며 고정 공개 코드의 이후 선택표와 구별한다. 첫 세대 대비 약 2 배, 이론 FLOP/s 의 50~73 %, causal 1.7~1.8 배, GPT 학습 72 % MFU 는 저자 자기보고이다.",
     },
     {
       kind: "핵심 논문",
       label:
         "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision · 고정 원문",
       href: "https://arxiv.org/html/2407.08608v2",
-      note: "NVIDIA Hopper(H100) 전용이며 TMA, WGMMA, setmaxnreg 같은 Hopper 명령을 전제합니다. FP16 최고 약 740TFLOP/s와 FP8 약 1.2PFLOP/s는 H100의 저자 측정입니다. 약 2.6배 오차 감소는 비교한 기본 per-tensor FP8 설정 범위입니다.",
+      note: "NVIDIA Hopper(H100) 전용이며 TMA, WGMMA, setmaxnreg 같은 Hopper 명령을 전제한다. FP16 최고 약 740TFLOP/s와 FP8 약 1.2PFLOP/s는 H100의 저자 측정이다. 약 2.6배 오차 감소는 비교한 기본 per-tensor FP8 설정 범위이다.",
     },
     {
       kind: "핵심 논문",
       label:
         "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving · 고정 원문",
       href: "https://arxiv.org/html/2501.01005v1",
-      note: "읽은 arXiv v1은 FlashInfer v0.2, A100 40GB/H100 80GB, CUDA 12.4와 PyTorch 2.4의 실험 조건을 밝힙니다. Triton 기반 backend 대비 ITL 29~69 %, 긴 context 28~30 %, 병렬 생성 13~17 % 개선은 저자 측정입니다.",
+      note: "읽은 arXiv v1은 FlashInfer v0.2, A100 40GB/H100 80GB, CUDA 12.4와 PyTorch 2.4의 실험 조건을 밝힌다. Triton 기반 backend 대비 ITL 29~69 %, 긴 context 28~30 %, 병렬 생성 13~17 % 개선은 저자 측정이다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/v1/attention/selector.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/attention/selector.py",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 선택 조건과 플랫폼 호출을 읽습니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 선택 조건과 플랫폼 호출을 읽는다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/platforms/cuda.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/platforms/cuda.py",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 지원 검사를 대체한 CPU 실행으로 자동·명시 선택 제어만 확인합니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 지원 검사를 대체한 CPU 실행으로 자동·명시 선택 제어만 확인한다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/v1/attention/backend.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/attention/backend.py",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 지원하지 않는 조건의 이유를 모으는 원문입니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 지원하지 않는 조건의 이유를 모으는 원문이다.",
     },
     {
       kind: "공식 코드",
       label:
         "triton/python/tutorials/06-fused-attention.py · 7c56a5e 전체 원문",
       href: "https://github.com/triton-lang/triton/blob/7c56a5e40f7fd928dfd5c72902d5def0097db73a/python/tutorials/06-fused-attention.py",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 후보 생성·keep·prune 몸체를 CPU에서 확인하며 실제 GPU 컴파일과 성능은 측정하지 않았습니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 후보 생성·keep·prune 몸체를 CPU에서 확인하며 실제 GPU 컴파일과 성능은 측정하지 않았다.",
     },
     {
       kind: "공식 코드",
       label:
         "flash-attention/csrc/flash_attn/src/flash_fwd_launch_template.h · e9515d5 전체 원문",
       href: "https://github.com/Dao-AILab/flash-attention/blob/e9515d5dee6ade134a33d6020d38d01ef0596996/csrc/flash_attn/src/flash_fwd_launch_template.h",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 분할/합치기의 별도 launch와 d=128 수동 설정표를 읽습니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 분할/합치기의 별도 launch와 d=128 수동 설정표를 읽는다.",
     },
     {
       kind: "공식 코드",
       label:
         "flash-attention/csrc/flash_attn/src/flash_fwd_kernel.h · e9515d5 전체 원문",
       href: "https://github.com/Dao-AILab/flash-attention/blob/e9515d5dee6ade134a33d6020d38d01ef0596996/csrc/flash_attn/src/flash_fwd_kernel.h",
-      note: "고정 원격 원문과 SHA-256을 대조했습니다. 인과 범위·원래 위치 오프셋·분할 LSE 및 출력 합치기를 읽습니다.",
+      note: "고정 원격 원문과 SHA-256을 대조했다. 인과 범위·원래 위치 오프셋·분할 LSE 및 출력 합치기를 읽는다.",
     },
   ],
   "ai/serving-benchmark-methodology": [
@@ -12790,75 +12790,75 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "CUDA Programming Guide · CUDA Graphs",
       href: "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html",
-      note: "읽은 공식 문서의 API·node 종류·context 제약을 따르며 일반 replay와 명시적 갱신을 구별합니다. 공식 API 의미와 제약의 근거입니다. 가정한 네 작업의 14·10 μs는 이 문서의 측정값이 아닙니다.",
+      note: "읽은 공식 문서의 API·node 종류·context 제약을 따르며 일반 replay와 명시적 갱신을 구별한다. 공식 API 의미와 제약의 근거이다. 가정한 네 작업의 14·10 μs는 이 문서의 측정값이 아니다.",
     },
     {
       kind: "공식 문서",
       label: "PyTorch 2.14 · CUDA semantics — CUDA Graphs",
       href: "https://docs.pytorch.org/docs/2.14/notes/cuda.html#cuda-graphs",
-      note: "문서 버전 2.14와 원문 v2.14.0을 고정하고 사용 backend의 지원 조건과 일반 정적 replay를 구별합니다. PyTorch의 문서화된 동작과 보존한 원문에 대한 근거입니다. CPU 관찰은 GPU 실행 실험이 아닙니다.",
+      note: "문서 버전 2.14와 원문 v2.14.0을 고정하고 사용 backend의 지원 조건과 일반 정적 replay를 구별한다. PyTorch의 문서화된 동작과 보존한 원문에 대한 근거이다. CPU 관찰은 GPU 실행 실험이 아니다.",
     },
     {
       kind: "공식 문서",
       label: "Getting Started with CUDA Graphs · NVIDIA 2019",
       href: "https://developer.nvidia.com/blog/cuda-graphs/",
-      note: "V100·CUDA 10.1·500,000 원소·block 512의 실험이며 3.4 μs 평균에는 초기 약 400 μs가 나누어 포함됩니다. 2.9 μs는 장치 kernel 시간이고 9.6·3.8·3.4 μs는 원문 조건의 총시간을 kernel 수로 나눈 값입니다.",
+      note: "V100·CUDA 10.1·500,000 원소·block 512의 실험이며 3.4 μs 평균에는 초기 약 400 μs가 나누어 포함된다. 2.9 μs는 장치 kernel 시간이고 9.6·3.8·3.4 μs는 원문 조건의 총시간을 kernel 수로 나눈 값이다.",
     },
     {
       kind: "공식 문서",
       label: "Constant Time Launch for Straight-Line CUDA Graphs · NVIDIA 2024",
       href: "https://developer.nvidia.com/blog/constant-time-launch-for-straight-line-cuda-graphs-and-other-performance-enhancements/",
-      note: "RTX 3060·Xeon Silver 4208·CUDA 12.6의 실험이며 graph 구조와 장치 세대·업로드 상태를 지정합니다. CPU 호출 진입부터 반환까지의 구간을 최종 장치 완료 시간과 구별한 저자 측정의 근거입니다.",
+      note: "RTX 3060·Xeon Silver 4208·CUDA 12.6의 실험이며 graph 구조와 장치 세대·업로드 상태를 지정한다. CPU 호출 진입부터 반환까지의 구간을 최종 장치 완료 시간과 구별한 저자 측정의 근거이다.",
     },
     {
       kind: "핵심 논문",
       label:
         "PyGraph: Robust Compiler Support for CUDA Graphs in PyTorch · 2503.19779v1",
       href: "https://arxiv.org/html/2503.19779v1",
-      note: "PyTorch 2.4·CUDA 12.1·RTX A6000 조건에서 183개 후보 가운데 선택한 20개 과제를 평가한 범위입니다. 원문 §5.3–6의 설계와 실험 범위를 읽었습니다. 주소표 A의 3·B의 5는 방법을 설명하는 별도 가정입니다.",
+      note: "PyTorch 2.4·CUDA 12.1·RTX A6000 조건에서 183개 후보 가운데 선택한 20개 과제를 평가한 범위이다. 원문 §5.3–6의 설계와 실험 범위를 읽었다. 주소표 A의 3·B의 5는 방법을 설명하는 별도 가정이다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Foundry: Template-Based CUDA Graph Context Materialization for Fast LLM Serving Cold Start · 2604.06664v1",
       href: "https://arxiv.org/html/2604.06664v1",
-      note: "주 실험은 H200·CUDA 13.1·vLLM 0.11.2·PyTorch 2.9·512개 크기와 고정 KV 크기를 사용합니다. Qwen3-235B-A22B EP8 BF16의 650→3.9초는 환경 초기화와 가중치 적재를 제외한 원문 §6의 결과입니다.",
+      note: "주 실험은 H200·CUDA 13.1·vLLM 0.11.2·PyTorch 2.9·512개 크기와 고정 KV 크기를 사용한다. Qwen3-235B-A22B EP8 BF16의 650→3.9초는 환경 초기화와 가중치 적재를 제외한 원문 §6의 결과이다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/compilation/cuda_graph.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/compilation/cuda_graph.py",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/config/compilation.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/config/compilation.py",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/forward_context.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/forward_context.py",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
     {
       kind: "공식 코드",
       label: "pytorch/torch/cuda/graphs.py · 2b3ec34 전체 원문",
       href: "https://github.com/pytorch/pytorch/blob/2b3ec34829036a65cd9d1398ea72a0167dc37470/torch/cuda/graphs.py",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
     {
       kind: "공식 코드",
       label: "vllm/vllm/v1/cudagraph_dispatcher.py · 6e448d0 전체 원문",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/cudagraph_dispatcher.py",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
     {
       kind: "공식 코드",
       label: "pytorch/docs/source/notes/cuda.md · 2b3ec34 전체 원문",
       href: "https://github.com/pytorch/pytorch/blob/2b3ec34829036a65cd9d1398ea72a0167dc37470/docs/source/notes/cuda.md",
-      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했습니다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시합니다. GPU 실행은 재현하지 않았습니다.",
+      note: "고정 원격 원문의 SHA-256과 로컬 원문을 대조했다. 본문의 원문 패널은 이 파일에서 읽은 실제 API·분기와 줄 범위를 표시한다. GPU 실행은 재현하지 않았다.",
     },
   ],
   "ai/disaggregated-prefill-decode-serving": [
@@ -12867,123 +12867,123 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Disaggregation — vllm-project/vllm tests/v1/kv_connector/nixl_integration/toy_proxy_server.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/tests/v1/kv_connector/nixl_integration/toy_proxy_server.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — vllm-project/vllm vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_worker.py",
       href: "https://raw.githubusercontent.com/vllm-project/vllm/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_worker.py",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label:
         "Disaggregation — sgl-project/sglang sgl-model-gateway/src/policies/cache_aware.rs",
       href: "https://raw.githubusercontent.com/sgl-project/sglang/35f3c96ff4794a4de15daf12caad371084a037ee/sgl-model-gateway/src/policies/cache_aware.rs",
-      note: "고정 revision 전체 원문과 실제 분기·행 범위 확인. 설명용 숫자를 제어 흐름에 적용합니다.",
+      note: "고정 revision 전체 원문과 실제 분기·행 범위를 확인했다. 설명용 숫자를 제어 흐름에 적용한다.",
     },
     {
       kind: "공식 코드",
       label: "Disaggregation — SGLang CacheAwareConfig",
       href: "https://github.com/sgl-project/sglang/blob/35f3c96ff4794a4de15daf12caad371084a037ee/sgl-model-gateway/src/policies/mod.rs",
-      note: "고정 원문에서 기본값과 크기 기반 정리의 실제 조건을 확인했습니다.",
+      note: "고정 원문에서 기본값과 크기 기반 정리의 실제 조건을 확인했다.",
     },
     {
       kind: "공식 코드",
       label: "Disaggregation — SGLang tree eviction",
       href: "https://github.com/sgl-project/sglang/blob/35f3c96ff4794a4de15daf12caad371084a037ee/sgl-model-gateway/src/policies/tree.rs",
-      note: "고정 원문에서 기본값과 크기 기반 정리의 실제 조건을 확인했습니다.",
+      note: "고정 원문에서 기본값과 크기 기반 정리의 실제 조건을 확인했다.",
     },
     {
       kind: "공식 코드",
       label: "Disaggregation — vLLM scheduler full-prompt recompute",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/core/sched/scheduler.py#L2671-L2674",
-      note: "입력 전체 hit에서 마지막 입력 위치를 다시 계산하는 경로입니다.",
+      note: "입력 전체 hit에서 마지막 입력 위치를 다시 계산하는 경로다.",
     },
     {
       kind: "공식 문서",
       label: "Disaggregation — vLLM v0.27.1 — NIXL pull and toy proxy",
       href: "https://docs.vllm.ai/en/v0.27.1/features/disagg_prefill/",
-      note: "R의 입력4위치·128B와 P4ms·전송2ms·D2ms 가정을 실제 제어 흐름에 대응합니다.",
+      note: "R의 입력4위치·128B와 P4ms·전송2ms·D2ms 가정을 실제 제어 흐름에 대응한다.",
     },
     {
       kind: "공식 문서",
       label: "Disaggregation — SGLang 35f3c96 — cache-aware implementation",
       href: "https://github.com/sgl-project/sglang/blob/35f3c96ff4794a4de15daf12caad371084a037ee/sgl-model-gateway/src/policies/cache_aware.rs",
-      note: "load40/8·41/8·1000/967을 절대32·상대1.1에 넣어 false·true·false를 확인합니다.",
+      note: "load40/8·41/8·1000/967을 절대32·상대1.1에 넣어 false·true·false를 확인한다.",
     },
     {
       kind: "핵심 논문",
       label: "Disaggregation — Splitwise v2 — transfer and provisioning",
       href: "https://arxiv.org/html/2311.18677v2",
-      note: "Fig.11의 의존 경로에 R의 층별64B·준비2/4ms를 넣고 §VI-A의 두번째토큰64%→16.5%와 E2E0.8%를 원조건으로 한정합니다.",
+      note: "Fig.11의 의존 경로에 R의 층별64B·준비2/4ms를 넣고 §VI-A의 두번째토큰64%→16.5%와 E2E0.8%를 원조건으로 한정한다.",
     },
     {
       kind: "핵심 논문",
       label: "Disaggregation — DistServe v3 — placement algorithms",
       href: "https://arxiv.org/html/2401.09670v3",
-      note: "Algorithm1의 올림식에 가정10RPS·P5RPS·D4RPS를 넣어2·3복사본을 구합니다.",
+      note: "Algorithm1의 올림식에 가정10RPS·P5RPS·D4RPS를 넣어2·3복사본을 구한다.",
     },
     {
       kind: "핵심 논문",
       label: "Disaggregation — Mooncake FAST 2025 — published version",
       href: "https://www.usenix.org/system/files/fast25-qin.pdf",
-      note: "p.162 Algorithm1 lines14–16에 R의 prefix 복사1ms·대기0.5ms·계산2ms를 넣어3.5ms를 얻습니다.",
+      note: "p.162 Algorithm1 lines14–16에 R의 prefix 복사1ms·대기0.5ms·계산2ms를 넣어3.5ms를 얻는다.",
     },
     {
       kind: "공식 문서",
       label: "Disaggregation — NIXL lease renewal v0.27.1",
       href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/docs/design/nixl_kv_cache_lease.md",
-      note: "완료·heartbeat·만료를 나누고 장기 대기와 실패의 보관 기한을 설명합니다.",
+      note: "완료·heartbeat·만료를 나누고 장기 대기와 실패의 보관 기한을 설명한다.",
     },
     {
       kind: "핵심 논문",
       label: "Disaggregation — Mooncake arXiv v4 version boundary",
       href: "https://arxiv.org/html/2407.00079v4",
-      note: "2025-09-03 v4의 모델·평가·Algorithm1을 FAST2025 출판본과 구분합니다.",
+      note: "2025-09-03 v4의 모델·평가·Algorithm1을 FAST2025 출판본과 구분한다.",
     },
   ],
   "ai/tensor-and-pipeline-parallel-inference": [
@@ -13149,101 +13149,101 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "Medusa e2a5d20c medusa/model/utils.py whole original",
       href: "https://raw.githubusercontent.com/FasterDecoding/Medusa/e2a5d20c048a9b0a4092e6933c34313687422518/medusa/model/utils.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label: "Medusa e2a5d20c medusa/model/kv_cache.py whole original",
       href: "https://raw.githubusercontent.com/FasterDecoding/Medusa/e2a5d20c048a9b0a4092e6933c34313687422518/medusa/model/kv_cache.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label: "Medusa e2a5d20c medusa/model/medusa_model.py whole original",
       href: "https://raw.githubusercontent.com/FasterDecoding/Medusa/e2a5d20c048a9b0a4092e6933c34313687422518/medusa/model/medusa_model.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "LayerSkip 494752e5 self_speculation/self_speculation_generator.py whole original",
       href: "https://raw.githubusercontent.com/facebookresearch/LayerSkip/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "LayerSkip 494752e5 self_speculation/llama_model_utils.py whole original",
       href: "https://raw.githubusercontent.com/facebookresearch/LayerSkip/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "ArcticInference aca5d9a8 arctic_inference/suffix_decoding/cache.py whole original",
       href: "https://raw.githubusercontent.com/snowflakedb/ArcticInference/aca5d9a8a62474035c15d114d40a01abc8c94b51/arctic_inference/suffix_decoding/cache.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "ArcticInference aca5d9a8 csrc/suffix_decoding/suffix_tree.cc whole original",
       href: "https://raw.githubusercontent.com/snowflakedb/ArcticInference/aca5d9a8a62474035c15d114d40a01abc8c94b51/csrc/suffix_decoding/suffix_tree.cc",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "ArcticInference aca5d9a8 csrc/suffix_decoding/suffix_tree.h whole original",
       href: "https://raw.githubusercontent.com/snowflakedb/ArcticInference/aca5d9a8a62474035c15d114d40a01abc8c94b51/csrc/suffix_decoding/suffix_tree.h",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label:
         "ArcticInference aca5d9a8 csrc/suffix_decoding/int32_map.h whole original",
       href: "https://raw.githubusercontent.com/snowflakedb/ArcticInference/aca5d9a8a62474035c15d114d40a01abc8c94b51/csrc/suffix_decoding/int32_map.h",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "공식 코드",
       label: "Medusa e2a5d20c medusa/model/modeling_llama_kv.py whole original",
       href: "https://raw.githubusercontent.com/FasterDecoding/Medusa/e2a5d20c048a9b0a4092e6933c34313687422518/medusa/model/modeling_llama_kv.py",
-      note: "고정 commit의 전체 파일을 수정 없이 보존했습니다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힙니다.",
+      note: "고정 commit의 전체 파일을 수정 없이 보존했다. 실제 native CPU 실행·배열 대역·읽기 전용 대조 범위는 본문에서 따로 밝힌다.",
     },
     {
       kind: "핵심 논문",
       label:
         "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding (v4)",
       href: "https://arxiv.org/html/2404.16710v4",
-      note: "§4의 self-drafting·verification·cache reuse를 R·A·Y에 적용했습니다. 원문의 실험 배율은 24절에서 모델·작업별 저자 보고로 읽습니다.",
+      note: "§4의 self-drafting·verification·cache reuse를 R·A·Y에 적용했다. 원문의 실험 배율은 24절에서 모델·작업별 저자 보고로 읽는다.",
     },
     {
       kind: "핵심 논문",
       label: "DeepSeek-V3 Technical Report (v2)",
       href: "https://arxiv.org/html/2412.19437v2",
-      note: "§2.2 식 21–23 및 §5.4.3의 추가 token 수락률 85~90%와 TPS 1.8배 보고를 분리해 읽었습니다.",
+      note: "§2.2 식 21–23 및 §5.4.3의 추가 token 수락률 85~90%와 TPS 1.8배 보고를 분리해 읽었다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads (v3)",
       href: "https://arxiv.org/html/2401.10774v3",
-      note: "Algorithm 1·§2.3.1과 Table 2를 읽고 실제 고정 함수의 root 선택·17칸 mask·RAY 행을 CPU 배열 대역으로 확인했습니다.",
+      note: "Algorithm 1·§2.3.1과 Table 2를 읽고 실제 고정 함수의 root 선택·17칸 mask·RAY 행을 CPU 배열 대역으로 확인했다.",
     },
     {
       kind: "핵심 논문",
       label:
         "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification (v4)",
       href: "https://arxiv.org/html/2305.09781v4",
-      note: "Algorithm 2와 Table 1의 CIP top-1→top-5 70→89%를 구별했고 폭 3·2·2와 깊이별 .89/.85/.8은 교육용 가정으로 표시했습니다.",
+      note: "Algorithm 2와 Table 1의 CIP top-1→top-5 70→89%를 구별했고 폭 3·2·2와 깊이별 .89/.85/.8은 교육용 가정으로 표시했다.",
     },
     {
       kind: "핵심 논문",
       label:
         "SuffixDecoding: Extreme Speculative Decoding for Emerging AI Applications (v3)",
       href: "https://arxiv.org/html/2411.04975v3",
-      note: "§3의 자료 구조·길이 선택·hybrid와 Figure 4의 batch 1 H100 결과, 별도 OpenHands 전체 실행 비교를 각각 읽었습니다.",
+      note: "§3의 자료 구조·길이 선택·hybrid와 Figure 4의 batch 1 H100 결과, 별도 OpenHands 전체 실행 비교를 각각 읽었다.",
     },
   ],
   "ai/inference-cost-and-capacity-planning": [
@@ -13366,7 +13366,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "본문에서 사용하는 고정 commit의 전체 구현",
       href: "https://github.com/deepseek-ai/DeepEP/blob/93eb6eb238127e96c6d7a4a625a6dad158348509/deep_ep/buffers/ep.py",
-      note: "CodeSidebar에 원문 전체와 LICENSE를 보관했습니다. 주석의 숫자 대입은 설명용 검산이며 GPU 학습·성능 재현을 뜻하지 않습니다.",
+      note: "CodeSidebar에 원문 전체와 LICENSE를 보관했다. 주석의 숫자 대입은 설명용 검산이며 GPU 학습·성능 재현을 뜻하지 않는다.",
     },
     {
       kind: "구현 이슈",
@@ -13384,13 +13384,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "llm-d v1.0.0 guides/wide-ep README",
       href: "https://github.com/llm-d/llm-d/tree/v1.0.0/guides/wide-ep",
-      note: "32×H200 InfiniBand·GKE RoCE에서 검증, deepep_v2와 all-to-all RDMA 필요. PCIe·SM120 wide-EP 사례는 찾지 못했습니다.",
+      note: "32×H200 InfiniBand·GKE RoCE에서 검증, deepep_v2와 all-to-all RDMA 필요. PCIe·SM120 wide-EP 사례는 찾지 못했다.",
     },
     {
       kind: "공식 문서",
       label: "vLLM blog · Large-scale serving (2025-12-17)",
       href: "https://vllm.ai/blog/2025-12-17-large-scale-serving",
-      note: "H200 wide-EP 약 2.2k output tok/s/GPU. 차트 조건이 EP rank당 동시 256이라 요청당 약 8.6 tok/s(계산)입니다.",
+      note: "H200 wide-EP 약 2.2k output tok/s/GPU. 차트 조건이 EP rank당 동시 256이라 요청당 약 8.6 tok/s(계산)이다.",
     },
   ],
   "ai/launch-overhead-and-cpu-gpu-synchronization": [
@@ -21605,49 +21605,49 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "NVIDIA · NCA-AIIO Certification",
       href: "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/",
-      note: "50문항·60분·영어·125달러·2년 유효기간과 38%·40%·22% 공식 비중을 확인합니다.",
+      note: "50문항·60분·영어·125달러·2년 유효기간과 38%·40%·22% 공식 비중을 확인한다.",
     },
     {
       kind: "공식 가이드",
       label: "NVIDIA · NCA-AIIO Exam Study Guide (Jan 2026)",
       href: "https://dam-cdn.nvd.orangelogic.com/AssetLink/x874j05hy3m3r2sor84kpvp70750m468.pdf",
-      note: "세 영역의 세부 목표와 Associate 역할 경계를 확인합니다.",
+      note: "세 영역의 세부 목표와 Associate 역할 경계를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA · DCGM User Guide",
       href: "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/getting-started.html",
-      note: "GPU discovery·health·diagnostic 개념을 실제 첫 점검 증거로 연결합니다.",
+      note: "GPU discovery·health·diagnostic 개념을 실제 첫 점검 증거로 연결한다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA · DGX BasePOD B300 Deployment Guide",
       href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html",
-      note: "Associate 범위 뒤에 이어지는 provisioning·Slurm·GPU·NCCL 검증의 실제 깊이를 확인합니다.",
+      note: "Associate 범위 뒤에 이어지는 provisioning·Slurm·GPU·NCCL 검증의 실제 깊이를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA · Container Toolkit",
       href: "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html",
-      note: "Host driver와 container runtime의 GPU 주입 경계를 실제 설정·sample workload로 확인합니다.",
+      note: "Host driver와 container runtime의 GPU 주입 경계를 실제 설정·sample workload로 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA · Triton Inference Server Quickstart",
       href: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/getting_started/quickstart.html",
-      note: "Readiness 200과 model serving 준비의 범위를 확인합니다.",
+      note: "Readiness 200과 model serving 준비의 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "NVIDIA · Base Command Manager",
       href: "https://docs.nvidia.com/base-command-manager/",
-      note: "Cluster provisioning·workload management·infrastructure monitoring의 상위 책임을 확인합니다.",
+      note: "Cluster provisioning·workload management·infrastructure monitoring의 상위 책임을 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "NCA-AIIO Free Study Course · freeCodeCamp",
       href: "https://www.youtube.com/watch?v=0WjfKQdfeMU",
-      note: "GPU·CUDA·Container Toolkit·Triton·Slurm·BCM·GPU Operator·DCGM의 복습 지도입니다. 시험 사실과 현재 명령은 공식 문서에서 다시 확인합니다.",
+      note: "GPU·CUDA·Container Toolkit·Triton·Slurm·BCM·GPU Operator·DCGM의 복습 지도다. 시험 사실과 현재 명령은 공식 문서에서 다시 확인한다.",
     },
   ],
   "gpu/ai-infrastructure-b300-128-blueprint": [

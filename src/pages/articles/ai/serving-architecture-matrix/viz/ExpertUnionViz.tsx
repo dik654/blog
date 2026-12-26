@@ -36,8 +36,8 @@ const NOTES = BATCHES.map((b, index) => {
   const lit = LIT[index];
   const pct = Math.round((lit / K25_EXPERTS) * 100);
   const share = (lit / b).toFixed(1);
-  if (b === 1) return `요청 하나는 층마다 384개 중 8개만 읽습니다(2%). 이 경우에만 1T 모델이 활성 32B처럼 가볍게 읽힙니다.`;
-  return `동시 ${b}개면 서로 다른 expert가 약 ${lit}개(${pct}%) 불립니다. step 하나가 읽는 양은 늘었고, token 하나가 나눠 갖는 몫은 expert 약 ${share}개 분량으로 줄었습니다.`;
+  if (b === 1) return `요청 하나는 층마다 384개 중 8개만 읽는다(2%). 이 경우에만 1T 모델이 활성 32B처럼 가볍게 읽힌다.`;
+  return `동시 ${b}개면 서로 다른 expert가 약 ${lit}개(${pct}%) 불린다. step 하나가 읽는 양은 늘었고, token 하나가 나눠 갖는 몫은 expert 약 ${share}개 분량으로 줄었다.`;
 });
 
 export default function ExpertUnionViz() {
@@ -48,9 +48,9 @@ export default function ExpertUnionViz() {
   return (
     <VizFrame
       eyebrow="Expert union per step"
-      title="요청이 늘면 MoE 한 층이 읽는 expert가 전체에 가까워집니다"
-      description="칸 하나는 Kimi K2.5 한 MoE 층의 routed expert 하나입니다. 색칠한 칸은 현재 step의 요청 가운데 적어도 하나가 고른 expert입니다."
-      note="켜지는 칸 수는 router가 고르게 고른다는 가정의 기대값입니다. 실제로는 인기 expert가 겹쳐 조금 적게 켜집니다."
+      title="요청이 늘면 MoE 한 층이 읽는 expert가 전체에 가까워진다"
+      description="칸 하나는 Kimi K2.5 한 MoE 층의 routed expert 하나다. 색칠한 칸은 현재 step의 요청 가운데 적어도 하나가 고른 expert다."
+      note="켜지는 칸 수는 router가 고르게 고른다는 가정의 기대값이다. 실제로는 인기 expert가 겹쳐 조금 적게 켜진다."
     >
       <div
         id={scenes.playbackId}
@@ -63,7 +63,7 @@ export default function ExpertUnionViz() {
       >
         <p className="text-[11px] font-black text-primary">Scene · {String(scene + 1).padStart(2, "0")} · <span className="text-sm text-foreground">{SCENES[scene]}</span></p>
         <div className="mt-3 grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-center lg:gap-6">
-        <svg viewBox="0 0 360 230" className="w-full" role="img" aria-label={`동시 ${BATCHES[scene]}에서 384개 중 ${LIT[scene]}개 expert를 읽습니다`}>
+        <svg viewBox="0 0 360 230" className="w-full" role="img" aria-label={`동시 ${BATCHES[scene]}에서 384개 중 ${LIT[scene]}개 expert를 읽는다`}>
           {Array.from({ length: K25_EXPERTS }, (_, i) => {
             const col = i % COLS;
             const row = Math.floor(i / COLS);

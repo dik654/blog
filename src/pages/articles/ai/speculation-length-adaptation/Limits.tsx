@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SPEC_CONTROLS, SPEC_LIMITS, SPEC_SCOPE } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -17,12 +19,13 @@ const SOURCES: ReadonlyArray<{ label: string; href: string; note: string }> = [
   },
 ];
 
-/** 본문 대응: other-controls → limits → sources → prediction-questions. 숫자는 ../../speculation-length-adaptation.tsx 머리 주석의 공유 숫자. */
+/** 본문 대응: other-controls → limits → verified-scope → prediction-questions. 숫자는 ../../speculation-length-adaptation.tsx 머리 주석의 공유 숫자. */
 export default function Limits() {
   return (
     <>
       <section id="other-controls" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 길이를 정하는 신호는 하나가 아니라 여러 갈래다</h2>
+        <ShortExplainer spec={SPEC_CONTROLS} />
         <div className={PROSE}>
           <p className="leading-7">
             같은 문제를 푸는 방식은 어떤 신호를 읽느냐로 갈린다. 배치 크기를 읽으면 부하가 큰 때 추측을 줄이는 표가 되고, 초안 모델의 확신을 읽으면 후보를 쓰다 중간에 멈추는 방식이 되며, 검증 뒤의 분포 차이를 읽으면 이 글의 방법이 된다.
@@ -51,6 +54,7 @@ export default function Limits() {
 
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 이득은 최적 고정값에 가깝다는 데까지이고, 한 걸음 늦는 신호가 한계다</h2>
+        <ShortExplainer spec={SPEC_LIMITS} />
         <div className={PROSE}>
           <p className="leading-7">
             논문의 대표 수치(온도 0, 데이터셋 8종 평균, 저자 평가)는 추측 없음 38.41초, 데이터셋마다 미리 찾은 최적 고정 길이 13.44초, 이 방법 13.97초다. 최적 고정값보다 (13.97 − 13.44) ÷ 13.44 ≈ 3.9퍼센트 느리지만, 데이터셋당 약 2.7시간의 사전 탐색 없이 얻은 값이다.
@@ -67,8 +71,9 @@ export default function Limits() {
         </div>
       </section>
 
-      <section id="sources" data-teach-level="7" className="scroll-mt-20">
+      <section id="verified-scope" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={SPEC_SCOPE} />
         <div className={PROSE}>
           <p className="leading-7">
             방법의 식과 수치는 아래 논문의 HTML 판을 2026-12-24에 직접 열어 읽은 것이다. 수락 확률 0.9·0.5, 후보 비용 0.1, 검증 1.2, WVIR과 μ의 값은 설명을 위해 구성한 가정이고 측정이 아니다.

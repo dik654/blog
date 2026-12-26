@@ -71,7 +71,7 @@ function GqaScene() {
             <div key={index} className="flex aspect-square items-center justify-center border border-primary/50 bg-primary/15 text-xs font-bold text-foreground">Q{index}</div>
           ))}
         </div>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">각 head가 자기 QK·PV 계산을 하므로 계산량은 여덟 배입니다.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">각 head가 자기 QK·PV 계산을 하므로 계산량은 여덟 배이다.</p>
       </div>
       <div className="border-l-2 border-primary pl-4">
         <p className="text-xs font-bold text-muted-foreground">함께 읽는 K·V 한 벌</p>
@@ -79,7 +79,7 @@ function GqaScene() {
           <TensorBlock name="K" shape="4,096 × 128" size="1 MiB" tall />
           <TensorBlock name="V" shape="4,096 × 128" size="1 MiB" tall />
         </div>
-        <p className="mt-3 text-sm leading-6 text-foreground">K·V를 한 번 읽어 여덟 head가 실제로 공유할 때만 약 8 FLOP/B가 됩니다.</p>
+        <p className="mt-3 text-sm leading-6 text-foreground">K·V를 한 번 읽어 여덟 head가 실제로 공유할 때만 약 8 FLOP/B가 된다.</p>
       </div>
     </div>
   );
@@ -130,9 +130,9 @@ export default function AttentionScaleViz() {
   return (
     <VizFrame
       eyebrow="작은 장부를 큰 입력으로"
-      title="같은 네 배열에서 prefill은 큰 정사각형을 만들고 decode는 긴 K·V를 읽습니다"
-      description="길이 4,096, head 폭 128, 값마다 2바이트인 한 attention head부터 시작합니다."
-      note="사각형의 면적과 칸 수는 관계를 보여 주기 위해 축소했습니다. 화면의 픽셀 면적을 실제 byte 비율로 읽지 않습니다."
+      title="같은 네 배열에서 prefill은 큰 정사각형을 만들고 decode는 긴 K·V를 읽는다"
+      description="길이 4,096, head 폭 128, 값마다 2바이트인 한 attention head부터 시작한다."
+      note="사각형의 면적과 칸 수는 관계를 보여 주기 위해 축소했다. 화면의 픽셀 면적을 실제 byte 비율로 읽지 않는다."
     >
       <div id={scene.playbackId} role="group" tabIndex={0} onKeyDown={scene.onKeyDown} aria-label="큰 attention 계산의 prefill decode GQA 대역폭 장면" className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

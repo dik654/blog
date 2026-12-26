@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #python-layer "Canonicalization은 다른 값을 억지로 같게 만드는 작업이 아닙니다".
+ * 본문 대응: #python-layer "Canonicalization은 다른 값을 억지로 같게 만드는 작업이 아니다".
  * 같은 login fixture를 Python과 Rust로 돌린 trace 한 쌍(값은 설명용 가정)을
  * 원본 → 올바른 정규화 → 과잉 정규화 순으로 비교합니다.
  */
@@ -35,19 +35,19 @@ const SCENES = [
   {
     label: "원본 trace",
     summary: "4칸이 다름",
-    note: "두 실행은 같은 일을 했지만 UUID·시각·임시 workspace 경로·map key 순서가 매번 달라집니다. 이대로 byte 비교하면 의미 없는 mismatch가 납니다.",
+    note: "두 실행은 같은 일을 했는데도 UUID·시각·임시 workspace 경로·map key 순서가 매번 달라진다. 이대로 byte 비교하면 의미 없는 mismatch가 난다.",
     rows: RAW,
   },
   {
     label: "올바른 정규화",
     summary: "의미가 같으면 같아짐",
-    note: "UUID는 $RUN_ID, 시각은 $TIME, 임시 workspace 절대 경로는 $WORKSPACE로 바꾸고, 역슬래시와 슬래시를 같은 논리 경로로 통일하며, 순서가 없는 map은 key를 정렬합니다. tool call 순서는 그대로 둡니다.",
+    note: "UUID는 $RUN_ID, 시각은 $TIME, 임시 workspace 절대 경로는 $WORKSPACE로 바꾸고, 역슬래시와 슬래시를 같은 논리 경로로 통일하며, 순서가 없는 map은 key를 정렬한다. tool call 순서는 그대로 둔다.",
     rows: NORMALIZED,
   },
   {
     label: "과잉 정규화",
     summary: "Rust가 다르게 움직인 run도 같음",
-    note: "이번에는 Rust run이 workspace 밖 경로를 고치고 순서도 바꿨다고 가정합니다. 허용된 경로와 workspace 밖 경로를 모두 같은 문자열로 지우고 tool call 순서를 정렬하면 이 run도 '같음'으로 나옵니다. 보안·제어 흐름의 차이가 사라지므로 normalizer도 test가 필요합니다.",
+    note: "이번에는 Rust run이 workspace 밖 경로를 고치고 순서도 바꿨다고 가정한다. 허용된 경로와 workspace 밖 경로를 모두 같은 문자열로 지우고 tool call 순서를 정렬하면 이 run도 '같음'으로 나온다. 보안·제어 흐름의 차이가 사라지므로 normalizer도 test가 필요하다.",
     rows: OVER,
   },
 ] as const;
@@ -57,7 +57,7 @@ export default function CanonicalizationViz() {
     <SceneShell
       eyebrow="Paired fixture의 정규화"
       title="지워도 되는 차이와 지우면 안 되는 차이"
-      description="같은 login fixture를 Python reference와 Rust로 한 번씩 실행한 trace 한 쌍입니다. 경로·ID·시각 값은 설명용 가정(가정)이며, 세 번째 장면은 Rust가 workspace 밖(/etc/hosts)을 고치고 순서를 바꾼 다른 run을 가정해 정규화가 무엇을 숨기는지 보입니다."
+      description="같은 login fixture를 Python reference와 Rust로 한 번씩 실행한 trace 한 쌍이다. 경로·ID·시각 값은 설명용 가정(가정)이며, 세 번째 장면은 Rust가 workspace 밖(/etc/hosts)을 고치고 순서를 바꾼 다른 run을 가정해 정규화가 무엇을 숨기는지 보인다."
       ariaLabel="Python과 Rust trace를 원본, 올바른 정규화, 과잉 정규화 순으로 비교"
       scenes={SCENES}
       render={(active) => {

@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "표의 한 행이 칸 번호를 적습니다",
+    label: "표의 한 행에 칸 번호를 적는다",
     summary: "D행 0~199열 → 칸 번호 200개",
-    note: "D가 들어오면 빈 행 하나를 받고, allocator(빈 칸을 내주는 관리자)가 내준 200칸의 번호가 0~199열에 적힙니다. 칸이 한 token 단위라 번호가 이어질 필요는 없습니다. 0번 행은 CUDA graph가 넣는 가짜 요청의 자리입니다.",
+    note: "D가 들어오면 빈 행 하나를 받고, allocator(빈 칸을 내주는 관리자)가 내준 200칸의 번호가 0~199열에 적힌다. 칸이 token 하나 단위라 번호가 이어질 필요는 없다. 0번 행은 CUDA graph가 넣는 가짜 요청의 자리다.",
   },
   {
-    label: "칸 번호 하나가 모든 층의 같은 행을 가리킵니다",
+    label: "칸 번호 하나가 모든 층의 같은 행을 가리킨다",
     summary: "칸 1,730 → 32층 K·V의 1,730행",
-    note: "pool은 층마다 K 배열과 V 배열을 하나씩 둡니다. 표에는 번호 하나만 적고, prefill은 그 번호가 가리키는 행에 32층(가정)의 K와 V를 씁니다.",
+    note: "pool은 층마다 K 배열과 V 배열을 하나씩 둔다. 표에는 번호 하나만 적고, prefill이 그 번호가 가리키는 행에 32층(가정)의 K와 V를 쓴다.",
   },
   {
-    label: "표의 행 길이는 미리 고정됩니다",
+    label: "표의 행 길이는 미리 고정된다",
     summary: "D가 끝까지 써도 500 / 8,192열",
-    note: "D는 500열만 쓰지만 행은 max_context_len만큼 차지합니다. 그래도 표 전체는 KV pool의 약 0.4%이고, 대신 표의 행 수와 길이가 동시 요청 수와 최대 문맥을 먼저 정합니다.",
+    note: "D는 500열만 쓰지만 행은 max_context_len만큼 자리를 차지한다. 그래도 표 전체는 KV pool의 약 0.4%에 그치며, 대신 표의 행 수와 길이가 동시 요청 수와 최대 문맥을 먼저 정한다.",
   },
 ] as const;
 
@@ -116,9 +116,9 @@ export default function KvTwoLevelPoolViz() {
   return (
     <SceneShell
       eyebrow="token 단위 2단 KV pool"
-      title="표는 칸 번호만 적고, 번호 하나가 모든 층의 같은 행을 가리킵니다"
-      description="왼쪽은 요청 행 × 위치 열의 칸 번호 표(req_to_token), 오른쪽은 token 하나의 KV를 담는 칸 저장소(token_to_kv pool)입니다. 7절의 요청 D(입력 200, 실제 출력 300)를 그대로 씁니다."
-      note="4,096칸 pool, 32층, KV head 8개·차원 128, 동시 요청 64·최대 문맥 8,192는 설명용 가정입니다. 칸 번호 601·602·1,730·3,977은 예시입니다."
+      title="표는 칸 번호만 적고, 번호 하나가 모든 층의 같은 행을 가리킨다"
+      description="왼쪽은 요청 행 × 위치 열의 칸 번호 표(req_to_token), 오른쪽은 token 하나의 KV를 담는 칸 저장소(token_to_kv pool)다. 7절의 요청 D(입력 200, 실제 출력 300)를 그대로 쓴다."
+      note="4,096칸 pool, 32층, KV head 8개·차원 128, 동시 요청 64·최대 문맥 8,192는 설명용 가정이다. 칸 번호 601·602·1,730·3,977은 예시다."
       ariaLabel="요청 D의 칸 번호 표가 칸 저장소의 행과 모든 층의 K·V 배열을 가리키는 구조"
       scenes={SCENES}
       render={(active) => (

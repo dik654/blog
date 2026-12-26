@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(3권 6장). 부 그림의 6장 칸 확대이고, 장면은 도입 1 + 글 1 + 넘김 1이다(맨 앞·맨 뒤는 target null).
@@ -30,7 +31,7 @@ export const CACHE_AND_COST_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-cache-cost",
   tag: "6장 캐시",
   question: "다시 읽는 값을 줄이려면?",
-  scenes: [
+  scenes: ([
     {
       label: "청구서",
       title: "40턴의 입력은 출력의 약 106배다",
@@ -58,5 +59,5 @@ export const CACHE_AND_COST_FLOW_SHORT: ShortExplainerSpec = {
       narration: "창 배치에서는 거의 안 바뀌는 도구 정의와 지시를 앞에 두고 시각 같은 값은 뒤에 둔다. 그런데 도구가 늘면 앞부분 자체가 커지므로 7장의 많은 도구로 넘어간다.",
       mentions: ["창 배치", "많은 도구", "도구"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("cache-and-cost")),
 };

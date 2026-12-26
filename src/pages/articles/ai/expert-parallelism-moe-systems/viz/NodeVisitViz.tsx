@@ -15,11 +15,11 @@ const HIT = 1 - MISS;
 const EXPECTED = 8 * HIT;
 
 const SCENES = [
-  { label: "공유 없이 · expert마다 한 벌", summary: "입력 복사 8벌", note: "top-8이면 expert 8개를 고릅니다. expert마다 따로 보내면 같은 node로 가도 8벌입니다." },
-  { label: "같은 node는 한 벌만", summary: "이 예: node 5곳 → 5벌", note: "같은 node의 expert들이 한 벌을 나눠 쓸 수 있다면 node마다 한 번이면 됩니다. 이 예(가정)는 8벌이 5벌로 줍니다." },
-  { label: "한 node가 빠질 확률", summary: "(7/8)⁸ ≈ 0.344", note: "선택 하나가 node 3을 비켜 갈 확률은 7/8입니다. 독립인 선택 8번이 모두 비켜 가야 하므로 7/8을 8번 곱합니다." },
-  { label: "기대 방문 node 수", summary: "8 × 0.656 ≈ 5.251", note: "각 node가 한 번 이상 방문될 확률은 0.656입니다. node 8개에 더하면 기대 방문 수, 곧 공유 시 기대 복사 수 5.251입니다." },
-  { label: "node 4개 이내로 제한", summary: "복사 상한 4벌", note: "node 4개 안으로 묶으면 복사는 많아야 4벌입니다(이 예는 node 0·1·2·5). 선택 자유가 준 만큼 품질은 따로 검증합니다." },
+  { label: "공유 없이 · expert마다 한 벌", summary: "입력 복사 8벌", note: "top-8이면 expert 8개를 고른다. expert마다 따로 보내면 같은 node로 가도 8벌이다." },
+  { label: "같은 node는 한 벌만", summary: "이 예: node 5곳 → 5벌", note: "같은 node의 expert들이 한 벌을 나눠 쓸 수 있다면 node마다 한 번이면 된다. 이 예(가정)는 8벌이 5벌로 준다." },
+  { label: "한 node가 빠질 확률", summary: "(7/8)⁸ ≈ 0.344", note: "선택 하나가 node 3을 비켜 갈 확률은 7/8이다. 독립인 선택 8번이 모두 비켜 가야 하므로 7/8을 8번 곱한다." },
+  { label: "기대 방문 node 수", summary: "8 × 0.656 ≈ 5.251", note: "각 node가 한 번 이상 방문될 확률은 0.656이다. node 8개에 더하면 기대 방문 수, 곧 공유 시 기대 복사 수 5.251이다." },
+  { label: "node 4개 이내로 제한", summary: "복사 상한 4벌", note: "node 4개 안으로 묶으면 복사는 많아야 4벌이다(이 예는 node 0·1·2·5). 선택 자유가 준 만큼 품질은 따로 검증한다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -30,9 +30,9 @@ export default function NodeVisitViz() {
   return (
     <SceneShell
       eyebrow="Node 공유"
-      title="독립 균등으로 단순화하면 expert 8개를 골라도 방문 node는 기대값 5.251곳입니다"
-      description="node는 GPU 여러 장을 묶은 서버 한 대입니다. 상자 안의 점이 그 node에서 고른 expert 수이며, 점의 배치는 설명용 가정입니다. 복사 수는 목적 node마다 1벌로 세고, token이 원래 있던 node인지는 구분하지 않습니다."
-      note="실제 routing은 균등하지도 독립이지도 않을 수 있으며, 5.251은 이 단순화 아래의 기대값입니다."
+      title="독립 균등으로 단순화하면 expert 8개를 골라도 방문 node는 기대값 5.251곳이다"
+      description="node는 GPU 여러 장을 묶은 서버 한 대다. 상자 안의 점이 그 node에서 고른 expert 수이며, 점의 배치는 설명용 가정이다. 복사 수는 목적 node마다 1벌로 세고, token이 원래 있던 node인지는 구분하지 않는다."
+      note="실제 routing은 균등하지도 독립이지도 않을 수 있으며, 5.251은 이 단순화 아래의 기대값이다."
       ariaLabel="top-8 expert 선택이 node 8개에 퍼질 때 방문 node 수와 입력 복사 수"
       scenes={SCENES}
       render={(active) => {

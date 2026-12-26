@@ -5,12 +5,12 @@ import SceneShell from "./SceneShell";
  * 칸 하나가 1바이트이고 실제 128칸을 그린다.
  */
 const SCENES = [
-  { label: "숫자 하나", summary: "2B", lines: ["숫자 1개", "= 2바이트"], cells: 2, rows: 1, note: "칸 하나가 1바이트입니다. 값이 무엇이든 숫자 하나는 2바이트로 표현한다고 가정합니다." },
-  { label: "묶음 하나", summary: "2 × 2B = 4B", lines: ["묶음 1개", "숫자 2개 × 2B", "= 4바이트"], cells: 4, rows: 1, note: "숫자 두 개가 한 묶음을 이룹니다." },
-  { label: "한 종류", summary: "2 × 4B = 8B", lines: ["K 한 종류", "묶음 2개 × 4B", "= 8바이트"], cells: 8, rows: 1, note: "K와 V는 뒤 계산이 다시 참고하는 기록의 두 종류입니다. 이름의 뜻은 6절에서 봅니다. 한 종류에 묶음이 두 개 있습니다." },
-  { label: "한 층", summary: "2 × 8B = 16B", lines: ["1층", "K·V 2종류 × 8B", "= 16바이트"], cells: 8, rows: 2, note: "층은 모델 안에서 차례로 거치는 계산 단계입니다. 층마다 K와 V가 모두 있습니다." },
-  { label: "입력 한 자리", summary: "2 × 16B = 32B", lines: ["입력 한 자리", "2층 × 16B", "= 32바이트"], cells: 8, rows: 4, note: "입력의 한 자리가 두 층에 기록을 남깁니다. 지금까지 곱한 수를 모으면 2×2×2×2×2 = 32입니다." },
-  { label: "입력 네 자리", summary: "4 × 32B = 128B", lines: [], cells: 8, rows: 4, note: "1~4는 위치를 구별하는 번호일 뿐 기록의 값이 아닙니다. 128B는 값이 아니라 자리 수를 센 크기입니다. 층·묶음 수와 크기는 설명용 가정입니다." },
+  { label: "숫자 하나", summary: "2B", lines: ["숫자 1개", "= 2바이트"], cells: 2, rows: 1, note: "칸 하나가 1바이트다. 값이 무엇이든 숫자 하나는 2바이트로 표현한다고 가정한다." },
+  { label: "묶음 하나", summary: "2 × 2B = 4B", lines: ["묶음 1개", "숫자 2개 × 2B", "= 4바이트"], cells: 4, rows: 1, note: "숫자 두 개가 한 묶음을 이룬다." },
+  { label: "한 종류", summary: "2 × 4B = 8B", lines: ["K 한 종류", "묶음 2개 × 4B", "= 8바이트"], cells: 8, rows: 1, note: "K와 V는 뒤 계산이 다시 참고하는 기록의 두 종류다. 이름의 뜻은 6절에서 본다. 한 종류에 묶음이 두 개 있다." },
+  { label: "한 층", summary: "2 × 8B = 16B", lines: ["1층", "K·V 2종류 × 8B", "= 16바이트"], cells: 8, rows: 2, note: "층은 모델 안에서 차례로 거치는 계산 단계다. 층마다 K와 V가 모두 있다." },
+  { label: "입력 한 자리", summary: "2 × 16B = 32B", lines: ["입력 한 자리", "2층 × 16B", "= 32바이트"], cells: 8, rows: 4, note: "입력의 한 자리가 두 층에 기록을 남긴다. 지금까지 곱한 수를 모으면 2×2×2×2×2 = 32다." },
+  { label: "입력 네 자리", summary: "4 × 32B = 128B", lines: [], cells: 8, rows: 4, note: "1~4는 위치를 구별하는 번호일 뿐 기록의 값이 아니다. 128B는 값이 아니라 자리 수를 센 크기다. 층·묶음 수와 크기는 설명용 가정이다." },
 ] as const;
 
 const ROW_LABELS = ["1층 K", "1층 V", "2층 K", "2층 V"];
@@ -52,8 +52,8 @@ export default function KvBytesViz() {
   return (
     <SceneShell
       eyebrow="(가정) 128바이트 세기"
-      title="곱셈 다섯 번이 실제 칸 128개가 됩니다"
-      description="칸 하나가 1바이트입니다. 파란 칸이 지금 세는 범위입니다."
+      title="곱셈 다섯 번이 실제 칸 128개가 된다"
+      description="칸 하나가 1바이트다. 파란 칸이 지금 세는 범위다."
       ariaLabel="숫자, 묶음, 종류, 층, 입력 자리로 커지는 기록 크기"
       scenes={SCENES}
       render={(active) => {

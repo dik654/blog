@@ -1,7 +1,7 @@
 /**
  * 본문 대응: #small-case, #executable-plan, #plan-boundaries — A→B→C 사슬과 별도의 D.
- * 칸 하나가 작업 하나이고, 칸 안에 읽은 입력·만든 결과·현재 상태를 적습니다.
- * 상태는 색과 함께 글자로도 적어 색만으로 구분하지 않습니다.
+ * 칸 하나가 작업 하나이고, 칸 안에 읽은 입력·만든 결과·현재 상태를 적는다.
+ * 상태는 색과 함께 글자로도 적어 색만으로 구분하지 않는다.
  */
 
 export type TaskTone = "done" | "update" | "reopen" | "invalid" | "keep" | "fresh" | "stale";
@@ -68,7 +68,7 @@ function Arrow({ link }: { link: LinkCell }) {
   );
 }
 
-/** 위 줄은 A→B→C 사슬, 아래 줄은 D와 D에 붙은 연결 설명입니다. */
+/** 위 줄은 A→B→C 사슬, 아래 줄은 D와 D에 붙은 연결 설명이다. */
 export function TaskGraph({
   tasks,
   links,

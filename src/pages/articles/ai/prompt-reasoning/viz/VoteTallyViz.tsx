@@ -14,22 +14,22 @@ const SCENES = [
   {
     label: "답만 추출",
     summary: `K = ${K}개 path`,
-    note: "같은 question에서 7개 reasoning path를 sampling하고, 각 path의 문장은 그대로 둔 채 최종 answer a₁…a₇만 꺼냅니다. 문장을 평균내지 않습니다.",
+    note: "같은 question에서 7개 reasoning path를 sampling하고, 각 path의 문장은 그대로 둔 채 최종 answer a₁…a₇만 꺼낸다. 문장을 평균내지는 않는다.",
   },
   {
     label: "y = 42의 indicator",
     summary: "1+1+0+1+0+1+0 = 4",
-    note: "후보 y를 42로 두고 각 answer가 42와 같으면 1, 다르면 0으로 바꿉니다(indicator 1[aₖ = y]). 일곱 값을 더하면 42가 받은 표는 4입니다.",
+    note: "후보 y를 42로 두고, 각 answer가 42와 같으면 1, 다르면 0으로 바꾼다(indicator 1[aₖ = y]). 일곱 값을 더하면 42가 받은 표는 4다.",
   },
   {
     label: "후보별 합산",
     summary: "42: 4 · 40: 2 · 41: 1",
-    note: "같은 계산을 40과 41에도 하면 표는 2와 1입니다. 세 후보의 표를 더하면 4 + 2 + 1 = 7로 path 수 K와 같습니다.",
+    note: "같은 계산을 40과 41에도 하면 표는 2와 1이다. 세 후보의 표를 더한 4 + 2 + 1 = 7은 path 수 K와 같다.",
   },
   {
     label: "argmax와 한계",
     summary: "42 선택 ≠ 정답 보장",
-    note: "표가 가장 많은 42를 고릅니다. 하지만 42를 낸 네 path가 같은 잘못된 premise를 공유하면 agreement가 커도 모두 틀릴 수 있어 외부 verifier가 식·단위·근거를 다시 판정합니다. Path 7개를 생성했으니 비용도 path 하나의 7배에 가깝습니다.",
+    note: "표가 가장 많은 42를 고른다. 하지만 42를 낸 네 path가 같은 잘못된 premise를 공유하면 agreement가 커도 모두 틀릴 수 있으므로 외부 verifier가 식·단위·근거를 다시 판정한다. Path를 7개 만들었으니 비용도 path 하나의 7배에 가깝다.",
   },
 ] as const;
 
@@ -106,7 +106,7 @@ export default function VoteTallyViz() {
     <SceneShell
       eyebrow="Self-consistency"
       title="일곱 path의 답을 세어 42를 고르기까지"
-      description="Self-consistency는 같은 question에서 reasoning path 여러 개를 sampling하고 최종 answer의 표를 세어 고르는 방식입니다. 본문 해석의 일곱 answer 42, 42, 40, 42, 41, 42, 40을 그대로 씁니다. 왼쪽은 path별 최종 answer, 오른쪽은 후보 answer가 받은 표입니다."
+      description="Self-consistency는 같은 question에서 reasoning path 여러 개를 sampling하고 최종 answer의 표를 세어 고르는 방식이다. 본문 해석의 일곱 answer 42, 42, 40, 42, 41, 42, 40을 그대로 쓰며, 왼쪽은 path별 최종 answer, 오른쪽은 후보 answer가 받은 표다."
       ariaLabel="일곱 reasoning path의 answer를 indicator로 바꿔 후보별 표를 세고 42를 고르는 과정"
       scenes={SCENES}
       render={(active) => (

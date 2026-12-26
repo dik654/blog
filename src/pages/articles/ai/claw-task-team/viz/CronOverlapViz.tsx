@@ -28,7 +28,7 @@ const SCENES = [
     run1: [{ from: 60, to: 150, kind: "run", text: "run 1 (90분)" }],
     run2: [],
     mark: "?",
-    note: "실행 시간(가정 90분)이 schedule 간격(1시간)보다 깁니다. 02:00 회차가 왔을 때 01:00 run은 아직 30분이 남아 있습니다. 이때 무엇을 할지 job마다 정해 둬야 합니다.",
+    note: "실행 시간(가정 90분)이 schedule 간격(1시간)보다 길다. 02:00 회차가 왔을 때 01:00 run은 아직 30분이 남아 있다. 이때 무엇을 할지는 job마다 정해 둬야 한다.",
   },
   {
     label: "skip",
@@ -36,7 +36,7 @@ const SCENES = [
     run1: [{ from: 60, to: 150, kind: "run", text: "run 1" }],
     run2: [],
     mark: "✗ 건너뜀",
-    note: "겹친 회차는 task를 만들지 않습니다. 다음 회차인 03:00에 다시 판단합니다.",
+    note: "겹친 회차는 task를 만들지 않는다. 다음 회차인 03:00에 다시 판단한다.",
   },
   {
     label: "queue",
@@ -47,7 +47,7 @@ const SCENES = [
       { from: 150, to: 180, kind: "run", text: "run 2 →" },
     ],
     mark: "",
-    note: "02:00 회차는 task로 만들어 줄을 세우고, run 1이 끝난 02:30에 시작합니다.",
+    note: "02:00 회차는 task로 만들어 줄을 세워 두었다가 run 1이 끝난 02:30에 시작한다.",
   },
   {
     label: "replace",
@@ -58,7 +58,7 @@ const SCENES = [
     ],
     run2: [{ from: 130, to: 180, kind: "run", text: "run 2 →" }],
     mark: "",
-    note: "02:00에 run 1의 cancellation을 요청하고, cancellation과 cleanup이 확인된 뒤(가정 02:10)에야 run 2를 시작합니다. 정리 확인 전에 새 run을 시작하지 않습니다.",
+    note: "02:00에 run 1의 cancellation을 요청하고, cancellation과 cleanup이 확인된 뒤(가정 02:10)에야 run 2를 시작한다. 정리를 확인하기 전에는 새 run을 시작하지 않는다.",
   },
   {
     label: "제한된 병렬",
@@ -66,7 +66,7 @@ const SCENES = [
     run1: [{ from: 60, to: 150, kind: "run", text: "run 1" }],
     run2: [{ from: 120, to: 180, kind: "run", text: "run 2 →" }],
     mark: "",
-    note: "정해 둔 상한 안에서는 02:00 회차도 바로 시작해 두 run이 함께 돕니다. 상한 2개는 그림을 위한 가정입니다.",
+    note: "정해 둔 상한 안에서는 02:00 회차도 바로 시작해 두 run이 함께 돈다. 상한 2개는 그림을 위한 가정이다.",
   },
 ] as const satisfies readonly { label: string; summary: string; run1: readonly Seg[]; run2: readonly Seg[]; mark: string; note: string }[];
 
@@ -92,7 +92,7 @@ export default function CronOverlapViz() {
     <SceneShell
       eyebrow="overlap 정책"
       title="이전 run이 남아 있을 때 다음 회차를 어떻게 다루나"
-      description="가로축은 시각입니다. 매시 정각 schedule에 한 run이 90분 걸린다고 가정했고, 아래 줄은 02:00 회차가 만드는 run 2입니다."
+      description="가로축은 시각이다. 매시 정각 schedule에서 한 run이 90분 걸린다고 가정했고, 아래 줄은 02:00 회차가 만드는 run 2다."
       ariaLabel="실행 시간이 schedule 간격보다 긴 job의 skip, queue, replace, 제한된 병렬 정책 비교"
       scenes={SCENES}
       render={(active) => {

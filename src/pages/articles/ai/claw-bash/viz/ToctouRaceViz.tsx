@@ -25,7 +25,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "검사 (check)",
     summary: "workspace 안 → 통과",
-    note: "요청 시점에 src/auth.ts를 canonical path로 바꾸고 workspace root와 component 단위로 비교합니다. 이 시점의 대상은 workspace 안이므로 통과로 기록됩니다.",
+    note: "요청 시점에 src/auth.ts를 canonical path로 바꾸고 workspace root와 component 단위로 비교한다. 이 시점의 대상은 workspace 안이므로 통과로 기록된다.",
     host: [{ text: "src/auth.ts → /work/app/src/auth.ts · 안쪽 확인", tone: "ok" }, IDLE, IDLE],
     other: [IDLE, IDLE, IDLE],
     checked: "/work/app/src/auth.ts",
@@ -34,7 +34,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "검사와 사용 사이",
     summary: "entry가 바뀜",
-    note: "검사가 끝난 뒤 process가 file을 열기 전에 다른 process가 directory entry를 workspace 밖을 가리키는 symlink로 바꿉니다. 검사 결과 기록은 그대로 ‘안쪽’입니다.",
+    note: "검사가 끝난 뒤 process가 file을 열기 전에 다른 process가 directory entry를 workspace 밖을 가리키는 symlink로 바꾼다. 검사 결과 기록은 그대로 ‘안쪽’이다.",
     host: [{ text: "src/auth.ts → /work/app/src/auth.ts · 안쪽 확인", tone: "ok" }, { text: "대기", tone: "idle" }, IDLE],
     other: [IDLE, { text: "같은 이름을 workspace 밖 symlink로 교체", tone: "warn" }, IDLE],
     checked: "/work/app/src/auth.ts",
@@ -43,7 +43,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "사용 (use)",
     summary: "검사한 대상 ≠ 열린 대상",
-    note: "Process가 같은 path 문자열로 file을 열면 바뀐 symlink를 따라가 workspace 밖 대상이 열립니다. Decision log의 canonical string과 실제로 열린 대상이 달라지는 TOCTOU race입니다.",
+    note: "Process가 같은 path 문자열로 file을 열면 바뀐 symlink를 따라가 workspace 밖 대상이 열린다. Decision log의 canonical string과 실제로 열린 대상이 달라지는 TOCTOU race다.",
     host: [
       { text: "src/auth.ts → /work/app/src/auth.ts · 안쪽 확인", tone: "ok" },
       { text: "대기", tone: "idle" },
@@ -56,7 +56,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "HARDENING · handle 기준 open",
     summary: "symlink를 따라가지 않음",
-    note: "Check 시점에 parent directory handle을 잡고, 그 handle을 기준으로 상대 open을 하며 symlink를 따라가지 않는 no-follow resolution을 씁니다. 결정의 resource identity와 실제 handle identity를 같은 receipt에 넣습니다.",
+    note: "Check 시점에 parent directory handle을 잡고, 그 handle을 기준으로 상대 open을 하면서 symlink를 따라가지 않는 no-follow resolution을 쓴다. 결정의 resource identity와 실제 handle identity는 같은 receipt에 넣는다.",
     host: [
       { text: "canonical target 기록 · parent directory handle 확보", tone: "fix" },
       { text: "대기", tone: "idle" },
@@ -94,9 +94,9 @@ export default function ToctouRaceViz() {
   return (
     <BashSceneShell
       eyebrow="TOCTOU"
-      title="검사한 순간과 여는 순간 사이에 대상이 바뀔 수 있습니다"
-      description="가로는 시간 순서이고, 위 줄은 host의 검사·실행, 아래 줄은 동시에 움직이는 다른 process입니다. 맨 아래에서 검사한 대상과 실제로 열린 대상을 비교합니다."
-      note="/work/app과 바뀌는 entry는 설명용 가정입니다. handle 기준 open도 platform별 API와 동시 attacker negative test 없이는 완전하다고 주장할 수 없습니다."
+      title="검사한 순간과 여는 순간 사이에 대상이 바뀔 수 있다"
+      description="가로는 시간 순서이고, 위 줄은 host의 검사·실행, 아래 줄은 동시에 움직이는 다른 process다. 맨 아래에서 검사한 대상과 실제로 열린 대상을 비교한다."
+      note="/work/app과 바뀌는 entry는 설명용 가정이다. handle 기준 open도 platform별 API와 동시 attacker negative test 없이는 완전하다고 주장할 수 없다."
       ariaLabel="time-of-check와 time-of-use 사이 symlink 교체"
       scenes={SCENES}
       render={(index) => {

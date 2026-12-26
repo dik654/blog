@@ -33,12 +33,12 @@ function FlowStory({ title, subtitle, steps, outcome }: { title: string; subtitl
 }
 
 export function RecordRoutingViz() {
-  return <FlowStory title="하나의 사건이 질문에 따라 다른 정본으로 갈라지는 과정" subtitle="장면을 넘기면 raw observation에서 검증된 변화·결정·현재 규칙으로 필요한 만큼만 승격됩니다." steps={[
-    { short: "Evidence", title: "관찰 원문", detail: "입력·log·before/after·test를 해석과 분리합니다.", artifact: "run-1842 · checksum · failing test" },
-    { short: "Change", title: "검증된 변화", detail: "행동이 달라졌고 완료 조건을 통과했을 때만 공개합니다.", artifact: "Changelog · Fixed · verifier receipt" },
-    { short: "Decision", title: "장기 선택", detail: "다른 선택을 제약하는 결정이 있으면 이유와 대가를 보존합니다.", artifact: "ADR-005 · options · consequences" },
-    { short: "Rule", title: "재사용 규칙", detail: "다음 작업에도 적용할 scope·exception·test가 생겼을 때만 일반화합니다.", artifact: "Lesson · scope · counterexample" },
-  ]} outcome="모든 사건이 네 문서를 만드는 것이 아닙니다. 작은 수정은 Evidence→Changelog에서 끝나고, 결정과 재사용 규칙은 조건을 만족할 때만 생깁니다." />;
+  return <FlowStory title="하나의 사건이 질문에 따라 다른 정본으로 갈라지는 과정" subtitle="장면을 넘기면 raw observation이 검증된 변화·결정·현재 규칙으로 필요한 만큼만 올라간다." steps={[
+    { short: "Evidence", title: "관찰 원문", detail: "입력·log·before/after·test를 해석과 분리한다.", artifact: "run-1842 · checksum · failing test" },
+    { short: "Change", title: "검증된 변화", detail: "행동이 달라졌고 완료 조건을 통과했을 때만 공개한다.", artifact: "Changelog · Fixed · verifier receipt" },
+    { short: "Decision", title: "장기 선택", detail: "다른 선택을 제약하는 결정이 있으면 이유와 대가를 남긴다.", artifact: "ADR-005 · options · consequences" },
+    { short: "Rule", title: "재사용 규칙", detail: "다음 작업에도 적용할 scope·exception·test가 생겼을 때만 일반화한다.", artifact: "Lesson · scope · counterexample" },
+  ]} outcome="사건마다 네 문서가 다 생기지는 않는다. 작은 수정은 Evidence→Changelog에서 끝나고, 결정과 재사용 규칙은 조건을 만족할 때만 생긴다." />;
 }
 
 export function ChangelogEvidenceViz() {

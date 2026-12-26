@@ -25,7 +25,7 @@ const SCENES = [
       ["skip", "도달하지 않음"],
       ["skip", "도달하지 않음"],
     ] as readonly Step[],
-    note: "deny rule은 context override보다 앞 단계입니다. 2단계에서 Deny로 결론이 나므로 hook이 보낸 Allow로는 뒤집지 못합니다. prefix rule edit_file(src:*)는 subject가 src로 시작하면 match합니다.",
+    note: "deny rule은 context override보다 앞 단계다. 2단계에서 Deny로 결론이 나므로 hook이 보낸 Allow로는 뒤집지 못한다. prefix rule edit_file(src:*)는 subject가 src로 시작하면 match한다.",
   },
   {
     label: "ask rule은 hook Allow로 건너뛰지 못함",
@@ -39,7 +39,7 @@ const SCENES = [
       ["skip", "도달하지 않음"],
       ["skip", "도달하지 않음"],
     ] as readonly Step[],
-    note: "hook Allow는 ask rule을 우회하지 못하므로 4단계에서 사용자에게 물어야 합니다. 그런데 prompter가 전달되지 않았으면 prompt_or_deny가 Deny를 반환합니다. 이것이 policy 수준의 fail-closed입니다.",
+    note: "hook Allow는 ask rule을 우회하지 못하므로 4단계에서 사용자에게 물어야 한다. 그런데 prompter가 전달되지 않았으면 prompt_or_deny가 Deny를 반환한다. 이것이 policy 수준의 fail-closed다.",
   },
   {
     label: "Allow는 부족한 mode를 채우지 못함",
@@ -53,7 +53,7 @@ const SCENES = [
       ["pass", "allow rule 없음 · ReadOnly < WorkspaceWrite"],
       ["deny", "Prompt mode도 WorkspaceWrite→DangerFullAccess도 아님 → Deny"],
     ] as readonly Step[],
-    note: "edit_file(src/auth.ts)는 WorkspaceWrite가 필요한데 active mode는 ReadOnly입니다. hook Allow가 있어도 5단계를 충족하지 못하고, 6단계에서 묻는 경우는 Prompt mode와 WorkspaceWrite→DangerFullAccess뿐이므로 나머지 불충족은 Deny입니다.",
+    note: "edit_file(src/auth.ts)는 WorkspaceWrite가 필요한데 active mode는 ReadOnly다. hook Allow가 있어도 5단계를 충족하지 못하고, 6단계에서 묻는 경우는 Prompt mode와 WorkspaceWrite→DangerFullAccess뿐이므로 나머지 불충족은 Deny다.",
   },
   {
     label: "rule 없이 mode가 충분",
@@ -67,7 +67,7 @@ const SCENES = [
       ["allow", "WorkspaceWrite가 requirement 충족 → Allow"],
       ["skip", "도달하지 않음"],
     ] as readonly Step[],
-    note: "active mode가 requirement를 충족하면 5단계에서 Allow입니다. 이 Allow도 실행을 시도해도 된다는 뜻일 뿐이며, sandbox나 OS 권한, 그리고 실제 성공은 별개입니다.",
+    note: "active mode가 requirement를 충족하면 5단계에서 Allow다. 이 Allow도 실행을 시도해도 된다는 뜻일 뿐이며, sandbox나 OS 권한, 그리고 실제 성공은 별개다.",
   },
 ] as const;
 
@@ -84,8 +84,8 @@ export default function PrecedenceTraceViz() {
   return (
     <SceneShell
       eyebrow="판정 순서 따라가기"
-      title="위 단계에서 결론이 나면 아래 단계는 읽지 않습니다"
-      description="네 장면 모두 같은 호출 edit_file(src/auth.ts)이며, 이 호출에 필요한 mode는 WorkspaceWrite입니다. 장면마다 바뀌는 것은 위쪽 네 칸의 설정뿐이고, 그 조합은 설명용입니다(가정)."
+      title="위 단계에서 결론이 나면 아래 단계는 읽지 않는다"
+      description="네 장면 모두 같은 호출 edit_file(src/auth.ts)이고, 이 호출에 필요한 mode는 WorkspaceWrite다. 장면마다 바뀌는 것은 위쪽 네 칸의 설정뿐이며, 그 조합은 설명용이다(가정)."
       ariaLabel="같은 edit_file 호출이 설정에 따라 precedence 여섯 단계 중 어디에서 판정되는지 네 사례"
       scenes={SCENES}
       render={(active) => (

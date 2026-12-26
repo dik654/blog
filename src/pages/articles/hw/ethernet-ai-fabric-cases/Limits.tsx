@@ -1,5 +1,7 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import { Link } from "react-router-dom";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import { ETH_LIMITS_HEAD } from "./viz/heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -9,6 +11,7 @@ export default function Limits() {
   return (
     <section id="inference-and-limits" data-teach-level="E" className="scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">6. 추론에는 얼마나 닿고, 이 글이 확인하지 못한 것은 무엇인가</h2>
+      <ShortExplainer spec={ETH_LIMITS_HEAD} />
       <div className={PROSE}>
         <p className="leading-7">
           이 글의 사례 대부분은 학습 망이다. 추론을 직접 다룬 것은 둘뿐이고, 둘 다 추론 성능을 잰 자료는 아니다. 과장하지 않으려면 어디까지 말할 수 있는지부터 갈라 두어야 한다.

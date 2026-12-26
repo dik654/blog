@@ -29,7 +29,7 @@ const SCENES = [
     remoteNote: "remote 끝: A",
     local: { name: "A′", tone: "mine" } as Slot,
     verdict: "아직 push하지 않음",
-    note: "temporary worktree에서 최신 target 위로 rebase해 A′를 만들었습니다. 이때 remote에서 본 끝 A를 기억해 둡니다. 이 결과를 remote에 올리는 데 force update가 필요한 경우를 봅니다.",
+    note: "temporary worktree에서 최신 target 위로 rebase해 A′를 만들었다. 이때 remote에서 본 끝 A를 기억해 둔다. 이 결과를 remote에 올리는 데 force update가 필요한 경우를 보자.",
   },
   {
     label: "그사이 다른 사람 push",
@@ -38,7 +38,7 @@ const SCENES = [
     remoteNote: "remote 끝: B",
     local: { name: "A′", tone: "mine" } as Slot,
     verdict: "A′에는 B가 없음",
-    note: "test와 diff review를 기다리는 동안 다른 사람이 같은 branch에 commit B를 올렸습니다. 내 A′는 B를 모르는 상태에서 만들어졌습니다.",
+    note: "test와 diff review를 기다리는 사이에 다른 사람이 같은 branch에 commit B를 올렸다. 내 A′는 B를 모르는 상태에서 만들어진 것이다.",
   },
   {
     label: "조건 없이 force-push",
@@ -47,7 +47,7 @@ const SCENES = [
     remoteNote: "remote 끝: A′",
     local: { name: "A′", tone: "mine" } as Slot,
     verdict: "B를 덮어씀",
-    note: "remote가 지금 무엇을 가리키는지 확인하지 않고 덮으면 remote 끝이 A′로 바뀌고, 그사이 올라온 B는 branch에서 빠집니다.",
+    note: "remote가 지금 무엇을 가리키는지 확인하지 않고 덮으면 remote 끝이 A′로 바뀌고, 그사이 올라온 B는 branch에서 빠진다.",
   },
   {
     label: "expected old SHA = A 조건",
@@ -56,7 +56,7 @@ const SCENES = [
     remoteNote: "remote 끝: B (그대로)",
     local: { name: "A′", tone: "mine" } as Slot,
     verdict: "push 거부 · B 보존",
-    note: "remote 끝이 내가 기억한 A일 때만 바꾸라는 조건을 붙이면, 지금 끝이 B이므로 update가 거부됩니다. 다른 사람이 그사이 올린 commit을 덮어쓰지 않습니다.",
+    note: "remote 끝이 내가 기억한 A일 때만 바꾸라는 조건을 붙이면, 지금 끝이 B이므로 update가 거부된다. 다른 사람이 그사이 올린 commit을 덮어쓰지 않게 되는 것이다.",
   },
 ] as const;
 
@@ -75,8 +75,8 @@ export default function ExpectedShaPushViz() {
   return (
     <SceneShell
       eyebrow="Force update 조건"
-      title="remote가 내가 본 SHA일 때만 덮어씁니다"
-      description="칸 하나가 commit 하나입니다. 위 줄은 remote의 topic branch, 아래 줄은 temporary worktree에서 rebase한 결과입니다. A·B·A′는 설명용 이름(가정)입니다."
+      title="remote가 내가 본 SHA일 때만 덮어쓴다"
+      description="칸 하나가 commit 하나다. 위 줄은 remote의 topic branch, 아래 줄은 temporary worktree에서 rebase한 결과다. A·B·A′는 설명용 이름(가정)이다."
       ariaLabel="다른 사람이 그사이 push했을 때 조건 없는 force-push와 expected old SHA 조건의 차이"
       scenes={SCENES}
       render={(active) => {

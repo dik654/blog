@@ -16,10 +16,10 @@ const nib = (value: number) => value.toString(2).padStart(4, "0");
 const signed = (value: number) => (value < 0 ? `−${Math.abs(value)}` : `${value}`);
 
 const SCENES = [
-  { label: "32비트 하나에 4비트 값 8개", summary: "byte 하나 = 4비트 값 두 개", mode: "packed", note: "Q4_K의 값은 4비트라 byte 하나에 두 개, 32비트 정수 하나에 여덟 개가 들어 있습니다. 아래 4비트에 이 예의 [3, 0, 15, 7]이 있고, 위 4비트의 나머지 넷은 이 예에서 쓰지 않습니다." },
-  { label: "& 0x0F0F0F0F", summary: "byte마다 아래 4비트만 남김", mode: "mask", note: "byte마다 0x0F = 0000 1111을 AND하면 위 4비트는 0이 되고 아래 4비트만 남습니다. 4비트 값 넷이 byte 네 칸에 하나씩 놓여 dp4a가 읽을 모양이 됩니다." },
-  { label: "dp4a 한 번", summary: `3 + 0 + 45 + 28 = ${DOT}`, mode: "dot", note: "dp4a는 두 32비트를 byte 네 칸씩으로 보고 같은 칸끼리 곱해 더한 뒤 누적값에 더합니다. 누적값을 0으로 주면 결과가 정수 곱의 합 76입니다." },
-  { label: "가중치 자리에 1 넷", summary: `1 − 2 + 3 + 4 = ${SUM_U}`, mode: "sum", note: "가중치 대신 0x01010101, 곧 byte마다 1을 넣으면 같은 명령이 u를 그대로 더합니다. 빼는 값 dmin·m에 곱할 활성값 합 6이 이렇게 나옵니다." },
+  { label: "32비트 하나에 4비트 값 8개", summary: "byte 하나 = 4비트 값 두 개", mode: "packed", note: "Q4_K의 값은 4비트라 byte 하나에 두 개, 32비트 정수 하나에 여덟 개가 들어 있다. 아래 4비트에 이 예의 [3, 0, 15, 7]이 있고, 위 4비트의 나머지 넷은 이 예에서 쓰지 않는다." },
+  { label: "& 0x0F0F0F0F", summary: "byte마다 아래 4비트만 남김", mode: "mask", note: "byte마다 0x0F = 0000 1111을 AND하면 위 4비트는 0이 되고 아래 4비트만 남는다. 4비트 값 넷이 byte 네 칸에 하나씩 놓여 dp4a가 읽을 모양이 된다." },
+  { label: "dp4a 한 번", summary: `3 + 0 + 45 + 28 = ${DOT}`, mode: "dot", note: "dp4a는 두 32비트를 byte 네 칸씩으로 보고 같은 칸끼리 곱해 더한 뒤 누적값에 보탠다. 누적값을 0으로 주면 결과가 정수 곱의 합 76이다." },
+  { label: "가중치 자리에 1 넷", summary: `1 − 2 + 3 + 4 = ${SUM_U}`, mode: "sum", note: "가중치 대신 0x01010101, 곧 byte마다 1을 넣으면 같은 명령이 u를 그대로 더한다. 빼는 값 dmin·m에 곱할 활성값 합 6이 이렇게 나온다." },
 ] as const;
 
 function Cell({ top, bottom, tone }: { top: string; bottom?: string; tone: "plain" | "dim" | "accent" | "result" }) {
@@ -55,8 +55,8 @@ export default function Dp4aLaneViz() {
   return (
     <SceneShell
       eyebrow="dp4a byte 칸"
-      title="AND 한 번으로 4비트 값 넷을 byte 칸에 놓고, dp4a 한 번이 네 쌍을 곱해 더합니다"
-      description="열 하나가 byte 하나(왼쪽부터 byte 0~3)입니다. 칸의 위 줄은 값, 아래 줄은 2진수입니다. v는 4비트 가중치 값이 든 32비트 정수, u는 int8 활성값이며, ?는 이 예에서 쓰지 않는 다른 4비트 값입니다."
+      title="AND 한 번에 4비트 값 넷을 byte 칸에, dp4a 한 번에 네 쌍의 곱셈 합"
+      description="열 하나가 byte 하나(왼쪽부터 byte 0~3)다. 칸의 위 줄은 값, 아래 줄은 2진수다. v는 4비트 가중치 값이 든 32비트 정수, u는 int8 활성값이며, ?는 이 예에서 쓰지 않는 다른 4비트 값이다."
       ariaLabel="32비트 정수의 4비트 값을 0x0F0F0F0F로 꺼내 dp4a로 곱해 더하는 과정"
       scenes={SCENES}
       render={(active) => {

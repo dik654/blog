@@ -21,31 +21,31 @@ const SCENES: readonly Scene[] = [
     label: "공통 출발 · h⁰ → R",
     depth: 0,
     medusa: false,
-    note: "기존 네 자리를 지난 main model의 마지막 상태 h⁰가 다음 글자 R을 고릅니다. 두 방식 모두 여기서 출발합니다.",
+    note: "기존 네 자리를 지난 main model의 마지막 상태 h⁰가 다음 글자 R을 고른다. 두 방식 모두 여기서 출발한다.",
   },
   {
     label: "MTP 깊이 1 · h⁰ + R → A",
     depth: 1,
     medusa: false,
-    note: "깊이 1은 h⁰와 R의 embedding을 각각 정규화해 d+d=2d로 이어 붙이고, M₁(d×2d)이 다시 d로 줄입니다. TRM₁과 공유 OutHead를 지나 A를 냅니다.",
+    note: "깊이 1은 h⁰와 R의 embedding을 각각 정규화해 d+d=2d로 이어 붙이고, M₁(d×2d)이 다시 d로 줄인다. TRM₁과 공유 OutHead를 지나 A를 낸다.",
   },
   {
     label: "MTP 깊이 2 · h¹ + A → Y",
     depth: 2,
     medusa: false,
-    note: "깊이 2는 깊이 1의 상태 h¹와 방금 고른 A를 받습니다. A가 정해져야 시작하므로 두 깊이는 순서대로 실행됩니다.",
+    note: "깊이 2는 깊이 1의 상태 h¹와 방금 고른 A를 받는다. A가 정해져야 시작하므로 두 깊이는 순서대로 실행된다.",
   },
   {
     label: "Medusa · h⁰에서 head 2개 동시",
     depth: 2,
     medusa: true,
-    note: "Medusa head 1과 head 2는 같은 h⁰만 받아 +2·+3 자리(R이 +1 자리) 후보를 한 번에 냅니다. head 2는 A를 입력으로 보지 않습니다.",
+    note: "Medusa head 1과 head 2는 같은 h⁰만 받아 +2·+3 자리(R이 +1 자리) 후보를 한 번에 낸다. head 2는 A를 입력으로 보지 않는다.",
   },
   {
     label: "비교 · 순차 2단계 vs 병렬 1단계",
     depth: 2,
     medusa: true,
-    note: "MTP의 Y는 A에 맞춰 만든 후보이고, Medusa의 +3 자리 후보는 A를 모른 채 만든 후보입니다. 어느 쪽이든 후보는 기준 모델이 다시 검증합니다.",
+    note: "MTP의 Y는 A에 맞춰 만든 후보이고, Medusa의 +3 자리 후보는 A를 모른 채 만든 후보다. 어느 쪽이든 후보는 기준 모델이 다시 검증한다.",
   },
 ];
 
@@ -173,9 +173,9 @@ export default function MtpChainViz() {
   return (
     <VizFrame
       eyebrow="MTP chain · Medusa heads"
-      title="MTP는 방금 고른 토큰을 다시 넣어 차례로, Medusa는 같은 상태에서 한꺼번에 후보를 냅니다"
-      description="왼쪽은 DeepSeek-V3 MTP의 깊이 1·2, 오른쪽은 Medusa head 두 개입니다. 파란 막대는 상태, 주황 막대는 토큰 embedding이고 막대 길이는 d와 2d입니다."
-      note="Medusa 후보 칸은 자리만 표시했습니다. 어떤 글자가 나오는지는 head의 학습 결과에 달려 있습니다."
+      title="MTP는 방금 고른 토큰을 다시 넣어 차례로, Medusa는 같은 상태에서 한꺼번에 후보를 낸다"
+      description="왼쪽은 DeepSeek-V3 MTP의 깊이 1·2, 오른쪽은 Medusa head 두 개다. 파란 막대는 상태, 주황 막대는 토큰 embedding이고 막대 길이는 d와 2d다."
+      note="Medusa 후보 칸은 자리만 표시했다. 어떤 글자가 나오는지는 head의 학습 결과에 달려 있다."
     >
       <div
         id={scenes.playbackId}
@@ -267,7 +267,7 @@ export default function MtpChainViz() {
                 </div>
               ))}
               <p className="text-[10px] leading-4 text-muted-foreground">
-                두 head 모두 입력은 h⁰ 하나이고 R·A를 받지 않습니다.
+                두 head 모두 입력은 h⁰ 하나이고 R·A를 받지 않는다.
               </p>
             </motion.div>
           </div>

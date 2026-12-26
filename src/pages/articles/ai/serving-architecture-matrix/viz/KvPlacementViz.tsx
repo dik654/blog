@@ -26,7 +26,7 @@ const PLACEMENTS: readonly Placement[] = [
     pieces: ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"],
     colors: HEAD,
     total: "합계 67.6 GB = 기록 1벌",
-    note: "KV head 8개를 8장에 하나씩 나눕니다. 장마다 서로 다른 조각이라 노드 전체에 기록이 정확히 한 벌 있습니다.",
+    note: "KV head 8개를 8장에 하나씩 나눈다. 장마다 서로 다른 조각이라 노드 전체에 기록이 정확히 한 벌 있다.",
   },
   {
     label: "Qwen3-235B · KV head 4개",
@@ -34,7 +34,7 @@ const PLACEMENTS: readonly Placement[] = [
     pieces: ["h1", "h1", "h2", "h2", "h3", "h3", "h4", "h4"],
     colors: [HEAD[0], HEAD[0], HEAD[2], HEAD[2], HEAD[4], HEAD[4], HEAD[6], HEAD[6]],
     total: "합계 50.5 GB = 기록 2벌",
-    note: "KV head가 4개뿐이라 query head를 8장에 나누면 두 장이 같은 KV head를 하나씩 들고 있어야 합니다. 같은 기록이 두 벌입니다.",
+    note: "KV head가 4개뿐이라 query head를 8장에 나누면 두 장이 같은 KV head를 하나씩 들고 있어야 한다. 같은 기록이 두 벌이다.",
   },
   {
     label: "Kimi K2.5 · latent 1개, TP8",
@@ -42,7 +42,7 @@ const PLACEMENTS: readonly Placement[] = [
     pieces: ["L", "L", "L", "L", "L", "L", "L", "L"],
     colors: Array(8).fill("#7c3aed"),
     total: "합계 73.7 GB = 기록 8벌",
-    note: "token마다 남기는 576개 숫자가 모든 head가 함께 읽는 한 덩어리입니다. 나눌 head 축이 없어 8장 모두 같은 9.2 GB를 듭니다.",
+    note: "token마다 남기는 576개 숫자가 모든 head가 함께 읽는 한 덩어리다. 나눌 head 축이 없어 8장 모두 같은 9.2 GB를 든다.",
   },
   {
     label: "Kimi K2.5 · latent 1개, TP8 + DCP8",
@@ -50,7 +50,7 @@ const PLACEMENTS: readonly Placement[] = [
     pieces: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"],
     colors: HEAD,
     total: "합계 9.2 GB = 기록 1벌",
-    note: "head 대신 token 축으로 자릅니다. 장마다 문맥의 8분의 1만 들고, attention 결과를 합치는 통신이 층마다 하나 더 붙습니다.",
+    note: "head 대신 token 축으로 자른다. 장마다 문맥의 8분의 1만 들고, attention 결과를 합치는 통신이 층마다 하나 더 붙는다.",
   },
   {
     label: "Qwen3.6-35B-A3B · 장마다 복제본",
@@ -58,7 +58,7 @@ const PLACEMENTS: readonly Placement[] = [
     pieces: ["A", "B", "C", "D", "E", "F", "G", "H"],
     colors: HEAD,
     total: "에이전트 8개가 2.75 GB씩",
-    note: "가중치 37.5 GB가 한 장에 들어가므로 아예 나누지 않습니다. 장마다 독립 복제본이 서로 다른 에이전트를 받고, 장 사이 통신이 없습니다.",
+    note: "가중치 37.5 GB가 한 장에 들어가므로 아예 나누지 않는다. 장마다 독립 복제본이 서로 다른 에이전트를 받고, 장 사이 통신이 없다.",
   },
 ];
 
@@ -78,9 +78,9 @@ export default function KvPlacementViz() {
   return (
     <VizFrame
       eyebrow="KV placement on 8 GPUs"
-      title="같은 에이전트의 기록이 장마다 몇 GB씩 놓이는지 봅니다"
-      description="막대 하나가 GPU 한 장입니다. 높이는 128K 에이전트 하나 때문에 그 장이 쓰는 GB이고, 위의 글자는 그 장이 가진 조각입니다."
-      note="BF16 KV 기준의 논리 크기입니다. block 빈칸과 엔진 작업 공간은 넣지 않았습니다."
+      title="같은 에이전트의 기록이 장마다 몇 GB씩 놓이는지 보자"
+      description="막대 하나가 GPU 한 장이다. 높이는 128K 에이전트 하나 때문에 그 장이 쓰는 GB이고, 위의 글자는 그 장이 가진 조각이다."
+      note="BF16 KV 기준의 논리 크기다. block 빈칸과 엔진 작업 공간은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

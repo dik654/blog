@@ -19,10 +19,10 @@ const CACHE: readonly (readonly number[])[] = [
 ];
 
 const NOTES = [
-  "token 0~7이 slot 0~7을 채웠습니다. 칸이 8개뿐이므로 다음 token부터는 무언가를 덮어야 합니다.",
-  "고리 버퍼는 token p를 slot p mod 8에 씁니다. 8과 9가 slot 0·1의 token 0·1을 지웁니다. 처음 token이 사라지는 순간이 StreamingLLM 논문이 window attention의 perplexity가 치솟는다고 보고한 지점입니다.",
-  "StreamingLLM은 slot 0~3의 token 0~3을 sink로 고정하고 나머지 4칸만 돌립니다. token p(≥ 4)는 slot 4 + (p − 4) mod 4에 들어가 8·9가 4·5를 지웁니다.",
-  "남은 token은 0, 1, 2, 3, 6, 7, 8, 9입니다. 원래 위치 대신 cache 안 순서 0~7을 위치로 붙여 RoPE를 다시 돌립니다. 그래서 key를 회전 전 값으로 저장해야 합니다.",
+  "token 0~7이 slot 0~7을 채웠다. 칸이 8개뿐이므로 다음 token부터는 무언가를 덮어야 한다.",
+  "고리 버퍼는 token p를 slot p mod 8에 쓴다. 8과 9가 slot 0·1의 token 0·1을 지운다. 처음 token이 사라지는 이 순간이 StreamingLLM 논문이 window attention의 perplexity가 치솟는다고 보고한 지점이다.",
+  "StreamingLLM은 slot 0~3의 token 0~3을 sink로 고정하고 나머지 4칸만 돌린다. token p(≥ 4)는 slot 4 + (p − 4) mod 4에 들어가 8·9가 4·5를 지운다.",
+  "남은 token은 0, 1, 2, 3, 6, 7, 8, 9다. 원래 위치 대신 cache 안 순서 0~7을 위치로 붙여 RoPE를 다시 돌리므로, key는 회전 전 값으로 저장해야 한다.",
 ] as const;
 
 export default function SinkRingViz() {
@@ -35,9 +35,9 @@ export default function SinkRingViz() {
   return (
     <VizFrame
       eyebrow="Rolling KV cache · attention sink"
-      title="고리 버퍼는 가장 오래된 처음 token부터 덮고, StreamingLLM은 그 네 칸을 남깁니다"
-      description="칸 8개가 한 층의 cache입니다. 칸 안의 수는 원래 token 위치, 칸 아래 수는 attention에 쓰는 위치입니다. 주황 테두리는 sink로 고정한 칸입니다."
-      note="칸 8개와 sink 4개는 논문 Figure 4의 작은 예를 따랐습니다. 실제 실험은 4 + 1020, 4 + 2044처럼 수천 칸입니다."
+      title="고리 버퍼는 가장 오래된 처음 token부터 덮고, StreamingLLM은 그 네 칸을 남긴다"
+      description="칸 8개가 한 층의 cache다. 칸 안의 수는 원래 token 위치, 칸 아래 수는 attention에 쓰는 위치다. 주황 테두리는 sink로 고정한 칸이다."
+      note="칸 8개와 sink 4개는 논문 Figure 4의 작은 예를 따랐다. 실제 실험은 4 + 1020, 4 + 2044처럼 수천 칸이다."
     >
       <div
         id={scenes.playbackId}

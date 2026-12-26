@@ -25,7 +25,7 @@ const SCENES: readonly Scene[] = [
     call: "encode 후 cache에 P 등록",
     entries: [{ hash: "P", refs: ["R1"] }, null, null],
     freeable: [],
-    note: "cache에 P가 없어 R1이 사진을 encode했습니다. P 항목에는 이 결과를 지금 쓰는 요청 ID 집합 {R1}이 붙습니다.",
+    note: "cache에 P가 없어 R1이 사진을 encode했다. P 항목에는 이 결과를 지금 쓰는 요청 ID 집합 {R1}이 붙는다.",
   },
   {
     label: "R2가 같은 P를 찾음",
@@ -33,7 +33,7 @@ const SCENES: readonly Scene[] = [
     call: "check_and_update_cache → True",
     entries: [{ hash: "P", refs: ["R1", "R2"] }, null, null],
     freeable: [],
-    note: "P가 있으므로 R2를 집합에 넣고 True를 돌려줍니다. R2는 encoder를 돌리지 않습니다.",
+    note: "P가 있으므로 R2를 집합에 넣고 True를 돌려준다. R2는 encoder를 돌리지 않는다.",
   },
   {
     label: "R1이 사진 구간을 지남",
@@ -41,7 +41,7 @@ const SCENES: readonly Scene[] = [
     call: "free_encoder_input(R1)",
     entries: [{ hash: "P", refs: ["R2"] }, null, null],
     freeable: [],
-    note: "R1이 계산을 마친 위치가 사진 구간 끝 1,385에 이르면 사진 자리 16–1,384의 KV가 다 써진 것이라 R1은 embedding이 더 필요 없습니다. 집합에서 R1만 지웁니다.",
+    note: "R1이 계산을 마친 위치가 사진 구간 끝 1,385에 이르면 사진 자리 16–1,384의 KV가 다 써진 것이라 R1은 embedding이 더 필요 없다. 집합에서 R1만 지운다.",
   },
   {
     label: "R2도 지남: 지우지 않고 대기",
@@ -49,7 +49,7 @@ const SCENES: readonly Scene[] = [
     call: "free_encoder_input(R2)",
     entries: [{ hash: "P", refs: [] }, null, null],
     freeable: ["P"],
-    note: "마지막 참조가 사라져도 P를 바로 버리지 않고 freeable 목록 끝에 넣습니다. 자리가 남아 있는 동안 P의 embedding은 cache에 그대로 있습니다.",
+    note: "마지막 참조가 사라져도 P를 바로 버리지 않고 freeable 목록 끝에 넣는다. 자리가 남아 있는 동안 P의 embedding은 cache에 그대로 있다.",
   },
   {
     label: "다섯째 요청이 P를 보냄",
@@ -57,7 +57,7 @@ const SCENES: readonly Scene[] = [
     call: "check_and_update_cache → True",
     entries: [{ hash: "P", refs: ["다섯째"] }, null, null],
     freeable: [],
-    note: "R1과 R2가 끝난 뒤에도 P가 남아 있어 다시 씁니다. 집합이 비어 있던 항목이라 freeable 목록에서 먼저 빼낸 뒤 다섯째 요청을 넣습니다.",
+    note: "R1과 R2가 끝난 뒤에도 P가 남아 있어 다시 쓴다. 집합이 비어 있던 항목이라 freeable 목록에서 먼저 빼낸 뒤 다섯째 요청을 넣는다.",
   },
   {
     label: "자리가 모자랄 때 (가정)",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     entries: [{ hash: "P", refs: ["다섯째"] }, { hash: "Q", refs: [], evicted: true }, { hash: "S", refs: [] }],
     freeable: ["Q", "S"],
     incoming: "V",
-    note: "(가정) 참조가 0인 Q와 S가 이 순서로 freeable에 들어가 있고, 새 사진 V를 넣기에 빈 자리가 모자라다고 둡니다. 참조가 0인 항목을 오래된 순서로 지우므로 Q가 먼저 나갑니다. 지금 쓰는 요청이 있는 P는 지우지 않습니다.",
+    note: "(가정) 참조가 0인 Q와 S가 이 순서로 freeable에 들어가 있고, 새 사진 V를 넣기에 빈 자리가 모자라다고 둔다. 참조가 0인 항목을 오래된 순서로 지우므로 Q가 먼저 나간다. 지금 쓰는 요청이 있는 P는 지우지 않는다.",
   },
 ];
 
@@ -84,9 +84,9 @@ export default function EncoderCacheRefViz() {
   return (
     <SceneShell
       eyebrow="encoder cache 참조"
-      title="마지막 참조가 사라져도 P는 freeable 목록에서 다음 요청을 기다립니다"
-      description="한 줄이 encoder cache의 항목 하나(사진의 mm hash)이고, 파란 칩은 그 결과를 지금 쓰는 요청입니다. 아래 줄의 freeable 목록은 참조가 0이 된 항목이 들어간 순서이며 왼쪽이 먼저 들어간 것입니다."
-      note="R1·R2·사진 P와 1,385는 본문 7–8절의 사례입니다. 마지막 장면의 Q·S·V와 자리 부족은 설명용 가정입니다."
+      title="마지막 참조가 사라져도 P는 freeable 목록에서 다음 요청을 기다린다"
+      description="한 줄이 encoder cache의 항목 하나(사진의 mm hash)이고, 파란 칩은 그 결과를 지금 쓰는 요청이다. 아래 줄의 freeable 목록은 참조가 0이 된 항목이 들어간 순서이며 왼쪽이 먼저 들어간 것이다."
+      note="R1·R2·사진 P와 1,385는 본문 7–8절의 사례다. 마지막 장면의 Q·S·V와 자리 부족은 설명용 가정이다."
       ariaLabel="encoder cache 항목의 참조 요청 집합과 freeable 목록이 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

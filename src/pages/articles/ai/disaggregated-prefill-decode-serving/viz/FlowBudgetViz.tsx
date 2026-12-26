@@ -15,17 +15,17 @@ const seg = (start: (k: number) => number, width: number) =>
   Array.from({ length: 10 }, (_, k) => ({ from: start(k), to: Math.min(start(k) + width, 1000) })).filter((s) => s.from < 1000);
 
 const SCENES = [
-  { label: "25 Gbit/s 통로", summary: "유입 42.95 > 25 Gbit/s", arrivals: Array.from({ length: 10 }, (_, k) => k * 100), segs: seg((k) => k * SLOW, SLOW), caption: "1초 끝: 도착 10건 · 완료 5건 · 6번째 복사 중", color: "#dc2626", note: "한 건에 171.8 ms가 걸리는데 다음 요청은 100 ms마다 옵니다. 1초에 약 5.8건만 처리되어 나머지가 쌓이므로 이 흐름을 계속 처리할 수 없습니다." },
-  { label: "400 Gbit/s(50 GB/s) 통로", summary: "유입 42.95 < 400 Gbit/s", arrivals: Array.from({ length: 10 }, (_, k) => k * 100), segs: seg((k) => k * 100, FAST), caption: "한 건 10.74 ms · 다음 도착 전에 끝남", color: "#16a34a", note: "고르게 온다면 한 건이 끝나고 다음 도착까지 통로가 비어 있습니다. 400 Gbit/s는 프로토콜·공유·혼잡에 따른 감소를 뺀 이상화 값입니다." },
-  { label: "같은 통로에 한꺼번에 몰리면", summary: "평균은 같아도 마지막 107.4 ms", arrivals: [0], segs: seg((k) => k * FAST, FAST), caption: "10건 동시 도착: 10 × 10.74 = 107.4 ms", color: "#d97706", note: "초당 평균 흐름은 앞 장면과 같아 통로 아래입니다. 그래도 몰린 요청은 앞 요청이 끝나기를 기다리므로 지연이 길어질 수 있습니다. 평균 흐름이 통로 아래라는 것은 필요 조건일 뿐입니다." },
+  { label: "25 Gbit/s 통로", summary: "유입 42.95 > 25 Gbit/s", arrivals: Array.from({ length: 10 }, (_, k) => k * 100), segs: seg((k) => k * SLOW, SLOW), caption: "1초 끝: 도착 10건 · 완료 5건 · 6번째 복사 중", color: "#dc2626", note: "한 건에 171.8 ms가 걸리는데 다음 요청은 100 ms마다 온다. 1초에 약 5.8건만 처리되어 나머지가 쌓이므로 이 흐름을 계속 처리할 수 없다." },
+  { label: "400 Gbit/s(50 GB/s) 통로", summary: "유입 42.95 < 400 Gbit/s", arrivals: Array.from({ length: 10 }, (_, k) => k * 100), segs: seg((k) => k * 100, FAST), caption: "한 건 10.74 ms · 다음 도착 전에 끝남", color: "#16a34a", note: "고르게 온다면 한 건이 끝나고 다음 도착까지 통로가 비어 있다. 400 Gbit/s는 프로토콜·공유·혼잡에 따른 감소를 뺀 이상화 값이다." },
+  { label: "같은 통로에 한꺼번에 몰리면", summary: "평균은 같아도 마지막 107.4 ms", arrivals: [0], segs: seg((k) => k * FAST, FAST), caption: "10건 동시 도착: 10 × 10.74 = 107.4 ms", color: "#d97706", note: "초당 평균 흐름은 앞 장면과 같아 통로 아래다. 그래도 몰린 요청은 앞 요청이 끝나기를 기다리므로 지연이 길어질 수 있다. 평균 흐름이 통로 아래라는 것은 필요 조건일 뿐이다." },
 ] as const;
 
 export default function FlowBudgetViz() {
   return (
     <SceneShell
       eyebrow="(가정) 초당 10요청 × 512MiB"
-      title="한 요청의 시간과 초당 흐름은 다른 질문입니다"
-      description="가로축은 1초입니다. 눈금은 요청 도착(100 ms 간격, 가정), 막대는 복사 구간이고 색이 바뀌는 곳이 요청의 경계입니다. 통로 하나가 한 건씩 순서대로 옮긴다고 가정했습니다."
+      title="한 요청의 시간과 초당 흐름은 다른 질문이다"
+      description="가로축은 1초다. 눈금은 요청 도착(100 ms 간격, 가정), 막대는 복사 구간이고 색이 바뀌는 곳이 요청의 경계다. 통로 하나가 한 건씩 순서대로 옮긴다고 가정했다."
       ariaLabel="통로 속도와 요청 도착 간격에 따른 복사 대기"
       scenes={SCENES}
       render={(active) => {
