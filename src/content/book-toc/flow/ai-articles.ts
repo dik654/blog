@@ -96,4 +96,10 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "generalization" },
     ],
   },
+  "math-vectors-inner-products": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "vectors" }, { target: "norm" }, { target: "dot-product" }, { target: "projection" }, { target: "cauchy-schwarz" }, { target: "source" }, { target: "applications" }, { target: "boundaries" }],
+  },
+  "math-matrices-svd": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "matrix-map" }, { target: "multiplication" }, { target: "rank-basis" }, { target: "svd" }, { target: "svd-shapes" }, { target: "low-rank" }, { target: "source-paper" }, { target: "source-code" }, { target: "applications" }, { target: "boundaries" }],
+  },
 };

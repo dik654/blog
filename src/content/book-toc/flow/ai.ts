@@ -10,6 +10,7 @@ import { TOKEN_TO_NEXT_TOKEN_FLOW_SHORT } from "./ai/chapter-token-to-next-token
 import { WORD_VECTORS_FLOW_SHORT } from "./ai/chapter-word-vectors.shorts.ts";
 import { THEORY_WHY_FLOW_SHORT } from "./ai/part-theory-why.shorts.ts";
 import { LEARNING_LOOP_FLOW_SHORT } from "./ai/chapter-learning-loop.shorts.ts";
+import { LINEAR_ALGEBRA_FLOW_SHORT } from "./ai/chapter-linear-algebra.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -105,6 +106,16 @@ const entries: readonly BookFlowEntry[] = [
       { target: "deep-learning-overview", position: { input: "스위치 둘", label: "표현", output: "답 0 또는 1" } },
       { target: "supervised-learning-loop", position: { input: "예측과 정답", label: "학습", output: "고친 값" } },
       { target: "train-validation-test", position: { input: "새 자료", label: "평가", output: "오답률" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "linear-algebra",
+    spec: LINEAR_ALGEBRA_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "math-vectors-inner-products", position: { input: "숫자 묶음", label: "길이·내적", output: "길이 5, 가로 (3,0)" } },
+      { target: "math-matrices-svd", position: { input: "벡터와 규칙", label: "행렬·SVD", output: "(10,8), 방향별 배율" } },
     ],
   },
 ];

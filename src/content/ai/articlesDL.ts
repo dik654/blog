@@ -163,7 +163,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "black-box",
-    "title": "2 · 좌표 두 개를 넣고 질문에 맞는 값을 받는다"
+    "title": "2 · 좌표 두 개를 넣으면 질문에 맞는 값이 나온다"
   },
   {
     "id": "case",
@@ -199,7 +199,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "source",
-    "title": "11 · 실제 교재의 투영식과 PyTorch의 분모에 같은 숫자를 넣는다"
+    "title": "11 · 실제 교재의 투영식과 PyTorch의 분모에 같은 숫자를 넣어 본다"
   },
   {
     "id": "applications",
@@ -223,7 +223,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "black-box",
-    "title": "2 · 입력의 순서와 두 출력 규칙을 먼저 고정한다"
+    "title": "2 · 먼저 고정할 것: 입력의 순서와 두 출력 규칙"
   },
   {
     "id": "case",
@@ -255,7 +255,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "svd",
-    "title": "10 · 같은 입력을 기준 변경, 배율 적용, 출력 합성으로 추적한다"
+    "title": "10 · 기준 변경, 배율 적용, 출력 합성: 같은 입력이 지나는 세 번의 계산"
   },
   {
     "id": "svd-shapes",
@@ -279,7 +279,7 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "boundaries",
-    "title": "16 · 크기, 독립 방향, 사용 목적을 각각 확인한다"
+    "title": "16 · 크기, 독립 방향, 사용 목적 중 무엇을 따로 확인해야 할까?"
   }
 ],
     component: () => import("@/pages/articles/ai/math-matrices-svd"),

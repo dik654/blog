@@ -50,7 +50,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Scalar",
     definition:
-      "크기 하나로 나타내는 수입니다. Vector를 늘리거나 줄이는 배율과 loss·learning rate 같은 단일 값에 사용합니다.",
+      "크기 하나로 나타내는 수다. Vector를 늘리거나 줄이는 배율과 loss·learning rate 같은 단일 값에 사용한다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#vectors",
   },
   "coordinate-vector": {
@@ -58,7 +58,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Coordinate vector",
     definition:
-      "순서가 있는 여러 수를 하나의 대상으로 묶어 방향·위치·feature를 나타낸 것입니다.",
+      "순서가 있는 여러 수를 하나의 대상으로 묶어 방향·위치·feature를 나타낸 것이다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#vectors",
   },
   "euclidean-norm": {
@@ -66,7 +66,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Euclidean norm",
     definition:
-      "Vector 각 성분의 제곱합에 제곱근을 취해 원점에서의 길이를 재는 함수입니다.",
+      "Vector 각 성분의 제곱합에 제곱근을 취해 원점에서의 길이를 재는 함수다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#norm",
   },
   "dot-product": {
@@ -74,7 +74,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Dot product · inner product",
     definition:
-      "두 vector의 같은 위치 성분을 곱해 더함으로써 한 vector가 다른 방향으로 얼마나 놓였는지 scalar로 측정합니다.",
+      "두 vector의 같은 위치 성분을 곱해 더함으로써 한 vector가 다른 방향으로 얼마나 놓였는지 scalar로 측정한다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#dot-product",
   },
   "vector-projection": {
@@ -82,7 +82,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Vector projection",
     definition:
-      "한 vector에서 기준 방향과 평행한 성분만 떼어 낸 것으로, dot product를 방향별 기여로 해석하게 합니다.",
+      "한 vector에서 기준 방향과 평행한 성분만 떼어 낸 것으로, dot product를 방향별 기여로 해석하게 한다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#projection",
   },
   "cauchy-schwarz": {
@@ -91,7 +91,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Cauchy–Schwarz inequality",
     definition:
-      "실수 벡터의 내적 절댓값은 두 유클리드 길이의 곱을 넘지 않습니다. 두 벡터가 선형 종속일 때 등호가 성립하며 한쪽이 0인 경우도 포함합니다. 둘 다 0이 아니면 같은 직선 위의 같은 방향 또는 반대 방향입니다.",
+      "실수 벡터의 내적 절댓값은 두 유클리드 길이의 곱을 넘지 않는다. 두 벡터가 선형 종속일 때 등호가 성립하며 한쪽이 0인 경우도 포함한다. 둘 다 0이 아니면 같은 직선 위의 같은 방향 또는 반대 방향이다.",
     canonicalHref: "/cs/ai/math-vectors-inner-products#cauchy-schwarz",
   },
   "linear-map-matrix": {
@@ -99,7 +99,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Matrix · linear map",
     definition:
-      "Input vector의 좌표를 row별 dot product로 섞어 output vector를 만드는 linear transformation과 그 계수를 행·열로 배열한 표현입니다.",
+      "Input vector의 좌표를 row별 dot product로 섞어 output vector를 만드는 linear transformation과 그 계수를 행·열로 배열한 표현이다.",
     canonicalHref: "/cs/ai/math-matrices-svd#matrix-map",
   },
   "matrix-multiplication": {
@@ -107,7 +107,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Matrix multiplication",
     definition:
-      "첫 linear map의 output을 다음 linear map의 input으로 넘기는 함수 합성을 row–column dot product로 계산하는 연산입니다.",
+      "첫 linear map의 output을 다음 linear map의 input으로 넘기는 함수 합성을 row–column dot product로 계산하는 연산이다.",
     canonicalHref: "/cs/ai/math-matrices-svd#multiplication",
   },
   "matrix-rank": {
@@ -115,7 +115,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Matrix rank",
     definition:
-      "Matrix의 column 또는 row가 펼치는 독립 방향의 수이며, linear map의 output이 실제로 움직일 수 있는 부분공간의 dimension입니다.",
+      "Matrix의 column 또는 row가 펼치는 독립 방향의 수이며, linear map의 output이 실제로 움직일 수 있는 부분공간의 dimension이다.",
     canonicalHref: "/cs/ai/math-matrices-svd#rank-basis",
   },
   "orthonormal-basis": {
@@ -123,7 +123,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Orthonormal basis",
     definition:
-      "주어진 공간을 펼치는 벡터들 중 서로의 내적이 0이고 각 길이가 1인 기저입니다. 그 공간의 벡터를 각 기저와의 내적을 계수로 삼아 표현할 수 있습니다.",
+      "주어진 공간을 펼치는 벡터들 중 서로의 내적이 0이고 각 길이가 1인 기저다. 그 공간의 벡터를 각 기저와의 내적을 계수로 삼아 표현할 수 있다.",
     canonicalHref: "/cs/ai/math-matrices-svd#rank-basis",
   },
   "singular-value-decomposition": {
@@ -132,7 +132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Singular value decomposition · SVD",
     definition:
-      "실수 행렬을 입력의 직교 방향, 음이 아닌 특잇값, 출력의 직교 방향으로 분해한 A=UΣVᵀ 표현입니다. 전체 분해와 축소 분해의 행렬 크기를 구별하며 같은 특잇값의 방향과 부호가 유일하다고 보장하지 않습니다.",
+      "실수 행렬을 입력의 직교 방향, 음이 아닌 특잇값, 출력의 직교 방향으로 분해한 A=UΣVᵀ 표현이다. 전체 분해와 축소 분해의 행렬 크기를 구별하며 같은 특잇값의 방향과 부호가 유일하다고 보장하지 않는다.",
     canonicalHref: "/cs/ai/math-matrices-svd#svd",
   },
   "frobenius-norm": {
@@ -140,7 +140,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Frobenius norm",
     definition:
-      "Matrix의 모든 entry를 하나의 긴 vector처럼 보고 제곱합의 제곱근으로 전체 크기나 reconstruction error를 재는 norm입니다.",
+      "Matrix의 모든 entry를 하나의 긴 vector처럼 보고 제곱합의 제곱근으로 전체 크기나 reconstruction error를 재는 norm이다.",
     canonicalHref: "/cs/ai/math-matrices-svd#low-rank",
   },
   "low-rank-approximation": {
@@ -149,7 +149,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Low-rank approximation",
     definition:
-      "행렬을 더 낮은 계수의 행렬로 근사하는 방법입니다. 작은 두 인자의 저장량이 원래 원소 수보다 적을 때 저장 이득이 있으며 오차의 크기는 선택한 노름으로 평가합니다. 작은 재구성 오차만으로 과제 정보의 보존을 보장하지 않습니다.",
+      "행렬을 더 낮은 계수의 행렬로 근사하는 방법이다. 작은 두 인자의 저장량이 원래 원소 수보다 적을 때 저장 이득이 있으며 오차의 크기는 선택한 노름으로 평가한다. 작은 재구성 오차만으로 과제 정보의 보존을 보장하지 않는다.",
     canonicalHref: "/cs/ai/math-matrices-svd#low-rank",
   },
   "eckart-young-theorem": {
@@ -158,7 +158,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Eckart–Young theorem",
     definition:
-      "0≤k≤min(m,n)인 정수 k에 대해 큰 특잇값 k개까지 남긴 절단 SVD가 rank≤k인 m×n 실수 행렬 중 스펙트럴 노름과 프로베니우스 노름 오차를 각각 최소화한다는 정리입니다. 최적 행렬이 유일할 필요는 없습니다.",
+      "0≤k≤min(m,n)인 정수 k에 대해 큰 특잇값 k개까지 남긴 절단 SVD가 rank≤k인 m×n 실수 행렬 중 스펙트럴 노름과 프로베니우스 노름 오차를 각각 최소화한다는 정리다. 최적 행렬이 유일할 필요는 없다.",
     canonicalHref: "/cs/ai/math-matrices-svd#low-rank",
   },
   "radian-measure": {
@@ -52229,7 +52229,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "Weight·bias gradient와 앞 layer input gradient를 만들어 network reverse flow를 이어갑니다.",
   },
-  { from: "matrix-multiplication", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "Row–column reduction의 수학 의미를 output thread에 배치합니다." },
+  { from: "matrix-multiplication", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "Row–column reduction의 수학 의미를 output thread에 배치한다." },
   { from: "cuda-global-index", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "2D global row·column index가 output owner를 정합니다." },
   { from: "cuda-gemm-output-mapping", to: "cuda-gemm-tile-reuse-budget", relation: "optimizes", reason: "같은 계산의 반복 A·B global load를 block reuse로 줄입니다." },
   { from: "cuda-shared-scratchpad", to: "cuda-gemm-tile-reuse-budget", relation: "prerequisite", reason: "Block-local shared storage가 tile 재사용 범위를 제공합니다." },
@@ -54297,21 +54297,21 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lora-low-rank-update",
     relation: "prerequisite",
     reason:
-      "A와 B의 shape를 따라 BAx가 base output과 같은 dimension을 만드는 과정을 계산합니다.",
+      "A와 B의 shape를 따라 BAx가 base output과 같은 dimension을 만드는 과정을 계산한다.",
   },
   {
     from: "matrix-rank",
     to: "lora-low-rank-update",
     relation: "prerequisite",
     reason:
-      "곱 BA의 rank가 r을 넘지 못해 update 자유도가 제한되는 이유를 제공합니다.",
+      "곱 BA의 rank가 r을 넘지 못해 update 자유도가 제한되는 이유를 제공한다.",
   },
   {
     from: "low-rank-approximation",
     to: "lora-low-rank-update",
     relation: "contrasts",
     reason:
-      "고정 matrix를 SVD로 사후 근사하는 것과 training update 자체를 low-rank로 parameterize하는 것을 구분합니다.",
+      "고정 matrix를 SVD로 사후 근사하는 것과 training update 자체를 low-rank로 parameterize하는 것을 구분한다.",
   },
   {
     from: "lora-trainable-scope-contract",
@@ -54656,7 +54656,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-distillation-alignment",
     relation: "prerequisite",
     reason:
-      "Student hidden dimension을 teacher dimension으로 projection하고 aligned tensor difference를 계산합니다.",
+      "Student hidden dimension을 teacher dimension으로 projection하고 aligned tensor difference를 계산한다.",
   },
   {
     from: "distillation-signal-interface",
@@ -54803,7 +54803,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pruning-mask-sparsity",
     relation: "prerequisite",
     reason:
-      "남은 수·전체 수와 0에서 1 사이의 density·sparsity 비율을 계산합니다.",
+      "남은 수·전체 수와 0에서 1 사이의 density·sparsity 비율을 계산한다.",
   },
   {
     from: "pruning-mask-sparsity",
@@ -54864,7 +54864,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "structured-pruning-shape-propagation",
     relation: "prerequisite",
     reason:
-      "Input·output dimension을 바꿀 때 연속된 weight matrix shape와 주된 dense 계산량 변화를 추적합니다.",
+      "Input·output dimension을 바꿀 때 연속된 weight matrix shape와 주된 dense 계산량 변화를 추적한다.",
   },
   {
     from: "pruning-mask-sparsity",
@@ -54906,7 +54906,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sparsegpt-layer-reconstruction",
     relation: "prerequisite",
     reason:
-      "Calibration activation과 original/pruned weight의 두 layer output을 계산해 Frobenius error를 비교합니다.",
+      "Calibration activation과 original/pruned weight의 두 layer output을 계산해 Frobenius error를 비교한다.",
   },
   {
     from: "llm-pruning-calibration-coverage",
@@ -54990,7 +54990,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "affine-uniform-quantizer",
     relation: "prerequisite",
     reason:
-      "실수 값·scale·zero-point·code를 하나씩 대입해 quantize와 dequantize를 계산합니다.",
+      "실수 값·scale·zero-point·code를 하나씩 대입해 quantize와 dequantize를 계산한다.",
   },
   {
     from: "affine-uniform-quantizer",
@@ -55046,7 +55046,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantized-layer-output-reconstruction",
     relation: "prerequisite",
     reason:
-      "Calibration activation X와 float/quantized weight matrix의 두 output을 계산해 비교합니다.",
+      "Calibration activation X와 float/quantized weight matrix의 두 output을 계산해 비교한다.",
   },
   {
     from: "ptq-calibration-coverage",
@@ -55419,7 +55419,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "linear-map-matrix",
     to: "vit-patch-sequence-contract",
     relation: "produces",
-    reason: "각 patch vector를 shared D-dimensional embedding으로 투영합니다.",
+    reason: "각 patch vector를 shared D-dimensional embedding으로 투영한다.",
   },
   {
     from: "vit-patch-sequence-contract",
@@ -55800,13 +55800,13 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "euclidean-norm",
     to: "normalized-embedding-cosine",
     relation: "prerequisite",
-    reason: "두 embedding의 길이를 1로 맞추는 normalization을 정의합니다.",
+    reason: "두 embedding의 길이를 1로 맞추는 normalization을 정의한다.",
   },
   {
     from: "dot-product",
     to: "normalized-embedding-cosine",
     relation: "prerequisite",
-    reason: "Unit embedding의 cosine similarity를 inner product로 계산합니다.",
+    reason: "Unit embedding의 cosine similarity를 inner product로 계산한다.",
   },
   {
     from: "projection-head-boundary",
@@ -56088,85 +56088,85 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "linear-map-matrix",
     relation: "prerequisite",
     reason:
-      "Matrix가 읽는 input과 만드는 output을 coordinate vector로 나타냅니다.",
+      "Matrix가 읽는 input과 만드는 output을 coordinate vector로 나타낸다.",
   },
   {
     from: "dot-product",
     to: "linear-map-matrix",
     relation: "prerequisite",
     reason:
-      "Matrix의 각 row가 input vector와 dot product해 output coordinate 하나를 만듭니다.",
+      "Matrix의 각 row가 input vector와 dot product해 output coordinate 하나를 만든다.",
   },
   {
     from: "linear-map-matrix",
     to: "matrix-multiplication",
     relation: "produces",
-    reason: "두 linear map의 순차 적용을 matrix product 하나로 합성합니다.",
+    reason: "두 linear map의 순차 적용을 matrix product 하나로 합성한다.",
   },
   {
     from: "linear-map-matrix",
     to: "matrix-rank",
     relation: "produces",
-    reason: "Linear map이 output에서 펼칠 수 있는 독립 방향의 수를 측정합니다.",
+    reason: "Linear map이 output에서 펼칠 수 있는 독립 방향의 수를 측정한다.",
   },
   {
     from: "dot-product",
     to: "orthonormal-basis",
     relation: "prerequisite",
-    reason: "서로 다른 basis vector의 직교성을 dot product 0으로 확인합니다.",
+    reason: "서로 다른 basis vector의 직교성을 dot product 0으로 확인한다.",
   },
   {
     from: "euclidean-norm",
     to: "orthonormal-basis",
     relation: "prerequisite",
-    reason: "각 basis vector의 길이를 1로 정규화합니다.",
+    reason: "각 basis vector의 길이를 1로 정규화한다.",
   },
   {
     from: "euclidean-norm",
     to: "frobenius-norm",
     relation: "extends",
     reason:
-      "Matrix entry 전체를 한 vector처럼 펼쳐 같은 제곱합 길이를 계산합니다.",
+      "Matrix entry 전체를 한 vector처럼 펼쳐 같은 제곱합 길이를 계산한다.",
   },
   {
     from: "matrix-rank",
     to: "singular-value-decomposition",
     relation: "prerequisite",
-    reason: "Nonzero singular value 수가 matrix의 rank와 대응합니다.",
+    reason: "Nonzero singular value 수가 matrix의 rank와 대응한다.",
   },
   {
     from: "orthonormal-basis",
     to: "singular-value-decomposition",
     relation: "prerequisite",
     reason:
-      "Input과 output 공간의 singular directions를 서로 직교하는 unit vectors로 배치합니다.",
+      "Input과 output 공간의 singular directions를 서로 직교하는 unit vectors로 배치한다.",
   },
   {
     from: "singular-value-decomposition",
     to: "low-rank-approximation",
     relation: "produces",
     reason:
-      "Singular value가 큰 rank-one component부터 일부만 남겨 rank budget을 줄입니다.",
+      "Singular value가 큰 rank-one component부터 일부만 남겨 rank budget을 줄인다.",
   },
   {
     from: "frobenius-norm",
     to: "eckart-young-theorem",
     relation: "prerequisite",
     reason:
-      "전체 entry reconstruction error를 비교하는 기준 norm 중 하나입니다.",
+      "전체 entry reconstruction error를 비교하는 기준 norm 중 하나다.",
   },
   {
     from: "low-rank-approximation",
     to: "eckart-young-theorem",
     relation: "constrains",
     reason:
-      "rank≤k인 후보 집합에서 절단 SVD가 선택한 두 노름의 오차를 최소화한다는 최적성의 범위를 정합니다.",
+      "rank≤k인 후보 집합에서 절단 SVD가 선택한 두 노름의 오차를 최소화한다는 최적성의 범위를 정한다.",
   },
   {
     from: "scalar-quantity",
     to: "radian-measure",
     relation: "prerequisite",
-    reason: "호 길이와 반지름의 비를 하나의 회전량으로 계산합니다.",
+    reason: "호 길이와 반지름의 비를 하나의 회전량으로 계산한다.",
   },
   {
     from: "radian-measure",
@@ -56178,19 +56178,19 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "coordinate-vector",
     to: "unit-circle-trigonometry",
     relation: "prerequisite",
-    reason: "회전한 점을 가로·세로 두 좌표로 읽습니다.",
+    reason: "회전한 점을 가로·세로 두 좌표로 읽는다.",
   },
   {
     from: "coordinate-vector",
     to: "complex-number",
     relation: "prerequisite",
-    reason: "복소수 a+bi를 평면 좌표 (a,b)로 해석합니다.",
+    reason: "복소수 a+bi를 평면 좌표 (a,b)로 해석한다.",
   },
   {
     from: "euclidean-norm",
     to: "complex-number",
     relation: "prerequisite",
-    reason: "실수부와 허수부 좌표에서 복소수 magnitude를 계산합니다.",
+    reason: "실수부와 허수부 좌표에서 복소수 magnitude를 계산한다.",
   },
   {
     from: "exponentiation",
@@ -56787,7 +56787,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cnn-cross-correlation",
     relation: "prerequisite",
     reason:
-      "Local patch와 kernel의 대응 성분을 곱해 더해 output scalar 하나를 만듭니다.",
+      "Local patch와 kernel의 대응 성분을 곱해 더해 output scalar 하나를 만든다.",
   },
   {
     from: "image-tensor-layout",
@@ -58910,7 +58910,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "affine-annotation-transform",
     relation: "prerequisite",
     reason:
-      "Rotation·scale·shear를 matrix A로, translation을 vector t로 표현합니다.",
+      "Rotation·scale·shear를 matrix A로, translation을 vector t로 표현한다.",
   },
   {
     from: "augmentation-target-map",
@@ -59113,7 +59113,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "linear-autoencoder-pca",
     relation: "prerequisite",
     reason:
-      "Squared error의 optimal rank-k reconstruction이 leading singular subspace에 놓임을 연결합니다.",
+      "Squared error의 optimal rank-k reconstruction이 leading singular subspace에 놓임을 연결한다.",
   },
   {
     from: "undercomplete-bottleneck",
@@ -59307,7 +59307,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "spectral-normalization",
     relation: "prerequisite",
     reason:
-      "Largest singular value가 linear layer의 Euclidean operator norm을 제공합니다.",
+      "Largest singular value가 linear layer의 Euclidean operator norm을 제공한다.",
   },
   {
     from: "lipschitz-function-constraint",
@@ -59383,7 +59383,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "discrete-fourier-transform",
     relation: "prerequisite",
     reason:
-      "Signal vector가 각 complex rotation basis 방향에 놓인 coefficient를 계산합니다.",
+      "Signal vector가 각 complex rotation basis 방향에 놓인 coefficient를 계산한다.",
   },
   {
     from: "sampling-nyquist-boundary",
@@ -59458,43 +59458,43 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "coordinate-vector",
     relation: "prerequisite",
     reason:
-      "Vector는 scalar 성분을 순서 있게 묶고 scalar 배율로 크기를 바꿉니다.",
+      "Vector는 scalar 성분을 순서 있게 묶고 scalar 배율로 크기를 바꾼다.",
   },
   {
     from: "coordinate-vector",
     to: "euclidean-norm",
     relation: "produces",
-    reason: "Vector 성분의 제곱합으로 좌표 공간에서의 길이를 계산합니다.",
+    reason: "Vector 성분의 제곱합으로 좌표 공간에서의 길이를 계산한다.",
   },
   {
     from: "coordinate-vector",
     to: "dot-product",
     relation: "produces",
-    reason: "같은 좌표의 성분을 짝지어 방향의 일치 정도를 scalar로 줄입니다.",
+    reason: "같은 좌표의 성분을 짝지어 방향의 일치 정도를 scalar로 줄인다.",
   },
   {
     from: "dot-product",
     to: "vector-projection",
     relation: "produces",
-    reason: "Dot product가 기준 방향에 평행한 성분의 크기를 정합니다.",
+    reason: "Dot product가 기준 방향에 평행한 성분의 크기를 정한다.",
   },
   {
     from: "euclidean-norm",
     to: "vector-projection",
     relation: "prerequisite",
-    reason: "기준 vector의 길이 제곱으로 나눠 projection scale을 정규화합니다.",
+    reason: "기준 vector의 길이 제곱으로 나눠 projection scale을 정규화한다.",
   },
   {
     from: "dot-product",
     to: "cauchy-schwarz",
     relation: "prerequisite",
-    reason: "정리는 dot product로 측정한 정렬 정도의 상한을 줍니다.",
+    reason: "정리는 dot product로 측정한 정렬 정도의 상한을 준다.",
   },
   {
     from: "euclidean-norm",
     to: "cauchy-schwarz",
     relation: "constrains",
-    reason: "두 vector 길이의 곱이 dot product 절댓값의 상한입니다.",
+    reason: "두 vector 길이의 곱이 dot product 절댓값의 상한이다.",
   },
   {
     from: "function-domain-codomain",
@@ -59574,7 +59574,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gradient",
     relation: "prerequisite",
     reason:
-      "각 입력 좌표의 partial derivative를 같은 coordinate 순서의 vector로 묶습니다.",
+      "각 입력 좌표의 partial derivative를 같은 coordinate 순서의 vector로 묶는다.",
   },
   {
     from: "partial-derivative",
@@ -59600,7 +59600,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "jacobian-vector-product",
     relation: "prerequisite",
     reason:
-      "Input coordinate 순서와 맞춘 direction vector가 Jacobian의 열과 곱해집니다.",
+      "Input coordinate 순서와 맞춘 direction vector가 Jacobian의 열과 곱해진다.",
   },
   {
     from: "jacobian-vector-product",
@@ -59627,7 +59627,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dot-product",
     to: "directional-derivative",
     relation: "prerequisite",
-    reason: "Gradient가 지정한 방향에 놓인 성분을 scalar 변화율로 계산합니다.",
+    reason: "Gradient가 지정한 방향에 놓인 성분을 scalar 변화율로 계산한다.",
   },
   {
     from: "derivative",
@@ -59640,7 +59640,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "scalar-quantity",
     to: "exponentiation",
     relation: "prerequisite",
-    reason: "같은 scalar 배율을 반복해서 곱하고 결과를 scalar로 계산합니다.",
+    reason: "같은 scalar 배율을 반복해서 곱하고 결과를 scalar로 계산한다.",
   },
   {
     from: "exponentiation",
@@ -59946,7 +59946,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "coordinate-vector",
     to: "token-embedding",
     relation: "prerequisite",
-    reason: "Discrete token ID를 d_model coordinate vector로 바꿉니다.",
+    reason: "Discrete token ID를 d_model coordinate vector로 바꾼다.",
   },
   {
     from: "token-embedding",
@@ -60000,7 +60000,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bilinear-attention-score",
     relation: "prerequisite",
     reason:
-      "Learned transform을 사이에 둔 qᵀWk도 두 vector의 scalar compatibility를 계산합니다.",
+      "Learned transform을 사이에 둔 qᵀWk도 두 vector의 scalar compatibility를 계산한다.",
   },
   {
     from: "bilinear-attention-score",
@@ -60013,7 +60013,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dot-product",
     to: "scaled-dot-product-attention",
     relation: "prerequisite",
-    reason: "Query와 key 방향의 일치 정도를 score로 계산합니다.",
+    reason: "Query와 key 방향의 일치 정도를 score로 계산한다.",
   },
   {
     from: "variance",
@@ -60381,21 +60381,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "dot-product",
     to: "linear-score",
     relation: "prerequisite",
-    reason: "퍼셉트론의 wᵀx는 weight와 input의 dot product입니다.",
+    reason: "퍼셉트론의 wᵀx는 weight와 input의 dot product다.",
   },
   {
     from: "euclidean-norm",
     to: "classification-margin",
     relation: "prerequisite",
     reason:
-      "Weight를 unit norm으로 맞춰 signed score를 경계까지의 거리로 읽습니다.",
+      "Weight를 unit norm으로 맞춰 signed score를 경계까지의 거리로 읽는다.",
   },
   {
     from: "cauchy-schwarz",
     to: "perceptron-convergence",
     relation: "prerequisite",
     reason:
-      "정답 방향으로의 누적 전진량을 현재 weight의 전체 길이로 제한합니다.",
+      "정답 방향으로의 누적 전진량을 현재 weight의 전체 길이로 제한한다.",
   },
   {
     from: "feature-target",
@@ -60687,14 +60687,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "coordinate-vector",
     to: "affine-layer",
     relation: "prerequisite",
-    reason: "Layer input과 output을 coordinate vector로 읽습니다.",
+    reason: "Layer input과 output을 coordinate vector로 읽는다.",
   },
   {
     from: "dot-product",
     to: "affine-layer",
     relation: "prerequisite",
     reason:
-      "Output unit 하나는 input과 weight column의 dot product에 bias를 더해 만듭니다.",
+      "Output unit 하나는 input과 weight column의 dot product에 bias를 더해 만든다.",
   },
   {
     from: "affine-layer",
@@ -60838,7 +60838,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "coordinate-vector",
     to: "rnn-state-transition",
     relation: "prerequisite",
-    reason: "각 시점 input과 hidden state를 정해진 차원의 vector로 표현합니다.",
+    reason: "각 시점 input과 hidden state를 정해진 차원의 vector로 표현한다.",
   },
   {
     from: "affine-layer",
@@ -72326,7 +72326,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bulletproofs-inner-product-argument",
     relation: "prerequisite",
     reason:
-      "Vector coordinate products의 합이 claimed scalar라는 관계가 IPA의 축소 대상입니다.",
+      "Vector coordinate products의 합이 claimed scalar라는 관계가 IPA의 축소 대상이다.",
   },
   {
     from: "cyclic-subgroup-dlp",
@@ -78052,14 +78052,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mla-latent-kv-compression",
     relation: "prerequisite",
     reason:
-      "큰 K/V representation을 작은 latent dimension의 projection으로 표현하는 수학적 압축 기반을 제공합니다.",
+      "큰 K/V representation을 작은 latent dimension의 projection으로 표현하는 수학적 압축 기반을 제공한다.",
   },
   {
     from: "matrix-multiplication",
     to: "mla-latent-kv-compression",
     relation: "prerequisite",
     reason:
-      "Projection 곱의 결합 순서를 바꿔 query/value 쪽 weight absorption을 이해하는 연산 기반을 제공합니다.",
+      "Projection 곱의 결합 순서를 바꿔 query/value 쪽 weight absorption을 이해하는 연산 기반을 제공한다.",
   },
   {
     from: "bm25-lexical-ranking",
@@ -81182,7 +81182,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "low-rank-kv-bottleneck-rank-tradeoff",
     relation: "prerequisite",
     reason:
-      "큰 표현을 적은 latent directions 로 근사하는 일반 원리가 KV bottleneck 차원 선택의 수학적 기반입니다.",
+      "큰 표현을 적은 latent directions 로 근사하는 일반 원리가 KV bottleneck 차원 선택의 수학적 기반이다.",
   },
   {
     from: "mla-kv-down-up-projection",
@@ -81238,7 +81238,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mla-weight-absorption",
     relation: "prerequisite",
     reason:
-      "행렬곱의 결합 순서를 바꿔도 결과가 같다는 성질이 up-projection 을 다른 쪽으로 옮겨 접는 근거입니다.",
+      "행렬곱의 결합 순서를 바꿔도 결과가 같다는 성질이 up-projection 을 다른 쪽으로 옮겨 접는 근거다.",
   },
   {
     from: "mla-kv-down-up-projection",
@@ -81860,7 +81860,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "delta-rule-error-correction",
     relation: "prerequisite",
     reason:
-      "S_{t-1}(I−βkkᵀ)+βvkᵀ 를 S_{t-1}+β(v−S_{t-1}k)kᵀ 로 다시 쓰는 데 행렬곱의 분배·결합 성질이 쓰입니다.",
+      "S_{t-1}(I−βkkᵀ)+βvkᵀ 를 S_{t-1}+β(v−S_{t-1}k)kᵀ 로 다시 쓰는 데 행렬곱의 분배·결합 성질이 쓰인다.",
   },
   {
     from: "delta-rule-error-correction",
@@ -81895,7 +81895,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "recurrent-parallel-duality",
     relation: "prerequisite",
     reason:
-      "여러 step 을 한 번에 행렬곱으로 계산하는 parallel 형태가 duality 의 다른 한 축입니다.",
+      "여러 step 을 한 번에 행렬곱으로 계산하는 parallel 형태가 duality 의 다른 한 축이다.",
   },
   {
     from: "delta-rule-error-correction",
@@ -85191,7 +85191,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "high-dimensional-geometry-and-distance",
     relation: "prerequisite",
     reason:
-      "Euclidean distance는 두 점 차이 vector의 Euclidean norm이므로 norm 정의가 선행돼야 합니다.",
+      "Euclidean distance는 두 점 차이 vector의 Euclidean norm이므로 norm 정의가 선행돼야 한다.",
   },
   {
     from: "high-dimensional-geometry-and-distance",
@@ -85205,14 +85205,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "johnson-lindenstrauss-lemma",
     relation: "prerequisite",
     reason:
-      "JL이 쓰는 무작위 사영은 결국 무작위 행렬을 곱하는 matrix-vector 연산이라 행렬 곱 정의가 선행돼야 합니다.",
+      "JL이 쓰는 무작위 사영은 결국 무작위 행렬을 곱하는 matrix-vector 연산이라 행렬 곱 정의가 선행돼야 한다.",
   },
   {
     from: "matrix-rank",
     to: "intrinsic-dimension",
     relation: "extends",
     reason:
-      "Rank가 선형 부분공간의 자유도를 재는 것처럼, intrinsic dimension은 이 개념을 반드시 선형이지 않은 데이터·manifold로 일반화합니다.",
+      "Rank가 선형 부분공간의 자유도를 재는 것처럼, intrinsic dimension은 이 개념을 반드시 선형이지 않은 데이터·manifold로 일반화한다.",
   },
   {
     from: "johnson-lindenstrauss-lemma",
@@ -85233,7 +85233,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "latent-and-bottleneck-representation",
     relation: "prerequisite",
     reason:
-      "SVD의 rank-k 근사가 low-rank representation의 구체적 계산 방법을 제공합니다.",
+      "SVD의 rank-k 근사가 low-rank representation의 구체적 계산 방법을 제공한다.",
   },
   {
     from: "latent-and-bottleneck-representation",
@@ -85338,7 +85338,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tensor-shape-contract",
     relation: "extends",
     reason:
-      "행렬의 m×n shape 계약을 임의 축 개수를 가진 tensor의 broadcasting 규칙으로 확장합니다.",
+      "행렬의 m×n shape 계약을 임의 축 개수를 가진 tensor의 broadcasting 규칙으로 확장한다.",
   },
   {
     from: "tensor-shape-contract",
@@ -85373,7 +85373,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "numerical-stability",
     relation: "prerequisite",
     reason:
-      "여러 항을 더하는 합산·dot product 연산이 있어야 그 누적 과정에서 오차가 증폭되는 경우를 구체적으로 볼 수 있습니다.",
+      "여러 항을 더하는 합산·dot product 연산이 있어야 그 누적 과정에서 오차가 증폭되는 경우를 구체적으로 볼 수 있다.",
   },
   {
     from: "affine-uniform-quantizer",
@@ -92725,7 +92725,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "euclidean-norm",
     to: "quantum-amplitude-measurement",
     relation: "prerequisite",
-    reason: "상태의 정규화와 확률 합을 연결합니다.",
+    reason: "상태의 정규화와 확률 합을 연결한다.",
   },
   {
     from: "module-lwe-noisy-equations",
@@ -92820,14 +92820,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "directional-derivative",
     relation: "prerequisite",
     reason:
-      "단위 방향의 내적 상한으로 가장 큰 방향미분이 기울기의 유클리드 길이임을 설명합니다.",
+      "단위 방향의 내적 상한으로 가장 큰 방향미분이 기울기의 유클리드 길이임을 설명한다.",
   },
   {
     from: "cauchy-schwarz",
     to: "descent-lemma",
     relation: "prerequisite",
     reason:
-      "경로 적분에서 기울기 차이와 이동의 내적을 두 길이의 곱으로 제한하여 L‖d‖²/2를 유도합니다.",
+      "경로 적분에서 기울기 차이와 이동의 내적을 두 길이의 곱으로 제한하여 L‖d‖²/2를 유도한다.",
   },
   {
     from: "expectation",
@@ -98736,7 +98736,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "bell-state-construction", to: "no-cloning-theorem", relation: "contrasts", reason: "복사기가 중첩을 만나면 복사본 대신 벨 상태를 만들었다는 점에서 얽힘이 복제 실패의 모습으로 나타납니다." },
   { from: "no-cloning-theorem", to: "quantum-teleportation", relation: "constrains", reason: "복제가 안 되므로 상태는 복사가 아니라 원본을 지우며 옮겨야 하고 그 방법이 텔레포테이션입니다." },
   { from: "entanglement-no-signaling", to: "quantum-teleportation", relation: "constrains", reason: "보정 전의 받는 쪽 큐비트가 반반이라는 사실이 텔레포테이션이 빛보다 빠르지 않음을 보장합니다." },
-  { from: "linear-map-matrix", to: "quantum-gate-length-preserving-matrix", relation: "enables", reason: "게이트가 진폭 목록에 곱하는 행렬이라는 이해가 길이를 지키는 조건으로 이어집니다." },
+  { from: "linear-map-matrix", to: "quantum-gate-length-preserving-matrix", relation: "enables", reason: "게이트가 진폭 목록에 곱하는 행렬이라는 이해가 길이를 지키는 조건으로 이어진다." },
   { from: "quantum-amplitude-measurement", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "확률이 진폭 절댓값의 제곱이라는 모델이 게이트가 확률의 합을 지켜야 하는 이유입니다." },
   { from: "quantum-gate-length-preserving-matrix", to: "quantum-controlled-gates-connectivity", relation: "extends", reason: "한 큐비트 행렬을 두 큐비트의 네 칸으로 넓힌 것이 CNOT입니다." },
   { from: "quantum-gate-length-preserving-matrix", to: "reversible-computation-ancilla-uncompute", relation: "constrains", reason: "모든 게이트가 되돌릴 수 있어야 하므로 고전 함수를 입력을 남기는 형태로 다시 설계해야 합니다." },
@@ -99164,7 +99164,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "outer-refinement-loop", to: "hierarchical-claim-audit", relation: "evaluates", reason: "바깥 반복이 점수를 만든다는 실험이 계층 구조 설명을 검증하는 근거입니다." },
   { from: "thinking-tokens-billed-as-output", to: "loop-count-selection", relation: "contrasts", reason: "글로 적는 생각은 청구되지만 층 되풀이는 토큰 밖의 계산이라 비용이 늘어나는 자리가 다릅니다." },
   { from: "adaptive-preconditioning", to: "matrix-orthogonalized-update", relation: "contrasts", reason: "좌표마다 나누는 Adam과 달리 행렬의 방향별 세기를 고르게 한다는 차이가 직교화의 출발점입니다." },
-  { from: "singular-value-decomposition", to: "matrix-orthogonalized-update", relation: "prerequisite", reason: "특잇값을 모두 1로 맞춘다는 뜻을 알아야 직교화 갱신이 무엇인지 읽힙니다." },
+  { from: "singular-value-decomposition", to: "matrix-orthogonalized-update", relation: "prerequisite", reason: "특잇값을 모두 1로 맞춘다는 뜻을 알아야 직교화 갱신이 무엇인지 읽힌다." },
   { from: "matrix-orthogonalized-update", to: "newton-schulz-orthogonalization", relation: "enables", reason: "SVD 없이 행렬 곱만으로 근사하는 반복이 있어야 매 걸음 직교화가 실용이 됩니다." },
   { from: "newton-schulz-orthogonalization", to: "muon-update-rms-matching", relation: "produces", reason: "반복의 결과 갱신은 모양마다 RMS가 달라 크기 맞추기가 따라 붙습니다." },
   { from: "decoupled-adaptive-weight-decay", to: "muon-update-rms-matching", relation: "prerequisite", reason: "AdamW의 분리 감쇠를 알아야 직교화 갱신에 같은 감쇠를 더한다는 말이 읽힙니다." },

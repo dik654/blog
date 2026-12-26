@@ -12,7 +12,7 @@ const SCENES = [
   {
     label: "세 표의 모양",
     summary: "10×100 · 100×5 · 5×50",
-    note: "P는 10행 100열, Q는 100행 5열, R은 5행 50열입니다. 직사각형의 가로·세로를 행·열 수에 비례해 그렸습니다. 어느 쪽을 먼저 묶어도 최종 결과는 10×50입니다.",
+    note: "P는 10행 100열, Q는 100행 5열, R은 5행 50열이다. 직사각형의 가로·세로를 행·열 수에 비례해 그렸다. 어느 쪽을 먼저 묶어도 최종 결과는 10×50이다.",
     blocks: [
       { name: "P", rows: 10, cols: 100, tone: "input" },
       { name: "Q", rows: 100, cols: 5, tone: "input" },
@@ -24,7 +24,7 @@ const SCENES = [
   {
     label: "(PQ) 먼저",
     summary: "10×100×5 = 5,000",
-    note: "P와 Q를 먼저 곱하면 결과 10×5의 50칸마다 가운데 100개를 곱합니다. 10×100×5=5,000번이며 중간 결과는 아주 작은 10×5 표입니다.",
+    note: "P와 Q를 먼저 곱하면 결과 10×5의 50칸마다 가운데 100개를 곱한다. 곱셈은 10×100×5=5,000번이고 중간 결과는 아주 작은 10×5 표다.",
     blocks: [
       { name: "PQ", rows: 10, cols: 5, tone: "mid" },
       { name: "R", rows: 5, cols: 50, tone: "input" },
@@ -35,7 +35,7 @@ const SCENES = [
   {
     label: "(PQ)R 완료",
     summary: "5,000 + 2,500 = 7,500",
-    note: "작은 10×5에 R을 곱하면 10×5×50=2,500번이 더 듭니다. 왼쪽 묶음의 합계는 7,500번입니다.",
+    note: "작은 10×5에 R을 곱하면 10×5×50=2,500번이 더 든다. 왼쪽 묶음의 합계는 7,500번이다.",
     blocks: [{ name: "(PQ)R", rows: 10, cols: 50, tone: "out" }] as readonly Block[],
     left: 7500,
     right: 0,
@@ -43,7 +43,7 @@ const SCENES = [
   {
     label: "(QR) 먼저",
     summary: "100×5×50 = 25,000",
-    note: "Q와 R을 먼저 곱하면 중간 결과가 100×50으로 커집니다. 그 5,000칸마다 가운데 5개를 곱해 25,000번입니다.",
+    note: "Q와 R을 먼저 곱하면 중간 결과가 100×50으로 커진다. 그 5,000칸마다 가운데 5개를 곱해 25,000번이다.",
     blocks: [
       { name: "P", rows: 10, cols: 100, tone: "input" },
       { name: "QR", rows: 100, cols: 50, tone: "mid" },
@@ -54,7 +54,7 @@ const SCENES = [
   {
     label: "P(QR) 완료",
     summary: "25,000 + 50,000 = 75,000",
-    note: "큰 100×50을 P가 읽으면 10×100×50=50,000번이 더 듭니다. 같은 10×50 결과에 왼쪽 묶음의 10배인 75,000번을 씁니다. 곱셈 수를 센 것이며 실행 시간 측정은 아닙니다.",
+    note: "큰 100×50을 P가 읽으면 10×100×50=50,000번이 더 든다. 같은 10×50 결과에 왼쪽 묶음의 10배인 75,000번을 쓴다. 곱셈 수를 센 것이며 실행 시간 측정은 아니다.",
     blocks: [{ name: "P(QR)", rows: 10, cols: 50, tone: "out" }] as readonly Block[],
     left: 7500,
     right: 75000,
@@ -82,8 +82,8 @@ export default function ChainOrderCostViz() {
   return (
     <SceneShell
       eyebrow="곱하는 묶음의 순서"
-      title="이 예에서는 중간 표가 크면 곱셈이 10배로 늘어납니다"
-      description="a×b 표와 b×c 표의 일반적인 밀집 곱은 결과 a×c의 각 칸마다 가운데 b개를 곱하므로 곱셈 a×b×c번이 듭니다. 아래 막대는 지금까지 쓴 곱셈 수의 누적입니다."
+      title="이 예에서는 중간 표가 크면 곱셈이 10배로 늘어난다"
+      description="a×b 표와 b×c 표의 일반적인 밀집 곱은 결과 a×c의 각 칸마다 가운데 b개를 곱하므로 곱셈이 a×b×c번 든다. 아래 막대는 지금까지 쓴 곱셈 수의 누적이다."
       ariaLabel="(PQ)R과 P(QR)의 중간 표 크기와 곱셈 수 비교"
       scenes={SCENES}
       render={(active) => {
