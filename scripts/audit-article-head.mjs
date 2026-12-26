@@ -6,7 +6,7 @@
 //
 // 원장에 있는 글마다:
 //   1. 글 파일(src/pages/articles/<카테고리>/<slug>.tsx)과 spec 파일(flow/<카테고리>/articles/<slug>.shorts.ts)이 있고 spec이 나온다.
-//   2. spec.scenes와 원장 scenes의 길이가 같고, null 장면(도입·정리)은 맨 앞이나 맨 뒤에만 있다.
+//   2. spec.scenes와 원장 scenes의 길이가 같고, 글 큰 그림에는 null 장면을 두지 않는다(장·부 그림의 도입 장면과 다르다).
 //   3. null이 아닌 장면 수 = 글의 본문 절(<section id=…><h2>) 수. 공통 끝 절(선수 개념·용어·그래프·연습·근거)은 글 파일에 없으므로 세지 않는다.
 //   4. 장면 target이 그 글의 실제 절 id이고 절 순서와 같다(중복 금지).
 //   5. spec id가 짧고(24자 이하) 원장 안에서, 그리고 책 목차 흐름 원장의 spec id와도 겹치지 않는다.
@@ -54,7 +54,7 @@ export function mainSectionIds(articleFile) {
       return;
     }
     const imports = new Map();
-    for (const m of source.matchAll(/import\s+(\w+)\s+from\s+["'](\.{1,2}\/[^"']+)["']/g)) imports.set(m[1], m[2]);
+    for (const m of source.matchAll(/import\s+(\w+)\s*(?:,\s*\{[^}]*\}\s*)?\s+from\s+["'](\.{1,2}\/[^"']+)["']/g)) imports.set(m[1], m[2]);
     // 최상위 선언 단위로 잘라, 렌더되는 함수의 본문만 읽는다.
     const starts = [...source.matchAll(/^(export\s+default\s+)?(?:export\s+)?(?:function|const)\s+(\w+)/gm)];
     const blocks = starts.map((m, i) => ({
@@ -106,8 +106,7 @@ try {
     for (const [slug, entry] of Object.entries(entries)) {
       count += 1;
       const where = `${category}/${slug}`;
-      const single = path.resolve(`src/pages/articles/${category}/${slug}.tsx`);
-      const articleFile = fs.existsSync(single) ? single : path.resolve(`src/pages/articles/${category}/${slug}/index.tsx`);
+      const articleFile = findArticleFile(category, slug);
       if (!fs.existsSync(articleFile)) {
         fail(`${where}: 글 파일 ${path.relative(".", articleFile)}이 없다`);
         continue;
@@ -129,10 +128,12 @@ try {
       }
       sceneCount += entry.scenes.length;
       entry.scenes.forEach((scene, i) => {
-        if (scene.target === null && i !== 0 && i !== entry.scenes.length - 1) fail(`${where}: null 장면은 맨 앞이나 맨 뒤에만 둘 수 있다(장면 ${i + 1})`);
+        if (scene.target === null) fail(`${where}: 글 큰 그림은 모든 장면이 본문 절로 가야 한다(장면 ${i + 1}에 target이 없다)`);
       });
       const targets = entry.scenes.map((s) => s.target).filter((t) => t !== null);
-      const sections = mainSectionIds(articleFile);
+      let sections = mainSectionIds(articleFile);
+      // 절을 data.sections로 그리는 글은 글 파일에 <section id>가 없어 데이터에서 읽는다.
+      if (!sections.length) sections = await dataSectionIds(server, articleFile);
       if (targets.length !== sections.length) {
         fail(`${where}: 장면(target 있는 것) ${targets.length}개와 본문 절 ${sections.length}개(${sections.join(", ")})가 다르다`);
       }
@@ -169,6 +170,30 @@ try {
   }
 } finally {
   await server.close();
+}
+/** 카탈로그의 component import 경로를 먼저 따르고(gpu 분류는 hw/ 폴더를 쓴다), 없으면 분류 폴더를 본다. */
+function findArticleFile(category, slug) {
+  const dir = path.resolve(`src/content/${category}`);
+  const catalog = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n") : "";
+  const listed = catalog.split(/(?=slug:\s*["'])/).find((part) => part.startsWith(`slug: "${slug}"`))?.match(/import\(\s*["']@\/pages\/articles\/([^"']+)["']/)?.[1];
+  const bases = [listed, `${category}/${slug}`, category === "gpu" ? `hw/${slug}` : undefined].filter(Boolean);
+  for (const base of bases) {
+    for (const ext of [".tsx", "/index.tsx"]) {
+      const file = path.resolve(`src/pages/articles/${base}${ext}`);
+      if (fs.existsSync(file)) return file;
+    }
+  }
+  return path.resolve(`src/pages/articles/${category}/${slug}.tsx`);
+}
+async function dataSectionIds(server, articleFile) {
+  const source = fs.readFileSync(articleFile, "utf8");
+  let name = source.match(/\bdata=\{(\w+)\}/)?.[1];
+  // `const { 일부, ...data } = 원본;`처럼 나눠 넘기면 원본 이름을 따라간다.
+  name = (name && source.match(new RegExp(`const\\s*\\{[^}]*\\.\\.\\.${name}\\s*\\}\\s*=\\s*(\\w+)`))?.[1]) || name;
+  const target = name && source.match(new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*["'](\\.[^"']+)["']`))?.[1];
+  if (!target) return [];
+  const module = await server.ssrLoadModule(`/${path.relative(".", path.resolve(path.dirname(articleFile), target))}.ts`);
+  return (module[name]?.sections ?? []).map((section) => section.id).filter((id) => !COMMON_END.test(id));
 }
 function route(category, slug) {
   return `${category}/${slug}`;

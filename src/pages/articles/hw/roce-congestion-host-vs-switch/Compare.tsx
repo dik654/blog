@@ -3,6 +3,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { ROCE_INFERENCE_SHORT, ROCE_NUMBERS_SHORT } from "./viz/inference.shorts";
 import { ROCE_CREDIT_VS_PAUSE_SHORT } from "./viz/credit.shorts";
+import { ROCE_WHERE_ACT_SHORT } from "./viz/section-heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Compare() {
     <>
       <section id="who-controls" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 스위치를 바꿀까, 서버를 바꿀까: 그리고 InfiniBand의 크레딧</h2>
+        <ShortExplainer spec={ROCE_WHERE_ACT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             두 갈래는 혼잡을 어디서 알아채고 어디서 손쓰느냐로 갈린다. 스위치 쪽 접근은 중간에서 큐 길이를 보고 표시하거나 멈추게 하면서 서버 NIC는 그대로 두고, 서버 쪽 접근은 끝점이 보내는 양과 재전송을 바꾸면서 스위치는 건드리지 않는다.
@@ -101,12 +103,12 @@ export default function Compare() {
 
       <section id="inference-need" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 추론에도 RDMA 망이 필요한가: 서버를 넘는 순간부터</h2>
+        <ShortExplainer spec={ROCE_INFERENCE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             혼잡 제어가 문제가 되려면 서버 사이에 RDMA로 오가는 데이터가 먼저 있어야 하는데, 추론은 있는 경우와 없는 경우로 갈린다. 가르는 기준은 모델과 KV 캐시가 서버 하나 안에서 끝나느냐다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_INFERENCE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             한 서버에 모델이 다 들어가면 트래픽은 사용자와 게이트웨이와 서버 사이의 남북 방향뿐이다. OCP의 추론 패브릭 참조 구조는 이를 최소 구성으로 두고 뒤쪽 망도 RoCE도 없다고 적으며, 한 사업자가 학습은 InfiniBand, 추론은 이더넷으로 구분한 것도 같은 방향이다.
@@ -174,12 +176,12 @@ export default function Compare() {
 
       <section id="reading-vendor-numbers" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 공급자 수치는 어디서 나온 숫자인가</h2>
+        <ShortExplainer spec={ROCE_NUMBERS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             한 스위치 공급자는 이더넷 RoCE가 InfiniBand보다 추론에서 낫다는 글을 냈다. 구성은 GPU 서버 2대에 서버당 400G NIC 4개, 스위치 1대이고, DeepSeek 671B 모델로 동시 요청 20·30·50·70·100에서 첫 토큰 시간, P90 토큰 간 지연, 처리량을 비교했다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_NUMBERS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             표에서 계산으로 확인되는 것만 먼저 추리면, 처리량 우위는 동시 20에서 약 5퍼센트, 100에서 약 27.5퍼센트이고 P90 지연은 11.8~20.4퍼센트 낮다. 그러나 첫 토큰 시간은 다섯 지점 모두 InfiniBand가 낮으며, 글의 결론 문장도 응답 속도에서 약간 손해라고 인정한다.

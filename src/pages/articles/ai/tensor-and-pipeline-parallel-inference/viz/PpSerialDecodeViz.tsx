@@ -11,9 +11,9 @@ const COMM = 1;
 const T_MAX = 44;
 
 const SCENES = [
-  { label: "TP 8: 여덟 장이 동시에", summary: "5.2 + 약 1 = 6 ms 남짓", note: "여덟 GPU 가 각자 weight 의 8 분의 1(17.5 GB)을 동시에 읽어 5.2 ms 에 끝냅니다. layer 마다의 all-reduce 는 합쳐 약 1 ms 이며 한 덩어리로 모아 그렸습니다." },
-  { label: "PP 8: 여덟 stage 를 차례로", summary: "5.2 ms × 8 ≈ 42 ms", note: "stage 마다 읽는 양도 17.5 GB 라 한 칸은 같은 5.2 ms 입니다. 다음 token 은 여덟 stage 를 차례로 지나야 나오므로 약 42 ms 가 걸립니다. hop 시간은 그리지 않았습니다." },
-  { label: "PP 8: 빈 칸은 다른 요청이", summary: "한 요청은 그대로 약 42 ms", note: "동시 요청이 많으면 빈 칸에서 다른 요청(회색, 가정)을 처리해 throughput 을 지킵니다. 파란 요청 하나의 속도는 빨라지지 않습니다." },
+  { label: "TP 8: 여덟 장이 동시에", summary: "5.2 + 약 1 = 6 ms 남짓", note: "여덟 GPU 가 저마다 weight 의 8 분의 1(17.5 GB)을 동시에 읽어 5.2 ms 에 끝낸다. layer 마다의 all-reduce 는 합쳐 약 1 ms 이며 한 덩어리로 모아 그렸다." },
+  { label: "PP 8: 여덟 stage 차례로", summary: "5.2 ms × 8 ≈ 42 ms", note: "stage 마다 읽는 양도 17.5 GB 라 한 칸은 같은 5.2 ms 다. 다음 token 은 여덟 stage 를 차례로 지나야 해서 약 42 ms 가 걸린다. hop 시간은 그리지 않았다." },
+  { label: "PP 8: 빈 칸은 다른 요청이", summary: "한 요청은 그대로 약 42 ms", note: "동시 요청이 많으면 빈 칸에서 다른 요청(회색, 가정)을 처리해 throughput 을 지킨다. 파란 요청 하나의 속도는 빨라지지 않는다." },
 ] as const;
 
 const LEFT = 46;
@@ -26,8 +26,8 @@ export default function PpSerialDecodeViz() {
   return (
     <SceneShell
       eyebrow="decode 한 token"
-      title="TP 8 은 여덟 GPU 가 같은 5.2 ms 를 함께 쓰고 PP 8 은 5.2 ms 를 여덟 번 이어 붙입니다"
-      description="가로줄 하나가 GPU 하나이고 가로축은 시간(ms)입니다. 70B FP16 model 의 decode 에서 다음 token 하나가 나오기까지를 그렸습니다. 파란 칸은 weight 를 읽는 시간입니다."
+      title="TP 8 은 여덟 GPU 가 같은 5.2 ms 를 함께 쓰고, PP 8 은 그 5.2 ms 를 여덟 번 이어 붙인다"
+      description="가로줄 하나가 GPU 하나, 가로축은 시간(ms)이다. 70B FP16 model 의 decode 에서 다음 token 하나가 나오기까지를 그렸고, 파란 칸은 weight 를 읽는 시간이다."
       ariaLabel="TP 8 과 PP 8 에서 decode token 하나가 나오기까지의 GPU 별 시간표"
       scenes={SCENES}
       render={(active) => {

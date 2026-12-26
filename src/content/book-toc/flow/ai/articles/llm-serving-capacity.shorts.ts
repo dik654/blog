@@ -1,4 +1,4 @@
-// 장면 1 도입(target null), 장면 2 overview, 장면 3 capacity
+// 장면 1 overview, 장면 2 log-judge, 장면 3 capacity
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 

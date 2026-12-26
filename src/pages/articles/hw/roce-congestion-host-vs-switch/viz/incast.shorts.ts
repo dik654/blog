@@ -18,12 +18,12 @@ const QUEUE = (y: number, role: string, tone?: ShortNode["tone"]): ShortNode => 
 export const ROCE_QUEUE_LADDER_SHORT: ShortExplainerSpec = {
   id: "roce-queue-ladder",
   tag: "RoCE 혼잡 제어 · 숫자",
-  question: "큐는 몇 마이크로초에 어느 선까지 오를까?",
+  question: "큐는 언제 어디까지 오를까?",
   scenes: [
     {
       label: "빈 큐",
       title: "큐가 빈 채로 300Gbps가 쌓이기 시작한다",
-      subtitle: "초당이 아니라 마이크로초당 37.5KB",
+      subtitle: "(가정) 마이크로초당 37.5KB",
       diagram: {
         nodes: [RUNG_FULL, RUNG_PFC, RUNG_ECN, SENDER("+37.5KB/µs"), QUEUE(224, "0KB · 비어 있음", "accent")],
         edges: [{ from: "senders", to: "queue" }],

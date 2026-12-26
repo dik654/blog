@@ -16,28 +16,28 @@ const COLORS = [C.blue, C.amber, C.violet, C.teal, C.red] as const;
 const STEPS = [
   {
     tabLabel: "하역·보관",
-    label: "장비는 먼저 하역장과 잠금 가능한 임시 보관 구역을 통과해야 합니다",
-    body: "설치실이 비어 있어도 팔레트를 안전하게 내리고 포장을 벗길 장소가 없으면 반입을 시작할 수 없습니다.",
+    label: "장비는 먼저 하역장과 잠글 수 있는 임시 보관 구역을 거쳐야 한다",
+    body: "설치실이 비어 있어도 팔레트를 안전하게 내리고 포장을 벗길 장소가 없으면 반입을 시작할 수 없다.",
   },
   {
     tabLabel: "포장 외형",
-    label: "제품 외형이 아니라 포장 상태의 폭·높이·무게로 문과 승강기를 확인합니다",
-    body: "가장 좁은 문, 가장 낮은 천장, 회전 반경, 엘리베이터 정격 중 하나라도 넘으면 그 경로는 탈락합니다.",
+    label: "문과 승강기는 제품 외형이 아니라 포장 상태의 폭·높이·무게로 확인한다",
+    body: "가장 좁은 문, 가장 낮은 천장, 회전 반경, 엘리베이터 정격 중 하나라도 넘으면 그 경로는 탈락이다.",
   },
   {
     tabLabel: "이동 하중",
-    label: "최종 바닥의 정적 하중과 운반 중 바퀴에 실리는 이동·집중 하중은 다른 검사입니다",
-    body: "설치 위치가 버텨도 경사로·이중 바닥·승강기 문턱이 운반 중 하중을 못 버틸 수 있습니다.",
+    label: "최종 바닥의 정적 하중과 운반 중 바퀴에 실리는 이동·집중 하중은 별개 검사다",
+    body: "설치 위치가 버텨도 경사로·이중 바닥·승강기 문턱이 운반 중 하중을 못 버틸 수 있다.",
   },
   {
     tabLabel: "설치·연결",
-    label: "최종 위치에는 앵커·전원·network·냉각 접점과 정비 공간이 함께 남아야 합니다",
-    body: "케이블 길이와 배관 굽힘, 문 개방, 부품을 빼는 앞뒤 공간을 rack elevation에 겹쳐 봅니다.",
+    label: "최종 위치에는 앵커·전원·network·냉각 접점과 정비 공간이 함께 남아야 한다",
+    body: "케이블 길이와 배관 굽힘, 문 개방, 부품을 빼는 앞뒤 공간을 rack elevation에 겹쳐 본다.",
   },
   {
     tabLabel: "Hold point",
-    label: "SLD·rack elevation·P&ID·반입 동선이 같은 revision으로 승인된 뒤에만 반입합니다",
-    body: "체크 표시가 아니라 문서 버전, 담당자, 측정 증거가 맞아야 통과하는 중지 지점입니다.",
+    label: "SLD·rack elevation·P&ID·반입 동선이 같은 revision으로 승인된 뒤에만 반입한다",
+    body: "체크 표시가 아니라 문서 버전, 담당자, 측정 증거가 맞아야 통과하는 중지 지점이다.",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ function Mobile({ step }: { step: number }) {
           </g>
         );
       })}
-      <text x="150" y="397" textAnchor="middle" fontSize="8.2" fontWeight="800" fill={C.ink}>하나라도 미승인이면 다음 관문으로 보내지 않습니다</text>
+      <text x="150" y="397" textAnchor="middle" fontSize="8.2" fontWeight="800" fill={C.ink}>하나라도 미승인이면 다음 관문으로 보내지 않는다</text>
     </svg>
   );
 }
@@ -86,8 +86,8 @@ function Desktop({ step }: { step: number }) {
           </g>
         );
       })}
-      <text x="360" y="226" textAnchor="middle" fontSize="9" fontWeight="900" fill={C.ink}>제품이 아니라 포장된 장비가 실제 경로를 끝까지 통과해야 합니다</text>
-      <text x="360" y="252" textAnchor="middle" fontSize="8.2" fill={C.muted}>SLD · rack elevation · P&amp;ID · 반입 동선의 revision을 하나로 묶습니다</text>
+      <text x="360" y="226" textAnchor="middle" fontSize="9" fontWeight="900" fill={C.ink}>제품이 아니라 포장된 장비가 실제 경로를 끝까지 통과해야 한다</text>
+      <text x="360" y="252" textAnchor="middle" fontSize="8.2" fill={C.muted}>SLD · rack elevation · P&amp;ID · 반입 동선의 revision을 하나로 묶는다</text>
     </svg>
   );
 }

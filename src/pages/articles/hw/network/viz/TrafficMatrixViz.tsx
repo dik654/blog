@@ -21,25 +21,25 @@ const SCENES = [
     label: "행렬 읽는 법",
     summary: "8 × 8 = 64칸",
     mode: "empty",
-    note: "가로줄은 보내는 rank(source), 세로줄은 받는 rank(destination)입니다. 한 칸은 그 한 쌍 사이의 전송입니다. 대각선은 자기 자신이라 비워 둡니다. 본문은 수백 rank를 말하지만 칸을 셀 수 있게 8개로 줄였습니다(가정).",
+    note: "가로줄은 보내는 rank(source), 세로줄은 받는 rank(destination)이고, 한 칸이 그 한 쌍 사이의 전송이다. 대각선은 자기 자신이라 비워 둔다. 본문은 수백 rank를 말하지만 칸을 셀 수 있게 8개로 줄였다(가정).",
   },
   {
     label: "큰 checkpoint 하나",
     summary: "채운 칸 1개",
     mode: "checkpoint",
-    note: "큰 checkpoint 하나를 옮기는 흐름은 행렬에서 한 칸입니다. 보내는 쪽 하나, 받는 쪽 하나가 링크를 씁니다. 칸 크기는 양을 나타내지 않습니다.",
+    note: "큰 checkpoint 하나를 옮기는 흐름은 행렬에서 한 칸이며, 보내는 쪽 하나와 받는 쪽 하나가 링크를 쓴다. 칸 크기는 양을 나타내지 않는다.",
   },
   {
     label: "barrier에 맞춘 all-to-all",
     summary: `채운 칸 ${OFF_DIAGONAL}개`,
     mode: "all",
-    note: `barrier는 모든 rank가 도착할 때까지 기다렸다가 함께 다음 단계로 넘어가는 지점입니다. 그 직후 모든 rank가 자기 자신을 뺀 나머지 모두에게 보내므로 8 × 8 − 8 = ${OFF_DIAGONAL}개 칸이 함께 시작합니다. 링크는 앞 장면과 같은 100 Gb/s입니다.`,
+    note: `barrier는 모든 rank가 도착할 때까지 기다렸다가 함께 다음으로 넘어가는 지점이다. 그 직후 모든 rank가 자기 자신을 뺀 나머지 모두에게 보내므로 8 × 8 − 8 = ${OFF_DIAGONAL}개 칸이 한꺼번에 시작한다. 링크는 앞 장면과 같은 100 Gb/s다.`,
   },
   {
     label: "받는 쪽 하나로 몰림",
     summary: `한 열에 ${RANKS - 1}개 동시 도착`,
     mode: "column",
-    note: `fan-in은 한 목적지로 여러 source가 동시에 보내는 정도입니다. all-to-all에서는 rank ${FOCUS_COLUMN} 열에 ${RANKS - 1}개가 같은 순간 도착하고, checkpoint 행렬은 어느 열도 1칸을 넘지 않습니다. 링크 속도가 같아도 이 모양이 달라 queue와 tail이 다르게 나타납니다.`,
+    note: `fan-in은 여러 source가 한 목적지로 동시에 보내는 정도다. all-to-all에서는 rank ${FOCUS_COLUMN} 열에 ${RANKS - 1}개가 같은 순간 도착하는데, checkpoint 행렬은 어느 열도 1칸을 넘지 않는다. 링크 속도가 같아도 이 모양 때문에 queue와 tail이 달라진다.`,
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function TrafficMatrixViz() {
   return (
     <NetworkSceneShell
       eyebrow="Traffic matrix"
-      title="같은 링크 위의 두 흐름은 행렬 모양부터 다릅니다"
-      description="칸 하나가 (보내는 rank, 받는 rank) 한 쌍입니다. 채운 칸은 그 쌍 사이에 전송이 있다는 뜻이고, 양의 크기는 그리지 않습니다."
+      title="같은 링크 위의 두 흐름, 행렬 모양부터 다르다"
+      description="칸 하나가 (보내는 rank, 받는 rank) 한 쌍이다. 채운 칸은 그 쌍 사이에 전송이 있다는 뜻이며, 양의 크기는 그리지 않는다."
       ariaLabel="8 rank traffic matrix에서 checkpoint 한 흐름과 all-to-all 56개 흐름 비교"
       scenes={SCENES}
       render={(active) => {

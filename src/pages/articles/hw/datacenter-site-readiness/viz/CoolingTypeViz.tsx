@@ -6,10 +6,10 @@ import MobileGateRows from "./MobileGateRows";
 /** 본문 대응: CoolingType.tsx — 네 가지 냉각 방식의 배기 경로 */
 const SCENES = ["후면 배기형", "개방형 축류", "밀집 구성에서", "액체 냉각"] as const;
 const NOTES = [
-  "바람을 카드 안쪽 통로로 밀어 브래킷 밖으로 내보냅니다. 옆 카드를 데우지 않습니다.",
-  "카드 주변으로 흩뿌립니다. 조용하고 효율적이지만 배기가 섀시 안에 남습니다.",
-  "밀집 구성에서 개방형은 안쪽 카드가 옆 카드의 배기를 다시 마십니다.",
-  "액체로 열을 빼면 공기로 못 버리는 전력을 처리하지만 전산실 설비가 함께 필요합니다.",
+  "바람을 카드 안쪽 통로로 밀어 브래킷 밖으로 내보낸다. 옆 카드는 데우지 않는다.",
+  "카드 주변으로 흩뿌린다. 조용하고 효율적이지만 배기가 섀시 안에 남는다.",
+  "개방형을 밀집해 꽂으면 안쪽 카드가 옆 카드의 배기를 다시 마신다.",
+  "액체로 열을 빼면 공기로 못 버리는 전력을 처리하지만 전산실 설비가 함께 필요하다.",
 ] as const;
 
 const CARD = "#6366f1";
@@ -24,9 +24,9 @@ export default function CoolingTypeViz() {
   return (
     <VizFrame
       eyebrow="냉각 방식"
-      title="배기가 어디로 가느냐가 밀집 가능 여부를 정합니다"
-      description="섀시 단면을 단순화해 배기 경로만 그렸습니다."
-      note="실제 기류는 섀시 팬과 배플 설계에 따라 크게 달라집니다."
+      title="배기가 가는 곳이 밀집 가능 여부를 정한다"
+      description="섀시 단면을 단순화해 배기 경로만 그린 그림."
+      note="실제 기류는 섀시 팬과 배플 설계에 따라 크게 달라진다."
     >
       <div
         id={scenes.playbackId}
@@ -40,7 +40,7 @@ export default function CoolingTypeViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <MobileGateRows step={step} rows={[["후면 배기", "뜨거운 공기를 밖으로"], ["개방형", "섀시 안으로 배기"], ["밀집 구성", "옆 카드 열 재흡입"], ["액체", "CDU·배관·누수 감지"]]} note="카드 팬이 아니라 열이 마지막에 어디로 가는지 봅니다" />
+          <MobileGateRows step={step} rows={[["후면 배기", "뜨거운 공기를 밖으로"], ["개방형", "섀시 안으로 배기"], ["밀집 구성", "옆 카드 열 재흡입"], ["액체", "CDU·배관·누수 감지"]]} note="카드 팬이 아니라 열이 마지막에 가는 곳" />
           <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
             <rect x={40} y={40} width={400} height={110} fill="none" stroke={MUTED} strokeWidth={1.25} />
             <text x={40} y={32} fontSize={9} fill={MUTED}>
@@ -93,7 +93,7 @@ export default function CoolingTypeViz() {
                 ))}
                 <path d="M 120 68 L 90 68 L 90 170 L 430 170" fill="none" stroke={LIQ} strokeWidth={1.25} />
                 <text x={200} y={186} fontSize={9} fontWeight={700} fill={LIQ}>
-                  분배 장치·배관·누수 감지가 전산실에 있어야 합니다
+                  분배 장치·배관·누수 감지가 전산실에 있어야 한다
                 </text>
               </g>
             )}

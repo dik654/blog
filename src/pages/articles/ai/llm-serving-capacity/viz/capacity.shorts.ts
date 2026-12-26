@@ -5,7 +5,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 /**
  * 본문 대응: ../../hybrid-attention-serving/Capacity.tsx(#capacity, #capacity-sliding, #capacity-logs)와 ../../llm-serving-capacity.tsx 머리 계산 장부.
  * 숫자는 모두 (가정): 남은 KV 예산 80 GiB, max_model_len 65,536, BF16, Gemma 4 31B 880 KiB/token, Muse Glimmer 30B 52 KiB/token.
- * 절 머리: overview(LOG_JUDGE_SHORT), #capacity(CAPACITY_FLOW_SHORT).
+ * 절 머리: overview(CAPACITY_BUDGET_SHORT), #log-judge(LOG_JUDGE_SHORT), #capacity(CAPACITY_FLOW_SHORT).
  * 절 안 세 묶음: KV 용량 식(CAPACITY_FORMULA_SHORT), cache group 할당 비교(CACHE_GROUP_SHORT), 로그 두 줄 읽기(LOG_TWO_LINES_SHORT).
  */
 
@@ -401,6 +401,55 @@ export const CAPACITY_FLOW_SHORT: ShortExplainerSpec = {
       takeaway: "**admission**은 **길이 분포**를 재생해 정한다",
       narration: "실제 input·output 길이 분포를 workload trace로 만들어 부하를 걸고, KV 합이 예산을 넘지 않으면서 latency가 버티는 곳에서 admission 상한을 정한다.",
       mentions: ["admission", "길이 분포"],
+    },
+  ],
+};
+
+export const CAPACITY_BUDGET_SHORT: ShortExplainerSpec = {
+  id: "llm-cap-budget",
+  tag: "예산 (가정)",
+  question: "무엇부터 정할까?",
+  scenes: [
+    {
+      label: "남은 몫",
+      title: "가중치와 여유를 빼면 KV 몫이 남는다",
+      subtitle: "(가정) 남은 KV 예산",
+      diagram: {
+        nodes: [N("gpu", "가중치", "먼저 뺀다", C[0], R[0], "muted"), N("room", "실행 여유", "먼저 뺀다", C[0], R[1], "muted"), N("budget", "KV 예산", "80 GiB", C[1], R[0], "store")],
+        edges: [{ from: "gpu", to: "budget" }, { from: "room", to: "budget" }],
+        pulses: [{ from: "gpu", to: "budget", kind: "payload" }],
+        highlight: ["budget"],
+      },
+      takeaway: "출발점은 **KV 예산** 80 GiB다",
+      narration: "GPU 메모리에서 가중치와 실행 여유를 빼고 남는 KV 예산을 80 GiB로 가정한다.",
+      mentions: ["KV 예산"],
+    },
+    {
+      label: "요청",
+      title: "요청 하나는 최대 65,536 token을 쓴다",
+      subtitle: "max_model_len",
+      diagram: {
+        nodes: [N("gpu", "가중치", "먼저 뺀다", C[0], R[0], "muted"), N("room", "실행 여유", "먼저 뺀다", C[0], R[1], "muted"), N("budget", "KV 예산", "80 GiB", C[1], R[0], "store"), N("req", "요청 하나", "65,536 token", C[0], R[2], "accent")],
+        edges: [{ from: "gpu", to: "budget" }, { from: "room", to: "budget" }],
+        highlight: ["req"],
+      },
+      takeaway: "재는 단위는 최대 길이의 **요청 하나**다",
+      narration: "요청 하나가 max_model_len인 65,536 token을 모두 쓴다고 놓는다.",
+      mentions: ["요청 하나"],
+    },
+    {
+      label: "모르는 값",
+      title: "token 하나의 byte를 알아야 나눌 수 있다",
+      subtitle: "모델 config에서 구한다",
+      diagram: {
+        nodes: [N("budget", "KV 예산", "80 GiB", C[1], R[0], "store"), N("req", "요청 하나", "65,536 token", C[0], R[2], "muted"), N("tok", "token byte", "config로 계산", C[1], R[2], "accent")],
+        edges: [{ from: "budget", to: "tok" }],
+        pulses: [{ from: "budget", to: "tok", kind: "request" }],
+        highlight: ["tok"],
+      },
+      takeaway: "**token byte**가 정해져야 요청 수가 나온다",
+      narration: "예산을 요청 수로 바꾸려면 모델 config에서 token byte를 먼저 구해야 한다. 다음 절에서 두 모델의 값을 넣어 본다.",
+      mentions: ["token byte"],
     },
   ],
 };

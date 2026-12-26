@@ -23,7 +23,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "수렴한 상태",
     summary: "7 = 7 · Ready",
-    note: "spec 세대와 controller가 처리했다고 기록한 세대가 같습니다. 이때의 Ready는 현재 spec을 처리한 결과입니다.",
+    note: "spec 세대와 controller가 처리했다고 기록한 세대가 같다. 이때의 Ready는 지금 spec을 처리한 결과다.",
     generation: 7,
     observed: 7,
     ready: "True",
@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "사용자가 spec을 바꿈",
     summary: "8 ≠ 7 · Ready는 옛 결과",
-    note: "spec 세대가 8로 올랐지만 처리한 세대는 아직 7입니다. 화면의 Ready=True는 이전 세대의 결과일 수 있습니다.",
+    note: "spec 세대는 8로 올랐는데 처리한 세대는 아직 7이다. 화면에 보이는 Ready=True는 이전 세대의 결과일 수 있다.",
     generation: 8,
     observed: 7,
     ready: "True · 옛 결과일 수 있음",
@@ -47,7 +47,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "status만 바뀐 event",
     summary: "새 설치 요청이 아님",
-    note: "controller가 status를 고칠 때도 event가 옵니다. 이것까지 새 설치 요청으로 처리하면 status가 바뀔 때마다 controller가 자기 자신을 다시 깨우는 loop가 됩니다.",
+    note: "controller가 status를 고칠 때도 event는 온다. 이것까지 새 설치 요청으로 받으면, status가 바뀔 때마다 controller가 자기 자신을 다시 깨우는 loop에 빠진다.",
     generation: 8,
     observed: 7,
     ready: "True · 옛 결과일 수 있음",
@@ -59,7 +59,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "두 worker가 같은 객체를 update",
     summary: "409 Conflict",
-    note: "다른 쪽이 먼저 객체를 고쳐 resourceVersion(객체의 현재 버전 표시)이 달라지면 HTTP 409가 돌아옵니다. 오래된 객체를 그대로 다시 보내지 않고 최신 객체를 읽어 제한된 횟수만 재시도합니다.",
+    note: "다른 쪽이 먼저 객체를 고쳐서 resourceVersion(객체의 현재 버전 표시)이 달라져 있으면 HTTP 409가 돌아온다. 이때는 낡은 객체를 그대로 다시 보내지 않고, 최신 객체를 읽어 정해 둔 횟수만 재시도한다.",
     generation: 8,
     observed: 7,
     ready: "True · 옛 결과일 수 있음",
@@ -71,7 +71,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "새 spec 처리 완료",
     summary: "8 = 8 · Ready",
-    note: "controller가 세대 8을 처리했다고 기록하면 두 숫자가 다시 같아집니다. 이제 Ready는 현재 spec의 결과입니다.",
+    note: "controller가 세대 8을 처리했다고 기록하면 두 숫자가 다시 같아진다. 이제야 Ready가 지금 spec의 결과다.",
     generation: 8,
     observed: 8,
     ready: "True",
@@ -83,7 +83,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "같은 event가 다시 옴",
     summary: "이미 맞으면 no-op",
-    note: "같은 event가 재전달돼도 결과가 달라지면 안 됩니다. desired와 observed가 이미 같으면 외부 작업을 새로 만들지 않고 끝냅니다.",
+    note: "같은 event가 다시 전달돼도 결과가 달라지면 안 된다. desired와 observed가 이미 같다면 외부 작업을 새로 만들지 않고 끝낸다.",
     generation: 8,
     observed: 8,
     ready: "True",
@@ -95,7 +95,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "삭제 요청",
     summary: "정리 확인 뒤 finalizer 제거",
-    note: "finalizer는 외부 정리를 마칠 때까지 객체를 지우지 않고 남겨 두는 표시입니다. 삭제 요청이 오면 driver 같은 외부 산출물을 정리했는지 확인한 뒤 자기 finalizer만 제거합니다.",
+    note: "finalizer는 외부 정리를 마칠 때까지 객체를 지우지 말고 남겨 두라는 표시다. 삭제 요청이 오면 driver 같은 외부 산출물이 정리됐는지 확인하고 나서 자기 finalizer만 제거한다.",
     generation: 8,
     observed: 8,
     ready: "True",
@@ -120,8 +120,8 @@ export default function ReconcileGenerationViz() {
   return (
     <SceneShell
       eyebrow="Operator의 되돌리기"
-      title="Ready=True만 보면 옛 결과를 새 완료로 읽을 수 있습니다"
-      description="GPU Operator는 GPU driver 같은 노드 준비 상태를 선언한 값으로 되돌리는 controller입니다. 위 칸은 그 Operator가 관리하는 객체의 상태 필드이고, 아래는 같은 사건에서 잘못된 구현과 안전한 경계입니다. 숫자 7·8은 이 절 끝 실물 4의 예시 출력이며 실측이 아닙니다."
+      title="Ready=True만 보면 옛 결과를 새 완료로 읽을 수 있다"
+      description="GPU Operator는 GPU driver 같은 노드 준비 상태를 선언한 값으로 되돌려 놓는 controller다. 위 칸은 그 Operator가 관리하는 객체의 상태 필드이고, 아래 칸은 같은 사건에서 잘못 만든 경우와 안전한 경계다. 숫자 7·8은 이 절 끝 실물 4의 예시 출력에서 가져온 것이며 실측이 아니다."
       ariaLabel="spec 세대와 처리한 세대, 충돌, 재전달, 삭제에서 controller가 하는 일"
       scenes={SCENES}
       render={(active) => {

@@ -16,32 +16,32 @@ const SCENES = [
   {
     label: "노드 한 대씩",
     summary: "16대 health·stress",
-    note: "통신 시험 전에 노드마다 health와 stress를 먼저 통과시킵니다. 그다음에 link·RDMA·node pair를 확인하고 작은 묶음에서 16노드로 넓힙니다.",
+    note: "통신 시험에 들어가기 전에 노드마다 health와 stress부터 통과시킨다. 그래야 link·RDMA·node pair를 확인하고 작은 묶음에서 16노드로 넓혀 갈 수 있다.",
   },
   {
     label: "2노드 pair",
     summary: "srun -N2 · 모두 통과",
-    note: "두 노드씩 같은 NCCL all-reduce 시험을 돌립니다. NCCL은 GPU 사이 집단 통신 라이브러리이고, all-reduce는 모든 GPU의 값을 모아 다시 나눠 주는 연산입니다. 예시에서는 pair가 모두 통과했습니다.",
+    note: "두 노드씩 같은 NCCL all-reduce 시험을 돌린다. NCCL은 GPU 사이 집단 통신 라이브러리이고, all-reduce는 모든 GPU의 값을 모아 다시 나눠 주는 연산이다. 예시에서는 pair가 모두 통과했다.",
   },
   {
     label: "4노드 묶음",
     summary: "dgx-07이 든 묶음만 실패",
-    note: "같은 command shape를 -N4로 넓히자 dgx-07이 든 묶음에서 rank 21이 NET/IB timeout을 냈고 한 link의 port counter가 올랐습니다(예시 출력). 아직 어느 노드 탓인지는 모릅니다.",
+    note: "같은 command shape를 -N4로 넓히자 dgx-07이 든 묶음에서 rank 21이 NET/IB timeout을 냈고 한 link의 port counter가 올랐다(예시 출력). 어느 노드 탓인지는 아직 모른다.",
   },
   {
     label: "재부팅 전에 보존",
     summary: "host·rank log · counter",
-    note: "범위를 좁히기 전에, 재부팅보다 먼저 실패한 묶음의 host·rank log와 counter snapshot을 남깁니다.",
+    note: "범위를 좁히기 전에 할 일이 있다. 재부팅보다 먼저, 실패한 묶음의 host·rank log와 counter snapshot을 남긴다.",
   },
   {
     label: "범위 좁히기",
     summary: "A 반으로 줄이기 또는 B 교차 대체",
-    note: "실패한 묶음을 반으로 줄여 다시 돌리거나(A), 노드를 정상 묶음의 노드와 바꿔 넣어(B) endpoint 쪽인지 fabric 쪽인지 좁힙니다. 바꿀 노드는 그림을 위한 가정입니다.",
+    note: "실패한 묶음을 반으로 줄여 다시 돌리거나(A), 노드를 정상 묶음의 노드와 바꿔 넣어(B) endpoint 쪽인지 fabric 쪽인지 좁힌다. 바꿀 노드는 그림을 위한 가정이다.",
   },
   {
     label: "16노드 collective",
     summary: "-N16 · validation errors 0",
-    note: "원인을 닫은 뒤 같은 command shape로 16노드 전체를 돌립니다. 정상 evidence는 validation error 0, transport NET/IB, busbw(NCCL bus bandwidth)가 각 규모 baseline 허용범위 안이라는 것입니다(예시 출력).",
+    note: "원인을 닫고 나면 같은 command shape로 16노드 전체를 돌린다. 정상 evidence란 validation error 0, transport NET/IB이면서 busbw(NCCL bus bandwidth)가 각 규모 baseline 허용범위 안에 드는 것이다(예시 출력).",
   },
 ] as const;
 
@@ -117,8 +117,8 @@ export default function NcclScaleOutViz() {
   return (
     <SceneShell
       eyebrow="2 → 4 → 16노드"
-      title="통신 시험을 한 번에 16노드로 키우지 않고 처음 실패한 묶음을 찾습니다"
-      description="칸 하나가 노드 한 대, 테두리 상자가 함께 시험한 묶음입니다. 노드 이름과 묶는 순서는 가정이고, 로그는 이 절 아래 실물 1·2의 명령과 예시 출력이며 실측이 아닙니다."
+      title="통신 시험을 한 번에 16노드로 키우지 않고 처음 실패한 묶음 찾기"
+      description="칸 하나가 노드 한 대이고 테두리 상자가 함께 시험한 묶음이다. 노드 이름과 묶는 순서는 가정이며, 로그는 이 절 아래 실물 1·2의 명령과 예시 출력일 뿐 실측이 아니다."
       ariaLabel="노드별 시험, 2노드 pair, 4노드 묶음에서 dgx-07 묶음 실패, 보존과 범위 좁히기, 16노드 collective"
       scenes={SCENES}
       render={(active) => {

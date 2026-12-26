@@ -7,7 +7,7 @@ import Closing from "./pcie-packets-and-links/Closing";
  * PCIe는 작은 패킷망이다: 패킷 하나, 나무 모양, 처리량 계산 (hw-device-io 2번 글)
  *
  * 쇼츠형 설명(ShortExplainer)으로 나무 모양과 길 찾기, 쓰기 패킷의 칸을 먼저 보이고, 문단은 이유와 함정만 쓴다.
- * 장면 데이터: ./pcie-packets-and-links/viz/tree.shorts.ts(pcie-tree-route), viz/packet.shorts.ts(pcie-write-packet), 감사: node scripts/audit-short-explainer.mjs
+ * 장면 데이터: ./pcie-packets-and-links/viz/tree.shorts.ts(pcie-tree-route), viz/packet.shorts.ts(pcie-write-packet), viz/sections.shorts.ts(절 머리 그림 6개), 감사: node scripts/audit-short-explainer.mjs
  * 근거(2026-12-25에 열어 확인): Xillybus PCIe TLP 입문, 위키백과 PCI Express(앞 10만 자), 리눅스 커널 AER 안내, 커널 pci-sysfs.c. 규격 원문은 열지 못함.
  * 앞선 글: /cs/gpu/device-addresses-and-pinning. 바로 위 정정: "31.5GB/s는 헤더를 빼기 전의 천장".
  * 공유 숫자(모두 설명용 가정 또는 계산): 세대별 x16 한 방향 4, 8, 15.75, 31.51, 63.02, 121GB/s(위키백과 표). 패킷당 덧붙임 24바이트(가정),

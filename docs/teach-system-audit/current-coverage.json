@@ -1571,7 +1571,7 @@
     {
       "route": "ai/tensor-and-pipeline-parallel-inference",
       "publicPath": "cs/ai/tensor-and-pipeline-parallel-inference",
-      "title": "Tensor, pipeline, data, context parallel 은 나누는 축이 달라 통신도 다릅니다",
+      "title": "Tensor, pipeline, data, context parallel, 나누는 축이 다르면 통신도 다르다",
       "catalogIndex": 154,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -1581,7 +1581,7 @@
     {
       "route": "ai/parallelism-strategy-and-placement",
       "publicPath": "cs/ai/parallelism-strategy-and-placement",
-      "title": "Parallelism 전략은 통신 대 계산 비율을 topology 안에서 최소화하는 배치입니다",
+      "title": "Parallelism 전략은 topology 안에서 통신 대 계산 비율을 가장 낮추는 배치다",
       "catalogIndex": 155,
       "status": "reviewed",
       "provenance": "assignment:ai_systems",
@@ -7341,7 +7341,7 @@
     {
       "route": "gpu/b300-rack-power-cooling",
       "publicPath": "cs/gpu/b300-rack-power-cooling",
-      "title": "B300 128 GPU 전력·냉각: 랙과 열 제거를 계산합니다",
+      "title": "B300 128 GPU 전력·냉각: 랙과 열 제거를 계산한다",
       "catalogIndex": 731,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -7351,7 +7351,7 @@
     {
       "route": "gpu/ai-infrastructure-commissioning-acceptance",
       "publicPath": "cs/gpu/ai-infrastructure-commissioning-acceptance",
-      "title": "AI 인프라 구축·검수: 납품을 재현 가능한 증거로 닫습니다",
+      "title": "AI 인프라 구축·검수: 납품을 재현 가능한 증거로 닫기",
       "catalogIndex": 732,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",

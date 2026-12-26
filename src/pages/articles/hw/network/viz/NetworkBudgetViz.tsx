@@ -8,9 +8,9 @@ export default function NetworkBudgetViz() {
   return (
     <HardwareViz
       eyebrow="같은 TRAFFIC의 두 장부"
-      title="포트 상한과 장애 뒤 완료 속도를 따로 계산합니다"
-      description="첫 줄은 한 flow의 payload goodput, 둘째 줄은 leaf 전체의 aggregate capacity 사례입니다."
-      note="두 계산 모두 출발점입니다. 실제 승인은 같은 traffic matrix에서 ECMP 불균형·queue·retransmit과 p99 completion을 함께 측정합니다."
+      title="포트 상한과 장애 뒤 완료 속도는 따로 계산"
+      description="첫 줄은 한 flow의 payload goodput, 둘째 줄은 leaf 전체의 aggregate capacity 사례다."
+      note="두 계산은 모두 출발점일 뿐이다. 실제 승인에서는 같은 traffic matrix로 ECMP 불균형·queue·retransmit과 p99 completion을 함께 잰다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <HardwareNode title="광고 속도" metric="800Gb/s ÷ 8" detail="bit를 byte로 단위 변환" tone="violet" />

@@ -18,17 +18,17 @@ const SCENES = [
   {
     label: "서버 rack만 더하면",
     summary: "평균 820 · 피크 1228kVA",
-    note: "64-node SU 표의 B300 rack 16개만 보면 평균 820kVA, 피크 1228kVA입니다. 3절의 232kW·304kW처럼 서버만 센 숫자와 같은 종류의 합입니다.",
+    note: "64-node SU 표에서 B300 rack 16개만 보면 평균 820kVA, 피크 1228kVA다. 3절의 232kW·304kW처럼 서버만 센 것과 같은 종류의 합이다.",
   },
   {
     label: "network·management·storage rack을 더하면",
     summary: "평균 924 · 피크 1333kVA",
-    note: "rack 8개가 평균 104kVA, 피크 105kVA를 더합니다. 820+104=924, 1228+105=1333입니다.",
+    note: "rack 8개가 평균 104kVA, 피크 105kVA를 더 얹어 820+104=924, 1228+105=1333이 된다.",
   },
   {
     label: "냉각 장치까지 더하면",
     summary: "합계 975 · 1450kVA",
-    note: "CDU 2대(24/70kVA)와 RDHx 24대(27/47kVA)를 더하면 냉각 장치만 평균 51kVA, 피크 117kVA입니다. 이만큼이 서버 합에 들어 있지 않으므로 cooling auxiliary 전력을 별도 행으로 잡습니다.",
+    note: "CDU 2대(24/70kVA)와 RDHx 24대(27/47kVA)를 더하면 냉각 장치만 평균 51kVA, 피크 117kVA다. 서버 합에는 이만큼이 없으므로 cooling auxiliary 전력을 별도 행으로 잡는다.",
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function SuPowerStackViz() {
   return (
     <SceneShell
       eyebrow="서버 합에서 빠진 몫"
-      title="64-node SU 전력표에서 서버 밖의 부하를 하나씩 쌓습니다"
-      description="막대 길이는 kVA이고 왼쪽부터 쌓입니다. 같은 NVIDIA guide의 64-node SU(서버 64대 묶음) 표이므로 이 글의 16대 사례와 규모가 다릅니다. 비율을 16대에 그대로 옮기지 않고, 어떤 행이 빠지는지만 봅니다."
+      title="64-node SU 전력표에 서버 밖의 부하를 하나씩 쌓기"
+      description="막대 길이는 kVA이고 왼쪽부터 쌓인다. 같은 NVIDIA guide의 64-node SU(서버 64대 묶음) 표라서 이 글의 16대 사례와는 규모가 다르다. 비율을 16대에 그대로 옮기지 않고 어떤 행이 빠지는지만 본다."
       ariaLabel="64노드 SU에서 B300 rack, 네트워크 관리 스토리지 rack, CDU, RDHx 전력을 평균과 피크로 쌓은 막대"
       scenes={SCENES}
       render={(active) => (

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { COLL_IB_SHORT } from "../gpu-collective-network/viz/infiniband.shorts";
 import CollectiveFabricViz from "./viz/CollectiveFabricViz";
 import RingVsSwitchReduceViz from "./viz/RingVsSwitchReduceViz";
 
@@ -52,7 +54,7 @@ export default function InfiniBand() {
         InfiniBand와 GPU collective fabric
       </h2>
       <div className="not-prose mb-8">
-        <CollectiveFabricViz />
+        <ShortExplainer spec={COLL_IB_SHORT} />
       </div>
 
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -121,6 +123,9 @@ export default function InfiniBand() {
         >
           노드 안과 밖의 topology를 함께 본다
         </h3>
+        <div className="not-prose my-6">
+          <CollectiveFabricViz />
+        </div>
         <p className="leading-7">
           GPU collective는 노드 안의 NVLink·PCIe와 노드 밖의 HCA·fabric을
           연속해서 사용한다. Rank가 어느 GPU에 있고, 그 GPU에서 가장 가까운
@@ -134,13 +139,13 @@ export default function InfiniBand() {
         </p>
 
         <ExplainedFormula
-          question="NCCL all-reduce에서 algbw와 busbw는 왜 같은 숫자가 아닌가?"
+          question="NCCL all-reduce의 algbw와 busbw는 왜 같은 숫자가 아닐까?"
           idea={
             <p>
-              algbw는 input size를 완료 시간으로 나눈 사용자 관점의 속도입니다.
-              nccl-tests의 busbw는 point-to-point transfer model에서
-              all-reduce가 rank당 주고받아야 하는 양을 반영하려고 rank 수에 따른
-              보정 계수를 곱한 비교 지표입니다.
+              algbw는 input size를 완료 시간으로 나눈, 사용자가 체감하는 쪽의 속도다.
+              nccl-tests의 busbw는 여기에 rank 수에 따른 보정 계수를 곱해,
+              point-to-point transfer model에서 all-reduce가 rank당 주고받는 양까지
+              담은 비교 지표다.
             </p>
           }
           formula={String.raw`\begin{aligned}
@@ -162,38 +167,38 @@ export default function InfiniBand() {
               symbol: "S",
               name: "collective input size",
               description:
-                "nccl-tests가 한 rank의 all-reduce 입력으로 보고하는 byte 수입니다.",
+                "nccl-tests가 한 rank의 all-reduce 입력으로 보고하는 byte 수다.",
             },
             {
               symbol: "t",
               name: "operation time",
-              description: "해당 collective 한 번이 완료되는 평균 시간입니다.",
+              description: "해당 collective 한 번이 끝나기까지의 평균 시간이다.",
             },
             {
               symbol: "n",
               name: "rank count",
               description:
-                "같은 communicator의 collective에 참여한 총 rank 수입니다.",
+                "같은 communicator의 collective에 참여한 rank의 총수다.",
             },
             {
               symbol: "B_{\\mathrm{alg}}",
               name: "algorithm bandwidth",
               description:
-                "같은 크기의 작업 완료 시간을 예측하기 쉬운 S/t입니다.",
+                "S/t로, 같은 크기의 작업이 끝나는 시간을 가늠하기 쉬운 값이다.",
             },
             {
               symbol: "B_{\\mathrm{bus}}",
               name: "nccl-tests bus bandwidth",
               description:
-                "Flat send/receive model의 hardware 사용률 비교를 위한 all-reduce 보정값입니다.",
+                "Flat send/receive model에서 hardware 사용률을 비교하려고 all-reduce에 보정한 값이다.",
             },
           ]}
           assumptions={[
-            "NCCL tests 문서의 point-to-point transfer accounting을 적용합니다.",
-            "Reduction offload나 계층형 hardware algorithm에서는 busbw가 물리 link traffic과 일치하지 않을 수 있습니다.",
-            "GB/s 단위, message size, rank 수, algorithm/protocol, topology를 함께 기록합니다.",
+            "NCCL tests 문서의 point-to-point transfer accounting을 적용한다.",
+            "Reduction offload나 계층형 hardware algorithm에서는 busbw가 물리 link traffic과 일치하지 않을 수 있다.",
+            "GB/s 단위, message size, rank 수, algorithm/protocol, topology를 함께 기록한다.",
           ]}
-          interpretation="16 ranks라면 보정 계수는 1.875이므로 algbw가 400GB/s일 때 busbw는 750GB/s입니다. Busbw는 application이 1초에 처리한 tensor byte가 아니며, 최신 offload algorithm에서는 실제 wire counter로 해석하면 안 됩니다."
+          interpretation="16 ranks라면 보정 계수가 1.875라서 algbw 400GB/s는 busbw 750GB/s가 된다. Busbw는 application이 1초에 처리한 tensor byte가 아니고, 최신 offload algorithm에서는 실제 wire counter로 읽어서도 안 된다."
         />
 
         <h3
@@ -292,7 +297,7 @@ asm volatile("multimem.ld_reduce.relaxed.sys.global.add" PtxAcc_for_##ptx_ty "."
           남는 비용도 있다. NVLS는 channel마다 별도 buffer를 잡으므로 GPU memory를 더 쓴다. 같은 GPU에 rank 여러 개를 올리면 쓸 수 없다. 기본값 <code>NCCL_NVLS_ENABLE=2</code>에서는 알리지 않고 꺼지고, 1로 강제하면 communicator 초기화가 실패한다.
         </p>
         <p className="leading-7">
-          2.27과 2.28은 일부 rank에서만 NVLS 자원 할당이 실패해도 조용히 다른 transport로 넘어가다 hang이 날 수 있었다. 그래서 2.29부터는 기본값 2도 2.27 이전처럼 1과 같이 동작한다. NVLS를 지원하지 않는 시스템에서는 조용히 넘어가지만, 지원하는데 자원 할당이 실패하면 초기화가 실패한다. Node 여러 대를 NVLink로 묶는 시스템은 모든 node에 IMEX domain이 구성돼 있어야 하고, 3세대 NVSwitch 시스템에서는 Fabric Manager가 GPU 사이 memory fabric을 구성한다.
+          2.27과 2.28은 일부 rank에서만 NVLS 자원 할당이 실패해도 조용히 다른 transport로 넘어가다 hang이 날 수 있었다. 그래서 2.29부터는 기본값 2도 2.27 이전처럼 1과 같이 동작한다. NVLS를 지원하지 않는 시스템에서는 조용히 넘어가지만, 지원하는 시스템에서 자원 할당이 실패할 때는 초기화 단계에서 멈추는 셈이다. Node 여러 대를 NVLink로 묶는 시스템은 모든 node에 IMEX domain이 구성돼 있어야 하고, 3세대 NVSwitch 시스템에서는 Fabric Manager가 GPU 사이 memory fabric을 구성한다.
         </p>
         <p className="leading-7">
           그래서 선택 기준은 이렇다. 같은 rank placement에서 message size를 훑으며 <code>NCCL_ALGO=Ring</code>과 <code>NCCL_ALGO=NVLS</code>의 operation time을 비교하고 더 짧은 쪽을 고른다. busbw를 link 사용률로 나누지 않는다. NVLS 측정에서 busbw가 NVLink 속도를 넘으면 offload가 일한 흔적으로 읽고, 실제 link 부하는 switch와 NIC counter로 따로 확인한다.

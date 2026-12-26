@@ -16,7 +16,7 @@ const RECV = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "recv
 export const ROCE_WHO_SHORT: ShortExplainerSpec = {
   id: "roce-who-moves",
   tag: "RoCE 혼잡 제어",
-  question: "스위치 버퍼가 차면 누가 움직일까?",
+  question: "버퍼가 차면 누가 움직일까?",
   scenes: [
     {
       label: "쏠림",
@@ -89,12 +89,12 @@ const NRECV = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "nre
 export const ROCE_ECN_SHORT: ShortExplainerSpec = {
   id: "roce-ecn-dcqcn-loop",
   tag: "RoCE 혼잡 제어",
-  question: "표시 하나가 어떻게 보내는 속도를 낮출까?",
+  question: "표시가 어떻게 속도를 낮출까?",
   scenes: [
     {
       label: "큐 증가",
       title: "큐가 표시 시작선을 넘는다",
-      subtitle: "멈춤 선까지는 아직 한참",
+      subtitle: "(가정) 멈춤 선까지는 아직 한참",
       diagram: {
         nodes: [NSEND("100G로 보냄"), QUEUE("500KB 넘음", "warn"), NRECV("받는 중")],
         edges: [{ from: "nsend", to: "queue" }, { from: "queue", to: "nrecv" }],
@@ -155,7 +155,7 @@ export const ROCE_ECN_SHORT: ShortExplainerSpec = {
 export const ROCE_PAUSE_SHORT: ShortExplainerSpec = {
   id: "roce-pause-spread",
   tag: "RoCE 혼잡 제어",
-  question: "NIC 한 장의 고장이 왜 망 전체를 멈추게 할까?",
+  question: "NIC 한 장이 왜 망을 멈출까?",
   scenes: [
     {
       label: "연발",

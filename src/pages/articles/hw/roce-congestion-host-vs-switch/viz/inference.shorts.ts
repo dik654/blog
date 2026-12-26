@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
   id: "roce-inference-needs",
   tag: "RoCE와 추론",
-  question: "추론 요청은 언제 서버 사이의 RDMA 망을 쓸까?",
+  question: "추론은 언제 RDMA를 쓸까?",
   scenes: [
     {
       label: "한 서버",
@@ -91,7 +91,7 @@ export const ROCE_INFERENCE_SHORT: ShortExplainerSpec = {
 export const ROCE_NUMBERS_SHORT: ShortExplainerSpec = {
   id: "roce-vendor-number-trace",
   tag: "RoCE와 추론",
-  question: "공급자의 큰 수치는 어떤 조건에서 나온 값일까?",
+  question: "큰 수치는 어디서 나왔을까?",
   scenes: [
     {
       label: "시험대",

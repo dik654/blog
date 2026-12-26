@@ -9,9 +9,9 @@ type Scene = { label: string; summary: string; note: string; dt: number; share: 
 const CP = 1005;
 const Q = 2000;
 const SCENES: readonly Scene[] = [
-  { label: "공기 1kg이 10K 데워지면", summary: "1 × 1005 × 10 = 10,050 J", dt: 10, share: null, note: "비열 1005 J/(kg·K)는 공기 1kg을 1K 올리는 데 드는 열입니다. 서버를 지나며 10K 데워지면 그 1kg은 10,050J을 싣고 나갑니다." },
-  { label: "매초 2,000J을 내보내야 합니다", summary: "2,000 ÷ 10,050 ≈ 0.199 kg/s", dt: 10, share: Q / (CP * 10), note: "2kW는 1초에 2,000J입니다. 1kg이 10,050J을 실으므로 매초 그 약 5분의 1인 0.199kg만 지나가면 됩니다. 이 값을 fan CFM으로 바꾸려면 현장 공기 밀도가 더 필요합니다." },
-  { label: "온도 상승을 5K만 허용하면", summary: "2,000 ÷ 5,025 ≈ 0.398 kg/s", dt: 5, share: Q / (CP * 5), note: "(가정) 허용 온도 상승을 절반인 5K로 줄이면 1kg이 싣는 열도 5,025J로 절반이 됩니다. 같은 2kW를 옮기려면 매초 흐르는 공기가 두 배인 약 0.398kg이어야 합니다." },
+  { label: "공기 1kg이 10K 데워지면", summary: "1 × 1005 × 10 = 10,050 J", dt: 10, share: null, note: "비열 1005 J/(kg·K)는 공기 1kg을 1K 올리는 데 드는 열이다. 서버를 지나며 10K 데워진 1kg은 10,050J을 싣고 나간다." },
+  { label: "매초 2,000J을 내보내야 한다", summary: "2,000 ÷ 10,050 ≈ 0.199 kg/s", dt: 10, share: Q / (CP * 10), note: "2kW는 1초에 2,000J이다. 1kg이 10,050J을 실으니 매초 그 5분의 1쯤인 0.199kg만 지나가면 된다. fan CFM으로 바꾸려면 현장 공기 밀도를 더 알아야 한다." },
+  { label: "온도 상승을 5K만 허용하면", summary: "2,000 ÷ 5,025 ≈ 0.398 kg/s", dt: 5, share: Q / (CP * 5), note: "(가정) 허용 온도 상승을 절반인 5K로 줄이면 1kg이 싣는 열도 5,025J로 반이 된다. 같은 2kW를 옮기려면 매초 두 배인 약 0.398kg의 공기가 흘러야 한다." },
 ];
 
 const W = 360;
@@ -25,8 +25,8 @@ export default function AirHeatFlowViz() {
   return (
     <SceneShell
       eyebrow="공기가 열을 싣는 양"
-      title="공기 1kg이 실어 나르는 열로 2kW를 나누면 필요한 유량이 나옵니다"
-      description="막대 전체가 공기 1kg입니다. 파란 부분은 2kW를 옮기려고 1초마다 서버를 지나야 하는 공기 양입니다. K는 온도차 단위로 1K는 1°C 차이와 같습니다. 2kW·비열 1005·온도 상승 10K는 본문의 예이고, 5K는 비교용 가정입니다(가정)."
+      title="2kW를 공기 1kg이 싣는 열로 나누면 필요한 유량이 나온다"
+      description="막대 전체가 공기 1kg이고, 파란 부분은 2kW를 옮기려고 1초마다 서버를 지나야 하는 양이다. K는 온도차의 단위로 1K는 1°C 차이와 같다. 2kW·비열 1005·온도 상승 10K는 본문의 예, 5K는 비교용 가정이다(가정)."
       ariaLabel="공기 1킬로그램이 10K 데워질 때 싣는 열 10,050줄, 2킬로와트에 필요한 0.199kg/s, 5K일 때 0.398kg/s"
       scenes={SCENES}
       render={(active) => {

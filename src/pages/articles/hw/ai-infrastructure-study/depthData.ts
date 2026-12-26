@@ -7,7 +7,7 @@ export const b300BlueprintDepth = {
     {
       section: "mechanism",
       title: "16노드 기준 BOM 초안",
-      question: "공개 기준만으로 확정할 수 있는 수량과 OEM·현장 결정 뒤에 확정할 수 있는 수량은 무엇입니까?",
+      question: "어떤 수량은 공개 기준만으로 확정되고, 어떤 수량은 OEM·현장 결정이 나야 확정될까?",
       columns: ["항목", "16노드 기준선", "계산·근거", "발주 전 닫을 값"],
       rows: [
         ["8-GPU compute node", "16대", "128 GPU ÷ 8 GPU/node", "DGX 완제품인지 OEM HGX인지, 지원 기간과 spare"],
@@ -19,12 +19,12 @@ export const b300BlueprintDepth = {
         ["compute fabric switch", "미확정", "서버 포트 수만으로 switch 수는 정해지지 않음", "port radix, dual plane, blocking ratio, 32노드 확장"],
         ["rack·power·cooling", "4개 high-density rack 또는 8개 low-density rack 후보", "공개 배치안은 rack당 4대 또는 2대", "건물 전력, 바닥 하중, RDHx·air, cable reach"],
       ],
-      conclusion: "서버와 GPU 수는 계산되지만 switch·optic·cable·DPU·facility 행은 토폴로지와 현장 조건이 정해질 때까지 ‘미확정’으로 남겨야 합니다.",
+      conclusion: "서버와 GPU 수는 계산으로 나오지만, switch·optic·cable·DPU·facility 행은 토폴로지와 현장 조건이 정해질 때까지 ‘미확정’으로 남겨야 한다.",
     },
     {
       section: "mechanism",
       title: "요구사항에서 시험까지 이어지는 추적 원장",
-      question: "BOM 한 행이 ‘왜 필요한가’와 ‘어떻게 합격시킬 것인가’를 설명할 수 있습니까?",
+      question: "BOM 한 행만 보고 ‘왜 필요한가’와 ‘어떻게 합격시킬 것인가’를 답할 수 있을까?",
       columns: ["요구 ID", "입력·가정", "설계 결정", "BOM 영향", "검수 증거"],
       rows: [
         ["REQ-TRN-01", "(가정) 16노드 한 작업, 완료 시간 24시간", "non-blocking dual-plane 후보", "NIC·leaf(서버가 직접 붙는 스위치)·spine(leaf끼리 잇는 상위 스위치)·optic·cable", "16-node all-reduce와 실제 training step time"],
@@ -32,12 +32,12 @@ export const b300BlueprintDepth = {
         ["REQ-EXP-03", "32노드까지 증설", "첫 단계에서 uplink·rack·배관 경로 확보", "빈 port·optic 보류·cable tray", "32노드 증설 BOM에서 교체 항목 0개인지 검토"],
         ["REQ-OPS-04", "노드 한 대 격리 후 나머지 운영", "scheduler drain과 spare 절차", "spare·support entitlement", "node drain→job 재실행→repair→return 절차"],
       ],
-      conclusion: "면접에서는 장비 이름보다 이 한 행을 설명하는 편이 낫습니다. 요구가 설계와 발주, 시험 결과까지 이어지면 ‘왜 이 부품인가’에 답할 수 있습니다.",
+      conclusion: "설계를 설명할 때는 장비 이름을 늘어놓기보다 이런 행 하나를 따라가는 편이 낫다. 요구가 설계와 발주를 거쳐 시험 결과까지 이어져 있으면 ‘왜 이 부품인가’에 답이 나온다.",
     },
     {
       section: "mechanism",
       title: "모델 이름을 인프라 입력으로 바꾸는 장부",
-      question: "‘GLM 계열 모델을 돌린다’는 한 문장을 GPU 수와 검수 조건으로 바꾸려면 무엇을 더 받아야 합니까?",
+      question: "‘GLM 계열 모델을 돌린다’는 한 문장만으로 GPU 수와 검수 조건을 정하려면 무엇을 더 받아야 할까?",
       columns: ["확인할 값", "실제 GLM-5.3-Flash 공개값", "교육용 축소 모델", "인프라 결정"],
       rows: [
         ["전체 가중치", "320B total parameters", "25,730,592 parameters", "Checkpoint dtype별 payload와 모든 expert의 residency를 계산"],
@@ -46,12 +46,12 @@ export const b300BlueprintDepth = {
         ["구조", "Hybrid sparse·linear attention, MoE, multimodal", "단순화한 sparse/linear rhythm과 MoE", "지원 runtime·kernel·parallelism을 실제 checkpoint와 대조"],
         ["검수", "Target model·precision·batch·context로 benchmark", "Synthetic Python task 결과", "교육용 정확도나 VRAM을 production 처리량 근거로 사용하지 않음"],
       ],
-      conclusion: "Total parameter는 저장·weight residency, active parameter는 token당 계산 경로의 한 입력입니다. 둘 가운데 하나만으로 GPU 수를 정하지 않고 context·batch·runtime state와 실제 checkpoint 형식을 함께 봅니다.",
+      conclusion: "Total parameter는 저장·weight residency를, active parameter는 token당 계산 경로를 따질 때 들어가는 입력 하나다. 둘 중 하나만 보고 GPU 수를 정하지 않으며 context·batch·runtime state와 실제 checkpoint 형식을 함께 본다.",
     },
     {
       section: "mechanism",
       title: "가속기 한 장을 납품 일정으로 바꾸는 공급 위험 원장",
-      question: "완제품 서버 수량만 적으면 어떤 병목과 대체 불가능성을 놓칩니까?",
+      question: "완제품 서버 수량만 적어 두면 어떤 병목과 대체할 수 없는 부품을 놓칠까?",
       columns: ["경로", "막히면 보이는 결과", "발주 전에 받을 증거", "설계 대응"],
       rows: [
         ["Logic die·yield", "GPU module 공급량·일정 변동", "OEM 확정 allocation·lead time·지원 SKU", "납기 가정과 대체 SKU의 성능 재검수"],
@@ -60,16 +60,16 @@ export const b300BlueprintDepth = {
         ["Server·fabric", "NIC·optic·switch가 없어 node만 대기", "Port map·optic 양 끝·cable 길이·firmware matrix", "Compute와 network를 별도 납기가 아닌 통합 ready date로 관리"],
         ["Power·cooling", "장비는 도착했지만 rack에 energize 못함", "A/B feed·peak kW·air/liquid boundary·site readiness", "FAT 이전에 facility hold point를 닫음"],
       ],
-      conclusion: "공급망은 회사 이름을 외우는 문제가 아니라 한 부품의 지연이 어느 BOM 행과 합격 시험을 막는지 추적하는 일입니다. 공개 roadmap은 위험 신호일 뿐 계약된 납기 증거가 아닙니다.",
+      conclusion: "공급망을 본다는 것은 회사 이름을 외우는 일이 아니라, 부품 하나가 늦어질 때 어느 BOM 행과 합격 시험이 막히는지 따라가는 일이다. 공개 roadmap은 위험 신호일 뿐 계약된 납기의 증거가 아니다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · 납품 노드 inventory",
-      title: "문서의 8개가 실제 노드에서도 8개인지 확인합니다",
-      question: "발주한 기준 구성과 설치된 PCIe 장치·GPU topology가 일치합니까?",
-      body: "아래 명령은 제품명을 추측하려는 도구가 아니라 납품된 노드의 실물을 BOM과 대조하는 출발점입니다. 각 노드의 원문 출력을 보관하고 serial·BMC inventory와 같은 node ID로 묶습니다.",
+      title: "문서의 8개가 실제 노드에서도 8개인지 확인하기",
+      question: "발주한 기준 구성과 설치된 PCIe 장치·GPU topology는 일치할까?",
+      body: "아래 명령은 제품명을 짐작하는 도구가 아니라 납품된 노드의 실물을 BOM과 맞춰 보는 출발점이다. 노드마다 출력 원문을 보관하고 serial·BMC inventory와 같은 node ID로 묶어 둔다.",
       language: "shell",
       command: [
         "nvidia-smi -L",
@@ -85,7 +85,7 @@ export const b300BlueprintDepth = {
           "mlx5_0 ... mlx5_7                  # 8 E/W adapters",
           "GPU0↔GPU7: NVLink/NVSwitch 경로",
         ].join("\n"),
-        reading: "GPU·SuperNIC 수와 GPU 간 경로가 기준 구성과 맞아야 합니다. 이름만 세지 말고 PCIe 주소와 NUMA·NIC 인접성을 node inventory에 남깁니다.",
+        reading: "GPU·SuperNIC 수와 GPU 간 경로가 기준 구성과 맞아야 한다. 이름만 세고 끝내지 않고 PCIe 주소와 NUMA·NIC 인접성까지 node inventory에 남긴다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -95,7 +95,7 @@ export const b300BlueprintDepth = {
           "mlx5_0 ... mlx5_6                  # 한 장 부족",
           "GPU5 ↔ NIC: SYS                    # 예상보다 먼 경로",
         ].join("\n"),
-        reading: "한 NIC가 없거나 예상 topology가 다르면 곧바로 케이블 문제로 단정하지 않습니다. PCIe inventory, slot population, firmware, BIOS와 OEM 설계를 순서대로 대조합니다.",
+        reading: "NIC 하나가 안 보이거나 topology가 예상과 달라도 곧바로 케이블 탓이라고 단정하지 않는다. PCIe inventory, slot population, firmware, BIOS, OEM 설계를 차례로 대조한다.",
       },
       source: {
         label: "NVIDIA DGX B300 User Guide",
@@ -106,9 +106,9 @@ export const b300BlueprintDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · 확장 전 port budget",
-      title: "32노드 확장에서 교체할 부품을 먼저 찾습니다",
-      question: "16노드를 먼저 설치한 뒤 32노드로 늘릴 때 무엇을 새로 추가하고 무엇을 교체해야 합니까?",
-      body: "switch 수를 임의로 정하지 않고 endpoint·uplink·예비·장애 port를 한 표에서 셉니다. 공식 32·64·128노드 reference architecture는 비교 기준이며, 16노드안을 그대로 보증하는 제품 BOM은 아닙니다.",
+      title: "32노드로 늘릴 때 갈아야 할 부품부터 찾기",
+      question: "16노드를 먼저 설치하고 32노드로 늘린다면 무엇은 새로 더하고 무엇은 갈아야 할까?",
+      body: "switch 수는 임의로 정하지 않고 endpoint·uplink·예비·장애 port를 한 표에서 센다. 공식 32·64·128노드 reference architecture는 비교 기준일 뿐, 16노드안을 그대로 보증하는 제품 BOM이 아니다.",
       language: "text",
       command: [
         "port_budget = endpoint_ports + uplink_ports + spare_ports",
@@ -126,7 +126,7 @@ export const b300BlueprintDepth = {
           "기존 16노드 cable 재배선: 없음",
           "기존 spine 교체: 없음",
         ].join("\n"),
-        reading: "증설이 add-only라면 첫 단계의 선투자 항목과 두 번째 단계의 추가 항목을 분리해 설명할 수 있습니다.",
+        reading: "증설이 더하기만으로 끝나는(add-only) 구조라면 첫 단계에서 미리 사는 항목과 두 번째 단계에서 더하는 항목을 나눠 설명할 수 있다.",
       },
       failure: {
         label: "재설계 조건",
@@ -136,7 +136,7 @@ export const b300BlueprintDepth = {
           "plane B uplink 공간 없음",
           "rack 간 cable reach 초과",
         ].join("\n"),
-        reading: "plane B는 이중 compute 망의 두 번째 면입니다. 초기 CAPEX가 싸더라도 확장 때 운영 중단과 전량 교체가 필요하면 별도 대안으로 표시해야 합니다.",
+        reading: "plane B는 이중 compute 망의 두 번째 면이다. 초기 CAPEX가 싸더라도 확장할 때 운영을 멈추고 전량 교체해야 한다면 별도 대안으로 표시한다.",
       },
       source: {
         label: "NVIDIA HGX AI Factory Logical Architecture",
@@ -147,9 +147,9 @@ export const b300BlueprintDepth = {
     {
       section: "source",
       eyebrow: "실물 3 · model intake receipt",
-      title: "Model card의 숫자를 그대로 GPU 수로 바꾸지 않습니다",
-      question: "Total 320B·active 18B라는 두 숫자에서 확정할 수 있는 것과 아직 모르는 것은 무엇입니까?",
-      body: "아래 장부는 모델 이름을 받은 첫날 작성합니다. GLM-5.3-Flash 교육 과정의 축소 모델은 구조를 배우는 실험이며 production checkpoint의 대용량 계측값이 아닙니다. 실제 배포 전에는 tensor index와 dtype별 byte, target runtime의 memory profile을 다시 수집합니다.",
+      title: "Model card의 숫자는 그대로 GPU 수가 되지 않는다",
+      question: "Total 320B·active 18B라는 두 숫자로 확정할 수 있는 것과 아직 모르는 것은 무엇일까?",
+      body: "아래 장부는 모델 이름을 받은 첫날 작성한다. GLM-5.3-Flash 교육 과정의 축소 모델은 구조를 배우는 실험이지 production checkpoint를 큰 규모로 계측한 값이 아니므로, 실제 배포 전에는 tensor index와 dtype별 byte, target runtime의 memory profile을 다시 모은다.",
       language: "text",
       command: [
         "model_revision = zai-org/GLM-5.3-Flash@<commit>",
@@ -163,12 +163,12 @@ export const b300BlueprintDepth = {
       normal: {
         label: "통과한 intake",
         output: "Model revision·dtype별 payload·context·batch·parallelism·runtime digest가 한 workload ID에 연결됨",
-        reading: "이 상태라야 weight가 들어가는지와 목표 처리량이 나오는지를 서로 다른 시험으로 검증할 수 있습니다.",
+        reading: "여기까지 갖춰야 weight가 들어가는지와 목표 처리량이 나오는지를 서로 다른 시험으로 검증할 수 있다.",
       },
       failure: {
         label: "잘못된 sizing",
         output: "18B active × 2 byte만 계산해 전체 checkpoint도 한 GPU에 들어간다고 판정",
-        reading: "MoE의 비활성 expert도 저장하거나 가져올 위치가 필요합니다. Active 수만으로 weight residency를 지우면 첫 배포에서 OOM 또는 offload 병목을 만납니다.",
+        reading: "MoE는 비활성 expert도 저장해 두거나 가져올 자리가 있어야 한다. Active 수만 보고 weight residency를 빼먹으면 첫 배포에서 OOM이나 offload 병목에 부딪힌다.",
       },
       source: {
         label: "Z.ai GLM-5.3-Flash model card",
@@ -178,17 +178,17 @@ export const b300BlueprintDepth = {
     },
   ],
   sources: [
-    { label: "NVIDIA HGX AI Factory · Components", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html", claim: "HGX B300 한 노드의 8 GPU, 8 ConnectX-8, GPU당 최대 800Gb/s 외부 연결과 BlueField 권장안을 확인했습니다. Local storage 권고는 training server의 CPU socket당 최소 2TB NVMe와 1TB boot drive입니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA HGX AI Factory · Logical Architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", claim: "4-node scalable unit, dual-plane rail-optimized compute fabric와 storage·customer·management 경로를 확인했습니다. 공식 switch 표는 32·64·128 server node 설계점이며 본문의 16-node BOM을 직접 보증하지 않습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX B300 User Guide", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html", claim: "DGX 완제품의 8×288GB GPU memory, 8 ConnectX-8, dual-port BlueField-3 2장, cache 8×3.84TB E1.S, boot 2×1.92TB M.2와 15kW system max를 HGX 권장안과 구분했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX B300 Data Center Best Practices", href: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf", claim: "rack당 4대 high-density와 2대 traditional air-cooled 배치, 평균·피크 전력, cable reach와 site survey 항목을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA SuperPOD B300 Reference Architecture", href: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/", claim: "compute·network·storage·management가 하나의 납품 architecture로 결합되는 범위와 64-node SU 기준을 확인했습니다.", checkedAt },
-    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "설계 뒤 provisioning·Slurm·GPU·NCCL 검증으로 이어지는 실제 배포 순서를 확인했습니다.", checkedAt },
-    { label: "Z.ai · GLM-5.3-Flash model card", href: "https://huggingface.co/zai-org/GLM-5.3-Flash", claim: "실제 공개 모델의 320B total·18B active와 hybrid sparse/linear 구조를 workload intake의 현재 근거로 확인했습니다.", checkedAt },
-    { label: "GLM-5.3-Flash educational course repository", href: "https://github.com/vukrosic/glm-5.3-flash-from-scratch", claim: "25.7M 축소 모델의 코드·측정은 학습용이며 실제 320B 모델 재현이나 B300 sizing evidence가 아니라는 경계를 확인했습니다.", checkedAt },
-    { label: "TSMC · 2025 Annual Report, 3DFabric", href: "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf", claim: "CoWoS가 logic과 HBM을 통합하는 advanced packaging 단계라는 공식 역할을 확인해 package를 독립 BOM·납기 위험으로 분리했습니다. 원 PDF는 2026-10-09 자동 조회가 403으로 막혀 web.archive.org 2026-09-11 사본에서 “CoWoS® advanced packaging service integrates multiple system-on-chip (SoC) chips and the high-bandwidth memory (HBM) stacks” 문장을 확인했습니다.", checkedAt: "2026-10-09" },
-    { label: "CHIPS · AI hardware engine course source", href: "https://github.com/kiankyars/chips", claim: "가속기를 설계·foundry·HBM·packaging·network·data center로 추적하는 강의를 gap discovery에 사용했습니다. 시장 수치와 roadmap은 공식 계약·사양 근거로 사용하지 않았습니다.", checkedAt },
-    { label: "Google Cloud Engineering · AI 시대의 데이터센터 네트워크", href: "https://cloud.google.com/blog/products/networking/data-center-and-global-networks-built-for-ai-era", claim: "대규모 AI cluster에서 scale-up·scale-out·storage·front-end network를 하나의 장애 영역으로 뭉개지 않는 운영 관점을 참고했습니다. B300 BOM 수치의 근거로는 사용하지 않았습니다.", checkedAt },
+    { label: "NVIDIA HGX AI Factory · Components", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html", claim: "HGX B300 한 노드의 8 GPU, 8 ConnectX-8, GPU당 최대 800Gb/s 외부 연결과 BlueField 권장안을 확인했다. Local storage 권고는 training server의 CPU socket당 최소 2TB NVMe와 1TB boot drive다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA HGX AI Factory · Logical Architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", claim: "4-node scalable unit, dual-plane rail-optimized compute fabric와 storage·customer·management 경로를 확인했다. 공식 switch 표는 32·64·128 server node 설계점이라서 본문의 16-node BOM을 직접 보증하지 않는다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 User Guide", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html", claim: "DGX 완제품의 8×288GB GPU memory, 8 ConnectX-8, dual-port BlueField-3 2장, cache 8×3.84TB E1.S, boot 2×1.92TB M.2와 15kW system max를 HGX 권장안과 구분했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 Data Center Best Practices", href: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf", claim: "rack당 4대 high-density와 2대 traditional air-cooled 배치, 평균·피크 전력, cable reach와 site survey 항목을 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA SuperPOD B300 Reference Architecture", href: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/", claim: "compute·network·storage·management가 납품 architecture 하나로 묶이는 범위와 64-node SU 기준을 확인했다.", checkedAt },
+    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "설계 뒤에 provisioning·Slurm·GPU·NCCL 검증으로 이어지는 실제 배포 순서를 확인했다.", checkedAt },
+    { label: "Z.ai · GLM-5.3-Flash model card", href: "https://huggingface.co/zai-org/GLM-5.3-Flash", claim: "실제 공개 모델의 320B total·18B active와 hybrid sparse/linear 구조를 workload intake의 현재 근거로 확인했다.", checkedAt },
+    { label: "GLM-5.3-Flash educational course repository", href: "https://github.com/vukrosic/glm-5.3-flash-from-scratch", claim: "25.7M 축소 모델의 코드·측정은 학습용이며 실제 320B 모델 재현도, B300 sizing evidence도 아니라는 경계를 확인했다.", checkedAt },
+    { label: "TSMC · 2025 Annual Report, 3DFabric", href: "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf", claim: "CoWoS가 logic과 HBM을 통합하는 advanced packaging 단계라는 공식 역할을 확인하고, package를 독립 BOM·납기 위험으로 분리했다. 원 PDF는 2026-10-09 자동 조회가 403으로 막혀 web.archive.org 2026-09-11 사본에서 “CoWoS® advanced packaging service integrates multiple system-on-chip (SoC) chips and the high-bandwidth memory (HBM) stacks” 문장을 확인했다.", checkedAt: "2026-10-09" },
+    { label: "CHIPS · AI hardware engine course source", href: "https://github.com/kiankyars/chips", claim: "가속기를 설계·foundry·HBM·packaging·network·data center로 따라가는 강의를 빠진 곳을 찾는 데 썼다. 시장 수치와 roadmap은 공식 계약·사양의 근거로 쓰지 않았다.", checkedAt },
+    { label: "Google Cloud Engineering · AI 시대의 데이터센터 네트워크", href: "https://cloud.google.com/blog/products/networking/data-center-and-global-networks-built-for-ai-era", claim: "대규모 AI cluster에서 scale-up·scale-out·storage·front-end network를 장애 영역 하나로 뭉개지 않는 운영 관점을 참고했다. B300 BOM 수치의 근거로는 쓰지 않았다.", checkedAt },
   ],
 } satisfies EngineeringDepthData;
 
@@ -197,7 +197,7 @@ export const softwareCompatibilityDepth = {
     {
       section: "source",
       title: "DGX OS 7 공개 조합의 시점 고정",
-      question: "‘최신 버전’이 아니라 어느 날짜의 검증 조합을 canary에 올릴 것입니까?",
+      question: "‘최신 버전’ 말고, 어느 날짜의 검증 조합을 canary에 올릴까?",
       columns: ["층", "2026-09-14 공개값", "함께 확인할 경계", "현장 기록"],
       rows: [
         ["OS·kernel", "DGX OS 7.6.0 / Ubuntu 24.04.5 / kernel 6.8.0-138", "DGX B300 2.3TB는 최소 DGX OS 7.3.1 필요(release notes) · OEM support 범위", "/etc/dgx-release, uname -r"],
@@ -207,12 +207,12 @@ export const softwareCompatibilityDepth = {
         ["NIC firmware", "ConnectX-8 40.47.3576", "adapter PSID·OEM 승인 image", "mstflint query, devlink info"],
         ["container runtime", "NVIDIA Container Toolkit 1.20.0", "containerd·Docker와 GPU injection", "nvidia-ctk, runtime config"],
       ],
-      conclusion: "이 표는 2026-09-14 DGX OS 7.6.0 release snapshot이지 현재 repository의 움직이는 값이 아닙니다. 2026-11-02 current 표의 GPU driver는 이미 580.196.07입니다. 선택한 DGX/OEM support matrix와 application test를 통과한 고정 행만 production baseline이 됩니다.",
+      conclusion: "이 표는 2026-09-14 DGX OS 7.6.0 release snapshot이며 현재 repository의 움직이는 값은 아니다. 2026-11-02 current 표의 GPU driver는 이미 580.196.07이다. 선택한 DGX/OEM support matrix와 application test를 통과한 고정 행만 production baseline이 된다.",
     },
     {
       section: "mechanism",
       title: "한 노드 canary에서 16노드 rollout까지",
-      question: "패키지 설치 성공이 아니라 어떤 순서로 계산·RDMA·collective를 다시 증명합니까?",
+      question: "패키지가 설치됐다는 것을 넘어, 계산·RDMA·collective를 어떤 순서로 다시 증명할까?",
       columns: ["단계", "범위", "통과 증거", "실패 시 멈출 지점"],
       rows: [
         ["0. rollback 준비", "기존 image·firmware·config", "복구 image와 out-of-band 접속", "rollback 경로가 없으면 변경 금지"],
@@ -222,16 +222,16 @@ export const softwareCompatibilityDepth = {
         ["4. collective", "2→4→16 nodes", "NCCL transport log와 bandwidth baseline", "첫 실패 규모와 rank를 보존"],
         ["5. application", "대표 training/inference", "step time·error·checkpoint와 rollback", "microbenchmark만으로 rollout 금지"],
       ],
-      conclusion: "한 층이 실패하면 그 아래 시험 결과까지 함께 보존하고 확대를 멈춥니다. 1→2→4→16노드로 넓혀야 처음 어긋난 경계를 찾을 수 있습니다.",
+      conclusion: "한 층이 실패하면 그 아래 시험 결과까지 함께 남기고 확대를 멈춘다. 1→2→4→16노드로 넓혀 가야 처음 어긋난 경계를 찾을 수 있다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · host manifest",
-      title: "한 번의 수집으로 여덟 층을 같은 node ID에 묶습니다",
-      question: "컨테이너 digest가 같아도 host driver·NIC firmware가 다른 노드를 찾을 수 있습니까?",
-      body: "출력 전문을 노드별 파일로 보관하고 package version만 복사하지 않습니다. kernel module, 실제로 load된 library, PCIe device와 firmware가 같은 node ID 아래 있어야 차이를 비교할 수 있습니다.",
+      title: "한 번의 수집으로 여덟 층을 같은 node ID에 묶기",
+      question: "컨테이너 digest가 같아도 host driver·NIC firmware가 다른 노드를 찾아낼 수 있을까?",
+      body: "package version만 옮겨 적지 말고 출력 전문을 노드별 파일로 보관한다. kernel module, 실제로 load된 library, PCIe device와 firmware가 같은 node ID 아래 모여 있어야 차이를 비교할 수 있다.",
       language: "shell",
       command: [
         "cat /etc/dgx-release",
@@ -254,7 +254,7 @@ export const softwareCompatibilityDepth = {
           "128/128 E/W RDMA ports ACTIVE",
           "firmware exception: 0",
         ].join("\n"),
-        reading: "같음 자체가 성능을 보장하지는 않지만, 서로 다른 노드 하나 때문에 communicator 전체가 기다리는 위험을 먼저 제거합니다.",
+        reading: "값이 같다고 성능까지 보장되지는 않는다. 다만 다른 노드 하나 때문에 communicator 전체가 기다리는 위험은 먼저 없앨 수 있다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -264,7 +264,7 @@ export const softwareCompatibilityDepth = {
           "dgx-07 mlx5_4: state DOWN",
           "dgx-12: libnccl.so.2 => image-local 2.30.x",
         ].join("\n"),
-        reading: "kernel 차이, link down, container 안 NCCL 차이는 서로 다른 장애입니다. ‘버전 불일치’ 하나로 묶지 말고 해당 노드를 drain한 뒤 층별로 고칩니다.",
+        reading: "kernel 차이, link down, container 안 NCCL 차이는 서로 다른 장애다. ‘버전 불일치’ 하나로 묶지 않고, 해당 노드를 drain한 뒤 층별로 고친다.",
       },
       source: {
         label: "NVIDIA DGX OS 7 Release Notes",
@@ -275,9 +275,9 @@ export const softwareCompatibilityDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · communicator 초기화",
-      title: "NCCL이 RDMA를 골랐는지 log에서 확인합니다",
-      question: "all-reduce가 실행됐다는 사실과 의도한 NIC·transport를 썼다는 사실을 구분할 수 있습니까?",
-      body: "debug 변수는 문제를 찾을 때만 켜고 production script에 영구 고정하지 않습니다. host별로 다른 파일에 기록해야 rank 로그가 서로 덮이지 않습니다.",
+      title: "NCCL이 RDMA를 골랐는지 log로 확인하기",
+      question: "all-reduce가 실행됐다는 것과 의도한 NIC·transport를 썼다는 것을 구분할 수 있을까?",
+      body: "debug 변수는 문제를 찾을 때만 켜고 production script에 영구히 박아 두지 않는다. host별로 다른 파일에 기록해야 rank 로그가 서로를 덮어쓰지 않는다.",
       language: "shell",
       command: [
         "export NCCL_DEBUG=INFO",
@@ -294,7 +294,7 @@ export const softwareCompatibilityDepth = {
           "Connected all rings",
           "Out of bounds values : 0",
         ].join("\n"),
-        reading: "NET/IB transport, 선택된 HCA·port, 모든 rank 연결, data validation을 함께 봅니다. bandwidth 값은 같은 message size와 node 수의 baseline과 비교합니다.",
+        reading: "NET/IB transport, 선택된 HCA·port, 모든 rank의 연결, data validation을 함께 본다. bandwidth 값은 message size와 node 수가 같은 baseline과 견준다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -304,7 +304,7 @@ export const softwareCompatibilityDepth = {
           "NET/Socket : Using bond0",
           "rank 13: communicator init timeout",
         ].join("\n"),
-        reading: "작업이 socket fallback으로 끝날 수도 있으므로 exit code 0만 보면 놓칩니다. HCA visibility, GID·route, memory registration, firewall 순서로 좁힙니다.",
+        reading: "작업이 socket fallback으로 끝나 버릴 수도 있어서 exit code 0만 보면 놓친다. HCA visibility, GID·route, memory registration, firewall 순서로 좁혀 간다.",
       },
       source: {
         label: "NVIDIA NCCL Environment Variables",
@@ -316,8 +316,8 @@ export const softwareCompatibilityDepth = {
       section: "limits",
       eyebrow: "실패 추적 · upgrade regression",
       title: "MOFED 의존 application이 DOCA-OFED 전환 뒤 멈춘 경우",
-      question: "‘driver update가 문제’라는 추측을 재현 가능한 원인으로 어떻게 바꿉니까?",
-      body: "먼저 변경 전 manifest와 canary manifest를 diff하고, 동일 image로 verbs test와 NCCL test를 각각 실행합니다. verbs부터 실패하면 application이나 NCCL을 고치지 않습니다. verbs는 통과하고 NCCL만 실패할 때 library load path와 transport log를 확인합니다.",
+      question: "‘driver update가 문제’라는 추측을 어떻게 재현할 수 있는 원인으로 바꿀까?",
+      body: "먼저 변경 전 manifest와 canary manifest를 diff하고, 같은 image로 verbs test와 NCCL test를 각각 돌린다. verbs부터 실패하면 application이나 NCCL에는 손대지 않는다. verbs는 통과하는데 NCCL만 실패할 때 library load path와 transport log를 확인한다.",
       language: "text",
       command: [
         "증상: canary 1대에서 multi-node job init timeout",
@@ -330,12 +330,12 @@ export const softwareCompatibilityDepth = {
       normal: {
         label: "증거가 닫힌 상태",
         output: "변경 전·후 manifest, 첫 실패 명령, exit code, host/rank log, rollback 결과가 한 incident ID에 연결됨",
-        reading: "이 정도가 있어야 ‘호환성 문제였다’가 아니라 어느 경계가 어긋났는지 설명할 수 있습니다.",
+        reading: "이만큼 남아 있어야 ‘호환성 문제였다’에서 멈추지 않고 어느 경계가 어긋났는지 설명할 수 있다.",
       },
       failure: {
         label: "원인을 모르는 상태",
         output: "패키지를 여러 개 동시에 갱신함 / debug log 없음 / 실패 node를 재부팅해 상태 소실 / rollback image 없음",
-        reading: "원인을 증명할 수 없으므로 해결됐다고 닫지 않고, 다시 나타났을 때 수집할 증거와 변경 절차를 남깁니다.",
+        reading: "원인을 증명할 수 없으니 해결됐다고 닫지 않는다. 대신 다시 나타나면 모을 증거와 변경 절차를 남긴다.",
       },
       source: {
         label: "NVIDIA DGX OS Upgrade Advisory",
@@ -345,15 +345,15 @@ export const softwareCompatibilityDepth = {
     },
   ],
   sources: [
-    { label: "NVIDIA DGX OS 7 Release Notes", href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html", claim: "DGX OS 7.6.0 release snapshot의 driver 580.178.04와 2026-10-27 갱신된 current repository driver 580.196.07이 다름을 확인했습니다. OS·kernel·CUDA·NCCL·DOCA OFED·firmware를 release ID와 확인일로 고정해야 합니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX OS Upgrade Guide", href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/upgrading-the-os.html", claim: "DGX OS 6→7에서 MOFED가 DOCA-OFED로 바뀌며 일부 의존 application을 먼저 canary 검증하라는 경계를 확인했습니다.", checkedAt },
-    { label: "NVIDIA DOCA Profiles", href: "https://docs.nvidia.com/doca/sdk/doca-profiles/", claim: "doca-ofed profile은 MLNX_OFED driver·tool 범위이며 추가 DOCA library를 포함하지 않음을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA MLNX_OFED Documentation · Introduction", href: "https://docs.nvidia.com/networking/display/mlnxofedv24100700/introduction", claim: "“MLNX_OFED has transitioned into DOCA-Host, and now available as DOCA-OFED”와 “MLNX_OFED last standalone release is October 2024 Long Term Support (3 years). Starting January 2025 all new features will be included in DOCA-OFED only.”를 확인했습니다. 현재 주소는 networking-docs.nvidia.com/mlnxofedswum/24100700/introduction으로 넘어갑니다.", checkedAt: "2026-10-09" },
-    { label: "OpenFabrics Alliance · OFED for Linux", href: "https://www.openfabrics.org/ofed-for-linux/", claim: "“It is an OpenFabrics distribution of the RDMA/Advanced Networks code base.”로 OFA의 OFED가 NVIDIA 배포판과 다른 주체의 배포판임을 확인했습니다.", checkedAt: "2026-10-09" },
-    { label: "NVIDIA NCCL User Guide", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html", claim: "NCCL은 process launcher나 scheduler가 아닌 collective communication library라는 역할을 확인했습니다.", checkedAt },
-    { label: "NVIDIA NCCL Environment Variables", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html", claim: "NCCL_DEBUG_SUBSYS와 host·process별 NCCL_DEBUG_FILE 형식, 같은 파일명을 쓰면 log가 손실·손상될 수 있다는 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA GPU Operator Platform Support", href: "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html", claim: "Operator·driver·toolkit·device plugin·GDS와 OS·Kubernetes·runtime의 지원 조합을 별도 matrix로 확인해야 함을 반영했습니다.", checkedAt },
-    { label: "NVIDIA MFT mstflint Guide (2025-05-19 보관 사본)", href: "https://web.archive.org/web/20250519105147/https://docs.nvidia.com/networking/display/mstflint-package-firmware-burning-and-diagnostics-tools-documentation-v4-30-0.0.pdf", claim: "NIC firmware query와 image query를 구분하고 실제 adapter firmware를 manifest에 수집하는 명령의 출처입니다. 원 주소는 2026-10-09 확인 시 404라 2025-05-19 보관 사본으로 바꿨고, 사본 PDF는 텍스트 추출이 되지 않아 명령 문장을 다시 대조하지 못했습니다.", checkedAt: "2026-10-09" },
+    { label: "NVIDIA DGX OS 7 Release Notes", href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html", claim: "DGX OS 7.6.0 release snapshot의 driver 580.178.04와 2026-10-27 갱신된 current repository driver 580.196.07이 다른 것을 확인했다. OS·kernel·CUDA·NCCL·DOCA OFED·firmware는 release ID와 확인일로 고정해야 한다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX OS Upgrade Guide", href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/upgrading-the-os.html", claim: "DGX OS 6→7에서 MOFED가 DOCA-OFED로 바뀌며, 일부 의존 application은 먼저 canary로 검증하라는 경계를 확인했다.", checkedAt },
+    { label: "NVIDIA DOCA Profiles", href: "https://docs.nvidia.com/doca/sdk/doca-profiles/", claim: "doca-ofed profile은 MLNX_OFED driver·tool 범위이고 추가 DOCA library를 포함하지 않는다는 것을 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA MLNX_OFED Documentation · Introduction", href: "https://docs.nvidia.com/networking/display/mlnxofedv24100700/introduction", claim: "“MLNX_OFED has transitioned into DOCA-Host, and now available as DOCA-OFED”와 “MLNX_OFED last standalone release is October 2024 Long Term Support (3 years). Starting January 2025 all new features will be included in DOCA-OFED only.”를 확인했다. 현재 주소는 networking-docs.nvidia.com/mlnxofedswum/24100700/introduction으로 넘어간다.", checkedAt: "2026-10-09" },
+    { label: "OpenFabrics Alliance · OFED for Linux", href: "https://www.openfabrics.org/ofed-for-linux/", claim: "“It is an OpenFabrics distribution of the RDMA/Advanced Networks code base.”로 OFA의 OFED가 NVIDIA 배포판과는 다른 주체의 배포판임을 확인했다.", checkedAt: "2026-10-09" },
+    { label: "NVIDIA NCCL User Guide", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html", claim: "NCCL의 역할은 collective communication library이며 process launcher나 scheduler가 아니라는 것을 확인했다.", checkedAt },
+    { label: "NVIDIA NCCL Environment Variables", href: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html", claim: "NCCL_DEBUG_SUBSYS와 host·process별 NCCL_DEBUG_FILE 형식, 그리고 같은 파일명을 쓰면 log가 손실·손상될 수 있다는 경계를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA GPU Operator Platform Support", href: "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html", claim: "Operator·driver·toolkit·device plugin·GDS와 OS·Kubernetes·runtime의 지원 조합은 별도 matrix로 확인해야 한다는 점을 반영했다.", checkedAt },
+    { label: "NVIDIA MFT mstflint Guide (2025-05-19 보관 사본)", href: "https://web.archive.org/web/20250519105147/https://docs.nvidia.com/networking/display/mstflint-package-firmware-burning-and-diagnostics-tools-documentation-v4-30-0.0.pdf", claim: "NIC firmware query와 image query를 구분하고 실제 adapter firmware를 manifest에 수집하는 명령의 출처다. 원 주소는 2026-10-09 확인 시 404라 2025-05-19 보관 사본으로 바꿨는데, 사본 PDF는 텍스트 추출이 되지 않아 명령 문장을 다시 대조하지 못했다.", checkedAt: "2026-10-09" },
   ],
 } satisfies EngineeringDepthData;
 
@@ -362,7 +362,7 @@ export const schedulerChoiceDepth = {
     {
       section: "mechanism",
       title: "128 GPU workload를 실행 생애로 분해한 선택표",
-      question: "같은 GPU 수를 요구해도 어떤 작업은 Slurm에, 어떤 작업은 Kubernetes에 더 자연스럽습니까?",
+      question: "요구하는 GPU 수가 같은데도 어떤 작업은 Slurm에, 어떤 작업은 Kubernetes에 더 자연스럽게 맞는 까닭은 무엇일까?",
       columns: ["관찰할 조건", "8노드 training job", "상시 inference service", "선택에 주는 영향"],
       rows: [
         ["시작 조건", "64 GPU가 함께 준비돼야 함", "replica가 한 개씩 늘어도 됨", "gang·topology allocation 대 rollout"],
@@ -371,12 +371,12 @@ export const schedulerChoiceDepth = {
         ["우선순위", "queue·fair-share·reservation", "SLO·autoscaling·disruption", "사용자 대기 공정성 대 서비스 가용성"],
         ["운영 객체", "node·partition·job·step", "node·Pod·Job·Service", "같은 GPU를 두 control plane이 소유하지 않게 함"],
       ],
-      conclusion: "도구 기능의 개수보다 작업이 언제 함께 시작하고, 언제 끝나며, 실패 뒤 무엇을 다시 만드는지가 선택을 가릅니다.",
+      conclusion: "선택을 가르는 것은 도구의 기능 개수가 아니라 작업이 언제 함께 시작하고 언제 끝나며 실패한 뒤 무엇을 다시 만드느냐다.",
     },
     {
       section: "comparison",
       title: "Operator가 같은 객체를 안전하게 되돌리는 원장",
-      question: "GPU software 상태를 자동화할 때 scheduler와 다른 어떤 실패 경계를 다뤄야 합니까?",
+      question: "GPU software 상태를 자동으로 맞출 때는 scheduler와 다른 어떤 실패 경계를 다뤄야 할까?",
       columns: ["관찰한 사건", "확인할 필드·동작", "잘못된 구현", "안전한 경계"],
       rows: [
         ["사용자가 spec 변경", "metadata.generation과 observedGeneration", "status 갱신도 새 설치 요청으로 처리", "Spec 변경과 status-only event를 구분하고 condition으로 완료 표시"],
@@ -385,12 +385,12 @@ export const schedulerChoiceDepth = {
         ["삭제 요청", "deletionTimestamp·finalizers", "외부 driver artifact를 남긴 채 CR 삭제", "외부 정리를 확인한 뒤 자기 finalizer만 제거"],
         ["worker 수 증가", "MaxConcurrentReconciles·queue key", "공유 외부 API와 node state를 무제한 병렬 변경", "객체 key별 직렬성에 기대지 말고 rate·shared state·idempotency 검증"],
       ],
-      conclusion: "Operator는 GPU를 어느 작업에 줄지 결정하는 scheduler가 아닙니다. 선언한 GPU software 상태로 반복해서 수렴시키는 controller이며, 충돌·삭제·재전달에서도 같은 결과를 만들어야 합니다.",
+      conclusion: "Operator는 어느 작업에 GPU를 줄지 정하는 scheduler가 아니다. 선언해 둔 GPU software 상태로 거듭 수렴시키는 controller여서, 충돌이 나거나 삭제되거나 event가 다시 와도 같은 결과를 내야 한다.",
     },
     {
       section: "limits",
       title: "Slurm과 Kubernetes를 함께 둘 때의 소유권 원장",
-      question: "두 scheduler가 같은 16노드를 동시에 할당하지 않도록 어느 경계를 고정합니까?",
+      question: "두 scheduler가 같은 16노드를 동시에 내주지 않게 하려면 어느 경계를 못 박아야 할까?",
       columns: ["자원·상태", "정본 owner", "다른 쪽의 허용 범위", "충돌 신호"],
       rows: [
         ["bare-metal node allocation", "Slurm 또는 Kubernetes 중 하나", "API를 통한 요청만", "동일 GPU가 두 workload에 노출"],
@@ -399,16 +399,16 @@ export const schedulerChoiceDepth = {
         ["inference replica", "Kubernetes", "Slurm은 전용 partition을 건드리지 않음", "service node를 batch가 선점"],
         ["accounting", "통합 cost ledger", "각 scheduler의 원자료 보존", "같은 GPU-hour 이중 집계"],
       ],
-      conclusion: "공존은 두 scheduler를 같은 노드에 겹쳐 설치하는 뜻이 아닙니다. node pool·시간대·API gateway 가운데 하나로 ownership을 분리해야 합니다.",
+      conclusion: "공존한다는 말이 두 scheduler를 같은 노드에 겹쳐 설치한다는 뜻은 아니다. node pool이든 시간대든 API gateway든 하나를 골라 ownership을 갈라야 한다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · Slurm GPU allocation",
-      title: "8개 GPU가 있는 노드 16대를 scheduler inventory에 맞춥니다",
-      question: "구성값 128과 실제 감지값 128이 다르면 node가 자동으로 격리됩니까?",
-      body: "아래는 구조를 보여 주는 최소 예시입니다. CPU·memory·socket·partition 정책은 실제 B300 inventory와 site policy로 채워야 하며, 그대로 production에 복사하는 완성 설정은 아닙니다.",
+      title: "GPU 8개짜리 노드 16대를 scheduler inventory에 맞추기",
+      question: "구성값 128과 실제 감지값 128이 어긋나면 node가 자동으로 격리될까?",
+      body: "아래는 구조를 보여 주는 최소 예시다. CPU·memory·socket·partition 정책은 실제 B300 inventory와 site policy에 맞춰 채워야 하며, 이대로 production에 복사해 쓰는 완성 설정은 아니다.",
       language: "slurm.conf + gres.conf",
       command: [
         "# slurm.conf (설명용 최소 예시)",
@@ -429,7 +429,7 @@ export const schedulerChoiceDepth = {
           "train        16 idle  dgx-[01-16]",
           "Gres=gpu:b300:8  CfgTRES=...gres/gpu=128",
         ].join("\n"),
-        reading: "node inventory와 GRES 합계가 맞아야 합니다. job은 --nodes와 --gpus-per-node를 함께 요구해 노드 수와 GPU 밀도를 명시합니다.",
+        reading: "node inventory와 GRES 합계가 맞아야 한다. job은 --nodes와 --gpus-per-node를 함께 요구해서 노드 수와 GPU 밀도를 명시한다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -443,7 +443,7 @@ export const schedulerChoiceDepth = {
           "REASON               USER      TIMESTAMP           NODELIST",
           "gpu count too low (7 slurm     2026-10-09T09:12:00 dgx-07",
         ].join("\n"),
-        reading: "slurm.conf에 8개를 적었는데 slurmd가 7개만 보고하면 slurmctld가 등록을 무효로 표시하고 node를 drain합니다. 이유 문자열은 `scontrol show node`에서 전체가, `sinfo -R`에서는 앞 20자만 보입니다. 부족한 GPU를 숨기고 scheduling하지 않습니다. PCIe/GPU health와 gres mapping을 고친 뒤 node를 resume합니다.",
+        reading: "slurm.conf에는 8개를 적었는데 slurmd가 7개만 보고하면, slurmctld가 등록을 무효로 표시하고 node를 drain한다. 이유 문자열은 `scontrol show node`에서는 전체가 보이지만 `sinfo -R`에서는 앞 20자만 나온다. 모자란 GPU를 숨긴 채 scheduling하지 않는 것이다. PCIe/GPU health와 gres mapping을 고친 다음 node를 resume한다.",
       },
       source: {
         label: "SchedMD GRES Scheduling",
@@ -454,9 +454,9 @@ export const schedulerChoiceDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · 8노드 job",
-      title: "allocation과 job step을 분리해 실행합니다",
-      question: "64 GPU를 확보한 것과 그 위에 64개 rank를 띄운 것을 구분할 수 있습니까?",
-      body: "sbatch가 node와 GPU를 예약하고, srun이 그 allocation 안에서 process를 시작합니다. pending reason을 보지 않고 ‘scheduler가 느리다’고 결론내리지 않습니다.",
+      title: "allocation을 받고 job step을 따로 띄우기",
+      question: "GPU 64개를 확보한 일과 그 위에 rank 64개를 띄운 일을 구분할 수 있을까?",
+      body: "sbatch가 node와 GPU를 예약하면 srun이 그 allocation 안에서 process를 시작한다. pending reason을 보지 않은 채 ‘scheduler가 느리다’고 결론 내리지 않는다.",
       language: "bash",
       command: [
         "#!/usr/bin/env bash",
@@ -474,12 +474,12 @@ export const schedulerChoiceDepth = {
       normal: {
         label: "정상 판독 · 예시 출력",
         output: "4821  train  llm-train  RUNNING  8  dgx-[01-08]",
-        reading: "allocation이 8노드에 걸쳐 RUNNING이며 step의 rank 수와 CUDA_VISIBLE_DEVICES를 별도로 확인합니다.",
+        reading: "allocation이 8노드에 걸쳐 RUNNING 상태다. step의 rank 수와 CUDA_VISIBLE_DEVICES는 따로 확인한다.",
       },
       failure: {
         label: "대기 판독 · 예시 출력",
         output: "4821  train  llm-train  PENDING  8  (Resources)",
-        reading: "PENDING은 실패가 아닙니다. Reason이 Resources인지 Priority인지, topology·reservation 조건인지 확인하고 예상 시작 시각과 fair-share를 설명합니다.",
+        reading: "PENDING은 실패가 아니다. Reason이 Resources인지 Priority인지, topology·reservation 조건 때문인지 확인하고 예상 시작 시각과 fair-share를 설명해 준다.",
       },
       source: {
         label: "SchedMD Quick Start and Job States",
@@ -490,9 +490,9 @@ export const schedulerChoiceDepth = {
     {
       section: "comparison",
       eyebrow: "실물 3 · Kubernetes batch Job",
-      title: "Pod 여덟 개가 생긴 것과 여덟 개가 함께 시작한 것을 구분합니다",
-      question: "parallelism=8만으로 8노드 분산 학습의 공동 시작이 보장됩니까?",
-      body: "아래 Job은 각 Pod가 GPU 8개를 요구한다는 사실만 표현하고 `spec.scheduling`은 넣지 않았습니다. 따라서 기본 scheduler가 Pod를 하나씩 bind할 수 있습니다. Kubernetes v1.36의 WorkloadWithJob 알파 기능을 쓰면 gang·topology 의도를 적을 수 있지만 기본 비활성이므로, 실제 cluster version·feature gate·Workload·PodGroup 또는 Kueue·JobSet 통합 상태를 별도 검증해야 합니다.",
+      title: "Pod 여덟 개가 생긴 것과 함께 시작한 것은 다르다",
+      question: "parallelism=8만 적으면 8노드 분산 학습의 공동 시작이 보장될까?",
+      body: "아래 Job은 Pod마다 GPU 8개를 요구한다고만 적고 `spec.scheduling`은 뺐다. 그래서 기본 scheduler는 Pod를 하나씩 bind할 수 있다. Kubernetes v1.36의 WorkloadWithJob 알파 기능으로 gang·topology 의도를 적을 수는 있지만 기본 비활성이라, 실제 cluster version·feature gate·Workload·PodGroup이나 Kueue·JobSet 통합 상태를 따로 검증해야 한다.",
       language: "yaml",
       command: [
         "apiVersion: batch/v1",
@@ -516,12 +516,12 @@ export const schedulerChoiceDepth = {
       normal: {
         label: "의도한 상태 · 예시 출력",
         output: "8 Pods: Running / 8 nodes / GPU limit 8 each / workload admitted as one group",
-        reading: "Pod 수만 보지 않고 admission group, node topology, rank rendezvous와 실패 시 전체 job 동작을 확인합니다.",
+        reading: "Pod 수만 보지 않는다. admission group, node topology, rank rendezvous, 그리고 실패했을 때 job 전체가 어떻게 움직이는지까지 확인한다.",
       },
       failure: {
         label: "부분 시작 · 예시 출력",
         output: "6 Pods Running, 2 Pods Pending (Insufficient nvidia.com/gpu)",
-        reading: "여섯 Pod가 GPU를 잡은 채 rendezvous에서 기다릴 수 있습니다. queue admission이나 gang policy가 없으면 cluster utilization도 나빠집니다.",
+        reading: "Pod 여섯 개가 GPU를 쥔 채 rendezvous에서 기다릴 수 있다. queue admission이나 gang policy가 없으면 cluster utilization까지 나빠진다.",
       },
       source: {
         label: "Kubernetes Jobs",
@@ -532,9 +532,9 @@ export const schedulerChoiceDepth = {
     {
       section: "comparison",
       eyebrow: "실물 4 · reconcile 상태",
-      title: "Ready=True 한 줄보다 generation과 condition을 함께 봅니다",
-      question: "Status가 바뀔 때마다 controller가 자기 자신을 다시 깨우는 loop와 오래된 완료 표시를 어떻게 구분합니까?",
-      body: "아래 명령은 GPU Operator의 ClusterPolicy를 예로 든 관측 절차입니다. Custom resource의 실제 field는 설치한 Operator version의 CRD를 기준으로 확인합니다. 핵심은 desired spec의 generation과 controller가 처리했다고 기록한 observed generation, finalizer와 condition을 같은 시각에 보관하는 것입니다.",
+      title: "Ready=True 한 줄만 말고 generation과 condition까지",
+      question: "Status가 바뀔 때마다 controller가 자기 자신을 다시 깨우는 loop와, 이미 낡은 완료 표시는 어떻게 가려낼까?",
+      body: "아래 명령은 GPU Operator의 ClusterPolicy를 예로 든 관측 절차다. Custom resource의 실제 field는 설치한 Operator version의 CRD를 보고 확인해야 한다. 요점은 desired spec의 generation, controller가 처리했다고 기록한 observed generation, finalizer와 condition을 같은 시각에 남겨 두는 것이다.",
       language: "shell",
       command: [
         "kubectl get clusterpolicy -o json | jq '{",
@@ -551,12 +551,12 @@ export const schedulerChoiceDepth = {
       normal: {
         label: "수렴 판독 · 예시 출력",
         output: "(예시 출력 — 실측 아님)\ngeneration=7 / observedGeneration=7 / Ready=True\n같은 spec에서 반복 외부 생성 없음",
-        reading: "현재 spec을 처리한 상태가 Ready이며 재전달된 event가 no-op으로 끝났는지 log와 함께 확인합니다.",
+        reading: "지금 spec을 처리한 상태의 Ready인지 확인하고, 다시 전달된 event가 no-op으로 끝났는지는 log를 함께 본다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
         output: "(예시 출력 — 실측 아님)\ngeneration=8 / observedGeneration=7 / Ready=True\n409 Conflict 반복 또는 Terminating+finalizer 정체",
-        reading: "Ready가 이전 generation의 결과일 수 있습니다. Conflict면 refetch 후 제한된 재시도를, 삭제 정체면 finalizer owner의 외부 정리 실패를 먼저 찾습니다.",
+        reading: "Ready가 이전 generation의 결과일 수 있다. Conflict라면 객체를 refetch한 뒤 횟수를 제한해 재시도하고, 삭제가 멈춰 있으면 finalizer owner의 외부 정리가 실패했는지부터 찾는다.",
       },
       source: {
         label: "Kubernetes API concepts and finalizers",
@@ -566,23 +566,23 @@ export const schedulerChoiceDepth = {
     },
   ],
   sources: [
-    { label: "SchedMD Quick Start", href: "https://slurm.schedmd.com/quickstart.html", claim: "Slurm이 resource allocation, job step 실행, queue arbitration을 나누고 PENDING reason으로 Resources와 Priority를 구분하는 기본 모델을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "SchedMD GRES Scheduling", href: "https://slurm.schedmd.com/gres.html", claim: "GPU inventory·request·CUDA_VISIBLE_DEVICES·accounting과 감지 수량 불일치 시 DRAIN 동작을 확인했습니다.", checkedAt },
-    { label: "SchedMD sinfo(1)", href: "https://slurm.schedmd.com/sinfo.html", claim: "-R, --list-reasons가 down·drained·fail·failing node의 reason을 보여 주고 “the first 20 characters of the reason field”만 표시한다는 설명을 확인했습니다.", checkedAt: "2026-10-09" },
-    { label: "SchedMD Slurm source · gres.c", href: "https://github.com/SchedMD/slurm/blob/master/src/interfaces/gres.c", claim: "설정 수보다 적게 발견된 GRES에 “<GRES 이름> count too low (<발견 수> < <설정 수>)” 형식의 reason을 만들고, node_mgr.c가 그 reason으로 INVALID_REG 표시와 drain_nodes를 호출하는 경로를 2026-10-09 master에서 확인했습니다. 실물 1의 출력은 이 경로를 따른 예시입니다.", checkedAt: "2026-10-09" },
-    { label: "SchedMD Topology Guide", href: "https://slurm.schedmd.com/topology.html", claim: "tree·block topology가 multi-node job placement와 fragmentation에 미치는 공식 선택 기준을 확인했습니다.", checkedAt },
-    { label: "SchedMD Job State Codes", href: "https://slurm.schedmd.com/job_state_codes.html", claim: "PENDING·RUNNING·FAILED·NODE_FAIL 등 state와 reason을 분리해 읽는 기준을 확인했습니다.", checkedAt },
-    { label: "Kubernetes Jobs", href: "https://kubernetes.io/docs/concepts/workloads/controllers/job/", claim: "완료형 workload의 Pod 생성·재시도·parallelism을 확인했습니다. v1.36부터 기본 비활성인 WorkloadWithJob 알파 기능은 `spec.scheduling`을 Workload·PodGroup으로 바꾸지만, Basic 정책은 Pod별 배치를 유지합니다.", checkedAt: "2026-11-02" },
-    { label: "Kubernetes Scheduling Framework", href: "https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/", claim: "기본 scheduler에서 Pod 하나의 scheduling cycle과 binding cycle이 판단 단위이며, scheduling cycle은 직렬·binding cycle은 병렬일 수 있음을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA GPU Operator Platform Support", href: "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html", claim: "Kubernetes에서 driver·toolkit·device plugin·DCGM을 운영할 때 OS·runtime·operator version matrix를 확인해야 함을 반영했습니다.", checkedAt },
-    { label: "Kubebuilder · Good Practices", href: "https://go.kubebuilder.io/reference/good-practices.html", claim: "한 Kind당 한 controller, idempotent reconciliation과 status condition의 기본 경계를 확인했습니다.", checkedAt },
-    { label: "Kubernetes · API Concepts", href: "https://kubernetes.io/docs/reference/using-api/api-concepts/", claim: "resourceVersion이 watch와 optimistic update에서 가리키는 버전 의미와 오래된 상태 처리 경계를 확인했습니다.", checkedAt },
-    { label: "Kubernetes · Finalizers", href: "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/", claim: "deletionTimestamp 뒤 외부 정리를 마칠 때까지 객체가 남고 controller가 finalizer를 제거하는 생애를 확인했습니다.", checkedAt },
-    { label: "controller-runtime · predicates", href: "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/predicate", claim: "GenerationChangedPredicate의 status-only event filter와 API별 generation caveat를 확인했습니다.", checkedAt },
-    { label: "controller-runtime · controller Options", href: "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/controller", claim: "MaxConcurrentReconciles가 workqueue worker 수를 정하며 같은 key는 현재 reconcile 뒤 다시 처리되는 동시성 경계를 확인했습니다.", checkedAt },
-    { label: "client-go · RetryOnConflict", href: "https://pkg.go.dev/k8s.io/client-go/util/retry", claim: "409 conflict 때 매 시도 최신 객체를 다시 읽고 제한된 backoff로 update를 재시도하는 공식 패턴을 확인했습니다.", checkedAt },
-    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "B300 cluster에서 Slurm 설치, sinfo, GPU job과 NCCL validation의 실제 흐름을 확인했습니다.", checkedAt },
-    { label: "CoreWeave Engineering · AI infrastructure goodput", href: "https://coreweave.com/blog/achieve-ai-infrastructure-goodput-of-up-to-96-with-3-key-strategies", claim: "scheduler 선택을 GPU 할당률 하나가 아니라 queue·장애 복구·checkpoint를 포함한 useful work 관점에서 보는 운영 사례를 참고했습니다. 제품 성능 보장값으로 인용하지 않았습니다.", checkedAt },
+    { label: "SchedMD Quick Start", href: "https://slurm.schedmd.com/quickstart.html", claim: "Slurm이 resource allocation, job step 실행, queue arbitration을 나누고 PENDING reason으로 Resources와 Priority를 구분하는 기본 모델을 확인했다.", checkedAt: "2026-11-02" },
+    { label: "SchedMD GRES Scheduling", href: "https://slurm.schedmd.com/gres.html", claim: "GPU inventory·request·CUDA_VISIBLE_DEVICES·accounting, 그리고 감지 수량이 어긋날 때의 DRAIN 동작을 확인했다.", checkedAt },
+    { label: "SchedMD sinfo(1)", href: "https://slurm.schedmd.com/sinfo.html", claim: "-R, --list-reasons가 down·drained·fail·failing node의 reason을 보여 주되 “the first 20 characters of the reason field”만 표시한다는 설명을 확인했다.", checkedAt: "2026-10-09" },
+    { label: "SchedMD Slurm source · gres.c", href: "https://github.com/SchedMD/slurm/blob/master/src/interfaces/gres.c", claim: "설정 수보다 적게 발견된 GRES에 “<GRES 이름> count too low (<발견 수> < <설정 수>)” 형식의 reason을 만들고, node_mgr.c가 그 reason으로 INVALID_REG 표시와 drain_nodes를 호출하는 경로를 2026-10-09 master에서 확인했다. 실물 1의 출력은 이 경로를 따른 예시다.", checkedAt: "2026-10-09" },
+    { label: "SchedMD Topology Guide", href: "https://slurm.schedmd.com/topology.html", claim: "tree·block topology가 multi-node job placement와 fragmentation에 미치는 공식 선택 기준을 확인했다.", checkedAt },
+    { label: "SchedMD Job State Codes", href: "https://slurm.schedmd.com/job_state_codes.html", claim: "PENDING·RUNNING·FAILED·NODE_FAIL 같은 state와 reason을 나눠 읽는 기준을 확인했다.", checkedAt },
+    { label: "Kubernetes Jobs", href: "https://kubernetes.io/docs/concepts/workloads/controllers/job/", claim: "완료형 workload의 Pod 생성·재시도·parallelism을 확인했다. v1.36부터 들어온 WorkloadWithJob 알파 기능은 기본 비활성이며 `spec.scheduling`을 Workload·PodGroup으로 바꾸지만, Basic 정책은 Pod별 배치를 그대로 둔다.", checkedAt: "2026-11-02" },
+    { label: "Kubernetes Scheduling Framework", href: "https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/", claim: "기본 scheduler가 판단하는 단위는 Pod 하나의 scheduling cycle과 binding cycle이며, scheduling cycle은 직렬이고 binding cycle은 병렬일 수 있음을 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA GPU Operator Platform Support", href: "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html", claim: "Kubernetes에서 driver·toolkit·device plugin·DCGM을 운영할 때는 OS·runtime·operator version matrix를 확인해야 한다는 점을 반영했다.", checkedAt },
+    { label: "Kubebuilder · Good Practices", href: "https://go.kubebuilder.io/reference/good-practices.html", claim: "한 Kind에 controller 하나, idempotent reconciliation, status condition이라는 기본 경계를 확인했다.", checkedAt },
+    { label: "Kubernetes · API Concepts", href: "https://kubernetes.io/docs/reference/using-api/api-concepts/", claim: "watch와 optimistic update에서 resourceVersion이 가리키는 버전의 의미, 그리고 오래된 상태를 다루는 경계를 확인했다.", checkedAt },
+    { label: "Kubernetes · Finalizers", href: "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/", claim: "deletionTimestamp가 찍힌 뒤에도 외부 정리를 마칠 때까지 객체가 남고, controller가 finalizer를 제거하는 생애를 확인했다.", checkedAt },
+    { label: "controller-runtime · predicates", href: "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/predicate", claim: "GenerationChangedPredicate가 status-only event를 거르는 방식과, API마다 다른 generation의 caveat를 확인했다.", checkedAt },
+    { label: "controller-runtime · controller Options", href: "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/controller", claim: "MaxConcurrentReconciles가 workqueue worker 수를 정하며, 같은 key는 지금 도는 reconcile이 끝난 뒤에 다시 처리된다는 동시성 경계를 확인했다.", checkedAt },
+    { label: "client-go · RetryOnConflict", href: "https://pkg.go.dev/k8s.io/client-go/util/retry", claim: "409 conflict가 나면 시도할 때마다 최신 객체를 다시 읽고 제한된 backoff로 update를 재시도하는 공식 패턴을 확인했다.", checkedAt },
+    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "B300 cluster에서 Slurm을 설치하고 sinfo, GPU job, NCCL validation으로 이어지는 실제 흐름을 확인했다.", checkedAt },
+    { label: "CoreWeave Engineering · AI infrastructure goodput", href: "https://coreweave.com/blog/achieve-ai-infrastructure-goodput-of-up-to-96-with-3-key-strategies", claim: "scheduler를 고를 때 GPU 할당률 하나만 보지 않고 queue·장애 복구·checkpoint까지 넣은 useful work로 보는 운영 사례를 참고했다. 제품 성능 보장값으로 인용한 것은 아니다.", checkedAt },
   ],
 } satisfies EngineeringDepthData;
 
@@ -591,7 +591,7 @@ export const storageIoDepth = {
     {
       section: "mechanism",
       title: "숫자를 받기 전에 고정할 workload fingerprint",
-      question: "8GB/s라는 한 줄을 실제로 재현할 입력으로 바꿀 수 있습니까?",
+      question: "8GB/s라는 한 줄을 실제로 재현할 수 있는 입력으로 바꿀 수 있을까?",
       columns: ["항목", "(가정) dataset read", "(가정) checkpoint write", "합격값"],
       rows: [
         ["접근 모양", "4MiB sequential, file-per-rank", "16MiB sequential, rank별 shard", "실제 trace와 같은 request size·pattern"],
@@ -601,12 +601,12 @@ export const storageIoDepth = {
         ["분포", "파일 수·p50/p99 size·directory fan-out", "shard·metadata file 수", "mdtest와 실제 open/stat trace 일치"],
         ["시간 모양", "지속 read와 shuffle", "주기적 burst, dataset read와 중첩", "평균·peak window를 따로 통과"],
       ],
-      conclusion: "Request size·concurrency·sync·cache를 쓰지 않은 GB/s는 재현 가능한 요구사항이 아닙니다. 같은 수치라도 4KiB random과 4MiB sequential은 전혀 다른 system을 요구합니다.",
+      conclusion: "Request size·concurrency·sync·cache를 적지 않은 GB/s는 재현할 수 있는 요구사항이 아니다. 숫자가 같아도 4KiB random과 4MiB sequential은 전혀 다른 system을 요구한다.",
     },
     {
       section: "mechanism",
       title: "학습 한 회차의 I/O 예산",
-      question: "200GB/s라는 기준선이 어느 데이터 이동을 위해 필요한지 설명할 수 있습니까?",
+      question: "200GB/s라는 기준선은 어느 데이터 이동에 필요한 것인지 설명할 수 있을까?",
       columns: ["흐름", "설명용 입력", "필요 처리량", "별도 관측값"],
       rows: [
         ["dataset streaming", "(가정) worker 128개 × 1.0GB/s", "128GB/s read", "sample decode 뒤 GPU data starvation"],
@@ -615,12 +615,12 @@ export const storageIoDepth = {
         ["NVIDIA sizing guideline", "12.5Gb/s/GPU × 128", "1.6Tb/s = 200GB/s aggregate", "공식 guideline이며 workload 보장은 아님"],
         ["headroom", "(가정) 목표 부하를 70% 이하로 운영", "필요치 ÷ 0.7", "failure·rebuild·동시 job에서 재검산"],
       ],
-      conclusion: "dataset 128GB/s와 checkpoint 66.7GB/s가 항상 동시에 일어나는지는 workload trace로 확인해야 합니다. 둘을 무조건 더하거나 200GB/s guideline 하나로 덮지 않습니다.",
+      conclusion: "dataset 128GB/s와 checkpoint 66.7GB/s가 늘 동시에 일어나는지는 workload trace로 확인해야 한다. 둘을 무조건 더해서도, 200GB/s guideline 하나로 덮어서도 안 된다.",
     },
     {
       section: "comparison",
       title: "benchmark를 application 요구에 연결하는 원장",
-      question: "microbenchmark 숫자가 실제 training step과 checkpoint 시간을 예측합니까?",
+      question: "microbenchmark 숫자로 실제 training step과 checkpoint 시간을 예측할 수 있을까?",
       columns: ["시험", "고정할 조건", "관측값", "통과 판단"],
       rows: [
         ["local NVMe fio", "node·NUMA·file size·direct I/O·iodepth", "GB/s·latency percentile·achieved depth", "node staging/cache baseline"],
@@ -629,12 +629,12 @@ export const storageIoDepth = {
         ["GDS gdsio", "GPU·NIC·filesystem·O_DIRECT·topology", "GPU-direct path와 fallback", "CPU bounce path와 구분"],
         ["application replay", "실제 shard·loader·checkpoint format", "step time·GPU idle·checkpoint wall time", "최종 acceptance"],
       ],
-      conclusion: "fio·IOR·mdtest·gdsio는 병목 층을 분리하는 도구입니다. 최종 합격은 같은 software manifest에서 실제 data loader와 checkpoint를 다시 실행해 닫습니다.",
+      conclusion: "fio·IOR·mdtest·gdsio는 병목 층을 갈라 보는 도구다. 최종 합격은 같은 software manifest에서 실제 data loader와 checkpoint를 다시 돌려 확정한다.",
     },
     {
       section: "limits",
       title: "Raw에서 복구 가능한 effective capacity까지",
-      question: "구매한 drive 합계와 고객이 안전하게 쓸 수 있는 용량을 구분했습니까?",
+      question: "구매한 drive 합계와 고객이 안전하게 쓸 수 있는 용량을 구분했는가?",
       columns: ["단계", "(가정) 2PB raw·8+2 EC", "추가 차감·확인", "승인 질문"],
       rows: [
         ["raw", "2.00PB", "제조사 단위·실제 namespace size", "실장 drive와 spare가 BOM과 같은가"],
@@ -643,12 +643,12 @@ export const storageIoDepth = {
         ["effective", "1.28PB에서 추가 차감", "snapshot·version·trash·compaction temp", "정책별 보존량을 실측했는가"],
         ["recoverable", "마지막 검증 checkpoint", "RPO·RTO·checksum·restore 권한", "다른 node 수로 실제 load했는가"],
       ],
-      conclusion: "Raw 2PB를 usable 2PB로 제안하지 않습니다. 보호 비용, 운영 여유, snapshot·metadata와 실제 restore 가능한 세대를 별도 숫자로 남깁니다.",
+      conclusion: "Raw 2PB를 usable 2PB라고 제안하지 않는다. 보호 비용, 운영 여유, snapshot·metadata, 실제로 restore할 수 있는 세대를 저마다 다른 숫자로 남긴다.",
     },
     {
       section: "comparison",
       title: "국내 운영 사례에서 가져온 질문",
-      question: "사례의 제품과 숫자가 아니라 어떤 판단 구조를 재사용할 것입니까?",
+      question: "사례의 제품과 숫자가 아니라, 어떤 판단 구조를 다시 쓸 것인가?",
       columns: ["사례·시점", "당시 workload와 선택", "가져올 질문", "가져오지 않을 결론"],
       rows: [
         ["Elice · 2024-06-11·2026-09-29", "ECI의 block·object·PFS 구분, DataHub S3 호환, B300 host/guest topology·동일 조건 검증", "고객 data lifecycle을 어느 interface에 두고 VM path와 physical path를 어떻게 대조할까", "미공개 PFS 제품·보호 방식·storage GB/s 추정, NCCL 결과를 storage 결과로 전용"],
@@ -657,12 +657,12 @@ export const storageIoDepth = {
         ["우아한형제들 · 2019-03-22", "Aurora sort·group·temp와 sysbench로 R3/R4/R5 비교", "media 이름보다 실제 query·engine·instance 조합을 쟀는가", "옛 instance 결과를 현재 세대에 적용"],
         ["당근 · 2021-12-27", "온라인 DynamoDB scan 대신 change stream→S3 목적별 partition", "원본 부하를 격리하고 query pattern이 layout을 정하는가", "당시 cloud quota·buffer 값을 현재 기준으로 사용"],
       ],
-      conclusion: "회사 사례는 운영 질문과 trade-off의 1차 증언입니다. Syscall·protocol semantics와 현재 version·quota는 공식 문서에서 다시 확인합니다.",
+      conclusion: "회사 사례는 운영 질문과 trade-off를 당사자가 직접 전한 1차 증언이다. Syscall·protocol semantics와 현재 version·quota는 공식 문서에서 다시 확인한다.",
     },
     {
       section: "limits",
       title: "정상·degraded·rebuild·restore acceptance",
-      question: "최고 성능 한 번이 아니라 장애 뒤에도 고객의 일을 끝낼 수 있습니까?",
+      question: "최고 성능을 한 번 찍는 것 말고, 장애 뒤에도 고객의 일을 끝낼 수 있을까?",
       columns: ["상태", "주입·조건", "함께 볼 지표", "통과 기준 예"],
       rows: [
         ["정상 steady state", "PTS식 precondition과 Steady State(5라운드 창, 범위 20%·기울기 10% 이내) 확인 뒤 대표 workload 30분 이상(가정)", "app wall time·p99·slowest rank·client/NIC/server/drive", "dataset·checkpoint SLO와 error 0"],
@@ -671,16 +671,16 @@ export const storageIoDepth = {
         ["metadata fault", "metadata service failover·작은 파일 폭주", "create/open/stat p99·lock·client recovery", "namespace 일관성과 mdtest/application 목표"],
         ["restore", "마지막 complete checkpoint를 다른 node 수에 load", "checksum·RPO·RTO·optimizer step parity", "목표 step에서 training 재개"],
       ],
-      conclusion: "Replication과 snapshot이 있다는 설명은 restore 증거가 아닙니다. 장애를 주입하고 마지막 complete 세대를 실제 application으로 읽은 기록이 acceptance artifact입니다.",
+      conclusion: "Replication과 snapshot이 있다는 설명만으로는 restore 증거가 되지 않는다. 장애를 주입한 뒤 마지막 complete 세대를 실제 application으로 읽은 기록이 있어야 acceptance artifact가 된다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · local file commit 의사코드",
-      title: "write 반환과 crash-safe publish를 같은 말로 부르지 않습니다",
-      question: "완료 표시가 보일 때 data와 directory entry도 전원 장애 뒤 남습니까?",
-      body: "아래는 같은 local filesystem에서 임시 파일을 완성한 뒤 이름을 바꾸는 최소 순서입니다. Distributed filesystem과 object storage의 commit semantics는 해당 제품 문서와 fault test로 다시 확인해야 합니다.",
+      title: "write 반환과 crash-safe publish는 다른 말이다",
+      question: "완료 표시가 보이는 순간의 data와 directory entry는 전원 장애 뒤에도 남을까?",
+      body: "아래는 같은 local filesystem에서 임시 파일을 다 쓴 뒤 이름을 바꾸는 최소 순서다. Distributed filesystem과 object storage의 commit semantics는 해당 제품 문서와 fault test로 다시 확인해야 한다.",
       language: "python · 의사코드",
       command: [
         "# 설명용 축약 코드: 실제 checkpoint는 checksum·rank coordination이 더 필요",
@@ -696,12 +696,12 @@ export const storageIoDepth = {
       normal: {
         label: "정상 판독 · 예시",
         output: "(예시 출력 — fault injection 필요)\nfsync(file)=0 → rename=0 → fsync(directory)=0 → checksum/restore PASS",
-        reading: "각 반환값과 마지막 complete manifest를 보존합니다. 전원을 끊거나 process를 죽인 뒤 final_path만 restart 후보로 보이는지 확인해야 합니다.",
+        reading: "각 반환값과 마지막 complete manifest를 보존한다. 전원을 끊거나 process를 죽인 뒤에도 final_path만 restart 후보로 보이는지 확인해야 한다.",
       },
       failure: {
         label: "위험한 완료 정의",
         output: "write() bytes == payload bytes → checkpoint complete 표시\nprocess crash 뒤 zero-length·missing shard 또는 stale manifest",
-        reading: "User buffer를 kernel이 받았다는 사실만으로 durable checkpoint라고 판정한 경우입니다. O_DIRECT도 이 durability 단계를 자동으로 대신하지 않습니다.",
+        reading: "User buffer를 kernel이 받았다는 사실만 보고 durable checkpoint라고 판정한 경우다. O_DIRECT를 켜도 이 durability 단계가 저절로 대신되지는 않는다.",
       },
       source: {
         label: "Linux man-pages · fsync(2), open(2), rename(2)",
@@ -712,9 +712,9 @@ export const storageIoDepth = {
     {
       section: "source",
       eyebrow: "실물 2 · Linux 원문 구조체",
-      title: "Page cache와 block request가 맡은 상태를 원문에서 읽습니다",
-      question: "4MiB 요청을 추적할 때 kernel의 어느 구조가 cached page와 block 전송 상태를 들고 있습니까?",
-      body: "아래는 Linux master의 `include/linux/fs.h`에 있는 `struct address_space`에서 이 글의 경로에 필요한 필드만 연속으로 발췌한 것입니다. `i_pages`는 file의 cached page를 찾는 mapping이고 `nrpages`는 현재 page 수, `a_ops`는 filesystem별 동작, `wb_err`는 뒤늦게 발견된 writeback error를 보존합니다.",
+      title: "Page cache와 block request의 상태를 원문에서 읽기",
+      question: "4MiB 요청을 추적할 때, cached page와 block 전송 상태는 kernel의 어느 구조가 들고 있을까?",
+      body: "Linux master의 `include/linux/fs.h`에 있는 `struct address_space`에서 이 글의 경로에 필요한 필드만 이어서 발췌했다. `i_pages`는 file의 cached page를 찾는 mapping이고 `nrpages`는 현재 page 수이며, `a_ops`는 filesystem별 동작을, `wb_err`는 뒤늦게 발견된 writeback error를 담는다.",
       language: "c · Linux 원문 발췌",
       command: [
         "struct address_space {",
@@ -736,12 +736,12 @@ export const storageIoDepth = {
       normal: {
         label: "4MiB 사례에 적용",
         output: "pread64(..., 4194304, offset)\n→ i_pages에서 cache hit/miss 확인\n→ miss이면 a_ops를 통해 filesystem read 경로 시작\n→ 완료 뒤 4MiB가 user buffer로 반환",
-        reading: "이 구조체만으로 device queue 시간은 보이지 않습니다. `bio`와 blk-mq `request`, 원격 filesystem이면 client·NIC·server 측 시간을 이어야 처음 느려진 구간이 닫힙니다.",
+        reading: "이 구조체만으로는 device queue 시간이 보이지 않는다. `bio`와 blk-mq `request`, 원격 filesystem이라면 client·NIC·server 쪽 시간까지 이어 붙여야 처음 느려진 구간이 확정된다.",
       },
       failure: {
         label: "원문이 막아 주는 오해",
         output: "pread64가 빨리 반환됨 → NVMe가 빨랐음",
-        reading: "`i_pages`의 cache hit였을 수 있으므로 이 결론은 성립하지 않습니다. 그래서 buffered read와 direct I/O 시험을 분리합니다.",
+        reading: "`i_pages`의 cache hit였을 수도 있으므로 이 결론은 성립하지 않는다. buffered read와 direct I/O 시험을 따로 하는 이유다.",
       },
       source: {
         label: "Linux source · include/linux/fs.h",
@@ -752,9 +752,9 @@ export const storageIoDepth = {
     {
       section: "source",
       eyebrow: "실물 3 · 한 요청의 관측 경로",
-      title: "Application syscall과 device queue를 같은 시각에 봅니다",
-      question: "느린 4MiB read가 page cache, filesystem, network, device 중 어디에서 기다렸습니까?",
-      body: "먼저 mount와 backing device를 확인하고, 한 process의 syscall 시간을 좁혀 본 뒤 같은 시간의 extended device 지표를 대조합니다. Production 전체에 무분별하게 strace를 붙이지 않고 대표 process와 짧은 창에서 영향도를 확인합니다.",
+      title: "Application syscall과 device queue를 같은 시각에 보기",
+      question: "느린 4MiB read는 page cache, filesystem, network, device 가운데 어디에서 기다렸을까?",
+      body: "mount와 backing device부터 확인하고, 한 process의 syscall 시간을 좁혀 본 다음 같은 시간대의 extended device 지표와 대조한다. Production 전체에 strace를 마구 붙이지 말고, 대표 process에 짧은 창을 잡아 영향도를 확인한다.",
       language: "shell",
       command: [
         "findmnt -T /checkpoint -o TARGET,SOURCE,FSTYPE,OPTIONS",
@@ -768,12 +768,12 @@ export const storageIoDepth = {
       normal: {
         label: "상관관계가 닫힌 예 · 예시 출력",
         output: "(예시 출력 — 실측 아님)\n12:00:04.120 pwrite64(..., 4194304, ...) = 4194304 <0.0041>\n12:00:04.125 fsync(17) = 0 <0.0182>\nnvme0n1 await=3.9ms aqu-sz=8.3 util=71%",
-        reading: "4MiB write의 syscall 시간, fsync 대기와 device queue가 같은 window에서 움직입니다. Remote filesystem이면 client protocol·NIC·server 지표를 이 사이에 추가합니다.",
+        reading: "4MiB write의 syscall 시간, fsync 대기, device queue가 같은 window에서 함께 움직인다. Remote filesystem이라면 그 사이에 client protocol·NIC·server 지표를 더 넣는다.",
       },
       failure: {
         label: "경로가 닫히지 않은 예",
         output: "GPU util 20% / disk util 99% / filesystem·mount·process timestamp 없음",
-        reading: "Disk busy와 GPU idle이 같은 원인이라는 증거가 없습니다. Page cache hit, CPU decode, 다른 tenant I/O도 같은 증상을 만들 수 있습니다.",
+        reading: "Disk busy와 GPU idle의 원인이 같다는 증거가 없다. Page cache hit, CPU decode, 다른 tenant의 I/O로도 똑같은 증상이 나타난다.",
       },
       source: {
         label: "Linux Kernel · VFS and blk-mq",
@@ -784,9 +784,9 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 4 · Elice 공개 자료의 사용법",
-      title: "공개된 interface와 미공개 구현을 한 문장에 섞지 않습니다",
-      question: "ECI에 block·object·PFS가 있다는 사실만으로 고객 데이터의 배치와 성능을 결정할 수 있습니까?",
-      body: "Elice Cloud 도움말은 사용할 수 있는 저장 interface를 확인하는 출발점입니다. B300 기술 글은 GPU·NIC·NVMe inventory, physical topology, host/guest의 동일 version과 동일 benchmark를 대조하는 검증법을 보여 줍니다. 하지만 공개 자료만으로 PFS 제품·보호 방식·metadata 구조·보장 처리량을 확정할 수는 없습니다.",
+      title: "공개된 interface와 미공개 구현은 한 문장에 섞지 않는다",
+      question: "ECI에 block·object·PFS가 있다는 사실만으로 고객 데이터의 배치와 성능까지 정할 수 있을까?",
+      body: "Elice Cloud 도움말은 쓸 수 있는 저장 interface를 확인하는 출발점이다. B300 기술 글은 GPU·NIC·NVMe inventory와 physical topology, host/guest의 같은 version과 같은 benchmark를 대조하는 검증법을 보여 준다. 그러나 공개 자료만으로는 PFS 제품·보호 방식·metadata 구조·보장 처리량을 확정할 수 없다.",
       language: "text",
       command: [
         "공개 자료로 확인한 사실",
@@ -804,13 +804,13 @@ export const storageIoDepth = {
       ].join("\n"),
       normal: {
         label: "근거에 맞는 답",
-        output: "공개 문서로 interface와 검증 방법을 확인했습니다. 제품·보호 방식·성능은 discovery와 PoC에서 확정하겠습니다.",
-        reading: "확인된 사실, 설계 가정, 고객에게 물을 질문, 시험할 항목이 분리되어 있습니다.",
+        output: "공개 문서로 interface와 검증 방법을 확인함. 제품·보호 방식·성능은 discovery와 PoC에서 확정 예정.",
+        reading: "확인한 사실, 설계 가정, 고객에게 물을 질문, 시험할 항목이 갈라져 있다.",
       },
       failure: {
         label: "근거를 넘은 답",
-        output: "Elice PFS는 128 B300에 200GB/s를 보장하고 Ceph EC로 보호됩니다.",
-        reading: "공개되지 않은 제품과 수치를 지어냈고 NCCL·GPU 검증 결과를 storage 성능으로 바꿨습니다. 제안서에 쓰면 안 됩니다.",
+        output: "Elice PFS는 128 B300에 200GB/s를 보장하고 Ceph EC로 보호된다.",
+        reading: "공개되지 않은 제품과 수치를 지어냈고, NCCL·GPU 검증 결과를 storage 성능으로 둔갑시켰다. 제안서에 써서는 안 된다.",
       },
       source: {
         label: "Elice Cloud 도움말과 B300 기술 블로그",
@@ -821,9 +821,9 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 5 · local NVMe",
-      title: "page cache가 아니라 장치를 읽었는지 확인합니다",
-      question: "메모리 cache 속도를 NVMe 성능으로 잘못 보고 있지 않습니까?",
-      body: "아래 read test는 미리 준비한 benchmark 전용 파일에서만 실행합니다. production dataset이나 filesystem에 임의로 write test를 실행하지 않습니다. direct=1과 achieved depth를 함께 확인해야 합니다.",
+      title: "읽은 곳이 page cache가 아니라 장치인지 확인하기",
+      question: "메모리 cache 속도를 NVMe 성능으로 잘못 보고 있지는 않을까?",
+      body: "아래 read test는 미리 만들어 둔 benchmark 전용 파일에서만 돌린다. production dataset이나 filesystem에 함부로 write test를 걸지 않는다. direct=1과 achieved depth는 함께 확인해야 한다.",
       language: "shell",
       command: [
         "fio --name=local-seq-read \\",
@@ -842,7 +842,7 @@ export const storageIoDepth = {
           "iodepth_level[32]: 99.4%",
           "clat_ns.p99: 4200000",
         ].join("\n"),
-        reading: "25GB/s만 보지 않고 iodepth 32가 실제로 유지됐는지, p99 latency와 thermal throttling이 안정적인지 봅니다.",
+        reading: "25GB/s만 보고 넘기지 않는다. iodepth 32가 실제로 유지됐는지, p99 latency와 thermal throttling이 안정적인지까지 본다.",
       },
       failure: {
         label: "잘못된 시험 · 예시 출력",
@@ -853,7 +853,7 @@ export const storageIoDepth = {
           "read bandwidth > device specification",
           "iodepth_level[1]: 100%",
         ].join("\n"),
-        reading: "짧은 buffered read가 page cache를 읽었거나 synchronous path에서 depth가 적용되지 않았을 수 있습니다. 이 결과로 storage BOM을 승인하지 않습니다.",
+        reading: "짧은 buffered read가 page cache를 읽었거나 synchronous path라서 depth가 적용되지 않았을 수 있다. 이런 결과로는 storage BOM을 승인하지 않는다.",
       },
       source: {
         label: "fio Documentation",
@@ -864,9 +864,9 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 6 · 16노드 shared storage",
-      title: "큰 파일 처리량과 metadata 처리량을 따로 잽니다",
-      question: "체크포인트는 빠른데 수백만 shard를 열 때 느린 storage를 구분할 수 있습니까?",
-      body: "IOR는 큰 payload 경로를, mdtest는 create·stat·remove 같은 metadata 경로를 봅니다. 경로·rank 수·file layout을 실제 workload와 맞추지 않으면 높은 숫자도 의미가 없습니다.",
+      title: "큰 파일 처리량과 metadata 처리량은 따로 잰다",
+      question: "체크포인트는 빠른데 shard 수백만 개를 열 때 느려지는 storage를 가려낼 수 있을까?",
+      body: "IOR는 큰 payload 경로를, mdtest는 create·stat·remove 같은 metadata 경로를 본다. 경로와 rank 수, file layout을 실제 workload에 맞추지 않으면 숫자가 높게 나와도 의미가 없다.",
       language: "shell",
       command: [
         "# 비어 있는 benchmark 전용 경로에서만 실행",
@@ -884,7 +884,7 @@ export const storageIoDepth = {
           "IOR read aggregate: 146 GB/s",
           "mdtest create: 510k ops/s, stat: 1.4M ops/s",
         ].join("\n"),
-        reading: "checkpoint 목표 66.7GB/s는 넘었지만 200GB/s guideline에는 못 미칩니다. 어떤 요구를 통과했고 어떤 headroom이 부족한지 따로 기록합니다.",
+        reading: "checkpoint 목표 66.7GB/s는 넘었지만 200GB/s guideline에는 못 미친다. 어떤 요구를 통과했고 어떤 headroom이 모자라는지 따로 적는다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -893,7 +893,7 @@ export const storageIoDepth = {
           "IOR average: 94 GB/s, slowest rank: 0.9 GB/s",
           "mdtest create collapses after 500k files",
         ].join("\n"),
-        reading: "aggregate 평균이 높아도 한 rank가 느리면 synchronous training이 기다립니다. client mount, metadata server, network path와 storage rebuild 상태를 분리해 봅니다.",
+        reading: "aggregate 평균이 높아도 rank 하나가 느리면 synchronous training은 기다린다. client mount, metadata server, network path, storage rebuild 상태를 갈라서 본다.",
       },
       source: {
         label: "HPC IOR and mdtest",
@@ -904,9 +904,9 @@ export const storageIoDepth = {
     {
       section: "comparison",
       eyebrow: "실물 7 · async checkpoint 원문",
-      title: "GPU가 다시 계산하기 시작한 시각과 저장 완료 시각을 나눕니다",
-      question: "async_save 호출 뒤 training이 재개됐다는 사실을 durable checkpoint 완료로 기록하고 있지 않습니까?",
-      body: "아래 발췌는 PyTorch 공식 recipe에서 설명 주석만 덜어낸 부분입니다. `async_save()`가 돌려준 Future를 다음 저장 전에 `result()`로 기다립니다. 공식 설명처럼 state는 먼저 CPU buffer로 복사되므로 GPU 정지 시간, background 저장 시간, rank당 CPU memory를 따로 재야 합니다.",
+      title: "GPU가 다시 도는 시각과 저장이 끝난 시각 나누기",
+      question: "async_save를 부른 뒤 training이 다시 돌았다는 사실을 durable checkpoint 완료로 적고 있지는 않을까?",
+      body: "PyTorch 공식 recipe에서 설명 주석만 덜어낸 발췌다. `async_save()`가 돌려준 Future는 다음 저장 전에 `result()`로 기다린다. 공식 설명대로 state가 CPU buffer에 먼저 복사되므로 GPU 정지 시간, background 저장 시간, rank당 CPU memory를 따로 재야 한다.",
       language: "python · PyTorch 공식 예제 발췌",
       command: [
         "checkpoint_future = None",
@@ -922,12 +922,12 @@ export const storageIoDepth = {
       normal: {
         label: "두 시간을 기록한 예",
         output: "GPU pause 8.4s / background write 71.2s / Future success / restore checksum PASS",
-        reading: "Training은 staging 뒤 재개됐지만 복구 가능한 완료 시점은 Future와 publish 이후입니다. CPU·pinned memory peak와 동시 checkpoint 수도 함께 기록합니다.",
+        reading: "Training은 staging 뒤에 다시 돌았지만, 복구할 수 있는 완료는 Future가 끝나고 publish까지 된 뒤다. CPU·pinned memory peak와 동시에 진행되는 checkpoint 수도 함께 적는다.",
       },
       failure: {
         label: "완료를 앞당겨 기록한 예",
         output: "async_save returned → checkpoint complete\nnode failure during background write → latest generation cannot restore",
-        reading: "함수 반환을 durable completion으로 오해했습니다. 직전 complete generation을 유지하고 Future 실패·timeout을 운영 상태로 노출해야 합니다.",
+        reading: "함수 반환을 durable completion으로 오해했다. 직전 complete generation을 지우지 말고, Future의 실패·timeout이 운영 상태에 드러나야 한다.",
       },
       source: {
         label: "PyTorch Distributed Checkpoint",
@@ -938,9 +938,9 @@ export const storageIoDepth = {
     {
       section: "limits",
       eyebrow: "실물 8 · degraded와 rebuild",
-      title: "복제 수와 EC 비율을 복구 성능으로 대신하지 않습니다",
-      question: "한 저장 장치나 node가 빠진 뒤 foreground workload와 rebuild가 함께 살아남습니까?",
-      body: "아래 명령은 Ceph를 예로 cluster state와 placement group의 recovery를 읽는 방법을 보여 줍니다. Elice가 Ceph를 사용한다는 뜻은 아닙니다. 실제 제품에서도 동등한 health·degraded object·rebuild progress·failure-domain 증거를 받아야 합니다.",
+      title: "복제 수와 EC 비율은 복구 성능을 말해 주지 않는다",
+      question: "저장 장치나 node 하나가 빠진 뒤에도 foreground workload와 rebuild가 함께 버틸까?",
+      body: "아래 명령은 Ceph를 예로 cluster state와 placement group의 recovery를 읽는 법이다. Elice가 Ceph를 쓴다는 뜻은 아니다. 실제 제품에서도 같은 구실을 하는 health·degraded object·rebuild progress·failure-domain 증거를 받아야 한다.",
       language: "shell",
       command: [
         "ceph -s",
@@ -954,12 +954,12 @@ export const storageIoDepth = {
       normal: {
         label: "정상과 복구를 구분한 예",
         output: "steady: all PGs active+clean\nfault: degraded objects observed\nrecovery: recovering/backfilling + foreground SLO PASS\nend: active+clean + checksum/restore PASS",
-        reading: "장애 감지, 데이터 가용성, 복구 중 성능, 복구 종료와 무결성을 한 사건의 시간축으로 보존합니다.",
+        reading: "장애 감지, 데이터 가용성, 복구 중 성능, 복구 종료, 무결성을 한 사건의 시간축으로 보존한다.",
       },
       failure: {
         label: "구성만 확인한 예",
         output: "8+2 EC이므로 drive 두 개 장애까지 안전함 → acceptance PASS",
-        reading: "Shard가 같은 failure domain에 놓였거나 reserve가 부족하고 rebuild 중 두 번째 장애가 생길 수 있습니다. 설정값은 실제 배치·복구·restore 증거가 아닙니다.",
+        reading: "Shard가 같은 failure domain에 몰렸거나 reserve가 모자랄 수 있고, rebuild 중에 두 번째 장애가 닥칠 수도 있다. 설정값은 실제 배치·복구·restore의 증거가 아니다.",
       },
       source: {
         label: "Ceph PG monitoring and recovery",
@@ -970,9 +970,9 @@ export const storageIoDepth = {
     {
       section: "limits",
       eyebrow: "실패 추적 · GPU starvation",
-      title: "GPU 사용률이 출렁일 때 storage부터 탓하지 않습니다",
-      question: "data loader, CPU decode, network, filesystem 가운데 어느 구간이 GPU를 굶겼습니까?",
-      body: "한 training step에서 read 요청 시각, storage latency, CPU decode queue, host-to-device copy, GPU kernel 시작 시각을 같은 timeline에 놓습니다. storage가 200GB/s를 냈다는 별도 시험만으로 application 병목을 부정할 수 없습니다.",
+      title: "GPU 사용률이 출렁일 때 storage부터 탓하지 않기",
+      question: "data loader, CPU decode, network, filesystem 가운데 GPU를 굶긴 곳은 어디일까?",
+      body: "training step 하나에서 read 요청 시각, storage latency, CPU decode queue, host-to-device copy, GPU kernel 시작 시각을 같은 timeline에 놓는다. storage가 200GB/s를 냈다는 별도 시험만으로는 application 병목이 아니라고 말할 수 없다.",
       language: "text",
       command: [
         "증상: GPU util 95%→20%가 주기적으로 반복",
@@ -986,12 +986,12 @@ export const storageIoDepth = {
       normal: {
         label: "storage 원인으로 닫힌 예",
         output: "shared read latency 상승과 dataloader wait가 같은 시각에 증가하고 local NVMe replay에서는 사라짐",
-        reading: "재현과 대조군이 있으므로 shared path를 다음 조사 대상으로 좁힐 수 있습니다.",
+        reading: "재현이 되고 대조군도 있으니 다음 조사 대상을 shared path로 좁힐 수 있다.",
       },
       failure: {
         label: "성급한 결론의 예",
         output: "GPU util이 낮음 → storage가 느림 / storage vendor benchmark가 높음 → storage 문제 아님",
-        reading: "둘 다 요청 경로를 측정하지 않은 추측입니다. application과 subsystem 시간을 같은 축에 놓기 전에는 원인으로 확정하지 않습니다.",
+        reading: "둘 다 요청 경로를 재지 않은 추측이다. application과 subsystem의 시간을 같은 축에 놓기 전에는 원인이라고 못박지 않는다.",
       },
       source: {
         label: "NVIDIA GPUDirect Storage Benchmarking Guide",
@@ -1001,36 +1001,36 @@ export const storageIoDepth = {
     },
   ],
   sources: [
-    { label: "NVIDIA HGX AI Factory · Certified Storage", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/nvidia-certified-storage.html", claim: "GPU당 약 12.5Gb/s를 배정하는 storage sizing guideline을 확인했습니다. 이는 aggregate 설계 기준이며 특정 workload의 처리량 보장은 아닙니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA HGX AI Factory · Logical Architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", claim: "규모별 storage connection 수와 GPU당 최소 bandwidth가 network architecture에 어떻게 반영되는지 확인했습니다.", checkedAt },
-    { label: "NVIDIA HGX AI Factory · Node Configurations", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/appendix-node-configurations.html", claim: "training node의 local NVMe 기준을 shared source of truth가 아닌 staging/cache 설계 입력으로 사용했습니다.", checkedAt },
-    { label: "NVIDIA GPUDirect Storage Documentation", href: "https://docs.nvidia.com/gpudirect-storage/index.html", claim: "storage와 GPU memory 사이 direct DMA path가 CPU bounce buffer를 피한다는 범위와 cuFile·validation 문서의 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA GDS Benchmarking Guide", href: "https://docs.nvidia.com/gpudirect-storage/configuration-guide/", claim: "page cache와 실제 storage 성능을 분리하고, IO size·thread 수·PCIe root complex·GPU/NIC 위치가 throughput과 latency를 바꾼다는 측정 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "fio Documentation", href: "https://fio.readthedocs.io/en/latest/fio_doc.html", claim: "direct I/O, ioengine, iodepth, achieved depth와 JSON 결과를 재현 가능하게 고정하는 옵션을 확인했습니다.", checkedAt },
-    { label: "HPC IOR and mdtest", href: "https://github.com/hpc/ior", claim: "MPI 기반 parallel I/O와 metadata benchmark를 다른 질문에 사용하는 공식 project 문서를 확인했습니다.", checkedAt },
-    { label: "Linux Virtual File System", href: "https://docs.kernel.org/filesystems/vfs.html", claim: "page cache의 address_space, dirty·writeback과 filesystem operation 경계를 확인했습니다.", checkedAt },
-    { label: "Linux blk-mq", href: "https://docs.kernel.org/block/blk-mq.html", claim: "bio가 request로 합쳐지고 software staging queue와 hardware dispatch queue를 통과하는 block I/O 경로를 확인했습니다.", checkedAt },
-    { label: "Linux man-pages · fsync(2)", href: "https://man7.org/linux/man-pages/man2/fsync.2.html", claim: "write 반환, file fsync와 directory entry durability가 서로 다른 완료 경계임을 확인했습니다.", checkedAt },
-    { label: "Linux man-pages · open(2)", href: "https://man7.org/linux/man-pages/man2/open.2.html", claim: "O_DIRECT는 “does not give the guarantees of the O_SYNC flag”이고, 정렬 조건은 “vary by filesystem and kernel version”이며 어긋난 I/O는 “can either fail with EINVAL or fall back to buffered I/O”라는 NOTES 절을 확인했습니다. Linux 6.1부터 statx(2)의 STATX_DIOALIGN으로 조건을 조회할 수 있습니다.", checkedAt: "2026-10-09" },
-    { label: "CMU · Little's Law", href: "https://www.cs.cmu.edu/~harchol/Perfclass/NotesFall25/chpt6prep.pdf", claim: "처리량과 평균 응답 시간에서 평균 in-flight 요청 수를 검산하는 관계를 확인했습니다.", checkedAt },
-    { label: "NVM Express Base Specification", href: "https://nvmexpress.org/specification/nvm-express-base-specification/", claim: "NVMe queue·command semantics를 장치의 지속 성능과 분리했습니다.", checkedAt },
-    { label: "Ceph Erasure Coding", href: "https://docs.ceph.com/en/umbrella/rados/operations/erasure-code/", claim: "k+m shard, failure-domain 배치와 EC의 capacity·recovery trade-off를 확인했습니다. Elice 구현으로 추정하지 않았습니다.", checkedAt },
-    { label: "Seagate · Exos CORVAULT Data Sheet (DS2058.4.2309US)", href: "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-pods/corvault-self-healing-storage-DS2058-4-2309US-en_US.pdf", claim: "“Redundant, active-active, VelosCT Controllers”, “Four mini-SAS-3 HD ports on each controller”, “12 GB/s sequential read throughput, 10 GB/s sequential write throughput”, 4U106 raw 2.0~2.5PB를 확인했습니다. 같은 회사 제품 투어의 14/12GB/s와 다르므로 데이터시트 값을 썼습니다.", checkedAt: "2026-10-12" },
-    { label: "Seagate · Exos CORVAULT Storage Management Guide (204818500-00-A)", href: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/support-content/raid-storage-systems/corvault/_shared/files/204818500-00-A_Seagate_Exos_CORVAULT_Storage_Management_Guide.pdf", claim: "분산 예비 공간(“the sum of the largest two disks”), “When one disk is failed, not all stripes will be degraded”, 교체 없이 즉시 재구축, ADR 1·2단계와 “Process only one degraded disk with a failed head at a time”, FDE 잠금 상태 제약(18~28쪽)을 확인했습니다.", checkedAt: "2026-10-12" },
-    { label: "Seagate · Exos CORVAULT CLI Reference Guide (205070800-01-D)", href: "https://www.seagate.com/content/dam/seagate/assets/support/raid-storage-systems/corvault/_shared/files/205070800-01-D_CORVAULT_CRG.pdf", claim: "stripe-width 8+2(기본)·16+2·8+3·16+3, ADAPT 12~106 disk, ADR 정의(“returns the disk to service minus the capacity of the bad surface”)와 “ADR is supported only for ADAPT disk groups”를 확인했습니다.", checkedAt: "2026-10-12" },
-    { label: "Seagate · ADAPT Technology (SB505.1-1808US)", href: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/solutions/backup/backup-and-recovery/adapt-technology.pdf", claim: "ADAPT 약어와 정의, drive 1개 재구축 55.5·24·10·5.3시간과 성능 저하 −41%·−6%가 “modeled numbers”라는 단서를 확인했습니다. CORVAULT 전용 실측이 아닙니다.", checkedAt: "2026-10-12" },
-    { label: "Seagate · Exos CORVAULT with OSNexus QuantaStor (SC43.1-2310US)", href: "https://www.seagate.com/content/dam/seagate/assets/supercomputing-23/files/exos-corvault-autoconfigwithquantastor-v2.pdf", claim: "SAS block storage 위에 NAS·SAN·S3 호환 object를 얹고 ADAPT와 software RAID·erasure coding을 함께 쓰는 구성을 확인했습니다.", checkedAt: "2026-10-12" },
-    { label: "Ceph PG Monitoring", href: "https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/", claim: "degraded·recovering·backfilling·active+clean 상태를 acceptance 시간축에 넣었습니다.", checkedAt },
-    { label: "Ceph · Monitoring a Cluster", href: "https://docs.ceph.com/en/latest/rados/operations/monitoring/", claim: "ceph health detail이 health check별 상세(최대 10줄)를 보여 주는 명령임을 확인했습니다.", checkedAt: "2026-10-09" },
-    { label: "Ceph · ceph(8) man page", href: "https://docs.ceph.com/en/latest/man/8/ceph/", claim: "“Subcommand df shows OSD utilization Usage: ceph osd df {plain|tree}”로 ceph osd df tree의 의미를 확인했습니다.", checkedAt: "2026-10-09" },
-    { label: "MLCommons Storage", href: "https://github.com/mlcommons/storage", claim: "AI training과 checkpointing을 file·object backend에서 workload 조건과 함께 재현하는 benchmark 원칙을 확인했습니다.", checkedAt },
-    { label: "PyTorch Distributed Checkpoint", href: "https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html", claim: "async_save의 GPU→CPU staging은 보통 main thread에서 일어나며, 반환 Future를 관리해야 하고 CPU memory가 rank별 checkpoint 크기 합만큼 늘 수 있다는 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "Elice Cloud Overview", href: "https://help.elice.io/help/docs/cloud-overview", claim: "ECI의 block·object·parallel filesystem과 Elice AI Cloud의 block·DataHub object interface 공개 범위를 확인했습니다.", checkedAt },
-    { label: "Elice · B300 GPU 가상화", href: "https://elice.io/ko/resources/blog/eci-b300-gpu-virtualization", claim: "GPU·NIC·NVMe inventory, physical topology와 host/guest 동일 version·benchmark 대조법을 참고했습니다. Storage 성능 주장으로 확대하지 않았습니다.", checkedAt },
-    { label: "NAVER D2 · Alluxio 도입기", href: "https://d2.naver.com/helloworld/3863967", claim: "AI platform과 HDFS 사이 locality cache·CACHE_THROUGH·metadata sync trade-off를 당시 사례로 확인했습니다.", checkedAt },
-    { label: "Kakao · Iceberg 운영", href: "https://tech.kakao.com/posts/694", claim: "Commit 주기, small file, compaction·snapshot expiration·orphan cleanup이 함께 움직이는 운영 사례를 확인했습니다.", checkedAt },
-    { label: "우아한형제들 · Aurora storage 비교", href: "https://techblog.woowahan.com/2621/", claim: "Storage media 이름이 아니라 실제 sort·group·temporary workload와 engine 조합을 측정하는 방법을 참고했습니다.", checkedAt },
-    { label: "당근 · DynamoDB change pipeline", href: "https://medium.com/daangn/dynamodb-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B3%80%EA%B2%BD-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95%ED%95%98%EA%B8%B0-feat-kinesis-1733db06066", claim: "Online source 부하를 change stream으로 격리하고 S3 layout을 access pattern에 맞춘 사례로 인용했습니다. 자동 조회는 Cloudflare 403이라 2026-10-09 브라우저로 열어 게시일 “Dec 27, 2021”과 “방송 다시보기는 방송(LivestreamID) 단위로 채팅 데이터를 조회하는 반면, 통계 지표는 주로 시간 단위로 데이터를 요구하기 때문이에요.” 문장, Firehose BufferingHints 설명을 확인했습니다.", checkedAt: "2026-10-09" },
+    { label: "NVIDIA HGX AI Factory · Certified Storage", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/nvidia-certified-storage.html", claim: "GPU당 약 12.5Gb/s를 배정하는 storage sizing guideline을 확인했다. 이는 aggregate 설계 기준일 뿐, 특정 workload의 처리량을 보장하지는 않는다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA HGX AI Factory · Logical Architecture", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html", claim: "규모별 storage connection 수와 GPU당 최소 bandwidth가 network architecture에 어떻게 반영되는지 확인했다.", checkedAt },
+    { label: "NVIDIA HGX AI Factory · Node Configurations", href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/appendix-node-configurations.html", claim: "training node의 local NVMe 기준은 shared source of truth가 아니라 staging/cache를 설계하는 입력으로 썼다.", checkedAt },
+    { label: "NVIDIA GPUDirect Storage Documentation", href: "https://docs.nvidia.com/gpudirect-storage/index.html", claim: "storage와 GPU memory 사이의 direct DMA path가 CPU bounce buffer를 피한다는 범위, 그리고 cuFile·validation 문서가 어디까지 말하는지를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA GDS Benchmarking Guide", href: "https://docs.nvidia.com/gpudirect-storage/configuration-guide/", claim: "page cache를 실제 storage 성능과 분리해야 하고, IO size·thread 수·PCIe root complex·GPU/NIC 위치에 따라 throughput과 latency가 달라진다는 측정 경계를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "fio Documentation", href: "https://fio.readthedocs.io/en/latest/fio_doc.html", claim: "direct I/O, ioengine, iodepth, achieved depth, JSON 결과를 재현할 수 있게 고정하는 옵션을 확인했다.", checkedAt },
+    { label: "HPC IOR and mdtest", href: "https://github.com/hpc/ior", claim: "MPI 기반 parallel I/O와 metadata benchmark를 서로 다른 질문에 쓰는 공식 project 문서를 확인했다.", checkedAt },
+    { label: "Linux Virtual File System", href: "https://docs.kernel.org/filesystems/vfs.html", claim: "page cache의 address_space, dirty·writeback, filesystem operation의 경계를 확인했다.", checkedAt },
+    { label: "Linux blk-mq", href: "https://docs.kernel.org/block/blk-mq.html", claim: "bio가 request로 합쳐진 뒤 software staging queue와 hardware dispatch queue를 지나는 block I/O 경로를 확인했다.", checkedAt },
+    { label: "Linux man-pages · fsync(2)", href: "https://man7.org/linux/man-pages/man2/fsync.2.html", claim: "write 반환, file fsync, directory entry durability가 서로 다른 완료 경계라는 것을 확인했다.", checkedAt },
+    { label: "Linux man-pages · open(2)", href: "https://man7.org/linux/man-pages/man2/open.2.html", claim: "O_DIRECT는 “does not give the guarantees of the O_SYNC flag”이고, 정렬 조건은 “vary by filesystem and kernel version”이며 어긋난 I/O는 “can either fail with EINVAL or fall back to buffered I/O”라는 NOTES 절을 확인했다. Linux 6.1부터는 statx(2)의 STATX_DIOALIGN으로 조건을 조회할 수 있다.", checkedAt: "2026-10-09" },
+    { label: "CMU · Little's Law", href: "https://www.cs.cmu.edu/~harchol/Perfclass/NotesFall25/chpt6prep.pdf", claim: "처리량과 평균 응답 시간에서 평균 in-flight 요청 수를 검산하는 관계를 확인했다.", checkedAt },
+    { label: "NVM Express Base Specification", href: "https://nvmexpress.org/specification/nvm-express-base-specification/", claim: "NVMe queue·command semantics는 장치의 지속 성능과 분리해서 다뤘다.", checkedAt },
+    { label: "Ceph Erasure Coding", href: "https://docs.ceph.com/en/umbrella/rados/operations/erasure-code/", claim: "k+m shard, failure-domain 배치, EC의 capacity·recovery trade-off를 확인했다. Elice의 구현이라고 추정하지는 않았다.", checkedAt },
+    { label: "Seagate · Exos CORVAULT Data Sheet (DS2058.4.2309US)", href: "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-pods/corvault-self-healing-storage-DS2058-4-2309US-en_US.pdf", claim: "“Redundant, active-active, VelosCT Controllers”, “Four mini-SAS-3 HD ports on each controller”, “12 GB/s sequential read throughput, 10 GB/s sequential write throughput”, 4U106 raw 2.0~2.5PB를 확인했다. 같은 회사 제품 투어의 14/12GB/s와 다르므로 데이터시트 값을 썼다.", checkedAt: "2026-10-12" },
+    { label: "Seagate · Exos CORVAULT Storage Management Guide (204818500-00-A)", href: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/support-content/raid-storage-systems/corvault/_shared/files/204818500-00-A_Seagate_Exos_CORVAULT_Storage_Management_Guide.pdf", claim: "분산 예비 공간(“the sum of the largest two disks”), “When one disk is failed, not all stripes will be degraded”, 교체 없이 즉시 재구축, ADR 1·2단계와 “Process only one degraded disk with a failed head at a time”, FDE 잠금 상태 제약(18~28쪽)을 확인했다.", checkedAt: "2026-10-12" },
+    { label: "Seagate · Exos CORVAULT CLI Reference Guide (205070800-01-D)", href: "https://www.seagate.com/content/dam/seagate/assets/support/raid-storage-systems/corvault/_shared/files/205070800-01-D_CORVAULT_CRG.pdf", claim: "stripe-width 8+2(기본)·16+2·8+3·16+3, ADAPT 12~106 disk, ADR 정의(“returns the disk to service minus the capacity of the bad surface”)와 “ADR is supported only for ADAPT disk groups”를 확인했다.", checkedAt: "2026-10-12" },
+    { label: "Seagate · ADAPT Technology (SB505.1-1808US)", href: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/solutions/backup/backup-and-recovery/adapt-technology.pdf", claim: "ADAPT 약어와 정의, drive 1개 재구축 55.5·24·10·5.3시간과 성능 저하 −41%·−6%가 “modeled numbers”라는 단서를 확인했다. CORVAULT 전용 실측은 아니다.", checkedAt: "2026-10-12" },
+    { label: "Seagate · Exos CORVAULT with OSNexus QuantaStor (SC43.1-2310US)", href: "https://www.seagate.com/content/dam/seagate/assets/supercomputing-23/files/exos-corvault-autoconfigwithquantastor-v2.pdf", claim: "SAS block storage 위에 NAS·SAN·S3 호환 object를 얹고, ADAPT와 software RAID·erasure coding을 함께 쓰는 구성을 확인했다.", checkedAt: "2026-10-12" },
+    { label: "Ceph PG Monitoring", href: "https://docs.ceph.com/en/latest/rados/operations/monitoring-osd-pg/", claim: "degraded·recovering·backfilling·active+clean 상태를 acceptance 시간축에 넣었다.", checkedAt },
+    { label: "Ceph · Monitoring a Cluster", href: "https://docs.ceph.com/en/latest/rados/operations/monitoring/", claim: "ceph health detail이 health check별 상세(최대 10줄)를 보여 주는 명령임을 확인했다.", checkedAt: "2026-10-09" },
+    { label: "Ceph · ceph(8) man page", href: "https://docs.ceph.com/en/latest/man/8/ceph/", claim: "“Subcommand df shows OSD utilization Usage: ceph osd df {plain|tree}”로 ceph osd df tree의 의미를 확인했다.", checkedAt: "2026-10-09" },
+    { label: "MLCommons Storage", href: "https://github.com/mlcommons/storage", claim: "AI training과 checkpointing을 file·object backend에서 workload 조건까지 함께 재현하는 benchmark 원칙을 확인했다.", checkedAt },
+    { label: "PyTorch Distributed Checkpoint", href: "https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html", claim: "async_save의 GPU→CPU staging은 보통 main thread에서 일어나고, 반환 Future를 관리해야 하며, CPU memory가 rank별 checkpoint 크기의 합만큼 늘 수 있다는 경계를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "Elice Cloud Overview", href: "https://help.elice.io/help/docs/cloud-overview", claim: "ECI의 block·object·parallel filesystem과 Elice AI Cloud의 block·DataHub object interface가 어디까지 공개돼 있는지 확인했다.", checkedAt },
+    { label: "Elice · B300 GPU 가상화", href: "https://elice.io/ko/resources/blog/eci-b300-gpu-virtualization", claim: "GPU·NIC·NVMe inventory, physical topology, host/guest의 같은 version·benchmark 대조법을 참고했다. Storage 성능 주장으로 넓히지는 않았다.", checkedAt },
+    { label: "NAVER D2 · Alluxio 도입기", href: "https://d2.naver.com/helloworld/3863967", claim: "AI platform과 HDFS 사이의 locality cache·CACHE_THROUGH·metadata sync trade-off를 당시 사례로 확인했다.", checkedAt },
+    { label: "Kakao · Iceberg 운영", href: "https://tech.kakao.com/posts/694", claim: "Commit 주기, small file, compaction·snapshot expiration·orphan cleanup이 함께 움직이는 운영 사례를 확인했다.", checkedAt },
+    { label: "우아한형제들 · Aurora storage 비교", href: "https://techblog.woowahan.com/2621/", claim: "Storage media 이름이 아니라 실제 sort·group·temporary workload와 engine 조합을 재는 방법을 참고했다.", checkedAt },
+    { label: "당근 · DynamoDB change pipeline", href: "https://medium.com/daangn/dynamodb-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B3%80%EA%B2%BD-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95%ED%95%98%EA%B8%B0-feat-kinesis-1733db06066", claim: "Online source 부하를 change stream으로 격리하고 S3 layout을 access pattern에 맞춘 사례로 인용했다. 자동 조회는 Cloudflare 403이라 2026-10-09 브라우저로 열어 게시일 “Dec 27, 2021”과 “방송 다시보기는 방송(LivestreamID) 단위로 채팅 데이터를 조회하는 반면, 통계 지표는 주로 시간 단위로 데이터를 요구하기 때문이에요.” 문장, Firehose BufferingHints 설명을 확인했다.", checkedAt: "2026-10-09" },
   ],
 } satisfies EngineeringDepthData;
 
@@ -1039,7 +1039,7 @@ export const rackPowerCoolingDepth = {
     {
       section: "mechanism",
       title: "16대의 전력 숫자를 배전 방식별로 다시 계산",
-      question: "14.5kW와 19kW를 AC 구성에도 그대로 쓰고 있지 않습니까?",
+      question: "14.5kW와 19kW를 AC 구성에도 그대로 쓰고 있지는 않을까?",
       columns: ["구성", "노드 평균", "노드 피크", "16대 평균", "16대 피크", "빠진 부하"],
       rows: [
         ["DC busbar + active RDHx", "14.5kW", "19.0kW", "232.0kW", "304.0kW", "power shelf·RDHx·CDU·network·storage"],
@@ -1047,12 +1047,12 @@ export const rackPowerCoolingDepth = {
         ["high-density 4 systems/rack", "58.0kW/rack", "76.0kW/rack", "4 racks", "4 racks", "DC power shelf와 water-side equipment"],
         ["low-density 2 systems/rack", "30.0kW/rack", "39.4kW/rack", "8 racks", "8 racks", "airflow·aisle·CRAH capacity"],
       ],
-      conclusion: "GPU server만 합산한 232kW를 facility 요구량이라고 부르면 안 됩니다. 배전 방식과 auxiliary load를 확정한 뒤 IT load, rack input, cooling plant load를 서로 다른 행으로 유지합니다.",
+      conclusion: "GPU server만 더한 232kW를 facility 요구량이라고 부르면 안 된다. 배전 방식과 auxiliary load를 확정한 다음에도 IT load, rack input, cooling plant load는 서로 다른 행에 남겨 둔다.",
     },
     {
       section: "mechanism",
       title: "전력과 열 제거를 같은 단위로 잇는 원장",
-      question: "rack input이 늘었을 때 어느 전기 경로와 어느 열 제거 경로가 먼저 한계에 닿습니까?",
+      question: "rack input이 늘면 어느 전기 경로와 어느 열 제거 경로가 먼저 한계에 닿을까?",
       columns: ["경계", "평균 조건", "피크·N−1 조건", "필요한 현장 증거"],
       rows: [
         ["utility→UPS/PDU", "compute 232kW + auxiliary", "304kW + 한 feed/모듈 고장", "single-line diagram, breaker·cable·protection study"],
@@ -1061,12 +1061,12 @@ export const rackPowerCoolingDepth = {
         ["RDHx water side", "(가정) 평균 열의 90% 포집 시 rack당 52.2kW", "(가정) peak 68.4kW", "vendor duty point의 flow·ΔT·pressure drop"],
         ["room air", "RDHx가 못 잡은 열 + 다른 장비", "door·pump failure와 bypass", "CRAH/CRAC capacity와 aisle temperature"],
       ],
-      conclusion: "전력과 냉각을 따로 승인하지 않습니다. 한 feed나 pump를 잃은 상태에서도 server inlet과 전기 보호 한계를 넘지 않는지 같은 load case로 계산합니다.",
+      conclusion: "전력과 냉각은 따로 승인하지 않는다. feed 하나나 pump를 잃은 상태에서도 server inlet과 전기 보호 한계를 넘지 않는지를 같은 load case로 계산한다.",
     },
     {
       section: "comparison",
       title: "물 유량은 열교환기의 첫 검산일 뿐",
-      question: "평균 부하에서 구한 5kg/s를 pipe·pump 설계값으로 오해하고 있지 않습니까?",
+      question: "평균 부하에서 구한 5kg/s를 pipe·pump 설계값으로 오해하고 있지는 않을까?",
       columns: ["조건", "제거할 열 Q", "가정 ΔT", "필요 질량유량 Q/(cp·ΔT)", "해석"],
       rows: [
         ["16대 평균의 90% 포집", "208.8kW", "10°C", "약 4.99kg/s", "전체 4 rack 합계의 첫 검산"],
@@ -1074,16 +1074,16 @@ export const rackPowerCoolingDepth = {
         ["rack당 평균", "52.2kW", "10°C", "약 1.25kg/s", "manifold·door duty point와 대조"],
         ["rack당 피크", "68.4kW", "10°C", "약 1.63kg/s", "한 pump/CDU 경로 고장 상태 별도"],
       ],
-      conclusion: "물의 비열 4.186kJ/(kg·K)를 쓴 설명용 계산입니다. 실제 유량은 glycol 비율, 공급·환수 온도, pressure drop, fouling, water quality와 vendor curve를 넣어 설비 엔지니어가 승인해야 합니다.",
+      conclusion: "물의 비열 4.186kJ/(kg·K)를 넣은 설명용 계산일 뿐이다. 실제 유량은 glycol 비율, 공급·환수 온도, pressure drop, fouling, water quality와 vendor curve까지 넣어 설비 엔지니어가 승인해야 한다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · electrical sanity check",
-      title: "rack kW를 삼상 전류로 바꿔 회로표와 대조합니다",
-      question: "76kW peak rack이 400V 삼상 feed 한 개에 들어간다는 가정을 검산했습니까?",
-      body: "아래 식은 balanced three-phase와 power factor 0.99를 가정한 첫 계산입니다. breaker, cable, harmonic, protection coordination과 지역 법규를 대신하지 않습니다.",
+      title: "rack kW를 삼상 전류로 바꿔 회로표와 대조하기",
+      question: "76kW peak rack이 400V 삼상 feed 하나에 들어간다는 가정은 검산해 봤을까?",
+      body: "아래 식은 balanced three-phase와 power factor 0.99를 가정한 첫 계산이다. breaker, cable, harmonic, protection coordination과 지역 법규 검토를 대신하지 않는다.",
       language: "calculation",
       command: [
         "I = P / (sqrt(3) × V_line × PF)",
@@ -1098,13 +1098,13 @@ export const rackPowerCoolingDepth = {
       ].join("\n"),
       normal: {
         label: "올바른 판독",
-        output: "공식 high-density 표는 utility source당 여러 3상 회로와 2N 구성을 제시하며, rack peak와 한 경로 고장을 함께 검토함",
-        reading: "단순 전류 계산을 공식 회로표와 single-line diagram의 교차 검산으로 사용합니다.",
+        output: "공식 high-density 표는 utility source당 여러 3상 회로와 2N 구성을 제시하며, rack peak와 한 경로 고장을 함께 검토한다",
+        reading: "단순 전류 계산은 공식 회로표와 single-line diagram을 교차 검산하는 데 쓴다.",
       },
       failure: {
         label: "위험한 판독",
         output: "평균 58kW < 회로 명판 63kW이므로 통과",
-        reading: "평균과 peak를 섞었고 voltage·PF·derating·A/B failure를 빠뜨렸습니다. 이 계산으로 breaker나 cable을 선정하면 안 됩니다.",
+        reading: "평균과 peak를 섞은 데다 voltage·PF·derating·A/B failure까지 빠뜨린 판독이다. 이 계산으로 breaker나 cable을 고르면 안 된다.",
       },
       source: {
         label: "NVIDIA DGX B300 Data Center Best Practices",
@@ -1115,9 +1115,9 @@ export const rackPowerCoolingDepth = {
     {
       section: "comparison",
       eyebrow: "실물 2 · RDHx와 DLC 경계",
-      title: "B300 고밀도 rack은 물이 칩으로 들어가는 구성이 아닙니다",
-      question: "rear door water loop를 direct-to-chip liquid cooling이라고 부르고 있지 않습니까?",
-      body: "DGX B300 DC busbar high-density 기준은 server 내부 fan이 공기로 열을 운반하고, active rear door heat exchanger가 rack 배기 공기에서 물로 열을 넘깁니다. cold plate와 server liquid connector를 쓰는 DLC와 failure boundary가 다릅니다.",
+      title: "B300 고밀도 rack은 물이 칩까지 들어가는 구성이 아니다",
+      question: "rear door water loop를 direct-to-chip liquid cooling이라고 부르고 있지는 않을까?",
+      body: "DGX B300 DC busbar high-density 기준에서는 server 내부 fan이 공기로 열을 나르고, active rear door heat exchanger가 rack 배기 공기에서 물로 열을 넘긴다. cold plate와 server liquid connector를 쓰는 DLC와는 failure boundary가 다르다.",
       language: "text",
       command: [
         "DGX B300 server",
@@ -1134,12 +1134,12 @@ export const rackPowerCoolingDepth = {
       normal: {
         label: "RDHx 검수 항목",
         output: "door fan·pump power, water supply/return, flow, pressure drop, condensate risk, door-open/bypass, residual room heat",
-        reading: "rack rear door와 room airflow가 열 제거 경로의 일부이므로 door·fan·water failure를 함께 시험합니다.",
+        reading: "rack rear door와 room airflow도 열 제거 경로의 일부다. 그래서 door·fan·water failure를 함께 시험한다.",
       },
       failure: {
         label: "DLC 항목을 잘못 적용한 경우",
         output: "server cold plate leak sensor와 quick disconnect만 검수하고 rack exhaust·door fan을 확인하지 않음",
-        reading: "냉각 방식의 경계를 잘못 잡으면 실제 주요 장애점이 시험에서 빠집니다.",
+        reading: "냉각 방식의 경계를 잘못 잡으면 정작 중요한 장애점이 시험에서 빠진다.",
       },
       source: {
         label: "NVIDIA DGX B300 Data Center Best Practices",
@@ -1150,9 +1150,9 @@ export const rackPowerCoolingDepth = {
     {
       section: "limits",
       eyebrow: "실물 3 · 운영 telemetry",
-      title: "설계값과 실제 rack power를 같은 시간축에 놓습니다",
-      question: "nameplate·예상 평균·실제 평균·짧은 peak를 서로 다른 숫자로 저장합니까?",
-      body: "BMC의 Redfish service root에서 실제 chassis ID와 지원 resource를 먼저 찾습니다. DGX B300 Redfish 문서가 보여 주는 조회 예는 /redfish/v1/Chassis/DGX/Sensors와 GPU별 /redfish/v1/Systems/HGX_Baseboard_0/Processors/GPU_SXM_<id>/EnvironmentMetrics입니다. 흔히 보이는 Chassis/<id>/Power·/Thermal 경로는 쓰지 않습니다. DMTF가 Power 스키마를 v1_7_0에서 deprecated하고 PowerSubsystem으로 대체했고, 이 B300 문서에도 그 경로가 없습니다. 다른 BMC에서도 경로를 외워 쓰지 말고 service root가 반환한 링크를 따라갑니다.",
+      title: "설계값과 실제 rack power를 같은 시간축에",
+      question: "nameplate·예상 평균·실제 평균·짧은 peak를 서로 다른 숫자로 저장하고 있을까?",
+      body: "먼저 BMC의 Redfish service root에서 실제 chassis ID와 지원 resource를 찾는다. DGX B300 Redfish 문서의 조회 예는 /redfish/v1/Chassis/DGX/Sensors와 GPU별 /redfish/v1/Systems/HGX_Baseboard_0/Processors/GPU_SXM_<id>/EnvironmentMetrics다. 흔히 보이는 Chassis/<id>/Power·/Thermal 경로는 쓰지 않는데, DMTF가 Power 스키마를 v1_7_0에서 deprecated하고 PowerSubsystem으로 대체했으며 이 B300 문서에도 그 경로가 없기 때문이다. 다른 BMC에서도 경로를 외워 쓰지 말고 service root가 돌려준 링크를 따라간다.",
       language: "shell",
       command: [
         "curl -ksu '<user>:<password>' https://<bmc>/redfish/v1/Chassis",
@@ -1164,12 +1164,12 @@ export const rackPowerCoolingDepth = {
       normal: {
         label: "정상 evidence",
         output: "(예시 출력 — 실측 아님)\nnode ID·timestamp·power W·inlet °C·fan state가 16노드 모두 수집되고 rack PDU meter와 시간 정렬됨",
-        reading: "server BMC와 rack PDU가 재는 경계가 다르므로 차이를 loss·auxiliary load·clock skew로 설명합니다.",
+        reading: "server BMC와 rack PDU는 재는 경계가 다르다. 그 차이는 loss·auxiliary load·clock skew로 설명한다.",
       },
       failure: {
         label: "부족한 evidence",
         output: "nvidia-smi GPU power만 수집 / timestamp 없음 / rack PDU 합계와 node 합계를 비교하지 않음",
-        reading: "GPU board power는 server input이나 rack facility load가 아닙니다. 어떤 계측 경계를 읽었는지 함께 저장합니다.",
+        reading: "GPU board power는 server input도 rack facility load도 아니다. 어느 계측 경계를 읽었는지를 값과 함께 남긴다.",
       },
       source: {
         label: "NVIDIA DGX B300 Redfish Support",
@@ -1179,13 +1179,13 @@ export const rackPowerCoolingDepth = {
     },
   ],
   sources: [
-    { label: "NVIDIA DGX B300 Data Center Best Practices", href: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf", claim: "DC 14.5/19kW, AC 15/19.7kW(25°C 공급 공기 기준 추정), 4대/2대 rack, 회로표, airflow·10–35°C operating temperature·최대 30°C 공급 공기, passive RDHx 비권장, 64-node SU 전력표(CDU 2대 24/70kVA·RDHx 24대 27/47kVA 포함 합계 975/1450kVA)를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX B300 User Guide", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html", claim: "10RU, 14.5kW power consumption, PSU/busbar, 49,476BTU/h heat output, BMC와 node-level power specification의 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX B300 Redfish Support", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/redfish-api-supp.html", claim: "Chassis/DGX/Sensors, HGX platform telemetry와 GPU_SXM_1~8 EnvironmentMetrics, power cap 지원 범위를 확인했습니다. 센서 collection은 75개씩 반환되므로 nextLink pagination도 수집해야 합니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA SuperPOD B300 Reference Architecture", href: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/", claim: "SuperPOD가 DGX B300 64대 SU를 단위로 구성되고 power shelf를 쓴다는 구조를 확인했습니다. CDU·RDHx 보조 전력 수치는 이 문서가 아니라 Data Center Best Practices PDF의 64-node SU 전력표에서 가져왔습니다.", checkedAt: "2026-10-09" },
-    { label: "DMTF Redfish · Power schema", href: "https://redfish.dmtf.org/schemas/v1/Power.json", claim: "“This schema has been deprecated in favor of the PowerSubsystem schema.”(versionDeprecated v1_7_0)를 확인해 Chassis/<id>/Power 경로를 관측 예에서 뺐습니다.", checkedAt: "2026-10-09" },
-    { label: "Singapore IMDA Tropical DC Standard", href: "https://www.imda.gov.sg/how-we-can-help/green-dc-roadmap/tropical-dc-standard", claim: "SS697:2023은 26°C 이상으로 단계적으로 높이는 방법을 제시하며, 1°C 상승마다 냉각 에너지 2~5% 절감 가능성을 설명합니다. 이는 장비 envelope와 현장 시험을 생략해도 된다는 뜻이 아닙니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DGX B300 Quickstart", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/quickstart-basics.html", claim: "설치는 partner/field engineer 범위이며 production 전 health·stress validation이 필요하다는 운영 경계를 확인했습니다.", checkedAt },
+    { label: "NVIDIA DGX B300 Data Center Best Practices", href: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf", claim: "DC 14.5/19kW, AC 15/19.7kW(25°C 공급 공기 기준 추정), 4대/2대 rack, 회로표, airflow·10–35°C operating temperature·최대 30°C 공급 공기, passive RDHx 비권장, 64-node SU 전력표(CDU 2대 24/70kVA·RDHx 24대 27/47kVA 포함 합계 975/1450kVA)를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 User Guide", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html", claim: "10RU, 14.5kW power consumption, PSU/busbar, 49,476BTU/h heat output, BMC와 node-level power specification의 경계를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 Redfish Support", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/redfish-api-supp.html", claim: "Chassis/DGX/Sensors, HGX platform telemetry와 GPU_SXM_1~8 EnvironmentMetrics, power cap 지원 범위를 확인했다. 센서 collection은 75개씩 반환되므로 nextLink pagination도 수집해야 한다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA SuperPOD B300 Reference Architecture", href: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/", claim: "SuperPOD가 DGX B300 64대 SU를 단위로 구성되고 power shelf를 쓴다는 구조를 확인했다. CDU·RDHx 보조 전력 수치의 출처는 이 문서가 아니라 Data Center Best Practices PDF의 64-node SU 전력표다.", checkedAt: "2026-10-09" },
+    { label: "DMTF Redfish · Power schema", href: "https://redfish.dmtf.org/schemas/v1/Power.json", claim: "“This schema has been deprecated in favor of the PowerSubsystem schema.”(versionDeprecated v1_7_0)를 확인해 Chassis/<id>/Power 경로를 관측 예에서 뺐다.", checkedAt: "2026-10-09" },
+    { label: "Singapore IMDA Tropical DC Standard", href: "https://www.imda.gov.sg/how-we-can-help/green-dc-roadmap/tropical-dc-standard", claim: "SS697:2023은 26°C 이상으로 단계적으로 높이는 방법을 제시하며, 1°C 오를 때마다 냉각 에너지를 2~5% 아낄 수 있다고 설명한다. 그렇다고 장비 envelope와 현장 시험을 생략해도 된다는 뜻은 아니다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 Quickstart", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/quickstart-basics.html", claim: "설치는 partner/field engineer의 범위이고 production 전에 health·stress validation이 필요하다는 운영 경계를 확인했다.", checkedAt },
   ],
 } satisfies EngineeringDepthData;
 
@@ -1194,7 +1194,7 @@ export const commissioningAcceptanceDepth = {
     {
       section: "mechanism",
       title: "FAT→SAT→성능→운영 인수 evidence matrix",
-      question: "각 시험이 무엇을 증명하며 무엇은 아직 증명하지 못합니까?",
+      question: "각 시험은 무엇을 증명하고, 무엇은 아직 증명하지 못할까?",
       columns: ["단계", "대표 시험", "합격 조건 예", "남기는 원본", "다음 단계로 넘기는 위험"],
       rows: [
         ["FAT", "serial·GPU/NIC/drive·firmware inventory", "BOM과 16/16 node 일치", "signed inventory·사진·firmware dump", "현장 전원·cable·cooling은 미검증"],
@@ -1204,12 +1204,12 @@ export const commissioningAcceptanceDepth = {
         ["workload validation", "training·inference·checkpoint", "SLA·RTO·오류 기준 통과", "config·dataset fingerprint·metrics", "운영팀 복구 능력은 미검증"],
         ["operational acceptance", "drain·replace·restore·escalation", "운영팀이 runbook 재현", "ticket·timeline·서명·예외", "장기 soak와 patch regression은 계속 관리"],
       ],
-      conclusion: "64개 node-level 결과가 모두 통과해도 cluster와 facility, 실제 workload, 운영 인수는 남습니다. 시험 단계마다 증명 범위를 문장으로 제한해야 합니다.",
+      conclusion: "64개 node-level 결과가 모두 통과해도 cluster와 facility, 실제 workload, 운영 인수가 남는다. 그래서 시험 단계마다 어디까지 증명하는지를 문장으로 못 박아야 한다.",
     },
     {
       section: "mechanism",
       title: "acceptance ledger 한 행",
-      question: "합격·실패·예외를 나중에 다시 재현할 수 있습니까?",
+      question: "합격·실패·예외를 나중에 다시 재현할 수 있을까?",
       columns: ["필드", "예시", "왜 필요한가", "빠졌을 때 생기는 문제"],
       rows: [
         ["requirement/test ID", "REQ-NET-03 / TEST-NCCL-07", "계약 요구와 시험을 연결", "benchmark가 어느 요구를 증명했는지 모름"],
@@ -1219,16 +1219,16 @@ export const commissioningAcceptanceDepth = {
         ["artifact URI·hash", "log bundle SHA-256", "원본 무결성과 보존 위치", "요약표만 남고 rank log 소실"],
         ["exception owner·due", "vendor case·risk·재시험일", "미해결을 완료로 숨기지 않음", "temporary waiver가 영구화"],
       ],
-      conclusion: "체크 표시보다 환경과 원본 증거가 중요합니다. 시험을 실행한 command와 결과를 판정한 threshold가 같은 행에 있어야 합니다.",
+      conclusion: "중요한 것은 체크 표시보다 환경과 원본 증거다. 시험에 쓴 command와 결과를 판정한 threshold가 같은 행에 있어야 한다.",
     },
   ],
   evidence: [
     {
       section: "source",
       eyebrow: "실물 1 · node preflight",
-      title: "health와 stress를 다른 질문으로 실행합니다",
-      question: "현재 sensor가 정상인 것과 부하 아래 20분 동안 안정적인 것을 구분합니까?",
-      body: "NVSM health는 현재 component 상태를 요약하고, stress-test는 GPU·CPU·memory·storage에 부하를 줍니다. 둘의 start/end time, exit code와 원본 log를 각각 보존합니다.",
+      title: "health와 stress는 서로 다른 질문이다",
+      question: "지금 sensor가 정상인 것과 부하를 건 20분 동안 안정적인 것을 구분하고 있을까?",
+      body: "NVSM health가 현재 component 상태를 요약해 준다면 stress-test는 GPU·CPU·memory·storage에 부하를 거는 시험이다. 둘의 start/end time, exit code, 원본 log는 각각 보존한다.",
       language: "shell",
       command: [
         "sudo nvsm show health",
@@ -1245,7 +1245,7 @@ export const commissioningAcceptanceDepth = {
           "stress-test: Completed",
           "DCGM exit: 0 / tests: Pass",
         ].join("\n"),
-        reading: "command return과 test result를 함께 저장합니다. Skip이 있으면 Pass로 합산하지 않고 지원 여부와 준비 실패를 확인합니다.",
+        reading: "command return과 test result를 함께 저장한다. Skip이 있으면 Pass에 더하지 말고 지원하는 항목인지, 준비가 실패한 것인지 확인한다.",
       },
       failure: {
         label: "실패 판독 · 예시 출력",
@@ -1255,7 +1255,7 @@ export const commissioningAcceptanceDepth = {
           "stress-test: Fail at GPU 5 under targeted power",
           "DCGM exit: 226",
         ].join("\n"),
-        reading: "idle health가 정상이더라도 부하 test가 실패할 수 있습니다. 해당 node를 drain하고 error code·temperature·power·XID timeline을 보존합니다.",
+        reading: "idle health가 정상이어도 부하 test에서는 실패할 수 있다. 그 node를 drain하고 error code·temperature·power·XID timeline을 보존한다.",
       },
       source: {
         label: "NVIDIA DGX B300 Quickstart",
@@ -1266,9 +1266,9 @@ export const commissioningAcceptanceDepth = {
     {
       section: "source",
       eyebrow: "실물 2 · 2→16노드 NCCL",
-      title: "실패 범위를 한 번에 16노드로 키우지 않습니다",
-      question: "어느 node pair와 어느 규모에서 처음 실패했는지 남길 수 있습니까?",
-      body: "공식 B300 deployment guide의 srun·NCCL test 형태를 기준으로 pair, 4-node group, 16-node 순서로 확대합니다. image tag와 command를 현장 승인 digest로 고정합니다.",
+      title: "실패 범위를 한 번에 16노드로 키우지 않기",
+      question: "어느 node pair, 어느 규모에서 처음 실패했는지 남길 수 있을까?",
+      body: "공식 B300 deployment guide의 srun·NCCL test 형태를 기준 삼아 pair, 4-node group, 16-node 순서로 넓힌다. image tag와 command는 현장에서 승인한 digest로 고정한다.",
       language: "shell",
       command: [
         "srun -N2 --exclusive --gpus-per-node=8 --mpi=pmix \\",
@@ -1280,12 +1280,12 @@ export const commissioningAcceptanceDepth = {
       normal: {
         label: "정상 evidence",
         output: "(예시 출력 — 실측 아님)\n2/4/16 node: validation errors 0\ntransport: NET/IB\nbusbw: 각 규모 baseline 허용범위 안",
-        reading: "transport의 NET/IB는 NCCL이 노드 사이를 InfiniBand로 건넌다는 뜻입니다. algbw·busbw·wire counter의 뜻을 구분하고, 동일 message size와 topology의 baseline으로 판정합니다.",
+        reading: "transport의 NET/IB는 NCCL이 노드 사이를 InfiniBand로 건넌다는 뜻이다. algbw·busbw·wire counter는 뜻이 각각 다르며, 판정 기준은 message size와 topology가 같은 baseline이다.",
       },
       failure: {
         label: "격리 evidence",
         output: "(예시 출력 — 실측 아님)\n2 node pass\n4 node group containing dgx-07 fail\nrank 29 NET/IB timeout\nport counter increment on one link",
-        reading: "실패 group을 반으로 줄이거나 node를 교차 대체해 endpoint(노드·NIC) 쪽인지 fabric(스위치·케이블) 쪽인지 경계를 좁힙니다. 재부팅 전에 log와 counter를 먼저 보존합니다.",
+        reading: "실패한 group을 반으로 줄이거나 node를 교차 대체하면 endpoint(노드·NIC) 쪽인지 fabric(스위치·케이블) 쪽인지 경계가 좁혀진다. 재부팅하기 전에 log와 counter부터 보존한다.",
       },
       source: {
         label: "NVIDIA B300 Deployment Guide",
@@ -1296,9 +1296,9 @@ export const commissioningAcceptanceDepth = {
     {
       section: "limits",
       eyebrow: "실패 추적 · 합격 뒤 간헐 장애",
-      title: "짧은 benchmark가 놓친 열·link·checkpoint 문제를 soak에서 잡습니다",
-      question: "한 번 통과한 결과가 다음 patch와 장시간 부하에서도 유지되는지 어떻게 압니까?",
-      body: "대표 workload를 여러 시간 실행하면서 power·temperature·ECC/XID·RDMA counter·checkpoint 시간을 같은 timeline에 기록합니다. threshold 초과가 한 번이라도 나오면 정확한 node·rank·시각으로 replay할 수 있어야 합니다.",
+      title: "짧은 benchmark가 놓친 열·link·checkpoint 문제는 soak에서 잡는다",
+      question: "한 번 통과한 결과가 다음 patch와 장시간 부하에서도 유지되는지 어떻게 알까?",
+      body: "대표 workload를 여러 시간 돌리면서 power·temperature·ECC/XID·RDMA counter·checkpoint 시간을 같은 timeline에 적는다. threshold를 한 번이라도 넘으면 정확한 node·rank·시각을 짚어 replay할 수 있어야 한다.",
       language: "text",
       command: [
         "soak window: workload owner와 합의한 지속 시간",
@@ -1311,12 +1311,12 @@ export const commissioningAcceptanceDepth = {
       normal: {
         label: "인수 가능한 상태",
         output: "threshold 사전 합의 / raw telemetry 보존 / 실패 drill과 restore 통과 / 운영팀이 runbook 재현",
-        reading: "성능 숫자뿐 아니라 고장 감지, 서비스 영향, 복구와 인수 주체까지 닫혔습니다.",
+        reading: "성능 숫자에 더해 고장 감지, 서비스 영향, 복구와 인수 주체까지 정리된 상태다.",
       },
       failure: {
         label: "인수를 보류할 상태",
         output: "평균 bandwidth만 기록 / checkpoint restore 미실행 / alarm owner 없음 / 예외 재시험일 없음",
-        reading: "장비는 켜져 있어도 운영 가능한 서비스로 인수할 증거가 부족합니다.",
+        reading: "장비는 켜져 있어도, 운영할 수 있는 서비스로 넘겨받기에는 증거가 모자란다.",
       },
       source: {
         label: "NVIDIA DCGM Diagnostics",
@@ -1326,12 +1326,12 @@ export const commissioningAcceptanceDepth = {
     },
   ],
   sources: [
-    { label: "NVIDIA DGX B300 Quickstart", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/quickstart-basics.html", claim: "production 투입 전 `nvsm show health`와 모든 지원 component를 약 20분 부하하는 `nvsm stress-test --force`, container에서 driver visibility를 확인하는 절차를 사용했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "sinfo·GPU job·container·single/multi-node NCCL을 실제 cluster validation 순서에 반영했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DCGM dcgmi diag", href: "https://docs.nvidia.com/datacenter/dcgm/latest/reference/command-line-reference/dcgmi/dcgmi-diag.html", claim: "active diagnostic의 suite 1~4, JSON, exit status와 test result를 분리해 기록하는 기준을 확인했습니다. 진단은 GPU·CPU·memory·power·fabric 자원을 사용하므로 workload owner와 조정해야 합니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DCGM Diagnostics", href: "https://docs.nvidia.com/datacenter/dcgm/latest/learn/modules/dcgm-diagnostics.html", claim: "DCGM JSON에는 고정된 공개 schema가 없고, image·DCGM release를 고정한 자동화와 원문 output 보존이 필요함을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA DCGM Multi-Node Diagnostics", href: "https://docs.nvidia.com/datacenter/dcgm/latest/reference/multi-node-diagnostics/index.html", claim: "orchestration outcome과 diagnostic outcome이 다르며 workload별 지원 GPU 경계를 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "NVIDIA NCCL Tests Deployment Example", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "B300 환경의 srun, container image, all_reduce_perf_mpi command shape와 validation 출력 항목을 확인했습니다.", checkedAt: "2026-11-02" },
-    { label: "KISA · 클라우드 보안인증제(CSAP)", href: "https://www.kisa.or.kr/1050603", claim: "CSAP를 제공 cloud service의 정보보호 기준 준수 여부를 평가·인증하는 제도로 확인했습니다. hardware acceptance와 service 인증 범위를 같은 합격 주장으로 섞지 않습니다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DGX B300 Quickstart", href: "https://docs.nvidia.com/dgx/dgxb300-user-guide/quickstart-basics.html", claim: "production 투입 전의 `nvsm show health`, 지원하는 모든 component에 약 20분 부하를 거는 `nvsm stress-test --force`, container에서 driver visibility를 확인하는 절차를 가져왔다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA B300 Deployment Guide", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "sinfo·GPU job·container·single/multi-node NCCL을 실제 cluster validation 순서에 반영했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DCGM dcgmi diag", href: "https://docs.nvidia.com/datacenter/dcgm/latest/reference/command-line-reference/dcgmi/dcgmi-diag.html", claim: "active diagnostic의 suite 1~4와 JSON, 그리고 exit status와 test result를 나눠 기록하는 기준을 확인했다. 진단이 GPU·CPU·memory·power·fabric 자원을 쓰기 때문에 workload owner와 조정해야 한다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DCGM Diagnostics", href: "https://docs.nvidia.com/datacenter/dcgm/latest/learn/modules/dcgm-diagnostics.html", claim: "DCGM JSON에는 고정된 공개 schema가 없다는 점, 그래서 image·DCGM release를 고정한 자동화와 원문 output 보존이 필요하다는 점을 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA DCGM Multi-Node Diagnostics", href: "https://docs.nvidia.com/datacenter/dcgm/latest/reference/multi-node-diagnostics/index.html", claim: "orchestration outcome과 diagnostic outcome이 다르다는 것, workload별로 지원하는 GPU의 경계를 확인했다.", checkedAt: "2026-11-02" },
+    { label: "NVIDIA NCCL Tests Deployment Example", href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html", claim: "B300 환경의 srun, container image, all_reduce_perf_mpi command shape와 validation 출력 항목을 확인한 문서다.", checkedAt: "2026-11-02" },
+    { label: "KISA · 클라우드 보안인증제(CSAP)", href: "https://www.kisa.or.kr/1050603", claim: "CSAP가 제공 cloud service의 정보보호 기준 준수 여부를 평가·인증하는 제도임을 확인했다. hardware acceptance와 service 인증 범위는 같은 합격 주장으로 섞지 않는다.", checkedAt: "2026-11-02" },
   ],
 } satisfies EngineeringDepthData;

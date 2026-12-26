@@ -7,8 +7,8 @@ import {
 export default function EthernetFabricViz() {
   return (
     <HardwareViz
-      title="Ethernet link는 port 모양이 아니라 compatibility chain입니다"
-      description="양 끝의 MAC rate부터 media까지 모두 맞아야 link가 성립하고, 그 뒤에도 shared fabric capacity를 확인합니다."
+      title="Ethernet link는 port 모양이 아니라 compatibility chain"
+      description="양 끝의 MAC rate부터 media까지 모두 맞아야 link가 성립하고, 그 뒤에는 함께 쓰는 fabric capacity를 따로 확인한다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
         <HardwareNode
@@ -38,7 +38,7 @@ export default function EthernetFabricViz() {
       <div className="mt-5">
         <HardwareNode
           title="운영 counter"
-          detail="FEC·CRC·drop·queue·flap을 application p99와 같은 시간축에서 비교합니다."
+          detail="FEC·CRC·drop·queue·flap을 application p99와 같은 시간축에서 비교한다."
           tone="amber"
         />
       </div>

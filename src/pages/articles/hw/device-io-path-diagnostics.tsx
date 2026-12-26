@@ -6,8 +6,8 @@ import Library from "./device-io-path-diagnostics/Library";
 /**
  * 오류 없이 느릴 때: 장치 사이의 길이 어디서 꺾였는지 찾는 순서 (장치 I/O 경로 묶음 7편째)
  *
- * 쇼츠 장면: ./device-io-path-diagnostics/viz/{ladder,topo,transport}.shorts.ts
- *   (spec id device-io-silent-ladder, device-io-topo-grades, device-io-nccl-transport-line, 감사: node scripts/audit-short-explainer.mjs)
+ * 절 머리 쇼츠: ./device-io-path-diagnostics/viz/*.shorts.ts (본문 11개 절에 하나씩, 감사: node scripts/audit-short-explainer.mjs)
+ * 글 머리 큰 그림: src/content/book-toc/flow/hw/articles/device-io-path-diagnostics.shorts.ts
  * 앞 글(다른 작업자가 쓰는 중, 링크만 건다): device-addresses-and-pinning, pcie-packets-and-links, pcie-bar-mmio-dma,
  *   iommu-acs-and-device-isolation, rdma-verbs-queues-and-doorbells, gpudirect-rdma-address-path. 개념 id는 재정의하지 않았다.
  * 근거(2026-12-25에 직접 열어 확인): NCCL 문서(env, GPU troubleshooting, Logging; 2.32.3 판)와 공개 소스(src/transport/net.cc,

@@ -19,19 +19,19 @@ const RATIO = SMALL_IOPS / IOPS;
 
 const SCENES = [
   {
-    label: "전체 요구를 client로 나눕니다",
+    label: "전체 요구를 client로 나누기",
     summary: `${CLIENTS} × ${PER_CLIENT_IOPS}/s = ${IOPS.toLocaleString("en-US")}/s`,
-    note: `(가정) 합계 8GiB/s = ${TOTAL_MIB.toLocaleString("en-US")}MiB/s를 client ${CLIENTS}개가 나누면 하나당 ${PER_CLIENT_MIB}MiB/s, 4MiB 요청으로 초당 ${PER_CLIENT_IOPS}개입니다. client 수를 같이 적어야 한 process의 요구인지 전체 요구인지 구분됩니다.`,
+    note: `(가정) 합계 8GiB/s = ${TOTAL_MIB.toLocaleString("en-US")}MiB/s를 client ${CLIENTS}개가 나누면 하나당 ${PER_CLIENT_MIB}MiB/s이고, 4MiB 요청으로는 초당 ${PER_CLIENT_IOPS}개다. client 수를 함께 적어야 한 process의 요구인지 전체의 요구인지 갈린다.`,
   },
   {
-    label: "4ms 동안 경로 안에 머무는 요청",
+    label: "4ms 동안 경로에 머무는 요청",
     summary: `${IOPS.toLocaleString("en-US")}/s × 0.004s ≈ ${IN_FLIGHT.toFixed(1)}`,
-    note: `초당 ${IOPS.toLocaleString("en-US")}개면 평균 약 ${GAP_MS.toFixed(2)}ms마다 요청 하나가 들어갑니다. 각 요청이 4ms 머물면 경로 안에는 평균 약 ${IN_FLIGHT.toFixed(1)}개가 겹쳐 있습니다(Little's law). iodepth=8을 정답으로 고르라는 뜻이 아니라 achieved depth를 확인할 첫 검산값입니다.`,
+    note: `초당 ${IOPS.toLocaleString("en-US")}개면 평균 약 ${GAP_MS.toFixed(2)}ms마다 요청 하나가 들어간다. 요청마다 4ms를 머무니 경로 안에는 평균 약 ${IN_FLIGHT.toFixed(1)}개가 겹쳐 있는 셈이다(Little's law). iodepth=8을 정답으로 고르라는 말이 아니라, achieved depth를 확인할 때 처음 대보는 검산값이다.`,
   },
   {
     label: "요청을 4KiB로 줄이면",
     summary: `${SMALL_IOPS.toLocaleString("en-US")}/s · ${RATIO.toLocaleString("en-US")}배`,
-    note: `4MiB 요청 하나는 4KiB 요청 ${RATIO.toLocaleString("en-US")}개와 같은 byte입니다. 같은 8GiB/s라도 초당 약 210만 개를 처리해야 하므로 처리량은 같고 문제의 모양이 달라집니다.`,
+    note: `4MiB 요청 하나와 4KiB 요청 ${RATIO.toLocaleString("en-US")}개는 byte 수가 같다. 8GiB/s는 그대로인데 초당 약 210만 개를 처리해야 하니, 처리량은 같아도 문제의 모양이 달라진다.`,
   },
 ] as const;
 
@@ -116,8 +116,8 @@ export default function InFlightRequestsViz() {
   return (
     <SceneShell
       eyebrow="처리량을 요청 수로"
-      title="8GiB/s는 초당 2,048개, 경로 안 약 8.2개의 요청입니다"
-      description="3절의 설명용 숫자(client 16개·4MiB 요청·평균 4ms)를 그대로 씁니다(가정). IOPS는 초당 완료되는 요청 수입니다."
+      title="8GiB/s는 초당 2,048개, 경로 안에는 약 8.2개"
+      description="3절의 설명용 숫자(client 16개·4MiB 요청·평균 4ms)를 그대로 쓴다(가정). IOPS는 초당 완료되는 요청 수다."
       ariaLabel="8GiB/s를 client별 요청 수, 경로 안 요청 수, 4KiB 요청 수로 바꾸는 계산"
       scenes={SCENES}
       render={(active) => (active === 0 ? <Clients /> : active === 1 ? <Pipe /> : <Split />)}

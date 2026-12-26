@@ -6,10 +6,10 @@ import MobileGateRows from "./MobileGateRows";
 /** 본문 대응: Overview.tsx — 서버 쪽 숫자와 건물 쪽 숫자를 짝짓기 */
 const SCENES = ["반입", "하중·내진", "전력", "냉각"] as const;
 const NOTES = [
-  "포장된 장비의 외형·무게와 실제 문·승강기·회전 반경을 맞춥니다.",
-  "랙 총 무게·고정 방식과 바닥의 분포·집중 하중 허용치를 맞춥니다.",
-  "섀시 지속 부하의 합과 랙당 A/B 회로 용량을 맞춥니다.",
-  "서버가 요구하는 공기·물 조건과 전산실이 제공할 수 있는 설비를 맞춥니다.",
+  "포장된 장비의 외형·무게를 실제 문·승강기·회전 반경과 맞춘다.",
+  "랙 총 무게·고정 방식을 바닥의 분포·집중 하중 허용치와 맞춘다.",
+  "섀시 지속 부하의 합을 랙당 A/B 회로 용량과 맞춘다.",
+  "서버가 요구하는 공기·물 조건을 전산실이 낼 수 있는 설비와 맞춘다.",
 ] as const;
 
 const SRV = "#6366f1";
@@ -30,9 +30,9 @@ export default function ReadinessViz() {
   return (
     <VizFrame
       eyebrow="현장 조건"
-      title="서버 쪽 숫자와 건물 쪽 숫자를 한 표에 놓습니다"
-      description="네 항목마다 확인 주체가 다르다는 점이 어긋남의 원인입니다."
-      note="구체적인 허용치와 요구 등급은 지역 기준과 건물마다 다릅니다."
+      title="서버 숫자와 건물 숫자를 한 표에"
+      description="네 항목마다 확인하는 사람이 달라서 어긋남이 생긴다."
+      note="구체적인 허용치와 요구 등급은 지역 기준과 건물마다 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -46,7 +46,7 @@ export default function ReadinessViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <MobileGateRows step={step} rows={[["반입", "포장 ↔ 실제 경로"], ["하중·내진", "랙 ↔ 구조 허용치"], ["전력", "지속 부하 ↔ A/B"], ["냉각", "공기·물 ↔ 설비"]]} note="바꾸기 어려운 현장 조건부터 닫습니다" />
+          <MobileGateRows step={step} rows={[["반입", "포장 ↔ 실제 경로"], ["하중·내진", "랙 ↔ 구조 허용치"], ["전력", "지속 부하 ↔ A/B"], ["냉각", "공기·물 ↔ 설비"]]} note="바꾸기 어려운 현장 조건부터 닫는다" />
           <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
             <text x={30} y={30} fontSize={9} fontWeight={700} fill={SRV}>
               서버 쪽 숫자
@@ -73,7 +73,7 @@ export default function ReadinessViz() {
               );
             })}
             <text x={30} y={192} fontSize={9} fill={MUTED}>
-              확인 주체가 달라 두 숫자가 만나지 않으면 도착 후에야 드러납니다
+              확인 주체가 달라 두 숫자가 만나지 않으면 도착 후에야 드러난다
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

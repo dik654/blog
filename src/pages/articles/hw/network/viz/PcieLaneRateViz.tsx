@@ -21,11 +21,11 @@ const CHAIN = [
 ] as const;
 
 const SCENES = [
-  { label: "Lane 하나의 속도", summary: `${RATE} GT/s`, step: 0, note: "GT/s는 lane 하나의 초당 giga-transfer 수입니다. 아직 byte/s가 아니므로 이대로 복사 속도와 비교하지 않습니다." },
-  { label: "Lane 16개로 넓힙니다", summary: `${RATE} × ${LANES} = ${LANE_SUM} GT/s`, step: 1, note: "x16은 실제로 협상된 lane이 16개라는 뜻입니다. 16개가 나란히 보내므로 link 전체는 lane 하나의 16배입니다." },
-  { label: "Encoding 칸을 뺍니다", summary: `${LANE_SUM} × 128/130 ≈ ${BITS} Gb/s`, step: 2, note: "Lane의 transfer 하나가 1 bit를 실어 나르므로 512 GT/s는 512 Gb/s의 선로 bit입니다. 128b/130b encoding은 그 130 bit마다 128 bit만 data로 씁니다. 칸 하나가 1 bit이고, 회색 2칸은 data가 아닙니다." },
-  { label: "8 bit를 1 byte로 묶습니다", summary: `${BITS} ÷ 8 ≈ ${BYTES} GB/s`, step: 3, note: "복사 bandwidth는 byte/s로 재므로 8로 나눕니다. 이것이 PCIe 5.0 x16의 한 방향 raw 상한 약 63 GB/s입니다." },
-  { label: "한 방향 상한입니다", summary: `두 방향 합 ${BOTH} ≠ 한 방향 copy`, step: 3, note: `두 방향이 따로 ${BYTES} GB/s씩이라 더하면 ${BOTH}이지만, 한쪽으로 가는 copy는 ${BYTES}을 넘지 못합니다. Header·flow control을 빼기 전 값이라 실제 payload는 더 낮습니다.` },
+  { label: "Lane 하나의 속도", summary: `${RATE} GT/s`, step: 0, note: "GT/s는 lane 하나의 초당 giga-transfer 수다. 아직 byte/s가 아니니 이대로 복사 속도와 비교해서는 안 된다." },
+  { label: "Lane 16개로 넓힌다", summary: `${RATE} × ${LANES} = ${LANE_SUM} GT/s`, step: 1, note: "x16은 실제로 협상된 lane이 16개라는 뜻이다. 16개가 나란히 보내므로 link 전체는 lane 하나의 16배가 된다." },
+  { label: "Encoding 칸을 뺀다", summary: `${LANE_SUM} × 128/130 ≈ ${BITS} Gb/s`, step: 2, note: "Lane의 transfer 하나가 1 bit를 실어 나르므로 512 GT/s는 선로 위의 512 Gb/s다. 128b/130b encoding은 그중 130 bit마다 128 bit만 data로 쓴다. 칸 하나가 1 bit이며, 회색 2칸은 data가 아니다." },
+  { label: "8 bit를 1 byte로 묶는다", summary: `${BITS} ÷ 8 ≈ ${BYTES} GB/s`, step: 3, note: "복사 bandwidth는 byte/s로 재므로 8로 나눈다. 그렇게 나온 약 63 GB/s가 PCIe 5.0 x16의 한 방향 raw 상한이다." },
+  { label: "한 방향 상한이다", summary: `두 방향 합 ${BOTH} ≠ 한 방향 copy`, step: 3, note: `두 방향이 따로 ${BYTES} GB/s씩이라 더하면 ${BOTH}이지만, 한쪽으로 가는 copy는 ${BYTES}을 넘지 못한다. Header·flow control을 빼기 전 값이어서 실제 payload는 더 낮다.` },
 ] as const;
 
 const W = 360;
@@ -109,8 +109,8 @@ export default function PcieLaneRateViz() {
   return (
     <SceneShell
       eyebrow="GT/s에서 GB/s로"
-      title="PCIe 5.0 x16의 63 GB/s는 세 번의 계산을 거쳐 나옵니다"
-      description="위 칸은 계산 순서이고 아래 그림은 그 단계가 실제로 무엇을 세는지 보여 줍니다. 결과는 한 방향 raw 상한이며 application payload 실측값이 아닙니다."
+      title="PCIe 5.0 x16의 63 GB/s는 세 번의 계산에서 나온다"
+      description="위 칸은 계산 순서이고, 아래 그림은 그 단계가 실제로 무엇을 세는지 보여 준다. 결과는 한 방향 raw 상한이며 application payload 실측값이 아니다."
       ariaLabel="32 GT/s lane 16개, 128b/130b encoding, 8 bit를 1 byte로 바꿔 약 63 GB/s를 얻는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -11,10 +11,10 @@ const LINKS = {
 } as const;
 
 const SCENES = [
-  { label: "NVLink · decode 1 MB", link: "nv", mb: 1, summary: "α 5 μs > n/B 약 1.1 μs", note: "경계 αB 는 4.5 MB 이고 1 MB 는 그 왼쪽입니다. byte 를 옮기는 시간보다 시작하고 끝을 맞추는 고정 비용 α 가 더 큽니다. 이것이 latency 영역입니다." },
-  { label: "NVLink · prefill 33.6 MB", link: "nv", mb: 33.6, summary: "α 5 μs < n/B 약 37 μs", note: "33.6 MB 는 경계 4.5 MB 의 오른쪽입니다. 전송 시간 n/B 가 대부분을 차지하는 bandwidth 영역입니다." },
-  { label: "Inter-node · decode 1 MB", link: "ib", mb: 1, summary: "α 15 μs ≈ n/B 20 μs", note: "대역폭이 낮고 α 가 큰 link 에서는 경계가 0.75 MB 로 내려옵니다. 같은 1 MB 가 경계 가까이에 놓여 두 항이 비슷해집니다." },
-  { label: "Inter-node · prefill 33.6 MB", link: "ib", mb: 33.6, summary: "α 15 μs ≪ n/B 672 μs", note: "prefill 의 큰 all-reduce 는 어느 link 에서든 bandwidth 영역입니다. 이 link 에서는 전송 시간이 거의 전부입니다." },
+  { label: "NVLink · decode 1 MB", link: "nv", mb: 1, summary: "α 5 μs > n/B 약 1.1 μs", note: "경계 αB 는 4.5 MB 이고 1 MB 는 그 왼쪽이다. byte 를 옮기는 시간보다 시작하고 끝을 맞추는 고정 비용 α 가 더 큰 latency 영역이다." },
+  { label: "NVLink · prefill 33.6 MB", link: "nv", mb: 33.6, summary: "α 5 μs < n/B 약 37 μs", note: "33.6 MB 는 경계 4.5 MB 의 오른쪽, 전송 시간 n/B 가 대부분을 차지하는 bandwidth 영역이다." },
+  { label: "Inter-node · decode 1 MB", link: "ib", mb: 1, summary: "α 15 μs ≈ n/B 20 μs", note: "대역폭이 낮고 α 가 큰 link 에서는 경계가 0.75 MB 로 내려온다. 같은 1 MB 가 경계 가까이에 놓이면서 두 항이 비슷해진다." },
+  { label: "Inter-node · prefill 33.6 MB", link: "ib", mb: 33.6, summary: "α 15 μs ≪ n/B 672 μs", note: "prefill 의 큰 all-reduce 는 어느 link 에서든 bandwidth 영역에 든다. 이 link 에서는 전송 시간이 거의 전부다." },
 ] as const;
 
 const AX_L = 24;
@@ -28,8 +28,8 @@ export default function LatencyBandwidthBoundaryViz() {
   return (
     <SceneShell
       eyebrow="α 와 n/B"
-      title="Message 가 경계 αB 보다 작으면 고정 latency 가, 크면 전송 시간이 지배합니다"
-      description="위 축은 message 크기(MB, 눈금 하나에 10배)이고 아래 막대는 collective 한 번의 시간을 두 항으로 나눈 몫입니다. α 는 byte 가 0 이어도 남는 고정 시간, n/B 는 byte 를 대역폭으로 나눈 전송 시간입니다. 본문의 경계 n = αB 처럼 알고리즘 배수는 넣지 않았습니다."
+      title="Message 가 경계 αB 아래면 고정 latency 가, 위면 전송 시간이 지배한다"
+      description="위 축은 message 크기(MB, 눈금 하나에 10배), 아래 막대는 collective 한 번의 시간을 두 항으로 나눈 몫이다. α 는 byte 가 0 이어도 남는 고정 시간이고 n/B 는 byte 를 대역폭으로 나눈 전송 시간이다. 본문의 경계 n = αB 처럼 알고리즘 배수는 넣지 않았다."
       ariaLabel="두 link 에서 1 MB 와 33.6 MB message 가 latency 영역과 bandwidth 영역 중 어디에 놓이는지"
       scenes={SCENES}
       render={(active) => {

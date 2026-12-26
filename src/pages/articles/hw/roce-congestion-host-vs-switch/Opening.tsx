@@ -4,6 +4,7 @@ import ShortExplainer from "@/components/viz/ShortExplainer";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import { ROCE_WHO_SHORT } from "./viz/congestion.shorts";
 import { ROCE_QUEUE_LADDER_SHORT } from "./viz/incast.shorts";
+import { ROCE_INCAST_FANIN_SHORT } from "./viz/section-heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,6 +15,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 같은 RoCE 얘기인데 왜 한쪽은 스위치를 만지라 하고 한쪽은 몰라도 된다 할까</h2>
+        <ShortExplainer spec={ROCE_WHO_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             GPU 서버를 이더넷으로 잇는 방법을 찾다가 RoCE 글 두 편을 나란히 읽었다고 해 보자(설명용으로 구성한 가정 장면이다). 한 편은 스위치에서 PFC와 ECN을 켜 무손실 이더넷을 만들라고 하는데, 다른 편은 스위치가 이 방식을 몰라도 서버의 전송 계층만 바꾸면 된다고 한다.
@@ -25,7 +27,6 @@ export default function Opening() {
             RDMA 연산 하나를 끝까지 따라간 <Link to="/cs/gpu/rdma-roce">RDMA · RoCE 글</Link>을 읽었다면 바로 이어 읽을 수 있다. 스위치와 InfiniBand가 어떻게 놓이는지는 <Link to="/cs/gpu/hw-network">서버 네트워크 글</Link>에, 집합 통신을 어떻게 재는지는 <Link to="/cs/gpu/gpu-collective-network">GPU 집합 통신 글</Link>에 있다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_WHO_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             갈래마다 한 절씩 본다. 4절은 스위치가 멈추는 방법(PFC), 5절은 표시를 받은 서버가 줄이는 방법(ECN과 DCQCN), 6절은 멈춤이 번져 터진 사고, 7절은 스위치 도움 없이 서버만 쓰는 방법이다.
@@ -42,6 +43,7 @@ export default function Opening() {
 
       <section id="incast" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 서버 넷이 하나에게 보내면 스위치 버퍼부터 찬다</h2>
+        <ShortExplainer spec={ROCE_INCAST_FANIN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             여러 송신자가 같은 순간 한 수신자에게 보내는 모양을 incast(다대일 쏠림)라고 부른다. 집합 통신에서 여러 랭크가 한 랭크로 결과를 모을 때, 또는 한 노드가 여러 노드의 데이터를 한꺼번에 읽어 갈 때가 그렇고, 병목은 수신자 쪽 선 하나다.
@@ -63,6 +65,7 @@ export default function Opening() {
 
       <section id="worked-example" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 숫자로 따라가기: 300Gbps가 쌓이면 버퍼는 80µs 만에 찬다</h2>
+        <ShortExplainer spec={ROCE_QUEUE_LADDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             100G 링크로 연결된 보내는 서버 4대가 모두 최대 속도로 받는 서버 1대에게 보내면 포트 큐는 얼마나 빨리 차고, ECN과 PFC는 각각 언제 걸릴까?
@@ -71,7 +74,6 @@ export default function Opening() {
             값은 모두 설명용 가정이다. 포트 큐는 3MB, 멈춤선(PFC가 걸리는 길이)은 2MB, 표시 시작선(ECN이 붙기 시작하는 길이)은 500KB로 두고, 멈춤 요청이 상대에게 닿아 효과가 나기까지는 2µs로 잡는다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_QUEUE_LADDER_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 4대가 1대에게 보낼 때"
           question="큐는 표시 시작선과 멈춤선에 언제 닿고, 반응이 늦으면 어떻게 될까?"

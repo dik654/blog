@@ -27,19 +27,19 @@ const SCENES = [
     label: "DC 고밀도: rack당 4대",
     summary: "rack 4개 · rack당 58 / 76kW",
     focus: 0,
-    note: "16대를 4대씩 넣으면 compute rack은 4개입니다. DC busbar 기준 대당 평균 14.5kW, 피크 19kW이므로 rack 하나가 4×14.5=58kW, 4×19=76kW를 받습니다.",
+    note: "16대를 4대씩 넣으면 compute rack은 4개다. DC busbar 기준으로 대당 평균 14.5kW, 피크 19kW이니 rack 하나가 4×14.5=58kW, 4×19=76kW를 받게 된다.",
   },
   {
     label: "AC 저밀도: rack당 2대",
     summary: "rack 8개 · rack당 30 / 39.4kW",
     focus: 1,
-    note: "같은 16대를 2대씩 넣으면 rack이 8개입니다. AC rack PDU 기준 대당 값은 15kW·19.7kW로 DC안과 다르고, rack당 2×15=30kW, 2×19.7=39.4kW입니다.",
+    note: "같은 16대를 2대씩 넣으면 rack이 8개로 늘어난다. AC rack PDU 기준 대당 값은 15kW·19.7kW로 DC안과 다른데, rack당으로는 2×15=30kW, 2×19.7=39.4kW다.",
   },
   {
     label: "현장이 rack당 30~40kW만 받는다면",
     summary: "76kW 피크 → 4대 rack 불가",
     focus: 2,
-    note: "4절의 예처럼 기존 전산실이 rack당 30~40kW만 받으면 고밀도안의 76kW 피크는 띠를 훌쩍 넘습니다. 저밀도안의 39.4kW 피크는 띠 안이지만 위쪽 끝에 붙어 있어, 현장이 실제로 보장하는 값을 확인해야 합니다.",
+    note: "4절의 예처럼 기존 전산실이 rack당 30~40kW만 받는다면 고밀도안의 76kW 피크는 띠를 훌쩍 넘는다. 저밀도안의 39.4kW 피크는 띠 안에 들지만 위쪽 끝에 붙어 있으니, 현장이 실제로 보장하는 값을 확인해야 한다.",
   },
 ] as const;
 
@@ -78,8 +78,8 @@ export default function RackDensityViz() {
   return (
     <SceneShell
       eyebrow="같은 16대, 다른 rack 수"
-      title="서버 16대를 rack에 몇 대씩 넣느냐가 rack당 kW를 정합니다"
-      description="작은 칸 하나가 B300 서버 한 대입니다. 아래 막대는 rack 하나가 받는 전력(kW)이며, 3절의 NVIDIA 공개 planning 값(25°C 공급 공기 기준 추정)을 그대로 곱했습니다. 스위치·스토리지·냉각 장치 전력은 들어 있지 않습니다."
+      title="서버 16대를 rack에 몇 대씩 넣느냐가 rack당 kW를 정한다"
+      description="작은 칸 하나가 B300 서버 한 대다. 아래 막대는 rack 하나가 받는 전력(kW)으로, 3절의 NVIDIA 공개 planning 값(25°C 공급 공기 기준 추정)을 그대로 곱한 것이다. 스위치·스토리지·냉각 장치 전력은 들어 있지 않다."
       ariaLabel="16대를 rack당 4대로 넣은 DC 고밀도안과 2대로 넣은 AC 저밀도안의 rack 수와 rack당 전력 비교"
       scenes={SCENES}
       render={(active) => {

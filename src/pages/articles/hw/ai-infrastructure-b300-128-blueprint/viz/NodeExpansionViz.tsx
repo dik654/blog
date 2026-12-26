@@ -15,27 +15,27 @@ const SCENES = [
   {
     label: "HGX 기준 노드 한 대",
     summary: "GPU 8 · ConnectX-8 8 · DPU 1",
-    note: "공개 HGX 기준 구성의 한 노드입니다. ConnectX-8은 노드 사이(동서) 통신용 어댑터이고, BlueField-3는 저장·서비스 요청이 드나드는 북남 트래픽용 DPU입니다. 시스템 메모리는 최소 2TB입니다.",
+    note: "공개 HGX 기준 구성의 노드 한 대다. ConnectX-8은 노드 사이(동서) 통신용 어댑터이고 BlueField-3는 저장·서비스 요청이 드나드는 북남 트래픽용 DPU이며, 시스템 메모리는 최소 2TB를 둔다.",
   },
   {
     label: "같은 노드를 16대로",
     summary: "128 · 128 · 16 · 최소 32TB",
-    note: "한 노드의 수량에 16을 곱하면 GPU 128개, 동서 어댑터 128개, DPU 16개, 시스템 메모리 최소 32TB가 기준선입니다.",
+    note: "노드 한 대의 수량에 16을 곱한 GPU 128개, 동서 어댑터 128개, DPU 16개, 시스템 메모리 최소 32TB가 기준선이다.",
   },
   {
-    label: "HBM은 나뉜 총량입니다",
+    label: "HBM은 나뉜 총량",
     summary: `128 × 288GB = ${TOTAL_HBM.toLocaleString("en-US")}GB`,
-    note: `GPU마다 288GB이므로 노드 한 대는 ${NODE_HBM.toLocaleString("en-US")}GB(약 2.3TB), 전체는 ${TOTAL_HBM.toLocaleString("en-US")}GB입니다. 이 값은 모델 하나가 쓸 수 있는 연속 메모리가 아니라 칸 128개에 나뉘어 있는 총량입니다.`,
+    note: `GPU마다 288GB라서 노드 한 대는 ${NODE_HBM.toLocaleString("en-US")}GB(약 2.3TB), 전체는 ${TOTAL_HBM.toLocaleString("en-US")}GB다. 모델 하나가 쓸 수 있는 연속 메모리가 아니라 칸 128개에 나뉘어 있는 총량이다.`,
   },
   {
     label: "DGX 완제품으로 사면",
     summary: "DPU 노드당 2장 → 32개",
-    note: "DGX B300 완제품은 user guide 기준 dual-port BlueField-3 DPU를 2장(2×400Gb/s) 싣습니다. 16대면 DPU가 32개가 되어 HGX 권장안의 16개와 달라지므로, 선택한 구성의 BOM으로 다시 셉니다.",
+    note: "DGX B300 완제품은 user guide 기준으로 dual-port BlueField-3 DPU를 2장(2×400Gb/s) 싣는다. 16대면 DPU가 32개가 되어 HGX 권장안의 16개와 달라지니, 선택한 구성의 BOM으로 다시 센다.",
   },
   {
     label: "아직 셀 수 없는 행",
     summary: "switch · optic · cable = 미확정",
-    note: "서버 포트 수만으로 스위치 수는 정해지지 않습니다. 32·64·128노드용 공식 스위치 표도 16노드에 단순히 절반 내지 않고, 선택한 토폴로지와 포트 분할 방식으로 다시 확정합니다.",
+    note: "서버 포트 수만으로는 스위치 수가 정해지지 않는다. 32·64·128노드용 공식 스위치 표도 16노드용으로 단순히 절반 내지 않고, 선택한 토폴로지와 포트 분할 방식에 맞춰 다시 확정한다.",
   },
 ] as const;
 
@@ -163,7 +163,7 @@ export default function NodeExpansionViz() {
     <SceneShell
       eyebrow="기준 구성 × 16"
       title="노드 한 대의 사양을 16배로 펼치면 무엇이 정해지고 무엇이 남는가"
-      description="파란 칸이 GPU 한 장, 주황 띠가 북남 DPU 한 장입니다. 수량은 본문의 공개 HGX 기준과 DGX user guide 값을 곱한 것이며 실제 견적이 아닙니다."
+      description="파란 칸은 GPU 한 장, 주황 띠는 북남 DPU 한 장이다. 수량은 본문의 공개 HGX 기준과 DGX user guide 값을 곱한 것일 뿐 실제 견적이 아니다."
       ariaLabel="HGX B300 한 노드 사양을 16노드로 펼친 수량, 분산 HBM, DGX와 HGX의 DPU 차이, 미확정 행"
       scenes={SCENES}
       render={(active) => {
@@ -187,7 +187,7 @@ export default function NodeExpansionViz() {
                   빈 칸 하나 = GPU 한 장의 HBM 288GB. 128칸을 모두 더하면 <b className="font-mono">{TOTAL_HBM_TEXT}</b>
                 </p>
                 <p className="rounded-md border border-dashed border-red-600 px-2 py-1.5 text-xs leading-5 text-red-700 dark:text-red-400">
-                  {TOTAL_HBM_TEXT}짜리 연속 메모리 한 덩어리가 아닙니다
+                  {TOTAL_HBM_TEXT}짜리 연속 메모리 한 덩어리가 아니다
                 </p>
               </div>
             </div>

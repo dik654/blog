@@ -12,10 +12,10 @@ const CANDIDATES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const perRank = (g: number) => (WEIGHT + KV) / g;
 
 const SCENES = [
-  { label: "1 · 최소 몇 장인가", summary: "4장 85 GB, 5장 68 GB", note: "KV는 처리한 token의 attention 값을 담는 memory입니다. KV도 장수만큼 나뉜다고 보면(뒤쪽 그림 참고) 최소 장수 g_min은 5입니다.", step: 0 },
-  { label: "2 · 갈림길", summary: "5 ≤ 8, NVLink → TP 8", note: "5장은 node 8장 안에 들어가고 node 안이 NVLink이므로 첫 갈래입니다. 2의 거듭제곱으로 올려 TP 8, PP 1입니다.", step: 1 },
-  { label: "3 · 남는 GPU는 DP", summary: "floor(16 / 8) = 2", note: "그 전에 통신 비율 검산 R = 1.1 / 5.2 = 0.21 < 1을 통과합니다. 남는 GPU는 모두 replica로 만듭니다. TP 8 × DP 2, 앞서 답으로 고른 후보 C입니다.", step: 2 },
-  { label: "다른 갈래", summary: "PCIe면 실측, 초과면 PP", note: "PCIe node면 둘째 갈래에서 같은 부하로 재서 고르고, g_min이 node를 넘으면 셋째 갈래로 PP를 씁니다. MLA·DCP는 이 절 뒤쪽 그림에서 봅니다.", step: 3 },
+  { label: "1 · 최소 몇 장인가", summary: "4장 85 GB, 5장 68 GB", note: "KV는 처리한 token의 attention 값을 담는 memory다. KV도 장수만큼 나뉜다고 보면(뒤쪽 그림 참고) 최소 장수 g_min은 5다.", step: 0 },
+  { label: "2 · 갈림길", summary: "5 ≤ 8, NVLink → TP 8", note: "5장은 node의 8장 안에 들어가고 node 안이 NVLink이니 첫 갈래다. 2의 거듭제곱으로 올려 TP 8, PP 1로 둔다.", step: 1 },
+  { label: "3 · 남는 GPU는 DP", summary: "floor(16 / 8) = 2", note: "그 전에 통신 비율 검산 R = 1.1 / 5.2 = 0.21 < 1을 통과한다. 남는 GPU는 모두 replica로 만든다. 그 결과인 TP 8 × DP 2가 앞에서 답으로 고른 후보 C다.", step: 2 },
+  { label: "다른 갈래", summary: "PCIe면 실측, 초과면 PP", note: "PCIe node면 둘째 갈래에서 같은 부하로 재 보고 고르며, g_min이 node를 넘으면 셋째 갈래로 PP를 쓴다. MLA·DCP는 이 절 뒤쪽 그림에서 다룬다.", step: 3 },
 ] as const;
 
 const W = 360;
@@ -93,8 +93,8 @@ export default function DegreeSearchViz() {
   return (
     <SceneShell
       eyebrow="Degree 고르기"
-      title="70B를 16 GPU에 놓는 절차를 끝까지 따라가면 후보 C가 나옵니다"
-      description="70B FP16 140 GB + KV 200 GB, 8장 node 2대, 장당 예산 72 GB인 글의 예시입니다."
+      title="70B를 16 GPU에 놓는 절차를 끝까지 따라가면 후보 C가 나온다"
+      description="70B FP16 140 GB + KV 200 GB, 8장 node 2대, 장당 예산 72 GB를 쓴 글의 예시다."
       ariaLabel="최소 GPU 수 찾기, 갈림길, 남는 GPU를 DP로 주는 과정"
       scenes={SCENES}
       render={(index) => {

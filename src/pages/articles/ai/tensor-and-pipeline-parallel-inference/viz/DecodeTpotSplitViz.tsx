@@ -13,9 +13,9 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "TP 8", summary: "5.2 + 약 1 = 6.2 ms", note: "통신 약 1 ms 가운데 0.8 ms 는 byte 와 무관한 고정 비용입니다. 80 layer × layer 마다 2 회 × 회마다 5 μs = 800 μs 이고, 나머지가 byte 에 비례하는 전송 시간입니다. 막대 전체가 TPOT 입니다." },
-  { label: "TP 16 으로 올리면", summary: "weight 절반, 통신은 줄지 않음", note: "GPU 당 weight 가 8.75 GB 로 줄어 읽기는 2.6 ms 가 됩니다. 통신은 참여 rank 가 늘어 오히려 조금 늘어나므로 TPOT 은 40% 만 줄고 통신 비율은 30% 로 오릅니다." },
-  { label: "TP 16 이 node 를 넘으면", summary: "160 × 15 μs = 2.4 ms", note: "TP 16 은 한 node 의 8 GPU 를 넘으므로 all-reduce 의 한 hop 이 NVLink 가 아니라 InfiniBand 를 지납니다. α 가 15 μs 로 오르면 통신이 2.4 ms 가 되어 weight 절감분을 먹고, TPOT 은 TP 8 대비 20% 밖에 줄지 않습니다." },
+  { label: "TP 8", summary: "5.2 + 약 1 = 6.2 ms", note: "통신 약 1 ms 중 0.8 ms 는 byte 와 무관한 고정 비용이다. 80 layer × layer 마다 2 회 × 회마다 5 μs = 800 μs 이고, 남는 것이 byte 에 비례하는 전송 시간이다. 막대 전체가 TPOT 이다." },
+  { label: "TP 16 으로 올리면", summary: "weight 절반, 통신은 안 줄음", note: "GPU 당 weight 가 8.75 GB 로 줄어 읽기는 2.6 ms 가 된다. 통신은 참여 rank 가 늘어 오히려 조금 늘어서, TPOT 은 40% 만 줄고 통신 비율은 30% 로 오른다." },
+  { label: "TP 16 이 node 를 넘으면", summary: "160 × 15 μs = 2.4 ms", note: "TP 16 은 한 node 의 8 GPU 를 넘어서 all-reduce 의 한 hop 이 NVLink 대신 InfiniBand 를 지난다. α 가 15 μs 로 오르면 통신이 2.4 ms 가 되어 weight 에서 아낀 몫을 먹고, TPOT 은 TP 8 보다 20% 밖에 줄지 않는다." },
 ] as const;
 
 const LEFT = 16;
@@ -27,8 +27,8 @@ export default function DecodeTpotSplitViz() {
   return (
     <SceneShell
       eyebrow="decode TPOT"
-      title="TP 를 올리면 weight 읽기는 줄지만 layer 마다 붙는 통신은 줄지 않습니다"
-      description="막대 하나가 70B·80 layer model 의 TPOT, 곧 decode 에서 token 하나를 더 내는 데 드는 시간(ms)입니다. 파란 부분은 weight 읽기, 빨간 부분은 TP all-reduce 통신입니다. 수치는 본문의 계산 예시입니다."
+      title="TP 를 올리면 weight 읽기는 줄어도 layer 마다 붙는 통신은 남는다"
+      description="막대 하나가 70B·80 layer model 의 TPOT, 곧 decode 에서 token 하나를 더 내는 시간(ms)이다. 파란 부분은 weight 읽기, 빨간 부분은 TP all-reduce 통신이고, 수치는 본문의 계산 예시다."
       ariaLabel="TP 8, TP 16, node 를 넘는 TP 16 에서 decode TPOT 의 weight 읽기와 통신 몫"
       scenes={SCENES}
       render={(active) => (

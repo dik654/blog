@@ -11,8 +11,8 @@ export interface ShellScene {
 }
 
 /**
- * 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분은 장면별로 render에서 받습니다.
- * 제목·그림·설명을 모두 StableSceneStack에 두어 장면을 넘겨도 조작부가 움직이지 않습니다.
+ * 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분은 장면별로 render에서 받는다.
+ * 제목·그림·설명을 모두 StableSceneStack에 두어 장면을 넘겨도 조작부가 움직이지 않는다.
  */
 export default function SceneShell({
   eyebrow,

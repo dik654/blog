@@ -14,7 +14,7 @@ const SPARE: ShortNode = { id: "spare", label: "여유 버퍼", role: "100KB를 
 export const ROCE_CREDIT_VS_PAUSE_SHORT: ShortExplainerSpec = {
   id: "roce-credit-vs-pause",
   tag: "RoCE 혼잡 제어 · 비교",
-  question: "먼저 허락받는 크레딧과 나중에 멈추는 PFC는 무엇이 다를까?",
+  question: "크레딧과 PFC는 뭐가 다를까?",
   scenes: [
     {
       label: "일단 보냄",

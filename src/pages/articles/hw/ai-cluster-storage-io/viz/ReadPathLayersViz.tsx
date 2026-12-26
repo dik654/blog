@@ -27,7 +27,7 @@ const SCENES = [
     depth: 2,
     watch: false,
     remote: false,
-    note: "같은 내용이 page cache에 있으면 요청은 장치까지 내려가지 않고 돌아옵니다. 그래서 pread64가 빨리 끝났다는 사실만으로 NVMe가 빨랐다고 말할 수 없습니다.",
+    note: "같은 내용이 page cache에 있으면 요청은 장치까지 내려가지 않고 돌아온다. pread64가 빨리 끝났다고 해서 NVMe가 빨랐다고 말할 수 없는 까닭이다.",
   },
   {
     label: "Cache miss",
@@ -35,7 +35,7 @@ const SCENES = [
     depth: 5,
     watch: false,
     remote: false,
-    note: "Miss면 filesystem이 offset을 data 위치로 바꾸고 bio(장치·동작·data 위치·완료 상태를 든 block 요청)를 만듭니다. blk-mq가 이를 request로 묶어 두 queue를 거쳐 driver에 넘깁니다.",
+    note: "miss면 filesystem이 offset을 data 위치로 바꾸고 bio(장치·동작·data 위치·완료 상태를 담은 block 요청)를 만든다. blk-mq는 이를 request로 묶어 queue 두 곳을 거쳐 driver에 넘긴다.",
   },
   {
     label: "위·아래 동시 관측",
@@ -43,7 +43,7 @@ const SCENES = [
     depth: 5,
     watch: true,
     remote: false,
-    note: "strace로 4MiB 요청과 fsync 시간을, 같은 시각의 iostat -x로 await·queue·utilization을 봅니다. 같은 창에서 함께 늘어나는지 맞춰야 처음 기다린 곳이 보입니다.",
+    note: "strace로는 4MiB 요청과 fsync 시간을, 같은 시각의 iostat -x로는 await·queue·utilization을 본다. 같은 창에서 함께 늘어나는지 맞춰 봐야 처음 기다린 곳이 드러난다.",
   },
   {
     label: "Shared filesystem",
@@ -51,7 +51,7 @@ const SCENES = [
     depth: 5,
     watch: true,
     remote: true,
-    note: "Shared filesystem이면 아래쪽이 client protocol·NIC·server로 바뀌므로 그 지표를 사이에 넣습니다. 목표는 ‘어느 요청이 어느 queue에서 기다렸다’고 말하는 것입니다.",
+    note: "Shared filesystem이면 아래쪽이 client protocol·NIC·server로 바뀌니 그 지표를 사이에 끼운다. ‘어느 요청이 어느 queue에서 기다렸다’고 말할 수 있으면 된다.",
   },
 ] as const;
 
@@ -59,8 +59,8 @@ export default function ReadPathLayersViz() {
   return (
     <SceneShell
       eyebrow="한 요청의 kernel 경로"
-      title="4MiB read는 page cache에서 끝나거나 장치 queue까지 내려갑니다"
-      description="칸 하나가 Linux의 한 층이고 위에서 아래로 요청이 내려갑니다. 파란 칸이 이번 요청이 지나간 층, 오른쪽이 그 층을 보는 도구입니다."
+      title="4MiB read는 page cache에서 끝나거나 장치 queue까지 내려간다"
+      description="칸 하나가 Linux의 한 층이고 요청은 위에서 아래로 내려간다. 파란 칸은 이번 요청이 지나간 층이며, 오른쪽에는 그 층을 보는 도구를 적었다."
       ariaLabel="4MiB read가 process, page cache, filesystem, blk-mq, driver를 지나는 경로와 관측 도구"
       scenes={SCENES}
       render={(active) => {

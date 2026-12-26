@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
 import { ROCE_ECN_SHORT, ROCE_PAUSE_SHORT } from "./viz/congestion.shorts";
+import { ROCE_PFC_HOP_SHORT } from "./viz/section-heads.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +13,7 @@ export default function Mechanisms() {
     <>
       <section id="pfc-pause" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 방법 A: 넘치기 전에 앞 링크를 멈춘다(PFC)</h2>
+        <ShortExplainer spec={ROCE_PFC_HOP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             PFC(Priority Flow Control, 우선순위별 흐름 제어)는 이더넷 표준 802.1Qbb에 있는 기능으로, 받는 쪽 큐가 멈춤선을 넘으면 연결된 앞 링크에 PAUSE 프레임을 보내 그 우선순위의 전송을 잠시 세운다. 우선순위는 여덟 개까지 따로 멈출 수 있다.
@@ -33,6 +35,7 @@ export default function Mechanisms() {
 
       <section id="ecn-dcqcn" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 방법 B: 표시를 받은 서버가 스스로 줄인다(ECN과 DCQCN)</h2>
+        <ShortExplainer spec={ROCE_ECN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             ECN(Explicit Congestion Notification)은 IP 헤더의 두 비트로 혼잡을 알리는 표준(RFC 3168)이다. 송신자가 ECN을 쓸 수 있다고 표시한 패킷이라면, 라우터는 버려야 할 때 버리는 대신 CE 값으로 혼잡했다는 표시만 남겨 그대로 보낼 수 있다.
@@ -41,7 +44,6 @@ export default function Mechanisms() {
             DCQCN은 이 표시를 RoCE NIC의 속도 조절에 연결한 방식으로, 역할이 셋으로 나뉜다. 스위치는 큐 길이를 보고 표시만 하고, 표시된 패킷을 받은 NIC는 쪽지(CNP, 혼잡 통보 패킷)를 돌려보내며, 쪽지를 받은 보내는 NIC가 흐름별로 속도를 줄인다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_ECN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             스위치가 언제 표시할지는 Kmin과 Kmax 두 길이, 그리고 최대 확률 Pmax로 정한다. 큐가 Kmin 아래면 표시하지 않고, Kmin과 Kmax 사이면 길이에 비례한 확률로 표시하며, Kmax를 넘으면 전부 표시한다. 스위치 설정에서 WRED나 ECN 프로파일의 최소·최대 임계값과 표시 확률로 보이는 것이 이 값이다.
@@ -79,6 +81,7 @@ export default function Mechanisms() {
 
       <section id="pfc-incidents" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 멈춤이 번지고 얽힐 때: PFC 사고와 watchdog</h2>
+        <ShortExplainer spec={ROCE_PAUSE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             대규모 운영 경험을 공개한 한 클라우드 사업자의 논문에는 RoCEv2를 데이터센터에 넓히며 겪은 사고가 구체적인 원인과 함께 적혀 있다. 설계보다는 사고 보고서에 가까운 글이라, 공급자 자료를 읽을 때 무엇을 확인해야 하는지가 여기서 나온다.
@@ -87,7 +90,6 @@ export default function Mechanisms() {
             가장 유명한 사고는 NIC 하나의 PAUSE 폭주다. 수신 파이프라인이 멈춘 NIC 한 장이 PAUSE를 끝없이 보내자 ToR 스위치가 막혔고, 멈춤은 그 위의 스위치를 거쳐 다른 ToR까지 번졌다. 저자들의 표현으로는 고장 난 NIC 한 장이 망 전체를 막을 수 있었던 것이다.
           </p>
         </div>
-        <ShortExplainer spec={ROCE_PAUSE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             대책은 두 겹의 watchdog(감시 장치)이다. NIC 안의 별도 제어기는 수신이 일정 시간(기본 100ms) 멈춘 것을 보면 PAUSE 생성을 끈다. ToR 스위치는 서버 쪽 포트에서 큐가 안 빠지는데 PAUSE가 계속 들어오면 그 포트의 무손실 동작을 끄고 패킷을 버리다가, PAUSE가 사라진 지 일정 시간(기본 200ms)이 지나면 다시 켠다.
@@ -96,7 +98,7 @@ export default function Mechanisms() {
             두 겹의 차이는 복귀에 있다. 스위치는 스스로 복귀하지만 NIC는 복귀하지 않아 그 서버는 수리 대상이 되고, 저자들은 그래서 양쪽 모두에 구현하라고 권한다. 공급자 설정 글에 PAUSE 감시와 복구 시간이 적혀 있는지 확인해 볼 만한 까닭이 여기 있다.
           </p>
           <p className="leading-7">
-            재전송 방식도 말썽이었다. 당시 NIC는 손실이 나면 메시지 처음부터 다시 보내는 방식(go-back-0)이라 손실률이 낮아도 큰 메시지가 끝나지 않았다. 그래서 손실 지점부터 다시 보내는 go-back-N으로 고쳤지만, 저자들 스스로 이상적인 해법은 아니라고 적었다.
+            재전송 방식도 말썽이었다. 당시 NIC는 손실이 나면 메시지 처음부터 다시 보내는 방식(go-back-0)이라 손실률이 낮아도 큰 메시지가 끝나지 않았다. 그래서 손실 지점부터 다시 보내는 go-back-N으로 고쳤지만, 이것도 이상적인 해법은 아니라는 것이 저자들 스스로 적은 평가다.
           </p>
           <p className="leading-7">
             순환이 없다고 믿은 Clos 망에서도 PFC deadlock(서로가 서로의 멈춤을 기다리는 교착)이 났다. 죽은 서버의 MAC 주소는 일찍 만료되는데 ARP 항목은 오래 남는 바람에 스위치가 목적지 포트를 모르는 무손실 패킷을 모든 포트로 뿌렸고, 그 패킷이 위로 되돌아가며 버퍼 의존에 고리가 생겼다. 대책은 무손실 클래스 패킷을 뿌리지 않고 버리는 것이다.

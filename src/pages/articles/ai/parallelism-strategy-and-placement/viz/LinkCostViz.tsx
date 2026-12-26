@@ -20,19 +20,19 @@ const ROWS = [
 const MAX_US = 60;
 
 const SCENES = [
-  { label: "1 MB는 어디서 나오나", summary: "64 × 8192 × 2 byte ≈ 1 MB", note: "decode batch 64, hidden 8192, FP16은 값 하나에 2 byte입니다. layer를 지나는 tensor 하나가 약 1 MB입니다.", visible: 0 },
-  { label: "node 안에서 한 번", summary: "5 + 1.75 × 1.1 ≈ 7 μs", note: "시간은 α(크기와 무관한 고정 latency)와 byte 항의 합입니다. all-reduce는 byte를 2(TP−1)/TP배 옮기므로 TP 8이면 1.75배입니다.", visible: 1 },
-  { label: "node 경계를 한 번", summary: "15 + 1 × 20 = 35 μs", note: "같은 1 MB가 InfiniBand에서는 20 μs가 걸립니다. stage 사이 activation을 한 번 보내는 후보 B(TP 8 × PP 2)의 값입니다.", visible: 2 },
-  { label: "ring이 node를 건너면", summary: "15 + 1.875 × 20 = 52.5 μs", note: "ring은 rank들이 고리처럼 이어 값을 돌리는 all-reduce 경로입니다. TP 16의 ring은 node 경계를 두 번 지나므로 InfiniBand로 셉니다. 글은 이를 약 52.5 μs로 적습니다.", visible: 3 },
-  { label: "token 하나로 곱하면", summary: "× 160 = 1.1 ms vs 8.4 ms", note: "layer 80개마다 all-reduce가 두 번이라 token당 160번입니다. 한 번의 차이가 8.4 ms와 1.1 ms로 벌어집니다. α·B는 계산 예시이며 실제 값은 nccl-tests로 잽니다.", visible: 3 },
+  { label: "1 MB는 어디서 나오나", summary: "64 × 8192 × 2 byte ≈ 1 MB", note: "decode batch 64, hidden 8192에 FP16은 값 하나가 2 byte다. layer를 지나는 tensor 하나가 약 1 MB인 셈이다.", visible: 0 },
+  { label: "node 안에서 한 번", summary: "5 + 1.75 × 1.1 ≈ 7 μs", note: "걸리는 시간은 α(크기와 무관한 고정 latency)에 byte 항을 더한 값이다. all-reduce는 byte를 2(TP−1)/TP배 옮기므로 TP 8이면 1.75배가 된다.", visible: 1 },
+  { label: "node 경계를 한 번", summary: "15 + 1 × 20 = 35 μs", note: "InfiniBand에서는 같은 1 MB에 20 μs가 걸린다. stage 사이의 activation을 한 번 보내는 후보 B(TP 8 × PP 2)의 값이다.", visible: 2 },
+  { label: "ring이 node를 건너면", summary: "15 + 1.875 × 20 = 52.5 μs", note: "ring은 rank들이 고리처럼 이어져 값을 돌리는 all-reduce 경로다. TP 16의 ring은 node 경계를 두 번 지나므로 InfiniBand로 센다. 글에서는 이 값을 약 52.5 μs로 적는다.", visible: 3 },
+  { label: "token 하나로 곱하면", summary: "× 160 = 1.1 ms vs 8.4 ms", note: "layer 80개마다 all-reduce가 두 번씩이라 token당 160번이 된다. 한 번의 차이가 쌓여 8.4 ms와 1.1 ms로 벌어진다. α·B는 계산 예시이며 실제 값은 nccl-tests로 잰다.", visible: 3 },
 ] as const;
 
 export default function LinkCostViz() {
   return (
     <SceneShell
       eyebrow="통신 한 번의 값"
-      title="같은 1 MB가 link와 횟수에 따라 7 μs도 되고 8.4 ms도 됩니다"
-      description="진한 부분은 α(고정 latency), 옅은 부분은 byte 항입니다. NVSwitch 900 GB/s·α 5 μs, InfiniBand 50 GB/s·α 15 μs를 쓴 글의 계산 예시입니다."
+      title="같은 1 MB도 link와 횟수에 따라 7 μs가 되고 8.4 ms가 된다"
+      description="진한 부분이 α(고정 latency), 옅은 부분이 byte 항이다. NVSwitch 900 GB/s·α 5 μs, InfiniBand 50 GB/s·α 15 μs를 쓴 글의 계산 예시다."
       ariaLabel="1 MB 통신의 시간을 고정 latency와 byte 항으로 나눈 비교"
       scenes={SCENES}
       render={(index) => {

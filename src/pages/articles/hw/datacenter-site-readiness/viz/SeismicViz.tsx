@@ -6,10 +6,10 @@ import MobileGateRows from "./MobileGateRows";
 /** 본문 대응: Seismic.tsx — 무게 중심과 고정 */
 const SCENES = ["무게 중심", "고정하지 않으면", "바닥 고정", "장비와 케이블"] as const;
 const NOTES = [
-  "무거운 장비를 높이 채우면 무게 중심이 올라갑니다.",
-  "수평 흔들림이 회전력을 만들어 미끄러지거나 기울어집니다.",
-  "앵커로 바닥 구조체에 고정하면 그 회전력을 바닥이 받습니다.",
-  "랙이 버텨도 안에서 섀시가 이탈하거나 케이블이 빠지면 결과는 같습니다.",
+  "무거운 장비를 높이 채우면 무게 중심이 올라간다.",
+  "수평 흔들림이 회전력을 만들면 랙은 미끄러지거나 기울어진다.",
+  "앵커로 바닥 구조체에 고정하면 그 회전력을 바닥이 받는다.",
+  "랙이 버텨도 안에서 섀시가 이탈하거나 케이블이 빠지면 결과는 같다.",
 ] as const;
 
 const RACK = "#6366f1";
@@ -25,9 +25,9 @@ export default function SeismicViz() {
   return (
     <VizFrame
       eyebrow="내진"
-      title="고정은 랙과 장비, 케이블까지 함께 봅니다"
-      description="무게 중심과 고정 지점의 관계를 단순화해 그렸습니다."
-      note="요구 등급과 인정되는 고정 방식은 지역 건축 기준과 건물 설계에 따릅니다."
+      title="고정은 랙과 장비, 케이블까지 함께"
+      description="무게 중심과 고정 지점의 관계를 단순화해 그린 그림."
+      note="요구 등급과 인정되는 고정 방식은 지역 건축 기준과 건물 설계에 따른다."
     >
       <div
         id={scenes.playbackId}
@@ -41,7 +41,7 @@ export default function SeismicViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <MobileGateRows step={step} rows={[["무게 중심", "높을수록 전도 모멘트↑"], ["수평 가속", "미끄러짐·기울어짐"], ["구조체 고정", "지정 anchor 방식"], ["내부 연결", "섀시·cable·배관"]]} note="랙 등급·시공·장비·연결을 함께 봅니다" />
+          <MobileGateRows step={step} rows={[["무게 중심", "높을수록 전도 모멘트↑"], ["수평 가속", "미끄러짐·기울어짐"], ["구조체 고정", "지정 anchor 방식"], ["내부 연결", "섀시·cable·배관"]]} note="랙 등급·시공·장비·연결을 함께 확인" />
           <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
             <line x1={40} y1={160} x2={440} y2={160} stroke={MUTED} strokeWidth={1.25} />
             <g transform={`rotate(${tilt} 140 160)`}>
@@ -94,12 +94,12 @@ export default function SeismicViz() {
                   케이블·배관 여유 길이
                 </text>
                 <text x={230} y={136} fontSize={9} fill={MUTED}>
-                  여유가 너무 많으면 기류를 막습니다
+                  여유가 너무 많으면 기류를 막는다
                 </text>
               </g>
             )}
             <text x={40} y={186} fontSize={9} fill={MUTED}>
-              가장 높은 위험 등급은 수평 0.8 g · 수직 1.0 g 수준의 시험을 요구합니다
+              가장 높은 위험 등급은 수평 0.8 g · 수직 1.0 g 수준의 시험을 요구한다
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

@@ -17,17 +17,17 @@ const SCENES = [
   {
     label: "정상: 두 feed가 함께 급전",
     summary: "A + B = rack 피크 76kW",
-    note: "A/B feed는 rack 하나에 전원을 넣는 서로 독립된 두 급전 경로입니다. 정상일 때 둘이 피크 76kW를 나눠 받지만, 실제로 어떻게 나누는지는 측정해야 하므로 칸을 비워 두었습니다.",
+    note: "A/B feed는 rack 하나에 전원을 넣는, 서로 독립된 두 급전 경로다. 정상일 때는 둘이 피크 76kW를 나눠 받는데, 실제로 어떻게 나누는지는 재 봐야 알기 때문에 칸을 비워 두었다.",
   },
   {
     label: "A feed를 잃으면",
     summary: "B 혼자 76kW",
-    note: "한 경로가 빠진 N−1 상태에서는 남은 B가 rack 피크 전부를 받습니다. 1절의 가정 사건에서 ‘feed 하나나 pump 하나가 빠지면 네 대를 유지할 수 없다’고 한 상황 중 전기 쪽이 이것입니다.",
+    note: "한 경로가 빠진 N−1 상태에서는 남은 B가 rack 피크를 전부 받는다. 1절의 가정 사건에서 ‘feed 하나나 pump 하나가 빠지면 네 대를 유지하지 못한다’고 한 상황의 전기 쪽 모습이다.",
   },
   {
     label: "76kW를 전류로 바꾸면",
     summary: `약 ${CURRENT.toFixed(1)}A > 사용 가능 ${USABLE}A`,
-    note: "균형 3상·400V·역률 0.99(가정)로 계산하면 약 110.8A입니다. 80% 연속부하 감액을 적용하는 관할권에서 125A 단일 회로는 약 100A만 쓸 수 있어 혼자 감당하지 못합니다. 그래서 공식 고밀도 표는 utility source마다 여러 3상 회로와 2N 구성을 제시합니다. 이 계산으로 breaker나 cable을 고르지는 않습니다.",
+    note: "균형 3상·400V·역률 0.99(가정)로 계산하면 약 110.8A다. 80% 연속부하 감액을 적용하는 관할권이라면 125A 단일 회로에서 쓸 수 있는 것은 약 100A뿐이라 혼자 감당하지 못한다. 그래서 공식 고밀도 표는 utility source마다 여러 3상 회로와 2N 구성을 제시한다. 다만 이 계산으로 breaker나 cable을 고르지는 않는다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function FeedLossViz() {
   return (
     <SceneShell
       eyebrow="한 feed를 잃은 상태"
-      title="피크 76kW rack에서 급전 하나가 빠지면 남은 쪽이 전부 받습니다"
-      description="3절의 DC 고밀도 rack(B300 4대, 피크 76kW) 하나를 따라갑니다. 정상 합계가 아니라 한 경로를 잃은 상태가 회로 용량의 기준이 됩니다."
+      title="피크 76kW rack에서 급전 하나가 빠지면 남은 쪽이 전부 받는다"
+      description="3절의 DC 고밀도 rack(B300 4대, 피크 76kW) 하나를 따라가 보자. 회로 용량의 기준은 정상 합계가 아니라 한 경로를 잃은 상태다."
       ariaLabel="A B 두 급전 경로 중 하나를 잃었을 때 남은 경로가 rack 피크를 모두 받고 전류가 회로 사용 한도를 넘는 과정"
       scenes={SCENES}
       render={(active) => {

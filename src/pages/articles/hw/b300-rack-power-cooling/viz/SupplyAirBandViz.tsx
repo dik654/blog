@@ -25,19 +25,19 @@ const MARKS = [
 
 const SCENES = [
   {
-    label: "사양표 범위와 공급 공기 상한은 다릅니다",
+    label: "사양표 범위와 공급 공기 상한은 다르다",
     summary: "operating 10–35 · 공급 공기 ≤ 30",
-    note: "사양표의 operating temperature는 10–35°C이지만, 같은 guide는 공급 공기를 ASHRAE Class A2에 맞추되 최대 30°C로 제한하라고 적습니다. 35°C까지 열려 있다고 읽으면 안 됩니다.",
+    note: "사양표의 operating temperature는 10–35°C다. 그런데 같은 guide는 공급 공기를 ASHRAE Class A2에 맞추되 최대 30°C로 제한하라고 적으니, 35°C까지 열려 있다고 읽으면 안 된다.",
   },
   {
     label: "권장 구간과 허용 구간",
     summary: "권장 18–27 · 허용 10–30",
-    note: "ASHRAE 표의 권장(recommended) 범위는 모든 A 등급 공통 18–27°C이고, A2 허용(allowable) 범위 10–35°C에 B300의 30°C 상한을 적용하면 허용 구간은 10–30°C입니다. 30°C 운전은 해발 1000ft 이하에서만 열립니다.",
+    note: "ASHRAE 표의 권장(recommended) 범위는 모든 A 등급이 똑같이 18–27°C다. A2 허용(allowable) 범위 10–35°C에 B300의 30°C 상한을 씌우면 허용 구간은 10–30°C가 되며, 30°C 운전은 해발 1000ft 이하에서만 열린다.",
   },
   {
     label: "26°C 운영을 같은 축에 놓으면",
     summary: "26은 권장 상한 바로 아래",
-    note: "싱가포르 SS 697이 말하는 26°C 이상 운영에서 26°C는 권장 상한 27°C 바로 아래이고, 28–30°C는 권장 밖 허용 구간입니다. 3절의 14.5kW·19kW는 25°C 기준 추정치라 26°C 이상에서는 현장 측정값으로 바꿉니다.",
+    note: "싱가포르 SS 697이 말하는 26°C 이상 운영을 놓고 보면 26°C는 권장 상한 27°C 바로 아래이고, 28–30°C는 권장 밖 허용 구간이다. 3절의 14.5kW·19kW는 25°C 기준 추정치라서 26°C 이상에서는 현장 측정값으로 바꾼다.",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function SupplyAirBandViz() {
   return (
     <SceneShell
       eyebrow="온도 숫자를 한 축에"
-      title="공급 공기 온도의 권장·허용·상한을 한 축에 놓습니다"
-      description="가로축은 서버로 들어가는 공급 공기 온도(°C)입니다. NVIDIA DGX B300 guide와 그 guide가 따르는 ASHRAE(미국 공조 학회) 장비 등급표의 숫자만 옮겼습니다(확인일 2026-11-02)."
+      title="공급 공기 온도의 권장·허용·상한을 한 축에"
+      description="가로축은 서버로 들어가는 공급 공기 온도(°C)다. NVIDIA DGX B300 guide와 그 guide가 따르는 ASHRAE(미국 공조 학회) 장비 등급표의 숫자만 옮겼다(확인일 2026-11-02)."
       ariaLabel="B300 사양표 온도 범위, 공급 공기 상한 30도, ASHRAE 권장 18에서 27도, 허용 10에서 30도, 25도와 26도 기준점을 한 축에 비교"
       scenes={SCENES}
       render={(active) => (

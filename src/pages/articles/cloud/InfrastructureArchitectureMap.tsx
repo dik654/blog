@@ -89,7 +89,7 @@ export default function InfrastructureArchitectureMap({
         <Connector label="서로 다른 트래픽을 세 경로로 분리" />
 
         <p className="mb-3 text-center text-xs font-semibold text-muted-foreground">
-          세 망은 앞뒤 순서가 아니라 동시에 존재하는 병렬 경로입니다
+          세 망은 앞뒤 순서가 아니라 동시에 존재하는 병렬 경로다
         </p>
         <div className="grid gap-3 xl:grid-cols-3">
           {data.fabrics.map((fabric, index) => (

@@ -15,9 +15,9 @@ const LAYOUTS = {
 } as const;
 
 const SCENES = [
-  { label: "mesh는 좌표일 뿐입니다", summary: "TP 그룹 둘 × 8 rank", note: "격자에는 어느 GPU인지가 적혀 있지 않습니다. 좌표마다 물리 GPU를 정하는 일이 shard placement입니다.", layout: "unknown", link: "아직 정하지 않음" },
-  { label: "한 node에 모으면", summary: "all-reduce는 NVSwitch 안", note: "all-reduce는 그룹 안 GPU가 tensor를 합쳐 나눠 갖는 통신입니다. 그룹마다 한 node에 있으면 이 통신이 node 안에서 끝납니다.", layout: "gathered", link: "all-reduce 안 건넘" },
-  { label: "네 장씩 흩어지면", summary: "all-reduce가 InfiniBand로", note: "layer마다의 all-reduce가 InfiniBand를 건넙니다. node마다 replica를 두는 후보 C(TP 8 × DP 2)도 이렇게 걸치면 통신량이 후보 A(TP 16)와 거의 같아집니다(50 μs 대 52.5 μs).", layout: "scattered", link: "all-reduce가 건넘" },
+  { label: "mesh는 좌표일 뿐이다", summary: "TP 그룹 둘 × 8 rank", note: "격자에는 어느 GPU인지가 적혀 있지 않다. 좌표마다 물리 GPU를 정해 주는 일이 shard placement다.", layout: "unknown", link: "아직 정하지 않음" },
+  { label: "한 node에 모으면", summary: "all-reduce는 NVSwitch 안", note: "all-reduce는 그룹 안의 GPU가 tensor를 합쳐 나눠 갖는 통신이다. 그룹마다 한 node에 모여 있으면 이 통신이 node 안에서 끝난다.", layout: "gathered", link: "all-reduce 안 건넘" },
+  { label: "네 장씩 흩어지면", summary: "all-reduce가 InfiniBand로", note: "layer마다의 all-reduce가 InfiniBand를 건넌다. node마다 replica를 두는 후보 C(TP 8 × DP 2)도 이렇게 걸치면 통신량이 후보 A(TP 16)와 거의 같아진다(50 μs 대 52.5 μs).", layout: "scattered", link: "all-reduce가 건넘" },
 ] as const;
 
 function Cell({ label }: { label: string }) {
@@ -29,8 +29,8 @@ export default function PlacementMapViz() {
   return (
     <SceneShell
       eyebrow="Shard placement"
-      title="같은 TP 8 × 2 mesh가 물리 GPU 위에서는 전혀 다른 통신이 됩니다"
-      description="a·b는 TP 그룹, 숫자는 그룹 안 번호(rank)입니다. 상자 하나가 8장짜리 node입니다."
+      title="같은 TP 8 × 2 mesh도 물리 GPU 위에서는 전혀 다른 통신이 된다"
+      description="a·b는 TP 그룹이고 숫자는 그룹 안의 번호(rank)다. 상자 하나가 8장짜리 node다."
       ariaLabel="mesh 좌표를 두 node의 물리 GPU에 모아 놓은 경우와 흩어 놓은 경우"
       scenes={SCENES}
       render={(index) => {

@@ -28,24 +28,24 @@ const MODELED: readonly { label: string; hours: number }[] = [
 
 const SCENES = [
   {
-    label: "전통 8+2: 예비 1대가 모두 받습니다",
+    label: "전통 8+2: 예비 1대가 다 받는다",
     summary: "9개에서 읽어 1대에 24TB",
-    note: "8+2는 data 8조각과 parity 2조각을 한 줄(stripe)로 묶어 두 개까지 잃어도 복구하는 방식입니다. 전통 RAID는 drive 10개가 한 묶음이라, 하나가 고장 나면 남은 9개에서 읽어 예비 drive 한 대에 24TB를 다시 씁니다.",
+    note: "8+2는 data 8조각과 parity 2조각을 한 줄(stripe)로 묶어, 두 개까지 잃어도 복구하는 방식이다. 전통 RAID는 drive 10개가 한 묶음이라서 하나가 고장 나면 남은 9개에서 읽어 예비 drive 한 대에 24TB를 다시 쓴다.",
   },
   {
-    label: "그 한 대가 쓰는 동안 위험이 이어집니다",
+    label: "한 대가 쓰는 내내 위험하다",
     summary: `${DRIVE_TB}TB ÷ ${SPARE_MBS}MB/s = ${SECONDS.toLocaleString("en-US")}초 ≈ ${HOURS.toFixed(0)}시간`,
-    note: `(가정) 예비 drive가 초당 250MB를 쓰면 쓰기에만 약 ${HOURS.toFixed(0)}시간이 걸립니다. 그동안 같은 묶음에서 drive 두 개가 더 고장 나면 data를 잃습니다. 시간을 묶는 것은 parity 계산이 아니라 24TB를 한 대가 받는 구조입니다.`,
+    note: `(가정) 예비 drive가 초당 250MB를 쓰면 쓰기에만 약 ${HOURS.toFixed(0)}시간이 걸린다. 그사이 같은 묶음에서 drive 두 개가 더 고장 나면 data를 잃는다. 시간을 붙잡는 것은 parity 계산이 아니라 24TB를 한 대가 받는 구조다.`,
   },
   {
-    label: "분산: 남은 105대가 나눠 받습니다",
+    label: "분산: 남은 105대가 나눠 받는다",
     summary: "stripe와 예비 공간을 106대 전체에",
-    note: "8+2 stripe를 106개 drive 전체에 흩고 예비 공간도 모든 drive에 조금씩 남깁니다. Drive 하나가 빠지면 그 drive에 조각이 있던 stripe만 손상되고, 복구를 남은 105대가 함께 읽고 씁니다. 각 칸 아래 띠가 그 drive에 남긴 예비 공간입니다.",
+    note: "8+2 stripe를 106개 drive 전체에 흩고 예비 공간도 모든 drive에 조금씩 남긴다. Drive 하나가 빠지면 그 drive에 조각이 있던 stripe만 손상되고, 남은 105대가 함께 읽고 써서 복구한다. 칸 아래 띠는 그 drive에 남겨 둔 예비 공간이다.",
   },
   {
-    label: "Seagate가 모델로 계산한 재구축 시간",
+    label: "Seagate가 모델로 낸 재구축 시간",
     summary: "55.5 → 24 → 10 → 5.3시간",
-    note: "Seagate 2018년 ADAPT 문서의 drive 하나 재구축 시간입니다. 재구축 중 성능 저하는 41%에서 6%로 줄어든다고 적습니다. Seagate가 ‘modeled numbers’라고 밝힌 당시 drive 용량 기준이라 24TB drive에 그대로 옮기지 않습니다.",
+    note: "Seagate 2018년 ADAPT 문서에 실린 drive 하나의 재구축 시간이며, 재구축 중 성능 저하는 41%에서 6%로 줄어든다고 적혀 있다. Seagate 스스로 ‘modeled numbers’라고 밝힌 당시 drive 용량 기준 값이라 24TB drive에 그대로 옮기지 않는다.",
   },
 ] as const;
 
@@ -135,7 +135,7 @@ export default function RebuildSpreadViz() {
     <SceneShell
       eyebrow="재구축을 누가 받는가"
       title="다시 쓸 24TB를 한 대가 받느냐, 105대가 나눠 받느냐"
-      description="(가정) 24TB HDD 106개를 담은 4U 상자입니다. 칸 하나가 drive 하나이며 칸의 위치는 설명용입니다."
+      description="(가정) 24TB HDD 106개를 담은 4U 상자다. 칸 하나가 drive 하나이고 칸의 위치는 설명용이다."
       ariaLabel="전통 8+2 RAID의 예비 drive 한 대 재구축과 106대 분산 재구축, Seagate modeled 재구축 시간 비교"
       scenes={SCENES}
       render={(active) => (active === 3 ? <ModeledBars /> : <DriveGrid active={active} />)}

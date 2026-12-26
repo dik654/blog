@@ -6,10 +6,10 @@ import MobileGateRows from "./MobileGateRows";
 /** 본문 대응: ReadinessGate.tsx — 건물 제약에서 거꾸로 올라오는 순서 */
 const SCENES = ["바닥과 내진", "회로 용량", "냉각 설비", "후보 서버"] as const;
 const NOTES = [
-  "바꾸기 가장 어려운 제약입니다. 랙 위치와 대수가 여기서 정해집니다.",
-  "랙당 공급 가능한 용량과 급전 경로 수가 한 랙의 섀시 수를 정합니다.",
-  "전산실이 액체 냉각을 감당하는지가 선택 가능한 가속기 전력 등급을 정합니다.",
-  "세 제약을 통과한 구성만 후보가 됩니다. 서버는 바꾸기 쉽고 건물은 어렵습니다.",
+  "바꾸기 가장 어려운 제약이다. 랙 위치와 대수가 여기서 정해진다.",
+  "랙당 공급할 수 있는 용량과 급전 경로 수가 한 랙의 섀시 수를 정한다.",
+  "전산실이 액체 냉각을 감당하는지에 따라 고를 수 있는 가속기 전력 등급이 정해진다.",
+  "세 제약을 통과한 구성만 후보가 된다. 서버는 바꾸기 쉽고 건물은 어렵다.",
 ] as const;
 
 const FIX = "#ef4444";
@@ -30,9 +30,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="확인 순서"
-      title="바꾸기 어려운 것부터 확인합니다"
-      description="건물이 이미 정한 제약을 먼저 적고 그 안에서 서버를 고릅니다."
-      note="구체적인 허용치와 요구 등급은 지역 기준과 건물마다 다릅니다."
+      title="바꾸기 어려운 것부터 확인"
+      description="건물이 이미 정한 제약을 먼저 적고 그 안에서 서버를 고른다."
+      note="구체적인 허용치와 요구 등급은 지역 기준과 건물마다 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -46,7 +46,7 @@ export default function GateViz() {
         <div className="flex min-h-0 flex-1 flex-col justify-center">
           <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <MobileGateRows step={step} rows={[["바닥·내진", "구조 담당 승인"], ["회로 용량", "전기 담당 승인"], ["냉각 설비", "공조 담당 승인"], ["후보 서버", "IT가 남은 구성 선택"]]} note="바꾸기 어려운 조건에서 서버 쪽으로 올라옵니다" />
+          <MobileGateRows step={step} rows={[["바닥·내진", "구조 담당 승인"], ["회로 용량", "전기 담당 승인"], ["냉각 설비", "공조 담당 승인"], ["후보 서버", "IT가 남은 구성 선택"]]} note="바꾸기 어려운 조건에서 서버 쪽으로 올라온다" />
           <svg viewBox="0 0 480 200" className="mt-4 hidden w-full max-w-2xl sm:block">
             {STEPS.map((s, i) => {
               const active = i === step;
@@ -74,8 +74,8 @@ export default function GateViz() {
             })}
             <text x={24} y={196} fontSize={9} fill={step === 3 ? SOFT : MUTED}>
               {step === 3
-                ? "세 제약을 통과한 구성만 후보가 됩니다"
-                : "이 순서를 뒤집으면 장비 도착 후에 증설과 공사가 따라옵니다"}
+                ? "세 제약을 통과한 구성만 후보가 된다"
+                : "이 순서를 뒤집으면 장비 도착 후에 증설과 공사가 따라온다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

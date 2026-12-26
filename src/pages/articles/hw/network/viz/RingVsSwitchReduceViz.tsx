@@ -23,7 +23,7 @@ const SCENES: readonly { label: string; summary: string; note: string; topo: Top
   {
     label: "1. 작업 경계",
     summary: "GPU 8개 × 1GB = 조각 8개씩",
-    note: "모든 GPU가 1GB를 내고 8개 합계 1GB를 받아야 끝납니다. 1GB를 1/8GB 조각 8개로 나누고, 오른쪽 장부에는 3번 GPU가 link로 보내는 조각 수만 셉니다.",
+    note: "모든 GPU가 1GB를 내고 8개 합계 1GB를 받아야 끝난다. 1GB를 1/8GB 조각 8개로 나눈 뒤, 오른쪽 장부에는 3번 GPU가 link로 보내는 조각 수만 센다.",
     topo: "plain",
     ring: 0,
     sw: 0,
@@ -31,7 +31,7 @@ const SCENES: readonly { label: string; summary: string; note: string; topo: Top
   {
     label: "2. Ring · reduce-scatter",
     summary: "7 × 1/8GB = 0.875GB",
-    note: "Reduce-scatter는 조각별 부분합을 이웃에게 넘기며 더해, 끝나면 GPU마다 조각 하나의 합계를 완성하는 단계입니다. 3번 GPU는 자기 몫을 뺀 조각 7개를 보냅니다.",
+    note: "Reduce-scatter에서는 조각별 부분합을 이웃에게 넘기며 더해, 끝나면 GPU마다 조각 하나의 합계가 완성된다. 3번 GPU는 자기 몫을 뺀 조각 7개를 보낸다.",
     topo: "ring",
     ring: N - 1,
     sw: 0,
@@ -39,23 +39,23 @@ const SCENES: readonly { label: string; summary: string; note: string; topo: Top
   {
     label: "3. Ring · all-gather",
     summary: "+ 7 × 1/8GB → 1.75GB",
-    note: "All-gather는 완성된 조각 합계를 다시 돌려 모든 GPU가 8개 조각을 다 갖게 하는 단계입니다. 여기서 7개를 더 보내 송신은 14칸, 1.75GB입니다. 수신도 1.75GB입니다.",
+    note: "All-gather는 완성된 조각 합계를 한 번 더 돌려 모든 GPU가 8개 조각을 다 갖게 한다. 여기서 7개를 더 보내면 송신은 14칸, 1.75GB이고 수신도 1.75GB다.",
     topo: "ring",
     ring: RING_CELLS,
     sw: 0,
   },
   {
-    label: "4. Switch가 읽어서 더합니다",
+    label: "4. Switch가 읽어서 더한다",
     summary: "8 × 1/8GB = 1GB",
-    note: "이번에는 switch 안에 덧셈 회로가 있다고 합니다. 3번 GPU가 세 번째 조각의 합계를 요청하면 switch는 8개 GPU에서 그 조각을 읽어 더해 돌려줍니다. 8개 GPU가 각자 한 조각씩 이 일을 한다고 단순화하면 3번 GPU의 조각 8개가 한 번씩, 정확히 1GB 올라갑니다.",
+    note: "이번에는 switch 안에 덧셈 회로가 있다고 하자. 3번 GPU가 세 번째 조각의 합계를 요청하면 switch는 8개 GPU에서 그 조각을 읽어 더한 값을 돌려준다. 8개 GPU가 각자 한 조각씩 이 일을 한다고 단순화하면, 3번 GPU의 조각 8개가 한 번씩 올라가 정확히 1GB가 된다.",
     topo: "read",
     ring: RING_CELLS,
     sw: N,
   },
   {
-    label: "5. Switch가 복제해 씁니다",
+    label: "5. Switch가 복제해 쓴다",
     summary: "+ 1/8GB → 1.125GB",
-    note: "3번 GPU가 받은 합계를 한 번 올려 보내면 switch가 8개로 복제해 모든 GPU에 씁니다. 송신은 9칸, 1.125GB이고 수신도 1/8GB + 1GB = 1.125GB입니다.",
+    note: "3번 GPU가 받은 합계를 한 번 올려 보내면 switch가 8개로 복제해 모든 GPU에 쓴다. 송신은 9칸으로 1.125GB, 수신도 1/8GB + 1GB = 1.125GB다.",
     topo: "write",
     ring: RING_CELLS,
     sw: SWITCH_CELLS,
@@ -63,15 +63,15 @@ const SCENES: readonly { label: string; summary: string; note: string; topo: Top
   {
     label: "6. 같은 일, 다른 송신량",
     summary: "1.75 ÷ 1.125 ≈ 1.56배",
-    note: "결과는 같지만 GPU 한 대가 link에 싣는 byte는 14칸 대 9칸입니다. 이 숫자는 명령의 의미에서 유도한 이상적 장부이며 trace나 counter로 잰 값이 아닙니다.",
+    note: "결과는 같아도 GPU 한 대가 link에 싣는 byte는 14칸 대 9칸이다. 명령의 의미에서 유도한 이상적 장부일 뿐, trace나 counter로 잰 값은 아니다.",
     topo: "bytes",
     ring: RING_CELLS,
     sw: SWITCH_CELLS,
   },
   {
-    label: "7. 그래서 busbw가 L을 넘을 수 있습니다",
+    label: "7. 그래서 busbw가 L을 넘을 수 있다",
     summary: "algbw ≈ 0.89L → busbw ≈ 1.56L",
-    note: "L은 link 한 방향 속도입니다. Link가 계속 가득 차고 다른 병목이 없다고 놓으면 완료 시간은 약 1.125GB ÷ L이고 algbw는 약 0.89L입니다. nccl-tests는 ring 기준 계수 1.75를 곱하므로 busbw가 L보다 크게 나올 수 있습니다. 실제 측정값이 반드시 이 비율이 된다는 뜻은 아닙니다.",
+    note: "L은 link 한 방향 속도다. Link가 계속 가득 차고 다른 병목이 없다고 놓으면 완료 시간은 약 1.125GB ÷ L, algbw는 약 0.89L이다. nccl-tests가 ring 기준 계수 1.75를 곱하기 때문에 busbw는 L보다 크게 나올 수 있는데, 실제 측정값이 반드시 이 비율이 된다는 뜻은 아니다.",
     topo: "busbw",
     ring: RING_CELLS,
     sw: SWITCH_CELLS,
@@ -79,7 +79,7 @@ const SCENES: readonly { label: string; summary: string; note: string; topo: Top
   {
     label: "8. GPU 수 n이 커지면",
     summary: "2(n−1)/n → 2 · 1 + 1/n → 1",
-    note: "Ring의 GPU당 송신 비율은 2에, switch 방식은 1에 다가가므로 차이는 2배에 가까워집니다. n = 4·16 값은 같은 식에 대입한 산술입니다.",
+    note: "Ring의 GPU당 송신 비율은 2로, switch 방식은 1로 다가가니 차이가 2배에 가까워진다. n = 4·16 값은 같은 식에 대입해 얻은 산술이다.",
     topo: "scale",
     ring: RING_CELLS,
     sw: SWITCH_CELLS,
@@ -255,8 +255,8 @@ export default function RingVsSwitchReduceViz() {
   return (
     <SceneShell
       eyebrow="Switch가 더하기를 맡을 때"
-      title="같은 all-reduce에서 GPU 한 대가 보내는 조각을 셉니다"
-      description="(가정) 한 node의 GPU 8개가 각자 1GB를 all-reduce합니다. 오른쪽 칸 하나가 1/8GB 조각이고, 3번 GPU가 link로 보내는 조각만 셉니다."
+      title="같은 all-reduce에서 GPU 한 대가 보내는 조각 세기"
+      description="(가정) 한 node의 GPU 8개가 각자 1GB를 all-reduce한다. 오른쪽 칸 하나가 1/8GB 조각이고, 3번 GPU가 link로 보내는 조각만 센다."
       ariaLabel="ring all-reduce와 switch 덧셈 방식에서 GPU 3이 보내는 byte를 조각 단위로 세는 여덟 단계"
       scenes={SCENES}
       render={(active) => {

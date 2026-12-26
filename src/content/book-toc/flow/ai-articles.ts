@@ -376,7 +376,7 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-cache" }, { target: "why-cache" }, { target: "kv-shape" }, { target: "request-trace" }, { target: "attention-read" }, { target: "kv-shape-sharing" }, { target: "shape-layout" }, { target: "source-repeat-kv" }, { target: "source-cache-update" }, { target: "paper-mqa" }, { target: "paper-gqa" }, { target: "kv-shape-formula" }, { target: "model-configs" }, { target: "kv-shape-runtime" }, { target: "cache-representation-design" }, { target: "mla-vs-gqa" }, { target: "position-key" }, { target: "parallel-budget" }, { target: "capacity-bandwidth" }, { target: "boundary" }],
   },
   "llm-serving-capacity": {
-    scenes: [{ target: null }, { target: "overview" }, { target: "capacity" }],
+    scenes: [{ target: "overview" }, { target: "log-judge" }, { target: "capacity" }],
   },
   "model-vram-budgeting": {
     scenes: [{ target: "overview" }, { target: "weight-residency" }, { target: "quantization-vram-tradeoff" }, { target: "runtime-state" }, { target: "vram-budgeting-components" }, { target: "multi-gpu-vram-strategies" }, { target: "moe-serving-boundary" }, { target: "moe-vram-serving-tradeoff" }, { target: "admission-logs" }],
@@ -416,5 +416,11 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   },
   "launch-overhead-and-cpu-gpu-synchronization": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "async-trace" }, { target: "waiting-trace" }, { target: "graph-comparison" }, { target: "finite-and-steady" }, { target: "measurement" }, { target: "source-item" }, { target: "source-scope" }, { target: "source-events" }, { target: "source-numpy" }, { target: "copy-overlap" }, { target: "source-observation" }, { target: "queue-capacity" }, { target: "eos" }, { target: "replay-diagnosis" }, { target: "limits" }, { target: "review" }],
+  },
+  "parallelism-strategy-and-placement": {
+    scenes: [{ target: "strategy" }, { target: "fabric-tiers" }, { target: "placement" }, { target: "scaling" }, { target: "overlap-bottleneck" }, { target: "procedure" }],
+  },
+  "tensor-and-pipeline-parallel-inference": {
+    scenes: [{ target: "axes" }, { target: "tensor-parallel" }, { target: "collectives" }, { target: "pipeline-parallel" }, { target: "data-parallel" }, { target: "sequence-context-parallel" }, { target: "decode-impact" }],
   },
 };

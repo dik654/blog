@@ -34,32 +34,32 @@ const k = (value: number) => `${(value * 1000).toLocaleString("en-US", { maximum
 
 const SCENES = [
   {
-    label: "처음 라운드는 높게 나옵니다",
+    label: "처음 라운드는 높게 나온다",
     summary: "FOB → 안정 상태로 내려옴",
     win: null,
     line: false,
-    note: "갓 꺼낸 FOB(Fresh Out of the Box) 장치는 잠깐 높은 성능을 보이다가 그 workload에 맞는 안정 상태로 내려옵니다. 점 하나가 한 라운드의 평균 IOPS이며 값은 설명용입니다(가정).",
+    note: "갓 꺼낸 FOB(Fresh Out of the Box) 장치는 잠깐 높은 성능을 보이다가 그 workload에 맞는 안정 상태로 내려온다. 점 하나가 한 라운드의 평균 IOPS이고 값은 설명용이다(가정).",
   },
   {
-    label: "앞쪽 창은 범위 조건에서 걸립니다",
+    label: "앞쪽 창은 범위 조건에 걸린다",
     summary: `범위 ${k(EARLY.range)} > 허용 ${k(EARLY.avg * 0.2)}`,
     win: EARLY,
     line: false,
-    note: `라운드 ${EARLY.start + 1}~${EARLY.start + 5}의 평균은 약 ${k(EARLY.avg)}이고 허용 범위는 그 20%인 약 ${k(EARLY.avg * 0.2)}입니다. 실제 최대−최소는 ${k(EARLY.range)}이라 아직 Steady State가 아닙니다.`,
+    note: `라운드 ${EARLY.start + 1}~${EARLY.start + 5}의 평균은 약 ${k(EARLY.avg)}이고 허용 범위는 그 20%인 약 ${k(EARLY.avg * 0.2)}이다. 그런데 실제 최대−최소가 ${k(EARLY.range)}이라 아직 Steady State가 아니다.`,
   },
   {
     label: "창 x−4~x: 범위 20% 이내",
     summary: `범위 ${k(LATE.range)} ≤ 허용 ${k(LATE.avg * 0.2)}`,
     win: LATE,
     line: false,
-    note: `라운드 ${LATE.start + 1}~${LATE.start + 5}(x=${LATE.start + 5})의 평균은 ${k(LATE.avg)}입니다. 본문 예처럼 실측 범위는 20,000 이내여야 하는데 ${k(LATE.range)}입니다.`,
+    note: `라운드 ${LATE.start + 1}~${LATE.start + 5}(x=${LATE.start + 5})의 평균은 ${k(LATE.avg)}이다. 본문 예대로라면 실측 범위가 20,000 이내여야 하는데, ${k(LATE.range)}이라 들어온다.`,
   },
   {
     label: "최적 직선의 차이 10% 이내",
     summary: `직선 차이 ${k(LATE.slopeSpan)} ≤ 허용 ${k(LATE.avg * 0.1)}`,
     win: LATE,
     line: true,
-    note: `다섯 점에 맞춘 최적 직선(최소제곱 직선)의 양 끝 차이는 ${k(LATE.slopeSpan)}입니다. 허용치 10,000 이내라 두 조건을 모두 통과하고, 이 다섯 라운드에서 측정합니다. 바로 앞 창 ${PREV.start + 1}~${PREV.start + 5}은 범위(${k(PREV.range)})는 20% 조건을 통과했지만 직선 차이(${k(PREV.slopeSpan)})가 허용 ${k(PREV.avg * 0.1)}을 넘었습니다.`,
+    note: `다섯 점에 맞춘 최적 직선(최소제곱 직선)의 양 끝 차이는 ${k(LATE.slopeSpan)}이다. 허용치 10,000 이내라 두 조건을 모두 통과했으니 이 다섯 라운드에서 측정한다. 바로 앞 창 ${PREV.start + 1}~${PREV.start + 5}은 범위(${k(PREV.range)})로는 20% 조건을 통과했지만 직선 차이(${k(PREV.slopeSpan)})가 허용 ${k(PREV.avg * 0.1)}을 넘었다.`,
   },
 ] as const;
 
@@ -78,8 +78,8 @@ export default function SteadyStateWindowViz() {
   return (
     <SceneShell
       eyebrow="Steady State 판정"
-      title="다섯 라운드 창이 두 조건을 모두 통과해야 측정을 시작합니다"
-      description="가로는 시험 라운드, 세로는 라운드별 평균 IOPS(천 단위, 80부터 시작)입니다. 값은 설명용이며 실제 장치 측정이 아닙니다(가정)."
+      title="다섯 라운드 창이 두 조건을 다 통과해야 측정을 시작한다"
+      description="가로는 시험 라운드, 세로는 라운드별 평균 IOPS다(천 단위, 80부터 시작). 값은 설명용이며 실제 장치를 잰 것이 아니다(가정)."
       ariaLabel="FOB 성능 하락과 다섯 라운드 창의 범위 20퍼센트, 직선 기울기 10퍼센트 조건"
       scenes={SCENES}
       render={(active) => {

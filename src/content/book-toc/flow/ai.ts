@@ -43,6 +43,16 @@ import { ROBOT_ACTION_FLOW_SHORT } from "./ai/chapter-robot-action.shorts.ts";
 import { TIME_SERIES_FLOW_SHORT } from "./ai/chapter-time-series.shorts.ts";
 import { KV_MEMORY_FLOW_SHORT } from "./ai/chapter-kv-memory.shorts.ts";
 import { KERNEL_RUNTIME_FLOW_SHORT } from "./ai/chapter-kernel-runtime.shorts.ts";
+import { INSIDE_SERVER_FLOW_SHORT } from "./ai/chapter-inside-server.shorts.ts";
+import { INFERENCE_MANY_GPUS_FLOW_SHORT } from "./ai/part-inference-many-gpus.shorts.ts";
+import { SPLIT_ACROSS_GPUS_FLOW_SHORT } from "./ai/chapter-split-across-gpus.shorts.ts";
+import { BETWEEN_SERVERS_FLOW_SHORT } from "./ai/chapter-between-servers.shorts.ts";
+import { DEVICE_MEMORY_PATH_FLOW_SHORT } from "./ai/chapter-device-memory-path.shorts.ts";
+import { INFERENCE_BUILD_CLUSTER_FLOW_SHORT } from "./ai/part-inference-build-cluster.shorts.ts";
+import { BEFORE_DELIVERY_FLOW_SHORT } from "./ai/chapter-before-delivery.shorts.ts";
+import { REQUIREMENTS_TO_BOM_FLOW_SHORT } from "./ai/chapter-requirements-to-bom.shorts.ts";
+import { FACILITY_AND_ACCEPTANCE_FLOW_SHORT } from "./ai/chapter-facility-and-acceptance.shorts.ts";
+import { SCHEDULER_STORAGE_NODE_FLOW_SHORT } from "./ai/chapter-scheduler-storage-node.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -502,6 +512,105 @@ const entries: readonly BookFlowEntry[] = [
       { target: "inference-runtime-anatomy", position: { input: "올릴 모델과 GPU 메모리", label: "실행 준비", output: "KV 몫이 정해진 실행 공간" } },
       { target: "launch-overhead-and-cpu-gpu-synchronization", position: { input: "준비된 실행 공간", label: "제출과 대기", output: "CPU와 GPU의 시간표" } },
       { target: "flash-attention-io-aware-kernel", position: { input: "GPU에 넘긴 계산", label: "어텐션 커널", output: "같은 답, 줄어든 메모리 왕복" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "inside-server",
+    spec: INSIDE_SERVER_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/gpu-interconnects", position: { input: "GPU 사이를 건널 데이터", label: "GPU 사이 길", output: "확인하고 잰 실제 경로" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "part",
+    id: "inference-many-gpus",
+    spec: INFERENCE_MANY_GPUS_FLOW_SHORT,
+    scenes: targets(null, "split-across-gpus", "inside-server", "device-memory-path", "between-servers"),
+  },
+  {
+    layer: "chapter",
+    id: "split-across-gpus",
+    spec: SPLIT_ACROSS_GPUS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "tensor-and-pipeline-parallel-inference", position: { input: "여러 GPU에 올릴 모델", label: "나누는 축", output: "축마다 다른 통신량" } },
+      { target: "parallelism-strategy-and-placement", position: { input: "축마다 다른 통신량", label: "배치 고르기", output: "축별 GPU 수와 자리" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "between-servers",
+    spec: BETWEEN_SERVERS_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/hw-network", position: { input: "서버 밖으로 갈 데이터", label: "망 기초", output: "보낼 양과 goodput 상한" } },
+      { target: "gpu/rdma-roce", position: { input: "보낼 메모리", label: "RDMA·RoCE", output: "RoCE로 건너간 바이트" } },
+      { target: "gpu/roce-congestion-host-vs-switch", position: { input: "한곳에 몰린 흐름", label: "혼잡 제어", output: "멈춤과 감속 신호" } },
+      { target: "gpu/gpu-collective-network", position: { input: "rank마다 낸 조각", label: "집합 통신", output: "모두가 받은 합" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "device-memory-path",
+    spec: DEVICE_MEMORY_PATH_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/device-addresses-and-pinning", position: { input: "1GiB 버퍼", label: "세 주소", output: "고정한 장치 주소" } },
+      { target: "gpu/pcie-packets-and-links", position: { input: "장치가 쓸 주소", label: "PCIe 패킷", output: "주소로 가는 패킷" } },
+      { target: "gpu/pcie-bar-mmio-dma", position: { input: "주소로 가는 패킷", label: "BAR·DMA", output: "장치가 내는 읽기·쓰기" } },
+      { target: "gpu/iommu-acs-and-device-isolation", position: { input: "장치가 낸 주소", label: "IOMMU·ACS", output: "검사하거나 꺾는 길" } },
+      { target: "gpu/rdma-verbs-queues-and-doorbells", position: { input: "장치가 닿는 버퍼", label: "큐·초인종", output: "RDMA 쓰기 요청" } },
+      { target: "gpu/gpudirect-rdma-address-path", position: { input: "GPU에 있는 버퍼", label: "GPUDirect", output: "NIC가 GPU에 직접" } },
+      { target: "gpu/device-io-path-diagnostics", position: { input: "직접 길의 측정값", label: "느린 길 찾기", output: "꺾인 구간" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "inference-build-cluster",
+    spec: INFERENCE_BUILD_CLUSTER_FLOW_SHORT,
+    scenes: targets(null, "before-delivery", "requirements-to-bom", "scheduler-storage-node", "facility-and-acceptance"),
+  },
+  {
+    layer: "chapter",
+    id: "before-delivery",
+    spec: BEFORE_DELIVERY_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/datacenter-site-readiness", position: { input: "들일 서버와 랙 후보", label: "현장 준비", output: "바닥·전력·냉각의 한계" } },
+      { target: "gpu/hw-power-cooling", position: { input: "건물의 전력·냉각 조건", label: "전력과 열 계산", output: "고장 때도 버틸 랙 부하" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "requirements-to-bom",
+    spec: REQUIREMENTS_TO_BOM_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/ai-infrastructure-b300-128-blueprint", position: { input: "GPU 128개 주문", label: "요구에서 BOM", output: "16대 구성과 BOM 초안" } },
+      { target: "gpu/ai-cluster-software-compatibility", position: { input: "16대 구성과 BOM 초안", label: "호환성 원장", output: "같은 조합의 노드 16대" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "facility-and-acceptance",
+    spec: FACILITY_AND_ACCEPTANCE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/b300-rack-power-cooling", position: { input: "올릴 GPU 서버 16대", label: "전력·열 계산", output: "랙별 전력·열 장부" } },
+      { target: "gpu/ai-infrastructure-commissioning-acceptance", position: { input: "랙별 전력·열 장부", label: "검수와 인수", output: "시험 증거와 인수 서명" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "scheduler-storage-node",
+    spec: SCHEDULER_STORAGE_NODE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "gpu/kubernetes-vs-slurm-gpu-scheduling", position: { input: "같은 조합의 노드 16대", label: "작업 배정", output: "8노드씩 자리 받은 작업" } },
+      { target: "gpu/ai-cluster-storage-io", position: { input: "8노드씩 자리 받은 작업", label: "데이터 경로", output: "복원까지 확인한 저장" } },
     ],
   },
 ];

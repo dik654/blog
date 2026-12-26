@@ -1502,7 +1502,8 @@ export const vllmServingArticles: Article[] = [
     title: "LLM Serving Capacity: KV pool · 로그 검산 · Admission",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "Memory 숫자를 사용자 수로 바로 부르지 않기" },
+      { id: "overview", title: "남은 80 GiB에 최대 길이 요청은 몇 개 들어갈까?" },
+      { id: "log-judge", title: "Memory 숫자를 사용자 수로 바로 부르지 않기" },
       {
         id: "capacity",
         title: "KV byte를 요청 수용량으로 바꾸기",
@@ -1763,7 +1764,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "tensor-and-pipeline-parallel-inference",
-    title: "Tensor, pipeline, data, context parallel 은 나누는 축이 달라 통신도 다릅니다",
+    title: "Tensor, pipeline, data, context parallel, 나누는 축이 다르면 통신도 다르다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "axes", title: "네 parallel 축이 나누는 차원과 통신" },
@@ -1778,7 +1779,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "parallelism-strategy-and-placement",
-    title: "Parallelism 전략은 통신 대 계산 비율을 topology 안에서 최소화하는 배치입니다",
+    title: "Parallelism 전략은 topology 안에서 통신 대 계산 비율을 가장 낮추는 배치다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "strategy", title: "Mesh 와 degree 배정, hybrid parallelism" },

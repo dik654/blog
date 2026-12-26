@@ -10,10 +10,10 @@ import SceneShell from "./SceneShell";
 type Edge = "gpuNic" | "gpuCpu" | "cpuNic";
 
 const SCENES = [
-  { label: "직접 등록이 되는지부터", summary: "--use_cuda ≈ host 메모리?", edges: ["gpuNic", "cpuNic"] as Edge[], dashed: false, note: "RTX PRO 6000처럼 NVIDIA 문서가 GPUDirect RDMA 지원을 제품명으로 적지 않은 카드는 지원을 가정하지 않습니다. 노드마다 ib_write_bw --use_cuda로 GPU 메모리를 직접 등록해 보내 보고, host 메모리로 보낸 대역폭과 비슷하게 나오는지 봅니다." },
-  { label: "NCCL 기본값 0", summary: "GPU → CPU 메모리 → NIC", edges: ["gpuCpu", "cpuNic"] as Edge[], dashed: false, note: "NCCL 2.4.2부터 NCCL_NET_GDR_READ 기본값은 NVLink 플랫폼에서만 1이고 그 밖에서는 0입니다. 0이면 보내는 데이터를 먼저 CPU 메모리에 옮긴 뒤 NIC로 넘깁니다. 앞 장면의 확인이 끝났어도 PCIe 노드의 보내는 쪽은 GPU 메모리를 직접 읽지 않습니다." },
-  { label: "1로 명시하면", summary: "GPU → NIC 직접 읽기", edges: ["gpuNic"] as Edge[], dashed: false, note: "NIC가 보내는 데이터를 GPU 메모리에서 직접 읽습니다. 다만 NCCL 문서는 PCIe 같은 플랫폼에서 GPU 메모리를 직접 읽는 쪽이 조금 느릴 수 있다고도 적습니다." },
-  { label: "같은 collective로 비교", summary: "기본값 실행 vs 1 실행", edges: ["gpuCpu", "cpuNic", "gpuNic"] as Edge[], dashed: true, note: "어느 길이 빠른지 미리 정하지 않습니다. 같은 collective를 기본값(0)과 1로 각각 실행해 결과를 비교한 뒤 고릅니다." },
+  { label: "직접 등록이 되는지부터", summary: "--use_cuda ≈ host 메모리?", edges: ["gpuNic", "cpuNic"] as Edge[], dashed: false, note: "RTX PRO 6000처럼 NVIDIA 문서가 GPUDirect RDMA 지원을 제품명으로 적지 않은 카드는 지원을 가정하지 않는다. 노드마다 ib_write_bw --use_cuda로 GPU 메모리를 직접 등록해 보내 보고, host 메모리로 보낸 대역폭과 비슷하게 나오는지 본다." },
+  { label: "NCCL 기본값 0", summary: "GPU → CPU 메모리 → NIC", edges: ["gpuCpu", "cpuNic"] as Edge[], dashed: false, note: "NCCL 2.4.2부터 NCCL_NET_GDR_READ 기본값은 NVLink 플랫폼에서만 1이고 그 밖에서는 0이다. 0이면 보내는 데이터를 먼저 CPU 메모리에 옮긴 뒤 NIC로 넘기니, 앞 장면의 확인이 끝났어도 PCIe 노드의 보내는 쪽은 GPU 메모리를 직접 읽지 않는다." },
+  { label: "1로 명시하면", summary: "GPU → NIC 직접 읽기", edges: ["gpuNic"] as Edge[], dashed: false, note: "1로 두면 NIC가 보내는 데이터를 GPU 메모리에서 직접 읽는다. 다만 NCCL 문서는 PCIe 같은 플랫폼에서 GPU 메모리를 직접 읽는 쪽이 조금 느릴 수 있다고도 적는다." },
+  { label: "같은 collective로 비교", summary: "기본값 실행 vs 1 실행", edges: ["gpuCpu", "cpuNic", "gpuNic"] as Edge[], dashed: true, note: "어느 길이 빠른지는 미리 정하지 않는다. 같은 collective를 기본값(0)과 1로 각각 실행해 결과를 비교한 뒤 고른다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -46,7 +46,7 @@ export default function GdrReadPathViz() {
     <SceneShell
       eyebrow="PCIe 노드 · 보내는 쪽"
       title="보내는 데이터가 GPU 메모리에서 NIC까지 가는 두 길"
-      description="NVLink가 없는 PCIe 노드 한 대에서 보내는 쪽만 그렸습니다. NCCL_NET_GDR_READ는 보내는 데이터를 NIC가 GPU 메모리에서 직접 읽을지 정하는 NCCL 환경 변수입니다. 대역폭 숫자는 본문에 없어 적지 않았습니다."
+      description="NVLink가 없는 PCIe 노드 한 대에서 보내는 쪽만 그렸다. NCCL_NET_GDR_READ는 보내는 데이터를 NIC가 GPU 메모리에서 직접 읽을지 정하는 NCCL 환경 변수다. 대역폭 숫자는 본문에 없어 적지 않았다."
       ariaLabel="ib_write_bw 확인, NCCL_NET_GDR_READ 기본값 0과 1의 보내는 경로, 같은 collective 비교"
       scenes={SCENES}
       render={(index) => {

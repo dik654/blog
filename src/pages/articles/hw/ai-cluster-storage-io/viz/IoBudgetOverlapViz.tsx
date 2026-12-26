@@ -19,27 +19,27 @@ const SCENES = [
   {
     label: "dataset read",
     summary: `${fmt(READ)}GB/s`,
-    note: "(가정) worker 128개가 각각 1.0GB/s로 읽으면 128GB/s입니다. 이 장면은 read만 따로 그렸습니다.",
+    note: "(가정) worker 128개가 저마다 1.0GB/s로 읽으면 128GB/s다. 이 장면에는 read만 따로 그렸다.",
   },
   {
     label: "checkpoint burst",
     summary: `8TB ÷ 120초 ≈ ${fmt(CKPT)}GB/s`,
-    note: "(가정) 8TB를 120초 안에 쓰려면 payload만 약 66.7GB/s입니다. 몇 분마다 오는지는 정하지 않았으므로 가로 위치는 설명용입니다.",
+    note: "(가정) 8TB를 120초 안에 쓰려면 payload만 약 66.7GB/s가 든다. 몇 분마다 오는지는 정하지 않았으므로 가로 위치는 설명용이다.",
   },
   {
     label: "겹치면 더함",
     summary: `겹치면 ${fmt(OVERLAP)} · 안 겹치면 ${fmt(READ)}`,
-    note: `오른쪽처럼 같은 시간창에 겹치면 payload만 ${fmt(OVERLAP)}GB/s, 왼쪽처럼 checkpoint 창에 read가 없으면 최고점은 read의 ${fmt(READ)}GB/s입니다. 어느 쪽인지는 workload trace로 확인하고, 여기에 network·metadata·보호 비용을 더합니다.`,
+    note: `오른쪽처럼 같은 시간창에 겹치면 payload만 ${fmt(OVERLAP)}GB/s이고, 왼쪽처럼 checkpoint 창에 read가 없으면 최고점은 read의 ${fmt(READ)}GB/s에 머문다. 어느 쪽인지는 workload trace로 확인하며, 여기에 network·metadata·보호 비용이 더 붙는다.`,
   },
   {
     label: "200GB/s 기준선",
     summary: `12.5Gb/s × 128 = 1.6Tb/s = ${fmt(GUIDE)}GB/s`,
-    note: "점선은 NVIDIA의 GPU당 약 12.5Gb/s 지침을 128 GPU에 곱한 aggregate sizing 기준이며 workload 보장값이 아닙니다. 두 흐름을 이 선 하나로 덮지 않습니다.",
+    note: "점선은 NVIDIA의 GPU당 약 12.5Gb/s 지침을 128 GPU에 곱한 aggregate sizing 기준일 뿐 workload 보장값은 아니다. 두 흐름을 이 선 하나로 덮어서는 안 된다.",
   },
   {
     label: "운영 여유",
     summary: `÷ 0.7 → ${fmt(OVERLAP / HEAD)} 또는 ${fmt(READ / HEAD)}`,
-    note: `(가정) 목표 부하를 70% 이하로 두면 필요치를 0.7로 나눕니다. 겹치면 ${fmt(OVERLAP / HEAD)}GB/s, 안 겹치면 ${fmt(READ / HEAD)}GB/s이며 장애·rebuild·동시 job에서 다시 검산합니다.`,
+    note: `(가정) 목표 부하를 70% 이하로 두려면 필요치를 0.7로 나눈다. 겹치면 ${fmt(OVERLAP / HEAD)}GB/s, 안 겹치면 ${fmt(READ / HEAD)}GB/s인데, 장애·rebuild·동시 job이 있을 때 다시 검산한다.`,
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function IoBudgetOverlapViz() {
   return (
     <SceneShell
       eyebrow="학습 한 회차의 I/O 예산"
-      title="dataset read와 checkpoint가 겹치는지에 따라 최고점이 달라집니다"
-      description="세로축은 GB/s 처리량이고 0부터 비례합니다. 가로축은 시간 순서만 뜻하며 burst의 위치와 간격은 설명용입니다(가정). 셋째 장면부터 왼쪽 burst는 겹치지 않는 경우, 오른쪽은 겹치는 경우입니다."
+      title="dataset read와 checkpoint가 겹치느냐에 따라 최고점이 다르다"
+      description="세로축은 GB/s 처리량이며 0부터 비례한다. 가로축은 시간 순서만 뜻하고 burst의 위치와 간격은 설명용이다(가정). 셋째 장면부터 왼쪽 burst는 겹치지 않는 경우, 오른쪽은 겹치는 경우다."
       ariaLabel="dataset read 128GB/s와 checkpoint 66.7GB/s가 겹칠 때와 아닐 때의 처리량, 200GB/s 기준선, 70% 운영 여유"
       scenes={SCENES}
       render={(active) => {

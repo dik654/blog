@@ -18,10 +18,10 @@ const SW_Y = 92;
 const BOX_W = 50;
 
 const SCENES = [
-  { label: "NVSwitch node", summary: "모든 쌍이 같은 속도", note: "GPU 8장이 모두 NVSwitch에 붙어 있어 어떤 두 장을 골라도 같은 속도로 통신합니다. 900 GB/s는 switch 전체가 아니라 GPU 한 장의 NVLink 대역폭입니다.", mode: "nv" },
-  { label: "PCIe · 같은 switch 아래 (PIX)", summary: "GPU → switch → GPU", note: "NVLink가 없으면 GPU끼리 PCIe로 이어집니다. 그림의 같은 switch 아래 두 장은 switch 하나만 거칩니다.", mode: "pix" },
-  { label: "PCIe · socket을 넘음 (SYS)", summary: "CPU 두 개를 지남", note: "다른 socket의 GPU로 가면 경로가 CPU와 PCIe 장치를 잇는 최상위 연결부(root complex)를 지나 길어집니다. 경로가 다르므로 고정 latency α와 대역폭 B도 달라집니다.", mode: "sys" },
-  { label: "PCIe · P2P가 꺼진 경우", summary: "host memory 경유", note: "GPU끼리 직접 보내는 P2P가 꺼지면 데이터가 host memory를 거칩니다. nvidia-smi topo로 경로를, NCCL 로그로 실제 transport를 확인합니다.", mode: "host" },
+  { label: "NVSwitch node", summary: "모든 쌍이 같은 속도", note: "GPU 8장이 모두 NVSwitch에 붙어 있어서 어느 두 장을 골라도 통신 속도가 같다. 900 GB/s는 switch 전체의 값이 아니라 GPU 한 장의 NVLink 대역폭이다.", mode: "nv" },
+  { label: "PCIe · 같은 switch 아래 (PIX)", summary: "GPU → switch → GPU", note: "NVLink가 없으면 GPU끼리는 PCIe로 이어진다. 그림에서 같은 switch 아래의 두 장은 switch 하나만 거친다.", mode: "pix" },
+  { label: "PCIe · socket을 넘음 (SYS)", summary: "CPU 두 개를 지남", note: "다른 socket의 GPU까지 가려면 CPU와 PCIe 장치를 잇는 최상위 연결부(root complex)를 지나야 해서 경로가 길어진다. 경로가 다르니 고정 latency α와 대역폭 B도 달라진다.", mode: "sys" },
+  { label: "PCIe · P2P가 꺼진 경우", summary: "host memory 경유", note: "GPU끼리 직접 보내는 P2P가 꺼지면 데이터는 host memory를 거친다. 경로는 nvidia-smi topo로, 실제 transport는 NCCL 로그로 확인한다.", mode: "host" },
 ] as const;
 
 function Box({ x, y, w, label, on }: { x: number; y: number; w: number; label: string; on: boolean }) {
@@ -97,8 +97,8 @@ export default function PcieRouteViz() {
   return (
     <SceneShell
       eyebrow="node 안의 경로"
-      title="NVSwitch는 어느 두 장이든 같지만, PCIe는 두 장의 위치가 경로를 정합니다"
-      description="socket 2개, switch 2개, switch당 4장은 그림을 위한 배치(가정)입니다. 파란 선이 G 두 장 사이 경로입니다."
+      title="NVSwitch는 어느 두 장이든 같지만, PCIe는 두 장의 위치가 경로를 정한다"
+      description="socket 2개, switch 2개, switch당 4장은 그림을 위해 가정한 배치다. 파란 선이 두 GPU 사이의 경로다."
       ariaLabel="NVSwitch node와 PCIe node에서 두 GPU 사이 경로 비교"
       scenes={SCENES}
       render={(index) => {

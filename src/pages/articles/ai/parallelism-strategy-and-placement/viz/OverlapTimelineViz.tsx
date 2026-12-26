@@ -30,10 +30,10 @@ const CHUNKED: Block[] = [
 ];
 
 const SCENES = [
-  { label: "겹치지 않으면", summary: "계산 → 통신 → 계산", note: "계산 줄과 통신 줄이 번갈아 쓰입니다. 통신하는 동안 다음 계산이 기다립니다. 칸 길이는 가정입니다.", kind: "whole" },
-  { label: "왜 그냥은 못 겹치나", summary: "결과 → 다음 입력", note: "all-reduce 결과가 바로 다음 layer의 입력이라, 그 layer의 GEMM은 통신이 끝나기 전에 시작할 수 없습니다.", kind: "dep" },
-  { label: "chunk로 자르면", summary: "앞 통신 ∥ 뒤 GEMM", note: "GEMM을 잘라 앞 chunk의 all-reduce를 뒤 chunk의 GEMM과 같은 시간대에 돌립니다. 겹친 칸만큼 step이 짧아집니다. 칸 길이는 가정입니다.", kind: "chunk" },
-  { label: "decode에서는 α가 다시 붙습니다", summary: "7 μs → (5+1) × 2 = 12 μs", note: "1 MB all-reduce 7 μs 중 5 μs가 고정 latency라, 두 chunk로 잘라도(가정) chunk마다 α가 붙습니다. 그래서 decode는 placement가 먼저이고, overlap은 prefill처럼 byte 항이 큰 곳에서 효과가 큽니다.", kind: "alpha" },
+  { label: "겹치지 않으면", summary: "계산 → 통신 → 계산", note: "계산 줄과 통신 줄이 번갈아 쓰이고, 통신하는 동안 다음 계산은 기다린다. 칸 길이는 가정이다.", kind: "whole" },
+  { label: "왜 그냥은 못 겹치나", summary: "결과 → 다음 입력", note: "all-reduce 결과가 곧바로 다음 layer의 입력이라, 그 layer의 GEMM은 통신이 끝나기 전에 시작할 수 없다.", kind: "dep" },
+  { label: "chunk로 자르면", summary: "앞 통신 ∥ 뒤 GEMM", note: "GEMM을 잘라 앞 chunk의 all-reduce를 뒤 chunk의 GEMM과 같은 시간대에 돌린다. 겹친 칸만큼 step이 짧아진다. 칸 길이는 가정이다.", kind: "chunk" },
+  { label: "decode에서는 α가 다시 붙는다", summary: "7 μs → (5+1) × 2 = 12 μs", note: "1 MB all-reduce 7 μs 가운데 5 μs가 고정 latency라서, 두 chunk로 잘라도(가정) chunk마다 α가 붙는다. 그래서 decode에서는 placement가 먼저이고, overlap은 prefill처럼 byte 항이 큰 곳에서 효과가 크다.", kind: "alpha" },
 ] as const;
 
 function Timeline({ blocks, showDep = false }: { blocks: readonly Block[]; showDep?: boolean }) {
@@ -88,8 +88,8 @@ export default function OverlapTimelineViz() {
   return (
     <SceneShell
       eyebrow="Communication–compute overlap"
-      title="통신을 계산 뒤에 숨기려면 의존성부터 잘라야 합니다"
-      description="GEMM은 layer의 행렬 곱셈입니다. 위 줄이 계산, 아래 줄이 통신이고 왼쪽에서 오른쪽으로 시간이 흐릅니다."
+      title="통신을 계산 뒤에 숨기려면 의존성부터 잘라야 한다"
+      description="GEMM은 layer의 행렬 곱셈이다. 위 줄이 계산, 아래 줄이 통신이며 시간은 왼쪽에서 오른쪽으로 흐른다."
       ariaLabel="겹치지 않은 시간표, 의존성, chunk로 자른 시간표, 고정 latency의 재발생"
       scenes={SCENES}
       render={(index) => {

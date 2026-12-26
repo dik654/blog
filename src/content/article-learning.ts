@@ -61428,65 +61428,65 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/hw-network": {
     coreIdea:
-      "서버 interconnect는 가장 큰 port 숫자를 고르는 일이 아닙니다. GPU memory에서 NVLink·PCIe·HCA·network fabric을 거쳐 remote GPU까지의 path를 workload endpoint·message·동시성·failure state로 고정하고, raw rate와 payload goodput, latency와 bandwidth, collective 완료 시간을 서로 다른 측정 경계로 연결해야 합니다.",
+      "서버 interconnect를 고르는 일은 가장 큰 port 숫자를 고르는 일이 아니다. GPU memory에서 NVLink·PCIe·HCA·network fabric을 거쳐 remote GPU까지 가는 path는 workload endpoint·message·동시성·failure state로 고정하고, raw rate와 payload goodput, latency와 bandwidth, collective 완료 시간은 서로 다른 측정 경계로 연결해야 한다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
-        role: "Gb/s와 GB/s를 8배 단위 관계로 바꾸고 payload byte와 wire bit를 구분합니다.",
+        role: "Gb/s와 GB/s를 8배 단위 관계로 바꾸고 payload byte와 wire bit를 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "pcie-transaction-bandwidth-latency",
-        role: "Lane GT/s·width·encoding의 raw byte/s와 payload goodput·small-transfer latency를 분리합니다.",
+        role: "Lane GT/s·width·encoding의 raw byte/s와 payload goodput·small-transfer latency를 분리한다.",
       },
       {
         id: "pcie-topology-peer-path",
-        role: "GPU·NIC pair의 switch·root complex·NUMA·ACS/IOMMU 경로를 inventory로 고정합니다.",
+        role: "GPU·NIC pair의 switch·root complex·NUMA·ACS/IOMMU 경로를 inventory로 고정한다.",
       },
       {
         id: "nvlink-device-fabric-boundary",
-        role: "Node-local NVLink/NVSwitch path와 node-external HCA·network path를 구분합니다.",
+        role: "Node-local NVLink/NVSwitch path와 node-external HCA·network path를 구분한다.",
       },
       {
         id: "network-workload-traffic-matrix",
-        role: "구매 전에 누가 누구에게 어떤 traffic을 동시에 보내는지 측정 계약으로 만듭니다.",
+        role: "구매 전에 누가 누구에게 어떤 traffic을 동시에 보내는지 측정 계약으로 만든다.",
       },
       {
         id: "line-rate-goodput-boundary",
-        role: "Port의 광고 속도와 실제 완료한 payload 전송률을 분리합니다.",
+        role: "Port의 광고 속도와 실제 완료한 payload 전송률을 분리한다.",
       },
       {
         id: "ethernet-link-compatibility-chain",
-        role: "MAC rate부터 lane·PHY·FEC·module·media까지 양 끝 호환성을 확인합니다.",
+        role: "MAC rate부터 lane·PHY·FEC·module·media까지 양 끝 호환성을 확인한다.",
       },
       {
         id: "fabric-oversubscription-failure-state",
-        role: "Host-facing과 active uplink capacity를 정상·장애 상태로 나누어 검산합니다.",
+        role: "Host-facing과 active uplink capacity를 정상·장애 상태로 나누어 검산한다.",
       },
       {
         id: "rdma-control-data-path",
-        role: "Host가 맡는 setup·completion과 NIC가 맡는 payload DMA를 구분합니다.",
+        role: "Host가 맡는 setup·completion과 NIC가 맡는 payload DMA를 구분한다.",
       },
       {
         id: "rdma-memory-registration-capability",
-        role: "DMA 가능한 memory range·key·권한·lifetime을 하나의 capability로 관리합니다.",
+        role: "DMA 가능한 memory range·key·권한·lifetime을 하나의 capability로 관리한다.",
       },
       {
         id: "roce-v2-gid-routing",
-        role: "Netdev IP에서 만들어진 GID와 remote address가 QP path를 정하는 과정을 설명합니다.",
+        role: "Netdev IP에서 만들어진 GID와 remote address가 QP path를 정하는 과정을 설명한다.",
       },
       {
         id: "gpudirect-rdma-topology",
-        role: "GPU memory와 NIC의 direct DMA가 PCIe·driver 조건에 의존함을 확인합니다.",
+        role: "GPU memory와 NIC의 direct DMA가 PCIe·driver 조건에 달려 있음을 확인한다.",
       },
       {
         id: "collective-rank-semantics",
-        role: "Rank placement·operation·count·datatype이 collective data movement를 정하는 경계를 사용합니다.",
+        role: "Rank placement·operation·count·datatype이 collective data movement를 정하는 경계를 사용한다.",
       },
       {
         id: "nccl-algbw-busbw-boundary",
-        role: "Operation time·algbw·busbw와 실제 wire counter를 같은 값으로 오해하지 않게 합니다.",
+        role: "Operation time·algbw·busbw와 실제 wire counter를 같은 값으로 오해하지 않게 한다.",
       },
     ].filter(({ id }) =>
       [
@@ -61501,131 +61501,131 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pcie-transaction-bandwidth-latency",
         sectionId: "pcie-transaction-bandwidth-latency",
         intuition:
-          "도로의 lane별 신호 속도와 차선 수로 raw 상한을 구한 뒤, 실제 짐의 header·출발 준비·공유 구간을 제외해 payload 완료 시간을 재는 것과 같습니다.",
+          "도로의 lane별 신호 속도와 차선 수로 raw 상한을 구한 뒤, 실제 짐에서 header·출발 준비·공유 구간을 빼고 payload 완료 시간을 재는 것과 같다.",
         workedExample:
-          "PCIe 5.0 x16은 32GT/s×16×128/130÷8≈63GB/s 한 방향 raw 상한이지만 TLP overhead와 DMA setup 때문에 큰 복사 goodput은 더 낮고 작은 복사는 latency가 지배할 수 있습니다.",
+          "PCIe 5.0 x16은 32GT/s×16×128/130÷8≈63GB/s가 한 방향 raw 상한이다. 다만 TLP overhead와 DMA setup 때문에 큰 복사의 goodput은 이보다 낮고, 작은 복사는 latency가 지배할 수 있다.",
         boundary:
-          "양방향 duplex 합, raw data rate와 application payload, negotiated x16 표기와 실제 topology contention을 섞으면 안 됩니다.",
+          "양방향 duplex 합, raw data rate와 application payload, negotiated x16 표기와 실제 topology contention을 섞으면 안 된다.",
       },
       {
         id: "pcie-topology-peer-path",
         sectionId: "pcie-topology-peer-path",
         intuition:
-          "두 방이 같은 복도에 있는지 다른 건물의 다리를 건너야 하는지에 따라 같은 문 폭이어도 이동 경로가 달라지는 것과 같습니다.",
+          "두 방이 같은 복도에 있는지 다른 건물로 다리를 건너야 하는지에 따라, 문 폭이 같아도 이동 경로가 달라지는 것과 같다.",
         workedExample:
-          "GPU0–HCA0가 같은 PCIe switch/root에 있고 GPU0–HCA1이 remote socket root 아래라면 pair별 P2P capability와 bandwidth·latency를 따로 측정합니다.",
+          "GPU0–HCA0가 같은 PCIe switch/root에 있고 GPU0–HCA1이 remote socket root 아래라면 pair별 P2P capability와 bandwidth·latency를 따로 측정한다.",
         boundary:
-          "같은 root 표기만으로 direct peer path가 보장되지 않으며 ACS·IOMMU·virtualization·driver policy가 routing을 제한할 수 있습니다.",
+          "같은 root라는 표기만으로는 direct peer path가 보장되지 않으며 ACS·IOMMU·virtualization·driver policy가 routing을 제한할 수 있다.",
       },
       {
         id: "nvlink-device-fabric-boundary",
         sectionId: "nvlink-device-fabric-boundary",
         intuition:
-          "건물 안 전용 연결 통로가 있어도 다른 건물로 나가는 순간 다시 출입구와 외부 도로를 거쳐야 하는 경계입니다.",
+          "건물 안에 전용 연결 통로가 있어도 다른 건물로 나가는 순간 출입구와 외부 도로를 다시 거쳐야 하는 경계다.",
         workedExample:
-          "Node-local GPU pair는 NVLink/NVSwitch를 쓸 수 있지만 remote node all-reduce는 source GPU에서 HCA까지의 PCIe/GDR와 외부 fabric을 연속해 사용합니다.",
+          "Node-local GPU pair는 NVLink/NVSwitch를 쓸 수 있지만, remote node all-reduce는 source GPU에서 HCA까지의 PCIe/GDR와 외부 fabric을 이어서 쓴다.",
         boundary:
-          "NVLink 이름만으로 모든 GPU pair의 연결·aggregate bandwidth·automatic routing을 보장하지 않으며 제품 세대와 system topology를 확인해야 합니다.",
+          "NVLink라는 이름만으로 모든 GPU pair의 연결·aggregate bandwidth·automatic routing이 보장되지는 않으므로 제품 세대와 system topology를 확인해야 한다.",
       },
       {
         id: "network-workload-traffic-matrix",
         sectionId: "workload-contract",
         intuition:
-          "도로를 넓히기 전에 어느 출발지의 차가 어느 목적지로 같은 시간에 몰리는지 그리는 표와 같습니다.",
+          "도로를 넓히기 전에 어느 출발지의 차가 어느 목적지로 같은 시간에 몰리는지 그려 보는 표와 같다.",
         workedExample:
-          "8 GPU rank가 parameter shard 4GB를 all-to-all로 교환한다면 rank pair·message size·동시 시작·iteration phase와 관리망 background traffic을 별도 행으로 기록합니다.",
+          "8 GPU rank가 parameter shard 4GB를 all-to-all로 교환한다면 rank pair·message size·동시 시작·iteration phase와 관리망 background traffic을 별도 행으로 기록한다.",
         boundary:
-          "평균 tx/rx byte만으로 burst·barrier·incast를 알 수 없고, synthetic traffic matrix가 실제 model phase를 대신한다는 보장도 없습니다.",
+          "평균 tx/rx byte만으로는 burst·barrier·incast를 알 수 없고, synthetic traffic matrix가 실제 model phase를 대신한다는 보장도 없다.",
       },
       {
         id: "line-rate-goodput-boundary",
         sectionId: "goodput-boundary",
         intuition:
-          "도로 제한 속도와 출발지의 짐이 목적지에 실제로 도착한 시간당 양을 구분하는 것과 같습니다.",
+          "도로 제한 속도와, 출발지의 짐이 목적지에 실제로 도착한 시간당 양을 구분하는 것과 같다.",
         workedExample:
-          "800Gb/s line rate는 decimal 단위에서 100GB/s 상한이지만 80GB payload가 1.1초에 완료되면 goodput은 약 72.7GB/s입니다.",
+          "800Gb/s line rate는 decimal 단위로 100GB/s 상한이지만, 80GB payload가 1.1초에 완료되면 goodput은 약 72.7GB/s다.",
         boundary:
-          "단방향 port 상한과 양방향 합, 한 flow와 16-link aggregate, GB와 GiB를 섞으면 비율이 그럴듯해도 의미가 없습니다.",
+          "단방향 port 상한과 양방향 합, 한 flow와 16-link aggregate, GB와 GiB를 섞으면 비율이 그럴듯해 보여도 의미가 없다.",
       },
       {
         id: "ethernet-link-compatibility-chain",
         sectionId: "ethernet-link-contract",
         intuition:
-          "플러그 모양 하나가 같아도 전압·신호·배선 규칙이 모두 맞아야 연결되는 것처럼 Ethernet link도 여러 계층의 합의가 필요합니다.",
+          "플러그 모양이 같아도 전압·신호·배선 규칙이 모두 맞아야 연결되는 것처럼, Ethernet link도 여러 계층의 합의가 필요하다.",
         workedExample:
-          "OSFP cage와 800G 표기가 같더라도 한쪽이 2×400G breakout lane mapping과 요구 FEC를 지원하지 않으면 두 logical endpoint가 올라오지 않습니다.",
+          "OSFP cage와 800G 표기가 같아도 한쪽이 2×400G breakout lane mapping과 요구 FEC를 지원하지 않으면 두 logical endpoint가 올라오지 않는다.",
         boundary:
-          "Link up은 payload 무오류·지원되는 cable·충분한 optical margin·application goodput을 보장하지 않으므로 counter와 qualification을 별도로 확인합니다.",
+          "Link up은 payload 무오류·지원되는 cable·충분한 optical margin·application goodput을 보장하지 않으므로 counter와 qualification을 따로 확인한다.",
       },
       {
         id: "fabric-oversubscription-failure-state",
         sectionId: "fabric-oversubscription",
         intuition:
-          "여러 진입로의 폭 합보다 빠져나가는 도로가 좁으면 모두 동시에 최대 속도로 나갈 수 없으며, 출구 하나가 닫히면 비율이 더 나빠집니다.",
+          "여러 진입로의 폭을 합한 것보다 빠져나가는 도로가 좁으면 모두가 동시에 최대 속도로 나갈 수 없고, 출구 하나가 닫히면 비율은 더 나빠진다.",
         workedExample:
-          "Host-facing 8×100G와 uplink 4×200G는 정상 1:1이지만 uplink 하나가 빠지면 800/600=1.33:1이 됩니다.",
+          "Host-facing 8×100G와 uplink 4×200G는 정상일 때 1:1이지만, uplink 하나가 빠지면 800/600=1.33:1이 된다.",
         boundary:
-          "이 비율은 aggregate capacity 상한이며 ECMP hash 불균형·traffic locality·packet overhead·queue와 실제 flow completion을 자동으로 예측하지 않습니다.",
+          "이 비율은 aggregate capacity의 상한일 뿐이며 ECMP hash 불균형·traffic locality·packet overhead·queue와 실제 flow completion까지 저절로 예측해 주지 않는다.",
       },
       {
         id: "rdma-control-data-path",
         sectionId: "rdma-control-data-path",
         intuition:
-          "사람이 배송 주소·권한·작업표를 준비하되, 반복되는 무거운 짐 이동은 전용 장비가 처리하는 분업입니다.",
+          "배송 주소·권한·작업표는 사람이 준비하고, 반복되는 무거운 짐 옮기기는 전용 장비가 맡는 분업이다.",
         workedExample:
-          "CPU가 memory를 등록하고 send work request를 queue에 넣으면 NIC가 DMA·transport를 수행하고 completion queue에 결과를 남겨 CPU가 완료·오류를 처리합니다.",
+          "CPU가 memory를 등록하고 send work request를 queue에 넣으면 NIC가 DMA·transport를 수행하고 completion queue에 결과를 남기며, CPU는 그 완료·오류를 처리한다.",
         boundary:
-          "RDMA는 CPU·kernel·copy를 완전히 제거하지 않으며 작은 message·registration miss·polling·retry에서는 control 비용이 지배할 수 있습니다.",
+          "RDMA가 CPU·kernel·copy를 완전히 없애지는 않으며, 작은 message·registration miss·polling·retry에서는 control 비용이 지배할 수 있다.",
       },
       {
         id: "rdma-memory-registration-capability",
         sectionId: "rdma-memory-registration",
         intuition:
-          "NIC에 전체 process memory 열쇠를 주는 대신 특정 서랍의 범위·동작·유효 기간만 담은 출입증을 발급합니다.",
+          "NIC에 process memory 전체의 열쇠를 주지 않고, 특정 서랍의 범위·동작·유효 기간만 담은 출입증을 발급한다.",
         workedExample:
-          "1GB buffer를 remote write 가능하게 등록해 rkey를 peer에 전달하고 transfer 종료·QP teardown 뒤에는 peer가 재사용하지 못하도록 key와 buffer lifetime을 함께 끝냅니다.",
+          "1GB buffer를 remote write 가능하게 등록해 rkey를 peer에 전달했다면, transfer 종료·QP teardown 뒤에는 peer가 재사용하지 못하도록 key와 buffer lifetime을 함께 끝낸다.",
         boundary:
-          "Registration cache는 pin/map 비용을 줄이지만 stale key·과도한 pinned memory·buffer reuse race를 만들 수 있고 encryption이나 application authorization을 대신하지 않습니다.",
+          "Registration cache는 pin/map 비용을 줄이지만 stale key·과도한 pinned memory·buffer reuse race를 만들 수 있고, encryption이나 application authorization을 대신하지 않는다.",
       },
       {
         id: "roce-v2-gid-routing",
         sectionId: "roce-gid-routing",
         intuition:
-          "한 컴퓨터에 여러 출구 주소가 있을 때 목적지와 연결된 출구의 주소표 항목을 골라 QP에 넣는 과정입니다.",
+          "한 컴퓨터에 출구 주소가 여럿일 때, 목적지와 이어진 출구의 주소표 항목을 골라 QP에 넣는 과정이다.",
         workedExample:
-          "10.112.1.1/30 netdev와 10.123.1.1/30 netdev가 함께 있을 때 remote 10.112.1.2에는 첫 주소의 IPv4-mapped RoCE v2 GID index를 선택합니다.",
+          "10.112.1.1/30 netdev와 10.123.1.1/30 netdev가 함께 있으면, remote 10.112.1.2에는 첫 주소의 IPv4-mapped RoCE v2 GID index를 고른다.",
         boundary:
-          "같은 subnet 판정은 direct-link의 필요한 조건이지만 동일 prefix가 여러 cable을 덮거나 route·VLAN·RoCE type이 다르면 올바른 path를 유일하게 보장하지 않습니다.",
+          "같은 subnet인지는 direct-link의 필요 조건일 뿐이다. 동일 prefix가 여러 cable을 덮거나 route·VLAN·RoCE type이 다르면 올바른 path가 하나로 보장되지 않는다.",
       },
       {
         id: "gpudirect-rdma-topology",
         sectionId: "gpudirect-topology",
         intuition:
-          "GPU와 NIC가 가까이 보인다는 말이 아니라 둘 사이의 PCIe 다리와 platform 정책이 direct DMA를 허용하는지 확인하는 것입니다.",
+          "GPU와 NIC가 가까워 보인다는 말이 아니라, 둘 사이의 PCIe 다리와 platform 정책이 direct DMA를 허용하는지 확인한다는 뜻이다.",
         workedExample:
-          "GPU0과 같은 PCIe root에 있는 HCA0 경로와 다른 socket의 HCA1 경로를 topology에서 찾고 GDR on/off pair test와 실제 collective 시간을 비교합니다.",
+          "GPU0과 같은 PCIe root에 있는 HCA0 경로와 다른 socket의 HCA1 경로를 topology에서 찾고, GDR on/off pair test와 실제 collective 시간을 비교한다.",
         boundary:
-          "GDR support가 있다고 항상 더 빠르지 않으며 작은 message·멀리 있는 NIC·IOMMU/ACS·NUMA·registration 조건에 따라 host-staged path가 경쟁력이 있을 수 있습니다.",
+          "GDR를 지원한다고 늘 더 빠른 것은 아니며, 작은 message·멀리 있는 NIC·IOMMU/ACS·NUMA·registration 조건에 따라 host-staged path가 경쟁력이 있을 수 있다.",
       },
       {
         id: "collective-rank-semantics",
         sectionId: "collective-rank-semantics",
         intuition:
-          "여러 사람이 같은 규칙·자료형·길이로 동시에 참여해야 한 번의 공동 작업이 완성되는 통신 계약입니다.",
+          "여러 사람이 같은 규칙·자료형·길이로 동시에 참여해야 공동 작업 하나가 완성되는 통신 계약이다.",
         workedExample:
-          "16 ranks의 all-reduce는 각 rank의 N-value input을 reduce해 모든 rank에 동일한 N-value output을 남기며 rank-to-GPU mapping이 실제 path를 바꿉니다.",
+          "16 ranks의 all-reduce는 각 rank의 N-value input을 reduce해 모든 rank에 똑같은 N-value output을 남기며, rank-to-GPU mapping에 따라 실제 path가 달라진다.",
         boundary:
-          "한 rank의 count·datatype·call order가 다르면 hang·crash·data corruption이 가능하고, all-gather·all-to-all은 같은 fabric에서도 traffic pattern이 다릅니다.",
+          "한 rank의 count·datatype·call order가 다르면 hang·crash·data corruption이 생길 수 있고, all-gather·all-to-all은 같은 fabric에서도 traffic pattern이 다르다.",
       },
       {
         id: "nccl-algbw-busbw-boundary",
         sectionId: "nccl-bandwidth-boundary",
         intuition:
-          "일이 끝난 속도와 그 일을 flat network로 수행할 때 필요한 통신량을 환산한 비교 숫자를 분리합니다.",
+          "일이 끝난 속도와, 그 일을 flat network로 할 때 필요한 통신량을 환산한 비교 숫자를 분리한다.",
         workedExample:
-          "16-rank all-reduce가 S/t=400GB/s이면 nccl-tests busbw는 400×30/16=750GB/s이지만 wire에서 정확히 750GB/s payload를 봤다는 뜻은 아닙니다.",
+          "16-rank all-reduce가 S/t=400GB/s이면 nccl-tests busbw는 400×30/16=750GB/s지만, wire에서 정확히 750GB/s의 payload를 봤다는 뜻은 아니다.",
         boundary:
-          "Busbw correction은 point-to-point accounting이며 NVLS·offload·계층형 algorithm에서는 실제 hardware bottleneck counter와 달라질 수 있습니다.",
+          "Busbw correction은 point-to-point accounting이어서 NVLS·offload·계층형 algorithm에서는 실제 hardware bottleneck counter와 다를 수 있다.",
       },
     ].filter(({ id }) =>
       [
@@ -61696,7 +61696,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PCIe 5.0 x16의 한 방향 raw 상한과 800Gb/s link의 byte/s 상한을 계산하고, 80GB network payload가 1.1초에 완료됐을 때 goodput 비율을 구하라.",
+          "PCIe 5.0 x16의 한 방향 raw 상한과 800Gb/s link의 byte/s 상한은 각각 얼마이고, 80GB network payload가 1.1초에 완료됐다면 goodput 비율은 얼마일까?",
         answerChecklist: [
           "PCIe 약 63GB/s",
           "32GT/s×16×128/130÷8",
@@ -61716,7 +61716,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Parameter-server incast와 all-to-all training을 source·destination·message·concurrency·phase 열의 traffic matrix로 각각 작성하고 필요한 tail metric을 정하라.",
+          "Parameter-server incast와 all-to-all training을 source·destination·message·concurrency·phase 열의 traffic matrix로 각각 쓰면 어떤 모습이고, 어떤 tail metric이 필요할까?",
         answerChecklist: [
           "endpoints",
           "fan-in vs all pairs",
@@ -61731,7 +61731,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "OSFP 800G cage 두 개만 같을 때 link 호환을 확정할 수 없는 이유를 compatibility chain 순서로 설명하라.",
+          "OSFP 800G cage 두 개가 같다는 것만으로 link 호환을 확정할 수 없는 이유는 무엇일까? compatibility chain 순서로 설명해 보자.",
         answerChecklist: [
           "MAC rate",
           "lane grouping",
@@ -61747,7 +61747,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Host 8×100G, uplink 4×200G leaf의 정상 oversubscription과 uplink 하나 failure 시 비율을 계산하라.",
+          "Host 8×100G, uplink 4×200G인 leaf의 정상 oversubscription과, uplink 하나가 failure일 때의 비율은 각각 얼마일까?",
         answerChecklist: [
           "800/800=1",
           "800/600=1.33",
@@ -61761,7 +61761,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "RDMA write 한 번에서 CPU·NIC·memory가 맡는 control/data/completion 작업을 시간 순서로 나누라.",
+          "RDMA write 한 번에서 CPU·NIC·memory가 맡는 control/data/completion 작업은 시간 순서로 어떻게 나뉠까?",
         answerChecklist: [
           "register",
           "QP/work request",
@@ -61779,7 +61779,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Registration cache가 성능을 높이는 이유와 stale rkey·buffer reuse·pinned-memory 문제를 막는 lifetime 계약을 설계하라.",
+          "Registration cache는 왜 성능을 높일까? stale rkey·buffer reuse·pinned-memory 문제를 막는 lifetime 계약도 설계해 보자.",
         answerChecklist: [
           "pin/map amortization",
           "range/access",
@@ -61795,7 +61795,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "10.112.1.1/30과 10.123.1.1/30 중 remote 10.112.1.2에 맞는 local GID를 subnet mask 식으로 선택하라.",
+          "10.112.1.1/30과 10.123.1.1/30 가운데 remote 10.112.1.2에 맞는 local GID는 어느 쪽일까? subnet mask 식으로 골라 보자.",
         answerChecklist: [
           "/30 mask",
           "network prefix equality",
@@ -61809,7 +61809,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "8-GPU node에서 NVLink/NVSwitch와 PCIe root를 구분하고 GPU별 HCA affinity를 검증하는 GDR on/off 실험과 topology·counter ledger를 설계하라.",
+          "8-GPU node에서 NVLink/NVSwitch와 PCIe root는 어떻게 구분할까? GPU별 HCA affinity를 검증하는 GDR on/off 실험과 topology·counter ledger도 설계해 보자.",
         answerChecklist: [
           "NVLink/NVSwitch pair",
           "PCIe root",
@@ -61831,7 +61831,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "16-rank all-reduce에서 node-local NVLink path와 node-external network path를 구분하고 algbw=400GB/s일 때 busbw를 계산해 두 수의 해석 차이를 설명하라.",
+          "16-rank all-reduce에서 node-local NVLink path와 node-external network path는 어떻게 갈리고, algbw=400GB/s이면 busbw는 얼마일까? 두 수는 해석이 어떻게 다를까?",
         answerChecklist: [
           "factor 1.875",
           "750GB/s",
@@ -61850,7 +61850,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Socket Ethernet·RoCE v2·InfiniBand를 같은 model workload에서 공정 비교하는 acceptance ledger를 작성하라.",
+          "Socket Ethernet·RoCE v2·InfiniBand를 같은 model workload에서 공정하게 비교하는 acceptance ledger는 어떻게 쓸까?",
         answerChecklist: [
           "same rank placement",
           "same message",
@@ -61875,7 +61875,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Traffic matrix의 source·destination·message size·concurrency·phase 열을 정의하라.",
+            "Traffic matrix의 source·destination·message size·concurrency·phase 열은 각각 어떻게 정의할까?",
           answerChecklist: [
             "source",
             "destination",
@@ -61890,7 +61890,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "800Gb/s line rate를 GB/s로 바꾸고 80GB가 1.1초에 끝났을 때 goodput을 계산하라.",
+            "800Gb/s line rate는 몇 GB/s이고, 80GB가 1.1초에 끝났다면 goodput은 얼마일까?",
           answerChecklist: [
             "divide by 8",
             "100GB/s",
@@ -61904,7 +61904,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Line rate·wire throughput·payload goodput을 서로 다른 측정 경계로 설명하라.",
+            "Line rate·wire throughput·payload goodput은 측정 경계가 어떻게 다를까?",
           answerChecklist: [
             "physical MAC",
             "headers FEC",
@@ -61918,7 +61918,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "OSFP 800G 표기만으로 link 호환을 확정할 수 없는 이유를 chain 순서로 설명하라.",
+            "OSFP 800G 표기만으로 link 호환을 확정할 수 없는 이유는 무엇일까? chain 순서로 설명해 보자.",
           answerChecklist: [
             "MAC rate",
             "lane grouping",
@@ -61933,7 +61933,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Host 8×100G와 uplink 4×200G의 정상 oversubscription을 계산하라.",
+            "Host 8×100G와 uplink 4×200G의 정상 oversubscription은 얼마일까?",
           answerChecklist: [
             "800 host",
             "800 uplink",
@@ -61947,7 +61947,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Uplink 하나가 실패했을 때 위 fabric의 oversubscription을 다시 계산하라.",
+            "Uplink 하나가 실패하면 위 fabric의 oversubscription은 얼마가 될까?",
           answerChecklist: [
             "600 active uplink",
             "800 divided by 600",
@@ -61961,7 +61961,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "Parameter-server incast와 all-to-all을 서로 다른 traffic matrix로 작성하라.",
+            "Parameter-server incast와 all-to-all은 traffic matrix가 어떻게 다를까? 각각 써 보자.",
           answerChecklist: [
             "fan in",
             "all pairs",
@@ -61976,7 +61976,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "Link-up은 성공하지만 payload goodput이 낮은 반례와 필요한 counter를 설계하라.",
+            "Link-up은 성공했는데 payload goodput이 낮은 반례는 어떤 것이고, 어떤 counter가 필요할까?",
           answerChecklist: [
             "FEC CRC",
             "drop queue",
@@ -61994,7 +61994,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "ECMP hash 불균형 때문에 1:1 fabric에서 특정 flow만 느린 반례를 설명하라.",
+            "1:1 fabric인데 ECMP hash 불균형 때문에 특정 flow만 느려지는 반례는 어떤 모습일까?",
           answerChecklist: [
             "aggregate one to one",
             "hash collision",
@@ -62012,7 +62012,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "관리·bulk·GPU burst traffic의 SLO와 격리·failure acceptance ledger를 작성하라.",
+            "관리·bulk·GPU burst traffic의 SLO와 격리·failure acceptance ledger는 어떻게 쓸까?",
           answerChecklist: [
             "traffic class",
             "latency vs throughput",
@@ -62043,7 +62043,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Raw lane rate·encoding과 PCIe protocol의 architecture 경계",
         notClaim:
-          "특정 GPU–NIC pair의 payload goodput·P2P 가능성·latency를 보장하지 않음",
+          "특정 GPU–NIC pair의 payload goodput·P2P 가능성·latency를 보장하지 않는다",
         sectionId: "paper-pcie-base",
       },
       {
@@ -62057,7 +62057,7 @@ export const ARTICLE_LEARNING: Readonly<
           "명시된 NVIDIA GPU·NVLink generation·NVSwitch system topology",
         evidenceScope: "NVLink/NVSwitch의 제품별 연결 범위와 aggregate 사양",
         notClaim:
-          "모든 GPU pair·CUDA operation이 자동으로 같은 bandwidth를 사용하거나 node-external network를 대체한다는 뜻은 아님",
+          "모든 GPU pair·CUDA operation이 자동으로 같은 bandwidth를 쓰거나 node-external network를 대체한다는 뜻은 아니다",
         sectionId: "paper-nvlink-fabric",
       },
       {
@@ -62071,7 +62071,7 @@ export const ARTICLE_LEARNING: Readonly<
           "구매하려는 제품이 명시한 IEEE amendment·lane·PHY·media·FEC 조합과 해당 표준 revision을 확인",
         evidenceScope: "Ethernet 표준 project·rate·PHY의 존재와 표준화 상태",
         notClaim:
-          "같은 Ethernet 또는 port speed 표기만으로 두 제품·cable의 상호운용성과 application goodput이 보장된다는 뜻은 아님",
+          "같은 Ethernet 또는 port speed 표기만으로 두 제품·cable의 상호운용성과 application goodput이 보장된다는 뜻은 아니다",
         sectionId: "paper-ethernet-8023",
       },
       {
@@ -62086,7 +62086,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "NVIDIA stack에서 IP address와 GID entry·RoCE type·QP path의 관계",
         notClaim:
-          "RoCE v2가 별도 congestion·buffer·routing 검증 없이 loss·tail latency를 자동으로 해결한다는 뜻은 아님",
+          "RoCE v2가 별도 congestion·buffer·routing 검증 없이 loss·tail latency를 저절로 해결한다는 뜻은 아니다",
         sectionId: "paper-roce-gid",
       },
       {
@@ -62101,7 +62101,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "GPUDirect RDMA가 제공하는 direct peer data path와 platform integration 경계",
         notClaim:
-          "지원 표시만으로 모든 GPU–NIC pair와 message size에서 host-staged path보다 빠르다는 뜻은 아님",
+          "지원 표시만으로 모든 GPU–NIC pair와 message size에서 host-staged path보다 빠르다는 뜻은 아니다",
         sectionId: "paper-gpudirect-rdma",
       },
       {
@@ -62116,7 +62116,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "InfiniBand가 표준 switched fabric이며 제공하는 architecture-level 역할",
         notClaim:
-          "모든 workload에서 RoCE나 socket Ethernet보다 빠르거나 운영 비용이 낮다는 뜻은 아님",
+          "모든 workload에서 RoCE나 socket Ethernet보다 빠르거나 운영 비용이 낮다는 뜻은 아니다",
         sectionId: "paper-infiniband-fabric",
       },
       {
@@ -62130,7 +62130,7 @@ export const ARTICLE_LEARNING: Readonly<
           "문서의 flat point-to-point transfer accounting, 동일 nccl-tests revision·rank·message·operation 조건",
         evidenceScope: "nccl-tests가 출력하는 algbw와 busbw 계산·해석 경계",
         notClaim:
-          "Busbw가 offload·hierarchical algorithm의 실제 wire traffic이나 application end-to-end throughput과 항상 같다는 뜻은 아님",
+          "Busbw가 offload·hierarchical algorithm의 실제 wire traffic이나 application end-to-end throughput과 늘 같다는 뜻은 아니다",
         sectionId: "paper-nccl-tests-performance",
       },
     ].filter((_, index) => index === 2 || index === 5),
@@ -62138,22 +62138,22 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/gpu-interconnects": {
     entryLevel: true,
     entryNote:
-      "PCIe·NVLink를 안다고 가정하지 않습니다. GPU buffer 한 개가 peer 또는 HCA까지 이동하는 경로를 device·link·switch·root 단위로 나눕니다.",
+      "PCIe·NVLink를 안다고 가정하지 않는다. GPU buffer 한 개가 peer 또는 HCA까지 가는 경로를 device·link·switch·root 단위로 나눈다.",
     coreIdea:
-      "GPU interconnect 성능은 제품 이름의 peak 합이 아니라 실제 GPU·NIC pair가 지나는 PCIe/NVLink topology의 가장 좁고 공유되는 구간, payload size와 latency에서 결정됩니다.",
+      "GPU interconnect 성능은 제품 이름의 peak를 더한 값이 아니라, 실제 GPU·NIC pair가 지나는 PCIe/NVLink topology의 가장 좁고 공유되는 구간과 payload size, latency에서 결정된다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pcie-transaction-bandwidth-latency",
-        role: "Lane raw rate와 transaction payload·small-transfer latency를 분리합니다.",
+        role: "Lane raw rate를 transaction payload·small-transfer latency와 분리한다.",
       },
       {
         id: "pcie-topology-peer-path",
-        role: "Switch·root complex·NUMA·ACS/IOMMU를 pair path로 기록합니다.",
+        role: "Switch·root complex·NUMA·ACS/IOMMU를 pair path로 기록한다.",
       },
       {
         id: "nvlink-device-fabric-boundary",
-        role: "지원 GPU의 node-local interconnect와 외부 HCA path를 구분합니다.",
+        role: "지원 GPU의 node-local interconnect를 외부 HCA path와 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -62161,31 +62161,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pcie-transaction-bandwidth-latency",
         sectionId: "pcie-transaction-bandwidth-latency",
         intuition:
-          "차선별 신호 속도와 차선 수로 도로 상한을 구한 뒤 실제 화물 완료량을 따로 재는 것과 같습니다.",
+          "차선별 신호 속도와 차선 수로 도로 상한을 구한 뒤, 실제 화물 완료량은 따로 재는 것과 같다.",
         workedExample:
-          "PCIe 5.0 x16은 약 63GB/s 한 방향 raw 상한이지만 작은 copy는 setup latency가 지배합니다.",
+          "PCIe 5.0 x16은 한 방향 raw 상한이 약 63GB/s지만, 작은 copy는 setup latency가 지배한다.",
         boundary:
-          "양방향 합·raw rate·payload goodput·small-transfer latency를 같은 숫자로 읽지 않습니다.",
+          "양방향 합·raw rate·payload goodput·small-transfer latency는 같은 숫자로 읽지 않는다.",
       },
       {
         id: "pcie-topology-peer-path",
         sectionId: "pcie-topology-peer-path",
         intuition:
-          "같은 문 폭이라도 같은 복도인지 다른 건물 다리를 건너는지에 따라 실제 이동이 달라집니다.",
+          "문 폭이 같아도 같은 복도인지, 다른 건물로 가는 다리를 건너는지에 따라 실제 이동은 달라진다.",
         workedExample:
-          "GPU0-HCA0 same root와 GPU0-HCA1 remote socket pair를 따로 측정합니다.",
+          "GPU0-HCA0 same root pair와 GPU0-HCA1 remote socket pair를 따로 측정한다.",
         boundary:
-          "x16 표기나 same root만으로 P2P 허용과 goodput을 보장하지 않습니다.",
+          "x16 표기나 same root라는 것만으로는 P2P 허용과 goodput이 보장되지 않는다.",
       },
       {
         id: "nvlink-device-fabric-boundary",
         sectionId: "nvlink-device-fabric-boundary",
         intuition:
-          "건물 안 전용 통로도 다른 건물로 나갈 때는 외부 출입구를 다시 거칩니다.",
+          "건물 안 전용 통로가 있어도 다른 건물로 나갈 때는 외부 출입구를 다시 거친다.",
         workedExample:
-          "Node-local GPU pair는 NVLink, remote all-reduce는 다시 HCA와 fabric을 사용합니다.",
+          "Node-local GPU pair는 NVLink를 쓰지만, remote all-reduce는 다시 HCA와 fabric을 쓴다.",
         boundary:
-          "NVLink 이름이 모든 GPU pair·operation·node-external path를 자동 대체하지 않습니다.",
+          "NVLink라는 이름이 모든 GPU pair·operation·node-external path를 자동으로 대체하지는 않는다.",
       },
     ],
     conceptStages: [
@@ -62208,7 +62208,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "PCIe 5.0 x16 한 방향 raw 상한을 계산하라.",
+        question: "PCIe 5.0 x16의 한 방향 raw 상한은 얼마일까? 계산해 보자.",
         answerChecklist: [
           "32GT/s",
           "16 lanes",
@@ -62221,7 +62221,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Raw PCIe rate와 large-copy goodput이 다른 이유를 설명하라.",
+        question: "Raw PCIe rate와 large-copy goodput은 왜 다를까?",
         answerChecklist: [
           "TLP DLLP",
           "flow control",
@@ -62235,7 +62235,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "작은 transfer가 peak bandwidth보다 latency에 묶이는 이유를 설명하라.",
+          "작은 transfer는 왜 peak bandwidth가 아니라 latency에 묶일까?",
         answerChecklist: [
           "fixed setup",
           "small payload",
@@ -62249,7 +62249,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPU-HCA pair inventory에 switch·root·NUMA를 왜 모두 기록하는가?",
+          "GPU-HCA pair inventory에 switch·root·NUMA를 모두 기록하는 까닭은 무엇일까?",
         answerChecklist: [
           "actual path",
           "shared segment",
@@ -62263,7 +62263,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "NVLink와 NVSwitch의 node-local 역할을 PCIe·network와 구분하라.",
+          "NVLink와 NVSwitch의 node-local 역할은 PCIe·network와 어떻게 다를까?",
         answerChecklist: [
           "supported peers",
           "local aggregate",
@@ -62277,7 +62277,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Remote GPU transfer의 GPU memory→HCA→fabric path를 순서대로 그리라.",
+          "Remote GPU transfer에서 GPU memory→HCA→fabric으로 이어지는 path를 순서대로 그려 보자.",
         answerChecklist: [
           "source buffer",
           "local link",
@@ -62295,7 +62295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "ACS·IOMMU가 direct peer route를 제한하는 반례와 control experiment를 설계하라.",
+          "ACS·IOMMU가 direct peer route를 제한하는 반례는 무엇일까? control experiment도 설계해 보자.",
         answerChecklist: [
           "redirect",
           "virtualization policy",
@@ -62310,7 +62310,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 x16 GPU-HCA 두 pair의 topology-aware benchmark ledger를 작성하라.",
+          "같은 x16인 GPU-HCA 두 pair를 topology-aware하게 비교하는 benchmark ledger를 작성해 보자.",
         answerChecklist: [
           "negotiated width",
           "switch root",
@@ -62329,7 +62329,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NVLink aggregate 사양을 remote all-reduce wire bandwidth로 오해한 계산을 교정하라.",
+          "NVLink aggregate 사양을 remote all-reduce의 wire bandwidth로 오해한 계산은 어떻게 바로잡을까?",
         answerChecklist: [
           "local only",
           "peer support",
@@ -62344,7 +62344,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Topology change 뒤 GPU-HCA affinity regression을 검출하는 release gate를 설계하라.",
+          "Topology가 바뀐 뒤 GPU-HCA affinity regression을 잡아내는 release gate를 설계해 보자.",
         answerChecklist: [
           "inventory diff",
           "pair matrix",
@@ -62365,26 +62365,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "PCI-SIG — PCI Express Base Specification",
         href: "https://pcisig.com/specifications",
         problem:
-          "Lane·transaction·link protocol을 vendor 간 상호 운용해야 합니다.",
+          "Lane·transaction·link protocol은 vendor가 달라도 상호 운용돼야 한다.",
         contribution:
-          "Generation signaling·width·transaction layer의 공식 경계를 제공합니다.",
+          "Generation signaling·width·transaction layer의 공식 경계를 제공한다.",
         assumptions:
-          "Target generation·negotiated width·spec revision을 고정합니다.",
-        evidenceScope: "Raw lane rate와 PCIe architecture입니다.",
+          "Target generation·negotiated width·spec revision을 고정한다.",
+        evidenceScope: "Raw lane rate와 PCIe architecture다.",
         notClaim:
-          "특정 pair의 P2P·payload goodput·latency를 보장하지 않습니다.",
+          "특정 pair의 P2P·payload goodput·latency까지 보장하지는 않는다.",
         sectionId: "paper-pcie-base",
       },
       {
         title: "NVIDIA NVLink and NVSwitch",
         href: "https://www.nvidia.com/en-us/data-center/nvlink/",
         problem:
-          "지원 GPU 사이 node-local peer connectivity를 제공해야 합니다.",
-        contribution: "제품 세대별 NVLink·NVSwitch 범위를 제시합니다.",
-        assumptions: "명시된 GPU·generation·system topology를 사용합니다.",
-        evidenceScope: "제품별 연결·aggregate 사양입니다.",
+          "지원 GPU 사이에는 node-local peer connectivity가 제공돼야 한다.",
+        contribution: "제품 세대별 NVLink·NVSwitch 범위를 제시한다.",
+        assumptions: "명시된 GPU·generation·system topology를 쓴다.",
+        evidenceScope: "제품별 연결·aggregate 사양이다.",
         notClaim:
-          "모든 pair·operation·remote path에 같은 rate가 적용되지 않습니다.",
+          "모든 pair·operation·remote path에 같은 rate가 적용되는 것은 아니다.",
         sectionId: "paper-nvlink-fabric",
       },
     ],
@@ -62392,26 +62392,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/rdma-roce": {
     entryLevel: true,
     entryNote:
-      "RDMA를 CPU-free networking으로 외우지 않습니다. Registered range 하나와 work request 하나에서 시작합니다.",
+      "RDMA를 CPU-free networking으로 외우지 않는다. Registered range 하나와 work request 하나에서 시작한다.",
     coreIdea:
-      "RDMA는 host가 memory capability와 queue를 준비하고 NIC가 payload DMA를 수행한 뒤 completion을 돌려주는 분업입니다. RoCE GID와 GPUDirect도 이 range·key·lifetime·topology 계약 위에 놓입니다.",
+      "RDMA는 host가 memory capability와 queue를 준비하면 NIC가 payload DMA를 수행하고 completion을 돌려주는 분업이다. RoCE GID와 GPUDirect도 이 range·key·lifetime·topology 계약 위에 놓인다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rdma-control-data-path",
-        role: "Host setup·NIC payload DMA·completion/recovery를 나눕니다.",
+        role: "Host setup·NIC payload DMA·completion/recovery를 나눈다.",
       },
       {
         id: "rdma-memory-registration-capability",
-        role: "Memory range·access key·owner·lifetime을 capability로 묶습니다.",
+        role: "Memory range·access key·owner·lifetime을 capability로 묶는다.",
       },
       {
         id: "roce-v2-gid-routing",
-        role: "Netdev IP·GID entry·QP route 선택을 연결합니다.",
+        role: "Netdev IP·GID entry·QP route 선택을 연결한다.",
       },
       {
         id: "gpudirect-rdma-topology",
-        role: "GPU memory와 NIC direct DMA의 PCIe·driver 조건을 고정합니다.",
+        role: "GPU memory와 NIC direct DMA의 PCIe·driver 조건을 고정한다.",
       },
     ],
     conceptExplanations: [
@@ -62419,39 +62419,39 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rdma-control-data-path",
         sectionId: "rdma-control-data-path",
         intuition:
-          "사람이 주소·권한·작업표를 준비하고 반복 화물 이동은 전용 장비가 맡는 분업입니다.",
+          "사람이 주소·권한·작업표를 준비하고 반복 화물 이동은 전용 장비가 맡는 분업이다.",
         workedExample:
-          "CPU가 MR/QP/WQ를 만들고 NIC가 DMA한 뒤 CQ에 결과를 남깁니다.",
-        boundary: "CPU·kernel·copy가 완전히 사라지는 기술이 아닙니다.",
+          "CPU가 MR/QP/WQ를 만들면 NIC가 DMA한 뒤 CQ에 결과를 남긴다.",
+        boundary: "CPU·kernel·copy가 완전히 사라지는 기술은 아니다.",
       },
       {
         id: "rdma-memory-registration-capability",
         sectionId: "rdma-memory-registration",
         intuition:
-          "전체 memory 열쇠 대신 한 서랍의 범위·동작·기간만 담은 출입증입니다.",
+          "전체 memory 열쇠를 넘기지 않고 한 서랍의 범위·동작·기간만 담아 주는 출입증이다.",
         workedExample:
-          "1GB buffer의 rkey를 transfer lifetime에만 peer에 줍니다.",
+          "1GB buffer의 rkey를 transfer lifetime에만 peer에 준다.",
         boundary:
-          "Registration cache는 stale key·pinned memory·reuse race를 만들 수 있습니다.",
+          "Registration cache는 stale key·pinned memory·reuse race를 만들 수 있다.",
       },
       {
         id: "roce-v2-gid-routing",
         sectionId: "roce-gid-routing",
         intuition:
-          "여러 출구 주소 중 목적지와 연결된 주소표 항목을 QP에 고르는 과정입니다.",
+          "여러 출구 주소 중 목적지와 연결된 주소표 항목을 QP에 고르는 과정이다.",
         workedExample:
-          "Remote 10.112.1.2에는 local 10.112.1.1/30의 RoCE v2 GID를 고릅니다.",
+          "Remote 10.112.1.2에는 local 10.112.1.1/30의 RoCE v2 GID를 고른다.",
         boundary:
-          "Subnet match만으로 VLAN·route·GID type까지 보장하지 않습니다.",
+          "Subnet match만으로 VLAN·route·GID type까지 보장되지는 않는다.",
       },
       {
         id: "gpudirect-rdma-topology",
         sectionId: "gpudirect-topology",
         intuition:
-          "GPU와 NIC가 가깝다는 말 대신 둘 사이 PCIe bridge와 policy가 direct DMA를 허용하는지 확인합니다.",
-        workedExample: "GPU0-HCA0와 GPU0-HCA1을 GDR on/off로 pair 비교합니다.",
+          "GPU와 NIC가 가깝다는 말로 넘기지 않고, 둘 사이 PCIe bridge와 policy가 direct DMA를 허용하는지 확인한다.",
+        workedExample: "GPU0-HCA0와 GPU0-HCA1을 GDR on/off로 pair 비교한다.",
         boundary:
-          "Support 표시만으로 작은 message나 remote root에서도 더 빠르다고 결론 내리지 않습니다.",
+          "Support 표시만으로 작은 message나 remote root에서도 더 빠르다고 결론 내리지 않는다.",
       },
     ],
     conceptStages: [
@@ -62474,7 +62474,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "RDMA write에서 CPU·NIC·memory가 맡는 일을 순서대로 나누라.",
+        question: "RDMA write에서 CPU·NIC·memory가 맡는 일은 순서대로 무엇인가?",
         answerChecklist: [
           "register",
           "QP WQ",
@@ -62488,7 +62488,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "RDMA가 CPU와 kernel을 완전히 없애지 않는 이유를 설명하라.",
+        question: "RDMA가 CPU와 kernel을 완전히 없애지 않는 이유는 무엇인가?",
         answerChecklist: [
           "setup",
           "registration",
@@ -62502,7 +62502,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Registered memory capability의 range·access·lkey/rkey·lifetime을 정의하라.",
+          "Registered memory capability의 range·access·lkey/rkey·lifetime은 각각 무엇을 뜻하는가?",
         answerChecklist: [
           "bounded range",
           "local remote access",
@@ -62515,7 +62515,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Remote 10.112.1.2에 맞는 local /30 GID를 선택하라.",
+        question: "Remote 10.112.1.2에 맞는 local /30 GID는 무엇인가?",
         answerChecklist: [
           "mask",
           "prefix equality",
@@ -62529,7 +62529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "RoCE v2 GID와 ordinary IP route가 연결되지만 같은 개념은 아닌 이유를 말하라.",
+          "RoCE v2 GID와 ordinary IP route가 연결되면서도 같은 개념은 아닌 이유는 무엇일까?",
         answerChecklist: [
           "netdev IP",
           "GID table",
@@ -62543,7 +62543,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPUDirect path와 host-staged path를 buffer 이동 순서로 대조하라.",
+          "GPUDirect path와 host-staged path는 buffer가 이동하는 순서가 어떻게 다를까?",
         answerChecklist: [
           "GPU memory",
           "NIC direct DMA",
@@ -62557,7 +62557,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Registration cache의 성능 이점과 stale rkey·buffer reuse 위험을 함께 설계하라.",
+          "Registration cache의 성능 이점과 stale rkey·buffer reuse 위험은 어떻게 함께 설계할까?",
         answerChecklist: [
           "amortize pin map",
           "generation",
@@ -62572,7 +62572,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 subnet prefix가 여러 cable에 있을 때 GID 선택이 모호해지는 반례를 교정하라.",
+          "같은 subnet prefix가 여러 cable에 있어 GID 선택이 모호해지는 반례는 어떻게 바로잡을까?",
         answerChecklist: [
           "duplicate prefix",
           "netdev identity",
@@ -62586,7 +62586,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "GPU-HCA pair별 GDR on/off control experiment를 설계하라.",
+        question: "GPU-HCA pair별 GDR on/off control experiment는 어떻게 설계할까?",
         answerChecklist: [
           "same pair",
           "same message",
@@ -62602,7 +62602,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timeout·QP error·key expiry를 포함한 RDMA recovery release gate를 작성하라.",
+          "Timeout·QP error·key expiry를 포함한 RDMA recovery release gate에는 무엇이 들어가야 할까?",
         answerChecklist: [
           "completion status",
           "stop DMA",
@@ -62624,24 +62624,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "NVIDIA Networking — RDMA over Converged Ethernet",
         href: "https://docs.nvidia.com/networking/display/mlnxenv23102131201lts/RDMA+over+Converged+Ethernet+(RoCE)",
-        problem: "Ethernet netdev·IP·GID type를 QP path에 연결해야 합니다.",
+        problem: "Ethernet netdev·IP·GID type를 QP path에 연결해야 한다.",
         contribution:
-          "RoCE mode·GID population·source index 경계를 문서화합니다.",
-        assumptions: "대상 driver·firmware·IP/VLAN config를 고정합니다.",
-        evidenceScope: "NVIDIA RoCE stack의 GID/QP 관계입니다.",
-        notClaim: "혼잡·loss·tail latency를 자동 해결하지 않습니다.",
+          "RoCE mode·GID population·source index 경계를 문서화한다.",
+        assumptions: "대상 driver·firmware·IP/VLAN config를 고정한다.",
+        evidenceScope: "NVIDIA RoCE stack의 GID/QP 관계다.",
+        notClaim: "혼잡·loss·tail latency를 자동으로 해결하지 않는다.",
         sectionId: "paper-roce-gid",
       },
       {
         title: "NVIDIA CUDA GPUDirect RDMA",
         href: "https://docs.nvidia.com/cuda/gpudirect-rdma/",
-        problem: "GPU memory와 PCIe peer 사이 direct DMA가 필요합니다.",
+        problem: "GPU memory와 PCIe peer 사이 direct DMA가 필요하다.",
         contribution:
-          "Pinning·DMA·root complex·IOMMU·driver 제약을 문서화합니다.",
-        assumptions: "지원 GPU/NIC/driver/kernel/topology를 사용합니다.",
-        evidenceScope: "Direct peer data path와 platform integration입니다.",
+          "Pinning·DMA·root complex·IOMMU·driver 제약을 문서화한다.",
+        assumptions: "지원 GPU/NIC/driver/kernel/topology를 사용한다.",
+        evidenceScope: "Direct peer data path와 platform integration이다.",
         notClaim:
-          "모든 pair·message에서 host-staged보다 빠르다는 뜻은 아닙니다.",
+          "모든 pair·message에서 host-staged보다 빠르다는 뜻은 아니다.",
         sectionId: "paper-gpudirect-rdma",
       },
     ],
@@ -62649,18 +62649,18 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/gpu-collective-network": {
     entryLevel: true,
     entryNote:
-      "NCCL 숫자부터 시작하지 않습니다. Rank 하나와 buffer·operation·count·datatype 계약을 먼저 정의합니다.",
+      "NCCL 숫자부터 시작하지 않는다. Rank 하나와 buffer·operation·count·datatype 계약을 먼저 정의한다.",
     coreIdea:
-      "Collective는 모든 rank의 호출 계약과 node-local·external fabric path가 함께 끝나야 완료됩니다. algbw는 operation payload/time, busbw는 비교용 correction이며 실제 wire counter와 분리해야 합니다.",
+      "Collective는 모든 rank의 호출 계약과 node-local·external fabric path가 함께 끝나야 완료된다. algbw는 operation payload/time이고 busbw는 비교용 correction이라서 실제 wire counter와 분리해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "collective-rank-semantics",
-        role: "Rank placement·operation·count·datatype·call order를 collective 계약으로 고정합니다.",
+        role: "Rank placement·operation·count·datatype·call order를 collective 계약으로 고정한다.",
       },
       {
         id: "nccl-algbw-busbw-boundary",
-        role: "Operation time·algbw·busbw와 wire counter를 분리합니다.",
+        role: "Operation time·algbw·busbw와 wire counter를 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -62668,21 +62668,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "collective-rank-semantics",
         sectionId: "collective-rank-semantics",
         intuition:
-          "여러 사람이 같은 자료형·길이·순서로 참여해야 끝나는 공동 작업입니다.",
+          "여러 사람이 같은 자료형·길이·순서로 참여해야 끝나는 공동 작업이다.",
         workedExample:
-          "16-rank all-reduce가 각 N-value input을 reduce해 모든 rank에 N-value output을 남깁니다.",
+          "16-rank all-reduce가 각 N-value input을 reduce해 모든 rank에 N-value output을 남긴다.",
         boundary:
-          "한 rank의 count·datatype·call order가 다르면 hang·crash·corruption이 가능합니다.",
+          "한 rank의 count·datatype·call order가 다르면 hang·crash·corruption이 가능하다.",
       },
       {
         id: "nccl-algbw-busbw-boundary",
         sectionId: "nccl-bandwidth-boundary",
         intuition:
-          "일이 끝난 속도와 flat network 기준으로 환산한 비교 숫자를 분리합니다.",
+          "일이 끝난 속도와 flat network 기준으로 환산한 비교 숫자를 분리한다.",
         workedExample:
-          "16-rank all-reduce algbw 400GB/s는 correction 후 busbw 750GB/s입니다.",
+          "16-rank all-reduce algbw 400GB/s는 correction 후 busbw 750GB/s다.",
         boundary:
-          "Busbw는 offload·hierarchical algorithm의 실제 wire payload counter가 아닙니다. NVLS의 1.125GB는 multimem 의미에서 유도한 이상적 장부이지 계측값이 아닙니다.",
+          "Busbw는 offload·hierarchical algorithm의 실제 wire payload counter가 아니다. NVLS의 1.125GB는 multimem 의미에서 유도한 이상적 장부이지 계측값이 아니다.",
       },
     ],
     conceptStages: [
@@ -62700,7 +62700,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Collective rank와 rank-to-GPU mapping을 정의하라.",
+        question: "Collective rank와 rank-to-GPU mapping은 무엇일까?",
         answerChecklist: [
           "participant index",
           "process GPU",
@@ -62714,7 +62714,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "All-reduce의 input·output과 all-gather·all-to-all의 traffic 차이를 설명하라.",
+          "All-reduce의 input·output은 무엇이고, all-gather·all-to-all과 traffic이 어떻게 다를까?",
         answerChecklist: [
           "reduce distribute",
           "gather shards",
@@ -62728,7 +62728,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Rank 하나의 count·datatype이 다르면 생길 수 있는 결과를 말하라.",
+          "Rank 하나의 count·datatype이 다르면 어떤 결과가 생길 수 있을까?",
         answerChecklist: [
           "hang",
           "crash",
@@ -62741,7 +62741,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "16-rank all-reduce algbw=400GB/s에서 busbw를 계산하라.",
+        question: "16-rank all-reduce algbw=400GB/s일 때 busbw는 얼마일까?",
         answerChecklist: [
           "2 times n minus 1 over n",
           "30 over 16",
@@ -62755,7 +62755,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Node-local NVLink path와 node-external HCA path를 한 collective에 연결하라.",
+          "Node-local NVLink path와 node-external HCA path는 한 collective에서 어떻게 이어질까?",
         answerChecklist: [
           "rank buffer",
           "local reduction",
@@ -62770,7 +62770,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ring과 tree algorithm을 같은 message·rank placement에서 비교하는 ledger를 설계하라.",
+          "Ring과 tree algorithm을 같은 message·rank placement에서 비교하는 ledger는 어떻게 설계할까?",
         answerChecklist: [
           "same operation",
           "same count dtype",
@@ -62789,7 +62789,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 rank의 delayed call이 전체 completion에 미치는 영향을 failure timeline으로 설명하라.",
+          "한 rank의 delayed call이 전체 completion에 미치는 영향을 failure timeline으로 어떻게 설명할까?",
         answerChecklist: [
           "collective order",
           "barrier dependency",
@@ -62804,7 +62804,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ethernet·RoCE·InfiniBand를 공정 비교하는 collective acceptance gate를 작성하라.",
+          "Ethernet·RoCE·InfiniBand를 공정하게 비교하는 collective acceptance gate는 어떻게 작성할까?",
         answerChecklist: [
           "same rank placement",
           "same message",
@@ -62824,7 +62824,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPU 8개가 각자 1GB를 all-reduce할 때 ring과 NVLS에서 GPU 한 대가 link에 보내는 byte를 계산하라.",
+          "GPU 8개가 각자 1GB를 all-reduce할 때 ring과 NVLS에서 GPU 한 대가 link에 보내는 byte는 각각 얼마일까?",
         answerChecklist: [
           "2 times 7 over 8",
           "1.75GB",
@@ -62840,7 +62840,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NVLS가 켜진 nccl-tests에서 busbw가 NVLink 속도를 넘었다. 측정 오류인지 판정하고 ring과의 선택 기준을 세워라.",
+          "NVLS가 켜진 nccl-tests에서 busbw가 NVLink 속도를 넘었다면 측정 오류일까? ring과의 선택 기준은 무엇일까?",
         answerChecklist: [
           "point-to-point assumption",
           "in-switch reduction",
@@ -62859,37 +62859,37 @@ export const ARTICLE_LEARNING: Readonly<
         title: "InfiniBand Trade Association — About InfiniBand",
         href: "https://www.infinibandta.org/about-infiniband/",
         problem:
-          "Reliable messaging와 RDMA를 제공하는 interoperable fabric이 필요합니다.",
-        contribution: "HCA·switch·link·RDMA architecture 범위를 제시합니다.",
+          "Reliable messaging와 RDMA를 제공하는 interoperable fabric이 필요하다.",
+        contribution: "HCA·switch·link·RDMA architecture 범위를 제시한다.",
         assumptions:
-          "Target generation·width·subnet manager·media를 고정합니다.",
-        evidenceScope: "InfiniBand architecture 역할입니다.",
+          "Target generation·width·subnet manager·media를 고정한다.",
+        evidenceScope: "InfiniBand architecture 역할이다.",
         notClaim:
-          "모든 workload에서 RoCE보다 빠르거나 저렴하다는 뜻은 아닙니다.",
+          "모든 workload에서 RoCE보다 빠르거나 저렴하다는 뜻은 아니다.",
         sectionId: "paper-infiniband-fabric",
       },
       {
         title: "NVIDIA nccl-tests — Performance",
         href: "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md",
-        problem: "Collective S/t를 hardware link와 직접 비교하기 어렵습니다.",
-        contribution: "algbw와 operation별 busbw correction을 공개합니다.",
-        assumptions: "동일 revision·rank·message·operation을 사용합니다.",
-        evidenceScope: "nccl-tests metric 계산입니다.",
-        notClaim: "Busbw가 실제 wire traffic과 항상 같지 않습니다.",
+        problem: "Collective S/t를 hardware link와 직접 비교하기는 어렵다.",
+        contribution: "algbw와 operation별 busbw correction을 공개한다.",
+        assumptions: "동일 revision·rank·message·operation을 사용한다.",
+        evidenceScope: "nccl-tests metric 계산이다.",
+        notClaim: "Busbw가 실제 wire traffic과 늘 같은 것은 아니다.",
         sectionId: "paper-nccl-tests-performance",
       },
       {
         title: "NVIDIA — Third-Generation NVSwitch (NVLink SHARP)",
         href: "https://developer.nvidia.com/blog/upgrading-multi-gpu-interconnectivity-with-the-third-generation-nvidia-nvswitch/",
         problem:
-          "Ring all-reduce는 GPU가 조각을 주고받으며 직접 더하므로 GPU interface마다 read/write가 많습니다.",
+          "Ring all-reduce는 GPU가 조각을 주고받으며 직접 더하므로 GPU interface마다 read/write가 많다.",
         contribution:
-          "NVSwitch 안 SHARP controller·ALU·SRAM이 reduction과 multicast를 맡아 all-reduce read/write를 4N에서 2N+2로 줄인다고 설명합니다.",
+          "NVSwitch 안 SHARP controller·ALU·SRAM이 reduction과 multicast를 맡아 all-reduce read/write를 4N에서 2N+2로 줄인다고 설명한다.",
         assumptions:
-          "Hopper 이후 GPU와 3세대 이상 NVSwitch, 지원 연산자·data type 안의 reduction입니다.",
-        evidenceScope: "NVIDIA의 구조 설명과 operation 수 비교입니다.",
+          "Hopper 이후 GPU와 3세대 이상 NVSwitch에서, 지원 연산자·data type 안의 reduction이다.",
+        evidenceScope: "NVIDIA의 구조 설명과 operation 수 비교다.",
         notClaim:
-          "모든 message size에서 ring보다 빠르다는 측정이 아니며, operation 수가 byte 수와 같다는 뜻도 아닙니다.",
+          "모든 message size에서 ring보다 빠르다는 측정이 아니고, operation 수가 byte 수와 같다는 뜻도 아니다.",
         sectionId: "paper-nvlink-sharp",
       },
     ],
@@ -153014,81 +153014,81 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/hw-power-cooling": {
     entryLevel: true,
     entryNote:
-      "Watt·TDP·PUE를 모른다고 가정하고 1W=1J/s와 wall measurement에서 시작합니다.",
+      "Watt·TDP·PUE를 모른다고 보고 1W=1J/s와 wall measurement에서 시작한다.",
     coreIdea:
-      "서버 입력 전력과 heat path를 같은 workload로 측정하고 A/B feed·fan/pump 상실 뒤에도 valid work와 thermal limit을 만족할 때 rack을 release합니다.",
+      "서버 입력 전력과 heat path를 같은 workload로 재고, A/B feed·fan/pump를 잃은 뒤에도 valid work와 thermal limit을 만족할 때 rack을 release한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "server-input-power-heat-balance",
-        role: "TDP·nameplate·wall power를 구분하고 heat load를 계산합니다.",
+        role: "TDP·nameplate·wall power를 구분하고 heat load를 계산한다.",
       },
       {
         id: "rack-electrical-redundancy-envelope",
-        role: "한 feed 상실 뒤 N−1 headroom을 계산합니다.",
+        role: "한 feed를 잃은 뒤의 N−1 headroom을 계산한다.",
       },
       {
         id: "cooling-thermal-resistance-airflow-path",
-        role: "Chip에서 facility까지 heat·flow path를 잇습니다.",
+        role: "Chip에서 facility까지 heat·flow path를 잇는다.",
       },
       {
         id: "power-cooling-release-gate",
-        role: "Power·temperature·throttle·valid work와 fault를 검증합니다.",
+        role: "Power·temperature·throttle·valid work와 fault를 검증한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "server-input-power-heat-balance",
         sectionId: "power-heat",
-        intuition: "콘센트로 들어온 에너지는 결국 방의 열이 됩니다.",
-        workedExample: "지속 wall input 2kW는 대략 room heat 2kW입니다.",
-        boundary: "Server inlet 경계·steady averaging을 씁니다.",
-        counterexample: "TDP 합은 wall power가 아닙니다.",
+        intuition: "콘센트로 들어온 에너지는 결국 방의 열이 된다.",
+        workedExample: "지속 wall input 2kW는 대략 room heat 2kW다.",
+        boundary: "Server inlet 경계와 steady averaging을 쓴다.",
+        counterexample: "TDP 합은 wall power가 아니다.",
       },
       {
         id: "rack-electrical-redundancy-envelope",
         sectionId: "rack-power",
         intuition:
-          "두 길이 있어도 하나를 막은 뒤 남은 길로 모두 지나가야 합니다.",
-        workedExample: "남은 12kW에서 rack p95 10.5kW를 빼면 1.5kW입니다.",
-        boundary: "Upstream failure domain·transient·local rules를 확인합니다.",
-        counterexample: "Dual PSU가 독립 upstream을 보장하지 않습니다.",
+          "두 길이 있어도 하나를 막은 뒤 남은 길로 모두 지나가야 한다.",
+        workedExample: "남은 12kW에서 rack p95 10.5kW를 빼면 1.5kW다.",
+        boundary: "Upstream failure domain·transient·local rules를 확인한다.",
+        counterexample: "Dual PSU가 독립 upstream을 보장하지는 않는다.",
       },
       {
         id: "cooling-thermal-resistance-airflow-path",
         sectionId: "cooling-path",
         intuition:
-          "Heat는 chip에서 유체와 facility까지 이어진 모든 구간을 통과합니다.",
+          "Heat는 chip에서 유체와 facility까지 이어진 모든 구간을 지난다.",
         workedExample:
-          "2kW, cp 1005, deltaT 10K이면 공기 질량 유량 약 0.199kg/s입니다.",
-        boundary: "Steady single-phase·flow direction을 가정합니다.",
-        counterexample: "Bulk airflow가 local hotspot을 보장하지 않습니다.",
+          "2kW, cp 1005, deltaT 10K이면 공기 질량 유량은 약 0.199kg/s다.",
+        boundary: "Steady single-phase와 flow direction을 가정한다.",
+        counterexample: "Bulk airflow가 local hotspot까지 보장하지는 않는다.",
       },
       {
         id: "power-cooling-release-gate",
         sectionId: "release-gate",
         intuition:
-          "온도가 안전해 보여도 throttle로 유효 작업이 줄 수 있습니다.",
+          "온도가 안전해 보여도 throttle 때문에 유효 작업이 줄 수 있다.",
         workedExample:
-          "Feed·fan 상실 때 wall power·temperature·clock·valid work를 같은 timestamp로 봅니다.",
-        boundary: "Meter 위치·ambient·firmware·trace를 pin합니다.",
-        counterexample: "낮은 PUE가 server compute 효율을 뜻하지 않습니다.",
+          "Feed·fan을 잃었을 때 wall power·temperature·clock·valid work를 같은 timestamp로 본다.",
+        boundary: "Meter 위치·ambient·firmware·trace를 pin한다.",
+        counterexample: "낮은 PUE가 server compute 효율을 뜻하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 관찰",
-        relation: "고정 workload와 wall meter에서 시작합니다.",
+        relation: "고정 workload와 wall meter에서 시작한다.",
         concepts: ["server-workload-resource-envelope"],
       },
       {
         label: "01 energy",
-        relation: "Input power와 heat rate를 연결합니다.",
+        relation: "Input power와 heat rate를 연결한다.",
         concepts: ["server-input-power-heat-balance"],
       },
       {
         label: "02 path",
-        relation: "전원·냉각 N−1 경로를 계산합니다.",
+        relation: "전원·냉각 N−1 경로를 계산한다.",
         concepts: [
           "rack-electrical-redundancy-envelope",
           "cooling-thermal-resistance-airflow-path",
@@ -153096,14 +153096,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 release",
-        relation: "Telemetry와 fault recovery로 채택합니다.",
+        relation: "Telemetry와 fault recovery로 채택한다.",
         concepts: ["power-cooling-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Nameplate·TDP·wall power를 구분하세요.",
+        question: "Nameplate·TDP·wall power는 어떻게 다를까?",
         answerChecklist: [
           "safety rating",
           "thermal design",
@@ -153116,7 +153116,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "2kW wall input의 room heat를 설명하세요.",
+        question: "2kW wall input의 room heat는 왜 그만큼일까?",
         answerChecklist: [
           "1 W equals 1 J/s",
           "approximately 2 kW",
@@ -153129,7 +153129,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "N−1 headroom 1.5kW를 계산하세요.",
+        question: "N−1 headroom 1.5kW는 어떻게 나올까?",
         answerChecklist: [
           "12 kW remaining",
           "10.5 kW p95",
@@ -153142,7 +153142,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Dual PSU와 독립 A/B feed가 다른 이유를 설명하세요.",
+        question: "Dual PSU와 독립 A/B feed는 왜 다를까?",
         answerChecklist: [
           "PSU",
           "PDU",
@@ -153155,7 +153155,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Heat-flow 식에서 각 기호와 단위를 설명하세요.",
+        question: "Heat-flow 식의 각 기호와 단위는 무엇일까?",
         answerChecklist: [
           "W",
           "kg/s",
@@ -153169,7 +153169,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "PUE가 말하는 것과 말하지 않는 것을 구분하세요.",
+        question: "PUE가 말하는 것과 말하지 않는 것은 무엇일까?",
         answerChecklist: [
           "facility energy",
           "IT energy",
@@ -153183,7 +153183,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Air와 liquid candidate의 paired thermal test를 설계하세요.",
+        question: "Air와 liquid 후보를 짝지어 비교하는 thermal test는 어떻게 설계할까?",
         answerChecklist: [
           "same workload",
           "inlet",
@@ -153201,7 +153201,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Feed·PSU·fan/pump loss matrix를 만드세요.",
+        question: "Feed·PSU·fan/pump loss matrix에는 무엇을 넣어야 할까?",
         answerChecklist: [
           "fault scope",
           "alarm",
@@ -153220,7 +153220,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전력 한도 조정 뒤 서버 입력이 500W·10요청/s에서 400W·9요청/s로 바뀌었다고 가정합니다. 건당 에너지를 계산하고, 새 설정을 채택하려면 어떤 기록이 더 필요한지 설명하세요.",
+          "전력 한도를 조정한 뒤 서버 입력이 500W·10요청/s에서 400W·9요청/s로 바뀌었다고 가정하자. 건당 에너지는 얼마이고, 새 설정을 채택하려면 어떤 기록이 더 필요할까?",
         answerChecklist: [
           "500÷10=50J, 400÷9≈44.4J",
           "같은 구간의 서버 입력 전력과 정상 완료 처리량 사용",
@@ -153234,7 +153234,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "PUE가 낮지만 workload 효율이 나쁜 반례를 설계하세요.",
+        question: "PUE는 낮지만 workload 효율이 나쁜 반례는 어떤 모습일까?",
         answerChecklist: [
           "same facility boundary",
           "low overhead",
@@ -179584,79 +179584,79 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/tensor-and-pipeline-parallel-inference": {
     entryNote:
-      "vLLM 입문에서 DP·TP·PP 가 GPU 수를 곱하는 layout 이라는 것과, VRAM budgeting 에서 70B FP16 이 140 GB 라는 계산을 봤다고 가정합니다. 이 글은 그 각 축이 layer 안에서 무엇을 자르고 몇 byte 를 보내는지로 내려갑니다.",
+      "vLLM 입문에서 DP·TP·PP 가 GPU 수를 곱하는 layout 이라는 것과, VRAM budgeting 에서 70B FP16 이 140 GB 라는 계산을 이미 봤다고 가정한다. 여기서는 각 축이 layer 안에서 무엇을 자르고 몇 byte 를 보내는지로 내려간다.",
     coreIdea:
-      "TP 는 열·행으로 잘라 layer 마다 all-reduce 두 번을, PP 는 stage 경계에서 activation 한 번을, DP 는 아무것도 보내지 않으며, context parallel 은 KV block 을 ring 으로 돌립니다. 통신 비용은 α + n/B 로 세며 decode 에서는 byte 가 아니라 layer 마다 붙는 α 가 TPOT 을 정합니다.",
+      "TP 는 열·행으로 잘라 layer 마다 all-reduce 두 번을, PP 는 stage 경계에서 activation 한 번을 보낸다. DP 는 아무것도 보내지 않고, context parallel 은 KV block 을 ring 으로 돌린다. 통신 비용은 α + n/B 로 세며, decode 에서는 byte 보다 layer 마다 붙는 α 가 TPOT 을 정한다.",
     assumedKnowledge: [
       {
         id: "model-parallel-replica-layout",
-        role: "GPU 수 = DP × TP × PP 라는 layout 규칙이 이 글의 출발점입니다.",
+        role: "GPU 수 = DP × TP × PP 라는 layout 규칙이 출발점이다.",
       },
       {
         id: "collective-rank-semantics",
-        role: "rank·count·datatype 계약 위에서 all-reduce 등의 결과 배치가 정의됩니다.",
+        role: "rank·count·datatype 계약 위에서 all-reduce 등의 결과 배치가 정의된다.",
       },
       {
         id: "nccl-algbw-busbw-boundary",
-        role: "비용 모델의 대역폭 B 를 실제로 재는 기준입니다.",
+        role: "비용 모델의 대역폭 B 를 실제로 재는 기준이다.",
       },
       {
         id: "decode-memory-bound-regime",
-        role: "decode 의 weight 읽기 시간이 TP 로 줄어드는 항이고 통신과 비교되는 기준입니다.",
+        role: "decode 의 weight 읽기 시간은 TP 로 줄어드는 항이자 통신과 견주는 기준이다.",
       },
       {
         id: "time-per-output-token",
-        role: "TP 통신 latency 가 더해지는 대상 metric 입니다.",
+        role: "TP 통신 latency 가 더해지는 대상 metric 이다.",
       },
       {
         id: "kv-pool-capacity-budget",
-        role: "DP replica 하나의 동시 요청 수를 셈하는 기준입니다.",
+        role: "DP replica 하나의 동시 요청 수를 셈하는 기준이다.",
       },
       {
         id: "online-softmax",
-        role: "context parallel 이 KV block 마다 부분 attention 을 누적하는 원리입니다.",
+        role: "context parallel 이 KV block 마다 부분 attention 을 누적하는 원리다.",
       },
       {
         id: "long-context-prefill-quadratic-regime",
-        role: "context parallel 이 prefill 에서 필요한 이유입니다.",
+        role: "prefill 에서 context parallel 이 필요한 이유다.",
       },
       {
         id: "expert-parallel-dispatch-cost",
-        role: "DP 가 MoE 에서 다시 통신을 갖게 되는 예외의 비용입니다.",
+        role: "DP 가 MoE 에서 다시 통신을 갖게 되는 예외의 비용이다.",
       },
     ],
     introducedHere: [
       {
         id: "tensor-parallel-linear-sharding",
-        role: "column·row 분할과 GeLU 앞 synchronization 을 없애는 순서를 정의합니다.",
+        role: "column·row 분할과 GeLU 앞 synchronization 을 없애는 순서를 정의한다.",
       },
       {
         id: "tp-allreduce-per-layer",
-        role: "layer 당 all-reduce 두 번의 byte 와 μs 를 계산합니다.",
+        role: "layer 당 all-reduce 두 번의 byte 와 μs 를 계산한다.",
       },
       {
         id: "allreduce-reducescatter-allgather",
-        role: "세 collective 의 결과 배치와 등식을 정의합니다.",
+        role: "세 collective 의 결과 배치와 등식을 정의한다.",
       },
       {
         id: "collective-alpha-beta-cost-model",
-        role: "collective 시간을 α + n/B 로 나누고 경계 αB 를 정합니다.",
+        role: "collective 시간을 α + n/B 로 나누고 경계 αB 를 정한다.",
       },
       {
         id: "model-pipeline-stage",
-        role: "layer 구간과 stage 경계 통신을 정의합니다.",
+        role: "layer 구간과 stage 경계 통신을 정의한다.",
       },
       {
         id: "pipeline-parallel-bubble",
-        role: "bubble 비율 (p−1)/(m+p−1) 과 decode latency penalty 를 계산합니다.",
+        role: "bubble 비율 (p−1)/(m+p−1) 과 decode latency penalty 를 계산한다.",
       },
       {
         id: "data-parallel-replicas",
-        role: "inference DP 에 forward 통신이 없는 이유와 선형 scaling 의 한계를 설명합니다.",
+        role: "inference DP 에 forward 통신이 없는 이유와 선형 scaling 의 한계를 설명한다.",
       },
       {
         id: "sequence-and-context-parallel-attention",
-        role: "token 축 분할과 ring 으로 KV 를 돌리는 조건 c ≥ F/B 를 설명합니다.",
+        role: "token 축 분할과 ring 으로 KV 를 돌리는 조건 c ≥ F/B 를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -179664,87 +179664,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tensor-parallel-linear-sharding",
         sectionId: "tensor-parallel",
         intuition:
-          "긴 곱셈표를 두 사람이 세로로 반씩 나눠 풀면 각자 자기 열의 답만 내고 서로 볼 일이 없지만, 가로로 나누면 두 답을 더해야 하나의 답이 됩니다.",
+          "긴 곱셈표를 두 사람이 세로로 반씩 나눠 풀면 각자 자기 열의 답만 내고 서로 볼 일이 없다. 가로로 나누면 두 답을 더해야 비로소 하나의 답이 된다.",
         workedExample:
-          "hidden 8192 의 MLP 를 TP 8 로 두면 첫 GEMM 의 열 4096 개씩, 둘째 GEMM 의 행 4096 개씩을 각 GPU 가 갖고 weight 읽기는 8 분의 1 이 됩니다.",
+          "hidden 8192 의 MLP 를 TP 8 로 두면, 각 GPU 는 첫 GEMM 의 열 4096 개씩과 둘째 GEMM 의 행 4096 개씩을 갖고 weight 읽기는 8 분의 1 이 된다.",
         boundary:
-          "행렬 곱 사이에 비선형이 있으면 그 앞을 row 로 자를 수 없고, column 뒤 row 순서가 깨지면 layer 당 all-reduce 가 두 번을 넘습니다.",
+          "행렬 곱 사이에 비선형이 끼면 그 앞은 row 로 자를 수 없다. column 뒤 row 순서가 깨지면 layer 당 all-reduce 가 두 번을 넘는다.",
       },
       {
         id: "tp-allreduce-per-layer",
         sectionId: "tensor-parallel",
         intuition:
-          "여덟 명이 계산을 나눠 맡아도 결과를 합치는 회의는 매 단계마다 두 번씩 열어야 하고, 인원이 늘어도 회의 수는 줄지 않습니다.",
+          "여덟 명이 계산을 나눠 맡아도 결과를 합치는 회의는 단계마다 두 번씩 열어야 하고, 인원이 늘어도 회의 수는 줄지 않는다.",
         workedExample:
-          "token 2048, hidden 8192, FP16 이면 all-reduce 하나가 33.6 MB 이고 TP 8 ring 에서 GPU 당 58.7 MB 를 내보내 900 GB/s 에서 65 μs, layer 당 두 번 80 layer 면 약 10 ms 입니다.",
+          "token 2048, hidden 8192, FP16 이면 all-reduce 하나가 33.6 MB 다. TP 8 ring 에서는 GPU 당 58.7 MB 를 내보내 900 GB/s 에서 65 μs 가 걸리고, layer 당 두 번씩 80 layer 면 약 10 ms 다.",
         boundary:
-          "tree 나 NVLS 알고리즘, 송수신 동시 사용 여부에 따라 배수와 시간이 두 배 안팎으로 달라지므로 절대값보다 T 와 degree 에 대한 변화를 읽어야 합니다.",
+          "tree 나 NVLS 알고리즘, 송수신 동시 사용 여부에 따라 배수와 시간이 두 배 안팎으로 달라지니, 절대값보다 T 와 degree 에 따른 변화를 읽어야 한다.",
       },
       {
         id: "allreduce-reducescatter-allgather",
         sectionId: "collectives",
         intuition:
-          "모둠 여덟 명이 각자 적은 점수표를 합치는 방법이 셋 있습니다. 합계를 모두가 받거나, 합계를 여덟 조각으로 나눠 한 조각씩 받거나, 각자 조각을 이어 붙여 전체를 모두가 받습니다.",
+          "모둠 여덟 명이 각자 적은 점수표를 합치는 방법은 셋이다. 합계를 모두가 받거나, 합계를 여덟 조각으로 나눠 한 조각씩 받거나, 각자의 조각을 이어 붙여 전체를 모두가 받는다.",
         workedExample:
-          "rank 8 개가 각각 33.6 MB 를 내면 reduce-scatter 뒤 각 rank 는 4.2 MB 의 완성된 합 조각을 갖고, all-gather 가 그 조각을 모아 모두가 33.6 MB 의 전체 합을 갖게 되어 all-reduce 와 같습니다.",
+          "rank 8 개가 33.6 MB 씩 내면, reduce-scatter 뒤에 각 rank 는 4.2 MB 의 완성된 합 조각을 갖는다. all-gather 가 그 조각을 모아 모두에게 33.6 MB 의 전체 합을 주므로 all-reduce 와 같다.",
         boundary:
-          "결과 배치는 같지만 두 단계로 쪼개면 kernel 이 둘이 되어 α 가 두 번 붙으므로 사이에 끼울 계산이 없으면 all-reduce 하나가 더 쌉니다.",
+          "결과 배치는 같아도 두 단계로 쪼개면 kernel 이 둘이 되어 α 가 두 번 붙으니, 사이에 끼울 계산이 없으면 all-reduce 하나가 더 싸다.",
       },
       {
         id: "collective-alpha-beta-cost-model",
         sectionId: "collectives",
         intuition:
-          "택배는 물건이 아무리 작아도 접수와 배달에 드는 시간이 있고, 큰 물건은 그 위에 무게에 비례한 시간이 붙습니다.",
+          "택배는 물건이 아무리 작아도 접수와 배달에 드는 시간이 있고, 큰 물건은 그 위에 무게에 비례한 시간이 붙는다.",
         workedExample:
-          "α 5 μs, B 900 GB/s 면 경계는 4.5 MB 이며 decode 의 1 MB all-reduce 는 6 μs 로 latency 가 지배하고 prefill 의 33.6 MB 는 42 μs 로 bandwidth 가 지배합니다.",
+          "α 5 μs, B 900 GB/s 면 경계는 4.5 MB 다. decode 의 1 MB all-reduce 는 6 μs 로 latency 가, prefill 의 33.6 MB 는 42 μs 로 bandwidth 가 지배한다.",
         boundary:
-          "α 와 B 는 topology 와 NCCL 설정의 측정값이라 사양표에서 읽을 수 없고, link 를 다른 traffic 과 공유하면 B 가 줄어 경계가 이동합니다.",
+          "α 와 B 는 topology 와 NCCL 설정의 측정값이라 사양표에서는 읽을 수 없다. link 를 다른 traffic 과 공유하면 B 가 줄어 경계가 옮겨 간다.",
       },
       {
         id: "model-pipeline-stage",
         sectionId: "pipeline-parallel",
         intuition:
-          "조립 라인의 작업대처럼 각 GPU 가 정해진 layer 구간만 맡고 완성된 중간 결과를 다음 작업대로 넘깁니다.",
+          "조립 라인의 작업대처럼, GPU 마다 정해진 layer 구간만 맡고 완성된 중간 결과를 다음 작업대로 넘긴다.",
         workedExample:
-          "80 layer 를 PP 4 로 나누면 stage 마다 20 layer, GPU 당 weight 35 GB 이며 stage 경계 세 곳에서 33.6 MB 의 activation 이 한 번씩 넘어갑니다.",
+          "80 layer 를 PP 4 로 나누면 stage 마다 20 layer, GPU 당 weight 35 GB 다. stage 경계 세 곳에서 33.6 MB 의 activation 이 한 번씩 넘어간다.",
         boundary:
-          "GPU 실행 pipeline 의 stage(instruction issue 단계)와 이름만 같고 층위가 다르며, stage 사이의 layer 계산량이 다르면 가장 느린 stage 가 전체 박자를 정합니다.",
+          "GPU 실행 pipeline 의 stage(instruction issue 단계)와는 이름만 같고 층위가 다르다. stage 사이의 layer 계산량이 다르면 가장 느린 stage 가 전체 박자를 정한다.",
       },
       {
         id: "pipeline-parallel-bubble",
         sectionId: "pipeline-parallel",
         intuition:
-          "조립 라인에 첫 물건이 들어와 마지막 작업대에 닿을 때까지 뒤쪽 작업대는 손을 놓고 있고, 마지막 물건이 지나갈 때는 앞쪽이 놉니다.",
+          "조립 라인에 첫 물건이 들어와 마지막 작업대에 닿을 때까지 뒤쪽 작업대는 손을 놓고 있고, 마지막 물건이 지나갈 때는 앞쪽이 논다.",
         workedExample:
-          "PP 4 에 microbatch 8 이면 bubble 은 3/11 = 27%, 32 면 8.6% 이고, 70B 를 PP 8 로 decode 하면 한 token 이 5.2 ms 짜리 stage 여덟 개를 직렬로 지나 약 42 ms 가 됩니다.",
+          "PP 4 에 microbatch 8 이면 bubble 은 3/11 = 27%, 32 면 8.6% 다. 70B 를 PP 8 로 decode 하면 한 token 이 5.2 ms 짜리 stage 여덟 개를 직렬로 지나 약 42 ms 가 된다.",
         boundary:
-          "microbatch 를 늘리면 bubble 은 줄지만 microbatch 당 token 이 줄어 GEMM 효율이 떨어지고, decode 처럼 동시 요청 수가 microbatch 상한이면 bubble 을 지울 수 없습니다.",
+          "microbatch 를 늘리면 bubble 은 줄지만 microbatch 당 token 이 줄어 GEMM 효율이 떨어진다. decode 처럼 동시 요청 수가 microbatch 의 상한이면 bubble 을 지울 수 없다.",
       },
       {
         id: "data-parallel-replicas",
         sectionId: "data-parallel",
         intuition:
-          "같은 식당을 옆 건물에 하나 더 열면 손님을 나눠 받아 처리량은 두 배가 되지만 주방 설비도 두 벌이 필요합니다.",
+          "같은 식당을 옆 건물에 하나 더 열면 손님을 나눠 받아 처리량은 두 배가 되지만, 주방 설비도 두 벌이 필요하다.",
         workedExample:
-          "replica 하나가 초당 1000 token 을 내면 DP 4 는 약 4000 token 이고 요청 latency 는 그대로이며, 70B FP16 DP 2 는 weight 만 280 GB 를 올립니다.",
+          "replica 하나가 초당 1000 token 을 내면 DP 4 는 약 4000 token 이고 요청 latency 는 그대로다. 70B FP16 DP 2 는 weight 만 280 GB 를 올린다.",
         boundary:
-          "replica 하나가 GPU 묶음에 들어가지 않으면 DP 는 선택지가 아니고, router 편중과 replica 별 prefix cache 미스가 선형 scaling 을 깨뜨립니다.",
+          "replica 하나가 GPU 묶음에 들어가지 않으면 DP 는 선택지가 아니다. router 의 편중과 replica 별 prefix cache 미스는 선형 scaling 을 깨뜨린다.",
       },
       {
         id: "sequence-and-context-parallel-attention",
         sectionId: "sequence-context-parallel",
         intuition:
-          "긴 책을 여덟 명이 장별로 나눠 읽되 각자 자기 장의 질문을 들고 다른 사람의 장을 돌려 보며 답을 모아 가는 방식입니다.",
+          "긴 책을 여덟 명이 장별로 나눠 읽되, 각자 자기 장의 질문을 들고 다른 사람의 장을 돌려 보며 답을 모아 가는 방식이다.",
         workedExample:
-          "Ring Attention 의 A100 예시로 NVLink 300 GB/s 면 block 이 약 1000 token 이상일 때 KV 전송이 계산 뒤에 숨고, InfiniBand 12.5 GB/s 면 약 25000 token 이 필요합니다.",
+          "Ring Attention 의 A100 예시에서는 NVLink 300 GB/s 면 block 이 약 1000 token 이상일 때 KV 전송이 계산 뒤에 숨고, InfiniBand 12.5 GB/s 면 약 25000 token 이 필요하다.",
         boundary:
-          "decode 처럼 query 가 token 하나면 block 계산이 짧아 c ≥ F/B 를 만족하지 못하므로 ring 대신 KV 를 나눠 둔 채 부분 결과만 모으는 쪽이 보통입니다.",
+          "decode 처럼 query 가 token 하나면 block 계산이 짧아 c ≥ F/B 를 만족하지 못한다. 그래서 ring 대신 KV 를 나눠 둔 채 부분 결과만 모으는 쪽이 보통이다.",
       },
     ],
     conceptStages: [
       {
         label: "00 축",
-        relation: "네 parallel 축이 layer 안에서 무엇을 자르는지 정합니다.",
+        relation: "네 parallel 축이 layer 안에서 무엇을 자르는지 정한다.",
         concepts: [
           "model-parallel-replica-layout",
           "tensor-parallel-linear-sharding",
@@ -179754,7 +179754,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Collective",
-        relation: "잘린 조각을 합치는 통신 연산과 그 비용 모델입니다.",
+        relation: "잘린 조각을 합치는 통신 연산과 그 비용 모델이다.",
         concepts: [
           "collective-rank-semantics",
           "allreduce-reducescatter-allgather",
@@ -179764,7 +179764,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 비용",
-        relation: "축마다 layer 당·stage 당 통신을 byte 와 μs 로 셉니다.",
+        relation: "축마다 layer 당·stage 당 통신을 byte 와 μs 로 센다.",
         concepts: [
           "tp-allreduce-per-layer",
           "pipeline-parallel-bubble",
@@ -179774,7 +179774,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Token 축",
-        relation: "hidden 축으로 못 나누는 구간을 token 축으로 나눕니다.",
+        relation: "hidden 축으로 못 나누는 구간을 token 축으로 나눈다.",
         concepts: [
           "online-softmax",
           "long-context-prefill-quadratic-regime",
@@ -179783,7 +179783,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 Decode",
-        relation: "byte 가 아니라 layer 마다 붙는 α 가 TPOT 을 정합니다.",
+        relation: "byte 보다 layer 마다 붙는 α 가 TPOT 을 정한다.",
         concepts: ["decode-memory-bound-regime", "time-per-output-token"],
       },
     ],
@@ -179791,7 +179791,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MLP 의 첫 GEMM 을 column 으로, 둘째 GEMM 을 row 로 자르는 이유를 GeLU 와 연결해 설명하세요.",
+          "MLP 의 첫 GEMM 을 column 으로, 둘째 GEMM 을 row 로 자르는 이유를 GeLU 와 이어서 설명해 보자.",
         answerChecklist: [
           "GeLU 는 비선형",
           "column 조각은 독립",
@@ -179804,7 +179804,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "hidden 8192, token 2048, FP16, TP 8 에서 all-reduce 하나의 activation byte 와 ring 에서 GPU 당 송신 byte 를 계산하세요.",
+          "hidden 8192, token 2048, FP16, TP 8 에서 all-reduce 하나의 activation byte 와 ring 의 GPU 당 송신 byte 는 각각 얼마일까?",
         answerChecklist: ["33.6 MB", "2(p−1)/p", "58.7 MB", "layer 당 두 번"],
         requiredConcepts: ["tp-allreduce-per-layer"],
         sectionId: "tensor-parallel",
@@ -179812,7 +179812,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "All-reduce, reduce-scatter, all-gather 가 각 rank 에 남기는 결과를 비교하고 세 연산 사이의 등식을 쓰세요.",
+          "All-reduce, reduce-scatter, all-gather 가 각 rank 에 남기는 결과를 비교하고, 세 연산 사이의 등식을 써 보자.",
         answerChecklist: [
           "모두 같은 합",
           "자기 index 조각",
@@ -179825,7 +179825,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "α 5 μs, B 900 GB/s 일 때 latency 영역과 bandwidth 영역의 경계 byte 를 구하고 decode 의 1 MB all-reduce 가 어느 영역인지 답하세요.",
+          "α 5 μs, B 900 GB/s 일 때 latency 영역과 bandwidth 영역의 경계 byte 는 얼마이고, decode 의 1 MB all-reduce 는 어느 영역일까?",
         answerChecklist: [
           "αB",
           "4.5 MB",
@@ -179838,7 +179838,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PP 4 에 microbatch 8 개와 32 개를 흘릴 때의 bubble 비율을 계산하고 GPipe 의 기준과 비교하세요.",
+          "PP 4 에 microbatch 8 개와 32 개를 흘릴 때 bubble 비율은 각각 얼마이며, GPipe 의 기준과 견주면 어떨까?",
         answerChecklist: ["(p−1)/(m+p−1)", "27%", "8.6%", "m ≥ 4p"],
         requiredConcepts: ["pipeline-parallel-bubble", "model-pipeline-stage"],
         sectionId: "pipeline-parallel",
@@ -179846,7 +179846,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Inference 의 DP 가 training 의 DP 와 달리 forward 중 통신이 없는 이유와 그래도 선형 scaling 이 깨지는 두 지점을 설명하세요.",
+          "Inference 의 DP 는 왜 training 의 DP 와 달리 forward 중 통신이 없을까? 그래도 선형 scaling 이 깨지는 두 지점은 어디일까?",
         answerChecklist: [
           "weight 불변",
           "gradient 없음",
@@ -179859,7 +179859,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "70B, 80 layer, TP 8 에서 TP 16 으로 올릴 때 decode TPOT 의 weight 항과 통신 항이 어떻게 변하는지 계산하고 통신 비율이 오르는 이유를 설명하세요.",
+          "70B, 80 layer 에서 TP 8 을 TP 16 으로 올리면 decode TPOT 의 weight 항과 통신 항은 어떻게 변할까? 통신 비율이 오르는 이유도 설명해 보자.",
         answerChecklist: [
           "5.2 → 2.6 ms",
           "α × 160 불변",
@@ -179875,7 +179875,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 8 GPU 를 TP 8 과 PP 8 로 쓸 때 decode 의 한 token latency 와 throughput 이 각각 어떻게 다른지 설명하세요.",
+          "같은 8 GPU 를 TP 8 과 PP 8 로 쓸 때 decode 의 한 token latency 와 throughput 은 각각 어떻게 다를까?",
         answerChecklist: [
           "TP 는 weight 읽기 1/8",
           "PP 는 직렬 8 stage",
@@ -179891,7 +179891,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sequence parallelism 이 all-reduce 를 reduce-scatter 와 all-gather 로 바꿔도 통신 byte 가 늘지 않는 이유와 그 사이에 무엇이 들어가는지 설명하세요.",
+          "Sequence parallelism 에서 all-reduce 를 reduce-scatter 와 all-gather 로 바꿔도 통신 byte 가 늘지 않는 이유는 무엇이며, 그 사이에는 무엇이 들어갈까?",
         answerChecklist: [
           "RS + AG = AR",
           "LayerNorm·dropout",
@@ -179907,7 +179907,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ring Attention 의 c ≥ F/B 조건을 유도하고 NVLink 와 InfiniBand 에서 필요한 최소 block 크기가 왜 20 배 이상 다른지 설명하세요.",
+          "Ring Attention 의 c ≥ F/B 조건을 유도하고, NVLink 와 InfiniBand 에서 필요한 최소 block 크기가 왜 20 배 넘게 다른지 설명해 보자.",
         answerChecklist: [
           "4dc² FLOP",
           "4cd byte",
@@ -179927,13 +179927,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "GPU 한 장에 들어가지 않는 transformer 를 compiler 없이 PyTorch 안에서 여러 GPU 로 나누는 방법",
         contribution:
-          "MLP 의 첫 GEMM 을 column, 둘째를 row 로 나눠 GeLU 앞 synchronization 을 없애고 attention 을 head 단위로 나눠 layer 당 forward all-reduce 두 번만 남기는 intra-layer model parallelism 을 제시합니다.",
+          "MLP 의 첫 GEMM 을 column, 둘째를 row 로 나눠 GeLU 앞 synchronization 을 없애고, attention 을 head 단위로 나눠 layer 당 forward all-reduce 두 번만 남기는 intra-layer model parallelism 을 제시한다.",
         assumptions:
-          "GeLU 같은 원소별 비선형이 column 조각에 독립적으로 적용된다는 성질과 LayerNorm·dropout 을 모든 rank 가 중복 계산한다는 설계를 전제합니다.",
+          "GeLU 같은 원소별 비선형이 column 조각에 독립적으로 적용된다는 성질과, LayerNorm·dropout 을 모든 rank 가 중복 계산한다는 설계를 전제한다.",
         evidenceScope:
-          "512 V100 의 8.3B model 에서 74% weak scaling, 8-way model parallel 77% 는 저자 자기보고이며 training 수치입니다.",
+          "512 V100 의 8.3B model 에서 74% weak scaling, 8-way model parallel 77% 는 저자 자기보고이며 training 수치다.",
         notClaim:
-          "scaling 효율이 inference decode 에 그대로 옮겨진다거나 모든 layer 종류에 두 번의 all-reduce 로 충분하다는 뜻은 아닙니다.",
+          "scaling 효율이 inference decode 에 그대로 옮겨진다거나, 모든 layer 종류에 all-reduce 두 번이면 충분하다는 뜻은 아니다.",
         sectionId: "paper-megatron",
       },
       {
@@ -179942,13 +179942,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "GPU 사이의 집합 통신에서 각 rank 가 무엇을 내고 무엇을 받는지의 정의",
         contribution:
-          "AllReduce, Broadcast, Reduce, AllGather, ReduceScatter 의 결과 배치를 정의하고 ReduceScatter 뒤 AllGather 가 AllReduce 와 같다고 적습니다.",
+          "AllReduce, Broadcast, Reduce, AllGather, ReduceScatter 의 결과 배치를 정의하고, ReduceScatter 뒤 AllGather 가 AllReduce 와 같다고 적는다.",
         assumptions:
-          "같은 communicator 의 모든 rank 가 같은 count 와 datatype 으로 참여한다는 계약을 전제합니다.",
+          "같은 communicator 의 모든 rank 가 같은 count 와 datatype 으로 참여한다는 계약을 전제한다.",
         evidenceScope:
-          "NVIDIA 공식 문서의 정의이며 성능이나 알고리즘 선택은 다루지 않습니다.",
+          "NVIDIA 공식 문서의 정의이며 성능이나 알고리즘 선택은 다루지 않는다.",
         notClaim:
-          "α + n/B 비용 모델과 ring 배수는 이 문서의 주장이 아니라 일반 성능 모델입니다.",
+          "α + n/B 비용 모델과 ring 배수는 이 문서의 주장이 아니라 일반 성능 모델이다.",
         sectionId: "paper-nccl",
       },
       {
@@ -179958,13 +179958,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "layer 열을 여러 accelerator 에 나눴을 때 직렬 의존 때문에 한 장치만 일하는 under-utilization",
         contribution:
-          "mini-batch 를 M 개 micro-batch 로 잘라 K 개 partition 에 pipeline 으로 흘리고 bubble 을 O((K−1)/(M+K−1)) 로 정량화하며 M ≥ 4K 면 무시할 만하다고 보고합니다.",
+          "mini-batch 를 M 개 micro-batch 로 잘라 K 개 partition 에 pipeline 으로 흘리고, bubble 을 O((K−1)/(M+K−1)) 로 정량화하며 M ≥ 4K 면 무시할 만하다고 보고한다.",
         assumptions:
-          "partition 의 계산 시간이 균형 잡혀 있고 activation 만 경계에서 넘긴다는 전제입니다.",
+          "partition 의 계산 시간이 균형 잡혀 있고 activation 만 경계에서 넘긴다는 전제다.",
         evidenceScope:
-          "TPU v3 와 NVLink 없는 P100 에서의 training throughput 이며 저자 자기보고입니다.",
+          "TPU v3 와 NVLink 없는 P100 에서의 training throughput 이며 저자 자기보고다.",
         notClaim:
-          "inference decode 처럼 micro-batch 수가 동시 요청 수로 제한되는 경우의 latency 를 다루지 않습니다.",
+          "inference decode 처럼 micro-batch 수가 동시 요청 수에 묶이는 경우의 latency 는 다루지 않는다.",
         sectionId: "paper-gpipe",
       },
       {
@@ -179974,13 +179974,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "attention 의 activation 이 sequence 길이에 비례해 한 장치의 memory 를 넘는 문제",
         contribution:
-          "host 를 ring 으로 묶어 query block 은 고정하고 KV block 을 돌리며 blockwise attention 과 전송을 겹쳐, c ≥ F/B 조건에서 추가 통신 없이 device 수 배의 context 를 처리합니다.",
+          "host 를 ring 으로 묶어 query block 은 고정하고 KV block 을 돌리며 blockwise attention 과 전송을 겹친다. c ≥ F/B 조건에서는 추가 통신 없이 device 수 배의 context 를 처리한다.",
         assumptions:
-          "block 계산 4dc² FLOP 이 전송 4cd byte 보다 오래 걸릴 만큼 block 이 크고 이웃 link 대역폭이 충분하다는 전제입니다.",
+          "block 계산 4dc² FLOP 이 전송 4cd byte 보다 오래 걸릴 만큼 block 이 크고, 이웃 link 대역폭이 충분하다는 전제다.",
         evidenceScope:
-          "A100·TPU 에서의 최대 context 와 MFU 는 저자 자기보고이며 표의 최소 block 크기는 사양표 FLOPS 와 대역폭으로 계산한 값입니다.",
+          "A100·TPU 에서의 최대 context 와 MFU 는 저자 자기보고이며, 표의 최소 block 크기는 사양표 FLOPS 와 대역폭으로 계산한 값이다.",
         notClaim:
-          "decode 처럼 query 가 짧은 경우의 효율이나 다른 parallel 축과의 결합 비용을 보장하지 않습니다.",
+          "decode 처럼 query 가 짧은 경우의 효율이나 다른 parallel 축과의 결합 비용은 보장하지 않는다.",
         sectionId: "paper-ring-attention",
       },
     ],
@@ -181269,75 +181269,75 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/parallelism-strategy-and-placement": {
     entryNote:
-      "앞 글에서 TP 가 layer 마다 all-reduce 두 번, PP 가 stage 경계마다 한 번, DP 가 0 번 통신하고 그 시간이 α + n/B 라는 것을 봤다고 가정합니다. 이 글은 그 숫자를 실제 node 와 link 위에 올려 degree 와 배치를 고릅니다.",
+      "TP는 layer마다 all-reduce를 두 번, PP는 stage 경계마다 한 번, DP는 0번 통신하고 그 시간이 α + n/B라는 것을 앞 글에서 봤다고 가정한다. 여기서는 그 숫자를 실제 node와 link 위에 올려 degree와 배치를 고른다.",
     coreIdea:
-      "Parallelism 전략은 mesh 의 각 축에 degree 를 배정하고 shard 를 topology 에 맞게 놓는 결정이며, 통신이 잦은 TP 는 NVSwitch 안에, PP 와 DP 는 node 경계에 두어 통신 대 계산 비율 R 을 1 아래로 낮춰야 GPU 를 늘린 만큼 strong·weak scaling 이 나옵니다.",
+      "Parallelism 전략은 mesh의 각 축에 degree를 배정하고 shard를 topology에 맞게 놓는 결정이다. 통신이 잦은 TP는 NVSwitch 안에, PP와 DP는 node 경계에 두어 통신 대 계산 비율 R을 1 아래로 낮춰야 GPU를 늘린 만큼 strong·weak scaling이 나온다.",
     assumedKnowledge: [
       {
         id: "model-parallel-replica-layout",
-        role: "GPU 수 = DP × TP × PP 라는 layout 이 mesh 의 출발점입니다.",
+        role: "GPU 수 = DP × TP × PP라는 layout이 mesh의 출발점이다.",
       },
       {
         id: "tp-allreduce-per-layer",
-        role: "TP 를 빠른 link 에 가둬야 하는 이유와 통신 시간의 분자입니다.",
+        role: "TP를 빠른 link에 가둬야 하는 이유이자 통신 시간의 분자다.",
       },
       {
         id: "pipeline-parallel-bubble",
-        role: "PP degree 를 node 수로 제한하는 bubble 과 latency penalty 입니다.",
+        role: "PP degree를 node 수로 제한하는 것은 bubble과 latency penalty다.",
       },
       {
         id: "data-parallel-replicas",
-        role: "replica 가 들어갈 때 가장 싼 축이라는 weak scaling 의 근거입니다.",
+        role: "replica가 들어갈 때 가장 싼 축이라는 weak scaling의 근거다.",
       },
       {
         id: "collective-alpha-beta-cost-model",
-        role: "두 fabric 계층을 α 와 B 값으로 적는 틀입니다.",
+        role: "두 fabric 계층을 α와 B 값으로 적는 틀이다.",
       },
       {
         id: "nvlink-device-fabric-boundary",
-        role: "NVLink·NVSwitch path 가 node-local 이라는 경계이며 NVSwitch 라는 이름의 정본입니다.",
+        role: "NVLink·NVSwitch path가 node-local이라는 경계이며, NVSwitch라는 이름의 정본이다.",
       },
       {
         id: "decode-memory-bound-regime",
-        role: "통신 대 계산 비율의 분모인 decode 계산 시간입니다.",
+        role: "통신 대 계산 비율의 분모가 되는 decode 계산 시간이다.",
       },
       {
         id: "quantized-kernel-amdahl-bound",
-        role: "나눌 수 없는 부분이 상한을 정한다는 Amdahl 형태의 정본입니다.",
+        role: "나눌 수 없는 부분이 상한을 정한다는 Amdahl 형태의 정본이다.",
       },
       {
         id: "cuda-stream-ordering",
-        role: "overlap 이 실제로 겹칠 수 있는 stream 조건입니다.",
+        role: "overlap이 실제로 겹칠 수 있는 stream 조건이다.",
       },
       {
         id: "sequence-and-context-parallel-attention",
-        role: "Ring Attention 이 overlap 의 구체 예입니다.",
+        role: "Ring Attention은 overlap의 구체 예다.",
       },
     ],
     introducedHere: [
       {
         id: "parallelism-mesh-strategy",
-        role: "degree 배정·mesh·hybrid parallelism 을 정의하고 같은 GPU 수의 mesh 후보를 세웁니다.",
+        role: "degree 배정·mesh·hybrid parallelism을 정의하고, 같은 GPU 수의 mesh 후보를 세운다.",
       },
       {
         id: "node-boundary-fabric-tiers",
-        role: "NVSwitch 도메인과 InfiniBand 의 대역폭·latency 차이를 배치 수치로 적습니다.",
+        role: "NVSwitch 도메인과 InfiniBand의 대역폭·latency 차이를 배치 수치로 적는다.",
       },
       {
         id: "topology-aware-shard-placement",
-        role: "mesh 좌표를 물리 GPU 에 대응시키며 통신이 잦은 축을 빠른 link 에 놓는 규칙을 정합니다.",
+        role: "mesh 좌표를 물리 GPU에 대응시키면서, 통신이 잦은 축을 빠른 link에 놓는 규칙을 정한다.",
       },
       {
         id: "strong-weak-scaling-efficiency",
-        role: "strong·weak scaling efficiency 의 식과 추론에서 TP·DP 가 어느 쪽인지 정합니다.",
+        role: "strong·weak scaling efficiency의 식을 세우고, 추론에서 TP·DP가 어느 쪽인지 정한다.",
       },
       {
         id: "comm-to-compute-ratio-bottleneck",
-        role: "통신 대 계산 비율 R 로 병목이 GPU 인지 link 인지 판정합니다.",
+        role: "통신 대 계산 비율 R로 병목이 GPU인지 link인지 가른다.",
       },
       {
         id: "communication-compute-overlap",
-        role: "겹친 비율 o 가 효율을 얼마나 올리고 α 앞에서 왜 멈추는지 설명합니다.",
+        role: "겹친 비율 o가 효율을 얼마나 올리는지, α 앞에서 왜 멈추는지를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -181345,67 +181345,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "parallelism-mesh-strategy",
         sectionId: "strategy",
         intuition:
-          "이사 트럭 16 대를 짐 하나에 어떻게 배정하느냐의 문제로, 짐을 잘게 나눠 모두 싣게 할지 두 조로 나눠 두 집을 동시에 옮길지가 mesh 입니다.",
+          "이사 트럭 16대를 짐 하나에 어떻게 배정할지의 문제와 같다. 짐을 잘게 나눠 모두에 싣게 할지, 두 조로 나눠 두 집을 동시에 옮길지가 mesh다.",
         workedExample:
-          "16 GPU 에 70B 를 놓는 mesh 는 TP 16, TP 8 × PP 2, TP 8 × DP 2 가 있고 GPU 당 weight 는 8.75 GB 또는 17.5 GB 로 비슷하지만 node 경계를 지나는 byte 가 8.4 ms 어치, 1 MB, 0 으로 다릅니다.",
+          "16 GPU에 70B를 놓는 mesh에는 TP 16, TP 8 × PP 2, TP 8 × DP 2가 있다. GPU당 weight는 8.75 GB 또는 17.5 GB로 비슷한데, node 경계를 지나는 양은 8.4 ms어치, 1 MB, 0으로 다르다.",
         boundary:
-          "mesh 는 degree 의 조합일 뿐 어느 물리 GPU 가 어느 좌표인지는 정하지 않으므로 mesh 만으로 통신량이 확정되지 않습니다.",
+          "mesh는 degree의 조합일 뿐 어느 물리 GPU가 어느 좌표인지는 정하지 않으므로, mesh만으로는 통신량이 확정되지 않는다.",
       },
       {
         id: "node-boundary-fabric-tiers",
         sectionId: "fabric-tiers",
         intuition:
-          "같은 건물 안의 복도와 건물 사이의 도로처럼, 안에서는 누구와도 빨리 오가지만 밖으로 나가면 문을 지나야 하고 훨씬 느립니다.",
+          "같은 건물 안의 복도와 건물 사이의 도로를 떠올리면 된다. 안에서는 누구에게나 빨리 오가지만, 밖으로 나가려면 문을 지나야 하고 훨씬 느리다.",
         workedExample:
-          "Hopper NVSwitch 도메인은 GPU 당 900 GB/s · α 약 5 μs, 400 Gb/s InfiniBand 는 방향당 50 GB/s · α 약 15 μs 로 1 MB all-reduce 가 7 μs 와 52 μs 로 갈립니다.",
+          "Hopper NVSwitch 도메인은 GPU당 900 GB/s · α 약 5 μs, 400 Gb/s InfiniBand는 방향당 50 GB/s · α 약 15 μs여서 1 MB all-reduce가 7 μs와 52 μs로 갈린다.",
         boundary:
-          "NVL72 같은 rack 급 NVLink 도메인은 node 경계가 8 장이 아니며, InfiniBand 의 GPU 당 대역폭은 adapter 수와 rail 구성에 따라 달라 사양표 값이 아닙니다.",
+          "NVL72 같은 rack 급 NVLink 도메인은 node 경계가 8장이 아니다. InfiniBand의 GPU당 대역폭은 adapter 수와 rail 구성에 따라 달라져 사양표 값이 아니다.",
       },
       {
         id: "topology-aware-shard-placement",
         sectionId: "placement",
         intuition:
-          "자주 대화해야 하는 팀원을 같은 방에 앉히고 가끔 보고만 하는 팀은 다른 층에 두는 자리 배치입니다.",
+          "자주 이야기해야 하는 팀원은 같은 방에 앉히고, 가끔 보고만 하는 팀은 다른 층에 두는 자리 배치와 같다.",
         workedExample:
-          "TP 8 × PP 2 에서 TP 그룹을 node 0 의 GPU 0~7 에 모으면 node 경계는 stage 경계 1 MB 뿐이지만, GPU 0~3 과 8~11 로 걸치면 layer 마다의 all-reduce 가 InfiniBand 를 지나 후보 A 와 같은 8.4 ms 가 됩니다.",
+          "TP 8 × PP 2에서 TP 그룹을 node 0의 GPU 0~7에 모으면 node 경계를 지나는 것은 stage 경계의 1 MB뿐이다. GPU 0~3과 8~11로 걸치면 layer마다의 all-reduce가 InfiniBand를 지나 후보 A와 같은 8.4 ms가 된다.",
         boundary:
-          "runtime 의 기본 rank 배정이 항상 host 순서라는 보장이 없으므로 기동 log 의 rank·host 대응을 확인하기 전에는 placement 가 맞다고 말할 수 없습니다.",
+          "runtime의 기본 rank 배정이 언제나 host 순서라는 보장은 없으므로, 기동 log의 rank·host 대응을 확인하기 전에는 placement가 맞다고 말할 수 없다.",
       },
       {
         id: "strong-weak-scaling-efficiency",
         sectionId: "scaling",
         intuition:
-          "일꾼을 두 배로 늘렸을 때 같은 밭을 반나절에 끝내면 strong, 두 배 넓은 밭을 같은 하루에 끝내면 weak scaling 입니다.",
+          "일꾼을 두 배로 늘렸을 때 같은 밭을 반나절에 끝내면 strong, 두 배 넓은 밭을 같은 하루에 끝내면 weak scaling이다.",
         workedExample:
-          "TP 8 의 TPOT 6.3 ms 는 가상의 단일 GPU 42 ms 대비 42/(8 × 6.3) = 83% 의 strong scaling 이고, DP 2 는 요청 두 배에 TPOT 그대로라 weak scaling 약 100% 입니다.",
+          "TP 8의 TPOT 6.3 ms는 가상의 단일 GPU 42 ms에 견주면 42/(8 × 6.3) = 83%의 strong scaling이고, DP 2는 요청이 두 배여도 TPOT이 그대로라 weak scaling이 약 100%다.",
         boundary:
-          "T(1) 은 model 이 GPU 한 장에 들어간다고 가정한 계산값이라 실측이 아니며, weak scaling 은 router 가 균등할 때만 100% 에 가깝습니다.",
+          "T(1)은 model이 GPU 한 장에 들어간다고 가정한 계산값이라 실측이 아니다. weak scaling은 router가 균등할 때에만 100%에 가깝다.",
       },
       {
         id: "comm-to-compute-ratio-bottleneck",
         sectionId: "overlap-bottleneck",
         intuition:
-          "회의 시간이 작업 시간보다 길어지면 사람을 더 뽑아도 일이 빨라지지 않는 것과 같습니다.",
+          "회의 시간이 작업 시간보다 길어지면 사람을 더 뽑아도 일이 빨라지지 않는 것과 같다.",
         workedExample:
-          "후보 C 는 통신 1.1 ms 대 계산 5.2 ms 로 R = 0.21 이라 GPU 가 병목이고, 후보 A 는 8.4 대 2.6 으로 R = 3.2 라 link 가 병목이며 GPU 가 두 배인데 token 당 시간은 더 깁니다.",
+          "후보 C는 통신 1.1 ms 대 계산 5.2 ms로 R = 0.21이라 GPU가 병목이다. 후보 A는 8.4 대 2.6으로 R = 3.2라 link가 병목이며, GPU가 두 배인데도 token당 시간은 더 길다.",
         boundary:
-          "R 은 step 평균이므로 prefill 과 decode 를 섞은 batch 에서는 phase 별로 따로 재야 하고, R 이 낮아도 routing 이나 bubble 로 throughput 이 안 오를 수 있습니다.",
+          "R은 step 평균이므로 prefill과 decode를 섞은 batch에서는 phase별로 따로 재야 한다. R이 낮아도 routing이나 bubble 때문에 throughput이 안 오를 수 있다.",
       },
       {
         id: "communication-compute-overlap",
         sectionId: "overlap-bottleneck",
         intuition:
-          "빨래를 돌리는 동안 설거지를 하면 두 일의 시간이 겹쳐 사라지지만, 세탁기 문을 여닫는 시간은 아무리 겹쳐도 남습니다.",
+          "빨래가 돌아가는 동안 설거지를 하면 두 일의 시간이 겹쳐 사라진다. 다만 세탁기 문을 여닫는 시간은 아무리 겹쳐도 남는다.",
         workedExample:
-          "R = 3.2 인 후보 A 는 o = 0 에서 E = 24%, o = 0.5 로 올려도 38% 에 그치고, R = 0.21 인 후보 C 는 o = 0 에서도 83% 입니다.",
+          "R = 3.2인 후보 A는 o = 0에서 E = 24%이고 o = 0.5로 올려도 38%에 그치지만, R = 0.21인 후보 C는 o = 0에서도 83%다.",
         boundary:
-          "all-reduce 결과가 다음 layer 의 입력이면 그 layer 와 겹칠 수 없어 GEMM 을 chunk 로 잘라야 하고, α 가 지배하는 decode 의 1 MB message 는 chunk 마다 α 가 다시 붙어 o 가 오르지 않습니다.",
+          "all-reduce 결과가 다음 layer의 입력이면 그 layer와는 겹칠 수 없어 GEMM을 chunk로 잘라야 한다. α가 지배하는 decode의 1 MB message는 chunk마다 α가 다시 붙어 o가 오르지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Mesh",
-        relation: "GPU 수를 축에 배정하는 결정과 그 후보를 세웁니다.",
+        relation: "GPU 수를 축에 배정하는 결정과 그 후보를 세운다.",
         concepts: [
           "model-parallel-replica-layout",
           "parallelism-mesh-strategy",
@@ -181413,7 +181413,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Fabric",
-        relation: "node 안팎의 두 link 계층을 α 와 B 로 적습니다.",
+        relation: "node 안팎의 두 link 계층을 α와 B로 적는다.",
         concepts: [
           "nvlink-device-fabric-boundary",
           "collective-alpha-beta-cost-model",
@@ -181422,7 +181422,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 Placement",
-        relation: "통신이 잦은 축을 빠른 link 에 놓아 후보를 비교합니다.",
+        relation: "통신이 잦은 축을 빠른 link에 놓고 후보를 비교한다.",
         concepts: [
           "tp-allreduce-per-layer",
           "pipeline-parallel-bubble",
@@ -181433,7 +181433,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 판정",
         relation:
-          "통신 대 계산 비율과 scaling efficiency 로 배치를 채점합니다.",
+          "통신 대 계산 비율과 scaling efficiency로 배치를 채점한다.",
         concepts: [
           "decode-memory-bound-regime",
           "comm-to-compute-ratio-bottleneck",
@@ -181443,7 +181443,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 Overlap",
-        relation: "남은 통신을 계산 뒤에 숨기는 조건과 한계입니다.",
+        relation: "남은 통신을 계산 뒤에 숨기는 조건과 그 한계다.",
         concepts: [
           "cuda-stream-ordering",
           "sequence-and-context-parallel-attention",
@@ -181455,7 +181455,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Parallelism strategy, mesh, hybrid parallelism 세 용어가 각각 무엇을 가리키는지 16 GPU 의 예로 설명하세요.",
+          "Parallelism strategy, mesh, hybrid parallelism이라는 세 용어는 각각 무엇을 가리킬까? 16 GPU의 예로 설명해 보자.",
         answerChecklist: [
           "degree 배정",
           "축 이름 격자",
@@ -181468,7 +181468,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "NVSwitch 도메인과 InfiniBand 의 대역폭·latency 차이를 수치로 적고 1 MB all-reduce 한 번의 시간을 두 계층에서 비교하세요.",
+          "NVSwitch 도메인과 InfiniBand의 대역폭·latency 차이를 수치로 적고, 1 MB all-reduce 한 번의 시간은 두 계층에서 각각 얼마인지 비교해 보자.",
         answerChecklist: [
           "900 vs 50 GB/s",
           "18 배",
@@ -181481,7 +181481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Topology-aware placement 의 규칙을 한 문장으로 쓰고 TP·PP·DP 를 어느 link 에 두는지 답하세요.",
+          "Topology-aware placement의 규칙을 한 문장으로 쓰면? TP·PP·DP는 각각 어느 link에 둘까?",
         answerChecklist: [
           "통신 잦은 축을 빠른 link 에",
           "TP 는 NVSwitch",
@@ -181494,7 +181494,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "70B FP16 을 16 GPU 에 놓는 세 mesh 후보의 node 경계 통신량과 TPOT 을 비교하고 어느 것이 답인지 고르세요.",
+          "70B FP16을 16 GPU에 놓는 세 mesh 후보의 node 경계 통신량과 TPOT을 비교하면 어느 것이 답일까?",
         answerChecklist: ["A 8.4 ms", "B 1 MB 한 번", "C 0 byte", "C 6.3 ms"],
         requiredConcepts: [
           "topology-aware-shard-placement",
@@ -181505,7 +181505,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Strong scaling 과 weak scaling 의 식을 쓰고 추론에서 TP 와 DP 가 각각 어느 쪽 축인지 설명하세요.",
+          "strong scaling과 weak scaling의 식은 무엇이고, 추론에서 TP와 DP는 각각 어느 쪽 축일까?",
         answerChecklist: [
           "T(1)/(N·T(N))",
           "T(1,W)/T(N,NW)",
@@ -181518,7 +181518,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "통신 대 계산 비율 R 의 정의와 R 이 1 을 넘을 때 GPU 를 늘려도 빨라지지 않는 이유를 설명하세요.",
+          "통신 대 계산 비율 R은 어떻게 정의하며, R이 1을 넘으면 왜 GPU를 늘려도 빨라지지 않을까?",
         answerChecklist: [
           "T_comm / T_comp",
           "병목이 link 로 이동",
@@ -181531,7 +181531,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TP 8 × PP 2 mesh 에서 TP 그룹이 두 node 에 걸치도록 rank 가 배정됐을 때 통신량이 어떻게 변하는지 계산하고 점검 방법을 제시하세요.",
+          "TP 8 × PP 2 mesh에서 TP 그룹이 두 node에 걸치도록 rank가 배정되면 통신량은 어떻게 변할까? 계산해 보고 점검 방법도 제시해 보자.",
         answerChecklist: [
           "all-reduce 가 InfiniBand",
           "8.4 ms",
@@ -181547,7 +181547,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "R = 3.2 인 배치에 overlap 을 0.5 만큼 적용했을 때의 효율을 계산하고 왜 placement 변경이 overlap 보다 먼저인지 설명하세요.",
+          "R = 3.2인 배치에 overlap을 0.5만큼 적용하면 효율은 얼마일까? placement를 바꾸는 일이 overlap보다 먼저인 이유도 설명해 보자.",
         answerChecklist: [
           "1/(1+R(1−o))",
           "24% → 38%",
@@ -181563,7 +181563,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "405B FP16 을 8 × 80 GB node 네 대에 놓을 때 degree 선택 절차를 따라 TP·PP·DP 를 정하고 그 근거를 적으세요.",
+          "405B FP16을 8 × 80 GB node 네 대에 놓는다면, degree 선택 절차를 따라 TP·PP·DP를 어떻게 정할까? 근거도 함께 적어 보자.",
         answerChecklist: [
           "810 GB",
           "g_min > 8",
@@ -181580,7 +181580,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Megatron-LM 의 74%·77% weak scaling 수치를 추론 배치에 그대로 옮겨 적으면 안 되는 이유와 그래도 유효한 크기 감각이 무엇인지 설명하세요.",
+          "Megatron-LM의 74%·77% weak scaling 수치를 추론 배치에 그대로 옮겨 적으면 안 되는 이유는 무엇일까? 그래도 유효한 크기 감각은 무엇일까?",
         answerChecklist: [
           "training throughput",
           "backward 포함",
@@ -181596,14 +181596,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA NVLink and NVLink Switch",
         href: "https://www.nvidia.com/en-us/data-center/nvlink/",
         problem:
-          "node 안 GPU 사이의 대역폭이 얼마이고 NVSwitch 가 무엇을 하는가",
+          "node 안 GPU 사이의 대역폭은 얼마이고 NVSwitch는 무엇을 하는가",
         contribution:
-          "4 세대 NVLink 의 GPU 당 900 GB/s, 5 세대 1,800 GB/s 와 NVLink Switch chip 이 여러 NVLink 를 모아 all-to-all GPU 통신을 full NVLink 속도로 제공한다는 설명을 제공합니다.",
+          "4세대 NVLink의 GPU당 900 GB/s, 5세대 1,800 GB/s, 그리고 NVLink Switch chip이 여러 NVLink를 모아 all-to-all GPU 통신을 full NVLink 속도로 제공한다는 설명을 담고 있다.",
         assumptions:
-          "사양표의 총 대역폭이며 방향·collective 알고리즘에 따라 실제 달성치는 다릅니다.",
-        evidenceScope: "NVIDIA 공식 제품 페이지의 사양이며 2026-08 기준입니다.",
+          "사양표의 총 대역폭이며, 방향과 collective 알고리즘에 따라 실제 달성치는 다르다.",
+        evidenceScope: "NVIDIA 공식 제품 페이지의 사양이며 2026-08 기준이다.",
         notClaim:
-          "collective 가 그 대역폭에 도달한다거나 α 값이 얼마라는 뜻은 아닙니다.",
+          "collective가 그 대역폭에 도달한다거나 α 값이 얼마라는 뜻은 아니다.",
         sectionId: "paper-nvlink",
       },
       {
@@ -181612,13 +181612,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "model parallel 과 model + data parallel 이 GPU 수에 따라 얼마나 효율을 유지하는가",
         contribution:
-          "NVSwitch 300 GB/s 와 InfiniBand 100 GB/s 의 DGX-2H 32 대에서 8-way model parallel 77%, 512 GPU model + data parallel 74% 의 weak scaling 을 보고합니다.",
+          "NVSwitch 300 GB/s와 InfiniBand 100 GB/s의 DGX-2H 32대에서 8-way model parallel 77%, 512 GPU model + data parallel 74%의 weak scaling을 보고한다.",
         assumptions:
-          "hidden per head 96 을 고정한 GPT-2 계열 training 이며 batch 8 또는 512 의 고정 부하입니다.",
+          "hidden per head 96을 고정한 GPT-2 계열 training이며, batch 8 또는 512의 고정 부하다.",
         evidenceScope:
-          "저자 자기보고의 training throughput 이며 2019 년 hardware 기준입니다.",
+          "저자가 스스로 보고한 training throughput이며 2019년 hardware 기준이다.",
         notClaim:
-          "inference decode 의 scaling efficiency 가 같다거나 현재 hardware 에서 같은 비율이 나온다는 뜻은 아닙니다.",
+          "inference decode의 scaling efficiency가 같다거나 현재 hardware에서 같은 비율이 나온다는 뜻은 아니다.",
         sectionId: "paper-megatron-scaling",
       },
       {
@@ -181627,13 +181627,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "model 크기와 node 구성에 따라 tensor·pipeline·data parallel 을 어떻게 고르는가",
         contribution:
-          "한 node 에 들어가면 TP, 안 들어가면 TP 를 node 당 GPU 수로 PP 를 node 수로 두고, NVLink 없는 node 는 PP 를, node 를 넘는 TP 는 InfiniBand 를 요구한다는 권고를 적습니다.",
+          "node 하나에 들어가면 TP, 안 들어가면 TP를 node당 GPU 수로 PP를 node 수로 둔다. NVLink 없는 node는 PP를, node를 넘는 TP는 InfiniBand를 요구한다는 권고를 적는다.",
         assumptions:
-          "vLLM 의 multiprocessing·Ray backend 와 균질 node 구성을 전제합니다.",
+          "vLLM의 multiprocessing·Ray backend와 균질한 node 구성을 전제한다.",
         evidenceScope:
-          "vLLM 공식 문서의 권고이며 성능 수치는 인용하지 않습니다.",
+          "vLLM 공식 문서의 권고이며 성능 수치는 인용하지 않는다.",
         notClaim:
-          "vLLM 이 degree 를 자동으로 고른다거나 다른 engine 에도 같은 권고가 적용된다는 뜻은 아닙니다.",
+          "vLLM이 degree를 자동으로 고른다거나 다른 engine에도 같은 권고가 적용된다는 뜻은 아니다.",
         sectionId: "paper-vllm-parallelism",
       },
     ],
@@ -199747,102 +199747,102 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/datacenter-site-readiness": {
     coreIdea:
-      "가속기 서버 도입에서 실제로 막히는 지점은 서버 사양서 밖의 현장 조건이므로, 바닥 하중과 내진 요구처럼 바꾸기 어려운 제약부터 확인하고 회로 용량과 냉각 설비를 거쳐 서버 구성을 고르는 순서로 진행해야 합니다.",
+      "가속기 서버를 들일 때 실제로 막히는 곳은 서버 사양서 밖의 현장 조건이므로, 바닥 하중과 내진 요구처럼 바꾸기 어려운 제약부터 확인하고 회로 용량과 냉각 설비를 거쳐 서버 구성을 고르는 순서로 진행해야 한다.",
     assumedKnowledge: [
-      { id: "module-form-factor-consequences", role: "폼팩터가 전력 상한과 냉각 방식을 정한다는 관계입니다." },
-      { id: "consumer-gpu-interconnect-regression", role: "소비자 카드와 서버 카드의 설계 전제 차이입니다." },
-      { id: "nvme-thermal-serviceability-envelope", role: "장비 단위 발열과 정비 동선의 관계입니다." },
+      { id: "module-form-factor-consequences", role: "폼팩터가 전력 상한과 냉각 방식을 정한다는 관계다." },
+      { id: "consumer-gpu-interconnect-regression", role: "소비자 카드와 서버 카드는 설계 전제가 다르다." },
+      { id: "nvme-thermal-serviceability-envelope", role: "장비 단위 발열과 정비 동선의 관계다." },
     ],
     introducedHere: [
-      { id: "delivery-path-hold-point", role: "포장 상태로 실제 경로를 통과시키고 문서 revision을 묶는 첫 관문을 정의합니다." },
-      { id: "card-cooling-type-boundary", role: "네 가지 냉각 방식과 각각이 요구하는 조건을 정의합니다." },
-      { id: "chassis-airflow-direction-contract", role: "통로 배치와 기류 방향이 맞아야 한다는 전제를 고정합니다." },
-      { id: "nameplate-versus-sustained-power", role: "회로 사이징에 쓸 값을 구분합니다." },
-      { id: "feed-redundancy-capacity-rule", role: "이중화가 성립하는 용량 조건을 세웁니다." },
-      { id: "rack-floor-load-check", role: "면하중과 점하중을 각각 계산하는 방법을 정의합니다." },
-      { id: "point-load-mitigation", role: "점하중이 넘칠 때의 완화 수단과 그 한계를 정리합니다." },
-      { id: "seismic-anchoring-requirement", role: "내진 고정이 성립하는 네 조건을 고정합니다." },
+      { id: "delivery-path-hold-point", role: "포장 상태로 실제 경로를 통과시키고 문서 revision을 묶는 첫 관문을 정의한다." },
+      { id: "card-cooling-type-boundary", role: "네 가지 냉각 방식과 방식마다 요구하는 조건을 정의한다." },
+      { id: "chassis-airflow-direction-contract", role: "통로 배치와 기류 방향이 맞아야 한다는 전제를 고정한다." },
+      { id: "nameplate-versus-sustained-power", role: "회로 사이징에 쓸 값을 구분한다." },
+      { id: "feed-redundancy-capacity-rule", role: "이중화가 성립하는 용량 조건을 세운다." },
+      { id: "rack-floor-load-check", role: "면하중과 점하중을 각각 계산하는 방법을 정의한다." },
+      { id: "point-load-mitigation", role: "점하중이 넘칠 때의 완화 수단과 그 한계를 정리한다." },
+      { id: "seismic-anchoring-requirement", role: "내진 고정이 성립하는 네 조건을 고정한다." },
     ],
     conceptExplanations: [
       {
         id: "delivery-path-hold-point",
         sectionId: "delivery-path",
         intuition:
-          "가구가 방 안에 들어갈 자리만 보는 것이 아니라 현관문과 계단 모서리를 통과하는지도 재는 것과 같습니다.",
+          "가구를 들일 때 방 안에 놓을 자리만 보지 않고 현관문과 계단 모서리를 지나는지도 재는 것과 같다.",
         workedExample:
-          "포장 상태 장비가 엘리베이터 정격이나 가장 좁은 문을 넘으면 설치실 바닥이 충분해도 그 경로로 반입할 수 없습니다. SLD·rack elevation·P&ID·반입 동선도 같은 revision이어야 합니다.",
+          "포장 상태 장비가 엘리베이터 정격이나 가장 좁은 문을 넘으면 설치실 바닥이 충분해도 그 경로로는 반입할 수 없다. SLD·rack elevation·P&ID·반입 동선도 같은 revision이어야 한다.",
         boundary:
-          "제품 외형 대신 포장 외형을 쓰고, 최종 정적 하중과 운반 중 rolling·point load를 구분합니다. 미승인 항목은 현장 재량이 아니라 stop-work 조건입니다.",
+          "제품 외형 대신 포장 외형을 쓰고, 최종 정적 하중과 운반 중 rolling·point load를 구분한다. 미승인 항목은 현장 재량이 아니라 stop-work 조건이다.",
       },
       {
         id: "card-cooling-type-boundary",
         sectionId: "cooling-type",
         intuition:
-          "같은 카드라도 뜨거운 바람을 밖으로 내보내는지 방 안에 흩뿌리는지에 따라 여러 장을 붙일 수 있는지가 갈립니다.",
+          "같은 카드라도 뜨거운 바람을 밖으로 내보내느냐 방 안에 흩뿌리느냐에 따라 여러 장을 붙일 수 있는지가 갈린다.",
         workedExample:
-          "후면 배기형은 옆 카드를 데우지 않아 밀집 구성에 맞고, 개방형 축류는 조용하지만 배기가 섀시 안에 남아 안쪽 카드가 과열됩니다.",
+          "후면 배기형은 옆 카드를 데우지 않아 밀집 구성에 맞고, 개방형 축류는 조용하지만 배기가 섀시 안에 남아 안쪽 카드가 과열된다.",
         boundary:
-          "액체 냉각과 액침은 서버만 바꿔서 되는 선택이 아니라 분배 장치·배관·누수 감지 같은 전산실 설비가 함께 있어야 합니다.",
+          "액체 냉각과 액침은 서버만 바꿔서 되는 선택이 아니라 분배 장치·배관·누수 감지 같은 전산실 설비가 함께 있어야 한다.",
       },
       {
         id: "chassis-airflow-direction-contract",
         sectionId: "airflow-direction",
         intuition:
-          "모두가 같은 방향을 보고 서 있어야 앞사람의 숨을 마시지 않습니다.",
+          "모두 같은 방향을 보고 서야 앞사람의 숨을 마시지 않는다.",
         workedExample:
-          "앞에서 흡기하고 뒤로 배기하는 전제에서 방향이 다른 장비가 섞이면 그 장비가 더운 통로 공기를 마시고 주변 흡기 온도까지 올립니다.",
+          "앞에서 흡기하고 뒤로 배기한다는 전제에서 방향이 다른 장비가 섞이면, 그 장비는 더운 통로 공기를 마시고 주변 흡기 온도까지 올린다.",
         boundary:
-          "확인 항목은 방향뿐 아니라 흡기 허용 온도 등급과 앞뒤 여유 공간까지입니다. 여유 공간은 케이블과 문 때문에 도면보다 좁아지므로 실측이 필요합니다.",
+          "확인 항목은 방향에 그치지 않고 흡기 허용 온도 등급과 앞뒤 여유 공간까지다. 여유 공간은 케이블과 문 때문에 도면보다 좁아지므로 실측이 필요하다.",
       },
       {
         id: "nameplate-versus-sustained-power",
         sectionId: "power-sizing",
         intuition:
-          "차의 최고 속도와 실제 주행 속도가 다르듯 명판과 실제 소비는 다른 값입니다.",
+          "차의 최고 속도와 실제 주행 속도가 다르듯 명판과 실제 소비는 다른 값이다.",
         workedExample:
-          "회로 용량은 섀시 지속 부하의 합에 여유율을 곱해 잡고, 이중 급전이면 각 경로가 감당해야 할 몫으로 다시 나눕니다.",
+          "회로 용량은 섀시 지속 부하의 합에 여유율을 곱해 잡고, 이중 급전이면 각 경로가 감당해야 할 몫으로 다시 나눈다.",
         boundary:
-          "지속 부하를 유휴 상태에서 재면 과소 산정됩니다. 여유율과 회로 산정 기준은 지역 전기 규정을 따르며 이 글의 식은 구조만 보여 줍니다.",
+          "지속 부하를 유휴 상태에서 재면 적게 산정된다. 여유율과 회로 산정 기준은 지역 전기 규정을 따르며 이 글의 식은 구조만 보여 준다.",
       },
       {
         id: "feed-redundancy-capacity-rule",
         sectionId: "redundancy",
         intuition:
-          "예비 낙하산은 본 낙하산의 절반 크기여서는 쓸모가 없습니다.",
+          "예비 낙하산이 본 낙하산의 절반 크기라면 쓸모가 없다.",
         workedExample:
-          "두 경로에 절반씩 나눠 설계하면 평소에는 여유로워 보이지만 한쪽이 끊기는 순간 남은 쪽이 두 배를 받아 차단됩니다.",
+          "두 경로에 절반씩 나눠 설계하면 평소에는 여유로워 보이지만 한쪽이 끊기는 순간 남은 쪽이 두 배를 받아 차단된다.",
         boundary:
-          "모듈 이중화와 급전 이중화는 다른 층위입니다. 섀시 사양과 랙·건물 배전을 나눠 확인해야 한 지점 고장으로 랙이 죽지 않습니다.",
+          "모듈 이중화와 급전 이중화는 다른 층위다. 섀시 사양과 랙·건물 배전을 나눠 확인해야 한 지점 고장으로 랙이 죽지 않는다.",
       },
       {
         id: "rack-floor-load-check",
         sectionId: "floor-load",
         intuition:
-          "같은 사람이 스키를 신으면 눈에 안 빠지고 하이힐을 신으면 빠지는 것과 같은 차이입니다.",
+          "같은 사람이 스키를 신으면 눈에 안 빠지고 하이힐을 신으면 빠지는 것과 같은 차이다.",
         workedExample:
-          "1,400 kg 랙이 0.6 m × 1.2 m면 면하중은 약 1,944 kg/m²이고, 레벨러 네 개면 점하중은 한 점당 350 kg입니다.",
+          "1,400 kg 랙이 0.6 m × 1.2 m면 면하중은 약 1,944 kg/m²이고, 레벨러 네 개면 점하중은 한 점당 350 kg이다.",
         boundary:
-          "무게가 접지점에 고르게 분배된다는 가정이며 실제로는 장비 배치에 따라 치우칩니다. 이동 중에는 캐스터에 실려 접지 면적이 더 작아지므로 운반 경로도 확인해야 합니다.",
+          "무게가 접지점에 고르게 나뉜다는 가정이며 실제로는 장비 배치에 따라 치우친다. 이동 중에는 캐스터에 실려 접지 면적이 더 작아지므로 운반 경로도 확인해야 한다.",
       },
       {
         id: "point-load-mitigation",
         sectionId: "load-arithmetic",
         intuition:
-          "발이 빠지면 발 밑에 널빤지를 깔아 면적을 넓힙니다.",
+          "발이 빠지면 발 밑에 널빤지를 깔아 면적을 넓힌다.",
         workedExample:
-          "하중 분산판으로 접지 면적을 넓히면 점하중이 내려가고, 랙 간격을 띄우면 구역 평균 면하중이 내려갑니다.",
+          "하중 분산판으로 접지 면적을 넓히면 점하중이 내려가고, 랙 간격을 띄우면 구역 평균 면하중이 내려간다.",
         boundary:
-          "분산판은 점하중만 완화하고 면하중은 그대로입니다. 어느 쪽이든 건물 도면과 구조 담당의 확인이 필요하며 IT 조직이 단독으로 결정할 수 없습니다.",
+          "분산판은 점하중만 완화하고 면하중은 그대로다. 어느 쪽이든 건물 도면과 구조 담당의 확인이 필요하며 IT 조직이 단독으로 결정할 수 없다.",
       },
       {
         id: "seismic-anchoring-requirement",
         sectionId: "seismic",
         intuition:
-          "무거운 짐을 높이 실은 수레는 바닥에 묶어 두지 않으면 흔들릴 때 먼저 넘어집니다.",
+          "무거운 짐을 높이 실은 수레는 바닥에 묶어 두지 않으면 흔들릴 때 먼저 넘어진다.",
         workedExample:
-          "가장 높은 위험 등급은 수평 0.8 g·수직 1.0 g 수준의 가속도 시험에서 전도와 변형, 연결 이탈이 없을 것을 요구하며 지정된 고정 방식으로 시공했을 때 성립합니다.",
+          "가장 높은 위험 등급은 수평 0.8 g·수직 1.0 g 수준의 가속도 시험에서 전도와 변형, 연결 이탈이 없을 것을 요구하며 지정된 고정 방식으로 시공했을 때 성립한다.",
         boundary:
-          "랙 등급만으로 끝나지 않습니다. 고정 시공, 섀시 전후면 고정, 케이블·배관 여유가 함께 갖춰져야 하고 요구 수준은 지역 건축 기준이 정합니다.",
+          "랙 등급만으로 끝나지 않는다. 고정 시공, 섀시 전후면 고정, 케이블·배관 여유가 함께 갖춰져야 하고 요구 수준은 지역 건축 기준이 정한다.",
       },
     ],
     conceptStages: [
@@ -199876,7 +199876,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설치실 바닥 허용치는 충분하지만 포장 상태 장비가 엘리베이터 정격을 넘는 경우, 왜 반입 불가인지와 확인할 문서 네 가지를 쓰세요.",
+          "설치실 바닥 허용치는 충분한데 포장 상태 장비가 엘리베이터 정격을 넘는다면 왜 반입할 수 없을까? 확인할 문서 네 가지도 함께 적어 보자.",
         answerChecklist: ["최종 정적 하중과 운반 경로는 별도", "포장 무게·외형", "SLD", "rack elevation", "P&ID", "반입 동선", "같은 revision", "미승인 시 stop-work"],
         requiredConcepts: ["delivery-path-hold-point", "rack-floor-load-check"],
         sectionId: "delivery-path",
@@ -199884,7 +199884,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가속기 카드의 네 가지 냉각 방식을 쓰고, 밀집 구성에 후면 배기형이 적합한 이유를 설명하세요.",
+          "가속기 카드의 네 가지 냉각 방식은 무엇이고, 밀집 구성에 후면 배기형이 맞는 이유는 무엇일까?",
         answerChecklist: ["후면 배기형", "개방형 축류", "직접 액체 냉각", "액침", "배기를 섀시 밖으로", "옆 카드를 데우지 않음"],
         requiredConcepts: ["card-cooling-type-boundary"],
         sectionId: "cooling-type",
@@ -199892,7 +199892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "섀시 기류 방향이 통로 배치와 맞지 않을 때 무엇이 일어나는지 쓰고, 함께 확인할 항목 두 가지를 더 적으세요.",
+          "섀시 기류 방향이 통로 배치와 맞지 않으면 무슨 일이 일어날까? 함께 확인할 항목 두 가지도 더 적어 보자.",
         answerChecklist: ["더운 통로 공기를 흡입", "주변 장비 흡기 온도 상승", "흡기 허용 온도 등급", "앞뒤 여유 공간", "케이블과 문 때문에 실측 필요"],
         requiredConcepts: ["chassis-airflow-direction-contract"],
         sectionId: "airflow-direction",
@@ -199900,7 +199900,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "명판 용량과 지속 부하의 차이를 설명하고, 회로 사이징에 어느 값을 쓰는지와 그 이유를 쓰세요.",
+          "명판 용량과 지속 부하는 어떻게 다른가? 회로 사이징에는 어느 값을 쓰며 그 이유는 무엇인가?",
         answerChecklist: ["명판은 최대로 끌 수 있는 값", "지속 부하는 실제 지속 소비", "회로는 지속 부하 기준", "여유율을 곱함", "명판으로 잡으면 과잉 설계"],
         requiredConcepts: ["nameplate-versus-sustained-power"],
         sectionId: "power-sizing",
@@ -199908,7 +199908,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "총 무게 1,400 kg, 폭 0.6 m·깊이 1.2 m, 접지점 4개인 랙의 면하중과 점하중을 각각 계산하세요.",
+          "총 무게 1,400 kg, 폭 0.6 m·깊이 1.2 m, 접지점 4개인 랙의 면하중과 점하중은 각각 얼마일까?",
         answerChecklist: ["면적 0.72 m²", "1400 ÷ 0.72 ≈ 1,944 kg/m²", "1400 ÷ 4 = 350 kg", "두 값을 각각 허용치와 비교", "하나만 넘어도 불가"],
         requiredConcepts: ["rack-floor-load-check"],
         sectionId: "floor-load",
@@ -199916,7 +199916,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "내진 대응에서 확인할 네 가지를 쓰고, 랙 등급 표기만으로 충분하지 않은 이유를 설명하세요.",
+          "내진 대응에서 확인할 네 가지는 무엇이며, 랙 등급 표기만으로는 왜 충분하지 않은가?",
         answerChecklist: ["랙 등급과 적재 한도", "바닥 고정 방식", "섀시 전후면 고정", "케이블·배관 여유", "등급은 지정된 고정 방식에서만 성립"],
         requiredConcepts: ["seismic-anchoring-requirement"],
         sectionId: "seismic",
@@ -199924,7 +199924,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이중 급전에서 각 경로를 부하의 절반으로 설계했을 때 무슨 일이 일어나는지 계산으로 설명하고, 올바른 설계 원칙을 쓰세요.",
+          "이중 급전에서 각 경로를 부하의 절반으로 설계하면 무슨 일이 일어나는지 계산으로 설명해 보자. 올바른 설계 원칙은 무엇인가?",
         answerChecklist: ["평소 각 경로 50%", "한쪽 상실 시 남은 경로가 100%를 받음", "설계 용량의 두 배", "차단 발생", "각 경로가 전체를 감당해야 함", "모듈 이중화와 급전 이중화는 별개 층위"],
         requiredConcepts: ["feed-redundancy-capacity-rule", "nameplate-versus-sustained-power"],
         sectionId: "redundancy",
@@ -199932,7 +199932,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "면하중은 통과했는데 점하중이 허용치를 넘는 경우의 대응책을 쓰고, 각 대응책이 어느 값을 낮추는지 구분하세요.",
+          "면하중은 통과했는데 점하중이 허용치를 넘는다면 어떻게 대응할까? 대응책마다 어느 값을 낮추는지도 구분해 보자.",
         answerChecklist: ["하중 분산판으로 접지 면적 확대", "점하중만 낮아짐", "면하중은 그대로", "랙 간격을 띄우면 구역 평균 면하중 하락", "보강 구역 배치", "구조 담당 확인 필요"],
         requiredConcepts: ["point-load-mitigation", "rack-floor-load-check"],
         sectionId: "load-arithmetic",
@@ -199940,7 +199940,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "랙 배치에서 기류 요구와 하중 요구가 맞서는 지점을 설명하고, 두 요구를 함께 만족시키려면 무엇을 확인해야 하는지 쓰세요.",
+          "랙 배치에서 기류 요구와 하중 요구는 어디서 맞서는가? 두 요구를 함께 만족시키려면 무엇을 확인해야 할까?",
         answerChecklist: ["기류는 통로 폭과 밀집 배치를 요구", "하중은 간격을 띄워 평균을 낮추려 함", "두 요구가 반대 방향", "구역별 허용치 확인", "보강 구역 활용", "도면과 실측을 함께"],
         requiredConcepts: ["chassis-airflow-direction-contract", "rack-floor-load-check"],
         sectionId: "floor-load",
@@ -199948,7 +199948,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현장 준비 확인 순서를 네 단계로 쓰고, 이 순서를 뒤집었을 때 생기는 결과를 세 가지 드세요.",
+          "현장 준비 확인 순서는 어떤 네 단계인가? 이 순서를 뒤집으면 생기는 결과도 세 가지 들어 보자.",
         answerChecklist: ["바닥 허용치와 내진 요구", "랙당 회로 용량과 급전 경로", "감당 가능한 냉각 방식", "후보 서버 구성", "회로 증설 지연", "액체 냉각 설비 부재", "랙 위치 제한"],
         requiredConcepts: ["rack-floor-load-check", "card-cooling-type-boundary"],
         sectionId: "readiness-gate",
@@ -266941,43 +266941,43 @@ export const ARTICLE_LEARNING: Readonly<
   }),
   "gpu/ai-infrastructure-b300-128-blueprint": aiInfrastructureLearning({
     entryNote:
-      "B300 GPU 128개를 8-GPU 노드 16대로 나누고, 모델의 total·active parameter와 logic·HBM·package·fabric·facility 공급 경로를 발주·검수 원장으로 펼칩니다.",
+      "B300 GPU 128개를 8-GPU 노드 16대로 나누고, 모델의 total·active parameter와 logic·HBM·package·fabric·facility 공급 경로를 발주·검수 원장으로 펼친다.",
     coreIdea:
-      "대규모 AI 인프라 제안은 GPU 수나 모델 headline을 받아 적는 일이 아니라 workload의 weight residency·active compute·runtime state를 compute·network·storage·facility·공급 위험·acceptance test에 같은 ID로 연결하는 일입니다.",
+      "대규모 AI 인프라 제안은 GPU 수나 모델 headline을 받아 적는 일이 아니다. workload의 weight residency·active compute·runtime state를 compute·network·storage·facility·공급 위험·acceptance test에 같은 ID로 잇는 일이다.",
     assumedKnowledge: [
       {
         id: "b300-port-split-identity",
-        role: "B300 physical port와 OS·RDMA endpoint를 실제 BOM·시험 단위로 추적합니다.",
+        role: "B300 physical port와 OS·RDMA endpoint를 실제 BOM·시험 단위로 추적한다.",
       },
       {
         id: "rack-electrical-redundancy-envelope",
-        role: "노드 수를 rack의 average·peak·N−1 전력 조건으로 연결합니다.",
+        role: "노드 수를 rack의 average·peak·N−1 전력 조건으로 잇는다.",
       },
     ],
     concepts: [
       {
         id: "workload-infrastructure-traceability",
-        role: "고객 목표를 설계 결정·BOM·시험에 같은 ID로 연결하는 추적성을 설명합니다.",
+        role: "고객 목표를 설계 결정·BOM·시험에 같은 ID로 잇는 추적성을 설명한다.",
         intuition:
-          "주문서의 각 물건 옆에 왜 필요한지와 어떤 검사로 받을지를 같은 번호로 붙이는 것과 같습니다.",
+          "주문서의 물건마다 왜 필요한지와 어떤 검사로 받을지를 같은 번호로 붙이는 것과 같다.",
         workedExample:
-          "GPU 128개 요구를 16노드, network·storage·rack 항목과 acceptance test에 연결합니다.",
+          "GPU 128개 요구를 16노드, network·storage·rack 항목과 acceptance test에 잇는다.",
         boundary:
-          "ID가 이어져도 처음 workload 목표가 틀렸다면 큰 BOM을 정당화하지 못합니다.",
+          "ID가 이어져 있어도 처음 잡은 workload 목표가 틀렸다면 큰 BOM은 정당화되지 않는다.",
       },
       {
         id: "b300-reference-bom-boundary",
-        role: "공개 reference architecture와 실제 발주 BOM의 경계를 설명합니다.",
+        role: "공개 reference architecture와 실제 발주 BOM의 경계를 설명한다.",
         intuition:
-          "표준 주택 도면을 출발점으로 쓰되 실제 땅의 전기·배관·법규를 반영한 시공 도면과 구분하는 것과 같습니다.",
+          "표준 주택 도면에서 출발하되, 실제 땅의 전기·배관·법규를 반영한 시공 도면과는 구분하는 것과 같다.",
         workedExample:
-          "8-GPU 노드 16대의 기준 수량에서 실제 switch port·optic 양 끝·cable 길이·support SKU를 다시 확정합니다.",
+          "8-GPU 노드 16대의 기준 수량에서 출발해 실제 switch port·optic 양 끝·cable 길이·support SKU를 다시 확정한다.",
         boundary:
-          "공개 reference의 수량을 그대로 복사해도 현장 호환성·가격·납기·지원이 보장되지는 않습니다.",
+          "공개 reference의 수량을 그대로 복사해도 현장 호환성·가격·납기·지원은 보장되지 않는다.",
       },
     ],
     numericQuestion:
-      "B300 GPU 128개를 8-GPU node로 구성할 때 node 수와 288GB/GPU 기준 전체 HBM을 계산하세요.",
+      "B300 GPU 128개를 8-GPU node로 구성하면 node는 몇 대이고, 288GB/GPU 기준 전체 HBM은 얼마일까?",
     numericAnswers: [
       "128÷8=16 nodes",
       "128×288=36,864GB",
@@ -266985,7 +266985,7 @@ export const ARTICLE_LEARNING: Readonly<
       "연속 memory 아님",
     ],
     changedCaseQuestion:
-      "GLM-5.3-Flash 320B total·18B active라는 요청을 받고 교육용 25.7M 모델의 VRAM 결과를 근거로 쓰지 않으면서 sizing·공급·검수 원장을 설계하세요.",
+      "GLM-5.3-Flash 320B total·18B active라는 요청을 받았다. 교육용 25.7M 모델의 VRAM 결과를 근거로 쓰지 않고 sizing·공급·검수 원장을 설계해 보자.",
     changedCaseAnswers: [
       "checkpoint revision·dtype별 byte",
       "전체 weight residency",
@@ -266999,85 +266999,85 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "NVIDIA HGX AI Factory Components",
         href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html",
-        problem: "B300 한 node의 공개 구성 단위를 알아야 합니다.",
+        problem: "B300 한 node의 공개 구성 단위를 알아야 한다.",
         contribution:
-          "8 GPU·8 ConnectX-8·1 BlueField-3·memory와 local storage 기준을 제공합니다.",
+          "8 GPU·8 ConnectX-8·1 BlueField-3·memory와 local storage 기준을 제공한다.",
         assumptions:
-          "NVIDIA-Certified HGX B300 reference configuration을 출발점으로 사용합니다.",
+          "NVIDIA-Certified HGX B300 reference configuration을 출발점으로 삼는다.",
         evidenceScope:
-          "공개 reference의 node hardware 요소와 nominal capability입니다.",
+          "공개 reference의 node hardware 요소와 nominal capability다.",
         notClaim:
-          "특정 OEM SKU·현장 cable·가격·지원 조건이 자동 확정된다는 뜻은 아닙니다.",
+          "특정 OEM SKU·현장 cable·가격·지원 조건까지 자동으로 확정된다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "NVIDIA HGX AI Factory Logical Architecture",
         href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/network-logical-architecture.html",
-        problem: "Compute·converged·OOB network와 확장 단위를 분리해야 합니다.",
+        problem: "Compute·converged·OOB network와 확장 단위를 분리해야 한다.",
         contribution:
-          "4-node building block과 spine-leaf·network plane 역할을 설명합니다.",
+          "4-node building block과 spine-leaf·network plane 역할을 설명한다.",
         assumptions:
-          "문서의 Spectrum-X reference와 공개 scalable unit 경계를 따릅니다.",
-        evidenceScope: "공식 logical architecture와 확장 방식입니다.",
+          "문서의 Spectrum-X reference와 공개 scalable unit 경계를 따른다.",
+        evidenceScope: "공식 logical architecture와 확장 방식이다.",
         notClaim:
-          "16-node switch BOM을 32-node 표의 단순 절반으로 만들 수 있다는 뜻은 아닙니다.",
+          "16-node switch BOM을 32-node 표의 단순 절반으로 만들 수 있다는 뜻은 아니다.",
         sectionId: "comparison",
       },
       {
         title: "Z.ai · GLM-5.3-Flash model card",
         href: "https://huggingface.co/zai-org/GLM-5.3-Flash",
         problem:
-          "Total parameter와 active parameter를 GPU memory와 token 처리량의 같은 숫자로 쓰면 안 됩니다.",
+          "Total parameter와 active parameter를 GPU memory와 token 처리량을 따지는 같은 숫자로 써서는 안 된다.",
         contribution:
-          "실제 공개 모델의 320B total·18B active와 hybrid sparse/linear architecture를 제공합니다.",
+          "실제 공개 모델의 320B total·18B active와 hybrid sparse/linear architecture를 제공한다.",
         assumptions:
-          "정확한 checkpoint revision·tensor dtype·target runtime·context와 batch를 별도 고정합니다.",
-        evidenceScope: "공개 모델의 구조와 headline parameter 범위입니다.",
+          "정확한 checkpoint revision·tensor dtype·target runtime·context와 batch를 따로 고정한다.",
+        evidenceScope: "공개 모델의 구조와 headline parameter 범위다.",
         notClaim:
-          "18B×dtype만으로 전체 weight residency·VRAM·처리량·GPU 수를 확정한다는 뜻은 아닙니다.",
+          "18B×dtype만으로 전체 weight residency·VRAM·처리량·GPU 수가 확정된다는 뜻은 아니다.",
         sectionId: "source",
       },
     ],
   }),
   "gpu/ai-cluster-software-compatibility": aiInfrastructureLearning({
     entryNote:
-      "16노드 중 15대가 image A, 한 대가 B이면 15/16 배포 성공이어도 하나의 128-GPU 작업은 시작하지 못할 수 있습니다.",
+      "16노드 중 15대가 image A이고 한 대가 B라면, 배포는 15/16 성공이어도 하나의 128-GPU 작업은 시작하지 못할 수 있다.",
     coreIdea:
-      "GPU cluster 호환성은 최신 package 모음이 아니라 OS·kernel·GPU/NIC driver·firmware·CUDA·NCCL·DOCA-OFED·container와 scheduler 조합을 release 행으로 고정하고 계산·통신 경로로 검증하는 계약입니다.",
+      "GPU cluster 호환성은 최신 package를 모아 놓은 것이 아니라, OS·kernel·GPU/NIC driver·firmware·CUDA·NCCL·DOCA-OFED·container와 scheduler 조합을 release 행으로 고정하고 계산·통신 경로로 검증하는 계약이다.",
     assumedKnowledge: [
       {
         id: "nccl-algbw-busbw-boundary",
-        role: "NCCL collective 결과를 correctness·algorithm bandwidth·bus bandwidth와 hardware counter로 나눕니다.",
+        role: "NCCL collective 결과를 correctness·algorithm bandwidth·bus bandwidth와 hardware counter로 나눈다.",
       },
       {
         id: "roce-v2-gid-routing",
-        role: "NIC software와 firmware 변경 뒤 실제 RDMA path를 확인합니다.",
+        role: "NIC software와 firmware를 바꾼 뒤 실제 RDMA path를 확인한다.",
       },
     ],
     concepts: [
       {
         id: "gpu-cluster-compatibility-manifest",
-        role: "OS부터 image digest까지 한 release 행으로 고정하는 호환성 원장을 설명합니다.",
+        role: "OS부터 image digest까지 한 release 행으로 고정하는 호환성 원장을 설명한다.",
         intuition:
-          "합주단 16명이 같은 악보 판본과 조율 기준을 가져야 한 곡을 함께 시작할 수 있는 것과 같습니다.",
+          "합주단 16명의 악보 판본과 조율 기준이 같아야 한 곡을 함께 시작할 수 있는 것과 비슷하다.",
         workedExample:
-          "16/16 nodes의 kernel·driver·firmware·CUDA·NCCL·DOCA-OFED와 container digest를 비교합니다.",
+          "16/16 nodes의 kernel·driver·firmware·CUDA·NCCL·DOCA-OFED와 container digest를 비교한다.",
         boundary:
-          "버전 문자열이 같아도 cable·topology·workload 성능과 장시간 안정성이 자동으로 보장되지는 않습니다.",
+          "버전 문자열이 같다고 cable·topology·workload 성능과 장시간 안정성까지 자동으로 보장되지는 않는다.",
       },
       {
         id: "doca-ofed-profile-boundary",
-        role: "NCCL·DOCA·OFED의 자리와 DOCA Host profile 선택 경계를 설명합니다.",
+        role: "NCCL·DOCA·OFED의 자리와 DOCA Host profile을 고르는 경계를 설명한다.",
         intuition:
-          "도로 주행에 필요한 운전 장치와 차량용 개발 도구 전체를 필요에 따라 다른 꾸러미로 설치하는 것과 같습니다.",
+          "도로 주행에 필요한 운전 장치와 차량용 개발 도구 전체를 필요에 따라 다른 꾸러미로 설치하는 것과 비슷하다.",
         workedExample:
-          "ConnectX RDMA driver·tool만 필요하면 doca-ofed를 검토하고 BlueField 추가 기능은 더 넓은 profile에서 확인합니다.",
+          "ConnectX RDMA driver·tool만 필요하면 doca-ofed를 검토하고, BlueField 추가 기능은 더 넓은 profile에서 확인한다.",
         boundary:
-          "DOCA 전체를 설치해도 ConnectX가 BlueField 전용 DPA library를 실행하는 것은 아닙니다.",
+          "DOCA 전체를 설치한다고 ConnectX가 BlueField 전용 DPA library를 실행하게 되는 것은 아니다.",
       },
     ],
     numericQuestion:
-      "16노드 중 15대만 같은 manifest를 통과했을 때 node 비율과 16-node 공동 작업의 준비 상태를 설명하세요.",
+      "16노드 중 15대만 같은 manifest를 통과했다면 node 비율은 얼마이고, 16-node 공동 작업은 준비된 상태일까?",
     numericAnswers: [
       "15/16=93.75%",
       "공동 작업 ready 아님",
@@ -267085,7 +267085,7 @@ export const ARTICLE_LEARNING: Readonly<
       "16/16 preflight",
     ],
     changedCaseQuestion:
-      "kernel과 NIC firmware를 함께 바꾸는 rollout을 1→4→16 nodes로 설계하세요.",
+      "kernel과 NIC firmware를 함께 바꾸는 rollout을 1→4→16 nodes로 어떻게 설계할까?",
     changedCaseAnswers: [
       "baseline snapshot",
       "canary reboot",
@@ -267100,67 +267100,67 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA DGX OS 7 Release Notes",
         href: "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html",
         problem:
-          "독립 package의 latest를 섞지 않고 검증된 조합을 찾아야 합니다.",
+          "독립 package의 latest를 섞지 않고 검증된 조합을 찾아야 한다.",
         contribution:
-          "DGX system별 OS·kernel·driver·CUDA·NCCL·DOCA OFED·firmware 조합을 제공합니다.",
+          "DGX system별 OS·kernel·driver·CUDA·NCCL·DOCA OFED·firmware 조합을 제공한다.",
         assumptions:
-          "확인일의 current release와 target system을 함께 기록합니다.",
-        evidenceScope: "NVIDIA가 공개한 DGX software stack 지원 조합입니다.",
+          "확인일의 current release와 target system을 함께 기록한다.",
+        evidenceScope: "NVIDIA가 공개한 DGX software stack 지원 조합이다.",
         notClaim:
-          "모든 application·topology의 correctness와 성능을 대신 검증한다는 뜻은 아닙니다.",
+          "모든 application·topology의 correctness와 성능까지 대신 검증한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "NVIDIA DOCA Profiles",
         href: "https://docs.nvidia.com/doca/sdk/doca-profiles/",
         problem:
-          "필요한 networking 기능보다 넓은 package를 무조건 설치하지 않아야 합니다.",
+          "필요한 networking 기능보다 넓은 package를 무조건 설치해서는 안 된다.",
         contribution:
-          "doca-all·networking·ofed·roce·host-basic의 포함 요소와 권장 장치를 구분합니다.",
+          "doca-all·networking·ofed·roce·host-basic의 포함 요소와 권장 장치를 구분한다.",
         assumptions:
-          "Target OS·device와 current DOCA release support를 확인합니다.",
-        evidenceScope: "DOCA Host installation profile의 기능 범위입니다.",
+          "Target OS·device와 current DOCA release support를 확인한다.",
+        evidenceScope: "DOCA Host installation profile의 기능 범위다.",
         notClaim:
-          "Profile 선택만으로 firmware·kernel·application 호환 시험이 끝난다는 뜻은 아닙니다.",
+          "Profile을 골랐다고 firmware·kernel·application 호환 시험이 끝나는 것은 아니다.",
         sectionId: "comparison",
       },
     ],
   }),
   "gpu/kubernetes-vs-slurm-gpu-scheduling": aiInfrastructureLearning({
     entryNote:
-      "16노드에서 8노드 작업 네 개를 받으면 두 개만 동시에 실행하고 나머지 두 개는 자원 반환을 기다립니다.",
+      "16노드에서 8노드 작업 네 개를 받으면 두 개만 동시에 실행하고 나머지 두 개는 자원 반환을 기다린다.",
     coreIdea:
-      "Slurm과 Kubernetes는 제품 선호가 아니라 완료되는 다중 노드 batch의 queue·allocation·gang 요구와 계속 실행되는 service의 discovery·autoscaling·rolling update 요구를 비교해 선택하며, GPU Operator의 reconcile은 workload scheduling과 별도 책임으로 운영합니다.",
+      "Slurm과 Kubernetes는 제품 선호로 고르지 않는다. 완료되는 다중 노드 batch의 queue·allocation·gang 요구와 계속 실행되는 service의 discovery·autoscaling·rolling update 요구를 견줘 고르며, GPU Operator의 reconcile은 workload scheduling과 별도의 책임으로 운영한다.",
     assumedKnowledge: [
       {
         id: "collective-rank-semantics",
-        role: "한 communicator의 rank들이 같은 collective에 함께 참여해야 하는 공동 시작 조건을 제공합니다.",
+        role: "한 communicator의 rank들이 같은 collective에 함께 참여해야 한다는 공동 시작 조건을 제공한다.",
       },
     ],
     concepts: [
       {
         id: "gpu-workload-scheduler-choice",
-        role: "Batch와 service의 생애에서 Slurm·Kubernetes 첫 후보를 고르는 방법을 설명합니다.",
+        role: "Batch와 service의 생애를 보고 Slurm·Kubernetes 가운데 첫 후보를 고르는 방법을 설명한다.",
         intuition:
-          "예약 시간에 여러 사람이 한꺼번에 쓰는 실험실과 손님을 계속 받는 매장을 서로 다른 운영표로 관리하는 것과 같습니다.",
+          "예약 시간에 여러 사람이 한꺼번에 쓰는 실험실과 손님을 계속 받는 매장을 서로 다른 운영표로 관리하는 것과 같다.",
         workedExample:
-          "8-node training queue에는 Slurm을, 계속 떠 있는 inference API에는 Kubernetes를 첫 후보로 놓고 남는 통합 비용을 비교합니다.",
+          "8-node training queue에는 Slurm을, 계속 떠 있는 inference API에는 Kubernetes를 첫 후보로 놓고 남는 통합 비용을 비교한다.",
         boundary:
-          "한 workload에 유리한 선택이 cluster의 모든 workload와 운영 조직에 그대로 최적이라는 뜻은 아닙니다.",
+          "한 workload에 유리한 선택이 cluster의 모든 workload와 운영 조직에도 그대로 최적이라는 뜻은 아니다.",
       },
       {
         id: "gang-scheduling-resource-ownership",
-        role: "필요한 node 묶음의 동시 시작과 한 GPU의 최종 소유자를 설명합니다.",
+        role: "필요한 node 묶음의 동시 시작과 한 GPU의 최종 소유자를 설명한다.",
         intuition:
-          "여덟 명이 함께 출발해야 하는 경기에서 한 명씩 따로 출발권을 줘서는 경기가 시작되지 않는 것과 같습니다.",
+          "여덟 명이 함께 출발해야 하는 경기에서 한 명씩 따로 출발권을 줘서는 경기가 시작되지 않는 것과 같다.",
         workedExample:
-          "A와 B에 8 nodes씩 묶어 주고 C·D는 기다리며, 같은 GPU를 두 control plane이 동시에 배정하지 않게 합니다.",
+          "A와 B에 8 nodes씩 묶어 주고 C·D는 기다리며, 같은 GPU를 두 control plane이 동시에 배정하지 않게 한다.",
         boundary:
-          "동시 시작만 보장해도 network topology·fairness·checkpoint·application progress가 자동으로 해결되지는 않습니다.",
+          "동시 시작만 보장한다고 network topology·fairness·checkpoint·application progress까지 저절로 해결되지는 않는다.",
       },
     ],
     numericQuestion:
-      "16노드에 각 8노드를 요구하는 job 네 개가 들어오면 동시 실행과 대기 job 수를 계산하세요.",
+      "16노드에 각 8노드를 요구하는 job 네 개가 들어오면 동시에 실행하는 job과 대기하는 job은 각각 몇 개일까?",
     numericAnswers: [
       "동시 2 jobs",
       "각 8 nodes",
@@ -267168,7 +267168,7 @@ export const ARTICLE_LEARNING: Readonly<
       "부분 할당 금지",
     ],
     changedCaseQuestion:
-      "GPU Operator에서 spec generation은 8인데 status의 observed generation은 7이고 update conflict와 finalizer 정체가 함께 보일 때 진단·복구 순서를 설계하세요.",
+      "GPU Operator에서 spec generation은 8인데 status의 observed generation은 7이고 update conflict와 finalizer 정체가 함께 보인다면, 어떤 순서로 진단하고 복구해야 할까?",
     changedCaseAnswers: [
       "desired·observed 세대 비교",
       "resourceVersion",
@@ -267184,44 +267184,44 @@ export const ARTICLE_LEARNING: Readonly<
         title: "SchedMD Slurm Quick Start",
         href: "https://slurm.schedmd.com/quickstart.html",
         problem:
-          "대규모 Linux cluster에서 자원 경쟁과 병렬 job 실행을 관리해야 합니다.",
+          "대규모 Linux cluster에서 자원 경쟁과 병렬 job 실행을 관리해야 한다.",
         contribution:
-          "자원 할당·병렬 실행·대기열 조정과 node·partition·job·job step을 정의합니다.",
+          "자원 할당·병렬 실행·대기열 조정과 node·partition·job·job step을 정의한다.",
         assumptions:
-          "Slurm cluster configuration과 site policy가 이미 명시돼 있습니다.",
+          "Slurm cluster configuration과 site policy가 이미 명시돼 있다.",
         evidenceScope:
-          "Slurm workload manager의 공식 architecture와 기본 semantics입니다.",
+          "Slurm workload manager의 공식 architecture와 기본 semantics다.",
         notClaim:
-          "Service discovery·rolling update·Kubernetes API를 대신 제공한다는 뜻은 아닙니다.",
+          "Service discovery·rolling update·Kubernetes API를 대신 제공한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Kubernetes Jobs",
         href: "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
         problem:
-          "완료되는 container workload의 성공 수와 retry를 관리해야 합니다.",
+          "완료되는 container workload의 성공 수와 retry를 관리해야 한다.",
         contribution:
-          "Job이 Pod를 만들고 완료를 추적하는 semantics를 설명합니다.",
+          "Job이 Pod를 만들고 완료를 추적하는 semantics를 설명한다.",
         assumptions:
-          "Target Kubernetes version과 별도 queue·gang extension의 상태를 확인합니다.",
-        evidenceScope: "기본 Kubernetes Job의 완료·병렬·retry 동작입니다.",
+          "Target Kubernetes version과 별도 queue·gang extension의 상태를 확인한다.",
+        evidenceScope: "기본 Kubernetes Job의 완료·병렬·retry 동작이다.",
         notClaim:
-          "다중 노드 GPU gang scheduling과 fair queue가 기본 Job 하나로 완성된다는 뜻은 아닙니다.",
+          "다중 노드 GPU gang scheduling과 fair queue가 기본 Job 하나로 완성된다는 뜻은 아니다.",
         sectionId: "comparison",
       },
       {
         title: "Kubernetes API Concepts · Finalizers · client-go retry",
         href: "https://kubernetes.io/docs/reference/using-api/api-concepts/",
         problem:
-          "Controller가 stale object를 갱신하거나 삭제 전에 외부 자원을 남기면 desired state로 안전하게 수렴하지 못합니다.",
+          "Controller가 stale object를 갱신하거나 삭제 전에 외부 자원을 남기면 desired state로 안전하게 수렴하지 못한다.",
         contribution:
-          "resourceVersion과 watch semantics를 정의하며 finalizer·RetryOnConflict 공식 문서와 함께 update·delete 생애를 닫습니다.",
+          "resourceVersion과 watch semantics를 정의하며, finalizer·RetryOnConflict 공식 문서와 함께 update·delete 생애를 닫는다.",
         assumptions:
-          "CRD의 generation·status subresource semantics와 target controller-runtime version을 확인합니다.",
+          "CRD의 generation·status subresource semantics와 target controller-runtime version을 확인한다.",
         evidenceScope:
-          "Kubernetes API object update conflict와 deletion lifecycle입니다.",
+          "Kubernetes API object의 update conflict와 deletion lifecycle이다.",
         notClaim:
-          "Predicate나 worker 수를 하나 고르면 모든 외부 API side effect가 자동으로 idempotent해진다는 뜻은 아닙니다.",
+          "Predicate나 worker 수를 하나 고른다고 모든 외부 API side effect가 저절로 idempotent해진다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -267230,109 +267230,109 @@ export const ARTICLE_LEARNING: Readonly<
     entryLevel: true,
     recursiveTeaching: true,
     entryNote:
-      "4MiB 요청으로 8GiB/s를 내려면 초당 2,048회가 필요하고 평균 4ms라면 약 8.2개의 요청이 계속 진행 중이어야 함을 계산한 뒤, write 반환부터 restore까지 완료 경계를 추적합니다.",
+      "4MiB 요청으로 8GiB/s를 내려면 초당 2,048회가 필요하고, 평균 4ms라면 약 8.2개의 요청이 계속 진행 중이어야 한다는 것을 계산한 뒤 write 반환부터 restore까지 완료 경계를 추적한다.",
     coreIdea:
-      "AI storage의 깊이는 제품 목록이 아니라 한 I/O의 실제 경로, workload fingerprint, raw에서 recoverable까지의 용량, checkpoint commit과 정상·degraded·rebuild·restore 증거를 한 원장으로 설명하는 데서 드러납니다.",
+      "AI storage의 깊이는 제품 목록이 아니라, 한 I/O의 실제 경로와 workload fingerprint, raw에서 recoverable까지의 용량, checkpoint commit, 그리고 정상·degraded·rebuild·restore 증거를 한 원장으로 설명하는 데서 드러난다.",
     assumedKnowledge: [],
     concepts: [
       {
         id: "ai-storage-io-budget",
-        role: "Dataset·checkpoint가 겹치는 시간창의 처리량·IOPS·metadata 예산을 설명합니다.",
+        role: "Dataset·checkpoint가 겹치는 시간창의 처리량·IOPS·metadata 예산을 설명한다.",
         intuition:
-          "창고 크기뿐 아니라 모든 작업자가 같은 시간에 물건을 꺼내고 다시 넣을 때 문과 통로가 감당하는 양을 세는 것과 같습니다.",
+          "창고 크기만이 아니라, 모든 작업자가 같은 시간에 물건을 꺼내고 다시 넣을 때 문과 통로가 감당하는 양까지 세는 것과 같다.",
         workedExample:
-          "128 GPU의 200GB/s sizing 기준과 8TB/120s checkpoint 66.7GB/s를 별도 workload 항목으로 둡니다.",
+          "128 GPU의 200GB/s sizing 기준과 8TB/120s checkpoint 66.7GB/s는 별도 workload 항목으로 둔다.",
         boundary:
-          "Aggregate 지침이 개별 client 처리량·small-file latency·장애 중 성능을 보장하지 않습니다.",
+          "Aggregate 지침은 개별 client 처리량·small-file latency·장애 중 성능을 보장하지 않는다.",
         causalTrace: {
           answer:
-            "처리량은 초당 옮길 byte이며 요청 크기로 나누면 초당 완료해야 할 요청 수가 됩니다.",
+            "처리량은 초당 옮길 byte이고, 이를 요청 크기로 나누면 초당 완료해야 할 요청 수가 된다.",
           followUpQuestion:
-            "같은 8GiB/s라도 요청이 작아지면 왜 더 어려워집니까?",
+            "같은 8GiB/s라도 요청이 작아지면 왜 더 어려워질까?",
           bottleneck:
-            "4KiB 요청은 4MiB 요청보다 천 배 많은 완료를 요구해 queue·CPU·metadata가 먼저 찰 수 있습니다.",
+            "4KiB 요청은 4MiB 요청보다 천 배 많은 완료를 요구하므로 queue·CPU·metadata가 먼저 찰 수 있다.",
           mechanism:
-            "요청 크기·client 수·latency를 고정하고 IOPS와 평균 in-flight 수를 계산한 뒤 실측 depth와 대조합니다.",
+            "요청 크기·client 수·latency를 고정해 IOPS와 평균 in-flight 수를 계산한 뒤 실측 depth와 대조한다.",
           remainingCost:
-            "평균값은 p99와 slowest rank, cache miss, retry와 장애 중 성능을 숨깁니다.",
+            "평균값은 p99와 slowest rank, cache miss, retry, 장애 중 성능을 숨긴다.",
           decisionRule:
-            "Aggregate GB/s뿐 아니라 workload fingerprint와 application wall time이 함께 맞을 때만 용량 산정에 씁니다.",
+            "Aggregate GB/s만이 아니라 workload fingerprint와 application wall time이 함께 맞을 때에만 용량 산정에 쓴다.",
         },
       },
       {
         id: "ai-storage-tier-commit-boundary",
-        role: "공유 storage·local NVMe cache·object archive의 보존과 commit 경계를 설명합니다.",
+        role: "공유 storage·local NVMe cache·object archive의 보존과 commit 경계를 설명한다.",
         intuition:
-          "작업대 위 복사본은 다시 가져올 수 있지만 원본 장부와 마지막 저장점은 공동 금고에 남겨야 하는 것과 같습니다.",
+          "작업대 위의 복사본은 다시 가져올 수 있지만, 원본 장부와 마지막 저장점은 공동 금고에 남겨야 하는 것과 같다.",
         workedExample:
-          "Dataset shard는 node-local NVMe에 cache하고 완료 checkpoint는 공유 영역에 원자적으로 commit합니다.",
+          "Dataset shard는 node-local NVMe에 cache하고, 완료 checkpoint는 공유 영역에 원자적으로 commit한다.",
         boundary:
-          "Local NVMe를 빠르다는 이유로 유일한 checkpoint 원본으로 쓰면 node 장애에서 복구할 수 없습니다.",
+          "Local NVMe가 빠르다고 유일한 checkpoint 원본으로 쓰면 node 장애에서 복구할 수 없다.",
         causalTrace: {
           answer:
-            "데이터가 다시 만들어질 수 있는지와 어느 장애 뒤까지 살아야 하는지가 저장 위치를 정합니다.",
+            "데이터를 다시 만들 수 있는지, 어느 장애 뒤까지 살아야 하는지가 저장 위치를 정한다.",
           followUpQuestion:
-            "가까운 저장 공간이 가장 빠르다면 전부 그곳에 두면 되지 않습니까?",
+            "가까운 저장 공간이 가장 빠르다면 전부 거기에 두면 되지 않을까?",
           bottleneck:
-            "계산 node가 사라질 때 local copy도 함께 사라지고 여러 worker가 한 완료 세대를 공유할 수도 없습니다.",
+            "계산 node가 사라지면 local copy도 함께 사라지고, 여러 worker가 한 완료 세대를 공유할 수도 없다.",
           mechanism:
-            "재생성 가능한 cache, 공동 작업 중인 checkpoint, 장기 원본을 분리하고 각각의 publish 조건을 둡니다.",
+            "재생성 가능한 cache, 함께 작업 중인 checkpoint, 장기 원본을 나누고 저마다 publish 조건을 둔다.",
           remainingCost:
-            "계층 사이 복사, invalidation, namespace와 lifecycle 운영 비용이 남습니다.",
+            "계층 사이의 복사, invalidation, namespace와 lifecycle을 운영하는 비용이 남는다.",
           decisionRule:
-            "속도 순위가 아니라 source of truth, 공유 범위, 허용 손실과 restore 목표로 tier를 고릅니다.",
+            "tier는 속도 순위가 아니라 source of truth, 공유 범위, 허용 손실, restore 목표로 고른다.",
         },
       },
       {
         id: "storage-io-completion-path",
-        role: "한 read·write가 application에서 page cache·filesystem·queue·device 또는 remote service를 거쳐 언제 완료되는지 설명합니다.",
+        role: "read·write 한 건이 application에서 page cache·filesystem·queue·device 또는 remote service를 거쳐 언제 완료되는지 설명한다.",
         intuition:
-          "택배 접수 문자를 배송 완료로 착각하지 않고 접수·이동·도착·수령 확인을 따로 보는 것과 같습니다.",
+          "택배 접수 문자를 배송 완료로 착각하지 않고 접수·이동·도착·수령 확인을 따로 보는 것과 같다.",
         workedExample:
-          "4MiB pwrite, file fsync, 같은 filesystem rename, directory fsync와 restore checksum을 서로 다른 완료 지점으로 기록합니다.",
+          "4MiB pwrite, file fsync, 같은 filesystem 안의 rename, directory fsync, restore checksum을 서로 다른 완료 지점으로 기록한다.",
         boundary:
-          "O_DIRECT는 cache 효과를 줄일 뿐 O_SYNC·fsync와 같은 durability 약속이 아니며 remote storage의 ack 의미는 제품별로 다시 확인해야 합니다.",
+          "O_DIRECT는 cache 효과를 줄일 뿐 O_SYNC·fsync 같은 durability 약속이 아니며, remote storage의 ack 의미는 제품마다 다시 확인해야 한다.",
         causalTrace: {
           answer:
-            "호출 반환, kernel writeback, 장치 완료, 세대 공개와 application restore는 서로 다른 완료입니다.",
-          followUpQuestion: "어느 단계가 느리거나 실패했는지 어떻게 찾습니까?",
+            "호출 반환, kernel writeback, 장치 완료, 세대 공개, application restore는 저마다 다른 완료다.",
+          followUpQuestion: "어느 단계가 느리거나 실패했는지는 어떻게 찾을까?",
           bottleneck:
-            "GPU·disk 사용률만 보면 같은 요청이 page cache, filesystem, network, device 중 어디서 기다렸는지 알 수 없습니다.",
+            "GPU·disk 사용률만 봐서는 같은 요청이 page cache, filesystem, network, device 가운데 어디서 기다렸는지 알 수 없다.",
           mechanism:
-            "같은 4MiB 요청의 syscall 시각을 block queue와 원격 client·NIC·server 시각에 맞춰 첫 대기 구간을 찾습니다.",
+            "같은 4MiB 요청의 syscall 시각을 block queue, 원격 client·NIC·server 시각에 맞춰 처음 기다린 구간을 찾는다.",
           remainingCost:
-            "관측 도구 자체의 overhead와 제품별 remote acknowledgement 의미가 남습니다.",
+            "관측 도구 자체의 overhead와 제품마다 다른 remote acknowledgement의 의미가 남는다.",
           decisionRule:
-            "요청 ID 또는 같은 시간창으로 application 반환부터 durable publish까지 이어질 때만 원인을 확정합니다.",
+            "요청 ID나 같은 시간창으로 application 반환부터 durable publish까지 이어질 때에만 원인을 확정한다.",
         },
       },
       {
         id: "storage-degraded-recovery-acceptance",
-        role: "정상 성능과 장애 감지·degraded 동작·rebuild 경합·최종 restore를 하나의 acceptance로 묶습니다.",
+        role: "정상 성능, 장애 감지, degraded 동작, rebuild 경합, 최종 restore를 하나의 acceptance로 묶는다.",
         intuition:
-          "소화기가 있다는 설명이 아니라 화재 경보부터 대피와 복구까지 실제 훈련 기록을 요구하는 것과 같습니다.",
+          "소화기가 있다는 설명이 아니라, 화재 경보부터 대피와 복구까지 실제로 훈련한 기록을 요구하는 것과 같다.",
         workedExample:
-          "Node 하나를 중단한 채 dataset read와 checkpoint를 유지하고 p99·slowest rank·rebuild ETA·reserve를 기록한 뒤 다른 node 수로 마지막 complete checkpoint를 복원합니다.",
+          "Node 하나를 중단한 채 dataset read와 checkpoint를 유지하면서 p99·slowest rank·rebuild ETA·reserve를 기록한 뒤, 다른 node 수로 마지막 complete checkpoint를 복원한다.",
         boundary:
-          "Replication 수나 8+2 EC 설정만으로 failure-domain 배치, rebuild 중 SLO와 application restore를 증명할 수 없습니다.",
+          "Replication 수나 8+2 EC 설정만으로는 failure-domain 배치, rebuild 중 SLO, application restore를 증명할 수 없다.",
         causalTrace: {
           answer:
-            "보호 설정은 장애를 견딜 가능성을 말할 뿐 고객의 작업이 복구된 사실을 증명하지 않습니다.",
+            "보호 설정은 장애를 견딜 가능성을 말할 뿐, 고객의 작업이 복구됐다는 증명은 아니다.",
           followUpQuestion:
-            "정상 benchmark를 통과한 뒤 어떤 시험이 더 필요합니까?",
+            "정상 benchmark를 통과한 뒤에는 어떤 시험이 더 필요할까?",
           bottleneck:
-            "장애 뒤 degraded read와 rebuild가 foreground I/O를 다투고 여유 공간이 줄어 두 번째 장애 위험이 커집니다.",
+            "장애 뒤에는 degraded read와 rebuild가 foreground I/O를 다투고, 여유 공간이 줄어 두 번째 장애의 위험이 커진다.",
           mechanism:
-            "한 failure domain을 중단하고 workload를 유지한 채 감지·degraded·rebuild·active 상태와 마지막 checkpoint restore를 잇습니다.",
+            "failure domain 하나를 중단하고 workload를 유지한 채 감지·degraded·rebuild·active 상태와 마지막 checkpoint restore를 잇는다.",
           remainingCost:
-            "Fault injection의 운영 위험, 긴 rebuild 시간과 반복 시험 비용이 남습니다.",
+            "Fault injection의 운영 위험, 긴 rebuild 시간, 반복 시험 비용이 남는다.",
           decisionRule:
-            "정상·degraded·rebuild SLO와 다른 node 수에서의 checksum restore가 모두 RPO·RTO 안에 들어올 때 채택합니다.",
+            "정상·degraded·rebuild SLO와 다른 node 수에서의 checksum restore가 모두 RPO·RTO 안에 들어올 때 채택한다.",
         },
       },
     ],
     numericQuestion:
-      "4MiB 요청으로 8GiB/s를 내고 평균 latency가 4ms일 때 필요한 IOPS와 Little's Law 기준 평균 in-flight 수를 계산하세요.",
+      "4MiB 요청으로 8GiB/s를 내고 평균 latency가 4ms일 때, 필요한 IOPS와 Little's Law 기준의 평균 in-flight 수는 얼마일까?",
     numericAnswers: [
       "8GiB/s÷4MiB=2,048 IOPS",
       "L=λW",
@@ -267340,7 +267340,7 @@ export const ARTICLE_LEARNING: Readonly<
       "queue depth는 분포·client 수와 실측으로 검증",
     ],
     changedCaseQuestion:
-      "8TB checkpoint를 60초로 줄이고 지속 dataset read 40GB/s가 겹칠 때 payload 기준선을 계산하고 추가 시험 항목을 설계하세요.",
+      "8TB checkpoint를 60초로 줄이고 지속 dataset read 40GB/s가 겹친다면, payload 기준선은 얼마이고 추가 시험 항목은 어떻게 설계할까?",
     changedCaseAnswers: [
       "8TB/60s≈133.3GB/s",
       "합계≈173.3GB/s",
@@ -267355,127 +267355,127 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA HGX AI Factory Certified Storage",
         href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/nvidia-certified-storage.html",
         problem:
-          "GPU cluster 성장에 맞는 storage aggregate 기준선이 필요합니다.",
-        contribution: "약 12.5Gb/s/GPU의 선형 sizing guideline을 제공합니다.",
+          "GPU cluster가 커지는 데 맞춘 storage aggregate 기준선이 필요하다.",
+        contribution: "약 12.5Gb/s/GPU의 선형 sizing guideline을 준다.",
         assumptions:
-          "HGX AI Factory reference의 guideline이며 workload mix를 별도로 측정합니다.",
-        evidenceScope: "공개 aggregate storage bandwidth sizing 출발점입니다.",
+          "HGX AI Factory reference의 guideline이므로 workload mix는 별도로 잰다.",
+        evidenceScope: "공개된 aggregate storage bandwidth sizing의 출발점이다.",
         notClaim:
-          "모든 certified product가 해당 workload의 checkpoint SLA를 자동으로 보장한다는 뜻은 아닙니다.",
+          "모든 certified product가 해당 workload의 checkpoint SLA를 자동으로 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "NVIDIA HGX AI Factory Node Configurations",
         href: "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/appendix-node-configurations.html",
-        problem: "Training node의 local storage 최소 구성을 확인해야 합니다.",
+        problem: "training node의 local storage 최소 구성을 확인해야 한다.",
         contribution:
-          "CPU socket별 training NVMe와 boot drive 권고를 제공합니다.",
+          "CPU socket별 training NVMe와 boot drive 권고를 준다.",
         assumptions:
-          "Reference node의 local storage minimum을 cache·staging 출발점으로 사용합니다.",
-        evidenceScope: "공식 node-level local NVMe 구성 지침입니다.",
+          "reference node의 local storage minimum을 cache·staging의 출발점으로 쓴다.",
+        evidenceScope: "공식 node-level local NVMe 구성 지침이다.",
         notClaim:
-          "Local NVMe가 shared durable storage와 backup을 대신한다는 뜻은 아닙니다.",
+          "Local NVMe가 shared durable storage와 backup을 대신한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
       {
         title: "Linux VFS, blk-mq and fsync",
         href: "https://docs.kernel.org/filesystems/vfs.html",
         problem:
-          "Application의 read·write 반환과 device·durability 완료를 같은 사건으로 오해하기 쉽습니다.",
+          "application의 read·write 반환과 device·durability 완료를 같은 사건으로 오해하기 쉽다.",
         contribution:
-          "Page cache address_space·writeback과 filesystem operation 경계를 설명하며 blk-mq·fsync 문서와 함께 한 I/O 경로를 추적하게 합니다.",
+          "Page cache address_space·writeback과 filesystem operation의 경계를 설명하며, blk-mq·fsync 문서와 함께 읽으면 I/O 한 건의 경로를 추적할 수 있다.",
         assumptions:
-          "실제 filesystem·mount·device와 remote client semantics를 별도로 확인합니다.",
-        evidenceScope: "Linux kernel과 system call의 공식 책임 경계입니다.",
+          "실제 filesystem·mount·device와 remote client semantics는 별도로 확인한다.",
+        evidenceScope: "Linux kernel과 system call의 공식 책임 경계다.",
         notClaim:
-          "모든 distributed filesystem의 server-side durability가 Linux local fsync와 같다는 뜻은 아닙니다.",
+          "모든 distributed filesystem의 server-side durability가 Linux local fsync와 같다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "MLCommons Storage",
         href: "https://github.com/mlcommons/storage",
         problem:
-          "Microbenchmark 숫자만으로 AI training과 checkpoint가 끝나는 시간을 예측하기 어렵습니다.",
+          "Microbenchmark 숫자만으로는 AI training과 checkpoint가 끝나는 시간을 예측하기 어렵다.",
         contribution:
-          "Training·checkpoint workload, file·object backend와 manifest를 포함한 재현 가능한 benchmark 틀을 제공합니다.",
+          "Training·checkpoint workload, file·object backend, manifest를 갖춘 재현 가능한 benchmark 틀을 준다.",
         assumptions:
-          "대상 model·node 수·dataset·software manifest와 실제 checkpoint format을 맞춥니다.",
+          "대상 model·node 수·dataset·software manifest와 실제 checkpoint format을 맞춘다.",
         evidenceScope:
-          "AI storage benchmark의 공식 workload와 실행 절차입니다.",
+          "AI storage benchmark의 공식 workload와 실행 절차다.",
         notClaim:
-          "한 benchmark 결과가 모든 loader·filesystem·object layout을 대표한다는 뜻은 아닙니다.",
+          "한 benchmark 결과가 모든 loader·filesystem·object layout을 대표한다는 뜻은 아니다.",
         sectionId: "mechanism",
       },
       {
         title: "PyTorch Distributed Checkpoint",
         href: "https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html",
         problem:
-          "GPU 정지 시간을 줄이려 async checkpoint를 사용하면 저장 완료 시각을 잘못 기록할 수 있습니다.",
+          "GPU 정지 시간을 줄이려고 async checkpoint를 쓰면 저장 완료 시각을 잘못 적을 수 있다.",
         contribution:
-          "CPU staging, background save와 반환 Future의 완료 경계를 설명합니다.",
+          "CPU staging, background save, 돌려받은 Future의 완료 경계를 설명한다.",
         assumptions:
-          "API version, memory headroom, Future failure 처리와 restore test를 고정합니다.",
-        evidenceScope: "PyTorch DCP async_save의 공식 동작과 비용입니다.",
+          "API version, memory headroom, Future failure 처리, restore test를 고정한다.",
+        evidenceScope: "PyTorch DCP async_save의 공식 동작과 비용이다.",
         notClaim:
-          "async_save 반환 즉시 durable checkpoint가 완성된다는 뜻은 아닙니다.",
+          "async_save가 반환되는 즉시 durable checkpoint가 완성된다는 뜻은 아니다.",
         sectionId: "need",
       },
       {
         title: "Elice Cloud와 B300 기술 자료",
         href: "https://help.elice.io/help/docs/cloud-overview",
         problem:
-          "지원 회사의 공개 정보와 미공개 storage 구현을 구분해야 합니다.",
+          "지원하는 회사의 공개 정보와 미공개 storage 구현을 구분해야 한다.",
         contribution:
-          "Block·object·PFS interface를 확인하고 B300 글의 inventory·topology·동일 조건 host/guest 검증법을 설계 질문에 적용합니다.",
+          "Block·object·PFS interface를 확인하고, B300 글의 inventory·topology·동일 조건 host/guest 검증법을 설계 질문에 적용한다.",
         assumptions:
-          "PFS 제품·보호 방식·SLO는 discovery와 PoC에서 답을 받습니다.",
+          "PFS 제품·보호 방식·SLO는 discovery와 PoC에서 답을 받는다.",
         evidenceScope:
-          "Elice가 현재 공개한 cloud storage interface와 검증 방법입니다.",
+          "Elice가 현재 공개한 cloud storage interface와 검증 방법이다.",
         notClaim:
-          "Elice PFS의 vendor·EC 구성·200GB/s 보장을 공개 자료로 확인했다는 뜻은 아닙니다.",
+          "Elice PFS의 vendor·EC 구성·200GB/s 보장을 공개 자료로 확인했다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
   }),
   "gpu/b300-rack-power-cooling": aiInfrastructureLearning({
     entryNote:
-      "공개 planning 값 14.5kW average·19kW peak를 B300 16대에 곱해 232kW·304kW를 만들고 4대 rack 4개와 2대 rack 8개를 비교합니다.",
+      "공개 planning 값 14.5kW average·19kW peak를 B300 16대에 곱해 232kW·304kW를 만든 뒤 4대 rack 4개와 2대 rack 8개를 비교한다.",
     coreIdea:
-      "B300 128 GPU 시설 설계는 16 nodes의 average·peak power를 A/B N−1 rack path에 배치하고 같은 heat를 air·water capture·facility rejection까지 이어 RDHx와 DLC의 접점을 구분하는 일입니다.",
+      "B300 128 GPU 시설 설계는 16 nodes의 average·peak power를 A/B N−1 rack path에 배치하고, 같은 heat를 air·water capture·facility rejection까지 이어 RDHx와 DLC의 접점을 구분하는 일이다.",
     assumedKnowledge: [
       {
         id: "rack-electrical-redundancy-envelope",
-        role: "한 feed 상실 뒤 남은 breaker·PDU·UPS capacity와 rack p95를 비교합니다.",
+        role: "한 feed를 잃은 뒤 남은 breaker·PDU·UPS capacity를 rack p95와 비교한다.",
       },
       {
         id: "power-cooling-release-gate",
-        role: "Power·temperature·throttle·valid work와 fan/pump failure를 같은 trace에서 검증합니다.",
+        role: "Power·temperature·throttle·valid work와 fan/pump failure를 같은 trace에서 검증한다.",
       },
     ],
     concepts: [
       {
         id: "b300-rack-power-thermal-budget",
-        role: "B300 node 수를 rack average·peak·N−1 전력과 heat rejection으로 연결합니다.",
+        role: "B300 node 수를 rack average·peak·N−1 전력과 heat rejection으로 연결한다.",
         intuition:
-          "건물에 들어오는 전기의 양만큼 열이 계속 쌓이므로 들어오는 길과 빠져나가는 길을 같은 장부에 적는 것과 같습니다.",
+          "건물에 들어오는 전기만큼 열이 계속 쌓이므로, 들어오는 길과 빠져나가는 길을 같은 장부에 적는 것과 같다.",
         workedExample:
-          "16대의 평균 232kW·피크 304kW를 4×고밀도 또는 8×저밀도 rack에 배치합니다.",
+          "16대의 평균 232kW·피크 304kW를 4×고밀도나 8×저밀도 rack에 배치한다.",
         boundary:
-          "Server planning 합에는 network·storage·CDU·RDHx와 facility loss가 아직 포함되지 않습니다.",
+          "Server planning 합에는 network·storage·CDU·RDHx와 facility loss가 아직 들어 있지 않다.",
       },
       {
         id: "rdhx-dlc-cooling-boundary",
-        role: "RDHx와 DLC가 열을 물로 받는 지점과 잔열 경계를 설명합니다.",
+        role: "RDHx와 DLC가 열을 물로 받는 지점과 잔열 경계를 설명한다.",
         intuition:
-          "방 안으로 나온 뜨거운 바람을 문에서 식히는 방식과 열원 표면에서 바로 물로 받는 방식의 차이입니다.",
+          "방 안으로 나온 뜨거운 바람을 문에서 식히는 방식과 열원 표면에서 바로 물로 받는 방식의 차이다.",
         workedExample:
-          "공랭 B300 네 대의 배기열은 active RDHx가 물로 옮기며 GPU cold plate를 쓰는 DLC로 부르지 않습니다.",
+          "공랭 B300 네 대의 배기열은 active RDHx가 물로 옮기며, 이를 GPU cold plate를 쓰는 DLC라고 부르지 않는다.",
         boundary:
-          "두 방식 모두 facility water가 있어도 유량·수질·압력·누수·서비스 절차가 같지는 않습니다.",
+          "두 방식 모두 facility water가 있어도 유량·수질·압력·누수·서비스 절차까지 같지는 않다.",
       },
     ],
     numericQuestion:
-      "B300 16대에서 14.5kW average와 19kW peak를 사용해 server 전력과 4대 rack의 rack당 값을 계산하세요.",
+      "B300 16대에서 14.5kW average와 19kW peak를 쓰면 server 전력과 4대 rack의 rack당 값은 얼마일까?",
     numericAnswers: [
       "16×14.5=232kW",
       "16×19=304kW",
@@ -267484,7 +267484,7 @@ export const ARTICLE_LEARNING: Readonly<
       "보조 장비 제외",
     ],
     changedCaseQuestion:
-      "평균 232kW의 90%를 ΔT 10°C 물로 운반할 때 cp≈4.18kJ/kg·K로 질량 유량과 air 잔열을 계산하고 설비 검증 항목을 쓰세요.",
+      "평균 232kW의 90%를 ΔT 10°C 물로 나를 때 cp≈4.18kJ/kg·K로 구한 질량 유량과 air 잔열은 얼마이며, 설비 검증 항목은 무엇일까?",
     changedCaseAnswers: [
       "water heat=208.8kW",
       "flow≈5.0kg/s",
@@ -267500,77 +267500,77 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA Data Center Best Practices with DGX B300",
         href: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf",
         problem:
-          "B300 rack density의 average·peak power와 cooling pattern을 알아야 합니다.",
+          "B300 rack density의 average·peak power와 cooling pattern을 알아야 한다.",
         contribution:
-          "4-system active RDHx high-density와 2-system traditional air-cooled pattern을 제시합니다.",
+          "4-system active RDHx high-density와 2-system traditional air-cooled pattern을 제시한다.",
         assumptions:
-          "NVIDIA planning estimate를 site·OEM 값으로 교체하기 전 출발점으로 사용합니다.",
+          "NVIDIA planning estimate를 site·OEM 값으로 바꾸기 전의 출발점으로 쓴다.",
         evidenceScope:
-          "B300 공개 deployment pattern과 power·cooling planning 기준입니다.",
+          "B300 공개 deployment pattern과 power·cooling planning 기준이다.",
         notClaim:
-          "모든 data center가 76kW rack과 동일 inlet·water 조건을 지원한다는 뜻은 아닙니다.",
+          "모든 data center가 76kW rack과 동일한 inlet·water 조건을 지원한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "IMDA Tropical Data Centre Standard",
         href: "https://www.imda.gov.sg/how-we-can-help/green-dc-roadmap/tropical-dc-standard",
         problem:
-          "Tropical climate에서 operating temperature를 안전하게 높이는 절차가 필요합니다.",
+          "Tropical climate에서는 operating temperature를 안전하게 높이는 절차가 필요하다.",
         contribution:
-          "SS 697:2023의 목적과 gradual temperature increase 방법을 안내합니다.",
+          "SS 697:2023의 목적과 gradual temperature increase 방법을 안내한다.",
         assumptions:
-          "Server vendor environment와 facility risk assessment를 함께 만족합니다.",
+          "Server vendor environment와 facility risk assessment를 함께 만족해야 한다.",
         evidenceScope:
-          "싱가포르 tropical DC 운영 온도와 냉각 에너지 지침입니다.",
+          "싱가포르 tropical DC 운영 온도와 냉각 에너지 지침이다.",
         notClaim:
-          "모든 B300 inlet을 임의로 26°C 이상으로 올려도 된다는 뜻은 아닙니다.",
+          "모든 B300 inlet을 임의로 26°C 이상으로 올려도 된다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
   }),
   "gpu/ai-infrastructure-commissioning-acceptance": aiInfrastructureLearning({
     entryNote:
-      "16노드마다 inventory·health·stress·network identity 네 묶음을 요구해 최소 64개 node-level evidence를 만들고 cluster·facility 시험을 별도로 둡니다.",
+      "16노드마다 inventory·health·stress·network identity 네 묶음을 요구해 node-level evidence를 최소 64개 만들고, cluster·facility 시험은 따로 둔다.",
     coreIdea:
-      "AI 인프라 납품은 power-on이 아니라 요구사항→BOM→version manifest→FAT·SAT·performance·failure test→artifact·예외→운영 handover를 acceptance ledger로 추적해 고객이 독립 운영할 때 끝납니다.",
+      "AI 인프라 납품은 power-on으로 끝나지 않는다. 요구사항→BOM→version manifest→FAT·SAT·performance·failure test→artifact·예외→운영 handover를 acceptance ledger로 추적해, 고객이 독립해서 운영할 수 있게 되었을 때 끝난다.",
     assumedKnowledge: [
       {
         id: "b300-reference-bom-boundary",
-        role: "실제 발주 BOM의 각 행을 검수 대상 serial·port·support 항목으로 사용합니다.",
+        role: "실제 발주 BOM의 각 행을 검수 대상 serial·port·support 항목으로 쓴다.",
       },
       {
         id: "gpu-cluster-compatibility-manifest",
-        role: "시험한 OS·driver·firmware·library·image 조합을 고정합니다.",
+        role: "시험한 OS·driver·firmware·library·image 조합을 고정한다.",
       },
       {
         id: "switchless-collective-measurement-boundary",
-        role: "NCCL 결과와 nominal rate·NIC counter·application result를 분리합니다.",
+        role: "NCCL 결과는 nominal rate·NIC counter·application result와 분리한다.",
       },
     ],
     concepts: [
       {
         id: "ai-infrastructure-acceptance-ledger",
-        role: "요구·시험·환경·threshold·artifact·예외와 서명을 한 행으로 연결하는 원장을 설명합니다.",
+        role: "요구·시험·환경·threshold·artifact·예외와 서명을 한 행으로 연결하는 원장을 설명한다.",
         intuition:
-          "물건을 받았다는 서명만 남기지 않고 주문 조건마다 검사표와 원본 결과를 영수증처럼 붙이는 것과 같습니다.",
+          "물건을 받았다는 서명만 남기는 대신, 주문 조건마다 검사표와 원본 결과를 영수증처럼 붙여 두는 것과 같다.",
         workedExample:
-          "REQ-NET-03을 16-node NCCL test, version manifest, log artifact와 재시험 날짜에 연결합니다.",
+          "REQ-NET-03을 16-node NCCL test, version manifest, log artifact, 재시험 날짜에 연결한다.",
         boundary:
-          "체크 표시만 있고 입력·명령·threshold·원본 결과가 없으면 같은 시험을 재현할 수 없습니다.",
+          "체크 표시만 있고 입력·명령·threshold·원본 결과가 없으면 같은 시험을 재현할 수 없다.",
       },
       {
         id: "fat-sat-operational-handover",
-        role: "FAT·SAT·성능·운영 인수가 서로 증명하는 범위를 설명합니다.",
+        role: "FAT·SAT·성능·운영 인수가 각각 증명하는 범위를 설명한다.",
         intuition:
-          "공장에서 제품을 확인하고 집에서 설치를 확인한 뒤 실제 사용자가 비상 절차를 해보는 세 검사가 서로 다른 것과 같습니다.",
+          "공장에서 제품을 확인하고, 집에서 설치를 확인하고, 실제 사용자가 비상 절차를 해 보는 세 검사가 서로 다른 것과 같다.",
         workedExample:
-          "출하 전 serial·firmware, 현장 A/B feed·cable, 운영팀의 restore·escalation을 각 단계에서 확인합니다.",
+          "출하 전에는 serial·firmware를, 현장에서는 A/B feed·cable을, 운영팀과는 restore·escalation을 확인한다.",
         boundary:
-          "FAT pass로 site cooling을, benchmark pass로 운영팀의 장애 복구 능력을 대신 증명할 수 없습니다.",
+          "FAT pass가 site cooling을 대신 증명할 수 없고, benchmark pass가 운영팀의 장애 복구 능력을 대신 증명할 수도 없다.",
       },
     ],
     numericQuestion:
-      "16노드마다 네 node-level 시험 묶음을 수행할 때 최소 결과 수를 계산하고 아직 별도인 시험을 쓰세요.",
+      "16노드마다 네 node-level 시험 묶음을 수행하면 결과는 최소 몇 개인가? 아직 별도로 남는 시험은 무엇인가?",
     numericAnswers: [
       "16×4=64",
       "pair·rail",
@@ -267580,7 +267580,7 @@ export const ARTICLE_LEARNING: Readonly<
       "운영 handover",
     ],
     changedCaseQuestion:
-      "한 node가 health는 통과하지만 pair NCCL 성능이 낮을 때 first failure를 찾는 재시험과 예외 처리를 설계하세요.",
+      "한 node가 health는 통과하는데 pair NCCL 성능이 낮다면, first failure를 찾는 재시험과 예외 처리를 어떻게 설계할까?",
     changedCaseAnswers: [
       "manifest diff",
       "port·rail isolation",
@@ -267596,28 +267596,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA B300 BasePOD and SuperPOD Deployment Guide",
         href: "https://docs.nvidia.com/dgx-basepod/deployment-guides/dgx-basepod-b200/latest/b300/b300-nmc.html",
         problem:
-          "B300 node·network·scheduler·collective를 실제 deployment에서 검증해야 합니다.",
+          "B300 node·network·scheduler·collective를 실제 deployment에서 검증해야 한다.",
         contribution:
-          "Service 상태, Slurm·GPU·multi-node NCCL validation 절차를 제공합니다.",
+          "Service 상태, Slurm·GPU·multi-node NCCL validation 절차를 제공한다.",
         assumptions:
-          "문서의 B300 Mission Control·Base Command Manager 환경을 현재 target에 맞춰 적용합니다.",
-        evidenceScope: "공식 B300 deployment와 계층별 validation 예시입니다.",
+          "문서의 B300 Mission Control·Base Command Manager 환경은 현재 target에 맞춰 적용한다.",
+        evidenceScope: "공식 B300 deployment와 계층별 validation 예시다.",
         notClaim:
-          "해당 명령만 실행하면 고객 workload·storage·facility acceptance가 모두 끝난다는 뜻은 아닙니다.",
+          "해당 명령만 실행한다고 고객 workload·storage·facility acceptance까지 모두 끝나는 것은 아니다.",
         sectionId: "source",
       },
       {
         title: "KISA 클라우드 보안인증제(CSAP) 소개",
         href: "https://www.kisa.or.kr/1050603",
         problem:
-          "Hardware 보안 기능과 cloud service 인증 주장을 분리해야 합니다.",
+          "Hardware 보안 기능과 cloud service 인증 주장은 분리해야 한다.",
         contribution:
-          "CSAP를 “클라우드컴퓨팅서비스 사업자가 제공하는 서비스에 대해 정보보호 기준의 준수여부를 평가․인증하는 제도”로 정의한 KISA 공식 안내를 제공합니다(이전 isms.kisa.or.kr 경로는 2026-10-09 DNS 해석 실패).",
+          "CSAP를 “클라우드컴퓨팅서비스 사업자가 제공하는 서비스에 대해 정보보호 기준의 준수여부를 평가․인증하는 제도”로 정의한 KISA 공식 안내를 제공한다(이전 isms.kisa.or.kr 경로는 2026-10-09 DNS 해석 실패).",
         assumptions:
-          "제안 시점의 대상 service·등급·유효 증서와 최신 평가 기준을 다시 확인합니다.",
-        evidenceScope: "한국 cloud service 보안인증의 공식 안내 범위입니다.",
+          "제안 시점의 대상 service·등급·유효 증서와 최신 평가 기준을 다시 확인한다.",
+        evidenceScope: "한국 cloud service 보안인증의 공식 안내 범위다.",
         notClaim:
-          "GPU server 납품이나 개별 보안 기능만으로 cloud service 전체가 인증된다는 뜻은 아닙니다.",
+          "GPU server 납품이나 개별 보안 기능만으로 cloud service 전체가 인증되는 것은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -282753,137 +282753,137 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/device-addresses-and-pinning": {
     entryLevel: false,
     entryNote:
-      "1GiB 버퍼를 NIC에 등록하는 장면에서 시작해, 같은 메모리를 부르는 세 주소와 장치가 받은 주소가 옮겨진 페이지에서 깨지는 이유, 고정이 치르는 두 값을 262,144칸과 512칸 계산으로 따라갑니다.",
+      "1GiB 버퍼를 NIC에 등록하는 장면에서 시작해, 같은 메모리를 부르는 세 주소와 장치가 받은 주소가 옮겨진 페이지에서 깨지는 이유, 고정이 치르는 두 값을 262,144칸과 512칸 계산으로 따라간다.",
     coreIdea:
-      "같은 바이트를 프로세스는 가상 주소, 메모리는 물리 주소, 장치는 버스 주소로 부르고 세 변환표는 독립입니다. 장치는 받은 버스 주소를 계속 쓰므로 커널이 페이지를 옮기면 조용히 다른 메모리를 쓰게 되고, 그래서 장치에 넘기기 전에 페이지를 고정하며, 고정 비용은 칸 수에 비례하는 시간과 회수 불가능한 메모리입니다.",
+      "같은 바이트를 프로세스는 가상 주소, 메모리는 물리 주소, 장치는 버스 주소로 부르고 세 변환표는 독립이다. 장치는 받은 버스 주소를 계속 쓰므로 커널이 페이지를 옮기면 조용히 다른 메모리를 쓰게 된다. 그래서 장치에 넘기기 전에 페이지를 고정하며, 고정 비용은 칸 수에 비례하는 시간과 회수 불가능한 메모리다.",
     assumedKnowledge: [
-      { id: "linux-memory-overcommit", role: "물리 page가 처음 쓸 때 붙고 프로그램은 주소만 받는다는 구조를 가상 주소와 물리 주소를 구분하는 출발점으로 재사용합니다." },
-      { id: "mcu-memory-mapped-io", role: "주소에 값을 쓰면 장치가 움직인다는 방향(CPU가 장치를 만지는 길)을 반대 방향(장치가 RAM을 쓰는 길)과 대비합니다." },
+      { id: "linux-memory-overcommit", role: "물리 page가 처음 쓸 때 붙고 프로그램은 주소만 받는다는 구조를 가상 주소와 물리 주소를 구분하는 출발점으로 재사용한다." },
+      { id: "mcu-memory-mapped-io", role: "주소에 값을 쓰면 장치가 움직인다는 방향(CPU가 장치를 만지는 길)을 반대 방향(장치가 RAM을 쓰는 길)과 대비한다." },
     ],
     introducedHere: [
-      { id: "device-three-address-views", role: "가상·물리·버스 주소의 세 이름과 변환을 맡는 곳을 소개합니다." },
-      { id: "device-bus-address-not-physical", role: "버스 주소가 물리 주소와 다르다는 것과 드라이버의 DMA 매핑 이름을 소개합니다." },
-      { id: "device-stale-translation-after-page-move", role: "장치가 받아 둔 주소와 옮겨진 페이지의 어긋남을 소개합니다." },
-      { id: "device-dma-page-pinning", role: "장치용 고정과 mlock의 차이, 고정의 두 비용을 소개합니다." },
-      { id: "device-registration-page-count", role: "1GiB 등록 칸 수를 세는 방법을 소개합니다." },
-      { id: "device-huge-page-granularity", role: "큰 페이지가 칸 수를 줄이는 이유와 값을 소개합니다." },
+      { id: "device-three-address-views", role: "가상·물리·버스 주소의 세 이름과 변환을 맡는 곳을 소개한다." },
+      { id: "device-bus-address-not-physical", role: "버스 주소가 물리 주소와 다르다는 것과 드라이버의 DMA 매핑 이름을 소개한다." },
+      { id: "device-stale-translation-after-page-move", role: "장치가 받아 둔 주소와 옮겨진 페이지의 어긋남을 소개한다." },
+      { id: "device-dma-page-pinning", role: "장치용 고정과 mlock의 차이, 고정의 두 비용을 소개한다." },
+      { id: "device-registration-page-count", role: "1GiB 등록 칸 수를 세는 방법을 소개한다." },
+      { id: "device-huge-page-granularity", role: "큰 페이지가 칸 수를 줄이는 이유와 값을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "device-three-address-views",
         sectionId: "overview",
-        intuition: "같은 집을 우편 주소, 지번, 길 안내 문구로 부르는 것처럼 부르는 쪽마다 이름이 다릅니다.",
-        workedExample: "프로그램의 buf = X는 CPU 변환표로 물리 주소 Y가 되고, NIC가 쓰는 Z는 변환기를 거쳐 같은 Y가 됩니다.",
-        boundary: "일부 시스템에서 Z와 Y가 같을 수 있지만 그것을 기대하면 이식성이 깨집니다. GPU와 장치 자체의 가상 주소는 이 글이 다루지 않습니다.",
+        intuition: "같은 집을 우편 주소, 지번, 길 안내 문구로 부르는 것처럼 부르는 쪽마다 이름이 다르다.",
+        workedExample: "프로그램의 buf = X는 CPU 변환표로 물리 주소 Y가 되고, NIC가 쓰는 Z는 변환기를 거쳐 같은 Y가 된다.",
+        boundary: "일부 시스템에서 Z와 Y가 같을 수 있지만 그것을 기대하면 이식성이 깨진다. GPU와 장치 자체의 가상 주소는 이 글이 다루지 않는다.",
       },
       {
         id: "device-bus-address-not-physical",
         sectionId: "bus-address",
-        intuition: "장치는 CPU의 변환표를 쓰지 못해 자기 주소를 따로 받습니다.",
-        workedExample: "dma_map_single이 가상 주소를 받아 IOMMU 매핑을 만들고 Z를 돌려주면 드라이버가 Z를 장치에 넘깁니다.",
-        boundary: "x86 IOMMU의 표 구조와 인터럽트 재매핑은 원문을 열지 못해 쓰지 않았습니다.",
+        intuition: "장치는 CPU의 변환표를 쓰지 못해 자기 주소를 따로 받는다.",
+        workedExample: "dma_map_single이 가상 주소를 받아 IOMMU 매핑을 만들고 Z를 돌려주면 드라이버가 Z를 장치에 넘긴다.",
+        boundary: "x86 IOMMU의 표 구조와 인터럽트 재매핑은 원문을 열지 못해 쓰지 않았다.",
       },
       {
         id: "device-stale-translation-after-page-move",
         sectionId: "movement",
-        intuition: "택배 기사가 옛 주소 메모를 들고 있는데 집이 이사한 것과 같습니다.",
-        workedExample: "커널이 Y의 데이터를 Y′로 이주하면 프로그램은 Y′를 읽고 NIC는 옛 Y에 계속 쓰며 오류는 나지 않습니다.",
-        boundary: "온디맨드 페이징으로 통지받는 길이 있지만 지원 장치와 제약은 확인하지 못했습니다.",
+        intuition: "택배 기사가 옛 주소 메모를 들고 있는데 집이 이사한 것과 같다.",
+        workedExample: "커널이 Y의 데이터를 Y′로 이주하면 프로그램은 Y′를 읽고 NIC는 옛 Y에 계속 쓰며 오류는 나지 않는다.",
+        boundary: "온디맨드 페이징으로 통지받는 길이 있지만 지원 장치와 제약은 확인하지 못했다.",
       },
       {
         id: "device-dma-page-pinning",
         sectionId: "pinning",
-        intuition: "책상 위 서류에 못을 박아 두면 청소 담당이 치우지 못하지만, 그만큼 책상을 쓸 수 없습니다.",
-        workedExample: "256GiB 호스트에서 192GiB를 등록하면 커널이 회수하거나 옮길 수 있는 몫은 최대 64GiB입니다.",
-        boundary: "고정 시간의 계수와 RDMA 등록이 잠금 한도에 걸리는 조건은 이 서버에서 측정하거나 문서로 확인하지 못했습니다.",
+        intuition: "책상 위 서류에 못을 박아 두면 청소 담당이 치우지 못하지만, 그만큼 책상을 쓸 수 없다.",
+        workedExample: "256GiB 호스트에서 192GiB를 등록하면 커널이 회수하거나 옮길 수 있는 몫은 최대 64GiB다.",
+        boundary: "고정 시간의 계수와 RDMA 등록이 잠금 한도에 걸리는 조건은 이 서버에서 측정하거나 문서로 확인하지 못했다.",
       },
       {
         id: "device-registration-page-count",
         sectionId: "count",
-        intuition: "벽돌 수를 세려면 벽 크기를 벽돌 크기로 나눕니다.",
+        intuition: "벽돌 수를 세려면 벽 크기를 벽돌 크기로 나눈다.",
         workedExample: "2^30 ÷ 2^12 = 262,144, 2^30 ÷ 2^21 = 512, 비율 512배.",
-        boundary: "캐시 2,000항목과 항목 하나의 덮는 범위는 가정이며 장치마다 다릅니다.",
+        boundary: "캐시 2,000항목과 항목 하나의 덮는 범위는 가정이며 장치마다 다르다.",
       },
       {
         id: "device-huge-page-granularity",
         sectionId: "huge-pages",
-        intuition: "큰 벽돌은 개수가 적지만 쌓을 자리를 미리 비워 둬야 합니다.",
-        workedExample: "2,000항목 캐시는 4KiB 페이지에서 약 7.8MiB를, 2MiB 페이지에서 약 3.9GiB를 덮고, GPU의 64KB 단위로는 1GiB가 16,384칸입니다.",
-        boundary: "큰 페이지의 예약 방식과 크기는 구조와 커널 설정에 따라 다릅니다.",
+        intuition: "큰 벽돌은 개수가 적지만 쌓을 자리를 미리 비워 둬야 한다.",
+        workedExample: "2,000항목 캐시는 4KiB 페이지에서 약 7.8MiB를, 2MiB 페이지에서 약 3.9GiB를 덮고, GPU의 64KB 단위로는 1GiB가 16,384칸이다.",
+        boundary: "큰 페이지의 예약 방식과 크기는 구조와 커널 설정에 따라 다르다.",
       },
     ],
     conceptStages: [
-      { label: "01 같은 메모리를 부르는 세 이름", relation: "프로그램, CPU, 장치가 부르는 주소가 어떻게 다른지 봅니다.", concepts: ["device-three-address-views", "device-bus-address-not-physical"] },
-      { label: "02 옮겨지면 생기는 일과 고정", relation: "장치가 받아 둔 주소가 깨지는 사고와 고정으로 막는 방법을 봅니다.", concepts: ["device-stale-translation-after-page-move", "device-dma-page-pinning"] },
-      { label: "03 칸 수와 큰 페이지", relation: "1GiB의 칸 수를 세어 비용을 어림하고 큰 페이지의 득실을 봅니다.", concepts: ["device-registration-page-count", "device-huge-page-granularity"] },
+      { label: "01 같은 메모리를 부르는 세 이름", relation: "프로그램, CPU, 장치가 부르는 주소가 어떻게 다른지 본다.", concepts: ["device-three-address-views", "device-bus-address-not-physical"] },
+      { label: "02 옮겨지면 생기는 일과 고정", relation: "장치가 받아 둔 주소가 깨지는 사고와 고정으로 막는 방법을 본다.", concepts: ["device-stale-translation-after-page-move", "device-dma-page-pinning"] },
+      { label: "03 칸 수와 큰 페이지", relation: "1GiB의 칸 수를 세어 비용을 어림하고 큰 페이지의 득실을 본다.", concepts: ["device-registration-page-count", "device-huge-page-granularity"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "1GiB 버퍼를 4KiB 페이지로 고정하면 몇 칸이고 2MiB 페이지면 몇 칸인지 구하세요.",
+        question: "1GiB 버퍼를 4KiB 페이지로 고정하면 몇 칸이고, 2MiB 페이지면 몇 칸인가?",
         answerChecklist: ["2^30 ÷ 2^12 = 262,144", "2^30 ÷ 2^21 = 512", "512배 차이"],
         sectionId: "count",
         requiredConcepts: ["device-registration-page-count"],
       },
       {
         level: "basic",
-        question: "같은 바이트를 부르는 세 주소의 이름과 각각을 쓰는 쪽을 쓰세요.",
+        question: "같은 바이트를 부르는 세 주소의 이름은 무엇이고, 각각은 누가 쓰는가?",
         answerChecklist: ["가상 주소: 프로세스", "물리 주소: 메모리 칩 위 자리", "버스 주소: 장치가 요청에 싣는 값"],
         sectionId: "overview",
         requiredConcepts: ["device-three-address-views"],
       },
       {
         level: "basic",
-        question: "장치가 CPU의 가상 주소를 쓰지 못하는 이유를 커널 문서의 설명대로 쓰세요.",
+        question: "커널 문서의 설명에 따르면 장치가 CPU의 가상 주소를 쓰지 못하는 이유는 무엇인가?",
         answerChecklist: ["DMA가 CPU의 가상 메모리 장치를 거치지 않는다", "장치는 버스 주소를 쓴다", "IOMMU나 브리지가 물리 주소로 바꿈"],
         sectionId: "bus-address",
         requiredConcepts: ["device-bus-address-not-physical"],
       },
       {
         level: "basic",
-        question: "커널이 페이지를 옮기면 프로그램과 장치에게 각각 무슨 일이 생기는지 쓰세요.",
+        question: "커널이 페이지를 옮기면 프로그램과 장치에게 각각 무슨 일이 생기는가?",
         answerChecklist: ["프로그램은 변환표가 고쳐져 모름", "장치는 옛 주소를 계속 씀", "오류 없이 다른 메모리를 씀"],
         sectionId: "movement",
         requiredConcepts: ["device-stale-translation-after-page-move"],
       },
       {
         level: "basic",
-        question: "mlock과 장치용 고정이 막는 것의 차이를 쓰세요.",
+        question: "mlock과 장치용 고정은 막는 것이 어떻게 다른가?",
         answerChecklist: ["mlock은 스왑을 막음", "이주와 압축은 mlock 페이지에도 일어남", "장치용 고정은 이주까지 막는 별도 표시"],
         sectionId: "pinning",
         requiredConcepts: ["device-dma-page-pinning"],
       },
       {
         level: "basic",
-        question: "256GiB 호스트에서 192GiB를 고정해 등록하면 회수·이주할 수 있는 몫과 고정 비율은 얼마인지 구하세요.",
+        question: "256GiB 호스트에서 192GiB를 고정해 등록하면 회수·이주할 수 있는 몫과 고정 비율은 얼마인가?",
         answerChecklist: ["256 − 192 = 64GiB", "192 ÷ 256 = 75%", "가정 값임을 밝힘"],
         sectionId: "count",
         requiredConcepts: ["device-dma-page-pinning", "device-registration-page-count"],
       },
       {
         level: "advanced",
-        question: "NIC 변환 캐시가 2,000항목일 때 4KiB와 2MiB 페이지가 각각 덮는 크기를 구하고 1GiB 버퍼에서 뜻을 해석하세요.",
+        question: "NIC 변환 캐시가 2,000항목일 때 4KiB와 2MiB 페이지는 각각 얼마를 덮으며, 1GiB 버퍼에서 그 뜻은 무엇인가?",
         answerChecklist: ["2,000 × 4KiB ≈ 7.8MiB로 0.8%", "2,000 × 2MiB ≈ 3.9GiB로 전체를 덮음", "큰 페이지가 변환 캐시 적중을 높임"],
         sectionId: "count",
         requiredConcepts: ["device-registration-page-count", "device-huge-page-granularity"],
       },
       {
         level: "advanced",
-        question: "GPU 메모리를 64KB 단위로 고정할 때 1GiB의 칸 수와 그 숫자가 호스트 4KiB 계산과 다른 척도인 이유를 쓰세요.",
+        question: "GPU 메모리를 64KB 단위로 고정할 때 1GiB는 몇 칸이며, 그 숫자가 호스트 4KiB 계산과 다른 척도인 이유는 무엇인가?",
         answerChecklist: ["2^30 ÷ 2^16 = 16,384", "장치와 드라이버가 정하는 고정 단위", "호스트 칸 수와 직접 비교하지 않음"],
         sectionId: "huge-pages",
         requiredConcepts: ["device-huge-page-granularity"],
       },
       {
         level: "advanced",
-        question: "IOMMU가 꺼져 DMA 주소가 물리 주소와 같은 시스템에서도 고정이 필요한 이유를 쓰세요.",
+        question: "IOMMU가 꺼져 DMA 주소가 물리 주소와 같은 시스템에서도 고정이 필요한 이유는 무엇인가?",
         answerChecklist: ["주소가 같아도 커널이 물리 페이지를 옮길 수 있음", "장치는 옛 주소를 계속 씀", "그래서 쓰는 동안 묶음"],
         sectionId: "movement",
         requiredConcepts: ["device-stale-translation-after-page-move", "device-dma-page-pinning"],
       },
       {
         level: "advanced",
-        question: "고정한 메모리가 늘수록 서버가 천천히 나빠지는 이유와 확인할 곳 둘을 쓰세요.",
+        question: "고정한 메모리가 늘수록 서버가 천천히 나빠지는 이유는 무엇이며, 확인할 곳 둘은 어디인가?",
         answerChecklist: ["묶인 만큼 커널이 회수·이주하지 못함", "/proc/vmstat의 nr_foll_pin_acquired와 released의 차이", "ulimit -l 또는 /proc/meminfo"],
         sectionId: "check",
         requiredConcepts: ["device-dma-page-pinning"],
@@ -282893,144 +282893,144 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/pcie-packets-and-links": {
     entryLevel: false,
     entryNote:
-      "x16 슬롯에 꽂은 GPU가 절반 속도로 도는 장면에서 시작해, PCIe가 나무 모양 패킷망이라는 것과 쓰기 패킷 한 개의 칸, 세대·레인별 처리량과 헤더를 뺀 실제 몫을 손계산으로 따라갑니다.",
+      "x16 슬롯에 꽂은 GPU가 절반 속도로 도는 장면에서 출발해, PCIe가 나무 모양 패킷망이라는 것과 쓰기 패킷 한 개의 칸을 보고, 세대·레인별 처리량과 헤더를 뺀 실제 몫을 손계산으로 따라간다.",
     coreIdea:
-      "PCIe는 일대일 링크를 스위치로 엮은 나무 모양 패킷망이고, 요청은 주소로 갔다가 완료는 번호로 돌아옵니다. 레인·세대 표의 31.5GB/s와 63.0GB/s는 헤더를 빼기 전의 천장이어서 256바이트 패킷 기준 실제로는 약 28.8과 57.6GB/s이고, 링크가 낮게 붙으면 오류 없이 천장이 줄어듭니다.",
+      "PCIe는 일대일 링크를 스위치로 엮은 나무 모양 패킷망이고, 요청은 주소로 갔다가 완료는 번호로 돌아온다. 레인·세대 표의 31.5GB/s와 63.0GB/s는 헤더를 빼기 전의 천장이어서 256바이트 패킷 기준 실제로는 약 28.8과 57.6GB/s이며, 링크가 낮게 붙으면 오류 없이 천장이 줄어든다.",
     assumedKnowledge: [
-      { id: "device-bus-address-not-physical", role: "장치가 요청에 싣는 주소가 버스 주소라는 앞 글의 결론을 패킷의 주소 칸으로 이어 갑니다." },
+      { id: "device-bus-address-not-physical", role: "장치가 요청에 싣는 주소가 버스 주소라는 앞 글의 결론을 패킷의 주소 칸으로 이어 간다." },
     ],
     introducedHere: [
-      { id: "pcie-packet-network-tree", role: "일대일 링크와 스위치로 이뤄진 나무와 그 실무 영향을 소개합니다." },
-      { id: "pcie-three-layers-tlp", role: "트랜잭션·데이터 링크·물리 세 층의 분담을 소개합니다." },
-      { id: "pcie-memory-write-packet-fields", role: "메모리 쓰기 패킷의 칸과 posted 쓰기를 소개합니다." },
-      { id: "pcie-read-round-trip-tags", role: "읽기의 왕복과 태그 수로 처리량을 계산하는 방법을 소개합니다." },
-      { id: "pcie-address-vs-id-routing", role: "주소로 가는 요청과 번호로 돌아오는 완료, 스위치의 주소 꺾임을 소개합니다." },
-      { id: "pcie-lane-generation-throughput", role: "세대·레인 처리량 표와 헤더 차감, 31.5GB/s가 천장이라는 정정을 소개합니다." },
-      { id: "pcie-link-degrade-and-aer", role: "링크 상태 비교와 AER 오류 등급 읽기를 소개합니다." },
+      { id: "pcie-packet-network-tree", role: "일대일 링크와 스위치로 이뤄진 나무와 그 실무 영향을 소개한다." },
+      { id: "pcie-three-layers-tlp", role: "트랜잭션·데이터 링크·물리 세 층의 분담을 소개한다." },
+      { id: "pcie-memory-write-packet-fields", role: "메모리 쓰기 패킷의 칸과 posted 쓰기를 소개한다." },
+      { id: "pcie-read-round-trip-tags", role: "읽기의 왕복과 태그 수로 처리량을 계산하는 방법을 소개한다." },
+      { id: "pcie-address-vs-id-routing", role: "주소로 가는 요청과 번호로 돌아오는 완료, 스위치의 주소 꺾임을 소개한다." },
+      { id: "pcie-lane-generation-throughput", role: "세대·레인 처리량 표와 헤더 차감, 31.5GB/s가 천장이라는 정정을 소개한다." },
+      { id: "pcie-link-degrade-and-aer", role: "링크 상태 비교와 AER 오류 등급 읽기를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "pcie-packet-network-tree",
         sectionId: "tree",
-        intuition: "집집마다 도로가 따로 있고 교차로(스위치)가 모아 주는 도로망입니다.",
-        workedExample: "같은 스위치 아래의 GPU와 NIC는 스위치만 지나고, 다른 갈래의 장치와는 루트를 지납니다.",
-        boundary: "서버마다 나무 모양이 다르고 lspci -tv로 직접 봐야 합니다. 두 소켓 서버의 CPU 사이 링크는 이 글이 다루지 않습니다.",
+        intuition: "집집마다 도로가 따로 있고 교차로(스위치)가 모아 주는 도로망이다.",
+        workedExample: "같은 스위치 아래의 GPU와 NIC는 스위치만 지나고, 다른 갈래의 장치와는 루트를 지난다.",
+        boundary: "서버마다 나무 모양이 달라서 lspci -tv로 직접 봐야 한다. 두 소켓 서버의 CPU 사이 링크는 이 글이 다루지 않는다.",
       },
       {
         id: "pcie-three-layers-tlp",
         sectionId: "layers",
-        intuition: "편지(요청)를 쓰고, 구간마다 등기로 확인하고, 도로(레인)에 실어 나르는 세 일입니다.",
-        workedExample: "트랜잭션 층이 쓰기 요청을 TLP로 만들고 링크 CRC와 확인이 구간마다 붙으며 물리 층이 폭과 속도를 맞춥니다.",
-        boundary: "크레딧과 구간별 확인 방식, 협상 절차는 규격 원문을 열지 못해 일반적 설명으로만 적었습니다.",
+        intuition: "편지(요청)를 쓰고, 구간마다 등기로 확인하고, 도로(레인)에 실어 나르는 세 가지 일이다.",
+        workedExample: "트랜잭션 층이 쓰기 요청을 TLP로 만들면 링크 CRC와 확인이 구간마다 붙고 물리 층이 폭과 속도를 맞춘다.",
+        boundary: "크레딧과 구간별 확인 방식, 협상 절차는 규격 원문을 열지 못해 일반적 설명으로만 적었다.",
       },
       {
         id: "pcie-memory-write-packet-fields",
         sectionId: "write-packet",
-        intuition: "택배 송장의 칸을 하나씩 채우는 일입니다.",
+        intuition: "택배 송장의 칸을 하나씩 채우는 일이다.",
         workedExample: "첫 DW 0x40000001, 보낸 이 0x3B00, 바이트 유효 1111, 주소 0xFDAFF040, 값 0xDEADBEEF.",
-        boundary: "종류 칸의 비트 분해와 64비트 주소 헤더의 세부는 규격으로 확인하지 못했습니다.",
+        boundary: "종류 칸의 비트 분해와 64비트 주소 헤더의 세부는 규격으로 확인하지 못했다.",
       },
       {
         id: "pcie-read-round-trip-tags",
         sectionId: "read",
-        intuition: "물을 길어 오는 양동이 수와 왕복 시간이 하루 물량을 정합니다.",
+        intuition: "물을 길어 오는 양동이 수와 왕복 시간이 하루 물량을 정한다.",
         workedExample: "32 × 512B ÷ 1µs ≈ 16.4GB/s, 왕복 2µs면 8.2GB/s, 28.8GB/s를 채우려면 약 113개.",
-        boundary: "요청 크기·왕복·확장 태그 수는 가정이고 장치마다 최대 읽기 요청 크기가 다릅니다.",
+        boundary: "요청 크기·왕복·확장 태그 수는 가정이며 장치마다 최대 읽기 요청 크기가 다르다.",
       },
       {
         id: "pcie-address-vs-id-routing",
         sectionId: "routing",
-        intuition: "가는 편지는 주소로, 돌아오는 답장은 보낸 사람 이름으로 찾아갑니다.",
-        workedExample: "NIC가 GPU 창의 주소로 쓰면 스위치가 아래쪽 포트 범위에서 찾아 꺾고 루트는 보지 못합니다.",
-        boundary: "포트별 주소 범위 규칙은 일반적 설명이고 ACS 같은 설정이 막는 경우는 뒤 글에서 다룹니다.",
+        intuition: "가는 편지는 주소로, 돌아오는 답장은 보낸 사람 이름으로 찾아간다.",
+        workedExample: "NIC가 GPU 창의 주소로 쓰면 스위치가 아래쪽 포트 범위에서 찾아 꺾고 루트는 보지 못한다.",
+        boundary: "포트별 주소 범위 규칙은 일반적 설명이며 ACS 같은 설정이 막는 경우는 뒤 글에서 다룬다.",
       },
       {
         id: "pcie-lane-generation-throughput",
         sectionId: "overhead",
-        intuition: "도로 폭(차선 수)이 같아도 화물 외 포장이 무거우면 실제 짐은 줄어듭니다.",
+        intuition: "도로 폭(차선 수)이 같아도 화물 외 포장이 무거우면 실제 짐은 줄어든다.",
         workedExample: "4세대 x16 31.508 × 256 ÷ 280 ≈ 28.8, 5세대 63.015 × 0.914 ≈ 57.6, 400G는 50GB/s.",
-        boundary: "덧붙임 24바이트는 가정이고 6세대는 FLIT 방식이라 같은 식이 아닙니다. 방향별 몫과 완료 패킷은 넣지 않았습니다.",
+        boundary: "덧붙임 24바이트는 가정이고 6세대는 FLIT 방식이라 같은 식이 아니다. 방향별 몫과 완료 패킷은 넣지 않았다.",
       },
       {
         id: "pcie-link-degrade-and-aer",
         sectionId: "diagnose",
-        intuition: "표지판의 최고 속도와 지금 달리는 속도를 비교하는 일입니다.",
-        workedExample: "LnkCap은 16GT/s x16인데 LnkSta가 x8이면 천장이 31.51에서 15.75GB/s로 반이 됩니다.",
-        boundary: "lspci와 dmesg의 실제 출력 문구와 nvidia-smi 질의는 장치 없는 서버에서 확인하지 못해 예상 형태로만 적었습니다.",
+        intuition: "표지판의 최고 속도와 지금 달리는 속도를 비교하는 일이다.",
+        workedExample: "LnkCap은 16GT/s x16인데 LnkSta가 x8이면 천장이 31.51에서 15.75GB/s로 반이 된다.",
+        boundary: "lspci와 dmesg의 실제 출력 문구와 nvidia-smi 질의는 장치 없는 서버에서 확인하지 못해 예상 형태로만 적었다.",
       },
     ],
     conceptStages: [
-      { label: "01 나무와 패킷", relation: "일대일 링크의 나무, 세 층, 쓰기 패킷의 칸을 봅니다.", concepts: ["pcie-packet-network-tree", "pcie-three-layers-tlp", "pcie-memory-write-packet-fields"] },
-      { label: "02 읽기와 길 찾기", relation: "읽기의 왕복 비용과 주소·번호로 길을 찾는 방식을 봅니다.", concepts: ["pcie-read-round-trip-tags", "pcie-address-vs-id-routing"] },
-      { label: "03 처리량과 진단", relation: "세대·레인 표와 헤더 차감, 낮게 붙은 링크 읽기를 봅니다.", concepts: ["pcie-lane-generation-throughput", "pcie-link-degrade-and-aer"] },
+      { label: "01 나무와 패킷", relation: "일대일 링크의 나무, 세 층, 쓰기 패킷의 칸을 본다.", concepts: ["pcie-packet-network-tree", "pcie-three-layers-tlp", "pcie-memory-write-packet-fields"] },
+      { label: "02 읽기와 길 찾기", relation: "읽기의 왕복 비용과 주소·번호로 길을 찾는 방식을 본다.", concepts: ["pcie-read-round-trip-tags", "pcie-address-vs-id-routing"] },
+      { label: "03 처리량과 진단", relation: "세대·레인 표와 헤더 차감, 낮게 붙은 링크 읽기를 본다.", concepts: ["pcie-lane-generation-throughput", "pcie-link-degrade-and-aer"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "4세대 x16과 5세대 x16의 한 방향 처리량(헤더 차감 전)과 계산식을 쓰세요.",
+        question: "4세대 x16과 5세대 x16의 한 방향 처리량(헤더 차감 전)은 얼마이고 계산식은 무엇일까?",
         answerChecklist: ["16 × 128/130 ÷ 8 = 1.969GB/s", "× 16 = 31.51GB/s", "5세대는 두 배인 63.02GB/s"],
         sectionId: "rate-table",
         requiredConcepts: ["pcie-lane-generation-throughput"],
       },
       {
         level: "basic",
-        question: "100·200·400·800Gb/s를 GB/s로 바꾸세요.",
+        question: "100·200·400·800Gb/s는 GB/s로 각각 얼마일까?",
         answerChecklist: ["8로 나눔", "12.5, 25, 50, 100GB/s", "단위 비트와 바이트 혼동 주의"],
         sectionId: "overhead",
         requiredConcepts: ["pcie-lane-generation-throughput"],
       },
       {
         level: "basic",
-        question: "PCIe를 나무라고 부르는 이유와 스위치의 포트 구성을 쓰세요.",
+        question: "PCIe를 나무라고 부르는 이유는 무엇이고 스위치의 포트는 어떻게 구성될까?",
         answerChecklist: ["장치 둘 사이는 일대일 링크", "스위치는 위쪽 포트 하나 아래쪽 포트 여럿", "아래 장치가 위쪽 링크를 나눠 씀"],
         sectionId: "tree",
         requiredConcepts: ["pcie-packet-network-tree"],
       },
       {
         level: "basic",
-        question: "쓰기에 완료 패킷이 없는 이유와 읽기에 완료가 있는 이유를 쓰세요.",
+        question: "쓰기에는 완료 패킷이 없고 읽기에는 있는 이유는 무엇일까?",
         answerChecklist: ["쓰기는 posted라 요청만 있음", "읽기는 값을 돌려받아야 해서 완료가 필요", "완료는 보낸 이 번호와 태그로 돌아감"],
         sectionId: "write-packet",
         requiredConcepts: ["pcie-memory-write-packet-fields", "pcie-read-round-trip-tags"],
       },
       {
         level: "basic",
-        question: "lspci의 LnkCap과 LnkSta가 다를 때 의미와 sysfs에서 같은 값을 보는 파일 이름을 쓰세요.",
+        question: "lspci의 LnkCap과 LnkSta가 다르면 무슨 뜻이고, sysfs에서 같은 값을 보는 파일 이름은 무엇일까?",
         answerChecklist: ["LnkCap은 낼 수 있는 최대, LnkSta는 지금 값", "다르면 낮게 붙음", "max_link_*와 current_link_*"],
         sectionId: "diagnose",
         requiredConcepts: ["pcie-link-degrade-and-aer"],
       },
       {
         level: "basic",
-        question: "페이로드 128, 256, 512바이트일 때 덧붙임 24바이트를 가정한 효율을 구하세요.",
+        question: "덧붙임 24바이트를 가정하면 페이로드 128, 256, 512바이트일 때 효율은 각각 얼마일까?",
         answerChecklist: ["128 ÷ 152 ≈ 84.2%", "256 ÷ 280 ≈ 91.4%", "512 ÷ 536 ≈ 95.5%"],
         sectionId: "overhead",
         requiredConcepts: ["pcie-lane-generation-throughput", "pcie-memory-write-packet-fields"],
       },
       {
         level: "advanced",
-        question: "4세대 x16이 x8로 협상될 때 천장과, 256바이트 패킷의 실제 몫을 구하고 200G NIC를 담는지 판정하세요.",
+        question: "4세대 x16이 x8로 협상되면 천장과 256바이트 패킷의 실제 몫은 얼마이고, 200G NIC를 담을 수 있을까?",
         answerChecklist: ["31.51의 절반 15.75GB/s", "15.75 × 0.914 ≈ 14.4GB/s", "200G는 25GB/s라 못 담음"],
         sectionId: "overhead",
         requiredConcepts: ["pcie-lane-generation-throughput", "pcie-link-degrade-and-aer"],
       },
       {
         level: "advanced",
-        question: "왕복 2µs, 요청 512바이트에서 28.8GB/s를 채우는 데 필요한 동시 요청 수와 기본 태그 32개의 처리량을 구하세요.",
+        question: "왕복 2µs, 요청 512바이트에서 28.8GB/s를 채우려면 동시 요청이 몇 개 필요하고, 기본 태그 32개의 처리량은 얼마일까?",
         answerChecklist: ["28.8GB/s × 2µs ÷ 512B ≈ 113개", "32 × 512 ÷ 2µs ≈ 8.2GB/s", "태그 수가 병목"],
         sectionId: "read",
         requiredConcepts: ["pcie-read-round-trip-tags"],
       },
       {
         level: "advanced",
-        question: "같은 스위치 아래 NIC가 GPU 창에 쓰는 패킷이 루트를 거치지 않는 까닭과 이 설명이 확인되지 않은 부분을 쓰세요.",
+        question: "같은 스위치 아래 NIC가 GPU 창에 쓰는 패킷이 루트를 거치지 않는 까닭은 무엇이고, 이 설명에서 확인되지 않은 부분은 어디일까?",
         answerChecklist: ["메모리 요청은 주소로 길을 찾음", "스위치가 아래쪽 포트 주소 범위를 보고 꺾는다는 일반적 설명", "규격 원문으로 확인하지 못했고 ACS가 막을 수 있음"],
         sectionId: "routing",
         requiredConcepts: ["pcie-address-vs-id-routing", "pcie-packet-network-tree"],
       },
       {
         level: "advanced",
-        question: "31.5GB/s라는 값을 응용이 받는 속도로 읽으면 안 되는 이유를 헤더 차감과 6세대의 차이까지 포함해 쓰세요.",
+        question: "31.5GB/s를 응용이 받는 속도로 읽으면 안 되는 까닭은 무엇일까? 헤더 차감과 6세대의 차이까지 넣어 설명해 보자.",
         answerChecklist: ["헤더를 빼기 전의 천장", "256바이트 기준 약 91%로 28.8GB/s", "6세대는 FLIT 242/256이라 같은 식이 아님"],
         sectionId: "overhead",
         requiredConcepts: ["pcie-lane-generation-throughput"],
@@ -283040,145 +283040,145 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/pcie-bar-mmio-dma": {
     entryLevel: false,
     entryNote:
-      "lspci에 찍힌 size=32G가 무엇의 크기인지 묻는 데서 시작해, 칸에 전부 1을 써서 16GiB를 알아내는 손계산과 완료 100만 건의 코어 비용을 같은 숫자로 따라갑니다.",
+      "lspci에 찍힌 size=32G가 무엇의 크기인지 묻는 데서 시작해, 칸에 전부 1을 써서 16GiB를 알아내는 손계산과 완료 100만 건의 코어 비용을 같은 숫자로 따라간다.",
     coreIdea:
-      "장치는 설정 공간에 필요한 주소 창을 적고(BAR), CPU는 그 창을 MMIO로 읽고 쓰며, 방향을 뒤집으면 장치가 직접 메모리에 읽고 쓰는 DMA가 됩니다. 인터럽트도 장치가 특별한 주소에 쓰는 패킷이라 벡터 수가 큐 수를 정하고, 완료가 아주 잦으면 폴링이 더 쌉니다. GPU의 창은 메모리 전체가 아니라 필요한 만큼만 붙입니다.",
+      "장치는 설정 공간에 필요한 주소 창을 적고(BAR) CPU는 그 창을 MMIO로 읽고 쓰는데, 방향을 뒤집으면 장치가 직접 메모리에 읽고 쓰는 DMA가 된다. 인터럽트도 장치가 특별한 주소에 쓰는 패킷이라 벡터 수가 큐 수를 정하며, 완료가 아주 잦으면 폴링이 더 싸다. GPU의 창은 메모리 전체가 아니라 필요한 만큼만 붙인다.",
     assumedKnowledge: [
-      { id: "device-bus-address-not-physical", role: "장치가 쓰는 버스 주소가 물리 주소와 다르다는 것을 DMA에서 장치에게 건네는 주소로 재사용합니다." },
-      { id: "device-dma-page-pinning", role: "DMA 버퍼를 고정해 장치가 받아 둔 주소가 유효하게 하는 일을 DMA 일곱 걸음의 첫 걸음으로 재사용합니다." },
+      { id: "device-bus-address-not-physical", role: "장치가 쓰는 버스 주소가 물리 주소와 다르다는 것을 DMA에서 장치에게 건네는 주소로 재사용한다." },
+      { id: "device-dma-page-pinning", role: "DMA 버퍼를 고정해 장치가 받아 둔 주소가 유효하게 하는 일을 DMA 일곱 걸음의 첫 걸음으로 재사용한다." },
     ],
     introducedHere: [
-      { id: "pcie-bar-address-window", role: "BAR가 장치가 설정 공간에 적는 주소 창이고 여섯 칸, 종류 비트, Resizable BAR를 소개합니다." },
-      { id: "pcie-bar-size-probe", role: "전부 1을 쓰고 되읽어 16GiB를 알아내는 크기 재기를 소개합니다." },
-      { id: "mmio-posted-write-not-memory", role: "MMIO를 도우미로만 접근하고 쓰기가 게시된다는 점을 소개합니다." },
-      { id: "gpu-bar1-window-registration-limit", role: "GPU BAR1 창과 예약 32MB가 직접 등록 한도를 정한다는 점을 소개합니다." },
-      { id: "dma-device-as-requester", role: "요청자가 장치인 DMA와 버스 마스터링, 일관·흐름 매핑을 소개합니다." },
-      { id: "msi-interrupt-as-write-vector-count", role: "인터럽트가 쓰기 패킷이고 MSI 32개, MSI-X 2048개 한도를 소개합니다." },
-      { id: "interrupt-vs-polling-core-cost", role: "인터럽트와 폴링의 코어 비용 갈림길을 100만 건 계산으로 소개합니다." },
+      { id: "pcie-bar-address-window", role: "BAR가 장치가 설정 공간에 적는 주소 창이라는 것과 여섯 칸, 종류 비트, Resizable BAR를 소개한다." },
+      { id: "pcie-bar-size-probe", role: "전부 1을 쓰고 되읽어 16GiB를 알아내는 크기 재기를 소개한다." },
+      { id: "mmio-posted-write-not-memory", role: "MMIO를 도우미로만 접근한다는 것과 쓰기가 게시된다는 점을 소개한다." },
+      { id: "gpu-bar1-window-registration-limit", role: "GPU BAR1 창과 예약 32MB가 직접 등록 한도를 정한다는 점을 소개한다." },
+      { id: "dma-device-as-requester", role: "요청자가 장치인 DMA와 버스 마스터링, 일관·흐름 매핑을 소개한다." },
+      { id: "msi-interrupt-as-write-vector-count", role: "인터럽트가 쓰기 패킷이라는 것과 MSI 32개, MSI-X 2048개 한도를 소개한다." },
+      { id: "interrupt-vs-polling-core-cost", role: "인터럽트와 폴링의 코어 비용 갈림길을 100만 건 계산으로 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "pcie-bar-address-window",
         sectionId: "config-space",
-        intuition: "장치가 설정 공간에 '이만한 크기의 주소 창이 필요하다'고 적어 두면 운영체제가 겹치지 않게 번지를 나눠 주는 구조입니다.",
-        workedExample: "lspci의 Region 1 size=32G는 장치 메모리 용량이 아니라 그 장치를 부르는 주소 범위의 크기이고, 창 안의 주소로 가는 패킷은 모두 그 장치로 갑니다.",
-        boundary: "여섯 칸과 종류 비트는 NVIDIA 문서와 리눅스 헤더로 확인했고 PCIe 규격 원문은 열지 못했습니다. Resizable BAR의 켜기 설정 이름은 확인하지 못했습니다.",
+        intuition: "장치가 설정 공간에 '이만한 크기의 주소 창이 필요하다'고 적어 두면 운영체제가 겹치지 않게 번지를 나눠 주는 구조다.",
+        workedExample: "lspci의 Region 1 size=32G는 장치 메모리 용량이 아니라 그 장치를 부르는 주소 범위의 크기이며, 창 안의 주소로 가는 패킷은 모두 그 장치로 간다.",
+        boundary: "여섯 칸과 종류 비트는 NVIDIA 문서와 리눅스 헤더로 확인했고 PCIe 규격 원문은 열지 못했다. Resizable BAR의 켜기 설정 이름은 확인하지 못했다.",
       },
       {
         id: "pcie-bar-size-probe",
         sectionId: "sizing",
-        intuition: "칸에 전부 1을 써 보면 장치가 쓸 수 없게 붙잡은 아래 비트만 0으로 돌아오고, 그 경계가 창 크기입니다.",
-        workedExample: "위 칸 0xFFFFFFFC, 아래 칸 0x0000000C를 되읽으면 종류 표시를 지운 가장 낮은 켜진 비트가 34번이라 2^34 B = 16GiB입니다.",
-        boundary: "되읽은 값은 설명용 가정이고 리눅스 probe.c의 순서를 따라 했습니다. 크기가 2의 거듭제곱인 것은 이 방식의 결과입니다.",
+        intuition: "칸에 전부 1을 써 보면 장치가 쓸 수 없게 붙잡은 아래 비트만 0으로 돌아오는데, 그 경계가 창 크기다.",
+        workedExample: "위 칸 0xFFFFFFFC, 아래 칸 0x0000000C를 되읽으면 종류 표시를 지운 가장 낮은 켜진 비트가 34번이라 2^34 B = 16GiB다.",
+        boundary: "되읽은 값은 설명용 가정이고 리눅스 probe.c의 순서를 따라 했다. 크기가 2의 거듭제곱인 것은 이 방식의 결과다.",
       },
       {
         id: "mmio-posted-write-not-memory",
         sectionId: "mmio",
-        intuition: "우체통에 편지를 넣으면 받았다는 답이 오지 않으니, 도착했는지 알려면 따로 물어봐야 하는 것과 같습니다.",
-        workedExample: "도어벨 레지스터에 쓴 직후 같은 장치에서 읽기를 한 번 하면 앞의 쓰기가 반영된 것을 확인할 수 있습니다.",
-        boundary: "이식 가능한 코드의 규칙이고 일부 아키텍처에서는 포인터를 바로 쓸 수 있다고 문서가 적습니다. 순서 장벽과 도어벨의 정확한 규칙은 다음 글에서 다룹니다.",
+        intuition: "우체통에 편지를 넣으면 받았다는 답이 오지 않으니, 도착했는지 알려면 따로 물어봐야 하는 것과 같다.",
+        workedExample: "도어벨 레지스터에 쓴 직후 같은 장치에서 읽기를 한 번 하면 앞의 쓰기가 반영된 것을 확인할 수 있다.",
+        boundary: "이식 가능한 코드의 규칙이며, 일부 아키텍처에서는 포인터를 바로 쓸 수 있다고 문서가 적는다. 순서 장벽과 도어벨의 정확한 규칙은 다음 글에서 다룬다.",
       },
       {
         id: "gpu-bar1-window-registration-limit",
         sectionId: "gpu-window",
-        intuition: "80GiB짜리 방을 작은 문 하나로만 들여다보는 것이라 한 번에 보이는 만큼만 외부 장치가 부를 수 있습니다.",
-        workedExample: "창 256MiB에서 예약 32MiB를 빼면 224MiB이고 1GiB 버퍼는 최소 5조각으로 나눠 등록해야 합니다.",
-        boundary: "256MiB 창은 가정이며 문서의 32MB가 MB인지 MiB인지는 구분하지 않았습니다. BAR0의 용도는 확인하지 못했습니다.",
+        intuition: "80GiB짜리 방을 작은 문 하나로만 들여다보는 것이라, 한 번에 보이는 만큼만 외부 장치가 부를 수 있다.",
+        workedExample: "창 256MiB에서 예약 32MiB를 빼면 224MiB이고, 1GiB 버퍼는 최소 5조각으로 나눠 등록해야 한다.",
+        boundary: "256MiB 창은 가정이며 문서의 32MB가 MB인지 MiB인지는 구분하지 않았다. BAR0의 용도는 확인하지 못했다.",
       },
       {
         id: "dma-device-as-requester",
         sectionId: "dma-direction",
-        intuition: "택배를 CPU가 직접 나르지 않고 창고(장치)가 스스로 트럭을 몰아 물건을 내려놓는 구조입니다.",
-        workedExample: "드라이버가 버퍼를 고정하고 주소와 길이를 큐 칸에 적은 뒤 도어벨을 누르면 장치가 큐를 읽고 데이터를 버퍼에 쓰고 완료를 씁니다.",
-        boundary: "일곱 걸음은 NVMe와 RDMA류 장치의 일반 모양이고 특정 장치의 규격이 아닙니다. 큐 칸의 내용은 다음 글이 다룹니다.",
+        intuition: "택배를 CPU가 직접 나르지 않고 창고(장치)가 스스로 트럭을 몰아 물건을 내려놓는 구조다.",
+        workedExample: "드라이버가 버퍼를 고정하고 주소와 길이를 큐 칸에 적은 뒤 도어벨을 누르면, 장치가 큐를 읽고 데이터를 버퍼에 쓰고 완료를 쓴다.",
+        boundary: "일곱 걸음은 NVMe와 RDMA류 장치의 일반 모양이지 특정 장치의 규격이 아니다. 큐 칸의 내용은 다음 글이 다룬다.",
       },
       {
         id: "msi-interrupt-as-write-vector-count",
         sectionId: "interrupts",
-        intuition: "벨을 누르는 대신 약속된 우편함에 쪽지를 넣으면 CPU가 그것을 보고 일어납니다.",
-        workedExample: "코어 64개에 큐를 하나씩 두려면 벡터 64개가 필요해 MSI의 32개로는 모자라고 MSI-X의 2048개 안이면 충분합니다.",
-        boundary: "한도 숫자는 리눅스 커널 문서의 서술입니다. 인터럽트 재매핑의 구조는 다음 글에서 소스로 일부만 다룹니다.",
+        intuition: "벨을 누르는 대신 약속된 우편함에 쪽지를 넣으면 CPU가 그것을 보고 일어난다.",
+        workedExample: "코어 64개에 큐를 하나씩 두려면 벡터 64개가 필요해 MSI의 32개로는 모자라고, MSI-X의 2048개 안이면 충분하다.",
+        boundary: "한도 숫자는 리눅스 커널 문서의 서술이다. 인터럽트 재매핑의 구조는 다음 글에서 소스로 일부만 다룬다.",
       },
       {
         id: "interrupt-vs-polling-core-cost",
         sectionId: "polling",
-        intuition: "초인종이 가끔 울리면 앉아서 기다리지만 초당 수십만 번이면 아예 문 앞에 서 있는 편이 낫습니다.",
-        workedExample: "100만 건 × 2µs = 2.0초/초로 코어 2개어치인 인터럽트 대 코어 1개인 폴링이고, 1,000건이면 인터럽트가 코어의 0.2%입니다.",
-        boundary: "2µs와 100만 건은 설명용 가정이며 인터럽트 모으기는 계산에서 뺐습니다. 특정 라이브러리의 폴링 여부는 확인하지 못했습니다.",
+        intuition: "초인종이 가끔 울리면 앉아서 기다리지만 초당 수십만 번이면 아예 문 앞에 서 있는 편이 낫다.",
+        workedExample: "100만 건 × 2µs = 2.0초/초이니 인터럽트는 코어 2개어치, 폴링은 코어 1개이고, 1,000건이면 인터럽트가 코어의 0.2%다.",
+        boundary: "2µs와 100만 건은 설명용 가정이며 인터럽트 모으기는 계산에서 뺐다. 특정 라이브러리의 폴링 여부는 확인하지 못했다.",
       },
     ],
     conceptStages: [
-      { label: "01 창", relation: "BAR가 무엇이고 크기를 어떻게 재는지 봅니다.", concepts: ["pcie-bar-address-window", "pcie-bar-size-probe"] },
-      { label: "02 CPU가 말을 거는 길", relation: "MMIO의 규칙과 GPU 창의 한도를 봅니다.", concepts: ["mmio-posted-write-not-memory", "gpu-bar1-window-registration-limit"] },
-      { label: "03 장치가 말을 거는 길", relation: "DMA와 인터럽트, 폴링의 비용을 봅니다.", concepts: ["dma-device-as-requester", "msi-interrupt-as-write-vector-count", "interrupt-vs-polling-core-cost"] },
+      { label: "01 창", relation: "BAR가 무엇이고 크기를 어떻게 재는지 본다.", concepts: ["pcie-bar-address-window", "pcie-bar-size-probe"] },
+      { label: "02 CPU가 말을 거는 길", relation: "MMIO의 규칙과 GPU 창의 한도를 본다.", concepts: ["mmio-posted-write-not-memory", "gpu-bar1-window-registration-limit"] },
+      { label: "03 장치가 말을 거는 길", relation: "DMA와 인터럽트, 폴링의 비용을 본다.", concepts: ["dma-device-as-requester", "msi-interrupt-as-write-vector-count", "interrupt-vs-polling-core-cost"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "전부 1을 쓴 뒤 위 칸에서 0xFFFFFFF0, 아래 칸에서 0x0000000C를 되읽었습니다. 창의 크기를 구하세요.",
+        question: "전부 1을 쓴 뒤 위 칸에서 0xFFFFFFF0, 아래 칸에서 0x0000000C를 되읽었다. 창의 크기는 얼마일까?",
         answerChecklist: ["위 칸의 가장 낮은 켜진 비트가 4번", "32 + 4 = 36번 비트", "2^36 = 64GiB"],
         sectionId: "sizing",
         requiredConcepts: ["pcie-bar-size-probe"],
       },
       {
         level: "basic",
-        question: "resource1_resize를 읽어 0x00000000000000c0이 나오면 지원하는 크기는 무엇입니까?",
+        question: "resource1_resize를 읽어 0x00000000000000c0이 나오면 지원하는 크기는 무엇인가?",
         answerChecklist: ["켜진 비트가 6, 7", "비트 0이 1MB이므로 64MB와 128MB"],
         sectionId: "resizable",
         requiredConcepts: ["pcie-bar-address-window"],
       },
       {
         level: "basic",
-        question: "창이 256MiB이고 예약이 32MiB일 때 1GiB 버퍼를 직접 등록하려면 몇 조각이 필요합니까?",
+        question: "창이 256MiB이고 예약이 32MiB일 때 1GiB 버퍼를 직접 등록하려면 몇 조각이 필요한가?",
         answerChecklist: ["256 − 32 = 224MiB", "1,024 ÷ 224 ≈ 4.6", "올림해 5조각"],
         sectionId: "gpu-window",
         requiredConcepts: ["gpu-bar1-window-registration-limit"],
       },
       {
         level: "basic",
-        question: "코어 64개에 코어별 큐를 두려면 MSI와 MSI-X 중 무엇이 필요하고 이유는 무엇입니까?",
+        question: "코어 64개에 코어별 큐를 두려면 MSI와 MSI-X 중 무엇이 필요하고 이유는 무엇인가?",
         answerChecklist: ["MSI는 최대 32개", "MSI-X는 1에서 2048개", "벡터 64개가 필요해 MSI-X"],
         sectionId: "interrupts",
         requiredConcepts: ["msi-interrupt-as-write-vector-count"],
       },
       {
         level: "basic",
-        question: "MMIO 쓰기 직후 장치가 그것을 받았는지 확인하는 방법과 이유를 쓰세요.",
+        question: "MMIO 쓰기 직후 장치가 그것을 받았는지 확인하는 방법과 이유는 무엇인가?",
         answerChecklist: ["같은 장치에서 읽기를 한 번 함", "PCI의 쓰기는 게시되어 완료 응답이 없음"],
         sectionId: "mmio",
         requiredConcepts: ["mmio-posted-write-not-memory"],
       },
       {
         level: "basic",
-        question: "DMA에서 요청을 내는 쪽은 누구이고, 그것을 허용하는 설정 공간의 비트는 무엇입니까?",
+        question: "DMA에서 요청을 내는 쪽은 누구이고, 그것을 허용하는 설정 공간의 비트는 무엇인가?",
         answerChecklist: ["장치가 요청자", "명령 레지스터의 0x4 버스 마스터링 비트"],
         sectionId: "dma-direction",
         requiredConcepts: ["dma-device-as-requester"],
       },
       {
         level: "advanced",
-        question: "완료가 초당 50만 건이고 인터럽트 한 번에 2µs가 들 때 인터럽트와 폴링의 코어 비용을 비교하고 어느 쪽을 고를지 쓰세요.",
+        question: "완료가 초당 50만 건이고 인터럽트 한 번에 2µs가 들 때 인터럽트와 폴링의 코어 비용은 어떻게 다르며 어느 쪽을 고를까?",
         answerChecklist: ["500,000 × 2µs = 1초/초로 코어 1개", "폴링도 코어 1개", "비용이 같으면 지연이 짧은 폴링을 고르되 일이 드물어지면 인터럽트가 이김"],
         sectionId: "polling",
         requiredConcepts: ["interrupt-vs-polling-core-cost"],
       },
       {
         level: "advanced",
-        question: "Region 1이 size=32G인 GPU에서 NIC가 직접 읽고 쓰게 하는 등록이 실패했습니다. 창과 관련해 의심할 것을 세 가지 쓰세요.",
+        question: "Region 1이 size=32G인 GPU에서 NIC가 직접 읽고 쓰게 하는 등록이 실패했다. 창과 관련해 의심할 것 세 가지는 무엇인가?",
         answerChecklist: ["드라이버 예약분을 뺀 쓸 수 있는 창이 버퍼보다 작음", "이미 붙은 다른 범위가 창을 차지함", "정렬 단위가 문서의 요구와 맞지 않음", "원인은 단정하지 않고 사용량과 창 크기를 먼저 확인"],
         sectionId: "gpu-window",
         requiredConcepts: ["gpu-bar1-window-registration-limit", "pcie-bar-address-window"],
       },
       {
         level: "advanced",
-        question: "위 칸 0xFFFFFFFC, 아래 칸 0x0000000C의 되읽기에서 아래 4비트를 지우지 않고 계산하면 왜 틀립니까?",
+        question: "위 칸 0xFFFFFFFC, 아래 칸 0x0000000C의 되읽기에서 아래 4비트를 지우지 않고 계산하면 왜 틀릴까?",
         answerChecklist: ["아래 4비트는 종류 표시(64비트, 프리페치)임", "지우지 않으면 가장 낮은 켜진 비트가 2번이 되어 4B로 잘못 나옴", "리눅스는 종류 비트를 먼저 마스크함"],
         sectionId: "sizing",
         requiredConcepts: ["pcie-bar-size-probe"],
       },
       {
         level: "advanced",
-        question: "인터럽트가 쓰기 패킷이라는 사실에서 따라오는 두 가지를 쓰세요.",
+        question: "인터럽트가 쓰기 패킷이라는 사실에서 따라오는 두 가지는 무엇인가?",
         answerChecklist: ["데이터 쓰기와 같은 길을 가면 순서가 지켜져 인터럽트가 올 때 데이터는 이미 있음", "IOMMU가 인터럽트 쓰기도 검사해야 함"],
         sectionId: "interrupts",
         requiredConcepts: ["msi-interrupt-as-write-vector-count", "dma-device-as-requester"],
@@ -283188,155 +283188,155 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/iommu-acs-and-device-isolation": {
     entryLevel: false,
     entryNote:
-      "한 공식 문서가 IOMMU를 꺼라고 하고 같은 절이 가상 머신에서는 켜라고 하는 모순에서 시작해, 장치 주소 0xFFE01000을 표 여섯 번 읽기로 바꾸고 ACS가 켜진 스위치의 합계 대역폭이 반이 되는 계산까지 따라갑니다.",
+      "한 공식 문서의 같은 절이 IOMMU를 끄라고도, 가상 머신에서는 켜라고도 하는 모순에서 시작해, 장치 주소 0xFFE01000을 표 여섯 번 읽기로 바꾸고 ACS가 켜진 스위치의 합계 대역폭이 반이 되는 계산까지 따라간다.",
     coreIdea:
-      "IOMMU는 장치마다 주소표를 두어 장치가 낸 주소를 검사하고 바꾸는 문지기이고, 같은 스위치 아래 P2P는 위로 올라가지 않아 문지기를 지나지 않기 때문에 빠릅니다. ACS는 그 지름길을 막아 격리를 얻는 대신 대역폭을 잃으므로 베어메탈과 가상 머신의 선택이 반대로 갈립니다. 상태는 dmesg, ACSCtl, IOMMU 그룹으로 읽습니다.",
+      "IOMMU는 장치마다 주소표를 두고 장치가 낸 주소를 검사해 바꾸는 문지기인데, 같은 스위치 아래 P2P는 위로 올라가지 않아 이 문지기를 지나지 않으니 빠르다. ACS가 그 지름길을 막으면 격리를 얻는 대신 대역폭을 잃으므로 베어메탈과 가상 머신의 선택이 반대로 갈린다. 상태는 dmesg, ACSCtl, IOMMU 그룹으로 읽는다.",
     assumedKnowledge: [
-      { id: "device-bus-address-not-physical", role: "장치가 쓰는 버스 주소가 물리 주소와 다르다는 점을 IOMMU가 번역하는 입력으로 재사용합니다." },
-      { id: "dma-device-as-requester", role: "장치가 요청자인 DMA 패킷이 IOMMU 검사의 대상이라는 앞 글의 구조를 재사용합니다." },
-      { id: "msi-interrupt-as-write-vector-count", role: "인터럽트 쓰기도 IOMMU의 검사 대상이라는 앞 글의 예고를 이어 받습니다." },
+      { id: "device-bus-address-not-physical", role: "장치가 쓰는 버스 주소가 물리 주소와 다르다는 점을 IOMMU가 번역하는 입력으로 재사용한다." },
+      { id: "dma-device-as-requester", role: "장치가 요청자인 DMA 패킷이 IOMMU 검사의 대상이라는 앞 글의 구조를 재사용한다." },
+      { id: "msi-interrupt-as-write-vector-count", role: "인터럽트 쓰기도 IOMMU의 검사 대상이라는 앞 글의 예고를 이어 받는다." },
     ],
     introducedHere: [
-      { id: "iommu-per-device-translation", role: "IOMMU가 장치마다 주소표를 두고 검사하고 바꾸는 문지기라는 점을 소개합니다." },
-      { id: "iommu-walk-six-reads", role: "루트·컨텍스트·네 단계 표 읽기 여섯 번과 IOTLB를 0xFFE01000 계산으로 소개합니다." },
-      { id: "iommu-three-states-and-doc-widths", role: "꺼짐·통과·변환 세 상태와 세 공식 문서의 요구 폭 차이를 소개합니다." },
-      { id: "iommu-fault-log-reading", role: "표에 없는 주소가 폴트로 막히고 로그 한 줄이 남는 것을 소개합니다." },
-      { id: "p2p-bypasses-iommu-at-switch", role: "스위치에서 꺾인 P2P가 문지기를 지나지 않아 변환 모드와 부딪히는 방식을 소개합니다." },
-      { id: "acs-redirect-bisection-cost", role: "ACS의 격리와 이분 대역폭 손실을 합계 100에서 50GB/s 계산으로 소개합니다." },
-      { id: "iommu-group-isolation-unit", role: "IOMMU 그룹이 격리 단위라는 점과 확인 경로를 소개합니다." },
-      { id: "baremetal-vs-vm-isolation-policy", role: "베어메탈과 가상 머신의 반대 정책과 ATS를 소개합니다." },
+      { id: "iommu-per-device-translation", role: "IOMMU가 장치마다 주소표를 두고 검사하고 바꾸는 문지기라는 점을 소개한다." },
+      { id: "iommu-walk-six-reads", role: "루트·컨텍스트·네 단계 표 읽기 여섯 번과 IOTLB를 0xFFE01000 계산으로 소개한다." },
+      { id: "iommu-three-states-and-doc-widths", role: "꺼짐·통과·변환 세 상태와 세 공식 문서의 요구 폭 차이를 소개한다." },
+      { id: "iommu-fault-log-reading", role: "표에 없는 주소가 폴트로 막히고 로그 한 줄이 남는 것을 소개한다." },
+      { id: "p2p-bypasses-iommu-at-switch", role: "스위치에서 꺾인 P2P가 문지기를 지나지 않아 변환 모드와 부딪히는 방식을 소개한다." },
+      { id: "acs-redirect-bisection-cost", role: "ACS의 격리와 이분 대역폭 손실을 합계 100에서 50GB/s 계산으로 소개한다." },
+      { id: "iommu-group-isolation-unit", role: "IOMMU 그룹이 격리 단위라는 점과 확인 경로를 소개한다." },
+      { id: "baremetal-vs-vm-isolation-policy", role: "베어메탈과 가상 머신의 반대 정책과 ATS를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "iommu-per-device-translation",
         sectionId: "per-device-table",
-        intuition: "건물 출입구에서 방문자마다 다른 안내판을 들고 행선지를 확인해 주는 경비와 같습니다.",
-        workedExample: "NIC의 표에서 0x1000과 다른 장치 표에서 0x1000이 서로 다른 페이지를 가리켜 한 장치가 다른 장치의 버퍼를 건드릴 수 없습니다.",
-        boundary: "인텔 VT-d 코드로 확인한 구조이고 AMD 구현과 규격 원문은 읽지 못했습니다.",
+        intuition: "건물 출입구에서 방문자마다 다른 안내판을 들고 행선지를 확인해 주는 경비와 같다.",
+        workedExample: "NIC의 표에서 0x1000과 다른 장치 표에서 0x1000이 서로 다른 페이지를 가리키므로 한 장치는 다른 장치의 버퍼를 건드릴 수 없다.",
+        boundary: "인텔 VT-d 코드로 확인한 구조이며, AMD 구현과 규격 원문은 읽지 못했다.",
       },
       {
         id: "iommu-walk-six-reads",
         sectionId: "walk",
-        intuition: "주소를 우편번호처럼 단계별로 쪼개 표를 한 칸씩 내려가며 마지막에 실제 집을 찾습니다.",
-        workedExample: "0xFFE01000은 오프셋 0x000과 인덱스 1·511·3·0으로 나뉘고 (2 + 4) × 100ns = 600ns가 듭니다.",
-        boundary: "100ns와 4단계, 레거시 모드는 가정이고 중간 단계 캐시와 큰 페이지는 계산에서 뺐으므로 실제는 더 적게 듭니다.",
+        intuition: "주소를 우편번호처럼 단계별로 쪼개 표를 한 칸씩 내려가며 마지막에 실제 집을 찾는다.",
+        workedExample: "0xFFE01000은 오프셋 0x000과 인덱스 1·511·3·0으로 나뉘고 (2 + 4) × 100ns = 600ns가 든다.",
+        boundary: "100ns와 4단계, 레거시 모드는 가정이고 중간 단계 캐시와 큰 페이지는 계산에서 뺐으므로 실제는 더 적게 든다.",
       },
       {
         id: "iommu-three-states-and-doc-widths",
         sectionId: "modes",
-        intuition: "문지기가 없는 건물, 이름만 확인하고 모두 통과시키는 건물, 방문자마다 행선지를 바꿔 주는 건물의 차이입니다.",
-        workedExample: "sysfs type이 identity면 장치 주소가 그대로 물리 주소이고 DMA면 변환됩니다. GPUDirect RDMA 문서는 둘 다 허용합니다.",
-        boundary: "CUDA 가이드의 '꺼야 한다'가 통과 모드를 포함하는지는 문서가 밝히지 않아 확인하지 못했습니다.",
+        intuition: "문지기가 없는 건물, 이름만 확인하고 모두 통과시키는 건물, 방문자마다 행선지를 바꿔 주는 건물의 차이다.",
+        workedExample: "sysfs type이 identity면 장치 주소가 그대로 물리 주소이고 DMA면 변환된다. GPUDirect RDMA 문서는 꺼짐과 통과 둘 다 허용한다.",
+        boundary: "CUDA 가이드의 '꺼야 한다'가 통과 모드를 포함하는지는 문서가 밝히지 않아 확인하지 못했다.",
       },
       {
         id: "iommu-fault-log-reading",
         sectionId: "fault",
-        intuition: "허가 없이 들어오려던 사람의 이름과 가려던 방, 막힌 이유를 경비일지에 적는 것과 같습니다.",
-        workedExample: "[DMA Write NO_PASID] Request device [0000:3b:00.0] fault addr … PTE Write access is not set 같은 틀로 누가 어디서 막혔는지 읽습니다.",
-        boundary: "줄의 틀은 소스에서 읽었고 앞 접두어와 실제 출력 모양은 확인하지 못했습니다. 예시는 예상 형태입니다.",
+        intuition: "허가 없이 들어오려던 사람의 이름과 가려던 방, 막힌 이유를 경비일지에 적는 것과 같다.",
+        workedExample: "[DMA Write NO_PASID] Request device [0000:3b:00.0] fault addr … PTE Write access is not set 같은 틀로 누가 어디서 막혔는지 읽는다.",
+        boundary: "줄의 틀은 소스에서 읽었고 앞 접두어와 실제 출력 모양은 확인하지 못했다. 예시는 예상 형태다.",
       },
       {
         id: "p2p-bypasses-iommu-at-switch",
         sectionId: "bypass",
-        intuition: "건물 정문 경비를 지나지 않고 같은 층 사무실끼리 복도로 직접 오가는 길이 있는 것과 같습니다.",
-        workedExample: "NIC가 GPU 창의 주소로 쓰면 같은 스위치가 GPU로 꺾어 IOMMU도 폴트 로그도 거치지 않습니다.",
-        boundary: "변환 모드에서 깨지는 세 경우는 문서가 기제를 적지 않아 이 글이 스스로 정리한 것입니다. 리눅스 P2PDMA 문서는 IOMMU를 다루지 않습니다.",
+        intuition: "건물 정문 경비를 지나지 않고 같은 층 사무실끼리 복도로 직접 오가는 길이 있는 것과 같다.",
+        workedExample: "NIC가 GPU 창의 주소로 쓰면 같은 스위치가 GPU로 꺾으므로 IOMMU도 폴트 로그도 거치지 않는다.",
+        boundary: "변환 모드에서 깨지는 세 경우는 문서가 기제를 적지 않아 이 글이 스스로 정리한 것이다. 리눅스 P2PDMA 문서는 IOMMU를 다루지 않는다.",
       },
       {
         id: "acs-redirect-bisection-cost",
         sectionId: "acs",
-        intuition: "복도를 막고 모든 이동을 정문을 거치게 하면 보안은 생기지만 정문 앞에 줄이 섭니다.",
-        workedExample: "링크 50GB/s에서 A→B와 C→D 두 복사가 ACS 꺼짐이면 합계 100, 켜짐이면 위쪽 링크를 나눠 각 25로 합계 50입니다.",
-        boundary: "한 방향 50GB/s와 가득 채우는 복사는 단순화이고 지연은 계산하지 않았습니다. ACS 비트 일곱 개의 세부 동작은 규격을 열지 못했습니다.",
+        intuition: "복도를 막고 모든 이동이 정문을 거치게 하면 보안은 생기지만 정문 앞에 줄이 선다.",
+        workedExample: "링크 50GB/s에서 A→B와 C→D 두 복사는 ACS 꺼짐이면 합계 100이고, 켜짐이면 위쪽 링크를 나눠 각 25로 합계 50이다.",
+        boundary: "한 방향 50GB/s와 가득 채우는 복사는 단순화이고 지연은 계산하지 않았다. ACS 비트 일곱 개의 세부 동작은 규격을 열지 못했다.",
       },
       {
         id: "iommu-group-isolation-unit",
         sectionId: "groups",
-        intuition: "벽이 없는 방에 있는 사람들은 따로 빌려 줄 수 없고 방 전체를 한 사람에게만 줄 수 있습니다.",
-        workedExample: "readlink가 ../../../../kernel/iommu_groups/26을 보이면 그 장치는 26번 그룹이고 그룹 안 장치는 한 소유자에게 같이 넘어갑니다.",
-        boundary: "출력은 VFIO 문서의 예이고 이 서버에서 실행한 것이 아닙니다.",
+        intuition: "벽이 없는 방에 있는 사람들은 따로 빌려 줄 수 없고 방 전체를 한 사람에게만 줄 수 있다.",
+        workedExample: "readlink가 ../../../../kernel/iommu_groups/26을 보이면 그 장치는 26번 그룹이며, 그룹 안 장치는 한 소유자에게 같이 넘어간다.",
+        boundary: "출력은 VFIO 문서의 예이고 이 서버에서 실행한 것이 아니다.",
       },
       {
         id: "baremetal-vs-vm-isolation-policy",
         sectionId: "vm-vs-bare",
-        intuition: "혼자 쓰는 집은 방문을 열어 두는 편이 편하고, 하숙집은 방마다 잠금장치가 있어야 합니다.",
-        workedExample: "단독 서버는 IOMMU를 끄거나 통과로 두고, 가상 머신 서버는 IOMMU와 ACS를 켜고 NIC의 ATS로 성능을 보완합니다.",
-        boundary: "ATS가 P2P를 되살리는 연결은 문서가 한 문장으로 적지 않아 이 글의 해석입니다. 규격의 ATS 세부는 확인하지 못했습니다.",
+        intuition: "혼자 쓰는 집은 방문을 열어 두는 편이 편하고, 하숙집은 방마다 잠금장치가 있어야 한다.",
+        workedExample: "단독 서버는 IOMMU를 끄거나 통과로 두고, 가상 머신 서버는 IOMMU와 ACS를 켠 뒤 NIC의 ATS로 성능을 보완한다.",
+        boundary: "ATS가 P2P를 되살리는 연결은 문서가 한 문장으로 적지 않아 이 글의 해석이다. 규격의 ATS 세부는 확인하지 못했다.",
       },
     ],
     conceptStages: [
-      { label: "01 문지기", relation: "IOMMU가 하는 일과 변환 한 번의 비용을 봅니다.", concepts: ["iommu-per-device-translation", "iommu-walk-six-reads"] },
-      { label: "02 상태와 막힘", relation: "세 상태와 문서의 폭 차이, 폴트 로그를 봅니다.", concepts: ["iommu-three-states-and-doc-widths", "iommu-fault-log-reading"] },
-      { label: "03 지름길과 격리", relation: "P2P가 문지기를 건너뛰는 길과 ACS의 대가, 그룹을 봅니다.", concepts: ["p2p-bypasses-iommu-at-switch", "acs-redirect-bisection-cost", "iommu-group-isolation-unit"] },
-      { label: "04 정책", relation: "베어메탈과 가상 머신의 반대 선택을 봅니다.", concepts: ["baremetal-vs-vm-isolation-policy"] },
+      { label: "01 문지기", relation: "IOMMU가 하는 일과 변환 한 번의 비용을 본다.", concepts: ["iommu-per-device-translation", "iommu-walk-six-reads"] },
+      { label: "02 상태와 막힘", relation: "세 상태와 문서의 폭 차이, 폴트 로그를 본다.", concepts: ["iommu-three-states-and-doc-widths", "iommu-fault-log-reading"] },
+      { label: "03 지름길과 격리", relation: "P2P가 문지기를 건너뛰는 길과 ACS의 대가, 그룹을 본다.", concepts: ["p2p-bypasses-iommu-at-switch", "acs-redirect-bisection-cost", "iommu-group-isolation-unit"] },
+      { label: "04 정책", relation: "베어메탈과 가상 머신의 반대 선택을 본다.", concepts: ["baremetal-vs-vm-isolation-policy"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "장치 주소 0x00403000을 4단계 표(4KiB 페이지)로 바꿀 때 오프셋과 인덱스를 구하세요.",
+        question: "장치 주소 0x00403000을 4단계 표(4KiB 페이지)로 바꿀 때 오프셋과 인덱스는 각각 얼마일까?",
         answerChecklist: ["오프셋 0x000", "0x403 = 1027, 마지막 단계 인덱스 1027 mod 512 = 3", "그 위 인덱스 2, 맨 위 둘은 0"],
         sectionId: "walk",
         requiredConcepts: ["iommu-walk-six-reads"],
       },
       {
         level: "basic",
-        question: "표 읽기가 IOTLB에 없을 때 총 몇 번이고, 읽기가 100ns라면 시간은 얼마입니까?",
+        question: "표 읽기가 IOTLB에 없을 때 총 몇 번이고, 읽기가 100ns라면 시간은 얼마일까?",
         answerChecklist: ["루트 1 + 컨텍스트 1 + 네 단계 = 6번", "6 × 100ns = 600ns", "IOTLB 적중이면 추가 읽기 0번"],
         sectionId: "walk",
         requiredConcepts: ["iommu-walk-six-reads"],
       },
       {
         level: "basic",
-        question: "IOMMU가 꺼짐, 통과, 변환일 때 장치가 낸 주소와 물리 주소의 관계를 각각 쓰세요.",
+        question: "IOMMU가 꺼짐, 통과, 변환일 때 장치가 낸 주소와 물리 주소는 각각 어떤 관계인가?",
         answerChecklist: ["꺼짐은 버스 주소가 곧 물리 주소", "통과(identity)는 변환하지 않아 같음", "변환은 장치마다 따로 바뀜"],
         sectionId: "modes",
         requiredConcepts: ["iommu-three-states-and-doc-widths"],
       },
       {
         level: "basic",
-        question: "NIC가 낸 패킷이 같은 스위치에서 GPU로 꺾였습니다. IOMMU 폴트 로그가 남습니까?",
+        question: "NIC가 낸 패킷이 같은 스위치에서 GPU로 꺾였다면 IOMMU 폴트 로그가 남을까?",
         answerChecklist: ["남지 않음", "문지기(IOMMU)를 지나지 않기 때문"],
         sectionId: "bypass",
         requiredConcepts: ["p2p-bypasses-iommu-at-switch", "iommu-fault-log-reading"],
       },
       {
         level: "basic",
-        question: "한 방향 50GB/s 링크 아래 동시 P2P 네 건이 ACS 때문에 위쪽 링크 하나로 올라갈 때 한 건이 받는 몫은 얼마입니까?",
+        question: "한 방향 50GB/s 링크 아래 동시 P2P 네 건이 ACS 때문에 위쪽 링크 하나로 올라가면 한 건이 받는 몫은 얼마일까?",
         answerChecklist: ["50 ÷ 4 = 12.5GB/s", "합계 50GB/s", "ACS가 꺼졌을 때와 비교해 줄어듦"],
         sectionId: "acs",
         requiredConcepts: ["acs-redirect-bisection-cost"],
       },
       {
         level: "basic",
-        question: "ACS 없는 브리지 아래 장치 둘을 서로 다른 가상 머신에 나눠 줄 수 있습니까?",
+        question: "ACS 없는 브리지 아래 장치 둘을 서로 다른 가상 머신에 나눠 줄 수 있을까?",
         answerChecklist: ["없음", "브리지에서 꺾이는 패킷을 IOMMU가 못 봄", "한 그룹이 되고 그룹은 한 소유자에게만 넘김"],
         sectionId: "groups",
         requiredConcepts: ["iommu-group-isolation-unit"],
       },
       {
         level: "advanced",
-        question: "CUDA 가이드는 베어메탈에서 IOMMU를 꺼야 한다고 하고 GPUDirect RDMA 문서는 꺼짐이나 통과를 허용합니다. 둘의 차이를 어떻게 읽어야 하는지 쓰세요.",
+        question: "CUDA 가이드는 베어메탈에서 IOMMU를 꺼야 한다고 하고 GPUDirect RDMA 문서는 꺼짐이나 통과를 허용한다. 둘의 차이는 어떻게 읽어야 할까?",
         answerChecklist: ["통과는 변환하지 않아 P2P 전제인 1:1 주소가 지켜짐", "CUDA 가이드가 통과를 포함하는지는 문서가 밝히지 않음", "쓸 기능의 문서와 드라이버 판을 기준으로 정함"],
         sectionId: "modes",
         requiredConcepts: ["iommu-three-states-and-doc-widths"],
       },
       {
         level: "advanced",
-        question: "변환 모드에서 P2P가 깨질 수 있는 세 경우와 그 가운데 문서가 기제를 적은 것이 몇 개인지 쓰세요.",
+        question: "변환 모드에서 P2P가 깨질 수 있는 세 경우는 무엇이며, 그 가운데 문서가 기제를 적은 것은 몇 개인가?",
         answerChecklist: ["NIC 표에 GPU 주소가 없어 막힘", "스위치가 IOMMU를 건너뛰어 검사가 없음", "숫자가 우연히 다른 RAM에 대응해 엉뚱한 곳에 씀", "문서가 기제를 적은 것은 없고 이 글의 정리"],
         sectionId: "bypass",
         requiredConcepts: ["p2p-bypasses-iommu-at-switch", "iommu-per-device-translation"],
       },
       {
         level: "advanced",
-        question: "가상 머신을 받는 서버에서 ACS를 끌 수 없는 이유와 대신 쓰는 보완을 쓰세요.",
+        question: "가상 머신을 받는 서버에서 ACS를 끌 수 없는 이유는 무엇이고, 대신 쓰는 보완은 무엇일까?",
         answerChecklist: ["ACS가 있어야 장치가 서로 다른 그룹으로 갈려 따로 넘길 수 있음", "NCCL 문서는 VM에서 ACS를 끄는 것이 선택지가 아니라고 함", "NIC에서 ATS를 켜라는 것이 문서의 권고"],
         sectionId: "vm-vs-bare",
         requiredConcepts: ["baremetal-vs-vm-isolation-policy", "iommu-group-isolation-unit"],
       },
       {
         level: "advanced",
-        question: "IOTLB에 없는 변환이 초당 10만 번이고 한 번에 600ns라면 표를 읽는 데 쓰는 시간 비율은 얼마입니까?",
+        question: "IOTLB에 없는 변환이 초당 10만 번이고 한 번에 600ns라면 표를 읽는 데 쓰는 시간 비율은 얼마일까?",
         answerChecklist: ["100,000 × 600ns = 60ms", "1초의 6%", "가정값이고 중간 단계 캐시를 뺀 상한에 가까움"],
         sectionId: "walk",
         requiredConcepts: ["iommu-walk-six-reads"],
@@ -283346,156 +283346,156 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/rdma-verbs-queues-and-doorbells": {
     entryLevel: false,
     entryNote:
-      "RDMA 쓰기를 돌리는데 코어 하나가 100%인 장면에서 시작해, 4KiB 한 번의 PCIe 거래 4번과 1,000건을 64건씩 묶으면 초인종이 16번이 되는 계산, 등록을 요청마다 하면 약 610배 느려지는 계산을 같은 숫자로 따라갑니다.",
+      "RDMA 쓰기를 돌리는데 코어 하나가 100%인 장면에서 시작한다. 4KiB 한 번의 PCIe 거래 4번, 1,000건을 64건씩 묶으면 초인종이 16번이 되는 계산, 등록을 요청마다 하면 약 610배 느려지는 계산까지 같은 숫자로 따라간다.",
     coreIdea:
-      "RDMA는 준비는 커널을 거쳐 한 번만 하고, 데이터 길에서는 RAM의 큐에 칸을 적고 NIC 레지스터에 초인종을 한 번 쓰는 것으로 일을 시킵니다. 받는 쪽 CPU는 쓰기를 모르고 끝은 완료 큐로 알며, 같은 모양이 NVMe와 io_uring에도 있어 버퍼 고정, 주소, 커널 우회 세 조건이 복사를 없앱니다.",
+      "RDMA는 커널을 거치는 준비를 한 번만 해 두고, 데이터 길에서는 RAM의 큐에 칸을 적은 뒤 NIC 레지스터에 초인종을 한 번 써서 일을 시킨다. 받는 쪽 CPU는 쓰기를 모르고 끝은 완료 큐로 안다. 같은 모양이 NVMe와 io_uring에도 있는데, 버퍼 고정·주소·커널 우회 세 조건이 복사를 없앤다.",
     assumedKnowledge: [
-      { id: "rdma-control-data-path", role: "제어 길과 데이터 길의 구분을 칸·초인종·완료의 데이터 길 세부로 이어 쓰는 출발점으로 재사용합니다." },
-      { id: "rdma-memory-registration-capability", role: "등록이 접근 권한이고 키를 준다는 설명 위에 등록 비용과 한 번만 하는 이유를 더합니다." },
+      { id: "rdma-control-data-path", role: "제어 길과 데이터 길의 구분을 출발점으로 삼아, 데이터 길의 세부인 칸·초인종·완료로 이어 쓴다." },
+      { id: "rdma-memory-registration-capability", role: "등록이 접근 권한이고 키를 준다는 설명 위에 등록 비용과 한 번만 하는 이유를 더한다." },
     ],
     introducedHere: [
-      { id: "rdma-work-request-and-completion-queue", role: "송신 큐의 칸이 요청이고 완료 큐의 칸이 결과라는 구조와 요청에 실리는 다섯 가지를 소개합니다." },
-      { id: "rdma-doorbell-ordered-mmio-write", role: "초인종이 MMIO 쓰기 한 번이고 칸이 먼저 보여야 하며 호출당 한 번이라는 점을 소개합니다." },
-      { id: "rdma-one-sided-write-silent-receiver", role: "단방향 쓰기에서 받는 쪽 CPU가 도착을 모르고 순서 함정이 있다는 점을 소개합니다." },
-      { id: "rdma-kernel-slow-fast-path", role: "커널이 남는 곳(준비, 등록)과 빠지는 곳(적기, 초인종, 완료 읽기)을 가릅니다." },
-      { id: "rdma-register-once-amortization", role: "등록 비용을 요청 수에 나누는 계산과 고정 한도 계상을 소개합니다." },
-      { id: "queue-doorbell-common-shape", role: "NVMe, RDMA, io_uring가 같은 큐와 신호의 모양이라는 비교를 소개합니다." },
-      { id: "zero-copy-three-conditions", role: "복사를 없애는 세 조건과 하나가 빠질 때 숨는 복사를 소개합니다." },
-      { id: "rdma-completion-polling-cost", role: "완료 폴링의 코어 비용과 완료 큐 넘침, 완료 표시를 줄이는 방법의 대가를 소개합니다." },
+      { id: "rdma-work-request-and-completion-queue", role: "송신 큐의 칸이 요청이고 완료 큐의 칸이 결과라는 구조, 그리고 요청에 실리는 다섯 가지를 소개한다." },
+      { id: "rdma-doorbell-ordered-mmio-write", role: "초인종이 MMIO 쓰기 한 번이고, 칸이 먼저 보여야 하며, 호출당 한 번이라는 점을 소개한다." },
+      { id: "rdma-one-sided-write-silent-receiver", role: "단방향 쓰기에서는 받는 쪽 CPU가 도착을 모르고 순서 함정까지 있다는 점을 소개한다." },
+      { id: "rdma-kernel-slow-fast-path", role: "커널이 남는 곳(준비, 등록)과 빠지는 곳(적기, 초인종, 완료 읽기)을 가른다." },
+      { id: "rdma-register-once-amortization", role: "등록 비용을 요청 수에 나누는 계산과 고정 한도 계상을 소개한다." },
+      { id: "queue-doorbell-common-shape", role: "NVMe, RDMA, io_uring이 큐와 신호라는 같은 모양이라는 비교를 소개한다." },
+      { id: "zero-copy-three-conditions", role: "복사를 없애는 세 조건과, 하나가 빠질 때 숨는 복사를 소개한다." },
+      { id: "rdma-completion-polling-cost", role: "완료 폴링의 코어 비용과 완료 큐 넘침, 완료 표시를 줄이는 방법의 대가를 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "rdma-work-request-and-completion-queue",
         sectionId: "queue-layout",
-        intuition: "택배 접수 장부에 한 줄 적어 두면 기사님이 와서 가져가고 끝나면 완료 장부에 표시하는 모양입니다.",
-        workedExample: "칸 하나에 연산(쓰기), 내 버퍼의 주소·길이·lkey, 상대 버퍼의 주소·rkey를 적고 번호 wr_id를 붙이면 완료 칸이 같은 번호를 달고 돌아옵니다.",
-        boundary: "칸의 바이트 배치는 공급자마다 다르고 이 글은 확인하지 않았습니다. 연산 가능 범위는 libibverbs 매뉴얼 표 기준입니다.",
+        intuition: "택배 접수 장부에 한 줄 적어 두면 기사가 와서 가져가고, 끝나면 완료 장부에 표시하는 모양이다.",
+        workedExample: "칸 하나에 연산(쓰기), 내 버퍼의 주소·길이·lkey, 상대 버퍼의 주소·rkey를 적고 번호 wr_id를 붙이면 완료 칸이 같은 번호를 달고 돌아온다.",
+        boundary: "칸의 바이트 배치는 공급자마다 다르며 여기서는 확인하지 않았다. 연산이 가능한 범위는 libibverbs 매뉴얼의 표가 기준이다.",
       },
       {
         id: "rdma-doorbell-ordered-mmio-write",
         sectionId: "doorbell",
-        intuition: "장부에 적은 뒤에야 초인종을 눌러야 기사님이 빈 줄을 읽지 않습니다.",
-        workedExample: "요청 1,000건을 한 건씩 넘기면 초인종 1,000번, 64건씩 묶어 ⌈1,000 ÷ 64⌉이면 16번입니다.",
-        boundary: "호출당 한 번이라는 것은 mlx5 공급자 코드를 읽은 결과이고 BlueFlame의 속도 이득은 재지 않았습니다.",
+        intuition: "장부에 적은 뒤에 초인종을 눌러야 기사가 빈 줄을 읽지 않는다.",
+        workedExample: "요청 1,000건을 한 건씩 넘기면 초인종이 1,000번이지만, 64건씩 묶으면 ⌈1,000 ÷ 64⌉ = 16번이다.",
+        boundary: "호출당 한 번이라는 것은 mlx5 공급자 코드를 읽은 결과이고, BlueFlame의 속도 이득은 재지 않았다.",
       },
       {
         id: "rdma-one-sided-write-silent-receiver",
         sectionId: "receiver-silent",
-        intuition: "택배가 현관이 아니라 방 안 선반에 놓이는데 집주인은 아무 소리도 못 듣는 셈입니다.",
-        workedExample: "4KiB를 쓰면 상대 NIC가 패킷 4개를 받아 이어 쓰지만 상대 프로세스는 호출을 받지 않고, 도착은 완료나 즉시 값으로만 압니다.",
-        boundary: "즉시 값을 싣는 변종이 수신 큐의 칸을 쓰는지 같은 세부는 확인하지 못했습니다.",
+        intuition: "택배가 현관이 아니라 방 안 선반에 놓이는데 집주인은 아무 소리도 못 듣는 셈이다.",
+        workedExample: "4KiB를 쓰면 상대 NIC가 패킷 4개를 받아 이어 쓰지만 상대 프로세스는 호출을 받지 않고, 도착은 완료나 즉시 값으로만 안다.",
+        boundary: "즉시 값을 싣는 변종이 수신 큐의 칸을 쓰는지 같은 세부는 확인하지 못했다.",
       },
       {
         id: "rdma-kernel-slow-fast-path",
         sectionId: "kernel-boundary",
-        intuition: "공사는 관리실을 거쳐 한 번 하고 그 뒤 배달은 관리실을 거치지 않고 하는 구조입니다.",
-        workedExample: "등록은 장치 파일 write와 get_user_pages로 커널이, 요청 적기·초인종·완료 읽기는 매핑된 레지스터와 공유 메모리로 시스템 콜 없이 합니다.",
-        boundary: "커널 문서는 초인종 낱말과 등록이 어느 길인지를 직접 적지 않고, 고정을 ib_uverbs가 한다는 서술에서 읽은 것입니다.",
+        intuition: "공사는 관리실을 거쳐 한 번 해 두고, 그 뒤 배달은 관리실을 거치지 않는 구조다.",
+        workedExample: "등록은 커널이 장치 파일 write와 get_user_pages로 처리하고, 요청 적기·초인종·완료 읽기는 매핑된 레지스터와 공유 메모리로 시스템 콜 없이 한다.",
+        boundary: "커널 문서는 초인종이라는 낱말과 등록이 어느 길인지를 직접 적지 않는다. 고정을 ib_uverbs가 한다는 서술에서 읽은 것이다.",
       },
       {
         id: "rdma-register-once-amortization",
         sectionId: "register-cost",
-        intuition: "이사할 때 전입 신고는 한 번만 하고 그 뒤 택배는 그 주소로 받는 것과 같습니다.",
-        workedExample: "등록 200µs(가정)를 요청마다 치르면 (200 + 0.33) ÷ 0.33 ≈ 610배, 100만 건에 나누면 요청당 0.0002µs입니다.",
-        boundary: "200µs와 0.33µs는 설명용 가정이고 실제 등록 시간은 크기와 시스템에 따라 크게 다릅니다.",
+        intuition: "이사할 때 전입 신고는 한 번만 하고 그 뒤 택배는 그 주소로 받는 것과 같다.",
+        workedExample: "등록 200µs(가정)를 요청마다 치르면 (200 + 0.33) ÷ 0.33 ≈ 610배이고, 100만 건에 나누면 요청당 0.0002µs다.",
+        boundary: "200µs와 0.33µs는 설명용 가정이며, 실제 등록 시간은 크기와 시스템에 따라 크게 다르다.",
       },
       {
         id: "queue-doorbell-common-shape",
         sectionId: "same-shape",
-        intuition: "접수 장부와 완료 장부, 그리고 초인종이라는 구조는 어느 배달 회사든 비슷합니다.",
-        workedExample: "NVMe는 제출 큐의 꼬리 값을 컨트롤러 도어벨에 쓰고, io_uring은 묶음 제출 시스템 콜 한 번이나 커널 스레드 폴링으로 신호를 줍니다.",
-        boundary: "DPDK·SPDK와 GPU 명령 제출은 문서를 열지 못해 비교에서 뺐습니다.",
+        intuition: "접수 장부와 완료 장부, 초인종이라는 구조는 어느 배달 회사든 비슷하다.",
+        workedExample: "NVMe는 제출 큐의 꼬리 값을 컨트롤러 도어벨에 쓰고, io_uring은 묶음 제출 시스템 콜 한 번이나 커널 스레드 폴링으로 신호를 준다.",
+        boundary: "DPDK·SPDK와 GPU 명령 제출은 문서를 열지 못해 비교에서 뺐다.",
       },
       {
         id: "zero-copy-three-conditions",
         sectionId: "same-shape",
-        intuition: "짐이 묶여 있고, 받을 주소를 알고, 중간에서 열어 보지 않을 때만 짐을 그대로 전합니다.",
-        workedExample: "버퍼가 고정되지 않았으면 고정된 임시 버퍼로 복사한 뒤 읽게 되어 오류 없이 속도만 떨어집니다.",
-        boundary: "세 조건은 이 글의 정리이고 규격의 용어가 아닙니다.",
+        intuition: "짐이 묶여 있고, 받을 주소를 알고, 중간에서 열어 보지 않아야 짐이 그대로 전해진다.",
+        workedExample: "버퍼가 고정돼 있지 않으면 고정된 임시 버퍼로 복사한 뒤에 읽게 되어, 오류 없이 속도만 떨어진다.",
+        boundary: "세 조건은 이 글에서 정리한 것이지 규격의 용어가 아니다.",
       },
       {
         id: "rdma-completion-polling-cost",
         sectionId: "polling-cost",
-        intuition: "택배가 왔는지 현관문을 계속 열어 보면 빨리 알지만 그동안 다른 일을 못 합니다.",
-        workedExample: "도입부의 코어 하나 100%는 완료 큐를 반복 호출하는 반복문이고, 완료 큐가 넘치면 비동기 사건이 오면서 그 큐는 더 쓸 수 없습니다.",
-        boundary: "알림으로 완료를 받는 방식은 문서를 확인하지 못했습니다.",
+        intuition: "택배가 왔는지 현관문을 계속 열어 보면 빨리 알지만 그동안 다른 일을 못 한다.",
+        workedExample: "도입부의 코어 하나 100%는 완료 큐를 거듭 호출하는 반복문 때문이며, 완료 큐가 넘치면 비동기 사건이 오고 그 큐는 더 쓸 수 없다.",
+        boundary: "알림으로 완료를 받는 방식은 문서를 확인하지 못했다.",
       },
     ],
     conceptStages: [
-      { label: "01 요청을 적는 곳", relation: "칸이 요청이고 큐가 RAM에 있다는 구조를 봅니다.", concepts: ["rdma-work-request-and-completion-queue"] },
-      { label: "02 알리는 법", relation: "초인종의 순서와 횟수를 숫자로 봅니다.", concepts: ["rdma-doorbell-ordered-mmio-write"] },
-      { label: "03 받는 쪽과 커널", relation: "받는 쪽이 모르는 이유와 커널이 남는 곳을 가릅니다.", concepts: ["rdma-one-sided-write-silent-receiver", "rdma-kernel-slow-fast-path"] },
-      { label: "04 등록 비용", relation: "등록을 한 번만 하는 이유를 계산합니다.", concepts: ["rdma-register-once-amortization"] },
-      { label: "05 공통 모양", relation: "NVMe와 io_uring로 넓히고 복사 조건을 정리합니다.", concepts: ["queue-doorbell-common-shape", "zero-copy-three-conditions"] },
-      { label: "06 끝을 아는 비용", relation: "완료 폴링의 비용과 큐 넘침으로 마무리합니다.", concepts: ["rdma-completion-polling-cost"] },
+      { label: "01 요청을 적는 곳", relation: "칸이 요청이고 큐가 RAM에 있다는 구조를 본다.", concepts: ["rdma-work-request-and-completion-queue"] },
+      { label: "02 알리는 법", relation: "초인종의 순서와 횟수를 숫자로 본다.", concepts: ["rdma-doorbell-ordered-mmio-write"] },
+      { label: "03 받는 쪽과 커널", relation: "받는 쪽이 모르는 이유와 커널이 남는 곳을 가른다.", concepts: ["rdma-one-sided-write-silent-receiver", "rdma-kernel-slow-fast-path"] },
+      { label: "04 등록 비용", relation: "등록을 한 번만 하는 이유를 계산한다.", concepts: ["rdma-register-once-amortization"] },
+      { label: "05 공통 모양", relation: "NVMe와 io_uring으로 넓히고 복사 조건을 정리한다.", concepts: ["queue-doorbell-common-shape", "zero-copy-three-conditions"] },
+      { label: "06 끝을 아는 비용", relation: "완료 폴링의 비용과 큐 넘침으로 마무리한다.", concepts: ["rdma-completion-polling-cost"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "RDMA 쓰기 요청 하나의 칸에 실리는 다섯 가지를 쓰세요.",
+        question: "RDMA 쓰기 요청 하나의 칸에 실리는 다섯 가지는 무엇인가?",
         answerChecklist: ["요청 번호(wr_id)", "보낼 버퍼의 위치 목록(주소, 길이, lkey)", "연산 종류와 옵션 표시", "상대 버퍼의 주소와 rkey"],
         sectionId: "queue-layout",
         requiredConcepts: ["rdma-work-request-and-completion-queue"],
       },
       {
         level: "basic",
-        question: "초인종이 칸을 다 쓴 뒤에 눌려야 하는 이유와 중간에 실행하는 것을 쓰세요.",
+        question: "초인종을 칸을 다 쓴 뒤에 눌러야 하는 이유는 무엇이고, 그 사이에 무엇을 실행하는가?",
         answerChecklist: ["칸이 NIC에게 늦게 보이면 빈 칸을 읽음", "배리어", "초인종 기록을 올린 뒤 NIC 레지스터에 씀"],
         sectionId: "doorbell",
         requiredConcepts: ["rdma-doorbell-ordered-mmio-write"],
       },
       {
         level: "basic",
-        question: "요청 1,000건을 64건씩 묶어 넘길 때 초인종 횟수를 구하세요.",
+        question: "요청 1,000건을 64건씩 묶어 넘기면 초인종은 몇 번인가?",
         answerChecklist: ["⌈1,000 ÷ 64⌉", "960건이 15번, 나머지 40건이 1번", "16번"],
         sectionId: "worked-example",
         requiredConcepts: ["rdma-doorbell-ordered-mmio-write"],
       },
       {
         level: "basic",
-        question: "받는 쪽이 RDMA 쓰기의 도착을 아는 방법과 알면 안 되는 방법을 쓰세요.",
+        question: "받는 쪽이 RDMA 쓰기의 도착을 아는 방법과, 도착 판단에 쓰면 안 되는 방법은 무엇인가?",
         answerChecklist: ["완료나 즉시 값으로 앎", "마지막 바이트를 들여다보는 판단은 완화된 순서 영역에서 틀릴 수 있음", "한 메시지 안의 쓰기 순서는 보장되지 않음"],
         sectionId: "receiver-silent",
         requiredConcepts: ["rdma-one-sided-write-silent-receiver"],
       },
       {
         level: "basic",
-        question: "커널이 남는 일과 빠지는 일을 각각 쓰세요.",
+        question: "커널이 남는 일과 빠지는 일은 각각 무엇인가?",
         answerChecklist: ["남는 일: 장치 열기, 큐 만들기, 연결 설정, 메모리 등록(페이지 고정)", "빠지는 일: 요청 적기, 초인종, 완료 읽기", "빠지면 방화벽과 일반 캡처에 안 보임"],
         sectionId: "kernel-boundary",
         requiredConcepts: ["rdma-kernel-slow-fast-path"],
       },
       {
         level: "basic",
-        question: "NVMe, RDMA, io_uring에서 처리하는 쪽과 신호가 각각 무엇인지 쓰세요.",
+        question: "NVMe, RDMA, io_uring에서 처리하는 쪽과 신호는 각각 무엇인가?",
         answerChecklist: ["NVMe: SSD 컨트롤러, 도어벨 레지스터에 꼬리 값", "RDMA: NIC, 프로세스에 매핑된 NIC 레지스터", "io_uring: 커널, 시스템 콜 또는 커널 스레드 폴링"],
         sectionId: "same-shape",
         requiredConcepts: ["queue-doorbell-common-shape"],
       },
       {
         level: "advanced",
-        question: "등록 200µs(가정)와 4KiB 전송 0.33µs일 때 요청마다 등록하면 몇 배 느려지는지, 한 번 등록해 100만 건에 나누면 요청당 몫이 얼마인지 구하세요.",
+        question: "등록 200µs(가정)와 4KiB 전송 0.33µs일 때 요청마다 등록하면 몇 배 느려지는가? 한 번 등록해 100만 건에 나누면 요청당 몫은 얼마인가?",
         answerChecklist: ["(200 + 0.33) ÷ 0.33 ≈ 610배", "200 ÷ 1,000,000 = 0.0002µs", "등록은 버퍼 수명에 한 번"],
         sectionId: "worked-example",
         requiredConcepts: ["rdma-register-once-amortization"],
       },
       {
         level: "advanced",
-        question: "같은 버퍼를 두 번 등록했더니 RLIMIT_MEMLOCK에 먼저 걸리는 이유를 설명하세요.",
+        question: "같은 버퍼를 두 번 등록했더니 RLIMIT_MEMLOCK에 먼저 걸렸다. 왜 그럴까?",
         answerChecklist: ["같은 페이지를 두 번 고정하면 고정된 양에 두 번 세어짐", "실제보다 많이 잡힘", "등록 실패는 등록 호출에서 나옴"],
         sectionId: "register-cost",
         requiredConcepts: ["rdma-register-once-amortization", "rdma-kernel-slow-fast-path"],
       },
       {
         level: "advanced",
-        question: "복사 없이 가는 세 조건을 쓰고 하나가 빠질 때 일어나는 일을 설명하세요.",
+        question: "복사 없이 가는 세 조건은 무엇이고, 하나가 빠지면 어떤 일이 일어나는가?",
         answerChecklist: ["버퍼 고정", "처리하는 쪽이 주소를 미리 앎", "커널이 내용을 만지지 않음", "빠지면 고정된 임시 버퍼로 복사가 숨고 오류 없이 느려짐"],
         sectionId: "same-shape",
         requiredConcepts: ["zero-copy-three-conditions", "queue-doorbell-common-shape"],
       },
       {
         level: "advanced",
-        question: "완료 큐를 반복해서 꺼내는 코어가 100%인 이유와 완료 큐가 넘칠 때 일어나는 일을 설명하세요.",
+        question: "완료 큐를 반복해서 꺼내는 코어는 왜 100%가 되고, 완료 큐가 넘치면 무슨 일이 일어나는가?",
         answerChecklist: ["일이 없어도 반복 호출이라 코어가 돎, 지연을 위해 코어를 내주는 선택", "꺼내는 속도가 쌓이는 속도를 못 따르면 넘침", "IBV_EVENT_CQ_ERR가 오고 그 큐는 더 쓸 수 없음"],
         sectionId: "polling-cost",
         requiredConcepts: ["rdma-completion-polling-cost"],
@@ -283505,149 +283505,149 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/gpudirect-rdma-address-path": {
     entryLevel: false,
     entryNote:
-      "GPU 버퍼를 보낼 때 복사가 두 번 더 드는 장면에서 시작해, 등록 한 번에 GPU 가상 주소가 NIC의 주소표 항목이 되는 사슬을 따라가고 1GiB가 항목 16,384개, 16GiB 창에 1GiB 버퍼 16개라는 계산으로 마칩니다.",
+      "GPU 버퍼를 보낼 때 복사가 두 번 더 드는 장면에서 시작해, 등록 한 번에 GPU 가상 주소가 NIC의 주소표 항목이 되는 사슬을 따라가고 1GiB가 항목 16,384개, 16GiB 창에 1GiB 버퍼 16개라는 계산으로 마친다.",
     coreIdea:
-      "GPUDirect RDMA는 새 프로토콜이 아니라 NIC의 주소표에 GPU의 BAR1 창 주소를 넣는 일이고, 어려움은 전부 가상 주소를 버스 주소로 바꾸는 등록에 있습니다. 옛 길은 nvidia-peermem이 주인을 찾고 고정하며, 새 길은 DMA-BUF 파일 기술자로 넘기고 NVIDIA는 지원되면 후자를 권합니다. 메모리 수명, 창 용량, 방향과 가시성, 지원 범위가 깨지는 곳입니다.",
+      "GPUDirect RDMA는 새 프로토콜이 아니라 NIC의 주소표에 GPU의 BAR1 창 주소를 넣는 일이고, 어려움은 전부 가상 주소를 버스 주소로 바꾸는 등록에 있다. 옛 길은 nvidia-peermem이 주인을 찾고 고정하며, 새 길은 DMA-BUF 파일 기술자로 넘기는데 NVIDIA는 지원되면 후자를 권한다. 메모리 수명, 창 용량, 방향과 가시성, 지원 범위가 깨지는 곳이다.",
     assumedKnowledge: [
-      { id: "rdma-memory-registration-capability", role: "등록이 키와 주소표를 만든다는 설명 위에 GPU 주소를 넣는 경우를 더합니다." },
-      { id: "gpudirect-rdma-topology", role: "GPU와 NIC의 배치 조건을 앞서 읽었다고 보고 이 글은 주소 사슬만 소유합니다." },
-      { id: "rdma-register-once-amortization", role: "등록은 비싸고 한 번만 한다는 앞 글의 계산을 고정 비용 계산에 다시 씁니다." },
-      { id: "rdma-kernel-slow-fast-path", role: "등록이 커널이 맡는 느린 길이라는 구분을 GPU 드라이버와 RDMA 코어의 협력에 이어 씁니다." },
+      { id: "rdma-memory-registration-capability", role: "등록이 키와 주소표를 만든다는 설명 위에 GPU 주소를 넣는 경우를 더한다." },
+      { id: "gpudirect-rdma-topology", role: "GPU와 NIC의 배치 조건을 앞서 읽었다고 보고 이 글은 주소 사슬만 소유한다." },
+      { id: "rdma-register-once-amortization", role: "등록은 비싸고 한 번만 한다는 앞 글의 계산을 고정 비용 계산에 다시 쓴다." },
+      { id: "rdma-kernel-slow-fast-path", role: "등록이 커널이 맡는 느린 길이라는 구분을 GPU 드라이버와 RDMA 코어의 협력에 이어 쓴다." },
     ],
     introducedHere: [
-      { id: "gdr-address-table-no-new-protocol", role: "새 프로토콜 없이 주소표에 GPU 창 주소가 들어간다는 구조를 소개합니다." },
-      { id: "gdr-legacy-peermem-registration-chain", role: "peermem의 찔러 보기, 고정, 버스 주소, 주소표로 이어지는 옛 사슬을 소개합니다." },
-      { id: "gdr-dmabuf-registration-path", role: "파일 기술자로 넘기는 새 길과 지원 속성의 정확한 이름을 소개합니다." },
-      { id: "gdr-registration-pin-lifetime-invalidation", role: "메모리가 먼저 풀릴 때 두 길이 등록을 무효로 만드는 방식을 소개합니다." },
-      { id: "gdr-bar1-window-capacity-and-pin-granularity", role: "64KiB 고정 단위와 창 용량의 계산을 소개합니다." },
-      { id: "gdr-send-read-and-write-visibility", role: "보내는 방향의 직접 읽기 설정과 쓰기 가시성 속성을 소개합니다." },
-      { id: "gdr-support-scope-and-iommu-conditions", role: "문서마다 다른 지원 범위와 IOMMU 조건을 읽는 법을 소개합니다." },
+      { id: "gdr-address-table-no-new-protocol", role: "새 프로토콜 없이 주소표에 GPU 창 주소가 들어간다는 구조를 소개한다." },
+      { id: "gdr-legacy-peermem-registration-chain", role: "peermem의 찔러 보기, 고정, 버스 주소, 주소표로 이어지는 옛 사슬을 소개한다." },
+      { id: "gdr-dmabuf-registration-path", role: "파일 기술자로 넘기는 새 길과 지원 속성의 정확한 이름을 소개한다." },
+      { id: "gdr-registration-pin-lifetime-invalidation", role: "메모리가 먼저 풀릴 때 두 길이 등록을 무효로 만드는 방식을 소개한다." },
+      { id: "gdr-bar1-window-capacity-and-pin-granularity", role: "64KiB 고정 단위와 창 용량의 계산을 소개한다." },
+      { id: "gdr-send-read-and-write-visibility", role: "보내는 방향의 직접 읽기 설정과 쓰기 가시성 속성을 소개한다." },
+      { id: "gdr-support-scope-and-iommu-conditions", role: "문서마다 다른 지원 범위와 IOMMU 조건을 읽는 법을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "gdr-address-table-no-new-protocol",
         sectionId: "address-table",
-        intuition: "택배 기사가 평소처럼 주소를 보고 배달하는데, 접수대 장부에 적힌 주소가 창고 안쪽 칸의 주소일 뿐입니다.",
-        workedExample: "NIC는 BAR1 창 안의 주소로 평범한 메모리 쓰기를 내고 스위치가 주소를 보고 GPU로 꺾습니다.",
-        boundary: "창이 GPU 메모리 전체를 늘 비추는 것은 아니고 같은 루트 컴플렉스 같은 배치 조건이 붙습니다.",
+        intuition: "택배 기사는 평소처럼 주소를 보고 배달한다. 다만 접수대 장부에 적힌 주소가 창고 안쪽 칸의 주소일 뿐이다.",
+        workedExample: "NIC는 BAR1 창 안의 주소로 평범한 메모리 쓰기를 내고, 스위치는 주소를 보고 GPU로 꺾는다.",
+        boundary: "창이 GPU 메모리 전체를 늘 비추는 것은 아니며 같은 루트 컴플렉스 같은 배치 조건이 붙는다.",
       },
       {
         id: "gdr-legacy-peermem-registration-chain",
         sectionId: "legacy-chain",
-        intuition: "주인이 맞는지 슬쩍 물어본 뒤 진짜 계약을 맺고 우편번호를 받아 장부에 적는 순서입니다.",
-        workedExample: "acquire가 get_pages를 불러 보고 곧바로 put_pages로 반납해 내 것이라 답하고, get_pages 호출에서 64KB 경계로 맞춘 범위를 고정합니다.",
-        boundary: "주인이 없을 때의 정확한 오류 동작은 소스로 따라가 보지 않았습니다.",
+        intuition: "주인이 맞는지 슬쩍 물어본 뒤 진짜 계약을 맺고 우편번호를 받아 장부에 적는 순서다.",
+        workedExample: "acquire가 get_pages를 불러 보고 곧바로 put_pages로 반납해 내 것이라 답한 뒤, get_pages 호출에서 64KB 경계로 맞춘 범위를 고정한다.",
+        boundary: "주인이 없을 때의 정확한 오류 동작은 소스로 따라가 보지 않았다.",
       },
       {
         id: "gdr-dmabuf-registration-path",
         sectionId: "dmabuf-path",
-        intuition: "주소를 알려 주는 대신 열쇠 꾸러미(파일 기술자)를 넘기고 받는 쪽이 문을 직접 엽니다.",
-        workedExample: "CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED(124)를 조회하고 cuMemGetHandleForAddressRange로 받은 fd를 ibv_reg_dmabuf_mr에 넘깁니다.",
-        boundary: "GPU_DIRECT_RDMA_SUPPORTED(116)는 문서가 Orin에서만 설정된다고 적어 데스크톱·서버 GPU의 값은 확인하지 못했습니다.",
+        intuition: "주소를 알려 주는 대신 열쇠 꾸러미(파일 기술자)를 넘기면 받는 쪽이 문을 직접 연다.",
+        workedExample: "CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED(124)를 조회하고, cuMemGetHandleForAddressRange로 받은 fd를 ibv_reg_dmabuf_mr에 넘긴다.",
+        boundary: "GPU_DIRECT_RDMA_SUPPORTED(116)는 문서가 Orin에서만 설정된다고 적어 데스크톱·서버 GPU의 값은 확인하지 못했다.",
       },
       {
         id: "gdr-registration-pin-lifetime-invalidation",
         sectionId: "lifetime",
-        intuition: "세 든 집이 헐리면 임대차 장부의 항목도 즉시 무효로 해야 새 입주자의 우편물이 엉뚱한 곳으로 가지 않습니다.",
-        workedExample: "해제 콜백은 NIC 쪽 등록 무효화, DMA 매핑 해제, 페이지 표 해제의 순서로 움직이고 콜백 안에서 free_page_table을 부릅니다.",
-        boundary: "영구 변종이 해제 시 무효화를 어떻게 보장하는지는 확인하지 못했습니다.",
+        intuition: "세 든 집이 헐리면 임대차 장부의 항목도 즉시 무효로 해야 새 입주자의 우편물이 엉뚱한 곳으로 가지 않는다.",
+        workedExample: "해제 콜백은 NIC 쪽 등록 무효화, DMA 매핑 해제, 페이지 표 해제의 순서로 움직이며 콜백 안에서는 free_page_table을 부른다.",
+        boundary: "영구 변종이 해제 시 무효화를 어떻게 보장하는지는 확인하지 못했다.",
       },
       {
         id: "gdr-bar1-window-capacity-and-pin-granularity",
         sectionId: "worked-example",
-        intuition: "작은 창구에 한 번에 맡길 수 있는 짐의 양이 정해져 있고 짐은 64KiB 상자 단위로 받습니다.",
-        workedExample: "1GiB ÷ 64KiB = 16,384개, 시작 B+10KiB 길이 100KiB는 B~B+128KiB 두 페이지, 16GiB 창에는 1GiB가 16개입니다(모두 가정).",
-        boundary: "창의 크기는 GPU마다 다르고 고정 시간 1ms는 문서가 말한 최대 밀리초를 가정한 상한입니다.",
+        intuition: "작은 창구에는 한 번에 맡길 수 있는 짐의 양이 정해져 있고 짐은 64KiB 상자 단위로만 받는다.",
+        workedExample: "1GiB ÷ 64KiB = 16,384개이고, 시작 B+10KiB 길이 100KiB는 B~B+128KiB 두 페이지이며, 16GiB 창에는 1GiB가 16개다(모두 가정).",
+        boundary: "창의 크기는 GPU마다 다르고, 고정 시간 1ms는 문서가 말한 최대 밀리초를 가정한 상한이다.",
       },
       {
         id: "gdr-send-read-and-write-visibility",
         sectionId: "direction-order",
-        intuition: "물건이 도착했다는 알림과 내가 그 물건을 집어 쓸 수 있다는 것 사이에 정리하는 시간이 있을 수 있습니다.",
-        workedExample: "NCCL_NET_GDR_READ 기본값은 NVLink 플랫폼에서 1, 그 밖에서 0이라 0이면 보낼 데이터가 먼저 CPU 메모리를 거칩니다.",
-        boundary: "구성별로 쓰기 순서 속성이 내는 값은 확인하지 못했습니다.",
+        intuition: "물건이 도착했다는 알림과 내가 그 물건을 집어 쓸 수 있다는 것 사이에 정리하는 시간이 있을 수 있다.",
+        workedExample: "NCCL_NET_GDR_READ 기본값은 NVLink 플랫폼에서 1, 그 밖에서 0이라서 0이면 보낼 데이터가 먼저 CPU 메모리를 거친다.",
+        boundary: "구성별로 쓰기 순서 속성이 내는 값은 확인하지 못했다.",
       },
       {
         id: "gdr-support-scope-and-iommu-conditions",
         sectionId: "support-scope",
-        intuition: "같은 가게의 안내문 두 장이 서로 다르게 적혀 있으면 어느 쪽도 단정하지 말고 직접 물어봐야 합니다.",
-        workedExample: "GPUDirect RDMA 문서는 Tesla와 Quadro, GPU Operator 문서는 DMA-BUF에 Turing 데이터센터와 Quadro RTX, RTX 이상으로 적어 서로 같은 말이 아닙니다.",
-        boundary: "RTX의 범위가 전문가용 RTX만인지 문서가 밝히지 않았고, 지원하지 않는 제품군의 우회는 다루지 않았습니다.",
+        intuition: "같은 가게의 안내문 두 장이 서로 다르게 적혀 있으면 어느 쪽도 단정하지 말고 직접 물어봐야 한다.",
+        workedExample: "GPUDirect RDMA 문서는 Tesla와 Quadro로, GPU Operator 문서는 DMA-BUF에 Turing 데이터센터와 Quadro RTX, RTX 이상으로 적어 서로 같은 말이 아니다.",
+        boundary: "RTX의 범위가 전문가용 RTX만인지 문서가 밝히지 않았고, 지원하지 않는 제품군의 우회는 다루지 않았다.",
       },
     ],
     conceptStages: [
-      { label: "01 왜 복사가 드나", relation: "주소표에 GPU 창 주소가 들어간다는 구조를 봅니다.", concepts: ["gdr-address-table-no-new-protocol"] },
-      { label: "02 옛 길", relation: "peermem의 사슬을 한 걸음씩 봅니다.", concepts: ["gdr-legacy-peermem-registration-chain"] },
-      { label: "03 새 길", relation: "파일 기술자로 넘기는 길과 속성 이름을 봅니다.", concepts: ["gdr-dmabuf-registration-path"] },
-      { label: "04 수명과 용량", relation: "무효화와 창 용량을 계산합니다.", concepts: ["gdr-registration-pin-lifetime-invalidation", "gdr-bar1-window-capacity-and-pin-granularity"] },
-      { label: "05 방향과 범위", relation: "방향별 설정과 지원 범위 읽기로 마무리합니다.", concepts: ["gdr-send-read-and-write-visibility", "gdr-support-scope-and-iommu-conditions"] },
+      { label: "01 왜 복사가 드나", relation: "주소표에 GPU 창 주소가 들어간다는 구조를 본다.", concepts: ["gdr-address-table-no-new-protocol"] },
+      { label: "02 옛 길", relation: "peermem의 사슬을 한 걸음씩 본다.", concepts: ["gdr-legacy-peermem-registration-chain"] },
+      { label: "03 새 길", relation: "파일 기술자로 넘기는 길과 속성 이름을 본다.", concepts: ["gdr-dmabuf-registration-path"] },
+      { label: "04 수명과 용량", relation: "무효화와 창 용량을 계산한다.", concepts: ["gdr-registration-pin-lifetime-invalidation", "gdr-bar1-window-capacity-and-pin-granularity"] },
+      { label: "05 방향과 범위", relation: "방향별 설정과 지원 범위 읽기로 마무리한다.", concepts: ["gdr-send-read-and-write-visibility", "gdr-support-scope-and-iommu-conditions"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "GPUDirect RDMA가 새 프로토콜이 아니라고 하는 이유를 NIC의 주소표로 설명하세요.",
+        question: "GPUDirect RDMA가 새 프로토콜이 아니라고 하는 이유를 NIC의 주소표로 어떻게 설명할까?",
         answerChecklist: ["NIC는 평범한 PCIe 메모리 쓰기를 냄", "주소표에 GPU 창(BAR1) 안의 주소가 들어감", "어려움은 등록 순간에 있음"],
         sectionId: "address-table",
         requiredConcepts: ["gdr-address-table-no-new-protocol"],
       },
       {
         level: "basic",
-        question: "nvidia-peermem이 acquire와 get_pages에서 각각 하는 일을 구분하세요.",
+        question: "nvidia-peermem이 acquire와 get_pages에서 각각 하는 일은 어떻게 다른가?",
         answerChecklist: ["acquire는 get_pages를 불러 보고 곧바로 put_pages로 반납해 내 것인지 확인", "실제 고정은 get_pages 호출에서 해제 콜백과 함께", "64KB 경계로 맞춤"],
         sectionId: "legacy-chain",
         requiredConcepts: ["gdr-legacy-peermem-registration-chain"],
       },
       {
         level: "basic",
-        question: "DMA-BUF 길에서 프로그램이 부르는 두 호출과 넘기는 것을 쓰세요.",
+        question: "DMA-BUF 길에서 프로그램이 부르는 두 호출은 무엇이고 무엇을 넘길까?",
         answerChecklist: ["cuMemGetHandleForAddressRange로 fd를 받음(핸들 종류 DMA_BUF_FD)", "ibv_reg_dmabuf_mr에 fd를 넘김", "주소와 길이는 호스트 페이지 크기에 맞아야 함"],
         sectionId: "dmabuf-path",
         requiredConcepts: ["gdr-dmabuf-registration-path"],
       },
       {
         level: "basic",
-        question: "DMA-BUF 지원을 묻는 CUDA 장치 속성의 정확한 이름을 쓰고 흔한 오기를 지적하세요.",
+        question: "DMA-BUF 지원을 묻는 CUDA 장치 속성의 정확한 이름은 무엇이며, 흔한 오기는 어떤 것일까?",
         answerChecklist: ["CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED(124)", "끝에 D가 붙음", "SUPPORT로 적으면 틀림"],
         sectionId: "dmabuf-path",
         requiredConcepts: ["gdr-dmabuf-registration-path"],
       },
       {
         level: "basic",
-        question: "옛 길과 새 길의 요건 차이를 세 가지 쓰세요.",
+        question: "옛 길과 새 길의 요건은 어떤 점에서 다른가? 세 가지를 든다면?",
         answerChecklist: ["옛 길은 MLNX_OFED 또는 DOCA-OFED 필수", "새 길은 오픈 커널 모듈, CUDA 11.7, 리눅스 5.12", "NVIDIA는 지원되면 DMA-BUF를 권함"],
         sectionId: "two-paths",
         requiredConcepts: ["gdr-legacy-peermem-registration-chain", "gdr-dmabuf-registration-path"],
       },
       {
         level: "basic",
-        question: "GPU 메모리가 등록보다 먼저 풀릴 때 두 길이 각각 어떻게 무효화하는지 쓰세요.",
+        question: "GPU 메모리가 등록보다 먼저 풀리면 두 길은 각각 어떻게 무효화할까?",
         answerChecklist: ["옛 길은 동기 해제 콜백이 NIC 쪽 등록 무효화 뒤 매핑과 페이지 표 해제", "콜백 안에서는 free_page_table을 부름", "새 길은 dma-buf 알림으로 들여오는 쪽이 매핑을 버림"],
         sectionId: "lifetime",
         requiredConcepts: ["gdr-registration-pin-lifetime-invalidation"],
       },
       {
         level: "advanced",
-        question: "2GiB 버퍼의 64KiB 페이지 항목 수와, 시작 B+70KiB 길이 30KiB 버퍼가 고정되는 양을 구하세요.",
+        question: "2GiB 버퍼의 64KiB 페이지 항목 수는 몇 개이고, 시작 B+70KiB 길이 30KiB 버퍼는 얼마를 고정할까?",
         answerChecklist: ["2,097,152KiB ÷ 64KiB = 32,768개", "시작 B+64KiB, 끝 (70+30+63)=163KiB를 내림해 128KiB", "64KiB를 고정"],
         sectionId: "worked-example",
         requiredConcepts: ["gdr-bar1-window-capacity-and-pin-granularity"],
       },
       {
         level: "advanced",
-        question: "BAR1 창이 16GiB(가정)일 때 3GiB 버퍼를 몇 개까지 동시에 고정하는지와 그 뒤 실패 지점을 설명하세요.",
+        question: "BAR1 창이 16GiB(가정)일 때 3GiB 버퍼는 몇 개까지 동시에 고정되고, 그 뒤에는 어디에서 실패할까?",
         answerChecklist: ["⌊16 ÷ 3⌋ = 5개", "6번째 등록은 창이 모자라 실패", "창의 크기는 GPU마다 다르고 일부는 드라이버가 예약"],
         sectionId: "worked-example",
         requiredConcepts: ["gdr-bar1-window-capacity-and-pin-granularity"],
       },
       {
         level: "advanced",
-        question: "PCIe 노드에서 NCCL_NET_GDR_READ 기본값이 0일 때 보내는 경로와, 1로 바꾸기 전에 해야 할 일을 설명하세요.",
+        question: "PCIe 노드에서 NCCL_NET_GDR_READ 기본값이 0일 때 보내는 경로는 어떻게 되며, 1로 바꾸기 전에 무엇을 해야 할까?",
         answerChecklist: ["보낼 데이터가 먼저 CPU 메모리를 거쳐 NIC로 감", "문서는 PCI-E에서 직접 읽기가 조금 느릴 수 있다고 적음", "같은 집합 통신을 두 값으로 재서 고름"],
         sectionId: "direction-order",
         requiredConcepts: ["gdr-send-read-and-write-visibility"],
       },
       {
         level: "advanced",
-        question: "IOMMU에 관해 GPUDirect RDMA 문서와 CUDA 프로그래밍 가이드가 베어메탈과 가상 머신에서 각각 말하는 바를 비교하세요.",
+        question: "IOMMU에 관해 GPUDirect RDMA 문서와 CUDA 프로그래밍 가이드는 베어메탈과 가상 머신에서 각각 무엇을 말하는가?",
         answerChecklist: ["RDMA 문서는 IOMMU를 끄거나 통과 변환으로 두라고 함", "CUDA 가이드는 베어메탈에서 켜진 IOMMU의 P2P를 지원하지 않고 조용한 손상을 막으려면 끄라고 함", "가상 머신에서는 IOMMU를 켜고 VFIO를 쓰라고 함"],
         sectionId: "support-scope",
         requiredConcepts: ["gdr-support-scope-and-iommu-conditions"],
@@ -283657,90 +283657,90 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/device-io-path-diagnostics": {
     entryLevel: false,
     entryNote:
-      "all-reduce가 기대의 55%인데 로그가 깨끗한 장면에서 시작해, 링크 폭 계산(63.0 대 31.5 GB/s)으로 첫 구간을 확인하고 위 구간으로 올라가는 순서를 따라갑니다. 앞 글들을 읽지 않았더라도 용어를 첫 절에서 풉니다.",
+      "all-reduce가 기대의 55%인데 로그가 깨끗한 장면에서 시작해, 링크 폭 계산(63.0 대 31.5 GB/s)으로 첫 구간을 확인하고 위 구간으로 올라가는 순서를 따라간다. 앞 글들을 읽지 않았더라도 용어는 첫 절에서 푼다.",
     coreIdea:
-      "장치 사이의 길은 오류 없이 느린 길로 떨어지므로, 링크와 배치, 문지기, NIC와 GPU 사이, 라이브러리가 고른 전송의 순서로 아래에서 위로 정상의 값을 읽습니다. 각 구간에는 정상일 때의 출력 모양이 있고, 아래가 정상이라는 증거 없이 위의 변수를 만지지 않습니다.",
+      "장치 사이의 길은 오류 없이 느린 길로 떨어지므로, 링크와 배치, 문지기, NIC와 GPU 사이, 라이브러리가 고른 전송의 순서로 아래에서 위로 정상의 값을 읽는다. 각 구간에는 정상일 때의 출력 모양이 있고, 아래가 정상이라는 증거 없이 위의 변수를 만지지 않는다.",
     assumedKnowledge: [
-      { id: "pcie-topology-peer-path", role: "GPU와 NIC가 공유하는 스위치·루트와 ACS·IOMMU 정책으로 직접 길 여부를 판정한다는 계약을 구간 확인의 출발점으로 씁니다." },
-      { id: "gpudirect-rdma-topology", role: "GPU 메모리와 NIC가 호스트를 거치지 않고 DMA하기 위한 조건을 점검 항목으로 바꿉니다." },
+      { id: "pcie-topology-peer-path", role: "GPU와 NIC가 공유하는 스위치·루트와 ACS·IOMMU 정책으로 직접 길 여부를 판정한다는 계약을 구간 확인의 출발점으로 쓴다." },
+      { id: "gpudirect-rdma-topology", role: "GPU 메모리와 NIC가 호스트를 거치지 않고 DMA하기 위한 조건을 점검 항목으로 바꾼다." },
     ],
     introducedHere: [
-      { id: "silent-fallback-bottom-up-check", role: "조용한 폴백을 네 구간으로 나눠 아래에서 위로 확인하는 순서를 소개합니다." },
-      { id: "pcie-link-cap-vs-status-check", role: "LnkCap과 LnkSta, sysfs current와 max 값을 견줘 낮게 붙은 링크를 찾는 법을 소개합니다." },
-      { id: "pcie-correctable-error-counters", role: "수정 가능 오류 카운터를 두 번 읽는 법과 Xid 79를 소개합니다." },
-      { id: "gpu-nic-topo-grade-reading", role: "PIX·PXB·PHB·SYS 등급과 NCCL의 거리 한계를 소개합니다." },
-      { id: "iommu-acs-state-readout", role: "기본 도메인 줄과 ACSCtl 줄로 문지기 상태를 읽는 법을 소개합니다." },
-      { id: "gpu-nic-direct-path-pair-test", role: "모듈 조건과 호스트·GPU 짝 시험으로 직접 길을 확인하는 법을 소개합니다." },
-      { id: "nccl-transport-log-line-reading", role: "NCCL의 전송 로그 줄에서 IB·Socket·GDRDMA를 읽는 법을 소개합니다." },
+      { id: "silent-fallback-bottom-up-check", role: "조용한 폴백을 네 구간으로 나눠 아래에서 위로 확인하는 순서를 소개한다." },
+      { id: "pcie-link-cap-vs-status-check", role: "LnkCap과 LnkSta, sysfs current와 max 값을 견줘 낮게 붙은 링크를 찾는 법을 소개한다." },
+      { id: "pcie-correctable-error-counters", role: "수정 가능 오류 카운터를 두 번 읽는 법과 Xid 79를 소개한다." },
+      { id: "gpu-nic-topo-grade-reading", role: "PIX·PXB·PHB·SYS 등급과 NCCL의 거리 한계를 소개한다." },
+      { id: "iommu-acs-state-readout", role: "기본 도메인 줄과 ACSCtl 줄로 문지기 상태를 읽는 법을 소개한다." },
+      { id: "gpu-nic-direct-path-pair-test", role: "모듈 조건과 호스트·GPU 짝 시험으로 직접 길을 확인하는 법을 소개한다." },
+      { id: "nccl-transport-log-line-reading", role: "NCCL의 전송 로그 줄에서 IB·Socket·GDRDMA를 읽는 법을 소개한다." },
     ],
     conceptExplanations: [
       {
         id: "silent-fallback-bottom-up-check",
         sectionId: "order",
-        intuition: "물이 새는 배관은 수도꼭지를 돌리기 전에 맨 아래 밸브부터 확인하는 것과 같은 순서입니다.",
-        workedExample: "기대 50 GB/s 중 27.5 GB/s(55%)가 나왔을 때 링크가 x8이면 천장 31.5 GB/s 안이라 변수를 만지기 전에 원인이 나옵니다.",
-        boundary: "구간 나눔은 사람이 확인하기 편한 정리이고 NCCL이나 커널이 그 순서로 판단하지 않습니다. 수치는 설명용 가정입니다.",
+        intuition: "물이 새는 배관은 수도꼭지를 돌리기 전에 맨 아래 밸브부터 확인하는 것과 같은 순서다.",
+        workedExample: "기대 50 GB/s 중 27.5 GB/s(55%)가 나왔을 때 링크가 x8이면 천장 31.5 GB/s 안이라 변수를 만지기 전에 원인이 나온다.",
+        boundary: "구간 나눔은 사람이 확인하기 편한 정리이고 NCCL이나 커널이 그 순서로 판단하지 않는다. 수치는 설명용 가정이다.",
       },
       {
         id: "pcie-link-cap-vs-status-check",
         sectionId: "link-width",
-        intuition: "도로가 몇 차선까지 열 수 있는지와 지금 몇 차선이 열려 있는지를 따로 보는 것입니다.",
-        workedExample: "5세대 x16 천장은 32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s이고 x8이면 31.5 GB/s, 400Gb/s NIC(50 GB/s)의 63%입니다.",
-        boundary: "헤더를 빼기 전의 천장입니다. 유휴 때 값이 낮게 보이는 장치가 있는지는 확인하지 못했습니다.",
+        intuition: "도로가 몇 차선까지 열 수 있는지와 지금 몇 차선이 열려 있는지를 따로 보는 것이다.",
+        workedExample: "5세대 x16 천장은 32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s이고 x8이면 31.5 GB/s, 400Gb/s NIC(50 GB/s)의 63%다.",
+        boundary: "헤더를 빼기 전의 천장이다. 유휴 때 값이 낮게 보이는 장치가 있는지는 확인하지 못했다.",
       },
       {
         id: "pcie-correctable-error-counters",
         sectionId: "link-errors",
-        intuition: "택배가 몇 번 되돌아왔는지는 배송 기록이 아니라 반송 장부에서 셉니다.",
-        workedExample: "부하 전 TOTAL_ERR_COR이 2, 부하 뒤 40이면 그 사이에 38건 늘었다고 읽습니다(예시 값).",
-        boundary: "수정 가능 오류는 기능에 영향이 없다고 문서가 적으며, 항목 이름과 재전송 횟수의 대응은 확인하지 못했습니다.",
+        intuition: "택배가 몇 번 되돌아왔는지는 배송 기록이 아니라 반송 장부에서 센다.",
+        workedExample: "부하 전 TOTAL_ERR_COR이 2, 부하 뒤 40이면 그 사이에 38건 늘었다고 읽는다(예시 값).",
+        boundary: "수정 가능 오류는 기능에 영향이 없다고 문서가 적으며, 항목 이름과 재전송 횟수의 대응은 확인하지 못했다.",
       },
       {
         id: "gpu-nic-topo-grade-reading",
         sectionId: "placement",
-        intuition: "같은 건물 같은 층인지, 다른 층인지, 다른 건물인지를 나타내는 거리 등급입니다.",
-        workedExample: "GPU0과 NIC0이 PIX, NIC1이 SYS로 나오면 GPU0의 짝은 NIC0이고 NIC1을 쓰면 소켓 사이를 지납니다.",
-        boundary: "NCCL 기본 거리 한계(PXB)는 공개 소스(master) 기준이고 판마다 다를 수 있습니다.",
+        intuition: "같은 건물 같은 층인지, 다른 층인지, 다른 건물인지를 나타내는 거리 등급이다.",
+        workedExample: "GPU0과 NIC0이 PIX, NIC1이 SYS로 나오면 GPU0의 짝은 NIC0이고 NIC1을 쓰면 소켓 사이를 지난다.",
+        boundary: "NCCL 기본 거리 한계(PXB)는 공개 소스(master) 기준이고 판마다 다를 수 있다.",
       },
       {
         id: "iommu-acs-state-readout",
         sectionId: "iommu-acs",
-        intuition: "문지기가 모든 출입을 확인하는지, 같은 층에서는 그냥 지나가게 두는지를 보는 것입니다.",
-        workedExample: "Default domain type이 Translated이거나 스위치 포트의 ACSCtl에 SrcValid+가 있으면 직접 길이 막힐 수 있다고 읽습니다.",
-        boundary: "Passthrough가 NVIDIA 쪽에서 안전하다고 명시됐는지는 확인하지 못했습니다. 끄는 것은 격리를 내려놓는 일입니다.",
+        intuition: "문지기가 모든 출입을 확인하는지, 같은 층에서는 그냥 지나가게 두는지를 보는 것이다.",
+        workedExample: "Default domain type이 Translated이거나 스위치 포트의 ACSCtl에 SrcValid+가 있으면 직접 길이 막힐 수 있다고 읽는다.",
+        boundary: "Passthrough가 NVIDIA 쪽에서 안전하다고 명시됐는지는 확인하지 못했다. 끄는 것은 격리를 내려놓는 일이다.",
       },
       {
         id: "gpu-nic-direct-path-pair-test",
         sectionId: "nic-gpu",
-        intuition: "택배를 창고(호스트)로 보낼 때와 집 앞(GPU)으로 보낼 때 속도를 나란히 재 보는 것입니다.",
-        workedExample: "ib_write_bw를 호스트 메모리로 돌리면 47, --use_cuda로 돌리면 46 GB/s(예시 값)이면 직접 길이 살아 있다고 읽습니다.",
-        boundary: "NIC 하나를 상대로 한 시험이라 NCCL이 고른 길은 로그로 따로 봅니다. NCCL_NET_GDR_READ는 재서 고릅니다.",
+        intuition: "택배를 창고(호스트)로 보낼 때와 집 앞(GPU)으로 보낼 때 속도를 나란히 재 보는 것이다.",
+        workedExample: "ib_write_bw를 호스트 메모리로 돌리면 47, --use_cuda로 돌리면 46 GB/s(예시 값)이면 직접 길이 살아 있다고 읽는다.",
+        boundary: "NIC 하나를 상대로 한 시험이라 NCCL이 고른 길은 로그로 따로 본다. NCCL_NET_GDR_READ는 재서 고른다.",
       },
       {
         id: "nccl-transport-log-line-reading",
         sectionId: "library",
-        intuition: "택배 송장에 적힌 배송 방식을 보고 실제로 빠른 길로 갔는지 알아보는 것입니다.",
-        workedExample: "via NET/IB/0/GDRDMA는 직접 길, via NET/IB/0는 호스트 경유, via NET/Socket/0은 소켓입니다.",
-        boundary: "줄의 모양은 NCCL 버전에 따라 다를 수 있고, 송신 줄과 수신 줄을 따로 봐야 합니다.",
+        intuition: "택배 송장에 적힌 배송 방식을 보고 실제로 빠른 길로 갔는지 알아보는 것이다.",
+        workedExample: "via NET/IB/0/GDRDMA는 직접 길, via NET/IB/0는 호스트 경유, via NET/Socket/0은 소켓이다.",
+        boundary: "줄의 모양은 NCCL 버전에 따라 다를 수 있고, 송신 줄과 수신 줄을 따로 봐야 한다.",
       },
     ],
     conceptStages: [
-      { label: "01 어디서 시작하나", relation: "오류 없는 고장을 네 구간으로 가르고 아래부터 확인합니다.", concepts: ["silent-fallback-bottom-up-check"] },
-      { label: "02 링크와 배치", relation: "폭과 세대, 오류 카운터, 거리 등급을 읽습니다.", concepts: ["pcie-link-cap-vs-status-check", "pcie-correctable-error-counters", "gpu-nic-topo-grade-reading"] },
-      { label: "03 문지기와 직접 길", relation: "IOMMU·ACS 상태와 NIC·GPU 직접 길을 확인합니다.", concepts: ["iommu-acs-state-readout", "gpu-nic-direct-path-pair-test"] },
-      { label: "04 라이브러리가 고른 길", relation: "로그 줄에서 실제 전송을 읽습니다.", concepts: ["nccl-transport-log-line-reading"] },
+      { label: "01 어디서 시작하나", relation: "오류 없는 고장을 네 구간으로 가르고 아래부터 확인한다.", concepts: ["silent-fallback-bottom-up-check"] },
+      { label: "02 링크와 배치", relation: "폭과 세대, 오류 카운터, 거리 등급을 읽는다.", concepts: ["pcie-link-cap-vs-status-check", "pcie-correctable-error-counters", "gpu-nic-topo-grade-reading"] },
+      { label: "03 문지기와 직접 길", relation: "IOMMU·ACS 상태와 NIC·GPU 직접 길을 확인한다.", concepts: ["iommu-acs-state-readout", "gpu-nic-direct-path-pair-test"] },
+      { label: "04 라이브러리가 고른 길", relation: "로그 줄에서 실제 전송을 읽는다.", concepts: ["nccl-transport-log-line-reading"] },
     ],
     exercises: [
-      { level: "basic", question: "5세대 x16과 x8 슬롯의 한 방향 천장을 128b/130b로 계산하고 400Gb/s NIC와 견주세요.", answerChecklist: ["32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s", "x8은 31.5 GB/s", "NIC 50 GB/s의 63%"], sectionId: "link-width", requiredConcepts: ["pcie-link-cap-vs-status-check"] },
-      { level: "basic", question: "lspci에서 낮게 붙은 링크는 어떤 모양이고 어느 장치 줄에만 표시가 붙나요?", answerChecklist: ["LnkSta 쪽에 downgraded 표시", "끝 장치에만 붙고 루트 포트·스위치 아래쪽 포트·브리지에는 붙지 않음"], sectionId: "link-width", requiredConcepts: ["pcie-link-cap-vs-status-check"] },
-      { level: "basic", question: "수정 가능 오류가 로그에 잘 안 보이는 두 이유와 대신 읽을 곳을 쓰세요.", answerChecklist: ["경고 수준이라 걸러질 수 있음", "5초에 10건으로 제한됨", "aer_dev_correctable 카운터를 두 번 읽음"], sectionId: "link-errors", requiredConcepts: ["pcie-correctable-error-counters"] },
-      { level: "basic", question: "PIX, PXB, PHB, SYS를 가까운 순서로 놓고 각각 어디를 지나는지 쓰세요.", answerChecklist: ["PIX 스위치 하나", "PXB 스위치 여러 개", "PHB 호스트 브리지", "SYS 소켓 사이 연결"], sectionId: "placement", requiredConcepts: ["gpu-nic-topo-grade-reading"] },
-      { level: "basic", question: "NCCL 로그에서 via NET/IB/0/GDRDMA, via NET/IB/0, via NET/Socket/0은 각각 무엇을 말하나요?", answerChecklist: ["직접 길(IB, GDRDMA)", "IB이지만 호스트 메모리 경유", "소켓 전송"], sectionId: "library", requiredConcepts: ["nccl-transport-log-line-reading"] },
-      { level: "basic", question: "Default domain type과 ACSCtl 줄에서 걱정해야 하는 값은 무엇인가요?", answerChecklist: ["Translated", "ACSCtl의 SrcValid+", "VM에서는 ACS를 끄지 않음"], sectionId: "iommu-acs", requiredConcepts: ["iommu-acs-state-readout"] },
-      { level: "advanced", question: "측정 27.5 GB/s가 기대 50 GB/s의 55%일 때 링크가 x16이면 어느 구간으로 올라가고 왜 변수를 먼저 만지지 않나요?", answerChecklist: ["x16 천장 63.0이라 링크는 원인이 아님", "배치, 문지기, 직접 길 순으로 올라감", "아래가 정상이라는 읽은 값 없이 위 변수를 바꾸지 않음"], sectionId: "trace", requiredConcepts: ["silent-fallback-bottom-up-check", "pcie-link-cap-vs-status-check"] },
-      { level: "advanced", question: "topo -p2p p가 모두 OK인데 집합 연산이 느리면 다음에 무엇을 보고 왜 OK가 충분조건이 아닌가요?", answerChecklist: ["simpleP2P와 nvbandwidth", "IOMMU 모드와 ACSCtl", "OK는 완전한 확인이 아니라고 문서가 적음"], sectionId: "gpu-p2p", requiredConcepts: ["iommu-acs-state-readout"] },
-      { level: "advanced", question: "ib_write_bw가 호스트 메모리로는 빠르고 --use_cuda로는 크게 느리면 무엇을 의심하나요?", answerChecklist: ["직접 길 모듈·DMA-BUF 조건", "거리 한계와 문지기", "NIC 하나의 시험이라 NCCL 로그를 따로 확인"], sectionId: "nic-gpu", requiredConcepts: ["gpu-nic-direct-path-pair-test"] },
-      { level: "advanced", question: "RDMA 장치를 못 찾았을 때 학습이 계속 도는 이유와 이를 알아채는 방법을 쓰세요.", answerChecklist: ["IB 다음에 소켓 플러그인을 차례로 시도해 처음 성공한 것을 씀", "NET/IB : No device found.는 INFO 수준", "Channel 줄이 via NET/Socket"], sectionId: "library", requiredConcepts: ["nccl-transport-log-line-reading"] },
+      { level: "basic", question: "5세대 x16과 x8 슬롯의 한 방향 천장을 128b/130b로 계산하고 400Gb/s NIC와 견주면 얼마일까?", answerChecklist: ["32 × 16 × 128/130 ÷ 8 ≈ 63.0 GB/s", "x8은 31.5 GB/s", "NIC 50 GB/s의 63%"], sectionId: "link-width", requiredConcepts: ["pcie-link-cap-vs-status-check"] },
+      { level: "basic", question: "lspci에서 낮게 붙은 링크는 어떤 모양이고 어느 장치 줄에만 표시가 붙을까?", answerChecklist: ["LnkSta 쪽에 downgraded 표시", "끝 장치에만 붙고 루트 포트·스위치 아래쪽 포트·브리지에는 붙지 않음"], sectionId: "link-width", requiredConcepts: ["pcie-link-cap-vs-status-check"] },
+      { level: "basic", question: "수정 가능 오류가 로그에 잘 안 보이는 두 이유는 무엇이고, 대신 어디를 읽어야 할까?", answerChecklist: ["경고 수준이라 걸러질 수 있음", "5초에 10건으로 제한됨", "aer_dev_correctable 카운터를 두 번 읽음"], sectionId: "link-errors", requiredConcepts: ["pcie-correctable-error-counters"] },
+      { level: "basic", question: "PIX, PXB, PHB, SYS를 가까운 순서로 놓으면 각각 어디를 지나는 거리일까?", answerChecklist: ["PIX 스위치 하나", "PXB 스위치 여러 개", "PHB 호스트 브리지", "SYS 소켓 사이 연결"], sectionId: "placement", requiredConcepts: ["gpu-nic-topo-grade-reading"] },
+      { level: "basic", question: "NCCL 로그에서 via NET/IB/0/GDRDMA, via NET/IB/0, via NET/Socket/0은 각각 무엇을 말하는가?", answerChecklist: ["직접 길(IB, GDRDMA)", "IB이지만 호스트 메모리 경유", "소켓 전송"], sectionId: "library", requiredConcepts: ["nccl-transport-log-line-reading"] },
+      { level: "basic", question: "Default domain type과 ACSCtl 줄에서 걱정해야 하는 값은 무엇인가?", answerChecklist: ["Translated", "ACSCtl의 SrcValid+", "VM에서는 ACS를 끄지 않음"], sectionId: "iommu-acs", requiredConcepts: ["iommu-acs-state-readout"] },
+      { level: "advanced", question: "측정 27.5 GB/s가 기대 50 GB/s의 55%일 때 링크가 x16이면 어느 구간으로 올라가며, 왜 변수를 먼저 만지지 않을까?", answerChecklist: ["x16 천장 63.0이라 링크는 원인이 아님", "배치, 문지기, 직접 길 순으로 올라감", "아래가 정상이라는 읽은 값 없이 위 변수를 바꾸지 않음"], sectionId: "trace", requiredConcepts: ["silent-fallback-bottom-up-check", "pcie-link-cap-vs-status-check"] },
+      { level: "advanced", question: "topo -p2p p가 모두 OK인데 집합 연산이 느리면 다음에 무엇을 봐야 하고, 왜 OK가 충분조건이 아닐까?", answerChecklist: ["simpleP2P와 nvbandwidth", "IOMMU 모드와 ACSCtl", "OK는 완전한 확인이 아니라고 문서가 적음"], sectionId: "gpu-p2p", requiredConcepts: ["iommu-acs-state-readout"] },
+      { level: "advanced", question: "ib_write_bw가 호스트 메모리로는 빠르고 --use_cuda로는 크게 느리면 무엇을 의심해야 할까?", answerChecklist: ["직접 길 모듈·DMA-BUF 조건", "거리 한계와 문지기", "NIC 하나의 시험이라 NCCL 로그를 따로 확인"], sectionId: "nic-gpu", requiredConcepts: ["gpu-nic-direct-path-pair-test"] },
+      { level: "advanced", question: "RDMA 장치를 못 찾았을 때 학습이 계속 도는 이유는 무엇이고, 이를 어떻게 알아챌까?", answerChecklist: ["IB 다음에 소켓 플러그인을 차례로 시도해 처음 성공한 것을 씀", "NET/IB : No device found.는 INFO 수준", "Channel 줄이 via NET/Socket"], sectionId: "library", requiredConcepts: ["nccl-transport-log-line-reading"] },
     ],
   },
   "ai/thinking-tokens-and-effort": {

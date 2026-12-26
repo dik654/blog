@@ -22,12 +22,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "sequence 를 4 block 으로", step: -1, note: "긴 prompt 를 GPU 4 장 수만큼 block 4개로 자릅니다. GPU i 는 block i 의 Q·K·V 를 로컬 projection 으로 만듭니다. 아래 격자는 행이 query block, 열이 KV block 이고 아직 계산한 칸이 없습니다." },
-  { label: "step 0 · 자기 KV", step: 0, note: "모든 GPU 가 자기 KV block 으로 부분 attention 을 계산합니다. 격자의 대각선 4칸이 찹니다. 계산하는 동안 들고 있는 KV block 을 오른쪽 이웃으로 보냅니다." },
-  { label: "step 1 · 왼쪽 이웃의 KV", step: 1, note: "GPU i 는 GPU i−1 이 보낸 KV block 을 받아 계산하고 running max m 과 분모 l 을 갱신합니다. 각 행에 두 번째 칸이 찹니다." },
-  { label: "step 2", step: 2, note: "KV block 이 한 칸 더 돌아 각 GPU 가 세 번째 KV block 을 봅니다. 어느 GPU 도 전체 sequence 를 한꺼번에 들지 않습니다." },
-  { label: "step 3 · 한 바퀴", step: 3, note: "네 번째 step 에서 16칸이 모두 찹니다. 각 query block 이 모든 KV block 을 한 번씩 본 셈이라 결과는 전체 attention 과 같습니다. 그 뒤 O/l 로 정규화합니다." },
-  { label: "전송이 숨는 조건", step: 3, note: "한 step 안에서 계산은 c² 에, 전송은 c 에 비례하므로 block 이 클수록 계산이 전송을 덮습니다. 비가 c ÷ (F/B) 라 NVLink 에서는 c ≈ 1000 이 경계이고 IB 에서는 c = 1000 이면 전송이 계산의 25 배입니다." },
+  { label: "sequence 를 4 block 으로", step: -1, note: "긴 prompt 를 GPU 4 장에 맞춰 block 4개로 자른다. GPU i 는 block i 의 Q·K·V 를 로컬 projection 으로 만든다. 아래 격자는 행이 query block, 열이 KV block 이고 아직 계산한 칸이 없다." },
+  { label: "step 0 · 자기 KV", step: 0, note: "GPU 마다 자기 KV block 으로 부분 attention 을 계산해 격자의 대각선 4칸이 찬다. 계산하는 동안 들고 있는 KV block 은 오른쪽 이웃으로 넘어간다." },
+  { label: "step 1 · 왼쪽 이웃의 KV", step: 1, note: "GPU i 는 GPU i−1 이 보낸 KV block 을 받아 계산하고 running max m 과 분모 l 을 갱신한다. 행마다 두 번째 칸이 찬다." },
+  { label: "step 2", step: 2, note: "KV block 이 한 칸 더 돌아 GPU 마다 세 번째 KV block 을 본다. 어느 GPU 도 전체 sequence 를 한꺼번에 들지 않는다." },
+  { label: "step 3 · 한 바퀴", step: 3, note: "네 번째 step 에서 16칸이 모두 찬다. query block 마다 모든 KV block 을 한 번씩 본 셈이라 결과는 전체 attention 과 같고, 그 뒤 O/l 로 정규화한다." },
+  { label: "전송이 숨는 조건", step: 3, note: "한 step 에서 계산은 c² 에, 전송은 c 에 비례하니 block 이 클수록 계산이 전송을 덮는다. 비가 c ÷ (F/B) 라 NVLink 는 c ≈ 1000 이 경계이고, IB 는 c = 1000 이면 전송이 계산의 25 배다." },
 ];
 
 function Ring({ step }: { step: number }) {
@@ -162,9 +162,9 @@ export default function RingAttentionBlockViz() {
   return (
     <VizFrame
       eyebrow="Ring Attention"
-      title="query block 은 제자리에 두고 KV block 이 ring 을 한 바퀴 돌아 16칸을 채웁니다"
-      description="왼쪽은 GPU 4 장과 지금 들고 있는 KV block, 오른쪽 격자는 query block × KV block 쌍입니다. 칸의 s 숫자가 그 쌍을 계산한 step 입니다."
-      note="block 4개는 설명용입니다. 숨기기 조건의 F/B 는 본문이 인용한 Ring Attention 논문의 A100 예시이고 막대는 전송 시간을 1로 둔 비율입니다."
+      title="query block 은 제자리, KV block 이 ring 을 돌아 16칸을 채운다"
+      description="왼쪽은 GPU 4 장과 지금 들고 있는 KV block, 오른쪽 격자는 query block × KV block 쌍이다. 칸의 s 숫자는 그 쌍을 계산한 step 이다."
+      note="block 4개는 설명용이다. 숨기기 조건의 F/B 는 본문이 인용한 Ring Attention 논문의 A100 예시이고, 막대는 전송 시간을 1로 둔 비율이다."
     >
       <div
         id={scenes.playbackId}

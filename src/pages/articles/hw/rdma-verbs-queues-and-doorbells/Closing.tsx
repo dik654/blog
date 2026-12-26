@@ -1,3 +1,6 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RDMA_FAILURE_SPOTS_SHORT } from "./viz/breaks.shorts";
+
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
@@ -16,16 +19,17 @@ export default function Closing() {
   return (
     <>
       <section id="breaks" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 어디서 깨지나</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 어디서 깨질까</h2>
+        <ShortExplainer spec={RDMA_FAILURE_SPOTS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            가장 흔한 실패는 등록에서 납니다. 고정할 양이 RLIMIT_MEMLOCK을 넘거나 같은 버퍼를 겹쳐 등록해 두 번 세어지면 등록이 실패하고, 이때 오류는 큐나 네트워크가 아니라 등록 호출에서 나옵니다.
+            가장 흔한 실패는 등록에서 난다. 고정할 양이 RLIMIT_MEMLOCK을 넘거나 같은 버퍼를 겹쳐 등록해 두 번 세어지면 등록이 실패하는데, 이때 오류는 큐나 네트워크가 아니라 등록 호출에서 나온다.
           </p>
           <p className="leading-7">
-            원격 키가 틀렸거나 등록 범위 밖을 건드리면 상대 NIC가 거절하고 그 연결이 오류 상태로 넘어갑니다. 완료를 읽기 전에 버퍼를 다시 쓰면(INLINE이 아닐 때) 아직 읽히지 않은 데이터가 바뀌어 나가고, 완료 큐를 제때 비우지 않으면 큐가 넘쳐 쓸 수 없게 됩니다.
+            원격 키가 틀렸거나 등록 범위 밖을 건드리면 상대 NIC가 거절하고 그 연결은 오류 상태로 넘어간다. INLINE이 아닌데 완료를 읽기 전에 버퍼를 다시 쓰면 아직 읽히지 않은 데이터가 바뀌어 나가고, 완료 큐를 제때 비우지 않으면 큐가 넘쳐 쓸 수 없게 된다.
           </p>
           <p className="leading-7">
-            받는 쪽에서는 RELAXED_ORDERING으로 등록한 영역의 마지막 바이트를 들여다보며 도착을 판단하면 안 됩니다. 마지막으로, 커널을 건너뛴 길은 방화벽과 일반 캡처에 보이지 않아 NIC 카운터를 따로 봐야 합니다.
+            받는 쪽은 RELAXED_ORDERING으로 등록한 영역의 마지막 바이트를 보고 도착을 판단해서는 안 된다. 끝으로, 커널을 건너뛴 길은 방화벽과 일반 캡처에 보이지 않으니 NIC 카운터를 따로 봐야 한다.
           </p>
         </div>
       </section>
@@ -34,7 +38,7 @@ export default function Closing() {
         <h2 className="mb-6 text-2xl font-bold">11. 확인한 것과 확인하지 못한 것</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            본문의 계산(4절)은 설명을 위해 만든 가정이고 측정값이 아닙니다. 아래 자료는 모두 2026-12-25에 열어 확인했고, 이 서버에는 RDMA 장비가 없어 명령은 하나도 실행하지 않았습니다.
+            4절의 계산은 설명을 위해 만든 가정이지 측정값이 아니다. 아래 자료는 모두 2026-12-25에 열어 확인했고, 이 서버에는 RDMA 장비가 없어 명령은 하나도 실행하지 않았다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -50,10 +54,10 @@ export default function Closing() {
         <div className="my-6 rounded-lg border border-dashed border-border p-4">
           <p className="text-base font-bold">확인하지 못한 것</p>
           <ul className="mt-2 space-y-2 pl-5 text-base leading-7">
-            <li className="list-disc">NVMe 규격 원문(도어벨 레지스터 배치)은 열지 않았고 리눅스 드라이버 소스만 읽었습니다.</li>
-            <li className="list-disc">DPDK·SPDK의 사용자 공간 드라이버와 GPU 명령 제출 문서는 열지 못해 비교에서 뺐습니다(DPDK 안내 주소가 열리지 않았습니다).</li>
-            <li className="list-disc">즉시 값을 싣는 쓰기 변종이 수신 큐의 칸을 쓰는지, 완료를 알림으로 받는 호출의 세부, 칸 안의 바이트 배치는 확인하지 못했습니다.</li>
-            <li className="list-disc">초인종 횟수와 BlueFlame 경로는 mlx5 한 공급자의 코드를 읽은 것이고 다른 공급자는 읽지 않았습니다. IBTA 사양 원문도 열지 않았습니다.</li>
+            <li className="list-disc">NVMe 규격 원문(도어벨 레지스터 배치)은 열지 않고 리눅스 드라이버 소스만 읽었다.</li>
+            <li className="list-disc">DPDK·SPDK의 사용자 공간 드라이버와 GPU 명령 제출 문서는 열지 못해 비교에서 뺐다(DPDK 안내 주소가 열리지 않았다).</li>
+            <li className="list-disc">즉시 값을 싣는 쓰기 변종이 수신 큐의 칸을 쓰는지, 완료를 알림으로 받는 호출의 세부, 칸 안의 바이트 배치는 확인하지 못했다.</li>
+            <li className="list-disc">초인종 횟수와 BlueFlame 경로는 mlx5 한 공급자의 코드를 읽은 것이고 다른 공급자는 읽지 않았다. IBTA 사양 원문도 열지 않았다.</li>
           </ul>
         </div>
       </section>
@@ -62,13 +66,13 @@ export default function Closing() {
         <h2 className="mb-6 text-2xl font-bold">12. 조건을 바꾸면 어떻게 될까</h2>
         <div className={PROSE}>
           <p className="leading-7">
-            요청 1,000건을 32건씩 묶어 넘기면 초인종은 몇 번일까요? (답: ⌈1,000 ÷ 32⌉ = 32번입니다. 31번 × 32건 = 992건에 8건이 1번 더 붙습니다, 4절)
+            요청 1,000건을 32건씩 묶어 넘기면 초인종은 몇 번일까? (답: ⌈1,000 ÷ 32⌉ = 32번이다. 31번 × 32건 = 992건에, 남은 8건이 1번 더 붙는다. 4절)
           </p>
           <p className="leading-7">
-            등록이 200µs일 때 요청 4KiB(선 위 약 0.33µs)를 매번 새로 등록하면 몇 배 느려질까요? (답: (200 + 0.33) ÷ 0.33 ≈ 610배, 4절)
+            등록이 200µs일 때 4KiB 요청(선 위 약 0.33µs)을 매번 새로 등록하면 몇 배 느려질까? (답: (200 + 0.33) ÷ 0.33 ≈ 610배. 4절)
           </p>
           <p className="leading-7">
-            상대 프로세스가 마지막 바이트를 들여다보다가 바뀌면 다 왔다고 판단하는 코드를 RELAXED_ORDERING 영역에 쓰면 왜 위험할까요? (답: 한 메시지 안의 쓰기 순서가 보장되지 않아 마지막 바이트가 먼저 바뀔 수 있기 때문, 5절)
+            RELAXED_ORDERING 영역에서 상대 프로세스가 마지막 바이트를 들여다보다가 바뀌면 다 왔다고 판단하는 코드는 왜 위험할까? (답: 한 메시지 안의 쓰기 순서가 보장되지 않아 마지막 바이트가 먼저 바뀔 수 있기 때문이다. 5절)
           </p>
         </div>
       </section>

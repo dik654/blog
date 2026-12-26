@@ -99,8 +99,8 @@ export default function Ethernet() {
           question="Leaf에 host-facing bandwidth가 많아도 uplink가 부족한 상태를 어떻게 수치로 나타내는가?"
           idea={
             <p>
-              동시에 fabric을 향할 수 있는 host port 용량을 모두 더해 현재 살아 있는 uplink 용량의 합으로 나눕니다. 정상 상태와 한 uplink가 빠진 실패 상태를
-              따로 계산해야 장애 순간의 병목을 볼 수 있습니다.
+              동시에 fabric으로 향할 수 있는 host port 용량을 모두 더한 뒤, 지금 살아 있는 uplink 용량의 합으로 나눈다. 장애 순간의 병목은 정상 상태와
+              uplink 하나가 빠진 상태를 따로 계산해야 드러난다.
             </p>
           }
           formula={String.raw`\rho_{\mathrm{os}}=\frac{\sum_i C_{\mathrm{host},i}}{\sum_{j\in A}C_{\mathrm{uplink},j}}`}
@@ -115,17 +115,17 @@ export default function Ethernet() {
             { expression: String.raw`C_{\mathrm{demand}}/C_{\mathrm{alive}}`, annotation: ["동시 요구량을 살아 있는 공급량으로 나눠", "1 초과인지로 oversubscription을 읽음"] },
           ]}
           terms={[
-            { symbol: "C_{\\mathrm{host},i}", name: "host-facing capacity", description: "Leaf에 연결된 i번째 endpoint link의 단방향 line capacity입니다." },
-            { symbol: "A", name: "active uplink set", description: "현재 실제로 forwarding할 수 있는 uplink들의 집합입니다." },
-            { symbol: "C_{\\mathrm{uplink},j}", name: "uplink capacity", description: "j번째 활성 uplink의 단방향 capacity입니다." },
-            { symbol: "\\rho_{\\mathrm{os}}", name: "oversubscription ratio", description: "1보다 크면 모든 host가 동시에 최대 속도로 fabric을 사용할 수 없습니다." },
+            { symbol: "C_{\\mathrm{host},i}", name: "host-facing capacity", description: "Leaf에 연결된 i번째 endpoint link의 단방향 line capacity다." },
+            { symbol: "A", name: "active uplink set", description: "지금 실제로 forwarding할 수 있는 uplink들의 집합이다." },
+            { symbol: "C_{\\mathrm{uplink},j}", name: "uplink capacity", description: "j번째 활성 uplink의 단방향 capacity다." },
+            { symbol: "\\rho_{\\mathrm{os}}", name: "oversubscription ratio", description: "1보다 크면 모든 host가 한꺼번에 최대 속도로 fabric을 쓸 수는 없다." },
           ]}
           assumptions={[
-            "모든 capacity는 같은 방향·같은 bit/s 단위입니다.",
-            "ECMP가 path를 완전히 균등하게 쓰는 이상적 aggregate를 먼저 계산합니다.",
-            "실제 승인은 traffic matrix·hash imbalance·queue·failure state를 별도로 측정합니다.",
+            "모든 capacity는 같은 방향, 같은 bit/s 단위다.",
+            "ECMP가 path를 완전히 고르게 쓰는 이상적 aggregate부터 계산한다.",
+            "실제 승인에는 traffic matrix·hash imbalance·queue·failure state를 따로 잰 값이 필요하다.",
           ]}
-          interpretation="ρ=2라면 최악의 동시 전송에서 host가 요구할 수 있는 용량이 uplink의 두 배입니다. 다만 실제 workload가 절반만 fabric을 향하면 곧바로 50% 성능이라는 뜻은 아닙니다."
+          interpretation="ρ=2라면 최악의 동시 전송에서 host가 요구할 수 있는 용량이 uplink의 두 배다. 그렇다고 실제 workload의 절반만 fabric으로 향할 때 곧바로 성능이 50%가 된다는 뜻은 아니다."
         />
 
         <h3 className="text-xl font-semibold mt-8 mb-3">
@@ -156,19 +156,18 @@ export default function Ethernet() {
           citeKey={3}
           href="https://www.ieee802.org/3/archive.html"
         >
-          10·25·40·50·100·200·400 Gb/s가 서로 다른 PHY·media amendment로
-          발전했음을 보여 주어 speed와 물리 규격을 함께 확인해야 하는 근거를
-          제공한다.
+          10·25·40·50·100·200·400 Gb/s는 서로 다른 PHY·media amendment를 거쳐
+          나왔다. speed와 물리 규격을 함께 확인해야 하는 근거다.
         </CitationBlock>
         <CitationBlock
           source="IEEE P802.3dj — 200G·400G·800G·1.6T Ethernet Task Force"
           citeKey={4}
           href="https://www.ieee802.org/3/dj/index.html"
         >
-          800Gb/s Ethernet 자체는 IEEE 802.3df-2024로 승인됐습니다. 반면
-          2026-11-02 현재 P802.3dj의 1.6Tb/s 등을 포함한 후속 PHY·media 작업은
-          task force 단계이므로 rate 이름만 보고 모든 reach·lane 조합이 표준화됐다고
-          가정하지 않습니다.
+          800Gb/s Ethernet 자체는 IEEE 802.3df-2024로 승인됐다. 반면 P802.3dj의
+          1.6Tb/s 등을 포함한 후속 PHY·media 작업은 2026-11-02 현재 task force
+          단계이므로, rate 이름만 보고 모든 reach·lane 조합이 표준화됐다고
+          가정하지 않는다.
         </CitationBlock>
       </div>
     </section>

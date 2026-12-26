@@ -17,14 +17,14 @@ const C = {
 
 const SCENES = [
   {
-    label: "RDHx: 물은 rack 뒤 door에서 만납니다",
+    label: "RDHx: 물은 rack 뒤 door에서 만난다",
     summary: "칩 → 공기 → rear door → 물",
-    note: "서버 안은 여전히 공랭입니다. fan이 칩의 열을 공기로 실어 내보내고, 뒤쪽 door의 coil이 그 배기 공기에서 물로 열을 넘깁니다. 같은 guide가 자체 fan 없는 passive door를 B300에 권장하지 않으므로 door는 active 방식으로 봅니다.",
+    note: "서버 안은 여전히 공랭이다. fan이 칩의 열을 공기에 실어 내보내면 뒤쪽 door의 coil이 그 배기 공기에서 물로 열을 넘긴다. 같은 guide가 자체 fan 없는 passive door를 B300에 권장하지 않으니 door는 active 방식으로 본다.",
   },
   {
-    label: "DLC: 물이 서버 안 칩까지 들어갑니다",
+    label: "DLC: 물이 서버 안 칩까지 들어간다",
     summary: "칩 → cold plate → 냉각수 → CDU",
-    note: "cold plate(부품에 맞붙인 냉각 판)가 GPU·CPU에 붙어 열을 서버 안에서 냉각수로 직접 받습니다. 데워진 냉각수는 CDU(냉각수 분배 장치, 6절)에서 facility water로 열을 넘깁니다. 배관이 서버 경계를 넘어 들어오는 만큼 누수 경계와 서비스 절차가 RDHx와 다릅니다.",
+    note: "cold plate(부품에 맞붙인 냉각 판)가 GPU·CPU에 붙어 서버 안에서 열을 냉각수로 바로 받고, 데워진 냉각수는 CDU(냉각수 분배 장치, 6절)에서 facility water에 열을 넘긴다. 배관이 서버 경계를 넘어 들어오는 만큼 누수 경계와 서비스 절차가 RDHx와 다르다.",
   },
 ] as const;
 
@@ -48,8 +48,8 @@ export default function CoolingBoundaryViz() {
   return (
     <SceneShell
       eyebrow="물이 열을 받는 지점"
-      title="RDHx와 DLC는 물이 서버 경계 안으로 들어가는지가 다릅니다"
-      description="RDHx는 후면 도어 열교환기, DLC는 직접 액체 냉각입니다. rack 옆에서 본 단면 그림입니다. 굵은 사각형이 서버 한 대의 경계이고, 주황 점이 물이 처음 열을 받는 자리입니다. 크기와 위치는 개념을 보이기 위한 그림이며 실제 장비 배치가 아닙니다(가정)."
+      title="RDHx와 DLC를 가르는 것은 물이 서버 경계를 넘느냐다"
+      description="RDHx는 후면 도어 열교환기, DLC는 직접 액체 냉각이고 그림은 rack 옆에서 본 단면이다. 굵은 사각형이 서버 한 대의 경계, 주황 점이 물이 처음 열을 받는 자리다. 크기와 위치는 개념을 보이려는 것일 뿐 실제 장비 배치가 아니다(가정)."
       ariaLabel="RDHx와 DLC에서 물이 열을 받는 위치 비교 단면도"
       scenes={SCENES}
       render={(active) => {

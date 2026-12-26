@@ -46,7 +46,7 @@ const SCENES = [
     edges: ["sw1-A", "sw1-B"],
     nodes: ["sw1"],
     socket: false,
-    note: "두 GPU가 같은 switch(SW 2) 아래 있습니다. Peer transaction이 그 switch에서 전달될 수 있어 CPU 쪽으로 올라가지 않아도 됩니다.",
+    note: "두 GPU가 같은 switch(SW 2) 아래에 있다. Peer transaction이 그 switch에서 전달될 수 있어 CPU 쪽까지 올라가지 않아도 된다.",
   },
   {
     label: "PXB · 여러 PCIe switch",
@@ -55,7 +55,7 @@ const SCENES = [
     edges: ["sw1-A", "top-sw1", "top-sw2", "sw2-C"],
     nodes: ["sw1", "swTop", "sw2"],
     socket: false,
-    note: "SW 2 → SW 1 → SW 3처럼 switch를 여러 개 지나지만 CPU의 host bridge까지는 가지 않는 경로입니다.",
+    note: "SW 2 → SW 1 → SW 3처럼 switch를 여러 개 지나지만 CPU의 host bridge까지는 가지 않는 경로다.",
   },
   {
     label: "PHB · PCIe host bridge",
@@ -64,7 +64,7 @@ const SCENES = [
     edges: ["sw1-A", "top-sw1", "c0-top", "c0-sw3", "sw3-D"],
     nodes: ["sw1", "swTop", "cpu0", "sw3"],
     socket: false,
-    note: "공통 switch가 없어 CPU 0의 한 host bridge(CPU 쪽 PCIe 출입구, root complex)를 거쳐 내려갑니다. Platform에 따라 이런 peer access가 제한될 수도 있습니다.",
+    note: "공통 switch가 없어 CPU 0의 한 host bridge(CPU 쪽 PCIe 출입구, root complex)를 거쳐 내려간다. Platform에 따라서는 이런 peer access가 제한될 수도 있다.",
   },
   {
     label: "SYS · CPU 사이 연결",
@@ -73,7 +73,7 @@ const SCENES = [
     edges: ["sw1-A", "top-sw1", "c0-top", "c1-sw4", "sw4-E"],
     nodes: ["sw1", "swTop", "cpu0", "cpu1", "sw4"],
     socket: true,
-    note: "GPU E는 다른 CPU(다른 NUMA node) 아래 있습니다. 두 CPU 사이 연결까지 건너야 하고, platform에 따라 peer access가 제한될 수도 있습니다.",
+    note: "GPU E는 다른 CPU(다른 NUMA node) 아래에 있어 두 CPU 사이 연결까지 건너야 한다. Platform에 따라 peer access가 제한될 수도 있다.",
   },
 ] as const;
 
@@ -90,8 +90,8 @@ export default function PcieTopologyPathViz() {
   return (
     <SceneShell
       eyebrow="topo -m 표기를 배치도에서"
-      title="같은 x16이라도 두 GPU 사이에 무엇이 끼느냐에 따라 표기가 달라집니다"
-      description="SW는 PCIe switch입니다. 배치는 설명을 위한 가정이고, 파란 선이 GPU A에서 상대 GPU까지 지나는 경로입니다. 이 표기는 거리표이며 bandwidth 측정값이 아닙니다."
+      title="같은 x16이라도 두 GPU 사이에 낀 것에 따라 표기가 다르다"
+      description="SW는 PCIe switch다. 배치는 설명을 위한 가정이고, 파란 선이 GPU A에서 상대 GPU까지 지나는 경로다. 이 표기는 거리표이며 bandwidth 측정값이 아니다."
       ariaLabel="PIX, PXB, PHB, SYS 네 표기가 PCIe 배치도에서 어떤 경로에 해당하는지 보여 주는 그림"
       scenes={SCENES}
       render={(active) => {

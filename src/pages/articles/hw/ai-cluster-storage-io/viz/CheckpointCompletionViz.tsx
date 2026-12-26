@@ -14,36 +14,36 @@ const MILESTONES = ["계산 재개", "모든 rank shard", "세대 목록 공개"
 
 const SCENES = [
   {
-    label: "계산은 먼저 다시 시작합니다",
+    label: "계산이 먼저 다시 돈다",
     summary: "화면의 최신 세대 ≠ 복구 가능",
     reached: 1,
     filled: 40,
     lost: false,
-    note: "계산이 다시 시작되고 화면에 최신 세대가 보여도 rank별 shard는 아직 쓰이는 중입니다(채운 칸 수는 가정). 이 시각을 저장 완료로 기록하면 처음 사건처럼 됩니다.",
+    note: "계산이 다시 시작되고 화면에 최신 세대가 보여도 rank별 shard는 아직 쓰이는 중이다(채운 칸 수는 가정). 이 시각을 저장 완료로 적으면 처음 사건을 되풀이하게 된다.",
   },
   {
-    label: "저장 중 node 하나가 사라지면",
+    label: "저장 중에 node 하나가 사라지면",
     summary: "8개 shard 없음 → 목록 미공개",
     reached: 1,
     filled: 104,
     lost: true,
-    note: "Node 하나에는 rank 8개의 shard가 있습니다. 그 칸들이 끝나지 못하면 전체 세대를 가리키는 목록을 공개할 수 없고, restart는 이 세대를 쓸 수 없습니다. 직전 complete 세대를 유지해야 하는 이유입니다.",
+    note: "node 하나에는 rank 8개의 shard가 있다. 그 칸들이 끝나지 못하면 전체 세대를 가리키는 목록을 공개할 수 없고 restart도 이 세대를 쓰지 못한다. 직전 complete 세대를 남겨 둬야 하는 이유다.",
   },
   {
-    label: "128개가 모두 쓰여야 다음 단계",
+    label: "128개가 다 쓰여야 다음으로",
     summary: "shard 128/128 → 목록 공개",
     reached: 3,
     filled: 128,
     lost: false,
-    note: "모든 rank의 shard가 성공한 뒤에만 전체 세대를 가리키는 목록을 공개합니다. 그전에는 이 세대를 restart 후보로 보이지 않게 둡니다.",
+    note: "전체 세대를 가리키는 목록은 모든 rank의 shard가 성공한 뒤에야 공개한다. 그전까지 이 세대는 restart 후보로 보이지 않아야 한다.",
   },
   {
-    label: "restart가 실제로 읽어야 완료",
+    label: "restart가 읽어야 완료",
     summary: "복구 가능한 저장 완료",
     reached: 4,
     filled: 128,
     lost: false,
-    note: "마지막으로 restart가 그 세대를 실제로 읽어야 복구 가능한 완료입니다. 그래서 ‘계산 재개 시각’과 ‘복구 가능한 저장이 끝난 시각’을 따로 기록합니다.",
+    note: "restart가 그 세대를 실제로 읽어야 비로소 복구할 수 있는 완료다. ‘계산 재개 시각’과 ‘복구 가능한 저장이 끝난 시각’은 그래서 따로 적는다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function CheckpointCompletionViz() {
   return (
     <SceneShell
       eyebrow="checkpoint의 완료 조건"
-      title="계산이 다시 돌아도 checkpoint 세대는 아직 미완성일 수 있습니다"
-      description="Checkpoint는 학습 상태를 나중에 다시 시작할 수 있게 저장한 한 세대이고, shard는 rank(process) 하나가 쓰는 조각입니다. 칸 하나가 shard 하나, 한 줄 8칸이 node 하나입니다(16 node × 8 rank)."
+      title="계산이 다시 돌아도 checkpoint 세대는 아직 미완성일 수 있다"
+      description="Checkpoint는 나중에 다시 시작할 수 있도록 학습 상태를 저장한 한 세대이고, shard는 rank(process) 하나가 쓰는 조각이다. 칸 하나가 shard 하나, 한 줄 8칸이 node 하나다(16 node × 8 rank)."
       ariaLabel="checkpoint 한 세대가 계산 재개, shard 128개, 목록 공개, restart 확인을 거쳐 완료되는 순서"
       scenes={SCENES}
       render={(active) => {

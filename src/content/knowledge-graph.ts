@@ -4284,7 +4284,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Network workload · traffic matrix",
     definition:
-      "Source·destination endpoint, message size, direction, concurrency, burst와 phase를 함께 기록해 어떤 path에 얼마의 traffic이 겹치는지 나타내는 network workload 계약입니다.",
+      "Source·destination endpoint, message size, direction, concurrency, burst와 phase를 함께 기록해 어떤 path에 얼마의 traffic이 겹치는지 나타내는 network workload 계약이다.",
     canonicalHref: "/cs/gpu/hw-network#workload-contract",
   },
   "line-rate-goodput-boundary": {
@@ -4293,7 +4293,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Line rate · payload goodput boundary",
     definition:
-      "Port가 wire에서 광고하는 bit/s와 실제 완료한 application payload byte를 wall-clock time으로 나눈 goodput을 단위·방향·aggregation 경계와 함께 구분한 측정 계약입니다.",
+      "Port가 wire에서 광고하는 bit/s와, 실제 완료한 application payload byte를 wall-clock time으로 나눈 goodput을 단위·방향·aggregation 경계와 함께 구분한 측정 계약이다.",
     canonicalHref: "/cs/gpu/hw-network#goodput-boundary",
   },
   "ethernet-link-compatibility-chain": {
@@ -4302,7 +4302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethernet link compatibility chain",
     definition:
-      "양 끝의 MAC rate·electrical lane grouping·PHY encoding·FEC·module·media·breakout mapping이 모두 호환돼야 하나의 link가 성립한다는 계층 계약입니다.",
+      "양 끝의 MAC rate·electrical lane grouping·PHY encoding·FEC·module·media·breakout mapping이 모두 호환돼야 link 하나가 성립한다는 계층 계약이다.",
     canonicalHref: "/cs/gpu/hw-network#ethernet-link-contract",
   },
   "fabric-oversubscription-failure-state": {
@@ -4311,7 +4311,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fabric oversubscription · failure state",
     definition:
-      "Host-facing aggregate capacity를 현재 살아 있는 uplink aggregate capacity로 나누고 정상·link-loss 상태를 분리해 fabric의 동시 전송 상한을 검산하는 비율입니다.",
+      "Host-facing aggregate capacity를 지금 살아 있는 uplink aggregate capacity로 나누되 정상과 link-loss 상태를 분리해 fabric의 동시 전송 상한을 검산하는 비율이다.",
     canonicalHref: "/cs/gpu/hw-network#fabric-oversubscription",
   },
   "rdma-control-data-path": {
@@ -4320,7 +4320,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RDMA control path · data path",
     definition:
-      "Memory 등록·queue pair·work request·completion·recovery의 host control과 등록된 memory 사이 payload를 NIC DMA로 옮기는 data movement를 구분한 실행 경계입니다.",
+      "Memory 등록·queue pair·work request·completion·recovery를 다루는 host control과, 등록된 memory 사이에서 payload를 NIC DMA로 옮기는 data movement를 구분한 실행 경계다.",
     canonicalHref: "/cs/gpu/rdma-roce#rdma-control-data-path",
   },
   "rdma-memory-registration-capability": {
@@ -4329,7 +4329,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RDMA memory registration capability",
     definition:
-      "NIC가 DMA할 virtual-memory range를 고정하고 local/remote access key와 lifetime을 부여해 허용된 queue operation만 해당 memory에 접근하게 하는 capability 계약입니다.",
+      "NIC가 DMA할 virtual-memory range를 고정하고 local/remote access key와 lifetime을 부여해, 허용된 queue operation만 해당 memory에 접근하게 하는 capability 계약이다.",
     canonicalHref: "/cs/gpu/rdma-roce#rdma-memory-registration",
   },
   "roce-v2-gid-routing": {
@@ -4338,7 +4338,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RoCE v2 GID · QP route selection",
     definition:
-      "IP address·netdev·RoCE version에 대응하는 GID table entry에서 source GID index를 고르고 remote address vector와 함께 QP의 routable path를 정하는 선택 과정입니다.",
+      "IP address·netdev·RoCE version에 대응하는 GID table entry에서 source GID index를 고르고, remote address vector와 함께 QP의 routable path를 정하는 선택 과정이다.",
     canonicalHref: "/cs/gpu/rdma-roce#roce-gid-routing",
   },
   "gpudirect-rdma-topology": {
@@ -4347,7 +4347,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPUDirect RDMA topology boundary",
     definition:
-      "GPU memory와 NIC가 host bounce buffer 없이 DMA할 수 있는지 PCIe root complex·switch·IOMMU/ACS·BAR·driver와 GPU–HCA affinity까지 포함해 판단하는 platform 경계입니다.",
+      "GPU memory와 NIC가 host bounce buffer 없이 DMA할 수 있는지를 PCIe root complex·switch·IOMMU/ACS·BAR·driver와 GPU–HCA affinity까지 넣어 판단하는 platform 경계다.",
     canonicalHref: "/cs/gpu/rdma-roce#gpudirect-topology",
   },
   "collective-rank-semantics": {
@@ -4356,7 +4356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Collective rank semantics",
     definition:
-      "같은 communicator의 rank들이 동일 count·datatype의 collective에 함께 참여하고 rank placement와 operation 종류가 data movement와 결과 배치를 결정하는 계약입니다.",
+      "같은 communicator의 rank들이 동일 count·datatype의 collective에 함께 참여하고 rank placement와 operation 종류가 data movement와 결과 배치를 결정하는 계약이다.",
     canonicalHref: "/cs/gpu/gpu-collective-network#collective-rank-semantics",
   },
   "nccl-algbw-busbw-boundary": {
@@ -4365,7 +4365,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "NCCL algbw · busbw boundary",
     definition:
-      "Collective input size를 완료 시간으로 나눈 algbw와, nccl-tests가 flat point-to-point transfer accounting으로 operation·rank 수에 맞춰 보정한 busbw를 구분하는 측정 계약입니다.",
+      "Collective input size를 완료 시간으로 나눈 algbw와, nccl-tests가 flat point-to-point transfer accounting으로 operation·rank 수에 맞춰 보정한 busbw를 구분하는 측정 계약이다.",
     canonicalHref: "/cs/gpu/gpu-collective-network#nccl-bandwidth-boundary",
   },
   "b300-port-split-identity": { id: "b300-port-split-identity", kind: "concept", domain: "computer-science", label: "B300 물리 포트와 논리 endpoint identity", definition: "800G 물리 OSFP 하나를 split한 두 400GbE PF·netdev·RDMA endpoint와 현재 host의 PCI identity를 같은 라벨 아래 추적하는 계약입니다.", canonicalHref: "/cs/gpu/b300-switchless-network#ports" },
@@ -12212,7 +12212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "PCIe transaction bandwidth · latency boundary",
     definition:
-      "Lane GT/s·negotiated width·encoding efficiency로 한 방향 raw byte/s 상한을 계산하고 TLP overhead·DMA setup·switch contention이 포함된 payload goodput과 small-transfer latency를 분리하는 경계입니다.",
+      "Lane GT/s·negotiated width·encoding efficiency로 한 방향 raw byte/s 상한을 계산하고, 이를 TLP overhead·DMA setup·switch contention이 들어간 payload goodput과 small-transfer latency에서 분리하는 경계다.",
     canonicalHref:
       "/cs/gpu/gpu-interconnects#pcie-transaction-bandwidth-latency",
   },
@@ -12221,7 +12221,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "PCIe topology · peer path",
     definition:
-      "GPU·NIC pair가 공유하는 switch·root complex·NUMA socket과 ACS/IOMMU policy를 기록해 direct P2P 또는 host/inter-socket 우회 경로와 capability를 판정하는 topology 계약입니다.",
+      "GPU·NIC pair가 공유하는 switch·root complex·NUMA socket과 ACS/IOMMU policy를 기록해, direct P2P인지 host/inter-socket 우회 경로인지와 capability를 판정하는 topology 계약이다.",
     canonicalHref: "/cs/gpu/gpu-interconnects#pcie-topology-peer-path",
   },
   "nvlink-device-fabric-boundary": {
@@ -12229,7 +12229,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "NVLink device-fabric boundary",
     definition:
-      "지원 GPU pair의 NVLink lane·NVSwitch path와 peer-access를 node-local device interconnect로 한정하고, node 밖 GPU–HCA PCIe·GPUDirect·network path와 분리하는 경계입니다.",
+      "지원 GPU pair의 NVLink lane·NVSwitch path와 peer-access를 node-local device interconnect로 한정하고, node 밖 GPU–HCA PCIe·GPUDirect·network path와는 분리하는 경계다.",
     canonicalHref: "/cs/gpu/gpu-interconnects#nvlink-device-fabric-boundary",
   },
   "reth-config-precedence-provenance": {
@@ -19273,7 +19273,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server input power · heat balance",
     definition:
-      "Nameplate·component TDP와 measured wall power를 구분하고 장시간 평균 server input W가 거의 같은 room heat W가 되는 energy boundary입니다.",
+      "Nameplate·component TDP와 measured wall power를 구분하고, 장시간 평균 server input W가 거의 같은 room heat W가 되는 energy boundary다.",
     canonicalHref: "/cs/gpu/hw-power-cooling#power-heat",
   },
   "rack-electrical-redundancy-envelope": {
@@ -19282,7 +19282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Rack electrical redundancy envelope",
     definition:
-      "A/B upstream failure domain을 확인하고 한 feed 상실 뒤 남은 breaker·PDU·UPS·PSU capacity에서 rack p95 부하와 transient를 견디는지 계산하는 방법입니다.",
+      "A/B upstream failure domain을 확인하고, 한 feed를 잃은 뒤 남은 breaker·PDU·UPS·PSU capacity에서 rack p95 부하와 transient를 견디는지 계산하는 방법이다.",
     canonicalHref: "/cs/gpu/hw-power-cooling#rack-power",
   },
   "cooling-thermal-resistance-airflow-path": {
@@ -19291,7 +19291,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cooling heat · airflow path",
     definition:
-      "Chip junction에서 heatsink/cold plate·air/coolant·facility rejection까지 heat flow와 온도·유량·실패 경계를 이어 막힌 구간을 찾는 냉각 계약입니다.",
+      "Chip junction에서 heatsink/cold plate·air/coolant·facility rejection까지 heat flow와 온도·유량·실패 경계를 이어 막힌 구간을 찾는 냉각 계약이다.",
     canonicalHref: "/cs/gpu/hw-power-cooling#cooling-path",
   },
   "power-cooling-release-gate": {
@@ -19300,7 +19300,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Power · cooling release gate",
     definition:
-      "Wall power·temperature·clock/throttle·valid work를 동기화하고 feed/PSU/fan/pump loss와 alarm·rollback을 재생해 rack population을 채택하는 절차입니다.",
+      "Wall power·temperature·clock/throttle·valid work를 동기화하고, feed/PSU/fan/pump loss와 alarm·rollback을 재생해 rack population을 채택하는 절차다.",
     canonicalHref: "/cs/gpu/hw-power-cooling#release-gate",
   },
   "avalanche-random-subsample-poll": {
@@ -23765,7 +23765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "TP Degree",
     ],
     definition:
-      "한 layer 의 weight 행렬을 TP degree 개 GPU 가 조각으로 나눠 갖되, 첫 GEMM 은 열(column)로 잘라 GeLU 를 로컬로 적용하고 둘째 GEMM 은 행(row)으로 잘라 부분합을 만든 뒤 all-reduce 한 번으로 합치는 Megatron-LM 방식의 분할입니다.",
+      "한 layer 의 weight 행렬을 TP degree 개 GPU 가 조각으로 나눠 갖는 Megatron-LM 방식의 분할이다. 첫 GEMM 은 열(column)로 잘라 GeLU 를 로컬로 적용하고, 둘째 GEMM 은 행(row)으로 잘라 부분합을 만든 뒤 all-reduce 한 번으로 합친다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#tensor-parallel",
   },
@@ -23776,7 +23776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TP all-reduce per layer · communication overhead",
     aliases: ["TP Communication Overhead"],
     definition:
-      "tensor parallel 이 transformer layer 마다 attention 뒤와 MLP 뒤 두 번 보내는 all-reduce 의 시간 2(α + 2(p−1)/p · T·h·b / B) 로, degree 를 올려도 layer 수 × 2 × α 는 남아 decode 에서 TPOT 의 고정 비율이 되는 통신 비용입니다.",
+      "tensor parallel 이 transformer layer 마다 attention 뒤와 MLP 뒤 두 번 보내는 all-reduce 의 시간 2(α + 2(p−1)/p · T·h·b / B) 다. degree 를 올려도 layer 수 × 2 × α 는 남아, decode 에서 TPOT 의 고정 비율이 되는 통신 비용이다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#tensor-parallel",
   },
@@ -23795,7 +23795,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "AllGather",
     ],
     definition:
-      "모든 rank 가 같은 크기 buffer 로 동시에 참여하는 collective 중 원소별 합을 모두에 놓는 all-reduce, 그 합을 rank 별 조각으로 나눠 주는 reduce-scatter, 조각을 모아 모두에 돌려주는 all-gather 이며, reduce-scatter 뒤 all-gather 가 all-reduce 와 같다는 등식이 parallel 추론의 통신 재배치 근거입니다.",
+      "모든 rank 가 같은 크기 buffer 로 동시에 참여하는 collective 가운데 원소별 합을 모두에 놓는 all-reduce, 그 합을 rank 별 조각으로 나눠 주는 reduce-scatter, 조각을 모아 모두에 돌려주는 all-gather 다. reduce-scatter 뒤 all-gather 가 all-reduce 와 같다는 등식이 parallel 추론의 통신 재배치 근거다.",
     canonicalHref: "/cs/ai/tensor-and-pipeline-parallel-inference#collectives",
   },
   "collective-alpha-beta-cost-model": {
@@ -23809,7 +23809,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Alpha-beta Model",
     ],
     definition:
-      "collective 한 번의 시간을 byte 와 무관한 고정 latency α 와 알고리즘 배수 × byte 를 link 대역폭 B 로 나눈 전송 시간의 합으로 보는 모델이며, n = αB 를 경계로 작은 message 는 latency 가, 큰 message 는 bandwidth 가 병목입니다.",
+      "collective 한 번의 시간을 byte 와 무관한 고정 latency α 와, 알고리즘 배수 × byte 를 link 대역폭 B 로 나눈 전송 시간의 합으로 보는 모델이다. n = αB 를 경계로 작은 message 는 latency 가, 큰 message 는 bandwidth 가 병목이다.",
     canonicalHref: "/cs/ai/tensor-and-pipeline-parallel-inference#collectives",
   },
   "model-pipeline-stage": {
@@ -23823,7 +23823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Pipeline Stage",
     ],
     definition:
-      "layer 열을 연속 구간으로 잘라 GPU 마다 한 구간을 맡기는 pipeline parallelism 에서 그 구간을 뜻하며, stage 경계에서 activation 을 point-to-point 로 한 번 넘기므로 layer 마다 통신하는 TP 보다 통신이 훨씬 적은 대신 stage 가 직렬로 의존합니다. GPU 실행 pipeline 의 stage 와는 다른 개념입니다.",
+      "layer 열을 연속 구간으로 잘라 GPU 마다 한 구간을 맡기는 pipeline parallelism 의 그 구간이다. stage 경계에서 activation 을 point-to-point 로 한 번 넘기므로 layer 마다 통신하는 TP 보다 통신이 훨씬 적은 대신 stage 가 직렬로 의존한다. GPU 실행 pipeline 의 stage 와는 다른 개념이다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#pipeline-parallel",
   },
@@ -23834,7 +23834,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pipeline parallel bubble · microbatch · latency penalty",
     aliases: ["Pipeline Bubble", "Microbatching", "PP Latency Penalty"],
     definition:
-      "batch 를 m 개 microbatch 로 잘라 p 개 stage 에 흘릴 때 pipeline 을 채우고 비우는 동안 GPU 가 노는 시간의 비율 (p−1)/(m+p−1) 과, decode 에서 한 token 이 모든 stage 를 직렬로 지나느라 microbatch 로도 숨길 수 없는 latency 증가를 함께 가리킵니다.",
+      "batch 를 m 개 microbatch 로 잘라 p 개 stage 에 흘릴 때 pipeline 을 채우고 비우는 동안 GPU 가 노는 시간의 비율 (p−1)/(m+p−1) 을 가리킨다. decode 에서 한 token 이 모든 stage 를 직렬로 지나느라 microbatch 로도 숨길 수 없는 latency 증가도 함께 가리킨다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#pipeline-parallel",
   },
@@ -23849,7 +23849,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "DP Throughput Scaling",
     ],
     definition:
-      "model 전체를 GPU 묶음마다 복제하고 요청을 replica 사이에 나누는 방식으로, inference 는 weight 가 바뀌지 않아 forward 중 통신이 없으므로 throughput 이 replica 수에 거의 비례하지만 weight 와 KV pool 을 replica 수만큼 다시 올려야 합니다.",
+      "model 전체를 GPU 묶음마다 복제하고 요청을 replica 사이에 나누는 방식이다. inference 는 weight 가 바뀌지 않아 forward 중 통신이 없으므로 throughput 이 replica 수에 거의 비례하지만, weight 와 KV pool 을 replica 수만큼 다시 올려야 한다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#data-parallel",
   },
@@ -23865,7 +23865,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Ring Attention",
     ],
     definition:
-      "TP 가 나누지 못하는 LayerNorm·dropout 구간을 token 축으로 나누고 all-reduce 를 reduce-scatter 와 all-gather 로 바꿔 통신 추가 없이 activation 을 줄이는 sequence parallelism 과, attention 자체를 token block 으로 나눠 KV block 을 ring 으로 돌리며 block 계산 시간이 전송 시간을 넘는 c ≥ F/B 조건에서 통신을 숨기는 context parallelism 입니다.",
+      "TP 가 나누지 못하는 LayerNorm·dropout 구간을 token 축으로 나누고 all-reduce 를 reduce-scatter 와 all-gather 로 바꿔 통신 추가 없이 activation 을 줄이는 것이 sequence parallelism 이다. context parallelism 은 attention 자체를 token block 으로 나눠 KV block 을 ring 으로 돌리며, block 계산 시간이 전송 시간을 넘는 c ≥ F/B 조건에서 통신을 숨긴다.",
     canonicalHref:
       "/cs/ai/tensor-and-pipeline-parallel-inference#sequence-context-parallel",
   },
@@ -24160,7 +24160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Device Mesh",
     ],
     definition:
-      "model 하나를 여러 GPU 에 올릴 때 TP·PP·DP 의 degree 를 각각 얼마로 두고 어느 GPU 묶음이 어느 축을 맡을지 정한 결과이며, 그 묶음을 축 이름이 붙은 격자로 그린 것이 mesh, 축을 둘 이상 동시에 쓰는 것이 hybrid parallelism 입니다.",
+      "model 하나를 여러 GPU에 올릴 때 TP·PP·DP의 degree를 각각 얼마로 두고 어느 GPU 묶음에 어느 축을 맡길지 정한 결과다. 그 묶음을 축 이름이 붙은 격자로 그린 것이 mesh, 축을 둘 이상 동시에 쓰는 것이 hybrid parallelism이다.",
     canonicalHref: "/cs/ai/parallelism-strategy-and-placement#strategy",
   },
   "node-boundary-fabric-tiers": {
@@ -24170,7 +24170,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Intra-node NVSwitch vs inter-node InfiniBand tiers",
     aliases: ["InfiniBand", "Inter-node Fabric", "NVSwitch Domain"],
     definition:
-      "node 안 GPU 8 장을 NVSwitch 가 GPU 당 900 GB/s 급으로 잇는 계층과, node 사이를 GPU 마다 붙은 InfiniBand adapter 가 방향당 50 GB/s 급 RDMA 로 잇는 계층을 구분해, 통신이 잦은 축은 앞 계층에 가두고 stage 경계와 replica 만 뒤 계층에 놓는 배치 기준입니다.",
+      "node 안 GPU 8장을 NVSwitch가 GPU당 900 GB/s 급으로 잇는 계층과, node 사이를 GPU마다 붙은 InfiniBand adapter가 방향당 50 GB/s 급 RDMA로 잇는 계층을 구분하는 배치 기준이다. 통신이 잦은 축은 앞 계층에 가두고, stage 경계와 replica만 뒤 계층에 놓는다.",
     canonicalHref: "/cs/ai/parallelism-strategy-and-placement#fabric-tiers",
   },
   "topology-aware-shard-placement": {
@@ -24180,7 +24180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Topology-aware shard placement",
     aliases: ["Shard Placement", "Topology-Aware Placement"],
     definition:
-      "mesh 의 각 좌표를 물리 GPU 에 대응시키는 shard placement 를 link 지도에 맞춰, layer 마다 통신하는 TP 그룹은 같은 NVSwitch 도메인의 연속 GPU 에 모으고 PP stage 와 DP replica 는 node 경계에 두어 느린 link 를 지나는 byte 를 최소화하는 방법입니다.",
+      "mesh의 각 좌표를 물리 GPU에 대응시키는 shard placement를 link 지도에 맞추는 방법이다. layer마다 통신하는 TP 그룹은 같은 NVSwitch 도메인의 연속 GPU에 모으고 PP stage와 DP replica는 node 경계에 두어, 느린 link를 지나는 byte를 최소화한다.",
     canonicalHref: "/cs/ai/parallelism-strategy-and-placement#placement",
   },
   "strong-weak-scaling-efficiency": {
@@ -24190,7 +24190,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Strong · weak scaling efficiency",
     aliases: ["Strong Scaling", "Weak Scaling", "Scaling Efficiency"],
     definition:
-      "GPU 를 N 배로 늘렸을 때 이상적인 N 배 이득 중 실제로 얻은 비율로, 문제를 고정하고 시간이 줄었는지 재는 strong scaling E = T(1)/(N·T(N)) 과 문제를 N 배로 키워 시간이 그대로인지 재는 weak scaling E = T(1,W)/T(N,NW) 를 구분하며, 추론에서 TP 는 strong, DP 는 weak scaling 의 축입니다.",
+      "GPU를 N배로 늘렸을 때 이상적인 N배 이득 가운데 실제로 얻은 비율이다. 문제를 고정하고 시간이 줄었는지 재는 strong scaling E = T(1)/(N·T(N))과 문제를 N배로 키워 시간이 그대로인지 재는 weak scaling E = T(1,W)/T(N,NW)를 구분하며, 추론에서 TP는 strong, DP는 weak scaling의 축이다.",
     canonicalHref: "/cs/ai/parallelism-strategy-and-placement#scaling",
   },
   "comm-to-compute-ratio-bottleneck": {
@@ -24203,7 +24203,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Distributed Inference Bottleneck",
     ],
     definition:
-      "한 step 의 통신 시간을 계산 시간으로 나눈 비율 R 이며, R 이 작으면 병목이 각 GPU 의 weight 읽기라 GPU 를 더 넣으면 빨라지지만 R 이 1 근처를 넘으면 병목이 link 로 옮겨 가 GPU 를 늘려도 token 당 시간이 줄지 않는 분산 추론의 판정 기준입니다.",
+      "한 step의 통신 시간을 계산 시간으로 나눈 비율 R이며, 분산 추론의 판정 기준이다. R이 작으면 병목이 각 GPU의 weight 읽기라 GPU를 더 넣으면 빨라지지만, R이 1 근처를 넘으면 병목이 link로 옮겨 가 GPU를 늘려도 token당 시간이 줄지 않는다.",
     canonicalHref:
       "/cs/ai/parallelism-strategy-and-placement#overlap-bottleneck",
   },
@@ -24214,7 +24214,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Communication–compute overlap",
     aliases: ["Communication-Compute Overlap", "Comm-Compute Overlap"],
     definition:
-      "의존성이 없는 통신과 계산을 다른 CUDA stream 에 올려 동시에 진행시켜 겹친 비율 o 만큼 통신 시간을 지우는 기법으로, 효율은 1/(1 + R(1−o)) 로 오르지만 α 가 지배하는 작은 message 는 chunk 로 잘라도 o 가 오르지 않습니다.",
+      "의존성이 없는 통신과 계산을 다른 CUDA stream에 올려 동시에 진행시켜, 겹친 비율 o만큼 통신 시간을 지우는 기법이다. 효율은 1/(1 + R(1−o))로 오르지만, α가 지배하는 작은 message는 chunk로 잘라도 o가 오르지 않는다.",
     canonicalHref:
       "/cs/ai/parallelism-strategy-and-placement#overlap-bottleneck",
   },
@@ -29558,7 +29558,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "가속기 냉각 방식의 경계",
     definition:
-      "후면 배기형 송풍, 개방형 축류, 직접 액체 냉각, 액침으로 나뉘는 냉각 방식이 각각 요구하는 섀시와 전산실 조건입니다. 방식 선택이 한 섀시에 몇 장을 넣을 수 있는지와 건물 설비 요구를 함께 정합니다.",
+      "후면 배기형 송풍, 개방형 축류, 직접 액체 냉각, 액침으로 나뉘는 냉각 방식이 각각 요구하는 섀시와 전산실 조건이다. 방식을 고르는 일은 한 섀시에 몇 장을 넣을 수 있는지와 건물 설비 요구를 함께 정한다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#cooling-type",
   },
   "chassis-airflow-direction-contract": {
@@ -29567,7 +29567,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "섀시 기류 방향 계약",
     definition:
-      "전산실의 찬 통로와 더운 통로 배치에 맞춰 장비가 앞에서 흡기하고 뒤로 배기해야 한다는 전제입니다. 방향이 다른 장비가 섞이면 그 장비가 더운 공기를 마시고 주변 장비의 흡기 온도까지 올립니다.",
+      "전산실의 찬 통로와 더운 통로 배치에 맞춰 장비가 앞에서 흡기하고 뒤로 배기해야 한다는 전제다. 방향이 다른 장비가 섞이면 그 장비가 더운 공기를 마시고 주변 장비의 흡기 온도까지 올린다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#airflow-direction",
   },
   "nameplate-versus-sustained-power": {
@@ -29576,7 +29576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "명판 전력과 지속 부하의 구분",
     definition:
-      "섀시에 적힌 최대 용량과 대표 워크로드에서 실제로 지속되는 소비 전력이 다른 값이며, 회로 사이징은 지속 부하에 여유율을 곱해 잡는다는 구분입니다. 가속기 서버는 두 값의 간격이 크고 전환이 빠릅니다.",
+      "섀시에 적힌 최대 용량과 대표 워크로드에서 실제로 지속되는 소비 전력은 다른 값이며, 회로 사이징은 지속 부하에 여유율을 곱해 잡는다는 구분이다. 가속기 서버는 두 값의 간격이 크고 전환이 빠르다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#power-sizing",
   },
   "feed-redundancy-capacity-rule": {
@@ -29585,7 +29585,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "급전 이중화의 용량 규칙",
     definition:
-      "이중 급전이 성립하려면 각 경로가 전체 부하를 혼자 감당할 수 있어야 한다는 요건입니다. 두 경로에 절반씩 나눠 설계하면 한쪽 상실 시 남은 경로가 두 배를 받아 차단됩니다.",
+      "이중 급전이 성립하려면 각 경로가 전체 부하를 혼자 감당할 수 있어야 한다는 요건이다. 두 경로에 절반씩 나눠 설계하면 한쪽을 잃을 때 남은 경로가 두 배를 받아 차단된다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#redundancy",
   },
   "rack-floor-load-check": {
@@ -29594,7 +29594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "랙 바닥 하중 이중 점검",
     definition:
-      "랙 총 무게를 바닥 투영 면적으로 나눈 면하중과 접지점 수로 나눈 점하중을 각각 구해 건물의 분포 하중·집중 하중 허용치와 비교하는 계산입니다. 둘 중 하나만 넘어도 그대로 들일 수 없습니다.",
+      "랙 총 무게를 바닥 투영 면적으로 나눈 면하중과 접지점 수로 나눈 점하중을 각각 구해 건물의 분포 하중·집중 하중 허용치와 비교하는 계산이다. 둘 중 하나만 넘어도 그대로 들일 수 없다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#floor-load",
   },
   "point-load-mitigation": {
@@ -29603,7 +29603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "점하중 완화 수단",
     definition:
-      "좁은 접지면에 힘이 집중되는 문제를 하중 분산판으로 접지 면적을 넓히거나 랙 간격을 띄우거나 보강 구역에 배치해 다루는 방법입니다. 분산판은 점하중만 완화하고 면하중은 그대로 남습니다.",
+      "좁은 접지면에 힘이 몰리는 문제를 하중 분산판으로 접지 면적을 넓히거나 랙 간격을 띄우거나 보강 구역에 배치해 다루는 방법이다. 분산판은 점하중만 완화하고 면하중은 그대로 남는다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#load-arithmetic",
   },
   "seismic-anchoring-requirement": {
@@ -29612,7 +29612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "내진 고정 요건",
     definition:
-      "높은 무게 중심이 수평 가속에서 만드는 회전력을 바닥 고정으로 받게 하는 요건이며, 랙 등급·고정 시공·장비 고정·케이블 여유가 함께 갖춰져야 성립합니다. 등급 표기는 지정된 고정 방식으로 시공했을 때의 값입니다.",
+      "높은 무게 중심이 수평 가속에서 만드는 회전력을 바닥 고정으로 받게 하는 요건으로, 랙 등급·고정 시공·장비 고정·케이블 여유가 함께 갖춰져야 성립한다. 등급 표기는 지정된 고정 방식으로 시공했을 때의 값이다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#seismic",
   },
   "defense-layer-cost-gradient": {
@@ -40780,7 +40780,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AI storage I/O budget",
     definition:
-      "Dataset read·checkpoint write·result·replication이 겹치는 시간창에서 byte·throughput·IOPS·metadata·client concurrency와 복구 시간을 계산하는 저장 경로 예산입니다.",
+      "Dataset read·checkpoint write·result·replication이 겹치는 시간창에서 byte·throughput·IOPS·metadata·client concurrency와 복구 시간을 계산하는 저장 경로 예산이다.",
     canonicalHref: "/cs/gpu/ai-cluster-storage-io#names",
   },
   "ai-storage-tier-commit-boundary": {
@@ -40789,7 +40789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AI storage tier · commit boundary",
     definition:
-      "공유 저장소·node-local NVMe cache·object/archive 계층에서 다시 만들 수 있는 data와 장애 뒤 반드시 남아야 하는 checkpoint·원본의 commit 위치를 구분하는 경계입니다.",
+      "공유 저장소·node-local NVMe cache·object/archive 계층에서 다시 만들 수 있는 data와 장애 뒤 반드시 남아야 하는 checkpoint·원본의 commit 위치를 구분하는 경계다.",
     canonicalHref: "/cs/gpu/ai-cluster-storage-io#names",
   },
   "storage-io-completion-path": {
@@ -40798,7 +40798,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage I/O completion path",
     definition:
-      "Application의 read·write가 page cache·VFS·filesystem·block queue 또는 remote protocol·storage service·device를 통과해 application-visible·durable·recoverable 완료에 도달하는 경로입니다.",
+      "Application의 read·write가 page cache·VFS·filesystem·block queue 또는 remote protocol·storage service·device를 통과해 application-visible·durable·recoverable 완료에 도달하는 경로다.",
     canonicalHref: "/cs/gpu/ai-cluster-storage-io#names",
   },
   "storage-degraded-recovery-acceptance": {
@@ -40807,7 +40807,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage degraded · recovery acceptance",
     definition:
-      "대표 workload를 정상·장애·rebuild 중에 계속 실행하며 latency·slowest client·reserve·무결성을 기록하고 마지막 complete checkpoint의 실제 restore로 채택을 닫는 절차입니다.",
+      "대표 workload를 정상·장애·rebuild 중에 계속 실행하며 latency·slowest client·reserve·무결성을 기록하고 마지막 complete checkpoint의 실제 restore로 채택을 닫는 절차다.",
     canonicalHref: "/cs/gpu/ai-cluster-storage-io#limits",
   },
   "b300-rack-power-thermal-budget": {
@@ -42659,7 +42659,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "포장 상태 반입 경로와 hold point",
     definition:
-      "포장된 장비가 하역장·보관 구역·문·회전 반경·승강기·이동 하중을 거쳐 최종 위치까지 통과하는지 확인하고, SLD·rack elevation·P&ID·반입 동선이 같은 revision으로 승인될 때까지 반입을 멈추는 절차입니다.",
+      "포장된 장비가 하역장·보관 구역·문·회전 반경·승강기·이동 하중을 거쳐 최종 위치까지 통과하는지 확인하고, SLD·rack elevation·P&ID·반입 동선이 같은 revision으로 승인될 때까지 반입을 멈추는 절차다.",
     canonicalHref: "/cs/gpu/datacenter-site-readiness#delivery-path",
   },
   "aggregate-vs-per-request-output-speed": {
@@ -48032,7 +48032,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 메모리의 세 이름: 가상 주소, 물리 주소, 버스 주소",
     aliases: ["Virtual physical bus address", "CPU virtual · CPU physical · bus address"],
     definition:
-      "같은 바이트를 프로세스는 가상 주소로, 메모리 칩은 물리 주소로, 장치는 버스에 싣는 버스 주소로 부릅니다. 변환은 가상에서 물리로는 CPU의 변환표가, 버스에서 물리로는 IOMMU나 호스트 브리지가 하고, 세 변환표는 서로 독립이라 값이 같다고 가정할 수 없습니다.",
+      "같은 바이트를 프로세스는 가상 주소로, 메모리 칩은 물리 주소로, 장치는 버스에 싣는 버스 주소로 부른다. 가상에서 물리로는 CPU의 변환표가, 버스에서 물리로는 IOMMU나 호스트 브리지가 바꾸며, 세 변환표는 서로 독립이라 값이 같다고 가정할 수 없다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#overview",
   },
   "device-bus-address-not-physical": {
@@ -48042,7 +48042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "버스 주소(DMA 주소)는 물리 주소와 같다고 가정할 수 없다",
     aliases: ["DMA address", "Bus address", "dma_addr_t"],
     definition:
-      "장치가 DMA 요청에 싣는 버스 주소는 일부 시스템에서만 CPU 물리 주소와 같고 일반적으로는 다릅니다. 드라이버는 dma_map_single이나 dma_alloc_coherent가 돌려준 dma_addr_t를 장치에 넘기고, 매핑 실패를 dma_mapping_error로 확인하며, 장치가 낼 수 있는 주소 폭을 마스크로 알립니다.",
+      "장치가 DMA 요청에 싣는 버스 주소는 일부 시스템에서만 CPU 물리 주소와 같고 일반적으로는 다르다. 드라이버는 dma_map_single이나 dma_alloc_coherent가 돌려준 dma_addr_t를 장치에 넘기고, 매핑 실패를 dma_mapping_error로 확인하며, 장치가 낼 수 있는 주소 폭을 마스크로 알린다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#bus-address",
   },
   "device-stale-translation-after-page-move": {
@@ -48052,7 +48052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장치가 받아 둔 주소와 옮겨진 페이지",
     aliases: ["Stale DMA translation", "Page migration under DMA"],
     definition:
-      "장치는 드라이버가 알려 준 주소를 받아 두고 계속 쓰는데, 커널은 스왑·이주·압축으로 물리 페이지를 바꿀 수 있고 프로그램은 변환표가 고쳐져 모릅니다. 장치가 옛 자리에 쓰면 오류 없이 다른 메모리가 손상되므로, 장치용 메모리는 옮기지 못하게 묶거나 장치가 변환 변경을 통지받아야 합니다.",
+      "장치는 드라이버가 알려 준 주소를 받아 두고 계속 쓰는데, 커널은 스왑·이주·압축으로 물리 페이지를 바꿀 수 있고 프로그램은 변환표가 고쳐져 모른다. 장치가 옛 자리에 쓰면 오류 없이 다른 메모리가 손상되므로, 장치용 메모리는 옮기지 못하게 묶거나 장치가 변환 변경을 통지받아야 한다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#movement",
   },
   "device-dma-page-pinning": {
@@ -48062,7 +48062,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장치용 페이지 고정과 그 비용",
     aliases: ["Page pinning for DMA", "pin_user_pages", "FOLL_PIN", "Pinned memory"],
     definition:
-      "장치가 쓰는 동안 페이지를 옮기지도 내보내지도 못하게 참조 수에 고정 표시를 더하는 일입니다. 리눅스는 DMA에 pin_user_pages 계열을, 오래 쥘 때 FOLL_LONGTERM을 더해 쓰며, mlock은 스왑만 막고 이주는 막지 않습니다. 비용은 페이지 수에 비례하는 고정 시간과 고정 동안 커널이 그 메모리를 회수할 수 없다는 점입니다.",
+      "장치가 쓰는 동안 페이지를 옮기지도 내보내지도 못하게 참조 수에 고정 표시를 더하는 일이다. 리눅스는 DMA에 pin_user_pages 계열을, 오래 쥘 때 FOLL_LONGTERM을 더해 쓰며, mlock은 스왑만 막고 이주는 막지 않는다. 비용은 페이지 수에 비례하는 고정 시간과 고정 동안 커널이 그 메모리를 회수할 수 없다는 점이다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#pinning",
   },
   "device-registration-page-count": {
@@ -48072,7 +48072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "등록할 칸 수 세기: 버퍼 크기 ÷ 페이지 크기",
     aliases: ["Pages to pin", "Translation entries per buffer"],
     definition:
-      "버퍼 크기를 페이지 크기로 나눠 고정할 페이지 수와 장치 변환표 항목 수를 어림하는 방법입니다. 1GiB는 4KiB 페이지로 262,144칸, 2MiB 페이지로 512칸이며, 장치 변환 캐시의 항목 수에 곱해 덮는 크기를 견주면 큰 버퍼에서 캐시가 모자란지 판단할 수 있습니다.",
+      "버퍼 크기를 페이지 크기로 나눠 고정할 페이지 수와 장치 변환표 항목 수를 어림하는 방법이다. 1GiB는 4KiB 페이지로 262,144칸, 2MiB 페이지로 512칸이며, 장치 변환 캐시의 항목 수에 곱해 덮는 크기를 견주면 큰 버퍼에서 캐시가 모자란지 판단할 수 있다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#count",
   },
   "device-huge-page-granularity": {
@@ -48082,7 +48082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큰 페이지와 장치 쪽 고정 단위",
     aliases: ["Huge pages for device registration"],
     definition:
-      "큰 페이지는 같은 버퍼의 칸 수를 페이지 크기 비만큼 줄여 고정 횟수와 장치 변환 항목을 줄이지만, 연속한 물리 메모리를 미리 예약해야 하고 예약분은 일반 용도로 쓰지 못합니다. 장치 쪽 고정 단위는 장치와 드라이버가 따로 정하므로(예: GPU 메모리 64KB 경계) 호스트의 칸 수와 척도가 다릅니다.",
+      "큰 페이지는 같은 버퍼의 칸 수를 페이지 크기 비만큼 줄여 고정 횟수와 장치 변환 항목을 줄이지만, 연속한 물리 메모리를 미리 예약해야 하고 예약분은 일반 용도로 쓰지 못한다. 장치 쪽 고정 단위는 장치와 드라이버가 따로 정하므로(예: GPU 메모리 64KB 경계) 호스트의 칸 수와 척도가 다르다.",
     canonicalHref: "/cs/gpu/device-addresses-and-pinning#huge-pages",
   },
   "pcie-packet-network-tree": {
@@ -48092,7 +48092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PCIe는 일대일 링크로 엮은 패킷망이다: 루트·스위치·장치의 나무",
     aliases: ["PCIe tree topology", "Root complex and switch tree", "PCIe point-to-point links"],
     definition:
-      "PCIe는 장치 둘 사이가 항상 일대일 링크이고 여러 장치를 스위치가 모으는 나무 구조입니다. 뿌리인 루트 컴플렉스가 CPU 안에 있고 스위치는 위쪽 포트 하나와 아래쪽 포트 여럿을 가져 아래 장치들이 위쪽 링크를 나눠 쓰므로, 같은 스위치 아래 장치끼리는 루트를 거치지 않고 다른 갈래와는 루트를 거칩니다.",
+      "PCIe는 장치 둘 사이가 항상 일대일 링크이고 여러 장치를 스위치가 모으는 나무 구조다. 뿌리인 루트 컴플렉스가 CPU 안에 있고, 스위치는 위쪽 포트 하나와 아래쪽 포트 여럿을 가져 아래 장치들이 위쪽 링크를 나눠 쓰므로, 같은 스위치 아래 장치끼리는 루트를 거치지 않고 다른 갈래와는 루트를 거친다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#tree",
   },
   "pcie-three-layers-tlp": {
@@ -48102,7 +48102,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PCIe 세 층: 트랜잭션 층의 TLP, 데이터 링크 층의 확인·재전송, 물리 층의 레인",
     aliases: ["PCIe layers", "Transaction layer packet", "TLP DLLP"],
     definition:
-      "트랜잭션 층이 읽기·쓰기 요청을 TLP 패킷으로 만들고, 데이터 링크 층이 패킷마다 링크 CRC를 붙여 확인·재전송과 흐름 제어를 하며, 물리 층이 레인 여러 줄에 바이트를 나눠 싣고 링크 속도·폭을 협상합니다. 폭이 낮게 협상돼도 장치는 그 값으로 동작합니다.",
+      "트랜잭션 층이 읽기·쓰기 요청을 TLP 패킷으로 만들고, 데이터 링크 층은 패킷마다 링크 CRC를 붙여 확인·재전송과 흐름 제어를 하며, 물리 층은 레인 여러 줄에 바이트를 나눠 싣고 링크 속도·폭을 협상한다. 폭이 낮게 협상돼도 장치는 그 값으로 동작한다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#layers",
   },
   "pcie-memory-write-packet-fields": {
@@ -48112,7 +48112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "메모리 쓰기 패킷의 칸: 종류, 길이, 보낸 이, 바이트 유효, 주소, 값",
     aliases: ["Posted memory write TLP", "TLP header fields"],
     definition:
-      "메모리 쓰기 TLP는 3 DW(4GB 아래 주소) 또는 4 DW(64비트 주소) 헤더에 종류, 길이(DW), 보낸 이 번호, 태그, 바이트 유효, 주소를 담고 값이 뒤따릅니다. 쓰기는 posted라서 완료 패킷이 없고 보낸 이 번호와 태그가 실질적으로 쓰이지 않으며, 최대 페이로드 크기는 128·256·512바이트 같은 값으로 설정됩니다.",
+      "메모리 쓰기 TLP는 3 DW(4GB 아래 주소) 또는 4 DW(64비트 주소) 헤더에 종류, 길이(DW), 보낸 이 번호, 태그, 바이트 유효, 주소를 담고 값이 뒤따른다. 쓰기는 posted라서 완료 패킷이 없고 보낸 이 번호와 태그가 실질적으로 쓰이지 않으며, 최대 페이로드 크기는 128·256·512바이트 같은 값으로 설정된다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#write-packet",
   },
   "pcie-read-round-trip-tags": {
@@ -48122,7 +48122,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "읽기 처리량 = 동시 요청 수 × 요청 크기 ÷ 왕복 시간",
     aliases: ["PCIe read tags and latency", "Non-posted read throughput"],
     definition:
-      "읽기는 요청과 값이 실린 완료가 짝이고 완료는 보낸 이 번호와 태그로 돌아오므로, 동시에 기다릴 수 있는 요청 수(태그 수)와 왕복 시간이 처리량을 정합니다. 왕복이 2µs, 요청 512바이트일 때 28.8GB/s를 채우려면 약 113개가 동시에 떠 있어야 합니다.",
+      "읽기는 요청과 값이 실린 완료가 짝이고 완료는 보낸 이 번호와 태그로 돌아오므로, 동시에 기다릴 수 있는 요청 수(태그 수)와 왕복 시간이 처리량을 정한다. 왕복 2µs, 요청 512바이트에서 28.8GB/s를 채우려면 약 113개가 동시에 떠 있어야 한다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#read",
   },
   "pcie-address-vs-id-routing": {
@@ -48132,7 +48132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "패킷의 길 찾기: 주소로 가는 요청, 번호로 돌아오는 완료",
     aliases: ["PCIe routing by address and ID", "Switch address routing"],
     definition:
-      "메모리·I/O 요청은 주소로, 완료와 대부분의 나머지는 보낸 이 번호로 가며 일부 메시지는 묵시적으로 갑니다. 스위치가 아래쪽 포트별 메모리 창 범위를 보고 꺾는다는 일반적 설명이 같은 스위치 아래 장치끼리 루트를 거치지 않는 P2P의 근거이고, 이 꺾임을 막는 설정은 뒤 글의 주제입니다.",
+      "메모리·I/O 요청은 주소로, 완료와 대부분의 나머지는 보낸 이 번호로 가며 일부 메시지는 묵시적으로 간다. 스위치가 아래쪽 포트별 메모리 창 범위를 보고 꺾는다는 일반적 설명이 같은 스위치 아래 장치끼리 루트를 거치지 않는 P2P의 근거이며, 이 꺾임을 막는 설정은 뒤 글의 주제다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#routing",
   },
   "pcie-lane-generation-throughput": {
@@ -48142,7 +48142,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "세대·레인별 PCIe 처리량 표와 헤더 차감",
     aliases: ["PCIe 31.5GB/s ceiling", "PCIe x16 throughput table", "PCIe payload efficiency"],
     definition:
-      "레인당 처리량은 전송률 × 부호화 비율 ÷ 8이고 레인 수를 곱하면 한 방향 천장이 됩니다(4세대 x16 31.51, 5세대 x16 63.02GB/s). 이 값은 패킷 헤더를 빼기 전이라 패킷당 덧붙임 24바이트를 가정하면 256바이트 페이로드에서 약 91%가 남아 28.8과 57.6GB/s가 되고, 그래서 4세대 x16은 200G, 5세대 x16은 400G까지 담습니다. 6세대는 FLIT 방식이라 같은 식을 쓰지 않습니다.",
+      "레인당 처리량은 전송률 × 부호화 비율 ÷ 8이고 레인 수를 곱하면 한 방향 천장이 된다(4세대 x16 31.51, 5세대 x16 63.02GB/s). 이 값은 패킷 헤더를 빼기 전이라, 패킷당 덧붙임 24바이트를 가정하면 256바이트 페이로드에서 약 91%가 남아 28.8과 57.6GB/s가 되고, 그래서 4세대 x16은 200G, 5세대 x16은 400G까지 담는다. 6세대는 FLIT 방식이라 같은 식을 쓰지 않는다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#overhead",
   },
   "pcie-link-degrade-and-aer": {
@@ -48152,7 +48152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크가 낮게 붙었는지 읽기: LnkCap·LnkSta·sysfs와 AER 오류 세 등급",
     aliases: ["PCIe link degraded check", "AER correctable uncorrectable fatal"],
     definition:
-      "낼 수 있는 최대 속도·폭(LnkCap, max_link_*)과 지금 붙은 값(LnkSta, current_link_*)을 견줘 낮게 붙은 링크를 찾고, AER 로그로 수정 가능·수정 불가 비치명·치명 오류를 구분합니다. 수정 가능 오류는 경고 수준으로 기록돼 로그 수준 거르기에 가려질 수 있습니다.",
+      "낼 수 있는 최대 속도·폭(LnkCap, max_link_*)과 지금 붙은 값(LnkSta, current_link_*)을 견줘 낮게 붙은 링크를 찾고, AER 로그로 수정 가능·수정 불가 비치명·치명 오류를 구분한다. 수정 가능 오류는 경고 수준으로 기록돼 로그 수준 거르기에 가려질 수 있다.",
     canonicalHref: "/cs/gpu/pcie-packets-and-links#diagnose",
   },
   "pcie-bar-address-window": {
@@ -48162,7 +48162,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "BAR: 장치가 설정 공간에 적어 두는 주소 창",
     aliases: ["Base Address Register", "PCI BAR", "Resizable BAR"],
     definition:
-      "PCIe 장치가 설정 공간의 최대 여섯 칸에 자기에게 필요한 주소 창의 크기를 내놓고, 운영체제가 그 창을 물리 주소 공간에 배치해 시작 주소를 적어 주는 구조입니다. 그 범위로 가는 읽기·쓰기 패킷이 그 장치로 배달되며, 장치가 지원하면 Resizable BAR로 목록에서 골라 키울 수 있습니다.",
+      "PCIe 장치가 설정 공간의 최대 여섯 칸에 자기에게 필요한 주소 창의 크기를 내놓으면, 운영체제가 그 창을 물리 주소 공간에 배치해 시작 주소를 적어 주는 구조다. 그 범위로 가는 읽기·쓰기 패킷은 그 장치로 배달되며, 장치가 지원하면 Resizable BAR로 목록에서 골라 키울 수 있다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#config-space",
   },
   "pcie-bar-size-probe": {
@@ -48172,7 +48172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "BAR 크기 재기: 원래 값을 저장하고 전부 1을 써서 되읽기",
     aliases: ["BAR sizing", "Write all ones and read back"],
     definition:
-      "칸에 크기 필드가 없는 대신 칸에 전부 1을 쓰고 되읽어, 장치가 0으로 붙잡은 아래 비트를 보고 켜진 비트 가운데 가장 낮은 자리에서 창 크기(2의 거듭제곱)를 얻는 절차입니다. 아래 4비트의 종류 표시는 지우고 계산하며 64비트 창은 칸 두 개를 이어 붙이고 끝에 원래 값을 되돌려 씁니다.",
+      "칸에 크기 필드가 없는 대신 전부 1을 쓰고 되읽어, 장치가 0으로 붙잡은 아래 비트를 보고 켜진 비트 가운데 가장 낮은 자리에서 창 크기(2의 거듭제곱)를 얻는 절차다. 아래 4비트의 종류 표시는 지우고 계산하며, 64비트 창은 칸 두 개를 이어 붙이고 끝에 원래 값을 되돌려 쓴다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#sizing",
   },
   "mmio-posted-write-not-memory": {
@@ -48182,7 +48182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MMIO는 메모리처럼 보여도 도우미로 접근하고 쓰기는 게시된다",
     aliases: ["Memory-mapped I/O", "Posted write", "readl writel"],
     definition:
-      "BAR 범위를 CPU 가상 주소에 매핑해 읽고 쓰는 방식이며 실제로 닿는 곳은 RAM이 아니라 장치 레지스터입니다. 커널은 readl·writel 같은 도우미로만 접근하고 memcpy를 쓰지 말라고 하며, PCI에서는 쓰기가 게시되어 반영을 확인하려면 같은 장치에서 읽기를 한 번 더 해야 합니다.",
+      "BAR 범위를 CPU 가상 주소에 매핑해 읽고 쓰는 방식이며 실제로 닿는 곳은 RAM이 아니라 장치 레지스터다. 커널은 readl·writel 같은 도우미로만 접근하고 memcpy를 쓰지 말라고 하며, PCI에서는 쓰기가 게시되어 반영을 확인하려면 같은 장치에서 읽기를 한 번 더 해야 한다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#mmio",
   },
   "gpu-bar1-window-registration-limit": {
@@ -48192,7 +48192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU의 BAR1 창과 직접 등록 한도",
     aliases: ["BAR1 aperture", "GPU memory window"],
     definition:
-      "GPU 메모리는 BAR1 창으로만 외부 장치에 보이고, 창 크기는 GPU마다 다르며 일부는 드라이버가 내부용으로 예약합니다. 따라서 직접 등록할 수 있는 버퍼의 크기와 동시에 열어 둘 수 있는 양이 창 크기에 묶이고, 창이 모자라면 데이터가 아니라 등록이 실패합니다.",
+      "GPU 메모리는 BAR1 창으로만 외부 장치에 보이는데, 창 크기는 GPU마다 다르며 일부는 드라이버가 내부용으로 예약한다. 따라서 직접 등록할 수 있는 버퍼의 크기와 동시에 열어 둘 수 있는 양이 창 크기에 묶이고, 창이 모자라면 데이터가 아니라 등록이 실패한다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#gpu-window",
   },
   "dma-device-as-requester": {
@@ -48202,7 +48202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "DMA: 요청을 내는 쪽이 장치인 읽기·쓰기",
     aliases: ["Direct Memory Access", "Bus mastering"],
     definition:
-      "장치가 스스로 메모리 읽기·쓰기 패킷을 내서 데이터를 옮기는 방식이며 설정 공간 명령 레지스터의 버스 마스터링 비트가 켜져 있어야 합니다. 드라이버는 고정한 버퍼의 버스 주소와 길이를 큐 칸에 적고 도어벨로 알릴 뿐이고, 큐와 제어 구조에는 일관 매핑을, 데이터 버퍼에는 흐름 매핑을 씁니다.",
+      "장치가 스스로 메모리 읽기·쓰기 패킷을 내서 데이터를 옮기는 방식이며 설정 공간 명령 레지스터의 버스 마스터링 비트가 켜져 있어야 한다. 드라이버는 고정한 버퍼의 버스 주소와 길이를 큐 칸에 적고 도어벨로 알릴 뿐이고, 큐와 제어 구조에는 일관 매핑을, 데이터 버퍼에는 흐름 매핑을 쓴다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#dma-direction",
   },
   "msi-interrupt-as-write-vector-count": {
@@ -48212,7 +48212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인터럽트도 메모리 쓰기: MSI와 MSI-X의 벡터 수",
     aliases: ["Message Signaled Interrupt", "MSI-X", "Interrupt vector"],
     definition:
-      "MSI는 장치가 특별한 주소에 쓰는 것으로 인터럽트를 내는 방식이며 최대 32개, MSI-X는 1에서 2048개까지 각각 따로 설정합니다. 쓰기라서 데이터 쓰기와 같은 길을 가면 순서가 지켜지고 IOMMU의 검사 대상이 되며, 코어마다 큐를 두는 설계가 MSI-X의 벡터 수에 기댑니다.",
+      "MSI는 장치가 특별한 주소에 쓰는 것으로 인터럽트를 내는 방식이며 최대 32개, MSI-X는 1에서 2048개까지 각각 따로 설정한다. 쓰기라서 데이터 쓰기와 같은 길을 가면 순서가 지켜지고 IOMMU의 검사 대상이 되며, 코어마다 큐를 두는 설계는 MSI-X의 벡터 수에 기댄다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#interrupts",
   },
   "interrupt-vs-polling-core-cost": {
@@ -48222,7 +48222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인터럽트와 폴링의 갈림길: 건수와 건당 비용의 곱",
     aliases: ["Interrupt vs polling", "Polling core cost"],
     definition:
-      "완료가 드물면 인터럽트가 싸고 초당 수십만 건이면 문맥 전환 비용이 일을 앞질러 한 코어가 계속 완료 칸을 읽는 폴링이 싸집니다. 폴링 코어는 일이 없어도 100%로 돌므로 CPU 사용률만으로 바쁨을 판단할 수 없으며, 갈림길은 건수 × 건당 처리 시간입니다.",
+      "완료가 드물면 인터럽트가 싸지만, 초당 수십만 건이면 문맥 전환 비용이 일을 앞질러 한 코어가 계속 완료 칸을 읽는 폴링이 싸진다. 폴링 코어는 일이 없어도 100%로 돌므로 CPU 사용률만으로 바쁨을 판단할 수 없으며, 갈림길은 건수 × 건당 처리 시간이다.",
     canonicalHref: "/cs/gpu/pcie-bar-mmio-dma#polling",
   },
   "iommu-per-device-translation": {
@@ -48232,7 +48232,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IOMMU: 장치마다 주소표를 두는 문지기",
     aliases: ["IOMMU", "DMA remapping", "IOVA translation"],
     definition:
-      "장치와 RAM 사이에서 요청자 번호로 장치마다 따로 둔 주소표를 골라 장치가 낸 주소(IOVA)를 물리 주소로 바꾸고, 표에 없으면 막고 기록하는 하드웨어입니다. 같은 숫자 주소가 장치마다 다른 곳을 가리킬 수 있어 장치를 서로 격리하고 가상 머신에 장치를 통째로 넘길 수 있습니다.",
+      "장치와 RAM 사이에서 요청자 번호로 장치마다 따로 둔 주소표를 골라 장치가 낸 주소(IOVA)를 물리 주소로 바꾸고, 표에 없으면 막고 기록하는 하드웨어다. 같은 숫자 주소가 장치마다 다른 곳을 가리킬 수 있어 장치를 서로 격리하고 가상 머신에 장치를 통째로 넘길 수 있다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#per-device-table",
   },
   "iommu-walk-six-reads": {
@@ -48242,7 +48242,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "변환 한 번의 비용: 루트·컨텍스트·네 단계 표 읽기와 IOTLB",
     aliases: ["Root table context table page walk", "IOTLB hit"],
     definition:
-      "요청자 번호의 버스로 루트 표를, devfn으로 컨텍스트 표를 찾고 장치 주소를 9비트씩 잘라 네 단계 페이지 표를 내려가 물리 페이지를 얻는 과정입니다. 캐시에 없으면 표 읽기가 여섯 번이고 IOTLB에 있으면 추가 읽기가 없어, 비용은 접근이 얼마나 흩어져 있는가에 드러납니다.",
+      "요청자 번호의 버스로 루트 표를, devfn으로 컨텍스트 표를 찾고 장치 주소를 9비트씩 잘라 네 단계 페이지 표를 내려가 물리 페이지를 얻는 과정이다. 캐시에 없으면 표 읽기가 여섯 번이고 IOTLB에 있으면 추가 읽기가 없어서, 비용은 접근이 얼마나 흩어져 있는가에 드러난다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#walk",
   },
   "iommu-three-states-and-doc-widths": {
@@ -48252,7 +48252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IOMMU의 세 상태와 문서마다 다른 P2P 요구",
     aliases: ["IOMMU off, pass-through, translated", "identity domain", "DMA-FQ"],
     definition:
-      "IOMMU가 꺼진 상태, 켜져 있으나 identity라서 변환하지 않는 통과 상태, 장치마다 변환하는 상태로 나뉘며 sysfs의 type은 DMA, DMA-FQ, identity, auto로 보입니다. NVIDIA 문서는 베어메탈 P2P에 꺼야 한다(CUDA 가이드), 꺼짐이나 통과여야 한다(GPUDirect RDMA), 변환을 피하라(NCCL)로 폭이 다릅니다.",
+      "IOMMU가 꺼진 상태, 켜져 있으나 identity라서 변환하지 않는 통과 상태, 장치마다 변환하는 상태로 나뉘며 sysfs의 type은 DMA, DMA-FQ, identity, auto로 보인다. NVIDIA 문서의 요구는 베어메탈 P2P에 꺼야 한다(CUDA 가이드), 꺼짐이나 통과여야 한다(GPUDirect RDMA), 변환을 피하라(NCCL)로 폭이 다르다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#modes",
   },
   "iommu-fault-log-reading": {
@@ -48262,7 +48262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "표에 없는 주소는 폴트로 막히고 로그 한 줄이 남는다",
     aliases: ["DMAR fault", "DMA Write NO_PASID", "IOMMU page fault log"],
     definition:
-      "변환 모드의 IOMMU는 표에서 찾지 못한 주소를 버리고 읽기·쓰기 방향, 요청한 장치 번호, 폴트 주소, 이유 번호와 이유 문장을 한 줄로 남깁니다. 문지기를 지나는 패킷에만 이 단서가 생기고, 스위치에서 꺾인 P2P는 흔적을 남기지 않습니다.",
+      "변환 모드의 IOMMU는 표에서 찾지 못한 주소를 버리고 읽기·쓰기 방향, 요청한 장치 번호, 폴트 주소, 이유 번호와 이유 문장을 한 줄로 남긴다. 이 단서는 문지기를 지나는 패킷에만 생기고, 스위치에서 꺾인 P2P는 흔적을 남기지 않는다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#fault",
   },
   "p2p-bypasses-iommu-at-switch": {
@@ -48272,7 +48272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스위치에서 꺾인 P2P는 문지기를 지나지 않는다",
     aliases: ["P2P hairpin", "Switch-local peer-to-peer", "IOMMU bypass by P2P"],
     definition:
-      "같은 스위치 아래 장치끼리의 패킷은 주소만 보고 꺾여 위쪽 IOMMU에 닿지 않으므로 변환도 검사도 받지 않습니다. 그래서 GPUDirect RDMA는 모든 물리 주소가 장치들에게 같다는 전제에 서며, 변환 모드와 부딪히는 방식(표에 없음, 검사 우회, 엉뚱한 대응)은 문서가 적지 않은 이 글의 정리입니다.",
+      "같은 스위치 아래 장치끼리의 패킷은 주소만 보고 꺾여 위쪽 IOMMU에 닿지 않으므로 변환도 검사도 받지 않는다. 그래서 GPUDirect RDMA는 모든 물리 주소가 장치들에게 같다는 전제에 서며, 변환 모드와 부딪히는 방식(표에 없음, 검사 우회, 엉뚱한 대응)은 문서가 적지 않은 이 글의 정리다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#bypass",
   },
   "acs-redirect-bisection-cost": {
@@ -48282,7 +48282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ACS: 전부 위로 올려 격리를 얻고 이분 대역폭을 잃는다",
     aliases: ["Access Control Services", "ACS redirect"],
     definition:
-      "스위치와 루트 포트의 ACS를 켜면 아래 포트끼리 꺾던 P2P 패킷이 모두 위로 올라가 IOMMU를 지납니다. 한 방향 50GB/s 링크 아래 동시 복사 두 건이 합계 100에서 50GB/s로 줄어드는 단순 계산이 보여 주듯 격리와 지름길은 같은 설정의 양면입니다.",
+      "스위치와 루트 포트의 ACS를 켜면 아래 포트끼리 꺾던 P2P 패킷이 모두 위로 올라가 IOMMU를 지난다. 한 방향 50GB/s 링크 아래 동시 복사 두 건의 합계가 100에서 50GB/s로 줄어드는 단순 계산이 보여 주듯, 격리와 지름길은 같은 설정의 양면이다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#acs",
   },
   "iommu-group-isolation-unit": {
@@ -48292,7 +48292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IOMMU 그룹: 따로 떼어 낼 수 있는 장치 집합",
     aliases: ["IOMMU group", "VFIO group", "iommu_group"],
     definition:
-      "시스템의 다른 모든 장치와 격리할 수 있는 장치 집합으로, ACS가 없어 IOMMU에 닿지 않고 패킷을 되돌릴 수 있는 브리지 아래 장치들은 한 그룹이 되어 통째로 한 소유자에게만 넘길 수 있습니다. 그룹은 /sys/bus/pci/devices/장치/iommu_group 링크로 확인합니다.",
+      "시스템의 다른 모든 장치와 격리할 수 있는 장치 집합이다. ACS가 없어 IOMMU에 닿지 않고 패킷을 되돌릴 수 있는 브리지 아래 장치들은 한 그룹이 되어 통째로 한 소유자에게만 넘길 수 있다. 그룹은 /sys/bus/pci/devices/장치/iommu_group 링크로 확인한다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#groups",
   },
   "baremetal-vs-vm-isolation-policy": {
@@ -48302,7 +48302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "베어메탈과 가상 머신의 반대 정책과 ATS",
     aliases: ["IOMMU policy bare metal vs VM", "ATS for VM P2P"],
     definition:
-      "혼자 쓰는 베어메탈 서버는 지름길이 필요해 IOMMU를 끄거나 통과로 두고 ACS를 확인하지만, 가상 머신을 받는 서버는 격리가 필수라 IOMMU와 ACS를 켜고 VFIO로 장치를 넘깁니다. NCCL 문서는 가상 머신 안에서 성능을 내려면 NIC에서 ATS를 켜라고 하며 그 연결 기제는 이 글의 해석입니다.",
+      "혼자 쓰는 베어메탈 서버는 지름길이 필요해 IOMMU를 끄거나 통과로 두고 ACS를 확인하지만, 가상 머신을 받는 서버는 격리가 필수라 IOMMU와 ACS를 켜고 VFIO로 장치를 넘긴다. NCCL 문서는 가상 머신 안에서 성능을 내려면 NIC에서 ATS를 켜라고 하는데, 그 연결 기제는 이 글의 해석이다.",
     canonicalHref: "/cs/gpu/iommu-acs-and-device-isolation#vm-vs-bare",
   },
   "rdma-work-request-and-completion-queue": {
@@ -48312,7 +48312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "송신 큐의 칸 하나가 요청 하나, 결과는 완료 큐의 칸",
     aliases: ["Work request", "Work completion", "ibv_post_send"],
     definition:
-      "연결 하나의 끝점인 큐 쌍의 송신 큐에 연산 종류, 보낼 버퍼의 주소·길이·키, 상대 버퍼의 주소와 키를 적은 칸 하나가 요청 하나이고, 끝난 일의 결과는 완료 큐의 칸으로 돌아옵니다. 두 큐는 프로세스와 NIC가 함께 보는 RAM에 있으며 칸의 바이트 배치는 장치 공급자마다 다르고 라이브러리가 감춥니다.",
+      "연결의 한 끝점인 큐 쌍의 송신 큐에 연산 종류, 보낼 버퍼의 주소·길이·키, 상대 버퍼의 주소와 키를 적은 칸 하나가 요청 하나이고, 끝난 일의 결과는 완료 큐의 칸으로 돌아온다. 두 큐는 프로세스와 NIC가 함께 보는 RAM에 있으며, 칸의 바이트 배치는 장치 공급자마다 다르고 라이브러리가 감춘다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#queue-layout",
   },
   "rdma-doorbell-ordered-mmio-write": {
@@ -48322,7 +48322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "초인종: 칸이 다 보인 뒤에 누르는 MMIO 쓰기 한 번",
     aliases: ["Doorbell", "Doorbell ring", "BlueFlame"],
     definition:
-      "프로세스 주소 공간에 매핑된 NIC 레지스터에 숫자를 쓰는 MMIO 쓰기 한 번으로 송신 큐에 새 칸이 있음을 알리는 신호입니다. 칸이 NIC에게 먼저 보이도록 배리어와 RAM의 초인종 기록 갱신을 앞세워야 하고, 초인종은 요청 수가 아니라 호출 한 번에 한 번이라 요청을 묶을수록 횟수가 줄어듭니다.",
+      "프로세스 주소 공간에 매핑된 NIC 레지스터에 숫자를 쓰는 MMIO 쓰기 한 번으로, 송신 큐에 새 칸이 있음을 알리는 신호다. 칸이 NIC에게 먼저 보이도록 배리어와 RAM의 초인종 기록 갱신을 앞세워야 하며, 초인종은 요청 수가 아니라 호출 한 번에 한 번이라 요청을 묶을수록 횟수가 줄어든다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#doorbell",
   },
   "rdma-one-sided-write-silent-receiver": {
@@ -48332,7 +48332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단방향 쓰기: 받는 쪽 CPU가 도착을 모르는 RDMA 쓰기",
     aliases: ["One-sided RDMA", "RDMA WRITE receiver", "Polling the last byte"],
     definition:
-      "상대 NIC가 키와 접근 권한을 확인해 등록된 버퍼에 직접 쓰므로 받는 프로세스는 호출도 인터럽트도 받지 않고 값이 바뀐 줄도 모르는 연산입니다. 도착은 완료나 즉시 값으로 알아야 하며 완화된 순서로 등록한 영역에서는 마지막 바이트를 들여다보는 판단이 틀릴 수 있습니다.",
+      "상대 NIC가 키와 접근 권한을 확인해 등록된 버퍼에 직접 쓰므로, 받는 프로세스는 호출도 인터럽트도 받지 않고 값이 바뀐 줄도 모르는 연산이다. 도착은 완료나 즉시 값으로 알아야 하며, 완화된 순서로 등록한 영역에서는 마지막 바이트를 들여다보는 판단이 틀릴 수 있다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#receiver-silent",
   },
   "rdma-kernel-slow-fast-path": {
@@ -48342,7 +48342,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "커널이 남는 곳과 빠지는 곳: 느린 길과 빠른 길",
     aliases: ["uverbs slow path", "Kernel bypass fast path"],
     definition:
-      "장치 열기, 큐 만들기, 연결 설정, 메모리 등록은 장치 파일 write를 통해 커널이 맡는 느린 길이고, 요청 적기, 초인종, 완료 읽기는 매핑된 레지스터와 공유 메모리로 시스템 콜 없이 하는 빠른 길입니다. 빠른 길은 커널의 방화벽과 패킷 캡처에 보이지 않아 NIC 카운터를 따로 봐야 합니다.",
+      "장치 열기, 큐 만들기, 연결 설정, 메모리 등록은 장치 파일 write를 거쳐 커널이 맡는 느린 길이고, 요청 적기·초인종·완료 읽기는 매핑된 레지스터와 공유 메모리로 시스템 콜 없이 가는 빠른 길이다. 빠른 길은 커널의 방화벽과 패킷 캡처에 보이지 않아 NIC 카운터를 따로 봐야 한다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#kernel-boundary",
   },
   "rdma-register-once-amortization": {
@@ -48352,7 +48352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "등록은 비싸고 보내기는 싸다: 버퍼 수명에 한 번만 등록",
     aliases: ["Registration cost amortization", "Registration cache", "RLIMIT_MEMLOCK accounting"],
     definition:
-      "메모리 등록은 커널이 페이지를 고정하고 NIC의 주소표를 만드는 일이라 선 위의 전송 시간보다 훨씬 비싸므로 버퍼 수명 동안 한 번만 하고 요청 수에 나눠야 합니다. 고정한 양은 프로세스의 고정 한도에 계상되고 같은 페이지를 겹쳐 등록하면 두 번 세어져 한도에 먼저 걸립니다.",
+      "메모리 등록은 커널이 페이지를 고정하고 NIC의 주소표를 만드는 일이라 선 위의 전송 시간보다 훨씬 비싸다. 그래서 버퍼 수명 동안 한 번만 하고 요청 수에 나눠야 한다. 고정한 양은 프로세스의 고정 한도에 계상되며, 같은 페이지를 겹쳐 등록하면 두 번 세어져 한도에 먼저 걸린다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#register-cost",
   },
   "queue-doorbell-common-shape": {
@@ -48362,7 +48362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큐와 도어벨의 공통 모양: NVMe, RDMA, io_uring",
     aliases: ["Submission and completion queue pattern", "Kernel-bypass queue shape"],
     definition:
-      "요청을 적는 고리 모양 큐와 결과가 쌓이는 큐를 양쪽이 함께 보는 메모리에 두고, 요청하는 쪽이 칸을 채운 뒤 꼬리 위치를 알리면 처리하는 쪽이 칸을 읽어 일하는 구조입니다. NVMe는 컨트롤러 도어벨에, RDMA는 NIC 레지스터에, io_uring은 시스템 콜이나 커널 스레드의 폴링에 신호를 싣고 처리하는 쪽이 장치인지 커널인지만 다릅니다.",
+      "요청을 적는 고리 모양 큐와 결과가 쌓이는 큐를 양쪽이 함께 보는 메모리에 두고, 요청하는 쪽이 칸을 채워 꼬리 위치를 알리면 처리하는 쪽이 칸을 읽어 일하는 구조다. NVMe는 컨트롤러 도어벨에, RDMA는 NIC 레지스터에, io_uring은 시스템 콜이나 커널 스레드의 폴링에 신호를 싣으며, 처리하는 쪽이 장치인지 커널인지가 다를 뿐이다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#same-shape",
   },
   "zero-copy-three-conditions": {
@@ -48372,7 +48372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복사 없이 가는 세 조건: 고정, 주소, 커널 우회",
     aliases: ["Zero-copy conditions", "Hidden bounce copy"],
     definition:
-      "버퍼가 미리 고정돼 있을 것, 처리하는 쪽이 그 주소를 칸에서 미리 알 것, 중간에서 커널이 내용을 만지지 않아도 될 것의 세 가지가 갖춰져야 복사가 없습니다. 하나라도 빠지면 고정된 임시 버퍼로의 복사가 오류 없이 숨어 속도만 떨어집니다.",
+      "버퍼가 미리 고정돼 있을 것, 처리하는 쪽이 그 주소를 칸에서 미리 알 것, 중간에서 커널이 내용을 만지지 않아도 될 것. 이 세 가지가 갖춰져야 복사가 없고, 하나라도 빠지면 고정된 임시 버퍼로의 복사가 오류 없이 숨어 속도만 떨어진다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#same-shape",
   },
   "rdma-completion-polling-cost": {
@@ -48382,7 +48382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "완료를 들여다보는 코어의 비용과 완료 큐 넘침",
     aliases: ["CQ polling", "CQ overrun", "Signaled completion"],
     definition:
-      "완료 큐를 반복해서 꺼내 보면 끝나는 순간을 가장 빨리 알지만 일이 없을 때도 그 코어는 100%로 돕니다. 꺼내는 속도가 쌓이는 속도를 못 따라가면 완료 큐가 넘쳐 쓸 수 없게 되고, 완료 표시를 일부 요청에만 다는 방식은 완료 수를 줄이는 대신 버퍼 해제 시점 판단을 어렵게 합니다.",
+      "완료 큐를 반복해서 꺼내 보면 끝나는 순간을 가장 빨리 알지만, 일이 없을 때도 그 코어는 100%로 돈다. 꺼내는 속도가 쌓이는 속도를 따라가지 못하면 완료 큐가 넘쳐 쓸 수 없게 되고, 완료 표시를 일부 요청에만 달면 완료 수는 줄지만 버퍼를 언제 풀지 판단하기가 어려워진다.",
     canonicalHref: "/cs/gpu/rdma-verbs-queues-and-doorbells#polling-cost",
   },
   "gdr-address-table-no-new-protocol": {
@@ -48392,7 +48392,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPUDirect RDMA는 새 프로토콜이 아니라 NIC 주소표에 GPU 창 주소를 넣는 것",
     aliases: ["GPUDirect RDMA address table", "BAR1 window as bus address"],
     definition:
-      "GPU 메모리를 RAM처럼 NIC의 주소표에 넣어 두면 NIC는 하던 대로 PCIe 메모리 쓰기를 내고 스위치가 주소를 보고 GPU로 꺾습니다. GPU는 BAR1 창으로 제3의 장치의 접근을 허락할 뿐이고 창은 GPU 메모리 전체가 아니라 요청받은 범위만 그때그때 매핑해 고정합니다. 어려움은 전부 등록하는 순간에 있습니다.",
+      "GPU 메모리를 RAM처럼 NIC의 주소표에 넣어 두면 NIC는 하던 대로 PCIe 메모리 쓰기를 내고 스위치가 주소를 보고 GPU로 꺾는다. GPU는 BAR1 창으로 제3의 장치의 접근을 허락할 뿐이며, 창은 GPU 메모리 전체가 아니라 요청받은 범위만 그때그때 매핑해 고정한다. 어려움은 전부 등록하는 순간에 있다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#address-table",
   },
   "gdr-legacy-peermem-registration-chain": {
@@ -48402,7 +48402,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옛 등록 길: 주인 찾기, 고정, 버스 주소, 주소표(nvidia-peermem)",
     aliases: ["nvidia-peermem", "nvidia_p2p_get_pages", "Peer memory client"],
     definition:
-      "ibv_reg_mr가 GPU 가상 주소를 받으면 RDMA 코어가 등록된 주인들에게 묻고, peermem이 get_pages를 찔러 보고 반납해 내 것이라고 답한 뒤, 다음 호출에서 64KB 경계로 맞춘 범위를 BAR1에 고정하고 해제 콜백을 등록하고, dma_map_pages가 NIC용 버스 주소를 만들어 NIC 드라이버가 주소표에 넣습니다. RDMA 쪽 틀은 MLNX_OFED나 DOCA-OFED가 있어야 합니다.",
+      "ibv_reg_mr가 GPU 가상 주소를 받으면 RDMA 코어가 등록된 주인들에게 묻고, peermem은 get_pages를 찔러 보고 반납해 내 것이라고 답한다. 다음 호출에서 64KB 경계로 맞춘 범위를 BAR1에 고정하며 해제 콜백을 등록한 뒤, dma_map_pages가 NIC용 버스 주소를 만들어 NIC 드라이버가 주소표에 넣는다. RDMA 쪽 틀은 MLNX_OFED나 DOCA-OFED가 있어야 한다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#legacy-chain",
   },
   "gdr-dmabuf-registration-path": {
@@ -48412,7 +48412,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 등록 길: GPU 주소 범위를 DMA-BUF 파일 기술자로 넘기기",
     aliases: ["DMA-BUF registration", "ibv_reg_dmabuf_mr", "cuMemGetHandleForAddressRange", "CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED"],
     definition:
-      "cuMemGetHandleForAddressRange로 GPU 주소 범위를 dma_buf 파일 기술자로 받아 ibv_reg_dmabuf_mr에 넘기면 커널 공용 틀이 내보내는 쪽(GPU 드라이버)과 들여오는 쪽(RDMA 코어)을 이어 주소 목록이 NIC 주소표로 갑니다. 지원은 CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED로 묻고 오픈 커널 모듈, CUDA 11.7, 리눅스 5.12가 요건입니다. NVIDIA는 지원되면 이 길을 권합니다.",
+      "cuMemGetHandleForAddressRange로 GPU 주소 범위를 dma_buf 파일 기술자로 받아 ibv_reg_dmabuf_mr에 넘기면, 커널 공용 틀이 내보내는 쪽(GPU 드라이버)과 들여오는 쪽(RDMA 코어)을 이어 주소 목록이 NIC 주소표로 간다. 지원은 CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED로 묻고 오픈 커널 모듈, CUDA 11.7, 리눅스 5.12가 요건이다. NVIDIA는 지원되면 이 길을 권한다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#dmabuf-path",
   },
   "gdr-registration-pin-lifetime-invalidation": {
@@ -48422,7 +48422,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "등록한 GPU 메모리가 먼저 풀릴 때의 무효화",
     aliases: ["Free callback", "Unpin callback", "Mapping invalidation"],
     definition:
-      "GPU 메모리가 등록보다 먼저 풀리면 옛 길은 동기 해제 콜백이 NIC 쪽 등록을 무효로 만든 뒤 DMA 매핑과 페이지 표를 해제하고, 새 길은 dma-buf의 알림으로 들여오는 쪽이 매핑을 버립니다. 어느 쪽이든 프로그램은 쓰는 동안 메모리를 풀지 않고 풀기 전에 등록을 해제해야 합니다.",
+      "GPU 메모리가 등록보다 먼저 풀리면 옛 길은 동기 해제 콜백이 NIC 쪽 등록을 무효로 만든 뒤 DMA 매핑과 페이지 표를 해제하고, 새 길은 dma-buf의 알림으로 들여오는 쪽이 매핑을 버린다. 어느 쪽이든 프로그램은 쓰는 동안 메모리를 풀지 않아야 하며 풀기 전에 등록을 해제해야 한다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#lifetime",
   },
   "gdr-bar1-window-capacity-and-pin-granularity": {
@@ -48432,7 +48432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "BAR1 창 용량과 64KiB 고정 단위: 항목 수와 몇 개가 들어가는지",
     aliases: ["BAR1 capacity", "64KB pinning granularity"],
     definition:
-      "GPU 메모리는 64KiB 페이지 단위로 고정되어 1GiB는 주소표 항목 16,384개이고, 정렬이 어긋난 버퍼는 시작을 내리고 끝을 올려 페이지 단위로 넓어집니다. 한 번에 고정할 수 있는 양은 GPU마다 다른 BAR1 창의 크기가 한계이고 고정 한 번이 밀리초 단위로 비싸 등록 결과를 캐시에 둡니다.",
+      "GPU 메모리는 64KiB 페이지 단위로 고정되어 1GiB는 주소표 항목 16,384개이고, 정렬이 어긋난 버퍼는 시작을 내리고 끝을 올려 페이지 단위로 넓어진다. 한 번에 고정할 수 있는 양은 GPU마다 다른 BAR1 창의 크기가 한계이며, 고정 한 번이 밀리초 단위로 비싸 등록 결과를 캐시에 둔다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#worked-example",
   },
   "gdr-send-read-and-write-visibility": {
@@ -48442,7 +48442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보내는 방향의 직접 읽기와 NIC가 썼다는 것과 GPU가 본다는 것의 간격",
     aliases: ["NCCL_NET_GDR_READ", "GPUDirect RDMA writes ordering", "cuFlushGPUDirectRDMAWrites"],
     definition:
-      "NCCL은 보낼 때 GPU 메모리를 NIC가 직접 읽을지를 NCCL_NET_GDR_READ로 정하고 기본값이 NVLink 플랫폼에서만 1입니다. 받는 방향에서는 NIC가 쓴 값을 GPU가 언제 일관되게 보는지가 장치 속성(NONE, OWNER, ALL_DEVICES)으로 나뉘고 NONE이면 비우기 호출을 씁니다. 구성별로 어떤 값이 나오는지는 조회해야 압니다.",
+      "NCCL은 보낼 때 GPU 메모리를 NIC가 직접 읽을지를 NCCL_NET_GDR_READ로 정하는데 기본값은 NVLink 플랫폼에서만 1이다. 받는 방향에서는 NIC가 쓴 값을 GPU가 언제 일관되게 보는지가 장치 속성(NONE, OWNER, ALL_DEVICES)으로 나뉘고 NONE이면 비우기 호출을 쓴다. 구성별로 어떤 값이 나오는지는 조회해야 안다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#direction-order",
   },
   "gdr-support-scope-and-iommu-conditions": {
@@ -48452,7 +48452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지원 범위 서술의 차이와 IOMMU 조건을 문서마다 읽는 법",
     aliases: ["GPUDirect RDMA support scope", "Supported GPUs by document"],
     definition:
-      "GPUDirect RDMA 문서는 Tesla와 Quadro, GPU Operator 문서는 DMA-BUF와 옛 모듈의 GPU 범위를 각각 다르게 적어 같은 말이 아닙니다. 제품이 목록에 없으면 지원을 가정하지 말고 직접 등록해 측정해야 합니다. IOMMU는 통과 모드나 끄기, 베어메탈과 가상 머신의 규칙이 반대라는 문서 서술을 인용하고 동작 설명은 IOMMU 글이 맡습니다.",
+      "GPUDirect RDMA 문서는 Tesla와 Quadro, GPU Operator 문서는 DMA-BUF와 옛 모듈의 GPU 범위를 각각 다르게 적어 같은 말이 아니다. 제품이 목록에 없으면 지원을 가정하지 말고 직접 등록해 측정해야 한다. IOMMU는 통과 모드나 끄기, 베어메탈과 가상 머신의 규칙이 반대라는 문서 서술을 인용하며 동작 설명은 IOMMU 글이 맡는다.",
     canonicalHref: "/cs/gpu/gpudirect-rdma-address-path#support-scope",
   },
   "silent-fallback-bottom-up-check": {
@@ -48462,7 +48462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조용한 폴백과 아래에서 위로 확인하는 순서",
     aliases: ["Silent fallback diagnosis", "Bottom-up I/O path check"],
     definition:
-      "장치 사이의 직접 길이 안 열려도 오류 없이 호스트 메모리나 소켓 전송으로 내려가는 일을, 링크와 배치, 문지기(IOMMU·ACS), NIC와 GPU 사이, 라이브러리가 고른 전송의 네 구간으로 나눠 아래에서 위로 정상의 값을 읽어 확인하는 방법입니다. 아래가 틀리면 위의 변수를 바꿔도 같은 병목이 남습니다.",
+      "장치 사이의 직접 길이 안 열려도 오류 없이 호스트 메모리나 소켓 전송으로 내려가는 일을, 링크와 배치, 문지기(IOMMU·ACS), NIC와 GPU 사이, 라이브러리가 고른 전송의 네 구간으로 나눠 아래에서 위로 정상의 값을 읽어 확인하는 방법이다. 아래가 틀리면 위의 변수를 바꿔도 같은 병목이 남는다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#order",
   },
   "pcie-link-cap-vs-status-check": {
@@ -48472,7 +48472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PCIe 링크 LnkCap 대 LnkSta 비교",
     aliases: ["LnkCap vs LnkSta", "current_link_width vs max_link_width"],
     definition:
-      "lspci -vv의 LnkCap(장치가 낼 수 있는 속도·폭)과 LnkSta(지금 붙은 값), 또는 sysfs의 current_link_*와 max_link_*를 견줘 x8·낮은 세대로 낮게 협상된 링크를 찾는 방법입니다. lspci는 끝 장치에서 현재가 낮으면 downgraded를 붙이고 포트·브리지에는 붙이지 않습니다.",
+      "lspci -vv의 LnkCap(장치가 낼 수 있는 속도·폭)과 LnkSta(지금 붙은 값), 또는 sysfs의 current_link_*와 max_link_*를 견줘 x8·낮은 세대로 낮게 협상된 링크를 찾는 방법이다. lspci는 끝 장치에서 현재가 낮으면 downgraded를 붙이고 포트·브리지에는 붙이지 않는다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#link-width",
   },
   "pcie-correctable-error-counters": {
@@ -48482,7 +48482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PCIe 수정 가능 오류 카운터와 Xid 79",
     aliases: ["aer_dev_correctable", "GPU fallen off the bus"],
     definition:
-      "수정 가능 오류가 경고 수준 로그로만 남고 5초에 10건으로 제한되므로, 장치별 aer_dev_correctable 카운터를 같은 부하 동안 두 번 읽어 늘어나는지 보고 연결 상대의 카운터도 함께 보는 방법입니다. 링크가 끝내 못 버티면 NVIDIA Xid 79로 GPU가 버스에서 사라진 것이 드러납니다.",
+      "수정 가능 오류가 경고 수준 로그로만 남고 5초에 10건으로 제한되므로, 장치별 aer_dev_correctable 카운터를 같은 부하 동안 두 번 읽어 늘어나는지 보고 연결 상대의 카운터도 함께 보는 방법이다. 링크가 끝내 못 버티면 NVIDIA Xid 79로 GPU가 버스에서 사라진 것이 드러난다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#link-errors",
   },
   "gpu-nic-topo-grade-reading": {
@@ -48492,7 +48492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU·NIC 거리 등급 읽기: PIX·PXB·PHB·SYS",
     aliases: ["nvidia-smi topo -m grades", "NCCL_NET_GDR_LEVEL"],
     definition:
-      "nvidia-smi topo -m이 장치 쌍마다 적는 등급으로, PIX는 PCIe 스위치 하나, PXB는 스위치 여러 개(호스트 브리지 제외), PHB는 호스트 브리지, SYS는 소켓 사이 연결까지 지나는 거리입니다. NCCL은 이 거리가 한계 이하일 때만 직접 길을 쓰고, 컨테이너에서는 /sys가 가짜 구조를 보일 수 있습니다.",
+      "nvidia-smi topo -m이 장치 쌍마다 적는 등급으로, PIX는 PCIe 스위치 하나, PXB는 스위치 여러 개(호스트 브리지 제외), PHB는 호스트 브리지, SYS는 소켓 사이 연결까지 지나는 거리다. NCCL은 이 거리가 한계 이하일 때만 직접 길을 쓰고, 컨테이너에서는 /sys가 가짜 구조를 보일 수 있다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#placement",
   },
   "iommu-acs-state-readout": {
@@ -48502,7 +48502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IOMMU 기본 도메인과 ACSCtl 읽기",
     aliases: ["Default domain type", "ACSCtl SrcValid"],
     definition:
-      "dmesg의 iommu: Default domain type 줄(Passthrough 대 Translated)과 lspci -vvv의 ACSCtl 줄(SrcValid+ 등)로 문지기 설정이 직접 길을 막는지 읽는 방법입니다. 베어메탈에서는 변환 모드와 ACS가 P2P를 막거나 루트로 돌리고, 가상 머신에서는 ACS가 필요해 끌 수 없어 규칙이 반대입니다.",
+      "dmesg의 iommu: Default domain type 줄(Passthrough 대 Translated)과 lspci -vvv의 ACSCtl 줄(SrcValid+ 등)로 문지기 설정이 직접 길을 막는지 읽는 방법이다. 베어메탈에서는 변환 모드와 ACS가 P2P를 막거나 루트로 돌리고, 가상 머신에서는 ACS가 필요해 끌 수 없어 규칙이 반대다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#iommu-acs",
   },
   "gpu-nic-direct-path-pair-test": {
@@ -48512,7 +48512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "직접 길 점검: 모듈 조건과 호스트·GPU 짝 시험",
     aliases: ["ib_write_bw --use_cuda pair test", "peermem or DMA-BUF check"],
     definition:
-      "nvidia-peermem 모듈이나 DMA-BUF 조건을 확인한 뒤, ib_write_bw를 호스트 메모리와 --use_cuda GPU 메모리로 한 번씩 돌려 대역폭이 비슷한지 보는 방법입니다. 모듈이 있다고 길이 열린 것이 아니고, 송신 방향은 NCCL_NET_GDR_READ가 따로 정하므로 재서 고릅니다.",
+      "nvidia-peermem 모듈이나 DMA-BUF 조건을 확인한 뒤, ib_write_bw를 호스트 메모리와 --use_cuda GPU 메모리로 한 번씩 돌려 대역폭이 비슷한지 보는 방법이다. 모듈이 있다고 길이 열린 것이 아니고, 송신 방향은 NCCL_NET_GDR_READ가 따로 정하므로 재서 고른다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#nic-gpu",
   },
   "nccl-transport-log-line-reading": {
@@ -48522,7 +48522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "NCCL 전송 로그 줄 읽기: NET/IB, NET/Socket, GDRDMA",
     aliases: ["via NET/IB/GDRDMA", "NCCL_DEBUG=INFO transport line"],
     definition:
-      "NCCL_DEBUG=INFO가 남기는 Channel 줄의 via NET/전송 이름/장치 번호 꼴에서 IB인지 Socket인지, 끝에 /GDRDMA가 붙었는지(송신·수신 줄을 따로) 읽어 라이브러리가 실제로 고른 길을 확인하는 방법입니다. IB를 못 찾으면 INFO 수준 한 줄만 남기고 소켓으로 내려갑니다.",
+      "NCCL_DEBUG=INFO가 남기는 Channel 줄의 via NET/전송 이름/장치 번호 꼴에서 IB인지 Socket인지, 끝에 /GDRDMA가 붙었는지(송신·수신 줄을 따로) 읽어 라이브러리가 실제로 고른 길을 확인하는 방법이다. IB를 못 찾으면 INFO 수준 한 줄만 남기고 소켓으로 내려간다.",
     canonicalHref: "/cs/gpu/device-io-path-diagnostics#library",
   },
   "thinking-tokens-billed-as-output": {
@@ -52527,7 +52527,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-memory-capacity-fabric-fit",
     relation: "prerequisite",
     reason:
-      "Multi-GPU partition의 host/device link와 shared topology 상한을 계산합니다.",
+      "Multi-GPU partition의 host/device link와 shared topology 상한을 계산한다.",
   },
   {
     from: "gpu-comparison-workload-envelope",
@@ -53313,42 +53313,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "bit-byte",
     to: "pcie-transaction-bandwidth-latency",
     relation: "prerequisite",
-    reason: "Lane bit transfer rate를 한 방향 byte/s 상한으로 환산합니다.",
+    reason: "Lane bit transfer rate를 한 방향 byte/s 상한으로 환산한다.",
   },
   {
     from: "gpu-memory-traffic-hierarchy",
     to: "pcie-transaction-bandwidth-latency",
     relation: "extends",
     reason:
-      "Device memory traffic을 chip 밖 DMA transaction과 completion 경계로 확장합니다.",
+      "Device memory traffic을 chip 밖 DMA transaction과 completion 경계까지 확장한다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "pcie-topology-peer-path",
     relation: "constrains",
     reason:
-      "Negotiated lane width와 shared switch/root path가 pair별 bandwidth·latency 상한을 정합니다.",
+      "Negotiated lane width와 shared switch/root path가 pair별 bandwidth·latency 상한을 정한다.",
   },
   {
     from: "pcie-topology-peer-path",
     to: "gpudirect-rdma-topology",
     relation: "prerequisite",
     reason:
-      "GPU–HCA direct DMA 가능성과 affinity는 PCIe root·switch·policy에서 시작합니다.",
+      "GPU–HCA direct DMA 가능성과 affinity는 PCIe root·switch·policy에서 시작한다.",
   },
   {
     from: "pcie-topology-peer-path",
     to: "nvlink-device-fabric-boundary",
     relation: "contrasts",
     reason:
-      "범용 PCIe peer path와 지원 GPU 사이의 node-local NVLink/NVSwitch path를 같은 device pair inventory에서 구분합니다.",
+      "범용 PCIe peer path와 지원 GPU 사이의 node-local NVLink/NVSwitch path를 같은 device pair inventory에서 구분한다.",
   },
   {
     from: "nvlink-device-fabric-boundary",
     to: "collective-rank-semantics",
     relation: "constrains",
     reason:
-      "Rank pair의 node-local NVLink/NVSwitch path가 collective topology와 완료 시간을 제한합니다.",
+      "Rank pair의 node-local NVLink/NVSwitch path가 collective topology와 완료 시간을 제한한다.",
   },
   {
     from: "cuda-launch-hierarchy",
@@ -62194,98 +62194,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "line-rate-goodput-boundary",
     relation: "evaluates",
     reason:
-      "Message·direction·concurrency가 고정된 workload에서 완료한 payload와 시간을 재야 line rate와 goodput을 비교할 수 있습니다.",
+      "Message·direction·concurrency를 고정한 workload에서 완료한 payload와 시간을 재야 line rate와 goodput을 비교할 수 있다.",
   },
   {
     from: "ethernet-link-compatibility-chain",
     to: "line-rate-goodput-boundary",
     relation: "constrains",
     reason:
-      "호환되는 lane·PHY·FEC·media 조합이 먼저 link를 만들고 그 위에서 달성한 payload goodput을 측정합니다.",
+      "호환되는 lane·PHY·FEC·media 조합이 먼저 link를 만들고, payload goodput은 그 위에서 달성한 값을 잰다.",
   },
   {
     from: "line-rate-goodput-boundary",
     to: "fabric-oversubscription-failure-state",
     relation: "extends",
     reason:
-      "단일 link 상한을 host-facing과 active uplink의 aggregate capacity 및 장애 상태로 확장합니다.",
+      "Link 하나의 상한을 host-facing과 active uplink의 aggregate capacity, 그리고 장애 상태로 넓힌다.",
   },
   {
     from: "network-workload-traffic-matrix",
     to: "fabric-oversubscription-failure-state",
     relation: "constrains",
     reason:
-      "Oversubscription ratio가 실제 병목이 되는지는 동시에 같은 uplink로 향하는 traffic matrix에 달려 있습니다.",
+      "Oversubscription ratio가 실제 병목이 되는지는 같은 uplink로 동시에 향하는 traffic matrix에 달려 있다.",
   },
   {
     from: "network-workload-traffic-matrix",
     to: "collective-rank-semantics",
     relation: "prerequisite",
     reason:
-      "Collective를 network workload로 평가하려면 rank placement·message size·operation·동시성부터 traffic matrix에 고정해야 합니다.",
+      "Collective를 network workload로 평가하려면 rank placement·message size·operation·동시성부터 traffic matrix에 고정해야 한다.",
   },
   {
     from: "fabric-oversubscription-failure-state",
     to: "collective-rank-semantics",
     relation: "constrains",
     reason:
-      "Rank들이 어느 leaf와 uplink를 동시에 쓰는지, 그리고 failure 뒤 살아 있는 capacity가 collective 완료 시간을 제한합니다.",
+      "Rank들이 어느 leaf와 uplink를 동시에 쓰는지, failure 뒤에 살아 있는 capacity가 얼마인지가 collective 완료 시간을 제한한다.",
   },
   {
     from: "rdma-control-data-path",
     to: "rdma-memory-registration-capability",
     relation: "produces",
     reason:
-      "RDMA data path를 사용하려면 host control path가 DMA 가능한 memory range와 access key를 먼저 등록합니다.",
+      "RDMA data path를 쓰려면 host control path가 DMA 가능한 memory range와 access key를 먼저 등록해야 한다.",
   },
   {
     from: "rdma-memory-registration-capability",
     to: "roce-v2-gid-routing",
     relation: "prerequisite",
     reason:
-      "등록된 memory operation을 remote peer에 전달할 QP가 source GID와 route를 선택합니다.",
+      "등록된 memory operation을 remote peer에 전달할 QP가 source GID와 route를 고른다.",
   },
   {
     from: "ethernet-link-compatibility-chain",
     to: "roce-v2-gid-routing",
     relation: "prerequisite",
     reason:
-      "RoCE v2 QP는 호환되는 Ethernet link와 netdev에 구성된 IP/GID 위에서 동작합니다.",
+      "RoCE v2 QP는 호환되는 Ethernet link와 netdev에 구성된 IP/GID 위에서 동작한다.",
   },
   {
     from: "rdma-memory-registration-capability",
     to: "gpudirect-rdma-topology",
     relation: "extends",
     reason:
-      "Host memory 대신 CUDA memory를 NIC DMA 대상으로 등록할 때 PCIe topology와 platform support가 추가 조건이 됩니다.",
+      "Host memory 대신 CUDA memory를 NIC DMA 대상으로 등록할 때는 PCIe topology와 platform support가 추가 조건이 된다.",
   },
   {
     from: "roce-v2-gid-routing",
     to: "collective-rank-semantics",
     relation: "prerequisite",
     reason:
-      "Inter-node collective의 rank 간 message가 올바른 NIC·peer path를 사용해야 communicator 전체가 완료됩니다.",
+      "Inter-node collective의 rank 간 message가 올바른 NIC·peer path를 써야 communicator 전체가 완료된다.",
   },
   {
     from: "gpudirect-rdma-topology",
     to: "collective-rank-semantics",
     relation: "constrains",
     reason:
-      "Rank의 GPU–HCA affinity와 direct DMA 가능 여부가 node 밖 collective path의 비용을 제한합니다.",
+      "Rank의 GPU–HCA affinity와 direct DMA 가능 여부가 node 밖 collective path의 비용을 제한한다.",
   },
   {
     from: "collective-rank-semantics",
     to: "nccl-algbw-busbw-boundary",
     relation: "produces",
     reason:
-      "Collective 종류와 rank 수가 nccl-tests의 input size·transfer accounting과 busbw 보정 계수를 정합니다.",
+      "Collective 종류와 rank 수가 nccl-tests의 input size·transfer accounting과 busbw 보정 계수를 정한다.",
   },
   {
     from: "line-rate-goodput-boundary",
     to: "nccl-algbw-busbw-boundary",
     relation: "extends",
     reason:
-      "Point-to-point payload goodput의 측정 경계를 collective operation time과 보정 bandwidth로 확장하되 두 값을 동일시하지 않습니다.",
+      "Point-to-point payload goodput의 측정 경계를 collective operation time과 보정 bandwidth로 확장하되 두 값을 동일시하지 않는다.",
   },
   { from: "ethernet-link-compatibility-chain", to: "b300-port-split-identity", relation: "prerequisite", reason: "물리 800G port와 split된 두 400G endpoint의 차이를 먼저 알아야 합니다." },
   {
@@ -62301,7 +62301,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "peer-aware-gid-selection",
     relation: "extends",
     reason:
-      "일반 RoCE source GID 선택을 여러 독립 direct subnet에서 remote peer와 같은 prefix를 찾는 규칙으로 확장합니다.",
+      "일반 RoCE source GID 선택을, 여러 독립 direct subnet에서 remote peer와 같은 prefix를 찾는 규칙으로 확장한다.",
   },
   {
     from: "point-to-point-subnet-manifest",
@@ -62316,7 +62316,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "switchless-collective-measurement-boundary",
     relation: "prerequisite",
     reason:
-      "Rank placement·collective·message 조건을 고정해야 direct-link busbw를 비교할 수 있습니다.",
+      "Rank placement·collective·message 조건을 고정해야 direct-link busbw를 비교할 수 있다.",
   },
   {
     from: "associate-practice-evidence-boundary",
@@ -62351,7 +62351,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ai-storage-io-budget",
     relation: "extends",
     reason:
-      "AI infrastructure의 storage 고려사항을 dataset·checkpoint·metadata와 정상·복구 시간의 실측 예산으로 확장합니다.",
+      "AI infrastructure의 storage 고려사항을 dataset·checkpoint·metadata와 정상·복구 시간의 실측 예산으로 확장한다.",
   },
   {
     from: "nca-aiio-objective-evidence-map",
@@ -62372,7 +62372,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "switchless-collective-measurement-boundary",
     relation: "extends",
     reason:
-      "일반 nccl-tests 지표를 16×400G line-rate 합·NIC counter·자체 측정값과 분리한 B300 ledger로 확장합니다.",
+      "일반 nccl-tests 지표를 16×400G line-rate 합·NIC counter·자체 측정값과 분리한 B300 ledger로 확장한다.",
   },
   {
     from: "nccl-direct-rail-selection",
@@ -74605,7 +74605,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "server-platform-lane-memory-topology",
     relation: "extends",
     reason:
-      "GPU·NIC pair 경로를 server 전체 slot·switch·NUMA topology 선택으로 확장합니다.",
+      "GPU·NIC pair 경로를 server 전체의 slot·switch·NUMA topology 선택으로 확장한다.",
   },
   {
     from: "server-platform-lane-memory-topology",
@@ -74626,7 +74626,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "nvme-device-path-lane-budget",
     relation: "prerequisite",
     reason:
-      "NVMe path의 각 PCIe generation·width를 raw와 achieved payload 경계로 계산합니다.",
+      "NVMe path의 PCIe generation·width마다 raw와 achieved payload 경계를 계산한다.",
   },
   {
     from: "nvme-protocol-form-factor-separation",
@@ -74689,35 +74689,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "server-input-power-heat-balance",
     relation: "produces",
     reason:
-      "고정 workload trace의 wall power가 rack의 시간별 heat-load 입력을 만듭니다.",
+      "고정 workload trace의 wall power가 rack의 시간별 heat-load 입력을 만든다.",
   },
   {
     from: "server-input-power-heat-balance",
     to: "rack-electrical-redundancy-envelope",
     relation: "prerequisite",
     reason:
-      "측정한 p95 server input을 rack A/B feed의 N−1 capacity와 비교합니다.",
+      "측정한 p95 server input을 rack A/B feed의 N−1 capacity와 비교한다.",
   },
   {
     from: "server-input-power-heat-balance",
     to: "cooling-thermal-resistance-airflow-path",
     relation: "produces",
     reason:
-      "Server input power에 대응하는 heat rate가 air·liquid flow와 temperature-rise 요구를 만듭니다.",
+      "Server input power에 대응하는 heat rate가 air·liquid flow와 temperature-rise 요구를 만든다.",
   },
   {
     from: "rack-electrical-redundancy-envelope",
     to: "power-cooling-release-gate",
     relation: "evaluates",
     reason:
-      "한 feed 상실 뒤 headroom과 transient가 rack release condition을 평가합니다.",
+      "한 feed를 잃은 뒤의 headroom과 transient가 rack release condition을 평가한다.",
   },
   {
     from: "cooling-thermal-resistance-airflow-path",
     to: "power-cooling-release-gate",
     relation: "evaluates",
     reason:
-      "Fan/pump 상실·temperature·throttle·alarm을 같은 workload에서 검사합니다.",
+      "Fan/pump 상실·temperature·throttle·alarm을 같은 workload에서 검사한다.",
   },
   {
     from: "distributed-failure-model",
@@ -79895,7 +79895,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-transfer-bandwidth-budget",
     relation: "constrains",
     reason:
-      "두 worker가 같은 node 안인지 밖인지가 link 대역폭의 자릿수를 정합니다.",
+      "두 worker가 같은 node 안에 있는지 밖에 있는지가 link 대역폭의 자릿수를 정한다.",
   },
   {
     from: "little-law-stable-system",
@@ -79928,49 +79928,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tensor-parallel-linear-sharding",
     relation: "prerequisite",
     reason:
-      "DP·TP·PP가 GPU 수를 어떻게 곱하는지 알아야 TP가 layer 안에서 어느 축을 자르는지로 내려갈 수 있다.",
+      "DP·TP·PP 가 GPU 수를 어떻게 곱하는지 안 뒤에야 TP 가 layer 안에서 어느 축을 자르는지로 내려갈 수 있다.",
   },
   {
     from: "tensor-parallel-linear-sharding",
     to: "tp-allreduce-per-layer",
     relation: "produces",
     reason:
-      "column 뒤 row 분할이 layer 마다 부분합을 만들어 all-reduce 두 번이 필연적으로 생깁니다.",
+      "column 뒤 row 분할은 layer 마다 부분합을 만들기 때문에 all-reduce 두 번이 필연이다.",
   },
   {
     from: "allreduce-reducescatter-allgather",
     to: "tp-allreduce-per-layer",
     relation: "prerequisite",
     reason:
-      "all-reduce 가 무엇을 옮기는지 알아야 TP 의 layer 당 통신 byte 를 셀 수 있습니다.",
+      "all-reduce 가 무엇을 옮기는지 알아야 TP 의 layer 당 통신 byte 를 셀 수 있다.",
   },
   {
     from: "collective-rank-semantics",
     to: "allreduce-reducescatter-allgather",
     relation: "prerequisite",
     reason:
-      "rank·count·datatype 계약 위에서 세 collective 의 결과 배치가 정의됩니다.",
+      "rank·count·datatype 계약 위에서 세 collective 의 결과 배치가 정의된다.",
   },
   {
     from: "allreduce-reducescatter-allgather",
     to: "collective-alpha-beta-cost-model",
     relation: "prerequisite",
     reason:
-      "어떤 collective 인지에 따라 알고리즘 배수 c_alg 가 달라져 비용 모델의 입력이 됩니다.",
+      "어떤 collective 인지에 따라 알고리즘 배수 c_alg 가 달라져 비용 모델의 입력이 된다.",
   },
   {
     from: "collective-alpha-beta-cost-model",
     to: "tp-allreduce-per-layer",
     relation: "constrains",
     reason:
-      "α 항이 degree 와 무관하게 남아 decode 에서 TP 통신 비율의 하한을 정합니다.",
+      "α 항은 degree 와 무관하게 남아 decode 에서 TP 통신 비율의 하한을 정한다.",
   },
   {
     from: "collective-alpha-beta-cost-model",
     to: "nccl-algbw-busbw-boundary",
     relation: "evaluates",
     reason:
-      "모델의 B 는 nccl-tests 가 재는 busbw 로 검증해야 사양표 값과 구분됩니다.",
+      "모델의 B 는 nccl-tests 가 재는 busbw 로 검증해야 사양표 값과 구분된다.",
   },
   {
     from: "tp-allreduce-per-layer",
@@ -79990,28 +79990,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-pipeline-stage",
     relation: "prerequisite",
     reason:
-      "PP가 layout의 한 축이라는 위치를 안 다음에 stage가 무엇을 맡는지로 내려간다.",
+      "PP 가 layout 의 한 축이라는 위치를 안 뒤에 stage 가 무엇을 맡는지로 내려간다.",
   },
   {
     from: "model-pipeline-stage",
     to: "pipeline-parallel-bubble",
     relation: "produces",
     reason:
-      "stage 의 직렬 의존이 pipeline 을 채우고 비우는 빈 시간과 decode 의 직렬 latency 를 만듭니다.",
+      "stage 의 직렬 의존이 pipeline 을 채우고 비우는 빈 시간과 decode 의 직렬 latency 를 만든다.",
   },
   {
     from: "pipeline-parallel-bubble",
     to: "tp-allreduce-per-layer",
     relation: "contrasts",
     reason:
-      "PP 는 통신이 적은 대신 bubble·latency 를 내고 TP 는 latency 를 줄이는 대신 layer 마다 통신을 내는 반대 trade-off 입니다.",
+      "PP 는 통신이 적은 대신 bubble·latency 를 내고 TP 는 latency 를 줄이는 대신 layer 마다 통신을 내는, 방향이 반대인 trade-off 다.",
   },
   {
     from: "model-parallel-replica-layout",
     to: "data-parallel-replicas",
     relation: "prerequisite",
     reason:
-      "DP가 replica 수를 곱하는 축이라는 위치에서 출발해, inference에서 통신이 없는 이유로 내려간다.",
+      "DP 가 replica 수를 곱하는 축이라는 데서 출발해 inference 에서 통신이 없는 이유로 내려간다.",
   },
   {
     from: "kv-pool-capacity-budget",
@@ -80032,21 +80032,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sequence-and-context-parallel-attention",
     relation: "extends",
     reason:
-      "TP 가 hidden 축으로 나누지 못하는 LayerNorm 구간을 token 축으로 나누는 확장입니다.",
+      "TP 가 hidden 축으로 나누지 못하는 LayerNorm 구간을 token 축으로 나누는 확장이다.",
   },
   {
     from: "allreduce-reducescatter-allgather",
     to: "sequence-and-context-parallel-attention",
     relation: "prerequisite",
     reason:
-      "all-reduce 를 reduce-scatter 와 all-gather 로 쪼갤 수 있어야 그 사이에 sequence 축 연산을 끼울 수 있습니다.",
+      "all-reduce 를 reduce-scatter 와 all-gather 로 쪼갤 수 있어야 그 사이에 sequence 축 연산을 끼울 수 있다.",
   },
   {
     from: "online-softmax",
     to: "sequence-and-context-parallel-attention",
     relation: "prerequisite",
     reason:
-      "KV block마다 부분 attention을 누적하려면 running max와 분모를 갱신하는 online softmax가 필요하다.",
+      "KV block 마다 부분 attention 을 누적하려면 running max 와 분모를 갱신하는 online softmax 가 필요하다.",
   },
   {
     from: "long-context-prefill-quadratic-regime",
@@ -80317,7 +80317,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-resource-efficiency",
     relation: "constrains",
     reason:
-      "performance per watt 의 분모는 TDP 명판이 아니라 부하 중 실측 wall power 여야 합니다.",
+      "performance per watt 의 분모는 TDP 명판이 아니라 부하 중 실측 wall power 여야 한다.",
   },
   {
     from: "gpu-hour-throughput-unit",
@@ -80413,110 +80413,110 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "parallelism-mesh-strategy",
     relation: "constrains",
     reason:
-      "layer 마다 두 번인 TP 통신이 TP 를 빠른 link 안에 가둬야 하는 이유를 줍니다.",
+      "layer 마다 두 번인 TP 통신이 TP 를 빠른 link 안에 가둬야 하는 이유가 된다.",
   },
   {
     from: "pipeline-parallel-bubble",
     to: "parallelism-mesh-strategy",
     relation: "constrains",
     reason:
-      "PP 의 bubble 과 latency penalty 가 PP degree 를 node 수 이상으로 올리지 않게 합니다.",
+      "PP 의 bubble 과 latency penalty 는 PP degree 를 node 수 이상으로 올리지 않게 한다.",
   },
   {
     from: "data-parallel-replicas",
     to: "parallelism-mesh-strategy",
     relation: "constrains",
     reason:
-      "replica 가 GPU 묶음에 들어갈 때만 DP 축이 열리므로 memory 가 mesh 의 첫 제약입니다.",
+      "replica 가 GPU 묶음에 들어갈 때만 DP 축이 열리므로 memory 가 mesh 의 첫 제약이다.",
   },
   {
     from: "nvlink-device-fabric-boundary",
     to: "node-boundary-fabric-tiers",
     relation: "prerequisite",
     reason:
-      "NVLink·NVSwitch path 가 node-local 로 한정된다는 경계 위에서 두 계층이 나뉩니다.",
+      "NVLink·NVSwitch path가 node-local로 한정된다는 경계 위에서 두 계층이 나뉜다.",
   },
   {
     from: "collective-alpha-beta-cost-model",
     to: "node-boundary-fabric-tiers",
     relation: "prerequisite",
     reason:
-      "두 계층의 차이를 α 와 B 의 값으로 적어야 배치 계산에 넣을 수 있습니다.",
+      "두 계층의 차이는 α 와 B 의 값으로 적어야 배치 계산에 넣을 수 있다.",
   },
   {
     from: "node-boundary-fabric-tiers",
     to: "topology-aware-shard-placement",
     relation: "constrains",
     reason:
-      "어느 link 가 18 배 느린지 알아야 통신이 잦은 축을 어디에 둘지 정할 수 있습니다.",
+      "어느 link가 18배 느린지 알아야 통신이 잦은 축을 어디에 둘지 정할 수 있다.",
   },
   {
     from: "parallelism-mesh-strategy",
     to: "topology-aware-shard-placement",
     relation: "produces",
     reason:
-      "mesh 가 정해진 뒤에 그 좌표를 물리 GPU 에 대응시키는 placement 문제가 생깁니다.",
+      "mesh가 정해지고 나면 그 좌표를 물리 GPU에 대응시키는 placement 문제가 생긴다.",
   },
   {
     from: "topology-aware-shard-placement",
     to: "comm-to-compute-ratio-bottleneck",
     relation: "optimizes",
     reason:
-      "TP 를 NVSwitch 안에 가두는 placement 가 통신 대 계산 비율을 3.2 에서 0.2 로 낮춥니다.",
+      "TP를 NVSwitch 안에 가두는 placement는 통신 대 계산 비율을 3.2에서 0.2로 낮춘다.",
   },
   {
     from: "tp-allreduce-per-layer",
     to: "comm-to-compute-ratio-bottleneck",
     relation: "produces",
-    reason: "layer 당 all-reduce 시간의 합이 비율의 분자인 통신 시간입니다.",
+    reason: "layer 당 all-reduce 시간의 합이 비율의 분자인 통신 시간이다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "comm-to-compute-ratio-bottleneck",
     relation: "prerequisite",
-    reason: "decode 의 weight 읽기 시간이 비율의 분모인 계산 시간이다.",
+    reason: "decode의 weight 읽기 시간이 비율의 분모인 계산 시간이다.",
   },
   {
     from: "comm-to-compute-ratio-bottleneck",
     to: "strong-weak-scaling-efficiency",
     relation: "produces",
     reason:
-      "숨기지 못한 통신 비율 R(1−o) 가 strong scaling 이 100% 에 못 미치는 양을 정합니다.",
+      "숨기지 못한 통신 비율 R(1−o)가 strong scaling이 100%에 못 미치는 양을 정한다.",
   },
   {
     from: "quantized-kernel-amdahl-bound",
     to: "strong-weak-scaling-efficiency",
     relation: "extends",
     reason:
-      "나눌 수 없는 부분이 상한을 정한다는 Amdahl 형태를 통신 비율로 다시 쓴 것이 scaling efficiency 식입니다.",
+      "나눌 수 없는 부분이 상한을 정한다는 Amdahl 형태를 통신 비율로 다시 쓰면 scaling efficiency 식이 된다.",
   },
   {
     from: "data-parallel-replicas",
     to: "strong-weak-scaling-efficiency",
     relation: "evaluates",
     reason:
-      "replica 를 늘려 요청도 늘리는 DP 가 weak scaling 을 재는 축입니다.",
+      "replica 를 늘려 요청도 늘리는 DP 가 weak scaling 을 재는 축이다.",
   },
   {
     from: "cuda-stream-ordering",
     to: "communication-compute-overlap",
     relation: "prerequisite",
     reason:
-      "다른 stream 이 독립성을 표현하고 실제 겹침은 자원이 허용할 때만 생긴다는 계약 위에서 overlap 이 성립합니다.",
+      "다른 stream은 독립성을 표현할 뿐이고 실제 겹침은 자원이 허용할 때에만 생긴다는 계약 위에서 overlap이 성립한다.",
   },
   {
     from: "communication-compute-overlap",
     to: "comm-to-compute-ratio-bottleneck",
     relation: "optimizes",
     reason:
-      "겹친 비율 o 만큼 step 에 더해지는 통신을 지워 효율 1/(1 + R(1−o)) 를 올립니다.",
+      "겹친 비율 o만큼 step에 더해지는 통신을 지워 효율 1/(1 + R(1−o))를 올린다.",
   },
   {
     from: "sequence-and-context-parallel-attention",
     to: "communication-compute-overlap",
     relation: "extends",
     reason:
-      "Ring Attention 이 KV 전송을 blockwise attention 계산 뒤에 숨긴 것이 overlap 의 구체 예입니다.",
+      "Ring Attention 이 KV 전송을 blockwise attention 계산 뒤에 숨긴 것이 overlap 의 구체적인 예다.",
   },
   {
     from: "conditional-expert-ffn",
@@ -80564,7 +80564,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "all-to-all-collective",
     relation: "prerequisite",
     reason:
-      "같은 communicator의 rank가 함께 참여하고 placement가 data movement를 정한다는 계약 위에서 all-to-all이 정의됩니다.",
+      "같은 communicator의 rank가 함께 참여하고 placement가 data movement를 정한다는 계약 위에서 all-to-all이 정의된다.",
   },
   {
     from: "expert-parallel-dispatch-cost",
@@ -80578,7 +80578,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "expert-locality-node-limited-routing",
     relation: "prerequisite",
     reason:
-      "Node 안 NVLink와 node 밖 IB의 경계가 있어야 어느 복사본이 비싼 link를 건너는지 나눌 수 있습니다.",
+      "Node 안 NVLink와 node 밖 IB의 경계가 있어야 어느 복사본이 비싼 link를 건너는지 나눌 수 있다.",
   },
   {
     from: "all-to-all-collective",
@@ -85533,14 +85533,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multi-gpu-vram-strategies",
     relation: "prerequisite",
     reason:
-      "weight를 열·행으로 나누는 tensor parallel 분할 방법이 있어야 2-way GPU 구성의 실제 배분이 성립한다.",
+      "Weight를 열·행으로 나누는 tensor parallel 분할 방법이 있어야 2-way GPU 구성의 실제 배분이 성립한다.",
   },
   {
     from: "nvlink-device-fabric-boundary",
     to: "multi-gpu-vram-strategies",
     relation: "constrains",
     reason:
-      "node-local NVLink 대역폭이 있느냐가 2-way 구성에서 partition traffic을 감당할 수 있는지를 제한한다.",
+      "Node-local NVLink 대역폭이 있느냐가 2-way 구성에서 partition traffic을 감당할 수 있는지를 제한한다.",
   },
   {
     from: "moe-residency-active-path-boundary",
@@ -85840,14 +85840,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consumer-gpu-interconnect-regression",
     relation: "prerequisite",
     reason:
-      "전용 링크와 fabric의 경계를 알아야 소비자 카드에서 그 경로가 사라졌을 때 무엇이 남는지 계산할 수 있습니다.",
+      "전용 링크와 fabric의 경계를 알아야 소비자 카드에서 그 경로가 사라졌을 때 무엇이 남는지 계산할 수 있다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "consumer-gpu-interconnect-regression",
     relation: "constrains",
     reason:
-      "전용 링크가 없으면 카드 간 상한이 PCIe raw bandwidth 공식으로 그대로 결정됩니다.",
+      "전용 링크가 없으면 카드 간 상한은 PCIe raw bandwidth 공식으로 그대로 정해진다.",
   },
   {
     from: "expert-parallel-dispatch-cost",
@@ -85861,7 +85861,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "moe-vs-dense-interconnect-sensitivity",
     relation: "contrasts",
     reason:
-      "layer마다 고정된 대칭 all-reduce와 라우팅에 따라 달라지는 비대칭 all-to-all을 같은 축에서 대비합니다.",
+      "layer마다 고정된 대칭 all-reduce와, 라우팅에 따라 달라지는 비대칭 all-to-all을 같은 축에서 대비한다.",
   },
   {
     from: "moe-vs-dense-interconnect-sensitivity",
@@ -85875,7 +85875,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "interconnect-bound-parallelism-switch",
     relation: "constrains",
     reason:
-      "all-reduce를 피한 대가로 stage 사이 유휴 구간이 생기므로 전환의 이득이 무조건 크지는 않습니다.",
+      "all-reduce를 피한 대가로 stage 사이 유휴 구간이 생기니 전환의 이득이 무조건 크지는 않다.",
   },
   {
     from: "unofficial-gpu-mod-support-boundary",
@@ -86372,14 +86372,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "interconnect-topology-philosophy",
     relation: "prerequisite",
     reason:
-      "전용 링크와 fabric의 정의를 알아야 스위치·메시·이더넷 세 방식을 같은 축에서 비교할 수 있습니다.",
+      "전용 링크와 fabric의 정의를 알아야 스위치·메시·이더넷 세 방식을 같은 축에서 비교할 수 있다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "interconnect-topology-philosophy",
     relation: "prerequisite",
     reason:
-      "표준 버스의 대역폭 공식이 있어야 전용 링크가 무엇을 더 주는지 계산됩니다.",
+      "표준 버스의 대역폭 공식이 있어야 전용 링크가 무엇을 더 주는지 계산된다.",
   },
   { from: "interconnect-topology-philosophy", to: "scale-up-scale-out-boundary", relation: "produces", reason: "병렬화 방식의 통신 빈도와 topology를 맞추면 한 요청이 넘을 경계가 드러납니다." },
   { from: "moe-vs-dense-interconnect-sensitivity", to: "interconnect-topology-philosophy", relation: "evaluates", reason: "MoE의 all-to-all 쏠림은 topology와 collective tail의 차이를 드러내는 시험입니다." },
@@ -86409,7 +86409,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "pcie-transaction-bandwidth-latency",
     to: "pcie-lane-budget",
     relation: "prerequisite",
-    reason: "레인당 대역폭 공식이 있어야 폭을 줄이는 선택의 대가를 계산할 수 있습니다.",
+    reason: "레인당 대역폭 공식이 있어야 폭을 줄이는 선택의 대가를 계산할 수 있다.",
   },
   {
     from: "pcie-lane-budget",
@@ -86421,7 +86421,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "pcie-topology-peer-path",
     to: "lane-sharing-concurrency-cost",
     relation: "prerequisite",
-    reason: "경로에 따라 달성 대역폭이 달라진다는 사실이 스위치 아래 배치 판단의 근거입니다.",
+    reason: "경로에 따라 달성 대역폭이 달라진다는 사실이 스위치 아래 배치를 판단하는 근거다.",
   },
   {
     from: "nvme-device-path-lane-budget",
@@ -86475,61 +86475,61 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "card-cooling-type-boundary",
     to: "chassis-airflow-direction-contract",
     relation: "produces",
-    reason: "카드가 바람을 어디로 버리느냐가 섀시 기류 방향 요구를 만듭니다.",
+    reason: "카드가 바람을 어디로 버리느냐가 섀시 기류 방향 요구를 만든다.",
   },
   {
     from: "module-form-factor-consequences",
     to: "card-cooling-type-boundary",
     relation: "prerequisite",
-    reason: "폼팩터가 전력 상한을 정하고 그 전력이 감당 가능한 냉각 방식을 좁힙니다.",
+    reason: "폼팩터가 전력 상한을 정하고 그 전력이 감당 가능한 냉각 방식을 좁힌다.",
   },
   {
     from: "nameplate-versus-sustained-power",
     to: "feed-redundancy-capacity-rule",
     relation: "prerequisite",
-    reason: "어떤 부하 값을 기준으로 삼는지 정해야 각 경로가 감당할 용량을 계산할 수 있습니다.",
+    reason: "어떤 부하 값을 기준으로 삼는지 정해야 각 경로가 감당할 용량을 계산할 수 있다.",
   },
   {
     from: "card-cooling-type-boundary",
     to: "nameplate-versus-sustained-power",
     relation: "constrains",
-    reason: "냉각 방식이 허용하는 전력 등급이 섀시의 지속 부하 범위를 먼저 제한합니다.",
+    reason: "냉각 방식이 허용하는 전력 등급이 섀시의 지속 부하 범위를 먼저 제한한다.",
   },
   {
     from: "rack-floor-load-check",
     to: "point-load-mitigation",
     relation: "produces",
-    reason: "두 값을 각각 계산해 보면 어느 쪽이 넘치는지에 따라 필요한 완화 수단이 정해집니다.",
+    reason: "두 값을 각각 계산해 보면 어느 쪽이 넘치는지에 따라 필요한 완화 수단이 정해진다.",
   },
   {
     from: "rack-floor-load-check",
     to: "seismic-anchoring-requirement",
     relation: "constrains",
-    reason: "무게가 클수록 흔들릴 때 생기는 추가 힘도 커져 요구되는 고정이 함께 커집니다.",
+    reason: "무게가 클수록 흔들릴 때 생기는 추가 힘도 커져 요구되는 고정이 함께 커진다.",
   },
   {
     from: "seismic-anchoring-requirement",
     to: "point-load-mitigation",
     relation: "constrains",
-    reason: "앵커 위치와 분산판 시공이 서로 간섭할 수 있어 함께 계획해야 합니다.",
+    reason: "앵커 위치와 분산판 시공은 서로 간섭할 수 있어 함께 계획해야 한다.",
   },
   {
     from: "chassis-airflow-direction-contract",
     to: "rack-floor-load-check",
     relation: "contrasts",
-    reason: "기류는 배치 간격을 좁히려 하고 하중은 넓히려 해서 랙 배치에서 두 요구가 맞섭니다.",
+    reason: "기류는 배치 간격을 좁히려 하고 하중은 넓히려 해서 랙 배치에서 두 요구가 맞선다.",
   },
   {
     from: "consumer-gpu-interconnect-regression",
     to: "card-cooling-type-boundary",
     relation: "contrasts",
-    reason: "소비자 카드가 개방형 축류를 쓰는 이유와 서버 카드가 후면 배기를 쓰는 이유를 같은 축에서 구분합니다.",
+    reason: "소비자 카드가 개방형 축류를 쓰는 이유와 서버 카드가 후면 배기를 쓰는 이유를 같은 축에서 구분한다.",
   },
   {
     from: "feed-redundancy-capacity-rule",
     to: "seismic-anchoring-requirement",
     relation: "contrasts",
-    reason: "전기 이중화와 구조 고정은 서로 다른 실패를 막는 장치라 한쪽이 다른 쪽을 대신하지 않습니다.",
+    reason: "전기 이중화와 구조 고정은 서로 다른 실패를 막는 장치라 한쪽이 다른 쪽을 대신하지 않는다.",
   },
   {
     from: "defense-layer-cost-gradient",
@@ -96001,7 +96001,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-cluster-compatibility-manifest",
     relation: "prerequisite",
     reason:
-      "NCCL 결과의 측정 경계를 알아야 version 조합 변경 뒤 collective correctness와 성능을 서로 다른 acceptance 열로 기록할 수 있습니다.",
+      "NCCL 결과의 측정 경계를 알아야 version 조합 변경 뒤 collective correctness와 성능을 서로 다른 acceptance 열로 기록할 수 있다.",
   },
   {
     from: "doca-ofed-profile-boundary",
@@ -96015,7 +96015,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gang-scheduling-resource-ownership",
     relation: "prerequisite",
     reason:
-      "같은 communicator의 rank가 함께 참여해야 한다는 계약이 있어야 여러 node·GPU 묶음을 동시에 시작해야 하는 이유를 설명할 수 있습니다.",
+      "같은 communicator의 rank가 함께 참여해야 한다는 계약이 있어야 여러 node·GPU 묶음을 동시에 시작해야 하는 이유를 설명할 수 있다.",
   },
   {
     from: "gang-scheduling-resource-ownership",
@@ -96029,35 +96029,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "storage-io-completion-path",
     relation: "extends",
     reason:
-      "일반 storage tier의 device·integrity 검증에서 application-visible·durable 완료까지 추적 범위를 확장합니다.",
+      "일반 storage tier의 device·integrity 검증에서 application-visible·durable 완료까지 추적 범위를 넓힌다.",
   },
   {
     from: "storage-io-completion-path",
     to: "ai-storage-tier-commit-boundary",
     relation: "prerequisite",
     reason:
-      "write·fsync·rename·remote acknowledgement가 무엇을 완료하는지 알아야 local cache와 shared checkpoint의 publish 경계를 정할 수 있습니다.",
+      "write·fsync·rename·remote acknowledgement가 무엇을 완료하는지 알아야 local cache와 shared checkpoint의 publish 경계를 정할 수 있다.",
   },
   {
     from: "ai-storage-tier-commit-boundary",
     to: "ai-storage-io-budget",
     relation: "constrains",
     reason:
-      "어느 data를 공유 영역에 commit하고 어느 shard를 local cache로 다시 만들지 정해야 단계별 throughput·IOPS·recovery 예산을 계산할 수 있습니다.",
+      "어느 data를 공유 영역에 commit하고 어느 shard를 local cache로 다시 만들지 정해야 단계별 throughput·IOPS·recovery 예산을 계산할 수 있다.",
   },
   {
     from: "ai-storage-io-budget",
     to: "storage-degraded-recovery-acceptance",
     relation: "prerequisite",
     reason:
-      "정상 workload의 request size·concurrency·deadline을 먼저 고정해야 degraded와 rebuild 중 보존해야 할 SLO를 시험할 수 있습니다.",
+      "정상 workload의 request size·concurrency·deadline을 먼저 고정해야 degraded와 rebuild 중 보존해야 할 SLO를 시험할 수 있다.",
   },
   {
     from: "rack-electrical-redundancy-envelope",
     to: "b300-rack-power-thermal-budget",
     relation: "prerequisite",
     reason:
-      "한 feed 상실 뒤 남은 허용 capacity를 계산하는 기초가 있어야 B300 2대·4대 rack의 average·peak·N−1 예산을 만들 수 있습니다.",
+      "한 feed를 잃은 뒤 남은 허용 capacity를 계산하는 기초가 있어야 B300 2대·4대 rack의 average·peak·N−1 예산을 만들 수 있다.",
   },
   {
     from: "rdhx-dlc-cooling-boundary",
@@ -97173,12 +97173,12 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "burden-of-proof", to: "evidence-exclusion", relation: "constrains", reason: "국가가 높은 증명 기준을 넘으려 해도 적법 절차를 위반한 자료를 무조건 사용할 수 있는 것은 아닙니다." },
   { from: "evidence-independence", to: "burden-of-proof", relation: "constrains", reason: "중복된 자료를 여러 독립 증거로 부풀리면 합리적 의심 없는 증명 판단의 근거가 왜곡됩니다." },
   { from: "accelerator-deployment-boundary", to: "accelerator-comparison-axes", relation: "prerequisite", reason: "실제로 확보할 수 없는 system·service는 메모리와 성능 비교에 들어갈 수 없습니다." },
-  { from: "nvlink-device-fabric-boundary", to: "scale-up-scale-out-boundary", relation: "prerequisite", reason: "장치 link와 여러 장을 잇는 fabric의 차이를 알아야 촘촘한 domain의 범위를 읽을 수 있습니다." },
+  { from: "nvlink-device-fabric-boundary", to: "scale-up-scale-out-boundary", relation: "prerequisite", reason: "장치 link와 여러 장을 잇는 fabric의 차이를 알아야 촘촘한 domain의 범위를 읽을 수 있다." },
   { from: "module-form-factor-consequences", to: "accelerator-deployment-boundary", relation: "constrains", reason: "전력·냉각·OEM BOM과 site 준비 조건이 자체 랙에서 실제 조달할 수 있는 후보를 좁힙니다." },
   { from: "b300-port-split-identity", to: "switchless-fullmesh-port-budget", relation: "produces", reason: "실제 사용 가능한 물리 OSFP 수가 full-mesh 규모의 상한을 만듭니다." },
-  { from: "roce-v2-gid-routing", to: "peer-aware-gid-selection", relation: "prerequisite", reason: "Netdev IP와 GID index가 QP source path를 정하는 원리를 재사용합니다." },
+  { from: "roce-v2-gid-routing", to: "peer-aware-gid-selection", relation: "prerequisite", reason: "Netdev IP와 GID index가 QP source path를 정하는 원리를 다시 쓴다." },
   { from: "point-to-point-subnet-manifest", to: "peer-aware-gid-selection", relation: "produces", reason: "고유 /30이 remote peer와 같은 local GID를 식별합니다." },
-  { from: "nccl-algbw-busbw-boundary", to: "switchless-collective-measurement-boundary", relation: "prerequisite", reason: "Busbw를 wire payload와 구분해야 787.211GB/s를 올바르게 읽습니다." },
+  { from: "nccl-algbw-busbw-boundary", to: "switchless-collective-measurement-boundary", relation: "prerequisite", reason: "Busbw를 wire payload와 구분해야 787.211GB/s를 올바르게 읽는다." },
   { from: "switchless-failure-domain", to: "switchless-collective-measurement-boundary", relation: "evaluates", reason: "정상 결과뿐 아니라 link-loss 뒤 영향과 복구를 같은 acceptance에 넣습니다." },
   { from: "cfd-conservation-law-system", to: "finite-volume-cell-balance", relation: "produces", reason: "Control-volume 보존식을 shared face flux의 cell 장부로 이산화합니다." },
   { from: "cfd-stencil-neighborhood", to: "cfd-gpu-memory-mapping", relation: "produces", reason: "Mesh connectivity가 indirect gather와 halo communication을 만듭니다." },
@@ -97188,7 +97188,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "delivery-path-hold-point",
     to: "rack-floor-load-check",
     relation: "prerequisite",
-    reason: "최종 위치의 정적 하중과 별도로 그 위치까지 가는 경로의 이동·집중 하중을 먼저 승인해야 합니다.",
+    reason: "최종 위치의 정적 하중과 별도로 그 위치까지 가는 경로의 이동·집중 하중을 먼저 승인해야 한다.",
   },
   { from: "latency-throughput-tradeoff", to: "aggregate-vs-per-request-output-speed", relation: "prerequisite", reason: "같은 실행 묶음을 사용자 간격과 서버 합계로 읽는 관점이 있어야, 합계를 동시 수로 나눈 몫을 구분할 수 있다." },
   { from: "aggregate-vs-per-request-output-speed", to: "agent-p25-output-speed", relation: "prerequisite", reason: "평균 몫이 약속 판정에 부족하다는 점이 하위 25퍼센트 지점을 따로 재는 이유가 됩니다." },
@@ -97204,21 +97204,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "closed-loop-agent-trace-replay", to: "max-concurrent-agents-under-slo", relation: "produces", reason: "지수 증가와 이분 탐색을 거친 마지막 통과 동시 수가 이 지표의 측정값입니다." },
   { from: "max-concurrent-agents-under-slo", to: "slo-capex-breakeven-inversion", relation: "prerequisite", reason: "최대 동시 수에서 잰 총 출력 속도가 손익분기 계산의 분모로 들어갑니다." },
   { from: "utilization-breakeven", to: "slo-capex-breakeven-inversion", relation: "extends", reason: "가동률로 고정비 단가를 나누는 손익분기 틀에 처리량 분모와 API 혼합 단가를 더해 구입비 상한을 역산합니다." },
-  { from: "pcie-topology-peer-path", to: "pcie-only-moe-node-topology", relation: "prerequisite", reason: "카드 사이 peer 경로가 스위치·소켓·호스트 중 어디를 지나는지 알아야 8장 노드 배치를 고를 수 있습니다." },
+  { from: "pcie-topology-peer-path", to: "pcie-only-moe-node-topology", relation: "prerequisite", reason: "카드 사이 peer 경로가 스위치·소켓·호스트 중 어디를 지나는지 알아야 8장 노드 배치를 고를 수 있다." },
   { from: "accelerator-numa-locality", to: "pcie-only-moe-node-topology", relation: "constrains", reason: "카드와 NIC가 어느 소켓 아래 있는지가 소켓 경유 길과 GPUDirect RDMA 경로를 함께 정합니다." },
-  { from: "tp-allreduce-per-layer", to: "tp-sync-latency-budget", relation: "prerequisite", reason: "층마다 두 번 all-reduce가 일어난다는 사실이 토큰당 122번이라는 횟수의 출발점입니다." },
+  { from: "tp-allreduce-per-layer", to: "tp-sync-latency-budget", relation: "prerequisite", reason: "층마다 all-reduce가 두 번 일어난다는 사실이 토큰당 122번이라는 횟수의 출발점이다." },
   { from: "tp-sync-latency-budget", to: "decode-memory-bound-regime", relation: "contrasts", reason: "PCIe 노드의 단일 스트림은 가중치 읽기 1.25ms보다 동기화 왕복이 시간을 더 많이 차지해 메모리 바운드 설명과 갈린다." },
   { from: "pcie-only-moe-node-topology", to: "tp-sync-latency-budget", relation: "constrains", reason: "배치가 정한 길의 길이가 동기화 한 번의 왕복 지연을 정하므로 단일 스트림 속도를 제약합니다." },
   { from: "tp-sync-latency-budget", to: "p2p-latency-concurrency-inversion", relation: "prerequisite", reason: "단일 스트림은 지연이, 고동시성은 한 번에 실어 보내는 양이 지배한다는 구분이 설정 반전을 읽는 전제입니다." },
-  { from: "data-parallel-replicas", to: "replica-first-node-network-sizing", relation: "prerequisite", reason: "노드마다 독립 복제본을 두는 데이터 병렬이 노드 사이 카드 통신을 0으로 만드는 근거입니다." },
-  { from: "gpudirect-rdma-topology", to: "replica-first-node-network-sizing", relation: "constrains", reason: "같은 root complex와 스위치 경로 조건 때문에 RDMA는 노드별 증명 뒤에만 켤 수 있습니다." },
+  { from: "data-parallel-replicas", to: "replica-first-node-network-sizing", relation: "prerequisite", reason: "노드마다 독립 복제본을 두는 데이터 병렬이 노드 사이 카드 통신을 0으로 만드는 근거다." },
+  { from: "gpudirect-rdma-topology", to: "replica-first-node-network-sizing", relation: "constrains", reason: "같은 root complex와 스위치 경로라는 조건 때문에 RDMA는 노드별로 증명한 뒤에만 켤 수 있다." },
   { from: "replica-first-node-network-sizing", to: "expert-parallelism", relation: "contrasts", reason: "노드를 넘는 expert 분산은 층마다 모든 노드가 토큰을 주고받아 PCIe·RoCE 노드에서는 복제본 확장과 반대 선택이 됩니다." },
   { from: "mla-weight-absorption", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "흡수 뒤 decode가 latent 하나를 공유하는 MQA 모양이 되어 나눌 KV head가 1개뿐이라는 것이 복제의 원인입니다." },
-  { from: "tensor-parallel-linear-sharding", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "TP가 attention을 head 단위로 나눈다는 규칙을 알아야 head가 하나인 KV가 왜 나뉘지 않는지 설명할 수 있습니다." },
+  { from: "tensor-parallel-linear-sharding", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "TP가 attention을 head 단위로 나눈다는 규칙을 알아야 head가 하나인 KV가 왜 나뉘지 않는지 설명할 수 있다." },
   { from: "grouped-query-kv-sharing", to: "mla-kv-tp-replication", relation: "contrasts", reason: "GQA는 KV head 수까지는 TP로 나뉘고 그것을 넘을 때만 복제되지만, MLA는 TP 2부터 장마다 통째로 복제된다." },
   { from: "per-token-kv-byte", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "token당 KV byte 공식에 rank가 드는 head 수와 token 나눔을 넣어 장 단위 byte로 바꾼다." },
   { from: "mla-kv-tp-replication", to: "decode-context-parallel", relation: "prerequisite", reason: "같은 KV를 복제로 든 rank가 있어야 그 rank들을 token 축으로 묶어 복제를 분할로 바꿀 수 있습니다." },
-  { from: "decode-context-parallel", to: "sequence-and-context-parallel-attention", relation: "extends", reason: "context parallel의 token 축 분할을 decode에 적용하되 KV는 제자리에 두고 query와 부분 결과만 옮깁니다." },
+  { from: "decode-context-parallel", to: "sequence-and-context-parallel-attention", relation: "extends", reason: "context parallel의 token 축 분할을 decode에 적용하되, KV는 제자리에 두고 query와 부분 결과만 옮긴다." },
   { from: "online-softmax", to: "partial-attention-lse-merge", relation: "prerequisite", reason: "조각마다 분모를 갱신하는 online softmax의 보정과 rank 사이의 부분 결과를 합치는 일은 같은 원리다." },
   { from: "partial-attention-lse-merge", to: "decode-context-parallel", relation: "prerequisite", reason: "rank마다 다른 분모로 계산한 부분 attention을 LSE로 맞춰 더해야 token을 나눠도 값이 같습니다." },
   { from: "kv-cache-quantization", to: "decode-context-parallel", relation: "contrasts", reason: "FP8 KV는 숫자 byte를 줄이고 DCP는 장당 token 수를 줄여, 서로 다른 축의 두 배수가 곱해집니다." },
@@ -97226,11 +97226,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "moe-batch-expert-union", to: "decode-memory-bound-regime", relation: "constrains", reason: "batch가 커질수록 MoE decode가 읽는 가중치가 전체에 가까워져 대역폭 상한을 다시 계산해야 한다." },
   { from: "grouped-query-kv-sharing", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "KV head 수가 head 축으로 나눌 수 있는 조각 수의 상한이라 사본 배수의 분모가 된다." },
   { from: "mla-latent-kv-compression", to: "kv-shard-replication-factor", relation: "constrains", reason: "latent 하나는 KV head 수 1처럼 동작해서 TP 장 수만큼 같은 기록을 복제하게 된다." },
-  { from: "sequence-and-context-parallel-attention", to: "kv-shard-replication-factor", relation: "optimizes", reason: "token 축 분할(DCP)이 head 축으로 줄일 수 없던 사본 배수를 다시 1로 낮춥니다." },
+  { from: "sequence-and-context-parallel-attention", to: "kv-shard-replication-factor", relation: "optimizes", reason: "token 축 분할(DCP)은 head 축으로 줄일 수 없던 사본 배수를 다시 1로 낮춘다." },
   { from: "architecture-serving-cost-profile", to: "kv-shard-replication-factor", relation: "produces", reason: "다섯 질문 가운데 나누는 방식 질문의 답이 이 배수로 계산됩니다." },
   { from: "architecture-serving-cost-profile", to: "moe-batch-expert-union", relation: "produces", reason: "token당 읽는 byte 질문을 batch 조건까지 답하려면 expert 합집합이 필요합니다." },
   { from: "model-request-memory-growth-classes", to: "architecture-serving-cost-profile", relation: "prerequisite", reason: "길이에 비례하는 KV와 고정 state를 나눠 세는 틀이 에이전트당 기록 질문의 바탕이다." },
-  { from: "tp-allreduce-per-layer", to: "scale-out-capacity-vs-stream-speed", relation: "constrains", reason: "token마다 2L회 합치기가 노드 간 지연을 맞기 때문에 노드를 넘는 확장은 TP가 아닌 PP·복제본이 됩니다." },
+  { from: "tp-allreduce-per-layer", to: "scale-out-capacity-vs-stream-speed", relation: "constrains", reason: "token마다 2L회 합치기가 노드 간 지연을 맞기 때문에, 노드를 넘는 확장은 TP가 아니라 PP·복제본이 된다." },
   { from: "scale-out-capacity-vs-stream-speed", to: "expert-parallelism", relation: "contrasts", reason: "노드 간 wide-EP는 NVLink·RDMA 조건이 맞을 때만 용량을 늘리고 PCIe 노드에서는 복제본이 대안입니다." },
   { from: "architecture-serving-cost-profile", to: "scale-out-capacity-vs-stream-speed", relation: "produces", reason: "네트워크 질문의 답이 노드를 늘릴 때 무엇이 좋아지고 무엇이 그대로인지로 정리됩니다." },
   { from: "mla-kv-tp-replication", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "MLA가 TP rank마다 통째로 복제되는 특수한 경우를 KV head 수와 DCP 조각 수의 일반식으로 넓힙니다." },
@@ -97247,19 +97247,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "feed-redundancy-capacity-rule",
     to: "dual-feed-continuous-forty-percent",
     relation: "extends",
-    reason: "각 경로가 전체 부하를 혼자 들어야 한다는 설치 전 요건에 연속 부하 80%를 곱해 운영 중 피드당 한도로 바꿉니다.",
+    reason: "각 경로가 전체 부하를 혼자 들어야 한다는 설치 전 요건에 연속 부하 80%를 곱해 운영 중 피드당 한도로 바꾼다.",
   },
   {
     from: "nameplate-versus-sustained-power",
     to: "dual-feed-continuous-forty-percent",
     relation: "prerequisite",
-    reason: "피드 한도를 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값의 구분이 먼저 필요합니다.",
+    reason: "피드 한도와 비교할 값은 명판이 아니라 실제로 읽히는 지속 전류이므로 두 값부터 구분해야 한다.",
   },
   {
     from: "rack-electrical-redundancy-envelope",
     to: "power-path-shared-cause",
     relation: "extends",
-    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀 두 경로가 한 원인을 나눠 갖는 자리를 찾습니다.",
+    reason: "랙 단의 A/B 상실 계산을 변전소·방·콘센트 줄까지 넓혀, 두 경로가 한 원인을 나눠 갖는 자리를 찾는다.",
   },
   {
     from: "power-path-shared-cause",
@@ -97295,7 +97295,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "nameplate-versus-sustained-power",
     to: "dcbill-two-part-tariff",
     relation: "prerequisite",
-    reason: "청구서의 kWh와 15분 최대수요는 명판이 아니라 실제 지속 부하에서 나오므로 두 값의 구분이 먼저 필요합니다.",
+    reason: "청구서의 kWh와 15분 최대수요는 명판이 아니라 실제 지속 부하에서 나오므로 두 값부터 구분해야 한다.",
   },
   {
     from: "dcbill-two-part-tariff",
@@ -97319,7 +97319,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "server-input-power-heat-balance",
     to: "dcbill-pue-measurement-level",
     relation: "prerequisite",
-    reason: "서버 입력 전력이 곧 방의 열이 된다는 경계를 알아야 PUE 분모를 서버 입력에서 재는 이유가 보입니다.",
+    reason: "서버 입력 전력이 곧 방의 열이 된다는 경계를 알아야 PUE 분모를 서버 입력에서 재는 이유가 보인다.",
   },
   {
     from: "dcbill-pue-measurement-level",
@@ -97355,7 +97355,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "server-input-power-heat-balance",
     to: "dccool-room-temperature-rise-rate",
     relation: "prerequisite",
-    reason: "서버 입력 전력이 거의 그대로 방 열이 된다는 경계가 있어야 IT 전력을 공기 열용량으로 나눠 상승 속도를 셀 수 있습니다.",
+    reason: "서버 입력 전력이 거의 그대로 방 열이 된다는 경계가 있어야 IT 전력을 공기 열용량으로 나눠 상승 속도를 셀 수 있다.",
   },
   {
     from: "transfer-gap-ride-through",
@@ -97385,13 +97385,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cooling-thermal-resistance-airflow-path",
     to: "dccool-pump-loss-ride-through",
     relation: "prerequisite",
-    reason: "칩에서 냉각수와 시설까지의 열 경로를 알아야 어느 펌프가 멈췄는지에 따라 남는 열 저장소가 달라지는 이유가 보입니다.",
+    reason: "칩에서 냉각수와 시설까지의 열 경로를 알아야, 어느 펌프가 멈췄는지에 따라 남는 열 저장소가 달라지는 이유가 보인다.",
   },
   {
     from: "card-cooling-type-boundary",
     to: "dccool-tcs-coolant-quality",
     relation: "prerequisite",
-    reason: "직접 액체 냉각을 고른 뒤에야 2차 루프의 물과 필터와 유량을 운영 중에 지키는 일이 생깁니다.",
+    reason: "직접 액체 냉각을 고른 뒤에야 2차 루프의 물과 필터와 유량을 운영 중에 지키는 일이 생긴다.",
   },
   {
     from: "dccool-free-cooling-hours-by-supply-temp",
@@ -98872,7 +98872,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "rack-floor-load-check",
     to: "dc-rack-assumption-overflow",
     relation: "prerequisite",
-    reason: "랙 한 대의 면하중을 발자국으로 나누는 점검을 알아야 AI 랙의 바닥 하중이 옛 가정을 넘는지 비교할 수 있습니다.",
+    reason: "랙 한 대의 면하중을 발자국으로 나누는 점검을 알아야 AI 랙의 바닥 하중이 옛 가정을 넘는지 비교할 수 있다.",
   },
   {
     from: "dc-rack-assumption-overflow",
@@ -98880,14 +98880,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     relation: "contrasts",
     reason: "랙이 건물 가정을 넘는 문제는 사업자가 설계로 풀 수 있지만 전기를 받는 일정은 건물 밖에서 정해져 풀 수 있는 쪽이 다릅니다.",
   },
-  { from: "rack-floor-load-check", to: "dcfloor-tributary-area-pressure", relation: "extends", reason: "발자국으로 나눈 면하중에 통로 절반씩을 더한 분담 면적을 도입해 방 평균인 설계 활하중과 견줄 수 있게 넓힙니다." },
+  { from: "rack-floor-load-check", to: "dcfloor-tributary-area-pressure", relation: "extends", reason: "발자국으로 나눈 면하중에 통로 절반씩을 더한 분담 면적을 도입해 방 평균인 설계 활하중과 견줄 수 있게 넓힌다." },
   { from: "dcfloor-design-live-load", to: "dcfloor-tributary-area-pressure", relation: "constrains", reason: "설계 활하중이 방 바닥의 평균 허용치라서 비교 대상인 면하중도 분담 면적으로 나눈 평균이어야 합니다." },
   { from: "dcfloor-tributary-area-pressure", to: "dcfloor-area-per-rack-inverse", relation: "prerequisite", reason: "랙 무게의 힘과 분담 면적의 관계를 알아야 허용치에서 거꾸로 랙당 면적을 구할 수 있습니다." },
-  { from: "point-load-mitigation", to: "dcfloor-raised-floor-load-path", relation: "extends", reason: "점하중을 분산판이나 배치로 다루는 방법에서 이중마루 패널과 받침대를 거쳐 슬래브로 내려가는 경로까지 따라갑니다." },
+  { from: "point-load-mitigation", to: "dcfloor-raised-floor-load-path", relation: "extends", reason: "점하중을 분산판이나 배치로 다루는 방법에서 이중마루 패널과 받침대를 거쳐 슬래브로 내려가는 경로까지 따라간다." },
   { from: "dcfloor-raised-floor-load-path", to: "dcfloor-off-rack-loads", relation: "extends", reason: "랙 한 대의 점하중 경로를 본 뒤 같은 바닥과 천장에 더해지는 랙 밖의 하중으로 넓혀 건물 전체를 봅니다." },
   { from: "dcfloor-off-rack-loads", to: "dcfloor-ceiling-height-stack", relation: "constrains", reason: "배관과 버스웨이가 지나갈 자리가 랙 위로 쌓이는 높이를 정해 층고를 올리게 만듭니다." },
   { from: "dcfloor-area-per-rack-inverse", to: "dcfloor-design-live-load", relation: "evaluates", reason: "역산한 랙당 면적이 허용 활하중 값에 따라 몇 배로 갈리는지로 활하중 값이 가진 밀도 제약을 평가합니다." },
-  { from: "card-cooling-type-boundary", to: "dcliq-method-building-demand", relation: "extends", reason: "카드가 어디로 열을 버리느냐의 구분을 건물 쪽에서 받는 요구(배관, 간격, 두 물길, 바닥)로 넓혀 방식을 견줍니다." },
+  { from: "card-cooling-type-boundary", to: "dcliq-method-building-demand", relation: "extends", reason: "카드가 어디로 열을 버리느냐의 구분을 건물 쪽에서 받는 요구(배관, 간격, 두 물길, 바닥)로 넓혀 방식을 견준다." },
   { from: "dcliq-flow-air-vs-water", to: "dcliq-two-loop-boundary", relation: "prerequisite", reason: "물이 같은 열을 훨씬 적은 부피로 나른다는 계산을 알아야 왜 배관이 전산실 안으로 들어오고 물길이 둘로 나뉘는지 이해됩니다." },
   { from: "dcliq-two-loop-boundary", to: "dcliq-residual-air-share", relation: "prerequisite", reason: "열이 물길 둘을 지난다는 그림을 본 뒤에야 그 물길을 타지 않고 공기로 남는 몫을 따로 셀 수 있습니다." },
   { from: "dcliq-method-building-demand", to: "dcliq-retrofit-blockers", relation: "prerequisite", reason: "방식마다 건물에 요구하는 것을 알아야 기존 건물에서 어느 요구가 막히는지 짚을 수 있습니다." },
@@ -98916,56 +98916,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "dceq-datasheet-six-lines", to: "dceq-optics-cost-scales-with-links", relation: "extends", reason: "포트 구성 줄이 정한 포트 수에 선마다 양끝 모듈이라는 곱을 더해 총비용으로 넓힙니다." },
   { from: "dceq-optics-cost-scales-with-links", to: "dceq-price-kinds-and-public-minimum-discount", relation: "prerequisite", reason: "정품과 호환의 배수를 본 뒤에야 가격 종류를 구분하는 이유가 구체적으로 와 닿습니다." },
   { from: "dceq-merchant-silicon-same-chip-price-gap", to: "dceq-price-kinds-and-public-minimum-discount", relation: "constrains", reason: "같은 칩의 값 차이는 가격 종류와 지원 범위를 맞춘 비교에서만 의미가 있다는 제약을 줍니다." },
-  { from: "device-three-address-views", to: "device-bus-address-not-physical", relation: "prerequisite", reason: "세 주소를 구분해야 장치가 쓰는 주소가 왜 따로 필요한지 읽힙니다." },
-  { from: "device-bus-address-not-physical", to: "device-stale-translation-after-page-move", relation: "enables", reason: "장치가 별도 주소를 받아 두고 쓰기 때문에 물리 페이지가 바뀌면 사고가 납니다." },
-  { from: "device-stale-translation-after-page-move", to: "device-dma-page-pinning", relation: "enables", reason: "옮겨진 페이지를 장치가 따라가지 못하는 문제를 옮기지 못하게 묶어서 푸는 것이 고정입니다." },
-  { from: "device-dma-page-pinning", to: "device-registration-page-count", relation: "prerequisite", reason: "고정이 페이지마다 이뤄지므로 비용을 어림하려면 칸 수부터 셉니다." },
-  { from: "device-registration-page-count", to: "device-huge-page-granularity", relation: "optimizes", reason: "칸 수를 줄이는 방법으로 큰 페이지를 보고 그 값(예약, 장치 단위)을 함께 봅니다." },
-  { from: "pcie-packet-network-tree", to: "pcie-three-layers-tlp", relation: "prerequisite", reason: "나무의 각 링크 위에서 패킷이 세 층을 지나므로 구조를 알아야 층의 일이 읽힙니다." },
-  { from: "pcie-three-layers-tlp", to: "pcie-memory-write-packet-fields", relation: "prerequisite", reason: "트랜잭션 층이 만드는 패킷의 실제 칸을 채워 보는 일입니다." },
-  { from: "pcie-memory-write-packet-fields", to: "pcie-read-round-trip-tags", relation: "extends", reason: "쓰기에는 없는 완료와 태그가 읽기의 왕복 비용을 만듭니다." },
-  { from: "pcie-memory-write-packet-fields", to: "pcie-address-vs-id-routing", relation: "enables", reason: "주소 칸이 있어서 스위치가 주소로 길을 고릅니다." },
-  { from: "pcie-memory-write-packet-fields", to: "pcie-lane-generation-throughput", relation: "constrains", reason: "패킷마다 붙는 헤더가 링크 천장에서 실제 처리량을 깎습니다." },
-  { from: "pcie-lane-generation-throughput", to: "pcie-link-degrade-and-aer", relation: "enables", reason: "기대 처리량을 알아야 낮게 붙은 링크를 알아봅니다." },
-  { from: "pcie-bar-address-window", to: "pcie-bar-size-probe", relation: "prerequisite", reason: "크기 필드가 없는 칸에서 크기를 어떻게 알아내는지는 칸이 창을 적는 구조를 알아야 이해됩니다." },
-  { from: "pcie-bar-address-window", to: "mmio-posted-write-not-memory", relation: "enables", reason: "창에 주소가 배정되어야 CPU가 그 범위를 매핑해 MMIO로 읽고 쓸 수 있습니다." },
-  { from: "pcie-bar-address-window", to: "gpu-bar1-window-registration-limit", relation: "prerequisite", reason: "GPU의 BAR1은 이 창의 한 사례이고 크기가 등록 한도를 정합니다." },
-  { from: "mmio-posted-write-not-memory", to: "dma-device-as-requester", relation: "contrasts", reason: "MMIO는 CPU가 요청을 내고 DMA는 장치가 요청을 내며 도어벨이 둘을 잇습니다." },
-  { from: "dma-device-as-requester", to: "msi-interrupt-as-write-vector-count", relation: "enables", reason: "DMA로 데이터와 완료를 쓴 뒤 같은 길의 쓰기로 인터럽트를 내 끝을 알립니다." },
-  { from: "msi-interrupt-as-write-vector-count", to: "interrupt-vs-polling-core-cost", relation: "contrasts", reason: "완료를 알리는 두 방법 가운데 어느 쪽이 싼지는 완료 건수에 달려 있습니다." },
-  { from: "iommu-per-device-translation", to: "iommu-walk-six-reads", relation: "enables", reason: "장치마다 표가 있다는 구조가 변환 한 번에 표를 몇 번 읽는지 세는 계산의 바탕입니다." },
-  { from: "iommu-per-device-translation", to: "iommu-three-states-and-doc-widths", relation: "prerequisite", reason: "변환 모드와 통과 상태를 가르려면 표가 하는 일을 먼저 알아야 합니다." },
-  { from: "iommu-per-device-translation", to: "iommu-fault-log-reading", relation: "enables", reason: "표에 없을 때 막고 기록하는 동작이 폴트 로그의 출발점입니다." },
-  { from: "iommu-fault-log-reading", to: "p2p-bypasses-iommu-at-switch", relation: "contrasts", reason: "폴트 기록은 문지기를 지나는 패킷에만 생기고 꺾인 P2P는 흔적을 남기지 않습니다." },
-  { from: "p2p-bypasses-iommu-at-switch", to: "acs-redirect-bisection-cost", relation: "enables", reason: "지름길이 검사를 건너뛰기 때문에 ACS가 그 지름길을 막는 설정으로 필요해집니다." },
-  { from: "acs-redirect-bisection-cost", to: "iommu-group-isolation-unit", relation: "enables", reason: "ACS가 있어야 장치가 서로 다른 그룹으로 갈리고 따로 넘길 수 있습니다." },
-  { from: "iommu-three-states-and-doc-widths", to: "baremetal-vs-vm-isolation-policy", relation: "enables", reason: "세 상태 가운데 어느 것을 쓸지가 베어메탈과 가상 머신의 반대 정책으로 갈립니다." },
-  { from: "iommu-group-isolation-unit", to: "baremetal-vs-vm-isolation-policy", relation: "constrains", reason: "가상 머신에 장치를 나눠 주려면 그룹 단위가 지켜져야 해서 ACS를 끌 수 없습니다." },
-  { from: "rdma-control-data-path", to: "rdma-work-request-and-completion-queue", relation: "extends", reason: "제어 길과 데이터 길을 가른 뒤 데이터 길에서 요청을 어디에 적는지를 칸의 구조로 구체화합니다." },
-  { from: "rdma-work-request-and-completion-queue", to: "rdma-doorbell-ordered-mmio-write", relation: "prerequisite", reason: "칸이 RAM에 쓰여 있어야 그것을 가져가라는 초인종의 뜻과 순서 조건이 이해됩니다." },
-  { from: "rdma-doorbell-ordered-mmio-write", to: "rdma-one-sided-write-silent-receiver", relation: "prerequisite", reason: "보내는 쪽의 요청과 초인종 흐름을 안 뒤에야 받는 쪽에서 무슨 일이 없는지가 대비됩니다." },
-  { from: "rdma-one-sided-write-silent-receiver", to: "rdma-kernel-slow-fast-path", relation: "prerequisite", reason: "상대 CPU가 빠진다는 것을 본 뒤 내 쪽 커널이 어디서 빠지는지를 같은 틀로 정리합니다." },
-  { from: "rdma-memory-registration-capability", to: "rdma-register-once-amortization", relation: "extends", reason: "등록이 접근 권한이라는 설명에 비용과 한도 계상, 횟수를 더해 한 번만 하는 이유를 계산합니다." },
-  { from: "rdma-kernel-slow-fast-path", to: "rdma-register-once-amortization", relation: "prerequisite", reason: "등록이 커널이 남는 느린 길에 속한다는 구분이 등록을 요청마다 하면 안 되는 이유가 됩니다." },
-  { from: "rdma-register-once-amortization", to: "queue-doorbell-common-shape", relation: "prerequisite", reason: "고정된 버퍼가 전제라는 점이 NVMe와 io_uring을 같은 모양으로 묶는 기준의 하나입니다." },
-  { from: "queue-doorbell-common-shape", to: "zero-copy-three-conditions", relation: "prerequisite", reason: "공통 모양을 알아야 어느 조건이 빠질 때 복사가 숨는지를 같은 그림에서 짚을 수 있습니다." },
-  { from: "rdma-doorbell-ordered-mmio-write", to: "rdma-completion-polling-cost", relation: "extends", reason: "요청을 낸 뒤 끝을 아는 쪽의 비용을 초인종의 반대편 일로 다룹니다." },
-  { from: "rdma-memory-registration-capability", to: "gdr-address-table-no-new-protocol", relation: "extends", reason: "등록이 NIC가 읽는 주소표를 만든다는 설명에 그 표의 값이 GPU 창 주소일 수 있다는 점을 더합니다." },
-  { from: "gpudirect-rdma-topology", to: "gdr-address-table-no-new-protocol", relation: "prerequisite", reason: "같은 루트 컴플렉스 같은 배치 조건을 알아야 주소가 닿는 길이 있는 이유가 이해됩니다." },
-  { from: "gdr-address-table-no-new-protocol", to: "gdr-legacy-peermem-registration-chain", relation: "prerequisite", reason: "주소표에 들어갈 값이 버스 주소라는 점을 알아야 사슬의 각 단계가 무엇을 얻으려는지 보입니다." },
-  { from: "gdr-legacy-peermem-registration-chain", to: "gdr-dmabuf-registration-path", relation: "contrasts", reason: "같은 주소표에 이르는 두 길이 주인 찾기와 파일 기술자 넘기기로 갈립니다." },
-  { from: "gdr-dmabuf-registration-path", to: "gdr-registration-pin-lifetime-invalidation", relation: "prerequisite", reason: "두 길의 구조를 안 뒤에야 어느 쪽이 무엇으로 무효화를 알리는지 비교됩니다." },
-  { from: "gdr-registration-pin-lifetime-invalidation", to: "gdr-bar1-window-capacity-and-pin-granularity", relation: "extends", reason: "고정이 비싸고 한도가 있다는 점이 등록 결과를 캐시에 두는 규칙과 수명 규칙을 함께 정합니다." },
-  { from: "gdr-bar1-window-capacity-and-pin-granularity", to: "gdr-send-read-and-write-visibility", relation: "prerequisite", reason: "등록이 성공한 뒤에야 방향별 읽기와 쓰기 가시성이 따로 문제가 됩니다." },
-  { from: "gdr-send-read-and-write-visibility", to: "gdr-support-scope-and-iommu-conditions", relation: "extends", reason: "구성에 따라 값이 달라진다는 점이 지원 범위를 문서 문장으로 읽고 직접 재야 하는 이유로 이어집니다." },
-  { from: "pcie-topology-peer-path", to: "silent-fallback-bottom-up-check", relation: "prerequisite", reason: "직접 길과 우회 길을 판정하는 토폴로지 계약이 있어야 구간별로 어디가 우회로 떨어졌는지 물을 수 있습니다." },
-  { from: "gpudirect-rdma-topology", to: "gpu-nic-direct-path-pair-test", relation: "prerequisite", reason: "직접 길이 성립하는 조건을 알아야 그 조건이 실제로 맞는지 모듈과 짝 시험으로 확인할 수 있습니다." },
-  { from: "silent-fallback-bottom-up-check", to: "pcie-link-cap-vs-status-check", relation: "prerequisite", reason: "맨 아래 구간인 링크의 정상 값을 읽는 것이 위 구간 확인의 전제입니다." },
-  { from: "pcie-link-cap-vs-status-check", to: "pcie-correctable-error-counters", relation: "extends", reason: "폭과 세대가 정상이어도 선이 나쁘면 재전송이 쌓이므로 같은 구간에서 오류 카운터를 더 봅니다." },
-  { from: "pcie-correctable-error-counters", to: "gpu-nic-topo-grade-reading", relation: "extends", reason: "링크 자체가 정상이라는 확인 뒤에 장치가 어디에 꽂혔는지 거리를 읽습니다." },
-  { from: "gpu-nic-topo-grade-reading", to: "iommu-acs-state-readout", relation: "extends", reason: "거리가 가까워도 문지기 설정이 직접 길을 막을 수 있어 배치 다음에 모드를 읽습니다." },
-  { from: "iommu-acs-state-readout", to: "gpu-nic-direct-path-pair-test", relation: "extends", reason: "문지기가 열려 있어야 NIC와 GPU 사이의 직접 길 시험 결과가 길 자체를 말해 줍니다." },
-  { from: "gpu-nic-direct-path-pair-test", to: "nccl-transport-log-line-reading", relation: "extends", reason: "아래 구간이 정상일 때 라이브러리가 실제로 그 길을 골랐는지를 로그 줄로 확인합니다." },
+  { from: "device-three-address-views", to: "device-bus-address-not-physical", relation: "prerequisite", reason: "세 주소를 구분해야 장치가 쓰는 주소가 왜 따로 필요한지 읽힌다." },
+  { from: "device-bus-address-not-physical", to: "device-stale-translation-after-page-move", relation: "enables", reason: "장치가 별도 주소를 받아 두고 쓰기 때문에 물리 페이지가 바뀌면 사고가 난다." },
+  { from: "device-stale-translation-after-page-move", to: "device-dma-page-pinning", relation: "enables", reason: "옮겨진 페이지를 장치가 따라가지 못하는 문제를 옮기지 못하게 묶어서 푸는 것이 고정이다." },
+  { from: "device-dma-page-pinning", to: "device-registration-page-count", relation: "prerequisite", reason: "고정이 페이지마다 이뤄지므로 비용을 어림하려면 칸 수부터 센다." },
+  { from: "device-registration-page-count", to: "device-huge-page-granularity", relation: "optimizes", reason: "칸 수를 줄이는 방법으로 큰 페이지를 보고 그 값(예약, 장치 단위)을 함께 본다." },
+  { from: "pcie-packet-network-tree", to: "pcie-three-layers-tlp", relation: "prerequisite", reason: "나무의 각 링크 위에서 패킷이 세 층을 지나므로 구조를 알아야 층의 일이 읽힌다." },
+  { from: "pcie-three-layers-tlp", to: "pcie-memory-write-packet-fields", relation: "prerequisite", reason: "트랜잭션 층이 만드는 패킷의 실제 칸을 채워 보는 일이다." },
+  { from: "pcie-memory-write-packet-fields", to: "pcie-read-round-trip-tags", relation: "extends", reason: "쓰기에는 없는 완료와 태그가 읽기의 왕복 비용을 만든다." },
+  { from: "pcie-memory-write-packet-fields", to: "pcie-address-vs-id-routing", relation: "enables", reason: "주소 칸이 있어서 스위치가 주소로 길을 고른다." },
+  { from: "pcie-memory-write-packet-fields", to: "pcie-lane-generation-throughput", relation: "constrains", reason: "패킷마다 붙는 헤더가 링크 천장에서 실제 처리량을 깎는다." },
+  { from: "pcie-lane-generation-throughput", to: "pcie-link-degrade-and-aer", relation: "enables", reason: "기대 처리량을 알아야 낮게 붙은 링크를 알아본다." },
+  { from: "pcie-bar-address-window", to: "pcie-bar-size-probe", relation: "prerequisite", reason: "크기 필드가 없는 칸에서 크기를 어떻게 알아내는지는 칸이 창을 적는 구조를 알아야 이해된다." },
+  { from: "pcie-bar-address-window", to: "mmio-posted-write-not-memory", relation: "enables", reason: "창에 주소가 배정되어야 CPU가 그 범위를 매핑해 MMIO로 읽고 쓸 수 있다." },
+  { from: "pcie-bar-address-window", to: "gpu-bar1-window-registration-limit", relation: "prerequisite", reason: "GPU의 BAR1은 이 창의 한 사례이며 크기가 등록 한도를 정한다." },
+  { from: "mmio-posted-write-not-memory", to: "dma-device-as-requester", relation: "contrasts", reason: "MMIO는 CPU가 요청을 내고 DMA는 장치가 요청을 내는데, 도어벨이 둘을 잇는다." },
+  { from: "dma-device-as-requester", to: "msi-interrupt-as-write-vector-count", relation: "enables", reason: "DMA로 데이터와 완료를 쓴 뒤 같은 길의 쓰기로 인터럽트를 내 끝을 알린다." },
+  { from: "msi-interrupt-as-write-vector-count", to: "interrupt-vs-polling-core-cost", relation: "contrasts", reason: "완료를 알리는 두 방법 가운데 어느 쪽이 싼지는 완료 건수에 달려 있다." },
+  { from: "iommu-per-device-translation", to: "iommu-walk-six-reads", relation: "enables", reason: "장치마다 표가 있다는 구조가 변환 한 번에 표를 몇 번 읽는지 세는 계산의 바탕이다." },
+  { from: "iommu-per-device-translation", to: "iommu-three-states-and-doc-widths", relation: "prerequisite", reason: "변환 모드와 통과 상태를 가르려면 표가 하는 일을 먼저 알아야 한다." },
+  { from: "iommu-per-device-translation", to: "iommu-fault-log-reading", relation: "enables", reason: "표에 없을 때 막고 기록하는 동작이 폴트 로그의 출발점이다." },
+  { from: "iommu-fault-log-reading", to: "p2p-bypasses-iommu-at-switch", relation: "contrasts", reason: "폴트 기록은 문지기를 지나는 패킷에만 생기고 꺾인 P2P는 흔적을 남기지 않는다." },
+  { from: "p2p-bypasses-iommu-at-switch", to: "acs-redirect-bisection-cost", relation: "enables", reason: "지름길이 검사를 건너뛰기 때문에 ACS가 그 지름길을 막는 설정으로 필요해진다." },
+  { from: "acs-redirect-bisection-cost", to: "iommu-group-isolation-unit", relation: "enables", reason: "ACS가 있어야 장치가 서로 다른 그룹으로 갈리고 따로 넘길 수 있다." },
+  { from: "iommu-three-states-and-doc-widths", to: "baremetal-vs-vm-isolation-policy", relation: "enables", reason: "세 상태 가운데 어느 것을 쓸지가 베어메탈과 가상 머신의 반대 정책으로 갈린다." },
+  { from: "iommu-group-isolation-unit", to: "baremetal-vs-vm-isolation-policy", relation: "constrains", reason: "가상 머신에 장치를 나눠 주려면 그룹 단위가 지켜져야 해서 ACS를 끌 수 없다." },
+  { from: "rdma-control-data-path", to: "rdma-work-request-and-completion-queue", relation: "extends", reason: "제어 길과 데이터 길을 가른 뒤, 데이터 길에서 요청을 어디에 적는지를 칸의 구조로 구체화한다." },
+  { from: "rdma-work-request-and-completion-queue", to: "rdma-doorbell-ordered-mmio-write", relation: "prerequisite", reason: "칸이 RAM에 쓰여 있어야, 그것을 가져가라는 초인종의 뜻과 순서 조건이 이해된다." },
+  { from: "rdma-doorbell-ordered-mmio-write", to: "rdma-one-sided-write-silent-receiver", relation: "prerequisite", reason: "보내는 쪽의 요청과 초인종 흐름을 안 뒤에야 받는 쪽에서 무슨 일이 없는지가 대비된다." },
+  { from: "rdma-one-sided-write-silent-receiver", to: "rdma-kernel-slow-fast-path", relation: "prerequisite", reason: "상대 CPU가 빠지는 것을 본 뒤, 내 쪽 커널이 어디서 빠지는지를 같은 틀로 정리한다." },
+  { from: "rdma-memory-registration-capability", to: "rdma-register-once-amortization", relation: "extends", reason: "등록이 접근 권한이라는 설명에 비용과 한도 계상, 횟수를 더해 한 번만 하는 이유를 계산한다." },
+  { from: "rdma-kernel-slow-fast-path", to: "rdma-register-once-amortization", relation: "prerequisite", reason: "등록이 커널이 남는 느린 길에 속한다는 구분이, 등록을 요청마다 하면 안 되는 이유가 된다." },
+  { from: "rdma-register-once-amortization", to: "queue-doorbell-common-shape", relation: "prerequisite", reason: "고정된 버퍼가 전제라는 점은 NVMe와 io_uring을 같은 모양으로 묶는 기준 가운데 하나다." },
+  { from: "queue-doorbell-common-shape", to: "zero-copy-three-conditions", relation: "prerequisite", reason: "공통 모양을 알아야 어느 조건이 빠질 때 복사가 숨는지를 같은 그림에서 짚을 수 있다." },
+  { from: "rdma-doorbell-ordered-mmio-write", to: "rdma-completion-polling-cost", relation: "extends", reason: "요청을 낸 뒤 끝을 아는 쪽의 비용을 초인종의 반대편 일로 다룬다." },
+  { from: "rdma-memory-registration-capability", to: "gdr-address-table-no-new-protocol", relation: "extends", reason: "등록이 NIC가 읽는 주소표를 만든다는 설명에, 그 표의 값이 GPU 창 주소일 수 있다는 점을 더한다." },
+  { from: "gpudirect-rdma-topology", to: "gdr-address-table-no-new-protocol", relation: "prerequisite", reason: "같은 루트 컴플렉스 같은 배치 조건을 알아야 주소가 닿는 길이 있는 이유를 이해할 수 있다." },
+  { from: "gdr-address-table-no-new-protocol", to: "gdr-legacy-peermem-registration-chain", relation: "prerequisite", reason: "주소표에 들어갈 값이 버스 주소라는 점을 알아야 사슬의 각 단계가 무엇을 얻으려는지 보인다." },
+  { from: "gdr-legacy-peermem-registration-chain", to: "gdr-dmabuf-registration-path", relation: "contrasts", reason: "같은 주소표에 이르는 두 길이 주인 찾기와 파일 기술자 넘기기로 갈린다." },
+  { from: "gdr-dmabuf-registration-path", to: "gdr-registration-pin-lifetime-invalidation", relation: "prerequisite", reason: "두 길의 구조를 안 뒤에야 어느 쪽이 무엇으로 무효화를 알리는지 비교된다." },
+  { from: "gdr-registration-pin-lifetime-invalidation", to: "gdr-bar1-window-capacity-and-pin-granularity", relation: "extends", reason: "고정이 비싸고 한도가 있다는 점이 등록 결과를 캐시에 두는 규칙과 수명 규칙을 함께 정한다." },
+  { from: "gdr-bar1-window-capacity-and-pin-granularity", to: "gdr-send-read-and-write-visibility", relation: "prerequisite", reason: "등록이 성공한 뒤에야 방향별 읽기와 쓰기 가시성이 따로 문제가 된다." },
+  { from: "gdr-send-read-and-write-visibility", to: "gdr-support-scope-and-iommu-conditions", relation: "extends", reason: "구성에 따라 값이 달라진다는 점이, 지원 범위를 문서 문장으로 읽고 직접 재야 하는 이유로 이어진다." },
+  { from: "pcie-topology-peer-path", to: "silent-fallback-bottom-up-check", relation: "prerequisite", reason: "직접 길과 우회 길을 판정하는 토폴로지 계약이 있어야 구간별로 어디가 우회로 떨어졌는지 물을 수 있다." },
+  { from: "gpudirect-rdma-topology", to: "gpu-nic-direct-path-pair-test", relation: "prerequisite", reason: "직접 길이 성립하는 조건을 알아야 그 조건이 실제로 맞는지 모듈과 짝 시험으로 확인할 수 있다." },
+  { from: "silent-fallback-bottom-up-check", to: "pcie-link-cap-vs-status-check", relation: "prerequisite", reason: "맨 아래 구간인 링크의 정상 값을 읽는 것이 위 구간 확인의 전제다." },
+  { from: "pcie-link-cap-vs-status-check", to: "pcie-correctable-error-counters", relation: "extends", reason: "폭과 세대가 정상이어도 선이 나쁘면 재전송이 쌓이므로 같은 구간에서 오류 카운터를 더 본다." },
+  { from: "pcie-correctable-error-counters", to: "gpu-nic-topo-grade-reading", relation: "extends", reason: "링크 자체가 정상이라는 확인 뒤에 장치가 어디에 꽂혔는지 거리를 읽는다." },
+  { from: "gpu-nic-topo-grade-reading", to: "iommu-acs-state-readout", relation: "extends", reason: "거리가 가까워도 문지기 설정이 직접 길을 막을 수 있어 배치 다음에 모드를 읽는다." },
+  { from: "iommu-acs-state-readout", to: "gpu-nic-direct-path-pair-test", relation: "extends", reason: "문지기가 열려 있어야 NIC와 GPU 사이의 직접 길 시험 결과가 길 자체를 말해 준다." },
+  { from: "gpu-nic-direct-path-pair-test", to: "nccl-transport-log-line-reading", relation: "extends", reason: "아래 구간이 정상일 때 라이브러리가 실제로 그 길을 골랐는지를 로그 줄로 확인한다." },
   { from: "test-time-compute", to: "thinking-tokens-billed-as-output", relation: "prerequisite", reason: "추론 시점에 연산을 더 쓰는 한 방법이 답 앞에 긴 풀이를 쓰는 것이고, 그 풀이가 청구되는 토큰이다." },
   { from: "thinking-tokens-billed-as-output", to: "adaptive-thinking-per-request", relation: "enables", reason: "생각이 출력 토큰으로 청구되어야 요청마다 생각 양을 정해 평균 비용을 줄이는 이득이 생긴다." },
   { from: "adaptive-thinking-per-request", to: "reasoning-effort-behavior-signal", relation: "extends", reason: "요청마다 정하는 방식에서 사람이 쥘 수 있는 손잡이가 상한이 아닌 성향으로서의 노력 단계다." },

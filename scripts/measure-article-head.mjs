@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { AI_ARTICLE_FLOW } from "../src/content/book-toc/flow/ai-articles.ts";
+import { GPU_ARTICLE_FLOW } from "../src/content/book-toc/flow/gpu-articles.ts";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -29,7 +30,10 @@ const base = opt("--base", "http://127.0.0.1:4291/blog").replace(/\/$/, "");
 const jsonOut = opt("--json", null);
 const progress = args.includes("--progress");
 // 여러 줄로 쓴 장면이나 주석을 글로 오인하지 않도록 실제 원장 키를 사용한다.
-const ledger = new Map(Object.entries(AI_ARTICLE_FLOW).map(([slug, entry]) => [`ai/${slug}`, entry.scenes]));
+const ledger = new Map([
+  ...Object.entries(AI_ARTICLE_FLOW).map(([slug, entry]) => [`ai/${slug}`, entry.scenes]),
+  ...Object.entries(GPU_ARTICLE_FLOW).map(([slug, entry]) => [`gpu/${slug}`, entry.scenes]),
+]);
 if (args.includes("--ledger")) routes = [...ledger.keys()];
 if (!routes.length) {
   console.error("검사할 글이 없다. 글 주소를 지정하거나 --ledger와 원장을 확인한다.");
@@ -146,7 +150,7 @@ for (const route of routes) {
     m.sceneStages = [];
     if (await fig.count()) {
       const count = await fig.locator('svg[role="img"]').count();
-      if (scenes && (count !== scenes.length || m.sectionIds.join("|") !== scenes.map((s) => s.target).filter((t) => t !== null).join("|"))) {
+      if (scenes && (count !== scenes.length || m.sectionIds.join("|") !== scenes.map((s) => s.target).join("|"))) {
         result.failures.push(`${tag} 본문 절과 장면이 일치하지 않는다. 본문 ${m.sectionIds.join(", ")}, 장면 ${count}개`);
       }
       // 실제 버튼을 한 번씩 눌러 이동한다. 겹쳐 둔 다른 장면이 클릭을 막는 경우도 잡는다.

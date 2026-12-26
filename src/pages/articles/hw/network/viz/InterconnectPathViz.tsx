@@ -23,7 +23,7 @@ const PATHS: Record<PathKey, Path> = {
     label: "같은 NVLink domain",
     shortLabel: "NVLink 내부",
     question: "두 GPU가 같은 NVLink·NVSwitch domain에 있고 peer access도 켜졌다면?",
-    answer: "GPU memory 사이 전용 scale-up path를 쓸 수 있습니다. 다만 제품의 GPU당 aggregate 사양은 이 한 복사의 편도 goodput이 아닙니다.",
+    answer: "GPU memory 사이 전용 scale-up path를 쓸 수 있다. 다만 제품의 GPU당 aggregate 사양이 이 복사 한 번의 편도 goodput은 아니다.",
     floor: "전송 시간은 이 GPU pair의 실제 P2P bandwidth로 계산",
     stages: [
       { title: "Source GPU", detail: "1 GiB buffer · stream ready", tone: "violet", link: "NVLink" },
@@ -35,7 +35,7 @@ const PATHS: Record<PathKey, Path> = {
     label: "같은 host의 PCIe pair",
     shortLabel: "PCIe 내부",
     question: "두 GPU가 PCIe 5.0 x16으로 협상됐지만 NVLink가 없다면?",
-    answer: "같은 switch인지 CPU host bridge를 지나는지에 따라 경로가 달라집니다. x16 표시는 연결 폭일 뿐 P2P 허용과 실측값을 보장하지 않습니다.",
+    answer: "같은 switch 아래인가, CPU host bridge를 지나는가에 따라 경로가 갈린다. x16 표시는 연결 폭일 뿐이라 P2P 허용도 실측값도 보장하지 않는다.",
     floor: "이상적 하한 약 17.0 ms · 1 GiB ÷ 63.0 GB/s",
     stages: [
       { title: "Source GPU", detail: "1 GiB buffer · P2P 요청", tone: "violet", link: "PCIe x16" },
@@ -47,7 +47,7 @@ const PATHS: Record<PathKey, Path> = {
     label: "다른 host의 remote GPU",
     shortLabel: "원격 GPU",
     question: "GPU는 PCIe 5.0 x16, 두 host 사이는 400 Gb/s network라면?",
-    answer: "Source GPU에서 HCA로 나간 뒤 network와 remote HCA를 지나야 합니다. 이 예에서는 50 GB/s인 network 선로가 63 GB/s PCIe보다 먼저 상한을 만듭니다.",
+    answer: "Source GPU에서 HCA로 나간 data는 network와 remote HCA를 지나야 한다. 이 예에서는 50 GB/s인 network 선로가 63 GB/s PCIe보다 먼저 상한을 만든다.",
     floor: "이상적 하한 약 21.5 ms · 1 GiB ÷ 50 GB/s",
     stages: [
       { title: "Source GPU", detail: "1 GiB buffer · GDR 가능성 확인", tone: "violet", link: "PCIe" },
@@ -67,9 +67,9 @@ export default function InterconnectPathViz() {
   return (
     <HardwareViz
       eyebrow="1 GiB BUFFER TRACE"
-      title="도착지를 고르면 실제 병목 구간이 보입니다"
-      description="같은 1 GiB도 상대가 어디에 있느냐에 따라 통과하는 경계가 달라집니다. 숫자는 비교용 raw 상한이며 실측 goodput이 아닙니다."
-      note={<><strong>읽는 법:</strong> 큰 전송의 이상적 하한은 가장 좁은 구간으로 계산합니다. 작은 전송은 각 구간의 고정 latency가 더 중요하고, host staging이 생기면 별도 복사 시간도 더해집니다.</>}
+      title="도착지를 고르면 실제 병목 구간이 보인다"
+      description="같은 1 GiB라도 상대가 어디에 있느냐에 따라 통과하는 경계가 다르다. 숫자는 비교용 raw 상한이며 실측 goodput이 아니다."
+      note={<><strong>읽는 법:</strong> 큰 전송의 이상적 하한은 가장 좁은 구간으로 계산한다. 작은 전송에서는 각 구간의 고정 latency가 더 중요하고, host staging이 생기면 별도 복사 시간까지 더해진다.</>}
     >
       <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="GPU buffer 경로 선택">
         {ORDER.map((key) => {

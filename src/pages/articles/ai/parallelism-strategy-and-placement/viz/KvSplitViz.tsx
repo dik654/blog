@@ -11,18 +11,18 @@ const BUDGET = 72;
 const RANKS = Array.from({ length: 8 }, (_, rank) => rank);
 
 const SCENES = [
-  { label: "GQA · KV head 8개 (가정)", summary: "200 / min(8, 8) = 25 GB", note: "GQA는 여러 query head가 더 적은 KV head를 나눠 쓰는 구조입니다. KV head 수까지는 TP로 나뉩니다.", kv: K / 8, split: "TP로 나뉨" },
-  { label: "GQA · KV head 4개 (가정)", summary: "200 / min(8, 4) = 50 GB", note: "KV head가 4개면 TP를 8로 올려도 KV는 4로만 나뉩니다. 나뉘는 한계가 KV head 수입니다.", kv: K / 4, split: "head 수까지만 나뉨" },
-  { label: "MLA · DCP 없이", summary: "200 / 1 = 200 GB", note: "MLA는 KV를 압축해 저장하는 구조이며, 압축 KV가 TP rank마다 복제됩니다. TP 8이어도 rank마다 K 전체를 들어 예산 72 GB를 넘습니다.", kv: K, split: "rank마다 복제" },
-  { label: "MLA · DCP 8", summary: "200 / 8 = 25 GB", note: "DCP(decode context parallel)는 KV를 sequence 축으로 나눕니다. 그래서 MLA model은 DCP를 함께 켭니다.", kv: K / 8, split: "sequence 축으로 나뉨" },
+  { label: "GQA · KV head 8개 (가정)", summary: "200 / min(8, 8) = 25 GB", note: "GQA는 여러 query head가 더 적은 수의 KV head를 나눠 쓰는 구조다. KV head 수까지는 TP로 나뉜다.", kv: K / 8, split: "TP로 나뉨" },
+  { label: "GQA · KV head 4개 (가정)", summary: "200 / min(8, 4) = 50 GB", note: "KV head가 4개면 TP를 8로 올려도 KV는 4로만 나뉜다. 나뉘는 한계가 KV head 수인 것이다.", kv: K / 4, split: "head 수까지만 나뉨" },
+  { label: "MLA · DCP 없이", summary: "200 / 1 = 200 GB", note: "MLA는 KV를 압축해 저장하는 구조인데, 압축 KV가 TP rank마다 복제된다. TP 8이어도 rank마다 K 전체를 들고 있어 예산 72 GB를 넘는다.", kv: K, split: "rank마다 복제" },
+  { label: "MLA · DCP 8", summary: "200 / 8 = 25 GB", note: "DCP(decode context parallel)는 KV를 sequence 축으로 나눈다. MLA model이 DCP를 함께 켜는 까닭이다.", kv: K / 8, split: "sequence 축으로 나뉨" },
 ] as const;
 
 export default function KvSplitViz() {
   return (
     <SceneShell
       eyebrow="KV 예산 K"
-      title="TP를 올려도 KV가 나뉘는지는 attention 구조가 정합니다"
-      description="칸 하나가 TP 8의 rank 하나이고, 칸을 채운 높이가 rank가 드는 KV입니다. K 200 GB·weight 140 GB·예산 72 GB는 앞 예시를 구조만 바꿔 넣은 가정입니다."
+      title="TP를 올려도 KV가 나뉘는지는 attention 구조에 달렸다"
+      description="칸 하나가 TP 8의 rank 하나이고, 칸을 채운 높이가 그 rank가 드는 KV다. K 200 GB·weight 140 GB·예산 72 GB는 앞 예시를 구조만 바꿔 넣은 가정이다."
       ariaLabel="GQA와 MLA에서 KV 예산이 TP rank에 나뉘는 방식"
       scenes={SCENES}
       render={(index) => {

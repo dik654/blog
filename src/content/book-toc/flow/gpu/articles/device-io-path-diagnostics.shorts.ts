@@ -1,0 +1,242 @@
+// 장면 1 overview, 장면 2 order, 장면 3 link-width, 장면 4 link-errors, 장면 5 placement, 장면 6 iommu-acs,
+// 장면 7 gpu-p2p, 장면 8 nic-gpu, 장면 9 library, 장면 10 trace, 장면 11 check-table
+import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+/**
+ * 글 머리 큰 그림: hw/device-io-path-diagnostics. 장 층(flow-device-path)의 "느린 길 찾기" 칸(C0·R3)을 확대한 그림이다.
+ * 주인공 "버퍼 하나"(속이 빈 분홍 원)는 장 층과 같은 자리(C0·R0)에 있다. 확인한 구간은 맨 아래 링크부터 뱀 모양으로 쌓인다.
+ * 숫자는 모두 글에 있는 값이며 27.5GB/s·55%는 설명용 가정이다.
+ */
+const ZOOM = { path: ["2권 추론", "GPU 여러 장", "장치 길"], origin: { x: 66, y: 247 } } as const;
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "flow-devio",
+  tag: "장치 I/O 진단",
+  question: "어디서 길이 꺾였을까?",
+  scenes: [
+    {
+      label: "증상",
+      title: "버퍼는 도착하는데 로그가 깨끗한 채 느리다",
+      subtitle: "기대의 55%, 오류도 경고도 없다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "27.5GB/s 도착", x: C[0], y: R[0], tone: "accent" },
+        ],
+        marks: [{ x: 144, y: 256, text: "오류도 경고도 없음", tone: "muted", anchor: "middle" }],
+        zoom: ZOOM,
+        highlight: ["req"],
+      },
+      takeaway: "**버퍼 하나**가 오류 없이 느리게 온다",
+      narration: "400Gb/s NIC로 이은 두 서버에서 버퍼 하나가 27.5GB/s로만 온다(설명용 가정). 기대의 55%인데 오류도 경고도 없어, 어느 구간이 느린 길로 돌렸는지 찾아야 한다.",
+      mentions: ["버퍼 하나", "27.5GB/s"],
+    },
+    {
+      label: "순서",
+      title: "버퍼의 길을 아래 구간부터 확인한다",
+      subtitle: "정상일 때의 값을 직접 읽는다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "느리게 도착", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "여기부터", x: C[0], y: R[3], tone: "accent" },
+        ],
+        zoom: ZOOM,
+        highlight: ["w"],
+      },
+      takeaway: "**링크 폭**이라는 맨 아래부터 올라간다",
+      narration: "버퍼 하나가 지나는 길을 아래에서 위로 확인한다. 맨 아래 링크 폭의 값을 읽기 전에는 라이브러리 변수를 만지지 않는다.",
+      mentions: ["버퍼 하나", "링크 폭"],
+    },
+    {
+      label: "폭",
+      title: "x16 자리에 x8로 붙으면 천장이 반이 된다",
+      subtitle: "LnkCap과 LnkSta를 견준다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "느리게 도착", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "accent" },
+        ],
+        zoom: ZOOM,
+        highlight: ["w"],
+      },
+      takeaway: "**링크 폭**이 x8이면 천장은 31.5GB/s",
+      narration: "5세대에서 링크 폭이 x8로 붙으면 버퍼 하나가 지나는 천장은 63.0이 아니라 31.5GB/s다. 헤더를 빼기 전의 값이다.",
+      mentions: ["링크 폭", "31.5GB/s", "버퍼 하나"],
+    },
+    {
+      label: "오류",
+      title: "선이 나쁘면 조각을 다시 보낸다",
+      subtitle: "카운터를 두 번 읽는다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "다시 보내짐", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "accent" },
+        ],
+        edges: [{ from: "w", to: "e", dir: "forward" }],
+        pulses: [{ from: "w", to: "e", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["e"],
+      },
+      takeaway: "**링크 오류**는 경고 로그보다 카운터로 센다",
+      narration: "폭이 정상이어도 선이 나쁘면 버퍼 하나의 패킷이 깨져 다시 간다. 링크 오류는 경고로만 남으니 AER 카운터를 같은 부하에서 두 번 읽는다.",
+      mentions: ["링크 오류", "AER 카운터", "버퍼 하나"],
+    },
+    {
+      label: "배치",
+      title: "GPU와 NIC의 자리가 멀면 길이 꺾여 올라간다",
+      subtitle: "topo -m의 등급",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "멀리 돌아감", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "accent" },
+        ],
+        edges: [{ from: "e", to: "p", dir: "forward" }],
+        pulses: [{ from: "e", to: "p", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["p"],
+      },
+      takeaway: "**배치**는 PIX에서 SYS로 갈수록 멀다",
+      narration: "버퍼 하나가 GPU에서 NIC까지 어디를 지나는지는 배치에 달렸다. topo -m의 PIX~SYS 등급을 읽는다.",
+      mentions: ["배치", "PIX~SYS", "버퍼 하나"],
+    },
+    {
+      label: "문지기",
+      title: "문지기가 켜지면 직접 길이 막힐 수 있다",
+      subtitle: "IOMMU 모드와 ACS",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "검사를 받음", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
+          { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "accent" },
+        ],
+        edges: [{ from: "p", to: "g", dir: "forward" }],
+        pulses: [{ from: "p", to: "g", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["g"],
+      },
+      takeaway: "**문지기**의 모드를 부팅 로그에서 읽는다",
+      narration: "장치가 버퍼 하나를 직접 옮기려 해도 문지기가 변환 모드이거나 ACS가 켜져 있으면 막히거나 루트로 돈다. Translated인지 읽는다.",
+      mentions: ["문지기", "Translated", "버퍼 하나"],
+    },
+    {
+      label: "GPU 사이",
+      title: "GPU 사이 표가 OK여도 재 봐야 한다",
+      subtitle: "OK는 충분조건이 아니다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "GPU에서 GPU", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
+          { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "muted" },
+          { id: "gg", label: "GPU 사이", role: "OK로는 부족", x: C[0], y: R[1], tone: "accent" },
+        ],
+        edges: [{ from: "g", to: "gg", dir: "forward" }],
+        pulses: [{ from: "g", to: "gg", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["gg"],
+      },
+      takeaway: "**GPU 사이**는 시험과 대역폭까지 본다",
+      narration: "버퍼 하나가 GPU끼리 곧장 가는지는 topo -p2p p의 OK만으로 모자란다. GPU 사이에서는 simpleP2P와 nvbandwidth까지 본다.",
+      mentions: ["GPU 사이", "버퍼 하나"],
+    },
+    {
+      label: "직접 길",
+      title: "NIC가 GPU 메모리를 직접 읽는지 견준다",
+      subtitle: "호스트와 GPU 메모리의 짝 시험",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "NIC로 보냄", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
+          { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "muted" },
+          { id: "gg", label: "GPU 사이", role: "OK로는 부족", x: C[0], y: R[1], tone: "muted" },
+          { id: "ng", label: "NIC와 GPU", role: "짝 시험", x: C[1], y: R[1], tone: "accent" },
+        ],
+        edges: [{ from: "gg", to: "ng", dir: "forward" }],
+        pulses: [{ from: "gg", to: "ng", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["ng"],
+      },
+      takeaway: "**NIC와 GPU** 사이는 짝 시험으로 확인한다",
+      narration: "버퍼 하나가 GPU 메모리에서 NIC로 바로 가는지는 ib_write_bw를 호스트 메모리와 GPU 메모리로 돌려 견준다. 이것이 NIC와 GPU 사이의 짝 시험이다.",
+      mentions: ["NIC와 GPU", "짝 시험", "버퍼 하나"],
+    },
+    {
+      label: "전송",
+      title: "라이브러리가 고른 길은 로그에 남는다",
+      subtitle: "NCCL_DEBUG=INFO",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "서버를 건넘", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8: 31.5GB/s", x: C[0], y: R[3], tone: "muted" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
+          { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "muted" },
+          { id: "gg", label: "GPU 사이", role: "OK로는 부족", x: C[0], y: R[1], tone: "muted" },
+          { id: "ng", label: "NIC와 GPU", role: "짝 시험", x: C[1], y: R[1], tone: "muted" },
+          { id: "lib", label: "로그 줄", role: "IB·GDRDMA", x: C[1], y: R[0], tone: "accent" },
+        ],
+        edges: [{ from: "ng", to: "lib", dir: "forward" }],
+        pulses: [{ from: "ng", to: "lib", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["lib"],
+      },
+      takeaway: "**로그 줄**의 GDRDMA까지 읽는다",
+      narration: "버퍼 하나가 어느 전송으로 건넜는지는 NCCL의 로그 줄이 말한다. 전송이 IB인지 Socket인지와 끝의 GDRDMA를 본다.",
+      mentions: ["로그 줄", "GDRDMA", "버퍼 하나"],
+    },
+    {
+      label: "55%",
+      title: "55%를 아래부터 따라가 원인을 좁힌다",
+      subtitle: "x8이면 첫 구간에서 끝난다",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "27.5 = 55%", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "x8이면 원인", x: C[0], y: R[3], tone: "accent" },
+          { id: "e", label: "링크 오류", role: "AER 카운터", x: C[1], y: R[3], tone: "muted" },
+          { id: "p", label: "배치", role: "PIX~SYS", x: C[1], y: R[2], tone: "muted" },
+          { id: "g", label: "문지기", role: "Translated?", x: C[0], y: R[2], tone: "muted" },
+          { id: "gg", label: "GPU 사이", role: "OK로는 부족", x: C[0], y: R[1], tone: "muted" },
+          { id: "ng", label: "NIC와 GPU", role: "짝 시험", x: C[1], y: R[1], tone: "muted" },
+          { id: "lib", label: "로그 줄", role: "IB·GDRDMA", x: C[1], y: R[0], tone: "muted" },
+        ],
+        zoom: ZOOM,
+        highlight: ["w"],
+      },
+      takeaway: "**링크 폭**이 x8이면 거기서 원인이 나온다",
+      narration: "처음의 27.5 = 55%로 돌아간다. 링크 폭이 x8이면 천장 31.5GB/s 안이라 원인을 찾은 것이고, x16이면 위 구간으로 올라간다.",
+      mentions: ["27.5 = 55%", "링크 폭"],
+    },
+    {
+      label: "한 장",
+      title: "일곱 군데의 읽은 값이 한 장에 모인다",
+      subtitle: "아래에서 위로 쓰는 표",
+      diagram: {
+        nodes: [
+          { id: "req", label: "버퍼 하나", role: "읽은 값 일곱", x: C[0], y: R[0], tone: "accent" },
+          { id: "w", label: "링크 폭", role: "LnkSta", x: C[0], y: R[3], tone: "store" },
+          { id: "e", label: "링크 오류", role: "카운터", x: C[1], y: R[3], tone: "store" },
+          { id: "p", label: "배치", role: "거리 등급", x: C[1], y: R[2], tone: "store" },
+          { id: "g", label: "문지기", role: "모드·ACS", x: C[0], y: R[2], tone: "store" },
+          { id: "gg", label: "GPU 사이", role: "P2P 시험", x: C[0], y: R[1], tone: "store" },
+          { id: "ng", label: "NIC와 GPU", role: "짝 시험", x: C[1], y: R[1], tone: "store" },
+          { id: "lib", label: "로그 줄", role: "전송 줄", x: C[1], y: R[0], tone: "store" },
+        ],
+        edges: [{ from: "w", to: "e", dir: "forward" }, { from: "e", to: "p", dir: "forward" }, { from: "p", to: "g", dir: "forward" }, { from: "g", to: "gg", dir: "forward" }, { from: "gg", to: "ng", dir: "forward" }, { from: "ng", to: "lib", dir: "forward" }, { from: "lib", to: "req", dir: "forward" }],
+        pulses: [{ from: "lib", to: "req", kind: "request" }],
+        zoom: ZOOM,
+        highlight: ["w", "e", "p", "g", "gg", "ng", "lib"],
+      },
+      takeaway: "꺾인 곳은 **읽은 값**이 정상과 다른 구간이다",
+      narration: "버퍼 하나의 길에서 링크 폭, 링크 오류, 배치, 문지기, GPU 사이, NIC와 GPU, 로그 줄의 값을 읽었다. 읽은 값 일곱 가운데 정상과 다른 곳이 꺾인 구간이다.",
+      mentions: ["버퍼 하나", "읽은 값", "링크 폭", "링크 오류", "배치", "문지기", "GPU 사이", "NIC와 GPU", "로그 줄"],
+    },
+  ],
+};

@@ -10,9 +10,9 @@ const ONE = { s0: ["a", "", "a", "", "a", ""], s1: ["", "a", "", "a", "", "a"] }
 const TWO = { s0: ["a", "b", "a", "b", "a", "b"], s1: ["", "a", "b", "a", "b", "a"] };
 
 const SCENES = [
-  { label: "요청 묶음이 하나일 때", summary: "10.4 ms마다 a의 token", note: "microbatch는 함께 처리하는 요청 묶음입니다. 묶음 a가 stage 0을 지나는 동안 stage 1은 놀고, 그다음은 반대입니다. token 하나에 5.2 ms가 두 번 들고, 통신까지 더하면 글의 TPOT 약 11.5 ms입니다.", lanes: ONE, dim: false },
-  { label: "묶음 둘을 겹치면", summary: "5.2 ms마다 한 묶음의 token", note: "a가 stage 1로 넘어간 자리에 b가 들어옵니다. 맨 앞 빈칸을 채운 뒤에는 두 stage가 쉬지 않아 나오는 token이 두 배입니다.", lanes: TWO, dim: false },
-  { label: "그래도 a는 빨라지지 않습니다", summary: "a의 간격 10.4 ms 그대로", note: "a만 보면 token 간격이 첫 장면과 같습니다. throughput만 늘고 한 요청의 latency는 줄지 않으며, microbatch가 찰 때만 이득입니다.", lanes: TWO, dim: true },
+  { label: "요청 묶음이 하나일 때", summary: "10.4 ms마다 a의 token", note: "microbatch는 함께 처리하는 요청 묶음이다. 묶음 a가 stage 0을 지나는 동안 stage 1은 놀고, 다음에는 반대가 된다. token 하나에 5.2 ms가 두 번 들고 통신까지 더하면 글의 TPOT 약 11.5 ms다.", lanes: ONE, dim: false },
+  { label: "묶음 둘을 겹치면", summary: "5.2 ms마다 한 묶음의 token", note: "a가 stage 1로 넘어가고 비운 자리에 b가 들어온다. 맨 앞의 빈칸을 채우고 나면 두 stage가 쉬지 않으니 나오는 token이 두 배다.", lanes: TWO, dim: false },
+  { label: "그래도 a는 빨라지지 않는다", summary: "a의 간격 10.4 ms 그대로", note: "a만 놓고 보면 token 간격이 첫 장면과 똑같다. 늘어나는 것은 throughput이고 한 요청의 latency는 줄지 않으며, microbatch가 찰 때에만 이득이다.", lanes: TWO, dim: true },
 ] as const;
 
 function Lane({ name, cells, dim }: { name: string; cells: readonly string[]; dim: boolean }) {
@@ -32,7 +32,7 @@ export default function PpMicrobatchViz() {
     <SceneShell
       eyebrow="후보 B의 시간표"
       title="PP 2는 왜 token을 두 배로 내면서 한 요청을 빠르게 하지 못하나"
-      description="TP 8 × PP 2인 후보 B입니다. 가로 칸 하나가 stage 하나의 weight 읽기 5.2 ms입니다. a·b는 요청 묶음이며, 통신 시간은 빼고 그렸습니다."
+      description="TP 8 × PP 2인 후보 B다. 가로 칸 하나는 stage 하나가 weight를 읽는 5.2 ms다. a·b는 요청 묶음이고, 통신 시간은 빼고 그렸다."
       ariaLabel="두 stage 위에 microbatch 하나 또는 둘이 흐르는 시간표"
       scenes={SCENES}
       render={(index) => {

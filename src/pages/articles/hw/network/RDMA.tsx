@@ -59,13 +59,15 @@ export default function RDMA() {
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div id="rdma-control-data-path" className="scroll-mt-24">
           <p className="leading-7">
-            RDMA(Remote Direct Memory Access)는 애플리케이션이 등록한 memory와 NIC queue를 사용한다. Payload 이동은
-            NIC의 DMA 경로가 처리하므로 큰 copy와 kernel data path 부담을 줄일 수 있다.
+            RDMA(Remote Direct Memory Access)에서 애플리케이션은 미리 등록해 둔 memory와 NIC queue를 쓴다.
+            payload를 옮기는 일은 NIC의 DMA(장치가 memory를 직접 읽고 쓰는 것) 경로가 맡으니 큰 copy와 kernel
+            data path의 부담을 줄일 수 있다.
           </p>
           <p className="leading-7">
-            그렇다고 CPU가 사라지는 것은 아니다. Memory pinning·등록, work request 제출, completion 처리, 연결과 오류
-            복구에는 host software와 CPU가 관여한다. 핵심은 control path를 없애는 것이 아니라 반복되는 payload 이동을
-            등록된 memory와 NIC queue 사이의 비동기 경로로 옮기는 데 있다.
+            그렇다고 CPU가 사라지는 것은 아니다. Memory pinning(page를 physical memory에 붙들어 두는 것)·등록,
+            work request 제출, completion 처리, 연결과 오류 복구에는 host software와 CPU가 관여한다. 핵심은
+            control path를 없애는 데 있지 않고, 반복되는 payload 이동을 등록된 memory와 NIC queue 사이의 비동기
+            경로로 옮기는 데 있다.
           </p>
         </div>
 
@@ -91,24 +93,27 @@ export default function RDMA() {
           Memory registration은 성능 옵션이면서 접근 권한이다
         </h3>
         <p className="leading-7">
-          RDMA NIC는 process의 임의 virtual address를 곧바로 읽지 못한다. 애플리케이션은 사용할 memory range와
-          local·remote read/write 권한을 등록한다. 그러면 NIC가 해석할 address mapping과 lkey·rkey를 얻는다.
+          RDMA NIC는 process의 임의 virtual address를 곧바로 읽지 못한다. 그래서 애플리케이션이 쓸 memory range에
+          local·remote read/write 권한을 붙여 등록해야, NIC가 해석할 address mapping과 lkey·rkey(local·remote
+          접근 key)를 얻는다.
         </p>
         <p className="leading-7">
-          이 등록에는 page pinning과 device mapping 비용이 든다. 따라서 message마다 반복하지 않고 buffer lifetime에
-          맞춰 cache한다. 해제된 buffer의 key를 계속 노출하지 않도록 lifetime과 revoke 순서도 함께 관리한다.
+          등록에는 page pinning과 device mapping 비용이 들기 때문에 message마다 반복하지 않고 buffer lifetime에
+          맞춰 cache한다. 다만 해제된 buffer의 key가 계속 노출되면 안 되므로 lifetime과 revoke(권한 회수)
+          순서까지 함께 관리한다.
         </p>
 
         <h3 id="roce-gid-routing" className="scroll-mt-24 text-xl font-semibold mt-8 mb-3">
           RoCE v2는 Ethernet 위의 RDMA transport
         </h3>
         <p className="leading-7">
-          RoCE v1은 link layer 범위이고 RoCE v2는 UDP/IP encapsulation으로 routed fabric을 통과할 수 있다. IP address를
-          netdev에 붙이면 driver는 그 주소와 RoCE version에 대응하는 GID table entry를 만든다. Connected QP는 INIT→RTR
-          전환 때 source GID index와 remote address vector를 사용한다.
+          RoCE v1은 link layer 범위에 머물고, RoCE v2는 UDP/IP encapsulation 덕분에 routed fabric을 통과할 수
+          있다. netdev(Linux의 network 장치)에 IP address를 붙이면 driver가 그 주소와 RoCE version에 대응하는
+          GID table entry를 만든다. Connected QP는 INIT→RTR 전환 때 source GID index와 remote address vector를
+          쓴다.
         </p>
         <p className="leading-7">
-          한 HCA에 여러 subnet이 있으면 실제 peer로 갈 수 있는 netdev, address와 RoCE type을 함께 골라야 한다.
+          한 HCA에 subnet이 여럿이면 실제 peer에 닿을 수 있는 netdev, address와 RoCE type을 함께 골라야 한다.
           “아무 GID나 하나”를 고르면 안 된다.
         </p>
         <SubnetPrefixMaskViz />
@@ -116,9 +121,9 @@ export default function RDMA() {
           question="여러 local IP 가운데 remote peer와 같은 IPv4 subnet에 있는 주소는 어떻게 판정하는가?"
           idea={
             <p>
-              Prefix length p로 만든 bit mask를 local·remote IPv4 주소에 각각
-              적용한 network prefix가 같으면 같은 subnet입니다. GID가 IPv4-mapped
-              IPv6 형식이라면 먼저 마지막 32bit의 IPv4 값을 복원합니다.
+              Prefix length p로 만든 bit mask를 local·remote IPv4 주소에 똑같이 씌웠을
+              때 network prefix가 같으면 같은 subnet이다. GID가 IPv4-mapped IPv6 형식이라면
+              마지막 32bit의 IPv4 값부터 복원한다.
             </p>
           }
           formula={String.raw`\begin{aligned}
@@ -136,43 +141,49 @@ export default function RDMA() {
             { expression: String.raw`a_{\mathrm{net}}=b_{\mathrm{net}}`, annotation: ["추출한 prefix를 비교해", "direct subnet의 local GID 후보인지 판정"] },
           ]}
           terms={[
-            { symbol: "a,b", name: "endpoint IPv4 addresses", description: "비교할 local GID의 IPv4 값과 remote peer GID의 IPv4 값입니다." },
-            { symbol: "p", name: "prefix length", description: "/30처럼 network prefix로 사용할 상위 bit 수입니다." },
-            { symbol: "M_p", name: "subnet mask", description: "상위 p bit가 1이고 나머지가 0인 32bit mask입니다." },
-            { symbol: "s_a,s_b", name: "masked network prefixes", description: "Local·remote 주소에서 host bit를 지운 뒤 남은 network prefix입니다." },
-            { symbol: "\\mathrm{same}_p", name: "same-subnet indicator", description: "두 prefix가 같으면 1, 다르면 0인 후보 판정값입니다." },
-            { symbol: "\\land", name: "bitwise AND", description: "Host bit를 지우고 network prefix만 남기는 bit 연산입니다." },
+            { symbol: "a,b", name: "endpoint IPv4 addresses", description: "비교할 local GID의 IPv4 값과 remote peer GID의 IPv4 값이다." },
+            { symbol: "p", name: "prefix length", description: "/30처럼 network prefix로 쓸 상위 bit 수다." },
+            { symbol: "M_p", name: "subnet mask", description: "상위 p bit가 1이고 나머지가 0인 32bit mask다." },
+            { symbol: "s_a,s_b", name: "masked network prefixes", description: "Local·remote 주소에서 host bit를 지우고 남은 network prefix." },
+            { symbol: "\\mathrm{same}_p", name: "same-subnet indicator", description: "두 prefix가 같으면 1, 다르면 0이 되는 후보 판정값." },
+            { symbol: "\\land", name: "bitwise AND", description: "Host bit를 지우고 network prefix만 남기는 bit 연산이다." },
           ]}
           assumptions={[
-            "두 주소를 같은 byte order의 32bit IPv4 값으로 변환했습니다.",
-            "Route나 gateway가 없는 direct link에서는 같은 subnet인 local address를 선택합니다.",
-            "같은 prefix에 여러 interface가 있으면 subnet 일치만으로 cable identity를 유일하게 정할 수 없습니다.",
+            "두 주소는 같은 byte order의 32bit IPv4 값으로 바꿔 둔 것이다.",
+            "Route나 gateway가 없는 direct link에서는 같은 subnet인 local address를 고른다.",
+            "같은 prefix에 여러 interface가 있으면 subnet 일치만으로는 cable이 어느 것인지 하나로 정할 수 없다.",
           ]}
-          interpretation="Subnet 일치는 필요한 조건이지만 항상 충분하지 않습니다. 같은 /16 안에 여러 /30 cable이 있다면 /16 비교는 엉뚱한 local GID도 통과시키므로 실제 link prefix를 사용해야 합니다."
+          interpretation="Subnet 일치는 필요 조건일 뿐 늘 충분하지는 않다. 같은 /16 안에 /30 cable이 여럿이면 /16 비교는 엉뚱한 local GID까지 통과시키므로 실제 link prefix를 써야 한다."
         />
         <p className="leading-7">
-          이것이 평범한 Ethernet 설정에서 자동으로 낮은 tail latency를
-          보장한다는 뜻은 아니다.
-          NIC와 switch가 지원하는 lossless·semi-lossless·lossy mode를 확인하고
-          ECN threshold, sender congestion control, traffic class와 buffer를
-          end-to-end로 맞춰야 한다. PFC를 쓰는 경우 pause propagation과
-          head-of-line blocking도 관찰한다.
+          그렇다고 평범한 Ethernet 설정에서 낮은 tail latency가 저절로
+          보장된다는 뜻은 아니다. NIC와 switch가 지원하는
+          lossless·semi-lossless·lossy mode를 확인하고 ECN threshold, sender
+          congestion control, traffic class와 buffer를 end-to-end로 맞춰야
+          한다.
+        </p>
+        <p className="leading-7">
+          PFC를 쓴다면 pause propagation(멈춤이 앞 링크로 번지는 것)과
+          head-of-line blocking도 지켜본다.
         </p>
 
         <h3 id="gpudirect-topology" className="scroll-mt-24 text-xl font-semibold mt-8 mb-3">
           GPUDirect RDMA도 topology가 조건이다
         </h3>
         <p className="leading-7">
-          GPUDirect RDMA는 NIC와 GPU memory 사이에 직접 DMA path를 제공해 CPU bounce buffer를 줄인다. 하지만 GPU와 NIC의 PCIe root
-          complex, IOMMU·ACS, BAR와 driver 지원이 경로 성능을 좌우하므로 GPU별 NIC affinity를 확인하고 host-staged path와 실제
-          collective 결과를 비교해야 한다.
+          GPUDirect RDMA는 NIC와 GPU memory 사이에 직접 DMA path를 놓아 CPU bounce buffer(host memory를 거치는 임시
+          buffer)를 줄인다. 다만 GPU와 NIC의 PCIe root complex, IOMMU·ACS, BAR와 driver 지원이 경로 성능을 좌우하므로,
+          GPU별 NIC affinity를 확인하고 host-staged path와 실제 collective 결과를 비교해야 한다.
         </p>
         <GdrReadPathViz />
         <p className="leading-7">
           NVLink가 없는 PCIe 카드로 노드를 짜면 두 가지를 더 확인한다. 하나는 지원 여부다. RTX PRO 6000처럼 NVIDIA 문서가 GPUDirect RDMA 지원을 제품명으로 적지 않은 카드는 지원을 가정하지 않는다. 노드마다 <code>ib_write_bw --use_cuda</code>로 GPU 메모리를 직접 등록해 보내 보고 대역폭이 host 메모리로 보낸 값과 비슷하게 나오는지부터 본다.
         </p>
         <p className="leading-7">
-          다른 하나는 NCCL 기본값이다. NCCL 2.4.2부터 <code>NCCL_NET_GDR_READ</code> 기본값은 NVLink 플랫폼에서만 1이고 그 밖에서는 0이다. 0이면 보내는 데이터를 먼저 CPU 메모리에 옮긴 뒤 NIC로 넘기므로 PCIe 노드에서는 앞의 확인이 끝났더라도 보내는 쪽은 GPU 메모리를 직접 읽지 않는다. 다만 NCCL 문서는 PCIe 같은 플랫폼에서 GPU 메모리를 직접 읽는 쪽이 조금 느릴 수 있다고도 적는다. 그러니 1로 명시한 실행과 기본값 실행을 같은 collective로 비교해 고른다. 8장 PCIe 노드에서 이 확인을 어느 단계에 두는지는{" "} <a href="/cs/gpu/pcie-blackwell-moe-node-build#network">PCIe Blackwell MoE 노드 구성</a>에 정리했다.
+          다른 하나는 NCCL 기본값이다. NCCL 2.4.2부터 <code>NCCL_NET_GDR_READ</code> 기본값은 NVLink 플랫폼에서만 1이고 그 밖에서는 0이다. 0이면 보내는 데이터를 먼저 CPU 메모리에 옮긴 뒤 NIC로 넘기므로 PCIe 노드에서는 앞의 확인이 끝났더라도 보내는 쪽은 GPU 메모리를 직접 읽지 않는다.
+        </p>
+        <p className="leading-7">
+          다만 NCCL 문서는 PCIe 같은 플랫폼에서 GPU 메모리를 직접 읽는 쪽이 조금 느릴 수 있다고도 적는다. 그러니 1로 명시한 실행과 기본값 실행을 같은 collective로 비교해 고른다. 8장 PCIe 노드에서 이 확인을 어느 단계에 두는지는{" "} <a href="/cs/gpu/pcie-blackwell-moe-node-build#network">PCIe Blackwell MoE 노드 구성</a>에 정리했다.
         </p>
 
         <div className="not-prose my-6 grid grid-cols-1 sm:grid-cols-2 gap-3">

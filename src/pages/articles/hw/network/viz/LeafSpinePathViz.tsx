@@ -16,35 +16,35 @@ const SCENES = [
     summary: "uplink 사용 0",
     kind: "local",
     loads: [0, 0, 0, 0],
-    note: "보내는 host와 받는 host가 같은 leaf 아래 있으면 data는 leaf에서 바로 돌아 나갑니다. uplink를 쓰지 않습니다. 본문이 말하는 workload placement는 이런 배치를 늘려 cross-leaf traffic 자체를 줄이는 일입니다.",
+    note: "보내는 host와 받는 host가 같은 leaf 아래 있으면 data는 leaf에서 바로 돌아 나가 uplink를 쓰지 않는다. 본문이 말하는 workload placement는 이런 배치를 늘려 cross-leaf traffic 자체를 줄이는 일이다.",
   },
   {
     label: "다른 leaf로 가는 flow 하나",
     summary: "spine 4개 중 1개 경로",
     kind: "single",
     loads: [0, 100, 0, 0],
-    note: "받는 host가 leaf B 아래 있으면 uplink → spine → leaf B를 지납니다. ECMP는 비용이 같은 여러 경로 가운데 flow마다 hash 값으로 하나를 고르는 방식입니다. 여기서는 hash가 uplink 2를 골랐다고 둡니다(가정).",
+    note: "받는 host가 leaf B 아래 있으면 uplink → spine → leaf B를 지난다. ECMP는 비용이 같은 여러 경로 가운데 하나를 flow마다 hash 값으로 고르는 방식이다. 여기서는 hash가 uplink 2를 골랐다고 둔다(가정).",
   },
   {
     label: "8개 host가 동시에, 고르게",
     summary: "800G ÷ 800G = 1.00:1",
     kind: "even",
     loads: [200, 200, 200, 200],
-    note: "leaf A의 host 8개가 각각 100G로 leaf B에 보냅니다(가정). hash가 uplink마다 flow 2개씩 완전히 고르게 나누면 모든 uplink가 정확히 200G로 찹니다. 수식의 ρ = 1.00:1은 이 이상적 분배를 전제한 값입니다.",
+    note: "leaf A의 host 8개가 각각 100G로 leaf B에 보낸다(가정). hash가 uplink마다 flow 2개씩 완전히 고르게 나누면 모든 uplink가 정확히 200G로 찬다. 수식의 ρ = 1.00:1은 이 이상적인 분배를 전제한 값이다.",
   },
   {
     label: "hash가 치우치면",
     summary: "uplink 1: 300G 요구 / 200G",
     kind: "skew",
     loads: [300, 200, 200, 100],
-    note: "flow 수와 총량은 앞 장면과 같아 ρ는 여전히 1.00:1입니다. 하지만 hash가 3·2·2·1개로 나누면(가정) uplink 1에는 300G가 몰리고 uplink 4는 절반이 빕니다. 그래서 본문은 aggregate 비율과 별도로 hash 불균형과 queue를 측정합니다.",
+    note: "flow 수와 총량이 앞 장면과 같으니 ρ는 여전히 1.00:1이다. 그런데 hash가 3·2·2·1개로 나누면(가정) uplink 1에는 300G가 몰리고 uplink 4는 절반이 빈다. 본문이 aggregate 비율과 따로 hash 불균형과 queue를 재는 까닭이다.",
   },
   {
     label: "uplink 하나가 빠지면",
     summary: "800G ÷ 600G = 1.33:1",
     kind: "down",
     loads: [300, 300, 200, null],
-    note: "uplink 4가 고장 나면 살아 있는 uplink는 3 × 200G = 600G입니다. 같은 800G 요구를 나누면 1.33:1이고, 100G flow 8개를 가장 고르게 3·3·2로 나눠도 두 uplink는 용량보다 100G 많은 요구를 받습니다. 정상 상태와 장애 상태를 따로 계산하는 이유입니다.",
+    note: "uplink 4가 고장 나면 살아 있는 uplink는 3 × 200G = 600G다. 같은 800G 요구를 나누면 1.33:1이고, 100G flow 8개를 가장 고르게 3·3·2로 나눠도 두 uplink는 용량보다 100G 많은 요구를 받는다. 정상 상태와 장애 상태를 따로 계산하는 이유다.",
   },
 ] as const;
 
@@ -89,8 +89,8 @@ export default function LeafSpinePathViz() {
   return (
     <NetworkSceneShell
       eyebrow="Leaf-spine 경로"
-      title="1.00:1 fabric도 hash가 치우치거나 uplink가 빠지면 uplink가 넘칩니다"
-      description="그림은 같은 구성의 leaf 2개와 spine 4개(가정)이고 빨간 실선은 200G보다 많은 요구를 받는 링크, 빨간 점선은 고장 난 링크입니다. 막대는 leaf A에서 spine으로 나가는 uplink 4개의 요구량입니다. 점선이 uplink 한 개 용량 200G이고, 앞 절 그림의 host 8 × 100G·uplink 4 × 200G 사례를 그대로 씁니다."
+      title="1.00:1 fabric도 넘치는 때: hash 쏠림과 uplink 장애"
+      description="같은 구성의 leaf 2개와 spine 4개(가정)를 그렸다. 빨간 실선은 200G보다 많은 요구를 받는 링크, 빨간 점선은 고장 난 링크다. 막대는 leaf A에서 spine으로 나가는 uplink 4개의 요구량이고 점선은 uplink 한 개의 용량 200G다. 앞 절 그림의 host 8 × 100G·uplink 4 × 200G 사례를 그대로 쓴다."
       ariaLabel="leaf-spine fabric에서 같은 leaf 통신, cross-leaf 경로, 균등 분배, hash 불균형, uplink 장애 비교"
       scenes={SCENES}
       render={(active) => {

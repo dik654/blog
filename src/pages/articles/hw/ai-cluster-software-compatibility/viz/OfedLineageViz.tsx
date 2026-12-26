@@ -9,17 +9,17 @@ const SCENES = [
   {
     label: "이름은 같고 만든 곳은 둘",
     summary: "OFED 두 갈래",
-    note: "두 묶음 모두 RDMA용 커널 드라이버·사용자 라이브러리·도구를 담지만 만든 주체가 다릅니다. 왼쪽은 linux-rdma와 kernel.org 코드에서 가져온 OpenFabrics 배포판, 오른쪽은 NVIDIA가 자사 network adapter에 맞춘 별도 stack입니다.",
+    note: "두 묶음 모두 RDMA용 커널 드라이버·사용자 라이브러리·도구를 담고 있지만 만든 주체가 다르다. 왼쪽은 linux-rdma와 kernel.org 코드에서 가져온 OpenFabrics 배포판이고, 오른쪽은 NVIDIA가 자사 network adapter에 맞춘 별도 stack이다.",
   },
   {
     label: "NVIDIA 쪽은 DOCA-OFED로",
     summary: "2024-10 마지막 단독 → 2025-01부터 DOCA-OFED만",
-    note: "NVIDIA 문서는 MLNX_OFED가 DOCA-OFED로 옮겨 갔고, 2024년 10월 LTS가 마지막 단독 release이며, 2025년 1월부터 새 기능은 DOCA-OFED에만 들어간다고 적습니다(2026-10-09 확인). 이 전환은 오른쪽 NVIDIA 갈래의 일입니다.",
+    note: "NVIDIA 문서에는 MLNX_OFED가 DOCA-OFED로 옮겨 갔고, 2024년 10월 LTS가 마지막 단독 release이며, 2025년 1월부터 새 기능은 DOCA-OFED에만 들어간다고 적혀 있다(2026-10-09 확인). 이 전환은 오른쪽 NVIDIA 갈래의 일이다.",
   },
   {
     label: "원장에는 배포판과 버전까지",
     summary: "‘OFED’ 한 단어로는 행이 닫히지 않음",
-    note: "‘OFED’라고만 쓰면 어느 갈래인지 알 수 없습니다. 8절 원장의 2026-09-14 행처럼 ‘DOCA OFED 3.2.3 LTS’로 배포판과 버전을 함께 적어야 다른 노드와 비교할 수 있습니다.",
+    note: "‘OFED’라고만 쓰면 어느 갈래인지 알 길이 없다. 8절 원장의 2026-09-14 행처럼 ‘DOCA OFED 3.2.3 LTS’로 배포판과 버전을 함께 적어야 다른 노드와 비교할 수 있다.",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function OfedLineageViz() {
   return (
     <SceneShell
       eyebrow="같은 이름, 두 배포판"
-      title="‘OFED’는 두 갈래라서 원장에 배포판까지 적습니다"
-      description="RDMA는 다른 노드의 메모리로 CPU를 거의 거치지 않고 데이터를 옮기는 방식이고, OFED는 그 드라이버·라이브러리·도구 묶음입니다. 칸 하나가 한 배포판 또는 한 시점입니다."
+      title="‘OFED’는 두 갈래, 원장에는 배포판까지"
+      description="RDMA는 CPU를 거의 거치지 않고 다른 노드의 메모리로 데이터를 옮기는 방식이고, OFED는 그 드라이버·라이브러리·도구 묶음이다. 칸 하나가 한 배포판 또는 한 시점이다."
       ariaLabel="OpenFabrics OFED와 NVIDIA MLNX_OFED에서 DOCA-OFED로 이어지는 두 갈래"
       scenes={SCENES}
       render={(active) => (
@@ -57,7 +57,7 @@ export default function OfedLineageViz() {
               <Step text="OFED" sub="linux-rdma·kernel.org 코드에서 가져온 OpenFabrics 배포판" on={active !== 2} tone="base" />
               <div className="hidden sm:block">
                 <Arrow on={false} />
-                <Step text="이후 변화는 본문 범위 밖" sub="이 글은 NVIDIA 갈래의 전환만 다룹니다" on={false} tone="muted" />
+                <Step text="이후 변화는 본문 범위 밖" sub="다루는 전환은 NVIDIA 갈래뿐" on={false} tone="muted" />
               </div>
             </div>
             <div className="min-w-0">

@@ -12,11 +12,11 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["입력 복제 · weight 조각", "Column GEMM · GeLU", "Row GEMM 부분합", "All-reduce", "출력 동일"] as const;
 
 const NOTES = [
-  "같은 입력 X(2048 token × 8192)가 두 GPU 에 똑같이 놓입니다. A 는 세로로 잘라 왼쪽 열 반을 GPU 0, 오른쪽 열 반을 GPU 1 이 갖고, B 는 가로로 잘라 위 행 반과 아래 행 반을 나눠 갖습니다. 점선은 다른 GPU 의 조각입니다.",
-  "X · A_i 는 2048 × F/2 의 열 조각 Y_i 입니다. GeLU 는 원소마다 적용되므로 열 조각마다 따로 적용해도 결과가 같고 통신이 없습니다.",
-  "Y_i 의 열 수 F/2 가 B_i 의 행 수와 같아 그대로 곱합니다. 결과 Z_i 는 2048 × 8192 로 모양은 최종 출력과 같지만 F 의 반쪽만 더한 부분합입니다.",
-  "All-reduce 가 Z0 + Z1 을 만들어 두 GPU 에 똑같이 놓습니다. 합치는 양은 2048 × 8192 × 2 byte = 33.6 MB 이고 이 MLP 에서 통신은 여기 한 번입니다.",
-  "두 GPU 가 같은 Z 를 들고 다음 layer 로 갑니다. attention 도 head 를 열로, output projection 을 행으로 나눠 같은 꼴이라 layer 하나에 all-reduce 는 두 번입니다.",
+  "같은 입력 X(2048 token × 8192)가 두 GPU 에 똑같이 놓인다. A 는 세로로 잘라 왼쪽 열 반을 GPU 0 이, 오른쪽 열 반을 GPU 1 이 갖고, B 는 가로로 잘라 위 행 반과 아래 행 반을 나눠 갖는다. 점선은 다른 GPU 의 조각이다.",
+  "X · A_i 는 2048 × F/2 의 열 조각 Y_i 다. 원소마다 적용되는 GeLU 는 열 조각마다 따로 걸어도 결과가 같아서 통신이 필요 없다.",
+  "Y_i 의 열 수 F/2 가 B_i 의 행 수와 같으니 그대로 곱한다. 결과 Z_i 는 2048 × 8192 로 모양은 최종 출력과 같지만, F 의 반쪽만 더한 부분합이다.",
+  "All-reduce 가 Z0 + Z1 을 만들어 두 GPU 에 똑같이 놓는다. 합치는 양은 2048 × 8192 × 2 byte = 33.6 MB 이고, 이 MLP 의 통신은 이 한 번이 전부다.",
+  "두 GPU 는 같은 Z 를 들고 다음 layer 로 간다. attention 도 head 를 열로, output projection 을 행으로 나누는 같은 꼴이라 layer 하나에 all-reduce 가 두 번이다.",
 ] as const;
 
 const GPU = ["#2563eb", "#0d9488"] as const;
@@ -100,9 +100,9 @@ export default function TensorAndPipelineParallelInferenceViz() {
   return (
     <VizFrame
       eyebrow="Tensor parallel MLP layer"
-      title="A 는 열로, B 는 행으로 잘라 두 GEMM 사이에는 통신이 없고 끝에서 한 번만 더합니다"
-      description="GPU 두 장이 hidden 8192 의 MLP 한 층을 나눠 계산합니다. 사각형의 가로·세로가 행렬의 열·행 수이고, 칠한 부분이 그 GPU 가 가진 조각입니다."
-      note="TP 2 로 단순화했습니다. TP 8 이면 A 는 열 8 조각, B 는 행 8 조각이고 ring 배수는 2·7/8 입니다. FFN 폭 F 는 model 마다 달라 비율만 그렸습니다."
+      title="A 는 열로, B 는 행으로: 두 GEMM 사이 통신 없이 끝에서 한 번 더하기"
+      description="GPU 두 장이 hidden 8192 의 MLP 한 층을 나눠 계산한다. 사각형의 가로·세로가 행렬의 열·행 수이고, 칠한 부분이 그 GPU 의 조각이다."
+      note="TP 2 로 단순화한 그림이다. TP 8 이면 A 는 열 8 조각, B 는 행 8 조각이고 ring 배수는 2·7/8 이다. FFN 폭 F 는 model 마다 달라 비율만 그렸다."
     >
       <div
         id={scenes.playbackId}

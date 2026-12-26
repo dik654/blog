@@ -18,19 +18,19 @@ const CHUNKS = 8;
 
 const SCENES = [
   {
-    label: "Pipeline: 두 구간이 동시에 일합니다",
+    label: "Pipeline: 두 구간이 동시에 일한다",
     summary: `전체 ≈ ${NET_S} ms`,
-    note: `조각(칸 하나, 개수는 가정)으로 흘리면 PCIe 구간이 다음 조각을 보내는 동안 network 구간이 앞 조각을 보냅니다. 시간이 더해지지 않고 보통 가장 좁은 50 GB/s 구간이 속도를 정합니다. PCIe 구간은 혼자라면 ${PCIE_S} ms면 끝나지만 network가 받아 가는 속도에 맞춰 흘리므로 두 줄이 같은 ${NET_S} ms 동안 이어집니다.`,
+    note: `조각(칸 하나, 개수는 가정)으로 흘리면 PCIe 구간이 다음 조각을 보내는 동안 network 구간이 앞 조각을 보내므로 시간이 더해지지 않고, 보통 가장 좁은 50 GB/s 구간이 속도를 정한다. PCIe 구간은 혼자라면 ${PCIE_S} ms면 끝나지만 network가 받아 가는 속도에 맞춰 흘려야 해서 두 줄이 같은 ${NET_S} ms 동안 이어진다.`,
   },
   {
-    label: "Host staging: 첫 copy가 끝나야 둘째가 시작합니다",
+    label: "Host staging: 첫 copy 뒤에야 둘째가 시작",
     summary: `${PCIE_S} + ${NET_S} = ${STAGED_S} ms`,
-    note: `(가정) GPU에서 host memory로 1 GiB 전체를 PCIe 상한 63.0 GB/s로 먼저 복사한 뒤에야 network 전송을 시작하면, ${PCIE_S} ms와 ${NET_S} ms가 따로 더해집니다.`,
+    note: `(가정) GPU에서 host memory로 1 GiB 전체를 PCIe 상한 63.0 GB/s로 먼저 복사한 뒤에야 network 전송을 시작하면, ${PCIE_S} ms와 ${NET_S} ms가 따로 더해진다.`,
   },
   {
-    label: "두 숫자 모두 이상적 하한입니다",
+    label: "두 숫자 모두 이상적 하한이다",
     summary: `${NET_S} ms vs ${STAGED_S} ms`,
-    note: "어느 쪽도 예측값이 아니라 그보다 빨라질 수 없는 raw 하한입니다. Header·queue·retry가 더해지면 실제 시간은 두 막대보다 깁니다.",
+    note: "어느 쪽도 예측값이 아니라 그보다 빨라질 수 없는 raw 하한이다. Header·queue·retry가 더해지면 실제 시간은 두 막대보다 길어진다.",
   },
 ] as const;
 
@@ -51,8 +51,8 @@ export default function InterconnectStagingViz() {
   return (
     <SceneShell
       eyebrow="1 GiB 원격 전송의 시간축"
-      title="구간이 동시에 일하면 가장 좁은 구간이, 차례로 일하면 합이 시간을 정합니다"
-      description="두 줄은 같은 1 GiB가 지나는 PCIe 구간과 network 구간입니다. 막대 길이는 본문의 raw 상한(PCIe 63.0 GB/s, network 50 GB/s)으로 계산한 이상적 시간이며 실측이 아닙니다."
+      title="구간이 동시에 일하면 가장 좁은 구간이, 차례로 일하면 합이 시간을 정한다"
+      description="두 줄은 같은 1 GiB가 지나는 PCIe 구간과 network 구간이다. 막대 길이는 본문의 raw 상한(PCIe 63.0 GB/s, network 50 GB/s)으로 계산한 이상적 시간이며 실측이 아니다."
       ariaLabel="pipeline 전송은 약 21.5밀리초, host staging은 17.0과 21.5를 더한 38.5밀리초가 되는 시간축 비교"
       scenes={SCENES}
       render={(active) => {

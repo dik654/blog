@@ -7,7 +7,7 @@ import {
   InferenceRuntimeMapReturn,
   InferenceRuntimeSeriesLocator,
 } from "./shared/InferenceRuntimeSeriesLocator";
-import { LOG_JUDGE_SHORT } from "./llm-serving-capacity/viz/capacity.shorts";
+import { CAPACITY_BUDGET_SHORT, LOG_JUDGE_SHORT } from "./llm-serving-capacity/viz/capacity.shorts";
 
 export default function LLMServingCapacityArticle() {
   return (
@@ -16,15 +16,26 @@ export default function LLMServingCapacityArticle() {
       <section id="overview" className="mb-16 scroll-mt-20 space-y-5">
         <p className="text-sm font-semibold text-primary">Memory → admission</p>
         <h2 className="text-3xl font-bold tracking-tight">
-          startup log의 KV cache 두 줄로 몇 명을 받을 수 있는지 어떻게 판단할까?
+          남은 80 GiB에 최대 길이 요청은 몇 개 들어갈까?
         </h2>
-        <ShortExplainer spec={LOG_JUDGE_SHORT} />
+        <ShortExplainer spec={CAPACITY_BUDGET_SHORT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             서버를 띄우면 <code>GPU KV cache size: N tokens</code>와 <code>Maximum concurrency for 65,536 tokens per request: X.XXx</code>가 찍힌다. 두 숫자만 보면 곧바로 사용자 수처럼 읽히지만, 그 전에 어떤 byte를 무엇으로 나눈 값인지부터 따져 봐야 한다.
           </p>
           <p>
-            아래 값은 모두 (가정)이다. 남은 KV 예산 80 GiB, <code>max_model_len=65,536</code>, 공개 config로 구한 token당 byte를 N=예산÷byte와 X=N÷65,536에 넣어 얻은 결과다.
+            아래 값은 모두 (가정)이다. 남은 KV 예산은 80 GiB, <code>max_model_len</code>은 65,536이고, token당 byte는 공개 config에서 구한다.
+          </p>
+        </div>
+      </section>
+      <section id="log-judge" className="mb-16 scroll-mt-20 space-y-5">
+        <h2 className="text-3xl font-bold tracking-tight">
+          startup log의 KV cache 두 줄로 몇 명을 받을 수 있는지 어떻게 판단할까?
+        </h2>
+        <ShortExplainer spec={LOG_JUDGE_SHORT} />
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            로그의 두 숫자는 N=예산÷byte와 X=N÷65,536에 앞 절의 값을 넣으면 다시 만들 수 있다.
           </p>
           <CalculationWalkthrough
             title="계산 장부 · 80 GiB가 몇 배의 요청이 되나"

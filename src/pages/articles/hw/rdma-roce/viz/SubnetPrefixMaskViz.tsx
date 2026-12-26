@@ -29,16 +29,16 @@ function network(octets: readonly number[], p: number) {
 }
 
 const SCENES = [
-  { label: "/16으로 자르면", summary: "A·B 모두 10.20.0.0 → 둘 다 통과", note: "앞 16bit(10.20)만 비교하면 셋째 octet은 host bit로 지워집니다. 30과 31이 다르다는 정보가 사라져 다른 cable의 주소인 후보 B도 같은 subnet으로 판정됩니다." },
-  { label: "/30으로 자르면", summary: "A만 10.20.30.0으로 일치", note: "실제 link prefix인 /30을 쓰면 30과 31이 갈리는 bit가 비교 범위에 들어옵니다. 후보 B는 10.20.31.0이 되어 빠지고, 마지막 2bit만 host bit로 지워집니다." },
+  { label: "/16으로 자르면", summary: "A·B 모두 10.20.0.0 → 둘 다 통과", note: "앞 16bit(10.20)만 비교하면 셋째 octet은 host bit로 지워진다. 30과 31이 다르다는 정보가 사라지니 다른 cable의 주소인 후보 B까지 같은 subnet으로 판정된다." },
+  { label: "/30으로 자르면", summary: "A만 10.20.30.0으로 일치", note: "실제 link prefix인 /30을 쓰면 30과 31이 갈리는 bit가 비교 범위에 들어온다. 후보 B는 10.20.31.0이 되어 빠지고, host bit로 지워지는 것은 마지막 2bit뿐이다." },
 ] as const;
 
 export default function SubnetPrefixMaskViz() {
   return (
     <SceneShell
       eyebrow="prefix 길이"
-      title="비교 범위를 /16으로 넓히면 다른 cable의 주소도 통과합니다"
-      description="prefix 길이 p는 주소 32bit 가운데 앞에서부터 비교할 bit 수이고, 나머지(host bit)는 0으로 지운 뒤 비교합니다. 칸 하나가 1bit이며 앞 두 octet 10.20은 숫자로 줄였습니다. 주소는 설명용 값입니다(가정)."
+      title="비교 범위를 /16으로 넓히면 다른 cable의 주소도 통과한다"
+      description="prefix 길이 p는 주소 32bit 가운데 앞에서부터 비교할 bit 수이고, 나머지(host bit)는 0으로 지운 뒤 비교한다. 칸 하나가 1bit이며 앞 두 octet 10.20은 숫자로 줄였다. 주소는 설명용 값이다(가정)."
       ariaLabel="같은 주소 세 개를 /16과 /30 prefix로 잘랐을 때 network 주소 비교"
       scenes={SCENES}
       render={(index) => {
@@ -84,7 +84,7 @@ export default function SubnetPrefixMaskViz() {
                 </div>
               );
             })}
-            <p className="text-[11px] leading-5 text-muted-foreground">주황 테두리 칸이 셋째 octet의 마지막 bit(전체 24번째)입니다. 30과 31은 이 bit 하나만 다릅니다. 회색 칸은 원래 bit를 흐리게 보인 것이며, 비교할 때는 0으로 지워집니다.</p>
+            <p className="text-[11px] leading-5 text-muted-foreground">주황 테두리 칸이 셋째 octet의 마지막 bit(전체 24번째)인데, 30과 31은 이 bit 하나만 다르다. 회색 칸은 원래 bit를 흐리게 보인 것이고 비교할 때는 0으로 지워진다.</p>
           </div>
         );
       }}

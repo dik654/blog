@@ -10,19 +10,19 @@ const SLOTS = ["2026-09-14", "2026-10-27", "2026-11-02 확인", "이후"] as con
 
 const SCENES = [
   {
-    label: "release 7.6.0이 행을 고정합니다",
+    label: "release 7.6.0이 고정한 행",
     summary: "driver 580.178.04",
-    note: "2026년 9월 14일 공개된 DGX OS 7.6.0 release snapshot은 kernel·driver·CUDA·NCCL·DOCA OFED 값을 한 행으로 고정합니다. 이 행은 이후 날짜에도 바뀌지 않습니다.",
+    note: "2026년 9월 14일 공개된 DGX OS 7.6.0 release snapshot은 kernel·driver·CUDA·NCCL·DOCA OFED 값을 한 행으로 고정한다. 날짜가 지나도 이 행은 바뀌지 않는다.",
   },
   {
-    label: "저장소는 앞으로 움직입니다",
+    label: "앞으로 움직이는 저장소",
     summary: "current 580.196.07 ≠ 580.178.04",
-    note: "2026년 10월 27일 갱신된 current repository의 GPU driver는 580.196.07입니다. 11월 2일 같은 문서를 보면 ‘지금 저장소가 주는 값’과 ‘7.6.0이 검증한 고정 행’이 이미 다릅니다.",
+    note: "2026년 10월 27일 갱신된 current repository의 GPU driver는 580.196.07이다. 11월 2일에 같은 문서를 보면 ‘지금 저장소가 주는 값’과 ‘7.6.0이 검증한 고정 행’이 벌써 다르다.",
   },
   {
     label: "승인한 조합을 되살리는 기록",
     summary: "확인일 + release ID + snapshot·manifest·digest",
-    note: "저장소가 또 움직이면 위 줄의 다음 값은 지금 알 수 없습니다. 제안서에는 확인일과 release ID를, 운영 배포에는 repository snapshot·host manifest·container digest를 남겨야 어느 조합을 시험하고 승인했는지 되살릴 수 있습니다.",
+    note: "저장소가 또 움직인 뒤의 값은 지금 알 수 없으니 위 줄의 다음 칸은 비어 있다. 제안서에는 확인일과 release ID를, 운영 배포에는 repository snapshot·host manifest·container digest를 남겨야 어느 조합을 시험하고 승인했는지 되살릴 수 있다.",
   },
 ] as const;
 
@@ -38,8 +38,8 @@ export default function ReleaseSnapshotViz() {
   return (
     <SceneShell
       eyebrow="움직이는 값과 고정 행"
-      title="같은 문서 안에서도 저장소 값과 release 행이 갈라집니다"
-      description="가로는 날짜 순서이며 간격은 실제 기간에 비례하지 않습니다. 위 줄은 지금 설치하면 받는 current repository, 아래 줄은 release가 함께 검증한 고정 행입니다."
+      title="같은 문서 안에서 갈라지는 저장소 값과 release 행"
+      description="가로는 날짜 순서이고 간격은 실제 기간에 비례하지 않는다. 위 줄은 지금 설치하면 받는 current repository, 아래 줄은 release가 함께 검증한 고정 행이다."
       ariaLabel="DGX OS 7.6.0 release snapshot과 current repository의 GPU driver 값 비교"
       scenes={SCENES}
       render={(active) => (

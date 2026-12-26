@@ -26,39 +26,39 @@ const SCENES: readonly Scene[] = [
     label: "batch 통째 · m = 1",
     m: 1,
     focus: [1, 4],
-    note: "batch를 쪼개지 않으면 한 slot에 한 stage만 일합니다. 4행 × 4열 16칸 중 12칸이 비어 GPU 네 장이 평균 75% 쉽니다.",
+    note: "batch를 쪼개지 않으면 slot 하나에 stage 하나만 일한다. 4행 × 4열 16칸 중 12칸이 비니 GPU 네 장이 평균 75% 쉰다.",
   },
   {
     label: "m = 8 · 채우기",
     m: 8,
     focus: [1, 3],
-    note: "microbatch 1이 stage 3에 닿기까지 slot 1~3에서 계단 아래가 빕니다. 빈칸은 3 + 2 + 1 = 6칸입니다.",
+    note: "microbatch 1이 stage 3에 닿기까지 slot 1~3에서 계단 아래가 빈다. 빈칸은 3 + 2 + 1 = 6칸.",
   },
   {
     label: "m = 8 · 모두 바쁨",
     m: 8,
     focus: [4, 8],
-    note: "slot 4~8에서는 네 stage가 모두 서로 다른 microbatch를 처리합니다. 이 구간에는 빈칸이 없습니다.",
+    note: "slot 4~8에서는 네 stage가 저마다 다른 microbatch를 처리한다. 이 구간에는 빈칸이 없다.",
   },
   {
     label: "m = 8 · 비우기",
     m: 8,
     focus: [9, 11],
-    note: "마지막 microbatch 8이 빠져나가는 slot 9~11에서 계단 위가 비어 6칸이 더해집니다. 44칸 중 12칸, 3/11 ≈ 27%가 bubble입니다.",
+    note: "마지막 microbatch 8이 빠져나가는 slot 9~11에서는 계단 위가 비어 6칸이 더해진다. 44칸 중 12칸, 3/11 ≈ 27%가 bubble이다.",
   },
   {
     label: "m = 32 · 열 35개",
     m: 32,
     focus: [1, 35],
     fold: 6,
-    note: "microbatch를 32개로 늘려도 채우기·비우기 빈칸은 여전히 6 + 6 = 12칸입니다. 전체가 4 × 35 = 140칸으로 늘어 비율은 3/35 ≈ 8.6%로 줄어듭니다.",
+    note: "microbatch를 32개로 늘려도 채우기·비우기 빈칸은 여전히 6 + 6 = 12칸이다. 전체가 4 × 35 = 140칸으로 늘면서 비율만 3/35 ≈ 8.6%로 줄어든다.",
   },
   {
     label: "decode · token 하나",
     m: 1,
     focus: [1, 4],
     decode: true,
-    note: "decode에서 한 sequence의 다음 token은 stage 0→1→2→3을 차례로 지나야 나옵니다. 칸 네 개와 경계 hop 세 번이 직렬로 이어지므로 microbatch로 이 지연을 숨길 수 없습니다.",
+    note: "decode에서 한 sequence의 다음 token은 stage 0→1→2→3을 차례로 지나야 나온다. 칸 네 개와 경계 hop 세 번이 직렬로 이어져 microbatch로도 이 지연은 숨기지 못한다.",
   },
 ];
 
@@ -87,9 +87,9 @@ export default function PipelineBubbleGridViz() {
   return (
     <VizFrame
       eyebrow="Pipeline bubble"
-      title="microbatch가 계단처럼 흘러 채우기와 비우기에 빈칸이 생깁니다"
-      description="행은 stage(GPU), 열은 time slot입니다. 칸의 숫자는 그 slot에 그 stage가 처리하는 microbatch이고, 점선 칸은 GPU가 노는 bubble입니다."
-      note="PP 4 · 80 layer(stage마다 20 layer)는 본문 사례입니다. 모든 stage의 처리 시간이 같고 stage 사이 전송 시간은 칸에 넣지 않았다는 본문 식의 가정을 따릅니다."
+      title="계단처럼 흐르는 microbatch, 채우기·비우기의 빈칸"
+      description="행은 stage(GPU), 열은 time slot이다. 칸의 숫자는 그 slot에 그 stage가 처리하는 microbatch 번호이고, 점선 칸은 GPU가 노는 bubble이다."
+      note="PP 4 · 80 layer(stage마다 20 layer)는 본문 사례다. 모든 stage의 처리 시간이 같고 stage 사이 전송 시간은 칸에 넣지 않는다는 본문 식의 가정을 따랐다."
     >
       <div
         id={scenes.playbackId}
