@@ -6168,7 +6168,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/one-cycle-scheduling": "2c5dba31215241fe",
   "ai/warmup-scheduling": "6d4a2d403bf7f2ce",
   "ai/transformer-architecture": "19c7e9b7d3c99411",
-  "ai/tokenizer": "1b8ab33973dfb9c0",
+  "ai/tokenizer": "e13a3aa92d52ae1b",
   "ai/vae": "135d0e2dc34f4a45",
   "ai/vllm-paged-attention": "71708ac98fa9d9fa",
   "ai/vllm-spec-decode": "64f4206cf3ba4f8d",
