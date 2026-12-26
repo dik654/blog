@@ -5728,6 +5728,42 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 5,700 → 11,400호출 약 $29.2 → 4,845·855 → 4,748 + 400 = 5,148, 표본 135/150(90.0%, ±4.8%p), 279/300(93%)과 252/300(84%)의 9%p, $0.00256과 117,188건을 같은 값으로 쓰는지로 판정한다.",
   },
+  "ai/jepa-predict-representations": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "표현 맞히기의 이유, 네 상자, 가리는 설계, 사전학습에 행동이 없다는 경계가 하나의 읽기 흐름을 이룬다. 붕괴 방지 비교, 행동 조건 계획, 후속은 같은 묶음의 뒤 글이 맡으므로 이 글에 합치지 않는다.",
+    sharedGate:
+      "본문·장면·연습문제가 잎 한 점 0.5·0.25·0, 표현 거리 0.1·0.02, 칸 수 256·38.4~51.2, 영상 토큰 1,568·157을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/jepa-collapse-and-regularizers": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "붕괴 해의 숫자 표에서 시작해 네 방법과 이론의 범위로 이어지는 한 흐름이라 나누면 같은 표를 다시 세워야 한다. 가리고 맞히기 설계와 행동 조건 계획은 같은 묶음의 앞뒤 글이 맡는다.",
+    sharedGate:
+      "본문·장면·연습문제가 오차 0.04와 0, 손실 4.06과 49.5, 방향별 어긋남 0.0002·0.098·0.093·0.155, 교사 1.330과 173스텝을 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/jepa-action-conditioned-planning": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "표현 예측 사전학습 위에 행동 조건 예측기를 얹고 목표 사진까지 계획하는 한 모델의 학습·계획·결과·한계가 하나의 흐름을 이룬다. 사전학습과 붕괴 방지는 앞 두 글, 후속과 계획 범위 연구는 다음 글이 맡으므로 이 글을 나누거나 합치지 않는다.",
+    sharedGate:
+      "본문·장면·연습문제가 표본 800·되풀이 10·길이 1, 손실 1.0과 2.0, 16초 대 4분, 후보당 2밀리초 대 300밀리초를 같은 값으로 쓰는지로 판정한다.",
+  },
+  "ai/jepa-followups-and-open-questions": {
+    action: "keep",
+    status: "reviewed",
+    reviewedAt: "2026-12-25",
+    rationale:
+      "후속 셋과 계획 범위 한계 연구, 보인 것과 못 본 것 장부가 하나의 읽기 순서를 이루는 JEPA 묶음의 마무리 글이다. 앞 세 글의 방법을 반복하지 않고 그 위의 비교와 열린 질문만 맡으므로 나누거나 합치지 않는다.",
+    sharedGate:
+      "본문·장면·연습문제가 집기 60%·70%·80%와 3초·14초, 범위 5~10스텝과 시연 33, 92%에서 41%, 맥락 손실 0.30·0.15·0.10·0.55를 같은 값으로 쓰는지로 판정한다.",
+  },
 };
 
 /**
@@ -6541,4 +6577,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/dc-rack-hvdc-power": "1d88cffc074a8704",
   "gpu/dc-site-tier-telecom-entry": "4c75611216f422f8",
   "gpu/dc-water-use-cooling": "f189538291b7bcc8",
+  "ai/jepa-action-conditioned-planning": "8f79db857225d809",
+  "ai/jepa-collapse-and-regularizers": "c76003151902ae91",
+  "ai/jepa-followups-and-open-questions": "ece01078dd137ca7",
+  "ai/jepa-predict-representations": "841a995dad5d8125",
 };

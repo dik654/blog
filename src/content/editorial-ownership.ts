@@ -33206,6 +33206,87 @@ export const EDITORIAL_BOUNDARIES = {
       { kind: "model-boundary", rule: "서비스 약관 원문은 앞선 두 글의 대조를 가리키고 다시 옮기지 않는다. 법률 조언이 아님을 밝히고 교사 불일치를 난이도 신호로 쓰는 것은 설계 판단으로 표시한다." },
     ],
   },
+  "jepa-predict-representations": {
+    title: "표현 맞히기(JEPA) 글이 소유하는 범위",
+    owns: [
+      "맞힐 수 없는 세부를 픽셀로 맞히면 평균(흐림)이 최적이 되고 표현으로 맞히면 그 몫이 정답에서 빠진다는 설명",
+      "학생 인코더·교사 인코더·예측기·거리 손실의 구조와 데이터 방향, 논문과 공개 코드의 손실 차이",
+      "이미지의 맥락 블록과 목표 블록 규칙, 영상의 시간 전체 가림 규칙과 가림 실험의 읽는 법",
+      "사전학습에 행동이 없다는 경계와 다섯 갈래의 세 축에서의 위치",
+      "픽셀 복원, 증강 대조, 표현 맞히기가 정답을 두는 자리의 비교",
+    ],
+    reuses: [
+      { label: "월드 모델이라는 말이 가리키는 다섯 가지", href: "/cs/ai/world-model-five-meanings" },
+      { label: "Denoising과 Masked Autoencoder", href: "/cs/ai/denoising-masked-autoencoders#masking" },
+      { label: "SimCLR · NT-Xent", href: "/cs/ai/simclr-infonce#objective" },
+      { label: "월드모델 계획: 행동을 미리 비교하고 관측으로 다시 고치기", href: "/cs/ai/world-model-latent-planning" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "논문의 숫자(가림 실험 표, 표현 대 픽셀 표, 선형 평가)는 2026-12-25에 본문을 열어 확인한 값만 저자 평가로 적고, 열지 못한 표 값과 이유 문장은 쓰지 않는다." },
+      { kind: "model-boundary", rule: "잎 한 점 0.5·0.25·0, 표현 거리 0.1·0.02, 칸 수와 영상 토큰 수는 설명용 가정으로 표시하고 측정값처럼 쓰지 않는다." },
+      { kind: "project-claim", rule: "표현 예측이 픽셀 예측보다 낫고 학습이 10배 넘게 효율적이라는 말은 제안한 쪽의 주장으로 쓰고 비교 조건과 한계를 함께 적는다." },
+    ],
+  },
+  "jepa-collapse-and-regularizers": {
+    title: "JEPA 붕괴와 규제 글이 소유하는 범위",
+    owns: [
+      "표현 예측에서 모든 입력이 같은 표현이면 오차 0이 되는 붕괴 해와 네 조각 숫자 표",
+      "붕괴를 막는 네 방법(교사와 기울기 차단, 분산·공분산 규제, 무작위 방향 가우시안 규제, 인코더 고정)의 신호·조절 대상·비용·한계",
+      "방법별로 증명된 범위와 경험으로만 알려진 범위의 구분",
+    ],
+    reuses: [
+      { label: "월드모델 계획: 행동을 미리 비교하고 관측으로 다시 고치기", href: "/cs/ai/world-model-latent-planning#comparison" },
+      { label: "가림 복원 오토인코더", href: "/cs/ai/denoising-masked-autoencoders" },
+      { label: "SimCLR와 InfoNCE", href: "/cs/ai/simclr-infonce" },
+    ],
+    evidence: [
+      { kind: "model-boundary", rule: "네 조각 2차원 표의 값과 모멘텀 계산은 설명용 가정으로 표시하고 학습 결과처럼 쓰지 않는다." },
+      { kind: "primary-source", rule: "VICReg의 식과 가중치, LeJEPA·LeWorldModel의 손실 식은 원문 본문에서 확인한 것만 쓰고 성능 숫자는 제안자 주장으로 표시한다." },
+      { kind: "selection-boundary", rule: "제안자 밖의 비교 평가는 찾지 못했다고 밝히고 네 방법의 순위를 매기지 않는다." },
+    ],
+  },
+  "jepa-action-conditioned-planning": {
+    title: "행동 조건 예측기와 로봇 계획 글이 소유하는 범위",
+    owns: [
+      "V-JEPA 2-AC의 2단계 학습, 입력 열(행동·상태·프레임 표현), 두 손실과 공개 코드 대조",
+      "목표 사진 표현과의 L1 거리 계획 설정, CEM 예산(표본 800·되풀이 10·상위 10·길이 1)과 중간 목표 사진",
+      "성공률 표(두 연구실, 처음 보는 환경, 10번 시행)를 읽는 조건과 영상 생성형과의 계획 시간 비교(후보당 환산)",
+      "저자가 적은 한계 셋(카메라, 긴 계획, 사진 목표)과 계획 길이 1의 의미",
+    ],
+    reuses: [
+      { label: "월드모델 계획: CEM 절차 손으로 따라가기", href: "/cs/ai/world-model-latent-planning#mechanism" },
+      { label: "월드 모델이라는 말이 가리키는 다섯 가지", href: "/cs/ai/world-model-five-meanings" },
+      { label: "조작형 영상 모델: 교사 강제 등 학습 방식 비교", href: "/cs/ai/interactive-video-world-models#forcing" },
+      { label: "붕괴와 규제: 인코더를 얼리는 길", href: "/cs/ai/jepa-collapse-and-regularizers" },
+      { label: "후속 연구와 열린 질문", href: "/cs/ai/jepa-followups-and-open-questions" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "성공률·표본 수·계획 시간·한계는 논문 저자 평가로 표시하고 조건(연구실 수, 10번 시행, 중간 목표 사진, 비교 정책 설정)을 같은 곳에 적는다." },
+      { kind: "model-boundary", rule: "손계산 표현 값, 방향 10가지 후보 수, 후보당 비용 환산은 설명용 값으로 표시하고 실측이나 후보 하나의 지연으로 쓰지 않는다." },
+    ],
+  },
+  "jepa-followups-and-open-questions": {
+    title: "JEPA 후속 연구와 열린 질문 글이 소유하는 범위",
+    owns: [
+      "V-JEPA 2.1의 보이는 조각 맥락 손실과 거리 가중, 표 6의 10점과 20점 읽기",
+      "고정 특징 위의 월드 모델(DINO-WM)과 끝까지 학습하는 LeWM의 주장·근거·한계",
+      "계획 가능 범위와 완벽한 시뮬레이터에서도 남는 하락, 거리 점수의 우회 한계",
+      "보인 것과 못 본 것 장부, 제안자 주장과 독립 근거를 가르는 세 질문",
+    ],
+    reuses: [
+      { label: "표현을 맞히는 JEPA", href: "/cs/ai/jepa-predict-representations" },
+      { label: "붕괴와 규제", href: "/cs/ai/jepa-collapse-and-regularizers" },
+      { label: "행동 조건 계획", href: "/cs/ai/jepa-action-conditioned-planning" },
+      { label: "월드모델 계획: 행동을 미리 비교하고 관측으로 다시 고치기", href: "/cs/ai/world-model-latent-planning#limits" },
+      { label: "월드 모델이라는 말이 가리키는 다섯 가지", href: "/cs/ai/world-model-five-meanings" },
+    ],
+    evidence: [
+      { kind: "primary-source", rule: "논문 표의 값은 해당 논문의 저자 보고로 표시하고, 2026-12-25에 열어 확인한 범위와 읽지 못한 그림·절을 글 끝에 적는다." },
+      { kind: "selection-boundary", rule: "독립 연구도 작은 예측기와 시뮬레이션 중심의 한 설정이므로 제안자의 숫자를 뒤집는 반증으로 쓰지 않고 방향의 확인으로만 쓴다." },
+      { kind: "project-measurement", rule: "맥락 손실의 λ 0.5·오차 0.6·거리 1·4·9는 설명용 가정으로 표시하고 논문 값처럼 쓰지 않는다." },
+      { kind: "model-boundary", rule: "92%에서 41%는 짧은 굴림과 거리 점수에 대한 결과이고 월드 모델 일반의 불가능성이나 끝까지 학습한 모델에 대한 결과로 확대하지 않는다." },
+    ],
+  },
 } as const satisfies Record<string, EditorialBoundary>;
 
 export type EditorialBoundaryKey = keyof typeof EDITORIAL_BOUNDARIES;

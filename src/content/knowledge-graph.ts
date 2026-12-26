@@ -51855,6 +51855,266 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "교사 한 건은 입력 920토큰·출력 90토큰에 백만 토큰당 $2·$8을 가정하면 $0.00256이고, 학생 서버가 월 $300이면 $300 ÷ $0.00256 ≈ 117,188건 위에서 학생이 쌉니다. 월 400,000건이면 $1,024 대 $300이고 20,000건이면 교사 직접 호출 $51.2가 쌉니다. 좁고 닫힌 과제와 호출량, 지연·반출 제약이 이기는 조건이고 입력 분포가 자주 바뀌거나 열린 과제는 지는 조건입니다.",
     canonicalHref: "/cs/ai/response-distillation-practice#wins",
   },
+  "jepa-representation-target": {
+    id: "jepa-representation-target",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "표현 맞히기 목표(JEPA)",
+    aliases: ["Joint-Embedding Predictive Architecture", "표현 공간 예측 목표"],
+    definition:
+      "가린 조각의 픽셀이 아니라 그 조각을 인코더에 통과시킨 표현 벡터를 맞히게 하는 학습 목표다. 맞힐 수 없는 세부를 표현이 버려도 손실이 생기지 않아 맞힐 수 있는 구조만 남을 여지가 생기지만, 모든 표현이 같아지는 쉬운 해가 열려 있다.",
+    canonicalHref: "/cs/ai/jepa-predict-representations#blur",
+  },
+  "jepa-four-boxes": {
+    id: "jepa-four-boxes",
+    kind: "method",
+    domain: "machine-learning",
+    label: "학생·교사·예측기·거리 네 상자",
+    aliases: ["JEPA four components", "JEPA 구성 요소"],
+    definition:
+      "남은 칸만 보는 학생 인코더, 전체를 보고 정답 표현을 만드는 교사 인코더, 빈칸 위치를 받아 가린 곳의 표현을 내는 예측기, 둘의 차이를 재는 거리 손실로 이루어진 표현 예측의 기본 구조다. 교사는 학생을 느리게 따라가는 복사본이고 교사 쪽으로 기울기가 흐르지 않는다.",
+    canonicalHref: "/cs/ai/jepa-predict-representations#four-boxes",
+  },
+  "jepa-masking-design": {
+    id: "jepa-masking-design",
+    kind: "method",
+    domain: "machine-learning",
+    label: "가리는 설계(맥락 블록과 목표 블록)",
+    aliases: ["I-JEPA multi-block masking", "맥락 블록 하나와 목표 블록 여럿"],
+    definition:
+      "이미지에서 넓은 맥락 블록 하나를 남기고 면적의 15~20%인 목표 블록 네 개의 표현을 맞히게 하는 가림 규칙이다. 어디를 가리느냐가 사람이 넣는 유일한 지식이라 같은 모델에서도 가림 방식과 크기에 따라 라벨 1% 선형 탐침 정확도가 15.5에서 54.2까지 움직인다(저자 평가).",
+    canonicalHref: "/cs/ai/jepa-predict-representations#masks",
+  },
+  "jepa-spatiotemporal-masking": {
+    id: "jepa-spatiotemporal-masking",
+    kind: "method",
+    domain: "machine-learning",
+    label: "영상의 시공간 가리기",
+    aliases: ["V-JEPA spatiotemporal masking", "시간 전체를 덮는 블록 마스크"],
+    definition:
+      "영상을 시간 2프레임에 공간 16 x 16 픽셀 토큰으로 쪼개고, 블록이 시간 축 전체를 덮도록 평균 약 90%를 가리는 규칙이다. 한 시점만 가리면 같은 자리의 이웃 시점을 베껴 맞힐 수 있다는 해석(이 글의 추론)이 시간 전체를 가리는 이유로 따라온다.",
+    canonicalHref: "/cs/ai/jepa-predict-representations#video-masks",
+  },
+  "jepa-action-free-pretraining": {
+    id: "jepa-action-free-pretraining",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "행동 없는 사전학습",
+    aliases: ["Action-free JEPA pretraining", "행동 입력 없는 표현 사전학습"],
+    definition:
+      "영상만 입력으로 받아 표현을 맞히는 사전학습으로 행동 입력 자리가 없다. 표현이 좋다는 사실이 행동의 결과를 안다는 뜻은 아니어서 행동 입력 시험을 할 수 없고, 행동을 받는 예측기는 그 위에 따로 붙인다.",
+    canonicalHref: "/cs/ai/jepa-predict-representations#no-action",
+  },
+  "jepa-three-learning-signals": {
+    id: "jepa-three-learning-signals",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "정답의 자리: 복원·대조·표현 맞히기",
+    aliases: ["Reconstruction vs contrastive vs JEPA target", "세 학습 신호 비교"],
+    definition:
+      "라벨 없는 학습이 정답을 두는 자리의 비교다. 복원은 가린 픽셀, 대조는 같은 원본의 다른 모습, 표현 맞히기는 교사가 만든 표현에 둔다. 사람이 정하는 것은 각각 가리는 규칙, 증강, 가리는 규칙이고 조심할 실패는 흐려짐, 숨은 양성, 붕괴다.",
+    canonicalHref: "/cs/ai/jepa-predict-representations#compare",
+  },
+  "representation-collapse-zero-loss": {
+    id: "representation-collapse-zero-loss",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "표현 붕괴: 모든 입력이 같은 표현이면 오차 0",
+    aliases: ["Representation collapse trivial solution", "붕괴 해"],
+    definition:
+      "목표 표현을 만드는 인코더가 모든 입력을 같은 벡터로 보내면 예측기도 그 벡터를 내서 예측 오차가 0이 되는 해다. 네 조각 2차원 표에서 살아 있는 표현의 평균 제곱 오차는 0.04인데 붕괴한 표현은 0이라, 오차가 작은 쪽이 쓸모없는 해가 된다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#collapse-table",
+  },
+  "ema-teacher-stop-gradient": {
+    id: "ema-teacher-stop-gradient",
+    kind: "method",
+    domain: "machine-learning",
+    label: "지수 이동 평균 교사와 기울기 차단",
+    aliases: ["EMA target encoder", "Stop-gradient target encoder"],
+    definition:
+      "목표를 만드는 교사 인코더를 학생 가중치의 지수 이동 평균으로 두고 거리 손실의 기울기가 교사로 흐르지 않게 막는 방법이다. 신호는 학생의 현재 가중치이고 조절하는 것은 목표가 학생을 따라오는 속도다. 모멘텀 0.996에서 격차가 절반이 되기까지 약 173스텝이 걸린다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#ema-teacher",
+  },
+  "variance-covariance-regularization": {
+    id: "variance-covariance-regularization",
+    kind: "method",
+    domain: "machine-learning",
+    label: "분산·공분산 규제",
+    aliases: ["VICReg regularization"],
+    definition:
+      "배치 표현의 차원별 표준편차가 기준 1보다 작으면 벌을 주고 차원 사이 공분산의 제곱을 벌로 더해 상수 붕괴와 중복 붕괴를 막는 손실 항이다. 네 조각 표에서 붕괴는 49.5, 살아 있는 쪽은 4.06이라 순위가 뒤집힌다. 교사나 기울기 차단 없이 쓸 수 있다고 제안자가 주장한다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#vicreg",
+  },
+  "sliced-gaussian-regularization": {
+    id: "sliced-gaussian-regularization",
+    kind: "method",
+    domain: "machine-learning",
+    label: "무작위 방향 가우시안 규제",
+    aliases: ["SIGReg", "Sliced isotropic Gaussian regularization"],
+    definition:
+      "표현을 무작위 단위 방향으로 투영해 얻은 1차원 값의 분포를 표준정규분포와 견주는 통계량을 방향 전체에서 평균해 표현 분포를 등방성 가우시안에 맞추는 규제다. 두 차원이 닮은 표에서는 가로축 방향 어긋남이 0.0002인데 대각선은 0.098로 드러난다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#sigreg",
+  },
+  "frozen-pretrained-encoder-predictor": {
+    id: "frozen-pretrained-encoder-predictor",
+    kind: "method",
+    domain: "machine-learning",
+    label: "사전학습 인코더 고정",
+    aliases: ["Frozen encoder world model"],
+    definition:
+      "이미 학습한 인코더의 가중치를 고정하고 그 위에서 예측기만 배우는 방식이다. 인코더가 움직이지 않아 목표를 함께 끌어내릴 길이 없지만, 붕괴 문제는 앞 학습으로 넘어가고 표현이 과제에 맞지 않아도 고칠 수 없다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#frozen-encoder",
+  },
+  "collapse-prevention-theory-status": {
+    id: "collapse-prevention-theory-status",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "붕괴 방지 이론의 알려진 범위",
+    aliases: ["Collapse prevention theory status"],
+    definition:
+      "붕괴를 막는 네 방법 가운데 무엇이 증명되었고 무엇이 경험으로만 알려졌는지 가르는 구분이다. 가우시안 최적성은 선형 프로브와 kNN·커널 회귀의 편향·분산에 대한 정리이고, 교사와 기울기 차단은 단순한 선형 네트워크 이론과 경험적 필수 주장에 머문다.",
+    canonicalHref: "/cs/ai/jepa-collapse-and-regularizers#theory-status",
+  },
+  "ac-predictor-interleaved-input": {
+    id: "ac-predictor-interleaved-input",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "행동 조건 예측기의 입력 열",
+    aliases: ["V-JEPA 2-AC input sequence", "Action-conditioned predictor"],
+    definition:
+      "얼린 인코더가 만든 프레임 표현에 로봇 손끝 상태와 행동을 시점마다 행동, 상태, 표현 순으로 번갈아 놓고, 블록 인과 어텐션으로 다음 프레임의 표현을 예측하는 약 3억 매개변수의 트랜스포머다. 한 시점의 칸은 같은 시점과 이전 시점만 볼 수 있다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#input-sequence",
+  },
+  "frozen-encoder-two-stage-training": {
+    id: "frozen-encoder-two-stage-training",
+    kind: "method",
+    domain: "machine-learning",
+    label: "인코더를 얼린 2단계 학습",
+    aliases: ["Two-stage frozen-encoder post-training"],
+    definition:
+      "먼저 행동 없이 영상 100만 시간 넘게로 인코더를 사전학습하고, 이어서 그 인코더를 얼린 채 라벨 없는 로봇 영상 62시간 미만으로 행동 조건 예측기만 새로 학습하는 방식이다. 인코더가 무너질 길이 없는 대신 표현이 과제에 안 맞아도 고칠 수 없다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#two-stages",
+  },
+  "ac-teacher-and-rollout-loss": {
+    id: "ac-teacher-and-rollout-loss",
+    kind: "method",
+    domain: "machine-learning",
+    label: "한 스텝 손실과 자기 출력 굴리기 손실",
+    aliases: ["Teacher-forcing plus rollout loss for V-JEPA 2-AC"],
+    definition:
+      "정답 표현을 넣고 다음 표현을 L1 거리로 맞히는 손실과, 예측기 자기 출력을 다시 입력으로 넣어 두 스텝 뒤 표현을 맞히는 손실을 더해 예측기만 고치는 학습 목적이다. 굴리는 길이를 2로 두어 한 번의 재귀만 미분한다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#losses",
+  },
+  "goal-image-l1-energy": {
+    id: "goal-image-l1-energy",
+    kind: "method",
+    domain: "machine-learning",
+    label: "목표 사진 표현과의 L1 거리 계획 설정",
+    aliases: ["Goal-image energy planning", "Goal-conditioned latent energy"],
+    definition:
+      "목표 사진을 같은 인코더로 표현해 두고, 후보 행동으로 예측한 마지막 표현과 목표 표현 사이의 L1 거리를 에너지로 삼아 이를 줄이는 행동을 고르는 계획 설정이다. 첫 행동만 실행하고 새로 찍은 사진에서 다시 계획한다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#planning",
+  },
+  "cem-budget-greedy-horizon": {
+    id: "cem-budget-greedy-horizon",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "CEM 예산과 계획 길이 1",
+    aliases: ["CEM planning budget (samples, iterations, horizon)"],
+    definition:
+      "V-JEPA 2-AC의 로봇 실험이 쓴 CEM 설정으로 표본 800개, 되풀이 10번, 분포를 고치는 상위 10개, 계획 길이 1이다. 길이가 1이라 후보마다 예측기를 한 번만 부르고, 긴 과제는 사람이 정한 중간 목표 사진으로 쪼갠다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#planning",
+  },
+  "zero-shot-manipulation-success-reading": {
+    id: "zero-shot-manipulation-success-reading",
+    kind: "method",
+    domain: "machine-learning",
+    label: "제로샷 조작 성공률 표를 읽는 조건",
+    aliases: ["Reading robot success-rate tables"],
+    definition:
+      "성공률 숫자를 두 연구실, 학습 데이터에 없는 환경, 과제마다 10번 시행, 중간 목표 사진 유무, 비교 정책의 설정, 평가한 쪽과 함께 읽는 방법이다. 한 번의 성공이 연구실당 10점이라 몇 점 차이로 우열을 말하지 않는다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#results",
+  },
+  "latent-vs-generative-planning-cost": {
+    id: "latent-vs-generative-planning-cost",
+    kind: "metric",
+    domain: "machine-learning",
+    label: "표현 공간 계획과 영상 생성 계획의 후보당 비용",
+    aliases: ["Per-candidate planning cost"],
+    definition:
+      "같은 CEM에서 행동 하나를 고르는 총 시간을 평가한 후보 수로 나눈 평균 비용이다. 논문 표 3의 값으로는 표현 공간 쪽이 후보당 약 2밀리초, 영상 생성형이 약 300밀리초로 150배 차이가 나지만 GPU의 묶음 처리와 모델 구조 차이를 분리하지 못한 환산이다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#cost",
+  },
+  "ac-planning-self-reported-limits": {
+    id: "ac-planning-self-reported-limits",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "행동 조건 계획의 한계 셋: 카메라, 긴 계획, 사진 목표",
+    aliases: ["Camera sensitivity, long-horizon and image-goal limits"],
+    definition:
+      "저자들이 적은 한계로, 카메라 보정 없이 화면에서 행동 좌표축을 짐작해 카메라 위치에 민감하고, 오차 누적과 지수적 탐색 공간 때문에 긴 계획이 어렵고, 목표를 사진으로 줘야 한다는 점이다. 실험의 계획 길이 1은 둘째 한계를 풀지 않고 피해 간 설정이다.",
+    canonicalHref: "/cs/ai/jepa-action-conditioned-planning#limits",
+  },
+  "visible-token-context-loss": {
+    id: "visible-token-context-loss",
+    kind: "method",
+    domain: "machine-learning",
+    label: "보이는 조각의 맥락 손실",
+    aliases: ["Context loss on visible tokens", "Dense predictive loss"],
+    definition:
+      "가린 조각만 맞히던 JEPA 손실에 보이는 조각의 출력도 같은 교사 표현과 비교하는 항을 더한 방법이다. 가린 곳에 가까운 조각일수록 가중을 크게 두어 λ를 거리의 제곱근으로 나눈 값을 쓰고, 설명용 가정(λ 0.5, 오차 0.6, 거리 1·4·9)에서 기여는 0.30, 0.15, 0.10이며 합은 0.55다.",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#visible-loss",
+  },
+  "frozen-feature-world-model": {
+    id: "frozen-feature-world-model",
+    kind: "method",
+    domain: "machine-learning",
+    label: "고정 특징 위의 월드 모델",
+    aliases: ["Frozen-encoder world model", "Patch-feature world model"],
+    definition:
+      "얼린 인코더(붕괴를 피하는 방법은 jepa-collapse-and-regularizers 참조) 위에서 행동 조건 예측기를 배워 목표 사진까지의 거리로 계획할 때, 예측 대상으로 어떤 모양의 특징을 쓰느냐를 비교한 월드 모델이다. 같은 DINOv2에서 전체 한 벡터는 PushT 성공률 0.44, 패치 격자는 0.90이었다(저자 평가).",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#frozen-features",
+  },
+  "plannable-range": {
+    id: "plannable-range",
+    kind: "metric",
+    domain: "machine-learning",
+    label: "계획 가능 범위",
+    aliases: ["Plannable range", "Planning horizon limit"],
+    definition:
+      "전문가의 행동열이 후보 순위의 상위 10% 안에 드는 가장 먼 목표 거리 L이다. 5스텝 굴림 모델은 5에서 10스텝 앞까지였고 시연은 보통 33스텝이라 가장 넓은 범위도 약 30%만 덮는다. 거리 점수와 임계, 시험한 L에 따라 달라지는 진단 지표이고 최적화기와 무관한 한계가 아니다.",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#horizon",
+  },
+  "distance-score-detour-limit": {
+    id: "distance-score-detour-limit",
+    kind: "concept",
+    domain: "machine-learning",
+    label: "거리 점수의 우회 한계",
+    aliases: ["Distance score detour failure"],
+    definition:
+      "후보를 굴려 목표까지의 거리로만 점수를 매기면 좋은 행동이 늘 목표에 가까워진다고 가정하게 되어, 그리퍼를 먼저 옮기는 것처럼 우회가 필요한 행동이 낮은 점수를 받는 한계다. 예측이 완벽한 시뮬레이터에서도 목표가 5스텝 앞이면 성공 92%, 20스텝 앞이면 41%였고 원인은 예측기가 아니라 점수 규칙이다.",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#detour",
+  },
+  "shown-vs-unshown-ledger": {
+    id: "shown-vs-unshown-ledger",
+    kind: "method",
+    domain: "machine-learning",
+    label: "보인 것과 못 본 것 장부",
+    aliases: ["Shown vs not-shown ledger"],
+    definition:
+      "논문의 주장을 한 장씩 적고 보인 것(누가 어떤 조건에서 잰 값)과 아직 못 본 것(시험하지 않았거나 읽지 못한 것)을 나눠 두는 정리 방식이다. 같은 숫자라도 어느 칸에 놓이느냐에 따라 믿는 정도가 달라진다.",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#ledger",
+  },
+  "proposer-vs-independent-evidence": {
+    id: "proposer-vs-independent-evidence",
+    kind: "method",
+    domain: "machine-learning",
+    label: "제안자 주장과 독립 근거",
+    aliases: ["Proposer claim vs independent evidence"],
+    definition:
+      "방법을 제안한 쪽의 주장과 제안자가 아닌 쪽의 측정을 구분해 읽는 규칙이다. 누가 쟀나, 같은 설정의 비교인가, 시험한 범위 안의 값인가의 세 질문을 던진다. 독립 근거도 한 환경의 시험이라 서로 다른 조건의 두 숫자가 같은 방향을 가리키는지를 본다.",
+    canonicalHref: "/cs/ai/jepa-followups-and-open-questions#claims",
+  },
 };
 
 // TypeScript가 한 배열 리터럴에 담을 수 있는 원소 수에 한계(TS2590)가 있어 앞부분을 BASE로 나눴습니다.
@@ -99039,6 +99299,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "rationale-field-evidence-check", to: "teacher-key-eval-mirage", relation: "prerequisite", reason: "학습 파일의 모양이 정해져야 학생을 어떤 정답으로 채점해야 하는지가 의미를 가집니다." },
   { from: "teacher-key-eval-mirage", to: "small-model-breakeven-volume", relation: "enables", reason: "사람 정답으로 학생의 품질을 확인해야 호출량과 비용으로 교사 대신 학생을 쓸지 따질 수 있습니다." },
   { from: "image-lora-three-terms-places", to: "image-lora-fixed-seed-grid", relation: "constrains", reason: "고른 체크포인트를 배포하거나 서비스로 제공하는 범위는 기반 모델과 사진의 이용 조건이 정합니다." },
+  { from: "jepa-representation-target", to: "jepa-four-boxes", relation: "enables", reason: "정답을 표현으로 바꾸면 정답을 만드는 교사와 표현을 맞히는 예측기가 따로 필요해져 네 상자 구조가 나온다." },
+  { from: "jepa-four-boxes", to: "jepa-masking-design", relation: "enables", reason: "네 상자는 어느 칸을 남기고 어느 칸을 맞히게 할지 정해 줘야 돌아가고, 그 규칙이 가리는 설계다." },
+  { from: "jepa-masking-design", to: "jepa-spatiotemporal-masking", relation: "extends", reason: "이미지의 맥락·목표 블록 규칙을 시간 축으로 넓히면 시간 전체를 덮는 영상의 가림 규칙이 된다." },
+  { from: "jepa-spatiotemporal-masking", to: "jepa-action-free-pretraining", relation: "produces", reason: "영상만 가리고 맞히는 사전학습은 행동 입력 없이 표현을 만든다." },
+  { from: "jepa-three-learning-signals", to: "jepa-representation-target", relation: "contrasts", reason: "복원과 대조가 정답을 두는 자리와 견줘야 표현 맞히기가 정답의 자리를 옮겼다는 점이 보인다." },
+  { from: "masked-autoencoder-pretraining", to: "jepa-three-learning-signals", relation: "prerequisite", reason: "가린 픽셀을 복원하는 방식을 알아야 정답의 자리가 달라졌다는 비교를 읽을 수 있다." },
+  { from: "ntxent-inbatch-objective", to: "jepa-three-learning-signals", relation: "prerequisite", reason: "증강 짝을 맞히는 대조 목적을 알아야 증강 없이 가리기로 정답을 만드는 방식과 견줄 수 있다." },
+  { from: "ema-teacher-stop-gradient", to: "representation-collapse-zero-loss", relation: "constrains", reason: "교사가 느리게 따라오고 기울기가 막혀 학생과 목표가 함께 0으로 내려가는 연동을 끊는다." },
+  { from: "variance-covariance-regularization", to: "representation-collapse-zero-loss", relation: "constrains", reason: "표준편차가 1 미만인 차원과 서로 닮은 차원에 벌을 주어 붕괴 해의 손실을 키운다." },
+  { from: "sliced-gaussian-regularization", to: "variance-covariance-regularization", relation: "extends", reason: "두 번째 통계량만 보던 규제를 무작위 방향 투영으로 분포 모양 전체를 보는 규제로 넓힌다." },
+  { from: "frozen-pretrained-encoder-predictor", to: "ema-teacher-stop-gradient", relation: "contrasts", reason: "붕괴를 막는 대신 인코더 학습을 멈춰 피하며, 앞 학습의 교사 방식에 붕괴 해결을 맡긴다." },
+  { from: "collapse-prevention-theory-status", to: "sliced-gaussian-regularization", relation: "evaluates", reason: "가우시안 최적성 정리가 어떤 읽기 도구에 한정되는지 범위를 밝힌다." },
+  { from: "frozen-encoder-two-stage-training", to: "ac-predictor-interleaved-input", relation: "prerequisite", reason: "인코더가 얼려 있어야 입력 열의 프레임 표현이 학습 내내 같은 정답지로 남는다." },
+  { from: "action-conditioned-latent-dynamics", to: "ac-predictor-interleaved-input", relation: "extends", reason: "행동과 현재 표현으로 다음 표현을 예측한다는 틀을 프레임 표현 격자·손끝 상태·블록 인과 어텐션으로 구체화한다." },
+  { from: "ac-predictor-interleaved-input", to: "ac-teacher-and-rollout-loss", relation: "enables", reason: "입력 열이 시점 15개의 다음 표현을 한 번에 예측하게 해 시점마다 손실을 평균낼 수 있다." },
+  { from: "ac-teacher-and-rollout-loss", to: "goal-image-l1-energy", relation: "enables", reason: "계획이 후보를 굴릴 때 쓰는 예측기가 이 손실로 학습된다." },
+  { from: "goal-image-l1-energy", to: "cem-budget-greedy-horizon", relation: "prerequisite", reason: "줄이려는 거리가 정해져야 그 거리를 CEM 표본으로 찾는 예산을 말할 수 있다." },
+  { from: "cem-budget-greedy-horizon", to: "zero-shot-manipulation-success-reading", relation: "produces", reason: "표 속 성공률은 표본 800·되풀이 10·길이 1과 중간 목표 사진이라는 설정에서 나온 값이다." },
+  { from: "latent-vs-generative-planning-cost", to: "cem-budget-greedy-horizon", relation: "evaluates", reason: "같은 CEM 예산에서 후보 하나를 평가하는 평균 비용이 모델에 따라 얼마나 다른지 잰다." },
+  { from: "ac-planning-self-reported-limits", to: "zero-shot-manipulation-success-reading", relation: "constrains", reason: "카메라를 골라 둔 조건과 짧은 계획이 성공률 숫자를 어디까지 일반화할 수 있는지 제한한다." },
+  {
+    from: "visible-token-context-loss",
+    to: "frozen-feature-world-model",
+    relation: "contrasts",
+    reason: "표현을 얻는 두 길이다. 하나는 인코더를 계속 배우며 손실을 보이는 조각까지 넓히고, 다른 하나는 인코더를 얼리고 예측기만 배운다.",
+  },
+  {
+    from: "plannable-range",
+    to: "frozen-feature-world-model",
+    relation: "evaluates",
+    reason: "얼린 인코더 다섯을 같은 조건으로 시험해 어느 인코더에서 순위가 가장 멀리 믿을 만한지 재는 지표다.",
+  },
+  {
+    from: "distance-score-detour-limit",
+    to: "plannable-range",
+    relation: "constrains",
+    reason: "범위가 짧은 원인이 예측기가 아니라 거리 점수에 있음을 완벽한 시뮬레이터가 보인다.",
+  },
+  {
+    from: "proposer-vs-independent-evidence",
+    to: "shown-vs-unshown-ledger",
+    relation: "enables",
+    reason: "누가 쟀는지를 묻는 규칙이 있어야 장부의 보인 것 칸에 제안자 값과 독립 값을 나눠 적을 수 있다.",
+  },
+  {
+    from: "shown-vs-unshown-ledger",
+    to: "visible-token-context-loss",
+    relation: "evaluates",
+    reason: "20점이라는 개선 주장을 같은 설정의 10점과 설정이 다른 줄 사이의 값으로 나눠 장부에 적는다.",
+  },
 ];
 
 export function getKnowledgeConcept(id: string): KnowledgeConcept {

@@ -5177,3 +5177,10 @@
 - `ai/reranker-finetuning`: 교차 인코더 리랭커를 공개 데이터로 맞추는 절차
 - `ai/image-lora-dataset-and-captions`: 이미지 LoRA의 자료 고르기와 캡션 달기, 검증 그림
 - `ai/response-distillation-practice`: 큰 모델의 답으로 작은 모델을 가르치는 절차
+
+## 표현을 예측하는 모델 네 글 (2026-12-25)
+
+- `ai/jepa-predict-representations`: 픽셀 대신 표현을 맞히는 이유와 가리고 맞히기, 공개 코드와 논문 손실 대조
+- `ai/jepa-collapse-and-regularizers`: 표현이 한 점으로 모이는 붕괴를 막는 방법들의 비교와 작은 숫자 표
+- `ai/jepa-action-conditioned-planning`: 행동을 받는 예측기와 표현 공간 계획, 성공률 표와 계획 시간
+- `ai/jepa-followups-and-open-questions`: 후속 연구와 계획 범위 한계, 보인 것과 못 보인 것

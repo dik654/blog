@@ -1010,6 +1010,26 @@
       "route": "ai/response-distillation-practice",
       "status": "reviewed-local",
       "evidence": "docs/rewrite-status.md#광·케이블과-공개-모델-맞춤-보강-다섯-글-2026-12-26"
+    },
+    {
+      "route": "ai/jepa-predict-representations",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#표현을-예측하는-모델-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/jepa-collapse-and-regularizers",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#표현을-예측하는-모델-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/jepa-action-conditioned-planning",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#표현을-예측하는-모델-네-글-2026-12-25"
+    },
+    {
+      "route": "ai/jepa-followups-and-open-questions",
+      "status": "reviewed-local",
+      "evidence": "docs/rewrite-status.md#표현을-예측하는-모델-네-글-2026-12-25"
     }
   ]
 }
