@@ -3074,7 +3074,7 @@
     {
       "route": "ai/inference-runtime-anatomy",
       "publicPath": "cs/ai/inference-runtime-anatomy",
-      "title": "Inference runtime 은 첫 요청 전에 process 를 나누고 GPU memory 지도를 확정합니다",
+      "title": "Inference runtime 은 첫 요청 전에 process 를 나누고 GPU memory 지도를 확정한다",
       "sourcePath": "src/pages/articles/ai/inference-runtime-anatomy.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -6114,7 +6114,7 @@
     {
       "route": "ai/serving-memory-admission-and-preemption",
       "publicPath": "cs/ai/serving-memory-admission-and-preemption",
-      "title": "KV admission은 watermark 아래서만 받고 부족하면 recompute·swap으로 비웁니다",
+      "title": "KV admission은 watermark 아래서만 받고 부족하면 recompute·swap으로 비운다",
       "sourcePath": "src/pages/articles/ai/serving-memory-admission-and-preemption.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

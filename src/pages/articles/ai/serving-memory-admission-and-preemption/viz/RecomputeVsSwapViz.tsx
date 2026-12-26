@@ -29,12 +29,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "압박: 수요 3 > free 2", a: 15, b: 13, c: 10, cpu: 0, history: "none", lane: "none", note: "A·B·C가 다음 위치를 처리하려면 각각 block 하나가 더 필요합니다. 수요 3이 남은 2칸보다 큽니다." },
-  { label: "C를 멈춤", a: 16, b: 14, c: 0, cpu: 0, history: "kept", lane: "none", note: "A와 B에 한 칸씩 준 뒤 가장 늦게 온 C를 멈춥니다. C의 10 block이 반환되어 free는 10입니다. C의 토큰 이력 161개는 남깁니다." },
-  { label: "재계산 경로", a: 16, b: 14, c: 0, cpu: 0, history: "kept", lane: "recompute", note: "재계산은 C의 KV를 버립니다. 되살릴 때 이력 161 token을 GPU가 다시 처리하며, 근사 계산으로 6.44 ms가 듭니다." },
-  { label: "교환 경로", a: 16, b: 14, c: 0, cpu: 10, history: "kept", lane: "swap", note: "교환은 C의 10 block, 20 MiB를 CPU 메모리로 내보냅니다. GPU 칸은 똑같이 10개가 비지만 계산한 KV는 CPU에 남아 있습니다." },
-  { label: "재개는 11칸부터", a: 16, b: 14, c: 0, cpu: 10, history: "kept", lane: "none", note: "어느 경로든 다음 161번째 위치를 위한 칸이 하나 더 필요해 11 block을 받아야 합니다. free 10으로는 재개할 수 없습니다." },
-  { label: "A 종료 → C 재개", a: 0, b: 14, c: 11, cpu: 0, history: "kept", lane: "both", note: "A가 16 block을 반환하면 free는 26입니다. C가 11칸을 받아도 15칸이 남아 하한 3을 지킵니다. 이때 재계산은 6.44 ms의 GPU 시간, 교환은 40 MiB 왕복 1.678 ms의 전송 시간을 씁니다." },
+  { label: "압박: 수요 3 > free 2", a: 15, b: 13, c: 10, cpu: 0, history: "none", lane: "none", note: "A·B·C가 다음 위치를 처리하려면 block이 하나씩 더 필요하다. 수요 3이 남은 2칸보다 크다." },
+  { label: "C를 멈춤", a: 16, b: 14, c: 0, cpu: 0, history: "kept", lane: "none", note: "A와 B에 한 칸씩 준 뒤 가장 늦게 온 C를 멈춘다. C의 10 block이 돌아와 free는 10이 되고 C의 토큰 이력 161개는 남긴다." },
+  { label: "재계산 경로", a: 16, b: 14, c: 0, cpu: 0, history: "kept", lane: "recompute", note: "재계산은 C의 KV를 버린다. 되살릴 때 GPU가 이력 161 token을 다시 처리하며, 근사로 셈하면 6.44 ms가 든다." },
+  { label: "교환 경로", a: 16, b: 14, c: 0, cpu: 10, history: "kept", lane: "swap", note: "교환은 C의 10 block, 20 MiB를 CPU 메모리로 내보낸다. GPU 칸이 10개 비는 것은 같지만 계산해 둔 KV는 CPU에 남는다." },
+  { label: "재개는 11칸부터", a: 16, b: 14, c: 0, cpu: 10, history: "kept", lane: "none", note: "어느 경로든 다음 161번째 위치에 칸이 하나 더 필요해 11 block을 받아야 한다. free 10으로는 재개할 수 없다." },
+  { label: "A 종료 → C 재개", a: 0, b: 14, c: 11, cpu: 0, history: "kept", lane: "both", note: "A가 16 block을 돌려주면 free는 26이 되고, C가 11칸을 받아도 15칸이 남아 하한 3을 지킨다. 이때 재계산은 GPU 시간 6.44 ms를, 교환은 40 MiB 왕복 전송 시간 1.678 ms를 쓴다." },
 ];
 
 function poolOwners(s: Scene): Owner[] {
@@ -55,9 +55,9 @@ export default function RecomputeVsSwapViz() {
   return (
     <VizFrame
       eyebrow="Recompute vs swap"
-      title="버린 KV를 다시 계산할지, CPU에 맡겼다 돌려받을지"
-      description="왼쪽은 GPU KV pool 40 block, 오른쪽은 CPU 교환 영역입니다. 아래 두 줄은 C를 되살릴 때 쓰는 GPU 계산 시간과 전송 시간입니다."
-      note="block 수와 6.44 ms·1.678 ms는 8·9·17절의 설명용 가정과 근사입니다. 실측이 아니며 attention 길이 항과 전송 준비 비용은 빠져 있습니다."
+      title="버린 KV를 다시 계산할까, CPU에 맡겼다 돌려받을까"
+      description="왼쪽은 GPU KV pool 40 block, 오른쪽은 CPU 교환 영역이다. 아래 두 줄은 C를 되살릴 때 쓰는 GPU 계산 시간과 전송 시간이다."
+      note="block 수와 6.44 ms·1.678 ms는 8·9·17절의 설명용 가정과 근사다. 실측이 아니며 attention 길이 항과 전송 준비 비용은 빠져 있다."
     >
       <div
         id={scenes.playbackId}

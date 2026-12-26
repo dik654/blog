@@ -35,8 +35,8 @@ const STEPS: readonly Step[] = [
     layer: "—",
     value: { prefill: "x: 4 × d  (A B C D)", decode: "x: 1 × d  (E)" },
     note: {
-      prefill: "프롬프트 네 위치를 한 행씩 벡터로 바꿉니다. 행이 네 개인 행렬이 됩니다.",
-      decode: "앞에서 고른 E 하나만 벡터로 바꿉니다. A~D의 벡터는 다시 만들지 않습니다.",
+      prefill: "프롬프트 네 위치를 한 행씩 벡터로 바꾸면 행이 네 개인 행렬이 된다.",
+      decode: "앞에서 고른 E 하나만 벡터로 바꾸고 A~D의 벡터는 다시 만들지 않는다.",
     },
   },
   {
@@ -45,8 +45,8 @@ const STEPS: readonly Step[] = [
     layer: "1",
     value: { prefill: "q, k, v: 각 4 × d", decode: "q, k, v: 각 1 × d" },
     note: {
-      prefill: "같은 가중치 proj[1]에 네 행을 함께 곱합니다.",
-      decode: "같은 가중치 proj[1]에 한 행만 곱합니다. 가중치는 prefill과 똑같이 전부 읽습니다.",
+      prefill: "같은 가중치 proj[1]에 네 행을 함께 곱한다.",
+      decode: "같은 가중치 proj[1]에 곱하는 행은 하나뿐인데, 가중치는 prefill과 똑같이 전부 읽는다.",
     },
   },
   {
@@ -55,8 +55,8 @@ const STEPS: readonly Step[] = [
     layer: "1",
     value: { prefill: "cache[1]: 0 → 4", decode: "cache[1]: 4 → 5" },
     note: {
-      prefill: "A~D의 k, v를 층 1의 cache에 남깁니다. 이후 decode가 이것을 읽습니다.",
-      decode: "E의 k, v를 층 1의 cache 끝에 덧붙입니다. q는 이번 계산에만 쓰고 남기지 않습니다.",
+      prefill: "A~D의 k, v를 층 1의 cache에 남긴다. 뒤의 decode가 이것을 읽는다.",
+      decode: "E의 k, v를 층 1의 cache 끝에 덧붙인다. q는 이번 계산에만 쓰고 남기지 않는다.",
     },
   },
   {
@@ -65,8 +65,8 @@ const STEPS: readonly Step[] = [
     layer: "1",
     value: { prefill: "점수 4 × 4 중 10칸", decode: "점수 1 × 5 = 5칸" },
     note: {
-      prefill: "각 위치는 자기와 앞 위치만 봅니다. 미래를 가리는 mask 때문에 16칸 중 아래 삼각형 10칸만 씁니다.",
-      decode: "E의 q 하나가 cache의 k 다섯 개와 점수를 내고 v 다섯 개를 섞습니다. 과거 위치는 읽기만 합니다.",
+      prefill: "각 위치는 자기와 앞 위치만 본다. 미래를 가리는 mask 때문에 16칸 가운데 아래 삼각형 10칸만 쓴다.",
+      decode: "E의 q 하나가 cache의 k 다섯 개와 점수를 내고 v 다섯 개를 섞는다. 과거 위치는 읽기만 한다.",
     },
   },
   {
@@ -75,8 +75,8 @@ const STEPS: readonly Step[] = [
     layer: "1",
     value: { prefill: "x: 4 × d", decode: "x: 1 × d" },
     note: {
-      prefill: "섞은 결과를 다시 d 차원으로 돌려 x에 더합니다.",
-      decode: "E 한 행에만 더합니다. 행 수는 계속 1입니다.",
+      prefill: "섞은 결과를 다시 d 차원으로 돌려 x에 더한다.",
+      decode: "더하는 곳은 E 한 행뿐이라 행 수는 계속 1이다.",
     },
   },
   {
@@ -85,8 +85,8 @@ const STEPS: readonly Step[] = [
     layer: "1",
     value: { prefill: "FFN: 4행", decode: "FFN: 1행" },
     note: {
-      prefill: "FFN은 위치마다 따로 적용합니다. 네 행이 같은 가중치를 지납니다.",
-      decode: "E 한 행만 FFN을 지납니다. cache가 있어도 FFN을 건너뛰지는 않습니다.",
+      prefill: "FFN은 위치마다 따로 적용하며, 네 행이 같은 가중치를 지난다.",
+      decode: "E 한 행만 FFN을 지난다. cache가 있다고 FFN을 건너뛰지는 않는다.",
     },
   },
   {
@@ -95,8 +95,8 @@ const STEPS: readonly Step[] = [
     layer: "2 → 32",
     value: { prefill: "31층 × 같은 다섯 줄", decode: "31층 × 같은 다섯 줄" },
     note: {
-      prefill: "층 2는 층 1이 바꾼 x를 받아 자기 cache[2]에 네 위치를 남깁니다. 층 32까지 같습니다.",
-      decode: "층 2는 cache[2]에 있는 A~D를 읽습니다. 층마다 cache가 따로라서 32층을 모두 지나야 32개 cache가 다 5칸이 됩니다.",
+      prefill: "층 2는 층 1이 바꾼 x를 받아 자기 cache[2]에 네 위치를 남긴다. 층 32까지 똑같다.",
+      decode: "층 2는 cache[2]에 있는 A~D를 읽는다. cache가 층마다 따로라 32층을 모두 지나야 32개 cache가 다 5칸이 된다.",
     },
   },
   {
@@ -105,8 +105,8 @@ const STEPS: readonly Step[] = [
     layer: "—",
     value: { prefill: "D 행 → E", decode: "E 행 → F" },
     note: {
-      prefill: "다음 토큰 확률은 마지막 층을 지난 마지막 위치 D의 벡터에서 나옵니다. 그래서 첫 출력 E는 32층을 다 지난 뒤에야 나옵니다.",
-      decode: "F의 확률도 32층을 다 지난 E의 벡터에서 나옵니다. 층을 줄이면 이 벡터가 만들어지지 않습니다.",
+      prefill: "다음 토큰 확률은 마지막 층까지 지난 마지막 위치 D의 벡터에서 나온다. 그래서 첫 출력 E는 32층을 다 지나야 나온다.",
+      decode: "F의 확률도 32층을 다 지난 E의 벡터에서 나온다. 층을 줄이면 이 벡터가 만들어지지 않는다.",
     },
   },
 ];
@@ -144,9 +144,9 @@ export default function LayerLoopProcessViz() {
   return (
     <VizFrame
       eyebrow="Same code, different width"
-      title="prefill과 decode는 같은 코드를 실행하고 행 수만 다릅니다"
-      description="왼쪽 의사코드가 한 실행입니다. 위의 단추로 prefill(A B C D)과 decode(E)를 바꿔 같은 줄이 다루는 크기를 비교합니다."
-      note="d는 위치 하나를 나타내는 벡터 길이입니다. 정규화·위치 회전 같은 세부 단계는 생략한 의사코드입니다."
+      title="prefill과 decode, 코드는 같고 행 수만 다르다"
+      description="왼쪽 의사코드가 실행 한 번이다. 위의 단추로 prefill(A B C D)과 decode(E)를 바꿔 같은 줄이 다루는 크기를 견줘 보자."
+      note="d는 위치 하나를 나타내는 벡터의 길이다. 정규화·위치 회전 같은 세부 단계는 뺀 의사코드."
     >
       <div
         id={scenes.playbackId}

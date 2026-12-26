@@ -3,6 +3,8 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { KV_TIERING_SHORT } from "./viz/tiering.shorts";
+import { KV_TIER_LADDER_SHORT } from "./viz/tiers.shorts";
+import { KV_HIT_RATE_SHORT } from "./viz/hitrate.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +15,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. GPU 자리가 차서 밀려난 KV를 버리면 같은 앞부분을 또 계산한다</h2>
+        <ShortExplainer spec={KV_TIERING_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             같은 문서를 붙여 넣고 질문만 바꾸는 요청이 하루에 수천 번 들어오는 서비스를 생각해 보자(설명용 가정). 문서는 8,192 token이고 모델은 8B 급이다. 이 앞부분의 KV가 GPU에 남아 있으면 prefill을 건너뛸 수 있지만, GPU 자리는 한정되어 있다.
@@ -24,10 +27,9 @@ export default function Opening() {
             비우는 대신 어디에 내려 둘지, 내려 둔 것을 가져올지 다시 계산할지는 무엇으로 정하는지가 이 글의 주제다. 요청 하나를 중간에 멈추는 선점은 <Link to="/cs/ai/serving-memory-admission-and-preemption#preemption-modes">메모리 수용과 선점</Link> 글에서, 접두 일치는 <Link to="/cs/ai/prefix-caching-radix-attention">프리픽스 캐시</Link> 글에서 먼저 다뤘으므로 여기서는 되풀이하지 않는다.
           </p>
         </div>
-        <ShortExplainer spec={KV_TIERING_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            그림에서 볼 점은 둘이다. 내려 둔 사본은 GPU 자리를 비우면서도 재사용할 수 있게 남아 있고, 가져오는 쪽과 다시 계산하는 쪽 중 어느 쪽이 빠른지는 사본이 어디에 있느냐에 따라 뒤집힌다.
+            절 머리의 그림에서 볼 점은 둘이다. 내려 둔 사본은 GPU 자리를 비우면서도 재사용할 수 있게 남아 있고, 가져오는 쪽과 다시 계산하는 쪽 중 어느 쪽이 빠른지는 사본이 어디에 있느냐에 따라 뒤집힌다.
           </p>
           <p className="leading-7">
             뒤집히는 기준은 감이 아니라 두 시간을 비교해서 정한다. 그 식은 4절에서 세우고, 먼저 내려 둘 곳이 어떤 계층으로 나뉘는지부터 보자.
@@ -38,6 +40,7 @@ export default function Opening() {
 
       <section id="tiers" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 내려 둘 곳은 GPU, CPU 메모리, 로컬 디스크, 다른 서버로 나뉜다</h2>
+        <ShortExplainer spec={KV_TIER_LADDER_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             계층은 가까울수록 빠르고 좁으며, 멀수록 느리고 넓다. GPU 메모리는 계산이 바로 읽는 곳이라 가장 빠르지만, 모델 가중치를 빼고 남은 자리만 KV에 쓸 수 있다.
@@ -105,6 +108,7 @@ export default function Opening() {
 
       <section id="hit-rate" data-teach-level="0" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 계층을 더하면 적중률이 작업 집합 대비 용량만큼 오른다</h2>
+        <ShortExplainer spec={KV_HIT_RATE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             작업 집합이란 일정 기간에 다시 쓰일 서로 다른 앞부분의 총 크기다. 재사용이 고르다면 적중률은 용량 ÷ 작업 집합으로 어림할 수 있고, 실제 요청은 쏠리게 마련이라 이 값은 하한에 가깝다.

@@ -18,7 +18,7 @@ const FAR = (role: string, tone?: ShortNode["tone"]): ShortNode => ({ id: "far",
 export const KV_TIERING_SHORT: ShortExplainerSpec = {
   id: "kv-tier-recompute",
   tag: "KV 계층과 재계산",
-  question: "GPU에서 쫓겨난 KV는 어디에 두고, 언제 다시 가져올까?",
+  question: "밀려난 KV는 어디에 둘까?",
   scenes: [
     {
       label: "쫓겨남",

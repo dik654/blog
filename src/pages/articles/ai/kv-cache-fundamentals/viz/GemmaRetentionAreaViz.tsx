@@ -19,11 +19,11 @@ const x = (position: number) => M.l + (position / MAX_POS) * (W - M.l - M.r);
 const y = (kib: number) => H - M.b - (kib / MAX_KIB) * (H - M.t - M.b);
 
 const SCENES = [
-  { label: "한 층의 모양이 다름", step: 0, value: "16KiB / 8KiB", note: "막대 한 줄이 head 하나이고 가로 길이가 값 개수입니다. V도 같은 크기로 하나 더 있고 값마다 2byte라 층 하나가 위치마다 16KiB와 8KiB를 남깁니다." },
-  { label: "uniform 대용 계산", step: 1, value: "3,840MiB", note: "60층 전부를 local 모양으로 세고 4096위치를 모두 남기면 위치당 960KiB의 큰 사각형이 됩니다. 점선이 이 넓이입니다." },
-  { label: "local 최근 1024위치", step: 2, value: "800MiB", note: "local 50층은 위치당 800KiB이지만 window 1024까지만 남긴다고 가정합니다. 높이는 높아도 폭이 4분의 1입니다." },
-  { label: "global 4096위치", step: 3, value: "320MiB", note: "global 10층은 위치당 80KiB로 얇지만 모든 위치를 남깁니다. 폭이 전체인 띠가 생깁니다." },
-  { label: "칠한 넓이 비교", step: 4, value: "1,120 / 3,840MiB", note: "칠한 두 조각을 더하면 1,120MiB이고 점선 사각형의 29.2%입니다. 줄어든 넓이 대부분은 local이 남기지 않는 왼쪽 3,072위치에서 나옵니다." },
+  { label: "한 층의 모양이 다름", step: 0, value: "16KiB / 8KiB", note: "막대 한 줄이 head 하나, 가로 길이가 값 개수다. 같은 크기의 V가 하나 더 있고 값마다 2byte라, 층 하나가 위치마다 16KiB와 8KiB를 남긴다." },
+  { label: "uniform 대용 계산", step: 1, value: "3,840MiB", note: "60층 전부를 local 모양으로 세고 4096위치를 모두 남기면 위치당 960KiB짜리 큰 사각형이 된다. 점선이 그 넓이다." },
+  { label: "local 최근 1024위치", step: 2, value: "800MiB", note: "local 50층은 위치당 800KiB지만 window 1024까지만 남긴다고 가정한다. 높이는 높아도 폭이 4분의 1이다." },
+  { label: "global 4096위치", step: 3, value: "320MiB", note: "global 10층은 위치당 80KiB로 얇은 대신 모든 위치를 남겨, 폭 전체를 가로지르는 띠가 생긴다." },
+  { label: "칠한 넓이 비교", step: 4, value: "1,120 / 3,840MiB", note: "칠한 두 조각을 더하면 1,120MiB로 점선 사각형의 29.2%다. 줄어든 넓이 대부분은 local이 남기지 않는 왼쪽 3,072위치에서 나온다." },
 ] as const;
 
 function Shapes() {
@@ -99,9 +99,9 @@ export default function GemmaRetentionAreaViz() {
   return (
     <VizFrame
       eyebrow="넓이로 세는 cache"
-      title="Gemma의 cache는 큰 사각형 하나가 아니라 모양이 다른 두 조각입니다"
-      description="첫 장면에서 층의 모양을 본 뒤, 다음 장면부터는 가로 위치 수와 세로 위치당 KiB의 넓이로 용량을 읽습니다."
-      note="4096위치를 처리했고 local은 정확히 1024위치까지 남긴다고 둔 계산입니다(가정). local을 가장 최근 위치에 그렸습니다. BF16 원소 2byte의 논리 용량이며 실제 엔진의 block 배정·padding·회수 시점을 측정한 값이 아닙니다."
+      title="Gemma의 cache는 큰 사각형 하나가 아니라 모양이 다른 두 조각이다"
+      description="첫 장면에서 층의 모양을 본 뒤, 다음 장면부터는 가로의 위치 수와 세로의 위치당 KiB가 만드는 넓이로 용량을 읽는다."
+      note="4096위치를 처리했고 local은 정확히 1024위치까지 남긴다고 둔 계산이다(가정). local은 가장 최근 위치에 그렸다. BF16 원소 2byte의 논리 용량이며 실제 엔진의 block 배정·padding·회수 시점을 잰 값이 아니다."
     >
       <div
         id={scenes.playbackId}

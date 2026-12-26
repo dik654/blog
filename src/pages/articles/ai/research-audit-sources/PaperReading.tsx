@@ -7,6 +7,6 @@ export default function PaperReading(p:Props){
     <dl className="space-y-3 text-sm leading-7">
       {[["해결할 문제",p.problem],["새 아이디어",p.idea],["성립 전제",p.assumption],["실험 범위",p.experiment],["일반화 경계",p.boundary]].map(([k,v])=><div key={k}><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>)}
     </dl>
-    <CitationBlock source={p.title} citeKey={1} href={p.href}>원문과 공개 구현을 2026-10-04에 대조했습니다. 성능 수치는 별도 표시가 없으면 저자 자기보고입니다.</CitationBlock>
+    <CitationBlock source={p.title} citeKey={1} href={p.href}>원문과 공개 구현은 2026-10-04에 대조했다. 별도 표시가 없는 성능 수치는 저자 자기보고다.</CitationBlock>
   </aside>;
 }

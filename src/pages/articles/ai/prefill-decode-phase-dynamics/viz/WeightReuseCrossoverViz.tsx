@@ -21,11 +21,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { c: 0, label: "C 없이", note: "A·B 두 위치만 계산합니다. 읽을 byte는 가중치 100 MB와 A·B 기록 20 MB씩, 계산 칸은 2개라 전송 1.40 ms가 하한을 정합니다." },
-  { c: 4, label: "C 4위치", note: "C 네 위치를 넣으면 계산 칸은 4개 늘지만 읽을 byte는 C 기록 2 MB × 4 = 8 MB만 늘어납니다. 가중치는 이미 읽은 100 MB를 같이 씁니다." },
-  { c: 16, label: "C 16위치", note: "계산 칸 18개가 1.80 ms, 전송은 172 MB로 1.72 ms입니다. 위치당 계산이 전송보다 빨리 늘어 여기서 계산 하한이 앞섭니다." },
-  { c: 20, label: "C 20위치", note: "계산 칸 22개로 하한부터 2.2 ms입니다. 이 가정에서는 목표 2 ms에 끝날 수 없습니다." },
-  { c: 16, label: "하한 대 측정", observed: 2.3, note: "c=16의 하한 1.8 ms는 목표 2 ms보다 작지만 통과의 증거가 아닙니다. 실제 관측이 2.3 ms라면 목표에 실패하고 하한과도 모순이 없습니다." },
+  { c: 0, label: "C 없이", note: "A·B 두 위치만 계산한다. 읽을 byte는 가중치 100 MB에 A·B 기록 20 MB씩이고 계산 칸은 2개라, 전송 1.40 ms가 하한을 정한다." },
+  { c: 4, label: "C 4위치", note: "C 네 위치를 넣으면 계산 칸이 4개 늘어도 읽을 byte는 C 기록 2 MB × 4 = 8 MB만 더해진다. 가중치는 이미 읽은 100 MB를 같이 쓴다." },
+  { c: 16, label: "C 16위치", note: "계산 칸 18개가 1.80 ms, 전송은 172 MB로 1.72 ms다. 위치당 계산이 전송보다 빨리 늘어서 여기서는 계산 하한이 앞선다." },
+  { c: 20, label: "C 20위치", note: "계산 칸이 22개라 하한부터 2.2 ms다. 이 가정에서는 목표 2 ms 안에 끝날 수 없다." },
+  { c: 16, label: "하한 대 측정", observed: 2.3, note: "c=16의 하한 1.8 ms가 목표 2 ms보다 작아도 통과의 증거는 못 된다. 실제 관측이 2.3 ms라면 목표는 실패이고 하한과도 모순이 없다." },
 ];
 
 const x = (ms: number) => `${(ms / AXIS_MS) * 100}%`;
@@ -60,9 +60,9 @@ export default function WeightReuseCrossoverViz() {
   return (
     <VizFrame
       eyebrow="Shared weights vs per-position work"
-      title="가중치는 한 번만 읽으므로 위치를 늘리면 계산이 전송보다 빨리 늘어납니다"
-      description="위 두 줄은 읽을 byte, 셋째 줄은 할 계산입니다. 칸 하나가 C 기록 2 MB 또는 위치 하나의 계산 100 MFLOP입니다. 아래 막대는 두 양을 장치 속도로 나눈 시간 하한입니다."
-      note="F=100(2+c) MFLOP, M=(140+2c) MB, 1 TFLOP/s·100 GB/s는 본문의 작은 모형 가정이며 GPU 측정값이 아닙니다."
+      title="가중치는 한 번만 읽으니 위치를 늘리면 계산이 더 빨리 는다"
+      description="위 두 줄은 읽을 byte, 셋째 줄은 할 계산이다. 칸 하나는 C 기록 2 MB이거나 위치 하나의 계산 100 MFLOP이고, 아래 막대는 두 양을 장치 속도로 나눈 시간 하한이다."
+      note="F=100(2+c) MFLOP, M=(140+2c) MB, 1 TFLOP/s·100 GB/s는 본문의 작은 모형에서 둔 가정이며 GPU를 잰 값이 아니다."
     >
       <div
         id={scenes.playbackId}

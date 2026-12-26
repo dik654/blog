@@ -18,12 +18,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "R2가 끝나기 직전", summary: "목록 [5, 9]", note: "참조 수(ref)는 block을 지금 가리키는 수, free queue는 다시 쓸 수 있는 후보의 줄입니다. 5는 다른 요청도 참조한다고 둡니다(가정).", ref5: 2, ref9: 1, focus: null, queue: ["A", "B"] },
-  { label: "역순: 9 먼저", summary: "9의 ref 1 → 0", note: "요청 종료는 block 목록을 역순으로 전달하므로 9를 먼저 다룹니다. ref가 0이 되어 후보로 모입니다.", ref5: 2, ref9: 0, focus: 9, queue: ["A", "B"] },
-  { label: "그다음 5", summary: "5의 ref 2 → 1 · 반환 안 함", note: "5는 다른 요청이 아직 참조하므로 ref가 1 남습니다. 뒤에서 온 순서만 보고 반환하지 않고, 0이 된 block만 후보가 됩니다.", ref5: 1, ref9: 0, focus: 5, queue: ["A", "B"] },
-  { label: "줄의 어디에 넣는가", summary: "hash 있음 → 뒤", note: "현재 원문은 hash 없는 block을 앞에, 있는 block을 뒤에 넣습니다. 9는 hash가 있다고 둡니다(가정). 점선 칸은 hash 없는 block의 자리입니다.", ref5: 1, ref9: 0, focus: 9, queue: ["A", "B", "9"], ghost: true },
-  { label: "touch: 다시 hit", summary: "9가 줄에서 빠지고 ref 1", note: "새 요청이 9를 hit한다고 합시다(가정). touch는 ref가 0인 일반 block을 free queue에서 빼고 참조 수를 늘립니다.", ref5: 1, ref9: 1, focus: 9, queue: ["A", "B"] },
-  { label: "후보를 다시 쓸 때", summary: "찾기 목록 제거 → 덮어쓰기", note: "A를 다시 쓴다고 합시다(가정). 예전 hash가 새 내용에 hit하지 않게 찾기 목록에서 뺍니다. 이 제거와 공간을 덮어쓸 수 있게 되는 일은 구분합니다.", ref5: 1, ref9: 1, focus: null, queue: ["B"], rewrite: true },
+  { label: "R2가 끝나기 직전", summary: "목록 [5, 9]", note: "참조 수(ref)는 block을 지금 가리키는 수이고 free queue는 다시 쓸 수 있는 후보의 줄이다. 5는 다른 요청도 참조한다고 둔다(가정).", ref5: 2, ref9: 1, focus: null, queue: ["A", "B"] },
+  { label: "역순: 9 먼저", summary: "9의 ref 1 → 0", note: "요청이 끝나면 block 목록이 역순으로 넘어오므로 9를 먼저 다룬다. ref가 0이 되어 후보로 모인다.", ref5: 2, ref9: 0, focus: 9, queue: ["A", "B"] },
+  { label: "그다음 5", summary: "5의 ref 2 → 1 · 반환 안 함", note: "5는 다른 요청이 아직 참조해 ref가 1 남는다. 뒤에서 왔다는 순서만 보고 반환하지 않으며 0이 된 block만 후보가 된다.", ref5: 1, ref9: 0, focus: 5, queue: ["A", "B"] },
+  { label: "줄의 어디에 넣는가", summary: "hash 있음 → 뒤", note: "현재 원문은 hash 없는 block을 앞에, 있는 block을 뒤에 넣는다. 9는 hash가 있다고 두며(가정), 점선 칸이 hash 없는 block의 자리다.", ref5: 1, ref9: 0, focus: 9, queue: ["A", "B", "9"], ghost: true },
+  { label: "touch: 다시 hit", summary: "9가 줄에서 빠지고 ref 1", note: "새 요청이 9를 hit한다고 하자(가정). touch는 ref가 0인 일반 block을 free queue에서 빼고 참조 수를 늘린다.", ref5: 1, ref9: 1, focus: 9, queue: ["A", "B"] },
+  { label: "후보를 다시 쓸 때", summary: "찾기 목록 제거 → 덮어쓰기", note: "A를 다시 쓴다고 하자(가정). 예전 hash가 새 내용에 hit하지 않도록 찾기 목록에서 뺀다. 이 제거와 공간을 덮어쓸 수 있게 되는 일은 구분한다.", ref5: 1, ref9: 1, focus: null, queue: ["B"], rewrite: true },
 ];
 
 function BlockCard({ id, count, focus }: { id: number; count: number; focus: boolean }) {
@@ -50,8 +50,8 @@ export default function FreeQueueViz() {
   return (
     <SceneShell
       eyebrow="(가정) block 참조 수"
-      title="요청이 끝나도 ref가 0이 된 block만 후보 줄에 섭니다"
-      description="위는 R2의 block 목록 [5, 9]의 참조 수, 아래는 free queue입니다. A·B와 ref 값은 설명용 상태입니다."
+      title="요청이 끝나도 ref가 0이 된 block만 후보 줄에 선다"
+      description="위는 R2의 block 목록 [5, 9]의 참조 수, 아래는 free queue다. A·B와 ref 값은 설명용 상태다."
       ariaLabel="요청 종료, 다시 hit, 재사용 때 참조 수와 free queue가 바뀌는 과정"
       scenes={SCENES}
       render={(index) => {

@@ -3805,7 +3805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "KV cache · autoregressive decode state",
     definition:
-      "다음 위치를 위한 기록과 이번에만 쓰는 질문의 수명이 다릅니다. 같은 모델·앞부분·위치 조건의 causal 실행이며 입력 원문이나 모델 가중치 자체를 저장하는 뜻이 아닙니다.",
+      "다음 위치를 위한 기록과 이번에만 쓰는 질문은 수명이 다르다. 같은 모델·앞부분·위치 조건의 causal 실행을 전제하며, 입력 원문이나 모델 가중치 자체를 저장한다는 뜻은 아니다.",
     canonicalHref: "/cs/ai/kv-cache-fundamentals#kv-shape",
   },
   "grouped-query-kv-sharing": {
@@ -3814,7 +3814,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "MHA·GQA·MQA KV-head sharing",
     definition:
-      "여러 조회 관점이 동일한 기록 묶음을 나눠 읽습니다. 계산용 펼침과 cache 저장을 구분하며 reshape는 복사할 수 있습니다. 공유가 품질 동등성을 보장하지 않습니다.",
+      "여러 조회 관점이 같은 기록 묶음을 나눠 읽는다. 계산용 펼침과 cache 저장은 구분하며 reshape는 복사할 수 있다. 공유가 품질 동등성을 보장하지는 않는다.",
     canonicalHref: "/cs/ai/kv-cache-fundamentals#kv-shape-sharing",
   },
   "per-token-kv-byte": {
@@ -3823,7 +3823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Per-token KV cache byte",
     definition:
-      "한 층의 기록 숫자를 세고 원소byte를 곱한 뒤 층별로 더합니다. 층별 폭·window·병렬 분할·head 복제·block 빈칸·scale과 실제 최종 K/V 배열을 확인해야 합니다.",
+      "한 층의 기록 숫자를 세고 원소 byte를 곱한 뒤 층별로 더한다. 층별 폭·window·병렬 분할·head 복제·block 빈칸·scale과 실제 최종 K/V 배열까지 확인해야 한다.",
     canonicalHref: "/cs/ai/kv-cache-fundamentals#kv-shape-formula",
   },
   "hybrid-layer-kv-retention": {
@@ -3850,7 +3850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "KV-pool capacity budget",
     definition:
-      "Replica VRAM에서 weight·model extras·runtime workspace·headroom을 뺀 KV pool byte를 token 또는 layer별 cache 비용과 연결해 수용 가능한 active state를 계산하는 예산입니다.",
+      "Replica VRAM에서 weight·model extras·runtime workspace·headroom을 뺀 KV pool byte를 token 또는 layer별 cache 비용과 연결해 수용 가능한 active state를 계산하는 예산이다.",
     canonicalHref: "/cs/ai/llm-serving-capacity#capacity",
   },
   "context-concurrency-admission": {
@@ -3859,7 +3859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Context–concurrency admission control",
     definition:
-      "최대 context 숫자를 수용 인원으로 바로 바꾸지 않고 active request의 실제 input·output 길이 분포와 KV budget·latency·preemption을 함께 사용해 scheduler admission 상한을 정하는 방법입니다.",
+      "최대 context 숫자를 수용 인원으로 바로 바꾸지 않고, active request의 실제 input·output 길이 분포와 KV budget·latency·preemption을 함께 사용해 scheduler admission 상한을 정하는 방법이다.",
     canonicalHref: "/cs/ai/llm-serving-capacity#capacity-admission",
   },
   "runtime-capacity-log-consistency": {
@@ -3868,7 +3868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Runtime capacity-log consistency",
     definition:
-      "Startup log의 cache token을 max model length로 나눈 직접 concurrency와 runtime 보고값을 비교해 hybrid group·padding·token-equivalent 등 단위 차이를 찾는 검산입니다.",
+      "Startup log의 cache token을 max model length로 나눈 직접 concurrency와 runtime 보고값을 비교해 hybrid group·padding·token-equivalent 등 단위 차이를 찾는 검산이다.",
     canonicalHref: "/cs/ai/llm-serving-capacity#capacity-logs",
   },
   "speculative-draft-verify-cycle": {
@@ -3966,7 +3966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Online LLM request lifecycle",
     definition:
-      "Prompt와 generation option을 받은 요청이 validation·waiting·scheduling·model execution·sampling·streaming·completion을 거치며 여러 GPU iteration에 걸쳐 state를 갱신하는 수명주기입니다.",
+      "Prompt와 generation option을 받은 요청이 validation·waiting·scheduling·model execution·sampling·streaming·completion을 거치며 여러 GPU iteration에 걸쳐 state를 갱신하는 수명주기다.",
     canonicalHref: "/cs/ai/vllm-serving#overview",
   },
   "prefill-decode-execution-phase": {
@@ -3975,7 +3975,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Prefill · decode execution phases",
     definition:
-      "Prompt의 여러 token을 처리해 KV state와 첫 output을 준비하는 prefill과, 이미 만든 state를 읽어 다음 token을 반복 확정하는 decode를 workload와 병목이 다른 실행 단계로 구분한 것입니다.",
+      "Prompt의 여러 token을 처리해 KV state와 첫 output을 준비하는 prefill, 이미 만든 state를 읽어 다음 token을 반복해 확정하는 decode를 workload와 병목이 다른 실행 단계로 구분한 것이다.",
     canonicalHref: "/cs/ai/vllm-serving#prefill-decode",
   },
   "serving-latency-decomposition": {
@@ -3984,7 +3984,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "LLM serving latency decomposition",
     definition:
-      "End-to-end generation latency를 frontend·queue·prefill에서 첫 token까지의 TTFT와 이후 token 사이의 ITL·TPOT로 나누어 병목 계층을 찾는 측정 계약입니다.",
+      "End-to-end generation latency를 frontend·queue·prefill에서 첫 token까지 걸리는 TTFT와 이후 token 사이의 ITL·TPOT로 나눠 병목 계층을 찾는 측정 계약이다.",
     canonicalHref: "/cs/ai/vllm-serving#latency-accounting",
   },
   "iteration-level-continuous-batching": {
@@ -3993,7 +3993,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Iteration-level continuous batching",
     definition:
-      "함께 시작한 request batch를 끝까지 고정하지 않고 model iteration이 끝날 때마다 완료 요청을 제거하고 waiting·prefill·decode 작업을 다시 조립하는 scheduling 방식입니다.",
+      "함께 시작한 request batch를 끝까지 고정하지 않고, model iteration이 끝날 때마다 완료 요청을 빼고 waiting·prefill·decode 작업을 다시 짜는 scheduling 방식이다.",
     canonicalHref: "/cs/ai/vllm-serving#engine-loop",
   },
   "serving-iteration-resource-feasibility": {
@@ -4002,7 +4002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Serving iteration resource feasibility",
     definition:
-      "한 model execution에 고른 작업이 token budget·active sequence cap·available KV block을 동시에 넘지 않는지 검사하는 hard scheduling 조건입니다.",
+      "Model execution 한 번에 고른 작업이 token budget·active sequence cap·available KV block을 동시에 넘지 않는지 검사하는 hard scheduling 조건이다.",
     canonicalHref: "/cs/ai/vllm-serving#resource-feasibility",
   },
   "vllm-engine-responsibility-boundary": {
@@ -4011,7 +4011,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "vLLM engine responsibility boundary",
     definition:
-      "API frontend·engine core·model executor·GPU worker가 request validation/stream, scheduling/KV state, worker orchestration, model execution을 각각 소유하도록 나눈 진단 경계입니다.",
+      "API frontend·engine core·model executor·GPU worker가 차례로 request validation/stream, scheduling/KV state, worker orchestration, model execution을 맡도록 나눈 진단 경계다.",
     canonicalHref: "/cs/ai/vllm-serving#serving-architecture",
   },
   "model-parallel-replica-layout": {
@@ -4020,7 +4020,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DP·TP·PP model-replica layout",
     definition:
-      "독립 model replica를 늘리는 data parallel, layer tensor를 여러 GPU에 나누는 tensor parallel, 연속 layer를 stage로 나누는 pipeline parallel을 조합한 worker topology입니다.",
+      "독립 model replica를 늘리는 data parallel, layer tensor를 여러 GPU에 나누는 tensor parallel, 연속 layer를 stage로 나누는 pipeline parallel을 조합한 worker topology다.",
     canonicalHref: "/cs/ai/vllm-serving#parallel-layout",
   },
   "slo-serving-goodput": {
@@ -4029,7 +4029,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SLO-constrained serving goodput",
     definition:
-      "측정 구간의 raw throughput 가운데 사전에 정한 TTFT·ITL·E2E·오류 기준을 통과한 요청이 만든 결과만 세어 시간으로 나눈 유효 처리량입니다.",
+      "측정 구간의 raw throughput 가운데 미리 정한 TTFT·ITL·E2E·오류 기준을 통과한 요청이 만든 결과만 세어 시간으로 나눈 유효 처리량이다.",
     canonicalHref: "/cs/ai/vllm-serving#serving-goodput",
   },
   "scheduler-request-progress-gap": {
@@ -4038,7 +4038,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Scheduler request progress gap",
     definition:
-      "Request가 현재 계산을 마쳐야 하는 target token 위치에서 이미 계산한 token 수를 빼 prefill·decode·speculative verification의 남은 일을 공통 token 단위로 표현한 값입니다.",
+      "Request가 지금 계산을 마쳐야 하는 target token 위치에서 이미 계산한 token 수를 빼, prefill·decode·speculative verification의 남은 일을 같은 token 단위로 나타낸 값이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#schedule-method",
   },
   "scheduler-running-waiting-order": {
@@ -4047,7 +4047,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RUNNING · WAITING admission order",
     definition:
-      "진행 중인 request의 token·KV 배정을 먼저 검토하고, 남은 request slot과 resource budget으로 waiting request를 새로 admission하는 scheduling 순서입니다.",
+      "진행 중인 request의 token·KV 배정을 먼저 살피고, 남은 request slot과 resource budget으로 waiting request를 새로 admission하는 scheduling 순서다.",
     canonicalHref: "/cs/ai/vllm-scheduler#running-waiting-order",
   },
   "scheduler-priority-order": {
@@ -4056,7 +4056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scheduler FCFS · priority order",
     definition:
-      "FCFS에서는 arrival time을, priority policy에서는 작은 priority 값과 arrival-time tie-break를 사용해 request 후보의 검토 순서를 정하는 queue 정책입니다.",
+      "FCFS에서는 arrival time을, priority policy에서는 작은 priority 값과 arrival-time tie-break를 써서 request 후보의 검토 순서를 정하는 queue 정책이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#running-waiting-order",
   },
   "scheduler-closed-loop-transition": {
@@ -4065,7 +4065,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Scheduler closed-loop state transition",
     definition:
-      "한 iteration의 model output으로 computed/output counter·completion·queue·cache ownership을 갱신하고 그 결과를 다음 scheduling snapshot의 입력으로 되돌리는 상태 전이입니다.",
+      "Iteration 하나의 model output으로 computed/output counter·completion·queue·cache ownership을 갱신하고, 그 결과를 다음 scheduling snapshot의 입력으로 되돌리는 상태 전이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#closed-loop-update",
   },
   "chunked-prefill-interleaving": {
@@ -4074,7 +4074,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Chunked prefill interleaving",
     definition:
-      "긴 입력을 여러 실행에 나눠 처리해 기존 decode를 사이에 배정할 수 있게 하는 방식입니다. 남은 입력 P와 조각 상한 c에서 ceil(P/c)는 조각 수의 하한이며, 전체 잔여 예산·블록 정렬 등으로 실제 배정량이 더 작으면 조각 수가 늘어납니다.",
+      "긴 입력을 여러 실행에 나눠 처리해 기존 decode를 사이에 배정할 수 있게 하는 방식이다. 남은 입력 P와 조각 상한 c에서 ceil(P/c)는 조각 수의 하한이며, 전체 잔여 예산·블록 정렬 등으로 실제 배정량이 더 작아지면 조각 수가 늘어난다.",
     canonicalHref: "/cs/ai/vllm-scheduler#prefill-decode",
   },
   "scheduler-policy-starvation": {
@@ -4083,7 +4083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Scheduler policy starvation",
     definition:
-      "더 높은 priority의 request가 계속 선택되면서 낮은 priority request가 resource feasibility를 만족해도 queue에서 지나치게 오래 기다리거나 사실상 진행하지 못하는 현상입니다.",
+      "더 높은 priority의 request가 계속 뽑혀, 낮은 priority request가 resource feasibility를 만족해도 queue에서 지나치게 오래 기다리거나 사실상 나아가지 못하는 현상이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#workload-replay",
   },
   "kv-pressure-preemption": {
@@ -4092,7 +4092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "KV pressure preemption",
     definition:
-      "새 KV block을 확보하지 못할 때 실행 중 request를 victim으로 골라 cache를 반환하고 PREEMPTED·WAITING 상태로 되돌려 다른 request의 진행 공간을 만드는 scheduling 경로입니다.",
+      "새 KV block을 얻지 못할 때 실행 중인 request를 victim으로 골라 cache를 반환하고 PREEMPTED·WAITING 상태로 되돌려, 다른 request가 나아갈 공간을 만드는 scheduling 경로다.",
     canonicalHref: "/cs/ai/vllm-scheduler#preemption",
   },
   "recomputation-preemption-cost": {
@@ -4101,7 +4101,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Preemption recomputation cost",
     definition:
-      "Preemption 전에 계산한 token 가운데 재개 시 prefix cache 등으로 복구하지 못한 부분의 반복 model compute와 requeue·restore 지연을 합친 비용입니다.",
+      "Preemption 전에 계산한 token 가운데 재개할 때 prefix cache 등으로 되살리지 못한 부분의 반복 model compute와 requeue·restore 지연을 합친 비용이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#preemption",
   },
   "paged-kv-block-allocation": {
@@ -4111,7 +4111,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Paged KV block allocation",
     aliases: ["Logical KV Block", "Physical KV Block"],
     definition:
-      "길이를 미리 알 수 없는 request KV state를 fixed-size logical block으로 나누고 token이 늘 때 필요한 physical GPU block만 추가해 최대 길이 연속 예약과 fragmentation을 줄이는 방법입니다.",
+      "길이를 미리 알 수 없는 request KV state를 fixed-size logical block으로 나누고, token이 늘 때 필요한 physical GPU block만 더해 최대 길이 연속 예약과 fragmentation을 줄이는 방법이다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#overview",
   },
   "kv-block-address-translation": {
@@ -4121,7 +4121,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV block address translation",
     aliases: ["Block Table"],
     definition:
-      "Request의 logical token position을 block size로 나눈 logical block index와 offset으로 바꾸고 block table을 통해 non-contiguous physical KV slot에 연결하는 mapping입니다.",
+      "Request의 logical token position을 block size로 나눈 logical block index와 offset으로 바꾸고 block table을 거쳐 non-contiguous physical KV slot에 잇는 mapping이다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#logical-physical-address",
   },
   "pagedattention-memory-kernel-boundary": {
@@ -4130,7 +4130,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "PagedAttention manager · kernel boundary",
     definition:
-      "Manager는 KV block의 할당·보유·반환과 cache identity를 관리하고 kernel은 block table 및 tensor 배치 규약으로 실제 K·V를 읽어 계산합니다. 역할은 다르지만 유효 길이·주소·복사 완료·재사용 시점이 일치해야 계산 정확성이 유지됩니다.",
+      "Manager는 KV block의 할당·보유·반환과 cache identity를 관리하고, kernel은 block table과 tensor 배치 규약으로 실제 K·V를 읽어 계산한다. 역할은 다르지만 유효 길이·주소·복사 완료·재사용 시점이 일치해야 계산이 정확하다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#memory-kernel-boundary",
   },
   "kv-block-reference-ownership": {
@@ -4139,7 +4139,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "KV block reference ownership",
     definition:
-      "KV block을 누가 언제까지 보유하는지 관리하는 규칙입니다. 단순 모형은 살아 있는 요청 table의 참조 수를 세지만 실제 구현에는 복사·전송 pin도 더해집니다. Hash 조회 항목 제거와 물리 공간 재사용은 구분하며 아직 보유 참조가 있는 공간을 다른 내용으로 덮어쓰면 안 됩니다.",
+      "KV block을 누가 언제까지 보유하는지 관리하는 규칙이다. 단순 모형은 살아 있는 요청 table의 참조 수를 세지만 실제 구현에는 복사·전송 pin도 더해진다. Hash 조회 항목 제거와 물리 공간 재사용은 구분하며, 보유 참조가 남은 공간을 다른 내용으로 덮어써서는 안 된다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#block-pool",
   },
   "kv-free-queue-eviction": {
@@ -4149,7 +4149,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV free queue · cache eviction",
     aliases: ["Free Block Pool"],
     definition:
-      "현재 다른 용도로 돌려줄 수 있는 KV block의 목록과 캐시 항목을 제거하는 규칙입니다. Free block에도 예전 내용과 hash가 남아 재사용 hit가 가능할 수 있습니다. Hash 항목 eviction이 사용 중인 물리 공간을 즉시 free한다는 뜻은 아닙니다.",
+      "지금 다른 용도로 돌려줄 수 있는 KV block의 목록과 캐시 항목을 제거하는 규칙이다. Free block에도 예전 내용과 hash가 남아 재사용 hit가 가능할 수 있다. Hash 항목 eviction이 사용 중인 물리 공간을 곧바로 free한다는 뜻은 아니다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#free-queue-eviction",
   },
   "kv-manager-allocation-contract": {
@@ -4158,7 +4158,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "KVCacheManager allocation contract",
     definition:
-      "Cache hit·기존 block·scheduled token·speculative lookahead를 합쳐 새 physical block demand를 계산하고 scheduler에 block IDs 또는 allocation failure를 반환하는 interface입니다.",
+      "Cache hit·기존 block·scheduled token·speculative lookahead를 합쳐 새 physical block demand를 계산하고 scheduler에 block ID 또는 allocation failure를 돌려주는 interface다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#kv-cache-manager",
   },
   "hybrid-cache-group-coordination": {
@@ -4167,7 +4167,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Hybrid KV cache group coordination",
     definition:
-      "Full attention·sliding-window attention·recurrent state처럼 보존 범위와 layout이 다른 layer를 compatible cache spec별 group으로 묶고 request allocation·free를 함께 조율하는 방법입니다.",
+      "Full attention·sliding-window attention·recurrent state처럼 보존 범위와 layout이 다른 layer를 compatible cache spec별 group으로 묶고 request의 allocation·free를 함께 조율하는 방법이다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#hybrid-cache-groups",
   },
   "chained-prefix-block-hash": {
@@ -4176,7 +4176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Chained prefix-block hash",
     definition:
-      "이전 구간의 hash와 현재 hash 단위의 token ID 및 LoRA·multimodal·salt 등의 추가 키를 묶어 앞 문맥과 계산 조건을 재사용 키에 연결합니다. 본문 기본 사례는 hash 단위와 물리 block이 모두 16이지만 두 단위는 다를 수 있습니다. 같은 cache namespace의 모델·위치 조건도 일치해야 합니다.",
+      "이전 구간의 hash, 지금 hash 단위의 token ID, LoRA·multimodal·salt 같은 추가 키를 묶어 앞 문맥과 계산 조건을 재사용 키에 잇는다. 본문의 기본 사례는 hash 단위와 물리 block이 모두 16이지만 두 단위는 다를 수 있다. 같은 cache namespace의 모델·위치 조건도 일치해야 한다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#prefix-caching",
   },
   "automatic-prefix-cache-scope": {
@@ -4185,7 +4185,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Automatic prefix cache scope",
     definition:
-      "새 요청의 시작에서 연속으로 일치한 KV를 재사용해 해당 입력의 계산을 줄입니다. hash 단위와 물리 block이 같은 기본 모형은 full block 경계까지 hit하지만, 더 작은 hash 단위의 partial hit에는 별도 CoW 경로가 있습니다. 미일치 입력과 새 출력 계산까지 없어지는 뜻은 아닙니다.",
+      "새 요청의 처음부터 연속으로 일치한 KV를 재사용해 그 입력의 계산을 줄인다. hash 단위와 물리 block이 같은 기본 모형은 full block 경계까지 hit하지만, hash 단위가 더 작은 partial hit에는 별도의 CoW 경로가 있다. 일치하지 않는 입력과 새 출력의 계산까지 없어진다는 뜻은 아니다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#full-block-boundary",
   },
   "serving-end-to-end-contract": {
@@ -21788,7 +21788,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Model weight payload ledger",
     definition:
-      "Checkpoint의 tensor 원소를 dtype별로 집계하고 각 byte 폭과 quantization metadata를 적용해 parameter headline을 resident weight floor로 바꾸는 계산 장부입니다.",
+      "checkpoint의 tensor 원소를 dtype별로 세고 각 byte 폭과 quantization metadata를 적용해, parameter headline을 resident weight 바닥값으로 바꾸는 계산 장부다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#weight-residency",
   },
   "model-request-memory-growth-classes": {
@@ -21797,7 +21797,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Model request memory growth classes",
     definition:
-      "Token 수에 비례하는 attention KV, active request마다 고정되는 recurrent state, batch·kernel execution에 따라 변하는 activation·workspace를 서로 다른 성장축으로 분리하는 memory model입니다.",
+      "token 수에 비례하는 attention KV, active request마다 고정되는 recurrent state, batch·kernel 실행에 따라 변하는 activation·workspace를 서로 다른 성장축으로 나누는 memory model이다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#runtime-state",
   },
   "model-vram-known-floor": {
@@ -21806,7 +21806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Model VRAM known floor",
     definition:
-      "Weight payload와 요청별 logical cache·state처럼 shape와 dtype으로 시작 전에 계산 가능한 memory만 더한 하한이며 CUDA graph·temporary·allocator·activation을 포함한 physical peak와 구분합니다.",
+      "weight payload와 요청별 logical cache·state처럼 shape와 dtype으로 시작 전에 계산할 수 있는 memory만 더한 하한이며, CUDA graph·temporary·allocator·activation까지 넣은 physical peak와는 구별한다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#known-floor",
   },
   "moe-residency-active-path-boundary": {
@@ -21816,7 +21816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MoE residency · active-path boundary",
     aliases: ["Total vs active parameters", "MoE active parameter boundary"],
     definition:
-      "전체 expert checkpoint의 storage·device residency, token마다 선택된 expert path의 compute·communication, context와 batch가 만드는 KV·workspace를 서로 다른 serving ledger로 분리하는 경계입니다.",
+      "전체 expert checkpoint의 저장·device 상주, token마다 뽑힌 expert path의 compute·communication, context와 batch가 만드는 KV·workspace를 서로 다른 serving 장부로 나누는 경계다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#moe-serving-boundary",
   },
   "model-vram-startup-receipt": {
@@ -21825,7 +21825,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Model VRAM startup receipt",
     definition:
-      "Exact model revision·dtype histogram·cache geometry·backend·KV pool·graph capture·reserved/peak memory와 로그 보존·redaction 정책을 한 deployment generation에 묶어 admission과 rollback을 재현하는 기록입니다.",
+      "정확한 model revision·dtype histogram·cache geometry·backend·KV pool·graph capture·reserved/peak memory와 로그 보존·redaction 정책을 한 deployment generation에 묶어, 적재 판정과 rollback을 재현하는 기록이다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#admission-logs",
   },
   "llm-training-stage-boundary": {
@@ -22082,7 +22082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Score matrix materialization",
     ],
     definition:
-      "Attention의 중간 점수 S와 확률 P를 N×N 배열로 HBM에 저장해 뒤 계산이 다시 읽게 하는 방식입니다. 저장한 배열 수·dtype·읽기 횟수를 명시해야 실제 왕복 바이트를 계산할 수 있습니다.",
+      "Attention의 중간 점수 S와 확률 P를 N×N 배열로 HBM에 저장해 뒤 계산이 다시 읽게 하는 방식이다. 저장한 배열 수·dtype·읽기 횟수를 밝혀야 실제 왕복 바이트를 계산할 수 있다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#problem",
   },
   "io-aware-attention": {
@@ -22097,7 +22097,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "IO complexity",
     ],
     definition:
-      "연산량과 함께 HBM·온칩 저장 공간 사이의 이동량을 비용으로 보는 설계입니다. 원 논문 정리 2의 Θ(N²d²/M)는 원소 단위 용량 d≤M≤Nd와 해당 조각 배치에서 얻은 점근 접근량이며 정확한 바이트 비율이나 실측 가속비가 아닙니다.",
+      "연산량과 함께 HBM·온칩 저장 공간 사이의 이동량도 비용으로 보는 설계다. 원 논문 정리 2의 Θ(N²d²/M)는 원소 단위 용량 d≤M≤Nd와 해당 조각 배치에서 얻은 점근 접근량이며 정확한 바이트 비율이나 실측 가속비가 아니다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#io-aware",
   },
   "online-softmax": {
@@ -22112,7 +22112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Online normalizer calculation",
     ],
     definition:
-      "한 행의 점수를 조각으로 읽으며 기준값과 지수합을 갱신하는 계산법입니다. 기준이 바뀌면 옛 합을 같은 지수 배율로 옮깁니다. Attention의 값 누적에도 같은 보정이 필요합니다. 실수 산술의 동치이며 실제 부동소수점 bit 동일성을 보장하지 않습니다.",
+      "한 행의 점수를 조각으로 읽어 가며 기준값과 지수합을 갱신하는 계산법이다. 기준이 바뀌면 옛 합을 같은 지수 배율로 옮기고, attention의 값 누적에도 같은 보정이 필요하다. 실수 산술의 동치이며 실제 부동소수점의 bit 동일성을 보장하지 않는다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#online-softmax",
   },
   "attention-tiling": {
@@ -22122,7 +22122,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tiled attention",
     aliases: ["Attention tiling", "Block-wise attention computation"],
     definition:
-      "Q의 행 묶음과 K·V의 조각을 온칩에서 처리하고 점수 조각을 소비한 뒤 버리는 배치입니다. 행의 기준값·분모·값의 누적합을 이어서 갱신하면 N×N 중간 배열 전체를 HBM에 남기지 않아도 됩니다.",
+      "Q의 행 묶음과 K·V의 조각을 온칩에서 처리하고, 점수 조각은 쓰고 나서 버리는 배치다. 행의 기준값·분모·값의 누적합을 이어서 갱신하면 N×N 중간 배열 전체를 HBM에 남기지 않아도 된다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#tiling",
   },
   "flash-attention": {
@@ -22136,7 +22136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "IO-aware exact attention kernel",
     ],
     definition:
-      "Tiling과 online softmax로 큰 attention 중간 배열의 HBM 저장을 피하는 구현입니다. Backward는 필요한 점수·확률을 재계산하며, 연결을 근사로 줄이지 않는 수학적 exactness와 실제 수치 오차·성능은 구별합니다.",
+      "Tiling과 online softmax로 큰 attention 중간 배열을 HBM에 저장하지 않는 구현이다. Backward는 필요한 점수·확률을 다시 계산한다. 연결을 근사로 줄이지 않는 수학적 exactness와 실제 수치 오차·성능은 구별한다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#names",
   },
   "attention-recompute-vs-store": {
@@ -22150,7 +22150,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Logsumexp checkpoint",
     ],
     definition:
-      "Backward에 필요한 확률 전체를 저장하는 대신 입력과 행 통계 등을 남겨 필요한 조각을 다시 계산하는 선택입니다. 추가 연산과 줄어든 메모리 이동의 효과는 shape·dtype·GPU 조건에서 측정합니다.",
+      "Backward에 필요한 확률 전체를 저장하는 대신 입력과 행 통계 등을 남겨 필요한 조각을 다시 계산하는 선택이다. 늘어난 연산과 줄어든 메모리 이동의 효과는 shape·dtype·GPU 조건에서 잰다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#backward",
   },
   "scheduling-step": {
@@ -22160,7 +22160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Scheduling step · 한 forward 의 결정 단위",
     aliases: ["Scheduling Step", "schedule()"],
     definition:
-      "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 전달하는 결정 단위입니다. 배정과 GPU 실행은 다릅니다. 진행 위치는 반환 전에 예약으로 전진하며 실제 결과는 뒤에 확인합니다.",
+      "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 넘기는 결정 단위다. 배정과 GPU 실행은 다르다. 진행 위치는 반환 전에 예약으로 먼저 늘어나며 실제 결과는 나중에 확인한다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#source-output",
   },
   "scheduler-running-set": {
@@ -22170,7 +22170,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Running set · waiting queue",
     aliases: ["Running Set", "Waiting Queue", "self.running", "self.waiting"],
     definition:
-      "이미 진행 중인 요청과 새로 수용을 기다리는 요청을 별도 목록으로 봅니다. 진행 목록 먼저는 모든 decode 먼저가 아닙니다. P가 4를 쓰면 뒤의 A에 잔액이 없을 수 있습니다.",
+      "이미 진행 중인 요청과 받아 주기를 기다리는 새 요청을 별도 목록으로 본다. 진행 목록이 먼저라고 해서 decode가 모두 먼저인 것은 아니다. P가 4를 쓰면 뒤의 A에게 잔액이 없을 수 있다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#source-running",
   },
   "sequence-group": {
@@ -22180,7 +22180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Sequence group · scheduling 단위 sequence",
     aliases: ["Sequence Group", "SequenceGroup"],
     definition:
-      "사용자 요청 하나가 여러 응답을 요구하면 생성 경로도 여러 개가 됩니다. 역사적 구조와 현재 구조를 구분하며 세 자식이 모두 동시에 수용된다고 보장하지 않습니다.",
+      "사용자 요청 하나가 응답 여러 개를 요구하면 생성 경로도 여러 개가 된다. 예전 구조와 지금 구조를 구분해야 하며, 세 자식이 모두 한꺼번에 받아들여진다는 보장은 없다.",
     canonicalHref:
       "/cs/ai/continuous-batching-step-anatomy#sequence-accounting",
   },
@@ -22191,7 +22191,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Token-level scheduling",
     aliases: ["token-level scheduler", "per-token scheduling"],
     definition:
-      "요청 전체 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눕니다. 같은 배정량 1도 입력 마지막 위치인지 다음 출력 위치인지에 따라 역할이 달라집니다.",
+      "요청을 통째로 넣는 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눈다. 같은 배정량 1이라도 입력의 마지막 위치인지 다음 출력 위치인지에 따라 역할이 다르다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#token-budget",
   },
   "step-token-sequence-budget": {
@@ -22206,7 +22206,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "max_num_seqs",
     ],
     definition:
-      "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도입니다. 메모리 저장 공간과 정지된 입력 대기 자리 등 실제 구현의 추가 조건도 확인합니다.",
+      "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도다. 메모리 저장 공간, 멈춰서 입력을 기다리는 요청의 자리 같은 실제 구현의 추가 조건도 확인한다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#why-two-limits",
   },
   "continuous-request-admission": {
@@ -22216,7 +22216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Continuous request admission",
     aliases: ["Waiting admission", "waiting→running promotion"],
     definition:
-      "매번 조건이 맞는 새 요청을 진행 목록에 넣고 다음 실행에 함께 계산합니다. Waiting의 공간 배정 실패는 순회 중단입니다. 성공한 것처럼 상태나 잔액을 갱신하지 않습니다.",
+      "조건이 맞는지 매번 확인해 새 요청을 진행 목록에 넣고 다음 실행에서 함께 계산한다. Waiting의 공간 배정이 실패하면 순회를 멈춘다. 성공한 것처럼 상태나 잔액을 갱신해서는 안 된다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#source-admission",
   },
   "chunked-prefill-chunking-rule": {
@@ -22226,7 +22226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Chunked prefill scheduler chunking rule",
     aliases: ["Chunked Prefill Scheduler", "long_prefill_token_threshold"],
     definition:
-      "남은 입력과 토큰 잔액, 설정된 요청별 조각 상한을 비교해 작은 양을 배정합니다. 상한 0은 별도 조각 제한을 적용하지 않는 설정입니다. 다른 제약과 chunking 허용 여부도 통과해야 합니다.",
+      "남은 입력과 토큰 잔액, 설정해 둔 요청별 조각 상한을 견주어 가장 작은 양을 배정한다. 상한 0은 별도 조각 제한을 적용하지 않는 설정이다. 다른 제약과 chunking 허용 여부도 통과해야 한다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#token-budget",
   },
   "dynamic-batch-composition": {
@@ -22241,7 +22241,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Mixed Batch",
     ],
     definition:
-      "실행마다 입력 읽기와 다음 토큰 생성의 조합 및 계산량이 달라집니다. 토큰 수만으로 phase나 실행 시간을 단정하지 않습니다. 큰 원래 사례는 새 D 없이 2048→1032→41입니다.",
+      "실행마다 입력 읽기와 다음 토큰 생성의 조합, 그리고 계산량이 달라진다. 토큰 수만으로 phase나 실행 시간을 단정할 수 없다. 큰 원래 사례는 새 D 없이 2048→1032→41이다.",
     canonicalHref: "/cs/ai/continuous-batching-step-anatomy#batch-shape",
   },
   "speculation-length": {
@@ -22315,7 +22315,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Request memory footprint",
     aliases: ["Sequence-Length-Dependent Allocation", "요청 KV footprint"],
     definition:
-      "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량입니다. 전체 입력 fit 검사와 실제 조각 할당 및 최대 출력 길이 예약을 구분합니다. 공유와 모델별 상태는 실제 수요를 바꿉니다.",
+      "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량이다. 전체 입력 fit 검사, 실제 조각 할당, 최대 출력 길이 예약은 서로 구분한다. 공유와 모델별 상태는 실제 수요를 바꾼다.",
     canonicalHref: "/cs/ai/serving-memory-admission-and-preemption#footprint",
   },
   "memory-watermark": {
@@ -22325,7 +22325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Memory watermark",
     aliases: ["watermark_blocks", "KV pool watermark"],
     definition:
-      "새 요청을 받은 뒤 남길 빈 공간 개수의 하한입니다. 특정 주소를 잠그는 규칙이 아닙니다. 고정 V0 기본1%와 V1 기본0%를 구별합니다. 본문의3은 따로 지정한 값이며 진행 요청 성장 뒤 압박을 없애지는 못합니다.",
+      "새 요청을 받은 뒤 남길 빈 공간 개수의 하한이며, 특정 주소를 잠그는 규칙은 아니다. 고정 V0의 기본1%와 V1의 기본0%를 구별한다. 본문의3은 따로 지정한 값이며, 진행 요청이 자란 뒤의 압박을 없애지는 못한다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#watermark-admission",
   },
@@ -22336,7 +22336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Memory admission control",
     aliases: ["KV admission check", "can_allocate"],
     definition:
-      "새 요청의 공간을 확보할 수 있는지 확인하고 일시 대기와 용량상 불가능을 나눕니다. V1은 전체 입력이 들어가는지 먼저 검사할 수 있습니다. chunk 공간이 있어도 free50에서 입력1000의63block은 거절됩니다.",
+      "새 요청의 공간을 확보할 수 있는지 확인하며, 일시 대기와 용량상 불가능을 나눈다. V1은 전체 입력이 들어가는지를 먼저 검사할 수 있다. chunk 공간이 있어도 free50에서 입력1000의63block은 거절된다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#source-v0-admission",
   },
@@ -22347,7 +22347,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Request admission control",
     aliases: ["scheduler admission"],
     definition:
-      "저장 공간과 진행 요청 자리 및 이번 계산량 한도를 함께 확인하는 전체 수용 결정입니다. 공간만 늘려도 다른 한도에 걸리면 수용하지 못합니다. 원문은 실제 성공 뒤 상태를 바꿉니다.",
+      "저장 공간뿐 아니라 진행 요청 자리와 이번 계산량 한도까지 함께 확인하는 전체 수용 결정이다. 공간만 늘려도 다른 한도에 걸리면 수용하지 못한다. 원문은 실제로 성공한 뒤에 상태를 바꾼다.",
     canonicalHref: "/cs/ai/serving-memory-admission-and-preemption#black-box",
   },
   "memory-pressure": {
@@ -22357,7 +22357,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Memory pressure",
     aliases: ["KV pressure", "KV cache pressure"],
     definition:
-      "진행할 요청들이 추가로 요구하는 공간을 현재 빈 공간으로 충족하지 못하는 상태입니다. 같은 pool이라도 요청 길이와 동시 요청 수에 따라 달라집니다. 하한 아래라는 사실과 실제 추가 수요 실패는 구별합니다.",
+      "진행할 요청들이 추가로 요구하는 공간을 지금의 빈 공간으로 채우지 못하는 상태다. 같은 pool이라도 요청 길이와 동시 요청 수에 따라 달라진다. 하한 아래로 내려갔다는 사실과 실제 추가 수요의 실패는 구별한다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#growth-pressure",
   },
@@ -22368,7 +22368,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Recompute preemption",
     aliases: ["PreemptionMode.RECOMPUTE", "recomputation preemption"],
     definition:
-      "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식입니다. 동기식·전용block 사례입니다. 공유 참조와 비동기 결과가 있으면 즉시 전체 반환을 가정하지 않으며 재계산은 GPU 자원을 씁니다.",
+      "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식이다. 동기식·전용block 사례이며, 공유 참조와 비동기 결과가 있으면 즉시 전체가 반환된다고 가정하지 않는다. 재계산은 GPU 자원을 쓴다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#source-v1-preemption",
   },
@@ -22379,7 +22379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Swap preemption",
     aliases: ["PreemptionMode.SWAP", "swap_space", "KV swap-out · swap-in"],
     definition:
-      "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식입니다. 고정 V0에서 CPU 공간 실패는 RuntimeError이며 자동 재계산 전환이 아닙니다. 재진입에는 기존 공간과 새 위치의 추가 수요도 확인합니다.",
+      "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식이다. 고정 V0에서 CPU 공간 실패는 RuntimeError이며 자동 재계산 전환이 아니다. 다시 들어올 때는 기존 공간과 새 위치의 추가 수요도 확인한다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#source-v0-swap",
   },
@@ -22390,7 +22390,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Fixed recurrent-state allocation",
     aliases: ["고정 recurrent state 할당"],
     definition:
-      "길이에 따라 커지는 KV와 별도로 요청마다 필요한 고정 모양의 상태를 확보합니다. 상태 한 벌의 논리 용량입니다. convolution history·복사본·checkpoint·padding·병렬 분할과 실제 group별 배정은 별도로 계산합니다.",
+      "길이에 따라 커지는 KV와 별도로, 요청마다 필요한 고정 모양의 상태를 확보한다. 상태 한 벌의 논리 용량이며, convolution history·복사본·checkpoint·padding·병렬 분할과 실제 group별 배정은 따로 계산한다.",
     canonicalHref:
       "/cs/ai/serving-memory-admission-and-preemption#hybrid-fixed-state",
   },
@@ -22401,7 +22401,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV internal fragmentation",
     aliases: ["Internal Fragmentation"],
     definition:
-      "할당한 KV block 안에서 아직 유효 token 기록에 쓰지 않은 공간입니다. 한 full-attention group에 길이만큼 할당하는 단순 모형에서는 마지막 block의 빈 slot이 B보다 작습니다. 평균 빈 공간은 요청 길이의 나머지 분포에 의존합니다.",
+      "할당한 KV block 안에서 아직 유효한 token 기록에 쓰지 않은 공간이다. full-attention group 하나에 길이만큼 할당하는 단순 모형에서는 마지막 block의 빈 slot이 B보다 작다. 평균 빈 공간은 요청 길이 나머지의 분포에 달렸다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#fragmentation-kinds",
   },
   "kv-external-fragmentation": {
@@ -22411,7 +22411,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV external fragmentation",
     aliases: ["External Fragmentation"],
     definition:
-      "Free memory의 합은 충분하지만 연속된 조각이 없어 새 request의 연속 예약을 담지 못하는 상태로, 같은 크기의 block을 block table indirection으로 아무 logical 위치에나 붙일 수 있는 paging에서는 block 단위에서 사라집니다.",
+      "Free memory의 합은 충분해도 연속된 조각이 없어 새 request의 연속 예약을 담지 못하는 상태다. 같은 크기의 block을 block table indirection으로 아무 logical 위치에나 붙일 수 있는 paging에서는 block 단위에서 사라진다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#fragmentation-kinds",
   },
   "kv-block-allocator": {
@@ -22421,7 +22421,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV block allocator",
     aliases: ["BlockPool"],
     definition:
-      "물리 block pool에서 새 공간을 할당하고 보유 참조가 끝난 공간을 반환하는 부품입니다. 고정 v0.27.1은 새 할당 때 이전 hash를 지우고 참조를 올리며, 반환할 때 hash 없는 block은 queue 앞에, hash 있는 block은 뒤에 둡니다. cache hit의 touch와 복사 pin도 수명을 바꾸며 중단할 요청은 scheduler가 정합니다.",
+      "물리 block pool에서 새 공간을 할당하고 보유 참조가 끝난 공간을 돌려받는 부품이다. 고정 v0.27.1은 새 할당 때 이전 hash를 지우고 참조를 올리며, 반환할 때 hash 없는 block은 queue 앞에, hash 있는 block은 뒤에 둔다. cache hit의 touch와 복사 pin도 수명을 바꾸며, 중단할 요청은 scheduler가 정한다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#block-allocator",
   },
   "kv-sequence-fork-copy-on-write": {
@@ -22431,7 +22431,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "KV sequence fork · copy-on-write",
     aliases: ["Sequence Forking", "Copy-on-write KV block"],
     definition:
-      "한 request의 block table을 복사하고 각 physical block의 reference count를 올려 여러 branch가 prompt KV를 공유하게 한 뒤, ref가 1보다 큰 마지막 block에 쓰기가 일어날 때만 block 하나를 복사해 branch를 분리하는 연산입니다.",
+      "한 request의 block table을 복사하고 physical block마다 reference count를 올려 여러 branch가 prompt KV를 공유하게 한 뒤, ref가 1보다 큰 마지막 block에 쓰기가 일어날 때만 block 하나를 복사해 branch를 나누는 연산이다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#sequence-forking",
   },
   "beam-branch-kv-sharing": {
@@ -22441,7 +22441,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Beam · branch KV block sharing",
     aliases: ["Beam/Branch KV Sharing"],
     definition:
-      "Beam search처럼 매 step 상위 k개 branch만 살아남는 decoding에서 조상 block을 reference count로 공유하고, 버려진 candidate만 참조하던 block은 ref 0으로 반환하며 공유 block에 쓸 때만 copy-on-write하는 동적 공유 패턴입니다.",
+      "Beam search처럼 매 step 상위 k개 branch만 살아남는 decoding에서 조상 block을 reference count로 공유하고, 버린 candidate만 참조하던 block은 ref 0으로 돌려주며 공유 block에 쓸 때만 copy-on-write하는 동적 공유 패턴이다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#beam-branch-sharing",
   },
   "kv-prefix-block-sharing": {
@@ -22451,7 +22451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefix KV block sharing",
     aliases: ["Prefix Sharing"],
     definition:
-      "같은 prefix의 KV를 여러 요청의 block table이 함께 참조하는 상태입니다. Physical block과 hash 단위가 같은 기본 경로는 full block을 공유하지만 더 작은 hash 단위의 partial hit는 CoW와 추가 수명 관리를 요구할 수 있습니다.",
+      "같은 prefix의 KV를 여러 요청의 block table이 함께 참조하는 상태다. Physical block과 hash 단위가 같은 기본 경로는 full block을 공유하지만, hash 단위가 더 작은 partial hit에는 CoW와 추가 수명 관리가 필요할 수 있다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#prefix-sharing",
   },
   "prefix-cache-hit-rate": {
@@ -22461,7 +22461,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefix cache hit rate",
     aliases: ["Cache Hit Rate"],
     definition:
-      "조회 집합에서 재사용한 token 합을 조회 token 합으로 나누거나 한 번이라도 hit한 요청 수를 전체 요청 수로 나눈 비율입니다. 두 정의와 집계 창을 명시해야 하며 token hit 비율도 실행 시간 절감률과 같지는 않습니다.",
+      "조회 집합에서 재사용한 token 합을 조회 token 합으로 나누거나, 한 번이라도 hit한 요청 수를 전체 요청 수로 나눈 비율이다. 두 정의와 집계 창을 밝혀야 하며 token hit 비율도 실행 시간 절감률과 같지 않다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#prefix-operations",
   },
   "prefix-cache-locality": {
@@ -22471,7 +22471,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefix cache locality",
     aliases: ["Cache Locality"],
     definition:
-      "재사용 가능한 prefix가 실제로 hit하는 자리에 있는 정도로, 같은 replica에 도착해야 하는 공간 축과 지난 사용과 이번 사용 사이에 evict되지 않아야 하는 시간 축이 모두 성립해야 논리적 반복이 hit로 바뀝니다.",
+      "재사용할 수 있는 prefix가 실제로 hit하는 자리에 있는 정도다. 같은 replica에 도착해야 한다는 공간 축과, 지난 사용과 이번 사용 사이에 evict되지 않아야 한다는 시간 축이 모두 성립해야 논리적 반복이 hit가 된다.",
     canonicalHref: "/cs/ai/vllm-paged-attention#cache-locality",
   },
   "inference-runtime-process-anatomy": {
@@ -22490,7 +22490,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "SGLang",
     ],
     definition:
-      "요청을 받아 tokenize 하는 frontend process, scheduler 와 KV state 를 쥔 driver process, GPU 하나씩을 맡아 model runner 로 forward 를 실행하는 worker process 로 inference runtime 을 나누고 driver 의 model executor 가 worker 를 지휘하는 구조입니다.",
+      "요청을 받아 tokenize 하는 frontend process, scheduler 와 KV state 를 쥔 driver process, GPU 하나씩을 맡아 model runner 로 forward 를 실행하는 worker process 로 inference runtime 을 나누고, driver 의 model executor 가 worker 를 지휘하는 구조다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#process-anatomy",
   },
   "model-weight-loading-sharding": {
@@ -22500,7 +22500,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Model weight loading · sharding",
     aliases: ["Model Loading", "Weight Loading", "Weight Sharding"],
     definition:
-      "checkpoint tensor를 parallel layout에 맞춰 GPU에 배치하는 절차입니다. GPU에 남는 shard 크기와 storage에서 읽는 byte는 다르며, 실제 읽기 경로의 공유·개별 대역폭으로 전송 하한을 계산합니다.",
+      "checkpoint tensor를 parallel layout에 맞춰 GPU에 배치하는 절차다. GPU에 남는 shard 크기와 storage에서 읽는 byte는 다르며, 실제 읽기 경로의 공유·개별 대역폭으로 전송 하한을 계산한다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#loading",
   },
   "runtime-memory-pool-arena": {
@@ -22516,7 +22516,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Memory Reuse",
     ],
     definition:
-      "cudaMalloc·cudaFree 의 synchronization 비용을 피하려고 runtime 이 기동 때 큰 덩어리를 미리 잡아 두고(pool) 연속 주소 공간에서 잘라 주며(arena) free 된 block 을 driver 에 돌려주지 않고 다음 요청에 재사용하는 memory 관리 방식입니다.",
+      "cudaMalloc·cudaFree 의 synchronization 비용을 피하려고 runtime 이 기동 때 큰 덩어리를 미리 잡아 두고(pool) 연속 주소 공간에서 잘라 주며(arena), free 된 block 을 driver 에 돌려주지 않고 다음 요청에 다시 쓰는 memory 관리 방식이다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#memory-plan",
   },
   "static-memory-planning": {
@@ -22525,7 +22525,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Static memory planning",
     definition:
-      "가중치·activation·workspace·graph·통신 공간을 중복 없이 계산하고 KV pool에 남길 예산을 정하는 계획입니다. 고정 pool과 warmup 이후 여유를 반영하는 extensible pool은 측정·확정 시점을 구분합니다.",
+      "가중치·activation·workspace·graph·통신 공간을 중복 없이 계산하고 KV pool에 남길 예산을 정하는 계획이다. 고정 pool과 warmup 이후 여유를 반영하는 extensible pool은 측정·확정 시점을 구분한다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#memory-plan",
   },
   "workspace-memory": {
@@ -22534,7 +22534,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Workspace memory",
     definition:
-      "attention의 partial softmax buffer, GEMM의 split-K 누적 buffer처럼 kernel이 계산 중 잠깐 쓰는 scratch 영역입니다. 실제 kernel·입력 shape를 기록하고 profile에서 관측한 peak를 실행 예산에 반영합니다.",
+      "attention의 partial softmax buffer, GEMM의 split-K 누적 buffer처럼 kernel이 계산 중 잠깐 쓰는 scratch 영역이다. 실제 kernel·입력 shape를 기록하고 profile에서 관측한 peak를 실행 예산에 반영한다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#memory-plan",
   },
   "runtime-warmup-cold-start": {
@@ -22544,7 +22544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Runtime warmup · cold start",
     aliases: ["Runtime Warmup", "Cold Start", "Model Initialization Latency"],
     definition:
-      "process 가 없는 상태에서 첫 응답까지 걸리는 cold start 안에서 runtime 이 weight 전송, profile run, kernel load·JIT compile, CUDA graph capture 를 dummy batch 로 미리 밟아 두는 준비 시간입니다.",
+      "process 가 없는 상태에서 첫 응답까지 걸리는 cold start 안에서, runtime 이 weight 전송, profile run, kernel load·JIT compile, CUDA graph capture 를 dummy batch 로 미리 밟아 두는 준비 시간이다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#warmup",
   },
   "lazy-eager-initialization": {
@@ -22554,7 +22554,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Lazy · eager initialization",
     aliases: ["Lazy Initialization", "Eager Initialization"],
     definition:
-      "kernel·graph·buffer를 ready 전에 준비해 첫 요청의 준비 비용을 줄이는 eager와, 필요한 시점에 준비해 초기 요청에 compile 비용이 섞일 수 있는 lazy의 선택입니다. 입력 길이·대기열의 지연 차이까지 없애지는 않습니다.",
+      "kernel·graph·buffer를 ready 전에 준비해 첫 요청의 준비 비용을 줄이는 eager와, 필요한 시점에 준비해 초기 요청에 compile 비용이 섞일 수 있는 lazy 가운데 고르는 일이다. 입력 길이·대기열의 지연 차이까지 없애지는 않는다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#warmup",
   },
   "runtime-backend-compat-layer": {
@@ -22564,7 +22564,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Runtime backend · compatibility layer",
     aliases: ["Runtime Backend", "Runtime Compatibility Layer"],
     definition:
-      "같은 model 정의를 CUDA·ROCm·XPU·CPU 같은 특정 hardware 에서 실행하는 backend 와, GPU 세대·dtype·head size 에 따라 쓸 수 있는 attention kernel 을 하나의 호출 뒤에서 고르는 compatibility layer 로 hardware 차이를 model 코드 밖에 두는 구조입니다.",
+      "같은 model 정의를 CUDA·ROCm·XPU·CPU 같은 특정 hardware 에서 실행하는 backend 와, GPU 세대·dtype·head size 에 따라 쓸 수 있는 attention kernel 을 하나의 호출 뒤에서 고르는 compatibility layer 로 hardware 차이를 model 코드 밖에 두는 구조다.",
     canonicalHref: "/cs/ai/inference-runtime-anatomy#backend",
   },
   "time-to-first-token": {
@@ -22684,7 +22684,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Prefill Bottleneck",
     ],
     definition:
-      "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있습니다. 이 사례는 계산 하한이 더 크다는 뜻입니다. 짧은 prefill·다른 kernel은 달라지며 실제 달성 시간을 확정하지 않습니다.",
+      "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있다. 이 사례는 계산 하한이 더 크다는 뜻이다. 짧은 prefill·다른 kernel은 달라지며, 실제 달성 시간을 확정하지는 않는다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#arithmetic-intensity",
   },
   "decode-memory-bound-regime": {
@@ -22698,7 +22698,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Memory-Bandwidth Bottleneck",
     ],
     definition:
-      "몇 위치를 계산하기 위해 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 됩니다. decode의 비율이 항상 1인 것은 아닙니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 셉니다.",
+      "몇 위치를 계산하려고 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 된다. decode의 비율이 늘 1인 것은 아니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 센다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#arithmetic-intensity",
   },
   "prefill-decode-interference": {
@@ -22708,7 +22708,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefill–decode interference",
     aliases: ["Prefill-Decode Interference", "Phase interference"],
     definition:
-      "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 바뀝니다. 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다릅니다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아닙니다.",
+      "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 달라진다. 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다르다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아니다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#request-trace",
   },
   "mixed-batch-step-time-model": {
@@ -22718,7 +22718,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Mixed prefill/decode batch step-time model",
     aliases: ["Mixed Prefill/Decode Batch"],
     definition:
-      "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한을 얻습니다. max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한입니다. 실제 시간이 두 항의 합 이하라는 보장은 없으며 하한만으로 SLO를 통과시키지 않습니다.",
+      "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한이 나온다. max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한이다. 실제 시간이 두 항의 합 이하라는 보장은 없으며, 하한만으로 SLO를 통과시키지 않는다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#mixed-model",
   },
   "decode-priority-token-budget": {
@@ -22728,7 +22728,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Decode priority in token budget",
     aliases: ["Decode Priority"],
     definition:
-      "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있으나 실제 순회 정책을 확인해야 합니다. Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아닙니다. 공간과 다른 분기도 확인합니다.",
+      "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있지만, 실제 순회 정책은 확인해야 한다. Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아니다. 공간과 다른 분기도 확인한다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#source-priority",
   },
   "prefill-chunk-size-budget": {
@@ -22738,7 +22738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefill chunk size budget",
     aliases: ["Prefill Chunk Size", "Chunk token budget"],
     definition:
-      "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증합니다. 앞의 MHA 읽기 하한14.4357 ms와 다른 조건입니다. 후보24.653 ms는 단순 예측이며 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않습니다.",
+      "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증한다. 앞의 MHA 읽기 하한14.4357 ms와는 다른 조건이다. 후보24.653 ms는 단순 예측이고, 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않는다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#chunk-size",
   },
   "long-context-prefill-quadratic-regime": {
@@ -22751,7 +22751,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Prefill Degradation at Long Context",
     ],
     definition:
-      "모든 앞 위치를 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커집니다. causal 정확식은 n(n+1)이며 n²은 주도항입니다. local·linear 층 비용은 남고 실제 시간 증가 배율은 kernel·IO·통신도 좌우합니다.",
+      "앞 위치를 모두 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커진다. causal 정확식은 n(n+1)이고 n²은 주도항이다. local·linear 층 비용은 남고, 실제 시간이 몇 배로 느는지는 kernel·IO·통신도 좌우한다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#long-context",
   },
   "prefill-optimization-layers": {
@@ -22761,7 +22761,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefill optimization layers",
     aliases: ["Prefill Optimization"],
     definition:
-      "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치가 서로 다른 비용을 바꿉니다. 작은 chunk나 분리 배치가 항상 좋은 것은 아닙니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교합니다.",
+      "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치는 저마다 다른 비용을 바꾼다. 작은 chunk나 분리 배치가 늘 좋은 것은 아니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교한다.",
     canonicalHref: "/cs/ai/prefill-decode-phase-dynamics#prefill-optimization",
   },
   "cuda-programming-model-hardware-mapping": {
@@ -23876,7 +23876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Radix tree KV cache · RadixAttention",
     aliases: ["Radix Tree Cache", "RadixAttention", "Radix Attention"],
     definition:
-      "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눕니다. 고정 SGLang의 node.value는 KV 값 자체가 아닌 위치 index입니다. index clone과 GPU의 모든 KV 복사를 구분하고 page·모델·namespace 조건을 확인합니다.",
+      "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눈다. 고정 SGLang의 node.value는 KV 값 자체가 아닌 위치 index다. index clone과 GPU의 모든 KV 복사를 구분하고 page·모델·namespace 조건을 확인한다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#radix-source",
   },
   "prefix-cache-matching": {
@@ -23886,7 +23886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Prefix cache matching · longest prefix match",
     aliases: ["Prefix Cache Matching", "match_prefix", "Longest Prefix Match"],
     definition:
-      "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정합니다. radix는 항상 한 자리 단위이고 vLLM은 항상 full block이라는 구분은 정확하지 않습니다. 부분 hash·hybrid·출력 점수 재계산의 실제 경계를 고정합니다.",
+      "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정한다. radix는 항상 한 자리 단위이고 vLLM은 항상 full block이라는 구분은 정확하지 않다. 부분 hash·hybrid·출력 점수 재계산의 실제 경계를 고정한다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#matching",
   },
   "hybrid-kv-cache-manager": {
@@ -23900,7 +23900,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "find_longest_cache_hit",
     ],
     definition:
-      "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춥니다. group마다 요구하는 상태가 다릅니다. full group은 기존 결과를 잘라 쓰며 단순 두 group 조합에는 한 번 처리하는 최적화가 있어 항상 모든 group을 재조회하지 않습니다.",
+      "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춘다. group마다 요구하는 상태가 다르다. full group은 기존 결과를 잘라 쓰고, 단순한 두 group 조합에는 한 번에 처리하는 최적화가 있어 항상 모든 group을 재조회하지는 않는다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#kernel-and-hybrid",
   },
   "radix-lru-leaf-eviction": {
@@ -23910,7 +23910,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Reference-counted LRU leaf eviction",
     aliases: ["Leaf-first LRU Eviction", "Radix Eviction Policy"],
     definition:
-      "사용 중인 경로를 보호하고 반환 가능한 끝 구간부터 선택한 정책 순서로 돌려줍니다. LRU는 선택한 정책의 가정입니다. leaf 단위 반환은 요구량을 넘거나 못 채울 수 있고 vLLM의 참조 수·hash별 free queue와 동일한 규칙은 아닙니다.",
+      "사용 중인 경로를 보호하고 반환할 수 있는 끝 구간부터 선택한 정책 순서로 돌려준다. LRU는 선택한 정책의 가정이다. leaf 단위 반환은 요구량을 넘거나 못 채울 수 있고, vLLM의 참조 수·hash별 free queue와 같은 규칙은 아니다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#eviction",
   },
   "cache-aware-scheduling": {
@@ -23925,7 +23925,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "lpm",
     ],
     definition:
-      "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책입니다. 원문 LPM은 임시 지연과 대기 129개 이상의 FCFS 전환을 포함합니다. offline DFS 상한은 online 지연 최적성이나 모든 설정의 starvation을 증명하지 않습니다.",
+      "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책이다. 원문 LPM은 임시 지연과 대기 129개 이상의 FCFS 전환을 포함한다. offline DFS 상한은 online 지연 최적성이나 모든 설정의 starvation을 증명하지 않는다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#scheduling",
   },
   "attention-metadata": {
@@ -23935,7 +23935,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Attention metadata",
     aliases: ["CommonAttentionMetadata", "FlashAttentionMetadata"],
     definition:
-      "새 query 범위와 전체 길이 및 기록의 읽기·쓰기 주소를 attention 구현에 전달합니다. 고정 CommonAttentionMetadata 정의는 backend.py에 있습니다. backend·padding·graph 실행에 따라 필드와 갱신 방식이 다르며 공통 prefix만으로 cascade가 선택되지 않습니다.",
+      "새 query 범위와 전체 길이, 기록의 읽기·쓰기 주소를 attention 구현에 전달한다. 고정 CommonAttentionMetadata 정의는 backend.py에 있다. backend·padding·graph 실행에 따라 필드와 갱신 방식이 다르며 공통 prefix만으로 cascade가 선택되지는 않는다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#attention-metadata",
   },
   "slot-mapping": {
@@ -23945,7 +23945,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Slot mapping · KV write path",
     aliases: ["Slot Mapping", "slot_mapping"],
     definition:
-      "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록입니다. 이 주소식은 가정한 block 저장 구조입니다. 실제 graph padding·무효 슬롯·cache group 구성을 확인하며 목록 길이를 항상 유효 token 수와 동일시하지 않습니다.",
+      "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록이다. 이 주소식은 가정한 block 저장 구조다. 실제 graph padding·무효 슬롯·cache group 구성을 확인하며, 목록 길이를 항상 유효 token 수와 같다고 보지 않는다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#attention-metadata",
   },
   "block-table-lookup": {
@@ -23955,7 +23955,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Block table lookup · KV read path",
     aliases: ["Block Table Lookup"],
     definition:
-      "입력 위치의 논리 block을 요청의 table로 물리 block에 연결해 읽을 기록을 찾습니다. 큰 사례의 157개 table 항목은 157회 실제 메모리 거래를 뜻하지 않습니다. kernel의 tile·mask·읽기 재사용을 구분합니다.",
+      "입력 위치의 논리 block을 요청의 table로 물리 block에 이어 읽을 기록을 찾는다. 큰 사례의 157개 table 항목은 157회 실제 메모리 거래를 뜻하지 않는다. kernel의 tile·mask·읽기 재사용을 구분한다.",
     canonicalHref: "/cs/ai/prefix-caching-radix-attention#attention-metadata",
   },
   "self-speculative-decoding": {
@@ -24294,7 +24294,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Static batching · request-level fixed batch",
     aliases: ["Static Batching", "Request-level Batching"],
     definition:
-      "정해진 수의 요청을 함께 시작해 가장 긴 요청이 끝날 때까지 batch 구성을 바꾸지 않는 방식으로, 먼저 끝난 요청의 slot 이 batch 종료까지 비고 늦게 온 요청이 batch 종료까지 들어오지 못해 output 길이 편차가 그대로 idle slot-iteration 이 됩니다.",
+      "정해진 수의 요청을 함께 시작해 가장 긴 요청이 끝날 때까지 batch 구성을 바꾸지 않는 방식이다. 먼저 끝난 요청의 slot은 batch가 끝날 때까지 비고 늦게 온 요청은 그때까지 들어오지 못해, output 길이 편차가 그대로 idle slot-iteration이 된다.",
     canonicalHref: "/cs/ai/vllm-scheduler#batching-generations",
   },
   "dynamic-batching": {
@@ -24304,7 +24304,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Dynamic batching · arrival-window batch",
     aliases: ["Dynamic Batching", "Arrival Window Batching"],
     definition:
-      "Server 쪽 batcher 가 짧은 window 동안 도착한 요청을 모아 batch 를 만드는 방식으로, 흩어진 도착을 한 batch 에 넣어 첫 admission 대기를 줄이지만 만들어진 batch 는 여전히 끝까지 고정이라 길이 편차의 idle 은 그대로이고 window 만큼의 지연이 더해집니다.",
+      "Server 쪽 batcher가 짧은 window 동안 도착한 요청을 모아 batch를 만드는 방식이다. 흩어진 도착을 한 batch에 넣어 첫 admission 대기를 줄이지만, 만든 batch는 여전히 끝까지 고정이라 길이 편차의 idle은 그대로이고 window만큼 지연이 더해진다.",
     canonicalHref: "/cs/ai/vllm-scheduler#batching-generations",
   },
   "request-queue-discipline": {
@@ -24314,7 +24314,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Request queue · queue discipline",
     aliases: ["Request Queue", "Queue Discipline", "Waiting Queue Policy"],
     definition:
-      "대기 요청의 삽입·선택·재삽입 순서를 정하는 규칙입니다. 고정 vLLM 버전에서 FCFS의 새 요청은 뒤에, 선점 prepend는 앞에 들어가고 priority queue의 prepend는 우선순위 정렬로 다시 들어갑니다. 검토 순서와 실제 자원 수용 여부는 별개입니다.",
+      "대기 요청을 넣고, 고르고, 다시 넣는 순서를 정하는 규칙이다. 고정 vLLM 버전에서 FCFS의 새 요청은 뒤에, 선점 prepend는 앞에 들어가고, priority queue의 prepend는 우선순위 정렬로 다시 들어간다. 검토 순서와 실제 자원 수용 여부는 별개다.",
     canonicalHref: "/cs/ai/vllm-scheduler#request-queue",
   },
   "scheduler-fairness": {
@@ -24328,7 +24328,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Virtual Token Counter",
     ],
     definition:
-      "사용자별로 받은 서비스의 몫을 명시한 단위·비용 함수·시간 구간에서 비교하는 성질입니다. 요청 수·가중 token·실제 GPU 시간은 서로 다른 지표입니다. VTC의 2×는 특정 조건의 서비스 절대 차이 상한과 이론 하한의 관계이며 사용자 간 서비스 비율의 보장이 아닙니다.",
+      "사용자별로 받은 서비스의 몫을 명시한 단위·비용 함수·시간 구간에서 비교하는 성질이다. 요청 수, 가중 token, 실제 GPU 시간은 서로 다른 지표다. VTC의 2×는 특정 조건의 서비스 절대 차이 상한과 이론 하한의 관계이며 사용자 간 서비스 비율의 보장이 아니다.",
     canonicalHref: "/cs/ai/vllm-scheduler#scheduler-fairness",
   },
   "scheduler-head-of-line-blocking": {
@@ -24338,7 +24338,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Head-of-line blocking · LLM scheduler",
     aliases: ["Head-of-Line Blocking", "HOL Blocking"],
     definition:
-      "Queue 맨 앞 요청이 진행하지 못할 때 뒤의 요청이 조건을 만족하는데도 함께 멈추는 현상으로, LLM scheduler 에서는 맨 앞 요청의 KV 배정 실패가 waiting 순회를 끊는 admission HOL 과 긴 prefill 하나가 그 step 의 decode TPOT 를 통째로 미루는 batch HOL 두 자리에서 생깁니다.",
+      "Queue 맨 앞 요청이 나아가지 못할 때 뒤의 요청이 조건을 채우는데도 함께 멈추는 현상이다. LLM scheduler에서는 두 자리에서 생긴다. 맨 앞 요청의 KV 배정 실패가 waiting 순회를 끊는 admission HOL, 긴 prefill 하나가 그 step의 decode TPOT를 통째로 미루는 batch HOL이다.",
     canonicalHref: "/cs/ai/vllm-scheduler#hol-blocking",
   },
   "scheduler-overhead": {
@@ -24348,7 +24348,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Scheduler overhead · CPU time per step",
     aliases: ["Scheduler Overhead", "Scheduling Overhead"],
     definition:
-      "요청 선택·예산 계산·기록 조회·할당·실행 전달에 드는 CPU와 통신 비용입니다. GPU 계산과 완전히 겹치는 이상적인 정상 상태의 주기는 두 단계 시간의 최댓값이지만 실제 의존성·동기화·시작과 종료 비용이 더해질 수 있습니다.",
+      "요청 선택·예산 계산·기록 조회·할당·실행 전달에 드는 CPU와 통신 비용이다. GPU 계산과 완전히 겹치는 이상적 정상 상태의 주기는 두 단계 시간의 최댓값이지만, 실제 의존성·동기화·시작과 종료 비용이 더해질 수 있다.",
     canonicalHref: "/cs/ai/vllm-scheduler#scheduler-overhead",
   },
   "host-launch-overhead": {
@@ -24363,7 +24363,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Launch latency (host side)",
     ],
     definition:
-      "GPU 작업의 실행을 요청하는 host 호출 경로가 쓰는 시간입니다. 포함한 Python 준비·dispatcher·driver 경계를 지정해 측정합니다. 모든 kernel 크기와 장치에서 고정된 상수가 아닙니다. 2019 완료 평균 3.8−2.9 μs를 순수 host 호출 시간으로 해석할 수 없습니다.",
+      "GPU 작업의 실행을 요청하는 host 호출 경로가 쓰는 시간이다. 포함한 Python 준비·dispatcher·driver 경계를 정해 잰다. 모든 kernel 크기와 장치에서 고정된 상수가 아니다. 2019 완료 평균 3.8−2.9 μs를 순수 host 호출 시간으로 해석할 수 없다.",
     canonicalHref: "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#names",
   },
   "cpu-submission-bottleneck": {
@@ -24378,7 +24378,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Python overhead bottleneck",
     ],
     definition:
-      "CPU의 작업 준비와 제출 속도가 반복 진행을 제한하는 상태입니다. 첫 완료시간과 충분히 긴 동일 작업의 평균 완료 간격을 구별합니다. max(S+NL,NE)는 동일 작업·미리 정한 제출·충분한 미완료 공간의 장기 간격입니다. 첫 완료 S+L+E+(N−1)max(L,E)나 실제 TPOT와 바꾸어 쓰지 않습니다.",
+      "CPU의 작업 준비와 제출 속도가 반복 진행을 제한하는 상태다. 첫 완료시간과 충분히 긴 동일 작업의 평균 완료 간격은 구별한다. max(S+NL,NE)는 동일 작업·미리 정한 제출·충분한 미완료 공간에서의 장기 간격이다. 첫 완료 S+L+E+(N−1)max(L,E)나 실제 TPOT와 바꿔 쓰지 않는다.",
     canonicalHref:
       "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#finite-and-steady",
   },
@@ -24389,7 +24389,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU starvation · empty command queue",
     aliases: ["GPU Starvation", "GPU idle gap", "Empty GPU queue"],
     definition:
-      "필요한 다음 작업이 아직 준비되지 않아 GPU 실행열이 비는 현상입니다. 관측 범위와 원인을 함께 확인합니다. 빈 GPU 구간만으로 CPU 제출을 원인으로 확정할 수 없습니다. 데이터 의존성·통신·자원 경쟁을 함께 대조하며 유한 구간과 장기 비율을 섞지 않습니다.",
+      "필요한 다음 작업이 아직 준비되지 않아 GPU 실행열이 비는 현상이다. 관측 범위와 원인을 함께 확인한다. 빈 GPU 구간만으로 CPU 제출을 원인으로 확정할 수 없다. 데이터 의존성·통신·자원 경쟁을 함께 대조하며 유한 구간과 장기 비율은 섞지 않는다.",
     canonicalHref:
       "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#measurement",
   },
@@ -24406,7 +24406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       ".item() sync",
     ],
     definition:
-      "CPU가 필요한 GPU 작업의 완료를 확인하며 기다리는 지점입니다. Stream·event·device의 대상 범위와 GPU 사이의 의존성 연결을 구별합니다. Event.wait는 이후 GPU 작업의 의존성을 연결하고 Event.synchronize는 CPU가 기다립니다. 모든 동기화가 장치 queue 전체를 비우거나 비동기 복사 반환이 완료를 뜻하는 것은 아닙니다.",
+      "CPU가 필요한 GPU 작업의 완료를 확인하며 기다리는 지점이다. Stream·event·device의 대상 범위와 GPU 사이의 의존성 연결은 구별한다. Event.wait는 이후 GPU 작업의 의존성을 잇고 Event.synchronize는 CPU가 기다린다. 모든 동기화가 장치 queue 전체를 비우거나 비동기 복사 반환이 완료를 뜻하는 것은 아니다.",
     canonicalHref:
       "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#source-scope",
   },
@@ -24421,7 +24421,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "First replay penalty",
     ],
     definition:
-      "Graph 재생을 요청하는 host 호출의 길이와 마지막 GPU 작업 완료까지의 지연을 구분해 측정하는 시간입니다. Host 호출이 줄어도 GPU가 바쁘면 최종 완료는 같을 수 있습니다. 첫 replay와 반복 replay, 초기 준비와 관측 범위를 나누며 보편적인 수십 μs 상수를 가정하지 않습니다.",
+      "Graph 재생을 요청하는 host 호출의 길이와 마지막 GPU 작업 완료까지의 지연을 나눠 재는 시간이다. Host 호출이 줄어도 GPU가 바쁘면 최종 완료는 같을 수 있다. 첫 replay와 반복 replay, 초기 준비와 관측 범위를 나누며 보편적인 수십 μs 상수를 가정하지 않는다.",
     canonicalHref:
       "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#graph-comparison",
   },
@@ -24432,7 +24432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUDA graph warmup",
     aliases: ["Graph Warmup", "cudagraph_num_of_warmups", "Pre-capture warmup"],
     definition:
-      "캡처 전 필요한 초기화를 실행하고 첫 재생 등의 초기 비용을 반복 실행과 구분하거나 요청 전에 치르는 사전 실행 절차입니다. 모든 실행기가 모든 크기를 언제 처음 replay하는지는 실제 구현을 확인합니다. 준비 비용을 이미 포함한 평균에 다시 더하거나 해당 측정을 현재 장치의 법칙으로 쓰지 않습니다.",
+      "캡처 전에 필요한 초기화를 실행하고, 첫 재생 등의 초기 비용을 반복 실행과 구분하거나 요청 전에 치르는 사전 실행 절차다. 모든 실행기가 모든 크기를 언제 처음 replay하는지는 실제 구현을 확인한다. 준비 비용을 이미 포함한 평균에 다시 더하거나 해당 측정을 현재 장치의 법칙으로 쓰지 않는다.",
     canonicalHref: "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#limits",
   },
   "cuda-graph-capture-failure": {
@@ -24446,7 +24446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Silent eager fallback",
     ],
     definition:
-      "캡처 단계의 오류, 실행 계약이 어긋난 잘못된 재생, 실행 조건에 따른 graph 경로 미선택을 구별해 진단하는 문제입니다. 모든 조건 미일치가 조용한 fallback은 아니며 발생 빈도도 측정하지 않았습니다. Host API와 GPU 작업·출력을 대조하고 GPU kernel 행 수를 host 제출 수와 혼동하지 않습니다.",
+      "캡처 단계의 오류, 실행 계약이 어긋난 잘못된 재생, 실행 조건에 따른 graph 경로 미선택을 구별해 진단하는 문제다. 조건이 맞지 않는다고 모두 조용한 fallback인 것은 아니며 발생 빈도도 측정하지 않았다. Host API와 GPU 작업·출력을 대조하고 GPU kernel 행 수를 host 제출 수와 혼동하지 않는다.",
     canonicalHref:
       "/cs/ai/launch-overhead-and-cpu-gpu-synchronization#replay-diagnosis",
   },
@@ -24720,7 +24720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Optimization layer",
     ],
     definition:
-      "모델·커널·런타임·시스템은 변경이 놓이는 위치를 설명하는 서로 겹칠 수 있는 분류입니다. 요청의 직렬 시간 구간과 일대일로 대응하지 않습니다. 최적화 층의 이름으로 Amdahl의 p를 정하지 않습니다. CPU 작업이 GPU와 겹치는지, 추가 작업과 품질·메모리 조건이 바뀌는지 함께 확인합니다.",
+      "모델·커널·런타임·시스템은 변경이 놓이는 자리를 설명하는, 서로 겹칠 수 있는 분류다. 요청의 직렬 시간 구간과 일대일로 대응하지 않는다. 최적화 층의 이름으로 Amdahl의 p를 정하지 않는다. CPU 작업이 GPU와 겹치는지, 추가 작업과 품질·메모리 조건이 바뀌는지 함께 확인한다.",
     canonicalHref: "/cs/ai/inference-optimization-layers#layers",
   },
   "amdahl-law-speedup-bound": {
@@ -24735,7 +24735,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "End-to-end speedup bound",
     ],
     definition:
-      "고정된 직렬 시간의 비율 p만 s배 빠르게 바뀌고 나머지와 추가 비용이 그대로일 때 전체 가속은 1/((1−p)+p/s)입니다. 0≤p<1, s>0의 고정된 직렬 모형에 한정한 유한 상한입니다. p=1이면 그 유한 상한이 없고, 겹침이나 추가 변환이 바뀌면 의존 시간표를 다시 계산합니다.",
+      "고정된 직렬 시간 가운데 비율 p만 s배 빨라지고 나머지와 추가 비용이 그대로라면 전체 가속은 1/((1−p)+p/s)다. 0≤p<1, s>0인 고정 직렬 모형에 한정한 유한 상한이다. p=1이면 그런 유한 상한이 없고, 겹침이나 추가 변환이 달라지면 의존 시간표를 다시 계산한다.",
     canonicalHref: "/cs/ai/inference-optimization-layers#amdahl",
   },
   "hardware-aware-codesign": {
@@ -24750,7 +24750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Co-design",
     ],
     definition:
-      "장치의 읽기·계산·작업 공간과 실제 실행 경로를 함께 고려해 알고리즘과 구현을 정하는 설계입니다. 다른 변경과의 상호작용을 다시 측정합니다. 읽기 하한 28 ms와 계산 하한 7 ms를 합쳐 실측 35 ms로 쓰지 않습니다. 겹치는 자원 하한은 max로 비교하며 실제 성능·품질·전송 비용은 따로 검증합니다.",
+      "장치의 읽기·계산·작업 공간과 실제 실행 경로를 함께 따져 알고리즘과 구현을 정하는 설계다. 다른 변경과의 상호작용은 다시 잰다. 읽기 하한 28 ms와 계산 하한 7 ms를 합쳐 실측 35 ms로 쓰지 않는다. 겹치는 자원 하한은 max로 견주며 실제 성능·품질·전송 비용은 따로 검증한다.",
     canonicalHref: "/cs/ai/inference-optimization-layers#interactions",
   },
   "optimization-roi": {
@@ -24764,7 +24764,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Optimization payback",
     ],
     definition:
-      "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의합니다. 편익/비용 비율 및 단순 회수 기간과 구분하고, 지연 감소를 현금 절감으로 자동 변환하지 않습니다. 20개가 한 계산을 공유하는 사례는 400 request-ms와 20 GPU-ms를 구분합니다. 정수 복사본·예약 계약·유지비·할인·성공한 업무의 분모를 확인하고 중복 편익을 더하지 않습니다.",
+      "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의한다. 편익/비용 비율, 단순 회수 기간과는 구분하며, 지연 감소를 현금 절감으로 저절로 바꾸지 않는다. 20개가 한 계산을 나눠 쓰는 사례에서는 400 request-ms와 20 GPU-ms를 구분한다. 정수 복사본·예약 계약·유지비·할인·성공한 업무의 분모를 확인하고 겹치는 편익은 더하지 않는다.",
     canonicalHref: "/cs/ai/inference-optimization-layers#roi",
   },
   "performance-regression-gate": {
@@ -24778,7 +24778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Performance regression gate",
     ],
     definition:
-      "같은 조건의 성능·품질을 비교해 사전에 정한 허용 악화와 측정 불확실성을 구분하는 검증 절차입니다. 고정된 승인 기준에 대한 누적 변화도 확인합니다. 이 구간은 평균 차이의 설명용 예이며 개별 p99의 구간이 아닙니다. 2×잡음은 보편 문턱이 아니고, 늘어난 프로파일 구간은 원인 후보이므로 대조와 되돌림으로 가설을 확인합니다.",
+      "같은 조건의 성능·품질을 견줘, 미리 정한 허용 악화와 측정 불확실성을 구분하는 검증 절차다. 고정된 승인 기준에 대한 누적 변화도 확인한다. 이 구간은 평균 차이를 설명하는 예일 뿐 개별 p99의 구간이 아니다. 2×잡음은 보편 문턱이 아니며, 늘어난 프로파일 구간은 원인 후보이므로 대조와 되돌림으로 가설을 확인한다.",
     canonicalHref: "/cs/ai/inference-optimization-layers#regression-gate",
   },
   "gpu-profiling-nsys-ncu-roles": {
@@ -25593,7 +25593,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cache representation design · MLA vs GQA",
     aliases: ["Cache Representation Design", "MLA vs GQA", "MLA versus GQA"],
     definition:
-      "기록 묶음 수를 줄이거나 그 기록을 만드는 작은 공통 표현을 저장할 수 있습니다. MLA의 선형 변환은 query/output에 흡수할 수 있으므로 매번 전체K/V복원을 요구하지 않습니다. 위치key 추가저장·실제kernel 비용은 별도입니다.",
+      "기록 묶음 수를 줄이거나, 그 기록을 만들어 내는 작은 공통 표현을 저장할 수 있다. MLA의 선형 변환은 query/output에 흡수할 수 있어 매번 전체 K/V를 복원할 필요는 없다. 위치 key의 추가 저장과 실제 kernel 비용은 별도다.",
     canonicalHref: "/cs/ai/kv-cache-fundamentals#cache-representation-design",
   },
   "kv-cache-capacity-vs-bandwidth-saving": {
@@ -25607,7 +25607,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "KV Bandwidth Saving",
     ],
     definition:
-      "저장 용량 절감과 실행 중 옮기는 전체 byte의 절감을 따로 계산합니다. 가중치 100 MB가 그대로이고 KV 전송만 100 MB에서 25 MB가 되면 전체 전송량은 200 MB에서 125 MB로 줄어 비율은 0.625입니다. 같은 유효 대역폭과 전송 지배를 가정할 때만 이를 시간비로 읽을 수 있습니다.",
+      "저장 용량 절감과 실행 중 옮기는 전체 byte의 절감은 따로 계산한다. 가중치 100 MB는 그대로이고 KV 전송만 100 MB에서 25 MB가 되면 전체 전송량은 200 MB에서 125 MB로 줄어 비율이 0.625다. 같은 유효 대역폭과 전송 지배를 가정할 때에만 이를 시간 비로 읽을 수 있다.",
     canonicalHref: "/cs/ai/kv-cache-fundamentals#capacity-bandwidth",
   },
   "system-prompt-role": {
@@ -28739,7 +28739,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Q8 · NVFP4 quantization-level VRAM tradeoff",
     aliases: ["Q8", "Q8_0"],
     definition:
-      "Q8은 8bit payload에 32개 원소당 scale 1개를 더해 평균 8.5bit/parameter, NVFP4는 4bit payload에 16개 원소당 scale 1개를 더해 평균 4.5bit/parameter가 되는, payload+scale/group이라는 같은 공식 위의 서로 다른 두 지점이며 지원 hardware 세대도 다릅니다. NVFP4 format 자체의 E2M1·block/tensor scale 정의는 floating-point quantization formats node가 정본이고, 이 node는 그 형식이 만드는 VRAM 크기 수치만 다룹니다.",
+      "Q8은 8bit payload에 32개 원소당 scale 1개를 더해 평균 8.5bit/parameter, NVFP4는 4bit payload에 16개 원소당 scale 1개를 더해 평균 4.5bit/parameter가 된다. 둘은 payload+scale/group이라는 같은 공식 위의 두 점이며 지원하는 hardware 세대도 다르다. NVFP4 format 자체의 E2M1·block/tensor scale 정의는 floating-point quantization formats node가 정본이고, 이 node는 그 형식이 만드는 VRAM 크기 수치만 다룬다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#quantization-vram-tradeoff",
   },
   "vram-budgeting-components": {
@@ -28750,7 +28750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Model residency · full-context KV · cache optimization as VRAM budget components",
     aliases: ["Model Residency", "Full Context", "Cache Optimization"],
     definition:
-      "Known floor를 채우는 세 실무 결정, 곧 weight 전체가 device에 동시에 상주해야 한다는 model residency 제약, 공식 최대 context 길이를 그대로 budgeting에 넣는 full context 가정, KV cache의 dtype을 낮춰 그 항을 줄이는 cache optimization을 묶은 구성 요소입니다.",
+      "known floor를 채우는 세 가지 실무 결정, 곧 weight 전체가 device에 함께 올라가 있어야 한다는 model residency 제약, 공식 최대 context 길이를 budgeting에 그대로 넣는 full context 가정, KV cache의 dtype을 낮춰 그 항을 줄이는 cache optimization을 묶은 구성 요소다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#vram-budgeting-components",
   },
   "multi-gpu-vram-strategies": {
@@ -28765,7 +28765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Dual-GPU Configuration",
     ],
     definition:
-      "Known floor가 device 하나의 usable capacity를 넘을 때 택하는 세 갈래 대응으로, weight를 두 GPU에 나누는 2-way 구성, 일부 layer를 CPU host memory에 두고 필요할 때만 옮기는 CPU/GPU offloading, GPU와 host가 하나의 큰 주소 공간을 공유해 문제 자체를 피하는 unified/large memory capacity입니다.",
+      "known floor가 device 하나의 usable capacity를 넘을 때 고르는 세 갈래 대응이다. weight를 두 GPU에 나누는 2-way 구성, 일부 layer를 CPU host memory에 두고 필요할 때만 옮기는 CPU/GPU offloading, GPU와 host가 하나의 큰 주소 공간을 함께 써서 문제 자체를 피하는 unified/large memory capacity다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#multi-gpu-vram-strategies",
   },
   "moe-vram-serving-tradeoff": {
@@ -28779,7 +28779,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Consumer/Workstation GPU Serving",
     ],
     definition:
-      "Decode 한 step이 다시 읽는 weight bytes가 dense는 total parameter에, MoE는 active parameter에 비례해 같은 known floor(=total 기준 residency)라도 decode bandwidth 요구가 달라지고, 이 차이가 capacity는 넉넉해도 bandwidth가 상대적으로 낮은 consumer·workstation GPU에서 어느 쪽이 유리한지를 가릅니다.",
+      "decode 한 step이 다시 읽는 weight byte가 dense는 total parameter에, MoE는 active parameter에 비례해서, known floor(=total 기준 상주)가 같아도 decode bandwidth 요구가 다르다. 이 차이가 capacity는 넉넉해도 bandwidth가 상대적으로 낮은 consumer·workstation GPU에서 어느 쪽이 유리한지를 가른다.",
     canonicalHref: "/cs/ai/model-vram-budgeting#moe-vram-serving-tradeoff",
   },
   "cuda-warp-level-synchronization": {
@@ -35774,7 +35774,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "조건부 softmax 기준 갱신",
     definition:
-      "분자와 분모의 기준을 일치시킨 채 허용된 범위에서는 기준 재조정을 생략하는 방식입니다. 고정 SoftmaxSm100 구현은 점수 차이를 2의 지수 단위로 바꿔 양의 임계값과 비교합니다. 공통 배율의 상쇄가 overflow나 항별 근사 오차까지 복구하는 것은 아닙니다.",
+      "분자와 분모의 기준을 맞춘 채, 허용된 범위에서는 기준 재조정을 건너뛰는 방식이다. 고정 SoftmaxSm100 구현은 점수 차이를 2의 지수 단위로 바꿔 양의 임계값과 비교한다. 공통 배율이 상쇄된다고 overflow나 항별 근사 오차까지 복구되는 것은 아니다.",
     canonicalHref: "/cs/ai/flash-attention-io-aware-kernel#comparison",
   },
   "independent-memory-erase-write": {
@@ -57797,7 +57797,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-vram-known-floor",
     relation: "constrains",
     reason:
-      "Shape마다 capture된 graph가 GPU memory를 점유하므로, known floor와 구분되는 physical peak의 CUDA graph 항목을 이 dispatch 패턴이 만듭니다.",
+      "shape마다 capture한 graph가 GPU memory를 차지하므로, known floor와 구별되는 physical peak의 CUDA graph 항목을 이 dispatch 방식이 만든다.",
   },
   {
     from: "generative-evaluation-boundary",
@@ -61711,28 +61711,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "grouped-query-kv-sharing",
     relation: "optimizes",
     reason:
-      "Cache에 남는 K/V head 사본 수를 줄여 token당 state와 decode memory traffic을 낮춥니다.",
+      "Cache에 남는 K/V head 사본 수를 줄여 token당 state와 decode memory traffic을 낮춘다.",
   },
   {
     from: "grouped-query-kv-sharing",
     to: "per-token-kv-byte",
     relation: "constrains",
     reason:
-      "공유 뒤 실제 KV head 수가 토큰당 저장 원소 수의 head 축을 결정합니다.",
+      "공유한 뒤의 실제 KV head 수가 토큰당 저장 원소 수의 head 축을 정한다.",
   },
   {
     from: "bit-byte",
     to: "per-token-kv-byte",
     relation: "prerequisite",
     reason:
-      "Cache dtype의 원소 크기를 byte로 바꾸어 tensor element count와 곱합니다.",
+      "Cache dtype의 원소 크기를 byte로 바꿔 tensor element count에 곱한다.",
   },
   {
     from: "per-token-kv-byte",
     to: "hybrid-layer-kv-retention",
     relation: "extends",
     reason:
-      "동일한 token당 비용 근사를 layer별 shape와 보존 token 길이의 합으로 일반화합니다.",
+      "token당 비용이 같다고 본 근사를 layer별 shape와 보존 token 길이의 합으로 일반화한다.",
   },
   {
     from: "hybrid-layer-kv-retention",
@@ -61746,35 +61746,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-pool-capacity-budget",
     relation: "constrains",
     reason:
-      "Page grouping·padding·block 회수 여부가 같은 physical KV pool에 들어가는 active state를 바꿉니다.",
+      "Page grouping·padding·block 회수 여부가 같은 physical KV pool에 들어가는 active state를 바꾼다.",
   },
   {
     from: "per-token-kv-byte",
     to: "kv-pool-capacity-budget",
     relation: "prerequisite",
     reason:
-      "Uniform full-attention 근사에서는 KV pool byte를 토큰당 byte로 나눠 capacity를 계산합니다.",
+      "Uniform full-attention 근사에서는 KV pool byte를 토큰당 byte로 나눠 capacity를 계산한다.",
   },
   {
     from: "kv-pool-capacity-budget",
     to: "context-concurrency-admission",
     relation: "constrains",
     reason:
-      "Active request 길이의 KV 합이 replica의 pool을 넘지 않도록 scheduler 상한을 정합니다.",
+      "Active request 길이의 KV 합이 replica의 pool을 넘지 않도록 scheduler 상한을 정한다.",
   },
   {
     from: "hybrid-kv-cache-allocation",
     to: "runtime-capacity-log-consistency",
     relation: "evaluates",
     reason:
-      "Hybrid cache group이 표시 token과 token-equivalent concurrency의 단위를 다르게 만들 수 있어 로그를 검산합니다.",
+      "Hybrid cache group이 표시 token과 token-equivalent concurrency의 단위를 다르게 만들 수 있어 로그를 검산한다.",
   },
   {
     from: "runtime-capacity-log-consistency",
     to: "context-concurrency-admission",
     relation: "prerequisite",
     reason:
-      "Startup log의 단위를 확인한 뒤에만 maximum concurrency를 admission 근거로 사용할 수 있습니다.",
+      "Startup log의 단위를 확인한 뒤에만 maximum concurrency를 admission 근거로 사용할 수 있다.",
   },
   {
     from: "autoregressive-decoding",
@@ -61788,7 +61788,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "speculative-draft-verify-cycle",
     relation: "prerequisite",
     reason:
-      "Accepted prefix와 correction이 정한 위치까지만 sequence의 layer state를 commit해야 합니다.",
+      "Accepted prefix와 correction이 정한 위치까지만 sequence의 layer state를 commit해야 한다.",
   },
   {
     from: "speculative-draft-verify-cycle",
@@ -61858,238 +61858,238 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-online-request-lifecycle",
     relation: "produces",
     reason:
-      "요청 하나에서 다음 토큰을 계속 생성하므로 모델을 여러 번 실행하며 출력이 이어지는 동안 상태를 유지한다.",
+      "요청 하나에서 다음 토큰을 계속 생성하므로 모델을 여러 번 실행하며, 출력이 이어지는 동안 상태를 유지한다.",
   },
   {
     from: "llm-online-request-lifecycle",
     to: "prefill-decode-execution-phase",
     relation: "produces",
     reason:
-      "요청은 prompt를 처음 처리하는 단계와 cached prefix에서 token을 늘리는 단계로 나뉩니다.",
+      "요청은 prompt를 처음 처리하는 단계와 cached prefix에서 token을 늘리는 단계로 나뉜다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "serving-latency-decomposition",
     relation: "evaluates",
     reason:
-      "Queue·prefill은 TTFT에, 반복 decode iteration은 ITL·TPOT에 주로 나타나도록 시간을 나눕니다.",
+      "Queue·prefill은 TTFT에, 반복 decode iteration은 ITL·TPOT에 주로 나타나도록 시간을 나눈다.",
   },
   {
     from: "llm-online-request-lifecycle",
     to: "iteration-level-continuous-batching",
     relation: "optimizes",
     reason:
-      "요청별 시작·완료 시점이 다른 online workload를 매 iteration에서 다시 조립합니다.",
+      "요청마다 시작·완료 시점이 다른 online workload를 매 iteration에서 다시 짠다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "serving-iteration-resource-feasibility",
     relation: "constrains",
     reason:
-      "새 batch를 구성할 때 token·sequence·KV 세 hard budget을 모두 만족해야 합니다.",
+      "새 batch를 짤 때에는 token·sequence·KV 세 hard budget을 모두 만족해야 한다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "serving-iteration-resource-feasibility",
     relation: "constrains",
     reason:
-      "새 token을 처리하면 layer별 KV state가 늘어나므로 allocator의 available block을 확인합니다.",
+      "새 token을 처리하면 layer별 KV state가 늘어나므로 allocator의 available block을 확인한다.",
   },
   {
     from: "serving-iteration-resource-feasibility",
     to: "vllm-engine-responsibility-boundary",
     relation: "produces",
     reason:
-      "Engine core가 scheduling과 KV ownership을 결정하고 executor·worker에 실행 계약을 전달합니다.",
+      "Engine core가 scheduling과 KV ownership을 정해 executor·worker에 실행 계약을 넘긴다.",
   },
   {
     from: "vllm-engine-responsibility-boundary",
     to: "model-parallel-replica-layout",
     relation: "extends",
     reason:
-      "Model executor와 worker 계층을 DP·TP·PP topology에 맞춰 여러 process와 GPU로 확장합니다.",
+      "Model executor와 worker 계층을 DP·TP·PP topology에 맞춰 여러 process와 GPU로 넓힌다.",
   },
   {
     from: "serving-latency-decomposition",
     to: "slo-serving-goodput",
     relation: "prerequisite",
     reason:
-      "TTFT·ITL·E2E threshold를 통과한 요청의 output만 유효 처리량에 포함합니다.",
+      "TTFT·ITL·E2E threshold를 통과한 요청의 output만 유효 처리량에 넣는다.",
   },
   {
     from: "model-parallel-replica-layout",
     to: "slo-serving-goodput",
     relation: "evaluates",
     reason:
-      "GPU topology 변경 뒤 raw throughput이 아니라 latency SLO를 만족한 결과로 확장 효과를 비교합니다.",
+      "GPU topology를 바꾼 뒤에는 raw throughput이 아니라 latency SLO를 만족한 결과로 확장 효과를 비교한다.",
   },
   {
     from: "llm-online-request-lifecycle",
     to: "scheduler-request-progress-gap",
     relation: "produces",
     reason:
-      "각 request의 prompt·output·speculative state에서 현재 target과 이미 계산한 token 위치를 얻습니다.",
+      "각 request의 prompt·output·speculative state에서 현재 target과 이미 계산한 token 위치를 얻는다.",
   },
   {
     from: "scheduler-request-progress-gap",
     to: "scheduler-running-waiting-order",
     relation: "constrains",
     reason:
-      "RUNNING과 WAITING 후보마다 이번 iteration에 배정할 수 있는 남은 token 수를 계산합니다.",
+      "RUNNING과 WAITING 후보마다 이번 iteration에 배정할 수 있는 남은 token 수를 계산한다.",
   },
   {
     from: "scheduler-priority-order",
     to: "scheduler-running-waiting-order",
     relation: "constrains",
     reason:
-      "FCFS·priority와 arrival-time tie-break가 candidate queue의 검토 순서를 정합니다.",
+      "FCFS·priority와 arrival-time tie-break가 candidate queue의 검토 순서를 정한다.",
   },
   {
     from: "serving-iteration-resource-feasibility",
     to: "scheduler-running-waiting-order",
     relation: "constrains",
     reason:
-      "순서가 앞선 request도 token·sequence·KV hard budget을 통과해야 실제 admission됩니다.",
+      "순서가 앞선 request도 token·sequence·KV hard budget을 통과해야 실제로 admission된다.",
   },
   {
     from: "scheduler-running-waiting-order",
     to: "scheduler-closed-loop-transition",
     relation: "produces",
     reason:
-      "선택된 request의 model output이 progress·completion·queue·cache state를 갱신합니다.",
+      "선택한 request의 model output이 progress·completion·queue·cache state를 갱신한다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "chunked-prefill-interleaving",
     relation: "optimizes",
     reason:
-      "긴 prefill을 여러 iteration으로 나누어 짧고 반복적인 decode token과 batch에 섞습니다.",
+      "긴 prefill을 여러 iteration에 나눠 짧고 반복적인 decode token과 같은 batch에 섞는다.",
   },
   {
     from: "scheduler-priority-order",
     to: "scheduler-policy-starvation",
     relation: "produces",
     reason:
-      "높은 priority traffic이 계속 도착하면 낮은 priority request의 queue age가 무한히 늘 수 있습니다.",
+      "높은 priority traffic이 계속 도착하면 낮은 priority request의 queue age가 끝없이 늘 수 있다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "kv-pressure-preemption",
     relation: "constrains",
     reason:
-      "Active request의 token state가 KV block을 계속 소유해 새 allocation이 실패할 수 있습니다.",
+      "Active request의 token state가 KV block을 계속 쥐고 있어 새 allocation이 실패할 수 있다.",
   },
   {
     from: "kv-pressure-preemption",
     to: "recomputation-preemption-cost",
     relation: "produces",
     reason:
-      "KV를 반환하고 computed state를 reset하면 재개 시 복구하지 못한 prefix를 다시 계산해야 합니다.",
+      "KV를 반환하고 computed state를 reset하면, 재개할 때 되살리지 못한 prefix를 다시 계산해야 한다.",
   },
   {
     from: "chunked-prefill-interleaving",
     to: "serving-latency-decomposition",
     relation: "evaluates",
     reason:
-      "Chunk size 변경의 효과를 prompt TTFT와 ongoing request의 ITL·TPOT에서 분리해 측정합니다.",
+      "Chunk size를 바꾼 효과를 prompt TTFT와 ongoing request의 ITL·TPOT에서 나눠 잰다.",
   },
   {
     from: "recomputation-preemption-cost",
     to: "slo-serving-goodput",
     relation: "evaluates",
     reason:
-      "반복 계산과 추가 queue 시간이 latency SLO를 통과한 유효 처리량을 얼마나 낮췄는지 비교합니다.",
+      "반복 계산과 추가 queue 시간이 latency SLO를 통과한 유효 처리량을 얼마나 낮췄는지 견준다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "paged-kv-block-allocation",
     relation: "optimizes",
     reason:
-      "Request마다 동적으로 늘어나는 layer KV state를 최대 길이 연속 예약 대신 fixed-size block으로 보관합니다.",
+      "Request마다 동적으로 늘어나는 layer KV state를 최대 길이 연속 예약 대신 fixed-size block에 보관한다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "kv-block-address-translation",
     relation: "produces",
     reason:
-      "Logical block 순서를 non-contiguous physical block에 연결하려면 request block table lookup이 필요합니다.",
+      "Logical block 순서를 non-contiguous physical block에 이으려면 request block table lookup이 필요하다.",
   },
   {
     from: "kv-block-address-translation",
     to: "pagedattention-memory-kernel-boundary",
     relation: "produces",
     reason:
-      "Memory manager가 만든 block table을 paged attention kernel이 읽어 실제 K/V tensor 위치를 찾습니다.",
+      "Memory manager가 만든 block table을 paged attention kernel이 읽어 실제 K/V tensor 위치를 찾는다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "kv-block-reference-ownership",
     relation: "constrains",
     reason:
-      "Physical block을 여러 request와 branch가 공유할 수 있어 안전한 free·overwrite에 reference tracking이 필요합니다.",
+      "Physical block을 여러 request와 branch가 공유할 수 있어서, free·overwrite가 안전하려면 reference tracking이 필요하다.",
   },
   {
     from: "kv-block-reference-ownership",
     to: "kv-free-queue-eviction",
     relation: "produces",
     reason:
-      "Reference가 0이 된 block만 allocation·cache eviction 후보 queue에 들어갈 수 있습니다.",
+      "Reference가 0이 된 block만 allocation·cache eviction 후보 queue에 들어갈 수 있다.",
   },
   {
     from: "scheduler-request-progress-gap",
     to: "kv-manager-allocation-contract",
     relation: "produces",
     reason:
-      "Scheduler가 이번 iteration에 배정한 new token과 lookahead slot을 physical block demand로 변환합니다.",
+      "Scheduler가 이번 iteration에 배정한 new token과 lookahead slot을 physical block demand로 바꾼다.",
   },
   {
     from: "kv-free-queue-eviction",
     to: "kv-manager-allocation-contract",
     relation: "constrains",
     reason:
-      "Manager는 free queue에서 필요한 block을 확보하거나 부족하면 allocation failure를 반환합니다.",
+      "Manager는 free queue에서 필요한 block을 확보하고, 모자라면 allocation failure를 돌려준다.",
   },
   {
     from: "hybrid-layer-kv-retention",
     to: "hybrid-cache-group-coordination",
     relation: "produces",
     reason:
-      "Layer마다 full·local·recurrent state 보존 범위가 달라 compatible cache spec별 manager group이 필요합니다.",
+      "Layer마다 full·local·recurrent state의 보존 범위가 달라 compatible cache spec별 manager group이 필요하다.",
   },
   {
     from: "hybrid-cache-group-coordination",
     to: "kv-manager-allocation-contract",
     relation: "constrains",
     reason:
-      "한 request의 allocation·free가 여러 cache group의 block alignment와 capacity를 함께 만족해야 합니다.",
+      "한 request의 allocation·free는 여러 cache group의 block alignment와 capacity를 함께 만족해야 한다.",
   },
   {
     from: "kv-block-reference-ownership",
     to: "chained-prefix-block-hash",
     relation: "extends",
     reason:
-      "Reference가 0이 된 block의 KV를 hash identity와 함께 남기면 이후 동일 prefix request가 다시 touch할 수 있습니다.",
+      "Reference가 0이 된 block의 KV를 hash identity와 함께 남기면 나중에 같은 prefix의 request가 다시 touch할 수 있다.",
   },
   {
     from: "chained-prefix-block-hash",
     to: "automatic-prefix-cache-scope",
     relation: "produces",
     reason:
-      "첫 block부터 연속으로 일치한 full block token만 새 request의 prefill에서 생략할 수 있습니다.",
+      "첫 block부터 연속으로 일치한 full block token만 새 request의 prefill에서 건너뛸 수 있다.",
   },
   {
     from: "automatic-prefix-cache-scope",
     to: "serving-latency-decomposition",
     relation: "evaluates",
     reason:
-      "Prefix hit는 주로 prefill·TTFT를 줄이고 output decode ITL은 직접 줄이지 않으므로 latency phase를 나눠 측정합니다.",
+      "Prefix hit는 주로 prefill·TTFT를 줄이고 output decode ITL은 직접 줄이지 않으므로 latency phase를 나눠 잰다.",
   },
   {
     from: "llm-online-request-lifecycle",
     to: "serving-end-to-end-contract",
     relation: "produces",
     reason:
-      "Ingress부터 stream completion까지 같은 request boundary에 capability·latency·cost 조건을 붙입니다.",
+      "Ingress부터 stream completion까지 같은 request boundary에 capability·latency·cost 조건을 붙인다.",
   },
   {
     from: "serving-end-to-end-contract",
@@ -62180,7 +62180,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slo-serving-goodput",
     relation: "evaluates",
     reason:
-      "운영 변경이 latency SLO를 통과한 valid output과 quality·cost guardrail을 실제로 개선했는지 승인합니다.",
+      "운영 변경이 latency SLO를 통과한 valid output과 quality·cost guardrail을 실제로 개선했는지 보고 승인한다.",
   },
   {
     from: "bit-byte",
@@ -62777,7 +62777,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "conditional-hbm-streaming-floor",
     relation: "constrains",
     reason:
-      "TP layout과 rank별 expert·weight 배치가 token step에서 각 rank가 읽는 byte 수를 정합니다.",
+      "TP layout과 rank별 expert·weight 배치가 token step에서 각 rank가 읽는 byte 수를 정한다.",
   },
   {
     from: "conditional-hbm-streaming-floor",
@@ -77443,14 +77443,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-hybrid-layer-schedule",
     relation: "prerequisite",
     reason:
-      "Token-growing attention KV를 알아야 64개 layer 중 왜 16개만 KV cache를 남기는지 계산할 수 있습니다.",
+      "Token과 함께 늘어나는 attention KV를 알아야 64개 layer 중 16개만 KV cache를 남기는 이유를 계산할 수 있다.",
   },
   {
     from: "grouped-query-kv-sharing",
     to: "qwen36-hybrid-layer-schedule",
     relation: "prerequisite",
     reason:
-      "24 Q heads와 4 KV heads를 분리해야 attention token당 64 KiB를 올바르게 셉니다.",
+      "24 Q heads와 4 KV heads를 분리해야 attention token당 64 KiB를 바르게 센다.",
   },
   {
     from: "rnn-state-transition",
@@ -77499,7 +77499,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-serving-release-gate",
     relation: "evaluates",
     reason:
-      "48 GiB에서 mixed-FP8 weight와 workspace headroom을 뺀 뒤 32K·128K·262K KV admission 가능성을 평가합니다.",
+      "48 GiB에서 mixed-FP8 weight와 workspace headroom을 뺀 뒤 32K·128K·262K KV admission 가능성을 평가한다.",
   },
   {
     from: "resident-memory-concurrency-bound",
@@ -77520,7 +77520,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-hybrid-request-state",
     relation: "constrains",
     reason:
-      "Prompt chunk마다 attention KV와 final recurrent state를 같은 request prefix에 이어 commit해야 합니다.",
+      "Prompt chunk마다 attention KV와 final recurrent state를 같은 request prefix에 이어 commit해야 한다.",
   },
   {
     from: "qwen36-hybrid-request-state",
@@ -77534,7 +77534,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen36-prefix-state-transaction",
     relation: "constrains",
     reason:
-      "각 prefill chunk가 만든 두 cache state를 이전 request generation에 이어 붙이는 boundary를 제한합니다.",
+      "각 prefill chunk가 만든 두 cache state를 이전 request generation에 이어 붙이는 boundary를 제한한다.",
   },
   {
     from: "speculative-draft-verify-cycle",
@@ -77688,35 +77688,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-weight-payload-ledger",
     relation: "prerequisite",
     reason:
-      "Parameter 원소 수를 실제 byte·GB·GiB payload로 환산하는 단위 기반을 제공합니다.",
+      "parameter 원소 수를 실제 byte·GB·GiB payload로 바꾸는 단위의 바탕을 준다.",
   },
   {
     from: "quantized-resident-memory-ledger",
     to: "model-weight-payload-ledger",
     relation: "extends",
     reason:
-      "일반 quantization resident-memory 장부를 dtype별 checkpoint payload 계산 절차로 구체화합니다.",
+      "일반적인 quantization resident-memory 장부를 dtype별 checkpoint payload 계산 절차로 구체화한다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "model-weight-payload-ledger",
     relation: "prerequisite",
     reason:
-      "Method·format·execution profile·container를 분리해야 checkpoint tensor의 실제 dtype별 weight payload를 올바르게 집계할 수 있습니다.",
+      "method·format·execution profile·container를 나눠야 checkpoint tensor의 실제 dtype별 weight payload를 올바르게 셀 수 있다.",
   },
   {
     from: "model-vram-startup-receipt",
     to: "quantized-kernel-amdahl-bound",
     relation: "evaluates",
     reason:
-      "실제 startup peak와 operator fallback trace가 capacity 절감과 end-to-end speedup을 함께 release할 근거를 제공합니다.",
+      "실제 startup peak와 operator fallback trace가 있어야 capacity 절감과 end-to-end speedup을 함께 release할 근거가 생긴다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "model-request-memory-growth-classes",
     relation: "prerequisite",
     reason:
-      "Token별 K/V가 context에 비례해 자라는 request memory 축을 제공합니다.",
+      "token별 K/V가 context에 비례해 자라는 request memory 축을 준다.",
   },
   {
     from: "lossy-recurrent-state",
@@ -77730,70 +77730,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-vram-known-floor",
     relation: "produces",
     reason:
-      "Dtype별 weight payload가 request가 없어도 resident하는 known floor의 첫 항이 됩니다.",
+      "dtype별 weight payload가 request가 없어도 올라가 있는 known floor의 첫 항이 된다.",
   },
   {
     from: "model-request-memory-growth-classes",
     to: "model-vram-known-floor",
     relation: "produces",
     reason:
-      "Context와 concurrency에 맞춘 KV·recurrent state 합계가 known floor의 요청별 항을 제공합니다.",
+      "context와 동시성에 맞춘 KV·recurrent state의 합이 known floor의 요청별 항이 된다.",
   },
   {
     from: "moe-total-active-parameter-ledger",
     to: "moe-residency-active-path-boundary",
     relation: "prerequisite",
     reason:
-      "Total·routed·shared·top-k active parameter 장부를 알아야 전체 checkpoint residency와 token당 선택 path를 분리할 수 있다.",
+      "total·routed·shared·top-k active parameter 장부를 알아야 전체 checkpoint 상주와 token당 뽑힌 path를 나눌 수 있다.",
   },
   {
     from: "model-weight-payload-ledger",
     to: "moe-residency-active-path-boundary",
     relation: "prerequisite",
     reason:
-      "Inactive expert를 포함한 exact checkpoint bytes가 MoE model fit과 device placement의 capacity 장부를 제공합니다.",
+      "쓰지 않는 expert까지 넣은 정확한 checkpoint byte가 MoE의 model 적합성과 device 배치의 capacity 장부가 된다.",
   },
   {
     from: "model-request-memory-growth-classes",
     to: "moe-residency-active-path-boundary",
     relation: "constrains",
     reason:
-      "Active parameter가 작아도 long-context KV·recurrent state·workspace는 별도 성장축으로 남아 prefill·decode profile을 제한합니다.",
+      "active parameter가 작아도 긴 context의 KV·recurrent state·workspace는 별도 성장축으로 남아 prefill·decode profile을 제한한다.",
   },
   {
     from: "moe-residency-active-path-boundary",
     to: "model-vram-startup-receipt",
     relation: "prerequisite",
     reason:
-      "Total residency·active path·request runtime을 분리한 뒤 per-rank peak와 prefill/decode/MTP stage timing을 같은 deployment generation에 기록합니다.",
+      "total 상주·active path·request runtime을 나눈 뒤 rank별 peak와 prefill/decode/MTP stage timing을 같은 deployment generation에 적는다.",
   },
   {
     from: "kv-pool-capacity-budget",
     to: "model-vram-known-floor",
     relation: "extends",
     reason:
-      "KV pool 하나의 capacity 계산을 weights·fixed state를 포함한 전체 model admission 하한으로 확장합니다.",
+      "KV pool 하나의 capacity 계산을 weights·고정 state까지 넣은 model 전체의 적재 하한으로 넓힌다.",
   },
   {
     from: "model-vram-known-floor",
     to: "model-vram-startup-receipt",
     relation: "prerequisite",
     reason:
-      "Shape로 계산한 하한과 실제 reserved·peak의 차이를 기록해야 runtime overhead를 재현할 수 있습니다.",
+      "shape로 계산한 하한과 실제 reserved·peak의 차이를 적어야 runtime overhead를 재현할 수 있다.",
   },
   {
     from: "resident-memory-concurrency-bound",
     to: "model-vram-startup-receipt",
     relation: "evaluates",
     reason:
-      "실제 request 길이·동시성 분포에서 device capacity를 넘지 않는지 startup receipt로 검증합니다.",
+      "실제 request 길이·동시성 분포에서 device capacity를 넘지 않는지 startup receipt로 확인한다.",
   },
   {
     from: "model-vram-startup-receipt",
     to: "qwen36-serving-release-gate",
     relation: "prerequisite",
     reason:
-      "범용 weight·cache·workspace receipt를 Qwen3.6의 hybrid architecture와 48 GiB 적용 조건에 사용합니다.",
+      "범용 weight·cache·workspace 기록을 Qwen3.6의 hybrid architecture와 48 GiB 적용 조건에 쓴다.",
   },
   {
     from: "representation-objective-bias",
@@ -78194,167 +78194,167 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-materialization",
     relation: "produces",
     reason:
-      "표준 구현이 QKᵀ 와 softmax 를 별도 kernel 로 돌리면 N×N 중간 행렬이 HBM 에 실체화된다.",
+      "표준 구현이 QKᵀ와 softmax를 별도 kernel로 돌리면 N×N 중간 행렬이 HBM에 실체화된다.",
   },
   {
     from: "attention-materialization",
     to: "io-aware-attention",
     relation: "prerequisite",
     reason:
-      "N×N 왕복이 병목임을 알아야 FLOPs 대신 HBM 접근을 세는 비용 모델이 필요한 이유가 보입니다.",
+      "N×N 왕복이 병목인 것을 알아야 FLOPs 대신 HBM 접근을 세는 비용 모델이 왜 필요한지 보인다.",
   },
   {
     from: "cuda-gemm-tile-reuse-budget",
     to: "attention-tiling",
     relation: "prerequisite",
     reason:
-      "GEMM 에서 shared-memory tile 을 재사용해 global 접근을 줄이는 원리를 attention 의 두 matmul 과 softmax 에 확장합니다.",
+      "GEMM에서 shared-memory tile을 재사용해 global 접근을 줄이던 원리를 attention의 두 matmul과 softmax로 넓힌다.",
   },
   {
     from: "softmax-max-shift-invariance",
     to: "online-softmax",
     relation: "prerequisite",
     reason:
-      "기준점을 옮겨도 softmax 가 같다는 성질이 있어야 이전 지수합에 계수 하나만 곱하는 보정이 정당화된다.",
+      "기준점을 옮겨도 softmax가 같다는 성질이 있어야 이전 지수합에 계수 하나만 곱하는 보정이 정당하다.",
   },
   {
     from: "online-softmax",
     to: "attention-tiling",
     relation: "prerequisite",
     reason:
-      "Tile 별 부분 softmax 를 정확히 합칠 수 있어야 행을 조각내 계산하는 tiling 이 exact 하게 성립합니다.",
+      "Tile별 부분 softmax를 정확히 합칠 수 있어야 행을 조각내 계산하는 tiling이 exact하게 성립한다.",
   },
   {
     from: "io-aware-attention",
     to: "flash-attention",
     relation: "prerequisite",
     reason:
-      "FlashAttention 은 HBM 접근을 비용으로 삼는 IO-aware 설계 기준을 attention kernel 로 구현한 결과입니다.",
+      "FlashAttention은 HBM 접근을 비용으로 삼는 IO-aware 설계 기준을 attention kernel로 구현한 결과다.",
   },
   {
     from: "attention-tiling",
     to: "flash-attention",
     relation: "produces",
     reason:
-      "Q/K/V block tiling 과 running state 를 on-chip 에 두는 loop 가 FlashAttention forward kernel 의 몸통입니다.",
+      "Q/K/V block tiling과 running state를 on-chip에 두는 loop가 FlashAttention forward kernel의 몸통이다.",
   },
   {
     from: "autodiff-save-recompute-boundary",
     to: "attention-recompute-vs-store",
     relation: "extends",
     reason:
-      "Layer 단위 save–recompute 판단을 kernel 안 tile 단위와 logsumexp 통계량 저장으로 특수화한다.",
+      "Layer 단위의 save–recompute 판단을 kernel 안의 tile 단위와 logsumexp 통계량 저장으로 특수화한다.",
   },
   {
     from: "attention-recompute-vs-store",
     to: "flash-attention",
     relation: "constrains",
     reason:
-      "P 를 저장하지 않는 선택이 FlashAttention backward 의 추가 FLOPs 와 N 크기 activation 을 함께 결정합니다.",
+      "P를 저장하지 않는 선택 하나가 FlashAttention backward의 추가 FLOPs와 N 크기 activation을 함께 정한다.",
   },
   {
     from: "flash-attention",
     to: "pagedattention-memory-kernel-boundary",
     relation: "extends",
     reason:
-      "PagedAttention kernel 은 같은 online softmax 를 page 단위로 흩어진 KV block table 위에서 수행합니다.",
+      "PagedAttention kernel 은 같은 online softmax 를 page 단위로 흩어진 KV block table 위에서 수행한다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "flash-attention",
     relation: "constrains",
     reason:
-      "Decode 에서는 query 가 한 행뿐이라 Q tiling 이 무의미해지고 K/V 축 분할이 필요한 다른 kernel 모양이 됩니다.",
+      "Decode에서는 query가 한 행뿐이라 Q tiling이 뜻을 잃고, K/V 축을 나눠야 하는 다른 kernel 모양이 된다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "scheduling-step",
     relation: "prerequisite",
     reason:
-      "Iteration 마다 batch 를 다시 고른다는 원리가 있어야 그 iteration 안의 결정 단위를 해부할 수 있습니다.",
+      "Iteration마다 batch를 다시 고른다는 원리를 알아야 그 iteration 안의 결정 단위를 뜯어볼 수 있다.",
   },
   {
     from: "scheduler-running-set",
     to: "scheduling-step",
     relation: "prerequisite",
     reason:
-      "Step 의 입력이 running·waiting 두 집합이므로 집합 정의가 먼저 필요합니다.",
+      "Step의 입력이 running과 waiting 두 집합이라서 집합의 정의가 먼저 필요하다.",
   },
   {
     from: "sequence-group",
     to: "step-token-sequence-budget",
     relation: "constrains",
     reason:
-      "Sequence budget 은 request 가 아니라 sequence 수를 세므로 group 의 크기가 상한 소모량을 정합니다.",
+      "Sequence budget은 request가 아니라 sequence 수를 세기 때문에 group의 크기가 상한을 얼마나 쓰는지 정한다.",
   },
   {
     from: "scheduler-request-progress-gap",
     to: "token-level-scheduling",
     relation: "prerequisite",
     reason:
-      "target−computed 의 token 차이가 있어야 request 대신 token 을 배정할 수 있습니다.",
+      "target−computed의 token 차이가 있어야 request 대신 token을 배정할 수 있다.",
   },
   {
     from: "token-level-scheduling",
     to: "step-token-sequence-budget",
     relation: "prerequisite",
     reason:
-      "Token 단위 배정이 있어야 하나의 token 잔액을 running 과 waiting 이 순서대로 나눌 수 있습니다.",
+      "Token 단위로 배정해야 token 잔액 하나를 running과 waiting이 차례로 나눠 쓸 수 있다.",
   },
   {
     from: "step-token-sequence-budget",
     to: "continuous-request-admission",
     relation: "constrains",
     reason:
-      "Waiting admission 은 token 잔액과 sequence 자리 둘 다 남아 있을 때만 계속됩니다.",
+      "Waiting admission은 token 잔액과 sequence 자리가 둘 다 남아 있을 때만 이어진다.",
   },
   {
     from: "serving-iteration-resource-feasibility",
     to: "continuous-request-admission",
     relation: "constrains",
     reason:
-      "Token·sequence·KV 세 hard constraint 를 모두 통과한 request 만 running 으로 올라갑니다.",
+      "Token·sequence·KV의 hard constraint 세 가지를 모두 통과한 request만 running에 올라간다.",
   },
   {
     from: "kv-pressure-preemption",
     to: "continuous-request-admission",
     relation: "constrains",
     reason:
-      "Preemption 이 일어난 step 은 waiting admission 을 통째로 건너뜁니다.",
+      "Preemption이 일어난 step은 waiting admission을 통째로 건너뛴다.",
   },
   {
     from: "chunked-prefill-interleaving",
     to: "chunked-prefill-chunking-rule",
     relation: "extends",
     reason:
-      "Chunk 를 decode 와 섞는다는 원리를 chunk 크기를 잔액과 threshold 로 정하는 구체 규칙으로 확장합니다.",
+      "Chunk를 decode와 섞는다는 원리를, chunk 크기를 잔액과 threshold로 정하는 구체적인 규칙으로 넓힌다.",
   },
   {
     from: "chunked-prefill-chunking-rule",
     to: "dynamic-batch-composition",
     relation: "produces",
     reason:
-      "잔액 크기의 chunk 가 decode 뒤에 붙으면서 step 마다 다른 mixed batch 가 만들어집니다.",
+      "잔액 크기의 chunk가 decode 뒤에 붙으면서 step마다 다른 mixed batch가 만들어진다.",
   },
   {
     from: "scheduling-step",
     to: "dynamic-batch-composition",
     relation: "produces",
-    reason: "한 step 의 출력이 그 forward 의 batch 모양과 token 수를 정합니다.",
+    reason: "Step의 출력이 그 forward의 batch 모양과 token 수를 정한다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "dynamic-batch-composition",
     relation: "prerequisite",
     reason:
-      "Decode 가 memory-bound, prefill 이 compute-bound 라는 차이가 mixed batch 의 이득과 비용을 설명합니다.",
+      "Decode는 memory-bound이고 prefill은 compute-bound라는 차이로 mixed batch의 이득과 비용이 설명된다.",
   },
   {
     from: "dynamic-batch-composition",
     to: "cuda-graph-batch-shape-dispatch",
     relation: "constrains",
     reason:
-      "Step 마다 흔들리는 batch 모양을 graph capture 가 받아 내야 하므로 shape dispatch 의 설계 조건이 됩니다.",
+      "Step마다 흔들리는 batch 모양을 graph capture가 받아 내야 하니, 이는 shape dispatch의 설계 조건이 된다.",
   },
   {
     from: "speculation-length",
@@ -78454,193 +78454,193 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "request-memory-footprint",
     relation: "prerequisite",
     reason:
-      "Token당 KV byte에 block 올림과 생성 상한을 더해야 요청 footprint가 됩니다.",
+      "Token당 KV byte에 block 올림과 생성 상한을 더해야 요청 footprint가 된다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "request-memory-footprint",
     relation: "prerequisite",
     reason:
-      "Block 단위 할당이 있어야 prefill 몫과 최종 상한을 두 층으로 나눌 수 있습니다.",
+      "Block 단위 할당이 있어야 prefill 몫과 최종 상한을 두 층으로 나눌 수 있다.",
   },
   {
     from: "request-memory-footprint",
     to: "memory-admission-control",
     relation: "prerequisite",
-    reason: "Admission 부등식의 좌변은 요청의 prefill block 수입니다.",
+    reason: "Admission 부등식의 좌변은 요청의 prefill block 수다.",
   },
   {
     from: "memory-watermark",
     to: "memory-admission-control",
     relation: "constrains",
     reason:
-      "Watermark가 admission 뒤 남아야 하는 free block의 하한을 정합니다.",
+      "Watermark는 admission 뒤에 남아야 하는 free block의 하한을 정한다.",
   },
   {
     from: "memory-admission-control",
     to: "request-admission-control",
     relation: "constrains",
     reason:
-      "Memory 관문은 sequence 수·token 예산 관문과 함께 요청 admission을 막는 세 조건 중 하나입니다.",
+      "Memory 관문은 sequence 수·token 예산 관문과 함께 요청 admission을 막는 세 조건 가운데 하나다.",
   },
   {
     from: "scheduler-running-waiting-order",
     to: "request-admission-control",
     relation: "prerequisite",
     reason:
-      "실행 중 요청의 배정을 먼저 끝낸 뒤 남은 예산으로 대기 요청을 admission합니다.",
+      "실행 중인 요청의 배정을 먼저 끝낸 뒤 남은 예산으로 대기 요청을 admission한다.",
   },
   {
     from: "context-concurrency-admission",
     to: "request-admission-control",
     relation: "constrains",
     reason:
-      "배포 용량 계산이 정한 동시 요청 상한이 step 단위 admission의 sequence 수 관문이 됩니다.",
+      "배포 용량 계산이 정한 동시 요청 상한은 step 단위 admission의 sequence 수 관문이 된다.",
   },
   {
     from: "memory-watermark",
     to: "memory-pressure",
     relation: "constrains",
     reason:
-      "Watermark가 실행 중 요청의 성장분을 예약해 pressure 진입을 늦추지만 막지는 못합니다.",
+      "Watermark는 실행 중인 요청의 성장분을 예약해 pressure 진입을 늦추지만 막지는 못한다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "memory-pressure",
     relation: "produces",
     reason:
-      "Step마다 실행 중 요청이 자라므로 free block이 수요 아래로 내려가는 순간이 생깁니다.",
+      "Step마다 실행 중인 요청이 자라므로, free block이 수요 아래로 내려가는 순간이 생긴다.",
   },
   {
     from: "memory-pressure",
     to: "kv-pressure-preemption",
     relation: "produces",
     reason:
-      "Pressure에서 victim을 골라 block을 회수하는 것이 preemption 경로입니다.",
+      "Pressure에서 victim을 골라 block을 회수하는 것이 preemption 경로다.",
   },
   {
     from: "kv-pressure-preemption",
     to: "recompute-preemption",
     relation: "extends",
     reason:
-      "Victim의 KV를 버리고 재개 시 다시 계산하는 구체적 처리 방식입니다.",
+      "Victim의 KV를 버리고 재개할 때 다시 계산하는 구체적인 처리 방식이다.",
   },
   {
     from: "kv-pressure-preemption",
     to: "swap-preemption",
     relation: "extends",
-    reason: "Victim의 KV를 CPU로 옮겼다가 되가져오는 구체적 처리 방식입니다.",
+    reason: "Victim의 KV를 CPU로 옮겼다가 다시 가져오는 구체적인 처리 방식이다.",
   },
   {
     from: "recompute-preemption",
     to: "swap-preemption",
     relation: "contrasts",
     reason:
-      "GPU 연산과 PCIe 대역폭 중 무엇을 소비하는지, block 크기에 따라 어느 쪽이 유리한지가 갈립니다.",
+      "GPU 연산과 PCIe 대역폭 가운데 무엇을 소비하는지, block 크기에 따라 어느 쪽이 유리한지가 갈린다.",
   },
   {
     from: "recompute-preemption",
     to: "recomputation-preemption-cost",
     relation: "produces",
     reason:
-      "재개 시 prefix cache로 복구하지 못한 token의 반복 prefill이 이 비용입니다.",
+      "재개할 때 prefix cache로 되살리지 못한 token을 다시 prefill하는 것이 이 비용이다.",
   },
   {
     from: "model-request-memory-growth-classes",
     to: "fixed-recurrent-state-allocation",
     relation: "prerequisite",
     reason:
-      "Token 비례 KV와 요청당 고정 state의 성장축 구분이 고정 항 할당의 전제입니다.",
+      "Token 비례 KV와 요청당 고정 state의 성장축을 구분해야 고정 항을 할당할 수 있다.",
   },
   {
     from: "hybrid-cache-group-coordination",
     to: "fixed-recurrent-state-allocation",
     relation: "prerequisite",
     reason:
-      "Recurrent state를 KV와 같은 pool의 block으로 환산하려면 cache group의 page 정렬이 필요합니다.",
+      "Recurrent state 를 KV 와 같은 pool 의 block 으로 환산하려면 cache group 의 page 정렬이 필요하다.",
   },
   {
     from: "fixed-recurrent-state-allocation",
     to: "memory-admission-control",
     relation: "constrains",
-    reason: "고정 state block이 admission 부등식의 필요 block에 더해집니다.",
+    reason: "고정 state block은 admission 부등식의 필요 block에 더해진다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "kv-internal-fragmentation",
     relation: "prerequisite",
     reason:
-      "길이를 모르는 채 늘어나는 KV state가 있어야 예약과 실제 길이의 차이라는 낭비가 정의됩니다.",
+      "길이를 모른 채 늘어나는 KV state 가 있어야 예약과 실제 길이의 차이라는 낭비가 정의된다.",
   },
   {
     from: "kv-internal-fragmentation",
     to: "paged-kv-block-allocation",
     relation: "constrains",
     reason:
-      "Block size B가 마지막 block의 빈 slot 상한을 정하므로 paging도 내부 낭비를 0으로 만들지 못합니다.",
+      "Block size B 가 마지막 block 의 빈 slot 상한을 정하므로 paging 도 내부 낭비를 0 으로 만들지 못한다.",
   },
   {
     from: "kv-internal-fragmentation",
     to: "kv-external-fragmentation",
     relation: "contrasts",
     reason:
-      "내부는 배정된 공간 안의 낭비, 외부는 배정되지 않은 free 조각이 쓸모없어지는 낭비입니다.",
+      "내부는 배정된 공간 안의 낭비, 외부는 배정되지 않은 free 조각이 쓸모없어지는 낭비다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "kv-external-fragmentation",
     relation: "optimizes",
     reason:
-      "같은 크기의 block을 어느 logical 자리에나 붙일 수 있어 free block 수만이 admission 조건이 됩니다.",
+      "같은 크기의 block 은 어느 logical 자리에나 붙일 수 있어서 free block 수만이 admission 조건이 된다.",
   },
   {
     from: "kv-block-address-translation",
     to: "kv-external-fragmentation",
     relation: "prerequisite",
     reason:
-      "Block table이 logical 순서를 보존하기 때문에 흩어진 free block을 그대로 쓸 수 있습니다.",
+      "Block table 이 logical 순서를 보존하므로 흩어진 free block 을 그대로 쓸 수 있다.",
   },
   {
     from: "kv-block-reference-ownership",
     to: "kv-block-allocator",
     relation: "prerequisite",
     reason:
-      "Allocate가 ref를 1로, free가 ref를 내려 0일 때만 반환하는 규칙은 reference ownership 불변식에서 나옵니다.",
+      "Allocate 가 ref 를 1 로, free 가 ref 를 내려 0 일 때만 반환하는 규칙은 reference ownership 불변식에서 나온다.",
   },
   {
     from: "kv-free-queue-eviction",
     to: "kv-block-allocator",
     relation: "constrains",
     reason:
-      "Allocator가 꺼내는 순서와 되돌리는 순서는 free queue의 LRU eviction order를 따릅니다.",
+      "Allocator 가 꺼내는 순서와 되돌리는 순서는 free queue 의 LRU eviction order 를 따른다.",
   },
   {
     from: "kv-block-allocator",
     to: "kv-manager-allocation-contract",
     relation: "produces",
     reason:
-      "KVCacheManager가 계산한 block demand를 실제 block id 또는 실패로 바꾸는 하위 부품입니다.",
+      "KVCacheManager 가 계산한 block demand 를 실제 block id 또는 실패로 바꾸는 하위 부품이다.",
   },
   {
     from: "kv-block-allocator",
     to: "kv-sequence-fork-copy-on-write",
     relation: "prerequisite",
     reason:
-      "Copy-on-write는 allocate로 새 block을 받고 free로 옛 block의 ref를 내리는 두 연산 위에서 동작합니다.",
+      "Copy-on-write 는 allocate 로 새 block 을 받고 free 로 옛 block 의 ref 를 내리는 두 연산 위에서 동작한다.",
   },
   {
     from: "kv-block-reference-ownership",
     to: "kv-sequence-fork-copy-on-write",
     relation: "prerequisite",
     reason:
-      "쓰기 직전 ref>1 판정이 copy-on-write의 분기 조건이며 ref가 공유 branch 수를 정확히 반영해야 합니다.",
+      "쓰기 직전의 ref>1 판정이 copy-on-write 의 분기 조건이며, ref 가 공유 branch 수를 정확히 반영해야 한다.",
   },
   {
     from: "kv-sequence-fork-copy-on-write",
     to: "paged-kv-block-allocation",
     relation: "extends",
     reason:
-      "Block table indirection이 있어야 table 복사만으로 prompt KV를 공유할 수 있습니다.",
+      "Block table indirection 이 있어야 table 복사만으로 prompt KV 를 공유할 수 있다.",
   },
   {
     from: "beam-search",
@@ -78654,174 +78654,174 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "beam-branch-kv-sharing",
     relation: "prerequisite",
     reason:
-      "Beam candidate의 분기와 공유 block 쓰기는 fork와 copy-on-write의 반복 적용입니다.",
+      "Beam candidate 의 분기와 공유 block 쓰기는 fork 와 copy-on-write 를 되풀이해 적용한 것이다.",
   },
   {
     from: "beam-branch-kv-sharing",
     to: "kv-free-queue-eviction",
     relation: "produces",
     reason:
-      "버려진 candidate만 참조하던 block이 ref 0으로 free queue에 되돌아가는 경로를 만듭니다.",
+      "버린 candidate 만 참조하던 block 이 ref 0 으로 free queue 에 돌아가는 경로를 만든다.",
   },
   {
     from: "chained-prefix-block-hash",
     to: "kv-prefix-block-sharing",
     relation: "prerequisite",
     reason:
-      "낯선 request 사이의 공유는 parent-aware full-block hash가 일치할 때만 찾을 수 있습니다.",
+      "낯선 request 사이의 공유는 parent-aware full-block hash 가 일치할 때만 찾을 수 있다.",
   },
   {
     from: "kv-block-reference-ownership",
     to: "kv-prefix-block-sharing",
     relation: "prerequisite",
     reason:
-      "공유 block의 ref가 동시 request 수만큼 올라가야 어느 request가 끝나도 다른 request의 KV가 보존됩니다.",
+      "공유 block 의 ref 가 동시 request 수만큼 올라가야 어느 request 가 끝나도 다른 request 의 KV 가 남는다.",
   },
   {
     from: "kv-prefix-block-sharing",
     to: "kv-sequence-fork-copy-on-write",
     relation: "contrasts",
     reason:
-      "Hash 기반 공유는 full block만 공유하고 쓰기가 없어 CoW가 필요 없지만 fork는 partial block까지 CoW로 공유합니다.",
+      "Hash 기반 공유는 full block 만 공유하고 쓰기가 없어 CoW 가 필요 없지만, fork 는 partial block 까지 CoW 로 공유한다.",
   },
   {
     from: "automatic-prefix-cache-scope",
     to: "prefix-cache-hit-rate",
     relation: "prerequisite",
     reason:
-      "연속 full-block hit만 hit token으로 세는 정의가 hit rate의 분자를 정합니다.",
+      "연속 full-block hit 만 hit token 으로 세는 정의가 hit rate 의 분자를 정한다.",
   },
   {
     from: "prefix-cache-hit-rate",
     to: "kv-prefix-block-sharing",
     relation: "evaluates",
     reason:
-      "Token hit rate가 prefill 절감과 공유 block 수에 비례하는 운영 지표입니다.",
+      "Token hit rate 는 prefill 절감과 공유 block 수에 비례하는 운영 지표다.",
   },
   {
     from: "prefix-cache-locality",
     to: "prefix-cache-hit-rate",
     relation: "constrains",
     reason:
-      "Replica 분산과 eviction이 논리적 반복률과 측정된 hit rate 사이의 차이를 만듭니다.",
+      "Replica 분산과 eviction 이 논리적 반복률과 측정된 hit rate 의 차이를 만든다.",
   },
   {
     from: "kv-free-queue-eviction",
     to: "prefix-cache-locality",
     relation: "prerequisite",
     reason:
-      "LRU free queue의 head 도달이 시간 축 locality가 깨지는 mechanism입니다.",
+      "LRU free queue 의 head 도달이 시간 축 locality 가 깨지는 mechanism 이다.",
   },
   {
     from: "vllm-engine-responsibility-boundary",
     to: "inference-runtime-process-anatomy",
     relation: "prerequisite",
     reason:
-      "vLLM 의 frontend·engine core·executor·worker 책임 경계를 기동 전 process 해부로 일반화합니다.",
+      "vLLM 의 frontend·engine core·executor·worker 책임 경계를 기동 전 process 해부로 일반화한다.",
   },
   {
     from: "inference-runtime-process-anatomy",
     to: "model-weight-loading-sharding",
     relation: "produces",
     reason:
-      "worker process 가 생성돼야 각 rank 가 자기 shard 를 읽는 loading 이 시작됩니다.",
+      "worker process 가 생성돼야 각 rank 가 자기 shard 를 읽는 loading 이 시작된다.",
   },
   {
     from: "model-parallel-replica-layout",
     to: "model-weight-loading-sharding",
     relation: "constrains",
     reason:
-      "TP·PP layout 이 어느 tensor 를 어느 축으로 잘라 어느 GPU 에 둘지 결정합니다.",
+      "TP·PP layout 이 어느 tensor 를 어느 축으로 잘라 어느 GPU 에 둘지 정한다.",
   },
   {
     from: "model-weight-payload-ledger",
     to: "model-weight-loading-sharding",
     relation: "prerequisite",
     reason:
-      "checkpoint 의 dtype 별 byte 합이 loading 시간과 GPU 당 weight 구역의 크기를 정합니다.",
+      "checkpoint 의 dtype 별 byte 합이 loading 시간과 GPU 당 weight 구역의 크기를 정한다.",
   },
   {
     from: "runtime-memory-pool-arena",
     to: "static-memory-planning",
     relation: "prerequisite",
     reason:
-      "pool 을 미리 잡는 allocator 위에서만 KV pool 을 기동 시점에 고정하는 계획이 성립합니다.",
+      "pool 을 미리 잡는 allocator 위에서만 KV pool 을 기동 시점에 고정하는 계획이 성립한다.",
   },
   {
     from: "workspace-memory",
     to: "static-memory-planning",
     relation: "constrains",
     reason:
-      "profile run 이 잰 workspace·activation peak 가 KV pool 에서 빼야 할 예약분을 정합니다.",
+      "profile run 이 잰 workspace·activation peak 가 KV pool 에서 빼야 할 예약분을 정한다.",
   },
   {
     from: "model-request-memory-growth-classes",
     to: "static-memory-planning",
     relation: "prerequisite",
     reason:
-      "KV·recurrent state·activation 의 서로 다른 성장축을 알아야 어느 것을 static 으로 고정할지 정합니다.",
+      "KV·recurrent state·activation 의 서로 다른 성장축을 알아야 어느 것을 static 으로 고정할지 정할 수 있다.",
   },
   {
     from: "static-memory-planning",
     to: "kv-pool-capacity-budget",
     relation: "produces",
     reason:
-      "utilization 예산에서 weight·peak·graph 를 뺀 나머지가 KV pool 예산의 입력입니다.",
+      "utilization 예산에서 weight·peak·graph 를 뺀 나머지가 KV pool 예산의 입력이다.",
   },
   {
     from: "static-memory-planning",
     to: "paged-kv-block-allocation",
     relation: "constrains",
     reason:
-      "확정된 KV pool byte 가 block allocator 가 나눠 줄 수 있는 총 block 수를 정합니다.",
+      "확정된 KV pool byte 가 block allocator 가 나눠 줄 수 있는 총 block 수를 정한다.",
   },
   {
     from: "model-vram-known-floor",
     to: "static-memory-planning",
     relation: "contrasts",
     reason:
-      "known floor 는 shape 로 계산한 하한이고 static plan 은 profile 로 잰 peak 까지 넣은 실제 확정값입니다.",
+      "known floor 는 shape 로 계산한 하한이고, static plan 은 profile 로 잰 peak 까지 넣은 실제 확정값이다.",
   },
   {
     from: "runtime-warmup-cold-start",
     to: "cuda-graph-capture-replay",
     relation: "produces",
     reason:
-      "warmup 단계가 capture size 마다 dummy run 을 돌려 CUDA graph 를 기록합니다.",
+      "warmup 단계가 capture size 마다 dummy run 을 돌려 CUDA graph 를 기록한다.",
   },
   {
     from: "cuda-graph-static-address-constraint",
     to: "runtime-warmup-cold-start",
     relation: "constrains",
     reason:
-      "KV pool 주소가 확정된 뒤에만 graph capture 를 할 수 있어 warmup 이 기동의 마지막에 놓입니다.",
+      "KV pool 주소가 확정된 뒤에만 graph capture 를 할 수 있어 warmup 이 기동의 마지막에 놓인다.",
   },
   {
     from: "model-weight-loading-sharding",
     to: "runtime-warmup-cold-start",
     relation: "constrains",
-    reason: "weight 전송 시간이 cold start 의 첫 지배 항입니다.",
+    reason: "weight 전송 시간이 cold start 의 첫 지배 항이다.",
   },
   {
     from: "lazy-eager-initialization",
     to: "runtime-warmup-cold-start",
     relation: "optimizes",
     reason:
-      "eager·lazy 선택이 cold start 길이와 초기 요청 latency 의 trade-off 를 정합니다.",
+      "eager·lazy 선택이 cold start 길이와 초기 요청 latency 의 trade-off 를 정한다.",
   },
   {
     from: "runtime-backend-compat-layer",
     to: "inference-runtime-process-anatomy",
     relation: "constrains",
     reason:
-      "backend 마다 worker 와 model runner 구현이 다르므로 process 해부의 가장 안쪽 층을 결정합니다.",
+      "backend 마다 worker 와 model runner 구현이 다르므로, process 해부의 가장 안쪽 층을 결정한다.",
   },
   {
     from: "runtime-backend-compat-layer",
     to: "static-memory-planning",
     relation: "constrains",
     reason:
-      "backend 마다 profile 방식과 KV pool 위치가 달라 한 backend 의 memory plan 을 다른 backend 로 옮길 수 없습니다.",
+      "backend 마다 profile 방식과 KV pool 위치가 달라 한 backend 의 memory plan 을 다른 backend 로 옮길 수 없다.",
   },
   {
     from: "prefill-decode-execution-phase",
@@ -78860,7 +78860,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "end-to-end-request-latency",
     relation: "prerequisite",
     reason:
-      "어느 timestamp에서 TTFT와 ITL을 자르는지 정한 뒤에야 E2E 분해가 정의된다.",
+      "어느 timestamp에서 TTFT와 ITL을 자를지 정해야 E2E 분해가 정의된다.",
   },
   {
     from: "iteration-level-continuous-batching",
@@ -78895,7 +78895,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slo-serving-goodput",
     relation: "constrains",
     reason:
-      "Latency 조건 아래의 throughput만 세는 goodput은 이 상충을 닫는 표기다.",
+      "Latency 조건 아래의 throughput만 세는 goodput이 이 상충을 닫는 표기다.",
   },
   {
     from: "latency-percentile-distribution",
@@ -78935,140 +78935,140 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "serving-latency-slo",
     to: "slo-serving-goodput",
     relation: "prerequisite",
-    reason: "Goodput이 세는 조건이 곧 SLO의 percentile·임계값이다.",
+    reason: "Goodput이 세는 조건이 바로 SLO의 percentile·임계값이다.",
   },
   {
     from: "roofline-arithmetic-intensity",
     to: "prefill-compute-bound-regime",
     relation: "prerequisite",
     reason:
-      "Intensity 와 ridge point 를 알아야 prefill 이 compute roof 에 닿는다는 판단을 할 수 있습니다.",
+      "Intensity 와 ridge point 를 알아야 prefill 이 compute roof 에 닿는다고 판단할 수 있다.",
   },
   {
     from: "roofline-arithmetic-intensity",
     to: "decode-memory-bound-regime",
     relation: "prerequisite",
     reason:
-      "Intensity 가 ridge 아래이면 bandwidth 가 시간을 정한다는 roofline 규칙이 decode 판단의 근거입니다.",
+      "Intensity 가 ridge 아래면 bandwidth 가 시간을 정한다는 roofline 규칙이 decode 판단의 근거다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "prefill-compute-bound-regime",
     relation: "prerequisite",
     reason:
-      "두 phase 의 구분이 먼저 있어야 phase 별 병목을 따로 계산할 수 있습니다.",
+      "두 phase 를 먼저 구분해야 phase 별 병목을 따로 계산할 수 있다.",
   },
   {
     from: "prefill-decode-execution-phase",
     to: "decode-memory-bound-regime",
     relation: "prerequisite",
     reason:
-      "Decode 가 token 하나씩 weight 를 다시 읽는 phase 라는 정의에서 memory-bound 성질이 나옵니다.",
+      "Decode 가 token 하나마다 weight 를 다시 읽는 phase 라는 정의에서 memory-bound 성질이 나온다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "decode-memory-bound-regime",
     relation: "constrains",
     reason:
-      "Request 마다 따로 읽는 KV cache 가 batch 를 키워도 attention intensity 를 1 근처에 묶어 둡니다.",
+      "Request 마다 따로 읽는 KV cache 때문에 batch 를 키워도 attention intensity 는 1 근처에 묶인다.",
   },
   {
     from: "prefill-compute-bound-regime",
     to: "decode-memory-bound-regime",
     relation: "contrasts",
     reason:
-      "같은 weight 를 쓰지만 intensity 가 ridge 의 반대편에 놓여 서로 다른 자원에 먼저 막힙니다.",
+      "같은 weight 를 쓰지만 intensity 가 ridge 의 반대편에 놓여 먼저 막히는 자원이 서로 다르다.",
   },
   {
     from: "prefill-compute-bound-regime",
     to: "prefill-decode-interference",
     relation: "produces",
     reason:
-      "Compute 를 채우는 prefill 이 같은 step 에 들어와야 decode 가 그 연산 시간을 기다리는 간섭이 생깁니다.",
+      "Compute 를 채우는 prefill 이 같은 step 에 들어와야 decode 가 그 연산 시간을 기다리는 간섭이 생긴다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "prefill-decode-interference",
     relation: "produces",
     reason:
-      "Decode 가 연산기를 비워 두기 때문에 prefill 이 그 자리를 채우고 step 시간을 넘겨 버릴 수 있습니다.",
+      "Decode 가 연산기를 비워 두는 탓에 prefill 이 그 자리를 채우고 step 시간을 넘겨 버릴 수 있다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "prefill-decode-interference",
     relation: "prerequisite",
     reason:
-      "Iteration 마다 batch 를 다시 조립해 두 phase 를 섞는 scheduling 이 간섭의 무대입니다.",
+      "Iteration 마다 batch 를 다시 조립해 두 phase 를 섞는 scheduling 이 간섭의 무대다.",
   },
   {
     from: "prefill-decode-interference",
     to: "mixed-batch-step-time-model",
     relation: "evaluates",
     reason:
-      "Memory 항과 compute 항의 max 모델이 간섭이 언제 step 시간으로 드러나는지 정량화합니다.",
+      "Memory 항과 compute 항의 max 모델이 간섭이 언제 step 시간으로 드러나는지 정량화한다.",
   },
   {
     from: "mixed-batch-step-time-model",
     to: "decode-priority-token-budget",
     relation: "produces",
     reason:
-      "Decode 가 memory 항의 바닥을 채우고 prefill 이 남는 compute 를 채운다는 모델에서 decode 우선이 나옵니다.",
+      "Decode 가 memory 항의 바닥을 채우고 prefill 이 남는 compute 를 채운다는 모델에서 decode 우선이 나온다.",
   },
   {
     from: "mixed-batch-step-time-model",
     to: "prefill-chunk-size-budget",
     relation: "produces",
     reason:
-      "TPOT 상한에서 decode 바닥 시간을 뺀 여유를 token 당 FLOP 으로 나누는 절차가 이 모델의 역산입니다.",
+      "TPOT 상한에서 decode 바닥 시간을 뺀 여유를 token 당 FLOP 으로 나누는 절차가 이 모델의 역산이다.",
   },
   {
     from: "chunked-prefill-interleaving",
     to: "prefill-chunk-size-budget",
     relation: "prerequisite",
     reason:
-      "Prompt 를 chunk 로 나눠 decode 와 섞는 방법이 있어야 chunk 크기를 고르는 문제가 생깁니다.",
+      "Prompt를 chunk로 나눠 decode와 섞는 방법이 있어야 chunk 크기를 고르는 문제가 생긴다.",
   },
   {
     from: "prefill-chunk-size-budget",
     to: "chunked-prefill-interleaving",
     relation: "constrains",
     reason:
-      "Chunk 크기는 scheduler 의 max_num_batched_tokens 로 들어가 interleaving 의 step 조립을 제한합니다.",
+      "Chunk 크기는 scheduler의 max_num_batched_tokens로 들어가 interleaving의 step 조립을 제한한다.",
   },
   {
     from: "prefill-compute-bound-regime",
     to: "long-context-prefill-quadratic-regime",
     relation: "extends",
     reason:
-      "Compute-bound prefill 안에서 attention 의 n² 항이 linear 항을 넘는 구간을 따로 구분합니다.",
+      "Compute-bound prefill 안에서 attention 의 n² 항이 linear 항을 넘는 구간을 따로 구분한다.",
   },
   {
     from: "long-context-prefill-quadratic-regime",
     to: "prefill-chunk-size-budget",
     relation: "constrains",
     reason:
-      "긴 prompt 일수록 chunk 당 prefix KV 재읽기가 n²/c 로 커져 작은 chunk 의 비용이 늘어납니다.",
+      "긴 prompt 일수록 chunk 당 prefix KV 재읽기가 n²/c 로 커져 작은 chunk 의 비용이 늘어난다.",
   },
   {
     from: "prefill-decode-interference",
     to: "prefill-optimization-layers",
     relation: "produces",
     reason:
-      "간섭과 n² 성장을 줄이려는 수단이 kernel·chunking·scheduling·분리 배치 층으로 갈립니다.",
+      "간섭과 n² 성장을 줄이는 수단은 kernel·chunking·scheduling·분리 배치 층으로 갈린다.",
   },
   {
     from: "long-context-prefill-quadratic-regime",
     to: "prefill-optimization-layers",
     relation: "constrains",
     reason:
-      "n* 를 넘는 workload 에서는 chunking 이 아니라 kernel 과 attention 구조가 층 선택을 정합니다.",
+      "n* 를 넘는 workload 에서는 chunking 이 아니라 kernel 과 attention 구조가 층 선택을 정한다.",
   },
   {
     from: "prefill-optimization-layers",
     to: "chunked-prefill-interleaving",
     relation: "optimizes",
     reason:
-      "Chunking 층은 prefill 시간을 나눠 decode 와 공존시키는 interleaving 을 최적화 수단으로 포함합니다.",
+      "Chunking 층은 prefill 시간을 나눠 decode와 공존시키는 interleaving을 최적화 수단에 넣는다.",
   },
   {
     from: "cuda-launch-hierarchy",
@@ -79484,7 +79484,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-kernel-stage-anatomy",
     relation: "prerequisite",
     reason:
-      "FlashAttention 의 tiling loop 를 알아야 그 안의 QK·softmax·PV 세 단계와 단계별 비용을 나눠 볼 수 있습니다.",
+      "FlashAttention의 tiling loop를 알아야 그 안의 QK·softmax·PV 세 단계와 단계별 비용을 나눠 볼 수 있다.",
   },
   {
     from: "attention-kernel-stage-anatomy",
@@ -79505,14 +79505,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fused-attention-kernel",
     relation: "prerequisite",
     reason:
-      "행 전체를 보지 않고 softmax 를 갱신할 수 있어야 QK 와 PV 사이에 softmax 를 tile 단위로 끼워 넣을 수 있습니다.",
+      "행 전체를 보지 않고 softmax를 갱신할 수 있어야 QK와 PV 사이에 softmax를 tile 단위로 끼워 넣을 수 있다.",
   },
   {
     from: "attention-tiling",
     to: "causal-attention-kernel-skipping",
     relation: "prerequisite",
     reason:
-      "Q/K/V 가 block 으로 나뉘어 있어야 mask 로 통째로 가려지는 tile 을 읽지 않는다는 선택이 가능합니다.",
+      "Q/K/V가 block으로 나뉘어 있어야 mask로 통째로 가려지는 tile은 읽지 않는 선택을 할 수 있다.",
   },
   {
     from: "causal-attention-kernel-skipping",
@@ -79526,21 +79526,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prefill-vs-decode-attention-kernel",
     relation: "prerequisite",
     reason:
-      "Prefill 이 compute-bound 라는 phase 단위 성질을 attention kernel 의 byte 당 FLOP 으로 다시 계산합니다.",
+      "Prefill 이 compute-bound 라는 phase 단위 성질을 attention kernel 의 byte 당 FLOP 으로 다시 계산한다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "prefill-vs-decode-attention-kernel",
     relation: "prerequisite",
     reason:
-      "Decode 가 memory-bound 라는 phase 단위 성질이 attention 에서는 K/V 축 분할 kernel 을 요구하는 이유가 됩니다.",
+      "Decode 가 memory-bound 라는 phase 단위 성질은 attention 에서 K/V 축 분할 kernel 이 필요한 이유가 된다.",
   },
   {
     from: "grouped-query-kv-sharing",
     to: "prefill-vs-decode-attention-kernel",
     relation: "constrains",
     reason:
-      "GQA 로 query head 여러 개가 KV head 를 공유하면 decode attention 의 byte 당 FLOP 이 g 배로 올라 kernel 이 head 를 tile 행으로 묶습니다.",
+      "GQA로 query head 여러 개가 KV head를 공유하면 decode attention의 byte당 FLOP이 g배로 올라, kernel이 head를 tile 행으로 묶는다.",
   },
   {
     from: "cuda-warp-simt",
@@ -79554,7 +79554,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "flash-attention-generations",
     relation: "prerequisite",
     reason:
-      "후속 세대는 첫 세대의 online softmax 와 tiling 을 그대로 두고 자원 배치만 바꾸므로 첫 세대가 선수입니다.",
+      "후속 세대는 첫 세대의 online softmax와 tiling을 그대로 두고 자원 배치만 바꾸므로 첫 세대가 선수다.",
   },
   {
     from: "attention-kernel-stage-anatomy",
@@ -79582,7 +79582,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-backend-selection",
     relation: "constrains",
     reason:
-      "KV cache 가 page 단위로 흩어져 있다는 조건이 backend 가 읽을 수 있는 KV 형식을 정하고 FlashInfer 의 block-sparse 형식이 그 답입니다.",
+      "KV cache 가 page 단위로 흩어져 있다는 조건이 backend 가 읽을 수 있는 KV 형식을 정하고, FlashInfer 의 block-sparse 형식이 그 답이다.",
   },
   {
     from: "attention-backend-selection",
@@ -79603,7 +79603,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "serving-benchmark-scope-taxonomy",
     relation: "prerequisite",
     reason:
-      "Micro·macro·end-to-end 는 request lifecycle 의 어느 구간을 감싸 재는지로 갈라집니다.",
+      "Micro·macro·end-to-end는 request lifecycle의 어느 구간을 감싸 재느냐로 갈린다.",
   },
   {
     from: "serving-benchmark-scope-taxonomy",
@@ -79616,7 +79616,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "benchmark-input-distribution",
     relation: "constrains",
     reason:
-      "입력·출력 길이 분포가 prefill 과 decode 의 혼합 비율을 정하므로 분포가 다르면 결과가 달라집니다.",
+      "입력·출력 길이 분포가 prefill과 decode의 혼합 비율을 정하므로, 분포가 다르면 결과도 달라진다.",
   },
   {
     from: "benchmark-input-distribution",
@@ -79629,7 +79629,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "warm-cold-benchmark-run",
     relation: "prerequisite",
     reason:
-      "Cold 첫 요청이 겪는 JIT·graph capture·빈 cache 가 runtime warmup 이 미리 밟아 두는 준비 그 자체입니다.",
+      "cold 상태의 첫 요청이 겪는 JIT·graph capture·빈 cache 가 곧 runtime warmup 이 미리 밟아 두는 준비다.",
   },
   {
     from: "warm-cold-benchmark-run",
@@ -79695,7 +79695,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slo-serving-goodput",
     relation: "produces",
     reason:
-      "곡선 위에서 SLO 를 만족한 마지막 점의 throughput 이 goodput 입니다.",
+      "곡선 위에서 SLO를 만족한 마지막 점의 throughput이 goodput이다.",
   },
   {
     from: "benchmark-reproducibility-baseline",
@@ -79771,7 +79771,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "runtime-memory-pool-arena",
     relation: "extends",
     reason:
-      "Graph pool은 runtime memory pool 안에서 replay용 주소를 보존하는 전용 영역입니다.",
+      "Graph pool은 runtime memory pool 안에서 replay용 주소를 보존하는 전용 영역이다.",
   },
   {
     from: "cuda-graph-static-address-constraint",
@@ -79792,14 +79792,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "decode-memory-bound-regime",
     relation: "evaluates",
     reason:
-      "추가 자리의 연산·메모리 비용은 실행 병목과 kernel 구현에 따라 달라집니다. 자리 비율은 시간 손실의 상한이나 보장이 아닙니다.",
+      "추가 자리의 연산·메모리 비용은 실행 병목과 kernel 구현에 따라 달라진다. 자리 비율은 시간 손실의 상한도 보장도 아니다.",
   },
   {
     from: "cuda-graph-shape-padding",
     to: "runtime-warmup-cold-start",
     relation: "constrains",
     reason:
-      "Capture size 수만큼 기동 때 forward와 instantiate를 치르므로 warmup 시간이 늘어납니다.",
+      "Capture size 수만큼 기동 때 forward와 instantiate를 치르므로 warmup 시간이 늘어난다.",
   },
   {
     from: "capability-first-model-routing",
@@ -79813,7 +79813,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "replica-routing-load-balancing",
     relation: "prerequisite",
     reason:
-      "Data parallel로 늘린 독립 replica가 있어야 요청을 나눠 보낼 대상이 생깁니다.",
+      "Data parallel로 늘린 독립 replica가 있어야 요청을 나눠 보낼 대상이 생긴다.",
   },
   {
     from: "replica-routing-load-balancing",
@@ -79827,35 +79827,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cache-aware-load-balancing",
     relation: "prerequisite",
     reason:
-      "Replica 안의 prefix cache hit이 있어야 affinity로 prefill을 건너뛸 이득이 생깁니다.",
+      "Replica 안의 prefix cache hit 이 있어야 affinity 로 prefill 을 건너뛸 이득이 생긴다.",
   },
   {
     from: "prefill-decode-interference",
     to: "prefill-decode-disaggregation",
     relation: "produces",
     reason:
-      "같은 step의 prefill이 decode token 간격을 늘리는 간섭이 두 phase를 다른 GPU로 나누는 이유입니다.",
+      "같은 step의 prefill이 decode token 간격을 늘리는 간섭이 두 phase를 다른 GPU로 나누는 이유다.",
   },
   {
     from: "prefill-compute-bound-regime",
     to: "prefill-decode-disaggregation",
     relation: "prerequisite",
     reason:
-      "Prefill이 연산기에 막힌다는 성질이 prefill 풀의 batch와 parallelism을 따로 정하는 근거입니다.",
+      "Prefill이 연산기에 막힌다는 성질이 prefill 풀의 batch와 parallelism을 따로 정하는 근거다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "prefill-decode-disaggregation",
     relation: "prerequisite",
     reason:
-      "Decode가 bandwidth에 막힌다는 성질이 decode 풀의 batch를 키우는 근거입니다.",
+      "Decode가 bandwidth에 막힌다는 성질이 decode 풀의 batch를 키우는 근거다.",
   },
   {
     from: "chunked-prefill-interleaving",
     to: "prefill-decode-disaggregation",
     relation: "contrasts",
     reason:
-      "Chunking은 한 GPU 안에서 간섭을 줄이고 disaggregation은 GPU를 나눠 간섭을 없애므로 서로를 대체하지 않습니다.",
+      "Chunking은 한 GPU 안에서 간섭을 줄이고 disaggregation은 GPU를 나눠 간섭을 없애므로, 둘은 서로를 대신하지 않는다.",
   },
   {
     from: "prefill-decode-disaggregation",
@@ -79874,7 +79874,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "per-token-kv-byte",
     to: "kv-transfer-bandwidth-budget",
     relation: "prerequisite",
-    reason: "Token당 KV byte에 요청 길이를 곱해야 옮길 byte가 나옵니다.",
+    reason: "Token당 KV byte에 요청 길이를 곱해야 옮길 byte가 나온다.",
   },
   {
     to: "kv-transfer-bandwidth-budget",
@@ -79921,14 +79921,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "heterogeneous-phase-serving",
     relation: "prerequisite",
     reason:
-      "Decode가 FLOP/s에 덜 민감하다는 성질이 decode 풀에 싼 GPU를 두는 근거입니다.",
+      "Decode가 FLOP/s에 덜 민감하다는 성질이 decode 풀에 싼 GPU를 두는 근거다.",
   },
   {
     from: "model-parallel-replica-layout",
     to: "tensor-parallel-linear-sharding",
     relation: "prerequisite",
     reason:
-      "DP·TP·PP 가 GPU 수를 어떻게 곱하는지 안 뒤에야 TP 가 layer 안에서 어느 축을 자르는지로 내려갈 수 있습니다.",
+      "DP·TP·PP가 GPU 수를 어떻게 곱하는지 알아야 TP가 layer 안에서 어느 축을 자르는지로 내려갈 수 있다.",
   },
   {
     from: "tensor-parallel-linear-sharding",
@@ -79983,14 +79983,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tp-allreduce-per-layer",
     relation: "contrasts",
     reason:
-      "decode 의 weight 읽기는 degree 분의 1 로 줄지만 all-reduce latency 는 줄지 않아 두 항의 비율이 바뀝니다.",
+      "decode 의 weight 읽기는 degree 분의 1 로 줄지만 all-reduce latency 는 줄지 않아 두 항의 비율이 바뀐다.",
   },
   {
     from: "model-parallel-replica-layout",
     to: "model-pipeline-stage",
     relation: "prerequisite",
     reason:
-      "PP 가 layout 의 한 축이라는 위치를 안 뒤에 stage 가 무엇을 맡는지로 내려갑니다.",
+      "PP가 layout의 한 축이라는 위치를 안 다음에 stage가 무엇을 맡는지로 내려간다.",
   },
   {
     from: "model-pipeline-stage",
@@ -80011,14 +80011,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "data-parallel-replicas",
     relation: "prerequisite",
     reason:
-      "DP 가 replica 수를 곱하는 축이라는 위치에서 출발해 inference 에서 통신이 없는 이유로 내려갑니다.",
+      "DP가 replica 수를 곱하는 축이라는 위치에서 출발해, inference에서 통신이 없는 이유로 내려간다.",
   },
   {
     from: "kv-pool-capacity-budget",
     to: "data-parallel-replicas",
     relation: "constrains",
     reason:
-      "replica 하나가 감당하는 동시 요청 수가 DP 로 늘어나는 throughput 의 단위입니다.",
+      "replica 하나가 감당하는 동시 요청 수가 DP 로 늘어나는 throughput 의 단위다.",
   },
   {
     from: "data-parallel-replicas",
@@ -80046,146 +80046,146 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sequence-and-context-parallel-attention",
     relation: "prerequisite",
     reason:
-      "KV block 마다 부분 attention 을 누적하려면 running max 와 분모를 갱신하는 online softmax 가 필요합니다.",
+      "KV block마다 부분 attention을 누적하려면 running max와 분모를 갱신하는 online softmax가 필요하다.",
   },
   {
     from: "long-context-prefill-quadratic-regime",
     to: "sequence-and-context-parallel-attention",
     relation: "constrains",
     reason:
-      "prefill 계산이 길이의 제곱이라 token 축을 나누면 KV memory 와 계산이 함께 나뉘는 것이 context parallel 의 동기입니다.",
+      "prefill 계산이 길이의 제곱이라, token 축을 나누면 KV memory 와 계산이 함께 나뉘는 것이 context parallel 의 동기다.",
   },
   {
     from: "kv-prefix-block-sharing",
     to: "radix-tree-kv-cache",
     relation: "prerequisite",
     reason:
-      "여러 요청이 같은 physical KV 를 가리킨다는 block 단위 공유가 있어야 그 공유 관계를 tree 로 표현할 수 있습니다.",
+      "여러 요청이 같은 physical KV 를 가리킨다는 block 단위 공유가 있어야 그 공유 관계를 tree 로 표현할 수 있다.",
   },
   {
     from: "chained-prefix-block-hash",
     to: "prefix-cache-matching",
     relation: "extends",
     reason:
-      "Parent hash 로 이어진 block hash 조회를 radix tree 의 token 단위 match 와 같은 longest-prefix 문제로 일반화합니다.",
+      "Parent hash 로 이어진 block hash 조회를 radix tree 의 token 단위 match 와 같은 longest-prefix 문제로 일반화한다.",
   },
   {
     from: "radix-tree-kv-cache",
     to: "prefix-cache-matching",
     relation: "produces",
     reason:
-      "Tree 를 root 에서 걸어 내려가는 것이 곧 match_prefix 이며 어긋난 자리에서 node 를 쪼갭니다.",
+      "Tree 를 root 에서 걸어 내려가는 것이 곧 match_prefix 이며 어긋난 자리에서 node 를 쪼갠다.",
   },
   {
     from: "prefix-cache-matching",
     to: "prefix-cache-hit-rate",
     relation: "produces",
     reason:
-      "Match 길이를 자료구조의 단위로 내림한 값이 hit token 수가 되어 hit rate 의 분자를 정합니다.",
+      "Match 길이를 자료구조의 단위로 내림한 값이 hit token 수가 되어 hit rate 의 분자를 정한다.",
   },
   {
     from: "hybrid-cache-group-coordination",
     to: "hybrid-kv-cache-manager",
     relation: "prerequisite",
     reason:
-      "Layer 를 cache group 으로 나눈 구조가 있어야 group 마다 다른 hit 길이를 합의하는 문제가 생깁니다.",
+      "Layer 를 cache group 으로 나눈 구조가 있어야 group 마다 다른 hit 길이를 합의하는 문제가 생긴다.",
   },
   {
     from: "prefix-cache-matching",
     to: "hybrid-kv-cache-manager",
     relation: "extends",
     reason:
-      "단일 group 의 longest match 를 group 이 여럿일 때의 고정점 반복으로 확장합니다.",
+      "단일 group 의 longest match 를 group 이 여럿일 때의 고정점 반복으로 넓힌다.",
   },
   {
     from: "radix-tree-kv-cache",
     to: "radix-lru-leaf-eviction",
     relation: "constrains",
     reason:
-      "Tree 의 조상·leaf 관계와 reference counter 가 무엇을 먼저 지울 수 있는지를 정합니다.",
+      "Tree 의 조상·leaf 관계와 reference counter 가 무엇을 먼저 지울 수 있는지를 정한다.",
   },
   {
     from: "kv-free-queue-eviction",
     to: "radix-lru-leaf-eviction",
     relation: "contrasts",
     reason:
-      "vLLM 은 tree 없이 block 반환 순서로, radix 는 leaf 우선 LRU 로 같은 재사용 우선순위를 만듭니다.",
+      "vLLM 은 tree 없이 block 반환 순서로, radix 는 leaf 우선 LRU 로 같은 재사용 우선순위를 만든다.",
   },
   {
     from: "prefix-cache-matching",
     to: "cache-aware-scheduling",
     relation: "prerequisite",
     reason:
-      "Waiting 요청마다 match 길이를 먼저 알아야 그 길이로 정렬할 수 있습니다.",
+      "Waiting 요청마다 match 길이를 먼저 알아야 그 길이로 정렬할 수 있다.",
   },
   {
     from: "cache-aware-scheduling",
     to: "prefix-cache-hit-rate",
     relation: "optimizes",
     reason:
-      "실행 뒤 남은 기록을 갱신하며 같은 계열을 이어 실행하면 주어진 용량 모형에서 hit을 늘릴 수 있습니다. 처음 모두 cold인 정적 정렬만으로 그룹화되지는 않습니다.",
+      "실행 뒤 남은 기록을 갱신하며 같은 계열을 이어 실행하면 주어진 용량 모형에서 hit 을 늘릴 수 있다. 처음 모두 cold 인 정적 정렬만으로는 그룹화되지 않는다.",
   },
   {
     from: "cache-aware-scheduling",
     to: "scheduler-policy-starvation",
     relation: "produces",
     reason:
-      "계속 유입되는 hit 요청을 앞세우고 chunk를 허용하지 않는 조건에서는 miss 요청의 대기가 길어질 수 있습니다. 실제 정책 전환·우선순위·도착 조건을 함께 확인합니다.",
+      "계속 들어오는 hit 요청을 앞세우면서 chunk를 허용하지 않으면 miss 요청의 대기가 길어질 수 있다. 실제 정책 전환·우선순위·도착 조건을 함께 확인한다.",
   },
   {
     from: "scheduler-priority-order",
     to: "cache-aware-scheduling",
     relation: "contrasts",
     reason:
-      "FCFS·priority 는 도착·우선순위로, cache-aware 는 match 길이로 순서를 정해 fairness 와 hit rate 를 맞바꿉니다.",
+      "FCFS·priority는 도착과 우선순위로, cache-aware는 match 길이로 순서를 정해 fairness와 hit rate를 맞바꾼다.",
   },
   {
     from: "scheduling-step",
     to: "attention-metadata",
     relation: "produces",
     reason:
-      "Step 의 SchedulerOutput 이 model runner 에서 kernel 용 tensor 묶음으로 바뀝니다.",
+      "Step 의 SchedulerOutput 이 model runner 에서 kernel 용 tensor 묶음으로 바뀐다.",
   },
   {
     from: "attention-metadata",
     to: "slot-mapping",
     relation: "produces",
     reason:
-      "새 token 의 쓰기 위치는 metadata 의 slot_mapping field 로 kernel 에 전달됩니다.",
+      "새 token 의 쓰기 위치는 metadata 의 slot_mapping field 로 kernel 에 전달된다.",
   },
   {
     from: "kv-block-address-translation",
     to: "slot-mapping",
     relation: "prerequisite",
     reason:
-      "Logical 위치를 physical block 과 offset 으로 바꾸는 규칙이 있어야 slot 번호를 계산할 수 있습니다.",
+      "Logical 위치를 physical block 과 offset 으로 바꾸는 규칙이 있어야 slot 번호를 계산할 수 있다.",
   },
   {
     from: "kv-block-address-translation",
     to: "block-table-lookup",
     relation: "prerequisite",
     reason:
-      "Block table 이 logical→physical mapping 을 담고 있어야 kernel 이 읽기 시점에 조회할 수 있습니다.",
+      "Block table 이 logical→physical mapping 을 담고 있어야 kernel 이 읽는 시점에 조회할 수 있다.",
   },
   {
     from: "attention-metadata",
     to: "block-table-lookup",
     relation: "produces",
-    reason: "Metadata 의 block_table_tensor 가 kernel 의 읽기 경로 입력입니다.",
+    reason: "Metadata 의 block_table_tensor 가 kernel 읽기 경로의 입력이다.",
   },
   {
     from: "slot-mapping",
     to: "block-table-lookup",
     relation: "contrasts",
     reason:
-      "쓰기는 slot 번호로, 읽기는 block table 조회로 가는 두 경로가 한 forward 에서 같은 block 을 만납니다.",
+      "쓰기는 slot 번호로, 읽기는 block table 조회로 가는 두 경로가 한 forward 에서 같은 block 을 만난다.",
   },
   {
     from: "scheduler-closed-loop-transition",
     to: "attention-metadata",
     relation: "produces",
     reason:
-      "Scheduler 의 출력이 worker 로 넘어가는 지점에서 model runner 가 kernel 용 tensor 묶음으로 바꿉니다.",
+      "Scheduler의 출력이 worker로 넘어가는 지점에서 model runner가 kernel용 tensor 묶음으로 바꾼다.",
   },
   {
     from: "speculative-draft-verify-cycle",
@@ -80227,7 +80227,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mtp-speculation-utility-boundary",
     relation: "constrains",
     reason:
-      "Decode 가 memory-bound 인 동안만 verify 가 weight 한 번 읽기에 머물고 batch 가 ridge 를 넘으면 v 가 커집니다.",
+      "Decode 가 memory-bound 인 동안만 verify 가 weight 한 번 읽기에 머물고, batch 가 ridge 를 넘으면 v 가 커진다.",
   },
   {
     from: "speculative-acceptance-rate",
@@ -80303,7 +80303,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "inference-cost-per-token",
     relation: "constrains",
     reason:
-      "cost/token 의 tokens/s 는 SLO 를 어긴 상한이 아니라 goodput 기준이어야 합니다.",
+      "cost/token의 tokens/s는 SLO를 어긴 상한이 아니라 goodput 기준이어야 한다.",
   },
   {
     from: "inference-cost-per-token",
@@ -80378,7 +80378,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "scale-up-vs-scale-out",
     relation: "prerequisite",
     reason:
-      "Scale-up 은 TP 로 replica 를 키우는 것이고 scale-out 은 DP replica 를 늘리는 것입니다.",
+      "Scale-up은 TP로 replica를 키우는 것이고, scale-out은 DP replica를 늘리는 것이다.",
   },
   {
     from: "scale-up-vs-scale-out",
@@ -80406,7 +80406,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "parallelism-mesh-strategy",
     relation: "prerequisite",
     reason:
-      "GPU 수 = DP × TP × PP 라는 layout 위에서 degree 배정과 mesh 가 정의됩니다.",
+      "GPU 수 = DP × TP × PP라는 layout 위에서 degree 배정과 mesh가 정의된다.",
   },
   {
     from: "tp-allreduce-per-layer",
@@ -80474,7 +80474,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "decode-memory-bound-regime",
     to: "comm-to-compute-ratio-bottleneck",
     relation: "prerequisite",
-    reason: "decode 의 weight 읽기 시간이 비율의 분모인 계산 시간입니다.",
+    reason: "decode 의 weight 읽기 시간이 비율의 분모인 계산 시간이다.",
   },
   {
     from: "comm-to-compute-ratio-bottleneck",
@@ -80530,14 +80530,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "expert-parallelism",
     relation: "prerequisite",
     reason:
-      "DP·TP·PP의 worker topology 위에 EP가 겹쳐지므로 그 구분이 먼저 필요합니다.",
+      "DP·TP·PP의 worker topology 위에 EP가 겹쳐지므로 그 구분이 먼저 필요하다.",
   },
   {
     from: "moe-residency-active-path-boundary",
     to: "expert-parallelism",
     relation: "prerequisite",
     reason:
-      "전체 expert의 memory residency와 token당 active path의 통신을 나눈 장부가 EP의 memory·통신 계산의 출발점입니다.",
+      "전체 expert의 memory 상주와 token당 active path의 통신을 나눈 장부가 EP의 memory·통신 계산의 출발점이다.",
   },
   {
     from: "expert-parallelism",
@@ -80633,139 +80633,139 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ep-routing-overhead",
     relation: "constrains",
     reason:
-      "Decode는 GPU당 token이 적어 payload가 작으므로 overhead가 통신 시간의 대부분이 됩니다.",
+      "Decode는 GPU당 token이 적어 payload가 작으니 overhead가 통신 시간의 대부분이 된다.",
   },
   {
     from: "llm-online-request-lifecycle",
     to: "static-batching",
     relation: "prerequisite",
     reason:
-      "요청이 prefill·decode 를 여러 iteration 에 걸쳐 진행한다는 lifecycle 이 있어야 batch 를 고정했을 때의 idle 이 보입니다.",
+      "요청이 prefill·decode를 여러 iteration에 걸쳐 진행한다는 lifecycle이 있어야, batch를 고정했을 때의 idle이 보인다.",
   },
   {
     from: "static-batching",
     to: "dynamic-batching",
     relation: "extends",
     reason:
-      "고정 batch 에 도착 window 를 더해 흩어진 도착을 모으되 batch 고정은 그대로 두는 확장입니다.",
+      "고정 batch에 도착 window를 더해 흩어진 도착을 모으되 batch 고정은 그대로 두는 확장이다.",
   },
   {
     from: "dynamic-batching",
     to: "iteration-level-continuous-batching",
     relation: "contrasts",
     reason:
-      "Window 는 도착 편차만 줄이고 iteration-level 은 batch 를 경계마다 다시 골라 길이 편차의 idle 까지 없앱니다.",
+      "Window는 도착 편차만 줄이는 데 그치고, iteration-level은 경계마다 batch를 다시 골라 길이 편차의 idle까지 없앤다.",
   },
   {
     from: "static-batching",
     to: "iteration-level-continuous-batching",
     relation: "contrasts",
     reason:
-      "Batch 종료까지 결과 반환과 새 admission 을 막는 두 대기를 iteration 경계 재구성이 없앱니다.",
+      "Batch가 끝날 때까지 결과 반환과 새 admission을 막는 두 대기를 iteration 경계의 재구성이 없앤다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "scheduler-overhead",
     relation: "produces",
     reason:
-      "경계마다 batch 를 다시 고르므로 step 마다 scheduling CPU 시간이 붙습니다.",
+      "경계마다 batch를 다시 고르는 만큼 step마다 scheduling CPU 시간이 붙는다.",
   },
   {
     from: "scheduler-running-set",
     to: "request-queue-discipline",
     relation: "prerequisite",
     reason:
-      "Waiting 집합이 있어야 그 안의 검토 순서를 정하는 규칙이 성립합니다.",
+      "Waiting 집합이 있어야 그 안의 검토 순서를 정하는 규칙이 성립한다.",
   },
   {
     from: "request-queue-discipline",
     to: "scheduler-priority-order",
     relation: "produces",
     reason:
-      "FCFS deque 와 priority heap 이라는 queue 자료구조가 arrival·priority 정렬을 구현합니다.",
+      "FCFS deque와 priority heap이라는 queue 자료구조가 arrival·priority 정렬을 구현한다.",
   },
   {
     from: "request-queue-discipline",
     to: "scheduler-head-of-line-blocking",
     relation: "produces",
     reason:
-      "맨 앞 요청만 검토하는 순서 보장이 뒤의 작은 요청을 같이 멈추게 합니다.",
+      "맨 앞 요청만 살피는 순서 보장 때문에 뒤의 작은 요청까지 멈춘다.",
   },
   {
     from: "serving-iteration-resource-feasibility",
     to: "scheduler-head-of-line-blocking",
     relation: "constrains",
     reason:
-      "맨 앞 요청이 KV 예산을 넘겨 실패할 때 순회가 끊기는 것이 admission HOL 의 조건입니다.",
+      "맨 앞 요청이 KV 예산을 넘겨 실패하면서 순회가 끊기는 것이 admission HOL의 조건이다.",
   },
   {
     from: "scheduler-head-of-line-blocking",
     to: "chunked-prefill-interleaving",
     relation: "constrains",
     reason:
-      "긴 prefill 이 한 step 의 decode 를 통째로 미루는 batch HOL 이 chunk 분할의 동기입니다.",
+      "긴 prefill이 한 step의 decode를 통째로 미루는 batch HOL이 chunk 분할의 동기다.",
   },
   {
     from: "scheduler-priority-order",
     to: "scheduler-fairness",
     relation: "constrains",
     reason:
-      "Priority·arrival 정렬은 요청 수 기준이라 token 단위 share 를 보장하지 못합니다.",
+      "Priority·arrival 정렬은 요청 수 기준이라 token 단위 share를 보장하지 못한다.",
   },
   {
     from: "scheduler-fairness",
     to: "scheduler-policy-starvation",
     relation: "contrasts",
     reason:
-      "Token counter 로 몫을 맞추는 정책은 priority 반복 선택이 만드는 무기한 대기의 반대편에 있습니다.",
+      "Token counter로 몫을 맞추는 정책은, priority를 되풀이해 뽑을 때 생기는 끝없는 대기의 반대편에 있다.",
   },
   {
     from: "scheduler-overhead",
     to: "scheduler-closed-loop-transition",
     relation: "constrains",
     reason:
-      "Output 을 보기 전에 다음 step 을 짜는 겹치기는 closed-loop 갱신을 한 step 늦게 반영하게 합니다.",
+      "Output을 보기 전에 다음 step을 짜는 겹치기는 closed-loop 갱신을 한 step 늦게 반영하게 만든다.",
   },
   {
     from: "scheduler-overhead",
     to: "serving-latency-decomposition",
     relation: "produces",
     reason:
-      "동기 구조에서 scheduling 시간이 step 주기에 더해져 decode TPOT 에 그대로 나타납니다.",
+      "동기 구조에서는 scheduling 시간이 step 주기에 더해져 decode TPOT에 그대로 나타난다.",
   },
   {
     from: "kv-external-fragmentation",
     to: "gpu-sharing-fragmentation",
     relation: "contrasts",
     reason:
-      "이름이 같지만 KV block 층과 GPU·MIG·node 층으로 다른 개념이라 경계를 명시합니다.",
+      "이름은 같지만 KV block 층과 GPU·MIG·node 층으로 다른 개념이라 경계를 밝힌다.",
   },
   {
     to: "host-launch-overhead",
     relation: "prerequisite",
     reason:
-      "짧은 작업의 지연 원인을 분리할 때 host 호출 경계를 정의하며 모든 크기·호출 경로에서 같은 상수로 가정하지 않습니다.",
+      "짧은 작업의 지연 원인을 나눌 때 host 호출 경계를 정의하며, 모든 크기·호출 경로에서 같은 상수라고 가정하지 않는다.",
     from: "latency-launch-bound-kernel",
   },
   {
     to: "cuda-graph-capture-replay",
     relation: "prerequisite",
     reason:
-      "반복 GPU 작업의 host 제출을 줄이는 대상 비용이며 실제 kernel 융합이나 계산량 변화와 구별합니다.",
+      "반복 GPU 작업의 host 제출을 줄일 때 겨냥하는 비용이며, 실제 kernel 융합이나 계산량 변화와는 구별한다.",
     from: "host-launch-overhead",
   },
   {
     to: "gpu-queue-starvation",
     relation: "produces",
     reason:
-      "같은 실행시간과 추가 준비 없는 이상 모형에서 제출이 더 느리면 다음 지시를 기다리는 빈 구간이 생깁니다.",
+      "실행시간이 같고 추가 준비가 없는 이상 모형에서 제출이 더 느리면 다음 지시를 기다리는 빈 구간이 생긴다.",
     from: "host-launch-overhead",
   },
   {
     to: "gpu-queue-starvation",
     relation: "produces",
     reason:
-      "CPU 준비와 제출이 진행을 제한하는 조건에서 GPU가 다음 작업을 기다릴 수 있습니다. 최초 지연과 장기 간격을 구별합니다.",
+      "CPU 준비와 제출이 진행을 제한하면 GPU가 다음 작업을 기다릴 수 있다. 최초 지연과 장기 간격은 구별한다.",
     from: "cpu-submission-bottleneck",
   },
   {
@@ -80773,13 +80773,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cpu-submission-bottleneck",
     relation: "optimizes",
     reason:
-      "Frontend·driver·worker 분리는 scheduling CPU 시간을 GPU 실행과 겹치게 하는 장치입니다.",
+      "Frontend·driver·worker 분리는 scheduling CPU 시간을 GPU 실행과 겹치게 하는 장치다.",
   },
   {
     to: "gpu-queue-starvation",
     relation: "produces",
     reason:
-      "CPU가 필요한 완료를 기다려 다음 준비가 늦어지면 뒤 실행열이 빌 수 있습니다. 모든 stream을 비우는 동기화라는 뜻은 아닙니다.",
+      "CPU가 필요한 완료를 기다려 다음 준비가 늦어지면 뒤 실행열이 빌 수 있다. 모든 stream을 비우는 동기화라는 뜻은 아니다.",
     from: "cpu-gpu-synchronization-point",
   },
   {
@@ -80787,34 +80787,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cpu-gpu-synchronization-point",
     relation: "prerequisite",
     reason:
-      "비동기 enqueue 계약이 있어야 CPU 가 GPU 결과를 기다리는 지점이 별도의 비용이 됩니다.",
+      "비동기 enqueue 계약이 있어야 CPU가 GPU 결과를 기다리는 지점이 별도의 비용이 된다.",
   },
   {
     to: "cpu-gpu-synchronization-point",
     relation: "contrasts",
     reason:
-      "측정에는 완료 범위를 명시하고 기다리지만 실제 실행에서는 그 대기가 다음 준비의 겹침을 막는지 따로 판단합니다.",
+      "측정에서는 완료 범위를 밝히고 기다리지만, 실제 실행에서는 그 대기가 다음 준비의 겹침을 막는지 따로 판단한다.",
     from: "cuda-kernel-timing-protocol",
   },
   {
     to: "cuda-graph-replay-latency",
     relation: "produces",
     reason:
-      "재생의 host 호출 구간과 마지막 GPU 작업 완료 구간을 따로 정의해 재며 초기 비용과 반복 측정을 구분합니다.",
+      "재생의 host 호출 구간과 마지막 GPU 작업 완료 구간을 따로 정의해 재며, 초기 비용과 반복 측정을 구분한다.",
     from: "cuda-graph-capture-replay",
   },
   {
     to: "cpu-submission-bottleneck",
     relation: "optimizes",
     reason:
-      "Graph로 host 제출 부담을 줄일 수 있지만 GPU가 바쁘거나 다른 CPU 준비가 병목이면 최종 완료의 이득이 없을 수 있습니다.",
+      "Graph로 host 제출 부담은 줄일 수 있지만 GPU가 바쁘거나 다른 CPU 준비가 병목이면 최종 완료의 이득이 없을 수 있다.",
     from: "cuda-graph-replay-latency",
   },
   {
     to: "cuda-graph-replay-latency",
     relation: "optimizes",
     reason:
-      "필요한 초기 실행 비용을 미리 치러 반복과 나누어 잴 수 있습니다. 첫 replay를 언제 수행하는지는 실제 실행기를 확인합니다.",
+      "필요한 초기 실행 비용을 미리 치르면 반복과 나눠 잴 수 있다. 첫 replay를 언제 수행하는지는 실제 실행기를 확인한다.",
     from: "cuda-graph-warmup",
   },
   {
@@ -80822,20 +80822,20 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "runtime-warmup-cold-start",
     relation: "extends",
     reason:
-      "Graph warmup 은 runtime 기동 warmup 의 capture 관련 항목을 구체화합니다.",
+      "Graph warmup은 runtime 기동 warmup 중 capture 관련 항목을 구체화한다.",
   },
   {
     to: "cuda-graph-capture-failure",
     relation: "constrains",
     reason:
-      "지원되는 작업과 주소·수명·실행 경로의 계약 위반을 구분합니다. 외부 tensor와 모든 CPU 분기를 일괄 금지하는 조건은 아닙니다.",
+      "지원되는 작업과 주소·수명·실행 경로의 계약 위반을 구분한다. 외부 tensor와 모든 CPU 분기를 일괄 금지하는 조건은 아니다.",
     from: "cuda-graph-compatible-execution",
   },
   {
     to: "cpu-submission-bottleneck",
     relation: "produces",
     reason:
-      "Graph 경로를 선택하지 않으면 제출 부담이 다시 늘 수 있지만 실제 병목과 입력 조건에 따라 완료시간 영향은 달라집니다.",
+      "Graph 경로를 고르지 않으면 제출 부담이 다시 늘 수 있지만, 완료시간에 주는 영향은 실제 병목과 입력 조건에 따라 다르다.",
     from: "cuda-graph-capture-failure",
   },
   {
@@ -80957,82 +80957,82 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "inference-optimization-layer-map",
     relation: "prerequisite",
     reason:
-      "가중치·기록 읽기가 제한하는 특정 조건을 최적화 후보의 한 사례로 사용하며 모든 decode와 모든 batch가 같은 병목이라는 전제는 두지 않습니다.",
+      "가중치·기록 읽기가 제한하는 특정 조건을 최적화 후보의 한 사례로 쓰며, 모든 decode와 모든 batch의 병목이 같다는 전제는 두지 않는다.",
   },
   {
     from: "inference-optimization-layer-map",
     to: "amdahl-law-speedup-bound",
     relation: "prerequisite",
     reason:
-      "분류 이름과 실제 요청의 시간 구간을 구별한 뒤 직렬·고정 시간 조건이 맞는 구간에 p와 s를 적용합니다.",
+      "분류 이름과 실제 요청의 시간 구간을 구별한 뒤, 직렬·고정 시간 조건이 맞는 구간에 p와 s를 적용한다.",
   },
   {
     from: "amdahl-law-speedup-bound",
     to: "quantized-kernel-amdahl-bound",
     relation: "extends",
     reason:
-      "일반형 Amdahl 을 low-bit kernel 로 대체되는 비율에 한정한 특수형입니다.",
+      "일반형 Amdahl을 low-bit kernel로 대체되는 비율에 한정한 특수형이다.",
   },
   {
     from: "amdahl-law-speedup-bound",
     to: "gpu-fusion-roi-boundary",
     relation: "extends",
     reason:
-      "Fusion 절감을 baseline 비중으로 정규화하는 판단은 같은 식을 fusion 에 적용한 것입니다.",
+      "Fusion 절감을 baseline 비중으로 정규화하는 판단은 같은 식을 fusion에 적용한 것이다.",
   },
   {
     from: "amdahl-law-speedup-bound",
     to: "cuda-achieved-throughput-ledger",
     relation: "evaluates",
-    reason: "구간별 achieved 값을 재는 장부가 p 와 s 의 측정 근거입니다.",
+    reason: "구간별 achieved 값을 재는 장부가 p와 s의 측정 근거다.",
   },
   {
     from: "roofline-arithmetic-intensity",
     to: "hardware-aware-codesign",
     relation: "prerequisite",
     reason:
-      "Hardware 의 병목 경계를 roofline 으로 읽는 것이 hardware-aware 판단의 출발점입니다.",
+      "Hardware의 병목 경계를 roofline으로 읽는 것이 hardware-aware 판단의 출발점이다.",
   },
   {
     from: "hardware-aware-codesign",
     to: "inference-optimization-layer-map",
     relation: "constrains",
     reason:
-      "한 층의 선택이 다른 층의 p 와 가능한 선택지를 바꾸므로 층은 독립이 아닙니다.",
+      "한 층의 선택이 다른 층의 p와 가능한 선택지를 바꾸므로 층은 서로 독립이 아니다.",
   },
   {
     from: "flash-attention",
     to: "hardware-aware-codesign",
     relation: "extends",
     reason:
-      "SRAM tile 에 맞춰 attention 을 다시 쓴 co-design 의 대표 예입니다.",
+      "SRAM tile에 맞춰 attention을 다시 쓴 co-design의 대표 예다.",
   },
   {
     from: "amdahl-law-speedup-bound",
     to: "optimization-roi",
     relation: "prerequisite",
     reason:
-      "직렬 모형에서 예상한 지연 감소와 중복 없는 장치 작업·실제 청구 감소를 각각 확인해야 비용 편익을 계산할 수 있습니다.",
+      "직렬 모형에서 예상한 지연 감소와, 중복 없는 장치 작업·실제 청구 감소를 각각 확인해야 비용 편익을 계산할 수 있다.",
   },
   {
     from: "optimization-roi",
     to: "performance-regression-gate",
     relation: "produces",
     reason:
-      "비용을 줄이는 후보도 품질·지연·처리량의 허용 조건을 대조해야 하며 검증 비용과 남은 불확실성을 비용 판단에 포함합니다.",
+      "비용을 줄이는 후보도 품질·지연·처리량의 허용 조건을 대조해야 하며, 검증 비용과 남은 불확실성을 비용 판단에 넣는다.",
   },
   {
     from: "performance-regression-gate",
     to: "inference-optimization-layer-map",
     relation: "evaluates",
     reason:
-      "늘어난 구간을 변경 위치별 원인 후보로 추적하되 분류와 프로파일만으로 원인을 확정하지 않고 대조 실험으로 확인합니다.",
+      "늘어난 구간은 변경 위치별 원인 후보로 추적하되, 분류와 프로파일만으로 원인을 확정하지 않고 대조 실험으로 확인한다.",
   },
   {
     to: "performance-regression-gate",
     relation: "constrains",
     reason:
-      "Graph 선택과 결과·시간을 입력 크기와 실행 모드별로 대조하며 성능 변화만으로 fallback을 확정하지 않습니다.",
+      "Graph 선택과 결과·시간을 입력 크기와 실행 모드별로 대조하며, 성능 변화만으로 fallback을 확정하지 않는다.",
     from: "cuda-graph-capture-failure",
   },
   {
@@ -81196,14 +81196,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "low-rank-kv-bottleneck-rank-tradeoff",
     relation: "prerequisite",
     reason:
-      "Dense KV 캐시의 byte 공식이 있어야 latent 압축 뒤 캐시가 얼마나 줄었는지 비교할 수 있습니다.",
+      "Dense KV 캐시의 byte 공식이 있어야 latent 압축 뒤 캐시가 얼마나 줄었는지 비교할 수 있다.",
   },
   {
     from: "grouped-query-kv-sharing",
     to: "low-rank-kv-bottleneck-rank-tradeoff",
     relation: "prerequisite",
     reason:
-      "GQA 의 head 공유 축을 알아야 MLA 의 latent 압축을 같은 byte 기준에서 GQA group 수로 환산해 비교할 수 있습니다.",
+      "GQA의 head 공유 축을 알아야 MLA의 latent 압축을 같은 byte 기준의 GQA group 수로 환산해 비교할 수 있다.",
   },
   {
     from: "rope-relative-rotation-geometry",
@@ -81287,7 +81287,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "recurrent-fixed-size-state",
     relation: "contrasts",
     reason:
-      "Token마다 자라는 attention KV byte와 문맥 길이에 무관하게 고정된 recurrent state 크기를 대비한다.",
+      "Token마다 자라는 attention KV byte와, 문맥 길이와 무관하게 고정된 recurrent state 크기를 대비한다.",
   },
   {
     from: "recurrent-fixed-size-state",
@@ -81475,7 +81475,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "windowed-global-hybrid-layer-schedule",
     relation: "constrains",
     reason:
-      "decode가 KV byte 읽기로 병목이라는 성질이, global layer 비율을 낮춰 KV 총량을 줄이려는 hybrid 설계의 동기이다.",
+      "decode가 KV byte 읽기에서 막힌다는 성질이, global layer 비율을 낮춰 KV 총량을 줄이려는 hybrid 설계의 동기다.",
   },
   {
     from: "attention-visibility",
@@ -81811,7 +81811,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-cache-decode-state",
     relation: "contrasts",
     reason:
-      "압축된 key-value 연관 state와 token별 명시적 기록이 같은 request 안에서 서로 다른 실패 모드를 책임지는 역할 분담을 대비합니다.",
+      "압축된 key-value 연관 state와 token별 명시적 기록이 같은 request 안에서 서로 다른 실패 모드를 맡는 역할 분담을 대비한다.",
   },
   {
     from: "retrieval-compression-tradeoff",
@@ -82000,7 +82000,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "long-context-scope-decomposition",
     relation: "constrains",
     reason:
-      "Prefill의 n² 항이 지배한다는 phase 성질이, 이 글이 다루지 않는 메모리 축이 별도 문제로 남는 이유다.",
+      "Prefill의 n² 항이 지배한다는 phase 성질 때문에, 이 글이 다루지 않는 메모리 축은 별도 문제로 남는다.",
   },
   {
     from: "long-context-scope-decomposition",
@@ -82014,35 +82014,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-cache-representation-design-axis",
     relation: "prerequisite",
     reason:
-      "Head 수를 줄이는 GQA·MQA 를 알아야 그것을 latent 압축과 나란히 놓는 상위 설계 축이 보입니다.",
+      "Head 수를 줄이는 GQA·MQA를 알아야 그것을 latent 압축과 나란히 놓는 상위 설계 축이 보인다.",
   },
   {
     from: "mla-latent-kv-compression",
     to: "kv-cache-representation-design-axis",
     relation: "extends",
     reason:
-      "Low-rank latent로 KV를 압축하는 MLA의 구체 방법을, GQA와 함께 같은 설계 축의 다른 점으로 놓는다.",
+      "Low-rank latent로 KV를 압축하는 MLA의 구체적 방법을 GQA와 함께 같은 설계 축의 다른 점으로 놓는다.",
   },
   {
     from: "per-token-kv-byte",
     to: "kv-cache-representation-design-axis",
     relation: "prerequisite",
     reason:
-      "Token 당 byte 를 세는 식이 있어야 GQA 와 MLA 가 그 byte 를 어디서 줄이는지 비교할 수 있습니다.",
+      "Token당 byte를 세는 식이 있어야 GQA와 MLA가 그 byte를 어디에서 줄이는지 비교할 수 있다.",
   },
   {
     from: "kv-cache-representation-design-axis",
     to: "kv-cache-capacity-vs-bandwidth-saving",
     relation: "produces",
     reason:
-      "저장 byte 를 줄이는 자리(GQA)와 저장 byte 에 읽기 연산을 더해 줄이는 자리(MLA)가 서로 다른 절감 축을 만듭니다.",
+      "저장 byte를 줄이는 자리(GQA)와 저장 byte에 읽기 연산을 더해 줄이는 자리(MLA)가 서로 다른 절감 축을 만든다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "kv-cache-capacity-vs-bandwidth-saving",
     relation: "constrains",
     reason:
-      "Decode 가 memory bandwidth 로 시간이 정해진다는 성질이 있어야 bandwidth saving 이 실제로 step 시간을 줄이는지, 아니면 새 compute 로 상쇄되는지를 판단할 수 있습니다.",
+      "Decode 시간이 memory bandwidth 로 정해진다는 성질이 있어야 bandwidth saving 이 실제로 step 시간을 줄이는지, 새 compute 로 상쇄되는지 판단할 수 있다.",
   },
   {
     from: "system-prompt-role",
@@ -84295,7 +84295,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-monitoring-layers-taxonomy",
     relation: "prerequisite",
     reason:
-      "요청이 거치는 validation·scheduling·execution 수명주기 단계가 있어야 각 층(model/system/input/output)이 무엇을 관측 대상으로 삼을지 정할 수 있습니다.",
+      "요청이 거치는 validation·scheduling·execution 수명주기 단계가 있어야 층(model/system/input/output)마다 무엇을 관측 대상으로 삼을지 정할 수 있다.",
   },
   {
     from: "llm-monitoring-layers-taxonomy",
@@ -84309,7 +84309,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distributed-tracing-and-llm-trace-types",
     relation: "prerequisite",
     reason:
-      "요청 수명주기의 각 단계(retrieval·execution·streaming)가 trace span으로 기록될 대상이 됩니다.",
+      "요청 수명주기의 각 단계(retrieval·execution·streaming)가 trace span으로 기록할 대상이 된다.",
   },
   {
     from: "distributed-tracing-and-llm-trace-types",
@@ -84323,7 +84323,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "token-and-latency-breakdown",
     relation: "extends",
     reason:
-      "TTFT·ITL·TPOT로 이미 나눈 시간 축 위에, GPU 계산만 재는 model latency와 gateway·queue까지 더한 application latency라는 소유 층 축을 추가로 나눕니다.",
+      "TTFT·ITL·TPOT로 이미 나눈 시간 축 위에, GPU 계산만 재는 model latency와 gateway·queue까지 더한 application latency라는 소유 층 축을 하나 더 나눈다.",
   },
   {
     from: "llm-monitoring-layers-taxonomy",
@@ -84505,7 +84505,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "application-cache-taxonomy",
     relation: "prerequisite",
     reason:
-      "Cache lookup은 이 요청 수명주기의 validation 이후·execution 이전 자리에 끼워 넣는 단계이므로 수명주기 구조가 먼저 있어야 캐시가 어디를 건너뛰는지 설명할 수 있습니다.",
+      "Cache lookup은 이 요청 수명주기에서 validation 이후·execution 이전 자리에 끼워 넣는 단계라서, 수명주기 구조가 먼저 있어야 캐시가 어디를 건너뛰는지 설명할 수 있다.",
   },
   {
     from: "embedding-similarity-score-boundary",
@@ -84533,7 +84533,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "automatic-prefix-cache-scope",
     relation: "contrasts",
     reason:
-      "둘 다 '캐시'로 불리지만 이 글의 application cache는 애플리케이션 코드가 LLM 호출·검색·도구 실행 자체를 건너뛰는 상위 층이고, automatic prefix cache scope는 GPU 안에서 KV 값을 재사용하는 하위 층이라 저장 대상과 무효화 조건이 다릅니다.",
+      "둘 다 '캐시'라고 부르지만, 이 글의 application cache 는 애플리케이션 코드가 LLM 호출·검색·도구 실행 자체를 건너뛰는 상위 층이고 automatic prefix cache scope 는 GPU 안에서 KV 값을 재사용하는 하위 층이라 저장 대상과 무효화 조건이 다르다.",
   },
   {
     from: "application-cache-taxonomy",
@@ -84561,7 +84561,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prefix-cache-hit-rate",
     relation: "extends",
     reason:
-      "이 글의 일반적인 hit/(hit+miss) 공식을, token 단위로 세는 GPU KV block 재사용 지표(prefix cache hit rate)에 특화한 것이 그 개념입니다.",
+      "이 글의 일반적인 hit/(hit+miss) 공식을 token 단위로 세는 GPU KV block 재사용 지표(prefix cache hit rate)에 특화한 것이 그 개념이다.",
   },
   {
     from: "application-cache-taxonomy",
@@ -84575,7 +84575,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-gateway-and-unified-api",
     relation: "prerequisite",
     reason:
-      "Gateway는 이 요청 수명주기가 시작되기 전, 즉 어느 model endpoint로 요청을 보낼지 정하는 앞단에 위치하므로 수명주기 구조가 먼저 있어야 합니다.",
+      "Gateway는 이 요청 수명주기가 시작되기 전, 곧 어느 model endpoint로 요청을 보낼지 정하는 앞단에 있으므로 수명주기 구조가 먼저 있어야 한다.",
   },
   {
     from: "llm-gateway-and-unified-api",
@@ -84638,7 +84638,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rate-limiting-algorithms",
     relation: "contrasts",
     reason:
-      "이 글의 rate limiting은 트래픽 문 앞에서 요청·token·동시 진행 건수를 세는 층이고, context-concurrency admission은 GPU scheduler 안에서 KV budget과 함께 admission 상한을 정하는 다른 층입니다.",
+      "이 글의 rate limiting은 트래픽 문 앞에서 요청·token·동시 진행 건수를 세는 층이고, context-concurrency admission은 GPU scheduler 안에서 KV budget과 함께 admission 상한을 정하는 다른 층이다.",
   },
   {
     from: "rate-limiting-algorithms",
@@ -84652,7 +84652,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "load-shedding-and-admission-policy",
     relation: "contrasts",
     reason:
-      "이 글의 admission policy는 요청이 스케줄러에 들어가기 전 문 앞 단계이고, request admission control은 이미 들어간 요청을 GPU step 단위 memory·sequence 수 기준으로 admission하는 다른 층입니다.",
+      "이 글의 admission policy는 요청이 스케줄러에 들어가기 전, 문 앞의 단계다. request admission control은 이미 들어간 요청을 GPU step 단위의 memory·sequence 수 기준으로 admission하는 다른 층이다.",
   },
   {
     from: "circuit-breaker-and-health-check",
@@ -85477,98 +85477,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantization-level-vram-tradeoff",
     relation: "extends",
     reason:
-      "dtype별 byte 장부 계산을 Q8·NVFP4처럼 block scale이 붙는 구체적 quantization level까지 확장합니다.",
+      "dtype별 byte 장부 계산을 Q8·NVFP4처럼 block scale이 붙는 구체적 quantization level까지 넓힌다.",
   },
   {
     from: "quantization-method-format-boundary",
     to: "quantization-level-vram-tradeoff",
     relation: "prerequisite",
     reason:
-      "Method·numerical format·container 층을 먼저 구분해야 Q8·NVFP4를 서로 다른 method가 아니라 같은 층의 format으로 비교할 수 있습니다.",
+      "method·numerical format·container 층을 먼저 구별해야 Q8·NVFP4를 다른 method가 아니라 같은 층의 format으로 비교할 수 있다.",
   },
   {
     from: "quantization-level-vram-tradeoff",
     to: "model-vram-known-floor",
     relation: "constrains",
     reason:
-      "선택한 quantization level의 평균 bit 폭이 known floor 계산에 들어가는 weight payload 크기를 직접 바꿉니다.",
+      "고른 quantization level의 평균 bit 폭이 known floor 계산에 들어가는 weight payload 크기를 곧바로 바꾼다.",
   },
   {
     from: "model-vram-known-floor",
     to: "vram-budgeting-components",
     relation: "extends",
     reason:
-      "Known floor 공식을 model residency 제약, full-context 최악 사례, cache optimization 절감으로 구체화합니다.",
+      "known floor 공식을 model residency 제약, full-context 최악 사례, cache optimization 절감으로 구체화한다.",
   },
   {
     from: "model-request-memory-growth-classes",
     to: "vram-budgeting-components",
     relation: "extends",
     reason:
-      "Token 비례 KV 성장 항을 full context 가정과 KV dtype 절감이라는 실무 적용으로 이어갑니다.",
+      "token에 비례하는 KV 성장 항을 full context 가정과 KV dtype 절감이라는 실무 적용으로 잇는다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "vram-budgeting-components",
     relation: "contrasts",
     reason:
-      "Block 단위 physical allocator 최적화는 이 글이 다루는 KV dtype 절감과 다른 layer에서 동작하는 별도 기법입니다.",
+      "Block 단위 physical allocator 최적화는 이 글이 다루는 KV dtype 절감과 다른 layer 에서 동작하는 별도 기법이다.",
   },
   {
     from: "vram-budgeting-components",
     to: "multi-gpu-vram-strategies",
     relation: "prerequisite",
     reason:
-      "Model residency가 device 하나에 들어가지 않는다는 판정이 있어야 여러 GPU 전략을 검토할 필요가 생깁니다.",
+      "model residency가 device 하나에 안 들어간다는 판정이 있어야 여러 GPU 전략을 따질 까닭이 생긴다.",
   },
   {
     from: "gpu-memory-capacity-fabric-fit",
     to: "multi-gpu-vram-strategies",
     relation: "prerequisite",
     reason:
-      "Capacity와 fabric topology를 비교하는 일반 적합성 검사가 있어야 이 글의 2-way 분배·offload 선택을 적용할 수 있습니다.",
+      "capacity와 fabric topology를 견주는 일반 적합성 검사가 있어야 이 글의 2-way 분배·offload 선택을 적용할 수 있다.",
   },
   {
     from: "tensor-parallel-linear-sharding",
     to: "multi-gpu-vram-strategies",
     relation: "prerequisite",
     reason:
-      "Weight를 열·행으로 나누는 tensor parallel 분할 방법이 있어야 2-way GPU 구성의 실제 배분이 성립합니다.",
+      "weight를 열·행으로 나누는 tensor parallel 분할 방법이 있어야 2-way GPU 구성의 실제 배분이 성립한다.",
   },
   {
     from: "nvlink-device-fabric-boundary",
     to: "multi-gpu-vram-strategies",
     relation: "constrains",
     reason:
-      "Node-local NVLink 대역폭 여부가 2-way 구성에서 partition traffic이 감당 가능한지 제한합니다.",
+      "node-local NVLink 대역폭이 있느냐가 2-way 구성에서 partition traffic을 감당할 수 있는지를 제한한다.",
   },
   {
     from: "moe-residency-active-path-boundary",
     to: "moe-vram-serving-tradeoff",
     relation: "extends",
     reason:
-      "Total residency와 active path 경계 구분을 dense와의 decode bandwidth 수치 비교로 구체화합니다.",
+      "total 상주와 active path의 경계 구분을 dense와의 decode bandwidth 수치 비교로 구체화한다.",
   },
   {
     from: "moe-sparsity-ratio",
     to: "moe-vram-serving-tradeoff",
     relation: "prerequisite",
     reason:
-      "Active/total parameter 비율이 있어야 그 비율이 decode weight read bytes로 실제로 어떻게 옮겨지는지 계산할 수 있습니다.",
+      "active/total parameter 비율이 있어야 그 비율이 decode의 weight read byte로 실제 어떻게 옮겨지는지 계산할 수 있다.",
   },
   {
     from: "decode-memory-bound-regime",
     to: "moe-vram-serving-tradeoff",
     relation: "contrasts",
     reason:
-      "Dense decode가 total weight bandwidth로 정해지는 성질과 MoE decode가 active weight만 읽는 성질을 대조합니다.",
+      "Dense decode가 total weight bandwidth로 정해지는 성질과 MoE decode가 active weight만 읽는 성질을 대조한다.",
   },
   {
     from: "moe-vram-serving-tradeoff",
     to: "multi-gpu-vram-strategies",
     relation: "constrains",
     reason:
-      "Capacity는 크지만 bandwidth 요구가 작은 MoE serving profile이 consumer GPU에서 어떤 전략이 필요한지 제한합니다.",
+      "capacity 요구는 크지만 bandwidth 요구가 작은 MoE serving profile이 consumer GPU에서 어떤 전략을 필요로 하는지 제한한다.",
   },
   {
     from: "backpropagation",
@@ -85631,7 +85631,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "quantization-level-vram-tradeoff",
     relation: "prerequisite",
     reason:
-      "NVFP4의 E2M1 payload·block/tensor scale 정의가 있어야 그 형식이 만드는 평균 bit 폭과 VRAM 크기를 계산할 수 있습니다.",
+      "NVFP4의 E2M1 payload와 block/tensor scale 정의가 있어야 그 형식의 평균 bit 폭과 VRAM 크기를 계산할 수 있다.",
   },
   {
     from: "loss-objective",
@@ -85763,7 +85763,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "qwen4exp-request-state-triplet",
     relation: "prerequisite",
     reason:
-      "토큰마다 커지는 K/V 기록의 정의가 있어야 희소 attention 층에서도 저장량은 줄지 않는다는 결론을 계산으로 확인할 수 있습니다.",
+      "토큰마다 커지는 K/V 기록의 정의가 있어야 희소 attention 층에서도 저장량은 줄지 않는다는 결론을 계산으로 확인할 수 있다.",
   },
   {
     from: "recurrent-fixed-size-state",
@@ -85889,7 +85889,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capacity-versus-communication-gate",
     relation: "prerequisite",
     reason:
-      "전체 expert가 상주해야 한다는 제약이 있어야 용량 병목과 통신 병목 중 무엇이 먼저인지 가릅니다.",
+      "전체 expert가 올라가 있어야 한다는 제약이 있어야 용량 병목과 통신 병목 가운데 무엇이 먼저인지 가를 수 있다.",
   },
   {
     from: "teacher-student-distillation-framework",
@@ -86766,7 +86766,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "prefill-decode-execution-phase",
     to: "service-abstraction-metric-blindness",
     relation: "prerequisite",
-    reason: "요청 비용의 분산이 왜 큰지가 두 단계의 성질에서 나옵니다.",
+    reason: "요청 비용의 분산이 왜 큰지는 두 단계의 성질에서 나온다.",
   },
   {
     from: "group-scheduled-replica",
@@ -86808,7 +86808,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "service-abstraction-metric-blindness",
     relation: "prerequisite",
     reason:
-      "캐시 공간이 어떻게 잡히는지를 알아야 그 사용률이 왜 선택 신호가 되는지 읽힙니다.",
+      "캐시 공간이 어떻게 잡히는지 알아야 그 사용률이 왜 선택 신호가 되는지 읽힌다.",
   },
   {
     from: "gpu-and-queue-monitoring",
@@ -89476,14 +89476,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ttft-routing-vs-engine-split",
     relation: "prerequisite",
     reason:
-      "엔진 큐에서 기다리는 시간이 무엇으로 정해지는지를 알아야 TTFT의 뒤 덩어리를 해석할 수 있습니다.",
+      "엔진 큐에서 기다리는 시간이 무엇으로 정해지는지 알아야 TTFT의 뒤 덩어리를 해석할 수 있다.",
   },
   {
     from: "prefix-cache-matching",
     to: "ttft-routing-vs-engine-split",
     relation: "optimizes",
     reason:
-      "앞부분이 캐시에 있는 파드로 보내면 prefill 항이 줄어들어 뒤 덩어리가 작아집니다.",
+      "앞부분이 캐시에 있는 파드로 보내면 prefill 항이 줄어 뒤 덩어리가 작아진다.",
   },
   {
     from: "streaming-commit-point",
@@ -89497,7 +89497,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ttft-routing-vs-engine-split",
     relation: "constrains",
     reason:
-      "KV 공간이 모자라 요청이 배치에 끼지 못하면 큐 대기 항이 늘어나 라우팅이 고른 파드의 값이 예측과 달라집니다.",
+      "KV 공간이 모자라 요청이 배치에 끼지 못하면 큐 대기 항이 늘어, 라우팅이 고른 파드의 값이 예측과 달라진다.",
   },
   {
     from: "failure-absorption-ladder",
@@ -89531,7 +89531,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "saturation-is-not-failure",
     relation: "prerequisite",
     reason:
-      "KV가 모자라 요청이 배치에 끼지 못하는 상태가 무엇인지 알아야 그것을 장애와 구분할 수 있습니다.",
+      "KV가 모자라 요청이 배치에 끼지 못하는 상태가 무엇인지 알아야 그것을 장애와 구분할 수 있다.",
   },
   {
     from: "request-path-control-path-split",
@@ -89545,7 +89545,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "state-authority-and-failure-mode",
     relation: "contrasts",
     reason:
-      "캐시는 잃어도 다시 계산하면 되는 상태라 권위 저장소가 필요 없고, 옮기는 값이 다시 계산하는 값보다 큽니다.",
+      "캐시는 잃어도 다시 계산하면 되는 상태라 권위 저장소가 필요 없고, 옮기는 값이 다시 계산하는 값보다 크다.",
   },
   {
     from: "reserved-vs-elastic-rental",
@@ -89629,7 +89629,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "routing-policy-sets-hit-rate",
     relation: "prerequisite",
     reason:
-      "적중률이 prefill 절감량에 비례하는 지표로 정의되어 있어야 라우팅 정책이 일감을 바꾼다는 말이 성립합니다.",
+      "적중률이 prefill 절감량에 비례하는 지표로 정의되어 있어야 라우팅 정책이 일감을 바꾼다는 말이 성립한다.",
   },
   {
     from: "routing-policy-sets-hit-rate",
@@ -92599,7 +92599,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-conditional-rescaling",
     relation: "extends",
     reason:
-      "같은 기준 이동의 동치를 이해한 뒤 안전한 조건에서 보정을 생략하는 분기를 비교합니다.",
+      "같은 기준 이동의 동치를 이해한 다음, 안전한 조건에서 보정을 건너뛰는 분기를 비교한다.",
     from: "online-softmax",
   },
   {
@@ -92912,7 +92912,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "runtime-warmup-cold-start",
     relation: "optimizes",
     reason:
-      "반복 캡처의 시작 비용을 줄이는 설계이며 환경 초기화와 가중치 적재를 제외한 연구 측정 경계를 따로 유지합니다.",
+      "반복 캡처의 시작 비용을 줄이는 설계이며, 환경 초기화와 가중치 적재를 제외한 연구 측정 경계를 따로 유지한다.",
   },
   {
     from: "word-embedding-lookup",
@@ -96230,14 +96230,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-cache-quantization",
     relation: "prerequisite",
     reason:
-      "token당 KV byte 장부가 있어야 원소 byte를 절반으로 줄였을 때 pool이 담는 token 수를 계산할 수 있습니다.",
+      "token당 KV byte 장부가 있어야 원소 byte를 절반으로 줄였을 때 pool이 담는 token 수를 계산할 수 있다.",
   },
   {
     from: "kv-cache-decode-state",
     to: "kv-cache-quantization",
     relation: "prerequisite",
     reason:
-      "KV가 decode마다 다시 읽히는 상태라는 사실이 쓰기와 읽기 두 지점을 만듭니다.",
+      "KV가 decode마다 다시 읽히는 상태라는 사실이 쓰기와 읽기라는 두 지점을 만든다.",
   },
   {
     from: "floating-point-quantization-formats",
@@ -96284,35 +96284,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "guaranteed-no-evict-reservation",
     relation: "prerequisite",
     reason:
-      "KV를 block 단위로 나눠 받는 구조가 있어야 받을 때 몇 block을 떼어 둘지 정할 수 있습니다.",
+      "KV 를 block 단위로 나눠 받는 구조가 있어야 받을 때 몇 block 을 떼어 둘지 정할 수 있다.",
   },
   {
     from: "guaranteed-no-evict-reservation",
     to: "recompute-preemption",
     relation: "contrasts",
     reason:
-      "끝까지 예약하면 내보낼 일이 없고, 그때그때 받으면 자리가 모자랄 때 내보낸 요청을 다시 계산합니다.",
+      "끝까지 예약하면 내보낼 일이 없고, 그때그때 받으면 자리가 모자랄 때 내보낸 요청을 다시 계산한다.",
   },
   {
     from: "kv-pressure-preemption",
     to: "guaranteed-no-evict-reservation",
     relation: "contrasts",
     reason:
-      "KV 압박이 생긴 뒤 요청을 내보내는 방식과 압박이 생기지 않게 미리 예약하는 방식은 같은 문제의 반대 답입니다.",
+      "KV 압박이 생긴 뒤 요청을 내보내는 방식과 압박이 생기지 않게 미리 예약하는 방식은, 같은 문제에 대한 반대의 답이다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "guaranteed-no-evict-reservation",
     relation: "prerequisite",
     reason:
-      "매 step 새 요청을 넣는 batching이 있어야 step마다 수용 여부를 판단하는 정책이 의미를 갖습니다.",
+      "매 step 새 요청을 넣는 batching이 있어야, step마다 수용할지 판단하는 정책이 의미를 갖는다.",
   },
   {
     from: "kv-block-address-translation",
     to: "layer-packed-kv-block-pool",
     relation: "prerequisite",
     reason:
-      "논리 위치를 물리 block으로 바꾸는 규칙 위에서 그 block을 메모리에 어떤 모양으로 둘지 정합니다.",
+      "논리 위치를 물리 block 으로 바꾸는 규칙 위에서 그 block 을 메모리에 어떤 모양으로 둘지 정한다.",
   },
   {
     from: "layer-packed-kv-block-pool",
@@ -96326,35 +96326,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "partial-kv-block-reuse",
     relation: "extends",
     reason:
-      "full block 단위의 앞부분 일치를 block 안의 일부 token 일치까지 넓힙니다.",
+      "full block 단위의 앞부분 일치를 block 안의 일부 token 일치까지 넓힌다.",
   },
   {
     from: "radix-tree-kv-cache",
     to: "partial-kv-block-reuse",
     relation: "prerequisite",
     reason:
-      "tree에서 앞부분만 같은 node를 찾아야 부분 일치 block을 고를 수 있습니다.",
+      "tree에서 앞부분만 같은 node를 찾아야 부분 일치 block을 고를 수 있다.",
   },
   {
     from: "kv-free-queue-eviction",
     to: "priority-kv-retention-offload",
     relation: "contrasts",
     reason:
-      "vLLM은 한 줄 free queue의 오래된 순서로, TensorRT-LLM은 우선순위 줄을 먼저 보고 그 안에서 오래된 순서로 지웁니다.",
+      "vLLM 은 한 줄 free queue 의 오래된 순서로, TensorRT-LLM 은 우선순위 줄을 먼저 보고 그 안에서 오래된 순서로 지운다.",
   },
   {
     from: "radix-tree-kv-cache",
     to: "priority-kv-retention-offload",
     relation: "constrains",
     reason:
-      "tree에서 자식이 없는 leaf block만 지울 수 있어 공통 앞부분은 뒤의 가지가 먼저 지워져야 합니다.",
+      "tree에서는 자식이 없는 leaf block만 지울 수 있어, 공통 앞부분을 지키려면 뒤의 가지가 먼저 지워져야 한다.",
   },
   {
     from: "slot-mapping",
     to: "fused-attention-op-boundary",
     relation: "prerequisite",
     reason:
-      "새 K·V를 어느 slot에 쓸지 정해져 있어야 그 쓰기를 RoPE·양자화와 한 kernel에 합칠 수 있습니다.",
+      "새 K·V를 어느 slot에 쓸지 정해져 있어야 그 쓰기를 RoPE·양자화와 한 kernel에 합칠 수 있다.",
   },
   {
     from: "attention-backend-selection",
@@ -96368,7 +96368,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "xqa-gqa-grouped-decode-kernel",
     relation: "prerequisite",
     reason:
-      "query head 여러 개가 KV head 하나를 공유해야 그 묶음을 한 tile의 행으로 모을 수 있습니다.",
+      "query head 여러 개가 KV head 하나를 공유해야 그 묶음을 한 tile의 행으로 모을 수 있다.",
   },
   {
     from: "fused-attention-op-boundary",
@@ -96402,7 +96402,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-token-kv-footprint",
     relation: "prerequisite",
     reason:
-      "자리 하나의 KV byte를 알아야 사진 전체의 KV를 곱으로 셀 수 있습니다.",
+      "자리 하나의 KV byte를 알아야 사진 전체의 KV를 곱으로 셀 수 있다.",
   },
   {
     from: "image-placeholder-expansion",
@@ -96416,7 +96416,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multimodal-content-hash-cache-key",
     relation: "extends",
     reason:
-      "앞 block hash와 token ID로 만든 block 열쇠에 사진 hash와 위치를 추가 키로 덧붙입니다.",
+      "앞 block hash 와 token ID 로 만든 block 열쇠에 사진 hash 와 위치를 추가 키로 덧붙인다.",
   },
   {
     from: "multimodal-content-hash-cache-key",
@@ -96437,14 +96437,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "encoder-compute-budget",
     relation: "prerequisite",
     reason:
-      "매 step마다 일감을 다시 조립하는 구조여야 step 단위 encoder 예산이 의미를 가집니다.",
+      "매 step마다 일감을 다시 짜는 구조여야 step 단위 encoder 예산이 의미를 가진다.",
   },
   {
     from: "prefix-cache-matching",
     to: "encoder-compute-budget",
     relation: "constrains",
     reason:
-      "hit이 사진 중간에서 끝나면 남은 몇 자리를 위해 사진 전체 예산을 써야 합니다.",
+      "hit이 사진 중간에서 끝나면 남은 몇 자리를 위해 사진 전체 예산을 써야 한다.",
   },
   {
     from: "multimodal-processor-cache",
@@ -96479,14 +96479,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "segmented-gather-lora-kernel",
     relation: "prerequisite",
     reason:
-      "step마다 batch 구성이 바뀌므로 adapter 구간 표도 step마다 다시 만들어야 합니다.",
+      "Step마다 batch 구성이 바뀌므로 adapter 구간 표도 step마다 다시 만들어야 한다.",
   },
   {
     from: "per-token-kv-byte",
     to: "unified-adapter-kv-paging",
     relation: "prerequisite",
     reason:
-      "adapter page를 KV token 수로 환산하려면 token당 KV byte를 알아야 합니다.",
+      "adapter page를 KV token 수로 환산하려면 token당 KV byte를 알아야 한다.",
   },
   {
     from: "multi-lora-serving-and-adapter-switching",
@@ -96521,7 +96521,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adapter-aware-admission",
     relation: "extends",
     reason:
-      "KV 자리만 세던 batch 구성에 adapter 종류·page라는 두 번째 자원을 더합니다.",
+      "KV 자리만 세던 batch 구성에 adapter 종류·page라는 두 번째 자원을 더한다.",
   },
   {
     from: "token-embedding",
@@ -96534,7 +96534,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "per-token-kv-byte",
     to: "soft-prompt-serving-cost",
     relation: "prerequisite",
-    reason: "가상 token 20개의 KV를 token당 byte로 곱해 요청당 비용을 셉니다.",
+    reason: "가상 token 20개의 KV에 token당 byte를 곱해 요청당 비용을 센다.",
   },
   {
     from: "soft-prompt-serving-cost",
@@ -96548,7 +96548,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "adapter-scoped-prefix-cache-key",
     relation: "prerequisite",
     reason:
-      "block hash의 extra key 자리에 adapter 이름과 embedding hash가 들어갑니다.",
+      "block hash 의 extra key 자리에 adapter 이름과 embedding hash 가 들어간다.",
   },
   {
     from: "adapter-scoped-prefix-cache-key",
@@ -96569,14 +96569,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-cell-sequence-bitset",
     relation: "prerequisite",
     reason:
-      "위치마다 남기는 K·V 기록이 무엇인지 알아야 그 기록을 어느 칸에 둘지 정하는 배열을 읽을 수 있습니다.",
+      "위치마다 남기는 K·V 기록이 무엇인지 알아야 그 기록을 어느 칸에 둘지 정하는 배열을 읽을 수 있다.",
   },
   {
     from: "kv-block-address-translation",
     to: "kv-cell-sequence-bitset",
     relation: "contrasts",
     reason:
-      "vLLM은 요청별 block 목록으로 자기 기록을 찾고, llama.cpp는 목록 없이 cell마다 sequence 비트를 둡니다.",
+      "vLLM 은 요청별 block 목록으로 자기 기록을 찾고, llama.cpp 는 목록 없이 cell 마다 sequence 비트를 둔다.",
   },
   {
     from: "kv-cell-sequence-bitset",
@@ -96589,7 +96589,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kq-mask-cell-range-read",
     relation: "contrasts",
     reason:
-      "block table은 자기 block만 읽고, cell 범위 읽기는 범위 전체를 읽은 뒤 남의 칸을 지웁니다.",
+      "block table은 자기 block만 읽고, cell 범위 읽기는 범위 전체를 읽은 뒤 남의 칸을 지운다.",
   },
   {
     from: "kv-cell-sequence-bitset",
@@ -96610,7 +96610,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "unified-vs-per-slot-kv-stream",
     relation: "prerequisite",
     reason:
-      "cell 하나의 byte를 알아야 n_ctx를 나눈 몫이 몇 GiB인지 셀 수 있습니다.",
+      "cell 하나의 byte를 알아야 n_ctx를 나눈 몫이 몇 GiB인지 셀 수 있다.",
   },
   {
     from: "quantization-granularity-and-block-scaling",
@@ -96645,35 +96645,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "layer-count-offload-split",
     relation: "extends",
     reason:
-      "CPU/GPU offloading의 한 구현으로 층 번호 하나로 경계를 정하고 decode의 CPU 층을 CPU에서 계산합니다.",
+      "CPU/GPU offloading을 구현한 한 방식으로, 층 번호 하나로 경계를 정하고 decode의 CPU 층은 CPU에서 계산한다.",
   },
   {
     from: "per-token-kv-byte",
     to: "layer-count-offload-split",
     relation: "prerequisite",
     reason:
-      "GPU 층마다 KV도 같은 device에 놓이므로 층당 KV byte가 -ngl 상한 계산에 들어갑니다.",
+      "GPU에 올린 층은 KV도 같은 device에 놓이므로 층당 KV byte가 -ngl 상한 계산에 들어간다.",
   },
   {
     from: "kv-block-address-translation",
     to: "token-granular-two-level-kv-pool",
     relation: "contrasts",
     reason:
-      "vLLM은 16칸 block과 block table로, SGLang 기본값은 한 token 칸과 요청별 칸 번호 표로 같은 논리→물리 연결을 만듭니다.",
+      "vLLM 은 16칸 block 과 block table 로, SGLang 기본값은 한 token 칸과 요청별 칸 번호 표로 같은 논리→물리 연결을 만든다.",
   },
   {
     from: "token-granular-two-level-kv-pool",
     to: "radix-tree-kv-cache",
     relation: "prerequisite",
     reason:
-      "radix node가 담는 값이 token_to_kv pool의 칸 번호라서, page 1의 칸 단위가 재사용 길이의 단위를 정합니다.",
+      "radix node가 담는 값이 token_to_kv pool의 칸 번호라서, page 1의 칸 단위가 재사용 길이의 단위를 정한다.",
   },
   {
     from: "memory-admission-control",
     to: "new-token-ratio-admission",
     relation: "extends",
     reason:
-      "현재 빈 칸만 보던 수용 판정에 실행 중 요청의 미래 출력을 비율로 줄여 넣습니다.",
+      "지금의 빈 칸만 보던 수용 판정에, 실행 중인 요청의 앞으로의 출력을 비율로 줄여 넣는다.",
   },
   {
     from: "new-token-ratio-admission",
@@ -96694,28 +96694,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "decode-retraction",
     relation: "contrasts",
     reason:
-      "둘 다 KV를 버리고 다시 계산하지만 retract는 출력이 적은 요청부터 고르고 비율을 재계산합니다.",
+      "둘 다 KV를 버리고 다시 계산하지만, retract는 출력이 적은 요청부터 고르고 비율을 재계산한다.",
   },
   {
     from: "gpu-queue-starvation",
     to: "overlap-batch-scheduler",
     relation: "prerequisite",
     reason:
-      "CPU가 결과를 처리하는 동안 GPU 명령 queue가 비는 현상이 이 반복문이 없애려는 빈칸입니다.",
+      "CPU가 결과를 처리하는 동안 GPU 명령 queue가 비는 현상이 이 반복문이 없애려는 빈칸이다.",
   },
   {
     from: "cpu-gpu-synchronization-point",
     to: "overlap-batch-scheduler",
     relation: "prerequisite",
     reason:
-      "다음 입력 token을 CPU로 읽는 동기화 지점을 GPU 버퍼 참조로 바꿔야 한 batch 앞서 제출할 수 있습니다.",
+      "다음 입력 token을 CPU로 읽는 동기화 지점을 GPU 버퍼 참조로 바꿔야 한 batch 앞서 제출할 수 있다.",
   },
   {
     from: "iteration-level-continuous-batching",
     to: "overlap-batch-scheduler",
     relation: "extends",
     reason:
-      "step마다 batch를 다시 고르는 반복문의 CPU 일을 GPU 계산과 겹치도록 순서를 바꿉니다.",
+      "step마다 batch를 다시 고르는 반복문의 CPU 일이 GPU 계산과 겹치도록 순서를 바꾼다.",
   },
   {
     from: "sliding-window-local-attention",
@@ -96784,13 +96784,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-storage-unit-tail-waste",
     relation: "prerequisite",
     reason:
-      "token 하나의 KV 크기를 알아야 묶음 단위의 빈칸을 byte로 바꿀 수 있습니다.",
+      "token 하나의 KV 크기를 알아야 묶음 단위의 빈칸을 byte로 바꿀 수 있다.",
   },
   {
     from: "paged-kv-block-allocation",
     to: "kv-storage-unit-tail-waste",
     relation: "prerequisite",
-    reason: "block으로 나눠 받는 구조가 있어야 마지막 block의 빈칸이 생깁니다.",
+    reason: "block 으로 나눠 받는 구조가 있어야 마지막 block 의 빈칸이 생긴다.",
   },
   {
     from: "kv-storage-unit-tail-waste",
@@ -96815,7 +96815,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kv-output-reservation-spectrum",
     relation: "constrains",
     reason:
-      "필요할 때만 받는 정책은 자리가 모자랄 때 재계산 선점으로 대가를 치릅니다.",
+      "필요할 때만 받는 정책은 자리가 모자랄 때 재계산 선점으로 대가를 치른다.",
   },
   {
     from: "kv-storage-unit-tail-waste",
@@ -96833,7 +96833,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "prefix-cache-matching",
     to: "inference-engine-design-axes",
     relation: "prerequisite",
-    reason: "재사용 길이를 정하는 규칙이 셋째 결정입니다.",
+    reason: "재사용 길이를 정하는 규칙이 셋째 결정이다.",
   },
   {
     from: "overlap-batch-scheduler",
@@ -97195,9 +97195,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "latency-percentile-distribution", to: "agent-p25-output-speed", relation: "prerequisite", reason: "요청별 값을 정렬해 백분위 지점을 읽는 규칙을 출력 속도에 적용한다." },
   { from: "agent-p25-output-speed", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "동시 수를 늘리다 P25 출력 속도가 하한 아래로 내려가는 지점이 속도 쪽 상한입니다." },
   { from: "time-to-first-token", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "P95 TTFT 상한은 출력 속도와 함께 통과해야 하는 두 번째 조건이다." },
-  { from: "slo-serving-goodput", to: "max-concurrent-agents-under-slo", relation: "extends", reason: "약속을 통과한 요청만 세는 goodput 관점을 세션 단위의 동시 수 용량으로 확장합니다." },
-  { from: "kv-pool-capacity-budget", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "가중치를 빼고 남은 KV 풀의 크기가 몇 세션의 접두가 상주할 수 있는지를 정합니다." },
-  { from: "prefix-cache-hit-rate", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "붕괴는 적중률이 98.85퍼센트에서 16.78퍼센트로 떨어지는 모습으로 관측되므로 적중률 정의가 먼저 필요합니다." },
+  { from: "slo-serving-goodput", to: "max-concurrent-agents-under-slo", relation: "extends", reason: "약속을 통과한 요청만 세는 goodput의 관점을 세션 단위의 동시 수 용량으로 넓힌다." },
+  { from: "kv-pool-capacity-budget", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "가중치를 빼고 남은 KV 풀의 크기가 몇 세션의 접두가 상주할 수 있는지를 정한다." },
+  { from: "prefix-cache-hit-rate", to: "prefix-cache-context-thrashing", relation: "prerequisite", reason: "붕괴는 적중률이 98.85퍼센트에서 16.78퍼센트로 떨어지는 모습으로 관측되므로 적중률 정의가 먼저 필요하다." },
   { from: "prefix-cache-context-thrashing", to: "max-concurrent-agents-under-slo", relation: "constrains", reason: "풀을 넘는 동시 수에서는 다시 계산이 늘어 속도와 TTFT가 함께 무너지므로 메모리 쪽 상한이 됩니다." },
   { from: "priority-kv-retention-offload", to: "prefix-cache-context-thrashing", relation: "optimizes", reason: "밀려난 접두를 지우지 않고 호스트 메모리에 내려 두면 다음 턴의 재계산을 가져오기로 바꿀 수 있습니다." },
   { from: "steady-state-measurement-window", to: "closed-loop-agent-trace-replay", relation: "prerequisite", reason: "준비 구간을 버리고 정상 구간에서 끝난 요청만 집계하는 규칙을 동시 수 단계마다 적용합니다." },
@@ -97207,7 +97207,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "pcie-topology-peer-path", to: "pcie-only-moe-node-topology", relation: "prerequisite", reason: "카드 사이 peer 경로가 스위치·소켓·호스트 중 어디를 지나는지 알아야 8장 노드 배치를 고를 수 있습니다." },
   { from: "accelerator-numa-locality", to: "pcie-only-moe-node-topology", relation: "constrains", reason: "카드와 NIC가 어느 소켓 아래 있는지가 소켓 경유 길과 GPUDirect RDMA 경로를 함께 정합니다." },
   { from: "tp-allreduce-per-layer", to: "tp-sync-latency-budget", relation: "prerequisite", reason: "층마다 두 번 all-reduce가 일어난다는 사실이 토큰당 122번이라는 횟수의 출발점입니다." },
-  { from: "tp-sync-latency-budget", to: "decode-memory-bound-regime", relation: "contrasts", reason: "PCIe 노드의 단일 스트림은 가중치 읽기 1.25ms보다 동기화 왕복이 시간을 더 많이 차지해 메모리 바운드 설명과 갈립니다." },
+  { from: "tp-sync-latency-budget", to: "decode-memory-bound-regime", relation: "contrasts", reason: "PCIe 노드의 단일 스트림은 가중치 읽기 1.25ms보다 동기화 왕복이 시간을 더 많이 차지해 메모리 바운드 설명과 갈린다." },
   { from: "pcie-only-moe-node-topology", to: "tp-sync-latency-budget", relation: "constrains", reason: "배치가 정한 길의 길이가 동기화 한 번의 왕복 지연을 정하므로 단일 스트림 속도를 제약합니다." },
   { from: "tp-sync-latency-budget", to: "p2p-latency-concurrency-inversion", relation: "prerequisite", reason: "단일 스트림은 지연이, 고동시성은 한 번에 실어 보내는 양이 지배한다는 구분이 설정 반전을 읽는 전제입니다." },
   { from: "data-parallel-replicas", to: "replica-first-node-network-sizing", relation: "prerequisite", reason: "노드마다 독립 복제본을 두는 데이터 병렬이 노드 사이 카드 통신을 0으로 만드는 근거입니다." },
@@ -97215,21 +97215,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "replica-first-node-network-sizing", to: "expert-parallelism", relation: "contrasts", reason: "노드를 넘는 expert 분산은 층마다 모든 노드가 토큰을 주고받아 PCIe·RoCE 노드에서는 복제본 확장과 반대 선택이 됩니다." },
   { from: "mla-weight-absorption", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "흡수 뒤 decode가 latent 하나를 공유하는 MQA 모양이 되어 나눌 KV head가 1개뿐이라는 것이 복제의 원인입니다." },
   { from: "tensor-parallel-linear-sharding", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "TP가 attention을 head 단위로 나눈다는 규칙을 알아야 head가 하나인 KV가 왜 나뉘지 않는지 설명할 수 있습니다." },
-  { from: "grouped-query-kv-sharing", to: "mla-kv-tp-replication", relation: "contrasts", reason: "GQA는 KV head 수까지 TP로 나뉘고 넘을 때만 복제되는 반면 MLA는 TP 2부터 장마다 통째로 복제됩니다." },
-  { from: "per-token-kv-byte", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "token당 KV byte 공식에 rank가 드는 head 수와 token 나눔을 넣어 장 단위 byte로 바꿉니다." },
+  { from: "grouped-query-kv-sharing", to: "mla-kv-tp-replication", relation: "contrasts", reason: "GQA는 KV head 수까지는 TP로 나뉘고 그것을 넘을 때만 복제되지만, MLA는 TP 2부터 장마다 통째로 복제된다." },
+  { from: "per-token-kv-byte", to: "mla-kv-tp-replication", relation: "prerequisite", reason: "token당 KV byte 공식에 rank가 드는 head 수와 token 나눔을 넣어 장 단위 byte로 바꾼다." },
   { from: "mla-kv-tp-replication", to: "decode-context-parallel", relation: "prerequisite", reason: "같은 KV를 복제로 든 rank가 있어야 그 rank들을 token 축으로 묶어 복제를 분할로 바꿀 수 있습니다." },
   { from: "decode-context-parallel", to: "sequence-and-context-parallel-attention", relation: "extends", reason: "context parallel의 token 축 분할을 decode에 적용하되 KV는 제자리에 두고 query와 부분 결과만 옮깁니다." },
-  { from: "online-softmax", to: "partial-attention-lse-merge", relation: "prerequisite", reason: "조각마다 분모를 갱신하는 online softmax의 보정이 rank 사이 부분 결과를 합치는 같은 원리입니다." },
+  { from: "online-softmax", to: "partial-attention-lse-merge", relation: "prerequisite", reason: "조각마다 분모를 갱신하는 online softmax의 보정과 rank 사이의 부분 결과를 합치는 일은 같은 원리다." },
   { from: "partial-attention-lse-merge", to: "decode-context-parallel", relation: "prerequisite", reason: "rank마다 다른 분모로 계산한 부분 attention을 LSE로 맞춰 더해야 token을 나눠도 값이 같습니다." },
   { from: "kv-cache-quantization", to: "decode-context-parallel", relation: "contrasts", reason: "FP8 KV는 숫자 byte를 줄이고 DCP는 장당 token 수를 줄여, 서로 다른 축의 두 배수가 곱해집니다." },
   { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-union", relation: "extends", reason: "활성 parameter 장부는 요청 하나일 때만 맞고, 동시 요청이 많으면 expert 합집합이 step의 읽기량을 정한다." },
-  { from: "moe-batch-expert-union", to: "decode-memory-bound-regime", relation: "constrains", reason: "batch가 커질수록 MoE decode가 읽는 가중치가 전체에 가까워져 대역폭 상한을 다시 계산하게 합니다." },
-  { from: "grouped-query-kv-sharing", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "KV head 수가 head 축으로 나눌 수 있는 조각 수의 상한이라 사본 배수의 분모가 됩니다." },
+  { from: "moe-batch-expert-union", to: "decode-memory-bound-regime", relation: "constrains", reason: "batch가 커질수록 MoE decode가 읽는 가중치가 전체에 가까워져 대역폭 상한을 다시 계산해야 한다." },
+  { from: "grouped-query-kv-sharing", to: "kv-shard-replication-factor", relation: "prerequisite", reason: "KV head 수가 head 축으로 나눌 수 있는 조각 수의 상한이라 사본 배수의 분모가 된다." },
   { from: "mla-latent-kv-compression", to: "kv-shard-replication-factor", relation: "constrains", reason: "latent 하나는 KV head 수 1처럼 동작해서 TP 장 수만큼 같은 기록을 복제하게 된다." },
   { from: "sequence-and-context-parallel-attention", to: "kv-shard-replication-factor", relation: "optimizes", reason: "token 축 분할(DCP)이 head 축으로 줄일 수 없던 사본 배수를 다시 1로 낮춥니다." },
   { from: "architecture-serving-cost-profile", to: "kv-shard-replication-factor", relation: "produces", reason: "다섯 질문 가운데 나누는 방식 질문의 답이 이 배수로 계산됩니다." },
   { from: "architecture-serving-cost-profile", to: "moe-batch-expert-union", relation: "produces", reason: "token당 읽는 byte 질문을 batch 조건까지 답하려면 expert 합집합이 필요합니다." },
-  { from: "model-request-memory-growth-classes", to: "architecture-serving-cost-profile", relation: "prerequisite", reason: "길이 비례 KV와 고정 state를 나눠 세는 틀이 에이전트당 기록 질문의 바탕입니다." },
+  { from: "model-request-memory-growth-classes", to: "architecture-serving-cost-profile", relation: "prerequisite", reason: "길이에 비례하는 KV와 고정 state를 나눠 세는 틀이 에이전트당 기록 질문의 바탕이다." },
   { from: "tp-allreduce-per-layer", to: "scale-out-capacity-vs-stream-speed", relation: "constrains", reason: "token마다 2L회 합치기가 노드 간 지연을 맞기 때문에 노드를 넘는 확장은 TP가 아닌 PP·복제본이 됩니다." },
   { from: "scale-out-capacity-vs-stream-speed", to: "expert-parallelism", relation: "contrasts", reason: "노드 간 wide-EP는 NVLink·RDMA 조건이 맞을 때만 용량을 늘리고 PCIe 노드에서는 복제본이 대안입니다." },
   { from: "architecture-serving-cost-profile", to: "scale-out-capacity-vs-stream-speed", relation: "produces", reason: "네트워크 질문의 답이 노드를 늘릴 때 무엇이 좋아지고 무엇이 그대로인지로 정리됩니다." },
@@ -97547,7 +97547,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "performance-regression-gate",
     to: "cicd-cache-restore-break-even",
     relation: "extends",
-    reason: "같은 조건에서 두 실행을 나란히 재 비교하는 절차를 캐시 적중 실행과 미스 실행의 단계별 시간 비교로 옮깁니다.",
+    reason: "같은 조건에서 두 실행을 나란히 재 비교하는 절차를, 캐시 적중 실행과 미스 실행의 단계별 시간 비교로 옮긴다.",
   },
   {
     from: "secure-sdlc-release-evidence",
@@ -97847,7 +97847,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "serving-latency-decomposition",
     to: "aiops-llm-serving-ops-signals",
     relation: "extends",
-    reason: "TTFT와 토큰 간격으로 지연을 나누는 측정 계약에 prefix 적중률, KV 사용률, finish_reason을 더해 운영 판단 묶음으로 넓힙니다.",
+    reason: "TTFT와 토큰 간격으로 지연을 나누는 측정 계약에 prefix 적중률, KV 사용률, finish_reason을 더해 운영 판단 묶음으로 넓힌다.",
   },
   {
     from: "aiops-llm-serving-ops-signals",
@@ -98347,9 +98347,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "attention-query-key-value", to: "scaled-softmax-attention-share", relation: "produces", reason: "Q와 K의 역할이 정해져야 내적 점수와 비중 계산이 무엇을 비교하는지 읽을 수 있다." },
   { from: "scaled-softmax-attention-share", to: "query-reweights-fixed-kv-rows", relation: "enables", reason: "비중이 Q마다 새로 계산된다는 점이 같은 K·V 줄을 다시 채점해 쓰는 근거가 된다." },
   { from: "query-reweights-fixed-kv-rows", to: "decode-step-cache-append", relation: "enables", reason: "K·V 줄이 바뀌지 않으므로 저장해 두고 새 토큰 한 줄만 덧붙이는 캐시가 가능하다." },
-  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며 읽기 요청과 값 이동, Q를 버리는 이유를 더한다." },
+  { from: "kv-cache-decode-state", to: "decode-step-cache-append", relation: "extends", reason: "디코드 상태로 남는 K·V를 스텝 순서로 따라가며, 읽기 요청과 값의 이동, Q를 버리는 이유를 더한다." },
   { from: "per-token-kv-byte", to: "batch-output-at-equal-kv", relation: "prerequisite", reason: "토큰당 128 KiB를 알아야 두 배치의 캐시 총량이 같다는 비교를 세울 수 있다." },
-  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치의 크기를 제한한다." },
+  { from: "grouped-query-kv-sharing", to: "batch-output-at-equal-kv", relation: "constrains", reason: "KV 헤드 수가 토큰당 크기를 정하므로 같은 메모리에 담을 수 있는 배치 크기가 제한된다." },
   { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꾼다." },
   { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더한다." },
   { from: "mac-learning-unknown-flooding", to: "linux-veth-bridge-fdb", relation: "enables", reason: "물리 스위치의 학습·flooding 규칙을 알면 Linux bridge의 FDB가 같은 규칙을 서버 안에서 쓰는 모습을 읽을 수 있습니다." },
@@ -98507,7 +98507,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "multikueue-manager-worker-dispatch", to: "multikueue-dispatcher-modes", relation: "extends", reason: "복사 시점을 한꺼번에 둘지 묶음으로 둘지에 따라 같은 흐름의 첫 걸음이 달라진다." },
   { from: "multikueue-manager-worker-dispatch", to: "data-transfer-vs-wait-saved", relation: "constrains", reason: "자리만 보고 이긴 곳을 정하므로 데이터가 멀면 이긴 곳이 손해일 수 있다." },
   { from: "prefix-cache-matching", to: "kv-tier-hierarchy", relation: "enables", reason: "접두가 같은 사본을 찾는 일이 있어야 밀려난 사본을 다른 계층에 내려 둘 이유가 생긴다." },
-  { from: "swap-preemption", to: "kv-tier-hierarchy", relation: "extends", reason: "요청 하나를 CPU로 내렸다 올리는 선점의 복사를, 끝난 요청의 접두 사본을 여러 계층에 두는 구조로 넓힌다." },
+  { from: "swap-preemption", to: "kv-tier-hierarchy", relation: "extends", reason: "요청 하나를 CPU로 내렸다가 올리는 선점의 복사를, 끝난 요청의 접두 사본을 여러 계층에 두는 구조로 넓힌다." },
   { from: "kv-tier-hierarchy", to: "kv-tier-hit-rate-working-set", relation: "prerequisite", reason: "계층의 용량을 알아야 작업 집합 대비 적중률을 어림할 수 있다." },
   { from: "kv-tier-hierarchy", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "계층마다 대역폭이 다르다는 사실이 있어야 기준선과 견줄 대상이 생긴다." },
   { from: "per-token-kv-byte", to: "kv-transfer-vs-recompute-break-even", relation: "prerequisite", reason: "기준선은 token당 KV byte에 prefill 속도를 곱한 값이다." },
@@ -98576,7 +98576,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "history-conditioning-training-regimes", to: "stability-vs-persistence-claims", relation: "constrains", reason: "학습 방식은 안정을 높일 수 있어도 창 밖 기억을 만들지는 못하므로 두 주장을 나눠 읽어야 한다." },
   { from: "serving-latency-slo", to: "frame-deadline-vs-control-latency", relation: "contrasts", reason: "LLM의 지연 목표는 늦으면 느려지는 속도 지표이고 프레임 마감은 늦으면 끊기는 마감 지표라서, 같은 SLO 틀을 그대로 쓸 수 없다." },
   { from: "frame-deadline-vs-control-latency", to: "denoise-passes-per-frame-workload", relation: "prerequisite", reason: "마감 시간이 정해져야 그 안에 프레임당 일의 양이 들어가는지 계산할 수 있습니다." },
-  { from: "kv-cache-decode-state", to: "finished-frame-kv-rolling-cache", relation: "extends", reason: "LLM의 확정된 토큰을 붙이는 캐시에서, 확정되는 시점이 잡음 제거가 끝난 프레임으로 바뀝니다." },
+  { from: "kv-cache-decode-state", to: "finished-frame-kv-rolling-cache", relation: "extends", reason: "LLM의 확정된 토큰을 붙이는 캐시에서, 확정 시점이 잡음 제거가 끝난 프레임으로 바뀐다." },
   { from: "cyclic-kv-cache", to: "finished-frame-kv-rolling-cache", relation: "contrasts", reason: "앞을 버리며 굴리는 모양은 같지만 영상에서는 버린 프레임이 곧 기억을 잃는 순간입니다." },
   { from: "denoise-passes-per-frame-workload", to: "finished-frame-kv-rolling-cache", relation: "prerequisite", reason: "스텝마다 캐시를 읽으므로 프레임당 읽는 양이 스텝 수에 비례합니다." },
   { from: "finished-frame-kv-rolling-cache", to: "world-model-memory-outside-cache", relation: "enables", reason: "캐시가 앞을 버려야 하므로 버려진 것을 어디에 둘지 묻게 됩니다." },
@@ -98999,7 +98999,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "small-model-parameter-budget", to: "input-output-embedding-tying", relation: "prerequisite", reason: "단어표가 예산의 큰 몫이라는 계산이 공유로 줄이는 값을 가늠하게 한다." },
   { from: "input-output-embedding-tying", to: "effective-vs-stored-parameters", relation: "extends", reason: "조회에 쓰이는 표를 어떻게 세느냐의 문제가 단어표 공유에서 층별 표로 넓어진다." },
   { from: "auxiliary-parameter-class-accounting", to: "effective-vs-stored-parameters", relation: "extends", reason: "조회 전용 파라미터를 따로 세는 회계의 소형 모델 사례가 유효와 저장의 구분이다." },
-  { from: "per-token-kv-byte", to: "small-model-kv-vs-weight", relation: "prerequisite", reason: "토큰당 KV 바이트 식이 가중치와의 비율을 계산하는 재료이다." },
+  { from: "per-token-kv-byte", to: "small-model-kv-vs-weight", relation: "prerequisite", reason: "토큰당 KV 바이트 식은 가중치와의 비율을 계산하는 재료다." },
   { from: "grouped-query-kv-sharing", to: "small-model-kv-vs-weight", relation: "extends", reason: "KV 헤드를 줄이는 GQA가 소형 모델에서 저장 비율을 낮추는 첫 수단이다." },
   { from: "hybrid-layer-kv-retention", to: "small-model-kv-vs-weight", relation: "extends", reason: "전역과 창 층의 보존 길이 차이가 저장 비율을 3~5배 낮춘다." },
   { from: "empirical-scaling-law", to: "tokens-per-parameter-overtraining", relation: "contrasts", reason: "학습 연산 최적 비율과 서빙 비용까지 본 소형 모델의 토큰 양이 어긋나는 지점을 보인다." },
@@ -99145,10 +99145,10 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "three-quantities-total-active-per-task", to: "weights-read-per-solved-task-ledger", relation: "prerequisite", reason: "세 숫자가 서로 다른 항이어야 한 줄 장부에서 곱해 비교할 수 있다." },
   { from: "weights-read-per-solved-task-ledger", to: "efficiency-gains-multiply-or-cancel", relation: "enables", reason: "장부에서 활성량·비트·토큰 수의 항이 곱으로 이어지는 것을 보아야 어떤 조합이 쌓이고 어떤 조합이 상쇄되는지 말할 수 있다." },
   { from: "efficiency-gains-multiply-or-cancel", to: "efficiency-claim-five-questions", relation: "prerequisite", reason: "겹침이 조건에 따라 달라진다는 점이 배치·맥락·기준선을 묻는 점검의 이유가 된다." },
-  { from: "decode-memory-bound-regime", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "decode가 메모리에 묶인다는 사실을 알아야 읽기 대역폭을 가중치 바이트로 나눈 상한을 세울 이유가 보입니다." },
+  { from: "decode-memory-bound-regime", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "decode가 메모리에 묶인다는 사실을 알아야 읽기 대역폭을 가중치 바이트로 나눈 상한을 세울 이유가 보인다." },
   { from: "quantized-resident-memory-ledger", to: "device-decode-bandwidth-ceiling", relation: "prerequisite", reason: "비트 수와 배율이 정한 가중치 바이트가 상한식의 분모입니다." },
   { from: "device-decode-bandwidth-ceiling", to: "npu-prefill-decode-asymmetry", relation: "extends", reason: "NPU의 DDR 읽기 폭이 더 좁다는 측정이 decode에서 NPU가 크게 돕지 못하는 이유를 상한식으로 이어 줍니다." },
-  { from: "amdahl-law-speedup-bound", to: "npu-prefill-decode-asymmetry", relation: "prerequisite", reason: "연산 하나의 1.67배가 전체 1.14배로 깎이는 계산이 Amdahl 식의 역산입니다." },
+  { from: "amdahl-law-speedup-bound", to: "npu-prefill-decode-asymmetry", relation: "prerequisite", reason: "연산 하나의 1.67배가 전체 1.14배로 깎이는 계산은 Amdahl 식을 거꾸로 푼 것이다." },
   { from: "device-decode-bandwidth-ceiling", to: "sustained-load-throttling", relation: "constrains", reason: "읽기 상한이 있어도 열이 차면 실제 처리량이 그 아래로 더 내려갑니다." },
   { from: "sustained-load-throttling", to: "energy-per-token-from-power-and-rate", relation: "extends", reason: "지속 부하에서 잰 처리량과 전력이 토큰당 에너지의 재료입니다." },
   { from: "device-decode-bandwidth-ceiling", to: "on-device-speed-claim-conditions", relation: "enables", reason: "상한식이 있어야 같은 표의 두 줄이 읽기 대역폭과 맞는지 확인하며 조건을 읽을 수 있습니다." },

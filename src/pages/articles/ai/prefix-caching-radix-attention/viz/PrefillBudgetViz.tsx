@@ -13,10 +13,10 @@ const RED = "#dc2626";
 const SLATE = "#64748b";
 
 const SCENES = [
-  { label: "hit 요청 8개 먼저", summary: "100 × 8 = 800 · 남은 2400", note: "앞 2500을 hit한 요청은 새 100만 상한에 씁니다. 8개가 먼저 선택되면 800을 쓰고 2400이 남습니다. 요청을 나누어(chunk) 넣지 못하는 이 모형에서 3000자리 요청은 들어가지 못합니다." },
-  { label: "매 step 반복", summary: "3000 요청 계속 대기", note: "매 step 같은 선택이 되풀이되면 3000자리 요청은 차례를 얻지 못합니다. 이런 상태가 starvation입니다. step 시간은 측정하지 않아 몇 ms라고 말할 수 없습니다." },
-  { label: "FCFS로 먼저 받으면", summary: "3000 + 100 × 2 = 3200", note: "먼저 온 순서인 FCFS로 3000자리 요청을 먼저 받으면 새 100짜리는 2개만 함께 들어가고 6개가 뒤로 밀립니다. 선택 규칙에 따라 기다리는 쪽이 달라집니다." },
-  { label: "chunked prefill이면", summary: "3000을 나누어 일부 진행", note: "chunked prefill은 한 요청을 나누어 계산합니다. 3000의 일부가 진행될 수 있어 같은 starvation 결론을 그대로 적용하지 않습니다. 나누는 크기는 본문에 없어 점선 칸의 폭은 뜻을 갖지 않습니다." },
+  { label: "hit 요청 8개 먼저", summary: "100 × 8 = 800 · 남은 2400", note: "앞 2500을 hit한 요청은 새 100만 상한에 쓴다. 8개가 먼저 뽑히면 800을 쓰고 2400이 남는데, 요청을 쪼개(chunk) 넣지 못하는 이 모형에서는 3000자리 요청이 들어가지 못한다." },
+  { label: "매 step 반복", summary: "3000 요청 계속 대기", note: "매 step 같은 선택이 되풀이되면 3000자리 요청은 차례를 얻지 못하며, 이런 상태가 starvation이다. step 시간을 재지 않았으므로 몇 ms라고는 말할 수 없다." },
+  { label: "FCFS로 먼저 받으면", summary: "3000 + 100 × 2 = 3200", note: "먼저 온 순서인 FCFS로 3000자리 요청을 먼저 받으면 새 100짜리는 2개만 함께 들어가고 6개가 뒤로 밀린다. 선택 규칙에 따라 기다리는 쪽이 달라진다." },
+  { label: "chunked prefill이면", summary: "3000을 나누어 일부 진행", note: "chunked prefill은 한 요청을 나눠 계산하므로 3000의 일부가 진행될 수 있어 같은 starvation 결론을 그대로 적용하지 않는다. 나누는 크기는 본문에 없어 점선 칸의 폭에는 뜻이 없다." },
 ];
 
 function Row({ y, name, blocks, waiting }: { y: number; name: string; blocks: readonly { size: number; fill: string; label?: string; dashed?: boolean }[]; waiting?: string }) {
@@ -56,8 +56,8 @@ export default function PrefillBudgetViz() {
   return (
     <SceneShell
       eyebrow="(가정) step당 새 계산 3200"
-      title="남은 2400에는 3000자리 요청이 들어가지 못합니다"
-      description="막대 전체가 한 step에 새로 계산할 수 있는 입력 위치 3200입니다. 파란 칸 하나는 새 100, 주황은 3000자리 요청입니다."
+      title="남은 2400에는 3000자리 요청이 들어가지 못한다"
+      description="막대 전체가 한 step에 새로 계산할 수 있는 입력 위치 3200이다. 파란 칸 하나는 새 100, 주황은 3000자리 요청이다."
       ariaLabel="새 prefill 위치 상한 3200을 요청들이 나눠 쓰는 두 선택 규칙 비교"
       scenes={SCENES}
       render={(index) => (
@@ -91,7 +91,7 @@ export default function PrefillBudgetViz() {
           {index === 3 && (
             <>
               <Row y={22} name="step 1" blocks={[...EIGHT, { size: 2400, fill: AMBER, label: "3000의 일부 (크기 미정)", dashed: true }]} />
-              <text x={X0} y={76} fontSize={11} fill={SLATE}>요청을 나누면 남은 자리에도 일부가 들어갈 수 있습니다</text>
+              <text x={X0} y={76} fontSize={11} fill={SLATE}>요청을 나누면 남은 자리에도 일부가 들어갈 수 있다</text>
             </>
           )}
         </svg>

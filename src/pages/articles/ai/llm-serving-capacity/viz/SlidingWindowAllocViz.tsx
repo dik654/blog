@@ -24,17 +24,17 @@ const SCENES = [
   {
     label: "context가 window 이하일 때",
     summary: "local = full = 1,024",
-    note: "(예시 길이) context가 1,024 token이면 window 안에 전부 들어가므로 local layer와 full-attention layer가 같은 양을 보존합니다. 차이는 context가 window를 넘을 때부터 생깁니다.",
+    note: "(예시 길이) context가 1,024 token이면 window 안에 전부 들어가므로 local layer와 full-attention layer가 같은 양을 보존한다. 차이는 context가 window를 넘을 때부터 생긴다.",
   },
   {
     label: "window가 작동했다면 · 65,536",
     summary: `local 50개 합 ${fmt(LOCAL_LAYERS * WINDOW)} vs ${fmt(LOCAL_LAYERS * CONTEXT_MAX)}`,
-    note: "Sliding window는 최근 1,024 token의 KV만 남깁니다. context 65,536에서 local layer 하나는 1/64만 들고 있고, 50개를 더해도 51,200 token분이라 full allocation의 3,276,800보다 64배 작습니다. 그렇다면 context를 늘려도 local layer 몫은 더 늘지 않습니다.",
+    note: "Sliding window는 최근 1,024 token의 KV만 남긴다. context 65,536에서 local layer 하나는 1/64만 들고 있고, 50개를 더해도 51,200 token분이라 full allocation의 3,276,800보다 64배 작다. 그러니 context를 늘려도 local layer 몫은 더 늘지 않는다.",
   },
   {
     label: "회수하지 않으면 · 65,536",
     summary: "full 1.45× vs 회수 13.84×",
-    note: "(가정) 80 GiB 예산에서 엔진이 local 층을 full처럼 할당하면 배수는 1.45×, window 밖 block을 회수하면 13.84×입니다. 어느 쪽인지는 config가 아니라 엔진의 cache group이 정하므로 startup log의 hybrid manager 경고와 cache group 수로 확인합니다.",
+    note: "(가정) 80 GiB 예산에서 엔진이 local 층을 full처럼 할당하면 배수는 1.45×이고, window 밖 block을 회수하면 13.84×다. 어느 쪽인지는 config가 아니라 엔진의 cache group이 정하므로 startup log의 hybrid manager 경고와 cache group 수로 확인한다.",
   },
 ] as const;
 
@@ -42,9 +42,9 @@ export default function SlidingWindowAllocViz() {
   return (
     <SceneShell
       eyebrow="Sliding window와 실제 할당"
-      title="local layer가 window만큼만 남기면 context 65,536에서 local layer의 KV가 64배 작습니다"
-      description="가로축은 한 요청의 token 위치 0~65,536입니다. 막대는 layer 하나가 KV를 보존하는 구간이고, 오른쪽 끝이 가장 최근 token입니다."
-      note="Local layer 50개와 window 1,024는 Gemma 4 31B 공개 config 값이고 context 65,536·80 GiB는 (가정)입니다. 64배는 local layer 몫만 비교한 값이고 full-attention layer는 어느 경우든 context 전체를 보존합니다."
+      title="local layer가 window만큼만 남기면 context 65,536에서 local layer의 KV가 64배 작다"
+      description="가로축은 한 요청의 token 위치 0~65,536이다. 막대는 layer 하나가 KV를 보존하는 구간이고, 오른쪽 끝이 가장 최근 token이다."
+      note="Local layer 50개와 window 1,024는 Gemma 4 31B 공개 config 값이고, context 65,536·80 GiB는 (가정)이다. 64배는 local layer 몫만 비교한 값이며, full-attention layer는 어느 경우든 context 전체를 보존한다."
       ariaLabel="Sliding window가 작동할 때와 full처럼 할당될 때 local layer의 KV 보존 구간 비교"
       scenes={SCENES}
       render={(active) => {

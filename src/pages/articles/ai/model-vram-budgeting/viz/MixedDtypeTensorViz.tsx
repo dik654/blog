@@ -28,11 +28,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "원소 수부터 셈", note: "타일 하나가 parameter 10억 개입니다. 공식 혼합 FP8 checkpoint에는 FP8 원소 24.699B와 BF16로 남긴 원소 3.084B가 있습니다. 아직 byte가 아니라 개수입니다." },
-  { label: "dtype이 폭을 정함", note: "같은 타일에 원소 폭을 곱합니다. FP8 타일은 1 B 폭이고 BF16 타일은 2 B 폭이라 두 배로 늘어납니다. 24.699 + 3.084 × 2 = 30.867 GB입니다." },
-  { label: "48 GiB 칸에 넣기", note: "30.867 GB를 2³⁰ byte로 나누면 28.75 GiB입니다. 1칸 = 1 GiB인 48칸 중 28.75칸이 차고 KV와 runtime이 쓸 19.25칸이 남습니다." },
-  { label: "이름만 보고 셈", note: "\"FP8 27B\"라는 이름만 믿고 27.781B × 1 B로 세면 25.87 GiB입니다. BF16로 남은 3.084B의 두 번째 byte 2.87 GiB가 빠져 실제보다 작게 나옵니다." },
-  { label: "전부 BF16이면", note: "27.781B를 모두 2 B로 두면 55.56 GB = 51.75 GiB입니다. 48칸을 다 채우고 3.75칸이 넘쳐 KV를 넣기 전부터 한 장에 올라가지 않습니다." },
+  { label: "원소 수부터 셈", note: "타일 하나가 parameter 10억 개다. 공식 혼합 FP8 checkpoint에는 FP8 원소 24.699B와 BF16으로 남긴 원소 3.084B가 있다. 아직 byte가 아니라 개수다." },
+  { label: "dtype이 폭을 정함", note: "같은 타일에 원소 폭을 곱한다. FP8 타일은 1 B 폭인데 BF16 타일은 2 B 폭이라 두 배로 늘어, 24.699 + 3.084 × 2 = 30.867 GB가 된다." },
+  { label: "48 GiB 칸에 넣기", note: "30.867 GB를 2³⁰ byte로 나누면 28.75 GiB다. 1칸이 1 GiB인 48칸 중 28.75칸이 차고, KV와 runtime이 쓸 19.25칸이 남는다." },
+  { label: "이름만 보고 셈", note: "\"FP8 27B\"라는 이름만 믿고 27.781B × 1 B로 세면 25.87 GiB가 나온다. BF16으로 남은 3.084B의 두 번째 byte 2.87 GiB가 빠져 실제보다 작게 나오는 것이다." },
+  { label: "전부 BF16이면", note: "27.781B를 모두 2 B로 두면 55.56 GB = 51.75 GiB다. 48칸을 다 채우고도 3.75칸이 넘쳐, KV를 넣기 전부터 한 장에 올라가지 않는다." },
 ];
 
 function Tile({ frac, wide, tone, delay, reduced }: { frac: number; wide: boolean; tone: typeof FP8; delay: number; reduced: boolean }) {
@@ -156,9 +156,9 @@ export default function MixedDtypeTensorViz() {
   return (
     <VizFrame
       eyebrow="Mixed-dtype payload"
-      title="원소 수는 그대로이고 dtype이 타일 폭만 바꿉니다"
-      description="파랑은 FP8(1 B), 주황은 BF16(2 B) 원소입니다. 뒤 세 장면의 격자는 48 GiB GPU 한 장이며 한 칸이 1 GiB입니다."
-      note="Tensor payload만 셉니다. scale tensor·file header·alignment와 KV·runtime 공간은 들어 있지 않습니다."
+      title="원소 수는 그대로이고 dtype이 타일 폭만 바꾼다"
+      description="파랑은 FP8(1 B), 주황은 BF16(2 B) 원소다. 뒤 세 장면의 격자는 48 GiB GPU 한 장이고 한 칸이 1 GiB다."
+      note="tensor payload만 센다. scale tensor·file header·alignment와 KV·runtime 공간은 들어 있지 않다."
     >
       <div
         id={scenes.playbackId}

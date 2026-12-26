@@ -21,7 +21,7 @@ const SCENES = [
     front: "wait" as Status,
     back: "wait" as Status,
     freeAfter: FREE,
-    note: "KV 블록은 과거 위치의 계산 기록을 담는 저장 칸입니다. 대기열 앞 요청은 500칸, 뒤 요청은 20칸이 필요합니다. 막대 길이는 칸 수에 비례합니다. (가정)",
+    note: "KV 블록은 과거 위치의 계산 기록을 담는 저장 칸이다. 대기열의 앞 요청은 500칸, 뒤 요청은 20칸이 필요하며 막대 길이는 칸 수에 비례한다. (가정)",
   },
   {
     label: "앞 요청 할당 실패",
@@ -29,7 +29,7 @@ const SCENES = [
     front: "fail" as Status,
     back: "wait" as Status,
     freeAfter: FREE,
-    note: "앞 요청의 500칸은 빈 200칸에 들어가지 않아 할당이 실패합니다. 우선순위가 앞서도 이 공간 검사는 건너뛰지 못합니다.",
+    note: "앞 요청의 500칸은 빈 200칸에 들어가지 않으니 할당이 실패한다. 우선순위가 앞서 있어도 이 공간 검사는 건너뛰지 못한다.",
   },
   {
     label: "순회가 멈추는 경로",
@@ -37,7 +37,7 @@ const SCENES = [
     front: "fail" as Status,
     back: "blocked" as Status,
     freeAfter: FREE,
-    note: "앞의 할당 실패에서 순회가 멈추는 경로라면 뒤 요청은 검토되지 않아 둘 다 기다립니다. 뒤 요청은 200칸에 충분히 들어가는데도 기다리는 것이 head-of-line blocking입니다. 다른 상태를 건너뛰는 분기도 있으므로 모든 대기 원인을 이 경로로 일반화하지 않습니다.",
+    note: "앞의 할당 실패에서 순회가 멈추는 경로라면 뒤 요청은 검토조차 안 돼 둘 다 기다린다. 뒤 요청은 200칸에 넉넉히 들어가는데도 기다리는 것, 이것이 head-of-line blocking이다. 다른 상태를 건너뛰는 분기도 있어 모든 대기 원인을 이 경로로 넓혀 말하지는 않는다.",
   },
   {
     label: "비교 · 건너뛰는 정책",
@@ -45,7 +45,7 @@ const SCENES = [
     front: "fail" as Status,
     back: "admit" as Status,
     freeAfter: FREE - BACK,
-    note: "5절의 다른 정책 선택입니다. 앞 요청을 건너뛰면 뒤 요청 20칸이 들어가고 180칸이 남습니다. 앞 요청은 여전히 500칸을 기다리며, 건너뛰기가 반복되면 큰 요청이 시작하지 못할 수도 있습니다.",
+    note: "5절의 또 다른 정책 선택이다. 앞 요청을 건너뛰면 뒤 요청 20칸이 들어가고 180칸이 남는다. 앞 요청은 여전히 500칸을 기다리며, 건너뛰기가 반복되면 큰 요청이 시작하지 못할 수도 있다.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export default function KvHeadBlockViz() {
   return (
     <SceneShell
       eyebrow="Head-of-line blocking"
-      title="앞 요청이 들어가지 못하면 들어갈 수 있는 뒤 요청도 기다릴 수 있습니다"
-      description="위 막대가 빈 KV 블록, 아래 두 막대가 대기열 순서대로 놓인 요청의 필요량입니다. 모든 막대는 같은 축척이며 수치는 본문의 가정입니다."
+      title="앞 요청이 못 들어가면 들어갈 수 있는 뒤 요청도 기다릴 수 있다"
+      description="위 막대는 빈 KV 블록, 아래 두 막대는 대기열 순서대로 놓은 요청의 필요량이다. 막대는 모두 같은 축척이고 수치는 본문의 가정이다."
       ariaLabel="빈 KV 블록 200에 앞 요청 500과 뒤 요청 20을 넣는 과정"
       scenes={SCENES}
       render={(active) => {

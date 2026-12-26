@@ -26,7 +26,7 @@ const SCENES: readonly Scene[] = [
       { name: "계산", start: 0, length: 80 },
       { name: "준비", start: 80, length: 20 },
     ],
-    note: "두 일을 이어 붙이면 결과는 100 ms에 나간다고 읽힙니다. 실제로는 둘이 동시에 시작하므로 이 그림은 잘못된 가정입니다.",
+    note: "두 일을 이어 붙이면 결과가 100 ms에 나간다고 읽힌다. 실제로는 둘이 동시에 시작하므로 이 그림은 잘못된 가정이다.",
   },
   {
     label: "동시 시작 80",
@@ -34,7 +34,7 @@ const SCENES: readonly Scene[] = [
       { name: "계산", start: 0, length: 80 },
       { name: "준비", start: 0, length: 20 },
     ],
-    note: "둘을 0 ms에 함께 시작하면 결과는 더 늦게 끝난 계산의 끝인 80 ms에 나갑니다. max(80, 20) = 80입니다.",
+    note: "둘을 0 ms에 함께 시작하면 결과는 더 늦게 끝나는 계산을 따라 80 ms에 나간다. max(80, 20) = 80이다.",
   },
   {
     label: "준비 20→10",
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
       { name: "계산", start: 0, length: 80 },
       { name: "준비", start: 0, length: 10 },
     ],
-    note: "준비만 10 ms로 줄이면 준비 막대는 짧아지지만 결과 시각은 80 ms 그대로입니다. 준비는 임계 경로가 아니었습니다.",
+    note: "준비만 10 ms로 줄이면 준비 막대는 짧아져도 결과 시각은 80 ms 그대로다. 준비는 임계 경로가 아니었다.",
   },
   {
     label: "(가정) 계산 80→15",
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
       { name: "계산", start: 0, length: 15 },
       { name: "준비", start: 0, length: 20 },
     ],
-    note: "(가정) 계산을 15 ms로 줄이면 이번에는 준비 20 ms가 더 늦게 끝납니다. 임계 경로가 준비로 옮겨 가고 결과는 20 ms에 나갑니다.",
+    note: "(가정) 계산을 15 ms로 줄이면 이번에는 준비 20 ms가 더 늦게 끝난다. 임계 경로가 준비로 옮겨 가 결과는 20 ms에 나간다.",
   },
   {
     label: "하한 28",
@@ -58,7 +58,7 @@ const SCENES: readonly Scene[] = [
       { name: "메모리 읽기", start: 0, length: 28 },
       { name: "계산", start: 0, length: 7 },
     ],
-    note: "같은 규칙이 하한에도 적용됩니다. 읽기 최소 28 ms와 계산 최소 7 ms는 겹칠 수 있으므로 하한은 35가 아니라 28 ms입니다.",
+    note: "하한에도 같은 규칙이 통한다. 읽기 최소 28 ms와 계산 최소 7 ms는 겹칠 수 있으므로 하한은 35가 아닌 28 ms다.",
   },
   {
     label: "읽기 절반 14",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
       { name: "메모리 읽기", start: 0, length: 14 },
       { name: "계산", start: 0, length: 7 },
     ],
-    note: "읽을 양만 절반이면 새 하한은 max(14, 7) = 14 ms입니다. 두 값 모두 실제 실행 시간을 보장하지는 않습니다.",
+    note: "읽을 양만 절반이면 새 하한은 max(14, 7) = 14 ms다. 두 값 모두 실제 실행 시간을 보장하지는 않는다.",
   },
 ];
 
@@ -84,9 +84,9 @@ export default function CriticalPathViz() {
   return (
     <VizFrame
       eyebrow="Critical path"
-      title="결과는 가장 늦게 끝난 레인의 끝에서 나갑니다"
-      description="가로는 0–100 ms 축이고 세로는 같은 요청 안에서 도는 두 일입니다. 굵은 테두리가 임계 경로이고 세로선이 결과를 보내는 시각입니다."
-      note="모든 시간은 10절의 설명용 가정이며 측정값이 아닙니다. 마지막 두 장면은 실행 시간이 아니라 두 자원의 최소 시간(하한)입니다."
+      title="결과는 가장 늦게 끝난 레인의 끝에서 나간다"
+      description="가로는 0–100 ms 축이고 세로는 같은 요청 안에서 도는 두 일이다. 굵은 테두리가 임계 경로, 세로선이 결과를 보내는 시각이다."
+      note="모든 시간은 10절의 설명용 가정이며 측정값이 아니다. 마지막 두 장면은 실행 시간이 아닌 두 자원의 최소 시간(하한)이다."
     >
       <div
         id={scenes.playbackId}

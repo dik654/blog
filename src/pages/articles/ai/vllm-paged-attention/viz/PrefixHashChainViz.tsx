@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
     focus: null,
     refs: { p7: 1, p2: 1 },
     hit: 0,
-    note: "A의 35 token은 16 · 16 · 3으로 P7·P2·P9에 있습니다. 꽉 찬 두 block만 키 H₀·H₁을 얻고, 3칸짜리 P9에는 키가 없습니다.",
+    note: "A의 35 token은 16 · 16 · 3으로 나뉘어 P7·P2·P9에 있다. 꽉 찬 두 block만 키 H₀·H₁을 얻고 3칸짜리 P9에는 키가 없다.",
   },
   {
     label: "B block 0 · H₀ hit",
@@ -63,7 +63,7 @@ const SCENES: readonly Scene[] = [
     focus: 0,
     refs: { p7: 2, p2: 1 },
     hit: 16,
-    note: "B의 token 0–15를 NONE_HASH와 묶어 hash하면 A와 같은 H₀가 나옵니다. B는 P7을 새로 계산하지 않고 참조하므로 P7의 ref가 2가 됩니다.",
+    note: "B의 token 0–15를 NONE_HASH와 묶어 hash하면 A와 같은 H₀가 나온다. B가 P7을 새로 계산하지 않고 참조하니 P7의 ref는 2가 된다.",
   },
   {
     label: "B block 1 · H₁ hit",
@@ -76,7 +76,7 @@ const SCENES: readonly Scene[] = [
     focus: 1,
     refs: { p7: 2, p2: 2 },
     hit: 32,
-    note: "다음 키는 앞에서 얻은 H₀를 parent로 넣어 만듭니다. token 16–31도 같으므로 H₁이 나오고 P2의 ref도 2가 됩니다.",
+    note: "다음 키는 앞에서 얻은 H₀를 parent로 넣어 만든다. token 16–31도 같으니 H₁이 나오고 P2의 ref도 2가 된다.",
   },
   {
     label: "끝 3 token · miss",
@@ -89,7 +89,7 @@ const SCENES: readonly Scene[] = [
     focus: 2,
     refs: { p7: 2, p2: 2 },
     hit: 32,
-    note: "남은 3 token은 16칸을 채우지 못해 키가 없습니다. B는 새 block P11을 받아 35 − 32 = 3 token만 prefill합니다. table 항목은 3 + 3 = 6개, 실제 block은 4개입니다.",
+    note: "남은 3 token은 16칸을 채우지 못해 키가 없다. B는 새 block P11을 받아 35 − 32 = 3 token만 prefill한다. table 항목은 3 + 3 = 6개, 실제 block은 4개다.",
   },
   {
     label: "앞 block이 다르면",
@@ -102,7 +102,7 @@ const SCENES: readonly Scene[] = [
     focus: 1,
     refs: { p7: 1, p2: 1 },
     hit: 0,
-    note: "B 대신 token 5 하나만 다른 C가 오면 첫 키 H₀′부터 어긋납니다. token 16–31은 A와 같아도 parent H₀′가 들어가 H₁′이 되므로 둘째 block도 miss이고 35 token을 모두 prefill합니다.",
+    note: "B 대신 token 5 하나만 다른 C가 오면 첫 키 H₀′부터 어긋난다. token 16–31은 A와 같아도 parent H₀′가 들어가 H₁′이 되니 둘째 block도 miss이고, 35 token을 모두 prefill한다.",
   },
 ];
 
@@ -190,9 +190,9 @@ export default function PrefixHashChainViz() {
   return (
     <VizFrame
       eyebrow="Chained block hash"
-      title="꽉 찬 block마다 앞 키를 넣어 다음 키를 만들고, 같은 키면 A의 block을 참조합니다"
-      description="한 줄이 요청 하나의 35 token이고 16칸 상자 하나가 block 하나입니다. 상자 아래 식이 그 block의 키를 만드는 입력입니다."
-      note="block 크기 16, 번호 P7·P2·P9·P11은 13절의 설명용 가정이고 C는 parent 사슬을 보이려고 덧붙인 가상의 요청입니다."
+      title="꽉 찬 block마다 앞 키를 넣어 다음 키를 만들고, 같은 키면 A의 block을 참조한다"
+      description="한 줄은 요청 하나의 35 token이고 16칸 상자 하나는 block 하나다. 상자 아래 식은 그 block의 키를 만드는 입력이다."
+      note="block 크기 16, 번호 P7·P2·P9·P11은 13절의 설명용 가정이고, C는 parent 사슬을 보이려고 덧붙인 가상의 요청이다."
     >
       <div
         id={scenes.playbackId}

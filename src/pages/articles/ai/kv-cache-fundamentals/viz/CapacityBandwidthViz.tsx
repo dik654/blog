@@ -11,11 +11,11 @@ const KV = "#2563eb";
 const MAX_MB = 200;
 
 const SCENES = [
-  { label: "기준 · 200MB 읽기", step: 0, result: "100 + 100 = 200MB", note: "한 실행이 가중치와 KV를 100MB씩 읽는다고 둡니다." },
-  { label: "공간에는 4배 담김", step: 1, result: "100MB에 4벌", note: "같은 기록이 25MB로 줄면 100MB 공간에 4벌 들어갑니다. 저장 공간 쪽에서는 정말 4배입니다." },
-  { label: "전송은 125MB", step: 2, result: "100 + 25 = 125MB", note: "한 실행의 전송에서는 KV 몫만 75MB 줄어듭니다. 가중치 100MB는 그대로 읽습니다." },
-  { label: "비율은 0.625", step: 3, result: "125 ÷ 200 = 0.625", note: "전송 시간만 전체를 지배한다는 조건을 더해도 예상 시간 비율은 0.625입니다." },
-  { label: "0.25가 되는 조건", step: 4, result: "25 ÷ 100 = 0.25", note: "0.25는 가중치를 읽지 않아 KV만 전송하는 경우의 비율입니다. 이 사례의 조건과 다릅니다." },
+  { label: "기준 · 200MB 읽기", step: 0, result: "100 + 100 = 200MB", note: "한 실행이 가중치와 KV를 100MB씩 읽는다고 둔다." },
+  { label: "공간에는 4배 담김", step: 1, result: "100MB에 4벌", note: "같은 기록이 25MB로 줄면 100MB 공간에 4벌이 들어가니, 저장 공간 쪽에서는 정말 4배다." },
+  { label: "전송은 125MB", step: 2, result: "100 + 25 = 125MB", note: "한 실행의 전송에서는 KV 몫만 75MB 줄고 가중치 100MB는 그대로 읽는다." },
+  { label: "비율은 0.625", step: 3, result: "125 ÷ 200 = 0.625", note: "전송 시간만 전체를 지배한다는 조건을 더해도 예상 시간 비율은 0.625다." },
+  { label: "0.25가 되는 조건", step: 4, result: "25 ÷ 100 = 0.25", note: "0.25는 가중치를 읽지 않고 KV만 전송할 때의 비율이라 이 사례의 조건과 다르다." },
 ] as const;
 
 function Row({ name, weight, kv, total }: { name: string; weight: number; kv: number; total: string }) {
@@ -59,9 +59,9 @@ export default function CapacityBandwidthViz() {
   return (
     <VizFrame
       eyebrow="공간과 전송"
-      title="공간은 4배가 되어도 전송은 0.625배까지만 줄어듭니다"
-      description="막대의 전체 폭이 200MB입니다. 회색은 가중치, 파란색은 KV입니다."
-      note="가중치 100MB와 KV 100MB는 설명용 가정이며(가정), 계산·GPU 사이 통신·실행 준비 시간을 넣지 않은 전송량 비교입니다."
+      title="공간은 4배가 되어도 전송은 0.625배까지만 줄어든다"
+      description="막대의 전체 폭이 200MB다. 회색은 가중치, 파란색은 KV다."
+      note="가중치 100MB와 KV 100MB는 설명용 가정이며(가정), 계산·GPU 사이 통신·실행 준비 시간을 넣지 않은 전송량 비교다."
     >
       <div
         id={scenes.playbackId}

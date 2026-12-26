@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { KV_PIECE_SIZE_SHORT } from "./viz/piece.shorts";
+import { KV_BREAK_EVEN_SHORT } from "./viz/breakeven.shorts";
+import { KV_CHUNK_CHOICE_SHORT } from "./viz/compression.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +14,7 @@ export default function Decision() {
     <>
       <section id="break-even" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 옮길까 다시 계산할까, 가르는 것은 대역폭 하나: 3.3 GB/s</h2>
+        <ShortExplainer spec={KV_BREAK_EVEN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             옮기는 시간은 KV byte를 대역폭으로 나눈 값이고, 다시 계산하는 시간은 token 수를 prefill 속도로 나눈 값이다. 두 시간 모두 token 수에 비례하니 같다고 놓으면 길이가 식에서 사라진다.
@@ -69,6 +72,7 @@ export default function Decision() {
 
       <section id="piece-size" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 조각이 작으면 선로가 빨라도 실효 대역폭이 기준선 아래로 내려간다</h2>
+        <ShortExplainer spec={KV_PIECE_SIZE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             PagedAttention은 KV를 16 token 블록으로 나눠 흩어 둔다. 블록 하나는 16 × 128 KiB = 2 MiB이고, 이를 층과 K·V로 나누어 복사하면 조각 하나가 32 KiB다.
@@ -77,7 +81,6 @@ export default function Decision() {
             조각마다 복사 호출에 고정 준비 시간이 들면 선로가 25 GB/s여도 실효 대역폭이 크게 떨어진다. 조각을 묶어 크게 옮기는 설계가 필요한 까닭이다.
           </p>
         </div>
-        <ShortExplainer spec={KV_PIECE_SIZE_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 32 KiB 조각 대 32 MiB 묶음"
           question="복사 호출마다 10 µs의 고정 시간이 든다면 8,192 token을 올리는 시간은 조각 크기에 따라 얼마나 달라질까?"
@@ -123,6 +126,7 @@ export default function Decision() {
 
       <section id="compression" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 느린 망에서는 KV를 줄여 보내고, 그래도 느린 조각만 다시 계산한다</h2>
+        <ShortExplainer spec={KV_CHUNK_CHOICE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             망이 기준선보다 느리면 길은 둘이다. 보낼 byte를 줄이거나, 그 조각을 포기하고 다시 계산하거나. 한 압축 연구는 이 둘을 한 장치로 묶어 조각마다 고른다.

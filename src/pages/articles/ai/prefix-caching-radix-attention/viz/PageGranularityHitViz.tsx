@@ -28,11 +28,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "R1 · 처음 계산", done: 1, flagReuseLoss: false, note: "R1의 여덟 자리는 두 방식 모두 처음이라 전부 계산해 저장합니다. 위는 한 자리씩, 아래는 네 자리 block 두 개로 저장합니다." },
-  { label: "R2 · 6 대 4", done: 2, flagReuseLoss: false, note: "R2의 앞 여섯 자리 1~6은 R1과 같습니다. page 크기 1은 6을 그대로 재사용하지만 B=4는 첫 block [1,2,3,4]만 키가 같아 4만 재사용합니다." },
-  { label: "B=4의 5·6", done: 2, flagReuseLoss: true, note: "둘째 block [5,6,9,10]은 [5,6,7,8]과 키가 달라 통째로 miss입니다. 빨간 테두리의 5·6은 번호가 같은데도 다시 계산하고 다시 저장합니다." },
-  { label: "R3 · 같은 손실 반복", done: 3, flagReuseLoss: true, note: "R3 [1~6,11,12]도 page 크기 1에서는 6, B=4에서는 4를 재사용합니다. 저장 자리는 8 + 2 + 2 = 12와 4 × 4 = 16이 됩니다." },
-  { label: "합계 · 12/24 대 8/24", done: 3, flagReuseLoss: false, note: "입력 24자리 중 재사용은 0 + 6 + 6 = 12(50%)와 0 + 4 + 4 = 8(약 33.33%)입니다. 같은 요청인데 저장 단위만 바꿔 재사용은 줄고 저장은 늘었습니다." },
+  { label: "R1 · 처음 계산", done: 1, flagReuseLoss: false, note: "R1의 여덟 자리는 두 방식 모두 처음이라 전부 계산해 저장한다. 위는 한 자리씩, 아래는 네 자리 block 두 개로 담는다." },
+  { label: "R2 · 6 대 4", done: 2, flagReuseLoss: false, note: "R2의 앞 여섯 자리 1~6은 R1과 같다. page 크기 1은 6을 그대로 재사용하지만 B=4는 첫 block [1,2,3,4]만 키가 같아 4에 그친다." },
+  { label: "B=4의 5·6", done: 2, flagReuseLoss: true, note: "둘째 block [5,6,9,10]은 [5,6,7,8]과 키가 달라 통째로 miss다. 빨간 테두리의 5·6은 번호가 같은데도 다시 계산해 다시 저장한다." },
+  { label: "R3 · 같은 손실 반복", done: 3, flagReuseLoss: true, note: "R3 [1~6,11,12]도 page 크기 1에서는 6, B=4에서는 4를 재사용한다. 저장 자리는 각각 8 + 2 + 2 = 12와 4 × 4 = 16이 된다." },
+  { label: "합계 · 12/24 대 8/24", done: 3, flagReuseLoss: false, note: "입력 24자리 중 재사용은 0 + 6 + 6 = 12(50%)와 0 + 4 + 4 = 8(약 33.33%)이다. 요청은 같은데 저장 단위만 바꿨더니 재사용은 줄고 저장은 늘었다." },
 ];
 
 type Cell = "calc" | "hit" | "pending";
@@ -112,9 +112,9 @@ export default function PageGranularityHitViz() {
   return (
     <VizFrame
       eyebrow="Page granularity"
-      title="같은 여섯 자리 일치도 네 자리 묶음에서는 4만 재사용합니다"
-      description="위아래 패널은 같은 R1·R2·R3입니다. 칸 숫자는 token ID, 초록은 재사용, 주황은 계산해 저장한 자리입니다. 아래 패널은 네 칸이 한 block입니다."
-      note="B=4와 hash 단위 4는 10절의 설명용 가정입니다. 마지막 위치를 남기는 상한(11절)은 이 사례에서 결과를 바꾸지 않습니다."
+      title="같은 여섯 자리 일치도 네 자리 묶음에서는 4만 재사용한다"
+      description="위아래 패널은 같은 R1·R2·R3다. 칸의 숫자는 token ID, 초록은 재사용, 주황은 계산해 저장한 자리이며 아래 패널은 네 칸이 한 block이다."
+      note="B=4와 hash 단위 4는 10절의 설명용 가정이다. 마지막 위치를 남기는 상한(11절)은 이 사례의 결과를 바꾸지 않는다."
     >
       <div
         id={scenes.playbackId}

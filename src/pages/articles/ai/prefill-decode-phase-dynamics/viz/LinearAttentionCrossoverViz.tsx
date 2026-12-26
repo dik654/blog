@@ -43,22 +43,22 @@ const SCENES = [
   {
     label: "두 항이 같아지는 길이",
     summary: `n* ≈ ${CROSS.toFixed(2)}`,
-    note: "linear 항(초록)은 위치 수에 비례해 직선으로, full causal attention 항(파랑)은 앞 위치 쌍을 세므로 n²에 가깝게 휘어 오릅니다. 두 주도항은 70억/(4096×32)≈53405.76위치 근처에서 같아집니다.",
+    note: "linear 항(초록)은 위치 수에 비례해 직선으로 오르고, full causal attention 항(파랑)은 앞 위치 쌍을 세느라 n²에 가깝게 휘어 오른다. 두 주도항은 70억/(4096×32)≈53405.76위치 근처에서 같아진다.",
   },
   {
     label: "64K = 65536위치",
     summary: `합 ≈ ${(SUM64 / 1e15).toFixed(4)} PFLOP → ${(SUM64 / RATE).toFixed(3)} s`,
-    note: "교차 길이를 조금 넘은 64K에서는 attention 항이 linear 항보다 약간 큽니다. 두 항의 합 약 2.0434 PFLOP를 989 TFLOP/s로 나눈 계산 하한은 약 2.066초입니다. 실제 실행 측정이나 TTFT가 아닙니다.",
+    note: "교차 길이를 조금 넘긴 64K에서는 attention 항이 linear 항보다 약간 크다. 두 항의 합 약 2.0434 PFLOP를 989 TFLOP/s로 나눈 계산 하한은 약 2.066초다. 실제 실행을 잰 값도 TTFT도 아니다.",
   },
   {
     label: "128K = 131072위치",
     summary: `합 ≈ ${(SUM128 / 1e15).toFixed(4)} PFLOP → ${(SUM128 / RATE).toFixed(3)} s`,
-    note: "위치 수를 두 배로 늘리면 linear 항은 두 배지만 attention 항은 약 네 배가 됩니다. 합은 약 6.3386 PFLOP, 계산 하한은 약 6.409초입니다.",
+    note: "위치 수를 두 배로 늘리면 linear 항은 두 배가 되지만 attention 항은 약 네 배가 된다. 합은 약 6.3386 PFLOP, 계산 하한은 약 6.409초.",
   },
   {
     label: "full-attention 층만 1/4로",
     summary: `n* ≈ ${Math.round(CROSS_QUARTER).toLocaleString("en-US")} (축 밖)`,
-    note: "다른 조건을 그대로 두고 full-attention 층만 1/4로 줄이면 attention 항(파랑 점선)이 1/4로 눕고 교차 길이는 약 213623위치로 옮겨 가 이 축을 벗어납니다. 바꾼 층의 local·linear 비용은 이 두 항에 없고 따로 남습니다.",
+    note: "다른 조건은 두고 full-attention 층만 1/4로 줄이면 attention 항(파랑 점선)이 1/4로 눕고, 교차 길이는 약 213623위치로 밀려 이 축을 벗어난다. 바꾼 층의 local·linear 비용은 이 두 항에 없고 따로 남는다.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function LinearAttentionCrossoverViz() {
   return (
     <SceneShell
       eyebrow="긴 문맥의 두 연산 항"
-      title="위치가 늘면 attention 항이 linear 항을 따라잡고 앞지릅니다"
-      description="가로축은 입력 위치 수 n, 세로축은 연산량(PFLOP, 10¹⁵ FLOP)입니다. 초록 직선은 dense linear 주도항 2Pn, 파랑 곡선은 full causal attention의 유효 연산 2dNn(n+1)입니다. 16절의 dense 가정 P=70억·d=4096·N=32를 씁니다."
+      title="위치가 늘면 attention 항이 linear 항을 따라잡아 앞지른다"
+      description="가로축은 입력 위치 수 n, 세로축은 연산량(PFLOP, 10¹⁵ FLOP)이다. 초록 직선은 dense linear 주도항 2Pn, 파랑 곡선은 full causal attention의 유효 연산 2dNn(n+1)이며, 16절의 dense 가정 P=70억·d=4096·N=32를 쓴다."
       ariaLabel="입력 길이에 따른 linear 연산 항과 attention 연산 항의 교차"
       scenes={SCENES}
       render={(active) => {

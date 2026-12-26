@@ -5,21 +5,21 @@ const STEPS = [
     id: "adapter",
     label: "Adapter 상태",
     track: "선택",
-    detail: "요청이 고른 LoRA·soft prompt를 base 가중치와 분리해 적재하고 batch 안에서 섞어 계산합니다.",
+    detail: "요청이 고른 LoRA·soft prompt를 base 가중치와 분리해 적재하고 batch 안에서 섞어 계산한다.",
     href: "/cs/ai/multi-adapter-serving",
   },
   {
     id: "layers",
     label: "층별 KV",
     track: "보관",
-    detail: "Global·local 층의 읽기 범위가 다를 때 실제 block 소유량도 줄어드는지 구분합니다.",
+    detail: "Global·local 층의 읽기 범위가 다를 때 실제 block 소유량도 줄어드는지 구분한다.",
     href: "/cs/ai/hybrid-kv-cache-allocation",
   },
   {
     id: "window",
     label: "창 밖 KV",
     track: "회수",
-    detail: "창 밖 block을 돌려주는 시점과 처음 token을 남겨야 하는 attention sink 조건을 추적합니다.",
+    detail: "창 밖 block을 돌려주는 시점과, 처음 token을 남겨야 하는 attention sink 조건을 추적한다.",
     href: "/cs/ai/sliding-window-kv-and-attention-sinks",
   },
 ] as const;
@@ -28,11 +28,11 @@ type ServingStateStep = (typeof STEPS)[number]["id"];
 
 const FINDINGS: Record<ServingStateStep, string> = {
   adapter:
-    "Base 가중치는 공유해도 요청마다 고른 adapter는 별도 상태입니다. Kernel의 구간 표, GPU·CPU 적재 한도, KV 재사용 key가 adapter의 정체를 함께 지켜야 합니다.",
+    "Base 가중치는 공유해도 요청마다 고른 adapter는 별도 상태다. Kernel의 구간 표, GPU·CPU 적재 한도, KV 재사용 key가 adapter의 정체를 함께 지켜야 한다.",
   layers:
-    "Attention이 최근 위치만 읽는 규칙과 KV block을 실제로 반환하는 규칙은 다릅니다. 층별 보존량은 allocator가 창 밖 block의 소유권을 해제할 때만 줄어듭니다.",
+    "Attention이 최근 위치만 읽는다는 규칙과 KV block을 실제로 반환하는 규칙은 다르다. 층별 보존량은 allocator가 창 밖 block의 소유권을 해제해야만 줄어든다.",
   window:
-    "창 밖 KV는 block 경계에서 반환할 수 있지만, 창 없이 학습한 모델은 처음 token의 attention sink까지 버리면 분포가 무너질 수 있습니다.",
+    "창 밖 KV는 block 경계에서 반환할 수 있지만, 창 없이 학습한 모델에서 처음 token의 attention sink까지 버리면 분포가 무너질 수 있다.",
 };
 
 const NEXT: Record<ServingStateStep, ServingStateStep | null> = {
@@ -84,8 +84,8 @@ export function ServingStateSeriesLocator({ current }: { current: ServingStateSt
           <p className="mt-1 break-keep text-sm font-bold leading-6">{FINDINGS[current]}</p>
         </div>
         <div className="border-l-2 border-primary/40 pl-3 text-[11px] leading-5 text-muted-foreground">
-          <strong className="block text-foreground">같은 GPU 메모리라도 수명이 다릅니다</strong>
-          Adapter는 요청이 선택해 적재하고, KV는 token을 생성하며 늘어납니다. 둘의 소유자·cache key·회수 조건을 따로 봅니다.
+          <strong className="block text-foreground">같은 GPU 메모리라도 수명은 다르다</strong>
+          Adapter는 요청이 선택해 적재하고, KV는 token을 생성하며 늘어난다. 둘의 소유자·cache key·회수 조건을 따로 본다.
         </div>
       </div>
     </aside>

@@ -26,10 +26,10 @@ const x = (t: number) => M.l + (t / MAX_T) * (W - M.l - M.r);
 const y = (mib: number) => H - M.b - (mib / MAX_MIB) * (H - M.t - M.b);
 
 const SCENES = [
-  { t: 1024, label: "1,024 token · window 안", note: "모든 층이 token마다 늘어납니다. 회수한다고 가정해도 window를 넘은 기록이 없어 두 Muse 계산이 같습니다." },
-  { t: 2048, label: "2,048 token · 가득 참", note: "39층이 길이 2048에 닿습니다. 여기까지는 token당 52KiB를 곱한 값과 일치합니다." },
-  { t: 4096, label: "4,096 token · 갈라짐", note: "회수한다면 39층은 78MiB에 머물고 13층만 늘어납니다. 기울기가 token당 52KiB에서 13KiB로 꺾입니다." },
-  { t: 8192, label: "8,192 token · 벌어짐", note: "회수 계산은 13층 104MiB와 39층 78MiB를 더한 182MiB입니다. 52KiB를 그대로 곱한 416MiB의 절반에도 못 미칩니다." },
+  { t: 1024, label: "1,024 token · window 안", note: "모든 층이 token마다 늘어난다. 회수를 가정해도 window를 넘은 기록이 아직 없어 두 Muse 계산이 같다." },
+  { t: 2048, label: "2,048 token · 가득 참", note: "39층이 길이 2048에 닿는다. 여기까지는 token당 52KiB를 곱한 값과 일치한다." },
+  { t: 4096, label: "4,096 token · 갈라짐", note: "회수한다면 39층은 78MiB에 머물고 13층만 늘어, 기울기가 token당 52KiB에서 13KiB로 꺾인다." },
+  { t: 8192, label: "8,192 token · 벌어짐", note: "회수 계산은 13층 104MiB에 39층 78MiB를 더한 182MiB다. 52KiB를 그대로 곱한 416MiB의 절반에도 못 미친다." },
 ] as const;
 
 const format = (mib: number) => `${Number.isInteger(mib) ? mib : mib.toFixed(1)}MiB`;
@@ -48,9 +48,9 @@ export default function KvRetentionCurveViz() {
   return (
     <VizFrame
       eyebrow="문맥 길이와 저장량"
-      title="window 층이 멈추면 Muse의 기울기가 2048에서 꺾입니다"
-      description="가로는 처리한 token 수, 세로는 attention KV의 논리 용량입니다. 세 선을 같은 축에 놓았습니다."
-      note="회수 곡선은 길이 2048을 넘은 local 기록을 바로 회수한다는 가정입니다(가정). 실제 엔진의 회수 시점과 block 배정을 측정한 값이 아니며, Qwen 선에는 linear 48층의 상태가 들어 있지 않습니다."
+      title="window 층이 멈추면 Muse의 기울기가 2048에서 꺾인다"
+      description="가로는 처리한 token 수, 세로는 attention KV의 논리 용량이며 세 선을 같은 축에 놓았다."
+      note="회수 곡선은 길이 2048을 넘은 local 기록을 곧바로 회수한다는 가정이다(가정). 실제 엔진의 회수 시점과 block 배정을 잰 값이 아니며, Qwen 선에는 linear 48층의 상태가 들어 있지 않다."
     >
       <div
         id={scenes.playbackId}

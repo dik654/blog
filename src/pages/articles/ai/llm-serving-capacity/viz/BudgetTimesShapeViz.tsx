@@ -25,27 +25,27 @@ const SCENES = [
   {
     label: "기준",
     summary: "10 GiB ÷ 256 KiB = 40,960 token",
-    note: "남은 KV 예산 10 GiB를 token 하나의 KV 256 KiB로 나누면 40,960 token입니다. 총 capacity는 이렇게 두 손잡이의 나눗셈입니다.",
+    note: "남은 KV 예산 10 GiB를 token 하나의 KV 256 KiB로 나누면 40,960 token이다. 총 capacity는 이렇게 두 손잡이의 나눗셈으로 정해진다.",
   },
   {
     label: "토큰당 byte만 81.25%",
     summary: "≈ 50,412 token · 1.23배",
-    note: "예산은 그대로 두고 토큰당 KV만 81.25%(208 KiB)로 줄이면 token 수는 1 ÷ 0.8125 ≈ 1.23배입니다. 1.23배보다 더 큰 배수는 예산 쪽에서 나옵니다.",
+    note: "예산은 그대로 두고 토큰당 KV만 81.25%(208 KiB)로 줄이면 token 수는 1 ÷ 0.8125 ≈ 1.23배가 된다. 1.23배보다 더 큰 배수는 예산 쪽에서 나온다.",
   },
   {
     label: "예산만 두 배 (가정)",
     summary: "81,920 token · 2.00배",
-    note: "(가정) Weight quantization 등으로 weight를 올린 뒤 남는 KV 예산이 20 GiB가 됐다면, 토큰당 byte가 그대로여도 token 수는 두 배입니다.",
+    note: "(가정) Weight quantization 등으로 weight를 올린 뒤 남는 KV 예산이 20 GiB가 됐다면, 토큰당 byte가 그대로여도 token 수는 두 배다.",
   },
   {
     label: "둘이 함께 바뀌면",
     summary: "≈ 100,824 token · 2.46배",
-    note: "두 효과는 곱해집니다. 2.00 × 1.23 ≈ 2.46배로, 토큰당 비율 하나만 보고는 나오지 않는 배수입니다.",
+    note: "두 효과는 곱해진다. 2.00 × 1.23 ≈ 2.46배인데, 토큰당 비율 하나만 보고는 나오지 않는 배수다.",
   },
   {
     label: "예산 비 3배 (가정)",
     summary: "3 × 1.23 ≈ 3.69배",
-    note: "(가정) 한 쪽의 남은 예산이 3배라면 총 token은 3 × 1.23 ≈ 3.69배입니다. token당 byte 하나만 보고 이 배수를 예측할 수 없고, 남은 예산(weight·vision encoder·CUDA graph·workspace·recurrent state가 정함)을 따로 읽어야 합니다.",
+    note: "(가정) 한 쪽의 남은 예산이 3배라면 총 token은 3 × 1.23 ≈ 3.69배가 된다. token당 byte 하나만 보고는 이 배수를 예측할 수 없으니, 남은 예산(weight·vision encoder·CUDA graph·workspace·recurrent state가 정함)을 따로 읽어야 한다.",
   },
 ] as const;
 
@@ -64,9 +64,9 @@ export default function BudgetTimesShapeViz() {
   return (
     <SceneShell
       eyebrow="예산 ÷ 토큰당 byte"
-      title="토큰당 KV가 81.25%여도 총 token은 1.23배뿐이고, 남은 예산이 따로 곱해집니다"
-      description="위 막대는 남은 KV 예산(최대 20 GiB), 가운데는 token 하나의 KV byte(최대 256 KiB), 아래는 둘을 나눈 총 token 수(축 0~110,000)입니다. 마지막 장면만 배수를 비교합니다."
-      note="10 GiB·256 KiB·20 GiB는 모두 (가정)이고, 81.25%는 Muse 52 KiB ÷ Qwen attention 64 KiB입니다."
+      title="토큰당 KV가 81.25%여도 총 token은 1.23배뿐이고, 남은 예산이 따로 곱해진다"
+      description="위 막대는 남은 KV 예산(최대 20 GiB), 가운데는 token 하나의 KV byte(최대 256 KiB), 아래는 둘을 나눈 총 token 수(축 0~110,000)다. 마지막 장면만 배수를 비교한다."
+      note="10 GiB·256 KiB·20 GiB는 모두 (가정)이고, 81.25%는 Muse 52 KiB ÷ Qwen attention 64 KiB다."
       ariaLabel="남은 KV 예산과 토큰당 KV byte가 곱해져 총 cache token 수를 정하는 장면"
       scenes={SCENES}
       render={(active) => {

@@ -14,9 +14,9 @@ const tones = (hit: number, length = 8): CellTone[] => Array.from({ length }, (_
 const STORED: readonly CellTone[] = Array.from({ length: 8 }, () => "stored");
 
 const SCENES = [
-  { label: "앞에서부터 비교", summary: "R2: 재사용 6 · 계산 2", note: "일곱째의 7과 9에서 비교가 멈춥니다. 앞 여섯 칸의 기록을 가져오고 뒤 두 칸을 새로 계산합니다. R3도 같은 자리에서 멈춥니다." },
-  { label: "첫 칸이 다르면", summary: "재사용 0 · 계산 8", note: "뒤의 일곱 번호는 R1과 같지만 비교는 첫 칸에서 끝납니다. 앞을 읽으며 생긴 기록이 뒤 계산에도 영향을 주므로 뒤 번호가 같아도 그 기록을 가져올 수 없습니다." },
-  { label: "장부에 무엇을 넣는가", summary: "6/8 = 75% · 12/24 = 50%", note: "R2만 보면 8칸 중 6칸, 처음 준비한 R1과 R3까지 넣으면 24칸 중 12칸입니다. 어떤 요청을 세느냐에 따라 비율이 달라집니다." },
+  { label: "앞에서부터 비교", summary: "R2: 재사용 6 · 계산 2", note: "일곱째의 7과 9에서 비교가 멈춘다. 앞 여섯 칸의 기록은 가져오고 뒤 두 칸을 새로 계산하며, R3도 같은 자리에서 멈춘다." },
+  { label: "첫 칸이 다르면", summary: "재사용 0 · 계산 8", note: "뒤의 일곱 번호는 R1과 같지만 비교는 첫 칸에서 끝난다. 앞을 읽으며 생긴 기록이 뒤 계산에도 영향을 주므로, 뒤 번호가 같아도 그 기록을 가져올 수 없다." },
+  { label: "장부에 무엇을 넣는가", summary: "6/8 = 75% · 12/24 = 50%", note: "R2만 보면 8칸 중 6칸이고, 처음 준비한 R1과 R3까지 넣으면 24칸 중 12칸이다. 어떤 요청을 세느냐에 따라 비율이 달라진다." },
 ];
 
 const COMPARE = (a: readonly number[], b: readonly number[]) => a.map((value, i) => (value === b[i] ? "=" : "≠"));
@@ -40,8 +40,8 @@ export default function PrefixMatchViz() {
   return (
     <SceneShell
       eyebrow="(가정) 입력 번호 비교"
-      title="재사용은 첫 칸부터 이어진 구간에서만 셉니다"
-      description="칸 하나가 입력 한 자리입니다. 회색은 저장된 기록, 초록은 재사용, 주황은 새로 계산, 빨강은 첫 차이입니다."
+      title="재사용은 첫 칸부터 이어진 구간에서만 센다"
+      description="칸 하나가 입력 한 자리다. 회색은 저장된 기록, 초록은 재사용, 주황은 새로 계산, 빨강은 첫 차이를 뜻한다."
       ariaLabel="요청의 앞부분을 저장된 기록과 비교해 재사용 길이를 정하는 과정"
       scenes={SCENES}
       render={(index) => {
@@ -76,7 +76,7 @@ export default function PrefixMatchViz() {
             {index === 1 && (
               <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-2 pt-2">
                 <span />
-                <p className="text-xs leading-5 text-muted-foreground">둘째 칸부터 번호는 R1과 같아도 비교하지 않습니다.</p>
+                <p className="text-xs leading-5 text-muted-foreground">둘째 칸부터는 번호가 R1과 같아도 비교하지 않는다.</p>
               </div>
             )}
           </div>

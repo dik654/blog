@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * query 시작 경계 [0,4], 길이 [8]. 큰 사례: 위치 2500 = 논리 block 156의 4번째 → 913×16+4 = 14612.
  */
 const SCENES = [
-  { label: "논리 위치와 block table", summary: "[5, 9]", note: "위치 0~7을 네 칸씩 묶습니다. block table은 각 묶음의 물리 block을 적은 목록입니다. 앞 묶음은 재사용한 block 5, 뒤 묶음은 새로 배정한 block 9입니다(가정)." },
-  { label: "새로 쓸 주소", summary: "slot mapping [36, 37, 38, 39]", note: "slot mapping은 이번에 새로 쓸 위치의 실제 주소입니다. 위치 6은 9×4+2=38입니다. 저장된 0~3은 이번 새 쓰기 목록에 없습니다." },
-  { label: "읽는 범위", summary: "query 시작 [0, 4] · 길이 [8]", note: "새로 계산하는 위치 하나가 query 하나이고, 시작 경계 [0, 4]는 그 수가 4개라는 뜻입니다. 파란 칸이 위치 6의 query가 보는 범위이며, block 9를 가리켜도 미래의 7은 계산에 쓰지 않습니다." },
-  { label: "큰 사례의 위치 2500", summary: "913 × 16 + 4 = 14612", note: "B=16에서 2500은 논리 block 156의 네 칸 뒤입니다. 물리 913을 배정했다면(가정) 주소는 14612입니다. 이 query의 과거 0~2500은 157개 block에 걸치지만 157회 메모리 거래라는 뜻은 아닙니다." },
+  { label: "논리 위치와 block table", summary: "[5, 9]", note: "위치 0~7을 네 칸씩 묶는다. block table은 묶음마다의 물리 block을 적은 목록으로, 앞 묶음은 재사용한 block 5, 뒤 묶음은 새로 배정한 block 9다(가정)." },
+  { label: "새로 쓸 주소", summary: "slot mapping [36, 37, 38, 39]", note: "slot mapping은 이번에 새로 쓸 위치의 실제 주소다. 위치 6은 9×4+2=38이며, 저장된 0~3은 이번 새 쓰기 목록에 없다." },
+  { label: "읽는 범위", summary: "query 시작 [0, 4] · 길이 [8]", note: "새로 계산하는 위치 하나가 query 하나이고 시작 경계 [0, 4]는 그 수가 4개라는 뜻이다. 파란 칸이 위치 6의 query가 보는 범위인데, block 9를 가리켜도 미래의 7은 계산에 쓰지 않는다." },
+  { label: "큰 사례의 위치 2500", summary: "913 × 16 + 4 = 14612", note: "B=16에서 2500은 논리 block 156의 네 칸 뒤다. 물리 913을 배정했다면(가정) 주소는 14612다. 이 query의 과거 0~2500은 157개 block에 걸치지만 메모리 거래가 157회라는 뜻은 아니다." },
 ];
 
 const AMBER = "#b45309";
@@ -87,8 +87,8 @@ export default function SlotMappingViz() {
   return (
     <SceneShell
       eyebrow="(가정) 위치에서 주소로"
-      title="요청 안의 위치는 block table을 거쳐 실제 주소가 됩니다"
-      description="앞 세 장면은 B=4의 R2, 마지막 장면은 B=16의 큰 사례입니다. 윗줄이 요청 안의 위치, 가운데가 block table, 아랫줄이 실제 저장 주소입니다. 초록은 재사용, 주황은 이번에 새로 계산하는 자리입니다."
+      title="요청 안의 위치는 block table을 거쳐 실제 주소가 된다"
+      description="앞 세 장면은 B=4의 R2, 마지막 장면은 B=16의 큰 사례다. 윗줄이 요청 안의 위치, 가운데가 block table, 아랫줄이 실제 저장 주소이며 초록은 재사용, 주황은 이번에 새로 계산하는 자리다."
       ariaLabel="block table과 slot mapping으로 논리 위치를 실제 주소로 옮기는 과정"
       scenes={SCENES}
       render={(index) => (index === 3 ? <BigCase /> : <SmallCase index={index} />)}

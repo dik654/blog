@@ -160,8 +160,8 @@ function inferOperations(formula: string): FormulaOperationAnnotation[] {
 }
 
 /**
- * 설명 없이 KaTeX부터 나타나는 일을 막는 수식 블록입니다.
- * 질문과 설계 아이디어를 먼저 읽고, 식과 기호 해설을 순서대로 따라갑니다.
+ * 설명 없이 KaTeX부터 나타나는 일을 막는 수식 블록이다.
+ * 질문과 설계 아이디어를 먼저 읽고, 식과 기호 해설을 순서대로 따라간다.
  */
 export default function ExplainedFormula({
   question,
@@ -212,7 +212,7 @@ export default function ExplainedFormula({
         >
           <p className="text-xs font-bold text-primary">이 식 안에서 연산이 하는 일</p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            식을 계산 순서대로 펼치고, 각 단계가 무엇을 뜻하는지 확인합니다.
+            식을 계산 순서대로 펼치고, 각 단계가 무엇을 뜻하는지 확인한다.
           </p>
           <div className="mt-3 grid min-w-0 gap-2 lg:grid-cols-2">
             {operationAnnotations.map((operation, index) => (

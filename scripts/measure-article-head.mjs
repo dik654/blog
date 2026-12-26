@@ -146,7 +146,7 @@ for (const route of routes) {
     m.sceneStages = [];
     if (await fig.count()) {
       const count = await fig.locator('svg[role="img"]').count();
-      if (scenes && (count !== scenes.length || m.sectionIds.join("|") !== scenes.map((s) => s.target).join("|"))) {
+      if (scenes && (count !== scenes.length || m.sectionIds.join("|") !== scenes.map((s) => s.target).filter((t) => t !== null).join("|"))) {
         result.failures.push(`${tag} 본문 절과 장면이 일치하지 않는다. 본문 ${m.sectionIds.join(", ")}, 장면 ${count}개`);
       }
       // 실제 버튼을 한 번씩 눌러 이동한다. 겹쳐 둔 다른 장면이 클릭을 막는 경우도 잡는다.

@@ -23,25 +23,25 @@ const SCENES = [
     label: "BF16 · DCP 없음",
     summary: "약 19만 token · 90 tok/s",
     shown: 1,
-    note: "칸 하나가 20만 token 요청 하나입니다. 19만 ÷ 20만 = 0.95칸이라 요청 하나 수준에서 공간이 끝납니다. 이때 단일 요청 속도는 90 tok/s입니다.",
+    note: "칸 하나가 20만 token 요청 하나다. 19만 ÷ 20만 = 0.95칸이라 요청 하나쯤에서 공간이 끝나며, 이때 단일 요청 속도는 90 tok/s다.",
   },
   {
     label: "FP8 KV로 바꾸기",
     summary: "약 44.9만 token · 79 tok/s",
     shown: 2,
-    note: "숫자 하나가 2byte에서 1byte가 되어 담는 양이 약 2.2칸으로 늘었습니다. 단순 2배(1.9칸)보다 조금 많은 이유는 위키에 적혀 있지 않습니다. 속도는 90에서 79 tok/s로 내려갑니다. 여기까지는 DCP를 켜지 않았습니다.",
+    note: "숫자 하나가 2byte에서 1byte가 되면서 담는 양이 약 2.2칸으로 늘었다. 단순 2배(1.9칸)보다 조금 많은 이유는 위키에 적혀 있지 않다. 속도는 90에서 79 tok/s로 내려가며, 여기까지는 DCP를 켜지 않았다.",
   },
   {
     label: "DCP 8까지 켜기",
     summary: "3,621,504 token ≈ 18칸 · 65 tok/s",
     shown: 3,
-    note: "DCP는 같은 latent를 든 rank들이 token 축을 나눠 갖게 하는 설정입니다. 이 조건에서는 vLLM이 쓸 GPU 메모리 상한 비율인 gpu-util도 0.93으로 두었습니다. 칸은 약 18.1개로 늘지만 두 설정이 함께 바뀌어 이 증가가 모두 DCP 몫은 아닐 수 있습니다. 속도 쪽 DCP 몫은 79에서 65 tok/s입니다.",
+    note: "DCP는 같은 latent를 든 rank들이 token 축을 나눠 갖게 하는 설정이다. 이 조건에서는 vLLM이 쓸 GPU 메모리 상한 비율인 gpu-util도 0.93으로 두었다. 칸은 약 18.1개로 늘지만 두 설정이 함께 바뀌어 늘어난 양이 모두 DCP 몫은 아닐 수 있다. 속도 쪽 DCP 몫은 79에서 65 tok/s다.",
   },
   {
     label: "DCP 없는 긴 문맥 보고",
     summary: "150K 문맥 · 6~7 tok/s 보고",
     shown: 4,
-    note: "DCP 없이 150K 문맥에서는 6~7 tok/s로 무너졌다는 보고도 있습니다. 문맥 길이가 위 세 줄과 같다는 정보가 없어 같은 막대로 그리지 않고 따로 표시했습니다.",
+    note: "DCP 없이 150K 문맥에서는 6~7 tok/s로 무너졌다는 보고도 있다. 문맥 길이가 위 세 줄과 같다는 정보가 없어 같은 막대에 넣지 않고 따로 표시했다.",
   },
 ] as const;
 
@@ -70,9 +70,9 @@ export default function DcpCapacitySpeedViz() {
   return (
     <VizFrame
       eyebrow="담는 양과 속도"
-      title="FP8과 DCP로 담는 요청은 늘고 단일 요청 속도는 내려갑니다"
-      description="Kimi K2.5를 GPU 8장에서 돌린 커뮤니티 기록입니다. DCP(decode context parallel)는 같은 latent를 든 GPU들이 token 축을 나눠 갖는 설정이고, DCP 8은 8장에 나눈다는 뜻입니다. 위는 20만 token 요청을 몇 개 담는지, 아래는 같은 세 조건에서 요청 하나가 초당 만드는 token 수(tok/s)입니다."
-      note="위키 수치는 디스코드 대화를 정리한 것이라 장비 조건이 일부 빠져 있습니다. DCP drift 버그(vllm#41623)는 2026-11-03 기준 열려 있습니다."
+      title="FP8과 DCP를 쓰면 담는 요청은 늘고 단일 요청 속도는 내려간다"
+      description="Kimi K2.5를 GPU 8장에서 돌린 커뮤니티 기록이다. DCP(decode context parallel)는 같은 latent를 든 GPU들이 token 축을 나눠 갖는 설정이고, DCP 8은 8장에 나눈다는 뜻이다. 위는 20만 token 요청을 몇 개 담는지, 아래는 같은 세 조건에서 요청 하나가 초당 만드는 token 수(tok/s)다."
+      note="위키 수치는 디스코드 대화를 정리한 것이라 장비 조건이 일부 빠져 있다. DCP drift 버그(vllm#41623)는 2026-11-03 기준으로 열려 있다."
     >
       <div
         id={scenes.playbackId}

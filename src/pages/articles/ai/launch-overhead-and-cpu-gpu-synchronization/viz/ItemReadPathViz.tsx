@@ -16,20 +16,20 @@ const SCENES: readonly {
   cpuState: string;
   waiting: boolean;
 }[] = [
-  { label: "원소가 하나인지 검사", summary: "item()", step: 0, cpuSlot: "아직 없음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "item은 원소가 하나인지 검사합니다. 희소 tensor와 양자화 tensor에는 별도 분기가 있으므로 여기서는 일반 CUDA scalar 하나만 따라갑니다." },
-  { label: "일반 tensor를 넘깁니다", summary: "_local_scalar_dense", step: 1, cpuSlot: "아직 없음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "일반 tensor는 _local_scalar_dense로 넘어가 CUDA 구현이 처리합니다." },
-  { label: "CPU에 한 칸을 만듭니다", summary: "size 1 · pin_memory true", step: 2, cpuSlot: "비어 있음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "pinned memory는 복사에 쓰기 좋게 페이지를 고정한 CPU 메모리입니다. 원소 하나를 담을 크기로 만듭니다." },
-  { label: "복사를 제출합니다", summary: "현재 stream에 비동기 복사", step: 3, cpuSlot: "복사 완료 전", arrow: true, cpuState: "제출 호출", waiting: false, note: "현재 stream에 GPU 값을 그 칸으로 옮기는 복사를 넣습니다. 비동기 복사라서 이 호출만으로 값이 도착했다고 볼 수 없습니다." },
-  { label: "곧바로 stream을 기다립니다", summary: "CPU 대기", step: 4, cpuSlot: "복사 완료 전", arrow: true, cpuState: "stream 완료까지 기다림", waiting: true, note: "제출 다음 줄이 stream 완료 대기입니다. 그래서 이름에 Async가 있어도 CPU는 앞선 작업과 복사가 끝날 때까지 진행하지 않습니다." },
-  { label: "그 한 원소를 읽습니다", summary: "CPU 쪽 Scalar", step: 5, cpuSlot: "값이 있음", arrow: false, cpuState: "값을 읽어 돌려줌", waiting: false, note: "기다림이 끝난 뒤 한 원소를 읽어 CPU 쪽 Scalar로 돌려줍니다. 원문의 앞쪽에는 ROCm 조건 분기도 있으며 일부 장치의 직접 읽기 경로 역시 stream 완료 확인을 거칩니다." },
+  { label: "원소가 하나인지 검사", summary: "item()", step: 0, cpuSlot: "아직 없음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "item은 원소가 하나인지 검사한다. 희소·양자화 tensor에는 별도 분기가 있으니 여기서는 일반 CUDA scalar 하나만 따라간다." },
+  { label: "일반 tensor를 넘기기", summary: "_local_scalar_dense", step: 1, cpuSlot: "아직 없음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "일반 tensor는 _local_scalar_dense로 넘어가 CUDA 구현이 처리한다." },
+  { label: "CPU에 한 칸 만들기", summary: "size 1 · pin_memory true", step: 2, cpuSlot: "비어 있음", arrow: false, cpuState: "호출 실행 중", waiting: false, note: "pinned memory는 복사에 쓰기 좋게 페이지를 고정한 CPU 메모리다. 원소 하나를 담을 크기로 만든다." },
+  { label: "복사 제출", summary: "현재 stream에 비동기 복사", step: 3, cpuSlot: "복사 완료 전", arrow: true, cpuState: "제출 호출", waiting: false, note: "현재 stream에 GPU 값을 그 칸으로 옮기는 복사를 넣는다. 비동기 복사라서 이 호출만으로 값이 도착했다고 볼 수 없다." },
+  { label: "곧바로 stream 대기", summary: "CPU 대기", step: 4, cpuSlot: "복사 완료 전", arrow: true, cpuState: "stream 완료까지 기다림", waiting: true, note: "제출 다음 줄이 stream 완료 대기다. 그래서 이름에 Async가 있어도 CPU는 앞선 작업과 복사가 끝날 때까지 나아가지 않는다." },
+  { label: "그 한 원소 읽기", summary: "CPU 쪽 Scalar", step: 5, cpuSlot: "값이 있음", arrow: false, cpuState: "값을 읽어 돌려줌", waiting: false, note: "기다림이 끝나면 한 원소를 읽어 CPU 쪽 Scalar로 돌려준다. 원문 앞쪽에는 ROCm 조건 분기도 있으며 일부 장치의 직접 읽기 경로 역시 stream 완료 확인을 거친다." },
 ];
 
 export default function ItemReadPathViz() {
   return (
     <SceneShell
       eyebrow=".item()의 경로"
-      title="값 하나를 읽는 호출 안에 복사와 대기가 있습니다"
-      description="호출 순서 목록과 그 시점의 CPU 칸·GPU 값을 함께 봅니다. 일반 CUDA scalar 경로만 그렸습니다."
+      title="값 하나를 읽는 호출 안의 복사와 대기"
+      description="호출 순서 목록과 그 시점의 CPU 칸·GPU 값을 함께 본다. 일반 CUDA scalar 경로만 그렸다."
       ariaLabel="item 호출이 복사를 제출하고 stream 완료를 기다리는 순서"
       scenes={SCENES}
       render={(index) => {

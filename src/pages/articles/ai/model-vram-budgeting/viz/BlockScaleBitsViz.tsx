@@ -7,10 +7,10 @@ import VramSceneShell from "./VramSceneShell";
 type Scene = { label: string; summary: string; note: string; group: number; payload: number; scale: number };
 
 const SCENES: readonly Scene[] = [
-  { label: "Q8 · block 하나", summary: "32 × 8 + 16 = 272 bit", group: 32, payload: 8, scale: 16, note: "원소 32개가 각자 8bit payload를 갖고, 그 block 전체가 16bit scale 하나를 함께 씁니다. Scale은 원소마다 붙지 않고 block마다 한 번만 저장됩니다." },
-  { label: "Q8 · 원소당 평균", summary: "272 ÷ 32 = 8.5 bit", group: 32, payload: 8, scale: 16, note: "Block의 bit를 원소 32개로 나누면 8 + 16/32 = 8.5bit입니다. Scale 16bit가 32개에 나눠져 원소마다 0.5bit씩 더해진 셈입니다." },
-  { label: "NVFP4 · block 하나", summary: "16 × 4 + 8 = 72 bit", group: 16, payload: 4, scale: 8, note: "NVFP4는 원소 16개가 4bit payload를 갖고 8bit scale 하나를 함께 씁니다. 원소 폭은 Q8의 절반이고 block도 절반 크기입니다." },
-  { label: "NVFP4 · 원소당 평균", summary: "72 ÷ 16 = 4.5 bit", group: 16, payload: 4, scale: 8, note: "4 + 8/16 = 4.5bit입니다. 두 format 모두 scale overhead가 원소당 0.5bit로 같아서, 평균 차이는 payload 차이 4bit가 그대로 남습니다." },
+  { label: "Q8 · block 하나", summary: "32 × 8 + 16 = 272 bit", group: 32, payload: 8, scale: 16, note: "원소 32개가 저마다 8bit payload를 갖고 block 전체가 16bit scale 하나를 함께 쓴다. scale은 원소마다가 아니라 block마다 한 번만 저장된다." },
+  { label: "Q8 · 원소당 평균", summary: "272 ÷ 32 = 8.5 bit", group: 32, payload: 8, scale: 16, note: "block의 bit를 원소 32개로 나누면 8 + 16/32 = 8.5bit다. scale 16bit가 32개에 나뉘어 원소마다 0.5bit씩 더해진 셈이다." },
+  { label: "NVFP4 · block 하나", summary: "16 × 4 + 8 = 72 bit", group: 16, payload: 4, scale: 8, note: "NVFP4는 원소 16개가 4bit payload를 갖고 8bit scale 하나를 함께 쓴다. 원소 폭은 Q8의 절반이고 block도 절반 크기다." },
+  { label: "NVFP4 · 원소당 평균", summary: "72 ÷ 16 = 4.5 bit", group: 16, payload: 4, scale: 8, note: "4 + 8/16 = 4.5bit다. 두 format 모두 scale overhead가 원소당 0.5bit로 같아, 평균의 차이에는 payload 차이 4bit가 그대로 남는다." },
 ];
 
 const W = 360;
@@ -21,8 +21,8 @@ export default function BlockScaleBitsViz() {
   return (
     <VramSceneShell
       eyebrow="Block scale"
-      title="Scale 하나를 block의 원소 수로 나누면 원소당 평균 bit가 나옵니다"
-      description="Payload는 원소 값 자체를 담는 bit이고, scale은 그 값을 원래 크기로 되돌리는 숫자입니다. 칸 하나가 원소 하나이고 칸의 세로 길이가 bit 수입니다. 본문 식의 1차 근사이며 tensor 단위 추가 scale과 packing은 뺐습니다."
+      title="scale 하나를 block의 원소 수로 나누면 원소당 평균 bit가 나온다"
+      description="payload는 원소 값 자체를 담는 bit이고 scale은 그 값을 원래 크기로 되돌리는 숫자다. 칸 하나가 원소 하나, 칸의 세로 길이가 bit 수다. 본문 식의 1차 근사라 tensor 단위 추가 scale과 packing은 뺐다."
       ariaLabel="Q8과 NVFP4 block의 payload bit와 scale bit, 원소당 평균 bit"
       scenes={SCENES}
       render={(active) => {

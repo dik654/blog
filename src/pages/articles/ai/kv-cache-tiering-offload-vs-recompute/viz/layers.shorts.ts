@@ -12,7 +12,7 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
 export const KV_LAYER_OVERLAP_SHORT: ShortExplainerSpec = {
   id: "kv-layer-overlap",
   tag: "KV 계층 · 연결부",
-  question: "앞부분을 올리면서 질문 부분의 계산을 어떻게 가릴까?",
+  question: "올리며 계산할 수 있을까?",
   scenes: [
     {
       label: "통째로",

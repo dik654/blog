@@ -5,16 +5,16 @@ import SceneShell from "./SceneShell";
  * GPU→CPU 비동기 결과는 완료 확인 전에 CPU 계산에 쓰면 안 된다. 구간 길이는 본문이 정하지 않아 같은 폭으로 그린다.
  */
 const SCENES = [
-  { label: "CPU → GPU · 원본 쓰기", summary: "복사 완료 전에 덮어쓰지 않음", dir: "→", from: "pinned 원본 (CPU)", to: "입력 (GPU)", danger: "덮어쓰면 GPU가 잘못된 값을 받을 수 있음", safe: "복사 완료 뒤", note: "CPU가 호출에서 돌아온 시각은 복사 예약이 끝난 시각일 수 있습니다. 가운데 구간에서 원본을 덮어쓰면 GPU가 잘못된 값을 받을 수 있습니다." },
-  { label: "GPU → CPU · 결과 읽기", summary: "완료 확인 전에 쓰지 않음", dir: "←", from: "결과 받을 곳 (CPU)", to: "결과 (GPU)", danger: "CPU 계산에 쓰면 안 됨", safe: "완료를 확인한 뒤", note: "반대 방향도 같습니다. 비동기로 복사한 결과는 완료를 확인하기 전에 CPU 계산에 사용하면 안 됩니다. 호출 반환이 버퍼를 안전하게 읽고 쓰는 시각을 대신하지 않습니다." },
+  { label: "CPU → GPU · 원본 쓰기", summary: "복사 완료 전에 덮어쓰지 않음", dir: "→", from: "pinned 원본 (CPU)", to: "입력 (GPU)", danger: "덮어쓰면 GPU가 잘못된 값을 받을 수 있음", safe: "복사 완료 뒤", note: "CPU가 호출에서 돌아온 시각은 복사 예약이 끝난 시각일 수 있다. 가운데 구간에서 원본을 덮어쓰면 GPU가 잘못된 값을 받을 수 있다." },
+  { label: "GPU → CPU · 결과 읽기", summary: "완료 확인 전에 쓰지 않음", dir: "←", from: "결과 받을 곳 (CPU)", to: "결과 (GPU)", danger: "CPU 계산에 쓰면 안 됨", safe: "완료를 확인한 뒤", note: "반대 방향도 같다. 비동기로 복사한 결과는 완료를 확인하기 전에 CPU 계산에 쓰면 안 된다. 호출 반환이 버퍼를 안전하게 읽고 쓰는 시각을 대신하지 않는다." },
 ] as const;
 
 export default function CopyLifetimeViz() {
   return (
     <SceneShell
       eyebrow="버퍼의 수명"
-      title="호출이 돌아온 뒤에도 복사는 진행 중일 수 있습니다"
-      description="아래 띠는 사건의 순서만 보입니다. 구간 길이는 본문이 정하지 않았으므로 같은 폭으로 그렸습니다."
+      title="호출이 돌아온 뒤에도 복사는 진행 중일 수 있다"
+      description="아래 띠는 사건의 순서만 보인다. 구간 길이는 본문이 정하지 않았으므로 같은 폭으로 그렸다."
       ariaLabel="비동기 복사의 호출 반환과 복사 완료 사이의 위험 구간"
       scenes={SCENES}
       render={(index) => {

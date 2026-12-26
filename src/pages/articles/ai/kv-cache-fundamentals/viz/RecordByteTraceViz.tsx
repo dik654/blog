@@ -13,11 +13,11 @@ const POSITIONS = [1, 2, 3, 4] as const;
 const FIRST_Q = ["1", "0", "", "", "", "", "", ""] as const;
 
 const SCENES = [
-  { label: "실행 전 · 3위치", newRow: "none", query: false, kv: "K 24 + V 24 = 48byte", q: "Q 없음", note: "3위치 × KV head 2개 × 숫자 2개로 K와 V가 각각 12칸입니다. 칸마다 2byte라 각각 24byte입니다." },
-  { label: "현재 값 만들기", newRow: "pending", query: true, kv: "새 K 8 + 새 V 8 = 16byte 대기", q: "Q 8칸 = 16byte", note: "점선 줄이 현재 위치의 새 K 4칸과 V 4칸입니다. Q는 head 4개 × 숫자 2개로 8칸입니다." },
-  { label: "기록 뒤에 붙이기", newRow: "stored", query: true, kv: "K 32 + V 32 = 64byte", q: "Q 8칸 = 16byte", note: "새 줄을 위치 축 뒤에 붙여 K와 V가 각각 16칸이 됩니다. 저장은 48byte에서 64byte로 늘어납니다." },
-  { label: "Q로 네 줄 읽기", newRow: "stored", query: true, kv: "K 32 + V 32 = 64byte", q: "Q가 4위치를 읽음", note: "현재 Q는 과거 3위치와 방금 붙인 자기 위치까지 읽습니다. 첫 Q head의 (1, 0)만 표시했고, 다른 head의 값은 칸만 남겼습니다." },
-  { label: "실행 뒤 · 4위치", newRow: "stored", query: false, kv: "K 32 + V 32 = 64byte", q: "Q 없음", note: "Q 16byte는 남지 않습니다. 다음 실행은 새 Q를 만들고 K와 V 16칸씩을 그대로 읽습니다." },
+  { label: "실행 전 · 3위치", newRow: "none", query: false, kv: "K 24 + V 24 = 48byte", q: "Q 없음", note: "3위치 × KV head 2개 × 숫자 2개라 K와 V가 각각 12칸이다. 칸마다 2byte이니 각각 24byte다." },
+  { label: "현재 값 만들기", newRow: "pending", query: true, kv: "새 K 8 + 새 V 8 = 16byte 대기", q: "Q 8칸 = 16byte", note: "점선 줄이 현재 위치의 새 K 4칸과 V 4칸이다. Q는 head 4개 × 숫자 2개로 8칸이다." },
+  { label: "기록 뒤에 붙이기", newRow: "stored", query: true, kv: "K 32 + V 32 = 64byte", q: "Q 8칸 = 16byte", note: "새 줄을 위치 축 뒤에 붙이면 K와 V가 각각 16칸이 되어 저장이 48byte에서 64byte로 늘어난다." },
+  { label: "Q로 네 줄 읽기", newRow: "stored", query: true, kv: "K 32 + V 32 = 64byte", q: "Q가 4위치를 읽음", note: "현재 Q는 과거 3위치와 방금 붙인 자기 위치까지 읽는다. 첫 Q head의 (1, 0)만 표시했고 다른 head의 값은 칸만 남겼다." },
+  { label: "실행 뒤 · 4위치", newRow: "stored", query: false, kv: "K 32 + V 32 = 64byte", q: "Q 없음", note: "Q 16byte는 남지 않는다. 다음 실행은 새 Q를 만들고 K와 V 16칸씩을 그대로 읽는다." },
 ] as const;
 
 function Cell({ value, color, dashed = false }: { value: string; color: string; dashed?: boolean }) {
@@ -59,9 +59,9 @@ export default function RecordByteTraceViz() {
   return (
     <VizFrame
       eyebrow="숫자 칸으로 세는 한 실행"
-      title="크기가 같은 16byte라도 K/V는 남고 Q는 사라집니다"
-      description="칸 하나가 숫자 하나이고 숫자마다 2byte입니다. 위아래 줄은 위치, 한 줄의 네 칸은 KV head 2개 × 숫자 2개입니다."
-      note="Q head 4·KV head 2·폭 2·요청 1개인 3절 사례입니다(가정). 위치 변환을 끝낸 K를 표시했습니다."
+      title="크기가 같은 16byte라도 K/V는 남고 Q는 사라진다"
+      description="칸 하나가 숫자 하나이고 숫자마다 2byte다. 위아래 줄은 위치, 한 줄의 네 칸은 KV head 2개 × 숫자 2개다."
+      note="Q head 4·KV head 2·폭 2·요청 1개인 3절 사례다(가정). 위치 변환을 끝낸 K를 표시했다."
     >
       <div
         id={scenes.playbackId}

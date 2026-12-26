@@ -27,10 +27,10 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "MHA · KV head 4", kv: 4, map: [0, 1, 2, 3], ghost: false, bytes: "4벌 × 24 = 96byte", note: "Q head마다 자기 KV head를 둡니다. 3위치 × K·V × 4byte = 24byte가 네 벌이라 96byte입니다." },
-  { label: "GQA · KV head 2", kv: 2, map: [0, 0, 1, 1], ghost: false, bytes: "2벌 × 24 = 48byte", note: "Q head 0·1은 KV head 0을, 2·3은 KV head 1을 함께 읽습니다. 묶음 크기 4/2=2이고 저장은 48byte입니다." },
-  { label: "MQA · KV head 1", kv: 1, map: [0, 0, 0, 0], ghost: false, bytes: "1벌 × 24 = 24byte", note: "네 Q head가 KV head 하나를 모두 읽습니다. 저장은 가장 적은 24byte이지만 표현을 공유하므로 품질이 같다는 보장은 없습니다." },
-  { label: "GQA · repeat_kv 펼침", kv: 2, map: [0, 0, 1, 1], ghost: true, bytes: "저장은 그대로 48byte", note: "점수를 계산할 때만 KV head를 0·0·1·1 순서로 네 벌처럼 펼칩니다. 점선은 계산용 배열이고 다음 실행까지 남는 저장은 여전히 두 벌입니다." },
+  { label: "MHA · KV head 4", kv: 4, map: [0, 1, 2, 3], ghost: false, bytes: "4벌 × 24 = 96byte", note: "Q head마다 자기 KV head를 둔다. 3위치 × K·V × 4byte = 24byte가 네 벌이라 96byte다." },
+  { label: "GQA · KV head 2", kv: 2, map: [0, 0, 1, 1], ghost: false, bytes: "2벌 × 24 = 48byte", note: "Q head 0·1은 KV head 0을, 2·3은 KV head 1을 함께 읽는다. 묶음 크기는 4/2=2이고 저장은 48byte다." },
+  { label: "MQA · KV head 1", kv: 1, map: [0, 0, 0, 0], ghost: false, bytes: "1벌 × 24 = 24byte", note: "Q head 넷이 KV head 하나를 모두 읽는다. 저장은 24byte로 가장 적지만 표현을 공유하므로 품질이 같다는 보장은 없다." },
+  { label: "GQA · repeat_kv 펼침", kv: 2, map: [0, 0, 1, 1], ghost: true, bytes: "저장은 그대로 48byte", note: "점수를 계산하는 동안에만 KV head를 0·0·1·1 순서로 네 벌처럼 펼친다. 점선이 계산용 배열이고, 다음 실행까지 남는 저장은 여전히 두 벌이다." },
 ];
 
 const qx = (i: number) => (W / 4) * (i + 0.5);
@@ -79,9 +79,9 @@ export default function KvHeadSharingViz() {
   return (
     <VizFrame
       eyebrow="KV head sharing"
-      title="Q head 4개는 그대로 두고 저장하는 KV head만 4·2·1벌로 줄입니다"
-      description="위는 Q head, 아래 칸 묶음은 저장하는 KV head입니다. 칸 하나는 한 위치의 K 또는 V(숫자 2개 × 2byte)이고 선은 어느 Q가 어느 기록을 읽는지입니다."
-      note="9절 사례의 3위치·head 폭 2·숫자당 2byte를 고정하고 head 수만 바꿨습니다."
+      title="Q head 4개는 그대로 두고 저장하는 KV head만 4·2·1벌로 줄인다"
+      description="위는 Q head, 아래 칸 묶음은 저장하는 KV head다. 칸 하나는 한 위치의 K 또는 V(숫자 2개 × 2byte)이며 선은 어느 Q가 어느 기록을 읽는지 나타낸다."
+      note="9절 사례의 3위치·head 폭 2·숫자당 2byte를 고정하고 head 수만 바꿨다."
     >
       <div
         id={scenes.playbackId}

@@ -5,21 +5,21 @@ const STEPS = [
     id: "experts",
     label: "선택 계산",
     track: "개념",
-    detail: "Token이 고른 expert만 다른 GPU로 보내 계산하고 원래 token 위치로 결과를 돌려놓습니다.",
+    detail: "Token이 고른 expert만 다른 GPU로 보내 계산하고 결과를 원래 token 위치로 돌려놓는다.",
     href: "/cs/ai/expert-parallelism-moe-systems",
   },
   {
     id: "axes",
     label: "분할 축",
     track: "개념",
-    detail: "행렬·층·요청·token 열 가운데 무엇을 나누는지에 따라 통신의 모양이 달라집니다.",
+    detail: "행렬·층·요청·token 열 가운데 무엇을 나누느냐에 따라 통신의 모양이 달라진다.",
     href: "/cs/ai/tensor-and-pipeline-parallel-inference",
   },
   {
     id: "placement",
     label: "물리 배치",
     track: "실무",
-    detail: "통신이 잦은 축은 빠른 링크 안에 두고, 후보 배치는 같은 부하에서 측정해 선택합니다.",
+    detail: "통신이 잦은 축은 빠른 링크 안에 두고, 후보 배치는 같은 부하에서 측정해 선택한다.",
     href: "/cs/ai/parallelism-strategy-and-placement",
   },
 ] as const;
@@ -27,18 +27,18 @@ const STEPS = [
 type ParallelExecutionStep = (typeof STEPS)[number]["id"];
 
 const QUESTIONS: Record<ParallelExecutionStep, string> = {
-  experts: "선택된 expert가 다른 GPU에 있으면 어떤 값을 보내고, 어떤 결과를 기다려야 할까요?",
-  axes: "TP·PP·DP·context parallel은 각각 무엇을 나누고 어떤 통신을 만들까요?",
-  placement: "같은 GPU 수에서도 어느 분할 축을 빠른 링크 안에 놓아야 할까요?",
+  experts: "선택된 expert가 다른 GPU에 있으면 어떤 값을 보내고 어떤 결과를 기다려야 할까?",
+  axes: "TP·PP·DP·context parallel은 각각 무엇을 나누고 어떤 통신을 만들까?",
+  placement: "같은 GPU 수에서도 어느 분할 축을 빠른 링크 안에 놓아야 할까?",
 };
 
 const FINDINGS: Record<ParallelExecutionStep, string> = {
   experts:
-    "Expert를 나누면 모든 가중치를 복제하지 않아도 되지만, token 입력과 결과가 선택된 expert까지 왕복합니다. 평균 전송량뿐 아니라 가장 늦은 expert GPU가 층의 완료 시점을 정합니다.",
+    "Expert를 나누면 모든 가중치를 복제하지 않아도 되지만, 그 대신 token 입력과 결과가 선택된 expert까지 왕복한다. 층의 완료 시점은 평균 전송량뿐 아니라 가장 늦은 expert GPU가 정한다.",
   axes:
-    "TP는 층 안의 부분합, PP는 층 구간 사이 activation, context parallel은 KV block을 옮깁니다. DP는 모델을 복제하므로 한 번의 forward 안에서는 이 통신이 없습니다.",
+    "TP는 층 안의 부분합, PP는 층 구간 사이 activation, context parallel은 KV block을 옮긴다. DP는 모델을 복제하므로 한 번의 forward 안에서는 이 통신이 없다.",
   placement:
-    "분할 숫자만 정해서는 충분하지 않습니다. 층마다 통신하는 TP를 노드 안의 빠른 링크에 가두고, 실제 rank와 GPU 대응 및 통신 시간을 확인해야 합니다.",
+    "분할 숫자만 정해서는 충분하지 않다. 층마다 통신하는 TP를 노드 안의 빠른 링크에 가두고, 실제 rank와 GPU 대응 및 통신 시간을 확인해야 한다.",
 };
 
 const NEXT: Record<ParallelExecutionStep, ParallelExecutionStep | null> = {

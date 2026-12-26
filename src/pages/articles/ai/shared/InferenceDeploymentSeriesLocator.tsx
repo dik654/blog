@@ -5,28 +5,28 @@ const STEPS = [
     id: "measurement",
     label: "측정 사례",
     track: "참고",
-    detail: "특정 모델과 장비의 수치를 병목·구현·측정 조건으로 나누어 읽습니다.",
+    detail: "특정 모델과 장비의 수치를 병목·구현·측정 조건으로 나누어 읽는다.",
     href: "/cs/ai/moe-decode-kernel-roofline",
   },
   {
     id: "long-context",
     label: "배포 범위",
     track: "실무",
-    detail: "긴 입력을 위치 표현·메모리 수용·정보 회수로 나누고 승인 단위를 정합니다.",
+    detail: "긴 입력을 위치 표현·메모리 수용·정보 회수로 나누고 승인 단위를 정한다.",
     href: "/cs/ai/qwen36-long-context-deployment",
   },
   {
     id: "regions",
     label: "요청 경로",
     track: "개념",
-    detail: "모델·리전·클러스터·복제본을 고르는 책임과 실패 경계를 한 요청으로 추적합니다.",
+    detail: "모델·리전·클러스터·복제본을 고르는 책임과 실패 경계를 요청 하나를 따라가며 추적한다.",
     href: "/cs/ai/region-agnostic-inference-routing",
   },
   {
     id: "portability",
     label: "이식 경계",
     track: "개념",
-    detail: "표준 API·요청 경로 구현·운영 매니페스트 가운데 실제로 옮겨지는 층을 구분합니다.",
+    detail: "표준 API·요청 경로 구현·운영 매니페스트 가운데 실제로 옮겨지는 층을 구분한다.",
     href: "/cs/ai/inference-stack-standard-levels",
   },
 ] as const;
@@ -34,21 +34,21 @@ const STEPS = [
 type InferenceDeploymentStep = (typeof STEPS)[number]["id"];
 
 const QUESTIONS: Record<InferenceDeploymentStep, string> = {
-  measurement: "특정 장비에서 나온 처리 속도를 어떤 병목과 측정 조건으로 나누어 읽어야 합니까?",
-  "long-context": "긴 입력을 지원한다는 주장을 실제 배포 승인으로 바꾸려면 어떤 증거가 필요합니까?",
-  regions: "사용자가 모델 버전과 리전을 고르지 않을 때 그 선택을 누가 어떤 순서로 맡습니까?",
-  portability: "추론 스택을 다른 클러스터나 공급자로 옮길 때 무엇이 유지되고 무엇을 다시 만들어야 합니까?",
+  measurement: "특정 장비에서 나온 처리 속도는 어떤 병목과 측정 조건으로 나누어 읽어야 할까?",
+  "long-context": "긴 입력을 지원한다는 주장을 실제 배포 승인으로 바꾸려면 어떤 증거가 필요할까?",
+  regions: "사용자가 모델 버전과 리전을 고르지 않는다면 그 선택은 누가 어떤 순서로 맡을까?",
+  portability: "추론 스택을 다른 클러스터나 공급자로 옮길 때 무엇이 유지되고 무엇을 다시 만들어야 할까?",
 };
 
 const FINDINGS: Record<InferenceDeploymentStep, string> = {
   measurement:
-    "처리 속도 하나에는 활성 가중치 전송, 커널 실행, 런타임 겹침과 한 번에 확정하는 토큰 수가 함께 들어갑니다. 수치는 장비·정밀도·배치·커밋 조건과 떨어뜨려 읽을 수 없습니다.",
+    "처리 속도 하나에는 활성 가중치 전송, 커널 실행, 런타임 겹침과 한 번에 확정하는 토큰 수가 함께 들어간다. 그러니 수치를 장비·정밀도·배치·커밋 조건과 떨어뜨려 읽을 수 없다.",
   "long-context":
-    "긴 입력은 최대 길이 설정 하나로 승인할 수 없습니다. 위치 표현, 가중치와 요청 상태의 메모리 하한, 실제 런타임 최고점, 위치별 정보 회수를 같은 릴리스 단위로 검증해야 합니다.",
+    "긴 입력은 최대 길이 설정 하나로 승인할 수 없다. 위치 표현, 가중치와 요청 상태의 메모리 하한, 실제 런타임 최고점, 위치별 정보 회수를 같은 릴리스 단위로 검증해야 한다.",
   regions:
-    "사용자에게서 숨긴 선택은 엣지·모델·리전·클러스터·복제본으로 옮겨 갑니다. 요청마다 필요한 판단과 느리게 갱신해도 되는 결정을 분리해야 제어 계층이 멈춰도 마지막 설정으로 요청이 흐릅니다.",
+    "사용자에게서 숨긴 선택은 엣지·모델·리전·클러스터·복제본으로 옮겨 간다. 요청마다 필요한 판단을 느리게 갱신해도 되는 결정과 분리해야, 제어 계층이 멈춰도 마지막 설정으로 요청이 흐른다.",
   portability:
-    "파드 집합을 표현하는 API와 복제본을 고르는 인터페이스는 옮길 수 있지만, 용량 확보·인증·배포 선언은 환경마다 다릅니다. 이식성은 다른 층만 어댑터로 분리할 때 생깁니다.",
+    "파드 집합을 표현하는 API와 복제본을 고르는 인터페이스는 옮길 수 있지만, 용량 확보·인증·배포 선언은 환경마다 다르다. 이식성은 다른 층만 어댑터로 분리할 때 생긴다.",
 };
 
 const NEXT: Record<InferenceDeploymentStep, InferenceDeploymentStep | null> = {

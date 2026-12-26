@@ -19,9 +19,9 @@ export default function ReplaySameEndViz() {
   return (
     <VizFrame
       eyebrow="다른 가정의 반례"
-      title="CPU 제출이 줄어도 GPU 계산이 속도를 제한하면 완료는 같습니다"
-      description="(가정) 준비 2, kernel당 제출 1, kernel당 계산 3, graph 제출 1 μs인 세 회입니다. 네 줄이 같은 시간축을 씁니다."
-      note="두 GPU 줄의 칸이 같습니다. 이 그림만으로는 graph 경로가 선택됐는지 판별할 수 없습니다. 실제 경로는 호출과 실행 작업을 따로 확인합니다."
+      title="CPU 제출이 줄어도 GPU가 속도를 제한하면 완료는 같다"
+      description="(가정) 준비 2, kernel당 제출 1, kernel당 계산 3, graph 제출 1 μs인 세 회다. 네 줄이 같은 시간축을 쓴다."
+      note="두 GPU 줄의 칸이 같다. 이 그림만으로는 graph 경로가 선택됐는지 판별할 수 없으니, 실제 경로는 호출과 실행 작업을 따로 확인한다."
       documentFlow
     >
       <TimeLanes

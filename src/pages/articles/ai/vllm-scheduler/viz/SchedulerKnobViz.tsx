@@ -5,7 +5,7 @@ export default function SchedulerKnobViz({ items }: { items: readonly Knob[] }) 
     <figure data-viz="scheduler-knob-ledger" className="not-prose my-12 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">KNOB → METRIC LEDGER</p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">값을 바꿀 때 직접 제한한 자원과 회귀 지표를 함께 기록합니다</h3>
+        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">값을 바꿀 때는 직접 제한한 자원과 회귀 지표를 함께 남긴다</h3>
       </figcaption>
       <div className="grid gap-3 p-5 sm:p-7 sm:grid-cols-2">
         {items.map((item) => (

@@ -43,7 +43,7 @@ const SCENES: readonly Scene[] = [
     sFilled: false,
     pFilled: false,
     oWritten: false,
-    note: "Q·K·V는 각각 4,096위치 × 64값 × 2바이트 = 512KiB라 1칸씩, 합 1.5MiB입니다. 아직 점수 배열 S와 가중치 배열 P는 비어 있습니다.",
+    note: "Q·K·V는 각각 4,096위치 × 64값 × 2바이트 = 512KiB라 1칸씩이고 합이 1.5MiB다. 점수 배열 S와 가중치 배열 P는 아직 비어 있다.",
   },
   {
     label: "① S 쓰기 · 64칸",
@@ -52,7 +52,7 @@ const SCENES: readonly Scene[] = [
     sFilled: true,
     pFilled: false,
     oWritten: false,
-    note: "Q·K로 만든 점수 4,096²개를 값마다 2바이트로 쓰면 32MiB, 곧 64칸입니다. 입력 세 배열을 합친 3칸보다 한 배열이 훨씬 큽니다.",
+    note: "Q·K로 만든 점수 4,096²개를 값마다 2바이트로 쓰면 32MiB, 곧 64칸이다. 배열 하나가 입력 세 배열을 합친 3칸보다 훨씬 크다.",
   },
   {
     label: "② S 읽기 · softmax",
@@ -61,7 +61,7 @@ const SCENES: readonly Scene[] = [
     sFilled: true,
     pFilled: false,
     oWritten: false,
-    note: "정규화하려면 방금 쓴 64칸을 다시 읽습니다. 같은 32MiB가 한 번 더 이동해 누적은 64MiB입니다.",
+    note: "정규화하려면 방금 쓴 64칸을 다시 읽어야 한다. 같은 32MiB가 한 번 더 움직여 누적 64MiB.",
   },
   {
     label: "③ P 쓰기 · 64칸",
@@ -70,7 +70,7 @@ const SCENES: readonly Scene[] = [
     sFilled: true,
     pFilled: true,
     oWritten: false,
-    note: "정규화한 가중치 P도 4,096²개라 다시 64칸을 씁니다. 누적 96MiB입니다.",
+    note: "정규화한 가중치 P도 4,096²개라서 64칸을 또 쓴다. 여기까지 누적 96MiB다.",
   },
   {
     label: "④ P 읽기 · O 1칸",
@@ -79,7 +79,7 @@ const SCENES: readonly Scene[] = [
     sFilled: true,
     pFilled: true,
     oWritten: true,
-    note: "P를 읽어 V와 곱하면 출력 O 1칸이 나옵니다. 화살표 네 개 × 32MiB = 128MiB이고 입력 1.5MiB의 약 85.33배입니다.",
+    note: "P를 읽어 V와 곱하면 출력 O 1칸이 나온다. 화살표 네 개 × 32MiB = 128MiB이며 입력 1.5MiB의 약 85.33배다.",
   },
   {
     label: "조각을 바로 소비",
@@ -89,7 +89,7 @@ const SCENES: readonly Scene[] = [
     pFilled: false,
     oWritten: true,
     flash: true,
-    note: "점수 두 조각을 작은 작업 공간에서 계산하고 곧바로 가중합에 반영하면 S·P 128칸이 생기지 않고 네 화살표도 0입니다. K·V를 조각마다 다시 읽는 양은 6절의 접근량 모형에서 따로 셉니다.",
+    note: "점수 두 조각을 작은 작업 공간에서 계산해 곧바로 가중합에 반영하면 S·P 128칸이 생기지 않고 네 화살표도 0이 된다. K·V를 조각마다 다시 읽는 양은 6절의 접근량 모형에서 따로 센다.",
   },
 ];
 
@@ -163,9 +163,9 @@ export default function HbmRoundTripViz() {
   return (
     <VizFrame
       eyebrow="HBM round trip"
-      title="점수와 가중치를 큰 저장 공간에 남기면 64칸짜리 배열이 네 번 오갑니다"
-      description="HBM은 큰 저장 공간, 작업 공간은 계산기 옆의 작은 공간입니다. 한 칸은 512KiB이고, 화살표 네 개가 S·P를 쓰고 읽는 왕복입니다."
-      note="위치 4,096개 · 성분 64개 · 값 2바이트 가정은 본문 5절과 같습니다. 출력 O와 함께 저장하는 행 통계 L은 작아서 칸으로 그리지 않았습니다."
+      title="점수와 가중치를 남기면 64칸짜리 배열이 네 번 오간다"
+      description="HBM은 큰 저장 공간이고 작업 공간은 계산기 옆의 작은 공간이다. 한 칸은 512KiB이며 화살표 네 개가 S·P를 쓰고 읽는 왕복이다."
+      note="위치 4,096개 · 성분 64개 · 값 2바이트 가정은 본문 5절과 같다. 출력 O와 함께 저장하는 행 통계 L은 작아서 칸으로 그리지 않았다."
     >
       <div
         id={scenes.playbackId}

@@ -10,24 +10,24 @@ type Req = { name: string; arrival: string; value: number };
 
 const SCENES = [
   {
-    label: "vLLM: 값이 큰 쪽을 먼저 뺍니다",
+    label: "vLLM: 값이 큰 쪽을 먼저 뺀다",
     summary: "(10, 먼저) > (0, 나중) → 일괄",
     axis: "vllm",
     reqs: [
       { name: "대화형", arrival: "나중 도착", value: 0 },
       { name: "일괄 요약", arrival: "먼저 도착", value: 10 },
     ],
-    note: "priority 정책을 켠 vLLM은 block 할당이 실패하면 running 목록에서 (priority, 도착 시각)이 가장 큰 요청을 뺍니다. 값이 작을수록 먼저 처리하므로 대화형 0·일괄 10이면 일찍 온 일괄 작업이 먼저 빠집니다.",
+    note: "priority 정책을 켠 vLLM은 block 할당이 실패하면 running 목록에서 (priority, 도착 시각)이 가장 큰 요청을 뺀다. 값이 작을수록 먼저 처리하니 대화형 0·일괄 10이면 일찍 온 일괄 작업이 먼저 빠진다.",
   },
   {
-    label: "llm-d: 값이 클수록 중요합니다",
+    label: "llm-d: 값이 클수록 중요하다",
     summary: "대화형 10 · 일괄 0 (가정)",
     axis: "llmd",
     reqs: [
       { name: "대화형", arrival: "나중 도착", value: 10 },
       { name: "일괄 요약", arrival: "먼저 도착", value: 0 },
     ],
-    note: "앞단 llm-d의 InferenceObjective는 반대로 값이 클수록 중요한 요청이고 음수를 버려도 되는 요청으로 봅니다. 그래서 대화형에 10, 일괄 작업에 0을 줬다고 합시다. 이 두 값은 설명용 가정입니다.",
+    note: "앞단 llm-d의 InferenceObjective는 반대로 값이 클수록 중요한 요청이고, 음수는 버려도 되는 요청으로 본다. 그래서 대화형에 10, 일괄 작업에 0을 줬다고 하자. 두 값은 설명용 가정이다.",
   },
   {
     label: "그대로 넘기면",
@@ -37,7 +37,7 @@ const SCENES = [
       { name: "대화형", arrival: "나중 도착", value: 10 },
       { name: "일괄 요약", arrival: "먼저 도착", value: 0 },
     ],
-    note: "앞단의 10과 0을 그대로 vLLM에 넘기면 vLLM은 10을 덜 급한 요청으로 읽습니다. 공간이 모자랄 때 가장 중요한 대화형 요청부터 뺍니다.",
+    note: "앞단의 10과 0을 그대로 넘기면 vLLM은 10을 덜 급한 요청으로 읽는다. 그래서 공간이 모자랄 때 가장 중요한 대화형 요청부터 빠진다.",
   },
   {
     label: "부호를 뒤집어 넘기면",
@@ -47,7 +47,7 @@ const SCENES = [
       { name: "대화형", arrival: "나중 도착", value: -10 },
       { name: "일괄 요약", arrival: "먼저 도착", value: 0 },
     ],
-    note: "넘기기 전에 부호를 뒤집으면 대화형은 −10, 일괄은 0이 됩니다. vLLM 기준으로 일괄 쪽 값이 더 크므로 일괄 작업이 먼저 빠지고, 두 층의 의도가 맞습니다.",
+    note: "넘기기 전에 부호를 뒤집으면 대화형은 −10, 일괄은 0이 된다. vLLM 기준으로 일괄 쪽 값이 더 크므로 일괄 작업이 먼저 빠지고 두 층의 의도가 맞아떨어진다.",
   },
 ] as const;
 
@@ -64,9 +64,9 @@ export default function PrioritySignViz() {
   return (
     <SceneShell
       eyebrow="priority의 방향"
-      title="같은 priority 숫자를 두 층이 반대로 읽습니다"
-      description="가로축은 priority 값입니다. 점 두 개는 대화형 요청과 일괄 요약 작업이고, 빨간 테두리가 공간이 모자랄 때 vLLM이 먼저 빼는(선점하는) 요청입니다."
-      note="vLLM 쪽 0·10은 본문의 예이고, llm-d 쪽 10·0은 설명용 가정입니다. 두 층을 이어 쓰는 설정에서만 생기는 문제입니다."
+      title="같은 priority 숫자를 두 층이 반대로 읽는다"
+      description="가로축은 priority 값이다. 점 두 개는 대화형 요청과 일괄 요약 작업이고, 빨간 테두리를 두른 쪽이 공간이 모자랄 때 vLLM이 먼저 빼는(선점하는) 요청이다."
+      note="vLLM 쪽 0·10은 본문의 예이고 llm-d 쪽 10·0은 설명용 가정이다. 두 층을 이어 쓰는 설정에서만 생기는 문제다."
       ariaLabel="vLLM과 llm-d의 priority 방향 차이와 부호를 뒤집어 넘길 때의 선점 대상"
       scenes={SCENES}
       render={(active) => {
@@ -108,7 +108,7 @@ export default function PrioritySignViz() {
                 );
               })}
               <text x={X0} y={146} fontSize={12} fontWeight={700} fill={isVllm ? "#dc2626" : "#64748b"}>
-                {isVllm ? `먼저 빠지는 요청: ${reqs[victim]?.name ?? ""}` : "여기서는 아직 vLLM에 넘기지 않았습니다"}
+                {isVllm ? `먼저 빠지는 요청: ${reqs[victim]?.name ?? ""}` : "여기서는 아직 vLLM에 넘기지 않았다"}
               </text>
             </svg>
           </div>

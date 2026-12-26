@@ -11,17 +11,17 @@ const SCENES = [
   {
     label: "Eager",
     summary: "준비를 ready 앞에 모두",
-    note: "이 eager 예제는 weight 전송, profile run, 지정한 shape의 graph capture를 ready 전에 마칩니다. 기동 시간은 늘지만 초기 요청의 준비 비용은 줄어듭니다. 입력 길이와 대기열에 따른 지연 차이는 남습니다.",
+    note: "이 eager 예제는 weight 전송, profile run, 지정한 shape의 graph capture를 모두 ready 전에 마친다. 기동은 길어지는 대신 초기 요청의 준비 비용이 줄지만, 입력 길이와 대기열에 따른 지연 차이는 남는다.",
   },
   {
     label: "Lazy",
     summary: "필요해질 때 준비",
-    note: "Lazy initialization 은 그 shape 나 kernel 이 실제로 필요해질 때 준비합니다. ready 는 빨라지지만 초기 요청 몇 개가 compile 시간을 떠안습니다.",
+    note: "Lazy initialization 은 그 shape 나 kernel 이 실제로 필요해지는 순간에 준비한다. ready 는 빨라지는데, 초기 요청 몇 개가 compile 시간을 떠안는다.",
   },
   {
     label: "누가 비용을 내나",
     summary: "ready 앞 vs 초기 요청",
-    note: "준비 비용을 어느 시점에 낼지 replica 수명과 실제 shape 분포로 판단합니다. 오래 쓰는 replica는 반복되는 shape를 미리 준비할 수 있습니다. 자주 늘리는 replica는 준비 범위를 줄여 기동을 앞당기되 초기 요청 지연도 비교합니다.",
+    note: "준비 비용을 언제 낼지는 replica 수명과 실제 shape 분포를 보고 정한다. 오래 쓰는 replica라면 반복되는 shape를 미리 준비해 둘 만하고, 자주 늘리는 replica라면 준비 범위를 줄여 기동을 앞당기되 초기 요청 지연도 비교한다.",
   },
 ] as const;
 
@@ -144,8 +144,8 @@ export default function EagerLazyTimelineViz() {
     <VizFrame
       eyebrow="Warmup 시점"
       title="준비 비용을 ready 앞에 둘지 뒤에 둘지"
-      description="ready 는 runtime 이 frontend 에 요청을 받을 수 있다고 알리는 신호입니다. 이 그림의 lazy 는 shape·kernel 준비만 미루는 경우이고, 막대 길이와 compile 을 떠안는 요청 수(2개)는 설명용 가정입니다."
-      note="본문 예시의 단계별 시간(weight 전송 9초~140초, profile run 몇 초, graph capture 수십 초)은 hardware 마다 지배 항이 달라 그림에 비율로 옮기지 않았습니다."
+      description="ready 는 runtime 이 frontend 에게 이제 요청을 받겠다고 알리는 신호다. 이 그림의 lazy 는 shape·kernel 준비만 미루는 경우이고, 막대 길이와 compile 을 떠안는 요청 수(2개)는 설명용 가정이다."
+      note="본문 예시의 단계별 시간(weight 전송 9초~140초, profile run 몇 초, graph capture 수십 초)은 hardware 마다 가장 큰 항이 달라서 그림에 비율로 옮기지 않았다."
     >
       <div
         id={scenes.playbackId}

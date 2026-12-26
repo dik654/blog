@@ -42,22 +42,22 @@ const SCENES: readonly Scene[] = [
   {
     label: "B = 1 · 단일 스트림",
     batch: 1,
-    note: "token 하나가 384개 중 8개를 고릅니다. 이 층이 읽는 routed expert weight는 2% 남짓이고, 이 순간에만 'MoE는 active parameter만 읽는다'가 그대로 맞습니다.",
+    note: "token 하나가 384개 중 8개를 고른다. 이 층이 읽는 routed expert weight는 2% 남짓이라, 이 순간에만 'MoE는 active parameter만 읽는다'가 그대로 맞는다.",
   },
   {
     label: "B = 16",
     batch: 16,
-    note: "16개 token이 각자 8개를 고르면 겹치는 선택이 있어도 합집합은 약 110개로 커집니다. 한 step이 읽는 routed weight가 단일 스트림의 열네 배쯤 됩니다.",
+    note: "16개 token이 저마다 8개를 고르면 겹치는 선택이 있어도 합집합은 약 110개로 커진다. 한 step이 읽는 routed weight가 단일 스트림의 열네 배쯤 되는 것이다.",
   },
   {
     label: "B = 64",
     batch: 64,
-    note: "합집합이 약 284개, 전체의 74%입니다. step당 읽기는 이미 1T 쪽에 가깝고, 대신 그 읽기를 64개 token이 나눠 냅니다.",
+    note: "합집합이 약 284개, 전체의 74%다. step당 읽기는 벌써 1T 쪽에 가깝고, 대신 그 읽기를 64개 token이 나눠 낸다.",
   },
   {
     label: "B = 128",
     batch: 128,
-    note: "약 358개, 93%가 켜집니다. 처리량을 정하는 것은 이제 거의 전체 weight 읽기와 expert GEMM이 얼마나 꽉 차는지입니다. token당 몫은 3개 아래로 내려갑니다.",
+    note: "약 358개, 93%가 켜진다. 이제 처리량은 거의 전체 weight 읽기와 expert GEMM이 얼마나 꽉 차느냐가 정하고, token당 몫은 3개 아래로 내려간다.",
   },
 ];
 
@@ -127,9 +127,9 @@ export default function ExpertUnionReadViz() {
   return (
     <VizFrame
       eyebrow="Batch와 expert 합집합"
-      title="batch가 커지면 한 층이 읽는 expert가 전체 쪽으로 차오릅니다"
-      description="Kimi K2.5의 MoE 층 하나(routed expert 384개, token당 8개)입니다. 파란 칸은 이번 step에 적어도 한 token이 고른 expert입니다."
-      note="칸 수는 균등하고 독립인 routing을 가정한 기대값(계산)이고 칸의 위치는 임의입니다. 실제 router는 쏠림이 있어 합집합이 조금 작을 수 있습니다."
+      title="batch가 커지면 한 층이 읽는 expert가 전체 쪽으로 차오른다"
+      description="Kimi K2.5의 MoE 층 하나(routed expert 384개, token당 8개)다. 파란 칸은 이번 step에서 token이 하나라도 고른 expert다."
+      note="칸 수는 routing이 균등하고 독립이라고 가정한 기대값(계산)이며 칸의 위치는 임의다. 실제 router는 쏠림이 있어 합집합이 조금 작을 수 있다."
     >
       <div
         id={scenes.playbackId}

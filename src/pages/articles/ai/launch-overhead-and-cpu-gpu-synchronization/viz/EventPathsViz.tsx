@@ -16,9 +16,9 @@ const SCENES: readonly {
   stream: string;
   flag: string;
 }[] = [
-  { label: "event.wait(A)", summary: "A의 순서를 연결", focus: "wait", cpu: "계속 진행할 수 있음", stream: "A의 이후 작업이 표시를 기다림", flag: "이 호출을 CPU 대기로 바꾸지 않음", note: "메서드 이름이 block이어도 그 안에서 하는 일은 A의 작업 순서를 event에 연결하는 것입니다. 이 이름만 보고 CPU를 세운다고 판단하면 경로를 잘못 읽습니다." },
-  { label: "event.synchronize()", summary: "CPU가 그 지점까지 대기", focus: "sync", cpu: "그 지점 완료까지 기다림", stream: "기록한 지점까지만 대상", flag: "대기 방식을 고름", note: "이미 생성한 event이면 CPU가 그 지점의 완료까지 기다립니다. A의 마지막 작업 뒤 기록했다면 이 가정에서 26 μs까지의 A이고, 별개의 B가 50 μs까지 돌아도 범위가 장치 전체로 넓어지지 않습니다." },
-  { label: "blocking=True", summary: "기다리는 방식만 선택", focus: "flag", cpu: "synchronize에서 재우기 또는 busy-wait", stream: "wait(A)의 경로는 그대로", flag: "host 대기 방식 flag", note: "CUDA 문서는 CPU를 재우는 blocking 방식과 busy-wait 방식을 구별합니다. 이 flag가 event.wait(A)를 결과를 읽는 CPU 대기로 바꾸지는 않습니다." },
+  { label: "event.wait(A)", summary: "A의 순서를 연결", focus: "wait", cpu: "계속 진행할 수 있음", stream: "A의 이후 작업이 표시를 기다림", flag: "이 호출을 CPU 대기로 바꾸지 않음", note: "메서드 이름이 block이어도 그 안에서 하는 일은 A의 작업 순서를 event에 잇는 것이다. 이름만 보고 CPU를 세운다고 판단하면 경로를 잘못 읽는다." },
+  { label: "event.synchronize()", summary: "CPU가 그 지점까지 대기", focus: "sync", cpu: "그 지점 완료까지 기다림", stream: "기록한 지점까지만 대상", flag: "대기 방식을 고름", note: "이미 만든 event라면 CPU가 그 지점이 완료될 때까지 기다린다. A의 마지막 작업 뒤에 기록했다면 이 가정에서 26 μs까지의 A이고, 별개의 B가 50 μs까지 돌아도 범위가 장치 전체로 넓어지지 않는다." },
+  { label: "blocking=True", summary: "기다리는 방식만 선택", focus: "flag", cpu: "synchronize에서 재우기 또는 busy-wait", stream: "wait(A)의 경로는 그대로", flag: "host 대기 방식 flag", note: "CUDA 문서는 CPU를 재우는 blocking 방식과 busy-wait 방식을 구별한다. 이 flag가 event.wait(A)를 결과를 읽는 CPU 대기로 바꾸지는 않는다." },
 ];
 
 function Path({ title, steps, active, color }: { title: string; steps: readonly string[]; active: boolean; color: string }) {
@@ -49,8 +49,8 @@ export default function EventPathsViz() {
   return (
     <SceneShell
       eyebrow="두 갈래 호출"
-      title="이름이 비슷해도 wait와 synchronize는 다른 함수로 내려갑니다"
-      description="각 갈래는 위에서 아래로 내려가는 호출 순서입니다. 왼쪽은 실행열끼리 순서를 잇고 오른쪽은 CPU를 기다리게 합니다. Event는 어느 실행 지점까지 끝났는지 표시하는 객체입니다."
+      title="이름이 비슷해도 다른 함수로 가는 wait와 synchronize"
+      description="각 갈래는 위에서 아래로 내려가는 호출 순서다. 왼쪽은 실행열끼리 순서를 잇고 오른쪽은 CPU를 기다리게 한다. Event는 어느 실행 지점까지 끝났는지 표시하는 객체다."
       ariaLabel="event.wait와 event.synchronize의 호출 경로와 멈추는 주체 비교"
       scenes={SCENES}
       render={(index) => {

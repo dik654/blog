@@ -41,6 +41,8 @@ import { SCENE_3D_FLOW_SHORT } from "./ai/chapter-scene-3d.shorts.ts";
 import { WORLD_MODELS_FLOW_SHORT } from "./ai/chapter-world-models.shorts.ts";
 import { ROBOT_ACTION_FLOW_SHORT } from "./ai/chapter-robot-action.shorts.ts";
 import { TIME_SERIES_FLOW_SHORT } from "./ai/chapter-time-series.shorts.ts";
+import { KV_MEMORY_FLOW_SHORT } from "./ai/chapter-kv-memory.shorts.ts";
+import { KERNEL_RUNTIME_FLOW_SHORT } from "./ai/chapter-kernel-runtime.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -67,26 +69,6 @@ const entries: readonly BookFlowEntry[] = [
     id: "inference-one-server",
     spec: INFERENCE_ONE_SERVER_FLOW_SHORT,
     scenes: targets(null, "run-measure-size", "inside-one-step", "kv-memory", "kernel-runtime"),
-  },
-  {
-    layer: "chapter",
-    id: "run-measure-size",
-    spec: RUN_MEASURE_SIZE_FLOW_SHORT,
-    scenes: targets(
-      null,
-      "kv-cache-fundamentals",
-      "vllm-serving",
-      "serving-latency-metrics-and-slo",
-      "model-vram-budgeting",
-      "llm-serving-capacity",
-      "inference-optimization-layers",
-    ),
-  },
-  {
-    layer: "chapter",
-    id: "inside-one-step",
-    spec: INSIDE_ONE_STEP_FLOW_SHORT,
-    scenes: targets(null, "vllm-scheduler", "continuous-batching-step-anatomy", "prefill-decode-phase-dynamics"),
   },
   {
     layer: "volume",
@@ -471,6 +453,55 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "arima", position: { input: "예측 시점과 범위가 정해진 시계열 한 줄", label: "ARIMA", output: "차분·잔차로 점검한 기준선 예측" } },
       { target: "lstm-timeseries", position: { input: "ARIMA 기준선과 같은 예측 계약", label: "LSTM 예측", output: "같은 예측 시점에서 기준선과 견준 모델 선택" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "run-measure-size",
+    spec: RUN_MEASURE_SIZE_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "kv-cache-fundamentals", position: { input: "질문 한 줄", label: "KV 기록", output: "48→64byte 기록" } },
+      { target: "vllm-serving", position: { input: "기록을 남기는 요청", label: "vLLM 입문", output: "차례로 오는 출력 조각" } },
+      { target: "serving-latency-metrics-and-slo", position: { input: "응답 도착 시각", label: "지연 측정", output: "지연 분포와 SLO 판정" } },
+      { target: "model-vram-budgeting", position: { input: "모델과 요청 길이", label: "VRAM 계산", output: "peak와 남는 여유" } },
+      { target: "llm-serving-capacity", position: { input: "KV에 쓸 남은 메모리", label: "요청 수용량", output: "배수 1.45×와 상한" } },
+      { target: "inference-optimization-layers", position: { input: "100 ms 시간표", label: "최적화 비교", output: "80 ms, 비용은 따로" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "inside-one-step",
+    spec: INSIDE_ONE_STEP_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "vllm-scheduler", position: { input: "기다리는 요청들", label: "토큰 예산", output: "요청별 몫과 순서" } },
+      { target: "continuous-batching-step-anatomy", position: { input: "남은 일과 한도", label: "스텝 배정", output: "요청별 토큰 수 목록" } },
+      { target: "prefill-decode-phase-dynamics", position: { input: "읽기·생성 섞인 묶음", label: "읽기·생성", output: "다시 잴 조각 크기" } },
+      { target: null },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "kv-memory",
+    spec: KV_MEMORY_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "vllm-paged-attention", position: { input: "길어지는 답의 KV 기록", label: "블록 나눔", output: "블록 순서표와 사용 수" } },
+      { target: "serving-memory-admission-and-preemption", position: { input: "블록 단위 공간 장부", label: "받고 내보내기", output: "수용·중단·재개 판정" } },
+      { target: "prefix-caching-radix-attention", position: { input: "앞부분이 같은 새 요청", label: "앞부분 공유", output: "재사용할 KV 위치와 잠금" } },
+      { target: "kv-cache-tiering-offload-vs-recompute", position: { input: "자리가 차 밀려나는 KV", label: "GPU 밖으로", output: "가져올지 다시 계산할지" } },
+    ],
+  },
+  {
+    layer: "chapter",
+    id: "kernel-runtime",
+    spec: KERNEL_RUNTIME_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "inference-runtime-anatomy", position: { input: "올릴 모델과 GPU 메모리", label: "실행 준비", output: "KV 몫이 정해진 실행 공간" } },
+      { target: "launch-overhead-and-cpu-gpu-synchronization", position: { input: "준비된 실행 공간", label: "제출과 대기", output: "CPU와 GPU의 시간표" } },
+      { target: "flash-attention-io-aware-kernel", position: { input: "GPU에 넘긴 계산", label: "어텐션 커널", output: "같은 답, 줄어든 메모리 왕복" } },
     ],
   },
 ];

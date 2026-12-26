@@ -13,7 +13,7 @@ export default function ProgressGapViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">COMMON TOKEN UNIT</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          단계 이름은 달라도 scheduler는 목표와 현재 위치의 차이를 봅니다
+          단계 이름이 달라도 scheduler가 보는 것은 목표와 현재 위치의 차이
         </h3>
       </figcaption>
       <div className="grid gap-3 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">

@@ -11,11 +11,11 @@ const V = "#16a34a";
 const POSITIONS = [1, 2, 3, 4] as const;
 
 const SCENES = [
-  { label: "질문과 네 기록", step: 0, result: "q = (1, 0)", note: "현재 질문 q와 네 위치의 K, V를 나란히 놓습니다. 다른 KV head의 값은 이 계산에 들어오지 않습니다." },
-  { label: "질문과 K로 점수 내기", step: 1, result: "점수 0·0·0·0", note: "같은 자리끼리 곱해 더합니다. 3번째 위치라면 1×0 + 0×3 = 0입니다. 폭에 따른 1/√2를 곱해도 0입니다." },
-  { label: "점수를 비율로 바꾸기", step: 2, result: "비율 합계 1", note: "softmax는 점수를 양수로 바꿔 합계 1로 맞춥니다. 네 점수가 같으므로 넷 다 1/4입니다." },
-  { label: "비율만큼 V 덜어 오기", step: 3, result: "(1,2)/4 … (4,8)/4", note: "각 V에 자기 비율을 곱합니다. 3번째 위치의 V (3, 6)은 (0.75, 1.5)가 됩니다." },
-  { label: "모두 더해 출력 만들기", step: 4, result: "출력 (2.5, 5)", note: "오른쪽 열을 더하면 첫 성분 2.5, 둘째 성분 5입니다. 아직 현재 head 하나의 출력이며 다음 token을 고른 결과가 아닙니다." },
+  { label: "질문과 네 기록", step: 0, result: "q = (1, 0)", note: "현재 질문 q 옆에 네 위치의 K와 V를 나란히 놓는다. 다른 KV head의 값은 이 계산에 들어오지 않는다." },
+  { label: "질문과 K로 점수 내기", step: 1, result: "점수 0·0·0·0", note: "같은 자리끼리 곱해 더한다. 3번째 위치라면 1×0 + 0×3 = 0이고, 폭에 따른 1/√2를 곱해도 0이다." },
+  { label: "점수를 비율로 바꾸기", step: 2, result: "비율 합계 1", note: "softmax는 점수를 양수로 바꿔 합이 1이 되게 맞춘다. 네 점수가 같으니 넷 다 1/4이다." },
+  { label: "비율만큼 V 덜어 오기", step: 3, result: "(1,2)/4 … (4,8)/4", note: "각 V에 자기 비율을 곱하면 3번째 위치의 V (3, 6)은 (0.75, 1.5)가 된다." },
+  { label: "모두 더해 출력 만들기", step: 4, result: "출력 (2.5, 5)", note: "오른쪽 열을 더해 나온 첫 성분은 2.5, 둘째 성분은 5다. 아직 현재 head 하나의 출력일 뿐 다음 token을 고른 결과는 아니다." },
 ] as const;
 
 const COLUMNS = ["K", "q·K", "비율", "V", "비율×V"] as const;
@@ -39,9 +39,9 @@ export default function AttentionReadViz() {
   return (
     <VizFrame
       eyebrow="한 head의 읽기"
-      title="왼쪽 K로 비율을 정하고 오른쪽 V를 그 비율로 합칩니다"
-      description="한 줄이 한 위치입니다. 왼쪽 열부터 차례로 채워지며 마지막에 오른쪽 열을 더합니다."
-      note="3절 사례의 첫 Q head입니다(가정). 위치 변환을 끝낸 K를 썼고 dropout은 넣지 않았습니다."
+      title="왼쪽 K로 비율을 정하고 오른쪽 V를 그 비율로 합친다"
+      description="한 줄이 한 위치다. 왼쪽 열부터 차례로 채워지고 마지막에 오른쪽 열을 더한다."
+      note="3절 사례의 첫 Q head다(가정). 위치 변환을 끝낸 K를 썼고 dropout은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

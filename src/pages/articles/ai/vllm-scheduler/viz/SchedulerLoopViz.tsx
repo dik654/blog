@@ -18,7 +18,7 @@ export default function SchedulerLoopViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">ONE ENGINE ITERATION</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          실행 결과가 state를 바꾸고 다음 scheduling의 입력이 됩니다
+          실행 결과가 state를 바꿔 다음 scheduling의 입력이 된다
         </h3>
       </figcaption>
       <ol className="grid gap-3 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">

@@ -29,9 +29,9 @@ export default function GemmaKvPathViz() {
     <VizFrame
       documentFlow
       eyebrow="global층의 K와 V"
-      title="출발 텐서가 하나여도 cache에는 다른 값 둘이 들어갑니다"
-      description="위에서 아래로 한 위치의 계산을 따라갑니다. 왼쪽이 K, 오른쪽이 V의 경로입니다."
-      note="고정 Transformers의 gemma4 attention 경로입니다. 용량은 앞의 global 320MiB를 K와 V로 나눈 논리 값입니다."
+      title="출발 텐서가 하나여도 cache에는 서로 다른 값 둘이 들어간다"
+      description="위에서 아래로 한 위치의 계산을 따라간다. 왼쪽이 K, 오른쪽이 V의 경로다."
+      note="고정한 Transformers의 gemma4 attention 경로다. 용량은 앞의 global 320MiB를 K와 V로 나눈 논리 값이다."
     >
       <div className="grid gap-2">
         <Step>

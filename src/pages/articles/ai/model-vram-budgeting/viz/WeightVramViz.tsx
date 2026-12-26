@@ -58,9 +58,9 @@ export default function WeightVramViz() {
   return (
     <VizFrame
       eyebrow="48 GiB admission"
-      title="가중치가 들어간 뒤 남은 칸에 KV와 request state가 들어간다"
-      description="가중치 dtype과 context를 바꿔 48 GiB 한 장의 known memory floor를 비교합니다. 빈칸은 공짜가 아니라 workspace·CUDA graph·allocator headroom이 경쟁하는 최대 공간입니다."
-      note="BF16 KV·batch 1·request 1의 logical 계산입니다. 공식 FP8 weight라고 KV cache까지 자동으로 FP8이 되는 것은 아닙니다."
+      title="가중치를 넣고 남은 칸에 KV와 request state가 들어간다"
+      description="가중치 dtype과 context를 바꿔 48 GiB 한 장의 known memory floor를 비교한다. 빈칸은 공짜가 아니라 workspace·CUDA graph·allocator headroom이 다투는 최대 공간이다."
+      note="BF16 KV·batch 1·request 1로 센 논리 계산이다. 공식 FP8 weight를 쓴다고 KV cache까지 저절로 FP8이 되지는 않는다."
     >
       <div
         tabIndex={0}
@@ -182,11 +182,11 @@ export default function WeightVramViz() {
 
           {overflow ? (
             <p className="mt-3 rounded-md border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm font-bold text-rose-800 dark:text-rose-200">
-              가중치 단계에서 이미 {overflow.toFixed(2)} GiB 초과합니다. KV를 만들기 전이라도 한 장 적재가 불가능합니다.
+              가중치 단계에서 벌써 {overflow.toFixed(2)} GiB를 넘는다. KV를 만들기 전인데도 한 장에 올릴 수 없다.
             </p>
           ) : (
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              남은 {remaining.toFixed(2)} GiB 안에서 CUDA graph, kernel temporary, allocator padding, vision activation과 안전 headroom을 모두 해결해야 합니다.
+              남은 {remaining.toFixed(2)} GiB 안에서 CUDA graph, kernel temporary, allocator padding, vision activation과 안전 headroom까지 모두 해결해야 한다.
             </p>
           )}
         </div>

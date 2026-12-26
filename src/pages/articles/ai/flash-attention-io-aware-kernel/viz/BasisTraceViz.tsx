@@ -3,13 +3,13 @@ import {AnimatedSceneControls} from "@/components/viz/AnimatedSceneControls";
 import VizFrame from "@/components/viz/VizFrame";
 const labels=["둘 다 보정","기준 유지","분모만 보정"] as const;
 const states=[
-  {scaleU:"× e⁻²",scaleL:"× e⁻²",newU:"+ 8.298722",newL:"+ 1.049787",u:"8.876695",l:"1.203438",o:"7.376113",note:"기준을 3에서 5로 옮깁니다. 옛 분자와 분모 모두 같은 배율로 줄여 새 조각과 더합니다."},
-  {scaleU:"× 1",scaleL:"× 1",newU:"+ 61.319725",newL:"+ 7.756936",u:"65.590396",l:"8.892271",o:"7.376113",note:"기준 3을 유지합니다. 새 조각도 3을 뺀 지수로 계산하면 두 합의 비율은 같습니다."},
-  {scaleU:"× 1 · 누락",scaleL:"× e⁻²",newU:"+ 8.298722",newL:"+ 1.049787",u:"12.569393",l:"1.203438",o:"10.444571 · 오답",note:"분모만 기준 5로 옮기면 분자와 기준이 어긋납니다. 마지막 나눗셈으로 보정 누락이 복구되지는 않습니다."}
+  {scaleU:"× e⁻²",scaleL:"× e⁻²",newU:"+ 8.298722",newL:"+ 1.049787",u:"8.876695",l:"1.203438",o:"7.376113",note:"기준을 3에서 5로 옮긴다. 옛 분자와 분모를 모두 같은 배율로 줄여 새 조각과 더한다."},
+  {scaleU:"× 1",scaleL:"× 1",newU:"+ 61.319725",newL:"+ 7.756936",u:"65.590396",l:"8.892271",o:"7.376113",note:"기준 3을 그대로 둔다. 새 조각도 3을 뺀 지수로 계산하면 두 합의 비율은 같다."},
+  {scaleU:"× 1 · 누락",scaleL:"× e⁻²",newU:"+ 8.298722",newL:"+ 1.049787",u:"12.569393",l:"1.203438",o:"10.444571 · 오답",note:"분모만 기준 5로 옮기면 분자와 기준이 어긋난다. 빠뜨린 보정은 마지막 나눗셈으로 되살아나지 않는다."}
 ];
 export default function BasisTraceViz(){
  const scenes=useAnimatedScenes(states.length,5000);const s=states[scenes.active];
- return <VizFrame eyebrow="가정한 네 점수" title="두 합의 기준을 함께 바꿉니다" description="첫 조각의 합은 같고 다음 조각을 더하는 규칙만 바꿉니다." note="점수 [1,3,2,5]와 값 [2,4,6,8]의 실수 산술을 반올림해 표시합니다.">
+ return <VizFrame eyebrow="가정한 네 점수" title="두 합의 기준을 함께 바꾸기" description="첫 조각의 합은 그대로 두고 다음 조각을 더하는 규칙만 바꿔 본다." note="점수 [1,3,2,5]와 값 [2,4,6,8]의 실수 산술을 반올림해 표시했다.">
  <div id={scenes.playbackId} data-viz-canvas role="group" aria-label="분자와 분모의 기준 비교" tabIndex={0} onKeyDown={scenes.onKeyDown} className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
  <div className="flex flex-none flex-col py-2"><h4 className="font-bold">{labels[scenes.active]}</h4>
  <svg viewBox="0 0 340 280" role="img" aria-label="옛 두 합을 보정하고 새 항을 더해 출력까지 나누는 과정" className="mt-3 h-auto max-h-72 w-full">

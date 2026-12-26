@@ -14,7 +14,7 @@ const W = (id: string, label: string, role: string, i: 1 | 2 | 3, tone?: ShortTo
 export const KV_PIECE_SIZE_SHORT: ShortExplainerSpec = {
   id: "kv-piece-size",
   tag: "KV 계층 · 조각 크기",
-  question: "선로가 25 GB/s인데 왜 작은 조각으로 옮기면 계산에 질까?",
+  question: "작은 조각은 왜 계산에 질까?",
   scenes: [
     {
       label: "조각 하나",

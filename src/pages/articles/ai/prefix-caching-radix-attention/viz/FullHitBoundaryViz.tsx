@@ -10,17 +10,17 @@ const STORED: readonly CellTone[] = Array.from({ length: 8 }, () => "stored");
 const tones = (hit: number): CellTone[] => R1.map((_, i) => (i < hit ? "hit" : "calc"));
 
 const SCENES = [
-  { label: "저장된 수와 상한", summary: "저장 8 · 상한 8 − 1 = 7", note: "저장된 것은 KV이고, 다음 출력의 점수를 새로 구해야 하는 경로라면 마지막 입력 위치를 남깁니다. 그래서 8자리가 모두 남아 있어도 재사용 상한은 7입니다(가정)." },
-  { label: "page 크기 1", summary: "재사용 7 · 계산 1", note: "일반 page 크기 1 모형에서는 7을 그대로 재사용하고 마지막 1자리만 계산합니다. logprob 등의 조건은 상한을 더 줄일 수 있습니다." },
-  { label: "B = 4", summary: "7 → 내림 4 · 계산 4", note: "B=4와 hash 단위 4의 경로는 7을 full block 경계인 4로 내립니다. 뒤 block 전체인 마지막 4자리를 다시 계산합니다. 이 경로에서는 한 자리 대신 block 하나 전체가 재계산됩니다." },
+  { label: "저장된 수와 상한", summary: "저장 8 · 상한 8 − 1 = 7", note: "저장된 것은 KV이고, 다음 출력의 점수를 새로 구해야 하는 경로라면 마지막 입력 위치를 남긴다. 그래서 8자리가 모두 남아 있어도 재사용 상한은 7이다(가정)." },
+  { label: "page 크기 1", summary: "재사용 7 · 계산 1", note: "일반 page 크기 1 모형에서는 7을 그대로 재사용하고 마지막 1자리만 계산한다. logprob 등의 조건은 상한을 더 줄일 수 있다." },
+  { label: "B = 4", summary: "7 → 내림 4 · 계산 4", note: "B=4와 hash 단위 4의 경로는 7을 full block 경계인 4로 내려 뒤 block 전체인 마지막 4자리를 다시 계산한다. 한 자리가 아니라 block 하나가 통째로 재계산되는 것이다." },
 ];
 
 export default function FullHitBoundaryViz() {
   return (
     <SceneShell
       eyebrow="(가정) 같은 R1이 다시 올 때"
-      title="전부 저장돼 있어도 재사용은 7이나 4에서 멈춥니다"
-      description="윗줄은 저장된 기록, 아랫줄은 이번 요청입니다. 초록은 재사용, 주황은 다시 계산하는 자리입니다."
+      title="전부 저장돼 있어도 재사용은 7이나 4에서 멈춘다"
+      description="윗줄은 저장된 기록, 아랫줄은 이번 요청이다. 초록은 재사용, 주황은 다시 계산하는 자리다."
       ariaLabel="전체가 저장된 입력에서 마지막 위치 상한과 block 내림이 재사용 길이를 정하는 과정"
       scenes={SCENES}
       render={(index) => {

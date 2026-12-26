@@ -9,11 +9,11 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["Process 분리", "Weight shard 적재", "Profile run", "KV pool 확정", "Warmup · ready"] as const;
 
 const NOTES = [
-  "Driver 가 GPU 마다 worker process 를 하나씩 띄웁니다. 아직 GPU memory 는 비어 있고 utilization 상한(0.9 × 80 GB = 72 GB)만 정해져 있습니다.",
-  "균등 분할을 가정하면 worker의 GPU에 weight 17.5 GB가 남습니다. disk에서 읽는 양은 checkpoint 배치와 loader에 따라 이보다 클 수 있습니다.",
-  "설정에 맞는 dummy 입력으로 activation과 kernel workspace의 peak를 잽니다. 이 그림은 측정값을 4.5 GB라고 가정해 실행 공간을 남깁니다.",
-  "72 − 17.5 − 4.5 − 1 = 49 GB 가 KV pool 로 확정되고 driver 의 scheduler 는 이 block 수를 하드 예산으로 받습니다.",
-  "선택한 shape를 warmup하고 CUDA graph를 기록합니다(1 GB 가정). 필요한 준비와 대표 입력의 실행을 확인한 뒤 ready 상태가 됩니다.",
+  "Driver 가 GPU 마다 worker process 를 하나씩 띄운다. 이때 GPU memory 는 비어 있고 utilization 상한(0.9 × 80 GB = 72 GB)만 정해져 있다.",
+  "고르게 나눈다고 가정하면 worker의 GPU에 weight 17.5 GB가 남는데, disk에서 읽는 양은 checkpoint 배치와 loader에 따라 이보다 클 수 있다.",
+  "설정에 맞는 dummy 입력으로 activation과 kernel workspace의 peak를 잰다. 그림은 측정값을 4.5 GB라고 가정해 그만큼 실행 공간을 남긴다.",
+  "72 − 17.5 − 4.5 − 1 = 49 GB 가 KV pool 로 확정되면, driver 의 scheduler 는 그 block 수를 하드 예산으로 받는다.",
+  "고른 shape를 warmup하면서 CUDA graph를 기록한다(1 GB 가정). 필요한 준비가 끝나고 대표 입력이 도는 것까지 확인해야 ready 상태가 된다.",
 ] as const;
 
 // GPU bar geometry: 80 GB → 354 px
@@ -214,8 +214,8 @@ export default function InferenceRuntimeAnatomyViz() {
     <VizFrame
       eyebrow="Inference runtime 기동"
       title="고정 pool의 준비 예제: weight → peak → KV pool → graph"
-      description="Frontend에서 driver와 worker로 이어지는 구조와 worker가 쥔 GPU 두 장의 memory 지도입니다. 모바일에서는 위에서 아래로 읽습니다. 각 장면에서 준비한 값이 다음 단계의 입력이 됩니다."
-      note="70B FP16을 TP 8로 균등 분할한 설명용 예산입니다. 모두 십진 GB이며 복제 weight·별도 통신 버퍼는 생략했습니다. Extensible KV 모드의 정확한 기동 순서를 나타내지는 않습니다."
+      description="Frontend에서 driver와 worker로 이어지는 구조와, worker가 쥔 GPU 두 장의 memory 지도다. 모바일에서는 위에서 아래로 읽으면 된다. 장면마다 준비한 값이 다음 단계의 입력이 된다."
+      note="70B FP16을 TP 8로 고르게 나눈 설명용 예산이다. 모두 십진 GB이고 복제 weight와 별도 통신 버퍼는 뺐다. Extensible KV 모드의 정확한 기동 순서를 보여 주지는 않는다."
     >
       <div
         id={scenes.playbackId}

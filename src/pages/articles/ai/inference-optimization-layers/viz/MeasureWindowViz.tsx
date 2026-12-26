@@ -7,18 +7,18 @@ import SceneShell from "./SceneShell";
 const STEPS = ["앞에서 기다림", "일을 제출", "안쪽 계산", "결과 전송"] as const;
 
 const SCENES = [
-  { label: "요청 전체", summary: "보낸 때 → 모두 받은 때", from: 0, to: 3, note: "요청을 보낸 때부터 결과를 모두 받은 때까지 잽니다. 네 칸이 모두 시계 안에 듭니다." },
-  { label: "안쪽 계산만", summary: "계산 시작 → 계산 끝", from: 2, to: 2, note: "안쪽 계산만 잴 수도 있습니다. 나머지 칸은 숫자에 들어가지 않습니다." },
-  { label: "기다림을 뺀 경우", summary: "제출 → 모두 받은 때", from: 1, to: 3, note: "앞에서 기다린 시간을 빼면 요청 전체를 잰 것과 다른 숫자가 나옵니다." },
-  { label: "제출 시점에 멈춘 경우", summary: "보낸 때 → 제출한 때", from: 0, to: 1, note: "아직 끝나지 않은 일을 제출한 시점에 시계를 멈추면 계산과 전송이 빠집니다. 하나의 비교 안에서는 같은 시작과 끝을 지킵니다." },
+  { label: "요청 전체", summary: "보낸 때 → 모두 받은 때", from: 0, to: 3, note: "요청을 보낸 때부터 결과를 모두 받은 때까지 잰다. 네 칸이 모두 시계 안에 든다." },
+  { label: "안쪽 계산만", summary: "계산 시작 → 계산 끝", from: 2, to: 2, note: "안쪽 계산만 잴 수도 있는데, 그러면 나머지 칸은 숫자에 들어가지 않는다." },
+  { label: "기다림을 뺀 경우", summary: "제출 → 모두 받은 때", from: 1, to: 3, note: "앞에서 기다린 시간을 빼면 요청 전체를 잰 것과 다른 숫자가 나온다." },
+  { label: "제출 시점에 멈춘 경우", summary: "보낸 때 → 제출한 때", from: 0, to: 1, note: "아직 끝나지 않은 일을 제출한 시점에 시계를 멈추면 계산과 전송이 빠진다. 한 비교 안에서는 시작과 끝을 똑같이 둔다." },
 ] as const;
 
 export default function MeasureWindowViz() {
   return (
     <SceneShell
       eyebrow="측정 경계"
-      title="같은 요청도 시계를 어디서 켜고 끄느냐로 숫자가 달라집니다"
-      description="칸은 일의 순서이고 폭은 시간의 길이가 아닙니다. 아래 막대가 시계가 세는 구간입니다."
+      title="시계를 어디서 켜고 끄느냐로 숫자가 달라진다"
+      description="칸은 일의 순서일 뿐 폭이 시간의 길이는 아니다. 아래 막대가 시계가 세는 구간이다."
       ariaLabel="요청의 네 단계와 측정 구간 네 가지"
       scenes={SCENES}
       render={(active) => {

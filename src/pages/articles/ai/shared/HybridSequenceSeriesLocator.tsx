@@ -5,21 +5,21 @@ const STEPS = [
     id: "structure",
     label: "기억의 모양",
     track: "구조",
-    detail: "Token별 KV를 남기는 attention과 같은 크기 state를 갱신하는 DeltaNet을 층마다 나눕니다.",
+    detail: "Token별 KV를 남기는 attention과 같은 크기 state를 갱신하는 DeltaNet을 층마다 나눈다.",
     href: "/cs/ai/qwen36-hybrid-architecture",
   },
   {
     id: "runtime",
     label: "요청 상태",
     track: "수명",
-    detail: "KV·recurrent matrix·convolution history를 같은 accepted prefix에 맞춰 commit하고 되돌립니다.",
+    detail: "KV·recurrent matrix·convolution history를 같은 accepted prefix에 맞춰 commit하고 되돌린다.",
     href: "/cs/ai/qwen36-hybrid-runtime",
   },
   {
     id: "sparse",
     label: "희소 변형",
     track: "참고",
-    detail: "같은 3:1 리듬에서 full attention을 indexer가 고른 일부 위치만 읽는 희소 attention으로 바꿉니다.",
+    detail: "같은 3:1 리듬에서 full attention만 희소 attention으로 바꿔, indexer가 고른 일부 위치를 읽는다.",
     href: "/cs/ai/qwen38-flash-next-architecture",
   },
 ] as const;
@@ -28,11 +28,11 @@ type HybridSequenceStep = (typeof STEPS)[number]["id"];
 
 const FINDINGS: Record<HybridSequenceStep, string> = {
   structure:
-    "64층을 한 종류로 세면 기억 크기를 틀립니다. Qwen3.6은 16개 attention 층에 token별 KV를, 48개 DeltaNet 층에 요청당 고정 state를 남깁니다.",
+    "64층을 한 종류로 세면 기억 크기가 틀린다. Qwen3.6은 16개 attention 층에 token별 KV를, 48개 DeltaNet 층에 요청당 고정 state를 남긴다.",
   runtime:
-    "모양이 다른 세 상태도 하나의 요청 과거를 나타냅니다. Prefill·decode·추측 실행 뒤에는 KV·Delta state·convolution history가 같은 승인 경계에 있어야 합니다.",
+    "모양이 다른 세 상태도 하나의 요청 과거를 나타낸다. 그래서 prefill·decode·추측 실행 뒤에는 KV·Delta state·convolution history가 같은 승인 경계에 있어야 한다.",
   sparse:
-    "Qwen3.8은 3:1 혼합 리듬을 유지하면서 full attention을 희소 조회로 바꿉니다. 그 결과 요청 상태에 KV뿐 아니라 indexer key가 추가됩니다.",
+    "Qwen3.8은 3:1 혼합 리듬을 유지하면서 full attention을 희소 조회로 바꾼다. 그 결과 요청 상태에는 KV뿐 아니라 indexer key도 추가된다.",
 };
 
 const NEXT: Record<HybridSequenceStep, HybridSequenceStep | null> = {
@@ -75,8 +75,8 @@ export function HybridSequenceSeriesLocator({ current }: { current: HybridSequen
           <p className="mt-1 break-keep text-sm font-bold leading-6">{FINDINGS[current]}</p>
         </div>
         <div className="border-l-2 border-primary/40 pl-3 text-[11px] leading-5 text-muted-foreground">
-          <strong className="block text-foreground">모양과 수명을 나눠 봅니다</strong>
-          모델 구조는 어떤 상태가 생기는지 정하고, 런타임은 그 상태를 언제 만들고 확정하고 버릴지 정합니다.
+          <strong className="block text-foreground">모양과 수명은 나눠 본다</strong>
+          어떤 상태가 생기는지는 모델 구조가 정하고, 그 상태를 언제 만들고 확정하고 버릴지는 런타임이 정한다.
         </div>
       </div>
     </aside>

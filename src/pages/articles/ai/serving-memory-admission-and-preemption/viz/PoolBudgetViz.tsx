@@ -34,31 +34,31 @@ const SCENES = [
     label: "엔진 몫은 90%",
     summary: `${DEVICE_GIB} × 0.9 = ${ENGINE_GIB}GiB`,
     free: 0,
-    note: "크기 80GiB인 가상 장비에서 엔진이 쓸 몫을 90%로 잡으면 72GiB입니다. 나머지 8GiB는 엔진 바깥 몫입니다. (가정)",
+    note: "크기 80GiB인 가상 장비에서 엔진 몫을 90%로 잡으면 72GiB다. 나머지 8GiB는 엔진 바깥 몫이다. (가정)",
   },
   {
-    label: "가중치와 작업 공간을 뺍니다",
+    label: "가중치와 작업 공간을 뺀다",
     summary: `${ENGINE_GIB} − ${WEIGHT_GIB} − ${WORK_GIB} = ${KV_GIB}GiB`,
     free: 0,
-    note: "72GiB에서 가중치 16GiB와 프로파일링한 작업 공간 2GiB를 빼면 KV cache를 담을 예산이 54GiB 남습니다. 그 밖의 비용은 이미 포함됐다고 가정한 값입니다.",
+    note: "72GiB에서 가중치 16GiB와 프로파일링한 작업 공간 2GiB를 빼면 KV cache를 담을 예산이 54GiB 남는다. 그 밖의 비용은 이미 포함됐다고 가정한 값이다.",
   },
   {
-    label: "2MiB block으로 셉니다",
+    label: "2MiB block으로 센다",
     summary: `${BLOCKS.toLocaleString("en-US")}block · 하한 ${WATERMARK}`,
     free: 0,
-    note: "10절의 block 하나가 2MiB이므로 54GiB는 27,648block입니다. V0의 1% 하한은 floor(276.48) = 276block, 곧 552MiB입니다. 새 요청을 받은 뒤 free block이 이 개수 이상 남아야 합니다.",
+    note: "10절의 block 하나가 2MiB라 54GiB는 27,648block이다. V0의 1% 하한은 floor(276.48) = 276block, 곧 552MiB이며 새 요청을 받은 뒤에도 free block이 이만큼은 남아야 한다.",
   },
   {
     label: "free 300이면 LATER",
     summary: `300 − ${REQUEST} = 237 < ${WATERMARK}`,
     free: 300,
-    note: "입력 1000토큰은 63block입니다. free 300에서 받으면 237이 남아 하한 276보다 작으므로 지금은 받지 않고 기다리게 합니다(LATER). 전체 pool로는 들어가므로 NEVER는 아닙니다.",
+    note: "입력 1000토큰은 63block이다. free 300에서 받으면 237이 남아 하한 276에 못 미치므로 지금은 기다리게 한다(LATER). 전체 pool로는 들어가니 NEVER는 아니다.",
   },
   {
     label: "free 350이면 OK",
     summary: `350 − ${REQUEST} = 287 ≥ ${WATERMARK}`,
     free: 350,
-    note: "free가 350이면 63을 빼도 287이 남아 하한 276 이상입니다. 같은 요청이 지금 수용됩니다(OK). pool 전체가 아니라 그 순간의 free가 판정을 가릅니다.",
+    note: "free가 350이면 63을 빼도 287이 남아 하한 276을 넘으므로 같은 요청을 지금 받는다(OK). 판정을 가르는 것은 pool 전체가 아니라 그 순간의 free다.",
   },
 ] as const;
 
@@ -73,8 +73,8 @@ export default function PoolBudgetViz() {
     <SceneShell
       eyebrow="KV pool 예산"
       title="80GiB 장비에서 276칸 하한까지"
-      description="위 막대는 가상 장비 80GiB를 나눈 몫이고, 아래 막대는 27,648block pool 중 그 순간의 free block을 0–360칸 축으로 확대한 것입니다. 모든 숫자는 12절의 설명용 가정입니다."
-      note="V0의 1% 하한(watermark)과 OK·LATER 판정은 11절에서 본 원문 조건입니다. 장비 표기의 80GB를 바꿔 읽은 값이 아닙니다."
+      description="위 막대는 가상 장비 80GiB를 나눈 몫이고, 아래 막대는 27,648block pool 가운데 그 순간의 free block을 0–360칸 축으로 확대한 것이다. 숫자는 모두 12절의 설명용 가정이다."
+      note="V0의 1% 하한(watermark)과 OK·LATER 판정은 11절에서 본 원문 조건이다. 장비 표기의 80GB를 바꿔 읽은 값이 아니다."
       ariaLabel="장비 메모리를 KV 예산과 block 수로 바꾼 뒤 free 300과 350에서 입력 1000토큰 요청을 판정"
       scenes={SCENES}
       render={(active) => {

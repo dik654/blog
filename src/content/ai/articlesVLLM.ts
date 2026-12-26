@@ -8,51 +8,51 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 짧은 답이 먼저 끝나면 다음 요청을 시작해야 합니다"
+    "title": "1. 짧은 답이 먼저 끝나면 다음 요청을 들여야 한다"
   },
   {
     "id": "black-box",
-    "title": "2. 받고 고르고 계산하고 결과를 돌려줍니다"
+    "title": "2. 받고, 고르고, 계산하고, 돌려준다"
   },
   {
     "id": "small-case",
-    "title": "3. 한 번에 4조각, 요청은 최대 2개를 처리합니다"
+    "title": "3. 한 번에 4조각, 요청은 많아야 2개"
   },
   {
     "id": "inside-engine",
-    "title": "4. 각 요청은 읽은 위치와 남겨 둔 기록이 다릅니다"
+    "title": "4. 요청마다 다른 읽은 위치와 기록"
   },
   {
     "id": "why-engine",
-    "title": "5. 처리할 양과 저장할 공간을 따로 제한해야 합니다"
+    "title": "5. 계산량과 저장 공간은 왜 따로 막을까"
   },
   {
     "id": "engine-loop",
-    "title": "6. 요청 교체와 기록 저장을 서로 다른 역할로 봅니다"
+    "title": "6. 요청 교체와 기록 저장, 서로 다른 역할"
   },
   {
     "id": "request-trace",
-    "title": "7. B가 끝난 자리에 C가 들어옵니다"
+    "title": "7. B가 끝난 자리에 C가 들어온다"
   },
   {
     "id": "scheduler-source",
-    "title": "8. 원문에서 남은 양을 자르고 저장 공간을 확인합니다"
+    "title": "8. 원문에서 남은 양을 자르고 저장 공간 확인하기"
   },
   {
     "id": "latency-accounting",
-    "title": "9. A의 첫 출력 45ms와 전체 65ms를 나눠 읽습니다"
+    "title": "9. A의 첫 출력 45ms와 전체 65ms 나눠 읽기"
   },
   {
     "id": "serving-architecture",
-    "title": "10. GPU 배치와 조건을 지킨 처리량을 따로 계산합니다"
+    "title": "10. GPU 배치와 조건을 지킨 처리량은 따로 센다"
   },
   {
     "id": "serving-limits",
-    "title": "11. 가능한 배치가 좋은 지연을 보장하지는 않습니다"
+    "title": "11. 배치가 가능해도 지연까지 좋다는 보장은 없다"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 상한과 관측값을 바꾸면 무엇이 달라질까요"
+    "title": "12. 상한과 관측값을 바꾸면 무엇이 달라질까"
   }
 ],
     component: () => import("@/pages/articles/ai/vllm-serving"),
@@ -208,7 +208,7 @@ export const vllmServingArticles: Article[] = [
   },
   {
     slug: "inference-runtime-anatomy",
-    title: "Inference runtime 은 첫 요청 전에 process 를 나누고 GPU memory 지도를 확정합니다",
+    title: "Inference runtime 은 첫 요청 전에 process 를 나누고 GPU memory 지도를 확정한다",
     subcategory: "ai-llm-serving",
     sections: [
       { id: "process-anatomy", title: "Frontend·driver·worker process 분리", subsections: [{ id: "paper-vllm-arch", title: "vLLM 설계 문서의 process 구조" }] },
@@ -271,63 +271,63 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 긴 입력을 받더라도 이미 쓰던 답을 이어 가야 합니다"
+    "title": "1. 긴 입력이 와도 쓰던 답은 이어 가야 한다"
   },
   {
     "id": "black-box",
-    "title": "2. 진행 상태와 예산을 받아 이번 계산 목록을 만듭니다"
+    "title": "2. 진행 상태와 예산에서 이번 계산 목록까지"
   },
   {
     "id": "small-case",
-    "title": "3. 기존 요청에 1개씩 주면 새 입력에는 3개가 남습니다"
+    "title": "3. 둘에게 1개씩 주면 새 입력 몫은 3개"
   },
   {
     "id": "inside-scheduler",
-    "title": "4. 순서와 배정량, 저장 위치를 함께 기록합니다"
+    "title": "4. 순서, 배정량, 저장 위치를 한 장부에"
   },
   {
     "id": "why-scheduler",
-    "title": "5. 처리 순서만 정해도 긴 작업의 독점은 남습니다"
+    "title": "5. 순서만 정하면 긴 작업의 독점이 남는 이유"
   },
   {
     "id": "queue-batching",
-    "title": "6. 언제 묶음을 바꾸는지와 누구를 먼저 보는지는 다릅니다"
+    "title": "6. 묶음을 언제 바꾸나, 누구를 먼저 보나"
   },
   {
     "id": "schedule-method",
-    "title": "7. 5개 예산을 1·1·3으로 쓰고 결과로 위치를 바꿉니다"
+    "title": "7. 예산 5를 1·1·3으로, 그리고 위치 갱신"
   },
   {
     "id": "scheduler-source",
-    "title": "8. 원문에서 12를 4로, 다시 3으로 줄이는 자리를 찾습니다"
+    "title": "8. 원문에서 12가 4로, 다시 3으로 주는 자리"
   },
   {
     "id": "prefill-decode",
-    "title": "9. 상한 4여도 12개 입력에 실제로 네 번이 필요합니다"
+    "title": "9. 상한이 4여도 12개를 읽는 데는 네 번"
   },
   {
     "id": "priority-order",
-    "title": "10. 작은 priority가 앞서도 공간 검사는 남습니다"
+    "title": "10. priority가 앞서도 공간 검사는 남는다"
   },
   {
     "id": "scheduler-fairness",
-    "title": "11. 요청 두 개와 입력 세 개가 같은 서비스를 뜻하지는 않습니다"
+    "title": "11. 요청 2 대 1이 서비스 2 대 1은 아니다"
   },
   {
     "id": "preemption",
-    "title": "12. 기록을 비운 뒤에는 실제 재사용한 양만 빼고 다시 계산합니다"
+    "title": "12. 비운 기록은 재사용한 만큼만 빼고 다시 계산"
   },
   {
     "id": "scheduler-overhead",
-    "title": "13. 겹친 5ms도 CPU 자원은 사용합니다"
+    "title": "13. 겹쳐 숨겨도 CPU 5ms는 든다"
   },
   {
     "id": "scheduler-limits",
-    "title": "14. 평균 길이와 선점 횟수만으로 설정을 고르지 않습니다"
+    "title": "14. 평균 길이와 선점 횟수만으로는 설정을 못 고른다"
   },
   {
     "id": "prediction-questions",
-    "title": "15. 남은 양과 시간의 의미를 먼저 예상해 보세요"
+    "title": "15. 남은 양과 시간의 뜻부터 예상해 보기"
   }
   ],
     component: () => import("@/pages/articles/ai/vllm-scheduler"),
@@ -339,71 +339,71 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 답변을 이어 쓰면서 새 질문도 받아야 합니다"
+    "title": "1. 답을 이어 쓰면서 새 질문도 받으려면"
   },
   {
     "id": "black-box",
-    "title": "2. 남은 일을 보고 나눠 넣은 뒤 결과를 받습니다"
+    "title": "2. 남은 일을 보고 나눠 넣은 뒤 결과 받기"
   },
   {
     "id": "small-case",
-    "title": "3. 여덟 자리 중 두 자리를 쓰면 여섯 자리가 남습니다"
+    "title": "3. 여덟 자리에서 두 자리를 쓰면 남는 여섯"
   },
   {
     "id": "inside-step",
-    "title": "4. 요청의 위치와 남은 용량을 함께 적습니다"
+    "title": "4. 요청의 위치와 남은 용량을 함께 적는다"
   },
   {
     "id": "why-two-limits",
-    "title": "5. 토큰이 남아도 새 요청의 자리가 없을 수 있습니다"
+    "title": "5. 토큰이 남아도 새 요청의 자리가 없다면?"
   },
   {
     "id": "step-unit",
-    "title": "6. 한 번의 배정을 scheduling step이라고 부릅니다"
+    "title": "6. 한 번의 배정, scheduling step"
   },
   {
     "id": "token-budget",
-    "title": "7. 같은 잔액에서 A와 B를 빼고 C에 배정합니다"
+    "title": "7. 같은 잔액에서 A와 B 몫을 빼고 C에게"
   },
   {
     "id": "batch-shape",
-    "title": "8. 둘째 실행에는 C를 마치고 D를 받습니다"
+    "title": "8. 둘째 실행에서 C를 마치고 D를 받는다"
   },
   {
     "id": "source-running",
-    "title": "9. 진행 목록을 먼저 돈다는 말의 범위를 확인합니다"
+    "title": "9. “진행 목록 먼저”는 어디까지 맞는 말일까"
   },
   {
     "id": "source-admission",
-    "title": "10. 새 요청은 저장 공간을 받은 뒤에 들어옵니다"
+    "title": "10. 새 요청은 저장 공간을 받은 뒤에 들어온다"
   },
   {
     "id": "source-output",
-    "title": "11. 배정한 입력 위치 수를 실행 기록에 담습니다"
+    "title": "11. 실행 기록에 담기는 입력 위치 수"
   },
   {
     "id": "progress-and-result",
-    "title": "12. 계산된 위치라는 필드도 갱신 시점을 읽어야 합니다"
+    "title": "12. ‘계산된 위치’는 언제 갱신될까"
   },
   {
     "id": "sequence-accounting",
-    "title": "13. 응답 세 개를 요구하면 생성 경로도 세 개입니다"
+    "title": "13. 응답 세 개를 요구하면 생성 경로도 세 개"
   },
   {
     "id": "paper-orca-iteration",
-    "title": "14. Orca는 실행 한 번마다 요청을 다시 고릅니다"
+    "title": "14. Orca: 실행 한 번마다 요청을 다시 고른다"
   },
   {
     "id": "paper-sarathi-serve",
-    "title": "15. Sarathi는 남은 예산에 입력 조각을 넣습니다"
+    "title": "15. Sarathi: 남은 예산에 넣는 입력 조각"
   },
   {
     "id": "boundary",
-    "title": "16. 토큰 수가 같아도 단계와 시간은 다릅니다"
+    "title": "16. 토큰 수가 같아도 단계와 시간은 다르다"
   },
   {
     "id": "prediction-questions",
-    "title": "17. 다음 배정을 먼저 예상해 보세요"
+    "title": "17. 다음 배정을 먼저 예상해 보자"
   }
   ],
     component: () => import("@/pages/articles/ai/continuous-batching-step-anatomy"),
@@ -415,99 +415,99 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 긴 새 입력이 기존 답변을 얼마나 늦출지 따져 봅니다"
+    "title": "1. 긴 새 입력은 기존 답변을 얼마나 늦출까"
   },
   {
     "id": "black-box",
-    "title": "2. 이번에 할 양을 고르고 함께 실행한 뒤 진행을 기록합니다"
+    "title": "2. 몫 고르기, 함께 실행하기, 진행 기록"
   },
   {
     "id": "small-case",
-    "title": "3. A와 B에 한 칸씩 주고 C에 네 칸을 줍니다"
+    "title": "3. A와 B에 한 칸, C에 네 칸"
   },
   {
     "id": "inside-step",
-    "title": "4. 계산할 횟수와 가져올 데이터는 다른 장부입니다"
+    "title": "4. 계산 횟수와 옮길 데이터, 장부 둘"
   },
   {
     "id": "why-two-resources",
-    "title": "5. 더 빨리 계산해도 기다리는 데이터가 남을 수 있습니다"
+    "title": "5. 계산이 빨라도 데이터를 기다릴 수 있다"
   },
   {
     "id": "phase-terms",
-    "title": "6. 입력 읽기와 답변 이어 쓰기에 이름을 붙입니다"
+    "title": "6. 입력 읽기와 이어 쓰기의 이름"
   },
   {
     "id": "request-trace",
-    "title": "7. C의 20위치를 다섯 번에 걸쳐 읽습니다"
+    "title": "7. C의 20위치를 다섯 번에 나눠 읽기"
   },
   {
     "id": "mixed-model",
-    "title": "8. 조각 크기에 따라 두 시간을 비교합니다"
+    "title": "8. 조각 크기를 바꾸면 두 시간은"
   },
   {
     "id": "arithmetic-intensity",
-    "title": "9. byte마다 필요한 연산 수로 두 한도를 비교합니다"
+    "title": "9. byte마다 필요한 연산 수로 견주기"
   },
   {
     "id": "bound-not-measurement",
-    "title": "10. 하한 1.8 ms는 2 ms 목표의 통과 증거가 아닙니다"
+    "title": "10. 하한 1.8 ms는 2 ms 통과의 증거가 아니다"
   },
   {
     "id": "paper-roofline",
-    "title": "11. 원 논문의 roof는 속도의 상한입니다"
+    "title": "11. 원 논문의 roof가 말하는 속도 상한"
   },
   {
     "id": "source-progress",
-    "title": "12. 실제 scheduler는 남은 위치 수에서 출발합니다"
+    "title": "12. 실제 scheduler의 출발점, 남은 위치 수"
   },
   {
     "id": "source-priority",
-    "title": "13. 진행 목록 먼저가 모든 decode 먼저라는 뜻은 아닙니다"
+    "title": "13. 진행 목록 먼저는 decode 먼저와 다르다"
   },
   {
     "id": "source-admission",
-    "title": "14. 대기 중인 C도 조각과 저장 조건을 함께 통과합니다"
+    "title": "14. 대기 중인 C가 넘을 조각·저장 조건"
   },
   {
     "id": "paper-sarathi",
-    "title": "15. Sarathi는 A와 B를 먼저 담는 절차를 명시합니다"
+    "title": "15. Sarathi가 A와 B를 먼저 담는 절차"
   },
   {
     "id": "large-case",
-    "title": "16. 큰 dense 사례에서도 byte 단위를 먼저 맞춥니다"
+    "title": "16. 큰 dense 사례, byte 단위부터"
   },
   {
     "id": "chunk-attention",
-    "title": "17. 조각의 뒤쪽일수록 더 많은 앞 기록을 봅니다"
+    "title": "17. 뒤 조각일수록 늘어나는 앞 기록"
   },
   {
     "id": "chunk-size",
-    "title": "18. 448은 다시 측정할 후보로 고릅니다"
+    "title": "18. 448은 다시 잴 후보"
   },
   {
     "id": "long-context",
-    "title": "19. 긴 문맥에서는 앞 위치 쌍의 계산이 커집니다"
+    "title": "19. 긴 문맥에서 커지는 앞 위치 쌍의 계산"
   },
   {
     "id": "prefix-rereads",
-    "title": "20. 작게 나누면 같은 앞 기록을 다시 읽습니다"
+    "title": "20. 잘게 나누면 앞 기록을 또 읽는다"
   },
   {
     "id": "paper-distserve",
-    "title": "21. 두 단계를 다른 장치로 보내면 KV 전달이 생깁니다"
+    "title": "21. 두 단계를 다른 장치에 두면 생기는 KV 전달"
   },
   {
     "id": "prefill-optimization",
-    "title": "22. 바꿀 대상을 실행·배정·배치 위치로 나눕니다"
+    "title": "22. 손볼 곳은 실행·배정·배치"
   },
   {
     "id": "boundary",
-    "title": "23. 이 모형의 숫자로 말할 수 있는 범위를 확인합니다"
+    "title": "23. 이 모형의 숫자는 어디까지 말할 수 있나"
   },
   {
     "id": "prediction-questions",
-    "title": "24. 조건을 바꿔 다음 결과를 예상해 보세요"
+    "title": "24. 조건을 바꾸면 결과는 어떻게 될까"
   }
   ],
     component: () => import("@/pages/articles/ai/prefill-decode-phase-dynamics"),
@@ -623,91 +623,91 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 무엇을 줄였는지부터 확인합니다"
+    "title": "1. 무엇이 줄었는지부터 따진다"
   },
   {
     "id": "black-box",
-    "title": "2. 요청에서 결과와 청구까지 이어 봅니다"
+    "title": "2. 요청이 들어가 결과와 청구가 나오기까지"
   },
   {
     "id": "case",
-    "title": "3. 100 ms에서 40 ms만 바꿔 봅니다"
+    "title": "3. 100 ms 가운데 40 ms만 바꾸면"
   },
   {
     "id": "picture",
-    "title": "4. 줄어든 칸과 남은 칸을 같은 축에 놓습니다"
+    "title": "4. 줄어든 칸과 남은 칸을 한 축에 놓기"
   },
   {
     "id": "why",
-    "title": "5. 분류표와 시간표는 서로 다른 일을 합니다"
+    "title": "5. 분류표가 시간표를 대신하지 못하는 까닭"
   },
   {
     "id": "names",
-    "title": "6. 바꾸는 위치와 측정값에 이름을 붙입니다"
+    "title": "6. 바꾸는 자리와 재는 값의 이름"
   },
   {
     "id": "layers",
-    "title": "7. 네 층은 변경 위치를 찾는 지도입니다"
+    "title": "7. 네 층은 어디를 고칠지 찾는 지도"
   },
   {
     "id": "amdahl",
-    "title": "8. 남겨 둔 60 ms가 전체 개선을 제한합니다"
+    "title": "8. 손대지 않은 60 ms가 상한을 정한다"
   },
   {
     "id": "interactions",
-    "title": "9. 두 개선을 더하려면 서로 바꾸는 조건을 봅니다"
+    "title": "9. 두 개선을 합칠 때 바뀌는 조건"
   },
   {
     "id": "overlap",
-    "title": "10. 동시에 한 일의 시간을 그대로 더하면 안 됩니다"
+    "title": "10. 동시에 한 일은 시간을 더하지 않는다"
   },
   {
     "id": "work-and-cost",
-    "title": "11. 요청 20개의 기다림과 한 번의 계산을 구별합니다"
+    "title": "11. 요청 20개의 기다림, 계산은 한 번"
   },
   {
     "id": "capacity",
-    "title": "12. 복사본 수는 정수로 줄어듭니다"
+    "title": "12. 복사본은 정수로만 줄어든다"
   },
   {
     "id": "roi",
-    "title": "13. 비용 회수는 실제로 줄어든 청구에서 계산합니다"
+    "title": "13. 비용 회수는 줄어든 청구로 센다"
   },
   {
     "id": "source-amdahl",
-    "title": "14. 원 논문은 남는 일의 한계를 지적합니다"
+    "title": "14. 원 논문이 짚은 남는 일의 한계"
   },
   {
     "id": "source-profile",
-    "title": "15. 측정 도구의 백분율도 분모부터 읽습니다"
+    "title": "15. 도구의 백분율은 분모부터 읽는다"
   },
   {
     "id": "source-config",
-    "title": "16. 설정 하나가 실제로 두 경로를 바꿉니다"
+    "title": "16. 설정 하나가 두 경로를 바꾼다"
   },
   {
     "id": "source-metrics",
-    "title": "17. 측정 함수는 요청을 세며 GPU 청구를 세지 않습니다"
+    "title": "17. 측정 함수가 세는 것은 요청이다"
   },
   {
     "id": "source-cost",
-    "title": "18. 편익과 비용의 식에 같은 숫자를 넣습니다"
+    "title": "18. 편익과 비용 식에 같은 숫자를 넣으면"
   },
   {
     "id": "regression-gate",
-    "title": "19. 허용한 악화와 측정 불확실성을 따로 봅니다"
+    "title": "19. 허용한 악화와 측정 불확실성은 다르다"
   },
   {
     "id": "limits",
-    "title": "20. 한 조건의 성공을 모든 요청으로 넓히지 않습니다"
+    "title": "20. 한 조건의 성공은 어디까지일까?"
   },
   {
     "id": "decision",
-    "title": "21. 다음 변경은 새 시간표에서 시작합니다"
+    "title": "21. 다음 변경은 새 시간표에서 시작"
   },
   {
     "id": "review",
-    "title": "22. 같은 사례를 바꾸어 예측해 봅니다"
+    "title": "22. 사례를 바꾸어 예측하기"
   }
   ],
     component: () => import("@/pages/articles/ai/inference-optimization-layers"),
@@ -719,175 +719,179 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 길이를 모르는 답의 기록을 조금씩 늘립니다"
+    "title": "1. 길이를 모르는 답, 기록은 조금씩 늘린다"
   },
   {
     "id": "black-box",
-    "title": "2. 위치 목록과 저장 공간과 계산기를 연결합니다"
+    "title": "2. 위치 목록과 저장 공간과 계산기"
   },
   {
     "id": "small-case",
-    "title": "3. 35개 기록은 16칸짜리 공간 3개에 들어갑니다"
+    "title": "3. 35개 기록은 16칸 공간 3개에 들어간다"
   },
   {
     "id": "inside-blocks",
-    "title": "4. 순서표와 사용 중 표시를 따로 둡니다"
+    "title": "4. 순서표와 사용 중 표시는 따로"
   },
   {
     "id": "why-blocks",
-    "title": "5. 연속된 큰 빈자리와 중복 기록을 줄입니다"
+    "title": "5. 큰 빈자리와 중복 기록을 줄이는 법"
   },
   {
     "id": "block-names",
-    "title": "6. 기록과 주소와 소유권에 이름을 붙입니다"
+    "title": "6. 기록과 주소와 소유권의 이름"
   },
   {
     "id": "logical-physical-address",
-    "title": "7. 38개로 늘어난 A의 위치 37을 찾아갑니다"
+    "title": "7. 38개가 된 A의 위치 37은 어디일까"
   },
   {
     "id": "fragmentation-kinds",
-    "title": "8. 마지막 빈칸과 연속 공간 부족은 다릅니다"
+    "title": "8. 마지막 빈칸과 연속 공간 부족은 다르다"
   },
   {
     "id": "block-pool",
-    "title": "9. A가 끝나도 B가 읽는 P7은 덮어쓰지 않습니다"
+    "title": "9. A가 끝나도 B가 읽는 P7은 덮어쓰지 않는다"
   },
   {
     "id": "sequence-forking",
-    "title": "10. 공유한 마지막 block에 쓰기 전에 복사합니다"
+    "title": "10. 공유한 마지막 block은 쓰기 전에 복사한다"
   },
   {
     "id": "kv-cache-manager",
-    "title": "11. 35에서 38은 추가 0개, 49는 추가 1개입니다"
+    "title": "11. 35에서 38은 0개, 49는 1개 더"
   },
   {
     "id": "hybrid-cache-groups",
-    "title": "12. 같은 16칸 계산으로 모든 모델을 재지 않습니다"
+    "title": "12. 16칸 계산 하나로 모든 모델을 잴 수는 없다"
   },
   {
     "id": "prefix-caching",
-    "title": "13. 같은 앞의 32 token을 다시 읽지 않습니다"
+    "title": "13. 같은 앞의 32 token은 다시 읽지 않는다"
   },
   {
     "id": "prefix-sharing",
-    "title": "14. 계산 생략과 저장 공간 절약을 각각 셉니다"
+    "title": "14. 생략한 계산과 아낀 공간은 따로 센다"
   },
   {
     "id": "cache-locality",
-    "title": "15. 반복 입력이 같은 저장소에 남아 있어야 합니다"
+    "title": "15. 반복 입력, 같은 저장소에 남아 있어야 한다"
   },
   {
     "id": "paper-pagedattention",
-    "title": "16. 원 논문의 범위와 현재 구현을 연결합니다"
+    "title": "16. 원 논문의 범위와 지금 구현"
   },
   {
     "id": "memory-kernel-boundary",
-    "title": "17. 주소가 맞아도 내용과 수명이 틀리면 실패합니다"
+    "title": "17. 주소가 맞아도 내용과 수명이 틀리면 실패한다"
   },
   {
     "id": "prediction-questions",
-    "title": "18. 같은 사례에서 다음 값을 예상해 보세요"
+    "title": "18. 같은 사례로 다음 값을 예상해 보자"
   }
   ],
     component: () => import("@/pages/articles/ai/vllm-paged-attention"),
   },
   {
     slug: "serving-memory-admission-and-preemption",
-    title: "KV admission은 watermark 아래서만 받고 부족하면 recompute·swap으로 비웁니다",
+    title: "KV admission은 watermark 아래서만 받고 부족하면 recompute·swap으로 비운다",
     subcategory: "ai-llm-serving",
     sections: [
   {
     "id": "overview",
-    "title": "1. 처음 들어갔던 요청도 나중에는 자리를 잃을 수 있습니다"
+    "title": "1. 처음 들어간 요청도 나중에는 자리를 잃을 수 있다"
   },
   {
     "id": "black-box",
-    "title": "2. 들어갈 공간을 확인하고 성장한 만큼 다시 확인합니다"
+    "title": "2. 들어갈 자리를 확인하고, 자란 만큼 다시 확인한다"
   },
   {
     "id": "small-case",
-    "title": "3. 40칸 중 14칸이 비어 있고 C가 9칸을 원합니다"
+    "title": "3. 40칸 중 14칸이 빈 곳에 C가 9칸을 원한다"
   },
   {
     "id": "inside-admission",
-    "title": "4. 공간 장부와 대기 목록이 서로 다른 일을 합니다"
+    "title": "4. 공간 장부와 대기 목록은 맡은 일이 다르다"
   },
   {
     "id": "why-headroom",
-    "title": "5. 남겨 둔 3칸은 다음 성장을 위한 여유입니다"
+    "title": "5. 남겨 둔 3칸은 다음 성장을 위한 여유"
   },
   {
     "id": "memory-terms",
-    "title": "6. 보관 공간과 수용 판정에 이름을 붙입니다"
+    "title": "6. 보관 공간과 수용 판정에 붙는 이름"
   },
   {
     "id": "watermark-admission",
-    "title": "7. C를 받으면 빈 공간이 14에서 5로 줄어듭니다"
+    "title": "7. C를 받으면 빈 공간이 14에서 5로 줄어든다"
   },
   {
     "id": "growth-pressure",
-    "title": "8. 16번 더 이어 쓰면 다음 한 칸이 부족합니다"
+    "title": "8. 16번 더 이어 쓰면 다음 한 칸이 모자란다"
   },
   {
     "id": "resume-trace",
-    "title": "9. C는 10칸을 돌려줬지만 11칸이 있어야 돌아옵니다"
+    "title": "9. 10칸을 돌려준 C는 11칸이 있어야 돌아온다"
   },
   {
     "id": "footprint",
-    "title": "10. 한 block의 2MiB는 모델의 저장 모양에서 나옵니다"
+    "title": "10. 한 block의 2MiB는 어디서 나올까?"
   },
   {
     "id": "source-v0-admission",
-    "title": "11. 과거 코드의 세 판정에 C를 넣어 봅니다"
+    "title": "11. 과거 코드의 세 판정에 C를 넣어 보면"
   },
   {
     "id": "pool-budget",
-    "title": "12. 54GiB를 block 수로 바꾼 뒤 같은 판정을 합니다"
+    "title": "12. 54GiB를 block 수로 바꾼 뒤의 같은 판정"
   },
   {
     "id": "source-v1-admission",
-    "title": "13. 현재 코드는 전체 입력 검사와 조각 할당을 나눕니다"
+    "title": "13. 현재 코드는 전체 입력 검사와 조각 할당을 나눈다"
   },
   {
     "id": "preemption-modes",
-    "title": "14. 버리고 다시 계산할지 복사해 둘지 선택합니다"
+    "title": "14. 버리고 다시 계산할까, 복사해 둘까?"
   },
   {
     "id": "source-v1-preemption",
-    "title": "15. C의 진행 상태를 0으로 되돌리는 코드를 읽습니다"
+    "title": "15. C의 진행 상태를 0으로 되돌리는 코드"
   },
   {
     "id": "source-v0-swap",
-    "title": "16. CPU 공간 실패를 다른 방식으로 바꿔 읽지 않습니다"
+    "title": "16. CPU 공간 실패를 다른 방식으로 바꿔 읽지 않는다"
   },
   {
     "id": "recovery-cost",
-    "title": "17. 계산 시간과 왕복 전송 시간을 같은 요청으로 비교합니다"
+    "title": "17. 같은 요청의 계산 시간과 왕복 전송 시간"
   },
   {
     "id": "hybrid-fixed-state",
-    "title": "18. 길이가 짧아도 처음부터 필요한 상태가 있습니다"
+    "title": "18. 길이가 짧아도 처음부터 필요한 상태"
   },
   {
     "id": "paper-vllm",
-    "title": "19. 논문의 복구 정책은 그 실험과 함께 읽습니다"
+    "title": "19. 논문의 복구 정책은 실험 조건과 함께 읽는다"
   },
   {
     "id": "engine-settings",
-    "title": "20. SGLang은 수용의 보수성을 따로 조절합니다"
+    "title": "20. SGLang에서 수용을 얼마나 보수적으로 할까"
   },
   {
     "id": "engine-pool-sizing",
-    "title": "21. 메모리 비율의 분모가 다르면 용량도 달라집니다"
+    "title": "21. 메모리 비율의 분모가 다르면 용량도 달라진다"
+  },
+  {
+    "id": "long-context-isolation",
+    "title": "22. 128K 요청 셋이 짧은 대화 자리의 89%를 가져간다"
   },
   {
     "id": "boundary",
-    "title": "22. 수용에 성공해도 끝까지의 여유를 보장하지 않습니다"
+    "title": "23. 수용에 성공해도 끝까지 자리가 보장되지는 않는다"
   },
   {
     "id": "prediction-questions",
-    "title": "23. 조건을 바꾸면 다음 판정은 어떻게 될까요"
+    "title": "24. 조건을 바꾸면 다음 판정은 어떻게 될까?"
   }
   ],
     component: () => import("@/pages/articles/ai/serving-memory-admission-and-preemption"),
@@ -899,91 +903,95 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 앞부분을 이미 읽었다면 어디서 이어 계산할까요?"
+    "title": "1. 앞부분을 이미 읽었다면 어디서 이어 계산할까?"
   },
   {
     "id": "black-box",
-    "title": "2. 입력 번호와 저장된 기록을 연결합니다"
+    "title": "2. 번호로 찾고 저장 위치를 받는다"
   },
   {
     "id": "small-case",
-    "title": "3. 여덟 자리 중 앞 여섯 자리가 같습니다"
+    "title": "3. 여덟 자리 중 앞 여섯 자리가 같을 때"
   },
   {
     "id": "inside-tree",
-    "title": "4. 공통 여섯 자리와 서로 다른 끝을 나눕니다"
+    "title": "4. 공통 여섯 자리와 서로 다른 끝"
   },
   {
     "id": "why-split",
-    "title": "5. 누가 읽는지 모르면 안전하게 지울 수 없습니다"
+    "title": "5. 누가 읽는지 모르면 안전하게 지울 수 없다"
   },
   {
     "id": "names",
-    "title": "6. 공통 앞부분과 기록을 찾는 구조에 이름을 붙입니다"
+    "title": "6. 공통 앞부분과 찾는 구조의 이름"
   },
   {
     "id": "request-trace",
-    "title": "7. R2의 여섯 자리를 찾아 계산으로 넘깁니다"
+    "title": "7. R2의 여섯 자리를 찾아 계산으로 넘기기"
   },
   {
     "id": "radix-source",
-    "title": "8. 실제 match와 split에 같은 여덟 자리를 넣습니다"
+    "title": "8. 실제 match와 split에 같은 여덟 자리를 넣으면"
   },
   {
     "id": "matching",
-    "title": "9. radix도 페이지와 재사용 영역의 조건을 따릅니다"
+    "title": "9. radix에도 붙는 페이지와 재사용 영역의 조건"
   },
   {
     "id": "block-hash",
-    "title": "10. 네 자리 묶음이면 R2는 앞 네 자리만 재사용합니다"
+    "title": "10. 네 자리 묶음이면 R2는 앞 네 자리만 재사용한다"
   },
   {
     "id": "full-hit-boundary",
-    "title": "11. 입력 전체가 남아 있어도 마지막 계산은 남을 수 있습니다"
+    "title": "11. 입력 전체가 남아도 마지막 계산은 남을 수 있다"
   },
   {
     "id": "cache-accounting",
-    "title": "12. 재사용 비율과 저장한 위치 수를 따로 셉니다"
+    "title": "12. 재사용 비율과 저장한 위치 수는 따로"
   },
   {
     "id": "eviction",
-    "title": "13. 사용 잠금이 있는 길은 반환 후보에서 빠집니다"
+    "title": "13. 사용 잠금이 있는 길은 반환 후보에서 빠진다"
   },
   {
     "id": "free-queue",
-    "title": "14. vLLM은 tree 대신 참조 수와 free queue를 갱신합니다"
+    "title": "14. vLLM의 참조 수와 free queue"
   },
   {
     "id": "scheduling",
-    "title": "15. 순서를 바꾸려면 실행 뒤의 기록을 다시 보아야 합니다"
+    "title": "15. 순서를 바꾸려면 실행 뒤의 기록을 다시 봐야 한다"
   },
   {
     "id": "schedule-source",
-    "title": "16. 현재 LPM은 길이만으로 항상 정렬하지 않습니다"
+    "title": "16. 현재 LPM은 길이만으로 정렬할까?"
   },
   {
     "id": "paper-sglang-radixattention",
-    "title": "17. 논문의 offline 정리를 같은 작은 구조에 적용합니다"
+    "title": "17. 논문의 offline 정리를 같은 작은 구조에"
   },
   {
     "id": "attention-metadata",
-    "title": "18. 찾은 기록과 새 기록의 주소를 kernel에 넘깁니다"
+    "title": "18. 찾은 기록과 새 기록의 주소를 kernel로"
   },
   {
     "id": "kernel-and-hybrid",
-    "title": "19. 공유 길이 외에 backend와 group 조건을 확인합니다"
+    "title": "19. 공유 길이 말고 확인할 backend와 group 조건"
   },
   {
     "id": "fairness",
-    "title": "20. 재사용 우선은 오래 기다린 요청의 목표와 충돌할 수 있습니다"
+    "title": "20. 재사용 우선과 오래 기다린 요청의 충돌"
+  },
+  {
+    "id": "cache-pricing",
+    "title": "21. 건너뛴 계산은 cache 읽기 단가로 돌아온다"
   },
   {
     "id": "boundary",
-    "title": "21. 입력의 같음과 기록의 유효함을 함께 확인합니다"
+    "title": "22. 입력이 같아도 기록이 유효한지 함께 본다"
   },
   {
     "id": "prediction-questions",
-    "title": "22. 같은 입력에서 다음 경계를 예상해 보세요"
+    "title": "23. 같은 입력에서 다음 경계 예상해 보기"
   }
   ],
     component: () => import("@/pages/articles/ai/prefix-caching-radix-attention"),
@@ -1123,99 +1131,99 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 앞에서 계산한 결과를 남겨 답변을 이어 씁니다"
+    "title": "1. 남겨 둔 계산 결과로 답변을 이어 쓴다"
   },
   {
     "id": "black-box",
-    "title": "2. 새 위치 하나와 과거 기록을 받아 다음 계산으로 넘깁니다"
+    "title": "2. 새 위치 하나와 과거 기록이 들어온다"
   },
   {
     "id": "small-case",
-    "title": "3. 세 위치의 기록 48byte에 한 위치를 더합니다"
+    "title": "3. 기록 48byte에 한 위치를 더하면"
   },
   {
     "id": "inside-cache",
-    "title": "4. 현재 질문과 남길 기록의 수명을 나눕니다"
+    "title": "4. 질문과 기록은 수명이 다르다"
   },
   {
     "id": "why-cache",
-    "title": "5. 과거 질문은 다음 위치에서 다시 쓰지 않습니다"
+    "title": "5. 과거 질문까지 남길 필요는 없을까?"
   },
   {
     "id": "kv-shape",
-    "title": "6. 조회와 기록에 Q·K·V라는 이름을 붙입니다"
+    "title": "6. 조회와 기록에 붙는 이름 Q·K·V"
   },
   {
     "id": "request-trace",
-    "title": "7. 새 K와 V를 먼저 붙이고 네 위치를 읽습니다"
+    "title": "7. 새 K·V를 붙인 다음 네 위치를 읽는다"
   },
   {
     "id": "attention-read",
-    "title": "8. 같은 네 기록에서 출력 (2.5, 5)를 얻습니다"
+    "title": "8. 네 기록에서 출력 (2.5, 5)가 나온다"
   },
   {
     "id": "kv-shape-sharing",
-    "title": "9. Q 4개를 유지하며 기록을 4·2·1벌로 나눕니다"
+    "title": "9. Q 4개에 기록은 4·2·1벌"
   },
   {
     "id": "shape-layout",
-    "title": "10. 현재 Q의 길이 1과 저장 K/V의 길이 4를 구분합니다"
+    "title": "10. 현재 Q와 저장 K/V는 길이가 다르다"
   },
   {
     "id": "source-repeat-kv",
-    "title": "11. 실제 repeat_kv는 0·0·1·1 순서로 짝지웁니다"
+    "title": "11. repeat_kv가 head를 0·0·1·1로 짝짓는다"
   },
   {
     "id": "source-cache-update",
-    "title": "12. 실제 DynamicLayer는 위치 축에 새 기록을 잇습니다"
+    "title": "12. DynamicLayer는 위치 축에 새 기록을 잇는다"
   },
   {
     "id": "paper-mqa",
-    "title": "13. MQA 원문은 K/V의 head 축을 없앱니다"
+    "title": "13. MQA 논문은 K/V의 head 축을 없앤다"
   },
   {
     "id": "paper-gqa",
-    "title": "14. GQA 원문은 묶음별 평균 뒤 다시 학습합니다"
+    "title": "14. GQA 논문은 평균에서 다시 학습한다"
   },
   {
     "id": "kv-shape-formula",
-    "title": "15. 같은 셈을 모든 층에 더해 토큰당 byte를 구합니다"
+    "title": "15. 모든 층을 더하면 토큰당 몇 byte일까"
   },
   {
     "id": "model-configs",
-    "title": "16. 실제 설정에서 KV를 남기는 층을 셉니다"
+    "title": "16. 설정 파일에서 KV를 남기는 층 세기"
   },
   {
     "id": "kv-shape-runtime",
-    "title": "17. Gemma는 local과 global의 폭을 따로 셉니다"
+    "title": "17. Gemma는 층 종류마다 폭이 다르다"
   },
   {
     "id": "cache-representation-design",
-    "title": "18. 같은 기록을 더 작은 공통 숫자로 나타낼 수 있습니다"
+    "title": "18. 기록을 더 작은 공통 숫자로 적으면"
   },
   {
     "id": "mla-vs-gqa",
-    "title": "19. MLA는 매번 전체 K/V를 펼치지 않아도 됩니다"
+    "title": "19. MLA는 K/V를 다 펼치지 않고 읽는다"
   },
   {
     "id": "position-key",
-    "title": "20. 위치 회전용 기록은 별도 경로에 남습니다"
+    "title": "20. 위치 회전용 기록이 따로 남는 까닭"
   },
   {
     "id": "parallel-budget",
-    "title": "21. GPU 한 장의 저장량과 모델 전체를 구분합니다"
+    "title": "21. GPU 한 장의 몫과 모델 전체의 양"
   },
   {
     "id": "capacity-bandwidth",
-    "title": "22. 저장량이 4분의 1이어도 전체 시간은 따로 계산합니다"
+    "title": "22. 저장이 4분의 1이면 시간도 그럴까?"
   },
   {
     "id": "boundary",
-    "title": "23. 재사용 조건과 실제 할당을 확인합니다"
+    "title": "23. 다시 써도 되는지, 실제로 얼마인지"
   },
   {
     "id": "prediction-questions",
-    "title": "24. 값을 바꾸기 전에 다음 결과를 예상해 보세요"
+    "title": "24. 값을 바꾸면 어떻게 될까"
   }
   ],
     component: () => import("@/pages/articles/ai/kv-cache-fundamentals"),
@@ -1629,10 +1637,10 @@ export const vllmServingArticles: Article[] = [
     title: "모델 VRAM 계산: 가중치 · KV Cache · Runtime Headroom",
     subcategory: "ai-llm-serving",
     sections: [
-      { id: "overview", title: "모델 이름에서 OOM 판정까지" },
+      { id: "overview", title: "“27B니까 54GB”면 적재 판정이 끝날까?" },
       {
         id: "weight-residency",
-        title: "Parameter와 dtype에서 weight floor 계산",
+        title: "1단계 · parameter 수에 dtype의 byte 폭 곱하기",
         subsections: [
           { id: "weight-estimate", title: "Mixed-dtype payload 공식" },
           { id: "dtype-ledger", title: "BF16·FP8 weight ledger Viz" },
@@ -1640,7 +1648,7 @@ export const vllmServingArticles: Article[] = [
       },
       {
         id: "runtime-state",
-        title: "KV·recurrent state·workspace 분리",
+        title: "2단계 · 요청이 만드는 state 더하기",
         subsections: [
           { id: "kv-state", title: "Context와 concurrency의 성장축" },
           { id: "known-floor", title: "Known floor와 physical peak" },
@@ -1648,7 +1656,7 @@ export const vllmServingArticles: Article[] = [
       },
       {
         id: "moe-serving-boundary",
-        title: "MoE total·active·request 세 장부",
+        title: "3단계 · MoE는 전체 weight와 켜진 경로가 다르다",
         subsections: [
           { id: "paper-qwen3-next", title: "Qwen3-Next total/active 적용 예" },
           { id: "paper-nvfp4", title: "NVFP4 format과 artifact 경계" },
@@ -1656,7 +1664,7 @@ export const vllmServingArticles: Article[] = [
       },
       {
         id: "admission-logs",
-        title: "Admission과 기동 로그 receipt",
+        title: "4단계 · OOM 뒤에도 남는 기동 기록",
         subsections: [
           { id: "paper-safetensors", title: "Safetensors metadata 경계" },
           { id: "paper-qwen-weights", title: "Qwen BF16 payload 적용 예" },
@@ -1917,91 +1925,91 @@ export const vllmServingArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 계산이 빨라도 다음 일을 기다릴 수 있습니다"
+    "title": "1. 계산이 빨라도 다음 일을 기다릴 수 있다"
   },
   {
     "id": "black-box",
-    "title": "2. 전달한 일과 끝난 일을 따로 기록합니다"
+    "title": "2. 전달한 일과 끝난 일은 따로 적는다"
   },
   {
     "id": "case",
-    "title": "3. 같은 두 연산을 세 회 반복합니다"
+    "title": "3. 같은 두 연산 세 회"
   },
   {
     "id": "picture",
-    "title": "4. 빈 구간을 보면 기다림의 위치가 보입니다"
+    "title": "4. 빈 구간이 말해 주는 기다림의 위치"
   },
   {
     "id": "why",
-    "title": "5. 두 시계를 맞추는 규칙이 필요합니다"
+    "title": "5. 두 시계를 맞추는 규칙"
   },
   {
     "id": "names",
-    "title": "6. 역할에 CPU와 GPU의 이름을 붙입니다"
+    "title": "6. 역할에 CPU와 GPU의 이름 붙이기"
   },
   {
     "id": "async-trace",
-    "title": "7. 같은 세 회를 CPU와 GPU에서 추적합니다"
+    "title": "7. CPU와 GPU에서 따라가는 같은 세 회"
   },
   {
     "id": "waiting-trace",
-    "title": "8. 값을 읽는 위치가 다음 준비를 늦춥니다"
+    "title": "8. 값을 읽는 위치가 다음 준비를 늦춘다"
   },
   {
     "id": "graph-comparison",
-    "title": "9. 묶어서 제출해도 남는 비용을 셉니다"
+    "title": "9. 묶어 제출해도 남는 비용"
   },
   {
     "id": "finite-and-steady",
-    "title": "10. 첫 완료시간과 반복 간격은 다른 식입니다"
+    "title": "10. 첫 완료시간과 반복 간격은 다른 식"
   },
   {
     "id": "measurement",
-    "title": "11. 측정 시작과 끝을 먼저 표시합니다"
+    "title": "11. 측정의 시작과 끝부터 표시하기"
   },
   {
     "id": "source-item",
-    "title": "12. 한 값을 읽는 호출은 어디서 기다릴까요?"
+    "title": "12. 한 값을 읽는 호출은 어디서 기다릴까?"
   },
   {
     "id": "source-scope",
-    "title": "13. 기다리는 범위와 기다리는 주체를 나눕니다"
+    "title": "13. 기다리는 범위와 기다리는 주체"
   },
   {
     "id": "source-events",
-    "title": "14. wait와 synchronize는 다른 native 함수로 갑니다"
+    "title": "14. wait와 synchronize가 닿는 서로 다른 native 함수"
   },
   {
     "id": "source-numpy",
-    "title": "15. CPU가 값을 읽는지 원문 분기로 확인합니다"
+    "title": "15. CPU가 값을 읽는지는 원문 분기로 확인"
   },
   {
     "id": "copy-overlap",
-    "title": "16. 복사를 예약한 것과 복사가 끝난 것은 다릅니다"
+    "title": "16. 복사를 예약한 것과 끝난 것은 다르다"
   },
   {
     "id": "source-observation",
-    "title": "17. 원문 Python 호출이 어디로 내려가는지 관찰합니다"
+    "title": "17. 원문 Python 호출은 어디로 내려갈까?"
   },
   {
     "id": "queue-capacity",
-    "title": "18. 미완료 작업을 몇 회까지 남길지 정합니다"
+    "title": "18. 미완료 작업을 몇 회까지 남길까?"
   },
   {
     "id": "eos",
-    "title": "19. 종료 판정을 늦추면 의미도 바뀔 수 있습니다"
+    "title": "19. 종료 판정을 늦추면 의미도 바뀔 수 있다"
   },
   {
     "id": "replay-diagnosis",
-    "title": "20. 시간이 같아도 같은 경로라는 뜻은 아닙니다"
+    "title": "20. 시간이 같아도 같은 경로는 아니다"
   },
   {
     "id": "limits",
-    "title": "21. 빈 시간의 원인과 바꿀 비용을 연결합니다"
+    "title": "21. 빈 시간의 원인과 바꿀 비용"
   },
   {
     "id": "review",
-    "title": "22. 다음 실행을 예측해 봅니다"
+    "title": "22. 다음 실행 예측해 보기"
   }
   ],
     component: () => import("@/pages/articles/ai/launch-overhead-and-cpu-gpu-synchronization"),

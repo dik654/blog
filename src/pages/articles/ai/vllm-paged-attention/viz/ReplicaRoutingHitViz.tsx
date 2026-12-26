@@ -8,17 +8,17 @@ import PagedSceneShell from "./PagedSceneShell";
 const REQUESTS = 10;
 
 const SCENES = [
-  { label: "복제본 1개", replicas: 1, summary: "request hit 9/10", note: "모든 요청이 같은 복제본으로 갑니다. 첫 요청만 miss하고 나머지 9개는 남아 있는 캐시를 hit합니다." },
-  { label: "복제본 2개 · 번갈아", replicas: 2, summary: "request hit 8/10", note: "홀수 번째는 1번, 짝수 번째는 2번 복제본으로 갑니다. 두 복제본이 각자 첫 요청에서 한 번씩 miss해 8/10입니다." },
-  { label: "복제본 8개 · 순환", replicas: 8, summary: "request hit 2/10", note: "앞의 8개 요청이 각 복제본의 첫 요청이라 모두 miss입니다. 9·10번째만 1·2번 복제본으로 돌아와 hit합니다. 동시에 들어온 요청이나 eviction이 있으면 이 숫자는 달라집니다." },
+  { label: "복제본 1개", replicas: 1, summary: "request hit 9/10", note: "모든 요청이 같은 복제본으로 간다. 첫 요청만 miss하고 나머지 9개는 남아 있는 캐시를 hit한다." },
+  { label: "복제본 2개 · 번갈아", replicas: 2, summary: "request hit 8/10", note: "홀수 번째는 1번, 짝수 번째는 2번 복제본으로 간다. 두 복제본이 각자 첫 요청에서 한 번씩 miss해 8/10이다." },
+  { label: "복제본 8개 · 순환", replicas: 8, summary: "request hit 2/10", note: "앞의 8개 요청은 각 복제본의 첫 요청이라 모두 miss다. 9·10번째만 1·2번 복제본으로 돌아와 hit한다. 동시에 들어온 요청이나 eviction이 있으면 이 숫자는 달라진다." },
 ] as const;
 
 export default function ReplicaRoutingHitViz() {
   return (
     <PagedSceneShell
       eyebrow="Replica와 cache locality"
-      title="같은 입력 10개도 복제본을 몇 개로 나눠 보내느냐에 따라 hit 수가 달라집니다"
-      description="가로는 요청이 도착한 순서, 세로는 복제본(같은 모델을 따로 띄운 사본)입니다. 칸마다 그 요청이 간 복제본에서 hit인지 miss인지 표시했습니다. 15절의 순차 처리 가정을 그대로 씁니다."
+      title="같은 입력 10개도 복제본을 몇 개로 나눠 보내느냐에 따라 hit 수가 다르다"
+      description="가로는 요청이 도착한 순서, 세로는 복제본(같은 모델을 따로 띄운 사본)이다. 칸마다 그 요청이 간 복제본에서 hit인지 miss인지 표시했다. 15절의 순차 처리 가정을 그대로 쓴다."
       ariaLabel="복제본 수 1, 2, 8개에서 10개 요청의 hit와 miss"
       scenes={SCENES}
       render={(active) => {

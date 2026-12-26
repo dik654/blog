@@ -13,11 +13,11 @@ const C = "#7c3aed";
 const CS = [1, 2, 3, 4] as const;
 
 const SCENES = [
-  { label: "위치마다 숫자 4개", step: 0, value: "16개 = 32byte", note: "8절의 첫 head가 남긴 기록입니다. 네 위치에 K 2개와 V 2개씩 있어 숫자 16개입니다." },
-  { label: "숫자 사이의 규칙", step: 1, value: "K=(0,c), V=(c,2c)", note: "강조한 칸을 위에서 아래로 읽으면 모두 1·2·3·4입니다. K의 첫 칸은 늘 0이고 V의 둘째 칸은 그 값의 2배입니다." },
-  { label: "c=3 하나로 되살리기", step: 2, value: "(0,3), (3,6)", note: "c에 K 쪽 열벡터 (0,1)을 곱하면 K가, V 쪽 열벡터 (1,2)를 곱하면 V가 나옵니다. 세 번째 위치의 네 숫자가 그대로 나옵니다." },
-  { label: "저장할 숫자 비교", step: 3, value: "32byte → 8byte", note: "위치마다 c 하나만 남기면 숫자 4개, 8byte입니다. 두 열벡터는 위치마다 저장하지 않고 모든 위치가 함께 씁니다." },
-  { label: "규칙 밖의 기록", step: 4, value: "K=(1,0)은 불가", note: "K의 첫 칸은 c×0이라 c가 얼마여도 0입니다. 첫 칸이 1인 기록은 이 변환으로 만들 수 없습니다. (가정)" },
+  { label: "위치마다 숫자 4개", step: 0, value: "16개 = 32byte", note: "8절의 첫 head가 남긴 기록이다. 네 위치에 K 2개와 V 2개씩 있으니 숫자가 16개다." },
+  { label: "숫자 사이의 규칙", step: 1, value: "K=(0,c), V=(c,2c)", note: "강조한 칸을 위에서 아래로 읽으면 모두 1·2·3·4다. K의 첫 칸은 늘 0이고 V의 둘째 칸은 그 값의 2배다." },
+  { label: "c=3 하나로 되살리기", step: 2, value: "(0,3), (3,6)", note: "c에 K 쪽 열벡터 (0,1)을 곱하면 K가, V 쪽 열벡터 (1,2)를 곱하면 V가 나와 세 번째 위치의 네 숫자가 그대로 되살아난다." },
+  { label: "저장할 숫자 비교", step: 3, value: "32byte → 8byte", note: "위치마다 c 하나만 남기면 숫자 4개, 8byte다. 두 열벡터는 위치마다 저장하지 않고 모든 위치가 함께 쓴다." },
+  { label: "규칙 밖의 기록", step: 4, value: "K=(1,0)은 불가", note: "K의 첫 칸은 c×0이라 c가 얼마든 0이다. 첫 칸이 1인 기록은 이 변환으로 만들 수 없다. (가정)" },
 ] as const;
 
 function Cell({ value, color, on, strong, reduced }: { value: number; color: string; on: boolean; strong: boolean; reduced: boolean }) {
@@ -43,9 +43,9 @@ export default function LatentStorageViz() {
   return (
     <VizFrame
       eyebrow="작은 공통 숫자"
-      title="네 숫자가 한 숫자에서 나온다면 저장할 칸이 줄어듭니다"
-      description="왼쪽 표는 네 위치의 K와 V입니다. 칸 하나가 숫자 하나이고 숫자마다 2byte입니다."
-      note="규칙이 맞도록 일부러 정한 작은 사례입니다(가정). 위치 회전용 기록은 아직 넣지 않았으며 20절에서 따로 셉니다."
+      title="네 숫자가 한 숫자에서 나온다면 저장할 칸이 줄어든다"
+      description="왼쪽 표는 네 위치의 K와 V다. 칸 하나가 숫자 하나이고 숫자마다 2byte다."
+      note="규칙이 맞도록 일부러 정한 작은 사례다(가정). 위치 회전용 기록은 아직 넣지 않았고 20절에서 따로 센다."
     >
       <div
         id={scenes.playbackId}
@@ -118,7 +118,7 @@ export default function LatentStorageViz() {
                 <>
                   <p>c × (0, 1) = (<strong>0</strong>, c)</p>
                   <p>원하는 K = (<strong>1</strong>, 0)</p>
-                  <p className="font-sans text-xs text-muted-foreground">첫 칸이 맞지 않아 어떤 c도 답이 아닙니다</p>
+                  <p className="font-sans text-xs text-muted-foreground">첫 칸이 맞지 않으니 어떤 c도 답이 아니다</p>
                 </>
               ) : null}
             </div>

@@ -28,17 +28,17 @@ const GAP_BASE = 176;
 const GAP_SCALE = 3.4;
 
 const SCENES = [
-  { label: "첫 출력까지", summary: "10 + 30 + 5 = 45ms", note: "대기 10ms, 입력 처리 30ms, 접수·전달 5ms는 서로 겹치지 않게 센 몫입니다. 합계 45ms가 A의 첫 출력 시각(TTFT)입니다. 막대의 순서는 실제로 일어난 순서를 뜻하지 않습니다. (가정)" },
-  { label: "나머지 두 출력", summary: "45 + 8 + 12 = 65ms", note: "첫 출력 뒤 간격이 8ms, 12ms이면 두 번째 출력은 53ms, 세 번째이자 마지막 출력은 65ms에 도착합니다. (가정)" },
-  { label: "평균 간격", summary: "(65 − 45) ÷ 2 = 10ms", note: "TPOT는 첫 출력 뒤 20ms를 간격 2개로 나눈 10ms입니다. 평균선 10ms는 실제 8ms와 12ms의 차이를 가리며, 두 번째 간격은 평균보다 깁니다." },
+  { label: "첫 출력까지", summary: "10 + 30 + 5 = 45ms", note: "대기 10ms, 입력 처리 30ms, 접수·전달 5ms는 서로 겹치지 않게 센 몫이다. 합친 45ms가 A의 첫 출력 시각(TTFT)인데, 막대의 순서가 실제로 일어난 순서를 뜻하지는 않는다. (가정)" },
+  { label: "나머지 두 출력", summary: "45 + 8 + 12 = 65ms", note: "첫 출력 뒤 간격이 8ms, 12ms이면 두 번째 출력은 53ms에, 세 번째이자 마지막 출력은 65ms에 도착한다. (가정)" },
+  { label: "평균 간격", summary: "(65 − 45) ÷ 2 = 10ms", note: "TPOT는 첫 출력 뒤 20ms를 간격 2개로 나눈 10ms다. 평균선 10ms는 실제 8ms와 12ms의 차이를 가려서, 두 번째 간격이 평균보다 길다는 것이 드러나지 않는다." },
 ] as const;
 
 export default function LatencyTimelineViz() {
   return (
     <SceneShell
       eyebrow="A의 지연 분해"
-      title="첫 출력 45ms와 마지막 출력 65ms를 나눠 읽습니다"
-      description="가로축은 A가 요청을 보낸 뒤의 ms입니다. 위 막대는 첫 출력 전 45ms의 몫, 가운데 점은 출력 3개의 도착 시각, 아래 막대는 출력 사이 간격입니다. 모든 값은 본문의 가정입니다."
+      title="첫 출력 45ms와 마지막 출력 65ms 나눠 읽기"
+      description="가로축은 A가 요청을 보낸 뒤 흐른 ms다. 위 막대는 첫 출력 전 45ms의 몫이고 가운데 점은 출력 3개의 도착 시각, 아래 막대는 출력 사이 간격이다. 모든 값은 본문의 가정이다."
       ariaLabel="A의 TTFT 45ms 분해, 출력 도착 시각 45·53·65ms, 평균 간격 10ms와 실제 8·12ms 비교"
       scenes={SCENES}
       render={(active) => {

@@ -50,9 +50,9 @@ const SUBJECTS: readonly Chain[] = [
 ];
 
 const SCENES = [
-  { label: "앞 키가 뒤 키로 들어감", summary: "R2: 첫 block만 같은 키", note: "첫 block은 R1과 재료가 같아 키 A가 나옵니다. 둘째 block은 앞 키가 A로 같아도 token이 달라 다른 키가 됩니다. 그래서 R2는 4를 hit합니다." },
-  { label: "같은 네 자리, 다른 문맥", summary: "5,6,7,8이 같아도 B ≠ E", note: "3절의 [0,2,3,4,5,6,7,8]을 넣으면 둘째 block의 네 자리는 R1과 똑같습니다. 앞 키가 A가 아니라 D이므로 같은 키가 아닙니다." },
-  { label: "추가 조건이 섞이면", summary: "번호가 같아도 다른 키", note: "extra_keys도 함께 hash합니다. LoRA·멀티모달·salt 같은 값이 실제로 어떻게 들어가는지는 호출 경로에서 확인해야 하므로 이 줄은 키가 갈리는 경우만 가정해 보였습니다." },
+  { label: "앞 키가 뒤 키로 들어감", summary: "R2: 첫 block만 같은 키", note: "첫 block은 R1과 재료가 같아 키 A가 나온다. 둘째 block은 앞 키가 A로 같아도 token이 달라 다른 키가 되므로, R2는 4를 hit한다." },
+  { label: "같은 네 자리, 다른 문맥", summary: "5,6,7,8이 같아도 B ≠ E", note: "3절의 [0,2,3,4,5,6,7,8]을 넣으면 둘째 block의 네 자리는 R1과 똑같다. 그래도 앞 키가 A가 아니라 D라서 같은 키가 아니다." },
+  { label: "추가 조건이 섞이면", summary: "번호가 같아도 다른 키", note: "extra_keys도 함께 hash한다. LoRA·멀티모달·salt 같은 값이 실제로 어떻게 들어가는지는 호출 경로에서 확인해야 하므로, 이 줄은 키가 갈리는 경우만 가정해 보였다." },
 ];
 
 const KEY_CLASS = {
@@ -89,8 +89,8 @@ export default function HashChainViz() {
   return (
     <SceneShell
       eyebrow="(가정) B=4의 block 키"
-      title="block 키에는 앞 block의 키가 들어갑니다"
-      description="왼쪽이 첫 block, 오른쪽이 둘째 block이며 윗줄 R1과 비교합니다. 키는 재료가 같으면 같게 나오는 hash 값이고 A·B·C는 설명용 기호입니다."
+      title="block 키에는 앞 block의 키가 들어간다"
+      description="왼쪽이 첫 block, 오른쪽이 둘째 block이며 윗줄 R1과 비교한다. 키는 재료가 같으면 같게 나오는 hash 값이고 A·B·C는 설명용 기호다."
       ariaLabel="앞 block의 키와 현재 token으로 block 키를 만드는 사슬"
       scenes={SCENES}
       render={(index) => (

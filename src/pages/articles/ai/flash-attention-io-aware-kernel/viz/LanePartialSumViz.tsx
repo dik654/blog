@@ -24,7 +24,7 @@ const SCENES: readonly LaneScene[] = [
     shown: ["0.135335", "1", "0", "0"],
     terms: ["점수 1", "점수 3", "항 없음", "항 없음"],
     total: "아직 합치지 않음",
-    note: "lane은 한 행을 나눠 맡은 실행 스레드 하나의 몫입니다. (가정) 첫 조각의 점수 1은 lane 0, 점수 3은 lane 1이 맡고 나머지 두 lane에는 항이 없습니다. 최대값 3은 네 lane 사이에서 합쳐 정합니다.",
+    note: "lane은 한 행을 나눠 맡은 실행 스레드 하나의 몫이다. (가정) 첫 조각의 점수 1은 lane 0, 점수 3은 lane 1이 맡고 나머지 두 lane에는 항이 없다. 최대값 3은 네 lane 사이에서 합쳐 정한다.",
   },
   {
     label: "기준 3 → 5 · row_scale",
@@ -33,7 +33,7 @@ const SCENES: readonly LaneScene[] = [
     shown: ["0.018316", "0.135335", "0", "0"],
     terms: ["e⁻² × e⁻²", "1 × e⁻²", "0 × e⁻²", "0 × e⁻²"],
     total: "아직 합치지 않음",
-    note: "row_max_prev 3과 row_max_cur 5의 차이로 row_scale = e⁻²를 만듭니다. row_sum[r] × row_scale[r]은 행 전체 합이 아니라 lane마다 따로 쥔 부분합에 곱해집니다.",
+    note: "row_max_prev 3과 row_max_cur 5의 차이에서 row_scale = e⁻²가 나온다. row_sum[r] × row_scale[r]에서 곱해지는 것은 행 전체 합이 아니라 lane마다 따로 쥔 부분합이다.",
   },
   {
     label: "조각 2 더하기",
@@ -42,7 +42,7 @@ const SCENES: readonly LaneScene[] = [
     shown: ["0.068103", "1.135335", "0", "0"],
     terms: ["+ 점수 2 → e⁻³", "+ 점수 5 → 1", "항 없음", "항 없음"],
     total: "아직 합치지 않음",
-    note: "lane 1의 1.135335는 첫 조각의 ℓ와 숫자가 같지만, 여기서는 lane 하나의 부분합입니다. 이 칸 하나를 행 전체 ℓ로 읽으면 lane 0의 0.068103을 빠뜨립니다.",
+    note: "lane 1의 1.135335는 첫 조각의 ℓ와 숫자가 같아도 여기서는 lane 하나의 부분합이다. 이 칸 하나를 행 전체 ℓ로 읽으면 lane 0의 0.068103이 빠진다.",
   },
   {
     label: "finalize · width=4 합산",
@@ -51,7 +51,7 @@ const SCENES: readonly LaneScene[] = [
     shown: ["0.068103", "1.135335", "0", "0"],
     terms: ["", "", "", ""],
     total: "0.068103 + 1.135335 = 1.203438",
-    note: "마무리 함수 finalize가 width=4로 네 lane의 값을 합쳐야 행 전체 지수합 1.203438이 됩니다. 추가 가중치와 별도 배율이 없는 이번 조건에서 반환값은 그 역수 약 0.830953입니다. 이후 row_sum 칸은 로그 지수합으로 덮어씁니다.",
+    note: "행 전체 지수합 1.203438은 마무리 함수 finalize가 width=4로 네 lane의 값을 합쳐야 나온다. 추가 가중치와 별도 배율이 없는 이번 조건의 반환값은 그 역수인 약 0.830953이고, 이후 row_sum 칸은 로그 지수합으로 덮어쓴다.",
   },
 ];
 
@@ -69,9 +69,9 @@ export default function LanePartialSumViz() {
   return (
     <SceneShell
       eyebrow="lane별 부분합"
-      title="row_sum 한 칸은 행 전체가 아니라 lane 하나의 몫입니다"
-      description="막대 하나가 lane 하나의 row_sum입니다. 점수 [1, 3, 2, 5]와 기준 3→5를 그대로 쓰며, 항을 lane에 나눈 방식은 산술 확인용 가정입니다."
-      note="부분합의 논리적 배정이며 실제 GPU 배치를 실행한 결과가 아닙니다."
+      title="row_sum 한 칸은 행 전체가 아닌 lane 하나의 몫"
+      description="막대 하나가 lane 하나의 row_sum이다. 점수 [1, 3, 2, 5]와 기준 3→5를 그대로 쓰며, 항을 lane에 나눈 방식은 산술 확인용 가정이다."
+      note="부분합을 논리적으로 배정한 것이며 실제 GPU 배치를 실행한 결과가 아니다."
       ariaLabel="네 lane의 row_sum 부분합이 기준 이동과 둘째 조각을 거쳐 finalize에서 합쳐지는 과정"
       scenes={SCENES}
       render={(active) => {

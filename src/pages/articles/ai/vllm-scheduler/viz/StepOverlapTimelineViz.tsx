@@ -29,10 +29,10 @@ function overlapped(sched: number, gpu: number) {
 }
 
 const SCENES = [
-  { label: "직렬 · 5 + 20", summary: "주기 25ms · GPU 80%", lanes: serial(5, 20), period: 25, start: 0, note: "선택이 끝나야 계산을 시작하므로 두 시간이 더해집니다. 25ms마다 GPU가 5ms 쉬어 20/25=80%만 일합니다. 칸 안 숫자는 몇 번째 실행인지입니다. (가정)" },
-  { label: "겹침 · max(5, 20)", summary: "주기 20ms · 이상적", lanes: overlapped(5, 20), period: 20, start: 5, note: "다음 실행의 선택을 이번 GPU 계산과 겹치면 긴 쪽 20ms가 주기입니다. CPU 5ms는 사라지지 않고 GPU 뒤에 숨을 뿐입니다. 결과 의존성·전달·동기화 비용이 없는 이상적 정상 상태이며 측정값이 아닙니다." },
-  { label: "직렬 · GPU 8ms", summary: "주기 13ms · GPU ≈61.5%", lanes: serial(5, 8), period: 13, start: 0, note: "GPU 계산이 8ms로 줄면 직렬 주기는 13ms이고 GPU가 일한 비율은 8/13≈61.5%로 떨어집니다. 같은 CPU 5ms가 주기에서 차지하는 몫이 커졌습니다." },
-  { label: "겹침 · GPU 8ms", summary: "주기 max(5, 8) = 8ms", lanes: overlapped(5, 8), period: 8, start: 5, note: "겹치면 주기는 여전히 긴 쪽인 8ms입니다. CPU 칸 사이의 여유가 3ms로 줄었습니다. CPU 시간이 GPU 시간을 넘으면 겹친 주기도 CPU 시간이 정합니다." },
+  { label: "직렬 · 5 + 20", summary: "주기 25ms · GPU 80%", lanes: serial(5, 20), period: 25, start: 0, note: "선택이 끝나야 계산을 시작하니 두 시간이 더해진다. 25ms마다 GPU가 5ms를 쉬어 20/25=80%만 일한다. 칸 안 숫자는 몇 번째 실행인지를 나타낸다. (가정)" },
+  { label: "겹침 · max(5, 20)", summary: "주기 20ms · 이상적", lanes: overlapped(5, 20), period: 20, start: 5, note: "다음 실행의 선택을 이번 GPU 계산과 겹치면 긴 쪽 20ms가 주기가 된다. CPU 5ms는 사라진 것이 아니라 GPU 뒤에 숨었을 뿐이다. 결과 의존성·전달·동기화 비용이 없는 이상적 정상 상태를 그린 것이고 측정값은 아니다." },
+  { label: "직렬 · GPU 8ms", summary: "주기 13ms · GPU ≈61.5%", lanes: serial(5, 8), period: 13, start: 0, note: "GPU 계산이 8ms로 줄면 직렬 주기는 13ms, GPU가 일한 비율은 8/13≈61.5%로 떨어진다. 같은 CPU 5ms가 주기에서 차지하는 몫이 그만큼 커졌다." },
+  { label: "겹침 · GPU 8ms", summary: "주기 max(5, 8) = 8ms", lanes: overlapped(5, 8), period: 8, start: 5, note: "겹쳐도 주기는 긴 쪽인 8ms이고 CPU 칸 사이의 여유는 3ms로 줄었다. CPU 시간이 GPU 시간을 넘어서면 겹친 주기마저 CPU 시간이 정한다." },
 ] as const;
 
 const LANES = [
@@ -46,8 +46,8 @@ export default function StepOverlapTimelineViz() {
   return (
     <SceneShell
       eyebrow="Scheduling overhead"
-      title="직렬이면 두 시간이 더해지고, 겹치면 긴 쪽만 주기에 남습니다"
-      description="가로축이 시간(ms)입니다. 위 줄은 CPU의 선택·준비, 아래 줄은 GPU 계산이며 칸 안 숫자는 실행 번호입니다. 5ms·20ms·8ms는 본문의 가정입니다."
+      title="직렬이면 두 시간이 더해지고, 겹치면 긴 쪽만 주기에 남는다"
+      description="가로축은 시간(ms)이다. 위 줄은 CPU의 선택·준비, 아래 줄은 GPU 계산이고 칸 안 숫자는 실행 번호다. 5ms·20ms·8ms는 본문의 가정이다."
       ariaLabel="CPU 선택과 GPU 계산을 직렬로 두거나 겹칠 때의 실행 주기"
       scenes={SCENES}
       render={(active) => {

@@ -18,7 +18,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "한 장에 그대로",
     summary: "51.75 > 48 → 3.75 GiB 초과",
-    note: "BF16 weight만으로 48 GiB 카드 한 장을 3.75 GiB 넘습니다. KV cache를 더하기 전부터 상주가 불가능합니다.",
+    note: "BF16 weight만으로 48 GiB 카드 한 장을 3.75 GiB 넘는다. KV cache를 더하기 전부터 올려 둘 수 없다.",
     bars: [
       { label: "GPU 0", parts: [{ value: CARD, color: "#64748b", text: "들어간 48" }, { value: WEIGHT - CARD, color: "#dc2626", text: "초과 3.75" }], cap: CARD, capText: "한도 48 GiB" },
     ],
@@ -26,7 +26,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "2-way · tensor parallel",
     summary: "51.75 ÷ 2 ≈ 25.9 GiB / 장",
-    note: "Weight를 두 장에 나누면 장당 약 25.9 GiB라 각 카드에 여유가 생깁니다. 대신 layer마다 attention 뒤와 MLP 뒤에 all-reduce 통신이 두 번 더해집니다.",
+    note: "weight를 두 장에 나누면 장당 약 25.9 GiB라 카드마다 여유가 생긴다. 대신 layer마다 attention 뒤와 MLP 뒤에 all-reduce 통신이 두 번 더 붙는다.",
     bars: [
       { label: "GPU 0", parts: [{ value: WEIGHT / 2, color: "#2563eb", text: "25.9" }], cap: CARD, capText: "한도 48 GiB" },
       { label: "GPU 1", parts: [{ value: WEIGHT / 2, color: "#2563eb", text: "25.9" }], cap: CARD, capText: "한도 48 GiB" },
@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Offloading · host로 내림",
     summary: "51.75 − 44 = 7.75 GiB (약 15%)",
-    note: "본문 조건처럼 48 GiB 중 44 GiB만 안전하게 쓴다면 7.75 GiB를 host RAM에 둬야 나머지가 들어갑니다. Host에 둔 몫은 decode마다 PCIe로 다시 옮겨야 해서 대역폭이 부족하면 step 시간이 늘 수 있습니다.",
+    note: "본문 조건처럼 48 GiB 중 44 GiB만 안전하게 쓴다면 7.75 GiB를 host RAM에 둬야 나머지가 들어간다. host에 둔 몫은 decode마다 PCIe로 다시 옮겨야 해서, 대역폭이 모자라면 step 시간이 늘 수 있다.",
     bars: [
       { label: "GPU 0", parts: [{ value: SAFE, color: "#2563eb", text: "44" }], cap: SAFE, capText: "본문 조건의 안전 한도 44 GiB" },
       { label: "Host RAM", parts: [{ value: WEIGHT - SAFE, color: "#d97706", text: "7.75" }], cap: null, capText: "decode마다 PCIe로 GPU에 전송" },
@@ -44,7 +44,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Unified / large memory",
     summary: "파티션 없이 51.75 GiB 전체",
-    note: "GPU와 host가 처음부터 큰 주소 공간을 공유하면 weight를 나누지 않고 담을 수 있습니다. 본문은 그 용량을 ‘수백 GiB급’이라고만 하므로 칸 크기는 그리지 않았습니다. 대역폭이 discrete GPU보다 낮은 경우가 많아 따로 확인합니다.",
+    note: "GPU와 host가 처음부터 큰 주소 공간을 함께 쓰면 weight를 나누지 않고 담을 수 있다. 본문이 그 용량을 ‘수백 GiB급’이라고만 해서 칸 크기는 그리지 않았다. 대역폭이 discrete GPU보다 낮은 경우가 많아 따로 확인한다.",
     bars: [{ label: "공유 메모리", parts: [{ value: WEIGHT, color: "#2563eb", text: "51.75" }], cap: null, capText: "담는 공간은 수백 GiB급이라 이 축척으로 그리지 않음" }],
     unified: true,
   },
@@ -56,8 +56,8 @@ export default function OverflowSplitViz() {
   return (
     <VramSceneShell
       eyebrow="Known floor 초과"
-      title="한 장에 넘치는 51.75 GiB를 나누거나 내리거나 더 큰 공간에 담습니다"
-      description="막대는 BF16 weight 51.75 GiB를 같은 축척으로 그렸고, 세로 점선은 각 장치에서 쓸 수 있는 한도입니다. KV cache와 workspace는 넣지 않았습니다."
+      title="한 장을 넘는 51.75 GiB를 나누거나 내리거나 더 큰 공간에 담는다"
+      description="막대는 BF16 weight 51.75 GiB를 같은 축척으로 그렸고 세로 점선은 장치마다 쓸 수 있는 한도다. KV cache와 workspace는 넣지 않았다."
       ariaLabel="BF16 51.75 GiB weight를 한 장, 두 장, host offload, unified memory에 배치한 비교"
       scenes={SCENES}
       render={(active) => {

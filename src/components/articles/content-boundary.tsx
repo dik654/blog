@@ -34,11 +34,11 @@ export default function ContentBoundary({
         className="my-0"
         label="이 글의 범위 펼쳐 보기"
         title={displayTitle}
-        preview="이 글에서 설명하는 내용과 이어 읽을 글, 근거로 확인한 자료를 살펴봅니다."
+        preview="이 글에서 설명하는 내용과 이어 읽을 글, 근거로 확인한 자료를 살펴본다."
       >
         <p>
-          본문에서 설명하는 내용은 아래와 같습니다. 더 깊은 계산이나 다음 단계는
-          연결된 글에서 이어집니다.
+          본문에서 설명하는 내용은 아래와 같다. 더 깊은 계산이나 다음 단계는
+          연결된 글에서 이어진다.
         </p>
 
         <section>

@@ -42381,30 +42381,30 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/kv-cache-fundamentals": {
     entryLevel: true,
     entryNote:
-      "한 층의 3→4위치에서 저장 48→64byte와 현재 Q16byte를 구분한 뒤 실제 코드와 모델 설정에 같은 계산을 적용합니다.",
+      "한 층의 3→4위치에서 저장 48→64byte와 현재 Q 16byte를 구분한 다음, 실제 코드와 모델 설정에 같은 계산을 적용한다.",
     coreIdea:
-      "현재 Q는 이번 조회에 쓰고 과거 K/V는 다음 실행에도 남깁니다. 작은 배열의 추가·조회 과정을 실제 cache.update와 repeat_kv에 연결한 뒤 head 공유·층별 모양·latent 표현·보존 길이로 저장량을 셉니다. 저장량과 전체 실행 시간의 절감은 따로 판단합니다.",
+      "현재 Q는 이번 조회에 쓰고 과거 K/V는 다음 실행에도 남긴다. 작은 배열에 추가하고 조회하는 과정을 실제 cache.update와 repeat_kv에 연결한 뒤 head 공유·층별 모양·latent 표현·보존 길이로 저장량을 센다. 저장량 절감과 전체 실행 시간 절감은 따로 판단한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "kv-cache-decode-state",
-        role: "왜 과거 K/V는 보존하고 현재 Q는 다음 step에 남기지 않는지 설명합니다.",
+        role: "과거 K/V는 보존하면서 현재 Q는 다음 step에 남기지 않는 까닭을 설명한다.",
       },
       {
         id: "grouped-query-kv-sharing",
-        role: "MHA·GQA·MQA에서 Q head와 실제 cache에 남는 KV head의 수를 구분합니다.",
+        role: "MHA·GQA·MQA에서 Q head 수와 cache에 실제로 남는 KV head 수를 구분한다.",
       },
       {
         id: "per-token-kv-byte",
-        role: "Layer·KV head·head dimension·K/V tensor·dtype에서 token당 cache byte를 계산합니다.",
+        role: "Layer·KV head·head dimension·K/V tensor·dtype으로 token당 cache byte를 계산한다.",
       },
       {
         id: "kv-cache-representation-design-axis",
-        role: "GQA 의 head 공유와 MLA 의 latent 압축을 같은 설계 축의 두 지점으로 놓습니다.",
+        role: "GQA의 head 공유와 MLA의 latent 압축을 같은 설계 축의 두 지점으로 놓는다.",
       },
       {
         id: "kv-cache-capacity-vs-bandwidth-saving",
-        role: "저장 byte 절감이 언제 읽기 byte·step 시간 절감으로 그대로 이어지고 언제 아닌지 구분합니다.",
+        role: "저장 byte 절감이 언제 읽기 byte·step 시간 절감으로 그대로 이어지고 언제 그렇지 않은지 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -42412,71 +42412,71 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kv-cache-decode-state",
         sectionId: "kv-shape",
         intuition:
-          "다음 위치를 위한 기록과 이번에만 쓰는 질문의 수명이 다릅니다.",
+          "다음 위치를 위한 기록과 이번에만 쓰는 질문은 수명이 다르다.",
         workedExample:
-          "한 층의 과거3위치48byte에 새K/V16byte를 붙여64byte로 만듭니다. 현재Q16byte는 다음용KV에 남기지 않습니다.",
+          "한 층의 과거 3위치 48byte에 새 K/V 16byte를 붙여 64byte로 만든다. 현재 Q 16byte는 다음용 KV에 남기지 않는다.",
         boundary:
-          "같은 모델·앞부분·위치 조건의 causal 실행이며 입력 원문이나 모델 가중치 자체를 저장하는 뜻이 아닙니다.",
+          "같은 모델·앞부분·위치 조건의 causal 실행을 전제하며, 입력 원문이나 모델 가중치 자체를 저장한다는 뜻은 아니다.",
       },
       {
         id: "grouped-query-kv-sharing",
         sectionId: "kv-shape-sharing",
-        intuition: "여러 조회 관점이 동일한 기록 묶음을 나눠 읽습니다.",
+        intuition: "여러 조회 관점이 같은 기록 묶음을 나눠 읽는다.",
         workedExample:
-          "Q4·폭2·3위치·숫자2byte에서 KV4/2/1head는 MHA96/GQA48/MQA24byte이며 실제 계산용 head 순서는0,0,1,1입니다.",
+          "Q 4·폭 2·3위치·숫자 2byte에서 KV head 4/2/1개면 MHA 96/GQA 48/MQA 24byte이고, 실제 계산용 head 순서는 0,0,1,1이다.",
         boundary:
-          "계산용 펼침과 cache 저장을 구분하며 reshape는 복사할 수 있습니다. 공유가 품질 동등성을 보장하지 않습니다.",
+          "계산용 펼침과 cache 저장은 구분하며 reshape는 복사할 수 있다. 공유가 품질 동등성을 보장하지는 않는다.",
       },
       {
         id: "per-token-kv-byte",
         sectionId: "kv-shape-formula",
         intuition:
-          "한 층의 기록 숫자를 세고 원소byte를 곱한 뒤 층별로 더합니다.",
+          "한 층의 기록 숫자를 세고 원소 byte를 곱한 뒤 층별로 더한다.",
         workedExample:
-          "사례는 한 층·KV2·폭2·K/V2·2byte=16byte/위치입니다. Llama3 8B의32층·KV8·폭128·BF16은128KiB입니다.",
+          "사례는 한 층·KV 2·폭 2·K/V 2·2byte=16byte/위치다. Llama3 8B의 32층·KV 8·폭 128·BF16은 128KiB다.",
         boundary:
-          "층별 폭·window·병렬 분할·head 복제·block 빈칸·scale과 실제 최종 K/V 배열을 확인해야 합니다.",
+          "층별 폭·window·병렬 분할·head 복제·block 빈칸·scale과 실제 최종 K/V 배열까지 확인해야 한다.",
       },
       {
         id: "kv-cache-representation-design-axis",
         sectionId: "cache-representation-design",
         intuition:
-          "기록 묶음 수를 줄이거나 그 기록을 만드는 작은 공통 표현을 저장할 수 있습니다.",
+          "기록 묶음 수를 줄이거나, 그 기록을 만들어 내는 작은 공통 표현을 저장할 수 있다.",
         workedExample:
-          "K=(0,c),V=(c,2c)를 c1~4로 나타내면 변환query0으로 균등비율을 얻고 latent평균2.5에 V변환을 적용해(2.5,5)를 얻습니다.",
+          "K=(0,c), V=(c,2c)를 c 1~4로 나타내면 변환 query가 0이라 균등 비율이 나오고, latent 평균 2.5에 V 변환을 적용해 (2.5,5)를 얻는다.",
         boundary:
-          "MLA의 선형 변환은 query/output에 흡수할 수 있으므로 매번 전체K/V복원을 요구하지 않습니다. 위치key 추가저장·실제kernel 비용은 별도입니다.",
+          "MLA의 선형 변환은 query/output에 흡수할 수 있어 매번 전체 K/V를 복원할 필요는 없다. 위치 key의 추가 저장과 실제 kernel 비용은 별도다.",
       },
       {
         id: "kv-cache-capacity-vs-bandwidth-saving",
         sectionId: "capacity-bandwidth",
         intuition:
-          "고정 공간에 담는 양과 실행에서 옮기는 전체byte를 따로 셉니다.",
+          "고정된 공간에 담는 양과 실행에서 옮기는 전체 byte는 따로 센다.",
         workedExample:
-          "가중치100MB와KV100MB에서 KV만25MB로 줄이면 총전송200→125MB, 비율0.625입니다. KV만의0.25와 다릅니다.",
+          "가중치 100MB와 KV 100MB에서 KV만 25MB로 줄이면 총전송은 200→125MB, 비율은 0.625다. KV만 따진 0.25와는 다르다.",
         boundary:
-          "같은 유효대역폭과 전송지배를 가정해도 전체시간비는0.625이며 계산·통신·batch·kernel이 바뀌면 측정해야 합니다.",
+          "같은 유효 대역폭과 전송 지배를 가정해도 전체 시간 비는 0.625이며, 계산·통신·batch·kernel이 바뀌면 다시 측정해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 저장 수명",
-        relation: "현재 Q와 다음에도 남기는 KV를 구분합니다.",
+        relation: "현재 Q와 다음에도 남기는 KV를 구분한다.",
         concepts: ["kv-cache-decode-state"],
       },
       {
         label: "02 기록 모양",
-        relation: "공유 head와 실제 층별 모양에서 byte를 셉니다.",
+        relation: "공유 head와 실제 층별 모양에서 byte를 센다.",
         concepts: ["grouped-query-kv-sharing", "per-token-kv-byte"],
       },
       {
         label: "03 저장 표현",
-        relation: "latent의 선형 변환과 위치 경로를 구분합니다.",
+        relation: "latent의 선형 변환과 위치 경로를 구분한다.",
         concepts: ["kv-cache-representation-design-axis"],
       },
       {
         label: "04 비용 구분",
-        relation: "저장량·총전송량·실행 시간을 따로 봅니다.",
+        relation: "저장량·총전송량·실행 시간을 따로 본다.",
         concepts: ["kv-cache-capacity-vs-bandwidth-saving"],
       },
     ],
@@ -42484,12 +42484,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 층에서 과거3위치·KV head2개·폭2·원소2byte의 K와V를 보존합니다. 한 위치를 더 처리하면 cache는 어떻게 늘까요?",
+          "한 층에서 과거 3위치·KV head 2개·폭 2·원소 2byte의 K와 V를 보존한다. 한 위치를 더 처리하면 cache는 어떻게 늘까?",
         answerChecklist: [
           "3×2×2×2×2=48byte",
-          "4위치는64byte",
-          "추가16byte",
-          "현재Q는4head×폭2×2byte=16byte이며 다음용cache에 남기지 않음",
+          "4위치는 64byte",
+          "추가 16byte",
+          "현재 Q는 4head×폭 2×2byte=16byte이며 다음용 cache에 남기지 않는다",
         ],
         sectionId: "request-trace",
         requiredConcepts: ["kv-cache-decode-state", "per-token-kv-byte"],
@@ -42497,13 +42497,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재Q와 과거K·V는 각각 어떤 역할이며, 토큰 원문이나 모델 가중치와 같은 것인가요?",
+          "현재 Q와 과거 K·V는 각각 어떤 역할이며, 토큰 원문이나 모델 가중치와 같은 것일까?",
         answerChecklist: [
-          "Q는현재조회",
-          "K는관련성비교",
-          "V는비율에따라합칠내용",
-          "모두층별계산벡터",
-          "모델가중치나토큰ID와다름",
+          "Q는 현재 조회",
+          "K는 관련성 비교",
+          "V는 비율에 따라 합칠 내용",
+          "모두 층별 계산 벡터",
+          "모델 가중치나 토큰 ID와 다름",
         ],
         sectionId: "kv-shape",
         requiredConcepts: ["kv-cache-decode-state"],
@@ -42511,13 +42511,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은3위치·4Qhead·폭2·2byte에서 KV head를4개·2개·1개로 바꾸면 K와V의 합계는 얼마인가요?",
+          "같은 3위치·Q head 4개·폭 2·2byte에서 KV head를 4개·2개·1개로 바꾸면 K와 V의 합계는 얼마일까?",
         answerChecklist: [
           "MHA96byte",
           "GQA48byte",
           "MQA24byte",
-          "Q4개는유지",
-          "head공유가품질동일을보장하지않음",
+          "Q 4개는 유지",
+          "head 공유가 품질 동일을 보장하지 않는다",
         ],
         sectionId: "kv-shape-sharing",
         requiredConcepts: ["grouped-query-kv-sharing"],
@@ -42525,12 +42525,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정 repeat_kv에 shape(1,2,4,2)와n_rep=2를 넣으면 어떤 head 순서와 shape가 나오며 원래cache도4head가 되나요?",
+          "고정한 repeat_kv에 shape (1,2,4,2)와 n_rep=2를 넣으면 어떤 head 순서와 shape가 나오며, 원래 cache도 4head가 될까?",
         answerChecklist: [
           "(1,4,4,2)",
-          "head순서0,0,1,1",
-          "계산용확장과원래cache분리",
-          "reshape가항상무복사라는보장없음",
+          "head 순서 0,0,1,1",
+          "계산용 확장과 원래 cache의 분리",
+          "reshape가 항상 복사 없이 된다는 보장은 없다",
         ],
         sectionId: "source-repeat-kv",
         requiredConcepts: ["grouped-query-kv-sharing", "kv-cache-decode-state"],
@@ -42538,12 +42538,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "32층·KV head8개·폭128·BF16이면 토큰당KV는 얼마이며 KV head32개를 가정하면 어떻게 달라지나요?",
+          "32층·KV head 8개·폭 128·BF16이면 토큰당 KV는 얼마이며, KV head 32개를 가정하면 어떻게 달라질까?",
         answerChecklist: [
           "32×8×128×2×2=131072byte=128KiB",
-          "32KVhead면512KiB",
+          "KV head 32개면 512KiB",
           "4배",
-          "실제단말rank할당은병렬분할과복제확인",
+          "실제 rank 할당은 병렬 분할과 복제를 확인해야 한다",
         ],
         sectionId: "kv-shape-formula",
         requiredConcepts: ["per-token-kv-byte"],
@@ -42551,13 +42551,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은BF16가정에서 Qwen의16attention층·KV4·폭256과 Muse의52층·KV2·폭128을 비교할 때 포함하지 않은 상태는 무엇인가요?",
+          "같은 BF16 가정에서 Qwen의 attention 16층·KV 4·폭 256과 Muse의 52층·KV 2·폭 128을 비교할 때 빠진 상태는 무엇일까?",
         answerChecklist: [
           "Qwen64KiB",
           "Muse52KiB",
           "52/64=.8125",
-          "Qwen48recurrent층의고정상태별도",
-          "localwindow실제회수와runtimepadding별도",
+          "Qwen의 recurrent 48층 고정 상태는 별도다",
+          "local window의 실제 회수와 runtime padding은 별도다",
         ],
         sectionId: "model-configs",
         requiredConcepts: ["per-token-kv-byte"],
@@ -42565,13 +42565,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재q=(1,0), 네K가(0,1)부터(0,4), 네V가(1,2)부터(4,8)이면 점수와 읽은 결과는 무엇인가요?",
+          "현재 q=(1,0)이고 네 K가 (0,1)부터 (0,4), 네 V가 (1,2)부터 (4,8)이면 점수와 읽은 결과는 무엇일까?",
         answerChecklist: [
-          "모든내적0",
-          "scaledscore도0",
-          "softmax각1/4",
-          "출력(2.5,5)",
-          "새K/V를포함한4위치",
+          "내적은 모두 0",
+          "scaled score도 0",
+          "softmax는 각각 1/4",
+          "출력은 (2.5,5)",
+          "새 K/V를 포함한 4위치",
         ],
         sectionId: "attention-read",
         requiredConcepts: ["kv-cache-decode-state"],
@@ -42579,13 +42579,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은K=(0,c)와V=(c,2c)를latent c로 저장한다면 q=(1,0)의 조회 때 모든K/V를 매번 복원해야 하나요?",
+          "같은 K=(0,c)와 V=(c,2c)를 latent c로 저장한다면 q=(1,0)을 조회할 때 모든 K/V를 매번 복원해야 할까?",
         answerChecklist: [
           "qᵀWUKc=(WUKᵀq)ᵀc",
-          "변환query0",
+          "변환 query는 0",
           "weightedlatent2.5",
-          "출력WUV2.5=(2.5,5)",
-          "RoPE경로는별도저장·조건필요",
+          "출력은 WUV 2.5=(2.5,5)",
+          "RoPE 경로는 별도 저장과 조건이 필요하다",
         ],
         sectionId: "mla-vs-gqa",
         requiredConcepts: ["kv-cache-representation-design-axis"],
@@ -42593,13 +42593,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 실행이 weight100MB와KV100MB를 읽는다고 가정합니다. KV만25MB로 줄이면 총전송과시간도4분의1인가요?",
+          "한 실행이 weight 100MB와 KV 100MB를 읽는다고 가정한다. KV만 25MB로 줄이면 총전송과 시간도 4분의 1이 될까?",
         answerChecklist: [
-          "총200→125MB",
-          "비율.625",
-          "KV만.25",
-          "유효대역폭동일·전송지배가정에서도전체시간.625",
-          "계산·통신·kernel조건별도",
+          "총전송 200→125MB",
+          "비율 0.625",
+          "KV만 따지면 0.25",
+          "유효 대역폭이 같고 전송이 지배한다고 가정해도 전체 시간 비는 0.625",
+          "계산·통신·kernel 조건은 별도",
         ],
         sectionId: "capacity-bandwidth",
         requiredConcepts: ["kv-cache-capacity-vs-bandwidth-saving"],
@@ -42607,13 +42607,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "4096위치의Gemma비교에서50local층·KV16·폭256·window1024와10global층·KV4·폭512를 별도BF16 K/V로 보존하면 용량이 얼마인가요?",
+          "4096위치의 Gemma 비교에서 local 50층·KV 16·폭 256·window 1024와 global 10층·KV 4·폭 512를 별도 BF16 K/V로 보존하면 용량은 얼마일까?",
         answerChecklist: [
           "local800MiB",
           "global320MiB",
-          "합1120MiB",
-          "uniform60×16×256은3840MiBproxy",
-          "K=Vconfig만으로cache실물공유를단정하지않음",
+          "합 1120MiB",
+          "uniform 60×16×256은 3840MiB proxy",
+          "K=V config만으로 cache 실물 공유를 단정하지 않는다",
         ],
         sectionId: "kv-shape-runtime",
         requiredConcepts: [
@@ -42627,15 +42627,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Fast Transformer Decoding: One Write-Head is All You Need",
         href: "https://arxiv.org/html/1911.02150v1",
         problem:
-          "Autoregressive decoder inference에서 attention K/V를 매 step memory에서 읽는 bandwidth와 cache size가 batch throughput을 제한하는 문제",
+          "Autoregressive decoder inference에서 attention K/V를 매 step memory에서 읽는 bandwidth와 cache 크기가 batch throughput을 제한하는 문제",
         contribution:
-          "모든 query head가 단일 key/value head를 공유하는 MQA를 제안해 decode memory traffic을 줄이고 quality·speed를 평가",
+          "모든 query head가 key/value head 하나를 공유하는 MQA를 제안해 decode memory traffic을 줄이고 quality·speed를 평가",
         assumptions:
           "논문의 Transformer decoder·training tasks·hardware·batch와 autoregressive inference 설정",
         evidenceScope:
-          "§2.4의 과거 기록 연결과 §3의 K/V head 축 제거에 3위치·4Q·1KV 사례24byte를 대입합니다.",
+          "§2.4의 과거 기록 연결과 §3의 K/V head 축 제거에 3위치·4Q·1KV 사례 24byte를 대입한다.",
         notClaim:
-          "MQA가 모든 modern LLM·task·scale에서 MHA와 같은 품질이거나 최적 KV head 수가 1이라는 보편 결론은 아님",
+          "MQA가 모든 modern LLM·task·scale에서 MHA와 같은 품질이라거나 최적 KV head 수가 1이라는 보편 결론은 아니다",
         sectionId: "paper-mqa",
       },
       {
@@ -42647,41 +42647,41 @@ export const ARTICLE_LEARNING: Readonly<
         contribution:
           "여러 query head가 중간 개수의 KV head group을 공유하는 GQA와 MHA checkpoint uptraining recipe를 제안",
         assumptions:
-          "T5 계열의 추가5%학습 step과 8 TPU v4·모델별 batch의 평가 조건입니다.",
+          "T5 계열의 추가 5% 학습 step과 8 TPU v4·모델별 batch의 평가 조건이다.",
         evidenceScope:
-          "§2.2 묶음별 변환 가중치 평균과 Table1 XXL의1.51초·47.2 대0.28초·47.1 결과입니다.",
+          "§2.2의 묶음별 변환 가중치 평균과 Table1 XXL의 1.51초·47.2 대 0.28초·47.1 결과다.",
         notClaim:
-          "GQA가 모든 architecture에서 MQA와 같은 속도 또는 MHA와 같은 품질을 자동 보장하거나 특정 group ratio가 보편 최적이라는 뜻은 아님",
+          "GQA가 모든 architecture에서 MQA와 같은 속도나 MHA와 같은 품질을 자동으로 보장한다거나 특정 group ratio가 보편 최적이라는 뜻은 아니다",
         sectionId: "paper-gqa",
       },
       {
         title: "DeepSeek-V2 — latent compression and matrix absorption",
         href: "https://arxiv.org/html/2405.04434v5",
         problem:
-          "큰 K/V 기록을 줄이면서도 모든 과거 head를 매번 펼치는 비용을 피하려는 문제입니다.",
+          "큰 K/V 기록을 줄이면서도 모든 과거 head를 매번 펼치는 비용을 피하려는 문제다.",
         contribution:
-          "공통 latent와 query/output 행렬 흡수를 쓰고 위치 회전용 key를 별도 경로에 둡니다.",
+          "공통 latent와 query/output 행렬 흡수를 쓰고 위치 회전용 key를 별도 경로에 둔다.",
         assumptions:
-          "식9~11의 선형 변환과 별도 위치 경로를 구분하며 toy의 폭은 실제 모델의 폭이 아닙니다.",
+          "식 9~11의 선형 변환과 별도 위치 경로를 구분하며, toy의 폭은 실제 모델의 폭이 아니다.",
         evidenceScope:
-          "§2.1.2의 행렬 흡수와 §2.1.3의 위치 경로, Table1의(dc+dR)L 저장식을 적용합니다.",
+          "§2.1.2의 행렬 흡수와 §2.1.3의 위치 경로, Table1의 (dc+dR)L 저장식을 적용한다.",
         notClaim:
-          "임의K/V를 숫자하나로 압축하거나 모든MLA가 모든GQA보다빠르다는 결론은 아닙니다.",
+          "임의의 K/V를 숫자 하나로 압축한다거나 모든 MLA가 모든 GQA보다 빠르다는 결론은 아니다.",
         sectionId: "mla-vs-gqa",
       },
       {
         title: "The Llama 3 Herd — Table 3 model dimensions",
         href: "https://arxiv.org/html/2407.21783v3#S3.SS2",
         problem:
-          "실제 모델의 층과 head 수에서 논리적 KV byte를 계산하려는 문제입니다.",
+          "실제 모델의 층과 head 수에서 논리적 KV byte를 계산하려는 문제다.",
         contribution:
-          "8B의32층·폭4096·Q32·KV8을 제공하여 head폭128과 BF16가정128KiB를 유도할 수 있습니다.",
+          "8B의 32층·폭 4096·Q 32·KV 8을 제공해 head 폭 128과 BF16을 가정한 128KiB를 유도할 수 있다.",
         assumptions:
-          "cache의BF16 선택과 모든층별도K/V 저장은 본문 계산 가정이며 GPU rank용량은 아닙니다.",
+          "cache의 BF16 선택과 모든 층의 별도 K/V 저장은 본문 계산 가정이며 GPU rank 용량은 아니다.",
         evidenceScope:
-          "§3.2 Table3의8B열 구조값을 읽었고 gatedHFconfig 대신 공개원논문에 근거합니다.",
+          "§3.2 Table3의 8B 열에서 구조 값을 읽었고, gated HF config 대신 공개 원논문에 근거한다.",
         notClaim:
-          "논문표가 현재엔진의 할당량이나 논리byte와같은 물리용량을 실측했다는 뜻은 아닙니다.",
+          "논문 표가 현재 엔진의 할당량이나 논리 byte와 같은 물리 용량을 실측했다는 뜻은 아니다.",
         sectionId: "kv-shape-formula",
       },
     ],
@@ -42921,33 +42921,33 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/llm-serving-capacity": {
     coreIdea:
-      "Replica의 weight·extras·workspace·headroom을 먼저 빼 KV pool을 확정하고 token당 logical byte로 capacity를 계산합니다. Startup log의 token과 concurrency 단위를 직접 검산한 뒤 실제 request 길이·latency·preemption trace를 통과한 값만 admission 상한으로 사용합니다.",
+      "Replica의 weight·extras·workspace·headroom을 먼저 빼 KV pool을 확정하고, token당 logical byte로 capacity를 계산한다. Startup log의 token과 concurrency 단위를 직접 검산한 뒤 실제 request 길이·latency·preemption trace를 통과한 값만 admission 상한으로 쓴다.",
     assumedKnowledge: [
       {
         id: "per-token-kv-byte",
-        role: "Token 하나의 logical KV byte를 capacity의 분모로 사용합니다.",
+        role: "Token 하나의 logical KV byte를 capacity의 분모로 쓴다.",
       },
       {
         id: "hybrid-kv-cache-allocation",
-        role: "Hybrid allocator의 logical·physical 차이를 전제로 둡니다.",
+        role: "Hybrid allocator의 logical·physical 차이를 전제로 둔다.",
       },
       {
         id: "model-weight-payload-ledger",
-        role: "Checkpoint weight와 runtime state를 분리합니다.",
+        role: "Checkpoint weight와 runtime state를 분리한다.",
       },
     ],
     introducedHere: [
       {
         id: "kv-pool-capacity-budget",
-        role: "남은 VRAM을 token capacity로 변환합니다.",
+        role: "남은 VRAM을 token capacity로 변환한다.",
       },
       {
         id: "runtime-capacity-log-consistency",
-        role: "Startup log의 token·concurrency 단위를 검산합니다.",
+        role: "Startup log의 token·concurrency 단위를 검산한다.",
       },
       {
         id: "context-concurrency-admission",
-        role: "실제 workload trace로 운영 수용 상한을 승인합니다.",
+        role: "실제 workload trace로 운영 수용 상한을 승인한다.",
       },
     ],
     conceptExplanations: [
@@ -42955,52 +42955,52 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kv-pool-capacity-budget",
         sectionId: "capacity",
         intuition:
-          "창고에서 weight와 작업 공간을 빼고 남은 구역을 token 상자 크기로 나눕니다.",
+          "창고에서 weight와 작업 공간을 빼고 남은 구역을 token 상자 크기로 나눈다.",
         workedExample:
-          "10 GiB÷256 KiB/token=40,960 token이고 8,192-token 요청은 최대 5개분입니다.",
+          "10 GiB÷256 KiB/token=40,960 token이고, 8,192-token 요청은 최대 5개분이다.",
         boundary:
-          "Logical token capacity는 block rounding·recurrent state·latency를 포함한 사용자 수가 아닙니다.",
+          "Logical token capacity는 block rounding·recurrent state·latency를 포함한 사용자 수가 아니다.",
       },
       {
         id: "runtime-capacity-log-consistency",
         sectionId: "capacity-logs",
         intuition:
-          "전체 좌석을 한 팀 좌석으로 나눈 값과 시스템이 말한 팀 수가 같은 단위인지 확인합니다.",
+          "전체 좌석을 한 팀 좌석으로 나눈 값과 시스템이 말한 팀 수가 같은 단위인지 확인한다.",
         workedExample:
-          "(가정) 80 GiB·max_model_len 65,536에서 Gemma full 할당은 95,325 token ÷ 65,536 ≈ 1.45×이고 local 층 block을 회수하면 13.84×입니다. 어느 쪽인지는 cache group으로 확인합니다.",
+          "(가정) 80 GiB·max_model_len 65,536에서 Gemma full 할당은 95,325 token ÷ 65,536 ≈ 1.45×이고 local 층 block을 회수하면 13.84×이다. 어느 쪽인지는 cache group으로 확인한다.",
         boundary:
-          "(가정) 100,000 token·5.00× 로그에서 N÷65,536≈1.53과 5.00의 차 3.47은 단위가 다르다는 신호이지 물리 slot이 늘었다는 증명이 아닙니다.",
+          "(가정) 100,000 token·5.00× 로그에서 N÷65,536≈1.53과 5.00의 차 3.47은 단위가 다르다는 신호이지 물리 slot이 늘었다는 증명이 아니다.",
       },
       {
         id: "context-concurrency-admission",
         sectionId: "capacity-admission",
         intuition:
-          "최대 정원보다 실제 회의 길이·대기시간·좌석 사용을 보고 입장을 제한합니다.",
+          "최대 정원보다 실제 회의 길이·대기시간·좌석 사용을 보고 입장을 제한한다.",
         workedExample:
-          "p50 4k·p95 24k request trace에서 KV usage·TTFT·ITL·preemption을 함께 측정합니다.",
+          "p50 4k·p95 24k request trace에서 KV usage·TTFT·ITL·preemption을 함께 측정한다.",
         boundary:
-          "Memory 상한을 채우기 전에 latency·quality·headroom SLO가 실패할 수 있습니다.",
+          "Memory 상한을 채우기 전에 latency·quality·headroom SLO가 실패할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 pool",
-        relation: "Weight·workspace·headroom 뒤 KV bytes를 고정합니다.",
+        relation: "Weight·workspace·headroom 뒤 KV bytes를 고정한다.",
         concepts: ["model-weight-payload-ledger", "kv-pool-capacity-budget"],
       },
       {
         label: "01 tokens",
-        relation: "Pool을 logical token capacity로 변환합니다.",
+        relation: "Pool을 logical token capacity로 변환한다.",
         concepts: ["per-token-kv-byte", "kv-pool-capacity-budget"],
       },
       {
         label: "02 logs",
-        relation: "Runtime이 표시한 단위를 직접 검산합니다.",
+        relation: "Runtime이 표시한 단위를 직접 검산한다.",
         concepts: ["runtime-capacity-log-consistency"],
       },
       {
         label: "03 admission",
-        relation: "Workload trace와 SLO로 운영 상한을 승인합니다.",
+        relation: "Workload trace와 SLO로 운영 상한을 승인한다.",
         concepts: ["context-concurrency-admission"],
       },
     ],
@@ -43008,7 +43008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "48 GiB GPU에서 weight 30 GiB·runtime 6 GiB·headroom 4 GiB일 때 KV pool을 계산하세요.",
+          "48 GiB GPU에서 weight 30 GiB·runtime 6 GiB·headroom 4 GiB일 때 KV pool은 얼마일까?",
         answerChecklist: [
           "48-30-6-4",
           "8 GiB",
@@ -43021,7 +43021,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "KV pool 10 GiB와 256 KiB/token에서 token capacity를 계산하세요.",
+          "KV pool 10 GiB와 256 KiB/token에서 token capacity는 몇 token일까?",
         answerChecklist: [
           "10×2^30",
           "divide 256×2^10",
@@ -43034,7 +43034,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "40,960 token capacity에서 8,192-token 요청의 보수적 동시성 상한을 계산하세요.",
+          "40,960 token capacity에서 8,192-token 요청의 보수적 동시성 상한은 몇 개일까?",
         answerChecklist: [
           "40960/8192",
           "five",
@@ -43047,7 +43047,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(가정) 95,325 cache tokens와 max length 65,536의 direct concurrency를 계산하세요.",
+          "(가정) 95,325 cache tokens와 max length 65,536의 direct concurrency는 얼마일까?",
         answerChecklist: ["95325/65536", "1.4546", "about 1.45", "same units"],
         requiredConcepts: ["runtime-capacity-log-consistency"],
         sectionId: "capacity-logs",
@@ -43055,7 +43055,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(가정) 100,000 token·max length 65,536·로그의 5.00×에서 N÷65,536과 차 Δ를 계산하고 어떻게 읽을지 설명하세요.",
+          "(가정) 100,000 token·max length 65,536·로그의 5.00×에서 N÷65,536과 차 Δ를 계산하고 어떻게 읽을지 설명해 보자.",
         answerChecklist: [
           "direct about 1.53",
           "residual about 3.47",
@@ -43068,7 +43068,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Maximum context와 admission limit이 같은 숫자가 아닌 이유를 쓰세요.",
+          "Maximum context와 admission limit이 같은 숫자가 아닌 이유는 무엇일까?",
         answerChecklist: [
           "per request limit",
           "request distribution",
@@ -43082,7 +43082,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Logical KV capacity와 physical peak가 달라지는 항목을 memory ledger로 작성하세요.",
+          "Logical KV capacity와 physical peak가 달라지는 항목을 memory ledger로 작성해 보자.",
         answerChecklist: [
           "block rounding",
           "allocator metadata",
@@ -43100,7 +43100,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "서로 다른 두 runtime의 startup concurrency를 공정하게 비교할 receipt를 설계하세요.",
+          "서로 다른 두 runtime의 startup concurrency를 공정하게 비교할 receipt를 설계해 보자.",
         answerChecklist: [
           "same model artifact",
           "TP/PP",
@@ -43117,7 +43117,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "p50 4k·p95 24k·variable output service의 admission load test를 설계하세요.",
+          "p50 4k·p95 24k·variable output service의 admission load test를 설계해 보자.",
         answerChecklist: [
           "input/output distribution",
           "prefix hit",
@@ -43134,7 +43134,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 KV pool에서 최대 문맥을 64k에서 32k로 줄일 때 이론 concurrency와 실제 admission 상한을 따로 검산하는 절차를 쓰세요.",
+          "같은 KV pool에서 최대 문맥을 64k에서 32k로 줄일 때 이론 concurrency와 실제 admission 상한을 따로 검산하는 절차를 써 보자.",
         answerChecklist: [
           "same pool bytes",
           "same KV dtype",
@@ -63959,53 +63959,53 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/vllm-serving": {
     recursiveTeaching: true,
     coreIdea:
-      "한 번의 계산마다 다음 요청 묶음을 고르고 token 수·요청 수·KV 공간을 함께 검사합니다. 같은 요청의 진행 상태를 실제 코드 필드와 연결한 뒤 첫 출력·전체 지연·조건을 지킨 처리량을 따로 계산합니다.",
+      "계산을 한 번 할 때마다 다음 요청 묶음을 고르고, token 수·요청 수·KV 공간을 함께 검사한다. 같은 요청의 진행 상태를 실제 코드 필드와 이어 본 뒤 첫 출력·전체 지연·조건을 지킨 처리량을 따로 계산한다.",
     assumedKnowledge: [
       {
         id: "autoregressive-decoding",
-        role: "확정 token이 다음 step의 prefix가 되는 반복 generation을 request lifecycle의 출발점으로 사용합니다.",
+        role: "확정한 token이 다음 step의 prefix가 되는 반복 generation을 request lifecycle의 출발점으로 삼는다.",
       },
       {
         id: "kv-cache-decode-state",
-        role: "과거 token의 layer state가 active request마다 memory를 계속 소유하는 이유를 읽습니다.",
+        role: "과거 token의 layer state가 active request마다 memory를 계속 차지하는 이유를 읽는다.",
       },
       {
         id: "tensor-batch",
-        role: "서로 다른 request의 token을 한 model execution의 batch 축으로 묶는 기본 shape를 읽습니다.",
+        role: "서로 다른 request의 token을 model execution 한 번의 batch 축으로 묶는 기본 shape를 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "llm-online-request-lifecycle",
-        role: "Request 수신부터 반복 scheduling·execution·stream·completion까지 state 변화를 추적합니다.",
+        role: "Request를 받는 때부터 반복 scheduling·execution·stream·completion까지 state가 어떻게 바뀌는지 추적한다.",
       },
       {
         id: "prefill-decode-execution-phase",
-        role: "Prompt 처리와 반복 next-token 생성의 계산 shape·memory·latency 차이를 설명합니다.",
+        role: "Prompt 처리와 반복 next-token 생성은 계산 shape·memory·latency가 어떻게 다른지 설명한다.",
       },
       {
         id: "serving-latency-decomposition",
-        role: "Queue·TTFT·ITL·TPOT·E2E를 같은 request timestamp에서 계산합니다.",
+        role: "Queue·TTFT·ITL·TPOT·E2E를 같은 request의 timestamp에서 계산한다.",
       },
       {
         id: "iteration-level-continuous-batching",
-        role: "완료된 request 자리를 다음 GPU iteration에서 새 작업으로 채웁니다.",
+        role: "끝난 request의 자리를 다음 GPU iteration에서 새 작업으로 채운다.",
       },
       {
         id: "serving-iteration-resource-feasibility",
-        role: "Token budget·sequence cap·KV block을 모두 만족하는 schedule만 실행합니다.",
+        role: "Token budget·sequence cap·KV block을 모두 만족하는 schedule만 실행한다.",
       },
       {
         id: "vllm-engine-responsibility-boundary",
-        role: "Frontend·engine core·executor·worker의 state와 latency 소유권을 나눕니다.",
+        role: "Frontend·engine core·executor·worker가 각각 가진 state와 latency를 나눈다.",
       },
       {
         id: "model-parallel-replica-layout",
-        role: "DP·TP·PP가 각각 무엇을 나누고 어떤 communication·routing 비용을 만드는지 구분합니다.",
+        role: "DP·TP·PP가 각각 무엇을 나누고 어떤 communication·routing 비용을 만드는지 구분한다.",
       },
       {
         id: "slo-serving-goodput",
-        role: "Latency와 오류 기준을 통과한 결과만 유효 처리량으로 셉니다.",
+        role: "Latency와 오류 기준을 통과한 결과만 유효 처리량으로 센다.",
       },
     ],
     conceptExplanations: [
@@ -64013,187 +64013,187 @@ export const ARTICLE_LEARNING: Readonly<
         id: "llm-online-request-lifecycle",
         sectionId: "request-trace",
         intuition:
-          "요청마다 읽은 위치와 출력 개수가 다르므로 계산이 끝날 때마다 자기 기록을 갱신합니다.",
+          "요청마다 읽은 위치와 출력 개수가 다르므로, 계산이 끝날 때마다 자기 기록을 갱신한다.",
         workedExample:
-          "A는 입력 6개를 4+2로 읽고 첫 출력을 얻은 뒤 두 번 더 계산해 출력 3개를 완료합니다.",
+          "A는 입력 6개를 4+2로 나눠 읽어 첫 출력을 얻고, 두 번 더 계산해 출력 3개를 완료한다.",
         boundary:
-          "각 요청이 모든 계산 차례에 들어가거나 원하는 출력 길이를 항상 생성한다는 보장은 없습니다.",
+          "모든 요청이 계산 차례마다 들어간다거나, 원하는 출력 길이를 늘 생성한다는 보장은 없다.",
         causalTrace: {
           answer:
-            "요청마다 읽은 위치와 출력 개수가 다르므로 계산이 끝날 때마다 자기 기록을 갱신합니다.",
+            "요청마다 읽은 위치와 출력 개수가 다르므로, 계산이 끝날 때마다 자기 기록을 갱신한다.",
           followUpQuestion:
-            "Online LLM request lifecycle이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Online LLM request lifecycle이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 각 요청이 모든 계산 차례에 들어가거나 원하는 출력 길이를 항상 생성한다는 보장은 없습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 모든 요청이 계산 차례마다 들어간다거나, 원하는 출력 길이를 늘 생성한다는 보장은 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A는 입력 6개를 4+2로 읽고 첫 출력을 얻은 뒤 두 번 더 계산해 출력 3개를 완료합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. A는 입력 6개를 4+2로 나눠 읽어 첫 출력을 얻고, 두 번 더 계산해 출력 3개를 완료한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 각 요청이 모든 계산 차례에 들어가거나 원하는 출력 길이를 항상 생성한다는 보장은 없습니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 모든 요청이 계산 차례마다 들어간다거나, 원하는 출력 길이를 늘 생성한다는 보장은 없다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 각 요청이 모든 계산 차례에 들어가거나 원하는 출력 길이를 항상 생성한다는 보장은 없습니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 모든 요청이 계산 차례마다 들어간다거나, 원하는 출력 길이를 늘 생성한다는 보장은 없다.",
         },
       },
       {
         id: "prefill-decode-execution-phase",
         sectionId: "prefill-decode",
         intuition:
-          "입력을 처음 읽는 일과 그 기록을 재사용해 출력을 이어 가는 일은 계산 모양이 다릅니다.",
+          "입력을 처음 읽는 일과 그 기록을 다시 써서 출력을 이어 가는 일은 계산 모양이 다르다.",
         workedExample:
-          "A의 prefill은 4+2 token이고 이후 두 decode가 출력 2·3번째 token을 만듭니다.",
+          "A의 prefill은 4+2 token이고, 그 뒤 두 번의 decode가 출력 2·3번째 token을 만든다.",
         boundary:
-          "병목은 모델·묶음 크기·장비·연산 구현에 따라 측정해야 합니다.",
+          "병목은 모델·묶음 크기·장비·연산 구현에 따라 직접 측정해야 한다.",
         causalTrace: {
           answer:
-            "입력을 처음 읽는 일과 그 기록을 재사용해 출력을 이어 가는 일은 계산 모양이 다릅니다.",
+            "입력을 처음 읽는 일과 그 기록을 다시 써서 출력을 이어 가는 일은 계산 모양이 다르다.",
           followUpQuestion:
-            "Prefill · decode execution phases이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Prefill · decode execution phases이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 병목은 모델·묶음 크기·장비·연산 구현에 따라 측정해야 합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 병목은 모델·묶음 크기·장비·연산 구현에 따라 직접 측정해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A의 prefill은 4+2 token이고 이후 두 decode가 출력 2·3번째 token을 만듭니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. A의 prefill은 4+2 token이고, 그 뒤 두 번의 decode가 출력 2·3번째 token을 만든다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 병목은 모델·묶음 크기·장비·연산 구현에 따라 측정해야 합니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 병목은 모델·묶음 크기·장비·연산 구현에 따라 직접 측정해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 병목은 모델·묶음 크기·장비·연산 구현에 따라 측정해야 합니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 병목은 모델·묶음 크기·장비·연산 구현에 따라 직접 측정해야 한다.",
         },
       },
       {
         id: "serving-latency-decomposition",
         sectionId: "latency-accounting",
-        intuition: "첫 출력까지 기다린 시간과 그 뒤 출력 사이 간격을 나눕니다.",
+        intuition: "첫 출력까지 기다린 시간과 그 뒤 출력 사이의 간격을 나눈다.",
         workedExample:
-          "A의 10+30+5=45ms TTFT와 8·12ms 간격으로 E2E는 65ms, TPOT는 10ms입니다.",
+          "A는 10+30+5=45ms가 TTFT이고, 8·12ms 간격이 더해져 E2E는 65ms, TPOT는 10ms다.",
         boundary:
-          "출력이 하나면 평균낼 간격이 없으며 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있습니다.",
+          "출력이 하나면 평균낼 간격이 없고, 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있다.",
         causalTrace: {
-          answer: "첫 출력까지 기다린 시간과 그 뒤 출력 사이 간격을 나눕니다.",
+          answer: "첫 출력까지 기다린 시간과 그 뒤 출력 사이의 간격을 나눈다.",
           followUpQuestion:
-            "LLM serving latency decomposition이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "LLM serving latency decomposition이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 출력이 하나면 평균낼 간격이 없으며 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 출력이 하나면 평균낼 간격이 없고, 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A의 10+30+5=45ms TTFT와 8·12ms 간격으로 E2E는 65ms, TPOT는 10ms입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. A는 10+30+5=45ms가 TTFT이고, 8·12ms 간격이 더해져 E2E는 65ms, TPOT는 10ms다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 출력이 하나면 평균낼 간격이 없으며 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있습니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 출력이 하나면 평균낼 간격이 없고, 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 출력이 하나면 평균낼 간격이 없으며 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있습니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 출력이 하나면 평균낼 간격이 없고, 시계·전송 지연·집계 규칙을 고정해야 비교할 수 있다.",
         },
       },
       {
         id: "iteration-level-continuous-batching",
         sectionId: "request-trace",
         intuition:
-          "짧은 요청이 끝나면 긴 요청의 완료를 기다리지 않고 다음 계산에 새 요청을 넣을 수 있습니다.",
+          "짧은 요청이 끝나면 긴 요청이 끝나기를 기다리지 않고 다음 계산에 새 요청을 넣을 수 있다.",
         workedExample:
-          "세 번째 계산에서 B가 끝나고 네 번째에 A의 decode 1과 C의 prefill 3을 함께 처리합니다.",
+          "세 번째 계산에서 B가 끝나면 네 번째에는 A의 decode 1과 C의 prefill 3을 함께 처리한다.",
         boundary:
-          "세 자원 조건과 실제 결과를 확인해야 하며 항상 최대 묶음 크기가 되는 것은 아닙니다.",
+          "세 자원 조건과 실제 결과를 확인해야 하며, 늘 최대 묶음 크기가 되는 것은 아니다.",
         causalTrace: {
           answer:
-            "짧은 요청이 끝나면 긴 요청의 완료를 기다리지 않고 다음 계산에 새 요청을 넣을 수 있습니다.",
+            "짧은 요청이 끝나면 긴 요청이 끝나기를 기다리지 않고 다음 계산에 새 요청을 넣을 수 있다.",
           followUpQuestion:
-            "Iteration-level continuous batching이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Iteration-level continuous batching이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 세 자원 조건과 실제 결과를 확인해야 하며 항상 최대 묶음 크기가 되는 것은 아닙니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 세 자원 조건과 실제 결과를 확인해야 하며, 늘 최대 묶음 크기가 되는 것은 아니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 세 번째 계산에서 B가 끝나고 네 번째에 A의 decode 1과 C의 prefill 3을 함께 처리합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. 세 번째 계산에서 B가 끝나면 네 번째에는 A의 decode 1과 C의 prefill 3을 함께 처리한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 세 자원 조건과 실제 결과를 확인해야 하며 항상 최대 묶음 크기가 되는 것은 아닙니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 세 자원 조건과 실제 결과를 확인해야 하며, 늘 최대 묶음 크기가 되는 것은 아니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 세 자원 조건과 실제 결과를 확인해야 하며 항상 최대 묶음 크기가 되는 것은 아닙니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 세 자원 조건과 실제 결과를 확인해야 하며, 늘 최대 묶음 크기가 되는 것은 아니다.",
         },
       },
       {
         id: "serving-iteration-resource-feasibility",
         sectionId: "resource-feasibility",
         intuition:
-          "계산 양과 요청 수, 기록 공간은 서로 대신할 수 없는 상한입니다.",
+          "계산 양, 요청 수, 기록 공간은 어느 하나가 다른 것을 대신할 수 없는 상한이다.",
         workedExample:
-          "두 번째 실행은 token 2+2=4≤4, 요청 수 2≤2이고 새 KV 공간도 확보해야 합니다.",
+          "두 번째 실행은 token 2+2=4≤4, 요청 수 2≤2이고 새 KV 공간까지 확보해야 한다.",
         boundary:
-          "가능한 배치라는 사실만으로 지연이나 처리량이 좋다는 보장은 없습니다.",
+          "배치가 가능하다는 사실만으로 지연이나 처리량이 좋다는 보장은 없다.",
         causalTrace: {
           answer:
-            "계산 양과 요청 수, 기록 공간은 서로 대신할 수 없는 상한입니다.",
+            "계산 양, 요청 수, 기록 공간은 어느 하나가 다른 것을 대신할 수 없는 상한이다.",
           followUpQuestion:
-            "Serving iteration resource feasibility이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Serving iteration resource feasibility이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 가능한 배치라는 사실만으로 지연이나 처리량이 좋다는 보장은 없습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 배치가 가능하다는 사실만으로 지연이나 처리량이 좋다는 보장은 없다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 두 번째 실행은 token 2+2=4≤4, 요청 수 2≤2이고 새 KV 공간도 확보해야 합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. 두 번째 실행은 token 2+2=4≤4, 요청 수 2≤2이고 새 KV 공간까지 확보해야 한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 가능한 배치라는 사실만으로 지연이나 처리량이 좋다는 보장은 없습니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 배치가 가능하다는 사실만으로 지연이나 처리량이 좋다는 보장은 없다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 가능한 배치라는 사실만으로 지연이나 처리량이 좋다는 보장은 없습니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 배치가 가능하다는 사실만으로 지연이나 처리량이 좋다는 보장은 없다.",
         },
       },
       {
         id: "vllm-engine-responsibility-boundary",
         sectionId: "serving-architecture",
         intuition:
-          "접수·요청 관리·실행 조정·실제 계산은 같은 요청 번호를 따라가도 다른 책임입니다.",
+          "접수·요청 관리·실행 조정·실제 계산은 같은 요청 번호를 따라가더라도 책임이 서로 다르다.",
         workedExample:
-          "A의 대기 10ms와 prefill 30ms, 나머지 전달 5ms를 각각의 관측 위치에서 중복 없이 연결합니다.",
-        boundary: "실제 프로세스와 클래스 배치는 버전·설정에 따라 달라집니다.",
+          "A의 대기 10ms와 prefill 30ms, 나머지 전달 5ms를 저마다의 관측 위치에서 겹치지 않게 잇는다.",
+        boundary: "실제 프로세스와 클래스 배치는 버전·설정에 따라 달라진다.",
         causalTrace: {
           answer:
-            "접수·요청 관리·실행 조정·실제 계산은 같은 요청 번호를 따라가도 다른 책임입니다.",
+            "접수·요청 관리·실행 조정·실제 계산은 같은 요청 번호를 따라가더라도 책임이 서로 다르다.",
           followUpQuestion:
-            "vLLM engine responsibility boundary이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "vLLM engine responsibility boundary이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라집니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라진다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A의 대기 10ms와 prefill 30ms, 나머지 전달 5ms를 각각의 관측 위치에서 중복 없이 연결합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. A의 대기 10ms와 prefill 30ms, 나머지 전달 5ms를 저마다의 관측 위치에서 겹치지 않게 잇는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라집니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라진다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라집니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 실제 프로세스와 클래스 배치는 버전·설정에 따라 달라진다.",
         },
       },
       {
         id: "model-parallel-replica-layout",
         sectionId: "parallel-layout",
         intuition:
-          "복제본을 늘리는 일과 한 모델을 여러 장치로 나누는 일은 다릅니다.",
+          "복제본을 늘리는 일과 한 모델을 여러 장치로 나누는 일은 서로 다르다.",
         workedExample:
-          "DP=2, TP=4, PP=1이면 전체 8 GPU이며 A·B·C를 보낸 복제본마다 대기열과 KV 공간이 달라집니다.",
+          "DP=2, TP=4, PP=1이면 전체 8 GPU이고, A·B·C를 어느 복제본에 보내느냐에 따라 대기열과 KV 공간이 달라진다.",
         boundary:
-          "균일한 배치에서 쓴 계산이며 추가 병렬화 축이나 대기 장치는 별도로 셉니다.",
+          "균일한 배치를 두고 한 계산이며, 추가 병렬화 축이나 대기 장치는 따로 센다.",
         causalTrace: {
           answer:
-            "복제본을 늘리는 일과 한 모델을 여러 장치로 나누는 일은 다릅니다.",
+            "복제본을 늘리는 일과 한 모델을 여러 장치로 나누는 일은 서로 다르다.",
           followUpQuestion:
-            "DP·TP·PP model-replica layout이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "DP·TP·PP model-replica layout이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 균일한 배치에서 쓴 계산이며 추가 병렬화 축이나 대기 장치는 별도로 셉니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 균일한 배치를 두고 한 계산이며, 추가 병렬화 축이나 대기 장치는 따로 센다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. DP=2, TP=4, PP=1이면 전체 8 GPU이며 A·B·C를 보낸 복제본마다 대기열과 KV 공간이 달라집니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. DP=2, TP=4, PP=1이면 전체 8 GPU이고, A·B·C를 어느 복제본에 보내느냐에 따라 대기열과 KV 공간이 달라진다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 균일한 배치에서 쓴 계산이며 추가 병렬화 축이나 대기 장치는 별도로 셉니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 균일한 배치를 두고 한 계산이며, 추가 병렬화 축이나 대기 장치는 따로 센다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 균일한 배치에서 쓴 계산이며 추가 병렬화 축이나 대기 장치는 별도로 셉니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 균일한 배치를 두고 한 계산이며, 추가 병렬화 축이나 대기 장치는 따로 센다.",
         },
       },
       {
         id: "slo-serving-goodput",
         sectionId: "serving-goodput",
-        intuition: "미리 정한 지연 조건을 지킨 결과만 유효 처리량으로 셉니다.",
+        intuition: "미리 정한 지연 조건을 지킨 결과만 유효 처리량으로 센다.",
         workedExample:
-          "1초에 A·B·C가 3·2·1 token을 만들고 B만 조건을 어기면 총 6 token/s 중 token goodput은 4 token/s입니다.",
+          "1초에 A·B·C가 3·2·1 token을 만들었는데 B만 조건을 어기면, 총 6 token/s 가운데 token goodput은 4 token/s다.",
         boundary:
-          "요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하며 결과를 본 뒤 조건을 바꾸지 않습니다.",
+          "요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하고, 결과를 본 뒤에 조건을 바꾸지 않는다.",
         causalTrace: {
-          answer: "미리 정한 지연 조건을 지킨 결과만 유효 처리량으로 셉니다.",
+          answer: "미리 정한 지연 조건을 지킨 결과만 유효 처리량으로 센다.",
           followUpQuestion:
-            "SLO-constrained serving goodput이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "SLO-constrained serving goodput이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀며 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하며 결과를 본 뒤 조건을 바꾸지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이것이다: 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하고, 결과를 본 뒤에 조건을 바꾸지 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 1초에 A·B·C가 3·2·1 token을 만들고 B만 조건을 어기면 총 6 token/s 중 token goodput은 4 token/s입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가면 이렇다. 1초에 A·B·C가 3·2·1 token을 만들었는데 B만 조건을 어기면, 총 6 token/s 가운데 token goodput은 4 token/s다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하며 결과를 본 뒤 조건을 바꾸지 않습니다.",
+            "작동 원리를 적용해도 남는 비용과 경계가 있다. 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하고, 결과를 본 뒤에 조건을 바꾸지 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하며 결과를 본 뒤 조건을 바꾸지 않습니다.",
+            "먼저 예제와 실제 상황의 조건을 맞춰 본다. 이 설명은 다음 경계를 넘지 않을 때 적용한다: 요청별 조건과 집단의 p95 목표, token/s와 요청/s 정의를 구분하고, 결과를 본 뒤에 조건을 바꾸지 않는다.",
         },
       },
     ],
@@ -64238,7 +64238,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A의 입력 6 token을 첫 실행에 4개 읽었다면 다음 실행에 남은 입력은 몇 개인가요?",
+          "A의 입력 6 token 가운데 첫 실행에서 4개를 읽었다면, 다음 실행에 남은 입력은 몇 개인가?",
         answerChecklist: ["2 token", "6−4", "첫 출력 전 입력 완료 필요"],
         sectionId: "small-case",
         requiredConcepts: [
@@ -64249,7 +64249,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 실행의 A 2개·B 2개가 통과해야 할 자원 조건 세 가지는 무엇인가요?",
+          "두 번째 실행의 A 2개·B 2개가 통과해야 할 자원 조건 세 가지는 무엇인가?",
         answerChecklist: ["token 4≤4", "요청 2≤2", "추가 KV 할당 성공"],
         sectionId: "resource-feasibility",
         requiredConcepts: ["serving-iteration-resource-feasibility"],
@@ -64257,21 +64257,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B가 세 번째 실행에서 완료되면 네 번째 실행은 어떻게 구성하나요?",
+          "B가 세 번째 실행에서 완료되면 네 번째 실행은 어떻게 구성하는가?",
         answerChecklist: ["A decode 1", "C prefill 3", "합계 4", "요청 2"],
         sectionId: "request-trace",
         requiredConcepts: ["iteration-level-continuous-batching"],
       },
       {
         level: "basic",
-        question: "A의 TTFT=45ms와 뒤 간격 8·12ms로 E2E와 TPOT를 계산하세요.",
+        question: "A의 TTFT=45ms와 뒤 간격 8·12ms로 E2E와 TPOT를 계산하면 각각 얼마인가?",
         answerChecklist: ["65ms", "출력 3개", "간격 2개", "평균 10ms"],
         sectionId: "latency-accounting",
         requiredConcepts: ["serving-latency-decomposition"],
       },
       {
         level: "basic",
-        question: "DP=2·TP=4·PP=1의 GPU 수와 독립된 저장 공간을 설명하세요.",
+        question: "DP=2·TP=4·PP=1이면 GPU는 몇 개이고, 어떤 저장 공간이 서로 독립인가?",
         answerChecklist: [
           "8 GPU",
           "복제본 2개",
@@ -64284,7 +64284,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1초에 A·B·C가 3·2·1 token을 만들고 B만 조건을 어기면 총 처리량과 token goodput은 얼마인가요?",
+          "1초에 A·B·C가 3·2·1 token을 만들었는데 B만 조건을 어기면 총 처리량과 token goodput은 얼마인가?",
         answerChecklist: [
           "6 token/s",
           "4 token/s",
@@ -64297,7 +64297,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "원문에서 A의 num_tokens_with_spec=6, num_computed_tokens=4, placeholders=0을 따라 예산 차감까지 설명하세요.",
+          "원문에서 A의 num_tokens_with_spec=6, num_computed_tokens=4, placeholders=0을 따라가면 예산 차감까지 어떻게 이어지는가?",
         answerChecklist: [
           "남은 2",
           "예산과 min",
@@ -64314,7 +64314,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "KV 할당에 실패하면 항상 running의 마지막 요청을 뺀다는 설명이 틀리는 경우는 무엇인가요?",
+          "KV 할당에 실패하면 항상 running의 마지막 요청을 뺀다는 설명은 어떤 경우에 틀리는가?",
         answerChecklist: [
           "우선순위 정책",
           "priority와 도착 시각",
@@ -64327,7 +64327,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Token budget을 늘렸는데 첫 출력이나 이후 간격이 나빠질 수 있는 이유를 설명하세요.",
+          "Token budget을 늘렸는데 첫 출력이나 이후 간격이 나빠질 수 있는 이유는 무엇인가?",
         answerChecklist: [
           "긴 prefill의 간섭",
           "묶음 크기",
@@ -64344,7 +64344,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출력이 하나뿐인 요청에 TPOT=0을 표시하는 도구와 실제 간격 평균을 어떻게 구분하나요?",
+          "출력이 하나뿐인 요청에 TPOT=0을 표시하는 도구를 실제 간격 평균과 어떻게 구분하는가?",
         answerChecklist: [
           "간격 0개",
           "평균 정의 불가",
@@ -64390,94 +64390,94 @@ export const ARTICLE_LEARNING: Readonly<
       },
     ],
     entryNote:
-      "입력과 출력 길이가 다른 A·B·C를 한 번에 4 token, 최대 2개 요청으로 처리하는 사례에서 시작합니다.",
+      "입력과 출력 길이가 다른 A·B·C를 한 번에 4 token, 요청 최대 2개로 처리하는 사례에서 시작한다.",
   },
   "ai/vllm-scheduler": {
     recursiveTeaching: true,
     coreIdea:
-      "검토 순서·요청별 배정량·KV 공간을 함께 정하고 실제 실행 결과를 다음 계획에 연결합니다. Chunk 상한과 실제 조각 수, 선점 정책과 재계산 비용, 서비스 공정성과 GPU 시간은 각각 구분해 검증합니다.",
+      "검토 순서, 요청별 배정량, KV 공간을 함께 정하고 실제 실행 결과를 다음 계획에 잇는다. Chunk 상한과 실제 조각 수, 선점 정책과 재계산 비용, 서비스 공정성과 GPU 시간은 각각 따로 검증한다.",
     assumedKnowledge: [
       {
         id: "llm-online-request-lifecycle",
-        role: "요청이 waiting·prefill·decode·stream·completion을 여러 iteration에 걸쳐 이동하는 상태를 출발점으로 사용합니다.",
+        role: "요청이 waiting·prefill·decode·stream·completion을 여러 iteration에 걸쳐 지나는 상태가 출발점이다.",
       },
       {
         id: "prefill-decode-execution-phase",
-        role: "Prompt 여러 token을 처리하는 prefill과 cached state에서 한 token씩 늘리는 decode의 계산 차이를 읽습니다.",
+        role: "Prompt의 여러 token을 처리하는 prefill과, cached state에서 token을 하나씩 늘리는 decode의 계산이 어떻게 다른지 읽는다.",
       },
       {
         id: "serving-iteration-resource-feasibility",
-        role: "Token·sequence·KV라는 세 hard constraint를 통과해야 한 iteration을 실행할 수 있음을 전제로 합니다.",
+        role: "Token·sequence·KV라는 세 hard constraint를 모두 통과해야 iteration 하나를 실행할 수 있다는 것이 전제다.",
       },
       {
         id: "kv-cache-decode-state",
-        role: "새 token마다 layer KV state가 늘고 active request가 memory를 계속 소유하는 이유를 읽습니다.",
+        role: "새 token이 생길 때마다 layer KV state가 늘고, active request가 memory를 계속 쥐는 이유를 읽는다.",
       },
       {
         id: "serving-latency-decomposition",
-        role: "Scheduler policy의 영향을 TTFT·ITL·TPOT·E2E로 나누어 진단합니다.",
+        role: "Scheduler policy가 주는 영향을 TTFT·ITL·TPOT·E2E로 나눠 진단한다.",
       },
       {
         id: "iteration-level-continuous-batching",
-        role: "Iteration 경계마다 batch 를 다시 고른다는 원리를 static·dynamic batching 의 비교 대상으로 씁니다.",
+        role: "Iteration 경계마다 batch를 다시 고른다는 원리를 static·dynamic batching과 견주는 대상으로 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "scheduler-request-progress-gap",
-        role: "Prompt·decode·speculative verification의 남은 계산을 target−computed token 차이로 통일합니다.",
+        role: "Prompt·decode·speculative verification의 남은 계산을 target−computed token 차이 하나로 통일한다.",
       },
       {
         id: "scheduler-running-waiting-order",
-        role: "현재 V1이 RUNNING을 검토한 뒤 남은 budget·slot으로 WAITING을 admission하는 순서를 추적합니다.",
+        role: "현재 V1이 RUNNING을 먼저 살핀 뒤 남은 budget·slot으로 WAITING을 admission하는 순서를 추적한다.",
       },
       {
         id: "scheduler-priority-order",
-        role: "FCFS와 priority·arrival-time lexicographic order의 동작과 경계를 설명합니다.",
+        role: "FCFS와 priority·arrival-time lexicographic order가 어떻게 동작하고 어디에서 끝나는지 설명한다.",
       },
       {
         id: "scheduler-closed-loop-transition",
-        role: "Model output이 request counter·queue·cache ownership을 갱신해 다음 schedule 입력이 되는 loop를 추적합니다.",
+        role: "Model output이 request counter·queue·cache ownership을 갱신해 다음 schedule의 입력이 되는 loop를 추적한다.",
       },
       {
         id: "chunked-prefill-interleaving",
-        role: "긴 prompt를 여러 iteration으로 나누어 ongoing decode와 같은 token budget에 섞습니다.",
+        role: "긴 prompt를 여러 iteration에 나눠 ongoing decode와 같은 token budget에 섞는다.",
       },
       {
         id: "scheduler-policy-starvation",
-        role: "우선순위 요청이 계속 들어올 때 낮은 priority 요청의 queue age가 무한히 늘 수 있는 policy failure를 구분합니다.",
+        role: "우선순위 높은 요청이 계속 들어올 때 낮은 priority 요청의 queue age가 끝없이 늘 수 있는 policy failure를 구분한다.",
       },
       {
         id: "kv-pressure-preemption",
-        role: "KV block 할당 실패가 victim 선택·cache free·PREEMPTED·WAITING state transition으로 바뀌는 경로를 설명합니다.",
+        role: "KV block 할당 실패가 victim 선택·cache free·PREEMPTED·WAITING state transition으로 이어지는 경로를 설명한다.",
       },
       {
         id: "recomputation-preemption-cost",
-        role: "중단 전 계산량에서 재사용 prefix를 뺀 반복 token과 requeue·restore 시간을 측정합니다.",
+        role: "중단 전 계산량에서 재사용한 prefix를 뺀 반복 token과 requeue·restore 시간을 잰다.",
       },
       {
         id: "static-batching",
-        role: "고정 batch 에서 output 길이 편차가 idle slot-iteration 으로 남는 비율을 수치 예로 계산합니다.",
+        role: "고정 batch에서 output 길이 편차가 idle slot-iteration으로 남는 비율을 수치 예로 계산한다.",
       },
       {
         id: "dynamic-batching",
-        role: "도착 window 가 첫 admission 대기만 줄이고 길이 편차의 idle 은 남기는 이유를 구분합니다.",
+        role: "도착 window는 첫 admission 대기만 줄이고 길이 편차의 idle은 남기는데, 그 이유를 구분한다.",
       },
       {
         id: "request-queue-discipline",
-        role: "FCFS deque·priority heap 이라는 queue 자료구조가 검토 순서만 정하고 admission 은 정하지 않음을 설명합니다.",
+        role: "FCFS deque·priority heap이라는 queue 자료구조는 검토 순서만 정할 뿐 admission까지 정하지는 않는다는 점을 설명한다.",
       },
       {
         id: "scheduler-fairness",
-        role: "요청 수가 아니라 token 으로 share 를 재야 하는 이유와 VTC 의 counter·2× 상한을 소개합니다.",
+        role: "share를 요청 수가 아니라 token으로 재야 하는 이유와 VTC의 counter·2× 상한을 소개한다.",
       },
       {
         id: "scheduler-head-of-line-blocking",
-        role: "Admission HOL(KV 배정 실패로 순회 중단)과 batch HOL(긴 prefill 이 TPOT 를 미룸)을 수치 예로 구분합니다.",
+        role: "Admission HOL(KV 배정 실패로 순회 중단)과 batch HOL(긴 prefill이 TPOT를 미룸)을 수치 예로 구분한다.",
       },
       {
         id: "scheduler-overhead",
-        role: "Step 당 scheduling CPU 시간이 동기·비동기 구조에서 주기와 GPU 점유율에 어떻게 남는지 계산합니다.",
+        role: "Step당 scheduling CPU 시간이 동기·비동기 구조에서 주기와 GPU 점유율에 어떻게 남는지 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -64485,330 +64485,330 @@ export const ARTICLE_LEARNING: Readonly<
         id: "scheduler-request-progress-gap",
         sectionId: "schedule-method",
         intuition:
-          "요청의 목표 위치에서 현재 진행 위치를 빼면 이번에 필요한 양을 얻습니다.",
+          "요청의 목표 위치에서 지금 진행 위치를 빼면 이번에 필요한 양이 나온다.",
         workedExample:
-          "R1은 9−8=1, R2도 1이며 전체 예산 5에서 남은 3을 P에 배정합니다.",
+          "R1은 9−8=1이고 R2도 1이라, 전체 예산 5에서 남은 3을 P에 배정한다.",
         boundary:
-          "실제 counter 갱신 시점은 비동기 실행·계획 갱신과 구분해야 하며 counter 자체가 항상 GPU 완료 증명은 아닙니다.",
+          "실제 counter가 갱신되는 시점은 비동기 실행·계획 갱신과 구분해야 하고, counter 자체가 늘 GPU 완료의 증명은 아니다.",
         causalTrace: {
           answer:
-            "요청의 목표 위치에서 현재 진행 위치를 빼면 이번에 필요한 양을 얻습니다.",
+            "요청의 목표 위치에서 지금 진행 위치를 빼면 이번에 필요한 양이 나온다.",
           followUpQuestion:
-            "Scheduler request progress gap이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler request progress gap이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 실제 counter 갱신 시점은 비동기 실행·계획 갱신과 구분해야 하며 counter 자체가 항상 GPU 완료 증명은 아닙니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 실제 counter가 갱신되는 시점은 비동기 실행·계획 갱신과 구분해야 하고, counter 자체가 늘 GPU 완료의 증명은 아니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. R1은 9−8=1, R2도 1이며 전체 예산 5에서 남은 3을 P에 배정합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. R1은 9−8=1이고 R2도 1이라, 전체 예산 5에서 남은 3을 P에 배정한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 실제 counter 갱신 시점은 비동기 실행·계획 갱신과 구분해야 하며 counter 자체가 항상 GPU 완료 증명은 아닙니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 실제 counter가 갱신되는 시점은 비동기 실행·계획 갱신과 구분해야 하고, counter 자체가 늘 GPU 완료의 증명은 아니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 실제 counter 갱신 시점은 비동기 실행·계획 갱신과 구분해야 하며 counter 자체가 항상 GPU 완료 증명은 아닙니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 실제 counter가 갱신되는 시점은 비동기 실행·계획 갱신과 구분해야 하고, counter 자체가 늘 GPU 완료의 증명은 아니다.",
         },
       },
       {
         id: "scheduler-running-waiting-order",
         sectionId: "running-waiting-order",
-        intuition: "진행 중인 답을 검토한 뒤 남는 양으로 새 요청을 받습니다.",
+        intuition: "진행 중인 답을 먼저 살핀 뒤 남는 양으로 새 요청을 받는다.",
         workedExample:
-          "R1·R2에 각각 1을 배정하고 빈 요청 자리와 예산이 남아 P의 입력 3을 받습니다.",
+          "R1·R2에 1씩 배정한 뒤 빈 요청 자리와 예산이 남으니 P의 입력 3을 받는다.",
         boundary:
-          "진행 중이어도 자원 조건을 통과해야 하며 선점과 추가 상태 조건에 따라 대기 요청을 받지 않을 수 있습니다.",
+          "진행 중이어도 자원 조건은 통과해야 하며, 선점과 추가 상태 조건에 따라서는 대기 요청을 받지 않을 수 있다.",
         causalTrace: {
-          answer: "진행 중인 답을 검토한 뒤 남는 양으로 새 요청을 받습니다.",
+          answer: "진행 중인 답을 먼저 살핀 뒤 남는 양으로 새 요청을 받는다.",
           followUpQuestion:
-            "RUNNING · WAITING admission order이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "RUNNING · WAITING admission order이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 진행 중이어도 자원 조건을 통과해야 하며 선점과 추가 상태 조건에 따라 대기 요청을 받지 않을 수 있습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 진행 중이어도 자원 조건은 통과해야 하며, 선점과 추가 상태 조건에 따라서는 대기 요청을 받지 않을 수 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. R1·R2에 각각 1을 배정하고 빈 요청 자리와 예산이 남아 P의 입력 3을 받습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. R1·R2에 1씩 배정한 뒤 빈 요청 자리와 예산이 남으니 P의 입력 3을 받는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 진행 중이어도 자원 조건을 통과해야 하며 선점과 추가 상태 조건에 따라 대기 요청을 받지 않을 수 있습니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 진행 중이어도 자원 조건은 통과해야 하며, 선점과 추가 상태 조건에 따라서는 대기 요청을 받지 않을 수 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 진행 중이어도 자원 조건을 통과해야 하며 선점과 추가 상태 조건에 따라 대기 요청을 받지 않을 수 있습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 진행 중이어도 자원 조건은 통과해야 하며, 선점과 추가 상태 조건에 따라서는 대기 요청을 받지 않을 수 있다.",
         },
       },
       {
         id: "scheduler-priority-order",
         sectionId: "priority-order",
-        intuition: "우선순위 숫자와 도착 시각을 차례로 비교합니다.",
+        intuition: "우선순위 숫자와 도착 시각을 차례로 비교한다.",
         workedExample:
-          "P의 priority=1, Q=2이면 P가 늦게 와도 먼저 검토합니다. 두 값이 모두 같으면 원문은 추가 식별자로 동률을 구분합니다.",
+          "P의 priority=1, Q=2라면 P가 늦게 와도 먼저 살핀다. 두 값이 모두 같으면 원문은 추가 식별자로 동률을 가른다.",
         boundary:
-          "우선순위가 앞서도 token·요청 수·KV 조건을 무시하지 못합니다.",
+          "우선순위가 앞서도 token·요청 수·KV 조건은 무시하지 못한다.",
         causalTrace: {
-          answer: "우선순위 숫자와 도착 시각을 차례로 비교합니다.",
+          answer: "우선순위 숫자와 도착 시각을 차례로 비교한다.",
           followUpQuestion:
-            "Scheduler FCFS · priority order이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler FCFS · priority order이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 우선순위가 앞서도 token·요청 수·KV 조건을 무시하지 못합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 우선순위가 앞서도 token·요청 수·KV 조건은 무시하지 못한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P의 priority=1, Q=2이면 P가 늦게 와도 먼저 검토합니다. 두 값이 모두 같으면 원문은 추가 식별자로 동률을 구분합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P의 priority=1, Q=2라면 P가 늦게 와도 먼저 살핀다. 두 값이 모두 같으면 원문은 추가 식별자로 동률을 가른다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 우선순위가 앞서도 token·요청 수·KV 조건을 무시하지 못합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 우선순위가 앞서도 token·요청 수·KV 조건은 무시하지 못한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 우선순위가 앞서도 token·요청 수·KV 조건을 무시하지 못합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 우선순위가 앞서도 token·요청 수·KV 조건은 무시하지 못한다.",
         },
       },
       {
         id: "scheduler-closed-loop-transition",
         sectionId: "closed-loop-update",
         intuition:
-          "배정한 계획과 돌아온 결과를 연결해야 다음 위치를 정확히 잡을 수 있습니다.",
+          "배정한 계획과 돌아온 결과를 이어야 다음 위치를 정확히 잡을 수 있다.",
         workedExample:
-          "P에 3을 배정하고 실제 처리 결과를 확인한 뒤 다음 실행에서 남은 9를 검토합니다.",
+          "P에 3을 배정하고 실제 처리 결과를 확인한 뒤, 다음 실행에서 남은 9를 살핀다.",
         boundary:
-          "선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 합니다.",
+          "선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 한다.",
         causalTrace: {
           answer:
-            "배정한 계획과 돌아온 결과를 연결해야 다음 위치를 정확히 잡을 수 있습니다.",
+            "배정한 계획과 돌아온 결과를 이어야 다음 위치를 정확히 잡을 수 있다.",
           followUpQuestion:
-            "Scheduler closed-loop state transition이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler closed-loop state transition이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P에 3을 배정하고 실제 처리 결과를 확인한 뒤 다음 실행에서 남은 9를 검토합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P에 3을 배정하고 실제 처리 결과를 확인한 뒤, 다음 실행에서 남은 9를 살핀다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 선점·취소·후보 거부·뒤늦은 출력이 counter에 반영되는 순서를 확인해야 한다.",
         },
       },
       {
         id: "chunked-prefill-interleaving",
         sectionId: "prefill-decode",
         intuition:
-          "긴 입력을 나눠 읽으면 진행 중인 답이 사이에 계산될 기회가 생깁니다.",
+          "긴 입력을 나눠 읽으면 그 사이에 진행 중인 답이 계산될 기회가 생긴다.",
         workedExample:
-          "입력 12와 상한 4의 최소 조각 수는 3이지만 실제 배정이 매번 3이면 조각은 4개입니다.",
+          "입력 12에 상한 4면 최소 조각 수는 3이지만, 실제 배정이 매번 3이면 조각은 4개다.",
         boundary:
-          "작은 조각은 준비 비용을 반복시키며 실제 대기와 다른 요청의 간섭은 별도로 측정합니다.",
+          "조각이 작으면 준비 비용이 되풀이되며, 실제 대기와 다른 요청의 간섭은 따로 잰다.",
         causalTrace: {
           answer:
-            "긴 입력을 나눠 읽으면 진행 중인 답이 사이에 계산될 기회가 생깁니다.",
+            "긴 입력을 나눠 읽으면 그 사이에 진행 중인 답이 계산될 기회가 생긴다.",
           followUpQuestion:
-            "Chunked prefill interleaving이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Chunked prefill interleaving이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 작은 조각은 준비 비용을 반복시키며 실제 대기와 다른 요청의 간섭은 별도로 측정합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 조각이 작으면 준비 비용이 되풀이되며, 실제 대기와 다른 요청의 간섭은 따로 잰다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 입력 12와 상한 4의 최소 조각 수는 3이지만 실제 배정이 매번 3이면 조각은 4개입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 입력 12에 상한 4면 최소 조각 수는 3이지만, 실제 배정이 매번 3이면 조각은 4개다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 작은 조각은 준비 비용을 반복시키며 실제 대기와 다른 요청의 간섭은 별도로 측정합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 조각이 작으면 준비 비용이 되풀이되며, 실제 대기와 다른 요청의 간섭은 따로 잰다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 작은 조각은 준비 비용을 반복시키며 실제 대기와 다른 요청의 간섭은 별도로 측정합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 조각이 작으면 준비 비용이 되풀이되며, 실제 대기와 다른 요청의 간섭은 따로 잰다.",
         },
       },
       {
         id: "scheduler-policy-starvation",
         sectionId: "scheduler-limits",
         intuition:
-          "더 높은 요청이 계속 들어오면 처리 가능한 요청도 오래 선택되지 않을 수 있습니다.",
+          "더 높은 요청이 계속 들어오면 처리할 수 있는 요청도 오래 뽑히지 않을 수 있다.",
         workedExample:
-          "P보다 우선하는 요청이 지속해서 오면 P의 요청 나이와 사용자별 지연 분포를 관측합니다.",
+          "P보다 우선하는 요청이 끊임없이 오면 P의 요청 나이와 사용자별 지연 분포를 관측한다.",
         boundary:
-          "평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있습니다.",
+          "평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있다.",
         causalTrace: {
           answer:
-            "더 높은 요청이 계속 들어오면 처리 가능한 요청도 오래 선택되지 않을 수 있습니다.",
+            "더 높은 요청이 계속 들어오면 처리할 수 있는 요청도 오래 뽑히지 않을 수 있다.",
           followUpQuestion:
-            "Scheduler policy starvation이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler policy starvation이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P보다 우선하는 요청이 지속해서 오면 P의 요청 나이와 사용자별 지연 분포를 관측합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P보다 우선하는 요청이 끊임없이 오면 P의 요청 나이와 사용자별 지연 분포를 관측한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있습니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 평균 대기나 맨 앞 요청만 보면 뒤에 밀린 요청의 기아를 놓칠 수 있다.",
         },
       },
       {
         id: "kv-pressure-preemption",
         sectionId: "preemption",
         intuition:
-          "저장 공간을 확보하려고 진행 요청을 잠시 빼고 나중에 재개합니다.",
+          "저장 공간을 얻으려고 진행 요청을 잠시 뺐다가 나중에 재개한다.",
         workedExample:
-          "P의 계산 기록을 해제하고 PREEMPTED로 전환한 뒤 waiting에 재삽입합니다.",
+          "P의 계산 기록을 해제해 PREEMPTED로 바꾼 뒤 waiting에 다시 넣는다.",
         boundary:
-          "FCFS는 앞에 넣지만 priority queue는 기존 비교 순서로 넣으며 원문 버전과 정책을 확인합니다.",
+          "FCFS는 앞에 넣지만 priority queue는 기존 비교 순서대로 넣으며, 원문 버전과 정책은 확인해야 한다.",
         causalTrace: {
           answer:
-            "저장 공간을 확보하려고 진행 요청을 잠시 빼고 나중에 재개합니다.",
+            "저장 공간을 얻으려고 진행 요청을 잠시 뺐다가 나중에 재개한다.",
           followUpQuestion:
-            "KV pressure preemption이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "KV pressure preemption이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: FCFS는 앞에 넣지만 priority queue는 기존 비교 순서로 넣으며 원문 버전과 정책을 확인합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: FCFS는 앞에 넣지만 priority queue는 기존 비교 순서대로 넣으며, 원문 버전과 정책은 확인해야 한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P의 계산 기록을 해제하고 PREEMPTED로 전환한 뒤 waiting에 재삽입합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P의 계산 기록을 해제해 PREEMPTED로 바꾼 뒤 waiting에 다시 넣는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. FCFS는 앞에 넣지만 priority queue는 기존 비교 순서로 넣으며 원문 버전과 정책을 확인합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. FCFS는 앞에 넣지만 priority queue는 기존 비교 순서대로 넣으며, 원문 버전과 정책은 확인해야 한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: FCFS는 앞에 넣지만 priority queue는 기존 비교 순서로 넣으며 원문 버전과 정책을 확인합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: FCFS는 앞에 넣지만 priority queue는 기존 비교 순서대로 넣으며, 원문 버전과 정책은 확인해야 한다.",
         },
       },
       {
         id: "recomputation-preemption-cost",
         sectionId: "preemption",
         intuition:
-          "이전에 계산한 양에서 재개 시 실제로 재사용한 기록을 빼면 반복량을 셀 수 있습니다.",
+          "전에 계산한 양에서 재개할 때 실제로 다시 쓴 기록을 빼면 반복량을 셀 수 있다.",
         workedExample:
-          "P가 8 token을 계산한 뒤 중단되고 3 token을 재사용하면 이전 계산 5 token을 반복합니다.",
+          "P가 8 token을 계산한 뒤 중단되고 3 token을 재사용하면 이전 계산 5 token을 되풀이한다.",
         boundary:
-          "새로 처리할 입력·재대기·복원 시간은 별도이며 비용이 token 수에 완전히 비례하지 않을 수 있습니다.",
+          "새로 처리할 입력·재대기·복원 시간은 따로이며, 비용이 token 수에 꼭 비례하지는 않을 수 있다.",
         causalTrace: {
           answer:
-            "이전에 계산한 양에서 재개 시 실제로 재사용한 기록을 빼면 반복량을 셀 수 있습니다.",
+            "전에 계산한 양에서 재개할 때 실제로 다시 쓴 기록을 빼면 반복량을 셀 수 있다.",
           followUpQuestion:
-            "Preemption recomputation cost이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Preemption recomputation cost이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 새로 처리할 입력·재대기·복원 시간은 별도이며 비용이 token 수에 완전히 비례하지 않을 수 있습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 새로 처리할 입력·재대기·복원 시간은 따로이며, 비용이 token 수에 꼭 비례하지는 않을 수 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P가 8 token을 계산한 뒤 중단되고 3 token을 재사용하면 이전 계산 5 token을 반복합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P가 8 token을 계산한 뒤 중단되고 3 token을 재사용하면 이전 계산 5 token을 되풀이한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 새로 처리할 입력·재대기·복원 시간은 별도이며 비용이 token 수에 완전히 비례하지 않을 수 있습니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 새로 처리할 입력·재대기·복원 시간은 따로이며, 비용이 token 수에 꼭 비례하지는 않을 수 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 새로 처리할 입력·재대기·복원 시간은 별도이며 비용이 token 수에 완전히 비례하지 않을 수 있습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 새로 처리할 입력·재대기·복원 시간은 따로이며, 비용이 token 수에 꼭 비례하지는 않을 수 있다.",
         },
       },
       {
         id: "static-batching",
         sectionId: "scheduler-overhead",
         intuition:
-          "함께 시작한 묶음의 완료를 기다리는 동안 먼저 끝난 자리가 비어 있을 수 있습니다.",
+          "함께 시작한 묶음이 끝나기를 기다리는 동안 먼저 끝난 자리는 빌 수 있다.",
         workedExample:
-          "출력 길이 40·120·200·400이면 동일한 자리 비용의 모형에서 1,600자리 중 760을 사용해 빈 비중은 52.5%입니다.",
+          "출력 길이가 40·120·200·400이면, 자리 비용이 같은 모형에서 1,600자리 중 760을 써 빈 비중은 52.5%다.",
         boundary:
-          "자리 수의 비율을 실제 GPU 이용률과 같다고 해석하지 않습니다.",
+          "자리 수의 비율을 실제 GPU 이용률과 같다고 읽지는 않는다.",
         causalTrace: {
           answer:
-            "함께 시작한 묶음의 완료를 기다리는 동안 먼저 끝난 자리가 비어 있을 수 있습니다.",
+            "함께 시작한 묶음이 끝나기를 기다리는 동안 먼저 끝난 자리는 빌 수 있다.",
           followUpQuestion:
-            "Static batching · request-level fixed batch이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Static batching · request-level fixed batch이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 자리 수의 비율을 실제 GPU 이용률과 같다고 해석하지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 자리 수의 비율을 실제 GPU 이용률과 같다고 읽지는 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 출력 길이 40·120·200·400이면 동일한 자리 비용의 모형에서 1,600자리 중 760을 사용해 빈 비중은 52.5%입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 출력 길이가 40·120·200·400이면, 자리 비용이 같은 모형에서 1,600자리 중 760을 써 빈 비중은 52.5%다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 자리 수의 비율을 실제 GPU 이용률과 같다고 해석하지 않습니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 자리 수의 비율을 실제 GPU 이용률과 같다고 읽지는 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 자리 수의 비율을 실제 GPU 이용률과 같다고 해석하지 않습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 자리 수의 비율을 실제 GPU 이용률과 같다고 읽지는 않는다.",
         },
       },
       {
         id: "dynamic-batching",
         sectionId: "scheduler-overhead",
         intuition:
-          "짧은 도착 대기 구간에 요청을 모아 한 묶음을 만들 수 있습니다.",
+          "짧은 도착 대기 구간에 요청을 모아 묶음 하나를 만들 수 있다.",
         workedExample:
-          "도착을 모아도 생성 중 묶음을 바꾸지 않는 구현이면 40·120·200·400의 길이 차이에 따른 빈 자리는 남습니다.",
+          "도착을 모아도 생성 중인 묶음을 바꾸지 않는 구현이라면 40·120·200·400의 길이 차이로 생기는 빈 자리는 남는다.",
         boundary:
-          "Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 않고 구현을 확인합니다.",
+          "Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 말고 구현을 확인한다.",
         causalTrace: {
           answer:
-            "짧은 도착 대기 구간에 요청을 모아 한 묶음을 만들 수 있습니다.",
+            "짧은 도착 대기 구간에 요청을 모아 묶음 하나를 만들 수 있다.",
           followUpQuestion:
-            "Dynamic batching · arrival-window batch이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Dynamic batching · arrival-window batch이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 않고 구현을 확인합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 말고 구현을 확인한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 도착을 모아도 생성 중 묶음을 바꾸지 않는 구현이면 40·120·200·400의 길이 차이에 따른 빈 자리는 남습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 도착을 모아도 생성 중인 묶음을 바꾸지 않는 구현이라면 40·120·200·400의 길이 차이로 생기는 빈 자리는 남는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 않고 구현을 확인합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 말고 구현을 확인한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 않고 구현을 확인합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: Dynamic batching이라는 이름만으로 생성 중 교체 여부를 단정하지 말고 구현을 확인한다.",
         },
       },
       {
         id: "request-queue-discipline",
         sectionId: "priority-order",
         intuition:
-          "대기 자료구조의 삽입·선택 규칙이 요청의 검토 순서를 만듭니다.",
+          "대기 자료구조의 삽입·선택 규칙이 요청의 검토 순서를 만든다.",
         workedExample:
-          "선점한 P를 FCFS prepend는 앞에 넣고 priority prepend는 heap에 다시 정렬해 넣습니다.",
+          "선점한 P를 FCFS prepend는 앞에 넣고, priority prepend는 heap에 다시 정렬해 넣는다.",
         boundary:
-          "대기 순서가 실제 수용 성공을 보장하지 않으며 자원 검사는 별도입니다.",
+          "대기 순서가 실제 수용 성공을 보장하지는 않으며 자원 검사는 따로다.",
         causalTrace: {
           answer:
-            "대기 자료구조의 삽입·선택 규칙이 요청의 검토 순서를 만듭니다.",
+            "대기 자료구조의 삽입·선택 규칙이 요청의 검토 순서를 만든다.",
           followUpQuestion:
-            "Request queue · queue discipline이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Request queue · queue discipline이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 대기 순서가 실제 수용 성공을 보장하지 않으며 자원 검사는 별도입니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 대기 순서가 실제 수용 성공을 보장하지는 않으며 자원 검사는 따로다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 선점한 P를 FCFS prepend는 앞에 넣고 priority prepend는 heap에 다시 정렬해 넣습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 선점한 P를 FCFS prepend는 앞에 넣고, priority prepend는 heap에 다시 정렬해 넣는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 대기 순서가 실제 수용 성공을 보장하지 않으며 자원 검사는 별도입니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 대기 순서가 실제 수용 성공을 보장하지는 않으며 자원 검사는 따로다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 대기 순서가 실제 수용 성공을 보장하지 않으며 자원 검사는 별도입니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 대기 순서가 실제 수용 성공을 보장하지는 않으며 자원 검사는 따로다.",
         },
       },
       {
         id: "scheduler-fairness",
         sectionId: "scheduler-fairness",
         intuition:
-          "받은 서비스의 단위와 시간 구간을 정한 뒤 사용자 몫을 비교합니다.",
+          "받은 서비스의 단위와 시간 구간을 먼저 정한 뒤 사용자 몫을 비교한다.",
         workedExample:
-          "입력 비용 1·출력 비용 2일 때 X의 출력 2개는 4단위, Y의 입력 3개는 3단위입니다.",
+          "입력 비용 1·출력 비용 2일 때 X의 출력 2개는 4단위, Y의 입력 3개는 3단위다.",
         boundary:
-          "VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이며 GPU 시간이나 사용자 서비스 비율의 상한이 아닙니다.",
+          "VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이지, GPU 시간이나 사용자 서비스 비율의 상한이 아니다.",
         causalTrace: {
           answer:
-            "받은 서비스의 단위와 시간 구간을 정한 뒤 사용자 몫을 비교합니다.",
+            "받은 서비스의 단위와 시간 구간을 먼저 정한 뒤 사용자 몫을 비교한다.",
           followUpQuestion:
-            "Scheduler fairness · per-client token share이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler fairness · per-client token share이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이며 GPU 시간이나 사용자 서비스 비율의 상한이 아닙니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이지, GPU 시간이나 사용자 서비스 비율의 상한이 아니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 입력 비용 1·출력 비용 2일 때 X의 출력 2개는 4단위, Y의 입력 3개는 3단위입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 입력 비용 1·출력 비용 2일 때 X의 출력 2개는 4단위, Y의 입력 3개는 3단위다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이며 GPU 시간이나 사용자 서비스 비율의 상한이 아닙니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이지, GPU 시간이나 사용자 서비스 비율의 상한이 아니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이며 GPU 시간이나 사용자 서비스 비율의 상한이 아닙니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: VTC의 2×는 서비스 절대 차이 상한과 이론 하한의 관계이지, GPU 시간이나 사용자 서비스 비율의 상한이 아니다.",
         },
       },
       {
         id: "scheduler-head-of-line-blocking",
         sectionId: "hol-blocking",
         intuition:
-          "앞 요청이 진행하지 못해 실행 가능한 뒤 요청도 기다리는 경우입니다.",
+          "앞 요청이 진행하지 못해, 실행할 수 있는 뒤 요청까지 기다리는 경우다.",
         workedExample:
-          "KV 여유 200에 앞 요청은 500, 뒤 요청은 20이 필요하면 앞 할당 실패에서 멈추는 경로에서는 둘 다 기다립니다.",
+          "KV 여유 200에 앞 요청은 500, 뒤 요청은 20이 필요하면, 앞 할당 실패에서 멈추는 경로에서는 둘 다 기다린다.",
         boundary:
-          "모든 상태가 같은 break 경로를 쓰는 것은 아니며 건너뛰기는 큰 요청의 기아와 함께 검토합니다.",
+          "모든 상태가 같은 break 경로를 타는 것은 아니며, 건너뛰기는 큰 요청의 기아와 함께 따진다.",
         causalTrace: {
           answer:
-            "앞 요청이 진행하지 못해 실행 가능한 뒤 요청도 기다리는 경우입니다.",
+            "앞 요청이 진행하지 못해, 실행할 수 있는 뒤 요청까지 기다리는 경우다.",
           followUpQuestion:
-            "Head-of-line blocking · LLM scheduler이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Head-of-line blocking · LLM scheduler이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 모든 상태가 같은 break 경로를 쓰는 것은 아니며 건너뛰기는 큰 요청의 기아와 함께 검토합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 모든 상태가 같은 break 경로를 타는 것은 아니며, 건너뛰기는 큰 요청의 기아와 함께 따진다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. KV 여유 200에 앞 요청은 500, 뒤 요청은 20이 필요하면 앞 할당 실패에서 멈추는 경로에서는 둘 다 기다립니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. KV 여유 200에 앞 요청은 500, 뒤 요청은 20이 필요하면, 앞 할당 실패에서 멈추는 경로에서는 둘 다 기다린다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 모든 상태가 같은 break 경로를 쓰는 것은 아니며 건너뛰기는 큰 요청의 기아와 함께 검토합니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 모든 상태가 같은 break 경로를 타는 것은 아니며, 건너뛰기는 큰 요청의 기아와 함께 따진다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 모든 상태가 같은 break 경로를 쓰는 것은 아니며 건너뛰기는 큰 요청의 기아와 함께 검토합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 모든 상태가 같은 break 경로를 타는 것은 아니며, 건너뛰기는 큰 요청의 기아와 함께 따진다.",
         },
       },
       {
         id: "scheduler-overhead",
         sectionId: "scheduler-overhead",
-        intuition: "배정과 준비에 쓴 CPU 시간이 실행 주기에 남는 양을 봅니다.",
+        intuition: "배정과 준비에 쓴 CPU 시간이 실행 주기에 얼마나 남는지 본다.",
         workedExample:
-          "CPU 5ms와 GPU 20ms의 직렬 주기는 25ms이고 완전한 이상적 겹침 주기는 20ms입니다.",
+          "CPU 5ms와 GPU 20ms를 직렬로 두면 주기는 25ms이고, 완전히 겹치는 이상적 주기는 20ms다.",
         boundary:
-          "겹쳐도 CPU 비용이 없어지는 것은 아니며 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있습니다.",
+          "겹쳐도 CPU 비용은 없어지지 않으며, 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있다.",
         causalTrace: {
-          answer: "배정과 준비에 쓴 CPU 시간이 실행 주기에 남는 양을 봅니다.",
+          answer: "배정과 준비에 쓴 CPU 시간이 실행 주기에 얼마나 남는지 본다.",
           followUpQuestion:
-            "Scheduler overhead · CPU time per step이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Scheduler overhead · CPU time per step이라는 답을 들으면 질문이 하나 더 생긴다. 이 개념은 어떤 막힘을 풀고, 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 겹쳐도 CPU 비용이 없어지는 것은 아니며 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 다음 조건을 놓치기 쉽다: 겹쳐도 CPU 비용은 없어지지 않으며, 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. CPU 5ms와 GPU 20ms의 직렬 주기는 25ms이고 완전한 이상적 겹침 주기는 20ms입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. CPU 5ms와 GPU 20ms를 직렬로 두면 주기는 25ms이고, 완전히 겹치는 이상적 주기는 20ms다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 겹쳐도 CPU 비용이 없어지는 것은 아니며 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있습니다.",
+            "원리를 적용해도 남는 비용과 경계가 있다. 겹쳐도 CPU 비용은 없어지지 않으며, 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 겹쳐도 CPU 비용이 없어지는 것은 아니며 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 이 설명은 다음 경계를 넘지 않을 때에만 적용한다: 겹쳐도 CPU 비용은 없어지지 않으며, 전달·동기화·결과 의존성 때문에 실제 주기가 더 길 수 있다.",
         },
       },
     ],
@@ -64873,7 +64873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "R1·R2가 각각 1 token을 쓰면 전체 예산 5 중 P에 얼마를 배정하나요?",
+          "R1·R2가 1 token씩 쓰면 전체 예산 5 중 P에는 얼마를 배정할까?",
         answerChecklist: ["3 token", "5−1−1", "요청별 상한 4도 적용", "합계 5"],
         sectionId: "schedule-method",
         requiredConcepts: [
@@ -64884,7 +64884,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "P의 입력 12와 chunk 상한 4에서 최소 횟수와 매번 3을 받을 때 실제 횟수를 구하세요.",
+          "P의 입력 12와 chunk 상한 4에서, 최소 횟수는 몇 번이고 매번 3을 받을 때 실제 횟수는 몇 번일까?",
         answerChecklist: ["최소 3", "실제 4", "상한과 배정량 구분"],
         sectionId: "prefill-decode",
         requiredConcepts: ["chunked-prefill-interleaving"],
@@ -64892,7 +64892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Priority가 1인 늦은 P와 2인 이른 Q 중 누구를 먼저 검토하나요?",
+          "Priority가 1인 늦은 P와 2인 이른 Q 가운데 누구를 먼저 살필까?",
         answerChecklist: ["P", "작은 값 우선", "자원 검사 별도"],
         sectionId: "priority-order",
         requiredConcepts: [
@@ -64903,7 +64903,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "선점한 P를 FCFS와 priority queue의 prepend가 각각 어디에 넣나요?",
+          "선점한 P를 FCFS와 priority queue의 prepend는 각각 어디에 넣을까?",
         answerChecklist: [
           "FCFS 앞",
           "priority 기존 정렬",
@@ -64918,7 +64918,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "P가 8 token을 계산한 뒤 3 token만 재사용하면 이전 계산 중 얼마를 반복하나요?",
+          "P가 8 token을 계산한 뒤 3 token만 재사용하면 이전 계산 중 얼마를 되풀이할까?",
         answerChecklist: ["5 token", "실제 재사용량", "새 입력과 구분"],
         sectionId: "preemption",
         requiredConcepts: ["recomputation-preemption-cost"],
@@ -64926,7 +64926,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CPU 5ms와 GPU 20ms의 직렬 주기와 GPU 작업 시간 비율을 계산하세요.",
+          "CPU 5ms와 GPU 20ms의 직렬 주기와 GPU 작업 시간 비율은 얼마일까?",
         answerChecklist: ["25ms", "20/25", "80%", "이상적 겹침은 20ms"],
         sectionId: "scheduler-overhead",
         requiredConcepts: ["scheduler-overhead"],
@@ -64934,7 +64934,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "P에 3 token을 배정했는데 결과 확인 없이 계산 위치를 확정할 때 어떤 문제가 생기나요?",
+          "P에 3 token을 배정한 뒤 결과를 확인하지 않고 계산 위치를 확정하면 어떤 문제가 생길까?",
         answerChecklist: [
           "계획과 결과 구분",
           "취소·선점",
@@ -64950,7 +64950,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "동일한 자리 비용에서 길이 40·120·200·400의 빈 비중을 구하고 도착을 모으는 것만으로 해결되지 않는 이유를 설명하세요.",
+          "자리 비용이 같을 때 길이 40·120·200·400의 빈 비중은 얼마이고, 도착을 모으는 것만으로는 왜 풀리지 않을까?",
         answerChecklist: [
           "760/1600 사용",
           "빈 비중 52.5%",
@@ -64963,7 +64963,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "KV 여유 200에서 앞 요청 500·뒤 요청 20이면 어떤 대기가 생기며 건너뛰기에는 어떤 한계가 있나요?",
+          "KV 여유 200에 앞 요청 500·뒤 요청 20이면 어떤 대기가 생기고, 건너뛰기에는 어떤 한계가 있을까?",
         answerChecklist: [
           "앞 할당 실패 경로",
           "뒤 요청도 대기",
@@ -64979,7 +64979,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "VTC에서 입력 비용 1·출력 비용 2·최대 입력 12·용량 20이면 차이 상한은 얼마이며 무엇을 보장하지 않나요?",
+          "VTC에서 입력 비용 1·출력 비용 2·최대 입력 12·용량 20이면 차이 상한은 얼마이고, 무엇은 보장하지 않을까?",
         answerChecklist: [
           "80 서비스 단위",
           "2×max(12,40)",
@@ -64997,15 +64997,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
         href: "https://arxiv.org/abs/2403.02310",
         problem:
-          "긴 full prefill이 ongoing decode batch를 멈춰 time-between-token tail을 악화시키고 pipeline iteration 불균형을 만드는 문제",
+          "긴 full prefill이 ongoing decode batch를 멈춰 세워 time-between-token tail을 악화시키고 pipeline iteration의 불균형을 만드는 문제",
         contribution:
-          "Prompt를 near-equal chunk로 나누고 decode를 먼저 유지한 채 남은 token budget에 prefill을 넣는 stall-free scheduling 제안",
+          "Prompt를 비슷한 크기의 chunk로 나누고 decode를 먼저 유지한 채 남은 token budget에 prefill을 넣는 stall-free scheduling을 제안했다.",
         assumptions:
           "논문의 Sarathi-Serve implementation·models·A100 GPU·single/pipeline parallel·workload와 latency constraint",
         evidenceScope:
           "Chunked prefill·stall-free batching의 설계와 논문이 보고한 serving capacity·tail latency·pipeline bubble 범위",
         notClaim:
-          "현재 vLLM의 chunked-prefill implementation이 논문과 동일하거나 보고된 2.6×·3.7×·5.6× 개선이 임의 배포에서 재현된다는 뜻은 아님",
+          "현재 vLLM의 chunked-prefill 구현이 논문과 같다거나, 보고된 2.6×·3.7×·5.6× 개선이 임의의 배포에서 재현된다는 뜻은 아니다.",
         sectionId: "paper-sarathi",
       },
       {
@@ -65014,13 +65014,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Run-to-completion serving에서 긴 generation job이 짧은 job을 막아 response-time tail을 악화시키는 head-of-line blocking",
         contribution:
-          "Output-token 경계 preemption, input length를 이용한 skip-join MLFQ, GPU-host state offload·reload를 결합한 FastServe 제안",
+          "Output-token 경계의 preemption, input length를 이용한 skip-join MLFQ, GPU-host state offload·reload를 결합한 FastServe를 제안했다.",
         assumptions:
           "논문의 FastServe distributed architecture·MLFQ·memory offloading·models·hardware·arrival/workload와 latency metric",
         evidenceScope:
           "Preemptive LLM scheduling과 state offload 설계 및 논문에 보고된 average·tail latency constraint 범위",
         notClaim:
-          "현재 vLLM V1이 FastServe MLFQ나 host offload를 사용하거나 논문의 throughput 배수가 vLLM recomputation path에 적용된다는 뜻은 아님",
+          "현재 vLLM V1이 FastServe의 MLFQ나 host offload를 쓴다거나, 논문의 throughput 배수가 vLLM의 recomputation 경로에 적용된다는 뜻은 아니다.",
         sectionId: "paper-fastserve",
       },
       {
@@ -65028,295 +65028,295 @@ export const ARTICLE_LEARNING: Readonly<
           "Orca: A Distributed Serving System for Transformer-Based Generative Models",
         href: "https://www.usenix.org/conference/osdi22/presentation/yu",
         problem:
-          "Request 단위로 batch 를 고정하면 먼저 끝난 요청의 결과가 batch 종료까지 client 에게 돌아가지 못하고 늦게 온 요청은 batch 종료까지 들어오지 못합니다.",
+          "Request 단위로 batch를 고정하면 먼저 끝난 요청의 결과는 batch가 끝날 때까지 client에게 돌아가지 못하고, 늦게 온 요청은 batch가 끝날 때까지 들어오지 못한다.",
         contribution:
-          "Iteration 이 끝날 때마다 batch 를 다시 고르는 iteration-level scheduling 과 phase 가 다른 요청을 함께 실행하는 selective batching 을 제안했습니다.",
+          "Iteration이 끝날 때마다 batch를 다시 고르는 iteration-level scheduling과, phase가 다른 요청을 함께 실행하는 selective batching을 제안했다.",
         assumptions:
-          "OSDI 2022 당시의 GPT-3 175B·GPU·workload 와 저자 구현을 기준으로 합니다.",
+          "OSDI 2022 당시의 GPT-3 175B·GPU·workload와 저자 구현이 기준이다.",
         evidenceScope:
-          "같은 지연 조건에서 FasterTransformer 대비 36.9× 처리량은 저자 자기보고 system 결과이며 이 글은 batch 고정이 만드는 두 대기와 그 해법이라는 원리만 가져옵니다.",
+          "같은 지연 조건에서 FasterTransformer 대비 36.9× 처리량이라는 값은 저자가 스스로 보고한 system 결과다. 이 글은 batch 고정이 만드는 두 대기와 그 해법이라는 원리만 가져온다.",
         notClaim:
-          "vLLM 의 continuous batching 이 Orca 구현과 같다거나 같은 배수가 다른 model·workload 에서 재현된다는 뜻은 아닙니다.",
+          "vLLM의 continuous batching이 Orca 구현과 같다거나, 같은 배수가 다른 model·workload에서 재현된다는 뜻은 아니다.",
         sectionId: "paper-orca",
       },
       {
         title: "Fairness in Serving Large Language Models",
         href: "https://arxiv.org/abs/2401.00588",
         problem:
-          "Rate limit 은 한 client 가 queue 를 독점하는 것을 막지만 여유가 있을 때도 그 client 를 막아 자원을 놀리고, 요청 길이를 미리 알 수 없는 LLM 에서는 요청 수 기준 공정성이 token 기준으로는 크게 기웁니다.",
+          "Rate limit은 한 client가 queue를 독점하지 못하게 막지만 여유가 있을 때도 그 client를 막아 자원을 놀린다. 게다가 요청 길이를 미리 알 수 없는 LLM에서는 요청 수 기준의 공정성이 token 기준으로는 크게 기운다.",
         contribution:
-          "Client 마다 처리한 input·output token 을 counter 로 누적하고 가장 작은 client 부터 admission 하는 Virtual Token Counter 를 continuous batching 위에 제안하고 backlogged client 사이 service 차이의 2× 상한을 증명했습니다.",
+          "Client마다 처리한 input·output token을 counter에 누적하고 가장 작은 client부터 admission하는 Virtual Token Counter를 continuous batching 위에 제안했고, backlogged client 사이 service 차이의 2× 상한을 증명했다.",
         assumptions:
-          "논문의 token cost 정의, batch 안의 병렬 실행, 저자 구현과 실험 workload 를 전제로 합니다.",
+          "논문의 token cost 정의, batch 안의 병렬 실행, 저자 구현과 실험 workload가 전제다.",
         evidenceScope:
-          "정리 4.4의 지속 대기 사용자 간 서비스 절대 차이 상한과 정리 4.8의 관련 하한입니다.",
+          "정리 4.4가 보인 것은 지속해서 대기하는 사용자 간 서비스 절대 차이의 상한이고, 정리 4.8은 이에 관련한 하한이다.",
         notClaim:
-          "두 사용자의 서비스 비율이나 GPU 시간 비율이 2배 이내라는 뜻이 아니며 임의의 선점 정책에 그대로 적용하지 않습니다.",
+          "두 사용자의 서비스 비율이나 GPU 시간 비율이 2배 이내라는 뜻이 아니며, 임의의 선점 정책에 그대로 적용하지 않는다.",
         sectionId: "paper-vtc",
       },
     ],
     entryNote:
-      "기존 답 두 개와 긴 입력 하나를 전체 예산 5 안에서 1·1·3으로 배정하는 사례에서 시작합니다.",
+      "기존 답 둘과 긴 입력 하나를 전체 예산 5 안에서 1·1·3으로 배정하는 사례에서 출발한다.",
   },
   "ai/vllm-paged-attention": {
     coreIdea:
-      "요청의 논리 순서와 실제 KV 저장 위치를 block table로 연결하고 필요한 만큼 공간을 추가합니다. 공유 참조와 복사 수명을 보존하면서 prefix를 재사용하며, 단순 full-block 모형과 고정 버전의 partial-hit CoW 경로를 구분합니다.",
+      "요청의 논리 순서와 실제 KV 저장 위치를 block table로 연결하고 필요한 만큼 공간을 더한다. 공유 참조와 복사 수명을 지키면서 prefix를 재사용하며, 단순 full-block 모형과 고정 버전의 partial-hit CoW 경로를 구분한다.",
     assumedKnowledge: [
       {
         id: "autoregressive-decoding",
-        role: "확정 token이 다음 token의 조건이 되어 request state가 순차적으로 늘어나는 이유를 사용합니다.",
+        role: "확정 token이 다음 token의 조건이 되어 request state가 순차적으로 늘어나는 이유를 사용한다.",
       },
       {
         id: "kv-cache-decode-state",
-        role: "과거 token의 layer별 K·V를 저장해 decode 재계산을 줄이는 memory state를 출발점으로 사용합니다.",
+        role: "과거 token의 layer별 K·V를 저장해 decode 재계산을 줄이는 memory state를 출발점으로 쓴다.",
       },
       {
         id: "serving-iteration-resource-feasibility",
-        role: "Scheduler가 선택한 token을 실행하려면 KV block demand가 free pool을 넘지 않아야 함을 전제로 합니다.",
+        role: "Scheduler가 고른 token을 실행하려면 KV block demand가 free pool을 넘지 않아야 한다는 것을 전제로 한다.",
       },
       {
         id: "scheduler-request-progress-gap",
-        role: "이번 iteration에 배정된 new token과 speculative lookahead가 allocation demand로 내려오는 경로를 읽습니다.",
+        role: "이번 iteration에 배정된 new token과 speculative lookahead가 allocation demand로 내려오는 경로를 읽는다.",
       },
       {
         id: "kv-pool-capacity-budget",
-        role: "Layer·KV head·head dimension·dtype이 physical KV pool의 전체 token capacity를 정하는 계산을 재사용합니다.",
+        role: "Layer·KV head·head dimension·dtype이 physical KV pool의 전체 token capacity를 정하는 계산을 다시 쓴다.",
       },
       {
         id: "beam-search",
-        role: "매 step 상위 k개 candidate만 남기는 pruning이 branch 공유 관계를 바꾸는 원인으로 사용합니다.",
+        role: "매 step 상위 k개 candidate만 남기는 pruning을 branch 공유 관계가 바뀌는 원인으로 삼는다.",
       },
     ],
     introducedHere: [
       {
         id: "paged-kv-block-allocation",
-        role: "Variable-length sequence를 fixed-size block의 on-demand allocation으로 바꾸고 마지막 block의 내부 fragmentation을 계산합니다.",
+        role: "Variable-length sequence를 fixed-size block의 on-demand allocation으로 바꾸고 마지막 block의 내부 fragmentation을 계산한다.",
       },
       {
         id: "kv-block-address-translation",
-        role: "Logical token position을 request block table과 offset으로 physical KV slot에 연결합니다.",
+        role: "Logical token position을 request block table과 offset으로 physical KV slot에 잇는다.",
       },
       {
         id: "pagedattention-memory-kernel-boundary",
-        role: "Block manager·paged attention kernel·scheduler의 서로 다른 책임을 구분합니다.",
+        role: "Block manager·paged attention kernel·scheduler의 서로 다른 책임을 구분한다.",
       },
       {
         id: "kv-block-reference-ownership",
-        role: "공유 block의 요청 참조와 복사·전송 pin을 구분해 안전한 물리 재사용 조건을 설명합니다.",
+        role: "공유 block의 요청 참조와 복사·전송 pin을 구분해 물리 재사용이 안전한 조건을 설명한다.",
       },
       {
         id: "kv-free-queue-eviction",
-        role: "Free 목록에 남은 cache 내용, hash 항목 제거, 물리 공간 재사용을 구분합니다.",
+        role: "Free 목록에 남은 cache 내용, hash 항목 제거, 물리 공간 재사용을 구분한다.",
       },
       {
         id: "kv-manager-allocation-contract",
-        role: "Cache hit·기존 partial block·new/lookahead token을 새 physical block demand와 성공·실패로 변환합니다.",
+        role: "Cache hit·기존 partial block·new/lookahead token을 새 physical block demand와 성공·실패로 바꾼다.",
       },
       {
         id: "hybrid-cache-group-coordination",
-        role: "Full·sliding-window attention과 recurrent state가 섞일 때 compatible layer별 cache group을 함께 조율합니다.",
+        role: "Full·sliding-window attention과 recurrent state가 섞일 때 compatible layer별 cache group을 함께 조율한다.",
       },
       {
         id: "chained-prefix-block-hash",
-        role: "Parent hash·current full-block token·extra identity를 결합해 causal prefix cache key를 만듭니다.",
+        role: "Parent hash·current full-block token·extra identity를 합쳐 causal prefix cache key를 만든다.",
       },
       {
         id: "automatic-prefix-cache-scope",
-        role: "35-token 입력의 앞32 hit로 남는3을 계산하고 full-block 기본 모형과 partial-hit 확장을 구분합니다.",
+        role: "35-token 입력의 앞32 hit로 남는 3을 계산하고 full-block 기본 모형과 partial-hit 확장을 구분한다.",
       },
       {
         id: "kv-internal-fragmentation",
-        role: "배정됐지만 쓰이지 않는 KV slot을 연속 예약과 fixed-size block에서 각각 계산합니다.",
+        role: "배정됐지만 쓰이지 않는 KV slot을 연속 예약과 fixed-size block에서 각각 계산한다.",
       },
       {
         id: "kv-external-fragmentation",
-        role: "같은 group의 고정 block을 연결해 연속 공간 부족을 줄이며 다른 수용 조건은 남는다고 설명합니다.",
+        role: "같은 group의 고정 block을 이어 연속 공간 부족을 줄이되 다른 수용 조건은 남는다고 설명한다.",
       },
       {
         id: "kv-block-allocator",
-        role: "Free pool을 소유하고 allocate·free 두 연산으로 block 소유자를 바꾸는 BlockPool의 역할을 정합니다.",
+        role: "Free pool을 소유하고 allocate·free 두 연산으로 block 소유자를 바꾸는 BlockPool의 역할을 정한다.",
       },
       {
         id: "kv-sequence-fork-copy-on-write",
-        role: "Block table 복사와 ref 증가로 prompt를 공유하고 쓰기 시 block 하나만 복사하는 fork 절차를 설명합니다.",
+        role: "Block table 복사와 ref 증가로 prompt를 공유하고 쓸 때 block 하나만 복사하는 fork 절차를 설명한다.",
       },
       {
         id: "beam-branch-kv-sharing",
-        role: "Beam pruning이 ref를 내려 block을 되돌리고 새 candidate가 공유 block에 쓸 때만 복사하는 동적 공유를 추적합니다.",
+        role: "Beam pruning이 ref를 내려 block을 돌려주고 새 candidate가 공유 block에 쓸 때만 복사하는 동적 공유를 따라간다.",
       },
       {
         id: "kv-prefix-block-sharing",
-        role: "Hash lookup으로 찾은 full block을 여러 request가 함께 가리켜 memory를 아끼는 상태와 fork와의 차이를 구분합니다.",
+        role: "Hash lookup으로 찾은 full block을 여러 request가 함께 가리켜 memory를 아끼는 상태와 fork의 차이를 구분한다.",
       },
       {
         id: "prefix-cache-hit-rate",
-        role: "Token 단위 hit rate와 request 단위 hit rate를 정의하고 절감량과의 관계를 계산합니다.",
+        role: "Token 단위 hit rate와 request 단위 hit rate를 정의하고 절감량과의 관계를 계산한다.",
       },
       {
         id: "prefix-cache-locality",
-        role: "Replica 배치와 eviction 시점이라는 두 축이 논리적 반복률과 실제 hit 사이를 벌리는 이유를 설명합니다.",
+        role: "Replica 배치와 eviction 시점이라는 두 축이 논리적 반복률과 실제 hit 사이를 벌리는 이유를 설명한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "paged-kv-block-allocation",
         sectionId: "fragmentation-kinds",
-        intuition: "필요 길이를 고정 크기 공간으로 나누고 올림해 할당합니다.",
+        intuition: "필요한 길이를 고정 크기 공간으로 나누고 올림해 할당한다.",
         workedExample:
-          "B=16, A=35이면 3개 block, 48칸 중 13칸이 비며 길이 49에는 4개가 필요합니다.",
+          "B=16, A=35이면 block 3개, 48칸 중 13칸이 비고 길이 49에는 4개가 필요하다.",
         boundary:
-          "한 full-attention group의 slot 모형입니다. 다른 group·정렬·lookahead·추가 복사는 별도로 셉니다.",
+          "full-attention group 하나의 slot 모형이다. 다른 group·정렬·lookahead·추가 복사는 따로 센다.",
       },
       {
         id: "kv-block-address-translation",
         sectionId: "logical-physical-address",
-        intuition: "요청 안의 위치를 block 번호와 내부 위치로 나눕니다.",
+        intuition: "요청 안의 위치를 block 번호와 내부 위치로 나눈다.",
         workedExample:
-          "A가 38 token을 계산한 뒤 j=37은 table[2]=P9의 offset 5입니다.",
+          "A가 38 token을 계산한 뒤라면 j=37은 table[2]=P9의 offset 5다.",
         boundary:
-          "A가 아직 35 token이면 위치 37은 유효하지 않습니다. tensor stride와 실행 완료도 맞아야 합니다.",
+          "A가 아직 35 token이면 위치 37은 유효하지 않다. tensor stride와 실행 완료도 맞아야 한다.",
       },
       {
         id: "pagedattention-memory-kernel-boundary",
         sectionId: "memory-kernel-boundary",
         intuition:
-          "공간의 소유·재사용과 실제 주소로 읽는 계산은 다른 역할이지만 규약이 맞아야 합니다.",
+          "공간의 소유·재사용과 실제 주소로 읽는 계산은 다른 역할이지만 규약은 맞아야 한다.",
         workedExample:
-          "A의 P9[5]를 kernel이 읽는 동안 manager가 P9를 다른 내용으로 재사용하면 안 됩니다.",
+          "A의 P9[5]를 kernel이 읽는 동안 manager가 P9를 다른 내용으로 재사용해서는 안 된다.",
         boundary:
-          "주소가 맞아도 KV 내용·유효 길이·복사 완료 순서가 틀리면 계산 결과가 깨집니다.",
+          "주소가 맞아도 KV 내용·유효 길이·복사 완료 순서가 틀리면 계산 결과가 깨진다.",
       },
       {
         id: "kv-block-reference-ownership",
         sectionId: "block-pool",
-        intuition: "마지막 사용이 끝나기 전에는 공유 공간을 덮어쓰지 않습니다.",
+        intuition: "마지막 사용이 끝나기 전에는 공유 공간을 덮어쓰지 않는다.",
         workedExample:
-          "P7을 A·B가 공유하면 ref=2, A가 끝나면 1이므로 B를 위해 유지합니다.",
+          "P7을 A·B가 공유하면 ref=2이고, A가 끝나면 1이므로 B를 위해 남긴다.",
         boundary:
-          "실제 ref에는 복사·전송을 위한 추가 pin도 있을 수 있어 table 참조 수만 세면 부족합니다.",
+          "실제 ref에는 복사·전송을 위한 추가 pin도 있을 수 있어 table 참조 수만 세면 모자란다.",
       },
       {
         id: "kv-free-queue-eviction",
         sectionId: "block-pool",
         intuition:
-          "Free 목록에 예전 cache 내용이 남아 있어도 새 용도로 다시 줄 후보일 수 있습니다.",
+          "Free 목록에 예전 cache 내용이 남아 있어도 새 용도로 다시 내줄 후보일 수 있다.",
         workedExample:
-          "B까지 P7을 놓아 ref=0이 되어도 hash가 남으면 다음 요청이 hit하고 touch할 수 있습니다.",
+          "B까지 P7을 놓아 ref=0이 되어도 hash가 남아 있으면 다음 요청이 hit해 touch할 수 있다.",
         boundary:
-          "Hash lookup 항목만 제거하는 evict_blocks와 physical 공간 재사용은 다른 동작입니다.",
+          "Hash lookup 항목만 지우는 evict_blocks와 physical 공간 재사용은 다른 동작이다.",
       },
       {
         id: "kv-manager-allocation-contract",
         sectionId: "kv-cache-manager",
         intuition:
-          "최종 길이를 block 수로 바꾼 뒤 현재 보유량과 추가 예약을 반영합니다.",
+          "최종 길이를 block 수로 바꾼 뒤 지금의 보유량과 추가 예약을 반영한다.",
         workedExample:
-          "A의 35→38에는 ceil(38/16)−3=0개, 이어 49에는 4−3=1개를 추가합니다.",
+          "A의 35→38에는 ceil(38/16)−3=0개, 이어 49에는 4−3=1개를 더한다.",
         boundary:
-          "전용 tail을 가진 진행 요청 식입니다. 신규 hit의 free 차감과 partial-hit CoW 예약은 별도입니다.",
+          "전용 tail을 가진 진행 요청의 식이다. 신규 hit의 free 차감과 partial-hit CoW 예약은 따로다.",
       },
       {
         id: "hybrid-cache-group-coordination",
         sectionId: "hybrid-cache-groups",
-        intuition: "서로 다른 층의 보존 규칙을 group별로 계산해 함께 맞춥니다.",
+        intuition: "층마다 다른 보존 규칙을 group별로 계산해 함께 맞춘다.",
         workedExample:
-          "A의 49-token 전체 보존 식을 일부 창만 남기는 층이나 Mamba 상태에 그대로 곱하지 않습니다.",
+          "A의 49-token 전체 보존 식을 일부 창만 남기는 층이나 Mamba 상태에 그대로 곱하지 않는다.",
         boundary:
-          "Physical block·hash 단위와 manager별 partial hit 지원 조건을 확인해야 합니다.",
+          "Physical block·hash 단위와 manager별 partial hit 지원 조건을 확인해야 한다.",
       },
       {
         id: "chained-prefix-block-hash",
         sectionId: "prefix-caching",
         intuition:
-          "앞 구간의 hash를 현재 구간의 token과 함께 넣어 문맥을 잇습니다.",
+          "앞 구간의 hash를 현재 구간의 token과 함께 넣어 문맥을 잇는다.",
         workedExample:
-          "P2에 대응하는 H1은 P7의 H0와 token 16–31을 함께 입력으로 사용합니다.",
+          "P2에 대응하는 H1은 P7의 H0와 token 16–31을 함께 입력으로 쓴다.",
         boundary:
-          "NONE_HASH는 seed 또는 임의 byte로 초기화하며 모델·namespace·extra 조건의 일치를 별도로 보장해야 합니다.",
+          "NONE_HASH는 seed 또는 임의 byte로 초기화하며, 모델·namespace·extra 조건이 일치하는지는 따로 보장해야 한다.",
       },
       {
         id: "automatic-prefix-cache-scope",
         sectionId: "prefix-caching",
-        intuition: "앞부분의 KV를 재사용하면 남은 입력을 새로 계산합니다.",
+        intuition: "앞부분의 KV를 재사용하면 남은 입력만 새로 계산한다.",
         workedExample:
-          "A가 만든 앞 32 token을 B가 hit하면 길이 35 중 3 token의 prefill이 남습니다.",
+          "A가 만든 앞 32 token을 B가 hit하면 길이 35 중 3 token의 prefill이 남는다.",
         boundary:
-          "새 답 전체를 저장한 것은 아니며 첫 출력이 prefill에서 나올 수 있어 출력 N개와 decode N회를 동일시하지 않습니다.",
+          "새 답 전체를 저장한 것은 아니며, 첫 출력이 prefill에서 나올 수 있어 출력 N개와 decode N회를 같게 보지 않는다.",
       },
       {
         id: "kv-internal-fragmentation",
         sectionId: "fragmentation-kinds",
-        intuition: "할당한 마지막 block의 아직 쓰지 않은 slot입니다.",
-        workedExample: "A=35일 때 48−35=13칸, A=38일 때 10칸이 비어 있습니다.",
+        intuition: "할당한 마지막 block에서 아직 쓰지 않은 slot이다.",
+        workedExample: "A=35일 때 48−35=13칸, A=38일 때 10칸이 비어 있다.",
         boundary:
-          "평균 약 절반은 길이 나머지 분포에 의존하며 모든 부하에 고정된 값이 아닙니다.",
+          "평균이 약 절반이라는 것은 길이 나머지의 분포에 달린 값이며 모든 부하에 고정된 값이 아니다.",
       },
       {
         id: "kv-external-fragmentation",
         sectionId: "fragmentation-kinds",
         intuition:
-          "전체 빈 공간이 충분해도 연속된 자리 부족으로 할당하지 못하는 문제입니다.",
+          "전체 빈 공간이 충분해도 연속된 자리가 모자라 할당하지 못하는 문제다.",
         workedExample:
-          "P7·P2·P9가 흩어져 있어도 table로 연결하면 A의 35 token을 보관합니다.",
+          "P7·P2·P9가 흩어져 있어도 table로 이으면 A의 35 token을 보관한다.",
         boundary:
-          "같은 group의 고정 크기 block 범위의 설명이며 시스템 전체 수용 조건이 free 수 하나로 줄지는 않습니다.",
+          "같은 group의 고정 크기 block 범위에 대한 설명이며, 시스템 전체 수용 조건이 free 수 하나로 줄지는 않는다.",
       },
       {
         id: "kv-block-allocator",
         sectionId: "kv-cache-manager",
         intuition:
-          "확보 가능한 수량을 검사하고 이전 identity를 제거한 뒤 공간을 넘깁니다.",
-        workedExample: "A가 49로 늘 때 P5 하나를 확보하고 table 끝에 붙입니다.",
+          "확보할 수 있는 수량을 검사하고 이전 identity를 지운 뒤에 공간을 넘긴다.",
+        workedExample: "A가 49로 늘면 P5 하나를 확보해 table 끝에 붙인다.",
         boundary:
-          "반환 시 ref와 hash를 보며 현 원문은 hash 없는 block을 앞에, 있는 block을 뒤에 둡니다.",
+          "반환할 때 ref와 hash를 보며, 지금 원문은 hash 없는 block을 앞에, 있는 block을 뒤에 둔다.",
       },
       {
         id: "kv-sequence-fork-copy-on-write",
         sectionId: "sequence-forking",
-        intuition: "공유한 tail을 바꾸기 전에 해당 실행의 공간으로 나눕니다.",
+        intuition: "공유한 tail을 바꾸기 전에 해당 실행의 공간으로 나눈다.",
         workedExample:
-          "35-token A를 두 갈래로 나누면 P9를 공유하다 첫 쓰기 때 P3로 복사해 총 4개 block이 됩니다.",
+          "35-token A를 두 갈래로 나누면 P9를 함께 쓰다가 첫 쓰기 때 P3로 복사해 모두 4개 block이 된다.",
         boundary:
-          "논문의 fork 모형이며 현 partial-hit 경로는 복사 출발·도착 block에 추가 ref를 유지합니다.",
+          "논문의 fork 모형이며, 지금의 partial-hit 경로는 복사 출발·도착 block에 추가 ref를 유지한다.",
       },
       {
         id: "beam-branch-kv-sharing",
         sectionId: "beam-branch-sharing",
-        intuition: "후보를 버릴 때 그 후보의 보유 참조만 놓습니다.",
+        intuition: "후보를 버릴 때는 그 후보의 보유 참조만 놓는다.",
         workedExample:
-          "두 갈래 중 A1을 버려도 A2가 읽는 P7·P2는 ref가 남아 유지됩니다.",
+          "두 갈래 중 A1을 버려도 A2가 읽는 P7·P2는 ref가 남아 유지된다.",
         boundary:
-          "현재 엔진의 beam API와 원 논문의 fork API를 같은 것으로 가정하지 않습니다.",
+          "지금 엔진의 beam API와 원 논문의 fork API를 같은 것으로 가정하지 않는다.",
       },
       {
         id: "kv-prefix-block-sharing",
         sectionId: "prefix-sharing",
         intuition:
-          "다른 요청의 table이 같은 앞부분의 physical block을 가리킵니다.",
+          "다른 요청의 table이 같은 앞부분의 physical block을 가리킨다.",
         workedExample:
-          "A=[P7,P2,P9], B=[P7,P2,P11]이면 table 항목은 6개지만 실제 block은 4개입니다.",
+          "A=[P7,P2,P9], B=[P7,P2,P11]이면 table 항목은 6개지만 실제 block은 4개다.",
         boundary:
-          "기본 full-block 사례와 더 작은 hash 단위의 partial-hit CoW를 구분합니다. 새 token마다 반드시 새 block이 필요한 것은 아닙니다.",
+          "기본 full-block 사례와 hash 단위가 더 작은 partial-hit CoW를 구분한다. 새 token마다 반드시 새 block이 필요한 것은 아니다.",
       },
       {
         id: "prefix-cache-hit-rate",
         sectionId: "prefix-operations",
         intuition:
-          "조회 token 비중과 한 번이라도 hit한 요청 비중을 따로 셉니다.",
+          "조회 token 비중과 한 번이라도 hit한 요청의 비중을 따로 센다.",
         workedExample:
-          "10×35 조회에서 9×32 hit이면 token 비율은 288/350≈82.29%, 요청 비율은 90%입니다.",
+          "10×35 조회에서 9×32가 hit이면 token 비율은 288/350≈82.29%, 요청 비율은 90%다.",
         boundary:
-          "약 7.71%p 차이는 시간 절감률 차이가 아닙니다. 조회와 실제 실행 때의 유효성도 확인합니다.",
+          "약 7.71%p 차이는 시간 절감률의 차이가 아니다. 조회 때와 실제 실행 때의 유효성도 확인한다.",
       },
       {
         id: "prefix-cache-locality",
         sectionId: "cache-locality",
         intuition:
-          "같은 prefix가 도착한 replica에 필요한 시점까지 남아 있어야 합니다.",
+          "같은 prefix가 요청이 도착한 replica에 필요한 시점까지 남아 있어야 한다.",
         workedExample:
-          "10개를 순차 처리하고 첫 요청만 miss이면 replica 1·2·8개에서 request hit는 90·80·20%입니다.",
+          "10개를 순서대로 처리하고 첫 요청만 miss라면 replica 1·2·8개에서 request hit는 90·80·20%다.",
         boundary:
-          "동시 도착·eviction·중간 touch·부하 편향이 있으면 이 단순 warmup 계산은 달라집니다.",
+          "동시 도착·eviction·중간 touch·부하 편향이 있으면 이 단순한 warmup 계산은 달라진다.",
       },
     ],
     conceptStages: [
@@ -65383,7 +65383,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B=16에서 A의 35 token에는 block과 빈 slot이 각각 몇 개인가요?",
+          "B=16일 때 A의 35 token에는 block과 빈 slot이 각각 몇 개인가?",
         answerChecklist: ["3개", "48칸", "빈 13칸", "올림 나눗셈"],
         sectionId: "fragmentation-kinds",
         requiredConcepts: [
@@ -65394,7 +65394,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A가 38 token을 계산했고 table=[P7,P2,P9]이면 위치 37은 어디인가요?",
+          "A가 38 token을 계산했고 table=[P7,P2,P9]라면 위치 37은 어디인가?",
         answerChecklist: ["logical 2", "P9", "offset 5", "35일 때는 미계산"],
         sectionId: "logical-physical-address",
         requiredConcepts: ["kv-block-address-translation"],
@@ -65402,7 +65402,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A·B가 P7을 공유한 뒤 A만 끝나면 P7의 ref와 재사용 여부는 어떻게 되나요?",
+          "A·B가 P7을 공유한 뒤 A만 끝나면 P7의 ref와 재사용 여부는 어떻게 되는가?",
         answerChecklist: [
           "2에서 1",
           "B가 사용",
@@ -65418,7 +65418,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전용 tail의 A가 35→38→49로 늘 때 각 단계의 추가 block을 구하세요.",
+          "전용 tail을 가진 A가 35→38→49로 늘 때 단계마다 추가 block은 몇 개인가?",
         answerChecklist: ["0개", "1개", "3개에서 4개", "lookahead 0"],
         sectionId: "kv-cache-manager",
         requiredConcepts: [
@@ -65429,7 +65429,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B가 35-token 입력 중 앞 32개를 hit하면 새로 처리할 입력은 얼마인가요?",
+          "B가 35-token 입력 중 앞 32개를 hit하면 새로 처리할 입력은 얼마인가?",
         answerChecklist: ["3 token", "prefill 재사용", "새 답 생성은 남음"],
         sectionId: "prefix-caching",
         requiredConcepts: [
@@ -65440,7 +65440,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A=[P7,P2,P9], B=[P7,P2,P11]의 실제 block 수와 공유 block의 ref를 구하세요.",
+          "A=[P7,P2,P9], B=[P7,P2,P11]에서 실제 block 수와 공유 block의 ref는 얼마인가?",
         answerChecklist: ["실제 4개", "P7·P2 ref 2", "table 항목 합 6과 구분"],
         sectionId: "prefix-sharing",
         requiredConcepts: ["kv-prefix-block-sharing"],
@@ -65448,7 +65448,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "10개가 각각 35 token을 조회하고 9개가 32 token을 hit했습니다. 두 hit 비율과 해석 한계를 설명하세요.",
+          "10개가 각각 35 token을 조회했고 9개가 32 token을 hit했다. 두 hit 비율과 해석의 한계는 무엇인가?",
         answerChecklist: [
           "288/350",
           "약 82.29%",
@@ -65462,7 +65462,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공유 tail을 fork하거나 partial hit한 뒤 쓰려 합니다. 왜 추가 block과 복사 수명 관리가 필요한가요?",
+          "공유 tail을 fork하거나 partial hit한 뒤에 쓰려 한다. 추가 block과 복사 수명 관리가 필요한 까닭은 무엇인가?",
         answerChecklist: [
           "동일 slot 쓰기 충돌",
           "CoW",
@@ -65481,7 +65481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "A의 단순 할당 식을 다른 cache group과 신규 prefix hit에도 그대로 적용하면 무엇을 놓치나요?",
+          "A의 단순 할당 식을 다른 cache group과 신규 prefix hit에도 그대로 적용하면 무엇을 놓치는가?",
         answerChecklist: [
           "보존 규칙",
           "hash 단위",
@@ -65499,7 +65499,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 입력의 hit가 줄었습니다. hash chain과 replica·eviction 기록으로 어떤 조건을 구분해야 하나요?",
+          "같은 입력의 hit가 줄었다. hash chain과 replica·eviction 기록으로 어떤 조건을 구분해야 하는가?",
         answerChecklist: [
           "parent와 token·extras",
           "namespace",
@@ -65528,9 +65528,9 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "논문의 vLLM implementation·models·GPU·block size·scheduler·parallel sampling/beam workload와 baseline",
         evidenceScope:
-          "§4의 block indirection·공유와 §6의 해당 실험 조건 성능입니다.",
+          "§4의 block indirection·공유와 §6의 해당 실험 조건 성능이다.",
         notClaim:
-          "현재 v0.27.1의 모든 코드 분기나 임의 장치의 같은 절감률을 보장하지 않습니다.",
+          "지금 v0.27.1의 모든 코드 분기나 임의 장치에서 같은 절감률을 보장하지는 않는다.",
         sectionId: "paper-pagedattention",
       },
       {
@@ -65544,14 +65544,14 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "논문의 SGLang program/runtime·models·GPU·workloads·RadixAttention cache와 scheduling policy",
         evidenceScope:
-          "§3.1의 radix prefix 표현과 조건을 둔 offline cache-aware 순서 정리입니다.",
+          "§3.1의 radix prefix 표현과, 조건을 둔 offline cache-aware 순서의 정리다.",
         notClaim:
-          "vLLM이 radix tree를 쓴다는 뜻이나 모든 online 부하의 최적 지연 보장이 아닙니다.",
+          "vLLM이 radix tree를 쓴다는 뜻도, 모든 online 부하의 최적 지연을 보장한다는 뜻도 아니다.",
         sectionId: "paper-radixattention",
       },
     ],
     entryNote:
-      "16칸짜리 공간에 35개 기록을 담고 38개, 49개로 늘리며 순서표·공유·재사용을 따라갑니다.",
+      "16칸짜리 공간에 35개 기록을 담고 38개, 49개로 늘리면서 순서표·공유·재사용을 따라간다.",
   },
   "ai/vllm-spec-decode": {
     coreIdea:
@@ -171714,46 +171714,46 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/model-vram-budgeting": {
     entryLevel: true,
     entryNote:
-      "Model architecture나 GPU allocator를 미리 안다고 가정하지 않습니다. Parameter·byte·GB/GiB부터 시작해 request state와 physical peak를 순서대로 쌓습니다.",
+      "model architecture나 GPU allocator를 미리 안다고 가정하지 않는다. parameter·byte·GB/GiB에서 출발해 request state와 physical peak를 차례로 쌓는다.",
     coreIdea:
-      "모델 VRAM은 parameter headline 하나가 아니라 checkpoint의 dtype별 weight payload, context에 비례하는 cache, request마다 고정되는 state와 runtime에서만 드러나는 workspace를 분리해 계산해야 합니다. MoE에서는 total weight residency·active token path·request runtime을 다시 세 장부로 나누고 startup receipt의 physical peak와 stage timing으로 최종 승인합니다.",
+      "모델 VRAM은 parameter headline 하나로 셀 수 없다. checkpoint의 dtype별 weight payload, context에 비례하는 cache, request마다 고정되는 state, runtime에서야 드러나는 workspace를 나눠 계산해야 한다. MoE는 total weight 상주·active token path·request runtime을 다시 세 장부로 나누고, startup receipt의 physical peak와 stage timing으로 마지막 승인을 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "model-weight-payload-ledger",
-        role: "Parameter count를 dtype별 byte 장부와 weight floor로 변환합니다.",
+        role: "parameter 수를 dtype별 byte 장부와 weight 바닥값으로 바꾼다.",
       },
       {
         id: "model-request-memory-growth-classes",
-        role: "KV·fixed state·workspace가 어느 축에 따라 자라는지 분리합니다.",
+        role: "KV·고정 state·workspace가 각각 어느 축을 따라 자라는지 나눈다.",
       },
       {
         id: "model-vram-known-floor",
-        role: "시작 전에 계산 가능한 하한과 runtime peak를 구분합니다.",
+        role: "시작 전에 계산할 수 있는 하한과 runtime peak를 구별한다.",
       },
       {
         id: "moe-residency-active-path-boundary",
-        role: "MoE total checkpoint residency와 token당 active compute 및 request runtime을 서로 다른 serving ledger로 분리합니다.",
+        role: "MoE의 total checkpoint 상주와, token당 active compute, request runtime을 서로 다른 serving 장부로 나눈다.",
       },
       {
         id: "model-vram-startup-receipt",
-        role: "Identity·geometry·runtime·retention 기록으로 admission을 재현합니다.",
+        role: "identity·geometry·runtime·retention 기록으로 적재 판정을 재현한다.",
       },
       {
         id: "quantization-level-vram-tradeoff",
-        role: "Q8·NVFP4처럼 block scale이 붙는 quantization level의 평균 bit 폭과 hardware 지원 차이를 고정합니다.",
+        role: "Q8·NVFP4처럼 block scale이 붙는 quantization level의 평균 bit 폭과 hardware 지원 차이를 못 박는다.",
       },
       {
         id: "vram-budgeting-components",
-        role: "Model residency·full context·cache optimization을 known floor를 구성하는 실무 결정으로 묶습니다.",
+        role: "model residency·full context·cache optimization을 known floor를 이루는 실무 결정으로 묶는다.",
       },
       {
         id: "multi-gpu-vram-strategies",
-        role: "2-way GPU 분배·CPU/GPU offloading·unified memory를 known floor 초과 시의 세 대응으로 정리합니다.",
+        role: "2-way GPU 분배·CPU/GPU offloading·unified memory를 known floor를 넘었을 때의 세 대응으로 정리한다.",
       },
       {
         id: "moe-vram-serving-tradeoff",
-        role: "Active parameter가 decode bandwidth를 실제로 얼마나 줄이는지와 consumer/workstation GPU에서의 함의를 수치로 잇습니다.",
+        role: "active parameter가 decode bandwidth를 실제로 얼마나 줄이는지, consumer/workstation GPU에서 무엇을 뜻하는지를 수치로 잇는다.",
       },
     ],
     conceptExplanations: [
@@ -171761,98 +171761,98 @@ export const ARTICLE_LEARNING: Readonly<
         id: "model-weight-payload-ledger",
         sectionId: "weight-residency",
         intuition:
-          "Parameter는 구슬 개수이고 dtype은 구슬 하나가 차지하는 상자 폭입니다. 서로 다른 상자 폭을 따로 세어야 전체 적재량이 나옵니다.",
+          "parameter는 구슬의 개수이고 dtype은 구슬 하나가 차지하는 상자 폭이다. 폭이 다른 상자를 따로 세어야 전체 적재량이 나온다.",
         workedExample:
-          "27.781B를 전부 BF16 2 byte로 저장하면 55.56GB=51.75GiB입니다. FP8 24.699B와 BF16 3.084B를 섞으면 약 30.87GB=28.75GiB입니다.",
+          "27.781B를 모두 BF16 2 byte로 저장하면 55.56GB=51.75GiB다. FP8 24.699B와 BF16 3.084B를 섞으면 약 30.87GB=28.75GiB다.",
         boundary:
-          "Tensor payload는 file header·scale·alignment·runtime conversion·KV·workspace를 포함한 GPU peak가 아닙니다.",
+          "tensor payload는 file header·scale·alignment·runtime 변환·KV·workspace까지 넣은 GPU peak가 아니다.",
       },
       {
         id: "model-request-memory-growth-classes",
         sectionId: "runtime-state",
         intuition:
-          "과거 token을 한 장씩 보관하는 파일철, request마다 하나 필요한 고정 작업판, 계산할 때만 펴는 임시 책상을 서로 다른 항으로 셉니다.",
+          "지난 token을 한 장씩 넣어 두는 파일철, request마다 하나씩 필요한 고정 작업판, 계산할 때만 펴는 임시 책상을 서로 다른 항으로 센다.",
         workedExample:
-          "Attention KV는 32K→128K에서 네 배지만 Delta core 144MiB/request는 context와 무관하고, active request 4개면 고정 state는 네 벌입니다.",
+          "attention KV는 32K에서 128K로 가면 네 배가 되지만 Delta core의 144MiB/request는 context와 무관하고, active request가 4개면 고정 state는 네 벌이다.",
         boundary:
-          "Hybrid·SSM·MoE·multimodal model마다 cache 종류와 replicated/sharded ownership이 다르므로 총 layer 수 하나로 계산하지 않습니다.",
+          "hybrid·SSM·MoE·multimodal model은 cache 종류와 복제/분할 소유가 저마다 달라서 전체 layer 수 하나로 계산하지 않는다.",
       },
       {
         id: "model-vram-known-floor",
         sectionId: "known-floor",
         intuition:
-          "Shape로 확정할 수 있는 짐만 먼저 바닥에 놓고, 아직 크기를 모르는 workspace가 들어갈 빈칸을 남겨 둡니다.",
+          "shape로 확정할 수 있는 짐부터 바닥에 놓고, 아직 크기를 모르는 workspace가 들어갈 빈칸을 남겨 둔다.",
         workedExample:
-          "48GiB에서 mixed FP8 weights 28.75+262K BF16 KV 16+Delta core .14=44.89GiB이고, 3.11GiB는 workspace 전의 후보 공간입니다.",
+          "48GiB에서 mixed FP8 weights 28.75+262K BF16 KV 16+Delta core .14=44.89GiB이고, 3.11GiB는 workspace를 넣기 전의 후보 공간이다.",
         boundary:
-          "Known floor가 capacity보다 작아도 load·warmup·production concurrency가 안전하다는 결론은 아닙니다.",
+          "known floor가 capacity보다 작다고 load·warmup·production 동시성까지 안전하다는 결론은 나오지 않는다.",
       },
       {
         id: "moe-residency-active-path-boundary",
         sectionId: "moe-serving-boundary",
         intuition:
-          "창고에 모든 부품을 보관하는 비용, 주문 하나에 꺼내 쓰는 부품, 주문이 길어지며 생기는 작업 공간을 따로 셉니다.",
+          "창고에 부품을 모두 보관하는 비용, 주문 하나에 꺼내 쓰는 부품, 주문이 길어지며 생기는 작업 공간을 따로 센다.",
         workedExample:
-          "80B total·3B active MoE라도 checkpoint residency는 전체 expert weights를 배치해야 하고 token path는 selected experts만 계산하지만, 긴 context KV와 routing·communication은 별도입니다.",
+          "80B total·3B active MoE라도 checkpoint 상주에는 전체 expert weight를 배치해야 하고 token path는 뽑힌 expert만 계산하는데, 긴 context의 KV와 routing·communication은 별도다.",
         boundary:
-          "Active parameter 수만으로 model fit·memory bandwidth·prefill/decode 병목·MTP speedup을 결정하지 않습니다.",
+          "active parameter 수만으로 model 적합성·memory bandwidth·prefill/decode 병목·MTP speedup을 정하지 않는다.",
       },
       {
         id: "model-vram-startup-receipt",
         sectionId: "admission-logs",
         intuition:
-          "OOM 뒤에도 무엇을 올렸고 어떤 backend가 얼마를 예약했는지 되살릴 수 있도록 기동 순간의 영수증을 남깁니다.",
+          "OOM이 난 뒤에도 무엇을 올렸고 어떤 backend가 얼마를 잡았는지 되살릴 수 있게 기동 순간의 영수증을 남긴다.",
         workedExample:
-          "첫 140줄에는 identity·geometry·pool·peak를 요약하고 원본 stdout/stderr는 rotate·redact해 dtype upcast와 fallback 이후 trace까지 보존합니다.",
+          "첫 140줄에는 identity·geometry·pool·peak를 요약하고, 원본 stdout/stderr는 rotate·redact해서 dtype upcast와 fallback 뒤의 trace까지 보존한다.",
         boundary:
-          "무제한 원본 보존은 secret·prompt·signed URL 노출을 만들 수 있으므로 redaction·access·retention도 같은 계약에 넣습니다.",
+          "원본을 끝없이 보관하면 secret·prompt·signed URL이 새어 나갈 수 있으므로 redaction·access·retention도 같은 계약에 넣는다.",
       },
       {
         id: "quantization-level-vram-tradeoff",
         sectionId: "quantization-vram-tradeoff",
         intuition:
-          "Q8과 NVFP4 모두 payload bit에 block마다 붙는 scale bit을 원소 수로 나눠 더한 평균 bit 폭이 실제 byte라는 같은 규칙을 따르되, 그 폭이 8.5bit와 4.5bit로 다릅니다.",
+          "Q8과 NVFP4는 모두 payload bit에 block마다 붙는 scale bit을 원소 수로 나눠 더한 평균 bit 폭이 실제 byte라는 같은 규칙을 따르며, 그 폭만 8.5bit와 4.5bit로 다르다.",
         workedExample:
-          "27.781B parameter에 Q8(8.5bit)을 적용하면 약 27.48GiB, NVFP4(4.5bit)를 적용하면 약 14.55GiB로, 앞서 계산한 BF16 51.75GiB의 절반과 4분의 1 수준입니다.",
+          "27.781B parameter에 Q8(8.5bit)을 적용하면 약 27.48GiB, NVFP4(4.5bit)를 적용하면 약 14.55GiB로, 앞서 계산한 BF16 51.75GiB의 절반과 4분의 1 수준이다.",
         boundary:
-          "NVFP4는 Blackwell급 tensor core가 필요하고 Q8류 INT8 W8A8은 더 넓은 세대에서 돌지만, 두 값 모두 tensor histogram을 대신하지 않습니다.",
+          "NVFP4는 Blackwell급 tensor core가 필요하고 Q8류 INT8 W8A8은 더 넓은 세대에서 돌지만, 두 값 모두 tensor histogram을 대신하지 않는다.",
       },
       {
         id: "vram-budgeting-components",
         sectionId: "vram-budgeting-components",
         intuition:
-          "Known floor 안에는 weight 전체가 동시에 상주해야 한다는 제약, 최대 context를 그대로 넣는 가정, KV dtype으로 그 값을 줄이는 선택이 함께 들어 있습니다.",
+          "known floor 안에는 weight 전체가 함께 올라가 있어야 한다는 제약, 최대 context를 그대로 넣는 가정, KV dtype으로 그 값을 줄이는 선택이 함께 들어 있다.",
         workedExample:
-          "262K full context에서 BF16 KV 16GiB를 FP8로 낮추면 8GiB가 되어, mixed FP8 weight 28.75GiB와 합친 known floor가 44.89GiB보다 줄어듭니다.",
+          "262K full context에서 BF16 KV 16GiB를 FP8로 낮추면 8GiB가 되어, mixed FP8 weight 28.75GiB와 합친 known floor가 44.89GiB보다 줄어든다.",
         boundary:
-          "동시 request 4개가 각자 full context를 쓰면 KV만 64GiB로 weight를 더하기도 전에 48GiB 카드 용량을 넘습니다.",
+          "동시 request 4개가 저마다 full context를 쓰면 KV만 64GiB가 되어 weight를 더하기도 전에 48GiB 카드 용량을 넘는다.",
       },
       {
         id: "multi-gpu-vram-strategies",
         sectionId: "multi-gpu-vram-strategies",
         intuition:
-          "Known floor가 한 GPU 용량을 넘으면 weight를 두 장에 나누거나, 일부를 host에 두거나, 애초에 더 큰 통합 memory로 옮기는 세 갈래 중 하나를 고릅니다.",
+          "known floor가 GPU 한 장의 용량을 넘으면 weight를 두 장에 나누거나, 일부를 host에 두거나, 처음부터 더 큰 통합 memory로 옮기는 세 갈래 가운데 하나를 고른다.",
         workedExample:
-          "BF16 51.75GiB는 48GiB 카드 한 장에 못 들어가지만 TP degree 2로 나누면 장당 약 25.9GiB만 상주해 여유가 생기고, 통신 비용은 layer마다 별도로 더해집니다.",
+          "BF16 51.75GiB는 48GiB 카드 한 장에 들어가지 않지만 TP degree 2로 나누면 장당 약 25.9GiB만 올라가 여유가 생기고, 통신 비용은 layer마다 따로 붙는다.",
         boundary:
-          "장당 25.9GiB는 weight 지분일 뿐이고, per-rank KV·workspace와 실제 fabric bandwidth는 따로 확인해야 합니다.",
+          "장당 25.9GiB는 weight 지분일 뿐이라 per-rank KV·workspace와 실제 fabric bandwidth는 따로 확인해야 한다.",
       },
       {
         id: "moe-vram-serving-tradeoff",
         sectionId: "moe-vram-serving-tradeoff",
         intuition:
-          "Decode 한 step이 다시 읽는 weight bytes는 dense에서는 total parameter에, MoE에서는 router가 고른 active parameter에 비례해 같은 known floor라도 요구 bandwidth가 달라집니다.",
+          "decode 한 step이 다시 읽는 weight byte는 dense에서는 total parameter에, MoE에서는 router가 고른 active parameter에 비례하므로 known floor가 같아도 필요한 bandwidth가 다르다.",
         workedExample:
-          "80B total·3B active MoE는 BF16 기준 decode마다 약 6GiB만 읽어, 같은 dtype의 80B dense가 매 step 읽을 160GiB보다 약 26배 적습니다.",
+          "80B total·3B active MoE는 BF16 기준 decode마다 약 6GiB만 읽어, 같은 dtype의 80B dense가 step마다 읽는 160GiB보다 약 26배 적다.",
         boundary:
-          "Active parameter가 작다는 사실이 capacity 요구까지 줄이지는 않아, consumer GPU에서는 bandwidth보다 total residency가 먼저 막힐 수 있습니다.",
+          "active parameter가 작다고 capacity 요구까지 줄지는 않아서, consumer GPU에서는 bandwidth보다 total 상주가 먼저 막힐 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 count",
         relation:
-          "Parameter와 byte 단위를 고정하고 Q8·NVFP4 같은 quantization level의 평균 bit 폭까지 확장합니다.",
+          "parameter와 byte 단위를 못 박고 Q8·NVFP4 같은 quantization level의 평균 bit 폭까지 넓힌다.",
         concepts: [
           "bit-byte",
           "model-weight-payload-ledger",
@@ -171861,7 +171861,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 growth",
-        relation: "Token·request·execution 성장축을 나눕니다.",
+        relation: "token·request·execution이라는 성장축을 나눈다.",
         concepts: [
           "kv-cache-decode-state",
           "lossy-recurrent-state",
@@ -171871,7 +171871,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 floor · components",
         relation:
-          "Weights와 logical state를 known floor로 합치고, model residency·full context·cache optimization 같은 실무 구성 요소로 구체화합니다.",
+          "weights와 logical state를 known floor로 합치고, model residency·full context·cache optimization 같은 실무 구성 요소로 구체화한다.",
         concepts: [
           "model-weight-payload-ledger",
           "model-request-memory-growth-classes",
@@ -171882,13 +171882,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 multi-GPU",
         relation:
-          "Known floor가 device 하나에 안 맞을 때 2-way 분배·offload·unified memory 전략으로 넘어갑니다.",
+          "known floor가 device 하나에 안 들어가면 2-way 분배·offload·unified memory 전략으로 넘어간다.",
         concepts: ["vram-budgeting-components", "multi-gpu-vram-strategies"],
       },
       {
         label: "04 MoE ledgers",
         relation:
-          "Total residency·active token path·request runtime을 나누고, active parameter가 decode bandwidth를 실제로 얼마나 줄이는지 수치로 잇습니다.",
+          "total 상주·active token path·request runtime을 나누고, active parameter가 decode bandwidth를 실제로 얼마나 줄이는지 수치로 잇는다.",
         concepts: [
           "moe-total-active-parameter-ledger",
           "moe-residency-active-path-boundary",
@@ -171898,7 +171898,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 admission",
-        relation: "Physical peak와 stage timing·logs로 최종 승인합니다.",
+        relation: "physical peak와 stage timing·로그로 마지막 승인을 한다.",
         concepts: [
           "resident-memory-concurrency-bound",
           "model-vram-startup-receipt",
@@ -171909,7 +171909,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1B parameters를 BF16·FP8·packed INT4로 저장할 때 payload 감각을 GB로 쓰세요.",
+          "1B parameter를 BF16·FP8·packed INT4로 저장하면 payload는 각각 몇 GB일까?",
         answerChecklist: [
           "BF16 2GB",
           "FP8 1GB",
@@ -171922,7 +171922,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "27.781B BF16 weight를 GB와 GiB로 계산하세요.",
+        question: "27.781B BF16 weight는 GB와 GiB로 각각 얼마일까?",
         answerChecklist: [
           "times 2 byte",
           "55.56GB",
@@ -171936,7 +171936,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FP8 모델이라는 이름만으로 27B×1 byte를 확정하면 안 되는 이유를 설명하세요.",
+          "FP8 모델이라는 이름만으로 27B×1 byte라고 확정하면 안 되는 까닭은 무엇일까?",
         answerChecklist: [
           "mixed dtype",
           "BF16 exceptions",
@@ -171950,7 +171950,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Attention KV·recurrent state·workspace가 각각 무엇에 따라 커지는지 구분하세요.",
+          "attention KV·recurrent state·workspace는 각각 무엇을 따라 커질까?",
         answerChecklist: [
           "KV token length",
           "recurrent active requests",
@@ -171962,7 +171962,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Known floor와 physical peak의 차이를 설명하세요.",
+        question: "known floor와 physical peak는 어떻게 다를까?",
         answerChecklist: [
           "shape/dtype calculable",
           "weights",
@@ -171977,7 +171977,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MoE total parameters와 active parameters가 capacity와 token compute에서 답하는 질문을 구분하세요.",
+          "MoE의 total parameter와 active parameter는 capacity와 token compute에서 각각 어떤 질문에 답할까?",
         answerChecklist: [
           "total checkpoint bytes",
           "all expert residency",
@@ -171992,7 +171992,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 mixed FP8 Qwen weight와 128K·262K BF16 KV의 48GiB known floor를 비교하세요.",
+          "공식 mixed FP8 Qwen weight에 128K·262K BF16 KV를 더한 48GiB known floor는 어떻게 다를까?",
         answerChecklist: [
           "28.75GiB weights",
           "8GiB at 128K",
@@ -172011,7 +172011,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "BF16이 48GiB 한 장에서 실패하고 FP8이 load된 뒤에도 OOM이 나는 incident를 진단할 로그를 설계하세요.",
+          "BF16이 48GiB 한 장에서 실패하고 FP8은 load된 뒤에도 OOM이 나는 incident를 진단하려면 어떤 로그를 설계해야 할까?",
         answerChecklist: [
           "exact artifact",
           "dtype histogram",
@@ -172029,7 +172029,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TP 2로 전환할 때 단순히 모든 memory를 2로 나누면 안 되는 반례와 release gate를 쓰세요.",
+          "TP 2로 바꿀 때 모든 memory를 그냥 2로 나누면 안 되는 반례와 release gate는 무엇일까?",
         answerChecklist: [
           "sharded weights/KV",
           "replicated tensors/state",
@@ -172048,7 +172048,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Small-active MoE에서 prefill 병목과 MTP 이득 감소라는 경험적 가설을 검증하는 paired benchmark를 설계하세요.",
+          "Small-active MoE에서 prefill 병목이 생기고 MTP 이득이 준다는 경험적 가설을 검증하는 paired benchmark는 어떻게 설계할까?",
         answerChecklist: [
           "exact model/runtime",
           "hardware/topology",
@@ -172072,76 +172072,76 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Safetensors documentation",
         href: "https://huggingface.co/docs/safetensors/index",
         problem:
-          "Tensor dtype·shape·payload를 안전하게 교환하는 format이 필요합니다.",
-        contribution: "Header metadata와 contiguous tensor bytes를 분리합니다.",
-        assumptions: "배포할 exact artifact revision과 같은 file을 읽습니다.",
+          "tensor의 dtype·shape·payload를 안전하게 주고받을 format이 필요하다.",
+        contribution: "header metadata와 이어 붙인 tensor byte를 나눈다.",
+        assumptions: "배포할 것과 정확히 같은 artifact revision의 file을 읽는다.",
         evidenceScope:
-          "Checkpoint dtype·shape ledger를 읽는 format 근거입니다.",
-        notClaim: "GPU resident peak·KV·workspace 크기를 제공하지 않습니다.",
+          "checkpoint의 dtype·shape 장부를 읽는 format 근거다.",
+        notClaim: "GPU resident peak·KV·workspace 크기는 알려 주지 않는다.",
         sectionId: "paper-safetensors",
       },
       {
         title: "Qwen3.6-27B official BF16 index",
         href: "https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/model.safetensors.index.json",
-        problem: "27B headline을 exact weight byte로 바꿉니다.",
-        contribution: "total_size 55,562,855,904 bytes를 공개합니다.",
-        assumptions: "해당 official BF16 revision입니다.",
-        evidenceScope: "Qwen 적용 예의 weight payload입니다.",
-        notClaim: "다른 quantization이나 runtime peak가 아닙니다.",
+        problem: "27B headline을 정확한 weight byte로 바꾼다.",
+        contribution: "total_size 55,562,855,904 bytes를 공개한다.",
+        assumptions: "해당하는 official BF16 revision이다.",
+        evidenceScope: "Qwen 적용 예의 weight payload다.",
+        notClaim: "다른 quantization이나 runtime peak는 아니다.",
         sectionId: "paper-qwen-weights",
       },
       {
         title: "vLLM Hybrid KV Cache Manager",
         href: "https://docs.vllm.ai/en/stable/design/hybrid_kv_cache_manager/",
-        problem: "서로 다른 cache specs를 physical blocks에 함께 배치합니다.",
+        problem: "종류가 다른 cache spec을 physical block에 함께 배치한다.",
         contribution:
-          "Cache groups·page sizing·padding constraints를 문서화합니다.",
+          "cache group·page 크기·padding 제약을 문서로 밝힌다.",
         assumptions:
-          "사용한 vLLM revision과 supported model cache specs입니다.",
+          "사용한 vLLM revision과 지원하는 model cache spec이다.",
         evidenceScope:
-          "Logical bytes와 physical allocation 차이의 구현 근거입니다.",
-        notClaim: "모든 engine·model의 overhead 숫자를 고정하지 않습니다.",
+          "논리 byte와 physical allocation이 다른 까닭을 보여 주는 구현 근거다.",
+        notClaim: "모든 engine·model의 overhead 숫자를 못 박지는 않는다.",
         sectionId: "paper-vllm-memory",
       },
       {
         title: "Qwen3-Next official architecture announcement",
         href: "https://qwen.ai/blog?id=qwen3-next",
         problem:
-          "높은 total capacity와 낮은 active compute를 hybrid sequence model에서 결합합니다.",
+          "큰 total capacity와 작은 active compute를 hybrid sequence model에 함께 담는다.",
         contribution:
-          "80B total·약 3B active MoE와 hybrid attention·MTP를 공개합니다.",
-        assumptions: "해당 official release와 benchmark 조건입니다.",
-        evidenceScope: "Total/active ledger가 다른 공개 model 사례입니다.",
+          "80B total·약 3B active MoE와 hybrid attention·MTP를 공개한다.",
+        assumptions: "해당 official release와 benchmark 조건이다.",
+        evidenceScope: "total/active 장부가 다른 공개 model 사례다.",
         notClaim:
-          "Active 수만으로 임의 hardware의 latency·full-context admission을 결정하지 않습니다.",
+          "active 수만으로 임의 hardware의 latency·full-context 적재 여부를 정하지 않는다.",
         sectionId: "paper-qwen3-next",
       },
       {
         title: "NVIDIA Transformer Engine NVFP4 format",
         href: "https://docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.15/user-guide/features/low_precision_training/nvfp4/nvfp4.html",
-        problem: "4-bit floating-point tensor와 scale metadata를 표현합니다.",
+        problem: "4-bit floating-point tensor와 scale metadata를 표현한다.",
         contribution:
-          "E2M1 value와 block/tensor scaling contract를 문서화합니다.",
+          "E2M1 value와 block/tensor scale 규약을 문서로 밝힌다.",
         assumptions:
-          "지원 Blackwell hardware·software와 실제 NVFP4 artifact입니다.",
-        evidenceScope: "Format과 metadata를 weight ledger에 넣는 근거입니다.",
+          "지원하는 Blackwell hardware·software와 실제 NVFP4 artifact다.",
+        evidenceScope: "format과 metadata를 weight 장부에 넣는 근거다.",
         notClaim:
-          "특정 model checkpoint·quality·dual-GPU speedup 보장이 아닙니다.",
+          "특정 model checkpoint·품질·dual-GPU speedup을 보장하지 않는다.",
         sectionId: "paper-nvfp4",
       },
       {
         title: "llama.cpp GGUF quantize tool README (Q8_0 benchmark)",
         href: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
         problem:
-          "GGUF의 여러 quantization type이 실제로 어느 정도 크기·속도·품질을 내는지 한 reference model로 비교합니다.",
+          "GGUF의 여러 quantization type이 실제 크기·속도·품질에서 어느 정도인지 reference model 하나로 비교한다.",
         contribution:
-          "Llama-3.1-8B에서 Q8_0가 8.5008bit/weight·7.95GiB로 나온다는 실측 표를 공개합니다.",
+          "Llama-3.1-8B에서 Q8_0가 8.5008bit/weight·7.95GiB로 나온 실측 표를 공개한다.",
         assumptions:
-          "해당 llama.cpp revision과 표에 쓰인 정확한 Llama-3.1-8B checkpoint·측정 조건입니다.",
+          "해당 llama.cpp revision과 표에 쓴 정확한 Llama-3.1-8B checkpoint·측정 조건이다.",
         evidenceScope:
-          "Q8_0 block-scale overhead가 만드는 평균 bit 폭을 검증하는 project 실측 근거입니다.",
+          "Q8_0 block scale overhead가 만드는 평균 bit 폭을 확인해 주는 project 실측 근거다.",
         notClaim:
-          "다른 model·revision에서 같은 bit 폭이나 품질을 보장한다는 뜻은 아닙니다.",
+          "다른 model·revision에서도 같은 bit 폭이나 품질이 나온다는 뜻은 아니다.",
         sectionId: "paper-q8-quantization",
       },
     ],
@@ -174827,59 +174827,59 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/flash-attention-io-aware-kernel": {
     coreIdea:
-      "(가정) 점수 [1,3,2,5]와 값 [2,4,6,8]의 출력 7.376113을 끝까지 따라갑니다. 전체 점수 배열 대신 기준값·지수합·가중합을 남기고, 기준을 바꿀 때 두 합을 함께 옮기면 같은 답을 얻습니다. 고정 코드의 lane별 부분합과 마지막 합산, FA4의 실제 log2 단위 갱신 조건까지 이 숫자로 대조합니다.",
+      "(가정) 점수 [1,3,2,5]와 값 [2,4,6,8]의 출력 7.376113을 끝까지 따라간다. 전체 점수 배열 대신 기준값·지수합·가중합을 남기고, 기준을 바꿀 때 두 합을 함께 옮기면 같은 답이 나온다. 고정 코드의 lane별 부분합과 마지막 합산, FA4의 실제 log2 단위 갱신 조건까지 이 숫자로 대조한다.",
     entryNote:
-      "본문의 작은 숫자는 원리를 검산하기 위한 가정입니다. 공식 논문과 코드의 버전을 고정하고, 저자 실험과 이 글의 산술 검산을 구분합니다.",
+      "본문의 작은 숫자는 원리를 검산하려고 둔 가정이다. 공식 논문과 코드는 버전을 고정하고, 저자 실험과 이 글의 산술 검산은 구분한다.",
     assumedKnowledge: [
       {
         id: "scaled-dot-product-attention",
-        role: "S=QKᵀ/√d와 softmax(S)V 라는 표준 attention 식의 기준선입니다.",
+        role: "S=QKᵀ/√d와 softmax(S)V라는 표준 attention 식이 기준선이다.",
       },
       {
         id: "softmax-max-shift-invariance",
-        role: "기준점을 옮겨도 softmax가 같다는 성질이 online 갱신식의 근거입니다.",
+        role: "online 갱신식은 기준점을 옮겨도 softmax가 같다는 성질에 기댄다.",
       },
       {
         id: "kv-cache-decode-state",
-        role: "Decode에서 query가 한 행뿐이라는 조건이 tiling의 모양을 바꿉니다.",
+        role: "Decode에서는 query가 한 행뿐이라 tiling의 모양이 달라진다.",
       },
       {
         id: "cuda-gemm-tile-reuse-budget",
-        role: "Shared-memory tile 재사용으로 global 접근을 줄이는 GEMM의 선례입니다.",
+        role: "Shared-memory tile을 재사용해 global 접근을 줄인 GEMM의 선례다.",
       },
       {
         id: "autodiff-save-recompute-boundary",
-        role: "Activation을 저장할지 다시 계산할지 고르는 일반 원리입니다.",
+        role: "Activation을 저장할지 다시 계산할지 고르는 일반 원리다.",
       },
     ],
     introducedHere: [
       {
         id: "attention-materialization",
-        role: "중간 점수와 확률을 큰 배열로 저장하면 계산 외에 쓰기와 읽기가 필요합니다.",
+        role: "중간 점수와 확률을 큰 배열로 저장하면 계산 말고도 쓰기와 읽기가 든다.",
       },
       {
         id: "io-aware-attention",
-        role: "계산 횟수뿐 아니라 저장 계층 사이의 이동량도 비용으로 셉니다.",
+        role: "계산 횟수만이 아니라 저장 계층 사이의 이동량도 비용으로 센다.",
       },
       {
         id: "online-softmax",
-        role: "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더합니다.",
+        role: "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더한다.",
       },
       {
         id: "attention-tiling",
-        role: "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고 사용한 점수 조각을 버립니다.",
+        role: "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고, 다 쓴 점수 조각은 버린다.",
       },
       {
         id: "flash-attention",
-        role: "연결을 근사로 줄이지 않고 attention의 중간 저장 방식을 바꾸는 구현입니다.",
+        role: "연결을 근사로 줄이지 않고 attention의 중간 저장 방식만 바꾸는 구현이다.",
       },
       {
         id: "attention-recompute-vs-store",
-        role: "역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있습니다.",
+        role: "역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있다.",
       },
       {
         id: "attention-conditional-rescaling",
-        role: "최댓값이 커졌어도 안전한 범위에서는 옛 기준으로 합산해 보정 작업을 줄일 수 있습니다.",
+        role: "최댓값이 커졌어도 안전한 범위라면 옛 기준으로 합산해 보정 작업을 줄일 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -174887,102 +174887,102 @@ export const ARTICLE_LEARNING: Readonly<
         id: "attention-materialization",
         sectionId: "need",
         intuition:
-          "중간 점수와 확률을 큰 배열로 저장하면 계산 외에 쓰기와 읽기가 필요합니다.",
+          "중간 점수와 확률을 큰 배열로 저장하면 계산 말고도 쓰기와 읽기가 든다.",
         workedExample:
-          "N=4096·FP16에서 S와 P는 각각 32MiB이고 한 번씩 쓰고 읽으면 128MiB입니다.",
+          "N=4096·FP16에서 S와 P는 각각 32MiB라서 한 번씩 쓰고 읽으면 128MiB다.",
         boundary:
-          "128MiB는 Q/K/V 합 1.5MiB의 약 85.33배입니다. 이미 fused backend를 쓰는 API에 이 왕복을 일괄 적용하지 않습니다.",
+          "128MiB는 Q/K/V 합 1.5MiB의 약 85.33배다. 이미 fused backend를 쓰는 API에 이 왕복을 일괄 적용하지 않는다.",
       },
       {
         id: "io-aware-attention",
         sectionId: "names",
         intuition:
-          "계산 횟수뿐 아니라 저장 계층 사이의 이동량도 비용으로 셉니다.",
+          "계산 횟수만이 아니라 저장 계층 사이의 이동량도 비용으로 센다.",
         workedExample:
-          "128MiB×head 32×batch 8=32GiB입니다. 가정한 2TB/s로 나눈 값은 약 17.18ms입니다.",
+          "128MiB×head 32×batch 8=32GiB다. 가정한 2TB/s로 나누면 약 17.18ms다.",
         boundary:
-          "원 논문 정리 2는 d≤M≤Nd와 원소 단위 저장량을 가정합니다. Θ(N²d²/M)는 점근 접근량이며 정확한 바이트 비율이나 실측 실행시간이 아닙니다.",
+          "원 논문 정리 2는 d≤M≤Nd와 원소 단위 저장량을 가정한다. Θ(N²d²/M)는 점근 접근량이며 정확한 바이트 비율이나 실측 실행시간이 아니다.",
       },
       {
         id: "online-softmax",
         sectionId: "mechanism",
         intuition:
-          "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더합니다.",
+          "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더한다.",
         workedExample:
-          "기준 3에서 5로 바꾸면 옛 합에 e⁻²를 곱합니다. 최종 8.876695/1.203438≈7.376113입니다.",
+          "기준을 3에서 5로 바꾸면 옛 합에 e⁻²를 곱한다. 최종값은 8.876695/1.203438≈7.376113이다.",
         boundary:
-          "분모만 보정하고 분자는 그대로 두면 다른 출력이 됩니다. 실제 부동소수점 오차는 별도로 확인합니다. 고정 일반 함수의 row_sum은 lane별 부분합이며 finalize에서 네 lane을 합칩니다.",
+          "분모만 보정하고 분자를 그대로 두면 다른 출력이 나온다. 실제 부동소수점 오차는 따로 확인한다. 고정 일반 함수의 row_sum은 lane별 부분합이며 finalize에서 네 lane을 합친다.",
       },
       {
         id: "attention-tiling",
         sectionId: "picture",
         intuition:
-          "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고 사용한 점수 조각을 버립니다.",
+          "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고, 다 쓴 점수 조각은 버린다.",
         workedExample:
-          "점수 [1,3] 뒤에는 m=3, ℓ=1.135335, u=4.270671만 남겨 다음 [2,5]와 합칩니다.",
+          "점수 [1,3] 뒤에는 m=3, ℓ=1.135335, u=4.270671만 남겨 다음 [2,5]와 합친다.",
         boundary:
-          "실제 tile은 register·shared memory·dtype·head dim의 제약을 받습니다. 온칩 전체 용량을 하나의 자유로운 배열처럼 쓰지 못합니다.",
+          "실제 tile은 register·shared memory·dtype·head dim의 제약을 받는다. 온칩 전체 용량을 자유로운 배열 하나처럼 쓰지는 못한다.",
       },
       {
         id: "flash-attention",
         sectionId: "names",
         intuition:
-          "연결을 근사로 줄이지 않고 attention의 중간 저장 방식을 바꾸는 구현입니다.",
+          "연결을 근사로 줄이지 않고 attention의 중간 저장 방식만 바꾸는 구현이다.",
         workedExample:
-          "네 점수를 한 번에 계산하거나 둘씩 처리해도 실수 산술의 출력은 약 7.376113입니다.",
+          "네 점수를 한 번에 계산하든 둘씩 처리하든 실수 산술의 출력은 약 7.376113이다.",
         boundary:
-          "Exact라는 말은 부동소수점 결과가 bit 단위로 같다는 뜻이 아닙니다. mask·dropout·dtype 조건도 맞춰야 합니다.",
+          "Exact라는 말이 부동소수점 결과가 bit 단위로 같다는 뜻은 아니다. mask·dropout·dtype 조건도 맞춰야 한다.",
       },
       {
         id: "attention-recompute-vs-store",
         sectionId: "mechanism",
         intuition:
-          "역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있습니다.",
+          "역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있다.",
         workedExample:
-          "N=4096에서 FP16 확률 P는 head당 32MiB지만 행별 FP32 통계 4096개는 16KiB입니다.",
+          "N=4096에서 FP16 확률 P는 head당 32MiB인데 행별 FP32 통계 4096개는 16KiB다.",
         boundary:
-          "입력·출력과 필요한 통계·난수 상태를 보존해야 합니다. 추가 계산이 실제 시간에 미치는 영향은 GPU와 shape에 달려 있습니다.",
+          "입력·출력과 필요한 통계·난수 상태는 보존해야 한다. 추가 계산이 실제 시간에 미치는 영향은 GPU와 shape에 달려 있다.",
       },
       {
         id: "attention-conditional-rescaling",
         sectionId: "comparison",
         intuition:
-          "최댓값이 커졌어도 안전한 범위에서는 옛 기준으로 합산해 보정 작업을 줄일 수 있습니다.",
+          "최댓값이 커졌어도 안전한 범위라면 옛 기준으로 합산해 보정 작업을 줄일 수 있다.",
         workedExample:
-          "기준 3을 유지하면 u≈65.590396, ℓ≈8.892271이며 출력은 7.376113입니다. 실제 log2 단위의 가정한 임계값 3은 유지, 2는 기준 5 갱신을 고릅니다.",
+          "기준 3을 유지하면 u≈65.590396, ℓ≈8.892271이고 출력은 7.376113이다. 실제 log2 단위에서 가정한 임계값 3은 유지를, 2는 기준 5 갱신을 고른다.",
         boundary:
-          "공통 배율은 나눗셈에서 사라지지만 overflow나 항별 근사 오차는 복구되지 않습니다. 기본 임계값 0은 조건부 생략을 끄며 CPU scalar 분기 확인은 전체 GPU 실행이 아닙니다.",
+          "공통 배율은 나눗셈에서 사라지지만 overflow나 항별 근사 오차는 되살아나지 않는다. 기본 임계값 0은 조건부 생략을 끄며, CPU scalar 분기 확인은 전체 GPU 실행이 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "조각을 버리고 기준값과 두 합만 남긴다",
         relation:
-          "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고 사용한 점수 조각을 버립니다.",
+          "Q의 행 묶음과 K·V 조각을 작은 저장 공간에서 만나게 하고, 다 쓴 점수 조각은 버린다.",
         concepts: ["attention-tiling"],
       },
       {
         label: "계산보다 중간 행렬의 왕복이 커질 수 있다",
         relation:
-          "중간 점수와 확률을 큰 배열로 저장하면 계산 외에 쓰기와 읽기가 필요합니다.",
+          "중간 점수와 확률을 큰 배열로 저장하면 계산 말고도 쓰기와 읽기가 든다.",
         concepts: ["attention-materialization"],
       },
       {
         label: "FlashAttention은 attention 행렬의 저장을 피하는 구현이다",
         relation:
-          "계산 횟수뿐 아니라 저장 계층 사이의 이동량도 비용으로 셉니다. 연결을 근사로 줄이지 않고 attention의 중간 저장 방식을 바꾸는 구현입니다.",
+          "계산 횟수만이 아니라 저장 계층 사이의 이동량도 비용으로 센다. 연결을 근사로 줄이지 않고 attention의 중간 저장 방식만 바꾸는 구현이다.",
         concepts: ["io-aware-attention", "flash-attention"],
       },
       {
         label: "옛 합의 기준을 옮기면 중간 행렬이 필요 없다",
         relation:
-          "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더합니다. 역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있습니다.",
+          "기준 최대값이 바뀌면 옛 분자와 분모를 같은 배율로 옮겨 새 조각과 더한다. 역전파에서 필요한 점수를 다시 만들면 큰 중간 행렬을 보관하는 비용을 줄일 수 있다.",
         concepts: ["online-softmax", "attention-recompute-vs-store"],
       },
       {
         label: "FA4는 지수 계산과 온칩 이동도 함께 겹친다",
         relation:
-          "최댓값이 커졌어도 안전한 범위에서는 옛 기준으로 합산해 보정 작업을 줄일 수 있습니다.",
+          "최댓값이 커졌어도 안전한 범위라면 옛 기준으로 합산해 보정 작업을 줄일 수 있다.",
         concepts: ["attention-conditional-rescaling"],
       },
     ],
@@ -174990,10 +174990,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "네 점수 [1,3,2,5]에서 최대 5를 뺀 뒤 출력 가중평균을 계산해 보세요.",
+          "네 점수 [1,3,2,5]에서 최대 5를 뺀 뒤 출력 가중평균을 계산하면 얼마일까?",
         answerChecklist: [
-          "지수합은 약 1.203438이고 값의 가중합은 약 8.876695입니다.",
-          "두 합을 나누면 약 7.376113이며 분자·분모에 같은 기준을 사용해야 합니다.",
+          "지수합은 약 1.203438이고 값의 가중합은 약 8.876695다.",
+          "두 합을 나눈 약 7.376113이며, 분자·분모에 같은 기준을 써야 한다.",
         ],
         requiredConcepts: ["online-softmax"],
         sectionId: "case",
@@ -175001,10 +175001,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 조각의 최대가 3이고 다음 최대가 5일 때 옛 합에 어떤 배율을 곱하나요?",
+          "첫 조각의 최대가 3이고 다음 최대가 5일 때 옛 합에는 어떤 배율을 곱할까?",
         answerChecklist: [
-          "기준 차이 3−5를 지수로 바꿔 e⁻²를 곱합니다.",
-          "지수합과 값의 가중합 양쪽을 보정해야 같은 출력이 유지됩니다.",
+          "기준 차이 3−5를 지수로 바꾼 e⁻²를 곱한다.",
+          "지수합과 값의 가중합을 양쪽 다 보정해야 같은 출력이 유지된다.",
         ],
         requiredConcepts: ["attention-tiling"],
         sectionId: "picture",
@@ -175012,10 +175012,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "N=4096·FP16인 S와 P를 한 번씩 쓰고 읽는 바이트 수를 구해 보세요.",
+          "N=4096·FP16인 S와 P를 한 번씩 쓰고 읽는 바이트 수는 얼마일까?",
         answerChecklist: [
-          "각 N×N 배열은 32MiB이고 두 배열은 합계 64MiB입니다.",
-          "쓰기와 읽기를 각각 한 번 수행하면 중간 왕복은 128MiB입니다.",
+          "N×N 배열 하나가 32MiB이고 두 배열의 합은 64MiB다.",
+          "쓰기와 읽기를 한 번씩 하면 중간 왕복은 128MiB다.",
         ],
         requiredConcepts: ["attention-materialization"],
         sectionId: "need",
@@ -175023,10 +175023,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "128MiB를 입력 Q·K·V 합과 비교하면 64배라는 설명이 왜 틀린가요?",
+          "128MiB가 입력 Q·K·V 합의 64배라는 설명은 왜 틀릴까?",
         answerChecklist: [
-          "세 입력은 각각 512KiB이므로 합계 1.5MiB이고 비율은 약 85.33배입니다.",
-          "출력 O까지 네 배열의 합 2MiB를 분모로 잡을 때 비율이 64배가 됩니다.",
+          "세 입력이 512KiB씩이라 합계는 1.5MiB이고 비율은 약 85.33배다.",
+          "64배가 되는 것은 출력 O까지 넣은 네 배열의 합 2MiB를 분모로 잡을 때다.",
         ],
         requiredConcepts: ["attention-materialization"],
         sectionId: "need",
@@ -175034,10 +175034,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FlashAttention의 exact가 모든 실행에서 같은 bit 결과를 뜻하지 않는 이유는 무엇인가요?",
+          "FlashAttention의 exact가 모든 실행에서 같은 bit 결과를 뜻하지 않는 이유는 무엇일까?",
         answerChecklist: [
-          "attention 연결을 sparse 근사로 줄이지 않는다는 수학적 의미입니다.",
-          "덧셈 순서·지수 구현·dtype 차이로 반올림 오차는 달라질 수 있습니다.",
+          "attention 연결을 sparse 근사로 줄이지 않는다는 수학적 의미다.",
+          "덧셈 순서·지수 구현·dtype가 다르면 반올림 오차가 달라질 수 있다.",
         ],
         requiredConcepts: ["io-aware-attention", "flash-attention"],
         sectionId: "names",
@@ -175045,10 +175045,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "역전파에서 점수를 다시 계산하는 선택은 어떤 저장 비용을 줄이나요?",
+          "역전파에서 점수를 다시 계산하는 선택은 어떤 저장 비용을 줄일까?",
         answerChecklist: [
-          "N×N 확률 전체를 보관하고 다시 읽는 비용을 줄입니다.",
-          "그 대신 입력과 행 통계 등을 이용한 추가 계산이 생기므로 실제 시간을 측정해야 합니다.",
+          "N×N 확률 전체를 보관했다가 다시 읽는 비용이다.",
+          "대신 입력과 행 통계 등을 쓰는 추가 계산이 생기므로 실제 시간을 재야 한다.",
         ],
         requiredConcepts: ["online-softmax", "attention-recompute-vs-store"],
         sectionId: "mechanism",
@@ -175056,11 +175056,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "둘째 조각에서도 기준 3을 유지하면 두 합과 출력은 어떻게 되나요? 실제 코드의 가정한 임계값 3과 2에서는 각각 어느 기준을 고르나요?",
+          "둘째 조각에서도 기준 3을 유지하면 두 합과 출력은 어떻게 될까? 실제 코드에서 가정한 임계값 3과 2는 각각 어느 기준을 고를까?",
         answerChecklist: [
-          "지수합은 약 8.892271이고 가중합은 약 65.590396으로 함께 커집니다.",
-          "비율은 약 7.376113으로 같지만 무제한 기준 유지에는 overflow 위험이 있습니다.",
-          "(3−5)log₂e≈−2.885390입니다. 임계값 3은 −3 이상이므로 기준 3을 유지하고, 임계값 2는 조건이 거짓이므로 기준 5로 옮깁니다.",
+          "지수합은 약 8.892271, 가중합은 약 65.590396으로 함께 커진다.",
+          "비율은 약 7.376113으로 같지만, 기준을 제한 없이 유지하면 overflow 위험이 있다.",
+          "(3−5)log₂e≈−2.885390이다. 임계값 3이면 −3 이상이라 기준 3을 유지하고, 임계값 2면 조건이 거짓이라 기준 5로 옮긴다.",
         ],
         requiredConcepts: ["attention-conditional-rescaling"],
         sectionId: "comparison",
@@ -175068,10 +175068,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "총 10시간 중 행렬곱 5시간만 절반으로 줄면 전체 가속비를 얼마로 계산하나요?",
+          "총 10시간 중 행렬곱 5시간만 절반으로 줄면 전체 가속비는 얼마일까?",
         answerChecklist: [
-          "새 시간은 2.5+5=7.5시간입니다.",
-          "전체 가속비는 10/7.5≈1.33배이며 행렬곱 장치의 2배와 다릅니다.",
+          "새 시간은 2.5+5=7.5시간이다.",
+          "전체 가속비는 10/7.5≈1.33배로 행렬곱 장치의 2배와 다르다.",
         ],
         requiredConcepts: ["attention-conditional-rescaling"],
         sectionId: "comparison",
@@ -175079,10 +175079,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "32GiB를 가정한 2TB/s로 나눈 17.18ms를 실측 kernel 시간이라고 부르면 왜 안 되나요?",
+          "32GiB를 가정한 2TB/s로 나눈 17.18ms를 실측 kernel 시간이라고 부르면 왜 안 될까?",
         answerChecklist: [
-          "같은 단위로 변환해 얻은 이동량의 처리량 하한입니다.",
-          "실제 실행에는 연산·동기화·cache·겹침과 유효 대역폭 차이가 개입합니다.",
+          "같은 단위로 맞춰 얻은 이동량의 처리량 하한이다.",
+          "실제 실행에는 연산·동기화·cache·겹침과 유효 대역폭 차이가 끼어든다.",
         ],
         requiredConcepts: ["attention-materialization"],
         sectionId: "need",
@@ -175090,10 +175090,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "FA4 논문의 B200·B100 표기가 다른 상태에서 제품 성능을 비교하려면 무엇을 확인하나요?",
+          "FA4 논문의 B200·B100 표기가 다른 상태에서 제품 성능을 비교하려면 무엇을 확인해야 할까?",
         answerChecklist: [
-          "본문과 부록의 장치 불일치를 기록하고 정확한 실험 장치를 추가로 확인합니다.",
-          "dtype·shape·mask·backend 버전과 측정 절차까지 맞추기 전에는 최고 가속비를 일반화하지 않습니다.",
+          "본문과 부록의 장치 불일치를 기록하고 정확한 실험 장치를 더 확인한다.",
+          "dtype·shape·mask·backend 버전과 측정 절차까지 맞추기 전에는 최고 가속비를 일반화하지 않는다.",
         ],
         requiredConcepts: ["attention-materialization"],
         sectionId: "paper-flashattention4",
@@ -175106,7 +175106,7 @@ export const ARTICLE_LEARNING: Readonly<
         problem: "N×N 점수와 확률 중간값을 HBM에 쓰고 읽는 비용",
         contribution: "tile과 online softmax, backward 재계산",
         assumptions:
-          "d≤M≤Nd에서 원소 단위로 용량과 접근량을 세는 IO 모형이며 실제 dtype와 tile 제약은 별도입니다.",
+          "d≤M≤Nd에서 용량과 접근량을 원소 단위로 세는 IO 모형이며, 실제 dtype와 tile 제약은 별도다.",
         evidenceScope: "원 논문의 모델·GPU 구성에서 저자 측정",
         notClaim:
           "FLOPs가 같아도 시간은 달라지며 모든 shape에서 같은 이득은 아니다.",
@@ -175128,42 +175128,42 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/continuous-batching-step-anatomy": {
     entryNote:
-      "A와 B가 1토큰씩 계산하고 새 C의 입력 10토큰을 6과 4로 나누는 사례에서 한 번의 배정 결정을 엽니다.",
+      "A와 B가 1토큰씩 계산하고 새 C의 입력 10토큰을 6과 4로 나누는 사례로 배정 결정 한 번을 열어 본다.",
     coreIdea:
-      "이번 실행의 토큰 잔액과 진행 요청 자리, 실제 저장 공간을 함께 확인해 성공한 배정만 기록하고 예약 진행과 GPU 결과를 구분합니다.",
+      "이번 실행의 토큰 잔액, 진행 요청 자리, 실제 저장 공간을 함께 확인해 성공한 배정만 기록하며, 예약해 둔 진행과 GPU 결과는 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "scheduling-step",
-        role: "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 전달하는 결정 단위입니다.",
+        role: "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 넘기는 결정 단위다.",
       },
       {
         id: "scheduler-running-set",
-        role: "이미 진행 중인 요청과 새로 수용을 기다리는 요청을 별도 목록으로 봅니다.",
+        role: "이미 진행 중인 요청과 받아 주기를 기다리는 새 요청을 별도 목록으로 본다.",
       },
       {
         id: "sequence-group",
-        role: "사용자 요청 하나가 여러 응답을 요구하면 생성 경로도 여러 개가 됩니다.",
+        role: "사용자 요청 하나가 응답 여러 개를 요구하면 생성 경로도 여러 개가 된다.",
       },
       {
         id: "token-level-scheduling",
-        role: "요청 전체 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눕니다.",
+        role: "요청을 통째로 넣는 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눈다.",
       },
       {
         id: "step-token-sequence-budget",
-        role: "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도입니다.",
+        role: "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도다.",
       },
       {
         id: "continuous-request-admission",
-        role: "매번 조건이 맞는 새 요청을 진행 목록에 넣고 다음 실행에 함께 계산합니다.",
+        role: "조건이 맞는지 매번 확인해 새 요청을 진행 목록에 넣고 다음 실행에서 함께 계산한다.",
       },
       {
         id: "chunked-prefill-chunking-rule",
-        role: "남은 입력과 토큰 잔액, 설정된 요청별 조각 상한을 비교해 작은 양을 배정합니다.",
+        role: "남은 입력과 토큰 잔액, 설정해 둔 요청별 조각 상한을 견주어 가장 작은 양을 배정한다.",
       },
       {
         id: "dynamic-batch-composition",
-        role: "실행마다 입력 읽기와 다음 토큰 생성의 조합 및 계산량이 달라집니다.",
+        role: "실행마다 입력 읽기와 다음 토큰 생성의 조합, 그리고 계산량이 달라진다.",
       },
     ],
     conceptExplanations: [
@@ -175171,85 +175171,85 @@ export const ARTICLE_LEARNING: Readonly<
         id: "scheduling-step",
         sectionId: "source-output",
         intuition:
-          "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 전달하는 결정 단위입니다.",
-        workedExample: "첫 결과는 A:1, B:1, C:6과 합계 8을 담습니다.",
+          "이번 실행의 요청별 계산량과 저장 위치를 정해 실행 담당자에게 넘기는 결정 단위다.",
+        workedExample: "첫 결과에는 A:1, B:1, C:6과 합계 8이 담긴다.",
         boundary:
-          "배정과 GPU 실행은 다릅니다. 진행 위치는 반환 전에 예약으로 전진하며 실제 결과는 뒤에 확인합니다.",
+          "배정과 GPU 실행은 다르다. 진행 위치는 반환 전에 예약으로 먼저 늘어나며 실제 결과는 나중에 확인한다.",
       },
       {
         id: "scheduler-running-set",
         sectionId: "source-running",
         intuition:
-          "이미 진행 중인 요청과 새로 수용을 기다리는 요청을 별도 목록으로 봅니다.",
-        workedExample: "Running A·B가 각 1을 쓰면 C를 볼 때 잔액 6이 남습니다.",
+          "이미 진행 중인 요청과 받아 주기를 기다리는 새 요청을 별도 목록으로 본다.",
+        workedExample: "Running A·B가 1씩 쓰면 C를 볼 때 잔액 6이 남는다.",
         boundary:
-          "진행 목록 먼저는 모든 decode 먼저가 아닙니다. P가 4를 쓰면 뒤의 A에 잔액이 없을 수 있습니다.",
+          "진행 목록이 먼저라고 해서 decode가 모두 먼저인 것은 아니다. P가 4를 쓰면 뒤의 A에게 잔액이 없을 수 있다.",
       },
       {
         id: "sequence-group",
         sectionId: "sequence-accounting",
         intuition:
-          "사용자 요청 하나가 여러 응답을 요구하면 생성 경로도 여러 개가 됩니다.",
+          "사용자 요청 하나가 응답 여러 개를 요구하면 생성 경로도 여러 개가 된다.",
         workedExample:
-          "n=3은 V0 그룹 안 3개 sequence, V1에서 각 n=1인 자식 3개로 표현됩니다.",
+          "n=3은 V0에서는 그룹 안의 sequence 3개로, V1에서는 각각 n=1인 자식 3개로 표현된다.",
         boundary:
-          "역사적 구조와 현재 구조를 구분하며 세 자식이 모두 동시에 수용된다고 보장하지 않습니다.",
+          "예전 구조와 지금 구조를 구분해야 하며, 세 자식이 모두 한꺼번에 받아들여진다는 보장은 없다.",
       },
       {
         id: "token-level-scheduling",
         sectionId: "token-budget",
         intuition:
-          "요청 전체 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눕니다.",
+          "요청을 통째로 넣는 대신 이번에 계산할 토큰 수를 정해 긴 입력을 나눈다.",
         workedExample:
-          "한도 8에서 A와 B가 1씩 쓰고 C는 min(10,6)=6을 받습니다.",
+          "한도 8에서 A와 B가 1씩 쓰고 C는 min(10,6)=6을 받는다.",
         boundary:
-          "같은 배정량 1도 입력 마지막 위치인지 다음 출력 위치인지에 따라 역할이 달라집니다.",
+          "같은 배정량 1이라도 입력의 마지막 위치인지 다음 출력 위치인지에 따라 역할이 다르다.",
       },
       {
         id: "step-token-sequence-budget",
         sectionId: "why-two-limits",
         intuition:
-          "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도입니다.",
+          "계산할 토큰 수와 진행할 생성 경로 수는 서로 다른 한도다.",
         workedExample:
-          "상한 2를 A·B가 채우면 잔액 6이 있어도 C를 받지 못합니다.",
+          "상한 2를 A·B가 채우면 잔액 6이 있어도 C를 받지 못한다.",
         boundary:
-          "메모리 저장 공간과 정지된 입력 대기 자리 등 실제 구현의 추가 조건도 확인합니다.",
+          "메모리 저장 공간, 멈춰서 입력을 기다리는 요청의 자리 같은 실제 구현의 추가 조건도 확인한다.",
       },
       {
         id: "continuous-request-admission",
         sectionId: "source-admission",
         intuition:
-          "매번 조건이 맞는 새 요청을 진행 목록에 넣고 다음 실행에 함께 계산합니다.",
+          "조건이 맞는지 매번 확인해 새 요청을 진행 목록에 넣고 다음 실행에서 함께 계산한다.",
         workedExample:
-          "첫 실행 C가 6을 받고 둘째 실행 새 D가 2를 받아 들어옵니다.",
+          "첫 실행에서 C가 6을 받고, 둘째 실행에서는 새 D가 2를 받아 들어온다.",
         boundary:
-          "Waiting의 공간 배정 실패는 순회 중단입니다. 성공한 것처럼 상태나 잔액을 갱신하지 않습니다.",
+          "Waiting의 공간 배정이 실패하면 순회를 멈춘다. 성공한 것처럼 상태나 잔액을 갱신해서는 안 된다.",
       },
       {
         id: "chunked-prefill-chunking-rule",
         sectionId: "token-budget",
         intuition:
-          "남은 입력과 토큰 잔액, 설정된 요청별 조각 상한을 비교해 작은 양을 배정합니다.",
+          "남은 입력과 토큰 잔액, 설정해 둔 요청별 조각 상한을 견주어 가장 작은 양을 배정한다.",
         workedExample:
-          "C의 입력 10과 잔액 6에서 상한 4라면 C는 4를 받고 잔액 2가 남습니다.",
+          "C의 입력이 10, 잔액이 6일 때 상한이 4라면 C는 4를 받고 잔액 2가 남는다.",
         boundary:
-          "상한 0은 별도 조각 제한을 적용하지 않는 설정입니다. 다른 제약과 chunking 허용 여부도 통과해야 합니다.",
+          "상한 0은 별도 조각 제한을 적용하지 않는 설정이다. 다른 제약과 chunking 허용 여부도 통과해야 한다.",
       },
       {
         id: "dynamic-batch-composition",
         sectionId: "batch-shape",
         intuition:
-          "실행마다 입력 읽기와 다음 토큰 생성의 조합 및 계산량이 달라집니다.",
+          "실행마다 입력 읽기와 다음 토큰 생성의 조합, 그리고 계산량이 달라진다.",
         workedExample:
-          "A·B·C 배정 합 8, 새 D가 들어온 둘째 합 8, 네 경로가 이어 쓰는 셋째 합 4입니다.",
+          "A·B·C의 배정 합이 8, 새 D가 들어온 둘째 합이 8, 네 경로가 이어 쓰는 셋째 합이 4다.",
         boundary:
-          "토큰 수만으로 phase나 실행 시간을 단정하지 않습니다. 큰 원래 사례는 새 D 없이 2048→1032→41입니다.",
+          "토큰 수만으로 phase나 실행 시간을 단정할 수 없다. 큰 원래 사례는 새 D 없이 2048→1032→41이다.",
       },
     ],
     conceptStages: [
       {
         label: "01 배정 단위",
-        relation: "요청별 이번 계산량이 하나의 실행 기록으로 이어집니다.",
+        relation: "요청별 이번 계산량이 실행 기록 하나로 이어진다.",
         concepts: [
           "scheduling-step",
           "scheduler-running-set",
@@ -175258,7 +175258,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 다른 한도",
-        relation: "토큰 잔액과 진행 자리를 함께 확인해 입력 조각을 정합니다.",
+        relation: "토큰 잔액과 진행 자리를 함께 확인해 입력 조각을 정한다.",
         concepts: [
           "token-level-scheduling",
           "step-token-sequence-budget",
@@ -175267,13 +175267,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 새 요청",
-        relation: "공간 확보에 성공한 대기 요청만 진행 목록으로 올립니다.",
+        relation: "공간 확보에 성공한 대기 요청만 진행 목록에 올린다.",
         concepts: ["continuous-request-admission"],
       },
       {
         label: "04 다음 구성",
         relation:
-          "완료한 입력과 새 요청을 반영하면 다음 실행의 구성이 바뀝니다.",
+          "끝난 입력과 새 요청을 반영하면 다음 실행의 구성이 바뀐다.",
         concepts: ["dynamic-batch-composition"],
       },
     ],
@@ -175281,7 +175281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한도 8에서 A와 B가 각각 1토큰 필요하고 C의 입력이 10토큰 남았다면 첫 배정은 무엇인가요?",
+          "한도 8에서 A와 B가 1토큰씩 필요하고 C의 입력이 10토큰 남았다면 첫 배정은 무엇일까?",
         answerChecklist: ["A 1, B 1, C 6", "합계 8", "C의 입력은 4 남음"],
         sectionId: "token-budget",
         requiredConcepts: [
@@ -175293,7 +175293,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C가 6토큰까지 처리된 뒤 입력 2토큰인 D가 왔습니다. 둘째와 셋째 실행의 구성은 어떻게 바뀌나요?",
+          "C가 6토큰까지 처리된 뒤 입력 2토큰짜리 D가 왔다. 둘째와 셋째 실행의 구성은 어떻게 바뀔까?",
         answerChecklist: [
           "둘째 A 1, B 1, C 4, D 2",
           "둘째 합계 8",
@@ -175308,7 +175308,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "진행 상한이 2이고 A와 B가 이미 진행 중입니다. 토큰 잔액 6이 있어도 C를 받을 수 있나요?",
+          "진행 상한이 2인데 A와 B가 이미 진행 중이다. 토큰 잔액이 6이면 C를 받을 수 있을까?",
         answerChecklist: [
           "받을 수 없음",
           "진행 요청 자리 상한에 도달",
@@ -175320,7 +175320,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GPU 실행 전에 요청별 배정을 만드는 결정 단위와 실제로 넘기는 출력 기록의 이름은 무엇인가요?",
+          "GPU 실행 전에 요청별 배정을 만드는 결정 단위와, 실제로 넘기는 출력 기록의 이름은 무엇일까?",
         answerChecklist: [
           "scheduling step",
           "SchedulerOutput",
@@ -175332,7 +175332,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 하나에서 응답 세 개를 요구하는 n=3을 V0의 그룹과 V1의 자식 요청은 어떻게 표현하나요?",
+          "입력 하나에서 응답 세 개를 요구하는 n=3을 V0의 그룹과 V1의 자식 요청은 각각 어떻게 표현할까?",
         answerChecklist: [
           "V0 그룹의 sequence 3개",
           "V1 자식 3개, 각각 n=1",
@@ -175344,7 +175344,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C의 입력 10토큰과 잔액 6에서 별도 조각 상한이 4라면 C의 배정량과 남은 잔액은 얼마인가요?",
+          "C의 입력 10토큰과 잔액 6에 별도 조각 상한 4를 두면 C의 배정량과 남는 잔액은 얼마일까?",
         answerChecklist: [
           "min(10,6,4)=4",
           "잔액 2",
@@ -175356,7 +175356,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Running 순서가 입력 6토큰 남은 P 다음 decode A입니다. 미루기 없이 잔액 4를 배정하면 A는 반드시 실행되나요?",
+          "Running 순서가 입력 6토큰 남은 P, 그다음 decode A다. 미루기 없이 잔액 4를 배정하면 A는 반드시 실행될까?",
         answerChecklist: [
           "P가 4 사용",
           "잔액 0으로 A 미배정",
@@ -175368,7 +175368,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "C에 6토큰을 배정해 num_computed_tokens가 6이 됐습니다. 이 값으로 GPU 완료를 단정할 수 있나요?",
+          "C에게 6토큰을 배정했더니 num_computed_tokens가 6이 됐다. 이 값으로 GPU 완료를 단정할 수 있을까?",
         answerChecklist: [
           "단정 불가",
           "_update_after_schedule에서 반환 전 예약 진행",
@@ -175381,7 +175381,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Waiting의 C에 저장 공간을 배정하지 못했습니다. C의 상태와 토큰 잔액을 성공한 것처럼 바꿔도 되나요?",
+          "Waiting의 C에게 저장 공간을 배정하지 못했다. C의 상태와 토큰 잔액을 성공한 것처럼 바꿔도 될까?",
         answerChecklist: [
           "불가",
           "waiting 경로에서 break",
@@ -175397,7 +175397,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "C의 입력 마지막 토큰과 A의 다음 출력 계산은 모두 배정량 1입니다. 이 숫자만으로 단계를 구별할 수 있나요?",
+          "C의 입력 마지막 토큰과 A의 다음 출력 계산은 둘 다 배정량이 1이다. 이 숫자만으로 단계를 가를 수 있을까?",
         answerChecklist: [
           "구별 불가",
           "입력 길이와 진행 위치 및 출력 상태를 함께 읽음",
@@ -175416,15 +175416,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Orca: A Distributed Serving System for Transformer-Based Generative Models",
         href: "https://www.usenix.org/system/files/osdi22-yu.pdf",
         problem:
-          "요청 전체가 끝날 때까지 묶음이 고정되면 새 요청이 빈 계산 여유를 사용하기 어렵습니다.",
+          "요청 전체가 끝날 때까지 묶음이 고정되면 새 요청이 남는 계산 여유를 쓰기 어렵다.",
         contribution:
-          "실행 한 번마다 후보 요청을 다시 고르는 결정과 서로 다른 단계의 요청을 처리하는 방식을 제시했습니다.",
+          "실행 한 번마다 후보 요청을 다시 고르는 결정과, 서로 다른 단계에 있는 요청을 처리하는 방식을 내놓았다.",
         assumptions:
-          "OSDI 2022 원문의 요청 집합과 max_bs 및 최대 토큰 수에 따른 저장 공간 예약을 따릅니다.",
+          "OSDI 2022 원문의 요청 집합, 그리고 max_bs와 최대 토큰 수에 따른 저장 공간 예약을 따른다.",
         evidenceScope:
-          "p.528 Algorithm 1의 선택과 한 iteration 실행 및 새 요청 예약 조건을 읽었습니다.",
+          "p.528 Algorithm 1에서 선택, iteration 하나의 실행, 새 요청의 예약 조건을 읽었다.",
         notClaim:
-          "Orca가 본문의 8토큰 잔액과 C의 6·4 조각 배정까지 그대로 구현한다는 뜻은 아닙니다.",
+          "Orca가 본문의 8토큰 잔액과 C의 6·4 조각 배정까지 그대로 구현한다는 뜻은 아니다.",
         sectionId: "paper-orca-iteration",
       },
       {
@@ -175432,30 +175432,30 @@ export const ARTICLE_LEARNING: Readonly<
           "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
         href: "https://arxiv.org/html/2403.02310v3",
         problem:
-          "긴 입력을 한 실행에 넣으면 이미 답변을 이어 쓰는 요청의 다음 토큰이 늦어지는 문제입니다.",
+          "긴 입력을 실행 한 번에 넣으면 이미 답변을 이어 쓰는 요청의 다음 토큰이 늦어지는 문제다.",
         contribution:
-          "입력을 조각으로 나누고 진행 중인 decode를 먼저 넣은 뒤 예산에 맞춰 나머지 조각을 배정합니다.",
+          "입력을 조각으로 나누고, 진행 중인 decode를 먼저 넣은 뒤 예산에 맞춰 나머지 조각을 배정한다.",
         assumptions:
-          "arXiv v3 Algorithm 3과 명시된 A100 및 pipeline 모델 구성의 저자 측정을 구분합니다.",
+          "arXiv v3 Algorithm 3과, 명시된 A100·pipeline 모델 구성에서의 저자 측정을 구분한다.",
         evidenceScope:
-          "Algorithm 3의 6–20행에 예산 8과 진행 요청 2개 및 C 조각 6을 대입합니다.",
+          "Algorithm 3의 6–20행에 예산 8, 진행 요청 2개, C 조각 6을 대입한다.",
         notClaim:
-          "현재 vLLM의 running 순회 전체가 동일한 decode 우선 정렬이거나 같은 성능 배수를 얻는다는 주장은 아닙니다.",
+          "현재 vLLM의 running 순회 전체가 같은 decode 우선 정렬이라거나 같은 성능 배수를 얻는다는 주장은 아니다.",
         sectionId: "paper-sarathi-serve",
       },
       {
         title: "vLLM v0.27.1 — Scheduler and SchedulerOutput",
         href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/core/sched/scheduler.py",
         problem:
-          "진행 목록 우선과 실제 decode 우선을 혼동하거나 배정 예약을 GPU 완료로 오해하는 문제입니다.",
+          "진행 목록 우선과 실제 decode 우선을 헷갈리거나, 배정 예약을 GPU 완료로 오해하는 문제다.",
         contribution:
-          "고정 코드의 필요량 계산과 저장 공간 성공 분기 및 반환 전 진행 갱신을 각각 사례에 적용합니다.",
+          "고정 코드의 필요량 계산, 저장 공간 성공 분기, 반환 전 진행 갱신을 사례에 하나씩 적용한다.",
         assumptions:
-          "commit 6e448d0의 동기식 텍스트 경로이며 재사용 입력과 예상 토큰 및 미루기 조건은 제외합니다.",
+          "commit 6e448d0의 동기식 텍스트 경로이며, 재사용 입력·예상 토큰·미루기 조건은 뺀다.",
         evidenceScope:
-          "scheduler.py의 실제 결정 분기와 output.py의 배정 구조체를 전체 저장 원문으로 확인합니다.",
+          "scheduler.py의 실제 결정 분기와 output.py의 배정 구조체를 저장해 둔 원문 전체로 확인한다.",
         notClaim:
-          "본문의 작은 예가 GPU 실측이거나 모든 backend 및 비동기 경로의 전체 실행을 재현한다는 뜻은 아닙니다.",
+          "본문의 작은 예가 GPU 실측이라거나, 모든 backend와 비동기 경로의 실행 전체를 재현한다는 뜻은 아니다.",
         sectionId: "source-vllm-v1-scheduler",
       },
     ],
@@ -175463,42 +175463,42 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/serving-memory-admission-and-preemption": {
     entryNote:
-      "40개 공간에서 A14·B12 뒤 C9를 받았다가 성장으로 멈추고 C11로 재개하는 사례를 따라갑니다.",
+      "40개 공간에서 A14·B12 뒤에 C9를 받았다가, 자라서 멈춘 뒤 C11로 재개하는 사례를 따라간다.",
     coreIdea:
-      "신규 수용과 진행 중 성장, 중단 뒤 복원을 다른 순간의 공간 수요로 계산하며 실제 버전의 전체 입력 검사와 실패 처리를 확인합니다.",
+      "신규 수용, 진행 중의 성장, 중단 뒤의 복원을 서로 다른 순간의 공간 수요로 계산하고, 실제 버전의 전체 입력 검사와 실패 처리를 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "request-memory-footprint",
-        role: "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량입니다.",
+        role: "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량이다.",
       },
       {
         id: "memory-watermark",
-        role: "새 요청을 받은 뒤 남길 빈 공간 개수의 하한입니다. 특정 주소를 잠그는 규칙이 아닙니다.",
+        role: "새 요청을 받은 뒤 남길 빈 공간 개수의 하한이다. 특정 주소를 잠그는 규칙은 아니다.",
       },
       {
         id: "memory-admission-control",
-        role: "새 요청의 공간을 확보할 수 있는지 확인하고 일시 대기와 용량상 불가능을 나눕니다.",
+        role: "새 요청의 공간을 확보할 수 있는지 확인하며, 일시 대기와 용량상 불가능을 나눈다.",
       },
       {
         id: "request-admission-control",
-        role: "저장 공간과 진행 요청 자리 및 이번 계산량 한도를 함께 확인하는 전체 수용 결정입니다.",
+        role: "저장 공간뿐 아니라 진행 요청 자리와 이번 계산량 한도까지 함께 확인하는 전체 수용 결정이다.",
       },
       {
         id: "memory-pressure",
-        role: "진행할 요청들이 추가로 요구하는 공간을 현재 빈 공간으로 충족하지 못하는 상태입니다.",
+        role: "진행할 요청들이 추가로 요구하는 공간을 지금의 빈 공간으로 채우지 못하는 상태다.",
       },
       {
         id: "recompute-preemption",
-        role: "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식입니다.",
+        role: "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식이다.",
       },
       {
         id: "swap-preemption",
-        role: "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식입니다.",
+        role: "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식이다.",
       },
       {
         id: "fixed-recurrent-state-allocation",
-        role: "길이에 따라 커지는 KV와 별도로 요청마다 필요한 고정 모양의 상태를 확보합니다.",
+        role: "길이에 따라 커지는 KV와 별도로, 요청마다 필요한 고정 모양의 상태를 확보한다.",
       },
     ],
     conceptExplanations: [
@@ -175506,87 +175506,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "request-memory-footprint",
         sectionId: "footprint",
         intuition:
-          "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량입니다.",
+          "요청의 보존 길이를 block 크기로 올림한 뒤 단위당 byte를 곱한 저장 용량이다.",
         workedExample:
-          "32층·8KVhead·128차원·2byte는 토큰당128KiB이며16토큰은2MiB입니다. 1000은63block,1500은94block입니다.",
+          "32층·8KVhead·128차원·2byte면 토큰당128KiB이고 16토큰은2MiB다. 1000은63block, 1500은94block이 된다.",
         boundary:
-          "전체 입력 fit 검사와 실제 조각 할당 및 최대 출력 길이 예약을 구분합니다. 공유와 모델별 상태는 실제 수요를 바꿉니다.",
+          "전체 입력 fit 검사, 실제 조각 할당, 최대 출력 길이 예약은 서로 다르다. 공유와 모델별 상태는 실제 수요를 바꾼다.",
       },
       {
         id: "memory-watermark",
         sectionId: "watermark-admission",
         intuition:
-          "새 요청을 받은 뒤 남길 빈 공간 개수의 하한입니다. 특정 주소를 잠그는 규칙이 아닙니다.",
+          "새 요청을 받은 뒤 남길 빈 공간 개수의 하한이다. 특정 주소를 잠그는 규칙은 아니다.",
         workedExample:
-          "free14에서 C9를 빼면5로 하한3을 넘지만 free11에서는2로 대기합니다.",
+          "free14에서 C9를 빼면5가 남아 하한3을 넘지만, free11에서는2라서 대기한다.",
         boundary:
-          "고정 V0 기본1%와 V1 기본0%를 구별합니다. 본문의3은 따로 지정한 값이며 진행 요청 성장 뒤 압박을 없애지는 못합니다.",
+          "고정 V0의 기본1%와 V1의 기본0%를 구별한다. 본문의3은 따로 지정한 값이며, 진행 요청이 자란 뒤의 압박을 없애지는 못한다.",
       },
       {
         id: "memory-admission-control",
         sectionId: "source-v0-admission",
         intuition:
-          "새 요청의 공간을 확보할 수 있는지 확인하고 일시 대기와 용량상 불가능을 나눕니다.",
+          "새 요청의 공간을 확보할 수 있는지 확인하며, 일시 대기와 용량상 불가능을 나눈다.",
         workedExample:
-          "C의 전체40·free14·필요9·하한3은 OK이고 free11로 바꾸면 LATER입니다.",
+          "C의 전체40·free14·필요9·하한3은 OK이고, free11로 바꾸면 LATER다.",
         boundary:
-          "V1은 전체 입력이 들어가는지 먼저 검사할 수 있습니다. chunk 공간이 있어도 free50에서 입력1000의63block은 거절됩니다.",
+          "V1은 전체 입력이 들어가는지를 먼저 검사할 수 있다. chunk 공간이 있어도 free50에서 입력1000의63block은 거절된다.",
       },
       {
         id: "request-admission-control",
         sectionId: "black-box",
         intuition:
-          "저장 공간과 진행 요청 자리 및 이번 계산량 한도를 함께 확인하는 전체 수용 결정입니다.",
+          "저장 공간뿐 아니라 진행 요청 자리와 이번 계산량 한도까지 함께 확인하는 전체 수용 결정이다.",
         workedExample:
-          "본문은 요청 자리와 계산 예산이 충분할 때 C의 공간9와 하한3을 검사합니다.",
+          "본문은 요청 자리와 계산 예산이 충분하다고 보고 C의 공간9와 하한3을 검사한다.",
         boundary:
-          "공간만 늘려도 다른 한도에 걸리면 수용하지 못합니다. 원문은 실제 성공 뒤 상태를 바꿉니다.",
+          "공간만 늘려도 다른 한도에 걸리면 수용하지 못한다. 원문은 실제로 성공한 뒤에 상태를 바꾼다.",
       },
       {
         id: "memory-pressure",
         sectionId: "growth-pressure",
         intuition:
-          "진행할 요청들이 추가로 요구하는 공간을 현재 빈 공간으로 충족하지 못하는 상태입니다.",
+          "진행할 요청들이 추가로 요구하는 공간을 지금의 빈 공간으로 채우지 못하는 상태다.",
         workedExample:
-          "A15·B13·C10으로 free2인데 다음241·209·161위치는 각1씩 합3block을 더 요구합니다.",
+          "A15·B13·C10으로 free2인데, 다음241·209·161 위치는 1씩 합쳐 3block을 더 요구한다.",
         boundary:
-          "같은 pool이라도 요청 길이와 동시 요청 수에 따라 달라집니다. 하한 아래라는 사실과 실제 추가 수요 실패는 구별합니다.",
+          "같은 pool이라도 요청 길이와 동시 요청 수에 따라 달라진다. 하한 아래로 내려갔다는 사실과 실제 추가 수요의 실패는 구별한다.",
       },
       {
         id: "recompute-preemption",
         sectionId: "source-v1-preemption",
         intuition:
-          "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식입니다.",
+          "저장 결과를 해제하고 토큰 이력을 다시 처리해 내부 상태를 복원하는 방식이다.",
         workedExample:
-          "C10을 반환해 computed0으로 만들지만 이력161을 유지하므로 재개에는11block이 필요합니다.",
+          "C10을 반환해 computed0으로 만들지만 이력161은 남으므로, 재개에는11block이 필요하다.",
         boundary:
-          "동기식·전용block 사례입니다. 공유 참조와 비동기 결과가 있으면 즉시 전체 반환을 가정하지 않으며 재계산은 GPU 자원을 씁니다.",
+          "동기식·전용block 사례다. 공유 참조와 비동기 결과가 있으면 즉시 전체가 반환된다고 가정하지 않으며, 재계산은 GPU 자원을 쓴다.",
       },
       {
         id: "swap-preemption",
         sectionId: "source-v0-swap",
         intuition:
-          "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식입니다.",
+          "계산 결과의 byte를 CPU 공간에 복사했다가 GPU로 되가져오는 방식이다.",
         workedExample:
-          "C의10block은 편도20MiB이며25GB/s 왕복의 이상적 전송 시간은 약1.678ms입니다.",
+          "C의10block은 편도20MiB이고, 25GB/s 왕복의 이상적 전송 시간은 약1.678ms다.",
         boundary:
-          "고정 V0에서 CPU 공간 실패는 RuntimeError이며 자동 재계산 전환이 아닙니다. 재진입에는 기존 공간과 새 위치의 추가 수요도 확인합니다.",
+          "고정 V0에서 CPU 공간 실패는 RuntimeError이며 자동 재계산 전환이 아니다. 다시 들어올 때는 기존 공간과 새 위치의 추가 수요도 확인한다.",
       },
       {
         id: "fixed-recurrent-state-allocation",
         sectionId: "hybrid-fixed-state",
         intuition:
-          "길이에 따라 커지는 KV와 별도로 요청마다 필요한 고정 모양의 상태를 확보합니다.",
+          "길이에 따라 커지는 KV와 별도로, 요청마다 필요한 고정 모양의 상태를 확보한다.",
         workedExample:
-          "가정한48층의 상태72MiB에100토큰KV7MiB를 더하면79MiB,1500토큰은94+72=166MiB입니다.",
+          "가정한48층의 상태72MiB에 100토큰 KV7MiB를 더하면79MiB이고, 1500토큰은94+72=166MiB다.",
         boundary:
-          "상태 한 벌의 논리 용량입니다. convolution history·복사본·checkpoint·padding·병렬 분할과 실제 group별 배정은 별도로 계산합니다.",
+          "상태 한 벌의 논리 용량이다. convolution history·복사본·checkpoint·padding·병렬 분할과 실제 group별 배정은 따로 계산한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 수용 공간",
-        relation: "현재 빈 공간과 남겨 둘 여유를 함께 확인합니다.",
+        relation: "현재의 빈 공간과 남겨 둘 여유를 함께 확인한다.",
         concepts: [
           "request-memory-footprint",
           "memory-watermark",
@@ -175596,17 +175596,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 성장과 부족",
-        relation: "수용 뒤에도 요청이 자라면 추가 수요를 확인합니다.",
+        relation: "수용한 뒤에도 요청이 자라면 추가 수요를 확인한다.",
         concepts: ["memory-pressure"],
       },
       {
         label: "03 복구 방식",
-        relation: "멈춘 요청의 결과를 재계산하거나 복사해 되살립니다.",
+        relation: "멈춘 요청의 결과는 재계산하거나 복사해서 되살린다.",
         concepts: ["recompute-preemption", "swap-preemption"],
       },
       {
         label: "04 고정 상태",
-        relation: "길이에 비례하지 않는 상태를 용량에 더합니다.",
+        relation: "길이에 비례하지 않는 상태를 용량에 더한다.",
         concepts: ["fixed-recurrent-state-allocation"],
       },
     ],
@@ -175614,7 +175614,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "40개 공간 중 A가 14개, B가 12개를 쓰고 있습니다. C가 9개를 요구하고 남길 하한이 3개라면 수용할 수 있나요?",
+          "40개 공간 가운데 A가 14개, B가 12개를 쓰고 있다. C가 9개를 요구하고 남길 하한이 3개라면 수용할 수 있을까?",
         answerChecklist: [
           "빈 공간 14",
           "14−9=5",
@@ -175631,7 +175631,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A·B·C가 각각 15·13·10개를 차지하면 빈 공간은 몇 개이며 다음에 각각 한 개가 더 필요할 때 어떤 부족이 생기나요?",
+          "A·B·C가 각각 15·13·10개를 차지하면 빈 공간은 몇 개이며, 다음에 하나씩 더 필요할 때 어떤 부족이 생길까?",
         answerChecklist: [
           "40−38=2",
           "수요 3이 빈 공간 2보다 큼",
@@ -175643,7 +175643,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C의 10개 공간을 되찾고 A와 B에 하나씩 더 주면 빈 공간이 몇 개인가요? 161토큰을 다시 계산할 C는 즉시 돌아올 수 있나요?",
+          "C의 10개 공간을 되찾고 A와 B에 하나씩 더 주면 빈 공간은 몇 개일까? 161토큰을 다시 계산해야 하는 C는 곧바로 돌아올 수 있을까?",
         answerChecklist: [
           "2+10−2=10",
           "ceil(161/16)=11",
@@ -175656,7 +175656,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "32층·KV head 8개·차원128·2byte에서 token당 byte와 16token block을 계산하고 1000·1500token 필요량을 비교하세요.",
+          "32층·KV head 8개·차원128·2byte에서 token당 byte와 16token block의 크기는 얼마이고, 1000·1500token에 필요한 양은 어떻게 다를까?",
         answerChecklist: [
           "2×32×8×128×2=131072byte=128KiB",
           "block2MiB",
@@ -175669,7 +175669,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "V0의 전체 27648block과 watermark1%에서 63block 요청은 free300과350에서 각각 어떤 판정을 받나요?",
+          "V0의 전체 27648block과 watermark1%에서 63block 요청은 free300과 350에서 각각 어떤 판정을 받을까?",
         answerChecklist: [
           "floor276.48=276",
           "300−63=237로 LATER",
@@ -175682,7 +175682,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C의 저장 결과를 버리고 다시 계산하는 방식과 CPU에 복사해 두는 방식은 무엇을 보존하며 어떤 자원을 더 쓰나요?",
+          "C의 저장 결과를 버리고 다시 계산하는 방식과 CPU에 복사해 두는 방식은 각각 무엇을 보존하고, 어떤 자원을 더 쓸까?",
         answerChecklist: [
           "recompute는 토큰 이력 보존과 GPU 재계산",
           "swap은 KV byte 보존과 호스트 공간·전송",
@@ -175694,7 +175694,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고정 V0 swap 경로에서 CPU 공간이 부족하면 자동으로 recompute로 넘어가나요? 원문 분기로 답하세요.",
+          "고정 V0 swap 경로에서 CPU 공간이 부족하면 자동으로 recompute로 넘어갈까? 원문 분기를 근거로 답해 보자.",
         answerChecklist: [
           "아님",
           "can_swap_out 실패 시 RuntimeError",
@@ -175707,7 +175707,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "V1에서 입력 1000token, block16, free50, 이번 chunk256token일 때 full-input 검사를 켜면 왜 첫 chunk가 들어가도 거절할 수 있나요?",
+          "V1에서 입력 1000token, block16, free50, 이번 chunk256token일 때 full-input 검사를 켜면, 첫 chunk가 들어가는데도 거절될 수 있는 까닭은 무엇일까?",
         answerChecklist: [
           "전체 입력63block이50보다 큼",
           "chunk16block만 확인하는 것과 다름",
@@ -175723,7 +175723,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "1500token을 8B 모델에서 되살리는 60ms와 188MiB를 왕복 복사하는 약15.77ms를 어떤 전제에서 비교할 수 있나요?",
+          "1500token을 8B 모델에서 되살리는 60ms와 188MiB를 왕복 복사하는 약15.77ms는 어떤 전제에서 비교할 수 있을까?",
         answerChecklist: [
           "2×8e9×1500=24TFLOP",
           "유효400TFLOP/s에서60ms",
@@ -175736,7 +175736,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "48개의 recurrent 층이 각각48×128×128×2byte 상태를 갖고 attention token당64KiB라면 100token과1500token 상태 합은 얼마인가요?",
+          "48개의 recurrent 층이 각각48×128×128×2byte 상태를 갖고 attention이 token당64KiB라면, 100token과 1500token에서 상태를 합친 용량은 얼마일까?",
         answerChecklist: [
           "고정72MiB",
           "16token block1MiB",
@@ -175759,28 +175759,28 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "가변 길이 KV cache의 연속 예약이 만드는 fragmentation과 낮은 memory 활용률, 그리고 memory가 모자랄 때의 요청 처리",
         contribution:
-          "Block 단위 KV 할당 위에 FCFS·all-or-nothing eviction과 recompute·swap 두 복구 방식을 정의하고 block 크기별로 비교했습니다.",
+          "Block 단위 KV 할당 위에 FCFS·all-or-nothing eviction과 recompute·swap 두 복구 방식을 정의하고, block 크기별로 비교했다.",
         assumptions:
-          "OPT 계열 model과 A100 GPU, 논문이 시험한 block 크기 범위와 workload입니다.",
+          "OPT 계열 model과 A100 GPU, 그리고 논문이 시험한 block 크기 범위와 workload다.",
         evidenceScope:
-          "§4.5의 요청 단위 중단과 교환 정책, §7.3의 OPT-13B·ShareGPT 실험 범위를 읽었습니다.",
+          "§4.5의 요청 단위 중단·교환 정책과 §7.3의 OPT-13B·ShareGPT 실험 범위를 읽었다.",
         notClaim:
-          "CPU 교환 상한은 신규 수용을 멈추는 원문 정책에 종속됩니다. 본문의 복구 시간 추정은 논문 실측이 아닙니다.",
+          "CPU 교환 상한은 신규 수용을 멈추는 원문의 정책에 딸려 있다. 본문의 복구 시간 추정은 논문 실측이 아니다.",
         sectionId: "paper-vllm",
       },
       {
         title: "vLLM v0.27.1 and v0.6.6 — admission and preemption source",
         href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/v1/core/kv_cache_manager.py",
         problem:
-          "입력 전체 검사와 조각 할당을 혼동하거나 과거 교환 실패를 자동 재계산 전환으로 오해하는 문제입니다.",
+          "입력 전체 검사와 조각 할당을 혼동하거나, 과거의 교환 실패를 자동 재계산 전환으로 오해하는 문제다.",
         contribution:
-          "두 고정 버전의 공간 판정과 중단 및 실패 분기에 같은 요청 수치를 대입합니다.",
+          "두 고정 버전의 공간 판정, 중단과 실패 분기에 같은 요청 수치를 대입한다.",
         assumptions:
-          "고정 commit 원문이며 본문의 계산은 단일 attention group·공유 없는 동기식 경로입니다.",
+          "고정 commit의 원문이며, 본문의 계산은 단일 attention group에 공유가 없는 동기식 경로다.",
         evidenceScope:
-          "V1 allocate_slots와 _preempt_request, V0 can_allocate 및 _swap_out을 전체 저장 원문에서 읽었습니다.",
+          "V1의 allocate_slots와 _preempt_request, V0의 can_allocate와 _swap_out을 저장한 원문 전체에서 읽었다.",
         notClaim:
-          "모든 버전의 하한이1%이거나 CPU 공간 실패 시 자동 복구한다는 뜻이 아니며 GPU 실측도 아닙니다.",
+          "모든 버전의 하한이 1%라거나 CPU 공간 실패 때 자동으로 복구한다는 뜻이 아니며, GPU 실측도 아니다.",
         sectionId: "source-v1-admission",
       },
       {
@@ -175789,13 +175789,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "정적 memory 비율과 scheduler의 보수성을 어떤 인자로 조절하는지",
         contribution:
-          "정적 메모리 비율과 수용 보수성을 별개 설정으로 정의하고 반복 retraction 시 조정 방향을 설명합니다.",
+          "정적 메모리 비율과 수용 보수성을 별개의 설정으로 정의하고, retraction이 반복될 때의 조정 방향을 설명한다.",
         assumptions:
-          "2026-10-04에 확인한 공식 문서의 메모리 및 스케줄링 설정 설명입니다.",
+          "2026-10-04에 확인한 공식 문서의 메모리·스케줄링 설정 설명이다.",
         evidenceScope:
-          "공식 문서의 인자 설명이며 retract의 내부 mechanism은 이 페이지가 다루지 않습니다.",
+          "공식 문서의 인자 설명이며, retract의 내부 mechanism은 이 페이지가 다루지 않는다.",
         notClaim:
-          "SGLang의 retract가 vLLM의 recompute와 같은 비용 구조를 갖는다는 주장은 아닙니다.",
+          "SGLang의 retract가 vLLM의 recompute와 비용 구조가 같다는 주장은 아니다.",
         sectionId: "paper-sglang-scheduler",
       },
       {
@@ -175804,13 +175804,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "KV pool 크기와 block eviction·host offload를 어떤 설정으로 정하는지",
         contribution:
-          "남은 GPU 메모리 비율과 max_tokens 중 작은 용량을 쓰는 규칙 및 host_cache_size의 byte 단위를 설명합니다.",
+          "남은 GPU 메모리 비율과 max_tokens 가운데 작은 용량을 쓰는 규칙, 그리고 host_cache_size의 byte 단위를 설명한다.",
         assumptions:
-          "2026-10-04에 확인한 공식 문서이며 manager와 모델별 지원 조건을 구분합니다.",
+          "2026-10-04에 확인한 공식 문서이며, manager와 모델별 지원 조건을 구분한다.",
         evidenceScope:
-          "공식 문서의 설정 설명이며 요청 단위 preemption 정책은 다루지 않습니다.",
+          "공식 문서의 설정 설명이며, 요청 단위 preemption 정책은 다루지 않는다.",
         notClaim:
-          "Block offload가 요청 preemption의 swap과 같은 단위·시점으로 동작한다는 주장은 아닙니다.",
+          "Block offload가 요청 preemption의 swap과 같은 단위·시점으로 동작한다는 주장은 아니다.",
         sectionId: "paper-trtllm-kvcache",
       },
       {
@@ -175819,13 +175819,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "긴 문맥 요청이 짧은 요청과 같은 KV pool을 쓰면 짧은 요청 자리가 줄어드는 문제",
         contribution:
-          "pod label의 길이 범위로 요청 token 수에 맞는 pod에 점수를 주고, enableFiltering을 켜면 범위 밖 pod를 뺍니다.",
+          "pod label의 길이 범위로 요청 token 수에 맞는 pod에 점수를 주며, enableFiltering을 켜면 범위 밖 pod를 뺀다.",
         assumptions:
-          "llm-d endpoint picker와 pod label 운영을 전제로 하며 commit 907c5fe8 기준입니다.",
+          "llm-d endpoint picker와 pod label 운영을 전제로 하며, commit 907c5fe8 기준이다.",
         evidenceScope:
-          "README의 동작 설명이며 본문의 294→32→206 자리 수는 직접 계산입니다.",
+          "README의 동작 설명이며, 본문의 294→32→206 자리 수는 직접 계산한 값이다.",
         notClaim:
-          "vLLM 엔진 안에 tenant나 등급별 block 상한이 있다는 주장은 아닙니다.",
+          "vLLM 엔진 안에 tenant나 등급별 block 상한이 있다는 주장은 아니다.",
         sectionId: "paper-llm-d-context-length",
       },
     ],
@@ -175833,67 +175833,67 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/inference-runtime-anatomy": {
     entryNote:
-      "vLLM 입문에서 frontend·engine core·worker 의 책임 경계와 continuous batching 을 봤다고 가정합니다. 이 글은 그 engine 이 첫 요청을 받기 전에 무엇을 준비하는지로 돌아갑니다.",
+      "vLLM 입문에서 frontend·engine core·worker 의 책임 경계와 continuous batching 을 이미 봤다고 가정한다. 여기서는 그 engine 이 첫 요청을 받기 전에 무엇을 준비하는지로 돌아간다.",
     coreIdea:
-      "Inference runtime은 process를 나누고 가중치·실행 공간·KV cache를 준비합니다. 고정 pool의 계산 예제로 예산을 익힌 뒤, 버전별 cache 모드와 실제 읽기량·peak·준비 시간을 확인합니다.",
+      "Inference runtime은 process를 나누고 가중치·실행 공간·KV cache를 준비한다. 고정 pool의 계산 예제로 예산을 익힌 뒤, 버전별 cache 모드와 실제 읽기량·peak·준비 시간을 확인한다.",
     assumedKnowledge: [
       {
         id: "vllm-engine-responsibility-boundary",
-        role: "frontend·engine core·executor·worker 의 책임 경계로 이 글의 process 해부가 출발합니다.",
+        role: "이 글의 process 해부는 frontend·engine core·executor·worker 의 책임 경계에서 출발한다.",
       },
       {
         id: "model-parallel-replica-layout",
-        role: "tensor parallel 이 weight 를 어느 축으로 나누는지 알아야 sharded loading 을 따라갈 수 있습니다.",
+        role: "tensor parallel 이 weight 를 어느 축으로 나누는지 알아야 sharded loading 을 따라갈 수 있다.",
       },
       {
         id: "model-weight-payload-ledger",
-        role: "parameter 수와 dtype 에서 checkpoint byte 를 계산하는 기준입니다.",
+        role: "parameter 수와 dtype 에서 checkpoint byte 를 계산하는 기준이다.",
       },
       {
         id: "model-request-memory-growth-classes",
-        role: "KV·activation·workspace 의 서로 다른 성장축이 static planning 의 분류 기준입니다.",
+        role: "KV·activation·workspace 가 서로 다른 축으로 자란다는 점이 static planning 의 분류 기준이다.",
       },
       {
         id: "kv-pool-capacity-budget",
-        role: "확정된 KV pool 이 token 수와 동시 요청 수로 환산되는 다음 단계입니다.",
+        role: "확정된 KV pool 을 token 수와 동시 요청 수로 환산하는 다음 단계다.",
       },
       {
         id: "cuda-graph-capture-replay",
-        role: "warmup 단계가 기록하는 graph 의 동작 원리입니다.",
+        role: "warmup 단계가 기록하는 graph 의 동작 원리다.",
       },
     ],
     introducedHere: [
       {
         id: "inference-runtime-process-anatomy",
-        role: "frontend·driver·worker process 와 executor·model runner 의 위치를 정의합니다.",
+        role: "frontend·driver·worker process 와 executor·model runner 가 어디에 있는지 정의한다.",
       },
       {
         id: "model-weight-loading-sharding",
-        role: "GPU에 남는 shard와 실제 파일 읽기량을 구분하고, rank별 적재 경로의 대역폭 하한을 계산합니다.",
+        role: "GPU에 남는 shard와 실제 파일 읽기량을 구분하고, rank별 적재 경로의 대역폭 하한을 계산한다.",
       },
       {
         id: "runtime-memory-pool-arena",
-        role: "caching allocator 가 pool 을 미리 잡고 재사용하는 이유를 설명합니다.",
+        role: "caching allocator 가 pool 을 미리 잡고 다시 쓰는 이유를 설명한다.",
       },
       {
         id: "static-memory-planning",
-        role: "utilization 예산에서 weight·peak·graph 를 빼 KV pool 을 확정하는 식을 정의합니다.",
+        role: "utilization 예산에서 weight·peak·graph 를 빼 KV pool 을 확정하는 식을 정의한다.",
       },
       {
         id: "workspace-memory",
-        role: "kernel scratch 영역이 왜 profile run 의 peak 로 예약되는지 설명합니다.",
+        role: "kernel scratch 영역이 왜 profile run 의 peak 만큼 예약되는지 설명한다.",
       },
       {
         id: "runtime-warmup-cold-start",
-        role: "cold start 를 구성하는 항과 warmup 이 미리 밟는 일을 분해합니다.",
+        role: "cold start 를 이루는 항과 warmup 이 미리 밟아 두는 일을 나눠 본다.",
       },
       {
         id: "lazy-eager-initialization",
-        role: "준비 비용을 ready 전에 낼지 첫 요청에 넘길지의 선택 기준을 정합니다.",
+        role: "준비 비용을 ready 전에 낼지 첫 요청에 넘길지 고르는 기준을 정한다.",
       },
       {
         id: "runtime-backend-compat-layer",
-        role: "hardware·kernel 차이를 model 코드 밖으로 밀어내는 층의 역할을 설명합니다.",
+        role: "hardware·kernel 차이를 model 코드 밖으로 밀어내는 층이 무슨 일을 하는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -175901,87 +175901,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "inference-runtime-process-anatomy",
         sectionId: "process-anatomy",
         intuition:
-          "식당에서 주문을 받는 홀, 주문을 배분하는 주방장, 화구 하나씩을 맡은 요리사를 다른 사람으로 두는 것과 같습니다.",
+          "식당에서 주문을 받는 홀, 주문을 배분하는 주방장, 화구 하나씩을 맡은 요리사를 서로 다른 사람으로 두는 것과 같다.",
         workedExample:
-          "GPU 8 장짜리 TP 배치는 frontend 1 개, driver(EngineCore) 1 개, worker 8 개의 process 로 뜨고 driver 의 executor 가 8 개에 같은 명령을 보냅니다.",
+          "GPU 8 장짜리 TP 배치는 frontend 1 개, driver(EngineCore) 1 개, worker 8 개의 process 로 뜨고, driver 의 executor 가 8 개에 같은 명령을 보낸다.",
         boundary:
-          "scheduler 가 한 step 에서 어떤 요청을 고르는지는 이 해부가 아니라 vLLM Scheduler 글의 범위입니다.",
+          "scheduler 가 한 step 에서 어떤 요청을 고르는지는 이 해부가 아니라 vLLM Scheduler 글의 범위다.",
       },
       {
         id: "model-weight-loading-sharding",
         sectionId: "loading",
         intuition:
-          "책 한 권을 8 명이 나눠 읽을 때 각자 자기 장만 복사하면 복사 시간이 8 분의 1 이 되지만 복사기가 하나면 줄을 서야 합니다.",
+          "책 한 권을 8 명이 나눠 읽을 때 각자 자기 장만 복사하면 복사 시간이 8 분의 1 이 되지만, 복사기가 하나면 줄을 서야 한다.",
         workedExample:
-          "균등 분할한 70B FP16에서 GPU당 17.5 GB를 가정합니다. rank별 파일을 미리 둔 local NVMe 2 GB/s의 하한은 8.75초, 전체 140 GB가 공유 1 GB/s를 지나는 하한은 140초입니다.",
+          "균등 분할한 70B FP16에서 GPU당 17.5 GB를 가정한다. rank별 파일을 미리 둔 local NVMe 2 GB/s의 하한은 8.75초이고, 전체 140 GB가 공유 1 GB/s를 지나는 하한은 140초다.",
         boundary:
-          "파일 확장자만으로 읽기량을 정할 수 없습니다. PyTorch mmap도 지연 적재를 지원하므로 loader의 접근 범위, 중복 읽기와 CPU 변환을 따로 측정합니다.",
+          "파일 확장자만으로 읽기량을 정할 수 없다. PyTorch mmap도 지연 적재를 지원하므로 loader의 접근 범위, 중복 읽기와 CPU 변환을 따로 잰다.",
       },
       {
         id: "runtime-memory-pool-arena",
         sectionId: "memory-plan",
         intuition:
-          "매번 은행에 가서 돈을 찾는 대신 아침에 금고에서 하루치를 꺼내 두고 그 안에서 쓰는 것과 같습니다.",
+          "매번 은행에 가서 돈을 찾는 대신 아침에 금고에서 하루치를 꺼내 두고 그 안에서 쓰는 것과 같다.",
         workedExample:
-          "tensor 가 4 GB 를 쓰다 free 하면 memory_allocated 는 0 으로 내려가지만 memory_reserved 는 4 GB 로 남아 다음 4 GB 요청을 synchronization 없이 채웁니다.",
+          "tensor 가 4 GB 를 쓰다 free 하면 memory_allocated 는 0 으로 내려가지만, memory_reserved 는 4 GB 로 남아 다음 4 GB 요청을 synchronization 없이 채운다.",
         boundary:
-          "크기가 제각각인 요청이 오가면 pool 이 조각나 큰 block 을 못 찾는 fragmentation 이 생기므로 pool 만으로 admission 을 보장하지 못합니다.",
+          "크기가 제각각인 요청이 드나들면 pool 이 조각나 큰 block 을 못 찾는 fragmentation 이 생기므로, pool 만으로는 admission 을 보장하지 못한다.",
       },
       {
         id: "static-memory-planning",
         sectionId: "memory-plan",
         intuition:
-          "이사할 집의 방 배치를 가구를 들이기 전에 정해 두어 나중에 가구를 옮기지 않는 것과 같습니다.",
+          "이사할 집의 방 배치를 가구를 들이기 전에 정해 두어 나중에 가구를 옮기지 않는 것과 같다.",
         workedExample:
-          "고정 pool의 단순화 예산에서 u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB이면 KV는 49 GB입니다. 별도 통신 할당은 생략한 가정입니다.",
+          "고정 pool의 단순화 예산에서 u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB이면 KV는 49 GB다. 별도 통신 할당은 뺀 가정이다.",
         boundary:
-          "실제 요청의 추가 workspace와 나중에 들어온 process의 할당을 고려합니다. Extensible KV의 측정·안전 여유는 설치 버전의 설정과 로그로 확인합니다.",
+          "실제 요청의 추가 workspace와 나중에 들어온 process의 할당을 고려한다. Extensible KV의 측정·안전 여유는 설치 버전의 설정과 로그로 확인한다.",
       },
       {
         id: "workspace-memory",
         sectionId: "memory-plan",
         intuition:
-          "요리 중 잠깐 쓰는 도마와 볼처럼 결과물은 아니지만 없으면 계산이 진행되지 않는 공간입니다.",
+          "요리 중 잠깐 쓰는 도마와 볼처럼, 결과물은 아니지만 없으면 계산이 진행되지 않는 공간이다.",
         workedExample:
-          "설정에 맞는 profile 입력에서 activation·workspace peak가 4.5 GB라고 가정하면 그 실행 공간을 남깁니다. 입력 token 수와 kernel 경로도 함께 기록합니다.",
+          "설정에 맞는 profile 입력에서 activation·workspace peak가 4.5 GB라고 가정하면 그 실행 공간을 남긴다. 입력 token 수와 kernel 경로도 함께 기록한다.",
         boundary:
-          "peak는 실행 shape와 kernel에 따라 달라집니다. 동시 요청 수와 최대 문맥의 단순 곱으로 profile 크기를 추정하지 않고 설정을 바꾸면 다시 잽니다.",
+          "peak는 실행 shape와 kernel에 따라 달라진다. 동시 요청 수와 최대 문맥의 단순 곱으로 profile 크기를 추정하지 않고, 설정을 바꾸면 다시 잰다.",
       },
       {
         id: "runtime-warmup-cold-start",
         sectionId: "warmup",
         intuition:
-          "가게 문을 열기 전에 오븐을 예열하고 첫 손님이 오기 전에 모든 메뉴를 한 번씩 만들어 보는 것과 같습니다.",
+          "가게 문을 열기 전에 오븐을 예열하고 첫 손님이 오기 전에 모든 메뉴를 한 번씩 만들어 보는 것과 같다.",
         workedExample:
-          "weight 전송 9초, profile 3초, compile·capture 30초로 가정하면 합계는 42초입니다. Shape별 반복 횟수와 compile 비용은 별도로 확인합니다.",
+          "weight 전송 9초, profile 3초, compile·capture 30초로 가정하면 합계는 42초다. Shape별 반복 횟수와 compile 비용은 따로 확인한다.",
         boundary:
-          "hardware 마다 지배 항이 달라 NFS 환경에서는 전송이, local NVMe 환경에서는 capture 가 지배하므로 한 환경의 수치를 일반화하지 않습니다.",
+          "hardware 마다 가장 큰 항이 달라 NFS 환경에서는 전송이, local NVMe 환경에서는 capture 가 지배하므로 한 환경의 수치를 일반화하지 않는다.",
       },
       {
         id: "lazy-eager-initialization",
         sectionId: "warmup",
         intuition:
-          "모든 메뉴를 미리 준비해 두고 문을 늦게 열지, 문을 먼저 열고 주문이 들어올 때 준비할지의 선택입니다.",
+          "모든 메뉴를 미리 준비해 두고 문을 늦게 열지, 문을 먼저 열고 주문이 들어올 때 준비할지의 선택이다.",
         workedExample:
-          "준비에 30초가 드는 상황을 가정하면 eager는 그 비용을 ready 전에 냅니다. Lazy는 필요한 shape를 처음 만난 요청에 준비 비용이 섞일 수 있습니다.",
+          "준비에 30초가 드는 상황을 가정하면 eager는 그 비용을 ready 전에 낸다. Lazy는 필요한 shape를 처음 만난 요청에 준비 비용이 섞일 수 있다.",
         boundary:
-          "replica 수명과 실제 shape 분포에 따라 비교합니다. 미리 준비해도 대기열·입력 길이에 따른 latency 차이까지 없어지지는 않습니다.",
+          "replica 수명과 실제 shape 분포에 따라 비교한다. 미리 준비해도 대기열·입력 길이에 따른 latency 차이까지 없어지지는 않는다.",
       },
       {
         id: "runtime-backend-compat-layer",
         sectionId: "backend",
         intuition:
-          "같은 악보를 피아노와 기타로 연주할 때 편곡 층이 악기 차이를 흡수해 작곡가가 악기별로 다시 쓰지 않게 하는 것과 같습니다.",
+          "같은 악보를 피아노와 기타로 연주할 때 편곡 층이 악기 차이를 흡수해, 작곡가가 악기마다 다시 쓰지 않게 하는 것과 같다.",
         workedExample:
-          "같은 BF16 모델도 GPU 세대, head size와 기능 지원에 따라 attention backend가 달라집니다. 기동 로그의 선택 결과와 지원표를 대조합니다.",
+          "같은 BF16 모델이라도 GPU 세대, head size와 기능 지원에 따라 attention backend가 달라진다. 기동 로그의 선택 결과와 지원표를 대조한다.",
         boundary:
-          "fallback 이 조용히 느린 kernel 로 떨어질 수 있으므로 compat layer 가 있다는 사실이 성능 동등을 뜻하지 않습니다.",
+          "fallback 이 조용히 느린 kernel 로 떨어질 수 있으므로, compat layer 가 있다는 사실이 성능 동등을 뜻하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Process",
-        relation: "요청을 받는 쪽과 GPU 를 쥔 쪽을 먼저 나눕니다.",
+        relation: "요청을 받는 쪽과 GPU 를 쥔 쪽을 먼저 나눈다.",
         concepts: [
           "vllm-engine-responsibility-boundary",
           "inference-runtime-process-anatomy",
@@ -175990,7 +175990,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 Load",
-        relation: "각 worker의 가중치 배치와 실제 파일 읽기량을 확인합니다.",
+        relation: "각 worker의 가중치 배치와 실제 파일 읽기량을 확인한다.",
         concepts: [
           "model-parallel-replica-layout",
           "model-weight-payload-ledger",
@@ -175999,7 +175999,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 Plan",
-        relation: "pool 위에서 weight·peak·graph 를 빼 KV pool 을 확정합니다.",
+        relation: "pool 위에서 weight·peak·graph 를 빼 KV pool 을 확정한다.",
         concepts: [
           "runtime-memory-pool-arena",
           "workspace-memory",
@@ -176010,7 +176010,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 Warmup",
-        relation: "kernel 과 graph 를 미리 밟아 ready 를 냅니다.",
+        relation: "kernel 과 graph 를 미리 밟아 ready 를 낸다.",
         concepts: [
           "runtime-warmup-cold-start",
           "lazy-eager-initialization",
@@ -176022,7 +176022,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Frontend·driver·worker process 가 각각 무엇을 소유하는지 설명하세요.",
+          "Frontend·driver·worker process 는 각각 무엇을 소유하는가?",
         answerChecklist: [
           "tokenize·stream",
           "scheduler·KV state",
@@ -176035,7 +176035,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "균등 분할한 70B FP16의 rank별 파일을 local NVMe에 미리 뒀을 때, GPU당 weight와 2 GB/s 읽기 하한을 계산하세요.",
+          "균등 분할한 70B FP16의 rank별 파일을 local NVMe에 미리 뒀을 때, GPU당 weight와 2 GB/s 읽기 하한은 얼마인가?",
         answerChecklist: ["140 GB", "17.5 GB", "약 9 초", "공유 link 면 더 김"],
         requiredConcepts: ["model-weight-loading-sharding"],
         sectionId: "loading",
@@ -176043,7 +176043,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "memory_allocated 와 memory_reserved 가 다른 값을 갖는 이유를 caching allocator 로 설명하세요.",
+          "memory_allocated 와 memory_reserved 의 값이 다른 이유를 caching allocator 로 어떻게 설명할까?",
         answerChecklist: [
           "free block 보관",
           "synchronization 회피",
@@ -176056,7 +176056,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB 일 때 KV pool byte 를 구하세요.",
+          "u=0.9, C=80 GB, W=17.5 GB, A_peak=4.5 GB, G=1 GB 일 때 KV pool byte 는 얼마인가?",
         answerChecklist: [
           "72 GB 예산",
           "23 GB 예약",
@@ -176069,7 +176069,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정 pool 예제의 profile·할당·capture 의존 관계와 extensible KV 모드에서 달라지는 점을 설명하세요.",
+          "고정 pool 예제의 profile·할당·capture 의존 관계는 무엇이며, extensible KV 모드에서는 무엇이 달라지는가?",
         answerChecklist: [
           "peak 측정이 입력",
           "주소 확정 뒤 capture",
@@ -176085,7 +176085,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Eager 와 lazy initialization 이 각각 cold start 와 초기 요청 latency 에 미치는 영향을 비교하세요.",
+          "Eager 와 lazy initialization 은 각각 cold start 와 초기 요청 latency 에 어떤 영향을 주는가?",
         answerChecklist: [
           "eager 는 ready 늦음",
           "첫 요청 준비 비용 감소",
@@ -176098,7 +176098,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기동 log 만으로 cold start 의 지배 항을 찾고 각 경우의 대처를 설계하세요.",
+          "기동 log 만으로 cold start 의 지배 항을 어떻게 찾고, 경우마다 어떻게 대처할까?",
         answerChecklist: [
           "load 시간",
           "profile 시간",
@@ -176115,7 +176115,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "gpu_memory_utilization 을 올렸을 때 첫 긴 요청에서 OOM 이 나는 경로를 memory 지도의 구역별로 설명하세요.",
+          "gpu_memory_utilization 을 올렸을 때 첫 긴 요청에서 OOM 이 나는 경로를 memory 지도의 구역별로 어떻게 설명할까?",
         answerChecklist: [
           "관측한 여유와 이후 추가 할당",
           "dummy 와 다른 kernel 경로",
@@ -176129,7 +176129,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 model 을 CUDA 와 ROCm backend 에 올릴 때 memory plan 과 warmup 결과를 옮겨 적으면 안 되는 이유를 설명하세요.",
+          "같은 model 을 CUDA 와 ROCm backend 에 올릴 때 memory plan 과 warmup 결과를 옮겨 적으면 안 되는 이유는 무엇인가?",
         answerChecklist: [
           "profile 방식 차이",
           "kernel 목록 차이",
@@ -176145,7 +176145,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Autoscaling 으로 replica 를 자주 띄우는 환경에서 ready 시간을 줄이는 설계를 capture size·lazy·loading 측면에서 제안하세요.",
+          "Autoscaling 으로 replica 를 자주 띄우는 환경에서 ready 시간을 줄이려면 capture size·lazy·loading 을 어떻게 설계할까?",
         answerChecklist: [
           "capture size 축소",
           "일부 lazy",
@@ -176167,13 +176167,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Serving engine 의 process 종류와 각 process 가 소유하는 책임을 어떻게 나누는가",
         contribution:
-          "API server, engine core, GPU worker, DP coordinator process 와 ZMQ 연결, worker 하나가 accelerator 하나와 model runner 하나를 갖는 구조를 문서화합니다.",
+          "API server, engine core, GPU worker, DP coordinator process 와 ZMQ 연결, 그리고 worker 하나가 accelerator 하나와 model runner 하나를 갖는 구조를 문서화한다.",
         assumptions:
-          "vLLM V1 의 기본 multiprocessing 배치이며 executor backend 와 parallel 설정에 따라 process 수가 달라집니다.",
+          "vLLM V1 의 기본 multiprocessing 배치이며, executor backend 와 parallel 설정에 따라 process 수가 달라진다.",
         evidenceScope:
-          "vLLM V1 공식 구조 문서의 기본 process 구성 범위입니다. 본문 의사코드는 특정 버전의 method 호출표가 아닙니다.",
+          "vLLM V1 공식 구조 문서의 기본 process 구성 범위다. 본문 의사코드는 특정 버전의 method 호출표가 아니다.",
         notClaim:
-          "다른 engine 의 내부 이름이 같다거나 이 구조가 모든 hardware 에서 최적이라는 뜻은 아닙니다.",
+          "다른 engine 의 내부 이름이 같다거나 이 구조가 모든 hardware 에서 최적이라는 뜻은 아니다.",
         sectionId: "paper-vllm-arch",
       },
       {
@@ -176182,13 +176182,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "cudaMalloc·cudaFree 의 synchronization 비용을 피하면서 GPU memory 를 어떻게 관리하는가",
         contribution:
-          "caching allocator 가 free block 을 보관해 재사용한다는 점과 allocated·reserved 의 차이, fragmentation 을 다루는 max_split_size_mb·expandable_segments 를 설명합니다.",
+          "caching allocator 가 free block 을 보관해 다시 쓴다는 점과 allocated·reserved 의 차이, fragmentation 을 다루는 max_split_size_mb·expandable_segments 를 설명한다.",
         assumptions:
-          "PyTorch 의 기본 native allocator 이며 다른 allocator backend 나 custom pool 은 별도 설정입니다.",
+          "PyTorch 의 기본 native allocator 이며, 다른 allocator backend 나 custom pool 은 별도 설정이다.",
         evidenceScope:
-          "PyTorch 공식 문서의 설명 범위이며 allocator 내부 알고리즘의 세부는 code 가 정본입니다.",
+          "PyTorch 공식 문서의 설명 범위이며, allocator 내부 알고리즘의 세부는 code 가 정본이다.",
         notClaim:
-          "caching allocator 만으로 serving 의 KV admission 이 보장된다는 뜻은 아닙니다.",
+          "caching allocator 만으로 serving 의 KV admission 이 보장된다는 뜻은 아니다.",
         sectionId: "paper-pytorch-allocator",
       },
       {
@@ -176197,23 +176197,23 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "SGLang runtime 이 static allocation 비율과 warmup·capture 범위를 어떤 인자로 받는가",
         contribution:
-          "mem-fraction-static 을 weight 와 KV cache pool 의 static allocation 비율로 정의하고 cuda-graph-max-bs·skip-server-warmup 으로 capture 와 warmup 을 조절한다고 적습니다.",
+          "mem-fraction-static 을 weight 와 KV cache pool 의 static allocation 비율로 정의하고, cuda-graph-max-bs·skip-server-warmup 으로 capture 와 warmup 을 조절한다고 적는다.",
         assumptions:
-          "SGLang 의 인자 이름과 기본값은 version 마다 바뀌며 이 글은 개념 대응만 인용합니다.",
+          "SGLang 의 인자 이름과 기본값은 version 마다 바뀌며, 이 글은 개념 대응만 인용한다.",
         evidenceScope:
-          "SGLang 공식 문서의 설정 의미를 인용하며 성능 수치는 인용하지 않습니다.",
+          "SGLang 공식 문서의 설정 의미를 인용하며 성능 수치는 인용하지 않는다.",
         notClaim:
-          "vLLM 과 SGLang 의 성능 우열이나 인자 의미의 완전한 일치를 주장하지 않습니다.",
+          "vLLM 과 SGLang 의 성능 우열이나 인자 의미의 완전한 일치를 주장하지 않는다.",
         sectionId: "paper-sglang-args",
       },
       {
         title: "vLLM Optimization and Tuning — GPU Memory Utilization",
         href: "https://docs.vllm.ai/en/stable/configuration/optimization/#gpu-memory-utilization",
-        problem: "고정 pool 예산을 현재 모든 cache 모드의 구현으로 오해하기 쉽습니다.",
-        contribution: "CUDA·ROCm의 extensible KV는 graph capture·warmup 후 여유 메모리를 바탕으로 cache를 정합니다.",
-        assumptions: "2026-12-01 확인한 공식 문서이며 설치 버전과 cache 모드를 확인해야 합니다.",
-        evidenceScope: "메모리 측정 시점과 설정 의미의 범위입니다.",
-        notClaim: "설명용 49 GB가 특정 모델의 실측 KV 용량이라는 뜻은 아닙니다.",
+        problem: "고정 pool 예산을 지금의 모든 cache 모드 구현으로 오해하기 쉽다.",
+        contribution: "CUDA·ROCm의 extensible KV는 graph capture·warmup 후의 여유 메모리를 바탕으로 cache를 정한다.",
+        assumptions: "2026-12-01 확인한 공식 문서이며, 설치 버전과 cache 모드를 확인해야 한다.",
+        evidenceScope: "메모리 측정 시점과 설정 의미의 범위다.",
+        notClaim: "설명용 49 GB가 특정 모델의 실측 KV 용량이라는 뜻은 아니다.",
         sectionId: "paper-vllm-memory-sizing",
       },
     ],
@@ -176532,63 +176532,63 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/prefill-decode-phase-dynamics": {
     recursiveTeaching: true,
     entryNote:
-      "A·B가 한 위치씩 계산하고 C의 새 입력 20위치를 나눠 읽는 사례에서 시작합니다. 연산량·byte·실행 한도의 뜻을 작은 수로 설명한 뒤 원문 코드와 큰 dense 모형에 적용합니다.",
+      "A·B가 한 위치씩 계산하는 동안 C의 새 입력 20위치를 나눠 읽는 사례에서 출발한다. 연산량·byte·실행 한도의 뜻을 작은 수로 풀고 나서 원문 코드와 큰 dense 모형에 대 본다.",
     coreIdea:
-      "배정한 위치 수와 실제 실행 시간을 따로 봅니다. 같은 범위의 연산·전송 장부에서 두 시간 하한을 구하고 실제 측정으로 후보를 검증합니다. Prefill·decode의 병목은 단계 이름만으로 고정되지 않으며 현재 코드의 진행 목록 순서도 모든 decode 우선을 보장하지 않습니다.",
+      "배정한 위치 수와 실제 실행 시간은 따로 본다. 같은 범위의 연산·전송 장부에서 두 시간 하한을 구한 뒤 실제 측정으로 후보를 검증한다. Prefill·decode의 병목은 단계 이름만으로 정해지지 않고, 현재 코드의 진행 목록 순서도 모든 decode 우선을 보장하지 않는다.",
     assumedKnowledge: [
       {
         id: "prefill-decode-execution-phase",
-        role: "입력 읽기와 다음 출력 생성의 다른 진행 상태를 작은 사례에서 다시 확인합니다.",
+        role: "입력 읽기와 다음 출력 생성의 진행 상태가 어떻게 다른지 작은 사례에서 다시 확인한다.",
       },
       {
         id: "roofline-arithmetic-intensity",
-        role: "같은 작업의 연산과 메모리 경계를 맞춰 성능 상한·시간 하한을 구하는 모형입니다.",
+        role: "같은 작업의 연산과 메모리 경계를 맞춰 성능 상한·시간 하한을 구하는 모형이다.",
       },
       {
         id: "kv-cache-decode-state",
-        role: "각 요청이 참고하는 과거 기록이며 저장 용량과 누적 읽기량을 구분합니다.",
+        role: "각 요청이 참고하는 과거 기록이며, 저장 용량과 누적 읽기량은 구분한다.",
       },
       {
         id: "iteration-level-continuous-batching",
-        role: "실행마다 들어가는 요청과 배정 위치 수가 달라지는 절차입니다.",
+        role: "실행마다 들어가는 요청과 배정 위치 수가 달라지는 절차다.",
       },
       {
         id: "chunked-prefill-interleaving",
-        role: "입력을 조각으로 나눠 진행 중인 생성과 함께 넣는 방법이며 시간은 별도 검증합니다.",
+        role: "입력을 조각내 진행 중인 생성과 함께 넣는 방법이며 시간은 따로 검증한다.",
       },
     ],
     introducedHere: [
       {
         id: "prefill-compute-bound-regime",
-        role: "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있습니다.",
+        role: "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있다.",
       },
       {
         id: "decode-memory-bound-regime",
-        role: "몇 위치를 계산하기 위해 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 됩니다.",
+        role: "몇 위치를 계산하려고 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 된다.",
       },
       {
         id: "prefill-decode-interference",
-        role: "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 바뀝니다.",
+        role: "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 달라진다.",
       },
       {
         id: "mixed-batch-step-time-model",
-        role: "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한을 얻습니다.",
+        role: "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한이 나온다.",
       },
       {
         id: "decode-priority-token-budget",
-        role: "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있으나 실제 순회 정책을 확인해야 합니다.",
+        role: "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있지만, 실제 순회 정책은 확인해야 한다.",
       },
       {
         id: "prefill-chunk-size-budget",
-        role: "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증합니다.",
+        role: "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증한다.",
       },
       {
         id: "long-context-prefill-quadratic-regime",
-        role: "모든 앞 위치를 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커집니다.",
+        role: "앞 위치를 모두 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커진다.",
       },
       {
         id: "prefill-optimization-layers",
-        role: "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치가 서로 다른 비용을 바꿉니다.",
+        role: "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치는 저마다 다른 비용을 바꾼다.",
       },
     ],
     conceptExplanations: [
@@ -176596,199 +176596,199 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prefill-compute-bound-regime",
         sectionId: "arithmetic-intensity",
         intuition:
-          "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있습니다.",
+          "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있다.",
         workedExample:
-          "가정 F=100(2+c) MFLOP·M=(140+2c) MB에서 c16의 비율은 1800/172≈10.465로 장치 ridge 10보다 큽니다.",
+          "가정 F=100(2+c) MFLOP·M=(140+2c) MB에서 c16의 비율은 1800/172≈10.465로 장치 ridge 10보다 크다.",
         boundary:
-          "이 사례는 계산 하한이 더 크다는 뜻입니다. 짧은 prefill·다른 kernel은 달라지며 실제 달성 시간을 확정하지 않습니다.",
+          "이 사례는 계산 하한이 더 크다는 뜻이다. 짧은 prefill·다른 kernel은 달라지며, 실제 달성 시간을 확정하지는 않는다.",
         causalTrace: {
           answer:
-            "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있습니다.",
+            "입력을 함께 처리해 가중치를 재사용하면 전송량보다 계산량이 더 빠르게 늘 수 있다.",
           followUpQuestion:
-            "Prefill compute-bound regime이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Prefill compute-bound regime이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 이 사례는 계산 하한이 더 크다는 뜻입니다. 짧은 prefill·다른 kernel은 달라지며 실제 달성 시간을 확정하지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: 이 사례는 계산 하한이 더 크다는 뜻이다. 짧은 prefill·다른 kernel은 달라지며, 실제 달성 시간을 확정하지는 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 가정 F=100(2+c) MFLOP·M=(140+2c) MB에서 c16의 비율은 1800/172≈10.465로 장치 ridge 10보다 큽니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 가정 F=100(2+c) MFLOP·M=(140+2c) MB에서 c16의 비율은 1800/172≈10.465로 장치 ridge 10보다 크다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 이 사례는 계산 하한이 더 크다는 뜻입니다. 짧은 prefill·다른 kernel은 달라지며 실제 달성 시간을 확정하지 않습니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. 이 사례는 계산 하한이 더 크다는 뜻이다. 짧은 prefill·다른 kernel은 달라지며, 실제 달성 시간을 확정하지는 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 이 사례는 계산 하한이 더 크다는 뜻입니다. 짧은 prefill·다른 kernel은 달라지며 실제 달성 시간을 확정하지 않습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: 이 사례는 계산 하한이 더 크다는 뜻이다. 짧은 prefill·다른 kernel은 달라지며, 실제 달성 시간을 확정하지는 않는다.",
         },
       },
       {
         id: "decode-memory-bound-regime",
         sectionId: "arithmetic-intensity",
         intuition:
-          "몇 위치를 계산하기 위해 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 됩니다.",
+          "몇 위치를 계산하려고 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 된다.",
         workedExample:
-          "작은 A·B 전용 장부는 200 MFLOP·140 MB이며 계산 0.2 ms, 전송 1.4 ms입니다.",
+          "A·B만 담은 작은 장부는 200 MFLOP·140 MB이며 계산 0.2 ms, 전송 1.4 ms다.",
         boundary:
-          "decode의 비율이 항상 1인 것은 아닙니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 셉니다.",
+          "decode의 비율이 늘 1인 것은 아니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 센다.",
         causalTrace: {
           answer:
-            "몇 위치를 계산하기 위해 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 됩니다.",
+            "몇 위치를 계산하려고 많은 가중치와 요청별 과거 기록을 가져오면 전송 한도가 더 큰 제약이 된다.",
           followUpQuestion:
-            "Decode memory-bound regime이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Decode memory-bound regime이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: decode의 비율이 항상 1인 것은 아닙니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 셉니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: decode의 비율이 늘 1인 것은 아니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 센다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 작은 A·B 전용 장부는 200 MFLOP·140 MB이며 계산 0.2 ms, 전송 1.4 ms입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. A·B만 담은 작은 장부는 200 MFLOP·140 MB이며 계산 0.2 ms, 전송 1.4 ms다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. decode의 비율이 항상 1인 것은 아닙니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 셉니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. decode의 비율이 늘 1인 것은 아니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 센다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: decode의 비율이 항상 1인 것은 아닙니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 셉니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: decode의 비율이 늘 1인 것은 아니다. batch·KV 길이·head 공유·cache·kernel에 따라 실제 연산과 전송을 다시 센다.",
         },
       },
       {
         id: "prefill-decode-interference",
         sectionId: "request-trace",
         intuition:
-          "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 바뀝니다.",
+          "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 달라진다.",
         workedExample:
-          "A1+B1+C4의 동기식 실행 뒤 A·B가 다음 출력을 받습니다. C는 다섯 조각을 끝낸 뒤 첫 출력을 고를 수 있습니다.",
+          "A1+B1+C4를 동기식으로 실행하면 A·B는 다음 출력을 받는다. C는 다섯 조각을 끝내야 첫 출력을 고를 수 있다.",
         boundary:
-          "한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다릅니다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아닙니다.",
+          "한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다르다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아니다.",
         causalTrace: {
           answer:
-            "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 바뀝니다.",
+            "기존 답변과 새 입력이 같은 실행을 기다리거나 자원을 함께 쓰면 서로의 지연이 달라진다.",
           followUpQuestion:
-            "Prefill–decode interference이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Prefill–decode interference라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다릅니다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아닙니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다르다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아니다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A1+B1+C4의 동기식 실행 뒤 A·B가 다음 출력을 받습니다. C는 다섯 조각을 끝낸 뒤 첫 출력을 고를 수 있습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. A1+B1+C4를 동기식으로 실행하면 A·B는 다음 출력을 받는다. C는 다섯 조각을 끝내야 첫 출력을 고를 수 있다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다릅니다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아닙니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다르다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아니다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다릅니다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아닙니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: 한 실행의 시간과 client의 ITL·TTFT는 대기·전달 조건이 다르다. 새 입력 길이에 정확히 비례하는 지연 법칙은 아니다.",
         },
       },
       {
         id: "mixed-batch-step-time-model",
         sectionId: "mixed-model",
         intuition:
-          "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한을 얻습니다.",
+          "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한이 나온다.",
         workedExample:
-          "c4는 0.6·1.48 ms로 하한 1.48 ms이고 c16은 1.8·1.72 ms로 하한 1.8 ms입니다. 실제 2.3 ms도 이 하한과 양립합니다.",
+          "c4는 0.6·1.48 ms라 하한 1.48 ms, c16은 1.8·1.72 ms라 하한 1.8 ms다. 실제 2.3 ms도 이 하한과 어긋나지 않는다.",
         boundary:
-          "max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한입니다. 실제 시간이 두 항의 합 이하라는 보장은 없으며 하한만으로 SLO를 통과시키지 않습니다.",
+          "max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한이다. 실제 시간이 두 항의 합 이하라는 보장은 없으며, 하한만으로 SLO를 통과시키지 않는다.",
         causalTrace: {
           answer:
-            "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한을 얻습니다.",
+            "같은 작업의 계산과 전송을 각각 가능한 최대 속도로 나누면 두 시간 하한이 나온다.",
           followUpQuestion:
-            "Mixed prefill/decode batch step-time model이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Mixed prefill/decode batch step-time model이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한입니다. 실제 시간이 두 항의 합 이하라는 보장은 없으며 하한만으로 SLO를 통과시키지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한이다. 실제 시간이 두 항의 합 이하라는 보장은 없으며, 하한만으로 SLO를 통과시키지 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. c4는 0.6·1.48 ms로 하한 1.48 ms이고 c16은 1.8·1.72 ms로 하한 1.8 ms입니다. 실제 2.3 ms도 이 하한과 양립합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. c4는 0.6·1.48 ms라 하한 1.48 ms, c16은 1.8·1.72 ms라 하한 1.8 ms다. 실제 2.3 ms도 이 하한과 어긋나지 않는다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한입니다. 실제 시간이 두 항의 합 이하라는 보장은 없으며 하한만으로 SLO를 통과시키지 않습니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한이다. 실제 시간이 두 항의 합 이하라는 보장은 없으며, 하한만으로 SLO를 통과시키지 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한입니다. 실제 시간이 두 항의 합 이하라는 보장은 없으며 하한만으로 SLO를 통과시키지 않습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: max(F/R,M/D)는 유효한 속도 상한을 쓸 때의 하한이다. 실제 시간이 두 항의 합 이하라는 보장은 없으며, 하한만으로 SLO를 통과시키지 않는다.",
         },
       },
       {
         id: "decode-priority-token-budget",
         sectionId: "source-priority",
         intuition:
-          "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있으나 실제 순회 정책을 확인해야 합니다.",
+          "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있지만, 실제 순회 정책은 확인해야 한다.",
         workedExample:
-          "A1·B1 뒤 budget6의 잔액4를 C에 줍니다. 고정 V1에서 입력 P가 running 앞에서 6을 쓰면 뒤의 A·B는 이번에 못 들어갈 수 있습니다.",
+          "A1·B1 뒤에 남은 budget6의 잔액4를 C에 준다. 고정 V1에서 입력 P가 running 앞자리에서 6을 쓰면 뒤의 A·B는 이번에 못 들어갈 수 있다.",
         boundary:
-          "Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아닙니다. 공간과 다른 분기도 확인합니다.",
+          "Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아니다. 공간과 다른 분기도 확인한다.",
         causalTrace: {
           answer:
-            "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있으나 실제 순회 정책을 확인해야 합니다.",
+            "진행 중인 출력을 먼저 담고 남은 위치 한도를 새 입력에 줄 수 있지만, 실제 순회 정책은 확인해야 한다.",
           followUpQuestion:
-            "Decode priority in token budget이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Decode priority in token budget이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아닙니다. 공간과 다른 분기도 확인합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아니다. 공간과 다른 분기도 확인한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A1·B1 뒤 budget6의 잔액4를 C에 줍니다. 고정 V1에서 입력 P가 running 앞에서 6을 쓰면 뒤의 A·B는 이번에 못 들어갈 수 있습니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. A1·B1 뒤에 남은 budget6의 잔액4를 C에 준다. 고정 V1에서 입력 P가 running 앞자리에서 6을 쓰면 뒤의 A·B는 이번에 못 들어갈 수 있다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아닙니다. 공간과 다른 분기도 확인합니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아니다. 공간과 다른 분기도 확인한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아닙니다. 공간과 다른 분기도 확인합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: Sarathi Algorithm3의 decode 우선과 vLLM v0.27.1의 running 순회는 같은 절대 규칙이 아니다. 공간과 다른 분기도 확인한다.",
         },
       },
       {
         id: "prefill-chunk-size-budget",
         sectionId: "chunk-size",
         intuition:
-          "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증합니다.",
+          "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증한다.",
         workedExample:
-          "별도 배포의 가정 측정14.2 ms·목표25 ms·추가600 TFLOP/s·14 GFLOP/위치로 462.857을 얻고 임의16배수 후보448을 시험합니다.",
+          "별도 배포의 가정 측정14.2 ms·목표25 ms·추가600 TFLOP/s·14 GFLOP/위치로 462.857을 얻고, 임의로 정한 16배수 후보448을 시험한다.",
         boundary:
-          "앞의 MHA 읽기 하한14.4357 ms와 다른 조건입니다. 후보24.653 ms는 단순 예측이며 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않습니다.",
+          "앞의 MHA 읽기 하한14.4357 ms와는 다른 조건이다. 후보24.653 ms는 단순 예측이고, 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않는다.",
         causalTrace: {
           answer:
-            "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증합니다.",
+            "측정한 기존 실행과 추가 작업의 비용으로 후보를 고른 뒤 실제 두 지연 목표에서 다시 검증한다.",
           followUpQuestion:
-            "Prefill chunk size budget이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Prefill chunk size budget이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 앞의 MHA 읽기 하한14.4357 ms와 다른 조건입니다. 후보24.653 ms는 단순 예측이며 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않습니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: 앞의 MHA 읽기 하한14.4357 ms와는 다른 조건이다. 후보24.653 ms는 단순 예측이고, 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않는다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. 별도 배포의 가정 측정14.2 ms·목표25 ms·추가600 TFLOP/s·14 GFLOP/위치로 462.857을 얻고 임의16배수 후보448을 시험합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. 별도 배포의 가정 측정14.2 ms·목표25 ms·추가600 TFLOP/s·14 GFLOP/위치로 462.857을 얻고, 임의로 정한 16배수 후보448을 시험한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 앞의 MHA 읽기 하한14.4357 ms와 다른 조건입니다. 후보24.653 ms는 단순 예측이며 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않습니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. 앞의 MHA 읽기 하한14.4357 ms와는 다른 조건이다. 후보24.653 ms는 단순 예측이고, 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않는다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 앞의 MHA 읽기 하한14.4357 ms와 다른 조건입니다. 후보24.653 ms는 단순 예측이며 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않습니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: 앞의 MHA 읽기 하한14.4357 ms와는 다른 조건이다. 후보24.653 ms는 단순 예측이고, 4096/448의 열 조각이 실제 TTFT250 ms를 보장하지 않는다.",
         },
       },
       {
         id: "long-context-prefill-quadratic-regime",
         sectionId: "long-context",
         intuition:
-          "모든 앞 위치를 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커집니다.",
+          "앞 위치를 모두 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커진다.",
         workedExample:
-          "P7e9·d4096·N32에서 주도항 교차는 53405.76이고 64K=65536의 두 항은 2.0434 PFLOP,989 TFLOP/s 계산 하한2.066초입니다.",
+          "P7e9·d4096·N32에서 주도항 교차는 53405.76이고, 64K=65536의 두 항은 2.0434 PFLOP,989 TFLOP/s 계산 하한2.066초다.",
         boundary:
-          "causal 정확식은 n(n+1)이며 n²은 주도항입니다. local·linear 층 비용은 남고 실제 시간 증가 배율은 kernel·IO·통신도 좌우합니다.",
+          "causal 정확식은 n(n+1)이고 n²은 주도항이다. local·linear 층 비용은 남고, 실제 시간이 몇 배로 느는지는 kernel·IO·통신도 좌우한다.",
         causalTrace: {
           answer:
-            "모든 앞 위치를 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커집니다.",
+            "앞 위치를 모두 보는 attention은 위치 쌍이 늘면서 linear 연산보다 더 빠르게 커진다.",
           followUpQuestion:
-            "Long-context prefill quadratic regime이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Long-context prefill quadratic regime이라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: causal 정확식은 n(n+1)이며 n²은 주도항입니다. local·linear 층 비용은 남고 실제 시간 증가 배율은 kernel·IO·통신도 좌우합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: causal 정확식은 n(n+1)이고 n²은 주도항이다. local·linear 층 비용은 남고, 실제 시간이 몇 배로 느는지는 kernel·IO·통신도 좌우한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. P7e9·d4096·N32에서 주도항 교차는 53405.76이고 64K=65536의 두 항은 2.0434 PFLOP,989 TFLOP/s 계산 하한2.066초입니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. P7e9·d4096·N32에서 주도항 교차는 53405.76이고, 64K=65536의 두 항은 2.0434 PFLOP,989 TFLOP/s 계산 하한2.066초다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. causal 정확식은 n(n+1)이며 n²은 주도항입니다. local·linear 층 비용은 남고 실제 시간 증가 배율은 kernel·IO·통신도 좌우합니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. causal 정확식은 n(n+1)이고 n²은 주도항이다. local·linear 층 비용은 남고, 실제 시간이 몇 배로 느는지는 kernel·IO·통신도 좌우한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: causal 정확식은 n(n+1)이며 n²은 주도항입니다. local·linear 층 비용은 남고 실제 시간 증가 배율은 kernel·IO·통신도 좌우합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: causal 정확식은 n(n+1)이고 n²은 주도항이다. local·linear 층 비용은 남고, 실제 시간이 몇 배로 느는지는 kernel·IO·통신도 좌우한다.",
         },
       },
       {
         id: "prefill-optimization-layers",
         sectionId: "prefill-optimization",
         intuition:
-          "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치가 서로 다른 비용을 바꿉니다.",
+          "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치는 저마다 다른 비용을 바꾼다.",
         workedExample:
-          "A·B 간격과 C의 첫 도착을 같은 요청 기록으로 재면서 kernel byte·chunk별 시간·running 순서·KV 전송을 확인합니다.",
+          "A·B 간격과 C의 첫 도착을 같은 요청 기록으로 재면서 kernel byte·chunk별 시간·running 순서·KV 전송을 확인한다.",
         boundary:
-          "작은 chunk나 분리 배치가 항상 좋은 것은 아닙니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교합니다.",
+          "작은 chunk나 분리 배치가 늘 좋은 것은 아니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교한다.",
         causalTrace: {
           answer:
-            "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치가 서로 다른 비용을 바꿉니다.",
+            "실행 경로, 한 번의 배정량·순서, 단계별 장치 배치는 저마다 다른 비용을 바꾼다.",
           followUpQuestion:
-            "Prefill optimization layers이라는 답을 들으면 다음 질문이 생깁니다. 이 개념은 어떤 막힘을 해결하며 어디까지 적용할 수 있을까요?",
+            "Prefill optimization layers라는 답을 들으면 다음 질문이 따라온다. 이 개념은 어떤 막힘을 풀고 어디까지 적용할 수 있을까?",
           bottleneck:
-            "이 구분이 없으면 작은 사례의 결과와 적용 경계를 한데 섞게 됩니다. 특히 다음 조건을 놓치기 쉽습니다: 작은 chunk나 분리 배치가 항상 좋은 것은 아닙니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교합니다.",
+            "이 구분이 없으면 작은 사례의 결과와 적용 경계가 한데 섞인다. 특히 놓치기 쉬운 조건은 이렇다: 작은 chunk나 분리 배치가 늘 좋은 것은 아니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교한다.",
           mechanism:
-            "같은 질문을 수치나 동작 순서로 따라가면 이렇습니다. A·B 간격과 C의 첫 도착을 같은 요청 기록으로 재면서 kernel byte·chunk별 시간·running 순서·KV 전송을 확인합니다.",
+            "같은 질문을 수치나 동작 순서로 따라가 보자. A·B 간격과 C의 첫 도착을 같은 요청 기록으로 재면서 kernel byte·chunk별 시간·running 순서·KV 전송을 확인한다.",
           remainingCost:
-            "작동 원리를 적용한 뒤에도 이 비용과 경계는 남습니다. 작은 chunk나 분리 배치가 항상 좋은 것은 아닙니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교합니다.",
+            "작동 원리를 적용한 뒤에도 남는 비용과 경계가 있다. 작은 chunk나 분리 배치가 늘 좋은 것은 아니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교한다.",
           decisionRule:
-            "예제와 실제 상황의 조건을 먼저 맞춥니다. 다음 경계를 넘지 않을 때 이 설명을 적용합니다: 작은 chunk나 분리 배치가 항상 좋은 것은 아닙니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교합니다.",
+            "예제와 실제 상황의 조건부터 맞춘다. 다음 경계 안에서만 이 설명이 통한다: 작은 chunk나 분리 배치가 늘 좋은 것은 아니다. 누적 대기·재읽기·전송·두 pool 부하와 실제 tail SLO를 함께 비교한다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "01 같은 작업 장부",
-        relation: "작업 범위를 맞춘 연산과 전송으로 병목 조건을 읽습니다.",
+        relation: "작업 범위를 맞춘 연산과 전송으로 병목 조건을 읽는다.",
         concepts: [
           "prefill-compute-bound-regime",
           "decode-memory-bound-regime",
@@ -176797,7 +176797,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 하한과 측정",
         relation:
-          "같은 실행의 간섭과 계산 하한을 실제 사용자 지연에서 구분합니다.",
+          "같은 실행의 간섭과 계산 하한을 실제 사용자 지연과 구분한다.",
         concepts: [
           "prefill-decode-interference",
           "mixed-batch-step-time-model",
@@ -176805,12 +176805,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 배정 정책과 후보",
-        relation: "실제 원문의 순서를 읽고 측정으로 조각 크기를 검증합니다.",
+        relation: "실제 원문의 순서를 읽고 측정으로 조각 크기를 검증한다.",
         concepts: ["decode-priority-token-budget", "prefill-chunk-size-budget"],
       },
       {
         label: "04 긴 입력과 최적화",
-        relation: "위치 쌍과 누적 읽기 및 배치 위치의 비용을 따로 셉니다.",
+        relation: "위치 쌍, 누적 읽기, 배치 위치의 비용을 따로 센다.",
         concepts: [
           "long-context-prefill-quadratic-regime",
           "prefill-optimization-layers",
@@ -176821,7 +176821,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "진행 중인 A·B가 한 위치씩 필요하고 C 입력은 20위치입니다. budget6이면 C는 몇 위치를 처리하며 어떤 상태가 남나요?",
+          "진행 중인 A·B는 한 위치씩 필요하고 C 입력은 20위치다. budget6이면 C는 몇 위치를 처리하고 어떤 상태가 남을까?",
         answerChecklist: [
           "A1+B1+C4=6",
           "C 입력 16위치가 남음",
@@ -176837,7 +176837,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가정한 장부에서 c추가 시 연산 100(2+c)MFLOP·전송(140+2c)MB입니다. 1TFLOP/s·100GB/s에서 c4와 16의 두시간항과하한은?",
+          "가정한 장부에서 c를 더하면 연산 100(2+c)MFLOP·전송(140+2c)MB다. 1TFLOP/s·100GB/s에서 c4와 16의 두 시간 항과 하한은?",
         answerChecklist: [
           "c4:600MF/148MB→.6ms/1.48ms→하한 1.48ms",
           "c16:1800MF/172MB→1.8ms/1.72ms→하한 1.8ms",
@@ -176849,7 +176849,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "c16의 계산상하한 1.8ms이고 목표는 2ms인데 실제관측 2.3ms입니다. 하한과모순인가요? c20의 2.2ms하한이면 무엇을배제할수있나요?",
+          "c16의 계산상 하한은 1.8ms, 목표는 2ms인데 실제 관측이 2.3ms다. 하한과 모순일까? c20의 2.2ms 하한으로는 무엇을 배제할 수 있을까?",
         answerChecklist: [
           "2.3≥1.8로모순없음",
           "하한만으로 SLO충족증명불가",
@@ -176865,7 +176865,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은장치의 ridge와 c4/c16 intensity를계산하면 어느자원의이상적제약이큰가요? 짧은 prefill은항상 compute-bound인가요?",
+          "같은 장치의 ridge와 c4/c16 intensity를 계산하면 어느 자원의 이상적 제약이 클까? 짧은 prefill은 항상 compute-bound일까?",
         answerChecklist: [
           "ridge10FLOP/B",
           "c4=600/148≈4.054<10",
@@ -176882,7 +176882,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정 vLLM의 running목록에 prefill P가 A/B보다앞서 budget6을전부쓰면 A/B가항상 decode우선으로선택되나요?",
+          "고정 vLLM의 running 목록에서 prefill P가 A/B보다 앞서 budget6을 전부 쓰면, A/B는 항상 decode 우선으로 선택될까?",
         answerChecklist: [
           "아니오",
           "running순회는 phase별절대우선이아님",
@@ -176896,7 +176896,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "앞의 MHA 읽기 모형과 다른 배포에서 decode 14.2 ms로 측정했다고 가정합니다. 추가 계산율 600 TFLOP/s·목표 25 ms·위치당 14 GFLOP·16배수 후보에서 448을 어떻게 얻고 왜 다시 측정하나요?",
+          "앞의 MHA 읽기 모형과는 다른 배포에서 decode를 14.2 ms로 쟀다고 가정한다. 추가 계산율 600 TFLOP/s·목표 25 ms·위치당 14 GFLOP·16배수 후보에서 448은 어떻게 나오며 왜 다시 재야 할까?",
         answerChecklist: [
           "(25−14.2)ms×600TF/14GF=462.857",
           "16배수내림 448",
@@ -176911,7 +176911,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "P7e9·32층·d4096·MHA·FP16에서 KV토큰크기와 64요청×1024문맥의읽기량을계산하고 GB/MiB를구별하세요.",
+          "P7e9·32층·d4096·MHA·FP16에서 KV 토큰 크기와 64요청×1024문맥의 읽기량은 얼마일까? GB와 MiB를 구별해 계산해 보자.",
         answerChecklist: [
           "2×32×4096×2=524288B=.5MiB",
           "KV34359738368B=32GiB",
@@ -176928,7 +176928,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 7B가정의 linear2Pn과 causalattention2n²dN은어느길이에서같고 fullattention층만 1/4이면어떻게바뀌나요?",
+          "같은 7B 가정에서 linear 2Pn과 causal attention 2n²dN은 어느 길이에서 같아지고, full attention 층만 1/4이면 어떻게 달라질까?",
         answerChecklist: [
           "n*=P/(dN)=53405.7617",
           "다른항동일가정에서 Nfull1/4면 213623.0469",
@@ -176943,7 +176943,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "n65536·k524288B에서각 chunk가이전 prefix를한번 HBM재읽는가정으로 c2048과 512의누적 byte를계산하세요.",
+          "n65536·k524288B에서 각 chunk가 이전 prefix를 HBM에서 한 번 다시 읽는다고 가정할 때 c2048과 512의 누적 byte는 얼마일까?",
         answerChecklist: [
           "m=n/c",
           "kc·m(m−1)/2",
@@ -176960,7 +176960,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "A/B의지연과 C의첫응답이둘다목표를넘을때 kernel·chunk·순서·분리배치에서각각무엇을재고어떤비용을추가로보나요?",
+          "A/B의 지연과 C의 첫 응답이 둘 다 목표를 넘으면, kernel·chunk·순서·분리 배치에서 각각 무엇을 재고 어떤 비용을 더 봐야 할까?",
         answerChecklist: [
           "kernel실제 FLOP/byte와달성성능",
           "chunk별시간·queuegap·두지표 tail",
@@ -176980,60 +176980,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Roofline — EECS-2008-134 §3",
         href: "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf",
         problem:
-          "같은 작업의 계산과 메모리 이동 중 어느 자원이 성능을 제한하는지 이해하려는 문제입니다.",
+          "같은 작업의 계산과 메모리 이동 가운데 어느 자원이 성능을 제한하는지 이해하려는 문제다.",
         contribution:
-          "캐시를 거친 DRAM byte와 연산량을 연결하고 두 속도 한도로 성능 상한을 나타냅니다.",
+          "캐시를 거친 DRAM byte를 연산량과 잇고 두 속도 한도로 성능 상한을 나타낸다.",
         assumptions:
-          "원 보고서는 multicore CPU kernel을 다루며 본문의 작은 GPU 장부는 별도의 적용 가정입니다.",
+          "원 보고서는 multicore CPU kernel을 다루며, 본문의 작은 GPU 장부는 따로 둔 적용 가정이다.",
         evidenceScope:
-          "§3의 byte 경계와 성능 상한 식에 c4의 600 MFLOP·148 MB를 넣어 시간 하한1.48 ms로 바꿉니다.",
+          "§3의 byte 경계와 성능 상한 식에 c4의 600 MFLOP·148 MB를 넣어 시간 하한1.48 ms로 바꾼다.",
         notClaim:
-          "상한에 항상 도달하거나 실제 시간이 두 하한의 합 이하라는 뜻은 아닙니다.",
+          "상한에 항상 도달한다거나 실제 시간이 두 하한의 합 이하라는 뜻은 아니다.",
         sectionId: "paper-roofline",
       },
       {
         title: "Sarathi-Serve — Algorithm 3 and §4.3",
         href: "https://arxiv.org/html/2403.02310v3",
         problem:
-          "긴 새 입력이 진행 중인 출력 사이에 끼며 발생하는 지연과 처리 용량의 관계를 다룹니다.",
+          "긴 새 입력이 진행 중인 출력 사이에 끼어 생기는 지연과 처리 용량의 관계를 다룬다.",
         contribution:
-          "입력을 나누고 진행 중인 decode부터 담는 Algorithm3 및 profiling 기반 token budget 선택을 제시합니다.",
+          "입력을 나누고 진행 중인 decode부터 담는 Algorithm3, 그리고 profiling으로 token budget을 고르는 방법을 제시한다.",
         assumptions:
-          "평가의 모델·GPU·부하·tail SLO를 유지하며 본문의 A·B·C 숫자는 작은 적용 가정입니다.",
+          "평가의 모델·GPU·부하·tail SLO 조건은 그대로 두며, 본문의 A·B·C 숫자는 작은 적용 가정이다.",
         evidenceScope:
-          "Algorithm3에 A1·B1·C4를 넣고 §4.3의 반복 KV 읽기를 C20의 다섯 조각으로 계산합니다.",
+          "Algorithm3에 A1·B1·C4를 넣고 §4.3의 반복 KV 읽기를 C20의 다섯 조각으로 계산한다.",
         notClaim:
-          "현재 vLLM의 모든 분기가 동일하거나 논문 배수가 모든 모델·장비에 재현된다는 뜻은 아닙니다.",
+          "현재 vLLM의 모든 분기가 같다거나 논문 배수가 모든 모델·장비에서 재현된다는 뜻은 아니다.",
         sectionId: "paper-sarathi",
       },
       {
         title: "DistServe — phase placement and communication",
         href: "https://arxiv.org/html/2401.09670v3",
         problem:
-          "같은 장치에 두 단계를 배치해 생기는 간섭과 자원 배분의 결합을 줄이려는 문제입니다.",
+          "같은 장치에 두 단계를 올려 생기는 간섭과 자원 배분의 결합을 줄이려는 문제다.",
         contribution:
-          "단계별 장치와 병렬 구성을 고르고 KV 전달 대역폭을 고려한 배치로 goodput을 최적화합니다.",
+          "단계별 장치와 병렬 구성을 고르고, KV 전달 대역폭을 고려한 배치로 goodput을 최적화한다.",
         assumptions:
-          "OPT13B~175B와 응용별 부하·네트워크·SLO 조건의 평가이며 현재 배포와 동일하지 않습니다.",
+          "OPT13B~175B와 응용별 부하·네트워크·SLO 조건에서 한 평가이며 현재 배포와 같지 않다.",
         evidenceScope:
-          "§3.3의 1.13 GB·10요청/s 전송 사례와 §4 배치를 C의 입력 처리 뒤 기록 전달에 연결합니다.",
+          "§3.3의 1.13 GB·10요청/s 전송 사례와 §4 배치를 C의 입력 처리 뒤 기록 전달에 연결한다.",
         notClaim:
-          "분리하면 전송 비용이 없어지거나 두 pool의 부하 불균형과 대기까지 사라지는 것은 아닙니다.",
+          "분리한다고 전송 비용이 없어지거나 두 pool의 부하 불균형과 대기까지 사라지는 것은 아니다.",
         sectionId: "paper-distserve",
       },
       {
         title: "vLLM v0.27.1 — chunked prefill documentation and source",
         href: "https://docs.vllm.ai/en/v0.27.1/configuration/optimization/",
         problem:
-          "문서의 decode 우선 요약을 실제 진행 요청의 순회·조각 배정 조건과 맞추려는 문제입니다.",
+          "문서의 decode 우선 요약을 실제 진행 요청의 순회·조각 배정 조건과 맞춰 보려는 문제다.",
         contribution:
-          "공식 문서의 목적을 고정 scheduler 전체 원문의 counter·running·waiting 경로와 함께 읽습니다.",
+          "공식 문서의 목적을 고정 scheduler 원문 전체의 counter·running·waiting 경로와 함께 읽는다.",
         assumptions:
-          "본문은 v0.27.1 commit6e448d0와 추가 지연·추측·비동기를 뺀 작은 사례를 사용합니다.",
+          "본문은 v0.27.1 commit6e448d0를 쓰고, 추가 지연·추측·비동기를 뺀 작은 사례를 다룬다.",
         evidenceScope:
-          "L483~523에 running 앞 P가 budget6을 쓰는 반례를 넣어 모든 decode 우선이라는 일반화를 검증합니다.",
+          "L483~523에 running 앞의 P가 budget6을 쓰는 반례를 넣어 모든 decode 우선이라는 일반화를 검증한다.",
         notClaim:
-          "공식 요약 한 문장이 모든 상태·설정에서 절대 순서나 지연 목표 충족을 보장하는 것은 아닙니다.",
+          "공식 요약 한 문장이 모든 상태·설정에서 절대 순서나 지연 목표 충족을 보장하지는 않는다.",
         sectionId: "source-priority",
       },
     ],
@@ -179987,79 +179987,79 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/prefix-caching-radix-attention": {
     entryNote:
-      "여덟 자리 입력 세 개가 앞 여섯 자리를 공유하는 가정에서 시작합니다. 입력 번호와 계산 기록을 구분한 뒤 실제 저장량 12자리, 재사용 12/24와 사용 중인 경로 보호를 따라갑니다.",
+      "여덟 자리 입력 세 개가 앞 여섯 자리를 공유한다는 가정에서 시작한다. 입력 번호와 계산 기록을 구분한 뒤 실제 저장량 12자리, 재사용 12/24와 사용 중인 경로 보호를 따라간다.",
     coreIdea:
-      "같은 입력을 찾은 길이와 실제 재사용 길이 및 저장 공간은 다른 장부입니다. R2가 공유 기록을 찾고 새 위치를 쓰며 끝난 뒤 자리를 반환하는 경로를 고정한 SGLang·vLLM 코드와 연결합니다. 순서·페이지·마지막 출력 계산·group 조건의 경계를 함께 확인합니다.",
+      "같은 입력을 찾은 길이, 실제 재사용 길이, 저장 공간은 서로 다른 장부다. R2가 공유 기록을 찾아 새 위치에 쓰고, 끝난 뒤 자리를 반환하는 경로를 고정한 SGLang·vLLM 코드와 잇는다. 순서·페이지·마지막 출력 계산·group 조건의 경계도 함께 확인한다.",
     assumedKnowledge: [
       {
         id: "kv-prefix-block-sharing",
-        role: "여러 요청이 같은 physical block 을 가리키는 상태를 출발점으로 삼습니다.",
+        role: "여러 요청이 같은 physical block 을 가리키는 상태가 출발점이다.",
       },
       {
         id: "prefix-cache-hit-rate",
-        role: "Token 단위 hit rate 정의를 그대로 가져와 두 자료구조의 hit 수를 비교합니다.",
+        role: "Token 단위 hit rate 정의를 그대로 가져와 두 자료구조의 hit 수를 비교한다.",
       },
       {
         id: "kv-block-address-translation",
-        role: "Logical 위치를 block table 로 physical 에 잇는 규칙을 slot mapping 과 lookup 의 전제로 씁니다.",
+        role: "Logical 위치를 block table 로 physical 에 잇는 규칙이 slot mapping 과 lookup 의 전제다.",
       },
       {
         id: "chained-prefix-block-hash",
-        role: "vLLM 의 block hash 가 parent hash 로 이어진다는 사실을 재사용합니다.",
+        role: "vLLM 의 block hash 가 parent hash 로 이어진다는 사실을 다시 쓴다.",
       },
       {
         id: "kv-free-queue-eviction",
-        role: "vLLM free queue 의 재활성화·hash 제거 lifecycle 은 정본을 링크하고 순서만 비교합니다.",
+        role: "vLLM free queue 의 재활성화·hash 제거 lifecycle 은 정본을 링크하고 순서만 비교한다.",
       },
       {
         id: "hybrid-cache-group-coordination",
-        role: "Layer 를 cache group 으로 나누고 allocation 을 조율하는 쪽은 정본에 맡깁니다.",
+        role: "Layer 를 cache group 으로 나누고 allocation 을 조율하는 쪽은 정본에 맡긴다.",
       },
       {
         id: "scheduler-closed-loop-transition",
-        role: "Scheduler 가 낸 결과가 worker 로 가고 output 이 다시 돌아오는 loop 를 전제로 그 사이의 metadata 변환만 다룹니다.",
+        role: "Scheduler 가 낸 결과가 worker 로 가고 output 이 다시 돌아오는 loop 를 전제로, 그 사이의 metadata 변환만 다룬다.",
       },
       {
         id: "scheduler-priority-order",
-        role: "FCFS·priority 정렬을 cache-aware 정렬의 비교 대상으로 씁니다.",
+        role: "FCFS·priority 정렬을 cache-aware 정렬의 비교 대상으로 둔다.",
       },
       {
         id: "scheduler-policy-starvation",
-        role: "선택 순서 때문에 요청이 오래 기다리는 현상을 구분하고 도착 부하·chunk·정책 전환 조건을 확인합니다.",
+        role: "선택 순서 때문에 요청이 오래 기다리는 현상을 구분하고 도착 부하·chunk·정책 전환 조건을 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "radix-tree-kv-cache",
-        role: "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눕니다.",
+        role: "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눈다.",
       },
       {
         id: "prefix-cache-matching",
-        role: "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정합니다.",
+        role: "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정한다.",
       },
       {
         id: "hybrid-kv-cache-manager",
-        role: "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춥니다.",
+        role: "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춘다.",
       },
       {
         id: "radix-lru-leaf-eviction",
-        role: "사용 중인 경로를 보호하고 반환 가능한 끝 구간부터 선택한 정책 순서로 돌려줍니다.",
+        role: "사용 중인 경로를 보호하고 반환할 수 있는 끝 구간부터 선택한 정책 순서로 돌려준다.",
       },
       {
         id: "cache-aware-scheduling",
-        role: "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책입니다.",
+        role: "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책이다.",
       },
       {
         id: "attention-metadata",
-        role: "새 query 범위와 전체 길이 및 기록의 읽기·쓰기 주소를 attention 구현에 전달합니다.",
+        role: "새 query 범위와 전체 길이, 기록의 읽기·쓰기 주소를 attention 구현에 전달한다.",
       },
       {
         id: "slot-mapping",
-        role: "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록입니다.",
+        role: "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록이다.",
       },
       {
         id: "block-table-lookup",
-        role: "입력 위치의 논리 block을 요청의 table로 물리 block에 연결해 읽을 기록을 찾습니다.",
+        role: "입력 위치의 논리 block을 요청의 table로 물리 block에 이어 읽을 기록을 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -180067,99 +180067,99 @@ export const ARTICLE_LEARNING: Readonly<
         id: "radix-tree-kv-cache",
         sectionId: "radix-source",
         intuition:
-          "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눕니다.",
+          "같은 앞 구간의 입력 번호와 저장 위치 목록을 공유하고 달라지는 지점에서 경로를 나눈다.",
         workedExample:
-          "R1의 8자리 구간은 R2가 앞 6을 공유할 때 6+2로 나뉩니다. R3까지 넣으면 6+2+2+2=12자리를 저장합니다.",
+          "R1의 8자리 구간은 R2가 앞 6을 공유할 때 6+2로 나뉜다. R3까지 넣으면 6+2+2+2=12자리를 저장한다.",
         boundary:
-          "고정 SGLang의 node.value는 KV 값 자체가 아닌 위치 index입니다. index clone과 GPU의 모든 KV 복사를 구분하고 page·모델·namespace 조건을 확인합니다.",
+          "고정 SGLang의 node.value는 KV 값 자체가 아닌 위치 index다. index clone과 GPU의 모든 KV 복사를 구분하고 page·모델·namespace 조건을 확인한다.",
       },
       {
         id: "prefix-cache-matching",
         sectionId: "matching",
         intuition:
-          "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정합니다.",
+          "입력의 처음부터 이어지는 같은 구간을 찾은 뒤 모델 조건과 저장·hash 경계에 맞춰 재사용 길이를 정한다.",
         workedExample:
-          "같은 R2의 일치 길이 6은 page 크기 1에서 6, page 크기 4에서 4입니다. 전체 8이 같아도 마지막 계산을 남기면 최대 7이며 full block B=4에서는 4입니다.",
+          "같은 R2의 일치 길이 6은 page 크기 1에서 6, page 크기 4에서 4다. 전체 8이 같아도 마지막 계산을 남기면 최대 7이며 full block B=4에서는 4다.",
         boundary:
-          "radix는 항상 한 자리 단위이고 vLLM은 항상 full block이라는 구분은 정확하지 않습니다. 부분 hash·hybrid·출력 점수 재계산의 실제 경계를 고정합니다.",
+          "radix는 항상 한 자리 단위이고 vLLM은 항상 full block이라는 구분은 정확하지 않다. 부분 hash·hybrid·출력 점수 재계산의 실제 경계를 고정한다.",
       },
       {
         id: "hybrid-kv-cache-manager",
         sectionId: "kernel-and-hybrid",
         intuition:
-          "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춥니다.",
+          "여러 cache group이 모두 재사용할 수 있는 입력 길이를 맞추고 각 group의 저장 목록을 그 길이에 맞춘다.",
         workedExample:
-          "B=16, full hit 2496, window 1024이며 block 130이 없는 가정에서 연속 64개 block 66~129가 남아 hit 2080입니다. full 목록도 130개로 줄입니다.",
+          "B=16, full hit 2496, window 1024이며 block 130이 없다는 가정에서는 연속 64개 block 66~129가 남아 hit 2080이다. full 목록도 130개로 줄인다.",
         boundary:
-          "group마다 요구하는 상태가 다릅니다. full group은 기존 결과를 잘라 쓰며 단순 두 group 조합에는 한 번 처리하는 최적화가 있어 항상 모든 group을 재조회하지 않습니다.",
+          "group마다 요구하는 상태가 다르다. full group은 기존 결과를 잘라 쓰고, 단순한 두 group 조합에는 한 번에 처리하는 최적화가 있어 항상 모든 group을 재조회하지는 않는다.",
       },
       {
         id: "radix-lru-leaf-eviction",
         sectionId: "eviction",
         intuition:
-          "사용 중인 경로를 보호하고 반환 가능한 끝 구간부터 선택한 정책 순서로 돌려줍니다.",
+          "사용 중인 경로를 보호하고 반환할 수 있는 끝 구간부터 선택한 정책 순서로 돌려준다.",
         workedExample:
-          "공통 6과 R3 끝 2를 잠그면 8자리가 보호됩니다. 나머지 끝 2+2만 지울 수 있으므로 5자리 요구에 실제 반환량은 4입니다.",
+          "공통 6과 R3 끝 2를 잠그면 8자리가 보호된다. 나머지 끝 2+2만 지울 수 있으므로 5자리 요구에 실제 반환량은 4다.",
         boundary:
-          "LRU는 선택한 정책의 가정입니다. leaf 단위 반환은 요구량을 넘거나 못 채울 수 있고 vLLM의 참조 수·hash별 free queue와 동일한 규칙은 아닙니다.",
+          "LRU는 선택한 정책의 가정이다. leaf 단위 반환은 요구량을 넘거나 못 채울 수 있고, vLLM의 참조 수·hash별 free queue와 같은 규칙은 아니다.",
       },
       {
         id: "cache-aware-scheduling",
         sectionId: "scheduling",
         intuition:
-          "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책입니다.",
+          "현재 재사용할 기록과 실행 뒤 새로 남을 기록을 보고 요청 순서를 정하는 정책이다.",
         workedExample:
-          "8자리 용량·단일 실행·출력 기록 제외의 X/Y 가정에서 교대는 hit 0/48, 같은 계열을 묶으면 24/48=50%입니다. 처음 모두 cold인 정적 정렬만으로는 이 순서가 나오지 않습니다.",
+          "8자리 용량·단일 실행·출력 기록 제외의 X/Y 가정에서 교대는 hit 0/48, 같은 계열을 묶으면 24/48=50%다. 처음 모두 cold인 정적 정렬만으로는 이 순서가 나오지 않는다.",
         boundary:
-          "원문 LPM은 임시 지연과 대기 129개 이상의 FCFS 전환을 포함합니다. offline DFS 상한은 online 지연 최적성이나 모든 설정의 starvation을 증명하지 않습니다.",
+          "원문 LPM은 임시 지연과 대기 129개 이상의 FCFS 전환을 포함한다. offline DFS 상한은 online 지연 최적성이나 모든 설정의 starvation을 증명하지 않는다.",
       },
       {
         id: "attention-metadata",
         sectionId: "attention-metadata",
         intuition:
-          "새 query 범위와 전체 길이 및 기록의 읽기·쓰기 주소를 attention 구현에 전달합니다.",
+          "새 query 범위와 전체 길이, 기록의 읽기·쓰기 주소를 attention 구현에 전달한다.",
         workedExample:
-          "R2가 앞 4를 재사용하고 새 4를 계산하면 query_start_loc=[0,4], seq_lens=[8], block table=[5,9], slot=[36,37,38,39]입니다.",
+          "R2가 앞 4를 재사용하고 새 4를 계산하면 query_start_loc=[0,4], seq_lens=[8], block table=[5,9], slot=[36,37,38,39]다.",
         boundary:
-          "고정 CommonAttentionMetadata 정의는 backend.py에 있습니다. backend·padding·graph 실행에 따라 필드와 갱신 방식이 다르며 공통 prefix만으로 cascade가 선택되지 않습니다.",
+          "고정 CommonAttentionMetadata 정의는 backend.py에 있다. backend·padding·graph 실행에 따라 필드와 갱신 방식이 다르며 공통 prefix만으로 cascade가 선택되지는 않는다.",
       },
       {
         id: "slot-mapping",
         sectionId: "attention-metadata",
         intuition:
-          "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록입니다.",
+          "이번에 계산하는 위치의 K·V를 어느 물리 슬롯에 쓸지 나타내는 주소 목록이다.",
         workedExample:
-          "B=4와 table=[5,9]에서 새 위치 4~7은 36·37·38·39에 씁니다. 위치 6은 9×4+2=38이며 이미 hit한 0~3은 새 쓰기 목록에 없습니다.",
+          "B=4와 table=[5,9]에서 새 위치 4~7은 36·37·38·39에 쓴다. 위치 6은 9×4+2=38이며 이미 hit한 0~3은 새 쓰기 목록에 없다.",
         boundary:
-          "이 주소식은 가정한 block 저장 구조입니다. 실제 graph padding·무효 슬롯·cache group 구성을 확인하며 목록 길이를 항상 유효 token 수와 동일시하지 않습니다.",
+          "이 주소식은 가정한 block 저장 구조다. 실제 graph padding·무효 슬롯·cache group 구성을 확인하며, 목록 길이를 항상 유효 token 수와 같다고 보지 않는다.",
       },
       {
         id: "block-table-lookup",
         sectionId: "attention-metadata",
         intuition:
-          "입력 위치의 논리 block을 요청의 table로 물리 block에 연결해 읽을 기록을 찾습니다.",
+          "입력 위치의 논리 block을 요청의 table로 물리 block에 이어 읽을 기록을 찾는다.",
         workedExample:
-          "B=4, table=[5,9]의 query 위치 6은 앞 기록과 물리 block 9의 유효 앞부분을 읽습니다. causal 조건이 미래 위치 7을 제외합니다.",
+          "B=4, table=[5,9]의 query 위치 6은 앞 기록과 물리 block 9의 유효 앞부분을 읽는다. causal 조건이 미래 위치 7을 제외한다.",
         boundary:
-          "큰 사례의 157개 table 항목은 157회 실제 메모리 거래를 뜻하지 않습니다. kernel의 tile·mask·읽기 재사용을 구분합니다.",
+          "큰 사례의 157개 table 항목은 157회 실제 메모리 거래를 뜻하지 않는다. kernel의 tile·mask·읽기 재사용을 구분한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 앞 기록 찾기",
-        relation: "공유 구간을 나누고 실제 허용 경계를 적용합니다.",
+        relation: "공유 구간을 나누고 실제 허용 경계를 적용한다.",
         concepts: ["radix-tree-kv-cache", "prefix-cache-matching"],
       },
       {
         label: "02 기록의 수명과 순서",
         relation:
-          "사용 중인 경로를 보호하며 실행 뒤 남은 기록을 다음 순서에 반영합니다.",
+          "사용 중인 경로를 보호하며 실행 뒤 남은 기록을 다음 순서에 반영한다.",
         concepts: ["radix-lru-leaf-eviction", "cache-aware-scheduling"],
       },
       {
         label: "03 계산에 주소 넘기기",
         relation:
-          "group의 허용 길이를 맞춘 뒤 같은 요청의 읽기·쓰기를 연결합니다.",
+          "group의 허용 길이를 맞춘 뒤 같은 요청의 읽기·쓰기를 잇는다.",
         concepts: [
           "hybrid-kv-cache-manager",
           "attention-metadata",
@@ -180172,7 +180172,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 모델·namespace에서 R1=[1,2,3,4,5,6,7,8]을 저장한 뒤 R2=[1,2,3,4,5,6,9,10]을 처리합니다. page 크기 1, 순차 실행, 생성 기록 제외의 가정에서 재사용·새 계산 길이와 분기를 구하세요.",
+          "같은 모델·namespace에서 R1=[1,2,3,4,5,6,7,8]을 저장한 뒤 R2=[1,2,3,4,5,6,9,10]을 처리한다. page 크기 1, 순차 실행, 생성 기록 제외라는 가정에서 재사용 길이, 새로 계산하는 길이, 분기는 각각 어떻게 될까?",
         answerChecklist: [
           "hit 6",
           "새 계산 2",
@@ -180185,7 +180185,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 가정에 R3=[1,2,3,4,5,6,11,12]까지 순차 처리합니다. 재사용률과 저장된 서로 다른 위치 수를 구하세요.",
+          "같은 가정에서 R3=[1,2,3,4,5,6,11,12]까지 차례로 처리하면 재사용률과 저장된 서로 다른 위치 수는 얼마일까?",
         answerChecklist: [
           "hit 0+6+6=12",
           "입력 8×3=24",
@@ -180198,7 +180198,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위 세 요청의 저장 block과 hash 단위를 모두 B=4로 두면 각 hit·새 계산 길이와 저장 block 수는 얼마인가요?",
+          "위 세 요청의 저장 block과 hash 단위를 모두 B=4로 두면 요청마다 hit·새 계산 길이와 저장 block 수는 얼마일까?",
         answerChecklist: [
           "hit 0,4,4",
           "새 계산 8,4,4",
@@ -180211,7 +180211,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 8자리 전체가 저장되어 있어도 마지막 위치의 출력 점수를 다시 계산해야 합니다. 일반 page 크기 1과 저장·hash 단위 모두 B=4인 full block 경로의 재사용 길이를 비교하세요.",
+          "입력 8자리 전체가 저장되어 있어도 마지막 위치의 출력 점수는 다시 계산해야 한다. 일반 page 크기 1 경로와, 저장·hash 단위가 모두 B=4인 full block 경로의 재사용 길이는 각각 얼마일까?",
         answerChecklist: [
           "후보 상한 8−1=7",
           "page 크기 1은 hit 7",
@@ -180224,7 +180224,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공통 6과 끝 2자리 leaf 세 개가 있고 사용 잠금은 모두 0입니다. LRU 순서 q1,q2,q3에서 3자리를 요구하면 얼마를 반환하나요? 별도로 초기 상태의 R3 경로 8을 잠근 뒤 5자리를 요구하면요?",
+          "공통 6과 끝 2자리 leaf 세 개가 있고 사용 잠금은 모두 0이다. LRU 순서 q1,q2,q3에서 3자리를 요구하면 얼마를 반환할까? 따로 초기 상태의 R3 경로 8을 잠근 뒤 5자리를 요구하면 어떻게 될까?",
         answerChecklist: [
           "처음에는 leaf 두 개를 지워 4 반환",
           "별도 상태에서 공통 6+q3의 2=8 보호",
@@ -180237,7 +180237,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B=4이고 R2의 block table은 [5,9]입니다. 새 위치 4~7의 slot mapping과 위치 6의 slot을 구하고 읽기 시 미래 위치의 처리도 설명하세요.",
+          "B=4이고 R2의 block table은 [5,9]다. 새 위치 4~7의 slot mapping과 위치 6의 slot은 무엇이며, 읽을 때 미래 위치는 어떻게 처리될까?",
         answerChecklist: [
           "[36,37,38,39]",
           "9×4+2=38",
@@ -180254,7 +180254,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "cache와 실행 중 기록을 합쳐 한 요청 8자리만 담고 동시에 하나만 실행하며 생성 기록은 제외합니다. 서로 다른 공통 앞 6과 고유한 끝 2를 가진 X1,Y1,X2,Y2,X3,Y3를 교대 실행할 때와 XXXYYY 순서의 hit을 비교하세요. cold 정렬만으로 묶을 수 있나요?",
+          "cache와 실행 중 기록을 합쳐 요청 하나의 8자리만 담고, 동시에 하나만 실행하며 생성 기록은 뺀다. 서로 다른 공통 앞 6과 고유한 끝 2를 가진 X1,Y1,X2,Y2,X3,Y3를 교대로 실행할 때와 XXXYYY 순서로 실행할 때 hit은 어떻게 다를까? cold 상태의 정렬만으로 묶을 수 있을까?",
         answerChecklist: [
           "교대 0/48",
           "묶음 24/48=50%",
@@ -180267,7 +180267,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공유 2500·전체 입력 2600인 세 순차 요청의 별도 큰 사례를 page 크기 1과 저장·hash 단위 모두 B=16에서 비교하세요. 차이를 항상 1% 이내라 할 수 있나요?",
+          "공유 2500·전체 입력 2600인 순차 요청 세 개의 별도 큰 사례를 page 크기 1과, 저장·hash 단위가 모두 B=16인 방식에서 비교하면 차이를 항상 1% 이내라고 할 수 있을까?",
         answerChecklist: [
           "5000/7800≈64.102564%",
           "4992/7800=64%",
@@ -180281,7 +180281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "긴 hit을 먼저 고르는 정책에서 miss 3000자리 요청이 기다리고 매 step hit 2500·새 100자리 요청 8개가 먼저 옵니다. 새 prefill 상한 3200·chunk 미허용의 가정에서 대기 이유와 현재 엔진에 일반화할 수 없는 경계를 설명하세요.",
+          "긴 hit을 먼저 고르는 정책에서 miss인 3000자리 요청이 기다리는데, 매 step hit 2500·새 100자리 요청 8개가 먼저 온다. 새 prefill 상한 3200·chunk 미허용이라는 가정에서 왜 기다리게 되며, 이를 현재 엔진에 일반화할 수 없는 경계는 무엇일까?",
         answerChecklist: [
           "800 소비 뒤 2400<3000",
           "FCFS는 3000+100+100을 받음",
@@ -180295,7 +180295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "세 R 요청이 공통 prefix 4를 갖거나 큰 사례 세 요청이 2496을 공유하면 vLLM v0.27.1 FlashAttention cascade가 켜지나요? B=16 hybrid 사례에서 window group의 허용 길이가 2080이라면 full group도 어떻게 맞추나요?",
+          "세 R 요청이 공통 prefix 4를 갖거나 큰 사례의 세 요청이 2496을 공유하면 vLLM v0.27.1 FlashAttention의 cascade는 켜질까? B=16 hybrid 사례에서 window group의 허용 길이가 2080이라면 full group은 어떻게 맞출까?",
         answerChecklist: [
           "4는 256 미만이라 false",
           "2496이어도 3요청은 8 미만이라 false",
@@ -180312,59 +180312,59 @@ export const ARTICLE_LEARNING: Readonly<
         title: "SGLang v2 — RadixAttention and offline scheduling",
         href: "https://arxiv.org/html/2312.07104v2",
         problem:
-          "공통 입력을 여러 번 계산하고 실행 순서 때문에 재사용 기록을 일찍 지우는 문제를 다룹니다.",
+          "공통 입력을 여러 번 계산하는 문제와, 실행 순서 때문에 재사용 기록을 일찍 지우는 문제를 다룬다.",
         contribution:
-          "공유 구간의 radix 구조·참조 보호·leaf 반환과 cache-aware 순서 및 offline DFS의 재사용 상한을 제시합니다.",
+          "공유 구간의 radix 구조·참조 보호·leaf 반환, cache-aware 순서, offline DFS의 재사용 상한을 제시한다.",
         assumptions:
-          "Theorem 3.1은 요청을 미리 알고 가장 긴 요청을 담는 cache를 가정합니다. 생성 변화와 online 도착은 별도 경계입니다.",
+          "Theorem 3.1은 요청을 미리 알고 가장 긴 요청을 담는 cache를 가정한다. 생성 변화와 online 도착은 별도 경계다.",
         evidenceScope:
-          "작은 R 사례의 서로 다른 12자리와 입력 24자리에 C≥12, H=1−C/24를 적용해 50% 상한을 설명합니다.",
+          "작은 R 사례의 서로 다른 12자리와 입력 24자리에 C≥12, H=1−C/24를 적용해 50% 상한을 설명한다.",
         notClaim:
-          "논문의 최대 6.4배는 복수 최적화의 당시 workload 평가입니다. KV hit만의 배수나 현재 엔진의 online 지연 최적성으로 해석하지 않습니다.",
+          "논문의 최대 6.4배는 여러 최적화를 함께 넣은 당시 workload 평가다. KV hit만의 배수나 현재 엔진의 online 지연 최적성으로 읽지 않는다.",
         sectionId: "paper-sglang-radixattention",
       },
       {
         title: "SGLang 35f3c96 — radix cache and active scheduling",
         href: "https://github.com/sgl-project/sglang/blob/35f3c96ff4794a4de15daf12caad371084a037ee/python/sglang/srt/mem_cache/radix_cache.py",
         problem:
-          "논문의 구조를 현재 구현의 index·page·namespace·잠금과 활성 정책에 맞춰 읽으려는 문제입니다.",
+          "논문의 구조를 현재 구현의 index·page·namespace·잠금과 활성 정책에 맞춰 읽으려는 문제다.",
         contribution:
-          "고정한 실제 match·split·leaf 반환 및 대기열 정렬을 같은 R1·R2·R3의 입력에 연결합니다.",
+          "고정한 실제 match·split·leaf 반환과 대기열 정렬을 같은 R1·R2·R3 입력에 잇는다.",
         assumptions:
-          "2026-10-04 확인한 commit 35f3c96의 일반 token 경로입니다. CPU 검사는 index·allocator·요청 객체 대역을 사용합니다.",
+          "2026-10-04에 확인한 commit 35f3c96의 일반 token 경로다. CPU 검사는 index·allocator·요청 객체 대역을 쓴다.",
         evidenceScope:
-          "실제 함수에서 hit 0·6·6, 저장 12, 잠금 8, 요구 5에 반환 4 및 임시 지연 정렬의 결과를 확인합니다.",
+          "실제 함수에서 hit 0·6·6, 저장 12, 잠금 8, 요구 5에 반환 4, 임시 지연 정렬의 결과를 확인한다.",
         notClaim:
-          "전체 SGLang GPU 엔진이나 서버 지연을 측정한 결과가 아니며 모든 page·EAGLE·정책에 같은 hit을 보장하지 않습니다.",
+          "전체 SGLang GPU 엔진이나 서버 지연을 측정한 결과가 아니며 모든 page·EAGLE·정책에 같은 hit을 보장하지 않는다.",
         sectionId: "radix-source",
       },
       {
         title: "vLLM v0.27.1 — prefix cache and backend metadata",
         href: "https://docs.vllm.ai/en/v0.27.1/design/prefix_caching/",
         problem:
-          "같은 입력 기록이 저장 block·hash·group의 조건을 지나 실제 attention 읽기와 쓰기에 전달되는 과정을 다룹니다.",
+          "같은 입력 기록이 저장 block·hash·group의 조건을 거쳐 실제 attention 읽기와 쓰기에 전달되는 과정을 다룬다.",
         contribution:
-          "마지막 입력의 재계산, 부분 hash 경계, free queue, 공통 metadata 및 cascade 선택 조건을 고정 원문으로 연결합니다.",
+          "마지막 입력의 재계산, 부분 hash 경계, free queue, 공통 metadata, cascade 선택 조건을 고정 원문으로 잇는다.",
         assumptions:
-          "v0.27.1 commit 6e448d0이며 작은 비교 모형은 저장·hash 단위 모두 4, 일반 full attention과 순차 요청을 가정합니다.",
+          "v0.27.1 commit 6e448d0이며 작은 비교 모형은 저장·hash 단위가 모두 4이고 일반 full attention과 순차 요청을 가정한다.",
         evidenceScope:
-          "R2 hit 4와 새 slot 36~39, full-hit 상한 7의 block 내림, 세 요청 cascade false와 hybrid 길이 2080을 설명합니다.",
+          "R2 hit 4와 새 slot 36~39, full-hit 상한 7의 block 내림, 세 요청의 cascade false와 hybrid 길이 2080을 설명한다.",
         notClaim:
-          "B=4가 모든 backend의 지원 설정이라는 주장이나 hash hit 비율로 GPU 메모리 거래 수·응답 시간을 확정하는 주장은 아닙니다.",
+          "B=4가 모든 backend의 지원 설정이라는 주장이 아니고, hash hit 비율로 GPU 메모리 거래 수나 응답 시간을 확정하는 주장도 아니다.",
         sectionId: "block-hash",
       },
       {
         title: "Anthropic·OpenAI — Prompt caching pricing",
         href: "https://platform.claude.com/docs/en/docs/build-with-claude/prompt-caching",
-        problem: "재사용한 앞부분 KV를 API 가격에 어떻게 반영하는가의 문제",
+        problem: "재사용한 앞부분 KV를 API 가격에 어떻게 반영하는가라는 문제",
         contribution:
-          "Anthropic은 5분 쓰기 1.25배·1시간 쓰기 2배·읽기 0.1배, OpenAI는 GPT-5.6 이후 쓰기 1.25배·읽기 0.1배와 한 번 쓰고 한 번 읽으면 1.35배 대 2배를 적습니다.",
+          "Anthropic은 5분 쓰기 1.25배·1시간 쓰기 2배·읽기 0.1배를, OpenAI는 GPT-5.6 이후 쓰기 1.25배·읽기 0.1배와 한 번 쓰고 한 번 읽으면 1.35배 대 2배를 적는다.",
         assumptions:
-          "2026-10-14에 확인한 공식 가격 문서이며 모델별 예외가 있습니다.",
+          "2026-10-14에 확인한 공식 가격 문서이며 모델별 예외가 있다.",
         evidenceScope:
-          "가격 배수와 routing 설명이며 배수의 원가 근거는 문서에 없습니다.",
+          "가격 배수와 routing 설명이며 배수의 원가 근거는 문서에 없다.",
         notClaim:
-          "읽기 할인이 정확히 건너뛴 prefill 비용과 같다는 주장은 아니며 본문의 원가 해석은 가정입니다.",
+          "읽기 할인이 건너뛴 prefill 비용과 정확히 같다는 주장은 아니며 본문의 원가 해석은 가정이다.",
         sectionId: "paper-cache-pricing",
       },
     ],
@@ -181951,45 +181951,45 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/launch-overhead-and-cpu-gpu-synchronization": {
     coreIdea:
-      "같은 두 계산을 세 회 반복해 3→8→18→38을 얻습니다. 준비·전달·계산을 두 시간축에 놓으면 CPU 제출 종료 24 μs와 GPU 완료 26 μs가 구별됩니다. 결과 대기와 묶음 제출을 각각 바꾸어 30·15·21 μs의 원인을 추적하고 실제 PyTorch의 값 읽기·stream 의존성·CPU 대기 경로로 연결합니다.",
+      "같은 두 계산을 세 회 반복해 3→8→18→38을 얻는다. 준비·전달·계산을 두 시간축에 놓으면 CPU 제출 종료 24 μs와 GPU 완료 26 μs가 갈린다. 결과 대기와 묶음 제출을 각각 바꿔 30·15·21 μs의 원인을 추적하고 실제 PyTorch의 값 읽기·stream 의존성·CPU 대기 경로로 잇는다.",
     assumedKnowledge: [
       {
         id: "cuda-stream-ordering",
-        role: "같은 stream의 앞 계산 뒤에 다음 계산이 실행되는 순서입니다. 지시를 전달한 시각과 실행을 완료한 시각을 구분할 때 재사용합니다.",
+        role: "같은 stream의 앞 계산 뒤에 다음 계산이 실행되는 순서다. 지시를 전달한 시각과 실행을 완료한 시각을 나눠 볼 때 다시 쓴다.",
       },
       {
         id: "cuda-event-dependency",
-        role: "한 stream의 특정 완료 지점을 다른 stream의 이후 작업과 연결하는 관계입니다. CPU 완료 대기와 이 관계가 다른 이유를 원문에서 추적합니다.",
+        role: "한 stream의 특정 완료 지점을 다른 stream의 이후 작업과 잇는 관계다. CPU 완료 대기와 이 관계가 다른 까닭을 원문에서 추적한다.",
       },
     ],
     introducedHere: [
       {
         id: "host-launch-overhead",
-        role: "GPU 작업의 실행을 요청하는 host 호출 경로가 쓰는 시간입니다. 포함한 Python 준비·dispatcher·driver 경계를 지정해 측정합니다.",
+        role: "GPU 작업의 실행을 요청하는 host 호출 경로가 쓰는 시간이다. 포함한 Python 준비·dispatcher·driver 경계를 정해 잰다.",
       },
       {
         id: "cpu-submission-bottleneck",
-        role: "CPU의 작업 준비와 제출 속도가 반복 진행을 제한하는 상태입니다. 첫 완료시간과 충분히 긴 동일 작업의 평균 완료 간격을 구별합니다.",
+        role: "CPU의 작업 준비와 제출 속도가 반복 진행을 제한하는 상태다. 첫 완료시간과 충분히 긴 동일 작업의 평균 완료 간격은 구별한다.",
       },
       {
         id: "gpu-queue-starvation",
-        role: "필요한 다음 작업이 아직 준비되지 않아 GPU 실행열이 비는 현상입니다. 관측 범위와 원인을 함께 확인합니다.",
+        role: "필요한 다음 작업이 아직 준비되지 않아 GPU 실행열이 비는 현상이다. 관측 범위와 원인을 함께 확인한다.",
       },
       {
         id: "cpu-gpu-synchronization-point",
-        role: "CPU가 필요한 GPU 작업의 완료를 확인하며 기다리는 지점입니다. Stream·event·device의 대상 범위와 GPU 사이의 의존성 연결을 구별합니다.",
+        role: "CPU가 필요한 GPU 작업의 완료를 확인하며 기다리는 지점이다. Stream·event·device의 대상 범위와 GPU 사이의 의존성 연결은 구별한다.",
       },
       {
         id: "cuda-graph-replay-latency",
-        role: "Graph 재생을 요청하는 host 호출의 길이와 마지막 GPU 작업 완료까지의 지연을 구분해 측정하는 시간입니다.",
+        role: "Graph 재생을 요청하는 host 호출의 길이와 마지막 GPU 작업 완료까지의 지연을 나눠 재는 시간이다.",
       },
       {
         id: "cuda-graph-warmup",
-        role: "캡처 전 필요한 초기화를 실행하고 첫 재생 등의 초기 비용을 반복 실행과 구분하거나 요청 전에 치르는 사전 실행 절차입니다.",
+        role: "캡처 전에 필요한 초기화를 실행하고, 첫 재생 등의 초기 비용을 반복 실행과 구분하거나 요청 전에 치르는 사전 실행 절차다.",
       },
       {
         id: "cuda-graph-capture-failure",
-        role: "캡처 단계의 오류, 실행 계약이 어긋난 잘못된 재생, 실행 조건에 따른 graph 경로 미선택을 구별해 진단하는 문제입니다.",
+        role: "캡처 단계의 오류, 실행 계약이 어긋난 잘못된 재생, 실행 조건에 따른 graph 경로 미선택을 구별해 진단하는 문제다.",
       },
     ],
     conceptExplanations: [
@@ -181997,78 +181997,78 @@ export const ARTICLE_LEARNING: Readonly<
         id: "host-launch-overhead",
         sectionId: "names",
         intuition:
-          "계산할 일을 전달하는 시간과 실제 계산하는 시간을 나누어 읽으면 줄여야 할 비용이 드러납니다.",
+          "계산할 일을 전달하는 시간과 실제 계산하는 시간을 나눠 읽으면 줄여야 할 비용이 드러난다.",
         workedExample:
-          "가정한 두 launch는 각각 3 μs이고 회별 준비 2 μs와 합해 CPU 제출에 8 μs를 씁니다. GPU 계산 두 개는 합계 4 μs입니다.",
+          "가정한 두 launch는 각각 3 μs이고 회별 준비 2 μs를 합해 CPU 제출에 8 μs를 쓴다. GPU 계산 두 개는 합계 4 μs다.",
         boundary:
-          "모든 kernel 크기와 장치에서 고정된 상수가 아닙니다. 2019 완료 평균 3.8−2.9 μs를 순수 host 호출 시간으로 해석할 수 없습니다.",
+          "모든 kernel 크기와 장치에서 고정된 상수가 아니다. 2019 완료 평균 3.8−2.9 μs를 순수 host 호출 시간으로 해석할 수 없다.",
       },
       {
         id: "cpu-submission-bottleneck",
         sectionId: "finite-and-steady",
         intuition:
-          "지시는 늦게 도착하는데 GPU가 빨리 계산하면 다음 계산까지 빈 시간이 생깁니다.",
+          "지시는 늦게 도착하는데 GPU가 빨리 계산하면 다음 계산까지 빈 시간이 생긴다.",
         workedExample:
-          "S2 L3 E2 N2의 첫 완료는 10 μs이고 미리 제출한 완료는 10·18·26 μs입니다. CPU 회별 8 μs가 GPU 회별 4 μs보다 길어 이 모형의 반복 간격이 8 μs입니다.",
+          "S2 L3 E2 N2의 첫 완료는 10 μs이고 미리 제출한 완료는 10·18·26 μs다. CPU 회별 8 μs가 GPU 회별 4 μs보다 길어 이 모형의 반복 간격은 8 μs다.",
         boundary:
-          "max(S+NL,NE)는 동일 작업·미리 정한 제출·충분한 미완료 공간의 장기 간격입니다. 첫 완료 S+L+E+(N−1)max(L,E)나 실제 TPOT와 바꾸어 쓰지 않습니다.",
+          "max(S+NL,NE)는 동일 작업·미리 정한 제출·충분한 미완료 공간에서의 장기 간격이다. 첫 완료 S+L+E+(N−1)max(L,E)나 실제 TPOT와 바꿔 쓰지 않는다.",
       },
       {
         id: "gpu-queue-starvation",
         sectionId: "measurement",
         intuition:
-          "먼저 끝난 계산이 다음 지시를 기다리는 빈 구간을 시간축에서 찾습니다.",
+          "먼저 끝난 계산이 다음 지시를 기다리는 빈 구간을 시간축에서 찾는다.",
         workedExample:
-          "기본 eager의 전체 0–26 μs 중 계산 합계는 12 μs여서 비율은 6/13입니다. 장기 반복 구간에서는 회별 4/8=.5이고 별도 L5 E4·준비 없음 모형은 .8입니다.",
+          "기본 eager의 전체 0–26 μs 중 계산 합계는 12 μs여서 비율은 6/13이다. 장기 반복 구간에서는 회별 4/8=.5이고 별도 L5 E4·준비 없음 모형은 .8이다.",
         boundary:
-          "빈 GPU 구간만으로 CPU 제출을 원인으로 확정할 수 없습니다. 데이터 의존성·통신·자원 경쟁을 함께 대조하며 유한 구간과 장기 비율을 섞지 않습니다.",
+          "빈 GPU 구간만으로 CPU 제출을 원인으로 확정할 수 없다. 데이터 의존성·통신·자원 경쟁을 함께 대조하며 유한 구간과 장기 비율은 섞지 않는다.",
       },
       {
         id: "cpu-gpu-synchronization-point",
         sectionId: "source-scope",
         intuition:
-          "답을 읽으려는 쪽이 언제까지 무엇을 기다리는지 정해야 다음 준비를 겹칠 수 있는지 알 수 있습니다.",
+          "답을 읽으려는 쪽이 언제까지 무엇을 기다리는지 정해야 다음 준비를 겹칠 수 있는지 알 수 있다.",
         workedExample:
-          "기본 회별 값 읽기는 완료를 10·20·30 μs로 바꿉니다. 독립 A26/B50 가정에서 A의 stream 대기는 26, device 전체 대기는 50 μs입니다.",
+          "기본 회별 값 읽기는 완료를 10·20·30 μs로 바꾼다. 독립 A26/B50 가정에서 A의 stream 대기는 26, device 전체 대기는 50 μs다.",
         boundary:
-          "Event.wait는 이후 GPU 작업의 의존성을 연결하고 Event.synchronize는 CPU가 기다립니다. 모든 동기화가 장치 queue 전체를 비우거나 비동기 복사 반환이 완료를 뜻하는 것은 아닙니다.",
+          "Event.wait는 이후 GPU 작업의 의존성을 잇고 Event.synchronize는 CPU가 기다린다. 모든 동기화가 장치 queue 전체를 비우거나 비동기 복사 반환이 완료를 뜻하는 것은 아니다.",
       },
       {
         id: "cuda-graph-replay-latency",
         sectionId: "graph-comparison",
         intuition:
-          "목록 한 번을 전달하는 시간과 목록 안의 계산을 모두 끝내는 시간은 다릅니다.",
+          "목록 한 번을 전달하는 시간과 목록 안의 계산을 모두 끝내는 시간은 다르다.",
         workedExample:
-          "S2·G1·두 계산 각2 μs의 미리 제출 완료는 7·11·15 μs이고 CPU 제출은 9 μs에 끝납니다. 매회 기다려도 7·14·21 μs여서 eager 대기 30 μs보다 짧습니다.",
+          "S2·G1·두 계산 각 2 μs를 미리 제출하면 완료는 7·11·15 μs이고 CPU 제출은 9 μs에 끝난다. 매회 기다려도 7·14·21 μs여서 eager 대기 30 μs보다 짧다.",
         boundary:
-          "Host 호출이 줄어도 GPU가 바쁘면 최종 완료는 같을 수 있습니다. 첫 replay와 반복 replay, 초기 준비와 관측 범위를 나누며 보편적인 수십 μs 상수를 가정하지 않습니다.",
+          "Host 호출이 줄어도 GPU가 바쁘면 최종 완료는 같을 수 있다. 첫 replay와 반복 replay, 초기 준비와 관측 범위를 나누며 보편적인 수십 μs 상수를 가정하지 않는다.",
       },
       {
         id: "cuda-graph-warmup",
         sectionId: "limits",
         intuition:
-          "처음 준비한 기록과 여러 번 사용한 기록을 같은 조건으로 착각하지 않도록 초기 작업을 따로 셉니다.",
+          "처음 준비한 기록과 여러 번 쓴 기록을 같은 조건으로 착각하지 않도록 초기 작업을 따로 센다.",
         workedExample:
-          "2019 실험의 약 400 μs 준비와 첫 launch 약 33% 증가는 해당 환경의 관찰이며 20×1,000회 평균 3.4 μs에 초기 비용이 포함됩니다.",
+          "2019 실험의 약 400 μs 준비와 첫 launch 약 33% 증가는 해당 환경의 관찰이며, 20×1,000회 평균 3.4 μs에는 초기 비용이 포함된다.",
         boundary:
-          "모든 실행기가 모든 크기를 언제 처음 replay하는지는 실제 구현을 확인합니다. 준비 비용을 이미 포함한 평균에 다시 더하거나 해당 측정을 현재 장치의 법칙으로 쓰지 않습니다.",
+          "모든 실행기가 모든 크기를 언제 처음 replay하는지는 실제 구현을 확인한다. 준비 비용을 이미 포함한 평균에 다시 더하거나 해당 측정을 현재 장치의 법칙으로 쓰지 않는다.",
       },
       {
         id: "cuda-graph-capture-failure",
         sectionId: "replay-diagnosis",
         intuition:
-          "오류가 났는지, 재생한 결과가 맞는지, 원하는 경로가 실제로 선택됐는지는 별도 질문입니다.",
+          "오류가 났는지, 재생한 결과가 맞는지, 원하는 경로가 실제로 선택됐는지는 서로 다른 질문이다.",
         workedExample:
-          "S2 L1 E3 N2 G1의 세 회는 eager와 graph 모두 9·15·21 μs입니다. CPU 제출은 12→9 μs이므로 완료시간이 같다는 사실만으로 fallback을 확정할 수 없습니다.",
+          "S2 L1 E3 N2 G1의 세 회는 eager와 graph 모두 9·15·21 μs다. CPU 제출은 12→9 μs이므로 완료시간이 같다는 사실만으로 fallback을 확정할 수 없다.",
         boundary:
-          "모든 조건 미일치가 조용한 fallback은 아니며 발생 빈도도 측정하지 않았습니다. Host API와 GPU 작업·출력을 대조하고 GPU kernel 행 수를 host 제출 수와 혼동하지 않습니다.",
+          "조건이 맞지 않는다고 모두 조용한 fallback인 것은 아니며 발생 빈도도 측정하지 않았다. Host API와 GPU 작업·출력을 대조하고 GPU kernel 행 수를 host 제출 수와 혼동하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 계산의 두 시계",
         relation:
-          "3→8→18→38의 지시와 계산을 각각 기록해 첫 완료와 반복 간격, 빈 구간의 원인을 구별합니다.",
+          "3→8→18→38의 지시와 계산을 각각 기록해 첫 완료와 반복 간격, 빈 구간의 원인을 구별한다.",
         concepts: [
           "host-launch-overhead",
           "cpu-submission-bottleneck",
@@ -182078,7 +182078,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 기다리는 대상과 주체",
         relation:
-          "PyTorch에서 한 값을 읽는 호출과 stream의 의존성, CPU 완료 대기가 실제로 내려가는 경로를 대조합니다.",
+          "PyTorch에서 한 값을 읽는 호출과 stream의 의존성, CPU 완료 대기가 실제로 내려가는 경로를 대조한다.",
         concepts: [
           "cuda-stream-ordering",
           "cuda-event-dependency",
@@ -182088,7 +182088,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 묶어서 제출한 결과",
         relation:
-          "같은 계산에서 graph 제출과 회별 대기를 각각 바꾼 뒤 초기 비용과 실제 경로 미선택을 별도로 진단합니다.",
+          "같은 계산에서 graph 제출과 회별 대기를 각각 바꾼 뒤 초기 비용과 실제 경로 미선택을 따로 진단한다.",
         concepts: [
           "cuda-graph-replay-latency",
           "cuda-graph-warmup",
@@ -182100,7 +182100,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "준비 2µs·두 제출 각각 3µs·두 계산 각각 2µs인 세 회를 미리 제출하면 값과 완료 시각은?",
+          "준비 2µs·두 제출 각각 3µs·두 계산 각각 2µs인 세 회를 미리 제출하면 값과 완료 시각은 어떻게 될까?",
         answerChecklist: [
           "3→4→8→9→18→19→38",
           "완료 10·18·26µs",
@@ -182181,14 +182181,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 N개 계산에 준비 S·제출 L·실행 E를 가정할 때 첫 회 정확한 지연과 반복 간격을 유도하라. N300 S1ms L.005ms NE2ms와 G.06ms에도 적용하라.",
+          "같은 N개 계산에 준비 S·제출 L·실행 E를 가정할 때 첫 회의 정확한 지연과 반복 간격을 유도해 보자. N300 S1ms L.005ms NE2ms와 G.06ms에도 적용해 보자.",
         answerChecklist: [
           "r_j=S+jL, e_j=max(r_j,e_(j−1))+E",
           "첫 회 S+L+E+(N−1)max(L,E)",
           "충분히 길고 다음 입력을 CPU가 기다리지 않으며 무한 큐·같은 작업일 때 장기 평균 간격 max(S+NL,NE)",
           "큰 예 eager 첫3.005/반복2.5ms, graph 첫3.06/반복2ms",
           "첫 회는graph가.055ms 늦어도 세 회 완료8.005→7.06ms",
-          "동기화 또는 가변시간에서 단순 평균식으로 대체하지 않음",
+          "동기화나 가변시간이 있으면 단순 평균식으로 대체하지 않는다",
         ],
         sectionId: "finite-and-steady",
         requiredConcepts: ["cpu-submission-bottleneck", "gpu-queue-starvation"],
@@ -182196,7 +182196,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "미완료 회를 준비 전 D개로 제한하는 별도 모형에서 graph D1/D2를 계산하고 값18에서 종료하는 요청에 미리 실행한38의 의미를 설명하라.",
+          "미완료 회를 준비 전 D개로 제한하는 별도 모형에서 graph D1/D2를 계산하고, 값 18에서 종료하는 요청에 미리 실행한 38의 의미를 설명해 보자.",
         answerChecklist: [
           "D1 완료7·14·21·CPU 제출17",
           "D2 세 번째 준비7–9·제출9–10·완료7·11·15",
@@ -182213,7 +182213,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "세 회 eager CPU 제출24·완료26·계산합12에서 타이머와 바쁜 비율을 어떻게 보고해야 하는가? 초기 graph 준비와 첫 replay도 반복 실행과 구분하세요.",
+          "세 회 eager CPU 제출 24·완료 26·계산합 12에서 타이머와 바쁜 비율을 어떻게 보고해야 할까? 초기 graph 준비와 첫 replay도 반복 실행과 구분해 보자.",
         answerChecklist: [
           "동기화 없는 CPU 타이머는 제출 범위24; 완료 대기 포함26",
           "유한 전체 범위 바쁜 비율12/26=6/13; 반복 간격8 기준4/8=.5",
@@ -182231,13 +182231,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고정한 PyTorch2.14 소스에서 .item·Event.wait·Event.synchronize·numpy(force)의 분기를 같은 사례에 대응하고 관찰 실행의 한계를 말하라.",
+          "고정한 PyTorch2.14 소스에서 .item·Event.wait·Event.synchronize·numpy(force)의 분기를 같은 사례에 대응시키고 관찰 실행의 한계를 말해 보자.",
         answerChecklist: [
           "CUDA scalar는 pinned CPU 한 칸·현재 stream의 memcpy_and_sync",
           "CUDA helper는 cudaMemcpyAsync 뒤 cudaStreamSynchronize; ROCm 별도 분기",
           "Event.wait는 stream wait, synchronize는 host wait; blocking flag는 host 기다림 방식",
           "NumPy default CUDA 거부; force 경로 detach().cpu()",
-          "실제 Python wrapper AST 호출 관찰은 대체된 nativebase의 호출 기록이며 GPU timing 검증이 아님",
+          "실제 Python wrapper AST의 호출 관찰은 대체한 native base의 호출 기록이며 GPU timing 검증이 아니다",
         ],
         sectionId: "source-observation",
         requiredConcepts: ["cpu-gpu-synchronization-point"],
@@ -182249,90 +182249,90 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://developer.nvidia.com/blog/cuda-graphs/",
         sectionId: "replay-diagnosis",
         problem:
-          "짧은 작업의 반복에서 제출과 완료 대기 위치가 전체 시간에 미치는 영향을 비교하는 문제입니다.",
+          "짧은 작업을 반복할 때 제출과 완료 대기의 위치가 전체 시간에 미치는 영향을 비교하는 문제다.",
         contribution:
-          "Kernel마다 대기, 회마다 대기, graph를 회마다 대기하는 세 반복의 벽시계 평균과 초기 비용을 보고합니다.",
+          "Kernel마다 대기, 회마다 대기, graph를 회마다 대기하는 세 반복의 벽시계 평균과 초기 비용을 보고한다.",
         assumptions:
-          "V100·CUDA10.1·500,000원소·block512·20 kernel×1,000회의 원문 실험 범위입니다.",
+          "V100·CUDA10.1·500,000원소·block512·20 kernel×1,000회의 원문 실험 범위다.",
         evidenceScope:
-          "2.9 μs는 장치 kernel 시간, 9.6·3.8·3.4 μs는 해당 반복의 전체 시간을 kernel 수로 나눈 값입니다.",
+          "2.9 μs는 장치 kernel 시간이고 9.6·3.8·3.4 μs는 해당 반복의 전체 시간을 kernel 수로 나눈 값이다.",
         notClaim:
-          "평균 차이를 순수 host 호출시간으로 분해하거나 현재 모든 장치에서 같은 성능을 보장하는 근거가 아닙니다.",
+          "평균의 차이를 순수 host 호출시간으로 분해하거나 현재 모든 장치에서 같은 성능을 보장하는 근거가 아니다.",
       },
       {
         title: "PyTorch 2.14 · CUDA semantics",
         href: "https://docs.pytorch.org/docs/2.14/notes/cuda.html",
         sectionId: "measurement",
         problem:
-          "비동기 GPU 제출에서 정확한 시간 측정과 stream의 순서, 캡처 준비 조건을 구별하는 문제입니다.",
+          "비동기 GPU 제출에서 정확한 시간 측정과 stream의 순서, 캡처 준비 조건을 구별하는 문제다.",
         contribution:
-          "CPU 반환과 GPU 완료의 차이, 완료를 확인한 측정, stream 의존성과 graph 준비의 조건을 설명합니다.",
+          "CPU 반환과 GPU 완료의 차이, 완료를 확인한 측정, stream 의존성과 graph 준비의 조건을 설명한다.",
         assumptions:
-          "문서 버전2.14와 원문 v2.14.0을 고정하며 native GPU를 실행한 성능 재현으로 해석하지 않습니다.",
+          "문서 버전2.14와 원문 v2.14.0을 고정하며, native GPU를 실행한 성능 재현으로 해석하지 않는다.",
         evidenceScope:
-          "본 글은 동작 계약을 보존한 전체 원문과 대조합니다. 수치 시간표는 별도 가정한 동일 계산의 모형입니다.",
+          "본 글은 동작 계약을 보존한 전체 원문과 대조한다. 수치 시간표는 따로 가정한 동일 계산의 모형이다.",
         notClaim:
-          "모든 값 읽기가 장치 전체를 기다리거나 모든 Python 분기·외부 tensor가 capture에 금지된다는 주장은 아닙니다.",
+          "모든 값 읽기가 장치 전체를 기다린다거나 모든 Python 분기·외부 tensor가 capture에서 금지된다는 주장은 아니다.",
       },
       {
         title: "CUDA Runtime 13.4 · Event Management",
         href: "https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__EVENT.html",
         sectionId: "source-events",
         problem:
-          "작업 사이 의존성과 host 대기, event 사이 경과시간을 혼동하지 않고 사용할 필요가 있습니다.",
+          "작업 사이 의존성과 host 대기, event 사이 경과시간을 혼동하지 않고 써야 한다.",
         contribution:
-          "Event 기록과 대기 범위, blocking flag의 host 기다림 방식, 두 event 사이 시간 측정 조건을 규정합니다.",
+          "Event 기록과 대기 범위, blocking flag의 host 기다림 방식, 두 event 사이 시간 측정 조건을 규정한다.",
         assumptions:
-          "공식13.4 API 설명과 PyTorch2.14의 Event.cpp·CUDAEvent.h 실제 연결을 함께 읽은 범위입니다.",
+          "공식 13.4 API 설명과 PyTorch2.14의 Event.cpp·CUDAEvent.h 실제 연결을 함께 읽은 범위다.",
         evidenceScope:
-          "Event.wait의 stream 연결과 Event.synchronize의 host 완료 대기 구분을 뒷받침합니다. A26/B50은 별도 가정입니다.",
+          "Event.wait의 stream 연결과 Event.synchronize의 host 완료 대기 구분을 뒷받침한다. A26/B50은 따로 둔 가정이다.",
         notClaim:
-          "Event.elapsed_time이 kernel 실행시간의 합이거나 모든 stream이 동시에 끝났음을 보장한다는 뜻은 아닙니다.",
+          "Event.elapsed_time이 kernel 실행시간의 합이라거나 모든 stream이 동시에 끝났음을 보장한다는 뜻은 아니다.",
       },
       {
         title: "PyTorch 2.14 · Tensor.numpy",
         href: "https://docs.pytorch.org/docs/2.14/generated/torch.Tensor.numpy.html",
         sectionId: "source-numpy",
         problem:
-          "CUDA tensor에서 CPU의 NumPy 배열을 얻을 때 오류 조건과 복사 경로를 구별하는 문제입니다.",
+          "CUDA tensor에서 CPU의 NumPy 배열을 얻을 때의 오류 조건과 복사 경로를 구별하는 문제다.",
         contribution:
-          "기본 CPU 조건과 force=True의 detach·CPU 이동·conjugate/negative 해제 경로를 설명합니다.",
+          "기본 CPU 조건과 force=True의 detach·CPU 이동·conjugate/negative 해제 경로를 설명한다.",
         assumptions:
-          "원문 tensor_numpy.cpp의 일반 strided tensor 경로와 버전2.14 문서 조건을 대조한 범위입니다.",
+          "원문 tensor_numpy.cpp의 일반 strided tensor 경로와 버전2.14 문서 조건을 대조한 범위다.",
         evidenceScope:
-          "기본 CUDA 변환이 오류이며 force 경로에는 CPU 변환이 포함됨을 확인합니다. GPU 복사 시간을 직접 측정하지 않았습니다.",
+          "기본 CUDA 변환이 오류이고 force 경로에는 CPU 변환이 포함됨을 확인한다. GPU 복사 시간은 직접 측정하지 않았다.",
         notClaim:
-          "기본 .numpy()가 CUDA에서 자동 동기화 변환되거나 반환 배열이 원래 GPU 저장 공간을 공유한다는 뜻은 아닙니다.",
+          "기본 .numpy()가 CUDA에서 자동 동기화 변환이 된다거나 반환 배열이 원래 GPU 저장 공간을 공유한다는 뜻은 아니다.",
       },
       {
         title: "PyTorch · pin_memory와 non_blocking 튜토리얼",
         href: "https://docs.pytorch.org/tutorials/intermediate/pinmem_nonblock.html",
         sectionId: "copy-overlap",
         problem:
-          "Host 반환과 복사 완료, 실제 계산 겹침 및 복사 중 버퍼 사용의 차이를 구별하는 문제입니다.",
+          "Host 반환과 복사 완료, 실제 계산 겹침, 복사 중 버퍼 사용의 차이를 구별하는 문제다.",
         contribution:
-          "별도 stream과 pinned source, 사용 가능한 복사 엔진을 둔 겹침 예와 원본 변경·결과 읽기의 완료 조건을 설명합니다.",
+          "별도 stream과 pinned source, 사용 가능한 복사 엔진을 둔 겹침 예와 원본 변경·결과 읽기의 완료 조건을 설명한다.",
         assumptions:
-          "공식 튜토리얼의 예시 조건을 읽었으며 그 환경의 성능 수치를 다른 장치의 법칙으로 쓰지 않습니다.",
+          "공식 튜토리얼의 예시 조건을 읽었으며 그 환경의 성능 수치를 다른 장치의 법칙으로 쓰지 않는다.",
         evidenceScope:
-          "pin_memory의 host 비용과 비동기 복사 중 메모리 수명 조건을 확인하는 근거입니다. 본문 시간표에는 전송 비용이 없습니다.",
+          "pin_memory의 host 비용과 비동기 복사 중 메모리 수명 조건을 확인하는 근거다. 본문 시간표에는 전송 비용이 없다.",
         notClaim:
-          "pinned와 non_blocking만으로 모든 코드가 계산과 복사를 겹치거나 반환 즉시 모든 버퍼를 재사용해도 된다는 뜻은 아닙니다.",
+          "pinned와 non_blocking만으로 모든 코드가 계산과 복사를 겹친다거나 반환 즉시 모든 버퍼를 재사용해도 된다는 뜻은 아니다.",
       },
       {
         title: "CUDA Runtime 13.4 · API synchronization behavior",
         href: "https://docs.nvidia.com/cuda/cuda-runtime-api/api-sync-behavior.html",
         sectionId: "copy-overlap",
         problem:
-          "복사 함수의 이름만으로 host 반환 조건을 판단하면 pageable staging과 전송 방향의 차이를 놓칩니다.",
+          "복사 함수의 이름만으로 host 반환 조건을 판단하면 pageable staging과 전송 방향의 차이를 놓친다.",
         contribution:
-          "동기·비동기 호출에서 pageable/pinned 및 host/device 전송 방향에 따른 반환 조건을 분리합니다.",
+          "동기·비동기 호출의 반환 조건을 pageable/pinned와 host/device 전송 방향에 따라 나눈다.",
         assumptions:
-          "공식13.4 문서의 각 메모리 종류와 방향 조건을 그대로 구분하며 모든 복사를 같은 경로로 가정하지 않습니다.",
+          "공식 13.4 문서의 메모리 종류와 방향별 조건을 그대로 구분하며, 모든 복사를 같은 경로로 가정하지 않는다.",
         evidenceScope:
-          "Pageable host→device staging 뒤 반환 가능성과 Async 호출도 host를 기다리게 할 수 있는 조건을 읽었습니다.",
+          "Pageable host→device staging 뒤에 반환할 수 있고 Async 호출도 host를 기다리게 할 수 있는 조건을 읽었다.",
         notClaim:
-          "모든 동기 복사가 최종 DMA까지 기다리거나 모든 Async 복사가 host에 즉시 돌아온다는 보편적 규칙은 아닙니다.",
+          "모든 동기 복사가 최종 DMA까지 기다린다거나 모든 Async 복사가 host에 즉시 돌아온다는 보편 규칙은 아니다.",
       },
     ],
   },
@@ -182615,33 +182615,33 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/inference-optimization-layers": {
     coreIdea:
-      "한 요청의 15+40+35+10=100 ms를 같은 시간표로 따라갑니다. 관계 계산을 반으로 줄인 80 ms에서 출발해 겹침과 추가 작업의 조건을 확인하고, 요청의 기다림·GPU 작업·실제 청구를 각각 계산합니다. 실제 vLLM 설정 분기와 지표 함수에 같은 가정 기록을 넣어 설정 이름과 비용 지표의 경계를 확인합니다.",
+      "한 요청의 15+40+35+10=100 ms를 같은 시간표로 따라간다. 관계 계산을 반으로 줄인 80 ms에서 출발해 겹침과 추가 작업의 조건을 확인한 뒤, 요청의 기다림·GPU 작업·실제 청구를 각각 계산한다. 실제 vLLM 설정 분기와 지표 함수에는 같은 가정 기록을 넣어 설정 이름과 비용 지표의 경계를 확인한다.",
     assumedKnowledge: [
       {
         id: "one-hypothesis-experiment-contract",
-        role: "변경 전 가설·한 축의 비교·채택 기준을 정하는 실험 규칙입니다. 설정 하나가 여러 경로를 동시에 바꾸는 사례와 마지막 성능 비교에서 재사용합니다.",
+        role: "변경 전 가설·한 축의 비교·채택 기준을 정하는 실험 규칙이다. 설정 하나가 여러 경로를 한꺼번에 바꾸는 사례와 마지막 성능 비교에서 다시 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "inference-optimization-layer-map",
-        role: "모델·커널·런타임·시스템은 변경이 놓이는 위치를 설명하는 서로 겹칠 수 있는 분류입니다. 요청의 직렬 시간 구간과 일대일로 대응하지 않습니다.",
+        role: "모델·커널·런타임·시스템은 변경이 놓이는 자리를 설명하는, 서로 겹칠 수 있는 분류다. 요청의 직렬 시간 구간과 일대일로 대응하지 않는다.",
       },
       {
         id: "amdahl-law-speedup-bound",
-        role: "고정된 직렬 시간의 비율 p만 s배 빠르게 바뀌고 나머지와 추가 비용이 그대로일 때 전체 가속은 1/((1−p)+p/s)입니다.",
+        role: "고정된 직렬 시간 가운데 비율 p만 s배 빨라지고 나머지와 추가 비용이 그대로라면 전체 가속은 1/((1−p)+p/s)다.",
       },
       {
         id: "hardware-aware-codesign",
-        role: "장치의 읽기·계산·작업 공간과 실제 실행 경로를 함께 고려해 알고리즘과 구현을 정하는 설계입니다. 다른 변경과의 상호작용을 다시 측정합니다.",
+        role: "장치의 읽기·계산·작업 공간과 실제 실행 경로를 함께 따져 알고리즘과 구현을 정하는 설계다. 다른 변경과의 상호작용은 다시 잰다.",
       },
       {
         id: "optimization-roi",
-        role: "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의합니다. 편익/비용 비율 및 단순 회수 기간과 구분하고, 지연 감소를 현금 절감으로 자동 변환하지 않습니다.",
+        role: "같은 기간과 범위에서 ROI=(화폐 편익−비용)/비용으로 정의한다. 편익/비용 비율, 단순 회수 기간과는 구분하며, 지연 감소를 현금 절감으로 저절로 바꾸지 않는다.",
       },
       {
         id: "performance-regression-gate",
-        role: "같은 조건의 성능·품질을 비교해 사전에 정한 허용 악화와 측정 불확실성을 구분하는 검증 절차입니다. 고정된 승인 기준에 대한 누적 변화도 확인합니다.",
+        role: "같은 조건의 성능·품질을 견줘, 미리 정한 허용 악화와 측정 불확실성을 구분하는 검증 절차다. 고정된 승인 기준에 대한 누적 변화도 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -182649,62 +182649,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "inference-optimization-layer-map",
         sectionId: "layers",
         intuition:
-          "무슨 일을 줄였는지와 어느 곳의 구현을 바꾸었는지는 다른 질문입니다. 분류 이름을 붙이기 전에 같은 요청의 시작과 끝을 기록합니다.",
+          "무슨 일을 줄였는지와 어느 곳의 구현을 바꿨는지는 다른 질문이다. 분류 이름을 붙이기 전에 같은 요청의 시작과 끝을 적어 둔다.",
         workedExample:
-          "관계 계산 40→20 ms이면 직렬 요청은 100→80 ms입니다. 같은 커널 변경이 관계 계산과 값 변환을 함께 바꾸거나 새 준비 작업 5 ms를 더하면 분류 하나와 시간 하나의 대응이 깨집니다.",
+          "관계 계산이 40→20 ms면 직렬 요청은 100→80 ms다. 같은 커널 변경이 관계 계산과 값 변환을 함께 바꾸거나 새 준비 작업 5 ms를 더하면 분류 하나와 시간 하나의 대응이 깨진다.",
         boundary:
-          "최적화 층의 이름으로 Amdahl의 p를 정하지 않습니다. CPU 작업이 GPU와 겹치는지, 추가 작업과 품질·메모리 조건이 바뀌는지 함께 확인합니다.",
+          "최적화 층의 이름으로 Amdahl의 p를 정하지 않는다. CPU 작업이 GPU와 겹치는지, 추가 작업과 품질·메모리 조건이 바뀌는지 함께 확인한다.",
       },
       {
         id: "amdahl-law-speedup-bound",
         sectionId: "amdahl",
         intuition:
-          "줄인 부분을 아무리 빨리 끝내도 그대로 남긴 일은 여전히 기다려야 합니다. 줄어든 시간과 원래 전체를 같은 분모로 비교합니다.",
+          "줄인 부분을 아무리 빨리 끝내도 그대로 남긴 일은 여전히 기다려야 한다. 줄어든 시간과 원래 전체는 같은 분모로 비교한다.",
         workedExample:
-          "100 ms 중 40 ms를 2배·10배로 개선하면 80·64 ms입니다. p=.4에서 s→∞의 남은 시간은 60 ms이고 가속 상한은 5/3배입니다.",
+          "100 ms 중 40 ms를 2배·10배로 개선하면 80·64 ms다. p=.4에서 s→∞이면 남는 시간은 60 ms이고 가속 상한은 5/3배다.",
         boundary:
-          "0≤p<1, s>0의 고정된 직렬 모형에 한정한 유한 상한입니다. p=1이면 그 유한 상한이 없고, 겹침이나 추가 변환이 바뀌면 의존 시간표를 다시 계산합니다.",
+          "0≤p<1, s>0인 고정 직렬 모형에 한정한 유한 상한이다. p=1이면 그런 유한 상한이 없고, 겹침이나 추가 변환이 달라지면 의존 시간표를 다시 계산한다.",
         proofIdea:
-          "원래 전체를 T라 두면 남은 시간은 (1−p)T, 바뀐 부분은 pT/s입니다. 직렬 합을 T로 나눈 뒤 역수를 취해 가속을 구합니다. p<1에서 s를 무한히 키우면 p/s가 0으로 가서 1/(1−p)가 남습니다.",
+          "원래 전체를 T라 두면 남은 시간은 (1−p)T, 바뀐 부분은 pT/s다. 직렬 합을 T로 나눈 뒤 역수를 취해 가속을 구한다. p<1에서 s를 끝없이 키우면 p/s가 0으로 가서 1/(1−p)가 남는다.",
         counterexample:
-          "계산 80 ms와 준비 20 ms가 동시에 시작하는 경로의 전체는 80 ms입니다. 준비를 10 ms로 줄여도 전체는 80 ms이므로 20 ms를 줄일 수 있는 직렬 몫으로 더한 식은 이 겹침 조건에서 잘못된 예측을 냅니다.",
+          "계산 80 ms와 준비 20 ms가 동시에 시작하는 경로의 전체는 80 ms다. 준비를 10 ms로 줄여도 전체는 80 ms이므로, 20 ms를 줄일 수 있는 직렬 몫으로 더한 식은 이 겹침 조건에서 잘못된 예측을 낸다.",
       },
       {
         id: "hardware-aware-codesign",
         sectionId: "interactions",
         intuition:
-          "따로 유리했던 두 변경을 합치면 새 데이터 변환이 필요하거나 서로의 출발 조건이 달라질 수 있습니다.",
+          "따로 보면 유리했던 두 변경도 합치면 새 데이터 변환이 필요해지거나 서로의 출발 조건이 달라질 수 있다.",
         workedExample:
-          "A는 40→20, B는 35→21 ms로 바뀐다는 별도 가정에서 독립적으로 합치면 66 ms입니다. 함께 쓰는 변환 8 ms가 생기면 74 ms이고 A 뒤 B의 비중은 35/80입니다.",
+          "A는 40→20, B는 35→21 ms로 바뀐다는 별도 가정에서 둘을 독립으로 합치면 66 ms다. 함께 쓰는 변환 8 ms가 생기면 74 ms이고, A 뒤 B의 비중은 35/80이다.",
         boundary:
-          "읽기 하한 28 ms와 계산 하한 7 ms를 합쳐 실측 35 ms로 쓰지 않습니다. 겹치는 자원 하한은 max로 비교하며 실제 성능·품질·전송 비용은 따로 검증합니다.",
+          "읽기 하한 28 ms와 계산 하한 7 ms를 합쳐 실측 35 ms로 쓰지 않는다. 겹치는 자원 하한은 max로 견주며 실제 성능·품질·전송 비용은 따로 검증한다.",
       },
       {
         id: "optimization-roi",
         sectionId: "roi",
         intuition:
-          "고객 20명이 함께 기다린 시간이 줄어도 기계는 한 번 일했을 수 있습니다. 덜 일한 시간도 장치를 반납하지 않으면 임대료를 줄이지 않을 수 있습니다.",
+          "고객 20명이 함께 기다린 시간이 줄어도 기계는 한 번 일했을 수 있다. 덜 일한 시간이 생겨도 장치를 반납하지 않으면 임대료는 줄지 않을 수 있다.",
         workedExample:
-          "별도 독점 작업·청구 감소 가정에서 요청당 20 GPU-ms, 하루 200만 건, 시간당 2 달러이면 연 편익은 73000/9 달러입니다. 초기 40000 달러에 대한 ROI는 −287/360이고 단순 회수는 1800일입니다.",
+          "별도의 독점 작업·청구 감소 가정에서 요청당 20 GPU-ms, 하루 200만 건, 시간당 2 달러면 연 편익은 73000/9 달러다. 초기 40000 달러에 대한 ROI는 −287/360이고 단순 회수는 1800일이다.",
         boundary:
-          "20개가 한 계산을 공유하는 사례는 400 request-ms와 20 GPU-ms를 구분합니다. 정수 복사본·예약 계약·유지비·할인·성공한 업무의 분모를 확인하고 중복 편익을 더하지 않습니다.",
+          "20개가 한 계산을 나눠 쓰는 사례에서는 400 request-ms와 20 GPU-ms를 구분한다. 정수 복사본·예약 계약·유지비·할인·성공한 업무의 분모를 확인하고 겹치는 편익은 더하지 않는다.",
       },
       {
         id: "performance-regression-gate",
         sectionId: "regression-gate",
         intuition:
-          "얼마까지 느려져도 되는지는 제품 요구이며 얼마나 정확하게 차이를 아는지는 반복 자료의 문제입니다. 이 둘을 잡음 배수 하나로 합치지 않습니다.",
+          "얼마까지 느려져도 되는지는 제품의 요구이고, 차이를 얼마나 정확히 아는지는 반복 자료의 문제다. 이 둘을 잡음의 몇 배라는 하나의 값으로 합치지 않는다.",
         workedExample:
-          "짝차이 2·3·2·3·2 ms의 평균은 2.4 ms입니다. 독립 정규 차이 가정의 양측 95% 구간은 1.72–3.08 ms여서 허용 악화 3 ms 이내임을 이 상한으로 입증할 수 없습니다.",
+          "짝차이 2·3·2·3·2 ms의 평균은 2.4 ms다. 독립 정규 차이를 가정한 양측 95% 구간은 1.72–3.08 ms여서, 이 상한으로는 허용 악화 3 ms 이내임을 입증할 수 없다.",
         boundary:
-          "이 구간은 평균 차이의 설명용 예이며 개별 p99의 구간이 아닙니다. 2×잡음은 보편 문턱이 아니고, 늘어난 프로파일 구간은 원인 후보이므로 대조와 되돌림으로 가설을 확인합니다.",
+          "이 구간은 평균 차이를 설명하는 예일 뿐 개별 p99의 구간이 아니다. 2×잡음은 보편 문턱이 아니며, 늘어난 프로파일 구간은 원인 후보이므로 대조와 되돌림으로 가설을 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 요청의 시간표",
         relation:
-          "분류 이름과 실제 직렬 시간 구간을 구별한 뒤 100→80→64 ms와 남은 60 ms를 계산합니다.",
+          "분류 이름과 실제 직렬 시간 구간을 구별한 뒤 100→80→64 ms와 남는 60 ms를 계산한다.",
         concepts: [
           "inference-optimization-layer-map",
           "amdahl-law-speedup-bound",
@@ -182713,19 +182713,19 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 두 변경과 겹침",
         relation:
-          "새 변환 8 ms와 동시에 수행한 80·20 ms의 경로로 독립 합산이 가능한 조건을 찾습니다.",
+          "새 변환 8 ms와, 동시에 수행한 80·20 ms의 경로를 놓고 독립 합산이 가능한 조건을 찾는다.",
         concepts: ["hardware-aware-codesign", "amdahl-law-speedup-bound"],
       },
       {
         label: "03 기다림에서 청구까지",
         relation:
-          "20개 요청의 지연 합과 한 GPU의 독점 작업, 정수 복사본과 실제 청구를 각각 계산합니다.",
+          "요청 20개의 지연 합과 GPU 하나의 독점 작업, 정수 복사본과 실제 청구를 각각 계산한다.",
         concepts: ["optimization-roi"],
       },
       {
         label: "04 원문과 대조의 기준",
         relation:
-          "실제 설정이 함께 바꾸는 경로와 성공·지연 지표의 뜻을 읽고 허용 악화와 추정 불확실성을 구분합니다.",
+          "실제 설정이 함께 바꾸는 경로와 성공·지연 지표의 뜻을 읽고, 허용 악화와 추정 불확실성을 구분한다.",
         concepts: [
           "one-hypothesis-experiment-contract",
           "performance-regression-gate",
@@ -182736,12 +182736,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 확인 15·관계 계산 40·값 변환 35·전송 10 ms가 직렬인 100 ms 사례에서 관계 계산만 2배 빠르게 했습니다. 네 최적화 분류는 네 시간 구간과 일대일로 대응하나요?",
+          "입력 확인 15·관계 계산 40·값 변환 35·전송 10 ms가 직렬로 이어지는 100 ms 사례에서 관계 계산만 2배 빠르게 했다. 네 최적화 분류는 네 시간 구간과 일대일로 대응할까?",
         answerChecklist: [
-          "관계 계산 40→20 ms, 전체 80 ms, 가속 1.25배입니다.",
-          "모델·커널·런타임·시스템은 변경 위치를 설명하며 서로 겹칠 수 있습니다.",
-          "같은 커널 변경이 관계 계산과 값 변환을 함께 바꿀 수 있습니다.",
-          "시간표의 실제 구간을 자원별 하한의 임의 합으로 바꾸어 해석하지 않습니다.",
+          "관계 계산 40→20 ms, 전체 80 ms, 가속 1.25배다.",
+          "모델·커널·런타임·시스템은 변경 위치를 설명하며 서로 겹칠 수 있다.",
+          "같은 커널 변경이 관계 계산과 값 변환을 함께 바꿀 수 있다.",
+          "시간표의 실제 구간을 자원별 하한의 임의 합으로 바꿔 해석하지 않는다.",
         ],
         sectionId: "layers",
         requiredConcepts: ["inference-optimization-layer-map"],
@@ -182749,12 +182749,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 40 ms를 10배 빠르게 하고 무한히 빠르게 할 때 전체 시간과 가속 상한을 구하세요.",
+          "같은 40 ms를 10배 빠르게 할 때와 무한히 빠르게 할 때, 전체 시간과 가속 상한은 얼마일까?",
         answerChecklist: [
-          "10배일 때 60+4=64 ms, 가속은 1.5625배입니다.",
-          "무한 개선의 극한은 60 ms, 가속 상한은 5/3배입니다.",
-          "p=.4이고 나머지 60 ms가 고정된 직렬 경로이며 추가 비용이 없습니다.",
-          "p=1이면 1/(1−p)라는 유한한 상한을 사용할 수 없습니다.",
+          "10배면 60+4=64 ms, 가속은 1.5625배다.",
+          "무한 개선의 극한은 60 ms, 가속 상한은 5/3배다.",
+          "p=.4이고 나머지 60 ms가 고정된 직렬 경로이며 추가 비용은 없다.",
+          "p=1이면 1/(1−p)라는 유한한 상한을 쓸 수 없다.",
         ],
         sectionId: "amdahl",
         requiredConcepts: ["amdahl-law-speedup-bound"],
@@ -182762,12 +182762,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "동시에 시작한 80 ms 계산과 20 ms 준비가 모두 끝나야 나가는 별도 경로입니다. 준비를 10 ms로 줄이면 전체도 10 ms 줄까요?",
+          "동시에 시작한 80 ms 계산과 20 ms 준비가 모두 끝나야 결과가 나가는 별도 경로다. 준비를 10 ms로 줄이면 전체도 10 ms 줄까?",
         answerChecklist: [
-          "변경 전 max(80,20)=80 ms, 변경 후 max(80,10)=80 ms입니다.",
-          "CPU 호출 시간과 GPU 작업 시간은 겹칠 수 있어 합계를 그대로 더하지 않습니다.",
-          "시작과 끝, 의존 관계와 임계 경로를 다시 그립니다.",
-          "읽기 28·계산 7 ms의 자원 하한도 합 35가 아니라 max인 28 ms입니다.",
+          "변경 전은 max(80,20)=80 ms, 변경 후도 max(80,10)=80 ms다.",
+          "CPU 호출 시간과 GPU 작업 시간은 겹칠 수 있어 합계를 그대로 더하지 않는다.",
+          "시작과 끝, 의존 관계와 임계 경로를 다시 그린다.",
+          "읽기 28·계산 7 ms의 자원 하한도 합인 35가 아니라 max인 28 ms다.",
         ],
         sectionId: "overlap",
         requiredConcepts: [
@@ -182778,12 +182778,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고정한 vLLM에서 enforce_eager=True가 느렸다면 CUDA Graph 하나의 효과를 측정한 것인가요?",
+          "고정한 vLLM에서 enforce_eager=True가 느렸다면 CUDA Graph 하나의 효과를 측정한 것일까?",
         answerChecklist: [
-          "해당 원문 분기는 CompilationMode와 CUDAGraphMode를 둘 다 NONE으로 바꿉니다.",
-          "컴파일과 그래프가 함께 바뀐 비교이므로 하나의 원인으로 모두 귀속하지 않습니다.",
-          "지원되는 조건의 한 축 대조와 최종 설정·실제 실행 경로를 확인합니다.",
-          "설정이 존재한다는 사실은 검증·운영 비용 0이나 보편적인 성능 차이를 뜻하지 않습니다.",
+          "해당 원문 분기는 CompilationMode와 CUDAGraphMode를 둘 다 NONE으로 바꾼다.",
+          "컴파일과 그래프가 함께 바뀐 비교이므로 어느 한 원인에 모두 돌리지 않는다.",
+          "지원되는 조건의 한 축 대조와 최종 설정·실제 실행 경로를 확인한다.",
+          "설정이 있다는 사실이 검증·운영 비용 0이나 보편적인 성능 차이를 뜻하지는 않는다.",
         ],
         sectionId: "source-config",
         requiredConcepts: [
@@ -182794,13 +182794,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "20개 요청을 함께 처리하는 한 GPU의 독점 작업이 100→80 ms가 됐습니다. 요청 지연 감소의 합과 GPU 작업 감소를 구하고 하루 200만 요청에 적용하세요.",
+          "요청 20개를 함께 처리하는 GPU 하나의 독점 작업이 100→80 ms가 됐다. 요청 지연 감소의 합과 GPU 작업 감소는 얼마이고, 하루 200만 요청에 적용하면 어떻게 될까?",
         answerChecklist: [
-          "요청마다 20 ms여서 감소 합은 400 request-ms입니다.",
-          "한 GPU 묶음의 작업 감소는 20 GPU-ms입니다.",
-          "하루 200만 요청을 20개씩 묶으면 10만 묶음, 작업 감소는 2000 GPU초입니다.",
-          "요청 지연에 요청 수를 곱해 GPU 작업으로 쓰면 이 사례에서는 20배 과대 계산합니다.",
-          "장치 수와 임대 시간이 같다면 실제 청구 절감은 0일 수 있습니다.",
+          "요청마다 20 ms이므로 감소 합은 400 request-ms다.",
+          "GPU 한 묶음의 작업 감소는 20 GPU-ms다.",
+          "하루 200만 요청을 20개씩 묶으면 10만 묶음, 작업 감소는 2000 GPU초다.",
+          "요청 지연에 요청 수를 곱해 GPU 작업으로 쓰면 이 사례에서는 20배 부풀려 계산한다.",
+          "장치 수와 임대 시간이 같으면 실제 청구 절감은 0일 수 있다.",
         ],
         sectionId: "work-and-cost",
         requiredConcepts: ["optimization-roi"],
@@ -182808,13 +182808,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 다섯 조건의 기준 98·100·102·99·101 ms와 변경 후 100·103·104·102·103 ms를 비교하세요. 허용 악화 3 ms에 대해 상한 3.08 ms가 뜻하는 것은 무엇인가요?",
+          "같은 다섯 조건에서 잰 기준 98·100·102·99·101 ms와 변경 후 100·103·104·102·103 ms를 비교해 보자. 허용 악화 3 ms에 대해 상한 3.08 ms는 무엇을 뜻할까?",
         answerChecklist: [
-          "차이는 2·3·2·3·2 ms, 평균은 2.4 ms입니다.",
-          "독립 정규 짝차이를 가정한 95% 양측 구간은 약 1.72–3.08 ms입니다.",
-          "차이가 0보다 크다는 근거와 허용한 3 ms 이내라는 근거를 구별합니다.",
-          "상한이 3 ms를 넘어 이 자료만으로 허용 범위 이내임을 입증하지 못합니다.",
-          "2×편차를 보편 문턱으로 쓰지 않으며 p99와 품질은 별도 조건으로 검증합니다.",
+          "차이는 2·3·2·3·2 ms, 평균은 2.4 ms다.",
+          "독립 정규 짝차이를 가정한 95% 양측 구간은 약 1.72–3.08 ms다.",
+          "차이가 0보다 크다는 근거와 허용한 3 ms 이내라는 근거를 구별한다.",
+          "상한이 3 ms를 넘어 이 자료만으로는 허용 범위 이내임을 입증하지 못한다.",
+          "2×편차를 보편 문턱으로 쓰지 않으며 p99와 품질은 별도 조건으로 검증한다.",
         ],
         sectionId: "regression-gate",
         requiredConcepts: ["performance-regression-gate"],
@@ -182822,13 +182822,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "100 ms에서 40 ms를 20으로 줄인 A와 35 ms를 21로 줄인 B를 따로 관찰했습니다. 함께 적용한 66 ms를 보장할 수 있나요?",
+          "100 ms에서 40 ms를 20으로 줄인 A와 35 ms를 21로 줄인 B를 따로 관찰했다. 함께 적용하면 66 ms가 보장될까?",
         answerChecklist: [
-          "서로 독립이고 직렬이며 추가 비용이 없으면 15+20+21+10=66 ms입니다.",
-          "함께 쓰기 위한 변환 8 ms가 추가되면 74 ms입니다.",
-          "35→21은 별도의 가정 관찰이고 읽기 28+계산 7에서 유도한 성능이 아닙니다.",
-          "겹침·메모리·입력 크기·재시도가 바뀌면 새 조건을 측정합니다.",
-          "A 뒤 관계 계산의 비중은 20/80=.25, B 대상은 35/80=.4375입니다.",
+          "서로 독립이고 직렬이며 추가 비용이 없으면 15+20+21+10=66 ms다.",
+          "함께 쓰기 위한 변환 8 ms가 추가되면 74 ms다.",
+          "35→21은 별도의 가정 관찰이며, 읽기 28+계산 7에서 유도한 성능이 아니다.",
+          "겹침·메모리·입력 크기·재시도가 달라지면 새 조건을 잰다.",
+          "A 뒤 관계 계산의 비중은 20/80=.25, B 대상은 35/80=.4375다.",
         ],
         sectionId: "interactions",
         requiredConcepts: [
@@ -182839,14 +182839,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "요청당 독점 GPU 작업 20 ms와 같은 청구량이 실제로 줄어든다는 별도 가정입니다. 하루 200만 요청, 시간당 2 달러, 초기 비용 40000 달러의 연 편익·ROI·회수 기간을 구하세요.",
+          "요청당 독점 GPU 작업 20 ms와 그만큼의 청구량이 실제로 줄어든다는 별도 가정이다. 하루 200만 요청, 시간당 2 달러, 초기 비용 40000 달러일 때 연 편익·ROI·회수 기간은 얼마일까?",
         answerChecklist: [
-          "하루 40000 GPU초=100/9 GPU시간이며 절감액은 200/9 달러입니다.",
-          "365일 편익은 73000/9≈8111.11 달러입니다.",
-          "편익/비용 73/360≈.20278과 ROI=−287/360≈−79.72%를 구별합니다.",
-          "유지비·할인·성장이 없고 매일 같으면 단순 회수는 1800일입니다.",
-          "트래픽이 100배면 같은 가정에서 18일이지만 배치·품질·청구 감소 조건을 다시 확인합니다.",
-          "이미 청구 절감으로 계산한 동일 편익을 시간 가치라는 이름으로 다시 더하지 않습니다.",
+          "하루 40000 GPU초=100/9 GPU시간이며 절감액은 200/9 달러다.",
+          "365일 편익은 73000/9≈8111.11 달러다.",
+          "편익/비용 73/360≈.20278과 ROI=−287/360≈−79.72%를 구별한다.",
+          "유지비·할인·성장이 없고 매일 같다면 단순 회수는 1800일이다.",
+          "트래픽이 100배면 같은 가정에서 18일이지만 배치·품질·청구 감소 조건을 다시 확인한다.",
+          "이미 청구 절감으로 계산한 편익을 시간 가치라는 이름으로 다시 더하지 않는다.",
         ],
         sectionId: "roi",
         requiredConcepts: ["optimization-roi"],
@@ -182854,13 +182854,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 복사본의 검증된 처리 용량이 100→125 요청/s이고 계획 이용률은 .8, 복사본당 GPU는 하나입니다. 부하 180과 160 요청/s의 복사본 수와 하루 청구 차이를 구하세요.",
+          "한 복사본의 검증된 처리 용량이 100→125 요청/s, 계획 이용률이 .8, 복사본당 GPU가 하나다. 부하 180과 160 요청/s에서 복사본 수와 하루 청구 차이는 얼마일까?",
         answerChecklist: [
-          "180에서는 ceil(180/80)=3에서 ceil(180/100)=2로 줄어듭니다.",
-          "160에서는 두 경우 모두 복사본 2개입니다.",
-          "하루 24시간, 시간당 2 달러면 180의 절감은 하루 48 달러이고 160은 0입니다.",
-          "부하가 일정하고 메모리가 충분하며 독립 복사본·최소 복제수 제약 없음·실제 청구 축소를 가정합니다.",
-          "이용률 .8이 SLO 보장식은 아니며 용량을 100 ms의 역수로 대체하지 않습니다.",
+          "180에서는 ceil(180/80)=3에서 ceil(180/100)=2로 줄어든다.",
+          "160에서는 두 경우 모두 복사본이 2개다.",
+          "하루 24시간, 시간당 2 달러면 180의 절감은 하루 48 달러, 160은 0이다.",
+          "부하가 일정하고 메모리가 충분하며, 복사본이 독립이고 최소 복제수 제약이 없고, 실제 청구가 줄어든다고 가정한다.",
+          "이용률 .8이 SLO를 보장하는 식은 아니며, 용량을 100 ms의 역수로 대신하지 않는다.",
         ],
         sectionId: "capacity",
         requiredConcepts: ["optimization-roi"],
@@ -182868,14 +182868,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "후보를 고르고 배포한 뒤 다음 변경을 고르는 절차를 설계하세요. 직전 버전보다 5%씩 세 번 느려지는 변화도 평가하세요.",
+          "후보를 고르고 배포한 뒤 다음 변경을 고르는 절차를 설계해 보자. 직전 버전보다 5%씩 세 번 느려지는 변화는 어떻게 평가할까?",
         answerChecklist: [
-          "목표 지연·품질·비용과 변경할 수 없는 조건을 먼저 정합니다.",
-          "입력·도착·버전·장치를 고정하고 시작 준비와 반복 실행, 중요한 실제 부하와 크기를 비교합니다.",
-          "가설에는 시간 구간과 의존 관계, 새 비용을 명시하며 분류 이름으로 p를 정하지 않습니다.",
-          "짝지은 반복 대조에서 허용 한계와 불확실성을 구분하고 늘어난 구간을 원인 후보로 검증합니다.",
-          "고정 승인 기준에서 1.05³−1=.157625, 즉 15.7625% 악화입니다.",
-          "새 시간표와 실제 청구·성공한 업무 단위를 확인하고 되돌릴 설정과 코드를 보존합니다.",
+          "목표 지연·품질·비용과 바꿀 수 없는 조건을 먼저 정한다.",
+          "입력·도착·버전·장치를 고정하고, 시작 준비와 반복 실행, 중요한 실제 부하와 크기를 비교한다.",
+          "가설에는 시간 구간과 의존 관계, 새 비용을 밝히며 분류 이름으로 p를 정하지 않는다.",
+          "짝지은 반복 대조에서 허용 한계와 불확실성을 구분하고, 늘어난 구간은 원인 후보로 검증한다.",
+          "고정 승인 기준에서 보면 1.05³−1=.157625, 곧 15.7625% 악화다.",
+          "새 시간표와 실제 청구·성공한 업무 단위를 확인하고 되돌릴 설정과 코드를 보존한다.",
         ],
         sectionId: "decision",
         requiredConcepts: [
@@ -182891,90 +182891,90 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf",
         sectionId: "source-amdahl",
         problem:
-          "처리기를 늘려도 자료 관리와 불규칙한 순차 작업이 남아 전체 향상이 제한되는 문제를 다룹니다.",
+          "처리기를 늘려도 자료 관리와 불규칙한 순차 작업이 남아 전체 향상이 제한되는 문제를 다룬다.",
         contribution:
-          "483–485쪽과 Figure 1에서 남는 순차 작업과 병렬화의 한계를 논증합니다. 이 글은 같은 논리를 고정 시간의 한 부분 개선에 적용합니다.",
+          "483–485쪽과 Figure 1에서 남는 순차 작업과 병렬화의 한계를 논증한다. 이 글은 같은 논리를 고정 시간의 한 부분 개선에 적용한다.",
         assumptions:
-          "원문의 당시 기계와 명령어 비율을 현재 GPU 요청의 지연 비율로 옮기지 않습니다. 본문의 100 ms는 별도 가정입니다.",
+          "원문의 당시 기계와 명령어 비율을 현재 GPU 요청의 지연 비율로 옮기지 않는다. 본문의 100 ms는 별도 가정이다.",
         evidenceScope:
-          "세 인쇄 페이지를 직접 확인했으며 p·s의 일반식은 이 글에서 직렬 시간 합으로 유도했습니다. 원문에 없는 식 번호를 붙이지 않습니다.",
+          "세 인쇄 페이지를 직접 확인했으며 p·s의 일반식은 이 글에서 직렬 시간 합으로 유도했다. 원문에 없는 식 번호는 붙이지 않는다.",
         notClaim:
-          "본문의 현대식이 원 지면에 그대로 인쇄됐거나 겹치는 작업과 추가 비용에도 고정 식을 그대로 적용한다는 주장은 아닙니다.",
+          "본문의 현대식이 원 지면에 그대로 인쇄됐다거나, 겹치는 작업과 추가 비용에도 고정 식을 그대로 적용한다는 주장은 아니다.",
       },
       {
         title: "Nsight Systems · CUDA GPU Kernel Summary",
         href: "https://docs.nvidia.com/nsight-systems/AnalysisGuide/index.html#cuda-gpu-kern-sum-nvtx-name-base-mangled-cuda-gpu-kernel-summary",
         sectionId: "source-profile",
         problem:
-          "커널 합계표의 백분율을 전체 요청의 시간 비율로 오해하면 줄일 수 있는 지연을 잘못 계산하는 문제입니다.",
+          "커널 합계표의 백분율을 전체 요청의 시간 비율로 오해하면 줄일 수 있는 지연을 잘못 계산하는 문제다.",
         contribution:
-          "cuda_gpu_kern_sum의 Time 열은 표시된 커널 Total Time 합을 분모로 쓰며 응용 프로그램의 전체 경과시간과 다르다고 설명합니다.",
+          "cuda_gpu_kern_sum의 Time 열은 표시된 커널의 Total Time 합을 분모로 쓰며, 응용 프로그램의 전체 경과시간과 다르다고 설명한다.",
         assumptions:
-          "2026-10-05 읽은 공식 Analysis Guide의 해당 보고서 정의에 한정합니다. 실제 GPU 프로파일은 이 관찰에서 수집하지 않았습니다.",
+          "2026-10-05에 읽은 공식 Analysis Guide의 해당 보고서 정의에 한정한다. 실제 GPU 프로파일은 이 관찰에서 수집하지 않았다.",
         evidenceScope:
-          "관계 40·변환 35 ms의 가정에서 40/75≈53.33%와 전체 100 ms의 40%를 구별하는 근거로 사용합니다.",
+          "관계 40·변환 35 ms의 가정에서 40/75≈53.33%와 전체 100 ms의 40%를 구별하는 근거로 쓴다.",
         notClaim:
-          "합계표의 가장 큰 커널이 언제나 요청의 임계 경로나 성능 회귀의 근본 원인이라는 보장은 하지 않습니다.",
+          "합계표의 가장 큰 커널이 언제나 요청의 임계 경로이거나 성능 회귀의 근본 원인이라고 보장하지는 않는다.",
       },
       {
         title: "vLLM v0.27.1 · Optimization and Tuning",
         href: "https://docs.vllm.ai/en/v0.27.1/configuration/optimization/",
         sectionId: "source-config",
         problem:
-          "설정 이름 하나가 여러 실행 경로를 바꾸는 경우 하나의 최적화 효과로 귀속하기 어려운 문제를 다룹니다.",
+          "설정 이름 하나가 여러 실행 경로를 바꾸면 하나의 최적화 효과로 돌리기 어려운 문제를 다룬다.",
         contribution:
-          "enforce-eager가 컴파일과 CUDA Graph를 함께 끄는 동작을 설명하며 고정한 원문의 두 NONE 대입과 대조합니다.",
+          "enforce-eager가 컴파일과 CUDA Graph를 함께 끄는 동작을 설명하며, 고정한 원문의 두 NONE 대입과 대조한다.",
         assumptions:
-          "v0.27.1 커밋 6e448d0e의 원문 전체와 같은 버전 문서를 사용합니다. 장치별 최종 설정과 후속 호환성은 별도 경로입니다.",
+          "v0.27.1 커밋 6e448d0e의 원문 전체와 같은 버전 문서를 쓴다. 장치별 최종 설정과 후속 호환성은 별도 경로다.",
         evidenceScope:
-          "원문의 두 enum과 해당 if 문 AST를 실행한 관찰은 분기 동작만 확인합니다. 전체 설정 초기화나 GPU 추론은 실행하지 않았습니다.",
+          "원문의 두 enum과 해당 if 문 AST를 실행한 관찰은 분기 동작만 확인한다. 전체 설정 초기화나 GPU 추론은 실행하지 않았다.",
         notClaim:
-          "한 설정의 차이가 오직 graph 효과이거나 O2의 모든 기법이 최종 활성화되고 운영 비용이 없다는 주장은 하지 않습니다.",
+          "한 설정의 차이가 오직 graph 효과라거나, O2의 모든 기법이 최종 활성화되고 운영 비용이 없다는 주장은 하지 않는다.",
       },
       {
         title: "vLLM v0.27.1 · calculate_metrics 원문",
         href: "https://github.com/vllm-project/vllm/blob/6e448d0ea9bf3d88d898b65449ca6dc2aec170ac/vllm/benchmarks/serve.py#L556-L762",
         sectionId: "source-metrics",
         problem:
-          "성공한 요청 수와 지연 통과 처리량을 GPU 작업량이나 답의 의미 정확도로 오해하지 않도록 집계 정의를 확인합니다.",
+          "성공한 요청 수와 지연 통과 처리량을 GPU 작업량이나 답의 의미 정확도로 오해하지 않도록 집계 정의를 확인한다.",
         contribution:
-          "BenchmarkMetrics와 calculate_metrics는 성공 표시·출력 길이·지연 조건·관측 기간으로 요청 지표를 계산합니다.",
+          "BenchmarkMetrics와 calculate_metrics는 성공 표시·출력 길이·지연 조건·관측 기간으로 요청 지표를 계산한다.",
         assumptions:
-          "전체 원문을 고정하고 해당 구조체와 함수의 AST를 CPython 3.12.13·NumPy 2.2.6에서 가정 기록으로 실행했습니다.",
+          "전체 원문을 고정하고 해당 구조체와 함수의 AST를 CPython 3.12.13·NumPy 2.2.6에서 가정 기록으로 실행했다.",
         evidenceScope:
-          "20개 성공 기록의 100/80 ms와 기간 .1/.08초가 200/250 요청/s로 집계되며 90 ms 조건은 0/250의 통과 처리량을 만듭니다.",
+          "20개 성공 기록의 100/80 ms와 기간 .1/.08초는 200/250 요청/s로 집계되며, 90 ms 조건에서는 통과 처리량이 0/250이 된다.",
         notClaim:
-          "가정 기록의 수치는 서버·모델·GPU 실행 성능이 아닙니다. 성공 flag나 지연 통과가 답의 의미 정확성·GPU 청구를 평가하지 않습니다.",
+          "가정 기록의 수치는 서버·모델·GPU의 실행 성능이 아니다. 성공 flag나 지연 통과는 답의 의미 정확성이나 GPU 청구를 평가하지 않는다.",
       },
       {
         title: "FinOps Foundation · Unit Economics",
         href: "https://www.finops.org/framework/capabilities/unit-economics/",
         sectionId: "source-cost",
         problem:
-          "자원 효율과 업무 단위의 가치, 편익/비용 비율과 투자수익률의 분모를 구분해야 하는 문제입니다.",
+          "자원 효율과 업무 단위의 가치, 편익/비용 비율과 투자수익률의 분모를 구분해야 하는 문제다.",
         contribution:
-          "자원·업무 단위를 구별하며 Value for AI Initiatives에서 ROI를 비용을 뺀 화폐 편익을 비용으로 나눈 백분율로 설명합니다.",
+          "자원·업무 단위를 구별하며, Value for AI Initiatives에서 ROI를 화폐 편익에서 비용을 뺀 값을 비용으로 나눈 백분율로 설명한다.",
         assumptions:
-          "2026-10-05 확인한 공식 프레임워크의 식과 단위 구분을 사용합니다. 요금·요청 수·기간은 본문이 정한 가정입니다.",
+          "2026-10-05에 확인한 공식 프레임워크의 식과 단위 구분을 쓴다. 요금·요청 수·기간은 본문이 정한 가정이다.",
         evidenceScope:
-          "같은 기간 편익 73000/9 달러와 비용 40000 달러를 넣어 편익/비용 .2028과 ROI −79.72%를 구분합니다.",
+          "같은 기간의 편익 73000/9 달러와 비용 40000 달러를 넣어 편익/비용 .2028과 ROI −79.72%를 구분한다.",
         notClaim:
-          "요청 지연 감소에 임의의 GPU 단가를 곱해 실제 현금 절감을 보장하거나 모든 서비스의 운영 비용이 같다는 주장은 아닙니다.",
+          "요청 지연 감소에 임의의 GPU 단가를 곱해 실제 현금 절감을 보장한다거나, 모든 서비스의 운영 비용이 같다는 주장은 아니다.",
       },
       {
         title: "NIST e-Handbook · paired observations",
         href: "https://www.itl.nist.gov/div898/handbook/prc/section3/prc312.htm",
         sectionId: "regression-gate",
         problem:
-          "같은 조건의 실행 차이를 추정할 때 평균 차이와 그 불확실성을 구분하는 통계 문제입니다.",
+          "같은 조건의 실행 차이를 추정할 때 평균 차이와 그 불확실성을 구분하는 통계 문제다.",
         contribution:
-          "짝차이 평균에서 t값×차이 표준편차/√N을 더하고 빼는 신뢰구간 식을 제공하며 본문의 다섯 차이에 적용합니다.",
+          "짝차이 평균에서 t값×차이 표준편차/√N을 더하고 빼는 신뢰구간 식을 제공하며 본문의 다섯 차이에 적용한다.",
         assumptions:
-          "서로 독립인 정규 분포 짝차이와 양측 95% 구간을 가정합니다. 자기상관·선택 편향·여러 지표의 오류 관리는 별도 설계입니다.",
+          "서로 독립인 정규 분포 짝차이와 양측 95% 구간을 가정한다. 자기상관·선택 편향·여러 지표의 오류 관리는 별도 설계다.",
         evidenceScope:
-          "차이 2·3·2·3·2에서 평균 2.4, 표본분산 .3, 자유도 4로 약 1.72–3.08 ms의 구간을 계산합니다.",
+          "차이 2·3·2·3·2에서 평균 2.4, 표본분산 .3, 자유도 4로 약 1.72–3.08 ms의 구간을 계산한다.",
         notClaim:
-          "이 구간은 p99의 구간이나 모든 성능 측정의 보편 문턱이 아닙니다. 차이 0을 배제하지 못한 사실만으로 동등성을 입증하지 않습니다.",
+          "이 구간은 p99의 구간도 아니고 모든 성능 측정의 보편 문턱도 아니다. 차이 0을 배제하지 못했다는 사실만으로 동등성이 입증되지는 않는다.",
       },
     ],
   },

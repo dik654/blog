@@ -12,24 +12,24 @@ import VizFrame from "@/components/viz/VizFrame";
  */
 const SCENES = [
   {
-    label: "주소를 돌려 씁니다",
+    label: "주소를 돌려 쓴다",
     summary: "layer 3 → layer 1 의 자리",
-    note: "layer 2 는 layer 1 의 출력을 읽어 자기 출력을 다른 주소에 씁니다. layer 2 가 끝나면 layer 1 의 출력은 더 필요 없으므로 layer 3 이 그 주소를 다시 씁니다. 이 그림에서는 layer 가 늘어도 새 주소 없이 두 주소만 번갈아 쓰므로 peak 가 작게 유지됩니다.",
+    note: "layer 2 는 layer 1 의 출력을 읽어 자기 출력을 다른 주소에 쓴다. layer 2 가 끝나면 layer 1 의 출력은 더 필요 없으니 layer 3 이 그 주소를 다시 쓴다. 이 그림에서는 layer 가 늘어도 새 주소 없이 두 주소만 번갈아 쓰기 때문에 peak 가 작게 머문다.",
   },
   {
-    label: "free 해도 쥐고 있습니다",
+    label: "free 해도 쥐고 있다",
     summary: "allocated 0 · reserved 5칸",
-    note: "PyTorch 의 caching allocator 는 tensor 가 free 되어도 그 block 을 cudaFree 로 driver 에 돌려주지 않고 보관합니다. 그래서 tensor 가 실제 쓰는 memory_allocated 는 줄어도 allocator 가 쥔 memory_reserved 는 그대로이고, 다음 요청은 synchronization 없이 그 block 을 받습니다.",
+    note: "PyTorch 의 caching allocator 는 tensor 가 free 되어도 그 block 을 cudaFree 로 driver 에 돌려주지 않고 갖고 있는다. 그래서 tensor 가 실제 쓰는 memory_allocated 는 줄어도 allocator 가 쥔 memory_reserved 는 그대로이고, 다음 요청은 synchronization 없이 그 block 을 받는다.",
   },
   {
     label: "작은 shape 를 먼저 돌리면",
     summary: "reserved 3 + 5 = 8칸",
-    note: "3칸짜리 block 을 먼저 잡았다가 free 하면 5칸이 필요한 다음 shape 는 그 안에 들어가지 못합니다. allocator 는 5칸을 새로 잡고, 3칸 block 은 쓰이지 않은 채 남습니다. 한 번에 5칸만 쓰는데 8칸을 쥐게 됩니다.",
+    note: "3칸짜리 block 을 먼저 잡았다가 free 하면, 5칸이 필요한 다음 shape 는 거기 들어가지 못한다. allocator 가 5칸을 새로 잡는 사이 3칸 block 은 쓰이지 않은 채 남아서, 한 번에 5칸만 쓰면서 8칸을 쥐게 된다.",
   },
   {
     label: "큰 shape 를 먼저 돌리면",
     summary: "reserved 5칸 그대로",
-    note: "5칸 block 이 먼저 잡혀 있으면 뒤의 3칸 shape 는 그 block 을 쪼개 앞부분을 쓰고 나머지 2칸은 보관됩니다. 새로 잡는 block 이 없어 reserved 가 5칸에 머뭅니다. vLLM 이 warmup 에서 큰 shape 를 먼저 돌리는 까닭이 이것입니다.",
+    note: "5칸 block 을 먼저 잡아 두면 뒤에 오는 3칸 shape 는 그 block 을 쪼개 앞부분을 쓰고, 남은 2칸은 보관된다. 새로 잡는 block 이 없으니 reserved 는 5칸에 머문다. vLLM 이 warmup 에서 큰 shape 를 먼저 돌리는 까닭이다.",
   },
 ] as const;
 
@@ -157,7 +157,7 @@ function ReuseScene() {
         );
       })}
       <text x={colA} y={162} fontSize={12} fill={MUTED}>
-        새 주소 없이 두 칸만 번갈아 씁니다
+        새 주소 없이 두 칸만 번갈아 쓴다
       </text>
     </svg>
   );
@@ -232,9 +232,9 @@ export default function MemoryReuseViz() {
   return (
     <VizFrame
       eyebrow="Memory reuse"
-      title="같은 주소를 다시 쓰고, 큰 block 을 먼저 잡습니다"
-      description="Caching allocator 는 free 된 block 을 driver 에 돌려주지 않고 보관했다가 다음 tensor 에 다시 내주는 PyTorch 의 GPU memory 관리자입니다. 칸 하나는 설명을 위한 단위이며 실제 byte 가 아닙니다(가정)."
-      note="block 을 쪼개고 고르는 세부 규칙은 allocator 구현에 따라 다르며, 이 그림은 본문이 말한 방향만 보여 줍니다."
+      title="같은 주소를 다시 쓰고, 큰 block 을 먼저 잡는다"
+      description="Caching allocator 는 free 된 block 을 driver 에 돌려주지 않고 보관했다가 다음 tensor 에 다시 내주는 PyTorch 의 GPU memory 관리자다. 칸 하나는 설명하려고 잡은 단위이지 실제 byte 가 아니다(가정)."
+      note="block 을 쪼개고 고르는 세부 규칙은 allocator 구현마다 다르다. 이 그림은 본문이 말한 방향만 보여 준다."
     >
       <div
         id={scenes.playbackId}

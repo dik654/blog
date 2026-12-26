@@ -33,7 +33,7 @@ const SCENES: readonly Scene[] = [
     pool: { P: 8, Q: 4 },
     counter: 8,
     status: "RUNNING",
-    note: "P는 입력 12 token 중 8개를 계산했고 그 기록이 KV 칸 8개를 차지합니다. 다른 요청 Q가 4칸을 써서 12칸이 모두 찼습니다.",
+    note: "P는 입력 12 token 가운데 8개를 계산했고 그 기록이 KV 칸 8개를 차지한다. 다른 요청 Q가 4칸을 써서 12칸이 다 찼다.",
   },
   {
     label: "새 칸 할당 실패",
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
     counter: 8,
     status: "RUNNING",
     fail: true,
-    note: "Q가 다음 token을 쓰려고 한 칸을 더 요청하지만 빈칸이 없습니다. scheduler는 running 목록에서 P를 선점 대상으로 고릅니다.",
+    note: "Q가 다음 token을 쓰려고 한 칸을 더 달라고 하는데 빈칸이 없다. scheduler는 running 목록에서 P를 선점 대상으로 고른다.",
   },
   {
     label: "PREEMPT · 해제와 0 재설정",
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
     pool: { P: 0, Q: 5 },
     counter: 0,
     status: "PREEMPTED → WAITING",
-    note: "_preempt_request가 P의 8칸을 해제하고 계산 위치를 0으로 되돌립니다. Q는 비운 칸 하나를 받아 계속 진행하고 P는 waiting 대기열로 갑니다.",
+    note: "_preempt_request가 P의 8칸을 해제하고 계산 위치를 0으로 되돌린다. Q는 비운 칸 하나를 받아 계속 가고 P는 waiting 대기열로 간다.",
   },
   {
     label: "재개 · 조회로 hit 3",
@@ -58,7 +58,7 @@ const SCENES: readonly Scene[] = [
     pool: { P: 3, Q: 0 },
     counter: 3,
     status: "RUNNING",
-    note: "Q가 끝나 칸이 비었다고 둡니다. 재개 때 prefix 조회가 앞 3 token의 기록을 찾으면 계산 위치는 0이 아니라 3에서 시작합니다. (가정)",
+    note: "Q가 끝나 칸이 비었다고 두자. 재개할 때 prefix 조회가 앞 3 token의 기록을 찾으면 계산 위치는 0이 아닌 3에서 출발한다. (가정)",
   },
   {
     label: "반복 계산 5",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     pool: { P: 8, Q: 0 },
     counter: 8,
     status: "RUNNING",
-    note: "4~8번째 token은 선점 전에 이미 계산했지만 기록이 사라져 다시 계산합니다. 8 − 3 = 5칸이 선점 한 번이 남긴 반복 계산입니다.",
+    note: "4~8번째 token은 선점 전에 이미 계산했는데 기록이 사라져 또 계산한다. 선점 한 번이 남긴 반복 계산은 8 − 3 = 5칸이다.",
   },
   {
     label: "남은 입력 4",
@@ -74,7 +74,7 @@ const SCENES: readonly Scene[] = [
     pool: { P: 12, Q: 0 },
     counter: 12,
     status: "RUNNING",
-    note: "남은 4 token은 선점이 없었어도 처리할 입력이라 반복량에 넣지 않습니다. 이 회차의 낭비는 주황 5칸이고 대기와 조회 시간은 따로 기록합니다.",
+    note: "남은 4 token은 선점이 없었어도 처리했을 입력이라 반복량에서 뺀다. 이번 회차의 낭비는 주황 5칸이며 대기와 조회 시간은 따로 적는다.",
   },
 ];
 
@@ -115,9 +115,9 @@ export default function PreemptRecomputeViz() {
   return (
     <VizFrame
       eyebrow="Preempt · recompute"
-      title="선점은 기록 8칸을 바로 돌려받고, 재개 때 hit 3을 뺀 5칸을 다시 계산합니다"
-      description="위 줄은 P의 입력 12 token, 아래 줄은 GPU의 KV 칸 12개입니다. 계산 위치는 num_computed_tokens 값입니다."
-      note="KV 칸 12개와 Q는 설명용 배치입니다. 8·3·5·4는 본문 12절의 가정 숫자이며 실제 hit은 재개 시 조회 결과로 정해집니다."
+      title="선점은 기록 8칸을 바로 돌려받고, 재개 때는 hit 3을 뺀 5칸을 다시 계산한다"
+      description="위 줄은 P의 입력 12 token, 아래 줄은 GPU의 KV 칸 12개다. 계산 위치란 num_computed_tokens 값을 말한다."
+      note="KV 칸 12개와 Q는 설명용 배치다. 8·3·5·4는 본문 12절의 가정 숫자이고, 실제 hit은 재개할 때의 조회 결과가 정한다."
     >
       <div
         id={scenes.playbackId}

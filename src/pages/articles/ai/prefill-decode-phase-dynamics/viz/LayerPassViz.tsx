@@ -35,21 +35,21 @@ const SCENES: readonly Scene[] = [
     fresh: [0, 1, 2, 3],
     past: [],
     output: "E",
-    note: "입력 네 위치가 함께 층 1부터 층 32까지 올라갑니다. 층마다 네 위치의 K/V를 그 층의 cache에 남기고 맨 위에서 D 위치의 결과로 첫 출력 E를 고릅니다.",
+    note: "입력 네 위치가 함께 층 1에서 층 32까지 올라간다. 층마다 네 위치의 K/V를 그 층의 cache에 남기고, 맨 위에서 D 위치의 결과로 첫 출력 E를 고른다.",
   },
   {
     label: "Decode 1 · E",
     fresh: [4],
     past: [0, 1, 2, 3],
     output: "F",
-    note: "이번에는 E 한 위치만 올라갑니다. 층을 건너뛰지 않고 32층을 모두 지나며 층마다 그 층에 저장된 A~D의 K/V를 읽고 E의 K/V를 덧붙입니다.",
+    note: "이번에는 E 한 위치만 올라간다. 층을 건너뛰지 않고 32층을 모두 지나며, 층마다 거기 저장된 A~D의 K/V를 읽고 E의 K/V를 덧붙인다.",
   },
   {
     label: "Decode 2 · F",
     fresh: [5],
     past: [0, 1, 2, 3, 4],
     output: "G",
-    note: "F도 같은 32층을 지납니다. 읽을 과거 K/V는 다섯 위치로 늘었지만 새로 계산하는 위치는 여전히 하나입니다.",
+    note: "F도 같은 32층을 지난다. 읽을 과거 K/V는 다섯 위치로 늘었어도 새로 계산하는 위치는 여전히 하나뿐.",
   },
 ];
 
@@ -97,9 +97,9 @@ export default function LayerPassViz() {
   return (
     <VizFrame
       eyebrow="Layer pass"
-      title="decode도 32층을 모두 지나고, 줄어드는 것은 한 번에 넣는 위치 수입니다"
-      description="세로는 층, 가로는 토큰 위치입니다. 파란 칸은 이번에 새로 남긴 K/V, 연한 칸은 앞에서 남긴 K/V, 주황 깜빡임은 그 층에서 과거 K/V를 읽는 순간입니다."
-      note="32층은 설명용 예시입니다(Llama 3 8B가 32층). 각 층은 자기 층의 K/V만 따로 저장하고 읽습니다."
+      title="decode도 32층을 모두 지난다, 줄어드는 것은 위치 수"
+      description="세로는 층, 가로는 토큰 위치다. 파란 칸은 이번에 새로 남긴 K/V, 연한 칸은 앞에서 남긴 K/V이고, 주황 깜빡임은 그 층에서 과거 K/V를 읽는 순간을 뜻한다."
+      note="32층은 설명용 예시다(Llama 3 8B가 32층). 각 층은 자기 층의 K/V만 따로 저장하고 읽는다."
     >
       <div
         id={scenes.playbackId}

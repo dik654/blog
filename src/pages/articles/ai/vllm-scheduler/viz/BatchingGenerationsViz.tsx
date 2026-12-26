@@ -10,9 +10,9 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["Static batching", "Dynamic batching", "Iteration-level scheduling"] as const;
 
 const NOTES = [
-  "A·B·C·D 가 함께 시작해 가장 긴 D(10) 가 끝날 때까지 batch 가 고정됩니다. A 는 1 iteration 만에 끝났지만 결과는 t=10 에야 돌아가고, 그 slot 은 9 iteration 동안 빕니다. E·F 는 t=10 까지 기다립니다.",
-  "Batcher 가 window 1 iteration 동안 도착을 모아 batch 를 만듭니다. 시작은 t=1 로 늦어지고, 만들어진 batch 는 역시 끝까지 고정이라 idle 은 그대로입니다. Window 는 도착 편차를 줄일 뿐 길이 편차는 건드리지 못합니다.",
-  "Iteration 경계마다 batch 를 다시 고릅니다. A 가 끝난 t=1 에 E 가 그 slot 을 받고, B 가 끝난 t=3 에 F 가 들어옵니다. 같은 10 iteration 에 6 요청이 끝나고 idle 은 40 칸 중 16 칸입니다.",
+  "A·B·C·D가 함께 시작하면 가장 긴 D(10)가 끝날 때까지 batch가 묶인다. A는 1 iteration 만에 끝나고도 결과가 t=10에야 돌아가며 그 slot은 9 iteration 동안 빈다. E·F는 t=10까지 기다린다.",
+  "Batcher가 window 1 iteration 동안 도착을 모아 batch를 만든다. 시작이 t=1로 늦어지는 데다 만든 batch는 역시 끝까지 고정이라 idle은 그대로다. Window가 줄이는 것은 도착 편차뿐이고 길이 편차는 건드리지 못한다.",
+  "Iteration 경계마다 batch를 다시 고른다. A가 끝난 t=1에 E가 그 slot을 받고 B가 끝난 t=3에 F가 들어오니, 같은 10 iteration에 6 요청이 끝나고 idle은 40칸 중 16칸이다.",
 ] as const;
 
 const COLS = 10;
@@ -63,9 +63,9 @@ export default function BatchingGenerationsViz() {
   return (
     <VizFrame
       eyebrow="Batching generations"
-      title="Batch 를 끝까지 고정하면 길이 편차가 그대로 idle slot 이 됩니다"
-      description="각 장면은 같은 요청(A=1, B=3, C=5, D=10 iteration, 뒤이어 E=2, F=3)을 다른 batching 세대로 돌린 10 iteration 입니다. 칠해진 칸은 slot 이 일하는 iteration, 빈 칸은 idle 입니다."
-      note="Iteration 하나를 같은 길이로 두었고 prefill·decode 의 시간 차이, token budget, KV block 은 생략했습니다. 숫자는 본문의 예(40·120·200·400 token 을 40 으로 나눈 값)입니다."
+      title="Batch를 끝까지 고정하면 길이 편차가 그대로 idle slot이 된다"
+      description="장면마다 같은 요청(A=1, B=3, C=5, D=10 iteration, 뒤이어 E=2, F=3)을 다른 batching 세대로 10 iteration 돌린 모습이다. 칠해진 칸은 slot이 일하는 iteration, 빈 칸은 idle이다."
+      note="Iteration 하나는 모두 같은 길이로 두었고 prefill·decode의 시간 차이, token budget, KV block은 뺐다. 숫자는 본문의 예(40·120·200·400 token을 40으로 나눈 값)다."
     >
       <div
         id={scenes.playbackId}

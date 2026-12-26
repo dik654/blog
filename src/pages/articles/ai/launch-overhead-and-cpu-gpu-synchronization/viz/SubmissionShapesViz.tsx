@@ -16,9 +16,9 @@ export default function SubmissionShapesViz() {
   return (
     <VizFrame
       eyebrow="무엇이 바뀌나"
-      title="세 방법은 같은 곳을 바꾸지 않습니다"
-      description="진회색 칸이 CPU의 제출 한 번, 파란 칸이 GPU가 실행하는 kernel, 초록 점이 한 작업에 든 데이터입니다."
-      note="칸과 점의 수는 차이를 보이기 위한 그림입니다(가정). 실제 제출 비용이나 속도 차이를 뜻하지 않으며, 각 방법이 더하는 새 비용은 그리지 않았습니다."
+      title="세 방법은 서로 다른 곳을 바꾼다"
+      description="진회색 칸은 CPU의 제출 한 번, 파란 칸은 GPU가 실행하는 kernel, 초록 점은 한 작업에 든 데이터다."
+      note="칸과 점의 수는 차이를 보이려는 그림이다(가정). 실제 제출 비용이나 속도 차이를 뜻하지 않으며, 각 방법이 더하는 새 비용은 그리지 않았다."
       documentFlow
     >
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">

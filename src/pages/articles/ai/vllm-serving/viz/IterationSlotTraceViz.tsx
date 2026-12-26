@@ -20,7 +20,7 @@ const NEED: Record<Req, { input: number; output: number }> = {
 const p = (req: Req): Slot => ({ req, phase: "p" });
 const d = (req: Req): Slot => ({ req, phase: "d" });
 
-/** 실행 1~4의 예산 칸 배정. 본문 7절과 같은 순서입니다. */
+/** 실행 1~4의 예산 칸 배정. 본문 7절과 같은 순서다. */
 const RUNS: readonly Slot[][] = [
   [p("A"), p("A"), p("A"), p("A")],
   [p("A"), p("A"), p("B"), p("B")],
@@ -49,11 +49,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "실행 1", run: 0, queue: "B 대기", note: "A의 입력 4조각이 예산 4칸을 모두 씁니다. 자리는 2칸 중 1칸만 찼지만 예산이 없어 B는 기다립니다." },
-  { label: "실행 2", run: 1, queue: "비어 있음", note: "A의 남은 2조각과 B의 2조각으로 다시 4칸입니다. 두 요청 모두 입력을 다 읽어 첫 출력을 얻습니다." },
-  { label: "실행 3", run: 2, queue: "C 도착", note: "A와 B가 decode 한 칸씩만 써서 2칸이 비어 있습니다. B가 두 번째 출력으로 끝나 자리 하나가 비고, 이때 C가 도착합니다." },
-  { label: "실행 4", run: 3, queue: "비어 있음", note: "B가 비운 자리에 C가 들어옵니다. A의 decode 1칸과 C의 입력 3칸으로 4칸을 채우고 두 요청이 함께 끝납니다." },
-  { label: "반례 · 예산 8", run: 2, queue: "C 막힘", note: "(가정을 바꿈) 예산을 8칸으로 늘리고 C가 실행 3 전에 왔다고 해 봅니다. 6칸이 비어도 요청 자리 2칸이 A·B로 차 있어 C는 들어가지 못합니다." },
+  { label: "실행 1", run: 0, queue: "B 대기", note: "A의 입력 4조각이 예산 4칸을 다 쓴다. 자리는 2칸 중 1칸만 찼는데도 예산이 없어 B는 기다린다." },
+  { label: "실행 2", run: 1, queue: "비어 있음", note: "A의 남은 2조각과 B의 2조각으로 다시 4칸이 찬다. 두 요청 모두 입력을 다 읽었으니 첫 출력을 얻는다." },
+  { label: "실행 3", run: 2, queue: "C 도착", note: "A와 B가 decode 한 칸씩만 쓰므로 2칸이 빈다. B가 두 번째 출력으로 끝나 자리 하나가 비는데, 이때 C가 도착한다." },
+  { label: "실행 4", run: 3, queue: "비어 있음", note: "B가 비운 자리에 C가 들어온다. A의 decode 1칸과 C의 입력 3칸으로 4칸을 채우고, 두 요청이 함께 끝난다." },
+  { label: "반례 · 예산 8", run: 2, queue: "C 막힘", note: "(가정을 바꿈) 예산을 8칸으로 늘리고 C가 실행 3 전에 왔다고 해 보자. 6칸이 비어도 요청 자리 2칸이 A·B로 차 있어 C는 들어가지 못한다." },
 ];
 
 function SlotCell({ slot, delay, reduced, current }: { slot: Slot; delay: number; reduced: boolean; current: boolean }) {
@@ -106,9 +106,9 @@ export default function IterationSlotTraceViz() {
   return (
     <VizFrame
       eyebrow="Iteration slots"
-      title="예산 칸과 요청 자리가 함께 허락해야 다음 실행에 들어갑니다"
-      description="가로 4칸이 한 실행의 token 예산, 오른쪽 2칸이 함께 진행할 요청 자리입니다. 행이 위에서 아래로 실행 1~4입니다."
-      note="본문 3절의 가정(예산 4·요청 2·메모리 충분·C는 실행 3 뒤 도착)을 그대로 씁니다. 마지막 반례만 예산과 도착 시점을 바꿉니다."
+      title="예산 칸과 요청 자리가 함께 허락해야 다음 실행에 들어간다"
+      description="가로 4칸이 한 실행의 token 예산이고 오른쪽 2칸이 함께 진행할 요청 자리다. 행은 위에서 아래로 실행 1~4다."
+      note="본문 3절의 가정(예산 4·요청 2·메모리 충분·C는 실행 3 뒤 도착)을 그대로 쓴다. 마지막 반례만 예산과 도착 시점을 바꾼다."
     >
       <div
         id={scenes.playbackId}

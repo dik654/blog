@@ -1,0 +1,126 @@
+// 장면 1 overview, 장면 2 weight-residency, 장면 3 quantization-vram-tradeoff, 장면 4 runtime-state, 장면 5 vram-budgeting-components,
+// 장면 6 multi-gpu-vram-strategies, 장면 7 moe-serving-boundary, 장면 8 moe-vram-serving-tradeoff, 장면 9 admission-logs
+import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+/**
+ * 글 머리 큰 그림: ai/model-vram-budgeting(2권 1부 32.4). 장 층(chapter:run-measure-size)의 "VRAM 계산" 칸(C0·R2)을 확대한 그림이다.
+ * 무대 틀: 요청 하나(분홍 점)는 C0·R0, GPU는 C1·R0, "VRAM 계산"(지금까지의 바닥값)은 C0·R2에 있고, 그 절이 다루는 두 가지를 아래에 놓는다.
+ * 숫자는 모두 글의 값이다. MoE 장면의 80B·Kimi 값은 Qwen 27B와 다른 모델의 사례다.
+ */
+const ZOOM = { path: ["2권 추론", "띄우고 재기", "VRAM 계산"], origin: { x: 66, y: 173 } } as const;
+
+type Box = readonly [id: string, label: string, role: string, tone?: ShortNode["tone"]];
+
+/** a는 C1·R2(바닥값 옆), b는 C0·R3(바닥값 아래)에 둔다. */
+function at(request: string, floor: string, card: readonly [label: string, role: string], boxes: readonly Box[] = []) {
+  const nodes: ShortNode[] = [
+    { id: "req", label: "요청 하나", role: request, x: C[0], y: R[0], tone: "accent" },
+    { id: "card", label: card[0], role: card[1], x: C[1], y: R[0], tone: "store" },
+    { id: "vram", label: "VRAM 계산", role: floor, x: C[0], y: R[2], tone: "accent" },
+    ...boxes.map(([id, label, role, tone], i): ShortNode => ({ id, label, role, x: i === 0 ? C[1] : C[0], y: i === 0 ? R[2] : R[3], tone: tone ?? "base" })),
+  ];
+  const edges = [
+    { from: "req", to: "vram" },
+    ...boxes.map((box) => ({ from: box[0], to: "vram" })),
+    { from: "vram", to: "card", dashed: true },
+  ];
+  return {
+    nodes,
+    edges,
+    pulses: [{ ...edges[boxes.length ? boxes.length : 0], kind: "payload" as const }],
+    zoom: ZOOM,
+    highlight: boxes.length ? boxes.map((box) => box[0]) : ["vram", "card"],
+  };
+}
+
+const CARD = ["48GiB 카드", "GPU 한 장"] as const;
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "art-vram",
+  tag: "32.4 VRAM",
+  question: "48GiB에 들어갈까?",
+  scenes: [
+    {
+      label: "첫 계산",
+      title: "27B의 BF16 바닥 54GB는 첫 줄 계산이다",
+      subtitle: "1절 · 적재 판정의 출발",
+      diagram: at("길이가 는다", "바닥 54GB", CARD),
+      takeaway: "**바닥 54GB**는 **48GiB 카드**를 벌써 넘는다",
+      narration: "27B 모델을 모두 BF16으로 저장하면 가중치만 약 54GB, 51.75 GiB다. 요청 하나가 길어지며 남기는 기록과 실행 공간은 아직 안 넣은 바닥 54GB인데도 48GiB 카드를 넘는다.",
+      mentions: ["바닥 54GB", "48GiB 카드", "요청 하나"],
+    },
+    {
+      label: "dtype",
+      title: "원소 수는 같고 byte 폭이 총량을 바꾼다",
+      subtitle: "2절 · parameter와 dtype",
+      diagram: at("아직 없음", "28.75 GiB", CARD, [["bf", "BF16 원본", "51.75 GiB", "warn"], ["mix", "혼합 FP8", "28.75 GiB", "accent"]]),
+      takeaway: "**혼합 FP8**은 28.75 GiB라 카드에 들어간다",
+      narration: "원소 27.781B를 모두 2 byte로 저장한 BF16 원본은 51.75 GiB다. 대부분을 1 byte로 바꾼 혼합 FP8은 28.75 GiB라 요청 하나를 받기 전 카드에 올라간다.",
+      mentions: ["BF16 원본", "혼합 FP8", "요청 하나"],
+    },
+    {
+      label: "양자화",
+      title: "block마다 붙는 scale까지 평균 bit로 센다",
+      subtitle: "3절 · Q8과 NVFP4",
+      diagram: at("아직 없음", "28.75 GiB", CARD, [["q8", "Q8 8.5bit", "27.49 GiB"], ["nv", "NVFP4", "14.55 GiB", "accent"]]),
+      takeaway: "**NVFP4**는 평균 4.5bit라 14.55 GiB다",
+      narration: "Q8 8.5bit를 27.781B에 적용하면 27.49 GiB, 4.5bit인 NVFP4는 14.55 GiB다. 다만 hardware 지원 범위가 서로 다르고, 아직 요청 하나도 받기 전 값이다.",
+      mentions: ["Q8 8.5bit", "NVFP4", "요청 하나"],
+    },
+    {
+      label: "요청 상태",
+      title: "요청이 들어오면 KV와 고정 state가 얹힌다",
+      subtitle: "4절 · 요청이 만드는 state",
+      diagram: at("262K까지", "44.89 GiB", CARD, [["kv", "KV 262K", "16 GiB", "accent"], ["st", "고정 state", "144 MiB"]]),
+      takeaway: "262K에서 바닥은 **44.89 GiB**까지 오른다",
+      narration: "요청 하나가 262K까지 길어지면 KV 262K는 16 GiB이고 request당 고정 state 144 MiB가 붙어, 바닥이 44.89 GiB가 된다. workspace는 아직 넣지 않았다.",
+      mentions: ["KV 262K", "고정 state", "요청 하나"],
+    },
+    {
+      label: "세 결정",
+      title: "길이와 동시 수를 그대로 넣으면 KV가 넘친다",
+      subtitle: "5절 · 바닥을 채우는 결정",
+      diagram: at("동시 4개", "44.89 GiB", CARD, [["full", "KV 4개", "64 GiB", "warn"], ["fp8", "FP8 KV", "16→8 GiB", "accent"]]),
+      takeaway: "**KV 4개** 64 GiB는 카드를 넘고 **FP8 KV**는 절반이다",
+      narration: "262K 요청 하나를 4개 동시에 받으면 KV 4개만 64 GiB다. KV를 FP8 KV로 낮추면 하나당 16 GiB가 8 GiB가 된다.",
+      mentions: ["KV 4개", "FP8 KV", "요청 하나"],
+    },
+    {
+      label: "나누기",
+      title: "한 장에 안 들어가면 나누거나 내린다",
+      subtitle: "6절 · 2-way와 offload",
+      diagram: at("BF16 그대로", "51.75 GiB", CARD, [["tp", "TP 2", "장당 25.9", "accent"], ["off", "host로", "7.75 GiB"]]),
+      takeaway: "**TP 2**는 장당 25.9, **host로** 내리면 7.75 GiB다",
+      narration: "BF16 51.75 GiB를 두 장에 나누는 TP 2는 장당 25.9 GiB다. 44 GiB만 쓰는 한 장이라면 7.75 GiB를 host로 내린다. 요청 하나를 처리할 때 통신이나 PCIe 전송이 붙는다.",
+      mentions: ["TP 2", "host로", "요청 하나"],
+    },
+    {
+      label: "MoE",
+      title: "MoE는 올려 둘 몫과 계산할 몫이 다르다",
+      subtitle: "7절 · total과 active",
+      diagram: at("token 하나", "몫 두 가지", ["48GiB 카드", "올려 둘 곳"], [["tot", "전체 80B", "올려 둔다", "store"], ["act", "활성 3B", "token 계산", "accent"]]),
+      takeaway: "**전체 80B**는 올려 두고 **활성 3B**만 계산한다",
+      narration: "다른 모델 예로 80B total·3B active MoE를 보자. 전체 80B는 어디에 올릴지를 정하고, 요청 하나의 token 하나는 활성 3B 경로만 지난다. KV는 별개다.",
+      mentions: ["전체 80B", "활성 3B", "요청 하나"],
+    },
+    {
+      label: "batch",
+      title: "요청이 늘면 읽는 expert가 전체 쪽으로 간다",
+      subtitle: "8절 · Kimi K2.5의 계산",
+      diagram: at("64개로 늘면", "읽는 양", ["GPU 8장", "TP 8"], [["one", "batch 1", "8 / 384"], ["big", "batch 64", "284 / 384", "warn"]]),
+      takeaway: "**batch 64**면 expert 74%를 step마다 읽는다",
+      narration: "Kimi K2.5의 MoE 층 하나는 384개 expert 가운데 batch 1이면 8개를, batch 64면 기대값으로 약 284개를 읽는다. 요청 하나일 때만 active만 읽는다는 말이 맞는다.",
+      mentions: ["batch 1", "batch 64", "요청 하나"],
+    },
+    {
+      label: "기록",
+      title: "남는 여유와 peak 기록으로 적재를 판정한다",
+      subtitle: "9절 · 다음 글로",
+      diagram: at("받을지 판정", "44.89 GiB", CARD, [["left", "남은 칸", "3.11 GiB", "accent"], ["peak", "peak 기록", "warmup 뒤"]]),
+      takeaway: "**남은 칸** 3.11 GiB는 여유라고 확인된 적이 없다",
+      narration: "48 GiB에서 바닥 44.89 GiB를 뺀 남은 칸은 3.11 GiB다. workspace가 여기 드는지는 warmup 뒤 peak 기록으로 확인한다. 요청 하나를 몇 개까지 받을지는 다음 글의 몫이다.",
+      mentions: ["남은 칸", "peak 기록", "요청 하나"],
+    },
+  ],
+};

@@ -17,19 +17,19 @@ const SCENES = [
     label: "두 개의 수요",
     summary: `전체 ${FULL} · 첫 조각 ${CHUNK_BLOCKS}`,
     free: 0,
-    note: "입력 1000토큰은 block16으로 올림하면 63block입니다. 그런데 한 번에 다 계산하지 않고 256토큰씩 조각내 처리하면 첫 실행에 실제로 쓰는 공간은 16block입니다. (가정)",
+    note: "입력 1000토큰을 block16으로 올림하면 63block이다. 그런데 한 번에 다 계산하지 않고 256토큰씩 조각내 처리하므로 첫 실행에 실제로 쓰는 공간은 16block이다. (가정)",
   },
   {
     label: "free 50: 전체 검사에서 실패",
     summary: `${CHUNK_BLOCKS} ≤ 50 이지만 ${FULL} > 50`,
     free: 50,
-    note: "첫 조각 16block은 free 50에 들어갑니다. 그러나 기본값 True인 전체 입력 검사가 63block이 들어가는지를 먼저 보므로, 하한이 0이어도 이 검사에서 실패해 수용되지 않습니다.",
+    note: "첫 조각 16block은 free 50에 들어간다. 그러나 기본값이 True인 전체 입력 검사가 63block이 들어가는지를 먼저 보므로, 하한이 0이어도 여기서 떨어져 수용되지 않는다.",
   },
   {
     label: "free 70: 통과 뒤 16만 배정",
     summary: `${FULL} ≤ 70 → 배정 ${CHUNK_BLOCKS}`,
     free: 70,
-    note: "free 70이면 전체 입력 63block 검사를 통과합니다. 실제로 배정하는 것은 이번 조각에 필요한 16block입니다. 추가 예약이 0인 이 사례에서는 free 54가 남습니다. 이 검사는 아직 생성하지 않은 최대 출력 길이 전부를 예약하는 규칙이 아닙니다.",
+    note: "free가 70이면 전체 입력 63block 검사를 통과한다. 실제로 배정하는 것은 이번 조각에 필요한 16block이라 추가 예약이 0인 이 사례에서는 free 54가 남는다. 아직 생성하지 않은 최대 출력 길이까지 모두 예약하는 규칙은 아니다.",
   },
 ] as const;
 
@@ -55,9 +55,9 @@ export default function FullInputCheckViz() {
   return (
     <SceneShell
       eyebrow="전체 입력 검사와 조각 배정"
-      title="첫 조각이 들어가도 전체 입력이 안 들어가면 받지 않습니다"
-      description="막대 길이는 0–80block 축에서의 block 수입니다. 위 두 줄은 같은 요청의 두 수요, 아래 줄은 그 순간의 free block입니다. 13절의 설명용 숫자입니다."
-      note="고정한 vLLM v0.27.1의 scheduler_reserve_full_isl 기본값 True 기준입니다. watermark 0, 추가 예약 0, 입력 재사용 없음으로 둡니다."
+      title="첫 조각이 들어가도 전체 입력이 안 들어가면 받지 않는다"
+      description="막대 길이는 0–80block 축 위의 block 수다. 위 두 줄은 같은 요청의 두 수요, 아래 줄은 그 순간의 free block이며 모두 13절의 설명용 숫자다."
+      note="고정한 vLLM v0.27.1의 scheduler_reserve_full_isl 기본값 True 기준이다. watermark 0, 추가 예약 0, 입력 재사용 없음으로 둔다."
       ariaLabel="입력 1000토큰 요청의 전체 63block 검사와 첫 조각 16block 배정을 free 50과 70에서 비교"
       scenes={SCENES}
       render={(active) => {
@@ -95,7 +95,7 @@ export default function FullInputCheckViz() {
               </div>
             </div>
             <p className="text-sm font-bold" style={{ color: judged ? verdictColor : "#94a3b8" }}>
-              {judged ? (pass ? `free ${scene.free} ≥ 63 → 수용, 첫 조각 16block 연결` : `free ${scene.free} < 63 → 전체 입력 검사 실패, 수용 안 함`) : "free를 아직 정하지 않았습니다"}
+              {judged ? (pass ? `free ${scene.free} ≥ 63 → 수용, 첫 조각 16block 연결` : `free ${scene.free} < 63 → 전체 입력 검사 실패, 수용 안 함`) : "free를 아직 정하지 않았다"}
             </p>
           </div>
         );

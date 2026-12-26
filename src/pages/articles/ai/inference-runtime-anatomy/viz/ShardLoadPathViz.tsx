@@ -31,10 +31,10 @@ const seq = (gbps: number): Segment[] => Array.from({ length: RANKS }, (_, r) =>
 const par = (gbps: number): Segment[] => Array.from({ length: RANKS }, () => ({ start: 0, end: SHARD_GB / gbps }));
 
 const SCENES: readonly Scene[] = [
-  { label: "한 줄 2 GB/s", link: "link 1개 · 2 GB/s", segments: seq(2), total: "140 / 2 = 70초", note: "140 GB를 2 GB/s 한 줄로 읽으면 조각 8개가 차례로 지나 70초가 걸립니다." },
-  { label: "TP 8 · local NVMe", link: "worker마다 local 2 GB/s", segments: par(2), total: "17.5 / 2 = 8.75초", note: "rank별 파일이 각 local NVMe에 미리 배치됐다고 가정합니다. worker 8개가 17.5 GB씩 동시에 읽으면 하한은 8.75초입니다." },
-  { label: "TP 8 · 공유 NFS", link: "공유 link 1개 · 1 GB/s", segments: seq(1), total: "140 / 1 = 140초", note: "8개가 1 GB/s network file system 하나를 나눠 쓰면 조각이 다시 줄을 섭니다. 나눠 읽어도 공유 link 하나가 140초를 정합니다." },
-  { label: "분할 읽기 vs 전체 읽기", link: "worker 하나가 읽는 byte · 가정 비교", bytes: { sharded: SHARD_GB, full: TOTAL_GB }, total: "17.5 GB vs 140 GB", note: "rank별 파일만 읽는 경로와 매번 전체를 읽는 경로를 비교합니다. 파일 확장자가 이 차이를 정하지는 않습니다. safetensors 부분 접근과 PyTorch mmap 모두 loader의 접근 범위를 확인해야 합니다." },
+  { label: "한 줄 2 GB/s", link: "link 1개 · 2 GB/s", segments: seq(2), total: "140 / 2 = 70초", note: "140 GB를 2 GB/s 한 줄로 읽으면 조각 8개가 차례로 지나가서 70초가 걸린다." },
+  { label: "TP 8 · local NVMe", link: "worker마다 local 2 GB/s", segments: par(2), total: "17.5 / 2 = 8.75초", note: "rank별 파일이 각 local NVMe에 미리 놓여 있다고 가정하자. worker 8개가 17.5 GB씩 동시에 읽으면 하한은 8.75초다." },
+  { label: "TP 8 · 공유 NFS", link: "공유 link 1개 · 1 GB/s", segments: seq(1), total: "140 / 1 = 140초", note: "8개가 1 GB/s network file system 하나를 나눠 쓰면 조각은 다시 줄을 선다. 나눠 읽어도 140초를 정하는 것은 공유 link 하나다." },
+  { label: "분할 읽기 vs 전체 읽기", link: "worker 하나가 읽는 byte · 가정 비교", bytes: { sharded: SHARD_GB, full: TOTAL_GB }, total: "17.5 GB vs 140 GB", note: "rank별 파일만 읽는 경로와 매번 전체를 읽는 경로를 견준다. 이 차이를 정하는 것은 파일 확장자가 아니어서, safetensors 부분 접근이든 PyTorch mmap이든 loader가 어느 범위를 건드리는지 확인해야 한다." },
 ];
 
 const SHARD_COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#16a34a", "#ca8a04", "#ea580c", "#db2777", "#475569"];
@@ -49,9 +49,9 @@ export default function ShardLoadPathViz() {
   return (
     <VizFrame
       eyebrow="Weight loading"
-      title="조각을 나눠도 공유 link 하나를 지나면 다시 줄을 섭니다"
-      description="행 하나가 rank 하나입니다. 앞 세 장면은 읽기 시간(0~140초), 마지막 장면은 읽기량(0~140 GB)을 비교합니다."
-      note="70B FP16 = 140 GB와 대역폭은 가정입니다. 공유 link는 직렬 전송으로 단순화했으며, 동시에 대역폭을 나눠 써도 전체 byte의 하한은 같습니다."
+      title="조각을 나눠도 공유 link 하나를 지나면 다시 줄을 선다"
+      description="행 하나가 rank 하나다. 앞 세 장면은 읽기 시간(0~140초)을, 마지막 장면은 읽기량(0~140 GB)을 견준다."
+      note="70B FP16 = 140 GB와 대역폭은 가정이다. 공유 link는 직렬 전송으로 단순화했는데, 대역폭을 동시에 나눠 써도 전체 byte의 하한은 같다."
     >
       <div
         id={scenes.playbackId}

@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { KV_LAYER_OVERLAP_SHORT } from "./viz/layers.shorts";
+import { KV_CONNECTOR_SHORT } from "./viz/connector.shorts";
+import { KV_NIC_SHARE_SHORT } from "./viz/network.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -12,6 +14,7 @@ export default function Connectors() {
     <>
       <section id="connector" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 엔진과 저장소 사이의 연결부는 스케줄러와 워커가 일을 나눠 맡는다</h2>
+        <ShortExplainer spec={KV_CONNECTOR_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             엔진마다 KV를 놓는 모양이 다르고 저장소도 CPU 메모리, 디스크, 원격으로 제각각이라, 둘을 직접 이으면 조합마다 코드를 새로 써야 한다. 그래서 엔진 쪽에 연결부 한 겹을 두고 그 뒤의 저장소를 갈아 끼운다.
@@ -78,6 +81,7 @@ export default function Connectors() {
 
       <section id="network" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">8. 노드 밖으로 나가는 순간 사본은 망 위의 한 줄이 된다</h2>
+        <ShortExplainer spec={KV_NIC_SHARE_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             다른 서버의 사본을 쓰면 대역폭은 선로 속도가 아니라 그 서버의 NIC를 몇 개 요청이 나눠 쓰느냐로 정해진다. 100 Gbps NIC의 실효 10 GB/s를 요청 네 개가 한꺼번에 가져가면 요청마다 2.5 GB/s이고, 이는 3.3 GB/s 기준선 아래다.

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { KV_TIER_LIMITS_SHORT } from "./viz/limits.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -27,6 +29,7 @@ export default function Limits() {
     <>
       <section id="limits" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 한계: 접두가 정확히 같아야 하고, 내리는 쪽의 복사도 선로를 쓴다</h2>
+        <ShortExplainer spec={KV_TIER_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             내려 둔 사본은 앞부분이 한 token도 다르지 않을 때만 쓸 수 있다. LMCache 저자들이 문맥을 잘라 내는 흔한 처리가 접두 적중률을 대략 절반으로 줄인다고 보고한 만큼, 계층을 늘리기에 앞서 앞부분을 안정적으로 유지하는 것이 먼저다.

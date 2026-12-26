@@ -44,7 +44,7 @@ const SCENES: readonly Scene[] = [
     aGhost: null,
     event: false,
     bLater: false,
-    note: "CPU는 24 μs에 세 번째 회의 제출을 마치고 다음 코드로 갑니다. A의 마지막 계산은 26 μs, 독립 실행열 B의 작업은 50 μs에 끝납니다.",
+    note: "CPU는 24 μs에 세 번째 회의 제출을 마치고 다음 코드로 간다. A의 마지막 계산은 26 μs, 독립 실행열 B의 작업은 50 μs에 끝난다.",
   },
   {
     label: "A만 기다림 · .item()",
@@ -54,7 +54,7 @@ const SCENES: readonly Scene[] = [
     aGhost: null,
     event: false,
     bLater: false,
-    note: "값을 읽는 호출은 그 값을 만든 실행열 A의 앞선 작업만 기다립니다. CPU의 빗금은 26 μs에서 풀리고 B는 상관하지 않습니다.",
+    note: "값을 읽는 호출은 그 값을 만든 실행열 A의 앞선 작업만 기다린다. CPU의 빗금은 26 μs에서 풀리고 B는 상관없다.",
   },
   {
     label: "장치 전체 · synchronize()",
@@ -64,7 +64,7 @@ const SCENES: readonly Scene[] = [
     aGhost: null,
     event: false,
     bLater: false,
-    note: "장치의 모든 실행열을 기다리면 A와 관계없는 B 때문에 CPU가 50 μs까지 멈춥니다. A만 기다릴 때보다 24 μs를 더 기다립니다.",
+    note: "장치의 모든 실행열을 기다리면 A와 상관없는 B 때문에 CPU가 50 μs까지 멈춘다. A만 기다릴 때보다 24 μs를 더 기다린다.",
   },
   {
     label: "GPU끼리 · A.wait_stream(B)",
@@ -74,7 +74,7 @@ const SCENES: readonly Scene[] = [
     aGhost: 27,
     event: true,
     bLater: false,
-    note: "wait_stream은 B에 완료 표시(event)를 남기고 A의 다음 작업이 그 표시를 기다리게 합니다. A의 다음 작업은 27 μs가 아니라 50 μs에 시작하지만 CPU에는 빗금이 없습니다.",
+    note: "wait_stream은 B에 완료 표시(event)를 남기고 A의 다음 작업이 그 표시를 기다리게 한다. A의 다음 작업은 27 μs가 아니라 50 μs에 시작하지만 CPU에는 빗금이 없다.",
   },
   {
     label: "호출 뒤 B에 넣은 일",
@@ -84,7 +84,7 @@ const SCENES: readonly Scene[] = [
     aGhost: null,
     event: true,
     bLater: true,
-    note: "표시는 호출한 순간까지 B에 쌓인 작업에만 찍힙니다. 그 뒤 B에 추가한 50–56 μs 작업은 A가 기다리지 않으므로 둘 사이에 화살표가 없습니다.",
+    note: "표시는 호출한 순간까지 B에 쌓인 작업에만 찍힌다. 그 뒤 B에 더한 50–56 μs 작업은 A가 기다리지 않으므로 둘 사이에 화살표가 없다.",
   },
 ];
 
@@ -110,9 +110,9 @@ export default function SyncScopeStreamsViz() {
   return (
     <VizFrame
       eyebrow="Wait scope"
-      title="누가 무엇을 기다리는지에 따라 멈추는 줄이 달라집니다"
-      description="세 줄이 같은 0–58 μs 시간축입니다. 파란 칸은 실행열 A의 계산, 회색 칸은 독립 실행열 B의 작업, CPU 줄의 주황 점선 칸은 CPU가 멈춰 기다리는 구간입니다."
-      note="A의 계산 시각과 B가 50 μs에 끝난다는 값은 본문 사례입니다. B 작업이 20 μs에 시작하는 것과 50–56 μs의 추가 작업은 그림을 위한 가정이며 호출 자체의 비용은 무시했습니다."
+      title="누가 무엇을 기다리느냐에 따라 멈추는 줄이 다르다"
+      description="세 줄이 같은 0–58 μs 시간축이다. 파란 칸은 실행열 A의 계산, 회색 칸은 독립 실행열 B의 작업, CPU 줄의 주황 점선 칸은 CPU가 멈춰 기다리는 구간이다."
+      note="A의 계산 시각과 B가 50 μs에 끝난다는 값은 본문 사례다. B 작업이 20 μs에 시작하는 것과 50–56 μs의 추가 작업은 그림을 위한 가정이며 호출 자체의 비용은 무시했다."
     >
       <div
         id={scenes.playbackId}

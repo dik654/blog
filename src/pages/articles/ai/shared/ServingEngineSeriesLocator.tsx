@@ -4,49 +4,49 @@ const STEPS = [
   {
     id: "lifecycle",
     label: "요청",
-    detail: "문장을 받아 실행 상태로 만들고 출력 조각을 돌려줍니다.",
+    detail: "문장을 받아 실행 상태로 만들고 출력 조각을 돌려준다.",
     href: "/cs/ai/vllm-serving",
   },
   {
     id: "latency",
     label: "측정",
-    detail: "첫 출력과 이후 간격을 분리해 서비스 약속과 비교합니다.",
+    detail: "첫 출력과 이후 간격을 분리해 서비스 약속과 비교한다.",
     href: "/cs/ai/serving-latency-metrics-and-slo",
   },
   {
     id: "scheduler",
     label: "선택",
-    detail: "이번 실행에 넣을 요청과 처리량을 예산 안에서 고릅니다.",
+    detail: "이번 실행에 넣을 요청과 처리량을 예산 안에서 고른다.",
     href: "/cs/ai/vllm-scheduler",
   },
   {
     id: "batching",
     label: "묶음",
-    detail: "실행이 끝날 때마다 완료·진행·신규 요청을 다시 섞습니다.",
+    detail: "실행이 끝날 때마다 완료·진행·신규 요청을 다시 섞는다.",
     href: "/cs/ai/continuous-batching-step-anatomy",
   },
   {
     id: "phases",
     label: "단계",
-    detail: "입력을 읽는 일과 답을 이어 쓰는 일이 서로 간섭합니다.",
+    detail: "입력을 읽는 일과 답을 이어 쓰는 일이 서로 간섭한다.",
     href: "/cs/ai/prefill-decode-phase-dynamics",
   },
   {
     id: "allocation",
     label: "기록",
-    detail: "길이가 다른 KV 기록을 고정 크기 block으로 배정합니다.",
+    detail: "길이가 다른 KV 기록을 고정 크기 block으로 배정한다.",
     href: "/cs/ai/vllm-paged-attention",
   },
   {
     id: "admission",
     label: "수용",
-    detail: "공간이 모자라면 새 요청을 기다리게 하거나 기존 요청을 뺍니다.",
+    detail: "공간이 모자라면 새 요청을 기다리게 하거나 기존 요청을 뺀다.",
     href: "/cs/ai/serving-memory-admission-and-preemption",
   },
   {
     id: "reuse",
     label: "재사용",
-    detail: "앞부분이 같은 요청은 이미 계산한 KV block을 함께 씁니다.",
+    detail: "앞부분이 같은 요청은 이미 계산한 KV block을 함께 쓴다.",
     href: "/cs/ai/prefix-caching-radix-attention",
   },
 ] as const;
@@ -55,21 +55,21 @@ type ServingEngineStep = (typeof STEPS)[number]["id"];
 
 const FINDINGS: Record<ServingEngineStep, string> = {
   lifecycle:
-    "추론 엔진은 한 요청을 끝까지 붙들지 않습니다. 매 실행 경계에서 진행 상태와 예산을 확인하고 다음 묶음을 다시 만듭니다.",
+    "추론 엔진은 한 요청을 끝까지 붙들지 않는다. 매 실행 경계에서 진행 상태와 예산을 확인하고 다음 묶음을 다시 만든다.",
   latency:
-    "첫 출력까지의 기다림과 출력 사이의 멈춤은 원인이 다릅니다. 같은 요청의 시각을 남기고 TTFT·ITL·E2E를 따로 계산해야 합니다.",
+    "첫 출력까지의 기다림과 출력 사이의 멈춤은 원인이 다르다. 그래서 같은 요청의 시각을 남기고 TTFT·ITL·E2E를 따로 계산해야 한다.",
   scheduler:
-    "Scheduler는 순서만 정하지 않습니다. 남은 token 수, 요청 수, KV 공간을 함께 확인해 이번 실행의 실제 배정량을 만듭니다.",
+    "Scheduler는 순서만 정하는 것이 아니다. 남은 token 수, 요청 수, KV 공간을 함께 확인해 이번 실행의 실제 배정량을 만든다.",
   batching:
-    "Continuous batching은 실행 한 번이 끝날 때마다 완료한 자리를 비우고, 진행 중인 요청과 새 요청으로 다음 실행 묶음을 다시 구성합니다.",
+    "Continuous batching은 실행 한 번이 끝날 때마다 완료한 자리를 비우고, 진행 중인 요청과 새 요청으로 다음 실행 묶음을 다시 구성한다.",
   phases:
-    "Prefill은 많은 위치를 한꺼번에 읽고 decode는 요청마다 다음 위치를 이어 씁니다. 두 일을 같은 실행에 넣는 크기가 지연과 처리량을 바꿉니다.",
+    "Prefill은 많은 위치를 한꺼번에 읽고 decode는 요청마다 다음 위치를 이어 쓴다. 두 일을 같은 실행에 넣는 크기에 따라 지연과 처리량이 바뀐다.",
   allocation:
-    "PagedAttention은 KV의 의미가 아니라 배치 방식을 바꿉니다. 요청의 논리 위치를 고정 크기 물리 block 표에 연결합니다.",
+    "PagedAttention이 바꾸는 것은 KV의 의미가 아니라 배치 방식이다. 요청의 논리 위치를 고정 크기 물리 block 표에 연결한다.",
   admission:
-    "계산 예산이 남아도 KV 공간이 없으면 요청을 실행할 수 없습니다. 수용·선점·재계산은 메모리 상태 전이로 판단합니다.",
+    "계산 예산이 남아도 KV 공간이 없으면 요청을 실행할 수 없다. 수용·선점·재계산은 메모리 상태 전이로 판단한다.",
   reuse:
-    "Prefix cache는 모든 과거 계산을 공유하지 않습니다. 모델·토큰·위치 조건이 같은 완성된 앞부분 block만 찾아 다시 씁니다.",
+    "Prefix cache가 모든 과거 계산을 공유하는 것은 아니다. 모델·토큰·위치 조건이 같은 완성된 앞부분 block만 찾아 다시 쓴다.",
 };
 
 export function ServingEngineSeriesLocator({
@@ -128,7 +128,7 @@ export function ServingEngineSeriesLocator({
         </div>
         <div className="border-l-2 border-primary/40 pl-3 text-[11px] leading-5 text-muted-foreground">
           <strong className="block text-foreground">한 요청, 여덟 번의 판단</strong>
-          API가 한 번 호출되어도 측정·실행 선택·KV 배정·재사용은 서로 다른 상태를 보고 결정합니다.
+          API는 한 번 호출되어도 측정·실행 선택·KV 배정·재사용은 서로 다른 상태를 보고 결정한다.
         </div>
       </div>
     </aside>

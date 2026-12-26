@@ -22,12 +22,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "번갈아 · X1", order: ALT, executed: 1, note: "처음에는 cache가 비어 있어 X1의 8자리를 모두 계산합니다. 실행 뒤 cache에는 X의 앞 6자리와 X1의 끝 2자리가 남습니다." },
-  { label: "번갈아 · Y1", order: ALT, executed: 2, note: "Y1은 Y 계열의 앞 6자리를 써서 X와 겹치는 자리가 없습니다. hit 0이고, 8자리 공간이 Y로 바뀌며 X의 기록이 밀려납니다." },
-  { label: "번갈아 · 6개 끝", order: ALT, executed: 6, note: "X2가 올 때는 Y가, Y2가 올 때는 X가 남아 있습니다. 매번 앞 계열을 밀어내므로 48자리 중 hit은 0입니다." },
-  { label: "묶음 · X1", order: GROUPED, executed: 1, note: "같은 6개 요청을 X끼리 먼저 실행합니다. X1은 처음이라 여전히 hit 0이고 X의 앞 6자리를 cache에 등록합니다." },
-  { label: "묶음 · X2·X3", order: GROUPED, executed: 3, note: "X2와 X3은 cache에 남은 X의 앞 6자리를 그대로 읽습니다. 각각 6자리가 hit이고 끝 2자리만 새로 계산해 교체합니다." },
-  { label: "묶음 · Y 계열", order: GROUPED, executed: 6, note: "Y1에서 cache를 Y로 바꾸고, Y2·Y3이 다시 6자리씩 재사용합니다. hit 6 × 4 = 24, 24/48 = 50%입니다." },
+  { label: "번갈아 · X1", order: ALT, executed: 1, note: "처음에는 cache가 비어 있어 X1의 8자리를 모두 계산한다. 실행 뒤 cache에는 X의 앞 6자리와 X1의 끝 2자리가 남는다." },
+  { label: "번갈아 · Y1", order: ALT, executed: 2, note: "Y1은 Y 계열의 앞 6자리를 쓰므로 X와 겹치는 자리가 없다. hit은 0이고 8자리 공간이 Y로 바뀌며 X의 기록이 밀려난다." },
+  { label: "번갈아 · 6개 끝", order: ALT, executed: 6, note: "X2가 올 때는 Y가, Y2가 올 때는 X가 남아 있다. 매번 앞 계열을 밀어내므로 48자리 중 hit은 0이다." },
+  { label: "묶음 · X1", order: GROUPED, executed: 1, note: "같은 6개 요청을 X끼리 먼저 실행한다. X1은 처음이라 여전히 hit 0이지만 X의 앞 6자리가 cache에 등록된다." },
+  { label: "묶음 · X2·X3", order: GROUPED, executed: 3, note: "X2와 X3은 cache에 남은 X의 앞 6자리를 그대로 읽는다. 각각 6자리가 hit이고 끝 2자리만 새로 계산해 바꿔 넣는다." },
+  { label: "묶음 · Y 계열", order: GROUPED, executed: 6, note: "Y1에서 cache를 Y로 바꾸고 Y2·Y3이 다시 6자리씩 재사용한다. hit 6 × 4 = 24이므로 24/48 = 50%다." },
 ];
 
 const series = (r: Req) => r[0] as "X" | "Y";
@@ -54,9 +54,9 @@ export default function CacheAwareOrderViz() {
   return (
     <VizFrame
       eyebrow="Cache-aware order"
-      title="같은 요청 6개도 실행 순서가 hit을 0과 24로 가릅니다"
-      description="위는 실행 순서, 가운데는 8자리 cache에 지금 남은 기록, 아래는 요청 6개 × 8자리 = 48칸입니다. 초록 칸이 cache에서 읽은 hit입니다."
-      note="15절의 별도 사례입니다. 공간은 한 요청의 8자리만 담고 한 번에 하나씩 처리하며 생성 기록은 세지 않는다고 가정합니다."
+      title="같은 요청 6개도 실행 순서가 hit을 0과 24로 가른다"
+      description="위는 실행 순서, 가운데는 8자리 cache에 지금 남은 기록, 아래는 요청 6개 × 8자리 = 48칸이다. 초록 칸이 cache에서 읽은 hit이다."
+      note="15절의 별도 사례다. 공간은 한 요청의 8자리만 담고 한 번에 하나씩 처리하며 생성 기록은 세지 않는다고 가정한다."
     >
       <div
         id={scenes.playbackId}

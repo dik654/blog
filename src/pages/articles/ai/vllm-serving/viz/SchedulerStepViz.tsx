@@ -13,25 +13,25 @@ const SCENES = [
     label: "남은 양 구하기",
     summary: "6 + 0 − 4 = 2",
     lines: "516–519행",
-    note: "A의 num_tokens_with_spec은 6, num_output_placeholders는 0, num_computed_tokens는 4입니다. 아직 계산하지 않은 token은 2입니다. (가정)",
+    note: "A의 num_tokens_with_spec은 6, num_output_placeholders는 0, num_computed_tokens는 4다. 그러니 아직 계산하지 않은 token은 2다. (가정)",
   },
   {
     label: "예산으로 자르기",
     summary: "min(2, 4) = 2",
     lines: "523행",
-    note: "남은 양 2와 남은 token_budget 4 가운데 작은 값을 고릅니다. A에는 2를 배정합니다. 원문에는 이 밖에도 추가 조건이 있습니다.",
+    note: "남은 양 2와 남은 token_budget 4 가운데 작은 값을 골라 A에 2를 배정한다. 원문에는 이 밖에도 추가 조건이 있다.",
   },
   {
     label: "KV 확보 뒤 차감",
     summary: "budget 4 − 2 = 2",
     lines: "578–586 · 637행",
-    note: "allocate_slots가 KV 블록을 확보하는 등 추가 조건이 모두 통과한다면 637행에서 예산이 2로 줄고, B에 남은 2를 쓸 수 있습니다. (가정)",
+    note: "allocate_slots가 KV 블록을 확보하는 등 추가 조건을 모두 통과하면 637행에서 예산이 2로 줄고, B에 남은 2를 쓸 수 있다. (가정)",
   },
   {
     label: "KV 확보 실패",
     summary: "정책에 따라 빼고 재시도",
     lines: "590행~",
-    note: "(가정을 바꿈) allocate_slots가 실패하면 우선순위 정책은 priority와 도착 시각으로, 다른 정책은 running의 뒤에서 뺄 요청을 고른 뒤 재시도합니다. 항상 마지막 요청만 빼는 것은 아닙니다.",
+    note: "(가정을 바꿈) allocate_slots가 실패하면 우선순위 정책은 priority와 도착 시각으로, 다른 정책은 running의 뒤에서 뺄 요청을 고른 다음 다시 시도한다. 항상 마지막 요청만 빼는 것은 아니다.",
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function SchedulerStepViz() {
   return (
     <SceneShell
       eyebrow="scheduler.py 한 번의 판단"
-      title="A의 남은 2를 고르고, KV를 확보해야 예산이 줄어듭니다"
-      description="7절 두 번째 실행의 A를 고정 commit의 scheduler.py로 따라갑니다. 네모 4칸은 이번 실행의 token_budget 4입니다. KV는 이미 처리한 token의 key·value 기록이며, allocate_slots가 그 기록을 둘 블록을 확보합니다."
+      title="A의 남은 2를 고르고, KV를 확보해야 예산이 줄어든다"
+      description="7절 두 번째 실행의 A를 고정 commit의 scheduler.py로 따라간다. 네모 4칸은 이번 실행의 token_budget 4다. KV는 이미 처리한 token의 key·value 기록이고, allocate_slots가 그 기록을 둘 블록을 확보한다."
       ariaLabel="A의 남은 token 계산, 예산 min, KV 확보 뒤 예산 차감, 확보 실패 시 정책별 preemption 분기"
       scenes={SCENES}
       render={(active) => {

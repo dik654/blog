@@ -23,10 +23,10 @@ const largeTok = (LARGE.hit * HIT_REQ) / (LARGE.len * REQUESTS);
 const reqRate = HIT_REQ / REQUESTS;
 
 const SCENES = [
-  { label: "공유 없음", summary: `63개 × 10 = ${NO_SHARE}개`, note: "길이 1,000은 16칸 block 62개(992 token)와 8-token tail 하나, 합쳐 63개입니다. 요청 10개가 각자 따로 담으면 630개가 필요합니다." },
-  { label: "앞 62개 공유", summary: `62 + 10 = ${SHARED}개`, note: "앞 62개를 한 벌만 두고 tail만 요청마다 가지면 72개입니다. 모든 hit가 유효한 뒤 함께 실행된다는 전제이며, 처음부터 동시에 들어와 계산이 끝나지 않은 경우까지 이 수치를 보장하지는 않습니다." },
-  { label: "35-token 조회 10개", summary: `token ${pct(smallTok, 2)}% · request ${pct(reqRate, 0)}%`, note: "9개가 32 token씩 hit하면 hit 288개를 조회 350개로 나눠 약 82.29%입니다. 한 번이라도 hit한 요청은 9/10 = 90%입니다. 막대 길이로 세는 값과 요청 수로 세는 값이 다릅니다." },
-  { label: "1,200-token 조회 10개", summary: `token ${pct(largeTok, 1)}% · request ${pct(reqRate, 0)}%`, note: "9개가 992 token씩 hit하면 8,928/12,000 = 74.4%입니다. 요청 비율 90%와 15.6%p, 상대적으로 약 21.0% 차이가 납니다. 어느 쪽도 prefill 시간이 그만큼 줄었다는 뜻은 아닙니다." },
+  { label: "공유 없음", summary: `63개 × 10 = ${NO_SHARE}개`, note: "길이 1,000은 16칸 block 62개(992 token)와 8-token tail 하나를 합쳐 63개다. 요청 10개가 각자 따로 담으면 630개가 필요하다." },
+  { label: "앞 62개 공유", summary: `62 + 10 = ${SHARED}개`, note: "앞 62개를 한 벌만 두고 tail만 요청마다 가지면 72개다. 모든 hit가 유효한 뒤 함께 실행한다는 전제라서, 처음부터 동시에 들어와 계산이 끝나지 않은 경우까지 이 수치가 보장되지는 않는다." },
+  { label: "35-token 조회 10개", summary: `token ${pct(smallTok, 2)}% · request ${pct(reqRate, 0)}%`, note: "9개가 32 token씩 hit하면 hit 288개를 조회 350개로 나눠 약 82.29%다. 한 번이라도 hit한 요청은 9/10 = 90%다. 막대 길이로 세는 값과 요청 수로 세는 값이 다르다." },
+  { label: "1,200-token 조회 10개", summary: `token ${pct(largeTok, 1)}% · request ${pct(reqRate, 0)}%`, note: "9개가 992 token씩 hit하면 8,928/12,000 = 74.4%다. 요청 비율 90%와는 15.6%p, 상대적으로 약 21.0% 차이다. 어느 쪽도 prefill 시간이 그만큼 줄었다는 뜻은 아니다." },
 ] as const;
 
 const W = 360;
@@ -92,9 +92,9 @@ export default function PrefixReuseCountViz() {
   return (
     <PagedSceneShell
       eyebrow="공유 공간과 hit 비율"
-      title="같은 재사용을 block 수, token 비율, 요청 비율로 세면 다른 숫자가 나옵니다"
-      description="모두 14절의 가정 사례입니다. 파란색은 재사용한 부분, 주황색은 요청마다 따로 갖는 8-token tail block입니다. 어느 요청이 miss인지는 글에 없어 1번 줄에 두었습니다(가정)."
-      note="막대는 요청마다 자기 길이를 같은 폭으로 그린 비율입니다. 35-token과 1,200-token 막대의 실제 길이는 다릅니다."
+      title="같은 재사용도 block 수, token 비율, 요청 비율로 세면 숫자가 다르다"
+      description="모두 14절의 가정 사례다. 파란색은 재사용한 부분, 주황색은 요청마다 따로 갖는 8-token tail block이다. 어느 요청이 miss인지는 글에 없어 1번 줄에 두었다(가정)."
+      note="막대는 요청마다 자기 길이를 같은 폭으로 그린 비율이다. 35-token과 1,200-token 막대의 실제 길이는 다르다."
       ariaLabel="prefix 재사용의 block 수, token hit rate, request hit rate 비교"
       scenes={SCENES}
       render={(active) => {

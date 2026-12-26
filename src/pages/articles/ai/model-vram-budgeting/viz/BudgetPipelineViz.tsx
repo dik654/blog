@@ -4,32 +4,32 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = [
   {
     label: "01 · 원소 수",
-    title: "Parameter headline을 tensor 원소 수로 읽기",
-    detail: "27B는 저장 폭이 아니라 학습된 scalar 원소가 약 270억 개라는 뜻입니다.",
+    title: "parameter headline을 tensor 원소 수로 읽기",
+    detail: "27B는 저장 폭이 아니라 학습된 scalar 원소가 약 270억 개라는 뜻이다.",
     input: "27.781B parameters",
     output: "아직 VRAM 값 아님",
     color: "border-slate-400/50 bg-slate-500/10",
   },
   {
     label: "02 · dtype 장부",
-    title: "Tensor마다 실제 byte 폭 적용",
-    detail: "BF16·FP8·INT4 payload와 scale·zero-point 같은 보조 tensor를 분리해 더합니다.",
+    title: "tensor마다 실제 byte 폭 적용",
+    detail: "BF16·FP8·INT4 payload와 scale·zero-point 같은 보조 tensor를 따로 더한다.",
     input: "FP8 원소 × 1 B\nBF16 원소 × 2 B",
     output: "weight floor",
     color: "border-violet-500/40 bg-violet-500/10",
   },
   {
     label: "03 · request state",
-    title: "길이에 비례하는 것과 request당 고정인 것 분리",
-    detail: "Attention KV는 token 수에 따라 자라고 recurrent state는 active request 수에 따라 늘어납니다.",
+    title: "길이에 비례하는 것과 request당 고정인 것 나누기",
+    detail: "attention KV는 token 수를 따라 자라고 recurrent state는 active request 수를 따라 는다.",
     input: "KV(T)\n+ recurrent state",
     output: "known floor",
     color: "border-amber-500/40 bg-amber-500/10",
   },
   {
     label: "04 · 실측 판정",
-    title: "Workspace와 allocator를 넣은 peak로 승인",
-    detail: "CUDA graph·temporary·activation·fragmentation까지 포함한 startup peak를 device capacity와 비교합니다.",
+    title: "workspace와 allocator까지 넣은 peak로 승인",
+    detail: "CUDA graph·temporary·activation·fragmentation까지 담은 startup peak를 device capacity와 견준다.",
     input: "known floor\n+ measured overhead",
     output: "admit / reject",
     color: "border-emerald-500/40 bg-emerald-500/10",
@@ -64,9 +64,9 @@ export default function BudgetPipelineViz() {
   return (
     <VizFrame
       eyebrow="VRAM 계산 흐름"
-      title="모델 이름에서 OOM 판정까지 네 장면으로 내려갑니다"
-      description="각 장면은 앞 장면의 output을 다음 장면의 input으로 넘깁니다. 좌우 화살표로 직접 이동하고 Space로 자동 재생을 멈추거나 다시 시작할 수 있습니다."
-      note="Parameter headline 하나로 결론내리지 않습니다. Shape로 계산한 known floor와 runtime이 실제 예약한 peak를 마지막까지 분리합니다."
+      title="모델 이름에서 OOM 판정까지 네 장면으로 내려간다"
+      description="앞 장면의 output이 다음 장면의 input이 된다. 좌우 화살표로 직접 옮겨 가고 Space로 자동 재생을 멈추거나 다시 시작한다."
+      note="parameter headline 하나로 결론짓지 않는다. shape로 계산한 known floor와 runtime이 실제로 예약한 peak는 끝까지 나눠 둔다."
     >
       <div
         tabIndex={0}
@@ -113,7 +113,7 @@ export default function BudgetPipelineViz() {
             <div className="max-w-2xl">
               <p className="text-xs font-black text-primary">{scene.label}</p>
               <h4 className="mt-2 text-lg font-black">{scene.title}</h4>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 min-h-[4.5rem] text-sm leading-6 text-muted-foreground sm:min-h-[3rem]">
                 {scene.detail}
               </p>
             </div>

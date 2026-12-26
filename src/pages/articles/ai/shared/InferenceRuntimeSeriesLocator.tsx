@@ -4,25 +4,25 @@ const CORE_STEPS = [
   {
     id: "budget",
     label: "예산",
-    detail: "가중치·KV·작업 공간이 GPU 메모리 안에 들어가는지 byte 단위로 셉니다.",
+    detail: "가중치·KV·작업 공간이 GPU 메모리 안에 들어가는지 byte 단위로 센다.",
     href: "/cs/ai/model-vram-budgeting",
   },
   {
     id: "startup",
     label: "기동",
-    detail: "프로세스를 나누고 가중치 적재·profile·warmup을 거쳐 요청 가능한 상태를 만듭니다.",
+    detail: "프로세스를 나누고 가중치 적재·profile·warmup을 거쳐 요청 가능한 상태를 만든다.",
     href: "/cs/ai/inference-runtime-anatomy",
   },
   {
     id: "capacity",
     label: "수용",
-    detail: "확정된 KV 공간을 요청 길이와 지연 조건을 만족하는 동시 요청 수로 바꿉니다.",
+    detail: "확정된 KV 공간을 요청 길이와 지연 조건을 만족하는 동시 요청 수로 바꾼다.",
     href: "/cs/ai/llm-serving-capacity",
   },
   {
     id: "multimodal",
     label: "확장",
-    detail: "사진이 encoder 계산·문장 자리·KV·cache key를 어떻게 더하는지 추적합니다.",
+    detail: "사진이 encoder 계산·문장 자리·KV·cache key를 어떻게 더하는지 추적한다.",
     href: "/cs/ai/multimodal-serving-pipeline",
   },
 ] as const;
@@ -31,13 +31,13 @@ const IMPLEMENTATIONS = [
   {
     id: "sglang",
     label: "SGLang",
-    detail: "token 단위 KV 칸, 수용 비율, retract, CPU–GPU 겹침을 고정 소스에서 확인합니다.",
+    detail: "token 단위 KV 칸, 수용 비율, retract, CPU–GPU 겹침을 고정 소스에서 확인한다.",
     href: "/cs/ai/sglang-runtime-anatomy",
   },
   {
     id: "local",
     label: "llama.cpp",
-    detail: "한 기기의 KV cell, 블록 양자화, CPU·GPU 층 배치를 고정 소스에서 확인합니다.",
+    detail: "한 기기의 KV cell, 블록 양자화, CPU·GPU 층 배치를 고정 소스에서 확인한다.",
     href: "/cs/ai/llama-cpp-local-inference",
   },
 ] as const;
@@ -47,17 +47,17 @@ type InferenceRuntimeStep = (typeof ALL_STEPS)[number]["id"];
 
 const FINDINGS: Record<InferenceRuntimeStep, string> = {
   budget:
-    "모델 이름이나 parameter 수만으로 적재 여부를 판정할 수 없습니다. 가중치, 요청별 상태, 실행 중 임시 공간과 안전 여유를 같은 byte 장부에 올려야 합니다.",
+    "모델 이름이나 parameter 수만으로는 적재 여부를 판정할 수 없다. 가중치, 요청별 상태, 실행 중 임시 공간과 안전 여유를 같은 byte 장부에 올려야 한다.",
   startup:
-    "Replica는 프로세스가 떴다고 준비된 것이 아닙니다. shard 적재, peak 측정, KV pool 확정, graph·kernel warmup을 마쳐야 요청을 받을 수 있습니다.",
+    "프로세스가 떴다고 replica가 준비된 것은 아니다. shard 적재, peak 측정, KV pool 확정, graph·kernel warmup을 마쳐야 요청을 받을 수 있다.",
   capacity:
-    "KV token 수를 사용자 수로 바로 읽을 수 없습니다. 요청 길이 분포, block rounding, preemption과 지연 목표를 적용해야 실제 admission 상한이 됩니다.",
+    "KV token 수를 곧바로 사용자 수로 읽을 수는 없다. 요청 길이 분포, block rounding, preemption과 지연 목표를 적용해야 실제 admission 상한이 된다.",
   multimodal:
-    "사진은 별도 부속물이 아닙니다. encoder 계산을 거친 뒤 문장 자리를 차지하고 KV와 cache key, scheduling 예산까지 바꿉니다.",
+    "사진은 별도 부속물이 아니다. encoder 계산을 거친 뒤 문장 자리를 차지하고 KV와 cache key, scheduling 예산까지 바꾼다.",
   sglang:
-    "SGLang은 실행 중 요청의 미래 출력을 비율로 예약하고, 예상이 빗나가면 retract하며, CPU 준비와 GPU 실행을 겹칩니다.",
+    "SGLang은 실행 중 요청의 미래 출력을 비율로 예약하고, 예상이 빗나가면 retract하며, CPU 준비와 GPU 실행을 겹친다.",
   local:
-    "llama.cpp는 여러 요청의 KV를 하나의 cell 배열과 sequence bit로 구분하고, 양자화와 layer offload로 한 기기의 메모리 경계를 맞춥니다.",
+    "llama.cpp는 여러 요청의 KV를 하나의 cell 배열과 sequence bit로 구분하고, 양자화와 layer offload로 한 기기의 메모리 경계를 맞춘다.",
 };
 
 const NEXT: Record<InferenceRuntimeStep, InferenceRuntimeStep | null> = {
@@ -158,8 +158,8 @@ export function InferenceRuntimeSeriesLocator({
           <p className="mt-1 break-keep text-sm font-bold leading-6">{FINDINGS[current]}</p>
         </div>
         <div className="border-l-2 border-primary/40 pl-3 text-[11px] leading-5 text-muted-foreground">
-          <strong className="block text-foreground">순서와 구현을 분리해 읽습니다</strong>
-          위 네 단계는 공통 원리입니다. 아래 두 글은 그 다음 단계가 아니라 같은 원리를 서로 다른 구현에서 확인하는 참고 경로입니다.
+          <strong className="block text-foreground">순서와 구현은 분리해 읽는다</strong>
+          위 네 단계가 공통 원리다. 아래 두 글은 그다음 단계가 아니고, 같은 원리를 서로 다른 구현에서 확인하는 참고 경로다.
         </div>
       </div>
     </aside>

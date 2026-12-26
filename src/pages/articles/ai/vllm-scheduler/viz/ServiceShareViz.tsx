@@ -10,9 +10,9 @@ const SMALL = 200 * 100;
 const BIG_SHARE = (BIG / (BIG + SMALL)) * 100;
 
 const SCENES = [
-  { label: "요청 수", summary: "X 2개 : Y 1개", note: "R1·R2는 사용자 X, P는 사용자 Y의 요청입니다. 요청 개수만 세면 X가 두 배를 받는 것처럼 보입니다. (가정)" },
-  { label: "서비스 단위", summary: "X 4 : Y 3", note: "입력 token 비용을 1, 출력 token 비용을 2로 정하면 한 실행에서 X는 출력 2개로 4, Y는 입력 3개로 3을 받습니다. 개수 비 2:1과 서비스 비 4:3은 다릅니다. (가정)" },
-  { label: "같은 100개, 다른 몫", summary: `token 비중 ≈${BIG_SHARE.toFixed(1)}%`, note: "4,000 token 요청 100개와 200 token 요청 100개는 개수가 같아도 token은 400,000 대 20,000입니다. 이 95.2%는 token 비중이며 GPU 시간도 95.2%라고 단정할 수 없습니다. (가정)" },
+  { label: "요청 수", summary: "X 2개 : Y 1개", note: "R1·R2는 사용자 X, P는 사용자 Y의 요청이다. 요청 개수만 세면 X가 두 배를 받는 것처럼 보인다. (가정)" },
+  { label: "서비스 단위", summary: "X 4 : Y 3", note: "입력 token 비용을 1, 출력 token 비용을 2로 두면 한 실행에서 X는 출력 2개로 4, Y는 입력 3개로 3을 받는다. 개수 비는 2:1인데 서비스 비는 4:3이다. (가정)" },
+  { label: "같은 100개, 다른 몫", summary: `token 비중 ≈${BIG_SHARE.toFixed(1)}%`, note: "4,000 token 요청 100개와 200 token 요청 100개는 개수가 같지만 token은 400,000 대 20,000이다. 95.2%는 token 비중일 뿐이라 GPU 시간도 95.2%라고 단정할 수는 없다. (가정)" },
 ] as const;
 
 function Bar({ label, parts }: { label: string; parts: readonly { value: number; total: number; color: string; text: string }[] }) {
@@ -41,8 +41,8 @@ export default function ServiceShareViz() {
   return (
     <SceneShell
       eyebrow="공정성의 분모"
-      title="무엇을 세느냐에 따라 같은 실행의 몫이 달라집니다"
-      description="막대 하나가 전체 100%입니다. 파란색은 큰 쪽(X 또는 긴 요청), 주황색은 작은 쪽입니다. 비용 1·2와 요청 길이는 본문의 가정입니다."
+      title="같은 실행도 무엇을 세느냐에 따라 몫이 다르다"
+      description="막대 하나가 전체 100%다. 파란색은 큰 쪽(X 또는 긴 요청), 주황색은 작은 쪽이며 비용 1·2와 요청 길이는 본문의 가정이다."
       ariaLabel="요청 수, 서비스 단위, token 수로 나눈 몫 비교"
       scenes={SCENES}
       render={(active) => (

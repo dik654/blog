@@ -28,7 +28,7 @@ export default function ParallelLayoutViz() {
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">PARALLEL AXES</p>
         <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
-          무엇을 나누는지에 따라 늘어나는 capacity와 새 병목이 달라집니다
+          무엇을 나누느냐가 늘어나는 capacity와 새 병목을 정한다
         </h3>
       </figcaption>
       <div className="grid gap-4 p-5 sm:p-7 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">

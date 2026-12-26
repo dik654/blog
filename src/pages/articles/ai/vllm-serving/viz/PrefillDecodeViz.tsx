@@ -20,7 +20,7 @@ export default function PrefillDecodeViz() {
     <figure data-viz="prefill-decode-phase" className="not-prose my-12 overflow-hidden rounded-xl border border-border/70 bg-card">
       <figcaption className="border-b bg-muted/20 px-5 py-5 sm:px-7">
         <p className="text-xs font-bold text-primary">TWO EXECUTION PHASES</p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">Prefill은 여러 prompt token을 채우고, decode는 저장한 state를 한 칸씩 늘립니다</h3>
+        <h3 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">Prefill은 prompt token 여럿을 채우고, decode는 저장한 state를 한 칸씩 늘린다</h3>
       </figcaption>
       <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-2">
         {PHASES.map((phase) => (

@@ -369,4 +369,52 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "lstm-timeseries": {
     scenes: [{ target: "overview" }, { target: "cell-architecture" }, { target: "training" }, { target: "applications" }],
   },
+  "inference-optimization-layers": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "layers" }, { target: "amdahl" }, { target: "interactions" }, { target: "overlap" }, { target: "work-and-cost" }, { target: "capacity" }, { target: "roi" }, { target: "source-amdahl" }, { target: "source-profile" }, { target: "source-config" }, { target: "source-metrics" }, { target: "source-cost" }, { target: "regression-gate" }, { target: "limits" }, { target: "decision" }, { target: "review" }],
+  },
+  "kv-cache-fundamentals": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-cache" }, { target: "why-cache" }, { target: "kv-shape" }, { target: "request-trace" }, { target: "attention-read" }, { target: "kv-shape-sharing" }, { target: "shape-layout" }, { target: "source-repeat-kv" }, { target: "source-cache-update" }, { target: "paper-mqa" }, { target: "paper-gqa" }, { target: "kv-shape-formula" }, { target: "model-configs" }, { target: "kv-shape-runtime" }, { target: "cache-representation-design" }, { target: "mla-vs-gqa" }, { target: "position-key" }, { target: "parallel-budget" }, { target: "capacity-bandwidth" }, { target: "boundary" }],
+  },
+  "llm-serving-capacity": {
+    scenes: [{ target: null }, { target: "overview" }, { target: "capacity" }],
+  },
+  "model-vram-budgeting": {
+    scenes: [{ target: "overview" }, { target: "weight-residency" }, { target: "quantization-vram-tradeoff" }, { target: "runtime-state" }, { target: "vram-budgeting-components" }, { target: "multi-gpu-vram-strategies" }, { target: "moe-serving-boundary" }, { target: "moe-vram-serving-tradeoff" }, { target: "admission-logs" }],
+  },
+  "serving-latency-metrics-and-slo": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-measurement" }, { target: "why-observations" }, { target: "latency-terms" }, { target: "metrics" }, { target: "throughput" }, { target: "distribution" }, { target: "source-client-events" }, { target: "paper-vllm-bench" }, { target: "slo" }, { target: "slo-procedure" }, { target: "boundary" }],
+  },
+  "vllm-serving": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-engine" }, { target: "why-engine" }, { target: "engine-loop" }, { target: "request-trace" }, { target: "scheduler-source" }, { target: "latency-accounting" }, { target: "serving-architecture" }, { target: "serving-limits" }],
+  },
+  "continuous-batching-step-anatomy": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-step" }, { target: "why-two-limits" }, { target: "step-unit" }, { target: "token-budget" }, { target: "batch-shape" }, { target: "source-running" }, { target: "source-admission" }, { target: "source-output" }, { target: "progress-and-result" }, { target: "sequence-accounting" }, { target: "paper-orca-iteration" }, { target: "paper-sarathi-serve" }, { target: "boundary" }],
+  },
+  "prefill-decode-phase-dynamics": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-step" }, { target: "why-two-resources" }, { target: "phase-terms" }, { target: "request-trace" }, { target: "mixed-model" }, { target: "arithmetic-intensity" }, { target: "bound-not-measurement" }, { target: "paper-roofline" }, { target: "source-progress" }, { target: "source-priority" }, { target: "source-admission" }, { target: "paper-sarathi" }, { target: "large-case" }, { target: "chunk-attention" }, { target: "chunk-size" }, { target: "long-context" }, { target: "prefix-rereads" }, { target: "paper-distserve" }, { target: "prefill-optimization" }, { target: "boundary" }],
+  },
+  "vllm-scheduler": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-scheduler" }, { target: "why-scheduler" }, { target: "queue-batching" }, { target: "schedule-method" }, { target: "scheduler-source" }, { target: "prefill-decode" }, { target: "priority-order" }, { target: "scheduler-fairness" }, { target: "preemption" }, { target: "scheduler-overhead" }, { target: "scheduler-limits" }],
+  },
+  "kv-cache-tiering-offload-vs-recompute": {
+    scenes: [{ target: "overview" }, { target: "tiers" }, { target: "hit-rate" }, { target: "break-even" }, { target: "piece-size" }, { target: "compression" }, { target: "connector" }, { target: "network" }, { target: "limits" }],
+  },
+  "prefix-caching-radix-attention": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-tree" }, { target: "why-split" }, { target: "names" }, { target: "request-trace" }, { target: "radix-source" }, { target: "matching" }, { target: "block-hash" }, { target: "full-hit-boundary" }, { target: "cache-accounting" }, { target: "eviction" }, { target: "free-queue" }, { target: "scheduling" }, { target: "schedule-source" }, { target: "paper-sglang-radixattention" }, { target: "attention-metadata" }, { target: "kernel-and-hybrid" }, { target: "fairness" }, { target: "cache-pricing" }, { target: "boundary" }],
+  },
+  "serving-memory-admission-and-preemption": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-admission" }, { target: "why-headroom" }, { target: "memory-terms" }, { target: "watermark-admission" }, { target: "growth-pressure" }, { target: "resume-trace" }, { target: "footprint" }, { target: "source-v0-admission" }, { target: "pool-budget" }, { target: "source-v1-admission" }, { target: "preemption-modes" }, { target: "source-v1-preemption" }, { target: "source-v0-swap" }, { target: "recovery-cost" }, { target: "hybrid-fixed-state" }, { target: "paper-vllm" }, { target: "engine-settings" }, { target: "engine-pool-sizing" }, { target: "long-context-isolation" }, { target: "boundary" }],
+  },
+  "vllm-paged-attention": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-blocks" }, { target: "why-blocks" }, { target: "block-names" }, { target: "logical-physical-address" }, { target: "fragmentation-kinds" }, { target: "block-pool" }, { target: "sequence-forking" }, { target: "kv-cache-manager" }, { target: "hybrid-cache-groups" }, { target: "prefix-caching" }, { target: "prefix-sharing" }, { target: "cache-locality" }, { target: "paper-pagedattention" }, { target: "memory-kernel-boundary" }],
+  },
+  "flash-attention-io-aware-kernel": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "inference-runtime-anatomy": {
+    scenes: [{ target: "process-anatomy" }, { target: "loading" }, { target: "memory-plan" }, { target: "startup-procedure" }, { target: "warmup" }, { target: "backend" }],
+  },
+  "launch-overhead-and-cpu-gpu-synchronization": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "async-trace" }, { target: "waiting-trace" }, { target: "graph-comparison" }, { target: "finite-and-steady" }, { target: "measurement" }, { target: "source-item" }, { target: "source-scope" }, { target: "source-events" }, { target: "source-numpy" }, { target: "copy-overlap" }, { target: "source-observation" }, { target: "queue-capacity" }, { target: "eos" }, { target: "replay-diagnosis" }, { target: "limits" }, { target: "review" }],
+  },
 };

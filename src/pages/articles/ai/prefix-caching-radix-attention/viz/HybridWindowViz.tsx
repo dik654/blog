@@ -12,10 +12,10 @@ const SLATE = "#64748b";
 const x = (block: number) => 16 + block * 2;
 
 const SCENES = [
-  { label: "두 group의 상태", summary: "full 2496 · window는 130 없음", note: "층마다 다른 기록을 보관하면 그 묶음(cache group)마다 남은 block이 다를 수 있습니다. full은 앞에서부터 이어져야 하고, window는 경계 바로 앞 구간만 있으면 됩니다. block 130이 없다는 것은 가정입니다." },
-  { label: "몇 block이 필요한가", summary: "⌈(1024−1) / 16⌉ = 64", note: "이 window 모형은 경계 바로 앞에서 연속 block 64개를 찾습니다. 길이 2496을 그대로 쓰면 그 구간은 block 92~155인데 없는 130이 들어 있어 성립하지 않습니다." },
-  { label: "130 앞으로 물러남", summary: "window 2080 · block 66~129", note: "경계를 130개 block인 2080으로 내리면 block 66~129가 [1056, 2080)을 덮고 빠진 칸이 없습니다. 다른 필요한 block이 남고 특별 draft 조건이 없다고 둔 결과입니다." },
-  { label: "길이를 합의", summary: "full도 2496 → 2080", note: "합의한 길이 2080에 맞춰 full group도 130개 block으로 줄입니다. 이미 찾은 결과를 잘라 쓰며, 모든 group을 원점부터 다시 조회하는 것이 아닙니다." },
+  { label: "두 group의 상태", summary: "full 2496 · window는 130 없음", note: "층마다 다른 기록을 보관하면 그 묶음(cache group)마다 남은 block이 다를 수 있다. full은 앞에서부터 이어져야 하고 window는 경계 바로 앞 구간만 있으면 된다. block 130이 없다는 것은 가정이다." },
+  { label: "몇 block이 필요한가", summary: "⌈(1024−1) / 16⌉ = 64", note: "이 window 모형은 경계 바로 앞에서 연속 block 64개를 찾는다. 길이 2496을 그대로 쓰면 그 구간이 block 92~155인데 없는 130이 들어 있어 성립하지 않는다." },
+  { label: "130 앞으로 물러남", summary: "window 2080 · block 66~129", note: "경계를 130개 block인 2080으로 내리면 block 66~129가 [1056, 2080)을 덮고 빠진 칸이 없다. 다른 필요한 block이 남고 특별한 draft 조건이 없다고 둔 결과다." },
+  { label: "길이를 합의", summary: "full도 2496 → 2080", note: "합의한 길이 2080에 맞춰 full group도 130개 block으로 줄인다. 이미 찾은 결과를 잘라 쓰며 모든 group을 원점부터 다시 조회하지 않는다." },
 ];
 
 function Lane({ y, name, fullEnd, missing, band, bandColor }: { y: number; name: string; fullEnd: number; missing?: number; band?: readonly [number, number]; bandColor?: string }) {
@@ -34,8 +34,8 @@ export default function HybridWindowViz() {
   return (
     <SceneShell
       eyebrow="(가정) cache group 두 개"
-      title="block 하나가 빠지면 두 group이 함께 2080으로 물러납니다"
-      description="가로축은 block 번호이며 한 block은 16자리입니다. 회색은 남은 block, 빨간 선은 없는 block 130, 띠는 window가 찾는 64개 구간입니다(성립하면 파랑, 아니면 빨강)."
+      title="block 하나가 빠지면 두 group이 함께 2080으로 물러난다"
+      description="가로축은 block 번호이며 한 block은 16자리다. 회색은 남은 block, 빨간 선은 없는 block 130, 띠는 window가 찾는 64개 구간이다(성립하면 파랑, 아니면 빨강)."
       ariaLabel="window group의 빠진 block 때문에 full group까지 재사용 길이를 줄이는 과정"
       scenes={SCENES}
       render={(index) => {

@@ -39,11 +39,11 @@ const FACTORS: Record<Model, readonly { value: number; unit: string }[]> = {
 };
 
 const SCENES: readonly Scene[] = [
-  { label: "Qwen · 곱할 층 고르기", model: "qwen", lit: 1, result: "16층", note: "64칸 중 채운 16칸만 위치마다 K와 V를 쌓습니다. 빈 칸 48층은 이 곱셈에서 뺍니다." },
-  { label: "Qwen · token당 64KiB", model: "qwen", lit: 5, result: "65,536byte = 64KiB", note: "16층에서 시작해 한 항씩 곱합니다. 칸 아래 숫자가 거기까지 곱한 값입니다." },
-  { label: "Muse · 52층 모두 곱하기", model: "muse", lit: 1, result: "52층", note: "13층은 전체 문맥을, 39층은 길이 2048의 window를 봅니다. 둘 다 K와 V를 남기고 한 층의 모양도 같아 함께 셉니다." },
-  { label: "Muse · token당 52KiB", model: "muse", lit: 5, result: "53,248byte = 52KiB", note: "모든 위치를 남긴다고 근사한 값입니다. 층은 Qwen보다 많지만 한 층의 head와 값 수가 적습니다." },
-  { label: "비교 · 81.25%", model: "both", lit: 0, result: "52 ÷ 64 = 81.25%", note: "막대는 같은 척도입니다. Qwen 쪽에는 빈 칸 48층의 상태가 빠져 있으므로 attention 몫끼리의 비교입니다." },
+  { label: "Qwen · 곱할 층 고르기", model: "qwen", lit: 1, result: "16층", note: "64칸 가운데 채운 16칸만 위치마다 K와 V를 쌓는다. 빈 칸 48층은 이 곱셈에서 뺀다." },
+  { label: "Qwen · token당 64KiB", model: "qwen", lit: 5, result: "65,536byte = 64KiB", note: "16층에서 시작해 한 항씩 곱하며, 칸 아래 숫자가 거기까지 곱한 값이다." },
+  { label: "Muse · 52층 모두 곱하기", model: "muse", lit: 1, result: "52층", note: "13층은 전체 문맥을, 39층은 길이 2048의 window를 본다. 둘 다 K와 V를 남기고 층 모양도 같아서 함께 센다." },
+  { label: "Muse · token당 52KiB", model: "muse", lit: 5, result: "53,248byte = 52KiB", note: "모든 위치를 남긴다고 근사한 값이다. 층은 Qwen보다 많지만 한 층의 head와 값 수가 적다." },
+  { label: "비교 · 81.25%", model: "both", lit: 0, result: "52 ÷ 64 = 81.25%", note: "두 막대는 같은 척도다. Qwen 쪽은 빈 칸 48층의 상태가 빠져 있으니 attention 몫끼리의 비교다." },
 ];
 
 function Strip({ name, cells, active }: { name: string; cells: readonly ("full" | "window" | "off")[]; active: boolean }) {
@@ -134,9 +134,9 @@ export default function KvLayerCountViz() {
   return (
     <VizFrame
       eyebrow="KV를 남기는 층 세기"
-      title="같은 곱셈이어도 무엇을 층으로 세느냐에서 답이 갈립니다"
-      description="칸 하나가 층 하나이고 두 띠는 같은 척도입니다. 위에서 층을 고른 뒤 아래에서 token 하나의 byte까지 곱합니다."
-      note="고정 config의 층 종류·KV head·폭에 BF16 원소 2byte를 가정한 논리 용량입니다. 칸은 종류별로 모았으며 실제 층 배치 순서가 아닙니다."
+      title="같은 곱셈도 무엇을 층으로 세느냐에 따라 답이 갈린다"
+      description="칸 하나가 층 하나이고 두 띠는 같은 척도다. 위에서 층을 고른 다음 아래에서 token 하나의 byte까지 곱한다."
+      note="고정 config의 층 종류·KV head·폭에 BF16 원소 2byte를 가정한 논리 용량이다. 칸은 종류별로 모아 그렸으며 실제 층 배치 순서가 아니다."
     >
       <div
         id={scenes.playbackId}

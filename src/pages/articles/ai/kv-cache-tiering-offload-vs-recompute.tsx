@@ -7,7 +7,7 @@ import Limits from "./kv-cache-tiering-offload-vs-recompute/Limits";
  * KV 캐시를 GPU 밖으로 내리기: 옮길까 다시 계산할까 (추론 인프라 권 kv-memory 장)
  *
  * 쇼츠형 설명(ShortExplainer)을 먼저 보이고, 문단은 이유와 함정만 쓴다. 계산은 CalculationWalkthrough로 푼다.
- * 장면 데이터: ./kv-cache-tiering-offload-vs-recompute/viz/tiering.shorts.ts (spec id kv-tier-recompute, 감사: node scripts/audit-short-explainer.mjs --strict)
+ * 절마다 머리에 흐름 그림: ./kv-cache-tiering-offload-vs-recompute/viz/*.shorts.ts, 글 머리 큰 그림은 src/content/book-toc/flow/ai/articles (감사: node scripts/audit-short-explainer.mjs --strict)
  * 근거(2026-12-24에 열어 확인): vLLM 문서 Disaggregated Prefilling(연결부), CacheGen 초록·본문 앞부분, LMCache 초록. 못 연 것은 Limits의 상자에 적음.
  * 공유 숫자(모두 설명용 가정, 실측 아님):
  *   - token당 KV = 32층 × 2 × 8 head × 128 × 2 byte = 131,072 byte(128 KiB). 8,192 token = 1 GiB(1,073,741,824 byte).

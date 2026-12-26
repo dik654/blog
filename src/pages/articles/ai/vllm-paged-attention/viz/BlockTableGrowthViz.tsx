@@ -21,12 +21,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "길이 35", length: 35, prevLength: 35, read: null, note: "35개 기록이 16 + 16 + 3으로 P7·P2·P9에 들어 있습니다. 마지막 P9에는 13칸이 비어 있습니다." },
-  { label: "위치 34 읽기", length: 35, prevLength: 35, read: 34, note: "floor(34/16) = 2이므로 table[2] = P9이고, 34 mod 16 = 2이므로 P9의 2번 칸을 읽습니다." },
-  { label: "+3 → 길이 38", length: 38, prevLength: 35, read: null, note: "새 기록 3개는 P9의 빈칸 3·4·5에 들어갑니다. 빈칸이 남아 있으므로 새 block은 0개입니다." },
-  { label: "위치 37 읽기", length: 38, prevLength: 38, read: 37, note: "floor(37/16) = 2, 37 mod 16 = 5이므로 P9[5]입니다. 이제 이 칸에 유효한 기록이 있습니다." },
-  { label: "+11 → 길이 49", length: 49, prevLength: 38, read: null, note: "P9의 남은 10칸을 채우고도 1개가 남아 48칸을 넘습니다. 빈 block P5 하나를 table 끝에 붙입니다." },
-  { label: "위치 48 읽기", length: 49, prevLength: 49, read: 48, note: "floor(48/16) = 3이므로 table[3] = P5, 48 mod 16 = 0입니다. 앞의 P7·P2·P9는 한 칸도 옮기지 않았습니다." },
+  { label: "길이 35", length: 35, prevLength: 35, read: null, note: "35개 기록이 16 + 16 + 3으로 나뉘어 P7·P2·P9에 들어 있고, 마지막 P9에는 13칸이 비어 있다." },
+  { label: "위치 34 읽기", length: 35, prevLength: 35, read: 34, note: "floor(34/16) = 2이니 table[2] = P9이고, 34 mod 16 = 2이니 P9의 2번 칸을 읽는다." },
+  { label: "+3 → 길이 38", length: 38, prevLength: 35, read: null, note: "새 기록 3개는 P9의 빈칸 3·4·5에 들어간다. 빈칸이 남아 있어 새 block은 0개다." },
+  { label: "위치 37 읽기", length: 38, prevLength: 38, read: 37, note: "floor(37/16) = 2, 37 mod 16 = 5이니 P9[5]다. 이제 이 칸에는 유효한 기록이 있다." },
+  { label: "+11 → 길이 49", length: 49, prevLength: 38, read: null, note: "P9의 남은 10칸을 채우고도 1개가 남아 48칸을 넘으므로 빈 block P5 하나를 table 끝에 붙인다." },
+  { label: "위치 48 읽기", length: 49, prevLength: 49, read: 48, note: "floor(48/16) = 3이니 table[3] = P5이고 48 mod 16 = 0이다. 앞의 P7·P2·P9는 한 칸도 옮기지 않았다." },
 ];
 
 export default function BlockTableGrowthViz() {
@@ -42,9 +42,9 @@ export default function BlockTableGrowthViz() {
   return (
     <VizFrame
       eyebrow="Block table"
-      title="위치 하나를 table 행과 block 안 칸으로 번역합니다"
-      description="왼쪽 열이 A의 block table이고 오른쪽 16칸 띠가 그 행이 가리키는 physical block입니다. 맨 위 띠는 GPU의 block 번호 순서입니다."
-      note="block 크기 16과 번호 7·2·9·5는 7절의 설명용 가정입니다. 회색 block은 다른 요청이 쓰거나 비어 있는 block입니다."
+      title="위치 하나를 table 행과 block 안 칸으로 번역한다"
+      description="왼쪽 열은 A의 block table이고 오른쪽 16칸 띠는 그 행이 가리키는 physical block이다. 맨 위 띠는 GPU의 block 번호 순서다."
+      note="block 크기 16과 번호 7·2·9·5는 7절의 설명용 가정이다. 회색 block은 다른 요청이 쓰거나 비어 있는 block이다."
     >
       <div
         id={scenes.playbackId}

@@ -24,23 +24,23 @@ const STATES: readonly SceneState[] = [
   {
     longRunning: 0,
     longWaiting: 0,
-    note: "pool 전체 27,648block을 1,500토큰까지 크는 짧은 대화가 나눠 씁니다. 대화 하나가 94block이므로 294개가 동시에 들어갑니다.",
+    note: "1,500토큰까지 크는 짧은 대화가 pool 전체 27,648block을 나눠 쓴다. 대화 하나가 94block이라 294개가 동시에 들어간다.",
   },
   {
     longRunning: 3,
     longWaiting: 0,
-    note: "128K 요청 하나가 8,192block, pool의 29.6%입니다. 셋이 돌면 24,576block이 묶이고 3,072block만 남아 짧은 대화 자리는 32개입니다.",
+    note: "128K 요청 하나는 8,192block, pool의 29.6%다. 셋이 돌면 24,576block이 묶이고 3,072block만 남아 짧은 대화 자리는 32개다.",
   },
   {
     longRunning: 1,
     longWaiting: 2,
-    note: "긴 요청 등급을 한 개로 묶으면 나머지 둘은 대기열에서 자기 차례를 기다립니다. 짧은 대화는 19,456block을 얻어 206개가 들어갑니다.",
+    note: "긴 요청 등급을 한 개로 묶으면 나머지 둘은 대기열에서 자기 차례를 기다린다. 짧은 대화는 19,456block을 얻어 206개가 들어간다.",
   },
   {
     longRunning: 0,
     longWaiting: 0,
     cap: SHORT_POOL_MAX,
-    note: "짧은 묶음의 max_model_len을 32,768로 두면 요청 하나가 많아야 2,048block, pool의 7.4%입니다. 128K 요청은 이 묶음이 받지 않으므로 선택기가 긴 묶음으로 보냅니다.",
+    note: "짧은 묶음의 max_model_len을 32,768로 두면 요청 하나는 많아야 2,048block, pool의 7.4%다. 128K 요청은 이 묶음이 받지 않으니 선택기가 긴 묶음으로 보낸다.",
   },
 ];
 
@@ -56,9 +56,9 @@ export default function LongContextPoolViz() {
   return (
     <VizFrame
       eyebrow="Long-context pool"
-      title="긴 요청이 묶어 둔 block만큼 짧은 대화 자리가 사라집니다"
-      description="가로 막대 하나가 12절의 KV pool 27,648block입니다. 주황 칸은 실행 중인 128K 요청, 파란 영역은 짧은 대화가 쓸 수 있는 나머지입니다."
-      note="128KiB/토큰 모델, 16토큰 block, 짧은 대화 94block은 10·12절의 가정을 그대로 씁니다. 하한 block과 prefix 공유는 넣지 않았습니다."
+      title="긴 요청이 묶어 둔 block만큼 짧은 대화 자리가 사라진다"
+      description="가로 막대 하나가 12절의 KV pool 27,648block이다. 주황 칸은 실행 중인 128K 요청, 파란 영역은 짧은 대화가 쓸 수 있는 나머지다."
+      note="128KiB/토큰 모델, 16토큰 block, 짧은 대화 94block은 10·12절의 가정 그대로다. 하한 block과 prefix 공유는 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

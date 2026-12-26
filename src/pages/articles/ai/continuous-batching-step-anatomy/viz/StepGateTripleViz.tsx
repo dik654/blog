@@ -27,7 +27,7 @@ const SCENES: readonly Scene[] = [
     kvOk: true,
     gates: ["pass", "pass", "pass"],
     cTokens: 6,
-    note: "A·B가 token 2칸과 자리 2개를 씁니다. C는 남은 6칸을 받고 자리 하나와 저장 공간을 얻어 들어옵니다. 배정 합은 8입니다.",
+    note: "A·B가 token 2칸과 자리 2개를 쓴다. C는 남은 6칸에 자리 하나와 저장 공간까지 얻어 들어오고, 배정 합은 8이 된다.",
   },
   {
     label: "자리 상한 2",
@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
     kvOk: true,
     gates: ["pass", "fail", "skip"],
     cTokens: 0,
-    note: "진행 요청 상한을 2로 낮추면 A·B가 두 자리를 모두 씁니다. token이 6칸 남아도 C는 자리 관문에서 멈추고 대기 목록에 남습니다.",
+    note: "진행 요청 상한을 2로 낮추면 A·B가 두 자리를 다 쓴다. token이 6칸 남아 있어도 C는 자리 관문에서 멈춰 대기 목록에 남는다.",
   },
   {
     label: "저장 공간 부족",
@@ -43,7 +43,7 @@ const SCENES: readonly Scene[] = [
     kvOk: false,
     gates: ["pass", "pass", "fail"],
     cTokens: 0,
-    note: "token과 자리는 통과했지만 allocate_slots가 저장 공간을 주지 못하면 break합니다. C를 받은 것처럼 6칸을 빼지 않으므로 잔액은 6 그대로입니다.",
+    note: "token과 자리를 통과해도 allocate_slots가 저장 공간을 주지 못하면 break한다. C를 받은 것처럼 6칸을 빼지는 않으니 잔액은 6 그대로다.",
   },
   {
     label: "조각 상한 4",
@@ -52,7 +52,7 @@ const SCENES: readonly Scene[] = [
     threshold: 4,
     gates: ["pass", "pass", "pass"],
     cTokens: 4,
-    note: "long_prefill_token_threshold를 4로 두면 C는 min(10, 6, 4) = 4칸만 받습니다. 잔액 2칸은 다른 요청이 같은 관문을 통과해야 쓸 수 있습니다.",
+    note: "long_prefill_token_threshold를 4로 두면 C는 min(10, 6, 4) = 4칸만 받는다. 남은 2칸은 다른 요청이 같은 관문을 통과해야 쓸 수 있다.",
   },
 ];
 
@@ -91,9 +91,9 @@ export default function StepGateTripleViz() {
   return (
     <VizFrame
       eyebrow="Three admission gates"
-      title="token이 남아도 자리나 저장 공간이 없으면 C는 들어오지 못합니다"
-      description="한 줄이 한 조건입니다. 첫 줄은 예산 8 token, 둘째 줄은 진행 요청 자리, 셋째 줄은 KV 저장 공간입니다. 오른쪽 램프가 그 관문의 판정입니다."
-      note="예산 8, 자리 4(또는 2), A·B가 1 token씩 먼저 쓴다는 조건은 본문의 가정입니다."
+      title="token이 남아도 자리나 저장 공간이 없으면 C는 들어오지 못한다"
+      description="한 줄이 조건 하나다. 첫 줄은 예산 8 token, 둘째 줄은 진행 요청 자리, 셋째 줄은 KV 저장 공간이고 오른쪽 램프가 그 관문의 판정이다."
+      note="예산 8, 자리 4(또는 2), A·B가 1 token씩 먼저 쓴다는 조건은 본문의 가정이다."
     >
       <div
         id={scenes.playbackId}

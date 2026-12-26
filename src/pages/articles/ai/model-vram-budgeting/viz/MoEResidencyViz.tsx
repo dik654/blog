@@ -10,14 +10,14 @@ const LEDGERS = [
   },
   {
     title: "Active path",
-    question: "한 token이 무엇을 계산하는가?",
+    question: "token 하나가 무엇을 계산하는가?",
     value: "selected experts + shared path",
     includes: "routing · active GEMM · communication",
     excludes: "전체 memory capacity",
   },
   {
     title: "Request / runtime",
-    question: "Context와 batch가 무엇을 더하는가?",
+    question: "context와 batch는 무엇을 더하는가?",
     value: "KV/state + workspace",
     includes: "prefill · decode · MTP runtime state",
     excludes: "checkpoint headline만의 추정",
@@ -28,9 +28,9 @@ export default function MoEResidencyViz() {
   return (
     <VizFrame
       eyebrow="MoE serving ledgers"
-      title="Total parameter와 active parameter는 서로 다른 질문에 답합니다"
-      description="같은 model을 capacity·token path·request runtime의 세 장부로 나눠야 ‘들어간다’와 ‘빠르다’를 섞지 않습니다."
-      note="Active parameter가 작아도 inactive expert weights의 residency, routing·all-to-all과 긴-context state는 사라지지 않습니다."
+      title="total parameter와 active parameter는 서로 다른 질문에 답한다"
+      description="같은 model도 capacity·token path·request runtime 세 장부로 나눠야 ‘들어간다’와 ‘빠르다’를 섞지 않는다."
+      note="active parameter가 작아도 쓰지 않는 expert weight의 상주, routing·all-to-all, 긴 context의 state는 없어지지 않는다."
     >
       <div data-viz-canvas className="grid gap-px overflow-hidden border border-border/70 bg-border/60 md:grid-cols-3">
         {LEDGERS.map((ledger, index) => (

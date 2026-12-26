@@ -18,11 +18,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "잠금 0", summary: "지울 수 있는 수 12 · 보호 0", note: "세 요청이 끝나 잠금이 0입니다. 자식이 없는 끝 구간(leaf) q1·q2·q3가 후보이고, 오래된 순서도 같다고 둡니다(가정).", root: "free", leaves: ["candidate", "candidate", "candidate"], evictable: 12, protectedCount: 0, returned: "반환 0" },
-  { label: "3자리 요구", summary: "q1 + q2 → 4자리 반환", note: "q1만으로는 2자리라 q2까지 지웁니다. 구간 단위로 반환하므로 정확히 3에서 멈추지 않고 4자리를 돌려줍니다.", root: "free", leaves: ["gone", "gone", "candidate"], evictable: 8, protectedCount: 0, returned: "요구 3 · 반환 4" },
-  { label: "R3 경로를 잠그면", summary: "지울 수 있는 수 4 · 보호 8", note: "별도 상태로 돌아가 R3 경로를 잠급니다. 처음 0에서 잠기는 공통 6과 q3의 2, 합계 8이 지울 수 있는 수에서 보호 수로 옮겨 갑니다.", root: "locked", leaves: ["candidate", "candidate", "locked"], evictable: 4, protectedCount: 8, returned: "반환 0" },
-  { label: "5자리 요구", summary: "4자리뿐 · 1자리 부족", note: "q1·q2의 4자리만 돌려줄 수 있습니다. 잠긴 경로를 내주어 수량을 맞추지 않으므로 5자리 요구는 채우지 못합니다.", root: "locked", leaves: ["gone", "gone", "locked"], evictable: 0, protectedCount: 8, returned: "요구 5 · 반환 4" },
-  { label: "부모도 후보가 될 때", summary: "자식 없음 + 잠금 0", note: "R3 잠금이 없는 상태로 다시 돌아가 끝 구간을 모두 지웠다고 합시다. 공통 6은 자식이 없고 잠금도 0이라 후보가 됩니다. 실제 순서는 이 버전이 선택한 eviction_strategy를 따릅니다.", root: "candidate", leaves: ["gone", "gone", "gone"], evictable: 6, protectedCount: 0, returned: "끝 구간 6 반환 뒤" },
+  { label: "잠금 0", summary: "지울 수 있는 수 12 · 보호 0", note: "세 요청이 끝나 잠금이 0이다. 자식이 없는 끝 구간(leaf) q1·q2·q3가 후보이며 오래된 순서도 그대로라고 둔다(가정).", root: "free", leaves: ["candidate", "candidate", "candidate"], evictable: 12, protectedCount: 0, returned: "반환 0" },
+  { label: "3자리 요구", summary: "q1 + q2 → 4자리 반환", note: "q1만으로는 2자리라 q2까지 지운다. 구간 단위로 반환하기 때문에 3에서 멈추지 않고 4자리를 돌려준다.", root: "free", leaves: ["gone", "gone", "candidate"], evictable: 8, protectedCount: 0, returned: "요구 3 · 반환 4" },
+  { label: "R3 경로를 잠그면", summary: "지울 수 있는 수 4 · 보호 8", note: "처음 상태로 돌아가 R3 경로를 잠근다. 0에서 처음 잠기는 공통 6과 q3의 2, 합계 8이 지울 수 있는 수에서 보호 수로 옮겨 간다.", root: "locked", leaves: ["candidate", "candidate", "locked"], evictable: 4, protectedCount: 8, returned: "반환 0" },
+  { label: "5자리 요구", summary: "4자리뿐 · 1자리 부족", note: "돌려줄 수 있는 것은 q1·q2의 4자리뿐이다. 잠긴 경로를 내줘 수량을 맞추지 않으므로 5자리 요구는 채우지 못한다.", root: "locked", leaves: ["gone", "gone", "locked"], evictable: 0, protectedCount: 8, returned: "요구 5 · 반환 4" },
+  { label: "부모도 후보가 될 때", summary: "자식 없음 + 잠금 0", note: "R3를 잠그지 않은 상태에서 끝 구간을 모두 지웠다고 하자. 공통 6은 자식이 없고 잠금도 0이라 후보가 된다. 실제 순서는 이 버전이 고른 eviction_strategy를 따른다.", root: "candidate", leaves: ["gone", "gone", "gone"], evictable: 6, protectedCount: 0, returned: "끝 구간 6 반환 뒤" },
 ];
 
 const STYLE: Record<NodeState, { stroke: string; dash?: string; text: string; tag: string }> = {
@@ -63,8 +63,8 @@ export default function EvictionLockViz() {
   return (
     <SceneShell
       eyebrow="(가정) 작은 사례의 반환"
-      title="잠긴 길은 반환 후보에서 빠지고 수량이 모자라면 멈춥니다"
-      description="왼쪽이 공통 6, 오른쪽이 끝 구간입니다. 아래 한 칸이 한 자리이며 지울 수 있는 수(evictable)와 보호 수(protected)를 셉니다."
+      title="잠긴 길은 반환 후보에서 빠지고 수량이 모자라면 멈춘다"
+      description="왼쪽이 공통 6, 오른쪽이 끝 구간이다. 아래 한 칸이 한 자리이며 지울 수 있는 수(evictable)와 보호 수(protected)를 센다."
       ariaLabel="사용 잠금에 따라 반환할 수 있는 구간과 자리 수가 바뀌는 과정"
       scenes={SCENES}
       render={(index) => {

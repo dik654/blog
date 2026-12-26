@@ -30,7 +30,7 @@ const SCENES: readonly BranchScene[] = [
     barText: [],
     l: "—",
     u: "—",
-    note: "FA4 코드는 새 최대가 나와도 기준 차이가 임계값 안쪽이면 옛 기준을 유지합니다. 코드는 exp2를 쓰므로 옛 기준 3과 새 최대 5의 차이 −2에 log₂e를 곱해 −2.885390을 만듭니다. 임계값도 이 2의 지수 단위로 읽습니다. 자연지수 차이 2와 곧바로 비교하지 않습니다.",
+    note: "FA4 코드는 새 최대가 나와도 기준 차이가 임계값 안쪽이면 옛 기준을 유지한다. exp2를 쓰는 코드라 옛 기준 3과 새 최대 5의 차이 −2에 log₂e를 곱해 −2.885390을 만들고, 임계값도 이 2의 지수 단위로 읽는다. 자연지수 차이 2와 곧바로 비교하지 않는다.",
   },
   {
     label: "임계값 3 (가정) · 유지",
@@ -41,7 +41,7 @@ const SCENES: readonly BranchScene[] = [
     barText: ["e⁻²", "1", "e⁻¹", "e²"],
     l: "1.135335 + e⁻¹ + e² ≈ 8.892271",
     u: "≈ 65.590396",
-    note: "차이가 −3보다 크므로 기준 3과 배율 1을 유지합니다. 옛 두 합을 고치지 않고 둘째 조각을 기준 3으로 더합니다. 점수 5의 막대 e²는 1을 넘습니다. 이런 큰 지수를 계속 허용하면 overflow가 생길 수 있어 갱신 조건과 dtype 범위를 함께 지켜야 합니다.",
+    note: "차이가 −3보다 커서 기준 3과 배율 1을 그대로 두고, 옛 두 합을 고치지 않은 채 둘째 조각을 기준 3으로 더한다. 점수 5의 막대 e²는 1을 넘는다. 이렇게 큰 지수를 계속 허용하면 overflow가 생길 수 있으니 갱신 조건과 dtype 범위를 함께 지켜야 한다.",
   },
   {
     label: "임계값 2 (가정) · 기준 5",
@@ -52,7 +52,7 @@ const SCENES: readonly BranchScene[] = [
     barText: ["e⁻⁴", "e⁻²", "e⁻³", "1"],
     l: "1.203438",
     u: "8.876695",
-    note: "조건이 거짓이므로 기준 5와 배율 e⁻²를 반환합니다. 모든 막대가 1 이하로 내려옵니다. 차이가 임계값과 정확히 같았다면 코드의 ≥ 때문에 유지 분기로 갑니다.",
+    note: "조건이 거짓이라 기준 5와 배율 e⁻²를 반환하고, 모든 막대가 1 이하로 내려온다. 차이가 임계값과 정확히 같았다면 코드의 ≥ 때문에 유지 분기로 갔을 것이다.",
   },
 ];
 
@@ -74,9 +74,9 @@ export default function ConditionalRescaleViz() {
   return (
     <SceneShell
       eyebrow="조건부 기준 갱신"
-      title="차이가 임계값 안쪽이면 기준 3을 그대로 둡니다"
-      description="위 수직선은 2의 지수 단위로 잰 기준 차이입니다. 아래 막대는 고른 기준에서 각 점수의 e^(점수−기준)이고 점선이 높이 1입니다. 임계값 3과 2는 본문이 든 가정입니다."
-      note="두 분기 모두 출력은 u/ℓ ≈ 7.376113입니다. GPU의 근사 지수와 병렬 실행은 재현하지 않습니다."
+      title="차이가 임계값 안쪽이면 기준 3은 그대로"
+      description="위 수직선은 2의 지수 단위로 잰 기준 차이다. 아래 막대는 고른 기준에서 각 점수의 e^(점수−기준)이고 점선이 높이 1이다. 임계값 3과 2는 본문이 든 가정이다."
+      note="두 분기 모두 출력은 u/ℓ ≈ 7.376113이다. GPU의 근사 지수와 병렬 실행은 재현하지 않는다."
       ariaLabel="기준 차이 −2.885와 임계값 3, 2를 비교해 기준을 유지하거나 5로 옮기는 분기"
       scenes={SCENES}
       render={(active) => {
@@ -127,7 +127,7 @@ export default function ConditionalRescaleViz() {
                 })}
                 <line x1={20} x2={W - 20} y1={BAR_BASE} y2={BAR_BASE} stroke="#94a3b8" strokeWidth={1} />
                 {scene.m === null && (
-                  <text x={W / 2} y={70} textAnchor="middle" fontSize={11} fill="#64748b">기준은 분기 결과로 정해집니다</text>
+                  <text x={W / 2} y={70} textAnchor="middle" fontSize={11} fill="#64748b">기준은 분기 결과로 정해진다</text>
                 )}
               </svg>
               <dl className="grid content-start gap-1 rounded-lg border border-border px-3 py-2 text-xs">

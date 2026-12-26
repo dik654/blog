@@ -27,12 +27,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "BF16 원본", weight: 51.75, req1Cols: 0, req2Cols: 0, requests: 0, note: "27.781B × 2 B = 51.75 GiB입니다. request를 하나도 받기 전에 48칸을 넘어 빨간 몫 3.75 GiB가 남습니다." },
-  { label: "혼합 FP8", weight: 28.75, req1Cols: 0, req2Cols: 0, requests: 0, note: "24.699B × 1 B + 3.084B × 2 B = 28.75 GiB입니다. 아직 request가 없어 층 그림은 비어 있습니다." },
-  { label: "req1 · 32K", weight: 28.75, req1Cols: 1, req2Cols: 0, requests: 1, note: "KV는 attention 16층에만 한 열(2 GiB)이 생깁니다. DeltaNet 48층에는 길이와 무관한 고정 state 0.14 GiB가 켜집니다." },
-  { label: "req1 · 128K", weight: 28.75, req1Cols: 4, req2Cols: 0, requests: 1, note: "같은 request가 128K로 길어지면 attention 띠만 네 열(8 GiB)로 늘어납니다. DeltaNet 점은 그대로입니다." },
-  { label: "req1 · 262K", weight: 28.75, req1Cols: 8, req2Cols: 0, requests: 1, note: "여덟 열(16 GiB)이 차면 known floor는 28.75 + 16 + 0.14 = 44.89 GiB입니다. 남은 3.11 GiB는 workspace가 들어갈 자리이지 확인된 여유가 아닙니다." },
-  { label: "+ req2 · 32K", weight: 28.75, req1Cols: 8, req2Cols: 1, requests: 2, note: "request가 하나 늘면 KV 한 열(2 GiB)과 DeltaNet 고정 state 한 세트(0.14 GiB)가 함께 더해져 47.03 GiB가 됩니다. 길이(T)와 개수(R)가 서로 다른 항을 키웁니다." },
+  { label: "BF16 원본", weight: 51.75, req1Cols: 0, req2Cols: 0, requests: 0, note: "27.781B × 2 B = 51.75 GiB다. request를 하나도 받기 전에 48칸을 넘어 빨간 몫 3.75 GiB가 남는다." },
+  { label: "혼합 FP8", weight: 28.75, req1Cols: 0, req2Cols: 0, requests: 0, note: "24.699B × 1 B + 3.084B × 2 B = 28.75 GiB다. 아직 request가 없어 층 그림은 비어 있다." },
+  { label: "req1 · 32K", weight: 28.75, req1Cols: 1, req2Cols: 0, requests: 1, note: "KV는 attention 16층에만 한 열(2 GiB)이 생긴다. DeltaNet 48층에는 길이와 무관한 고정 state 0.14 GiB가 켜진다." },
+  { label: "req1 · 128K", weight: 28.75, req1Cols: 4, req2Cols: 0, requests: 1, note: "같은 request가 128K로 길어지면 attention 띠만 네 열(8 GiB)로 늘고 DeltaNet 점은 그대로다." },
+  { label: "req1 · 262K", weight: 28.75, req1Cols: 8, req2Cols: 0, requests: 1, note: "여덟 열(16 GiB)이 차면 known floor는 28.75 + 16 + 0.14 = 44.89 GiB다. 남은 3.11 GiB는 workspace가 들어갈 자리이지 확인된 여유가 아니다." },
+  { label: "+ req2 · 32K", weight: 28.75, req1Cols: 8, req2Cols: 1, requests: 2, note: "request가 하나 늘면 KV 한 열(2 GiB)과 DeltaNet 고정 state 한 벌(0.14 GiB)이 함께 붙어 47.03 GiB가 된다. 길이(T)와 개수(R)는 서로 다른 항을 키운다." },
 ];
 
 const fmt = (v: number) => (Math.round(v * 100) / 100).toString();
@@ -100,9 +100,9 @@ export default function HybridStateGrowthViz() {
   return (
     <VizFrame
       eyebrow="Hybrid state growth"
-      title="길이는 attention 띠를, request 수는 고정 state를 늘립니다"
-      description="왼쪽은 64층을 4층씩 접은 16행입니다. 주황 점은 DeltaNet 고정 state, 파란 띠는 attention KV(한 열 = 32K token), 오른쪽은 48 GiB를 1 GiB 칸으로 그렸습니다."
-      note="Qwen3.6-27B · BF16 KV(token당 64 KiB) · logical tensor 크기입니다. Workspace·fragmentation·CUDA graph 예약은 넣지 않았습니다."
+      title="길이는 attention 띠를, request 수는 고정 state를 늘린다"
+      description="왼쪽은 64층을 4층씩 접은 16행이다. 주황 점이 DeltaNet 고정 state, 파란 띠가 attention KV(한 열 = 32K token)이고 오른쪽은 48 GiB를 1 GiB 칸으로 그렸다."
+      note="Qwen3.6-27B · BF16 KV(token당 64 KiB) · 논리 tensor 크기다. workspace·fragmentation·CUDA graph 예약은 넣지 않았다."
     >
       <div
         id={scenes.playbackId}

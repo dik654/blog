@@ -26,19 +26,19 @@ const SCENES: readonly {
   work: readonly LaneSpan[];
   values: readonly LaneSpan[];
 }[] = [
-  { label: "준비", summary: "0–2 μs", prep: [P], work: [], values: [value(0, 2, "3")], note: "아직 전달한 지시가 없어 계산하는 쪽은 할 일이 없습니다. 값은 처음의 3입니다." },
-  { label: "첫 지시 전달", summary: "2–5 μs", prep: [P, S1], work: [], values: [value(0, 5, "3")], note: "지시가 완전히 전달된 뒤에만 계산을 시작할 수 있으므로 5 μs까지 기다립니다." },
-  { label: "전달과 계산이 겹칩니다", summary: "5–7 μs 계산, 5–8 μs 전달", prep: [P, S1, S2], work: [W1], values: [value(0, 7, "3")], note: "첫 계산이 도는 동안 준비하는 쪽은 둘째 지시를 보냅니다. 계산은 7 μs에 끝나 4를 만듭니다." },
-  { label: "계산하는 쪽의 빈 구간", summary: "7–8 μs 빔, 8–10 μs 계산", prep: [P, S1, S2], work: [W1, GAP, W2], values: [value(0, 7, "3"), value(7, 10, "4")], note: "앞 결과는 7 μs에 있지만 둘째 지시는 8 μs에 도착합니다. 점선 칸만큼 비었다가 8 μs에 둘째 계산을 시작합니다." },
-  { label: "숫자 8은 두 번 나옵니다", summary: "시각 8 μs ≠ 값 8", prep: [P, S1, S2, NEXT], work: [W1, GAP, W2], values: [value(0, 7, "3"), value(7, 10, "4"), value(10, 11, "8")], note: "8 μs는 둘째 지시를 다 보낸 시각이고, 준비하는 쪽은 여기서 다음 회를 준비할 수 있습니다. 답인 값 8을 쓸 수 있는 시각은 10 μs입니다." },
+  { label: "준비", summary: "0–2 μs", prep: [P], work: [], values: [value(0, 2, "3")], note: "아직 전달한 지시가 없어 계산하는 쪽은 할 일이 없다. 값은 처음의 3이다." },
+  { label: "첫 지시 전달", summary: "2–5 μs", prep: [P, S1], work: [], values: [value(0, 5, "3")], note: "지시가 완전히 전달된 뒤에야 계산을 시작하므로 5 μs까지 기다린다." },
+  { label: "전달과 계산의 겹침", summary: "5–7 μs 계산, 5–8 μs 전달", prep: [P, S1, S2], work: [W1], values: [value(0, 7, "3")], note: "첫 계산이 도는 동안 준비하는 쪽은 둘째 지시를 보낸다. 계산은 7 μs에 끝나 4를 만든다." },
+  { label: "계산하는 쪽의 빈 구간", summary: "7–8 μs 빔, 8–10 μs 계산", prep: [P, S1, S2], work: [W1, GAP, W2], values: [value(0, 7, "3"), value(7, 10, "4")], note: "앞 결과는 7 μs에 있지만 둘째 지시는 8 μs에 도착한다. 점선 칸만큼 비었다가 8 μs에 둘째 계산을 시작한다." },
+  { label: "두 번 나오는 숫자 8", summary: "시각 8 μs ≠ 값 8", prep: [P, S1, S2, NEXT], work: [W1, GAP, W2], values: [value(0, 7, "3"), value(7, 10, "4"), value(10, 11, "8")], note: "8 μs는 둘째 지시를 다 보낸 시각이고, 준비하는 쪽은 여기서 다음 회를 준비할 수 있다. 답인 값 8을 쓸 수 있는 시각은 10 μs다." },
 ];
 
 export default function FirstRoundTraceViz() {
   return (
     <SceneShell
       eyebrow="첫 회의 시간표"
-      title="첫 회 10 μs를 한 구간씩 따라갑니다"
-      description="(가정) 한 회 준비 2 μs, 지시 전달 3 μs, 계산 2 μs입니다. 세 줄이 같은 시간축을 씁니다."
+      title="첫 회 10 μs를 한 구간씩"
+      description="(가정) 한 회 준비 2 μs, 지시 전달 3 μs, 계산 2 μs다. 세 줄이 같은 시간축을 쓴다."
       ariaLabel="첫 회의 준비, 전달, 계산, 값의 변화를 시간순으로 추적"
       scenes={SCENES}
       render={(index) => {

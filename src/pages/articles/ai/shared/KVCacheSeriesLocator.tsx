@@ -4,25 +4,25 @@ const STEPS = [
   {
     id: "fundamentals",
     label: "상태",
-    detail: "새 위치의 K·V를 남기고 다음 위치에서 다시 읽습니다.",
+    detail: "새 위치의 K·V를 남기고 다음 위치에서 다시 읽는다.",
     href: "/cs/ai/kv-cache-fundamentals",
   },
   {
     id: "quantization",
     label: "표현",
-    detail: "같은 K·V를 더 작은 숫자 형식으로 쓰고 복원합니다.",
+    detail: "같은 K·V를 더 작은 숫자 형식으로 쓰고 복원한다.",
     href: "/cs/ai/kv-cache-quantization",
   },
   {
     id: "allocation",
     label: "할당",
-    detail: "요청마다 다른 길이의 기록을 block 단위로 배정합니다.",
+    detail: "요청마다 다른 길이의 기록을 block 단위로 배정한다.",
     href: "/cs/ai/vllm-paged-attention",
   },
   {
     id: "reuse",
     label: "재사용",
-    detail: "앞부분이 같은 요청끼리 이미 만든 block을 공유합니다.",
+    detail: "앞부분이 같은 요청끼리 이미 만든 block을 공유한다.",
     href: "/cs/ai/prefix-caching-radix-attention",
   },
 ] as const;
@@ -31,13 +31,13 @@ type KVCacheStep = (typeof STEPS)[number]["id"];
 
 const CLOSURE: Record<KVCacheStep, string> = {
   fundamentals:
-    "KV cache는 요청마다 생기는 계산 상태입니다. Q는 현재 조회에 쓰고, K·V는 다음 위치에서도 읽도록 남깁니다.",
+    "KV cache는 요청마다 생기는 계산 상태다. Q는 현재 조회에 쓰고 끝나지만, K·V는 다음 위치에서도 읽도록 남긴다.",
   quantization:
-    "양자화는 KV의 위치나 head 수를 없애지 않습니다. 저장 원소의 표현 폭을 줄이고, 쓰기와 읽기 사이에 scale 계약을 추가합니다.",
+    "양자화는 KV의 위치나 head 수를 없애지 않는다. 저장 원소의 표현 폭을 줄이고, 쓰기와 읽기 사이에 scale 계약을 추가한다.",
   allocation:
-    "PagedAttention은 KV의 수학적 의미를 바꾸지 않고, 가변 길이 상태를 고정 크기 block으로 나눠 물리 공간에 배정합니다.",
+    "PagedAttention은 KV의 수학적 의미를 바꾸지 않고, 가변 길이 상태를 고정 크기 block으로 나눠 물리 공간에 배정한다.",
   reuse:
-    "Prefix cache는 모델·토큰·위치 조건이 같은 앞부분의 KV block만 재사용하며, 이후 다른 부분은 요청별로 갈라집니다.",
+    "Prefix cache는 모델·토큰·위치 조건이 같은 앞부분의 KV block만 재사용하며, 이후 다른 부분은 요청별로 갈라진다.",
 };
 
 export function KVCacheSeriesLocator({ current }: { current: KVCacheStep }) {
@@ -92,7 +92,7 @@ export function KVCacheSeriesLocator({ current }: { current: KVCacheStep }) {
         </div>
         <div className="border-l-2 border-primary/40 pl-3 text-[11px] leading-5 text-muted-foreground">
           <strong className="block text-foreground">같은 상태, 서로 다른 결정</strong>
-          무엇을 남길지, 어떤 숫자로 쓸지, 어디에 놓을지, 언제 공유할지는 각각 다른 단계가 결정합니다.
+          무엇을 남길지, 어떤 숫자로 쓸지, 어디에 놓을지, 언제 공유할지는 각각 다른 단계가 결정한다.
         </div>
       </div>
     </aside>

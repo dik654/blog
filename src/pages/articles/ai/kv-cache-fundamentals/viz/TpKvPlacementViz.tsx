@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
     holds: () => true,
     cellText: (g) => `h${g}`,
     summary: "서로 다른 기록 8벌 · 복제 1×",
-    note: "KV head가 8개이고 GPU도 8장이면 장마다 head 하나씩 맡습니다. 같은 기록이 두 장에 있지 않으므로 8장의 KV 공간을 모두 서로 다른 기록에 씁니다.",
+    note: "KV head가 8개이고 GPU도 8장이면 장마다 head 하나씩 맡는다. 같은 기록이 두 장에 있지 않으니 8장의 KV 공간이 모두 서로 다른 기록에 쓰인다.",
   },
   {
     label: "GQA · KV head 4",
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
     holds: () => true,
     cellText: (g) => `h${Math.floor(g / 2)}`,
     summary: "서로 다른 기록 4벌 · 복제 2×",
-    note: "KV head가 4개뿐인데 GPU가 8장이면 이웃한 두 장이 같은 head를 함께 듭니다. 같은 기록이 두 벌씩 있으므로 실제 담을 수 있는 token은 head 8개일 때의 절반입니다.",
+    note: "KV head가 4개뿐인데 GPU가 8장이면 이웃한 두 장이 같은 head를 함께 든다. 같은 기록이 두 벌씩이라 실제 담을 수 있는 token은 head 8개일 때의 절반이다.",
   },
   {
     label: "MLA · latent 1개",
@@ -58,7 +58,7 @@ const SCENES: readonly Scene[] = [
     holds: () => true,
     cellText: () => "c",
     summary: "서로 다른 기록 1벌 · 복제 8×",
-    note: "MLA는 모든 query head가 latent 하나(576차원)를 함께 읽어 나눌 KV head가 1개뿐입니다. 8장 모두 같은 latent 기록을 통째로 들고 있어 KV 용량은 GPU 한 장 몫입니다.",
+    note: "MLA는 모든 query head가 latent 하나(576차원)를 함께 읽으니 나눌 KV head가 1개뿐이다. 8장 모두 같은 latent 기록을 통째로 들고 있어 KV 용량은 GPU 한 장 몫이 된다.",
   },
   {
     label: "MLA + DCP 8",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     holds: (g, r) => g === r,
     cellText: (g) => `t${g}`,
     summary: "token을 8장에 번갈아 · 복제 1×",
-    note: "decode context parallel은 token 축을 나눕니다. vLLM 기본값은 token i를 GPU i % 8에 둡니다. 각 GPU가 부분 attention을 계산하고 층마다 결과를 합치는 통신이 붙습니다.",
+    note: "decode context parallel은 token 축을 나눈다. vLLM 기본값은 token i를 GPU i % 8에 둔다. 각 GPU가 부분 attention을 계산하고, 층마다 결과를 합치는 통신이 붙는다.",
   },
 ];
 
@@ -81,9 +81,9 @@ export default function TpKvPlacementViz() {
   return (
     <VizFrame
       eyebrow="KV placement under TP"
-      title="GPU 8장에 KV를 나눠 담을 때 무엇이 복제되는지 봅니다"
-      description="열 G0~G7은 GPU 8장, 세로 8칸은 한 요청의 token t0~t7입니다. 칸 색이 같으면 같은 KV 기록이고, 빈 칸은 그 GPU가 들지 않는 token입니다."
-      note="head 수와 GPU 수만 바꾼 모형입니다. 실제 byte는 본문 계산을 따릅니다."
+      title="GPU 8장에 KV를 나눠 담으면 무엇이 복제될까"
+      description="열 G0~G7은 GPU 8장, 세로 8칸은 한 요청의 token t0~t7이다. 칸 색이 같으면 같은 KV 기록이고 빈 칸은 그 GPU가 들지 않는 token이다."
+      note="head 수와 GPU 수만 바꾼 모형이다. 실제 byte는 본문 계산을 따른다."
     >
       <div
         id={scenes.playbackId}
