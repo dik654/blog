@@ -21,11 +21,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "실제 정답률", summary: "40 / 100 = 40%", denominator: ALL, numerator: ["goodPass", "goodFail"], note: "원 40개가 실제 정답입니다. 채점기의 판단과 상관없이 별도로 확인한 값입니다." },
-  { label: "채점기 통과율", summary: "50 / 100 = 50%", denominator: ALL, numerator: ["goodPass", "badPass"], note: "채운 칸 50개가 통과한 답입니다. 분모는 앞과 같은 100개이지만 세는 칸이 달라져 50%가 됩니다." },
-  { label: "통과한 답의 정답 비율", summary: "38 / 50 = 76%", denominator: ["goodPass", "badPass"], numerator: ["goodPass"], note: "이제 분모가 통과한 50개로 좁아집니다. 그중 채운 원 38개만 정답이고 채운 네모 12개는 잘못 통과한 오답입니다." },
-  { label: "정답을 놓치지 않는 비율", summary: "38 / 40 = 95%", denominator: ["goodPass", "goodFail"], numerator: ["goodPass"], note: "분모를 실제 정답 40개로 바꿉니다. 분자는 같은 38개인데 비율은 95%입니다. 빈 원 2개가 놓친 정답입니다." },
-  { label: "학습 신호에 섞이는 칸", summary: "잘못 통과 12 · 잘못 탈락 2", denominator: ALL, numerator: ["badPass", "goodFail"], note: "통과 여부만 받으면 네모 12개를 원 38개와 같은 방향으로 강화할 수 있고, 빈 원 2개에는 좋은 답을 줄이는 신호가 섞입니다." },
+  { label: "실제 정답률", summary: "40 / 100 = 40%", denominator: ALL, numerator: ["goodPass", "goodFail"], note: "원 40개가 실제 정답이다. 채점기의 판단과 상관없이 따로 확인한 값이다." },
+  { label: "채점기 통과율", summary: "50 / 100 = 50%", denominator: ALL, numerator: ["goodPass", "badPass"], note: "채운 칸 50개가 통과한 답이다. 분모는 그대로 100개인데 세는 칸이 달라져 50%가 된다." },
+  { label: "통과한 답의 정답 비율", summary: "38 / 50 = 76%", denominator: ["goodPass", "badPass"], numerator: ["goodPass"], note: "이제 분모가 통과한 50개로 좁아진다. 그 가운데 채운 원 38개만 정답이고, 채운 네모 12개는 잘못 통과한 오답이다." },
+  { label: "정답을 놓치지 않는 비율", summary: "38 / 40 = 95%", denominator: ["goodPass", "goodFail"], numerator: ["goodPass"], note: "분모를 실제 정답 40개로 바꾼다. 분자는 같은 38개인데 비율은 95%가 된다. 빈 원 2개가 놓친 정답이다." },
+  { label: "학습 신호에 섞이는 칸", summary: "잘못 통과 12 · 잘못 탈락 2", denominator: ALL, numerator: ["badPass", "goodFail"], note: "통과 여부만 받으면 네모 12개를 원 38개와 같은 방향으로 강화할 수 있고, 빈 원 2개에는 좋은 답을 줄이는 신호가 섞인다." },
 ];
 
 const COLOR: Record<Kind, string> = { goodPass: "#2563eb", goodFail: "#2563eb", badPass: "#d97706", badFail: "#d97706" };
@@ -51,8 +51,8 @@ export default function PassCountViz() {
   return (
     <SceneShell
       eyebrow="같은 100개, 다른 분모"
-      title="답 100개를 칸으로 세면 네 비율의 분모가 보입니다"
-      description="칸 하나가 답 하나입니다 (가정). 원은 정답, 네모는 오답, 채움은 통과, 빈 칸은 탈락입니다. 진한 칸이 분자, 연한 칸은 나머지 분모, 거의 안 보이는 칸은 분모 밖입니다."
+      title="답 100개를 칸으로 세면 네 비율의 분모가 보인다"
+      description="칸 하나가 답 하나다(가정). 원은 정답, 네모는 오답이고, 채운 칸은 통과, 빈 칸은 탈락이다. 진한 칸이 분자, 연한 칸은 분모의 나머지, 거의 안 보이는 칸은 분모 밖이다."
       ariaLabel="정답과 통과를 교차한 100칸에서 비율의 분모와 분자를 바꿔 보기"
       scenes={SCENES}
       render={(active) => {

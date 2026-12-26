@@ -2,7 +2,7 @@
 import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-const zoom = { path: ["1권 이론", "최적화", "Adam"], origin: { x: 66, y: 99 } } as const;
+const zoom = { path: ["1권 이론", "최적화", "Adam"], origin: { x: 66, y: 173 } } as const;
 type Cell = readonly [string, string, ShortNode["tone"]?];
 
 // 왼쪽은 부호를 남기는 계산, 오른쪽은 제곱하는 계산이다. 두 값이 만나는 곳은 맨 아래다.

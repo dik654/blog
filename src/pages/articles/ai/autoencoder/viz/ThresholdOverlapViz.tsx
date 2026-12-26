@@ -31,22 +31,22 @@ const SCENES = [
   {
     label: "τ를 낮게 두면",
     summary: summary(CASES[0]),
-    note: `점수가 겹치는 구간이 있으면 τ를 낮출수록 이상은 거의 다 잡히지만 정상 ${falseAlarms(CASES[0])}건이 경보가 됩니다.`,
+    note: `점수가 겹치는 구간이 있으면, τ를 낮출 때 이상은 거의 다 잡히는 대신 정상 ${falseAlarms(CASES[0])}건이 경보가 된다.`,
   },
   {
     label: "τ를 높게 두면",
     summary: summary(CASES[1]),
-    note: `τ를 올리면 잘못된 경보는 ${falseAlarms(CASES[1])}건으로 줄지만 이상 ${misses(CASES[1])}건을 놓칩니다. 그래서 τ는 training loss가 아니라 검증 자료와 경보 비용·놓침 비용을 비교해 고르는 운영 값입니다.`,
+    note: `τ를 올리면 잘못된 경보는 ${falseAlarms(CASES[1])}건으로 줄지만 이상 ${misses(CASES[1])}건을 놓친다. 그래서 τ는 training loss에서 나오지 않고, 검증 자료와 경보 비용·놓침 비용을 견줘 고르는 운영 값이다.`,
   },
   {
     label: "Decoder가 너무 강하면",
     summary: summary(CASES[2]),
-    note: `Decoder가 이상 sample까지 잘 복원하면 이상의 점수가 정상 쪽으로 내려옵니다. 같은 τ에서 놓친 이상이 ${misses(CASES[1])}건에서 ${misses(CASES[2])}건으로 늘어납니다.`,
+    note: `Decoder가 이상 sample까지 잘 복원하면 이상의 점수가 정상 쪽으로 내려온다. 같은 τ에서 놓친 이상이 ${misses(CASES[1])}건에서 ${misses(CASES[2])}건으로 늘어난다.`,
   },
   {
     label: "정상 양상이 빠지면",
     summary: summary(CASES[3]),
-    note: `학습에 없던 정상 계절 패턴(속 빈 점)이 큰 점수를 받아, 같은 τ에서 잘못된 경보가 ${falseAlarms(CASES[1])}건에서 ${falseAlarms(CASES[3])}건으로 늘어납니다. 이때는 τ를 옮기기보다 정상 coverage를 먼저 고칩니다.`,
+    note: `학습에 없던 정상 계절 패턴(속 빈 점)이 큰 점수를 받으면, 같은 τ에서 잘못된 경보가 ${falseAlarms(CASES[1])}건에서 ${falseAlarms(CASES[3])}건으로 늘어난다. 이때는 τ를 옮기기 전에 정상 coverage부터 고친다.`,
   },
 ] as const;
 
@@ -80,8 +80,8 @@ export default function ThresholdOverlapViz() {
   return (
     <SceneShell
       eyebrow="겹침과 판정값"
-      title="점수가 겹치면 τ는 잘못된 경보와 놓침을 맞바꿉니다"
-      description="점 하나가 검증 sample 하나입니다. 축 위 회색은 정상 100건, 축 아래 빨강은 원인이 확인된 이상 20건이며, 오른쪽일수록 복원 점수가 큽니다. τ 오른쪽 회색 점이 잘못된 경보, τ 왼쪽 빨간 점이 놓친 이상입니다. 점 배치는 절차를 보이려는 가정이며 측정 결과가 아닙니다."
+      title="점수가 겹치면 τ는 잘못된 경보와 놓침을 맞바꾼다"
+      description="점 하나가 검증 sample 하나다. 축 위 회색은 정상 100건, 축 아래 빨강은 원인이 확인된 이상 20건이고 오른쪽일수록 복원 점수가 크다. τ 오른쪽 회색 점이 잘못된 경보, τ 왼쪽 빨간 점이 놓친 이상이다. 점 배치는 절차를 보이려는 가정이며 측정 결과가 아니다."
       ariaLabel="정상과 이상 sample의 복원 점수 분포와 판정값 위치에 따른 잘못된 경보와 놓친 이상 수"
       scenes={SCENES}
       render={(active) => {

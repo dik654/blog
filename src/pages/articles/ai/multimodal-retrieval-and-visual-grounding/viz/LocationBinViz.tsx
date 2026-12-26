@@ -26,9 +26,9 @@ const sy = (value: number) => OY + value * SCALE;
 const ratio = (value: number) => (value / BIN_PX).toFixed(1);
 
 const SCENES = [
-  { label: "224px를 32칸씩", summary: "한 칸 7px · 칸 1,024개", note: "224px를 가로 32칸으로 나누면 한 칸의 폭은 224÷32=7px이고, 세로도 같습니다. 칸은 모두 32×32=1,024개이며 Kosmos-2는 이 칸 하나하나를 location token 하나로 씁니다." },
-  { label: "모서리를 칸으로", summary: "(66,45)→9열·6행 · (150,160)→21열·22행", note: "Box의 좌상단과 우하단 pixel 좌표를 7로 나눈 몫이 각각 몇 번째 칸인지 정합니다(0부터 셈). 모서리 하나가 칸 하나, 즉 location token 하나가 되어 text sequence 안에 들어갑니다." },
-  { label: "칸 안의 차이는 사라짐", summary: "다른 box · 같은 token", note: "주황 box는 좌상단이 3px·2px, 우하단이 2px·2px 다르지만 모서리가 같은 칸에 떨어집니다. 그래서 파란 box와 같은 token으로 적히고, 7px 칸보다 세밀한 위치 차이는 표현되지 않습니다." },
+  { label: "224px를 32칸씩", summary: "한 칸 7px · 칸 1,024개", note: "224px를 가로 32칸으로 나누면 한 칸의 폭은 224÷32=7px이고, 세로도 같다. 칸은 모두 32×32=1,024개이며 Kosmos-2는 이 칸 하나하나를 location token 하나로 쓴다." },
+  { label: "모서리를 칸으로", summary: "(66,45)→9열·6행 · (150,160)→21열·22행", note: "Box의 좌상단과 우하단 pixel 좌표를 7로 나눈 몫이 각각 몇 번째 칸인지 정한다(0부터 셈). 모서리 하나가 칸 하나, 즉 location token 하나가 되어 text sequence 안에 들어간다." },
+  { label: "칸 안의 차이는 사라짐", summary: "다른 box · 같은 token", note: "주황 box는 좌상단이 3px·2px, 우하단이 2px·2px 다르지만 모서리가 같은 칸에 떨어진다. 그래서 파란 box와 같은 token으로 적히고, 7px 칸보다 세밀한 위치 차이는 표현되지 않는다." },
 ] as const;
 
 const W = 360;
@@ -58,8 +58,8 @@ export default function LocationBinViz() {
   return (
     <SceneShell
       eyebrow="Kosmos-2 · location token"
-      title="좌표는 7px 칸 번호로 바뀌므로, 칸 안의 차이는 남지 않습니다"
-      description="왼쪽은 224px 이미지 위의 32×32 칸, 오른쪽은 box 모서리를 칸 번호로 바꾸는 계산입니다. 빨간 칸이 모서리가 떨어진 칸입니다. Box 좌표는 가정입니다."
+      title="좌표는 7px 칸 번호로 바뀌므로, 칸 안의 차이는 남지 않는다"
+      description="왼쪽은 224px 이미지 위의 32×32 칸, 오른쪽은 box 모서리를 칸 번호로 바꾸는 계산이다. 빨간 칸이 모서리가 떨어진 칸이며, box 좌표는 가정이다."
       ariaLabel="224 픽셀 이미지를 32 곱하기 32 칸으로 나누고 bounding box 모서리를 칸 번호로 양자화하는 과정"
       scenes={SCENES}
       render={(active) => (
@@ -124,7 +124,7 @@ export default function LocationBinViz() {
             />
           )}
           <text x={OX} y={H - 6} fontSize={11.5} fill={MUTED}>
-            열·행 번호는 0부터 셉니다
+            열·행 번호는 0부터 센다
           </text>
         </svg>
       )}

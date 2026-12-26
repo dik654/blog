@@ -10,7 +10,7 @@ const trace = [
 
 const steps = trace.map((row) => ({
   label: `${row.t}번째 기울기`,
-  body: `순방향은 발화 ${row.spike}을 냅니다. 역방향은 문턱 거리 ${row.distance}에 fast-sigmoid 기울기를 적용합니다.`,
+  body: `순방향은 발화 ${row.spike}을 낸다. 역방향은 문턱 거리 ${row.distance}에 fast-sigmoid 기울기를 적용한다.`,
 }));
 
 export default function SurrogateGradientViz() {
@@ -66,8 +66,7 @@ export default function SurrogateGradientViz() {
                 />
               </div>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                문턱에 가까울수록 막대가 깁니다. 이 값은 hard step의 정확한
-                미분이 아니라 학습에 쓰는 대체 신호입니다.
+                문턱에 가까울수록 막대가 길다. 이 값은 hard step의 정확한 미분이 아니라 학습에 쓰는 대체 신호다.
               </p>
             </div>
           </div>

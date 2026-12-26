@@ -1,0 +1,179 @@
+import type { ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+
+/**
+ * 장 흐름 그림의 곁가지 칸(AI 책 1권의 더 읽기·사례 글).
+ * 본편 칸과 장면 수는 그대로 두고, 모든 장면에 흐린 가지 칸을 점선으로 더한다.
+ * 한 칸에는 글을 둘까지 적는다(이름·역할 두 줄). 가지를 붙일 자리가 없는 장은 `move`로 본편 칸의 자리만 옮긴다
+ * (자리를 옮기면 그 장 글 큰 그림의 zoom.origin도 새 상자 가운데로 맞춘다).
+ */
+interface Branch {
+  id: string;
+  /** 글 slug → 가지 칸에 적는 짧은 이름. 둘이면 이름 줄과 역할 줄에 나눠 적는다. */
+  articles: readonly (readonly [slug: string, name: string])[];
+  x: number;
+  y: number;
+  h?: number;
+  /** 갈라지는 본편 칸의 상자 id */
+  from: readonly string[];
+  /** 같은 칸에 가지 칸이 더 있을 때 앞 가지 칸에 잇는다(화살표 없음). */
+  after?: string;
+}
+
+interface Chapter {
+  move?: Readonly<Record<string, Partial<Pick<ShortNode, "x" | "y" | "h">>>>;
+  branches: readonly Branch[];
+}
+
+const at = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: R[row] });
+/** 7장은 본편 칸 여덟 개가 무대를 다 채워, 낮은 상자 네 줄 아래에 가지 한 줄을 둔다. */
+const LOW = (col: 0 | 1, row: 0 | 1 | 2 | 3) => ({ x: C[col], y: 2 + row * 58, h: 40 });
+
+export const CHAPTER_BRANCHES = {
+  "token-to-next-token": {
+    branches: [{ id: "b1", articles: [["text-unicode-encoding", "유니코드 세기"]], ...at(1, 2), from: ["s2"] }],
+  },
+  "word-vectors": {
+    branches: [
+      { id: "b1", articles: [["word2vec-negative-sampling", "네거티브 샘플"], ["word2vec-prediction-objectives", "예측 목표"]], x: C[0], y: 52, from: ["table"] },
+      { id: "b2", articles: [["subword-static-embeddings", "조각 임베딩"]], x: C[0], y: 102, from: ["row"] },
+    ],
+  },
+  "linear-algebra": {
+    branches: [{ id: "b1", articles: [["math-numerical-precision-stability", "수치 정밀도"], ["math-high-dimensional-geometry", "고차원 기하"]], ...at(0, 1), from: ["bundle", "vec"] }],
+  },
+  "neural-networks": {
+    move: {
+      bundle: LOW(0, 0), perceptron: LOW(0, 1), network: LOW(0, 2), activation: LOW(0, 3),
+      softmax: LOW(1, 3), entropy: LOW(1, 2), autodiff: LOW(1, 1), backprop: LOW(1, 0),
+    },
+    branches: [{ id: "b1", articles: [["rectifier-activations", "ReLU·스파이크"], ["spiking-neural-networks", ""]], x: C[0], y: 234, h: 34, from: ["activation"] }],
+  },
+  "optimization": {
+    move: { start: at(0, 1), sgd: at(0, 0), momentum: at(1, 2), adam: at(0, 2), bytes: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["math-gradient-descent-convergence", "수렴 조건"], ["math-optimization-convexity", "볼록성"]], ...at(1, 0), from: ["sgd"] },
+      { id: "b2", articles: [["math-optimization-objectives", "목적과 제약"]], ...at(1, 1), from: [], after: "b1" },
+      { id: "b3", articles: [["matrix-orthogonal-optimizers", "직교 옵티마이저"]], ...at(1, 3), from: ["adam"] },
+    ],
+  },
+  "encoder-bert": {
+    move: { mlm: at(1, 2) },
+    branches: [
+      { id: "b1", articles: [["bert-task-heads", "태스크 헤드"]], ...at(0, 1), from: ["bert"] },
+      { id: "b2", articles: [["bert-pretraining-objectives", "사전학습 목표"]], ...at(0, 2), from: ["mlm"] },
+    ],
+  },
+  "training-stages": {
+    branches: [
+      { id: "b1", articles: [["llm-dataset-engineering-and-cleaning", "데이터 정제"], ["qwen-korean-consistency", "한국어 일관성"]], ...at(0, 1), from: ["stages"] },
+      { id: "b2", articles: [["smoothie-qwen-weight-editing", "가중치 편집"]], ...at(0, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["qwen-korean-reasoning-posttraining", "추론 재학습"], ["synthetic-data-and-data-flywheel", "합성 데이터"]], ...at(1, 2), from: ["sft"] },
+    ],
+  },
+  "alignment": {
+    branches: [
+      { id: "b1", articles: [["constitutional-ai", "헌법 AI"], ["open-r1", "Open-R1"]], ...at(0, 1), from: ["pair", "rlhf"] },
+      { id: "b2", articles: [["reward-design-for-verifiable-rl", "보상 설계"], ["rl-foundations-for-llm-post-training", "RL 기초"]], ...at(0, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["kto", "KTO"], ["orpo", "ORPO"]], ...at(1, 2), from: ["dpo"] },
+    ],
+  },
+  "constrained-output": {
+    move: { policy: at(1, 2) },
+    branches: [{ id: "b1", articles: [["cfg-pushdown-automata", "CFG·PDA"], ["incremental-parsing-tree-sitter", "증분 파싱"]], ...at(0, 1), from: ["grammar"] }],
+  },
+  "long-context": {
+    move: { mix: at(1, 1), win: at(1, 3) },
+    branches: [
+      { id: "b1", articles: [["differential-attention", "차분 어텐션"], ["multi-head-latent-attention-mechanics", "잠재 KV"]], ...at(0, 1), from: ["rec"] },
+      { id: "b2", articles: [["fast-weight-memory-and-chunkwise-recurrence", "빠른 가중치"]], ...at(0, 2), from: ["mix"] },
+      { id: "b3", articles: [["learned-sparse-attention", "학습 희소"]], ...at(0, 3), from: ["win"] },
+    ],
+  },
+  "mixture-of-experts": {
+    move: { ledger: at(1, 2) },
+    branches: [{ id: "b1", articles: [["moe-routing-and-load-balancing", "라우팅 균형"]], ...at(0, 1), from: ["moe"] }],
+  },
+  "efficiency-and-thinking": {
+    move: { cost: at(1, 2) },
+    branches: [
+      { id: "b1", articles: [["total-vs-active-parameters", "총·활성 수"]], ...at(0, 1), from: ["map"] },
+      { id: "b2", articles: [["looped-depth-and-recursive-models", "반복 깊이"]], ...at(0, 2), from: ["think"] },
+      { id: "b3", articles: [["capability-price-and-benchmark-saturation", "가격과 포화"]], ...at(0, 3), from: ["cost"] },
+    ],
+  },
+  "model-architectures": {
+    branches: [
+      { id: "b1", articles: [["kimi-k3-depth-routing", "층 건너기"], ["kimi-k3-latent-moe", "전문가 폭"]], ...at(0, 1), from: ["kimi"] },
+      { id: "b2", articles: [["kimi-k3-sequence-mixer", "과거 읽기"]], ...at(0, 2), from: [], after: "b1" },
+    ],
+  },
+  "recurrent-models": {
+    move: { lstm: at(1, 2), translate: at(1, 3) },
+    branches: [
+      { id: "b1", articles: [["rnn-language-model", "RNN 언어모델"]], ...at(0, 1), from: ["state"] },
+      { id: "b2", articles: [["gru", "GRU"]], ...at(0, 2), from: ["lstm"] },
+    ],
+  },
+  "autoencoders": {
+    move: { denoise: at(1, 2), sparse: at(1, 3) },
+    branches: [{ id: "b1", articles: [["reconstruction-anomaly-detection", "이상 탐지"]], ...at(0, 1), from: ["ae"] }],
+  },
+  "generative-basics": {
+    move: { latent: at(1, 2), vae: at(1, 3) },
+    branches: [
+      { id: "b1", articles: [["adversarial-density-ratios", "밀도비"], ["normalizing-flows", "정규화 흐름"]], ...at(0, 1), from: ["theory"] },
+      { id: "b2", articles: [["score-based-generative-models", "점수 기반"]], ...at(0, 2), from: [], after: "b1" },
+    ],
+  },
+  "gan": {
+    branches: [{ id: "b1", articles: [["gan-conditional-evaluation", "조건부 평가"], ["gan-wasserstein-critics", "WGAN critic"]], ...at(1, 2), from: ["dynamics"] }],
+  },
+  "diffusion": {
+    move: { latent: at(1, 2), denoiser: at(1, 3), stack: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["diffusion-language-models", "확산 언어"]], ...at(0, 1), from: ["corrupt"] },
+      { id: "b2", articles: [["visual-representation-tokenizers", "시각 토크나이저"]], ...at(0, 2), from: ["latent"] },
+    ],
+  },
+  "image-model-adaptation": {
+    move: { icl: at(1, 2) },
+    branches: [
+      { id: "b1", articles: [["generative-measurement-controls", "측정 통제"], ["image-lora-dataset-and-captions", "학습 자료"]], ...at(0, 1), from: ["scope"] },
+      { id: "b2", articles: [["generative-identity-diversity", "인물 다양성"], ["masked-edit-verb-routing", "마스크 편집"]], ...at(0, 2), from: ["icl"] },
+      { id: "b3", articles: [["negative-result-3d-face-control", "3D 얼굴"], ["reference-identity-pose-separation", "참조 자세"]], ...at(0, 3), from: [], after: "b2" },
+      { id: "b4", articles: [["removal-is-not-inpainting", "지우기"], ["roi-resolution-identity-budget", "얼굴 해상도"]], ...at(1, 3), from: ["icl"] },
+    ],
+  },
+  "vision": {
+    move: { res: at(1, 2), task: at(1, 3), vlm: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["cnn-translation-equivariance", "평행 이동"], ["depthwise-separable-convolution", "분리 합성곱"]], ...at(0, 1), from: ["cnn"] },
+      { id: "b2", articles: [["sam3-promptable-concept-segmentation", "SAM 3"], ["multimodal-retrieval-and-visual-grounding", "검색·위치"]], ...at(0, 2), from: ["task", "vlm"] },
+    ],
+  },
+  "robot-action": {
+    branches: [
+      { id: "b1", articles: [["vision-language-navigation", "길찾기"]], ...at(0, 1), from: ["gap"] },
+      { id: "b2", articles: [["imitation-learning-and-policy-generalization", "모방 학습"]], ...at(1, 2), from: ["action"] },
+    ],
+  },
+} as const satisfies Readonly<Record<string, Chapter>>;
+
+/** 장 흐름의 장면 하나에 그 장의 가지 칸을 더한다. `scenes: [...].map(withBranches("gan"))`처럼 쓴다. */
+export function withBranches(chapterId: keyof typeof CHAPTER_BRANCHES) {
+  const { move = {}, branches }: Chapter = CHAPTER_BRANCHES[chapterId];
+  return (scene: ShortScene): ShortScene => {
+    const nodes = scene.diagram.nodes.map((node) => ({ ...node, ...move[node.id] }));
+    const edges = [...(scene.diagram.edges ?? [])];
+    for (const { id, articles, x, y, h, from, after } of branches) {
+      const [first, second] = articles.map(([, name]) => name);
+      const drawn = from.filter((parent) => nodes.some((node) => node.id === parent));
+      if (after ? !nodes.some((node) => node.id === after) : drawn.length === 0) continue;
+      nodes.push({ id, label: first, role: h && h < 40 ? undefined : second || "곁가지", x, y, h, tone: "muted" });
+      for (const parent of drawn) edges.push({ from: parent, to: id, dashed: true });
+      if (after) edges.push({ from: after, to: id, dashed: true, dir: "none" });
+    }
+    return { ...scene, diagram: { ...scene.diagram, nodes, edges } };
+  };
+}

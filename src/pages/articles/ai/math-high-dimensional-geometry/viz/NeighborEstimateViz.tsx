@@ -22,18 +22,18 @@ const py = (value: number) => BASE - (value / 50) * (BASE - TOP);
 const path = (values: readonly number[]) => values.map((value, index) => `${px(index).toFixed(1)},${py(value).toFixed(1)}`).join(" ");
 
 const SCENES = [
-  { label: "ImageNet", summary: "26 → 38 → 43 → 43", note: "같은 자료에서도 추정에 쓰는 이웃 수를 바꾸면 값이 26에서 43까지 움직입니다. 이 이웃 수는 JL의 출력 차원 k와 다른 설정입니다." },
-  { label: "MNIST", summary: "7 → 11 → 12 → 13", note: "MNIST는 같은 표에서 7부터 13입니다. 두 자료 모두 하나의 고정된 값이 아니라 자료와 추정법에 묶인 실험 결과입니다." },
-  { label: "폭 32와 견주기", summary: "MNIST 위 · ImageNet 범위 안", note: "폭 32는 MNIST의 네 값보다 크지만 ImageNet에서는 26보다 크고 38·43·43보다 작습니다. 어느 쪽도 복원 품질의 보장은 아닙니다." },
+  { label: "ImageNet", summary: "26 → 38 → 43 → 43", note: "같은 자료에서도 추정에 쓰는 이웃 수를 바꾸면 값이 26에서 43까지 움직인다. 이 이웃 수는 JL의 출력 차원 k와 다른 설정이다." },
+  { label: "MNIST", summary: "7 → 11 → 12 → 13", note: "MNIST는 같은 표에서 7부터 13이다. 두 자료 모두 고정된 값 하나가 아니라 자료와 추정법에 묶인 실험 결과다." },
+  { label: "폭 32와 견주기", summary: "MNIST 위 · ImageNet 범위 안", note: "폭 32는 MNIST의 네 값보다 크지만 ImageNet에서는 26보다 크고 38·43·43보다 작다. 어느 쪽도 복원 품질의 보장은 아니다." },
 ] as const;
 
 export default function NeighborEstimateViz() {
   return (
     <SceneShell
       eyebrow="추정치와 중간 폭"
-      title="폭 32는 한 자료의 위에, 다른 자료의 범위 안에 놓입니다"
-      description="가로는 추정에 쓴 이웃 수, 세로는 추정한 내재 차원입니다. 이웃 수 네 개를 같은 간격으로 놓았습니다."
-      note="값은 Pope 등 ICLR 2021 표 1입니다. 폭 32는 본문의 설계 가정이며 측정 결과가 아닙니다."
+      title="폭 32는 한 자료의 위에, 다른 자료의 범위 안에 놓인다"
+      description="가로는 추정에 쓴 이웃 수, 세로는 추정한 내재 차원이다. 이웃 수 네 개는 같은 간격으로 놓았다."
+      note="값은 Pope 등 ICLR 2021 표 1에서 가져왔다. 폭 32는 본문의 설계 가정이며 측정 결과가 아니다."
       ariaLabel="이웃 수에 따른 내재 차원 추정치와 폭 32 비교"
       scenes={SCENES}
       render={(active) => (

@@ -18,10 +18,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "S1에서 시작해 S6(goal)에 도달해야만 reward +1을 받는 sparse reward 환경입니다. 그 전까지는 어떤 step도 0입니다.",
-  "세 번의 독립 rollout이 각각 S3·S2·S4에서 멈췄습니다. 셋 다 목표에 못 미쳐 reward는 여전히 0이라 policy가 어느 방향이 나은지 배울 신호가 없습니다.",
-  "같은 경로에 process reward를 주면 S1→S6 진척 비율만큼 매 step마다 값을 받습니다. S3까지 갔다면 이미 0.5라는 부분 신호가 남습니다.",
-  "중간 상태에서도 0이 아닌 신호를 얻으므로 어느 방향이 더 나았는지 비교할 근거가 생깁니다. 신호가 촘촘하다고 올바른 정책으로 수렴한다고 보장되지는 않습니다.",
+  "S1에서 출발해 S6(goal)에 닿아야만 reward +1을 받는 sparse reward 환경이다. 그전까지는 어느 step이든 0이다.",
+  "독립된 세 rollout이 각각 S3·S2·S4에서 멈췄다. 셋 다 목표에 못 미쳐 reward가 0뿐이니, policy는 어느 방향이 나은지 배울 신호를 얻지 못한다.",
+  "같은 경로에 process reward를 주면 step마다 S1→S6 진척 비율만큼 값을 받는다. S3까지만 가도 0.5라는 부분 신호가 남는다.",
+  "중간 상태에서도 0이 아닌 신호가 생기므로 어느 방향이 더 나았는지 견줄 근거가 생긴다. 다만 신호가 촘촘하다고 올바른 정책으로 수렴한다는 보장은 없다.",
 ] as const;
 
 const STATIONS = ["S1", "S2", "S3", "S4", "S5", "S6"] as const;
@@ -38,9 +38,9 @@ export default function RewardDesignForVerifiableRlViz() {
   return (
     <VizFrame
       eyebrow="Sparse reward · process reward"
-      title="같은 경로에서 sparse reward는 신호가 없고 process reward는 매 step 신호를 남깁니다"
-      description="위 행은 S1~S6 station, 가운데 점은 세 rollout이 멈춘 자리, 아래 막대는 각 station의 reward 값입니다."
-      note="실제로는 수십~수백 rollout을 병렬로 굴리고 reward 함수 하나를 여러 trajectory에 반복 적용합니다. 그림은 3개 rollout·6-station 경로로 단순화했습니다."
+      title="같은 경로에서 sparse reward는 신호가 없고 process reward는 step마다 신호를 남긴다"
+      description="위 행은 S1~S6 station, 가운데 점은 세 rollout이 멈춘 자리, 아래 막대는 station마다의 reward 값이다."
+      note="실제로는 수십~수백 rollout을 병렬로 돌리며 reward 함수 하나를 여러 trajectory에 거듭 적용한다. 그림은 rollout 3개와 6-station 경로로 단순화했다."
     >
       <div
         id={scenes.playbackId}

@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 2부 7장 ‘신경망과 역전파’ 흐름. 부 층 7장 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로는 "1권 이론 › 왜 되나 › 신경망과 역전파"이다.
@@ -119,5 +120,5 @@ export const NEURAL_NETWORKS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "Softmax와 교차 엔트로피를 함께 미분하면 점수의 변화율은 예측에서 정답을 뺀 값이다. 예측 (2/3, 1/3)에서 정답 (0, 1)을 빼면 (2/3, −2/3)이다. 이 값을 입력 행렬의 전치와 곱해 가중치의 변화율을, 행으로 합쳐 편향의 변화율을 만들며, 변화율의 모양은 원래 수의 모양과 같아야 한다. 이렇게 얻은 변화율이 다음 장에서 곱할 수를 고치는 재료가 된다.",
       mentions: ["역전파", "(2/3, −2/3)"],
     },
-  ],
+  ].map(withBranches("neural-networks")),
 };

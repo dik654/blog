@@ -29,22 +29,22 @@ const SCENES = [
   {
     label: "목록 수신",
     summary: "key = tenant · user · role · server revision",
-    note: "0분에 tools/list를 받습니다. 이 목록은 받은 사용자의 tenant·user·role과 server revision 조합에 묶인 cache입니다. 다른 조합이 같은 목록을 재사용하지 않습니다.",
+    note: "0분에 tools/list를 받는다. 이 목록 cache는 받은 사용자의 tenant·user·role과 server revision 조합에 묶이므로 다른 조합이 같은 목록을 재사용하지 않는다.",
   },
   {
     label: "TTL 동안 재사용",
     summary: `t_refresh = ${T_LISTED} + ${TTL} = ${T_REFRESH}분`,
-    note: "TTL을 10분으로 가정하면 10분까지는 목록을 다시 받지 않습니다. 이 식이 정하는 것은 목록을 언제 새로 받을지뿐입니다.",
+    note: "TTL을 10분으로 가정하면 10분까지는 목록을 다시 받지 않는다. 이 식이 정하는 것은 목록을 언제 새로 받을지뿐이다.",
   },
   {
     label: "중간에 role이 바뀌면",
     summary: "목록엔 남아 있어도 5분 호출은 거부",
-    note: "4분에 role이 바뀌어 tickets.create 권한이 빠졌고 변경 알림은 오지 않았다고 가정합니다. 목록 cache는 10분까지 유효해 tool이 여전히 보입니다. 5분의 tools/call은 그 시점 policy로 다시 검사돼 거부됩니다. 권한까지 cache했다면 이 호출이 오래된 권한으로 통과합니다.",
+    note: "4분에 role이 바뀌어 tickets.create 권한이 빠졌는데 변경 알림은 오지 않았다고 가정한다. 목록 cache가 10분까지 유효해 tool은 여전히 보이지만, 5분의 tools/call은 그 시점 policy로 다시 검사돼 거부된다. 권한까지 cache했다면 이 호출은 오래된 권한으로 통과했을 것이다.",
   },
   {
     label: "변경 알림이 오면",
     summary: "TTL 전 4분에 목록 무효화",
-    note: "Permission change notification이 오면 10분을 기다리지 않고 그때 목록을 무효화하고 새로 받습니다. 그래도 호출마다 하는 authorization 검사는 그대로 남습니다.",
+    note: "Permission change notification이 오면 10분을 기다리지 않고 그때 목록을 무효화해 새로 받는다. 그래도 호출마다 하는 authorization 검사는 그대로 남는다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function ListCacheTimelineViz() {
   return (
     <SceneShell
       eyebrow="Catalog freshness ≠ 권한"
-      title="목록 cache의 시계와 호출 권한 검사는 따로 돕니다"
-      description="가로축은 분 단위 시각입니다. 0분 수신, TTL 10분, 4분 role 변경, 5분 호출은 모두 예시로 고른 값입니다(가정)."
+      title="목록 cache의 시계와 호출 권한 검사는 따로 돈다"
+      description="가로축은 분 단위 시각이다. 0분 수신, TTL 10분, 4분 role 변경, 5분 호출은 모두 예시로 고른 값이다(가정)."
       ariaLabel="tools/list cache의 TTL 시간선과 tools/call 시점 권한 검사를 분리해 보여 주는 장면"
       scenes={SCENES}
       render={(active) => {

@@ -12,7 +12,7 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "세 묶음",
-      title: "층 78개가 세 묶음으로 나뉩니다",
+      title: "층 78개가 세 묶음으로 나뉜다",
       subtitle: "앞 26 · 가운데 28 · 뒤 24",
       diagram: {
         nodes: [
@@ -25,13 +25,13 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "pre", to: "loop", kind: "payload" }],
         highlight: ["loop"],
       },
-      takeaway: "설정 파일의 은닉층은 **78**이고 가운데 묶음이 28층입니다",
-      narration: "앞 26층 다음에 가운데 28층이 있고 뒤 24층이 이어져 합이 78층입니다. 가운데 묶음이 이 글의 주인공입니다.",
+      takeaway: "설정 파일의 은닉층은 **78**이고 가운데 묶음이 28층이다",
+      narration: "앞 26층 다음에 가운데 28층이 있고 뒤 24층이 이어져 합이 78층이다. 가운데 묶음이 이 글의 주인공이다.",
       mentions: ["가운데 묶음", "설정 파일"],
     },
     {
       label: "되돌이",
-      title: "가운데 묶음의 출력이 같은 묶음으로 돌아옵니다",
+      title: "가운데 묶음의 출력이 같은 묶음으로 돌아온다",
       subtitle: "가중치는 한 벌, 통과는 두 번",
       diagram: {
         nodes: [
@@ -48,8 +48,8 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "loop", to: "again", kind: "payload" }],
         highlight: ["again"],
       },
-      takeaway: "둘째 바퀴는 **같은 가중치**를 다시 씁니다",
-      narration: "첫 바퀴가 낸 은닉 상태를 토큰으로 바꾸지 않고 그대로 같은 28층에 다시 넣습니다. 새 층이 아니라 같은 층의 두 번째 통과입니다.",
+      takeaway: "둘째 바퀴는 **같은 가중치**를 다시 쓴다",
+      narration: "첫 바퀴가 낸 은닉 상태를 토큰으로 바꾸지 않고 그대로 같은 28층에 다시 넣는다. 새 층이 아니라 같은 층의 두 번째 통과다.",
       mentions: ["같은 28층", "둘째 바퀴", "은닉 상태"],
     },
     {
@@ -65,14 +65,14 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         edges: [{ from: "again", to: "mem", dir: "none", dashed: true }, { from: "again", to: "cmp" }],
         highlight: ["mem", "cmp"],
       },
-      takeaway: "저장은 **78**, 입력이 지나가는 층은 **106**입니다",
-      narration: "층 하나를 두 번 지나가도 저장한 층은 78 그대로입니다. 입력이 실제로 지나간 층은 26 + 28×2 + 24로 106입니다.",
+      takeaway: "저장은 **78**, 입력이 지나가는 층은 **106**이다",
+      narration: "층 하나를 두 번 지나가도 저장한 층은 78 그대로다. 입력이 실제로 지나간 층은 26 + 28×2 + 24로 106이다.",
       mentions: ["저장한 층", "지나간 층"],
     },
     {
       label: "비교",
-      title: "메모리는 줄고 연산은 늘어납니다",
-      subtitle: "106층을 따로 쌓은 모델, 78층 모델과 견줍니다",
+      title: "메모리는 줄고 연산은 늘어난다",
+      subtitle: "106층을 따로 쌓은 모델, 78층 모델과 견준다",
       diagram: {
         nodes: [
           { id: "mem", label: "저장한 층", role: "78 (1바퀴)", x: C[0], y: R[0], tone: "store" },
@@ -83,13 +83,13 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         edges: [{ from: "mem", to: "m2" }, { from: "cmp", to: "c2" }],
         highlight: ["m2", "c2"],
       },
-      takeaway: "**메모리는 줄고 연산은 늘어납니다**",
-      narration: "저장하는 층이 78이라 메모리는 106층을 따로 쌓은 모델의 0.736배이고, 지나가는 층이 106이라 연산은 78층 모델보다 약 36퍼센트 늘어납니다.",
+      takeaway: "**메모리는 줄고 연산은 늘어난다**",
+      narration: "저장하는 층이 78이라 메모리는 106층을 따로 쌓은 모델의 0.736배이고, 지나가는 층이 106이라 연산은 78층 모델보다 약 36퍼센트 늘어난다.",
       mentions: ["메모리", "연산"],
     },
     {
       label: "바퀴 수",
-      title: "바퀴를 바꾸면 같은 가중치로 계산량이 달라집니다",
+      title: "바퀴를 바꾸면 같은 가중치로 계산량이 달라진다",
       subtitle: "1~4바퀴(설명용 가정)",
       diagram: {
         nodes: [
@@ -102,14 +102,14 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: 138, text: "28층씩 늘어남", anchor: "middle", tone: "muted" }],
         highlight: ["r3", "r4"],
       },
-      takeaway: "바퀴마다 계산이 **28층씩** 늘어납니다",
-      narration: "가운데 28층이 한 바퀴 늘 때마다 통과 횟수가 28씩 늘어 78, 106, 134, 162가 되고, 3바퀴와 4바퀴가 그 연장선입니다. 모델이 이 바퀴 수를 모두 지원한다는 뜻은 아니고 식을 확인하는 가정입니다.",
+      takeaway: "바퀴마다 계산이 **28층씩** 늘어난다",
+      narration: "가운데 28층이 한 바퀴 늘 때마다 통과 횟수가 28씩 늘어 78, 106, 134, 162가 되고, 3바퀴와 4바퀴가 그 연장선이다. 모델이 이 바퀴 수를 모두 지원한다는 뜻은 아니고 식을 확인하는 가정이다.",
       mentions: ["3바퀴", "4바퀴", "28층씩"],
     },
     {
       label: "구조 확인",
       title: "설정 파일이 알려 주는 것",
-      subtitle: "층 수와 바퀴 수는 확인됩니다",
+      subtitle: "층 수와 바퀴 수는 확인된다",
       diagram: {
         nodes: [
           { id: "cmp", label: "지나간 층", role: "106 (2바퀴)", x: C[0], y: R[0], tone: "muted" },
@@ -119,13 +119,13 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         edges: [{ from: "cfg", to: "cmp", dir: "none" }, { from: "cfg", to: "card", dir: "none", dashed: true }],
         highlight: ["cfg", "card"],
       },
-      takeaway: "구조는 설정 파일로 **확인**됩니다",
-      narration: "층 수와 바퀴 수는 설정 파일에서 확인했습니다. 그러나 카드 문구의 2조~3조 파라미터급이라는 비교에는 조건이 적혀 있지 않습니다.",
+      takeaway: "구조는 설정 파일로 **확인**된다",
+      narration: "층 수와 바퀴 수는 설정 파일에서 확인했다. 그러나 카드 문구의 2조~3조 파라미터급이라는 비교에는 조건이 적혀 있지 않다.",
       mentions: ["설정 파일", "카드 문구"],
     },
     {
       label: "검증 전",
-      title: "남은 물음은 검증 전입니다",
+      title: "남은 물음은 검증 전이다",
       subtitle: "KV 캐시와 독립 평가",
       diagram: {
         nodes: [
@@ -137,8 +137,8 @@ export const LOOP_LEDGER_SHORT: ShortExplainerSpec = {
         edges: [{ from: "cfg", to: "kv", dir: "none", dashed: true }],
         highlight: ["kv", "ind"],
       },
-      takeaway: "이득은 **검증 전**입니다",
-      narration: "KV 캐시를 바퀴마다 따로 저장하는지는 확인되지 않았고 독립 평가도 찾지 못했습니다.",
+      takeaway: "이득은 **검증 전**이다",
+      narration: "KV 캐시를 바퀴마다 따로 저장하는지는 확인되지 않았고 독립 평가도 찾지 못했다.",
       mentions: ["KV 캐시", "독립 평가"],
     },
   ],

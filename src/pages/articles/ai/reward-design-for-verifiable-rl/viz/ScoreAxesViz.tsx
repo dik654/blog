@@ -8,9 +8,9 @@ import SceneShell from "./SceneShell";
 const SLOTS = ["행동1", "행동2", "행동3", "행동4", "행동5", "행동6", "결과"] as const;
 
 const SCENES = [
-  { label: "Sparse outcome", summary: "최종 결과를 한 번 채점", marks: [6], often: "드묾: 한 번", target: "마지막 결과", note: "작업이 끝난 뒤 결과에만 점수를 줍니다. 앞의 행동 여섯 개에는 점수가 찍히지 않습니다." },
-  { label: "Dense process", summary: "중간 행동을 자주 검사", marks: [0, 1, 2, 3, 4, 5], often: "자주: 단계마다", target: "중간 행동", note: "행동마다 검사해 점수를 줍니다. 빈도와 대상이 앞 장면과 동시에 바뀌어 두 축이 하나처럼 보이기 쉽습니다." },
-  { label: "일부 단계만 process", summary: "대상은 그대로, 빈도만 줄임", marks: [1, 4], often: "일부 단계 (2·5번, 가정)", target: "중간 행동", note: "대상은 여전히 중간 행동인데 자주 주지는 않습니다. 그래서 process가 곧 dense는 아니고, 두 분류는 완전히 같지 않습니다." },
+  { label: "Sparse outcome", summary: "최종 결과를 한 번 채점", marks: [6], often: "드묾: 한 번", target: "마지막 결과", note: "작업이 끝난 뒤 결과에만 점수를 준다. 앞의 행동 여섯 개에는 점수가 찍히지 않는다." },
+  { label: "Dense process", summary: "중간 행동을 자주 검사", marks: [0, 1, 2, 3, 4, 5], often: "자주: 단계마다", target: "중간 행동", note: "행동마다 검사해 점수를 준다. 빈도와 대상이 앞 장면과 한꺼번에 바뀌어서 두 축이 하나처럼 보이기 쉽다." },
+  { label: "일부 단계만 process", summary: "대상은 그대로, 빈도만 줄임", marks: [1, 4], often: "일부 단계 (2·5번, 가정)", target: "중간 행동", note: "대상은 여전히 중간 행동이지만 자주 주지는 않는다. process라고 곧 dense는 아니니 두 분류는 똑같지 않다." },
 ] as const;
 
 const BOX_W = 44;
@@ -21,8 +21,8 @@ export default function ScoreAxesViz() {
   return (
     <SceneShell
       eyebrow="빈도와 대상"
-      title="점수를 언제 주는지와 무엇에 주는지는 따로 움직입니다"
-      description="5절의 여섯 행동과 최종 결과를 한 줄로 놓았습니다 (가정). 위의 점이 점수를 주는 자리입니다."
+      title="점수를 언제 주느냐와 무엇에 주느냐는 따로 움직인다"
+      description="5절의 여섯 행동과 최종 결과를 한 줄에 놓았다(가정). 위의 점이 점수를 주는 자리다."
       ariaLabel="여섯 행동과 최종 결과 가운데 점수를 주는 자리의 세 가지 경우"
       scenes={SCENES}
       render={(active) => {

@@ -2,7 +2,7 @@
 import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-const zoom = { path: ["1권 이론", "출력 형식을 강제한다", "요청별 검사"], origin: { x: 66, y: 99 } } as const;
+const zoom = { path: ["1권 이론", "출력 형식을 강제한다", "요청별 검사"], origin: { x: 222, y: 173 } } as const;
 type Cell = readonly [string, string, ShortNode["tone"]?];
 type Pair = [Cell, Cell];
 

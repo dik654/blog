@@ -99,6 +99,7 @@ let sceneCount = 0;
 try {
   const { ARTICLE_FLOWS, loadArticleSpec } = await server.ssrLoadModule(ledgerModule);
   const { BOOK_FLOWS } = await server.ssrLoadModule("/src/content/book-toc/flow/index.ts");
+  const { AI_BRANCHES: branches } = await server.ssrLoadModule("/src/content/book-toc/flow/ai-branches.ts");
   const { findBookNeighbors } = await server.ssrLoadModule("/src/content/book-toc/resolve.ts");
   const bookSpecIds = new Set(Object.values(BOOK_FLOWS).flatMap((entries) => Object.values(entries).map((e) => e.spec.id)));
   const seen = new Map();
@@ -151,8 +152,13 @@ try {
         const scene = chapterEntry.scenes.find(({ target }) =>
           target !== null && (target.includes("/") ? target : `${found.book.category}/${target}`) === route(category, slug),
         );
-        if (!scene) fail(`${where}: 장 흐름 그림 "${chapterEntry.id}"에 이 글 장면이 없다`);
-        else if (!scene.position?.input?.trim() || !scene.position.label?.trim() || !scene.position.output?.trim()) {
+        // 곁가지 글은 장면 대신 곁가지 원장(flow/ai-branches.ts)에 위치를 둔다.
+        const branch = scene ? undefined : branches[route(category, slug)];
+        const position = scene?.position ?? branch?.position;
+        if (!scene && !branch) fail(`${where}: 장 흐름 그림 "${chapterEntry.id}"에 이 글 장면도 곁가지 위치도 없다`);
+        else if (branch && !found.chapter.main.some((s) => s.route === branch.parent)) {
+          fail(`${where}: 곁가지 원장의 parent "${branch.parent}"가 이 장의 본문 글이 아니다`);
+        } else if (!position?.input?.trim() || !position.label?.trim() || !position.output?.trim()) {
           fail(`${where}: 장 위치 그림에 입력, 현재 글이 맡은 일, 출력이 모두 필요하다`);
         }
       }

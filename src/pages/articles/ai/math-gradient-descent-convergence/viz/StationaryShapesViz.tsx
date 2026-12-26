@@ -8,9 +8,9 @@ import SceneShell from "./SceneShell";
  * 셋째 함수만 두 입력의 곡면이라 3D이고, 낮은 시점으로 두 단면이 모두 원점에서 올라가고 내려가게 보입니다.
  */
 const SCENES = [
-  { label: "x²", summary: "기울기 0 · 주변보다 낮음", note: "입력이 하나인 함수입니다. 원점에서 어느 쪽으로 가도 값이 커지므로 주변보다 낮습니다." },
-  { label: "−x²", summary: "기울기 0 · 주변보다 높음", note: "기울기는 똑같이 0이지만 어느 쪽으로 가도 값이 작아집니다. 원점이 주변보다 높습니다." },
-  { label: "x²−y²", summary: "기울기 0 · 방향마다 다름", note: "x 방향으로 가면 커지고 y 방향으로 가면 작아집니다. 이런 곳을 안장점이라 합니다. 기울기 0만 보고는 앞의 두 경우와 구별되지 않습니다." },
+  { label: "x²", summary: "기울기 0 · 주변보다 낮음", note: "입력이 하나인 함수다. 원점에서 어느 쪽으로 가도 값이 커지므로 주변보다 낮다." },
+  { label: "−x²", summary: "기울기 0 · 주변보다 높음", note: "기울기는 똑같이 0이지만 어느 쪽으로 가도 값이 작아진다. 원점이 주변보다 높다." },
+  { label: "x²−y²", summary: "기울기 0 · 방향마다 다름", note: "x 방향으로 가면 커지고 y 방향으로 가면 작아진다. 이런 곳을 안장점이라 한다. 기울기 0만 보고는 앞의 두 경우와 구별되지 않는다." },
 ] as const;
 
 const SPAN = 3;
@@ -161,8 +161,8 @@ export default function StationaryShapesViz() {
   return (
     <SceneShell
       eyebrow="기울기가 0인 세 자리"
-      title="기울기가 똑같이 0이어도 주변의 모양은 다릅니다"
-      description="빨간 점이 원점이고 세로 방향이 함수값입니다. 세 함수 모두 원점에서 기울기가 0이며, 입력이 둘인 셋째 함수만 곡면으로 그립니다."
+      title="기울기가 똑같이 0이어도 주변의 모양은 다르다"
+      description="빨간 점이 원점이고 세로 방향이 함수값이다. 세 함수 모두 원점에서 기울기가 0이며, 입력이 둘인 셋째 함수만 곡면으로 그린다."
       ariaLabel="x제곱, 음의 x제곱, x제곱 빼기 y제곱의 원점 주변 모양"
       scenes={SCENES}
       render={(active) => (active < 2 ? <FlatCurve active={active} /> : <SaddleStage />)}

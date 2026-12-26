@@ -22,7 +22,7 @@ const FLOWS: Record<Mode, { eyebrow: string; question: string; stages: Stage[] }
   },
   cai: {
     eyebrow: "Constitutional AI · 원칙에서 검증 가능한 feedback까지",
-    question: "자연어 원칙은 어떻게 critique와 preference signal로 이어질까요?",
+    question: "자연어 원칙은 어떻게 critique와 preference signal로 이어질까?",
     stages: [
       { short: "RULE", title: "Constitution", detail: "허용·금지·충돌 우선순위를 기록", shape: "document" },
       { short: "LOOK", title: "Critique", detail: "초안이 위반한 원칙과 이유를 찾음", shape: "gate" },
@@ -32,7 +32,7 @@ const FLOWS: Record<Mode, { eyebrow: string; question: string; stages: Stage[] }
   },
   orpo: {
     eyebrow: "ORPO · imitation과 preference separation을 한 stage에",
-    question: "Chosen을 배우는 일과 rejected에서 멀어지는 일을 어떻게 함께 할까요?",
+    question: "Chosen을 배우는 일과 rejected에서 멀어지는 일은 어떻게 함께 할까?",
     stages: [
       { short: "PAIR", title: "Chosen · rejected", detail: "같은 prompt의 preference pair", shape: "pair" },
       { short: "IMITATE", title: "Chosen NLL", detail: "Chosen token likelihood를 높임", shape: "model" },
@@ -42,7 +42,7 @@ const FLOWS: Record<Mode, { eyebrow: string; question: string; stages: Stage[] }
   },
   kto: {
     eyebrow: "KTO · 짝 없는 feedback에서 비대칭 utility까지",
-    question: "서로 짝지어지지 않은 좋아요·싫어요를 어떻게 학습할까요?",
+    question: "서로 짝지어지지 않은 좋아요·싫어요는 어떻게 학습할까?",
     stages: [
       { short: "+ / −", title: "Binary label", detail: "Response별 desirable·undesirable 기록", shape: "document" },
       { short: "BASE", title: "KL reference point", detail: "Policy가 reference에서 이동한 기준점", shape: "model" },

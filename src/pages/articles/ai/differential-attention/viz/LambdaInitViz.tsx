@@ -9,22 +9,22 @@ const lambdaInit = (l: number) => 0.8 - 0.6 * Math.exp(-0.3 * (l - 1));
 
 const SCENES = [
   {
-    label: "layer 1은 0.2에서 시작합니다",
+    label: "layer 1은 0.2에서 시작한다",
     summary: "0.8 − 0.6 × e⁰ = 0.2",
     focus: 1,
-    note: "l=1이면 지수 항이 e⁰=1이라 0.8에서 0.6을 통째로 뺍니다. 그래서 얕은 층은 noise map을 약하게 지우는 0.2에서 시작합니다.",
+    note: "l=1이면 지수 항이 e⁰=1이라 0.8에서 0.6을 통째로 뺀다. 그래서 얕은 층은 noise map을 약하게 지우는 0.2에서 시작한다.",
   },
   {
-    label: "layer 6은 약 0.67입니다",
+    label: "layer 6은 약 0.67이다",
     summary: `0.8 − 0.6 × e^(−1.5) ≈ ${lambdaInit(6).toFixed(2)}`,
     focus: 6,
-    note: "층이 깊어질수록 지수 항이 빠르게 작아져 빼는 몫이 줄어듭니다. layer 6에서는 0.6 × 0.22 ≈ 0.13만 빠져 약 0.67이 됩니다.",
+    note: "층이 깊어질수록 지수 항이 빠르게 작아져 빼는 몫이 줄어든다. layer 6에서는 0.6 × 0.22 ≈ 0.13만 빠져 약 0.67이 된다.",
   },
   {
-    label: "깊어질수록 0.8에 다가갑니다",
+    label: "깊어질수록 0.8에 다가간다",
     summary: `layer 12 ≈ ${lambdaInit(12).toFixed(2)} · 0.8 미만`,
     focus: 12,
-    note: "지수 항은 0에 가까워질 뿐 0이 되지 않으므로 λinit은 0.8 아래에서 점점 평평해집니다. 층마다 정해지는 상수이고 학습되지는 않습니다.",
+    note: "지수 항은 0에 가까워질 뿐 0이 되지 않으므로 λinit은 0.8 아래에서 점점 평평해진다. 층마다 정해지는 상수이고 학습되지는 않는다.",
   },
 ] as const;
 
@@ -42,9 +42,9 @@ export default function LambdaInitViz() {
   return (
     <SceneShell
       eyebrow="λinit"
-      title="λinit은 얕은 층 0.2에서 깊은 층 0.8 쪽으로 커집니다"
-      description="가로축은 층 번호 l, 세로축은 λinit = 0.8 − 0.6·exp(−0.3(l−1))입니다. λinit은 λ의 층별 시작값 상수입니다."
-      note="층을 12개까지 그린 것은 그림을 위한 가정입니다. 값은 모두 본문의 식으로 계산했습니다."
+      title="λinit은 얕은 층 0.2에서 깊은 층 0.8 쪽으로 커진다"
+      description="가로축은 층 번호 l, 세로축은 λinit = 0.8 − 0.6·exp(−0.3(l−1))이다. λinit은 λ의 층별 시작값 상수다."
+      note="층을 12개까지 그린 것은 그림을 위한 가정이다. 값은 모두 본문의 식으로 계산했다."
       ariaLabel="층 번호에 따라 λinit이 0.2에서 0.8 쪽으로 커지는 곡선"
       scenes={SCENES}
       render={(active) => {

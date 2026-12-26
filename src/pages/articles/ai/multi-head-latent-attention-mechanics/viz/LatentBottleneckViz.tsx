@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 막대 폭은 차원 수에 비례한다(16384 = 320 단위).
  */
 const SCENES = [
-  { label: "내리기", summary: "h_t 5120 → W^DKV → 512", note: "W^DKV는 차원을 줄이는 행렬입니다. 이 행렬 하나로 hidden state를 512차원 latent로 내립니다. K용과 V용을 따로 내리지 않습니다." },
-  { label: "캐시에 남는 것", summary: "c_t^KV 512차원 하나", note: "이 경로에서 캐시에 남는 것은 이 latent 하나뿐입니다. head별 key와 value는 이 시점에 만들어 두지 않으므로 흐리게 그렸습니다. 위치 전용 64개는 다음 절에서 더합니다." },
-  { label: "넓히기", summary: "W^UK, W^UV → 16384씩", note: "up-projection W^UK와 W^UV는 같은 latent를 head별 key와 value로 되돌립니다. prefill처럼 모든 token을 병렬로 처리할 때 이 복원을 실제로 수행합니다." },
-  { label: "통로의 폭", summary: "16384 ÷ 512 = 32배 좁음", note: "128 head × 128차원을 이어 붙인 16384차원이 512차원을 거쳐야 합니다. 32는 latent 폭의 비율입니다. 실제 캐시 비율은 K·V 공유와 위치 항까지 더한 뒤 정해집니다." },
+  { label: "내리기", summary: "h_t 5120 → W^DKV → 512", note: "W^DKV는 차원을 줄이는 행렬이다. 이 행렬 하나로 hidden state를 512차원 latent로 내린다. K용과 V용을 따로 내리지 않는다." },
+  { label: "캐시에 남는 것", summary: "c_t^KV 512차원 하나", note: "이 경로에서 캐시에 남는 것은 이 latent 하나뿐이다. head별 key와 value는 이 시점에 만들어 두지 않으므로 흐리게 그렸다. 위치 전용 64개는 다음 절에서 더한다." },
+  { label: "넓히기", summary: "W^UK, W^UV → 16384씩", note: "up-projection W^UK와 W^UV는 같은 latent를 head별 key와 value로 되돌린다. prefill처럼 모든 token을 병렬로 처리할 때 이 복원을 실제로 수행한다." },
+  { label: "통로의 폭", summary: "16384 ÷ 512 = 32배 좁음", note: "128 head × 128차원을 이어 붙인 16384차원이 512차원을 거쳐야 한다. 32는 latent 폭의 비율이다. 실제 캐시 비율은 K·V 공유와 위치 항까지 더한 뒤 정해진다." },
 ] as const;
 
 const CX = 180;
@@ -29,8 +29,8 @@ export default function LatentBottleneckViz() {
   return (
     <SceneShell
       eyebrow="좁은 통로"
-      title="이 압축 경로의 캐시에는 가장 좁은 칸 하나만 남습니다"
-      description="막대 폭이 차원 수에 비례합니다. h_t는 token의 hidden state, latent는 압축한 짧은 벡터입니다. 숫자는 DeepSeek-V2(236B) 설정입니다."
+      title="이 압축 경로의 캐시에는 가장 좁은 칸 하나만 남는다"
+      description="막대 폭이 차원 수에 비례한다. h_t는 token의 hidden state, latent는 압축한 짧은 벡터다. 숫자는 DeepSeek-V2(236B) 설정이다."
       ariaLabel="hidden state가 latent로 좁아졌다가 head별 key와 value로 넓어지는 모양"
       scenes={SCENES}
       render={(active) => {

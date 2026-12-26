@@ -24,28 +24,28 @@ const LINES: readonly (readonly Tok[])[] = [
 
 const SCENES = [
   {
-    label: '편집 중: 첫 줄이 {"a":에서 끊겨 있습니다',
+    label: '편집 중: 첫 줄이 {"a":에서 끊겨 있다',
     summary: "완성되지 않은 source",
     stage: 0,
-    note: '사용자가 `{"a":`까지만 입력한 순간입니다. 둘째 줄은 이미 문법에 맞지만, file 전체로 보면 source는 완성되지 않았습니다.',
+    note: '사용자가 `{"a":`까지만 입력한 순간이다. 둘째 줄은 이미 문법에 맞지만, file 전체로 보면 source는 아직 완성되지 않았다.',
   },
   {
-    label: "전부 reject하면 file 전체가 tree를 잃습니다",
+    label: "전부 reject하면 file 전체가 tree를 잃는다",
     summary: "tree 없음",
     stage: 1,
-    note: "깨진 지점 하나 때문에 parser가 중단되면 멀쩡한 둘째 줄까지 highlighting과 navigation이 끊깁니다. Editor parser가 피하려는 상황입니다.",
+    note: "깨진 지점 하나 때문에 parser가 멈추면 멀쩡한 둘째 줄까지 highlighting과 navigation이 끊긴다. Editor parser가 피하려는 상황이다.",
   },
   {
-    label: "깨진 구간만 ERROR node로 표시합니다",
+    label: "깨진 구간만 ERROR node로 표시한다",
     summary: '{"a": → ERROR',
     stage: 2,
-    note: "문법을 어기는 구간을 ERROR node 하나로 감싸고, 그 앞의 const·x·=는 정상 node로 둡니다. 부분 tree가 생겼습니다.",
+    note: "문법을 어긴 구간을 ERROR node 하나로 감싸고, 그 앞의 const·x·=는 정상 node로 둔다. 부분 tree가 생겼다.",
   },
   {
-    label: "다음 매칭 지점부터 parsing을 재개합니다",
+    label: "다음으로 맞는 지점부터 parsing을 다시 시작한다",
     summary: "둘째 줄은 정상 tree",
     stage: 3,
-    note: "다음 줄의 const에서 다시 매칭되므로 그 뒤는 평소처럼 tree가 됩니다. 편집기는 ERROR가 낀 tree를 받아 file 나머지의 highlighting과 navigation을 이어 갈 수 있습니다.",
+    note: "다음 줄의 const에서 다시 맞으므로 그 뒤는 평소처럼 tree가 된다. 편집기는 ERROR가 낀 tree를 받아 file 나머지의 highlighting과 navigation을 이어 갈 수 있다.",
   },
 ] as const;
 
@@ -78,8 +78,8 @@ export default function ErrorRecoveryViz() {
   return (
     <SceneShell
       eyebrow="깨진 source"
-      title="깨진 한 줄 때문에 file 전체를 버리지 않습니다"
-      description='두 줄짜리 file과 ERROR node 위치는 단순화한 가정입니다. 위는 편집기 화면(색은 highlighting), 아래는 parser가 돌려준 tree입니다.'
+      title="깨진 한 줄 때문에 file 전체를 버리지 않는다"
+      description='두 줄짜리 file과 ERROR node의 위치는 단순화한 가정이다. 위는 편집기 화면(색은 highlighting)이고 아래는 parser가 돌려준 tree다.'
       ariaLabel="첫 줄이 깨진 file에서 전부 reject하는 경우와 ERROR node로 부분 tree를 만들고 둘째 줄에서 재개하는 경우 비교"
       scenes={SCENES}
       render={(active) => {
@@ -108,7 +108,7 @@ export default function ErrorRecoveryViz() {
                 </g>
               )}
               {stage === 0 && (
-                <text x={220} y={71} textAnchor="middle" fontSize="12" fill="#64748b">parser가 이 source를 받습니다</text>
+                <text x={220} y={71} textAnchor="middle" fontSize="12" fill="#64748b">parser가 이 source를 받는다</text>
               )}
               {stage >= 2 &&
                 TREE.map((n, i) => {

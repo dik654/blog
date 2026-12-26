@@ -51,22 +51,22 @@ const SCENES = [
   {
     label: "base z",
     summary: `z∈[0.5, 1]의 질량 ${MASS.toFixed(3)}`,
-    note: `위 곡선은 standard Gaussian 밀도 pZ입니다. 칠한 구간 [0.5, 1]의 넓이가 그 구간에 있을 확률(probability mass) ${MASS.toFixed(3)}입니다. 밀도는 높이, 질량은 넓이입니다.`,
+    note: `위 곡선은 standard Gaussian 밀도 pZ다. 칠한 구간 [0.5, 1]의 넓이가 그 구간에 있을 확률(probability mass) ${MASS.toFixed(3)}이다. 밀도는 높이, 질량은 넓이다.`,
   },
   {
     label: "x=2z로 늘림",
     summary: "구간 폭 0.5 → 1.0",
-    note: "f(z)=2z는 같은 구간을 x∈[1, 2]로 옮기며 폭을 두 배로 늘립니다. 아래 축의 x=1, 2는 위의 z=0.5, 1에서 온 점입니다.",
+    note: "f(z)=2z는 같은 구간을 x∈[1, 2]로 옮기며 폭을 두 배로 늘린다. 아래 축의 x=1, 2는 위의 z=0.5, 1에서 온 점이다.",
   },
   {
     label: "보정 없이 옮기면",
     summary: `질량 ${MASS.toFixed(3)} → ${UNCORRECTED.toFixed(3)}?`,
-    note: `높이를 그대로 pZ(x/2)로 두면(점선) 두 배 넓은 구간이라 넓이가 ${UNCORRECTED.toFixed(3)}로 두 배가 됩니다. 같은 사건의 확률이 늘어날 수는 없으니 이 곡선은 밀도가 될 수 없습니다(전체 넓이도 1이 아니라 2).`,
+    note: `높이를 그대로 pZ(x/2)로 두면(점선) 두 배 넓은 구간이라 넓이가 ${UNCORRECTED.toFixed(3)}로 두 배가 된다. 같은 사건의 확률이 늘어날 수는 없으니 이 곡선은 밀도가 될 수 없다(전체 넓이도 1이 아니라 2).`,
   },
   {
     label: "|dz/dx|=1/2를 곱함",
     summary: `pX(x)=pZ(x/2)/2 · 질량 ${CORRECTED.toFixed(3)}`,
-    note: `z=x/2이므로 |dz/dx|=1/2입니다. 높이를 절반으로 줄이면(실선) 꼭대기가 ${pZ(0).toFixed(3)}에서 ${pX(0).toFixed(3)}로 내려가고 칠한 넓이는 다시 ${CORRECTED.toFixed(3)}입니다. 폭이 두 배가 된 만큼 밀도가 절반이 되어 질량이 보존됩니다.`,
+    note: `z=x/2이므로 |dz/dx|=1/2이다. 높이를 절반으로 줄이면(실선) 꼭대기가 ${pZ(0).toFixed(3)}에서 ${pX(0).toFixed(3)}로 내려가고 칠한 넓이는 다시 ${CORRECTED.toFixed(3)}이 된다. 폭이 두 배가 된 만큼 밀도가 절반이 되어 질량이 보존되는 셈이다.`,
   },
 ] as const;
 
@@ -75,7 +75,7 @@ export default function DensityStretchViz() {
     <SceneShell
       eyebrow="change of variables"
       title="x=2z로 폭이 두 배가 되면 밀도는 절반이 된다"
-      description="위는 base z의 밀도, 아래는 x=2z의 밀도이며 두 축의 눈금은 같습니다. Base는 본문 예의 standard Gaussian이고, 칠한 구간 z∈[0.5, 1]은 그림을 위한 가정입니다."
+      description="위는 base z의 밀도, 아래는 x=2z의 밀도이며 두 축의 눈금은 같다. Base는 본문 예의 standard Gaussian이고, 칠한 구간 z∈[0.5, 1]은 그림을 위한 가정이다."
       ariaLabel="x=2z 변환에서 구간 폭이 두 배가 되고 밀도가 절반이 되어 확률 질량이 보존되는 과정"
       scenes={SCENES}
       render={(active) => {

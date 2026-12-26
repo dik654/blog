@@ -216,15 +216,15 @@ export function DenoisingMaskedViz() {
 }
 
 export function ReconstructionAnomalyViz() {
-  return <LearningViz id="reconstruction-anomaly-flow" eyebrow="실무 흐름 · 아직 미측정" title="점수를 만든 뒤 검증하고, 별도 판정 버전으로 배포합니다" description="정상 100건과 원인이 확인된 이상 20건은 실험 설계를 설명하는 예시입니다. 실제 성능 수치가 아닙니다." scenes={[
+  return <LearningViz id="reconstruction-anomaly-flow" eyebrow="실무 흐름 · 아직 미측정" title="점수를 만든 뒤 검증하고, 별도 판정 버전으로 배포한다" description="정상 100건과 원인이 확인된 이상 20건은 실험 설계를 설명하는 예시일 뿐이며 실제 성능 수치가 아니다." scenes={[
     { label: "점수 계산", caption: "model v12 · scaler v4 · s(x)", shape: "sample" },
     { label: "검증 자료", caption: "정상 100 · 이상 20 (가정)", shape: "gauge" },
     { label: "판정 버전", caption: "threshold v7 · τ 후보", shape: "plane" },
     { label: "그림자 배포", caption: "경보만 기록 · 실패 시 v6", shape: "gauge" },
   ]} edgeLabels={["같은 계약으로", "비용과 비교", "단계적 적용"]} notes={[
-    "Model 담당자는 checkpoint·feature schema·scaler·missing policy를 묶어 sample별 score를 재현할 수 있게 합니다. 이 단계는 anomaly 여부를 결정하지 않습니다.",
-    "검증 자료 담당자는 정상 100건과 원인이 확인된 이상 20건 같은 독립 fixture를 잠급니다. 숫자는 절차를 위한 가정이며 관측 결과가 아닙니다.",
-    "서비스 정책 담당자는 false alarm 비용과 놓친 이상 비용을 비교해 threshold 후보를 버전으로 남깁니다. Model weight가 같아도 threshold가 바뀌면 다른 판정 버전입니다.",
-    "운영 담당자는 먼저 실제 조치 없이 경보만 기록합니다. 합의한 한계를 넘으면 threshold v6 또는 기존 규칙 기반 경보로 되돌립니다.",
-  ]} note="[A] 제안 흐름입니다. [M] precision·recall·false alarms/day·drift는 실제 fixture와 그림자 배포에서 측정하기 전까지 비워 둡니다." />;
+    "Model 담당자는 checkpoint·feature schema·scaler·missing policy를 묶어 sample별 score를 재현할 수 있게 한다. 이 단계에서는 anomaly인지 정하지 않는다.",
+    "검증 자료 담당자는 정상 100건과 원인이 확인된 이상 20건 같은 독립 fixture를 잠근다. 숫자는 절차를 위한 가정이며 관측 결과가 아니다.",
+    "서비스 정책 담당자는 false alarm 비용과 놓친 이상 비용을 견줘 threshold 후보를 버전으로 남긴다. Model weight가 같아도 threshold가 바뀌면 다른 판정 버전이다.",
+    "운영 담당자는 먼저 실제 조치 없이 경보만 기록하다가, 합의한 한계를 넘으면 threshold v6 또는 기존 규칙 기반 경보로 되돌린다.",
+  ]} note="[A] 제안 흐름이다. [M] precision·recall·false alarms/day·drift는 실제 fixture와 그림자 배포에서 재기 전까지 비워 둔다." />;
 }

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 5부 19장 ‘최신 모델 구조’ 흐름. 부 층 19장 칸(C1·R3)의 확대다: zoom.origin이 그 상자 가운데(222, 247)이고 경로는 "1권 이론 › 넓히기 › 최신 모델 구조"이다.
@@ -18,7 +19,7 @@ export const MODEL_ARCHITECTURES_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-model-arch",
   tag: "19장 최신 모델 구조",
   question: "앞 장의 부품은 실제 모델 안에서 어떻게 조합되어 한 토큰을 처리할까?",
-  scenes: [
+  scenes: ([
     {
       label: "토큰 하나",
       title: "토큰 하나가 모델 구조의 어느 축을 지나는지 따라간다",
@@ -58,5 +59,5 @@ export const MODEL_ARCHITECTURES_FLOW_SHORT: ShortExplainerSpec = {
       narration: "이 글은 전체 가중치 314B와 토큰당 활성 13.2B를 서로 다른 장부로 읽는다. 희소층에서는 토큰 하나가 routed expert 384개 중 8개와 shared expert 1개를 지난다. 구조는 GDLA 어텐션, 변형 mHC 잔차, 전문가별 PolyNorm 순서로 읽고, 마지막에 일곱 specialist를 MOPD로 통합하는 후처리 학습을 본다.",
       mentions: ["Motif 3", "13.2B"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("model-architectures")),
 };

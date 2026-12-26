@@ -13,7 +13,7 @@ export default function DataLineageViz() {
   return (
     <VizFrame
       eyebrow="Data lineage"
-      title="정답 trace뿐 아니라 탈락 이유까지 다시 계산할 수 있게 남깁니다"
+      title="정답 trace만이 아니라 탈락 이유까지 다시 계산할 수 있게 남긴다"
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {stages.map(([title, body], index) => (

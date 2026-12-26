@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortDiagram, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 const nodes: ShortNode[] = [
   { id: "sequence", label: "입력 순서", role: "1 → 0 → 1", x: C[0], y: R[0] },
@@ -63,5 +64,5 @@ export const RECURRENT_MODELS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "LSTM을 쓰는 번역 예에서 인코더는 Thank you를 읽고 마지막 상태를 넘긴다. 디코더는 고마워, 요를 차례로 내고 종료 기호를 고른다. 긴 원문의 어느 부분을 다시 볼지가 어텐션으로 이어진다.",
       mentions: ["LSTM", "번역", "고마워", "요"],
     },
-  ],
+  ].map(withBranches("recurrent-models")),
 };

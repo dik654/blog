@@ -14,17 +14,17 @@ const SCENES = [
   {
     label: "Source problem",
     summary: "약 40만 problem",
-    note: "칸 하나가 problem 1만 개입니다. 출발점은 약 40만 problem입니다.",
+    note: "칸 하나가 problem 1만 개다. 출발점은 약 40만 problem이다.",
   },
   {
     label: "Generation",
     summary: `× ${ANSWERS}답 = 80만 trace`,
-    note: "Problem마다 답을 두 개씩 생성해 trace가 80만 개가 됩니다. Sampling budget은 이 숫자입니다.",
+    note: "Problem마다 답을 두 개씩 생성하니 trace가 80만 개가 된다. Sampling budget이 바로 이 숫자다.",
   },
   {
     label: "Correctness filtering",
     summary: `약 22만 problem (${KEPT_RATE}%)`,
-    note: `Correctness filtering 뒤 trace가 남은 problem은 약 22만, 출발 problem의 약 ${KEPT_RATE}%입니다. 남은 problem마다 trace가 몇 개인지는 이 숫자만으로 알 수 없습니다. 그래서 "220k trace를 생성했다"로 줄이면 80만이라는 생성 수와 선별률이 사라집니다.`,
+    note: `Correctness filtering 뒤 trace가 남은 problem은 약 22만, 출발 problem의 약 ${KEPT_RATE}%다. 남은 problem마다 trace가 몇 개인지는 이 숫자만으로 알 수 없다. 그래서 "220k trace를 생성했다"로 줄이면 생성 수 80만과 선별률이 사라진다.`,
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export default function DataFunnelViz() {
   return (
     <SceneShell
       eyebrow="생성 수와 남은 수"
-      title="22만은 생성한 trace 수가 아니라 남은 problem 수입니다"
-      description="OpenR1-Math-220k update의 숫자를 problem 단위 칸으로 셉니다. 어느 칸이 남았는지의 위치는 그림을 위한 배치입니다."
+      title="22만은 생성한 trace 수가 아니라 남은 problem 수다"
+      description="OpenR1-Math-220k update의 숫자를 problem 단위 칸으로 센다. 어느 칸이 남았는지의 위치는 그림을 위해 배치한 것이다."
       ariaLabel="40만 problem에서 80만 trace를 생성하고 약 22만 problem이 남는 과정"
       scenes={SCENES}
       render={(active) => (

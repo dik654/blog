@@ -7,24 +7,24 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "POST 한 건이 도착합니다",
+    label: "POST 한 건의 도착",
     summary: "header + body",
-    note: "요청마다 POST 한 건입니다. 앞쪽 header에는 MCP-Protocol-Version·Mcp-Method·Mcp-Name이, 뒤쪽 body에는 JSON-RPC id·method·params가 실립니다.",
+    note: "요청마다 POST 한 건을 보낸다. 앞쪽 header에는 MCP-Protocol-Version·Mcp-Method·Mcp-Name이, 뒤쪽 body에는 JSON-RPC id·method·params가 실린다.",
   },
   {
-    label: "Gateway는 header로 route를 고릅니다",
+    label: "Gateway가 header로 고르는 route",
     summary: "body는 아직 안 읽음",
-    note: "Gateway는 body를 전부 읽기 전에 Mcp-Method=tools/call, Mcp-Name=search를 route key로 써서 맞는 policy로 보냅니다.",
+    note: "Gateway는 body를 전부 읽기 전에 Mcp-Method=tools/call, Mcp-Name=search를 route key로 써서 맞는 policy로 보낸다.",
   },
   {
-    label: "Server가 body와 header를 대조합니다",
+    label: "Server의 body·header 대조",
     summary: "method·name 일치",
-    note: "Server는 body의 method와 name이 header와 같은지 다시 검사합니다. 일치해도 body schema validation은 따로 남습니다. Header 검사가 그것을 대신하지 않습니다.",
+    note: "Server는 body의 method와 name이 header와 같은지 다시 검사한다. 일치하더라도 body schema validation은 따로 남으며, header 검사가 그것을 대신하지는 않는다.",
   },
   {
-    label: "둘이 다르면 거부합니다",
+    label: "둘이 다르면 거부",
     summary: "HeaderMismatch",
-    note: "Header는 search라고 말하는데 body는 다른 name을 담고 있으면 HeaderMismatch로 거부합니다.",
+    note: "Header는 search라고 말하는데 body에 다른 name이 담겨 있으면 HeaderMismatch로 거부한다.",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function HeaderBodyCheckViz() {
   return (
     <SceneShell
       eyebrow="Streamable HTTP · header와 body"
-      title="Header로 길을 고르고, body와 다시 맞춰 봅니다"
-      description="TLS·Origin 연결 확인과 token·ACL 권한 확인은 이 그림 밖의 별도 층입니다. 암호화된 연결만으로 caller 권한이 증명되지는 않습니다. id 7과 delete는 설명용 가정입니다."
+      title="Header로 길을 고르고, body와 다시 맞춰 본다"
+      description="TLS·Origin 연결 확인과 token·ACL 권한 확인은 이 그림 밖의 별도 층이다. 암호화된 연결만으로 caller 권한이 증명되지는 않는다. id 7과 delete는 설명용 가정이다."
       ariaLabel="HTTP POST의 routing header와 JSON-RPC body를 gateway와 server가 각각 읽는 순서"
       scenes={SCENES}
       render={(active) => {

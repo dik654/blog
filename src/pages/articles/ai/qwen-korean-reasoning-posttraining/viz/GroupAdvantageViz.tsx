@@ -14,9 +14,9 @@ const GROUPS = [
 ] as const;
 
 const SCENES = [
-  { label: "평균이 기준선", summary: "평균 0.7 → A = +0.3 · 0 · −0.3", note: "같은 질문의 후보 reward가 1.0, 0.7, 0.4라면 평균 0.7을 빼서 advantage가 +0.3, 0, −0.3이 됩니다. 양수인 후보는 probability를 올리고 음수인 후보는 내리는 방향입니다." },
-  { label: "같은 0.7, 다른 group", summary: "평균 0.9 → 0.7의 A = −0.2", note: "다른 질문에서 후보가 1.0, 1.0, 0.7이었다고 해 봅시다(가정). 평균이 0.9라서 같은 0.7 후보가 이번에는 −0.2를 받습니다. 절대 reward보다 같은 질문 안의 상대 위치가 방향을 정합니다." },
-  { label: "모두 같은 점수", summary: "평균 0.7 → A = 0 · 0 · 0", note: "group 안 reward가 모두 같으면 모든 advantage가 0이라 그 질문에서는 어느 후보를 올리거나 내릴 상대 신호가 생기지 않습니다." },
+  { label: "평균이 기준선", summary: "평균 0.7 → A = +0.3 · 0 · −0.3", note: "같은 질문의 후보 reward가 1.0, 0.7, 0.4라면 평균 0.7을 뺀 advantage는 +0.3, 0, −0.3이다. 양수인 후보는 probability를 올리고 음수인 후보는 내리는 방향이다." },
+  { label: "같은 0.7, 다른 group", summary: "평균 0.9 → 0.7의 A = −0.2", note: "다른 질문에서 후보가 1.0, 1.0, 0.7이었다고 해 보자(가정). 평균이 0.9라서 같은 0.7 후보가 이번에는 −0.2를 받는다. 방향을 정하는 것은 절대 reward가 아니라 같은 질문 안의 상대 위치다." },
+  { label: "모두 같은 점수", summary: "평균 0.7 → A = 0 · 0 · 0", note: "group 안 reward가 모두 같으면 모든 advantage가 0이라, 그 질문에서는 어느 후보를 올리거나 내릴 상대 신호가 생기지 않는다." },
 ] as const;
 
 const W = 360;
@@ -36,9 +36,9 @@ export default function GroupAdvantageViz() {
   return (
     <PosttrainingSceneShell
       eyebrow="Group-relative advantage"
-      title="같은 0.7점도 group 평균에 따라 advantage가 달라집니다"
-      description="점 하나가 같은 질문에서 뽑은 후보 하나의 reward이고, 점선이 그 group의 평균입니다. 화살표 길이가 advantage(평균과의 차이)입니다."
-      note="논문은 질문당 12개 후보를 쓰지만 그림은 3개로 줄였습니다. 장면 2의 점수는 설명용 가정입니다. 실제 update에는 advantage 외에 policy ratio·clipping 등이 함께 들어갑니다."
+      title="같은 0.7점, group 평균에 따라 다른 advantage"
+      description="점 하나가 같은 질문에서 뽑은 후보 하나의 reward이고, 점선이 그 group의 평균이다. 화살표 길이가 advantage(평균과의 차이)다."
+      note="논문은 질문당 후보 12개를 쓰지만 그림은 3개로 줄였다. 장면 2의 점수는 설명용 가정이다. 실제 update에는 advantage 말고도 policy ratio·clipping 등이 함께 들어간다."
       ariaLabel="같은 질문 후보들의 reward, group 평균, 평균과의 차이인 advantage"
       scenes={SCENES}
       render={(active) => {

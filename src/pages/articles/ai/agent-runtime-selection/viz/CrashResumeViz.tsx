@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #comparison "같은 조건으로 비교할 실패와 지표" — API 성공 직후 process crash와 duplicate resume.
+ * 본문 대응: #experiment "같은 조건으로 비교할 실패와 지표" — API 성공 직후 process crash와 duplicate resume.
  * 같은 crash 지점에서 재개 방식만 바꾸면 외부 환불 횟수가 2회(중복) 또는 1회가 된다.
  * 마지막 저장 지점을 '승인' 뒤로 둔 것은 설명용 가정이다.
  */
@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "정상 실행",
     summary: "외부 환불 1회 · 완료 기록",
-    note: "조회→승인→API 순서가 끝까지 실행되면 환불은 한 번 일어나고 영수증과 완료 표시가 남습니다. 저장 지점(checkpoint)은 실행 중에 진행 상태를 저장해 둔 곳이며, 여기서는 승인 뒤에 있다고 가정합니다. (가정)",
+    note: "조회→승인→API 순서가 끝까지 실행되면 환불은 한 번 일어나고 영수증과 완료 표시가 남는다. 저장 지점(checkpoint)은 실행 중에 진행 상태를 저장해 둔 곳이며, 여기서는 승인 뒤에 있다고 가정한다. (가정)",
     steps: [
       { state: "완료", tone: "done" },
       { state: "완료 · 저장됨", tone: "saved" },
@@ -52,7 +52,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "API 성공 직후 crash",
     summary: "외부 환불 1회 · 내부 기록은 승인까지",
-    note: "환불 API가 성공한 직후 프로세스가 죽으면 바깥 결제 쪽에서는 환불이 이미 한 번 일어났지만, 저장된 진행 상태는 승인까지만 압니다. 영수증과 완료 표시는 남지 않았습니다.",
+    note: "환불 API가 성공한 직후 프로세스가 죽으면 바깥 결제 쪽에서는 환불이 이미 한 번 일어났지만, 저장된 진행 상태는 승인까지만 안다. 영수증과 완료 표시는 남지 않았다.",
     steps: [
       { state: "완료", tone: "done" },
       { state: "마지막 저장 지점", tone: "saved" },
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "재개: 저장 지점 뒤 다시 실행",
     summary: "외부 환불 2회 (중복)",
-    note: "재개할 때 마지막 저장 지점 뒤의 단계를 그대로 다시 실행하면 이미 성공한 환불 API를 한 번 더 부를 수 있습니다. 본문이 주입 목록에 둔 'API 성공 직후 process crash'를 이렇게 재개하면 생길 수 있는 결과이며, 본문의 지표는 duplicate refund가 0인지입니다. (가정)",
+    note: "재개할 때 마지막 저장 지점 뒤의 단계를 그대로 다시 실행하면 이미 성공한 환불 API를 한 번 더 부를 수 있다. 본문이 주입 목록에 둔 'API 성공 직후 process crash'를 이렇게 재개하면 생길 수 있는 결과이며, 본문의 지표는 duplicate refund가 0인지 여부다. (가정)",
     steps: [
       { state: "완료", tone: "done" },
       { state: "여기서 재개", tone: "saved" },
@@ -80,7 +80,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "재개: 작업 키로 기존 결과 확인",
     summary: "외부 환불 1회 · 기존 결과 검증 뒤 완료",
-    note: "같은 작업 키(이 환불 작업에 붙인 고정 식별자)로 결제 쪽에 이미 생긴 환불 결과를 먼저 찾으면 API를 다시 부르지 않고 그 결과를 검증해 영수증 기록과 완료로 이어 갈 수 있습니다. 이 확인(idempotency, 같은 요청을 여러 번 보내도 효과가 한 번만 나게 하는 성질)을 framework와 애플리케이션 중 누가 책임지는지가 비교 항목입니다. 후보별 결과는 [M] 미측정입니다.",
+    note: "같은 작업 키(이 환불 작업에 붙인 고정 식별자)로 결제 쪽에 이미 생긴 환불 결과를 먼저 찾으면 API를 다시 부르지 않고 그 결과를 검증해 영수증 기록과 완료로 이어 갈 수 있다. 이 확인(idempotency, 같은 요청을 여러 번 보내도 효과가 한 번만 나게 하는 성질)을 framework와 애플리케이션 중 누가 책임지는지가 비교 항목이다. 후보별 결과는 [M] 미측정이다.",
     steps: [
       { state: "완료", tone: "done" },
       { state: "여기서 재개", tone: "saved" },
@@ -136,9 +136,9 @@ export default function CrashResumeViz() {
   return (
     <SceneShell
       eyebrow="A-104 · 장애 주입"
-      title="API 성공 직후 멈춘 환불을 두 방식으로 재개합니다"
-      description="칸은 환불 workflow의 다섯 단계이고, 아래 두 칸은 바깥 결제 쪽에서 실제로 일어난 환불 횟수입니다. 같은 지점에서 프로세스를 끝낸 뒤 재개 방식만 바꿉니다. 단계 구성과 저장 지점 위치는 설명용입니다. (가정)"
-      note="이 그림은 비교할 실험 조건을 보인 것이며 어떤 후보가 어느 쪽으로 동작한다는 측정 결과가 아닙니다."
+      title="API 성공 직후 멈춘 환불을 두 방식으로 재개한다"
+      description="칸은 환불 workflow의 다섯 단계이고, 아래 두 칸은 바깥 결제 쪽에서 실제로 일어난 환불 횟수다. 같은 지점에서 프로세스를 끝낸 뒤 재개 방식만 바꾼다. 단계 구성과 저장 지점 위치는 설명용이다. (가정)"
+      note="이 그림은 비교할 실험 조건을 보인 것이며 어떤 후보가 어느 쪽으로 동작한다는 측정 결과가 아니다."
       ariaLabel="환불 API 성공 직후 프로세스가 종료된 뒤 재개 방식에 따라 환불이 한 번 또는 두 번 일어나는 과정"
       scenes={SCENES}
       render={(index) => <Flow scene={SCENES[index]} />}

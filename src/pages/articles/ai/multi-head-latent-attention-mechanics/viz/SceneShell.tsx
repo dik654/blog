@@ -57,8 +57,8 @@ export default function SceneShell({
           className="mt-4"
           scenes={items.map((item) => (
             <p key={item.label} className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-              {item.note}
-            </p>
+            {item.note}
+          </p>
           ))}
         />
         <AnimatedSceneControls {...scenes} labels={labels} />

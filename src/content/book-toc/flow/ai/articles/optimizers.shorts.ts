@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 
 type Cell = readonly [label: string, role: string];
 
-const zoom = { path: ["1권", "8장", "경사하강"], origin: { x: 222, y: 25 } };
+const zoom = { path: ["1권", "8장", "경사하강"], origin: { x: 66, y: 25 } };
 const theta: ShortNode = { id: "theta", x: C[0], y: R[0], label: "매개변수 θ", role: "시작값 3", tone: "accent" };
 const next: Cell = ["새 값", "3 − 0.4 = 2.6"];
 const slope: Cell = ["평균 기울기", "32 ÷ 8 = 4"];

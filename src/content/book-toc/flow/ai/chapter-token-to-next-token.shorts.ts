@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 층(1권 1부 1장 토큰 하나가 나오기까지) 흐름. 부 층 1장 장면(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로가 "1권 이론 › 하는 일 › 토큰 하나"다.
@@ -17,7 +18,7 @@ export const TOKEN_TO_NEXT_TOKEN_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-token-next",
   tag: "1장 토큰 하나",
   question: "문장 한 줄은 어떤 단계를 거쳐 다음 토큰 하나가 될까?",
-  scenes: [
+  scenes: ([
     {
       label: "문장",
       title: "문장 한 줄이 모델에 들어간다",
@@ -72,5 +73,5 @@ export const TOKEN_TO_NEXT_TOKEN_FLOW_SHORT: ShortExplainerSpec = {
       narration: "다섯 토큰의 분포가 [0.50, 0.20, 0.15, 0.10, 0.05]일 때 top-k·top-p 중 top-k=2는 A·B만, top-p=0.8은 누적 0.85가 되는 A·B·C까지 남긴다. 샘플링은 모델의 점수를 바꾸지 않고 남은 후보에서 다음 토큰을 고른다.",
       mentions: ["샘플링", "다음 토큰", "top-k·top-p"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("token-to-next-token")),
 };

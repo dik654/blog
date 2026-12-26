@@ -4,12 +4,12 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["요청", "조회", "승인 대기", "환불 실행", "장애와 재개", "영수증 검증"] as const;
 const NOTES = [
-  "고객이 A-104 환불을 요청합니다. Runtime은 실행 식별자 refund-8472와 phase를 만들지만 아직 외부 효과는 없습니다.",
-  "주문과 당시 정책을 조회해 금액·정책 version·판정 근거를 상태에 기록합니다.",
-  "금액이 기준을 넘어 승인 대상과 정책 version을 checkpoint에 저장한 뒤 멈춥니다. 다음 날 답이 와도 같은 run의 승인인지 확인합니다.",
-  "승인 후 refund:refund-8472:A-104를 key로 API를 호출합니다. 결제 시스템이 요청을 받아들이는 순간 외부 효과가 생깁니다.",
-  "결제는 성공했지만 완료 저장 전에 worker가 종료됩니다. 새 worker는 마지막 checkpoint와 같은 key로 기존 결과를 확인합니다.",
-  "같은 operation ID와 영수증을 받으면 주문·금액·상태를 검증한 뒤 completed를 저장합니다.",
+  "고객이 A-104 환불을 요청한다. Runtime은 실행 식별자 refund-8472와 phase를 만들지만 아직 외부 효과는 없다.",
+  "주문과 당시 정책을 조회해 금액·정책 version·판정 근거를 상태에 기록한다.",
+  "금액이 기준을 넘으니 승인 대상과 정책 version을 checkpoint에 저장한 뒤 멈춘다. 다음 날 답이 와도 같은 run의 승인인지 확인한다.",
+  "승인 후 refund:refund-8472:A-104를 key로 API를 호출한다. 결제 시스템이 요청을 받아들이는 순간 외부 효과가 생긴다.",
+  "결제는 성공했지만 완료 저장 전에 worker가 종료된다. 새 worker는 마지막 checkpoint와 같은 key로 기존 결과를 확인한다.",
+  "같은 operation ID와 영수증을 받으면 주문·금액·상태를 검증한 뒤 completed를 저장한다.",
 ] as const;
 
 const NODES = [
@@ -69,7 +69,7 @@ function RuntimeDiagram({ active }: { active: number }) {
           );
         })}
         {active === 4 ? <g><path d="M510 207L528 225M528 207L510 225" className="stroke-destructive" strokeWidth="1.2" /><text x="500" y="198" textAnchor="end" className="fill-destructive text-[9px] font-bold">worker 종료</text><path d="M444 101V180H510" fill="none" className="stroke-primary" strokeDasharray="4 4" strokeWidth="1.2" markerEnd="url(#refund-runtime-arrow)" /><text x="445" y="169" textAnchor="middle" className="fill-primary text-[8.5px] font-bold">복원·같은 key 조회</text></g> : null}
-        <text x="320" y="316" textAnchor="middle" className="fill-muted-foreground text-[9px]">실행 상태는 Checkpoint에 · 외부 효과는 operation ID와 영수증에 남습니다</text>
+        <text x="320" y="316" textAnchor="middle" className="fill-muted-foreground text-[9px]">실행 상태는 Checkpoint에 · 외부 효과는 operation ID와 영수증에 남는다</text>
       </svg>
     </div>
   );
@@ -78,7 +78,7 @@ function RuntimeDiagram({ active }: { active: number }) {
 export default function RefundRuntimeTraceViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   return (
-    <VizFrame eyebrow="한 요청 · 두 종류의 상태" title="환불 상태를 저장해도 외부 환불은 따로 확인해야 합니다" description="A-104 환불 한 건이 사람의 승인과 worker 장애를 지나 완료되는 과정을 따라갑니다." note="설명용 상태 전이입니다. 실제 결제사의 idempotency·조회·취소 계약과 내부 승인 정책은 별도로 검증해야 합니다." canvasClassName="p-2 sm:p-7">
+    <VizFrame eyebrow="한 요청 · 두 종류의 상태" title="환불 상태를 저장해도 외부 환불은 따로 확인해야 한다" description="A-104 환불 한 건이 사람의 승인과 worker 장애를 지나 완료되는 과정을 따라간다." note="설명용 상태 전이다. 실제 결제사의 idempotency·조회·취소 계약과 내부 승인 정책은 별도로 검증해야 한다." canvasClassName="p-2 sm:p-7">
       <div id={scenes.playbackId} data-viz-canvas data-viz-scene="refund-runtime-trace-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="환불 요청이 durable runtime에서 중단되고 재개되는 과정" onKeyDown={scenes.onKeyDown} className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(39rem,calc(100svh-8rem))] sm:min-h-[33rem] sm:overflow-y-auto">
         <div data-viz-live-only className="flex flex-none flex-col justify-center">
           <p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p>

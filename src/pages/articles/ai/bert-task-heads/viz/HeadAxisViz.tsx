@@ -20,27 +20,27 @@ const SCENES = [
   {
     label: "Encoder output",
     summary: "[B,L,H]",
-    note: "한 줄이 token 위치 하나의 contextual state이고, 가로 칸은 hidden 축 H입니다. Batch에는 이런 판이 B장 쌓여 있습니다. 아래 장면은 같은 판을 head마다 다른 방식으로 읽습니다.",
+    note: "한 줄이 token 위치 하나의 contextual state이고, 가로 칸은 hidden 축 H다. Batch에는 이런 판이 B장 쌓여 있다. 아래 장면은 같은 판을 head마다 다른 방식으로 읽는다.",
   },
   {
     label: "Sequence head",
     summary: "[B,L,H] → [B,H] → [B,3]",
-    note: "각 sequence에서 CLS 줄(H[:,0,:]) 하나만 꺼내 [B,H]를 만들고, linear projection으로 3-class logits [B,3]을 만든 뒤 softmax합니다. 나머지 줄은 이 head가 직접 읽지 않으므로 length 축 L이 출력에서 사라집니다.",
+    note: "각 sequence에서 CLS 줄(H[:,0,:]) 하나만 꺼내 [B,H]를 만들고, linear projection으로 3-class logits [B,3]을 만든 뒤 softmax한다. 나머지 줄은 이 head가 직접 읽지 않으므로 length 축 L이 출력에서 사라진다.",
   },
   {
     label: "Token head (NER)",
     summary: "[B,L,H] → [B,L,C]",
-    note: "모든 줄을 같은 linear projection 하나로 C개 label logits로 바꿉니다. Length 축은 그대로 남고 hidden 축만 label 축으로 바뀝니다. Subword 줄과 word label을 맞추는 alignment가 따로 필요합니다.",
+    note: "모든 줄을 같은 linear projection 하나로 C개 label logits로 바꾼다. Length 축은 그대로 남고 hidden 축만 label 축으로 바뀐다. Subword 줄과 word label을 맞추는 alignment가 따로 필요하다.",
   },
   {
     label: "Span head (extractive QA)",
     summary: "start [B,L] · end [B,L]",
-    note: "모든 줄을 서로 다른 vector 두 개로 읽어 각각 scalar 하나씩으로 줄입니다. 위치마다 start score와 end score가 따로 생기므로 [B,L] tensor가 두 개입니다. 답 span이 truncation 뒤 input 안에 남아 있어야 이 두 score로 가리킬 수 있습니다.",
+    note: "모든 줄을 서로 다른 vector 두 개로 읽어 각각 scalar 하나씩으로 줄인다. 위치마다 start score와 end score가 따로 생기므로 [B,L] tensor가 두 개다. 답 span이 truncation 뒤 input 안에 남아 있어야 이 두 score로 가리킬 수 있다.",
   },
   {
     label: "Loss mask",
     summary: "PAD·special token loss 제외",
-    note: "H는 PAD까지 포함한 고정 길이 tensor라 token head도 PAD 줄에 logits를 만듭니다. 그 줄과 special token 줄은 loss에서 빼야 합니다. Prediction unit이 바뀌면 head 축과 label 구성, loss mask가 함께 바뀝니다.",
+    note: "H는 PAD까지 포함한 고정 길이 tensor라 token head도 PAD 줄에 logits를 만든다. 그 줄과 special token 줄은 loss에서 빼야 한다. Prediction unit이 바뀌면 head 축과 label 구성, loss mask가 함께 바뀐다.",
   },
 ] as const;
 
@@ -98,7 +98,7 @@ export default function HeadAxisViz() {
     <SceneShell
       eyebrow="같은 output, 다른 축"
       title="Head마다 [B,L,H]의 어느 줄을 읽고 어느 축을 남기는지"
-      description="Batch 안의 sequence 하나만 그렸습니다. w1–w5는 일반 token 자리이고, 길이 L=8과 label 수 C=4는 그림을 위한 가정이고, hidden 축 H는 앞쪽 몇 칸만 그렸습니다. 빨간 점선 칸은 loss에서 제외되는 줄입니다."
+      description="Batch 안의 sequence 하나만 그렸다. w1–w5는 일반 token 자리이며, 길이 L=8과 label 수 C=4는 그림을 위한 가정이고, hidden 축 H는 앞쪽 몇 칸만 그렸다. 빨간 점선 칸은 loss에서 제외되는 줄이다."
       ariaLabel="Encoder output을 sequence, token, span head가 각각 다른 축으로 읽는 과정"
       scenes={SCENES}
       render={(active) => (

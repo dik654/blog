@@ -14,35 +14,35 @@ const SCENES = [
     summary: "ε=0.3 → x̂ = 0.3x + 0.7x̃",
     eps: [0.3],
     slope: null,
-    note: "실제 x와 생성 x̃를 잇는 선분에서 한 점을 뽑습니다. ε=0.3(가정)이면 x에 0.3, x̃에 0.7을 곱해 더하므로 x̂는 x에서 x̃ 쪽으로 70% 간 자리에 놓입니다.",
+    note: "실제 x와 생성 x̃를 잇는 선분에서 한 점을 뽑는다. ε=0.3(가정)이면 x에 0.3, x̃에 0.7을 곱해 더하므로 x̂는 x에서 x̃ 쪽으로 70% 간 자리에 놓인다.",
   },
   {
     label: "기울기 1.5",
     summary: "10 × (1.5−1)² = 2.5",
     eps: [0.3],
     slope: 1.5,
-    note: "x̂에서 critic을 입력으로 미분한 gradient의 norm이 1.5라고 하면 목표 1과의 차이는 0.5, 제곱은 0.25, λ=10을 곱하면 penalty 2.5입니다. 본문의 작은 예와 같은 값입니다.",
+    note: "x̂에서 critic을 입력으로 미분한 gradient의 norm이 1.5라고 하면 목표 1과의 차이는 0.5, 제곱은 0.25, λ=10을 곱하면 penalty 2.5다. 본문의 작은 예와 같은 값이다.",
   },
   {
     label: "기울기 0.5",
     summary: "10 × (0.5−1)² = 2.5",
     eps: [0.3],
     slope: 0.5,
-    note: "기울기가 목표보다 0.5 작아도 차이 −0.5를 제곱하면 0.25이므로 penalty는 똑같이 2.5입니다. 제곱 때문에 어느 방향의 벗어남도 양의 cost가 됩니다.",
+    note: "기울기가 목표보다 0.5 작아도 차이 −0.5를 제곱하면 0.25이므로 penalty는 똑같이 2.5다. 제곱하기 때문에 어느 방향으로 벗어나도 양의 cost가 된다.",
   },
   {
     label: "기울기 2",
     summary: "10 × (2−1)² = 10",
     eps: [0.3],
     slope: 2,
-    note: "벗어난 정도가 0.5에서 1로 두 배가 되면 penalty는 2.5에서 10으로 네 배가 됩니다. 큰 위반일수록 더 세게 벌하는 모양입니다.",
+    note: "벗어난 정도가 0.5에서 1로 두 배가 되면 penalty는 2.5에서 10으로 네 배가 된다. 큰 위반일수록 더 세게 벌하는 모양이다.",
   },
   {
     label: "다음 batch",
     summary: "ε를 새로 뽑아 선분 위 다른 점",
     eps: [0.8, 0.55],
     slope: null,
-    note: "다음 batch마다 ε를 새로 뽑습니다(여기서는 두 번 뽑은 0.8과 0.55, 가정). 그래서 penalty가 재는 곳은 real–fake 선분 위의 표본 위치뿐이고, 이것만으로 전체 입력 공간의 1-Lipschitz가 증명되지는 않습니다.",
+    note: "다음 batch마다 ε를 새로 뽑는다(여기서는 두 번 뽑은 0.8과 0.55, 가정). 그래서 penalty가 재는 곳은 real–fake 선분 위의 표본 위치뿐이고, 이것만으로 전체 입력 공간의 1-Lipschitz가 증명되지는 않는다.",
   },
 ] as const;
 
@@ -67,8 +67,8 @@ export default function GradientPenaltyViz() {
   return (
     <SceneShell
       eyebrow="gradient penalty 한 표본"
-      title="선분 위 한 점에서 기울기를 재고, 1에서 벗어난 만큼 제곱해 벌합니다"
-      description="위 선분은 실제 표본 x(파랑)와 생성 표본 x̃(주황)을 잇습니다. 아래 곡선은 λ=10일 때 기울기 크기 ∥∇f(x̂)∥₂에 따른 penalty입니다. ε 값과 각 점의 기울기는 설명을 위한 가정입니다."
+      title="선분 위 한 점에서 기울기를 재고, 1에서 벗어난 만큼 제곱해 벌한다"
+      description="위 선분은 실제 표본 x(파랑)와 생성 표본 x̃(주황)을 잇는다. 아래 곡선은 λ=10일 때 기울기 크기 ∥∇f(x̂)∥₂에 따른 penalty다. ε 값과 각 점의 기울기는 설명을 위한 가정이다."
       ariaLabel="real과 fake 사이 보간점에서 gradient norm과 penalty 곡선"
       scenes={SCENES}
       render={(active) => {

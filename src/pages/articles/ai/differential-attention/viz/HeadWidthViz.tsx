@@ -15,22 +15,22 @@ const SCENES = [
   {
     label: "표준: 128 폭 head 24개",
     summary: `${HIDDEN} ÷ ${D} = ${STD_HEADS} head`,
-    note: `hidden 폭 ${HIDDEN}을 head 하나가 ${D}씩 나눠 맡습니다. head dim은 head 하나의 query·key 폭입니다. 저자의 3B 표준 Transformer는 이렇게 ${STD_HEADS}개 head를 둡니다.`,
+    note: `hidden 폭 ${HIDDEN}을 head 하나가 ${D}씩 나눠 맡는다. head dim은 head 하나의 query·key 폭이다. 저자의 3B 표준 Transformer는 이렇게 ${STD_HEADS}개 head를 둔다.`,
   },
   {
     label: "Differential: 256 폭 head 12개",
     summary: `${HIDDEN} ÷ ${2 * D} = ${DIFF_HEADS} head`,
-    note: `head 하나가 값 두 벌을 만들므로 head 하나의 폭이 ${2 * D}이 됩니다. 같은 ${HIDDEN}을 채우면 head는 ${DIFF_HEADS}개로 절반이 됩니다.`,
+    note: `head 하나가 값 두 벌을 만들므로 head 하나의 폭이 ${2 * D}이 된다. 같은 ${HIDDEN}을 채우면 head는 ${DIFF_HEADS}개로 절반이 된다.`,
   },
   {
     label: "head 하나 안: Q·K는 반씩, V는 통째로",
     summary: `Q1·Q2·K1·K2 각 ${D}, V ${2 * D}`,
-    note: `${2 * D} 폭 query를 반으로 갈라 Q1·Q2, key를 갈라 K1·K2를 얻습니다. Q1·K1로 signal map A1, Q2·K2로 noise map A2를 만들고, 두 map의 차가 ${2 * D} 폭 V 하나에 곱해집니다.`,
+    note: `${2 * D} 폭 query를 반으로 갈라 Q1·Q2, key를 갈라 K1·K2를 얻는다. Q1·K1로 signal map A1, Q2·K2로 noise map A2를 만들고, 두 map의 차가 ${2 * D} 폭 V 하나에 곱해진다.`,
   },
   {
-    label: "softmax map 수는 같습니다",
+    label: "softmax map 수는 같다",
     summary: `${STD_HEADS} × 1 = ${DIFF_HEADS} × 2 = ${STD_HEADS}`,
-    note: `head 수는 절반이지만 head마다 QKᵀ·softmax를 두 번 계산하므로 map 수는 ${STD_HEADS}개로 같습니다. 그래서 전체 FLOPs는 표준 attention과 비슷하게 맞춰질 뿐 줄지 않습니다.`,
+    note: `head 수는 절반이지만 head마다 QKᵀ·softmax를 두 번 계산하므로 map 수는 ${STD_HEADS}개로 같다. 그래서 전체 FLOPs는 표준 attention과 비슷하게 맞춰질 뿐 줄지 않는다.`,
   },
 ] as const;
 
@@ -60,8 +60,8 @@ export default function HeadWidthViz() {
   return (
     <SceneShell
       eyebrow="같은 hidden 폭"
-      title="같은 3072 폭을 표준은 24 head로, differential은 12 head로 나눕니다"
-      description="가로 막대 전체가 hidden 폭 3072이고, 칸 하나가 head 하나입니다. 숫자는 본문의 3B model 설정입니다."
+      title="같은 3072 폭을 표준은 24 head로, differential은 12 head로 나눈다"
+      description="가로 막대 전체가 hidden 폭 3072이고, 칸 하나가 head 하나다. 숫자는 본문의 3B model 설정이다."
       ariaLabel="hidden 3072를 표준 24 head와 differential 12 head로 나누고 한 head 안을 Q1, Q2, K1, K2, V로 가르는 그림"
       scenes={SCENES}
       render={(active) => {
@@ -110,8 +110,7 @@ export default function HeadWidthViz() {
                 <text x={LEFT + 56 + half} y={200} textAnchor="middle" fontSize={15} fontWeight={700} fill="#ffffff">
                   V · 나누지 않음
                 </text>
-                <text x={LEFT + 56} y={226} fontSize={13} fill="#64748b">
-                  A1 − λ·A2 하나가 V {2 * D} 전체에 곱해집니다
+                <text x={LEFT + 56} y={226} fontSize={13} fill="#64748b"> A1 − λ·A2 하나가 V {2 * D} 전체에 곱해진다
                 </text>
               </g>
             )}
@@ -146,7 +145,7 @@ export default function HeadWidthViz() {
             )}
             {!zoom && (
               <text x={LEFT} y={140} fontSize={13} fill="#64748b">
-                {active === 0 ? "head dim = head 하나가 쓰는 query·key 폭" : "진하게 칠한 첫 칸을 다음 장면에서 펼칩니다"}
+                {active === 0 ? "head dim = head 하나가 쓰는 query·key 폭" : "진하게 칠한 첫 칸을 다음 장면에서 펼친다"}
               </text>
             )}
           </svg>

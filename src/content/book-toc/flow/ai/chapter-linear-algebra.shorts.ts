@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 2부 4장 ‘벡터와 행렬’ 흐름. 부 층 4장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로는 "1권 이론 › 왜 되나 › 벡터와 행렬"이다.
@@ -17,7 +18,7 @@ export const LINEAR_ALGEBRA_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-linear-algebra",
   tag: "4장 벡터와 행렬",
   question: "벡터를 어떻게 재고 바꿀까?",
-  scenes: [
+  scenes: ([
     {
       label: "숫자 묶음",
       title: "숫자 두 칸을 한 묶음으로 다룬다",
@@ -57,5 +58,5 @@ export const LINEAR_ALGEBRA_FLOW_SHORT: ShortExplainerSpec = {
       narration: "이번 절은 새 예시 (4, 2)를 쓴다. 첫 출력은 첫 값의 두 배에 둘째 값을 더해 10, 둘째 출력은 첫 값에 둘째 값의 두 배를 더해 8이다. 이 규칙을 방향별 배율로 나눈 것이 SVD이고, 일부 방향을 버리면 어떤 차이가 사라지는지도 따져 본다.",
       mentions: ["(4, 2)", "(10, 8)", "행렬·SVD", "SVD"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("linear-algebra")),
 };

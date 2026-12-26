@@ -15,28 +15,28 @@ const SCENES = [
   {
     label: "Attempt 1 전송",
     summary: "attempt 1 · ticket 0",
-    note: "Write tool 호출에는 retry 사이에도 바뀌지 않는 operation ID가 실립니다. 이 ID는 network 시도 하나가 아니라 ‘ticket 하나 만들기’라는 논리 작업을 가리킵니다.",
+    note: "Write tool 호출에는 retry 사이에도 바뀌지 않는 operation ID가 실린다. 이 ID가 가리키는 것은 network 시도 하나가 아니라 ‘ticket 하나 만들기’라는 논리 작업이다.",
     attempts: 1,
     tickets: 0,
   },
   {
     label: "응답만 사라짐",
     summary: "attempt 1 · ticket 1 · client는 모름",
-    note: "Server는 ticket 91을 만들고 receipt를 기록했지만 응답이 client에 닿지 않았습니다. Client 쪽에서는 timeout만 보입니다. Timeout은 미실행 증명이 아니므로, 이 시점에 ticket이 있는지 없는지 client는 알 수 없습니다.",
+    note: "Server는 ticket 91을 만들고 receipt를 기록했지만 응답이 client에 닿지 않아, client 쪽에는 timeout만 보인다. Timeout은 미실행 증명이 아니므로 이 시점의 client는 ticket이 있는지 없는지 알 수 없다.",
     attempts: 1,
     tickets: 1,
   },
   {
     label: "갈래 A · 새 identity로 재전송",
     summary: "attempt 2 · ticket 2",
-    note: "같은 요청을 새 identity로 다시 보내면 server는 이를 새 작업으로 봅니다. 찾을 receipt가 없으니 ticket을 하나 더 만들고, 사용자가 원한 작업 하나에 ticket이 두 개 생깁니다.",
+    note: "같은 요청을 새 identity로 다시 보내면 server에게는 새 작업이다. 찾을 receipt가 없으니 ticket을 하나 더 만들고, 사용자가 원한 작업은 하나인데 ticket은 두 개가 된다.",
     attempts: 2,
     tickets: 2,
   },
   {
     label: "갈래 B · 같은 operation ID로 재전송",
     summary: "attempt 2 · ticket 1",
-    note: "같은 operation ID로 다시 보내면 server는 새 effect를 만들기 전에 기존 receipt를 먼저 조회합니다. 이미 끝난 작업이므로 ticketId 91을 그대로 돌려줍니다. Attempt는 2번이어도 effect는 1번입니다. 이 결과에는 server가 operation ID와 receipt를 원자적으로 기록하고, receipt가 client의 retry window보다 오래 남으며, 조회에도 caller·tenant 권한 검사가 붙는다는 전제가 있습니다.",
+    note: "같은 operation ID로 다시 보내면 server는 새 effect를 만들기 전에 기존 receipt부터 조회하고, 이미 끝난 작업이므로 ticketId 91을 그대로 돌려준다. Attempt는 2번이어도 effect는 1번이다. 다만 이 결과는 server가 operation ID와 receipt를 원자적으로 기록하고, receipt가 client의 retry window보다 오래 남으며, 조회에도 caller·tenant 권한 검사가 붙는다는 전제 위에 있다.",
     attempts: 2,
     tickets: 1,
   },
@@ -137,7 +137,7 @@ export default function RetryReceiptTimelineViz() {
     <OpsSceneShell
       eyebrow="Timeout 뒤 retry"
       title="응답이 사라진 뒤, 다시 보내는 방식이 ticket 수를 정한다"
-      description="세로선 셋은 Client, MCP server, 외부 Ticket system이고 위에서 아래로 시간이 흐릅니다. 예시 operation ID는 create-ticket:tenant7:request42이고, receipt는 server가 남기는 외부 변경의 기록(어느 ticket이 어떤 상태로 생겼는지)입니다. 장면 3과 4는 장면 2 뒤에 올 수 있는 두 갈래입니다."
+      description="세로선 셋은 Client, MCP server, 외부 Ticket system이고 위에서 아래로 시간이 흐른다. 예시 operation ID는 create-ticket:tenant7:request42이고, receipt는 server가 남기는 외부 변경의 기록(어느 ticket이 어떤 상태로 생겼는지)이다. 장면 3과 4는 장면 2 뒤에 올 수 있는 두 갈래다."
       ariaLabel="응답 유실 뒤 새 identity 재전송과 같은 operation ID 재전송의 ticket 수 비교"
       scenes={SCENES}
       render={(active) => {

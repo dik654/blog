@@ -8,9 +8,9 @@ import KimiSceneShell from "./KimiSceneShell";
 const cap = (beta: number, a: number) => beta * Math.tanh(a / beta);
 
 const SCENES = [
-  { label: "gate · β = 4", summary: "c₄(1) = 0.98 · c₄(10) = 3.95", beta: 4, range: 12, probes: [1, 10], note: "점선은 아무것도 하지 않은 y = a입니다. 0 근처(a = 1)에서는 곡선이 점선과 거의 겹쳐 0.98이 되고, a = 10처럼 큰 값은 천장 4 바로 아래인 3.95에서 멈춥니다. 입력 값은 설명용입니다(가정)." },
-  { label: "value · β = 25", summary: "c₂₅(10) = 9.50 · c₂₅(50) = 24.10", beta: 25, range: 75, probes: [10, 50], note: "value branch는 천장이 25라 더 넓은 범위에서 원래 값을 따라갑니다. 같은 a = 10이 gate에서는 3.95, value에서는 9.50이 됩니다. 가로축 눈금이 앞 장면과 다릅니다." },
-  { label: "두 branch의 곱", summary: "500 → 3.95 × 24.10 ≈ 95.1 ≤ 100", beta: 0, range: 0, probes: [], note: "gate 10과 value 50을 그대로 곱하면 500이지만, 각각 cap한 뒤 곱하면 약 95.1입니다. 두 천장 4와 25를 곱한 100을 넘을 수 없습니다. 이 상한은 coordinate 하나에 대한 것입니다." },
+  { label: "gate · β = 4", summary: "c₄(1) = 0.98 · c₄(10) = 3.95", beta: 4, range: 12, probes: [1, 10], note: "점선은 아무것도 하지 않은 y = a다. 0 근처(a = 1)에서는 곡선이 점선과 거의 겹쳐 0.98이 되지만, a = 10처럼 큰 값은 천장 4 바로 아래인 3.95에서 멈춘다. 입력 값은 설명용이다(가정)." },
+  { label: "value · β = 25", summary: "c₂₅(10) = 9.50 · c₂₅(50) = 24.10", beta: 25, range: 75, probes: [10, 50], note: "value branch는 천장이 25라 더 넓은 범위에서 원래 값을 따라간다. 같은 a = 10이 gate에서는 3.95, value에서는 9.50이다. 가로축 눈금이 앞 장면과 다르다." },
+  { label: "두 branch의 곱", summary: "500 → 3.95 × 24.10 ≈ 95.1 ≤ 100", beta: 0, range: 0, probes: [], note: "gate 10과 value 50을 그대로 곱하면 500인데, 각각 cap한 뒤 곱하면 약 95.1이다. 두 천장 4와 25를 곱한 100은 넘을 수 없다. 이 상한은 coordinate 하나에 대한 것이다." },
 ] as const;
 
 const W = 360;
@@ -84,9 +84,9 @@ export default function SoftCapViz() {
   return (
     <KimiSceneShell
       eyebrow="tanh 천장"
-      title="작은 값은 거의 그대로, 큰 값은 천장 β 아래에서 멈춥니다"
-      description="파란 곡선이 cβ(a) = β·tanh(a/β)입니다. SwiGLU는 gate branch와 value branch의 coordinate를 서로 곱하는데, SiTU는 곱하기 전에 gate를 β = 4, value를 β = 25로 각각 부드럽게 cap합니다."
-      note="Coordinate 하나의 상한입니다. Vector norm·gradient·loss 전체의 안정성을 이 그림만으로 보장하지 않으며, 큰 값에서는 saturation이 생깁니다."
+      title="작은 값은 거의 그대로, 큰 값은 천장 β 아래에서 멈춘다"
+      description="파란 곡선이 cβ(a) = β·tanh(a/β)다. SwiGLU는 gate branch와 value branch의 coordinate를 서로 곱하는데, SiTU는 곱하기 전에 gate를 β = 4, value를 β = 25로 각각 부드럽게 cap한다."
+      note="Coordinate 하나의 상한이다. 이 그림만으로 vector norm·gradient·loss 전체의 안정성을 보장할 수는 없고, 큰 값에서는 saturation이 생긴다."
       ariaLabel="SiTU soft cap 곡선과 두 branch 곱의 상한"
       scenes={SCENES}
       render={(active) => {

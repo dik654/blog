@@ -11,7 +11,7 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "보고",
-      title: "논문은 41퍼센트를 보고했습니다",
+      title: "논문은 41퍼센트를 보고했다",
       subtitle: "2,700만 파라미터, 공개 평가 세트",
       diagram: {
         nodes: [
@@ -24,8 +24,8 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "m", to: "s", kind: "payload" }],
         highlight: ["s"],
       },
-      takeaway: "출발점은 논문의 **41퍼센트**입니다",
-      narration: "빠른 모듈과 느린 모듈이 협력한다는 설명과 함께 공개 평가 세트에서 41퍼센트가 보고됐습니다.",
+      takeaway: "출발점은 논문의 **41퍼센트**다",
+      narration: "빠른 모듈과 느린 모듈이 협력한다는 설명과 함께 공개 평가 세트에서 41퍼센트가 보고됐다.",
       mentions: ["공개 평가"],
     },
     {
@@ -42,8 +42,8 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         edges: [{ from: "m", to: "s" }, { from: "m", to: "a" }, { from: "s", to: "b", dir: "none", dashed: true }],
         highlight: ["a", "b"],
       },
-      takeaway: "세트가 바뀌면 점수가 **9점** 움직입니다",
-      narration: "운영 측은 32퍼센트를 정상 변동 범위로 보았습니다. 더 어려운 다음 판에서는 2퍼센트였습니다.",
+      takeaway: "세트가 바뀌면 점수가 **9점** 움직인다",
+      narration: "운영 측은 32퍼센트를 정상 변동 범위로 보았다. 더 어려운 다음 판에서는 2퍼센트였다.",
       mentions: ["다음 판"],
     },
     {
@@ -59,8 +59,8 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         edges: [{ from: "m", to: "gap", dir: "none" }, { from: "t", to: "gap" }],
         highlight: ["t", "gap"],
       },
-      takeaway: "계층 구조의 몫은 **작았습니다**",
-      narration: "파라미터 수를 맞춘 표준 트랜스포머가 튜닝 없이 계층 모델과 약 5점 이내로 따라왔습니다.",
+      takeaway: "계층 구조의 몫은 **작았다**",
+      narration: "파라미터 수를 맞춘 표준 트랜스포머가 튜닝 없이 계층 모델과 약 5점 이내로 따라왔다.",
       mentions: ["계층 모델", "표준 트랜스포머"],
     },
     {
@@ -76,14 +76,14 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         edges: [{ from: "m", to: "l1" }, { from: "l1", to: "l2" }],
         highlight: ["l1", "l2"],
       },
-      takeaway: "**바깥 반복**이 점수를 만들었습니다",
-      narration: "출력을 다시 넣어 고치는 바깥 반복이 1바퀴에서 2바퀴로 가면 약 13점이 오릅니다.",
+      takeaway: "**바깥 반복**이 점수를 만들었다",
+      narration: "출력을 다시 넣어 고치는 바깥 반복이 1바퀴에서 2바퀴로 가면 약 13점이 오른다.",
       mentions: ["1바퀴", "2바퀴"],
     },
     {
       label: "더 많이",
-      title: "바퀴를 늘리면 점수가 대략 두 배가 됩니다",
-      subtitle: "훈련과 추론의 바퀴 수가 달라도 이득이 남습니다",
+      title: "바퀴를 늘리면 점수가 대략 두 배가 된다",
+      subtitle: "훈련과 추론의 바퀴 수가 달라도 이득이 남는다",
       diagram: {
         nodes: [
           { id: "l1", label: "1바퀴", role: "정제 없음", x: C[0], y: R[0], tone: "muted" },
@@ -94,8 +94,8 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         edges: [{ from: "l1", to: "l2" }, { from: "l2", to: "l8", dir: "none" }],
         highlight: ["l8", "tr"],
       },
-      takeaway: "바퀴를 늘리면 **약 두 배**입니다",
-      narration: "8바퀴에서는 점수가 대략 두 배가 됩니다. 16바퀴로 훈련하고 1바퀴로 추론해도 이득이 남습니다.",
+      takeaway: "바퀴를 늘리면 **약 두 배**다",
+      narration: "8바퀴에서는 점수가 대략 두 배가 된다. 16바퀴로 훈련하고 1바퀴로 추론해도 이득이 남는다.",
       mentions: ["8바퀴"],
     },
     {
@@ -111,13 +111,13 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         edges: [{ from: "l8", to: "ok" }],
         highlight: ["ok", "aug"],
       },
-      takeaway: "반복은 **확인**됐습니다",
-      narration: "같은 망 반복의 효과는 확인됐고 증강도 큰 몫을 했습니다. 증강은 300개만으로 거의 최대치에 닿았습니다.",
+      takeaway: "반복은 **확인**됐다",
+      narration: "같은 망 반복의 효과는 확인됐고 증강도 큰 몫을 했다. 증강은 300개만으로 거의 최대치에 닿았다.",
       mentions: ["같은 망 반복", "증강"],
     },
     {
       label: "약한 해석",
-      title: "계층이라는 해석은 근거가 약합니다",
+      title: "계층이라는 해석은 근거가 약하다",
       subtitle: "언어 모델로의 이전은 검증 전",
       diagram: {
         nodes: [
@@ -130,7 +130,7 @@ export const HRM_AUDIT_SHORT: ShortExplainerSpec = {
         highlight: ["bad", "lm"],
       },
       takeaway: "계층 해석은 **약함**",
-      narration: "뇌 닮은 계층이라는 해석은 근거가 약합니다. 언어 모델로의 이전도 독립 검증을 찾지 못했습니다.",
+      narration: "뇌 닮은 계층이라는 해석은 근거가 약하다. 언어 모델로의 이전도 독립 검증을 찾지 못했다.",
       mentions: ["뇌 닮은 계층", "언어 모델로"],
     },
   ],

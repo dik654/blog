@@ -19,40 +19,40 @@ const TOKENS = [
 
 const SCENES = [
   {
-    label: "NFA로 읽으면 두 state에 동시에 있습니다",
+    label: "NFA로 읽으면 두 state에 동시에 있다",
     summary: "c·o·n → state 2개",
     read: 3,
     active: ["k3", "id"],
     merged: false,
     tokens: 0,
-    note: "`con`까지 읽으면 keyword `const`의 사슬로도, 글자가 이어지는 identifier 고리로도 갈 수 있습니다. 한 symbol에서 여러 state로 동시에 갈 수 있으니 NFA입니다.",
+    note: "`con`까지 읽으면 keyword `const`의 사슬로도, 글자가 이어지는 identifier 고리로도 갈 수 있다. symbol 하나로 여러 state에 동시에 갈 수 있으니 NFA다.",
   },
   {
-    label: "DFA는 그 묶음을 state 하나로 미리 합칩니다",
+    label: "DFA는 그 묶음을 state 하나로 미리 합친다",
     summary: "{k3, identifier} = state 1개",
     read: 3,
     active: ["k3", "id"],
     merged: true,
     tokens: 0,
-    note: "패턴을 DFA로 미리 컴파일하면 '동시에 있는 state들의 묶음'이 새 state 하나가 됩니다. 그래서 다음 글자마다 갈 곳이 정확히 하나로 정해지고, 판정은 state 전이 한 번씩으로 끝납니다.",
+    note: "패턴을 DFA로 미리 컴파일하면 '동시에 있는 state들의 묶음'이 새 state 하나가 된다. 그래서 다음 글자마다 갈 곳이 정확히 하나로 정해지고, 판정은 state 전이 한 번씩으로 끝난다.",
   },
   {
-    label: "공백에서 전이가 끊기면 token 하나를 내보냅니다",
+    label: "공백에서 전이가 끊기면 token 하나를 내보낸다",
     summary: "const → keyword",
     read: 5,
     active: ["k5", "id"],
     merged: true,
     tokens: 1,
-    note: "`t`까지 읽은 뒤 공백에는 갈 전이가 없어 `const`를 token으로 끊습니다. 두 패턴이 모두 받아들이는 단어여서, 이 그림은 keyword를 identifier보다 우선한다고 가정했습니다.",
+    note: "`t`까지 읽고 나면 공백으로 갈 전이가 없어 `const`를 token으로 끊는다. 두 패턴이 모두 받아들이는 단어라서, 이 그림은 keyword를 identifier보다 앞세운다고 가정했다.",
   },
   {
-    label: "Parser가 받는 것은 문자 16개가 아니라 token 8개입니다",
+    label: "Parser가 받는 것은 문자 16개가 아니라 token 8개다",
     summary: "16자 → token 8개",
     read: 16,
     active: [],
     merged: false,
     tokens: TOKENS.length,
-    note: "같은 방식으로 끝까지 훑으면 공백은 버려지고 token 8개가 남습니다. `x`와 `a`는 `c`로 시작하지 않아 identifier 고리만 받아들입니다. 숫자·기호 패턴도 같은 원리로 각자의 state를 가집니다(그림에서는 생략).",
+    note: "같은 방식으로 끝까지 훑으면 공백은 버려지고 token 8개가 남는다. `x`와 `a`는 `c`로 시작하지 않으므로 identifier 고리만 받아들인다. 숫자·기호 패턴도 같은 원리로 저마다 state를 가진다(그림에서는 생략).",
   },
 ] as const;
 
@@ -74,8 +74,8 @@ export default function LexerAutomatonViz() {
   return (
     <SceneShell
       eyebrow="문자에서 token으로"
-      title="Lexer는 state 전이로 문자를 token으로 묶습니다"
-      description="입력은 개요의 `const x = {a: 1}`입니다. 위쪽 사슬 k1~k5는 keyword `const` 패턴, 아래 ident는 '글자가 이어지는 동안' 머무는 identifier 패턴입니다(두 패턴만 그린 가정). 이중 원은 token을 끝낼 수 있는 state입니다."
+      title="Lexer는 state 전이로 문자를 token으로 묶는다"
+      description="입력은 개요의 `const x = {a: 1}`이다. 위쪽 사슬 k1~k5는 keyword `const` 패턴이고, 아래 ident는 '글자가 이어지는 동안' 머무는 identifier 패턴이다(두 패턴만 그린 가정). 이중 원은 token을 끝낼 수 있는 state다."
       ariaLabel="const x = {a: 1}을 NFA와 DFA state 전이로 읽어 token 8개로 묶는 과정"
       scenes={SCENES}
       render={(active) => {

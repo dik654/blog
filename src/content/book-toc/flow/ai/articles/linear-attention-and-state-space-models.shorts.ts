@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 간섭 없이 꺼낼 연관은 대략 d개(128 근처), 32층 중 4층만 attention이면 약 130 MiB로 전부 attention일 때 1 GiB보다 약 8배 작다.
  * 질문 하나: 과거 토큰 기록을 다시 훑지 않고 고정 크기 state 하나로 어떻게 이어갈까?
  */
-const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥", "선형·SSM"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["1권 이론", "늘리고 바꾸기", "긴 문맥", "선형·SSM"], origin: { x: 222, y: 99 } } as const;
 
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];
 const SLOTS = [

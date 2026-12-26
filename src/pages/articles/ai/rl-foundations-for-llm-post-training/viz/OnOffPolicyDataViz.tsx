@@ -12,32 +12,32 @@ const SCENES = [
   {
     label: "On-policy ① 현재 policy가 직접 뽑기",
     summary: "θk → trajectory 2,048개",
-    note: "On-policy는 update에 쓰는 trajectory를 지금 update하려는 policy θk 자신이 만들어야 합니다. θk로 환경과 상호작용해 trajectory 2,048개를 뽑습니다(rollout).",
+    note: "On-policy는 update에 쓰는 trajectory를 지금 update하려는 policy θk가 직접 만들어야 한다. θk로 환경과 상호작용해 trajectory 2,048개를 뽑는다(rollout).",
   },
   {
     label: "On-policy ② 몇 epoch 쓰고 버리기",
     summary: "update 뒤 batch 폐기",
-    note: "그 batch로 update를 몇 epoch 반복하면 policy는 이미 θk+1로 바뀌었습니다. batch는 θk가 만든 데이터라 버리고, 다음 update는 θk+1로 새로 뽑아야 합니다. 상호작용 한 번당 얻는 gradient step이 적어 표본 효율이 낮습니다.",
+    note: "그 batch로 update를 몇 epoch 반복하고 나면 policy는 이미 θk+1이다. batch는 θk가 만든 데이터라서 버리고, 다음 update 때는 θk+1로 새로 뽑아야 한다. 상호작용 한 번에서 얻는 gradient step이 적으니 표본 효율이 낮다.",
   },
   {
     label: "Off-policy ① replay buffer에 쌓기",
     summary: "과거 trajectory 최대 100만 개",
-    note: "Off-policy는 과거의 자신이나 별도 behavior policy가 만든 trajectory도 씁니다. 여러 시점의 policy가 만든 데이터가 replay buffer에 최대 100만 개까지 쌓입니다.",
+    note: "Off-policy는 과거의 자신이나 별도 behavior policy가 만든 trajectory도 쓴다. 여러 시점의 policy가 만든 데이터가 replay buffer에 최대 100만 개까지 쌓인다.",
   },
   {
     label: "Off-policy ② 같은 데이터를 반복해서 뽑기",
     summary: "transition 하나를 수백~수천 번까지",
-    note: "새 상호작용 없이 buffer에서 minibatch를 계속 뽑아 update합니다. 같은 transition 하나가 수백~수천 번 재사용될 수 있어 환경 상호작용당 update 수가 늘어납니다.",
+    note: "새 상호작용 없이 buffer에서 minibatch를 계속 뽑아 update한다. 같은 transition 하나를 수백~수천 번 다시 쓸 수 있어 환경 상호작용당 update 수가 늘어난다.",
   },
   {
     label: "Off-policy ③ 오래된 데이터의 대가",
     summary: "만든 policy ≠ 지금 policy",
-    note: "buffer에는 지금 θk가 만든 데이터 옆에 θ1, θ2 같은 이전 policy가 만든 데이터도 남아 있습니다. 그 policy와 지금 policy의 차이가 커질수록 update 방향이 왜곡됩니다.",
+    note: "buffer에는 지금 θk가 만든 데이터 곁에 θ1, θ2 같은 이전 policy의 데이터도 남아 있다. 그 policy와 지금 policy의 차이가 커질수록 update 방향이 왜곡된다.",
   },
   {
     label: "GRPO의 group sampling",
     summary: "매 update마다 새로 뽑음 → on-policy 쪽",
-    note: "GRPO는 같은 prompt에서 현재 policy로 completion 여러 개를 한 번에 뽑아 그 그룹 안에서 상대 advantage(그룹 평균보다 얼마나 나은지)를 계산합니다. 이 completion들은 매 update마다 현재 policy로 새로 뽑히므로 on-policy 쪽 사례입니다.",
+    note: "GRPO는 같은 prompt에서 현재 policy로 completion 여러 개를 한 번에 뽑아, 그 그룹 안에서 상대 advantage(그룹 평균보다 얼마나 나은지)를 계산한다. 이 completion들은 매 update마다 현재 policy로 새로 뽑히므로 on-policy 쪽 사례다.",
   },
 ] as const;
 
@@ -129,7 +129,7 @@ function OnPolicy({ step }: { step: 0 | 1 }) {
         </>
       )}
       <text x={14} y={186} fontSize={10} fill="#64748b">
-        칸 개수는 그림을 위한 가정입니다. epoch 수는 본문에 없습니다.
+        칸 개수는 그림을 위한 가정이다. epoch 수는 본문에 없다.
       </text>
     </g>
   );
@@ -172,7 +172,7 @@ function OffPolicy({ step }: { step: 0 | 1 | 2 }) {
         {step === 2 && "θ1이 만든 데이터 ↔ 지금 θk: 차이가 클수록 왜곡"}
       </text>
       <text x={14} y={192} fontSize={10} fill="#64748b">
-        칸 개수와 θ 표시는 그림을 위한 가정입니다.
+        칸 개수와 θ 표시는 그림을 위한 가정이다.
       </text>
     </g>
   );
@@ -203,7 +203,7 @@ function Grpo() {
         update 뒤에는 θk+1로 다시 뽑음
       </text>
       <text x={14} y={192} fontSize={10} fill="#64748b">
-        completion 4개는 그림을 위한 가정입니다(본문: 여러 개).
+        completion 4개는 그림을 위한 가정이다(본문: 여러 개).
       </text>
     </g>
   );
@@ -213,8 +213,8 @@ export default function OnOffPolicyDataViz() {
   return (
     <SceneShell
       eyebrow="데이터를 몇 번 다시 쓰나"
-      title="On-policy는 뽑아 쓰고 버리고, Off-policy는 쌓아 두고 다시 씁니다"
-      description="왼쪽 상자가 policy, 오른쪽이 update에 쓰는 데이터입니다. θ 뒤의 숫자는 몇 번째 update의 policy인지를 뜻합니다."
+      title="On-policy는 뽑아 쓰고 버리고, off-policy는 쌓아 두고 다시 쓴다"
+      description="왼쪽 상자가 policy, 오른쪽이 update에 쓰는 데이터다. θ 뒤의 숫자는 몇 번째 update의 policy인지를 뜻한다."
       ariaLabel="On-policy와 off-policy의 데이터 사용과 GRPO group sampling"
       scenes={SCENES}
       render={(active) => (

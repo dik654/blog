@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 숫자는 글에 있는 값만 쓴다: 256→512→1024 해상도 단계 뒤 SFT·선호 최적화·RL, dz/dt=v_θ(z_t,t,c)와 x̂=D(z₀), 1-step과 32-step rollout 오차.
  * 질문 하나: 한 장의 그림은 어떤 부품을 지나 나오고 좋아졌다는 말은 어느 부품의 일인가?
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "디퓨전과 이미지 생성 모델"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "디퓨전과 이미지 생성 모델"], origin: { x: 66, y: 247 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

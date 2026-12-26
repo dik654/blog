@@ -5,6 +5,8 @@ import ConceptLadderViz from "@/components/viz/ConceptLadderViz";
 import GanEvaluationViz from "./GanEvaluationViz";
 import FidGapViz from "./FidGapViz";
 import PrecisionRecallModesViz from "./PrecisionRecallModesViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { EVAL_PROTOCOL } from "./viz/protocol.shorts";
 import { GanLearningLocator, GanLearningMapReturn } from "../shared/GanLearningLocator";
 
 export default function GanConditionalEvaluationArticle() {
@@ -18,24 +20,23 @@ export default function GanConditionalEvaluationArticle() {
         />
         <GanEvaluationViz />
         <p className="text-lg leading-8">
-          먼저 <strong>conditional generation</strong> 하나만 봅니다. “고양이를
-          만들어라”라는 condition을 G에만 주면 D는 결과가 고양이인지 검사하지
-          못합니다. 같은 c를 양쪽에 연결해야 <code>p(x|c)</code>를 겨냥합니다.
+          먼저 <strong>conditional generation</strong> 하나만 보자. “고양이를
+          만들어라”라는 condition을 G에만 주면 D는 결과가 고양이인지 검사할 길이
+          없다. 같은 c를 양쪽에 연결해야 <code>p(x|c)</code>를 겨냥하게 된다.
         </p>
         <Term
           name="Conditional adversarial generation"
           shape="G(z,c) · D(x,c)"
-          meaning="Condition c를 생성 path와 real/fake comparison path 모두에 넣어 condition별 distribution을 맞추는 방법입니다."
-          example="Class-balanced batch에서 c=cat인 real과 generated image를 같은 condition score로 비교합니다."
-          boundary="Condition injection만으로 adherence·unseen composition·condition별 diversity를 보장하지 않습니다."
+          meaning="Condition c를 생성 path와 real/fake comparison path 모두에 넣어 condition별 distribution을 맞추는 방법이다."
+          example="Class-balanced batch에서 c=cat인 real과 generated image를 같은 condition score로 비교한다."
+          boundary="Condition injection만으로 adherence·unseen composition·condition별 diversity를 보장하지 않는다."
         />
         <ExplainedFormula
-          question="왜 objective의 real과 generated 항 모두에 c가 들어갈까요?"
+          question="왜 objective의 real과 generated 항 모두에 c가 들어갈까?"
           idea={
             <>
               Discriminator가 sample realism뿐 아니라 sample-condition
-              pairing까지 비교해야 generator가 conditional distribution을 학습할
-              수 있습니다.
+              pairing까지 비교해야 generator가 conditional distribution을 학습할 수 있다.
             </>
           }
           formula={String.raw`\max_D\ \mathbb E_{x,c}\log D(x,c)+\mathbb E_{z,c}\log(1-D(G(z,c),c))`}
@@ -73,14 +74,14 @@ export default function GanConditionalEvaluationArticle() {
             {
               symbol: "c",
               name: "Condition",
-              description: "Class·text·attribute 같은 requested context입니다.",
+              description: "Class·text·attribute 같은 requested context다.",
             },
           ]}
           assumptions={[
-            "Training batch의 condition distribution과 weighting을 명시합니다.",
-            "D와 G가 c를 실제로 사용할 architecture path를 가집니다.",
+            "Training batch의 condition distribution과 weighting을 명시한다.",
+            "D와 G가 c를 실제로 사용할 architecture path를 가진다.",
           ]}
-          interpretation="Marginal image quality가 좋아도 label별 correctness와 diversity가 낮을 수 있으므로 이후 평가를 condition별로 나눕니다."
+          interpretation="Marginal image quality가 좋아도 label별 correctness와 diversity가 낮을 수 있으므로 이후 평가를 condition별로 나눈다."
         />
         <div id="paper-conditional-gan">
           <CitationBlock
@@ -103,21 +104,21 @@ export default function GanConditionalEvaluationArticle() {
           n="01"
           title="FID는 raw pixel이 아니라 고정 feature의 중심과 퍼짐을 비교한다"
         />
+        <FidGapViz />
         <Term
           name="Fréchet Inception Distance"
           shape="mean gap + covariance gap"
-          meaning="Real·generated sample을 같은 feature extractor에 넣고 두 feature set을 Gaussian moment로 요약해 비교하는 scalar metric입니다."
-          example="1D N(0,1)과 N(2,1)은 covariance가 같고 mean gap square가 4라 FID=4입니다."
-          boundary="Encoder·resize·sample count·reference split에 의존하며 memorization과 condition correctness를 단독 증명하지 않습니다."
+          meaning="Real·generated sample을 같은 feature extractor에 넣고 두 feature set을 Gaussian moment로 요약해 비교하는 scalar metric이다."
+          example="1D N(0,1)과 N(2,1)은 covariance가 같고 mean gap square가 4라 FID=4다."
+          boundary="Encoder·resize·sample count·reference split에 의존하며 memorization과 condition correctness를 단독으로 증명하지 않는다."
         />
-        <FidGapViz />
         <ExplainedFormula
-          question="FID는 왜 mean 차이와 covariance 차이를 함께 더할까요?"
+          question="FID는 왜 mean 차이와 covariance 차이를 함께 더할까?"
           idea={
             <>
               Mean은 feature cloud의 중심 이동을, covariance는 방향별 퍼짐의
-              차이를 잡습니다. 둘 중 하나만 보면 중심은 같지만 다양성이 다른
-              경우를 놓칩니다.
+              차이를 잡는다. 둘 중 하나만 보면 중심은 같은데 다양성이 다른
+              경우를 놓치게 된다.
             </>
           }
           formula={String.raw`\operatorname{FID}=\lVert\mu_r-\mu_g\rVert_2^2+\operatorname{Tr}(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2})`}
@@ -155,19 +156,19 @@ export default function GanConditionalEvaluationArticle() {
             {
               symbol: String.raw`\mu_r,\mu_g`,
               name: "Feature means",
-              description: "Real·generated feature set의 sample mean입니다.",
+              description: "Real·generated feature set의 sample mean이다.",
             },
             {
               symbol: String.raw`\Sigma_r,\Sigma_g`,
               name: "Feature covariances",
-              description: "같은 extractor space의 covariance estimates입니다.",
+              description: "같은 extractor space의 covariance estimates다.",
             },
           ]}
           assumptions={[
-            "같은 feature extractor·preprocessing·sample count protocol을 사용합니다.",
-            "Finite feature distributions를 Gaussian moments로 요약합니다.",
+            "같은 feature extractor·preprocessing·sample count protocol을 사용한다.",
+            "Finite feature distributions를 Gaussian moments로 요약한다.",
           ]}
-          interpretation="낮은 FID는 protocol 안의 moment similarity입니다. 한 모델이 모든 semantic·coverage·latency 축에서 낫다는 뜻은 아닙니다."
+          interpretation="낮은 FID는 protocol 안의 moment similarity다. 한 모델이 모든 semantic·coverage·latency 축에서 낫다는 뜻은 아니다."
         />
       </section>
       <section id="precision-recall" className="space-y-6">
@@ -175,21 +176,20 @@ export default function GanConditionalEvaluationArticle() {
           n="02"
           title="Generative precision은 품질을, recall은 target coverage를 묻는다"
         />
+        <PrecisionRecallModesViz />
         <Term
           name="Generative precision · recall"
           shape="fake in target · target covered by fake"
-          meaning="Generated sample이 target feature 영역 안에 있는 비율과 target 영역이 generated set에 의해 덮이는 정도를 분리한 평가 관점입니다."
-          example="8개 target mode 중 2개에서만 선명한 sample을 만들면 precision은 높고 recall은 낮을 수 있습니다."
-          boundary="Classifier confusion-matrix precision/recall과 같은 정의가 아니며 manifold approximation에 의존합니다."
+          meaning="Generated sample이 target feature 영역 안에 있는 비율과 target 영역이 generated set에 의해 덮이는 정도를 분리한 평가 관점이다."
+          example="8개 target mode 중 2개에서만 선명한 sample을 만들면 precision은 높고 recall은 낮을 수 있다."
+          boundary="Classifier confusion-matrix precision/recall과 같은 정의가 아니며 manifold approximation에 의존한다."
         />
-        <PrecisionRecallModesViz />
         <ExplainedFormula
-          question="왜 quality와 coverage를 한 scalar로 합치기 전에 따로 기록할까요?"
+          question="왜 quality와 coverage를 한 scalar로 합치기 전에 따로 기록할까?"
           idea={
             <>
               같은 FID라도 target 밖의 artifact가 많은 모델과 소수 mode만
-              복제하는 모델은 실패 원인이 다릅니다. 두 비율은 수정해야 할 축을
-              나눠 줍니다.
+              복제하는 모델은 실패 원인이 다르다. 두 비율로 나누면 어느 축을 고쳐야 할지가 갈린다.
             </>
           }
           formula={String.raw`P_{\rm gen}=\frac{|G\cap R|}{|G|},\qquad R_{\rm gen}=\frac{|R\cap \operatorname{cover}(G)|}{|R|}`}
@@ -224,19 +224,19 @@ R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{tar
             {
               symbol: "G",
               name: "Generated feature set",
-              description: "Fixed encoder로 표현한 generated samples입니다.",
+              description: "Fixed encoder로 표현한 generated samples다.",
             },
             {
               symbol: "R",
               name: "Reference feature set",
-              description: "같은 encoder로 표현한 target samples입니다.",
+              description: "같은 encoder로 표현한 target samples다.",
             },
           ]}
           assumptions={[
-            "Feature-space neighborhood 또는 manifold estimator를 고정합니다.",
-            "동일 sample budget에서 비교합니다.",
+            "Feature-space neighborhood 또는 manifold estimator를 고정한다.",
+            "동일 sample budget에서 비교한다.",
           ]}
-          interpretation="높은 precision·낮은 recall은 mode collapse와 호환됩니다. Condition별로 다시 나누면 특정 class만 놓치는 failure도 보입니다."
+          interpretation="높은 precision·낮은 recall은 mode collapse와 호환된다. Condition별로 다시 나누면 특정 class만 놓치는 failure도 보인다."
         />
         <div id="paper-generative-pr">
           <CitationBlock
@@ -259,6 +259,7 @@ R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{tar
           n="03"
           title="평가 계약은 metric 이름보다 입력·기준·비용을 먼저 고정한다"
         />
+        <ShortExplainer spec={EVAL_PROTOCOL} />
         <ul className="space-y-3 leading-7">
           <li>
             — <strong>Input:</strong> sample count, condition distribution,
@@ -281,12 +282,12 @@ R_{\rm gen}&=\underbrace{\frac{|R\cap \operatorname{cover}(G)|}{|R|}}_{\text{tar
           </li>
         </ul>
         <p className="leading-7">
-          평가표는 멋진 이미지 한 장으로 모델을 고르기 위한 장치가 아닙니다. 실패 원인을 분리하는 실험 계약입니다.
+          평가표는 멋진 이미지 한 장으로 모델을 고르려고 만드는 것이 아니다. 실패 원인을 가려내는 실험 계약이다.
         </p>
         <div data-viz="gan-evaluation-concept-ladder">
           <ConceptLadderViz
             title="Conditional evaluation은 주문에서 release table까지 이어진다"
-            description="Condition pairing을 먼저 고정하고 feature comparison, quality·coverage 분리, 재현 가능한 protocol 순서로 조합합니다."
+            description="Condition pairing을 먼저 고정하고 feature comparison, quality·coverage 분리, 재현 가능한 protocol 순서로 조합한다."
             steps={[
               { label: "Condition", detail: "G와 D에 같은 c" },
               { label: "Embed", detail: "fixed feature space" },

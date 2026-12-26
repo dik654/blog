@@ -12,10 +12,10 @@ const WEAK_ROUNDS: readonly (readonly string[])[] = [
 ];
 
 const SCENES = [
-  { label: "돌 때: 이번 라운드의 약점", summary: "진 사례 → 다음 데이터", note: "배틀에 진 사례가 드러낸 약점을 다음 SFT·RL 데이터로 씁니다. 약점 번호와 개수는 순서를 보이려는 가정입니다.", kind: "spin", round: 0 },
-  { label: "돌 때: 다음 라운드", summary: "메워진 자리에서 새 약점", note: "학습하면 다음 라운드 배틀에서는 이전 약점이 메워진 자리에서 새로운 약점이 드러나고, 그 약점이 다시 다음 라운드 데이터가 됩니다.", kind: "spin", round: 1 },
-  { label: "멈출 때: 초기 모델이 너무 약함", summary: "전부 0/8 → curriculum 빔", note: "pass rate가 모두 0%에 가까우면 verifier 신호가 없고, difficulty filtering이 전부 걸러 curriculum에 남는 데이터가 사라집니다. 세 줄 8칸은 가정입니다.", kind: "stall", round: 0 },
-  { label: "빗나갈 때: teacher 없이 혼자", summary: "편향 증폭 가능 → 정지 기준", note: "teacher 없이 혼자 도는 loop는 원래 편향을 매 라운드 증폭시킬 수 있어 student-only 검증(teacher 없이 모델만 재는 검증) 같은 독립적인 정지 기준이 필요합니다.", kind: "bias", round: 0 },
+  { label: "돌 때: 이번 라운드의 약점", summary: "진 사례 → 다음 데이터", note: "배틀에 진 사례가 드러낸 약점을 다음 SFT·RL 데이터로 쓴다. 약점 번호와 개수는 순서를 보이려는 가정이다.", kind: "spin", round: 0 },
+  { label: "돌 때: 다음 라운드", summary: "메워진 자리에서 새 약점", note: "학습하고 나면 다음 라운드 배틀에서는 이전 약점이 메워진 자리에 새 약점이 드러나고, 그것이 다시 다음 라운드 데이터가 된다.", kind: "spin", round: 1 },
+  { label: "멈출 때: 초기 모델이 너무 약함", summary: "전부 0/8 → curriculum 빔", note: "pass rate가 모두 0%에 가까우면 verifier 신호가 없고, difficulty filtering이 전부 걸러 curriculum에 남는 데이터가 사라진다. 세 줄 8칸은 가정이다.", kind: "stall", round: 0 },
+  { label: "빗나갈 때: teacher 없이 혼자", summary: "편향 증폭 가능 → 정지 기준", note: "teacher 없이 혼자 도는 loop는 원래 편향을 라운드마다 키울 수 있어 student-only 검증(teacher 없이 모델만 재는 검증) 같은 독립적인 정지 기준이 필요하다.", kind: "bias", round: 0 },
 ] as const;
 
 function Spin({ round }: { round: number }) {
@@ -80,8 +80,8 @@ export default function FlywheelFatesViz() {
   return (
     <SceneShell
       eyebrow="Flywheel의 라운드"
-      title="잘 돌 때는 약점이 옮겨 가고, 조건이 어긋나면 멈추거나 빗나갑니다"
-      description="한 바퀴의 단계는 글 첫 그림에 있습니다. 여기서는 여러 번 돌 때의 상태를 봅니다."
+      title="약점이 옮겨 가는 회전, 멈추거나 빗나가는 회전"
+      description="한 바퀴의 단계는 글 첫 그림에 있다. 여기서는 여러 번 돌 때의 상태를 본다."
       ariaLabel="라운드마다 옮겨 가는 약점, 신호가 없어 멈추는 경우, 편향 증폭과 정지 기준"
       scenes={SCENES}
       render={(index) => {

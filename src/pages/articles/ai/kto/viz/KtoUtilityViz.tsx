@@ -28,7 +28,7 @@ const SCENES: readonly {
   {
     label: "log-ratio r",
     summary: "r = −2.0 − (−2.5) = +0.5",
-    note: "log π(y|x)는 model이 prompt x에서 response y를 낼 확률의 log입니다. 현재 policy π_θ의 −2.0이 reference π_ref의 −2.5보다 크므로(가정), reference보다 이 response를 더 선호한다는 r = +0.5가 찍힙니다.",
+    note: "log π(y|x)는 model이 prompt x에서 response y를 낼 확률의 log다. 현재 policy π_θ의 −2.0이 reference π_ref의 −2.5보다 크므로(가정), reference보다 이 response를 더 선호한다는 r = +0.5가 찍힌다.",
     showZ0: false,
     curve: "none",
     dots: [{ r: 0.5, tag: "r = +0.5" }],
@@ -36,7 +36,7 @@ const SCENES: readonly {
   {
     label: "기준점 z₀",
     summary: "z = r − z₀ = 0.5 − 0.3 = +0.2",
-    note: "z₀는 batch에서 추정한 policy와 reference 사이의 KL입니다(0.3으로 가정). Stop-gradient로 다루는 이 기준점에서 얼마나 위·아래인지를 z로 읽습니다.",
+    note: "z₀는 batch에서 추정한 policy와 reference 사이의 KL이다(0.3으로 가정). Stop-gradient로 다루는 이 기준점에서 얼마나 위나 아래인지를 z로 읽는다.",
     showZ0: true,
     curve: "none",
     dots: [{ r: 0.5, tag: "z = +0.2" }],
@@ -44,7 +44,7 @@ const SCENES: readonly {
   {
     label: "좋아요(desirable)",
     summary: "v_D = σ(0.2) = 0.55 · loss 0.45",
-    note: "σ는 값을 0~1로 누르는 S자 함수(sigmoid)이고 utility v는 여기에 class weight λ를 곱한 값입니다(β = 1, λ_D = 1 가정). 곡선이 오른쪽으로 갈수록 1에 다가가므로 loss λ_D − v_D를 줄이는 방향은 r을 기준점 위로 올리는 쪽입니다.",
+    note: "σ는 값을 0~1로 누르는 S자 함수(sigmoid)이고, utility v는 여기에 class weight λ를 곱한 값이다(β = 1, λ_D = 1 가정). 곡선은 오른쪽으로 갈수록 1에 다가가므로, loss λ_D − v_D를 줄이려면 r을 기준점 위로 올려야 한다.",
     showZ0: true,
     curve: "D",
     dots: [{ r: 0.5, tag: "v 0.55 · loss 0.45" }],
@@ -52,7 +52,7 @@ const SCENES: readonly {
   {
     label: "싫어요(undesirable)",
     summary: "v_U = σ(−0.2) = 0.45 · loss 0.55",
-    note: "부호를 뒤집은 σ(−βz)라 곡선도 좌우로 뒤집힙니다(λ_U = 1 가정). 같은 z = +0.2인데 loss는 0.55로 더 크고, 이를 줄이는 방향은 r을 기준점 아래로 내리는 쪽입니다.",
+    note: "부호를 뒤집은 σ(−βz)라서 곡선도 좌우로 뒤집힌다(λ_U = 1 가정). 같은 z = +0.2인데 loss는 0.55로 더 크고, 이를 줄이려면 r을 기준점 아래로 내려야 한다.",
     showZ0: true,
     curve: "U",
     dots: [{ r: 0.5, tag: "v 0.45 · loss 0.55" }],
@@ -60,7 +60,7 @@ const SCENES: readonly {
   {
     label: "먼 두 좋아요",
     summary: "z +3.0 → loss 0.05 · z −2.0 → loss 0.88",
-    note: "좋아요 두 개를 r = 3.3과 −1.7에 두었습니다(가정). 기준점보다 한참 위인 쪽은 v = 0.95라 부족분이 0.05뿐이고, 기준점 아래인 쪽은 v = 0.12라 0.88이 남습니다. λ_y − v_y는 class 최대치에서 모자란 만큼을 뜻합니다.",
+    note: "좋아요 두 개를 r = 3.3과 −1.7에 두었다(가정). 기준점보다 한참 위인 쪽은 v = 0.95여서 모자란 몫이 0.05뿐이고, 기준점 아래인 쪽은 v = 0.12여서 0.88이 남는다. λ_y − v_y는 class 최대치에서 모자란 만큼이다.",
     showZ0: true,
     curve: "D",
     dots: [
@@ -91,8 +91,8 @@ export default function KtoUtilityViz() {
   return (
     <SceneShell
       eyebrow="KTO · 기준점 양쪽의 utility"
-      title="좋아요와 싫어요는 같은 기준점에서 반대 방향으로 당깁니다"
-      description="가로축은 response의 policy/reference log-ratio r입니다. 세로축은 utility(0~λ)이고, 점선 z₀가 batch KL 기준점입니다. 숫자는 모두 설명용 가정입니다."
+      title="좋아요와 싫어요는 같은 기준점에서 반대 방향으로 당긴다"
+      description="가로축은 response의 policy/reference log-ratio r이고 세로축은 utility(0~λ)이며, 점선 z₀가 batch KL 기준점이다. 숫자는 모두 설명용 가정이다."
       ariaLabel="KTO에서 log-ratio, KL 기준점, desirable과 undesirable utility 곡선, loss를 차례로 보는 장면"
       scenes={SCENES}
       render={(active) => {

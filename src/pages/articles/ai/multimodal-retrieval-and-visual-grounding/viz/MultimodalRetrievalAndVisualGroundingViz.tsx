@@ -10,31 +10,31 @@ const STAGES = [
     label: "Text query",
     caption: "‘빨간 컵’ → q=(1, 0)",
     kind: "query" as const,
-    note: "Text encoder가 query를 정규화된 2차원 벡터 q=(1,0)으로 바꿨다고 가정합니다. 실제 모델은 훨씬 큰 차원을 씁니다.",
+    note: "Text encoder가 query를 정규화된 2차원 벡터 q=(1,0)으로 바꿨다고 가정한다. 실제 모델은 훨씬 큰 차원을 쓴다.",
   },
   {
     label: "후보 이미지",
     caption: "A·B·C → image embedding",
     kind: "candidates" as const,
-    note: "Image encoder는 A=(0.8,0.6), B=(0,1), C=(−0.6,0.8)을 냈다고 가정합니다. 세 벡터의 길이는 모두 1입니다.",
+    note: "Image encoder는 A=(0.8,0.6), B=(0,1), C=(−0.6,0.8)을 냈다고 가정한다. 세 벡터의 길이는 모두 1이다.",
   },
   {
     label: "Similarity",
     caption: "0.8 · 0.0 · −0.6",
     kind: "scores" as const,
-    note: "정규화된 벡터라 cosine similarity는 내적과 같습니다. q·A=0.8, q·B=0, q·C=−0.6입니다.",
+    note: "정규화된 벡터라 cosine similarity는 내적과 같고, q·A=0.8, q·B=0, q·C=−0.6이 나온다.",
   },
   {
     label: "이미지 A 선택",
     caption: "가장 큰 점수 0.8",
     kind: "selected" as const,
-    note: "Retrieval은 여기서 끝납니다. 어떤 이미지가 query와 가장 가까운지 골랐지만, 이미지 안에서 컵이 어디에 있는지는 아직 모릅니다.",
+    note: "Retrieval은 여기서 끝이다. 어떤 이미지가 query와 가장 가까운지는 골랐지만, 이미지 안에서 컵이 어디에 있는지는 아직 모른다.",
   },
   {
     label: "Grounding",
     caption: "A 안의 컵 → bbox",
     kind: "grounded" as const,
-    note: "Grounding 모델이 선택된 이미지 A와 text를 다시 받아 컵의 위치를 bounding box·point·mask 중 하나로 표시합니다.",
+    note: "Grounding 모델이 선택된 이미지 A와 text를 다시 받아 컵의 위치를 bounding box·point·mask 중 하나로 표시한다.",
   },
 ] as const;
 
@@ -114,9 +114,9 @@ export default function MultimodalRetrievalAndVisualGroundingViz() {
   return (
     <VizFrame
       eyebrow="한 query · 두 개의 서로 다른 결정"
-      title="먼저 이미지를 고르고, 그다음 선택한 이미지 안의 위치를 찾습니다"
-      description="‘빨간 컵’ query가 후보 A·B·C 중 하나를 고른 뒤 bounding box를 얻는 전체 경로입니다."
-      note="2차원 embedding과 세 후보는 cosine 계산을 눈으로 확인하기 위한 교육용 가정입니다. 실제 embedding은 더 큰 차원을 쓰며 점수도 모델과 데이터에 따라 달라집니다."
+      title="먼저 이미지를 고르고, 그다음 선택한 이미지 안의 위치를 찾는다"
+      description="‘빨간 컵’ query가 후보 A·B·C 중 하나를 고른 뒤 bounding box를 얻는 전체 경로다."
+      note="2차원 embedding과 세 후보는 cosine 계산을 눈으로 확인하기 위한 교육용 가정이다. 실제 embedding은 더 큰 차원을 쓰며 점수도 모델과 데이터에 따라 달라진다."
     >
       <div id={controls.playbackId} data-viz="retrieval-grounding-flow" tabIndex={0} role="group" aria-label="Text query로 후보 이미지를 검색한 뒤 선택된 이미지 안에서 대상을 grounding하는 과정" onKeyDown={controls.onKeyDown} className="outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
         <div className="flex min-h-0 flex-1 flex-col justify-center py-1">
@@ -172,9 +172,9 @@ export function GroundingPrimitiveComparison() {
   return (
     <VizFrame
       eyebrow="같은 컵 · 다른 위치 표현"
-      title="Box·point·mask는 답하는 공간 정보의 양이 다릅니다"
-      description="세 결과가 같은 대상에 무엇을 남기고 무엇을 버리는지 먼저 비교합니다."
-      note="좌표는 설명용이며 실제 모델 출력이 아닙니다."
+      title="Box·point·mask는 답하는 공간 정보의 양이 다르다"
+      description="세 결과가 같은 대상에 무엇을 남기고 무엇을 버리는지부터 비교한다."
+      note="좌표는 설명용이며 실제 모델 출력이 아니다."
     >
       <div data-viz-canvas className="grid gap-3 md:grid-cols-3">
         {PRIMITIVES.map((item, index) => (
@@ -201,20 +201,20 @@ export function DocumentRetrievalPathComparison() {
   return (
     <VizFrame
       eyebrow="문서 페이지를 검색 벡터로 만드는 두 경로"
-      title="OCR 경로는 구조를 해석하고, screenshot 경로는 페이지 이미지를 직접 표현합니다"
-      description="둘의 차이는 검색 이전에 문서를 어떤 중간 표현으로 바꾸는가에 있습니다."
-      note="속도와 검색 품질은 구현과 문서 분포에 따라 달라집니다. ColPali 수치는 해당 논문의 ViDoRe 실험으로 범위를 한정해 읽어야 합니다."
+      title="OCR 경로는 구조를 해석하고, screenshot 경로는 페이지 이미지를 직접 표현한다"
+      description="둘의 차이는 검색 이전에 문서를 어떤 중간 표현으로 바꾸는가에 있다."
+      note="속도와 검색 품질은 구현과 문서 분포에 따라 달라진다. ColPali 수치는 해당 논문의 ViDoRe 실험으로 범위를 한정해 읽어야 한다."
     >
       <div data-viz-canvas className="grid gap-4 lg:grid-cols-2">
         <div className="border border-border p-4">
           <p className="text-[10px] font-bold text-primary">OCR 중심 경로</p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold"><span className="border border-border px-3 py-2">페이지</span><span>→</span><span className="border border-border px-3 py-2">layout</span><span>→</span><span className="border border-border px-3 py-2">OCR</span><span>→</span><span className="border border-primary/45 px-3 py-2">text embedding</span></div>
-          <p className="mt-3 text-xs leading-6 text-muted-foreground">읽을 수 있는 text와 구조를 명시적으로 남기지만, 표·그림·배치 정보가 중간 단계에서 줄어들 수 있습니다.</p>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">읽을 수 있는 text와 구조를 명시적으로 남기지만, 표·그림·배치 정보가 중간 단계에서 줄어들 수 있다.</p>
         </div>
         <div className="border border-border p-4">
           <p className="text-[10px] font-bold text-primary">Screenshot 중심 경로</p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold"><span className="border border-border px-3 py-2">페이지 이미지</span><span>→</span><span className="border border-border px-3 py-2">VLM patches</span><span>→</span><span className="border border-primary/45 px-3 py-2">multi-vector</span><span>→</span><span className="border border-border px-3 py-2">MaxSim</span></div>
-          <p className="mt-3 text-xs leading-6 text-muted-foreground">페이지의 시각 배치를 직접 보존하지만, patch 벡터 수만큼 index와 비교 비용을 관리해야 합니다.</p>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">페이지의 시각 배치를 직접 보존하지만, patch 벡터 수만큼 index와 비교 비용을 관리해야 한다.</p>
         </div>
       </div>
     </VizFrame>

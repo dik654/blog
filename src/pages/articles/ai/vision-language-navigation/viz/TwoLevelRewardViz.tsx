@@ -26,17 +26,17 @@ const SCENES = [
   {
     label: "Outcome reward만 볼 때",
     summary: "A = 1, B = 1, C = 0",
-    note: "Outcome reward는 episode가 끝났을 때 목적지 도달 여부만 한 번 채점합니다. A와 B는 둘 다 1이라 B가 세 step을 돌아갔다는 사실이 신호에 남지 않습니다.",
+    note: "Outcome reward는 episode가 끝났을 때 목적지 도달 여부만 한 번 채점한다. A와 B는 둘 다 1이라 B가 세 step을 돌아갔다는 사실이 신호에 남지 않는다.",
   },
   {
     label: "Process reward를 step마다",
     summary: "B의 우회 3 step · C의 마지막 step",
-    note: "Process reward는 각 step의 waypoint 선택과 이동이 지시문에 비춰 타당했는지 중간중간 채점합니다. B의 우회 step과 C가 다른 방으로 꺾은 step이 따로 드러납니다(표시는 가정).",
+    note: "Process reward는 각 step의 waypoint 선택과 이동이 지시문에 비춰 타당했는지 중간중간 채점한다. B의 우회 step과 C가 다른 방으로 꺾은 step이 따로 드러난다(표시는 가정).",
   },
   {
     label: "두 신호를 따로 읽기",
     summary: "어느 층이 틀렸는지 갈라짐",
-    note: "두 신호를 나눠 두면 B는 경로 쪽, C는 목적지 쪽 실패로 구분됩니다. 다만 무엇을 '타당한 step'으로 볼지는 process reward 정의에 달려 있어 그 기준 자체가 설계 대상입니다.",
+    note: "두 신호를 나눠 두면 B는 경로 쪽, C는 목적지 쪽 실패로 구분된다. 다만 무엇을 '타당한 step'으로 볼지는 process reward 정의에 달려 있어 그 기준 자체가 설계 대상이다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function TwoLevelRewardViz() {
   return (
     <SceneShell
       eyebrow="Outcome과 process를 나누는 이유"
-      title="목적지 점수 하나로는 우회한 episode를 가려낼 수 없습니다"
-      description="한 줄이 episode 하나이고 칸 하나가 step 하나입니다. 오른쪽은 episode 끝의 목적지 도달 여부입니다. A·B·C와 칸 표시는 가정입니다."
+      title="목적지 점수 하나로는 우회한 episode를 가려낼 수 없다"
+      description="한 줄이 episode 하나이고 칸 하나가 step 하나다. 오른쪽은 episode 끝의 목적지 도달 여부다. A·B·C와 칸 표시는 가정이다."
       ariaLabel="세 episode를 outcome reward와 process reward로 채점해 경로 문제와 목적지 문제를 구분하는 장면"
       scenes={SCENES}
       render={(active) => (

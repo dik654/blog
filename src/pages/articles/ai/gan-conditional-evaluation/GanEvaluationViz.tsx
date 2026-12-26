@@ -3,10 +3,10 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["조건 검사", "표본 품질", "분포 포괄", "평가 계약"] as const;
 const NOTES = [
-  "같은 조건 c를 생성기와 판별기에 주어 표본과 주문의 짝까지 검사합니다.",
-  "생성 표본이 실제 특징 영역 안에 있는지 확인합니다.",
-  "생성 표본이 목표 특징 영역의 여러 부분을 얼마나 덮는지 따로 확인합니다.",
-  "특징 추출기·표본 수·분할·시드·실행 비용을 고정해야 결과를 비교할 수 있습니다.",
+  "같은 조건 c를 생성기와 판별기에 주어 표본과 주문의 짝까지 검사한다.",
+  "생성 표본이 실제 특징 영역 안에 있는지 확인한다.",
+  "생성 표본이 목표 특징 영역의 여러 부분을 얼마나 덮는지 따로 확인한다.",
+  "특징 추출기·표본 수·분할·시드·실행 비용을 고정해야 결과를 비교할 수 있다.",
 ] as const;
 export default function GanEvaluationViz() {
   const scenes = useAnimatedScenes(SCENES.length);
@@ -27,9 +27,9 @@ export default function GanEvaluationViz() {
   return (
     <VizFrame
       eyebrow="조건부 생성 평가"
-      title="한 점수로 줄이기 전에 조건·품질·포괄 범위를 따로 봅니다"
-      description="조건은 생성 경로를 고르고, 특징 지도는 만든 표본이 목표 영역 안에 있는지와 목표 영역을 얼마나 덮는지를 보여 줍니다."
-      note="좋아 보이는 몇 장은 표본 품질의 증거일 수 있지만 포괄 범위와 조건 정확도의 증거는 아닙니다."
+      title="한 점수로 줄이기 전에 조건·품질·포괄 범위를 따로 본다"
+      description="조건은 생성 경로를 고르고, 특징 지도는 만든 표본이 목표 영역 안에 있는지와 목표 영역을 얼마나 덮는지를 보여 준다."
+      note="좋아 보이는 몇 장은 표본 품질의 증거일 수 있지만 포괄 범위와 조건 정확도의 증거는 아니다."
     >
       <div
         id={scenes.playbackId}

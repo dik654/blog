@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 이 글에는 고유한 숫자 예가 없어서 값을 지어내지 않고 "소수 방향의 합"으로만 쓴다. 장면에 나오는 12층은 본문 그림의 "Layer 12 feature" 보기이다.
  * 질문 하나: 고정된 언어 모델 안의 값을 어떻게 소수의 방향으로 읽을까?
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "오토인코더"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "오토인코더"], origin: { x: 222, y: 247 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

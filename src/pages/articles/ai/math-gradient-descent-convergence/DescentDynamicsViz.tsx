@@ -4,9 +4,9 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["η=0.5", "η=2", "η=3"] as const;
 const CASES = [
-  { eta: .5, title: "0까지의 거리가 절반씩 줄어든다", text: "배율 0.5: 4→2→1→0.5. 점수는 8→2→0.5→0.125입니다." },
-  { eta: 2, title: "같은 거리를 좌우로 오간다", text: "배율 −1: 4→−4→4→−4. 점수는 매번 8로 그대로입니다." },
-  { eta: 3, title: "좌우를 오가며 거리가 두 배가 된다", text: "배율 −2: 4→−8→16→−32. 점수는 8→32→128→512입니다." },
+  { eta: .5, title: "0까지의 거리가 절반씩 줄어든다", text: "배율 0.5: 4→2→1→0.5. 점수는 8→2→0.5→0.125다." },
+  { eta: 2, title: "같은 거리를 좌우로 오간다", text: "배율 −1: 4→−4→4→−4. 점수는 매번 8로 그대로다." },
+  { eta: 3, title: "좌우를 오가며 거리가 두 배가 된다", text: "배율 −2: 4→−8→16→−32. 점수는 8→32→128→512다." },
 ] as const;
 const sx = (x: number) => 148 + 3.5 * x;
 const sy = (step: number) => 32 + 52 * step;
@@ -16,8 +16,8 @@ export default function DescentDynamicsViz() {
   const selected = CASES[scenes.active];
   const points = Array.from({ length: 4 }, (_, t) => 4 * (1 - selected.eta) ** t);
   return <VizFrame eyebrow="같은 축에서 세 경로" title="보폭만 바꾸면 수축·왕복·발산이 갈린다"
-    description="f(x)=x²/2, 시작값 4를 고정했습니다. 가로축은 실제 위치이고 아래로 내려갈수록 반복 횟수가 늘어납니다."
-    note="점수 곡선이 아닌 위치의 기록입니다. 세 장면은 동일한 가로축을 사용하며 −32까지의 값을 자르거나 축척을 바꾸지 않았습니다.">
+    description="f(x)=x²/2, 시작값 4를 고정했다. 가로축은 실제 위치이고 아래로 갈수록 반복 횟수가 늘어난다."
+    note="점수 곡선이 아니라 위치의 기록이다. 세 장면은 같은 가로축을 쓰며 −32까지의 값을 자르거나 축척을 바꾸지 않았다.">
     <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="같은 축에서 보폭별 반복 위치" onKeyDown={scenes.onKeyDown}
       className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <svg viewBox="0 0 300 245" className="mx-auto h-auto w-full max-w-[350px]" aria-label="0부터 세 번까지 반복한 실제 위치의 경로">

@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 5부 17장 ‘효율과 생각’ 흐름. 부 층 17장 칸(C0·R2)의 확대다: zoom.origin이 그 상자 가운데(66, 173)이고 경로는 "1권 이론 › 넓히기 › 효율과 생각"이다.
@@ -78,5 +79,5 @@ export const EFFICIENCY_AND_THINKING_FLOW_SHORT: ShortExplainerSpec = {
       narration: "큰 모델은 생각 1,000토큰으로 과제당 0.0475달러이고, 작은 모델은 12,000토큰을 써도 0.026달러다. 풀지 못한 시도도 값을 내므로 성공률 0.9와 0.7로 나누면 성공당 0.0528 대 0.0371달러가 된다. 작은 모델은 생각이 22,750토큰을 넘으면 더 비싸지고 지금도 다섯 배 오래 기다리게 하므로, 평균이 아니라 꼬리까지 본 뒤에 고른다.",
       mentions: ["과제당 비용", "0.0371"],
     },
-  ],
+  ].map(withBranches("efficiency-and-thinking")),
 };

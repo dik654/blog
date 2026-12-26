@@ -46,17 +46,17 @@ const SCENES = [
   {
     label: "Discrete graph (R2R)",
     summary: "edge 5개를 골라 이동 (가정)",
-    note: "R2R은 미리 만든 navigation graph 위에서 움직입니다. 점(viewpoint)은 사진을 찍어 둔 위치이고, 매 step 연결된 viewpoint 중 하나를 고릅니다. 위치와 연결을 미리 안다고 가정하며 경로 하나는 4~6개 edge, 평균 약 10m입니다.",
+    note: "R2R은 미리 만든 navigation graph 위에서 움직인다. 점(viewpoint)은 사진을 찍어 둔 위치이고, 매 step 연결된 viewpoint 중 하나를 고른다. 위치와 연결을 미리 안다고 가정하며 경로 하나는 4~6개 edge, 평균 약 10m다.",
   },
   {
     label: "VLN-CE 저수준 action",
     summary: "10m ÷ 0.25m = 40번 전진 + 회전",
-    note: "VLN-CE는 graph와 정확한 위치라는 가정을 없앱니다. Agent는 고정 거리 0.25m 전진과 회전만으로 움직이므로 같은 10m에 전진만 최소 40번, 여기에 회전 action이 더 필요합니다. 이 설정에서 성능이 크게 떨어졌습니다.",
+    note: "VLN-CE는 graph와 정확한 위치라는 가정을 없앤다. Agent는 고정 거리 0.25m 전진과 회전만으로 움직이므로 같은 10m에 전진만 최소 40번, 여기에 회전 action이 더 필요하다. 이 설정에서는 성능이 크게 떨어졌다.",
   },
   {
     label: "Waypoint prediction",
     summary: "한 번에 0.25~4m → 최소 3번",
-    note: "Waypoint는 다음에 도착할 중간 목표 지점입니다. 파노라마 12방향 중 하나를 고르고 그 방향 기준으로 거리 0.25~4m, 오프셋 ±15˚까지 자유롭게 예측하면 10m를 4m 이하 구간 3개(4m·3m·3m, 가정)로 끊을 수 있습니다. 논문은 표현력이 큰 예측일수록 더 짧고 실행이 빠른 경로를 만들었다고 보고합니다.",
+    note: "Waypoint는 다음에 도착할 중간 목표 지점이다. 파노라마 12방향 중 하나를 고르고 그 방향 기준으로 거리 0.25~4m, 오프셋 ±15˚까지 자유롭게 예측하면 10m를 4m 이하 구간 3개(4m·3m·3m, 가정)로 끊을 수 있다. 논문은 표현력이 큰 예측일수록 더 짧고 실행이 빠른 경로를 만들었다고 보고한다.",
   },
 ] as const;
 
@@ -79,9 +79,9 @@ export default function ActionSpaceMapViz() {
   return (
     <SceneShell
       eyebrow="같은 경로, 세 가지 action space"
-      title="한 번에 얼마나 멀리 고를 수 있느냐가 결정 횟수를 바꿉니다"
-      description="위에서 내려다본 평면도입니다. 출발에서 목표까지 약 10m로, R2R 경로의 평균 길이를 씁니다. 복도와 방 배치는 가정입니다."
-      note="점의 위치와 waypoint 구간 길이는 action 단위 차이를 보이려는 예시이며 실제 benchmark 경로가 아닙니다."
+      title="한 번에 얼마나 멀리 고를 수 있느냐가 결정 횟수를 바꾼다"
+      description="위에서 내려다본 평면도다. 출발에서 목표까지는 R2R 경로의 평균 길이인 약 10m로 잡았다. 복도와 방 배치는 가정이다."
+      note="점의 위치와 waypoint 구간 길이는 action 단위 차이를 보이려는 예시이며 실제 benchmark 경로가 아니다."
       ariaLabel="약 10미터 경로를 discrete graph, 0.25미터 전진, 0.25에서 4미터 waypoint로 이동할 때 결정 횟수 비교"
       scenes={SCENES}
       render={(active) => (

@@ -27,19 +27,19 @@ const SCENES = [
     label: "Autoregressive",
     summary: "step마다 새 위치 1칸만 계산",
     rows: Array.from({ length: STEPS }, (_, step) => arRow(step)),
-    note: "왼쪽 prefix는 확정되면 바뀌지 않으므로 그 K/V를 cache로 다시 씁니다. 한 forward가 내는 위치는 하나지만 cache와 streaming이 단순합니다.",
+    note: "왼쪽 prefix는 한번 정해지면 바뀌지 않으므로 그 K/V를 cache에서 다시 쓴다. forward 한 번에 나오는 위치는 하나뿐이지만 cache와 streaming이 단순하다.",
   },
   {
     label: "Full-sequence diffusion",
     summary: "step마다 8칸 전체를 다시 계산",
     rows: Array.from({ length: STEPS }, () => fullRow()),
-    note: "한 forward에서 여러 위치를 채울 수 있지만 다음 step에서 여러 위치의 token이 바뀝니다. “앞부분은 영원히 변하지 않는다”는 전제가 없어 전체 sequence의 attention을 다시 계산하는 것이 기본입니다.",
+    note: "forward 한 번에 여러 위치를 채울 수 있지만, 다음 step에서는 여러 위치의 token이 바뀐다. “앞부분은 영영 바뀌지 않는다”고 기댈 수 없으니 sequence 전체의 attention을 다시 계산하는 것이 기본이다.",
   },
   {
     label: "Block diffusion",
     summary: "현재 block 4칸만 계산 · 이전 block은 cache",
     rows: Array.from({ length: STEPS }, (_, step) => blockRow(step)),
-    note: "Block 1을 두 step 동안 고쳐 확정한 뒤, step 3부터는 block 1을 causal prefix로 cache하고 block 2 안에서만 diffusion으로 고칩니다. 대신 block 2의 문맥을 보고 block 1을 다시 고치는 경로는 닫힙니다.",
+    note: "block 1을 두 step 동안 고쳐 확정하고 나면, step 3부터는 block 1을 causal prefix로 cache해 두고 block 2 안에서만 diffusion으로 고친다. 그 대신 block 2의 문맥을 보고 block 1을 다시 고치는 길은 닫힌다.",
   },
 ] as const;
 
@@ -53,9 +53,9 @@ export default function RuntimeCacheViz() {
   return (
     <SceneShell
       eyebrow="Runtime 비교"
-      title="같은 세 step에서 무엇을 다시 계산하고 무엇을 cache로 쓰는가"
-      description="한 줄이 한 step의 forward, 한 칸이 응답의 한 위치입니다. 파란 ‘계산’ 칸은 이번 forward에서 다시 계산하는 위치, 회색 ‘캐시’ 칸은 이미 확정해 cache(이전에 계산한 key/value를 저장해 두고 다시 쓰는 것)로 읽는 위치입니다. 위치 8칸·step 3번·block 크기 4는 예시입니다(가정)."
-      note="칸 수는 어느 위치를 다시 계산하는지만 보여 줍니다. 실제 speed는 sequence length, step 수, block size, forward latency, remask 비율과 quality를 함께 재야 하며 이 그림으로 판정하지 않습니다."
+      title="같은 세 step 동안 무엇을 다시 계산하고 무엇을 cache에서 꺼내 쓰는가"
+      description="한 줄이 step 하나의 forward이고, 한 칸이 응답의 한 위치다. 파란 ‘계산’ 칸은 이번 forward에서 다시 계산하는 위치이고, 회색 ‘캐시’ 칸은 이미 확정해 둔 값을 cache(앞서 계산한 key/value를 저장해 두고 다시 쓰는 것)에서 읽는 위치다. 위치 8칸, step 3번, block 크기 4는 예시다(가정)."
+      note="칸 수는 어느 위치를 다시 계산하는지만 보여 준다. 실제 속도는 sequence length, step 수, block size, forward latency, remask 비율, quality를 함께 재야 알 수 있고, 이 그림으로는 판정하지 않는다."
       ariaLabel="Autoregressive, full diffusion, block diffusion이 step마다 다시 계산하는 위치 비교"
       scenes={SCENES}
       render={(active) => {

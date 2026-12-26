@@ -13,7 +13,7 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
   scenes: [
     {
       label: "기울기",
-      title: "기울기 행렬의 특잇값이 한쪽으로 쏠려 있습니다",
+      title: "기울기 행렬의 특잇값이 한쪽으로 쏠려 있다",
       subtitle: "[[3, 1], [1, 0.5]]",
       diagram: {
         nodes: [
@@ -25,14 +25,14 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         edges: [{ from: "g", to: "sv" }, { from: "sgd", to: "ratio" }],
         highlight: ["sv", "ratio"],
       },
-      takeaway: "한 방향이 **22.5배** 크게 움직입니다",
-      narration: "기울기를 그대로 갱신으로 쓰면 특잇값 3.351과 0.149의 비율이 갱신에 남아 큰 방향이 작은 방향을 덮습니다.",
+      takeaway: "한 방향이 **22.5배** 크게 움직인다",
+      narration: "기울기를 그대로 갱신으로 쓰면 특잇값 3.351과 0.149의 비율이 갱신에 남아 큰 방향이 작은 방향을 덮는다.",
       mentions: ["특잇값"],
     },
     {
       label: "Adam",
-      title: "Adam의 첫 걸음은 부호 행렬입니다",
-      subtitle: "좌표마다 나누면 행렬이 접힙니다",
+      title: "Adam의 첫 걸음은 부호 행렬이다",
+      subtitle: "좌표마다 나누면 행렬이 접힌다",
       diagram: {
         nodes: [
           { id: "g", label: "기울기 행렬", role: "3, 1, 1, 0.5", x: C[0], y: R[0], tone: "muted" },
@@ -43,13 +43,13 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         edges: [{ from: "g", to: "adam" }, { from: "adam", to: "ones", dir: "none" }, { from: "ones", to: "sv" }],
         highlight: ["ones", "sv"],
       },
-      takeaway: "방향 하나가 **사라집니다**",
-      narration: "Adam의 첫 걸음은 기울기를 자기 크기로 나눈 부호 행렬이라 모든 칸이 1이 되고, 특잇값은 2와 0이어서 방향이 하나만 남습니다.",
+      takeaway: "방향 하나가 **사라진다**",
+      narration: "Adam의 첫 걸음은 기울기를 자기 크기로 나눈 부호 행렬이라 모든 칸이 1이 되고, 특잇값은 2와 0이어서 방향이 하나만 남는다.",
       mentions: ["부호 행렬", "특잇값"],
     },
     {
       label: "정규화",
-      title: "먼저 전체 크기로 나눕니다",
+      title: "먼저 전체 크기로 나눈다",
       subtitle: "프로베니우스 크기 3.354",
       diagram: {
         nodes: [
@@ -61,13 +61,13 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "norm", to: "x0", kind: "payload" }],
         highlight: ["norm", "x0"],
       },
-      takeaway: "비율은 그대로, 가장 큰 값이 **1 근처**로 옵니다",
-      narration: "모든 칸의 제곱합의 제곱근 3.354로 나누면 시작 행렬의 두 세기가 0.999와 0.045가 되어 다항식이 다룰 수 있는 범위에 들어옵니다.",
+      takeaway: "비율은 그대로, 가장 큰 값이 **1 근처**로 온다",
+      narration: "모든 칸의 제곱합의 제곱근 3.354로 나누면 시작 행렬의 두 세기가 0.999와 0.045가 되어 다항식이 다룰 수 있는 범위에 들어온다.",
       mentions: ["시작 행렬"],
     },
     {
       label: "5번 반복",
-      title: "다항식을 다섯 번 씌우면 세기가 모입니다",
+      title: "다항식을 다섯 번 씌우면 세기가 모인다",
       subtitle: "3.4445s − 4.7750s³ + 2.0315s⁵",
       diagram: {
         nodes: [
@@ -80,13 +80,13 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "ns", to: "o", kind: "payload" }],
         highlight: ["ns", "o"],
       },
-      takeaway: "비율이 22.5에서 **1.15**로 줄었습니다",
-      narration: "뉴턴-슐츠 반복을 다섯 번 하면 갱신 행렬의 특잇값이 0.80과 0.70이 되어 정확한 직교는 아니지만 두 방향이 거의 같은 세기로 움직입니다.",
+      takeaway: "비율이 22.5에서 **1.15**로 줄었다",
+      narration: "뉴턴-슐츠 반복을 다섯 번 하면 갱신 행렬의 특잇값이 0.80과 0.70이 되어, 정확한 직교는 아니지만 두 방향이 거의 같은 세기로 움직인다.",
       mentions: ["뉴턴-슐츠", "갱신 행렬"],
     },
     {
       label: "어디에",
-      title: "은닉 행렬에만 직교화를 씁니다",
+      title: "은닉 행렬에만 직교화를 쓴다",
       subtitle: "2차원 가중치가 대상",
       diagram: {
         nodes: [
@@ -98,13 +98,13 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "mat", to: "muon", kind: "payload" }],
         highlight: ["mat", "muon"],
       },
-      takeaway: "은닉 행렬은 **직교화**를 거칩니다",
-      narration: "2차원 은닉 행렬은 직교화 경로로 보내 뉴턴-슐츠로 세기를 맞춘 뒤, 크기를 곱해 갱신합니다.",
+      takeaway: "은닉 행렬은 **직교화**를 거친다",
+      narration: "2차원 은닉 행렬은 직교화 경로로 보내 뉴턴-슐츠로 세기를 맞춘 뒤, 크기를 곱해 갱신한다.",
       mentions: ["은닉 행렬", "직교화 경로"],
     },
     {
       label: "나머지",
-      title: "나머지는 AdamW가 그대로 맡습니다",
+      title: "나머지는 AdamW가 그대로 맡는다",
       subtitle: "임베딩·헤드·정규화는 기존 방식",
       diagram: {
         nodes: [
@@ -117,8 +117,8 @@ export const ORTHO_SHORT: ShortExplainerSpec = {
         pulses: [{ from: "oth", to: "adamw", kind: "payload" }],
         highlight: ["oth", "adamw"],
       },
-      takeaway: "나머지는 **AdamW**입니다",
-      narration: "임베딩·헤드와 정규화 가중치, 편향은 직교화하지 않고 AdamW 경로를 그대로 씁니다.",
+      takeaway: "나머지는 **AdamW**다",
+      narration: "임베딩·헤드와 정규화 가중치, 편향은 직교화하지 않고 AdamW 경로를 그대로 쓴다.",
       mentions: ["임베딩·헤드", "AdamW 경로"],
     },
   ],

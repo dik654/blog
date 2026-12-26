@@ -3,7 +3,7 @@ import type { ShortEdge, ShortExplainerSpec, ShortNode, ShortScene } from "../..
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
 // 장 그림에서 모멘텀 칸을 확대한다. 첫 칸은 늘 같은 매개변수와 기울기가 들어오는 자리다.
-const zoom = { path: ["1권 이론", "최적화", "모멘텀"], origin: { x: 222, y: 99 } } as const;
+const zoom = { path: ["1권 이론", "최적화", "모멘텀"], origin: { x: 222, y: 173 } } as const;
 type Slot = "theta" | "history" | "buffer" | "next" | "alternative" | "other";
 const slots = {
   theta: [C[0], R[0]], history: [C[1], R[0]],

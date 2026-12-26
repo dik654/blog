@@ -11,8 +11,8 @@ export default function NormalizationChoiceViz() {
   return (
     <VizFrame
       eyebrow="Preservation policy"
-      title="C/D는 합성 방향, K는 compatibility 차이를 지울지 결정합니다"
-      description="어느 form이 항상 더 깨끗한 것이 아니라 application이 보존해야 할 차이에 따라 고릅니다."
+      title="C/D는 합성 방향을, K는 compatibility 차이를 지울지를 정한다"
+      description="어느 form이 늘 더 깨끗한 것은 아니다. application이 보존해야 할 차이에 맞춰 고른다."
     >
       <div className="grid gap-3 md:grid-cols-2">
         {forms.map(([name, operation, effect, boundary]) => (

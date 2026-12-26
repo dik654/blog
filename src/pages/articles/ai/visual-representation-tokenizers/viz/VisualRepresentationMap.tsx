@@ -4,9 +4,9 @@ export default function VisualRepresentationMap() {
   return (
     <VizFrame
       eyebrow="표현 계약 비교"
-      title="같은 이미지를 줄여도 복원 잠재값과 의미 특징은 다른 정보를 보존합니다"
-      description="어떤 손실로 압축했는지가 무엇을 남길지 정합니다. 생성 디코더는 픽셀 복원을 요구하고, 의미 인코더는 뜻이 같은 보기를 가까이 두는 데 초점을 맞춥니다."
-      note="의미 특징이 항상 3D 구조나 행동에 충분한 것은 아닙니다. 반대로 복원 잠재값이 픽셀을 잘 되살려도 물체 정체성과 행동 가능성이 선형적으로 잘 분리된다는 보장은 없습니다."
+      title="같은 이미지를 줄여도 복원 잠재값과 의미 특징이 남기는 정보는 다르다"
+      description="무엇이 남을지는 어떤 손실로 압축했는지가 정한다. 생성 디코더는 픽셀 복원을 요구하고, 의미 인코더는 뜻이 같은 보기를 가까이 두는 쪽에 힘을 쏟는다."
+      note="의미 특징이 3D 구조나 행동까지 늘 담아낸다고 할 수는 없다. 거꾸로 복원 잠재값이 픽셀을 잘 되살린다고 해서 물체의 정체성과 행동 가능성이 선형으로 잘 갈라진다는 보장은 없다."
       canvasClassName="max-h-[min(26rem,calc(100svh-22rem))] overflow-y-auto"
     >
       <div data-viz-canvas className="grid min-w-0 gap-5 lg:grid-cols-[0.72fr_1fr_1fr] lg:items-stretch">

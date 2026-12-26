@@ -5271,3 +5271,10 @@
 - 범위: 권·부·장 흐름 그림, 글 머리 큰 그림(절 1:1), 본문 절 머리 그림, 평서체 전환.
 - 검수: 감사 전체(계산 설명 1건은 연습문제 답의 곱셈식을 중간값으로 나눠 고침), 빌드, eslint, 높이 실측(177편), 해시 이동, 고친 글과 목차 렌더, 절 밖 h2 점검을 통과했다.
 - 여러 글이 함께 쓰는 위치 그림을 평서체로 바꿨다. 이를 쓰는 곁가지 7편(MCP 3편, multi-agent-implementation, agent-frameworks, agent-runtime-selection, llm-guardrails-and-output-validation)은 다음 커밋에서 본문을 같은 체로 맞춘다.
+
+## 글 머리 큰 그림 16차: 1권 곁가지 62편과 3권 곁가지 7편 (2026-12-26)
+
+- 범위: 글 머리 큰 그림(절 1:1), 본문 절 머리 그림, 평서체 전환. 1권 장 흐름 그림에는 곁가지 칸을 점선으로 더했다.
+- 곁가지 글의 위치(입력·맡은 일·출력)는 장 장면이 아니라 `flow/ai-branches.ts`에 둔다. 글 머리 위치 띠와 article-head 감사가 이 원장을 읽는다.
+- 390px에서 제목이 세 줄이던 두 편(`moe-routing-and-load-balancing`, `imitation-learning-and-policy-generalization`)은 제목을 줄였다.
+- 검수: 감사 전체, 빌드, eslint, 높이 실측(246편), 해시 이동, 렌더, 절 밖 h2 점검. 실측·렌더에서 걸린 4편은 고친 뒤 다시 통과했다.

@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * BasicBlock(ResNet-18·34)의 18C²와 Bottleneck(ResNet-50·101·152)의 2CB+9B².
  * 질문은 장 계약의 "깊은 CNN이 얕은 CNN보다 학습 오차까지 나빠질 때 입력을 보존하는 길은 무엇을 바꾸나?"이다.
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "비전"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "비전"], origin: { x: 222, y: 173 } } as const;
 type Slot = "bundle" | "p" | "q";
 const POS: Record<Slot, readonly [number, number]> = { bundle: [C[0], R[0]], p: [C[1], R[0]], q: [C[1], R[1]] };
 const N = (slot: Slot, label: string, role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: slot, label, role, x: POS[slot][0], y: POS[slot][1], tone });

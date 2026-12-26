@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * T=2의 (√2, 1)과 약 (0.5858, 0.4142), T=1/2의 (4, 1)과 (0.8, 0.2).
  * 질문 하나: 점수 둘을 어떻게 하나의 확률로 읽나?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "Softmax"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "Softmax"], origin: { x: 222, y: 196 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

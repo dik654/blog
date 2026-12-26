@@ -38,17 +38,17 @@ const SCENES = [
   {
     label: "affine block 하나",
     summary: `${HID} × (${D}+${HID}+1) = ${BLOCK}`,
-    note: `block 하나는 현재 input ${D}개와 이전 hidden ${HID}개, bias 1개를 받아 값 ${HID}개를 만듭니다. 출력 하나마다 가중치 ${COLS}개가 필요하므로 ${HID}행 × ${COLS}열 = ${BLOCK}칸입니다.`,
+    note: `block 하나는 현재 input ${D}개와 이전 hidden ${HID}개, bias 1개를 받아 값 ${HID}개를 만든다. 출력 하나마다 가중치 ${COLS}개가 필요하니 ${HID}행 × ${COLS}열 = ${BLOCK}칸이다.`,
   },
   {
     label: "GRU: block 3개",
     summary: `3 × ${BLOCK} = ${3 * BLOCK} · state ${HID}칸`,
-    note: `reset·update·candidate가 같은 모양의 block을 하나씩 가지므로 parameter는 ${3 * BLOCK}개입니다. 다음 timestep으로 넘기는 state는 hidden h ${HID}개뿐입니다.`,
+    note: `reset·update·candidate가 같은 모양의 block을 하나씩 가지니 parameter는 ${3 * BLOCK}개다. 다음 timestep으로 넘기는 state는 hidden h ${HID}개뿐이다.`,
   },
   {
     label: "LSTM: block 4개",
     summary: `4 × ${BLOCK} = ${4 * BLOCK} · state ${2 * HID}칸`,
-    note: `forget·input·candidate·output으로 block이 하나 더 있어 ${4 * BLOCK}개이고, cell C와 hidden h를 함께 넘기므로 state가 ${2 * HID}칸입니다. 한 칸의 byte 수 B를 곱하면 state memory가 됩니다.`,
+    note: `forget·input·candidate·output으로 block이 하나 더 있어 ${4 * BLOCK}개이고, cell C와 hidden h를 함께 넘기니 state는 ${2 * HID}칸이다. 여기에 한 칸의 byte 수 B를 곱하면 state memory다.`,
   },
 ] as const;
 
@@ -74,9 +74,9 @@ export default function ParamCellCountViz() {
   return (
     <SceneShell
       eyebrow="Parameter를 칸으로 세기"
-      title="같은 D=3, H=2에서 GRU는 36칸, LSTM은 48칸입니다"
-      description="작은 사각형 하나가 학습 parameter 하나입니다. 행은 block이 만드는 출력 H개, 열은 그 출력 하나가 보는 input D개·이전 hidden H개·bias 1개입니다. 아래 줄은 timestep마다 넘기는 recurrent state의 원소 수입니다."
-      note="이 그림은 bias를 출력마다 1개로 셉니다. PyTorch GRUCell은 bias가 두 벌(b_ih, b_hh)이라 3H(D+H+2)입니다."
+      title="같은 D=3, H=2에서 GRU는 36칸, LSTM은 48칸이다"
+      description="작은 사각형 하나가 학습 parameter 하나다. 행은 block이 만드는 출력 H개, 열은 그 출력 하나가 보는 input D개·이전 hidden H개·bias 1개다. 아래 줄은 timestep마다 넘기는 recurrent state의 원소 수다."
+      note="이 그림은 bias를 출력마다 1개로 센다. PyTorch GRUCell은 bias가 두 벌(b_ih, b_hh)이라 3H(D+H+2)다."
       ariaLabel="D가 3이고 H가 2일 때 affine block 하나, GRU 세 block, LSTM 네 block의 parameter 칸 수와 state 칸 수"
       scenes={SCENES}
       render={(active) => {

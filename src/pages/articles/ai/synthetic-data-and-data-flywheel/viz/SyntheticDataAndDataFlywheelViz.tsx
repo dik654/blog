@@ -21,11 +21,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "첫 라운드는 사람이 쓴 seed task pool에서 시작합니다(Self-Instruct 기준 175개). 두 번째 라운드부터는 이전 라운드가 모은 trajectory가 이 자리를 채웁니다.",
-  "각 seed 문제마다 teacher-generated 또는 self-generated 방식으로 N개의 후보를 만듭니다(RFT 예시에서는 문제당 n=100개).",
-  "Verifier·model이 채점한 점수의 상위 몇 퍼센트만 남기고(quality thresholding), 채점된 후보 전체로 잰 pass rate가 0%·100%인 문제는 curriculum에서 제외합니다.",
-  "남은 curriculum 데이터로 모델을 SFT/RL로 학습합니다. 이 단계까지는 한 라운드 안에서 끝나는 직선 절차입니다.",
-  "갱신된 모델을 다시 채점해 hard-example·failure trajectory와 success trajectory를 나눠 모으고, 이 결과가 다음 라운드의 seed pool로 되돌아가 loop가 닫힙니다.",
+  "첫 라운드는 사람이 쓴 seed task pool에서 출발한다(Self-Instruct 기준 175개). 둘째 라운드부터는 앞 라운드가 모은 trajectory가 이 자리를 채운다.",
+  "seed 문제마다 teacher-generated나 self-generated 방식으로 후보 N개를 만든다(RFT 예시에서는 문제당 n=100개).",
+  "Verifier·model 점수의 상위 몇 퍼센트만 남기고(quality thresholding), 채점한 후보 전체로 잰 pass rate가 0%·100%인 문제는 curriculum에서 뺀다.",
+  "남은 curriculum 데이터로 모델을 SFT/RL 학습한다. 여기까지는 한 라운드 안에서 끝나는 직선 절차다.",
+  "갱신한 모델을 다시 채점해 hard-example·failure trajectory와 success trajectory를 나눠 모으고, 이 결과가 다음 라운드의 seed pool로 돌아가면서 loop가 닫힌다.",
 ] as const;
 
 function PipelineRow({ active }: { active: number }) {
@@ -136,9 +136,9 @@ export default function SyntheticDataAndDataFlywheelViz() {
   return (
     <VizFrame
       eyebrow="Data flywheel · 한 바퀴"
-      title="Seed에서 시작한 데이터가 필터·학습을 거쳐 다시 seed로 돌아옵니다"
-      description="같은 5단계 pipeline에서 현재 라운드가 어느 단계에 있는지, 그리고 마지막 단계가 어떻게 첫 단계로 되먹임되는지 보여 줍니다."
-      note="c1…c12, 상위 5개 유지 같은 숫자는 절차를 보여 주기 위한 예시이며 특정 데이터셋의 실측값이 아닙니다."
+      title="Seed에서 필터·학습을 거쳐 다시 seed로"
+      description="5단계 pipeline에서 지금 어느 단계인지, 마지막 단계가 어떻게 첫 단계로 되먹임되는지 본다."
+      note="c1…c12, 상위 5개 유지 같은 숫자는 절차를 보이려는 예시이며 특정 데이터셋의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

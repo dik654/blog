@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * Weak supervision은 규칙 여럿의 결합, pseudo-labeling은 모델 자신에게 돌아오는 고리가 핵심이다.
  */
 const SCENES = [
-  { label: "사람", summary: "human annotation", note: "사람이 직접 판단해 붙입니다. 가이드라인이 모호하면 annotator끼리 일치도가 낮아집니다.", loop: false },
-  { label: "더 큰 모델", summary: "model annotation", note: "더 큰 모델이 붙입니다. 트윗 5개 task 중 4개에서 crowd-worker를 앞섰지만 다른 작업으로 일반화할 수는 없습니다.", loop: false },
-  { label: "약한 규칙 여럿", summary: "weak supervision", note: "정답 label 없이 정확도가 제각각인 규칙(labeling function)의 출력을 노이즈 모델로 묶어 label을 추정합니다.", loop: false },
-  { label: "학습 중인 모델 자신", summary: "pseudo-labeling", note: "모델이 가장 높은 확률을 준 class를 정답처럼 써서 supervised loss에 섞습니다. 초기 오류가 그대로 강화될 위험이 있습니다.", loop: true },
+  { label: "사람", summary: "human annotation", note: "사람이 직접 판단해 붙인다. 가이드라인이 모호하면 annotator끼리의 일치도가 낮아진다.", loop: false },
+  { label: "더 큰 모델", summary: "model annotation", note: "더 큰 모델이 대신 붙인다. 트윗 5개 task 중 4개에서 crowd-worker를 앞섰지만 다른 작업으로 일반화할 수는 없다.", loop: false },
+  { label: "약한 규칙 여럿", summary: "weak supervision", note: "정답 label 없이, 정확도가 제각각인 규칙(labeling function)의 출력을 노이즈 모델로 묶어 label을 추정한다.", loop: false },
+  { label: "학습 중인 모델 자신", summary: "pseudo-labeling", note: "모델이 가장 높은 확률을 준 class를 정답처럼 써서 supervised loss에 섞는다. 초기 오류가 그대로 강화될 위험이 있다.", loop: true },
 ] as const;
 
 const RULES = [
@@ -31,8 +31,8 @@ export default function LabelSourceViz() {
   return (
     <SceneShell
       eyebrow="label을 만드는 쪽"
-      title="같은 문장에 label을 붙이는 주체가 네 갈래로 갈립니다"
-      description="위에서 아래로 읽습니다. 예문, 규칙의 답, 확률, 나온 label은 흐름을 보이려는 가정입니다."
+      title="같은 문장에 label을 붙이는 네 갈래"
+      description="위에서 아래로 읽는다. 예문, 규칙의 답, 확률, 나온 label은 흐름을 보이려는 가정이다."
       ariaLabel="사람, 더 큰 모델, 약한 규칙 결합, 모델 자신이 label을 만드는 경로 비교"
       scenes={SCENES}
       render={(active) => (

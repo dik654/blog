@@ -28,42 +28,42 @@ const SCENES: readonly {
     summary: "Han 문자 두 곳",
     stage: 0,
     results: [["", "idle"], ["", "idle"], ["", "idle"]],
-    note: "계산 설명(rationale)에 因此가 끼어 있고, 번역 field에는 사용자가 요청한 首尔이 있습니다. 둘 다 Han 문자입니다.",
+    note: "계산 설명(rationale)에 因此가 끼어 있고, 번역 field에는 사용자가 요청한 首尔이 있다. 둘 다 Han 문자다.",
   },
   {
-    label: "Checker는 사실만 표시합니다",
+    label: "Checker의 사실 표시",
     summary: "hanSpans 2개",
     stage: 1,
     results: [["Han span: 因此", "flag"], ["span 없음", "idle"], ["Han span: 首尔", "flag"]],
-    note: "결정적 checker는 어느 field의 몇 번째 글자에 Han span이 있는지만 반환합니다. 이것이 오류인지는 여기서 정하지 않습니다.",
+    note: "결정적 checker는 어느 field의 몇 번째 글자에 Han span이 있는지만 돌려준다. 오류인지는 여기서 정하지 않는다.",
   },
   {
     label: "Checker 결과만으로 실패시키면",
     summary: "首尔 = false positive",
     stage: 1,
     results: [["실패", "fail"], ["통과", "pass"], ["실패 ← 정답을 막음", "fail"]],
-    note: "Span이 있다는 사실만으로 실패시키면 사용자가 요청한 번역 首尔까지 막습니다. 이것이 false positive(정상을 위반으로 잘못 판단)입니다.",
+    note: "Span이 있다는 이유만으로 실패시키면 사용자가 요청한 번역 首尔까지 막는다. 이것이 false positive(정상을 위반으로 잘못 판단)다.",
   },
   {
     label: "허용 field면 allow rule로 통과",
     summary: "首尔 통과 · 因此 → judge",
     stage: 2,
     results: [["허용 field 밖 → judge로", "route"], ["통과", "pass"], ["허용 예외 → 통과", "pass"]],
-    note: "같은 Han span이라도 translation에 있으면 allow rule로 통과시키고, rationale에 있으면 judge 대상으로 보냅니다. 판단 기준은 문자 목록이 아니라 위치와 요청입니다.",
+    note: "같은 Han span이라도 translation에 있으면 allow rule로 통과시키고, rationale에 있으면 judge 대상으로 보낸다. 판단 기준은 문자 목록이 아니라 위치와 요청이다.",
   },
   {
-    label: "Judge가 요청을 읽고 판정합니다",
+    label: "요청을 읽는 Judge의 판정",
     summary: "판정 예: retry",
     stage: 3,
     results: [["판정 예: unexpected_script → retry", "flag"], ["통과", "pass"], ["통과", "pass"]],
-    note: "Judge는 원래 요청·출력 field·checker findings·허용 예외를 함께 받아 정해진 schema로 판정합니다. 이 사례는 예상하지 않은 전환으로 판정될 수 있습니다. Schema를 채우지 못한 결과는 pass로 치지 않습니다.",
+    note: "Judge는 원래 요청·출력 field·checker findings·허용 예외를 함께 받아 정해진 schema로 판정한다. 이 사례는 예상하지 않은 전환으로 판정될 수 있다. Schema를 채우지 못한 결과는 pass로 치지 않는다.",
   },
   {
-    label: "재시도는 상한에서 끝납니다",
+    label: "상한에서 끝나는 재시도",
     summary: "degrade · review · 실패",
     stage: 4,
     results: [["제한 횟수 재시도 · 상한에 닿으면 degrade·review·실패", "route"], ["통과", "pass"], ["통과", "pass"]],
-    note: "위반 field와 허용 예외를 짧게 피드백해 제한된 횟수만 다시 생성합니다. 상한에 닿으면 최종 답변만 주는 축약 응답(degrade), 사람 검토(review), 명시적 실패 중 하나로 끝냅니다. 마지막 후보를 그냥 통과시키지 않습니다.",
+    note: "위반 field와 허용 예외를 짧게 피드백해 제한된 횟수만 다시 생성한다. 상한에 닿으면 최종 답변만 주는 축약 응답(degrade), 사람 검토(review), 명시적 실패 중 하나로 끝낸다. 마지막 후보를 그냥 통과시키지 않는다.",
   },
 ];
 
@@ -79,8 +79,8 @@ export default function SpanRoutingViz() {
   return (
     <SceneShell
       eyebrow="같은 문자, 다른 경로"
-      title="因此와 首尔은 같은 Han 문자지만 field에 따라 다른 길로 갑니다"
-      description="행 하나가 출력 field 하나입니다. 오른쪽 칸은 각 단계에서 그 field가 받는 처리입니다. rationale 문장은 그림용 예시입니다."
+      title="같은 Han 문자인 因此와 首尔, field에 따라 다른 길"
+      description="행 하나가 출력 field 하나다. 오른쪽 칸은 field가 차례마다 받는 처리다. rationale 문장은 그림용 예시다."
       ariaLabel="checker, allow rule, judge, bounded retry를 거치는 두 Han span의 경로"
       scenes={SCENES}
       render={(active) => {

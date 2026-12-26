@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: "행을 줄여도 확률은 vocabulary 전체에서 다시 계산됩니다"
+ * 본문 대응: #renormalize
  * 본문 예: logit (4,2,0) → 첫 행 0.5배 → (2,2,0), softmax (0.867,0.117,0.016) → (0.468,0.468,0.063).
  * 음수 logit 예 (2,0,−2) → 셋째 행 0.5배 → (2,0,−1)은 가정이며, 셋째 확률 0.016 → 0.042.
  */
@@ -24,7 +24,7 @@ const SCENES: readonly SoftmaxScene[] = [
   {
     label: "원본 logit",
     summary: "(4, 2, 0) → (0.867, 0.117, 0.016)",
-    note: "후보가 세 개뿐인 vocabulary라고 하겠습니다. logit은 lm_head 행과 문맥 hidden state h의 내적으로 나온 점수이고, softmax는 e^logit을 세 후보 합으로 나눠 확률로 바꿉니다.",
+    note: "후보가 세 개뿐인 vocabulary라고 하자. logit은 lm_head 행과 문맥 hidden state h의 내적으로 나온 점수이고, softmax는 e^logit을 세 후보의 합으로 나눠 확률로 바꾼다.",
     before: [4, 2, 0],
     after: null,
     target: null,
@@ -32,7 +32,7 @@ const SCENES: readonly SoftmaxScene[] = [
   {
     label: "token 1의 행만 0.5배",
     summary: "(2, 2, 0) → (0.468, 0.468, 0.063)",
-    note: "행을 0.5배 하면 이 h에서 logit 4가 2가 됩니다. 확률은 0.867의 절반(0.433)이 아니라 0.468이고, 건드리지 않은 token 2·3의 확률도 올라갑니다. 분모를 세 후보가 함께 쓰기 때문입니다.",
+    note: "행을 0.5배 하면 이 h에서 logit 4가 2가 된다. 확률은 0.867의 절반(0.433)이 아니라 0.468이고 건드리지 않은 token 2·3의 확률도 올라가는데, 분모를 세 후보가 함께 쓰기 때문이다.",
     before: [4, 2, 0],
     after: [2, 2, 0],
     target: 0,
@@ -40,7 +40,7 @@ const SCENES: readonly SoftmaxScene[] = [
   {
     label: "음수 logit을 줄이면 (가정)",
     summary: "token 3: 0.016 → 0.042",
-    note: "logit (2, 0, −2)에서 token 3의 행을 0.5배 하면 −2가 −1로 0 쪽에 다가갑니다. 배율을 낮췄는데도 확률은 0.016에서 0.042로 늘어납니다. 이 숫자들은 본문의 부호 설명을 보이려는 가정이며, 논문은 대상 high-risk token의 logit이 실험에서 대체로 양수였다고만 보고합니다.",
+    note: "logit (2, 0, −2)에서 token 3의 행을 0.5배 하면 −2가 −1로 0에 다가가, 배율을 낮췄는데도 확률은 0.016에서 0.042로 늘어난다. 이 숫자들은 본문의 부호 설명을 보이려는 가정이며, 논문은 대상 high-risk token의 logit이 실험에서 대체로 양수였다고만 보고한다.",
     before: [2, 0, -2],
     after: [2, 0, -1],
     target: 2,
@@ -73,8 +73,8 @@ export default function SoftmaxRenormViz() {
   return (
     <SceneShell
       eyebrow="행 배율 → 확률"
-      title="한 token의 행을 줄이면 세 후보의 확률이 함께 다시 나뉩니다"
-      description="한 줄이 token 하나입니다. 왼쪽 막대는 logit(가운데가 0, 왼쪽이 음수), 오른쪽 막대는 softmax 확률이며 검은 눈금은 변환 전 확률입니다."
+      title="한 행만 줄여도 함께 다시 나뉘는 세 확률"
+      description="한 줄이 token 하나다. 왼쪽 막대는 logit(가운데가 0, 왼쪽이 음수), 오른쪽 막대는 softmax 확률이며 검은 눈금은 변환 전 확률이다."
       ariaLabel="lm_head 행 축소 전후의 logit과 softmax 확률 비교"
       scenes={SCENES}
       controlLabels={["원본", "token 1 ×0.5", "음수 logit"]}

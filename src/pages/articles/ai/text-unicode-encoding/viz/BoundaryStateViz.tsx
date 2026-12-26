@@ -13,13 +13,13 @@ interface BoundaryScene extends ShellScene {
 }
 
 const SCENES: readonly BoundaryScene[] = [
-  { label: "A | e", summary: "경계 있음", note: "상태값을 처음에 0으로 두고 연속된 쌍을 빠짐없이 읽습니다. A와 e 사이에는 경계가 있습니다.", line: 0, pair: 0, state: "처음 0에서 시작" },
-  { label: "e · 악센트", summary: "경계 없음", note: "악센트의 Extend 속성 때문에 e와 U+0301 사이에는 경계를 만들지 않습니다.", line: 0, pair: 1, state: "같은 상태값을 이어서 전달" },
-  { label: "악센트 | 가", summary: "경계 있음", note: "악센트 다음의 가는 새 묶음을 시작합니다.", line: 0, pair: 2, state: "같은 상태값을 이어서 전달" },
-  { label: "가 | 😀", summary: "시작 경계 0, 1, 3, 4", note: "이 실행의 시작 경계는 코드 포인트 0, 1, 3, 4입니다. 번호 다섯 개가 네 묶음이 됩니다.", line: 0, pair: 3, state: "같은 상태값을 이어서 전달" },
-  { label: "사람 · 연결 표시", summary: "경계 없음", note: "GB9는 연결 표시 앞의 분할을 막습니다. C 구현은 그림과 연결 표시를 보았다는 상태를 보존합니다.", line: 1, pair: 0, state: "그림과 연결 표시를 보았음" },
-  { label: "연결 표시 · 사람", summary: "상태가 있어야 붙음", note: "GB11은 그림·이어지는 표시·연결 표시 뒤의 그림을 묶습니다. 상태를 매번 초기화하면 같은 처리를 보장하지 못합니다.", line: 1, pair: 1, state: "보존한 상태를 읽고 다음 그림을 붙임" },
-  { label: "가족 그림 전체", summary: "내부 경계 6곳 모두 붙음 · 자소군 1", note: "이 입력의 실제 호출에서는 내부 여섯 경계가 모두 붙어 자소군 하나가 나왔습니다.", line: 1, pair: 5, state: "같은 처리를 끝까지 반복" },
+  { label: "A | e", summary: "경계 있음", note: "상태값을 처음에 0으로 두고 이웃한 쌍을 빠짐없이 읽는다. A와 e 사이에는 경계가 있다.", line: 0, pair: 0, state: "처음 0에서 시작" },
+  { label: "e · 악센트", summary: "경계 없음", note: "악센트의 Extend 속성 때문에 e와 U+0301 사이에는 경계가 생기지 않는다.", line: 0, pair: 1, state: "같은 상태값을 이어서 전달" },
+  { label: "악센트 | 가", summary: "경계 있음", note: "악센트 다음의 가는 새 묶음을 시작한다.", line: 0, pair: 2, state: "같은 상태값을 이어서 전달" },
+  { label: "가 | 😀", summary: "시작 경계 0, 1, 3, 4", note: "이 실행의 시작 경계는 코드 포인트 0, 1, 3, 4다. 번호 다섯 개가 네 묶음이 된다.", line: 0, pair: 3, state: "같은 상태값을 이어서 전달" },
+  { label: "사람 · 연결 표시", summary: "경계 없음", note: "GB9는 연결 표시 앞의 분할을 막는다. C 구현은 그림과 연결 표시를 봤다는 상태를 간직한다.", line: 1, pair: 0, state: "그림과 연결 표시를 보았음" },
+  { label: "연결 표시 · 사람", summary: "상태가 있어야 붙음", note: "GB11은 그림·이어지는 표시·연결 표시 뒤의 그림을 묶는다. 상태를 매번 초기화하면 같은 처리를 보장하지 못한다.", line: 1, pair: 1, state: "보존한 상태를 읽고 다음 그림을 붙임" },
+  { label: "가족 그림 전체", summary: "내부 경계 6곳 모두 붙음 · 자소군 1", note: "이 입력의 실제 호출에서는 내부 여섯 경계가 모두 붙어 자소군 하나가 나왔다.", line: 1, pair: 5, state: "같은 처리를 끝까지 반복" },
 ];
 
 const LINE_A = ["A", "e", "◌́", "가", "😀"];
@@ -41,9 +41,9 @@ export default function BoundaryStateViz() {
   return (
     <SceneShell
       eyebrow="경계 함수 따라가기"
-      title="번호 쌍을 앞에서부터 읽으며 끊을 곳과 붙일 곳을 정합니다"
-      description="칸 사이 세로줄은 경계, 가로줄은 붙음입니다. 가족 그림은 네 사람의 번호와 그 사이 연결 표시 세 개입니다."
-      note="상태는 지금까지 읽은 내용을 다음 호출로 넘기는 값입니다. 점선 ◌는 보조 그림입니다."
+      title="번호 쌍을 앞에서부터 읽으며 끊을 곳과 붙일 곳을 정한다"
+      description="칸 사이 세로줄은 경계, 가로줄은 붙음이다. 가족 그림은 네 사람의 번호와 그 사이 연결 표시 세 개로 되어 있다."
+      note="상태는 지금까지 읽은 내용을 다음 호출에 넘기는 값이다. 점선 ◌는 보조 그림이다."
       ariaLabel="원문과 가족 그림의 연속된 번호 쌍에서 경계를 판단하는 과정"
       scenes={SCENES}
       render={(active) => {

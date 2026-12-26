@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "stdin으로 request",
     summary: "Host → child",
-    note: "Host가 child process를 시작하고, client가 tools/call JSON-RPC message를 frame 단위로 stdin에 씁니다.",
+    note: "Host가 child process를 시작하면, client가 tools/call JSON-RPC message를 frame 단위로 stdin에 쓴다.",
   },
   {
     label: "stdout으로 response",
     summary: "같은 id의 result",
-    note: "Server는 같은 request id의 result 또는 error를 stdout에 씁니다. Host의 parser는 stdout에서 읽은 것을 protocol message로 해석합니다.",
+    note: "Server는 같은 request id의 result 또는 error를 stdout에 쓴다. Host의 parser는 stdout에서 읽은 것을 protocol message로 해석한다.",
   },
   {
     label: "Debug log를 stdout에 쓰면",
     summary: "parser가 오해할 수 있음",
-    note: "Protocol byte와 diagnostic text가 같은 stdout에 섞이면 framing이 깨집니다. Parser는 log 한 줄을 protocol message로 오해할 수 있습니다.",
+    note: "Protocol byte와 diagnostic text가 같은 stdout에 섞이면 framing이 깨진다. Parser가 log 한 줄을 protocol message로 오해할 수 있기 때문이다.",
   },
   {
     label: "Log는 stderr로",
     summary: "stdout에는 frame만",
-    note: "진단은 사람과 운영 system을 위한 stderr로 보냅니다. stdout에는 protocol message만 남습니다. Credential·PII·전체 payload는 기본 log에 남기지 않습니다.",
+    note: "진단은 사람과 운영 system이 보는 stderr로 보내고, stdout에는 protocol message만 남긴다. Credential·PII·전체 payload는 기본 log에 남기지 않는다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function StdioFramingViz() {
   return (
     <SceneShell
       eyebrow="stdio · 세 개의 pipe"
-      title="stdout에는 protocol message만 흘러야 합니다"
-      description="Frame은 parser가 message 하나로 끊어 읽는 단위입니다. 그림의 id 7과 log 문구는 설명용 가정입니다."
+      title="stdout에는 protocol message만 흘러야 한다"
+      description="Frame은 parser가 message 하나로 끊어 읽는 단위다. 그림의 id 7과 log 문구는 설명용 가정이다."
       ariaLabel="Host와 child process 사이의 stdin, stdout, stderr 흐름과 log가 stdout에 섞일 때의 결과"
       scenes={SCENES}
       render={(active) => {

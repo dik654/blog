@@ -4,12 +4,12 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["SFT 출발점", "12개 후보", "항목별 채점", "Judge 보정", "상대 점수", "단계별 평가"] as const;
 const NOTES = [
-  "고정된 한국어 풀이 예시로 response token의 loss를 줄여 따라 쓸 수 있는 출발 checkpoint를 만듭니다.",
-  "현재 policy가 같은 질문에서 12개 후보를 새로 생성합니다. 이 후보는 SFT의 고정 정답과 다른 학습 데이터입니다.",
-  "정확도·형식·언어·길이를 따로 채점하고 원시 점수와 checker version을 한 기록에 남깁니다.",
-  "논문은 frozen judge로 accuracy reward를 보정했다고 보고합니다. 교체·결합 범위는 구현에서 다시 확인해야 하며 Judge도 오류가 가능한 측정기입니다.",
-  "같은 질문의 평균 reward를 빼서 평균보다 나은 후보는 양수, 나쁜 후보는 음수인 advantage를 만듭니다.",
-  "Base→SFT→RL checkpoint를 같은 독립 평가셋에서 비교해 언어 일관성과 정답 품질, 회귀를 단계별로 분리합니다.",
+  "고정한 한국어 풀이 예시로 response token의 loss를 줄여, 따라 쓸 줄 아는 출발 checkpoint를 만든다.",
+  "지금 policy가 같은 질문에서 후보 12개를 새로 만든다. SFT의 고정 정답과는 다른 학습 데이터다.",
+  "정확도·형식·언어·길이를 따로 채점하고 원시 점수와 checker version을 한 기록에 남긴다.",
+  "논문은 frozen judge로 accuracy reward를 보정했다고 보고한다. 교체·결합 범위는 구현에서 다시 확인해야 하고, Judge도 틀릴 수 있는 측정기다.",
+  "같은 질문의 평균 reward를 빼면 평균보다 나은 후보는 양수, 못한 후보는 음수인 advantage가 된다.",
+  "Base→SFT→RL checkpoint를 같은 독립 평가셋에서 비교해 언어 일관성과 정답 품질, 회귀를 단계별로 분리한다.",
 ] as const;
 
 const STAGES = [
@@ -26,9 +26,9 @@ export default function RLApproachViz() {
   return (
     <VizFrame
       eyebrow="두 단계 학습 · 데이터가 바뀌는 지점"
-      title="SFT의 고정 예시와 RL의 현재-policy 후보는 서로 다른 학습 신호입니다"
-      description="한 질문이 SFT checkpoint, rollout, checker·judge, group-relative update와 단계별 평가를 지나는 순서를 봅니다."
-      note="논문의 단일 실험 구성을 설명합니다. 30,000개 예시·12개 rollout·8×H100은 보편적인 최소 조건이 아니라 해당 실험의 범위입니다."
+      title="SFT의 고정 예시, RL의 현재-policy 후보"
+      description="한 질문이 SFT checkpoint, rollout, checker·judge, group-relative update, 단계별 평가를 지나는 순서를 본다."
+      note="논문의 단일 실험 구성이다. 30,000개 예시·12개 rollout·8×H100은 보편적인 최소 조건이 아니라 해당 실험의 범위다."
       canvasClassName="p-2 sm:p-7"
     >
       <div

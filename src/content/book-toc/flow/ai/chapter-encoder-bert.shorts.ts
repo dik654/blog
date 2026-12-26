@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 3부 11장 ‘양쪽을 다 보는 인코더’ 흐름. 3부 그림의 이 장 칸은 C0·R1이고, zoom.origin이 그 상자 가운데(66, 99)이며 경로는 "1권 이론 › 트랜스포머 › 인코더와 BERT"이다.
@@ -79,5 +80,5 @@ export const ENCODER_BERT_FLOW_SHORT: ShortExplainerSpec = {
       narration: "양쪽을 볼 수 있는 인코더가 정답 토큰을 그대로 보면 베끼기만 하면 된다. 그래서 선택 가능한 토큰 10,000개에서 15%인 1,500개를 먼저 고르고, 그 안에서 MASK 1,200개, 무작위 토큰 150개, 그대로 150개로 입력만 바꾼다. 손실은 선택한 위치에서만 원래 토큰의 확률로 계산한다.",
       mentions: ["MLM", "1,500"],
     },
-  ],
+  ].map(withBranches("encoder-bert")),
 };

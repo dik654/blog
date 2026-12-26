@@ -163,40 +163,40 @@ export const EquivarianceViz = () => (
   <CnnSceneViz
     id="cnn-equivariance-modern"
     eyebrow="이동 관계"
-    title="입력의 위치 변화가 출력 좌표에 어떻게 전달되는지 비교합니다"
-    description="Stride 1의 성립 조건부터 stride·경계 반례와 최종 불변성까지 같은 물체를 추적합니다."
+    title="입력의 위치 변화가 출력 좌표에 어떻게 전달되는지 비교한다"
+    description="Stride 1의 성립 조건부터 stride·경계 반례와 최종 불변성까지 같은 물체를 따라간다."
     scenes={[
       {
         label: "기준",
-        title: "원래 pattern과 detector peak의 좌표를 기록합니다",
+        title: "원래 pattern과 detector peak의 좌표를 적어 둔다",
         input: "pattern 위치 x=1",
-        operation: "모든 위치에 같은 stride-1 kernel을 적용합니다.",
+        operation: "모든 위치에 같은 stride-1 kernel을 적용한다.",
         output: "peak 위치 y=1",
-        note: "Equivariance는 값 하나가 아니라 입력과 출력 좌표 사이의 관계입니다.",
+        note: "Equivariance는 값 하나가 아니라 입력과 출력 좌표 사이의 관계다.",
       },
       {
         label: "이동",
-        title: "입력을 한 칸 옮기면 peak도 한 칸 옮겨집니다",
+        title: "입력을 한 칸 옮기면 peak도 한 칸 옮겨진다",
         input: "T₁x · pattern 위치 x=2",
-        operation: "위치별 weight를 바꾸지 않고 같은 kernel을 다시 적용합니다.",
+        operation: "위치별 weight를 바꾸지 않고 같은 kernel을 다시 적용한다.",
         output: "T₁f(x) · peak 위치 y=2",
-        note: "경계 밖을 제외한 stride-1 grid에서는 f(T₁x)=T₁f(x)를 기대할 수 있습니다.",
+        note: "경계 밖을 제외한 stride-1 grid에서는 f(T₁x)=T₁f(x)를 기대할 수 있다.",
       },
       {
         label: "반례",
-        title: "Stride 2에서는 한 pixel 이동이 sampling 위상을 바꿉니다",
+        title: "Stride 2에서는 한 pixel 이동이 sampling 위상을 바꾼다",
         input: "shift=1 pixel · sample indices 0,2,4",
-        operation: "sampling grid는 그대로 0,2,4지만 pattern이 한 칸 밀려서 원래 입력의 홀수 위치를 읽게 되므로 서로 다른 값을 선택합니다.",
+        operation: "sampling grid는 그대로 0,2,4지만 pattern이 한 칸 밀려서 원래 입력의 홀수 위치를 읽게 되므로 서로 다른 값을 고른다.",
         output: "단순한 output 1칸 이동과 다름",
-        note: "Zero padding·crop·pooling도 경계와 sampling 규칙 때문에 같은 등식을 깰 수 있습니다.",
+        note: "Zero padding·crop·pooling도 경계와 sampling 규칙 때문에 같은 등식을 깰 수 있다.",
       },
       {
         label: "불변",
-        title: "위치별 feature를 모은 뒤 최종 class 값이 같을 수 있습니다",
+        title: "위치별 feature를 모은 뒤에는 최종 class 값이 같을 수 있다",
         input: "서로 다른 위치의 shifted feature maps",
-        operation: "global pooling으로 공간축을 집계합니다.",
+        operation: "global pooling으로 공간축을 집계한다.",
         output: "같은 class score 가능",
-        note: "Feature가 함께 이동하는 equivariance와 최종 값이 변하지 않는 invariance는 다른 성질입니다.",
+        note: "Feature가 함께 이동하는 equivariance와 최종 값이 변하지 않는 invariance는 다른 성질이다.",
       },
     ]}
   />
@@ -249,40 +249,40 @@ export const DepthwiseViz = () => (
   <CnnSceneViz
     id="cnn-depthwise-modern"
     eyebrow="연산 분리"
-    title="공간을 읽는 계산과 채널을 섞는 계산을 따로 셉니다"
-    description="k=3, Cin=32, Cout=64인 한 출력 위치의 MAC를 같은 조건에서 비교합니다."
+    title="공간을 읽는 계산과 채널을 섞는 계산을 따로 센다"
+    description="k=3, Cin=32, Cout=64인 한 출력 위치의 MAC를 같은 조건에서 비교한다."
     scenes={[
       {
         label: "Dense",
-        title: "모든 spatial tap과 input·output channel 쌍을 한 번에 연결합니다",
+        title: "모든 spatial tap과 input·output channel 쌍을 한 번에 연결한다",
         input: "k=3 · Cin=32 · Cout=64",
         operation: "3² × 32 × 64",
         output: "18,432 MAC / 위치",
-        note: "이 값이 비교 기준이며 H·W·batch는 두 방식에 공통이라 여기서는 생략합니다.",
+        note: "이 값이 비교 기준이며 H·W·batch는 두 방식에 공통이라 여기서는 생략한다.",
       },
       {
         label: "Depthwise",
-        title: "각 input channel 안에서만 3×3 공간 필터를 적용합니다",
+        title: "각 input channel 안에서만 3×3 공간 필터를 적용한다",
         input: "32 channels · channel마다 3×3",
         operation: "3² × 32",
         output: "288 MAC · 32-channel 중간값",
-        note: "이 단계에서는 서로 다른 채널의 정보가 아직 섞이지 않습니다.",
+        note: "이 단계에서는 서로 다른 채널의 정보가 아직 섞이지 않는다.",
       },
       {
         label: "Pointwise",
-        title: "같은 위치의 32개 값을 1×1 projection으로 64개로 섞습니다",
+        title: "같은 위치의 32개 값을 1×1 projection으로 64개로 섞는다",
         input: "32-dimensional vector / 위치",
         operation: "1² × 32 × 64",
         output: "2,048 MAC · Cout=64",
-        note: "합계는 2,336 MAC이며 dense 18,432의 약 12.7%입니다.",
+        note: "합계는 2,336 MAC이며 dense 18,432의 약 12.7%다.",
       },
       {
         label: "실측",
-        title: "계산량이 줄어도 실제 장치 시간은 같은 비율로 줄지 않을 수 있습니다",
+        title: "계산량이 줄어도 실제 장치 시간은 같은 비율로 줄지 않을 수 있다",
         input: "같은 shape·dtype·layout·batch",
-        operation: "warmup 뒤 median·p95·traffic·energy·quality를 함께 측정합니다.",
+        operation: "warmup 뒤 median·p95·traffic·energy·quality를 함께 잰다.",
         output: "장치별 채택 또는 dense 유지",
-        note: "두 kernel 실행과 중간 tensor write/read가 이론상 MAC 이득을 줄일 수 있습니다.",
+        note: "두 kernel 실행과 중간 tensor write/read가 이론상 MAC 이득을 줄일 수 있다.",
       },
     ]}
   />

@@ -6,11 +6,11 @@ import { Cell } from "./TextCells";
  * D800+61 = D83D, DC00+512 = DE00. slice(4,6) = 😀, slice(4,5) → EF BF BD.
  */
 const SCENES: readonly ShellScene[] = [
-  { label: "기준 빼기", summary: "1F600 − 10000 = F600", note: "16진수 10000 이상인 번호에서 기준값을 뺍니다. 남은 x는 10진수로 62976이고 20 bit에 들어갑니다." },
-  { label: "10 bit씩 나누기", summary: "몫 61 · 나머지 512", note: "1024로 나누는 것이 위 10 bit와 아래 10 bit를 가르는 일입니다. 몫이 61, 나머지가 512입니다." },
-  { label: "시작값 더하기", summary: "D83D · DE00", note: "두 값은 두 문자가 아니라 하나의 번호를 저장하는 두 단위입니다. 61과 512는 10진수, D800은 16진수입니다." },
-  { label: "둘 다 잘라내기", summary: "slice(4,6) → 😀", note: "원문에서 😀는 UTF-16 [4,6)에 있습니다. 두 칸을 함께 자르면 그대로 😀입니다." },
-  { label: "한 칸만 잘라내기", summary: "slice(4,5) → EF BF BD", note: "[4,5)만 자르면 D83D 하나가 남습니다. 이번 Node의 UTF-8 변환에서는 대체 문자의 EF BF BD가 나왔습니다." },
+  { label: "기준 빼기", summary: "1F600 − 10000 = F600", note: "16진수 10000 이상인 번호에서 기준값을 뺀다. 남은 x는 10진수로 62976이고 20 bit에 들어간다." },
+  { label: "10 bit씩 나누기", summary: "몫 61 · 나머지 512", note: "1024로 나누면 위 10 bit와 아래 10 bit가 갈린다. 몫이 61, 나머지가 512다." },
+  { label: "시작값 더하기", summary: "D83D · DE00", note: "두 값은 문자 두 개가 아니라 번호 하나를 저장하는 두 단위다. 61과 512는 10진수, D800은 16진수다." },
+  { label: "둘 다 잘라내기", summary: "slice(4,6) → 😀", note: "원문에서 😀는 UTF-16 [4,6)에 있다. 두 칸을 함께 자르면 그대로 😀다." },
+  { label: "한 칸만 잘라내기", summary: "slice(4,5) → EF BF BD", note: "[4,5)만 자르면 D83D 하나가 남는다. 이번 Node의 UTF-8 변환에서는 대체 문자의 EF BF BD가 나왔다." },
 ];
 
 const HIGH = "0000111101";
@@ -31,8 +31,8 @@ export default function SurrogateSplitViz() {
   return (
     <SceneShell
       eyebrow="UTF-16 두 단위"
-      title="😀의 번호를 10 bit씩 나눠 두 칸에 담습니다"
-      description="위 두 줄이 기준을 뺀 x의 20 bit이고, 그 아래가 두 단위의 값과 원문의 UTF-16 칸입니다."
+      title="😀의 번호를 10 bit씩 나눠 두 칸에 담는다"
+      description="위의 두 줄이 기준을 뺀 x의 20 bit이고, 그 아래가 두 단위의 값과 원문의 UTF-16 칸이다."
       ariaLabel="U+1F600을 UTF-16 두 단위로 나누는 계산과 한 칸만 잘랐을 때의 결과"
       scenes={SCENES}
       render={(active) => (

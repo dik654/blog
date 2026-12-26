@@ -39,28 +39,28 @@ function newRange([s, e]: [number, number]): [number, number] {
 
 const SCENES = [
   {
-    label: "옛 tree: 모든 node가 byte 구간을 가집니다",
+    label: "옛 tree의 node는 저마다 byte 구간을 가진다",
     summary: "1은 [14,15)",
     stage: 0,
-    note: "`const x = {a: 1}`은 16 byte입니다. 각 node는 자기가 덮는 source 구간 [시작, 끝)을 기억합니다. 숫자 1은 14번 byte 하나, object는 10~15번 byte입니다.",
+    note: "`const x = {a: 1}`은 16 byte다. node마다 자기가 덮는 source 구간 [시작, 끝)을 기억한다. 숫자 1은 14번 byte 하나를, object는 10~15번 byte를 덮는다.",
   },
   {
-    label: "Edit: [14,15)를 '10'으로 바꿔 끝이 16이 됩니다",
+    label: "Edit: [14,15)를 '10'으로 바꾸면 끝이 16이 된다",
     summary: "[14,15) → [14,16)",
     stage: 1,
-    note: "편집기는 '14번에서 시작해 옛 끝 15가 새 끝 16이 됐다'는 edit range를 parser에 넘깁니다. 개요 카드의 '1을 10으로 바꿔 end byte가 하나 늘어납니다'가 이 한 줄입니다.",
+    note: "편집기는 '14번에서 시작해 옛 끝 15가 새 끝 16이 됐다'는 edit range를 parser에 넘긴다. 개요 카드의 '1을 10으로 바꾸면 end byte가 하나 늘어난다'가 바로 이 한 줄이다.",
   },
   {
-    label: "Edit 위치를 반영해 다시 볼 곳과 재사용 후보를 나눕니다",
+    label: "Edit 위치를 반영해 다시 볼 곳과 재사용 후보를 가른다",
     summary: "다시 볼 node 6 · 재사용 후보 7",
     stage: 2,
-    note: "바뀐 숫자와 그것을 감싸는 조상까지 여섯 node(program부터 숫자까지)는 다시 볼 대상입니다. edit 앞의 여섯 node는 구간 그대로, 뒤의 `}`는 구간을 한 칸 민 [16,17)로 재사용할 수 있는 후보가 됩니다.",
+    note: "바뀐 숫자와 그것을 감싸는 조상까지 여섯 node(program부터 숫자까지)는 다시 볼 대상이다. edit 앞의 여섯 node는 구간 그대로, 뒤의 `}`는 구간을 한 칸 민 [16,17)로 재사용할 수 있는 후보가 된다.",
   },
   {
-    label: "새 tree: 조상들의 끝이 하나씩 늘어납니다",
+    label: "새 tree에서는 조상들의 끝이 하나씩 늘어난다",
     summary: "object [10,16) → [10,17)",
     stage: 3,
-    note: "다시 parse하면 숫자는 10 [14,16)이 되고 조상들의 끝이 하나씩 늘어납니다. 나머지 node는 재사용할 수 있어서 file 전체를 처음부터 해석하지 않고도 highlighting·folding을 짧은 주기로 갱신합니다.",
+    note: "다시 parse하면 숫자는 10 [14,16)이 되고 조상들의 끝이 하나씩 늘어난다. 나머지 node는 재사용할 수 있으므로 file 전체를 처음부터 해석하지 않고도 highlighting·folding을 짧은 주기로 갱신한다.",
   },
 ] as const;
 
@@ -81,7 +81,7 @@ export default function SubtreeReuseViz() {
     <SceneShell
       eyebrow="Edit 한 번"
       title="1을 10으로 바꿀 때 tree에서 다시 보는 곳"
-      description="개요의 `const x = {a: 1}`을 쓴 단순화한 tree입니다(node 이름은 가정). 각 node 아래 숫자는 그 node가 덮는 byte 구간 [시작, 끝)이고, 굵은 주황 숫자는 edit 뒤 바뀐 구간입니다."
+      description="개요의 `const x = {a: 1}`을 쓴 단순화한 tree다(node 이름은 가정). node 아래의 숫자는 그 node가 덮는 byte 구간 [시작, 끝)이고, 굵은 주황 숫자는 edit 뒤에 바뀐 구간이다."
       ariaLabel="const x = {a: 1}에서 1을 10으로 바꿀 때 조상 6개는 다시 parse하고 나머지 7개 node는 재사용 후보가 되는 과정"
       scenes={SCENES}
       render={(active) => {

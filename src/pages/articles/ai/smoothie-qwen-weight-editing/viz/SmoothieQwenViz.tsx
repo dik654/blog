@@ -4,11 +4,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["Token 후보", "Risk 추정", "행 배율", "다음 token 경쟁", "원본과 비교"] as const;
 const NOTES = [
-  "고정 tokenizer로 목표 문자에 직접 닿는 token과 여러 조각이 합쳐져야 문자가 되는 후보를 찾습니다.",
-  "선택한 Unicode 범위와 n-gram 표본에서 token별 위험도 r을 추정합니다. r은 언어 판정이나 실제 생성 확률이 아닙니다.",
-  "r=0.5, min_scale=0.5, smoothness=10이면 예시 배율은 약 0.630입니다. 선택된 lm_head 행에만 이 값을 곱합니다.",
-  "바뀐 행과 현재 hidden state의 내적이 새 logit을 만들고, softmax가 vocabulary 전체 후보를 다시 정규화합니다.",
-  "원본과 변환본에 같은 질문·생성 설정을 넣어 원치 않은 전환, 정답 3,200원과 정상 번역 ‘首尔’을 함께 확인합니다.",
+  "tokenizer를 고정해 두고, 목표 문자에 바로 닿는 token과 조각 여러 개가 합쳐져야 문자가 되는 후보를 찾는다.",
+  "고른 Unicode 범위와 n-gram 표본에서 token별 위험도 r을 추정한다. r은 언어 판정도 실제 생성 확률도 아니다.",
+  "r=0.5, min_scale=0.5, smoothness=10이면 예시 배율은 약 0.630이고, 선택한 lm_head 행에만 이 값을 곱한다.",
+  "바뀐 행과 현재 hidden state의 내적이 새 logit을 만들고, softmax가 vocabulary 전체 후보를 다시 정규화한다.",
+  "원본과 변환본에 같은 질문·생성 설정을 넣고 원치 않은 전환, 정답 3,200원, 정상 번역 ‘首尔’을 함께 확인한다.",
 ] as const;
 
 const STAGES = [
@@ -24,9 +24,9 @@ export default function SmoothieQwenViz() {
   return (
     <VizFrame
       eyebrow="출력층 보정 · 한 token의 이동"
-      title="위험도를 확률에 곧바로 곱하지 않고, 출력 행과 logit을 거쳐 전체 후보를 다시 비교합니다"
-      description="목표 token 후보를 찾는 단계부터 원본 checkpoint와 결과를 비교하는 단계까지 같은 경로를 추적합니다."
-      note="논문과 공개 구현이 설명하는 계산 경로입니다. 공개 실험의 억제율을 다른 checkpoint·언어·서비스에 그대로 적용하지 않습니다."
+      title="위험도는 확률이 아니라 출력 행에 먼저 곱한다"
+      description="목표 token 후보 찾기에서 원본 checkpoint와의 결과 비교까지 한 경로를 따라간다."
+      note="논문과 공개 구현이 설명하는 계산 경로다. 공개 실험의 억제율을 다른 checkpoint·언어·서비스에 그대로 적용하지 않는다."
       canvasClassName="p-2 sm:p-7"
     >
       <div

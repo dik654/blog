@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 21장 ‘오토인코더와 표현 읽기’ 흐름. 부 층 `순차·표현` 칸(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로는 "1권 이론 › 필요할 때 읽는 주제 › 오토인코더"이다.
@@ -87,5 +88,5 @@ export const AUTOENCODERS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "희소 오토인코더(SAE)는 이미 학습된 언어 모델을 고정한 채 내부 activation을 모아, 더 큰 사전의 소수 특징 방향으로 복원한다. 이 특징은 모델에 원래 등록된 개념 이름이 아니라 특정 자료와 위치에서 학습된 좌표다. 모델이 실제 계산에 쓰는지는 개입으로 확인해야 하고, 복원이 잘 되어도 모델의 완전한 설명서는 아니다.",
       mentions: ["희소 AE"],
     },
-  ],
+  ].map(withBranches("autoencoders")),
 };

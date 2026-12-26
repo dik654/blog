@@ -14,10 +14,10 @@ const ORDERS = [
 const FOCUS: readonly (readonly [number, number])[] = [[0, 0], [0, 1], [1, 1], [-1, -1]];
 
 const SCENES = [
-  { label: "A 먼저 쓰기", summary: "S = (1, 0)", note: "처음 state는 0이라 A를 읽은 예측은 0이고 오차는 4입니다. β=.25만큼인 1이 A 칸에 들어갑니다." },
-  { label: "그다음 B", summary: "S = (.5, .5)", note: "B를 쓸 때 α=.5가 먼저 곱해져 A 칸의 1이 .5로 줄어듭니다. B 칸에는 오차 2의 .25배인 .5가 들어갑니다." },
-  { label: "순서 뒤집기", summary: "(0, .5) → (1, .25)", note: "B를 먼저 쓰면 이번에는 B 칸이 한 번 더 α를 맞아 .25가 되고, 나중에 쓴 A 칸은 1로 남습니다." },
-  { label: "A key로 읽기", summary: ".5 대 1", note: "같은 두 token, 같은 식인데 A key로 읽은 값이 .5와 1로 다릅니다. 위치 embedding 없이도 순서가 state에 남지만, 정확한 거리 추정까지 보장하지는 않습니다." },
+  { label: "A 먼저 쓰기", summary: "S = (1, 0)", note: "처음 state가 0이니 A를 읽은 예측은 0, 오차는 4다. 그 β=.25배인 1이 A 칸에 들어간다." },
+  { label: "그다음 B", summary: "S = (.5, .5)", note: "B를 쓸 때 α=.5가 먼저 곱해지므로 A 칸의 1은 .5로 줄고, B 칸에는 오차 2의 .25배인 .5가 들어간다." },
+  { label: "순서 뒤집기", summary: "(0, .5) → (1, .25)", note: "B를 먼저 쓰면 이번에는 B 칸이 α를 한 번 더 맞아 .25가 되고, 나중에 쓴 A 칸은 1로 남는다." },
+  { label: "A key로 읽기", summary: ".5 대 1", note: "같은 두 token에 같은 식인데도 A key로 읽은 값은 .5와 1로 갈린다. 위치 embedding이 없어도 순서가 state에 남는 셈이지만, 거리를 정확히 잰다는 보장은 아니다." },
 ] as const;
 
 const MAX = 1;
@@ -38,8 +38,8 @@ export default function UpdateOrderViz() {
   return (
     <SceneShell
       eyebrow="NoPE에서도 남는 순서 · 장난감 예(가정)"
-      title="같은 두 token도 쓰는 순서가 바뀌면 state가 달라집니다"
-      description="A·B 두 token만 쓰는 장난감 예입니다(가정). key는 A=(1,0)·B=(0,1)로 겹치지 않고, value는 A=4·B=2, 처음 state는 0, α=.5·β=.25는 00절 예의 값입니다. A칸·B칸은 각 key가 가리키는 state 자리이고 막대는 그 자리의 값입니다."
+      title="같은 두 token도 쓰는 순서가 바뀌면 state가 달라진다"
+      description="A·B 두 token만 쓰는 장난감 예다(가정). key는 A=(1,0)·B=(0,1)로 겹치지 않고 value는 A=4·B=2, 처음 state는 0이며, α=.5·β=.25는 00절 예의 값이다. A칸·B칸은 각 key가 가리키는 state 자리이고 막대는 그 자리의 값이다."
       ariaLabel="A 다음 B와 B 다음 A의 순서로 같은 KDA 갱신식을 적용했을 때 state 비교"
       scenes={SCENES}
       render={(active) => {

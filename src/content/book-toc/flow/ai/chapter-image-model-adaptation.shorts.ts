@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 26장 ‘이미지·영상 모델 고쳐 쓰기’ 흐름. 6부(필요할 때 읽는 주제)는 순서 없는 부라 장을 계열 칸으로 묶고, 26장은 계열 `생성` 칸 C0·R1 안에 있다.
@@ -22,7 +23,7 @@ export const IMAGE_MODEL_ADAPTATION_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-img-adapt",
   tag: "26장 고쳐 쓰기",
   question: "작은 가중치를 어디에 붙일까?",
-  scenes: [
+  scenes: ([
     {
       label: "덧붙임 가중치",
       title: "원래 모델은 두고 작은 가중치만 덧붙인다",
@@ -84,5 +85,5 @@ export const IMAGE_MODEL_ADAPTATION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "IC-LoRA는 조건이 되는 reference와 생성할 target을 하나의 attention sequence로 이어 붙이고, 원래 모델의 self-attention이 둘의 대응을 찾게 한다. 학습 목적함수는 flow matching 그대로이며 target에만 노이즈를 섞고 reference는 노이즈 없이 둔다. 새로 학습하는 것은 덧붙임 가중치뿐이고, 어디에 붙일지는 26.1절의 module 범위를 전제로 한다.",
       mentions: ["IC-LoRA"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("image-model-adaptation")),
 };

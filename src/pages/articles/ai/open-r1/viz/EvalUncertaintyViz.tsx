@@ -21,17 +21,17 @@ const SCENES = [
   {
     label: "1,920개를 독립으로 세면",
     summary: `±${PCT(SE_NAIVE)}%p`,
-    note: `문항 30개를 64번씩 풀어 completion이 1,920개입니다. 이것을 모두 독립 관측으로 넣으면 표준오차 √(p̂(1−p̂)/관측 수)는 √(0.5×0.5/1,920) ≈ ${SE_NAIVE.toFixed(3)}로 아주 작아 보입니다.`,
+    note: `문항 30개를 64번씩 풀면 completion이 1,920개다. 이것을 모두 독립 관측으로 넣으면 표준오차 √(p̂(1−p̂)/관측 수)는 √(0.5×0.5/1,920) ≈ ${SE_NAIVE.toFixed(3)}로 아주 작아 보인다.`,
   },
   {
     label: "같은 문항의 sample은 서로 닮음",
     summary: `±${PCT(SE_EFF)}%p`,
-    note: `같은 문항의 64개 sample은 함께 맞거나 함께 틀리기 쉽습니다. 그림은 그 극단(가정)이라 한 줄이 사실상 관측 하나입니다. 독립 관측 수 N_eff를 30으로 넣으면 √(0.25/30) ≈ ${SE_EFF.toFixed(3)}입니다.`,
+    note: `같은 문항의 sample 64개는 함께 맞거나 함께 틀리기 쉽다. 그림은 그 극단(가정)을 그린 것이라 한 줄이 사실상 관측 하나다. 독립 관측 수 N_eff에 30을 넣으면 √(0.25/30) ≈ ${SE_EFF.toFixed(3)}이다.`,
   },
   {
     label: "문항 단위로 다시 읽기",
     summary: `±문항 약 ${PROBLEMS_IN_SE.toFixed(1)}개`,
-    note: `문항 하나가 1/30 ≈ 3.3%p입니다. 표준오차 ${PCT(SE_EFF)}%p는 문항 약 ${PROBLEMS_IN_SE.toFixed(1)}개 폭이라, 두세 문제 차이는 이 흔들림 안에 들 수 있습니다.`,
+    note: `문항 하나가 1/30 ≈ 3.3%p다. 표준오차 ${PCT(SE_EFF)}%p는 문항 약 ${PROBLEMS_IN_SE.toFixed(1)}개 폭이어서, 두세 문제 차이는 이 흔들림 안에 들 수 있다.`,
   },
 ] as const;
 
@@ -46,8 +46,8 @@ export default function EvalUncertaintyViz() {
   return (
     <SceneShell
       eyebrow="작은 benchmark의 흔들림"
-      title="Sample을 64번 뽑아도 문항이 30개면 오차는 크게 남습니다"
-      description="AIME 30문항, 문항당 64회 sampling, 측정 accuracy p̂ = 50%를 놓고 표준오차를 두 방식으로 계산합니다. 한 줄이 한 문항, 한 칸이 completion 하나이며 맞음·틀림 배치는 가정입니다."
+      title="Sample을 64번 뽑아도 문항이 30개면 오차는 크게 남는다"
+      description="AIME 30문항, 문항당 64회 sampling, 측정 accuracy p̂ = 50%를 놓고 표준오차를 두 방식으로 계산한다. 한 줄이 문항 하나, 한 칸이 completion 하나이며 맞음·틀림의 배치는 가정이다."
       ariaLabel="1,920개 completion을 독립으로 셀 때와 문항 30개를 관측 단위로 셀 때의 표준오차 비교"
       scenes={SCENES}
       render={(active) => (

@@ -19,19 +19,19 @@ const SLOTS = [
 ] as const;
 
 const SCENES = [
-  { label: "두 번 매번 저장", summary: "최종 1 · 오차 −2δ", steps: 2, grouped: false, note: "빈 점 1+δ는 두 자리의 가운데라 1로 돌아옵니다. 다음 덧셈도 저장된 1에서 출발하므로 앞에서 잃은 δ가 돌아오지 않고 −2δ가 끝까지 남습니다." },
-  { label: "두 항을 먼저 모으기", summary: "최종 1+2δ · 오차 0", steps: 2, grouped: true, note: "δ+δ=2δ를 먼저 만들면 1+δ라는 중간 합을 거치지 않습니다. 1+2δ는 자리와 정확히 겹쳐 그대로 남습니다." },
-  { label: "네 번 매번 저장", summary: "최종 1 · 오차 −4δ", steps: 4, grouped: false, note: "네 번 더해도 매번 같은 1에서 다시 출발합니다. 점선인 정확한 합만 위로 올라가고 차이는 −4δ로 벌어집니다." },
-  { label: "네 항을 먼저 모으기", summary: "최종 1+4δ · 오차 0", steps: 4, grouped: true, note: "작은 항 넷을 모은 4δ는 두 칸을 이동합니다. 각각 작아도 합은 읽어야 할 차이가 될 수 있습니다." },
+  { label: "두 번 매번 저장", summary: "최종 1 · 오차 −2δ", steps: 2, grouped: false, note: "빈 점 1+δ는 두 자리의 가운데라 1로 돌아온다. 다음 덧셈도 저장된 1에서 출발하므로 앞에서 잃은 δ는 돌아오지 않고 −2δ가 끝까지 남는다." },
+  { label: "두 항을 먼저 모으기", summary: "최종 1+2δ · 오차 0", steps: 2, grouped: true, note: "δ+δ=2δ를 먼저 만들면 1+δ라는 중간 합을 거치지 않는다. 1+2δ는 자리와 정확히 겹쳐 그대로 남는다." },
+  { label: "네 번 매번 저장", summary: "최종 1 · 오차 −4δ", steps: 4, grouped: false, note: "네 번 더해도 매번 같은 1에서 다시 출발한다. 점선인 정확한 합만 위로 올라가고 차이는 −4δ로 벌어진다." },
+  { label: "네 항을 먼저 모으기", summary: "최종 1+4δ · 오차 0", steps: 4, grouped: true, note: "작은 항 넷을 모은 4δ는 두 칸을 옮겨 간다. 하나하나는 작아도 합은 읽어야 할 차이가 될 수 있다." },
 ] as const;
 
 export default function AccumulationPathViz() {
   return (
     <SceneShell
       eyebrow="덧셈의 경로"
-      title="저장한 값에서 다시 출발하면 잃은 양이 쌓입니다"
-      description="가로 선이 저장 자리, 빈 점이 저장 직전 값, 채운 점이 저장값, 점선이 정확한 합입니다."
-      note="δ=1/2048과 입력 1, δ는 본문의 가정 사례입니다."
+      title="저장한 값에서 다시 출발하면 잃은 양이 쌓인다"
+      description="가로 선이 저장 자리, 빈 점이 저장 직전 값, 채운 점이 저장값, 점선이 정확한 합이다."
+      note="δ=1/2048과 입력 1, δ는 본문의 가정 사례다."
       ariaLabel="작은 항을 매번 저장할 때와 먼저 모을 때의 값 경로"
       scenes={SCENES}
       render={(active) => {

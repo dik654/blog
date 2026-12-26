@@ -3,32 +3,32 @@ import { Link } from "react-router-dom";
 const STAGES = [
   {
     label: "재현 범위",
-    detail: "Distillation·pure RL·multi-stage 중 어떤 주장을 재현할지 고릅니다.",
+    detail: "Distillation·pure RL·multi-stage 가운데 어떤 주장을 재현할지 고른다.",
     href: "#overview",
   },
   {
     label: "SFT 경계",
-    detail: "고정된 teacher trace에서 실제로 loss를 받는 token을 정합니다.",
+    detail: "고정한 teacher trace에서 실제로 loss를 받는 token을 정한다.",
     href: "#sft-process",
   },
   {
     label: "온라인 갱신",
-    detail: "현재 policy가 rollout을 만들고 상대 reward로 다음 policy를 갱신합니다.",
+    detail: "현재 policy가 rollout을 만들고, 상대 reward로 다음 policy를 갱신한다.",
     href: "#grpo-process",
   },
   {
     label: "검증기",
-    detail: "정답·형식·code test가 보는 것과 놓치는 것을 구분합니다.",
+    detail: "정답·형식·code test가 보는 것과 놓치는 것을 구분한다.",
     href: "#reward-system",
   },
   {
     label: "데이터 계보",
-    detail: "생성·파싱·검증·탈락 사유를 다시 계산할 수 있게 남깁니다.",
+    detail: "생성·파싱·검증·탈락 사유를 다시 계산할 수 있게 남긴다.",
     href: "#data-pipeline",
   },
   {
     label: "평가 계약",
-    detail: "Prompt·sampling·scoring 조건과 불확실성을 score에 붙입니다.",
+    detail: "Prompt·sampling·scoring 조건과 불확실성을 score에 붙인다.",
     href: "#evaluation",
   },
 ] as const;
@@ -59,7 +59,7 @@ export function OpenR1ReproductionLocator() {
             프로젝트 해설
           </span>
           <p className="mt-3 break-keep text-base font-bold leading-7">
-            공개 checkpoint가 아니라 학습 recipe를 재현하려면 어떤 상태와 증거를 끝까지 보존해야 합니까?
+            공개 checkpoint가 아니라 학습 recipe를 재현하려면 어떤 상태와 증거를 끝까지 남겨야 할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -112,7 +112,7 @@ export function OpenR1ReproductionMapReturn() {
         부모 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        재현 단위는 model weight 하나가 아닙니다. 출발 checkpoint, token supervision, 현재 policy의 rollout, verifier version, 데이터 계보, sampling 평가 계약을 같은 receipt로 묶어야 어느 단계가 결과를 만들었는지 다시 확인할 수 있습니다.
+        재현의 단위는 model weight 하나가 아니다. 출발 checkpoint, token supervision, 현재 policy의 rollout, verifier version, 데이터 계보, sampling 평가 계약을 receipt 하나로 묶어 두어야 어느 단계가 결과를 만들었는지 다시 확인할 수 있다.
       </p>
       <Link
         to="/cs/ai/llm-monitoring-observability-and-drift"

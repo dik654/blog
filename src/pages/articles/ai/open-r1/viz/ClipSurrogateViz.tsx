@@ -17,28 +17,28 @@ const SCENES = [
     adv: 1,
     rho: 1.4,
     summary: "Â=+1, ρ=1.4 → ℓ=1.2",
-    note: "좋은 completion의 token 확률을 이미 1.4배로 올렸습니다. 1+ε에서 잘린 1.2가 더 작아 쓰이므로, 더 올려도 이득이 늘지 않습니다.",
+    note: "좋은 completion의 token 확률을 이미 1.4배로 올렸다. 1+ε에서 잘린 1.2가 더 작아 그 값을 쓰므로, 더 올려도 이득이 늘지 않는다.",
   },
   {
     label: "Â>0 · 확률이 내려감",
     adv: 1,
     rho: 0.6,
     summary: "Â=+1, ρ=0.6 → ℓ=0.6",
-    note: "확률이 0.6배로 내려갔습니다. 원래 항 0.6이 잘린 0.8보다 작아 그대로 쓰입니다. Â>0이면 위쪽 끝에서만 잘립니다.",
+    note: "확률이 0.6배로 내려갔다. 원래 항 0.6이 잘린 0.8보다 작아 그대로 쓴다. Â>0이면 위쪽 끝에서만 잘린다.",
   },
   {
     label: "Â<0 · 확률을 내림",
     adv: -1,
     rho: 0.6,
     summary: "Â=−1, ρ=0.6 → ℓ=−0.8",
-    note: "나쁜 completion의 token 확률을 이미 0.6배로 내렸습니다. 1−ε에서 잘린 −0.8이 더 작아 쓰이므로, 더 내려도 이득이 늘지 않습니다.",
+    note: "나쁜 completion의 token 확률을 이미 0.6배로 내렸다. 1−ε에서 잘린 −0.8이 더 작아 그 값을 쓰므로, 더 내려도 이득이 늘지 않는다.",
   },
   {
     label: "Â<0 · 확률이 올라감",
     adv: -1,
     rho: 1.4,
     summary: "Â=−1, ρ=1.4 → ℓ=−1.4",
-    note: "확률이 1.4배로 올라갔습니다. 원래 항 −1.4가 잘린 −1.2보다 작아 그대로 쓰입니다. min은 늘 보수적인 쪽을 고릅니다.",
+    note: "확률이 1.4배로 올라갔다. 원래 항 −1.4가 잘린 −1.2보다 작아 그대로 쓴다. min은 늘 보수적인 쪽을 고른다.",
   },
 ] as const;
 
@@ -64,8 +64,8 @@ export default function ClipSurrogateViz() {
   return (
     <SceneShell
       eyebrow="Clipped surrogate"
-      title="확률을 이미 많이 움직인 token은 더 밀어도 이득이 없습니다"
-      description="ρ는 새 policy 확률 ÷ rollout을 만든 old policy 확률, Â는 completion이 group 평균보다 나은 정도입니다. 실선이 실제로 쓰는 ℓ=min(원래 항, 잘린 항), 점선이 원래 항 ρÂ입니다. ε=0.2와 Â=±1은 가정입니다."
+      title="확률을 이미 많이 움직인 token은 더 밀어도 이득이 없다"
+      description="ρ는 새 policy의 확률을 rollout을 만든 old policy의 확률로 나눈 값이고, Â는 completion이 group 평균보다 나은 정도다. 실선이 실제로 쓰는 ℓ=min(원래 항, 잘린 항)이고 점선이 원래 항 ρÂ다. ε=0.2와 Â=±1은 가정이다."
       ariaLabel="advantage 부호와 policy ratio에 따라 clipped surrogate가 원래 항과 잘린 항 중 무엇을 쓰는지 보여 주는 그래프"
       scenes={SCENES}
       render={(active) => {

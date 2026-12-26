@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 5부 16장 ‘전문가 여럿’ 흐름. 부 층 16장 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로는 "1권 이론 › 넓히기 › 전문가 여럿"이다.
@@ -62,5 +63,5 @@ export const MIXTURE_OF_EXPERTS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "고른 둘의 출력을 가중합으로 돌려주면 한 토큰의 계산은 끝난다. 그 값을 모든 전문가를 저장하는 총 parameter와 고른 전문가만 지나는 활성 parameter로 나누어 세면 메모리와 계산이 같은 수가 아님을 읽을 수 있다.",
       mentions: ["비용 장부", "가중합"],
     },
-  ],
+  ].map(withBranches("mixture-of-experts")),
 };

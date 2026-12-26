@@ -21,49 +21,49 @@ export default function NormalizingFlowsArticle() {
       <section id="overview" className="scroll-mt-20">
         <span id="bijection" className="scroll-mt-20" />
         <h2 className="mb-6 text-2xl font-bold">
-          Normalizing flow는 쉬운 분포를 가역적으로 휘어 data 분포를 만듭니다
+          Normalizing flow: 쉬운 분포를 되돌릴 수 있게 휘어 data 분포를 만든다
         </h2>
         <FlowChangeViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <strong>Normalizing flow</strong>는 density와 sampling이 쉬운 base
-            variable z를 differentiable bijection f로 x에 옮깁니다. 같은 함수를
-            역으로도 계산하므로 sample·latent inference·exact likelihood를 모두
-            연결합니다.
+            variable z를 differentiable
+            bijection f로 x에 옮긴다. 같은 함수를 역으로도 계산할 수 있어서
+            sample·latent inference·exact likelihood가 하나로 이어진다.
           </p>
         </div>
-        <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보세요.</p>
-        <ol className="list-decimal space-y-2 pl-6"><li>x=2z로 길이가 두 배가 되면 같은 확률 질량의 밀도는 절반이 될까요?</li><li>정확한 단일 역함수를 쓰려면 z와 x가 일대일로 대응해야 할까요?</li><li>여러 z를 하나의 x로 합치는 함수에도 같은 change-of-variables 식을 그대로 쓸 수 있을까요?</li></ol>
-        <p>답은 <strong>예, 예, 아니요</strong>입니다. 가역 변환이 늘인 부피만큼 밀도를 보정해야 표본 생성과 정확한 likelihood가 같은 함수로 연결됩니다.</p>
+        <p className="font-semibold">그림을 보기 전에 세 가지를 예측해 보자.</p>
+        <ol className="list-decimal space-y-2 pl-6"><li>x=2z로 길이가 두 배가 되면 같은 확률 질량의 밀도는 절반이 될까?</li><li>정확한 단일 역함수를 쓰려면 z와 x가 일대일로 대응해야 할까?</li><li>여러 z를 하나의 x로 합치는 함수에도 같은 change-of-variables 식을 그대로 쓸 수 있을까?</li></ol>
+        <p>답은 <strong>예, 예, 아니요</strong>다. 가역 변환이 부피를 늘린 만큼 밀도를 보정해 주어야 표본 생성과 정확한 likelihood가 같은 함수로 이어지기 때문이다.</p>
         <TermBreakdown
           title="좌표를 옮길 때 필요한 네 물체"
           items={[
             {
               term: "Base z",
-              description: "Density와 sampling이 쉬운 출발 좌표입니다.",
-              example: "Standard Gaussian입니다.",
-              boundary: "Data x와 같은 dimension을 사용합니다.",
+              description: "Density와 sampling이 쉬운 출발 좌표다.",
+              example: "Standard Gaussian이다.",
+              boundary: "Data x와 같은 dimension을 쓴다.",
             },
             {
               term: "Bijection f",
-              description: "각 z와 x를 일대일로 연결하는 가역 함수입니다.",
-              example: "x=f(z), z=f⁻¹(x)입니다.",
+              description: "각 z와 x를 일대일로 연결하는 가역 함수다.",
+              example: "x=f(z), z=f⁻¹(x)다.",
               boundary:
-                "Many-to-one transform에는 단일 inverse 공식을 쓸 수 없습니다.",
+                "Many-to-one transform에는 단일 inverse 공식을 쓸 수 없다.",
             },
             {
               term: "Jacobian",
               description:
-                "입력의 작은 길이·면적·부피가 얼마나 변하는지 나타냅니다.",
-              example: "x=2z는 길이를 두 배 늘립니다.",
+                "입력의 작은 길이·면적·부피가 얼마나 변하는지 나타낸다.",
+              example: "x=2z는 길이를 두 배 늘린다.",
               boundary:
-                "High dimension에서는 determinant 계산 구조가 중요합니다.",
+                "High dimension에서는 determinant 계산 구조가 중요하다.",
             },
             {
               term: "Density correction",
-              description: "늘어난 volume에 같은 mass를 나눠 담는 보정입니다.",
-              example: "길이가 두 배면 density는 절반입니다.",
-              boundary: "Probability mass와 density 값을 혼동하지 않습니다.",
+              description: "늘어난 volume에 같은 mass를 나눠 담는 보정이다.",
+              example: "길이가 두 배면 density는 절반이다.",
+              boundary: "Probability mass와 density 값을 혼동하지 않는다.",
             },
           ]}
         />
@@ -72,15 +72,14 @@ export default function NormalizingFlowsArticle() {
 
       <section id="change-of-variables" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Jacobian을 곱하는 이유는 probability mass를 보존하기 위해서입니다
+          Jacobian을 곱하는 이유는 probability mass를 지키기 위해서다
         </h2>
         <DensityStretchViz />
         <ExplainedFormula
-          question="x=2z처럼 공간이 늘어날 때 왜 inverse Jacobian을 density에 곱하나요?"
+          question="x=2z처럼 공간이 늘어날 때 왜 inverse Jacobian을 density에 곱할까?"
           idea={
             <p>
-              같은 probability mass가 두 배 넓은 x 구간에 퍼지면 단위 길이당 density는 절반이어야 합니다. inverse derivative가 바로 그 보정
-              비율입니다.
+              같은 probability mass가 두 배 넓은 x 구간에 퍼지면 단위 길이당 density는 절반이 되어야 한다. 그 보정 비율이 바로 inverse derivative다.
             </p>
           }
           formula={String.raw`\begin{aligned}z&=f^{-1}(x)\\r(x)&=\left|\det\frac{\partial z}{\partial x}\right|\\p_X(x)&=p_Z(z)r(x)\end{aligned}`}
@@ -112,25 +111,25 @@ export default function NormalizingFlowsArticle() {
             {
               symbol: "f",
               name: "Forward transform",
-              description: "Base z를 data x로 보내는 bijection입니다.",
+              description: "Base z를 data x로 보내는 bijection이다.",
             },
             {
               symbol: String.raw`f^{-1}`,
               name: "Inverse transform",
-              description: "Data x를 base 좌표로 되돌립니다.",
+              description: "Data x를 base 좌표로 되돌린다.",
             },
             {
               symbol: String.raw`\det(\partial z/\partial x)`,
               name: "Inverse Jacobian determinant",
-              description: "Local volume correction scalar입니다.",
+              description: "Local volume correction scalar다.",
             },
           ]}
           assumptions={[
-            "f는 differentiable bijection입니다.",
-            "x와 z의 dimension이 같습니다.",
-            "Inverse와 determinant를 실제로 계산할 수 있는 architecture입니다.",
+            "f는 differentiable bijection이다.",
+            "x와 z의 dimension이 같다.",
+            "Inverse와 determinant를 실제로 계산할 수 있는 architecture다.",
           ]}
-          interpretation="x=2z이면 z=x/2이고 |dz/dx|=1/2이므로 pX(x)=pZ(x/2)/2입니다. 두 배 넓어진 구간에 같은 mass가 퍼져 density가 절반이 됩니다."
+          interpretation="x=2z이면 z=x/2이고 |dz/dx|=1/2이므로 pX(x)=pZ(x/2)/2다. 같은 mass가 두 배 넓어진 구간에 퍼져서 density가 절반이 된다."
         />
         <CodeViewButton
           onClick={() =>
@@ -152,18 +151,18 @@ export default function NormalizingFlowsArticle() {
 
       <section id="failure-boundary" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">
-          Exact likelihood의 대가는 가역성 제약입니다
+          Exact likelihood의 대가, 가역성 제약
         </h2>
         <FoldingBranchViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            x=z²는 z와 −z가 같은 x로 가므로 bijection이 아닙니다. 한 inverse
-            branch만 골라 determinant를 곱하면 다른 branch의 mass를 잃습니다.
+            x=z²는 z와 −z가 같은 x로 가므로 bijection이 아니다. inverse
+            branch 하나만 골라 determinant를 곱하면 다른 branch의 mass를 잃는다.
           </p>
           <p>
             실전 flow는 coupling layer처럼 Jacobian determinant와 inverse를 싸게
-            계산하는 구조를 사용합니다. 높은 likelihood가 perceptual quality와
-            같은 순위를 만든다는 보장은 없습니다.
+            계산할 수 있는 구조를 쓴다. likelihood가 높다고 perceptual quality의
+            순위까지 같다는 보장은 없다.
           </p>
         </div>
       </section>
@@ -179,7 +178,7 @@ export default function NormalizingFlowsArticle() {
           affine coupling. <strong>전제:</strong> differentiable bijection과
           같은 dimension. <strong>근거 범위:</strong> 논문의 density·sample
           실험. <strong>과장 금지:</strong> likelihood와 perceptual quality의
-          동일 순위를 뜻하지 않습니다.
+          동일 순위를 뜻하지 않는다.
         </CitationBlock>
       </section>
       <GenerativeFamilyMapReturn current="flow" />

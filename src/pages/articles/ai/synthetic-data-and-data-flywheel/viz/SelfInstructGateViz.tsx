@@ -13,10 +13,10 @@ const INSTANCES = 82439;
 const MAX = INSTANCES;
 
 const SCENES = [
-  { label: "네 단계가 한 바퀴", summary: "사람이 쓴 seed 175개", note: "instruction은 모델에게 시키는 지시문입니다. 사람이 쓴 seed task 175개에서 출발해 네 단계를 반복합니다.", stage: -1, sim: null },
-  { label: "기존과 덜 비슷하면 통과", summary: "0.42 < 0.7 → pool로", note: "기존 instruction과의 ROUGE-L 유사도가 0.7 미만이면 task pool에 다시 들어갑니다.", stage: 3, sim: 0.42 },
-  { label: "기존과 너무 비슷하면 탈락", summary: "0.85 ≥ 0.7 → 탈락", note: "0.7 미만이 아니므로 pool에 들어가지 못합니다. 이 입구 기준이 라운드마다 적용됩니다.", stage: 3, sim: 0.85 },
-  { label: "최종 규모", summary: "175 → 52,445개", note: `막대는 실제 비율입니다. instruction은 seed의 약 ${Math.round(INSTRUCTIONS / SEED)}배, 입력과 출력 한 쌍인 instance는 instruction당 평균 약 ${(INSTANCES / INSTRUCTIONS).toFixed(1)}개입니다.`, stage: -1, sim: null },
+  { label: "네 단계가 한 바퀴", summary: "사람이 쓴 seed 175개", note: "instruction은 모델에게 시키는 지시문이다. 사람이 쓴 seed task 175개에서 출발해 네 단계를 되풀이한다.", stage: -1, sim: null },
+  { label: "기존과 덜 비슷하면 통과", summary: "0.42 < 0.7 → pool로", note: "기존 instruction과의 ROUGE-L 유사도가 0.7 미만이면 task pool에 다시 들어간다.", stage: 3, sim: 0.42 },
+  { label: "기존과 너무 비슷하면 탈락", summary: "0.85 ≥ 0.7 → 탈락", note: "0.7 미만이 아니므로 pool에 들어가지 못한다. 이 입구 기준은 라운드마다 적용된다.", stage: 3, sim: 0.85 },
+  { label: "최종 규모", summary: "175 → 52,445개", note: `막대는 실제 비율이다. instruction은 seed의 약 ${Math.round(INSTRUCTIONS / SEED)}배이고, 입력과 출력 한 쌍인 instance는 instruction당 평균 약 ${(INSTANCES / INSTRUCTIONS).toFixed(1)}개다.`, stage: -1, sim: null },
 ] as const;
 
 const AX0 = 20;
@@ -57,8 +57,8 @@ export default function SelfInstructGateViz() {
   return (
     <SceneShell
       eyebrow="Self-Instruct"
-      title="네 단계를 돌며 비슷한 instruction은 입구에서 돌려보냅니다"
-      description="ROUGE-L은 두 문장이 공유하는 가장 긴 공통 단어열로 잰 겹침 점수이며, 1에 가까울수록 비슷합니다."
+      title="비슷한 instruction은 입구에서 돌려보내는 네 단계"
+      description="ROUGE-L은 두 문장이 공유하는 가장 긴 공통 단어열로 잰 겹침 점수이며, 1에 가까울수록 비슷하다."
       ariaLabel="Self-Instruct의 네 단계 반복과 유사도 0.7 입구 기준, 최종 규모"
       scenes={SCENES}
       render={(index) => {
@@ -75,7 +75,7 @@ export default function SelfInstructGateViz() {
                 );
               })}
             </div>
-            <p className="mt-2 text-center text-xs text-muted-foreground">4번이 끝나면 1번으로 돌아갑니다</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">4번이 끝나면 1번으로 돌아간다</p>
             <div className="mt-2 min-h-[5rem] sm:mt-4">
               {scene.sim !== null && <SimilarityLine sim={scene.sim} />}
               {index === 0 && (

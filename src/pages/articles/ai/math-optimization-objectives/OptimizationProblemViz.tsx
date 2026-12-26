@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["점수", "허용 범위", "선택", "위치와 값"] as const;
 const EXPLANATIONS = [
-  "제곱한 차이가 0인 x=3에서 점수 2를 얻습니다. 아직 허용 범위를 적용하지 않았습니다.",
-  "가로축의 굵은 구간은 0≤x≤2입니다. x=3은 점수가 낮아도 범위 밖입니다.",
-  "허용 구간 안에서 가장 낮은 점은 x=2, 점수 3입니다. 빈 점은 사용할 수 없습니다.",
-  "고른 위치 2와 그 위치의 점수 3을 따로 기록합니다. 가로축과 세로축은 다른 값을 나타냅니다.",
+  "제곱한 차이가 0인 x=3에서 점수 2를 얻는다. 아직 허용 범위는 적용하지 않았다.",
+  "가로축의 굵은 구간이 0≤x≤2다. x=3은 점수가 낮아도 범위 밖이다.",
+  "허용 구간 안에서 가장 낮은 점은 x=2, 점수 3이다. 빈 점은 쓸 수 없다.",
+  "고른 위치 2와 그 위치의 점수 3을 따로 기록한다. 가로축과 세로축은 서로 다른 값을 나타낸다.",
 ] as const;
 const xPixel = (x: number) => 34 + 60 * x;
 const yPixel = (y: number) => 216 - 15 * y;
@@ -20,8 +20,8 @@ export default function OptimizationProblemViz() {
   const scenes = useAnimatedScenes(SCENES.length);
   const active = scenes.active;
   return <VizFrame eyebrow="같은 함수의 두 답" title="허용 구간 안에서 점수가 가장 낮은 점을 고른다"
-    description="곡선은 실제 f(x)=(x−3)²+2입니다. 가로축의 선택과 세로축의 점수를 구별합니다."
-    note="검은 빈 점 (3,2)은 제약 없는 답이고 강조 점 (2,3)은 [0,2] 안의 답입니다. 서로 다른 축의 단위와 화면 축척은 다릅니다.">
+    description="곡선은 실제 f(x)=(x−3)²+2다. 가로축의 선택과 세로축의 점수를 구별해서 읽는다."
+    note="검은 빈 점 (3,2)은 제약 없는 답이고 강조 점 (2,3)은 [0,2] 안의 답이다. 두 축은 단위와 화면 축척이 서로 다르다.">
     <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="허용 범위에 따른 최소점과 최솟값" onKeyDown={scenes.onKeyDown}
       className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <svg viewBox="0 0 300 248" className="mx-auto h-auto w-full max-w-[340px]" aria-label="실제 제곱 점수 곡선과 구간 [0,2]">

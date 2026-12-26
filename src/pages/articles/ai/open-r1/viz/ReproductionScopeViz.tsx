@@ -10,8 +10,8 @@ export default function ReproductionScopeViz() {
   return (
     <VizFrame
       eyebrow="Reproduction contract"
-      title="Open-R1에는 서로 다른 세 재현 경로가 있습니다"
-      description="같은 Open-R1 저장소를 써도 출발 checkpoint와 학습 신호가 다르면 재현 대상도 달라집니다."
+      title="Open-R1에는 서로 다른 재현 경로가 셋 있다"
+      description="같은 Open-R1 저장소를 써도 출발 checkpoint와 학습 신호가 다르면 재현 대상도 달라진다."
     >
       <div className="grid gap-5 md:grid-cols-3">
         {tracks.map(([title, path, target], index) => (

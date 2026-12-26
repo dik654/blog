@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 // 1부 그림의 ‘단어 벡터’ 칸을 펼친다. 두 글의 예시 표는 서로 독립적이다.
 // 위쪽은 word2vec #case의 입력 표, 아래쪽은 distributional-semantics #overview의 관측 횟수다.
@@ -16,7 +17,7 @@ export const WORD_VECTORS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-word-vectors",
   tag: "2장 단어 벡터",
   question: "고양이를 숫자 세 개로 나타낼 때 그 수는 어디서 올까?",
-  scenes: [
+  scenes: ([
     {
       label: "두 예시",
       title: "표에서 값을 읽을 수도, 이웃을 직접 셀 수도 있다",
@@ -60,5 +61,5 @@ export const WORD_VECTORS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "분포 의미론 예시에서는 고양이와 함께 나온 횟수를 반려·먹이·공전 순서로 적는다. 반려는 네 번, 먹이는 세 번 나왔다. 공전은 한 번도 나오지 않아 마지막에 0을 쓴다.",
       mentions: ["분포 의미론", "고양이", "함께 나온 횟수", "반려·먹이·공전", "빈도 벡터", "[4, 3, 0]"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("word-vectors")),
 };

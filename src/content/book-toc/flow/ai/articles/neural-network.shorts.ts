@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 784→128→10의 100,480+1,290=101,770, nn.Flatten·Linear·ReLU·CrossEntropyLoss.
  * 질문 하나: 층을 쌓으면 왜 직선의 한계를 넘을까?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "신경망"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "신경망"], origin: { x: 66, y: 138 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

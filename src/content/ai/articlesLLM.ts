@@ -83,7 +83,7 @@ export const llmBaseArticles: Article[] = [
   },
   {
     slug: "kto",
-    title: "KTO: 짝 없는 binary feedback으로 preference 학습",
+    title: "KTO: 짝 없는 binary feedback으로 preference를 학습한다",
     subcategory: "ai-llm-theory",
     sections: [
       { id: "overview", title: "Binary label에서 utility까지" },
@@ -236,7 +236,7 @@ export const llmBaseArticles: Article[] = [
       { id: "asym", title: "6. 입력을 읽을 때와 답을 쓸 때 켜지는 양이 다르다" },
       { id: "scores", title: "7. 점수는 어느 숫자를 따라가고, 비용은 어디로 돌아올까" },
       { id: "sources", title: "8. 직접 열어 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "9. 숫자를 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "9. 숫자를 바꾸면 어떤 결과가 나올까" },
     ],
     component: () => import("@/pages/articles/ai/total-vs-active-parameters"),
   },
@@ -289,7 +289,7 @@ export const llmBaseArticles: Article[] = [
       { id: "horizon", title: "7. 문항 점수 대신 과제의 길이로 재면" },
       { id: "budget", title: "8. 그래서 내년 비용은 얼마로 잡나" },
       { id: "sources", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 어떤 결과가 나올까" },
     ],
     component: () => import("@/pages/articles/ai/capability-price-and-benchmark-saturation"),
   },
@@ -304,7 +304,7 @@ export const llmBaseArticles: Article[] = [
       { id: "count", title: "4. 몇 바퀴 돌지는 누가 정하나" },
       { id: "hrm", title: "5. 뇌를 닮은 계층이라는 설명은 어디까지 맞았나" },
       { id: "sources", title: "6. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "7. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "7. 조건을 바꾸면 어떤 결과가 나올까" },
     ],
     component: () => import("@/pages/articles/ai/looped-depth-and-recursive-models"),
   },
@@ -627,7 +627,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "multi-head-latent-attention-mechanics",
-    title: "MLA 는 latent 로 압축한 KV 를 흡수한 weight 로 곧장 소비합니다",
+    title: "MLA 는 latent 로 압축한 KV 를 흡수한 weight 로 곧장 소비한다",
     subcategory: "ai-llm-theory",
     sections: [
       {
@@ -652,7 +652,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "fast-weight-memory-and-chunkwise-recurrence",
-    title: "Fast weight memory 는 delta rule 로 쓰고 chunkwise scan 으로 병렬화합니다",
+    title: "Fast weight memory 는 delta rule 로 쓰고 chunkwise scan 으로 병렬화한다",
     subcategory: "ai-llm-theory",
     sections: [
   {
@@ -730,7 +730,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "differential-attention",
-    title: "Differential attention: 두 attention map 의 차로 noise 를 지웁니다",
+    title: "Differential attention: 두 attention map 의 차로 noise 를 지운다",
     subcategory: "ai-llm-theory",
     sections: [
       {
@@ -818,19 +818,19 @@ export const llmArticles: Article[] = [
       { id: "scoring", title: "3. 과거 8칸 중 2칸을 손으로 고르기" },
       { id: "indexer-small", title: "4. 점수기는 왜 작고 거칠어도 될까" },
       { id: "training", title: "5. 점수기를 어떻게 가르칠까: 본 어텐션을 따라 하게 한다" },
-      { id: "cost", title: "6. 읽는 양을 바이트로 세면 0.2%가 아니라 4배 남짓입니다" },
+      { id: "cost", title: "6. 읽는 양을 바이트로 세면 0.2%가 아니라 4배 남짓" },
       { id: "compress", title: "7. 먼저 묶고 나중에 고른다: 4칸을 1개로, 128칸을 1개로" },
       { id: "share", title: "8. 인덱서도 아낀다: 이웃한 층의 선택은 비슷하다" },
       { id: "claims", title: "9. 공급자가 내놓은 숫자는 어떤 조건에서 나왔나" },
       { id: "limits", title: "10. 어디서 깨지나" },
       { id: "sources", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과가 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/learned-sparse-attention"),
   },
   {
     slug: "moe-routing-and-load-balancing",
-    title: "Load balancing loss는 router의 하드 배정을 미분 가능한 확률과 곱해 쏠림을 벌점으로 바꿉니다",
+    title: "Load balancing loss는 쏠림을 어떻게 벌점으로 바꿀까",
     subcategory: "ai-llm-theory",
     sections: [
       { id: "problem", title: "Top-k router가 스스로 무너지는 되먹임" },
@@ -864,7 +864,7 @@ export const llmArticles: Article[] = [
       { id: "trajectory-mining", title: "Failure mining, hard-example mining, success/failure trajectory mining" },
       { id: "flywheel-loop", title: "Data flywheel, feedback data, data feedback loop" },
       {
-        id: "sources",
+        id: "paper-scope",
         title: "근거 문서",
         subsections: [
           { id: "paper-self-instruct", title: "Self-Instruct" },
@@ -958,7 +958,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "llm-dataset-engineering-and-cleaning",
-    title: "데이터셋 엔지니어링은 필터링·dedup·mixture로 학습 데이터 품질을 만듭니다",
+    title: "데이터셋 엔지니어링은 필터링·dedup·mixture로 학습 데이터 품질을 만든다",
     subcategory: "ai-llm-theory",
     sections: [
       { id: "problem", title: "LLM 데이터셋은 왜 원본 그대로 쓰지 못하는가" },
@@ -968,7 +968,7 @@ export const llmArticles: Article[] = [
       { id: "annotation", title: "Human/model annotation, weak supervision, pseudo-labeling" },
       { id: "mixture", title: "Data mixture, curriculum, diversity, coverage, balance" },
       {
-        id: "sources",
+        id: "paper-scope",
         title: "근거 논문",
         subsections: [
           { id: "paper-the-pile", title: "The Pile" },
@@ -989,7 +989,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "rl-foundations-for-llm-post-training",
-    title: "Policy Gradient는 Return의 Credit을 Action 확률 변화로 바꿉니다",
+    title: "Policy Gradient는 Return의 Credit을 Action 확률 변화로 바꾼다",
     subcategory: "ai-llm-theory",
     sections: [
       { id: "problem", title: "Return·on/off-policy·policy gradient·credit assignment 네 부품" },
@@ -1010,7 +1010,7 @@ export const llmArticles: Article[] = [
   },
   {
     slug: "reward-design-for-verifiable-rl",
-    title: "Reward는 검증 가능성과 밀도로 설계되며 잘못 설계하면 hacking을 부릅니다",
+    title: "Reward는 검증 가능성과 밀도로 설계되며 잘못 설계하면 hacking을 부른다",
     subcategory: "ai-llm-theory",
     sections: [
   {

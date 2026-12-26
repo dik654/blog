@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 30장 ‘로봇과 행동 모델’ 흐름. 부 층 `월드·행동` 칸(C1·R2)의 확대다: zoom.origin이 그 상자 가운데(222, 173)이고 경로는 "1권 이론 › 필요할 때 읽는 주제 › 로봇과 행동 모델"이다.
@@ -67,5 +68,5 @@ export const ROBOT_ACTION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "앞 글이 로봇이 소비할 행동의 단위와 좌표를 고정했다면, 이 글은 그 계약을 채우는 표현을 고른다. 한 축의 20cm 범위를 256개 bin으로 나누면 bin 하나가 약 0.78mm이고, 실수로 그대로 내면 정밀도는 높지만 토큰 예측 틀을 쓰지 못한다. 여러 step을 묶는 chunk와 분포에서 표본을 뽑는 head는 이 선택과 함께 쓸 수 있는 별도의 축이다.",
       mentions: ["행동 표현"],
     },
-  ],
+  ].map(withBranches("robot-action")),
 };

@@ -6,9 +6,9 @@ import { AMBER, BLUE, INK, MUTE, RED } from "../../shared/figure-colors";
  * 그림 척도는 1픽셀 = 3칸이고 물체 폭 w는 척도만 맞춘 예시다.
  */
 const SCENES = [
-  { label: "교체", summary: "e < g", note: "교체는 새 물체의 경계가 주변과 이어질 여유가 필요해 마스크를 물체보다 넓게 엽니다. 확장이 간격보다 작으면 이웃은 건드리지 않습니다." },
-  { label: "삭제에 e = 24", summary: "e − g = 16 침범", note: "삭제에 같은 확장을 쓰면 간격 g = 8을 넘은 e − g = 16픽셀(가정)만큼 마스크가 이웃 안으로 들어가 이웃까지 비워집니다." },
-  { label: "삭제 e = 0", summary: "w + 2e = w", note: "삭제의 확장 기본값은 0입니다. 마스크 폭이 물체 폭 w와 같아 이웃에 닿지 않고, 확장이 동작마다 반대 방향인 이유가 보입니다." },
+  { label: "교체", summary: "e < g", note: "교체는 새 물체의 경계가 주변과 이어질 여유가 필요해 마스크를 물체보다 넓게 연다. 확장이 간격보다 작으면 이웃을 건드리지 않는다." },
+  { label: "삭제에 e = 24", summary: "e − g = 16 침범", note: "삭제에 같은 확장을 쓰면 간격 g = 8을 넘은 e − g = 16픽셀(가정)만큼 마스크가 이웃 안으로 들어가 이웃까지 비운다." },
+  { label: "삭제 e = 0", summary: "w + 2e = w", note: "삭제의 확장 기본값은 0이다. 마스크 폭이 물체 폭 w와 같아 이웃에 닿지 않는다. 확장 방향이 동작마다 반대인 까닭이 여기서 보인다." },
 ] as const;
 
 const K = 3;
@@ -22,8 +22,8 @@ export default function MaskExpandViz() {
   return (
     <SceneFigure
       eyebrow="마스크 확장의 두 방향"
-      title="같은 확장 값이 교체에서는 여유이고 삭제에서는 침범입니다"
-      description="가운데가 물체, 양옆이 이웃입니다. 점선 상자가 마스크이며 가로 척도는 1픽셀 = 3칸입니다."
+      title="같은 확장 값이 교체에서는 여유가 되고 삭제에서는 침범이 된다"
+      description="가운데가 물체이고 양옆이 이웃이다. 점선 상자가 마스크이며 가로 척도는 1픽셀 = 3칸이다."
       ariaLabel="마스크 확장 e와 이웃 간격 g의 관계"
       scenes={SCENES}
       render={(a) => {

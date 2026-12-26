@@ -25,17 +25,17 @@ const SCENES = [
   {
     label: "W_yh hₜ → logit",
     summary: `logit 합 ${LOGIT_SUM.toFixed(1)}`,
-    note: "3×2 matrix의 각 행이 hₜ의 두 좌표와 곱해져 token 하나의 점수가 됩니다. 예를 들어 간다는 2×0.8 + (−1)×(−0.4) = 2.0입니다. 세 logit의 합은 3.0입니다. logit은 probability가 아니므로 합이 1일 필요가 없습니다.",
+    note: "3×2 matrix의 행 하나가 hₜ의 두 좌표와 곱해지면 token 하나의 점수가 된다. 간다는 2×0.8 + (−1)×(−0.4) = 2.0이다. 세 logit의 합은 3.0인데, logit은 probability가 아니라서 합이 1일 필요가 없다.",
   },
   {
     label: "exp로 양수화",
     summary: `exp 합 ${EXP_SUM.toFixed(2)}`,
-    note: "softmax는 먼저 각 logit에 exp를 취합니다. 결과는 모두 양수이고, logit 차이가 클수록 값의 차이가 더 벌어집니다.",
+    note: "softmax는 먼저 logit마다 exp를 취한다. 결과는 모두 양수이며, logit 차이가 클수록 값 차이는 더 벌어진다.",
   },
   {
     label: "합으로 나누기",
     summary: "probability 합 1",
-    note: `exp 값을 합 ${EXP_SUM.toFixed(2)}로 나누면 0.68, 0.21, 0.11이 되고 합이 1입니다. 이것이 현재 prefix 뒤 다음 token의 distribution pₜ입니다.`,
+    note: `exp 값을 합 ${EXP_SUM.toFixed(2)}로 나누면 0.68, 0.21, 0.11이 되어 합이 1이다. 이것이 현재 prefix 뒤에 올 다음 token의 distribution pₜ다.`,
   },
 ] as const;
 
@@ -43,8 +43,8 @@ export default function LogitSoftmaxViz() {
   return (
     <SceneShell
       eyebrow="H=2, vocabulary 3개"
-      title="hidden state 두 숫자가 logit 세 개를 거쳐 합 1의 probability가 됩니다"
-      description="hₜ=(0.8, −0.4), W_yh 값, bias 0, vocabulary {간다, 본다, EOS}는 모두 계산 경로를 보이기 위한 가정입니다. logit은 token별 정규화 전 점수입니다."
+      title="hidden state 두 숫자가 logit 세 개를 거쳐 합 1의 probability가 된다"
+      description="hₜ=(0.8, −0.4), W_yh 값, bias 0, vocabulary {간다, 본다, EOS}는 모두 계산 경로를 보이기 위한 가정이다. logit은 token마다의 정규화 전 점수다."
       ariaLabel="hidden state를 output projection과 softmax로 다음 token probability로 바꾸는 세 단계"
       scenes={SCENES}
       render={(active) => (

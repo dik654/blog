@@ -15,10 +15,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "d=2에서 무작위 점 5개의 최근접·최원접 거리는 1.2와 8.7로, 비율이 7.3배나 됩니다.",
-  "같은 방식으로 d=1,000이면 최근접·최원접 거리가 31.1과 33.4로 좁아져 비율이 1.07배까지 줄어듭니다.",
-  "JL lemma는 n=1,000,000개 점을 k≈17,763차원에 사영해도 모든 거리가 (1±0.1)배 안에 남는다고 보장합니다.",
-  "ImageNet은 150,528 ambient 차원이지만 intrinsic dimension은 26~43입니다. 32차원 bottleneck은 그 폭 바로 위에서 정보를 지킵니다.",
+  "d=2에서 무작위 점 5개의 최근접·최원접 거리는 1.2와 8.7로, 비율이 7.3배나 된다.",
+  "같은 방식으로 d=1,000이면 최근접·최원접 거리가 31.1과 33.4로 좁아져 비율이 1.07배까지 준다.",
+  "JL lemma는 n=1,000,000개 점을 k≈17,763차원에 사영해도 모든 거리가 (1±0.1)배 안에 남는다고 보장한다.",
+  "ImageNet은 ambient 차원이 150,528이지만 intrinsic dimension은 26~43이다. 32차원 bottleneck은 그 폭 바로 위에서 정보를 지킨다.",
 ] as const;
 
 type Bar = { label: string; value: number; max: number };
@@ -51,8 +51,8 @@ export default function MathHighDimensionalGeometryViz() {
     <VizFrame
       eyebrow="고차원 기하 · JL lemma · intrinsic dimension"
       title="차원이 늘수록 거리는 무너지지만, 낮은 intrinsic dimension이 그 틈을 메운다"
-      description="같은 막대 비교를 네 장면에 재사용해 거리 집중 → JL 사영 → latent bottleneck으로 이어지는 흐름을 보여 줍니다."
-      note="실제 분포는 데이터마다 다르며, 이 수치는 균등분포 무작위 점과 Dasgupta–Gupta 하한·Pope et al. 2021 추정치를 단순화한 예시입니다."
+      description="같은 막대 비교를 네 장면에 다시 써서 거리 집중 → JL 사영 → latent bottleneck으로 이어지는 흐름을 보인다."
+      note="실제 분포는 데이터마다 다르며, 이 수치는 균등분포의 무작위 점과 Dasgupta–Gupta 하한, Pope et al. 2021 추정치를 단순하게 만든 예시다."
     >
       <div
         id={scenes.playbackId}

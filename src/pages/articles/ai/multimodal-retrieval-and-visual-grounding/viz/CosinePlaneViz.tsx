@@ -17,9 +17,9 @@ const VECTORS = [
 ] as const;
 
 const SCENES = [
-  { label: "길이 1인 네 벡터", summary: "q · A · B · C 모두 원 위", note: "네 벡터의 길이를 모두 1로 맞췄으므로 끝점이 같은 원 위에 있습니다. 이제 남은 차이는 방향뿐이고, cosine similarity는 두 벡터 사이 각도의 cos 값으로 그 방향 차이를 잽니다." },
-  { label: "q 방향 그림자", summary: "A 0.8 · B 0 · C −0.6", note: "q=(1,0)이므로 내적 q·A는 A의 첫 좌표 0.8입니다. 그림에서는 각 끝점을 q 축으로 수직으로 떨어뜨린 그림자의 위치와 같습니다. B는 q와 직각이라 0, C는 반대쪽으로 넘어가 −0.6입니다." },
-  { label: "q 쪽으로 가장 먼 A", summary: "top-1 = A (0.8)", note: "그림자가 q 쪽으로 가장 멀리 나온 A가 세 후보 중 query와 방향이 가장 가깝습니다. Retrieval은 A를 고르지만, 이것은 A라는 이미지 한 장을 고른 것이지 A 안에서 컵이 어디 있는지 알려 주지 않습니다." },
+  { label: "길이 1인 네 벡터", summary: "q · A · B · C 모두 원 위", note: "네 벡터의 길이를 모두 1로 맞췄으니 끝점은 같은 원 위에 놓인다. 남은 차이는 방향뿐이며, cosine similarity는 두 벡터 사이 각도의 cos 값으로 그 차이를 잰다." },
+  { label: "q 방향 그림자", summary: "A 0.8 · B 0 · C −0.6", note: "q=(1,0)이므로 내적 q·A는 A의 첫 좌표 0.8이다. 그림에서는 각 끝점을 q 축으로 수직으로 떨어뜨린 그림자의 위치와 같은데, B는 q와 직각이라 0이고 C는 반대쪽으로 넘어가 −0.6이 된다." },
+  { label: "q 쪽으로 가장 먼 A", summary: "top-1 = A (0.8)", note: "그림자가 q 쪽으로 가장 멀리 나온 A가 세 후보 중 query와 방향이 가장 가깝다. Retrieval은 A를 고르지만, 이것은 A라는 이미지 한 장을 고른 것일 뿐 A 안에서 컵이 어디 있는지는 알려 주지 않는다." },
 ] as const;
 
 const W = 360;
@@ -34,9 +34,9 @@ export default function CosinePlaneViz() {
   return (
     <SceneShell
       eyebrow="Cosine similarity를 그림으로"
-      title="길이가 같으면 남는 차이는 방향이고, 점수는 q 쪽 그림자입니다"
-      description="본문의 2차원 교육용 벡터를 그대로 그렸습니다. 파란 화살표가 ‘빨간 컵’ query q, 회색 화살표가 후보 이미지 A·B·C의 embedding입니다."
-      note="실제 retrieval embedding은 보통 수백 차원 이상이라 이렇게 평면에 그릴 수 없습니다. 2차원은 계산을 눈으로 확인하기 위한 가정입니다."
+      title="길이가 같으면 남는 차이는 방향이고, 점수는 q 쪽 그림자다"
+      description="본문의 2차원 교육용 벡터를 그대로 그렸다. 파란 화살표가 ‘빨간 컵’ query q, 회색 화살표가 후보 이미지 A·B·C의 embedding이다."
+      note="실제 retrieval embedding은 보통 수백 차원 이상이라 이렇게 평면에 그릴 수 없다. 2차원은 계산을 눈으로 확인하기 위한 가정이다."
       ariaLabel="길이 1인 query와 후보 벡터 세 개, 그리고 q 방향 그림자로 읽는 cosine similarity"
       scenes={SCENES}
       render={(active) => {

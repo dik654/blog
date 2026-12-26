@@ -11,8 +11,8 @@ export default function TextUnitStackViz() {
   return (
     <VizFrame
       eyebrow="Text coordinate systems"
-      title="같은 text도 계층마다 세는 원소가 다릅니다"
-      description="한 층의 offset을 다른 층에 그대로 쓰지 않고, 변환과 alignment를 명시적으로 보존합니다."
+      title="같은 text라도 층마다 세는 원소가 다르다"
+      description="한 층의 offset을 다른 층에 그대로 쓰지 않고, 변환과 alignment를 명시적으로 남긴다."
     >
       <div className="grid gap-3 sm:grid-cols-2">
         {units.map(([scope, unit, role], index) => (

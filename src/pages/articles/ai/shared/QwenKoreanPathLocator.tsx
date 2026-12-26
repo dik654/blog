@@ -100,8 +100,8 @@ function Locator({
 
       <Path current={current} />
       <p className="mt-3 break-keep text-[10px] leading-5 text-muted-foreground">
-        출력층 보정과 정책 재학습은 항상 차례대로 적용하는 단계가 아닙니다. 독립 후보로 비교할 수도 있고,
-        여기서 읽는 한국어 RL 논문처럼 보정된 모델 위에 학습을 추가할 수도 있습니다.
+        출력층 보정과 정책 재학습이 늘 차례대로 적용하는 단계인 것은 아니다. 독립 후보로 나란히 비교할 수도 있고,
+        여기서 읽는 한국어 RL 논문처럼 보정한 모델 위에 학습을 더할 수도 있다.
       </p>
     </aside>
   );
@@ -112,7 +112,7 @@ export function QwenKoreanPracticeLocator() {
     <Locator
       current="현상 진단"
       track="실무"
-      question="한국어 질문에서 다른 언어가 보였을 때, 정상 예외를 보존하면서 가장 작은 개입부터 어떻게 비교해야 합니까?"
+      question="한국어 질문에 다른 언어가 섞였을 때, 정상 예외를 지키면서 가장 작은 개입부터 어떻게 비교할까?"
       anchor="Tokenizer → lm_head → softmax"
       anchorHref="/cs/ai/transformer-architecture#output-head"
     />
@@ -124,7 +124,7 @@ export function SmoothieQwenLocator() {
     <Locator
       current="출력층 보정"
       track="논문 읽기"
-      question="Smoothie-Qwen은 token 위험도를 어떻게 lm_head 행의 배율로 바꾸며, 왜 생성 확률이 같은 비율로 줄지는 않습니까?"
+      question="Smoothie-Qwen은 token 위험도를 어떻게 lm_head 행의 배율로 바꿀까? 생성 확률은 왜 같은 비율로 줄지 않을까?"
       anchor="오류·정상 예외 분류"
       anchorHref="/cs/ai/qwen-korean-consistency#overview"
     />
@@ -136,7 +136,7 @@ export function QwenPosttrainingLocator() {
     <Locator
       current="정책 재학습"
       track="논문 읽기"
-      question="한국어 SFT와 oracle-guided Dr.GRPO는 각각 어떤 데이터를 만들고 어느 weight를 바꿉니까?"
+      question="한국어 SFT와 oracle-guided Dr.GRPO는 각각 어떤 데이터를 만들고 어느 weight를 바꿀까?"
       anchor="오류·정상 예외 분류"
       anchorHref="/cs/ai/qwen-korean-consistency#overview"
     />
@@ -148,8 +148,8 @@ export function QwenKoreanPracticeReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="Qwen 한국어 출력 선택 결과">
       <p className="text-[10px] font-bold text-primary">선택 결과</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        외국 문자가 보였다는 사실만으로 모델을 고치지 않습니다. 출력 구간과 사용자의 의도를 먼저 표시하고,
-        프롬프트·런타임 검사·출력층 보정·재학습을 같은 질문 묶음에서 비교한 뒤 정상 번역과 과제 품질까지 통과한 가장 작은 개입을 배포합니다.
+        외국 문자가 보였다는 것만으로는 모델을 고치지 않는다. 출력 구간과 사용자의 의도를 먼저 표시하고,
+        프롬프트·런타임 검사·출력층 보정·재학습을 같은 질문 묶음에서 비교한 다음, 정상 번역과 과제 품질까지 통과한 개입 가운데 가장 작은 것을 배포한다.
       </p>
       <Link to="/cs/ai/openclaw-assistant#overview" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
         다음 주제 · 모델을 실제 에이전트 실행 환경에 연결하기 →
@@ -163,7 +163,7 @@ export function QwenCandidateReturn({ kind }: { kind: "출력층 보정" | "정�
     <aside className="not-prose my-8 border-y border-border py-5" aria-label={`${kind} 결과를 Qwen 한국어 출력 판단에 되돌려 놓기`}>
       <p className="text-[10px] font-bold text-primary">상위 판단으로 돌아가기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        {kind}은 전체 해결책이 아니라 서로 다른 상태를 바꾸는 후보입니다. 같은 기준 모델·질문·생성 설정에서 원치 않은 전환, 정상 번역 보존, 정답 품질과 비용을 다시 비교해야 합니다.
+        {kind}은 전체 해결책이 아니고, 서로 다른 상태를 바꾸는 후보 가운데 하나다. 같은 기준 모델·질문·생성 설정에서 원치 않은 전환, 정상 번역 보존, 정답 품질과 비용을 다시 비교해야 한다.
       </p>
       <Link to="/cs/ai/qwen-korean-consistency#decision-matrix" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
         Qwen 한국어 출력 비교·배포 판단으로 돌아가기 →

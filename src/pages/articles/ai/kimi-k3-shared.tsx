@@ -5,11 +5,14 @@ export function LessonHeader({
   eyebrow,
   title,
   children,
+  figure,
 }: {
   number: string;
   eyebrow: string;
   title: string;
   children: ReactNode;
+  /** 절 머리 그림. 제목 바로 아래, 본문 문단 앞에 놓인다. */
+  figure?: ReactNode;
 }) {
   return (
     <header className="space-y-3">
@@ -17,6 +20,7 @@ export function LessonHeader({
         {number} · {eyebrow}
       </p>
       <h2 className="text-2xl font-black leading-tight sm:text-3xl">{title}</h2>
+      {figure ? <div className="min-w-0">{figure}</div> : null}
       <div className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
         {children}
       </div>

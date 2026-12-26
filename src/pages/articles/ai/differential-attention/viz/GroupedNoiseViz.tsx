@@ -13,22 +13,22 @@ const SCENES = [
   {
     label: "기본형: signal 하나에 noise 하나",
     summary: `signal ${PAIRS} · noise ${PAIRS}`,
-    note: "head마다 signal map과 noise map을 같은 수만큼 둡니다. 그러면 noise를 추정하는 데 signal만큼의 계산을 씁니다.",
+    note: "head마다 signal map과 noise map을 같은 수만큼 둔다. 그러면 noise를 추정하는 데 signal만큼의 계산을 쓴다.",
   },
   {
-    label: "grouped: noise를 group이 나눠 씁니다",
+    label: "grouped: noise를 group이 나눠 쓴다",
     summary: `signal ${GROUPS * SIG_PER_GROUP} · noise ${GROUPS}`,
-    note: "signal map을 더 많이 두고 noise map은 적게 두어 group 안에서 함께 씁니다. 개수와 비율은 그림을 위한 가정입니다.",
+    note: "signal map을 더 많이 두고 noise map은 적게 두어 group 안에서 함께 쓴다. 개수와 비율은 그림을 위한 가정이다.",
   },
   {
-    label: "첫 group에서 뺍니다",
+    label: "첫 group에서 뺀다",
     summary: `공유 noise 1 → signal ${SIG_PER_GROUP}`,
-    note: "첫 group의 signal map 셋이 모두 같은 noise map을 뺍니다. noise map 하나가 여러 signal map의 공통 성분 추정을 맡는 셈입니다.",
+    note: "첫 group의 signal map 셋이 모두 같은 noise map을 뺀다. noise map 하나가 여러 signal map의 공통 성분 추정을 맡는 셈이다.",
   },
   {
-    label: "group 단위로 반복합니다",
+    label: "group 단위로 반복한다",
     summary: `group ${GROUPS}개에서 같은 방식`,
-    note: "다음 group도 자기 공유 noise map으로 같은 뺄셈을 합니다. 이 변형은 differential attention의 signal·noise 축을 재사용하고 head 비율을 다시 설계한 것입니다.",
+    note: "다음 group도 자기 공유 noise map으로 같은 뺄셈을 한다. 이 변형은 differential attention의 signal·noise 축을 재사용하고 head 비율을 다시 설계한 것이다.",
   },
 ] as const;
 
@@ -75,9 +75,9 @@ export default function GroupedNoiseViz() {
   return (
     <SceneShell
       eyebrow="grouped differential attention"
-      title="noise map을 group이 공유하면 signal map을 더 많이 둘 수 있습니다"
-      description="위 칸 S는 signal map, 아래 칸 N은 noise map입니다. 화살표는 그 noise map을 signal map에서 빼는 방향입니다."
-      note="map 개수(기본형 4쌍, grouped 2 group × signal 3 · noise 1)는 비율을 보이려는 가정이며, 본문은 정확한 개수를 적지 않았습니다."
+      title="noise map을 group이 공유하면 signal map을 더 많이 둘 수 있다"
+      description="위 칸 S는 signal map, 아래 칸 N은 noise map이다. 화살표는 그 noise map을 signal map에서 빼는 방향이다."
+      note="map 개수(기본형 4쌍, grouped 2 group × signal 3 · noise 1)는 비율을 보이려는 가정이며, 본문은 정확한 개수를 적지 않았다."
       ariaLabel="head마다 signal과 noise를 하나씩 두는 기본형과 noise를 group이 공유하는 grouped 형태의 비교"
       scenes={SCENES}
       render={(active) => {

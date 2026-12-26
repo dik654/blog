@@ -31,10 +31,10 @@ const MODES: readonly Record<Part, number>[] = [
 const SCALE = 1.6;
 
 const SCENES = [
-  { label: "언어만 채점하면", summary: "B 1 > C 0", note: "언어 일관성만 보상하면 한국어로 쓴 오답 B가 1점, 정답이지만 trace 중간에 영어로 넘어간 C가 0점입니다. 오답이 정답보다 높은 점수를 받습니다." },
-  { label: "정답만 채점하면", summary: "A 1 = C 1", note: "정답 여부만 보상하면 A와 C가 같은 1점입니다. trace의 언어와 형식 차이가 reward에 나타나지 않으므로 그쪽이 흔들려도 policy가 구분할 신호가 없습니다." },
-  { label: "가중합", summary: "A 1.4 > C 1.2 > B 0.4", note: "정확도 ×1.0, 형식·언어 ×0.2를 더하면 A 1.0+0.2+0.2=1.4, C 1.0+0.2+0=1.2, B 0+0.2+0.2=0.4입니다. 형식과 언어가 완벽해도 오답 B는 정답 C를 넘지 못합니다." },
-  { label: "길이 초과", summary: "1.4 + 0.2×(음수)", note: "overlong 항은 bonus가 아니어서 threshold 전에는 더하는 값이 없고, 넘으면 음수가 되어 총점을 깎습니다. 깎는 크기는 이 글에 없어서 막대 길이로 그리지 않았습니다." },
+  { label: "언어만 채점하면", summary: "B 1 > C 0", note: "언어 일관성만 보상하면 한국어로 쓴 오답 B가 1점, 정답이지만 trace 중간에 영어로 넘어간 C가 0점이다. 오답이 정답보다 높은 점수를 받는 셈이다." },
+  { label: "정답만 채점하면", summary: "A 1 = C 1", note: "정답 여부만 보상하면 A와 C가 똑같이 1점이다. trace의 언어와 형식 차이가 reward에 나타나지 않으니, 그쪽이 흔들려도 policy가 구분할 신호가 없다." },
+  { label: "가중합", summary: "A 1.4 > C 1.2 > B 0.4", note: "정확도 ×1.0, 형식·언어 ×0.2를 더하면 A 1.0+0.2+0.2=1.4, C 1.0+0.2+0=1.2, B 0+0.2+0.2=0.4다. 형식과 언어가 완벽해도 오답 B는 정답 C를 넘지 못한다." },
+  { label: "길이 초과", summary: "1.4 + 0.2×(음수)", note: "overlong 항은 bonus가 아니어서 threshold 전에는 더하는 값이 없고, 넘으면 음수가 되어 총점을 깎는다. 깎는 크기는 글에 없어서 막대 길이로 그리지 않았다." },
 ] as const;
 
 function score(raw: Record<Part, number>, mode: Record<Part, number>) {
@@ -50,8 +50,8 @@ export default function RewardMixViz() {
     <PosttrainingSceneShell
       eyebrow="Composite reward"
       title="한 기준만 채점하면 어느 후보를 놓치는가"
-      description="같은 질문의 후보 세 개를 막대로 채점합니다. 가중치 1.0·0.2는 논문 snapshot이고, 후보와 각 항의 0/1 채점은 설명용입니다(가정)."
-      note="sub-reward가 0과 1로만 매겨진다는 것은 그림을 위한 단순화입니다(가정). overlong penalty의 threshold와 크기는 이 글에 나오지 않습니다."
+      description="같은 질문의 후보 세 개를 막대로 채점한다. 가중치 1.0·0.2는 논문 snapshot이고, 후보와 각 항의 0/1 채점은 설명용이다(가정)."
+      note="sub-reward를 0과 1로만 매긴 것은 그림을 위한 단순화다(가정). overlong penalty의 threshold와 크기는 글에 나오지 않는다."
       ariaLabel="언어만, 정답만, 가중합으로 채점할 때 후보 세 개의 reward 비교"
       scenes={SCENES}
       render={(active) => {

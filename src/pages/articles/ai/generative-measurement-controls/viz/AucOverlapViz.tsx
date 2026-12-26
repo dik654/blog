@@ -6,9 +6,9 @@ import { AMBER, BLUE, GREEN, INK, MUTE, RED } from "../../shared/figure-colors";
  * 분포의 위치와 폭은 모양 예시이며 실측이 아니다. 수치는 그리지 않는다.
  */
 const SCENES = [
-  { label: "분리", summary: "AUC가 1에 가까움", note: "어떤 스타일에서 동일인 쌍(초록)과 남남 쌍(파랑)의 점수가 둘로 갈라지면 그 스타일에서 심판이 작동합니다." },
-  { label: "겹침", summary: "AUC가 0.5에 가까움", note: "다른 스타일에서 두 분포가 포개지면 점수만으로는 같은 사람인지 가를 수 없어 이 스타일은 적용 범위 밖입니다." },
-  { label: "임계값", summary: "스타일마다 따로", note: "스타일 A의 남남 분포로 정한 선(빨강)을 스타일 B에 그대로 쓰면 B의 남남 쌍이 선을 넘는 면적이 커져 오탐률이 바뀝니다." },
+  { label: "분리", summary: "AUC가 1에 가까움", note: "어떤 스타일에서 동일인 쌍(초록)과 남남 쌍(파랑)의 점수가 둘로 갈라지면 그 스타일에서는 심판이 작동한다." },
+  { label: "겹침", summary: "AUC가 0.5에 가까움", note: "다른 스타일에서 두 분포가 포개지면 점수만으로는 같은 사람인지 가를 수 없으니, 이 스타일은 적용 범위 밖이다." },
+  { label: "임계값", summary: "스타일마다 따로", note: "스타일 A의 남남 분포로 정한 선(빨강)을 스타일 B에 그대로 쓰면, B의 남남 쌍이 선을 넘는 면적이 커져 오탐률이 바뀐다." },
 ] as const;
 
 const BASE = 140;
@@ -22,8 +22,8 @@ export default function AucOverlapViz() {
   return (
     <SceneFigure
       eyebrow="스타일별 적용 범위"
-      title="같은 인물 쌍과 다른 인물 쌍의 점수가 얼마나 겹치는지 봅니다"
-      description="가로는 얼굴 유사도 점수, 세로는 쌍의 많고 적음입니다. 분포의 위치와 폭은 모양을 보이려는 예시입니다."
+      title="같은 인물 쌍과 다른 인물 쌍의 점수가 얼마나 겹치는지 본다"
+      description="가로는 얼굴 유사도 점수이고 세로는 쌍의 많고 적음이다. 분포의 위치와 폭은 모양을 보이려는 예시다."
       ariaLabel="스타일별 동일인 쌍과 남남 쌍의 점수 분포 겹침"
       scenes={SCENES}
       render={(a) => (

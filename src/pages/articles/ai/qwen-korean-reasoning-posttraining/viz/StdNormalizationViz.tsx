@@ -23,9 +23,9 @@ const STATS = GROUPS.map((group) => {
 const SCALE = 1.4;
 
 const SCENES = [
-  { label: "넓게 퍼진 group", summary: "0.3 ÷ 0.245 ≈ 1.22", note: "1.0, 0.7, 0.4 group에서 가장 높은 후보는 평균보다 0.3 높습니다. 표준편차 σ(점수가 평균에서 퍼진 정도)는 약 0.245이므로 σ로 나누면 약 1.22가 됩니다." },
-  { label: "촘촘한 group", summary: "0.01 ÷ 0.0082 ≈ 1.22", note: "0.71, 0.70, 0.69처럼 차이가 작은 group에서는 가장 높은 후보가 평균보다 0.01 높을 뿐입니다. 그래도 σ가 약 0.0082로 작아서 나누면 똑같이 약 1.22로 커집니다." },
-  { label: "Dr.GRPO는 나누지 않음", summary: "0.3 vs 0.01 · 30배 차이 유지", note: "평균만 빼면 두 group의 신호가 0.3과 0.01로 30배 차이를 그대로 유지합니다. 작은 reward 차이가 자동으로 커지지 않는 대신, reward를 어떤 크기로 설계했는지가 학습 신호의 크기를 직접 정합니다." },
+  { label: "넓게 퍼진 group", summary: "0.3 ÷ 0.245 ≈ 1.22", note: "1.0, 0.7, 0.4 group에서 가장 높은 후보는 평균보다 0.3 높다. 표준편차 σ(점수가 평균에서 퍼진 정도)가 약 0.245라서 σ로 나누면 약 1.22가 된다." },
+  { label: "촘촘한 group", summary: "0.01 ÷ 0.0082 ≈ 1.22", note: "0.71, 0.70, 0.69처럼 차이가 작은 group에서는 가장 높은 후보가 평균보다 0.01 높을 뿐이다. 그래도 σ가 약 0.0082로 작아서 나누면 똑같이 약 1.22로 커진다." },
+  { label: "Dr.GRPO는 나누지 않음", summary: "0.3 vs 0.01 · 30배 차이 유지", note: "평균만 빼면 두 group의 신호는 0.3과 0.01로 30배 차이를 그대로 지킨다. 작은 reward 차이가 저절로 커지지 않는 대신, reward를 어떤 크기로 설계했는지가 학습 신호의 크기를 직접 정한다." },
 ] as const;
 
 function Bar({ label, value, lit, color }: { label: string; value: number; lit: boolean; color: string }) {
@@ -44,9 +44,9 @@ export default function StdNormalizationViz() {
   return (
     <PosttrainingSceneShell
       eyebrow="표준편차 정규화"
-      title="σ로 나누면 0.01 차이도 0.3 차이와 같은 크기가 됩니다"
-      description="두 group에서 가장 높은 후보의 신호를 비교합니다. 위 막대는 평균만 뺀 값, 아래 막대는 그 값을 group의 표준편차 σ로 다시 나눈 값입니다."
-      note="촘촘한 group의 점수는 설명용 가정이고, σ는 n으로 나누는 표준편차로 계산했습니다(가정). 이는 Dr.GRPO와 이 연구가 채택한 설계를 보이는 예이지, 정규화가 언제나 나쁘다는 뜻이 아닙니다."
+      title="σ로 나누면 0.01 차이도 0.3 차이만큼 커진다"
+      description="두 group에서 가장 높은 후보의 신호를 비교한다. 위 막대는 평균만 뺀 값, 아래 막대는 그 값을 group의 표준편차 σ로 다시 나눈 값이다."
+      note="촘촘한 group의 점수는 설명용 가정이고, σ는 n으로 나누는 표준편차로 계산했다(가정). Dr.GRPO와 이 연구가 채택한 설계를 보이는 예일 뿐, 정규화가 언제나 나쁘다는 뜻은 아니다."
       ariaLabel="평균만 뺀 advantage와 표준편차로 나눈 advantage를 두 group에서 비교"
       scenes={SCENES}
       render={(active) => (

@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode, ShortDiagram } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 // 2부 최적화 칸에서 출발한다. 처음 세 글은 같은 θ=3에서 따로 출발하므로
 // 앞 규칙의 결과를 다음 규칙의 입력으로 잇지 않는다. 8.4에서 Adam이 보관할 값을 센다.
@@ -68,5 +69,5 @@ export const OPTIMIZATION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "이번 Adam 구성은 매개변수 1,000개에 대해 가중치와 기울기, 정밀한 원본과 두 평균을 보관한다. 학습 메모리를 셀 때는 모델 상태 16,000B에 중간 출력과 작업 공간을 더한다.",
       mentions: ["Adam", "1,000개", "학습 메모리", "16,000B"],
     },
-  ],
+  ].map(withBranches("optimization")),
 };

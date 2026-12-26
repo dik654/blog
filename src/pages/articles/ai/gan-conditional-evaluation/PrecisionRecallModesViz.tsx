@@ -29,9 +29,9 @@ const ARTIFACT: readonly Point[] = [
 ];
 
 const SCENES = [
-  { label: "목표 영역 8곳", summary: "R의 mode 8개 · 생성 표본 없음", points: [] as readonly Point[], note: "파란 원 8개가 reference R이 놓인 영역입니다. 원마다 target 질량이 같다고 두고(가정) 생성 표본이 원을 얼마나 덮는지로 recall을 셉니다." },
-  { label: "소수 mode 복제", summary: "precision 8/8 · recall 2/8", points: COLLAPSE, note: "생성 표본 8개(가정)가 모두 원 안에 있어 precision은 8/8입니다. 그러나 덮인 원은 2개뿐이라 recall은 2/8입니다. 높은 precision과 낮은 recall이 함께 나오는, mode collapse와 호환되는 모양입니다." },
-  { label: "target 밖 artifact", summary: "precision 4/8 · recall 4/8", points: ARTIFACT, note: "같은 수 8개(가정)를 넓게 흩뜨렸지만 4개가 원 밖에 떨어졌습니다. 덮인 원은 4개라 recall 4/8, precision도 4/8입니다. 앞 장면과 실패 원인이 달라 고칠 축도 다릅니다." },
+  { label: "목표 영역 8곳", summary: "R의 mode 8개 · 생성 표본 없음", points: [] as readonly Point[], note: "파란 원 8개가 reference R이 놓인 영역이다. 원마다 target 질량이 같다고 두고(가정) 생성 표본이 원을 얼마나 덮는지로 recall을 센다." },
+  { label: "소수 mode 복제", summary: "precision 8/8 · recall 2/8", points: COLLAPSE, note: "생성 표본 8개(가정)가 모두 원 안에 있어 precision은 8/8이다. 그러나 덮인 원은 2개뿐이라 recall은 2/8이다. 높은 precision과 낮은 recall이 함께 나오는, mode collapse와 호환되는 모양이다." },
+  { label: "target 밖 artifact", summary: "precision 4/8 · recall 4/8", points: ARTIFACT, note: "같은 수 8개(가정)를 넓게 흩뜨렸지만 4개가 원 밖에 떨어졌다. 덮인 원은 4개라 recall 4/8, precision도 4/8이다. 앞 장면과 실패 원인이 달라 고칠 축도 다르다." },
 ] as const;
 
 function inside(point: Point) {
@@ -57,8 +57,8 @@ export default function PrecisionRecallModesViz() {
   return (
     <SceneShell
       eyebrow="Precision · recall"
-      title="생성 표본이 원 안에 있는지와 원을 몇 개 덮는지는 다른 질문입니다"
-      description="파란 원은 reference R의 feature 영역(mode), 주황 사각형은 생성 표본 G입니다. Precision은 사각형 중 원 안에 든 비율, recall은 원 중 사각형이 하나라도 닿은 비율입니다. 표본 수와 위치는 설명용 가정입니다."
+      title="생성 표본이 원 안에 있는지와 원을 몇 개 덮는지는 다른 질문이다"
+      description="파란 원은 reference R의 feature 영역(mode), 주황 사각형은 생성 표본 G다. Precision은 사각형 중 원 안에 든 비율, recall은 원 중 사각형이 하나라도 닿은 비율이다. 표본 수와 위치는 설명용 가정이다."
       ariaLabel="8개 target mode에서 생성 표본 배치에 따라 달라지는 precision과 recall"
       scenes={SCENES}
       render={(active) => {

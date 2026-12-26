@@ -11,9 +11,9 @@ export default function LangGraphDetailViz() {
   return (
     <VizFrame
       eyebrow="State graph anatomy"
-      title="State를 Node가 바꾸고 Edge가 다음 경로를 고르며 Checkpoint가 재개 지점을 남깁니다"
-      description="Graph 정의와 durable execution을 구분하면 상태 전이 오류와 storage·retry 문제를 따로 진단할 수 있습니다."
-      note="Checkpoint 이후 replay에서는 node가 다시 실행될 수 있습니다. 외부 API 호출과 결제 같은 side effect에는 idempotency key·effect receipt·중복 방지가 필요합니다."
+      title="Node가 State를 바꾸고 Edge가 경로를 고르며 Checkpoint가 재개점을 남긴다"
+      description="Graph 정의와 durable execution을 구분하면 상태 전이 오류와 storage·retry 문제를 따로 진단할 수 있다."
+      note="Checkpoint 이후 replay에서는 node가 다시 실행될 수 있다. 외부 API 호출과 결제 같은 side effect에는 idempotency key·effect receipt·중복 방지가 필요하다."
     >
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
         {pieces.map(([name, kind, role], index) => (

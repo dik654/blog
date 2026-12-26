@@ -57,7 +57,7 @@ const SCENES = [
   {
     label: "의도한 짝",
     summary: "원하는 답 11 · 22 · 33",
-    note: "둘 다 원소가 세 개라 같은 위치끼리 더해질 것처럼 보입니다. 축 크기 목록인 shape는 (3,1)과 (3,)로 다릅니다.",
+    note: "둘 다 원소가 세 개라 같은 위치끼리 더해질 것처럼 보인다. 그러나 축 크기 목록인 shape는 (3,1)과 (3,)로 다르다.",
     view: (
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Grid cols={1} label="a (3,1)">{A.map((v) => <Cell key={v}>{v}</Cell>)}</Grid>
@@ -69,7 +69,7 @@ const SCENES = [
   {
     label: "축 맞추기",
     summary: "(3,1) + (1,3) → (3,3)",
-    note: "오른쪽부터 맞추면 b는 비교상 (1,3)입니다. 두 축 모두 한쪽이 1이라 규칙을 통과하고, 1인 쪽이 상대 크기에 맞춰집니다.",
+    note: "오른쪽부터 맞추면 b는 비교상 (1,3)이다. 두 축 모두 한쪽이 1이라 규칙을 통과하고, 1인 쪽이 상대 크기에 맞춰진다.",
     view: (
       <div className="flex flex-col items-center gap-1">
         <ShapeRow name="a" axes={["3", "1"]} />
@@ -83,7 +83,7 @@ const SCENES = [
   {
     label: "늘려서 맞춘 모양",
     summary: "두 입력이 모두 3×3",
-    note: "a는 옆으로, b는 아래로 되풀이한 것처럼 짝을 짓습니다. 점선 칸은 짝짓기 표시이며 실제 복사를 뜻하지 않습니다.",
+    note: "a는 옆으로, b는 아래로 되풀이한 것처럼 짝을 짓는다. 점선 칸은 짝짓기 표시일 뿐 실제 복사를 뜻하지 않는다.",
     view: (
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Grid cols={3} label="a를 옆으로">
@@ -99,7 +99,7 @@ const SCENES = [
   {
     label: "아홉 값",
     summary: "3개가 아니라 9개",
-    note: "의도한 11, 22, 33은 대각선에 있을 뿐 여섯 조합이 더 생깁니다. 값은 FP16에도 정확히 들어가므로 정밀도를 올려도 아홉 개입니다.",
+    note: "의도한 11, 22, 33은 대각선에 있을 뿐이고 여섯 조합이 더 생긴다. 값은 FP16에도 정확히 들어가므로 정밀도를 올려도 아홉 개다.",
     view: (
       <div className="flex justify-center">
         <Grid cols={3} label="a + b 결과 (3,3)">
@@ -111,7 +111,7 @@ const SCENES = [
   {
     label: "다른 shape",
     summary: "4≠5 거부 · 768=768 허용",
-    note: "4와 5는 다르고 어느 쪽도 1이 아니라 합칠 수 없습니다. 끝 축이 같으면 합쳐지지만, 그 짝이 의도인지는 따로 확인합니다.",
+    note: "4와 5는 다르고 어느 쪽도 1이 아니라 합칠 수 없다. 끝 축이 같으면 합쳐지지만, 그 짝이 의도한 것인지는 따로 확인한다.",
     view: (
       <div className="flex flex-col items-center gap-3">
         <div className="flex flex-col gap-1">
@@ -135,9 +135,9 @@ export default function BroadcastCellsViz() {
   return (
     <VizFrame
       eyebrow="칸의 짝짓기"
-      title="세 칸과 세 칸을 더했는데 아홉 칸이 나옵니다"
-      description="a [1,2,3]은 세로, b [10,20,30]은 가로입니다. 칸 하나가 원소 하나입니다."
-      note="두 입력은 가정입니다. 축을 맞추는 규칙은 NumPy의 broadcasting입니다."
+      title="세 칸과 세 칸을 더했는데 아홉 칸이 나온다"
+      description="a [1,2,3]은 세로, b [10,20,30]은 가로다. 칸 하나가 원소 하나다."
+      note="두 입력은 가정이다. 축을 맞추는 규칙은 NumPy의 broadcasting이다."
     >
       <div
         id={scenes.playbackId}

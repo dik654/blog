@@ -40,20 +40,20 @@ function Shift({ top, amount }: { top: readonly string[]; amount: string }) {
 }
 
 const SCENES = [
-  { label: "그대로 exp", summary: "exp(1000) 범위 초과", note: "exp(1000)은 FP32와 binary64 범위를 모두 넘습니다. 무한대를 돌려주는 연산에서는 inf/inf가 NaN으로 이어질 수 있고 Python의 math.exp(1000)은 OverflowError를 냈습니다." },
-  { label: "최댓값 빼기", summary: "−1002 → [−2, −1, 0]", note: "모두에서 같은 m=1002를 뺍니다. 간격은 그대로이고 크기만 옮겨집니다. 분자와 분모의 공통인 exp(m)을 약분한 것과 같습니다." },
-  { label: "작아진 exp", summary: "합 약 1.5032147", note: "지수가 2 이내로 줄어 범위 안입니다. 최댓값 자리는 exp(0)=1이므로 분모에 적어도 1이 남습니다." },
-  { label: "합으로 나누기", summary: "약 0.090 · 0.245 · 0.665", note: "각 값을 합 약 1.5032147로 나누면 세 비중입니다. 띠 전체가 1이고 입력의 차이만으로 결정됩니다." },
-  { label: "아주 작은 입력", summary: "최댓값 −1000 → 같은 답", note: "[−1002,−1001,−1000]도 최댓값 −1000을 빼면 같은 [−2,−1,0]이므로 분모가 모두 0이 되지 않습니다." },
+  { label: "그대로 exp", summary: "exp(1000) 범위 초과", note: "exp(1000)은 FP32와 binary64 범위를 모두 넘는다. 무한대를 돌려주는 연산에서는 inf/inf가 NaN으로 이어질 수 있고 Python의 math.exp(1000)은 OverflowError를 냈다." },
+  { label: "최댓값 빼기", summary: "−1002 → [−2, −1, 0]", note: "모두에서 같은 m=1002를 뺀다. 간격은 그대로이고 크기만 옮겨진다. 분자와 분모에 공통인 exp(m)을 약분한 것과 같다." },
+  { label: "작아진 exp", summary: "합 약 1.5032147", note: "지수가 2 이내로 줄어 범위 안이다. 최댓값 자리는 exp(0)=1이므로 분모에 적어도 1이 남는다." },
+  { label: "합으로 나누기", summary: "약 0.090 · 0.245 · 0.665", note: "각 값을 합 약 1.5032147로 나누면 비중 셋이 나온다. 띠 전체가 1이며 입력의 차이만으로 정해진다." },
+  { label: "아주 작은 입력", summary: "최댓값 −1000 → 같은 답", note: "[−1002,−1001,−1000]도 최댓값 −1000을 빼면 같은 [−2,−1,0]이므로 분모가 모두 0이 되지 않는다." },
 ] as const;
 
 export default function SoftmaxShiftViz() {
   return (
     <SceneShell
       eyebrow="softmax의 세 단계"
-      title="공통 크기를 먼저 빼면 거대한 exp를 만들지 않습니다"
-      description="입력 [1000,1001,1002]의 비중을 구합니다. 빼기 → exp → 나누기 순서입니다."
-      note="입력은 본문의 가정이며 유한하고 비어 있지 않아야 합니다. 작은 항의 소실까지 없애는 것은 아닙니다."
+      title="공통 크기를 먼저 빼면 거대한 exp를 만들지 않는다"
+      description="입력 [1000,1001,1002]의 비중을 구한다. 빼기 → exp → 나누기 순서다."
+      note="입력은 본문의 가정이며 유한하고 비어 있지 않아야 한다. 작은 항의 소실까지 없애지는 않는다."
       ariaLabel="최댓값을 빼서 softmax를 계산하는 단계"
       scenes={SCENES}
       render={(active) => (

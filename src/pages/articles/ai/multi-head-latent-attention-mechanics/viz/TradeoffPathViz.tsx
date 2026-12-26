@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
  * 글에 비율의 경계값이 없으므로 숫자 문턱을 그리지 않는다.
  */
 const SCENES = [
-  { label: "대가: 곱셈", summary: "128 → 512 · 4배", note: "content 점수의 내적이 128차원에서 512차원으로 늘어 head당 곱셈이 네 배가 됩니다. 이 그림은 곱셈 쪽 비용입니다." },
-  { label: "얻는 것: 캐시", summary: "32,768 → 576 · 56.9배 작음", note: "캐시 원소는 56.9배 줄어듭니다. decode가 메모리 대역폭에 묶여 있다는 전제 아래에서만 이 교환이 이득입니다." },
-  { label: "prefill 경로", summary: "비율 ≈ 1 → naive", note: "prefill은 모든 token을 함께 처리해 query와 key의 수가 비슷합니다. vLLM의 MLA kernel은 이렇게 비율이 1에 가까우면 흡수하지 않은 naive 경로로 head별 key·value를 실제로 복원해 계산량을 아낍니다." },
-  { label: "decode 경로", summary: "비율 작음 → 흡수", note: "decode에서는 새 token 하나의 query가 쌓인 key 여럿을 상대해 비율이 작습니다. 이때만 흡수된 경로를 씁니다. 글은 두 경로를 가르는 비율의 숫자 경계를 제시하지 않으므로 그림에도 적지 않았습니다." },
+  { label: "대가: 곱셈", summary: "128 → 512 · 4배", note: "content 점수의 내적이 128차원에서 512차원으로 늘어 head당 곱셈이 네 배가 된다. 이 그림은 곱셈 쪽 비용이다." },
+  { label: "얻는 것: 캐시", summary: "32,768 → 576 · 56.9배 작음", note: "캐시 원소는 56.9배 줄어든다. decode가 메모리 대역폭에 묶여 있다는 전제 아래에서만 이 교환이 이득이다." },
+  { label: "prefill 경로", summary: "비율 ≈ 1 → naive", note: "prefill은 모든 token을 함께 처리해 query와 key의 수가 비슷하다. vLLM의 MLA kernel은 이렇게 비율이 1에 가까우면 흡수하지 않은 naive 경로로 head별 key·value를 실제로 복원해 계산량을 아낀다." },
+  { label: "decode 경로", summary: "비율 작음 → 흡수", note: "decode에서는 새 token 하나의 query가 쌓인 key 여럿을 상대해 비율이 작다. 이때만 흡수된 경로를 쓴다. 글은 두 경로를 가르는 비율의 숫자 경계를 제시하지 않으므로 그림에도 적지 않았다." },
 ] as const;
 
 function Bar({ label, value, max, color, text }: { label: string; value: number; max: number; color: string; text: string }) {
@@ -28,7 +28,9 @@ function Bar({ label, value, max, color, text }: { label: string; value: number;
 function Bars({ title, rows }: { title: string; rows: readonly { label: string; value: number; max: number; color: string; text: string }[] }) {
   return (
     <div className="min-w-0">
-      <p className="mb-3 text-sm font-bold">{title}</p>
+      <p className="mb-3 text-sm font-bold">
+            {title}
+          </p>
       <div className="space-y-3">
         {rows.map((row) => <Bar key={row.label} {...row} />)}
       </div>
@@ -62,8 +64,8 @@ export default function TradeoffPathViz() {
   return (
     <SceneShell
       eyebrow="교환과 경로"
-      title="곱셈을 더 내고 캐시를 줄이는 교환은 경로를 골라 씁니다"
-      description="naive는 흡수하지 않고 복원해 계산하는 경로, 흡수는 앞 절처럼 미리 접은 행렬을 쓰는 경로입니다. 숫자는 DeepSeek-V2(236B) 기준이고 캐시는 원소 수입니다."
+      title="곱셈을 더 내고 캐시를 줄이는 교환은 경로를 골라 쓴다"
+      description="naive는 흡수하지 않고 복원해 계산하는 경로, 흡수는 앞 절처럼 미리 접은 행렬을 쓰는 경로다. 숫자는 DeepSeek-V2(236B) 기준이고 캐시는 원소 수다."
       ariaLabel="head당 곱셈 증가와 캐시 감소, 그리고 prefill과 decode의 경로 선택"
       scenes={SCENES}
       render={(active) => (

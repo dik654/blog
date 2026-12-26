@@ -4,10 +4,10 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #black-box — 두 입구(문장·추첨표), 앞단의 출현 제거, 합친 기록의 점수·표시, 줄로 돌아가는 고칠 양.
  */
 const SCENES = [
-  { label: "두 입구", summary: "문장 · 추첨표", note: "한쪽은 문장에서 가까이 나타난 짝을 만들고, 다른 쪽은 출현 횟수로 만든 추첨표에서 비교 대상을 고릅니다.", on: ["pair", "draw", "sentence", "count", "table"] },
-  { label: "합쳐서 점검", summary: "점수 + 표시", note: "출발 단어는 그대로 두고 도착 단어만 바꿉니다. 두 줄을 같은 자리끼리 곱해 더한 점수에 관찰인지 추첨인지 표시를 붙입니다.", on: ["pair", "draw", "score"] },
-  { label: "줄로 돌려줌", summary: "어긋난 만큼 고침", note: "점수가 표시와 어긋난 만큼 관련된 줄에 고칠 양을 보냅니다.", on: ["score", "fix"] },
-  { label: "앞단의 제거", summary: "재료가 바뀜", note: "자주 나오는 단어의 일부 출현을 먼저 지우면 이웃 자체가 바뀝니다. 추첨은 만든 질문에 비교를 붙이고, 제거는 재료를 바꿉니다.", on: ["sentence", "drop", "pair"] },
+  { label: "두 입구", summary: "문장 · 추첨표", note: "한쪽은 문장에서 가까이 나타난 짝을 만들고, 다른 쪽은 출현 횟수로 만든 추첨표에서 비교 대상을 고른다.", on: ["pair", "draw", "sentence", "count", "table"] },
+  { label: "합쳐서 점검", summary: "점수 + 표시", note: "출발 단어는 두고 도착 단어만 바꾼다. 두 줄을 같은 자리끼리 곱해 더한 점수에 관찰인지 추첨인지 표시를 붙인다.", on: ["pair", "draw", "score"] },
+  { label: "줄로 돌려줌", summary: "어긋난 만큼 고침", note: "점수가 표시와 어긋난 만큼 관련된 줄에 고칠 양을 보낸다.", on: ["score", "fix"] },
+  { label: "앞단의 제거", summary: "재료가 바뀜", note: "자주 나오는 단어의 출현 일부를 먼저 지우면 이웃 자체가 바뀐다. 추첨은 만든 질문에 비교를 붙이고, 제거는 재료를 바꾼다.", on: ["sentence", "drop", "pair"] },
 ] as const;
 
 function Box({ text, on }: { text: string; on: boolean }) {
@@ -26,8 +26,8 @@ export default function FlowMapViz() {
   return (
     <SceneShell
       eyebrow="전체 흐름"
-      title="문장과 추첨표가 만든 기록을 합쳐 줄을 고칩니다"
-      description="위 줄은 문장에서, 아래 줄은 추첨표 재료에서 시작합니다. 계산은 뒤의 절에서 따라갑니다."
+      title="문장과 추첨표가 만든 기록을 합쳐 줄을 고친다"
+      description="윗줄은 문장에서, 아랫줄은 추첨표 재료에서 시작한다. 계산은 뒤의 절에서 따라간다."
       ariaLabel="문장과 추첨표 두 입구에서 나온 기록이 합쳐져 점수와 표시를 얻고 줄을 고치는 전체 흐름"
       scenes={SCENES}
       render={(active) => {

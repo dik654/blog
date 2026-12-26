@@ -25,11 +25,11 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "예측 확인", summary: "Sₜ₋₁k = 2 × 1 = 2", note: "key k=1로 이전 state를 읽으면 2가 나옵니다. 새로 들어온 value는 4라서 예측이 2만큼 모자랍니다." },
-  { label: "기억 유지", summary: "αSₜ₋₁ = .5 × 2 = 1", note: "retention gate α=.5가 이전 state의 절반만 이번 step으로 넘깁니다." },
-  { label: "오차 계산", summary: "e = 4 − 2 = 2", note: "오차는 유지한 뒤의 1이 아니라 이전 state의 예측 2와 새 value 4를 비교합니다. 이 글이 쓴 단순식 기준입니다." },
-  { label: "일부만 쓰기", summary: "βek = .25 × 2 × 1 = .5", note: "write gate β=.25라서 오차 2 중 .5만 씁니다. 쓰기는 유지한 값 1 위에 얹힙니다." },
-  { label: "합치기", summary: "Sₜ = 1 + .5 = 1.5", note: "새 state는 1.5입니다. 4로 덮어쓰지 않고 오차 2 중 .5만 고쳐 썼고, 그 전에 α=.5가 이전 값의 절반을 지웠기 때문에 4 쪽으로 다가가기는커녕 이전 state 2보다도 작아졌습니다. 논문 구현의 erase parameterization에서는 수치가 달라질 수 있습니다." },
+  { label: "예측 확인", summary: "Sₜ₋₁k = 2 × 1 = 2", note: "key k=1로 이전 state를 읽으면 2가 나오는데, 새로 들어온 value가 4라서 예측이 2만큼 모자란다." },
+  { label: "기억 유지", summary: "αSₜ₋₁ = .5 × 2 = 1", note: "retention gate α=.5가 이전 state의 절반만 이번 step으로 넘긴다." },
+  { label: "오차 계산", summary: "e = 4 − 2 = 2", note: "오차를 낼 때 견주는 것은 유지한 뒤의 1이 아니라 이전 state의 예측 2와 새 value 4다. 이 글이 쓴 단순식 기준이다." },
+  { label: "일부만 쓰기", summary: "βek = .25 × 2 × 1 = .5", note: "write gate β=.25라서 오차 2 중 .5만 써서 유지한 값 1 위에 얹는다." },
+  { label: "합치기", summary: "Sₜ = 1 + .5 = 1.5", note: "새 state는 1.5다. 4로 덮어쓰지 않고 오차 2 중 .5만 고쳐 쓴 데다 그 전에 α=.5가 이전 값의 절반을 지웠으니, 4 쪽으로 다가가기는커녕 이전 state 2보다도 작아졌다. 논문 구현의 erase parameterization에서는 수치가 달라질 수 있다." },
 ] as const;
 
 export default function DeltaWriteViz() {
@@ -37,7 +37,7 @@ export default function DeltaWriteViz() {
     <SceneShell
       eyebrow="KDA 한 step · scalar 예"
       title="S=2가 새 value 4를 만나 1.5가 되는 다섯 걸음"
-      description="Sₜ₋₁은 지난 step까지의 기억(state), k는 쓸 주소(key), v는 새 내용(value), α는 과거를 남길 비율(retention gate), β는 오차를 반영할 비율(write gate)입니다. 아래 식 해설의 S=2, α=.5, β=.25, k=1, v=4를 쓰고 head·channel은 생략했습니다."
+      description="Sₜ₋₁은 지난 step까지의 기억(state), k는 쓸 주소(key), v는 새 내용(value), α는 과거를 남길 비율(retention gate), β는 오차를 반영할 비율(write gate)이다. 아래 식 해설의 S=2, α=.5, β=.25, k=1, v=4를 쓰고 head·channel은 생략했다."
       ariaLabel="이전 state 2에서 유지, 오차, 부분 쓰기를 거쳐 새 state 1.5가 되는 계산"
       scenes={SCENES}
       render={(active) => (

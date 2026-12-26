@@ -11,18 +11,18 @@ const PROBLEMS = [
 ] as const;
 
 const SCENES = [
-  { label: "후보 8개 중 몇 개가 맞았나", summary: "pass rate = 정답 수 / 8", note: "✓는 verifier 통과입니다. 통과 비율이 난이도를 재는 값이며, 낮을수록 지금 모델에게 어렵습니다.", shown: 0 },
-  { label: "100%는 뺍니다", summary: "8/8 = 100% → 제외", note: "이미 쉬운 문제입니다. pass rate 0%·100%인 극단을 빼는 단계가 difficulty filtering입니다.", shown: 1 },
-  { label: "0%도 뺍니다", summary: "0/8 = 0% → 제외", note: "학습에 쓸 근거가 없습니다. 다만 풀 수 없는 문제와 구분되지 않아 다음 seed pool에 남겨 두는 편이 안전합니다.", shown: 2 },
-  { label: "남은 문제만 뽑힙니다", summary: "3/8 = 37.5% → 남음", note: "정답과 오답의 차이를 학습에 담을 수 있어 더 자주 뽑히게 가중치를 줍니다. 가중치 크기는 글에 없어 적지 않았습니다.", shown: 3 },
+  { label: "후보 8개 중 몇 개가 맞았나", summary: "pass rate = 정답 수 / 8", note: "✓는 verifier 통과다. 통과 비율이 난이도를 재는 값이며, 낮을수록 지금 모델에게 어렵다.", shown: 0 },
+  { label: "100%는 제외", summary: "8/8 = 100% → 제외", note: "이미 쉬운 문제다. pass rate 0%·100%인 극단을 빼는 단계가 difficulty filtering이다.", shown: 1 },
+  { label: "0%도 제외", summary: "0/8 = 0% → 제외", note: "학습에 쓸 근거가 없다. 다만 풀 수 없는 문제와 구분되지 않으니 다음 seed pool에 남겨 두는 편이 안전하다.", shown: 2 },
+  { label: "남은 문제만 뽑기", summary: "3/8 = 37.5% → 남음", note: "정답과 오답의 차이를 학습에 담을 수 있어 더 자주 뽑히게 가중치를 준다. 가중치 크기는 글에 없어 적지 않았다.", shown: 3 },
 ] as const;
 
 export default function DifficultyRouteViz() {
   return (
     <SceneShell
       eyebrow="Difficulty filtering"
-      title="같은 8개 채점이 문제마다 다른 길을 정합니다"
-      description="문제당 후보 8개를 만든 글의 세 경우입니다. curriculum은 학습에 넣을 문제와 그 순서입니다."
+      title="같은 8개 채점, 문제마다 다른 길"
+      description="문제당 후보 8개를 만든 글의 세 경우다. curriculum은 학습에 넣을 문제와 그 순서다."
       ariaLabel="pass rate 100, 0, 37.5퍼센트 문제가 curriculum에서 빠지거나 남는 과정"
       scenes={SCENES}
       render={(index) => (

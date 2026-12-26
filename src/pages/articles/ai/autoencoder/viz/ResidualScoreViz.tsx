@@ -23,22 +23,22 @@ const SCENES = [
   {
     label: "좌표별 차이",
     summary: "x_j − x̂_j · 센서 12개",
-    note: "같은 feature 위치끼리 입력과 복원의 차이(residual)를 구합니다. 막대가 위면 복원이 실제보다 작고, 아래면 큽니다. 센서 5의 차이만 눈에 띄게 큽니다.",
+    note: "같은 feature 위치끼리 입력과 복원의 차이(residual)를 구한다. 막대가 위면 복원이 실제보다 작고 아래면 크며, 센서 5의 차이만 눈에 띄게 크다.",
   },
   {
     label: "제곱해 부호 지우기",
     summary: `제곱합 ${SQ_SUM.toFixed(2)}`,
-    note: `제곱하면 부호가 사라지고 큰 차이는 더 커집니다. 센서 5의 1.2는 1.44가 되어 제곱합 ${SQ_SUM.toFixed(2)} 중 ${pct(SQ[4], SQ_SUM)}를 차지합니다.`,
+    note: `제곱하면 부호가 사라지고 큰 차이는 더 커진다. 센서 5의 1.2는 1.44가 되어 제곱합 ${SQ_SUM.toFixed(2)} 중 ${pct(SQ[4], SQ_SUM)}를 차지한다.`,
   },
   {
     label: "평균 → 판정값과 비교",
     summary: `s = ${SQ_SUM.toFixed(2)} ÷ 12 = ${SCORE.toFixed(3)} > τ ${TAU}`,
-    note: `제곱합을 feature 수 12로 나눈 ${SCORE.toFixed(3)}이 이 sample의 점수입니다. 가정한 τ=${TAU}보다 커서 경보 후보가 됩니다. 이 숫자는 모델이 잘 복원하지 못했다는 뜻일 뿐, 원인이나 조치를 알려 주지 않습니다.`,
+    note: `제곱합을 feature 수 12로 나눈 ${SCORE.toFixed(3)}이 이 sample의 점수다. 가정한 τ=${TAU}보다 커서 경보 후보가 되지만, 모델이 잘 복원하지 못했다는 뜻일 뿐 원인이나 조치를 알려 주지는 않는다.`,
   },
   {
     label: "단위가 다르면",
     summary: `센서 9가 합의 ${pct(RAW_SQ[8], RAW_SUM)}`,
-    note: `센서 9만 scaling 없이 큰 단위로 남겨 두면, 그 단위의 차이 10(가정)이 제곱해 100이 됩니다. 제곱합 ${RAW_SUM.toFixed(2)} 중 센서 5의 1.44는 ${pct(RAW_SQ[4], RAW_SUM)}로 묻힙니다. 그래서 train에서 맞춘 scaler를 검증과 serving에 그대로 적용합니다.`,
+    note: `센서 9만 scaling 없이 큰 단위로 남겨 두면, 그 단위의 차이 10(가정)은 제곱해 100이 된다. 제곱합 ${RAW_SUM.toFixed(2)} 중 센서 5의 1.44는 ${pct(RAW_SQ[4], RAW_SUM)}로 묻혀 버린다. 그래서 train에서 맞춘 scaler를 검증과 serving에 그대로 적용한다.`,
   },
 ] as const;
 
@@ -63,7 +63,7 @@ export default function ResidualScoreViz() {
     <SceneShell
       eyebrow="점수 한 개 만들기"
       title="센서 12개의 복원 차이가 점수 하나로 줄어드는 과정"
-      description="막대 하나가 센서(feature) 하나입니다. x는 입력, x̂는 autoencoder가 복원한 값입니다. 잔차 값과 판정값 τ=0.1은 설명용 가정입니다."
+      description="막대 하나가 센서(feature) 하나다. x는 입력, x̂는 autoencoder가 복원한 값이며, 잔차 값과 판정값 τ=0.1은 설명용 가정이다."
       ariaLabel="센서 12개의 복원 잔차를 제곱하고 평균해 점수를 만든 뒤 판정값과 비교하는 과정"
       scenes={SCENES}
       render={(active) => {

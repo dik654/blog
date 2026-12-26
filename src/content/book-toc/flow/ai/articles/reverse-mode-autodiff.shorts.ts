@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 호출 간 누적 26+26=52, L=x²+3x의 2x+3.
  * 질문 하나: 한 값이 두 길로 쓰였을 때 변화율은 어떻게 합쳐질까?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "자동 미분"], origin: { x: 222, y: 247 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "자동 미분"], origin: { x: 222, y: 80 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

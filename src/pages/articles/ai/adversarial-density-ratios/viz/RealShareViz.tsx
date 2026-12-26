@@ -16,10 +16,10 @@ type Column = { name: string; real: number; gen: number; value: string };
 const COLS: readonly Column[] = COLUMNS;
 
 const SCENES = [
-  { label: "x₁ · real이 3배", summary: "D* = 3/(3+1) = .75", focus: 0, note: "x₁ 부근에 real 몫이 3칸, generated 몫이 1칸 모입니다. 전체 4칸 중 real이 3칸이므로 이상적인 discriminator는 .75를 냅니다." },
-  { label: "x₂ · 두 density가 같음", summary: "D* = 2/(2+2) = .5", focus: 1, note: "두 몫이 같으면 real 몫은 전체의 절반입니다. 이때의 .5는 두 density가 그 위치에서 같다는 신호입니다." },
-  { label: "x₃ · generated가 3배", summary: "D* = 1/(1+3) = .25", focus: 2, note: "반대로 generated 몫이 크면 D*는 .5 아래로 내려갑니다. 같은 식에 1과 3을 넣은 값입니다." },
-  { label: "상수 discriminator의 .5", summary: "어디서나 .5 → 일치 증거 아님", focus: -1, note: "학습이 덜 됐거나 상수인 discriminator는 x₁·x₃처럼 몫이 다른 곳에서도 .5를 낼 수 있습니다. 그래서 .5만 보고 두 분포가 같다고 판정하지 않습니다." },
+  { label: "x₁ · real이 3배", summary: "D* = 3/(3+1) = .75", focus: 0, note: "x₁ 부근에 real 몫이 3칸, generated 몫이 1칸 모인다. 전체 4칸 중 real이 3칸이므로 이상적인 discriminator는 .75를 낸다." },
+  { label: "x₂ · 두 density가 같음", summary: "D* = 2/(2+2) = .5", focus: 1, note: "두 몫이 같으면 real 몫은 전체의 절반이다. 이때의 .5는 두 density가 그 위치에서 같다는 신호다." },
+  { label: "x₃ · generated가 3배", summary: "D* = 1/(1+3) = .25", focus: 2, note: "반대로 generated 몫이 크면 D*는 .5 아래로 내려간다. 같은 식에 1과 3을 넣은 값이다." },
+  { label: "상수 discriminator의 .5", summary: "어디서나 .5 → 일치 증거 아님", focus: -1, note: "학습이 덜 됐거나 상수인 discriminator는 x₁·x₃처럼 몫이 다른 곳에서도 .5를 낼 수 있다. 그래서 .5만 보고 두 분포가 같다고 판정하지 않는다." },
 ] as const;
 
 const W = 360;
@@ -50,8 +50,8 @@ export default function RealShareViz() {
   return (
     <SceneShell
       eyebrow="Real 몫으로 정규화"
-      title="같은 x에서 두 source 몫을 쌓으면 D*는 real 몫의 비율입니다"
-      description="칸 하나가 x 부근 density의 한 단위입니다. 파란 칸이 p_data(x), 주황 테두리 칸이 p_g(x)이고, 두 몫을 더한 m(x)가 막대 전체입니다. D*는 generator를 고정했을 때 이상적인 discriminator가 내는 real source 확률입니다. 두 source를 같은 비중으로 뽑는다는 글의 전제를 따르며, 세 위치와 4칸 합은 비율을 보이기 위한 가정입니다."
+      title="같은 x에서 두 source 몫을 쌓으면 D*는 real 몫의 비율이다"
+      description="칸 하나가 x 부근 density의 한 단위다. 파란 칸이 p_data(x), 주황 테두리 칸이 p_g(x)이고, 두 몫을 더한 m(x)가 막대 전체다. D*는 generator를 고정했을 때 이상적인 discriminator가 내는 real source 확률이다. 두 source를 같은 비중으로 뽑는다는 글의 전제를 따르며, 세 위치와 4칸 합은 비율을 보이기 위한 가정이다."
       ariaLabel="세 위치에서 real과 generated density 몫을 쌓은 막대와 이상적 discriminator 값 .75, .5, .25, 그리고 상수 discriminator .5 비교"
       scenes={SCENES}
       render={(active) => {

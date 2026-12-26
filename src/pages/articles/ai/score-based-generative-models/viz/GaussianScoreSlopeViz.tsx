@@ -33,17 +33,17 @@ const SCENES = [
   {
     label: "x=2의 기울기",
     summary: "기울기 −2 → 왼쪽",
-    note: "x=2에서 곡선은 오른쪽으로 갈수록 내려갑니다. 그 기울기 −2가 score이고, 아래 줄의 화살표는 log density가 커지는 왼쪽, 곧 중심 0 쪽을 가리킵니다.",
+    note: "x=2에서 곡선은 오른쪽으로 갈수록 내려간다. 그 기울기 −2가 score이고, 아래 줄의 화살표는 log density가 커지는 왼쪽, 곧 중심 0 쪽을 가리킨다.",
   },
   {
     label: "x=−1의 기울기",
     summary: "기울기 +1 → 오른쪽",
-    note: "x=−1에서는 곡선이 오른쪽으로 올라가므로 score는 +1입니다. 양수 위치와 음수 위치의 화살표가 서로 반대 방향이지만 둘 다 density peak인 0을 향합니다.",
+    note: "x=−1에서는 곡선이 오른쪽으로 올라가므로 score는 +1이다. 양수 위치와 음수 위치의 화살표는 서로 반대 방향이지만 둘 다 density peak인 0을 향한다.",
   },
   {
     label: "C를 바꿔도 같은 화살표",
     summary: "곡선 높이 +1 · 기울기 그대로",
-    note: "정규화 상수 C가 1 큰 곡선(가정)은 전체가 위로 올라갈 뿐이라 x=2와 x=−1의 기울기가 그대로입니다. 그래서 score 화살표만 보고는 normalized density 값을 알 수 없습니다.",
+    note: "정규화 상수 C가 1 큰 곡선(가정)은 전체가 위로 올라갈 뿐이라 x=2와 x=−1의 기울기가 그대로다. 그래서 score 화살표만 보고는 normalized density 값을 알 수 없다.",
   },
 ] as const;
 
@@ -76,8 +76,8 @@ export default function GaussianScoreSlopeViz() {
   return (
     <SceneShell
       eyebrow="Standard Gaussian · 1차원"
-      title="곡선의 기울기가 그 자리의 score 화살표가 됩니다"
-      description="위는 log density 곡선 log p(x) = C − x²/2, 아래 줄은 같은 x에서의 score s(x) = −x 화살표입니다. Score는 log density를 x로 미분한 값, 곧 그 점의 기울기입니다."
+      title="곡선의 기울기가 그 자리의 score 화살표가 된다"
+      description="위는 log density 곡선 log p(x) = C − x²/2, 아래 줄은 같은 x에서의 score s(x) = −x 화살표다. Score는 log density를 x로 미분한 값, 곧 그 점의 기울기다."
       ariaLabel="표준 정규분포 log density 곡선의 기울기와 score 화살표"
       scenes={SCENES}
       render={(active) => {

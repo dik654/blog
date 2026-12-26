@@ -16,11 +16,11 @@ const passOrder = Array.from({ length: TOTAL }, (_, cell) => cell)
 const rankOf = new Map(passOrder.map((cell, rank) => [cell, rank]));
 
 const SCENES = [
-  { label: "문제 하나에 후보 100개", summary: "n = 100, 온도 0.7", note: "RFT(rejection sampling fine-tuning)는 문제 하나당 추론 경로(reasoning path) 100개를 온도 0.7로 만듭니다. 온도는 답변의 무작위성을 정하는 값입니다." },
-  { label: "verifier가 틀린 경로를 지웁니다", summary: "100 → 40 (가정)", note: "정답과 어긋나거나 계산이 틀린 경로를 제거합니다. 40은 그림을 위한 가정이며, 지워진 칸은 점선으로 남겼습니다." },
-  { label: "같은 풀이는 하나만", summary: "40 → 25 (가정)", note: "같은 방정식 리스트를 쓰는 경로는 하나만 남깁니다. = 표시가 중복으로 빠지는 칸입니다. 25도 가정입니다." },
-  { label: "모아서 다시 학습한 결과", summary: "35.9% → 49.3%", note: "문제들에서 거른 약 10만 개 샘플로 다시 학습한 LLaMA-7B의 정확도입니다. GSM8K는 수학 문제 벤치마크입니다. 13.4%p 차이입니다." },
-  { label: "기준선을 조이면", summary: `25 × 20% = ${TOP}개`, note: "quality thresholding은 점수 상위 몇 퍼센트만 남길지 정하는 기준선입니다. 중복을 뺀 25개를 점수순으로 놓고 상위 20%만 남기면 테두리만 남은 칸이 빠집니다. 남는 양은 줄어도 평균 품질은 올라갑니다. RFT 수치와는 별개의 예시입니다." },
+  { label: "문제 하나에 후보 100개", summary: "n = 100, 온도 0.7", note: "RFT(rejection sampling fine-tuning)는 문제 하나당 추론 경로(reasoning path) 100개를 온도 0.7로 만든다. 온도는 답변의 무작위성을 정하는 값이다." },
+  { label: "틀린 경로 지우기", summary: "100 → 40 (가정)", note: "정답과 어긋나거나 계산이 틀린 경로를 지운다. 40은 그림을 위한 가정이며, 지워진 칸은 점선으로 남겼다." },
+  { label: "같은 풀이는 하나만", summary: "40 → 25 (가정)", note: "같은 방정식 리스트를 쓰는 경로는 하나만 남긴다. = 표시가 중복으로 빠지는 칸이고, 25도 가정이다." },
+  { label: "모아서 다시 학습한 결과", summary: "35.9% → 49.3%", note: "문제들에서 거른 약 10만 개 샘플로 다시 학습한 LLaMA-7B의 정확도다. GSM8K는 수학 문제 벤치마크이고, 차이는 13.4%p다." },
+  { label: "기준선을 조이면", summary: `25 × 20% = ${TOP}개`, note: "quality thresholding은 점수 상위 몇 퍼센트만 남길지 정하는 기준선이다. 중복을 뺀 25개를 점수순으로 놓고 상위 20%만 남기면 테두리만 남은 칸이 빠지는데, 남는 양은 줄어도 평균 품질은 올라간다. RFT 수치와는 별개의 예시다." },
 ] as const;
 
 function Cell({ cell, scene }: { cell: number; scene: number }) {
@@ -58,8 +58,8 @@ export default function RftFunnelViz() {
   return (
     <SceneShell
       eyebrow="Best-of-N 필터링"
-      title="문제 하나의 후보 100칸이 거름을 지나며 몇 칸으로 줄어드는가"
-      description="칸 하나가 후보 하나입니다. 점선 칸은 verifier 탈락, = 칸은 중복 제거, 채운 칸이 남은 후보입니다."
+      title="후보 100칸은 거름을 지나며 몇 칸이 될까"
+      description="칸 하나가 후보 하나다. 점선 칸은 verifier 탈락, = 칸은 중복 제거, 채운 칸이 남은 후보다."
       ariaLabel="후보 100개가 verifier, 중복 제거, 기준선을 지나며 줄어드는 과정"
       scenes={SCENES}
       render={(index) => (

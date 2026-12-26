@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 5부 15장 ‘긴 문맥을 감당하는 어텐션’ 흐름. 부 층 15장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로는 "1권 이론 › 넓히기 › 긴 문맥"이다.
@@ -18,7 +19,7 @@ export const LONG_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-long-context",
   tag: "15장 긴 문맥",
   question: "긴 기록의 비용을 어떻게 막을까?",
-  scenes: [
+  scenes: ([
     {
       label: "토큰 기록",
       title: "토큰 기록이 길어질수록 어텐션이 읽고 저장할 것이 불어난다",
@@ -58,5 +59,5 @@ export const LONG_CONTEXT_FLOW_SHORT: ShortExplainerSpec = {
       narration: "이번에는 기록을 압축하지 않고 어느 (query, key) 쌍을 계산할지만 미리 줄인다. 10×10 인과 마스크에서 전부 보면 55칸이지만 최근 토큰만 보는 창이면 27칸이고, 창 밖의 먼 곳을 잇는 전역 토큰을 더해도 34칸이다. 창 4096에 길이 32,768이면 계산은 8분의 1이다. 층 단위로 창과 전체를 나누는 hybrid와, 볼 곳을 모델이 고르는 학습형 희소가 이 장의 끝이다.",
       mentions: ["창", "27칸"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("long-context")),
 };

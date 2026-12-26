@@ -18,10 +18,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "행동 a1..a5 를 고른 5-step trajectory 입니다. 중간 reward 는 전부 0 이고 마지막 step 에서만 r=+1 을 받습니다.",
-  "Return G_t = r_t + γ·G_(t+1) 을 t=5 에서 t=1 방향으로 계산합니다. γ=0.9 이면 G5=1.00, G4=0.90, G3=0.81, G2=0.729, G1=0.656 입니다.",
-  "Policy gradient 는 모든 action 의 log-probability 를 그 시점의 G_t 만큼 밀어 올립니다. a1 은 4 step 전 action 인데도 0.656 이라는 몫을 받는데, 이 몫이 a1 이 실제로 성공에 기여한 정도인지는 return 계산이 구분하지 않습니다.",
-  "같은 γ=0.9 를 20-step trajectory 에 적용하면 첫 action 의 credit 은 γ^19 ≈ 0.135 로, 5-step 일 때(0.656)보다 훨씬 작아집니다. Trajectory 가 길어질수록 이른 action 에 남는 신호가 옅어지는 것이 long-horizon credit assignment 가 어려운 이유입니다.",
+  "행동 a1..a5를 고른 5-step trajectory다. 중간 reward는 전부 0이고 마지막 step에서만 r=+1을 받는다.",
+  "Return G_t = r_t + γ·G_(t+1)을 t=5에서 t=1 방향으로 계산한다. γ=0.9이면 G5=1.00, G4=0.90, G3=0.81, G2=0.729, G1=0.656이 나온다.",
+  "Policy gradient는 모든 action의 log-probability를 그 시점의 G_t만큼 밀어 올린다. a1은 4 step 전 action인데도 0.656이라는 몫을 받는데, 이것이 a1이 실제로 성공에 기여한 정도인지는 return 계산만으로 알 수 없다.",
+  "같은 γ=0.9를 20-step trajectory에 적용하면 첫 action의 credit은 γ^19 ≈ 0.135로, 5-step일 때(0.656)보다 훨씬 작다. Trajectory가 길수록 앞쪽 action에 남는 신호가 옅어지니 long-horizon credit assignment가 어려운 것이다.",
 ] as const;
 
 type Step = { id: string; label: string };
@@ -43,9 +43,9 @@ export default function RlFoundationsForLlmPostTrainingViz() {
   return (
     <VizFrame
       eyebrow="Return · credit assignment"
-      title="같은 trajectory 의 return이 거꾸로 누적되며 이른 action에도 credit을 남깁니다"
-      description="위 행은 5-step trajectory와 reward, 가운데 막대는 각 시점의 return G_t, 아래 줄은 20-step으로 늘렸을 때 첫 action의 credit 비교입니다."
-      note="실제 학습은 이런 trajectory를 수백~수천 개 뽑아 평균하며, reward 를 중간에도 줄 수 있습니다(다음 글의 dense reward). 그림은 sparse·단일 trajectory 로 단순화했습니다."
+      title="return이 거꾸로 누적되면서 앞쪽 action에도 credit이 남는다"
+      description="위 행은 5-step trajectory와 reward, 가운데 막대는 시점마다의 return G_t, 아래 줄은 20-step으로 늘렸을 때 첫 action의 credit을 비교한 것이다."
+      note="실제 학습에서는 이런 trajectory를 수백~수천 개 뽑아 평균하며, reward를 중간에 줄 수도 있다(다음 글의 dense reward). 그림은 sparse reward와 trajectory 하나로 단순화했다."
     >
       <div
         id={scenes.playbackId}

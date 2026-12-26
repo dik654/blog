@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * patch 한 변을 절반으로 줄이면 token 4배·dense attention 쌍 16배, 어텐션 비용 ∝ N²d, AdaLN-Zero는 게이트를 0 가깝게 초기화.
  * 질문 하나: 격자를 Transformer가 읽으려면 무엇을 token으로 삼고 시간·조건은 어디에 넣나?
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "디퓨전과 이미지 생성 모델"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "디퓨전과 이미지 생성 모델"], origin: { x: 222, y: 247 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

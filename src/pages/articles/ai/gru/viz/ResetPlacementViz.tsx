@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "같은 재료",
     summary: "hₜ₋₁=(2, −1) · r=(0, .5)",
-    note: "이전 state와 reset gate는 이 절 첫 그림의 값과 같습니다. 행렬 U_h와 b_h=0은 계산을 보이려는 가정이고, W_hx_t 항은 두 식에 똑같이 더해지므로 여기서는 뺐습니다.",
+    note: "이전 state와 reset gate는 앞 절 첫 그림의 값 그대로다. 행렬 U_h와 b_h=0은 계산을 보이려는 가정이고, W_hx_t 항은 두 식에 똑같이 더해지니 여기서는 뺐다.",
   },
   {
     label: "이 글의 식: 거른 뒤 곱하기",
     summary: "U_h(r⊙h) = (−.5, −.5)",
-    note: "먼저 r⊙h로 과거 state의 좌표를 거릅니다. r₁=0이 h의 첫 좌표 2를 막지만, 남은 −.5가 U_h의 첫 행을 거쳐 출력 첫 좌표에도 −.5로 들어갑니다.",
+    note: "먼저 r⊙h로 과거 state의 좌표를 거른다. r₁=0이 h의 첫 좌표 2를 막아도, 남은 −.5가 U_h의 첫 행을 거쳐 출력 첫 좌표에도 −.5로 들어간다.",
   },
   {
     label: "PyTorch 식: 곱한 뒤 거르기",
     summary: "r⊙(U_h h) = (0, −.5)",
-    note: "먼저 U_h h=(2−1, −1)=(1, −1)을 만든 뒤 r을 곱합니다. 이번에는 r₁=0이 행렬곱 결과의 첫 좌표를 통째로 0으로 만듭니다.",
+    note: "먼저 U_h h=(2−1, −1)=(1, −1)을 만든 뒤 r을 곱한다. 이번에는 r₁=0이 행렬곱 결과의 첫 좌표를 통째로 0으로 만든다.",
   },
   {
     label: "두 결과 비교",
     summary: "(−.5, −.5) ≠ (0, −.5)",
-    note: "같은 r, h, U_h인데 tanh 안에 들어갈 history 항의 첫 좌표가 다릅니다. 같은 r이 막는 대상이 이 글의 식에서는 과거 state 좌표, PyTorch 식에서는 행렬곱 결과 좌표이기 때문이고, 그래서 checkpoint를 옮길 때 실제 식을 확인해야 합니다.",
+    note: "r, h, U_h가 같은데 tanh 안에 들어갈 history 항의 첫 좌표가 다르다. r이 막는 대상이 이 글의 식에서는 과거 state 좌표이고 PyTorch 식에서는 행렬곱 결과 좌표이기 때문이다. 그러니 checkpoint를 옮길 때는 실제 식을 확인해야 한다.",
   },
 ] as const;
 
@@ -55,8 +55,8 @@ export default function ResetPlacementViz() {
   return (
     <SceneShell
       eyebrow="Reset gate를 곱하는 위치"
-      title="같은 r도 행렬곱 앞에서 곱하느냐 뒤에서 곱하느냐에 따라 결과가 달라집니다"
-      description="⊙는 같은 좌표끼리의 곱입니다. 위 줄은 이 글의 표기 U_h(r⊙h), 아래 줄은 PyTorch nn.GRUCell의 r⊙(U_h h+b_h)입니다. U_h=[[1, 1], [0, 1]]과 b_h=0은 가정입니다."
+      title="같은 r도 행렬곱 앞에서 곱하느냐 뒤에서 곱하느냐에 따라 결과가 달라진다"
+      description="⊙는 같은 좌표끼리의 곱이다. 위 줄은 이 글의 표기 U_h(r⊙h), 아래 줄은 PyTorch nn.GRUCell의 r⊙(U_h h+b_h)이며, U_h=[[1, 1], [0, 1]]과 b_h=0은 가정이다."
       ariaLabel="reset gate를 행렬곱 전과 후에 곱했을 때 candidate history 항이 달라지는 계산"
       scenes={SCENES}
       render={(active) => (

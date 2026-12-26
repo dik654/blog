@@ -12,18 +12,18 @@ const SCENES = ["Uniform routing", "Expert 0 drift", "Capacity drops overflow", 
 const CONTROL_LABELS = ["균등", "쏠림", "버림", "보정", "회복"] as const;
 
 const NOTES = [
-  "8 expert가 slot 2,048개(token 1,024 × top-2)를 고르게 나눠 받아 expert당 256개입니다. Bias는 아직 0입니다.",
-  "초기 편차가 되먹임을 만들어 expert 0이 614 slot(이상 비율의 2.4배)을 받고 나머지는 평균 아래로 내려갑니다. Capacity 320은 아직 표시만 됩니다.",
-  "φ=1.25의 capacity 320을 넘은 294 slot(짙은 표시)은 계산되지 않고 버려집니다. Expert 0 수요의 약 48%가 token dropping입니다.",
-  "Auxiliary-loss-free bias가 3 step 갱신됩니다. 과부하 expert 0은 bias가 −0.002로 내려가고 가장 부족한 expert 5는 +0.003으로 올라 다음 선택 점수를 바꿉니다.",
-  "Bias가 선택 점수를 눌러 부하가 다시 평균 256 근처로 모입니다. Drop은 사라지고, 부하가 평균과 정확히 같지 않은 expert의 bias는 매 step γ씩 오르내리며 이 근처에 머뭅니다.",
+  "8 expert가 slot 2,048개(token 1,024 × top-2)를 고르게 나눠 받아 expert당 256개다. Bias는 아직 0이다.",
+  "초기 편차가 되먹임을 만들어 expert 0이 614 slot(이상 비율의 2.4배)을 받고 나머지는 평균 아래로 내려간다. Capacity 320은 아직 표시만 된다.",
+  "φ=1.25의 capacity 320을 넘은 294 slot(짙은 표시)은 계산되지 않고 버려진다. Expert 0 수요의 약 48%가 token dropping이다.",
+  "Auxiliary-loss-free bias가 3 step 갱신된다. 과부하 expert 0은 bias가 −0.002로 내려가고 가장 부족한 expert 5는 +0.003으로 올라 다음 선택 점수를 바꾼다.",
+  "Bias가 선택 점수를 눌러 부하가 다시 평균 256 근처로 모인다. Drop은 사라지고, 부하가 평균과 정확히 같지 않은 expert의 bias는 매 step γ씩 오르내리며 이 근처에 머문다.",
 ] as const;
 const MOBILE_NOTES = [
-  "2,048개 slot을 expert당 256개씩 받습니다.",
-  "Expert 0이 614개를 받아 평균의 2.4배가 됩니다.",
-  "Capacity 320을 넘은 294개 slot을 버립니다.",
-  "과부하 expert의 bias를 낮추고 부족한 expert는 높입니다.",
-  "부하가 다시 평균 256 근처로 모이고 drop이 사라집니다.",
+  "2,048개 slot을 expert당 256개씩 받는다.",
+  "Expert 0이 614개를 받아 평균의 2.4배가 된다.",
+  "Capacity 320을 넘은 294개 slot을 버린다.",
+  "과부하 expert의 bias를 낮추고 부족한 expert는 높인다.",
+  "부하가 다시 평균 256 근처로 모이고 drop이 사라진다.",
 ] as const;
 
 const N = 8;
@@ -75,9 +75,9 @@ export default function MoeRoutingAndLoadBalancingViz() {
   return (
     <VizFrame
       eyebrow="Load balancing · expert collapse"
-      title="Router가 한 expert로 drift 하면 capacity가 token을 버리고, bias 갱신이 부하를 되돌립니다"
-      description="여덟 막대는 expert 0부터 7까지 이번 step에 받은 slot 수입니다. 점선은 capacity factor 1.25의 상한이고, 상한을 넘은 부분은 drop으로 표시합니다. 아래 숫자는 auxiliary-loss-free bias입니다."
-      note="8 expert·top-2·token 1,024는 본문 worked example과 같은 값입니다. 실제 학습에서는 수백~수천 expert와 수백만 token 단위로 같은 되먹임이 훨씬 느리게, 훨씬 큰 규모로 나타납니다."
+      title="Router가 한 expert로 drift 하면 capacity가 token을 버리고, bias 갱신이 부하를 되돌린다"
+      description="여덟 막대는 expert 0부터 7까지 이번 step에 받은 slot 수다. 점선은 capacity factor 1.25의 상한이고, 상한을 넘은 부분은 drop으로 표시한다. 아래 숫자는 auxiliary-loss-free bias다."
+      note="8 expert·top-2·token 1,024는 본문 worked example과 같은 값이다. 실제 학습에서는 수백~수천 expert와 수백만 token 단위로 같은 되먹임이 훨씬 느리게, 훨씬 큰 규모로 나타난다."
     >
       <div
         id={scenes.playbackId}
@@ -147,21 +147,28 @@ export default function MoeRoutingAndLoadBalancingViz() {
               const dropped = scene.showDrop ? Math.max(0, count - CAPACITY) : 0;
               return (
                 <div key={index} className={`min-w-0 border p-1 text-center ${count > IDEAL * 1.2 ? "border-amber-600/70" : "border-border"}`}>
-                  <p className="font-mono text-[9px] font-bold text-muted-foreground">e{index}</p>
-                  <p className="mt-0.5 font-mono text-xs font-bold">{count}{dropped > 0 ? <span className="ml-1 text-[8px] text-amber-700 dark:text-amber-300">↓{dropped}</span> : null}</p>
-                  <p className="mt-0.5 font-mono text-[8px] text-muted-foreground">{bias > 0 ? "+" : ""}{bias.toFixed(3)}</p>
+                  <p className="font-mono text-[9px] font-bold text-muted-foreground">
+            e{index}
+          </p>
+                  <p className="mt-0.5 font-mono text-xs font-bold">
+            {count}{dropped > 0 ? <span className="ml-1 text-[8px] text-amber-700 dark:text-amber-300">↓{dropped}</span> : null}
+          </p>
+                  <p className="mt-0.5 font-mono text-[8px] text-muted-foreground">
+            {bias > 0 ? "+" : ""}{bias.toFixed(3)}
+          </p>
                 </div>
               );
             })}
           </div>
           <p className="mt-2 border-l border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:pl-4 sm:text-sm sm:leading-6">
-            <span className="sm:hidden">{MOBILE_NOTES[scenes.active]}</span>
-            <span className="hidden sm:inline">{NOTES[scenes.active]}</span>
+            <span className="sm:hidden">{MOBILE_NOTES[scenes.active]}</span> <span className="hidden sm:inline">{NOTES[scenes.active]}</span>
           </p>
         </div>
         <noscript>
           <ol className="space-y-2 text-sm leading-6">
-            {SCENES.map((label, index) => <li key={label}><strong>{label}:</strong> {NOTES[index]}</li>)}
+            {SCENES.map((label, index) => <li key={label}>
+            <strong>{label}:</strong> {NOTES[index]}
+          </li>)}
           </ol>
         </noscript>
         <AnimatedSceneControls {...scenes} labels={CONTROL_LABELS} />

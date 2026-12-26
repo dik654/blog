@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "원본 image",
     summary: "1024 × 1024 × 3 = 3,145,728",
-    note: "pixel 하나에 R·G·B 숫자 3개가 있습니다. 1024×1024 image는 위치 1,048,576개, scalar(낱개 숫자) 약 314만 개입니다. 오른쪽은 그중 가로세로 8 pixel짜리 블록 하나를 확대한 것으로, 이 블록에만 64 × 3 = 192개의 숫자가 있습니다.",
+    note: "pixel 하나에는 R·G·B 숫자 3개가 있다. 1024×1024 image는 위치가 1,048,576개이고 scalar(낱개 숫자)는 약 314만 개다. 오른쪽은 그 가운데 가로세로 8 pixel짜리 블록 하나를 키운 것인데, 이 블록에만 64 × 3 = 192개의 숫자가 있다.",
   },
   {
     label: "공간축을 각각 8배 압축",
     summary: "128 × 128 = 16,384 위치",
-    note: "Height와 width를 각각 8로 나누므로 8×8 pixel 블록 하나가 latent 위치 하나가 됩니다. 위치 수는 1,048,576에서 16,384로 8² = 64분의 1이 됩니다. Denoiser가 반복해서 처리할 위치 수가 줄어드는 지점입니다.",
+    note: "height와 width를 각각 8로 나누니 8×8 pixel 블록 하나가 latent 위치 하나가 된다. 위치 수는 1,048,576에서 16,384로, 8² = 64분의 1이 된다. denoiser가 되풀이해 처리할 위치가 여기서 줄어든다.",
   },
   {
     label: "위치마다 channel 16개",
     summary: "16,384 × 16 = 262,144",
-    note: "줄어든 위치 하나가 숫자 16개(latent channel c_z)를 운반합니다. 블록당 숫자는 192에서 16으로, 전체 scalar는 약 314만에서 약 26만으로 약 12분의 1입니다. 위치는 64분의 1인데 scalar는 12분의 1이므로, 비용이 정확히 64분의 1이 되는 것은 아닙니다.",
+    note: "줄어든 위치 하나는 숫자 16개(latent channel c_z)를 실어 나른다. 블록당 숫자는 192개에서 16개로 줄고, 전체 scalar는 약 314만에서 약 26만으로 약 12분의 1이 된다. 위치는 64분의 1인데 scalar는 12분의 1이니, 비용이 정확히 64분의 1이 되는 것은 아니다.",
   },
   {
     label: "Decoder는 z에 남은 것만 되살림",
     summary: "복원 상한 = D(z)",
-    note: "생성은 latent z에서 반복되고 마지막에 decoder D가 image로 되돌립니다. 압축 단계에서 가는 글자 획이나 피부 texture가 z에 남지 않았다면, denoiser가 완벽한 latent를 만들어도 D가 그 detail을 복구할 수 없습니다. 압축률이 생성 가능한 detail의 상한이 되는 이유입니다.",
+    note: "생성은 latent z 위에서 되풀이되고, 마지막에 decoder D가 image로 되돌린다. 가는 글자 획이나 피부 texture가 압축 단계에서 z에 남지 않았다면, denoiser가 완벽한 latent를 만들어도 D는 그 detail을 되살릴 수 없다. 압축률이 생성할 수 있는 detail의 상한이 되는 까닭이다.",
   },
 ] as const;
 
@@ -130,8 +130,8 @@ export default function LatentGridViz() {
   return (
     <SceneShell
       eyebrow="공간 압축"
-      title="8×8 pixel 블록 하나가 숫자 16개짜리 latent 위치 하나가 됩니다"
-      description="본문 예시인 1024×1024 RGB image, 공간 압축률 8, latent channel 16을 그대로 계산합니다. 마지막 장면은 압축된 z가 생성 결과의 detail 상한이 되는 순서를 보입니다."
+      title="8×8 pixel 블록 하나가 숫자 16개짜리 latent 위치 하나가 된다"
+      description="본문 예시인 1024×1024 RGB image를 공간 압축률 8, latent channel 16으로 그대로 계산한다. 마지막 장면은 압축한 z가 생성 결과의 detail 상한이 되는 순서를 보여 준다."
       ariaLabel="image pixel이 latent grid로 압축될 때 위치 수와 scalar 수의 변화"
       scenes={SCENES}
       render={(active) =>

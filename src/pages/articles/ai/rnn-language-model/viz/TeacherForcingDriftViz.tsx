@@ -38,17 +38,17 @@ const SCENES = [
   {
     label: "첫 예측이 틀림",
     summary: "BOS → 너 (정답은 나)",
-    note: "두 경우 모두 BOS를 읽고 정답 '나' 대신 '너'를 냈다고 가정합니다. 여기까지는 같습니다.",
+    note: "두 경우 모두 BOS를 읽고 정답 '나' 대신 '너'를 냈다고 가정한다. 여기까지는 같다.",
   },
   {
     label: "다음 입력이 갈림",
     summary: "training: 나 · generation: 너",
-    note: "training은 틀렸어도 정답 '나'를 넣고, generation은 방금 낸 '너'를 넣어 h₂′가 h₂와 달라집니다.",
+    note: "training은 틀렸어도 정답 '나'를 넣지만 generation은 방금 낸 '너'를 넣으니, h₂′가 h₂와 달라진다.",
   },
   {
     label: "이후 prefix",
     summary: "정답 prefix vs model 자신의 prefix",
-    note: "training 입력은 끝까지 정답이고, generation은 실수 뒤로 자기 출력 위에서 이어 갑니다. 그래서 inference 품질은 따로 평가합니다.",
+    note: "training 입력은 끝까지 정답인데 generation은 실수한 뒤로 자기 출력 위에서 이어 간다. 그래서 inference 품질은 따로 평가한다.",
   },
 ] as const;
 
@@ -56,8 +56,8 @@ export default function TeacherForcingDriftViz() {
   return (
     <SceneShell
       eyebrow="exposure bias"
-      title="한 번 틀린 뒤 training과 generation의 다음 입력이 달라집니다"
-      description="열마다 위에서부터 입력, state, 출력입니다. 정답 문장 [BOS, 나, 간다, …]과 첫 예측 '너'는 가정입니다. 파랑은 정답 입력, 빨강은 틀린 token, 주황 점선은 그 실수 위에서 이어져 정답 경로에서 벗어난 state·입력·출력입니다."
+      title="한 번 틀린 뒤 training과 generation의 다음 입력이 달라진다"
+      description="열마다 위에서부터 입력, state, 출력이다. 정답 문장 [BOS, 나, 간다, …]과 첫 예측 '너'는 가정이다. 파랑은 정답 입력, 빨강은 틀린 token, 주황 점선은 그 실수 위에서 이어져 정답 경로를 벗어난 state·입력·출력이다."
       ariaLabel="teacher forcing을 쓰는 training과 자기 출력을 다시 넣는 generation의 입력 차이"
       scenes={SCENES}
       render={(active) => (

@@ -29,10 +29,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "3개 object × 4개 location 중 대부분의 조합을 이미 학습에서 봤습니다. 아직 회색 칸(Bottle-Shelf)이 하나 남아 있습니다.",
-  "Bottle과 Shelf는 각각 학습에서 본 값이지만 그 둘의 조합은 처음입니다. 이미 아는 축들을 새로 조합하는 것이 compositional generalization입니다.",
-  "Pan은 object 축 자체가 학습에 없던 값입니다. 조합이 아니라 분포 자체가 다른 상황에 대응하는 것이 out-of-distribution(OOD) generalization입니다.",
-  "같은 policy라도 두 실패는 원인이 다릅니다. Compositional 실패는 조합 부족, OOD 실패는 분포 자체의 부재입니다.",
+  "3개 object × 4개 location 중 대부분의 조합을 이미 학습에서 봤다. 아직 회색 칸(Bottle-Shelf)이 하나 남아 있다.",
+  "Bottle과 Shelf는 각각 학습에서 본 값이지만 그 둘의 조합은 처음이다. 이미 아는 축들을 새로 조합하는 능력이 compositional generalization이다.",
+  "Pan은 object 축 자체가 학습에 없던 값이다. 조합이 아니라 분포 자체가 다른 상황에 대응하는 능력을 out-of-distribution(OOD) generalization이라 한다.",
+  "같은 policy라도 두 실패는 원인이 다르다. Compositional 실패는 조합 부족, OOD 실패는 분포 자체의 부재다.",
 ] as const;
 
 type Tone = "seen" | "empty" | "gap" | "ood-row" | "ood-target";
@@ -65,9 +65,9 @@ export default function ImitationLearningAndPolicyGeneralizationViz() {
   return (
     <VizFrame
       eyebrow="Policy generalization taxonomy"
-      title="Compositional 실패와 OOD 실패는 같은 grid에서 다른 지점을 가리킵니다"
-      description="Object × location 학습 coverage 위에서 안 본 조합과 아예 새로운 축을 같은 그림으로 대비합니다."
-      note="Object·location 4×4 예시는 mechanism을 보여 주기 위한 단순화이며 실제 dataset의 축 개수가 아닙니다."
+      title="Compositional 실패와 OOD 실패는 같은 grid에서 다른 지점을 가리킨다"
+      description="Object × location 학습 coverage 위에서 안 본 조합과 아예 새로운 축을 같은 그림으로 대비한다."
+      note="Object·location 4×4 예시는 mechanism을 보여 주기 위한 단순화이며 실제 dataset의 축 개수가 아니다."
     >
       <div
         id={scenes.playbackId}

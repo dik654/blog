@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * η=0.000001: 이동 0.000004 ≤ 이동 허용오차 0.00001이라 멈추지만 기울기는 약 4.
  */
 const SCENES = [
-  { label: "기울기 허용오차 0.6", summary: "t=3, x=0.5 · 점수 오차 0.125", grads: [4, 2, 1, 0.5], stop: 3, line: 0.6, signals: [true, false, false], note: "기울기 1까지는 점선 위라 계속 가고, 0.5에서 처음 점선 아래로 내려와 멈출 수 있습니다." },
-  { label: "반복 한도 2를 먼저 두면", summary: "t=2, x=1 · 점수 오차 0.5", grads: [4, 2, 1, 0.5], stop: 2, line: 0.6, signals: [false, false, true], note: "기울기 1은 아직 점선 위지만 횟수가 끝났습니다. 같은 경로인데 멈춘 이유가 달라 남은 오차도 다릅니다." },
-  { label: "η=0.000001, 이동 허용오차 0.00001", summary: "이동 0.000004 · 기울기 약 4", grads: [4, 4, 4, 4], stop: 1, line: null, signals: [false, true, false], note: "이동이 0.000004라 작게 움직였다는 조건으로 멈춥니다(가정). 그러나 기울기는 약 4 그대로이고 0까지 거의 4 떨어져 있습니다." },
+  { label: "기울기 허용오차 0.6", summary: "t=3, x=0.5 · 점수 오차 0.125", grads: [4, 2, 1, 0.5], stop: 3, line: 0.6, signals: [true, false, false], note: "기울기 1까지는 점선 위라 계속 가고, 0.5에서 처음 점선 아래로 내려와 멈출 수 있다." },
+  { label: "반복 한도 2를 먼저 두면", summary: "t=2, x=1 · 점수 오차 0.5", grads: [4, 2, 1, 0.5], stop: 2, line: 0.6, signals: [false, false, true], note: "기울기 1은 아직 점선 위지만 횟수가 끝났다. 같은 경로인데 멈춘 이유가 달라 남은 오차도 다르다." },
+  { label: "η=0.000001, 이동 허용오차 0.00001", summary: "이동 0.000004 · 기울기 약 4", grads: [4, 4, 4, 4], stop: 1, line: null, signals: [false, true, false], note: "이동이 0.000004라 작게 움직였다는 조건으로 멈춘다(가정). 그러나 기울기는 약 4 그대로이고 0까지 거의 4 떨어져 있다." },
 ] as const;
 
 const SIGNALS = ["기울기가 작음", "이동이 작음", "횟수 소진"] as const;
@@ -24,8 +24,8 @@ export default function StopSignalViz() {
   return (
     <SceneShell
       eyebrow="멈춘 이유"
-      title="같은 멈춤이라도 어느 신호가 켜졌는지에 따라 뜻이 다릅니다"
-      description="막대는 반복 t마다의 기울기 크기이고, 점선은 기울기 허용오차입니다. f=x²/2, x₀=4에서 허용오차와 한도는 예로 고른 값입니다(가정)."
+      title="같은 멈춤이라도 어느 신호가 켜졌는지에 따라 뜻이 다르다"
+      description="막대는 반복 t마다의 기울기 크기이고, 점선은 기울기 허용오차다. f=x²/2, x₀=4에서 허용오차와 한도는 예로 고른 값이다(가정)."
       ariaLabel="기울기 허용오차, 반복 한도, 이동 허용오차로 멈출 때의 위치와 남은 오차"
       scenes={SCENES}
       render={(active) => {

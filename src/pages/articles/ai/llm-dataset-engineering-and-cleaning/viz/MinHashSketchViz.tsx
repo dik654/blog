@@ -29,11 +29,11 @@ const SKETCH_B = HASHES.map((hash) => minOf(hash, SET_B));
 const MATCHES = SKETCH_A.filter((value, index) => value === SKETCH_B[index]).length;
 
 const SCENES = [
-  { label: "거의 같은 두 문서", summary: "마지막 단어만 다름", note: "문서 전체를 비교하는 대신 연속한 단어 몇 개씩의 짧은 조각으로 바꾸어 비교할 준비를 합니다. 조각 길이 k는 여기서 두 단어로 두었습니다." },
-  { label: "shingle 집합", summary: `J = ${SHARED.length}/${UNION.length} = ${SHARED.length / UNION.length}`, note: "shingle은 연속한 k개 단어입니다. Jaccard 유사도 J는 두 집합에 함께 있는 원소 수를 어느 쪽에든 있는 원소 수로 나눈 값입니다. 이 값을 직접 구하는 대신 추정하는 것이 다음 장면들입니다." },
-  { label: "해시 하나, 최솟값 하나", summary: `A ${SKETCH_A[0]} · B ${SKETCH_B[0]}`, note: "해시 함수가 shingle마다 수를 하나 줍니다. 문서마다 그중 최솟값만 남깁니다. 공통 shingle이 최솟값이면 두 문서의 값이 같아집니다." },
-  { label: "sketch", summary: `해시 ${HASHES.length}개 → 값 ${HASHES.length}개`, note: "해시 함수마다 같은 일을 반복해 값을 모으면 sketch가 됩니다. 문서 길이와 상관없이 해시 함수 수만큼의 값만 남습니다." },
-  { label: "일치 비율로 추정", summary: `${MATCHES}/${HASHES.length} = ${MATCHES / HASHES.length} (참값 0.6)`, note: "같은 해시 함수에서 일치한 비율이 J의 추정치입니다. 해시가 다섯 개뿐인 이 예에서는 추정치 0.8이 참값 0.6과 어긋납니다. 해시 함수 수와 오차의 관계는 바로 아래 식과 그림이 다룹니다." },
+  { label: "거의 같은 두 문서", summary: "마지막 단어만 다름", note: "문서 전체를 통째로 비교하는 대신 연속한 단어 몇 개씩의 짧은 조각으로 바꾼다. 조각 길이 k는 여기서 두 단어로 두었다." },
+  { label: "shingle 집합", summary: `J = ${SHARED.length}/${UNION.length} = ${SHARED.length / UNION.length}`, note: "shingle은 연속한 k개 단어다. Jaccard 유사도 J는 두 집합에 함께 있는 원소 수를 어느 쪽에든 있는 원소 수로 나눈 값인데, 다음 장면부터는 이 값을 직접 구하지 않고 추정한다." },
+  { label: "해시 하나, 최솟값 하나", summary: `A ${SKETCH_A[0]} · B ${SKETCH_B[0]}`, note: "해시 함수가 shingle마다 수를 하나씩 주고, 문서마다 그중 최솟값만 남긴다. 공통 shingle이 최솟값이면 두 문서의 값이 같아진다." },
+  { label: "sketch", summary: `해시 ${HASHES.length}개 → 값 ${HASHES.length}개`, note: "해시 함수마다 같은 일을 되풀이해 값을 모으면 sketch다. 문서가 아무리 길어도 해시 함수 수만큼의 값만 남는다." },
+  { label: "일치 비율로 추정", summary: `${MATCHES}/${HASHES.length} = ${MATCHES / HASHES.length} (참값 0.6)`, note: "같은 해시 함수에서 일치한 비율이 J의 추정치다. 해시가 다섯 개뿐이라 추정치 0.8이 참값 0.6과 어긋난다. 해시 함수 수와 오차의 관계는 바로 아래 식과 그림에서 본다." },
 ] as const;
 
 function Chip({ text, shared }: { text: string; shared: boolean }) {
@@ -91,8 +91,8 @@ export default function MinHashSketchViz() {
   return (
     <SceneShell
       eyebrow="MinHash"
-      title="해시 최솟값만 남겨 두 문서의 겹침을 추정합니다"
-      description="문장, 조각 길이, 해시 값은 모두 손으로 따라가려고 정한 가정입니다. 파란 칸은 두 문서에 함께 있거나 값이 일치한 곳입니다."
+      title="해시 최솟값만 남겨 추정하는 두 문서의 겹침"
+      description="문장, 조각 길이, 해시 값은 모두 손으로 따라가려고 정한 가정이다. 파란 칸은 두 문서에 함께 있거나 값이 일치한 곳이다."
       ariaLabel="두 문서를 shingle 집합과 MinHash sketch로 바꾸어 일치 비율로 Jaccard 유사도를 추정하는 과정"
       scenes={SCENES}
       render={(active) => {

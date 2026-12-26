@@ -5,13 +5,13 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["관측", "분류", "작은 개입", "출력층 후보", "재학습 후보", "같은 조건 비교", "배포·복귀"] as const;
 
 const NOTES = [
-  "같은 질문·모델·template·생성 설정에서 reasoning, 최종 답변, 번역 필드를 따로 저장합니다.",
-  "계산 설명에 섞인 원치 않은 언어와 사용자가 요청한 ‘首尔’ 번역을 서로 다른 label로 기록합니다.",
-  "가중치를 바꾸기 전에 기본 언어와 번역·인용 예외를 prompt에 적고, 명확한 실패만 runtime에서 검사합니다.",
-  "표면 token 선택이 문제라면 Smoothie-Qwen 변환본을 별도 checkpoint로 만들어 원본과 비교합니다.",
-  "reasoning 구간 전체의 정책이 반복해서 어긋나면 한국어 SFT와 reward 기반 학습을 별도 후보로 만듭니다.",
-  "모든 후보에 같은 질문과 생성 조건을 사용해 원치 않은 전환·정답·정상 번역·지연·비용을 함께 측정합니다.",
-  "기준을 통과한 가장 작은 개입만 일부 요청에 배포하고, 회귀가 보이면 이전 model·prompt·guard 조합으로 돌아갑니다.",
+  "같은 질문·모델·template·생성 설정에서 reasoning, 최종 답변, 번역 필드를 따로 저장한다.",
+  "계산 설명에 섞인 원치 않은 언어와 사용자가 요청한 ‘首尔’ 번역을 서로 다른 label로 기록한다.",
+  "가중치를 바꾸기 전에 기본 언어와 번역·인용 예외를 prompt에 적고, 명확한 실패만 runtime에서 검사한다.",
+  "표면 token 선택이 문제라면 Smoothie-Qwen 변환본을 별도 checkpoint로 만들어 원본과 비교한다.",
+  "reasoning 구간 전체의 정책이 되풀이해 어긋나면 한국어 SFT와 reward 기반 학습을 별도 후보로 만든다.",
+  "모든 후보에 같은 질문과 생성 조건을 주고 원치 않은 전환·정답·정상 번역·지연·비용을 함께 잰다.",
+  "기준을 통과한 가장 작은 개입만 일부 요청에 배포하고, 회귀가 보이면 이전 model·prompt·guard 조합으로 되돌린다.",
 ] as const;
 
 const NODES = [
@@ -55,7 +55,7 @@ function Diagram({ active }: { active: number }) {
         ))}
       </ol>
       <p className="mt-3 border-l border-primary/45 pl-3 text-[10px] leading-4 text-muted-foreground sm:hidden">
-        세 개입은 고정된 한 순서가 아닙니다. 각각 따로 비교할 수 있고, 이 묶음에서 읽는 RL 논문은 Smoothie 보정 모델 위에 SFT·RL을 추가한 조합 실험입니다.
+        세 개입은 고정된 한 순서가 아니다. 각각 따로 비교할 수 있고, 이 묶음에서 읽는 RL 논문은 Smoothie 보정 모델 위에 SFT·RL을 추가한 조합 실험이다.
       </p>
 
       <svg viewBox="0 0 652 310" className="mx-auto hidden h-auto w-full max-w-[41rem] sm:block" aria-hidden="true">
@@ -93,7 +93,7 @@ function Diagram({ active }: { active: number }) {
           );
         })}
         <text x="328" y="297" textAnchor="middle" className="fill-muted-foreground text-[8.5px]">
-          세 후보는 독립 비교·조합이 가능합니다 · 이 RL 논문은 Smoothie 보정 모델 위에 학습을 추가했습니다
+          세 후보는 따로 비교하거나 조합할 수 있다 · 이 RL 논문은 Smoothie 보정 모델 위에 학습을 추가했다
         </text>
       </svg>
     </div>
@@ -105,9 +105,9 @@ export default function QwenKoreanInterventionViz() {
   return (
     <VizFrame
       eyebrow="한 질문 · 세 개입 지점"
-      title="먼저 실패를 구분한 뒤, 가장 작은 개입부터 같은 조건에서 비교합니다"
-      description="9,600원을 나누고 ‘서울’을 중국어로 번역하는 한 질문을 끝까지 따라갑니다."
-      note="설명용 판단 경로입니다. 논문 수치와 공개 checkpoint가 우리 서비스의 배포 결과를 보장하지 않으므로 실제 값은 별도 평가에서 측정합니다."
+      title="실패부터 구분하고, 가장 작은 개입부터 같은 조건에서 비교"
+      description="9,600원을 나누고 ‘서울’을 중국어로 번역하는 질문 하나를 끝까지 따라간다."
+      note="설명용 판단 경로다. 논문 수치와 공개 checkpoint가 우리 서비스의 배포 결과를 보장하지 않으므로 실제 값은 별도 평가에서 잰다."
       canvasClassName="p-2 sm:p-7"
     >
       <div

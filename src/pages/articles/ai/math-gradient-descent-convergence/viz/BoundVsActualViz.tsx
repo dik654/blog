@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 상한 (3/4)^t: 1, 0.75, 0.5625, 0.4219, 0.3164. q=x²+4y², (1,0)의 실제 점수 (3/4)^(2t): 1, 0.5625, 0.3164, 0.178, 0.1001.
  */
 const SCENES = [
-  { label: "상한", summary: "(3/4)⁴ = 81/256 ≈ 0.3164", bound: true, actual: false, note: "한 번에 3/4를 곱한 값까지만 남을 수 있다는 경계를 네 번 쌓았습니다. 초기 오차를 1로 둔 경우입니다." },
-  { label: "실제 경로 하나", summary: "(3/4)⁸ = 6561/65536 ≈ 0.1001", bound: false, actual: true, note: "q(x,y)=x²+4y²를 (1,0)에서 시작하면 y는 0에 머물고 x만 3/4배가 됩니다. 점수는 x²이므로 한 번에 9/16배입니다." },
-  { label: "나란히 놓으면", summary: "실제 0.1001 < 상한 0.3164", bound: true, actual: true, note: "출발점 t=0에서는 둘 다 1이고, 그 뒤 모든 칸에서 이 경로의 실제 값이 상한 아래입니다. 상한은 매번 정확히 3/4로 변한다는 주장이 아닙니다." },
+  { label: "상한", summary: "(3/4)⁴ = 81/256 ≈ 0.3164", bound: true, actual: false, note: "한 번에 3/4를 곱한 값까지만 남을 수 있다는 경계를 네 번 쌓았다. 초기 오차를 1로 둔 경우다." },
+  { label: "실제 경로 하나", summary: "(3/4)⁸ = 6561/65536 ≈ 0.1001", bound: false, actual: true, note: "q(x,y)=x²+4y²를 (1,0)에서 시작하면 y는 0에 머물고 x만 3/4배가 된다. 점수는 x²이므로 한 번에 9/16배다." },
+  { label: "나란히 놓으면", summary: "실제 0.1001 < 상한 0.3164", bound: true, actual: true, note: "출발점 t=0에서는 둘 다 1이고, 그 뒤 모든 칸에서 이 경로의 실제 값이 상한 아래다. 상한이 매번 정확히 3/4로 변한다는 주장은 아니다." },
 ] as const;
 
 const STEPS = [0, 1, 2, 3, 4];
@@ -26,8 +26,8 @@ export default function BoundVsActualViz() {
   return (
     <SceneShell
       eyebrow="경계와 실제"
-      title="상한은 천천히 내려오고, 이 경로의 실제 오차는 그 아래에 있습니다"
-      description="μ=2, L=8, η=1/8인 예입니다(가정). 윤곽 막대가 오차의 상한, 채운 막대가 q(x,y)=x²+4y²의 (1,0)에서 잰 실제 점수이며, 최솟값이 0이라 점수가 곧 오차입니다."
+      title="상한은 천천히 내려오고, 이 경로의 실제 오차는 그 아래에 있다"
+      description="μ=2, L=8, η=1/8인 예다(가정). 윤곽 막대가 오차의 상한, 채운 막대가 q(x,y)=x²+4y²의 (1,0)에서 잰 실제 점수이며, 최솟값이 0이라 점수가 곧 오차다."
       ariaLabel="반복 횟수별 오차 상한과 실제 오차 비교"
       scenes={SCENES}
       render={(active) => {

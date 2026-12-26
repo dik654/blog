@@ -319,13 +319,13 @@ export const BertObjectiveViz = () => (
   <BertFlow
     id="bert-objectives-modern"
     eyebrow="정답 단위"
-    title="NSP·SOP·RTD는 서로 다른 위치에 label을 붙입니다"
-    description="이름의 연대기가 아니라 example construction과 prediction unit을 비교합니다."
+    title="NSP·SOP·RTD는 서로 다른 위치에 label을 붙인다"
+    description="이름의 연대기가 아니라 example construction과 prediction unit을 비교한다."
     scenes={[
       {
         label: "NSP",
-        title: "[CLS] 하나가 실제 next segment인지 random인지 맞힙니다",
-        note: "Random-document negative는 topic 차이라는 쉬운 단서를 만들 수 있습니다.",
+        title: "[CLS] 하나가 실제 next segment인지 random인지 맞힌다",
+        note: "Random-document negative는 topic 차이라는 쉬운 단서를 만들 수 있다.",
         nodes: [
           { label: "A", sub: "segment", kind: "store" },
           { label: "B", sub: "next/random", kind: "store" },
@@ -334,8 +334,8 @@ export const BertObjectiveViz = () => (
       },
       {
         label: "SOP",
-        title: "같은 문서 A·B가 정상 순서인지 뒤집혔는지 맞힙니다",
-        note: "Topic을 같게 두고 coherence와 order 단서에 더 집중합니다.",
+        title: "같은 문서 A·B가 정상 순서인지 뒤집혔는지 맞힌다",
+        note: "Topic을 같게 두고 coherence와 order 단서에 더 집중한다.",
         nodes: [
           { label: "A→B", sub: "positive", kind: "store" },
           { label: "B→A", sub: "negative", kind: "store" },
@@ -344,8 +344,8 @@ export const BertObjectiveViz = () => (
       },
       {
         label: "RTD",
-        title: "Generator가 바꾼 token인지 각 위치에서 판별합니다",
-        note: "Selected vocabulary 복원보다 조밀한 binary supervision이지만 generator 비용과 label convention이 필요합니다.",
+        title: "Generator가 바꾼 token인지 각 위치에서 판별한다",
+        note: "Selected vocabulary 복원보다 조밀한 binary supervision이지만 generator 비용과 label convention이 필요하다.",
         nodes: [
           { label: "generator", sub: "replace", kind: "gate" },
           { label: "all tokens", sub: "inspect", kind: "store" },
@@ -354,8 +354,8 @@ export const BertObjectiveViz = () => (
       },
       {
         label: "비교",
-        title: "같은 compute·data에서 공통 downstream task로 비교합니다",
-        note: "RoBERTa·ALBERT·ELECTRA는 objective 외 architecture와 recipe도 바뀌므로 단일 요인으로 읽지 않습니다.",
+        title: "같은 compute·data에서 공통 downstream task로 비교한다",
+        note: "RoBERTa·ALBERT·ELECTRA는 objective 외 architecture와 recipe도 바뀌므로 단일 요인으로 읽지 않는다.",
         nodes: [
           { label: "objective", sub: "one change", kind: "gate" },
           { label: "compute", sub: "matched", kind: "store" },
@@ -370,13 +370,13 @@ export const BertTaskHeadViz = () => (
   <BertFlow
     id="bert-heads-modern"
     eyebrow="출력 단위"
-    title="Task가 요구하는 답의 축이 읽을 hidden state를 정합니다"
-    description="Sequence, token, span, retrieval을 출력 tensor와 계산 재사용 기준으로 나눕니다."
+    title="Task가 요구하는 답의 축이 읽을 hidden state를 정한다"
+    description="Sequence, token, span, retrieval을 출력 tensor와 계산 재사용 기준으로 나눈다."
     scenes={[
       {
         label: "문장",
-        title: "[CLS] state 하나를 class logits로 투영합니다",
-        note: "3-class classification은 [B,H]에서 [B,3]을 만듭니다.",
+        title: "[CLS] state 하나를 class logits로 투영한다",
+        note: "3-class classification은 [B,H]에서 [B,3]을 만든다.",
         nodes: [
           { label: "[B,L,H]", sub: "encoder", kind: "store" },
           { label: "hCLS", sub: "[B,H]", kind: "state" },
@@ -385,8 +385,8 @@ export const BertTaskHeadViz = () => (
       },
       {
         label: "토큰",
-        title: "각 token state를 각 위치 label logits로 바꿉니다",
-        note: "NER는 subword-to-label alignment와 PAD loss mask를 별도로 고정합니다.",
+        title: "각 token state를 각 위치 label logits로 바꾼다",
+        note: "NER는 subword-to-label alignment와 PAD loss mask를 별도로 고정한다.",
         nodes: [
           { label: "h₁…hL", sub: "[B,L,H]", kind: "state" },
           { label: "linear", sub: "per token", kind: "gate" },
@@ -395,8 +395,8 @@ export const BertTaskHeadViz = () => (
       },
       {
         label: "구간",
-        title: "각 위치에서 start와 end score 두 개를 만듭니다",
-        note: "Extractive QA는 answer가 input span 안에 있다는 data contract가 필요합니다.",
+        title: "각 위치에서 start와 end score 두 개를 만든다",
+        note: "Extractive QA는 answer가 input span 안에 있다는 data contract가 필요하다.",
         nodes: [
           { label: "tokens", sub: "[B,L,H]", kind: "state" },
           { label: "start", sub: "[B,L]", kind: "gate" },
@@ -405,8 +405,8 @@ export const BertTaskHeadViz = () => (
       },
       {
         label: "검색",
-        title: "함께 읽는 cross와 따로 저장하는 bi-encoder를 구분합니다",
-        note: "Cross는 pair interaction이 강하고 bi는 document vector를 재사용할 수 있습니다.",
+        title: "함께 읽는 cross와 따로 저장하는 bi-encoder를 구분한다",
+        note: "Cross는 pair interaction이 강하고 bi는 document vector를 재사용할 수 있다.",
         nodes: [
           { label: "bi", sub: "cache vectors", kind: "store" },
           { label: "ANN", sub: "candidates", kind: "gate" },

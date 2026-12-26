@@ -12,7 +12,7 @@ export default function EvaluationContractViz() {
   return (
     <VizFrame
       eyebrow="Evaluation contract"
-      title="Model 이름과 score 사이에 있는 실험 조건을 함께 고정합니다"
+      title="Model 이름과 score 사이에 있는 실험 조건을 함께 고정한다"
     >
       <div className="grid gap-5 md:grid-cols-5">
         {axes.map(([title, body]) => (

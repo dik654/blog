@@ -33,7 +33,7 @@ const STATES: readonly SceneState[] = [
       { label: "t4", active: false, written: false },
     ],
     stateLabel: "S₀ → S₁ (t1 만 반영)",
-    note: "t2 의 delta 를 구하려면 S₁ 이 먼저 확정돼야 합니다. 표준 recurrence 는 이렇게 한 step씩 기다립니다.",
+    note: "t2 의 delta 를 구하려면 S₁ 이 먼저 확정돼야 한다. 표준 recurrence 는 이렇게 한 step씩 기다린다.",
     mode: "순차",
     changed: ["t1"],
   },
@@ -45,7 +45,7 @@ const STATES: readonly SceneState[] = [
       { label: "t4", active: false, written: false },
     ],
     stateLabel: "S (chunk 진입 상태, 고정)",
-    note: "Chunk 안 4개 step 전체를 UT transform 으로 한 번에 재표현합니다. C×C 하삼각행렬 역행렬 하나로 t1~t4 의 순차 의존성을 미리 풀어 둡니다.",
+    note: "Chunk 안 4개 step 전체를 UT transform 으로 한 번에 재표현한다. C×C 하삼각행렬 역행렬 하나로 t1~t4 의 순차 의존성을 미리 풀어 둔다.",
     mode: "병렬",
     changed: [],
   },
@@ -57,7 +57,7 @@ const STATES: readonly SceneState[] = [
       { label: "t4", active: true, written: true },
     ],
     stateLabel: "Õ = QSᵀ + (QKᵀ⊙M) Ũ",
-    note: "네 step 의 출력이 하나의 행렬곱으로 동시에 나옵니다. Causal mask M 이 t2 는 t1 만, t4 는 t1~t3 만 보게 막습니다.",
+    note: "네 step 의 출력이 하나의 행렬곱으로 동시에 나온다. Causal mask M 이 t2 는 t1 만, t4 는 t1~t3 만 보게 막는다.",
     mode: "병렬",
     changed: ["t1", "t2", "t3", "t4"],
   },
@@ -69,7 +69,7 @@ const STATES: readonly SceneState[] = [
       { label: "t4", active: false, written: true },
     ],
     stateLabel: "S_next = S + Ũᵀ K",
-    note: "Chunk 전체가 쓴 correction 을 한 번에 합쳐 다음 chunk 로 넘길 상태 하나만 만듭니다. 다음 chunk 는 이 상태만 받고, 그 안에서 다시 병렬로 처리합니다.",
+    note: "Chunk 전체가 쓴 correction 을 한 번에 합쳐 다음 chunk 로 넘길 상태 하나만 만든다. 다음 chunk 는 이 상태만 받고, 그 안에서 다시 병렬로 처리한다.",
     mode: "병렬",
     changed: ["state"],
   },
@@ -81,9 +81,9 @@ export default function FastWeightMemoryAndChunkwiseRecurrenceViz() {
   return (
     <VizFrame
       eyebrow="Delta rule · chunkwise scan"
-      title="같은 기억 쓰기를 한 step씩 기다리거나, chunk 안에서 한꺼번에 계산합니다"
-      description="4개 token 짜리 chunk 하나가 순차 recurrence 형태(왼쪽 장면)와 chunkwise 병렬 형태(오른쪽 장면들)로 같은 결과를 만드는 과정입니다."
-      note="실제 상태는 d×d(수십~수백 차원) 행렬이고 본문 예시는 chunk 를 C=64 로 둡니다 (가정). 그림은 상태를 라벨 하나로, chunk 를 4 step 으로 줄였습니다."
+      title="같은 기억 쓰기를 한 step씩 기다리거나, chunk 안에서 한꺼번에 계산한다"
+      description="4개 token 짜리 chunk 하나가 순차 recurrence 형태(왼쪽 장면)와 chunkwise 병렬 형태(오른쪽 장면들)로 같은 결과를 만드는 과정이다."
+      note="실제 상태는 d×d(수십~수백 차원) 행렬이고 본문 예시는 chunk 를 C=64 로 둔다 (가정). 그림은 상태를 라벨 하나로, chunk 를 4 step 으로 줄였다."
     >
       <div
         id={scenes.playbackId}

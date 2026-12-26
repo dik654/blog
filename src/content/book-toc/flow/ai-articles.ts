@@ -492,4 +492,211 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "agent-verification": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-verification" }, { target: "why-verification" }, { target: "layers" }, { target: "plan-execute-verify" }, { target: "trajectory-effect" }, { target: "release" }],
   },
+  "adversarial-density-ratios": {
+    scenes: [{ target: "overview" }, { target: "optimal-ratio" }, { target: "training-boundary" }],
+  },
+  "bert-pretraining-objectives": {
+    scenes: [{ target: "overview" }, { target: "nsp-sop" }, { target: "rtd" }, { target: "comparison" }],
+  },
+  "bert-task-heads": {
+    scenes: [{ target: "overview" }, { target: "task-head" }, { target: "token-span" }, { target: "retrieval" }],
+  },
+  "capability-price-and-benchmark-saturation": {
+    scenes: [{ target: "overview" }, { target: "quarterly" }, { target: "same-model" }, { target: "task-ledger" }, { target: "small-beats-large" }, { target: "saturation" }, { target: "horizon" }, { target: "budget" }],
+  },
+  "cfg-pushdown-automata": {
+    scenes: [{ target: "overview" }, { target: "regular-cfg-hierarchy" }, { target: "cfg-recursion" }, { target: "pda-stack" }, { target: "lr-glr-parsing" }, { target: "implementation-boundary" }],
+  },
+  "cnn-translation-equivariance": {
+    scenes: [{ target: "overview" }, { target: "equivariance" }, { target: "counterexamples" }, { target: "release" }],
+  },
+  "constitutional-ai": {
+    scenes: [{ target: "overview" }, { target: "constitution" }, { target: "constitutional-ai" }, { target: "evaluation" }],
+  },
+  "depthwise-separable-convolution": {
+    scenes: [{ target: "overview" }, { target: "cost" }, { target: "runtime" }, { target: "paper-mobilenet" }],
+  },
+  "differential-attention": {
+    scenes: [{ target: "problem" }, { target: "paired-maps" }, { target: "mechanism" }, { target: "properties" }, { target: "boundary" }],
+  },
+  "diffusion-language-models": {
+    scenes: [{ target: "ar-vs-diffusion" }, { target: "forward-objective" }, { target: "reverse-sampling" }, { target: "runtime-blocks" }, { target: "world-model-boundary" }],
+  },
+  "fast-weight-memory-and-chunkwise-recurrence": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "gan-conditional-evaluation": {
+    scenes: [{ target: "conditioning" }, { target: "fid" }, { target: "precision-recall" }, { target: "evaluation-protocol" }],
+  },
+  "gan-wasserstein-critics": {
+    scenes: [{ target: "lipschitz" }, { target: "wasserstein-dual" }, { target: "gradient-penalty" }, { target: "spectral-normalization" }],
+  },
+  "generative-identity-diversity": {
+    scenes: [{ target: "overview" }, { target: "seed-null" }, { target: "blend-regression" }, { target: "distillation-bottleneck" }, { target: "bank-capacity" }, { target: "diversity-gate" }],
+  },
+  "generative-measurement-controls": {
+    scenes: [{ target: "overview" }, { target: "identity-metric" }, { target: "style-coverage" }, { target: "roundtrip-floor" }, { target: "instrument-controls" }, { target: "measurement-gate" }],
+  },
+  "gru": {
+    scenes: [{ target: "overview" }, { target: "state-update" }, { target: "reset-placement" }, { target: "budget" }],
+  },
+  "image-lora-dataset-and-captions": {
+    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "pick" }, { target: "captions" }, { target: "draft" }, { target: "steps" }, { target: "grid" }, { target: "sources-check" }],
+  },
+  "imitation-learning-and-policy-generalization": {
+    scenes: [{ target: "overview" }, { target: "imitation-and-behavior-cloning" }, { target: "embodied-data-scaling" }, { target: "policy-generalization-taxonomy" }, { target: "sim-to-real-and-domain-randomization" }, { target: "comparison-and-boundary" }],
+  },
+  "incremental-parsing-tree-sitter": {
+    scenes: [{ target: "overview" }, { target: "lexer-fsm-foundation" }, { target: "parse-tree-cst-ast" }, { target: "incremental-update" }, { target: "error-recovery" }, { target: "decoder-boundary" }],
+  },
+  "kimi-k3-depth-routing": {
+    scenes: [{ target: "overview" }, { target: "depth-attention" }, { target: "block-bound" }, { target: "evidence" }],
+  },
+  "kimi-k3-latent-moe": {
+    scenes: [{ target: "overview" }, { target: "activation" }, { target: "balancing" }, { target: "release" }],
+  },
+  "kimi-k3-sequence-mixer": {
+    scenes: [{ target: "overview" }, { target: "decay" }, { target: "hybrid" }, { target: "position" }],
+  },
+  "kto": {
+    scenes: [{ target: "overview" }, { target: "binary-feedback" }, { target: "kto" }, { target: "evaluation" }],
+  },
+  "learned-sparse-attention": {
+    scenes: [{ target: "overview" }, { target: "fixed-vs-learned" }, { target: "scoring" }, { target: "indexer-small" }, { target: "training" }, { target: "cost" }, { target: "compress" }, { target: "share" }, { target: "claims" }, { target: "limits" }],
+  },
+  "llm-dataset-engineering-and-cleaning": {
+    scenes: [{ target: "problem" }, { target: "pipeline" }, { target: "quality" }, { target: "dedup-contamination" }, { target: "annotation" }, { target: "mixture" }, { target: "paper-scope" }],
+  },
+  "looped-depth-and-recursive-models": {
+    scenes: [{ target: "overview" }, { target: "structure" }, { target: "ledger" }, { target: "count" }, { target: "hrm" }],
+  },
+  "masked-edit-verb-routing": {
+    scenes: [{ target: "overview" }, { target: "model-disposition" }, { target: "hand-hint" }, { target: "mask-polarity" }, { target: "style-scale" }, { target: "routing-gate" }],
+  },
+  "math-gradient-descent-convergence": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "update" }, { target: "step-size" }, { target: "convergence" }, { target: "source" }, { target: "stopping-boundary" }],
+  },
+  "math-high-dimensional-geometry": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "problem" }, { target: "names" }, { target: "distance" }, { target: "concentration" }, { target: "jl-lemma" }, { target: "probability" }, { target: "source" }, { target: "intrinsic-dimension" }, { target: "latent-representation" }, { target: "applications" }],
+  },
+  "math-numerical-precision-stability": {
+    scenes: [{ target: "problem" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "precision" }, { target: "rounding-trace" }, { target: "code-storage" }, { target: "code-rounding" }, { target: "formats" }, { target: "stability" }, { target: "underflow" }, { target: "cancellation" }, { target: "shape" }, { target: "applications" }, { target: "limits" }, { target: "review" }],
+  },
+  "math-optimization-convexity": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "convexity" }, { target: "smoothness" }, { target: "curvature-range" }, { target: "source" }, { target: "boundaries" }],
+  },
+  "math-optimization-objectives": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "feasible-set" }, { target: "minimizer" }, { target: "source" }, { target: "boundaries" }],
+  },
+  "matrix-orthogonal-optimizers": {
+    scenes: [{ target: "overview" }, { target: "why" }, { target: "hand-calc" }, { target: "practice" }, { target: "debate" }],
+  },
+  "moe-routing-and-load-balancing": {
+    scenes: [{ target: "problem" }, { target: "loss" }, { target: "bias" }, { target: "collapse" }, { target: "sparsity" }, { target: "evidence" }],
+  },
+  "multi-head-latent-attention-mechanics": {
+    scenes: [{ target: "problem" }, { target: "kv-projection" }, { target: "decoupled-rope" }, { target: "content-position" }, { target: "weight-absorption" }, { target: "boundary" }],
+  },
+  "multimodal-retrieval-and-visual-grounding": {
+    scenes: [{ target: "overview" }, { target: "similarity" }, { target: "document-retrieval" }, { target: "grounding" }, { target: "vision-loop" }, { target: "retrieval-evidence" }],
+  },
+  "negative-result-3d-face-control": {
+    scenes: [{ target: "overview" }, { target: "winding-bug" }, { target: "shape-survival" }, { target: "seed-control" }, { target: "broken-not-different" }, { target: "negative-gate" }],
+  },
+  "normalizing-flows": {
+    scenes: [{ target: "overview" }, { target: "change-of-variables" }, { target: "failure-boundary" }],
+  },
+  "open-r1": {
+    scenes: [{ target: "overview" }, { target: "sft-process" }, { target: "grpo-process" }, { target: "reward-system" }, { target: "data-pipeline" }, { target: "evaluation" }],
+  },
+  "orpo": {
+    scenes: [{ target: "overview" }, { target: "pair-contract" }, { target: "orpo" }, { target: "evaluation" }],
+  },
+  "qwen-korean-consistency": {
+    scenes: [{ target: "overview" }, { target: "prompt-level" }, { target: "smoothie-qwen" }, { target: "rl-approach" }, { target: "runtime-guard" }, { target: "decision-matrix" }],
+  },
+  "qwen-korean-reasoning-posttraining": {
+    scenes: [{ target: "overview" }, { target: "rl-approach" }, { target: "sft-start" }, { target: "reward-mix" }, { target: "group-advantage" }, { target: "dr-grpo" }, { target: "oracle-judge" }, { target: "results" }],
+  },
+  "reconstruction-anomaly-detection": {
+    scenes: [{ target: "overview" }, { target: "threshold" }, { target: "failure" }, { target: "release" }],
+  },
+  "rectifier-activations": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "parts" }, { target: "why-negative-path" }, { target: "names" }, { target: "trace" }, { target: "relu" }, { target: "negative-slope" }, { target: "self-normalization" }, { target: "dying-relu" }, { target: "comparison" }],
+  },
+  "reference-identity-pose-separation": {
+    scenes: [{ target: "overview" }, { target: "reference-coupling" }, { target: "attention-injection" }, { target: "skeleton-ambiguity" }, { target: "three-signals" }, { target: "separation-gate" }],
+  },
+  "removal-is-not-inpainting": {
+    scenes: [{ target: "overview" }, { target: "absence-not-drawable" }, { target: "propagation" }, { target: "tool-contract" }, { target: "two-stage-rejected" }, { target: "remove-gate" }],
+  },
+  "reward-design-for-verifiable-rl": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "comparison" }, { target: "limits" }],
+  },
+  "rl-foundations-for-llm-post-training": {
+    scenes: [{ target: "problem" }, { target: "return" }, { target: "on-vs-off-policy" }, { target: "policy-gradient" }, { target: "credit-assignment" }],
+  },
+  "rnn-language-model": {
+    scenes: [{ target: "overview" }, { target: "language-model" }, { target: "loss" }, { target: "generation" }],
+  },
+  "roi-resolution-identity-budget": {
+    scenes: [{ target: "overview" }, { target: "token-budget" }, { target: "denoise-window" }, { target: "roi-crop" }, { target: "upscale-known-answer" }, { target: "resolution-gate" }],
+  },
+  "sam3-promptable-concept-segmentation": {
+    scenes: [{ target: "overview" }, { target: "pcs-task" }, { target: "detector" }, { target: "presence-head" }, { target: "video-tracker" }, { target: "data-engine" }],
+  },
+  "score-based-generative-models": {
+    scenes: [{ target: "overview" }, { target: "gaussian-score" }, { target: "noise-score" }],
+  },
+  "smoothie-qwen-weight-editing": {
+    scenes: [{ target: "overview" }, { target: "smoothie-qwen" }, { target: "risk-scale" }, { target: "risk-tokens" }, { target: "renormalize" }, { target: "paired-eval" }],
+  },
+  "spiking-neural-networks": {
+    scenes: [{ target: "answer" }, { target: "lif-dynamics" }, { target: "names" }, { target: "surrogate-gradient" }, { target: "bptt" }, { target: "brain-boundary" }, { target: "hardware" }, { target: "real-code" }, { target: "decision" }],
+  },
+  "subword-static-embeddings": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "ngrams" }, { target: "collisions" }, { target: "static-contextual" }, { target: "paper-fasttext" }, { target: "source-rows" }, { target: "source-hash" }, { target: "source-vector" }, { target: "source-update" }, { target: "unicode" }, { target: "release" }, { target: "evaluation" }, { target: "limits" }, { target: "review" }],
+  },
+  "synthetic-data-and-data-flywheel": {
+    scenes: [{ target: "problem" }, { target: "generation-sources" }, { target: "verifier-filtering" }, { target: "difficulty-curriculum" }, { target: "trajectory-mining" }, { target: "flywheel-loop" }, { target: "paper-scope" }],
+  },
+  "text-unicode-encoding": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "case-move" }, { target: "names" }, { target: "bits-bytes" }, { target: "code-points" }, { target: "utf-8" }, { target: "normalization" }, { target: "offsets" }, { target: "source-decode" }, { target: "source-normalize" }, { target: "source-boundaries" }, { target: "source-units" }, { target: "validation" }, { target: "roundtrip" }, { target: "applications" }, { target: "limits" }, { target: "review" }],
+  },
+  "total-vs-active-parameters": {
+    scenes: [{ target: "overview" }, { target: "hand" }, { target: "real" }, { target: "trend" }, { target: "outside" }, { target: "asym" }, { target: "scores" }],
+  },
+  "vision-language-navigation": {
+    scenes: [{ target: "overview" }, { target: "vln-taxonomy" }, { target: "slam-controller-and-selective-reasoning" }, { target: "trajectory-and-spatial-temporal-memory" }, { target: "two-level-alignment" }, { target: "comparison-and-boundary" }],
+  },
+  "visual-representation-tokenizers": {
+    scenes: [{ target: "objective" }, { target: "reconstruction" }, { target: "semantic" }, { target: "world-state" }],
+  },
+  "word2vec-negative-sampling": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "sgns" }, { target: "gradient" }, { target: "noise" }, { target: "count-prior" }, { target: "duplicates" }, { target: "subsampling" }, { target: "paper-negative-sampling" }, { target: "source-noise" }, { target: "source-update" }, { target: "source-policy" }, { target: "source-filter" }, { target: "limits" }, { target: "review" }],
+  },
+  "word2vec-prediction-objectives": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "why" }, { target: "names" }, { target: "cbow" }, { target: "mean-gradient" }, { target: "skipgram" }, { target: "reduction" }, { target: "hierarchical" }, { target: "path-probability" }, { target: "huffman" }, { target: "huffman-proof" }, { target: "paper-word2vec-objectives" }, { target: "source-tree" }, { target: "source-cbow" }, { target: "source-update" }, { target: "source-tree-boundary" }, { target: "limits" }, { target: "review" }],
+  },
+  "agent-frameworks": {
+    scenes: [{ target: "overview" }, { target: "direct-loop" }, { target: "recovery-contract" }, { target: "langchain" }, { target: "graph-state" }, { target: "checkpoint" }, { target: "replay" }],
+  },
+  "agent-runtime-selection": {
+    scenes: [{ target: "overview" }, { target: "comparison" }, { target: "experiment" }, { target: "versioning" }],
+  },
+  "llm-guardrails-and-output-validation": {
+    scenes: [{ target: "problem" }, { target: "rule-vs-model" }, { target: "fp-fn-tradeoff" }, { target: "validation-methods" }, { target: "human-approval-gate" }],
+  },
+  "mcp-primitives": {
+    scenes: [{ target: "overview" }, { target: "three-primitives" }, { target: "tool-contract" }, { target: "list-cache" }],
+  },
+  "mcp-server-operations": {
+    scenes: [{ target: "overview" }, { target: "authorization" }, { target: "retry-receipt" }, { target: "release" }],
+  },
+  "mcp-transports": {
+    scenes: [{ target: "overview" }, { target: "stdio" }, { target: "streamable-http" }, { target: "lifetimes" }],
+  },
+  "multi-agent-implementation": {
+    scenes: [{ target: "overview" }, { target: "architecture" }, { target: "langgraph" }, { target: "crewai" }, { target: "manufacturing" }],
+  },
 };

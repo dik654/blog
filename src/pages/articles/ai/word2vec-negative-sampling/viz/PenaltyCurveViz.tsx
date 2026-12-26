@@ -15,17 +15,17 @@ const X_TICKS = [-4, -2, 0, 1, 2, 4].map((at) => ({ at, text: String(at) }));
 const Y_TICKS = [0, 1, 2, 3, 4].map((at) => ({ at, text: String(at) }));
 
 const SCENES = [
-  { label: "관찰 cat", summary: "s=1 → 약 0.313262", note: "표시 1인 짝은 점수가 높을수록 벌점이 작습니다. 점수 1에서 벌점은 약 0.313262입니다." },
-  { label: "추첨 red·dog", summary: "s=1 → 약 1.313262", note: "표시 0인 짝은 곡선이 좌우로 뒤집혀 점수가 낮을수록 벌점이 작습니다. 같은 점수 1인데 벌점은 약 1.313262로 더 큽니다." },
-  { label: "세 벌점의 합", summary: "L ≈ 2.939785", note: "cat 한 건과 red·dog 두 건의 벌점을 더합니다. 추첨 결과를 red와 dog로 고정하고 아직 표를 고치지 않은 상태의 값입니다." },
+  { label: "관찰 cat", summary: "s=1 → 약 0.313262", note: "표시 1인 짝은 점수가 높을수록 벌점이 작다. 점수 1에서 벌점은 약 0.313262다." },
+  { label: "추첨 red·dog", summary: "s=1 → 약 1.313262", note: "표시 0인 짝은 곡선이 좌우로 뒤집혀 점수가 낮을수록 벌점이 작다. 같은 점수 1인데 벌점은 약 1.313262로 더 크다." },
+  { label: "세 벌점의 합", summary: "L ≈ 2.939785", note: "cat 한 건과 red·dog 두 건의 벌점을 더한다. 추첨 결과를 red와 dog로 고정하고 아직 표를 고치지 않은 상태의 값이다." },
 ] as const;
 
 export default function PenaltyCurveViz() {
   return (
     <SceneShell
       eyebrow="같은 점수, 다른 벌점"
-      title="표시에 따라 점수 1의 벌점이 달라집니다"
-      description="가로는 점수 s, 세로는 벌점입니다. 파란 곡선이 관찰(표시 1), 주황 곡선이 추첨(표시 0)이며 σ는 6절의 sigmoid입니다."
+      title="표시에 따라 점수 1의 벌점이 달라진다"
+      description="가로는 점수 s, 세로는 벌점이다. 파란 곡선이 관찰(표시 1), 주황 곡선이 추첨(표시 0)이며 σ는 6절의 sigmoid다."
       ariaLabel="표시 1과 표시 0의 벌점 곡선에서 점수 1의 벌점과 세 벌점의 합"
       scenes={SCENES}
       render={(active) => (

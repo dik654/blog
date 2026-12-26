@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 입력 10의 0.999955와 0.000045, W=1·b=0일 때 dW 0.629962·db 0.314981, 계단 2→1·−2→0, Tanh 2→0.964028·기울기 0.070651·0.211952.
  * 질문 하나: 값을 어떻게 바꾸고, 그 자리의 변화율은 어떻게 돌려보낼까?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "활성화 함수"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "활성화 함수"], origin: { x: 66, y: 196 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

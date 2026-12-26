@@ -18,9 +18,9 @@ const Y0 = 28;
 const XS = [28, 130, 232] as const;
 
 const SCENES = [
-  { label: "한 판", summary: "224 × 224 = 50,176", note: "세로 224칸, 가로 224칸인 판 하나에 50,176칸이 있습니다. 칸마다 색 값 하나가 들어갑니다." },
-  { label: "세 판", summary: "50,176 × 3 = 150,528", note: "칸마다 색 channel이 3개라 같은 크기의 판이 세 장입니다. 그래서 한 image를 적는 색상 좌표는 150,528개입니다." },
-  { label: "칸 하나가 좌표 하나", summary: "이미지 한 장 = 점 하나", note: "칸 하나가 좌표 하나이므로 이미지 한 장은 150,528칸 공간의 점 하나입니다. 이 값은 주변 차원입니다." },
+  { label: "한 판", summary: "224 × 224 = 50,176", note: "세로 224칸, 가로 224칸인 판 하나에 50,176칸이 있다. 칸마다 색 값 하나가 들어간다." },
+  { label: "세 판", summary: "50,176 × 3 = 150,528", note: "칸마다 색 channel이 3개라 같은 크기의 판이 세 장이다. 그래서 image 한 장을 적는 색상 좌표는 150,528개다." },
+  { label: "칸 하나가 좌표 하나", summary: "이미지 한 장 = 점 하나", note: "칸 하나가 좌표 하나이므로 이미지 한 장은 150,528칸 공간의 점 하나다. 이 값이 주변 차원이다." },
 ] as const;
 
 function Plate({ x, active, name }: { x: number; active: boolean; name: string }) {
@@ -45,9 +45,9 @@ export default function ImageTensorViz() {
   return (
     <SceneShell
       eyebrow="칸 수의 곱셈"
-      title="224 × 224 × 3은 같은 크기의 판 세 장에 든 칸 수입니다"
-      description="판 하나가 색 channel 하나이고 작은 칸 하나가 숫자 하나입니다."
-      note="224칸을 8칸으로 줄여 그렸습니다. 칸 수는 본문의 값입니다."
+      title="224 × 224 × 3은 같은 크기의 판 세 장에 든 칸 수다"
+      description="판 하나가 색 channel 하나이고 작은 칸 하나가 숫자 하나다."
+      note="224칸을 8칸으로 줄여 그렸다. 칸 수는 본문의 값이다."
       ariaLabel="이미지 한 장의 칸을 판 세 장으로 나누어 센 그림"
       scenes={SCENES}
       render={(active) => (

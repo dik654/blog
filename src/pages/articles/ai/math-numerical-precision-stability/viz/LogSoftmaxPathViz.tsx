@@ -32,19 +32,19 @@ function Lane({ y, title, boxes, shown, tone, last }: { y: number; title: string
 }
 
 const SCENES = [
-  { label: "작은 항의 exp", summary: "exp(−1000) → 0", shownA: 1, shownB: 0, note: "입력 [0,−1000]은 이미 최댓값이 0이라 뺄 것이 없습니다. 실행 환경에서 exp(−1000)은 0으로 반올림됩니다." },
-  { label: "비중 만들기", summary: "분모 1 · 둘째 비중 0", shownA: 2, shownB: 0, note: "분모에는 1이 남아 나눗셈은 문제없지만 둘째 비중이 0으로 저장됩니다." },
-  { label: "그 뒤의 로그", summary: "log 0 → 원래 값 없음", shownA: 3, shownB: 0, note: "실수 로그는 0에서 정의되지 않습니다. 저장된 0에서는 원래 크기 −1000을 되살릴 수 없습니다." },
-  { label: "로그를 먼저 정리", summary: "−1000 − 0 = −1000", shownA: 3, shownB: 3, note: "나눗셈의 로그를 차로 바꾸면 작은 비중을 저장하지 않습니다. 공통 보정 log(1+e⁻¹⁰⁰⁰)이 0으로 계산되어 −1000이 보존됩니다." },
+  { label: "작은 항의 exp", summary: "exp(−1000) → 0", shownA: 1, shownB: 0, note: "입력 [0,−1000]은 이미 최댓값이 0이라 뺄 것이 없다. 실행 환경에서 exp(−1000)은 0으로 반올림된다." },
+  { label: "비중 만들기", summary: "분모 1 · 둘째 비중 0", shownA: 2, shownB: 0, note: "분모에는 1이 남아 나눗셈은 문제없지만 둘째 비중이 0으로 저장된다." },
+  { label: "그 뒤의 로그", summary: "log 0 → 원래 값 없음", shownA: 3, shownB: 0, note: "실수의 로그는 0에서 정의되지 않는다. 저장된 0에서는 원래 크기 −1000을 되살릴 수 없다." },
+  { label: "로그를 먼저 정리", summary: "−1000 − 0 = −1000", shownA: 3, shownB: 3, note: "나눗셈의 로그를 차로 바꾸면 작은 비중을 저장하지 않는다. 공통 보정 log(1+e⁻¹⁰⁰⁰)이 0으로 계산되어 −1000이 남는다." },
 ] as const;
 
 export default function LogSoftmaxPathViz() {
   return (
     <SceneShell
       eyebrow="계산 순서의 두 갈래"
-      title="비중을 먼저 저장하면 로그로 가는 길이 막힙니다"
-      description="입력 [0,−1000]의 둘째 항을 두 순서로 계산합니다. 왼쪽에서 오른쪽으로 진행합니다."
-      note="입력은 본문의 가정입니다. 구현은 exp, 합산, log의 정확도와 누산 형식에 영향을 받습니다."
+      title="비중을 먼저 저장하면 로그로 가는 길이 막힌다"
+      description="입력 [0,−1000]의 둘째 항을 두 순서로 계산한다. 왼쪽에서 오른쪽으로 진행한다."
+      note="입력은 본문의 가정이다. 구현은 exp, 합산, log의 정확도와 누산 형식에 영향을 받는다."
       ariaLabel="비중을 먼저 구할 때와 로그를 먼저 정리할 때의 계산 경로"
       scenes={SCENES}
       render={(active) => {

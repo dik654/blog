@@ -10,10 +10,10 @@ const EVOLVED = 250000;
 const PICKED = 70000;
 
 const SCENES = [
-  { label: "In-Depth: 같은 지시를 더 어렵게", summary: "다섯 방법 중 하나", note: "seed instruction 하나에 다섯 방법 중 하나를 적용해 더 어렵게 다시 씁니다." },
-  { label: "In-Breadth: 옆으로 넓히기", summary: "같은 영역의 더 드문 지시", note: "또는 더 어렵게 고치는 대신 같은 영역에서 더 드문 새 instruction을 만듭니다." },
-  { label: "Elimination: 진화 결과 거르기", summary: "두 경우를 제거", note: "정보 이득이 없거나 모델이 답을 만들지 못한 결과를 거릅니다. 빠지는 개수는 글에 없습니다." },
-  { label: "4 epoch(진화 4회) 뒤의 규모", summary: "52,000 → 250,000개", note: `seed의 약 ${(EVOLVED / SEED).toFixed(1)}배가 되고, 그 ${Math.round((PICKED / EVOLVED) * 100)}%인 70,000개를 뽑아 학습에 썼습니다.` },
+  { label: "In-Depth: 같은 지시를 더 어렵게", summary: "다섯 방법 중 하나", note: "seed instruction 하나에 다섯 방법 중 하나를 적용해 더 어렵게 다시 쓴다." },
+  { label: "In-Breadth: 옆으로 넓히기", summary: "같은 영역의 더 드문 지시", note: "더 어렵게 고치는 대신 같은 영역에서 더 드문 새 instruction을 만드는 길도 있다." },
+  { label: "Elimination: 진화 결과 거르기", summary: "두 경우를 제거", note: "정보 이득이 없거나 모델이 답을 만들지 못한 결과를 거른다. 빠지는 개수는 글에 없다." },
+  { label: "4 epoch(진화 4회) 뒤의 규모", summary: "52,000 → 250,000개", note: `seed의 약 ${(EVOLVED / SEED).toFixed(1)}배가 되고, 그 ${Math.round((PICKED / EVOLVED) * 100)}%인 70,000개를 뽑아 학습에 썼다.` },
 ] as const;
 
 function Box({ on, children }: { on: boolean; children: ReactNode }) {
@@ -36,8 +36,8 @@ export default function EvolInstructBranchViz() {
   return (
     <SceneShell
       eyebrow="Evol-Instruct"
-      title="한 instruction은 깊어지거나 넓어진 뒤 거름을 지나 pool에 남습니다"
-      description="Alpaca의 instruction 52,000개가 seed입니다. 한 개의 길을 따라간 뒤 전체 규모를 봅니다."
+      title="깊어지거나 넓어진 뒤 거름을 지나는 instruction"
+      description="Alpaca의 instruction 52,000개가 seed다. 한 개의 길을 따라간 뒤 전체 규모를 본다."
       ariaLabel="Evol-Instruct의 In-Depth, In-Breadth, Elimination 갈래와 4 epoch 뒤의 규모"
       scenes={SCENES}
       render={(index) =>

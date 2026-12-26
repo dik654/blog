@@ -21,9 +21,9 @@ const SAMPLE_KS = Array.from({ length: 61 }, (_, index) => K_MIN + (index * (K_M
 const curve = (j: number) => SAMPLE_KS.map((k) => `${xOf(k).toFixed(1)},${yOf(sd(j, k)).toFixed(1)}`).join(" ");
 
 const SCENES = [
-  { label: "K = 128", summary: "J 0.8에서 표준편차 ≈ 0.035", note: "J ≈ 0.8인 near-duplicate 후보에 해시 128개를 쓰면 추정치가 흔들리는 폭은 표준편차로 약 0.035입니다." },
-  { label: "K = 512", summary: "4배 늘려 ≈ 0.018", note: "해시를 4배로 늘려도 표준편차는 절반 정도입니다. K의 제곱근에 반비례하기 때문입니다. 곡선은 눕지만 0에 닿지 않으므로 판정에는 threshold와 오차 범위를 함께 적어야 합니다." },
-  { label: "J가 0.5에 가까우면", summary: "K 128: ≈ 0.044, K 512: ≈ 0.022", note: "같은 K에서도 J가 0.5에 가까울수록 한 번의 일치 시행이 갖는 분산이 커서 곡선이 위로 올라갑니다. J(1−J)가 0.16에서 0.25로 커진 결과입니다." },
+  { label: "K = 128", summary: "J 0.8에서 표준편차 ≈ 0.035", note: "J ≈ 0.8인 near-duplicate 후보에 해시 128개를 쓰면, 추정치가 흔들리는 폭은 표준편차로 약 0.035다." },
+  { label: "K = 512", summary: "4배 늘려 ≈ 0.018", note: "해시를 4배로 늘려도 표준편차는 절반 정도인데, K의 제곱근에 반비례하기 때문이다. 곡선은 눕지만 0에 닿지 않으니 판정에는 threshold와 오차 범위를 함께 적어야 한다." },
+  { label: "J가 0.5에 가까우면", summary: "K 128: ≈ 0.044, K 512: ≈ 0.022", note: "K가 같아도 J가 0.5에 가까우면 일치 시행 한 번의 분산이 커서 곡선이 위로 올라간다. J(1−J)가 0.16에서 0.25로 커진 결과다." },
 ] as const;
 
 const MARKS: readonly (readonly { j: number; k: number }[])[] = [
@@ -36,8 +36,8 @@ export default function MinHashErrorViz() {
   return (
     <SceneShell
       eyebrow="해시 개수와 오차"
-      title="해시를 4배 늘려도 오차는 절반으로 줄어듭니다"
-      description="가로는 해시 함수 개수 K, 세로는 표준편차, 즉 추정치가 참값 J 주변에서 흔들리는 폭입니다. 해시 함수끼리 독립이라는 가정의 식 √(J(1−J)/K)로 그렸습니다."
+      title="해시를 4배 늘려도 오차는 절반"
+      description="가로는 해시 함수 개수 K, 세로는 표준편차, 즉 추정치가 참값 J 주변에서 흔들리는 폭이다. 해시 함수끼리 독립이라는 가정의 식 √(J(1−J)/K)로 그렸다."
       ariaLabel="해시 함수 개수에 따라 MinHash 추정의 표준편차가 줄어드는 곡선"
       scenes={SCENES}
       render={(active) => (

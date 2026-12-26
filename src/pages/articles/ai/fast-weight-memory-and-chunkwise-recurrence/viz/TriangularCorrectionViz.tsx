@@ -9,17 +9,17 @@ const SCENES = [
   {
     label: "첫 token: 빈 기억에서 시작",
     summary: "u₁ = (2,0) − 0 = (2,0)",
-    note: "초기 기억 M₀가 0이라 k₁로 읽어도 0입니다. 첫 correction u₁은 값 v₁=(2,0) 그대로입니다.",
+    note: "초기 기억 M₀가 0이라 k₁로 읽어도 0이다. 첫 correction u₁은 값 v₁=(2,0) 그대로다.",
   },
   {
     label: "둘째 token: 첫 쓰기를 읽고 뺌",
     summary: "u₂ = (0,3) − 0.6×u₁ = (−1.2,3)",
-    note: "u₁을 쓴 기억을 k₂로 읽으면 u₁에 두 주소의 내적 0.6을 곱한 (1.2,0)이 나옵니다. 그래서 u₂는 u₁이 정해진 뒤에야 계산됩니다.",
+    note: "u₁을 쓴 기억을 k₂로 읽으면 u₁에 두 주소의 내적 0.6을 곱한 (1.2,0)이 나온다. 그래서 u₂는 u₁이 정해진 뒤에야 계산된다.",
   },
   {
     label: "한 식으로 묶기",
     summary: "u₂ + 0.6u₁ = v₂",
-    note: "빼던 항을 왼쪽으로 옮기면 더하기가 됩니다. 대각선 1과 그 아래 0.6만 있는 행렬로 두 correction을 한 번에 적은 것이 (I+L)U=diag(β)V이고, β=1이라 오른쪽은 V입니다. 위 행에서 u₁을 구하고 그 값을 아래 행에 넣어 u₂를 구합니다.",
+    note: "빼던 항을 왼쪽으로 옮기면 더하기가 된다. 대각선 1과 그 아래 0.6만 있는 행렬로 두 correction을 한 번에 적은 것이 (I+L)U=diag(β)V이고, β=1이라 오른쪽은 V다. 위 행에서 u₁을 구하고 그 값을 아래 행에 넣어 u₂를 구한다.",
   },
 ] as const;
 
@@ -30,8 +30,8 @@ export default function TriangularCorrectionViz() {
   return (
     <SceneShell
       eyebrow="순차 의존성을 식 하나로"
-      title="둘째 correction이 첫째에 기대는 관계가 대각선 아래 한 칸이 됩니다"
-      description="3절의 두 쌍을 빈 기억 M₀=0부터 순서대로 쓰며, β=1·decay 없음으로 둡니다. correction u는 실제로 기억에 더하는 값입니다."
+      title="둘째 correction이 첫째에 기대는 관계가 대각선 아래 한 칸이 된다"
+      description="3절의 두 쌍을 빈 기억 M₀=0부터 순서대로 쓰며, β=1·decay 없음으로 둔다. correction u는 실제로 기억에 더하는 값이다."
       ariaLabel="두 token의 correction을 순서대로 구하고 하삼각 연립식으로 묶는 과정"
       scenes={SCENES}
       render={(active) => {

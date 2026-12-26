@@ -14,10 +14,10 @@ const EXPERTS = [
 const Q = 2;
 
 const SCENES = [
-  { label: "목표 load", summary: "q = 8 × 1 ÷ 4 = 2", note: "Token 8개가 expert 1개씩 고르면 assignment는 8개입니다. 이를 expert 4개에 고르게 나누면 expert당 목표는 2번입니다. 점 하나가 token 하나의 margin Δ(이 expert가 Top-k 경계보다 얼마나 위(+)·아래(−)에 있는지)이고, 값은 설명용입니다(가정)." },
-  { label: "이번 step", summary: "선택 5번 · 0번 (목표 2)", note: "0보다 오른쪽에 있는 점을 이번 step에 선택된 token으로 둡니다(가정). 한 expert는 목표보다 3번 많고 다른 expert는 한 번도 선택되지 않았습니다." },
-  { label: "0.75 quantile", summary: "cutoff 0.65 · −0.3", note: "목표 quantile 위치는 1 − k/n = 0.75입니다. 여덟 점을 정렬해 6번째와 7번째 사이(여기서는 두 값의 가운데, 가정)를 자르면 오른쪽에 정확히 2개가 남습니다. 이 cutoff의 부호를 뒤집은 값이 bias b입니다." },
-  { label: "다음 step", summary: "b = −0.65 · +0.3 → 2번씩", note: "Bias는 다음 step의 Top-k 선택에만 더합니다. 같은 분포가 다시 온다고 가정하면 두 expert 모두 2번씩 선택됩니다. 선택된 expert의 output을 합칠 mixture weight는 bias가 아니라 raw score로 계산합니다." },
+  { label: "목표 load", summary: "q = 8 × 1 ÷ 4 = 2", note: "Token 8개가 expert를 1개씩 고르면 assignment는 8개이고, expert 4개에 고르게 나누면 expert당 목표는 2번이다. 점 하나는 token 하나의 margin Δ(이 expert가 Top-k 경계보다 얼마나 위(+)·아래(−)에 있는지)이며 값은 설명용이다(가정)." },
+  { label: "이번 step", summary: "선택 5번 · 0번 (목표 2)", note: "0보다 오른쪽에 있는 점을 이번 step에 선택된 token으로 둔다(가정). 한 expert는 목표보다 3번 더 뽑혔는데 다른 expert는 한 번도 뽑히지 않았다." },
+  { label: "0.75 quantile", summary: "cutoff 0.65 · −0.3", note: "목표 quantile 위치는 1 − k/n = 0.75다. 여덟 점을 정렬해 6번째와 7번째 사이(여기서는 두 값의 가운데, 가정)를 자르면 오른쪽에 정확히 2개가 남고, 이 cutoff의 부호를 뒤집은 값이 bias b다." },
+  { label: "다음 step", summary: "b = −0.65 · +0.3 → 2번씩", note: "Bias는 다음 step의 Top-k 선택에만 더한다. 같은 분포가 다시 온다고 가정하면 두 expert 모두 2번씩 뽑힌다. 뽑힌 expert의 output을 합칠 mixture weight는 bias를 빼고 raw score로 계산한다." },
 ] as const;
 
 const W = 360;
@@ -68,9 +68,9 @@ export default function QuantileBalanceViz() {
   return (
     <KimiSceneShell
       eyebrow="m = 8 · n = 4 · k = 1"
-      title="Cutoff를 옮기면 붐비는 expert는 덜, 한가한 expert는 더 선택됩니다"
-      description="Expert 네 개 중 두 개만 그렸습니다. 점 하나가 token 하나의 margin이고, 0보다 오른쪽이면 그 token이 이 expert를 고른 것으로 둡니다(가정). 초록 점이 선택입니다."
-      note="다른 expert와의 겹침·tie·histogram 근사를 무시한 이상화입니다. 실제로는 매 batch load가 정확히 q가 되지 않습니다."
+      title="Cutoff를 옮기면 붐비는 expert는 덜, 한가한 expert는 더 선택된다"
+      description="Expert 네 개 중 두 개만 그렸다. 점 하나가 token 하나의 margin이고, 0보다 오른쪽이면 그 token이 이 expert를 고른 것으로 둔다(가정). 초록 점이 선택이다."
+      note="다른 expert와의 겹침·tie·histogram 근사를 무시한 이상화다. 실제로는 매 batch load가 정확히 q가 되지 않는다."
       ariaLabel="Quantile balancing으로 두 expert의 다음 step 선택 횟수를 목표 2로 맞추는 과정"
       scenes={SCENES}
       render={(active) => (

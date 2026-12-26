@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * q(z=1|x)=.25일 때 G=.213, q=4/7일 때 G=0과 ELBO=log p(x)=−1.050.
  * 질문 하나: 보이지 않는 원인이 있을 때 관측값의 확률을 어떻게 구하나?
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "생성 모델의 출발점", "숨은 원인"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "생성 모델의 출발점", "숨은 원인"], origin: { x: 222, y: 173 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

@@ -7,33 +7,33 @@ const SCENES = ["기준선", "부족한 책임", "후보 대조", "장애 실험
 const DETAILS = [
   {
     signal: "[M] 아직 미측정",
-    title: "Direct SDK로 A-104를 먼저 끝냅니다",
-    question: "직접 만든 loop·state DB·작업 키만으로 승인 대기와 장애 재개를 설명할 수 있습니까?",
-    result: "가장 작은 동작 기준선을 남깁니다.",
+    title: "Direct SDK로 A-104를 먼저 끝낸다",
+    question: "직접 만든 loop·state DB·작업 키만으로 승인 대기와 장애 재개를 설명할 수 있는가?",
+    result: "가장 작은 동작 기준선을 남긴다.",
   },
   {
     signal: "[A] 요구사항",
-    title: "반복 구현되는 책임만 표시합니다",
-    question: "Checkpoint, interrupt, replay, trace 중 실제로 어느 책임이 코드 곳곳에 흩어졌습니까?",
-    result: "후보가 가져가야 할 상태를 먼저 확정합니다.",
+    title: "반복 구현되는 책임만 표시한다",
+    question: "Checkpoint, interrupt, replay, trace 중 실제로 어느 책임이 코드 곳곳에 흩어졌는가?",
+    result: "후보가 가져가야 할 상태를 먼저 확정한다.",
   },
   {
     signal: "[O] 공식 문서",
-    title: "기능 이름이 아니라 의미를 대조합니다",
-    question: "각 후보의 persistence가 memory인지 durable state인지, 재개 때 무엇이 다시 실행되는지 확인했습니까?",
-    result: "확인한 version과 미확인 칸을 함께 남깁니다.",
+    title: "기능 이름이 아니라 의미를 대조한다",
+    question: "각 후보의 persistence가 memory인지 durable state인지, 재개 때 무엇이 다시 실행되는지 확인했는가?",
+    result: "확인한 version과 미확인 칸을 함께 남긴다.",
   },
   {
     signal: "[M] 격리 실험",
-    title: "같은 지점에서 worker를 종료합니다",
-    question: "환불 API 성공 직후 종료했을 때 중복 환불 없이 기존 영수증을 찾아 완료할 수 있습니까?",
-    result: "복구율·중복 효과·추적 가능성을 짝지어 비교합니다.",
+    title: "같은 지점에서 worker를 종료한다",
+    question: "환불 API 성공 직후 종료했을 때 중복 환불 없이 기존 영수증을 찾아 완료할 수 있는가?",
+    result: "복구율·중복 효과·추적 가능성을 짝지어 비교한다.",
   },
   {
     signal: "[A] 결정",
-    title: "이득과 이관 경로를 함께 승인합니다",
-    question: "직접 구현보다 복구가 나아졌고, 기존 checkpoint를 읽거나 되돌릴 방법도 검증됐습니까?",
-    result: "아니면 기준선을 유지하고 후보를 보류합니다.",
+    title: "이득과 이관 경로를 함께 승인한다",
+    question: "직접 구현보다 복구가 나아졌고, 기존 checkpoint를 읽거나 되돌릴 방법도 검증됐는가?",
+    result: "아니면 기준선을 유지하고 후보를 보류한다.",
   },
 ] as const;
 
@@ -67,9 +67,9 @@ export default function ComparisonDetailViz() {
   return (
     <VizFrame
       eyebrow="A-104 · 선택 실험"
-      title="같은 환불을 끝까지 실행한 뒤 Runtime 후보를 바꿉니다"
-      description="제품 이름을 먼저 고르지 않습니다. 기준선에서 부족한 책임을 찾고, 같은 장애를 주입해 복구 결과를 비교합니다."
-      note="[O]는 공식 문서로 확인한 기능, [M]은 대상 환경의 측정, [A]는 분석과 결정입니다. 측정 전 결과는 미측정으로 남깁니다."
+      title="같은 환불을 끝까지 실행한 뒤 Runtime 후보를 바꾼다"
+      description="제품 이름을 먼저 고르지 않는다. 기준선에서 부족한 책임을 찾고, 같은 장애를 주입해 복구 결과를 비교한다."
+      note="[O]는 공식 문서로 확인한 기능, [M]은 대상 환경의 측정, [A]는 분석과 결정이다. 측정 전 결과는 미측정으로 남긴다."
       canvasClassName="p-3 sm:p-7"
     >
       <div

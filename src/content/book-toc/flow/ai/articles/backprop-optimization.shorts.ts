@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * G=(2/3, −2/3), dW=[[2/3,−2/3],[4/3,−4/3]], db=(2/3,−2/3), dX₁≈0.462098, 원문 식 (6)·(7), 공식 코드 168·196·198·200행, .grad −8/3(가정).
  * 질문 하나: 변화율을 어느 수에 얼마씩 보낼까?
  */
-const ZOOM = { path: ["1권 이론", "왜 되나", "신경망과 역전파"], origin: { x: 66, y: 247 } } as const;
+const ZOOM = { path: ["1권 이론", "왜 되나", "신경망과 역전파"], origin: { x: 222, y: 22 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

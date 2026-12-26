@@ -8,8 +8,8 @@ const MODEL_CASES = [
     href: "/cs/ai/motif-3-architecture",
     parentHref: "/cs/ai/transformer-architecture",
     parentLabel: "Transformer의 attention·residual·MLP 뼈대",
-    question: "여러 구조 변경이 한 모델에 함께 들어갔을 때 각 장치의 역할과 근거를 어떻게 분리해 읽을까요?",
-    closure: "Motif 3는 GDLA·modified mHC·PolyNorm·MOPD를 서로 다른 병목의 해법으로 나눠 본 뒤, 통합 모델의 결과와 다시 구분해 읽어야 합니다.",
+    question: "여러 구조 변경이 한 모델에 함께 들어갔을 때 각 장치의 역할과 근거를 어떻게 분리해 읽을까?",
+    closure: "Motif 3는 GDLA·modified mHC·PolyNorm·MOPD를 서로 다른 병목의 해법으로 나눠 본 뒤, 통합 모델의 결과와 다시 구분해 읽어야 한다.",
   },
   {
     id: "kimi",
@@ -18,8 +18,8 @@ const MODEL_CASES = [
     href: "/cs/ai/kimi-k3-architecture",
     parentHref: "/cs/ai/transformer-architecture",
     parentLabel: "Transformer의 attention·residual·MLP 뼈대",
-    question: "2.8T라는 크기보다 먼저, token의 정보가 이동하는 세 방향을 어떻게 나눠 볼까요?",
-    closure: "Kimi K3는 과거 token을 읽는 sequence, 이전 layer를 읽는 depth, expert를 고르는 width를 별도 축으로 나눠야 전체 구조가 보입니다.",
+    question: "2.8T라는 크기보다 먼저, token의 정보가 이동하는 세 방향을 어떻게 나눠 볼까?",
+    closure: "Kimi K3는 과거 token을 읽는 sequence, 이전 layer를 읽는 depth, expert를 고르는 width를 별도 축으로 나눠야 전체 구조가 보인다.",
   },
   {
     id: "sequence",
@@ -28,8 +28,8 @@ const MODEL_CASES = [
     href: "/cs/ai/kimi-k3-sequence-mixer",
     parentHref: "/cs/ai/kimi-k3-architecture#axes",
     parentLabel: "Kimi K3의 세 정보 이동 축",
-    question: "과거 token 전체를 저장하는 대신 고정 크기 state를 고쳐 쓰면 무엇을 얻고 무엇을 잃을까요?",
-    closure: "KDA는 예측 오차만 state에 고쳐 쓰고, 주기적인 MLA가 직접 token 조회를 보강합니다. 고정 state의 충돌과 MLA cache 비용은 함께 남습니다.",
+    question: "과거 token 전체를 저장하는 대신 고정 크기 state를 고쳐 쓰면 무엇을 얻고 무엇을 잃을까?",
+    closure: "KDA는 예측 오차만 state에 고쳐 쓰고, 주기적인 MLA가 직접 token 조회를 보강한다. 고정 state의 충돌과 MLA cache 비용은 함께 남는다.",
   },
   {
     id: "depth",
@@ -38,8 +38,8 @@ const MODEL_CASES = [
     href: "/cs/ai/kimi-k3-depth-routing",
     parentHref: "/cs/ai/kimi-k3-architecture#axes",
     parentLabel: "Kimi K3의 세 정보 이동 축",
-    question: "현재 layer가 직전 state만 받지 않고 앞선 depth 표현을 골라 읽으려면 어떤 상태와 비용이 추가될까요?",
-    closure: "Depth attention은 이전 표현에 key와 value를 붙여 가중합하고, Block AttnRes는 오래 보관할 source 수를 제한합니다.",
+    question: "현재 layer가 직전 state만 받지 않고 앞선 depth 표현을 골라 읽으려면 어떤 상태와 비용이 추가될까?",
+    closure: "Depth attention은 이전 표현에 key와 value를 붙여 가중합하고, Block AttnRes는 오래 보관할 source 수를 제한한다.",
   },
   {
     id: "width",
@@ -48,8 +48,8 @@ const MODEL_CASES = [
     href: "/cs/ai/kimi-k3-latent-moe",
     parentHref: "/cs/ai/kimi-k3-architecture#axes",
     parentLabel: "Kimi K3의 세 정보 이동 축",
-    question: "Expert 수를 늘리면서 token당 계산 폭과 activation·부하 불균형을 어떻게 따로 관리할까요?",
-    closure: "LatentMoE는 routed path의 폭을 줄이고, SiTU·RMSNorm·Quantile Balancing이 activation 크기와 expert 부하를 별도로 다룹니다.",
+    question: "Expert 수를 늘리면서 token당 계산 폭과 activation·부하 불균형을 어떻게 따로 관리할까?",
+    closure: "LatentMoE는 routed path의 폭을 줄이고, SiTU·RMSNorm·Quantile Balancing이 activation 크기와 expert 부하를 별도로 다룬다.",
   },
 ] as const;
 

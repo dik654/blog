@@ -52,8 +52,8 @@ const steps = trace.map((row) => ({
   label: `${row.t}번째 시점`,
   body:
     row.spike === 1
-      ? `${row.beforeReset}이 문턱 1을 넘으므로 발화 1을 내고 1을 뺍니다.`
-      : `${row.beforeReset}이 문턱 1보다 작으므로 발화하지 않고 전압을 그대로 넘깁니다.`,
+      ? `${row.beforeReset}이 문턱 1을 넘으므로 발화 1을 내고 1을 뺀다.`
+      : `${row.beforeReset}이 문턱 1보다 작으므로 발화하지 않고 전압을 그대로 넘긴다.`,
 }));
 
 export default function SpikeLifecycleViz() {

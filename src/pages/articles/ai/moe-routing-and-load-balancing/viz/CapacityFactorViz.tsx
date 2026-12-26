@@ -29,10 +29,10 @@ const SCENES = ROWS.map((row) => ({
   summary: `drop ${row.drop.toLocaleString("en-US")} · 빈 자리 ${row.empty.toLocaleString("en-US")}`,
   note:
     row.phi === 1
-      ? `capacity는 평균과 같은 256입니다. e0 수요 614 가운데 358(${pct(358, DEMAND)})이 버려지고, 전체 buffer 2,048칸 중 계산되는 것은 1,690칸입니다.`
+      ? `capacity는 평균과 같은 256이다. e0 수요 614 가운데 358(${pct(358, DEMAND)})이 버려지고, 전체 buffer 2,048칸 중 계산되는 것은 1,690칸이다.`
       : row.phi === 1.25
-        ? `capacity 320에서 e0의 294(${pct(294, DEMAND)})가 버려집니다. 앞 Viz와 본문의 기본 예시가 이 경우입니다. buffer는 2,560칸으로 늘고 빈 자리는 806칸입니다.`
-        : `capacity 512면 drop은 102(${pct(102, DEMAND)})로 줄지만 buffer가 4,096칸이 돼 계산하는 1,946칸보다 빈 자리 2,150칸(${pct(2150, 4096)})이 더 많습니다. 빈 자리도 GEMM에 함께 들어갑니다.`,
+        ? `capacity 320에서 e0의 294(${pct(294, DEMAND)})가 버려진다. 앞 Viz와 본문의 기본 예시가 이 경우다. buffer는 2,560칸으로 늘고 빈 자리는 806칸이다.`
+        : `capacity 512면 drop은 102(${pct(102, DEMAND)})로 줄지만 buffer가 4,096칸이 돼 계산하는 1,946칸보다 빈 자리 2,150칸(${pct(2150, 4096)})이 더 많다. 빈 자리도 GEMM에 함께 들어간다.`,
 }));
 
 const W = 360;
@@ -48,9 +48,9 @@ export default function CapacityFactorViz() {
   return (
     <SceneShell
       eyebrow="Capacity factor φ · 맞바꿈"
-      title="φ를 키우면 버리는 token은 줄지만 비어 있는 buffer 칸이 늘어납니다"
-      description="위 막대는 과부하 expert e0이 받은 614 slot과 capacity C = ceil(φ·256)입니다. 아래 막대는 여덟 expert의 buffer를 모두 이은 8·C칸 가운데 실제로 계산되는 slot과 빈 자리입니다."
-      note="다른 일곱 expert는 capacity를 넘지 않는다고 가정해 계산했습니다. 빈 자리 수는 이 가정 아래의 산술값입니다."
+      title="φ를 키우면 버리는 token은 줄지만 비어 있는 buffer 칸이 늘어난다"
+      description="위 막대는 과부하 expert e0이 받은 614 slot과 capacity C = ceil(φ·256)이다. 아래 막대는 여덟 expert의 buffer를 모두 이은 8·C칸 가운데 실제로 계산되는 slot과 빈 자리다."
+      note="다른 일곱 expert는 capacity를 넘지 않는다고 가정해 계산했다. 빈 자리 수는 이 가정 아래의 산술값이다."
       ariaLabel="capacity factor 1.0, 1.25, 2.0에서 drop과 빈 buffer 칸 비교"
       scenes={SCENES}
       render={(active) => {

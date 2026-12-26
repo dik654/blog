@@ -11,8 +11,8 @@ export default function TimelineDetailViz() {
   return (
     <VizFrame
       eyebrow="Responsibility expansion"
-      title="Agent system이 길어질수록 기존 loop 위에 별도의 운영 책임이 추가됩니다"
-      description="네 항목은 우열이나 세대 순위가 아닙니다. 단순한 task에는 tool loop만으로 충분하고, 필요한 책임만 선택해 더합니다."
+      title="Agent system이 길어질수록 loop 위에 운영 책임이 쌓인다"
+      description="네 항목은 우열이나 세대 순위가 아니다. 단순한 task에는 tool loop만으로 충분하고, 필요한 책임만 골라 더한다."
     >
       <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-4">
         {responsibilities.map(([name, owns, boundary], index) => (

@@ -26,11 +26,11 @@ const PAGE2 = PAGE2_MAXES.reduce<number>((sum, value) => sum + value, 0);
 const fmt = (value: number) => value.toFixed(1);
 
 const SCENES = [
-  { label: "페이지를 patch로", summary: "patch 12개 → 각각 128차원 벡터", note: "Patch는 페이지 이미지를 잘게 나눈 칸입니다. ColPali는 페이지를 벡터 하나로 줄이지 않고 patch마다 128차원 벡터를 하나씩 만듭니다. 여기서는 셀 수 있게 12칸이라고 가정합니다." },
-  { label: "q1의 최댓값", summary: `q1 → 가장 잘 맞는 patch ${fmt(MAXES[0])}`, note: "Query도 token마다 벡터가 있습니다. 칸의 숫자는 token q1의 벡터와 각 patch 벡터의 similarity입니다(가정 값). 12칸 중 가장 큰 하나만 고르고 나머지는 버립니다." },
-  { label: "q2의 최댓값", summary: `q2 → 다른 patch ${fmt(MAXES[1])}`, note: "q2는 q1과 다른 patch에서 가장 크게 맞습니다. Token마다 따로 고르므로 어느 query token이 페이지의 어느 영역과 맞았는지가 그대로 남습니다." },
-  { label: "q3의 최댓값", summary: `q3 → 또 다른 patch ${fmt(MAXES[2])}`, note: "마지막 token q3도 같은 방식으로 최댓값 하나를 고릅니다. 한 patch를 여러 token이 함께 골라도 되고, 이 가정에서는 우연히 세 token이 서로 다른 patch를 골랐습니다." },
-  { label: "더해서 페이지 점수", summary: `${MAXES.map(fmt).join(" + ")} = ${fmt(PAGE1)}`, note: `세 최댓값을 더한 ${fmt(PAGE1)}가 페이지 1의 점수입니다. 다른 페이지도 같은 계산을 거쳐, 예를 들어 페이지 2가 ${PAGE2_MAXES.map(fmt).join(" + ")} = ${fmt(PAGE2)}이면 페이지 1이 더 높은 순위가 됩니다(두 페이지의 값 모두 가정).` },
+  { label: "페이지를 patch로", summary: "patch 12개 → 각각 128차원 벡터", note: "Patch는 페이지 이미지를 잘게 나눈 칸이다. ColPali는 페이지를 벡터 하나로 줄이지 않고 patch마다 128차원 벡터를 하나씩 만든다. 여기서는 셀 수 있게 12칸이라고 가정한다." },
+  { label: "q1의 최댓값", summary: `q1 → 가장 잘 맞는 patch ${fmt(MAXES[0])}`, note: "Query도 token마다 벡터가 있다. 칸의 숫자는 token q1의 벡터와 각 patch 벡터의 similarity다(가정 값). 12칸 중 가장 큰 하나만 고르고 나머지는 버린다." },
+  { label: "q2의 최댓값", summary: `q2 → 다른 patch ${fmt(MAXES[1])}`, note: "q2는 q1과 다른 patch에서 가장 크게 맞는다. Token마다 따로 고르기 때문에 어느 query token이 페이지의 어느 영역과 맞았는지가 그대로 남는다." },
+  { label: "q3의 최댓값", summary: `q3 → 또 다른 patch ${fmt(MAXES[2])}`, note: "마지막 token q3도 같은 방식으로 최댓값 하나를 고른다. 한 patch를 여러 token이 함께 골라도 되는데, 이 가정에서는 우연히 세 token이 서로 다른 patch를 골랐다." },
+  { label: "더해서 페이지 점수", summary: `${MAXES.map(fmt).join(" + ")} = ${fmt(PAGE1)}`, note: `세 최댓값을 더한 ${fmt(PAGE1)}가 페이지 1의 점수다. 다른 페이지도 같은 계산을 거쳐, 예를 들어 페이지 2가 ${PAGE2_MAXES.map(fmt).join(" + ")} = ${fmt(PAGE2)}이면 페이지 1이 더 높은 순위가 된다(두 페이지의 값 모두 가정).` },
 ] as const;
 
 const W = 360;
@@ -44,8 +44,8 @@ export default function MaxSimViz() {
   return (
     <SceneShell
       eyebrow="ColPali · MaxSim"
-      title="Query token마다 가장 잘 맞는 patch 하나를 골라 그 점수를 더합니다"
-      description="왼쪽은 문서 페이지 한 장을 12개 patch로 나눈 그림, 오른쪽은 query token q1·q2·q3이 고른 최댓값과 그 합입니다. Patch 수·token 수·점수는 모두 가정입니다."
+      title="Query token마다 가장 잘 맞는 patch 하나를 골라 그 점수를 더한다"
+      description="왼쪽은 문서 페이지 한 장을 12개 patch로 나눈 그림, 오른쪽은 query token q1·q2·q3이 고른 최댓값과 그 합이다. Patch 수·token 수·점수는 모두 가정이다."
       ariaLabel="ColPali MaxSim에서 query token마다 최댓값 patch를 고르고 합해 페이지 점수를 만드는 과정"
       scenes={SCENES}
       render={(active) => {

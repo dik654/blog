@@ -6,9 +6,9 @@ import { AMBER, BLUE, INK, MUTE, RED } from "../../shared/figure-colors";
  * 본문이 가설로 둔 설명이며 이 글이 연 자료가 직접 다루지는 않는다. 관절 위치는 모양 예시다.
  */
 const SCENES = [
-  { label: "앞에서", summary: "점과 좌우 이름표", note: "앞에서 본 몸의 관절 점입니다. 몸의 왼쪽(L)은 화면 오른쪽에 놓입니다." },
-  { label: "뒤에서", summary: "점 위치는 같음", note: "뒤에서 본 몸은 점이 거의 같은 자리에 찍힙니다. 달라지는 것은 좌우 이름표뿐이고 몸의 왼쪽(L)이 화면 왼쪽으로 옵니다." },
-  { label: "깊이 없음", summary: "z 축이 비어 있음", note: "2차원 좌표에는 앞뒤 깊이가 없어 두 점 묶음을 구분할 단서가 이름표뿐입니다. 후면 요청이 정면으로 나오는 원인 후보가 됩니다(가설)." },
+  { label: "앞에서", summary: "점과 좌우 이름표", note: "앞에서 본 몸의 관절 점이다. 몸의 왼쪽(L)은 화면 오른쪽에 놓인다." },
+  { label: "뒤에서", summary: "점 위치는 같음", note: "뒤에서 본 몸은 점이 거의 같은 자리에 찍힌다. 달라지는 것은 좌우 이름표뿐이며, 몸의 왼쪽(L)이 화면 왼쪽으로 온다." },
+  { label: "깊이 없음", summary: "z 축이 비어 있음", note: "2차원 좌표에는 앞뒤 깊이가 없어서, 두 점 묶음을 가를 단서가 이름표뿐이다. 후면 요청이 정면으로 나오는 원인 후보가 된다(가설)." },
 ] as const;
 
 function Body({ cx, front, color }: { cx: number; front: boolean; color: string }) {
@@ -39,8 +39,8 @@ export default function SkeletonDepthViz() {
   return (
     <SceneFigure
       eyebrow="관절 좌표의 모호함"
-      title="앞에서 본 몸과 뒤에서 본 몸은 2차원 점으로는 거의 같습니다"
-      description="L은 몸의 왼쪽, R은 몸의 오른쪽입니다. 점의 위치는 모양을 보이는 예시이며 어떤 추정기의 출력도 아닙니다."
+      title="앞에서 본 몸과 뒤에서 본 몸은 2차원 점으로는 거의 같다"
+      description="L은 몸의 왼쪽, R은 몸의 오른쪽이다. 점의 위치는 모양을 보이기 위한 예시이며 어떤 추정기의 출력도 아니다."
       ariaLabel="앞과 뒤에서 본 몸의 2차원 관절 점 비교"
       scenes={SCENES}
       render={(a) => (

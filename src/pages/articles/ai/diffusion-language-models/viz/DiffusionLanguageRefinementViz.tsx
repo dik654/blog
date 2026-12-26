@@ -12,10 +12,10 @@ const TOKENS = [
 ] as const;
 
 const NOTES = [
-  "응답 길이 L을 먼저 잡고 L개 위치를 absorbing MASK state로 시작합니다.",
-  "Causal mask가 없는 Transformer가 현재 보이는 모든 token을 이용해 masked 위치들의 분포를 한 번에 냅니다.",
-  "한 번 채웠다고 모두 확정하지 않습니다. 신뢰도가 낮은 위치를 다시 MASK로 보내 다음 step에서 문맥 전체로 고칩니다.",
-  "정해진 step budget 뒤 MASK가 사라지면 문장이 완성됩니다. 병렬 token 예측과 빠른 wall-clock은 같은 말이 아닙니다.",
+  "응답 길이 L을 먼저 정하고 L개 위치를 absorbing MASK 상태로 놓고 시작한다.",
+  "causal mask가 없는 Transformer는 지금 보이는 token을 모두 써서 가려진 위치의 분포를 한 번에 낸다.",
+  "한 번 채웠다고 전부 확정하지는 않는다. 신뢰도가 낮은 위치는 MASK로 되돌려 다음 step에서 문맥 전체를 보고 고친다.",
+  "정해 둔 step 예산을 쓰고 MASK가 없어지면 문장이 완성된다. token을 병렬로 예측한다는 말이 실제 걸리는 시간(wall-clock)이 빠르다는 말은 아니다.",
 ] as const;
 
 export default function DiffusionLanguageRefinementViz() {
@@ -23,9 +23,9 @@ export default function DiffusionLanguageRefinementViz() {
   return (
     <VizFrame
       eyebrow="Masked discrete diffusion"
-      title="왼쪽부터 쓰는 대신 문장 전체의 빈칸을 여러 번 고칩니다"
-      description="각 장면은 한 reverse step의 상태입니다. 이미 확정된 token과 아직 MASK인 위치를 함께 읽고, 불확실한 위치만 다음 장면으로 넘깁니다."
-      note="실제 sampler는 무작위 remasking, confidence 순위, block schedule 등 여러 정책을 쓸 수 있습니다. 이 그림은 low-confidence remasking의 직관을 보여 줍니다."
+      title="왼쪽부터 쓰지 않고 문장 전체의 빈칸을 여러 번 고친다"
+      description="장면 하나가 reverse step 하나의 상태다. 이미 확정한 token과 아직 MASK인 위치를 함께 읽고, 불확실한 위치만 다음 장면으로 넘긴다."
+      note="실제 sampler는 무작위 remasking, confidence 순위, block schedule 같은 여러 정책을 쓸 수 있다. 이 그림은 low-confidence remasking의 감을 잡기 위한 것이다."
     >
       <div
         id={scenes.playbackId}

@@ -3,18 +3,18 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #semantic 첫 문단 — 같은 object를 crop하거나 조명을 바꾼 두 view가 비슷한 feature로 모이도록 학습되면
  * recognition에는 유용하지만, decoder가 그 feature에서 원 image의 정확한 조명·pixel phase를 되살리려 할 때는
- * 그 차이가 이미 지워졌을 수 있다. feature 공간의 점 위치는 개념도(가정)이다.
+ * 그 차이가 이미 지워졌을 수 있다. feature 공간의 점 위치는 개념도(가정)다.
  */
 const SCENES = [
   {
     label: "두 view가 한 점 근처로 모임",
     summary: "인식: 같은 object",
-    note: "Semantic encoder는 같은 object를 crop하거나 조명을 바꿔도 비슷한 feature를 내도록 학습될 수 있습니다. 두 view가 feature 공간에서 가까이 모이므로 '같은 물체'라는 인식에는 유리합니다.",
+    note: "semantic encoder는 같은 object를 crop하거나 조명을 바꿔도 비슷한 feature를 내도록 학습될 수 있다. 두 view가 feature 공간에서 가까이 모이니 '같은 물체'라고 알아보는 데는 유리하다.",
   },
   {
     label: "그 점에서 거꾸로 image를 만들면",
     summary: "어느 조명이었나? 단서가 지워졌을 수 있음",
-    note: "Decoder가 이 feature에서 원 image의 정확한 조명과 pixel phase를 복원하려 해도, 두 view를 가르던 차이는 이미 지워졌을 수 있습니다. Invariance(불변성)는 공짜 robustness가 아니라 어떤 차이를 의도적으로 무시한 결과입니다.",
+    note: "decoder가 이 feature에서 원 image의 조명과 pixel phase를 정확히 복원하려 해도, 두 view를 가르던 차이는 이미 지워졌을 수 있다. invariance(불변성)는 공짜로 얻는 robustness가 아니라, 어떤 차이를 일부러 무시한 결과다.",
   },
 ] as const;
 
@@ -32,8 +32,8 @@ export default function InvarianceViz() {
   return (
     <SceneShell
       eyebrow="불변성"
-      title="두 view를 같은 feature로 모으면, 거꾸로 갈 때 둘을 가를 단서가 남지 않았을 수 있습니다"
-      description="왼쪽은 같은 물체(주황 원)를 찍은 원본과 crop·조명을 바꾼 view입니다. 오른쪽 사각형은 feature 공간을 평면으로 줄인 개념도이고, 점의 위치는 설명을 위한 가정입니다."
+      title="두 view를 같은 feature로 모으면, 거꾸로 갈 때 둘을 가를 단서가 남지 않았을 수 있다"
+      description="왼쪽은 같은 물체(주황 원)를 찍은 원본과 crop·조명을 바꾼 view다. 오른쪽 사각형은 feature 공간을 평면으로 줄여 그린 개념도이며, 점의 위치는 설명하려고 놓은 가정이다."
       ariaLabel="두 view가 semantic feature 한 점으로 모이고, 그 점에서는 원래 조명을 되살릴 수 없는 그림"
       scenes={SCENES}
       render={(active) => {

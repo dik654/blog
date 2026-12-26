@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 4부 13장 ‘정렬’ 흐름. 부 층 13장 칸(C1·R1)의 확대다: zoom.origin이 그 상자 가운데(222, 99)이고 경로는 "1권 이론 › 학습시키기 › 정렬"이다.
@@ -68,5 +69,5 @@ export const ALIGNMENT_FLOW_SHORT: ShortExplainerSpec = {
       narration: "DPO는 점수 모델과 새 응답 생성을 빼고, 학습하는 정책이 두 응답에 준 확률을 고정한 기준 정책과 비교한다. 선택된 응답의 log-prob이 −42.0에서 −40.5로 1.5 올랐고 밀려난 응답은 −38.0에서 −39.0으로 1.0 내려갔으므로 차이는 2.5다. β 0.5를 곱한 1.25를 −log σ에 넣으면 손실은 0.25다. 비교에 담긴 오류는 점수 모델이 없어도 그대로 남아서 마지막에는 배포 행동을 다시 평가한다.",
       mentions: ["DPO", "2.5", "0.25"],
     },
-  ],
+  ].map(withBranches("alignment")),
 };

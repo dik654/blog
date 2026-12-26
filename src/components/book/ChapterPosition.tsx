@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getBookFlow } from "@/content/book-toc/flow";
 import { bookVolumeHref, findBookNeighbors } from "@/content/book-toc/resolve";
+import { AI_BRANCHES } from "@/content/book-toc/flow/ai-branches";
 
 // 장의 읽기 순서와 실제 데이터가 흐르는 방향은 다를 수 있다.
 // 위쪽 링크는 목차 순서로, 아래쪽 화살표는 지금 읽는 글의 입력과 출력 사이에만 놓는다.
@@ -18,11 +19,15 @@ export default function ChapterPosition({ route }: { route: string }) {
   const { book, volume, part, chapter, section } = found;
   const entry = getBookFlow(book.category, "chapter", chapter.id);
   const scene = entry?.scenes.find(({ target }) => target === route || (book.category === section.category && target === section.slug));
-  const step = scene?.position;
+  const branch = scene ? undefined : AI_BRANCHES[route];
+  const step = scene?.position ?? branch?.position;
   if (!step) return null;
   const index = chapter.main.findIndex((s) => s.route === route);
   const start = Math.max(0, Math.min(index - 1, chapter.main.length - 3));
-  const nearby = chapter.main.slice(start, start + 3);
+  // 곁가지 글은 갈라져 나온 본문 글과 지금 글만 보인다.
+  const nearby = branch
+    ? [...chapter.main.filter((s) => s.route === branch.parent), section]
+    : chapter.main.slice(start, start + 3);
   return (
     <nav aria-label="이 글의 위치" data-article-head-position className="not-prose mb-2 min-w-0">
       <div className="flex items-center justify-between gap-2 text-sm font-semibold">
@@ -49,7 +54,7 @@ export default function ChapterPosition({ route }: { route: string }) {
                   <Link
                     to={item.href}
                     title={item.title}
-                    aria-label={`${item.number} ${item.title}`}
+                    aria-label={`${item.number ?? "곁가지"} ${item.title}`}
                     className="inline-flex min-h-11 min-w-11 items-center justify-center break-keep text-muted-foreground hover:underline"
                   >
                     {label}
@@ -72,7 +77,7 @@ export default function ChapterPosition({ route }: { route: string }) {
         </span>
         <Connector />
         <span aria-current="step" className="flex min-h-14 flex-col justify-center rounded-lg border border-[#fbbf24] bg-[#111c2e] px-1 text-[#fbbf24]">
-          <span className="text-sm font-semibold">지금 {section.number}</span>
+          <span className="text-sm font-semibold">{section.number ? `지금 ${section.number}` : "지금 곁가지"}</span>
           <span className="break-keep text-base leading-5">{step.label}</span>
         </span>
         <Connector />

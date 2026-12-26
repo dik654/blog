@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 24장 ‘GAN’ 흐름. 6부는 순서 없는 부라 부 그림이 장을 계열 칸으로 묶는다: 이 장은 계열 `생성` 칸 C0·R1 {23 generative-basics, 24 gan, 25 diffusion, 26 image-model-adaptation}에 속하므로
@@ -69,5 +70,5 @@ export const GAN_FLOW_SHORT: ShortExplainerSpec = {
       narration: "한 번의 갱신에서는 먼저 가려내는 쪽만 고치고, 다음에는 그 신경망을 통과해 만드는 쪽만 고친다. 배치 64라면 z는 64×128, 표본은 64×3×64×64, 가려내는 쪽의 출력은 64×1로 흐른다. 상대가 계속 움직이므로 손실이 줄어도 게임이 수렴했다는 뜻은 아니다. 같은 크기의 mode 8개 중 표본 10,000개의 95%가 2개에 몰리면 mode collapse를 의심하고, 품질·범위·움직임을 나누어 본다.",
       mentions: ["학습 역학", "mode"],
     },
-  ],
+  ].map(withBranches("gan")),
 };

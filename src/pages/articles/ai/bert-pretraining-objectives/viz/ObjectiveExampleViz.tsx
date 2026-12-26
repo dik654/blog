@@ -52,16 +52,16 @@ const PAIR_SCENES: readonly PairScene[] = [
   {
     label: "재료",
     summary: "문서 1의 A→B · 다른 문서의 R",
-    note: "문서 1에서 실제로 이어지는 segment A·B를, corpus의 다른 문서에서 segment R을 꺼냅니다. 색과 '문서 1·2' 표시가 출처입니다.",
+    note: "문서 1에서 실제로 이어지는 segment A·B를 꺼내고, corpus의 다른 문서에서 segment R을 꺼낸다. 색과 '문서 1·2' 표시가 출처다.",
     rows: [
-      { name: "문서 1", segs: [A, B], y: "", hint: "A 다음에 실제로 B가 옵니다" },
-      { name: "문서 2", segs: [R], y: "", hint: "A와 다른 문서의 segment입니다" },
+      { name: "문서 1", segs: [A, B], y: "", hint: "A 다음에 실제로 B가 온다" },
+      { name: "문서 2", segs: [R], y: "", hint: "A와 다른 문서의 segment다" },
     ],
   },
   {
     label: "NSP",
     summary: "negative = A 뒤에 다른 문서 R",
-    note: "NSP는 B가 A의 실제 다음 segment(y=1)인지 random segment(y=0)인지 [CLS]에서 분류합니다. Negative에 다른 문서가 섞여 topic 차이만으로도 풀릴 수 있습니다.",
+    note: "NSP는 B가 A의 실제 다음 segment(y=1)인지 random segment(y=0)인지 [CLS]에서 분류한다. Negative에 다른 문서가 섞여 topic 차이만으로도 풀릴 수 있다.",
     rows: [
       { name: "positive · next", segs: [CLS, A, B], y: "y = 1", hint: "같은 문서 · 실제 순서" },
       { name: "negative · random", segs: [CLS, A, R], y: "y = 0", hint: "다른 문서 → topic 단서 가능" },
@@ -70,7 +70,7 @@ const PAIR_SCENES: readonly PairScene[] = [
   {
     label: "SOP",
     summary: "negative = 같은 A·B를 뒤집기",
-    note: "SOP는 같은 문서의 A→B(y=1)와 B→A(y=0)를 분류합니다. Topic은 같고 discourse order만 바뀝니다. Loss 식이 NSP와 같아도 label을 만드는 pair가 다릅니다.",
+    note: "SOP는 같은 문서의 A→B(y=1)와 B→A(y=0)를 분류한다. Topic은 같고 discourse order만 바뀐다. Loss 식은 NSP와 같아도 label을 만드는 pair가 다르다.",
     rows: [
       { name: "positive · 정상", segs: [CLS, A, B], y: "y = 1", hint: "같은 문서 · 실제 순서" },
       { name: "negative · 역순", segs: [CLS, B, A], y: "y = 0", hint: "같은 문서 · 순서만 뒤집음" },
@@ -82,8 +82,8 @@ export function PairConstructionViz() {
   return (
     <ObjectiveSceneShell
       eyebrow="Pair 만들기"
-      title="NSP와 SOP는 negative pair를 만드는 재료가 다릅니다"
-      description="A·B·R은 문장 묶음(segment) 하나를 뜻합니다. y=1은 positive construction, y=0은 negative construction이고, [CLS]는 pair 전체를 대표하는 위치입니다."
+      title="NSP와 SOP는 negative pair를 만드는 재료가 다르다"
+      description="A·B·R은 문장 묶음(segment) 하나를 뜻한다. y=1은 positive construction, y=0은 negative construction이고, [CLS]는 pair 전체를 대표하는 위치다."
       ariaLabel="NSP와 SOP의 positive와 negative pair 구성 비교"
       scenes={PAIR_SCENES}
       render={(active) => (
@@ -119,17 +119,17 @@ const RTD_SCENES = [
   {
     label: "MLM: 고른 위치만",
     summary: "loss 위치 2곳",
-    note: "MLM은 고른 위치 집합 M에서만 원래 단어를 vocabulary 전체 중에서 맞힙니다. 이 예에서는 '생선'과 '먹었다' 두 곳을 골랐다고 가정합니다.",
+    note: "MLM은 고른 위치 집합 M에서만 원래 단어를 vocabulary 전체 중에서 맞힌다. 이 예에서는 '생선'과 '먹었다' 두 곳을 골랐다고 가정한다.",
   },
   {
     label: "Generator가 바꿈",
     summary: "생선 → 우유 · 먹었다 → 먹었다",
-    note: "Generator는 고른 위치에 그럴듯한 token을 제안합니다. '생선'은 '우유'로 바뀌고, '먹었다' 자리는 우연히 원래 token이 나왔다고 가정합니다. 이 자리를 무엇으로 볼지가 label convention입니다.",
+    note: "Generator는 고른 위치에 그럴듯한 token을 제안한다. '생선'은 '우유'로 바뀌고, '먹었다' 자리는 우연히 원래 token이 나왔다고 가정한다. 이 자리를 무엇으로 볼지가 label convention이다.",
   },
   {
     label: "Discriminator의 위치별 label",
     summary: "RTD 5곳 · MLM 2곳",
-    note: "Discriminator는 eligible 위치마다 원본(r=1)인지 바뀜(r=0)인지 맞힙니다. 특수 token·PAD를 빼면 5곳입니다. Label이 많다고 representation이 자동으로 좋아지지는 않습니다.",
+    note: "Discriminator는 eligible 위치마다 원본(r=1)인지 바뀜(r=0)인지 맞힌다. 특수 token·PAD를 빼면 5곳이다. Label이 많다고 representation이 자동으로 좋아지지는 않는다.",
   },
 ] as const;
 
@@ -158,8 +158,8 @@ export function RtdLabelViz() {
   return (
     <ObjectiveSceneShell
       eyebrow="RTD · 위치별 label"
-      title="MLM은 고른 자리만, RTD discriminator는 입력의 모든 eligible 자리를 채점합니다"
-      description="칸 하나가 token 위치입니다. 문장, 고른 두 위치, 교체 token은 설명용 가정입니다."
+      title="MLM은 고른 자리만, RTD discriminator는 입력의 모든 eligible 자리를 채점한다"
+      description="칸 하나가 token 위치다. 문장, 고른 두 위치, 교체 token은 설명용 가정이다."
       ariaLabel="MLM의 선택 위치 loss와 RTD discriminator의 위치별 original/replaced label 비교"
       scenes={RTD_SCENES}
       render={(active) => {

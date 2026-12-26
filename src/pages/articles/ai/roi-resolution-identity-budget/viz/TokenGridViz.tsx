@@ -5,9 +5,9 @@ import { AMBER, BLUE, INK, MUTE } from "../../shared/figure-colors";
  * 본문 대응: token-budget 계산 장부. 축소 배율 f = 8, 패치 p = 2(가정). 얼굴 96픽셀 → 12칸 → 6×6 = 36토큰, 320픽셀 → 40칸 → 20×20 = 400토큰, 약 11배.
  */
 const SCENES = [
-  { label: "프레임 안 96", summary: "96 ÷ 8 ÷ 2 = 6 → 36", note: "프레임 속 얼굴은 96픽셀이고 8배 줄이면 12칸, 2×2 패치로 묶으면 한 변 6토큰이라 면적으로 6 × 6 = 36토큰입니다(가정)." },
-  { label: "잘라 키운 320", summary: "320 ÷ 8 ÷ 2 = 20 → 400", note: "같은 얼굴을 잘라 320픽셀로 키우면 40칸, 한 변 20토큰이라 20 × 20 = 400토큰이 됩니다(가정)." },
-  { label: "나란히", summary: "400 ÷ 36 ≈ 11배", note: "두 격자를 같은 칸 크기로 놓았습니다. 한 변이 3.3배 커졌을 뿐인데 면적은 제곱으로 늘어 열 배를 넘습니다." },
+  { label: "프레임 안 96", summary: "96 ÷ 8 ÷ 2 = 6 → 36", note: "프레임 속 얼굴은 96픽셀이고, 8배 줄이면 12칸, 2×2 패치로 묶으면 한 변이 6토큰이라 면적으로는 6 × 6 = 36토큰이다(가정)." },
+  { label: "잘라 키운 320", summary: "320 ÷ 8 ÷ 2 = 20 → 400", note: "같은 얼굴을 잘라 320픽셀로 키우면 40칸, 한 변이 20토큰이라 20 × 20 = 400토큰이 된다(가정)." },
+  { label: "나란히", summary: "400 ÷ 36 ≈ 11배", note: "두 격자는 칸 크기를 같게 놓았다. 한 변이 3.3배 커졌을 뿐인데 면적은 제곱으로 늘어 열 배를 넘는다." },
 ] as const;
 
 function Grid({ n, cell, x, y, color }: { n: number; cell: number; x: number; y: number; color: string }) {
@@ -24,8 +24,8 @@ export default function TokenGridViz() {
   return (
     <SceneFigure
       eyebrow="얼굴이 받는 칸"
-      title="같은 얼굴도 크기에 따라 받는 토큰 격자가 다릅니다"
-      description="작은 칸 하나가 토큰 하나입니다. f = 8, 패치 2는 설명용 가정이며 실제 값은 모델마다 다릅니다."
+      title="같은 얼굴도 크기에 따라 받는 토큰 격자가 다르다"
+      description="작은 칸 하나가 토큰 하나다. f = 8, 패치 2는 설명용 가정이며 실제 값은 모델마다 다르다."
       ariaLabel="얼굴 96픽셀과 320픽셀이 받는 토큰 격자 비교"
       scenes={SCENES}
       render={(a) => (

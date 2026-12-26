@@ -5,9 +5,9 @@ import { AMBER, BLUE, INK, MUTE } from "../../shared/figure-colors";
  * 본문 대응: roundtrip-floor. 모델 X: D 3.0·바닥 D₀ 2.9, 모델 Y: D 1.0·D₀ 0.5(모두 가정). 순수 효과 = D − D₀ = 0.1, 0.5.
  */
 const SCENES = [
-  { label: "원값", summary: "X 3.0 · Y 1.0", note: "마스크 밖 평균 절대 픽셀 차 D만 놓으면 모델 X가 Y보다 세 배 커서 X가 더 많이 건드린 것처럼 읽힙니다." },
-  { label: "바닥", summary: "D₀ = 2.9 · 0.5", note: "편집 없이 인코더와 디코더만 통과시킨 바닥 D₀를 아래에 깔았습니다. 오토인코더가 만든 몫이라 편집 탓이 아닙니다." },
-  { label: "순수 효과", summary: "D − D₀ = 0.1 · 0.5", note: "바닥 위에 남는 몫만 보면 X는 0.1, Y는 0.5입니다. 순서가 거꾸로 뒤집혀 Y가 마스크 밖을 더 건드렸습니다." },
+  { label: "원값", summary: "X 3.0 · Y 1.0", note: "마스크 밖 평균 절대 픽셀 차 D만 놓고 보면 모델 X가 Y보다 세 배 커서, X가 더 많이 건드린 것처럼 읽힌다." },
+  { label: "바닥", summary: "D₀ = 2.9 · 0.5", note: "편집 없이 인코더와 디코더만 통과시킨 바닥 D₀를 아래에 깔았다. 오토인코더가 만든 몫이라 편집 탓이 아니다." },
+  { label: "순수 효과", summary: "D − D₀ = 0.1 · 0.5", note: "바닥 위에 남는 몫만 보면 X는 0.1이고 Y는 0.5다. 순서가 뒤집혀, 마스크 밖을 더 건드린 쪽은 Y다." },
 ] as const;
 
 const BASE = 150;
@@ -21,8 +21,8 @@ export default function FloorBarsViz() {
   return (
     <SceneFigure
       eyebrow="바닥을 빼고 읽기"
-      title="마스크 밖 변화량은 바닥을 깔고 보면 순서가 바뀝니다"
-      description="막대 높이는 마스크 밖 평균 절대 픽셀 차(0~255 범위)입니다. 값은 본문의 설명용 가정입니다."
+      title="마스크 밖 변화량은 바닥을 깔고 보면 순서가 바뀐다"
+      description="막대 높이는 마스크 밖 평균 절대 픽셀 차(0~255 범위)다. 값은 본문의 설명용 가정이다."
       ariaLabel="모델 X와 Y의 마스크 밖 변화량과 왕복 바닥"
       scenes={SCENES}
       render={(a) => (

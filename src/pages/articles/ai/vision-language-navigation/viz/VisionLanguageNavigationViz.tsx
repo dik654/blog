@@ -22,10 +22,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "매 step의 observation을 전부 그대로 저장하면 기억은 정확하지만 경로가 길어질수록 메모리와 검색 비용이 그만큼 늘어납니다.",
-  "분기점처럼 다시 참조할 값이 큰 step만 anchor로 남기고, 나머지는 가벼운 space-time indicator로 압축합니다.",
-  "Step 11은 anchor step 4와 같은 위치를 다른 시간에 다시 지납니다. 위치와 시간을 함께 인덱싱해야 이 둘이 '같은 곳'임을 알 수 있습니다.",
-  "같은 곳으로 판정되면 처음 보는 곳처럼 다시 탐색하지 않고, 이미 아는 anchor의 정보로 대체하거나 다른 경로로 replan합니다.",
+  "매 step의 observation을 전부 그대로 저장하면 기억은 정확하지만 경로가 길어질수록 메모리와 검색 비용이 그만큼 늘어난다.",
+  "분기점처럼 다시 참조할 값이 큰 step만 anchor로 남기고, 나머지는 가벼운 space-time indicator로 압축한다.",
+  "Step 11은 anchor step 4와 같은 위치를 다른 시간에 다시 지난다. 위치와 시간을 함께 인덱싱해야 이 둘이 '같은 곳'임을 알 수 있다.",
+  "같은 곳으로 판정되면 처음 보는 곳처럼 다시 탐색하지 않고, 이미 아는 anchor의 정보로 대체하거나 다른 경로로 replan한다.",
 ] as const;
 
 type Tone = "full" | "anchor" | "compressed" | "match" | "skip";
@@ -67,9 +67,9 @@ export default function VisionLanguageNavigationViz() {
   return (
     <VizFrame
       eyebrow="Trajectory and spatial-temporal memory"
-      title="Anchor로 압축한 기억이 같은 위치를 다른 시간에 알아봅니다"
-      description="같은 12-step 경로를 trajectory memory, anchor 압축, spatial-temporal 매칭, 재방문 회피 네 조건에서 봅니다."
-      note="Anchor 위치와 revisit 지점은 mechanism을 보여 주기 위한 예시이며 실제 경로 길이나 anchor 선정 규칙이 아닙니다."
+      title="Anchor로 압축한 기억이 같은 위치를 다른 시간에 알아본다"
+      description="같은 12-step 경로를 trajectory memory, anchor 압축, spatial-temporal 매칭, 재방문 회피 네 조건에서 본다."
+      note="Anchor 위치와 revisit 지점은 mechanism을 보여 주기 위한 예시이며 실제 경로 길이나 anchor 선정 규칙이 아니다."
     >
       <div
         id={scenes.playbackId}

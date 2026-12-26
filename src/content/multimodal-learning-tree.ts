@@ -36,9 +36,9 @@ export const MULTIMODAL_LEARNING_NODES: readonly MultimodalLearningNode[] = [
     parentHref: "/cs/ai/vision-language-model-architecture#boundary",
     parentLabel: "멀티모달 경로 · 생성과 검색의 경계",
     question:
-      "텍스트로 어느 이미지를 고르는 계산과, 고른 이미지 안에서 대상 위치를 찾는 계산은 어디에서 갈릴까요?",
+      "텍스트로 어느 이미지를 고르는 계산과, 고른 이미지 안에서 대상 위치를 찾는 계산은 어디에서 갈릴까?",
     closure:
-      "Dual encoder와 similarity가 후보 이미지를 고른 뒤, grounding 모델이 그 이미지 안의 box·point·mask를 냅니다. 생성형 VLM의 projector 경로와는 별도 경로입니다.",
+      "Dual encoder와 similarity가 후보 이미지를 고른 뒤, grounding 모델이 그 이미지 안의 box·point·mask를 낸다. 생성형 VLM의 projector 경로와는 별도 경로다.",
   },
 ] as const;
 

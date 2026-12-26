@@ -18,28 +18,28 @@ const SCENES = [
     summary: "εθ = +0.8",
     sigma: SIGMA,
     step: 0,
-    note: "Network는 clean signal에서 noisy point xₜ로 밀어낸 noise 방향을 εθ로 예측합니다. 여기서는 1차원에서 오른쪽(+)으로 0.8이라고 둡니다.",
+    note: "Network는 clean signal에서 noisy point xₜ로 밀어낸 noise 방향을 εθ로 예측한다. 여기서는 1차원에서 오른쪽(+)으로 0.8이라고 둔다.",
   },
   {
     label: "부호 뒤집기",
     summary: "−εθ = −0.8",
     sigma: SIGMA,
     step: 1,
-    note: "Score는 noisy point에서 density가 높은 쪽, 곧 clean 쪽으로 돌아가는 방향이므로 부호를 뒤집습니다. 오른쪽으로 밀렸으니 왼쪽을 가리킵니다.",
+    note: "Score는 noisy point에서 density가 높은 쪽, 곧 clean 쪽으로 돌아가는 방향이므로 부호를 뒤집는다. 오른쪽으로 밀렸으니 왼쪽을 가리킨다.",
   },
   {
     label: "σₜ로 나누기",
     summary: "−0.8 ÷ 0.5 = −1.6",
     sigma: SIGMA,
     step: 2,
-    note: "Noise 표준편차 σₜ = √(1−ᾱₜ) = 0.5로 나누면 score는 −1.6입니다. 방향은 그대로이고 크기만 noise level에 맞춘 gradient 단위로 바뀝니다.",
+    note: "Noise 표준편차 σₜ = √(1−ᾱₜ) = 0.5로 나누면 score는 −1.6이다. 방향은 그대로이고 크기만 noise level에 맞춘 gradient 단위로 바뀐다.",
   },
   {
     label: "다른 t에서",
     summary: "−0.8 ÷ 0.25 = −3.2",
     sigma: SMALL_SIGMA,
     step: 2,
-    note: "같은 εθ라도 σₜ가 0.25인 t(가정)에서는 −3.2가 됩니다. 본문이 말하듯 이 나눗셈이 t마다 다른 noise 크기를 같은 coordinate gradient 단위로 맞춥니다.",
+    note: "같은 εθ라도 σₜ가 0.25인 t(가정)에서는 −3.2가 된다. 본문에서 본 대로 이 나눗셈이 t마다 다른 noise 크기를 같은 coordinate gradient 단위로 맞춘다.",
   },
 ] as const;
 
@@ -67,8 +67,8 @@ export default function NoiseToScoreViz() {
   return (
     <SceneShell
       eyebrow="ε-prediction → score"
-      title="예측한 noise를 뒤집고 σₜ로 나누면 score가 됩니다"
-      description="1차원에서 오른쪽을 +로 둡니다(가정). 막대는 가운데 세로선이 0이고 왼쪽이 음수입니다. σₜ = 0.5, εθ = 0.8은 본문 해석의 숫자입니다."
+      title="예측한 noise를 뒤집고 σₜ로 나누면 score가 된다"
+      description="1차원에서 오른쪽을 +로 둔다(가정). 막대는 가운데 세로선이 0이고 왼쪽이 음수다. σₜ = 0.5, εθ = 0.8은 본문 해석의 숫자다."
       ariaLabel="예측 noise 0.8의 부호를 바꾸고 noise 표준편차로 나눠 score를 구하는 과정"
       scenes={SCENES}
       render={(active) => {

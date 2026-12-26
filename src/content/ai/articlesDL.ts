@@ -1263,51 +1263,51 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 음수 값을 지우면 학습에 돌아갈 신호도 지워집니다"
+    "title": "1. 음수를 지우면 돌아갈 학습 신호까지 사라진다"
   },
   {
     "id": "black-box",
-    "title": "2. 앞 방향의 통과 여부를 뒤 방향에서도 다시 씁니다"
+    "title": "2. 앞에서 통과했는지를 뒤에서 다시 묻는다"
   },
   {
     "id": "case",
-    "title": "3. −2를 조금 움직여도 0이면 뒤 변화율은 없습니다"
+    "title": "3. −2를 살짝 옮겨도 0이면 돌아갈 변화율이 없다"
   },
   {
     "id": "parts",
-    "title": "4. 부호 판단과 관측 기록을 다른 일로 둡니다"
+    "title": "4. 부호를 판단하는 일과 관측을 기록하는 일"
   },
   {
     "id": "why-negative-path",
-    "title": "5. 음수를 조금 남기면 변화율에도 작은 통로가 생깁니다"
+    "title": "5. 음수를 조금 남기면 변화율도 가는 길이 생긴다"
   },
   {
     "id": "names",
-    "title": "6. 음수를 다루는 선택에 따라 이름이 달라집니다"
+    "title": "6. 음수를 다루는 방식마다 이름이 다르다"
   },
   {
     "id": "trace",
-    "title": "7. 같은 (−2,3)을 두 규칙으로 끝까지 보냅니다"
+    "title": "7. 같은 (−2,3)을 두 규칙에 끝까지 통과시키면"
   },
   {
     "id": "relu",
-    "title": "8. 원문의 음수 기울기를 0으로 놓으면 ReLU가 됩니다"
+    "title": "8. 원문 식에서 음수 기울기를 0으로 두면 ReLU다"
   },
   {
     "id": "negative-slope",
-    "title": "9. 학습하는 음수 기울기는 입력과 뒤 변화율로 갱신됩니다"
+    "title": "9. 음수 기울기 a도 학습하면 무엇이 갱신할까?"
   },
   {
     "id": "self-normalization",
-    "title": "10. SELU의 식에 같은 값을 넣어도 두 값이 자동으로 표준화되지는 않습니다"
+    "title": "10. SELU에 같은 값을 넣어도 두 값이 저절로 표준화되지는 않는다"
   },
   {
     "id": "dying-relu",
-    "title": "11. 여러 자료에서 닫힌 경로와 다른 갱신 경로를 구분합니다"
+    "title": "11. 여러 자료에서 닫힌 경로와 다른 갱신 경로"
   },
   {
     "id": "comparison",
-    "title": "12. 같은 계산 조건에서 값의 분포와 비용까지 비교합니다"
+    "title": "12. 값의 분포와 비용까지 같은 조건에서 비교한다"
   }
 ],
     component: () => import("@/pages/articles/ai/rectifier-activations"),
@@ -1730,7 +1730,7 @@ export const dlFoundationArticles: Article[] = [
       { id: "practice", title: "4. 실제로 쓰려면 붙는 조정들" },
       { id: "debate", title: "5. 이득은 얼마인가: 양쪽 근거를 나란히" },
       { id: "sources", title: "6. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "7. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "7. 조건을 바꾸면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/matrix-orthogonal-optimizers"),
   },
@@ -2009,19 +2009,19 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 왜 같은 문장이 다른 예측 문제가 될까요?"
+    "title": "1. 같은 문장이 왜 서로 다른 예측 문제가 될까?"
   },
   {
     "id": "black-box",
-    "title": "2. 문장을 고른 뒤 두 갈래로 바꿉니다"
+    "title": "2. 문장을 고른 뒤 두 갈래로 나뉜다"
   },
   {
     "id": "case",
-    "title": "3. 다섯 단어와 두 개의 수 표를 고정합니다"
+    "title": "3. 다섯 단어와 수의 표 두 개를 고정한다"
   },
   {
     "id": "picture",
-    "title": "4. 두 saw를 합치거나 따로 맞힙니다"
+    "title": "4. 두 saw를 합쳐 맞히거나 따로 맞힌다"
   },
   {
     "id": "why",
@@ -2029,35 +2029,35 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "names",
-    "title": "6. 이제 역할에 이름을 붙입니다"
+    "title": "6. 이제 역할에 이름을 붙인다"
   },
   {
     "id": "cbow",
-    "title": "7. 두 이웃의 평균으로 cat의 확률을 구합니다"
+    "title": "7. 두 이웃의 평균으로 cat의 확률 구하기"
   },
   {
     "id": "mean-gradient",
-    "title": "8. 평균으로 들어간 오차는 나누어 돌아갑니다"
+    "title": "8. 평균으로 들어간 오차는 나뉘어 돌아간다"
   },
   {
     "id": "skipgram",
-    "title": "9. 같은 cat으로 이웃 두 번을 예측합니다"
+    "title": "9. 같은 cat으로 이웃 두 번을 예측한다"
   },
   {
     "id": "reduction",
-    "title": "10. 합과 평균은 어떤 사례를 더 크게 셀까요?"
+    "title": "10. 합과 평균은 어떤 사례를 더 크게 셀까?"
   },
   {
     "id": "hierarchical",
-    "title": "11. 단어 하나를 찾는 길에 확률을 붙입니다"
+    "title": "11. 단어 하나를 찾는 길에 확률 붙이기"
   },
   {
     "id": "path-probability",
-    "title": "12. cat까지 세 번의 선택을 곱합니다"
+    "title": "12. cat까지 가는 세 번의 선택을 곱한다"
   },
   {
     "id": "huffman",
-    "title": "13. 자주 맞힐 단어의 길을 짧게 만듭니다"
+    "title": "13. 자주 맞힐 단어에는 짧은 길을 준다"
   },
   {
     "id": "huffman-proof",
@@ -2065,31 +2065,31 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "paper-word2vec-objectives",
-    "title": "15. 논문의 방향과 식에 같은 문장을 넣습니다"
+    "title": "15. 논문의 방향과 식에 같은 문장을 넣어 보면"
   },
   {
     "id": "source-tree",
-    "title": "16. 실제 C 코드가 만든 cat의 주소는 001입니다"
+    "title": "16. 실제 C 코드가 만든 cat의 주소는 001이다"
   },
   {
     "id": "source-cbow",
-    "title": "17. 평균과 경로 오차를 실제 코드로 따라갑니다"
+    "title": "17. 평균과 경로 오차를 실제 코드에서 따라가 보면"
   },
   {
     "id": "source-update",
-    "title": "18. 원본의 입력 갱신에는 나눗셈 하나가 없습니다"
+    "title": "18. 원본의 입력 갱신에는 나눗셈 하나가 빠져 있다"
   },
   {
     "id": "source-tree-boundary",
-    "title": "19. 코드의 정렬 전제까지 확인해야 합니다"
+    "title": "19. 코드의 정렬 전제까지 확인해야 한다"
   },
   {
     "id": "limits",
-    "title": "20. 품질과 속도는 같은 조건에서 비교합니다"
+    "title": "20. 품질과 속도는 같은 조건에서 비교한다"
   },
   {
     "id": "review",
-    "title": "21. 다음 결과를 예측해 보세요"
+    "title": "21. 다음 결과를 예측해 보자"
   }
 ],
     component: () =>
@@ -2102,79 +2102,79 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 한 번의 관찰에서 모든 단어를 비교해야 할까요"
+    "title": "1. 관찰 한 번에 모든 단어를 비교해야 할까?"
   },
   {
     "id": "black-box",
-    "title": "2. 문장과 추첨표가 서로 다른 일을 맡습니다"
+    "title": "2. 문장과 추첨표는 맡은 일이 다르다"
   },
   {
     "id": "case",
-    "title": "3. 같은 다섯 단어에서 세 번만 비교합니다"
+    "title": "3. 같은 다섯 단어에서 세 번만 비교한다"
   },
   {
     "id": "picture",
-    "title": "4. 관찰 한 건에 비교 두 건을 붙입니다"
+    "title": "4. 관찰 한 건에 비교 두 건을 붙인다"
   },
   {
     "id": "why",
-    "title": "5. 계산을 줄이면 묻는 질문도 바뀝니다"
+    "title": "5. 계산을 줄이면 묻는 질문도 달라진다"
   },
   {
     "id": "names",
-    "title": "6. 이제 각 역할의 이름을 붙입니다"
+    "title": "6. 이제 역할마다 이름을 붙인다"
   },
   {
     "id": "sgns",
-    "title": "7. 세 점수를 하나의 손실로 모읍니다"
+    "title": "7. 세 점수를 손실 하나로 모은다"
   },
   {
     "id": "gradient",
-    "title": "8. 오차를 두 표의 해당 행으로 돌려줍니다"
+    "title": "8. 오차를 두 표의 해당 행으로 돌려보낸다"
   },
   {
     "id": "noise",
-    "title": "9. 자주 나온 단어를 얼마나 자주 뽑을까요"
+    "title": "9. 자주 나온 단어는 얼마나 자주 뽑아야 할까?"
   },
   {
     "id": "count-prior",
-    "title": "10. 뽑는 개수는 학습의 비중도 바꿉니다"
+    "title": "10. 뽑는 개수는 학습의 비중까지 바꾼다"
   },
   {
     "id": "duplicates",
-    "title": "11. 같은 단어가 다시 뽑히면 어떻게 될까요"
+    "title": "11. 같은 단어가 다시 뽑히면?"
   },
   {
     "id": "subsampling",
-    "title": "12. 문장을 먼저 줄이면 이웃부터 달라집니다"
+    "title": "12. 문장을 먼저 줄이면 이웃부터 달라진다"
   },
   {
     "id": "paper-negative-sampling",
-    "title": "13. 논문의 식과 보고된 실험을 구별합니다"
+    "title": "13. 논문의 식과 보고된 실험은 구별한다"
   },
   {
     "id": "source-noise",
-    "title": "14. 실제 C 코드의 추첨표를 만듭니다"
+    "title": "14. 실제 C 코드의 추첨표 만들기"
   },
   {
     "id": "source-update",
-    "title": "15. 같은 세 비교를 원본 갱신으로 실행합니다"
+    "title": "15. 같은 세 비교를 원본 갱신으로 돌려 보면"
   },
   {
     "id": "source-policy",
-    "title": "16. 중복 네 번과 건너뛴 한 번을 추적합니다"
+    "title": "16. 중복 네 번과 건너뛴 한 번을 따라가면"
   },
   {
     "id": "source-filter",
-    "title": "17. 원본은 다섯 단어 중 두 개를 남깁니다"
+    "title": "17. 원본은 다섯 단어 가운데 둘을 남긴다"
   },
   {
     "id": "limits",
-    "title": "18. 같은 실행과 좋은 표현을 따로 확인합니다"
+    "title": "18. 같은 실행인지와 좋은 표현인지는 따로 확인한다"
   },
   {
     "id": "review",
-    "title": "19. 다음 결과를 예측해 보세요"
+    "title": "19. 다음 결과를 예측해 보자"
   }
 ],
     component: () => import("@/pages/articles/ai/word2vec-negative-sampling"),
@@ -2186,79 +2186,79 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 배운 적 없는 runs에도 숫자를 붙일 수 있을까요"
+    "title": "1. 배운 적 없는 runs에도 숫자를 붙일 수 있을까?"
   },
   {
     "id": "black-box",
-    "title": "2. 문자열을 조각으로 바꾸고 저장된 줄을 읽습니다"
+    "title": "2. 문자열을 조각으로 바꿔 저장된 줄을 읽는다"
   },
   {
     "id": "case",
-    "title": "3. 세 글자씩 잘라 네 번의 기여를 셉니다"
+    "title": "3. 세 글자씩 잘라 네 번의 기여를 센다"
   },
   {
     "id": "picture",
-    "title": "4. 두 단어가 일부 저장 줄을 함께 사용합니다"
+    "title": "4. 두 단어가 저장 줄 일부를 함께 쓴다"
   },
   {
     "id": "why",
-    "title": "5. 철자의 반복을 공유하면 없는 단어에도 계산 경로가 생깁니다"
+    "title": "5. 철자 반복을 함께 쓰면 없는 단어에도 계산 경로가 생긴다"
   },
   {
     "id": "names",
-    "title": "6. 이미 본 조각과 저장 주소에 이름을 붙입니다"
+    "title": "6. 이미 본 조각과 저장 주소에 이름을 붙인다"
   },
   {
     "id": "ngrams",
-    "title": "7. 합과 평균을 식으로 구분합니다"
+    "title": "7. 합과 평균을 식으로 구분한다"
   },
   {
     "id": "collisions",
-    "title": "8. 겹친 주소와 반복된 조각은 모두 횟수를 남깁니다"
+    "title": "8. 겹친 주소와 되풀이된 조각은 모두 횟수가 남는다"
   },
   {
     "id": "static-contextual",
-    "title": "9. 문맥은 바뀌어도 같은 조회 함수의 답은 같습니다"
+    "title": "9. 문맥이 바뀌어도 같은 조회 함수의 답은 같다"
   },
   {
     "id": "paper-fasttext",
-    "title": "10. 논문의 합 점수에 같은 네 기여를 넣습니다"
+    "title": "10. 논문의 합 점수에 같은 네 기여를 넣어 보면"
   },
   {
     "id": "source-rows",
-    "title": "11. 원문이 run에는 전용 번호를 붙이고 runs에는 붙이지 않습니다"
+    "title": "11. 원문은 run에만 전용 번호를 붙인다"
   },
   {
     "id": "source-hash",
-    "title": "12. 실제 바이트 계산이 2번과 2번을 만듭니다"
+    "title": "12. 실제 바이트 계산에서 2번이 두 번 나온다"
   },
   {
     "id": "source-vector",
-    "title": "13. 원래 조회 함수를 실행하면 합을 네 번으로 나눕니다"
+    "title": "13. 원래 조회 함수는 합을 4로 나눈다"
   },
   {
     "id": "source-update",
-    "title": "14. 평균으로 읽은 뒤 고칠 때의 배율도 확인합니다"
+    "title": "14. 평균으로 읽었어도 고칠 때의 배율은 따로 본다"
   },
   {
     "id": "unicode",
-    "title": "15. 눈에 같은 글자도 두 바이트열이면 다른 답을 냅니다"
+    "title": "15. 눈에 같은 글자도 바이트열이 다르면 답이 다르다"
   },
   {
     "id": "release",
-    "title": "16. 문자열에서 행으로 가는 규칙까지 함께 배포합니다"
+    "title": "16. 문자열에서 행까지 가는 규칙도 함께 배포한다"
   },
   {
     "id": "evaluation",
-    "title": "17. 없는 단어를 처리한 비율과 잘 처리한 정도를 나눠 봅니다"
+    "title": "17. 없는 단어를 처리한 비율과 잘 처리한 정도는 나눠 본다"
   },
   {
     "id": "limits",
-    "title": "18. 숫자를 반환하는 기능의 경계를 확인합니다"
+    "title": "18. 숫자를 돌려주는 기능은 어디까지인가"
   },
   {
     "id": "review",
-    "title": "19. 다음 입력의 경로를 먼저 예상해 보세요"
+    "title": "19. 다음 입력의 경로를 먼저 예상해 보자"
   }
 ],
     component: () => import("@/pages/articles/ai/subword-static-embeddings"),

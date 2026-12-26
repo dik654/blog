@@ -2,7 +2,7 @@
 import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-const zoom = { path: ["1권 이론", "순환 신경망", "LSTM"], origin: { x: 66, y: 99 } };
+const zoom = { path: ["1권 이론", "순환 신경망", "LSTM"], origin: { x: 222, y: 173 } };
 type Cell = readonly [string, string, ShortNode["tone"]?];
 const positions = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 2], [1, 2]] as const;
 

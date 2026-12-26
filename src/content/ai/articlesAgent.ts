@@ -790,7 +790,7 @@ export const agentArticles: Article[] = [
   },
   {
     slug: "llm-guardrails-and-output-validation",
-    title: "가드레일은 요청·응답·실행을 따로 검사합니다",
+    title: "가드레일은 요청·응답·실행을 따로 검사한다",
     subcategory: "ai-agents",
     sections: [
       { id: "overview", title: "요청에서 실행까지" },
@@ -935,7 +935,12 @@ export const agentArticles: Article[] = [
     subcategory: "ai-agents",
     sections: [
       { id: "overview", title: "환불 한 건" },
+      { id: "direct-loop", title: "직접 구현" },
+      { id: "recovery-contract", title: "복구 계약" },
       { id: "langchain", title: "상태와 재개" },
+      { id: "graph-state", title: "State·Node·Edge" },
+      { id: "checkpoint", title: "Checkpoint" },
+      { id: "replay", title: "Replay와 멱등성" },
     ],
     component: () => import("@/pages/articles/ai/agent-frameworks"),
   },
@@ -950,6 +955,8 @@ export const agentArticles: Article[] = [
       { id: "paper-autogen-agentchat", title: "AutoGen 근거" },
       { id: "paper-crewai-crews", title: "Crew 근거" },
       { id: "paper-crewai-flows", title: "Flow 근거" },
+      { id: "experiment", title: "같은 조건 실험" },
+      { id: "versioning", title: "버전 고정" },
     ],
     component: () => import("@/pages/articles/ai/agent-runtime-selection"),
   },

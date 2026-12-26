@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 23장 ‘생성 모델의 출발점’ 흐름. 6부는 순서 없는 부라 부 그림이 장을 계열 칸으로 묶는다: 이 장은 계열 `생성` 칸 C0·R1 {23 generative-basics, 24 gan, 25 diffusion, 26 image-model-adaptation}에 속하므로
@@ -89,5 +90,5 @@ export const GENERATIVE_BASICS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "VAE에서 인코더는 사후 분포를 근사하고 디코더는 숨은 원인에서 관측값을 만든다. 배치 32와 잠재 차원 16이면 평균, 분산, 표본, 입력 쪽 텐서가 모두 32×16이다. 표본을 뽑는 무작위성은 입력 잡음으로 옮겨 기울기가 지나가게 한다. 학습이 끝나도 두 차원의 KL이 (0.40, 0.30)인 체크포인트와 (0.001, 0.002)인 체크포인트는 다르다. 뒤쪽은 잠재 변수를 거의 쓰지 않는 posterior collapse다.",
       mentions: ["VAE", "KL"],
     },
-  ],
+  ].map(withBranches("generative-basics")),
 };

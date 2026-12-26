@@ -4471,7 +4471,7 @@
     },
     {
       "route": "ai/imitation-learning-and-policy-generalization",
-      "title": "Imitation learning: demonstration data·behavior cloning·generalization·sim-to-real",
+      "title": "Imitation learning: 시연·복제·일반화·sim-to-real",
       "subcategory": "ai-vision",
       "publicFiles": [
         "src/pages/articles/ai/imitation-learning-and-policy-generalization.tsx",

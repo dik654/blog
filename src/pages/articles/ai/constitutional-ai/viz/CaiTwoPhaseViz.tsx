@@ -40,35 +40,35 @@ const SCENES = [
   {
     label: "초안",
     summary: "harmlessness 학습 전 model이 먼저 답함",
-    note: "Helpful-only 초기 model이 red-team prompt(해롭거나 애매한 요청)에 첫 응답을 만듭니다. 이 글의 예로는 근거 없는 의학 답변 초안입니다.",
+    note: "Helpful-only 초기 model이 red-team prompt(해롭거나 애매한 요청)에 첫 응답을 만든다. 이 글에서는 근거 없는 의학 답변 초안이 그 예다.",
     on: ["prompt", "init", "draft"],
     loop: 0,
   },
   {
     label: "원칙을 바꿔 가며 고침",
     summary: "critique → revise를 사슬처럼",
-    note: "원칙 하나를 뽑아 model이 스스로 문제를 지적(critique)하고 같은 응답을 고칩니다(revise). 원칙을 바꿔 여러 차례 반복합니다. 반복 횟수는 정하지 않았습니다.",
+    note: "원칙 하나를 뽑아 model이 스스로 문제를 지적(critique)하고 같은 응답을 고친다(revise). 원칙을 바꿔 가며 여러 번 되풀이하는데, 횟수는 정하지 않았다.",
     on: ["draft", "loop", "final"],
     loop: 4,
   },
   {
     label: "수정본으로 지도학습",
     summary: "(prompt, 최종 수정본) → SL-CAI model",
-    note: "원래 prompt와 최종 수정본을 짝으로 삼아, 초안을 쓴 초기 model이 아니라 아직 harmlessness가 없는 pretrained model을 supervised fine-tuning합니다.",
+    note: "원래 prompt와 최종 수정본을 짝지어, 초안을 쓴 초기 model이 아니라 아직 harmlessness가 없는 pretrained model을 supervised fine-tuning한다.",
     on: ["prompt", "final", "pre", "sl"],
     loop: 0,
   },
   {
     label: "AI가 고른 선호",
     summary: "feedback model이 원칙으로 A·B 판정",
-    note: "SL-CAI model이 새 prompt에 응답 두 개를 만들고, 별도 feedback model이 원칙 하나로 나은 쪽을 고릅니다. harmfulness label 일부를 대신할 뿐 human label이 사라지지는 않습니다.",
+    note: "SL-CAI model이 새 prompt에 응답 두 개를 만들면, 별도의 feedback model이 원칙 하나로 더 나은 쪽을 고른다. harmfulness label의 일부를 대신할 뿐, human label이 사라지는 것은 아니다.",
     on: ["sl2", "ab", "judge", "pref"],
     loop: 0,
   },
   {
     label: "Reward model과 RL",
     summary: "SL-CAI model이 policy 초기값",
-    note: "AI가 labeling한 preference data로 reward model을 학습하고, SL-CAI model을 출발점으로 그 reward를 보상 삼아 PPO(update마다 policy 변화 폭을 제한하는 RL 알고리즘) 등 RL로 더 학습해 최종 policy를 얻습니다.",
+    note: "AI가 label을 붙인 preference data로 reward model을 학습한다. 그다음 SL-CAI model에서 출발해 그 reward를 보상 삼아 PPO(update마다 policy가 변하는 폭을 제한하는 RL 알고리즘) 같은 RL로 더 학습하면 최종 policy가 나온다.",
     on: ["sl2", "pref", "rm", "rl", "policy"],
     loop: 0,
   },
@@ -79,7 +79,7 @@ export default function CaiTwoPhaseViz() {
     <SceneShell
       eyebrow="두 단계 pipeline"
       title="어느 model이 무엇을 만들고, 그것이 다음 단계 어디로 가는가"
-      description="위 줄 SL-CAI는 수정본으로 지도학습(SL)하는 단계, 아래 줄 RL-CAI는 AI가 고른 선호로 강화학습(RL)하는 단계입니다. 색이 칠해진 칸이 지금 장면에서 움직이는 model과 data입니다."
+      description="위 줄 SL-CAI는 수정본으로 지도학습(SL)하는 단계이고, 아래 줄 RL-CAI는 AI가 고른 선호로 강화학습(RL)하는 단계다. 색을 칠한 칸이 지금 장면에서 움직이는 model과 data다."
       ariaLabel="Constitutional AI의 SL-CAI 단계와 RL-CAI 단계에서 model과 data가 이어지는 순서"
       scenes={SCENES}
       render={(active) => {

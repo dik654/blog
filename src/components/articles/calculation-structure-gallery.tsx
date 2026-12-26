@@ -12,7 +12,7 @@ function Cells({ count, accent = false, columns = 8 }: { count: number; accent?:
 
 export function SpatialRangeViz() {
   return (
-    <VizFrame eyebrow="무작위화하는 공간" title="Camera는 기준점 주위의 세 방향 범위 안에서 새 위치를 뽑습니다" description="가로 10cm, 세로 5cm, 깊이 10cm는 서로 다른 세 축의 허용 폭입니다." note="세 수를 곱해 부피를 구하려는 계산이 아닙니다. 학습할 때 camera 위치를 뽑는 세 좌표의 범위를 따로 표시한 값입니다.">
+    <VizFrame eyebrow="무작위화하는 공간" title="Camera는 기준점 주위의 세 방향 범위 안에서 새 위치를 뽑는다" description="가로 10cm, 세로 5cm, 깊이 10cm는 서로 다른 세 축의 허용 폭이다." note="세 수를 곱해 부피를 구하려는 계산이 아니다. 학습할 때 camera 위치를 뽑는 세 좌표의 범위를 따로 표시한 값이다.">
       <div data-viz-canvas className="grid min-w-0 gap-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:items-center">
         <div className="relative mx-auto w-full max-w-md px-8 py-7">
           <div className="grid aspect-[2/1] grid-cols-5 grid-rows-3 border border-primary/60 bg-primary/5">

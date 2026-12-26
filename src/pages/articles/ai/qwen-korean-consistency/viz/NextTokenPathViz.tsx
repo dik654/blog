@@ -23,12 +23,12 @@ const P_AFTER = softmax(AFTER);
 const STAGES = ["문자열", "token ID", "hidden state", "logit", "확률 · 선택"] as const;
 
 const SCENES = [
-  { label: "Tokenizer가 문자열을 ID 배열로 나눕니다", summary: "문자열 → [id, id, …]", stage: 1, note: "모델은 글자를 통째로 읽지 않습니다. Tokenizer가 문자열을 vocabulary의 token ID 배열로 바꿉니다. 몇 조각으로 나뉘는지는 tokenizer 규칙이 정하므로 그림에는 개수를 적지 않았습니다." },
-  { label: "Transformer가 문맥을 hidden state로 요약합니다", summary: "[id…] → h", stage: 2, note: "Hidden state는 지금까지의 문맥을 요약한 숫자 벡터입니다. 앞서 생성한 문맥이 달라지면 이 벡터도 달라지고, 다음 단계의 점수도 따라 바뀝니다." },
-  { label: "lm_head가 모든 후보에 logit을 줍니다", summary: "h → 후보별 점수", stage: 3, note: "Logit은 softmax 이전의 정규화되지 않은 점수입니다. 실제로는 vocabulary 전체 후보가 점수를 받지만, 여기서는 후보가 4개뿐이라고 가정했습니다(값도 가정)." },
-  { label: "Softmax는 한 분모에서 비교합니다", summary: "합계 100%", stage: 4, note: "각 logit을 따로 확률로 바꾸지 않습니다. 모든 후보의 exp(logit)을 더한 값 하나로 나누므로, 확률은 후보끼리의 상대 비교입니다. 2.0·1.5·1.0·0.5는 45.5·27.6·16.7·10.2%가 됩니다." },
-  { label: "因此 하나만 낮춰도 모두 움직입니다", summary: "因此 27.6% → 12.3%", stage: 4, note: "因此의 logit만 1.5에서 0.5로 낮췄습니다. 분모가 줄어 나머지 세 후보의 확률이 모두 올라갑니다(45.5→55.1, 16.7→20.3, 10.2→12.3%). 한 token만 사라지는 계산이 아닙니다." },
-  { label: "Decoding 설정을 거쳐 하나가 뽑힙니다", summary: "확률 + temperature·top-p", stage: 4, note: "실제 다음 token은 이 확률에 temperature·top-p 같은 decoding 설정을 적용해 선택됩니다. 확률이 가장 높은 후보가 매번 뽑힌다는 뜻은 아닙니다." },
+  { label: "Tokenizer, 문자열을 ID 배열로", summary: "문자열 → [id, id, …]", stage: 1, note: "모델은 글자를 통째로 읽지 않는다. Tokenizer가 문자열을 vocabulary의 token ID 배열로 바꾼다. 몇 조각으로 나뉘는지는 tokenizer 규칙이 정하므로 그림에 개수는 적지 않았다." },
+  { label: "Transformer, 문맥을 hidden state로 요약", summary: "[id…] → h", stage: 2, note: "Hidden state는 지금까지의 문맥을 요약한 숫자 벡터다. 앞서 생성한 문맥이 달라지면 이 벡터도 달라지고, 다음에 매기는 점수도 따라 바뀐다." },
+  { label: "lm_head, 모든 후보에 logit 매기기", summary: "h → 후보별 점수", stage: 3, note: "Logit은 softmax를 거치기 전의 정규화되지 않은 점수다. 실제로는 vocabulary 전체 후보가 점수를 받지만, 여기서는 후보가 4개뿐이라고 가정했다(값도 가정)." },
+  { label: "Softmax, 분모 하나에서 비교", summary: "합계 100%", stage: 4, note: "logit을 하나씩 따로 확률로 바꾸지 않는다. 모든 후보의 exp(logit)을 더한 값 하나로 나누므로 확률은 후보끼리의 상대 비교다. 2.0·1.5·1.0·0.5는 45.5·27.6·16.7·10.2%가 된다." },
+  { label: "因此 하나만 낮춰도 전부 움직인다", summary: "因此 27.6% → 12.3%", stage: 4, note: "因此의 logit만 1.5에서 0.5로 낮췄다. 분모가 줄어 나머지 세 후보의 확률이 모두 오른다(45.5→55.1, 16.7→20.3, 10.2→12.3%). token 하나만 사라지는 계산이 아니다." },
+  { label: "Decoding 설정을 거쳐 하나를 선택", summary: "확률 + temperature·top-p", stage: 4, note: "실제 다음 token은 이 확률에 temperature·top-p 같은 decoding 설정을 적용해 고른다. 확률이 가장 높은 후보가 매번 뽑힌다는 뜻은 아니다." },
 ] as const;
 
 function Bar({ label, value, scale, unit, ghost, color }: { label: string; value: number; scale: number; unit: string; ghost?: number; color: string }) {
@@ -54,8 +54,8 @@ export default function NextTokenPathViz() {
   return (
     <SceneShell
       eyebrow="다음 token 하나가 정해지는 길"
-      title="Logit 하나를 낮추면 다른 후보의 확률도 같이 움직입니다"
-      description="고정 사례의 계산 설명 “…3,200이다.” 다음에 올 token을 고르는 상황입니다. 후보 4개와 점수는 계산을 보이기 위한 가정입니다."
+      title="Logit 하나를 낮추면 같이 움직이는 다른 후보의 확률"
+      description="고정 사례의 계산 설명 “…3,200이다.” 다음에 올 token을 고르는 상황이다. 후보 4개와 점수는 계산을 보이기 위한 가정이다."
       ariaLabel="tokenizer, hidden state, logit, softmax, decoding 순서와 logit 변경의 효과"
       scenes={SCENES}
       render={(active) => {

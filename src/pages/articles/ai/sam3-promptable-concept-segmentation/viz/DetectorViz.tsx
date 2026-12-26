@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["따로 인코딩", "융합으로 조건 짓기", "질의가 후보를 뽑음", "마스크 생성"] as const;
 
 const NOTES = [
-  "이미지와 프롬프트가 각각 인코딩됩니다. 이 단계의 이미지 토큰은 아직 무엇을 찾는지 모릅니다.",
-  "이미지 토큰이 프롬프트 토큰을 cross-attention으로 참조해 조건부 표현이 됩니다.",
-  "학습된 객체 질의가 조건부 표현을 보고 레이어마다 매칭 점수와 상자 보정값을 냅니다.",
-  "살아남은 질의마다 마스크 head가 픽셀 단위 마스크를 만듭니다.",
+  "이미지와 프롬프트가 각각 인코딩된다. 이 단계의 이미지 토큰은 아직 무엇을 찾는지 모른다.",
+  "이미지 토큰이 프롬프트 토큰을 cross-attention으로 참조해 조건부 표현이 된다.",
+  "학습된 객체 질의가 조건부 표현을 보고 레이어마다 매칭 점수와 상자 보정값을 낸다.",
+  "살아남은 질의마다 마스크 head가 픽셀 단위 마스크를 만든다.",
 ] as const;
 
 const IMG = "#6366f1";
@@ -23,9 +23,9 @@ export default function DetectorViz() {
   return (
     <VizFrame
       eyebrow="검출기 경로"
-      title="같은 사진이라도 무엇을 찾느냐에 따라 표현이 달라집니다"
-      description="인코딩·융합·질의·마스크의 네 단계를 순서대로 봅니다."
-      note="질의 개수와 토큰 수는 단순화했습니다."
+      title="같은 사진이라도 무엇을 찾느냐에 따라 표현이 달라진다"
+      description="인코딩·융합·질의·마스크의 네 단계를 순서대로 본다."
+      note="질의 개수와 토큰 수는 단순화했다."
     >
       <div
         id={scenes.playbackId}
@@ -108,7 +108,7 @@ export default function DetectorViz() {
               </g>
             )}
             <text x={20} y={170} fontSize={9} fill={MUTED}>
-              backbone은 검출기와 추적기가 공유합니다
+              backbone은 검출기와 추적기가 공유한다
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">

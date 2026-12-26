@@ -12,9 +12,9 @@ export default function RuntimeGuardViz() {
   return (
     <VizFrame
       eyebrow="Fast path · slow path"
-      title="결정적 checker가 명확한 사례를 처리하고 애매한 응답만 judge와 제한된 복구 경로로 보냅니다"
-      description="모든 요청에 의미 판정을 붙이지 않고, 판정 비용과 오판 위험이 필요한 사례에만 slow path를 사용합니다."
-      note="무제한 retry는 latency와 token만 늘릴 수 있습니다. 시도 상한·review 조건·fallback 형태를 미리 정하고 각 attempt의 원인과 결과를 남깁니다."
+      title="명확한 사례는 checker가, 애매한 응답만 judge와 제한된 복구 경로로"
+      description="모든 요청에 의미 판정을 붙이지 않고, 판정 비용과 오판 위험이 드는 사례에만 slow path를 쓴다."
+      note="끝없는 retry는 latency와 token만 늘릴 수 있다. 시도 상한·review 조건·fallback 형태를 미리 정하고 attempt마다 원인과 결과를 남긴다."
     >
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {path.map(([stage, action, artifact], index) => (

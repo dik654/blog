@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
  * 앞 장면의 위치 기록 Viz와 달리 곡선 위의 높이, 즉 점수를 그립니다.
  */
 const SCENES = [
-  { label: "곱하는 수 0.5", summary: "점수 8 → 2 → 0.5 → 0.125", factor: 0.5, range: 5, yMax: 10, ticks: [-4, -2, 0, 2, 4], note: "곡선의 같은 쪽 비탈을 따라 내려옵니다. 움직일수록 낮은 점수에 닿습니다." },
-  { label: "곱하는 수 2", summary: "점수 8 → 8 → 8 → 8", factor: 2, range: 5, yMax: 10, ticks: [-4, -2, 0, 2, 4], note: "바닥을 넘어 반대편의 같은 높이에 닿습니다. 위치는 바뀌지만 0까지의 거리 4와 점수 8은 그대로입니다." },
-  { label: "곱하는 수 3", summary: "점수 8 → 32 → 128 → 512", factor: 3, range: 36, yMax: 560, ticks: [-32, -16, 0, 16, 32], note: "넘어갈 때마다 더 높은 곳에 닿습니다. 값이 커서 이 장면만 축을 넓혔고, 작은 점선 칸이 앞 두 장면에서 본 범위입니다." },
+  { label: "곱하는 수 0.5", summary: "점수 8 → 2 → 0.5 → 0.125", factor: 0.5, range: 5, yMax: 10, ticks: [-4, -2, 0, 2, 4], note: "곡선의 같은 쪽 비탈을 따라 내려온다. 움직일수록 낮은 점수에 닿는다." },
+  { label: "곱하는 수 2", summary: "점수 8 → 8 → 8 → 8", factor: 2, range: 5, yMax: 10, ticks: [-4, -2, 0, 2, 4], note: "바닥을 넘어 반대편의 같은 높이에 닿는다. 위치는 바뀌지만 0까지의 거리 4와 점수 8은 그대로다." },
+  { label: "곱하는 수 3", summary: "점수 8 → 32 → 128 → 512", factor: 3, range: 36, yMax: 560, ticks: [-32, -16, 0, 16, 32], note: "넘어갈 때마다 더 높은 곳에 닿는다. 값이 커서 이 장면만 축을 넓혔고, 작은 점선 칸이 앞 두 장면에서 본 범위다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -19,8 +19,8 @@ export default function OvershootViz() {
   return (
     <SceneShell
       eyebrow="곡선 위에서 본 이동"
-      title="내려가는 방향을 골라도 반대편의 더 높은 곳에 닿을 수 있습니다"
-      description="곡선의 높이가 점수 x²/2(가정)이고 호 하나가 한 번의 이동입니다. 시작값 4에서 세 번씩 움직입니다."
+      title="내려가는 방향을 골라도 반대편의 더 높은 곳에 닿을 수 있다"
+      description="곡선의 높이가 점수 x²/2(가정)이고 호 하나가 한 번의 이동이다. 시작값 4에서 세 번씩 움직인다."
       ariaLabel="곱하는 수에 따라 곡선 위에서 달라지는 세 번의 이동과 점수"
       scenes={SCENES}
       render={(active) => {

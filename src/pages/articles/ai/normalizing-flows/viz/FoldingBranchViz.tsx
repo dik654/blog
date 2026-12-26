@@ -53,17 +53,17 @@ const SCENES = [
   {
     label: "두 조각이 한 곳으로",
     summary: "z와 −z → 같은 x",
-    note: `x=z²에서는 z∈[0.5, 1]과 z∈[−1, −0.5]가 모두 x∈[0.25, 1]로 접힙니다. 이 x 구간에 실제로 도착하는 질량은 두 조각의 합 ${PIECE_POS.toFixed(3)} + ${PIECE_NEG.toFixed(3)} = ${ARRIVED.toFixed(3)}입니다.`,
+    note: `x=z²에서는 z∈[0.5, 1]과 z∈[−1, −0.5]가 모두 x∈[0.25, 1]로 접힌다. 이 x 구간에 실제로 도착하는 질량은 두 조각의 합 ${PIECE_POS.toFixed(3)} + ${PIECE_NEG.toFixed(3)} = ${ARRIVED.toFixed(3)}이다.`,
   },
   {
     label: "한 branch만 고르면",
     summary: `${ARRIVED.toFixed(3)} 중 ${PIECE_POS.toFixed(3)}만 셈`,
-    note: `inverse로 z=+√x 한 branch만 골라 determinant를 곱하면 오른쪽 조각만 거슬러 올라갑니다. 왼쪽 조각 ${PIECE_NEG.toFixed(3)}은 계산에 들어오지 않아, 이 구간의 질량을 절반만 셉니다.`,
+    note: `inverse로 z=+√x 한 branch만 골라 determinant를 곱하면 오른쪽 조각만 거슬러 올라간다. 왼쪽 조각 ${PIECE_NEG.toFixed(3)}은 계산에 들어오지 않아, 이 구간의 질량을 절반만 센다.`,
   },
   {
     label: "전체로 보면",
     summary: `전체 질량 1 중 ${HALF_TOTAL.toFixed(2)}`,
-    note: `모든 x>0에 대해 같은 일이 생깁니다. standard Gaussian은 0을 중심으로 대칭이라 z<0 쪽 질량 ${HALF_TOTAL.toFixed(2)}가 통째로 빠지고, 한 branch 식으로 만든 밀도의 전체 넓이는 1이 아니라 ${HALF_TOTAL.toFixed(2)}입니다. 그래서 x=z² 같은 many-to-one 함수에는 단일 inverse 공식을 쓸 수 없습니다.`,
+    note: `모든 x>0에 대해 같은 일이 생긴다. standard Gaussian은 0을 중심으로 대칭이라 z<0 쪽 질량 ${HALF_TOTAL.toFixed(2)}가 통째로 빠지고, 한 branch 식으로 만든 밀도의 전체 넓이는 1이 아니라 ${HALF_TOTAL.toFixed(2)}에 그친다. 그래서 x=z² 같은 many-to-one 함수에는 단일 inverse 공식을 쓸 수 없다.`,
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export default function FoldingBranchViz() {
     <SceneShell
       eyebrow="bijection이 아닐 때"
       title="x=z²는 두 z를 한 x로 접어 질량을 잃게 만든다"
-      description="위는 base z의 standard Gaussian 밀도, 아래는 x=z²가 도착하는 x 축입니다. 칠한 x 구간 [0.25, 1]은 그림을 위한 가정입니다. 숫자는 그 구간의 확률 질량(밀도 곡선 아래 넓이)입니다."
+      description="위는 base z의 standard Gaussian 밀도, 아래는 x=z²가 도착하는 x 축이다. 칠한 x 구간 [0.25, 1]은 그림을 위한 가정이다. 숫자는 그 구간의 확률 질량(밀도 곡선 아래 넓이)이다."
       ariaLabel="x=z squared가 z와 마이너스 z를 같은 x로 보내 한 inverse branch만 쓰면 질량 절반을 잃는 과정"
       scenes={SCENES}
       render={(active) => {

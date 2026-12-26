@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["점으로 지목", "개념 이름으로", "없는 개념", "정체성까지"] as const;
 
 const NOTES = [
-  "자리를 가리키면 그 자리의 물체 하나가 나옵니다. 무언가 있다는 사실은 사람이 이미 확인해 준 상태입니다.",
-  "이름을 주면 모델이 사진 전체에서 해당 개념을 모두 찾아야 합니다. 몇 개인지도 스스로 정합니다.",
-  "없는 개념을 물으면 빈 결과가 정답입니다. 이것도 채점 대상입니다.",
-  "영상에서는 같은 개체가 프레임을 넘어 같은 정체성을 유지해야 합니다.",
+  "자리를 가리키면 그 자리의 물체 하나가 나온다. 무언가 있다는 사실은 사람이 이미 확인해 준 상태다.",
+  "이름을 주면 모델이 사진 전체에서 해당 개념을 모두 찾아야 한다. 몇 개인지도 스스로 정한다.",
+  "없는 개념을 물으면 빈 결과가 정답이다. 이것도 채점 대상이다.",
+  "영상에서는 같은 개체가 프레임을 넘어 같은 정체성을 유지해야 한다.",
 ] as const;
 
 const POINT = "#6366f1";
@@ -30,9 +30,9 @@ export default function PromptShiftViz() {
   return (
     <VizFrame
       eyebrow="프롬프트 단위"
-      title="자리를 가리키는 것과 이름을 부르는 것은 다른 과제입니다"
-      description="같은 사진에 무엇을 주느냐에 따라 모델이 답해야 할 질문이 달라집니다."
-      note="상자 배치는 설명용 예시이며 실제 모델 출력이 아닙니다."
+      title="자리를 가리키는 것과 이름을 부르는 것은 다른 과제다"
+      description="같은 사진에 무엇을 주느냐에 따라 모델이 답해야 할 질문이 달라진다."
+      note="상자 배치는 설명용 예시이며 실제 모델 출력이 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -95,7 +95,7 @@ export default function PromptShiftViz() {
               </text>
             )}
             <text x={24} y={182} fontSize={9} fill={MUTED}>
-              {step === 2 ? "없다고 답하는 것도 정답입니다" : "같은 사진, 다른 질문"}
+              {step === 2 ? "없다고 답하는 것도 정답이다" : "같은 사진, 다른 질문"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">

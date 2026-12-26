@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortScene, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 4부 12장 ‘학습 단계와 미세조정’ 흐름. 부 층 12장 칸(C1·R0)의 확대다: zoom.origin이 그 상자 가운데(222, 25)이고 경로는 "1권 이론 › 학습시키기 › 학습 단계"이다.
@@ -19,7 +20,7 @@ export const TRAINING_STAGES_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-training-stages",
   tag: "12장 단계",
   question: "코딩 모델은 단계마다 무엇을 배울까?",
-  scenes: [
+  scenes: ([
     {
       label: "코딩 요청",
       title: "코딩 요청 하나가 단계를 거치며 모델의 어느 부분을 바꾸는지 본다",
@@ -60,5 +61,5 @@ export const TRAINING_STAGES_FLOW_SHORT: ShortExplainerSpec = {
       mentions: ["SFT", "프롬프트+응답", "응답 토큰만 mask 1"],
       textOnly: ["mask 0"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("training-stages")),
 };

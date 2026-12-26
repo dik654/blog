@@ -11,9 +11,9 @@ export default function PromptLevelViz() {
   return (
     <VizFrame
       eyebrow="Prompt boundary"
-      title="Prompt는 이번 request의 언어 정책을 전달하지만 model weight의 분포를 바꾸지는 않습니다"
-      description="먼저 가장 싼 개입으로 정책과 예외를 명확히 한 뒤, 같은 조건의 paired evaluation에서 실제 변화만 확인합니다."
-      note="Prompt가 효과가 없다는 뜻은 아닙니다. 다만 지속적인 분포 문제를 문구만으로 해결했다고 가정하지 않고, 실패가 남을 때 책임 계층을 옮깁니다."
+      title="이번 request의 언어 정책만 전하고 weight 분포는 그대로 두는 prompt"
+      description="가장 싼 개입으로 정책과 예외부터 분명히 한 뒤, 같은 조건의 paired evaluation에서 실제 변화만 확인한다."
+      note="Prompt가 효과 없다는 뜻은 아니다. 다만 지속되는 분포 문제를 문구만으로 풀었다고 가정하지 않고, 실패가 남으면 책임 계층을 옮긴다."
     >
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(([stage, action, check], index) => (

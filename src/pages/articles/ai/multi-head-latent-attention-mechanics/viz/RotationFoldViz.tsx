@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 위치 1, 2, 3과 다이얼 각도 30°·60°·90°는 "위치에 비례한 각도"를 보이려는 가정이다.
  */
 const SCENES = [
-  { label: "회전이 없으면", summary: "W^UK 하나 → 한 번만 접음", note: "W^UK는 학습 뒤 고정된 행렬이라 어느 위치에서나 같습니다. 그래서 미리 한 번 옮겨 곱해 두고 재사용할 수 있습니다. 이 재사용이 뒤에서 볼 weight absorption입니다." },
-  { label: "회전을 끼우면", summary: "R(1)W^UK ≠ R(2)W^UK ≠ …", note: "k_t^C에 회전 R(t)를 곱하면 곱해진 행렬이 위치마다 다릅니다. 하나로 접어 재사용할 수 없고 위치마다 다시 곱해야 해서 absorption의 이득이 사라집니다." },
-  { label: "회전을 따로 빼면", summary: "W^UK 하나 + 작은 벡터에만 R(t)", note: "위치 항을 latent를 거치지 않는 작은 벡터로 분리해 회전을 거기에만 적용합니다. content 쪽 W^UK는 다시 위치와 무관한 하나의 행렬로 남습니다." },
+  { label: "회전이 없으면", summary: "W^UK 하나 → 한 번만 접음", note: "W^UK는 학습 뒤 고정된 행렬이라 어느 위치에서나 같다. 그래서 미리 한 번 옮겨 곱해 두고 재사용할 수 있다. 이 재사용이 뒤에서 볼 weight absorption이다." },
+  { label: "회전을 끼우면", summary: "R(1)W^UK ≠ R(2)W^UK ≠ …", note: "k_t^C에 회전 R(t)를 곱하면 곱해진 행렬이 위치마다 다르다. 하나로 접어 재사용할 수 없고 위치마다 다시 곱해야 해서 absorption의 이득이 사라진다." },
+  { label: "회전을 따로 빼면", summary: "W^UK 하나 + 작은 벡터에만 R(t)", note: "위치 항을 latent를 거치지 않는 작은 벡터로 분리해 회전을 거기에만 적용한다. content 쪽 W^UK는 다시 위치와 무관한 하나의 행렬로 남는다." },
 ] as const;
 
 const ROWS = [
@@ -31,8 +31,8 @@ export default function RotationFoldViz() {
   return (
     <SceneShell
       eyebrow="왜 경로를 나누나"
-      title="회전 R(t)이 끼면 W^UK를 한 번에 접어 둘 수 없습니다"
-      description="R(t)는 위치 t에 비례한 각도의 회전이고, 다이얼 하나가 그 위치의 회전입니다. 위치 1·2·3과 다이얼 각도는 그림을 위한 값입니다(가정). 접기는 고정 행렬을 미리 곱해 두고 재사용하는 것을 뜻합니다."
+      title="회전 R(t)이 끼면 W^UK를 한 번에 접어 둘 수 없다"
+      description="R(t)는 위치 t에 비례한 각도의 회전이고, 다이얼 하나가 그 위치의 회전이다. 위치 1·2·3과 다이얼 각도는 그림을 위한 값이다(가정). 접기는 고정 행렬을 미리 곱해 두고 재사용하는 것을 뜻한다."
       ariaLabel="회전이 있을 때와 없을 때 up-projection을 접을 수 있는지 비교"
       scenes={SCENES}
       render={(active) => {

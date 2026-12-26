@@ -6,10 +6,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["다 찾는 모델", "다 참는 모델", "합으로 채점하면", "곱으로 채점하면"] as const;
 
 const NOTES = [
-  "무엇을 물어도 마스크를 내놓는 모델입니다. 위치 지표는 높고 존재 판단은 무작위에 가깝습니다.",
-  "웬만하면 빈 결과를 내는 모델입니다. 존재 판단은 그럭저럭이지만 정작 있을 때 못 찾습니다.",
-  "더해서 채점하면 한쪽을 포기한 모델도 중간 점수를 받습니다. 순위가 잘 갈리지 않습니다.",
-  "곱하면 한쪽이 0에 가까울 때 전체가 0으로 내려갑니다. 두 능력을 함께 요구하는 채점이 됩니다.",
+  "무엇을 물어도 마스크를 내놓는 모델이다. 위치 지표는 높고 존재 판단은 무작위에 가깝다.",
+  "웬만하면 빈 결과를 내는 모델이다. 존재 판단은 그럭저럭이지만 정작 있을 때 못 찾는다.",
+  "더해서 채점하면 한쪽을 포기한 모델도 중간 점수를 받는다. 순위가 잘 갈리지 않는다.",
+  "곱하면 한쪽이 0에 가까울 때 전체가 0으로 내려간다. 두 능력을 함께 요구하는 채점인 셈이다.",
 ] as const;
 
 const A = "#6366f1";
@@ -30,9 +30,9 @@ export default function MetricViz() {
   return (
     <VizFrame
       eyebrow="채점 방식"
-      title="더하면 벌충되고 곱하면 벌충되지 않습니다"
-      description="세 가지 성향의 모델을 같은 두 지표로 재고 결합 방식만 바꿔 봅니다."
-      note="지표 값은 결합 방식의 차이를 보여 주기 위한 예시이며 실제 벤치마크 수치가 아닙니다."
+      title="더하면 벌충되고 곱하면 벌충되지 않는다"
+      description="세 가지 성향의 모델을 같은 두 지표로 재고 결합 방식만 바꿔 본다."
+      note="지표 값은 결합 방식의 차이를 보여 주기 위한 예시이며 실제 벤치마크 수치가 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -88,9 +88,9 @@ export default function MetricViz() {
               );
             })}
             <text x={24} y={190} fontSize={9} fontWeight={700} fill={mode === "product" ? OK : MUTED}>
-              {mode === "none" && "두 지표를 따로 보면 성향 차이가 그대로 보입니다"}
-              {mode === "sum" && "평균으로 합치면 한쪽을 포기한 모델도 중간에 자리합니다"}
-              {mode === "product" && "곱으로 합치면 균형 모델만 살아남습니다"}
+              {mode === "none" && "두 지표를 따로 보면 성향 차이가 그대로 보인다"}
+              {mode === "sum" && "평균으로 합치면 한쪽을 포기한 모델도 중간에 자리한다"}
+              {mode === "product" && "곱으로 합치면 균형 모델만 살아남는다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">

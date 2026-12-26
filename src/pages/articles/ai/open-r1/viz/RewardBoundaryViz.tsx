@@ -11,7 +11,7 @@ export default function RewardBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Reward boundary"
-      title="Verifier가 확인한 outcome과 확인하지 못한 과정은 분리합니다"
+      title="Verifier가 확인한 outcome과 확인하지 못한 과정은 나눠 둔다"
     >
       <div className="divide-y divide-border/70">
         {rows.map(([name, sees, misses]) => (

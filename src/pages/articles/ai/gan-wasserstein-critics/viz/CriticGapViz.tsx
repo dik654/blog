@@ -10,19 +10,19 @@ const SCENES = [
     label: "경사 ½ (가정)",
     summary: "f(2) = −1 → gap 1",
     slope: 0.5,
-    note: "f(x)=−x/2는 경사가 ½이라 1-Lipschitz 조건을 지킵니다. 실제 질량 위치 0의 점수 0에서 생성 질량 위치 2의 점수 −1을 빼면 gap은 1입니다. 회색 점선 원뿔 안에 여유가 남아 있어 이 critic은 가장 크게 벌린 것이 아닙니다.",
+    note: "f(x)=−x/2는 경사가 ½이라 1-Lipschitz 조건을 지킨다. 실제 질량 위치 0의 점수 0에서 생성 질량 위치 2의 점수 −1을 빼면 gap은 1이다. 회색 점선 원뿔 안에 여유가 남아 있어 이 critic은 가장 크게 벌린 것이 아니다.",
   },
   {
     label: "경사 1",
     summary: "f(2) = −2 → gap 2 = 이동 거리",
     slope: 1,
-    note: "f(x)=−x는 원뿔 경계를 따라갑니다. gap 2는 질량을 거리 2만큼 옮기는 값과 같습니다. 1-Lipschitz라면 |f(0)−f(2)| ≤ 1×2 = 2이므로 이보다 큰 gap을 만드는 허용 critic은 없습니다.",
+    note: "f(x)=−x는 원뿔 경계를 따라간다. gap 2는 질량을 거리 2만큼 옮기는 값과 같다. 1-Lipschitz라면 |f(0)−f(2)| ≤ 1×2 = 2이므로 이보다 큰 gap을 만드는 허용 critic은 없다.",
   },
   {
     label: "경사 3 (가정)",
     summary: "f(2) = −6 → gap 6, 제약 위반",
     slope: 3,
-    note: "f(x)=−3x는 원뿔 밖으로 나갑니다. 거리 0.2인 두 입력의 score 차이가 0.6이 되어 0.2를 넘으므로 1-Lipschitz가 아닙니다. 제약이 없으면 c를 키울수록 gap 2c가 끝없이 커져 supremum이 발산합니다.",
+    note: "f(x)=−3x는 원뿔 밖으로 나간다. 거리 0.2인 두 입력의 score 차이가 0.6이 되어 0.2를 넘으므로 1-Lipschitz가 아니다. 제약이 없으면 c를 키울수록 gap 2c가 끝없이 커져 supremum이 발산한다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export default function CriticGapViz() {
   return (
     <SceneShell
       eyebrow="critic 하나의 gap"
-      title="경사를 1로 묶으면 평균 점수 차이가 이동 거리 2에서 멈춥니다"
-      description="가로축은 입력 위치, 세로축은 critic score입니다. 실제 질량을 x=0, 생성 질량을 x=2에 둡니다. 모든 critic을 f(0)=0에 맞췄고(가정), 점수에 같은 상수를 더해도 두 점수의 차이는 변하지 않습니다."
+      title="경사를 1로 묶으면 평균 점수 차이가 이동 거리 2에서 멈춘다"
+      description="가로축은 입력 위치, 세로축은 critic score다. 실제 질량을 x=0, 생성 질량을 x=2에 둔다. 모든 critic을 f(0)=0에 맞췄고(가정), 점수에 같은 상수를 더해도 두 점수의 차이는 변하지 않는다."
       ariaLabel="point mass 0과 2에서 경사 0.5, 1, 3인 critic이 만드는 평균 점수 차이 비교"
       scenes={SCENES}
       render={(active) => {

@@ -34,32 +34,32 @@ const SCENES = [
   {
     label: "같은 prompt의 두 응답",
     summary: `p+ = ${f2(P_CHOSEN)} · p− = ${f2(P_REJECTED)}`,
-    note: "p는 model이 prompt x에서 그 응답 전체를 낼 확률(sequence likelihood)입니다. 같은 prompt의 두 응답에 하나씩 있으며, 0.20과 0.10은 가정입니다.",
+    note: "p는 model이 prompt x에서 그 응답 전체를 낼 확률(sequence likelihood)이다. 같은 prompt의 두 응답에 하나씩 있으며, 0.20과 0.10은 가정이다.",
   },
   {
-    label: "확률을 odds로 바꿉니다",
+    label: "확률을 odds로 바꾼다",
     summary: `${f3(odds(P_CHOSEN))} · ${f3(odds(P_REJECTED))}`,
-    note: "그 응답이 나올 확률(색칠한 칸)을 나머지 확률(회색 칸)로 나눈 값이 odds입니다. 0.20 / 0.80 = 0.25, 0.10 / 0.90 = 0.111.",
+    note: "그 응답이 나올 확률(색칠한 칸)을 나머지 확률(회색 칸)로 나눈 값이 odds다. 0.20 / 0.80 = 0.25, 0.10 / 0.90 = 0.111.",
   },
   {
-    label: "log odds의 차이가 간격입니다",
+    label: "log odds의 차이가 간격이다",
     summary: `Δ = ${f3(DELTA)}`,
-    note: `Odds의 비 0.25 / 0.111 = 2.25에 log를 씌우면 두 log odds의 차이가 됩니다. 두 점 사이 거리 Δ = ${f3(DELTA)}이며, Δ가 클수록 chosen이 rejected보다 앞서 있습니다.`,
+    note: `Odds의 비 0.25 / 0.111 = 2.25에 log를 씌우면 두 log odds의 차이가 된다. 두 점 사이의 거리 Δ = ${f3(DELTA)}이고, Δ가 클수록 chosen이 rejected보다 앞서 있다.`,
   },
   {
-    label: "간격이 좁을수록 벌점이 큽니다",
+    label: "간격이 좁을수록 벌점이 크다",
     summary: `−log σ(${f2(DELTA)}) = ${f3(penalty(DELTA))}`,
-    note: `σ는 값을 0~1로 누르는 sigmoid입니다. Δ가 클수록 벌점은 0에 가깝고, 순위가 뒤집힌 Δ = −${f2(DELTA)}이면 ${f3(penalty(-DELTA))}로 커집니다.`,
+    note: `σ는 값을 0~1로 누르는 sigmoid다. Δ가 클수록 벌점은 0에 가깝고, 순위가 뒤집힌 Δ = −${f2(DELTA)}이면 ${f3(penalty(-DELTA))}까지 커진다.`,
   },
   {
     label: "Chosen 모방만 할 때",
     summary: `Δ ${f3(DELTA)} → ${f3(DELTA_UP)}`,
-    note: `Chosen 모방 항은 rejected를 명시적으로 낮추지 않습니다. Rejected도 함께 오르면(가정) odds 비 2.25가 그대로라 Δ도 ${f3(DELTA_UP)}입니다.`,
+    note: `Chosen 모방 항은 rejected를 명시적으로 낮추지 않는다. Rejected도 함께 오르면(가정) odds 비 2.25가 그대로여서 Δ도 ${f3(DELTA_UP)}이다.`,
   },
   {
-    label: "한 objective로 더합니다",
+    label: "한 objective로 더한다",
     summary: `L = ${f3(L_SFT)} + λ × ${f3(penalty(DELTA))}`,
-    note: `Chosen NLL을 −ln 0.20 = ${f3(L_SFT)}로 단순화하면(가정) λ = 0.1에서 L = ${f3(L_SFT + LAMBDAS[0] * penalty(DELTA))}, λ = 1에서 ${f3(L_SFT + LAMBDAS[1] * penalty(DELTA))}입니다. λ는 두 항의 상대 scale이며 두 값 모두 가정입니다.`,
+    note: `Chosen NLL을 −ln 0.20 = ${f3(L_SFT)}로 단순화하면(가정) λ = 0.1에서 L = ${f3(L_SFT + LAMBDAS[0] * penalty(DELTA))}, λ = 1에서는 ${f3(L_SFT + LAMBDAS[1] * penalty(DELTA))}이다. λ는 두 항의 상대 크기이며 두 값 모두 가정이다.`,
   },
 ] as const;
 
@@ -207,9 +207,9 @@ export default function OrpoOddsGapViz() {
   return (
     <SceneShell
       eyebrow="ORPO objective를 숫자로 따라가기"
-      title="두 응답의 odds 간격이 벌점으로 바뀌고 chosen 모방 항에 더해집니다"
-      description="Pair 하나를 확률 → odds → log odds 차이 → 벌점 → 전체 loss 순서로 계산합니다. 0.20·0.10과 λ 값은 가정이며 로그는 자연로그입니다."
-      note="실제 sequence 확률은 훨씬 작을 수 있어 구현은 log-space에서 계산합니다. 숫자는 계산 순서를 보이기 위한 것이며 어느 model의 측정값도 아닙니다."
+      title="두 응답의 odds 간격이 벌점이 되어 chosen 모방 항에 더해진다"
+      description="Pair 하나를 확률 → odds → log odds 차이 → 벌점 → 전체 loss 순서로 계산한다. 0.20·0.10과 λ 값은 가정이고 로그는 자연로그다."
+      note="실제 sequence 확률은 훨씬 작을 수 있어 구현에서는 log-space에서 계산한다. 숫자는 계산 순서를 보이려는 것이고 어느 model의 측정값도 아니다."
       ariaLabel="ORPO의 확률, odds, log odds 차이, 벌점, 전체 loss를 여섯 장면으로 계산"
       scenes={SCENES}
       render={(active) => (

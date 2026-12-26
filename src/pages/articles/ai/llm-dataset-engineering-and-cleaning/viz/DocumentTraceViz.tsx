@@ -16,13 +16,13 @@ const DOCS = [
 ] as const;
 
 const SCENES = [
-  { label: "원본 문서", summary: "8개", note: "웹·코드·논문 source에서 모은 원본입니다. 저품질 문서, 겹치는 문서, 평가 문항이 든 문서가 섞여 있습니다." },
-  { label: "Filtering", summary: "8 → 7", note: "언어 식별·휴리스틱 규칙으로 저품질 문서를 고치지 않고 통째로 지웁니다." },
-  { label: "Cleaning·정규화", summary: "7 → 7", note: "문서 수는 그대로입니다. 깨진 인코딩을 고치고 전각 숫자 같은 표기를 표준 형식으로 맞춰 이후 비교를 안정시킵니다. 문서 1의 사본인 3과 4도 같은 내용을 담고 있어 함께 고쳐집니다." },
-  { label: "Dedup", summary: "7 → 4", note: "exact(똑같음), near-duplicate(거의 같음), semantic(표현이 달라도 뜻이 같음) 세 층위로 겹치는 문서를 지웁니다." },
-  { label: "Contamination 검사", summary: "4 → 3", note: "내부 중복이 아니라 평가 benchmark 문항과 겹치는 문서를 걸러 냅니다." },
-  { label: "Annotation", summary: "3개에 label", note: "남은 문서에 학습에 쓸 label을 붙입니다. 문서 수는 줄지 않습니다." },
-  { label: "Mixture·Curriculum", summary: "1 → 5 → 8 → 8", note: "도메인 목표 비율로 빈도를, 쉬운 데이터부터 순서를 정합니다. 논문을 두 번 보인다는 것과 이 순서는 가정입니다." },
+  { label: "원본 문서", summary: "8개", note: "웹·코드·논문 source에서 모은 원본이다. 저품질 문서와 겹치는 문서, 평가 문항이 든 문서가 섞여 있다." },
+  { label: "Filtering", summary: "8 → 7", note: "언어 식별·휴리스틱 규칙에 걸린 저품질 문서는 고치지 않고 통째로 지운다." },
+  { label: "Cleaning·정규화", summary: "7 → 7", note: "문서 수는 그대로다. 깨진 인코딩을 고치고 전각 숫자 같은 표기를 표준 형식으로 맞춰 뒤의 비교를 안정시키는데, 문서 1의 사본인 3과 4도 같은 내용이라 함께 고쳐진다." },
+  { label: "Dedup", summary: "7 → 4", note: "exact(똑같음), near-duplicate(거의 같음), semantic(표현이 달라도 뜻이 같음) 세 층위에서 겹치는 문서를 지운다." },
+  { label: "Contamination 검사", summary: "4 → 3", note: "이번에는 내부 중복이 아니라 평가 benchmark 문항과 겹치는 문서가 걸러진다." },
+  { label: "Annotation", summary: "3개에 label", note: "남은 문서에 학습용 label을 붙인다. 문서 수는 줄지 않는다." },
+  { label: "Mixture·Curriculum", summary: "1 → 5 → 8 → 8", note: "빈도는 도메인 목표 비율로, 순서는 쉬운 데이터부터 정한다. 논문을 두 번 보인다는 것과 이 순서는 가정이다." },
 ] as const;
 
 const SEQUENCE = [1, 5, 8, 8];
@@ -41,8 +41,8 @@ export default function DocumentTraceViz() {
   return (
     <SceneShell
       eyebrow="문서 여덟 개 추적"
-      title="각 단계는 문서를 지우거나 고치거나 순서를 정합니다"
-      description="한 줄이 문서 하나입니다. 여덟 문서와 그 결과는 단계 차이를 보이려는 가정이며 실제 비율이 아닙니다."
+      title="지우고, 고치고, 순서를 정하는 단계"
+      description="한 줄이 문서 하나다. 여덟 문서와 그 결과는 단계 차이를 보이려는 가정이며 실제 비율이 아니다."
       ariaLabel="가상의 문서 여덟 개가 filtering, cleaning, dedup, contamination 검사, annotation, mixture를 지나는 과정"
       scenes={SCENES}
       render={(active) => (

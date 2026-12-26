@@ -16,9 +16,9 @@ const STARTS = BINS.map((_, index) => BINS.slice(0, index).reduce((sum, bin) => 
 const fmt = (value: number) => value.toLocaleString("en-US");
 
 const SCENES = [
-  { label: "칸을 이어 붙인 표", summary: "1억 칸 중 saw 66,666,666칸", note: "번호를 누적확률에 비례하는 길이로 반복해 넣은 정수 표입니다. 위치 하나를 고르면 그 칸에 저장된 번호가 뽑힙니다. 칸이 많은 번호일수록 자주 걸립니다.", pointer: null, hit: null },
-  { label: "첫 번째 조회", summary: "16,544,202 → 번호 1 red", note: "시작 상태 43에서 얻은 첫 조회 위치입니다. 8,333,335 이상 16,666,668 미만이라 번호 1 구간에 듭니다.", pointer: 16544202, hit: 1 },
-  { label: "두 번째 조회", summary: "92,103,759 → 번호 4 dog", note: "다음 상태의 조회 위치는 91,666,668 이상이라 마지막 구간에 듭니다. 3절에서 정한 비교 두 건이 원본에서도 실제로 발생하도록 이 시작 상태를 고른 것입니다.", pointer: 92103759, hit: 4 },
+  { label: "칸을 이어 붙인 표", summary: "1억 칸 중 saw 66,666,666칸", note: "번호를 누적확률에 비례하는 길이만큼 되풀이해 넣은 정수 표다. 위치 하나를 고르면 그 칸의 번호가 뽑히므로, 칸이 많은 번호일수록 자주 걸린다.", pointer: null, hit: null },
+  { label: "첫 번째 조회", summary: "16,544,202 → 번호 1 red", note: "시작 상태 43에서 얻은 첫 조회 위치다. 8,333,335 이상 16,666,668 미만이라 번호 1 구간에 든다.", pointer: 16544202, hit: 1 },
+  { label: "두 번째 조회", summary: "92,103,759 → 번호 4 dog", note: "다음 상태의 조회 위치는 91,666,668 이상이라 마지막 구간에 든다. 3절의 비교 두 건이 원본에서도 실제로 일어나도록 이 시작 상태를 골랐다.", pointer: 92103759, hit: 4 },
 ] as const;
 const COLORS = ["#94a3b8", "#d97706", "#64748b", "#2563eb", "#16a34a"];
 
@@ -26,8 +26,8 @@ export default function TableLookupViz() {
   return (
     <SceneShell
       eyebrow="1억 칸의 추첨표"
-      title="위치 하나를 고르면 그 칸의 번호가 뽑힙니다"
-      description="띠 전체가 100,000,000칸이고 구간 폭은 14절 표의 칸 수에 비례합니다. 위치는 0부터 셉니다."
+      title="위치 하나를 고르면 그 칸의 번호가 뽑힌다"
+      description="띠 전체가 100,000,000칸이고 구간 폭은 14절 표의 칸 수에 비례한다. 위치는 0부터 센다."
       ariaLabel="1억 칸 추첨표의 번호별 구간과 두 조회 위치"
       scenes={SCENES}
       render={(active) => {

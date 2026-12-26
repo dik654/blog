@@ -5,38 +5,38 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     label: "현재 policy",
-    title: "Policy θ₀가 같은 prompt q를 네 번 받습니다",
+    title: "Policy θ₀가 같은 prompt q를 네 번 받는다",
     state: "q + θ₀",
     result: "아직 completion 없음",
-    note: "이번 update의 출발 policy와 prompt ID를 먼저 고정합니다.",
+    note: "이번 update의 출발 policy와 prompt ID를 먼저 고정한다.",
   },
   {
     label: "Rollout",
-    title: "θ₀가 completion o₁·o₂·o₃·o₄를 만듭니다",
+    title: "θ₀가 completion o₁·o₂·o₃·o₄를 만든다",
     state: "o₁ · o₂ · o₃ · o₄",
     result: "G=4 sampled completions",
-    note: "Policy가 바뀌면 같은 prompt의 rollout distribution도 달라집니다.",
+    note: "Policy가 바뀌면 같은 prompt의 rollout distribution도 달라진다.",
   },
   {
     label: "검증",
-    title: "고정된 verifier가 네 결과를 같은 규칙으로 채점합니다",
+    title: "고정한 verifier가 네 결과를 같은 규칙으로 채점한다",
     state: "r = [1, 0, 1, 0]",
     result: "평균 reward = 0.5",
-    note: "Parser·test·sandbox version이 바뀌면 같은 completion의 reward도 달라질 수 있습니다.",
+    note: "Parser·test·sandbox version이 바뀌면 같은 completion의 reward도 달라질 수 있다.",
   },
   {
     label: "상대 신호",
-    title: "같은 prompt 안에서 평균보다 나은 결과를 구분합니다",
+    title: "같은 prompt 안에서 평균보다 나은 결과를 구분한다",
     state: "Â = [+1, −1, +1, −1]",
     result: "좋은 두 경로는 강화, 나쁜 두 경로는 억제",
-    note: "모든 reward가 같으면 group 안에서 비교할 신호가 사라집니다.",
+    note: "reward가 모두 같으면 group 안에서 견줄 신호가 사라진다.",
   },
   {
     label: "Policy 갱신",
-    title: "상대 신호로 θ₀를 갱신해 θ₁을 만듭니다",
+    title: "상대 신호로 θ₀를 갱신해 θ₁을 만든다",
     state: "θ₀ → update → θ₁",
     result: "다음 rollout은 θ₁에서 다시 생성",
-    note: "Rollout과 update는 한 번으로 끝나지 않고 새 policy를 출발점으로 반복됩니다.",
+    note: "Rollout과 update는 한 번으로 끝나지 않고, 새 policy에서 다시 되풀이한다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function OnlineLoopViz() {
   return (
     <VizFrame
       eyebrow="On-policy RL loop"
-      title="현재 policy가 만든 기록이 바로 다음 policy를 바꿉니다"
-      description="Teacher trace를 미리 고정하는 SFT와 달리, GRPO의 rollout data는 policy가 갱신될 때마다 다시 만들어집니다. 아래 숫자는 상태 전이를 설명하는 가정입니다."
+      title="현재 policy가 만든 기록이 곧 다음 policy를 바꾼다"
+      description="Teacher trace를 미리 고정하는 SFT와 달리, GRPO의 rollout data는 policy를 갱신할 때마다 다시 만든다. 아래 숫자는 상태 전이를 설명하려고 둔 가정이다."
     >
       <div
         id={controls.playbackId}

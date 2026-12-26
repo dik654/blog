@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * [0,0,1,1]은 [−0.5,−0.5,0.5,0.5]입니다. 양수 둘 중 하나가 잘못 통과한 답이면 오답도 강화합니다.
  */
 const SCENES = [
-  { label: "모두 탈락", summary: "평균 0 → 전부 0", rewards: [0, 0, 0, 0], flagged: false, note: "평균 0을 빼면 모두 0입니다. 네 응답 가운데 무엇을 더 강화할지 구별하지 못합니다." },
-  { label: "모두 통과", summary: "평균 1 → 전부 0", rewards: [1, 1, 1, 1], flagged: false, note: "점수가 전부 1이어도 평균 1을 빼면 모두 0입니다. 모두 탈락일 때와 상대 신호가 같습니다." },
-  { label: "둘씩 나뉨", summary: "평균 0.5 → −0.5, −0.5, +0.5, +0.5", rewards: [0, 0, 1, 1], flagged: false, note: "통과와 탈락을 둘씩 뽑으면 평균 0.5를 빼 위아래로 갈라집니다. 위쪽 두 응답이 강화되는 방향입니다." },
-  { label: "양수 쪽에 오답이 있다면", summary: "오답도 +0.5", rewards: [0, 0, 1, 1], flagged: true, note: "양수 신호를 받은 두 답 중 하나가 3절의 잘못 통과한 12개에 속한다면, 오답도 강화하는 방향이 됩니다. 그림의 응답4는 그런 경우를 둔 가정입니다." },
+  { label: "모두 탈락", summary: "평균 0 → 전부 0", rewards: [0, 0, 0, 0], flagged: false, note: "평균 0을 빼도 모두 0이다. 네 응답 가운데 무엇을 더 강화할지 가릴 수 없다." },
+  { label: "모두 통과", summary: "평균 1 → 전부 0", rewards: [1, 1, 1, 1], flagged: false, note: "점수가 전부 1이어도 평균 1을 빼면 모두 0이다. 모두 탈락했을 때와 상대 신호가 같다." },
+  { label: "둘씩 나뉨", summary: "평균 0.5 → −0.5, −0.5, +0.5, +0.5", rewards: [0, 0, 1, 1], flagged: false, note: "통과와 탈락을 둘씩 뽑으면 평균 0.5를 빼 위아래로 갈린다. 위쪽 두 응답이 강화되는 방향이다." },
+  { label: "양수 쪽에 오답이 있다면", summary: "오답도 +0.5", rewards: [0, 0, 1, 1], flagged: true, note: "양의 신호를 받은 두 답 가운데 하나가 3절에서 잘못 통과한 12개에 속하면 오답도 강화하는 방향이 된다. 그림의 응답4는 그런 경우를 가정한 것이다." },
 ] as const;
 
 const X = [108, 170, 232, 294];
@@ -19,9 +19,9 @@ export default function GroupSignalViz() {
   return (
     <SceneShell
       eyebrow="평균을 뺀 신호"
-      title="네 응답의 점수에서 평균을 빼면 차이만 남습니다"
-      description="평균을 뺀 값(group-relative advantage)은 묶음 안에서 무엇을 더 강화할지 알려 주는 상대 신호입니다. 네 응답은 앞의 100개에서 뽑은 가정입니다."
-      note="표준편차로 나누는지와 추정량은 trainer 설정에 따릅니다. 별도의 손실 항까지 0이 된다는 뜻은 아닙니다."
+      title="네 점수에서 평균을 빼면 차이만 남는다"
+      description="평균을 뺀 값(group-relative advantage)은 묶음 안에서 무엇을 더 강화할지 알려 주는 상대 신호다. 네 응답은 앞의 100개에서 뽑았다고 가정한다."
+      note="표준편차로 나누는지와 추정량은 trainer 설정에 따른다. 별도의 손실 항까지 0이 된다는 뜻은 아니다."
       ariaLabel="네 응답의 reward와 평균을 뺀 값의 네 가지 경우"
       scenes={SCENES}
       render={(active) => {

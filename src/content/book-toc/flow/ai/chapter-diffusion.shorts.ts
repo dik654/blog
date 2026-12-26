@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 25장 ‘디퓨전과 이미지 생성 모델’ 흐름. 부 층 `생성` 칸(C0·R1)의 확대다: zoom.origin이 그 상자 가운데(66, 99)이고 경로는 "1권 이론 › 필요할 때 읽는 주제 › 디퓨전과 이미지 생성 모델"이다.
@@ -97,5 +98,5 @@ export const DIFFUSION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "사용자가 보기에는 모델 하나지만 실제로는 문장을 읽는 인코더, 그림을 줄이고 되살리는 압축기, 격자를 갱신하는 복원기, 경로를 적분하는 풀이기가 이어진다. 해상도도 256에서 512, 1024로 단계를 올려 학습한다. 그래서 품질이 달라졌을 때 어느 부품 때문인지를 부품별로 나눠 확인해야 한다.",
       mentions: ["전체 조립"],
     },
-  ],
+  ].map(withBranches("diffusion")),
 };

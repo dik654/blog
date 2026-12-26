@@ -30,22 +30,22 @@ const SCENES = [
   {
     label: "Dense",
     summary: "288칸 × 64번 = 18,432 MAC",
-    note: "출력 channel 하나를 만들 때 3×3 창의 9칸을 입력 channel 32개 모두에서 읽어 288번 곱합니다. 출력 channel이 64개이므로 이 일을 64번 반복합니다.",
+    note: "출력 channel 하나를 만들 때는 3×3 창의 9칸을 입력 channel 32개 모두에서 읽어 288번 곱한다. 출력 channel이 64개라 이 일을 64번 반복하게 된다.",
   },
   {
     label: "Depthwise",
     summary: "9칸 × 32줄 = 288 MAC",
-    note: "각 channel의 3×3 kernel은 자기 줄의 9칸만 읽고 값 하나를 냅니다. 32줄이 각자 한 번씩이라 288 MAC이고, 이 단계에서는 서로 다른 channel이 섞이지 않습니다.",
+    note: "각 channel의 3×3 kernel은 자기 줄의 9칸만 읽고 값 하나를 낸다. 32줄이 각자 한 번씩이라 288 MAC이고, 이 단계에서는 서로 다른 channel이 섞이지 않는다.",
   },
   {
     label: "Pointwise",
     summary: "32값 × 64번 = 2,048 MAC",
-    note: "1×1 단계는 같은 위치의 중간값 32개를 모두 읽어 출력 channel 하나를 만들고 이를 64번 반복합니다. channel을 섞는 일은 여기서 한 번만 일어납니다.",
+    note: "1×1 단계는 같은 위치의 중간값 32개를 모두 읽어 출력 channel 하나를 만들고 이를 64번 반복한다. channel을 섞는 일은 여기서 한 번뿐이다.",
   },
   {
     label: "합계 비교",
     summary: "2,336 / 18,432 ≈ 0.127",
-    note: "분리 연산의 합은 dense의 약 12.7%이고 그중 2,048(약 87.7%)이 pointwise 몫입니다. 이 값은 이론상 MAC 비교이며 실제 시간은 다음 절처럼 장치에서 따로 잽니다.",
+    note: "분리 연산의 합은 dense의 약 12.7%이고 그중 2,048(약 87.7%)이 pointwise 몫이다. 이 값은 이론상 MAC 비교일 뿐이라 실제 시간은 다음 절처럼 장치에서 따로 잰다.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export default function ChannelReadMapViz() {
   return (
     <SceneShell
       eyebrow="읽는 칸"
-      title="출력 하나가 입력의 어느 칸을 읽는지 세어 봅니다"
-      description="왼쪽 격자의 가로 9칸은 3×3 창의 칸(tap), 세로 32줄은 입력 channel입니다. 가운데 기둥은 depthwise가 남긴 channel별 중간값 32개, 오른쪽 기둥은 출력 channel 64개입니다. 막대는 k=3, Cin=32, Cout=64인 한 출력 위치의 MAC이며 H·W·batch는 두 방식에 공통이라 생략합니다."
+      title="출력 하나가 입력의 어느 칸을 읽는지 세어 본다"
+      description="왼쪽 격자의 가로 9칸은 3×3 창의 칸(tap), 세로 32줄은 입력 channel이다. 가운데 기둥은 depthwise가 남긴 channel별 중간값 32개, 오른쪽 기둥은 출력 channel 64개다. 막대는 k=3, Cin=32, Cout=64인 한 출력 위치의 MAC이며 H·W·batch는 두 방식에 공통이라 생략한다."
       ariaLabel="dense, depthwise, pointwise가 읽는 입력 칸과 위치당 MAC 비교"
       scenes={SCENES}
       render={(active) => {

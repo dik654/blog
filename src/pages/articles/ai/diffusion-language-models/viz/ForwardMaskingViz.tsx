@@ -15,25 +15,25 @@ const SCENES = [
     label: "t = 0",
     t: 0,
     summary: "MASK 0칸 · loss 대상 0칸",
-    note: "t는 각 위치가 MASK가 될 확률입니다. t=0이면 어느 위치도 가려지지 않아 맞힐 빈칸이 없습니다.",
+    note: "t는 각 위치가 MASK가 될 확률이다. t=0이면 아무 위치도 가려지지 않으니 맞힐 빈칸이 없다.",
   },
   {
     label: "t = 0.2",
     t: 0.2,
     summary: "MASK 2칸 / 10칸",
-    note: "위치마다 0~1 사이 난수 u를 하나씩 뽑아 u가 t보다 작으면 MASK로 보냅니다. 평균은 20%이고, 이번 표본에서는 2칸이 가려졌습니다. 다른 표본이면 1칸이나 3칸일 수도 있습니다.",
+    note: "위치마다 0~1 사이 난수 u를 하나씩 뽑고, u가 t보다 작으면 MASK로 보낸다. 평균은 20%이며 이번 표본에서는 2칸이 가려졌다. 다른 표본이었다면 1칸이나 3칸이 될 수도 있다.",
   },
   {
     label: "t = 0.5",
     t: 0.5,
     summary: "MASK 5칸 / 10칸",
-    note: "문턱 t가 오른쪽으로 가면 더 많은 위치가 가려집니다. Network는 보이는 5칸을 보고 가려진 5칸의 원 token을 맞히며, cross-entropy loss는 이 5칸에서만 계산합니다.",
+    note: "문턱 t가 오른쪽으로 갈수록 더 많은 위치가 가려진다. network는 보이는 5칸을 보고 가려진 5칸의 원 token을 맞히며, cross-entropy loss는 이 5칸에서만 계산한다.",
   },
   {
     label: "t = 1",
     t: 1,
     summary: "MASK 10칸 · 전부",
-    note: "t=1이면 모든 위치가 MASK입니다. Masked diffusion은 이렇게 0에서 1까지 여러 mask ratio를 학습합니다. 고정 15%만 가리는 BERT식 학습과 겉모양은 비슷하지만 이 점이 다릅니다.",
+    note: "t=1이면 모든 위치가 MASK가 된다. masked diffusion은 이렇게 0에서 1까지 여러 mask ratio를 학습한다. 15%만 고정해 가리는 BERT식 학습과 겉모양은 닮았어도 이 점이 다르다.",
   },
 ] as const;
 
@@ -48,9 +48,9 @@ export default function ForwardMaskingViz() {
   return (
     <SceneShell
       eyebrow="Forward process"
-      title="문턱 t를 올리면 MASK와 loss 대상이 함께 늘어납니다"
-      description="위 띠의 점 하나가 한 위치의 난수 u입니다. 점이 문턱 t보다 왼쪽이면 그 위치는 MASK가 됩니다. 문장과 난수는 설명용 예시입니다(가정)."
-      note="같은 난수를 t마다 다시 써서 장면끼리 비교하기 쉽게 했습니다(가정). 실제 학습에서는 sequence마다 t와 난수를 새로 뽑습니다."
+      title="문턱 t를 올리면 MASK와 loss 대상이 함께 늘어난다"
+      description="위 띠의 점 하나가 한 위치의 난수 u다. 점이 문턱 t보다 왼쪽에 있으면 그 위치는 MASK가 된다. 문장과 난수는 설명용 예시다(가정)."
+      note="장면끼리 비교하기 쉽도록 같은 난수를 t마다 다시 썼다(가정). 실제 학습에서는 sequence마다 t와 난수를 새로 뽑는다."
       ariaLabel="noise time t에 따라 MASK로 바뀌는 위치와 loss 대상 위치"
       scenes={SCENES}
       render={(active) => {

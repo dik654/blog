@@ -34,22 +34,22 @@ const AST: readonly TreeNode[] = [
 
 const SCENES = [
   {
-    label: "CST는 유도에 쓴 규칙을 모두 남깁니다",
+    label: "CST는 유도에 쓴 규칙을 모두 남긴다",
     summary: "node 13개",
     tree: "cst",
-    note: "`1` 하나에도 expr → term → factor → 1의 규칙 사다리가 그대로 남습니다. 원문 token 다섯 개(1 + 2 * 3) 위에 규칙 node 여덟 개가 얹힌 모양입니다.",
+    note: "`1` 하나에도 expr → term → factor → 1의 규칙 사다리가 그대로 남는다. 원문 token 다섯 개(1 + 2 * 3) 위에 규칙 node 여덟 개가 얹힌 모양이다.",
   },
   {
-    label: "AST가 남기는 것은 연산자와 피연산자뿐입니다",
+    label: "AST에는 연산자와 피연산자만 남는다",
     summary: "규칙 node 8개를 지움",
     tree: "cst-kept",
-    note: "진하게 남은 다섯 개만 의미 단위입니다. expr·term·factor 같은 규칙 node는 'AST에서 지워질 것'으로 흐리게 표시했습니다. 입력에 괄호가 있었다면 그것도 지워집니다.",
+    note: "진하게 남은 다섯 개만 의미 단위다. expr·term·factor 같은 규칙 node는 'AST에서 지워질 것'으로 흐리게 표시했다. 입력에 괄호가 있었다면 그것도 지워진다.",
   },
   {
     label: "AST: +(1, *(2, 3))",
     summary: "node 5개",
     tree: "ast",
-    note: "곱셈이 덧셈의 오른쪽 자식으로 들어가 '2 * 3을 먼저'라는 구조만 남습니다. Tree-sitter가 유지하는 것은 원본 위치를 다시 가리켜야 하는 앞의 CST 쪽입니다.",
+    note: "곱셈이 덧셈의 오른쪽 자식으로 들어가 '2 * 3을 먼저'라는 구조만 남는다. Tree-sitter가 유지하는 것은 원본 위치를 다시 가리켜야 하는 앞의 CST 쪽이다.",
   },
 ] as const;
 
@@ -95,7 +95,7 @@ export default function CstAstViz() {
     <SceneShell
       eyebrow="같은 식, 두 나무"
       title="1 + 2 * 3을 CST와 AST로 그리면"
-      description="파란 알약은 원문에 있던 token, 네모는 문법 규칙 node입니다. 문법은 본문의 expr·term·factor 이름으로 짠 가정입니다: expr → expr + term | term, term → term * factor | factor, factor → 숫자 | ( expr )."
+      description="파란 알약은 원문에 있던 token이고 네모는 문법 규칙 node다. 문법은 본문의 expr·term·factor 이름으로 짠 가정이다: expr → expr + term | term, term → term * factor | factor, factor → 숫자 | ( expr )."
       ariaLabel="1 + 2 * 3의 concrete syntax tree 13개 node와 abstract syntax tree 5개 node 비교"
       scenes={SCENES}
       render={(active) => {

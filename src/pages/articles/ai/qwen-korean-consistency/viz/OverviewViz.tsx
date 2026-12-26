@@ -11,9 +11,9 @@ export default function OverviewViz() {
   return (
     <VizFrame
       eyebrow="Leakage diagnosis"
-      title="원치 않는 문자를 발견하면 문자 leakage, segment switch, reasoning switch와 정상 예외를 먼저 구분합니다"
-      description="같은 CJK 문자라도 발생 단위와 문맥이 다르면 원인과 개입 지점이 달라집니다. 표면 문자열 하나로 모두 같은 오류라고 세지 않습니다."
-      note="분류 결과에는 prompt·model·sampling·출력 구간·문자 offset을 함께 저장합니다. 이 evidence가 있어야 prompt, runtime, weight, post-training 개입을 같은 사례로 비교할 수 있습니다."
+      title="원치 않는 문자가 보이면 문자 leakage, segment switch, reasoning switch, 정상 예외부터 구분"
+      description="같은 CJK 문자라도 발생 단위와 문맥이 다르면 원인과 개입 지점이 달라진다. 표면 문자열 하나만 보고 모두 같은 오류로 세지 않는다."
+      note="분류 결과에는 prompt·model·sampling·출력 구간·문자 offset을 함께 저장한다. 이 evidence가 있어야 prompt, runtime, weight, post-training 개입을 같은 사례로 비교할 수 있다."
     >
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
         {leakageTypes.map(([type, observation, receipt], index) => (

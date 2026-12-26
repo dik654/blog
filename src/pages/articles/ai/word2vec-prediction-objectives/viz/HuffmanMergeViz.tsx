@@ -23,20 +23,20 @@ const NODES = [
 ] as const;
 
 const SCENES = [
-  { label: "출발", summary: "[8, 4, 2, 1, 1]", values: [8, 4, 2, 1, 1], merged: 0, note: "단어 하나가 빈도를 가진 잎 하나입니다. 이 빈도는 앞의 한 문장에서 센 횟수와 별개로 전체 자료에 부여한 가정입니다." },
-  { label: "가장 작은 둘을 합칩니다", summary: "1 + 1 = 2", values: [8, 4, 2, 2], merged: 1, note: "saw와 dog를 자식으로 둔 부모를 만들고 그 빈도를 2로 둡니다. 자식은 사라지지 않고 부모 아래에 남습니다." },
-  { label: "새 부모도 후보입니다", summary: "2 + 2 = 4", values: [8, 4, 4], merged: 2, note: "남은 값에서 가장 작은 둘은 cat의 2와 방금 만든 부모의 2입니다. 잎과 부모를 구별하지 않고 값만 봅니다." },
-  { label: "한 번 더", summary: "4 + 4 = 8", values: [8, 8], merged: 3, note: "red의 4와 부모의 4를 합칩니다. 합칠 때마다 아래의 모든 단어는 뿌리에서 한 칸씩 멀어집니다." },
-  { label: "뿌리", summary: "8 + 8 = 16", values: [16], merged: 4, note: "값이 하나 남으면 끝입니다. 16은 다섯 빈도의 합과 같습니다." },
-  { label: "길이를 읽습니다", summary: "길이 [1, 2, 3, 4, 4]", values: [16], merged: 4, note: "뿌리에서 잎까지 지나는 갈림길 수가 길이입니다. 빈도가 가장 큰 문장 끝이 1, 가장 작은 saw와 dog가 4입니다. 같은 빈도의 순서가 바뀌면 주소는 달라질 수 있습니다." },
+  { label: "출발", summary: "[8, 4, 2, 1, 1]", values: [8, 4, 2, 1, 1], merged: 0, note: "단어 하나가 빈도를 가진 잎 하나다. 이 빈도는 앞의 한 문장에서 센 횟수와 별개로 전체 자료에 붙인 가정이다." },
+  { label: "가장 작은 둘을 합친다", summary: "1 + 1 = 2", values: [8, 4, 2, 2], merged: 1, note: "saw와 dog를 자식으로 둔 부모를 만들고 빈도를 2로 둔다. 자식은 사라지지 않고 부모 아래에 남는다." },
+  { label: "새 부모도 후보다", summary: "2 + 2 = 4", values: [8, 4, 4], merged: 2, note: "남은 값에서 가장 작은 둘은 cat의 2와 방금 만든 부모의 2다. 잎과 부모를 가리지 않고 값만 본다." },
+  { label: "한 번 더", summary: "4 + 4 = 8", values: [8, 8], merged: 3, note: "red의 4와 부모의 4를 합친다. 합칠 때마다 아래의 모든 단어는 뿌리에서 한 칸씩 멀어진다." },
+  { label: "뿌리", summary: "8 + 8 = 16", values: [16], merged: 4, note: "값이 하나 남으면 끝이다. 16은 다섯 빈도의 합과 같다." },
+  { label: "길이를 읽는다", summary: "길이 [1, 2, 3, 4, 4]", values: [16], merged: 4, note: "뿌리에서 잎까지 지나는 갈림길 수가 길이다. 빈도가 가장 큰 문장 끝이 1, 가장 작은 saw와 dog가 4다. 같은 빈도의 순서가 바뀌면 주소는 달라질 수 있다." },
 ] as const;
 
 export default function HuffmanMergeViz() {
   return (
     <SceneShell
       eyebrow="작은 둘부터"
-      title="빈도 [8,4,2,1,1]을 둘씩 합치면 나무가 자랍니다"
-      description="네모는 단어인 잎, 동그라미는 합쳐서 만든 부모이며 안의 수가 빈도입니다. 빈도는 가정입니다. 가지의 0과 1이 주소가 됩니다."
+      title="빈도 [8,4,2,1,1]을 둘씩 합치면 나무가 자란다"
+      description="네모는 단어인 잎, 동그라미는 합쳐서 만든 부모이며 안의 수가 빈도다. 빈도는 가정이고 가지의 0과 1이 주소가 된다."
       ariaLabel="가장 작은 두 빈도를 반복해 합쳐 Huffman 나무를 만드는 장면"
       scenes={SCENES}
       render={(active) => {

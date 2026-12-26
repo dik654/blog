@@ -37,11 +37,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "차이와 평면", summary: "제곱 길이 3 · k=2", shadowSquared: 2, showShadow: false, showScaled: false, note: "파란 화살표가 두 점의 차이입니다. 이 화살표를 어느 평면에 떨어뜨리는지는 무작위로 정해집니다." },
-  { label: "직각으로 떨어뜨리기", summary: "3 → 그림자 2", shadowSquared: 2, showShadow: true, showScaled: false, note: "평면에 직각으로 떨어뜨린 그림자는 제곱 길이가 줄어듭니다. 이 평면에서는 3이 정확히 2입니다." },
-  { label: "√(D/k)를 곱하기", summary: "2 × 3/2 = 3 · 통과", shadowSquared: 2, showShadow: true, showScaled: true, note: "본문의 배율 √(D/k)는 여기서 √(3/2)입니다. 제곱 길이는 3/2배인 3이 되어 띠 2.4~3.6 안입니다." },
-  { label: "거의 수직인 평면", summary: "0.2 → 0.3 · 실패", shadowSquared: 0.2, showShadow: true, showScaled: true, note: "평면이 차이 방향과 거의 수직이면 그림자가 작습니다. 같은 배율을 곱해도 0.3이라 띠 아래입니다." },
-  { label: "나란한 평면", summary: "3 → 4.5 · 실패", shadowSquared: 3, showShadow: true, showScaled: true, note: "평면이 차이를 품으면 그림자가 줄지 않아 4.5로 띠 위입니다. 그래서 성공을 확률로 말합니다." },
+  { label: "차이와 평면", summary: "제곱 길이 3 · k=2", shadowSquared: 2, showShadow: false, showScaled: false, note: "파란 화살표가 두 점의 차이다. 이 화살표를 어느 평면에 떨어뜨릴지는 무작위로 정해진다." },
+  { label: "직각으로 떨어뜨리기", summary: "3 → 그림자 2", shadowSquared: 2, showShadow: true, showScaled: false, note: "평면에 직각으로 떨어뜨린 그림자는 제곱 길이가 준다. 이 평면에서는 3이 정확히 2가 된다." },
+  { label: "√(D/k)를 곱하기", summary: "2 × 3/2 = 3 · 통과", shadowSquared: 2, showShadow: true, showScaled: true, note: "본문의 배율 √(D/k)는 여기서 √(3/2)다. 제곱 길이는 3/2배인 3이 되어 띠 2.4~3.6 안이다." },
+  { label: "거의 수직인 평면", summary: "0.2 → 0.3 · 실패", shadowSquared: 0.2, showShadow: true, showScaled: true, note: "평면이 차이 방향과 거의 수직이면 그림자가 작다. 같은 배율을 곱해도 0.3이라 띠 아래다." },
+  { label: "나란한 평면", summary: "3 → 4.5 · 실패", shadowSquared: 3, showShadow: true, showScaled: true, note: "평면이 차이를 품으면 그림자가 줄지 않아 4.5로 띠 위다. 그래서 성공을 확률로 말한다." },
 ];
 
 function geometry(shadowSquared: number) {
@@ -161,9 +161,9 @@ export default function RandomSubspaceViz() {
   return (
     <SceneShell
       eyebrow="3D · 무작위 부분공간"
-      title="평면을 어떻게 뽑느냐에 따라 같은 배율로도 띠를 벗어납니다"
-      description="뽑은 평면이 두 칸짜리 출력 공간입니다. 아래 눈금은 제곱 길이와 ε=0.2의 띠입니다."
-      note="D=3, k=2와 세 평면은 설명용 가정입니다. 차이는 본문 두 점의 세 칸만 썼습니다."
+      title="평면을 어떻게 뽑느냐에 따라 같은 배율로도 띠를 벗어난다"
+      description="뽑은 평면이 두 칸짜리 출력 공간이다. 아래 눈금은 제곱 길이와 ε=0.2의 띠다."
+      note="D=3, k=2와 세 평면은 설명용 가정이다. 차이는 본문 두 점의 세 칸만 썼다."
       ariaLabel="차이 벡터를 평면에 사영하고 배율을 곱할 때의 제곱 길이"
       scenes={SCENES}
       render={(active) => {

@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 모든 장면 그림을 같은 칸에 겹쳐 높이를 고정합니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀. 모든 장면 그림을 같은 칸에 겹쳐 높이를 고정한다. */
 export default function KimiSceneShell({
   eyebrow,
   title,

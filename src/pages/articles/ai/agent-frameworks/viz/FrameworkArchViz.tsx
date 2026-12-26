@@ -11,8 +11,8 @@ export default function FrameworkArchViz() {
   return (
     <VizFrame
       eyebrow="Ownership stack"
-      title="Framework를 도입해도 application의 업무 판단과 infrastructure 책임은 사라지지 않습니다"
-      description="각 계층이 무엇을 소유하는지 먼저 정하면 framework abstraction이 새어 나올 때 수정할 위치를 찾기 쉽습니다."
+      title="Framework를 도입해도 업무 판단과 infrastructure 책임은 남는다"
+      description="각 계층이 무엇을 소유하는지 먼저 정하면 framework abstraction이 새어 나올 때 수정할 위치를 찾기 쉽다."
     >
       <div className="divide-y divide-border/70">
         {layers.map(([layer, responsibility, owner], index) => (

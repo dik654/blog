@@ -20,11 +20,11 @@ const OUTPUTS = STEPS.map((step) => add(step.old, INPUT, step.g));
 const FINAL = add(INPUT, BUFFERS[3], 1);
 
 const SCENES = [
-  { label: "시작", summary: "모아 둘 칸 = [0, 0, 0]", note: "입력 쪽 고칠 양을 모아 둘 칸을 비워 둡니다. 세 비교 모두 입력 saw의 값 [0,1,1]을 읽습니다." },
-  { label: "cat 처리", summary: "g ≈ +0.0274", note: "g는 (1−표의 값)×0.1입니다. 옛 cat 줄 [2,0,1]에 g를 곱해 모아 둘 칸에 더한 뒤 cat 줄을 즉시 고칩니다." },
-  { label: "red 처리", summary: "g ≈ −0.0726", note: "g는 (0−표의 값)×0.1입니다. 입력 saw는 아직 그대로라 red의 점수와 갱신도 [0,1,1]을 읽습니다." },
-  { label: "dog 처리", summary: "g ≈ −0.0726", note: "dog도 같은 g를 받습니다. 세 대상 줄은 이미 바뀌었지만 입력 saw는 여전히 그대로입니다." },
-  { label: "입력에 한 번 더함", summary: "saw ≈ [−0.0902, 0.9274, 0.9549]", note: "모아 둔 양을 입력 saw에 한 번 더합니다. 이상식을 쓴 8절의 값과 가깝지만 같지 않습니다. 선택하지 않은 출력 saw와 문장 끝 줄은 그대로입니다." },
+  { label: "시작", summary: "모아 둘 칸 = [0, 0, 0]", note: "입력 쪽 고칠 양을 모아 둘 칸은 비워 둔다. 세 비교 모두 입력 saw의 값 [0,1,1]을 읽는다." },
+  { label: "cat 처리", summary: "g ≈ +0.0274", note: "g는 (1−표의 값)×0.1이다. 옛 cat 줄 [2,0,1]에 g를 곱해 모아 둘 칸에 더한 뒤 cat 줄을 바로 고친다." },
+  { label: "red 처리", summary: "g ≈ −0.0726", note: "g는 (0−표의 값)×0.1이다. 입력 saw는 아직 그대로라 red의 점수와 갱신도 [0,1,1]을 읽는다." },
+  { label: "dog 처리", summary: "g ≈ −0.0726", note: "dog도 같은 g를 받는다. 대상 줄 셋은 이미 바뀌었지만 입력 saw는 여전히 그대로다." },
+  { label: "입력에 한 번 더함", summary: "saw ≈ [−0.0902, 0.9274, 0.9549]", note: "모아 둔 양을 입력 saw에 한 번 더한다. 이상식을 쓴 8절의 값과 가깝지만 같지는 않다. 고르지 않은 출력 saw와 문장 끝 줄은 그대로다." },
 ] as const;
 
 function Row({ name, value, changed }: { name: string; value: string; changed: boolean }) {
@@ -40,8 +40,8 @@ export default function UpdateOrderViz() {
   return (
     <SceneShell
       eyebrow="원본의 갱신 순서"
-      title="대상 줄은 바로 고치고 입력 줄은 끝에 한 번 고칩니다"
-      description="지정한 입력으로 원본의 한 쌍 처리를 따라간 값(소수 넷째 자리까지)입니다. 모아 둘 칸은 neu1e, 출력은 비교 대상 역할, ●는 이번에 바뀐 줄입니다."
+      title="대상 줄은 바로 고치고 입력 줄은 끝에 한 번 고친다"
+      description="지정한 입력으로 원본의 쌍 처리를 따라간 값(소수 넷째 자리까지)이다. 모아 둘 칸은 neu1e, 출력은 비교 대상 역할, ●는 이번에 바뀐 줄이다."
       ariaLabel="cat, red, dog 비교마다 모아 둘 칸과 대상 줄이 바뀌고 마지막에 입력 saw가 바뀌는 순서"
       scenes={SCENES}
       render={(active) => {

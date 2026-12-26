@@ -34,19 +34,19 @@ const CURVES = {
 type Key = keyof typeof CURVES;
 
 const SCENES: readonly { label: string; summary: string; note: string; show: readonly Key[] }[] = [
-  { label: "위쪽 꼬리", summary: "지수 ε − ln(1+ε)", show: ["upper"], note: "제곱 길이가 (1+ε)배 위로 나갈 상한은 exp(−k×이 값/2)입니다. 값이 클수록 상한이 작습니다." },
-  { label: "c로 낮추기", summary: "ε − ln(1+ε) ≥ c", show: ["upper", "c"], note: "ln(1+ε)≤ε−ε²/2+ε³/3을 쓰면 c가 위쪽 곡선 아래에 놓입니다. 지수를 c로 바꾸면 상한은 exp(−kc/2)로 더 커지지만 여전히 성립합니다." },
-  { label: "아래쪽 꼬리", summary: "−ε − ln(1−ε) ≥ ε²/2", show: ["lower", "half"], note: "(1−ε)배 아래로 나갈 상한의 지수는 주황 윗곡선입니다. ε²/2로 낮추면 상한이 exp(−kε²/4)입니다." },
-  { label: "넷을 한 그림에", summary: "두 꼬리 합 ≤ 2exp(−kc/2)", show: ["lower", "half", "upper", "c"], note: "c가 가장 아래라 두 꼬리 모두 exp(−kc/2) 이하입니다. 둘을 더한 것이 10절의 2exp(−kc/2)입니다. ε=0.2에서 위부터 약 0.0231, 0.0200, 0.0177, 0.0173입니다." },
+  { label: "위쪽 꼬리", summary: "지수 ε − ln(1+ε)", show: ["upper"], note: "제곱 길이가 (1+ε)배 위로 나갈 상한은 exp(−k×이 값/2)다. 값이 클수록 상한이 작다." },
+  { label: "c로 낮추기", summary: "ε − ln(1+ε) ≥ c", show: ["upper", "c"], note: "ln(1+ε)≤ε−ε²/2+ε³/3을 쓰면 c가 위쪽 곡선 아래에 놓인다. 지수를 c로 바꾸면 상한은 exp(−kc/2)로 더 커지지만 여전히 성립한다." },
+  { label: "아래쪽 꼬리", summary: "−ε − ln(1−ε) ≥ ε²/2", show: ["lower", "half"], note: "(1−ε)배 아래로 나갈 상한의 지수는 주황색 윗곡선이다. ε²/2로 낮추면 상한이 exp(−kε²/4)다." },
+  { label: "넷을 한 그림에", summary: "두 꼬리 합 ≤ 2exp(−kc/2)", show: ["lower", "half", "upper", "c"], note: "c가 가장 아래라 두 꼬리 모두 exp(−kc/2) 이하다. 둘을 더한 것이 10절의 2exp(−kc/2)다. ε=0.2에서는 위부터 약 0.0231, 0.0200, 0.0177, 0.0173이다." },
 ];
 
 export default function TailExponentViz() {
   return (
     <SceneShell
       eyebrow="꼬리 확률의 지수"
-      title="가장 아래 곡선 c가 두 꼬리의 상한을 함께 덮습니다"
-      description="꼬리는 제곱 길이 비가 (1±ε) 밖으로 나가는 경우입니다. 세로축은 지수 안의 값(높을수록 실패 상한이 작음)이고, 상한은 exp(−k×세로값/2)입니다. c=ε²/2−ε³/3입니다."
-      note="아래 접은 설명의 식을 계산한 곡선입니다. 고정한 한 쌍의 상한이며 측정값이 아닙니다."
+      title="가장 아래 곡선 c가 두 꼬리의 상한을 함께 덮는다"
+      description="꼬리는 제곱 길이 비가 (1±ε) 밖으로 나가는 경우다. 세로축은 지수 안의 값(높을수록 실패 상한이 작음)이고 상한은 exp(−k×세로값/2)다. c=ε²/2−ε³/3이다."
+      note="아래 접어 둔 식을 계산한 곡선이다. 고정한 한 쌍의 상한이며 측정값이 아니다."
       ariaLabel="위쪽과 아래쪽 꼬리의 지수 곡선과 c 비교"
       scenes={SCENES}
       render={(active) => {

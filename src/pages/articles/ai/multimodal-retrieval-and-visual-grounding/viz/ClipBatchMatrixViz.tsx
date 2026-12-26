@@ -13,10 +13,10 @@ const GRID = "#94a3b8";
 const MUTED = "#64748b";
 
 const SCENES = [
-  { label: "N×N 점수표", summary: "4 × 4 = 16칸", note: "Batch에 image-text 짝이 4개 있다고 가정합니다. 이미지 4장과 text 4개를 각각 embedding으로 바꾼 뒤, 모든 이미지와 모든 text의 similarity를 한 번에 계산하면 4×4=16칸의 점수표가 됩니다." },
-  { label: "대각선만 실제 짝", summary: "짝 4칸 · 짝 아님 12칸", note: "I1은 T1과, I2는 T2와 함께 들어온 짝입니다. 그래서 대각선 4칸만 정답이고 나머지 16−4=12칸은 같은 batch에 함께 있었을 뿐인 짝 아닌 조합입니다. 학습은 정답 칸은 가깝게, 나머지는 멀게 만듭니다." },
-  { label: "image → text 방향", summary: "가로줄마다 정답 1칸 고르기", note: "가로줄 하나는 이미지 하나가 text 4개 중 자기 짝을 고르는 문제입니다. Cross-entropy는 그 줄에서 정답 칸이 뽑힐 확률을 높이도록 점수를 미는 손실입니다. 4개 줄 모두에 적용합니다." },
-  { label: "text → image 방향", summary: "세로줄마다 정답 1칸 · 두 방향 평균", note: "같은 표를 세로로 읽으면 text 하나가 이미지 4장 중 자기 짝을 고르는 문제가 됩니다. 두 방향의 cross-entropy를 평균하므로 이미지 쪽과 text 쪽 encoder가 모두 대각선 짝을 높은 점수로 찾도록 학습됩니다." },
+  { label: "N×N 점수표", summary: "4 × 4 = 16칸", note: "Batch에 image-text 짝이 4개 있다고 가정한다. 이미지 4장과 text 4개를 각각 embedding으로 바꾼 뒤 모든 이미지와 모든 text의 similarity를 한 번에 계산하면, 4×4=16칸의 점수표가 나온다." },
+  { label: "대각선만 실제 짝", summary: "짝 4칸 · 짝 아님 12칸", note: "I1은 T1과, I2는 T2와 함께 들어온 짝이다. 그래서 대각선 4칸만 정답이고 나머지 16−4=12칸은 같은 batch에 함께 있었을 뿐인 짝 아닌 조합이다. 학습은 정답 칸을 가깝게, 나머지를 멀게 만든다." },
+  { label: "image → text 방향", summary: "가로줄마다 정답 1칸 고르기", note: "가로줄 하나는 이미지 하나가 text 4개 중 자기 짝을 고르는 문제다. Cross-entropy는 그 줄에서 정답 칸이 뽑힐 확률을 높이도록 점수를 미는 손실이며, 4개 줄 모두에 적용한다." },
+  { label: "text → image 방향", summary: "세로줄마다 정답 1칸 · 두 방향 평균", note: "같은 표를 세로로 읽으면 text 하나가 이미지 4장 중 자기 짝을 고르는 문제가 된다. 두 방향의 cross-entropy를 평균하므로 이미지 쪽과 text 쪽 encoder가 모두 대각선 짝을 높은 점수로 찾도록 학습되는 셈이다." },
 ] as const;
 
 const W = 360;
@@ -29,8 +29,8 @@ export default function ClipBatchMatrixViz() {
   return (
     <SceneShell
       eyebrow="CLIP 대조학습 · batch 하나"
-      title="점수표의 대각선만 정답이고, 가로와 세로 두 방향으로 맞힙니다"
-      description="I1~I4는 batch의 이미지, T1~T4는 각 이미지와 함께 들어온 text입니다. 칸 하나가 이미지 하나와 text 하나의 similarity입니다. N=4는 칸을 세기 위한 가정입니다."
+      title="점수표의 대각선만 정답이고, 가로와 세로 두 방향으로 맞힌다"
+      description="I1~I4는 batch의 이미지, T1~T4는 각 이미지와 함께 들어온 text다. 칸 하나가 이미지 하나와 text 하나의 similarity이며, N=4는 칸을 세기 위한 가정이다."
       ariaLabel="CLIP batch의 4 곱하기 4 similarity 표에서 대각선 짝과 두 방향 학습"
       scenes={SCENES}
       render={(active) => {

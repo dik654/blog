@@ -25,7 +25,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "현재 읽기와 목표의 차이",
     summary: "(5,0) − (2,1.8) = (3,−1.8)",
-    note: "k₁로 읽은 현재 값은 열1인 (2,1.8)입니다. 새 목표 (5,0)에서 이것을 빼면 고쳐야 할 양, 오차 (3,−1.8)이 나옵니다.",
+    note: "k₁로 읽은 현재 값은 열1인 (2,1.8)이다. 새 목표 (5,0)에서 이것을 빼면 고쳐야 할 양, 오차 (3,−1.8)이 나온다.",
     cells: BEFORE,
     tones: BEFORE_TONES,
     readCols: [0],
@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "오차를 k₁ 방향에 쓰기",
     summary: "열1만 바뀜",
-    note: "오차 (3,−1.8)과 주소 (1,0)을 곱하면 열1에만 숫자가 생깁니다. 2+3=5, 1.8−1.8=0이 되고 열2의 0과 2.4는 그대로입니다.",
+    note: "오차 (3,−1.8)과 주소 (1,0)을 곱하면 열1에만 숫자가 생긴다. 2+3=5, 1.8−1.8=0이 되고 열2의 0과 2.4는 그대로다.",
     cells: AFTER,
     tones: AFTER_TONES,
     readCols: [0],
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "k₁로 다시 읽기",
     summary: "Mk₁ = (5, 0)",
-    note: "고친 행렬을 주소 (1,0)으로 읽으면 열1 그대로 (5,0)이 나옵니다. 수정 요청에는 정확히 답합니다.",
+    note: "고친 행렬을 주소 (1,0)으로 읽으면 열1 그대로 (5,0)이 나온다. 수정 요청에는 정확히 답하는 셈이다.",
     cells: AFTER,
     tones: AFTER_TONES,
     readCols: [0],
@@ -64,7 +64,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "k₂의 읽기도 바뀜",
     summary: "(1.2, 3) → (3, 1.92)",
-    note: "k₂=(0.6,0.8)로 읽으면 행1은 5×0.6=3, 행2는 0×0.6+2.4×0.8=1.92입니다. 열1을 고친 영향이 겹침 0.6을 통해 두 번째 읽기에도 들어갔습니다.",
+    note: "k₂=(0.6,0.8)로 읽으면 행1은 5×0.6=3, 행2는 0×0.6+2.4×0.8=1.92다. 열1을 고친 영향이 겹침 0.6을 통해 두 번째 읽기에도 들어갔다.",
     cells: AFTER,
     tones: AFTER_TONES,
     readCols: [0, 1],
@@ -87,8 +87,8 @@ export default function DeltaCorrectionViz() {
   return (
     <SceneShell
       eyebrow="차이만 다시 쓰기"
-      title="오차를 첫 주소 방향에 쓰면 열1만 바뀝니다"
-      description="오른쪽은 3절의 기억 M(칸 = 값의 숫자 × 주소의 숫자)입니다. 왼쪽은 그 장면에서 계산한 값입니다. 숫자는 본문의 설명용 가정입니다."
+      title="오차를 첫 주소 방향에 쓰면 열1만 바뀐다"
+      description="오른쪽은 3절의 기억 M(칸 = 값의 숫자 × 주소의 숫자)이다. 왼쪽에는 그 장면에서 계산한 값을 둔다. 숫자는 본문의 설명용 가정이다."
       ariaLabel="목표와 현재 읽기의 차이를 첫 열에 더하고 두 주소로 다시 읽는 과정"
       scenes={SCENES}
       render={(active) => {

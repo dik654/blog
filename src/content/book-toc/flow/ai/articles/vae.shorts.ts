@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 두 축의 KL (0.40, 0.30)과 (0.001, 0.002), K=1이면 ELBO.
  * 질문 하나: 숨은 원인의 분포를 신경망으로 어떻게 학습할까?
  */
-const ZOOM = { path: ["1권 이론", "생성 모델의 출발점", "VAE"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "생성 모델의 출발점", "VAE"], origin: { x: 222, y: 247 } } as const;
 
 type Slot = readonly [col: 0 | 1, row: 0 | 1 | 2 | 3];
 type Spec = readonly [id: string, label: string, role: string, slot: Slot, tone?: ShortNode["tone"]];

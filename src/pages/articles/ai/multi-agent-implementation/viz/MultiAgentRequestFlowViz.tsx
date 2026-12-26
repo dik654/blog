@@ -8,23 +8,23 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "기준선",
-    title: "먼저 단일 agent의 결과를 기준선으로 남깁니다",
-    note: "같은 입력·도구·모델·검증 기준에서 60분, 10달러, 품질 0.80이었다고 가정합니다. 이 기준선이 없으면 agent를 늘린 효과를 분리할 수 없습니다.",
+    title: "먼저 단일 agent의 결과를 기준선으로 남긴다",
+    note: "같은 입력·도구·모델·검증 기준에서 60분, 10달러, 품질 0.80이었다고 가정한다. 이 기준선이 없으면 agent를 늘린 효과를 분리할 수 없다.",
   },
   {
     code: "분리",
-    title: "서로 독립적인 세 작업만 worker에게 나눕니다",
-    note: "자료 조사, 변경 분석, 정책 검토는 서로 다른 context와 artifact owner를 가집니다. 작업 ID와 input snapshot은 분리 전에 고정합니다.",
+    title: "서로 독립적인 세 작업만 worker에게 나눈다",
+    note: "자료 조사, 변경 분석, 정책 검토는 context와 artifact owner가 서로 다르다. 작업 ID와 input snapshot은 분리 전에 고정해 둔다.",
   },
   {
     code: "결과",
-    title: "각 worker는 답변이 아니라 검증 가능한 receipt를 냅니다",
-    note: "Receipt에는 task ID, input hash, artifact URI·checksum, 근거, 검증 결과, 불확실성, 재시도 key가 함께 들어갑니다.",
+    title: "각 worker가 내는 것은 답변이 아니라 검증 가능한 receipt다",
+    note: "Receipt에는 task ID, input hash, artifact URI·checksum, 근거, 검증 결과, 불확실성, 재시도 key가 함께 들어간다.",
   },
   {
     code: "합류",
-    title: "필수 결과·충돌·전체 검사를 모두 통과해야 완료됩니다",
-    note: "세 receipt가 모두 있어도 같은 artifact의 checksum이 다르거나 전체 test가 실패하면 publish하지 않습니다. 실패한 task만 재시도하거나 사람에게 넘깁니다.",
+    title: "필수 결과·충돌·전체 검사를 모두 통과해야 완료다",
+    note: "세 receipt가 모두 있어도 같은 artifact의 checksum이 다르거나 전체 test가 실패하면 publish하지 않는다. 실패한 task만 재시도하거나 사람에게 넘긴다.",
   },
 ] as const;
 
@@ -71,8 +71,8 @@ export default function MultiAgentRequestFlowViz() {
   return (
     <VizFrame
       eyebrow="한 요청 추적"
-      title="작업을 나누고 receipt로 다시 합칩니다"
-      description="배포 후보 하나를 세 worker가 검토한다고 가정하고, 기준선부터 완료 판정까지 따라갑니다. 시간·비용·품질 수치는 설명용 가정입니다."
+      title="작업을 나누고 receipt로 다시 합친다"
+      description="배포 후보 하나를 세 worker가 검토한다고 가정하고, 기준선부터 완료 판정까지 따라간다. 시간·비용·품질 수치는 설명용 가정이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >
@@ -97,7 +97,7 @@ export default function MultiAgentRequestFlowViz() {
           <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)_minmax(0,.85fr)] lg:items-stretch">
             <section className={`${active === 0 ? "block" : "hidden"} border-y border-border py-4 lg:block`}>
               <p className="text-[10px] font-black text-muted-foreground">요청 · RELEASE-42</p>
-              <p className="mt-2 break-keep text-sm font-bold leading-6">배포 후보의 근거·변경·정책을 검사합니다</p>
+              <p className="mt-2 break-keep text-sm font-bold leading-6">배포 후보의 근거·변경·정책을 검사한다</p>
               <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
                 <div>
                   <dt className="text-[9px] text-muted-foreground">시간</dt>

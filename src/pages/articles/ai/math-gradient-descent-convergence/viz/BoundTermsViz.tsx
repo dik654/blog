@@ -5,8 +5,8 @@ import SceneShell from "./SceneShell";
  * t=0.5: 8 − 8 + 2 = 2. t=3: 8 − 48 + 72 = 32. 두 장면은 같은 세로축을 씁니다.
  */
 const SCENES = [
-  { label: "보폭 0.5", summary: "8 − 8 + 2 = 2", linear: 8, curve: 2, note: "직선으로 예측한 감소 8이 크고 곡선으로 인한 오차 여유는 2뿐입니다. 상한 2는 지금 점수 8보다 낮습니다." },
-  { label: "보폭 3", summary: "8 − 48 + 72 = 32", linear: 48, curve: 72, note: "직선 감소는 보폭에 비례해 48이지만 오차 여유는 보폭의 제곱에 비례해 72로 더 커집니다. 상한 32는 지금 점수보다 높아 감소를 보장하지 않습니다." },
+  { label: "보폭 0.5", summary: "8 − 8 + 2 = 2", linear: 8, curve: 2, note: "직선으로 예측한 감소 8은 크고 곡선이 만드는 오차 여유는 2뿐이다. 상한 2는 지금 점수 8보다 낮다." },
+  { label: "보폭 3", summary: "8 − 48 + 72 = 32", linear: 48, curve: 72, note: "직선 감소는 보폭에 비례해 48이지만 오차 여유는 보폭의 제곱에 비례해 72까지 커진다. 상한 32는 지금 점수보다 높아 감소를 보장하지 않는다." },
 ] as const;
 
 const ZERO_Y = 112;
@@ -27,8 +27,8 @@ export default function BoundTermsViz() {
   return (
     <SceneShell
       eyebrow="식 (9.17)의 두 항"
-      title="보폭이 커지면 오차 여유가 선형 감소를 앞지릅니다"
-      description="원문 식에 f=x²/2, x=4, M=1을 넣은 값입니다. M은 기울기 변화의 상한이고 원문의 t는 여기서 보폭입니다. 두 장면의 세로축은 같습니다."
+      title="보폭이 커지면 오차 여유가 선형 감소를 앞지른다"
+      description="원문 식에 f=x²/2, x=4, M=1을 넣은 값이다. M은 기울기 변화의 상한이고 원문의 t는 여기서 보폭이다. 두 장면의 세로축은 같다."
       ariaLabel="보폭 0.5와 3에서 선형 감소와 오차 여유가 상한을 만드는 계산"
       scenes={SCENES}
       render={(active) => {

@@ -13,7 +13,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 가중치 (2,1,1)에서 11ln2/6 대 11ln2/4, 확률 0을 준 Q의 발산(별도 가정 표시는 글과 같다).
  * 질문 하나: 예측이 틀린 정도를 어떻게 한 숫자로 재나?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "교차 엔트로피"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "교차 엔트로피"], origin: { x: 222, y: 138 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

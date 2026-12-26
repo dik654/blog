@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: "질문: risk가 0에서 1로 커질 때 얼마만큼 낮춥니까?"
+ * 본문 대응: #risk-scale
  * S(r)=1-(1-m)·log(1+(s-1)r)/log s, m=0.5.
  * r=0.5에서 s=2 → 0.708, s=10 → 0.630(본문 예), s=100 → 0.574.
  * s=2·100과 "같은 계수 0.5"는 비교용 가정입니다.
@@ -34,17 +34,17 @@ const SCENES = [
   {
     label: "모든 관련 token에 같은 계수",
     summary: "r=0.1도 r=1도 0.5배 (가정)",
-    note: "관련 token 전체에 같은 계수(여기서는 0.5로 가정)를 곱하면, risk가 조금 있는 subword 조각과 명백한 목표 문자가 똑같이 깎입니다. 가로축 r은 token이 목표 문자군으로 decode될 위험도, 세로축 S는 lm_head 행에 곱할 배율입니다.",
+    note: "관련 token 전체에 같은 계수(여기서는 0.5로 가정)를 곱하면 risk가 조금 있는 subword 조각과 명백한 목표 문자가 똑같이 깎인다. 가로축 r은 token이 목표 문자군으로 decode될 위험도, 세로축 S는 lm_head 행에 곱할 배율이다.",
   },
   {
     label: "로그 곡선 · s=10",
     summary: "r=0.5 → S≈0.630",
-    note: "논문 곡선은 r=0이면 1(그대로), r=1이면 min_scale m=0.5에서 멈춥니다. 그 사이는 smoothness s가 휘는 정도를 정하며, s=10에서 r=0.5면 1−0.5·0.74≈0.630입니다. 가장 위험한 token도 0이 아니라 0.5배까지만 내려갑니다.",
+    note: "논문 곡선은 r=0이면 1(그대로)이고 r=1이면 min_scale m=0.5에서 멈춘다. 그 사이의 휘는 정도는 smoothness s가 정해서, s=10에 r=0.5면 1−0.5·0.74≈0.630이다. 가장 위험한 token도 0이 아니라 0.5배까지만 내려간다.",
   },
   {
     label: "s를 바꾸면",
     summary: "r=0.5: 0.708 · 0.630 · 0.574",
-    note: "양 끝점 1과 m은 그대로이고 중간만 달라집니다. s가 클수록 중간 risk에서 배율이 더 빨리 m 쪽으로 내려갑니다. s=2와 s=100은 비교를 위한 가정값이며, 어느 값이 적절한지는 suppression·정확도·정상 번역 보존 결과로 정해야 합니다.",
+    note: "양 끝점 1과 m은 그대로이고 중간만 달라진다. s가 클수록 중간 risk의 배율이 더 빨리 m 쪽으로 내려간다. s=2와 s=100은 비교용 가정값이며, 어느 값이 적절한지는 suppression·정확도·정상 번역 보존 결과로 정해야 한다.",
   },
 ] as const;
 
@@ -52,9 +52,9 @@ export default function ScaleCurveViz() {
   return (
     <SceneShell
       eyebrow="risk → 행 배율"
-      title="risk가 커질수록 배율이 1에서 min_scale까지 휘며 내려갑니다"
-      description="가로축은 token risk r(0~1), 세로축은 그 token의 lm_head 행에 곱할 배율 S입니다. 점선 m은 min_scale, 곧 risk가 1인 token에도 남겨 둘 배율의 하한이며 0.5는 본문 예시 값입니다."
-      note="S는 weight 배율이며, token의 생성 확률이 같은 비율로 줄어든다는 뜻이 아닙니다."
+      title="risk를 따라 1에서 min_scale까지 휘는 배율"
+      description="가로축은 token risk r(0~1), 세로축은 그 token의 lm_head 행에 곱할 배율 S다. 점선 m은 min_scale, 곧 risk가 1인 token에도 남겨 둘 배율의 하한이며 0.5는 본문 예시 값이다."
+      note="S는 weight 배율이며, token의 생성 확률이 같은 비율로 줄어든다는 뜻이 아니다."
       ariaLabel="token risk에 따른 lm_head 행 배율 곡선 비교"
       scenes={SCENES}
       controlLabels={["같은 계수", "s=10", "s 비교"]}

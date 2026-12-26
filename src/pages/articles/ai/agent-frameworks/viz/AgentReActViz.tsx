@@ -12,9 +12,9 @@ export default function AgentReActViz() {
   return (
     <VizFrame
       eyebrow="Agent control loop"
-      title="Request에서 시작해 Decide·Act·Observe를 거친 뒤 Verify가 반복 여부를 결정합니다"
-      description="Model은 action을 제안하지만 permission·argument validation·side effect는 runtime이 강제합니다."
-      note="Verify가 실패하면 검증 결과를 새 observation으로 기록하고 Decide로 돌아갑니다. 무한 반복을 막기 위해 step·time·cost 상한도 함께 둡니다."
+      title="Request에서 Decide·Act·Observe를 거치면 Verify가 반복 여부를 정한다"
+      description="Model은 action을 제안할 뿐이고 permission·argument validation·side effect는 runtime이 강제한다."
+      note="Verify가 실패하면 검증 결과를 새 observation으로 기록하고 Decide로 돌아간다. 무한 반복을 막기 위해 step·time·cost 상한도 함께 둔다."
     >
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map(([name, artifact, owner], index) => (

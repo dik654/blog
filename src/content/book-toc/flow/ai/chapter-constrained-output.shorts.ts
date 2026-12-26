@@ -1,5 +1,6 @@
 import type { ShortDiagram, ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 // 14.1의 작은 배열 문법에서 출발한다. 14.2의 숫자 필드와 14.3의 도구 호출은
 // 각각 다른 규칙을 쓰므로, 기호를 토큰·요청으로 확대할 때 입력 예도 함께 바꾼다.
@@ -60,5 +61,5 @@ export const CONSTRAINED_OUTPUT_FLOW_SHORT: ShortExplainerSpec = {
       narration: "도구 호출에서 문법이 같아도 토큰 마스크는 요청마다 갱신한다. 결제 요청 형식을 지켰어도 내용과 권한을 확인해야 한다. 요청별 검사에서 금액이나 권한이 조건에 맞지 않으면 실행을 막는다.",
       mentions: ["도구 호출", "문법", "토큰 마스크", "요청별 검사", "내용과 권한"],
     },
-  ],
+  ].map(withBranches("constrained-output")),
 };

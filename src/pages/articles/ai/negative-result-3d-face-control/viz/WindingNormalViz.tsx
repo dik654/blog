@@ -6,9 +6,9 @@ import { BLUE, GREEN, INK, MUTE, RED } from "../../shared/figure-colors";
  * a-b-c의 법선 (0,0,1)·v = +1 앞면, a-c-b의 법선 (0,0,−1)·v = −1 뒷면(컬링).
  */
 const SCENES = [
-  { label: "a → b → c", summary: "n = (0,0,1) · v = +1", note: "정점이 반시계로 감기면 외적이 카메라 쪽(+z)을 향해 내적이 +1이고 앞면으로 그려집니다. 점 표시가 화면에서 나오는 방향입니다." },
-  { label: "a → c → b", summary: "n = (0,0,−1) · v = −1", note: "같은 세 점을 시계로 감으면 외적 부호만 뒤집혀 내적이 −1이 되고, 화면으로 들어가는 방향(×)이라 뒷면으로 버려집니다." },
-  { label: "메쉬 전체", summary: "양수인 면 0개", note: "앞쪽 면 수천 개(가정)의 내적이 모두 음수면 형태가 아니라 감김 순서가 뒤집힌 것입니다. 정점 순서의 두 인덱스를 맞바꿉니다." },
+  { label: "a → b → c", summary: "n = (0,0,1) · v = +1", note: "정점이 반시계로 감기면 외적이 카메라 쪽(+z)을 향해 내적이 +1이 되고 앞면으로 그려진다. 점 표시는 화면에서 나오는 방향이다." },
+  { label: "a → c → b", summary: "n = (0,0,−1) · v = −1", note: "같은 세 점을 시계로 감으면 외적의 부호만 뒤집혀 내적이 −1이 되고, 화면으로 들어가는 방향(×)이라 뒷면으로 버려진다." },
+  { label: "메쉬 전체", summary: "양수인 면 0개", note: "앞쪽 면 수천 개(가정)의 내적이 모두 음수라면 형태가 아니라 감김 순서가 뒤집힌 것이다. 정점 순서의 두 인덱스를 맞바꾼다." },
 ] as const;
 
 function Tri({ pts, color, cw, scale = 1, ox = 0, oy = 0 }: { pts: [number, number][]; color: string; cw: boolean; scale?: number; ox?: number; oy?: number }) {
@@ -41,8 +41,8 @@ export default function WindingNormalViz() {
   return (
     <SceneFigure
       eyebrow="감김 순서와 법선"
-      title="정점을 감는 방향이 뒤집히면 같은 삼각형이 뒷면이 됩니다"
-      description="점은 화면에서 카메라 쪽으로 나오는 법선, ×는 화면 안쪽으로 들어가는 법선입니다. 좌표와 카메라 방향은 본문의 설명용 가정입니다."
+      title="정점을 감는 방향이 뒤집히면 같은 삼각형이 뒷면이 된다"
+      description="점은 화면에서 카메라 쪽으로 나오는 법선, ×는 화면 안쪽으로 들어가는 법선이다. 좌표와 카메라 방향은 본문의 설명용 가정이다."
       ariaLabel="정점 순서에 따른 삼각형 법선 방향과 앞면 판정"
       scenes={SCENES}
       render={(a) => (

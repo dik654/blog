@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
  * W=[[1,0,2],[0,1,1]], q=(1,2), c=(1,1,1) → Wc=(3,2), q·Wc=7; Wᵀq=(1,2,4), (1,2,4)·c=7.
  */
 const SCENES = [
-  { label: "펼쳐서 내적", summary: "W^UK 곱셈이 과거 token마다", note: "과거 token마다 c_j^KV를 W^UK로 펼쳐 k_j^C를 만든 뒤 query와 내적합니다. 과거 token 수만큼 W^UK를 곱합니다. prefill의 naive 경로가 이 모양입니다." },
-  { label: "값이 같은 이유", summary: "7 = 7", note: "128×512 대신 2×3으로 줄인 예입니다(가정). 행렬을 곱하는 순서만 묶음을 바꾼 것이므로 내적 값은 어떤 입력에서도 같습니다. W 사이에 비선형이 없어야 합니다." },
-  { label: "접어서 내적", summary: "새 token마다 head당 한 번", note: "query를 (W^UK)ᵀ로 접어 512차원 q'를 새 token마다 head당 한 번 만듭니다. q'는 캐시된 c_j^KV와 곧바로 내적하므로 과거 token이 늘어도 이 곱셈은 늘지 않습니다." },
-  { label: "출력 쪽도 같은 방법", summary: "W^O W^UV 한 덩어리", note: "가중합을 W^UV로 펼친 뒤 W^O를 곱하는 대신, 미리 곱해 둔 W^O W^UV 하나로 latent 가중합을 model 차원으로 바로 보냅니다. v_j^C는 끝까지 만들어지지 않습니다." },
+  { label: "펼쳐서 내적", summary: "W^UK 곱셈이 과거 token마다", note: "과거 token마다 c_j^KV를 W^UK로 펼쳐 k_j^C를 만든 뒤 query와 내적한다. 과거 token 수만큼 W^UK를 곱한다. prefill의 naive 경로가 이 모양이다." },
+  { label: "값이 같은 이유", summary: "7 = 7", note: "128×512 대신 2×3으로 줄인 예다(가정). 행렬을 곱하는 순서의 묶음만 바꾼 것이므로 내적 값은 어떤 입력에서도 같다. W 사이에 비선형이 없어야 한다." },
+  { label: "접어서 내적", summary: "새 token마다 head당 한 번", note: "query를 (W^UK)ᵀ로 접어 512차원 q'를 새 token마다 head당 한 번 만든다. q'는 캐시된 c_j^KV와 곧바로 내적하므로 과거 token이 늘어도 이 곱셈은 늘지 않는다." },
+  { label: "출력 쪽도 같은 방법", summary: "W^O W^UV 한 덩어리", note: "가중합을 W^UV로 펼친 뒤 W^O를 곱하는 대신, 미리 곱해 둔 W^O W^UV 하나로 latent 가중합을 model 차원으로 바로 보낸다. v_j^C는 끝까지 만들어지지 않는다." },
 ] as const;
 
 const ROWS = [
@@ -82,16 +82,30 @@ function ToyCheck() {
   return (
     <div className="grid min-w-0 gap-2 text-sm sm:grid-cols-2 sm:gap-3">
       <div className="min-w-0 border-t border-border pt-2 sm:pt-3">
-        <p className="font-bold">먼저 펼치기</p>
-        <p className="mt-1 break-words font-mono text-xs leading-5 sm:mt-2 sm:leading-6">W c = (1+0+2, 0+1+1) = (3, 2)</p>
-        <p className="break-words font-mono text-xs leading-5 sm:leading-6">q · (3, 2) = 3 + 4 = 7</p>
+        <p className="font-bold">
+            먼저 펼치기
+          </p>
+        <p className="mt-1 break-words font-mono text-xs leading-5 sm:mt-2 sm:leading-6">
+            W c = (1+0+2, 0+1+1) = (3, 2)
+          </p>
+        <p className="break-words font-mono text-xs leading-5 sm:leading-6">
+            q · (3, 2) = 3 + 4 = 7
+          </p>
       </div>
       <div className="min-w-0 border-t border-primary pt-2 sm:pt-3">
-        <p className="font-bold text-primary">먼저 접기</p>
-        <p className="mt-1 break-words font-mono text-xs leading-5 sm:mt-2 sm:leading-6">Wᵀq = (1, 2, 2+2) = (1, 2, 4)</p>
-        <p className="break-words font-mono text-xs leading-5 sm:leading-6">(1, 2, 4) · c = 1 + 2 + 4 = 7</p>
+        <p className="font-bold text-primary">
+            먼저 접기
+          </p>
+        <p className="mt-1 break-words font-mono text-xs leading-5 sm:mt-2 sm:leading-6">
+            Wᵀq = (1, 2, 2+2) = (1, 2, 4)
+          </p>
+        <p className="break-words font-mono text-xs leading-5 sm:leading-6">
+            (1, 2, 4) · c = 1 + 2 + 4 = 7
+          </p>
       </div>
-      <p className="min-w-0 font-mono text-xs leading-5 text-muted-foreground sm:col-span-2 sm:leading-6">W=[1 0 2 / 0 1 1], q=(1,2), c=(1,1,1) (가정)</p>
+      <p className="min-w-0 font-mono text-xs leading-5 text-muted-foreground sm:col-span-2 sm:leading-6">
+            W=[1 0 2 / 0 1 1], q=(1,2), c=(1,1,1) (가정)
+          </p>
     </div>
   );
 }
@@ -121,8 +135,8 @@ export default function AbsorptionRegroupViz() {
   return (
     <SceneShell
       eyebrow="곱하는 순서 바꾸기"
-      title="같은 값을 W^UK 곱셈 한 번으로 얻습니다"
-      description="그림은 head 하나와 과거 token 세 개로 줄였습니다. 빨간 칸은 과거 token 수만큼 반복되는 곱셈, 초록 칸은 과거 token 수와 상관없는 곱셈입니다. 칸의 차원은 DeepSeek-V2(236B) 값입니다."
+      title="같은 값을 W^UK 곱셈 한 번으로 얻는다"
+      description="그림은 head 하나와 과거 token 세 개로 줄였다. 빨간 칸은 과거 token 수만큼 반복되는 곱셈, 초록 칸은 과거 token 수와 상관없는 곱셈이다. 칸의 차원은 DeepSeek-V2(236B) 값이다."
       ariaLabel="펼쳐서 내적하는 계산과 접어서 내적하는 계산 비교"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active} scenes={[<Naive key="naive" />, <ToyCheck key="toy" />, <Folded key="folded" />, <Output key="output" />]} />}

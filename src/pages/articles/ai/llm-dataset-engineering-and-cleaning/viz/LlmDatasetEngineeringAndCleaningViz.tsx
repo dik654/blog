@@ -11,10 +11,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["원본 CommonCrawl", "언어 식별 후", "품질 필터 후", "Dedup 완료"] as const;
 
 const NOTES = [
-  "RefinedWeb 파이프라인은 CommonCrawl에서 뽑은 원본 문서 전체를 100%로 두고 시작합니다.",
-  "영어가 아니거나 언어 판별 confidence가 낮은 문서를 걷어내면 남는 문서는 약 48%입니다.",
-  "줄 단위·문서 단위 품질 휴리스틱을 적용하면 원본 대비 약 23%만 최종 후보로 남습니다.",
-  "MinHash 기반 near-duplicate 제거와 exact substring dedup까지 마치면 원본의 약 12%만 학습 corpus로 남습니다.",
+  "RefinedWeb 파이프라인은 CommonCrawl에서 뽑은 원본 문서 전체를 100%로 두고 출발한다.",
+  "영어가 아니거나 언어 판별 confidence가 낮은 문서를 걷어내면 약 48%가 남는다.",
+  "줄 단위·문서 단위 품질 휴리스틱을 거치면 원본의 약 23%만 최종 후보가 된다.",
+  "MinHash 기반 near-duplicate 제거와 exact substring dedup까지 마치면 원본의 약 12%만 학습 corpus로 남는다.",
 ] as const;
 
 const STAGES = [
@@ -54,9 +54,9 @@ export default function LlmDatasetEngineeringAndCleaningViz() {
   return (
     <VizFrame
       eyebrow="Filtering → dedup 깔때기"
-      title="원본 문서는 필터·dedup 단계를 지날 때마다 줄어듭니다"
-      description="CommonCrawl 원본 문서 비율을 100%로 두고, 언어 식별·품질 필터·dedup을 지나며 남는 비율이 어떻게 좁아지는지 보여 줍니다."
-      note="수치는 RefinedWeb 논문 Figure 2에서 읽은 근사치이며, 이 글이 새로 측정한 값이 아닙니다."
+      title="필터·dedup 단계를 지날 때마다 줄어드는 원본 문서"
+      description="CommonCrawl 원본 문서를 100%로 두고, 언어 식별·품질 필터·dedup을 지나며 남는 비율이 어떻게 좁아지는지 본다."
+      note="수치는 RefinedWeb 논문 Figure 2에서 읽은 근사치이며, 새로 측정한 값이 아니다."
     >
       <div
         id={scenes.playbackId}

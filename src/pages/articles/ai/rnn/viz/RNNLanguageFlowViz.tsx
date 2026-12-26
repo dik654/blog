@@ -3,15 +3,15 @@ import { RecurrentSceneControls } from "./RecurrentVizControls";
 import { useRecurrentScenes } from "./useRecurrentScenes";
 
 const SCENES = [
-  { label: "shift pair", note: "[BOS, 나, 간다, EOS]를 입력과 한 칸 앞선 정답으로 나누면 세 개의 학습 pair가 생깁니다." },
-  { label: "state→분포", note: "Prefix를 접은 hₜ를 vocabulary logit으로 펼치고 softmax로 다음-token probability를 만듭니다." },
-  { label: "loss→PPL", note: "정답 probability만 골라 NLL을 계산하고 valid token 평균을 exp해 같은 조건의 PPL로 읽습니다." },
+  { label: "shift pair", note: "[BOS, 나, 간다, EOS]를 입력과 한 칸 앞선 정답으로 나누면 학습 pair 세 개가 생긴다." },
+  { label: "state→분포", note: "Prefix를 접어 둔 hₜ를 vocabulary logit으로 펼친 다음 softmax로 다음-token probability를 만든다." },
+  { label: "loss→PPL", note: "정답 probability만 골라 NLL을 계산하고, valid token 평균을 exp한 값을 같은 조건의 PPL로 읽는다." },
 ] as const;
 
 export default function RNNLanguageFlowViz() {
   const scenes = useRecurrentScenes(SCENES.length);
   return (
-    <VizFrame eyebrow="한 문장을 예측 학습 자료로 바꿉니다" title="BOS→나, 나→간다, 간다→EOS가 probability·loss·PPL로 이어집니다" description="한 장면씩 넘기며 같은 token sequence가 model input, 다음-token distribution, 평가값으로 바뀌는 경로를 봅니다." note="예시 확률은 계산 경로를 보여 주기 위한 값입니다. 실제 PPL 비교에는 같은 corpus·tokenizer·mask가 필요합니다.">
+    <VizFrame eyebrow="한 문장을 예측 학습 자료로 바꾼다" title="BOS→나, 나→간다, 간다→EOS가 probability·loss·PPL로 이어진다" description="한 장면씩 넘기며 같은 token sequence가 model input에서 다음-token distribution으로, 다시 평가값으로 바뀌는 경로를 본다." note="예시 확률은 계산 경로를 보이기 위한 값이다. 실제 PPL 비교에는 같은 corpus·tokenizer·mask가 필요하다.">
       <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="RNN language model objective animation" onKeyDown={scenes.onKeyDown} className="overflow-hidden outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <SceneIndex active={scenes.active} />
         <div className="grid min-h-72 place-items-center border border-primary bg-primary/[.05] px-3 py-5">

@@ -10,7 +10,7 @@ export default function SFTBoundaryViz() {
   return (
     <VizFrame
       eyebrow="SFT boundary"
-      title="SFT가 직접 감독하는 것은 token sequence입니다"
+      title="SFT가 직접 감독하는 것은 token sequence다"
     >
       <div className="grid gap-5 md:grid-cols-3">
         {columns.map(([title, role, mask]) => (

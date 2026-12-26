@@ -3,19 +3,19 @@ import StepViz from "@/components/ui/step-viz";
 const steps = [
   {
     label: "밀집 기준 20pJ",
-    body: "아래쪽 연결이 다섯 시점의 값을 모두 처리하면 5회×4pJ=20pJ입니다.",
+    body: "아래쪽 연결이 다섯 시점의 값을 모두 처리하면 5회×4pJ=20pJ다.",
   },
   {
     label: "발화 계산 3pJ",
-    body: "발화가 세 번뿐이고 발화당 계산이 1pJ라면 연결 계산은 3pJ입니다.",
+    body: "발화가 세 번뿐이고 발화당 계산이 1pJ라면 연결 계산은 3pJ다.",
   },
   {
     label: "상태 갱신 10pJ",
-    body: "뉴런 전압은 발화하지 않은 시점에도 다섯 번 갱신됩니다. 5회×2pJ=10pJ를 더합니다.",
+    body: "뉴런 전압은 발화하지 않은 시점에도 다섯 번 갱신된다. 5회×2pJ=10pJ를 더한다.",
   },
   {
     label: "전달·입출력 10pJ",
-    body: "발화 전달과 입력 변환에 10pJ가 들면 전체는 23pJ입니다. 이 가정에서는 밀집 기준보다 큽니다.",
+    body: "발화 전달과 입력 변환에 10pJ가 들면 전체는 23pJ다. 이 가정에서는 밀집 기준보다 크다.",
   },
 ] as const;
 
@@ -88,8 +88,7 @@ export default function EnergyBoundaryViz() {
             </div>
 
             <p className="text-xs leading-5 text-muted-foreground">
-              모든 pJ 값은 원리를 비교하기 위한 가정입니다. 실제 값은
-              칩·전압·배치·배선·입력 변환을 같은 범위에서 측정해야 합니다.
+              모든 pJ 값은 원리를 비교하기 위한 가정이다. 실제 값은 칩·전압·배치·배선·입력 변환을 같은 범위에서 측정해야 한다.
             </p>
           </div>
         );

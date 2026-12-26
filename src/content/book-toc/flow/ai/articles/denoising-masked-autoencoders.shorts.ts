@@ -10,7 +10,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 설명용 가정 N=16·숨긴 12·보이는 4(MAE 이미지 recipe의 75%/25%는 글에 따로 있다).
  * 질문 하나: 입력과 정답을 일부러 다르게 하면 복사를 어떻게 막을까?
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "오토인코더"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "오토인코더"], origin: { x: 222, y: 173 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

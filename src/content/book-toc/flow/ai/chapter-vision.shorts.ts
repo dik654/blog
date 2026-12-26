@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 6부 27장 ‘비전: 합성곱에서 시각 언어 모델까지’ 흐름. 6부(필요할 때 읽는 주제)는 순서 없는 부라 장을 계열 칸으로 묶고, 27장은 계열 `시각·공간` 칸 C0·R2에 28장과 함께 들어간다.
@@ -98,5 +99,5 @@ export const VISION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "224×224 이미지를 14칸 patch로 나누면 16×16=256개이고, vision encoder가 각각을 1024차원 표현으로 바꿔 256×1024를 만든다. projector가 마지막 차원만 LLM hidden 크기 5120으로 옮겨 256×5120 visual token이 되고, 질문의 text token 앞에 이어 붙인다. 연결 부품과 삽입 위치는 모델마다 다르고, 답을 생성하는 경로는 후보를 검색하는 경로와 구분한다.",
       mentions: ["시각 언어", "256×5120"],
     },
-  ],
+  ].map(withBranches("vision")),
 };

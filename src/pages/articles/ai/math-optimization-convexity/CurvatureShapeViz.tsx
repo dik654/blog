@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["두 점 사이", "접선 예측", "작은 이동", "오차 경계"] as const;
 const TEXT = [
-  "입력 0과 2를 이은 현의 중간 높이는 2입니다. 입력 1의 실제 점수 1은 그 아래입니다.",
-  "입력 1의 접선은 y=2x−1입니다. x=1.1의 예측은 1.2로 실제 1.21보다 낮습니다.",
-  "강조 점은 (1.1,1.21)입니다. 0.1만큼 이동하며 기울기는 2에서 2.2로 커집니다.",
-  "이 제곱 함수의 L=μ=2입니다. 접선에 d²을 더하면 곡선과 정확히 같아집니다.",
+  "입력 0과 2를 이은 현의 중간 높이는 2다. 입력 1의 실제 점수 1은 그 아래에 있다.",
+  "입력 1의 접선은 y=2x−1이다. x=1.1의 예측은 1.2로 실제 1.21보다 낮다.",
+  "강조 점은 (1.1,1.21)이다. 0.1만큼 움직이는 동안 기울기는 2에서 2.2로 커진다.",
+  "이 제곱 함수는 L=μ=2다. 접선에 d²을 더하면 곡선과 정확히 같아진다.",
 ] as const;
 const sx = (x: number) => 40 + 110 * x;
 const sy = (y: number) => 210 - 40 * y;
@@ -20,8 +20,8 @@ export default function CurvatureShapeViz() {
   const scenes = useAnimatedScenes(SCENES.length);
   const a = scenes.active;
   return <VizFrame eyebrow="제곱 함수의 두 직선" title="현은 곡선 위에, 접선은 곡선 아래에 놓인다"
-    description="같은 f(x)=x²에서 두 끝을 이은 선과 한 점의 기울기를 맞춘 선을 비교합니다."
-    note="곡선과 선은 실제 식으로 계산했습니다. 가로축과 세로축의 화면 축척은 다르며 작은 오차 0.01은 본문의 수치로 검산합니다.">
+    description="같은 f(x)=x²에서 두 끝을 이은 선과 한 점의 기울기를 맞춘 선을 비교한다."
+    note="곡선과 선은 실제 식으로 계산했다. 가로축과 세로축의 화면 축척은 서로 다르고, 작은 오차 0.01은 본문의 수치로 검산한다.">
     <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="제곱 함수의 현과 접선 및 오차" onKeyDown={scenes.onKeyDown}
       className="outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <svg viewBox="0 0 300 278" className="mx-auto h-auto w-full max-w-[310px]" aria-label="제곱 곡선 y=x²와 현 y=2x 및 접선 y=2x−1">

@@ -19,19 +19,19 @@ const RESULTS = [
 ] as const;
 
 const SCENES = [
-  { label: "덧셈", summary: "저장 전의 계산", note: "저장 사이의 덧셈은 Python의 일반 실수 계산입니다. GPU의 FP16 덧셈을 실행한 실험이 아닙니다." },
-  { label: "저장 호출 경로", summary: "pack → _PyFloat_Pack2", note: "형식 문자 e가 bp_halffloat에 연결되고 pack_halffloat가 값을 C double로 읽어 저장 함수에 넘깁니다." },
-  { label: "두 바이트", summary: "큰 바이트부터 2개", note: "반올림은 이 함수 안에서 일어납니다. 화면의 소수가 아니라 이 두 바이트를 직접 대조했습니다." },
-  { label: "다시 읽어 다음 덧셈으로", summary: "q₁₆ = pack 뒤 unpack", note: "읽은 값이 다음 덧셈의 출발점입니다. 변환을 덧셈마다 부르므로 저장 시점이 코드에 드러납니다." },
+  { label: "덧셈", summary: "저장 전의 계산", note: "저장 사이의 덧셈은 Python의 일반 실수 계산이다. GPU의 FP16 덧셈을 실행한 실험이 아니다." },
+  { label: "저장 호출 경로", summary: "pack → _PyFloat_Pack2", note: "형식 문자 e가 bp_halffloat에 연결되고, pack_halffloat가 값을 C double로 읽어 저장 함수에 넘긴다." },
+  { label: "두 바이트", summary: "큰 바이트부터 2개", note: "반올림은 이 함수 안에서 일어난다. 화면의 소수가 아니라 이 두 바이트를 직접 대조했다." },
+  { label: "다시 읽어 다음 덧셈으로", summary: "q₁₆ = pack 뒤 unpack", note: "읽은 값이 다음 덧셈의 출발점이다. 변환을 덧셈마다 부르므로 저장 시점이 코드에 드러난다." },
 ] as const;
 
 export default function RoundTripChainViz() {
   return (
     <SceneShell
       eyebrow="실행 예제의 왕복"
-      title="덧셈과 저장을 따로 불러야 두 번의 반올림이 됩니다"
-      description="위에서 아래로 한 번의 왕복입니다."
-      note="CPython 3.9.6에서 실행한 저장 변환의 결과입니다."
+      title="덧셈과 저장을 따로 불러야 두 번의 반올림이 된다"
+      description="위에서 아래로 가는 왕복 한 번이다."
+      note="CPython 3.9.6에서 실행한 저장 변환의 결과다."
       ariaLabel="덧셈 뒤 두 바이트로 저장하고 다시 읽는 호출 경로"
       scenes={SCENES}
       render={(active) => (

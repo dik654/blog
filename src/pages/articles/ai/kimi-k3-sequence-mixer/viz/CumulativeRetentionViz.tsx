@@ -19,10 +19,10 @@ const x = (step: number) => X0 + (step / 100) * (X1 - X0);
 const y = (value: number) => Y_TOP + (-Math.log10(value) / DECADES) * (Y_BOTTOM - Y_TOP);
 
 const SCENES = [
-  { label: "한 step", step: 1, summary: "α = e^g ∈ [e⁻⁵, 1]", note: "글의 예처럼 gmin=−5면 한 step 잔존율 α는 e⁻⁵≈0.0067보다 작아질 수 없습니다. α=0.9는 이 범위 안에 있습니다." },
-  { label: "10 step", step: 10, summary: "0.9¹⁰ ≈ 0.35", note: "매 step 90%를 남겨도 10번 곱하면 35% 정도만 남습니다." },
-  { label: "48 step", step: 48, summary: "0.9⁴⁸ ≈ 0.0064 < e⁻⁵", note: "47번째까지는 0.0071로 하한 위에 있다가 48번째에 0.0064로 한 step 하한 e⁻⁵≈0.0067 아래로 내려갑니다. 어느 한 step도 하한을 어기지 않았습니다." },
-  { label: "100 step", step: 100, summary: "0.9¹⁰⁰ ≈ 0.000027", note: "하한은 한 step의 수치 범위를 정할 뿐, 반복 곱의 장기 소실은 여전히 가능합니다. 어떤 fact가 오래 남을지도 보장하지 않습니다." },
+  { label: "한 step", step: 1, summary: "α = e^g ∈ [e⁻⁵, 1]", note: "글의 예처럼 gmin=−5면 한 step 잔존율 α는 e⁻⁵≈0.0067 아래로 내려갈 수 없는데, α=0.9는 그 범위 안에 있다." },
+  { label: "10 step", step: 10, summary: "0.9¹⁰ ≈ 0.35", note: "매 step 90%를 남겨도 10번 곱하면 35% 남짓이다." },
+  { label: "48 step", step: 48, summary: "0.9⁴⁸ ≈ 0.0064 < e⁻⁵", note: "47번째까지는 0.0071로 하한 위에 있다가, 48번째에 0.0064가 되어 한 step 하한 e⁻⁵≈0.0067 아래로 내려간다. 그래도 어느 한 step도 하한을 어기지 않았다." },
+  { label: "100 step", step: 100, summary: "0.9¹⁰⁰ ≈ 0.000027", note: "하한이 정하는 것은 한 step의 수치 범위뿐이라 반복 곱의 장기 소실은 여전히 가능하고, 어떤 fact가 오래 남을지도 보장하지 않는다." },
 ] as const;
 
 const TICKS = ["10⁰", "10⁻¹", "10⁻²", "10⁻³", "10⁻⁴", "10⁻⁵"] as const;
@@ -38,8 +38,8 @@ export default function CumulativeRetentionViz() {
   return (
     <SceneShell
       eyebrow="α=0.9 · gmin=−5"
-      title="한 step은 하한 위에 있어도 곱이 쌓이면 하한 아래로 내려갑니다"
-      description="파란 선은 α=0.9를 T번 곱한 누적 잔존율 R_T, 점선은 한 step 잔존율의 하한 e⁻⁵입니다. 세로축은 한 칸이 10배인 로그 눈금입니다. α를 매 step 같은 값으로 둔 글의 예이며, 실제 α는 channel별 값이고 추가 write와 normalization은 빼고 retention만 곱했습니다."
+      title="한 step은 하한 위에 있어도 곱이 쌓이면 하한 아래로 내려간다"
+      description="파란 선은 α=0.9를 T번 곱한 누적 잔존율 R_T이고 점선은 한 step 잔존율의 하한 e⁻⁵이며, 세로축은 한 칸이 10배인 로그 눈금이다. α를 매 step 같은 값으로 둔 글의 예라서 실제의 channel별 값과 다르고, 추가 write와 normalization은 빼고 retention만 곱했다."
       ariaLabel="0.9를 반복해 곱한 누적 잔존율이 한 step 하한 e의 마이너스 5승 아래로 내려가는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -19,17 +19,17 @@ const SCENES = [
   {
     label: "GPU 8장",
     summary: `8 × ${PER_DEVICE} × 2 = ${GLOBAL}`,
-    note: `GPU마다 한 번에 ${PER_DEVICE}개(per-device batch)를 처리하고, gradient를 2번 모은 뒤(gradient accumulation) update합니다. Update 한 번에 들어가는 sample(global batch)은 ${GLOBAL}개입니다. 숫자는 가정입니다.`,
+    note: `GPU마다 한 번에 ${PER_DEVICE}개(per-device batch)를 처리하고, gradient를 2번 모은 뒤(gradient accumulation) update한다. Update 한 번에 들어가는 sample(global batch)은 ${GLOBAL}개다. 숫자는 가정이다.`,
   },
   {
     label: "GPU 4장으로 바꾸면",
     summary: `4 × ${PER_DEVICE} × 4 = ${GLOBAL}`,
-    note: `GPU가 절반이면 accumulation을 2에서 4로 늘려 global batch ${GLOBAL}을 유지합니다. YAML 숫자를 그대로 복사하면 global batch가 32로 바뀝니다.`,
+    note: `GPU가 절반이면 accumulation을 2에서 4로 늘려 global batch ${GLOBAL}을 유지한다. YAML 숫자를 그대로 복사하면 global batch가 32로 바뀐다.`,
   },
   {
     label: "Sample 수가 같아도",
     summary: `${TOKENS[0].toLocaleString("en-US")} vs ${TOKENS[1].toLocaleString("en-US")} token`,
-    note: `Global batch가 ${GLOBAL}으로 같아도 trace가 평균 2,000 token이면 update당 ${TOKENS[0].toLocaleString("en-US")} token, 8,000 token이면 ${TOKENS[1].toLocaleString("en-US")} token입니다(가정). 그래서 truncation·packing 뒤 실제 supervised token 수를 따로 기록합니다.`,
+    note: `Global batch가 ${GLOBAL}으로 같아도 trace가 평균 2,000 token이면 update당 ${TOKENS[0].toLocaleString("en-US")} token, 8,000 token이면 ${TOKENS[1].toLocaleString("en-US")} token이다(가정). 그래서 truncation·packing 뒤의 실제 supervised token 수를 따로 기록한다.`,
   },
 ] as const;
 
@@ -65,8 +65,8 @@ export default function GlobalBatchViz() {
   return (
     <SceneShell
       eyebrow="Global batch와 token budget"
-      title="GPU 수를 바꾸면 accumulation으로 global batch를 맞춥니다"
-      description="Global batch = GPU 수 × per-device batch × gradient accumulation입니다. 막대 하나가 sample 하나이고, 모든 숫자는 계산을 보이기 위한 가정입니다."
+      title="GPU 수를 바꾸면 accumulation으로 global batch를 맞춘다"
+      description="Global batch = GPU 수 × per-device batch × gradient accumulation이다. 막대 하나가 sample 하나이고, 숫자는 모두 계산을 보이려고 둔 가정이다."
       ariaLabel="GPU 수가 바뀔 때 gradient accumulation으로 global batch를 유지하고, 같은 sample 수에서 token budget이 달라지는 예"
       scenes={SCENES}
       render={(active) => (

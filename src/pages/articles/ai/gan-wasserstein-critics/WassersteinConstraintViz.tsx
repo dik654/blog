@@ -9,10 +9,10 @@ const SCENES = [
   "가중치 제약",
 ] as const;
 const NOTES = [
-  "실제 질량과 생성 질량이 데이터 공간의 서로 다른 위치에 놓여 있습니다.",
-  "경사가 제한된 판별 함수의 평균 점수 차이로 두 분포의 거리를 읽습니다.",
-  "실제·생성 표본 사이에서 뽑은 점의 입력 기울기 크기를 1에 가깝게 만듭니다.",
-  "가중치 행렬을 최대 특잇값으로 나눠 각 층의 최대 확대율을 제한합니다.",
+  "실제 질량과 생성 질량이 데이터 공간의 서로 다른 위치에 놓여 있다.",
+  "경사가 제한된 판별 함수의 평균 점수 차이로 두 분포의 거리를 읽는다.",
+  "실제·생성 표본 사이에서 뽑은 점의 입력 기울기 크기를 1에 가깝게 만든다.",
+  "가중치 행렬을 최대 특잇값으로 나눠 각 층의 최대 확대율을 제한한다.",
 ] as const;
 export default function WassersteinConstraintViz() {
   const scenes = useAnimatedScenes(SCENES.length);
@@ -20,9 +20,9 @@ export default function WassersteinConstraintViz() {
   return (
     <VizFrame
       eyebrow="판별 함수 제약"
-      title="거리 2의 질량을 재려면 판별 함수의 경사를 먼저 제한합니다"
-      description="제약 없는 점수는 임의로 키울 수 있습니다. 1-Lipschitz 경계, 표본 기울기, 가중치 재조정이 서로 어디에 작용하는지 비교합니다."
-      note="기울기 패널티와 스펙트럴 정규화는 같은 안정화가 아니라 입력과 가중치라는 다른 경계에 작용합니다."
+      title="거리 2의 질량을 재려면 판별 함수의 경사를 먼저 제한한다"
+      description="제약 없는 점수는 임의로 키울 수 있다. 1-Lipschitz 경계, 표본 기울기, 가중치 재조정이 서로 어디에 작용하는지 비교한다."
+      note="기울기 패널티와 스펙트럴 정규화는 같은 안정화가 아니라 입력과 가중치라는 다른 경계에 작용한다."
     >
       <div
         id={scenes.playbackId}
@@ -55,7 +55,7 @@ export default function WassersteinConstraintViz() {
           >
             <p className="font-bold">판별 점수 차이 = 이동 거리 2</p>
             <p className="mt-2 text-xs text-muted-foreground">
-              제약 없이는 점수를 임의로 키울 수 있습니다.
+              제약 없이는 점수를 임의로 키울 수 있다.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

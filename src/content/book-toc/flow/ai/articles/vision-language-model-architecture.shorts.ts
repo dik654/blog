@@ -11,7 +11,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * Flamingo의 Perceiver Resampler 64개, BLIP-2의 Q-Former query 32개(모두 공개 설정 예).
  * 질문은 장 계약의 "이미지는 어떻게 LLM이 읽는 입력이 되나?"이다.
  */
-const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "비전"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["1권 이론", "필요할 때 읽는 주제", "비전"], origin: { x: 66, y: 247 } } as const;
 type Slot = "bundle" | "p" | "q" | "r";
 const POS: Record<Slot, readonly [number, number]> = { bundle: [C[0], R[0]], p: [C[1], R[0]], q: [C[1], R[1]], r: [C[0], R[1]] };
 const N = (slot: Slot, label: string, role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: slot, label, role, x: POS[slot][0], y: POS[slot][1], tone });

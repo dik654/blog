@@ -33,18 +33,18 @@ const GROUP: Record<string, number> = { dkv: 0, c: 0, kr: 1, krr: 1, k: 1, dq: 2
 const widthOf = (node: Node) => (node.id === "rq" ? 66 : node.id === "c" ? 76 : node.id === "k" ? 66 : node.id === "h" ? 34 : node.id === "krr" ? 44 : 48);
 
 const SCENES = [
-  { label: "내용 경로", summary: "h_t → c_t^KV 512", note: "앞 절의 down-projection입니다. 회전이 지나가지 않아 뒤 절의 W^UK 접기가 가능합니다. 이 latent는 캐시에 남습니다." },
-  { label: "위치 key 경로", summary: "h_t → k_t^R 64", note: "W^KR은 latent를 거치지 않고 h_t에서 곧장 작은 벡터를 만듭니다. RoPE 회전은 여기에만 걸립니다. 모든 head가 이 벡터 하나를 함께 쓰며 캐시에 남습니다." },
-  { label: "query 경로", summary: "c_t^Q → q_t^C, q_t^R", note: "query는 자기 latent c_t^Q에서 head별 content query와 위치 query로 갈라집니다. 위치 query의 차원은 64입니다. 매 decode step 새로 계산하므로 캐시되지 않습니다." },
-  { label: "캐시 합계", summary: "512 + 64 = 576", note: "토큰당 캐시에 쌓이는 것은 두 칸뿐이라 합이 576입니다. 위치 key를 head마다 따로 뒀다면 64×128=8192개가 되었을 텐데, 공유 덕분에 64개만 늘어납니다." },
+  { label: "내용 경로", summary: "h_t → c_t^KV 512", note: "앞 절의 down-projection이다. 회전이 지나가지 않아 뒤 절의 W^UK 접기가 가능하다. 이 latent는 캐시에 남는다." },
+  { label: "위치 key 경로", summary: "h_t → k_t^R 64", note: "W^KR은 latent를 거치지 않고 h_t에서 곧장 작은 벡터를 만든다. RoPE 회전은 여기에만 걸린다. 모든 head가 이 벡터 하나를 함께 쓰며 캐시에 남는다." },
+  { label: "query 경로", summary: "c_t^Q → q_t^C, q_t^R", note: "query는 자기 latent c_t^Q에서 head별 content query와 위치 query로 갈라진다. 위치 query의 차원은 64다. 매 decode step 새로 계산하므로 캐시되지 않는다." },
+  { label: "캐시 합계", summary: "512 + 64 = 576", note: "토큰당 캐시에 쌓이는 것은 두 칸뿐이라 합이 576이다. 위치 key를 head마다 따로 뒀다면 64×128=8192개가 되었을 텐데, 공유 덕분에 64개만 늘어난다." },
 ] as const;
 
 export default function PositionPathViz() {
   return (
     <SceneShell
       eyebrow="세 갈래 경로"
-      title="회전은 위치 전용 작은 벡터에만 걸리고 캐시에는 두 칸만 쌓입니다"
-      description="왼쪽 h_t에서 세 갈래로 나뉩니다. W로 시작하는 칸은 학습된 행렬, 숫자는 DeepSeek-V2(236B)의 차원입니다. 파란 칸이 캐시에 남고 주황 글자에서 회전이 일어납니다."
+      title="회전은 위치 전용 작은 벡터에만 걸리고 캐시에는 두 칸만 쌓인다"
+      description="왼쪽 h_t에서 세 갈래로 나뉜다. W로 시작하는 칸은 학습된 행렬, 숫자는 DeepSeek-V2(236B)의 차원이다. 파란 칸이 캐시에 남고 주황 글자에서 회전이 일어난다."
       ariaLabel="내용 latent, 위치 key, query 경로와 캐시되는 칸"
       scenes={SCENES}
       render={(active) => {

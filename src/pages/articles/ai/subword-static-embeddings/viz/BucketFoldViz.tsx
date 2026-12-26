@@ -18,10 +18,10 @@ const RUN_ONLY: readonly Piece[] = [
 const WITH_RUNS: readonly Piece[] = [...RUN_ONLY, { text: "uns", old: 3 }, { text: "ns>", old: 0 }];
 
 const SCENES = [
-  { label: "여덟 줄일 때", summary: "run: 2번, 2번, 4번", note: "윗줄이 0~3번, 아랫줄이 4~7번입니다. 단어 전용 줄 (8, 0)은 이 표 밖에 그대로 있습니다.", pieces: RUN_ONLY, fold: false, equation: "합 (16, 3) ÷ 4 = (4, 0.75)" },
-  { label: "넷으로 접기", summary: "4번 → 0번", note: "주소가 나머지이므로 4~7번은 0~3번으로 접힙니다. 행을 지우는 데서 끝나지 않고 un>의 주소가 4에서 0으로 바뀝니다.", pieces: RUN_ONLY, fold: true, equation: "조각 행 숫자만 64바이트 → 32바이트" },
-  { label: "run을 다시 계산", summary: "(3, 0.75)", note: "새 표도 b번의 값을 (b, 1)로 정하면 8+2+2+0=12, 0+1+1+1=3입니다. 원래 (4, 0.75)와 다릅니다.", pieces: RUN_ONLY, fold: true, equation: "합 (12, 3) ÷ 4 = (3, 0.75)" },
-  { label: "겹침은 줄지 않음", summary: "<ru·run 그대로, un>·ns> 새로", note: "2번에서 충돌한 <ru와 run은 계속 함께 있고, runs의 ns>(0번)와 run의 un>(4번→0번)이 새로 같은 줄을 씁니다.", pieces: WITH_RUNS, fold: true, equation: "0번 줄: un> + ns> (새 겹침)" },
+  { label: "여덟 줄일 때", summary: "run: 2번, 2번, 4번", note: "윗줄이 0~3번, 아랫줄이 4~7번이다. 단어 전용 줄 (8, 0)은 이 표 밖에 그대로 있다.", pieces: RUN_ONLY, fold: false, equation: "합 (16, 3) ÷ 4 = (4, 0.75)" },
+  { label: "넷으로 접기", summary: "4번 → 0번", note: "주소가 나머지이므로 4~7번은 0~3번으로 접힌다. 행을 지우는 데서 끝나지 않고 un>의 주소가 4에서 0으로 바뀐다.", pieces: RUN_ONLY, fold: true, equation: "조각 행 숫자만 64바이트 → 32바이트" },
+  { label: "run을 다시 계산", summary: "(3, 0.75)", note: "새 표도 b번 값을 (b, 1)로 정하면 8+2+2+0=12, 0+1+1+1=3이다. 원래의 (4, 0.75)와 다르다.", pieces: RUN_ONLY, fold: true, equation: "합 (12, 3) ÷ 4 = (3, 0.75)" },
+  { label: "겹침은 줄지 않음", summary: "<ru·run 그대로, un>·ns> 새로", note: "2번에서 충돌한 <ru와 run은 계속 함께 있고, runs의 ns>(0번)와 run의 un>(4번→0번)이 새로 같은 줄을 쓴다.", pieces: WITH_RUNS, fold: true, equation: "0번 줄: un> + ns> (새 겹침)" },
 ] as const;
 
 function Slot({ title, names, tone }: { title: string; names: readonly string[]; tone: "plain" | "moved" | "off" }) {
@@ -39,8 +39,8 @@ export default function BucketFoldViz() {
   return (
     <SceneShell
       eyebrow="bucket을 8에서 4로"
-      title="줄 수를 접으면 같은 문자열이 다른 줄을 읽습니다"
-      description="칸 안은 그 줄을 가리키는 조각입니다. 줄 값 (b, 1)은 글의 가정입니다."
+      title="줄 수를 접으면 같은 문자열이 다른 줄을 읽는다"
+      description="칸 안은 그 줄을 가리키는 조각이다. 줄 값 (b, 1)은 글의 가정이다."
       ariaLabel="bucket 수를 여덟에서 넷으로 줄일 때 조각 주소와 run의 평균이 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

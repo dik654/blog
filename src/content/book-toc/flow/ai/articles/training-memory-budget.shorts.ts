@@ -2,7 +2,7 @@
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 import { learningDiagrams } from "../learning-diagrams.ts";
 
-const { trace, compare, combine } = learningDiagrams({ path: ["1권", "8장", "학습 메모리"], origin: { x: 66, y: 173 } });
+const { trace, compare, combine } = learningDiagrams({ path: ["1권", "8장", "학습 메모리"], origin: { x: 66, y: 247 } });
 const state = ["모델 상태", "16,000B"] as const;
 const output = ["한 층의 출력", "128B"] as const;
 const history = ["원본과 두 평균", "12,000B"] as const;

@@ -8,24 +8,24 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "한 request가 여러 event를 받습니다",
+    label: "한 request에 여러 event",
     summary: "POST → SSE event들",
-    note: "Request-scoped SSE는 POST 한 건에 딸린 stream입니다. 그 request의 response event 여러 개가 이 stream으로 도착합니다.",
+    note: "Request-scoped SSE는 POST 한 건에 딸린 stream이라서, 그 request의 response event 여러 개가 이 stream으로 도착한다.",
   },
   {
-    label: "그사이 외부 system에 effect가 생깁니다",
+    label: "그사이 생기는 외부 effect",
     summary: "effect 생성",
-    note: "Server 작업이 진행되면서 외부 system에 effect가 생깁니다. 이 effect는 stream과 다른 줄에 놓입니다.",
+    note: "Server 작업이 진행되면서 외부 system에 effect가 생긴다. 이 effect는 stream과 다른 줄에 놓인다.",
   },
   {
-    label: "Stream을 닫아 cancel 의사를 알립니다",
+    label: "Stream을 닫아 cancel 알림",
     summary: "effect는 남음",
-    note: "Client가 stream을 닫으면 cancellation 의사를 알릴 수 있습니다. 그러나 이미 외부 system에 생긴 effect까지 되돌리지는 않습니다. Effect rollback은 별도 contract입니다.",
+    note: "Client는 stream을 닫아 cancellation 의사를 알릴 수 있다. 그러나 이미 외부 system에 생긴 effect까지 되돌리지는 않으며, effect rollback은 별도 contract다.",
   },
   {
-    label: "Subscription은 따로 이어집니다",
+    label: "따로 이어지는 subscription",
     summary: "별도 장기 channel",
-    note: "Resource update를 계속 받는 subscription은 request response와 같은 수명으로 묶지 않습니다. 위 stream이 닫혀도 이 channel의 수명은 따로 관리됩니다.",
+    note: "Resource update를 계속 받는 subscription은 request response와 같은 수명으로 묶지 않는다. 위 stream이 닫혀도 이 channel의 수명은 따로 관리된다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function LifetimeLanesViz() {
   return (
     <SceneShell
       eyebrow="세 가지 수명"
-      title="Stream을 닫아도 effect와 subscription은 그 줄에 남습니다"
-      description="가로줄 하나가 수명 하나입니다. 가로축은 사건의 순서만 보이며, 간격과 subscription의 시작·끝 위치는 설명용 가정입니다."
+      title="Stream을 닫아도 effect와 subscription은 그 줄에 남는다"
+      description="가로줄 하나가 수명 하나다. 가로축은 사건의 순서만 보이며, 간격과 subscription의 시작·끝 위치는 설명용 가정이다."
       ariaLabel="request-scoped SSE, 외부 effect, subscription의 수명을 세 줄의 시간 순서로 비교"
       scenes={SCENES}
       render={(active) => {

@@ -9,16 +9,16 @@ const REACH = Math.sqrt(1 + Math.sqrt(3));
 const MARK = "#2563eb";
 
 const SCENES = [
-  { label: "위치는 둘", summary: "argmin q = {−1, 1}", note: "가로축에서 읽으면 점수를 가장 낮추는 위치가 두 군데입니다. 그래서 argmin 은 값 하나가 아니라 집합입니다." },
-  { label: "점수는 하나", summary: "min q = 0", note: "세로축에서 읽으면 두 위치의 점수는 똑같이 0 입니다. 최소점의 집합과 점수 하나를 구별하는 이유가 여기 있습니다." },
+  { label: "위치는 둘", summary: "argmin q = {−1, 1}", note: "가로축에서 읽으면 점수를 가장 낮추는 위치가 두 군데다. 그래서 argmin 은 값 하나가 아니라 집합이다." },
+  { label: "점수는 하나", summary: "min q = 0", note: "세로축에서 읽으면 두 위치의 점수는 똑같이 0 이다. 최소점의 집합과 점수 하나를 구별하는 까닭이 여기 있다." },
 ] as const;
 
 export default function TwoMinimizersViz() {
   return (
     <SceneShell
       eyebrow="최소점이 여럿일 때"
-      title="가장 낮은 위치는 둘인데 가장 낮은 점수는 하나입니다"
-      description="곡선은 앞의 f 와 다른 함수 q(x)=(x²−1)² 입니다(가정). 가로축은 위치, 세로축은 점수입니다."
+      title="가장 낮은 위치는 둘인데 가장 낮은 점수는 하나다"
+      description="곡선은 앞의 f 와 다른 함수 q(x)=(x²−1)² 이다(가정). 가로축은 위치, 세로축은 점수다."
       ariaLabel="q 함수의 두 최소점과 하나의 최솟값"
       scenes={SCENES}
       render={(active) => (

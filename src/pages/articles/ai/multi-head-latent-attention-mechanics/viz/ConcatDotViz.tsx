@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 띠의 폭은 차원 128과 64에 비례한다. 숫자 예시는 칸을 세 개로 줄인 가정이다: 1·4+2·5+3·6=32, 14+18=32.
  */
 const SCENES = [
-  { label: "이어 붙인 벡터", summary: "128 + 64 = 192칸", note: "query와 key는 각각 content 부분과 위치 부분을 이어 붙인 벡터입니다. 같은 순서로 붙였으니 앞쪽끼리, 뒤쪽끼리 칸이 맞습니다." },
-  { label: "통째로 내적", summary: "4 + 10 + 18 = 32", note: "칸을 세 개로 줄인 예입니다(가정). 내적은 같은 칸끼리 곱해 모두 더하는 계산이라 어느 칸이 어느 부분인지 따지지 않아도 답이 나옵니다." },
-  { label: "부분끼리 따로 내적", summary: "14 + 18 = 32", note: "앞 두 칸의 내적 14와 뒤 한 칸의 내적 18을 더해도 32입니다. 덧셈을 묶는 위치만 바꾼 것이므로 어떤 값을 넣어도 항상 같습니다." },
-  { label: "score의 두 항", summary: "q^C·k^C + q^R·k^R", note: "그래서 attention 점수는 content 내적과 위치 내적의 합으로 저절로 갈라집니다. 두 항은 서로 다른 weight와 차원에서 독립적으로 계산되고 마지막에 더해질 뿐입니다." },
+  { label: "이어 붙인 벡터", summary: "128 + 64 = 192칸", note: "query와 key는 각각 content 부분과 위치 부분을 이어 붙인 벡터다. 같은 순서로 붙였으니 앞쪽끼리, 뒤쪽끼리 칸이 맞는다." },
+  { label: "통째로 내적", summary: "4 + 10 + 18 = 32", note: "칸을 세 개로 줄인 예다(가정). 내적은 같은 칸끼리 곱해 모두 더하는 계산이라 어느 칸이 어느 부분인지 따지지 않아도 답이 나온다." },
+  { label: "부분끼리 따로 내적", summary: "14 + 18 = 32", note: "앞 두 칸의 내적 14와 뒤 한 칸의 내적 18을 더해도 32다. 덧셈을 묶는 위치만 바꾼 것이므로 어떤 값을 넣어도 항상 같다." },
+  { label: "score의 두 항", summary: "q^C·k^C + q^R·k^R", note: "그래서 attention 점수는 content 내적과 위치 내적의 합으로 저절로 갈라진다. 두 항은 서로 다른 weight와 차원에서 독립적으로 계산되고 마지막에 더해질 뿐이다." },
 ] as const;
 
 const SCALE = 1.4;
@@ -36,8 +36,8 @@ export default function ConcatDotViz() {
   return (
     <SceneShell
       eyebrow="이어 붙인 내적"
-      title="이어 붙인 벡터의 내적은 부분끼리의 내적을 더한 값과 같습니다"
-      description="파란 부분은 위치와 무관한 content, 주황 부분은 회전이 걸린 위치 전용입니다. 위 띠의 폭은 차원 128과 64에 비례합니다."
+      title="이어 붙인 벡터의 내적은 부분끼리의 내적을 더한 값과 같다"
+      description="파란 부분은 위치와 무관한 content, 주황 부분은 회전이 걸린 위치 전용이다. 위 띠의 폭은 차원 128과 64에 비례한다."
       ariaLabel="이어 붙인 query와 key의 내적이 두 항의 합으로 갈라지는 계산"
       scenes={SCENES}
       render={(active) => {

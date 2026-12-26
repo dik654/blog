@@ -13,10 +13,10 @@ const PASS_SLOTS = [0, 1, 2, 3];
 const TRAINING = 300;
 
 const SCENES = [
-  { label: "원본 비중", summary: "토큰 수로 약 82% · 1% 미만", note: "먼저 전체 원본 토큰 중 몇 퍼센트인지입니다. Wikipedia는 글에 정확한 값이 없어 막대 없이 범위만 적었습니다." },
-  { label: "Mixture weight", summary: "60% · 3%", note: "학습에 넣을 비율은 원본 비중과 다릅니다. Common Crawl은 줄고 Wikipedia는 올랐습니다. 두 값을 바꿔 읽으면 안 됩니다." },
-  { label: "300B token 배분", summary: "180B · 9B", note: `학습 token ${TRAINING}B에 weight를 곱하면 각각이 받는 양입니다. 300B × 60% = 180B, 300B × 3% = 9B입니다.` },
-  { label: "몇 번 돌았나", summary: "0.44 epoch · 3.4 epoch", note: "epoch은 source 전체를 한 번 보는 단위입니다. Common Crawl은 다 못 보고 Wikipedia는 같은 문서를 여러 번 봅니다. 역산한 원본은 약 409B와 2.6B입니다." },
+  { label: "원본 비중", summary: "토큰 수로 약 82% · 1% 미만", note: "먼저 볼 것은 전체 원본 토큰에서 차지하는 비율이다. Wikipedia는 글에 정확한 값이 없어 막대 없이 범위만 적었다." },
+  { label: "Mixture weight", summary: "60% · 3%", note: "학습에 넣는 비율은 원본 비중과 다르다. Common Crawl은 줄고 Wikipedia는 올랐으니 두 값을 바꿔 읽으면 안 된다." },
+  { label: "300B token 배분", summary: "180B · 9B", note: `학습 token ${TRAINING}B에 weight를 곱한 것이 각 source의 몫이다. 300B × 60% = 180B, 300B × 3% = 9B.` },
+  { label: "몇 번 돌았나", summary: "0.44 epoch · 3.4 epoch", note: "epoch은 source 전체를 한 번 보는 단위다. Common Crawl은 다 못 보고 Wikipedia는 같은 문서를 여러 번 본다. 역산한 원본은 약 409B와 2.6B다." },
 ] as const;
 
 function Bar({ label, value, text, color, on }: { label: string; value: number | null; text: string; color: string; on: boolean }) {
@@ -35,8 +35,8 @@ export default function MixtureEpochViz() {
   return (
     <SceneShell
       eyebrow="비중과 반복 횟수"
-      title="원본에서 큰 쪽은 덜 돌고 작은 쪽은 여러 번 돕니다"
-      description="GPT-3 데이터 중 글이 epoch까지 준 두 source입니다. 막대는 전체가 100%, epoch 칸은 하나가 1 epoch입니다."
+      title="큰 source는 덜 돌고 작은 source는 여러 번"
+      description="GPT-3 데이터 중 글에서 epoch까지 밝힌 두 source다. 막대는 전체가 100%, epoch 칸 하나가 1 epoch이다."
       ariaLabel="Common Crawl과 Wikipedia의 원본 비중, mixture weight, 학습 token, epoch 비교"
       scenes={SCENES}
       render={(active) => (

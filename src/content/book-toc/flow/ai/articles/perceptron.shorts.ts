@@ -12,7 +12,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * XOR의 네 부등식, 은닉 NAND·OR과 출력 AND.
  * 질문 하나: 여러 입력을 어떻게 점수 하나로 줄여 가르나?
  */
-const ZOOM = { path: ["1권 이론", "신경망과 역전파", "퍼셉트론"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["1권 이론", "신경망과 역전파", "퍼셉트론"], origin: { x: 66, y: 80 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Spec = readonly [label: string, role: string, tone?: ShortNode["tone"]];

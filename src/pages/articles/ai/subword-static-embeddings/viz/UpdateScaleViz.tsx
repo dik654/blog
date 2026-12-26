@@ -11,18 +11,18 @@ const ROWS = [0, 5, 7];
 const MAX_UNITS = 2;
 
 const SCENES = [
-  { label: "읽기는 평균", summary: "(4, 0.75)", note: "입력 행 네 항을 평균해 숨은 값을 만듭니다. 여기까지는 두 경로가 같습니다. 그 값으로 손실을 계산하면 고칠 양 g(state.grad)가 준비됩니다.", scale: null, unit: "" },
-  { label: "비지도: 나누지 않음", summary: "출현마다 g, 행 5는 2g", note: "이번 비지도 모드에서는 normalizeGradient_가 거짓입니다. 목록을 돌며 g를 그대로 더하므로 두 번 등장한 행 5는 2g만큼 바뀝니다.", scale: 1, unit: "g" },
-  { label: "지도: 목록 길이로 나눔", summary: "출현마다 g/4, 행 5는 2g/4", note: "지도 학습 모드에서는 먼저 g를 4로 나눕니다. 2/4는 8절 평균 미분 계수와 같은 비율입니다. 막대는 같은 g를 넣었다고 가정해 배율만 비교한 것으로, 지도 학습을 실행해 얻은 값은 아닙니다.", scale: 0.25, unit: "g" },
-  { label: "한 단계 기록값", summary: "행 5 변화 ≈ 2g", note: "softmax 손실·학습률 0.1의 별도 한 단계에서 기록한 값입니다. 2 × g와의 차이는 마지막 자리의 float32 반올림입니다. 말뭉치 전체 학습을 재현한 것은 아닙니다.", scale: null, unit: "" },
+  { label: "읽기는 평균", summary: "(4, 0.75)", note: "입력 행 네 항을 평균해 숨은 값을 만든다. 여기까지는 두 경로가 같다. 그 값으로 손실을 계산하면 고칠 양 g(state.grad)가 준비된다.", scale: null, unit: "" },
+  { label: "비지도: 나누지 않음", summary: "출현마다 g, 행 5는 2g", note: "이번 비지도 모드에서는 normalizeGradient_가 거짓이다. 목록을 돌며 g를 그대로 더하므로 두 번 나온 행 5는 2g만큼 바뀐다.", scale: 1, unit: "g" },
+  { label: "지도: 목록 길이로 나눔", summary: "출현마다 g/4, 행 5는 2g/4", note: "지도 학습 모드에서는 먼저 g를 4로 나눈다. 2/4는 8절의 평균 미분 계수와 같은 비율이다. 막대는 같은 g를 넣었다고 가정해 배율만 비교한 것이지, 지도 학습을 실행해 얻은 값은 아니다.", scale: 0.25, unit: "g" },
+  { label: "한 단계 기록값", summary: "행 5 변화 ≈ 2g", note: "softmax 손실·학습률 0.1의 별도 한 단계에서 기록한 값이다. 2 × g와의 차이는 마지막 자리의 float32 반올림이며, 말뭉치 전체 학습을 재현한 것은 아니다.", scale: null, unit: "" },
 ] as const;
 
 export default function UpdateScaleViz() {
   return (
     <SceneShell
       eyebrow="읽기와 고치기"
-      title="평균으로 읽어도 고칠 때는 평균으로 나누지 않을 수 있습니다"
-      description="위 칸은 run이 읽는 전체 행 번호 목록입니다. 아래 막대는 행마다 더해지는 수정량을 g 단위로 그렸습니다. g는 손실이 돌려준 수정량입니다."
+      title="평균으로 읽어도 고칠 때는 평균으로 나누지 않을 수 있다"
+      description="위 칸은 run이 읽는 전체 행 번호 목록이다. 아래 막대는 행마다 더해지는 수정량을 g 단위로 그렸다. g는 손실이 돌려준 수정량이다."
       ariaLabel="평균으로 읽은 뒤 비지도와 지도 경로에서 행별 수정량이 달라지는 비교"
       scenes={SCENES}
       render={(active) => {

@@ -4,11 +4,11 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["요청", "입력 검사", "응답 검사", "실행 검사", "영수증"] as const;
 const NOTES = [
-  "장애 보고서 91을 요약해 내부 #ops로 보내 달라는 요청입니다. 문장만 보면 허용 범위입니다.",
-  "입력 rail은 원문만 검사해 ALLOW를 냅니다. 아직 생기지 않은 응답과 도구 호출은 승인하지 않습니다.",
-  "모델 JSON은 schema를 통과해도 본문에 비밀값이 남습니다. 출력 rail이 값을 제거하고 MODIFY를 기록합니다.",
-  "도구 rail은 대상·권한·본문을 다시 봅니다. 외부 주소이거나 불확실하면 실행하지 않고 사람에게 넘깁니다.",
-  "검사된 본문만 전송하고 messageId=184를 남깁니다. 실제 효과는 이 영수증으로 확인합니다.",
+  "장애 보고서 91을 요약해 내부 #ops로 보내 달라는 요청이다. 문장만 보면 허용 범위다.",
+  "입력 rail은 원문만 검사해 ALLOW를 낸다. 아직 생기지 않은 응답과 도구 호출은 승인하지 않는다.",
+  "모델 JSON은 schema를 통과해도 본문에 비밀값이 남는다. 출력 rail이 값을 제거하고 MODIFY를 기록한다.",
+  "도구 rail은 대상·권한·본문을 다시 본다. 외부 주소이거나 불확실하면 실행하지 않고 사람에게 넘긴다.",
+  "검사된 본문만 전송하고 messageId=184를 남긴다. 실제 효과는 이 영수증으로 확인한다.",
 ] as const;
 
 function Defs() {
@@ -48,7 +48,7 @@ const DRAWINGS = [RequestScene, InputScene, OutputScene, ToolScene, ReceiptScene
 export default function LlmGuardrailsAndOutputValidationViz() {
   const scenes = useAnimatedScenes(SCENES.length, 6200);
   const Drawing = DRAWINGS[scenes.active];
-  return <VizFrame eyebrow="한 요청 · 세 검사 · 한 효과" title="입력 허용이 응답과 실행까지 승인하지는 않습니다" description="같은 장애 보고서 요청에서 새 상태가 생길 때마다 무엇을 다시 검사하는지 따라갑니다." note="메시지 번호와 비밀값은 메커니즘을 설명하기 위한 예시입니다. 특정 제품의 성능 측정값이 아닙니다.">
+  return <VizFrame eyebrow="한 요청 · 세 검사 · 한 효과" title="입력 허용이 응답과 실행까지 승인하지는 않는다" description="같은 장애 보고서 요청에서 새 상태가 생길 때마다 무엇을 다시 검사하는지 따라간다." note="메시지 번호와 비밀값은 메커니즘을 설명하기 위한 예시다. 특정 제품의 성능 측정값이 아니다.">
     <div id={scenes.playbackId} data-viz-canvas data-viz-scene="guardrail-request-lifecycle-viz" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="요청과 응답과 도구 호출을 각 단계에서 검사하고 실제 영수증을 확인하는 과정" onKeyDown={scenes.onKeyDown} className="flex h-auto min-h-0 min-w-0 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(36rem,calc(100svh-10rem))] sm:min-h-[31rem] sm:overflow-y-auto">
       <div data-viz-live-only className="flex flex-none flex-col justify-center sm:min-h-0 sm:flex-1"><p className="text-[11px] font-black text-primary">장면 {String(scenes.active + 1).padStart(2, "0")}</p><h4 className="mt-2 break-keep text-lg font-bold">{SCENES[scenes.active]}</h4><div className="mt-3 border-y border-border py-3"><Drawing /></div><p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[scenes.active]}</p></div>
       <AnimatedSceneControls {...scenes} labels={SCENES} />

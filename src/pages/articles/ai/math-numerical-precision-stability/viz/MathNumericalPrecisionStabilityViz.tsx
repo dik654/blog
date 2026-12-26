@@ -15,10 +15,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "Mantissa bit가 많을수록(FP32=23) 유효숫자가 늘고, BF16(7bit)은 FP32와 표현 범위는 같지만 유효숫자는 더 적습니다.",
-  "Logit [1000,1001,1002]를 그대로 exp에 넣으면 FP32 표현 범위(약 e^88.7)를 넘어 inf·NaN이 됩니다.",
-  "최댓값 1002를 먼저 빼면 [-2,-1,0]이 되어 exp가 [0.135,0.368,1.0]으로 안전한 범위에 남고 결과는 수학적으로 동일합니다.",
-  "Shape (3,1)+(3,)은 예외 없이 (3,3)으로 broadcast되어, 의도한 원소별 합 3개 대신 조합 9개가 조용히 나옵니다.",
+  "Mantissa bit가 많을수록(FP32=23) 유효숫자가 늘고, BF16(7bit)은 FP32와 표현 범위는 같지만 유효숫자는 더 적다.",
+  "Logit [1000,1001,1002]를 그대로 exp에 넣으면 FP32 표현 범위(약 e^88.7)를 넘어 inf·NaN이 된다.",
+  "최댓값 1002를 먼저 빼면 [-2,-1,0]이 되어 exp가 [0.135,0.368,1.0]으로 안전한 범위에 남고 결과는 수학적으로 같다.",
+  "Shape (3,1)+(3,)은 예외 없이 (3,3)으로 broadcast되어, 의도한 원소별 합 3개 대신 조합 9개가 조용히 나온다.",
 ] as const;
 
 type Bar = { label: string; value: number; max: number };
@@ -52,8 +52,8 @@ export default function MathNumericalPrecisionStabilityViz() {
     <VizFrame
       eyebrow="Floating-point precision · numerical stability · tensor shape"
       title="유효숫자가 적을수록, 계산 순서가 나쁠수록, shape가 어긋날수록 결과가 조용히 틀어진다"
-      description="같은 막대 비교를 네 장면에 재사용해 precision → stability → shape 계약으로 이어지는 세 가지 조용한 실패를 보여 줍니다."
-      note="수치는 IEEE 754 정의와 표준 softmax 안정화 기법을 단순화한 예시이며, 실제 하드웨어 rounding 결과는 구현마다 미세하게 다를 수 있습니다."
+      description="같은 막대 비교를 네 장면에 다시 써서 precision → stability → shape 계약으로 이어지는 조용한 실패 세 가지를 보인다."
+      note="수치는 IEEE 754 정의와 표준 softmax 안정화 기법을 단순하게 만든 예시이며, 실제 하드웨어의 rounding 결과는 구현마다 조금씩 다를 수 있다."
     >
       <div
         id={scenes.playbackId}

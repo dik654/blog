@@ -27,17 +27,17 @@ const SCENES = [
   {
     label: "완전히 균등할 때",
     summary: "L = 0.0100",
-    note: "f_i=P_i=0.125면 곱의 합은 1/N=0.125이고, L_aux=0.01이 이 벌점의 최솟값입니다.",
+    note: "f_i=P_i=0.125면 곱의 합은 1/N=0.125이고, L_aux=0.01이 이 벌점의 최솟값이다.",
   },
   {
     label: "e0이 614 slot을 받을 때",
     summary: "L ≈ 0.0115",
-    note: "e1~e7이 남은 slot과 확률을 똑같이 나누면(가정) L_aux≈0.0115로 최솟값보다 약 15% 큽니다.",
+    note: "e1~e7이 남은 slot과 확률을 똑같이 나누면(가정) L_aux≈0.0115로 최솟값보다 약 15% 크다.",
   },
   {
     label: "벌점이 미는 방향",
     summary: "∂L/∂P_i = αN·f_i",
-    note: "P_i를 누르는 세기 α·N·f_i가 e0은 0.024로 나머지의 세 배입니다.",
+    note: "P_i를 누르는 세기 α·N·f_i가 e0은 0.024로 나머지의 세 배다.",
   },
 ] as const;
 
@@ -55,9 +55,9 @@ export default function LossProductViz() {
   return (
     <SceneShell
       eyebrow="Load balancing loss · worked example"
-      title="배정 비율 f와 평균 확률 P를 expert마다 곱해 더하면 쏠림이 숫자로 드러납니다"
-      description="기둥 하나가 expert 하나입니다. 짙은 막대는 slot 배정 비율 f_i(top-k로 센 몫), 옅은 막대는 전체 token에 대해 평균한 softmax 확률 P_i입니다. 벌점은 L_aux = α·N·Σ f_i·P_i이고, α는 벌점 강도입니다. N=8, k=2, T=1,024, α=0.01은 본문 예시 값입니다."
-      note="쏠림 장면에서 e1~e7이 남은 slot과 확률을 똑같이 나눈다는 부분은 그림을 위한 가정입니다. 본문은 e0의 f와 P만 정합니다."
+      title="배정 비율 f와 평균 확률 P를 expert마다 곱해 더하면 쏠림이 숫자로 드러난다"
+      description="기둥 하나가 expert 하나다. 짙은 막대는 slot 배정 비율 f_i(top-k로 센 몫), 옅은 막대는 전체 token에 대해 평균한 softmax 확률 P_i다. 벌점은 L_aux = α·N·Σ f_i·P_i이고, α는 벌점 강도다. N=8, k=2, T=1,024, α=0.01은 본문 예시 값이다."
+      note="쏠림 장면에서 e1~e7이 남은 slot과 확률을 똑같이 나눈다는 부분은 그림을 위한 가정이다. 본문은 e0의 f와 P만 정한다."
       ariaLabel="expert별 f와 P의 곱을 더해 load balancing loss를 계산하는 세 장면"
       scenes={SCENES}
       render={(active) => {
@@ -106,14 +106,14 @@ export default function LossProductViz() {
             </svg>
             <div className="mt-2 grid grid-cols-1 gap-0 rounded-md border border-border px-2 py-1 font-mono text-[11px] leading-5 sm:mt-3 sm:grid-cols-3 sm:gap-3 sm:border-0 sm:p-0 sm:text-xs">
               <p className="sm:rounded-md sm:border sm:border-border sm:px-2 sm:py-1">
-                e0: {active === 0 ? "0.125 × 0.125" : `${HOT_F.toFixed(3)} × ${HOT_P.toFixed(2)}`} = {active === 0 ? "0.0156" : (HOT_F * HOT_P).toFixed(3)}
-              </p>
+            e0: {active === 0 ? "0.125 × 0.125" : `${HOT_F.toFixed(3)} × ${HOT_P.toFixed(2)}`} = {active === 0 ? "0.0156" : (HOT_F * HOT_P).toFixed(3)}
+          </p>
               <p className="sm:rounded-md sm:border sm:border-border sm:px-2 sm:py-1">
-                e1~e7: 7 × {active === 0 ? "0.0156" : `(${REST_F.toFixed(3)} × ${REST_P.toFixed(3)})`} = {active === 0 ? "0.109" : (7 * REST_F * REST_P).toFixed(3)}
-              </p>
+            e1~e7: 7 × {active === 0 ? "0.0156" : `(${REST_F.toFixed(3)} × ${REST_P.toFixed(3)})`} = {active === 0 ? "0.109" : (7 * REST_F * REST_P).toFixed(3)}
+          </p>
               <p className="font-bold sm:rounded-md sm:border sm:border-primary/60 sm:px-2 sm:py-1">
-                L = 0.01 × 8 × {active === 0 ? "0.125 = 0.0100" : `${SUM_SKEW.toFixed(3)} ≈ ${LOSS_SKEW.toFixed(4)}`}
-              </p>
+            L = 0.01 × 8 × {active === 0 ? "0.125 = 0.0100" : `${SUM_SKEW.toFixed(3)} ≈ ${LOSS_SKEW.toFixed(4)}`}
+          </p>
             </div>
           </div>
         );

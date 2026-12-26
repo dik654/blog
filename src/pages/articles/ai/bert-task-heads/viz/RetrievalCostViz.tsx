@@ -17,28 +17,28 @@ const SCENES = [
     label: "Cross-encoder만 쓴다면 (가정)",
     summary: `query당 forward ${DOCS.toLocaleString("en-US")}번`,
     forwards: DOCS,
-    before: "미리 할 수 있는 일이 없습니다. Pair는 query가 와야 만들 수 있습니다.",
-    perQuery: `Query와 document를 한 input으로 묶어 ${DOCS.toLocaleString("en-US")}개 pair를 하나씩 forward합니다.`,
-    gain: "모든 token이 서로 상호작용한 pair score를 얻습니다.",
-    note: "본문은 cross-encoder를 상위 100개 reranking에 씁니다. 이 장면은 같은 방식을 100만 document 전체에 쓴다고 가정해, document마다 다시 forward하는 비용이 query마다 그대로 쌓인다는 점을 보입니다.",
+    before: "미리 할 수 있는 일이 없다. Pair는 query가 와야 만들 수 있다.",
+    perQuery: `Query와 document를 한 input으로 묶어 ${DOCS.toLocaleString("en-US")}개 pair를 하나씩 forward한다.`,
+    gain: "모든 token이 서로 상호작용한 pair score를 얻는다.",
+    note: "본문은 cross-encoder를 상위 100개 reranking에 쓴다. 이 장면은 같은 방식을 100만 document 전체에 쓴다고 가정해, document마다 다시 forward하는 비용이 query마다 그대로 쌓인다는 점을 보인다.",
   },
   {
     label: "Bi-encoder",
     summary: "query당 forward 1번 + vector 검색",
     forwards: 1,
-    before: `Document ${DOCS.toLocaleString("en-US")}개를 각각 vector로 만들어 index에 한 번 저장합니다.`,
-    perQuery: "Query만 forward해 vector 하나를 만들고, 저장된 vector와 similarity로 후보를 찾습니다.",
-    gain: "Query와 document의 token-level interaction은 retrieval 전에 볼 수 없습니다.",
-    note: "Document 쪽 forward는 query가 오기 전에 끝나고 재사용됩니다. 대신 두 문장을 함께 읽지 않으므로 pair interaction을 포기합니다. Vanilla BERT CLS가 추가 학습 없이 강한 retrieval vector라는 뜻은 아닙니다.",
+    before: `Document ${DOCS.toLocaleString("en-US")}개를 각각 vector로 만들어 index에 한 번 저장한다.`,
+    perQuery: "Query만 forward해 vector 하나를 만들고, 저장된 vector와 similarity로 후보를 찾는다.",
+    gain: "Query와 document의 token-level interaction은 retrieval 전에 볼 수 없다.",
+    note: "Document 쪽 forward는 query가 오기 전에 끝나고 재사용된다. 대신 두 문장을 함께 읽지 않으므로 pair interaction을 포기한다. Vanilla BERT CLS가 추가 학습 없이 강한 retrieval vector라는 뜻은 아니다.",
   },
   {
     label: "Two-stage retrieval",
     summary: `forward 1 + ${CANDIDATES} = ${1 + CANDIDATES}번`,
     forwards: 1 + CANDIDATES,
-    before: "Bi-encoder로 document vector index를 미리 만듭니다.",
-    perQuery: `ANN으로 상위 ${CANDIDATES}개 후보를 고르고, 그 ${CANDIDATES}개 pair만 cross-encoder로 forward해 rerank합니다.`,
-    gain: "Recall@100, NDCG@10, p95를 단계별로 따로 측정합니다.",
-    note: "ANN은 가장 비슷한 vector를 근사로 빠르게 찾는 검색입니다. Recall@100은 찾아야 할 문서가 1단계 100개 후보 안에 든 비율, NDCG@10은 최종 상위 10개에서 관련 문서가 위에 있을수록 높은 순위 점수, p95는 요청 지연의 95번째 백분위입니다.",
+    before: "Bi-encoder로 document vector index를 미리 만든다.",
+    perQuery: `ANN으로 상위 ${CANDIDATES}개 후보를 고르고, 그 ${CANDIDATES}개 pair만 cross-encoder로 forward해 rerank한다.`,
+    gain: "Recall@100, NDCG@10, p95를 단계별로 따로 측정한다.",
+    note: "ANN은 가장 비슷한 vector를 근사로 빠르게 찾는 검색이다. Recall@100은 찾아야 할 문서가 1단계 100개 후보 안에 든 비율, NDCG@10은 최종 상위 10개에서 관련 문서가 위에 있을수록 높아지는 순위 점수, p95는 요청 지연의 95번째 백분위다.",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ export default function RetrievalCostViz() {
     <SceneShell
       eyebrow="Query 하나에 드는 forward"
       title="100만 document에서 cross와 bi-encoder가 일을 나누는 방식"
-      description="본문의 100만 document와 상위 100개 후보를 씁니다. 아래 막대는 query 하나가 올 때마다 encoder를 몇 번 forward하는지를 로그 눈금으로 그립니다."
+      description="본문의 100만 document와 상위 100개 후보를 쓴다. 아래 막대는 query 하나가 올 때마다 encoder를 몇 번 forward하는지를 로그 눈금으로 그린다."
       ariaLabel="Cross-encoder, bi-encoder, two-stage retrieval의 query당 forward 수 비교"
       scenes={SCENES}
       render={(active) => {
@@ -108,7 +108,7 @@ export default function RetrievalCostViz() {
                   </span>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-muted-foreground">로그 눈금: 한 칸 오를 때마다 100배입니다.</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">로그 눈금: 한 칸 오를 때마다 100배다.</p>
             </div>
           </div>
         );
