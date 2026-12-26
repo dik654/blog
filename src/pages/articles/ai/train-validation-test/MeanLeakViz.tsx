@@ -20,19 +20,19 @@ const TEST_VALUE = GROUPS[2].mean;
 
 const SCENES = [
   {
-    label: "train 800명으로만 배웁니다",
+    label: "train 800명으로만 배운다",
     summary: `학습용 평균 = ${TRAIN_MEAN}`,
-    note: "평균을 빼는 규칙을 배우는(fit) 자료는 첫 800명뿐입니다. Validation과 test 칸은 이 계산에 들어가지 않습니다.",
+    note: "평균을 빼는 규칙을 배우는(fit) 자료는 첫 800명뿐이다. Validation과 test 칸은 이 계산에 들어가지 않는다.",
   },
   {
     label: "세 묶음을 합쳐 배우면",
     summary: `(8,000+4,000+6,000)/1,200 = ${POOLED}`,
-    note: "800×10, 200×20, 200×30을 더해 1,200으로 나누면 15입니다. Validation 평균 20과 test 평균 30이 함께 들어가 학습 준비에 쓰는 평균을 10에서 15로 끌어올렸고, 그 결과 test의 분포가 학습 준비에 이미 영향을 줍니다.",
+    note: "800×10, 200×20, 200×30을 더해 1,200으로 나누면 15다. Validation 평균 20과 test 평균 30이 함께 들어가 학습 준비에 쓰는 평균이 10에서 15로 올라갔고, 그래서 test의 분포가 학습 준비에 이미 영향을 준다.",
   },
   {
     label: "test 값 30을 변환하면",
     summary: `30−${TRAIN_MEAN}=${TEST_VALUE - TRAIN_MEAN} · 30−${POOLED}=${TEST_VALUE - POOLED}`,
-    note: "Train에서 배운 평균 10을 적용하면 20, test를 포함해 다시 배운 평균 15를 적용하면 15입니다. 같은 test 값이라도 후자는 원래의 독립 평가 절차와 다른 계산입니다.",
+    note: "Train에서 배운 평균 10을 적용하면 20이 되고, test를 포함해 다시 배운 평균 15를 적용하면 15가 된다. 같은 test 값이라도 뒤쪽은 원래의 독립 평가 절차와 다른 계산이다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function MeanLeakViz() {
   return (
     <SceneShell
       eyebrow="전처리 경계"
-      title="평균을 어느 묶음에서 배웠는지가 test 값의 변환 결과를 바꿉니다"
-      description="위 띠는 1,200명을 사람 수 비율대로 나눈 것이고, 아래 선은 그 숫자의 값(0–30)입니다. 평균 10·20·30은 글의 가정입니다."
+      title="평균을 어느 묶음에서 배웠는지에 따라 test 값의 변환 결과가 달라진다"
+      description="위 띠는 1,200명을 사람 수 비율대로 나눈 것이고, 아래 선은 그 숫자의 값(0–30)이다. 평균 10·20·30은 글의 가정이다."
       ariaLabel="train 평균 10과 세 묶음을 합친 평균 15, 그리고 test 값 30을 각 평균으로 변환한 결과 비교"
       scenes={SCENES}
       render={(active) => {

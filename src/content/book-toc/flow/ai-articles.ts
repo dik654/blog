@@ -53,4 +53,47 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "llm-sampling-strategies": {
     scenes: [{ target: "problem" }, { target: "temperature" }, { target: "top-k" }, { target: "top-p" }, { target: "test-time-compute" }],
   },
+  "deep-learning-overview": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "shape" },
+      { target: "why-parts" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source-xor" },
+      { target: "depth" },
+      { target: "boundaries" },
+    ],
+  },
+  "supervised-learning-loop": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-parts" },
+      { target: "names" },
+      { target: "tensor-batch" },
+      { target: "training-step" },
+      { target: "source-update" },
+      { target: "inference" },
+      { target: "limits" },
+    ],
+  },
+  "train-validation-test": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "parts" },
+      { target: "why-holdout" },
+      { target: "names" },
+      { target: "selection-feedback" },
+      { target: "source-choice" },
+      { target: "source-preprocessing" },
+      { target: "generalization" },
+    ],
+  },
 };

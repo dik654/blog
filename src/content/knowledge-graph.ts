@@ -3036,21 +3036,21 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "feature-target",
     label: "Input feature · target",
     definition:
-      "한 example에서 모델에 주는 관측값 x와 모델이 맞히거나 설명해야 하는 기준 y를 구분한 학습 계약입니다.",
+      "한 example에서 모델에 주는 관측값 x와 모델이 맞히거나 설명해야 하는 기준 y를 구분한 학습 계약이다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#overview",
   },
   "tensor-batch": {
     id: "tensor-batch",
     label: "Tensor · batch",
     definition:
-      "숫자를 축과 shape가 있는 배열로 표현하고, 여러 example을 batch 축에 묶어 함께 계산합니다.",
+      "숫자를 축과 shape가 있는 배열로 표현하고, 여러 example을 batch 축에 묶어 함께 계산한다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#tensor-batch",
   },
   "train-validation-test": {
     id: "train-validation-test",
     label: "Train · validation · test split",
     definition:
-      "파라미터 학습, 선택과 튜닝, 최종 일반화 보고에 쓰는 데이터를 서로 분리하는 평가 경계입니다.",
+      "파라미터 학습, 선택과 튜닝, 최종 일반화 보고에 쓰는 데이터를 서로 분리하는 평가 경계다.",
     canonicalHref: "/cs/ai/train-validation-test#overview",
   },
   "validation-selection-feedback": {
@@ -3058,7 +3058,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Validation selection feedback",
     definition:
-      "Validation score가 gradient가 아니라 hyperparameter·checkpoint·stopping decision을 통해 학습 procedure로 돌아오는 선택 경로입니다.",
+      "Validation score가 gradient가 아니라 hyperparameter·checkpoint·stopping decision을 통해 학습 procedure로 돌아오는 선택 경로다.",
     canonicalHref: "/cs/ai/train-validation-test#selection-feedback",
   },
   "test-set-reuse-contamination": {
@@ -3066,28 +3066,28 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Test-set reuse contamination",
     definition:
-      "Test 결과를 관찰한 뒤 model·threshold·prompt·pipeline을 바꿔 해당 test가 독립 final assessment 역할을 잃은 상태입니다.",
+      "Test 결과를 관찰한 뒤 model·threshold·prompt·pipeline을 바꿔 해당 test가 독립 final assessment 역할을 잃은 상태다.",
     canonicalHref: "/cs/ai/train-validation-test#selection-feedback",
   },
   "parameterized-model": {
     id: "parameterized-model",
     label: "Parameterized model",
     definition:
-      "입력 x와 학습되는 파라미터 θ를 받아 예측을 내는 함수 fθ(x)입니다.",
+      "입력 x와 학습되는 파라미터 θ를 받아 예측을 내는 함수 fθ(x)이다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#overview",
   },
   "forward-pass": {
     id: "forward-pass",
     label: "Forward pass",
     definition:
-      "현재 파라미터로 입력을 층마다 변환해 prediction과 역전파에 필요한 중간값을 만드는 계산입니다.",
+      "현재 파라미터로 입력을 층마다 변환해 prediction과 역전파에 필요한 중간값을 만드는 계산이다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#training-step",
   },
   "representation-learning": {
     id: "representation-learning",
     label: "Representation learning",
     definition:
-      "Task에 유용한 중간 특징을 사람이 고정하지 않고 objective를 통해 모델 파라미터와 함께 학습합니다.",
+      "Task에 유용한 중간 특징을 사람이 고정하지 않고 objective를 통해 모델 파라미터와 함께 학습한다.",
     canonicalHref: "/cs/ai/deep-learning-overview#overview",
   },
   "representation-objective-bias": {
@@ -3095,14 +3095,14 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Representation objective bias",
     definition:
-      "Data·target·loss가 input의 어떤 차이를 중간 representation에 보존하도록 유도하는지 나타내는 학습 경계입니다.",
+      "Data·target·loss가 input의 어떤 차이를 중간 representation에 보존하도록 유도하는지 나타내는 학습 경계이다.",
     canonicalHref: "/cs/ai/deep-learning-overview#overview",
   },
   "depth-efficiency": {
     id: "depth-efficiency",
     label: "Depth efficiency",
     definition:
-      "반복되는 함수 구조를 여러 층에서 합성하고 중간 표현을 재사용해 특정 함수족을 더 적은 폭으로 나타내는 성질입니다.",
+      "반복되는 함수 구조를 여러 층에서 합성하고 중간 표현을 재사용해 특정 함수족을 더 적은 폭으로 나타내는 성질이다.",
     canonicalHref: "/cs/ai/deep-learning-overview#depth",
   },
   "depth-optimization-boundary": {
@@ -3110,7 +3110,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Depth expressivity · optimization boundary",
     definition:
-      "깊은 model의 표현 가능성, 유한한 procedure로 parameter를 찾는 optimization, 새 data 성능을 서로 다른 주장으로 분리하는 경계입니다.",
+      "깊은 model의 표현 가능성, 유한한 procedure로 parameter를 찾는 optimization, 새 data 성능을 서로 다른 주장으로 분리하는 경계이다.",
     canonicalHref: "/cs/ai/deep-learning-overview#boundaries",
   },
   "loss-objective": {
@@ -3274,21 +3274,21 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "training-step",
     label: "Training step",
     definition:
-      "한 batch에 대해 forward pass, loss 계산, backpropagation과 optimizer update를 차례로 수행하는 반복 단위입니다.",
+      "한 batch에 대해 forward pass, loss 계산, backpropagation과 optimizer update를 차례로 수행하는 반복 단위이다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#training-step",
   },
   generalization: {
     id: "generalization",
     label: "Generalization",
     definition:
-      "학습에 직접 사용하지 않은, 같은 목표의 새 data에서도 유용한 성능을 유지하는 능력입니다.",
+      "학습에 직접 사용하지 않은, 같은 목표의 새 data에서도 유용한 성능을 유지하는 능력이다.",
     canonicalHref: "/cs/ai/train-validation-test#generalization",
   },
   inference: {
     id: "inference",
     label: "Inference",
     definition:
-      "학습을 마친 파라미터를 고정하고 새 입력에 forward pass를 실행해 prediction을 만드는 단계입니다.",
+      "학습을 마친 파라미터를 고정하고 새 입력에 forward pass를 실행해 prediction을 만드는 단계이다.",
     canonicalHref: "/cs/ai/supervised-learning-loop#inference",
   },
   "compute-memory-bottleneck": {
@@ -53792,7 +53792,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "surrogate-selection-policy-boundary",
     relation: "prerequisite",
     reason:
-      "Parameter 학습·configuration/policy 선택·마지막 보고의 data 역할을 분리합니다.",
+      "Parameter 학습·configuration/policy 선택·마지막 보고의 data 역할을 분리한다.",
   },
   {
     from: "decision-cost-metric-contract",
@@ -53882,7 +53882,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "blend-holdout-allocation",
     relation: "prerequisite",
     reason:
-      "Base fit과 combiner fit, 마지막 evaluation data 역할을 분리합니다.",
+      "Base fit과 combiner fit, 마지막 evaluation data 역할을 분리한다.",
   },
   {
     from: "blend-holdout-allocation",
@@ -53916,7 +53916,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hpo-selection-evaluation-contract",
     relation: "prerequisite",
     reason:
-      "Configuration 선택에 쓰는 validation과 마지막 outer evaluation의 역할을 분리합니다.",
+      "Configuration 선택에 쓰는 validation과 마지막 outer evaluation의 역할을 분리한다.",
   },
   {
     from: "deployment-matched-validation-risk",
@@ -54157,7 +54157,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "competition-evaluation-contract",
     relation: "prerequisite",
     reason:
-      "학습·선택·최종 보고 data의 역할을 대회 local/public/private 평가에 매핑합니다.",
+      "학습·선택·최종 보고 data의 역할을 대회 local/public/private 평가에 매핑한다.",
   },
   {
     from: "competition-evaluation-contract",
@@ -54537,7 +54537,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compression-stage-order-effect",
     relation: "constrains",
     reason:
-      "순서·calibration 선택용 paired validation과 마지막 test를 분리합니다.",
+      "순서·calibration 선택용 paired validation과 마지막 test를 분리한다.",
   },
   {
     from: "compression-lever-bottleneck-map",
@@ -54684,7 +54684,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "synthetic-distillation-slice-coverage",
     relation: "constrains",
     reason:
-      "Prompt generation·filter·mixture 선택 data와 독립 test·decontamination boundary를 분리합니다.",
+      "Prompt generation·filter·mixture 선택 data와 독립 test·decontamination boundary를 분리한다.",
   },
   {
     from: "cross-tokenizer-sequence-distillation",
@@ -54754,7 +54754,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multi-teacher-policy-space-integration",
     relation: "constrains",
     reason:
-      "평균 capability뿐 아니라 teacher별 headroom·worst-domain regression·일반 capability를 독립 평가합니다.",
+      "평균 capability뿐 아니라 teacher별 headroom·worst-domain regression·일반 capability를 독립 평가한다.",
   },
   {
     from: "hard-soft-distillation-objective",
@@ -54782,7 +54782,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "self-distillation-inheritance-audit",
     relation: "constrains",
     reason:
-      "세대마다 같은 frozen holdout과 slice membership으로 drift와 marginal gain을 비교합니다.",
+      "세대마다 같은 frozen holdout과 slice membership으로 drift와 marginal gain을 비교한다.",
   },
   {
     from: "self-distillation-inheritance-audit",
@@ -54796,7 +54796,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "self-distillation-stop-gate",
     relation: "constrains",
     reason:
-      "평균 gain과 worst-slice regression threshold를 결과 보기 전에 고정한 validation·test 경계에서 평가합니다.",
+      "평균 gain과 worst-slice regression threshold를 결과 보기 전에 고정한 validation·test 경계에서 평가한다.",
   },
   {
     from: "scalar-quantity",
@@ -54892,7 +54892,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "llm-pruning-calibration-coverage",
     relation: "constrains",
     reason:
-      "Importance 선택용 calibration·recovery data와 최종 held-out evaluation을 분리합니다.",
+      "Importance 선택용 calibration·recovery data와 최종 held-out evaluation을 분리한다.",
   },
   {
     from: "pruning-mask-sparsity",
@@ -55018,7 +55018,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ptq-calibration-coverage",
     relation: "constrains",
     reason:
-      "Calibration·mixed-precision 선택 data와 마지막 test를 분리해 evaluation contamination을 막습니다.",
+      "Calibration·mixed-precision 선택 data와 마지막 test를 분리해 evaluation contamination을 막는다.",
   },
   {
     from: "quantization-scale-granularity",
@@ -55277,7 +55277,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multipositive-retrieval-metrics",
     relation: "constrains",
     reason:
-      "Pooling·prefix·miner·index 선택용 validation과 마지막 retrieval test를 분리합니다.",
+      "Pooling·prefix·miner·index 선택용 validation과 마지막 retrieval test를 분리한다.",
   },
   {
     from: "multipositive-retrieval-metrics",
@@ -55305,7 +55305,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-identity-group-split",
     relation: "constrains",
     reason:
-      "평가 분리를 image file이 아니라 deployment identity group 단위로 구체화합니다.",
+      "평가 분리를 image file이 아니라 deployment identity group 단위로 구체화한다.",
   },
   {
     from: "image-identity-group-split",
@@ -55888,7 +55888,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "train-validation-test",
     to: "contrastive-downstream-evaluation-loop",
     relation: "constrains",
-    reason: "Pair·miner 선택 data와 마지막 downstream test를 분리합니다.",
+    reason: "Pair·miner 선택 data와 마지막 downstream test를 분리한다.",
   },
   {
     from: "covariate-label-concept-shift",
@@ -55969,7 +55969,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "domain-entity-time-split",
     relation: "extends",
     reason:
-      "Row-level split을 deployment entity·family·source lineage와 future time boundary로 확장합니다.",
+      "Row-level split을 deployment entity·family·source lineage와 future time boundary로 확장한다.",
   },
   {
     from: "domain-data-rights-provenance",
@@ -56780,7 +56780,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "image-tensor-layout",
     relation: "extends",
     reason:
-      "일반 batch tensor의 feature 축을 image의 channel·height·width 좌표로 구체화합니다.",
+      "일반 batch tensor의 feature 축을 image의 channel·height·width 좌표로 구체화한다.",
   },
   {
     from: "dot-product",
@@ -56878,14 +56878,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "optimization-degradation",
     relation: "contrasts",
     reason:
-      "Overfitting의 train–test gap과 training error 자체가 나빠지는 degradation을 분리합니다.",
+      "Overfitting의 train–test gap과 training error 자체가 나빠지는 degradation을 분리한다.",
   },
   {
     from: "parameterized-model",
     to: "optimization-degradation",
     relation: "prerequisite",
     reason:
-      "더 깊은 parameterization이 얕은 함수까지 포함하는 표현 가능성과 실제 optimization 결과를 구분합니다.",
+      "더 깊은 parameterization이 얕은 함수까지 포함하는 표현 가능성과 실제 optimization 결과를 구분한다.",
   },
   {
     from: "optimization-degradation",
@@ -57405,7 +57405,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "visual-representation-objective-boundary",
     relation: "extends",
     reason:
-      "Data·target·loss가 보존할 차이를 정한다는 일반 원리를 reconstruction·semantic·future-prediction visual feature 선택에 구체화합니다.",
+      "Data·target·loss가 보존할 차이를 정한다는 일반 원리를 reconstruction·semantic·future-prediction visual feature 선택에 구체화한다.",
   },
   {
     from: "visual-representation-objective-boundary",
@@ -57853,7 +57853,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-fold-resampling",
     relation: "constrains",
     reason:
-      "Neighbor search와 class distribution 변경을 split 이후 training fold로 제한합니다.",
+      "Neighbor search와 class distribution 변경을 split 이후 training fold로 제한한다.",
   },
   {
     from: "training-fold-resampling",
@@ -57958,14 +57958,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-availability-contract",
     relation: "prerequisite",
     reason:
-      "Model input과 맞힐 target을 구분한 뒤 각 input이 prediction 시점에 정당한지 검사합니다.",
+      "Model input과 맞힐 target을 구분한 뒤 각 input이 prediction 시점에 정당한지 검사한다.",
   },
   {
     from: "train-validation-test",
     to: "feature-availability-contract",
     relation: "constrains",
     reason:
-      "평가 split의 분포·label·추정 통계가 training feature 생성에 들어오지 않게 합니다.",
+      "평가 split의 분포·label·추정 통계가 training feature 생성에 들어오지 않게 한다.",
   },
   {
     from: "prediction-cutoff-time",
@@ -58000,7 +58000,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fold-local-statistic",
     relation: "constrains",
     reason:
-      "Preprocessing state를 training fold에서 fit하고 validation에는 고정 적용합니다.",
+      "Preprocessing state를 training fold에서 fit하고 validation에는 고정 적용한다.",
   },
   {
     from: "conditional-probability",
@@ -58056,7 +58056,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "feature-selection-ablation",
     relation: "constrains",
     reason:
-      "Selection과 재학습을 독립 evaluation data 바깥에서 수행하고 같은 split으로 후보를 비교합니다.",
+      "Selection과 재학습을 독립 evaluation data 바깥에서 수행하고 같은 split으로 후보를 비교한다.",
   },
   {
     from: "feature-availability-contract",
@@ -58084,7 +58084,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "decision-tree-piecewise-constant",
     relation: "prerequisite",
     reason:
-      "Feature split로 input을 leaf region에 배치하고 leaf value를 target prediction과 비교합니다.",
+      "Feature split로 input을 leaf region에 배치하고 leaf value를 target prediction과 비교한다.",
   },
   {
     from: "loss-objective",
@@ -58119,7 +58119,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "boosting-shrinkage-early-stopping",
     relation: "constrains",
     reason:
-      "Training loss가 아니라 독립 validation curve로 best iteration을 선택합니다.",
+      "Training loss가 아니라 독립 validation curve로 best iteration을 선택한다.",
   },
   {
     from: "functional-gradient-boosting",
@@ -58238,7 +58238,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tabular-neural-representation-opportunity",
     relation: "prerequisite",
     reason:
-      "Embedding·multimodal·pretraining에서 재사용할 intermediate feature를 objective로 학습합니다.",
+      "Embedding·multimodal·pretraining에서 재사용할 intermediate feature를 objective로 학습한다.",
   },
   {
     from: "tabular-row-schema-contract",
@@ -58486,28 +58486,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "order-shuffle-diagnostic",
     relation: "constrains",
     reason:
-      "Shuffle 진단과 model 선택은 validation에서 수행하고 최종 test를 보존합니다.",
+      "Shuffle 진단과 model 선택은 validation에서 수행하고 최종 test를 보존한다.",
   },
   {
     from: "training-step",
     to: "reproducible-training-run-contract",
     relation: "extends",
     reason:
-      "한 번의 forward·backward·update를 data·state·evidence lineage를 가진 전체 run으로 확장합니다.",
+      "한 번의 forward·backward·update를 data·state·evidence lineage를 가진 전체 run으로 확장한다.",
   },
   {
     from: "train-validation-test",
     to: "dataset-sampler-collate-contract",
     relation: "constrains",
     reason:
-      "Split manifest가 sampler에 들어갈 sample IDs와 fold-fitted transform artifact를 제한합니다.",
+      "Split manifest가 sampler에 들어갈 sample IDs와 fold-fitted transform artifact를 제한한다.",
   },
   {
     from: "tensor-batch",
     to: "dataset-sampler-collate-contract",
     relation: "prerequisite",
     reason:
-      "여러 sample의 axis·dtype·padding mask를 model input tensor로 구성합니다.",
+      "여러 sample의 axis·dtype·padding mask를 model input tensor로 구성한다.",
   },
   {
     from: "dataset-sampler-collate-contract",
@@ -58521,14 +58521,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "training-phase-state-contract",
     relation: "constrains",
     reason:
-      "Train에서만 gradient와 optimizer update를 허용하고 validation은 read-only로 분리합니다.",
+      "Train에서만 gradient와 optimizer update를 허용하고 validation은 read-only로 분리한다.",
   },
   {
     from: "tensor-batch",
     to: "effective-batch-update-clock",
     relation: "extends",
     reason:
-      "Micro-batch를 accumulation과 world size까지 포함한 optimizer update 단위로 확장합니다.",
+      "Micro-batch를 accumulation과 world size까지 포함한 optimizer update 단위로 확장한다.",
   },
   {
     from: "learning-rate",
@@ -58591,7 +58591,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pretrained-handoff-contract",
     relation: "produces",
     reason:
-      "Source objective가 학습한 intermediate representation과 parameter를 target task의 초기 state로 제공합니다.",
+      "Source objective가 학습한 intermediate representation과 parameter를 target task의 초기 state로 제공한다.",
   },
   {
     from: "pretrained-handoff-contract",
@@ -58724,7 +58724,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "metric-triggered-lr-decay",
     relation: "constrains",
     reason:
-      "Training과 분리된 validation event만 plateau trigger의 입력으로 사용합니다.",
+      "Training과 분리된 validation event만 plateau trigger의 입력으로 사용한다.",
   },
   {
     from: "learning-rate-schedule-contract",
@@ -58793,7 +58793,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "observed-generalization-gap",
     relation: "constrains",
     reason:
-      "Parameter fitting과 generalization 진단에 쓰는 examples를 분리합니다.",
+      "Parameter fitting과 generalization 진단에 쓰는 examples를 분리한다.",
   },
   {
     from: "observed-generalization-gap",
@@ -58847,7 +58847,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "train-validation-test",
     to: "early-stopping-state-machine",
     relation: "constrains",
-    reason: "Stopping과 best selection signal을 validation에 한정합니다.",
+    reason: "Stopping과 best selection signal을 validation에 한정한다.",
   },
   {
     from: "early-stopping-state-machine",
@@ -58889,7 +58889,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "augmentation-risk-objective",
     relation: "constrains",
     reason:
-      "Transform sampling과 synthetic sample 생성을 training fold 내부로 제한합니다.",
+      "Transform sampling과 synthetic sample 생성을 training fold 내부로 제한한다.",
   },
   {
     from: "label-preserving-transformation",
@@ -58938,7 +58938,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "normalization-input-contract",
     relation: "prerequisite",
     reason:
-      "Channel·spatial·batch axis를 구분해 channel별 center와 scale을 적용합니다.",
+      "Channel·spatial·batch axis를 구분해 channel별 center와 scale을 적용한다.",
   },
   {
     from: "photometric-augmentation-contract",
@@ -58987,7 +58987,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tabular-synthesis-validity",
     relation: "constrains",
     reason:
-      "Neighbor selection과 row synthesis를 split 이후 training fold로 제한해 leakage를 막습니다.",
+      "Neighbor selection과 row synthesis를 split 이후 training fold로 제한해 leakage를 막는다.",
   },
   {
     from: "tabular-synthesis-constraint-ledger",
@@ -59001,7 +59001,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tabular-synthesis-split-locality",
     relation: "constrains",
     reason:
-      "Neighbor·generator·statistics fitting을 training fold 내부로 제한합니다.",
+      "Neighbor·generator·statistics fitting을 training fold 내부로 제한한다.",
   },
   {
     from: "tabular-synthesis-split-locality",
@@ -59071,7 +59071,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "deterministic-autoencoder-contract",
     relation: "prerequisite",
     reason:
-      "Encoder와 decoder parameter를 같은 reconstruction objective에서 함께 학습합니다.",
+      "Encoder와 decoder parameter를 같은 reconstruction objective에서 함께 학습한다.",
   },
   {
     from: "deterministic-autoencoder-contract",
@@ -60401,44 +60401,44 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "feature-target",
     to: "tensor-batch",
     relation: "produces",
-    reason: "여러 input·target example을 한 번에 계산하도록 batch로 묶습니다.",
+    reason: "여러 input·target example을 한 번에 계산하도록 batch로 묶는다.",
   },
   {
     from: "feature-target",
     to: "train-validation-test",
     relation: "prerequisite",
-    reason: "같은 문제 계약의 example을 학습·선택·최종 평가 경계로 나눕니다.",
+    reason: "같은 문제 계약의 example을 학습·선택·최종 평가 경계로 나눈다.",
   },
   {
     from: "tensor-batch",
     to: "forward-pass",
     relation: "prerequisite",
-    reason: "현재 batch가 model 계산의 입력이 됩니다.",
+    reason: "현재 batch가 model 계산의 입력이 된다.",
   },
   {
     from: "parameterized-model",
     to: "forward-pass",
     relation: "prerequisite",
     reason:
-      "현재 parameter θ를 고정하고 입력 x에서 fθ(x)를 계산해야 model output을 관측할 수 있습니다.",
+      "현재 parameter θ를 고정하고 입력 x에서 fθ(x)를 계산해야 model output을 관측할 수 있다.",
   },
   {
     from: "forward-pass",
     to: "representation-learning",
     relation: "produces",
-    reason: "각 층의 중간값이 task에 맞게 학습되는 representation입니다.",
+    reason: "각 층의 중간값이 task에 맞게 학습되는 representation이다.",
   },
   {
     from: "depth-efficiency",
     to: "representation-learning",
     relation: "extends",
-    reason: "깊은 함수 합성은 중간 표현을 여러 단계에서 재사용합니다.",
+    reason: "깊은 함수 합성은 중간 표현을 여러 단계에서 재사용한다.",
   },
   {
     from: "forward-pass",
     to: "loss-objective",
     relation: "produces",
-    reason: "Prediction과 target을 비교해 scalar objective를 만듭니다.",
+    reason: "Prediction과 target을 비교해 scalar objective를 만든다.",
   },
   {
     from: "loss-objective",
@@ -60571,50 +60571,50 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "forward-pass",
     to: "training-step",
     relation: "prerequisite",
-    reason: "Prediction과 activation을 만드는 첫 단계입니다.",
+    reason: "Prediction과 activation을 만드는 첫 단계이다.",
   },
   {
     from: "loss-objective",
     to: "training-step",
     relation: "prerequisite",
-    reason: "Update 방향을 정할 scalar 기준입니다.",
+    reason: "Update 방향을 정할 scalar 기준이다.",
   },
   {
     from: "backpropagation",
     to: "training-step",
     relation: "prerequisite",
-    reason: "Loss의 책임을 parameter별 gradient로 전파합니다.",
+    reason: "Loss의 책임을 parameter별 gradient로 전파한다.",
   },
   {
     from: "optimizer-update",
     to: "training-step",
     relation: "prerequisite",
-    reason: "다음 반복에 사용할 parameter를 갱신합니다.",
+    reason: "다음 반복에 사용할 parameter를 갱신한다.",
   },
   {
     from: "train-validation-test",
     to: "generalization",
     relation: "evaluates",
-    reason: "학습과 선택에 쓰지 않은 data에서 성능을 분리해 봅니다.",
+    reason: "학습과 선택에 쓰지 않은 data에서 성능을 분리해 본다.",
   },
   {
     from: "parameterized-model",
     to: "inference",
     relation: "produces",
-    reason: "학습된 θ를 고정하고 새 입력에 prediction을 만듭니다.",
+    reason: "학습된 θ를 고정하고 새 입력에 prediction을 만든다.",
   },
   {
     from: "training-step",
     to: "compute-memory-bottleneck",
     relation: "constrains",
     reason:
-      "Forward·backward·update의 연산과 traffic이 실제 실행 비용을 만듭니다.",
+      "Forward·backward·update의 연산과 traffic이 실제 실행 비용을 만든다.",
   },
   {
     from: "feature-target",
     to: "linear-score",
     relation: "prerequisite",
-    reason: "Input feature를 weight와 결합해 classification score를 만듭니다.",
+    reason: "Input feature를 weight와 결합해 classification score를 만든다.",
   },
   {
     from: "linear-score",
@@ -60681,7 +60681,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "multilayer-perceptron",
     to: "representation-learning",
     relation: "produces",
-    reason: "Hidden layer가 task에 맞는 intermediate feature를 만듭니다.",
+    reason: "Hidden layer가 task에 맞는 intermediate feature를 만든다.",
   },
   {
     from: "coordinate-vector",
@@ -60804,7 +60804,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tensor-batch",
     to: "batch-linear-layer",
     relation: "prerequisite",
-    reason: "여러 input vector를 batch matrix의 row로 묶습니다.",
+    reason: "여러 input vector를 batch matrix의 row로 묶는다.",
   },
   {
     from: "affine-layer",
@@ -60825,7 +60825,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prediction-contract",
     relation: "prerequisite",
     reason:
-      "Target의 통계적 의미가 output dimension·activation·loss를 결정합니다.",
+      "Target의 통계적 의미가 output dimension·activation·loss를 결정한다.",
   },
   {
     from: "initialization-scale",
@@ -62861,7 +62861,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "corpus-lineage-leakage-boundary",
     relation: "prerequisite",
     reason:
-      "평가 split을 학습에서 분리한다는 원칙을 문서 계보·near duplicate 수준까지 확장합니다.",
+      "평가 split을 학습에서 분리한다는 원칙을 문서 계보·near duplicate 수준까지 확장한다.",
   },
   {
     from: "retrieval-robustness-axis",
@@ -69683,7 +69683,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dezero-parameter-registration-identity",
     relation: "extends",
     reason:
-      "추상적인 model parameter 집합을 하위 Layer의 결정적 registry와 stable identity로 구현합니다.",
+      "추상적인 model parameter 집합을 하위 Layer의 결정적 registry와 stable identity로 구현한다.",
   },
   {
     from: "batched-linear-backward",
@@ -69815,7 +69815,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "eda-fold-local-transform",
     relation: "prerequisite",
     reason:
-      "Training에서만 statistic을 추정하고 validation·test에는 transform만 적용합니다.",
+      "Training에서만 statistic을 추정하고 validation·test에는 transform만 적용한다.",
   },
   {
     from: "eda-association-causation-boundary",
@@ -77800,49 +77800,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "representation-learning",
     relation: "constrains",
     reason:
-      "Data·target·loss가 중간 표현이 보존할 차이를 제한하므로 representation을 architecture만의 결과로 읽지 않습니다.",
+      "Data·target·loss가 중간 표현이 보존할 차이를 제한하므로 representation을 architecture만의 결과로 읽지 않는다.",
   },
   {
     from: "representation-learning",
     to: "depth-efficiency",
     relation: "prerequisite",
     reason:
-      "재사용할 중간 representation을 알아야 여러 층의 compositional reuse를 설명할 수 있습니다.",
+      "재사용할 중간 representation을 알아야 여러 층의 compositional reuse를 설명할 수 있다.",
   },
   {
     from: "depth-optimization-boundary",
     to: "depth-efficiency",
     relation: "constrains",
     reason:
-      "표현 비용의 이점을 optimization 성공이나 generalization 보장으로 확대하지 않습니다.",
+      "표현 비용의 이점을 optimization 성공이나 generalization 보장으로 확대하지 않는다.",
   },
   {
     from: "train-validation-test",
     to: "validation-selection-feedback",
     relation: "produces",
     reason:
-      "Validation split의 score가 hyperparameter·checkpoint 선택으로 돌아가는 정상 feedback 경로를 만듭니다.",
+      "Validation split의 score가 hyperparameter·checkpoint 선택으로 돌아가는 정상 feedback 경로를 만든다.",
   },
   {
     from: "validation-selection-feedback",
     to: "test-set-reuse-contamination",
     relation: "contrasts",
     reason:
-      "선택 feedback은 validation의 역할이지만 같은 feedback을 final test에서 받으면 독립 assessment를 오염시킵니다.",
+      "선택 feedback은 validation의 역할이지만 같은 feedback을 final test에서 받으면 독립 assessment를 오염시킨다.",
   },
   {
     from: "test-set-reuse-contamination",
     to: "generalization",
     relation: "constrains",
     reason:
-      "재사용된 test score를 독립 generalization evidence로 해석하지 못하게 제한합니다.",
+      "재사용된 test score를 독립 generalization evidence로 해석하지 못하게 제한한다.",
   },
   {
     from: "train-validation-test",
     to: "deployment-matched-validation-risk",
     relation: "prerequisite",
     reason:
-      "세 data 역할을 분리한 뒤 실제 배포의 row·group·time unit에 맞는 validation protocol을 설계합니다.",
+      "세 data 역할을 분리한 뒤 실제 배포의 row·group·time unit에 맞는 validation protocol을 설계한다.",
   },
   {
     from: "compute-memory-bottleneck",
@@ -77982,7 +77982,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "spiking-neural-network",
     relation: "extends",
     reason:
-      "일반 parameterized model을 시간 state와 discrete spike event를 갖는 network family로 구체화합니다.",
+      "일반 parameterized model을 시간 state와 discrete spike event를 갖는 network family로 구체화한다.",
   },
   {
     from: "spiking-neural-network",
@@ -81503,7 +81503,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "model-width-depth-shape",
     relation: "prerequisite",
     reason:
-      "일반 deep network의 depth 표현력 개념이 있어야 Transformer의 width·depth 축을 나눠 parameter 산수를 볼 수 있습니다.",
+      "일반 deep network의 depth 표현력 개념이 있어야 Transformer의 width·depth 축을 나눠 parameter 산수를 볼 수 있다.",
   },
   {
     from: "model-width-depth-shape",
@@ -83952,7 +83952,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "test-set-reuse-contamination",
     relation: "contrasts",
     reason:
-      "둘 다 '오염'이라 불리지만 data contamination은 corpus 구성 시점에 benchmark 원문이 섞여 드는 문제이고, test-set reuse contamination은 평가를 반복 관찰하며 설계를 고치는 절차상의 문제로 발생 지점이 다릅니다.",
+      "둘 다 '오염'이라 불리지만 data contamination은 corpus 구성 시점에 benchmark 원문이 섞여 드는 문제이고, test-set reuse contamination은 평가를 반복 관찰하며 설계를 고치는 절차상의 문제로 발생 지점이 다르다.",
   },
   {
     from: "data-mixture-and-curriculum",
@@ -99050,7 +99050,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "eval-set-size-confidence-interval", to: "paired-discordant-binomial-comparison", relation: "extends", reason: "구간이 겹칠 때 같은 문항 짝 비교가 더 날카롭게 구분합니다." },
   { from: "paired-discordant-binomial-comparison", to: "regression-and-forgetting-gates", relation: "enables", reason: "하락의 유의성을 짝 비교로 재서 망각 묶음의 합격선을 판정합니다." },
   { from: "eval-set-leakage-prevention", to: "adaptation-baseline-ladder", relation: "constrains", reason: "평가 문항이 새면 사다리의 모든 줄이 의미를 잃습니다." },
-  { from: "test-set-reuse-contamination", to: "eval-set-leakage-prevention", relation: "extends", reason: "평가셋을 반복해 건드리는 길을 이 글의 누출 네 길 가운데 하나로 다룹니다." },
+  { from: "test-set-reuse-contamination", to: "eval-set-leakage-prevention", relation: "extends", reason: "평가셋을 반복해 건드리는 길을 이 글의 누출 네 길 가운데 하나로 다룬다." },
   { from: "split-class-prior-shift-check", to: "label-count-learning-curve", relation: "prerequisite", reason: "시험셋의 범주 비율이 학습과 다르다는 것을 알아야 곡선의 지표를 매크로 F1로 고를 수 있습니다." },
   { from: "near-duplicate-label-conflict", to: "label-count-learning-curve", relation: "constrains", reason: "라벨이 충돌하는 근접 중복은 곡선의 오른쪽 점에서 점수 천장을 낮춥니다." },
   { from: "label-count-learning-curve", to: "few-label-pair-expansion", relation: "extends", reason: "곡선의 맨 왼쪽(범주당 8건)이 모자랄 때 쓰는 대안입니다." },

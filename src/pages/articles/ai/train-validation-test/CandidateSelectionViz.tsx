@@ -16,19 +16,19 @@ const STAGES: readonly { name: string; size: string; a: Rate; b: Rate }[] = [
 
 const SCENES = [
   {
-    label: "train에서는 A가 덜 틀립니다",
+    label: "train에서는 A가 덜 틀린다",
     summary: "A 80/800=10% · B 120/800=15%",
-    note: "Train은 parameter를 배우는 데 쓴 첫 800명입니다. 여기서는 A의 오답률이 더 낮지만, 이 점수는 후보를 고르는 기준으로 미리 정한 값이 아닙니다.",
+    note: "Train은 parameter를 배우는 데 쓴 첫 800명이다. 여기서는 A의 오답률이 더 낮지만, 이 점수는 후보를 고르는 기준으로 미리 정한 값이 아니다.",
   },
   {
-    label: "validation에서 순서가 뒤집힙니다",
+    label: "validation에서 순서가 뒤집힌다",
     summary: "A 40/200=20% · B 30/200=15% → B",
-    note: "Validation은 후보를 고르는 둘째 200명입니다. 미리 정한 기준이 ‘validation 오답률 최소’이므로 B를 선택합니다. Train 점수를 이유로 A로 바꾸면 기준을 바꾼 셈입니다.",
+    note: "Validation은 후보를 고르는 둘째 200명이다. 미리 정한 기준이 ‘validation 오답률 최소’이므로 B를 선택한다. Train 점수를 이유로 A로 바꾸면 기준을 바꾼 셈이다.",
   },
   {
-    label: "고정한 B만 test를 엽니다",
+    label: "고정한 B만 test를 연다",
     summary: "B 44/200=22%",
-    note: "B의 구조·학습 절차·판정 기준을 고정한 뒤에야 마지막 200명(test)을 엽니다. 관측 오답률은 22%이고, 선택에서 빠진 A는 test로 평가하지 않습니다. 이 22%를 보고 기준을 바꾸면 test도 선택에 쓴 자료가 됩니다.",
+    note: "B의 구조·학습 절차·판정 기준을 고정한 뒤에야 마지막 200명(test)을 연다. 관측 오답률은 22%이고, 선택에서 빠진 A는 test로 평가하지 않는다. 이 22%를 보고 기준을 바꾸면 test도 선택에 쓴 자료가 된다.",
   },
 ] as const;
 
@@ -72,8 +72,8 @@ export default function CandidateSelectionViz() {
   return (
     <SceneShell
       eyebrow="후보 선택 순서"
-      title="train에서 앞선 A가 아니라 validation에서 앞선 B를 고릅니다"
-      description="막대 길이는 각 묶음의 오답률(0–25%)입니다. 오답 수와 1,200명 분리는 글의 가정이며, 묶음은 위에서 아래 순서로만 엽니다."
+      title="train에서 앞선 A가 아니라 validation에서 앞선 B를 고른다"
+      description="막대 길이는 각 묶음의 오답률(0–25%)이다. 오답 수와 1,200명 분리는 글의 가정이며, 묶음은 위에서 아래 순서로만 연다."
       ariaLabel="train, validation, test 순서로 후보 A와 B의 오답률을 열어 B를 선택하고 test로 평가하는 과정"
       scenes={SCENES}
       render={(active) => (

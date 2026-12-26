@@ -44,6 +44,7 @@ export default function Dimensionality() {
         }
         formula={String.raw`M\approx U_k\Sigma_kV_k^\top,\qquad E_{\mathrm{word}}=U_k\Sigma_k^p`}
         annotatedFormula={String.raw`M\approx \underbrace{U_k\Sigma_kV_k^\top}_{\text{상위 k 방향 근사}},\qquad E_{\mathrm{word}}=\underbrace{U_k\Sigma_k^p}_{\text{k차원 word vector}}`}
+        mobileFormula={String.raw`\begin{gathered}M\approx \underbrace{U_k\Sigma_kV_k^\top}_{\text{상위 }k\text{개 방향으로 근사}}\\[13pt]E_{\mathrm{word}}=\underbrace{U_k\Sigma_k^p}_{k\text{차원 단어 벡터}}\end{gathered}`}
         operations={[
           { expression: String.raw`U_k\Sigma_kV_k^\top`, annotation: ["singular value 큰 k방향만 남긴 근사","fixture의 1.335·0.590은 유지","0.288 방향을 버리면 error≈0.288²=0.083"] },
           { expression: String.raw`U_k\Sigma_k^p`, annotation: ["U_k의 row: 단어가 latent 방향에 놓인 좌표","Σ_k^p로 방향별 scale을 얼마나 흡수할지 결정","p=0·1/2·1은 별도 design choice"] },

@@ -11,43 +11,43 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 입력을 다른 숫자로 바꾸면 풀 수 있는 문제가 생깁니다"
+    "title": "1. 입력을 다른 숫자로 바꾸면 풀 수 있는 문제가 생긴다"
   },
   {
     "id": "black-box",
-    "title": "2. 관측한 값과 답 사이에 바꿔 적는 단계를 둡니다"
+    "title": "2. 관측한 값과 답 사이에 바꿔 적는 단계를 둔다"
   },
   {
     "id": "case",
-    "title": "3. 네 입력을 같은 계산 규칙으로 처리해 봅니다"
+    "title": "3. 네 입력을 같은 계산 규칙으로 처리해 보자"
   },
   {
     "id": "shape",
-    "title": "4. 음수를 지우는 동작이 입력 사이의 관계를 바꿉니다"
+    "title": "4. 음수를 지우는 동작이 입력 사이의 관계를 바꾼다"
   },
   {
     "id": "why-parts",
-    "title": "5. 중간 단계 없이 한 번에 더하기만 하면 왜 실패할까요"
+    "title": "5. 중간 단계 없이 한 번에 더하기만 하면 왜 실패할까?"
   },
   {
     "id": "names",
-    "title": "6. 바꿔 적은 숫자와 그것을 만드는 과정에 이름을 붙입니다"
+    "title": "6. 바꿔 적은 숫자와 그것을 만드는 과정에 붙는 이름"
   },
   {
     "id": "trace",
-    "title": "7. (1, 1)이 중간 표현을 거쳐 0이 되는 경로를 따라갑니다"
+    "title": "7. (1, 1)이 중간 표현을 거쳐 0이 되는 경로"
   },
   {
     "id": "source-xor",
-    "title": "8. 교과서의 식에 같은 입력을 직접 넣습니다"
+    "title": "8. 교과서의 식에 같은 입력을 직접 넣어 본다"
   },
   {
     "id": "depth",
-    "title": "9. 여러 층의 합성과 선형 계산의 한계를 식으로 확인합니다"
+    "title": "9. 여러 층의 합성과 선형 계산의 한계를 식으로 확인한다"
   },
   {
     "id": "boundaries",
-    "title": "10. 표현할 수 있음과 배울 수 있음은 다른 확인입니다"
+    "title": "10. 표현할 수 있음과 배울 수 있음은 다른 확인이다"
   }
 ],
     component: () => import("@/pages/articles/ai/deep-learning-overview"),
@@ -59,31 +59,31 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 정답과의 차이로 계산에 쓰는 숫자를 고칩니다"
+    "title": "1. 정답과의 차이로 계산에 쓰는 숫자를 고친다"
   },
   {
     "id": "black-box",
-    "title": "2. 답 만들기와 숫자 고치기를 다른 단계로 봅니다"
+    "title": "2. 답 만들기와 숫자 고치기는 다른 일이다"
   },
   {
     "id": "case",
-    "title": "3. 두 오차를 제곱한 뒤 같은 기준으로 평균합니다"
+    "title": "3. 두 오차를 제곱해 같은 기준으로 평균한 점수"
   },
   {
     "id": "parts",
-    "title": "4. 채점 상자 안에는 두 비교와 하나의 합산이 있습니다"
+    "title": "4. 채점 상자 안의 두 비교와 하나의 합산"
   },
   {
     "id": "why-parts",
-    "title": "5. 정답은 채점에 쓰고, 다음 답을 만들 때는 숨깁니다"
+    "title": "5. 정답은 채점에만 쓰고 답을 만들 때는 숨기는 이유"
   },
   {
     "id": "names",
-    "title": "6. 한 바퀴의 역할을 실제 용어에 대응합니다"
+    "title": "6. 한 바퀴의 역할에 붙는 실제 용어"
   },
   {
     "id": "tensor-batch",
-    "title": "7. 여러 문제를 묶되 각 축의 뜻을 보존합니다"
+    "title": "7. 여러 문제를 묶어도 각 축의 뜻은 지킨다"
   },
   {
     "id": "training-step",
@@ -91,15 +91,15 @@ export const dlFoundationArticles: Article[] = [
   },
   {
     "id": "source-update",
-    "title": "9. 원문의 평균 기울기와 갱신 식에 대입합니다"
+    "title": "9. 원문의 평균 기울기와 갱신 식에 대입해 보면"
   },
   {
     "id": "inference",
-    "title": "10. 학습을 멈춘 뒤에는 같은 숫자로 새 답만 계산합니다"
+    "title": "10. 학습을 멈춘 뒤에는 같은 숫자로 새 답만 계산한다"
   },
   {
     "id": "limits",
-    "title": "11. 손실 감소가 보장하는 범위를 확인합니다"
+    "title": "11. 손실 감소는 어디까지 보장하나"
   }
 ],
     component: () => import("@/pages/articles/ai/supervised-learning-loop"),
@@ -111,43 +111,43 @@ export const dlFoundationArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 연습에 쓴 문제로 마지막 성적까지 매기면 무엇이 빠질까요"
+    "title": "1. 연습에 쓴 문제로 마지막 성적까지 매기면 무엇이 빠질까"
   },
   {
     "id": "black-box",
-    "title": "2. 배우기, 고르기, 보고하기의 순서를 고정합니다"
+    "title": "2. 배우기, 고르기, 보고하기의 순서"
   },
   {
     "id": "case",
-    "title": "3. 연습 성적이 좋은 후보와 새 자료 성적이 좋은 후보가 다릅니다"
+    "title": "3. 연습 성적이 좋은 후보와 새 자료 성적이 좋은 후보는 다르다"
   },
   {
     "id": "parts",
-    "title": "4. 자료 묶음마다 나갈 수 있는 정보가 다릅니다"
+    "title": "4. 자료 묶음마다 나갈 수 있는 정보가 다르다"
   },
   {
     "id": "why-holdout",
-    "title": "5. 선택에 쓰인 점수에는 선택한 흔적이 남습니다"
+    "title": "5. 선택에 쓰인 점수에는 선택의 흔적이 남는다"
   },
   {
     "id": "names",
-    "title": "6. 세 자료의 표준 이름은 역할을 나타냅니다"
+    "title": "6. 세 자료의 표준 이름은 역할에서 나온다"
   },
   {
     "id": "selection-feedback",
-    "title": "7. B를 선택한 뒤 마지막 200명에서 44번 틀렸습니다"
+    "title": "7. B를 고른 뒤 마지막 200명에서 44번 틀렸다"
   },
   {
     "id": "source-choice",
-    "title": "8. 공식 문서의 ‘모델 선택에 쓰지 않는다’를 사례에 적용합니다"
+    "title": "8. 공식 문서의 ‘모델 선택에 쓰지 않는다’를 이 사례에 적용해 보자"
   },
   {
     "id": "source-preprocessing",
-    "title": "9. 입력의 평균을 구할 때도 같은 경계를 유지합니다"
+    "title": "9. 입력의 평균을 구할 때도 같은 경계를 지킨다"
   },
   {
     "id": "generalization",
-    "title": "10. 점수 차이는 진단의 출발점이고 원인의 증명은 아닙니다"
+    "title": "10. 점수 차이는 진단의 출발점일 뿐 원인의 증명은 아니다"
   }
 ],
     component: () => import("@/pages/articles/ai/train-validation-test"),

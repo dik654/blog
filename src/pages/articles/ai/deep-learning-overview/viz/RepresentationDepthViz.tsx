@@ -38,8 +38,8 @@ export default function RepresentationDepthViz() {
     <VizFrame
       eyebrow="Animated representation map"
       title="층은 숫자를 버리는 것이 아니라 다음 판단에 쓸 형태로 다시 그린다"
-      description="한 단계씩 이동하며 pixel이 국소 패턴, 부분 구조, class score로 조합되는 모습을 봅니다."
-      note="그림의 edge·part 이름은 직관을 위한 예입니다. 실제 hidden coordinate 하나가 사람 개념 하나와 정확히 대응한다는 뜻은 아닙니다."
+      description="장면을 넘기며 pixel이 국소 패턴, 부분 구조, class score로 조합되는 모습을 본다."
+      note="그림의 edge·part 이름은 직관을 위한 예이다. 실제 hidden coordinate 하나가 사람 개념 하나와 정확히 대응한다는 뜻은 아니다."
     >
       <div
         id={scenes.playbackId}

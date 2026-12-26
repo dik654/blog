@@ -591,26 +591,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/deep-learning-overview": {
     entryLevel: true,
     entryNote:
-      "두 스위치 네 경우의 답을 만드는 작은 계산에서 시작해 중간 표현, 같은 입력의 추적, 원문 식 대입을 이어 갑니다.",
+      "두 스위치 네 경우의 답을 만드는 작은 계산에서 시작해 중간 표현, 같은 입력의 추적, 원문 식 대입을 이어 간다.",
     coreIdea:
-      "딥러닝의 depth는 작은 변환이 만든 중간 representation을 다음 변환이 재사용하는 함수 합성입니다. 무엇을 보존할지는 objective가 편향하며, 표현 가능성·optimization·generalization은 별도 주장입니다.",
+      "딥러닝의 depth는 작은 변환이 만든 중간 representation을 다음 변환이 재사용하는 함수 합성이다. 무엇을 보존할지는 objective가 편향하며, 표현 가능성·optimization·generalization은 별도 주장이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "representation-learning",
-        role: "Task에 쓸 중간 숫자 표현을 objective와 model parameter로 함께 학습합니다.",
+        role: "Task에 쓸 중간 숫자 표현을 objective와 model parameter로 함께 학습한다.",
       },
       {
         id: "representation-objective-bias",
-        role: "Data·target·loss가 representation이 보존할 차이를 제한하는 경계를 설명합니다.",
+        role: "Data·target·loss가 representation이 보존할 차이를 제한하는 경계를 설명한다.",
       },
       {
         id: "depth-efficiency",
-        role: "중간 계산 재사용이 특정 compositional function의 표현 비용을 줄이는 조건을 설명합니다.",
+        role: "중간 계산 재사용이 특정 compositional function의 표현 비용을 줄이는 조건을 설명한다.",
       },
       {
         id: "depth-optimization-boundary",
-        role: "표현 가능성·optimization·generalization을 서로 다른 주장으로 분리합니다.",
+        role: "표현 가능성·optimization·generalization을 서로 다른 주장으로 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -618,59 +618,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "representation-learning",
         sectionId: "names",
         intuition:
-          "Pixel 같은 원시 숫자를 다음 계산이 쓰기 좋은 중간 좌표로 바꾸고, 어떤 좌표를 만들지도 task objective로 함께 배웁니다.",
+          "Pixel 같은 원시 숫자를 다음 계산이 쓰기 좋은 중간 좌표로 바꾸고, 어떤 좌표를 만들지도 task objective로 함께 배운다.",
         workedExample:
-          "교과서의 두 스위치 예에서 (1,1)을 중간 표현 (2,1)로 바꾸면 마지막 계산 2−2×1=0이 요구한 답을 만듭니다.",
+          "교과서의 두 스위치 예에서 (1,1)을 중간 표현 (2,1)로 바꾸면 마지막 계산 2−2×1=0이 요구한 답을 만든다.",
         boundary:
-          "Hidden coordinate 하나가 사람 개념 하나와 정확히 대응하거나 모든 downstream task에 최적이라는 뜻은 아닙니다.",
+          "Hidden coordinate 하나가 사람 개념 하나와 정확히 대응하거나 모든 downstream task에 최적이라는 뜻은 아니다.",
       },
       {
         id: "representation-objective-bias",
         sectionId: "names",
         intuition:
-          "모델은 입력의 모든 차이를 보존하지 않고 현재 loss를 줄이는 데 도움이 되는 차이를 우선 남깁니다.",
+          "모델은 입력의 모든 차이를 보존하지 않고 현재 loss를 줄이는 데 도움이 되는 차이를 우선 남긴다.",
         workedExample:
-          "정답이 같은 (0,1)과 (1,0)은 중간 표현 (1,0)으로 합쳐집니다. 이번 목표에는 두 입력의 차이를 보존할 필요가 없습니다.",
+          "정답이 같은 (0,1)과 (1,0)은 중간 표현 (1,0)으로 합쳐진다. 이번 목표에는 두 입력의 차이를 보존할 필요가 없다.",
         boundary:
-          "Architecture만 보고 representation quality를 단정하지 않고 data·target·loss를 함께 기록합니다.",
+          "Architecture만 보고 representation quality를 단정하지 않고 data·target·loss를 함께 기록한다.",
       },
       {
         id: "depth-efficiency",
         sectionId: "depth",
         intuition:
-          "앞 층이 만든 작은 계산을 여러 뒤쪽 판단이 공유하면 모든 조합을 한 층에 펼치는 비용을 줄일 수 있습니다.",
+          "앞 층이 만든 작은 계산을 여러 뒤쪽 판단이 공유하면 모든 조합을 한 층에 펼치는 비용을 줄일 수 있다.",
         workedExample:
-          "같은 중간 합과 음수 제거를 네 입력에 재사용합니다. 다만 이 작은 예 자체가 깊이의 점근적 이점을 증명하지는 않습니다.",
+          "같은 중간 합과 음수 제거를 네 입력에 재사용한다. 다만 이 작은 예 자체가 깊이의 점근적 이점을 증명하지는 않는다.",
         boundary:
-          "Depth separation은 정해진 함수족·근사 조건의 표현 결과이며 실제 학습 성공을 자동 보장하지 않습니다.",
+          "Depth separation은 정해진 함수족·근사 조건의 표현 결과이며 실제 학습 성공을 자동 보장하지 않는다.",
       },
       {
         id: "depth-optimization-boundary",
         sectionId: "boundaries",
         intuition:
-          "함수를 나타낼 수 있는가, parameter를 찾을 수 있는가, 새 data에도 유지되는가는 서로 다른 질문입니다.",
+          "함수를 나타낼 수 있는가, parameter를 찾을 수 있는가, 새 data에도 유지되는가는 서로 다른 질문이다.",
         workedExample:
-          "더 깊은 network가 target function을 작게 표현해도 poor initialization으로 training loss가 더 높을 수 있습니다.",
+          "더 깊은 network가 target function을 작게 표현해도 poor initialization으로 training loss가 더 높을 수 있다.",
         boundary:
-          "Parameter 수 하나만 맞춘 실험으로 depth의 보편적 우월성을 주장하지 않습니다.",
+          "Parameter 수 하나만 맞춘 실험으로 depth의 보편적 우월성을 주장하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "문제와 중간값",
         relation:
-          "네 입력을 바로 더해서 풀 수 없는 이유를 먼저 확인하고, 다음 계산에 유용한 숫자로 바꿉니다.",
+          "네 입력을 바로 더해서 풀 수 없는 이유를 먼저 확인하고, 다음 계산에 유용한 숫자로 바꾼다.",
         concepts: ["representation-learning", "representation-objective-bias"],
       },
       {
         label: "같은 입력 추적",
-        relation: "(1,1)이 (2,1)을 거쳐 0이 되는 과정을 원문 식과 대조합니다.",
+        relation: "(1,1)이 (2,1)을 거쳐 0이 되는 과정을 원문 식과 대조한다.",
         concepts: ["depth-efficiency"],
       },
       {
         label: "가능성과 실제 학습",
         relation:
-          "정답을 표현할 수 있음과 그 수를 배우거나 새 자료에 적용할 수 있음을 구별합니다.",
+          "정답을 표현할 수 있음과 그 수를 배우거나 새 자료에 적용할 수 있음을 구별한다.",
         concepts: ["depth-optimization-boundary"],
       },
     ],
@@ -678,7 +678,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 (1,1)이 중간 표현 (2,1)을 거쳐 답 0이 되는 과정을 설명하세요.",
+          "입력 (1,1)이 중간 표현 (2,1)을 거쳐 답 0이 되는 과정을 설명해 보자.",
         answerChecklist: [
           "합 복사 (2,2)",
           "이동 (2,1)",
@@ -691,7 +691,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 사진에 다른 objective를 주면 representation이 달라질 수 있는 이유를 설명하세요.",
+          "같은 사진에 다른 objective를 주면 representation이 달라질 수 있는 이유를 설명해 보자.",
         answerChecklist: [
           "data",
           "target",
@@ -705,7 +705,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(0,1)과 (1,0)이 같은 중간 표현으로 합쳐져도 이번 목표를 풀 수 있는 이유를 설명하세요.",
+          "(0,1)과 (1,0)이 같은 중간 표현으로 합쳐져도 이번 목표를 풀 수 있는 이유를 설명해 보자.",
         answerChecklist: [
           "둘 다 정답 1",
           "중간 표현 (1,0)",
@@ -720,7 +720,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "x→h1→h2→ŷ에서 각 화살표와 중간 h의 역할을 설명하세요.",
+        question: "x→h1→h2→ŷ에서 각 화살표와 중간 h의 역할을 설명해 보자.",
         answerChecklist: [
           "layer transform",
           "intermediate representation",
@@ -733,7 +733,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Edge→texture→part 예에서 depth efficiency가 생기는 지점을 찾으세요.",
+          "Edge→texture→part 예에서 depth efficiency가 생기는 지점을 찾아보자.",
         answerChecklist: [
           "small transform",
           "shared intermediate",
@@ -746,7 +746,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "표현 가능성·optimization·generalization이 답하는 질문을 각각 구분하세요.",
+          "표현 가능성·optimization·generalization이 답하는 질문을 각각 구분해 보자.",
         answerChecklist: [
           "can represent",
           "can find parameters",
@@ -759,7 +759,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "얕고 넓은 model과 깊고 좁은 model의 표현 비용을 공정하게 비교하는 조건을 설계하세요.",
+          "얕고 넓은 model과 깊고 좁은 model의 표현 비용을 공정하게 비교하는 조건을 설계해 보자.",
         answerChecklist: [
           "target function family",
           "approximation error",
@@ -773,7 +773,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Classification objective를 바꿨을 때 representation shift를 검증하는 실험을 설계하세요.",
+          "Classification objective를 바꿨을 때 representation shift를 검증하는 실험을 설계해 보자.",
         answerChecklist: [
           "same data",
           "different target/loss",
@@ -787,7 +787,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Depth separation theorem이 현실 training 결과를 직접 보장하지 않는 이유를 설명하세요.",
+          "Depth separation theorem이 현실 training 결과를 직접 보장하지 않는 이유를 설명해 보자.",
         answerChecklist: [
           "constructed function family",
           "approximation condition",
@@ -799,7 +799,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "더 깊은 candidate를 채택할 release evidence를 작성하세요.",
+        question: "더 깊은 candidate를 채택할 release evidence를 작성해 보자.",
         answerChecklist: [
           "same data/objective",
           "training compute",
@@ -846,15 +846,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Deep Learning 6.1 · Learning XOR",
         href: "https://www.deeplearningbook.org/contents/mlp.html",
         problem:
-          "한 번의 affine 계산으로 풀 수 없는 네 입력의 관계를 표현하는 문제입니다.",
+          "한 번의 affine 계산으로 풀 수 없는 네 입력의 관계를 표현하는 문제이다.",
         contribution:
-          "두 중간 좌표와 비선형 변환으로 같은 마지막 계산이 네 정답을 내는 실제 수치 해를 보입니다.",
+          "두 중간 좌표와 비선형 변환으로 같은 마지막 계산이 네 정답을 내는 실제 수치 해를 보인다.",
         assumptions:
-          "모든 이진 입력을 학습 자료에 포함하고 원문이 정한 가중치 해를 대입합니다.",
+          "모든 이진 입력을 학습 자료에 포함하고 원문이 정한 가중치 해를 대입한다.",
         evidenceScope:
-          "식 (6.3)–(6.11)의 표현 가능성과 수치 대조이며 학습 실험은 아닙니다.",
+          "식 (6.3)–(6.11)의 표현 가능성과 수치 대조이며 학습 실험은 아니다.",
         notClaim:
-          "임의 초기값에서 이 해를 찾거나 새 자료에 일반화한다고 보장하지 않습니다.",
+          "임의 초기값에서 이 해를 찾거나 새 자료에 일반화한다고 보장하지 않는다.",
         sectionId: "source-xor",
       },
     ],
@@ -172149,107 +172149,107 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/supervised-learning-loop": {
     entryLevel: true,
     entryNote:
-      "두 쌍 (1,2), (2,4)와 공통 수 1을 사용해 답·오차·변화율·갱신을 손으로 계산합니다. 모든 가정 수치를 원문 식에 다시 넣어 확인합니다.",
+      "두 쌍 (1,2), (2,4)와 공통 수 1을 써서 답·오차·변화율·갱신을 손으로 계산한다. 모든 가정 수치를 원문 식에 다시 넣어 확인한다.",
     coreIdea:
-      "지도학습 한 step은 input·target example을 batch로 묶고 같은 parameterized model로 prediction을 만든 뒤, loss의 gradient를 계산해 optimizer가 parameter를 갱신하는 반복입니다. Inference는 parameter를 고정하고 forward만 재사용합니다.",
+      "지도학습의 한 step은 input·target example을 batch로 묶고 같은 parameterized model로 prediction을 만든 뒤, loss의 gradient를 계산해 optimizer가 parameter를 갱신하는 반복이다. Inference는 parameter를 고정하고 forward만 재사용한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "feature-target",
-        role: "한 example에서 model이 받는 input과 맞혀야 할 target을 분리합니다.",
+        role: "한 example에서 model이 받는 input과 맞혀야 할 target을 분리한다.",
       },
       {
         id: "tensor-batch",
-        role: "값의 axis 의미와 여러 example을 묶는 batch axis를 구분합니다.",
+        role: "값의 axis 의미와 여러 example을 묶는 batch axis를 구분한다.",
       },
       {
         id: "parameterized-model",
-        role: "입력과 조절 가능한 parameter로 prediction을 만드는 함수를 읽습니다.",
+        role: "입력과 조절 가능한 parameter로 prediction을 만드는 함수를 읽는다.",
       },
       {
         id: "forward-pass",
-        role: "현재 parameter로 prediction과 backward용 중간값을 만드는 실행을 구분합니다.",
+        role: "현재 parameter로 prediction과 backward용 중간값을 만드는 실행을 구분한다.",
       },
       {
         id: "training-step",
-        role: "Forward·loss·backward·optimizer update를 한 반복으로 연결합니다.",
+        role: "Forward·loss·backward·optimizer update를 한 반복으로 연결한다.",
       },
       {
         id: "inference",
-        role: "학습 뒤 parameter를 고정하고 forward만 쓰는 사용 경계를 분리합니다.",
+        role: "학습 뒤 parameter를 고정하고 forward만 쓰는 사용 경계를 분리한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "feature-target",
         sectionId: "names",
-        intuition: "문제에 주어진 정보가 input이고 채점 기준이 target입니다.",
+        intuition: "문제에 주어진 정보가 input이고 채점 기준이 target이다.",
         workedExample:
-          "두 행의 관측값 x=(1,2)와 비교할 정답 y=(2,4)를 분리합니다. 답을 만드는 경로에는 정답을 전달하지 않습니다 (가정).",
+          "두 행의 관측값 x=(1,2)와 비교할 정답 y=(2,4)를 분리한다. 답을 만드는 경로에는 정답을 전달하지 않는다 (가정).",
         boundary:
-          "Target이 input에 섞이면 leakage이며 self-supervised target은 사람이 붙인 label과 다를 수 있습니다.",
+          "Target이 input에 섞이면 leakage이며, self-supervised target은 사람이 붙인 label과 다를 수 있다.",
       },
       {
         id: "tensor-batch",
         sectionId: "tensor-batch",
         intuition:
-          "축의 뜻을 가진 숫자 배열이 tensor이고 example 여러 개를 쌓은 축이 batch입니다.",
-        workedExample: "사진 32장의 B×C×H×W는 32×3×224×224입니다.",
+          "축의 뜻을 가진 숫자 배열이 tensor이고 example 여러 개를 쌓은 축이 batch이다.",
+        workedExample: "사진 32장의 B×C×H×W는 32×3×224×224이다.",
         boundary:
-          "Axis 순서는 framework·model contract에 따라 달라 숫자만 보고 의미를 단정하지 않습니다.",
+          "Axis 순서는 framework·model contract에 따라 달라지므로 숫자만 보고 의미를 단정하지 않는다.",
       },
       {
         id: "parameterized-model",
         sectionId: "names",
-        intuition: "같은 계산 틀의 조절 가능한 숫자 θ가 parameter입니다.",
+        intuition: "같은 계산 틀의 조절 가능한 숫자 θ가 parameter이다.",
         workedExample:
-          "같은 θ=1을 두 행에 적용해 fθ(1)=1, fθ(2)=2를 얻습니다. 이동 크기 0.1은 θ와 다른 설정입니다 (가정).",
+          "같은 θ=1을 두 행에 적용해 fθ(1)=1, fθ(2)=2를 얻는다. 이동 크기 0.1은 θ와 다른 설정이다 (가정).",
         boundary:
-          "Learning rate·layer 수는 보통 gradient가 직접 고치는 parameter가 아닙니다.",
+          "Learning rate·layer 수는 보통 gradient가 직접 고치는 parameter가 아니다.",
       },
       {
         id: "forward-pass",
         sectionId: "training-step",
         intuition:
-          "현재 θ를 바꾸지 않고 input을 prediction과 중간값으로 보내는 순방향 계산입니다.",
+          "현재 θ를 바꾸지 않고 input을 prediction과 중간값으로 보내는 순방향 계산이다.",
         workedExample:
-          "θ=1을 고정해 예측 (1,2)를 먼저 계산하고, 두 행의 gradient를 모두 모은 뒤에만 θ를 바꿉니다 (가정).",
-        boundary: "Prediction을 만들 뿐 parameter update 자체가 아닙니다.",
+          "θ=1을 고정해 예측 (1,2)를 먼저 계산하고, 두 행의 gradient를 모두 모은 뒤에만 θ를 바꾼다 (가정).",
+        boundary: "Prediction을 만들 뿐 parameter update 자체가 아니다.",
       },
       {
         id: "training-step",
         sectionId: "training-step",
         intuition:
-          "현재 답을 만들고 오차와 책임을 계산한 뒤 parameter를 한 번 움직이는 반복입니다.",
+          "현재 답을 만들고 오차와 책임을 계산한 뒤 parameter를 한 번 움직이는 반복이다.",
         workedExample:
-          "개별 손실 (0.5,2)의 평균은 1.25, gradient 평균은 −2.5, 이동 크기 0.1로 새 θ=1.25, 새 평균 손실은 0.703125입니다 (가정).",
+          "개별 손실 (0.5,2)의 평균은 1.25, gradient 평균은 −2.5이고, 이동 크기 0.1로 새 θ=1.25, 새 평균 손실은 0.703125이다 (가정).",
         boundary:
-          "한 step loss 감소가 generalization 향상을 보장하지 않습니다.",
+          "한 step에서 loss가 줄었다고 generalization 향상이 보장되지는 않는다.",
       },
       {
         id: "inference",
         sectionId: "inference",
-        intuition: "학습한 θ를 고정하고 새 input의 prediction만 계산합니다.",
+        intuition: "학습한 θ를 고정하고 새 input의 prediction만 계산한다.",
         workedExample:
-          "갱신한 θ=1.25를 고정하고 입력 3만 넣으면 3.75가 나옵니다. 정답이나 backward 없이 예측합니다 (가정).",
+          "갱신한 θ=1.25를 고정하고 입력 3만 넣으면 3.75가 나온다. 정답이나 backward 없이 예측한다 (가정).",
         boundary:
-          "Update가 없어도 KV cache·batch·latency·memory 같은 runtime state는 남을 수 있습니다.",
+          "Update가 없어도 KV cache·batch·latency·memory 같은 runtime state는 남을 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Example",
-        relation: "Input과 target 역할을 먼저 고정합니다.",
+        relation: "Input과 target 역할을 먼저 고정한다.",
         concepts: ["feature-target"],
       },
       {
         label: "01 Shape",
-        relation: "Example을 tensor batch로 묶고 같은 model을 적용합니다.",
+        relation: "Example을 tensor batch로 묶고 같은 model을 적용한다.",
         concepts: ["tensor-batch", "parameterized-model"],
       },
       {
         label: "02 Step",
-        relation: "Forward 뒤 loss·backward·update를 연결합니다.",
+        relation: "Forward 뒤에 loss·backward·update를 연결한다.",
         concepts: [
           "forward-pass",
           "loss-objective",
@@ -172261,14 +172261,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 Use",
         relation:
-          "Update가 있는 training과 고정 parameter inference를 분리합니다.",
+          "Update가 있는 training과 parameter를 고정한 inference를 분리한다.",
         concepts: ["training-step", "inference"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "고양이 분류의 input x와 target y를 구분하세요.",
+        question: "고양이 분류에서 input x와 target y를 구분해 보자.",
         answerChecklist: [
           "pixel tensor",
           "class label",
@@ -172280,7 +172280,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Parameterized model의 θ와 hyperparameter를 구분하세요.",
+        question: "Parameterized model의 θ와 hyperparameter를 구분해 보자.",
         answerChecklist: [
           "weight/bias",
           "gradient-updated",
@@ -172292,7 +172292,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "32×3×224×224의 axis 의미를 설명하세요.",
+        question: "32×3×224×224의 axis 의미를 설명해 보자.",
         answerChecklist: [
           "batch 32",
           "channel 3",
@@ -172306,7 +172306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 입력 1과 2에 θ=1을 적용한 예측과, forward 단계에서 바꾸지 않는 값을 설명하세요.",
+          "두 입력 1과 2에 θ=1을 적용한 예측과, forward 단계에서 바꾸지 않는 값을 설명해 보자.",
         answerChecklist: [
           "예측 1과 2",
           "θ=1 고정",
@@ -172319,7 +172319,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 행의 오차로 평균 gradient −2.5와 새 θ=1.25를 계산하는 과정을 설명하세요.",
+          "두 행의 오차로 평균 gradient −2.5와 새 θ=1.25를 계산하는 과정을 설명해 보자.",
         answerChecklist: [
           "개별 gradient −1과 −4",
           "평균 −2.5",
@@ -172332,7 +172332,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Training과 inference가 공유하고 다르게 보존하는 state를 설명하세요.",
+          "Training과 inference가 공유하는 state와 다르게 보존하는 state를 설명해 보자.",
         answerChecklist: [
           "forward shared",
           "parameter fixed",
@@ -172345,7 +172345,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Batch mean과 sum reduction이 gradient scale을 어떻게 바꾸는지 설명하세요.",
+          "Batch mean과 sum reduction이 gradient scale을 어떻게 바꾸는지 설명해 보자.",
         answerChecklist: [
           "sum contributions",
           "divide by B",
@@ -172358,7 +172358,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Shape는 맞지만 batch와 channel axis를 바꾼 반례를 진단하세요.",
+          "Shape는 맞지만 batch와 channel axis를 바꾼 반례를 진단해 보자.",
         answerChecklist: [
           "axis semantics",
           "model contract",
@@ -172371,7 +172371,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Self-supervised target이 supervised label과 다른 경계를 설계하세요.",
+          "Self-supervised target이 supervised label과 다른 경계를 설계해 보자.",
         answerChecklist: [
           "target derived from input",
           "no human label required",
@@ -172384,7 +172384,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Training loop의 재현 receipt와 inference handoff를 작성하세요.",
+          "Training loop의 재현 receipt와 inference handoff를 작성해 보자.",
         answerChecklist: [
           "data/batch",
           "parameter revision",
@@ -172403,24 +172403,24 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Deep Learning Book · Machine Learning Basics",
         href: "https://www.deeplearningbook.org/contents/ml.html",
         problem:
-          "Supervised learning의 data·model·objective 역할을 구분합니다.",
+          "Supervised learning의 data·model·objective 역할을 구분한다.",
         contribution:
-          "Learning algorithm과 generalization을 공통 표기로 정리합니다.",
+          "Learning algorithm과 generalization을 공통 표기로 정리한다.",
         assumptions:
-          "명시된 data-generating process와 loss·model family입니다.",
-        evidenceScope: "Supervised learning 기본 정의 범위입니다.",
-        notClaim: "특정 architecture·optimizer의 우월성 보장이 아닙니다.",
+          "명시된 data-generating process와 loss·model family가 전제이다.",
+        evidenceScope: "Supervised learning의 기본 정의 범위이다.",
+        notClaim: "특정 architecture·optimizer의 우월성을 보장하지 않는다.",
         sectionId: "paper-supervised-learning",
       },
       {
         title: "Automatic Differentiation in Machine Learning: a Survey",
         href: "https://jmlr.org/papers/v18/17-468.html",
-        problem: "Derivative 계산과 optimization update를 구분합니다.",
+        problem: "Derivative 계산과 optimization update를 구분한다.",
         contribution:
-          "Forward·reverse accumulation과 computational graph 비용을 정리합니다.",
-        assumptions: "Primitive derivative와 추적 가능한 program입니다.",
-        evidenceScope: "Autodiff 원리와 implementation taxonomy입니다.",
-        notClaim: "Optimizer 수렴이나 generalization을 보장하지 않습니다.",
+          "Forward·reverse accumulation과 computational graph 비용을 정리한다.",
+        assumptions: "Primitive derivative와 추적 가능한 program이 전제이다.",
+        evidenceScope: "Autodiff 원리와 implementation taxonomy를 다룬다.",
+        notClaim: "Optimizer 수렴이나 generalization을 보장하지 않는다.",
         sectionId: "paper-autodiff-survey",
       },
     ],
@@ -172428,26 +172428,26 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/train-validation-test": {
     entryLevel: true,
     entryNote:
-      "1,200명을 800/200/200으로 나눈 가정 사례에서 후보 A·B 선택과 최종 오답 44/200을 추적합니다. 파일 비율보다 정보가 결정을 바꾸는 방향을 먼저 봅니다.",
+      "1,200명을 800/200/200으로 나눈 가정 사례에서 후보 A·B 선택과 최종 오답 44/200을 추적한다. 파일 비율보다 정보가 결정을 바꾸는 방향을 먼저 본다.",
     coreIdea:
-      "Train은 parameter 학습, validation은 candidate 선택, test는 선택 종료 뒤 final assessment를 소유합니다. Validation feedback과 test 재사용을 기록해야 generalization evidence를 독립적으로 해석할 수 있습니다.",
+      "Train은 parameter 학습, validation은 candidate 선택, test는 선택 종료 뒤 final assessment를 맡는다. Validation feedback과 test 재사용을 기록해야 generalization evidence를 독립적으로 해석할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "train-validation-test",
-        role: "Parameter 학습·candidate 선택·final assessment data를 분리합니다.",
+        role: "Parameter 학습·candidate 선택·final assessment data를 분리한다.",
       },
       {
         id: "validation-selection-feedback",
-        role: "Validation score가 hyperparameter·checkpoint 선택으로 돌아가는 경로를 기록합니다.",
+        role: "Validation score가 hyperparameter·checkpoint 선택으로 돌아가는 경로를 기록한다.",
       },
       {
         id: "test-set-reuse-contamination",
-        role: "Test 결과를 본 뒤 설정을 바꾸면 독립 final evidence를 잃는 경계를 설명합니다.",
+        role: "Test 결과를 본 뒤 설정을 바꾸면 독립 final evidence를 잃는 경계를 설명한다.",
       },
       {
         id: "generalization",
-        role: "학습에 직접 쓰지 않은 같은 목표의 새 data에서 성능을 유지하는 능력을 구분합니다.",
+        role: "학습에 직접 쓰지 않은 같은 목표의 새 data에서 성능을 유지하는 능력을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -172455,62 +172455,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "train-validation-test",
         sectionId: "names",
         intuition:
-          "문제집은 weight를 배우고 모의고사는 선택을 조정하며 마지막 시험은 결정이 끝날 때까지 잠급니다.",
+          "문제집은 weight를 배우고 모의고사는 선택을 조정하며 마지막 시험은 결정이 끝날 때까지 잠가 둔다.",
         workedExample:
-          "Train 800명으로 A와 B를 학습하고 validation 200명의 오답 40·30으로 B를 고른 뒤 test 200명에서 44번 틀린 결과 22%를 보고합니다 (가정).",
+          "Train 800명으로 A와 B를 학습하고 validation 200명의 오답 40·30으로 B를 고른 뒤 test 200명에서 44번 틀린 결과 22%를 보고한다 (가정).",
         boundary:
-          "고정 random 비율이 모든 group·time deployment에 맞는다는 뜻은 아닙니다.",
+          "고정 random 비율이 모든 group·time deployment에 맞는다는 뜻은 아니다.",
       },
       {
         id: "validation-selection-feedback",
         sectionId: "selection-feedback",
         intuition:
-          "Gradient에 쓰지 않아도 score를 보고 후보를 고르면 validation 정보가 procedure로 돌아갑니다.",
+          "Gradient에 쓰지 않아도 score를 보고 후보를 고르면 validation 정보가 procedure로 돌아간다.",
         workedExample:
-          "A의 train 오답률 10%가 B의 15%보다 낮아도, 사전 기준인 validation 오답률 20%와 15%를 비교해 B를 선택합니다 (가정).",
+          "A의 train 오답률 10%가 B의 15%보다 낮아도, 사전 기준인 validation 오답률 20%와 15%를 비교해 B를 선택한다 (가정).",
         boundary:
-          "반복 tuning은 validation noise에도 맞출 수 있어 시도 횟수와 선택 규칙을 기록합니다.",
+          "반복 tuning은 validation noise에도 맞출 수 있으므로 시도 횟수와 선택 규칙을 기록한다.",
       },
       {
         id: "test-set-reuse-contamination",
         sectionId: "selection-feedback",
         intuition:
-          "마지막 시험 점수를 보고 답안 규칙을 고치면 그 시험은 더 이상 마지막 시험이 아닙니다.",
+          "마지막 시험 점수를 보고 답안 규칙을 고치면 그 시험은 더 이상 마지막 시험이 아니다.",
         workedExample:
-          "Test 오답률 22%를 본 뒤 B의 판정 기준을 고치면 그 200명은 선택에 사용된 자료가 되며 별도의 보지 않은 자료가 필요합니다 (가정).",
+          "Test 오답률 22%를 본 뒤 B의 판정 기준을 고치면 그 200명은 선택에 사용된 자료가 되며 별도의 보지 않은 자료가 필요하다 (가정).",
         boundary:
-          "Bug fix라도 test feedback 이후라면 adaptation으로 기록합니다.",
+          "Bug fix라도 test feedback 이후라면 adaptation으로 기록한다.",
       },
       {
         id: "generalization",
         sectionId: "generalization",
         intuition:
-          "연습 답을 외운 것이 아니라 같은 목표의 새 example에도 규칙을 적용하는 능력입니다.",
-        workedExample: "Train accuracy 100%, test 70%면 observed gap이 큽니다.",
+          "연습 답을 외운 것이 아니라 같은 목표의 새 example에도 규칙을 적용하는 능력이다.",
+        workedExample: "Train accuracy 100%, test 70%면 observed gap이 크다.",
         boundary:
-          "한 test score가 distribution shift와 미래 배포를 자동 보장하지 않습니다.",
+          "한 test score가 distribution shift와 미래 배포를 자동으로 보장하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Roles",
-        relation: "세 split이 바꿀 수 있는 결정을 분리합니다.",
+        relation: "세 split이 바꿀 수 있는 결정을 분리한다.",
         concepts: ["train-validation-test"],
       },
       {
         label: "01 Feedback",
         relation:
-          "Validation이 candidate selection으로 돌아오는 경로를 기록합니다.",
+          "Validation이 candidate selection으로 돌아오는 경로를 기록한다.",
         concepts: ["validation-selection-feedback"],
       },
       {
         label: "02 Final",
-        relation: "Test feedback의 재사용 오염을 차단합니다.",
+        relation: "Test feedback의 재사용 오염을 차단한다.",
         concepts: ["test-set-reuse-contamination"],
       },
       {
         label: "03 Evidence",
-        relation: "학습 밖 성능과 실제 split unit 경계를 연결합니다.",
+        relation: "학습 밖 성능과 실제 split unit 경계를 연결한다.",
         concepts: ["generalization", "deployment-matched-validation-risk"],
       },
     ],
@@ -172518,7 +172518,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Train·validation·test가 각각 바꿀 수 있는 결정을 설명하세요.",
+          "Train·validation·test가 각각 바꿀 수 있는 결정은 무엇인가?",
         answerChecklist: [
           "parameter",
           "candidate/hyperparameter",
@@ -172531,7 +172531,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validation으로 checkpoint를 선택하는 것이 feedback인 이유를 설명하세요.",
+          "Validation으로 checkpoint를 선택하는 것이 feedback인 이유는 무엇인가?",
         answerChecklist: [
           "score observed",
           "candidate selection",
@@ -172543,7 +172543,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Test score를 보고 threshold를 바꾼 뒤 필요한 조치를 쓰세요.",
+        question: "Test score를 보고 threshold를 바꾼 뒤 필요한 조치는 무엇인가?",
         answerChecklist: [
           "test reused",
           "now selection data",
@@ -172555,7 +172555,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Training score와 generalization을 구분하세요.",
+        question: "Training score와 generalization은 어떻게 다른가?",
         answerChecklist: [
           "seen data fit",
           "unseen same goal",
@@ -172568,7 +172568,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validation loss .4와 train loss .25의 observed gap을 계산하세요.",
+          "Validation loss .4와 train loss .25의 observed gap은 얼마인가?",
         answerChecklist: [
           ".15",
           "same metric",
@@ -172580,7 +172580,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "새 row·새 사람·미래 배포에 맞는 split unit을 구분하세요.",
+        question: "새 row·새 사람·미래 배포에 맞는 split unit은 각각 무엇인가?",
         answerChecklist: [
           "random candidate",
           "group",
@@ -172593,7 +172593,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validation을 100회 반복 tuning할 때 생기는 selection optimism과 기록 항목을 설명하세요.",
+          "Validation을 100회 반복 tuning할 때 생기는 selection optimism과 기록 항목은 무엇인가?",
         answerChecklist: [
           "noise selection",
           "attempt count",
@@ -172606,7 +172606,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "Test reuse incident의 evidence ledger를 작성하세요.",
+        question: "Test reuse incident의 evidence ledger에는 무엇을 적어야 하는가?",
         answerChecklist: [
           "first access time",
           "observed metric",
@@ -172620,7 +172620,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "큰 observed gap의 overfitting·shift·leakage 가설을 분리하는 검사를 설계하세요.",
+          "큰 observed gap의 overfitting·shift·leakage 가설은 어떤 검사로 가르는가?",
         answerChecklist: [
           "learning curves",
           "split distribution",
@@ -172634,7 +172634,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cross-validation으로 넘길 것과 final test로 남길 것을 구분하세요.",
+          "Cross-validation으로 넘길 것과 final test로 남길 것은 각각 무엇인가?",
         answerChecklist: [
           "selection procedure",
           "fold-local fit",
@@ -172656,13 +172656,13 @@ export const ARTICLE_LEARNING: Readonly<
           "The Elements of Statistical Learning · Model Assessment and Selection",
         href: "https://hastie.su.domains/ElemStatLearn/",
         problem:
-          "Training error와 generalization error, model selection과 assessment를 구분합니다.",
+          "Training error와 generalization error, model selection과 assessment를 구분한다.",
         contribution:
-          "Training·validation·test 역할과 bias–variance 관점을 정리합니다.",
-        assumptions: "Statistical learning의 sampling·loss 조건입니다.",
-        evidenceScope: "교과서의 model assessment·selection 원리입니다.",
+          "Training·validation·test 역할과 bias–variance 관점을 정리한다.",
+        assumptions: "Statistical learning의 sampling·loss 조건이다.",
+        evidenceScope: "교과서의 model assessment·selection 원리다.",
         notClaim:
-          "고정 random 비율이 모든 group·time deployment에 맞는다는 뜻은 아닙니다.",
+          "고정 random 비율이 모든 group·time deployment에 맞는다는 뜻은 아니다.",
         sectionId: "paper-train-test",
       },
       {
@@ -172670,12 +172670,12 @@ export const ARTICLE_LEARNING: Readonly<
           "Cross-Validation: What Does It Estimate and How Well Does It Do It?",
         href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11412612/",
         problem:
-          "CV가 특정 fitted model과 learning procedure 중 무엇의 error를 추정하는지 구분합니다.",
-        contribution: "CV estimand와 uncertainty를 분석합니다.",
-        assumptions: "논문의 OLS theorem과 CV construction 조건입니다.",
-        evidenceScope: "논문이 분석한 estimand·coverage 범위입니다.",
+          "CV가 특정 fitted model과 learning procedure 중 무엇의 error를 추정하는지 구분한다.",
+        contribution: "CV estimand와 uncertainty를 분석한다.",
+        assumptions: "논문의 OLS theorem과 CV construction 조건이다.",
+        evidenceScope: "논문이 분석한 estimand·coverage 범위다.",
         notClaim:
-          "모든 learner의 finite-sample equality나 독립 test 대체를 보장하지 않습니다.",
+          "모든 learner의 finite-sample equality나 독립 test 대체를 보장하지는 않는다.",
         sectionId: "paper-cv-estimand",
       },
     ],

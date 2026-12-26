@@ -1767,7 +1767,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "핵심 논문",
       href: "https://www.deeplearningbook.org/contents/mlp.html",
-      note: "6.1절 식 (6.3)–(6.11)의 중간값을 같은 입력에 적용합니다.",
+      note: "6.1절 식 (6.3)–(6.11)의 중간값을 같은 입력에 적용한다.",
       label: "Deep Learning 6.1 · 실제 XOR 계산",
     },
   ],
@@ -12196,7 +12196,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "공식 문서",
       href: "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
-      note: "2026-10-04 확인. Test를 선택에 쓰지 않는 실제 문구와 train-only 전처리 원칙을 800/200/200명 사례에 적용합니다.",
+      note: "2026-10-04 확인. Test를 선택에 쓰지 않는 실제 문구와 train-only 전처리 원칙을 800/200/200명 사례에 적용한다.",
       label: "scikit-learn · Common pitfalls 12.1–12.2.1",
     },
   ],

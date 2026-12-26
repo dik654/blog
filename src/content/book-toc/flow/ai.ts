@@ -8,6 +8,8 @@ import { THEORY_VOLUME_FLOW_SHORT } from "./ai/volume-theory.shorts.ts";
 import { THEORY_WHAT_FLOW_SHORT } from "./ai/part-theory-what.shorts.ts";
 import { TOKEN_TO_NEXT_TOKEN_FLOW_SHORT } from "./ai/chapter-token-to-next-token.shorts.ts";
 import { WORD_VECTORS_FLOW_SHORT } from "./ai/chapter-word-vectors.shorts.ts";
+import { THEORY_WHY_FLOW_SHORT } from "./ai/part-theory-why.shorts.ts";
+import { LEARNING_LOOP_FLOW_SHORT } from "./ai/chapter-learning-loop.shorts.ts";
 
 const targets = (...ids: readonly (string | null)[]): readonly FlowScene[] => ids.map((target) => ({ target }));
 
@@ -86,6 +88,23 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "word2vec", position: { input: "단어 번호", label: "Word2Vec", output: "입력 벡터" } },
       { target: "distributional-semantics", position: { input: "주변 단어", label: "분포 의미론", output: "빈도 벡터" } },
+    ],
+  },
+  {
+    layer: "part",
+    id: "theory-why",
+    spec: THEORY_WHY_FLOW_SHORT,
+    scenes: targets(null, "learning-loop", "linear-algebra", "derivatives", "probability", "neural-networks", "optimization"),
+  },
+  {
+    layer: "chapter",
+    id: "learning-loop",
+    spec: LEARNING_LOOP_FLOW_SHORT,
+    scenes: [
+      { target: null },
+      { target: "deep-learning-overview", position: { input: "스위치 둘", label: "표현", output: "답 0 또는 1" } },
+      { target: "supervised-learning-loop", position: { input: "예측과 정답", label: "학습", output: "고친 값" } },
+      { target: "train-validation-test", position: { input: "새 자료", label: "평가", output: "오답률" } },
     ],
   },
 ];

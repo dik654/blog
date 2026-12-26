@@ -12,8 +12,8 @@ export default function TrainingLoopViz() {
     <VizFrame
       eyebrow="Animated training loop"
       title="한 example의 뜻을 지킨 채 batch로 묶고, 같은 model을 통과시켜 한 번 update한다"
-      description="각 장면은 새 용어 하나만 추가합니다. 마지막 장면에서만 네 단계를 하나의 반복으로 연결합니다."
-      note="Batch는 여러 example을 계산상 묶는 축입니다. Batch의 row마다 서로 다른 model을 쓰는 것이 아닙니다."
+      description="각 장면은 새 용어 하나만 더하고, 마지막 장면에서만 네 단계를 하나의 반복으로 잇는다."
+      note="Batch는 여러 example을 계산상 묶는 축이다. Batch의 row마다 서로 다른 model을 쓰는 것이 아니다."
     >
       <div
         id={scenes.playbackId}
