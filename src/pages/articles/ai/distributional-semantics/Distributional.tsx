@@ -1,5 +1,7 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import ContextMatrixViz from "./viz/ContextMatrixViz";
+import { DISTRIBUTIONAL_CONTEXT_SHORT } from "./viz/distributional.shorts";
 import WeightingViz from "./viz/WeightingViz";
 import WindowCountViz from "./viz/WindowCountViz";
 
@@ -7,21 +9,23 @@ export default function Distributional() {
   return (
     <section id="distributional" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Context를 정의하고 세는 순간 representation의 inductive bias가 결정된다
+        Context를 정의하고 세는 순간 정해지는 representation의 inductive bias
       </h2>
+
+      <ShortExplainer spec={DISTRIBUTIONAL_CONTEXT_SHORT} />
 
       <ContextMatrixViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">
-          Word–context matrix의 row는 target 단어, column은 context feature입니다. Symmetric window를 쓰면 좌우 주변 token을
-          세고 directional window는 left·right를 다른 feature로 둘 수 있습니다. Dependency context는 “목적어-of-먹다”처럼 문법 관계를
-          보존하고 term–document matrix는 같은 문서에 등장하는 주제적 관계를 강조합니다.
+          Word–context matrix에서 row는 target 단어, column은 context feature다. symmetric window는 좌우 주변 token을 모두 세고,
+          directional window는 left와 right를 서로 다른 feature로 나눌 수 있다. dependency context는 “목적어-of-먹다”처럼 문법 관계를
+          그대로 남기고, term–document matrix는 같은 문서에 등장한다는 주제적 관계를 앞세운다.
         </p>
         <p className="leading-8">
-          이 글의 교육용 장부에서는 고양이·강아지 row 합이 각각 7이고 행성 row 합은 5입니다. 반려·먹이 column 합은 각각 7, 공전은 5라서 전체 사건 수는
-          19입니다. 이 숫자를 얻기 전에 window를 넓히거나 방향을 나누면 열과 count가 함께 달라집니다. 그 관계가 현재 task에 필요한 문법 관계인지 단순한 같은
-          문서의 주제 관계인지는 별도로 검증해야 합니다.
+          이 글의 교육용 장부에서 고양이·강아지 row 합은 각각 7이고 행성 row 합은 5이다. 반려·먹이 column 합이 각각 7, 공전이 5라서 전체 사건 수는
+          19다. 이 숫자를 얻기 전에 window를 넓히거나 방향을 나누면 열과 count가 함께 달라진다. 어느 쪽이 현재 task에 필요한 문법 관계이고 어느 쪽이 단순히 같은
+          문서에 있다는 주제 관계인지는 따로 검증해야 한다.
         </p>
       </div>
 
@@ -31,9 +35,9 @@ export default function Distributional() {
         question="Corpus token sequence에서 word–context matrix의 한 cell은 어떻게 누적되는가?"
         idea={
           <>
-            각 target position t 주변의 offset δ를 순회하고 target이 w, 이웃이
-            c일 때 cell을 증가시킵니다. 거리 weight를 두면 가까운 context가 더
-            크게 기여합니다.
+            target position t마다 주변 offset δ를 돌면서 target이 w이고 이웃이
+            c이면 그 cell을 올린다. 거리 weight를 두면 가까운 context가 더
+            크게 기여한다.
           </>
         }
         formula={String.raw`\begin{aligned}X_{wc}&=\sum_t\sum_{\delta\in\mathcal W}\omega(\delta)I_{t,\delta}\\I_{t,\delta}&=\mathbf 1[x_t=w,\ x_{t+\delta}=c]\end{aligned}`}
@@ -47,42 +51,42 @@ export default function Distributional() {
             symbol: "X_{wc}",
             name: "weighted co-occurrence",
             description:
-              "Target w와 context c가 설계한 window 안에서 함께 관측된 총 weight입니다.",
+              "target w와 context c가 설계한 window 안에서 함께 관측된 weight의 합이다.",
           },
           {
             symbol: "\\mathcal W",
             name: "context offsets",
             description:
-              "예를 들어 {−2,−1,1,2}처럼 target 주변에서 셀 위치를 정합니다.",
+              "{−2,−1,1,2}처럼 target 주변에서 셀 위치를 정한다.",
           },
           {
             symbol: "\\omega(\\delta)",
             name: "distance weight",
             description:
-              "균일 count면 1, 가까운 단어를 강조하면 거리에 따라 감소합니다.",
+              "균일 count면 1이고, 가까운 단어를 강조하면 거리에 따라 줄어든다.",
           },
           {
             symbol: "I_{t,\\delta}",
             name: "indicator",
             description:
-              "두 token 조건이 참일 때만 해당 pair count를 더합니다.",
+              "두 token 조건이 참일 때만 해당 pair count를 더한다.",
           },
         ]}
         assumptions={[
-          "Linear token window를 예로 들었습니다. Dependency·document context는 feature 정의가 달라집니다.",
-          "Sentence boundary·subsampling·minimum count·dynamic window 정책도 실제 X를 바꿉니다.",
+          "linear token window를 예로 들었다. dependency·document context는 feature 정의가 다르다.",
+          "sentence boundary·subsampling·minimum count·dynamic window 정책도 실제 X를 바꾼다.",
         ]}
-        interpretation="Window size는 단순 hyperparameter가 아니라 무엇을 ‘같은 문맥’으로 볼지 정하는 측정 정의입니다. 좁은 window가 항상 syntax, 넓은 window가 항상 semantics를 보장하는 것은 아니므로 downstream task에서 검증합니다."
+        interpretation="window size는 단순한 hyperparameter가 아니라 무엇을 ‘같은 문맥’으로 볼지 정하는 측정 정의다. 좁은 window가 늘 syntax를, 넓은 window가 늘 semantics를 보장하는 것은 아니므로 downstream task에서 검증한다."
       />
 
       <WeightingViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Raw count는 association보다 frequency를 크게 반영한다</h3>
+        <h3>Raw count가 association보다 frequency를 크게 반영하는 문제</h3>
         <p className="leading-8">
-          “the”처럼 어디에나 나오는 context는 많은 row에서 count가 큽니다. PMI는 실제 joint probability를 w와 c가 독립일 때의 기대값과 비교해 단순
-          빈도보다 pair의 놀라운 정도를 측정합니다. PPMI는 신뢰하기 어려운 negative association을 0으로 자릅니다. Rare pair의 noisy high PMI와
-          zero cell 문제까지 해결하지는 않습니다.
+          “the”처럼 어디에나 나오는 context는 많은 row에서 count가 크다. PMI는 실제 joint probability를 w와 c가 독립일 때의 기대값과 견주어, 단순
+          빈도 대신 pair가 얼마나 뜻밖인지를 잰다. PPMI는 믿기 어려운 negative association을 0으로 자르는데, rare pair의 noisy high PMI와
+          zero cell 문제까지 풀어 주지는 않는다.
         </p>
       </div>
 
@@ -90,9 +94,9 @@ export default function Distributional() {
         question="두 단어가 우연한 독립 기대보다 더 자주 함께 나타났는지 어떻게 측정하는가?"
         idea={
           <>
-            Joint probability를 두 marginal의 곱으로 나눕니다. Ratio가 1이면
-            독립 기대와 같고, 1보다 크면 더 자주, 작으면 덜 자주 관측된
-            것입니다. Log가 곱셈 ratio를 덧셈 score로 바꿉니다.
+            joint probability를 두 marginal의 곱으로 나눈다. ratio가 1이면
+            독립 기대와 같고, 1보다 크면 더 자주, 작으면 덜 자주 관측됐다는
+            뜻이다. log는 곱셈 ratio를 덧셈 score로 바꿔 준다.
           </>
         }
         formula={String.raw`\begin{aligned}\operatorname{PMI}(w,c)&=\log\frac{P(w,c)}{P(w)P(c)}\\\operatorname{PPMI}(w,c)&=\max(0,\operatorname{PMI}(w,c))\end{aligned}`}
@@ -106,39 +110,39 @@ export default function Distributional() {
             symbol: "P(w,c)",
             name: "joint probability",
             description:
-              "Sampling한 word–context event가 pair (w,c)일 확률입니다.",
+              "sampling한 word–context event가 pair (w,c)일 확률이다.",
           },
           {
             symbol: "P(w)P(c)",
             name: "independence baseline",
             description:
-              "두 event가 독립이라고 가정했을 때 기대되는 pair 확률입니다.",
+              "두 event가 독립이라고 가정했을 때 기대되는 pair 확률이다.",
           },
           {
             symbol: "PMI",
             name: "association log-ratio",
             description:
-              "양수는 기대보다 많음, 0은 기대와 같음, 음수는 기대보다 적음을 뜻합니다.",
+              "양수는 기대보다 많고, 0은 기대와 같고, 음수는 기대보다 적다는 뜻이다.",
           },
           {
             symbol: "PPMI",
             name: "positive PMI",
             description:
-              "Negative PMI를 0으로 만든 sparse nonnegative weighting입니다.",
+              "negative PMI를 0으로 만든 sparse nonnegative weighting이다.",
           },
         ]}
         assumptions={[
-          "Probability는 동일한 word–context event sampling scheme에서 추정해야 합니다.",
-          "Unseen pair의 PMI는 정의되지 않으므로 smoothing·shift·zero 처리 정책이 필요합니다.",
+          "probability는 같은 word–context event sampling scheme에서 추정해야 한다.",
+          "unseen pair의 PMI는 정의되지 않으므로 smoothing·shift·zero 처리 정책이 필요하다.",
         ]}
-        interpretation="PPMI는 corpus frequency를 association으로 바꾸는 하나의 weighting입니다. Corpus가 작으면 희귀 pair가 과대평가될 수 있어 context distribution smoothing, shifted PPMI와 frequency threshold를 함께 비교합니다."
+        interpretation="PPMI는 corpus frequency를 association으로 바꾸는 weighting 하나일 뿐이다. corpus가 작으면 희귀 pair가 과대평가될 수 있으니 context distribution smoothing, shifted PPMI, frequency threshold를 함께 비교한다."
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">
-          고양이–반려 pair는 19개 사건 중 4개이므로 P(w,c)=4/19입니다. 고양이 row와 반려 column은 각각 7개라 P(w)=P(c)=7/19이고 독립 기대는
-          (7/19)²입니다. 실제 joint를 이 값으로 나누면 76/49≈1.551, 자연로그 PMI는 약 0.439입니다. 반대로 count가 0이면 log(0)을 계산할 수
-          없으므로 smoothing·최소 count·0 처리 중 어떤 정책을 썼는지 먼저 고정해야 합니다.
+          고양이–반려 pair는 19개 사건 중 4개이므로 P(w,c)=4/19다. 고양이 row와 반려 column은 각각 7개라 P(w)=P(c)=7/19이고 독립 기대는
+          (7/19)²이다. 실제 joint를 이 값으로 나누면 76/49≈1.551이고 자연로그 PMI는 약 0.439다. 반대로 count가 0이면 log(0)을 계산할 수
+          없으니 smoothing·최소 count·0 처리 가운데 어느 정책을 썼는지부터 정해 두어야 한다.
         </p>
       </div>
     </section>

@@ -18,6 +18,32 @@ export interface ArticleFlowEntry {
 }
 
 export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
+  "word2vec": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "why" },
+      { target: "names" },
+      { target: "lookup" },
+      { target: "dual-tables" },
+      { target: "pair-trace" },
+      { target: "window" },
+      { target: "paper-word2vec-original" },
+      { target: "pytorch-lookup" },
+      { target: "source-sentence" },
+      { target: "source-pair" },
+      { target: "random-boundary" },
+      { target: "pairs" },
+      { target: "release-check" },
+      { target: "limits" },
+      { target: "review" },
+    ],
+  },
+  "distributional-semantics": {
+    scenes: [{ target: "overview" }, { target: "distributional" }, { target: "dimensionality" }, { target: "neural-approach" }],
+  },
   "llm-token-big-picture": {
     scenes: [{ target: "overview" }, { target: "stopwatch" }, { target: "token-ids" }, { target: "layers" }, { target: "inside-layer" }, { target: "previous-tokens" }, { target: "kv-cache" }, { target: "kv-size" }, { target: "batch" }, { target: "moe" }, { target: "moe-batch" }, { target: "limits" }],
   },

@@ -2,9 +2,9 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #distributional — X_wc = Σ_t Σ_δ ω(δ)·I_{t,δ}.
- * 가정 예문 한 줄에서 target 고양이 한 위치를 잡고 offset δ를 하나씩 확인합니다.
- * context 열은 본문 fixture와 같은 반려·먹이·공전 세 개입니다.
- * 반려는 δ=−1, 먹이는 δ=+2에 있으므로 ω≡1이면 +1·+1, ω=1/|δ|(가정)이면 +1·+0.5입니다.
+ * 가정 예문 한 줄에서 target 고양이 한 위치를 잡고 offset δ를 하나씩 확인한다.
+ * context 열은 본문 fixture와 같은 반려·먹이·공전 세 개다.
+ * 반려는 δ=−1, 먹이는 δ=+2에 있으므로 ω≡1이면 +1·+1, ω=1/|δ|(가정)이면 +1·+0.5다.
  */
 const TOKENS = ["우리", "반려", "고양이", "의", "먹이", "는"] as const;
 const TARGET = 2;
@@ -24,7 +24,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "target 한 위치",
     summary: "t = 고양이 · W = {−2, −1, +1, +2}",
-    note: "가정 예문 한 줄에서 target 고양이가 놓인 위치 t를 잡습니다. W는 target 주변에서 셀 위치(offset δ)의 집합이고, 여기서는 좌우 두 칸씩입니다.",
+    note: "가정 예문 한 줄에서 target 고양이가 놓인 위치 t를 잡는다. W는 target 주변에서 셀 위치(offset δ)의 집합이고, 여기서는 좌우 두 칸씩이다.",
     window: [-2, -1, 1, 2],
     showIndicator: false,
     weight: "none",
@@ -33,7 +33,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "indicator I",
     summary: "반려(δ=−1)·먹이(δ=+2)만 1",
-    note: "각 offset의 token이 context 열(반려·먹이·공전)에 있으면 I=1, 아니면 0입니다. 우리·의는 이 글의 열에 없으므로 세지 않습니다.",
+    note: "offset마다 token이 context 열(반려·먹이·공전)에 있으면 I=1이고 아니면 0이다. 우리·의는 이 글의 열에 없으므로 세지 않는다.",
     window: [-2, -1, 1, 2],
     showIndicator: true,
     weight: "none",
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "균일 count ω≡1",
     summary: "반려 +1 · 먹이 +1",
-    note: "거리와 상관없이 ω(δ)=1이면 I=1인 칸마다 1씩 더합니다. 이 위치 하나가 X(고양이, 반려)와 X(고양이, 먹이)를 각각 1 올립니다.",
+    note: "거리와 상관없이 ω(δ)=1이면 I=1인 칸마다 1씩 더한다. 이 위치 하나가 X(고양이, 반려)와 X(고양이, 먹이)를 각각 1 올린다.",
     window: [-2, -1, 1, 2],
     showIndicator: true,
     weight: "uniform",
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "거리 weight ω=1/|δ|",
     summary: "반려 +1 · 먹이 +0.5 (가정)",
-    note: "가까운 단어를 강조하려고 ω(δ)=1/|δ|를 가정하면 한 칸 옆 반려는 1, 두 칸 옆 먹이는 0.5만 더합니다. 같은 문장에서도 weight 정의가 cell 값을 바꿉니다.",
+    note: "가까운 단어를 강조하려고 ω(δ)=1/|δ|를 가정하면 한 칸 옆 반려는 1, 두 칸 옆 먹이는 0.5만 더한다. 같은 문장에서도 weight 정의가 cell 값을 바꾼다.",
     window: [-2, -1, 1, 2],
     showIndicator: true,
     weight: "inverse",
@@ -60,7 +60,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "window를 ±1로 좁히면",
     summary: "반려 +1 · 먹이 +0",
-    note: "W={−1, +1}이면 두 칸 떨어진 먹이는 window 밖이라 이 위치에서 X(고양이, 먹이)는 늘지 않습니다. window를 바꾸면 count가 달라집니다.",
+    note: "W={−1, +1}이면 두 칸 떨어진 먹이는 window 밖이라 이 위치에서 X(고양이, 먹이)는 늘지 않는다. window를 바꾸면 count가 달라진다.",
     window: [-1, 1],
     showIndicator: true,
     weight: "uniform",
@@ -69,7 +69,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "방향을 나누면",
     summary: "열: 반려·왼쪽 / 먹이·오른쪽",
-    note: "Directional window는 왼쪽과 오른쪽을 다른 feature로 둡니다. 같은 관측이 ‘반려·왼쪽’, ‘먹이·오른쪽’이라는 다른 열에 들어가므로 열 자체가 달라집니다.",
+    note: "directional window는 왼쪽과 오른쪽을 다른 feature로 둔다. 같은 관측이 ‘반려·왼쪽’, ‘먹이·오른쪽’이라는 다른 열에 들어가므로 열 자체가 달라진다.",
     window: [-2, -1, 1, 2],
     showIndicator: true,
     weight: "uniform",
@@ -92,8 +92,8 @@ export default function WindowCountViz() {
   return (
     <SceneShell
       eyebrow="X_wc 한 위치를 직접 세기"
-      title="target 주변 offset을 하나씩 보며 context 열의 cell을 올립니다"
-      description="예문 한 줄과 ω=1/|δ|는 누적 규칙을 보이려는 가정입니다. 열은 본문 fixture의 반려·먹이·공전 세 개를 그대로 씁니다."
+      title="target 주변 offset을 하나씩 보며 context 열의 cell을 올린다"
+      description="예문 한 줄과 ω=1/|δ|는 누적 규칙을 보이려는 가정이다. 열은 본문 fixture의 반려·먹이·공전 세 개를 그대로 쓴다."
       ariaLabel="가정 예문에서 target 고양이 주변 offset을 순회하며 word-context count가 쌓이는 과정"
       scenes={SCENES}
       render={(active) => {

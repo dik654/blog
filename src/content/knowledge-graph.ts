@@ -335,7 +335,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Distributional hypothesis",
     definition:
-      "언어 표현의 성질을 그것이 나타나는 주변 context의 분포로 일부 추론할 수 있다는 연구 가정이며, 의미 동일성이나 사실성 전체를 보장하지 않습니다.",
+      "언어 표현의 성질을 그것이 나타나는 주변 context의 분포로 일부 추론할 수 있다는 연구 가정이다. 의미 동일성이나 사실성 전체를 보장하지는 않는다.",
     canonicalHref: "/cs/ai/distributional-semantics#overview",
   },
   "one-hot-identifier": {
@@ -343,7 +343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "One-hot identifier",
     definition:
-      "Vocabulary의 특정 index 하나만 1이고 나머지가 0인 vector로 symbol identity를 정확히 구분하지만 symbol 사이의 관측 관계는 담지 않습니다.",
+      "vocabulary의 특정 index 하나만 1이고 나머지는 0인 vector다. symbol identity는 정확히 구분하지만 symbol 사이의 관측 관계는 담지 않는다.",
     canonicalHref: "/cs/ai/distributional-semantics#overview",
   },
   "word-context-matrix": {
@@ -351,7 +351,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Word–context matrix",
     definition:
-      "Target word를 row, 설계한 context feature를 column으로 두고 corpus에서 함께 관측된 횟수나 weight를 cell에 누적한 matrix입니다.",
+      "target word를 row, 설계한 context feature를 column으로 두고 corpus에서 함께 관측된 횟수나 weight를 cell에 누적한 matrix다.",
     canonicalHref: "/cs/ai/distributional-semantics#distributional",
   },
   "pmi-ppmi-weighting": {
@@ -360,7 +360,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "PMI · PPMI weighting",
     definition:
-      "관측 joint probability를 두 marginal이 독립일 때의 baseline과 비교한 log-ratio PMI와 negative 값을 0으로 자른 PPMI association weighting입니다.",
+      "관측한 joint probability를 두 marginal이 독립일 때의 baseline과 견준 log-ratio가 PMI이고, 그 가운데 negative 값을 0으로 자른 것이 PPMI association weighting이다.",
     canonicalHref: "/cs/ai/distributional-semantics#distributional",
   },
   "distributional-svd-embedding": {
@@ -369,7 +369,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "SVD distributional embedding",
     definition:
-      "Weighted word–context matrix를 truncated SVD로 low-rank factorization해 각 word row를 공유 latent directions의 dense coordinate로 바꾼 representation입니다.",
+      "weighted word–context matrix를 truncated SVD로 low-rank factorization해 word row마다 공유 latent directions의 dense coordinate로 바꾼 representation이다.",
     canonicalHref: "/cs/ai/distributional-semantics#dimensionality",
   },
   "cosine-similarity": {
@@ -378,7 +378,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Cosine similarity",
     definition:
-      "0이 아닌 두 vector의 dot product를 두 Euclidean norm으로 나누어 길이를 제거하고 방향의 일치 정도를 −1부터 1 사이로 재는 값입니다.",
+      "0이 아닌 두 vector의 dot product를 두 Euclidean norm으로 나누어 길이를 제거하고 방향이 얼마나 일치하는지를 −1부터 1 사이로 잰 값이다.",
     canonicalHref: "/cs/ai/distributional-semantics#dimensionality",
   },
   "static-contextual-representation": {
@@ -386,7 +386,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Static · contextual representation boundary",
     definition:
-      "Word type마다 vector 하나를 저장하는 static embedding과 문장 instance마다 주변 token을 읽어 새 hidden state를 만드는 contextual representation의 계산·의미 경계입니다.",
+      "word type마다 vector 하나를 저장하는 static embedding과, 문장 instance마다 주변 token을 읽어 새 hidden state를 만드는 contextual representation 사이의 계산·의미 경계다.",
     canonicalHref: "/cs/ai/distributional-semantics#neural-approach",
   },
   "sgns-shifted-pmi": {
@@ -395,7 +395,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "SGNS · shifted PMI connection",
     definition:
-      "SGNS objective를 word–context cell별로 독립 최적화하는 분석에서 두 embedding의 dot product가 PMI에서 negative sample 수의 logarithm을 뺀 값에 가까워지는 관계입니다.",
+      "SGNS objective를 word–context cell별로 독립 최적화하는 분석에서, 두 embedding의 dot product가 PMI에서 negative sample 수의 logarithm을 뺀 값에 가까워지는 관계다.",
     canonicalHref: "/cs/ai/distributional-semantics#neural-approach",
   },
   "word-embedding-lookup": {
@@ -403,7 +403,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Word embedding lookup",
     definition:
-      "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소입니다. 번호와 행의 대응을 함께 바꿔야 합니다. PyTorch max_norm=None의 고정 표 조회를 sparse gradient 저장 형식과 구별합니다.",
+      "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소다. 번호와 행의 대응을 함께 바꿔야 한다. PyTorch max_norm=None의 고정 표 조회를 sparse gradient 저장 형식과 구별한다.",
     canonicalHref: "/cs/ai/word2vec#lookup",
   },
   "word2vec-dual-embedding-table": {
@@ -411,7 +411,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Word2Vec dual embedding table",
     definition:
-      "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽습니다. 항상 값이나 기울기가 달라야 한다는 뜻은 아닙니다. 단어별 두 표 설명과 계층형 출력의 내부 노드 벡터를 구별하며 원문 C의 중심/입력 방향도 확인합니다.",
+      "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽는다. 항상 값이나 기울기가 달라야 한다는 뜻은 아니다. 단어별 두 표 설명과 계층형 출력의 내부 노드 벡터를 구별하며 원문 C의 중심/입력 방향도 확인한다.",
     canonicalHref: "/cs/ai/word2vec#dual-tables",
   },
   "word-context-pair-sampling-receipt": {
@@ -419,7 +419,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Word–context pair sampling receipt",
     definition:
-      "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남깁니다. 정상 학습에서 난수 소비 순서와 스레드 구성이 달라지면 같은 시작 상태만으로 같은 쌍을 보장하지 않습니다. 쌍 재생과 최종 가중치의 비트 단위 재현도 다른 요구입니다.",
+      "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남긴다. 정상 학습에서 난수 소비 순서와 스레드 구성이 달라지면 같은 시작 상태만으로 같은 쌍을 보장하지 않는다. 쌍 재생과 최종 가중치의 비트 단위 재현도 다른 요구다.",
     canonicalHref: "/cs/ai/word2vec#pairs",
   },
   "dynamic-context-window": {
@@ -428,7 +428,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "Dynamic context window",
     definition:
-      "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있습니다. 실제로 존재하는 이웃에 적용하는 균일 모형입니다. 단어 제거 뒤의 위치와 문장 경계를 확인하며 특정 유한 난수열을 독립 균일 추출로 단정하지 않습니다.",
+      "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있다. 실제로 존재하는 이웃에 적용하는 균일 모형이다. 단어 제거 뒤의 위치와 문장 경계를 확인하며 특정 유한 난수열을 독립 균일 추출로 단정하지 않는다.",
     canonicalHref: "/cs/ai/word2vec#window",
   },
   "cbow-objective": {
@@ -56390,114 +56390,114 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "coordinate-vector",
     to: "one-hot-identifier",
     relation: "prerequisite",
-    reason: "Vocabulary index를 좌표 하나가 active인 vector로 나타냅니다.",
+    reason: "vocabulary index를 좌표 하나만 active인 vector로 나타낸다.",
   },
   {
     from: "distributional-hypothesis",
     to: "word-context-matrix",
     relation: "produces",
     reason:
-      "비슷한 사용 환경이라는 가정을 count 가능한 target×context observation으로 구체화합니다.",
+      "비슷한 사용 환경이라는 가정을 count할 수 있는 target×context observation으로 구체화한다.",
   },
   {
     from: "probability-distribution",
     to: "pmi-ppmi-weighting",
     relation: "prerequisite",
     reason:
-      "Joint·marginal probability와 independence baseline을 같은 sampling space에서 정의합니다.",
+      "joint·marginal probability와 independence baseline을 같은 sampling space에서 정의한다.",
   },
   {
     from: "logarithm",
     to: "pmi-ppmi-weighting",
     relation: "prerequisite",
     reason:
-      "Joint-to-independent probability ratio를 additive association score로 바꿉니다.",
+      "joint-to-independent probability ratio를 additive association score로 바꾼다.",
   },
   {
     from: "word-context-matrix",
     to: "pmi-ppmi-weighting",
     relation: "produces",
     reason:
-      "Raw co-occurrence count를 association score로 바꿀 probability estimate를 제공합니다.",
+      "raw co-occurrence count를 association score로 바꿀 probability estimate를 제공한다.",
   },
   {
     from: "pmi-ppmi-weighting",
     to: "distributional-svd-embedding",
     relation: "produces",
-    reason: "SVD가 압축할 weighted matrix entry를 만듭니다.",
+    reason: "SVD가 압축할 weighted matrix entry를 만든다.",
   },
   {
     from: "singular-value-decomposition",
     to: "distributional-svd-embedding",
     relation: "prerequisite",
     reason:
-      "큰 sparse context axes를 상위 latent directions로 factorize합니다.",
+      "큰 sparse context axes를 상위 latent directions로 factorize한다.",
   },
   {
     from: "low-rank-approximation",
     to: "distributional-svd-embedding",
     relation: "prerequisite",
     reason:
-      "Rank k budget으로 word·context coordinates를 dense하게 압축합니다.",
+      "rank k budget으로 word·context coordinates를 dense하게 압축한다.",
   },
   {
     from: "dot-product",
     to: "cosine-similarity",
     relation: "prerequisite",
-    reason: "두 representation 방향이 겹치는 raw alignment를 계산합니다.",
+    reason: "두 representation 방향이 겹치는 raw alignment를 계산한다.",
   },
   {
     from: "euclidean-norm",
     to: "cosine-similarity",
     relation: "prerequisite",
-    reason: "두 vector 길이로 나눠 raw dot product의 scale을 제거합니다.",
+    reason: "두 vector 길이로 나눠 raw dot product의 scale을 없앤다.",
   },
   {
     from: "distributional-svd-embedding",
     to: "cosine-similarity",
     relation: "evaluates",
     reason:
-      "Dense word coordinates의 direction proximity를 재는 intrinsic probe로 사용합니다.",
+      "dense word coordinates의 direction proximity를 재는 intrinsic probe로 쓴다.",
   },
   {
     from: "distributional-svd-embedding",
     to: "static-contextual-representation",
     relation: "contrasts",
-    reason: "Word type별 고정 row와 문장 instance별 hidden state를 구분합니다.",
+    reason: "word type별 고정 row와 문장 instance별 hidden state를 구분한다.",
   },
   {
     from: "pmi-ppmi-weighting",
     to: "sgns-shifted-pmi",
     relation: "extends",
     reason:
-      "Negative-sampling class prior를 PMI에서 log k만큼 이동한 decision score로 연결합니다.",
+      "negative-sampling class prior를 PMI에서 log k만큼 이동한 decision score로 이어 준다.",
   },
   {
     from: "word-context-matrix",
     to: "sgns-shifted-pmi",
     relation: "prerequisite",
     reason:
-      "SGNS가 sampling하는 positive pair와 noise context의 corpus 통계를 정의합니다.",
+      "SGNS가 sampling하는 positive pair와 noise context의 corpus 통계를 정의한다.",
   },
   {
     from: "logarithm",
     to: "sgns-shifted-pmi",
     relation: "prerequisite",
     reason:
-      "Negative sample 수 k의 multiplicative class ratio를 additive shift인 log k로 바꿉니다.",
+      "negative sample 수 k의 multiplicative class ratio를 additive shift인 log k로 바꾼다.",
   },
   {
     from: "one-hot-identifier",
     to: "word-embedding-lookup",
     relation: "extends",
-    reason: "Sparse symbol ID가 trainable matrix의 dense row를 선택합니다.",
+    reason: "Sparse symbol ID가 trainable matrix의 dense row를 선택한다.",
   },
   {
     from: "word-embedding-lookup",
     to: "word2vec-dual-embedding-table",
     relation: "extends",
     reason:
-      "단일 row lookup을 center input과 context output의 역할별 두 table access로 확장합니다.",
+      "단일 row lookup을 center input과 context output의 역할별 두 table access로 확장한다.",
   },
   {
     from: "tokenizer-pipeline-contract",
@@ -56518,48 +56518,48 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dynamic-context-window",
     relation: "contrasts",
     reason:
-      "고정 집계표 대신 pair sampling 단계에서 거리별 관측 빈도를 바꿉니다.",
+      "고정 집계표 대신 pair sampling 단계에서 거리별 관측 빈도를 바꾼다.",
   },
   {
     from: "dynamic-context-window",
     to: "word-context-pair-sampling-receipt",
     relation: "produces",
     reason:
-      "Maximum radius와 실제 radius draw가 어떤 local pairs를 생성했는지 receipt에 포함합니다.",
+      "Maximum radius와 실제 radius draw가 어떤 local pairs를 생성했는지 receipt에 포함한다.",
   },
   {
     from: "frequent-word-subsampling",
     to: "word-context-pair-sampling-receipt",
     relation: "constrains",
     reason:
-      "Pair 생성 전에 제거한 token occurrences가 positive-pair population을 바꿉니다.",
+      "Pair 생성 전에 제거한 token occurrences가 positive-pair population을 바꾼다.",
   },
   {
     from: "word2vec-dual-embedding-table",
     to: "cbow-objective",
     relation: "prerequisite",
     reason:
-      "여러 context ID가 가리키는 dense rows를 평균해 center prediction을 만듭니다.",
+      "여러 context ID가 가리키는 dense rows를 평균해 center prediction을 만든다.",
   },
   {
     from: "word2vec-dual-embedding-table",
     to: "skipgram-objective",
     relation: "prerequisite",
-    reason: "Center와 context ID가 input·output embedding row를 선택합니다.",
+    reason: "Center와 context ID가 input·output embedding row를 선택한다.",
   },
   {
     from: "word-context-pair-sampling-receipt",
     to: "cbow-objective",
     relation: "prerequisite",
     reason:
-      "Versioned context set과 center target이 CBOW example의 입력·정답을 정의합니다.",
+      "Versioned context set과 center target이 CBOW example의 입력·정답을 정의한다.",
   },
   {
     from: "word-context-pair-sampling-receipt",
     to: "skipgram-objective",
     relation: "prerequisite",
     reason:
-      "Versioned center–context observations가 Skip-gram의 pair별 targets를 정의합니다.",
+      "Versioned center–context observations가 Skip-gram의 pair별 targets를 정의한다.",
   },
   {
     from: "softmax-normalization",
@@ -56593,7 +56593,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "word-context-pair-sampling-receipt",
     to: "sgns-objective",
     relation: "prerequisite",
-    reason: "Receipt가 재현한 관측 pair가 SGNS의 label-1 examples가 됩니다.",
+    reason: "Receipt가 재현한 관측 pair가 SGNS의 label-1 examples가 된다.",
   },
   {
     from: "probability-distribution",
@@ -56619,7 +56619,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sgns-shifted-pmi",
     relation: "produces",
     reason:
-      "Cell별 stationary point를 풀면 noise prior가 반영된 shifted-PMI 관계를 얻습니다.",
+      "cell별 stationary point를 풀면 noise prior가 반영된 shifted-PMI 관계가 나온다.",
   },
 ];
 
@@ -56630,28 +56630,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "frequent-word-subsampling",
     relation: "contrasts",
     reason:
-      "하나는 pair distance를, 다른 하나는 token frequency를 기준으로 training distribution을 바꿉니다.",
+      "하나는 pair distance를, 다른 하나는 token frequency를 기준으로 training distribution을 바꾼다.",
   },
   {
     from: "word-embedding-lookup",
     to: "fasttext-subword-embedding",
     relation: "extends",
     reason:
-      "Word row 하나 대신 character n-gram rows의 합으로 static representation을 구성합니다.",
+      "Word row 하나 대신 character n-gram rows의 합으로 static representation을 구성한다.",
   },
   {
     from: "cosine-similarity",
     to: "static-embedding-artifact",
     relation: "evaluates",
     reason:
-      "동일한 versioned artifact 안에서 neighbor geometry를 intrinsic하게 측정합니다.",
+      "같은 versioned artifact 안에서 neighbor geometry를 intrinsic하게 측정한다.",
   },
   {
     from: "fasttext-subword-embedding",
     to: "static-contextual-representation",
     relation: "contrasts",
     reason:
-      "Subword 합도 word별 static representation이며 문장 instance별 hidden state와 구분됩니다.",
+      "subword를 합친 것도 word별 static representation이며 문장 instance별 hidden state와는 구분된다.",
   },
   {
     from: "fasttext-subword-embedding",
@@ -56665,7 +56665,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "static-embedding-artifact",
     relation: "produces",
     reason:
-      "Matrix row의 의미는 vocabulary ID와 preprocessing artifact에 의존합니다.",
+      "Matrix row의 의미는 vocabulary ID와 preprocessing artifact에 의존한다.",
   },
   {
     from: "attention-visibility",
@@ -56759,7 +56759,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bert-task-head",
     relation: "extends",
     reason:
-      "문장 instance별 contextual state를 task-specific label 단위로 읽습니다.",
+      "문장 instance별 contextual state를 task-specific label 단위로 읽는다.",
   },
   {
     from: "bert-task-head",
@@ -56773,7 +56773,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cross-bi-encoder-boundary",
     relation: "prerequisite",
     reason:
-      "Bi-encoder가 독립적으로 만든 vector를 비교하는 대표 retrieval metric입니다.",
+      "bi-encoder가 독립적으로 만든 vector를 비교하는 대표적인 retrieval metric이다.",
   },
   {
     from: "tensor-batch",
@@ -82594,7 +82594,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "embedding-normalization-and-metric",
     relation: "prerequisite",
     reason:
-      "Cosine similarity 정의가 있어야 그것을 dot product 로 대신하는 정규화의 목적이 성립합니다.",
+      "cosine similarity의 정의가 있어야 그것을 dot product로 대신하는 정규화의 목적이 성립한다.",
   },
   {
     from: "normalized-embedding-cosine",
@@ -86862,7 +86862,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "detection-recognition-separation",
     relation: "prerequisite",
     reason:
-      "정규화된 벡터의 내적이 왜 유사도가 되는지가 인식기 출력의 전제입니다.",
+      "정규화된 벡터의 내적이 왜 유사도가 되는지가 인식기 출력의 전제다.",
   },
   {
     from: "vae-rate-distortion",
@@ -92865,7 +92865,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "word-embedding-lookup",
     to: "cbow-objective",
     relation: "prerequisite",
-    reason: "각 주변 출현이 읽은 행을 모아 평균 입력을 만듭니다.",
+    reason: "각 주변 출현이 읽은 행을 모아 평균 입력을 만든다.",
   },
   {
     from: "chain-rule",
@@ -92919,7 +92919,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "sgns-objective",
     relation: "prerequisite",
     reason:
-      "관찰과 추첨의 단어 번호로 같은 입력 행과 선택한 출력 행을 읽습니다.",
+      "관찰과 추첨의 단어 번호로 같은 입력 행과 선택한 출력 행을 읽는다.",
   },
   {
     from: "chain-rule",
@@ -92958,7 +92958,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fasttext-subword-embedding",
     relation: "prerequisite",
     reason:
-      "전용 단어 행에 공유 조각 행을 더할 때 두 주소의 역할을 구분합니다.",
+      "전용 단어 행에 공유 조각 행을 더할 때 두 주소의 역할을 구분한다.",
   },
   {
     from: "chain-rule",

@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
 const AXIS = [1, 2, 3, 4, 5] as const;
 
 const SCENES = [
-  { label: "최대 반경 2", summary: "거리 1: 1 · 거리 2: 1/2", c: 2, focus: 0, note: "cat 바로 옆 saw(거리 1)는 어느 반경에서도 들어오고, 두 칸 떨어진 red와 dog(거리 2)는 반경 2를 뽑을 때만 들어옵니다." },
-  { label: "최대 반경 5", summary: "1 · 4/5 · 3/5 · 2/5 · 1/5", c: 5, focus: 0, note: "거리가 한 칸 멀어질 때마다 닿는 반경이 하나씩 줄어 포함 확률이 1/5씩 내려갑니다." },
-  { label: "거리 3만 세어 봅니다", summary: "(5 − 3 + 1) ÷ 5 = 3/5", c: 5, focus: 3, note: "거리 3에 닿는 반경은 3, 4, 5의 세 개이고 전체는 다섯 개입니다. 분자 c − δ + 1이 이 칠한 칸의 수입니다." },
+  { label: "최대 반경 2", summary: "거리 1: 1 · 거리 2: 1/2", c: 2, focus: 0, note: "cat 바로 옆 saw(거리 1)는 어느 반경에서도 들어오고, 두 칸 떨어진 red와 dog(거리 2)는 반경 2를 뽑을 때만 들어온다." },
+  { label: "최대 반경 5", summary: "1 · 4/5 · 3/5 · 2/5 · 1/5", c: 5, focus: 0, note: "거리가 한 칸 멀어질 때마다 닿는 반경이 하나씩 줄어 포함 확률이 1/5씩 내려간다." },
+  { label: "거리 3만 세어 보자", summary: "(5 − 3 + 1) ÷ 5 = 3/5", c: 5, focus: 3, note: "거리 3에 닿는 반경은 3, 4, 5의 세 개이고 전체는 다섯 개다. 분자 c − δ + 1이 칠한 칸의 수와 같다." },
 ] as const;
 
 const GRID = { gridTemplateColumns: "3.25rem repeat(5, minmax(0, 1fr))" };
@@ -23,9 +23,9 @@ export default function RadiusReachViz() {
   return (
     <SceneShell
       eyebrow="반경과 거리"
-      title="뽑은 반경이 닿는 칸을 세면 포함 확률이 나옵니다"
-      description="행은 이번에 뽑을 반경 r, 열은 이웃까지의 거리 δ입니다. ● 칸은 그 반경이 그 거리에 닿는다는 뜻입니다."
-      note="1부터 최대 반경까지 같은 확률로 뽑는 모형입니다. 모든 구현의 난수열이 그렇다는 주장은 아니며 문장 밖의 가상 이웃에는 적용하지 않습니다."
+      title="뽑은 반경이 닿는 칸을 세면 포함 확률이 나온다"
+      description="행은 이번에 뽑을 반경 r, 열은 이웃까지의 거리 δ다. ● 칸은 그 반경이 그 거리에 닿는다는 뜻이다."
+      note="1부터 최대 반경까지 같은 확률로 뽑는 모형이다. 모든 구현의 난수열이 그렇다는 주장은 아니며 문장 밖의 가상 이웃에는 적용하지 않는다."
       ariaLabel="반경과 거리 격자로 본 이웃 포함 확률"
       scenes={SCENES}
       render={(active) => {

@@ -2,8 +2,8 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #neural-approach — u_wᵀv_c ≈ PMI(w,c) − log k.
- * 고양이–반려 PMI 0.439에서 negative sample 수 k가 커질수록 같은 pair의 최적 score가 내려갑니다.
- * k=5는 본문 값(log(76/49) − log 5 = 0.43892 − 1.60944 ≈ −1.171). k=1·2는 내려가는 방향을 보이려는 가정입니다.
+ * 고양이–반려 PMI 0.439에서 negative sample 수 k가 커질수록 같은 pair의 최적 score가 내려간다.
+ * k=5는 본문 값(log(76/49) − log 5 = 0.43892 − 1.60944 ≈ −1.171). k=1·2는 내려가는 방향을 보이려는 가정이다.
  */
 const PMI = 0.439;
 const KS = [1, 2, 5] as const;
@@ -22,17 +22,17 @@ const SCENES = [
   {
     label: "k = 1 (가정)",
     summary: `log 1 = 0 → ${fmt(shifted(1))}`,
-    note: "negative를 하나만 뽑으면 log 1=0이라 이동이 없습니다. 최적 score는 PMI 0.439와 같은 자리에 있습니다.",
+    note: "negative를 하나만 뽑으면 log 1=0이라 이동이 없다. 최적 score는 PMI 0.439와 같은 자리에 있다.",
   },
   {
     label: "k = 2 (가정)",
     summary: `0.439 − ${Math.log(2).toFixed(3)} = ${fmt(shifted(2))}`,
-    note: "k를 2로 늘리면 log 2≈0.693만큼 내려가 0 아래로 넘어갑니다. pair의 PMI는 그대로인데 score만 이동했습니다.",
+    note: "k를 2로 늘리면 log 2≈0.693만큼 내려가 0 아래로 넘어간다. pair의 PMI는 그대로인데 score만 움직였다.",
   },
   {
     label: "k = 5 (본문)",
     summary: `0.43892 − ${Math.log(5).toFixed(5)} ≈ −1.171`,
-    note: "본문의 k=5에서는 0.439−log 5≈−1.171입니다. 양의 PMI pair도 negative class prior를 반영한 최적 score에서는 음수가 될 수 있습니다.",
+    note: "본문의 k=5에서는 0.439−log 5≈−1.171이다. PMI가 양수인 pair도 negative class prior를 반영한 최적 score에서는 음수가 될 수 있다.",
   },
 ] as const;
 
@@ -40,9 +40,9 @@ export default function ShiftedPmiViz() {
   return (
     <SceneShell
       eyebrow="SGNS 최적 score의 이동"
-      title="negative 수 k가 늘수록 같은 pair의 score가 log k만큼 내려갑니다"
-      description="가로축 하나가 score 값입니다. 회색 점은 고양이–반려의 PMI 0.439, 파란 점은 독립 cell optimum에서 SGNS dot product가 가까워지는 PMI − log k입니다."
-      note="noise가 context marginal이라는 전제에서 독립 cell optimum을 보는 근사입니다. smoothed noise·subsampling·유한 차원·공유 parameter·SGD에서는 각 cell이 이 값에 정확히 맞는다는 보증이 없습니다."
+      title="negative 수 k가 늘수록 같은 pair의 score가 log k만큼 내려간다"
+      description="가로축 하나가 score 값이다. 회색 점은 고양이–반려의 PMI 0.439이고, 파란 점은 독립 cell optimum에서 SGNS dot product가 가까워지는 PMI − log k다."
+      note="noise가 context marginal이라는 전제에서 독립 cell optimum을 보는 근사다. smoothed noise·subsampling·유한 차원·공유 parameter·SGD에서는 각 cell이 이 값에 정확히 맞는다는 보증이 없다."
       ariaLabel="negative sample 수 k가 1, 2, 5일 때 고양이-반려 pair의 shifted PMI 위치"
       scenes={SCENES}
       render={(active) => {

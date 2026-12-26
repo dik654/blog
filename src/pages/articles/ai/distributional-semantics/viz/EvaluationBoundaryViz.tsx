@@ -2,7 +2,7 @@ import VizFrame from "@/components/viz/VizFrame";
 
 export default function EvaluationBoundaryViz() {
   return (
-    <VizFrame eyebrow="cosine 1.0 뒤에 남는 질문" title="가까운 vector 하나로 동의어·과제 성능·공정성을 함께 판정할 수 없습니다" description="Rank-2 fixture에서 고양이와 강아지가 같은 방향이 됐어도 검증해야 할 주장은 서로 다릅니다.">
+    <VizFrame eyebrow="cosine 1.0 뒤에 남는 질문" title="가까운 vector 하나로 동의어·과제 성능·공정성을 한꺼번에 판정할 수는 없다" description="rank-2 fixture에서 고양이와 강아지가 같은 방향이 됐어도 검증해야 할 주장은 서로 다르다.">
       <div data-viz-canvas className="grid gap-px bg-border p-px sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["Geometry", "cos=1.0", "좌표 안에서 가까운가"],

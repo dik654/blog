@@ -8,9 +8,9 @@ import { W_TABLE, WORDS } from "./sampleTables";
 const SELECTED = 2;
 
 const SCENES = [
-  { label: "번호 2 자리만 1입니다", summary: "e₂ = (0, 0, 1, 0, 0)", note: "번호 2의 자리만 1로 둔 길이 5의 수열이 one-hot 표현입니다. 수열의 칸 하나가 표의 행 하나에 붙는 계수입니다." },
-  { label: "행마다 계수를 곱합니다", summary: "0을 곱한 행은 [0, 0, 0]", note: "각 행의 세 수에 계수를 곱합니다. 계수가 0인 네 행은 값과 상관없이 [0, 0, 0]이 됩니다." },
-  { label: "더하면 cat의 행만 남습니다", summary: "합 = [1, 2, 0] = W[2]", note: "칸끼리 더하면 cat의 행만 남습니다. 실제 조회에서는 0인 항의 곱셈을 전부 수행할 필요가 없습니다." },
+  { label: "번호 2 자리만 1이다", summary: "e₂ = (0, 0, 1, 0, 0)", note: "번호 2의 자리만 1로 둔 길이 5의 수열이 one-hot 표현이다. 수열의 칸 하나가 표의 행 하나에 붙는 계수다." },
+  { label: "행마다 계수를 곱한다", summary: "0을 곱한 행은 [0, 0, 0]", note: "각 행의 세 수에 계수를 곱한다. 계수가 0인 네 행은 값과 상관없이 [0, 0, 0]이 된다." },
+  { label: "더하면 cat의 행만 남는다", summary: "합 = [1, 2, 0] = W[2]", note: "칸끼리 더하면 cat의 행만 남는다. 실제 조회에서는 0인 항의 곱셈을 전부 수행할 필요가 없다." },
 ] as const;
 
 const GRID = { gridTemplateColumns: "minmax(0,1fr) 1.75rem 0.75rem 4.5rem 0.75rem 4.5rem" };
@@ -20,9 +20,9 @@ export default function OneHotRowViz() {
   return (
     <SceneShell
       eyebrow="행 고르기"
-      title="한 자리만 1인 수열을 곱하면 한 행만 남습니다"
-      description="W는 3절의 입력 역할 표입니다."
-      note="표의 값은 3절의 가정이며 V=5, d=3입니다. 조회하는 동안 표는 바뀌지 않습니다."
+      title="한 자리만 1인 수열을 곱하면 한 행만 남는다"
+      description="W는 3절의 입력 역할 표다."
+      note="표의 값은 3절의 가정이며 V=5, d=3이다. 조회하는 동안 표는 바뀌지 않는다."
       ariaLabel="one-hot 수열을 표 W의 각 행에 곱해 더하는 과정"
       scenes={SCENES}
       render={(active) => (

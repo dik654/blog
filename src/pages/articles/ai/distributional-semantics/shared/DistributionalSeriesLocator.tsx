@@ -19,8 +19,8 @@ export default function DistributionalSeriesLocator() {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
-          <p className="mt-3 break-keep text-base font-bold leading-7">같은 corpus가 어떤 선택을 거쳐 단어 벡터가 되며, 그 벡터의 가까움은 어디까지 말할 수 있을까요?</p>
-          <p className="mt-1 text-xs leading-6 text-muted-foreground">한 3×3 행렬을 count→PPMI→SVD→cosine까지 추적하고, 계산에서 버린 정보도 함께 확인합니다.</p>
+          <p className="mt-3 break-keep text-base font-bold leading-7">같은 corpus가 어떤 선택을 거쳐 단어 벡터가 되고, 그 벡터의 가까움은 어디까지 말해 줄까?</p>
+          <p className="mt-1 text-xs leading-6 text-muted-foreground">3×3 행렬 하나를 count→PPMI→SVD→cosine까지 따라가고, 계산에서 버린 정보도 함께 확인한다.</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
           <p className="text-[10px] font-bold text-muted-foreground">직속 부모</p>
@@ -41,8 +41,8 @@ export function DistributionalMapReturn() {
   return (
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 언어 표현 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">언어 표현 지도에 되돌려 놓기</p>
-      <p className="mt-2 break-keep text-base font-bold leading-7">단어 벡터는 뜻의 저장소가 아니라 corpus·context·weighting·compression을 거친 측정 결과입니다.</p>
-      <p className="mt-2 text-xs leading-6 text-muted-foreground">다음 글에서는 이 행렬을 먼저 만들지 않고 local pair를 예측하면서 비슷한 통계를 학습하는 Word2Vec을 추적합니다.</p>
+      <p className="mt-2 break-keep text-base font-bold leading-7">단어 벡터는 뜻을 담아 두는 저장소가 아니라 corpus·context·weighting·compression을 거친 측정 결과다.</p>
+      <p className="mt-2 text-xs leading-6 text-muted-foreground">다음 글은 이 행렬을 먼저 만들지 않고 local pair를 예측하면서 비슷한 통계를 학습하는 Word2Vec을 따라간다.</p>
       <Link to="/cs/ai/word2vec" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">Word2Vec 정본으로 이어가기 →</Link>
     </aside>
   );

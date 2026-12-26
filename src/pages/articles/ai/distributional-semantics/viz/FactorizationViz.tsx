@@ -2,7 +2,7 @@ import VizFrame from "@/components/viz/VizFrame";
 
 export default function FactorizationViz() {
   return (
-    <VizFrame eyebrow="같은 PPMI matrix의 SVD" title="세 singular direction 중 둘만 남기면 고양이와 강아지의 차이 축이 사라집니다" description="압축은 메모리만 줄이는 일이 아니라 어느 variation을 버릴지 정하는 일입니다." note="계산값은 위 3×3 symmetric PPMI fixture에서 얻었습니다. 표시 자릿수 때문에 반올림 오차가 있습니다.">
+    <VizFrame eyebrow="같은 PPMI matrix의 SVD" title="singular direction 셋 가운데 둘만 남기면 고양이와 강아지의 차이 축이 사라진다" description="압축은 메모리를 줄이는 데서 끝나지 않고 어느 variation을 버릴지 정하는 일이다." note="계산값은 위 3×3 symmetric PPMI fixture에서 얻었다. 표시 자릿수 때문에 반올림 오차가 있다.">
       <div data-viz-canvas className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] lg:items-center">
         <div className="border border-border p-4">
           <p className="text-[10px] font-bold text-muted-foreground">SINGULAR VALUE</p>
@@ -22,7 +22,7 @@ export default function FactorizationViz() {
             <span className="bg-muted p-2 text-left">강아지</span><span className="bg-background p-2">0</span><span className="bg-background p-2 text-primary">같음</span>
             <span className="bg-muted p-2 text-left">행성</span><span className="bg-background p-2 text-primary">분리</span><span className="bg-background p-2">0</span>
           </div>
-          <p className="mt-3 text-xs leading-6 text-muted-foreground">버린 squared Frobenius error는 0.288²≈0.083입니다. 작아 보이지만 고양이와 강아지를 가르던 바로 그 방향입니다.</p>
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">버린 squared Frobenius error는 0.288²≈0.083이다. 작아 보이지만 고양이와 강아지를 가르던 바로 그 방향이다.</p>
         </div>
       </div>
     </VizFrame>

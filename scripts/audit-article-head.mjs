@@ -28,7 +28,7 @@ const fail = (message) => errors.push(message);
 const warn = (message) => warnings.push(message);
 
 /** 본문 절이 아닌 공통 끝 절 id(선수 개념·용어·개념 그래프·연습·예측 질문·근거). 장면 대상에서 뺀다. */
-const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract|paper-.*)$/;
+const COMMON_END = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|practice|prediction-questions|evidence|sources|references|learning-contract)$/;
 
 /** 글 파일에서 본문 절 id를 JSX 순서대로 뽑는다(<section id> 바로 뒤에 <h2>가 오는 것). */
 export function mainSectionIds(articleFile) {
@@ -38,8 +38,10 @@ export function mainSectionIds(articleFile) {
   const imports = new Map();
   for (const m of source.matchAll(/import\s+(\w+)\s+from\s+"(\.\/[^"]+)"/g)) imports.set(m[1], m[2]);
   const used = [...source.matchAll(/<(\w+)\b[^>]*\/?>/g)].map((m) => m[1]).filter((name) => imports.has(name));
-  for (const name of used) {
-    const base = path.resolve(dir, imports.get(name));
+  // 한 줄로 본문을 다시 내보내는 글도 실제 절이 있는 파일까지 확인한다.
+  const reexports = [...source.matchAll(/export\s*\{\s*default\s*\}\s*from\s*["'](\.\/[^"']+)["']/g)].map((m) => m[1]);
+  for (const target of [...reexports, ...used.map((name) => imports.get(name))]) {
+    const base = path.resolve(dir, target);
     const file = [".tsx", ".ts", "/index.tsx"].map((ext) => base + ext).find((f) => fs.existsSync(f));
     if (file && !files.includes(file)) files.push(file);
   }

@@ -2704,73 +2704,73 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "ai/distributional-semantics": {
     coreIdea:
-      "분포 의미론은 단어의 뜻을 사전처럼 직접 저장하지 않습니다. 먼저 corpus와 tokenizer를 고정하고, 어떤 주변 항목을 context로 볼지 정해 word–context 관측을 만든 뒤, 빈도 편향을 PMI·PPMI로 조정하고 SVD나 prediction objective로 압축합니다. 따라서 cosine은 이 측정 파이프라인 안의 근접도이며 의미 동일성·사실성·공정성을 보장하지 않습니다.",
+      "분포 의미론은 단어의 뜻을 사전처럼 직접 저장하지 않는다. 먼저 corpus와 tokenizer를 고정하고, 어떤 주변 항목을 context로 볼지 정해 word–context 관측을 만든 다음, 빈도 편향을 PMI·PPMI로 조정하고 SVD나 prediction objective로 압축한다. 따라서 cosine은 이 측정 파이프라인 안에서의 근접도일 뿐 의미 동일성·사실성·공정성을 보장하지 않는다.",
     assumedKnowledge: [
       {
         id: "tokenizer-pipeline-contract",
-        role: "Corpus 문자열이 어떤 vocabulary symbol sequence로 관측되는지 고정합니다.",
+        role: "corpus 문자열이 어떤 vocabulary symbol sequence로 관측되는지 고정한다.",
       },
       {
         id: "coordinate-vector",
-        role: "One-hot·context row·dense embedding을 순서 있는 좌표로 읽습니다.",
+        role: "one-hot·context row·dense embedding을 순서 있는 좌표로 읽는다.",
       },
       {
         id: "dot-product",
-        role: "두 embedding 방향의 alignment와 SGNS score를 계산합니다.",
+        role: "두 embedding 방향의 alignment와 SGNS score를 계산한다.",
       },
       {
         id: "euclidean-norm",
-        role: "Cosine에서 vector magnitude를 제거하고 zero-vector 경계를 확인합니다.",
+        role: "cosine에서 vector magnitude를 제거하고 zero-vector 경계를 확인한다.",
       },
       {
         id: "probability-distribution",
-        role: "Word–context event의 joint·marginal probability를 같은 sample space에서 정의합니다.",
+        role: "word–context event의 joint·marginal probability를 같은 sample space에서 정의한다.",
       },
       {
         id: "logarithm",
-        role: "Association ratio와 negative-sample class ratio를 additive score로 바꿉니다.",
+        role: "association ratio와 negative-sample class ratio를 additive score로 바꾼다.",
       },
       {
         id: "singular-value-decomposition",
-        role: "Weighted matrix를 orthonormal direction과 scale로 분해합니다.",
+        role: "weighted matrix를 orthonormal direction과 scale로 분해한다.",
       },
       {
         id: "low-rank-approximation",
-        role: "상위 k개 latent direction만 남기는 압축의 목적과 손실을 읽습니다.",
+        role: "상위 k개 latent direction만 남기는 압축의 목적과 손실을 읽는다.",
       },
     ],
     introducedHere: [
       {
         id: "distributional-hypothesis",
-        role: "언어 표현을 관측 가능한 context 분포로 연구하는 가정과 한계를 세웁니다.",
+        role: "언어 표현을 관측 가능한 context 분포로 연구하는 가정과 그 한계를 세운다.",
       },
       {
         id: "one-hot-identifier",
-        role: "Symbol identity와 학습된 similarity가 서로 다른 정보임을 구분합니다.",
+        role: "symbol identity와 학습된 similarity가 서로 다른 정보임을 구분한다.",
       },
       {
         id: "word-context-matrix",
-        role: "Corpus observation을 target row와 context feature column의 count로 누적합니다.",
+        role: "corpus observation을 target row와 context feature column의 count로 누적한다.",
       },
       {
         id: "pmi-ppmi-weighting",
-        role: "Raw frequency를 independence baseline과 비교한 association score로 바꿉니다.",
+        role: "raw frequency를 independence baseline과 견주어 association score로 바꾼다.",
       },
       {
         id: "distributional-svd-embedding",
-        role: "Weighted context matrix를 공유 latent direction의 dense word coordinates로 압축합니다.",
+        role: "weighted context matrix를 공유 latent direction의 dense word coordinates로 압축한다.",
       },
       {
         id: "cosine-similarity",
-        role: "같은 representation pipeline에서 두 nonzero vector의 방향 근접도를 측정합니다.",
+        role: "같은 representation pipeline에서 만든 nonzero vector 둘의 방향 근접도를 잰다.",
       },
       {
         id: "sgns-shifted-pmi",
-        role: "Negative-sampling objective와 explicit corpus statistic의 이론적 연결 및 전제를 설명합니다.",
+        role: "negative-sampling objective와 explicit corpus statistic이 이론적으로 어떻게 이어지는지, 그 전제는 무엇인지 설명한다.",
       },
       {
         id: "static-contextual-representation",
-        role: "Word type별 고정 vector와 문장 instance별 hidden state의 계산 경계를 구분합니다.",
+        role: "word type별 고정 vector와 문장 instance별 hidden state가 계산에서 어디서 갈리는지 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -2778,85 +2778,85 @@ export const ARTICLE_LEARNING: Readonly<
         id: "distributional-hypothesis",
         sectionId: "overview",
         intuition:
-          "사람을 직접 설명하기보다 누구와 어떤 상황에서 자주 만나는지 기록해 역할의 일부를 추정하는 것처럼, 단어 주변의 반복적인 사용 패턴을 의미 evidence로 삼습니다.",
+          "사람을 직접 설명하는 대신 누구와 어떤 상황에서 자주 만나는지 적어 두면 역할의 일부를 짐작할 수 있듯, 단어 주변에서 반복되는 사용 패턴을 의미의 evidence로 삼는다.",
         workedExample:
-          "공통 사례에서 고양이의 context count는 [반려 4, 먹이 3, 공전 0], 강아지는 [3, 4, 0], 행성은 [0, 0, 5]입니다. 고양이와 강아지는 관측 분포가 비슷하고 행성은 다른 방향에 놓입니다.",
+          "공통 사례에서 고양이의 context count는 [반려 4, 먹이 3, 공전 0], 강아지는 [3, 4, 0], 행성은 [0, 0, 5]다. 고양이와 강아지는 관측 분포가 비슷하고 행성은 다른 방향에 놓인다.",
         boundary:
-          "비슷한 분포는 의미 동일성의 충분조건이 아닙니다. 반의어도 context를 공유하며 corpus 밖의 지시 대상·진위·화자 의도는 직접 관측하지 못합니다.",
+          "분포가 비슷하다고 해서 의미가 같다고 할 수는 없다. 반의어도 context를 공유하고, corpus 밖의 지시 대상·진위·화자 의도는 직접 관측할 수 없기 때문이다.",
       },
       {
         id: "one-hot-identifier",
         sectionId: "overview",
         intuition:
-          "좌석 번호처럼 각 vocabulary item을 정확히 구분하는 주소입니다. 번호가 가깝다고 승객의 성격이 비슷한 것은 아닙니다.",
+          "좌석 번호처럼 vocabulary item을 하나하나 정확히 구분하는 주소다. 번호가 가깝다고 승객의 성격이 비슷한 것은 아니다.",
         workedExample:
-          "Vocabulary가 [고양이, 강아지, 행성]이면 고양이는 (1,0,0), 강아지는 (0,1,0)이고 서로 다른 모든 pair의 dot product는 0입니다.",
+          "vocabulary가 [고양이, 강아지, 행성]이면 고양이는 (1,0,0), 강아지는 (0,1,0)이고, 서로 다른 모든 pair의 dot product는 0이다.",
         boundary:
-          "Lookup key로는 정확하지만 corpus relation은 없습니다. Vocabulary size만큼 dimension이 필요하며 OOV·subword composition은 별도 정책입니다.",
+          "lookup key로는 정확하지만 corpus relation은 담고 있지 않다. vocabulary size만큼 dimension이 필요하고 OOV·subword composition은 별도 정책으로 다뤄야 한다.",
       },
       {
         id: "word-context-matrix",
         sectionId: "distributional",
         intuition:
-          "Target을 행, 관측할 주변 특징을 열로 둔 집계표입니다. 어떤 열을 만들었는지가 모델이 볼 수 있는 관계를 먼저 결정합니다.",
+          "target을 행, 관측할 주변 특징을 열로 둔 집계표다. 어떤 열을 만들었느냐가 모델이 볼 수 있는 관계를 먼저 정한다.",
         workedExample:
-          "행을 [고양이, 강아지, 행성], 열을 [반려, 먹이, 공전]으로 두면 count matrix는 [[4,3,0],[3,4,0],[0,0,5]]이고 전체 관측 수는 19입니다. X[고양이,반려]=4는 두 항목이 정한 context 규칙 안에서 네 번 함께 관측됐다는 뜻입니다.",
+          "행을 [고양이, 강아지, 행성], 열을 [반려, 먹이, 공전]으로 두면 count matrix는 [[4,3,0],[3,4,0],[0,0,5]]이고 전체 관측 수는 19다. X[고양이,반려]=4는 두 항목이 정한 context 규칙 안에서 네 번 함께 관측됐다는 뜻이다.",
         boundary:
-          "Window·방향·거리 weight·문장 경계·dependency parser·subsampling이 달라지면 같은 corpus도 다른 matrix가 됩니다. Count는 인과관계가 아닙니다.",
+          "window·방향·거리 weight·문장 경계·dependency parser·subsampling이 달라지면 같은 corpus도 다른 matrix가 된다. count는 인과관계가 아니다.",
       },
       {
         id: "pmi-ppmi-weighting",
         sectionId: "distributional",
         intuition:
-          "둘이 많이 만났다는 사실만 보지 않고, 각자 워낙 자주 등장해서 우연히 만날 독립 기대량과 비교합니다.",
+          "둘이 많이 만났다는 사실만 보지 않고, 각자 워낙 자주 등장해서 우연히 만날 독립 기대량과 견준다.",
         workedExample:
-          "고양이–반려 pair는 P(w,c)=4/19이고 두 marginal은 모두 7/19입니다. 비율은 (4/19)÷((7/19)²)=76/49이고 자연로그 PMI와 PPMI는 약 0.439입니다.",
+          "고양이–반려 pair는 P(w,c)=4/19이고 두 marginal은 모두 7/19다. 비율은 (4/19)÷((7/19)²)=76/49이고 자연로그 PMI와 PPMI는 약 0.439다.",
         boundary:
-          "Unseen pair는 log 0 때문에 정의 문제가 생기며 작은 corpus의 rare pair는 매우 큰 score를 낼 수 있습니다. PPMI는 negative evidence를 0으로 버립니다.",
+          "unseen pair는 log 0 때문에 정의가 되지 않고, 작은 corpus의 rare pair는 매우 큰 score를 낼 수 있다. PPMI는 negative evidence를 0으로 버린다.",
       },
       {
         id: "distributional-svd-embedding",
         sectionId: "dimensionality",
         intuition:
-          "수많은 context 열에서 함께 움직이는 패턴을 몇 개의 공유 방향으로 묶어 각 단어를 짧은 좌표로 다시 표현합니다.",
+          "수많은 context 열에서 함께 움직이는 패턴을 몇 개의 공유 방향으로 묶어 단어마다 짧은 좌표로 다시 나타낸다.",
         workedExample:
-          "공통 사례의 PPMI matrix singular value는 약 1.335, 0.590, 0.288입니다. Rank 2에서는 앞의 두 방향을 남기고 0.288 방향을 버리므로 squared Frobenius error는 약 0.083입니다.",
+          "공통 사례의 PPMI matrix singular value는 약 1.335, 0.590, 0.288이다. rank 2에서는 앞의 두 방향을 남기고 0.288 방향을 버리므로 squared Frobenius error는 약 0.083이다.",
         boundary:
-          "Eckart–Young은 정해진 norm의 reconstruction에는 최적이지만 synonym 판단·분류 label·희귀 관계 보존까지 최적이라는 뜻은 아닙니다.",
+          "Eckart–Young은 정해진 norm의 reconstruction에서 최적이라는 뜻일 뿐, synonym 판단·분류 label·희귀 관계 보존까지 최적이라는 뜻은 아니다.",
       },
       {
         id: "cosine-similarity",
         sectionId: "dimensionality",
         intuition:
-          "두 화살표의 길이는 무시하고 어느 방향을 향하는지 비교합니다. Corpus frequency가 magnitude에 섞였을 때 방향 pattern에 집중할 수 있습니다.",
+          "두 화살표의 길이는 무시하고 어느 방향을 향하는지만 견준다. corpus frequency가 magnitude에 섞여 있을 때 방향 pattern에 집중할 수 있다.",
         workedExample:
-          "공통 사례에서 고양이와 강아지의 PPMI row cosine은 약 0.616입니다. Rank 2 근사에서는 둘이 같은 latent 방향에 놓여 cosine이 1이 되므로, 압축이 근접도까지 바꿀 수 있음을 보여 줍니다.",
+          "공통 사례에서 고양이와 강아지의 PPMI row cosine은 약 0.616이다. rank 2 근사에서는 둘이 같은 latent 방향에 놓여 cosine이 1이 되므로, 압축이 근접도까지 바꿀 수 있음을 알 수 있다.",
         boundary:
-          "Zero vector에는 정의되지 않으며 가까운 vector가 synonym·사실적으로 동등·downstream에서 유용하다고 자동 결론낼 수 없습니다.",
+          "zero vector에는 정의되지 않으며, 가까운 vector가 synonym이거나 사실적으로 동등하거나 downstream에서 유용하다고 자동으로 결론낼 수 없다.",
       },
       {
         id: "sgns-shifted-pmi",
         sectionId: "neural-approach",
         intuition:
-          "실제 context pair와 noise pair를 구분하도록 학습하면, 최적 분류 score가 ‘독립 기대보다 얼마나 자주 만났는가’에 negative 표본 비율을 반영한 값으로 정리됩니다.",
+          "실제 context pair와 noise pair를 구분하도록 학습하면, 최적 분류 score가 ‘독립 기대보다 얼마나 자주 만났는가’에 negative 표본 비율을 반영한 값으로 정리된다.",
         workedExample:
-          "공통 사례의 고양이–반려 PMI가 약 0.439이고 positive 하나당 negative sample을 5개 뽑는 단순 분석에서는 optimum dot product가 0.439−ln 5≈−1.170에 대응합니다.",
+          "공통 사례의 고양이–반려 PMI가 약 0.439이고 positive 하나당 negative sample을 5개 뽑는 단순 분석에서는 optimum dot product가 0.439−ln 5≈−1.171에 대응한다.",
         boundary:
-          "Cell을 독립적으로 최적화한 이론적 분석입니다. 제한된 dimension·공유 parameter·SGD·smoothed noise distribution에서는 각 pair가 등식을 정확히 만족하지 않습니다.",
+          "cell을 독립적으로 최적화한 이론적 분석이다. 제한된 dimension·공유 parameter·SGD·smoothed noise distribution에서는 각 pair가 이 등식을 정확히 만족하지 않는다.",
         proofIdea:
-          "한 pair의 SGNS logistic objective를 score에 대해 미분해 0으로 놓으면 positive data 확률과 k배 noise 확률의 log-odds가 나옵니다. Noise가 context marginal일 때 이 log-odds가 PMI−log k로 정리됩니다.",
+          "pair 하나의 SGNS logistic objective를 score로 미분해 0으로 놓으면 positive data 확률과 k배 noise 확률의 log-odds가 나온다. noise가 context marginal일 때 이 log-odds는 PMI−log k로 정리된다.",
         counterexample:
-          "같은 PMI를 가진 pair라도 finite-dimensional model이 여러 pair를 동시에 맞춰야 하면 dot product가 서로 간섭합니다. 따라서 학습된 모든 cell을 대입해 정확한 등식을 기대할 수 없습니다.",
+          "PMI가 같은 pair라도 finite-dimensional model이 여러 pair를 동시에 맞춰야 하면 dot product끼리 간섭한다. 따라서 학습된 모든 cell을 대입해 정확한 등식이 나오기를 기대할 수 없다.",
       },
       {
         id: "static-contextual-representation",
         sectionId: "neural-approach",
         intuition:
-          "Static table은 단어마다 명함 하나를 주지만 contextual model은 등장한 문장마다 새 명함을 만들어 같은 표면형의 역할을 달리 표현합니다.",
+          "static table은 단어마다 명함 하나를 주지만 contextual model은 등장한 문장마다 새 명함을 만들어 같은 표면형의 역할을 다르게 나타낸다.",
         workedExample:
-          "‘bank approved the loan’과 ‘sat on the river bank’에서 static bank vector는 하나지만 contextual hidden state는 금융과 강둑 문맥을 각각 반영합니다.",
+          "‘bank approved the loan’과 ‘sat on the river bank’에서 static bank vector는 하나뿐이지만 contextual hidden state는 금융 문맥과 강둑 문맥을 각각 반영한다.",
         boundary:
-          "Contextual이라고 다의성이 완전히 분리되거나 사실성이 생기는 것은 아닙니다. Layer·pooling·문맥 길이·tokenization에 따라 representation이 달라집니다.",
+          "contextual이라고 해서 다의성이 완전히 갈라지거나 사실성이 생기는 것은 아니다. layer·pooling·문맥 길이·tokenization에 따라 representation이 달라진다.",
       },
     ],
     conceptStages: [
@@ -2914,7 +2914,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Vocabulary 세 단어의 one-hot vector를 만들고 고양이–강아지와 고양이–행성의 dot product가 같은 이유를 설명할 수 있을까요?",
+          "vocabulary 세 단어의 one-hot vector를 만들고, 고양이–강아지와 고양이–행성의 dot product가 같은 이유를 설명할 수 있을까?",
         answerChecklist: [
           "서로 다른 index 하나만 1인 세 vector를 적는다.",
           "두 pair의 dot product가 모두 0임을 계산한다.",
@@ -2926,7 +2926,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공통 사례의 count matrix [[4,3,0],[3,4,0],[0,0,5]]에서 행·열·cell·전체 관측 수가 각각 무엇을 뜻하는지 설명할 수 있을까요?",
+          "공통 사례의 count matrix [[4,3,0],[3,4,0],[0,0,5]]에서 행·열·cell·전체 관측 수가 각각 무엇을 뜻하는지 설명할 수 있을까?",
         answerChecklist: [
           "행은 target [고양이, 강아지, 행성], 열은 context [반려, 먹이, 공전]이라고 말한다.",
           "X[고양이,반려]=4는 정한 context 규칙에서 네 번 함께 관측됐다는 뜻이라고 설명한다.",
@@ -2942,7 +2942,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고양이–반려 count가 4, 두 marginal이 각각 7, 전체 관측 수가 19일 때 자연로그 PMI와 PPMI를 계산하고 count가 0일 때 필요한 정책을 설명할 수 있을까요?",
+          "고양이–반려 count가 4, 두 marginal이 각각 7, 전체 관측 수가 19일 때 자연로그 PMI와 PPMI를 계산하고, count가 0일 때 필요한 정책을 설명할 수 있을까?",
         answerChecklist: [
           "P(w,c)=4/19와 두 marginal 7/19를 적는다.",
           "비율 76/49와 PMI=PPMI≈0.439를 얻는다.",
@@ -2958,7 +2958,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 corpus에서 symmetric window·directional window·dependency context·document context가 서로 어떤 관계를 관측하는지 비교할 수 있을까요?",
+          "같은 corpus에서 symmetric window·directional window·dependency context·document context가 서로 어떤 관계를 관측하는지 비교할 수 있을까?",
         answerChecklist: [
           "Symmetric window는 좌우 주변 token을 같은 feature로 센다고 설명한다.",
           "Directional·dependency context는 순서나 문법 관계를 별도 feature로 보존한다고 설명한다.",
@@ -2970,7 +2970,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공통 사례 PPMI matrix의 singular value가 1.335, 0.590, 0.288일 때 rank 2에서 남기는 방향과 버리는 squared Frobenius error를 계산할 수 있을까요?",
+          "공통 사례 PPMI matrix의 singular value가 1.335, 0.590, 0.288일 때 rank 2에서 남기는 방향과 버리는 squared Frobenius error를 계산할 수 있을까?",
         answerChecklist: [
           "1.335와 0.590 방향을 남긴다고 말한다.",
           "0.288 방향을 버린다고 말한다.",
@@ -2986,7 +2986,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "‘bank approved the loan’과 ‘sat on the river bank’에서 static embedding과 contextual representation이 각각 몇 개의 표현을 만드는지 설명할 수 있을까요?",
+          "‘bank approved the loan’과 ‘sat on the river bank’에서 static embedding과 contextual representation이 각각 몇 개의 표현을 만드는지 설명할 수 있을까?",
         answerChecklist: [
           "Static table은 word type bank에 하나의 vector를 준다고 설명한다.",
           "Contextual model은 두 token instance에 문장별 hidden state를 만든다고 설명한다.",
@@ -3001,7 +3001,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공통 사례의 PPMI cosine 0.616이 rank-2 근사 뒤 1이 되는 이유와 이것을 synonym 판정으로 바로 쓰면 안 되는 이유를 설명할 수 있을까요?",
+          "공통 사례의 PPMI cosine 0.616이 rank-2 근사 뒤 1이 되는 이유와, 이것을 synonym 판정으로 바로 쓰면 안 되는 이유를 설명할 수 있을까?",
         answerChecklist: [
           "0.288 singular direction을 버리며 두 row의 차이를 일부 제거한다고 설명한다.",
           "Rank-2 reconstruction objective와 cosine evaluation은 서로 다른 목적이라고 말한다.",
@@ -3017,7 +3017,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고양이와 강아지의 PPMI row [0.439,0.151,0]과 [0.151,0.439,0]의 cosine이 약 0.616인지 확인하고 높은 cosine을 synonym 판정으로 바로 쓰면 안 되는 이유를 설명할 수 있을까요?",
+          "고양이와 강아지의 PPMI row [0.439,0.151,0]과 [0.151,0.439,0]의 cosine이 약 0.616인지 확인하고, 높은 cosine을 synonym 판정으로 바로 쓰면 안 되는 이유를 설명할 수 있을까?",
         answerChecklist: [
           "dot product와 두 norm을 식에 대입해 약 0.616을 얻는다.",
           "행성과의 cosine은 0이라고 확인한다.",
@@ -3034,9 +3034,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공통 사례의 PMI≈0.439, negative sample k=5인 pair의 shifted-PMI score를 계산하고 실제 SGNS embedding이 정확히 그 값이 아닐 수 있는 조건을 세 가지 설명할 수 있을까요?",
+          "공통 사례의 PMI≈0.439, negative sample k=5인 pair의 shifted-PMI score를 계산하고, 실제 SGNS embedding이 정확히 그 값이 아닐 수 있는 조건을 세 가지 설명할 수 있을까?",
         answerChecklist: [
-          "0.439−ln 5≈−1.170을 계산한다.",
+          "0.439−ln 5≈−1.171을 계산한다.",
           "Finite dimension과 shared parameter 간섭을 든다.",
           "Noise distribution smoothing·subsampling·SGD optimization 차이를 든다.",
         ],
@@ -3050,7 +3050,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Static embedding과 contextual representation을 같은 corpus에서 비교하는 재현 가능한 실험 계약을 설계할 수 있을까요?",
+          "static embedding과 contextual representation을 같은 corpus에서 비교하는 재현 가능한 실험 계약을 설계할 수 있을까?",
         answerChecklist: [
           "Tokenization·corpus·target occurrence와 평가 split을 고정한다.",
           "Static type vector와 contextual token instance·layer·pooling을 구분한다.",
@@ -3161,88 +3161,88 @@ export const ARTICLE_LEARNING: Readonly<
   "ai/word2vec": {
     entryLevel: true,
     entryNote:
-      "같은 다섯 단어의 문장에서 위치로 이웃을 고르고 번호로 수의 행을 읽습니다. 필요한 곱셈과 확률을 본문에서 직접 설명합니다.",
+      "같은 다섯 단어의 문장에서 위치로 이웃을 고르고 번호로 수의 행을 읽는다. 필요한 곱셈과 확률은 본문에서 직접 설명한다.",
     coreIdea:
-      "문장 속 위치는 이웃을 고르고 단어 ID는 수의 행을 고릅니다. 같은 cat과 saw로 두 역할의 점수 2와 1, 중복 위치, 실제 C의 반경과 방향을 추적하며 재생 조건을 확인합니다.",
+      "문장 속 위치는 이웃을 고르고 단어 ID는 수의 행을 고른다. 같은 cat과 saw로 두 역할의 점수 2와 1, 중복 위치, 실제 C의 반경과 방향을 추적하며 재생 조건을 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "word-embedding-lookup",
-        role: "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소입니다.",
+        role: "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소다.",
       },
       {
         id: "word2vec-dual-embedding-table",
-        role: "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽습니다.",
+        role: "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽는다.",
       },
       {
         id: "dynamic-context-window",
-        role: "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있습니다.",
+        role: "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있다.",
       },
       {
         id: "word-context-pair-sampling-receipt",
-        role: "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남깁니다.",
+        role: "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남긴다.",
       },
     ],
     conceptExplanations: [
       {
         id: "word-embedding-lookup",
         sectionId: "lookup",
-        intuition: "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소입니다.",
+        intuition: "번호는 뜻의 크기가 아니라 수를 보관한 행의 주소다.",
         workedExample:
-          "V=5,d=3에서 ID 2는 [0,0,1,0,0]으로 선택한 W[2]=[1,2,0]을 읽습니다.",
+          "V=5,d=3에서 ID 2는 [0,0,1,0,0]으로 선택한 W[2]=[1,2,0]을 읽는다.",
         boundary:
-          "번호와 행의 대응을 함께 바꿔야 합니다. PyTorch max_norm=None의 고정 표 조회를 sparse gradient 저장 형식과 구별합니다.",
+          "번호와 행의 대응을 함께 바꿔야 한다. PyTorch max_norm=None의 고정 표 조회를 sparse gradient 저장 형식과 구별한다.",
       },
       {
         id: "word2vec-dual-embedding-table",
         sectionId: "dual-tables",
         intuition:
-          "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽습니다.",
+          "입력과 예측 대상이 같은 단어라도 서로 다른 역할의 표에서 행을 읽는다.",
         workedExample:
-          "W[2]·U[3]=2이지만 역방향 W[3]·U[2]=1입니다. 두 표의 값은 별도 매개변수입니다.",
+          "W[2]·U[3]=2이지만 역방향 W[3]·U[2]=1이다. 두 표의 값은 별도 매개변수다.",
         boundary:
-          "항상 값이나 기울기가 달라야 한다는 뜻은 아닙니다. 단어별 두 표 설명과 계층형 출력의 내부 노드 벡터를 구별하며 원문 C의 중심/입력 방향도 확인합니다.",
+          "항상 값이나 기울기가 달라야 한다는 뜻은 아니다. 단어별 두 표 설명과 계층형 출력의 내부 노드 벡터를 구별하며 원문 C의 중심/입력 방향도 확인한다.",
       },
       {
         id: "dynamic-context-window",
         sectionId: "window",
         intuition:
-          "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있습니다.",
+          "가까운 위치는 작은 반경에도 들어오므로 더 자주 관찰할 수 있다.",
         workedExample:
-          "균일 반경 c=2에서 거리 1은 항상, 거리 2는 절반 포함됩니다. c=5의 거리 3은 3/5입니다.",
+          "균일 반경 c=2에서 거리 1은 항상, 거리 2는 절반 포함된다. c=5의 거리 3은 3/5다.",
         boundary:
-          "실제로 존재하는 이웃에 적용하는 균일 모형입니다. 단어 제거 뒤의 위치와 문장 경계를 확인하며 특정 유한 난수열을 독립 균일 추출로 단정하지 않습니다.",
+          "실제로 존재하는 이웃에 적용하는 균일 모형이다. 단어 제거 뒤의 위치와 문장 경계를 확인하며 특정 유한 난수열을 독립 균일 추출로 단정하지 않는다.",
       },
       {
         id: "word-context-pair-sampling-receipt",
         sectionId: "pairs",
         intuition:
-          "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남깁니다.",
+          "같은 쌍을 다시 만들려면 문장과 번호표뿐 아니라 선택 규칙과 실행 조건을 함께 남긴다.",
         workedExample:
-          "같은 문장에 수동 번호표·최대 반경 2·sample/hs/negative=0·스레드 1·시작 상태 0을 사용한 관찰에서 10쌍을 확인했습니다.",
+          "같은 문장에 수동 번호표·최대 반경 2·sample/hs/negative=0·스레드 1·시작 상태 0을 쓴 관찰에서 10쌍을 확인했다.",
         boundary:
-          "정상 학습에서 난수 소비 순서와 스레드 구성이 달라지면 같은 시작 상태만으로 같은 쌍을 보장하지 않습니다. 쌍 재생과 최종 가중치의 비트 단위 재현도 다른 요구입니다.",
+          "정상 학습에서 난수 소비 순서와 스레드 구성이 달라지면 같은 시작 상태만으로 같은 쌍을 보장하지 않는다. 쌍 재생과 최종 가중치의 비트 단위 재현도 다른 요구다.",
       },
     ],
     conceptStages: [
       {
         label: "문장과 주소",
-        relation: "같은 단어의 여러 출현이 한 번호의 행을 읽습니다.",
+        relation: "같은 단어의 여러 출현이 한 번호의 행을 읽는다.",
         concepts: ["word-embedding-lookup"],
       },
       {
         label: "두 역할의 점수",
-        relation: "입력과 예측 방향에 따라 읽는 표가 달라집니다.",
+        relation: "입력과 예측 방향에 따라 읽는 표가 달라진다.",
         concepts: ["word-embedding-lookup", "word2vec-dual-embedding-table"],
       },
       {
         label: "위치 선택",
-        relation: "반경과 문장 경계가 어떤 이웃을 몇 번 보는지 정합니다.",
+        relation: "반경과 문장 경계가 어떤 이웃을 몇 번 보는지 정한다.",
         concepts: ["dynamic-context-window"],
       },
       {
         label: "실제 재생",
-        relation: "코드의 방향과 난수 소비를 함께 기록해 같은 쌍을 확인합니다.",
+        relation: "코드의 방향과 난수 소비를 함께 기록해 같은 쌍을 확인한다.",
         concepts: [
           "dynamic-context-window",
           "word-context-pair-sampling-receipt",
@@ -3253,7 +3253,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "5×3 표에서 cat의 번호 2가 [1,2,0]을 꺼내는 과정을 7절의 식으로 설명하세요.",
+          "5×3 표에서 cat의 번호 2가 [1,2,0]을 꺼내는 과정을 7절의 식으로 설명해 보자.",
         answerChecklist: [
           "길이 5의 [0,0,1,0,0]",
           "번호 2의 행만 선택",
@@ -3266,7 +3266,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "cat의 번호 2와 saw의 번호 3이 가깝다는 사실로 뜻이 비슷하다고 할 수 있나요?",
+          "cat의 번호 2와 saw의 번호 3이 가깝다는 사실로 뜻이 비슷하다고 할 수 있을까?",
         answerChecklist: [
           "번호는 주소",
           "단어 순서를 바꿔도 대응 행까지 옮기면 같은 결과",
@@ -3279,7 +3279,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "8·14절을 함께 보며 cat과 saw의 두 역할을 바꾸면 왜 점수 2가 1이 되는지 설명하세요.",
+          "8·14절을 함께 보며 cat과 saw의 두 역할을 바꾸면 왜 점수 2가 1이 되는지 설명해 보자.",
         answerChecklist: [
           "W[2]·U[3]=2",
           "W[3]·U[2]=1",
@@ -3292,7 +3292,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "단어별 입력·출력 표를 쓰고 V=10000,d=300이면 수와 FP32 저장량은 얼마인가요?",
+          "단어별 입력·출력 표를 쓰고 V=10000, d=300이면 수와 FP32 저장량은 얼마일까?",
         answerChecklist: [
           "각 표 10000×300의 300만 수",
           "두 표 합 600만 수",
@@ -3305,7 +3305,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "최대 반경 5에서 반경을 균일하게 뽑을 때 거리 3인 실제 이웃의 포함 확률은 얼마인가요?",
+          "최대 반경 5에서 반경을 균일하게 뽑을 때 거리 3인 실제 이웃의 포함 확률은 얼마일까?",
         answerChecklist: [
           "가능한 반경 1~5",
           "3 이상인 3·4·5만 포함",
@@ -3318,7 +3318,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 문장에서 같은 쌍을 다시 만들려면 16절의 네 묶음에 무엇을 기록하나요?",
+          "같은 문장에서 같은 쌍을 다시 만들려면 16절의 네 묶음에 무엇을 기록할까?",
         answerChecklist: [
           "본문과 문장 경계",
           "나누는 규칙과 번호표",
@@ -3331,7 +3331,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "17절에서 cat과 saw의 번호만 바꾸고 수의 표를 그대로 배포하면 어떤 결과가 나오며 어떻게 복구하나요?",
+          "17절에서 cat과 saw의 번호만 바꾸고 수의 표를 그대로 배포하면 어떤 결과가 나오며 어떻게 복구할까?",
         answerChecklist: [
           "cat이 새 번호 3의 [0,1,1]을 잘못 읽음",
           "번호표와 양쪽 표를 함께 재배열해야 함",
@@ -3347,7 +3347,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "최대 반경 4의 균일 모형에서 거리별 기대 비율을 구하고 10·15절의 검증 조건을 말하세요.",
+          "최대 반경 4의 균일 모형에서 거리별 기대 비율을 구하고 10·15절의 검증 조건을 말해 보자.",
         answerChecklist: [
           "1·3/4·1/2·1/4",
           "반경 표본을 많이 뽑아 난수 초기 상태와 히스토그램 기록",
@@ -3360,7 +3360,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "16절에서 두 실행의 쌍 수가 다르면 어떤 순서로 원인을 좁히며 총수만 같으면 충분한가요?",
+          "16절에서 두 실행의 쌍 수가 다르면 어떤 순서로 원인을 좁히며, 총수만 같으면 충분할까?",
         answerChecklist: [
           "본문/나누는 규칙/번호표부터 비교",
           "문장 경계와 제거 전후 위치 확인",
@@ -3373,11 +3373,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "17절의 재생 검사에서 쌍의 해시가 다르면 어떤 조건에서 배포를 멈추고 무엇으로 복구하나요?",
+          "17절의 재생 검사에서 쌍의 해시가 다르면 어떤 조건에서 배포를 멈추고 무엇으로 복구할까?",
         answerChecklist: [
           "동일 쌍 재생을 약속한 실행의 해시 불일치면 중단",
           "처음 달라진 위치의 입력/반경/방향 표본 확인",
-          "바뀐 코드나 자료의 버전, 변경 이력과 담당자를 확인합니다.",
+          "바뀐 코드나 자료의 버전, 변경 이력과 담당자를 확인한다.",
           "검증된 이전 자료·코드·번호표·설정 묶음 복구; 학습 가중치 bitwise 동일 보장과 구별",
         ],
         sectionId: "release-check",
@@ -3392,15 +3392,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Efficient Estimation of Word Representations in Vector Space",
         href: "https://arxiv.org/abs/1301.3781v3",
         problem:
-          "많은 문장에서 단어의 수 표현을 현실적인 계산량으로 학습합니다.",
+          "많은 문장에서 단어의 수 표현을 현실적인 계산량으로 학습한다.",
         contribution:
-          "§3.2와 5쪽 그림 1의 현재 단어→주변 단어 방향과 R개 좌우 선택을 같은 cat 사례에 적용합니다.",
+          "§3.2와 5쪽 그림 1의 현재 단어→주변 단어 방향과 R개 좌우 선택을 같은 cat 사례에 적용한다.",
         assumptions:
-          "논문의 문장·단어 목록·반경 설정을 사용하며 문장 끝에는 가능한 위치만 남습니다.",
+          "논문의 문장·단어 목록·반경 설정을 쓰며 문장 끝에는 가능한 위치만 남는다.",
         evidenceScope:
-          "4–5쪽의 그림·문장에 R=1과 2를 넣어 saw 두 위치 또는 네 위치를 선택합니다.",
+          "4–5쪽의 그림·문장에 R=1과 2를 넣어 saw 두 위치 또는 네 위치를 선택한다.",
         notClaim:
-          "특정 반경이나 analogy 실험의 결과가 모든 언어에서 최적이라는 뜻은 아닙니다.",
+          "특정 반경이나 analogy 실험의 결과가 모든 언어에서 최적이라는 뜻은 아니다.",
         sectionId: "paper-word2vec-original",
       },
       {
@@ -3408,15 +3408,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Distributed Representations of Words and Phrases and their Compositionality",
         href: "https://arxiv.org/abs/1310.4546v1",
         problem:
-          "단어 예측의 계산 비용을 줄이면서 유용한 수 표현을 학습합니다.",
+          "단어 예측의 계산 비용을 줄이면서 유용한 수 표현을 학습한다.",
         contribution:
-          "3쪽 식 (2)의 입력·출력 벡터에 같은 cat과 saw의 행을 넣어 점수 2를 계산합니다.",
+          "3쪽 식 (2)의 입력·출력 벡터에 같은 cat과 saw의 행을 넣어 점수 2를 계산한다.",
         assumptions:
-          "단어별 두 표를 쓰는 식 (2)와 내부 노드에 출력 벡터를 두는 §2.1을 구별합니다.",
+          "단어별 두 표를 쓰는 식 (2)와 내부 노드에 출력 벡터를 두는 §2.1을 구별한다.",
         evidenceScope:
-          "현재 글은 두 역할과 쌍 선택을 설명하며 전체 확률·학습 목적은 연결 글에서 다룹니다.",
+          "현재 글은 두 역할과 쌍 선택을 설명하며 전체 확률·학습 목적은 연결 글에서 다룬다.",
         notClaim:
-          "수치 사례가 전체 학습·품질 평가나 모든 Word2Vec 구현의 같은 방향을 입증하지 않습니다.",
+          "수치 사례가 전체 학습·품질 평가나 모든 Word2Vec 구현의 같은 방향을 입증하지는 않는다.",
         sectionId: "paper-word2vec-original",
       },
     ],

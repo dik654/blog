@@ -753,20 +753,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "저자 word2vec.c · commit 20c129af",
       href: "https://github.com/tmikolov/word2vec/blob/20c129af10659f7c50e86e3be406df663beff438/word2vec.c",
-      note: "문장 읽기·제거 후 거리·반경·입력 방향을 전체 원문에서 확인하고 제한된 관찰을 CPU에서 실행했습니다.",
+      note: "문장 읽기·제거 후 거리·반경·입력 방향을 전체 원문에서 확인하고 제한된 관찰을 CPU에서 실행했다.",
     },
     {
       kind: "공식 코드",
       label: "PyTorch v2.13.0 · Embedding.cpp",
       href: "https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/aten/src/ATen/native/Embedding.cpp",
-      note: "실제 index_select 행 조회와 sparse 옵션에 따른 역방향 경로를 구별합니다.",
+      note: "실제 index_select 행 조회와 sparse 옵션에 따른 역방향 경로를 구별한다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Distributed Representations of Words and Phrases and their Compositionality",
       href: "https://arxiv.org/abs/1310.4546v1",
-      note: "3쪽 식 (2)의 두 역할과 §2.1의 내부 노드 경계를 같은 수치 사례로 설명합니다.",
+      note: "3쪽 식 (2)의 두 역할과 §2.1의 내부 노드 경계를 같은 수치 사례로 설명한다.",
     },
   ],
   "ai/word2vec-prediction-objectives": [

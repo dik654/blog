@@ -4,11 +4,11 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const STAGES = [
-  { label: "관측쌍", value: "19개", note: "Corpus에서 target과 context가 함께 나온 사건 19개를 셉니다. 이 글의 context 열은 ‘반려·먹이·공전’입니다." },
-  { label: "Count matrix", value: "3×3", note: "고양이 row는 [4,3,0], 강아지는 [3,4,0], 행성은 [0,0,5]입니다. 여기까지는 빈도 장부입니다." },
-  { label: "PPMI", value: ".439 · .151 · 1.335", note: "각 count를 독립 기대와 비교합니다. 고양이–반려는 log((4/19)÷((7/19)(7/19)))≈0.439입니다." },
-  { label: "Rank 2", value: "세 방향 → 두 방향", note: "SVD의 singular value 1.335·0.590·0.288 중 앞의 둘만 남깁니다. 작지만 구별에 쓰이던 0.288 방향은 사라집니다." },
-  { label: "Similarity", value: ".616 → 1.000", note: "PPMI 원공간의 고양이–강아지 cosine은 약 0.616입니다. Rank 2에서는 둘의 차이 축이 버려져 같은 방향이 됩니다." },
+  { label: "관측쌍", value: "19개", note: "corpus에서 target과 context가 함께 나온 사건 19개를 센다. 이 글의 context 열은 ‘반려·먹이·공전’이다." },
+  { label: "Count matrix", value: "3×3", note: "고양이 row는 [4,3,0], 강아지는 [3,4,0], 행성은 [0,0,5]다. 여기까지는 빈도 장부일 뿐이다." },
+  { label: "PPMI", value: ".439 · .151 · 1.335", note: "count마다 독립 기대와 견준다. 고양이–반려는 log((4/19)÷((7/19)(7/19)))≈0.439다." },
+  { label: "Rank 2", value: "세 방향 → 두 방향", note: "SVD의 singular value 1.335·0.590·0.288 가운데 앞의 둘만 남긴다. 작지만 구별에 쓰이던 0.288 방향은 사라진다." },
+  { label: "Similarity", value: ".616 → 1.000", note: "PPMI 원공간의 고양이–강아지 cosine은 약 0.616이다. rank 2에서는 둘의 차이 축이 버려져 같은 방향이 된다." },
 ] as const;
 
 function MiniMatrix({ weighted = false }: { weighted?: boolean }) {
@@ -72,7 +72,7 @@ function StageGlyph({ index, active }: { index: number; active: boolean }) {
 export default function RepresentationContractViz() {
   const controls = useAnimatedScenes(STAGES.length, 3600, { loop: false });
   return (
-    <VizFrame eyebrow="같은 관측 장부를 끝까지 추적합니다" title="19개의 관측쌍이 3×3 행렬을 거쳐 두 차원 단어 벡터가 됩니다" description="고양이·강아지·행성의 예에서 count, PPMI, SVD, cosine이 각각 무엇을 바꾸는지 먼저 봅니다." note="모든 수치는 계산 경로를 보이기 위한 교육용 가정입니다. 작은 corpus의 높은 PMI와 낮은 rank가 실제 품질을 보장하지 않습니다.">
+    <VizFrame eyebrow="같은 관측 장부를 끝까지 따라간다" title="19개의 관측쌍이 3×3 행렬을 거쳐 두 차원 단어 벡터가 된다" description="고양이·강아지·행성의 예에서 count, PPMI, SVD, cosine이 각각 무엇을 바꾸는지 먼저 본다." note="모든 수치는 계산 경로를 보이기 위한 교육용 가정이다. 작은 corpus의 높은 PMI와 낮은 rank가 실제 품질을 보장하지는 않는다.">
       <div id={controls.playbackId} data-viz="distributional-end-to-end" tabIndex={0} role="group" aria-label="관측쌍이 count matrix, PPMI, rank 2 embedding, cosine으로 바뀌는 과정" onKeyDown={controls.onKeyDown} className="outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
         <div className="flex min-h-0 flex-1 flex-col justify-center py-1">
           <div className="mb-3 grid grid-cols-5 gap-px bg-border p-px" aria-label="전체 변환 경로">
